@@ -101,12 +101,12 @@ static void MarshalRoom_LoadScene(MarshalRoomWork *work);
 static void MarshalRoom_FreeScene(MarshalRoomWork *work);
 static void MarshalRoom_StepAnims(MarshalRoomWork *work);
 static void MarshalRoom_InitModel(FieldExpObjSystem *expObj, u16 model, int anmCount);
-static void MarshalRoom_PlayAnm(FieldExpObjSystem *expObj, u16 model, u16 anm, BOOL looped);
-static void MarshalRoom_StopAnm(FieldExpObjSystem *expObj, u16 model, u16 anm);
+static void MarshalRoom_PlayAnim(FieldExpObjSystem *expObj, u16 model, u16 anm, BOOL looped);
+static void MarshalRoom_StopAnim(FieldExpObjSystem *expObj, u16 model, u16 anm);
 static void MarshalRoom_ShowModel0End(MarshalRoomWork *work);
 static void MarshalRoom_ShowModel1End(MarshalRoomWork *work);
-static void MarshalRoom_PlayModel3FirstAnm(MarshalRoomWork *work);
-static void MarshalRoom_PlayModel3SecondAnm(MarshalRoomWork *work);
+static void MarshalRoom_PlayModel3FirstAnim(MarshalRoomWork *work);
+static void MarshalRoom_PlayModel3SecondAnim(MarshalRoomWork *work);
 static void MarshalRoom_ShowModel3End(MarshalRoomWork *work);
 static GameEvent *MarshalRoom_CreatePlatformEvent(GameSystem *gsys);
 static GameEventReturnCode MarshalRoom_PlatformEvent(GameEvent *event, u32 *state, void *data);
@@ -164,8 +164,8 @@ void MarshalRoom_Update(Field *field) {
 void MarshalRoom_PlayModel0Anims(GameSystem *gsys) {
     MarshalRoomWork *work = Field_GetGimmickWorkBlock(GSYS_GetField(gsys), GIMMICK_WORK_ID);
 
-    MarshalRoom_PlayAnm(work->expObj, MODEL_0, 0, FALSE);
-    MarshalRoom_PlayAnm(work->expObj, MODEL_0, 1, FALSE);
+    MarshalRoom_PlayAnim(work->expObj, MODEL_0, 0, FALSE);
+    MarshalRoom_PlayAnim(work->expObj, MODEL_0, 1, FALSE);
     MarshalRoomState_SetModel0Done(work->state, TRUE);
 }
 
@@ -173,9 +173,9 @@ void MarshalRoom_PlayModel3Anim(GameSystem *gsys, u16 which) {
     MarshalRoomWork *work = Field_GetGimmickWorkBlock(GSYS_GetField(gsys), GIMMICK_WORK_ID);
 
     if (which == 0) {
-        MarshalRoom_PlayModel3FirstAnm(work);
+        MarshalRoom_PlayModel3FirstAnim(work);
     } else {
-        MarshalRoom_PlayModel3SecondAnm(work);
+        MarshalRoom_PlayModel3SecondAnim(work);
     }
 }
 
@@ -184,7 +184,7 @@ void MarshalRoom_PlayModel1Anims(GameSystem *gsys) {
     u32 i;
 
     for (i = 0; i < 3; i++) {
-        MarshalRoom_PlayAnm(work->expObj, MODEL_1, i, FALSE);
+        MarshalRoom_PlayAnim(work->expObj, MODEL_1, i, FALSE);
     }
 }
 
@@ -261,7 +261,7 @@ static void MarshalRoom_InitModel(FieldExpObjSystem *expObj, u16 model, int anmC
 }
 
 // Plays the animation from its first frame
-static void MarshalRoom_PlayAnm(FieldExpObjSystem *expObj, u16 model, u16 anm, BOOL looped) {
+static void MarshalRoom_PlayAnim(FieldExpObjSystem *expObj, u16 model, u16 anm, BOOL looped) {
     FieldExpObjAnm *anmInfo = FieldExpObj_GetAnmInfo(expObj, 0, model, anm);
 
     FieldExpObjAnm_SetPaused(anmInfo, FALSE);
@@ -271,7 +271,7 @@ static void MarshalRoom_PlayAnm(FieldExpObjSystem *expObj, u16 model, u16 anm, B
 }
 
 // Stops the animation at its first frame
-static void MarshalRoom_StopAnm(FieldExpObjSystem *expObj, u16 model, u16 anm) {
+static void MarshalRoom_StopAnim(FieldExpObjSystem *expObj, u16 model, u16 anm) {
     FieldExpObjAnm *anmInfo = FieldExpObj_GetAnmInfo(expObj, 0, model, anm);
 
     FieldExpObjAnm_SetPaused(anmInfo, TRUE);
@@ -288,7 +288,7 @@ static void MarshalRoom_ShowModel0End(MarshalRoomWork *work) {
     for (i = 0; i < 2; i++) {
         anm = FieldExpObj_GetAnmInfo(work->expObj, 0, MODEL_0, i);
         FieldExpObj_SetAnm(work->expObj, 0, MODEL_0, i, TRUE);
-        FieldExpObj_SetAnmFrame(work->expObj, 0, MODEL_0, i, FieldExpObjAnm_GetLastFrame(anm));
+        FieldExpObj_SetAnmFrame(work->expObj, 0, MODEL_0, i, FieldExpObjAnim_GetLastFrame(anm));
     }
 }
 
@@ -301,18 +301,18 @@ static void MarshalRoom_ShowModel1End(MarshalRoomWork *work) {
     for (i = 0; i < 3; i++) {
         anm = FieldExpObj_GetAnmInfo(work->expObj, 0, MODEL_1, i);
         FieldExpObj_SetAnm(work->expObj, 0, MODEL_1, i, TRUE);
-        FieldExpObj_SetAnmFrame(work->expObj, 0, MODEL_1, i, FieldExpObjAnm_GetLastFrame(anm));
+        FieldExpObj_SetAnmFrame(work->expObj, 0, MODEL_1, i, FieldExpObjAnim_GetLastFrame(anm));
     }
 }
 
-static void MarshalRoom_PlayModel3FirstAnm(MarshalRoomWork *work) {
-    MarshalRoom_PlayAnm(work->expObj, MODEL_3, 0, FALSE);
-    MarshalRoom_StopAnm(work->expObj, MODEL_3, 1);
+static void MarshalRoom_PlayModel3FirstAnim(MarshalRoomWork *work) {
+    MarshalRoom_PlayAnim(work->expObj, MODEL_3, 0, FALSE);
+    MarshalRoom_StopAnim(work->expObj, MODEL_3, 1);
 }
 
-static void MarshalRoom_PlayModel3SecondAnm(MarshalRoomWork *work) {
-    MarshalRoom_PlayAnm(work->expObj, MODEL_3, 1, FALSE);
-    MarshalRoom_StopAnm(work->expObj, MODEL_3, 0);
+static void MarshalRoom_PlayModel3SecondAnim(MarshalRoomWork *work) {
+    MarshalRoom_PlayAnim(work->expObj, MODEL_3, 1, FALSE);
+    MarshalRoom_StopAnim(work->expObj, MODEL_3, 0);
 }
 
 // Shows model 3 at the end of its first animation
@@ -322,7 +322,7 @@ static void MarshalRoom_ShowModel3End(MarshalRoomWork *work) {
 
     anm = FieldExpObj_GetAnmInfo(work->expObj, 0, MODEL_3, 0);
     FieldExpObj_SetAnm(work->expObj, 0, MODEL_3, 0, TRUE);
-    frame = FieldExpObjAnm_GetLastFrame(anm);
+    frame = FieldExpObjAnim_GetLastFrame(anm);
     FieldExpObj_SetActorHidden(work->expObj, 0, MODEL_3, FALSE);
     FieldExpObj_SetAnmFrame(work->expObj, 0, MODEL_3, 0, frame);
 }
@@ -408,7 +408,7 @@ static GameEventReturnCode MarshalRoom_PlatformEvent(GameEvent *event, u32 *stat
         break;
     case PLATFORM_STEP_WAIT_SHAKE:
         if (FieldTaskManager_IsIdle(Field_GetTaskManager(work->field))) {
-            FldAct_FreeAcmd(work->player);
+            FieldActor_FreeActionCommand(work->player);
             ClearActorFlag(work->player, 0x10);
             return GAMEEVENT_DONE;
         }
@@ -422,10 +422,10 @@ static void MarshalRoom_SetPlatformY(PlatformEventWork *work, fx32 y) {
     VecFx32 pos;
 
     FieldExpObj_GetActorMatrixPtr(work->expObj, 0, MODEL_PLATFORM)->translation.y = y;
-    pos = *GetMModelWPosPtr(work->player);
+    pos = *GetMModelWPositionPtr(work->player);
     pos.y = y;
-    SetActorGPosY(work->player, POS_TO_GRID(y));
-    SetActorWPosValue(work->player, &pos);
+    SetActorGPositionY(work->player, POS_TO_GRID(y));
+    SetActorWPositionValue(work->player, &pos);
 }
 
 static void MarshalRoomState_SetModel0Done(MarshalRoomState *state, BOOL done) {
@@ -500,7 +500,7 @@ static BOOL MarshalRoom_CameraShakeTask(void *data) {
             VecFx32 zero = { 0, 0, 0 };
 
             FieldCamera_CoordsSetEyeOffset(camera, &zero);
-            FieldCameraAnm_EVCameraEnd(camera);
+            FieldCameraAnim_EVCameraEnd(camera);
             if (FieldNoGridMapper_HasRailData(Field_GetNoGridMapper(work->field))) {
                 FieldCamera_SetRefBind(camera, work->refBind);
             }

@@ -322,7 +322,7 @@ static void NationalPokedexAward_Unused(NationalPokedexAwardWork *wk) {
 static void NationalPokedexAward_InitText(NationalPokedexAwardWork *wk) {
     PlayerInfo *playerInfo = GetGameDataPlayerInfo(wk->param->gameData);
     u32 kanji = Config_GetKanji((Config *)getTrainerDataBlkAddress(GameData_GetSaveControl(wk->param->gameData)));
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     StrBuf *certifies;
     StrBuf *staff;
     WordSet *wordSet;
@@ -358,15 +358,15 @@ static void NationalPokedexAward_InitText(NationalPokedexAwardWork *wk) {
 
     wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
     format = GFL_MsgDataLoadStrbufNew(wk->msgData, ScriptTitle_Text_Player_2);
-    strbuf = GFL_StrBufCreate(32, wk->heapId);
+    stringBuffer = GFL_StrBufCreate(32, wk->heapId);
     x = 0;
     copyVarForText(wordSet, 0, playerInfo);
-    GFL_WordSetFormatStrbuf(wordSet, strbuf, format);
-    GFL_FontGetBlockWidth(strbuf, wk->font, 0);
+    GFL_WordSetFormatStrbuf(wordSet, stringBuffer, format);
+    GFL_FontGetBlockWidth(stringBuffer, wk->font, 0);
     GFL_BitmapGetWidth(BmpWin_GetBitmap(wk->windows[WINDOW_PLAYER_NAME]));
-    PrintQueue_PrintColor(wk->printQueue, BmpWin_GetBitmap(wk->windows[WINDOW_PLAYER_NAME]), 0, 0, strbuf, wk->font,
-                          PRINT_COLOR(1, 2, 0));
-    GFL_StrBufFree(strbuf);
+    PrintQueue_PrintColor(wk->printQueue, BmpWin_GetBitmap(wk->windows[WINDOW_PLAYER_NAME]), 0, 0, stringBuffer,
+                          wk->font, PRINT_COLOR(1, 2, 0));
+    GFL_StrBufFree(stringBuffer);
     GFL_StrBufFree(format);
     GFL_WordSetSystemFree(wordSet);
 

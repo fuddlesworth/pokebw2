@@ -21,7 +21,7 @@
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 65535,
-                        "description": "The person's type, ResortData_GetType"
+                        "description": "The person's type, JoinAvenueData_GetType"
                     },
                     "shop_kind": {
                         "type": "integer",
@@ -344,7 +344,7 @@
         },
         "npcs": {
             "type": "array",
-            "description": "File 5: the avenue's own NPCs, ResortSys_GetShopOpenings, which resort_npc.c places, each actor 0x94 plus its row",
+            "description": "File 5: the avenue's own NPCs, JoinAvenueSystem_GetShopOpenings, which resort_npc.c places, each actor 0x94 plus its row",
             "items": {
                 "type": "object",
                 "additionalProperties": false,
@@ -528,7 +528,7 @@
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 65535,
-                        "description": "The shop kind that the rank unlocks, 0 for none (ResortSys_FindUnlockRow)"
+                        "description": "The shop kind that the rank unlocks, 0 for none (JoinAvenueSystem_FindUnlockRow)"
                     },
                     "new_entry_chance": {
                         "type": "integer",
@@ -563,7 +563,7 @@
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 65535,
-                        "description": "What a draw rolls up to (ResortData_Roll)"
+                        "description": "What a draw rolls up to (JoinAvenueData_Roll)"
                     },
                     "column_1": {
                         "type": "integer",

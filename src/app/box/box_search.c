@@ -2006,13 +2006,13 @@ static void BoxSearch_LoadStrings(BoxSearchWork *wk) {
     } else {
         wk->strings[BOX_SEARCH_STR_TITLE] = GFL_MsgDataLoadStrbufNew(wk->msgData, Box_Text_BattleBox_2);
     }
-    wk->strbuf = GFL_StrBufCreate(128, wk->heapId);
+    wk->stringBuffer = GFL_StrBufCreate(128, wk->heapId);
 }
 
 static void BoxSearch_FreeStrings(BoxSearchWork *wk) {
     int i;
 
-    GFL_StrBufFree(wk->strbuf);
+    GFL_StrBufFree(wk->stringBuffer);
     for (i = 0; i < BOX_SEARCH_STRING_COUNT; i++) {
         GFL_StrBufFree(wk->strings[i]);
     }
@@ -2260,8 +2260,8 @@ static void PrintAbilityInfo(BoxSearchWork *wk, u32 ability) {
     GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[BOX_SEARCH_WIN_INFO]), 0);
     fmt = GFL_MsgDataLoadStrbufNew(wk->msgData, Box_Text_PleaseChooseAbilityAbility);
     loadAbilityNameToStrbuf(wk->wordSet, 0, ability);
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->strbuf, fmt);
-    PrintWindow_Print(&wk->printWindows[BOX_SEARCH_WIN_INFO], wk->printQueue, 1, 0, wk->strbuf, wk->font,
+    GFL_WordSetFormatStrbuf(wk->wordSet, wk->stringBuffer, fmt);
+    PrintWindow_Print(&wk->printWindows[BOX_SEARCH_WIN_INFO], wk->printQueue, 1, 0, wk->stringBuffer, wk->font,
                       sWindowData[BOX_SEARCH_WIN_INFO]->color);
     GFL_StrBufFree(fmt);
     str = GFL_MsgDataLoadStrbufNew(wk->abilityInfo, ability);
@@ -2288,8 +2288,8 @@ static void PrintSpeciesInfo(BoxSearchWork *wk, u32 species) {
     }
     WordSet_LoadSpeciesName(wk->wordSet, 0, (u16)species);
     loadTypeTextToStrbuf(wk->wordSet, 1, type1);
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->strbuf, fmt);
-    PrintWindow_Print(&wk->printWindows[BOX_SEARCH_WIN_INFO], wk->printQueue, 1, 0, wk->strbuf, wk->font,
+    GFL_WordSetFormatStrbuf(wk->wordSet, wk->stringBuffer, fmt);
+    PrintWindow_Print(&wk->printWindows[BOX_SEARCH_WIN_INFO], wk->printQueue, 1, 0, wk->stringBuffer, wk->font,
                       sWindowData[BOX_SEARCH_WIN_INFO]->color);
     GFL_StrBufFree(fmt);
     BoxSearch_PushWindowScreen(wk->windows[BOX_SEARCH_WIN_INFO]);

@@ -12,9 +12,9 @@
 
 void ZoneChange_OnSeamless(GameData *gameData, Field *field) {
     SaveControl_GetEncountSave(GameData_GetSaveControl(gameData));
-    Encount_OnZoneChange(gameData);
+    Encounter_OnZoneChange(gameData);
     EventWork_FlagReset(GameData_GetEventWork(gameData), 0x964);
-    GameData_LoadEncountZone(gameData, field);
+    GameData_LoadEncounterZone(gameData, field);
 }
 
 void ZoneChange_OnMapChange(GameData *gameData, u16 zoneId) {

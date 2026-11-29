@@ -7,10 +7,10 @@ them, which the build does.
     entralink_data.py pack res/field/entralink LUMINANCE LEVELS
 
 - luminance.json: the grayscale that the Entralink's worlds of another player draw the field in (field_palace_sys.c).
-  FieldPalaceSys_InitPostFX picks a file by the area owner's version class (Intrude_GetAreaOwnerVersionClass) and
-  whether the player has been to the world's town (FieldPalaceSys_CheckEventFlag): files 0 and 1 for class 2, 2 and 3
+  FieldPalaceSystem_InitPostFX picks a file by the area owner's version class (Intrude_GetAreaOwnerVersionClass) and
+  whether the player has been to the world's town (FieldPalaceSystem_CheckEventFlag): files 0 and 1 for class 2, 2 and 3
   for class 1, the second of each once the player has. A file is a list of PalaceLuminanceEntry, of which
-  FieldPalaceSys_LoadLuminanceTable takes the first from the second on that matches the area and the season, or else
+  FieldPalaceSystem_LoadLuminanceTable takes the first from the second on that matches the area and the season, or else
   the first; ColorFilter_ApplyLUT maps each color's luminance, 0 to 31, through its table to a gray of 0 to 31.
 - forest_levels.json: the level of each species in the Entree Forest, which EntreeForest_CreateSymbolMon gives the
   Pokémon it makes (entree_forest.c), by its SPECIES_* constant.

@@ -8,15 +8,16 @@
 
 static BOOL FieldCameraArea_CallCollCheckFunction(const FieldDynCameraFunctions *funcs, u16 index, FieldSceneArea *area,
                                                   const CameraArea *cameraArea, const VecFx32 *pos);
-static void FieldCameraArea_CallCalcFunction(const FieldDynCameraFunctions *funcs, u16 index, FieldSceneArea *area,
-                                             const CameraArea *cameraArea, const VecFx32 *pos);
+static void FieldCameraArea_CallCalculationFunction(const FieldDynCameraFunctions *funcs, u16 index,
+                                                    FieldSceneArea *area, const CameraArea *cameraArea,
+                                                    const VecFx32 *pos);
 
 FieldSceneArea *FieldSceneArea_Create(u32 heapId, FieldCamera *camera, Field *field) {
     FieldSceneArea *area = GFL_HeapAllocate(heapId, sizeof(FieldSceneArea), TRUE, "fld_scenearea.c", 81);
 
     area->camera = camera;
     area->field = field;
-    area->lastCamIdx = -1;
+    area->lastCameraIdx = -1;
     area->isCameraAreaEnable = TRUE;
     return area;
 }
@@ -31,14 +32,14 @@ void BuildSceneArea(FieldSceneArea *area, CameraArea *cameraData, u32 count, con
     area->cameraData = cameraData;
     area->cameraFunctions = funcs;
     area->cameraCount = count;
-    area->lastCamIdx = -1;
+    area->lastCameraIdx = -1;
 }
 
 void ResetSceneArea(FieldSceneArea *area) {
     area->cameraData = NULL;
     area->cameraFunctions = NULL;
     area->cameraCount = 0;
-    area->lastCamIdx = -1;
+    area->lastCameraIdx = -1;
 }
 
 int FieldCameraArea_Update(FieldSceneArea *area, const VecFx32 *pos) {
@@ -48,32 +49,34 @@ int FieldCameraArea_Update(FieldSceneArea *area, const VecFx32 *pos) {
     if (!area->isCameraAreaEnable) {
         return -1;
     }
-    area->currentCamDataFlags = 0xffff;
+    area->currentCameraDataFlags = 0xffff;
     hit = -1;
     for (i = 0; i < area->cameraCount; i++) {
-        if (FieldCameraArea_CallCollCheckFunction(area->cameraFunctions, area->cameraData[i].collCheckFunc, area,
+        if (FieldCameraArea_CallCollCheckFunction(area->cameraFunctions, area->cameraData[i].collCheckFunction, area,
                                                   &area->cameraData[i], pos)) {
             hit = i;
         }
     }
-    if (hit != area->lastCamIdx) {
-        if (area->lastCamIdx != -1) {
-            FieldCameraArea_CallCalcFunction(area->cameraFunctions, area->cameraData[area->lastCamIdx].exitFunc, area,
-                                             &area->cameraData[area->lastCamIdx], pos);
-            area->currentCamDataFlags = area->cameraData[area->lastCamIdx].exitFunc;
+    if (hit != area->lastCameraIdx) {
+        if (area->lastCameraIdx != -1) {
+            FieldCameraArea_CallCalculationFunction(area->cameraFunctions,
+                                                    area->cameraData[area->lastCameraIdx].exitFunction, area,
+                                                    &area->cameraData[area->lastCameraIdx], pos);
+            area->currentCameraDataFlags = area->cameraData[area->lastCameraIdx].exitFunction;
         }
         if (hit != -1) {
-            FieldCameraArea_CallCalcFunction(area->cameraFunctions, area->cameraData[hit].enterFunc, area,
-                                             &area->cameraData[hit], pos);
-            area->currentCamDataFlags = area->cameraData[hit].enterFunc;
+            FieldCameraArea_CallCalculationFunction(area->cameraFunctions, area->cameraData[hit].enterFunction, area,
+                                                    &area->cameraData[hit], pos);
+            area->currentCameraDataFlags = area->cameraData[hit].enterFunction;
         }
-        area->lastCamIdx = hit;
-    } else if (area->lastCamIdx != -1) {
-        FieldCameraArea_CallCalcFunction(area->cameraFunctions, area->cameraData[area->lastCamIdx].stayFunc, area,
-                                         &area->cameraData[area->lastCamIdx], pos);
-        area->currentCamDataFlags = area->cameraData[area->lastCamIdx].stayFunc;
+        area->lastCameraIdx = hit;
+    } else if (area->lastCameraIdx != -1) {
+        FieldCameraArea_CallCalculationFunction(area->cameraFunctions,
+                                                area->cameraData[area->lastCameraIdx].stayFunction, area,
+                                                &area->cameraData[area->lastCameraIdx], pos);
+        area->currentCameraDataFlags = area->cameraData[area->lastCameraIdx].stayFunction;
     }
-    return area->lastCamIdx;
+    return area->lastCameraIdx;
 }
 
 void SetFieldSceneAreaCameraAreaEnable(FieldSceneArea *area, BOOL enable) {
@@ -88,15 +91,15 @@ Field *GetFieldSceneAreaField(FieldSceneArea *area) {
     return area->field;
 }
 
-static BOOL IsCamCollCheckFuncValid(const FieldDynCameraFunctions *funcs, u16 index) {
-    if (funcs->collCheckFuncCount > index && funcs->collCheckFuncs[index] != NULL) {
+static BOOL IsCameraCollCheckFunctionValid(const FieldDynCameraFunctions *funcs, u16 index) {
+    if (funcs->collCheckFunctionCount > index && funcs->collCheckFuncs[index] != NULL) {
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL IsCamCalcFuncValid(const FieldDynCameraFunctions *funcs, u16 index) {
-    if (funcs->calcFuncCount > index && funcs->calcFuncs[index] != NULL) {
+static BOOL IsCameraCalculationFunctionValid(const FieldDynCameraFunctions *funcs, u16 index) {
+    if (funcs->calculationFunctionCount > index && funcs->calculationFuncs[index] != NULL) {
         return TRUE;
     }
     return FALSE;
@@ -104,15 +107,16 @@ static BOOL IsCamCalcFuncValid(const FieldDynCameraFunctions *funcs, u16 index) 
 
 static BOOL FieldCameraArea_CallCollCheckFunction(const FieldDynCameraFunctions *funcs, u16 index, FieldSceneArea *area,
                                                   const CameraArea *cameraArea, const VecFx32 *pos) {
-    if (IsCamCollCheckFuncValid(funcs, index)) {
+    if (IsCameraCollCheckFunctionValid(funcs, index)) {
         return funcs->collCheckFuncs[index](area, cameraArea, pos);
     }
     return FALSE;
 }
 
-static void FieldCameraArea_CallCalcFunction(const FieldDynCameraFunctions *funcs, u16 index, FieldSceneArea *area,
-                                             const CameraArea *cameraArea, const VecFx32 *pos) {
-    if (IsCamCalcFuncValid(funcs, index)) {
-        funcs->calcFuncs[index](area, cameraArea, pos);
+static void FieldCameraArea_CallCalculationFunction(const FieldDynCameraFunctions *funcs, u16 index,
+                                                    FieldSceneArea *area, const CameraArea *cameraArea,
+                                                    const VecFx32 *pos) {
+    if (IsCameraCalculationFunctionValid(funcs, index)) {
+        funcs->calculationFuncs[index](area, cameraArea, pos);
     }
 }

@@ -9,16 +9,16 @@
 #include "struct_decls.h"
 #include "system/game/game_vm.h"
 
-BOOL Scrcmd_Camera_EvCameraInit(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Camera_EvCameraEnd(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Camera_EvCameraUnbind(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Camera_EvCameraRebind(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Camera_EvCameraMoveTo(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Camera_EvCameraMoveToCommon(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Camera_EvCameraReturn(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Camera_EvCameraMoveToDefault(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Camera_EvCameraWait(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Camera_EvCameraShake(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Camera_EvCameraInit(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Camera_EvCameraEnd(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Camera_EvCameraUnbind(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Camera_EvCameraRebind(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Camera_EvCameraMoveTo(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Camera_EvCameraMoveToCommon(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Camera_EvCameraReturn(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Camera_EvCameraMoveToDefault(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Camera_EvCameraWait(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Camera_EvCameraShake(VM *vm, FieldScriptEnv *env);
 // FIELD_SCRIPT_SUB_EVENT_FINISH_FUNCS's entry for the event camera
 BOOL FieldScriptSubEventFinish_EvCamera(FinishScriptSubEventsWork *work, u32 *state);
 

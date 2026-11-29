@@ -198,7 +198,7 @@ static void PlasmaFrigateLights_ShowSwitchFirstEnd(PlasmaFrigateLightsWork *work
     FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(work->expObj, 0, model, 0);
 
     FieldExpObj_SetAnm(work->expObj, 0, model, 0, TRUE);
-    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 0, FieldExpObjAnm_GetLastFrame(anm));
+    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 0, FieldExpObjAnim_GetLastFrame(anm));
     PlasmaFrigateLights_StopAnimation(work->expObj, model, 1);
 }
 
@@ -208,7 +208,7 @@ static void PlasmaFrigateLights_ShowSwitchSecondEnd(PlasmaFrigateLightsWork *wor
     FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(work->expObj, 0, model, 1);
 
     FieldExpObj_SetAnm(work->expObj, 0, model, 1, TRUE);
-    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 1, FieldExpObjAnm_GetLastFrame(anm));
+    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 1, FieldExpObjAnim_GetLastFrame(anm));
     PlasmaFrigateLights_StopAnimation(work->expObj, model, 0);
 }
 
@@ -223,7 +223,7 @@ static void PlasmaFrigateLights_ShowLightSecondEnd(PlasmaFrigateLightsWork *work
     FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(work->expObj, 0, model, 1);
 
     FieldExpObj_SetAnm(work->expObj, 0, model, 1, TRUE);
-    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 1, FieldExpObjAnm_GetLastFrame(anm));
+    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 1, FieldExpObjAnim_GetLastFrame(anm));
     PlasmaFrigateLights_StopAnimation(work->expObj, model, 0);
 }
 

@@ -15,7 +15,7 @@ enum {
 
 // Writes a number in digits characters, the last of which is always printed; ascii picks ASCII digits over full-width
 // ones. A negative number gets a minus sign first
-void GFL_WordSetFormatNumber(StrBuf *strbuf, s32 number, u32 digits, u32 pad, BOOL ascii);
+void GFL_WordSetFormatNumber(StrBuf *stringBuffer, s32 number, u32 digits, u32 pad, BOOL ascii);
 // Copies at most n characters, the last of which is always the terminator
 void wcharsncpy(const u16 *src, u16 *dest, u32 n);
 // Returns TRUE if the strings are the same
@@ -26,6 +26,6 @@ u16 GFL_StrCharRemoveAccents(u16 c);
 BOOL GFL_StrBufCmpIgnoreAccents(const StrBuf *a, const StrBuf *b);
 // Copies src, expanding it if it is compressed, as Trainer names in message file 409 are
 void GFL_StrBufUncompress(StrBuf *dest, const StrBuf *src);
-BOOL GFL_StrBufIsCompressed(const StrBuf *strbuf);
+BOOL GFL_StrBufIsCompressed(const StrBuf *stringBuffer);
 
 #endif // POKEBW2_SYSTEM_UI_UI_STRING_TOOL_H

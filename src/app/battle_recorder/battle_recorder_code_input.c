@@ -62,7 +62,7 @@ BrCodeInParam *BrCodeInParam_Create(u32 heapId, u32 length, CellActorUnit *unit,
     param->unit = unit;
     param->res = res;
     param->length = length;
-    param->strbuf = GFL_StrBufCreate(length + 1, heapId);
+    param->stringBuffer = GFL_StrBufCreate(length + 1, heapId);
     param->ballEff = ballEff;
     for (; i < BR_CODEIN_BLOCK_COUNT; i++) {
         param->blocks[i] = blocks[i];
@@ -73,9 +73,12 @@ BrCodeInParam *BrCodeInParam_Create(u32 heapId, u32 length, CellActorUnit *unit,
 
 // The parameter and its string keep the original's names, which the assertions' texts hold
 void BrCodeInParam_Free(BrCodeInParam *codein_param) {
-    GFL_ASSERT(codein_param->strbuf != NULL);
+    // GFL_ASSERT written out: the game prints the names this code had before, for stringBuffer (strbuf)
+    if (!(codein_param->stringBuffer != NULL)) {
+        GFL_DebugAssertFail("", 0, "codein_param->strbuf != NULL");
+    }
     GFL_ASSERT(codein_param != NULL);
-    GFL_StrBufFree(codein_param->strbuf);
+    GFL_StrBufFree(codein_param->stringBuffer);
     GFL_HeapFree(codein_param);
 }
 

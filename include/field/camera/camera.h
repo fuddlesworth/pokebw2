@@ -28,7 +28,7 @@ typedef struct {
     BOOL animateYaw;
     BOOL animateTargetDistance;
     BOOL animateFOV;
-    BOOL animateTargetPos;
+    BOOL animateTargetPosition;
 } FieldEvCameraAnimationFlags;
 
 typedef struct {
@@ -97,8 +97,8 @@ typedef struct {
     BOOL initDone;
     BOOL active;
     FieldEvCameraAnimationFlags flags;
-    // What the camera's calcFunc is called with
-    void *calcArg;
+    // What the camera's calculationFunction is called with
+    void *calculationArg;
 } FieldCameraEvAnimation;
 
 struct FieldCamera {
@@ -130,8 +130,8 @@ struct FieldCamera {
     u16 boundaryId;
     FieldCameraDelay *delay;
     FieldCameraEvAnimation ev;
-    // Called before each transform with ev.calcArg, such as the event camera's animation
-    void (*calcFunc)(FieldCamera *camera, void *arg);
+    // Called before each transform with ev.calculationArg, such as the event camera's animation
+    void (*calculationFunction)(FieldCamera *camera, void *arg);
 };
 
 u32 FieldCamera_GetTransformType(FieldCamera *camera);
@@ -176,7 +176,7 @@ void FieldCameraAnimationController_StartAnimation(FieldCameraAnimationControlle
 // camera at the animation's start
 void FieldCameraAnimationController_FinishCamera(FieldCameraAnimationController *controller);
 void FieldCameraAnimationController_CommitSrcCoords(FieldCameraAnimationController *controller);
-void FieldCamera_CalcTransform(FieldCamera *camera, u16 heldKeys);
+void FieldCamera_CalculationTransform(FieldCamera *camera, u16 heldKeys);
 G3DCamera *FieldCamera_GetG3DCamera(FieldCamera *camera);
 void FieldCamera_CoordsGetEyeOffset(FieldCamera *camera, VecFx32 *offset);
 void FieldCamera_CoordsGetEye(FieldCamera *camera, VecFx32 *eye);
@@ -218,13 +218,13 @@ void FieldCamera_SetRefBind(FieldCamera *camera, const VecFx32 *bind);
 const VecFx32 *FieldCamera_GetRefBind(FieldCamera *camera);
 // The event camera's animations: start, animate to a target or back over frames, and end
 void FieldCamera_EVCameraInit(FieldCamera *camera);
-void FieldCameraAnm_EnsureInitDone(FieldCamera *camera);
-void FieldCameraAnm_SetAnimation(FieldCamera *camera, const FieldEvCameraAnimationSetup *setup, u16 frames);
-void FieldCameraAnm_SetAnimationRealTime(FieldCamera *camera, const FieldEvCameraAnimationSetup *setup, u16 frames);
-void FieldCameraAnm_SetReturnAnimation(FieldCamera *camera, const FieldEvCameraAnimationFlags *flags, u16 frames);
-void FieldCameraAnm_SetLoadDefaultsAnimation(FieldCamera *camera, u16 frames);
+void FieldCameraAnim_EnsureInitDone(FieldCamera *camera);
+void FieldCameraAnim_SetAnimation(FieldCamera *camera, const FieldEvCameraAnimationSetup *setup, u16 frames);
+void FieldCameraAnim_SetAnimationRealTime(FieldCamera *camera, const FieldEvCameraAnimationSetup *setup, u16 frames);
+void FieldCameraAnim_SetReturnAnimation(FieldCamera *camera, const FieldEvCameraAnimationFlags *flags, u16 frames);
+void FieldCameraAnim_SetLoadDefaultsAnimation(FieldCamera *camera, u16 frames);
 BOOL FieldCamera_IsAnimating(FieldCamera *camera);
-void FieldCameraAnm_EVCameraEnd(FieldCamera *camera);
+void FieldCameraAnim_EVCameraEnd(FieldCamera *camera);
 // How the camera shakes: the size of the shake along the screen's axes, how many swings are left of totalSteps, and
 // how many frames each swing lasts. From the swing decayStart on, the size weakens by decayX and decayY every
 // decayInterval frames. Our layout, from the task's code
@@ -258,7 +258,7 @@ enum {
 
 // Shakes the camera; the task ends when the shake does
 FieldTask *FieldCameraShakeTask_Create(Field *field, const FieldCameraShakeSetup *setup);
-// The event of Scrcmd_Camera_EvCameraShake and the League's lift, which runs the task with no delay
+// The event of ScriptCommand_Camera_EvCameraShake and the League's lift, which runs the task with no delay
 GameEvent *EventEvCameraShake_Create(GameSystem *gsys, FieldCameraShakeSetup *setup);
 FieldCamera *FieldCamera_Create(u32 cameraIndex, u32 transformType, G3DCamera *g3dCamera, const VecFx32 *target,
                                 HeapID heapId);

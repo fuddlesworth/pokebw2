@@ -88,7 +88,7 @@ typedef struct {
     Font *font;
     MsgData *msgData;
     WordSet *wordSet;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     PrintQueue *printQueue;
     // The names of the list's items
     StrBuf *names[POKEDEX_LIST_SPECIES_COUNT];

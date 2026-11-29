@@ -8,23 +8,23 @@
 #include "struct_decls.h"
 #include "system/game/game_vm.h"
 
-BOOL Scrcmd_Buildmodel_BMPlayHOFMachineSeq(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Buildmodel_PokecenPlayHealingSequence(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Buildmodel_PokecenPCOpen(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Buildmodel_PokecenPCIdle(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Buildmodel_PokecenPCClose(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Buildmodel_BMAnmPlayInv(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Buildmodel_BMAnmPlayLoop(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Buildmodel_BMSetVisible(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Buildmodel_BMChangeMdlID(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Buildmodel_BMCreateHandleByGPos(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Buildmodel_BMReleaseHandle(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Buildmodel_BMHndAudioVisualAnmPlay(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Buildmodel_BMHndAnmPlay(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Buildmodel_BMHndAnmPause(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Buildmodel_BMHndAnmWait(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Buildmodel_BMPlayHOFMachineSequence(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Buildmodel_PokecenPlayHealingSequence(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Buildmodel_PokecenPCOpen(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Buildmodel_PokecenPCIdle(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Buildmodel_PokecenPCClose(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Buildmodel_BMAnimPlayInv(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Buildmodel_BMAnimPlayLoop(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Buildmodel_BMSetVisible(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Buildmodel_BMChangeMdlID(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Buildmodel_BMCreateHandleByGPosition(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Buildmodel_BMReleaseHandle(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Buildmodel_BMHndAudioVisualAnimPlay(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Buildmodel_BMHndAnimPlay(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Buildmodel_BMHndAnimPause(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Buildmodel_BMHndAnimWait(VM *vm, FieldScriptEnv *env);
 
-// The handle that Scrcmd_Buildmodel_BMHndAnmWait waits on, among the common symbols at the end of the .bss
-extern u16 g_ScrBMAnmWaitHandleID;
+// The handle that ScriptCommand_Buildmodel_BMHndAnimWait waits on, among the common symbols at the end of the .bss
+extern u16 g_ScriptBMAnimWaitHandleID;
 
 #endif // POKEBW2_FIELD_SCRIPT_SCRIPT_COMMAND_BUILD_MODEL_H

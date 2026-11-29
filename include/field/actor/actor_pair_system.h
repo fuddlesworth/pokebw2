@@ -31,12 +31,12 @@ void FreeFieldFollowWk(FieldFollowWk *wk);
 // Makes the follower again after a map change, behind the player when behind is 1
 void TryRespawnFollowActor(GameData *gameData, u32 behind);
 void updateFollowerModel(GameData *gameData);
-u16 GetNowFollowerAllyTrID(GameData *gameData);
+u16 GetNowFollowerAllyTrainerID(GameData *gameData);
 
 // The follower's script commands
-BOOL Scrcmd_PairSys_ActorPairSet(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_PairSys_ActorPairEnd(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_PairSys_ActorPairGetTrID(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_PairSys_ActorPairSetMoveEnable(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PairSystem_ActorPairSet(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PairSystem_ActorPairEnd(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PairSystem_ActorPairGetTrainerID(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PairSystem_ActorPairSetMoveEnable(VM *vm, FieldScriptEnv *env);
 
 #endif // POKEBW2_FIELD_ACTOR_ACTOR_PAIR_SYSTEM_H

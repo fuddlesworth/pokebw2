@@ -45,7 +45,7 @@ typedef struct {
     s16 state;
     s16 timer;
     s32 mode;
-    s32 acmdBase;
+    s32 actionCommandBase;
     u32 mask;
 } RailWalkWork;
 
@@ -98,10 +98,10 @@ typedef struct {
 // The block of the codes that walk back and forth along one axis
 typedef struct {
     u8 state;
-    s8 dirIdx;
+    s8 directionIdx;
     u8 limit;
     u8 axis;
-    u8 dirTable;
+    u8 directionTable;
     u8 reverse;
     u8 wait;
     u8 pad7;
@@ -111,10 +111,10 @@ typedef struct {
 // The block of the codes that walk around a square
 typedef struct {
     u8 state;
-    u8 dirIdx;
+    u8 directionIdx;
     u8 limit;
     u8 axis;
-    u8 dirTable;
+    u8 directionTable;
     u8 wait;
     u8 pad6[2];
     ActorFaceMemory face;
@@ -128,30 +128,30 @@ typedef struct {
 typedef struct {
     s32 key;
     const s32 *dirs;
-} ActorDirTableEntry;
+} ActorDirectionTableEntry;
 
 static void FieldActorMovecode_InitTurnRandom(FieldActor *actor, u32 mask);
-static u16 FieldActorMovecode_GetNextDirInRotation(u16 moveCode, u16 faceDir);
-static void FieldActorMovecode_InitWalkRandom(FieldActor *actor, u32 acmdBase, u32 dirMask, u32 mode);
+static u16 FieldActorMovecode_GetNextDirectionInRotation(u16 moveCode, u16 faceDir);
+static void FieldActorMovecode_InitWalkRandom(FieldActor *actor, u32 actionCommandBase, u32 directionMask, u32 mode);
 static void FieldActorMovecode_GetMoveRect(FieldActor *actor, WalkRect *rect);
-static BOOL FieldActorMovecode_IsDirInsideMoveRect(FieldActor *actor, u32 dir);
-static void FieldActorMovecode_InitFixedDir(FieldActor *actor, u32 dir);
+static BOOL FieldActorMovecode_IsDirectionInsideMoveRect(FieldActor *actor, u32 dir);
+static void FieldActorMovecode_InitFixedDirection(FieldActor *actor, u32 dir);
 static void FieldActorMovecode_InitSpin(FieldActor *actor, u32 turn);
 static BOOL FieldActorMovecode_SpinStepTurn(FieldActor *actor, RailTurnWork *work);
 static BOOL FieldActorMovecode_SpinStepWaitTurn(FieldActor *actor, RailTurnWork *work);
 static BOOL FieldActorMovecode_SpinStepWaitInterval(FieldActor *actor, RailTurnWork *work);
-static BOOL FieldActorMovecode_SpinStepRotateDir(FieldActor *actor, RailTurnWork *work);
+static BOOL FieldActorMovecode_SpinStepRotateDirection(FieldActor *actor, RailTurnWork *work);
 static BOOL FieldActorMovecode_SwingStepTurn(FieldActor *actor, RailTurnWork *work);
 static BOOL FieldActorMovecode_SwingStepWaitTurn(FieldActor *actor, RailTurnWork *work);
 static BOOL FieldActorMovecode_SwingStepWaitInterval(FieldActor *actor, RailTurnWork *work);
-static BOOL FieldActorMovecode_SwingStepRotateDir(FieldActor *actor, RailTurnWork *work);
-static BOOL FieldActorMovecode_BackForthStepFaceDir(FieldActor *actor, RailPaceWork *work);
+static BOOL FieldActorMovecode_SwingStepRotateDirection(FieldActor *actor, RailTurnWork *work);
+static BOOL FieldActorMovecode_BackForthStepFaceDirection(FieldActor *actor, RailPaceWork *work);
 static BOOL FieldActorMovecode_BackForthStepWalk(FieldActor *actor, RailPaceWork *work);
 static BOOL FieldActorMovecode_BackForthStepWaitWalk(FieldActor *actor, RailPaceWork *work);
 static void FieldActorMovecode_InitRoutePatrol(FieldActor *actor, u32 steps, u32 turns, u32 speed);
 static BOOL FieldActorMovecode_RoutePatrolStepWalk(FieldActor *actor, ActorRoundWork *work);
 static BOOL FieldActorMovecode_RoutePatrolStepWaitWalk(FieldActor *actor, ActorRoundWork *work);
-static void FieldActorMovecode_InitRoutePatrolSwap(FieldActor *actor, u32 limit, u32 axis, u32 dirTable);
+static void FieldActorMovecode_InitRoutePatrolSwap(FieldActor *actor, u32 limit, u32 axis, u32 directionTable);
 static void FieldActorMovecode_AdvanceRouteIndex(ActorPatrolWork *work);
 static BOOL FieldActorMovecode_RoutePatrolSwapStepLookForPlayer(FieldActor *actor, ActorPatrolWork *work);
 static BOOL FieldActorMovecode_RoutePatrolSwapStepSwapMoveCode(FieldActor *actor, ActorPatrolWork *work);
@@ -162,10 +162,10 @@ static BOOL FieldActorMovecode_IsPlayerWalking(FieldActor *actor);
 static BOOL FieldActorMovecode_IsBButtonPressed(void);
 static u32 FieldActorMovecode_FindTableEnd(const s32 *list, u32 end);
 static s32 FieldActorMovecode_GetRandomTableEntry(const s32 *list, u32 end);
-static s32 FieldActorMovecode_GetRandomDirFromSet(u32 index, u32 end);
-static const s32 *FieldActorMovecode_GetDirSet(u32 index);
-static u32 FieldActorMovecode_GetSightDirToPlayer(FieldActor *actor);
-static u32 FieldActorMovecode_GetDirTowardPlayerInSet(FieldActor *actor, u32 index, u32 end);
+static s32 FieldActorMovecode_GetRandomDirectionFromSet(u32 index, u32 end);
+static const s32 *FieldActorMovecode_GetDirectionSet(u32 index);
+static u32 FieldActorMovecode_GetSightDirectionToPlayer(FieldActor *actor);
+static u32 FieldActorMovecode_GetDirectionTowardPlayerInSet(FieldActor *actor, u32 index, u32 end);
 static BOOL FieldActorMovecode_UpdateTriggerWait(FieldActor *actor, u8 *wait);
 static BOOL FieldActorMovecode_IsDashEventType(FieldActor *actor);
 static BOOL FieldActorMovecode_IsMirrorEventType(FieldActor *actor);
@@ -175,108 +175,108 @@ static void FieldActorMovecode_EndMirrorTurn(FieldActor *actor, ActorFaceMemory 
 
 // The tables are declared in this order because MWCC lays out objects of the same size by where each was declared:
 // it is one that gives the ROM's .rodata (found with tools/decomp/rodata_order.py's model), not the original's, which
-// is unknown. sBackForthSteps, sPlayerSightMoveCodes and sDirSets follow
-// FieldActorMovecode_SwingStepRotateDir for the same reason
+// is unknown. sBackForthSteps, sPlayerSightMoveCodes and sDirectionSets follow
+// FieldActorMovecode_SwingStepRotateDirection for the same reason
 static BOOL (*const sRoutePatrolSteps[])(FieldActor *actor,
                                          ActorRoundWork *work) = { FieldActorMovecode_RoutePatrolStepWalk,
                                                                    FieldActorMovecode_RoutePatrolStepWaitWalk };
 
-static const s32 sDirSet22[] = { DIR_LEFT, DIR_UP, DIR_DOWN, DIR_RIGHT };
+static const s32 sDirectionSet22[] = { DIR_LEFT, DIR_UP, DIR_DOWN, DIR_RIGHT };
 
-static const s32 sDirSet9[] = { DIR_UP, DIR_DOWN, DIR_NONE };
+static const s32 sDirectionSet9[] = { DIR_UP, DIR_DOWN, DIR_NONE };
 
-static const s32 sDirSet4[] = { DIR_DOWN, DIR_RIGHT, DIR_NONE };
+static const s32 sDirectionSet4[] = { DIR_DOWN, DIR_RIGHT, DIR_NONE };
 
-static const s32 sDirSet1[] = { DIR_UP, DIR_LEFT, DIR_NONE };
+static const s32 sDirectionSet1[] = { DIR_UP, DIR_LEFT, DIR_NONE };
 
-static const s32 sDirSet10[] = { DIR_LEFT, DIR_RIGHT, DIR_NONE };
+static const s32 sDirectionSet10[] = { DIR_LEFT, DIR_RIGHT, DIR_NONE };
 
-static const s32 sDirSet3[] = { DIR_DOWN, DIR_LEFT, DIR_NONE };
+static const s32 sDirectionSet3[] = { DIR_DOWN, DIR_LEFT, DIR_NONE };
 
-static const s32 sDirSet14[] = { DIR_UP, DIR_RIGHT, DIR_LEFT, DIR_DOWN };
+static const s32 sDirectionSet14[] = { DIR_UP, DIR_RIGHT, DIR_LEFT, DIR_DOWN };
 
-static const s32 sDirSet2[] = { DIR_UP, DIR_RIGHT, DIR_NONE };
+static const s32 sDirectionSet2[] = { DIR_UP, DIR_RIGHT, DIR_NONE };
 
-static const s32 sDirSet13[] = { DIR_LEFT, DIR_RIGHT, DIR_NONE };
+static const s32 sDirectionSet13[] = { DIR_LEFT, DIR_RIGHT, DIR_NONE };
 
-static const s32 sDirSet30[] = { DIR_UP, DIR_LEFT, DIR_DOWN, DIR_RIGHT };
+static const s32 sDirectionSet30[] = { DIR_UP, DIR_LEFT, DIR_DOWN, DIR_RIGHT };
 
-static const s32 sDirSet20[] = { DIR_DOWN, DIR_UP, DIR_LEFT, DIR_RIGHT };
+static const s32 sDirectionSet20[] = { DIR_DOWN, DIR_UP, DIR_LEFT, DIR_RIGHT };
 
-static const s32 sDirSet12[] = { DIR_UP, DIR_DOWN, DIR_NONE };
+static const s32 sDirectionSet12[] = { DIR_UP, DIR_DOWN, DIR_NONE };
 
-static const s32 sDirSet36[] = { DIR_LEFT, DIR_UP, DIR_RIGHT, DIR_DOWN };
+static const s32 sDirectionSet36[] = { DIR_LEFT, DIR_UP, DIR_RIGHT, DIR_DOWN };
 
-static const s32 sDirSet29[] = { DIR_DOWN, DIR_LEFT, DIR_RIGHT, DIR_UP };
+static const s32 sDirectionSet29[] = { DIR_DOWN, DIR_LEFT, DIR_RIGHT, DIR_UP };
 
 static const s32 sTurnWaitTimes[] = { 0x10, 0x20, 0x30, 0x40, -1 };
 
-static const s32 sDirSet33[] = { DIR_RIGHT, DIR_UP, DIR_LEFT, DIR_DOWN };
+static const s32 sDirectionSet33[] = { DIR_RIGHT, DIR_UP, DIR_LEFT, DIR_DOWN };
 
-static const s32 sDirSet25[] = { DIR_DOWN, DIR_RIGHT, DIR_LEFT, DIR_UP };
+static const s32 sDirectionSet25[] = { DIR_DOWN, DIR_RIGHT, DIR_LEFT, DIR_UP };
 
-static const s32 sDirSet23[] = { DIR_UP, DIR_DOWN, DIR_RIGHT, DIR_LEFT };
+static const s32 sDirectionSet23[] = { DIR_UP, DIR_DOWN, DIR_RIGHT, DIR_LEFT };
 
-static const s32 sDirSet7[] = { DIR_UP, DIR_LEFT, DIR_RIGHT, DIR_NONE };
+static const s32 sDirectionSet7[] = { DIR_UP, DIR_LEFT, DIR_RIGHT, DIR_NONE };
 
-static const s32 sDirSet24[] = { DIR_RIGHT, DIR_LEFT, DIR_UP, DIR_DOWN };
+static const s32 sDirectionSet24[] = { DIR_RIGHT, DIR_LEFT, DIR_UP, DIR_DOWN };
 
-static const s32 sDirSet5[] = { DIR_UP, DIR_DOWN, DIR_LEFT, DIR_NONE };
+static const s32 sDirectionSet5[] = { DIR_UP, DIR_DOWN, DIR_LEFT, DIR_NONE };
 
-static const s32 sDirSet17[] = { DIR_LEFT, DIR_DOWN, DIR_UP, DIR_RIGHT };
+static const s32 sDirectionSet17[] = { DIR_LEFT, DIR_DOWN, DIR_UP, DIR_RIGHT };
 
-static const s32 sDirSet32[] = { DIR_LEFT, DIR_DOWN, DIR_RIGHT, DIR_UP };
+static const s32 sDirectionSet32[] = { DIR_LEFT, DIR_DOWN, DIR_RIGHT, DIR_UP };
 
-static const s32 sDirSet26[] = { DIR_RIGHT, DIR_UP, DIR_DOWN, DIR_LEFT };
+static const s32 sDirectionSet26[] = { DIR_RIGHT, DIR_UP, DIR_DOWN, DIR_LEFT };
 
-static const s32 sDirSet27[] = { DIR_UP, DIR_DOWN, DIR_LEFT, DIR_RIGHT };
+static const s32 sDirectionSet27[] = { DIR_UP, DIR_DOWN, DIR_LEFT, DIR_RIGHT };
 
 static BOOL (*const sRoutePatrolSwapSteps[])(FieldActor *actor, ActorPatrolWork *work) = {
     FieldActorMovecode_RoutePatrolSwapStepLookForPlayer, FieldActorMovecode_RoutePatrolSwapStepSwapMoveCode,
     FieldActorMovecode_RoutePatrolSwapStepWalk, FieldActorMovecode_RoutePatrolSwapStepWaitWalk
 };
 
-static const s32 sDirSet16[] = { DIR_DOWN, DIR_UP, DIR_RIGHT, DIR_LEFT };
+static const s32 sDirectionSet16[] = { DIR_DOWN, DIR_UP, DIR_RIGHT, DIR_LEFT };
 
-static const s32 sDirSet15[] = { DIR_RIGHT, DIR_LEFT, DIR_DOWN, DIR_UP };
+static const s32 sDirectionSet15[] = { DIR_RIGHT, DIR_LEFT, DIR_DOWN, DIR_UP };
 
 static const s32 sMirrorTurnOrders[][4] = { { DIR_UP, DIR_LEFT, DIR_DOWN, DIR_RIGHT },
                                             { DIR_UP, DIR_RIGHT, DIR_DOWN, DIR_LEFT } };
 
-static const s32 sDirSet19[] = { DIR_LEFT, DIR_RIGHT, DIR_DOWN, DIR_UP };
+static const s32 sDirectionSet19[] = { DIR_LEFT, DIR_RIGHT, DIR_DOWN, DIR_UP };
 
-static const s32 sDirSet18[] = { DIR_LEFT, DIR_RIGHT, DIR_DOWN, DIR_UP };
+static const s32 sDirectionSet18[] = { DIR_LEFT, DIR_RIGHT, DIR_DOWN, DIR_UP };
 
 static BOOL (*const sSpinSteps[])(FieldActor *actor, RailTurnWork *work) = {
     FieldActorMovecode_SpinStepTurn,
     FieldActorMovecode_SpinStepWaitTurn,
     FieldActorMovecode_SpinStepWaitInterval,
-    FieldActorMovecode_SpinStepRotateDir,
+    FieldActorMovecode_SpinStepRotateDirection,
 };
 
-static const s32 sDirSet35[] = { DIR_DOWN, DIR_LEFT, DIR_UP, DIR_RIGHT };
+static const s32 sDirectionSet35[] = { DIR_DOWN, DIR_LEFT, DIR_UP, DIR_RIGHT };
 
-static const s32 sDirSet38[] = { DIR_UP, DIR_DOWN, DIR_LEFT, DIR_RIGHT, DIR_NONE };
+static const s32 sDirectionSet38[] = { DIR_UP, DIR_DOWN, DIR_LEFT, DIR_RIGHT, DIR_NONE };
 
-static const s32 sDirSet37[] = { DIR_RIGHT, DIR_DOWN, DIR_LEFT, DIR_UP };
+static const s32 sDirectionSet37[] = { DIR_RIGHT, DIR_DOWN, DIR_LEFT, DIR_UP };
 
-static const s32 sDirSet6[] = { DIR_UP, DIR_DOWN, DIR_RIGHT, DIR_NONE };
+static const s32 sDirectionSet6[] = { DIR_UP, DIR_DOWN, DIR_RIGHT, DIR_NONE };
 
-static const s32 sDirSet8[] = { DIR_DOWN, DIR_LEFT, DIR_RIGHT, DIR_NONE };
+static const s32 sDirectionSet8[] = { DIR_DOWN, DIR_LEFT, DIR_RIGHT, DIR_NONE };
 
-static const s32 sDirSet21[] = { DIR_RIGHT, DIR_DOWN, DIR_UP, DIR_LEFT };
+static const s32 sDirectionSet21[] = { DIR_RIGHT, DIR_DOWN, DIR_UP, DIR_LEFT };
 
-static const s32 sDirSet34[] = { DIR_UP, DIR_RIGHT, DIR_DOWN, DIR_LEFT };
+static const s32 sDirectionSet34[] = { DIR_UP, DIR_RIGHT, DIR_DOWN, DIR_LEFT };
 
-static const s32 sDirSet11[] = { DIR_UP, DIR_DOWN, DIR_LEFT, DIR_RIGHT, DIR_NONE };
+static const s32 sDirectionSet11[] = { DIR_UP, DIR_DOWN, DIR_LEFT, DIR_RIGHT, DIR_NONE };
 
-static const s32 sDirSet28[] = { DIR_LEFT, DIR_RIGHT, DIR_UP, DIR_DOWN };
+static const s32 sDirectionSet28[] = { DIR_LEFT, DIR_RIGHT, DIR_UP, DIR_DOWN };
 
 static BOOL (*const sSwingSteps[])(FieldActor *actor, RailTurnWork *work) = {
     FieldActorMovecode_SwingStepTurn,
     FieldActorMovecode_SwingStepWaitTurn,
     FieldActorMovecode_SwingStepWaitInterval,
-    FieldActorMovecode_SwingStepRotateDir,
+    FieldActorMovecode_SwingStepRotateDirection,
 };
 
 // The directions that each move code turns between, in turn, after the move code and ended by DIR_NONE, for the event
@@ -304,16 +304,16 @@ static const ActorMoveCodePair sPatrolSwapMoveCodes[] = {
     { MOVE_CODE_LIST_END, MOVE_CODE_LIST_END },
 };
 
-static const s32 sDirSet0[] = { DIR_UP, DIR_DOWN, DIR_LEFT, DIR_RIGHT, DIR_NONE };
+static const s32 sDirectionSet0[] = { DIR_UP, DIR_DOWN, DIR_LEFT, DIR_RIGHT, DIR_NONE };
 
-static const s32 sDirSet31[] = { DIR_DOWN, DIR_RIGHT, DIR_UP, DIR_LEFT };
+static const s32 sDirectionSet31[] = { DIR_DOWN, DIR_RIGHT, DIR_UP, DIR_LEFT };
 
 static void FieldActorMovecode_InitTurnRandom(FieldActor *actor, u32 mask) {
     RailWanderWork *work = ClearActorPositionBlock(actor, sizeof(RailWanderWork));
     work->timer = FieldActorMovecode_GetRandomTableEntry(sTurnWaitTimes, -1);
     work->mask = mask;
-    FldAct_SetDrawStatus(actor, DRAW_STATUS_STOP);
-    FldAct_ClearMoving(actor);
+    FieldActor_SetDrawStatus(actor, DRAW_STATUS_STOP);
+    FieldActor_ClearMoving(actor);
 }
 
 void FieldActorMovecode_InitTurnRandomSet0(FieldActor *actor) {
@@ -361,32 +361,32 @@ void FieldActorMovecode_InitTurnRandomSet10(FieldActor *actor) {
 }
 
 void FieldActorMovecode_MoveTurnRandom(FieldActor *actor) {
-    RailWanderWork *work = GetNPCRailPosPtrAddr(actor);
+    RailWanderWork *work = GetNPCRailPositionPtrAddr(actor);
     if (GetActorEvType(actor) == ACTOR_EVENT_TYPE_TRAINER_TURN_ON_B_PRESS) {
-        if (FldAct_IsNearPlayer(actor) == TRUE && FieldActorMovecode_IsBButtonPressed() == TRUE) {
+        if (FieldActor_IsNearPlayer(actor) == TRUE && FieldActorMovecode_IsBButtonPressed() == TRUE) {
             u16 faceDir = GetActorFaceDir(actor);
-            u16 dir = FieldActorMovecode_GetNextDirInRotation(GetActorMoveCode(actor), faceDir);
+            u16 dir = FieldActorMovecode_GetNextDirectionInRotation(GetActorMoveCode(actor), faceDir);
             if (dir != DIR_NONE) {
-                CheckSetActorFaceDir(actor, dir);
+                CheckSetActorFaceDirection(actor, dir);
             }
         }
     } else {
-        u32 dir = FieldActorMovecode_GetDirTowardPlayerInSet(actor, work->mask, DIR_NONE);
+        u32 dir = FieldActorMovecode_GetDirectionTowardPlayerInSet(actor, work->mask, DIR_NONE);
         if (dir != DIR_NONE) {
-            CheckSetActorFaceDir(actor, dir);
+            CheckSetActorFaceDirection(actor, dir);
         } else if (work->pause == 0) {
             work->timer--;
             if (work->timer <= 0) {
                 work->timer = FieldActorMovecode_GetRandomTableEntry(sTurnWaitTimes, -1);
-                dir = FieldActorMovecode_GetRandomDirFromSet(work->mask, DIR_NONE);
-                CheckSetActorFaceDir(actor, dir);
+                dir = FieldActorMovecode_GetRandomDirectionFromSet(work->mask, DIR_NONE);
+                CheckSetActorFaceDirection(actor, dir);
             }
         }
     }
-    SetActorInitialGPosToNowGPos(actor);
+    SetActorInitialGPositionToNowGPosition(actor);
 }
 
-static u16 FieldActorMovecode_GetNextDirInRotation(u16 moveCode, u16 faceDir) {
+static u16 FieldActorMovecode_GetNextDirectionInRotation(u16 moveCode, u16 faceDir) {
     s32 i = 0;
     do {
         if (moveCode == sMoveCodeTurnDirs[i][0]) {
@@ -420,28 +420,28 @@ void FieldActorMovecode_DeleteTurnRandom(FieldActor *actor) {
 }
 
 void FieldActorMovecode_InitWalkRandomSet11(FieldActor *actor) {
-    FieldActorMovecode_InitWalkRandom(actor, ACMD_WALK_8F, 11, WALK_RANDOM_MODE_ANY);
+    FieldActorMovecode_InitWalkRandom(actor, ACTION_COMMAND_WALK_8F, 11, WALK_RANDOM_MODE_ANY);
 }
 
 void FieldActorMovecode_InitWalkRandomSet12(FieldActor *actor) {
-    FieldActorMovecode_InitWalkRandom(actor, ACMD_WALK_8F, 12, WALK_RANDOM_MODE_ANY);
+    FieldActorMovecode_InitWalkRandom(actor, ACTION_COMMAND_WALK_8F, 12, WALK_RANDOM_MODE_ANY);
 }
 
 void FieldActorMovecode_InitWalkRandomSet13(FieldActor *actor) {
-    FieldActorMovecode_InitWalkRandom(actor, ACMD_WALK_8F, 13, WALK_RANDOM_MODE_ANY);
+    FieldActorMovecode_InitWalkRandom(actor, ACTION_COMMAND_WALK_8F, 13, WALK_RANDOM_MODE_ANY);
 }
 
 void FieldActorMovecode_InitWalkRandomSet13Bump(FieldActor *actor) {
-    FieldActorMovecode_InitWalkRandom(actor, ACMD_WALK_8F, 13, WALK_RANDOM_MODE_BUMP);
+    FieldActorMovecode_InitWalkRandom(actor, ACTION_COMMAND_WALK_8F, 13, WALK_RANDOM_MODE_BUMP);
 }
 
-static void FieldActorMovecode_InitWalkRandom(FieldActor *actor, u32 acmdBase, u32 dirMask, u32 mode) {
+static void FieldActorMovecode_InitWalkRandom(FieldActor *actor, u32 actionCommandBase, u32 directionMask, u32 mode) {
     RailWalkWork *work = ClearActorPositionBlock(actor, sizeof(RailWalkWork));
     work->mode = mode;
-    work->acmdBase = acmdBase;
-    work->mask = dirMask;
-    FldAct_SetDrawStatus(actor, DRAW_STATUS_STOP);
-    FldAct_ClearMoving(actor);
+    work->actionCommandBase = actionCommandBase;
+    work->mask = directionMask;
+    FieldActor_SetDrawStatus(actor, DRAW_STATUS_STOP);
+    FieldActor_ClearMoving(actor);
 }
 
 // The steps of the random walk: face the way the actor faces, wait a random time, pick a direction of its set and walk
@@ -455,21 +455,21 @@ enum {
 };
 
 void FieldActorMovecode_MoveWalkRandom(FieldActor *actor) {
-    RailWalkWork *work = GetNPCRailPosPtrAddr(actor);
+    RailWalkWork *work = GetNPCRailPositionPtrAddr(actor);
     u32 dir;
     u32 collision;
     u32 acmd;
     switch (work->state) {
     case WALK_RANDOM_FACE:
-        FldAct_ClearMoving(actor);
-        FldAct_ClearMoveEnd(actor);
+        FieldActor_ClearMoving(actor);
+        FieldActor_ClearMoveEnd(actor);
         dir = GetActorFaceDir(actor);
-        acmd = GetAcmdForDir(dir, ACMD_FACE);
-        FldAct_SetLocalAcmd(actor, acmd);
+        acmd = GetActionCommandForDirection(dir, ACMD_FACE);
+        FieldActor_SetLocalActionCommand(actor, acmd);
         work->state++;
         break;
     case WALK_RANDOM_WAIT_FACE:
-        if (!FieldAcmdTCB_Update(actor)) {
+        if (!FieldActionCommandTCB_Update(actor)) {
             break;
         }
         work->timer = FieldActorMovecode_GetRandomTableEntry(sTurnWaitTimes, -1);
@@ -481,13 +481,13 @@ void FieldActorMovecode_MoveWalkRandom(FieldActor *actor) {
         }
         work->state++;
     case WALK_RANDOM_WALK:
-        dir = FieldActorMovecode_GetRandomDirFromSet(work->mask, DIR_NONE);
+        dir = FieldActorMovecode_GetRandomDirectionFromSet(work->mask, DIR_NONE);
         ChangeActorDirection(actor, dir);
-        if (work->mode == WALK_RANDOM_MODE_IN_RECT && FieldActorMovecode_IsDirInsideMoveRect(actor, dir) == 0) {
+        if (work->mode == WALK_RANDOM_MODE_IN_RECT && FieldActorMovecode_IsDirectionInsideMoveRect(actor, dir) == 0) {
             work->state = WALK_RANDOM_FACE;
             return;
         }
-        collision = ActorRouteCollCheckOneTileInDir(actor, dir);
+        collision = ActorRouteCollCheckOneTileInDirection(actor, dir);
         if (collision != 0) {
             if (work->mode == WALK_RANDOM_MODE_BUMP) {
                 if (collision & 1) {
@@ -499,13 +499,13 @@ void FieldActorMovecode_MoveWalkRandom(FieldActor *actor) {
                 return;
             }
         }
-        acmd = GetAcmdForDir(dir, work->acmdBase);
-        FldAct_SetLocalAcmd(actor, acmd);
-        FldAct_SetMoving(actor);
+        acmd = GetActionCommandForDirection(dir, work->actionCommandBase);
+        FieldActor_SetLocalActionCommand(actor, acmd);
+        FieldActor_SetMoving(actor);
         work->state++;
     case WALK_RANDOM_WAIT_WALK:
-        if (FieldAcmdTCB_Update(actor)) {
-            FldAct_ClearMoving(actor);
+        if (FieldActionCommandTCB_Update(actor)) {
+            FieldActor_ClearMoving(actor);
             work->state = WALK_RANDOM_FACE;
         }
         break;
@@ -516,10 +516,10 @@ void FieldActorMovecode_MoveWalkRandom(FieldActor *actor) {
 
 static void FieldActorMovecode_GetMoveRect(FieldActor *actor, WalkRect *rect) {
     s32 z;
-    s32 x = GetActorDefaultGPosX(actor);
+    s32 x = GetActorDefaultGPositionX(actor);
     s32 w;
     s32 h;
-    z = GetActorDefaultGPosZ(actor);
+    z = GetActorDefaultGPositionZ(actor);
     w = GetActorWalkAreaW(actor);
     h = GetActorWalkAreaH(actor);
     switch (GetActorMoveCode(actor)) {
@@ -574,7 +574,7 @@ static void FieldActorMovecode_GetMoveRect(FieldActor *actor, WalkRect *rect) {
     }
 }
 
-static BOOL FieldActorMovecode_IsDirInsideMoveRect(FieldActor *actor, u32 dir) {
+static BOOL FieldActorMovecode_IsDirectionInsideMoveRect(FieldActor *actor, u32 dir) {
     WalkRect rect;
     s32 x;
     s32 z;
@@ -590,54 +590,54 @@ static BOOL FieldActorMovecode_IsDirInsideMoveRect(FieldActor *actor, u32 dir) {
     return TRUE;
 }
 
-static void FieldActorMovecode_InitFixedDir(FieldActor *actor, u32 dir) {
+static void FieldActorMovecode_InitFixedDirection(FieldActor *actor, u32 dir) {
     RailFaceWork *work = ClearActorPositionBlock(actor, sizeof(RailFaceWork));
     work->dir = dir;
-    FldAct_SetDrawStatus(actor, DRAW_STATUS_STOP);
-    FldAct_ClearMoving(actor);
-    SetActorInitialGPosToNowGPos(actor);
+    FieldActor_SetDrawStatus(actor, DRAW_STATUS_STOP);
+    FieldActor_ClearMoving(actor);
+    SetActorInitialGPositionToNowGPosition(actor);
 }
 
 // The steps of the codes that face one way: face it once, then stay
 enum {
-    FIXED_DIR_FACE,
-    FIXED_DIR_STAY,
+    FIXED_DIRECTION_FACE,
+    FIXED_DIRECTION_STAY,
 };
 
-void FieldActorMovecode_MoveFixedDir(FieldActor *actor) {
-    RailFaceWork *work = GetNPCRailPosPtrAddr(actor);
+void FieldActorMovecode_MoveFixedDirection(FieldActor *actor) {
+    RailFaceWork *work = GetNPCRailPositionPtrAddr(actor);
     switch (work->state) {
-    case FIXED_DIR_FACE:
-        CheckSetActorFaceDir(actor, work->dir);
+    case FIXED_DIRECTION_FACE:
+        CheckSetActorFaceDirection(actor, work->dir);
         work->state++;
         break;
-    case FIXED_DIR_STAY:
+    case FIXED_DIRECTION_STAY:
         break;
     }
 }
 
-void FieldActorMovecode_InitFixedDirUp(FieldActor *actor) {
-    FieldActorMovecode_InitFixedDir(actor, DIR_UP);
+void FieldActorMovecode_InitFixedDirectionUp(FieldActor *actor) {
+    FieldActorMovecode_InitFixedDirection(actor, DIR_UP);
 }
 
-void FieldActorMovecode_InitFixedDirDown(FieldActor *actor) {
-    FieldActorMovecode_InitFixedDir(actor, DIR_DOWN);
+void FieldActorMovecode_InitFixedDirectionDown(FieldActor *actor) {
+    FieldActorMovecode_InitFixedDirection(actor, DIR_DOWN);
 }
 
-void FieldActorMovecode_InitFixedDirLeft(FieldActor *actor) {
-    FieldActorMovecode_InitFixedDir(actor, DIR_LEFT);
+void FieldActorMovecode_InitFixedDirectionLeft(FieldActor *actor) {
+    FieldActorMovecode_InitFixedDirection(actor, DIR_LEFT);
 }
 
-void FieldActorMovecode_InitFixedDirRight(FieldActor *actor) {
-    FieldActorMovecode_InitFixedDir(actor, DIR_RIGHT);
+void FieldActorMovecode_InitFixedDirectionRight(FieldActor *actor) {
+    FieldActorMovecode_InitFixedDirection(actor, DIR_RIGHT);
 }
 
 static void FieldActorMovecode_InitSpin(FieldActor *actor, u32 turn) {
     RailTurnWork *work = ClearActorPositionBlock(actor, sizeof(RailTurnWork));
     work->turn = turn;
-    FldAct_SetDrawStatus(actor, DRAW_STATUS_STOP);
-    FldAct_ClearMoving(actor);
-    SetActorInitialGPosToNowGPos(actor);
+    FieldActor_SetDrawStatus(actor, DRAW_STATUS_STOP);
+    FieldActor_ClearMoving(actor);
+    SetActorInitialGPositionToNowGPosition(actor);
 }
 
 void FieldActorMovecode_InitSpinLeft(FieldActor *actor) {
@@ -649,25 +649,25 @@ void FieldActorMovecode_InitSpinRight(FieldActor *actor) {
 }
 
 void FieldActorMovecode_MoveSpin(FieldActor *actor) {
-    RailTurnWork *work = GetNPCRailPosPtrAddr(actor);
+    RailTurnWork *work = GetNPCRailPositionPtrAddr(actor);
     while (sSpinSteps[work->state](actor, work) == TRUE) {
     }
 }
 
 static BOOL FieldActorMovecode_SpinStepTurn(FieldActor *actor, RailTurnWork *work) {
     u32 acmd;
-    u32 dir = FieldActorMovecode_GetDirTowardPlayerInSet(actor, 0x26, DIR_NONE);
+    u32 dir = FieldActorMovecode_GetDirectionTowardPlayerInSet(actor, 0x26, DIR_NONE);
     if (dir == DIR_NONE) {
         dir = GetActorFaceDir(actor);
     }
-    acmd = GetAcmdForDir(dir, ACMD_FACE);
-    FldAct_SetLocalAcmd(actor, acmd);
+    acmd = GetActionCommandForDirection(dir, ACMD_FACE);
+    FieldActor_SetLocalActionCommand(actor, acmd);
     work->state = 1;
     return TRUE;
 }
 
 static BOOL FieldActorMovecode_SpinStepWaitTurn(FieldActor *actor, RailTurnWork *work) {
-    if (!FieldAcmdTCB_Update(actor)) {
+    if (!FieldActionCommandTCB_Update(actor)) {
         return FALSE;
     }
     if (GetActorEvType(actor) != ACTOR_EVENT_TYPE_TRAINER_TURN_ON_B_PRESS) {
@@ -683,7 +683,7 @@ static BOOL FieldActorMovecode_SpinStepWaitInterval(FieldActor *actor, RailTurnW
             work->count = 0;
             return FALSE;
         }
-        if (!FldAct_IsNearPlayer(actor)) {
+        if (!FieldActor_IsNearPlayer(actor)) {
             return FALSE;
         }
         if (!FieldActorMovecode_IsBButtonPressed()) {
@@ -691,7 +691,7 @@ static BOOL FieldActorMovecode_SpinStepWaitInterval(FieldActor *actor, RailTurnW
         }
         work->count++;
     } else {
-        if (work->count != 0 && FieldActorMovecode_GetDirTowardPlayerInSet(actor, 0x26, DIR_NONE) != DIR_NONE) {
+        if (work->count != 0 && FieldActorMovecode_GetDirectionTowardPlayerInSet(actor, 0x26, DIR_NONE) != DIR_NONE) {
             work->state = 0;
             return TRUE;
         }
@@ -704,7 +704,7 @@ static BOOL FieldActorMovecode_SpinStepWaitInterval(FieldActor *actor, RailTurnW
     return TRUE;
 }
 
-static BOOL FieldActorMovecode_SpinStepRotateDir(FieldActor *actor, RailTurnWork *work) {
+static BOOL FieldActorMovecode_SpinStepRotateDirection(FieldActor *actor, RailTurnWork *work) {
     u32 counterclockwise[5] = { DIR_UP, DIR_LEFT, DIR_DOWN, DIR_RIGHT, DIR_NONE };
     u32 clockwise[5] = { DIR_UP, DIR_RIGHT, DIR_DOWN, DIR_LEFT, DIR_NONE };
     u32 *dirs = counterclockwise;
@@ -723,7 +723,7 @@ static BOOL FieldActorMovecode_SpinStepRotateDir(FieldActor *actor, RailTurnWork
     if (dirs[i] == DIR_NONE) {
         i = 0;
     }
-    CheckSetActorFaceDir(actor, dirs[i]);
+    CheckSetActorFaceDirection(actor, dirs[i]);
     work->state = 0;
     return TRUE;
 }
@@ -733,21 +733,21 @@ void FieldActorMovecode_InitSwing(FieldActor *actor) {
 }
 
 void FieldActorMovecode_MoveSwing(FieldActor *actor) {
-    RailTurnWork *work = GetNPCRailPosPtrAddr(actor);
+    RailTurnWork *work = GetNPCRailPositionPtrAddr(actor);
     while (sSwingSteps[work->state](actor, work) == TRUE) {
     }
 }
 
 static BOOL FieldActorMovecode_SwingStepTurn(FieldActor *actor, RailTurnWork *work) {
     u32 dir = GetActorFaceDir(actor);
-    u32 acmd = GetAcmdForDir(dir, ACMD_FACE);
-    FldAct_SetLocalAcmd(actor, acmd);
+    u32 acmd = GetActionCommandForDirection(dir, ACMD_FACE);
+    FieldActor_SetLocalActionCommand(actor, acmd);
     work->state = 1;
     return TRUE;
 }
 
 static BOOL FieldActorMovecode_SwingStepWaitTurn(FieldActor *actor, RailTurnWork *work) {
-    if (!FieldAcmdTCB_Update(actor)) {
+    if (!FieldActionCommandTCB_Update(actor)) {
         return FALSE;
     }
     work->count = 0;
@@ -764,7 +764,7 @@ static BOOL FieldActorMovecode_SwingStepWaitInterval(FieldActor *actor, RailTurn
     return TRUE;
 }
 
-static BOOL FieldActorMovecode_SwingStepRotateDir(FieldActor *actor, RailTurnWork *work) {
+static BOOL FieldActorMovecode_SwingStepRotateDirection(FieldActor *actor, RailTurnWork *work) {
     u32 counterclockwise[5] = { DIR_UP, DIR_LEFT, DIR_DOWN, DIR_RIGHT, DIR_NONE };
     u32 clockwise[5] = { DIR_UP, DIR_RIGHT, DIR_DOWN, DIR_LEFT, DIR_NONE };
     u32 *dirs = counterclockwise;
@@ -783,8 +783,8 @@ static BOOL FieldActorMovecode_SwingStepRotateDir(FieldActor *actor, RailTurnWor
     if (dirs[i] == DIR_NONE) {
         i = 0;
     }
-    CheckSetActorFaceDir(actor, dirs[i]);
-    if (GetActorFaceDir(actor) == GetDefaultActorDir(actor)) {
+    CheckSetActorFaceDirection(actor, dirs[i]);
+    if (GetActorFaceDir(actor) == GetDefaultActorDirection(actor)) {
         work->turn = GetInverseDirection(work->turn);
     }
     work->state = 0;
@@ -792,7 +792,7 @@ static BOOL FieldActorMovecode_SwingStepRotateDir(FieldActor *actor, RailTurnWor
 }
 
 static BOOL (*const sBackForthSteps[])(FieldActor *actor, RailPaceWork *work) = {
-    FieldActorMovecode_BackForthStepFaceDir,
+    FieldActorMovecode_BackForthStepFaceDirection,
     FieldActorMovecode_BackForthStepWalk,
     FieldActorMovecode_BackForthStepWaitWalk,
 };
@@ -814,14 +814,17 @@ static const u32 sPlayerSightMoveCodes[] = {
     MOVE_CODE_LIST_END,
 };
 
-static const ActorDirTableEntry sDirSets[] = {
-    { 0, sDirSet0 },   { 1, sDirSet1 },   { 2, sDirSet2 },   { 3, sDirSet3 },   { 4, sDirSet4 },   { 5, sDirSet5 },
-    { 6, sDirSet6 },   { 7, sDirSet7 },   { 8, sDirSet8 },   { 9, sDirSet9 },   { 10, sDirSet10 }, { 11, sDirSet11 },
-    { 12, sDirSet12 }, { 13, sDirSet13 }, { 14, sDirSet14 }, { 15, sDirSet15 }, { 16, sDirSet16 }, { 17, sDirSet17 },
-    { 18, sDirSet18 }, { 19, sDirSet19 }, { 20, sDirSet20 }, { 21, sDirSet21 }, { 22, sDirSet22 }, { 23, sDirSet23 },
-    { 24, sDirSet24 }, { 25, sDirSet25 }, { 26, sDirSet26 }, { 27, sDirSet27 }, { 28, sDirSet28 }, { 29, sDirSet29 },
-    { 30, sDirSet30 }, { 31, sDirSet31 }, { 32, sDirSet32 }, { 33, sDirSet33 }, { 34, sDirSet34 }, { 35, sDirSet35 },
-    { 36, sDirSet36 }, { 37, sDirSet37 }, { 38, sDirSet38 }, { 0x27, NULL },
+static const ActorDirectionTableEntry sDirectionSets[] = {
+    { 0, sDirectionSet0 },   { 1, sDirectionSet1 },   { 2, sDirectionSet2 },   { 3, sDirectionSet3 },
+    { 4, sDirectionSet4 },   { 5, sDirectionSet5 },   { 6, sDirectionSet6 },   { 7, sDirectionSet7 },
+    { 8, sDirectionSet8 },   { 9, sDirectionSet9 },   { 10, sDirectionSet10 }, { 11, sDirectionSet11 },
+    { 12, sDirectionSet12 }, { 13, sDirectionSet13 }, { 14, sDirectionSet14 }, { 15, sDirectionSet15 },
+    { 16, sDirectionSet16 }, { 17, sDirectionSet17 }, { 18, sDirectionSet18 }, { 19, sDirectionSet19 },
+    { 20, sDirectionSet20 }, { 21, sDirectionSet21 }, { 22, sDirectionSet22 }, { 23, sDirectionSet23 },
+    { 24, sDirectionSet24 }, { 25, sDirectionSet25 }, { 26, sDirectionSet26 }, { 27, sDirectionSet27 },
+    { 28, sDirectionSet28 }, { 29, sDirectionSet29 }, { 30, sDirectionSet30 }, { 31, sDirectionSet31 },
+    { 32, sDirectionSet32 }, { 33, sDirectionSet33 }, { 34, sDirectionSet34 }, { 35, sDirectionSet35 },
+    { 36, sDirectionSet36 }, { 37, sDirectionSet37 }, { 38, sDirectionSet38 }, { 0x27, NULL },
 };
 
 void FieldActorMovecode_InitBackForth(FieldActor *actor) {
@@ -832,19 +835,19 @@ void FieldActorMovecode_InitBackForth(FieldActor *actor) {
 }
 
 void FieldActorMovecode_MoveBackForth(FieldActor *actor) {
-    RailPaceWork *work = GetNPCRailPosPtrAddr(actor);
+    RailPaceWork *work = GetNPCRailPositionPtrAddr(actor);
     while (sBackForthSteps[work->state](actor, work) == TRUE) {
     }
 }
 
-static BOOL FieldActorMovecode_BackForthStepFaceDir(FieldActor *actor, RailPaceWork *work) {
-    u32 dir = GetDefaultActorDir(actor);
+static BOOL FieldActorMovecode_BackForthStepFaceDirection(FieldActor *actor, RailPaceWork *work) {
+    u32 dir = GetDefaultActorDirection(actor);
     if (work->flip == 1) {
         dir = GetInverseDirection((u16)dir);
     }
-    SetActorMotionDir(actor, dir);
+    SetActorMotionDirection(actor, dir);
     if (FieldActorMovecode_IsMirrorEventType(actor) == 0) {
-        CheckSetActorFaceDir(actor, dir);
+        CheckSetActorFaceDirection(actor, dir);
     }
     work->state = 1;
     return TRUE;
@@ -853,53 +856,53 @@ static BOOL FieldActorMovecode_BackForthStepFaceDir(FieldActor *actor, RailPaceW
 static BOOL FieldActorMovecode_BackForthStepWalk(FieldActor *actor, RailPaceWork *work) {
     u32 collision;
     u32 dir;
-    u32 acmdBase;
+    u32 actionCommandBase;
     if (FieldActorMovecode_UpdateTriggerWait(actor, &work->wait) == 0) {
         return FALSE;
     }
     if (work->flip != 0) {
-        s32 defaultX = GetActorDefaultGPosX(actor);
-        s32 defaultZ = GetActorDefaultGPosZ(actor);
+        s32 defaultX = GetActorDefaultGPositionX(actor);
+        s32 defaultZ = GetActorDefaultGPositionZ(actor);
         s32 x = GetGPosX(actor);
         s32 z = GetGPosZ(actor);
         if (defaultX == x && defaultZ == z) {
-            dir = GetInverseDirection(GetActorMotionDir(actor));
-            SetActorMotionDir(actor, dir);
+            dir = GetInverseDirection(GetActorMotionDirection(actor));
+            SetActorMotionDirection(actor, dir);
             if (FieldActorMovecode_IsMirrorEventType(actor) == 0) {
-                CheckSetActorFaceDir(actor, dir);
+                CheckSetActorFaceDirection(actor, dir);
             }
             work->flip = 0;
         }
     }
-    dir = GetActorMotionDir(actor);
-    collision = ActorRouteCollCheckOneTileInDir(actor, dir);
+    dir = GetActorMotionDirection(actor);
+    collision = ActorRouteCollCheckOneTileInDirection(actor, dir);
     if (collision & 1) {
         work->flip = 1;
         dir = GetInverseDirection((u16)dir);
-        collision = ActorRouteCollCheckOneTileInDir(actor, dir);
+        collision = ActorRouteCollCheckOneTileInDirection(actor, dir);
     }
-    acmdBase = ACMD_WALK_8F;
+    actionCommandBase = ACTION_COMMAND_WALK_8F;
     if (FieldActorMovecode_IsDashEventType(actor) != 0) {
-        if (FieldActorMovecode_IsBButtonHeld() == TRUE && FldAct_IsNearPlayer(actor) == TRUE) {
-            acmdBase = ACMD_WALK_4F;
+        if (FieldActorMovecode_IsBButtonHeld() == TRUE && FieldActor_IsNearPlayer(actor) == TRUE) {
+            actionCommandBase = ACTION_COMMAND_WALK_4F;
         }
     }
     if (collision != 0) {
-        acmdBase = ACMD_STAY_WALK_8F;
+        actionCommandBase = ACTION_COMMAND_STAY_WALK_8F;
     }
-    u32 acmd = GetAcmdForDir(dir, acmdBase);
-    FldAct_SetLocalAcmd(actor, acmd);
+    u32 acmd = GetActionCommandForDirection(dir, actionCommandBase);
+    FieldActor_SetLocalActionCommand(actor, acmd);
     if (FieldActorMovecode_IsMirrorEventType(actor) == TRUE) {
         FieldActorMovecode_StartMirrorTurn(actor, &work->face);
     }
-    FldAct_SetMoving(actor);
+    FieldActor_SetMoving(actor);
     work->state = 2;
     return TRUE;
 }
 
 static BOOL FieldActorMovecode_BackForthStepWaitWalk(FieldActor *actor, RailPaceWork *work) {
-    if (FieldAcmdTCB_Update(actor) == TRUE) {
-        FldAct_ClearMoving(actor);
+    if (FieldActionCommandTCB_Update(actor) == TRUE) {
+        FieldActor_ClearMoving(actor);
         if (FieldActorMovecode_IsMirrorEventType(actor) == TRUE) {
             FieldActorMovecode_EndMirrorTurn(actor, &work->face);
         }
@@ -983,7 +986,7 @@ void FieldActorMovecode_InitRoutePatrolSet29(FieldActor *actor) {
 }
 
 void FieldActorMovecode_MoveRoutePatrol(FieldActor *actor) {
-    ActorRoundWork *work = GetNPCRailPosPtrAddr(actor);
+    ActorRoundWork *work = GetNPCRailPositionPtrAddr(actor);
 
     while (sRoutePatrolSteps[work->state](actor, work) == TRUE) {
     }
@@ -997,63 +1000,63 @@ static BOOL FieldActorMovecode_RoutePatrolStepWalk(FieldActor *actor, ActorRound
     if (!FieldActorMovecode_UpdateTriggerWait(actor, &work->wait)) {
         return FALSE;
     }
-    if (work->dirIdx == work->limit) {
+    if (work->directionIdx == work->limit) {
         if (work->axis == 0) {
-            if (GetActorDefaultGPosX(actor) == GetGPosX(actor)) {
-                work->dirIdx++;
+            if (GetActorDefaultGPositionX(actor) == GetGPosX(actor)) {
+                work->directionIdx++;
             }
-        } else if (GetActorDefaultGPosZ(actor) == GetGPosZ(actor)) {
-            work->dirIdx++;
+        } else if (GetActorDefaultGPositionZ(actor) == GetGPosZ(actor)) {
+            work->directionIdx++;
         }
     }
-    if (work->dirIdx == 3) {
-        s16 defaultX = GetActorDefaultGPosX(actor);
-        s16 defaultZ = GetActorDefaultGPosZ(actor);
+    if (work->directionIdx == 3) {
+        s16 defaultX = GetActorDefaultGPositionX(actor);
+        s16 defaultZ = GetActorDefaultGPositionZ(actor);
         s16 x = GetGPosX(actor);
         s16 z = GetGPosZ(actor);
 
         if (defaultX == x && defaultZ == z) {
-            work->dirIdx = 0;
+            work->directionIdx = 0;
         }
     }
-    dirs = FieldActorMovecode_GetDirSet(work->dirTable);
-    dir = dirs[work->dirIdx];
-    SetActorMotionDir(actor, dir);
+    dirs = FieldActorMovecode_GetDirectionSet(work->directionTable);
+    dir = dirs[work->directionIdx];
+    SetActorMotionDirection(actor, dir);
     if (FieldActorMovecode_IsMirrorEventType(actor) == FALSE) {
-        CheckSetActorFaceDir(actor, dir);
+        CheckSetActorFaceDirection(actor, dir);
     }
-    blocked = ActorRouteCollCheckOneTileInDir(actor, dir);
+    blocked = ActorRouteCollCheckOneTileInDirection(actor, dir);
     if (blocked & 1) {
-        work->dirIdx++;
-        dir = dirs[work->dirIdx];
-        SetActorMotionDir(actor, dir);
+        work->directionIdx++;
+        dir = dirs[work->directionIdx];
+        SetActorMotionDirection(actor, dir);
         if (FieldActorMovecode_IsMirrorEventType(actor) == FALSE) {
-            CheckSetActorFaceDir(actor, dir);
+            CheckSetActorFaceDirection(actor, dir);
         }
-        blocked = ActorRouteCollCheckOneTileInDir(actor, dir);
+        blocked = ActorRouteCollCheckOneTileInDirection(actor, dir);
     }
     u32 speed = 12;
 
     if (FieldActorMovecode_IsDashEventType(actor)) {
-        if (FieldActorMovecode_IsBButtonHeld() == TRUE && FldAct_IsNearPlayer(actor) == TRUE) {
+        if (FieldActorMovecode_IsBButtonHeld() == TRUE && FieldActor_IsNearPlayer(actor) == TRUE) {
             speed = 16;
         }
     }
     if (blocked) {
         speed = 32;
     }
-    StartDirAcmd(actor, dir, speed);
+    StartDirectionActionCommand(actor, dir, speed);
     if (FieldActorMovecode_IsMirrorEventType(actor) == TRUE) {
         FieldActorMovecode_StartMirrorTurn(actor, &work->face);
     }
-    FldAct_SetMoving(actor);
+    FieldActor_SetMoving(actor);
     work->state = 1;
     return TRUE;
 }
 
 static BOOL FieldActorMovecode_RoutePatrolStepWaitWalk(FieldActor *actor, ActorRoundWork *work) {
-    if (FieldAcmdTCB_Update(actor) == TRUE) {
-        FldAct_ClearMoving(actor);
+    if (FieldActionCommandTCB_Update(actor) == TRUE) {
+        FieldActor_ClearMoving(actor);
         if (FieldActorMovecode_IsMirrorEventType(actor) == TRUE) {
             FieldActorMovecode_EndMirrorTurn(actor, &work->face);
         }
@@ -1062,12 +1065,12 @@ static BOOL FieldActorMovecode_RoutePatrolStepWaitWalk(FieldActor *actor, ActorR
     return FALSE;
 }
 
-static void FieldActorMovecode_InitRoutePatrolSwap(FieldActor *actor, u32 limit, u32 axis, u32 dirTable) {
+static void FieldActorMovecode_InitRoutePatrolSwap(FieldActor *actor, u32 limit, u32 axis, u32 directionTable) {
     ActorRoundWork *work = ClearActorPositionBlock(actor, 12);
 
     work->limit = limit;
     work->axis = axis;
-    work->dirTable = dirTable;
+    work->directionTable = directionTable;
     if (FieldActorMovecode_IsMirrorEventType(actor) == TRUE) {
         FieldActorMovecode_InitMirrorSide(actor, &work->face);
     }
@@ -1106,7 +1109,7 @@ void FieldActorMovecode_InitRoutePatrolSwapSet37(FieldActor *actor) {
 }
 
 void FieldActorMovecode_MoveRoutePatrolSwap(FieldActor *actor) {
-    ActorPatrolWork *work = GetNPCRailPosPtrAddr(actor);
+    ActorPatrolWork *work = GetNPCRailPositionPtrAddr(actor);
 
     while (sRoutePatrolSwapSteps[work->state](actor, work) == TRUE) {
     }
@@ -1114,12 +1117,12 @@ void FieldActorMovecode_MoveRoutePatrolSwap(FieldActor *actor) {
 
 static void FieldActorMovecode_AdvanceRouteIndex(ActorPatrolWork *work) {
     if (work->reverse == TRUE) {
-        work->dirIdx--;
-        if (work->dirIdx < 0) {
-            work->dirIdx = 3;
+        work->directionIdx--;
+        if (work->directionIdx < 0) {
+            work->directionIdx = 3;
         }
     } else {
-        work->dirIdx++;
+        work->directionIdx++;
     }
 }
 
@@ -1128,8 +1131,8 @@ static BOOL FieldActorMovecode_RoutePatrolSwapStepLookForPlayer(FieldActor *acto
         u16 dir = GetActorFaceDir(actor);
 
         if (EventTrainerEyeSub_GetPlayerDistance(actor, dir, GetActorUserParam(actor, 0), NULL) != -1) {
-            FldAct_SetLocalAcmd(actor, GetAcmdForDir(dir, 0x30));
-            FldAct_SetMoving(actor);
+            FieldActor_SetLocalActionCommand(actor, GetActionCommandForDirection(dir, 0x30));
+            FieldActor_SetMoving(actor);
             work->state = 1;
             return TRUE;
         }
@@ -1139,7 +1142,7 @@ static BOOL FieldActorMovecode_RoutePatrolSwapStepLookForPlayer(FieldActor *acto
 }
 
 static BOOL FieldActorMovecode_RoutePatrolSwapStepSwapMoveCode(FieldActor *actor, ActorPatrolWork *work) {
-    if (FieldAcmdTCB_Update(actor) == TRUE) {
+    if (FieldActionCommandTCB_Update(actor) == TRUE) {
         u16 other = MOVE_CODE_LIST_END;
         u16 moveCode = GetActorMoveCode(actor);
         const ActorMoveCodePair *pair;
@@ -1151,14 +1154,14 @@ static BOOL FieldActorMovecode_RoutePatrolSwapStepSwapMoveCode(FieldActor *actor
                 other = pair->first;
             }
             if (other != MOVE_CODE_LIST_END) {
-                s32 dirIdx = 4 - (work->dirIdx + 1);
+                s32 directionIdx = 4 - (work->directionIdx + 1);
 
                 ChangeActorMoveCodeSeq(actor, other);
-                work->dirIdx = dirIdx;
+                work->directionIdx = directionIdx;
                 break;
             }
         }
-        FldAct_ClearMoving(actor);
+        FieldActor_ClearMoving(actor);
         work->state = 2;
     }
     return FALSE;
@@ -1172,63 +1175,63 @@ static BOOL FieldActorMovecode_RoutePatrolSwapStepWalk(FieldActor *actor, ActorP
     if (!FieldActorMovecode_UpdateTriggerWait(actor, &work->wait)) {
         return FALSE;
     }
-    if (work->dirIdx == work->limit) {
+    if (work->directionIdx == work->limit) {
         if (work->axis == 0) {
-            if (GetActorDefaultGPosX(actor) == GetGPosX(actor)) {
+            if (GetActorDefaultGPositionX(actor) == GetGPosX(actor)) {
                 FieldActorMovecode_AdvanceRouteIndex(work);
             }
-        } else if (GetActorDefaultGPosZ(actor) == GetGPosZ(actor)) {
+        } else if (GetActorDefaultGPositionZ(actor) == GetGPosZ(actor)) {
             FieldActorMovecode_AdvanceRouteIndex(work);
         }
     }
-    if (work->dirIdx == 3) {
-        s16 defaultX = GetActorDefaultGPosX(actor);
-        s16 defaultZ = GetActorDefaultGPosZ(actor);
+    if (work->directionIdx == 3) {
+        s16 defaultX = GetActorDefaultGPositionX(actor);
+        s16 defaultZ = GetActorDefaultGPositionZ(actor);
         s16 x = GetGPosX(actor);
         s16 z = GetGPosZ(actor);
 
         if (defaultX == x && defaultZ == z) {
-            work->dirIdx = 0;
+            work->directionIdx = 0;
         }
     }
-    dirs = FieldActorMovecode_GetDirSet(work->dirTable);
-    dir = dirs[work->dirIdx];
-    SetActorMotionDir(actor, dir);
+    dirs = FieldActorMovecode_GetDirectionSet(work->directionTable);
+    dir = dirs[work->directionIdx];
+    SetActorMotionDirection(actor, dir);
     if (FieldActorMovecode_IsMirrorEventType(actor) == FALSE) {
-        CheckSetActorFaceDir(actor, dir);
+        CheckSetActorFaceDirection(actor, dir);
     }
-    blocked = ActorRouteCollCheckOneTileInDir(actor, dir);
+    blocked = ActorRouteCollCheckOneTileInDirection(actor, dir);
     if (blocked & 1) {
         FieldActorMovecode_AdvanceRouteIndex(work);
-        dir = dirs[work->dirIdx];
-        SetActorMotionDir(actor, dir);
+        dir = dirs[work->directionIdx];
+        SetActorMotionDirection(actor, dir);
         if (FieldActorMovecode_IsMirrorEventType(actor) == FALSE) {
-            CheckSetActorFaceDir(actor, dir);
+            CheckSetActorFaceDirection(actor, dir);
         }
-        blocked = ActorRouteCollCheckOneTileInDir(actor, dir);
+        blocked = ActorRouteCollCheckOneTileInDirection(actor, dir);
     }
     u32 speed = 12;
 
     if (FieldActorMovecode_IsDashEventType(actor)) {
-        if (FieldActorMovecode_IsBButtonHeld() == TRUE && FldAct_IsNearPlayer(actor) == TRUE) {
+        if (FieldActorMovecode_IsBButtonHeld() == TRUE && FieldActor_IsNearPlayer(actor) == TRUE) {
             speed = 16;
         }
     }
     if (blocked) {
         speed = 32;
     }
-    StartDirAcmd(actor, dir, speed);
+    StartDirectionActionCommand(actor, dir, speed);
     if (FieldActorMovecode_IsMirrorEventType(actor) == TRUE) {
         FieldActorMovecode_StartMirrorTurn(actor, &work->face);
     }
-    FldAct_SetMoving(actor);
+    FieldActor_SetMoving(actor);
     work->state = 3;
     return TRUE;
 }
 
 static BOOL FieldActorMovecode_RoutePatrolSwapStepWaitWalk(FieldActor *actor, ActorPatrolWork *work) {
-    if (FieldAcmdTCB_Update(actor) == TRUE) {
-        FldAct_ClearMoving(actor);
+    if (FieldActionCommandTCB_Update(actor) == TRUE) {
+        FieldActor_ClearMoving(actor);
         if (FieldActorMovecode_IsMirrorEventType(actor) == TRUE) {
             FieldActorMovecode_EndMirrorTurn(actor, &work->face);
         }
@@ -1248,15 +1251,15 @@ static BOOL FieldActorMovecode_IsPlayerWalking(FieldActor *actor) {
     FieldActor *player = FindPlayerFieldActor(GetActorMModelSystem(actor));
 
     if (player != NULL) {
-        switch (FldAct_GetAcmd(player)) {
-        case ACMD_DASH + DIR_UP:
-        case ACMD_DASH + DIR_DOWN:
-        case ACMD_DASH + DIR_LEFT:
-        case ACMD_DASH + DIR_RIGHT:
-        case ACMD_DASH_UPHILL + DIR_UP:
-        case ACMD_DASH_UPHILL + DIR_DOWN:
-        case ACMD_DASH_UPHILL + DIR_LEFT:
-        case ACMD_DASH_UPHILL + DIR_RIGHT:
+        switch (FieldActor_GetActionCommand(player)) {
+        case ACTION_COMMAND_DASH + DIR_UP:
+        case ACTION_COMMAND_DASH + DIR_DOWN:
+        case ACTION_COMMAND_DASH + DIR_LEFT:
+        case ACTION_COMMAND_DASH + DIR_RIGHT:
+        case ACTION_COMMAND_DASH_UPHILL + DIR_UP:
+        case ACTION_COMMAND_DASH_UPHILL + DIR_DOWN:
+        case ACTION_COMMAND_DASH_UPHILL + DIR_LEFT:
+        case ACTION_COMMAND_DASH_UPHILL + DIR_RIGHT:
             return TRUE;
         }
     }
@@ -1283,14 +1286,14 @@ static s32 FieldActorMovecode_GetRandomTableEntry(const s32 *list, u32 end) {
     return list[GFL_RandomLC(FieldActorMovecode_FindTableEnd(list, end))];
 }
 
-static s32 FieldActorMovecode_GetRandomDirFromSet(u32 index, u32 end) {
-    const s32 *list = FieldActorMovecode_GetDirSet(index);
+static s32 FieldActorMovecode_GetRandomDirectionFromSet(u32 index, u32 end) {
+    const s32 *list = FieldActorMovecode_GetDirectionSet(index);
 
     return list[GFL_RandomLC(FieldActorMovecode_FindTableEnd(list, end))];
 }
 
-static const s32 *FieldActorMovecode_GetDirSet(u32 index) {
-    const ActorDirTableEntry *entry = sDirSets;
+static const s32 *FieldActorMovecode_GetDirectionSet(u32 index) {
+    const ActorDirectionTableEntry *entry = sDirectionSets;
 
     for (; entry->key != 0x27; entry++) {
         if (entry->key == index) {
@@ -1300,7 +1303,7 @@ static const s32 *FieldActorMovecode_GetDirSet(u32 index) {
     return NULL;
 }
 
-static u32 FieldActorMovecode_GetSightDirToPlayer(FieldActor *actor) {
+static u32 FieldActorMovecode_GetSightDirectionToPlayer(FieldActor *actor) {
     FieldActor *player;
     s32 range;
     s32 playerX;
@@ -1335,7 +1338,7 @@ static u32 FieldActorMovecode_GetSightDirToPlayer(FieldActor *actor) {
     if (player == NULL) {
         return DIR_NONE;
     }
-    if (FldAct_GetGPosY(player) != FldAct_GetGPosY(actor)) {
+    if (FieldActor_GetGPositionY(player) != FieldActor_GetGPositionY(actor)) {
         return DIR_NONE;
     }
     playerX = GetGPosX(player);
@@ -1353,8 +1356,8 @@ static u32 FieldActorMovecode_GetSightDirToPlayer(FieldActor *actor) {
     return DIR_NONE;
 }
 
-static u32 FieldActorMovecode_GetDirTowardPlayerInSet(FieldActor *actor, u32 index, u32 end) {
-    const s32 *dirs = FieldActorMovecode_GetDirSet(index);
+static u32 FieldActorMovecode_GetDirectionTowardPlayerInSet(FieldActor *actor, u32 index, u32 end) {
+    const s32 *dirs = FieldActorMovecode_GetDirectionSet(index);
     s32 count = FieldActorMovecode_FindTableEnd(dirs, end);
     FieldActor *player;
     s32 actorX;
@@ -1362,14 +1365,14 @@ static u32 FieldActorMovecode_GetDirTowardPlayerInSet(FieldActor *actor, u32 ind
     s32 playerX;
     s32 playerZ;
     s32 dirX;
-    s32 dirZ;
+    s32 directionZ;
     s32 dir;
     s32 i;
 
     if (count == 1) {
         return DIR_NONE;
     }
-    dir = FieldActorMovecode_GetSightDirToPlayer(actor);
+    dir = FieldActorMovecode_GetSightDirectionToPlayer(actor);
     if (dir == DIR_NONE) {
         return dir;
     }
@@ -1382,7 +1385,7 @@ static u32 FieldActorMovecode_GetDirTowardPlayerInSet(FieldActor *actor, u32 ind
     } while (i < count);
     player = FindPlayerFieldActor(GetActorMModelSystem(actor));
     dirX = DIR_NONE;
-    dirZ = DIR_NONE;
+    directionZ = DIR_NONE;
     actorX = GetGPosX(actor);
     actorZ = GetGPosZ(actor);
     playerX = GetGPosX(player);
@@ -1393,19 +1396,19 @@ static u32 FieldActorMovecode_GetDirTowardPlayerInSet(FieldActor *actor, u32 ind
         dirX = DIR_RIGHT;
     }
     if (actorZ > playerZ) {
-        dirZ = DIR_UP;
+        directionZ = DIR_UP;
     } else if (actorZ < playerZ) {
-        dirZ = DIR_DOWN;
+        directionZ = DIR_DOWN;
     }
     i = 0;
     if (dirX == DIR_NONE) {
         do {
-            if (dirZ == dirs[i]) {
-                return dirZ;
+            if (directionZ == dirs[i]) {
+                return directionZ;
             }
             i++;
         } while (i < count);
-    } else if (dirZ == DIR_NONE) {
+    } else if (directionZ == DIR_NONE) {
         do {
             if (dirX == dirs[i]) {
                 return dirX;
@@ -1417,8 +1420,8 @@ static u32 FieldActorMovecode_GetDirTowardPlayerInSet(FieldActor *actor, u32 ind
             if (dirX == dirs[i]) {
                 return dirX;
             }
-            if (dirZ == dirs[i]) {
-                return dirZ;
+            if (directionZ == dirs[i]) {
+                return directionZ;
             }
             i++;
         } while (i < count);
@@ -1431,7 +1434,7 @@ static BOOL FieldActorMovecode_UpdateTriggerWait(FieldActor *actor, u8 *wait) {
         return TRUE;
     }
     if (*wait == 0) {
-        if (!FldAct_IsNearPlayer(actor)) {
+        if (!FieldActor_IsNearPlayer(actor)) {
             return FALSE;
         }
         if (!FieldActorMovecode_IsBButtonPressed()) {
@@ -1482,7 +1485,7 @@ static void FieldActorMovecode_InitMirrorSide(FieldActor *actor, ActorFaceMemory
 static void FieldActorMovecode_StartMirrorTurn(FieldActor *actor, ActorFaceMemory *face) {
     u16 dir = GetActorFaceDir(actor);
     s32 i;
-    s32 nextDir;
+    s32 nextDirection;
 
     i = 0;
     while (i < 4 && dir != sMirrorTurnOrders[face->row][i]) {
@@ -1491,13 +1494,13 @@ static void FieldActorMovecode_StartMirrorTurn(FieldActor *actor, ActorFaceMemor
     i++;
     face->dir = dir;
     i %= 4;
-    nextDir = sMirrorTurnOrders[face->row][i];
+    nextDirection = sMirrorTurnOrders[face->row][i];
     if (CheckActorFlag(actor, ACTOR_FLAG_FACE_DIR_LOCK)) {
         face->hadFlag8 = 1;
     } else {
         face->hadFlag8 = 0;
     }
-    CheckSetActorFaceDir(actor, nextDir);
+    CheckSetActorFaceDirection(actor, nextDirection);
     SetActorFlag(actor, ACTOR_FLAG_FACE_DIR_LOCK);
 }
 

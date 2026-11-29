@@ -45,7 +45,7 @@ struct GtsNegoMessage {
     MsgData *msgData;
     WordSet *wordSet;
     Font *font;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     StrBuf *messageStrbuf;
     StrBuf *formatStrbuf;
     // The labels of the search's settings
@@ -118,7 +118,7 @@ GtsNegoMessage *GtsNegoMessage_Create(HeapID heapId, u32 bank) {
     msg->tcbManager = GFL_TCBExMgrCreate(msg->heapId, msg->heapId, 1, 0);
     msg->printQueue = PrintQueue_CreateDefault(msg->heapId);
     msg->messageStrbuf = GFL_StrBufCreate(240, msg->heapId);
-    msg->strbuf = GFL_StrBufCreate(240, msg->heapId);
+    msg->stringBuffer = GFL_StrBufCreate(240, msg->heapId);
     msg->formatStrbuf = GFL_StrBufCreate(240, msg->heapId);
     msg->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, msg->heapId);
     msg->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, bank, msg->heapId);
@@ -152,7 +152,7 @@ void GtsNegoMessage_Free(GtsNegoMessage *msg) {
     GFL_TextRndResetColorIndexLUT();
     GFL_MsgDataFree(msg->msgData);
     GFL_FontFree(msg->font);
-    GFL_StrBufFree(msg->strbuf);
+    GFL_StrBufFree(msg->stringBuffer);
     GFL_StrBufFree(msg->messageStrbuf);
     GFL_StrBufFree(msg->formatStrbuf);
     GtsNegoMessage_FreePMSDraw(msg);
@@ -230,14 +230,14 @@ void GtsNegoMessage_Print(GtsNegoMessage *msg, u32 msgNo) {
 void GtsNegoMessage_PrintShort(GtsNegoMessage *msg, u32 msgNo) {
     BmpWin *window;
 
-    GFL_MsgDataLoadStrbuf(msg->msgData, msgNo, msg->strbuf);
+    GFL_MsgDataLoadStrbuf(msg->msgData, msgNo, msg->stringBuffer);
     if (msg->messageWin == NULL) {
         msg->messageWin = BmpWin_CreateDynamic(1, 1, 21, 30, 2, 11, TRUE);
     }
     window = msg->messageWin;
     GFL_BitmapFill(BmpWin_GetBitmap(window), 15);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 0, 0, msg->strbuf, msg->font);
+    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 0, 0, msg->stringBuffer, msg->font);
     BmpWin_DrawFrame(window, WINFRAME_TRANSFER_VBLANK, msg->mainFrameChars, 12);
     BmpWin_FlushChar(window);
     BmpWin_FlushMap(window);
@@ -333,8 +333,8 @@ int GtsNegoMessage_AddLabel(GtsNegoMessage *msg, u32 msgNo, int x, int y, int wi
             msg->labels[i] = BmpWin_CreateDynamic(bg, x, y, width, 2, 11, TRUE);
             window = msg->labels[i];
             GFL_BitmapFill(BmpWin_GetBitmap(window), 0);
-            GFL_MsgDataLoadStrbuf(msg->msgData, msgNo, msg->strbuf);
-            GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 2, 2, msg->strbuf, msg->font);
+            GFL_MsgDataLoadStrbuf(msg->msgData, msgNo, msg->stringBuffer);
+            GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 2, 2, msg->stringBuffer, msg->font);
             BmpWin_FlushChar(window);
             BmpWin_FlushMap(window);
             return i;
@@ -352,8 +352,8 @@ void GtsNegoMessage_SetLabel(GtsNegoMessage *msg, u32 msgNo, int label) {
 
     if (window != NULL) {
         GFL_BitmapFill(BmpWin_GetBitmap(window), 0);
-        GFL_MsgDataLoadStrbuf(msg->msgData, msgNo, msg->strbuf);
-        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 2, 2, msg->strbuf, msg->font);
+        GFL_MsgDataLoadStrbuf(msg->msgData, msgNo, msg->stringBuffer);
+        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 2, 2, msg->stringBuffer, msg->font);
         BmpWin_FlushChar(window);
     }
 }
@@ -436,14 +436,14 @@ AppTaskMenuWin *GtsNegoMessage_CreateButton(GtsNegoMessage *msg, u32 msgNo) {
 void GtsNegoMessage_PrintHeading(GtsNegoMessage *msg, u32 msgNo) {
     BmpWin *window;
 
-    GFL_MsgDataLoadStrbuf(msg->msgData, msgNo, msg->strbuf);
+    GFL_MsgDataLoadStrbuf(msg->msgData, msgNo, msg->stringBuffer);
     if (msg->headingWin == NULL) {
         msg->headingWin = BmpWin_CreateDynamic(1, 1, 13, 14, 3, 4, TRUE);
     }
     window = msg->headingWin;
     GFL_BitmapFill(BmpWin_GetBitmap(window), 0);
     GFL_TextRndUpdateColorIndexLUT(15, 14, 0);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 2, 3, msg->strbuf, msg->font);
+    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 2, 3, msg->stringBuffer, msg->font);
     BmpWin_FlushChar(window);
     BmpWin_FlushMap(window);
 }
@@ -465,14 +465,14 @@ void GtsNegoMessage_PrintLocation(GtsNegoMessage *msg, PlayerInfo *partner) {
         loadCountryAreaToStrbuf(msg->wordSet, 1, 0, 0);
     }
     GFL_MsgDataLoadStrbuf(msg->msgData, GtsNegotiation_Text_Empty_3, msg->formatStrbuf);
-    GFL_WordSetFormatStrbuf(msg->wordSet, msg->strbuf, msg->formatStrbuf);
+    GFL_WordSetFormatStrbuf(msg->wordSet, msg->stringBuffer, msg->formatStrbuf);
     if (msg->locationWin == NULL) {
         msg->locationWin = BmpWin_CreateDynamic(1, 1, 15, 30, 5, 11, TRUE);
     }
     window = msg->locationWin;
     GFL_BitmapFill(BmpWin_GetBitmap(window), 0);
     GFL_TextRndUpdateColorIndexLUT(15, 2, 0);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 5, 5, msg->strbuf, msg->font);
+    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 5, 5, msg->stringBuffer, msg->font);
     BmpWin_FlushChar(window);
     BmpWin_FlushMap(window);
     GFL_BGSysQueueScrLoad(1);
@@ -499,14 +499,14 @@ int GtsNegoMessage_PrintFriend(GtsNegoMessage *msg, PlayerInfo *friend, int row)
     window = msg->friendWins[row];
     GFL_BitmapFill(BmpWin_GetBitmap(window), 0);
     GFL_StrBufClear(msg->formatStrbuf);
-    GFL_StrBufClear(msg->strbuf);
+    GFL_StrBufClear(msg->stringBuffer);
     copyVarForText(msg->wordSet, 0, friend);
     WordSetNumber(msg->wordSet, 1, getTrainerID(friend), 5, 2, TRUE);
     loadCountryToStrbuf(msg->wordSet, 2, UnityTowerVisitor_GetCountry(friend));
     GFL_MsgDataLoadStrbuf(msg->msgData, GtsNegotiation_Text_Id, msg->formatStrbuf);
-    GFL_WordSetFormatStrbuf(msg->wordSet, msg->strbuf, msg->formatStrbuf);
+    GFL_WordSetFormatStrbuf(msg->wordSet, msg->stringBuffer, msg->formatStrbuf);
     GFL_TextRndUpdateColorIndexLUT(15, 2, 0);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 0, 0, msg->strbuf, msg->font);
+    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 0, 0, msg->stringBuffer, msg->font);
     BmpWin_FlushChar(window);
     BmpWin_FlushMap(window);
     return 0;
@@ -672,14 +672,14 @@ void GtsNegoMessage_PrintPhrase(GtsNegoMessage *msg, PMSData *phrase) {
 void GtsNegoMessage_PrintTitle(GtsNegoMessage *msg, u32 msgNo) {
     BmpWin *window;
 
-    GFL_MsgDataLoadStrbuf(msg->msgData, msgNo, msg->strbuf);
+    GFL_MsgDataLoadStrbuf(msg->msgData, msgNo, msg->stringBuffer);
     if (msg->titleWin == NULL) {
         msg->titleWin = BmpWin_CreateDynamic(1, 0, 0, 14, 2, 11, TRUE);
     }
     window = msg->titleWin;
     GFL_BitmapFill(BmpWin_GetBitmap(window), 0);
     GFL_TextRndUpdateColorIndexLUT(15, 2, 0);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 2, 2, msg->strbuf, msg->font);
+    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 2, 2, msg->stringBuffer, msg->font);
     BmpWin_FlushChar(window);
     BmpWin_FlushMap(window);
     GFL_BGSysQueueScrLoad(1);
@@ -727,26 +727,26 @@ BOOL GtsNegoMessage_IsCancelPressDone(GtsNegoMessage *msg) {
 void GtsNegoMessage_PrintTradeCount(GtsNegoMessage *msg, u32 msgNo, int count) {
     BmpWin *window;
 
-    GFL_MsgDataLoadStrbuf(msg->msgData, GtsNegotiation_Text_NoTrades, msg->strbuf);
+    GFL_MsgDataLoadStrbuf(msg->msgData, GtsNegotiation_Text_NoTrades, msg->stringBuffer);
     if (msg->tradesLabelWin == NULL) {
         msg->tradesLabelWin = BmpWin_CreateDynamic(1, 21, 4, 10, 2, 4, TRUE);
     }
     window = msg->tradesLabelWin;
     GFL_BitmapFill(BmpWin_GetBitmap(window), 0);
     GFL_TextRndUpdateColorIndexLUT(15, 14, 0);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 0, 3, msg->strbuf, msg->font);
+    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 0, 3, msg->stringBuffer, msg->font);
     BmpWin_FlushChar(window);
     BmpWin_FlushMap(window);
     WordSetNumber(msg->wordSet, 0, count, 5, 1, TRUE);
     GFL_MsgDataLoadStrbuf(msg->msgData, GtsNegotiation_Text_Empty_4, msg->formatStrbuf);
-    GFL_WordSetFormatStrbuf(msg->wordSet, msg->strbuf, msg->formatStrbuf);
+    GFL_WordSetFormatStrbuf(msg->wordSet, msg->stringBuffer, msg->formatStrbuf);
     if (msg->tradesWin == NULL) {
         msg->tradesWin = BmpWin_CreateDynamic(1, 21, 6, 10, 3, 11, TRUE);
     }
     window = msg->tradesWin;
     GFL_BitmapFill(BmpWin_GetBitmap(window), 0);
     GFL_TextRndUpdateColorIndexLUT(15, 2, 0);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 0, 5, msg->strbuf, msg->font);
+    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 0, 5, msg->stringBuffer, msg->font);
     BmpWin_FlushChar(window);
     BmpWin_FlushMap(window);
 }
@@ -756,14 +756,14 @@ void GtsNegoMessage_PrintPartnerName(GtsNegoMessage *msg, PlayerInfo *partner) {
 
     copyVarForText(msg->wordSet, 0, partner);
     GFL_MsgDataLoadStrbuf(msg->msgData, GtsNegotiation_Text_Empty_5, msg->formatStrbuf);
-    GFL_WordSetFormatStrbuf(msg->wordSet, msg->strbuf, msg->formatStrbuf);
+    GFL_WordSetFormatStrbuf(msg->wordSet, msg->stringBuffer, msg->formatStrbuf);
     if (msg->nameWin == NULL) {
         msg->nameWin = BmpWin_CreateDynamic(1, 11, 10, 10, 3, 11, TRUE);
     }
     window = msg->nameWin;
     GFL_BitmapFill(BmpWin_GetBitmap(window), 0);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 0);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 0, 0, msg->strbuf, msg->font);
+    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 0, 0, msg->stringBuffer, msg->font);
     BmpWin_FlushChar(window);
     BmpWin_FlushMap(window);
 }

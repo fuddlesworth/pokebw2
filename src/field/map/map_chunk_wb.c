@@ -30,7 +30,7 @@ BOOL FieldChunkAccessor_WB_Update(FieldChunk *chunk, FieldChunkContext *context)
     switch (loader->state) {
     case FIELD_CHUNK_LOAD_START:
         FieldChunk_ResetStreamer(chunk);
-        FieldChunk_GetDatID(chunk, &datId);
+        FieldChunk_GetDataID(chunk, &datId);
         FieldChunk_BeginLoad(chunk, datId);
         loader->state = FIELD_CHUNK_LOAD_READ;
         break;

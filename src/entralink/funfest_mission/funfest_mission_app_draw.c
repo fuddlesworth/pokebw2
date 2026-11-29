@@ -350,8 +350,8 @@ static void FMissionAppDraw_InitWindows(FMissionApp *work, u32 mode) {
     GFL_ArcToolFree(arc);
 }
 
-void FMissionAppDraw_Print(FMissionApp *work, int window, u32 x, u32 y, StrBuf *strbuf, u32 align, u16 color) {
-    PrintStrAligned(&work->windows[window], work->printQueue, x, y, strbuf, work->font, color, align);
+void FMissionAppDraw_Print(FMissionApp *work, int window, u32 x, u32 y, StrBuf *stringBuffer, u32 align, u16 color) {
+    PrintStrAligned(&work->windows[window], work->printQueue, x, y, stringBuffer, work->font, color, align);
 }
 
 void FMissionAppDraw_ClearWindow(FMissionApp *work, int window) {
@@ -787,10 +787,10 @@ void FMissionAppDraw_ShowMessage(FMissionApp *work, int window, int message, BOO
     GFL_BitmapFill(BmpWin_GetBitmap(work->windows[window].window), 15);
     BmpWin_FlushChar(work->windows[window].window);
     if (!stream) {
-        StrBuf *strbuf = GFL_MsgDataLoadStrbufNew(work->msgData[0], sFMissionAppDrawMessages[message]);
+        StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(work->msgData[0], sFMissionAppDrawMessages[message]);
 
-        FMissionAppDraw_Print(work, window, 120, 0, strbuf, PRINT_ALIGN_CENTER, PRINT_COLOR(1, 2, 0));
-        GFL_StrBufFree(strbuf);
+        FMissionAppDraw_Print(work, window, 120, 0, stringBuffer, PRINT_ALIGN_CENTER, PRINT_COLOR(1, 2, 0));
+        GFL_StrBufFree(stringBuffer);
     } else {
         FMissionAppDraw_StartMessage(work, window, message);
     }

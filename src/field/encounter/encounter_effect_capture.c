@@ -20,35 +20,36 @@
 
 // The steps of the flash event
 enum {
-    FLASH_SEQ_FADE_TO_WHITE,
-    FLASH_SEQ_WAIT_WHITE,
-    FLASH_SEQ_WAIT_CLEAR,
-    FLASH_SEQ_CAPTURE,
-    FLASH_SEQ_WAIT_CAPTURE,
-    FLASH_SEQ_RUN_EFFECT,
-    FLASH_SEQ_END,
+    FLASH_SEQUENCE_FADE_TO_WHITE,
+    FLASH_SEQUENCE_WAIT_WHITE,
+    FLASH_SEQUENCE_WAIT_CLEAR,
+    FLASH_SEQUENCE_CAPTURE,
+    FLASH_SEQUENCE_WAIT_CAPTURE,
+    FLASH_SEQUENCE_RUN_EFFECT,
+    FLASH_SEQUENCE_END,
 };
 
 // The steps of the event without a flash
 enum {
-    CAPTURE_SEQ_CAPTURE,
-    CAPTURE_SEQ_WAIT_CAPTURE,
-    CAPTURE_SEQ_RUN_EFFECT,
-    CAPTURE_SEQ_END,
+    CAPTURE_SEQUENCE_CAPTURE,
+    CAPTURE_SEQUENCE_WAIT_CAPTURE,
+    CAPTURE_SEQUENCE_RUN_EFFECT,
+    CAPTURE_SEQUENCE_END,
 };
 
-static GameEventReturnCode EncEffCaptureFlash_Callback(GameEvent *event, u32 *state, void *data);
-static void EncEffCapture_StartCapture(EncEffCaptureWork *work);
-static void EncEffCapture_CaptureTask(TCB *tcb, void *data);
-static NNSGfdTexKey EncEffCapture_GetTexKey(void);
-static GameEventReturnCode EncEffCapture_Callback(GameEvent *event, u32 *state, void *data);
+static GameEventReturnCode EncounterEffectCaptureFlash_Callback(GameEvent *event, u32 *state, void *data);
+static void EncounterEffectCapture_StartCapture(EncEffCaptureWork *work);
+static void EncounterEffectCapture_CaptureTask(TCB *tcb, void *data);
+static NNSGfdTexKey EncounterEffectCapture_GetTexKey(void);
+static GameEventReturnCode EncounterEffectCapture_Callback(GameEvent *event, u32 *state, void *data);
 
-GameEvent *EncEffCapture_CreateFlashEvent(GameSystem *gsys, const VecFx32 *pos, GameEvent *(*init)(GameSystem *gsys),
-                                          void (*render)(EncEffGrid *grid)) {
+GameEvent *EncounterEffectCapture_CreateFlashEvent(GameSystem *gsys, const VecFx32 *pos,
+                                                   GameEvent *(*init)(GameSystem *gsys),
+                                                   void (*render)(EncEffGrid *grid)) {
     GameEvent *event;
     EncEffCaptureWork *work;
 
-    event = GameEvent_Create(gsys, NULL, EncEffCaptureFlash_Callback, sizeof(EncEffCaptureWork));
+    event = GameEvent_Create(gsys, NULL, EncounterEffectCaptureFlash_Callback, sizeof(EncEffCaptureWork));
     work = GameEvent_GetData(event);
     MI_CpuFill8(work, 0, sizeof(EncEffCaptureWork));
     work->camPos = *pos;
@@ -57,12 +58,12 @@ GameEvent *EncEffCapture_CreateFlashEvent(GameSystem *gsys, const VecFx32 *pos, 
     return event;
 }
 
-GameEvent *EncEffCapture_CreateEvent(GameSystem *gsys, const VecFx32 *pos, GameEvent *(*init)(GameSystem *gsys),
-                                     void (*render)(EncEffGrid *grid)) {
+GameEvent *EncounterEffectCapture_CreateEvent(GameSystem *gsys, const VecFx32 *pos,
+                                              GameEvent *(*init)(GameSystem *gsys), void (*render)(EncEffGrid *grid)) {
     GameEvent *event;
     EncEffCaptureWork *work;
 
-    event = GameEvent_Create(gsys, NULL, EncEffCapture_Callback, sizeof(EncEffCaptureWork));
+    event = GameEvent_Create(gsys, NULL, EncounterEffectCapture_Callback, sizeof(EncEffCaptureWork));
     work = GameEvent_GetData(event);
     MI_CpuFill8(work, 0, sizeof(EncEffCaptureWork));
     work->camPos = *pos;
@@ -72,7 +73,7 @@ GameEvent *EncEffCapture_CreateEvent(GameSystem *gsys, const VecFx32 *pos, GameE
 }
 
 // Sets up the camera and the captured screen's texture, then calls the effect's render function
-void EncEffCapture_Draw(EncEffCaptureWork *work) {
+void EncounterEffectCapture_Draw(EncEffCaptureWork *work) {
     G3i_PerspectiveW_(FX_SinIdx(DEG_TO_IDX(20)), FX_CosIdx(DEG_TO_IDX(20)), FX32_ONE * 4 / 3, FX32_ONE,
                       FX32_CONST(1024), FX32_ONE, TRUE, NULL);
     G3X_Reset();
@@ -88,7 +89,7 @@ void EncEffCapture_Draw(EncEffCaptureWork *work) {
     work->render(work->effectWork);
 }
 
-static GameEventReturnCode EncEffCaptureFlash_Callback(GameEvent *event, u32 *state, void *data) {
+static GameEventReturnCode EncounterEffectCaptureFlash_Callback(GameEvent *event, u32 *state, void *data) {
     EncEffCaptureWork *work = data;
     GameSystem *gsys;
     Field *field;
@@ -97,32 +98,32 @@ static GameEventReturnCode EncEffCaptureFlash_Callback(GameEvent *event, u32 *st
     gsys = GameEvent_GetGameSystem(event);
     field = GSYS_GetField(gsys);
     switch (*state) {
-    case FLASH_SEQ_FADE_TO_WHITE:
+    case FLASH_SEQUENCE_FADE_TO_WHITE:
         GFL_FadeSet(FADE_ENGINE_A_WHITE, 0, 16, 0);
         (*state)++;
         // Fall through to check the fade in the same frame
-    case FLASH_SEQ_WAIT_WHITE:
+    case FLASH_SEQUENCE_WAIT_WHITE:
         if (!GFL_FadeIsRunning()) {
             GFL_FadeSet(FADE_ENGINE_A_WHITE, 16, 0, 0);
             (*state)++;
         }
         break;
-    case FLASH_SEQ_WAIT_CLEAR:
+    case FLASH_SEQUENCE_WAIT_CLEAR:
         if (!GFL_FadeIsRunning()) {
             work->flashes++;
             if (work->flashes < 2) {
                 GFL_FadeSet(FADE_ENGINE_A_WHITE, 0, 16, 0);
-                *state = FLASH_SEQ_WAIT_WHITE;
+                *state = FLASH_SEQUENCE_WAIT_WHITE;
             } else {
                 (*state)++;
             }
         }
         break;
-    case FLASH_SEQ_CAPTURE:
-        EncEffCapture_StartCapture(work);
+    case FLASH_SEQUENCE_CAPTURE:
+        EncounterEffectCapture_StartCapture(work);
         (*state)++;
         break;
-    case FLASH_SEQ_WAIT_CAPTURE:
+    case FLASH_SEQUENCE_WAIT_CAPTURE:
         if (work->captured) {
             GFL_BGSysSetBGPriority(0, 0);
             GFL_BGSysSetBGPriority(2, 3);
@@ -135,20 +136,20 @@ static GameEventReturnCode EncEffCaptureFlash_Callback(GameEvent *event, u32 *st
             }
             GX_DisableBankForLCDC();
             GX_SetBankForTex(work->texBanks);
-            work->texKey = EncEffCapture_GetTexKey();
+            work->texKey = EncounterEffectCapture_GetTexKey();
             (*state)++;
         }
         break;
-    case FLASH_SEQ_RUN_EFFECT:
+    case FLASH_SEQUENCE_RUN_EFFECT:
         GFL_BGSysSetBGEnabled(2, TRUE);
         GFL_BGSysSetBGEnabled(0, TRUE);
         Field_SetRenderMode(field, 2);
         next = work->init(gsys);
-        work->effectWork = EncEff_GetWorkArea(Field_GetEncEff(field));
+        work->effectWork = EncounterEffect_GetWorkArea(Field_GetEncEff(field));
         GameEvent_ChainNext(event, next);
         (*state)++;
         break;
-    case FLASH_SEQ_END:
+    case FLASH_SEQUENCE_END:
         if (work->addedTexBank == TRUE) {
             work->texBanks &= ~GX_VRAM_D;
             GX_SetBankForTex(work->texBanks);
@@ -160,13 +161,13 @@ static GameEventReturnCode EncEffCaptureFlash_Callback(GameEvent *event, u32 *st
 }
 
 // Turns bank D over to the LCDC and captures the 3D screen to it at the next V-blank
-static void EncEffCapture_StartCapture(EncEffCaptureWork *work) {
+static void EncounterEffectCapture_StartCapture(EncEffCaptureWork *work) {
     work->captured = FALSE;
     GX_SetBankForLCDC(GX_VRAM_D);
-    GFL_VBlankTCBAdd(EncEffCapture_CaptureTask, &work->captured, 0);
+    GFL_VBlankTCBAdd(EncounterEffectCapture_CaptureTask, &work->captured, 0);
 }
 
-static void EncEffCapture_CaptureTask(TCB *tcb, void *data) {
+static void EncounterEffectCapture_CaptureTask(TCB *tcb, void *data) {
     BOOL *captured = data;
 
     GX_SetCapture(GX_CAPTURE_SIZE_256x192, GX_CAPTURE_MODE_A, GX_CAPTURE_SRCA_3D, GX_CAPTURE_SRCB_VRAM_0x00000,
@@ -178,7 +179,7 @@ static void EncEffCapture_CaptureTask(TCB *tcb, void *data) {
 }
 
 // The key of bank D in the texture VRAM: the texture image slots are the texture banks in order
-static NNSGfdTexKey EncEffCapture_GetTexKey(void) {
+static NNSGfdTexKey EncounterEffectCapture_GetTexKey(void) {
     u32 texBanks = GX_GetBankForTex();
     u32 offset = 0;
 
@@ -208,7 +209,7 @@ static NNSGfdTexKey EncEffCapture_GetTexKey(void) {
     return NNS_GfdMakeTexKey(offset, CAPTURE_TEX_SIZE, FALSE);
 }
 
-static GameEventReturnCode EncEffCapture_Callback(GameEvent *event, u32 *state, void *data) {
+static GameEventReturnCode EncounterEffectCapture_Callback(GameEvent *event, u32 *state, void *data) {
     EncEffCaptureWork *work = data;
     GameSystem *gsys;
     Field *field;
@@ -217,11 +218,11 @@ static GameEventReturnCode EncEffCapture_Callback(GameEvent *event, u32 *state, 
     gsys = GameEvent_GetGameSystem(event);
     field = GSYS_GetField(gsys);
     switch (*state) {
-    case CAPTURE_SEQ_CAPTURE:
-        EncEffCapture_StartCapture(work);
+    case CAPTURE_SEQUENCE_CAPTURE:
+        EncounterEffectCapture_StartCapture(work);
         (*state)++;
         break;
-    case CAPTURE_SEQ_WAIT_CAPTURE:
+    case CAPTURE_SEQUENCE_WAIT_CAPTURE:
         if (work->captured) {
             GFL_BGSysSetBGPriority(0, 0);
             GFL_BGSysSetBGPriority(2, 3);
@@ -234,20 +235,20 @@ static GameEventReturnCode EncEffCapture_Callback(GameEvent *event, u32 *state, 
             }
             GX_DisableBankForLCDC();
             GX_SetBankForTex(work->texBanks);
-            work->texKey = EncEffCapture_GetTexKey();
+            work->texKey = EncounterEffectCapture_GetTexKey();
             (*state)++;
         }
         break;
-    case CAPTURE_SEQ_RUN_EFFECT:
+    case CAPTURE_SEQUENCE_RUN_EFFECT:
         GFL_BGSysSetBGEnabled(2, TRUE);
         GFL_BGSysSetBGEnabled(0, TRUE);
         Field_SetRenderMode(field, 2);
         next = work->init(gsys);
-        work->effectWork = EncEff_GetWorkArea(Field_GetEncEff(field));
+        work->effectWork = EncounterEffect_GetWorkArea(Field_GetEncEff(field));
         GameEvent_ChainNext(event, next);
         (*state)++;
         break;
-    case CAPTURE_SEQ_END:
+    case CAPTURE_SEQUENCE_END:
         if (work->addedTexBank == TRUE) {
             work->texBanks &= ~GX_VRAM_D;
             GX_SetBankForTex(work->texBanks);

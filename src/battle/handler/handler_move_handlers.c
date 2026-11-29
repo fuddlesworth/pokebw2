@@ -47,9 +47,9 @@ enum {
 };
 
 // The battle's terrain, BtlFieldEnv.terrain: a stage of the background's data, which a wild battle's tile class picks
-// (ov036's GetTileEncountType) and which special battles set by hand, 14 by the PWT, the films and the link battles and
-// 18 and 19 by Black 2's tower and White 2's tree hollow. Its values keep their numbers until that data names them: 15
-// and 16 are set nowhere. See HandlerCamouflage, CommonSecretPowerGetParams and HandlerNaturePower.
+// (ov036's GetTileEncounterType) and which special battles set by hand, 14 by the PWT, the films and the link battles
+// and 18 and 19 by Black 2's tower and White 2's tree hollow. Its values keep their numbers until that data names them:
+// 15 and 16 are set nowhere. See HandlerCamouflage, CommonSecretPowerGetParams and HandlerNaturePower.
 
 static BOOL DoesMoveEventExist(u8 monId, u16 move, u8 *found);
 static void RemoveHandlerForce(u8 monId, u16 move);

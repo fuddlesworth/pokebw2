@@ -57,7 +57,7 @@ enum {
 
 // The sound of passing a point on the bridge while the camera descends
 typedef struct {
-    fx32 prevEyeZ;
+    fx32 previousEyeZ;
     // The camera's height on the last frames it moved, a ring buffer
     fx32 eyeY[EYE_HISTORY_SIZE];
     s16 head;
@@ -69,7 +69,7 @@ typedef struct {
 
 typedef struct {
     u16 heapId;
-    ISS3DSoundSys *soundSys;
+    ISS3DSoundSys *soundSystem;
     FieldSoundEmitter *emitters[OBJ_COUNT];
     s32 waits[OBJ_COUNT];
     s32 waitMin[OBJ_COUNT];
@@ -129,7 +129,7 @@ void SkyarrowBridge_Setup(Field *field) {
     work = Field_AllocGimmickWorkBlock(field, 0, heapId, sizeof(GimmickWork));
     SkyarrowBridge_Init(work, field);
     SkyarrowBridge_LoadFrames(work, field);
-    ISS3DSoundSys_ReqChangeMasterVolume(work->soundSys, 127);
+    ISS3DSoundSys_ReqChangeMasterVolume(work->soundSystem, 127);
 }
 
 void SkyarrowBridge_End(Field *field) {
@@ -137,7 +137,7 @@ void SkyarrowBridge_End(Field *field) {
     GimmickWork *work;
 
     work = Field_GetGimmickWorkBlock(field, 0);
-    ISS3DSoundSys_ReqChangeMasterVolume(work->soundSys, 0);
+    ISS3DSoundSys_ReqChangeMasterVolume(work->soundSystem, 0);
     GFL_SndBGMSetVolume(work->bgmParams.trackMask, 0);
     SkyarrowBridge_SaveFrames(work, field);
     for (i = 0; i < OBJ_COUNT; i++) {
@@ -157,7 +157,7 @@ void SkyarrowBridge_Update(Field *field) {
     camera = Field_GetCameraSystem(field);
     FieldCamera_CoordsGetEye(camera, &eye);
     FieldCamera_CoordsGetTarget(camera, &target);
-    ISS3DSoundSys_SetListener(work->soundSys, &eye, &target);
+    ISS3DSoundSys_SetListener(work->soundSystem, &eye, &target);
     for (i = 0; i < OBJ_COUNT; i++) {
         if (work->waits[i] > 0) {
             if (--work->waits[i] <= 0) {
@@ -193,7 +193,7 @@ static void SkyarrowBridge_Init(GimmickWork *work, Field *field) {
     system = Field_GetExpObjSystem(field);
     work->heapId = heapId;
     work->bgmVolume = 0;
-    work->soundSys = ISS_Get3DSoundSys(GameSystem_GetISS(Field_GetGameSystem(field)));
+    work->soundSystem = ISS_Get3DSoundSys(GameSystem_GetISS(Field_GetGameSystem(field)));
 
     params = GFL_ArcSysReadHeapNew(ARCID_SKYARROW_BRIDGE, 1, heapId);
     emitter = FieldSoundEmitter_CreateAndSet(field, FieldExpObj_GetActorMatrixPtr(system, 0, 0), 8,
@@ -335,7 +335,7 @@ static void PassingSE_Update(PassingSE *se, FieldCamera *camera, FieldPlayer *pl
     VecFx32 eye;
     s32 i;
     fx32 border;
-    u32 seNo;
+    u32 seNumber;
 
     if (se->state == PASSING_SE_PLAYING || se->state == PASSING_SE_FADING_OUT) {
         if (!GFL_SndPlayerIsActive(GFL_SndSeqGetPlayerIndex(SEQ_SE_FLD_171))) {
@@ -353,7 +353,7 @@ static void PassingSE_Update(PassingSE *se, FieldCamera *camera, FieldPlayer *pl
     }
 
     FieldCamera_CoordsGetEye(camera, &eye);
-    if (MATH_ABS(eye.z - se->prevEyeZ) > 0) {
+    if (MATH_ABS(eye.z - se->previousEyeZ) > 0) {
         if (se->count < EYE_HISTORY_SIZE) {
             i = (se->head + se->count) % EYE_HISTORY_SIZE;
             se->count++;
@@ -374,18 +374,18 @@ static void PassingSE_Update(PassingSE *se, FieldCamera *camera, FieldPlayer *pl
     if (se->count > 0) {
         if (FieldPlayer_DeriveExState(player) == 0) {
             border = FX32_CONST(1884);
-            seNo = SEQ_SE_FLD_173;
+            seNumber = SEQ_SE_FLD_173;
         } else {
             border = FX32_CONST(1980);
-            seNo = SEQ_SE_FLD_171;
+            seNumber = SEQ_SE_FLD_171;
         }
-        if ((eye.z < border && se->prevEyeZ > border) || (eye.z > border && se->prevEyeZ < border)) {
+        if ((eye.z < border && se->previousEyeZ > border) || (eye.z > border && se->previousEyeZ < border)) {
             if (se->eyeY[se->head] - eye.y >= FX32_CONST(100)) {
-                GFL_SndSEPlay(seNo);
+                GFL_SndSEPlay(seNumber);
                 se->state = PASSING_SE_PLAYING;
-                se->se = seNo;
+                se->se = seNumber;
             }
         }
     }
-    se->prevEyeZ = eye.z;
+    se->previousEyeZ = eye.z;
 }

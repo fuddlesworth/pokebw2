@@ -728,10 +728,10 @@ BOOL PokedexHabitatGraphic_IsPrinted(PokedexHabitatGraphic *graphic) {
     return graphic->printed;
 }
 
-void PokedexHabitatGraphic_Print(u8 window, StrBuf *strbuf, PokedexHabitatGraphic *graphic, s16 x, s16 y, u16 width,
-                                 u16 height, u16 color) {
+void PokedexHabitatGraphic_Print(u8 window, StrBuf *stringBuffer, PokedexHabitatGraphic *graphic, s16 x, s16 y,
+                                 u16 width, u16 height, u16 color) {
     GFL_BitmapFillArea(BmpWin_GetBitmap(PokedexHabitatGraphic_GetWindow(graphic, window)), x, y, width, height, 0);
-    PrintWindow_Print(&graphic->prints[window], graphic->printQueue, x, y, strbuf, graphic->font, color);
+    PrintWindow_Print(&graphic->prints[window], graphic->printQueue, x, y, stringBuffer, graphic->font, color);
 }
 
 void PokedexHabitatGraphic_ClearArea(u8 window, PokedexHabitatGraphic *graphic, s16 x, s16 y, u16 width, u16 height) {
@@ -895,7 +895,7 @@ void PokedexHabitatGraphic_CreateMessageWindow(PokedexHabitatGraphic *graphic, u
     PrintWindow_Init(&graphic->prints[POKEDEX_HABITAT_WIN_MESSAGE], graphic->windows[POKEDEX_HABITAT_WIN_MESSAGE]);
 }
 
-void PokedexHabitatGraphic_StartMessage(StrBuf *strbuf, PokedexHabitatGraphic *graphic) {
+void PokedexHabitatGraphic_StartMessage(StrBuf *stringBuffer, PokedexHabitatGraphic *graphic) {
     BmpWin *win = PokedexHabitatGraphic_GetWindow(graphic, POKEDEX_HABITAT_WIN_MESSAGE);
 
     GFL_BitmapFill(BmpWin_GetBitmap(win), 15);
@@ -903,7 +903,7 @@ void PokedexHabitatGraphic_StartMessage(StrBuf *strbuf, PokedexHabitatGraphic *g
     LoadSysMsgBox(1, 1, 12, 0, HEAPID_POKEDEX_HABITAT);
     BmpWin_DrawFrame(win, TRUE, 1, 12);
     graphic->stream =
-        PrintStream_Create(graphic->windows[POKEDEX_HABITAT_WIN_MESSAGE], 0, 0, strbuf, graphic->font,
+        PrintStream_Create(graphic->windows[POKEDEX_HABITAT_WIN_MESSAGE], 0, 0, stringBuffer, graphic->font,
                            TextSpeed_GetCurrentWait(), graphic->tcbManager, 0, HEAPID_POKEDEX_HABITAT, 15);
     graphic->messageWaiting = FALSE;
     GFL_BGSysQueueScrLoad(1);

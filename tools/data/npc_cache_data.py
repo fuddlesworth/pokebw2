@@ -25,7 +25,7 @@ from tools.data.datajson import DataError, label, load, load_schema, name, write
 from tools.data.narc import read_narc, write_narc  # noqa: E402
 
 ARCHIVE = "a/0/5/7"
-CACHE_MAX = 0x310  # the size of MMSys's actorConfigCache, which FldActSys_ClearCache clears
+CACHE_MAX = 0x310  # the size of MMSys's actorConfigCache, which FieldActorSystem_ClearCache clears
 PADDING = 0xFFFF
 
 

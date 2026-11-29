@@ -26,13 +26,13 @@ struct Field {
     FieldCamera *cameraSystem;
     FieldLight *lightSystem;
     FieldFog *fog;
-    FieldFogCtrl *fogCtrl;
+    FieldFogCtrl *fogControl;
     FieldWeather *weatherSystem;
     FieldSubscreen *subscreen;
-    FieldMsgBG *msgBGSys;
+    FieldMsgBG *messageBGSystem;
     MoneyWin *moneyWin;
     PlaceName *placeName;
-    FieldFMissionInfo *fmissionInfo;
+    FieldFMissionInfo *funfestMissionInfo;
     FesGimmick *fesGimmick;
     FieldExpObjSystem *expObjSystem;
     MMSys *actorSystem;
@@ -43,12 +43,12 @@ struct Field {
     u32 unk54;
     FieldG3DMapperConfig mapperConfig;
     FieldPlayer *player;
-    EncountSystem *encountSystem;
+    EncountSystem *encounterSystem;
     FieldEffects *fieldEffects;
     UnionEffect *unionEffect;
-    FieldPalaceSys *palaceSys;
+    FieldPalaceSystem *palaceSystem;
     FieldColorPostFX colorPostFX;
-    FieldSkillMapEff *skillMapEff;
+    FieldSkillMapEff *skillMapEffect;
     G3DCamera *g3dCamera;
     G3DLight *g3dLights;
     TCB *asyncActorMatLoadTCB;
@@ -66,18 +66,18 @@ struct Field {
     u16 zoneId;
     u16 padE2;
     ZoneSpawnInfo playerZoneState;
-    VecFx32 *playerPosPtr;
+    VecFx32 *playerPositionPtr;
     VecFx32 playerPos;
     fx32 actorYOffset;
     fx32 objectProjectionMatrixOffset;
-    const FieldmapCtrlVTable *ctrlVTable;
-    // The vtable's kind's controller: a FieldmapCtrlGrid, FieldmapCtrlNoGrid or FieldmapCtrlHybrid
+    const FieldmapCtrlVTable *controlVTable;
+    // The vtable's kind's controller: a FieldMapControlGrid, FieldMapControlNoGrid or FieldMapControlHybrid
     void *controller;
     TCBManager *tcbManager;
     void *tcbManagerHeap;
     FieldGimmickWorkBlock gimmickWork;
     FieldParticle *particleSystem;
-    Fld3DCi *g3dCi;
+    Fld3DCi *g3dCutin;
     DayCare *dayCare;
     u32 renderMode;
     FieldG3DObjSystem *g3DObjSystem;

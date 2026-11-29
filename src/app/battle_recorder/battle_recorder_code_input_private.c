@@ -290,7 +290,7 @@ static void BrCodeIn_Confirm(BrCodeInWork *wk) {
         }
         value = wk->code[i].state - 1;
         GFL_WordSetFormatNumber(digit, value, 1, 1, TRUE);
-        GFL_StrBufConcat(wk->param.strbuf, digit);
+        GFL_StrBufConcat(wk->param.stringBuffer, digit);
         wk->blockNumber[block] *= 10;
         wk->blockNumber[block] += value;
         blockCount++;

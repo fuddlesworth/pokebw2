@@ -15,89 +15,90 @@
 typedef struct {
     u8 anmCount;
     u16 mdlId;
-    u16 anmIds[4];
-} FesSparkleSpec;
+    u16 animIds[4];
+} FunfestSparkleSpec;
 
 typedef struct {
     G3DActor *actor;
     G3DAnimation *anms[4];
     G3DModel *mdl;
-} FesSparkleObj;
+} FunfestSparkleObj;
 
 typedef struct {
     FieldEffects *effects;
     G3DResource *mdlRes;
     G3DResource *anmRes[4];
-    FesSparkleObj obj;
-    FesSparkleSpec spec;
-} FieldEffectFesSparkle;
+    FunfestSparkleObj obj;
+    FunfestSparkleSpec spec;
+} FieldEffectFunfestSparkle;
 
 // What the sparkles start from
 typedef struct {
-    FieldEffectFesSparkle *effect;
+    FieldEffectFunfestSparkle *effect;
     MMSys *actorSys;
     u32 unk08;
-} FesSparkleTaskParams;
+} FunfestSparkleTaskParams;
 
 typedef struct {
     VecFx32 pos;
     u16 active;
     u16 value;
-} FesSparkle;
+} FunfestSparkle;
 
 typedef struct {
-    FesSparkleTaskParams params;
-    FesSparkle sparkles[FES_SPARKLE_MAX];
-} FesSparkleTask;
+    FunfestSparkleTaskParams params;
+    FunfestSparkle sparkles[FES_SPARKLE_MAX];
+} FunfestSparkleTask;
 
-static FieldEffectFesSparkle *FldeffFesSparkle_CreateCore(FieldEffects *effects, HeapID heapId);
-static void FldeffFesSparkle_LoadSpec(FieldEffectFesSparkle *effect);
-static void FesSparkleObj_Create(FesSparkleObj *obj, FieldEffectFesSparkle *effect);
-static void FesSparkleObj_Free(FesSparkleObj *obj, FieldEffectFesSparkle *effect);
-static void FldeffFesSparkle_LoadModel(FieldEffectFesSparkle *effect, const FesSparkleSpec *spec, ArcTool *arc);
-static void FldeffFesSparkle_FreeResources(FieldEffectFesSparkle *effect);
-static void FldeffFesSparkle_Init(FieldEffectTask *task, void *work);
-static void FldeffFesSparkle_Exit(FieldEffectTask *task, void *work);
-static void FldeffFesSparkle_Update(FieldEffectTask *task, void *work);
-static void FldeffFesSparkle_Draw(FieldEffectTask *task, void *work);
+static FieldEffectFunfestSparkle *FieldEffectFunfestSparkle_CreateCore(FieldEffects *effects, HeapID heapId);
+static void FieldEffectFunfestSparkle_LoadSpec(FieldEffectFunfestSparkle *effect);
+static void FunfestSparkleObj_Create(FunfestSparkleObj *obj, FieldEffectFunfestSparkle *effect);
+static void FunfestSparkleObj_Free(FunfestSparkleObj *obj, FieldEffectFunfestSparkle *effect);
+static void FieldEffectFunfestSparkle_LoadModel(FieldEffectFunfestSparkle *effect, const FunfestSparkleSpec *spec,
+                                                ArcTool *arc);
+static void FieldEffectFunfestSparkle_FreeResources(FieldEffectFunfestSparkle *effect);
+static void FieldEffectFunfestSparkle_Init(FieldEffectTask *task, void *work);
+static void FieldEffectFunfestSparkle_Exit(FieldEffectTask *task, void *work);
+static void FieldEffectFunfestSparkle_Update(FieldEffectTask *task, void *work);
+static void FieldEffectFunfestSparkle_Draw(FieldEffectTask *task, void *work);
 
 // clang-format off
-static const FieldEffectTaskVTable FES_SPARKLE_TASK_VTABLE = {
-    sizeof(FesSparkleTask),
-    FldeffFesSparkle_Init,
-    FldeffFesSparkle_Exit,
-    FldeffFesSparkle_Update,
-    FldeffFesSparkle_Draw,
+static const FieldEffectTaskVTable FUNFEST_SPARKLE_TASK_VTABLE = {
+    sizeof(FunfestSparkleTask),
+    FieldEffectFunfestSparkle_Init,
+    FieldEffectFunfestSparkle_Exit,
+    FieldEffectFunfestSparkle_Update,
+    FieldEffectFunfestSparkle_Draw,
 };
 
 // clang-format on
 
-static FesSparkleSpec FES_SPARKLE_SPEC = { 1, 99, { 158, 0, 0, 0 } };
+static FunfestSparkleSpec FUNFEST_SPARKLE_SPEC = { 1, 99, { 158, 0, 0, 0 } };
 
-void *FldeffFesSparkle_Create(FieldEffects *effects, HeapID heapId) {
-    return FldeffFesSparkle_CreateCore(effects, heapId);
+void *FieldEffectFunfestSparkle_Create(FieldEffects *effects, HeapID heapId) {
+    return FieldEffectFunfestSparkle_CreateCore(effects, heapId);
 }
 
-void FldeffFesSparkle_Delete(FieldEffects *effects, void *data) {
-    FldeffFesSparkle_FreeResources(data);
+void FieldEffectFunfestSparkle_Delete(FieldEffects *effects, void *data) {
+    FieldEffectFunfestSparkle_FreeResources(data);
     GFL_HeapFree(data);
 }
 
-static FieldEffectFesSparkle *FldeffFesSparkle_CreateCore(FieldEffects *effects, HeapID heapId) {
-    FieldEffectFesSparkle *effect =
-        GFL_HeapAllocate(heapId, sizeof(FieldEffectFesSparkle), TRUE, "fldeff_fes_kira.c", 179);
+static FieldEffectFunfestSparkle *FieldEffectFunfestSparkle_CreateCore(FieldEffects *effects, HeapID heapId) {
+    FieldEffectFunfestSparkle *effect =
+        GFL_HeapAllocate(heapId, sizeof(FieldEffectFunfestSparkle), TRUE, "fldeff_fes_kira.c", 179);
 
     effect->effects = effects;
-    FldeffFesSparkle_LoadSpec(effect);
+    FieldEffectFunfestSparkle_LoadSpec(effect);
     return effect;
 }
 
-static void FldeffFesSparkle_LoadSpec(FieldEffectFesSparkle *effect) {
-    effect->spec = FES_SPARKLE_SPEC;
-    FldeffFesSparkle_LoadModel(effect, &effect->spec, FieldEffects_GetArc(effect->effects));
+static void FieldEffectFunfestSparkle_LoadSpec(FieldEffectFunfestSparkle *effect) {
+    effect->spec = FUNFEST_SPARKLE_SPEC;
+    FieldEffectFunfestSparkle_LoadModel(effect, &effect->spec, FieldEffects_GetArc(effect->effects));
 }
 
-static void FesSparkleObj_Create(FesSparkleObj *obj, FieldEffectFesSparkle *effect) {
+static void FunfestSparkleObj_Create(FunfestSparkleObj *obj, FieldEffectFunfestSparkle *effect) {
     int i;
 
     obj->mdl = GFL_G3DMdlCreate(effect->mdlRes, 0, effect->mdlRes);
@@ -110,7 +111,7 @@ static void FesSparkleObj_Create(FesSparkleObj *obj, FieldEffectFesSparkle *effe
     }
 }
 
-static void FesSparkleObj_Free(FesSparkleObj *obj, FieldEffectFesSparkle *effect) {
+static void FunfestSparkleObj_Free(FunfestSparkleObj *obj, FieldEffectFunfestSparkle *effect) {
     int i;
 
     for (i = 0; i < effect->spec.anmCount; i++) {
@@ -120,21 +121,22 @@ static void FesSparkleObj_Free(FesSparkleObj *obj, FieldEffectFesSparkle *effect
     GFL_G3DMdlFree(obj->mdl);
 }
 
-static void FldeffFesSparkle_LoadModel(FieldEffectFesSparkle *effect, const FesSparkleSpec *spec, ArcTool *arc) {
+static void FieldEffectFunfestSparkle_LoadModel(FieldEffectFunfestSparkle *effect, const FunfestSparkleSpec *spec,
+                                                ArcTool *arc) {
     int i;
 
     effect->mdlRes = GFL_G3DSysReadArcToolResource(arc, spec->mdlId);
     GFL_G3DResUploadTexData(effect->mdlRes);
     for (i = 0; i < spec->anmCount; i++) {
-        effect->anmRes[i] = GFL_G3DSysReadArcToolResource(arc, spec->anmIds[i]);
+        effect->anmRes[i] = GFL_G3DSysReadArcToolResource(arc, spec->animIds[i]);
     }
-    FesSparkleObj_Create(&effect->obj, effect);
+    FunfestSparkleObj_Create(&effect->obj, effect);
 }
 
-static void FldeffFesSparkle_FreeResources(FieldEffectFesSparkle *effect) {
+static void FieldEffectFunfestSparkle_FreeResources(FieldEffectFunfestSparkle *effect) {
     int i;
 
-    FesSparkleObj_Free(&effect->obj, effect);
+    FunfestSparkleObj_Free(&effect->obj, effect);
     for (i = 0; i < effect->spec.anmCount; i++) {
         GFL_G3DResFree(effect->anmRes[i]);
     }
@@ -144,22 +146,22 @@ static void FldeffFesSparkle_FreeResources(FieldEffectFesSparkle *effect) {
 
 // Start the sparkles' task, with none shown, if the map has loaded the effect
 FieldEffectTask *FldeffFesSparkle_Start(FieldEffects *effects) {
-    FesSparkleTaskParams params;
+    FunfestSparkleTaskParams params;
     Field *field = FieldEffects_GetField(effects);
-    FieldEffectFesSparkle *effect = FieldEffects_GetHandleData(effects, FLDEFF_FES_SPARKLE);
+    FieldEffectFunfestSparkle *effect = FieldEffects_GetHandleData(effects, FIELD_EFFECT_FUNFEST_SPARKLE);
 
     if (effect == NULL) {
         return NULL;
     }
-    MI_CpuFill8(&params, 0, sizeof(FesSparkleTaskParams));
+    MI_CpuFill8(&params, 0, sizeof(FunfestSparkleTaskParams));
     params.effect = effect;
     params.actorSys = Field_GetActorSystem(field);
-    return FieldEffects_TCBCreate(effects, &FES_SPARKLE_TASK_VTABLE, NULL, 0, &params, 0);
+    return FieldEffects_TCBCreate(effects, &FUNFEST_SPARKLE_TASK_VTABLE, NULL, 0, &params, 0);
 }
 
 // Show sparkle idx at pos
 void FldeffFesSparkle_Show(FieldEffectTask *task, u8 idx, u16 value, const VecFx32 *pos) {
-    FesSparkleTask *sparkleTask = FieldEffects_GetObjectWork(task);
+    FunfestSparkleTask *sparkleTask = FieldEffects_GetObjectWork(task);
 
     if (idx < FES_SPARKLE_MAX) {
         sparkleTask->sparkles[idx].active = TRUE;
@@ -170,7 +172,7 @@ void FldeffFesSparkle_Show(FieldEffectTask *task, u8 idx, u16 value, const VecFx
 
 // Hide sparkle idx, and every sparkle
 void FldeffFesSparkle_Hide(FieldEffectTask *task, u8 idx) {
-    FesSparkleTask *sparkleTask = FieldEffects_GetObjectWork(task);
+    FunfestSparkleTask *sparkleTask = FieldEffects_GetObjectWork(task);
 
     if (idx < FES_SPARKLE_MAX) {
         sparkleTask->sparkles[idx].active = FALSE;
@@ -179,7 +181,7 @@ void FldeffFesSparkle_Hide(FieldEffectTask *task, u8 idx) {
 
 void FldeffFesSparkle_HideAll(FieldEffectTask *task) {
     int i;
-    FesSparkleTask *sparkleTask = FieldEffects_GetObjectWork(task);
+    FunfestSparkleTask *sparkleTask = FieldEffects_GetObjectWork(task);
 
     for (i = 0; i < FES_SPARKLE_MAX; i++) {
         sparkleTask->sparkles[i].active = FALSE;
@@ -188,7 +190,7 @@ void FldeffFesSparkle_HideAll(FieldEffectTask *task) {
 
 // Whether sparkle idx shows, and its value
 u16 FldeffFesSparkle_IsShown(FieldEffectTask *task, u8 idx) {
-    FesSparkleTask *sparkleTask = FieldEffects_GetObjectWork(task);
+    FunfestSparkleTask *sparkleTask = FieldEffects_GetObjectWork(task);
 
     if (idx >= FES_SPARKLE_MAX) {
         return 0;
@@ -197,7 +199,7 @@ u16 FldeffFesSparkle_IsShown(FieldEffectTask *task, u8 idx) {
 }
 
 u16 FldeffFesSparkle_GetValue(FieldEffectTask *task, u8 idx) {
-    FesSparkleTask *sparkleTask = FieldEffects_GetObjectWork(task);
+    FunfestSparkleTask *sparkleTask = FieldEffects_GetObjectWork(task);
 
     if (idx >= FES_SPARKLE_MAX) {
         return 0;
@@ -205,31 +207,31 @@ u16 FldeffFesSparkle_GetValue(FieldEffectTask *task, u8 idx) {
     return sparkleTask->sparkles[idx].value;
 }
 
-static void FldeffFesSparkle_Init(FieldEffectTask *task, void *work) {
-    FesSparkleTask *sparkleTask = work;
+static void FieldEffectFunfestSparkle_Init(FieldEffectTask *task, void *work) {
+    FunfestSparkleTask *sparkleTask = work;
 
-    sparkleTask->params = *(FesSparkleTaskParams *)FieldEffects_GetObjectParam(task);
+    sparkleTask->params = *(FunfestSparkleTaskParams *)FieldEffects_GetObjectParam(task);
     FieldEffects_UpdateObject(task);
 }
 
-static void FldeffFesSparkle_Exit(FieldEffectTask *task, void *work) {
+static void FieldEffectFunfestSparkle_Exit(FieldEffectTask *task, void *work) {
 }
 
-static void FldeffFesSparkle_Update(FieldEffectTask *task, void *work) {
+static void FieldEffectFunfestSparkle_Update(FieldEffectTask *task, void *work) {
     int i;
-    FesSparkleTask *sparkleTask = work;
-    FieldEffectFesSparkle *effect = sparkleTask->params.effect;
+    FunfestSparkleTask *sparkleTask = work;
+    FieldEffectFunfestSparkle *effect = sparkleTask->params.effect;
 
     for (i = 0; i < effect->spec.anmCount; i++) {
         GFL_G3DActorStepAnmFrameLoop(effect->obj.actor, i, FX32_ONE);
     }
 }
 
-static void FldeffFesSparkle_Draw(FieldEffectTask *task, void *work) {
+static void FieldEffectFunfestSparkle_Draw(FieldEffectTask *task, void *work) {
     SRTMatrix srt = { { 0, 0, 0 }, { FX32_ONE, FX32_ONE, FX32_ONE } };
     int i;
-    FesSparkleTask *sparkleTask = work;
-    FieldEffectFesSparkle *effect = sparkleTask->params.effect;
+    FunfestSparkleTask *sparkleTask = work;
+    FieldEffectFunfestSparkle *effect = sparkleTask->params.effect;
 
     MTX_Identity33_(&srt.rotation);
     for (i = 0; i < FES_SPARKLE_MAX; i++) {

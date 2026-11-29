@@ -288,7 +288,7 @@ static BOOL BadgeView_SeqMain(BadgeViewWork *wk);
 static BOOL BadgeView_SeqButton(BadgeViewWork *wk);
 static BOOL BadgeView_SeqFadeOutStart(BadgeViewWork *wk);
 static BOOL BadgeView_SeqFadeOut(BadgeViewWork *wk);
-static void BadgeView_PrintLeaderLine(BadgeViewWork *wk, int message, int line, int badge, StrBuf *strbuf);
+static void BadgeView_PrintLeaderLine(BadgeViewWork *wk, int message, int line, int badge, StrBuf *stringBuffer);
 static void BadgeView_DrawMessage(BadgeViewWork *wk, int kind, int badge, int page);
 static int BadgeView_Input(BadgeViewWork *wk);
 static void BadgeView_HandleHit(BadgeViewWork *wk, int hit, BOOL key);
@@ -942,14 +942,14 @@ static BOOL BadgeView_SeqFadeOut(BadgeViewWork *wk) {
     return TRUE;
 }
 
-static void BadgeView_PrintLeaderLine(BadgeViewWork *wk, int message, int line, int badge, StrBuf *strbuf) {
-    GFL_MsgDataLoadStrbuf(wk->msgData, message + sBadgeViewLeaderMessages[badge], strbuf);
-    PrintWindow_Print(&wk->printWin, wk->queue, 0, line * 40, strbuf, wk->font, BADGE_PRINT_COLOR);
+static void BadgeView_PrintLeaderLine(BadgeViewWork *wk, int message, int line, int badge, StrBuf *stringBuffer) {
+    GFL_MsgDataLoadStrbuf(wk->msgData, message + sBadgeViewLeaderMessages[badge], stringBuffer);
+    PrintWindow_Print(&wk->printWin, wk->queue, 0, line * 40, stringBuffer, wk->font, BADGE_PRINT_COLOR);
 }
 
 // A badge's message, with the date it was obtained on, or a Gym Leader's: the name and one of two lines
 static void BadgeView_DrawMessage(BadgeViewWork *wk, int kind, int badge, int page) {
-    StrBuf *strbuf = GFL_StrBufCreate(104, HEAPID_TRAINER_CARD_SCREEN);
+    StrBuf *stringBuffer = GFL_StrBufCreate(104, HEAPID_TRAINER_CARD_SCREEN);
     int i;
 
     GFL_BitmapFill(BmpWin_GetBitmap(wk->win), 0);
@@ -960,21 +960,21 @@ static void BadgeView_DrawMessage(BadgeViewWork *wk, int kind, int badge, int pa
         WordSetNumber(wk->wordSet, 0, date.year + 2000, 4, 0, TRUE);
         WordSetNumber(wk->wordSet, 1, date.month, 2, 0, TRUE);
         WordSetNumber(wk->wordSet, 2, date.day, 2, 0, TRUE);
-        GFL_MsgDataLoadStrbuf(wk->msgData, badge * 3 + 89, strbuf);
-        GFL_WordSetFormatStrbuf(wk->wordSet, wk->expandBuf, strbuf);
+        GFL_MsgDataLoadStrbuf(wk->msgData, badge * 3 + 89, stringBuffer);
+        GFL_WordSetFormatStrbuf(wk->wordSet, wk->expandBuf, stringBuffer);
         PrintWindow_Print(&wk->printWin, wk->queue, 0, 0, wk->expandBuf, wk->font, BADGE_PRINT_COLOR);
         for (i = 1; i < 3; i++) {
-            GFL_MsgDataLoadStrbuf(wk->msgData, badge * 3 + 89 + i, strbuf);
-            PrintWindow_Print(&wk->printWin, wk->queue, 0, i * 40, strbuf, wk->font, BADGE_PRINT_COLOR);
+            GFL_MsgDataLoadStrbuf(wk->msgData, badge * 3 + 89 + i, stringBuffer);
+            PrintWindow_Print(&wk->printWin, wk->queue, 0, i * 40, stringBuffer, wk->font, BADGE_PRINT_COLOR);
         }
         break;
     }
     case BADGE_MESSAGE_LEADER:
-        BadgeView_PrintLeaderLine(wk, 0, 0, badge, strbuf);
-        BadgeView_PrintLeaderLine(wk, page + 1, 1, badge, strbuf);
+        BadgeView_PrintLeaderLine(wk, 0, 0, badge, stringBuffer);
+        BadgeView_PrintLeaderLine(wk, page + 1, 1, badge, stringBuffer);
         break;
     }
-    GFL_StrBufFree(strbuf);
+    GFL_StrBufFree(stringBuffer);
 }
 
 static int BadgeView_Input(BadgeViewWork *wk) {

@@ -441,8 +441,8 @@ static void PokestarRecordMonitor_CreateWindows(PokestarRecordMonitorWork *wk, u
 static void PokestarRecordMonitor_FreeWindows(PokestarRecordMonitorWork *wk, u32 screen);
 static void PokestarRecordMonitor_FlushWindows(PokestarRecordMonitorWork *wk);
 static void PokestarRecordMonitor_Print(PokestarRecordMonitorWork *wk, u32 screen, u32 window, s32 x, s32 y,
-                                        StrBuf *strbuf, u32 align, u16 color);
-static u16 PokestarRecordMonitor_GetAlignedX(PokestarRecordMonitorWork *wk, StrBuf *strbuf, Font *font, u32 align,
+                                        StrBuf *stringBuffer, u32 align, u16 color);
+static u16 PokestarRecordMonitor_GetAlignedX(PokestarRecordMonitorWork *wk, StrBuf *stringBuffer, Font *font, u32 align,
                                              u32 window);
 static void PokestarRecordMonitor_FillWindow(PokestarRecordMonitorWork *wk, u32 screen, u32 window, u32 color);
 static void PokestarRecordMonitor_SetBGPosition(PokestarRecordMonitorWork *wk, u32 page);
@@ -1274,31 +1274,31 @@ static void PokestarRecordMonitor_FlushWindows(PokestarRecordMonitorWork *wk) {
 
 // Prints a string into a window of a screen, aligned in it
 static void PokestarRecordMonitor_Print(PokestarRecordMonitorWork *wk, u32 screen, u32 window, s32 x, s32 y,
-                                        StrBuf *strbuf, u32 align, u16 color) {
+                                        StrBuf *stringBuffer, u32 align, u16 color) {
     u16 offset;
 
     PokestarRecordMonitor_FillWindow(wk, screen, window, 0);
-    offset = PokestarRecordMonitor_GetAlignedX(wk, strbuf, wk->font, align, window);
+    offset = PokestarRecordMonitor_GetAlignedX(wk, stringBuffer, wk->font, align, window);
     if (screen == SCREEN_MAIN) {
-        PrintWindow_Print(&wk->windows[window], wk->printQueue, x + offset, y, strbuf, wk->font, color);
+        PrintWindow_Print(&wk->windows[window], wk->printQueue, x + offset, y, stringBuffer, wk->font, color);
     } else {
-        PrintWindow_Print(&wk->subWindows[window], wk->printQueue, x + offset, y, strbuf, wk->font, color);
+        PrintWindow_Print(&wk->subWindows[window], wk->printQueue, x + offset, y, stringBuffer, wk->font, color);
     }
 }
 
 // Where a string starts in a window for an alignment. It measures the lower screen's window for either screen, and
 // the upper screen's strings are never aligned
-static u16 PokestarRecordMonitor_GetAlignedX(PokestarRecordMonitorWork *wk, StrBuf *strbuf, Font *font, u32 align,
+static u16 PokestarRecordMonitor_GetAlignedX(PokestarRecordMonitorWork *wk, StrBuf *stringBuffer, Font *font, u32 align,
                                              u32 window) {
     u32 spacing = 0;
     u32 x = 0;
 
     if (align == PRINT_ALIGN_RIGHT) {
         x = GFL_BitmapGetWidth(BmpWin_GetBitmap(wk->windows[window].window));
-        x -= GFL_FontGetBlockWidth(strbuf, font, spacing);
+        x -= GFL_FontGetBlockWidth(stringBuffer, font, spacing);
     } else if (align == PRINT_ALIGN_CENTER) {
         x = GFL_BitmapGetWidth(BmpWin_GetBitmap(wk->windows[window].window)) / 2;
-        x -= GFL_FontGetBlockWidth(strbuf, font, spacing) / 2;
+        x -= GFL_FontGetBlockWidth(stringBuffer, font, spacing) / 2;
     }
     return x;
 }
@@ -1331,20 +1331,21 @@ static void PokestarRecordMonitor_PrintLabels(PokestarRecordMonitorWork *wk, u32
     for (i = 0; i < WINDOW_MAX; i++) {
         u16 message;
         u16 window;
-        StrBuf *strbuf;
+        StrBuf *stringBuffer;
 
         if (labels[i].message == LABEL_END) {
             break;
         }
         message = labels[i].message;
         window = labels[i].window;
-        strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData, sPokestarRecordMonitorLabelMessages[message]);
+        stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, sPokestarRecordMonitorLabelMessages[message]);
         if (message == LABEL_HEADING) {
-            PokestarRecordMonitor_Print(wk, screen, window, 0, 0, strbuf, PRINT_ALIGN_CENTER, PRINT_COLOR(1, 2, 0));
+            PokestarRecordMonitor_Print(wk, screen, window, 0, 0, stringBuffer, PRINT_ALIGN_CENTER,
+                                        PRINT_COLOR(1, 2, 0));
         } else {
-            PokestarRecordMonitor_Print(wk, screen, window, 0, 0, strbuf, PRINT_ALIGN_LEFT, PRINT_COLOR(1, 2, 0));
+            PokestarRecordMonitor_Print(wk, screen, window, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, PRINT_COLOR(1, 2, 0));
         }
-        GFL_StrBufFree(strbuf);
+        GFL_StrBufFree(stringBuffer);
     }
 }
 
@@ -1565,7 +1566,7 @@ static void PokestarRecordMonitor_Input(PokestarRecordMonitorWork *wk) {
 static void PokestarRecordMonitor_PrintMovie(PokestarRecordMonitorWork *wk, BOOL movieOnly) {
     s32 movie = PokestarRecordMonitor_GetMovie(wk, wk->selected);
     PokewoodRecord *record;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     StrBuf *format;
     s32 score;
     s32 tenths;
@@ -1576,35 +1577,37 @@ static void PokestarRecordMonitor_PrintMovie(PokestarRecordMonitorWork *wk, BOOL
 
     if (!movieOnly) {
         format = GFL_MsgDataLoadStrbufNew(wk->msgData, sPokestarRecordMonitorMovieMessages[MOVIE_MESSAGE_PLAYER]);
-        strbuf = GFL_StrBufCreate(8, wk->heapId);
+        stringBuffer = GFL_StrBufCreate(8, wk->heapId);
         copyVarForText(wk->wordSet, 1, wk->param->playerInfo);
-        GFL_WordSetFormatStrbuf(wk->wordSet, strbuf, format);
+        GFL_WordSetFormatStrbuf(wk->wordSet, stringBuffer, format);
         GFL_StrBufFree(format);
-        PokestarRecordMonitor_Print(wk, SCREEN_MAIN, WINDOW_PLAYER, 0, 0, strbuf, PRINT_ALIGN_RIGHT,
+        PokestarRecordMonitor_Print(wk, SCREEN_MAIN, WINDOW_PLAYER, 0, 0, stringBuffer, PRINT_ALIGN_RIGHT,
                                     PRINT_COLOR(13, 10, 11));
-        GFL_StrBufFree(strbuf);
+        GFL_StrBufFree(stringBuffer);
     }
     record = PokewoodSave_GetRecord(wk->param->save, movie);
-    strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData, movie + sPokestarRecordMonitorMovieMessages[MOVIE_MESSAGE_TITLE]);
-    PokestarRecordMonitor_Print(wk, SCREEN_MAIN, WINDOW_TITLE, 0, 0, strbuf, PRINT_ALIGN_LEFT, PRINT_COLOR(13, 10, 11));
-    GFL_StrBufFree(strbuf);
+    stringBuffer =
+        GFL_MsgDataLoadStrbufNew(wk->msgData, movie + sPokestarRecordMonitorMovieMessages[MOVIE_MESSAGE_TITLE]);
+    PokestarRecordMonitor_Print(wk, SCREEN_MAIN, WINDOW_TITLE, 0, 0, stringBuffer, PRINT_ALIGN_LEFT,
+                                PRINT_COLOR(13, 10, 11));
+    GFL_StrBufFree(stringBuffer);
     if (getTrainerGender(wk->param->playerInfo) == GENDER_MALE) {
         message = movie + sPokestarRecordMonitorMovieMessages[MOVIE_MESSAGE_TAGLINE_BOY];
     } else {
         message = movie + sPokestarRecordMonitorMovieMessages[MOVIE_MESSAGE_TAGLINE_GIRL];
     }
-    strbuf = GFL_StrBufCreate(0x80, wk->heapId);
+    stringBuffer = GFL_StrBufCreate(0x80, wk->heapId);
     format = GFL_MsgDataLoadStrbufNew(wk->msgData, message);
     PokeIcon_UnpackSpecies(record->cast[0], &species, &form, &sex);
     WordSet_LoadSpeciesName(wk->wordSet, 0, (u16)species);
     copyVarForText(wk->wordSet, 1, wk->param->playerInfo);
-    GFL_WordSetFormatStrbuf(wk->wordSet, strbuf, format);
+    GFL_WordSetFormatStrbuf(wk->wordSet, stringBuffer, format);
     GFL_StrBufFree(format);
-    PokestarRecordMonitor_Print(wk, SCREEN_MAIN, WINDOW_TAGLINE, 0, 0, strbuf, PRINT_ALIGN_LEFT,
+    PokestarRecordMonitor_Print(wk, SCREEN_MAIN, WINDOW_TAGLINE, 0, 0, stringBuffer, PRINT_ALIGN_LEFT,
                                 PRINT_COLOR(13, 10, 11));
-    GFL_StrBufFree(strbuf);
+    GFL_StrBufFree(stringBuffer);
     format = GFL_MsgDataLoadStrbufNew(wk->msgData, sPokestarRecordMonitorMovieMessages[MOVIE_MESSAGE_GROSS]);
-    strbuf = GFL_StrBufCreate(0x80, wk->heapId);
+    stringBuffer = GFL_StrBufCreate(0x80, wk->heapId);
     score = record->score;
     if (score > SCORE_MAX) {
         score = SCORE_MAX;
@@ -1620,11 +1623,11 @@ static void PokestarRecordMonitor_PrintMovie(PokestarRecordMonitorWork *wk, BOOL
     }
     WordSetNumber(wk->wordSet, 4, tenths, 1, 2, TRUE);
     WordSetNumber(wk->wordSet, 2, score, 4, 0, TRUE);
-    GFL_WordSetFormatStrbuf(wk->wordSet, strbuf, format);
+    GFL_WordSetFormatStrbuf(wk->wordSet, stringBuffer, format);
     GFL_StrBufFree(format);
-    PokestarRecordMonitor_Print(wk, SCREEN_MAIN, WINDOW_GROSS, 0, 0, strbuf, PRINT_ALIGN_RIGHT,
+    PokestarRecordMonitor_Print(wk, SCREEN_MAIN, WINDOW_GROSS, 0, 0, stringBuffer, PRINT_ALIGN_RIGHT,
                                 PRINT_COLOR(13, 10, 11));
-    GFL_StrBufFree(strbuf);
+    GFL_StrBufFree(stringBuffer);
 }
 
 // Lights the arrows of the list that have movies to go to
@@ -1984,12 +1987,12 @@ static void PokestarRecordMonitor_PrintItem(PokestarRecordMonitorWork *wk, u32 i
 // Prints a message in the middle of a window
 static void PokestarRecordMonitor_PrintCentered(PokestarRecordMonitorWork *wk, PrintWindow *window, PrintQueue *queue,
                                                 MsgData *msgData, u32 message, u16 color, s32 y) {
-    StrBuf *strbuf = GFL_MsgDataLoadStrbufNew(msgData, message);
-    s32 width = GFL_FontGetBlockWidth(strbuf, wk->font, 0);
+    StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(msgData, message);
+    s32 width = GFL_FontGetBlockWidth(stringBuffer, wk->font, 0);
     s32 windowWidth = BmpWin_GetSizeX(window->window) * 8;
 
-    PrintWindow_Print(window, queue, (windowWidth - width) / 2 + 3, y, strbuf, wk->font, color);
-    GFL_StrBufFree(strbuf);
+    PrintWindow_Print(window, queue, (windowWidth - width) / 2 + 3, y, stringBuffer, wk->font, color);
+    GFL_StrBufFree(stringBuffer);
 }
 
 static void PokestarRecordMonitor_PrintTitle(PokestarRecordMonitorWork *wk, PrintWindow *window, PrintQueue *queue,

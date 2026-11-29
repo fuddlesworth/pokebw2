@@ -277,7 +277,7 @@ void GimmickGate_Delete(Field *field) {
     work = Field_GetGimmickWorkBlock(field, GIMMICK_GATE_WORK_BLOCK);
     GimmickGate_SaveWork(work);
     if (work->board != 0) {
-        Elboard_Free(work->board);
+        ElectronicBoard_Free(work->board);
     }
     GimmickGate_FreeWork(work);
 }
@@ -286,7 +286,7 @@ void GimmickGate_Update(Field *field) {
     GimmickGateWork *work;
 
     work = Field_GetGimmickWorkBlock(field, GIMMICK_GATE_WORK_BLOCK);
-    Elboard_Update(work->board, sBoardStep);
+    ElectronicBoard_Update(work->board, sBoardStep);
     FieldExpObj_StepAllAnimations(Field_GetExpObjSystem(field));
 }
 
@@ -313,7 +313,7 @@ void GimmickGate_SaveWork(GimmickGateWork *work) {
 
     data = GimmickGate_GetSave(work->field);
     data->initialized = work->initialized;
-    data->boardTime = Elboard_GetTime(work->board) >> 12;
+    data->boardTime = ElectronicBoard_GetTime(work->board) >> 12;
     data->hallOfFameMinutes = work->hallOfFameMinutes;
     data->messages = work->messages;
 }
@@ -351,7 +351,7 @@ void GimmickGate_RestoreEventFlags(GimmickGateWork *work) {
 }
 
 void GimmickGate_RestoreBoardTime(GimmickGateWork *work) {
-    Elboard_SetTime(work->board, work->boardTime << 12);
+    ElectronicBoard_SetTime(work->board, work->boardTime << 12);
 }
 
 GimmickGateWork *GimmickGate_CreateWork(Field *field) {
@@ -374,7 +374,7 @@ GimmickGateWork *GimmickGate_CreateWork(Field *field) {
     init.textOffset = 8;
     init.messageGap = 3;
     init.actor = FieldExpObj_GetActor(system, GIMMICK_GATE_BOARD_SCENE, GIMMICK_GATE_BOARD_ACTOR);
-    work->board = Elboard_Create(&init);
+    work->board = ElectronicBoard_Create(&init);
     return work;
 }
 
@@ -445,7 +445,7 @@ void GimmickGate_StartBoardAnimation(GimmickGateWork *work) {
     u32 anm;
 
     system = Field_GetExpObjSystem(work->field);
-    anm = work->zoneData->anmIndex;
+    anm = work->zoneData->animIndex;
     FieldExpObj_SetAnm(system, GIMMICK_GATE_BOARD_SCENE, GIMMICK_GATE_BOARD_ACTOR, sBoardAnimations[anm], TRUE);
 }
 
@@ -619,7 +619,7 @@ u32 GimmickGate_HasBoardEntry(GimmickGateWork *work) {
 
 void GimmickGate_AddBoardMessage(GimmickGateWork *work, ElboardMessageArg *message, u32 kind,
                                  GimmickGateBoardEntry *entry) {
-    Elboard_AddMessage(work->board, message);
+    ElectronicBoard_AddMessage(work->board, message);
     if (kind == GIMMICK_GATE_MESSAGE_ENTRY) {
         GimmickGate_AddMessage(work, kind, entry->flagId);
     } else {
@@ -643,7 +643,7 @@ void GimmickGate_SetupMessages(GimmickGateWork *work) {
 }
 
 void GimmickGate_SetupDefaultMessages(GimmickGateWork *work) {
-    if (!Elboard_GetMessageCount(work->board) && work->zoneData && work->zoneData->enabled) {
+    if (!ElectronicBoard_GetMessageCount(work->board) && work->zoneData && work->zoneData->enabled) {
         GimmickGate_AddSwarmMessage(work);
         GimmickGate_AddDateMessage(work);
         GimmickGate_AddWeatherMessage(work);
@@ -655,7 +655,7 @@ void GimmickGate_SetupDefaultMessages(GimmickGateWork *work) {
 }
 
 void GimmickGate_SetupHallOfFameMessages(GimmickGateWork *work) {
-    if (!Elboard_GetMessageCount(work->board) && work->zoneData && work->zoneData->enabled) {
+    if (!ElectronicBoard_GetMessageCount(work->board) && work->zoneData && work->zoneData->enabled) {
         GimmickGate_AddSwarmMessage(work);
         GimmickGate_AddDateMessage(work);
         GimmickGate_AddWeatherMessage(work);
@@ -665,7 +665,8 @@ void GimmickGate_SetupHallOfFameMessages(GimmickGateWork *work) {
 }
 
 void GimmickGate_SetupEntryMessages(GimmickGateWork *work) {
-    if (!Elboard_GetMessageCount(work->board) && work->boardEntries && work->zoneData && work->zoneData->enabled) {
+    if (!ElectronicBoard_GetMessageCount(work->board) && work->boardEntries && work->zoneData &&
+        work->zoneData->enabled) {
         GimmickGate_AddEntryMessages(work);
         GimmickGate_AddSwarmMessage(work);
         GimmickGate_AddDateMessage(work);
@@ -946,7 +947,7 @@ void GimmickGate_AddHallOfFameMessage(GimmickGateWork *work) {
     u32 message;
     s32 i;
 
-    wordSet = GFL_WordSetSystemCreateDefault(Elboard_GetHeapID(work->board));
+    wordSet = GFL_WordSetSystemCreateDefault(ElectronicBoard_GetHeapID(work->board));
     GimmickGate_GetHallOfFameSpecies(work, species, &count);
     switch (count) {
     case 1:
@@ -1117,7 +1118,7 @@ void GimmickGate_GetRoamerZones(GimmickGateWork *work, GimmickGateZoneList *list
 
     save = SaveControl_GetEncountSave(GameData_GetSaveControl(work->gameData));
     GimmickGateZoneList_Clear(list);
-    if (EncountSave_HasActiveEntry(save)) {
+    if (EncounterSave_HasActiveEntry(save)) {
         version = getGameVersion();
         switch (version) {
         case VERSION_WHITE2:
@@ -1135,7 +1136,7 @@ void GimmickGate_GetRoamerZones(GimmickGateWork *work, GimmickGateZoneList *list
             weather = WEATHER_GUSTY_RAIN;
             break;
         }
-        zone = EncountSave_GetRoamingPkmZone(save, (u8)slot);
+        zone = EncounterSave_GetRoamingPkmZone(save, (u8)slot);
         if (zone != GIMMICK_GATE_ZONE_NONE) {
             list->zones[0] = zone;
             list->weather[0] = weather;
@@ -1143,7 +1144,7 @@ void GimmickGate_GetRoamerZones(GimmickGateWork *work, GimmickGateZoneList *list
     }
 }
 
-BOOL Scrcmd_FieldGimmickGate_GimmickGateViewBoard(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_FieldGimmickGate_GimmickGateViewBoard(VM *vm, FieldScriptEnv *env) {
     ScriptWork *scriptWork;
     GameSystem *gsys;
     Field *field;

@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "A Join Avenue shop's land data patch: res/field/land_patches/<n>.json",
-    "description": "File n of ARCID_LAND_DATA_PATCH (a/1/5/4), which a Join Avenue shop's column 6 names for the occupants at odd places and its column 7 for those at even places (ResortShopData_GetShopParam in resort_mapcreate.c): the tiles that LandDataPatch_OverwriteAttr writes over the avenue's terrain where the shop stands, six tiles wide and as many rows as fit in the chunk, and the props that LoadLandDataPatchBuildings adds there (land_data_patch.c). tools/data/land_patch_data.py packs them in order.",
+    "description": "File n of ARCID_LAND_DATA_PATCH (a/1/5/4), which a Join Avenue shop's column 6 names for the occupants at odd places and its column 7 for those at even places (ResortShopData_GetShopParam in resort_mapcreate.c): the tiles that LandDataPatch_OverwriteAttribute writes over the avenue's terrain where the shop stands, six tiles wide and as many rows as fit in the chunk, and the props that LoadLandDataPatchBuildings adds there (land_data_patch.c). tools/data/land_patch_data.py packs them in order.",
     "type": "object",
     "additionalProperties": false,
     "required": [ "tiles", "props" ],
@@ -44,7 +44,7 @@
                         "properties": { "x": { "$ref": "#/$defs/fx32" }, "y": { "$ref": "#/$defs/fx32" }, "z": { "$ref": "#/$defs/fx32" } }
                     },
                     "rotation_y": { "type": "integer", "minimum": 0, "maximum": 65535, "description": "Its turn around the Y axis, in 65536ths of a turn" },
-                    "model": { "type": "integer", "minimum": 0, "maximum": 65535, "description": "Its model, by its ID in the area's props (FieldPropSystem_ConvResIDToIndex)" }
+                    "model": { "type": "integer", "minimum": 0, "maximum": 65535, "description": "Its model, by its ID in the area's props (FieldPropSystem_ConvResourceIDToIndex)" }
                 }
             }
         }

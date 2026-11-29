@@ -14,22 +14,22 @@ typedef struct {
     Field *field;
     u32 unk08;
     BOOL updateDisable;
-} FieldmapCtrlGrid;
+} FieldMapControlGrid;
 
-static void FieldmapCtrlGrid_Create(Field *field, VecFx32 *pos, u16 dir);
-static void FieldmapCtrlGrid_Free(Field *field);
-static void FieldmapCtrlGrid_Update(Field *field, VecFx32 *pos);
-static VecFx32 *FieldmapCtrlGrid_GetPos(Field *field);
+static void FieldMapControlGrid_Create(Field *field, VecFx32 *pos, u16 dir);
+static void FieldMapControlGrid_Free(Field *field);
+static void FieldMapControlGrid_Update(Field *field, VecFx32 *pos);
+static VecFx32 *FieldMapControlGrid_GetPosition(Field *field);
 
-const FieldmapCtrlVTable FIELDMAP_CTRL_GRID = {
-    FIELDMAP_CTRL_TYPE_GRID, FieldmapCtrlGrid_Create, FieldmapCtrlGrid_Update,
-    FieldmapCtrlGrid_Free,   FieldmapCtrlGrid_GetPos,
+const FieldmapCtrlVTable FIELD_MAP_CONTROL_GRID = {
+    FIELD_MAP_CONTROL_TYPE_GRID, FieldMapControlGrid_Create,      FieldMapControlGrid_Update,
+    FieldMapControlGrid_Free,    FieldMapControlGrid_GetPosition,
 };
 
-static void FieldmapCtrlGrid_Create(Field *field, VecFx32 *pos, u16 dir) {
+static void FieldMapControlGrid_Create(Field *field, VecFx32 *pos, u16 dir) {
     HeapID heapId = Field_GetHeapID(field);
-    FieldmapCtrlGrid *controller =
-        GFL_HeapAllocate(heapId, sizeof(FieldmapCtrlGrid), TRUE, "fieldmap_ctrl_grid.c", 104);
+    FieldMapControlGrid *controller =
+        GFL_HeapAllocate(heapId, sizeof(FieldMapControlGrid), TRUE, "fieldmap_ctrl_grid.c", 104);
     FieldPlayer *player;
     FieldActor *actor;
 
@@ -37,18 +37,18 @@ static void FieldmapCtrlGrid_Create(Field *field, VecFx32 *pos, u16 dir) {
     controller->field = field;
     player = Field_GetPlayer(field);
     actor = FieldPlayer_GetActor(player);
-    CheckSetActorFaceDir(actor, dir);
+    CheckSetActorFaceDirection(actor, dir);
     FieldPlayer_InitGrid(player, heapId);
-    Field_SetPlayerPosPtr(field, GetMModelWPosPtr(actor));
+    Field_SetPlayerPositionPtr(field, GetMModelWPositionPtr(actor));
     Field_SetController(field, controller);
 }
 
-static void FieldmapCtrlGrid_Free(Field *field) {
+static void FieldMapControlGrid_Free(Field *field) {
     GFL_HeapFree(Field_GetController(field));
 }
 
-static void FieldmapCtrlGrid_Update(Field *field, VecFx32 *pos) {
-    FieldmapCtrlGrid *controller = Field_GetController(field);
+static void FieldMapControlGrid_Update(Field *field, VecFx32 *pos) {
+    FieldMapControlGrid *controller = Field_GetController(field);
     FieldPlayer *player = Field_GetPlayer(field);
 
     if (!controller->updateDisable) {
@@ -63,12 +63,12 @@ static void FieldmapCtrlGrid_Update(Field *field, VecFx32 *pos) {
     }
 }
 
-static VecFx32 *FieldmapCtrlGrid_GetPos(Field *field) {
-    return GetMModelWPosPtr(FieldPlayer_GetActor(Field_GetPlayer(field)));
+static VecFx32 *FieldMapControlGrid_GetPosition(Field *field) {
+    return GetMModelWPositionPtr(FieldPlayer_GetActor(Field_GetPlayer(field)));
 }
 
 void FieldmapCtrlGrid_SetUpdateDisable(Field *field, BOOL disable) {
-    FieldmapCtrlGrid *controller = Field_GetController(field);
+    FieldMapControlGrid *controller = Field_GetController(field);
 
     controller->updateDisable = disable;
 }

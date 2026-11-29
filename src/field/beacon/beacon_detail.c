@@ -54,7 +54,7 @@ typedef struct {
     u16 charFile;
     // The animations follow it
     u16 cellFile;
-} BeaconDetailObjResFiles;
+} BeaconDetailObjResourceFiles;
 
 // The index of the beacon shown, until the one the screen was opened for is found
 #define BEACON_DETAIL_INDEX_NONE 0xff
@@ -62,11 +62,11 @@ typedef struct {
 static BOOL BeaconDetail_Init(GameProc *proc, u32 *state, void *param, void *data);
 static BOOL BeaconDetail_Exit(GameProc *proc, u32 *state, void *param, void *data);
 static BOOL BeaconDetail_Main(GameProc *proc, u32 *state, void *param, void *data);
-static u32 BeaconDetail_SeqInput(BeaconDetailWork *work);
-static u32 BeaconDetail_SeqWait(BeaconDetailWork *work);
-static u32 BeaconDetail_SeqInit(BeaconDetailWork *work);
-static u32 BeaconDetail_SeqFadeIn(BeaconDetailWork *work);
-static u32 BeaconDetail_SeqFadeOut(BeaconDetailWork *work);
+static u32 BeaconDetail_SequenceInput(BeaconDetailWork *work);
+static u32 BeaconDetail_SequenceWait(BeaconDetailWork *work);
+static u32 BeaconDetail_SequenceInit(BeaconDetailWork *work);
+static u32 BeaconDetail_SequenceFadeIn(BeaconDetailWork *work);
+static u32 BeaconDetail_SequenceFadeOut(BeaconDetailWork *work);
 static void BeaconDetail_InitData(BeaconDetailWork *work);
 static void BeaconDetail_FreeData(BeaconDetailWork *work);
 static void BeaconDetail_InitSystems(BeaconDetailWork *work);
@@ -76,21 +76,21 @@ static void BeaconDetail_FreeBGs(BeaconDetailWork *work);
 static TouchBar *BeaconDetail_CreateTouchBar(CellActorUnit *unit, HeapID heapId);
 static void BeaconDetail_FreeTouchBar(TouchBar *touchBar);
 static void BeaconDetail_UpdateTouchBar(TouchBar *touchBar);
-static void BeaconDetail_LoadObjRes(BeaconDetailWork *work, BeaconDetailObjRes *res,
-                                    const BeaconDetailObjResFiles *files, ArcTool *arc);
-static void BeaconDetail_FreeObjRes(BeaconDetailWork *work, BeaconDetailObjRes *res);
+static void BeaconDetail_LoadObjResource(BeaconDetailWork *work, BeaconDetailObjResource *res,
+                                         const BeaconDetailObjResourceFiles *files, ArcTool *arc);
+static void BeaconDetail_FreeObjResource(BeaconDetailWork *work, BeaconDetailObjResource *res);
 static void BeaconDetail_LoadObjs(BeaconDetailWork *work, ArcTool *arc);
 static void BeaconDetail_FreeObjs(BeaconDetailWork *work);
 static void BeaconDetail_InitWindow(BeaconDetailWindow *window, u8 bg, u8 palette, u8 x, u8 y, u8 width, u8 height);
-static CellActor *BeaconDetail_AddActor(BeaconDetailWork *work, CellActorUnit *unit, BeaconDetailObjRes *res, s16 x,
-                                        s16 y, u8 anim, u8 priority, u8 bgPriority, u16 surface);
+static CellActor *BeaconDetail_AddActor(BeaconDetailWork *work, CellActorUnit *unit, BeaconDetailObjResource *res,
+                                        s16 x, s16 y, u8 anim, u8 priority, u8 bgPriority, u16 surface);
 static void BeaconDetail_CreateMapActors(BeaconDetailWork *work);
 static void BeaconDetail_FreeMapActors(BeaconDetailWork *work);
 static void BeaconDetail_CreateInfoWindow(BeaconDetailWork *work);
 static void BeaconDetail_FreeInfoWindow(BeaconDetailWork *work);
 static void BeaconDetail_CreatePanels(BeaconDetailWork *work);
 static void BeaconDetail_FreePanels(BeaconDetailWork *work);
-static void BeaconDetail_UpdatePMSDraw(BeaconDetailWork *work);
+static void BeaconDetail_UpdateEasyChatDraw(BeaconDetailWork *work);
 
 // The widths of the windows of a panel's name, job, hobby and play time
 static const u8 sBeaconDetailWindowWidths[] = { 19, 19, 19, 11 };
@@ -120,7 +120,7 @@ static BOOL BeaconDetail_Init(GameProc *proc, u32 *state, void *param, void *dat
     BeaconDetail_LoadObjs(work, work->arc);
     BeaconDetail_CreateMapActors(work);
     BeaconDetail_CreatePanels(work);
-    work->touchBar = BeaconDetail_CreateTouchBar(BeaconDetailGraphic_GetClActUnit(work->graphic), work->heapId);
+    work->touchBar = BeaconDetail_CreateTouchBar(BeaconDetailGraphic_GetCellActorUnit(work->graphic), work->heapId);
     return TRUE;
 }
 
@@ -149,45 +149,45 @@ static BOOL BeaconDetail_Main(GameProc *proc, u32 *state, void *param, void *dat
     if (work->empty) {
         return TRUE;
     }
-    if ((int)*state >= BEACON_DETAIL_SEQ_INPUT && (int)*state <= BEACON_DETAIL_SEQ_WAIT) {
+    if ((int)*state >= BEACON_DETAIL_SEQUENCE_INPUT && (int)*state <= BEACON_DETAIL_SEQUENCE_WAIT) {
         BeaconDetail_UpdateTouchBar(work->touchBar);
     }
     switch (*state) {
-    case BEACON_DETAIL_SEQ_INIT:
-        *state = BeaconDetail_SeqInit(work);
+    case BEACON_DETAIL_SEQUENCE_INIT:
+        *state = BeaconDetail_SequenceInit(work);
         break;
-    case BEACON_DETAIL_SEQ_FADE_IN:
-        *state = BeaconDetail_SeqFadeIn(work);
+    case BEACON_DETAIL_SEQUENCE_FADE_IN:
+        *state = BeaconDetail_SequenceFadeIn(work);
         break;
-    case BEACON_DETAIL_SEQ_INPUT:
-        *state = BeaconDetail_SeqInput(work);
+    case BEACON_DETAIL_SEQUENCE_INPUT:
+        *state = BeaconDetail_SequenceInput(work);
         break;
-    case BEACON_DETAIL_SEQ_WAIT:
-        *state = BeaconDetail_SeqWait(work);
+    case BEACON_DETAIL_SEQUENCE_WAIT:
+        *state = BeaconDetail_SequenceWait(work);
         break;
-    case BEACON_DETAIL_SEQ_FADE_OUT:
-        *state = BeaconDetail_SeqFadeOut(work);
+    case BEACON_DETAIL_SEQUENCE_FADE_OUT:
+        *state = BeaconDetail_SequenceFadeOut(work);
         break;
-    case BEACON_DETAIL_SEQ_END:
+    case BEACON_DETAIL_SEQUENCE_END:
         return TRUE;
     }
     GFL_TCBExMgrUpdate(work->tcbManager);
     PrintQueue_Main(work->printQueue);
-    BeaconDetail_UpdatePMSDraw(work);
+    BeaconDetail_UpdateEasyChatDraw(work);
     BeaconDetailGraphic_Update(work->graphic);
     return FALSE;
 }
 
-static u32 BeaconDetail_SeqInput(BeaconDetailWork *work) {
+static u32 BeaconDetail_SequenceInput(BeaconDetailWork *work) {
     return BeaconDetailSub_Input(work);
 }
 
-static u32 BeaconDetail_SeqWait(BeaconDetailWork *work) {
+static u32 BeaconDetail_SequenceWait(BeaconDetailWork *work) {
     if (work->taskCount) {
-        return BEACON_DETAIL_SEQ_WAIT;
+        return BEACON_DETAIL_SEQUENCE_WAIT;
     }
     BeaconDetailSub_EndWait(work);
-    return BEACON_DETAIL_SEQ_INPUT;
+    return BEACON_DETAIL_SEQUENCE_INPUT;
 }
 
 enum {
@@ -195,7 +195,7 @@ enum {
     STEP_WAIT,
 };
 
-static u32 BeaconDetail_SeqInit(BeaconDetailWork *work) {
+static u32 BeaconDetail_SequenceInit(BeaconDetailWork *work) {
     switch (work->seq) {
     case STEP_START:
         BeaconDetailSub_Start(work);
@@ -204,14 +204,14 @@ static u32 BeaconDetail_SeqInit(BeaconDetailWork *work) {
     case STEP_WAIT:
         if (PrintQueue_IsEmpty(work->printQueue)) {
             work->seq = 0;
-            return BEACON_DETAIL_SEQ_FADE_IN;
+            return BEACON_DETAIL_SEQUENCE_FADE_IN;
         }
         break;
     }
-    return BEACON_DETAIL_SEQ_INIT;
+    return BEACON_DETAIL_SEQUENCE_INIT;
 }
 
-static u32 BeaconDetail_SeqFadeIn(BeaconDetailWork *work) {
+static u32 BeaconDetail_SequenceFadeIn(BeaconDetailWork *work) {
     switch (work->seq) {
     case STEP_START:
         GFL_FadeSet(3, 16, 0, 0);
@@ -220,14 +220,14 @@ static u32 BeaconDetail_SeqFadeIn(BeaconDetailWork *work) {
     case STEP_WAIT:
         if (!GFL_FadeIsRunning()) {
             work->seq = 0;
-            return BEACON_DETAIL_SEQ_INPUT;
+            return BEACON_DETAIL_SEQUENCE_INPUT;
         }
         break;
     }
-    return BEACON_DETAIL_SEQ_FADE_IN;
+    return BEACON_DETAIL_SEQUENCE_FADE_IN;
 }
 
-static u32 BeaconDetail_SeqFadeOut(BeaconDetailWork *work) {
+static u32 BeaconDetail_SequenceFadeOut(BeaconDetailWork *work) {
     switch (work->seq) {
     case STEP_START:
         // The return button's animation ends first, unless the game itself ends the screen
@@ -243,11 +243,11 @@ static u32 BeaconDetail_SeqFadeOut(BeaconDetailWork *work) {
     case STEP_WAIT:
         if (!GFL_FadeIsRunning()) {
             work->seq = 0;
-            return BEACON_DETAIL_SEQ_END;
+            return BEACON_DETAIL_SEQUENCE_END;
         }
         break;
     }
-    return BEACON_DETAIL_SEQ_FADE_OUT;
+    return BEACON_DETAIL_SEQUENCE_FADE_OUT;
 }
 
 // Lists the log's beacons that the screen can show, and finds the one it was opened for
@@ -306,7 +306,7 @@ static void BeaconDetail_InitSystems(BeaconDetailWork *work) {
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
     work->wordSet = GFL_WordSetSystemCreate(8, 64, work->heapId);
     work->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BEACON_DETAIL, work->heapId);
-    work->countryMsgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_COUNTRY_NAMES, work->heapId);
+    work->countryMessageData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_COUNTRY_NAMES, work->heapId);
     work->formatBuf = GFL_StrBufCreate(145, work->heapId);
     work->textBuf = GFL_StrBufCreate(145, work->heapId);
     work->unk144 = GFL_StrBufCreate(145, work->heapId);
@@ -316,7 +316,7 @@ static void BeaconDetail_FreeSystems(BeaconDetailWork *work) {
     GFL_StrBufFree(work->unk144);
     GFL_StrBufFree(work->textBuf);
     GFL_StrBufFree(work->formatBuf);
-    GFL_MsgDataFree(work->countryMsgData);
+    GFL_MsgDataFree(work->countryMessageData);
     GFL_MsgDataFree(work->msgData);
     GFL_WordSetSystemFree(work->wordSet);
     GFL_FontFree(work->font);
@@ -385,16 +385,16 @@ static void BeaconDetail_UpdateTouchBar(TouchBar *touchBar) {
     TouchBar_Main(touchBar);
 }
 
-static void BeaconDetail_LoadObjRes(BeaconDetailWork *work, BeaconDetailObjRes *res,
-                                    const BeaconDetailObjResFiles *files, ArcTool *arc) {
-    MI_CpuFill8(res, 0, sizeof(BeaconDetailObjRes));
+static void BeaconDetail_LoadObjResource(BeaconDetailWork *work, BeaconDetailObjResource *res,
+                                         const BeaconDetailObjResourceFiles *files, ArcTool *arc) {
+    MI_CpuFill8(res, 0, sizeof(BeaconDetailObjResource));
     res->palette = ClActSys_LoadPlttRange(arc, files->paletteFile, files->vramType, files->paletteOffset * 0x20, 0,
                                           files->paletteCount, work->heapId);
     res->chars = ClActSys_LoadChars(arc, files->charFile, FALSE, files->vramType, work->heapId);
     res->cellAnims = ClActSys_LoadCellAnims(arc, files->cellFile, files->cellFile + 1, work->heapId);
 }
 
-static void BeaconDetail_FreeObjRes(BeaconDetailWork *work, BeaconDetailObjRes *res) {
+static void BeaconDetail_FreeObjResource(BeaconDetailWork *work, BeaconDetailObjResource *res) {
     ClActSys_FreeCellAnims(res->cellAnims);
     ClActSys_FreeChars(res->chars);
     ClActSys_FreePltt(res->palette);
@@ -408,15 +408,15 @@ static void BeaconDetail_LoadObjs(BeaconDetailWork *work, ArcTool *arc) {
 
     work->trainerArc = MakeTrGraArcHandle(work->heapId);
     {
-        BeaconDetailObjResFiles files = { CLACT_VRAM_BOTH, 0, 3, 24, 25, 26 };
+        BeaconDetailObjResourceFiles files = { CLACT_VRAM_BOTH, 0, 3, 24, 25, 26 };
 
-        BeaconDetail_LoadObjRes(work, &work->iconRes, &files, arc);
+        BeaconDetail_LoadObjResource(work, &work->iconRes, &files, arc);
     }
     {
-        BeaconDetailObjResFiles files = { CLACT_VRAM_MAIN, 10, 1, 0, 49, 65 };
+        BeaconDetailObjResourceFiles files = { CLACT_VRAM_MAIN, 10, 1, 0, 49, 65 };
 
         unionArc = GFL_ArcSysCreateFileHandle(ARCID_WIFI_UNIONCHAR, work->tailHeapId);
-        BeaconDetail_LoadObjRes(work, &work->unionRes, &files, unionArc);
+        BeaconDetail_LoadObjResource(work, &work->unionResource, &files, unionArc);
     }
     work->unionPalette.file = GFL_ArcToolReadHeapNew(unionArc, 0, work->heapId);
     NNS_G2dGetUnpackedPaletteData(work->unionPalette.file, &work->unionPalette.data);
@@ -438,14 +438,14 @@ static void BeaconDetail_FreeObjs(BeaconDetailWork *work) {
     int i;
 
     for (i = 0; i < BEACON_DETAIL_PANEL_COUNT; i++) {
-        BeaconDetail_FreeObjRes(work, &work->trainerRes[i]);
+        BeaconDetail_FreeObjResource(work, &work->trainerRes[i]);
     }
     for (i = 0; i < BEACON_DETAIL_UNION_VIEW_COUNT; i++) {
         GFL_HeapFree(work->unionChars[i].file);
     }
     GFL_HeapFree(work->unionPalette.file);
-    BeaconDetail_FreeObjRes(work, &work->unionRes);
-    BeaconDetail_FreeObjRes(work, &work->iconRes);
+    BeaconDetail_FreeObjResource(work, &work->unionResource);
+    BeaconDetail_FreeObjResource(work, &work->iconRes);
     GFL_ArcToolFree(work->trainerArc);
 }
 
@@ -457,8 +457,8 @@ static void BeaconDetail_InitWindow(BeaconDetailWindow *window, u8 bg, u8 palett
     BmpWin_TransferNow(window->window);
 }
 
-static CellActor *BeaconDetail_AddActor(BeaconDetailWork *work, CellActorUnit *unit, BeaconDetailObjRes *res, s16 x,
-                                        s16 y, u8 anim, u8 priority, u8 bgPriority, u16 surface) {
+static CellActor *BeaconDetail_AddActor(BeaconDetailWork *work, CellActorUnit *unit, BeaconDetailObjResource *res,
+                                        s16 x, s16 y, u8 anim, u8 priority, u8 bgPriority, u16 surface) {
     ClActorSetup setup;
 
     setup.x = x;
@@ -470,10 +470,10 @@ static CellActor *BeaconDetail_AddActor(BeaconDetailWork *work, CellActorUnit *u
 }
 
 static void BeaconDetail_CreateMapActors(BeaconDetailWork *work) {
-    CellActorUnit *unit = BeaconDetailGraphic_GetClActUnit(work->graphic);
+    CellActorUnit *unit = BeaconDetailGraphic_GetCellActorUnit(work->graphic);
 
     work->actors[BEACON_DETAIL_ACTOR_TRAINER] =
-        BeaconDetail_AddActor(work, unit, &work->unionRes, 128, 120, 0, 1, 2, CLACT_SURFACE_MAIN);
+        BeaconDetail_AddActor(work, unit, &work->unionResource, 128, 120, 0, 1, 2, CLACT_SURFACE_MAIN);
     ClActor_SetPalette(work->actors[BEACON_DETAIL_ACTOR_TRAINER], 0, 1);
     work->actors[BEACON_DETAIL_ACTOR_RECENT] =
         BeaconDetail_AddActor(work, unit, &work->iconRes, 96, 120, 0, 2, 2, CLACT_SURFACE_MAIN);
@@ -497,7 +497,7 @@ static void BeaconDetail_FreeInfoWindow(BeaconDetailWork *work) {
 }
 
 static void BeaconDetail_CreatePanels(BeaconDetailWork *work) {
-    CellActorUnit *unit = BeaconDetailGraphic_GetClActUnit(work->graphic);
+    CellActorUnit *unit = BeaconDetailGraphic_GetCellActorUnit(work->graphic);
     int i;
     int j;
 
@@ -551,7 +551,7 @@ static void BeaconDetail_FreePanels(BeaconDetailWork *work) {
     PMSDraw_Delete(work->pmsDraw);
 }
 
-static void BeaconDetail_UpdatePMSDraw(BeaconDetailWork *work) {
+static void BeaconDetail_UpdateEasyChatDraw(BeaconDetailWork *work) {
     PMSDraw_Main(work->pmsDraw);
 }
 

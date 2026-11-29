@@ -19,8 +19,8 @@
 // The script of Mr. Medal, whose actor and NPC the medal commands look for
 #define SCRID_MR_MEDAL 0x298e
 
-// What Scrcmd_Medal_MedalGetCount counts: the medals of a status, the medals the next rank needs, the medals that can
-// be hinted, the medals not yet obtained, or the rank itself
+// What ScriptCommand_Medal_MedalGetCount counts: the medals of a status, the medals the next rank needs, the medals
+// that can be hinted, the medals not yet obtained, or the rank itself
 enum {
     MEDAL_GET_COUNT_STATUS_1,
     MEDAL_GET_COUNT_DISCOVERED,
@@ -32,7 +32,7 @@ enum {
     MEDAL_GET_COUNT_RANK,
 };
 
-BOOL Scrcmd_Medal_MedalGetCount(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Medal_MedalGetCount(VM *vm, FieldScriptEnv *env) {
     MedalBox *box = SaveControl_GetMedalBox(GameData_GetSaveControl(FieldScriptEnv_GetGameData(env)));
     u8 mode = VM_Read8(vm);
     u16 *result = ScriptReadVar(vm, env);
@@ -66,7 +66,7 @@ BOOL Scrcmd_Medal_MedalGetCount(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Medal_MedalAcknowledge(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Medal_MedalAcknowledge(VM *vm, FieldScriptEnv *env) {
     MedalBox *box = SaveControl_GetMedalBox(GameData_GetSaveControl(FieldScriptEnv_GetGameData(env)));
     u16 medal = ScriptReadAny(vm, env);
     u16 acknowledge = ScriptReadAny(vm, env);
@@ -82,7 +82,7 @@ BOOL Scrcmd_Medal_MedalAcknowledge(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Medal_MedalGetSpinTradeActor(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Medal_MedalGetSpinTradeActor(VM *vm, FieldScriptEnv *env) {
     Field *field = GSYS_GetField(FieldScriptEnv_GetGameSystem(env));
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     u16 *exists = ScriptReadVar(vm, env);
@@ -97,7 +97,7 @@ BOOL Scrcmd_Medal_MedalGetSpinTradeActor(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Medal_MedalGive(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Medal_MedalGive(VM *vm, FieldScriptEnv *env) {
     MedalBox *box = SaveControl_GetMedalBox(GameData_GetSaveControl(FieldScriptEnv_GetGameData(env)));
     u16 medal = ScriptReadAny(vm, env);
 
@@ -107,7 +107,7 @@ BOOL Scrcmd_Medal_MedalGive(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Medal_MedalDiscover(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Medal_MedalDiscover(VM *vm, FieldScriptEnv *env) {
     MedalBox *box = SaveControl_GetMedalBox(GameData_GetSaveControl(FieldScriptEnv_GetGameData(env)));
     u16 medal = ScriptReadAny(vm, env);
 
@@ -117,7 +117,7 @@ BOOL Scrcmd_Medal_MedalDiscover(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Medal_MedalGetFieldEffectID(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Medal_MedalGetFieldEffectID(VM *vm, FieldScriptEnv *env) {
     MedalData data;
     u16 medal;
     u16 *result;
@@ -160,7 +160,7 @@ u32 GetHintableMedalCount(FieldScriptEnv *env) {
     return count;
 }
 
-BOOL Scrcmd_Medal_MedalIsObtained(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Medal_MedalIsObtained(VM *vm, FieldScriptEnv *env) {
     MedalBox *box = SaveControl_GetMedalBox(GameData_GetSaveControl(FieldScriptEnv_GetGameData(env)));
     u16 *result = ScriptReadVar(vm, env);
 
@@ -172,7 +172,7 @@ BOOL Scrcmd_Medal_MedalIsObtained(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Medal_MedalGetMostCompleteCategory(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Medal_MedalGetMostCompleteCategory(VM *vm, FieldScriptEnv *env) {
     s32 j;
     fx32 best = 0;
     fx32 obtained[5] = { 0 };
@@ -219,7 +219,7 @@ FieldActor *GetMrMedalActorIndex(Field *field) {
     actorSystem = Field_GetActorSystem(field);
     if (NextActor(actorSystem, &actor, &index) == TRUE) {
         do {
-            if (FldAct_GetSCRID(actor) == SCRID_MR_MEDAL) {
+            if (FieldActor_GetSCRID(actor) == SCRID_MR_MEDAL) {
                 return actor;
             }
         } while (NextActor(actorSystem, &actor, &index) == TRUE);
@@ -247,7 +247,7 @@ u32 GetMrMedalActorUID(GameData *gameData) {
     return -1;
 }
 
-BOOL Scrcmd_Medal_MedalDiscoverInitial(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Medal_MedalDiscoverInitial(VM *vm, FieldScriptEnv *env) {
     GameData *gameData;
     SaveControl *save;
     MedalBox *box;

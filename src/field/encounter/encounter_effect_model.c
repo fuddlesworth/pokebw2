@@ -50,42 +50,42 @@ typedef struct EncounterModelWork {
     s32 se;
 } EncounterModelWork;
 
-GameEvent *EncEffModel_CreateModel7(GameSystem *gsys, Field *field, BOOL white) {
-    return EncEffModel_Create(gsys, field, 7, 6, white);
+GameEvent *EncounterEffectModel_CreateModel7(GameSystem *gsys, Field *field, BOOL white) {
+    return EncounterEffectModel_Create(gsys, field, 7, 6, white);
 }
 
-GameEvent *EncEffModel_CreateModel9(GameSystem *gsys, Field *field, BOOL white) {
-    return EncEffModel_Create(gsys, field, 9, 8, white);
+GameEvent *EncounterEffectModel_CreateModel9(GameSystem *gsys, Field *field, BOOL white) {
+    return EncounterEffectModel_Create(gsys, field, 9, 8, white);
 }
 
-GameEvent *EncEffModel_CreateModel5(GameSystem *gsys, Field *field, BOOL white) {
-    return EncEffModel_Create(gsys, field, 5, 4, white);
+GameEvent *EncounterEffectModel_CreateModel5(GameSystem *gsys, Field *field, BOOL white) {
+    return EncounterEffectModel_Create(gsys, field, 5, 4, white);
 }
 
-GameEvent *EncEffModel_CreateModel3(GameSystem *gsys, Field *field, BOOL white) {
-    return EncEffModel_Create(gsys, field, 3, 2, white);
+GameEvent *EncounterEffectModel_CreateModel3(GameSystem *gsys, Field *field, BOOL white) {
+    return EncounterEffectModel_Create(gsys, field, 3, 2, white);
 }
 
-GameEvent *EncEffModel_CreateModel1(GameSystem *gsys, Field *field, BOOL white) {
-    return EncEffModel_Create(gsys, field, 1, 0, white);
+GameEvent *EncounterEffectModel_CreateModel1(GameSystem *gsys, Field *field, BOOL white) {
+    return EncounterEffectModel_Create(gsys, field, 1, 0, white);
 }
 
-GameEvent *EncEffModel_CreateZoroark(GameSystem *gsys, Field *field, BOOL white) {
+GameEvent *EncounterEffectModel_CreateZoroark(GameSystem *gsys, Field *field, BOOL white) {
     GameEvent *event;
     EncounterModelWork *work;
 
-    event = EncEffModel_Create(gsys, field, 11, 10, white);
-    work = EncEff_GetWorkArea(Field_GetEncEff(field));
+    event = EncounterEffectModel_Create(gsys, field, 11, 10, white);
+    work = EncounterEffect_GetWorkArea(Field_GetEncEff(field));
     work->se = SEQ_SE_ZORO_01;
     return event;
 }
 
-GameEvent *EncEffModel_Create(GameSystem *gsys, Field *field, u32 modelId, u32 animId, BOOL white) {
+GameEvent *EncounterEffectModel_Create(GameSystem *gsys, Field *field, u32 modelId, u32 animId, BOOL white) {
     EncounterModelWork *work;
     GameEvent *event;
 
-    work = EncEff_AllocWorkArea(Field_GetEncEff(GSYS_GetField(gsys)), sizeof(EncounterModelWork), 0x50);
-    event = GameEvent_Create(gsys, NULL, EncEffModel_EventCallback, 0);
+    work = EncounterEffect_AllocWorkArea(Field_GetEncEff(GSYS_GetField(gsys)), sizeof(EncounterModelWork), 0x50);
+    event = GameEvent_Create(gsys, NULL, EncounterEffectModel_EventCallback, 0);
     work->field = field;
     work->modelId = modelId;
     work->animId = animId;
@@ -98,8 +98,8 @@ GameEvent *EncEffModel_Create(GameSystem *gsys, Field *field, u32 modelId, u32 a
     return event;
 }
 
-void EncEffModel_Render(EncEff *effect) {
-    EncounterModelWork *work = EncEff_GetWorkArea(effect);
+void EncounterEffectModel_Render(EncEff *effect) {
+    EncounterModelWork *work = EncounterEffect_GetWorkArea(effect);
 
     GFL_G3DAnmMdlDrawHeadless(work->actor);
 }
@@ -111,12 +111,12 @@ static inline fx32 GetAnimFrame(G3DActor *actor) {
     return frame;
 }
 
-GameEventReturnCode EncEffModel_EventCallback(GameEvent *event, u32 *state, void *data) {
+GameEventReturnCode EncounterEffectModel_EventCallback(GameEvent *event, u32 *state, void *data) {
     EncounterModelWork *work;
     fx32 frameCount;
     fx32 frame;
 
-    work = EncEff_GetWorkArea(Field_GetEncEff(GSYS_GetField(GameEvent_GetGameSystem(event))));
+    work = EncounterEffect_GetWorkArea(Field_GetEncEff(GSYS_GetField(GameEvent_GetGameSystem(event))));
 
     switch (*state) {
     case STEP_START_FLASH:

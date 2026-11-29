@@ -36,7 +36,7 @@ enum {
     LIST_MENU_STATE_SELECT,
 };
 
-static GameEventReturnCode ScrcmdMsgwin_YesNoEventMain(GameEvent *event, u32 *state, void *data) {
+static GameEventReturnCode ScriptCommandMsgwin_YesNoEventMain(GameEvent *event, u32 *state, void *data) {
     YesNoEvent *yesNo = data;
 
     FieldScriptEnv_GetScriptWork(yesNo->env);
@@ -72,8 +72,8 @@ static GameEventReturnCode ScrcmdMsgwin_YesNoEventMain(GameEvent *event, u32 *st
     return GAMEEVENT_CONTINUE;
 }
 
-static GameEvent *ScrcmdMsgwin_CreateYesNoEvent(GameSystem *gsys, FieldScriptEnv *env, u16 *result) {
-    GameEvent *event = GameEvent_Create(gsys, NULL, ScrcmdMsgwin_YesNoEventMain, sizeof(YesNoEvent));
+static GameEvent *ScriptCommandMsgwin_CreateYesNoEvent(GameSystem *gsys, FieldScriptEnv *env, u16 *result) {
+    GameEvent *event = GameEvent_Create(gsys, NULL, ScriptCommandMsgwin_YesNoEventMain, sizeof(YesNoEvent));
     YesNoEvent *yesNo = GameEvent_GetData(event);
 
     yesNo->env = env;
@@ -81,11 +81,11 @@ static GameEvent *ScrcmdMsgwin_CreateYesNoEvent(GameSystem *gsys, FieldScriptEnv
     return event;
 }
 
-BOOL Scrcmd_Menu_YesNoWin(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Menu_YesNoWindow(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
 
-    ScriptWork_CallEvent(work, ScrcmdMsgwin_CreateYesNoEvent(FieldScriptEnv_GetGameSystem(env), env, result));
+    ScriptWork_CallEvent(work, ScriptCommandMsgwin_CreateYesNoEvent(FieldScriptEnv_GetGameSystem(env), env, result));
     return TRUE;
 }
 
@@ -126,48 +126,48 @@ static GameEvent *CreateListMenuCallEvent(GameSystem *gsys, FieldScriptEnv *env,
     return event;
 }
 
-BOOL Scrcmd_Menu_ListMenuInitCommon(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Menu_ListMenuInitCommon(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     u8 x = VM_Read8(vm);
     u8 y = VM_Read8(vm);
     u16 cursor = ScriptReadAny(vm, env);
     u8 flags = VM_Read8(vm);
-    u16 *result = ScriptWork_GetWkAddr(work, gameData, VM_Read16(vm));
+    u16 *result = ScriptWork_GetWorkAddr(work, gameData, VM_Read16(vm));
 
     InitListMenu(env, x, y, cursor, flags, LIST_MENU_ANCHOR_TOP_LEFT, result, ScriptWork_GetWordSet(work), NULL);
     return TRUE;
 }
 
-BOOL Scrcmd_Menu_ListMenuAnchorTopLeft(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Menu_ListMenuAnchorTopLeft(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     u8 x = VM_Read8(vm);
     u8 y = VM_Read8(vm);
     u16 cursor = ScriptReadAny(vm, env);
     u8 flags = VM_Read8(vm);
-    u16 *result = ScriptWork_GetWkAddr(work, gameData, VM_Read16(vm));
+    u16 *result = ScriptWork_GetWorkAddr(work, gameData, VM_Read16(vm));
     WordSet *wordSet = ScriptWork_GetWordSet(work);
 
     InitListMenu(env, x, y, cursor, flags, LIST_MENU_ANCHOR_TOP_LEFT, result, wordSet, GetFieldScriptMsgData(env));
     return TRUE;
 }
 
-BOOL Scrcmd_Menu_ListMenuAnchorTopRight(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Menu_ListMenuAnchorTopRight(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     u8 x = VM_Read8(vm);
     u8 y = VM_Read8(vm);
     u16 cursor = ScriptReadAny(vm, env);
     u8 flags = VM_Read8(vm);
-    u16 *result = ScriptWork_GetWkAddr(work, gameData, VM_Read16(vm));
+    u16 *result = ScriptWork_GetWorkAddr(work, gameData, VM_Read16(vm));
     WordSet *wordSet = ScriptWork_GetWordSet(work);
 
     InitListMenu(env, x, y, cursor, flags, LIST_MENU_ANCHOR_TOP_RIGHT, result, wordSet, GetFieldScriptMsgData(env));
     return TRUE;
 }
 
-BOOL Scrcmd_Menu_ListMenuAdd(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Menu_ListMenuAdd(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     u16 messageId = VM_Read16(vm);
     u16 descriptionId = VM_Read16(vm);
@@ -178,14 +178,14 @@ BOOL Scrcmd_Menu_ListMenuAdd(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Menu_ListMenuShow(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Menu_ListMenuShow(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
 
     ScriptWork_CallEvent(work, CreateListMenuCallEvent(FieldScriptEnv_GetGameSystem(env), env, FALSE));
     return TRUE;
 }
 
-BOOL Scrcmd_Menu_ListMenuShow2(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Menu_ListMenuShow2(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
 
     ScriptWork_CallEvent(work, CreateListMenuCallEvent(FieldScriptEnv_GetGameSystem(env), env, FALSE));

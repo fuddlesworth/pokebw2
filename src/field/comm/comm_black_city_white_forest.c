@@ -11,49 +11,49 @@ struct FieldWFBC {
     CityState *state;
 };
 
-static void FieldWFBC_LoadResources(FieldWFBC *wfbc, HeapID heapId);
-static void FieldWFBC_FreeResources(FieldWFBC *wfbc);
-static void FieldWFBC_Clear(FieldWFBC *wfbc);
-static void FieldWFBC_SetCityState(FieldWFBC *work, CityState *city, BOOL isOther);
+static void FieldBlackCityWhiteForest_LoadResources(FieldWFBC *blackCityWhiteForest, HeapID heapId);
+static void FieldBlackCityWhiteForest_FreeResources(FieldWFBC *blackCityWhiteForest);
+static void FieldBlackCityWhiteForest_Clear(FieldWFBC *blackCityWhiteForest);
+static void FieldBlackCityWhiteForest_SetCityState(FieldWFBC *work, CityState *city, BOOL isOther);
 
-FieldWFBC *FieldWFBC_Create(HeapID heapId) {
-    FieldWFBC *wfbc = GFL_HeapAllocate(heapId, sizeof(FieldWFBC), TRUE, "field_wfbc.c", 87);
+FieldWFBC *FieldBlackCityWhiteForest_Create(HeapID heapId) {
+    FieldWFBC *blackCityWhiteForest = GFL_HeapAllocate(heapId, sizeof(FieldWFBC), TRUE, "field_wfbc.c", 87);
 
-    FieldWFBC_Clear(wfbc);
-    return wfbc;
+    FieldBlackCityWhiteForest_Clear(blackCityWhiteForest);
+    return blackCityWhiteForest;
 }
 
-void FieldWFBC_Free(FieldWFBC *wfbc) {
-    FieldWFBC_FreeResources(wfbc);
-    GFL_HeapFree(wfbc);
+void FieldBlackCityWhiteForest_Free(FieldWFBC *blackCityWhiteForest) {
+    FieldBlackCityWhiteForest_FreeResources(blackCityWhiteForest);
+    GFL_HeapFree(blackCityWhiteForest);
 }
 
-void FieldWFBC_Setup(FieldWFBC *wfbc, CityState *city, BOOL isOther, HeapID heapId) {
-    FieldWFBC_LoadResources(wfbc, heapId);
-    FieldWFBC_SetCityState(wfbc, city, isOther);
+void FieldBlackCityWhiteForest_Setup(FieldWFBC *blackCityWhiteForest, CityState *city, BOOL isOther, HeapID heapId) {
+    FieldBlackCityWhiteForest_LoadResources(blackCityWhiteForest, heapId);
+    FieldBlackCityWhiteForest_SetCityState(blackCityWhiteForest, city, isOther);
 }
 
 // Empty in this game: Black and White's field_wfbc.c loads and frees the city's people data at these two calls
-static void FieldWFBC_LoadResources(FieldWFBC *wfbc, HeapID heapId) {
+static void FieldBlackCityWhiteForest_LoadResources(FieldWFBC *blackCityWhiteForest, HeapID heapId) {
 }
 
-static void FieldWFBC_FreeResources(FieldWFBC *wfbc) {
+static void FieldBlackCityWhiteForest_FreeResources(FieldWFBC *blackCityWhiteForest) {
 }
 
-static void FieldWFBC_Clear(FieldWFBC *wfbc) {
-    wfbc->city = 0;
-    wfbc->isOther = FALSE;
-    wfbc->state = NULL;
+static void FieldBlackCityWhiteForest_Clear(FieldWFBC *blackCityWhiteForest) {
+    blackCityWhiteForest->city = 0;
+    blackCityWhiteForest->isOther = FALSE;
+    blackCityWhiteForest->state = NULL;
 }
 
-static void FieldWFBC_SetCityState(FieldWFBC *wfbc, CityState *city, BOOL isOther) {
+static void FieldBlackCityWhiteForest_SetCityState(FieldWFBC *blackCityWhiteForest, CityState *city, BOOL isOther) {
     CityState_IsSet(city);
-    FieldWFBC_Clear(wfbc);
-    wfbc->city = city->city;
-    wfbc->isOther = isOther;
+    FieldBlackCityWhiteForest_Clear(blackCityWhiteForest);
+    blackCityWhiteForest->city = city->city;
+    blackCityWhiteForest->isOther = isOther;
     if (isOther == FALSE) {
-        wfbc->state = city;
+        blackCityWhiteForest->state = city;
     } else {
-        wfbc->state = NULL;
+        blackCityWhiteForest->state = NULL;
     }
 }

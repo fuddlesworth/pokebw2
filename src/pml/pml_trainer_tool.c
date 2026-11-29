@@ -456,7 +456,7 @@ BOOL TrainerMsg_CheckExists(int trainerId, u32 msgId, HeapID heapId) {
     return exists;
 }
 
-void TrainerMsg_Load(int trainerId, u32 msgId, StrBuf *strbuf, HeapID heapId) {
+void TrainerMsg_Load(int trainerId, u32 msgId, StrBuf *stringBuffer, HeapID heapId) {
     ArcTool *handle;
     MsgData *msgData;
     u32 size;
@@ -470,7 +470,7 @@ void TrainerMsg_Load(int trainerId, u32 msgId, StrBuf *strbuf, HeapID heapId) {
         size = GFL_ArcSysGetDataLength(ARCID_TRTBL, 0);
         offsetsSize = GFL_ArcSysGetDataLength(ARCID_TRTBLOFS, 0);
         if (offsetsSize < trainerId * 2) {
-            GFL_StrBufClear(strbuf);
+            GFL_StrBufClear(stringBuffer);
             GFL_MsgDataFree(msgData);
             return;
         }
@@ -479,7 +479,7 @@ void TrainerMsg_Load(int trainerId, u32 msgId, StrBuf *strbuf, HeapID heapId) {
         while (offset != size) {
             GFL_ArcToolReadRange(handle, 0, offset, sizeof(pair), pair);
             if (pair[0] == trainerId && pair[1] == msgId) {
-                GFL_MsgDataLoadStrbuf(msgData, offset / sizeof(pair), strbuf);
+                GFL_MsgDataLoadStrbuf(msgData, offset / sizeof(pair), stringBuffer);
                 break;
             }
             offset += sizeof(pair);
@@ -487,7 +487,7 @@ void TrainerMsg_Load(int trainerId, u32 msgId, StrBuf *strbuf, HeapID heapId) {
         GFL_ArcToolFree(handle);
         GFL_MsgDataFree(msgData);
         if (offset == size) {
-            GFL_StrBufClear(strbuf);
+            GFL_StrBufClear(stringBuffer);
         }
     } else if (battleInst == TRUE) {
         msgData = NULL;
@@ -500,7 +500,7 @@ void TrainerMsg_Load(int trainerId, u32 msgId, StrBuf *strbuf, HeapID heapId) {
             break;
         }
         if (msgData != NULL) {
-            GFL_MsgDataLoadStrbuf(msgData, trainerId - TRAINER_ID_BATTLE_INST_START, strbuf);
+            GFL_MsgDataLoadStrbuf(msgData, trainerId - TRAINER_ID_BATTLE_INST_START, stringBuffer);
             GFL_MsgDataFree(msgData);
         }
     }

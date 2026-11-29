@@ -4,8 +4,8 @@
 #include "types.h"
 #include "field/weather/weather.h"
 
-// weather_sandstorm.c, overlay 77: the sandstorm weathers, 3 and 12, which ConvFieldWeatherToBtl makes a sandstorm in
-// battle and Sand Veil makes rarer encounters in. The ROM doesn't name the file; the name is a guess. Overlay 36's
+// weather_sandstorm.c, overlay 77: the sandstorm weathers, 3 and 12, which ConvFieldWeatherToBattle makes a sandstorm
+// in battle and Sand Veil makes rarer encounters in. The ROM doesn't name the file; the name is a guess. Overlay 36's
 // weather table (WEATHER_OVERLAYS) loads it
 
 // Weather 3

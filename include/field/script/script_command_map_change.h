@@ -8,14 +8,14 @@
 #include "struct_decls.h"
 #include "system/game/game_vm.h"
 
-BOOL Scrcmd_Mapchange_MapChangeWarp(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Mapchange_MapChangeFake(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Mapchange_MapChangeQuicksand(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Mapchange_MapChangeWarpPad(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Mapchange_MapChangeUnionRoom(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Mapchange_MapChangeCore(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Mapchange_MapChangeWarpRail(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Mapchange_MapChangeRail(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Mapchange_MapChangeFlyWarp(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_MapChange_MapChangeWarp(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_MapChange_MapChangeFake(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_MapChange_MapChangeQuicksand(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_MapChange_MapChangeWarpPad(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_MapChange_MapChangeUnionRoom(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_MapChange_MapChangeCore(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_MapChange_MapChangeWarpRail(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_MapChange_MapChangeRail(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_MapChange_MapChangeFlyWarp(VM *vm, FieldScriptEnv *env);
 
 #endif // POKEBW2_FIELD_SCRIPT_SCRIPT_COMMAND_MAP_CHANGE_H

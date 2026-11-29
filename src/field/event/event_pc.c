@@ -21,11 +21,11 @@ struct PCSubprocessEventData {
     u16 *result;
 };
 
-GameEvent *Scrcmd_CreateSubProcEvent(GameSystem *gsys, u16 option, u16 *result) {
+GameEvent *ScriptCommand_CreateSubProcEvent(GameSystem *gsys, u16 option, u16 *result) {
     GameEvent *event;
     PCSubprocessEventData *data;
 
-    event = GameEvent_Create(gsys, NULL, Scrcmd_SubProcEventMain, sizeof(PCSubprocessEventData));
+    event = GameEvent_Create(gsys, NULL, ScriptCommand_SubProcEventMain, sizeof(PCSubprocessEventData));
     data = GameEvent_GetData(event);
     data->gsys = gsys;
     data->field = GSYS_GetField(gsys);
@@ -41,7 +41,7 @@ enum {
     PC_SUBPROC_STEP_END,
 };
 
-GameEventReturnCode Scrcmd_SubProcEventMain(GameEvent *event, u32 *state, void *eventData) {
+GameEventReturnCode ScriptCommand_SubProcEventMain(GameEvent *event, u32 *state, void *eventData) {
     PCSubprocessEventData *data;
     GameEvent *next;
 
@@ -94,7 +94,7 @@ GameEventReturnCode pcEntrySound(GameEvent *event, u32 *state, void *eventData) 
         prop = FieldPropSystem_FindProp(propSystem, 4, &bounds);
         if (prop != NULL) {
             data->pcProp = prop;
-            FieldChunkPropHolder_CallAnmCmd(propSystem, prop, 0, 0);
+            FieldChunkPropHolder_CallAnimCommand(propSystem, prop, 0, 0);
         }
         (*state)++;
         break;
@@ -107,8 +107,8 @@ GameEventReturnCode pcEntrySound(GameEvent *event, u32 *state, void *eventData) 
     case PC_ENTRY_STEP_LOGIN:
         GFL_SndSEPlay(SEQ_SE_PC_LOGIN);
         if (data->pcProp != NULL) {
-            FieldChunkPropHolder_CallAnmCmd(FieldG3DMapper_GetBMSystem(Field_GetG3DMapper(data->field)), data->pcProp,
-                                            1, 2);
+            FieldChunkPropHolder_CallAnimCommand(FieldG3DMapper_GetBMSystem(Field_GetG3DMapper(data->field)),
+                                                 data->pcProp, 1, 2);
         }
         (*state)++;
         break;
@@ -153,7 +153,7 @@ GameEventReturnCode pcIdle(GameEvent *event, u32 *state, void *eventData) {
         prop = FieldPropSystem_FindProp(propSystem, 4, &bounds);
         if (prop != NULL) {
             data->pcProp = prop;
-            FieldChunkPropHolder_CallAnmCmd(propSystem, prop, 1, 2);
+            FieldChunkPropHolder_CallAnimCommand(propSystem, prop, 1, 2);
         }
         (*state)++;
         break;
@@ -204,7 +204,7 @@ GameEventReturnCode pcLogOffSound(GameEvent *event, u32 *state, void *eventData)
         prop = FieldPropSystem_FindProp(propSystem, 4, &bounds);
         if (prop != NULL) {
             data->pcProp = prop;
-            FieldChunkPropHolder_CallAnmCmd(propSystem, prop, 2, 0);
+            FieldChunkPropHolder_CallAnimCommand(propSystem, prop, 2, 0);
         }
         (*state)++;
         break;

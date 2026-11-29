@@ -11,15 +11,15 @@
 #include "system/save_data/save_data_save_control.h"
 #include "system/system_easy_chat.h"
 
-// The script command that lets the player pick a phrase (a descriptive name). Scrcmd_PhraseSelect_CallPhraseSelect is
-// swan's name
+// The script command that lets the player pick a phrase (a descriptive name).
+// ScriptCommand_PhraseSelect_CallPhraseSelect is swan's name
 
 // CallPhraseSelect's mode: the C-Gear phrase it starts from and saves to (the C-Gear's phrases[1] to phrases[4]), or
 // the one or two words the player types. gear_station.s picks the C-Gear phrase from the menu whose text labels them
 // INTRODUCTION, WHEN YOU WIN, WHEN YOU LOSE and WHEN YOU BECOME NO. 1; icirrus_city_4.s passes PHRASE_SELECT_WORD.
 enum {
     PHRASE_SELECT_CGEAR_INTRODUCTION,
-    PHRASE_SELECT_CGEAR_WHEN_WIN,
+    PHRASE_SELECT_CGEAR_WHEN_WINDOW,
     PHRASE_SELECT_CGEAR_WHEN_LOSE,
     PHRASE_SELECT_CGEAR_WHEN_NO_1,
     PHRASE_SELECT_WORD,
@@ -45,7 +45,7 @@ typedef struct {
 
 static GameEventReturnCode EventPhraseSelect_Callback(GameEvent *event, u32 *state, void *data);
 
-BOOL Scrcmd_PhraseSelect_CallPhraseSelect(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_PhraseSelect_CallPhraseSelect(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
@@ -70,7 +70,7 @@ BOOL Scrcmd_PhraseSelect_CallPhraseSelect(VM *vm, FieldScriptEnv *env) {
         data->useCGear = TRUE;
         kind = PMSI_MODE_SENTENCE;
         break;
-    case PHRASE_SELECT_CGEAR_WHEN_WIN:
+    case PHRASE_SELECT_CGEAR_WHEN_WINDOW:
         data->cgearIndex = 2;
         data->useCGear = TRUE;
         kind = PMSI_MODE_SENTENCE;

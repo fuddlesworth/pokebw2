@@ -1,7 +1,7 @@
-Scrcmd_Bsubway_CreateWork kind:function(thumb,size=0x38) addr:0x021e5800
-Scrcmd_Bsubway_ClearWork kind:function(thumb,size=0x1c) addr:0x021e5838
-Scrcmd_Bsubway_FreeWork kind:function(thumb,size=0x2a) addr:0x021e5854
-Scrcmd_Bsubway_Tool kind:function(thumb,size=0x1128) addr:0x021e5880
+ScriptCommand_BattleSubway_CreateWork kind:function(thumb,size=0x38) addr:0x021e5800
+ScriptCommand_BattleSubway_ClearWork kind:function(thumb,size=0x1c) addr:0x021e5838
+ScriptCommand_BattleSubway_FreeWork kind:function(thumb,size=0x2a) addr:0x021e5854
+ScriptCommand_BattleSubway_Tool kind:function(thumb,size=0x1128) addr:0x021e5880
 .L_021e5e2a kind:label(thumb) addr:0x021e5e2a local
 .L_021e62d2 kind:label(thumb) addr:0x021e62d2
 .L_021e62d4 kind:label(thumb) addr:0x021e62d4
@@ -61,13 +61,13 @@ ScriptNative_BSubwayChildEntryMenuWait kind:function(thumb,size=0x84) addr:0x021
 ScriptNative_BSubwayRecvWait kind:function(thumb,size=0x40) addr:0x021e6b38
 EventBSubwayCommEnd_Callback kind:function(thumb,size=0x66) addr:0x021e6b78
 EventBSubwayCommEnd_Create kind:function(thumb,size=0x20) addr:0x021e6be0
-EventBSubwayMsgWindow_Callback kind:function(thumb,size=0x86) addr:0x021e6c00
-EventBSubwayMsgWindow_Create kind:function(thumb,size=0x28) addr:0x021e6c88
+EventBSubwayMessageWindow_Callback kind:function(thumb,size=0x86) addr:0x021e6c00
+EventBSubwayMessageWindow_Create kind:function(thumb,size=0x28) addr:0x021e6c88
 BSubway_PlacePassengers kind:function(thumb,size=0x1bc) addr:0x021e6cb0
 BSubway_GetPassengerMessageId kind:function(thumb,size=0xc) addr:0x021e6e6c
-BSubwayCmd_HasPassengerGift kind:function(thumb,size=0x24) addr:0x021e6e78
-BSubwayCmd_GetPassengerGiftInfo kind:function(thumb,size=0x44) addr:0x021e6e9c
-ScriptNative_BSubwayBattleRecSaveWait kind:function(thumb,size=0x80) addr:0x021e6ee0
+BSubwayCommand_HasPassengerGift kind:function(thumb,size=0x24) addr:0x021e6e78
+BSubwayCommand_GetPassengerGiftInfo kind:function(thumb,size=0x44) addr:0x021e6e9c
+ScriptNative_BSubwayBattleRecordSaveWait kind:function(thumb,size=0x80) addr:0x021e6ee0
 BSubway_GetModeRegulation kind:function(thumb,size=0x2e) addr:0x021e6f60
 BSubway_GetZonePlayMode kind:function(thumb,size=0x44) addr:0x021e6f90
 BSubway_GetPlayerObjCode kind:function(thumb,size=0x32) addr:0x021e6fd4
@@ -92,5 +92,5 @@ data_ov050_021e7621 kind:data(any) addr:0x021e7621 ambiguous
 data_ov050_021e7631 kind:data(any) addr:0x021e7631 ambiguous
 data_ov050_021e7675 kind:data(any) addr:0x021e7675 ambiguous
 data_ov050_021e76a9 kind:data(any) addr:0x021e76a9 ambiguous
-BSUBWAY_SCRIPT_COMMANDS kind:data(any) addr:0x021e76b0
+BATTLE_SUBWAY_SCRIPT_COMMANDS kind:data(any) addr:0x021e76b0
 data_ov050_021e76b5 kind:data(any) addr:0x021e76b5 ambiguous

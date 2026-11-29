@@ -395,7 +395,7 @@ typedef struct {
     PrintWindow msgPrint;
     PrintWindow namePrints[SPIN_TRADE_MEMBER_MAX];
     PrintQueue *queue;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
 } SpinTradeMsgWork;
 
 typedef struct {
@@ -2124,7 +2124,7 @@ static void SpinTradeMain_InitMsg(SpinTradeMainWork *g2m) {
     msg->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SPIN_TRADE, HEAPID_SPIN_TRADE);
     msg->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_SPIN_TRADE);
     msg->msgWindow = BmpWin_CreateDynamic(1, 2, 19, 26, 4, 15, TRUE);
-    msg->strbuf = GFL_StrBufCreate(0x100, HEAPID_SPIN_TRADE);
+    msg->stringBuffer = GFL_StrBufCreate(0x100, HEAPID_SPIN_TRADE);
     for (i = 0; i < SPIN_TRADE_MEMBER_MAX; i++) {
         g2m->names[i] = GFL_StrBufCreate(8, HEAPID_SPIN_TRADE);
     }
@@ -2143,7 +2143,7 @@ static void SpinTradeMain_FreeMsg(SpinTradeMainWork *g2m) {
     GFL_MsgDataFree(msg->msgData);
     GFL_WordSetSystemFree(msg->wordSet);
     GFL_FontFree(msg->font);
-    GFL_StrBufFree(msg->strbuf);
+    GFL_StrBufFree(msg->stringBuffer);
     for (i = 0; i < SPIN_TRADE_MEMBER_MAX; i++) {
         GFL_StrBufFree(g2m->names[i]);
     }
@@ -2157,8 +2157,8 @@ static void SpinTradeMain_PrintMsg(SpinTradeMainWork *g2m, u32 messageId) {
     GFL_BitmapFill(BmpWin_GetBitmap(window), 15);
     BmpWin_DrawFrame(window, 2, 1, 14);
     GFL_BitmapFill(BmpWin_GetBitmap(window), 15);
-    GFL_MsgDataLoadStrbuf(msg->msgData, messageId, msg->strbuf);
-    PrintWindow_Print(&msg->msgPrint, msg->queue, 0, 0, msg->strbuf, msg->font, COLOR_NAME);
+    GFL_MsgDataLoadStrbuf(msg->msgData, messageId, msg->stringBuffer);
+    PrintWindow_Print(&msg->msgPrint, msg->queue, 0, 0, msg->stringBuffer, msg->font, COLOR_NAME);
     BmpWin_Transfer(window);
 }
 
@@ -2167,33 +2167,33 @@ static void SpinTradeMain_PrintEggMsg(SpinTradeMainWork *g2m, u32 messageId, Uni
     SpinTradeMsgWork *msg = &g2m->msg;
     BmpWin *window = msg->msgWindow;
     UnionApp *app = SpinTradeMain_GetUnionApp(g2m);
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
 
     copyVarForText(msg->wordSet, 1, &UnionApp_GetMember(app, NetSystem_GetNetId())->info);
     copyVarForText(msg->wordSet, 2, &member->info);
-    strbuf = GFL_StrBufCreate(0x100, HEAPID_SPIN_TRADE);
-    GFL_MsgDataLoadStrbuf(msg->msgData, messageId, strbuf);
-    GFL_WordSetFormatStrbuf(msg->wordSet, msg->strbuf, strbuf);
-    GFL_StrBufFree(strbuf);
+    stringBuffer = GFL_StrBufCreate(0x100, HEAPID_SPIN_TRADE);
+    GFL_MsgDataLoadStrbuf(msg->msgData, messageId, stringBuffer);
+    GFL_WordSetFormatStrbuf(msg->wordSet, msg->stringBuffer, stringBuffer);
+    GFL_StrBufFree(stringBuffer);
     BmpWin_DrawFrame(window, 2, 1, 14);
     GFL_BitmapFill(BmpWin_GetBitmap(window), 15);
-    PrintWindow_Print(&msg->msgPrint, msg->queue, 0, 0, msg->strbuf, msg->font, COLOR_NAME);
+    PrintWindow_Print(&msg->msgPrint, msg->queue, 0, 0, msg->stringBuffer, msg->font, COLOR_NAME);
     BmpWin_Transfer(window);
 }
 
 static void SpinTradeMain_PrintItemMsg(SpinTradeMainWork *g2m, u32 messageId, u32 item) {
     SpinTradeMsgWork *msg = &g2m->msg;
     BmpWin *window = msg->msgWindow;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
 
     loadItemNameToStrbuf(msg->wordSet, 0, item);
-    strbuf = GFL_StrBufCreate(0x100, HEAPID_SPIN_TRADE);
-    GFL_MsgDataLoadStrbuf(msg->msgData, messageId, strbuf);
-    GFL_WordSetFormatStrbuf(msg->wordSet, msg->strbuf, strbuf);
-    GFL_StrBufFree(strbuf);
+    stringBuffer = GFL_StrBufCreate(0x100, HEAPID_SPIN_TRADE);
+    GFL_MsgDataLoadStrbuf(msg->msgData, messageId, stringBuffer);
+    GFL_WordSetFormatStrbuf(msg->wordSet, msg->stringBuffer, stringBuffer);
+    GFL_StrBufFree(stringBuffer);
     BmpWin_DrawFrame(window, 2, 1, 14);
     GFL_BitmapFill(BmpWin_GetBitmap(window), 15);
-    PrintWindow_Print(&msg->msgPrint, msg->queue, 0, 0, msg->strbuf, msg->font, COLOR_NAME);
+    PrintWindow_Print(&msg->msgPrint, msg->queue, 0, 0, msg->stringBuffer, msg->font, COLOR_NAME);
     BmpWin_Transfer(window);
 }
 

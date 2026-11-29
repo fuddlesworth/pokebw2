@@ -9,36 +9,36 @@ struct FieldSkillMapEff {
     FieldFlash *flash;
 };
 
-void FieldSkillMapEff_SetupFlash(FieldSkillMapEff *effect, u32 flashPerms, HeapID heapId);
-void FieldSkillMapEff_FreeFlash(FieldSkillMapEff *effect);
-void FieldSkillMapEff_UpdateCore(FieldSkillMapEff *effect);
-void FieldSkillMapEff_DrawCore(FieldSkillMapEff *effect);
+void FieldSkillMapEffect_SetupFlash(FieldSkillMapEff *effect, u32 flashPerms, HeapID heapId);
+void FieldSkillMapEffect_FreeFlash(FieldSkillMapEff *effect);
+void FieldSkillMapEffect_UpdateCore(FieldSkillMapEff *effect);
+void FieldSkillMapEffect_DrawCore(FieldSkillMapEff *effect);
 
-FieldSkillMapEff *FieldSkillMapEff_Create(u32 flashPerms, HeapID heapId) {
+FieldSkillMapEff *FieldSkillMapEffect_Create(u32 flashPerms, HeapID heapId) {
     FieldSkillMapEff *effect = GFL_HeapAllocate(heapId, sizeof(FieldSkillMapEff), TRUE, "fieldskill_mapeff.c", 73);
 
-    FieldSkillMapEff_SetupFlash(effect, flashPerms, heapId);
+    FieldSkillMapEffect_SetupFlash(effect, flashPerms, heapId);
     return effect;
 }
 
-void FieldSkillMapEff_Free(FieldSkillMapEff *effect) {
-    FieldSkillMapEff_FreeFlash(effect);
+void FieldSkillMapEffect_Free(FieldSkillMapEff *effect) {
+    FieldSkillMapEffect_FreeFlash(effect);
     GFL_HeapFree(effect);
 }
 
-void FieldSkillMapEff_Update(FieldSkillMapEff *effect) {
-    FieldSkillMapEff_UpdateCore(effect);
+void FieldSkillMapEffect_Update(FieldSkillMapEff *effect) {
+    FieldSkillMapEffect_UpdateCore(effect);
 }
 
-void FieldSkillMapEff_Draw(FieldSkillMapEff *effect) {
-    FieldSkillMapEff_DrawCore(effect);
+void FieldSkillMapEffect_Draw(FieldSkillMapEff *effect) {
+    FieldSkillMapEffect_DrawCore(effect);
 }
 
-FieldFlash *FieldSkillMapEff_GetFlash(FieldSkillMapEff *effect) {
+FieldFlash *FieldSkillMapEffect_GetFlash(FieldSkillMapEff *effect) {
     return effect->flash;
 }
 
-void FieldSkillMapEff_SetupFlash(FieldSkillMapEff *effect, u32 flashPerms, HeapID heapId) {
+void FieldSkillMapEffect_SetupFlash(FieldSkillMapEff *effect, u32 flashPerms, HeapID heapId) {
     if (flashPerms & 3) {
         effect->flash = FieldFlash_Create(heapId);
         if (flashPerms & 2) {
@@ -51,15 +51,15 @@ void FieldSkillMapEff_SetupFlash(FieldSkillMapEff *effect, u32 flashPerms, HeapI
     }
 }
 
-void FieldSkillMapEff_FreeFlash(FieldSkillMapEff *effect) {
+void FieldSkillMapEffect_FreeFlash(FieldSkillMapEff *effect) {
     FieldFlash_Free(effect->flash);
     effect->flash = NULL;
 }
 
-void FieldSkillMapEff_UpdateCore(FieldSkillMapEff *effect) {
+void FieldSkillMapEffect_UpdateCore(FieldSkillMapEff *effect) {
     FieldFlash_Update(effect->flash);
 }
 
-void FieldSkillMapEff_DrawCore(FieldSkillMapEff *effect) {
+void FieldSkillMapEffect_DrawCore(FieldSkillMapEff *effect) {
     FieldFlash_Draw(effect->flash);
 }

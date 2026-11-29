@@ -38,7 +38,7 @@ void GameBeacon_BroadcastBattleSubwayTrophy(void);
 void GameBeacon_BroadcastBattleInstituteChallenge(void);
 void GameBeacon_BroadcastBattleInstituteRank(u8 value);
 void GameBeacon_BroadcastFerrisWheel(void);
-void GameBeacon_BroadcastPokeTransfer(void);
+void GameBeacon_BroadcastPokemonTransfer(void);
 // That the player is in a musical with the Pokémon of that name
 void GameBeacon_BroadcastMusical(const StrBuf *name);
 void GameBeacon_BroadcastReceivedPassPower(u32 passPower);
@@ -46,7 +46,7 @@ void GameBeacon_BroadcastThanks(GameData *gameData, u16 value);
 void GameBeacon_BroadcastPokestarShooting(u8 value);
 void GameBeacon_BroadcastPokestarWatching(u8 value);
 void GameBeacon_BroadcastTournamentChallenge(u16 value);
-void GameBeacon_BroadcastTournamentWin(u16 value, u8 kind);
+void GameBeacon_BroadcastTournamentWindow(u16 value, u8 kind);
 void GameBeacon_BroadcastTournamentLoss(u16 value, u8 extra);
 // Sends a beacon of type 0x39, if GameBeaconSys_CanSendType allows it
 void GameBeacon_BroadcastJoinAvenueShopping(void);

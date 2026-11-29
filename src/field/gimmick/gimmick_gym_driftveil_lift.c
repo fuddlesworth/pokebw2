@@ -29,7 +29,7 @@ enum {
     LIFT_STEP_START,
     LIFT_STEP_MOVE,
     LIFT_STEP_ARRIVED,
-    LIFT_STEP_WAIT_ANM,
+    LIFT_STEP_WAIT_ANIM,
 };
 
 typedef struct {
@@ -46,7 +46,7 @@ typedef struct {
 
 static GameEventReturnCode DriftveilLift_MoveEvent(GameEvent *event, u32 *state, void *data);
 static BOOL DriftveilLift_HasArrived(LiftWork *work);
-static void DriftveilLift_ResetAnm(FieldExpObjSystem *system, u32 lift);
+static void DriftveilLift_ResetAnim(FieldExpObjSystem *system, u32 lift);
 
 static const G3DSceneAnimationSetup sAnimations03[] = { { 3, 0 } };
 static const G3DSceneAnimationSetup sAnimations01[] = { { 1, 0 } };
@@ -82,7 +82,7 @@ void DriftveilLift_Init(Field *field) {
     FieldExpObj_SetAnm(system, 0, 0, 0, TRUE);
     FieldExpObjAnm_SetLooped(anm, TRUE);
     FieldExpObjAnm_SetPaused(anm, TRUE);
-    DriftveilLift_ResetAnm(system, 0);
+    DriftveilLift_ResetAnim(system, 0);
 
     FieldExpObj_GetActorMatrixPtr(system, 0, 1)->translation = lift1Position;
     FieldExpObj_SetActorCulling(system, 0, 1, 1);
@@ -91,7 +91,7 @@ void DriftveilLift_Init(Field *field) {
     FieldExpObj_SetAnm(system, 0, 1, 0, TRUE);
     FieldExpObjAnm_SetLooped(anm, TRUE);
     FieldExpObjAnm_SetPaused(anm, TRUE);
-    DriftveilLift_ResetAnm(system, 1);
+    DriftveilLift_ResetAnim(system, 1);
 
     if (*EventWork_GetWkPtr(GameData_GetEventWork(GSYS_GetGameData(Field_GetGameSystem(field))), WORK_LIFT) == 1) {
         FieldExpObj_SetActorHidden(system, 0, 0, TRUE);
@@ -149,7 +149,7 @@ static GameEventReturnCode DriftveilLift_MoveEvent(GameEvent *event, u32 *state,
     FieldCamera *camera;
     FieldPlayer *player;
     VecFx32 playerPos;
-    VecFx32 riderPos;
+    VecFx32 riderPosition;
 
     field = GSYS_GetField(GameEvent_GetGameSystem(event));
     system = Field_GetExpObjSystem(field);
@@ -177,12 +177,12 @@ static GameEventReturnCode DriftveilLift_MoveEvent(GameEvent *event, u32 *state,
         player = Field_GetPlayer(field);
         FieldPlayer_GetWPos(player, &playerPos);
         playerPos.y = work->y;
-        FieldPlayer_SetWPos(player, &playerPos);
+        FieldPlayer_SetWPosition(player, &playerPos);
         if (work->rider != NULL) {
-            riderPos = *GetMModelWPosPtr(work->rider);
-            riderPos.y = work->y;
-            SetActorGPosY(work->rider, POS_TO_GRID(riderPos.y));
-            SetActorWPosValue(work->rider, &riderPos);
+            riderPosition = *GetMModelWPositionPtr(work->rider);
+            riderPosition.y = work->y;
+            SetActorGPositionY(work->rider, POS_TO_GRID(riderPosition.y));
+            SetActorWPositionValue(work->rider, &riderPosition);
         }
         break;
     case LIFT_STEP_ARRIVED:
@@ -195,9 +195,9 @@ static GameEventReturnCode DriftveilLift_MoveEvent(GameEvent *event, u32 *state,
         FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(system, 0, work->lift, 0), FALSE);
         (*state)++;
         break;
-    case LIFT_STEP_WAIT_ANM:
+    case LIFT_STEP_WAIT_ANIM:
         if (FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(system, 0, work->lift, 0))) {
-            DriftveilLift_ResetAnm(system, work->lift);
+            DriftveilLift_ResetAnim(system, work->lift);
             return GAMEEVENT_DONE;
         }
         break;
@@ -214,7 +214,7 @@ void DriftveilLift_PlaceAtBottom(GameSystem *gsys, u16 withRider) {
     FieldPlayer *player;
     VecFx32 playerPos;
     FieldActor *rider;
-    VecFx32 riderPos;
+    VecFx32 riderPosition;
 
     field = GSYS_GetField(gsys);
     system = Field_GetExpObjSystem(field);
@@ -231,13 +231,13 @@ void DriftveilLift_PlaceAtBottom(GameSystem *gsys, u16 withRider) {
     player = Field_GetPlayer(field);
     FieldPlayer_GetWPos(player, &playerPos);
     playerPos.y = y;
-    FieldPlayer_SetWPos(player, &playerPos);
+    FieldPlayer_SetWPosition(player, &playerPos);
     if (withRider == TRUE) {
         rider = GetFirstActorOnGPos(Field_GetActorSystem(field), 7, 4, TRUE);
-        riderPos = *GetMModelWPosPtr(rider);
-        riderPos.y = y;
-        SetActorGPosY(rider, POS_TO_GRID(riderPos.y));
-        SetActorWPosValue(rider, &riderPos);
+        riderPosition = *GetMModelWPositionPtr(rider);
+        riderPosition.y = y;
+        SetActorGPositionY(rider, POS_TO_GRID(riderPosition.y));
+        SetActorWPositionValue(rider, &riderPosition);
     }
 }
 
@@ -252,7 +252,7 @@ static BOOL DriftveilLift_HasArrived(LiftWork *work) {
     return FALSE;
 }
 
-static void DriftveilLift_ResetAnm(FieldExpObjSystem *system, u32 lift) {
+static void DriftveilLift_ResetAnim(FieldExpObjSystem *system, u32 lift) {
     FieldExpObj_SetAnm(system, 0, lift, 0, TRUE);
     FieldExpObj_SetAnmFrame(system, 0, lift, 0, 0);
     FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(system, 0, lift, 0), TRUE);

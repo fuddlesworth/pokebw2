@@ -27,7 +27,7 @@ typedef struct {
 static GameEventReturnCode EventActorMoveHeight_Callback(GameEvent *event, u32 *state, void *work);
 static GameEventReturnCode EventActorHold_Callback(GameEvent *event, u32 *state, void *work);
 
-BOOL Scrcmd_ActorMove_ActorMoveToHeight(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_ActorMove_ActorMoveToHeight(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work;
     GameSystem *gsys;
     u16 actorId;
@@ -64,14 +64,14 @@ static GameEventReturnCode EventActorMoveHeight_Callback(GameEvent *event, u32 *
     data->frame++;
     pos = data->pos;
     pos.y += data->distance * data->frame / data->frames;
-    SetActorWPosValue(data->actor, &pos);
+    SetActorWPositionValue(data->actor, &pos);
     if (data->frame >= data->frames) {
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
 }
 
-BOOL Scrcmd_ActorMove_ActorHoldPos(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_ActorMove_ActorHoldPosition(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work;
     GameSystem *gsys;
     u16 actorId;
@@ -100,17 +100,17 @@ static GameEventReturnCode EventActorHold_Callback(GameEvent *event, u32 *state,
     data->frame++;
     switch (*state) {
     case 0:
-        SetActorWPosValue(data->actor, &pos);
+        SetActorWPositionValue(data->actor, &pos);
         data->frame = 0;
         *state = 1;
         break;
     case 1:
-        SetActorWPosValue(data->actor, &pos);
+        SetActorWPositionValue(data->actor, &pos);
         data->frame = 0;
         *state = 2;
         break;
     case 2:
-        SetActorWPosValue(data->actor, &pos);
+        SetActorWPositionValue(data->actor, &pos);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;

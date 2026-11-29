@@ -85,7 +85,7 @@ static BOOL Sandstorm_Init(WeatherTask *task, u32 arg, HeapID heapId) {
     work->cycle = 0;
     work->scroll = 0;
     work->windSpeed = 0;
-    WeatherTask_SaveCameraPos(task);
+    WeatherTask_SaveCameraPosition(task);
     WeatherTask_PlaySe(task, 0x6e3);
     return TRUE;
 }
@@ -168,7 +168,7 @@ static void SandGrain_Move(WeatherObj *obj) {
     ClActorPos pos;
 
     WeatherTask_GetParticleActor(obj);
-    WeatherTask_GetParticlePos(obj, &pos);
+    WeatherTask_GetParticlePosition(obj, &pos);
     if (!grain->done) {
         pos.x += (s16)grain->speedX;
         pos.y += (s16)grain->speedY;
@@ -178,7 +178,7 @@ static void SandGrain_Move(WeatherObj *obj) {
         if (grain->frame++ > grain->lifetime) {
             grain->done = TRUE;
         }
-        WeatherTask_SetParticlePosWrapped(obj, &pos);
+        WeatherTask_SetParticlePositionWrapped(obj, &pos);
     } else {
         WeatherTask_RemoveParticle(obj);
     }
@@ -218,7 +218,7 @@ static void Sandstorm_AddGrains(WeatherTask *task, int count, HeapID heapId) {
         ClActor_SetAnimFrame(actor, size);
         pos.x = -6 - GFL_RandomLC(24);
         pos.y = GFL_RandomLC(192) - 64;
-        WeatherTask_SetParticlePosWrapped(obj, &pos);
+        WeatherTask_SetParticlePositionWrapped(obj, &pos);
     }
 }
 

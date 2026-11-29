@@ -156,7 +156,7 @@ typedef struct {
 typedef struct {
     BmpWin *window;
     PrintWindow printWindow;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     u16 color;
 } IrcCompatMenuWindow;
 
@@ -666,7 +666,7 @@ static void IrcCompatMenuWindow_Init(IrcCompatMenuWindow *win, u8 bg, u8 x, u8 y
     MI_CpuFill8(win, 0, sizeof(IrcCompatMenuWindow));
     win->color = 15;
     win->window = BmpWin_CreateDynamic(bg, x, y, width, height, palette, TRUE);
-    win->strbuf = GFL_StrBufCreate(255, heapId);
+    win->stringBuffer = GFL_StrBufCreate(255, heapId);
     PrintWindow_Init(&win->printWindow, win->window);
     GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
     BmpWin_TransferNow(win->window);
@@ -677,14 +677,14 @@ static void IrcCompatMenuWindow_InitWithColor(IrcCompatMenuWindow *win, u8 bg, u
     MI_CpuFill8(win, 0, sizeof(IrcCompatMenuWindow));
     win->color = color;
     win->window = BmpWin_CreateDynamic(bg, x, y, width, height, palette, fromEnd);
-    win->strbuf = GFL_StrBufCreate(255, heapId);
+    win->stringBuffer = GFL_StrBufCreate(255, heapId);
     PrintWindow_Init(&win->printWindow, win->window);
     GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
     BmpWin_TransferNow(win->window);
 }
 
 static void IrcCompatMenuWindow_Free(IrcCompatMenuWindow *win) {
-    GFL_StrBufFree(win->strbuf);
+    GFL_StrBufFree(win->stringBuffer);
     BmpWin_Free(win->window);
     MI_CpuFill8(win, 0, sizeof(IrcCompatMenuWindow));
 }
@@ -700,8 +700,8 @@ static void IrcCompatMenuWindow_PrintMsg(IrcCompatMenuWindow *win, IrcCompatMenu
     Font *font = IrcCompatMenuText_GetFont(text);
 
     GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
-    GFL_MsgDataLoadStrbuf(msgData, msgId, win->strbuf);
-    PrintWindow_PrintNoColor(&win->printWindow, queue, x, y, win->strbuf, font);
+    GFL_MsgDataLoadStrbuf(msgData, msgId, win->stringBuffer);
+    PrintWindow_PrintNoColor(&win->printWindow, queue, x, y, win->stringBuffer, font);
 }
 
 static void IrcCompatMenuWindow_PrintMsgCentered(IrcCompatMenuWindow *win, IrcCompatMenuText *text, u32 msgId) {
@@ -712,13 +712,13 @@ static void IrcCompatMenuWindow_PrintMsgCentered(IrcCompatMenuWindow *win, IrcCo
     u16 y;
 
     GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
-    GFL_MsgDataLoadStrbuf(msgData, msgId, win->strbuf);
+    GFL_MsgDataLoadStrbuf(msgData, msgId, win->stringBuffer);
     x = BmpWin_GetSizeX(win->window) * 4;
     y = BmpWin_GetSizeY(win->window) * 4;
-    x -= (u16)(GFL_FontGetBlockWidth(win->strbuf, font, 0) / 2);
-    y -= (u16)(GFL_FontGetBlockHeight(win->strbuf, font) / 2);
+    x -= (u16)(GFL_FontGetBlockWidth(win->stringBuffer, font, 0) / 2);
+    y -= (u16)(GFL_FontGetBlockHeight(win->stringBuffer, font) / 2);
     PrintQueue_Clear(queue);
-    PrintWindow_Print(&win->printWindow, queue, x, y, win->strbuf, font, PRINT_COLOR(15, 14, 1));
+    PrintWindow_Print(&win->printWindow, queue, x, y, win->stringBuffer, font, PRINT_COLOR(15, 14, 1));
 }
 
 static void IrcCompatMenu_SetStep(IrcCompatMenuWork *wk, IrcCompatMenuStepFunc step) {

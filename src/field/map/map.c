@@ -117,21 +117,21 @@ enum {
     MAP_SPAWN_SCRIPTS,
 };
 
-static const u8 sResolvedControllerTypes[4] = { FIELDMAP_CTRL_TYPE_GRID, FIELDMAP_CTRL_TYPE_NOGRID,
-                                                FIELDMAP_CTRL_TYPE_HYBRID, FIELDMAP_CTRL_TYPE_GRID };
+static const u8 sResolvedControllerTypes[4] = { FIELD_MAP_CONTROL_TYPE_GRID, FIELD_MAP_CONTROL_TYPE_NO_GRID,
+                                                FIELD_MAP_CONTROL_TYPE_HYBRID, FIELD_MAP_CONTROL_TYPE_GRID };
 
 // A kind of map: the setup of its mapper and its controller, whether it takes its chunks from the zone's map matrix,
 // and the size of its heap
 typedef struct {
     FieldG3DMapperConfig mapperConfig;
-    const FieldmapCtrlVTable *ctrlVTable;
+    const FieldmapCtrlVTable *controlVTable;
     BOOL useMapMatrix;
     u32 heapSize;
 } FieldMapConfig;
 
 // A step of the field: 0 to run again next frame, 1 to go on to the next routine, 2 when the field ends
 typedef u32 (*FieldRoutine)(GameSystem *gsys, Field *field);
-typedef void (*FieldRenderFunc)(Field *field);
+typedef void (*FieldRenderFunction)(Field *field);
 
 // The edge colors of the area, loaded from archive 15
 static GXRgb g_FieldEdgeColorTable[8];
@@ -157,21 +157,21 @@ static const LightSetupList FIELD_LIGHT_SETUP = { sFieldLights, 4 };
 
 // The tables of one size are declared in this order because MWCC lays out objects of the same size by where each was
 // declared: it is one that gives the ROM's .rodata, not the original's, which is unknown
-static const FieldRenderFunc FIELD_RENDER_FUNCS_PHASE1[] = {
-    FieldRenderPhase1_Fieldmap,
+static const FieldRenderFunction FIELD_RENDER_FUNCS_PHASE1[] = {
+    FieldRenderPhase1_FieldMap,
     NULL,
     NULL,
 };
 
 static const VecFx32 DEFAULT_FIELDCAMERA_TGT = { 0, 0, 0 };
 
-static const FieldRenderFunc FIELD_RENDER_FUNCS_PHASE2[] = {
-    FieldRenderPhase2_Fieldmap,
+static const FieldRenderFunction FIELD_RENDER_FUNCS_PHASE2[] = {
+    FieldRenderPhase2_FieldMap,
     FieldRenderPhase2_FieldEffect,
-    FieldRenderPhase2_EncountEffect,
+    FieldRenderPhase2_EncounterEffect,
 };
 
-static const VecFx32 DEFAULT_FIELDCAMERA_POS = { 0, 0x40000, 0x80000 };
+static const VecFx32 DEFAULT_FIELDCAMERA_POSITION = { 0, 0x40000, 0x80000 };
 
 static const GXRgb FIELD_DEFAULT_EDGE_COLOR_TABLE[8] = {
     0x294a, 0x294a, 0x294a, 0x294a, 0x294a, 0x294a, 0x294a, 0x294a
@@ -179,7 +179,7 @@ static const GXRgb FIELD_DEFAULT_EDGE_COLOR_TABLE[8] = {
 
 static const BGSysLCDConfig FIELD_LCD_CONFIG = { 1, 0, 0, TRUE };
 
-static const ClActSysSetup FIELD_CLACT_SETUP = {
+static const ClActSysSetup FIELD_CELL_ACTOR_SETUP = {
     0, 0, 0, 0x200, 4, 0x7c, 4, 0x7c, 0, 0x48, 0x40, 0x40, 0x40, 0x10, 0x10,
 };
 
@@ -191,9 +191,9 @@ static const u32 FIELD_DEFAULT_FOG_TABLE[8] = {
 
 static const GXRgb FIELD_STD_PALETTE[16] = { 0x7ffe };
 
-static const BGSysVRAMConfig FIELDMAP_VRAM_CONFIG = { 8, 0, 0x80, 0, 0x10, 0, 0x100, 0, 7, 0x40, 0x100010, 0x10 };
+static const BGSysVRAMConfig FIELD_MAP_VRAM_CONFIG = { 8, 0, 0x80, 0, 0x10, 0, 0x100, 0, 7, 0x40, 0x100010, 0x10 };
 
-static const FieldRoutine FIELDMAP_ROUTINES[][2] = {
+static const FieldRoutine FIELD_MAP_ROUTINES[][2] = {
     { FieldRoutine_Open, FieldRoutine_Open },
     { FieldRoutine_MapLoad, FieldRoutine_MapLoad },
     { FieldRoutine_MapSpawnFinish, FieldRoutine_MapSpawnFinish },
@@ -204,35 +204,35 @@ static const FieldRoutine FIELDMAP_ROUTINES[][2] = {
 
 // clang-format off
 static const FieldMapConfig MAP_CONFIGS[] = {
-    { { 0x200000, 0x400000, 2, 2, 1, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x1b008, 1 }, &FIELDMAP_CTRL_GRID, TRUE, 0x136800 },
-    { { 0x800000, 0x800000, 2, 3, 0, 8, 2, 3, 1, NULL, FALSE, { 0, 0 }, { 0xffffffff, 0xffffffff }, 0x15004, 1 }, &FIELDMAP_CTRL_NOGRID, TRUE, 0x136800 },
-    { { 0x200000, 0x400000, 2, 2, 0, 8, 2, 2, 1, NULL, FALSE, { 0, 0 }, { 0xffffffff, 0xffffffff }, 0x15004, 0 }, &FIELDMAP_CTRL_NOGRID, TRUE, 0x136800 },
-    { { 0x200000, 0x400000, 2, 2, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 0 }, &FIELDMAP_CTRL_GRID, TRUE, 0x136800 },
-    { { 0x200000, 0x400000, 2, 2, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 1 }, &FIELDMAP_CTRL_GRID, TRUE, 0x136800 },
-    { { 0x400000, 0x400000, 1, 1, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x54010, 0 }, &FIELDMAP_CTRL_GRID, TRUE, 0x136800 },
-    { { 0x200000, 0x400000, 1, 1, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 0 }, &FIELDMAP_CTRL_GRID, TRUE, 0x12a000 },
-    { { 0x200000, 0x400000, 2, 3, 1, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 1 }, &FIELDMAP_CTRL_NOGRID, TRUE, 0x136800 },
-    { { 0x200000, 0x400000, 3, 2, 1, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 0 }, &FIELDMAP_CTRL_NOGRID, TRUE, 0x136800 },
-    { { 0x200000, 0x400000, 1, 1, 1, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 0 }, &FIELDMAP_CTRL_GRID, TRUE, 0xaa000 },
-    { { 0x200000, 0x400000, 2, 2, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 0 }, &FIELDMAP_CTRL_GRID, TRUE, 0x136800 },
-    { { 0x200000, 0x400000, 3, 2, 1, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x1b008, 1 }, &FIELDMAP_CTRL_GRID, TRUE, 0x136800 },
-    { { 0x200000, 0x400000, 2, 2, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 1 }, &FIELDMAP_CTRL_NOGRID, TRUE, 0x136800 },
-    { { 0x200000, 0x400000, 1, 6, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 1 }, &FIELDMAP_CTRL_GRID, TRUE, 0x136800 },
-    { { 0x200000, 0x400000, 2, 3, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 1 }, &FIELDMAP_CTRL_HYBRID, TRUE, 0x136800 },
-    { { 0x200000, 0x400000, 1, 1, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x1b008, 0 }, &FIELDMAP_CTRL_HYBRID, TRUE, 0x136800 },
-    { { 0x200000, 0x400000, 2, 2, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x1b008, 1 }, &FIELDMAP_CTRL_GRID, TRUE, 0x136800 },
-    { { 0x200000, 0x400000, 5, 1, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 1 }, &FIELDMAP_CTRL_GRID, TRUE, 0x136800 },
-    { { 0x200000, 0x400000, 3, 2, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 2 }, &FIELDMAP_CTRL_HYBRID, TRUE, 0x136800 },
-    { { 0x200000, 0x400000, 2, 2, 1, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x1b008, 0 }, &FIELDMAP_CTRL_GRID, TRUE, 0x136800 },
-    { { 0x200000, 0x400000, 2, 3, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 1 }, &FIELDMAP_CTRL_GRID, TRUE, 0x136800 },
-    { { 0x200000, 0x400000, 1, 6, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0xd004, 1 }, &FIELDMAP_CTRL_NOGRID, TRUE, 0x136800 },
-    { { 0x200000, 0x400000, 2, 3, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0xd534, 1 }, &FIELDMAP_CTRL_GRID, TRUE, 0x136800 },
-    { { 0x200000, 0x400000, 1, 2, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0xa004, 1 }, &FIELDMAP_CTRL_HYBRID, TRUE, 0x136800 },
-    { { 0x200000, 0x400000, 3, 2, 1, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0xe004, 1 }, &FIELDMAP_CTRL_GRID, TRUE, 0x136800 },
-    { { 0x200000, 0x400000, 1, 3, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 1 }, &FIELDMAP_CTRL_GRID, TRUE, 0x136800 },
-    { { 0x200000, 0x400000, 1, 1, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 1 }, &FIELDMAP_CTRL_GRID, TRUE, 0x136800 },
-    { { 0x200000, 0x400000, 2, 2, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x1b008, 1 }, &FIELDMAP_CTRL_HYBRID, TRUE, 0x136800 },
-    { { 0x200000, 0x400000, 1, 2, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0xf000, 1 }, &FIELDMAP_CTRL_GRID, TRUE, 0x136800 },
+    { { 0x200000, 0x400000, 2, 2, 1, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x1b008, 1 }, &FIELD_MAP_CONTROL_GRID, TRUE, 0x136800 },
+    { { 0x800000, 0x800000, 2, 3, 0, 8, 2, 3, 1, NULL, FALSE, { 0, 0 }, { 0xffffffff, 0xffffffff }, 0x15004, 1 }, &FIELD_MAP_CONTROL_NO_GRID, TRUE, 0x136800 },
+    { { 0x200000, 0x400000, 2, 2, 0, 8, 2, 2, 1, NULL, FALSE, { 0, 0 }, { 0xffffffff, 0xffffffff }, 0x15004, 0 }, &FIELD_MAP_CONTROL_NO_GRID, TRUE, 0x136800 },
+    { { 0x200000, 0x400000, 2, 2, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 0 }, &FIELD_MAP_CONTROL_GRID, TRUE, 0x136800 },
+    { { 0x200000, 0x400000, 2, 2, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 1 }, &FIELD_MAP_CONTROL_GRID, TRUE, 0x136800 },
+    { { 0x400000, 0x400000, 1, 1, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x54010, 0 }, &FIELD_MAP_CONTROL_GRID, TRUE, 0x136800 },
+    { { 0x200000, 0x400000, 1, 1, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 0 }, &FIELD_MAP_CONTROL_GRID, TRUE, 0x12a000 },
+    { { 0x200000, 0x400000, 2, 3, 1, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 1 }, &FIELD_MAP_CONTROL_NO_GRID, TRUE, 0x136800 },
+    { { 0x200000, 0x400000, 3, 2, 1, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 0 }, &FIELD_MAP_CONTROL_NO_GRID, TRUE, 0x136800 },
+    { { 0x200000, 0x400000, 1, 1, 1, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 0 }, &FIELD_MAP_CONTROL_GRID, TRUE, 0xaa000 },
+    { { 0x200000, 0x400000, 2, 2, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 0 }, &FIELD_MAP_CONTROL_GRID, TRUE, 0x136800 },
+    { { 0x200000, 0x400000, 3, 2, 1, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x1b008, 1 }, &FIELD_MAP_CONTROL_GRID, TRUE, 0x136800 },
+    { { 0x200000, 0x400000, 2, 2, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 1 }, &FIELD_MAP_CONTROL_NO_GRID, TRUE, 0x136800 },
+    { { 0x200000, 0x400000, 1, 6, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 1 }, &FIELD_MAP_CONTROL_GRID, TRUE, 0x136800 },
+    { { 0x200000, 0x400000, 2, 3, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 1 }, &FIELD_MAP_CONTROL_HYBRID, TRUE, 0x136800 },
+    { { 0x200000, 0x400000, 1, 1, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x1b008, 0 }, &FIELD_MAP_CONTROL_HYBRID, TRUE, 0x136800 },
+    { { 0x200000, 0x400000, 2, 2, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x1b008, 1 }, &FIELD_MAP_CONTROL_GRID, TRUE, 0x136800 },
+    { { 0x200000, 0x400000, 5, 1, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 1 }, &FIELD_MAP_CONTROL_GRID, TRUE, 0x136800 },
+    { { 0x200000, 0x400000, 3, 2, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 2 }, &FIELD_MAP_CONTROL_HYBRID, TRUE, 0x136800 },
+    { { 0x200000, 0x400000, 2, 2, 1, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x1b008, 0 }, &FIELD_MAP_CONTROL_GRID, TRUE, 0x136800 },
+    { { 0x200000, 0x400000, 2, 3, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 1 }, &FIELD_MAP_CONTROL_GRID, TRUE, 0x136800 },
+    { { 0x200000, 0x400000, 1, 6, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0xd004, 1 }, &FIELD_MAP_CONTROL_NO_GRID, TRUE, 0x136800 },
+    { { 0x200000, 0x400000, 2, 3, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0xd534, 1 }, &FIELD_MAP_CONTROL_GRID, TRUE, 0x136800 },
+    { { 0x200000, 0x400000, 1, 2, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0xa004, 1 }, &FIELD_MAP_CONTROL_HYBRID, TRUE, 0x136800 },
+    { { 0x200000, 0x400000, 3, 2, 1, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0xe004, 1 }, &FIELD_MAP_CONTROL_GRID, TRUE, 0x136800 },
+    { { 0x200000, 0x400000, 1, 3, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 1 }, &FIELD_MAP_CONTROL_GRID, TRUE, 0x136800 },
+    { { 0x200000, 0x400000, 1, 1, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x15004, 1 }, &FIELD_MAP_CONTROL_GRID, TRUE, 0x136800 },
+    { { 0x200000, 0x400000, 2, 2, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0x1b008, 1 }, &FIELD_MAP_CONTROL_HYBRID, TRUE, 0x136800 },
+    { { 0x200000, 0x400000, 1, 2, 0, 8, 1, 1, 1, NULL, FALSE, { 0, 0 }, { 0, 2 }, 0xf000, 1 }, &FIELD_MAP_CONTROL_GRID, TRUE, 0x136800 },
 };
 // clang-format on
 
@@ -264,7 +264,7 @@ Field *Field_Create(GameSystem *gsys, HeapID heapId) {
     }
     field->areaData = AreaData_Create(heapId, areaId, season);
     ResortWork_UpdateRecords(GameData_GetResortWork(field->gameData), GameData_GetSaveControl(field->gameData));
-    field->ctrlVTable = GetZoneFieldmapCtrlVTable(field->zoneId);
+    field->controlVTable = GetZoneFieldMapControlVTable(field->zoneId);
     return field;
 }
 
@@ -280,9 +280,9 @@ void Field_Free(Field *field) {
 u32 FieldRoutine_Open(GameSystem *gsys, Field *field) {
     HeapID heapId = field->heapId;
 
-    GFL_BGSysSetVRAMBanks(&FIELDMAP_VRAM_CONFIG);
+    GFL_BGSysSetVRAMBanks(&FIELD_MAP_VRAM_CONFIG);
     FieldG2D_Init(field);
-    ClActSys_Create(&FIELD_CLACT_SETUP, &FIELDMAP_VRAM_CONFIG, HEAPID_FIELD_CLACT);
+    ClActSys_Create(&FIELD_CELL_ACTOR_SETUP, &FIELD_MAP_VRAM_CONFIG, HEAPID_FIELD_CLACT);
     GFL_BGSysSetBGEnabledA(0x10, TRUE);
     GFL_BGSysSetBGEnabledB(0x10, TRUE);
     BmpWin_InitAllocator(heapId);
@@ -290,11 +290,11 @@ u32 FieldRoutine_Open(GameSystem *gsys, Field *field) {
     GFL_G3DSysCreate(0, 3, 0, 1, FX32_ONE, field->heapId, FieldG3D_InitCallback);
     FieldG3D_Init(field);
     field->g3DMapper = FieldG3DMapper_Create(field->heapId, GameData_GetSeason(field->gameData));
-    field->asyncActorMatLoadTCB = GFL_VBlankTCBAdd(FldActSys_AsyncMatLoadTCBFunc, field, 0);
+    field->asyncActorMatLoadTCB = GFL_VBlankTCBAdd(FieldActorSystem_AsyncMatLoadTCBFunction, field, 0);
     field->tcbManagerHeap = GFL_HeapAllocate(heapId, GFL_TCBMgrCalcAllocSize(0x20), FALSE, "fieldmap.c", 0x2bf);
     field->tcbManager = GFL_TCBMgrCreate(0x20, field->tcbManagerHeap);
     field->taskManager = FieldTaskManager_Create(10, field->heapId);
-    field->dispControl = FieldDispControl_Create(field->heapId);
+    field->dispControl = FieldDisplayControl_Create(field->heapId);
     if (GetZoneIsUnionRoom(field->zoneId) == TRUE || IsZone150Or151(field->zoneId) == TRUE) {
         GFL_OvlLoad(OVERLAY_ID(34));
     } else {
@@ -311,12 +311,12 @@ u32 FieldRoutine_MapLoad(GameSystem *gsys, Field *field) {
     switch (field->subroutinePhase) {
     case MAP_LOAD_CAMERA:
         ZoneChange_OnFieldLoad(gameData, field->zoneId);
-        field->msgBGSys = CreateFieldMsgBGSystem(field->heapId, field->g3dCamera);
+        field->messageBGSystem = CreateFieldMessageBGSystem(field->heapId, field->g3dCamera);
         field->moneyWin = NULL;
-        field->placeName = FieldPlaceName_Create(gsys, HEAPID_FIELD_PLACE_NAME, field->msgBGSys);
-        field->fmissionInfo = FieldFMissionInfo_Create(gsys, field->heapId);
-        field->skillMapEff =
-            FieldSkillMapEff_Create(FieldStatus_GetFlashPerms(GameData_GetFieldStatus(field->gameData)), field->heapId);
+        field->placeName = FieldPlaceName_Create(gsys, HEAPID_FIELD_PLACE_NAME, field->messageBGSystem);
+        field->funfestMissionInfo = FieldFMissionInfo_Create(gsys, field->heapId);
+        field->skillMapEffect = FieldSkillMapEffect_Create(
+            FieldStatus_GetFlashPerms(GameData_GetFieldStatus(field->gameData)), field->heapId);
         field->cameraSystem = FieldCamera_Create(GetZoneDefaultCameraIndex(field->zoneId), 0, field->g3dCamera,
                                                  &field->playerPos, field->heapId);
         field->sceneArea = FieldSceneArea_Create(field->heapId, field->cameraSystem, field);
@@ -327,15 +327,15 @@ u32 FieldRoutine_MapLoad(GameSystem *gsys, Field *field) {
 
         field->noGridMapper =
             FieldNoGridMapper_Create(field->heapId, field->cameraSystem, field->sceneArea, field->sceneAreaLoader);
-        field->palaceSys = FieldPalaceSys_Create(field->heapId, gsys, field, field->zoneId);
-        FieldColorPostFX_Set(&field->colorPostFX, FieldPalaceSys_GetLuminanceTable(field->palaceSys),
+        field->palaceSystem = FieldPalaceSystem_Create(field->heapId, gsys, field, field->zoneId);
+        FieldColorPostFX_Set(&field->colorPostFX, FieldPalaceSystem_GetLuminanceTable(field->palaceSystem),
                              IsZoneFlashbackMemoryPostFX(field->zoneId));
         propSystem = FieldG3DMapper_GetBMSystem(field->g3DMapper);
         SetupLoadZoneMapTypeData(field->zoneId, field->areaData, &field->mapperConfig,
                                  GetMapMatrixSystem(field->gameData));
         FieldPropSystem_LoadArea(propSystem, field->zoneId, field->areaData, &field->colorPostFX);
         FieldG3DObjSystem_SetColorPostFX(field->g3DObjSystem, &field->colorPostFX);
-        Field_LoadWFBC(gameData, field, field->zoneId);
+        Field_LoadBlackCityWhiteForest(gameData, field, field->zoneId);
         Field_LoadJoinAvenue(gameData, field, field->zoneId);
         break;
     }
@@ -358,7 +358,7 @@ u32 FieldRoutine_MapLoad(GameSystem *gsys, Field *field) {
         Field_InitActorSystem(field);
         field->fieldEffects = FieldEffects_Create(field, 0x19, field->heapId);
         FieldEffects_TCBManagerInit(field->fieldEffects, 0x5e);
-        FieldEffects_SetLuminanceTable(field->fieldEffects, FieldPalaceSys_GetLuminanceTable(field->palaceSys));
+        FieldEffects_SetLuminanceTable(field->fieldEffects, FieldPalaceSystem_GetLuminanceTable(field->palaceSystem));
         FieldEffects_Load(field->fieldEffects, STATIC_LOADED_FIELD_EFFECT_IDS, STATIC_LOADED_FIELD_EFFECT_COUNT);
         if (GetZoneIsUnionRoom(field->zoneId) == TRUE || IsZone150Or151(field->zoneId) == TRUE) {
             field->unionEffect = UnionEff_Create(field->heapId);
@@ -377,15 +377,15 @@ u32 FieldRoutine_MapLoad(GameSystem *gsys, Field *field) {
         field->player = FieldPlayer_Create(playerState, field, pos, getTrainerGender(GetGameDataPlayerInfo(gameData)),
                                            field->heapId);
         field->playerPos = *pos;
-        field->ctrlVTable->create(field, &field->playerPos, dir);
-        FieldG3DMapper_SetPlayerPos(field->g3DMapper, &field->playerPos);
+        field->controlVTable->create(field, &field->playerPos, dir);
+        FieldG3DMapper_SetPlayerPosition(field->g3DMapper, &field->playerPos);
         Field_InitCommonWork(&field->gimmickWork);
         field->expObjSystem = FieldExpObj_Create(0x3c, 0x60, field->heapId);
         Field_LoadEdgeColorTable(field->areaData, Field_GetPlayerStateZoneID(field));
         field->fog = FieldFog_Create(field->heapId);
-        field->fogCtrl = FieldFogCtrl_Create(field->heapId);
-        FieldFogCtrl_RequestLoad(field->fogCtrl, GetZoneFogIndexAll(field, field->zoneId),
-                                 GetZoneStaticLightDataIndex(field->zoneId), TRUE);
+        field->fogControl = FieldFogControl_Create(field->heapId);
+        FieldFogControl_RequestLoad(field->fogControl, GetZoneFogIndexAll(field, field->zoneId),
+                                    GetZoneStaticLightDataIndex(field->zoneId), TRUE);
         {
             u32 lightsId = AreaData_GetLightsID(field->areaData);
             u32 daySeconds = RTC_ConvertDaySecondsCached();
@@ -393,8 +393,8 @@ u32 FieldRoutine_MapLoad(GameSystem *gsys, Field *field) {
             field->lightSystem = FieldLight_Create(lightsId, daySeconds, GameSystem_GetSeason(gsys), field->fog,
                                                    field->g3dLights, field->heapId);
         }
-        field->weatherSystem = FieldWeather_Create(field->cameraSystem, field->lightSystem, field->fog, field->fogCtrl,
-                                                   GameData_GetFieldSoundSystem(field->gameData),
+        field->weatherSystem = FieldWeather_Create(field->cameraSystem, field->lightSystem, field->fog,
+                                                   field->fogControl, GameData_GetFieldSoundSystem(field->gameData),
                                                    GameSystem_GetSeason(gsys), HEAPID_FIELD_WEATHER);
         SetWeatherInit(field->weatherSystem, GetNowWeather(field->gameData), HEAPID_FIELD_WEATHER);
         Field_CheckGiveDiamondDustMedal(field);
@@ -402,20 +402,20 @@ u32 FieldRoutine_MapLoad(GameSystem *gsys, Field *field) {
         field->lensFlare = FieldLensFlare_Create(gsys, field->gameData, field->expObjSystem, season,
                                                  Field_GetDayPeriod(field), field->heapId);
         Field_InitGimmick(field);
-        SetScrPluginByZone(field->gameData, Field_GetPlayerStateZoneID(field));
-        LoadScrPluginOverlays(field->gameData);
+        SetScriptPluginByZone(field->gameData, Field_GetPlayerStateZoneID(field));
+        LoadScriptPluginOverlays(field->gameData);
         break;
     }
     case MAP_LOAD_SUBSCREEN:
         field->subscreen = FieldSubscreen_Create(field->heapId, field, GameData_GetLastSubscreen(gameData));
         break;
     case MAP_LOAD_SYSTEMS:
-        field->encountSystem = EncSys_Create(field);
+        field->encounterSystem = EncounterSystem_Create(field);
         GameCommSys_FieldCreate(GSYS_GetGameCommSystem(gsys), field);
         field->asyncProcManager = FieldAsyncProcManager_Create(field, field->heapId, 0x20);
         field->particleSystem = FieldParticle_Create(HEAPID_FIELD_PARTICLE);
-        field->g3dCi = Fld3DCi_Create(HEAPID_FIELD_PARTICLE, field->particleSystem);
-        field->encEff = EncEff_Create(field->heapId, field);
+        field->g3dCutin = Field3DCutin_Create(HEAPID_FIELD_PARTICLE, field->particleSystem);
+        field->encEff = EncounterEffect_Create(field->heapId, field);
         FesGimmick_BindPlayer(field->fesGimmick, field->fieldEffects, field->player);
         field->dayCare =
             DayCare_Create(field->heapId, field, getDaycareBlockAddress(GameData_GetSaveControl(field->gameData)));
@@ -437,9 +437,9 @@ u32 FieldRoutine_MapSpawnFinish(GameSystem *gsys, Field *field) {
         FieldG3DMapper_UpdateSync(field->g3DMapper);
         if (field->actorSystem != NULL) {
             do {
-                FldActSys_Update(field->actorSystem);
-                FldActSys_FinishAsyncMatLoad(field->actorSystem);
-            } while (FldActSys_IsAsyncLoadPending(field->actorSystem) == TRUE);
+                FieldActorSystem_Update(field->actorSystem);
+                FieldActorSystem_FinishAsyncMatLoad(field->actorSystem);
+            } while (FieldActorSystem_IsAsyncLoadPending(field->actorSystem) == TRUE);
         }
         while (FieldWeather_IsTaskActive(field->weatherSystem)) {
             FieldWeather_Update(field->weatherSystem, HEAPID_FIELD_WEATHER);
@@ -448,8 +448,8 @@ u32 FieldRoutine_MapSpawnFinish(GameSystem *gsys, Field *field) {
         FieldG3D_RenderPhase1(field);
         FieldG3D_RenderPhase2(field);
         ClActSys_Draw();
-        if (field->msgBGSys != NULL) {
-            MsgBGPrinter_Main(field->msgBGSys);
+        if (field->messageBGSystem != NULL) {
+            MessageBGPrinter_Main(field->messageBGSystem);
         }
         FieldEffects_Update(field->fieldEffects);
         FieldAsyncProcManager_Update(field->asyncProcManager);
@@ -470,9 +470,9 @@ u32 FieldRoutine_MapSpawnFinish(GameSystem *gsys, Field *field) {
         FesGimmick_OnZoneEnter(field->fesGimmick);
         if (GetZoneIsUnionRoom(field->zoneId) == TRUE || IsZone150Or151(field->zoneId) == TRUE) {
             GSYS_SetEventProvider(gsys, FieldEventProvider_UnionRoom, field);
-        } else if (Field_GetControllerTypeID(field) == FIELDMAP_CTRL_TYPE_NOGRID) {
+        } else if (Field_GetControllerTypeID(field) == FIELD_MAP_CONTROL_TYPE_NO_GRID) {
             GSYS_SetEventProvider(gsys, FieldEventProvider_NoGrid, field);
-        } else if (Field_GetControllerTypeID(field) == FIELDMAP_CTRL_TYPE_HYBRID) {
+        } else if (Field_GetControllerTypeID(field) == FIELD_MAP_CONTROL_TYPE_HYBRID) {
             GSYS_SetEventProvider(gsys, FieldEventProvider_Hybrid, field);
         } else {
             GSYS_SetEventProvider(gsys, FieldEventProvider_Grid, field);
@@ -499,16 +499,16 @@ u32 FieldRoutine_Run(GameSystem *gsys, Field *field) {
     GCTX_HIDResetFrameCount();
     Field_CheckDoRealTimeLoad(field);
     if (!GSYS_GetEventRunningFlag(gsys)) {
-        field->ctrlVTable->update(field, &field->playerPos);
+        field->controlVTable->update(field, &field->playerPos);
         EvTime_Update(field->gameData);
     }
     if (field->placeName != NULL) {
         PlaceName_Main(field->placeName);
     }
-    if (field->fmissionInfo != NULL) {
-        FieldFMissionInfo_Update(field->fmissionInfo);
+    if (field->funfestMissionInfo != NULL) {
+        FieldFMissionInfo_Update(field->funfestMissionInfo);
     }
-    FieldSkillMapEff_Update(field->skillMapEff);
+    FieldSkillMapEffect_Update(field->skillMapEffect);
     FieldPlayer_SyncState(field->player);
     if (GetZoneIsUnionRoom(field->zoneId) == TRUE || IsZone150Or151(field->zoneId) == TRUE) {
         UnionMain_Update(GSYS_GetGameCommSystem(gsys), field);
@@ -516,7 +516,7 @@ u32 FieldRoutine_Run(GameSystem *gsys, Field *field) {
     FieldSubscreen_Update(field->subscreen);
     if (field->actorSystem != NULL) {
         MI_SetMainMemoryPriority(MI_PROCESSOR_ARM9);
-        FldActSys_Update(field->actorSystem);
+        FieldActorSystem_Update(field->actorSystem);
         MI_SetMainMemoryPriority(MI_PROCESSOR_ARM7);
     }
     Field_UpdateGimmick(field);
@@ -525,15 +525,15 @@ u32 FieldRoutine_Run(GameSystem *gsys, Field *field) {
         UnionEff_Update(field->unionEffect);
     }
     FieldAsyncProcManager_Update(field->asyncProcManager);
-    if (field->msgBGSys != NULL) {
-        MsgBGPrinter_Main(field->msgBGSys);
+    if (field->messageBGSystem != NULL) {
+        MessageBGPrinter_Main(field->messageBGSystem);
     }
     GFL_TCBMgrUpdate(field->tcbManager);
     FieldTaskManager_Update(field->taskManager);
-    if (field->playerPosPtr != NULL) {
-        field->playerPos = *field->playerPosPtr;
+    if (field->playerPositionPtr != NULL) {
+        field->playerPos = *field->playerPositionPtr;
     }
-    FieldG3DMapper_SetPlayerPos(field->g3DMapper, &field->playerPos);
+    FieldG3DMapper_SetPlayerPosition(field->g3DMapper, &field->playerPos);
     FieldG3D_Update(field);
     PleasureBoat_AckEvent(*GameData_GetPleasureBoatPtr(field->gameData));
     ClActSys_Draw();
@@ -543,8 +543,8 @@ u32 FieldRoutine_Run(GameSystem *gsys, Field *field) {
 
 void Field_RenderStart(Field *field) {
     GFL_G3DSysResetGeometryCounter();
-    FieldCamera_CalcTransform(field->cameraSystem, GCTX_HIDGetHeldKeys());
-    field->actorYOffset = Field_CalcActorYOffset(field);
+    FieldCamera_CalculationTransform(field->cameraSystem, GCTX_HIDGetHeldKeys());
+    field->actorYOffset = Field_CalculationActorYOffset(field);
     MI_SetMainMemoryPriority(MI_PROCESSOR_ARM9);
     FieldG3D_RenderPhase1(field);
     MI_SetMainMemoryPriority(MI_PROCESSOR_ARM7);
@@ -559,14 +559,14 @@ u32 FieldRoutine_RunAltFrame(GameSystem *gsys, Field *field) {
     FieldG3DMapper_CallAllLoaderUpdate(field->g3DMapper);
     MI_SetMainMemoryPriority(MI_PROCESSOR_ARM7);
     FieldSubscreen_UpdateAltFrame(field->subscreen);
-    if (field->msgBGSys != NULL) {
-        MsgBGPrinter_Main(field->msgBGSys);
+    if (field->messageBGSystem != NULL) {
+        MessageBGPrinter_Main(field->messageBGSystem);
     }
     if (field->placeName != NULL) {
         PlaceName_Draw(field->placeName);
     }
-    if (field->fmissionInfo != NULL) {
-        FieldFMissionInfo_UpdateDisplay(field->fmissionInfo);
+    if (field->funfestMissionInfo != NULL) {
+        FieldFMissionInfo_UpdateDisplay(field->funfestMissionInfo);
     }
     MI_SetMainMemoryPriority(MI_PROCESSOR_ARM9);
     FieldG3D_RenderPhase2(field);
@@ -579,24 +579,24 @@ u32 FieldRoutine_MapUnload(GameSystem *gsys, Field *field) {
     GameData *gameData;
 
     FesGimmick_DeleteSparkles(field->fesGimmick);
-    EncEff_Free(field->encEff);
-    Fld3DCi_Free(field->g3dCi);
+    EncounterEffect_Free(field->encEff);
+    Field3DCutin_Free(field->g3dCutin);
     FieldParticle_Free(field->particleSystem);
     GSYS_SetEventProvider(gsys, NULL, NULL);
     FieldPlayer_SyncState(field->player);
     FieldAsyncProcManager_Free(field->asyncProcManager);
     GameCommSys_FieldDelete(GSYS_GetGameCommSystem(gsys), field);
-    if (field->fmissionInfo != NULL) {
-        FieldFMissionInfo_Free(field->fmissionInfo);
+    if (field->funfestMissionInfo != NULL) {
+        FieldFMissionInfo_Free(field->funfestMissionInfo);
     }
     if (field->placeName != NULL) {
         FieldPlaceName_Free(field->placeName);
     }
-    UnloadScrPluginOverlays(field->gameData);
+    UnloadScriptPluginOverlays(field->gameData);
     Field_TerminateGimmick(field);
     FieldLensFlare_Free(field->lensFlare);
     FieldExpObj_Free(field->expObjSystem);
-    EncSys_Free(field->encountSystem);
+    EncounterSystem_Free(field->encounterSystem);
     gameData = GSYS_GetGameData(gsys);
     GameData_SetLastSubscreen(gameData, FieldSubscreen_Free(field->subscreen));
     FieldEffects_Free(field->fieldEffects);
@@ -607,14 +607,14 @@ u32 FieldRoutine_MapUnload(GameSystem *gsys, Field *field) {
     FieldWeather_Delete(field->weatherSystem);
     field->weatherSystem = NULL;
     FieldLight_Free(field->lightSystem);
-    FieldFogCtrl_Free(field->fogCtrl);
+    FieldFogControl_Free(field->fogControl);
     FieldFog_Free(field->fog);
-    FieldPalaceSys_Free(field->palaceSys);
+    FieldPalaceSystem_Free(field->palaceSystem);
     FieldNoGridMapper_Free(field->noGridMapper);
     FreeFieldSceneAreaLoader(field->sceneAreaLoader);
     FreeFieldSceneArea(field->sceneArea);
     FieldCamera_Free(field->cameraSystem);
-    field->ctrlVTable->free(field);
+    field->controlVTable->free(field);
     Field_ResetController(field);
     Field_SuspendActorSystem(field);
     FesGimmick_Free(field->fesGimmick);
@@ -623,20 +623,20 @@ u32 FieldRoutine_MapUnload(GameSystem *gsys, Field *field) {
     if (field->moneyWin != NULL) {
         MsgBGPrinter_DeleteMsgWin(field->moneyWin);
     }
-    if (field->msgBGSys != NULL) {
-        MsgBGPrinter_Delete(field->msgBGSys);
+    if (field->messageBGSystem != NULL) {
+        MessageBGPrinter_Delete(field->messageBGSystem);
     }
     GameData_Set30FPSMode(GSYS_GetGameData(gsys), FALSE);
     GCTX_HIDChangeFPS(60);
     DayCare_Free(field->dayCare);
-    FieldSkillMapEff_Free(field->skillMapEff);
+    FieldSkillMapEffect_Free(field->skillMapEffect);
     return FIELD_ROUTINE_NEXT;
 }
 
 u32 FieldRoutine_Close(GameSystem *gsys, Field *field) {
     GFL_TCBMgrDelete(field->tcbManager);
     GFL_HeapFree(field->tcbManagerHeap);
-    FieldDispControl_Free(field->dispControl);
+    FieldDisplayControl_Free(field->dispControl);
     field->dispControl = NULL;
     FieldTaskManager_Free(field->taskManager);
     GFL_TCBRemove(field->asyncActorMatLoadTCB);
@@ -658,7 +658,7 @@ BOOL Field_CallRoutines(GameSystem *gsys, Field *field) {
     FieldRoutine routine;
 
     field->framesSinceStart++;
-    routine = FIELDMAP_ROUTINES[field->routineID][field->routineAlternator];
+    routine = FIELD_MAP_ROUTINES[field->routineID][field->routineAlternator];
     if (routine != NULL) {
         result = routine(gsys, field);
     }
@@ -693,7 +693,7 @@ BOOL Field_ToggleCycling(Field *field) {
     if (exState == FLD_PLAYER_EXSTATE_CYCLING) {
         FieldPlayer_SetSpecialSeq(field->player, 1);
         changed = TRUE;
-    } else if (exState == FLD_PLAYER_EXSTATE_NONE) {
+    } else if (exState == FIELD_PLAYER_EXSTATE_NONE) {
         changed = TRUE;
         GFL_SndSEPlay(SEQ_SE_BICYCLE);
         FieldPlayer_SetSpecialSeq(field->player, 2);
@@ -707,7 +707,7 @@ BOOL Field_ToggleCycling(Field *field) {
 }
 
 FieldMsgBG *Field_GetMsgBGSys(Field *field) {
-    return field->msgBGSys;
+    return field->messageBGSystem;
 }
 
 FieldCamera *Field_GetCameraSystem(Field *field) {
@@ -726,8 +726,8 @@ FieldFog *Field_GetFog(Field *field) {
     return field->fog;
 }
 
-FieldFogCtrl *Field_GetFogCtrl(Field *field) {
-    return field->fogCtrl;
+FieldFogCtrl *Field_GetFogControl(Field *field) {
+    return field->fogControl;
 }
 
 FieldWeather *Field_GetWeatherSystem(Field *field) {
@@ -790,7 +790,7 @@ FieldEffects *Field_GetFieldEffects(Field *field) {
     return field->fieldEffects;
 }
 
-FieldG3DObjSystem *Field_GetG3DObjSys(Field *field) {
+FieldG3DObjSystem *Field_GetG3DObjSystem(Field *field) {
     return field->g3DObjSystem;
 }
 
@@ -799,17 +799,17 @@ UnionEffect *Field_GetUnionEff(Field *field) {
 }
 
 EncountSystem *Field_GetEncountSystem(Field *field) {
-    return field->encountSystem;
+    return field->encounterSystem;
 }
 
 u32 Field_GetControllerTypeID(Field *field) {
-    return field->ctrlVTable->typeId;
+    return field->controlVTable->typeId;
 }
 
 u32 Field_GetResolvedControllerTypeID(Field *field) {
-    u32 type = sResolvedControllerTypes[field->ctrlVTable->typeId];
-    if (type == FIELDMAP_CTRL_TYPE_HYBRID) {
-        type = FieldmapCtrlHybrid_GetActiveTypeID(field->controller);
+    u32 type = sResolvedControllerTypes[field->controlVTable->typeId];
+    if (type == FIELD_MAP_CONTROL_TYPE_HYBRID) {
+        type = FieldMapControlHybrid_GetActiveTypeID(field->controller);
     }
     return type;
 }
@@ -822,7 +822,7 @@ FesGimmick *Field_GetFesGimmick(Field *field) {
     return field->fesGimmick;
 }
 
-FieldAsyncProcManager *Field_GetAsyncProcMgr(Field *field) {
+FieldAsyncProcManager *Field_GetAsyncProcManager(Field *field) {
     return field->asyncProcManager;
 }
 
@@ -830,7 +830,7 @@ FieldExpObjSystem *Field_GetExpObjSystem(Field *field) {
     return field->expObjSystem;
 }
 
-TCBManager *Field_GetTCBMgr(Field *field) {
+TCBManager *Field_GetTCBManager(Field *field) {
     return field->tcbManager;
 }
 
@@ -838,15 +838,15 @@ FieldTaskManager *Field_GetTaskManager(Field *field) {
     return field->taskManager;
 }
 
-void Field_SetPlayerPosPtr(Field *field, VecFx32 *position) {
-    field->playerPosPtr = position;
+void Field_SetPlayerPositionPtr(Field *field, VecFx32 *position) {
+    field->playerPositionPtr = position;
 }
 
-MoneyWin *Field_GetMoneyWin(Field *field) {
+MoneyWin *Field_GetMoneyWindow(Field *field) {
     return field->moneyWin;
 }
 
-void Field_SetMoneyWin(Field *field, MoneyWin *moneyWin) {
+void Field_SetMoneyWindow(Field *field, MoneyWin *moneyWin) {
     field->moneyWin = moneyWin;
 }
 
@@ -877,7 +877,7 @@ void FieldG2D_Prepare3DSurface(Field *field) {
     MAT2_SetScaleRot(&mtx, 0, FX32_ONE, FX32_ONE, MAT2_ROT_IDX);
     G2_SetBG2Affine(&mtx, 0, 0, 0, 0);
     GFL_BGSysSet3DBGPriority(3);
-    MsgBGPrinter_SetupBg(field->msgBGSys);
+    MessageBGPrinter_SetupBg(field->messageBGSystem);
 }
 
 void FieldG2D_Prepare3DSurfaceDelayed(Field *field) {
@@ -886,7 +886,7 @@ void FieldG2D_Prepare3DSurfaceDelayed(Field *field) {
     MAT2_SetScaleRot(&mtx, 0, FX32_ONE, FX32_ONE, MAT2_ROT_IDX);
     G2_SetBG2Affine(&mtx, 0, 0, 0, 0);
     GFL_BGSysSet3DBGPriority(3);
-    MsgBGPrinter_SetupBgDelayed(field->msgBGSys);
+    MessageBGPrinter_SetupBgDelayed(field->messageBGSystem);
 }
 
 FieldDispControl *FieldG2D_GetDispControl(Field *field) {
@@ -920,19 +920,22 @@ static inline G3DCamera *FieldG3D_CreateCamera(HeapID heapId) {
     VecFx32 up = { 0, FX32_ONE, 0 };
 
     return GFL_G3DCameraCreate(G3DCAM_PROJECTION_PERSPECTIVE, FX_SinIdx(DEG_TO_IDX(20)), FX_CosIdx(DEG_TO_IDX(20)),
-                               FX32_CONST(4.0 / 3.0), 0, FX32_ONE, FX32_CONST(1024), 0, &DEFAULT_FIELDCAMERA_POS, &up,
-                               &DEFAULT_FIELDCAMERA_TGT, heapId);
+                               FX32_CONST(4.0 / 3.0), 0, FX32_ONE, FX32_CONST(1024), 0, &DEFAULT_FIELDCAMERA_POSITION,
+                               &up, &DEFAULT_FIELDCAMERA_TGT, heapId);
 }
 
 void FieldG3D_Init(Field *field) {
     BillboardActorScene *scene;
 
-    field->actorBillboardActor = BillboardActorSys_Create(0x40, 0x80, FldActSys_VRAMUploadFunc, field->heapId);
+    field->actorBillboardActor =
+        BillboardActorSys_Create(0x40, 0x80, FieldActorSystem_VRAMUploadFunction, field->heapId);
     scene = BillboardActorSys_GetScene(field->actorBillboardActor);
     BillboardActorScene_SetGeomOrigin(scene, 2);
     BillboardActorScene_SetTexcoordOffset(scene, 0, -0xa00);
-    field->effectBillboardActor = BillboardActorSys_Create(0x3a, 0x50, FldActSys_VRAMUploadFunc, field->heapId);
-    field->wildEffectBillboardActor = BillboardActorSys_Create(0x1e, 0x28, FldActSys_VRAMUploadFunc, field->heapId);
+    field->effectBillboardActor =
+        BillboardActorSys_Create(0x3a, 0x50, FieldActorSystem_VRAMUploadFunction, field->heapId);
+    field->wildEffectBillboardActor =
+        BillboardActorSys_Create(0x1e, 0x28, FieldActorSystem_VRAMUploadFunction, field->heapId);
     scene = BillboardActorSys_GetScene(field->wildEffectBillboardActor);
     {
         VecFx32 scale = { FX32_CONST(7), FX32_CONST(7), FX32_CONST(7) };
@@ -958,7 +961,7 @@ void FieldG3D_Update(Field *field) {
     BillboardActorSys_UpdateActors(field->wildEffectBillboardActor);
     FieldNoGridMapper_UpdateCamera(field->noGridMapper);
     FieldCameraArea_Update(field->sceneArea, &field->playerPos);
-    FieldFogCtrl_Update(field->fogCtrl, field->heapId);
+    FieldFogControl_Update(field->fogControl, field->heapId);
     FieldWeather_Update(field->weatherSystem, HEAPID_FIELD_WEATHER);
     FieldLensFlare_Update(field->lensFlare, field->cameraSystem);
     FieldFog_Update(field->fog);
@@ -972,7 +975,7 @@ void FieldG3D_Update(Field *field) {
 }
 
 void FieldG3D_RenderPhase1(Field *field) {
-    FieldRenderFunc render;
+    FieldRenderFunction render;
 
     GFL_G3DSysReset();
     GFL_G3DSysMtxViewFlush();
@@ -996,12 +999,12 @@ void FieldG3D_Free(Field *field) {
     FieldG3DObjSystem_Free(field->g3DObjSystem);
 }
 
-void FldActSys_AsyncMatLoadTCBFunc(TCB *tcb, void *data) {
+void FieldActorSystem_AsyncMatLoadTCBFunction(TCB *tcb, void *data) {
     Field *field = data;
 
     if (!GFL_IRQCartDataTransferIsEnabled()) {
         if (field->actorSystem != NULL) {
-            FldActSys_FinishAsyncMatLoadSafe(field->actorSystem);
+            FieldActorSystem_FinishAsyncMatLoadSafe(field->actorSystem);
         }
         if (field->g3DObjSystem != NULL) {
             FieldG3DObjSystem_SetupResources(field->g3DObjSystem);
@@ -1009,11 +1012,11 @@ void FldActSys_AsyncMatLoadTCBFunc(TCB *tcb, void *data) {
     }
     ClActSys_VBlank();
     if (field->dispControl != NULL) {
-        FieldDispControl_Update(field->dispControl);
+        FieldDisplayControl_Update(field->dispControl);
     }
 }
 
-void FldActSys_VRAMUploadFunc(BOOL type, u32 dest, void *src, u32 size) {
+void FieldActorSystem_VRAMUploadFunction(BOOL type, u32 dest, void *src, u32 size) {
     NNS_GfdRegisterNewVramTransferTask(!type ? NNS_GFD_DST_3D_TEX_VRAM : NNS_GFD_DST_3D_TEX_PLTT, dest, src, size);
 }
 
@@ -1037,11 +1040,11 @@ void Field_LoadEdgeColorTable(AreaData *area, u16 zoneId) {
 void Field_LoadActorMatColorPreset(Field *field) {
     HeapID heapId = HEAPID_TAIL(field->heapId);
     u32 presetId = AreaData_GetActorMatColorID(field->areaData);
-    FldActMatColorPreset *preset = FldActMatColorPreset_Create(heapId);
+    FldActMatColorPreset *preset = FieldActorMatColorPreset_Create(heapId);
 
-    FldActMatColorPreset_Load(preset, presetId);
-    FldActMatColorPreset_Apply(preset, BillboardActorSys_GetScene(field->actorBillboardActor));
-    FldActMatColorPreset_Free(preset);
+    FieldActorMatColorPreset_Load(preset, presetId);
+    FieldActorMatColorPreset_Apply(preset, BillboardActorSys_GetScene(field->actorBillboardActor));
+    FieldActorMatColorPreset_Free(preset);
 }
 
 void Field_InitActorSystem(Field *field) {
@@ -1049,49 +1052,49 @@ void Field_InitActorSystem(Field *field) {
     MMSys *actorSystem = GameData_GetMMSys(gameData);
 
     field->actorSystem = actorSystem;
-    FldActSys_AttachField(actorSystem, field->heapId, gameData, field, field->g3DMapper, field->noGridMapper,
-                          &field->colorPostFX);
-    FldActSys_InitBillboardActor(field->actorSystem, field->actorBillboardActor, 0x20);
-    FldActSys_LoadCachedBillboardActor(field->actorSystem);
+    FieldActorSystem_AttachField(actorSystem, field->heapId, gameData, field, field->g3DMapper, field->noGridMapper,
+                                 &field->colorPostFX);
+    FieldActorSystem_InitBillboardActor(field->actorSystem, field->actorBillboardActor, 0x20);
+    FieldActorSystem_LoadCachedBillboardActor(field->actorSystem);
     FldActSys_LoadStaticBillboardActor(
         actorSystem,
-        FieldPlayer_GetObjCodeByExState(getTrainerGender(GetGameDataPlayerInfo(gameData)), FLD_PLAYER_EXSTATE_NONE));
+        FieldPlayer_GetObjCodeByExState(getTrainerGender(GetGameDataPlayerInfo(gameData)), FIELD_PLAYER_EXSTATE_NONE));
     FesGimmick_BindActorSystem(field->fesGimmick, actorSystem);
     FieldActorG3DSystem_Create(field->actorSystem, field->g3DObjSystem);
-    FldActSys_InitDraw(field->actorSystem, FieldCamera_GetViewYawPtr(field->cameraSystem));
-    FldActSys_WakeUpAllActors(field->actorSystem);
-    FldActSys_SetShadowsEnabled(actorSystem, IsZoneShadowsEnabled(field->zoneId));
+    FieldActorSystem_InitDraw(field->actorSystem, FieldCamera_GetViewYawPtr(field->cameraSystem));
+    FieldActorSystem_WakeUpAllActors(field->actorSystem);
+    FieldActorSystem_SetShadowsEnabled(actorSystem, IsZoneShadowsEnabled(field->zoneId));
 }
 
 void Field_SuspendActorSystem(Field *field) {
-    FldActSys_SuspendAllActors(field->actorSystem);
-    FldActSys_DetachField(field->actorSystem);
+    FieldActorSystem_SuspendAllActors(field->actorSystem);
+    FieldActorSystem_DetachField(field->actorSystem);
     field->actorSystem = NULL;
 }
 
 BOOL Field_CheckDoRealTimeLoad(Field *field) {
     EventData *eventData;
 
-    if (Field_UpdateZoneStatePos(field) == TRUE && Field_ShouldSwapZone(field) == TRUE) {
+    if (Field_UpdateZoneStatePosition(field) == TRUE && Field_ShouldSwapZone(field) == TRUE) {
         Field_SwapZoneByMatrix(field);
         return TRUE;
     }
     eventData = GameData_GetEventData(field->gameData);
-    if (!IsEncountDataLoaded(eventData)) {
+    if (!IsEncounterDataLoaded(eventData)) {
         MI_SetMainMemoryPriority(MI_PROCESSOR_ARM9);
-        EventData_LoadEncData(eventData, field->playerZoneState.zoneId, GameData_GetSeason(field->gameData));
+        EventData_LoadEncounterData(eventData, field->playerZoneState.zoneId, GameData_GetSeason(field->gameData));
         MI_SetMainMemoryPriority(MI_PROCESSOR_ARM7);
     }
     return FALSE;
 }
 
-BOOL Field_UpdateZoneStatePos(Field *field) {
+BOOL Field_UpdateZoneStatePosition(Field *field) {
     ZoneSpawnInfo *zoneState = &field->playerZoneState;
     VecFx32 *playerPos = PlayerState_GetWPos(GameData_GetPlayerState(GSYS_GetGameData(field->gameSystem)));
-    VecFx32 statePos;
+    VecFx32 statePosition;
 
-    GetPlayerZoneStateWPos(zoneState, &statePos);
-    if (playerPos->x != statePos.x || playerPos->z != statePos.z) {
+    GetPlayerZoneStateWPos(zoneState, &statePosition);
+    if (playerPos->x != statePosition.x || playerPos->z != statePosition.z) {
         SetPlayerZoneStateWPos(zoneState, playerPos);
         return TRUE;
     }
@@ -1124,7 +1127,7 @@ void Field_SwapZoneByMatrix(Field *field) {
     u32 zoneId;
 
     GFL_NetHoldScan(2);
-    EncountSystem_CancelPhenomenon(field->encountSystem);
+    EncountSystem_CancelPhenomenon(field->encounterSystem);
     GetPlayerZoneStateWPos(zoneState, &pos);
     zoneId = GetZoneIDAtMatrixXZWorld(matrix, pos.x, pos.z);
     MI_SetMainMemoryPriority(MI_PROCESSOR_ARM9);
@@ -1198,9 +1201,9 @@ void Field_CheckGiveDiamondDustMedal(Field *field) {
 void Field_SwapFog(Field *field, u32 zoneId) {
     u32 fogIndex;
 
-    FieldFogCtrl_Reset(Field_GetFogCtrl(field));
+    FieldFogControl_Reset(Field_GetFogControl(field));
     fogIndex = GetZoneFogIndexAll(field, zoneId);
-    FieldFogCtrl_RequestLoad(field->fogCtrl, fogIndex, GetZoneStaticLightDataIndex(zoneId), TRUE);
+    FieldFogControl_RequestLoad(field->fogControl, fogIndex, GetZoneStaticLightDataIndex(zoneId), TRUE);
 }
 
 void Field_UpdatePlayerStateZoneID(GameData *gameData, u32 zoneId) {
@@ -1225,7 +1228,7 @@ void FieldCameraBoundary_ChangeZone(Field *field, u32 zoneId, HeapID heapId) {
     }
 }
 
-void Field_LoadWFBC(GameData *gameData, Field *field, u32 zoneId) {
+void Field_LoadBlackCityWhiteForest(GameData *gameData, Field *field, u32 zoneId) {
     FieldStatus *status = GameData_GetFieldStatus(gameData);
 
     if (IsZoneBlackCityOrWhiteForestLobby(field->zoneId)) {
@@ -1237,19 +1240,19 @@ void Field_LoadWFBC(GameData *gameData, Field *field, u32 zoneId) {
         } else {
             city = GameData_GetCityState(field->gameData, 0);
         }
-        FieldG3DMapper_SetupWfbc(field->g3DMapper, city, isOther);
+        FieldG3DMapper_SetupBlackCityWhiteForest(field->g3DMapper, city, isOther);
     }
 }
 
 void Field_LoadJoinAvenue(GameData *gameData, Field *field, u32 zoneId) {
-    ResortMapCreateWork *resortMap = FieldG3DMapper_GetResortMap(field->g3DMapper);
+    ResortMapCreateWork *joinAvenueMap = FieldG3DMapper_GetJoinAvenueMap(field->g3DMapper);
     JoinAvenueSave *joinAvenue = SaveControl_GetJoinAvenue(GameData_GetSaveControl(gameData));
     JoinAvenueInfo *info = JoinAvenue_GetInfo(joinAvenue);
     JoinAvenueOccupants *occupants = getAddressOfBeginningOfOccupants(joinAvenue);
 
     if (IsZoneJoinAvenue(zoneId)) {
-        ResortMapCreate_Setup(resortMap, zoneId, info, occupants);
-        ResortMapCreate_MoveShopEntities(resortMap, GameData_GetEventData(gameData));
+        JoinAvenueMapCreate_Setup(joinAvenueMap, zoneId, info, occupants);
+        JoinAvenueMapCreate_MoveShopEntities(joinAvenueMap, GameData_GetEventData(gameData));
     }
 }
 
@@ -1263,10 +1266,10 @@ void Field_LoadSceneArea(Field *field, u32 zoneId) {
         ResetSceneArea(field->sceneArea);
         ResetSceneAreaLoader(field->sceneAreaLoader);
         LoadCameraDataToSceneAreaLoader(field->sceneAreaLoader, 1, cameraId, HEAPID_FIELD_SCENEAREA);
-        cameraData = GetFldSceneAreaLoaderCameraData(field->sceneAreaLoader);
-        count = GetFldSceneAreaLoaderCamCount(field->sceneAreaLoader);
+        cameraData = GetFieldSceneAreaLoaderCameraData(field->sceneAreaLoader);
+        count = GetFieldSceneAreaLoaderCameraCount(field->sceneAreaLoader);
         BuildSceneArea(field->sceneArea, cameraData, count,
-                       GetFldSceneAreaLoaderCamFuncsStaticOffs(field->sceneAreaLoader));
+                       GetFieldSceneAreaLoaderCameraFuncsStaticOffset(field->sceneAreaLoader));
         return;
     }
     if (!GetZoneHasRailSystem(zoneId)) {
@@ -1349,23 +1352,23 @@ void *Field_GetGimmickWorkBlock(Field *field, u32 password) {
     return block->work;
 }
 
-void FieldRenderPhase1_Fieldmap(Field *field) {
+void FieldRenderPhase1_FieldMap(Field *field) {
     FieldFog_Flush(field->fog);
     FieldLight_Flush(field->lightSystem, FALSE);
     GFL_G3DCameraFlush(field->g3dCamera);
     GFL_G3DLightFlush(field->g3dLights);
-    FieldG3D_RenderFieldmap(field->g3DMapper, field->g3dCamera, 0);
+    FieldG3D_RenderFieldMap(field->g3DMapper, field->g3dCamera, 0);
 }
 
-void FieldRenderPhase2_Fieldmap(Field *field) {
+void FieldRenderPhase2_FieldMap(Field *field) {
     MtxFx44 saved;
     MtxFx44 mtx;
 
-    if (field->msgBGSys != NULL) {
-        MsgBGPrinter_DrawTalkSys(field->msgBGSys);
+    if (field->messageBGSystem != NULL) {
+        MessageBGPrinter_DrawTalkSystem(field->messageBGSystem);
     }
-    FieldG3D_RenderFieldmap(field->g3DMapper, field->g3dCamera, 1);
-    FieldSkillMapEff_Draw(field->skillMapEff);
+    FieldG3D_RenderFieldMap(field->g3DMapper, field->g3dCamera, 1);
+    FieldSkillMapEffect_Draw(field->skillMapEffect);
     saved = NNS_G3dGlb.projMtx;
     mtx = saved;
     mtx.m[3][2] += FX_Mul(mtx.m[2][2], field->objectProjectionMatrixOffset);
@@ -1391,18 +1394,18 @@ void FieldRenderPhase2_Fieldmap(Field *field) {
     FieldWeather_Draw(field->weatherSystem);
     FieldExpObj_Draw(field->expObjSystem);
     FieldParticle_DrawAndUpdateAll();
-    Fld3DCi_Draw(field->g3dCi);
+    Field3DCutin_Draw(field->g3dCutin);
 }
 
 void FieldRenderPhase2_FieldEffect(Field *field) {
     G3X_SetClearColor(0, 0, 0x7fff, 0, FALSE);
     FieldParticle_DrawAndUpdateAll();
-    Fld3DCi_Draw(field->g3dCi);
+    Field3DCutin_Draw(field->g3dCutin);
 }
 
-void FieldRenderPhase2_EncountEffect(Field *field) {
+void FieldRenderPhase2_EncounterEffect(Field *field) {
     G3X_SetClearColor(0x4210, 31, 0x7fff, 0, FALSE);
-    EncEff_CallRenderFunc(field->encEff);
+    EncounterEffect_CallRenderFunction(field->encEff);
 }
 
 u32 Field_GetRenderMode(Field *field) {
@@ -1414,15 +1417,15 @@ void Field_SetRenderMode(Field *field, u32 mode) {
 }
 
 Fld3DCi *Field_Get3DCi(Field *field) {
-    return field->g3dCi;
+    return field->g3dCutin;
 }
 
 EncEff *Field_GetEncEff(Field *field) {
     return field->encEff;
 }
 
-FieldSkillMapEff *Field_GetSkillMapEff(Field *field) {
-    return field->skillMapEff;
+FieldSkillMapEff *Field_GetSkillMapEffect(Field *field) {
+    return field->skillMapEffect;
 }
 
 FieldSceneArea *Field_GetSceneArea(Field *field) {
@@ -1482,7 +1485,7 @@ fx32 Field_GetActorYOffset(Field *field) {
 }
 
 // How far below the camera the actors are drawn, from the camera's pitch
-fx32 Field_CalcActorYOffset(Field *field) {
+fx32 Field_CalculationActorYOffset(Field *field) {
     u16 *pitch = FieldCamera_GetViewPitchPtr(field->cameraSystem);
     fx32 cos = FX_CosIdx(*pitch);
     fx32 offset;
@@ -1564,19 +1567,19 @@ void SetupLoadZoneMapTypeData(u16 zoneId, AreaData *area, FieldG3DMapperConfig *
         config->matrixWidth = GetMapMatrixWidth(matrix);
         config->matrixHeight = GetMapMatrixHeight(matrix);
         config->chunkIdCount = GetMapMatrixChunkIDCount(matrix);
-        config->chunkDatIds = GetMapMatrixChunkIDs(matrix);
+        config->chunkDataIds = GetMapMatrixChunkIDs(matrix);
     }
     config->isSharedTexResource = TRUE;
     config->textures.arcId = ARCID_AREA_MAP_TEX;
     config->textures.fileId = AreaData_GetTexSetID(area);
-    config->terrainAnmInfo.srtAnimeId = AreaData_GetSRTAnmID(area);
-    config->terrainAnmInfo.patAnimeId = AreaData_GetPatAnmID(area);
+    config->terrainAnimInfo.srtAnimeId = AreaData_GetSRTAnmID(area);
+    config->terrainAnimInfo.patAnimeId = AreaData_GetPatAnmID(area);
 }
 
-const FieldmapCtrlVTable *GetZoneFieldmapCtrlVTable(u16 zoneId) {
-    return MAP_CONFIGS[GetZoneMapType2(zoneId)].ctrlVTable;
+const FieldmapCtrlVTable *GetZoneFieldMapControlVTable(u16 zoneId) {
+    return MAP_CONFIGS[GetZoneMapType2(zoneId)].controlVTable;
 }
 
-u32 GetFieldmapZoneHeapSize(u16 zoneId) {
+u32 GetFieldMapZoneHeapSize(u16 zoneId) {
     return MAP_CONFIGS[GetZoneMapType2(zoneId)].heapSize;
 }

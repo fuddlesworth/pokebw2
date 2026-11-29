@@ -129,7 +129,7 @@ typedef struct {
 void FMissionAppDraw_Init(FMissionApp *work, u32 mode);
 void FMissionAppDraw_Free(FMissionApp *work);
 // Prints a string into a window at x, aligned by a PRINT_ALIGN_*
-void FMissionAppDraw_Print(FMissionApp *work, int window, u32 x, u32 y, StrBuf *strbuf, u32 align, u16 color);
+void FMissionAppDraw_Print(FMissionApp *work, int window, u32 x, u32 y, StrBuf *stringBuffer, u32 align, u16 color);
 void FMissionAppDraw_ClearWindow(FMissionApp *work, int window);
 // A value of the positions' table, which holds an x and a y for each position
 s16 FMissionAppDraw_GetPosition(FMissionApp *work, u32 index);

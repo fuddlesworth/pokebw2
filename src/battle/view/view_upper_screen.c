@@ -103,7 +103,7 @@ struct BtlvScu {
     Font *smallFont;                   // 0x028 the font of the ability pop-ups
     TCBExManager *tcbManager;          // 0x02C
     PrintStream *printStream;          // 0x030
-    StrBuf *strbuf;                    // 0x034 0x400 characters
+    StrBuf *stringBuffer;              // 0x034 0x400 characters
     StrBuf *abilityStrbuf;             // 0x038 0x180 characters
     StrBuf *lineStrbuf;                // 0x03C 0x180 characters, a line of abilityStrbuf
     u8 taskCount;                      // 0x040 tasks of BtlvScu_StartChangeMon, 021d35e0, 021d363c, 021d3830
@@ -401,7 +401,7 @@ BtlvScu *BtlvScu_Create(BtlvCore *core, BtlMainModule *mainModule, BtlPokeCon *p
     scu->recPlay = FALSE;
     scu->printStream = NULL;
     scu->tcbManager = tcbManager;
-    scu->strbuf = GFL_StrBufCreate(0x400, heapId);
+    scu->stringBuffer = GFL_StrBufCreate(0x400, heapId);
     scu->abilityStrbuf = GFL_StrBufCreate(0x180, heapId);
     scu->lineStrbuf = GFL_StrBufCreate(0x180, heapId);
     scu->unk14E = 0;
@@ -498,7 +498,7 @@ void BtlvScu_Delete(BtlvScu *scu) {
         GFL_StrBufFree(scu->abilityStrbuf);
         scu->abilityStrbuf = NULL;
     }
-    GFL_StrBufFree(scu->strbuf);
+    GFL_StrBufFree(scu->stringBuffer);
     GFL_HeapFree(scu);
 }
 
@@ -693,8 +693,8 @@ static BOOL BtlvScu_EncountWildSingle(s32 *seq, void *arg) {
         break;
     case BTLV_SCU_WILD_SINGLE_SEQ_ENEMY_MSG:
         if (!BtlvEffect_IsBusy()) {
-            BtlString_FormatStdMsg(scu->strbuf, BtlvScu_GetWildEncountMsg(scu), 1, work->monId);
-            BtlvScu_StartMsg(scu, scu->strbuf, 80, NULL);
+            BtlString_FormatStdMsg(scu->stringBuffer, BtlvScu_GetWildEncountMsg(scu), 1, work->monId);
+            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
@@ -719,8 +719,8 @@ static BOOL BtlvScu_EncountWildSingle(s32 *seq, void *arg) {
             work->monId = GetMonID(work->mon);
             BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mon), work->viewPosition);
             BtlvEffect_Start(0x234);
-            BtlString_FormatStdMsg(scu->strbuf, 11, 1, work->monId);
-            BtlvScu_StartMsg(scu, scu->strbuf, 80, NULL);
+            BtlString_FormatStdMsg(scu->stringBuffer, 11, 1, work->monId);
+            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
@@ -819,8 +819,8 @@ static BOOL BtlvScu_EncountTrainerSingle(s32 *seq, void *arg) {
 
             BtlvScu_SetupBallGauge(scu, &balls, work->clientId, 4, 1);
             BtlvEffect_AddBallGauge(&balls);
-            BtlString_FormatStdMsg(scu->strbuf, 7, 1, work->clientId);
-            BtlvScu_StartMsg(scu, scu->strbuf, 80, NULL);
+            BtlString_FormatStdMsg(scu->stringBuffer, 7, 1, work->clientId);
+            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
@@ -833,8 +833,8 @@ static BOOL BtlvScu_EncountTrainerSingle(s32 *seq, void *arg) {
         break;
     case BTLV_SCU_TRAINER_SINGLE_SEQ_SEND_OUT_MSG:
         if (BtlvScuWinFade_Update(&scu->msgFade) && !BtlvEffect_IsBusy()) {
-            BtlString_FormatStdMsg(scu->strbuf, 14, 2, 1, work->monId);
-            BtlvScu_StartMsg(scu, scu->strbuf, 80, NULL);
+            BtlString_FormatStdMsg(scu->stringBuffer, 14, 2, 1, work->monId);
+            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
@@ -869,8 +869,8 @@ static BOOL BtlvScu_EncountTrainerSingle(s32 *seq, void *arg) {
             work->monId = GetMonID(work->mon);
             BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mon), work->viewPosition);
             BtlvEffect_Start(0x234);
-            BtlString_FormatStdMsg(scu->strbuf, 11, 1, work->monId);
-            BtlvScu_StartMsg(scu, scu->strbuf, 80, NULL);
+            BtlString_FormatStdMsg(scu->stringBuffer, 11, 1, work->monId);
+            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
@@ -969,8 +969,8 @@ static BOOL BtlvScu_EncountWildDouble(s32 *seq, void *arg) {
         break;
     case BTLV_SCU_WILD_DOUBLE_SEQ_ENEMY_MSG:
         if (!BtlvEffect_IsBusy()) {
-            BtlString_FormatStdMsg(scu->strbuf, 2, 2, work->monIds[0], work->monIds[1]);
-            BtlvScu_StartMsg(scu, scu->strbuf, 80, NULL);
+            BtlString_FormatStdMsg(scu->stringBuffer, 2, 2, work->monIds[0], work->monIds[1]);
+            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
@@ -1003,8 +1003,8 @@ static BOOL BtlvScu_EncountWildDouble(s32 *seq, void *arg) {
             BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), work->viewPosition[0]);
             BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), work->viewPosition[1]);
             BtlvEffect_Start(0x234);
-            BtlString_FormatStdMsg(scu->strbuf, 12, 2, work->monIds[0], work->monIds[1]);
-            BtlvScu_StartMsg(scu, scu->strbuf, 80, NULL);
+            BtlString_FormatStdMsg(scu->stringBuffer, 12, 2, work->monIds[0], work->monIds[1]);
+            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
@@ -1187,8 +1187,8 @@ static BOOL BtlvScu_StepWildDoubleAppear(BtlvScu *scu, s32 *seq) {
         break;
     case BTLV_SCU_WILD_DOUBLE_APPEAR_SEQ_ENEMY_MSG:
         if (!BtlvEffect_IsBusy()) {
-            BtlString_FormatStdMsg(scu->strbuf, 2, 2, work->monIds[0], work->monIds[1]);
-            BtlvScu_StartMsg(scu, scu->strbuf, 80, NULL);
+            BtlString_FormatStdMsg(scu->stringBuffer, 2, 2, work->monIds[0], work->monIds[1]);
+            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
@@ -1263,8 +1263,8 @@ static BOOL BtlvScu_StepOneTrainerAppear(BtlvScu *scu, s32 *seq, u8 clientId) {
 
             BtlvScu_SetupBallGauge(scu, &balls, clientId, 4, 1);
             BtlvEffect_AddBallGauge(&balls);
-            BtlString_FormatStdMsg(scu->strbuf, message, 1, clientId);
-            BtlvScu_StartMsg(scu, scu->strbuf, 80, NULL);
+            BtlString_FormatStdMsg(scu->stringBuffer, message, 1, clientId);
+            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
@@ -1327,8 +1327,8 @@ static BOOL BtlvScu_StepTwoTrainersAppear(BtlvScu *scu, s32 *seq, u8 clientId1, 
 
             BtlvScu_SetupBallGauge(scu, &balls, clientId1, clientId2, 1);
             BtlvEffect_AddBallGauge(&balls);
-            BtlString_FormatStdMsg(scu->strbuf, message, 2, clientId1, clientId2);
-            BtlvScu_StartMsg(scu, scu->strbuf, 80, NULL);
+            BtlString_FormatStdMsg(scu->stringBuffer, message, 2, clientId1, clientId2);
+            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
@@ -1368,8 +1368,8 @@ static BOOL BtlvScu_StepEnemySendOutSingle(BtlvScu *scu, s32 *seq) {
         work->pos = ViewPosToBattlePos(scu->mainModule, work->viewPosition);
         work->mon = PokeCon_GetPosMonInner(scu->pokeCon, work->pos);
         work->monId = GetMonID(work->mon);
-        BtlString_FormatStdMsg(scu->strbuf, BtlvScu_GetSendOutMsg(scu, 1), 2, work->opponentId, work->monId);
-        BtlvScu_StartMsg(scu, scu->strbuf, 80, NULL);
+        BtlString_FormatStdMsg(scu->stringBuffer, BtlvScu_GetSendOutMsg(scu, 1), 2, work->opponentId, work->monId);
+        BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
         (*seq)++;
         break;
     case BTLV_SCU_ENEMY_SINGLE_SEQ_WAIT_MSG:
@@ -1434,9 +1434,9 @@ static BOOL BtlvScu_StepEnemySendOutDoubleOneTrainer(BtlvScu *scu, s32 *seq, u8 
                 work->count++;
             }
         }
-        BtlString_FormatStdMsg(scu->strbuf, BtlvScu_GetSendOutMsg(scu, work->count), 3, work->clientId, work->monIds[0],
-                               work->monIds[1]);
-        BtlvScu_StartMsg(scu, scu->strbuf, 80, NULL);
+        BtlString_FormatStdMsg(scu->stringBuffer, BtlvScu_GetSendOutMsg(scu, work->count), 3, work->clientId,
+                               work->monIds[0], work->monIds[1]);
+        BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
         (*seq)++;
         break;
     case BTLV_SCU_ENEMY_DOUBLE_SEQ_WAIT_MSG:
@@ -1492,8 +1492,8 @@ static BOOL BtlvScu_StepEnemySendOutDoubleTwoTrainers(BtlvScu *scu, s32 *seq, u8
         work->pos[1] = ViewPosToBattlePos(scu->mainModule, work->viewPosition[1]);
         work->mons[1] = PokeCon_GetPosMonInner(scu->pokeCon, work->pos[1]);
         work->monIds[1] = GetMonID(work->mons[1]);
-        BtlString_FormatStdMsg(scu->strbuf, BtlvScu_GetSendOutMsg(scu, 1), 2, clientId1, work->monIds[0]);
-        BtlvScu_StartMsg(scu, scu->strbuf, 80, NULL);
+        BtlString_FormatStdMsg(scu->stringBuffer, BtlvScu_GetSendOutMsg(scu, 1), 2, clientId1, work->monIds[0]);
+        BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
         (*seq)++;
         break;
     case BTLV_SCU_ENEMY_DOUBLE_TWO_SEQ_WAIT_MSG:
@@ -1504,8 +1504,8 @@ static BOOL BtlvScu_StepEnemySendOutDoubleTwoTrainers(BtlvScu *scu, s32 *seq, u8
         break;
     case BTLV_SCU_ENEMY_DOUBLE_TWO_SEQ_SEND_OUT_MSG_SECOND:
         if (BtlvScuWinFade_Update(&scu->msgFade)) {
-            BtlString_FormatStdMsg(scu->strbuf, BtlvScu_GetSendOutMsg(scu, 1), 2, clientId2, work->monIds[1]);
-            BtlvScu_StartMsg(scu, scu->strbuf, 80, NULL);
+            BtlString_FormatStdMsg(scu->stringBuffer, BtlvScu_GetSendOutMsg(scu, 1), 2, clientId2, work->monIds[1]);
+            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
@@ -1562,9 +1562,9 @@ static BOOL BtlvScu_StepEnemySendOutTriple(BtlvScu *scu, s32 *seq) {
                 work->count++;
             }
         }
-        BtlString_FormatStdMsg(scu->strbuf, BtlvScu_GetSendOutMsg(scu, work->count), 4, work->clientId, work->monIds[0],
-                               work->monIds[1], work->monIds[2]);
-        BtlvScu_StartMsg(scu, scu->strbuf, 80, NULL);
+        BtlString_FormatStdMsg(scu->stringBuffer, BtlvScu_GetSendOutMsg(scu, work->count), 4, work->clientId,
+                               work->monIds[0], work->monIds[1], work->monIds[2]);
+        BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
         (*seq)++;
         break;
     case BTLV_SCU_ENEMY_TRIPLE_SEQ_WAIT_MSG:
@@ -1640,8 +1640,8 @@ static BOOL BtlvScu_StepPlayerSendOutSingle(BtlvScu *scu, s32 *seq) {
             work->monId = GetMonID(work->mon);
             BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mon), work->viewPosition);
             BtlvEffect_Start(0x234);
-            BtlString_FormatStdMsg(scu->strbuf, 11, 1, work->monId);
-            BtlvScu_StartMsg(scu, scu->strbuf, 80, NULL);
+            BtlString_FormatStdMsg(scu->stringBuffer, 11, 1, work->monId);
+            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
@@ -1730,8 +1730,8 @@ static BOOL BtlvScu_StepPlayerSendOutDoubleAlone(BtlvScu *scu, s32 *seq, u8 clie
             }
             BtlvEffect_Start(0x234);
             message = work->count == 2 ? 12 : 11;
-            BtlString_FormatStdMsg(scu->strbuf, message, 2, work->monIds[0], work->monIds[1]);
-            BtlvScu_StartMsg(scu, scu->strbuf, 80, NULL);
+            BtlString_FormatStdMsg(scu->stringBuffer, message, 2, work->monIds[0], work->monIds[1]);
+            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
@@ -1807,8 +1807,8 @@ static BOOL BtlvScu_StepPlayerSendOutDoubleWithPartner(BtlvScu *scu, s32 *seq, u
                 work->monIds[i] = GetMonID(work->mons[i]);
             }
             message = IsClientNPCTrainer(scu->mainModule, partnerId) ? 14 : 17;
-            BtlString_FormatStdMsg(scu->strbuf, message, 2, partnerId, work->monIds[partnerIdx]);
-            BtlvScu_StartMsg(scu, scu->strbuf, 80, NULL);
+            BtlString_FormatStdMsg(scu->stringBuffer, message, 2, partnerId, work->monIds[partnerIdx]);
+            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
@@ -1825,8 +1825,8 @@ static BOOL BtlvScu_StepPlayerSendOutDoubleWithPartner(BtlvScu *scu, s32 *seq, u
             BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), work->viewPosition[0]);
             BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), work->viewPosition[1]);
             BtlvEffect_Start(0x234);
-            BtlString_FormatStdMsg(scu->strbuf, 11, 1, work->monIds[playerIdx]);
-            BtlvScu_StartMsg(scu, scu->strbuf, 80, NULL);
+            BtlString_FormatStdMsg(scu->stringBuffer, 11, 1, work->monIds[playerIdx]);
+            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
@@ -1906,8 +1906,8 @@ static BOOL BtlvScu_StepPlayerSendOutTriple(BtlvScu *scu, s32 *seq) {
             } else {
                 message = work->count == 2 ? 12 : 11;
             }
-            BtlString_FormatStdMsg(scu->strbuf, message, 3, work->monIds[0], work->monIds[1], work->monIds[2]);
-            BtlvScu_StartMsg(scu, scu->strbuf, 80, NULL);
+            BtlString_FormatStdMsg(scu->stringBuffer, message, 3, work->monIds[0], work->monIds[1], work->monIds[2]);
+            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
@@ -1965,12 +1965,12 @@ static u16 BtlvScu_GetSendOutMsg(BtlvScu *scu, u8 count) {
 }
 
 // Prints a message at once
-void BtlvScu_PrintMsgAtOnce(BtlvScu *scu, const StrBuf *strbuf) {
+void BtlvScu_PrintMsgAtOnce(BtlvScu *scu, const StrBuf *stringBuffer) {
     u16 color = BtlvScu_GetClearColor(scu, 12);
 
     GFL_BitmapFill(scu->msgBitmap, color);
     GFL_TextRndUpdateColorIndexLUT(1, 9, color);
-    GFL_TextRendererDrawToBitmap(scu->msgBitmap, 0, 0, strbuf, scu->font);
+    GFL_TextRendererDrawToBitmap(scu->msgBitmap, 0, 0, stringBuffer, scu->font);
     BmpWin_FlushChar(scu->msgWin);
     scu->msgSeq = 0;
     scu->waitTimer = 0;
@@ -1981,13 +1981,13 @@ void BtlvScu_PrintMsgAtOnce(BtlvScu *scu, const StrBuf *strbuf) {
 }
 
 // Starts streaming a message, which BtlvScu_WaitMsg runs
-void BtlvScu_StartMsg(BtlvScu *scu, const StrBuf *strbuf, u16 wait, BtlvMsgCallback callback) {
+void BtlvScu_StartMsg(BtlvScu *scu, const StrBuf *stringBuffer, u16 wait, BtlvMsgCallback callback) {
     u16 color = BtlvScu_GetClearColor(scu, 12);
 
     GFL_BitmapFill(scu->msgBitmap, color);
     GFL_TextRndUpdateColorIndexLUT(1, 9, color);
     scu->printStream =
-        PrintStream_CreateWithCallback(scu->msgWin, 0, 0, strbuf, scu->font, GetTextWait(scu->mainModule),
+        PrintStream_CreateWithCallback(scu->msgWin, 0, 0, stringBuffer, scu->font, GetTextWait(scu->mainModule),
                                        scu->tcbManager, 0, scu->heapId, color, callback);
     PrintStream_Pause(scu->printStream);
     scu->msgSeq = 0;
@@ -3066,8 +3066,8 @@ static void BtlvScu_SetupBallGauge(BtlvScu *scu, BtlvBGaugeParam *status, u8 cli
 }
 
 void BtlvScu_StartWaitMsg(BtlvScu *scu) {
-    BtlString_LoadUIMsg(scu->strbuf, 0xF);
-    BtlvScu_StartMsg(scu, scu->strbuf, 0, NULL);
+    BtlString_LoadUIMsg(scu->stringBuffer, 0xF);
+    BtlvScu_StartMsg(scu, scu->stringBuffer, 0, NULL);
 }
 
 BOOL BtlvScu_WaitWaitMsg(BtlvScu *scu) {
@@ -3140,9 +3140,9 @@ static BOOL BtlvScu_LevelUpWinOpenProc(s32 *seq, void *arg) {
         (*seq)++;
         break;
     case BTLV_SCU_LEVEL_UP_OPEN_SEQ_GAINS:
-        BtlString_FormatLevelUpGains(scu->strbuf, scu->levelUp.hp, scu->levelUp.attack, scu->levelUp.defense,
+        BtlString_FormatLevelUpGains(scu->stringBuffer, scu->levelUp.hp, scu->levelUp.attack, scu->levelUp.defense,
                                      scu->levelUp.spAttack, scu->levelUp.spDefense, scu->levelUp.speed);
-        GFL_TextRendererDrawToBitmap(scu->statBitmap, 0, 0, scu->strbuf, scu->font);
+        GFL_TextRendererDrawToBitmap(scu->statBitmap, 0, 0, scu->stringBuffer, scu->font);
         (*seq)++;
         break;
     case BTLV_SCU_LEVEL_UP_OPEN_SEQ_FLUSH:
@@ -3175,10 +3175,10 @@ static BOOL BtlvScu_LevelUpWinStatsProc(s32 *seq, void *arg) {
     switch (*seq) {
     case BTLV_SCU_LEVEL_UP_STATS_SEQ_STATS:
         BattleMon_GetSrcStats(scu->levelUpMon, &scu->levelUp);
-        BtlString_FormatLevelUpStats(scu->strbuf, scu->levelUp.hp, scu->levelUp.attack, scu->levelUp.defense,
+        BtlString_FormatLevelUpStats(scu->stringBuffer, scu->levelUp.hp, scu->levelUp.attack, scu->levelUp.defense,
                                      scu->levelUp.spAttack, scu->levelUp.spDefense, scu->levelUp.speed);
         GFL_BitmapFill(scu->statBitmap, 0xC);
-        GFL_TextRendererDrawToBitmap(scu->statBitmap, 0, 0, scu->strbuf, scu->font);
+        GFL_TextRendererDrawToBitmap(scu->statBitmap, 0, 0, scu->stringBuffer, scu->font);
         (*seq)++;
         break;
     case BTLV_SCU_LEVEL_UP_STATS_SEQ_FLUSH:

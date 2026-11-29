@@ -44,7 +44,7 @@
 // player can use for Pass Orbs and the way to the Entralink. The ROM has no name for this file; "gpower_app.c" is a
 // guess from its graphic file's, "gpower_app_graphic.c"
 
-#define HEAPID_GPOWER_APP 0xa0
+#define HEAPID_PASS_POWER_APP 0xa0
 
 #define BUTTON_COUNT 4
 #define POWER_BUTTON_COUNT 3
@@ -72,7 +72,7 @@ enum {
     TOUCH_RETURN,
 };
 
-// The rectangles of sGPowerAppSelectTouchRects. The Entralink button has two, the second above its right end
+// The rectangles of sPassPowerAppSelectTouchRects. The Entralink button has two, the second above its right end
 enum {
     SELECT_RECT_POWER_0,
     SELECT_RECT_POWER_1,
@@ -82,7 +82,7 @@ enum {
     SELECT_RECT_RETURN,
 };
 
-// GPowerApp_Main's steps
+// PassPowerApp_Main's steps
 enum {
     MAIN_FADE_IN,
     MAIN_RUN,
@@ -126,13 +126,13 @@ enum {
     SEQ_SELECT = 100,
     SEQ_RETURN = 200,
     SEQ_DECIDE = 300,
-    SEQ_SHORT_MESSAGE_IN = 310,
-    SEQ_SHORT_MESSAGE_WAIT = 320,
-    SEQ_SHORT_MESSAGE_OUT = 330,
-    SEQ_CONFIRM_MESSAGE_IN = 400,
-    SEQ_CONFIRM = 410,
-    SEQ_CONFIRM_FLASH = 420,
-    SEQ_CONFIRM_MESSAGE_OUT = 430,
+    SEQUENCE_SHORT_MESSAGE_IN = 310,
+    SEQUENCE_SHORT_MESSAGE_WAIT = 320,
+    SEQUENCE_SHORT_MESSAGE_OUT = 330,
+    SEQUENCE_CONFIRM_MESSAGE_IN = 400,
+    SEQUENCE_CONFIRM = 410,
+    SEQUENCE_CONFIRM_FLASH = 420,
+    SEQUENCE_CONFIRM_MESSAGE_OUT = 430,
     SEQ_END = 10000,
 };
 
@@ -141,7 +141,7 @@ typedef struct {
     u32 resources[RES_COUNT];
     CellActor *returnButton[1];
     CellActor *buttons[BUTTON_COUNT];
-    GPowerAppGraphic *graphic;
+    PassPowerAppGraphic *graphic;
     PassPowerParam *param;
     Font *font;
     PrintQueue *printQueue;
@@ -171,7 +171,7 @@ typedef struct {
     u16 paletteFrom[16];
     u16 paletteTo[16];
     u16 palette[16];
-} GPowerApp;
+} PassPowerApp;
 
 // A palette, characters or screen of the screen's archive, and where it goes
 typedef struct {
@@ -179,14 +179,14 @@ typedef struct {
     u8 file;
     u8 offset;
     u8 count;
-} GPowerAppBGFile;
+} PassPowerAppBGFile;
 
 typedef struct {
     s16 file;
     s16 resource;
     u16 offset;
     u16 count;
-} GPowerAppObjFile;
+} PassPowerAppObjFile;
 
 // The resources of a group of actors, how many they are and which they are
 typedef struct {
@@ -195,7 +195,7 @@ typedef struct {
     s16 cells;
     s16 count;
     s16 type;
-} GPowerAppActorGroup;
+} PassPowerAppActorGroup;
 
 typedef struct {
     u8 sequence;
@@ -206,7 +206,7 @@ typedef struct {
     u8 flags;
     u8 pos;
     u8 pad;
-} GPowerAppActorSetup;
+} PassPowerAppActorSetup;
 
 typedef struct {
     u8 width;
@@ -217,7 +217,7 @@ typedef struct {
     u8 paletteOffset;
     u8 pos;
     u8 pad;
-} GPowerAppLabelSetup;
+} PassPowerAppLabelSetup;
 
 typedef struct {
     u8 bg;
@@ -226,74 +226,75 @@ typedef struct {
     u8 width;
     u8 height;
     u8 palette;
-} GPowerAppWindowSetup;
+} PassPowerAppWindowSetup;
 
 typedef struct {
     s16 frame;
     s16 palette;
-} GPowerAppDecideFrame;
+} PassPowerAppDecideFrame;
 
-static BOOL GPowerApp_Init(GameProc *proc, u32 *state, void *param, void *data);
-static BOOL GPowerApp_Exit(GameProc *proc, u32 *state, void *param, void *data);
-static BOOL GPowerApp_Main(GameProc *proc, u32 *state, void *param, void *data);
-static void GPowerApp_InitWork(GPowerApp *work);
-static void GPowerApp_Update(GPowerApp *work);
-static void GPowerApp_FreeWork(GPowerApp *work);
-static void GPowerApp_UpdateFrame(GPowerApp *work);
-static void GPowerApp_UpdateSeq(GPowerApp *work);
-static void GPowerApp_UpdatePrint(GPowerApp *work);
-static s16 GPowerApp_GetPos(GPowerApp *work, u32 index);
-static void GPowerApp_LoadBG(GPowerApp *work);
-static void GPowerApp_LoadTouchBar(GPowerApp *work, u32 bg, u32 paletteType, u32 palette);
-static void GPowerApp_AddActors(GPowerApp *work, u32 vramType, const GPowerAppActorSetup *setups,
-                                const GPowerAppActorGroup *group);
-static void GPowerApp_LoadObjResources(GPowerApp *work, u32 vramType, const GPowerAppObjFile *files);
-static void GPowerApp_LoadCommonObjResources(GPowerApp *work, u32 vramType);
-static void GPowerApp_InitObj(GPowerApp *work);
-static void GPowerApp_FreeObj(GPowerApp *work);
-static void GPowerApp_SetActorAnim(GPowerApp *work, int type, int index, u32 sequence);
-static void GPowerApp_SetActorVisible(GPowerApp *work, int type, int index, BOOL visible);
-static void GPowerApp_SetActorPalette(GPowerApp *work, int type, int index, u32 palette);
-static BOOL GPowerApp_IsActorAnimActive(GPowerApp *work, int type, int index);
-static void GPowerApp_AddLabels(GPowerApp *work, u32 vramType, const GPowerAppLabelSetup *setups, u32 paletteRes);
-static void GPowerApp_PrintLabel(GPowerApp *work, int index, StrBuf *str, int x, int y);
-static void GPowerApp_SetLabelVisible(GPowerApp *work, int index, BOOL visible);
-static void GPowerApp_InitWindows(GPowerApp *work);
-static void GPowerApp_PrintWindow(GPowerApp *work, int index, u32 x, u32 y, StrBuf *str, u32 align, u16 color);
-static void GPowerApp_FreeWindows(GPowerApp *work);
-static void GPowerApp_ClearWindow(GPowerApp *work, int index, u32 color);
-static void GPowerApp_UpdateSelect(GPowerApp *work);
-static void GPowerApp_Draw(GPowerApp *work, int mode);
-static void GPowerApp_DrawActivePowers(GPowerApp *work);
-static void GPowerApp_DrawPowerButtons(GPowerApp *work);
-static void GPowerApp_DrawEntralinkButton(GPowerApp *work);
-static int GPowerApp_CheckTouch(GPowerApp *work);
-static void GPowerApp_PrintMessage(GPowerApp *work, BOOL isShort);
-static void GPowerApp_SetMessageVisible(GPowerApp *work, BOOL visible);
-static BOOL GPowerApp_IsAborted(GPowerApp *work);
-static void GPowerApp_InitPowers(GPowerApp *work);
-static void GPowerApp_InitPaletteAnim(GPowerApp *work);
-static void GPowerApp_UpdatePaletteAnim(GPowerApp *work);
-static BOOL GPowerApp_UpdateDecideAnim(GPowerApp *work);
-static void GPowerApp_CreateYesNo(GPowerApp *work);
-static void GPowerApp_FreeYesNo(GPowerApp *work);
-static void GPowerApp_UpdateYesNo(GPowerApp *work);
-static BOOL GPowerApp_UpdateYesNoInput(GPowerApp *work);
-static BOOL GPowerApp_IsYesNoFlashFinished(GPowerApp *work);
-static BOOL GPowerApp_CheckAnyInput(GPowerApp *work);
-static void GPowerApp_LoadPrices(GPowerApp *work);
-static BOOL GPowerApp_ScrollMessage(GPowerApp *work, BOOL out);
-static void GPowerApp_SetMessagePriority(GPowerApp *work, BOOL front);
+static BOOL PassPowerApp_Init(GameProc *proc, u32 *state, void *param, void *data);
+static BOOL PassPowerApp_Exit(GameProc *proc, u32 *state, void *param, void *data);
+static BOOL PassPowerApp_Main(GameProc *proc, u32 *state, void *param, void *data);
+static void PassPowerApp_InitWork(PassPowerApp *work);
+static void PassPowerApp_Update(PassPowerApp *work);
+static void PassPowerApp_FreeWork(PassPowerApp *work);
+static void PassPowerApp_UpdateFrame(PassPowerApp *work);
+static void PassPowerApp_UpdateSequence(PassPowerApp *work);
+static void PassPowerApp_UpdatePrint(PassPowerApp *work);
+static s16 PassPowerApp_GetPosition(PassPowerApp *work, u32 index);
+static void PassPowerApp_LoadBG(PassPowerApp *work);
+static void PassPowerApp_LoadTouchBar(PassPowerApp *work, u32 bg, u32 paletteType, u32 palette);
+static void PassPowerApp_AddActors(PassPowerApp *work, u32 vramType, const PassPowerAppActorSetup *setups,
+                                   const PassPowerAppActorGroup *group);
+static void PassPowerApp_LoadObjResources(PassPowerApp *work, u32 vramType, const PassPowerAppObjFile *files);
+static void PassPowerApp_LoadCommonObjResources(PassPowerApp *work, u32 vramType);
+static void PassPowerApp_InitObj(PassPowerApp *work);
+static void PassPowerApp_FreeObj(PassPowerApp *work);
+static void PassPowerApp_SetActorAnim(PassPowerApp *work, int type, int index, u32 sequence);
+static void PassPowerApp_SetActorVisible(PassPowerApp *work, int type, int index, BOOL visible);
+static void PassPowerApp_SetActorPalette(PassPowerApp *work, int type, int index, u32 palette);
+static BOOL PassPowerApp_IsActorAnimActive(PassPowerApp *work, int type, int index);
+static void PassPowerApp_AddLabels(PassPowerApp *work, u32 vramType, const PassPowerAppLabelSetup *setups,
+                                   u32 paletteRes);
+static void PassPowerApp_PrintLabel(PassPowerApp *work, int index, StrBuf *str, int x, int y);
+static void PassPowerApp_SetLabelVisible(PassPowerApp *work, int index, BOOL visible);
+static void PassPowerApp_InitWindows(PassPowerApp *work);
+static void PassPowerApp_PrintWindow(PassPowerApp *work, int index, u32 x, u32 y, StrBuf *str, u32 align, u16 color);
+static void PassPowerApp_FreeWindows(PassPowerApp *work);
+static void PassPowerApp_ClearWindow(PassPowerApp *work, int index, u32 color);
+static void PassPowerApp_UpdateSelect(PassPowerApp *work);
+static void PassPowerApp_Draw(PassPowerApp *work, int mode);
+static void PassPowerApp_DrawActivePowers(PassPowerApp *work);
+static void PassPowerApp_DrawPowerButtons(PassPowerApp *work);
+static void PassPowerApp_DrawEntralinkButton(PassPowerApp *work);
+static int PassPowerApp_CheckTouch(PassPowerApp *work);
+static void PassPowerApp_PrintMessage(PassPowerApp *work, BOOL isShort);
+static void PassPowerApp_SetMessageVisible(PassPowerApp *work, BOOL visible);
+static BOOL PassPowerApp_IsAborted(PassPowerApp *work);
+static void PassPowerApp_InitPowers(PassPowerApp *work);
+static void PassPowerApp_InitPaletteAnim(PassPowerApp *work);
+static void PassPowerApp_UpdatePaletteAnim(PassPowerApp *work);
+static BOOL PassPowerApp_UpdateDecideAnim(PassPowerApp *work);
+static void PassPowerApp_CreateYesNumber(PassPowerApp *work);
+static void PassPowerApp_FreeYesNumber(PassPowerApp *work);
+static void PassPowerApp_UpdateYesNumber(PassPowerApp *work);
+static BOOL PassPowerApp_UpdateYesNoInput(PassPowerApp *work);
+static BOOL PassPowerApp_IsYesNoFlashFinished(PassPowerApp *work);
+static BOOL PassPowerApp_CheckAnyInput(PassPowerApp *work);
+static void PassPowerApp_LoadPrices(PassPowerApp *work);
+static BOOL PassPowerApp_ScrollMessage(PassPowerApp *work, BOOL out);
+static void PassPowerApp_SetMessagePriority(PassPowerApp *work, BOOL front);
 
-const GameProcFunctions GPOWER_APP_PROC_FUNCTIONS = { GPowerApp_Init, GPowerApp_Main, GPowerApp_Exit };
+const GameProcFunctions GPOWER_APP_PROC_FUNCTIONS = { PassPowerApp_Init, PassPowerApp_Main, PassPowerApp_Exit };
 
-static const GPowerAppBGFile sGPowerAppPalettes[] = {
+static const PassPowerAppBGFile sPassPowerAppPalettes[] = {
     { PALTYPE_SUB_BG, 0, 0, 3 },
     { PALTYPE_MAIN_BG, 0, 0, 3 },
     { TABLE_END, 0, 0, 0 },
 };
 
-static const GPowerAppBGFile sGPowerAppChars[] = {
+static const PassPowerAppBGFile sPassPowerAppChars[] = {
     { 7, 2, 0, 0 },
     { 3, 2, 0, 0 },
     { 1, 2, 0, 0 },
@@ -302,18 +303,18 @@ static const GPowerAppBGFile sGPowerAppChars[] = {
 
 // The screen's messages
 enum {
-    MSG_ACTIVE_POWERS,
-    MSG_NO_ACTIVE_POWER,
-    MSG_ENTRALINK,
-    MSG_TIME,
-    MSG_CONFIRM,
-    MSG_SHORT,
-    MSG_YES,
-    MSG_NO,
+    MESSAGE_ACTIVE_POWERS,
+    MESSAGE_NO_ACTIVE_POWER,
+    MESSAGE_ENTRALINK,
+    MESSAGE_TIME,
+    MESSAGE_CONFIRM,
+    MESSAGE_SHORT,
+    MESSAGE_YES,
+    MESSAGE_NUMBER,
 };
 
 // clang-format off
-static const u16 sGPowerAppMessages[] = {
+static const u16 sPassPowerAppMessages[] = {
     MonolithMenu_Text_ActivePassPower, MonolithMenu_Text_None,              MonolithMenu_Text_Entralink,
     MonolithMenu_Text_Empty_19,        MonolithMenu_Text_WillUseNeededHeld, MonolithMenu_Text_NotHaveEnoughPass,
     MonolithMenu_Text_Yes,             MonolithMenu_Text_No,
@@ -321,14 +322,14 @@ static const u16 sGPowerAppMessages[] = {
 
 // clang-format on
 
-static const GPowerAppBGFile sGPowerAppScreens[] = {
+static const PassPowerAppBGFile sPassPowerAppScreens[] = {
     { 7, 6, 0, 0 },
     { 3, 5, 0, 0 },
     { 1, 7, 0, 0 },
     { TABLE_END, 0, 0, 0 },
 };
 
-static const GPowerAppLabelSetup sGPowerAppLabelSetups[] = {
+static const PassPowerAppLabelSetup sPassPowerAppLabelSetups[] = {
     { 20, 2, 40, 3, TRUE, 0, 5 },
     { 20, 2, 40, 3, TRUE, 0, 6 },
     { 20, 2, 40, 3, TRUE, 0, 7 },
@@ -336,25 +337,25 @@ static const GPowerAppLabelSetup sGPowerAppLabelSetups[] = {
     { TABLE_END },
 };
 
-static const GPowerAppActorSetup sGPowerAppReturnActorSetups[] = {
+static const PassPowerAppActorSetup sPassPowerAppReturnActorSetups[] = {
     { 1, 48, 2, TRUE, 0, ACTOR_AUTO_ANIM, 4 },
     { TABLE_END },
 };
 
-static const GPowerAppActorGroup sGPowerAppReturnActorGroup = { RES_COMMON_PALETTE, RES_COMMON_CHARS, RES_COMMON_CELLS,
-                                                                1, ACTOR_RETURN };
+static const PassPowerAppActorGroup sPassPowerAppReturnActorGroup = { RES_COMMON_PALETTE, RES_COMMON_CHARS,
+                                                                      RES_COMMON_CELLS, 1, ACTOR_RETURN };
 
-static const GPowerAppObjFile sGPowerAppObjFiles[] = {
+static const PassPowerAppObjFile sPassPowerAppObjFiles[] = {
     { 1, RES_PALETTE, 0, 3 },
     { 3, RES_CHARS, 0, 0 },
     { 4, RES_CELLS, 0, 0 },
     { 8, -1, 0, 0 },
 };
 
-static const GPowerAppActorGroup sGPowerAppButtonActorGroup = { RES_PALETTE, RES_CHARS, RES_CELLS, BUTTON_COUNT,
-                                                                ACTOR_BUTTON };
+static const PassPowerAppActorGroup sPassPowerAppButtonActorGroup = { RES_PALETTE, RES_CHARS, RES_CELLS, BUTTON_COUNT,
+                                                                      ACTOR_BUTTON };
 
-static const GPowerAppActorSetup sGPowerAppButtonActorSetups[] = {
+static const PassPowerAppActorSetup sPassPowerAppButtonActorSetups[] = {
     { 0, 48, 3, TRUE, 0, ACTOR_AUTO_ANIM, 0 },
     { 0, 48, 3, TRUE, 0, ACTOR_AUTO_ANIM, 1 },
     { 0, 48, 3, TRUE, 0, ACTOR_AUTO_ANIM, 2 },
@@ -362,7 +363,7 @@ static const GPowerAppActorSetup sGPowerAppButtonActorSetups[] = {
     { TABLE_END },
 };
 
-static const GPowerAppWindowSetup sGPowerAppWindowSetups[] = {
+static const PassPowerAppWindowSetup sPassPowerAppWindowSetups[] = {
     { 6, 1, 0, 30, 3, 8 },  { 6, 2, 3, 20, 2, 8 },  { 6, 2, 5, 20, 2, 8 },  { 6, 2, 7, 20, 2, 8 },
     { 6, 2, 9, 20, 2, 8 },  { 6, 2, 11, 20, 2, 8 }, { 6, 2, 13, 20, 2, 8 }, { 6, 2, 15, 20, 2, 8 },
     { 6, 2, 17, 20, 2, 8 }, { 6, 2, 19, 20, 2, 8 }, { 6, 2, 21, 20, 2, 8 }, { 6, 22, 3, 8, 2, 8 },
@@ -372,31 +373,31 @@ static const GPowerAppWindowSetup sGPowerAppWindowSetups[] = {
 };
 
 // The cursor's palette on the frames after a Pass Power is decided
-static const GPowerAppDecideFrame sGPowerAppDecideFrames[] = {
+static const PassPowerAppDecideFrame sPassPowerAppDecideFrames[] = {
     { 1, 0 }, { 4, 1 }, { 8, 0 }, { 12, 1 }, { 16, -1 }, { -1, -1 },
 };
 
-static const TouchRect sGPowerAppSelectTouchRects[] = {
+static const TouchRect sPassPowerAppSelectTouchRects[] = {
     { 28, 52, 56, 248 },   { 60, 84, 32, 224 },    { 92, 116, 8, 200 },         { 132, 156, 128, 232 },
     { 96, 132, 216, 240 }, { 168, 192, 232, 255 }, { TOUCH_RECT_END, 0, 0, 0 },
 };
 
-static const TouchRect sGPowerAppYesNoTouchRects[] = {
+static const TouchRect sPassPowerAppYesNoTouchRects[] = {
     { 168, 192, 128, 192 },
     { 168, 192, 192, 255 },
     { TOUCH_RECT_END, 0, 0, 0 },
 };
 
-static BOOL GPowerApp_Init(GameProc *proc, u32 *state, void *param, void *data) {
-    GPowerApp *work;
+static BOOL PassPowerApp_Init(GameProc *proc, u32 *state, void *param, void *data) {
+    PassPowerApp *work;
 
     GFL_OvlLoad(OVERLAY_APP_UI);
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_GPOWER_APP, 0x30000);
-    work = GFL_ProcInitSubsystem(proc, sizeof(GPowerApp), HEAPID_GPOWER_APP);
-    MI_CpuFill8(work, 0, sizeof(GPowerApp));
-    work->heapId = HEAPID_GPOWER_APP;
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_PASS_POWER_APP, 0x30000);
+    work = GFL_ProcInitSubsystem(proc, sizeof(PassPowerApp), HEAPID_PASS_POWER_APP);
+    MI_CpuFill8(work, 0, sizeof(PassPowerApp));
+    work->heapId = HEAPID_PASS_POWER_APP;
     work->param = param;
-    work->graphic = GPowerAppGraphic_Create(0, work->heapId);
+    work->graphic = PassPowerAppGraphic_Create(0, work->heapId);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
     work->msgData[0] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MONOLITH_MENU, work->heapId);
     work->msgData[1] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PASS_POWERS, work->heapId);
@@ -405,17 +406,17 @@ static BOOL GPowerApp_Init(GameProc *proc, u32 *state, void *param, void *data) 
     work->yesNoWins[0] = NULL;
     work->yesNoWins[1] = NULL;
     work->taskMenuRes = AppTaskMenuRes_Create(1, 10, work->font, work->printQueue, work->heapId);
-    GPowerApp_InitWork(work);
+    PassPowerApp_InitWork(work);
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, work->heapId);
     return TRUE;
 }
 
-static BOOL GPowerApp_Exit(GameProc *proc, u32 *state, void *param, void *data) {
-    GPowerApp *work = data;
+static BOOL PassPowerApp_Exit(GameProc *proc, u32 *state, void *param, void *data) {
+    PassPowerApp *work = data;
     HeapID heapId;
     int i;
 
-    GPowerApp_FreeWork(work);
+    PassPowerApp_FreeWork(work);
     for (i = 0; i < 2; i++) {
         if (work->msgData[i] != NULL) {
             GFL_MsgDataFree(work->msgData[i]);
@@ -425,9 +426,9 @@ static BOOL GPowerApp_Exit(GameProc *proc, u32 *state, void *param, void *data) 
     GFL_WordSetSystemFree(work->wordSet);
     PrintQueue_Free(work->printQueue);
     GFL_FontFree(work->font);
-    GPowerApp_FreeYesNo(work);
+    PassPowerApp_FreeYesNumber(work);
     AppTaskMenuRes_Free(work->taskMenuRes);
-    GPowerAppGraphic_Free(work->graphic);
+    PassPowerAppGraphic_Free(work->graphic);
     heapId = work->heapId;
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(heapId);
@@ -435,8 +436,8 @@ static BOOL GPowerApp_Exit(GameProc *proc, u32 *state, void *param, void *data) 
     return TRUE;
 }
 
-static BOOL GPowerApp_Main(GameProc *proc, u32 *state, void *param, void *data) {
-    GPowerApp *work = data;
+static BOOL PassPowerApp_Main(GameProc *proc, u32 *state, void *param, void *data) {
+    PassPowerApp *work = data;
 
     switch (*state) {
     case MAIN_FADE_IN:
@@ -459,15 +460,15 @@ static BOOL GPowerApp_Main(GameProc *proc, u32 *state, void *param, void *data) 
         }
         break;
     }
-    GPowerApp_Update(work);
-    GPowerApp_UpdatePrint(work);
-    GPowerAppGraphic_Update(work->graphic);
-    GPowerAppGraphic_Begin3D(work->graphic);
-    GPowerAppGraphic_End3D(work->graphic);
+    PassPowerApp_Update(work);
+    PassPowerApp_UpdatePrint(work);
+    PassPowerAppGraphic_Update(work->graphic);
+    PassPowerAppGraphic_Begin3D(work->graphic);
+    PassPowerAppGraphic_End3D(work->graphic);
     return FALSE;
 }
 
-static void GPowerApp_InitWork(GPowerApp *work) {
+static void PassPowerApp_InitWork(PassPowerApp *work) {
     int i;
 
     work->seq = SEQ_START;
@@ -491,28 +492,28 @@ static void GPowerApp_InitWork(GPowerApp *work) {
         work->windows[i].window = NULL;
     }
     work->positions = GFL_ArcSysReadHeapNew(ARCID_GPOWER_APP, 9, work->heapId);
-    GPowerApp_InitPowers(work);
-    GPowerApp_LoadBG(work);
-    GPowerApp_LoadTouchBar(work, 2, PALTYPE_MAIN_BG, 6);
-    GPowerApp_InitWindows(work);
-    GPowerApp_InitObj(work);
-    GPowerApp_InitPaletteAnim(work);
+    PassPowerApp_InitPowers(work);
+    PassPowerApp_LoadBG(work);
+    PassPowerApp_LoadTouchBar(work, 2, PALTYPE_MAIN_BG, 6);
+    PassPowerApp_InitWindows(work);
+    PassPowerApp_InitObj(work);
+    PassPowerApp_InitPaletteAnim(work);
     if (!GCTX_HIDIsUsingTouch()) {
         work->flags |= FLAG_KEYS;
-        GPowerApp_SetActorPalette(work, ACTOR_BUTTON, work->cursor, 2);
+        PassPowerApp_SetActorPalette(work, ACTOR_BUTTON, work->cursor, 2);
     }
-    GPowerApp_Draw(work, 0);
+    PassPowerApp_Draw(work, 0);
     work->flags |= FLAG_REDRAW;
-    GPowerApp_SetMessageVisible(work, FALSE);
+    PassPowerApp_SetMessageVisible(work, FALSE);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 3, 0x3f, 14, 2);
 }
 
-static void GPowerApp_Update(GPowerApp *work) {
-    GPowerApp_UpdateFrame(work);
+static void PassPowerApp_Update(PassPowerApp *work) {
+    PassPowerApp_UpdateFrame(work);
 }
 
-// Gives the result to the caller and frees what GPowerApp_InitWork made
-static void GPowerApp_FreeWork(GPowerApp *work) {
+// Gives the result to the caller and frees what PassPowerApp_InitWork made
+static void PassPowerApp_FreeWork(PassPowerApp *work) {
     if (work->flags & FLAG_ABORTED) {
         work->param->result = PASS_POWER_APP_ABORTED;
     } else {
@@ -532,38 +533,38 @@ static void GPowerApp_FreeWork(GPowerApp *work) {
         }
     }
     GFL_HeapFree(work->positions);
-    GPowerApp_FreeWindows(work);
-    GPowerApp_FreeObj(work);
+    PassPowerApp_FreeWindows(work);
+    PassPowerApp_FreeObj(work);
 }
 
-static void GPowerApp_UpdateFrame(GPowerApp *work) {
-    GPowerApp_UpdateSeq(work);
-    GPowerApp_UpdatePaletteAnim(work);
+static void PassPowerApp_UpdateFrame(PassPowerApp *work) {
+    PassPowerApp_UpdateSequence(work);
+    PassPowerApp_UpdatePaletteAnim(work);
 }
 
-static void GPowerApp_UpdateSeq(GPowerApp *work) {
+static void PassPowerApp_UpdateSequence(PassPowerApp *work) {
     switch (work->seq) {
     case SEQ_START:
         work->seq = SEQ_SELECT;
         break;
     case SEQ_SELECT:
-        if (GPowerApp_IsAborted(work) == TRUE) {
+        if (PassPowerApp_IsAborted(work) == TRUE) {
             work->flags |= FLAG_ABORTED;
             work->seq = SEQ_END;
         } else {
-            GPowerApp_UpdateSelect(work);
+            PassPowerApp_UpdateSelect(work);
         }
         break;
     case SEQ_RETURN:
-        if (!GPowerApp_IsActorAnimActive(work, ACTOR_RETURN, 0)) {
+        if (!PassPowerApp_IsActorAnimActive(work, ACTOR_RETURN, 0)) {
             work->seq = SEQ_END;
             work->result = -1;
         }
         break;
     case SEQ_DECIDE: {
-        BOOL finished = GPowerApp_UpdateDecideAnim(work);
+        BOOL finished = PassPowerApp_UpdateDecideAnim(work);
 
-        GPowerApp_SetActorPalette(work, ACTOR_BUTTON, work->cursor, work->cursorPalette);
+        PassPowerApp_SetActorPalette(work, ACTOR_BUTTON, work->cursor, work->cursorPalette);
         if (finished == TRUE) {
             if (work->cursor == BUTTON_ENTRALINK) {
                 work->seq = SEQ_END;
@@ -571,83 +572,83 @@ static void GPowerApp_UpdateSeq(GPowerApp *work) {
             } else {
                 if (work->shortMask & (1 << work->cursor)) {
                     work->messageY = MESSAGE_HIDDEN_Y;
-                    GPowerApp_ScrollMessage(work, FALSE);
-                    GPowerApp_SetMessagePriority(work, FALSE);
-                    GPowerApp_PrintMessage(work, TRUE);
-                    GPowerApp_SetMessageVisible(work, TRUE);
-                    work->seq = SEQ_SHORT_MESSAGE_IN;
+                    PassPowerApp_ScrollMessage(work, FALSE);
+                    PassPowerApp_SetMessagePriority(work, FALSE);
+                    PassPowerApp_PrintMessage(work, TRUE);
+                    PassPowerApp_SetMessageVisible(work, TRUE);
+                    work->seq = SEQUENCE_SHORT_MESSAGE_IN;
                 } else {
                     work->messageY = MESSAGE_HIDDEN_Y;
-                    GPowerApp_ScrollMessage(work, FALSE);
-                    GPowerApp_SetMessagePriority(work, FALSE);
-                    GPowerApp_PrintMessage(work, FALSE);
-                    GPowerApp_SetMessageVisible(work, TRUE);
-                    work->seq = SEQ_CONFIRM_MESSAGE_IN;
+                    PassPowerApp_ScrollMessage(work, FALSE);
+                    PassPowerApp_SetMessagePriority(work, FALSE);
+                    PassPowerApp_PrintMessage(work, FALSE);
+                    PassPowerApp_SetMessageVisible(work, TRUE);
+                    work->seq = SEQUENCE_CONFIRM_MESSAGE_IN;
                 }
-                GPowerApp_SetActorVisible(work, ACTOR_RETURN, 0, FALSE);
+                PassPowerApp_SetActorVisible(work, ACTOR_RETURN, 0, FALSE);
             }
         }
         break;
     }
-    case SEQ_SHORT_MESSAGE_IN:
-        if (GPowerApp_ScrollMessage(work, FALSE) == TRUE) {
-            work->seq = SEQ_SHORT_MESSAGE_WAIT;
-            GPowerApp_SetMessagePriority(work, TRUE);
+    case SEQUENCE_SHORT_MESSAGE_IN:
+        if (PassPowerApp_ScrollMessage(work, FALSE) == TRUE) {
+            work->seq = SEQUENCE_SHORT_MESSAGE_WAIT;
+            PassPowerApp_SetMessagePriority(work, TRUE);
         }
         break;
-    case SEQ_SHORT_MESSAGE_WAIT:
-        if (GPowerApp_IsAborted(work) == TRUE) {
+    case SEQUENCE_SHORT_MESSAGE_WAIT:
+        if (PassPowerApp_IsAborted(work) == TRUE) {
             work->flags |= FLAG_ABORTED;
             work->seq = SEQ_END;
-        } else if (GPowerApp_CheckAnyInput(work) == TRUE) {
-            GPowerApp_ScrollMessage(work, TRUE);
-            GPowerApp_SetMessagePriority(work, FALSE);
+        } else if (PassPowerApp_CheckAnyInput(work) == TRUE) {
+            PassPowerApp_ScrollMessage(work, TRUE);
+            PassPowerApp_SetMessagePriority(work, FALSE);
             GFL_SndSEPlay(SEQ_SE_CANCEL1);
-            work->seq = SEQ_SHORT_MESSAGE_OUT;
+            work->seq = SEQUENCE_SHORT_MESSAGE_OUT;
         }
         break;
-    case SEQ_SHORT_MESSAGE_OUT:
-        if (GPowerApp_ScrollMessage(work, TRUE) == TRUE) {
-            GPowerApp_SetMessagePriority(work, TRUE);
-            GPowerApp_SetMessageVisible(work, FALSE);
+    case SEQUENCE_SHORT_MESSAGE_OUT:
+        if (PassPowerApp_ScrollMessage(work, TRUE) == TRUE) {
+            PassPowerApp_SetMessagePriority(work, TRUE);
+            PassPowerApp_SetMessageVisible(work, FALSE);
             work->seq = SEQ_SELECT;
             work->flags |= FLAG_REDRAW;
-            GPowerApp_SetActorVisible(work, ACTOR_RETURN, 0, TRUE);
+            PassPowerApp_SetActorVisible(work, ACTOR_RETURN, 0, TRUE);
             if (GCTX_HIDIsUsingTouch() == TRUE) {
                 work->flags &= ~FLAG_KEYS;
-                GPowerApp_SetActorPalette(work, ACTOR_BUTTON, work->cursor, 0);
+                PassPowerApp_SetActorPalette(work, ACTOR_BUTTON, work->cursor, 0);
             }
         }
         break;
-    case SEQ_CONFIRM_MESSAGE_IN:
-        if (GPowerApp_ScrollMessage(work, FALSE) == TRUE) {
-            GPowerApp_SetMessagePriority(work, TRUE);
-            GPowerApp_CreateYesNo(work);
-            work->seq = SEQ_CONFIRM;
+    case SEQUENCE_CONFIRM_MESSAGE_IN:
+        if (PassPowerApp_ScrollMessage(work, FALSE) == TRUE) {
+            PassPowerApp_SetMessagePriority(work, TRUE);
+            PassPowerApp_CreateYesNumber(work);
+            work->seq = SEQUENCE_CONFIRM;
         }
         break;
-    case SEQ_CONFIRM:
-        if (GPowerApp_IsAborted(work) == TRUE) {
+    case SEQUENCE_CONFIRM:
+        if (PassPowerApp_IsAborted(work) == TRUE) {
             work->flags |= FLAG_ABORTED;
             work->seq = SEQ_END;
         } else {
-            GPowerApp_UpdateYesNo(work);
-            if (GPowerApp_UpdateYesNoInput(work) == TRUE) {
-                work->seq = SEQ_CONFIRM_FLASH;
+            PassPowerApp_UpdateYesNumber(work);
+            if (PassPowerApp_UpdateYesNoInput(work) == TRUE) {
+                work->seq = SEQUENCE_CONFIRM_FLASH;
             }
         }
         break;
-    case SEQ_CONFIRM_FLASH:
-        GPowerApp_UpdateYesNo(work);
-        if (GPowerApp_IsYesNoFlashFinished(work) == TRUE) {
-            GPowerApp_ScrollMessage(work, TRUE);
-            GPowerApp_SetMessagePriority(work, FALSE);
-            GPowerApp_FreeYesNo(work);
-            work->seq = SEQ_CONFIRM_MESSAGE_OUT;
+    case SEQUENCE_CONFIRM_FLASH:
+        PassPowerApp_UpdateYesNumber(work);
+        if (PassPowerApp_IsYesNoFlashFinished(work) == TRUE) {
+            PassPowerApp_ScrollMessage(work, TRUE);
+            PassPowerApp_SetMessagePriority(work, FALSE);
+            PassPowerApp_FreeYesNumber(work);
+            work->seq = SEQUENCE_CONFIRM_MESSAGE_OUT;
         }
         break;
-    case SEQ_CONFIRM_MESSAGE_OUT:
-        if (GPowerApp_ScrollMessage(work, TRUE) == TRUE) {
+    case SEQUENCE_CONFIRM_MESSAGE_OUT:
+        if (PassPowerApp_ScrollMessage(work, TRUE) == TRUE) {
             if (work->yesNoCursor == 0) {
                 work->seq = SEQ_END;
                 work->result = work->cursor;
@@ -656,12 +657,12 @@ static void GPowerApp_UpdateSeq(GPowerApp *work) {
                 work->flags |= FLAG_REDRAW;
                 if (GCTX_HIDIsUsingTouch() == TRUE) {
                     work->flags &= ~FLAG_KEYS;
-                    GPowerApp_SetActorPalette(work, ACTOR_BUTTON, work->cursor, 0);
+                    PassPowerApp_SetActorPalette(work, ACTOR_BUTTON, work->cursor, 0);
                 }
             }
-            GPowerApp_SetMessagePriority(work, TRUE);
-            GPowerApp_SetMessageVisible(work, FALSE);
-            GPowerApp_SetActorVisible(work, ACTOR_RETURN, 0, TRUE);
+            PassPowerApp_SetMessagePriority(work, TRUE);
+            PassPowerApp_SetMessageVisible(work, FALSE);
+            PassPowerApp_SetActorVisible(work, ACTOR_RETURN, 0, TRUE);
         }
         break;
     case SEQ_END:
@@ -669,7 +670,7 @@ static void GPowerApp_UpdateSeq(GPowerApp *work) {
     }
 }
 
-static void GPowerApp_UpdatePrint(GPowerApp *work) {
+static void PassPowerApp_UpdatePrint(PassPowerApp *work) {
     int i;
 
     PrintQueue_Main(work->printQueue);
@@ -679,17 +680,17 @@ static void GPowerApp_UpdatePrint(GPowerApp *work) {
 }
 
 // A value of the positions' table, which holds an x and a y for each position
-static s16 GPowerApp_GetPos(GPowerApp *work, u32 index) {
+static s16 PassPowerApp_GetPosition(PassPowerApp *work, u32 index) {
     if (index >= POS_COUNT * 2) {
         return 0;
     }
     return work->positions[index];
 }
 
-static void GPowerApp_LoadBG(GPowerApp *work) {
-    const GPowerAppBGFile *palette = sGPowerAppPalettes;
-    const GPowerAppBGFile *chars = sGPowerAppChars;
-    const GPowerAppBGFile *screen = sGPowerAppScreens;
+static void PassPowerApp_LoadBG(PassPowerApp *work) {
+    const PassPowerAppBGFile *palette = sPassPowerAppPalettes;
+    const PassPowerAppBGFile *chars = sPassPowerAppChars;
+    const PassPowerAppBGFile *screen = sPassPowerAppScreens;
     int i;
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_GPOWER_APP, work->heapId);
 
@@ -720,7 +721,7 @@ static void GPowerApp_LoadBG(GPowerApp *work) {
 }
 
 // Loads the touch bar's BG and gives its screen a palette
-static void GPowerApp_LoadTouchBar(GPowerApp *work, u32 bg, u32 paletteType, u32 palette) {
+static void PassPowerApp_LoadTouchBar(PassPowerApp *work, u32 bg, u32 paletteType, u32 palette) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), work->heapId);
     u16 *screen;
     int x;
@@ -739,10 +740,10 @@ static void GPowerApp_LoadTouchBar(GPowerApp *work, u32 bg, u32 paletteType, u32
     GFL_ArcToolFree(arc);
 }
 
-static void GPowerApp_AddActors(GPowerApp *work, u32 vramType, const GPowerAppActorSetup *setups,
-                                const GPowerAppActorGroup *group) {
+static void PassPowerApp_AddActors(PassPowerApp *work, u32 vramType, const PassPowerAppActorSetup *setups,
+                                   const PassPowerAppActorGroup *group) {
     int i;
-    CellActorUnit *unit = GPowerAppGraphic_GetClActUnit(work->graphic);
+    CellActorUnit *unit = PassPowerAppGraphic_GetCellActorUnit(work->graphic);
     ClActorSetup setup;
     CellActor **actors;
     s16 count;
@@ -773,8 +774,8 @@ static void GPowerApp_AddActors(GPowerApp *work, u32 vramType, const GPowerAppAc
             break;
         }
         pos = setups->pos * 2;
-        x = GPowerApp_GetPos(work, pos);
-        y = GPowerApp_GetPos(work, pos + 1);
+        x = PassPowerApp_GetPosition(work, pos);
+        y = PassPowerApp_GetPosition(work, pos + 1);
         setup.x = x;
         setup.y = y;
         setup.sequence = setups->sequence;
@@ -803,10 +804,10 @@ static void GPowerApp_AddActors(GPowerApp *work, u32 vramType, const GPowerAppAc
 }
 
 // Loads the screen's own palette, characters, and cells and animations
-static void GPowerApp_LoadObjResources(GPowerApp *work, u32 vramType, const GPowerAppObjFile *files) {
+static void PassPowerApp_LoadObjResources(PassPowerApp *work, u32 vramType, const PassPowerAppObjFile *files) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_GPOWER_APP, work->heapId);
 
-    GPowerAppGraphic_GetClActUnit(work->graphic);
+    PassPowerAppGraphic_GetCellActorUnit(work->graphic);
     work->resources[files[0].resource] =
         ClActSys_LoadPlttRange(arc, files[0].file, vramType, files[0].offset, 0, files[0].count, work->heapId);
     work->resources[files[1].resource] = ClActSys_LoadChars(arc, files[1].file, FALSE, vramType, work->heapId);
@@ -815,14 +816,14 @@ static void GPowerApp_LoadObjResources(GPowerApp *work, u32 vramType, const GPow
 }
 
 // Loads the touch bar's icons, for the return button
-static void GPowerApp_LoadCommonObjResources(GPowerApp *work, u32 vramType) {
+static void PassPowerApp_LoadCommonObjResources(PassPowerApp *work, u32 vramType) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), work->heapId);
     u32 palette;
     u32 chars;
     u32 cells;
     u32 anims;
 
-    GPowerAppGraphic_GetClActUnit(work->graphic);
+    PassPowerAppGraphic_GetCellActorUnit(work->graphic);
     palette = AppMenuCommon_GetTouchBarPaletteFile();
     chars = AppMenuCommon_GetTouchBarCharFile();
     cells = AppMenuCommon_GetTouchBarCellFile(2);
@@ -833,23 +834,23 @@ static void GPowerApp_LoadCommonObjResources(GPowerApp *work, u32 vramType) {
     GFL_ArcToolFree(arc);
 }
 
-static void GPowerApp_InitObj(GPowerApp *work) {
-    CellActorUnit *unit = GPowerAppGraphic_GetClActUnit(work->graphic);
+static void PassPowerApp_InitObj(PassPowerApp *work) {
+    CellActorUnit *unit = PassPowerAppGraphic_GetCellActorUnit(work->graphic);
     ArcTool *arc;
 
-    GPowerApp_LoadObjResources(work, CLACT_VRAM_MAIN, sGPowerAppObjFiles);
-    GPowerApp_LoadCommonObjResources(work, CLACT_VRAM_MAIN);
-    GPowerApp_AddActors(work, CLACT_VRAM_MAIN, sGPowerAppButtonActorSetups, &sGPowerAppButtonActorGroup);
-    GPowerApp_AddActors(work, CLACT_VRAM_MAIN, sGPowerAppReturnActorSetups, &sGPowerAppReturnActorGroup);
+    PassPowerApp_LoadObjResources(work, CLACT_VRAM_MAIN, sPassPowerAppObjFiles);
+    PassPowerApp_LoadCommonObjResources(work, CLACT_VRAM_MAIN);
+    PassPowerApp_AddActors(work, CLACT_VRAM_MAIN, sPassPowerAppButtonActorSetups, &sPassPowerAppButtonActorGroup);
+    PassPowerApp_AddActors(work, CLACT_VRAM_MAIN, sPassPowerAppReturnActorSetups, &sPassPowerAppReturnActorGroup);
     GFL_NetSetIconScreen(FALSE, work->heapId);
     arc = GFL_ArcSysCreateFileHandle(ARCID_FONT, work->heapId);
     work->resources[RES_FONT_PALETTE] = ClActSys_LoadPlttEx(arc, 6, CLACT_VRAM_MAIN, 4 * 32, work->heapId);
     GFL_ArcToolFree(arc);
     work->bmpOam = BmpOam_Init(work->heapId, unit);
-    GPowerApp_AddLabels(work, CLACT_VRAM_MAIN, sGPowerAppLabelSetups, RES_FONT_PALETTE);
+    PassPowerApp_AddLabels(work, CLACT_VRAM_MAIN, sPassPowerAppLabelSetups, RES_FONT_PALETTE);
 }
 
-static void GPowerApp_FreeObj(GPowerApp *work) {
+static void PassPowerApp_FreeObj(PassPowerApp *work) {
     int i;
 
     for (i = 0; i < BUTTON_COUNT; i++) {
@@ -870,7 +871,7 @@ static void GPowerApp_FreeObj(GPowerApp *work) {
     BmpOam_Exit(work->bmpOam);
 }
 
-static void GPowerApp_SetActorAnim(GPowerApp *work, int type, int index, u32 sequence) {
+static void PassPowerApp_SetActorAnim(PassPowerApp *work, int type, int index, u32 sequence) {
     if (type == ACTOR_BUTTON) {
         if (index < BUTTON_COUNT) {
             ClActor_SetSequence(work->buttons[index], (u16)sequence);
@@ -884,7 +885,7 @@ static void GPowerApp_SetActorAnim(GPowerApp *work, int type, int index, u32 seq
     }
 }
 
-static void GPowerApp_SetActorVisible(GPowerApp *work, int type, int index, BOOL visible) {
+static void PassPowerApp_SetActorVisible(PassPowerApp *work, int type, int index, BOOL visible) {
     if (type == ACTOR_BUTTON) {
         if (index < BUTTON_COUNT) {
             ClActor_SetVisible(work->buttons[index], visible);
@@ -896,7 +897,7 @@ static void GPowerApp_SetActorVisible(GPowerApp *work, int type, int index, BOOL
     }
 }
 
-static void GPowerApp_SetActorPalette(GPowerApp *work, int type, int index, u32 palette) {
+static void PassPowerApp_SetActorPalette(PassPowerApp *work, int type, int index, u32 palette) {
     if (type == ACTOR_BUTTON) {
         if (index < BUTTON_COUNT) {
             ClActor_SetPalette(work->buttons[index], (u8)palette, 1);
@@ -908,7 +909,7 @@ static void GPowerApp_SetActorPalette(GPowerApp *work, int type, int index, u32 
     }
 }
 
-static BOOL GPowerApp_IsActorAnimActive(GPowerApp *work, int type, int index) {
+static BOOL PassPowerApp_IsActorAnimActive(PassPowerApp *work, int type, int index) {
     BOOL active = TRUE;
 
     if (type == ACTOR_BUTTON) {
@@ -929,9 +930,10 @@ static BOOL GPowerApp_IsActorAnimActive(GPowerApp *work, int type, int index) {
     return active;
 }
 
-// Creates the buttons' labels. Every label gets the first setup, since `setups` never advances; GPowerApp_PrintLabel
+// Creates the buttons' labels. Every label gets the first setup, since `setups` never advances; PassPowerApp_PrintLabel
 // puts each where it belongs
-static void GPowerApp_AddLabels(GPowerApp *work, u32 vramType, const GPowerAppLabelSetup *setups, u32 paletteRes) {
+static void PassPowerApp_AddLabels(PassPowerApp *work, u32 vramType, const PassPowerAppLabelSetup *setups,
+                                   u32 paletteRes) {
     int i;
 
     for (i = 0; i < BUTTON_COUNT; i++) {
@@ -945,8 +947,8 @@ static void GPowerApp_AddLabels(GPowerApp *work, u32 vramType, const GPowerAppLa
         }
         work->labelBitmaps[i] = GFL_BitmapCreate(setups->width, setups->height, 0x20, work->heapId);
         pos = setups->pos;
-        x = GPowerApp_GetPos(work, pos * 2);
-        y = GPowerApp_GetPos(work, pos * 2 + 1);
+        x = PassPowerApp_GetPosition(work, pos * 2);
+        y = PassPowerApp_GetPosition(work, pos * 2 + 1);
         MI_CpuFill8(&setup, 0, sizeof(setup));
         setup.bitmap = work->labelBitmaps[i];
         setup.x = x;
@@ -964,9 +966,9 @@ static void GPowerApp_AddLabels(GPowerApp *work, u32 vramType, const GPowerAppLa
     }
 }
 
-static void GPowerApp_PrintLabel(GPowerApp *work, int index, StrBuf *str, int x, int y) {
+static void PassPowerApp_PrintLabel(PassPowerApp *work, int index, StrBuf *str, int x, int y) {
     if (index < BUTTON_COUNT) {
-        const GPowerAppLabelSetup *setup;
+        const PassPowerAppLabelSetup *setup;
         u32 pos;
         s16 posX;
         s16 posY;
@@ -974,10 +976,10 @@ static void GPowerApp_PrintLabel(GPowerApp *work, int index, StrBuf *str, int x,
         GFL_BitmapFill(work->labelBitmaps[index], 0);
         GFL_TextRendererDrawToBitmapEx(work->labelBitmaps[index], 0, 0, str, work->font, COLOR_TEXT);
         BmpOam_ActorBmpTrans(work->labels[index]);
-        setup = &sGPowerAppLabelSetups[index];
+        setup = &sPassPowerAppLabelSetups[index];
         pos = setup->pos * 2;
-        posX = GPowerApp_GetPos(work, pos);
-        posY = GPowerApp_GetPos(work, pos + 1);
+        posX = PassPowerApp_GetPosition(work, pos);
+        posY = PassPowerApp_GetPosition(work, pos + 1);
         posX += x;
         posY += y;
         BmpOam_ActorSetPos(work->labels[index], posX, posY);
@@ -985,13 +987,13 @@ static void GPowerApp_PrintLabel(GPowerApp *work, int index, StrBuf *str, int x,
     }
 }
 
-static void GPowerApp_SetLabelVisible(GPowerApp *work, int index, BOOL visible) {
+static void PassPowerApp_SetLabelVisible(PassPowerApp *work, int index, BOOL visible) {
     BmpOam_ActorSetDrawEnable(work->labels[index], visible);
 }
 
-static void GPowerApp_InitWindows(GPowerApp *work) {
+static void PassPowerApp_InitWindows(PassPowerApp *work) {
     int i;
-    const GPowerAppWindowSetup *setup = sGPowerAppWindowSetups;
+    const PassPowerAppWindowSetup *setup = sPassPowerAppWindowSetups;
     ArcTool *arc;
 
     for (i = 0; i < WINDOW_COUNT; i++) {
@@ -1010,12 +1012,12 @@ static void GPowerApp_InitWindows(GPowerApp *work) {
     GFL_ArcToolFree(arc);
 }
 
-static void GPowerApp_PrintWindow(GPowerApp *work, int index, u32 x, u32 y, StrBuf *str, u32 align, u16 color) {
-    GPowerApp_ClearWindow(work, index, 0);
+static void PassPowerApp_PrintWindow(PassPowerApp *work, int index, u32 x, u32 y, StrBuf *str, u32 align, u16 color) {
+    PassPowerApp_ClearWindow(work, index, 0);
     PrintStrAligned(&work->windows[index], work->printQueue, x, y, str, work->font, color, align);
 }
 
-static void GPowerApp_FreeWindows(GPowerApp *work) {
+static void PassPowerApp_FreeWindows(PassPowerApp *work) {
     int i;
 
     for (i = 0; i < WINDOW_COUNT; i++) {
@@ -1026,13 +1028,13 @@ static void GPowerApp_FreeWindows(GPowerApp *work) {
     }
 }
 
-static void GPowerApp_ClearWindow(GPowerApp *work, int index, u32 color) {
+static void PassPowerApp_ClearWindow(PassPowerApp *work, int index, u32 color) {
     GFL_BitmapFill(BmpWin_GetBitmap(work->windows[index].window), color);
     work->windows[index].flushPending = TRUE;
 }
 
 // The choice of a Pass Power, the Entralink or the way back, by touch or keys
-static void GPowerApp_UpdateSelect(GPowerApp *work) {
+static void PassPowerApp_UpdateSelect(PassPowerApp *work) {
     BOOL decided = FALSE;
     int changed = 0;
     int cursor = work->cursor;
@@ -1042,7 +1044,7 @@ static void GPowerApp_UpdateSelect(GPowerApp *work) {
         changed = 1;
         work->flags &= ~FLAG_REDRAW;
     }
-    touch = GPowerApp_CheckTouch(work);
+    touch = PassPowerApp_CheckTouch(work);
     if (touch >= 0 && touch <= BUTTON_ENTRALINK) {
         work->cursor = touch;
         decided = TRUE;
@@ -1052,7 +1054,7 @@ static void GPowerApp_UpdateSelect(GPowerApp *work) {
         GCTX_HIDSetUsingTouch(TRUE);
     } else if (touch == TOUCH_RETURN) {
         changed = 2;
-        GPowerApp_SetActorAnim(work, ACTOR_RETURN, 0, 9);
+        PassPowerApp_SetActorAnim(work, ACTOR_RETURN, 0, 9);
         work->seq = SEQ_RETURN;
         GFL_SndSEPlay(SEQ_SE_CANCEL1);
         GCTX_HIDSetUsingTouch(TRUE);
@@ -1110,7 +1112,7 @@ static void GPowerApp_UpdateSelect(GPowerApp *work) {
             }
         } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
             changed = 2;
-            GPowerApp_SetActorAnim(work, ACTOR_RETURN, 0, 9);
+            PassPowerApp_SetActorAnim(work, ACTOR_RETURN, 0, 9);
             work->seq = SEQ_RETURN;
             GFL_SndSEPlay(SEQ_SE_CANCEL1);
             GCTX_HIDSetUsingTouch(FALSE);
@@ -1128,41 +1130,41 @@ static void GPowerApp_UpdateSelect(GPowerApp *work) {
         work->seq = SEQ_DECIDE;
     }
     if (changed == 1) {
-        GPowerApp_Draw(work, 1);
-        GPowerApp_SetActorPalette(work, ACTOR_BUTTON, cursor, 0);
+        PassPowerApp_Draw(work, 1);
+        PassPowerApp_SetActorPalette(work, ACTOR_BUTTON, cursor, 0);
         if (work->flags & FLAG_KEYS) {
-            GPowerApp_SetActorPalette(work, ACTOR_BUTTON, work->cursor, 2);
+            PassPowerApp_SetActorPalette(work, ACTOR_BUTTON, work->cursor, 2);
         }
     }
 }
 
 // Draws everything for mode 0; nothing changes after that
-static void GPowerApp_Draw(GPowerApp *work, int mode) {
+static void PassPowerApp_Draw(PassPowerApp *work, int mode) {
     if (mode == 0) {
-        StrBuf *str = GFL_MsgDataLoadStrbufNew(work->msgData[0], sGPowerAppMessages[MSG_ACTIVE_POWERS]);
+        StrBuf *str = GFL_MsgDataLoadStrbufNew(work->msgData[0], sPassPowerAppMessages[MESSAGE_ACTIVE_POWERS]);
 
-        GPowerApp_PrintWindow(work, WINDOW_TITLE, 0, 4, str, PRINT_ALIGN_LEFT, COLOR_TEXT);
+        PassPowerApp_PrintWindow(work, WINDOW_TITLE, 0, 4, str, PRINT_ALIGN_LEFT, COLOR_TEXT);
         GFL_StrBufFree(str);
-        GPowerApp_DrawActivePowers(work);
-        GPowerApp_DrawPowerButtons(work);
-        GPowerApp_DrawEntralinkButton(work);
+        PassPowerApp_DrawActivePowers(work);
+        PassPowerApp_DrawPowerButtons(work);
+        PassPowerApp_DrawEntralinkButton(work);
     }
 }
 
 // The running Pass Powers with their minutes and seconds left
-static void GPowerApp_DrawActivePowers(GPowerApp *work) {
+static void PassPowerApp_DrawActivePowers(PassPowerApp *work) {
     int count;
     int i;
 
     for (i = 0; i < ACTIVE_POWER_MAX; i++) {
-        GPowerApp_ClearWindow(work, WINDOW_ACTIVE_NAME + i, 0);
-        GPowerApp_ClearWindow(work, WINDOW_ACTIVE_TIME + i, 0);
+        PassPowerApp_ClearWindow(work, WINDOW_ACTIVE_NAME + i, 0);
+        PassPowerApp_ClearWindow(work, WINDOW_ACTIVE_TIME + i, 0);
     }
     count = work->param->powerCount;
     if (count == 0) {
-        StrBuf *str = GFL_MsgDataLoadStrbufNew(work->msgData[0], sGPowerAppMessages[MSG_NO_ACTIVE_POWER]);
+        StrBuf *str = GFL_MsgDataLoadStrbufNew(work->msgData[0], sPassPowerAppMessages[MESSAGE_NO_ACTIVE_POWER]);
 
-        GPowerApp_PrintWindow(work, WINDOW_ACTIVE_NAME, 0, 0, str, PRINT_ALIGN_LEFT, COLOR_TEXT);
+        PassPowerApp_PrintWindow(work, WINDOW_ACTIVE_NAME, 0, 0, str, PRINT_ALIGN_LEFT, COLOR_TEXT);
         GFL_StrBufFree(str);
         return;
     }
@@ -1173,9 +1175,9 @@ static void GPowerApp_DrawActivePowers(GPowerApp *work) {
         StrBuf *time;
         int seconds;
 
-        GPowerApp_PrintWindow(work, WINDOW_ACTIVE_NAME + i, 0, 0, name, PRINT_ALIGN_LEFT, COLOR_TEXT);
+        PassPowerApp_PrintWindow(work, WINDOW_ACTIVE_NAME + i, 0, 0, name, PRINT_ALIGN_LEFT, COLOR_TEXT);
         GFL_StrBufFree(name);
-        format = GFL_MsgDataLoadStrbufNew(work->msgData[0], sGPowerAppMessages[MSG_TIME]);
+        format = GFL_MsgDataLoadStrbufNew(work->msgData[0], sPassPowerAppMessages[MESSAGE_TIME]);
         seconds = work->param->powers[i].seconds;
         number = GFL_StrBufCreate(0x40, work->heapId);
         time = GFL_StrBufCreate(0x40, work->heapId);
@@ -1184,7 +1186,7 @@ static void GPowerApp_DrawActivePowers(GPowerApp *work) {
         GFL_WordSetFormatNumber(number, seconds % 60, 2, 2, TRUE);
         GFL_WordSetSetStrbuf(work->wordSet, 1, number, 0, 1, 2);
         GFL_WordSetFormatStrbuf(work->wordSet, time, format);
-        GPowerApp_PrintWindow(work, WINDOW_ACTIVE_TIME + i, 0, 0, time, PRINT_ALIGN_LEFT, COLOR_TEXT);
+        PassPowerApp_PrintWindow(work, WINDOW_ACTIVE_TIME + i, 0, 0, time, PRINT_ALIGN_LEFT, COLOR_TEXT);
         GFL_StrBufFree(format);
         GFL_StrBufFree(number);
         GFL_StrBufFree(time);
@@ -1192,48 +1194,48 @@ static void GPowerApp_DrawActivePowers(GPowerApp *work) {
 }
 
 // The buttons of the Pass Powers the player can use
-static void GPowerApp_DrawPowerButtons(GPowerApp *work) {
+static void PassPowerApp_DrawPowerButtons(PassPowerApp *work) {
     int count;
     int i;
 
     for (i = 0; i < POWER_BUTTON_COUNT; i++) {
-        GPowerApp_SetLabelVisible(work, i, FALSE);
+        PassPowerApp_SetLabelVisible(work, i, FALSE);
     }
     count = work->powerCount;
     if (count != 0) {
         for (i = 0; i < count; i++) {
             StrBuf *name = GFL_MsgDataLoadStrbufNew(work->msgData[1], work->param->highLinkIds[i]);
 
-            GPowerApp_PrintLabel(work, i, name, 0, 0);
-            GPowerApp_SetLabelVisible(work, i, TRUE);
+            PassPowerApp_PrintLabel(work, i, name, 0, 0);
+            PassPowerApp_SetLabelVisible(work, i, TRUE);
             GFL_StrBufFree(name);
         }
     }
     for (i = 0; i < POWER_BUTTON_COUNT; i++) {
-        GPowerApp_SetActorAnim(work, ACTOR_BUTTON, i, count > i ? 0 : 2);
+        PassPowerApp_SetActorAnim(work, ACTOR_BUTTON, i, count > i ? 0 : 2);
     }
 }
 
-static void GPowerApp_DrawEntralinkButton(GPowerApp *work) {
+static void PassPowerApp_DrawEntralinkButton(PassPowerApp *work) {
     BOOL enabled = TRUE;
 
     if (work->flags & FLAG_NO_ENTRALINK) {
         enabled = FALSE;
     }
-    GPowerApp_SetLabelVisible(work, BUTTON_ENTRALINK, FALSE);
+    PassPowerApp_SetLabelVisible(work, BUTTON_ENTRALINK, FALSE);
     if (enabled == TRUE) {
-        StrBuf *str = GFL_MsgDataLoadStrbufNew(work->msgData[0], sGPowerAppMessages[MSG_ENTRALINK]);
+        StrBuf *str = GFL_MsgDataLoadStrbufNew(work->msgData[0], sPassPowerAppMessages[MESSAGE_ENTRALINK]);
 
-        GPowerApp_PrintLabel(work, BUTTON_ENTRALINK, str, 0, 0);
+        PassPowerApp_PrintLabel(work, BUTTON_ENTRALINK, str, 0, 0);
         GFL_StrBufFree(str);
     }
-    GPowerApp_SetActorAnim(work, ACTOR_BUTTON, BUTTON_ENTRALINK, enabled ? 1 : 3);
+    PassPowerApp_SetActorAnim(work, ACTOR_BUTTON, BUTTON_ENTRALINK, enabled ? 1 : 3);
 }
 
 // The button touched, TOUCH_RETURN, or -1. A touch on a button that is off shows the cursor nowhere
-static int GPowerApp_CheckTouch(GPowerApp *work) {
+static int PassPowerApp_CheckTouch(PassPowerApp *work) {
     int result = -1;
-    int hit = GFL_HIDGetTouchPressedRect(sGPowerAppSelectTouchRects);
+    int hit = GFL_HIDGetTouchPressedRect(sPassPowerAppSelectTouchRects);
 
     if (hit >= SELECT_RECT_POWER_0 && hit <= SELECT_RECT_POWER_2) {
         if (work->powerCount > hit) {
@@ -1255,10 +1257,10 @@ static int GPowerApp_CheckTouch(GPowerApp *work) {
 }
 
 // Prints the question whether to use the Pass Power, or that the player is short of Pass Orbs
-static void GPowerApp_PrintMessage(GPowerApp *work, BOOL isShort) {
-    GPowerApp_ClearWindow(work, WINDOW_MESSAGE, 0);
+static void PassPowerApp_PrintMessage(PassPowerApp *work, BOOL isShort) {
+    PassPowerApp_ClearWindow(work, WINDOW_MESSAGE, 0);
     if (!isShort) {
-        StrBuf *format = GFL_MsgDataLoadStrbufNew(work->msgData[0], sGPowerAppMessages[MSG_CONFIRM]);
+        StrBuf *format = GFL_MsgDataLoadStrbufNew(work->msgData[0], sPassPowerAppMessages[MESSAGE_CONFIRM]);
         StrBuf *message = GFL_StrBufCreate(0x100, work->heapId);
         StrBuf *name = GFL_MsgDataLoadStrbufNew(work->msgData[1], work->param->highLinkIds[work->cursor]);
         StrBuf *number;
@@ -1270,13 +1272,13 @@ static void GPowerApp_PrintMessage(GPowerApp *work, BOOL isShort) {
         GFL_WordSetFormatNumber(number, work->param->itemCount, 4, 1, TRUE);
         GFL_WordSetSetStrbuf(work->wordSet, 2, number, 0, 1, 2);
         GFL_WordSetFormatStrbuf(work->wordSet, message, format);
-        GPowerApp_PrintWindow(work, WINDOW_MESSAGE, 0, 0, message, PRINT_ALIGN_LEFT, COLOR_TEXT);
+        PassPowerApp_PrintWindow(work, WINDOW_MESSAGE, 0, 0, message, PRINT_ALIGN_LEFT, COLOR_TEXT);
         GFL_StrBufFree(format);
         GFL_StrBufFree(name);
         GFL_StrBufFree(message);
         GFL_StrBufFree(number);
     } else {
-        StrBuf *format = GFL_MsgDataLoadStrbufNew(work->msgData[0], sGPowerAppMessages[MSG_SHORT]);
+        StrBuf *format = GFL_MsgDataLoadStrbufNew(work->msgData[0], sPassPowerAppMessages[MESSAGE_SHORT]);
         StrBuf *message = GFL_StrBufCreate(0x100, work->heapId);
         StrBuf *number = GFL_StrBufCreate(0x40, work->heapId);
 
@@ -1285,14 +1287,14 @@ static void GPowerApp_PrintMessage(GPowerApp *work, BOOL isShort) {
         GFL_WordSetFormatNumber(number, work->param->itemCount, 4, 1, TRUE);
         GFL_WordSetSetStrbuf(work->wordSet, 1, number, 0, 1, 2);
         GFL_WordSetFormatStrbuf(work->wordSet, message, format);
-        GPowerApp_PrintWindow(work, WINDOW_MESSAGE, 0, 0, message, PRINT_ALIGN_LEFT, COLOR_TEXT);
+        PassPowerApp_PrintWindow(work, WINDOW_MESSAGE, 0, 0, message, PRINT_ALIGN_LEFT, COLOR_TEXT);
         GFL_StrBufFree(format);
         GFL_StrBufFree(message);
         GFL_StrBufFree(number);
     }
 }
 
-static void GPowerApp_SetMessageVisible(GPowerApp *work, BOOL visible) {
+static void PassPowerApp_SetMessageVisible(PassPowerApp *work, BOOL visible) {
     if (visible == TRUE) {
         GFL_BGSysSetBGEnabled(0, TRUE);
         GFL_BGSysSetBGEnabled(1, TRUE);
@@ -1302,19 +1304,19 @@ static void GPowerApp_SetMessageVisible(GPowerApp *work, BOOL visible) {
     }
 }
 
-static BOOL GPowerApp_IsAborted(GPowerApp *work) {
+static BOOL PassPowerApp_IsAborted(PassPowerApp *work) {
     return GSYS_IsLowBatteryCGearOff(work->param->gsys);
 }
 
-static void GPowerApp_InitPowers(GPowerApp *work) {
+static void PassPowerApp_InitPowers(PassPowerApp *work) {
     if (work->param->argument == 1) {
         work->flags |= FLAG_NO_ENTRALINK;
     }
-    GPowerApp_LoadPrices(work);
+    PassPowerApp_LoadPrices(work);
 }
 
 // The cursor's palette fades between two palettes of the screen's
-static void GPowerApp_InitPaletteAnim(GPowerApp *work) {
+static void PassPowerApp_InitPaletteAnim(PassPowerApp *work) {
     NNSG2dPaletteData *palette;
     void *file = GFL_G2DIOReadNCLR(ARCID_GPOWER_APP, 1, &palette, work->heapId);
     u16 *colors = palette->pRawData;
@@ -1326,7 +1328,7 @@ static void GPowerApp_InitPaletteAnim(GPowerApp *work) {
     work->flags |= FLAG_PALETTE_ANIM;
 }
 
-static void GPowerApp_UpdatePaletteAnim(GPowerApp *work) {
+static void PassPowerApp_UpdatePaletteAnim(PassPowerApp *work) {
     fx16 ratio;
     int i;
 
@@ -1357,13 +1359,13 @@ static void GPowerApp_UpdatePaletteAnim(GPowerApp *work) {
 }
 
 // Flashes the decided button's palette, and returns TRUE when it is over
-static BOOL GPowerApp_UpdateDecideAnim(GPowerApp *work) {
+static BOOL PassPowerApp_UpdateDecideAnim(PassPowerApp *work) {
     int i;
 
     work->decideFrame++;
     for (i = 0; i < 10; i++) {
-        s16 frame = sGPowerAppDecideFrames[i].frame;
-        s16 palette = sGPowerAppDecideFrames[i].palette;
+        s16 frame = sPassPowerAppDecideFrames[i].frame;
+        s16 palette = sPassPowerAppDecideFrames[i].palette;
 
         if (frame == -1) {
             break;
@@ -1379,12 +1381,12 @@ static BOOL GPowerApp_UpdateDecideAnim(GPowerApp *work) {
     return FALSE;
 }
 
-static void GPowerApp_CreateYesNo(GPowerApp *work) {
-    GPowerApp_FreeYesNo(work);
-    work->yesNoItems[0].str = GFL_MsgDataLoadStrbufNew(work->msgData[0], sGPowerAppMessages[MSG_YES]);
+static void PassPowerApp_CreateYesNumber(PassPowerApp *work) {
+    PassPowerApp_FreeYesNumber(work);
+    work->yesNoItems[0].str = GFL_MsgDataLoadStrbufNew(work->msgData[0], sPassPowerAppMessages[MESSAGE_YES]);
     work->yesNoItems[0].color = PRINT_COLOR(14, 15, 3);
     work->yesNoItems[0].type = 0;
-    work->yesNoItems[1].str = GFL_MsgDataLoadStrbufNew(work->msgData[0], sGPowerAppMessages[MSG_NO]);
+    work->yesNoItems[1].str = GFL_MsgDataLoadStrbufNew(work->msgData[0], sPassPowerAppMessages[MESSAGE_NUMBER]);
     work->yesNoItems[1].color = PRINT_COLOR(14, 15, 3);
     work->yesNoItems[1].type = 0;
     work->yesNoWins[0] = AppTaskMenuWin_Create(work->taskMenuRes, &work->yesNoItems[0], 16, 21, 8, work->heapId);
@@ -1396,7 +1398,7 @@ static void GPowerApp_CreateYesNo(GPowerApp *work) {
     work->yesNoCursor = 0;
 }
 
-static void GPowerApp_FreeYesNo(GPowerApp *work) {
+static void PassPowerApp_FreeYesNumber(PassPowerApp *work) {
     int i;
 
     for (i = 0; i < 2; i++) {
@@ -1407,7 +1409,7 @@ static void GPowerApp_FreeYesNo(GPowerApp *work) {
     }
 }
 
-static void GPowerApp_UpdateYesNo(GPowerApp *work) {
+static void PassPowerApp_UpdateYesNumber(PassPowerApp *work) {
     int i;
 
     for (i = 0; i < 2; i++) {
@@ -1418,7 +1420,7 @@ static void GPowerApp_UpdateYesNo(GPowerApp *work) {
 }
 
 // Returns TRUE once Yes or No is picked
-static BOOL GPowerApp_UpdateYesNoInput(GPowerApp *work) {
+static BOOL PassPowerApp_UpdateYesNoInput(PassPowerApp *work) {
     BOOL touched = FALSE;
     BOOL decided = FALSE;
     int hit;
@@ -1426,7 +1428,7 @@ static BOOL GPowerApp_UpdateYesNoInput(GPowerApp *work) {
     if (work->yesNoWins[0] == NULL || work->yesNoWins[1] == NULL) {
         return FALSE;
     }
-    hit = GFL_HIDGetTouchPressedRect(sGPowerAppYesNoTouchRects);
+    hit = GFL_HIDGetTouchPressedRect(sPassPowerAppYesNoTouchRects);
     if (hit == 0) {
         AppTaskMenuWin_SetFlashing(work->yesNoWins[0], TRUE);
         AppTaskMenuWin_SetActive(work->yesNoWins[1], FALSE);
@@ -1484,7 +1486,7 @@ static BOOL GPowerApp_UpdateYesNoInput(GPowerApp *work) {
     return decided;
 }
 
-static BOOL GPowerApp_IsYesNoFlashFinished(GPowerApp *work) {
+static BOOL PassPowerApp_IsYesNoFlashFinished(PassPowerApp *work) {
     if (work->yesNoWins[work->yesNoCursor] == NULL) {
         return TRUE;
     }
@@ -1495,7 +1497,7 @@ static BOOL GPowerApp_IsYesNoFlashFinished(GPowerApp *work) {
 }
 
 // Whether A or B was pressed or the screen touched
-static BOOL GPowerApp_CheckAnyInput(GPowerApp *work) {
+static BOOL PassPowerApp_CheckAnyInput(PassPowerApp *work) {
     BOOL result = FALSE;
 
     if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
@@ -1509,7 +1511,7 @@ static BOOL GPowerApp_CheckAnyInput(GPowerApp *work) {
     return result;
 }
 
-static void GPowerApp_LoadPrices(GPowerApp *work) {
+static void PassPowerApp_LoadPrices(PassPowerApp *work) {
     PassPowerData *data = PassPowerData_Create(work->heapId);
     int i;
 
@@ -1523,7 +1525,7 @@ static void GPowerApp_LoadPrices(GPowerApp *work) {
 }
 
 // Slides the message's BGs in from the top or back out, and returns TRUE when they are there
-static BOOL GPowerApp_ScrollMessage(GPowerApp *work, BOOL out) {
+static BOOL PassPowerApp_ScrollMessage(PassPowerApp *work, BOOL out) {
     BOOL finished = FALSE;
 
     if (!out) {
@@ -1545,7 +1547,7 @@ static BOOL GPowerApp_ScrollMessage(GPowerApp *work, BOOL out) {
 }
 
 // Puts the message's BGs behind the buttons' while they slide, or in front
-static void GPowerApp_SetMessagePriority(GPowerApp *work, BOOL front) {
+static void PassPowerApp_SetMessagePriority(PassPowerApp *work, BOOL front) {
     if (!front) {
         GFL_BGSysSetBGPriority(0, 1);
         GFL_BGSysSetBGPriority(1, 2);

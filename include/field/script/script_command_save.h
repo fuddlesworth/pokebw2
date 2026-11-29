@@ -8,6 +8,6 @@
 #include "struct_decls.h"
 #include "system/game/game_vm.h"
 
-BOOL Scrcmd_Save_SaveDataWrite(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Save_SaveDataWrite(VM *vm, FieldScriptEnv *env);
 
 #endif // POKEBW2_FIELD_SCRIPT_SCRIPT_COMMAND_SAVE_H

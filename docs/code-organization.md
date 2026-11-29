@@ -144,7 +144,7 @@ every section.
   the original code, which stays in the `#else` branch, as in `gfl/graphics/graphics_bg_system.c`'s `GFL_BGSystemFlipTile`.
 - Names, layouts and constants from swan are marked as such. swan's headers are generated for hacking tools, so
   they are a reference rather than copied as they are. A type that swan doesn't name gets a name from its owner,
-  such as `ResortNPC` in `field/join_avenue/join_avenue_npc.c`, and structs with the same layout and purpose are one type.
+  such as `JoinAvenueNPC` in `field/join_avenue/join_avenue_npc.c`, and structs with the same layout and purpose are one type.
 
 `ninja format` formats `src/`, `include/` and `lib/` with clang-format, using `.clang-format`; prefer running
 `clang-format -i` on the files you changed, since clang-format releases disagree. `compile_flags.txt`, which
@@ -168,7 +168,7 @@ ds-pokemon-hacking community, revision `4324f73` (2025-07-03). `tools/decomp/imp
 
 Names that swan lacks are ours, and are recorded in `config/names.txt` by module and Black 2 address.
 
-A script command's handler is `Scrcmd_<Group>_<Name>`, swan's `sNNNN_` handlers included (`docs/scripts.md`). The user
+A script command's handler is `ScriptCommand_<Group>_<Name>`, swan's `sNNNN_` handlers included (`docs/scripts.md`). The user
 chose this on 2026-10-29.
 
 Every name is English, swan's included: a Japanese word or one of Game Freak's private abbreviations is translated,
@@ -216,7 +216,7 @@ the archives (`ARCID_SPIN_TRADE` and its `res/graphics/spin_trade/`), their memb
 `tools/decomp/rename_symbol.py` renames a symbol in both versions, updates the source files and records the name:
 
 ```sh
-.venv/bin/python tools/decomp/rename_symbol.py func_ov035_0217ed70 ElScoreboard_Create
+.venv/bin/python tools/decomp/rename_symbol.py func_ov035_0217ed70 ElectronicScoreboard_Create
 ```
 
 ## Versions

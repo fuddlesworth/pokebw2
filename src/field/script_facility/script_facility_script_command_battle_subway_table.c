@@ -5,7 +5,7 @@
 // The command table of the Battle Subway's script plugin. The overlay has it after the rest of its rodata, which MWCC
 // lays out by size within a file, so it is in a file of its own, linked after the commands.
 
-const FieldScriptCommand BSUBWAY_SCRIPT_COMMANDS[] = {
-    Scrcmd_Bsubway_ClearWork, Scrcmd_Bsubway_CreateWork,      Scrcmd_Bsubway_FreeWork,
-    Scrcmd_Bsubway_Tool,      (FieldScriptCommand)0xFFFFFFFF,
+const FieldScriptCommand BATTLE_SUBWAY_SCRIPT_COMMANDS[] = {
+    ScriptCommand_BattleSubway_ClearWork, ScriptCommand_BattleSubway_CreateWork, ScriptCommand_BattleSubway_FreeWork,
+    ScriptCommand_BattleSubway_Tool,      (FieldScriptCommand)0xFFFFFFFF,
 };

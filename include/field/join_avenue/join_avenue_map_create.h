@@ -15,15 +15,16 @@ struct ResortMapCreateWork {
     JoinAvenueOccupants *occupants;
 };
 
-ResortMapCreateWork *ResortMapCreate_Create(HeapID heapId);
-void ResortMapCreate_Free(ResortMapCreateWork *work);
-void ResortMapCreate_Setup(ResortMapCreateWork *work, u16 zoneId, JoinAvenueInfo *info, JoinAvenueOccupants *occupants);
+ResortMapCreateWork *JoinAvenueMapCreate_Create(HeapID heapId);
+void JoinAvenueMapCreate_Free(ResortMapCreateWork *work);
+void JoinAvenueMapCreate_Setup(ResortMapCreateWork *work, u16 zoneId, JoinAvenueInfo *info,
+                               JoinAvenueOccupants *occupants);
 // In Join Avenue's zones, patches the shops that reach the map chunk chunkIndex into its terrain map and adds their
 // buildings after the propCount props already there; returns the new prop count
-u32 ResortMapCreate_PatchChunk(ResortMapCreateWork *work, void *map, FieldPropSystem *propSystem,
-                               FieldChunk *fieldChunk, u32 propCount, u32 chunkIndex, HeapID heapId);
-u32 ResortMapCreate_PatchShops(ResortMapCreateWork *work, void *map, FieldPropSystem *propSystem,
-                               FieldChunk *fieldChunk, u32 propCount, u32 chunkIndex, HeapID heapId);
-void ResortMapCreate_MoveShopEntities(ResortMapCreateWork *work, EventData *eventData);
+u32 JoinAvenueMapCreate_PatchChunk(ResortMapCreateWork *work, void *map, FieldPropSystem *propSystem,
+                                   FieldChunk *fieldChunk, u32 propCount, u32 chunkIndex, HeapID heapId);
+u32 JoinAvenueMapCreate_PatchShops(ResortMapCreateWork *work, void *map, FieldPropSystem *propSystem,
+                                   FieldChunk *fieldChunk, u32 propCount, u32 chunkIndex, HeapID heapId);
+void JoinAvenueMapCreate_MoveShopEntities(ResortMapCreateWork *work, EventData *eventData);
 
 #endif // POKEBW2_FIELD_JOIN_AVENUE_JOIN_AVENUE_MAP_CREATE_H

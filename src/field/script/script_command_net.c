@@ -16,7 +16,7 @@
 #include "system/net/net_wifi_list.h"
 #include "wifi/wifi_event_wifi_club.h"
 
-BOOL Scrcmd_Net_GameCommGetStatus(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Net_GameCommGetStatus(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     u16 *result = ScriptReadVar(vm, env);
 
@@ -24,21 +24,21 @@ BOOL Scrcmd_Net_GameCommGetStatus(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Net_WifiListHasValidProfile(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Net_WifiListHasValidProfile(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
 
     *result = WifiList_HasValidProfile(GameData_GetWifiList(FieldScriptEnv_GetGameData(env)));
     return FALSE;
 }
 
-BOOL Scrcmd_Net_WifiListCountFriends(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Net_WifiListCountFriends(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
 
     *result = WifiList_CountFriends(GameData_GetWifiList(FieldScriptEnv_GetGameData(env)));
     return FALSE;
 }
 
-BOOL Scrcmd_Net_NetConnectWiFiClub(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Net_NetConnectWiFiClub(VM *vm, FieldScriptEnv *env) {
     EventWifiClubArgs args;
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
@@ -50,7 +50,7 @@ BOOL Scrcmd_Net_NetConnectWiFiClub(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Net_NetConnectGTS(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Net_NetConnectGTS(VM *vm, FieldScriptEnv *env) {
     EventWorldTradeArgs args;
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
@@ -62,7 +62,7 @@ BOOL Scrcmd_Net_NetConnectGTS(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Net_NetConnectGTSNegotiation(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Net_NetConnectGTSNegotiation(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 

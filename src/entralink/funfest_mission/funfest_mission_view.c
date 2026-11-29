@@ -165,7 +165,7 @@ static BOOL FMissionView_AddNewEntry(FMissionView *view);
 static BOOL FMissionView_Quit(FMissionView *view);
 static int FMissionView_GetTouchedButton(FMissionView *view, FMissionViewTouch *touch);
 static void FMissionView_LoadMessage(FMissionView *view, u8 messageId);
-static void FMissionView_PrintMessage(FMissionView *view, StrBuf *strbuf, int *pending);
+static void FMissionView_PrintMessage(FMissionView *view, StrBuf *stringBuffer, int *pending);
 static void FMissionView_DrawMission(FMissionView *view);
 static void FMissionView_DrawMemberCount(FMissionView *view, int *pending);
 static void FMissionView_SetButtonsVisible(FMissionView *view, BOOL visible);
@@ -190,7 +190,7 @@ static void FMissionView_StartScroll(FMissionView *view, int dir, u8 nextSeq);
 static void FMissionView_AddPanel(FMissionView *view, FestMissionLogEntry *entry, u8 logIndex, int dir, BOOL mark);
 static void FMissionView_PanelTask(TCBEx *task, void *data);
 static void FMissionView_ShowMessage(FMissionView *view, u8 messageId);
-static void FMissionView_StartMessage(FMissionView *view, StrBuf *strbuf, int *pending);
+static void FMissionView_StartMessage(FMissionView *view, StrBuf *stringBuffer, int *pending);
 static void FMissionView_MessageTask(TCBEx *task, void *data);
 static BOOL FMissionView_OfferEntryPassPower(FMissionView *view, FestMissionLogEntry *entry);
 static BOOL FMissionView_OfferPassPower(FMissionView *view, u32 passPower, StrBuf *name, int received);
@@ -699,9 +699,9 @@ static void FMissionView_LoadMessage(FMissionView *view, u8 messageId) {
     GFL_WordSetFormatStrbuf(view->wordSet, view->message, view->tmpString);
 }
 
-static void FMissionView_PrintMessage(FMissionView *view, StrBuf *strbuf, int *pending) {
-    BeaconViewWin_Print(&view->wins[FUNFEST_MISSION_VIEW_WINDOW_MESSAGE].win, strbuf, 0, 0, 9, PRINT_COLOR(1, 2, 9),
-                        pending, view->printNow);
+static void FMissionView_PrintMessage(FMissionView *view, StrBuf *stringBuffer, int *pending) {
+    BeaconViewWin_Print(&view->wins[FUNFEST_MISSION_VIEW_WINDOW_MESSAGE].win, stringBuffer, 0, 0, 9,
+                        PRINT_COLOR(1, 2, 9), pending, view->printNow);
 }
 
 // Draws the mission's name, centered, and what it wants
@@ -1088,12 +1088,12 @@ static void FMissionView_ShowMessage(FMissionView *view, u8 messageId) {
     FMissionView_StartMessage(view, view->message, &view->pending);
 }
 
-static void FMissionView_StartMessage(FMissionView *view, StrBuf *strbuf, int *pending) {
+static void FMissionView_StartMessage(FMissionView *view, StrBuf *stringBuffer, int *pending) {
     FMissionViewMessageTask *data = GFL_TCBExGetData(
         GFL_TCBExMgrAddTask(view->tcbManager, FMissionView_MessageTask, sizeof(FMissionViewMessageTask), 0));
 
     MI_CpuFill8(data, 0, sizeof(FMissionViewMessageTask));
-    GFL_StrBufCopy(view->messageCopy, strbuf);
+    GFL_StrBufCopy(view->messageCopy, stringBuffer);
     data->view = view;
     data->timer = MESSAGE_WAIT;
     FMissionView_SetButtonState(view, FUNFEST_MISSION_VIEW_BUTTON_ALL, FUNFEST_MISSION_VIEW_BUTTON_STATE_DISABLED);

@@ -23,10 +23,10 @@
 // The center of a grid square, in fx32
 #define GRID_CENTER(n) ((n) * FX32_CONST(16) + FX32_CONST(8))
 
-#define ACTOR_MOVEMENT_FLAG_SP_POKE 0x8000
+#define ACTOR_MOVEMENT_FLAG_SPECIAL_POKEMON 0x8000
 
-#define OBJ_CODE_SP_POKE_STILL 123
-#define OBJ_CODE_SP_POKE_SWORD 374
+#define OBJ_CODE_SPECIAL_POKEMON_STILL 123
+#define OBJ_CODE_SPECIAL_POKEMON_SWORD 374
 
 #define CURVE_ARC_FILE 3
 // The curve's frames that GFL_G3DCurveCreateToLoadBuffer loads at a time, into the work block's buffer
@@ -61,7 +61,7 @@ enum {
 };
 
 // Gimmick B's work of actor 0, 0x198 bytes: it runs a Pokémon of the zone along a curve of archive 305
-struct SpPokeGimmickCurve {
+struct SpecialPokemonGimmickCurve {
     FieldActor *actor;
     u8 buffer[0x180];
     G3DCurve *curve;
@@ -75,28 +75,28 @@ typedef struct {
     FieldActor *actor;
     VecFx32 start;
     VecFx32 end;
-} SpPokeDropTask;
+} SpecialPokemonDropTask;
 
 typedef struct {
     FieldExpObjSystem *system;
     Field *field;
     s32 timer;
-} SpPokeFormEventWork;
+} SpecialPokemonFormEventWork;
 
-static void SpPokeGimmick_StartDrop(SpPokeGimmickCurve *curve, Field *field);
-static BOOL SpPokeGimmick_DropTask(void *data);
-static void SpPokeGimmick_InitScene(SpPokeGimmickWork *work);
-static void SpPokeGimmick_FreeScene(SpPokeGimmickWork *work);
-static void SpPokeGimmick_StepAnimations(SpPokeGimmickWork *work);
-static void SpPokeGimmick_PlayAnimation(FieldExpObjSystem *system, u16 actor, u16 anm);
-static void SpPokeGimmick_PauseAnimation(FieldExpObjSystem *system, u16 actor, u16 anm);
-static void SpPokeGimmick_ShowAndPlay01(FieldExpObjSystem *system, u16 actor);
-static BOOL SpPokeGimmick_IsAnimation01Done(FieldExpObjSystem *system, u16 actor);
-static void SpPokeGimmick_PlayAnimation23(FieldExpObjSystem *system, u16 actor);
-static void SpPokeGimmick_PlayAnimation456(FieldExpObjSystem *system, u16 actor);
-static BOOL SpPokeGimmick_IsAnimation456Done(FieldExpObjSystem *system, u16 actor);
-static GameEvent *SpPokeGimmick_CreateFormEvent(GameSystem *gsys);
-static GameEventReturnCode SpPokeGimmick_FormEvent(GameEvent *event, u32 *state, void *data);
+static void SpecialPokemonGimmick_StartDrop(SpecialPokemonGimmickCurve *curve, Field *field);
+static BOOL SpecialPokemonGimmick_DropTask(void *data);
+static void SpecialPokemonGimmick_InitScene(SpecialPokemonGimmickWork *work);
+static void SpecialPokemonGimmick_FreeScene(SpecialPokemonGimmickWork *work);
+static void SpecialPokemonGimmick_StepAnimations(SpecialPokemonGimmickWork *work);
+static void SpecialPokemonGimmick_PlayAnimation(FieldExpObjSystem *system, u16 actor, u16 anm);
+static void SpecialPokemonGimmick_PauseAnimation(FieldExpObjSystem *system, u16 actor, u16 anm);
+static void SpecialPokemonGimmick_ShowAndPlay01(FieldExpObjSystem *system, u16 actor);
+static BOOL SpecialPokemonGimmick_IsAnimation01Done(FieldExpObjSystem *system, u16 actor);
+static void SpecialPokemonGimmick_PlayAnimation23(FieldExpObjSystem *system, u16 actor);
+static void SpecialPokemonGimmick_PlayAnimation456(FieldExpObjSystem *system, u16 actor);
+static BOOL SpecialPokemonGimmick_IsAnimation456Done(FieldExpObjSystem *system, u16 actor);
+static GameEvent *SpecialPokemonGimmick_CreateFormEvent(GameSystem *gsys);
+static GameEventReturnCode SpecialPokemonGimmick_FormEvent(GameEvent *event, u32 *state, void *data);
 
 static const G3DSceneAnimationSetup sActor2AnimsB[2] = { { 9, 0 }, { 10, 0 } };
 static const G3DSceneAnimationSetup sActor2AnimsD[2] = { { 9, 0 }, { 10, 0 } };
@@ -186,7 +186,7 @@ static const VecFx32 sActorPositions[6] = {
 };
 
 // Sets up an animation of a scene 0 actor to start paused and not looping, at its first frame
-static inline void SpPokeGimmick_InitAnimation(FieldExpObjSystem *system, u16 actor, u16 anm) {
+static inline void SpecialPokemonGimmick_InitAnimation(FieldExpObjSystem *system, u16 actor, u16 anm) {
     FieldExpObjAnm *info = FieldExpObj_GetAnmInfo(system, 0, actor, anm);
 
     FieldExpObjAnm_SetLooped(info, FALSE);
@@ -194,8 +194,8 @@ static inline void SpPokeGimmick_InitAnimation(FieldExpObjSystem *system, u16 ac
     FieldExpObj_SetAnm(system, 0, actor, anm, FALSE);
 }
 
-void SpPokeGimmickA_Init(Field *field) {
-    SpPokeGimmickWork *work;
+void SpecialPokemonGimmickA_Init(Field *field) {
+    SpecialPokemonGimmickWork *work;
     int i;
     FieldExpObjSystem *system;
 
@@ -208,61 +208,61 @@ void SpPokeGimmickA_Init(Field *field) {
     FieldExpObj_SetActorHidden(system, 0, 1, TRUE);
     FieldExpObj_SetActorHidden(system, 0, 0, TRUE);
     for (i = 0; i < 3; i++) {
-        SpPokeGimmick_InitAnimation(system, 0, i);
-        SpPokeGimmick_InitAnimation(system, 1, i);
+        SpecialPokemonGimmick_InitAnimation(system, 0, i);
+        SpecialPokemonGimmick_InitAnimation(system, 1, i);
     }
 }
 
-void SpPokeGimmickA_End(Field *field) {
+void SpecialPokemonGimmickA_End(Field *field) {
     FieldExpObjSystem *system = Field_GetExpObjSystem(field);
 
     Field_DeleteGimmickWorkBlock(field, WORK_ID);
     FieldExpObj_FreeScene(system, 0);
 }
 
-void SpPokeGimmickA_Update(Field *field) {
+void SpecialPokemonGimmickA_Update(Field *field) {
     FieldExpObj_StepAllAnimations(Field_GetExpObjSystem(field));
 }
 
-void SpPokeGimmickB_Init(Field *field) {
+void SpecialPokemonGimmickB_Init(Field *field) {
     FieldExpObjSystem *system = Field_GetExpObjSystem(field);
     HeapID heapId = Field_GetHeapID(field);
-    SpPokeGimmickWork *work;
+    SpecialPokemonGimmickWork *work;
     int i;
     u32 j;
 
     Field_AllocGimmickWorkBlock(field, WORK_ID, Field_GetHeapID(field), WORK_SIZE);
     work = Field_GetGimmickWorkBlock(field, WORK_ID);
     work->data.curve =
-        GFL_HeapAllocate(HEAPID_TAIL(heapId), sizeof(SpPokeGimmickCurve), TRUE, "sp_poke_gimmick.c", 697);
+        GFL_HeapAllocate(HEAPID_TAIL(heapId), sizeof(SpecialPokemonGimmickCurve), TRUE, "sp_poke_gimmick.c", 697);
     work->field = field;
     work->system = Field_GetExpObjSystem(field);
     FieldExpObj_AddScene(system, &sSceneB, 0);
     FieldExpObj_SetActorHidden(system, 0, 1, TRUE);
     FieldExpObj_SetActorHidden(system, 0, 0, TRUE);
     for (i = 0; i < 3; i++) {
-        SpPokeGimmick_InitAnimation(system, 0, i);
-        SpPokeGimmick_InitAnimation(system, 1, i);
+        SpecialPokemonGimmick_InitAnimation(system, 0, i);
+        SpecialPokemonGimmick_InitAnimation(system, 1, i);
     }
     FieldExpObj_SetActorHidden(system, 0, 2, TRUE);
     for (j = 0; j < 2; j++) {
-        SpPokeGimmick_InitAnimation(system, 2, j);
+        SpecialPokemonGimmick_InitAnimation(system, 2, j);
     }
 }
 
-void SpPokeGimmickB_End(Field *field) {
+void SpecialPokemonGimmickB_End(Field *field) {
     FieldExpObjSystem *system = Field_GetExpObjSystem(field);
-    SpPokeGimmickWork *work = Field_GetGimmickWorkBlock(field, WORK_ID);
+    SpecialPokemonGimmickWork *work = Field_GetGimmickWorkBlock(field, WORK_ID);
 
     GFL_HeapFree(work->data.curve);
     Field_DeleteGimmickWorkBlock(field, WORK_ID);
     FieldExpObj_FreeScene(system, 0);
 }
 
-void SpPokeGimmickB_Update(Field *field) {
-    SpPokeGimmickWork *work = Field_GetGimmickWorkBlock(field, WORK_ID);
+void SpecialPokemonGimmickB_Update(Field *field) {
+    SpecialPokemonGimmickWork *work = Field_GetGimmickWorkBlock(field, WORK_ID);
     FieldExpObjSystem *system = Field_GetExpObjSystem(field);
-    SpPokeGimmickCurve *curve = work->data.curve;
+    SpecialPokemonGimmickCurve *curve = work->data.curve;
     VecFx32 pos;
     u32 i;
 
@@ -273,20 +273,20 @@ void SpPokeGimmickB_Update(Field *field) {
         if (!GFL_G3DCurveFrameStepLoop(curve->curve, FX32_ONE)) {
             GFL_G3DCurveGetNowTranslation(curve->curve, &pos);
             VEC_Add(&pos, &curve->basePos, &pos);
-            SetActorWPosValue(curve->actor, &pos);
+            SetActorWPositionValue(curve->actor, &pos);
             if (curve->phase != CURVE_PHASE_NONE) {
                 SRTMatrix *matrix = FieldExpObj_GetActorMatrixPtr(system, 0, 2);
                 VecFx32 actorPos;
 
                 CopyActorWPos(curve->actor, &actorPos);
                 matrix->translation = actorPos;
-                if (FieldExpObj_GetAnmFrame(system, 0, 2, 0) == FX32_CONST(12)) {
+                if (FieldExpObj_GetAnimFrame(system, 0, 2, 0) == FX32_CONST(12)) {
                     if (curve->phase == CURVE_PHASE_TO_SWORD) {
-                        FldAct_UpdateBlInfoForNewObjCode(curve->actor, OBJ_CODE_SP_POKE_SWORD);
+                        FieldActor_UpdateBlInfoForNewObjCode(curve->actor, OBJ_CODE_SPECIAL_POKEMON_SWORD);
                     } else {
-                        FldAct_UpdateBlInfoForNewObjCode(curve->actor, OBJ_CODE_SP_POKE_STILL);
+                        FieldActor_UpdateBlInfoForNewObjCode(curve->actor, OBJ_CODE_SPECIAL_POKEMON_STILL);
                     }
-                    SetActorMovementFlag(curve->actor, ACTOR_MOVEMENT_FLAG_SP_POKE);
+                    SetActorMovementFlag(curve->actor, ACTOR_MOVEMENT_FLAG_SPECIAL_POKEMON);
                 }
                 if (FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(system, 0, 2, 0)) == TRUE) {
                     FieldExpObj_SetActorHidden(system, 0, 2, TRUE);
@@ -317,33 +317,33 @@ void SpPokeGimmickB_Update(Field *field) {
             curve->curve = NULL;
             curve->state = CURVE_STATE_IDLE;
         }
-        FldAct_InvokeUpdateCallback(curve->actor);
+        FieldActor_InvokeUpdateCallback(curve->actor);
         break;
     }
     FieldExpObj_StepAllAnimations(system);
 }
 
-void SpPokeGimmick_StartChase(Field *field, u16 actorId) {
-    SpPokeGimmickWork *work = Field_GetGimmickWorkBlock(field, WORK_ID);
-    SpPokeGimmickCurve *curve = work->data.curve;
+void SpecialPokemonGimmick_StartChase(Field *field, u16 actorId) {
+    SpecialPokemonGimmickWork *work = Field_GetGimmickWorkBlock(field, WORK_ID);
+    SpecialPokemonGimmickCurve *curve = work->data.curve;
     VecFx32 pos;
 
     curve->curve = GFL_G3DCurveCreateToLoadBuffer(Field_GetHeapID(field), ARCID_SP_POKE_CURVE, CURVE_ARC_FILE,
                                                   CURVE_PRELOAD_COUNT, curve->buffer, sizeof(curve->buffer));
     curve->actor = FindFieldActor(Field_GetActorSystem(field), actorId);
     if (curve->actor != NULL) {
-        SetActorMovementFlag(curve->actor, ACTOR_MOVEMENT_FLAG_SP_POKE);
+        SetActorMovementFlag(curve->actor, ACTOR_MOVEMENT_FLAG_SPECIAL_POKEMON);
         CopyActorWPos(curve->actor, &curve->basePos);
         GFL_G3DCurveGetNowTranslation(curve->curve, &pos);
         VEC_Add(&pos, &curve->basePos, &pos);
-        SetActorWPosValue(curve->actor, &pos);
+        SetActorWPositionValue(curve->actor, &pos);
         curve->state = CURVE_STATE_RUN;
         curve->phase = CURVE_PHASE_NONE;
     }
 }
 
-BOOL SpPokeGimmick_IsChaseDone(Field *field) {
-    SpPokeGimmickWork *work = Field_GetGimmickWorkBlock(field, WORK_ID);
+BOOL SpecialPokemonGimmick_IsChaseDone(Field *field) {
+    SpecialPokemonGimmickWork *work = Field_GetGimmickWorkBlock(field, WORK_ID);
     BOOL done = TRUE;
 
     if (work->data.curve->state != CURVE_STATE_IDLE) {
@@ -352,21 +352,21 @@ BOOL SpPokeGimmick_IsChaseDone(Field *field) {
     return done;
 }
 
-void SpPokeGimmick_DropActor(Field *field) {
-    SpPokeGimmickWork *work = Field_GetGimmickWorkBlock(field, WORK_ID);
+void SpecialPokemonGimmick_DropActor(Field *field) {
+    SpecialPokemonGimmickWork *work = Field_GetGimmickWorkBlock(field, WORK_ID);
 
-    SpPokeGimmick_StartDrop(work->data.curve, field);
+    SpecialPokemonGimmick_StartDrop(work->data.curve, field);
 }
 
 // Lowers the actor from where it is to the ground of grid square (5, 7), a square at a time
-static void SpPokeGimmick_StartDrop(SpPokeGimmickCurve *curve, Field *field) {
+static void SpecialPokemonGimmick_StartDrop(SpecialPokemonGimmickCurve *curve, Field *field) {
     HeapID heapId = Field_GetHeapID(field);
     VecFx32 pos;
     VecFx32 ground;
     fx32 height;
     FieldTaskManager *taskManager;
     FieldTask *task;
-    SpPokeDropTask *drop;
+    SpecialPokemonDropTask *drop;
 
     CopyActorWPos(curve->actor, &pos);
     height = 0;
@@ -376,7 +376,7 @@ static void SpPokeGimmick_StartDrop(SpPokeGimmickCurve *curve, Field *field) {
     GetHeightFromMap(curve->actor, &ground, &height);
     ground.y = height;
     taskManager = Field_GetTaskManager(field);
-    task = FieldTask_Create(heapId, sizeof(SpPokeDropTask), SpPokeGimmick_DropTask);
+    task = FieldTask_Create(heapId, sizeof(SpecialPokemonDropTask), SpecialPokemonGimmick_DropTask);
     drop = FieldTask_GetData(task);
     drop->actor = curve->actor;
     drop->start = pos;
@@ -384,96 +384,96 @@ static void SpPokeGimmick_StartDrop(SpPokeGimmickCurve *curve, Field *field) {
     FieldTaskManager_AddTask(taskManager, task, 0);
 }
 
-static BOOL SpPokeGimmick_DropTask(void *data) {
-    SpPokeDropTask *drop = data;
+static BOOL SpecialPokemonGimmick_DropTask(void *data) {
+    SpecialPokemonDropTask *drop = data;
     VecFx32 pos;
 
     CopyActorWPos(drop->actor, &pos);
     if (pos.y > drop->end.y) {
         pos.y -= FX32_ONE;
-        SetActorWPosValue(drop->actor, &pos);
+        SetActorWPositionValue(drop->actor, &pos);
     } else {
         pos.y = drop->end.y;
         pos.x = drop->end.x;
         pos.z = drop->end.z;
-        SetActorWPosAll(drop->actor, &pos, GetActorFaceDir(drop->actor));
-        ClearActorMovementFlag(drop->actor, ACTOR_MOVEMENT_FLAG_SP_POKE);
+        SetActorWPositionAll(drop->actor, &pos, GetActorFaceDir(drop->actor));
+        ClearActorMovementFlag(drop->actor, ACTOR_MOVEMENT_FLAG_SPECIAL_POKEMON);
         return TRUE;
     }
     return FALSE;
 }
 
-void SpPokeGimmickC_Init(Field *field) {
+void SpecialPokemonGimmickC_Init(Field *field) {
     FieldExpObjSystem *system = Field_GetExpObjSystem(field);
     u32 heapId = (Field_GetHeapID(field) & (HEAPID_TAIL_BIT - 1)) | HEAPID_TAIL_BIT;
-    SpPokeGimmickWork *work;
+    SpecialPokemonGimmickWork *work;
     int i;
 
     Field_AllocGimmickWorkBlock(field, WORK_ID, heapId, WORK_SIZE);
     work = Field_GetGimmickWorkBlock(field, WORK_ID);
-    work->data.npc = GFL_HeapAllocate(heapId, sizeof(SpPokeGimmickNpc), TRUE, "sp_poke_gimmick.c", 1144);
+    work->data.npc = GFL_HeapAllocate(heapId, sizeof(SpecialPokemonGimmickNpc), TRUE, "sp_poke_gimmick.c", 1144);
     work->field = field;
     work->system = Field_GetExpObjSystem(field);
     FieldExpObj_AddScene(system, &sSceneC, 0);
     FieldExpObj_SetActorHidden(system, 0, 1, TRUE);
     FieldExpObj_SetActorHidden(system, 0, 0, TRUE);
     for (i = 0; i < 3; i++) {
-        SpPokeGimmick_InitAnimation(system, 0, i);
-        SpPokeGimmick_InitAnimation(system, 1, i);
+        SpecialPokemonGimmick_InitAnimation(system, 0, i);
+        SpecialPokemonGimmick_InitAnimation(system, 1, i);
     }
     for (i = 0; i < 3; i++) {
-        SpPokeGimmick_InitAnimation(system, 2, i);
+        SpecialPokemonGimmick_InitAnimation(system, 2, i);
     }
 }
 
-void SpPokeGimmickC_End(Field *field) {
+void SpecialPokemonGimmickC_End(Field *field) {
     FieldExpObjSystem *system = Field_GetExpObjSystem(field);
-    SpPokeGimmickWork *work = Field_GetGimmickWorkBlock(field, WORK_ID);
+    SpecialPokemonGimmickWork *work = Field_GetGimmickWorkBlock(field, WORK_ID);
 
     GFL_HeapFree(work->data.npc);
     Field_DeleteGimmickWorkBlock(field, WORK_ID);
     FieldExpObj_FreeScene(system, 0);
 }
 
-void SpPokeGimmickC_Update(Field *field) {
+void SpecialPokemonGimmickC_Update(Field *field) {
     FieldExpObj_StepAllAnimations(Field_GetExpObjSystem(field));
 }
 
-void SpPokeGimmickD_Init(Field *field) {
-    SpPokeGimmickWork *work;
+void SpecialPokemonGimmickD_Init(Field *field) {
+    SpecialPokemonGimmickWork *work;
 
     Field_AllocGimmickWorkBlock(field, WORK_ID, Field_GetHeapID(field), WORK_SIZE);
     work = Field_GetGimmickWorkBlock(field, WORK_ID);
     work->field = field;
     work->system = Field_GetExpObjSystem(field);
-    SpPokeGimmick_InitScene(work);
+    SpecialPokemonGimmick_InitScene(work);
 }
 
-void SpPokeGimmickD_End(Field *field) {
-    SpPokeGimmick_FreeScene(Field_GetGimmickWorkBlock(field, WORK_ID));
+void SpecialPokemonGimmickD_End(Field *field) {
+    SpecialPokemonGimmick_FreeScene(Field_GetGimmickWorkBlock(field, WORK_ID));
     Field_DeleteGimmickWorkBlock(field, WORK_ID);
 }
 
-void SpPokeGimmickD_Update(Field *field) {
-    SpPokeGimmick_StepAnimations(Field_GetGimmickWorkBlock(field, WORK_ID));
+void SpecialPokemonGimmickD_Update(Field *field) {
+    SpecialPokemonGimmick_StepAnimations(Field_GetGimmickWorkBlock(field, WORK_ID));
 }
 
-GameEvent *SpPokeGimmick_CallFormEvent(GameSystem *gsys) {
+GameEvent *SpecialPokemonGimmick_CallFormEvent(GameSystem *gsys) {
     Field_GetGimmickWorkBlock(GSYS_GetField(gsys), WORK_ID);
-    return SpPokeGimmick_CreateFormEvent(gsys);
+    return SpecialPokemonGimmick_CreateFormEvent(gsys);
 }
 
-void SpPokeGimmick_HideActor2(GameSystem *gsys) {
-    SpPokeGimmickWork *work = Field_GetGimmickWorkBlock(GSYS_GetField(gsys), WORK_ID);
+void SpecialPokemonGimmick_HideActor2(GameSystem *gsys) {
+    SpecialPokemonGimmickWork *work = Field_GetGimmickWorkBlock(GSYS_GetField(gsys), WORK_ID);
     int i;
 
     FieldExpObj_SetActorHidden(work->system, 0, 2, TRUE);
     for (i = 0; i < 2; i++) {
-        SpPokeGimmick_PauseAnimation(work->system, 2, i);
+        SpecialPokemonGimmick_PauseAnimation(work->system, 2, i);
     }
 }
 
-static void SpPokeGimmick_InitScene(SpPokeGimmickWork *work) {
+static void SpecialPokemonGimmick_InitScene(SpecialPokemonGimmickWork *work) {
     s32 anm;
     s32 anmCount;
     u16 actor;
@@ -498,16 +498,16 @@ static void SpPokeGimmick_InitScene(SpPokeGimmickWork *work) {
     }
 }
 
-static void SpPokeGimmick_FreeScene(SpPokeGimmickWork *work) {
+static void SpecialPokemonGimmick_FreeScene(SpecialPokemonGimmickWork *work) {
     FieldExpObj_FreeScene(work->system, 0);
 }
 
-static void SpPokeGimmick_StepAnimations(SpPokeGimmickWork *work) {
+static void SpecialPokemonGimmick_StepAnimations(SpecialPokemonGimmickWork *work) {
     FieldExpObj_StepAllAnimations(work->system);
 }
 
 // Starts an animation at its first frame, played once
-static void SpPokeGimmick_PlayAnimation(FieldExpObjSystem *system, u16 actor, u16 anm) {
+static void SpecialPokemonGimmick_PlayAnimation(FieldExpObjSystem *system, u16 actor, u16 anm) {
     FieldExpObjAnm *info = FieldExpObj_GetAnmInfo(system, 0, actor, anm);
 
     FieldExpObjAnm_SetLooped(info, FALSE);
@@ -516,24 +516,24 @@ static void SpPokeGimmick_PlayAnimation(FieldExpObjSystem *system, u16 actor, u1
     FieldExpObj_SetAnmFrame(system, 0, actor, anm, 0);
 }
 
-static void SpPokeGimmick_PauseAnimation(FieldExpObjSystem *system, u16 actor, u16 anm) {
+static void SpecialPokemonGimmick_PauseAnimation(FieldExpObjSystem *system, u16 actor, u16 anm) {
     FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(system, 0, actor, anm), TRUE);
     FieldExpObj_SetAnm(system, 0, actor, anm, FALSE);
 }
 
 // Shows an actor, stopping its animations but animations 0 and 1, which play
-static void SpPokeGimmick_ShowAndPlay01(FieldExpObjSystem *system, u16 actor) {
+static void SpecialPokemonGimmick_ShowAndPlay01(FieldExpObjSystem *system, u16 actor) {
     u32 i;
 
     FieldExpObj_SetActorHidden(system, 0, actor, FALSE);
     for (i = 0; i < 7; i++) {
-        SpPokeGimmick_PauseAnimation(system, actor, i);
+        SpecialPokemonGimmick_PauseAnimation(system, actor, i);
     }
-    SpPokeGimmick_PlayAnimation(system, actor, 0);
-    SpPokeGimmick_PlayAnimation(system, actor, 1);
+    SpecialPokemonGimmick_PlayAnimation(system, actor, 0);
+    SpecialPokemonGimmick_PlayAnimation(system, actor, 1);
 }
 
-static BOOL SpPokeGimmick_IsAnimation01Done(FieldExpObjSystem *system, u16 actor) {
+static BOOL SpecialPokemonGimmick_IsAnimation01Done(FieldExpObjSystem *system, u16 actor) {
     if (!FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(system, 0, actor, 0))) {
         return FALSE;
     }
@@ -544,29 +544,29 @@ static BOOL SpPokeGimmick_IsAnimation01Done(FieldExpObjSystem *system, u16 actor
 }
 
 // Stops all animations but 2 and 3, which play
-static void SpPokeGimmick_PlayAnimation23(FieldExpObjSystem *system, u16 actor) {
+static void SpecialPokemonGimmick_PlayAnimation23(FieldExpObjSystem *system, u16 actor) {
     u32 i;
 
     for (i = 0; i < 7; i++) {
-        SpPokeGimmick_PauseAnimation(system, actor, i);
+        SpecialPokemonGimmick_PauseAnimation(system, actor, i);
     }
-    SpPokeGimmick_PlayAnimation(system, actor, 2);
-    SpPokeGimmick_PlayAnimation(system, actor, 3);
+    SpecialPokemonGimmick_PlayAnimation(system, actor, 2);
+    SpecialPokemonGimmick_PlayAnimation(system, actor, 3);
 }
 
 // Stops all animations but 4, 5 and 6, which play
-static void SpPokeGimmick_PlayAnimation456(FieldExpObjSystem *system, u16 actor) {
+static void SpecialPokemonGimmick_PlayAnimation456(FieldExpObjSystem *system, u16 actor) {
     u32 i;
 
     for (i = 0; i < 7; i++) {
-        SpPokeGimmick_PauseAnimation(system, actor, i);
+        SpecialPokemonGimmick_PauseAnimation(system, actor, i);
     }
-    SpPokeGimmick_PlayAnimation(system, actor, 4);
-    SpPokeGimmick_PlayAnimation(system, actor, 5);
-    SpPokeGimmick_PlayAnimation(system, actor, 6);
+    SpecialPokemonGimmick_PlayAnimation(system, actor, 4);
+    SpecialPokemonGimmick_PlayAnimation(system, actor, 5);
+    SpecialPokemonGimmick_PlayAnimation(system, actor, 6);
 }
 
-static BOOL SpPokeGimmick_IsAnimation456Done(FieldExpObjSystem *system, u16 actor) {
+static BOOL SpecialPokemonGimmick_IsAnimation456Done(FieldExpObjSystem *system, u16 actor) {
     if (!FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(system, 0, actor, 4))) {
         return FALSE;
     }
@@ -579,10 +579,11 @@ static BOOL SpPokeGimmick_IsAnimation456Done(FieldExpObjSystem *system, u16 acto
     return FALSE;
 }
 
-static GameEvent *SpPokeGimmick_CreateFormEvent(GameSystem *gsys) {
+static GameEvent *SpecialPokemonGimmick_CreateFormEvent(GameSystem *gsys) {
     Field *field = GSYS_GetField(gsys);
-    GameEvent *event = GameEvent_Create(gsys, NULL, SpPokeGimmick_FormEvent, sizeof(SpPokeFormEventWork));
-    SpPokeFormEventWork *work = GameEvent_GetData(event);
+    GameEvent *event =
+        GameEvent_Create(gsys, NULL, SpecialPokemonGimmick_FormEvent, sizeof(SpecialPokemonFormEventWork));
+    SpecialPokemonFormEventWork *work = GameEvent_GetData(event);
 
     work->system = Field_GetExpObjSystem(field);
     work->field = field;
@@ -591,8 +592,8 @@ static GameEvent *SpPokeGimmick_CreateFormEvent(GameSystem *gsys) {
 }
 
 // The three swordsmen (actors 5, 3 and 4) appear one after the other around actor 2, then leave together
-static GameEventReturnCode SpPokeGimmick_FormEvent(GameEvent *event, u32 *state, void *data) {
-    SpPokeFormEventWork *work = data;
+static GameEventReturnCode SpecialPokemonGimmick_FormEvent(GameEvent *event, u32 *state, void *data) {
+    SpecialPokemonFormEventWork *work = data;
     int i;
 
     Field_GetGimmickWorkBlock(GSYS_GetField(GameEvent_GetGameSystem(event)), WORK_ID);
@@ -603,7 +604,7 @@ static GameEventReturnCode SpPokeGimmick_FormEvent(GameEvent *event, u32 *state,
     case FORM_STEP_SHOW_ACTOR2:
         FieldExpObj_SetActorHidden(work->system, 0, 2, FALSE);
         for (i = 0; i < 2; i++) {
-            SpPokeGimmick_PlayAnimation(work->system, 2, i);
+            SpecialPokemonGimmick_PlayAnimation(work->system, 2, i);
         }
         GFL_SndSEPlay(SEQ_SE_SW_KERTIO_FORM_01);
         work->timer = 60;
@@ -615,50 +616,50 @@ static GameEventReturnCode SpPokeGimmick_FormEvent(GameEvent *event, u32 *state,
         }
         break;
     case FORM_STEP_SHOW_FIRST:
-        SpPokeGimmick_ShowAndPlay01(work->system, 5);
+        SpecialPokemonGimmick_ShowAndPlay01(work->system, 5);
         GFL_SndSEPlay(SEQ_SE_SW_KERTIO_FORM_02);
         *state = FORM_STEP_WAIT_FIRST;
         break;
     case FORM_STEP_WAIT_FIRST:
-        if (SpPokeGimmick_IsAnimation01Done(work->system, 5)) {
-            SpPokeGimmick_PlayAnimation23(work->system, 5);
+        if (SpecialPokemonGimmick_IsAnimation01Done(work->system, 5)) {
+            SpecialPokemonGimmick_PlayAnimation23(work->system, 5);
             *state = FORM_STEP_SHOW_SECOND;
         }
         break;
     case FORM_STEP_SHOW_SECOND:
-        SpPokeGimmick_ShowAndPlay01(work->system, 3);
+        SpecialPokemonGimmick_ShowAndPlay01(work->system, 3);
         GFL_SndSEPlay(SEQ_SE_SW_KERTIO_FORM_02);
         *state = FORM_STEP_WAIT_SECOND;
         break;
     case FORM_STEP_WAIT_SECOND:
-        if (SpPokeGimmick_IsAnimation01Done(work->system, 3)) {
-            SpPokeGimmick_PlayAnimation23(work->system, 3);
+        if (SpecialPokemonGimmick_IsAnimation01Done(work->system, 3)) {
+            SpecialPokemonGimmick_PlayAnimation23(work->system, 3);
             *state = FORM_STEP_SHOW_THIRD;
         }
         break;
     case FORM_STEP_SHOW_THIRD:
-        SpPokeGimmick_ShowAndPlay01(work->system, 4);
+        SpecialPokemonGimmick_ShowAndPlay01(work->system, 4);
         GFL_SndSEPlay(SEQ_SE_SW_KERTIO_FORM_02);
         *state = FORM_STEP_WAIT_THIRD;
         break;
     case FORM_STEP_WAIT_THIRD:
-        if (SpPokeGimmick_IsAnimation01Done(work->system, 4)) {
-            SpPokeGimmick_PlayAnimation23(work->system, 4);
+        if (SpecialPokemonGimmick_IsAnimation01Done(work->system, 4)) {
+            SpecialPokemonGimmick_PlayAnimation23(work->system, 4);
             work->timer = 20;
             *state = FORM_STEP_WAIT_LEAVE;
         }
         break;
     case FORM_STEP_WAIT_LEAVE:
         if (work->timer-- <= 0) {
-            SpPokeGimmick_PlayAnimation456(work->system, 5);
-            SpPokeGimmick_PlayAnimation456(work->system, 3);
-            SpPokeGimmick_PlayAnimation456(work->system, 4);
+            SpecialPokemonGimmick_PlayAnimation456(work->system, 5);
+            SpecialPokemonGimmick_PlayAnimation456(work->system, 3);
+            SpecialPokemonGimmick_PlayAnimation456(work->system, 4);
             GFL_SndSEPlay(SEQ_SE_SW_KERTIO_FORM_06);
             *state = FORM_STEP_WAIT_LEFT;
         }
         break;
     case FORM_STEP_WAIT_LEFT:
-        if (SpPokeGimmick_IsAnimation456Done(work->system, 5)) {
+        if (SpecialPokemonGimmick_IsAnimation456Done(work->system, 5)) {
             FieldExpObj_SetActorHidden(work->system, 0, 5, TRUE);
             FieldExpObj_SetActorHidden(work->system, 0, 3, TRUE);
             FieldExpObj_SetActorHidden(work->system, 0, 4, TRUE);

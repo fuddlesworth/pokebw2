@@ -299,7 +299,7 @@ static void PokemonTradeIrcDemo_ShowMessage(PokemonTradeWork *wk) {
     }
     loadPokemonNicknameToStrbuf(wk->wordSet, 0, PokemonTrade_GetPkm(wk, PokemonTrade_IsNegoType(wk)));
     copyVarForText(wk->wordSet, 1, wk->partnerInfo);
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->strbuf, wk->strbufTemplate);
+    GFL_WordSetFormatStrbuf(wk->wordSet, wk->stringBuffer, wk->strbufTemplate);
     GFL_BGSysFillScrArea(4, 0, 0, 0, 32, 24, 0x11);
     PoketradeSave_OpenMessageWindowAtPos(wk, TRUE, FALSE);
     Poketrade2D_ScheduleSubPlaneVisible(wk, 0x14);

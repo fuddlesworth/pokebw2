@@ -53,13 +53,13 @@ enum {
 
 // The sequences of the screen's main function
 enum {
-    BEACON_DETAIL_SEQ_INIT,
-    BEACON_DETAIL_SEQ_FADE_IN,
-    BEACON_DETAIL_SEQ_INPUT,
+    BEACON_DETAIL_SEQUENCE_INIT,
+    BEACON_DETAIL_SEQUENCE_FADE_IN,
+    BEACON_DETAIL_SEQUENCE_INPUT,
     // Until the tasks that the input started have ended
-    BEACON_DETAIL_SEQ_WAIT,
-    BEACON_DETAIL_SEQ_FADE_OUT,
-    BEACON_DETAIL_SEQ_END,
+    BEACON_DETAIL_SEQUENCE_WAIT,
+    BEACON_DETAIL_SEQUENCE_FADE_OUT,
+    BEACON_DETAIL_SEQUENCE_END,
 };
 
 // A window with its bitmap, printed into through the print queue
@@ -74,7 +74,7 @@ typedef struct {
     u32 palette;
     u32 chars;
     u32 cellAnims;
-} BeaconDetailObjRes;
+} BeaconDetailObjResource;
 
 typedef struct {
     NNSG2dCharacterData *data;
@@ -127,10 +127,10 @@ typedef struct {
     BeaconDetailGraphic *graphic;
     ArcTool *arc;
     ArcTool *trainerArc;
-    BeaconDetailObjRes iconRes;
-    BeaconDetailObjRes trainerRes[BEACON_DETAIL_PANEL_COUNT];
+    BeaconDetailObjResource iconRes;
+    BeaconDetailObjResource trainerRes[BEACON_DETAIL_PANEL_COUNT];
     // The map's trainer, whose characters and palette are replaced with those of the sender's view
-    BeaconDetailObjRes unionRes;
+    BeaconDetailObjResource unionResource;
     BeaconDetailChars unionChars[BEACON_DETAIL_UNION_VIEW_COUNT];
     BeaconDetailPalette unionPalette;
     // The palettes of the versions' frames
@@ -139,7 +139,7 @@ typedef struct {
     Font *font;
     PrintQueue *printQueue;
     MsgData *msgData;
-    MsgData *countryMsgData;
+    MsgData *countryMessageData;
     WordSet *wordSet;
     StrBuf *formatBuf;
     StrBuf *textBuf;

@@ -8,6 +8,6 @@
 #include "struct_decls.h"
 #include "system/game/game_vm.h"
 
-BOOL Scrcmd_PlaceName_CallPlaceNameDisp(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PlaceName_CallPlaceNameDisplay(VM *vm, FieldScriptEnv *env);
 
 #endif // POKEBW2_FIELD_SCRIPT_SCRIPT_COMMAND_PLACE_NAME_H

@@ -26,11 +26,12 @@ struct FieldCameraAnimationController {
     BOOL hasSavedBind;
 };
 
-static void FieldCameraCalc_EvCamera(FieldCamera *camera, void *arg);
-static u16 FieldCameraCalc_LerpAngle(const u16 *from, const u16 *to, s32 frames, s32 frame);
-static s32 FieldCameraCalc_LerpScalar(const s32 *from, const s32 *to, s32 frames, s32 frame);
-static void FieldCameraCalc_LerpVector(const VecFx32 *from, const VecFx32 *to, u16 frames, u16 frame, VecFx32 *out);
-static void FieldCamera_ClearAnimatorFunc(FieldCamera *camera);
+static void FieldCameraCalculation_EvCamera(FieldCamera *camera, void *arg);
+static u16 FieldCameraCalculation_LerpAngle(const u16 *from, const u16 *to, s32 frames, s32 frame);
+static s32 FieldCameraCalculation_LerpScalar(const s32 *from, const s32 *to, s32 frames, s32 frame);
+static void FieldCameraCalculation_LerpVector(const VecFx32 *from, const VecFx32 *to, u16 frames, u16 frame,
+                                              VecFx32 *out);
+static void FieldCamera_ClearAnimatorFunction(FieldCamera *camera);
 static void FieldCamera_GetAnimationCoords_(FieldCamera *camera, FieldCameraCoords *coords);
 static FieldCameraAnimationController *FieldCameraAnimationController_Create(HeapID heapId);
 static void FieldCameraAnimation_Free(FieldCameraAnimationController *animation);
@@ -46,7 +47,7 @@ static FieldCamera *FieldCameraAnimationEx_GetFieldCamera(FieldCameraAnimationCo
 static const FieldCameraAnimation *
 FieldCameraAnimationController_GetAnimation(FieldCameraAnimationController *controller);
 
-void FieldCameraAnm_EnsureInitDone(FieldCamera *camera) {
+void FieldCameraAnim_EnsureInitDone(FieldCamera *camera) {
     if (camera) {
         FieldCameraEvAnimation *anim = &camera->ev;
 
@@ -59,7 +60,7 @@ void FieldCameraAnm_EnsureInitDone(FieldCamera *camera) {
     }
 }
 
-void FieldCameraAnm_EVCameraEnd(FieldCamera *camera) {
+void FieldCameraAnim_EVCameraEnd(FieldCamera *camera) {
     if (camera) {
         FieldCameraEvAnimation *anim = &camera->ev;
 
@@ -70,7 +71,8 @@ void FieldCameraAnm_EVCameraEnd(FieldCamera *camera) {
     }
 }
 
-static void FieldCameraAnm_SetAnimationCore(FieldCamera *camera, const FieldEvCameraAnimationSetup *setup, u16 frames) {
+static void FieldCameraAnim_SetAnimationCore(FieldCamera *camera, const FieldEvCameraAnimationSetup *setup,
+                                             u16 frames) {
     if (camera) {
         FieldCameraEvAnimation *anim = &camera->ev;
 
@@ -79,27 +81,27 @@ static void FieldCameraAnm_SetAnimationCore(FieldCamera *camera, const FieldEvCa
         anim->frame = 0;
         anim->frames = frames;
         anim->flags = setup->flags;
-        camera->calcFunc = FieldCameraCalc_EvCamera;
-        anim->calcArg = NULL;
+        camera->calculationFunction = FieldCameraCalculation_EvCamera;
+        anim->calculationArg = NULL;
         anim->active = TRUE;
     }
 }
 
-void FieldCameraAnm_SetAnimation(FieldCamera *camera, const FieldEvCameraAnimationSetup *setup, u16 frames) {
+void FieldCameraAnim_SetAnimation(FieldCamera *camera, const FieldEvCameraAnimationSetup *setup, u16 frames) {
     if (camera) {
-        FieldCameraAnm_SetAnimationCore(camera, setup, frames);
+        FieldCameraAnim_SetAnimationCore(camera, setup, frames);
         FieldCamera_BackupCoords(camera, &camera->ev.start);
     }
 }
 
-void FieldCameraAnm_SetAnimationRealTime(FieldCamera *camera, const FieldEvCameraAnimationSetup *setup, u16 frames) {
+void FieldCameraAnim_SetAnimationRealTime(FieldCamera *camera, const FieldEvCameraAnimationSetup *setup, u16 frames) {
     if (camera) {
-        FieldCameraAnm_SetAnimationCore(camera, setup, frames);
+        FieldCameraAnim_SetAnimationCore(camera, setup, frames);
         FieldCamera_BackupCoordsRealTime(camera, &camera->ev.start);
     }
 }
 
-void FieldCameraAnm_SetReturnAnimation(FieldCamera *camera, const FieldEvCameraAnimationFlags *flags, u16 frames) {
+void FieldCameraAnim_SetReturnAnimation(FieldCamera *camera, const FieldEvCameraAnimationFlags *flags, u16 frames) {
     if (camera) {
         FieldCameraEvAnimation *anim = &camera->ev;
 
@@ -110,14 +112,14 @@ void FieldCameraAnm_SetReturnAnimation(FieldCamera *camera, const FieldEvCameraA
             anim->frame = 0;
             anim->frames = frames;
             anim->flags = *flags;
-            camera->calcFunc = FieldCameraCalc_EvCamera;
-            anim->calcArg = NULL;
+            camera->calculationFunction = FieldCameraCalculation_EvCamera;
+            anim->calculationArg = NULL;
             anim->active = TRUE;
         }
     }
 }
 
-void FieldCameraAnm_SetLoadDefaultsAnimation(FieldCamera *camera, u16 frames) {
+void FieldCameraAnim_SetLoadDefaultsAnimation(FieldCamera *camera, u16 frames) {
     FieldCameraDefaults defaults;
 
     if (camera) {
@@ -150,15 +152,15 @@ void FieldCameraAnm_SetLoadDefaultsAnimation(FieldCamera *camera, u16 frames) {
             anim->flags.animateYaw = TRUE;
             anim->flags.animateTargetDistance = TRUE;
             anim->flags.animateFOV = TRUE;
-            anim->flags.animateTargetPos = TRUE;
-            camera->calcFunc = FieldCameraCalc_EvCamera;
-            anim->calcArg = NULL;
+            anim->flags.animateTargetPosition = TRUE;
+            camera->calculationFunction = FieldCameraCalculation_EvCamera;
+            anim->calculationArg = NULL;
             anim->active = TRUE;
         }
     }
 }
 
-static void FieldCameraCalc_EvCamera(FieldCamera *camera, void *arg) {
+static void FieldCameraCalculation_EvCamera(FieldCamera *camera, void *arg) {
     FieldCameraEvAnimation *anim = &camera->ev;
 
     if (anim->active) {
@@ -169,34 +171,37 @@ static void FieldCameraCalc_EvCamera(FieldCamera *camera, void *arg) {
         start = &anim->start;
         end = &anim->end;
         if (anim->flags.animatePitch) {
-            camera->pitch = FieldCameraCalc_LerpAngle(&start->pitch, &end->pitch, anim->frames, anim->frame);
+            camera->pitch = FieldCameraCalculation_LerpAngle(&start->pitch, &end->pitch, anim->frames, anim->frame);
         }
         if (anim->flags.animateYaw) {
-            camera->yaw = FieldCameraCalc_LerpAngle(&start->yaw, &end->yaw, anim->frames, anim->frame);
+            camera->yaw = FieldCameraCalculation_LerpAngle(&start->yaw, &end->yaw, anim->frames, anim->frame);
         }
-        if (anim->flags.animateTargetPos) {
-            FieldCameraCalc_LerpVector(&start->targetPos, &end->targetPos, anim->frames, anim->frame, &camera->target);
+        if (anim->flags.animateTargetPosition) {
+            FieldCameraCalculation_LerpVector(&start->targetPos, &end->targetPos, anim->frames, anim->frame,
+                                              &camera->target);
         }
         if (anim->flags.animateFOV) {
-            camera->fov = FieldCameraCalc_LerpAngle(&start->fov, &end->fov, anim->frames, anim->frame);
+            camera->fov = FieldCameraCalculation_LerpAngle(&start->fov, &end->fov, anim->frames, anim->frame);
             GFL_G3DCameraPerspectiveSetFOVSin(camera->g3dCamera, FX_SinIdx(camera->fov));
             GFL_G3DCameraPerspectiveSetFOVCos(camera->g3dCamera, FX_CosIdx(camera->fov));
         }
         if (anim->flags.animateTargetDistance) {
-            camera->zoom = FieldCameraCalc_LerpScalar(&start->distance, &end->distance, anim->frames, anim->frame);
+            camera->zoom =
+                FieldCameraCalculation_LerpScalar(&start->distance, &end->distance, anim->frames, anim->frame);
         }
         if (anim->flags.animateExtraTranslation) {
-            FieldCameraCalc_LerpVector(&start->extraTranslation, &end->extraTranslation, anim->frames, anim->frame,
-                                       &camera->targetOffset);
+            FieldCameraCalculation_LerpVector(&start->extraTranslation, &end->extraTranslation, anim->frames,
+                                              anim->frame, &camera->targetOffset);
         }
         if (anim->frame >= anim->frames) {
             anim->active = FALSE;
-            FieldCamera_ClearAnimatorFunc(camera);
+            FieldCamera_ClearAnimatorFunction(camera);
         }
     }
 }
 
-static void FieldCameraCalc_LerpVector(const VecFx32 *from, const VecFx32 *to, u16 frames, u16 frame, VecFx32 *out) {
+static void FieldCameraCalculation_LerpVector(const VecFx32 *from, const VecFx32 *to, u16 frames, u16 frame,
+                                              VecFx32 *out) {
     if (!frames) {
         *out = *to;
         // BUG: Zero-frame interpolation falls through and can divide by zero.
@@ -204,12 +209,12 @@ static void FieldCameraCalc_LerpVector(const VecFx32 *from, const VecFx32 *to, u
         return;
 #endif
     }
-    out->x = FieldCameraCalc_LerpScalar(&from->x, &to->x, frames, frame);
-    out->y = FieldCameraCalc_LerpScalar(&from->y, &to->y, frames, frame);
-    out->z = FieldCameraCalc_LerpScalar(&from->z, &to->z, frames, frame);
+    out->x = FieldCameraCalculation_LerpScalar(&from->x, &to->x, frames, frame);
+    out->y = FieldCameraCalculation_LerpScalar(&from->y, &to->y, frames, frame);
+    out->z = FieldCameraCalculation_LerpScalar(&from->z, &to->z, frames, frame);
 }
 
-static s32 FieldCameraCalc_LerpScalar(const s32 *from, const s32 *to, s32 frames, s32 frame) {
+static s32 FieldCameraCalculation_LerpScalar(const s32 *from, const s32 *to, s32 frames, s32 frame) {
     s32 start = *from;
     s32 end = *to;
     s32 diff;
@@ -221,7 +226,7 @@ static s32 FieldCameraCalc_LerpScalar(const s32 *from, const s32 *to, s32 frames
     return start + diff * frame / frames;
 }
 
-static u16 FieldCameraCalc_LerpAngle(const u16 *from, const u16 *to, s32 frames, s32 frame) {
+static u16 FieldCameraCalculation_LerpAngle(const u16 *from, const u16 *to, s32 frames, s32 frame) {
     u16 start;
     u16 forward;
     u16 backward;
@@ -238,15 +243,15 @@ static u16 FieldCameraCalc_LerpAngle(const u16 *from, const u16 *to, s32 frames,
     return start - (u16)(backward * frame / frames);
 }
 
-static void FieldCamera_ClearAnimatorFunc(FieldCamera *camera) {
-    camera->calcFunc = NULL;
-    camera->ev.calcArg = NULL;
+static void FieldCamera_ClearAnimatorFunction(FieldCamera *camera) {
+    camera->calculationFunction = NULL;
+    camera->ev.calculationArg = NULL;
 }
 
 BOOL FieldCamera_IsAnimating(FieldCamera *camera) {
     FieldCameraEvAnimation *anim = &camera->ev;
 
-    if (camera->calcFunc && anim->active) {
+    if (camera->calculationFunction && anim->active) {
         return TRUE;
     }
     return FALSE;
@@ -328,7 +333,7 @@ static void FieldCameraAnimationController_SetupCameraBind(FieldCameraAnimationC
     FieldCamera *camera = controller->camera;
     const FieldCameraAnimation *animation = FieldCameraAnimationController_GetAnimation(controller);
 
-    if (Field_GetResolvedControllerTypeID(field) == FIELDMAP_CTRL_TYPE_NOGRID) {
+    if (Field_GetResolvedControllerTypeID(field) == FIELD_MAP_CONTROL_TYPE_NO_GRID) {
         FieldNoGridMapper_SetCameraAreaEnabled(Field_GetNoGridMapper(field), FALSE);
     }
     if (animation->releaseBind && FieldCamera_GetBind(controller->camera)) {
@@ -364,7 +369,7 @@ static void FieldCameraAnimationController_ResetCameraBind(FieldCameraAnimationC
         FieldCamera_SetBind(camera, controller->savedBind);
     }
     FieldCamera_ChangeTransformType(camera, controller->savedTransformType);
-    if (Field_GetResolvedControllerTypeID(field) == FIELDMAP_CTRL_TYPE_NOGRID) {
+    if (Field_GetResolvedControllerTypeID(field) == FIELD_MAP_CONTROL_TYPE_NO_GRID) {
         FieldNoGridMapper_SetCameraAreaEnabled(Field_GetNoGridMapper(field), TRUE);
     }
 }
@@ -434,7 +439,7 @@ static void FieldCameraAnimationController_SetupTasks(FieldCameraAnimationContro
     yawTask = FieldCameraMoveTaskYaw_Callback(field, frames, dst->yaw);
     zoomTask = FieldCameraMoveTaskZoom_Create(field, frames, dst->distance);
     targetTask = FieldCameraMoveTaskTarget_Create(field, frames, &animation->src.target, &dst->target);
-    offsetTask = FieldCameraMoveTaskTargetOffs_Create(field, frames, &dst->offset);
+    offsetTask = FieldCameraMoveTaskTargetOffset_Create(field, frames, &dst->offset);
     manager = Field_GetTaskManager(field);
     FieldTaskManager_AddTask(manager, pitchTask, 0);
     FieldTaskManager_AddTask(manager, yawTask, 0);

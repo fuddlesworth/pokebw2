@@ -59,7 +59,7 @@ typedef struct {
     GameSystem *gsys;
     GameData *gameData;
     Field *field;
-    FieldMsgBG *msgBGSys;
+    FieldMsgBG *messageBGSystem;
     MoneyWin *listWindow;
     MMSys *actorSystem;
     FieldMsgWin *msgWindow;
@@ -67,7 +67,7 @@ typedef struct {
     MsgData *msgData;
     WordSet *wordSet;
     PassPowerData *passPowerData;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     StrBuf *formatted;
 } PassPowerListWork;
 
@@ -146,19 +146,19 @@ static void PassPowerList_Init(PassPowerListWork *work, GameSystem *gsys, Field 
     work->field = field;
     work->gsys = gsys;
     work->gameData = GSYS_GetGameData(gsys);
-    work->msgBGSys = Field_GetMsgBGSys(work->field);
+    work->messageBGSystem = Field_GetMsgBGSys(work->field);
     work->actorSystem = Field_GetActorSystem(work->field);
     work->passPowerData = PassPowerData_Create(work->heapId);
     work->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10435, work->heapId);
     work->wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-    work->strbuf = GFL_StrBufCreate(129, work->heapId);
+    work->stringBuffer = GFL_StrBufCreate(129, work->heapId);
     work->formatted = GFL_StrBufCreate(129, work->heapId);
     DisableAllActorsMovement(work->actorSystem);
 }
 
 static void PassPowerList_Exit(PassPowerListWork *work) {
     GFL_StrBufFree(work->formatted);
-    GFL_StrBufFree(work->strbuf);
+    GFL_StrBufFree(work->stringBuffer);
     GFL_WordSetSystemFree(work->wordSet);
     GFL_MsgDataFree(work->msgData);
     PassPowerData_Free(work->passPowerData);
@@ -211,7 +211,7 @@ static GameEventReturnCode EventPassPowerList_Callback(GameEvent *event, u32 *st
 
     switch (*state) {
     case LIST_STEP_OPEN_MESSAGE:
-        work->msgWindow = MsgBGPrinter_CreateInfoSysWin(work->msgBGSys, work->msgData, 19);
+        work->msgWindow = MsgBGPrinter_CreateInfoSysWin(work->messageBGSystem, work->msgData, 19);
         MsgBGPrinter_InfoSysWinPrintMsg(work->msgWindow, 0, 0, 3);
         (*state)++;
         break;
@@ -222,7 +222,7 @@ static GameEventReturnCode EventPassPowerList_Callback(GameEvent *event, u32 *st
         }
         break;
     case LIST_STEP_SHOW_LIST:
-        work->listWindow = MsgBGPrinter_CreateInfoMsgWin(work->msgBGSys, work->msgData, 4, 1, 24, 22);
+        work->listWindow = MsgBGPrinter_CreateInfoMsgWin(work->messageBGSystem, work->msgData, 4, 1, 24, 22);
         MsgBGPrinter_ClearInfoMsgWin(work->listWindow);
         PassPowerList_Print(work);
         (*state)++;
@@ -263,9 +263,9 @@ static void PassPowerList_Print(PassPowerListWork *work) {
 
     // The High Link save is fetched and not used
     getHighLinkBlockAddress(GameData_GetSaveControl(work->gameData));
-    GFL_MsgDataLoadStrbuf(work->msgData, Global10435_Text_ActivePassPower, work->strbuf);
-    MsgBGPrinter_InfoMsgWinPrintStr(work->listWindow, 0, 0, work->strbuf);
-    GFL_MsgDataLoadStrbuf(work->msgData, Global10435_Text_Empty_3, work->strbuf);
+    GFL_MsgDataLoadStrbuf(work->msgData, Global10435_Text_ActivePassPower, work->stringBuffer);
+    MsgBGPrinter_InfoMsgWinPrintStr(work->listWindow, 0, 0, work->stringBuffer);
+    GFL_MsgDataLoadStrbuf(work->msgData, Global10435_Text_Empty_3, work->stringBuffer);
 
     for (effect = 0, count = 0; effect < PASS_POWER_EFFECT_COUNT; effect++) {
         order[effect] = effect;
@@ -288,6 +288,6 @@ static void PassPowerList_Print(PassPowerListWork *work) {
     }
 
     for (i = 0; i < count; i++) {
-        PassPowerList_PrintRow(work, work->strbuf, passPowers[order[i]], seconds[order[i]], i + 1);
+        PassPowerList_PrintRow(work, work->stringBuffer, passPowers[order[i]], seconds[order[i]], i + 1);
     }
 }

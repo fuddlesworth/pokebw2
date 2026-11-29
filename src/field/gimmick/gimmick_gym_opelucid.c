@@ -43,7 +43,7 @@
 // The statue models' animations: 4 plays while the statues move, 5 holds the pose of the state
 enum {
     ANM_MOVE = 4,
-    ANM_STATE,
+    ANIM_STATE,
 };
 
 // The tiers of the gym's state, from the entrance up to the Gym Leader
@@ -170,7 +170,7 @@ typedef struct {
     OpelucidGymWork *work;
     Field *field;
     EventWork *eventWork;
-    MMSys *mmSys;
+    MMSys *mmSystem;
     FieldExpObjSystem *expObj;
     u32 unk14;
     FieldPlayer *player;
@@ -454,7 +454,7 @@ static void GymOpelucid_StartMoveAnimations(OpelucidGymWork *work) {
     OpelucidGymObject *obj = &work->objects[0];
 
     FieldExpObj_SetAnm(obj->expObj, 0, obj->actor, ANM_MOVE, TRUE);
-    FieldExpObj_SetAnm(obj->expObj, 0, obj->actor, ANM_STATE, FALSE);
+    FieldExpObj_SetAnm(obj->expObj, 0, obj->actor, ANIM_STATE, FALSE);
 }
 
 // The first statue holds the pose of the stage that the state calls for
@@ -465,11 +465,11 @@ static void GymOpelucid_ShowState(OpelucidGymWork *work) {
     int stage;
 
     FieldExpObj_SetAnm(obj->expObj, 0, obj->actor, ANM_MOVE, FALSE);
-    FieldExpObj_SetAnm(obj->expObj, 0, obj->actor, ANM_STATE, TRUE);
+    FieldExpObj_SetAnm(obj->expObj, 0, obj->actor, ANIM_STATE, TRUE);
     tier = work->state->tier;
     column = work->state->column;
     stage = GymOpelucid_GetStage(work->eventWork, tier, column);
-    FieldExpObj_SetAnmFrame(obj->expObj, 0, obj->actor, ANM_STATE, FX32_CONST(stage));
+    FieldExpObj_SetAnmFrame(obj->expObj, 0, obj->actor, ANIM_STATE, FX32_CONST(stage));
 }
 
 static void GymOpelucid_PlacePlates(Field *field) {
@@ -703,7 +703,7 @@ static void GymOpelucid_StartMove(OpelucidGymMoveEvent *ev) {
 
     ev->player = Field_GetPlayer(ev->field);
     ev->expObj = ev->work->expObj;
-    ev->mmSys = GameData_GetMMSys(gameData);
+    ev->mmSystem = GameData_GetMMSys(gameData);
     ev->frame = 0;
     ev->soundStage = 0;
     GymOpelucid_StartMoveAnimations(ev->work);
@@ -724,7 +724,7 @@ static void GymOpelucid_StartMove(OpelucidGymMoveEvent *ev) {
         FieldExpObj_SetSceneFrameStep(mover->obj->expObj, 0, -FX32_ONE);
     }
     for (j = 0; j < sGymOpelucidActors[mover->object].animationCount; j++) {
-        if (j != ANM_STATE) {
+        if (j != ANIM_STATE) {
             OpelucidGymObject *obj = mover->obj;
             FieldExpObjAnm *anm;
             FieldExpObj_SetAnmFrame(obj->expObj, 0, obj->actor, j, FX32_CONST(mover->frame));
@@ -743,7 +743,7 @@ static void GymOpelucid_StartMove(OpelucidGymMoveEvent *ev) {
         mover->obj = &ev->work->objects[mover->object];
         mover->frameCount = GFL_G3DCurveGetFrameCount(mover->curve) - 1;
         mover->frame = mover->entry->start;
-        mover->actor = FindFieldActor(ev->mmSys, step->actorId1);
+        mover->actor = FindFieldActor(ev->mmSystem, step->actorId1);
         mover->done = FALSE;
         if (mover->entry->start < mover->entry->end) {
             mover->reverse = FALSE;
@@ -770,7 +770,7 @@ static void GymOpelucid_StartMove(OpelucidGymMoveEvent *ev) {
         mover->obj = NULL;
         mover->frameCount = GFL_G3DCurveGetFrameCount(mover->curve) - 1;
         mover->frame = mover->entry->start;
-        mover->actor = FindFieldActor(ev->mmSys, step->actorId2);
+        mover->actor = FindFieldActor(ev->mmSystem, step->actorId2);
         mover->done = FALSE;
         if (mover->entry->start < mover->entry->end) {
             mover->reverse = FALSE;
@@ -789,7 +789,7 @@ static void GymOpelucid_EndMove(OpelucidGymMoveEvent *ev) {
 
     for (i = 0; i < OBJECT_COUNT; i++) {
         OpelucidGymObject *obj = &ev->work->objects[i];
-        ev->state->frames[obj->actor] = FieldExpObj_GetAnmFrame(obj->expObj, 0, 0, 0);
+        ev->state->frames[obj->actor] = FieldExpObj_GetAnimFrame(obj->expObj, 0, 0, 0);
     }
     for (i = 0; i < MOVER_COUNT; i++) {
         if (ev->movers[i].curve != NULL) {
@@ -803,7 +803,7 @@ static void GymOpelucid_UpdatePlayerMover(OpelucidGymMoveEvent *ev) {
     OpelucidGymMover *mover = &ev->movers[0];
     int step;
 
-    FieldExpObj_GetAnmFrame(mover->obj->expObj, 0, 0, 0);
+    FieldExpObj_GetAnimFrame(mover->obj->expObj, 0, 0, 0);
     if (mover->done == 1) {
         for (j = 0; j < sGymOpelucidActors[mover->object].animationCount; j++) {
             FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(mover->obj->expObj, 0, mover->obj->actor, j);
@@ -818,7 +818,7 @@ static void GymOpelucid_UpdatePlayerMover(OpelucidGymMoveEvent *ev) {
             pos.x += sObjectOffsets[mover->object].x;
             pos.y += sObjectOffsets[mover->object].y;
             pos.z += sObjectOffsets[mover->object].z;
-            FieldPlayer_SetWPos(ev->player, &pos);
+            FieldPlayer_SetWPosition(ev->player, &pos);
             GymOpelucid_AdvanceMover(mover);
         }
     }
@@ -961,10 +961,10 @@ static void GymOpelucid_UpdateActorMover(OpelucidGymMover *mover) {
             pos.y += sObjectOffsets[mover->object].y;
             pos.z += sObjectOffsets[mover->object].z;
             if (mover->actor != NULL) {
-                SetActorWPosValue(mover->actor, &pos);
-                SetActorGPosX(mover->actor, (pos.x >> FX32_SHIFT) / 16);
-                SetActorGPosY(mover->actor, (pos.y >> FX32_SHIFT) / 16);
-                SetActorGPosZ(mover->actor, (pos.z >> FX32_SHIFT) / 16);
+                SetActorWPositionValue(mover->actor, &pos);
+                SetActorGPositionX(mover->actor, (pos.x >> FX32_SHIFT) / 16);
+                SetActorGPositionY(mover->actor, (pos.y >> FX32_SHIFT) / 16);
+                SetActorGPositionZ(mover->actor, (pos.z >> FX32_SHIFT) / 16);
             }
             GymOpelucid_AdvanceMover(mover);
         }
@@ -1004,7 +1004,7 @@ static GameEventReturnCode GymOpelucid_ButtonEventCallback(GameEvent *event, u32
     OpelucidGymButtonEvent *ev = data;
     OpelucidGymWork *work = ev->work;
     OpelucidGymObject *obj = &work->objects[0];
-    FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(obj->expObj, 0, obj->actor, ANM_STATE);
+    FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(obj->expObj, 0, obj->actor, ANIM_STATE);
 
     switch (*state) {
     case BUTTON_STEP_START: {
@@ -1013,12 +1013,12 @@ static GameEventReturnCode GymOpelucid_ButtonEventCallback(GameEvent *event, u32
         ev->frame = 0;
         GFL_SndSEPlay(SEQ_SE_SW_DRGGYM_07);
         FieldExpObj_SetAnm(obj->expObj, 0, obj->actor, ANM_MOVE, FALSE);
-        FieldExpObj_SetAnm(obj->expObj, 0, obj->actor, ANM_STATE, TRUE);
+        FieldExpObj_SetAnm(obj->expObj, 0, obj->actor, ANIM_STATE, TRUE);
         frame = FX32_CONST(9);
         if (ev->button != 0) {
             frame += FX32_CONST(20);
         }
-        FieldExpObj_SetAnmFrame(obj->expObj, 0, obj->actor, ANM_STATE, frame);
+        FieldExpObj_SetAnmFrame(obj->expObj, 0, obj->actor, ANIM_STATE, frame);
         FieldExpObjAnm_SetPaused(anm, FALSE);
         *state = BUTTON_STEP_PRESS;
         break;

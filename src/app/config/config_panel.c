@@ -320,7 +320,7 @@ typedef struct {
     PrintStream *stream;
     TCBExManager *tcbManager;
     BmpWin *window;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     u16 clearColor;
     u16 heapId;
     PrintWindow printWindow;
@@ -1034,7 +1034,7 @@ static void ConfigPanelMsg_Init(ConfigPanelMsg *msg, BmpWin *window, Font *font,
     msg->heapId = heapId;
     msg->font = font;
     msg->msgData = msgData;
-    msg->strbuf = GFL_StrBufCreate(255, heapId);
+    msg->stringBuffer = GFL_StrBufCreate(255, heapId);
     msg->tcbManager = tcbManager;
     msg->stream = NULL;
     msg->queue = queue;
@@ -1052,7 +1052,7 @@ static void ConfigPanelMsg_Exit(ConfigPanelMsg *msg) {
         PrintStream_Delete(msg->stream);
         msg->stream = NULL;
     }
-    GFL_StrBufFree(msg->strbuf);
+    GFL_StrBufFree(msg->stringBuffer);
     MI_CpuFill8(msg, 0, sizeof(ConfigPanelMsg));
 }
 
@@ -1063,16 +1063,16 @@ static void ConfigPanelMsg_Print(ConfigPanelMsg *msg, u32 msgId, s32 wait, BOOL 
 // Prints a message at once, or a character at a time with the wait
 static void ConfigPanelMsg_PrintFrom(ConfigPanelMsg *msg, MsgData *msgData, u32 msgId, s32 wait, BOOL stream) {
     GFL_BitmapFill(BmpWin_GetBitmap(msg->window), msg->clearColor);
-    GFL_MsgDataLoadStrbuf(msgData, msgId, msg->strbuf);
+    GFL_MsgDataLoadStrbuf(msgData, msgId, msg->stringBuffer);
     if (msg->stream != NULL) {
         PrintStream_Delete(msg->stream);
         msg->stream = NULL;
     }
     if (!stream) {
-        PrintWindow_PrintNoColor(&msg->printWindow, msg->queue, 0, 0, msg->strbuf, msg->font);
+        PrintWindow_PrintNoColor(&msg->printWindow, msg->queue, 0, 0, msg->stringBuffer, msg->font);
         msg->mode = MSG_MODE_QUEUE;
     } else {
-        msg->stream = PrintStream_Create(msg->window, 0, 0, msg->strbuf, msg->font, wait, msg->tcbManager, 0,
+        msg->stream = PrintStream_Create(msg->window, 0, 0, msg->stringBuffer, msg->font, wait, msg->tcbManager, 0,
                                          msg->heapId, msg->clearColor);
         msg->mode = MSG_MODE_STREAM;
     }

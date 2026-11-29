@@ -65,8 +65,8 @@ enum {
 #define STAGE_1_FRAMES 0x3c
 #define STAGE_2_FRAMES 0x78
 
-#define ANM_SPEED_CENTER_STEP 0x260
-#define ANM_SPEED_FAN_STEP 0x300
+#define ANIM_SPEED_CENTER_STEP 0x260
+#define ANIM_SPEED_FAN_STEP 0x300
 #define FAN_PITCH_STEP 0x10
 
 #define FORME_RIDING 5
@@ -83,7 +83,7 @@ typedef struct {
     fx32 speed;
     fx32 targetSpeed;
     FieldExpObjSystem *system;
-} AnmSpeed;
+} AnimSpeed;
 
 // How the fan ambience's pitch moves
 typedef struct {
@@ -103,8 +103,8 @@ typedef struct {
     int fadingIn[2];
     // 1 while the effects fade out
     int fadingOut;
-    AnmSpeed centerAnm;
-    AnmSpeed fanAnm;
+    AnimSpeed centerAnim;
+    AnimSpeed fanAnim;
     FanPitch fanPitch;
     FieldExpObjSystem *system;
     FieldPlayer *player;
@@ -225,7 +225,7 @@ typedef struct {
     int x;
     int y;
     int z;
-} TilePos;
+} TilePosition;
 
 static void MistraltonSave_SetStarted(MistraltonSave *save, int started);
 static int MistraltonSave_GetStarted(MistraltonSave *save);
@@ -250,10 +250,10 @@ static BOOL Mistralton_StopTrainerAhead(Field *field, FieldPlayer *player);
 static void Mistralton_LoadScene(MistraltonWork *work);
 static void Mistralton_FreeScene(MistraltonWork *work);
 static void Mistralton_StepAnimations(MistraltonWork *work);
-static void Mistralton_StepCenterAnm(AnmSpeed *anm);
-static BOOL Mistralton_IsCenterAnmDone(AnmSpeed *anm);
-static void Mistralton_StepFanAnm(AnmSpeed *anm);
-static BOOL Mistralton_IsFanAnmDone(AnmSpeed *anm);
+static void Mistralton_StepCenterAnim(AnimSpeed *anm);
+static BOOL Mistralton_IsCenterAnimDone(AnimSpeed *anm);
+static void Mistralton_StepFanAnim(AnimSpeed *anm);
+static BOOL Mistralton_IsFanAnimDone(AnimSpeed *anm);
 static void Mistralton_StepFanPitch(FanPitch *pitch, u16 frames);
 static void Mistralton_SetFanPitchTarget(FanPitch *pitch, u32 stage);
 
@@ -316,8 +316,8 @@ void GymMistralton_Init(Field *field) {
     work->player = Field_GetPlayer(field);
     work->sound = GameData_GetFieldSoundSystem(gameData);
     work->save = GimmickState_GetUserData(GameData_GetGimmickState(gameData), SAVE_SLOT);
-    work->centerAnm.system = work->system;
-    work->fanAnm.system = work->system;
+    work->centerAnim.system = work->system;
+    work->fanAnim.system = work->system;
     work->started = MistraltonSave_GetStarted(work->save);
     work->frames = MistraltonSave_GetFrames(work->save);
     Mistralton_ApplyFrames(work, work->frames);
@@ -456,7 +456,7 @@ static BOOL MistraltonLerpTask_Run(void *taskData) {
         vecfx_mul(&data->start, FX32_ONE - t, &fromStart);
         vecfx_mul(&data->end, t, &toEnd);
         VEC_Add(&fromStart, &toEnd, &pos);
-        SetActorWPosValue(data->actor, &pos);
+        SetActorWPositionValue(data->actor, &pos);
         CheckRecalcActorY(data->actor);
         if (data->duration <= data->frame) {
             return TRUE;
@@ -509,7 +509,7 @@ static BOOL MistraltonBobTask_Run(void *taskData) {
             offset.x = 0;
             offset.y = 0;
             offset.z = 0;
-            SetActorWPosOffset(data->actor, &offset);
+            SetActorWPositionOffset(data->actor, &offset);
             data->state++;
         } else {
             VecFx32 offset;
@@ -517,7 +517,7 @@ static BOOL MistraltonBobTask_Run(void *taskData) {
             offset.x = FX_SinCosTable_[(angle >> 4) * 2] * data->amplitude;
             offset.y = 0;
             offset.z = 0;
-            SetActorWPosOffset(data->actor, &offset);
+            SetActorWPositionOffset(data->actor, &offset);
         }
         break;
     case BOB_DONE:
@@ -532,10 +532,10 @@ static void Mistralton_ApplyFrames(MistraltonWork *work, u16 frames) {
     const fx32 fanSpeeds[4] = { FX32_CONST(2), FX32_CONST(5), FX32_CONST(11), FX32_CONST(15) };
 
     work->stage = stage;
-    work->centerAnm.speed = centerSpeeds[work->stage];
-    work->centerAnm.targetSpeed = centerSpeeds[work->stage];
-    work->fanAnm.speed = fanSpeeds[work->stage];
-    work->fanAnm.targetSpeed = fanSpeeds[work->stage];
+    work->centerAnim.speed = centerSpeeds[work->stage];
+    work->centerAnim.targetSpeed = centerSpeeds[work->stage];
+    work->fanAnim.speed = fanSpeeds[work->stage];
+    work->fanAnim.targetSpeed = fanSpeeds[work->stage];
     Mistralton_LoadScene(work);
     Mistralton_SetFanPitchTarget(&work->fanPitch, stage);
     work->fanPitch.pitch = work->fanPitch.targetPitch;
@@ -560,8 +560,8 @@ static void Mistralton_SetStage(Field *field, int stage) {
     u8 i;
 
     work->stage = stage;
-    work->centerAnm.targetSpeed = centerSpeeds[work->stage];
-    work->fanAnm.targetSpeed = fanSpeeds[work->stage];
+    work->centerAnim.targetSpeed = centerSpeeds[work->stage];
+    work->fanAnim.targetSpeed = fanSpeeds[work->stage];
     switch (work->stage) {
     case STAGE_SLOW:
         work->fadingOut = 1;
@@ -587,7 +587,7 @@ static void Mistralton_SetStage(Field *field, int stage) {
 
             FieldExpObj_SetActorHidden(work->system, SCENE, actor, FALSE);
             anm = FieldExpObj_GetAnmInfo(work->system, SCENE, actor, 0);
-            if (FieldExpObjAnm_IsPaused(anm) == TRUE) {
+            if (FieldExpObjAnim_IsPaused(anm) == TRUE) {
                 FieldExpObj_SetAnmFrame(work->system, SCENE, actor, 0, 0);
                 FieldExpObjAnm_SetPaused(anm, FALSE);
             }
@@ -648,7 +648,7 @@ static GameEventReturnCode MistraltonTravelEvent_Run(GameEvent *event, u32 *stat
     switch (*state) {
     case TRAVEL_BUBBLE:
         if (FldAct_CheckAcmdEnd(data->actor)) {
-            FldAct_SetAcmd(data->actor, ACMD_EMOTION_BUBBLE);
+            FldAct_SetAcmd(data->actor, ACTION_COMMAND_EMOTION_BUBBLE);
             GFL_SndSEPlay(SEQ_SE_GYM_H07);
             *state = TRAVEL_WAIT_SOUND;
         }
@@ -662,7 +662,7 @@ static GameEventReturnCode MistraltonTravelEvent_Run(GameEvent *event, u32 *stat
     case TRAVEL_SPIN:
         if (FldAct_CheckAcmdEnd(data->actor)) {
             dir = (s32)FieldPlayer_GetFaceDir(data->player) % 4;
-            FldAct_SetAcmd(data->actor, ACMD_STAY_WALK_4F + dir);
+            FldAct_SetAcmd(data->actor, ACTION_COMMAND_STAY_WALK_4F + dir);
             data->turns++;
             if (data->turns >= 4) {
                 *state = TRAVEL_LAUNCH;
@@ -779,7 +779,7 @@ static GameEventReturnCode MistraltonBumpEvent_Run(GameEvent *event, u32 *state,
     switch (*state) {
     case BUMP_BUBBLE:
         if (FldAct_CheckAcmdEnd(data->actor)) {
-            FldAct_SetAcmd(data->actor, ACMD_EMOTION_BUBBLE);
+            FldAct_SetAcmd(data->actor, ACTION_COMMAND_EMOTION_BUBBLE);
             GFL_SndSEPlay(SEQ_SE_GYM_H07);
             *state = BUMP_WAIT_SOUND;
         }
@@ -851,15 +851,15 @@ static GameEventReturnCode MistraltonCannonEvent_Run(GameEvent *event, u32 *stat
     work = Field_GetGimmickWorkBlock(data->field, WORK_BLOCK);
     switch (*state) {
     case CANNON_SLOW_EFFECTS:
-        FieldExpObjAnm_SetFrameStep(FieldExpObj_GetAnmInfo(work->system, SCENE, ACTOR_EFFECT_FIRST + 1, 0),
-                                    FX32_CONST(1.5));
-        FieldExpObjAnm_SetFrameStep(FieldExpObj_GetAnmInfo(work->system, SCENE, ACTOR_EFFECT_FIRST + 2, 0),
-                                    FX32_CONST(1.5));
+        FieldExpObjAnim_SetFrameStep(FieldExpObj_GetAnmInfo(work->system, SCENE, ACTOR_EFFECT_FIRST + 1, 0),
+                                     FX32_CONST(1.5));
+        FieldExpObjAnim_SetFrameStep(FieldExpObj_GetAnmInfo(work->system, SCENE, ACTOR_EFFECT_FIRST + 2, 0),
+                                     FX32_CONST(1.5));
         *state = CANNON_BUBBLE;
         break;
     case CANNON_BUBBLE:
         if (FldAct_CheckAcmdEnd(data->actor)) {
-            FldAct_SetAcmd(data->actor, ACMD_EMOTION_BUBBLE);
+            FldAct_SetAcmd(data->actor, ACTION_COMMAND_EMOTION_BUBBLE);
             GFL_SndSEPlay(SEQ_SE_GYM_H07);
             *state = CANNON_WAIT_SOUND;
         }
@@ -885,7 +885,8 @@ static GameEventReturnCode MistraltonCannonEvent_Run(GameEvent *event, u32 *stat
         break;
     }
     case CANNON_WAIT_SPEED:
-        if (Mistralton_IsCenterAnmDone(&work->centerAnm) == TRUE && Mistralton_IsFanAnmDone(&work->fanAnm) == TRUE) {
+        if (Mistralton_IsCenterAnimDone(&work->centerAnim) == TRUE &&
+            Mistralton_IsFanAnimDone(&work->fanAnim) == TRUE) {
             *state = CANNON_SPIN;
         }
         break;
@@ -893,7 +894,7 @@ static GameEventReturnCode MistraltonCannonEvent_Run(GameEvent *event, u32 *stat
         if (FldAct_CheckAcmdEnd(data->actor)) {
             u16 dir = (s32)FieldPlayer_GetFaceDir(data->player) % 4;
 
-            FldAct_SetAcmd(data->actor, ACMD_STAY_WALK_4F + dir);
+            FldAct_SetAcmd(data->actor, ACTION_COMMAND_STAY_WALK_4F + dir);
             data->turns++;
             if (FieldTaskManager_IsIdle(Field_GetTaskManager(data->field)) && data->turns >= 4) {
                 *state = CANNON_LAUNCH;
@@ -935,7 +936,7 @@ static GameEventReturnCode MistraltonCannonEvent_Run(GameEvent *event, u32 *stat
         FieldPlayer_GetGPos(data->player, &x, &y, &z);
         if (z == 26) {
             anm = FieldExpObj_GetAnmInfo(work->system, SCENE, ACTOR_DOOR_FIRST, 0);
-            if (FieldExpObjAnm_IsPaused(anm) == TRUE) {
+            if (FieldExpObjAnim_IsPaused(anm) == TRUE) {
                 FieldExpObj_SetAnmFrame(work->system, SCENE, ACTOR_DOOR_FIRST, 0, 0);
                 FieldExpObjAnm_SetPaused(anm, FALSE);
                 GFL_SndSEPlay(SEQ_SE_GYM_H06);
@@ -943,7 +944,7 @@ static GameEventReturnCode MistraltonCannonEvent_Run(GameEvent *event, u32 *stat
         }
         if (z == 36) {
             anm = FieldExpObj_GetAnmInfo(work->system, SCENE, ACTOR_DOOR_FIRST + 1, 0);
-            if (FieldExpObjAnm_IsPaused(anm) == TRUE) {
+            if (FieldExpObjAnim_IsPaused(anm) == TRUE) {
                 FieldExpObj_SetAnmFrame(work->system, SCENE, ACTOR_DOOR_FIRST + 1, 0, 0);
                 FieldExpObjAnm_SetPaused(anm, FALSE);
                 GFL_SndSEPlay(SEQ_SE_GYM_H06);
@@ -1020,7 +1021,8 @@ static GameEventReturnCode MistraltonTriggerEvent_Run(GameEvent *event, u32 *sta
         *state = TRIGGER_WAIT_SPEED;
         break;
     case TRIGGER_WAIT_SPEED:
-        if (Mistralton_IsCenterAnmDone(&work->centerAnm) == TRUE && Mistralton_IsFanAnmDone(&work->fanAnm) == TRUE) {
+        if (Mistralton_IsCenterAnimDone(&work->centerAnim) == TRUE &&
+            Mistralton_IsFanAnimDone(&work->fanAnim) == TRUE) {
             *state = TRIGGER_LAUNCH;
         }
         break;
@@ -1084,7 +1086,7 @@ static GameEventReturnCode MistraltonTriggerEvent_Run(GameEvent *event, u32 *sta
 
         ClearActorFlag(data->actor, 0x200);
         CopyActorWPos(data->actor, &pos);
-        SetActorWPosAll(data->actor, &pos, TRUE);
+        SetActorWPositionAll(data->actor, &pos, TRUE);
         GFL_SndPlayerStop(GFL_SndSeqGetPlayerIndex(SEQ_SE_GYM_H05));
         GFL_SndPlayerStop(GFL_SndSeqGetPlayerIndex(SEQ_SE_GYM_H07));
         return GAMEEVENT_DONE;
@@ -1149,10 +1151,10 @@ static void Mistralton_LoadScene(MistraltonWork *work) {
     FieldExpObj_SetAnm(work->system, SCENE, ACTOR_CENTER, 0, TRUE);
     FieldExpObjAnm_SetLooped(anm, TRUE);
     FieldExpObjAnm_SetPaused(anm, FALSE);
-    FieldExpObjAnm_SetFrameStep(anm, work->centerAnm.speed);
+    FieldExpObjAnim_SetFrameStep(anm, work->centerAnim.speed);
 
     {
-        const TilePos fanPositions[FAN_COUNT] = {
+        const TilePosition fanPositions[FAN_COUNT] = {
             { 10, 0, 8 }, { 12, 0, 8 },  { 1, 0, 13 },  { 12, 0, 17 }, { 21, 0, 18 }, { 7, 0, 20 },
             { 1, 0, 22 }, { 19, 0, 25 }, { 6, 0, 26 },  { 16, 0, 27 }, { 4, 0, 28 },  { 21, 0, 33 },
             { 3, 0, 34 }, { 1, 0, 41 },  { 21, 0, 41 }, { 9, 0, 42 },  { 13, 0, 42 },
@@ -1172,12 +1174,12 @@ static void Mistralton_LoadScene(MistraltonWork *work) {
             FieldExpObj_SetAnm(work->system, SCENE, actor, 0, TRUE);
             FieldExpObjAnm_SetLooped(anm, TRUE);
             FieldExpObjAnm_SetPaused(anm, FALSE);
-            FieldExpObjAnm_SetFrameStep(anm, work->fanAnm.speed);
+            FieldExpObjAnim_SetFrameStep(anm, work->fanAnim.speed);
         }
     }
 
     {
-        const TilePos doorPositions[DOOR_COUNT] = { { 11, 0, 26 }, { 11, 0, 36 } };
+        const TilePosition doorPositions[DOOR_COUNT] = { { 11, 0, 26 }, { 11, 0, 36 } };
 
         for (j = 0; j < DOOR_COUNT; j++) {
             SRTMatrix *matrix;
@@ -1221,57 +1223,58 @@ static void Mistralton_FreeScene(MistraltonWork *work) {
 }
 
 static void Mistralton_StepAnimations(MistraltonWork *work) {
-    Mistralton_StepCenterAnm(&work->centerAnm);
-    Mistralton_StepFanAnm(&work->fanAnm);
+    Mistralton_StepCenterAnim(&work->centerAnim);
+    Mistralton_StepFanAnim(&work->fanAnim);
     FieldExpObj_StepAllAnimations(work->system);
 }
 
-static void Mistralton_StepCenterAnm(AnmSpeed *anm) {
+static void Mistralton_StepCenterAnim(AnimSpeed *anm) {
     if (anm->speed != anm->targetSpeed) {
         if (anm->speed < anm->targetSpeed) {
-            anm->speed += ANM_SPEED_CENTER_STEP;
+            anm->speed += ANIM_SPEED_CENTER_STEP;
             if (anm->speed > anm->targetSpeed) {
                 anm->speed = anm->targetSpeed;
             }
         } else {
-            anm->speed -= ANM_SPEED_CENTER_STEP;
+            anm->speed -= ANIM_SPEED_CENTER_STEP;
             if (anm->speed < anm->targetSpeed) {
                 anm->speed = anm->targetSpeed;
             }
         }
-        FieldExpObjAnm_SetFrameStep(FieldExpObj_GetAnmInfo(anm->system, SCENE, ACTOR_CENTER, 0), anm->speed);
+        FieldExpObjAnim_SetFrameStep(FieldExpObj_GetAnmInfo(anm->system, SCENE, ACTOR_CENTER, 0), anm->speed);
     }
 }
 
-static BOOL Mistralton_IsCenterAnmDone(AnmSpeed *anm) {
+static BOOL Mistralton_IsCenterAnimDone(AnimSpeed *anm) {
     if (anm->speed == anm->targetSpeed) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void Mistralton_StepFanAnm(AnmSpeed *anm) {
+static void Mistralton_StepFanAnim(AnimSpeed *anm) {
     u8 i;
 
     if (anm->speed != anm->targetSpeed) {
         if (anm->speed < anm->targetSpeed) {
-            anm->speed += ANM_SPEED_FAN_STEP;
+            anm->speed += ANIM_SPEED_FAN_STEP;
             if (anm->speed > anm->targetSpeed) {
                 anm->speed = anm->targetSpeed;
             }
         } else {
-            anm->speed -= ANM_SPEED_FAN_STEP;
+            anm->speed -= ANIM_SPEED_FAN_STEP;
             if (anm->speed < anm->targetSpeed) {
                 anm->speed = anm->targetSpeed;
             }
         }
         for (i = 0; i < FAN_COUNT; i++) {
-            FieldExpObjAnm_SetFrameStep(FieldExpObj_GetAnmInfo(anm->system, SCENE, ACTOR_FAN_FIRST + i, 0), anm->speed);
+            FieldExpObjAnim_SetFrameStep(FieldExpObj_GetAnmInfo(anm->system, SCENE, ACTOR_FAN_FIRST + i, 0),
+                                         anm->speed);
         }
     }
 }
 
-static BOOL Mistralton_IsFanAnmDone(AnmSpeed *anm) {
+static BOOL Mistralton_IsFanAnimDone(AnimSpeed *anm) {
     if (anm->speed == anm->targetSpeed) {
         return TRUE;
     }

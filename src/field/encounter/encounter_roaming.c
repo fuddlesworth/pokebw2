@@ -21,11 +21,11 @@ typedef struct {
     u8 indices[4];
 } RoamingZoneGroup;
 
-BOOL EncData_Load(EncData *encData, ArcTool *arc, u16 zoneId, u8 season) {
+BOOL EncounterData_Load(EncData *encounterData, ArcTool *arc, u16 zoneId, u8 season) {
     u32 fileId;
     u32 count;
 
-    MI_CpuFill8(encData, 0, sizeof(EncData));
+    MI_CpuFill8(encounterData, 0, sizeof(EncData));
     fileId = GetZoneEncID(zoneId);
     if (fileId == 0x1fff) {
         return FALSE;
@@ -37,14 +37,14 @@ BOOL EncData_Load(EncData *encData, ArcTool *arc, u16 zoneId, u8 season) {
     if (count == 1) {
         season = 0;
     }
-    GFL_ArcToolReadRange(arc, fileId, season * sizeof(EncData), sizeof(EncData), encData);
-    encData->fishingEnable = TRUE;
+    GFL_ArcToolReadRange(arc, fileId, season * sizeof(EncData), sizeof(EncData), encounterData);
+    encounterData->fishingEnable = TRUE;
     return TRUE;
 }
 
 EncountState *EncountState_Create(HeapID heapId) {
     EncountState *state = GFL_HeapAllocate(heapId, sizeof(EncountState), TRUE, "field_encount_st.c", 0x2d);
-    EncountState_SetTerrain(state, 0xff);
+    EncounterState_SetTerrain(state, 0xff);
     return state;
 }
 
@@ -52,17 +52,17 @@ void EncountState_Free(EncountState *state) {
     GFL_HeapFree(state);
 }
 
-void GameData_LoadEncountZone(GameData *gameData, Field *field) {
+void GameData_LoadEncounterZone(GameData *gameData, Field *field) {
     EncountSystem *system = Field_GetEncountSystem(field);
     FieldPlayer *player;
     EncountState *state;
     u32 terrain;
 
     player = Field_GetPlayer(field);
-    EffectEncount_LoadSetting(system, system->effectEncountState);
+    EffectEncounter_LoadSetting(system, system->effectEncounterState);
     state = GameData_GetEncountState(gameData);
     terrain = FieldPlayer_GetTileTypeUnder(player);
-    EncountState_SetTerrain(state, terrain);
+    EncounterState_SetTerrain(state, terrain);
 }
 
 void GameData_ResetPhenomenonSteps(GameData *gameData) {
@@ -74,18 +74,18 @@ void GameData_InitEncountTerrain(GameData *gameData, Field *field) {
     FieldPlayer *player = Field_GetPlayer(field);
     EncountState *state = GameData_GetEncountState(gameData);
     u32 terrain = FieldPlayer_GetTileTypeUnder(player);
-    EncountState_SetTerrain(state, terrain);
+    EncounterState_SetTerrain(state, terrain);
 }
 
-void EncountState_SetTerrain(EncountState *state, u32 terrain) {
+void EncounterState_SetTerrain(EncountState *state, u32 terrain) {
     state->terrain = terrain;
     state->rateStepCounter = 0;
-    state->encountRate = 1;
+    state->encounterRate = 1;
     state->rateBlockCounter = 0;
     state->rateStepIncrement = 0;
 }
 
-void Encount_OnZoneChange(GameData *gameData) {
+void Encounter_OnZoneChange(GameData *gameData) {
 }
 
 // The routes a roaming Pokémon moves between, by EncountSave's zone clock, and none for the last
@@ -95,7 +95,7 @@ static const u16 ROAMING_POKEMON_ZONES[17] = {
     ZONE_ROUTE_14, ZONE_ROUTE_15, ZONE_ROUTE_16, ZONE_ROUTE_18, 0xffff,
 };
 
-u16 EncountSave_GetRoamingPkmZone(EncountSave *save, u8 slot) {
+u16 EncounterSave_GetRoamingPkmZone(EncountSave *save, u8 slot) {
     u32 clock = EncountSave_GetRoamingPkmZoneClock(save, slot);
     if (clock > 16) {
         return ZONE_ROUTE_2;
@@ -103,18 +103,18 @@ u16 EncountSave_GetRoamingPkmZone(EncountSave *save, u8 slot) {
     return ROAMING_POKEMON_ZONES[clock];
 }
 
-u32 EncountSave_HasActiveEntry(EncountSave *save) {
+u32 EncounterSave_HasActiveEntry(EncountSave *save) {
     return 0;
 }
 
-void EncountSave_SpawnEntry(GameData *gameData, u8 slot) {
+void EncounterSave_SpawnEntry(GameData *gameData, u8 slot) {
     // Nothing reads these groups, so which of the empty functions held them is a guess
     static const RoamingZoneGroup sRoamingZoneGroups[5] = {
         { 3, { 0, 1, 15 } }, { 3, { 2, 3, 14 } }, { 3, { 4, 5, 6 } }, { 3, { 7, 8, 9 } }, { 4, { 10, 11, 12, 13 } },
     };
 }
 
-void EncountSave_SpawnPendingEntries(GameData *gameData) {
+void EncounterSave_SpawnPendingEntries(GameData *gameData) {
 }
 
 u32 GetDefaultWeatherValue(GameData *gameData, u16 zoneId) {

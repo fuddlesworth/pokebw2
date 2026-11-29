@@ -5,8 +5,8 @@
 #include "field/map/map_attribute.h"
 #include "field/map/map_g3d_mapper.h"
 
-static BOOL MapTile_IsNormalTallGrassSingleBtl(u32 tileClass);
-static BOOL MapTile_IsTallGrassSingleBtl(u32 tileClass);
+static BOOL MapTile_IsNormalTallGrassSingleBattle(u32 tileClass);
+static BOOL MapTile_IsTallGrassSingleBattle(u32 tileClass);
 static BOOL MapTile_IsSandD(u32 tileClass);
 
 // The battle terrain of each tile class
@@ -53,7 +53,7 @@ static const u8 TILE_CLASS_BATTLE_TERRAINS[40][2] = {
     { TILE_CLASS_CATWALK, 1 },
 };
 
-u32 GetTileTypeAtPos(FieldG3DMapper *mapper, const VecFx32 *position) {
+u32 GetTileTypeAtPosition(FieldG3DMapper *mapper, const VecFx32 *position) {
     MapTerrainBuf terrain;
 
     if (FieldG3DMapper_GetTerrain(mapper, position, &terrain) == TRUE) {
@@ -228,14 +228,14 @@ BOOL MapTile_IsAssortmentC(u32 tileClass) {
     return FALSE;
 }
 
-static BOOL MapTile_IsNormalTallGrassSingleBtl(u32 tileClass) {
+static BOOL MapTile_IsNormalTallGrassSingleBattle(u32 tileClass) {
     if (tileClass == TILE_CLASS_GRASS || tileClass == TILE_CLASS_GRASS_C || tileClass == TILE_CLASS_GRASS_B) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL MapTile_IsNormalTallGrassDoubleBtl(u32 tileClass) {
+BOOL MapTile_IsNormalTallGrassDoubleBattle(u32 tileClass) {
     if (tileClass == TILE_CLASS_GRASS_DOUBLE || tileClass == TILE_CLASS_GRASS_DOUBLE_C ||
         tileClass == TILE_CLASS_GRASS_DOUBLE_B) {
         return TRUE;
@@ -243,38 +243,38 @@ BOOL MapTile_IsNormalTallGrassDoubleBtl(u32 tileClass) {
     return FALSE;
 }
 
-BOOL MapTile_IsReallyTallGrassSingleBtl(u32 tileClass) {
+BOOL MapTile_IsReallyTallGrassSingleBattle(u32 tileClass) {
     if (tileClass == TILE_CLASS_REALLY_TALL_GRASS) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL MapTile_IsReallyTallGrassDoubleBtl(u32 tileClass) {
+BOOL MapTile_IsReallyTallGrassDoubleBattle(u32 tileClass) {
     if (tileClass == TILE_CLASS_REALLY_TALL_GRASS_DOUBLE) {
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL MapTile_IsTallGrassSingleBtl(u32 tileClass) {
-    if (MapTile_IsNormalTallGrassSingleBtl(tileClass) == TRUE ||
-        MapTile_IsReallyTallGrassSingleBtl(tileClass) == TRUE) {
+static BOOL MapTile_IsTallGrassSingleBattle(u32 tileClass) {
+    if (MapTile_IsNormalTallGrassSingleBattle(tileClass) == TRUE ||
+        MapTile_IsReallyTallGrassSingleBattle(tileClass) == TRUE) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL MapTile_IsTallGrassDoubleBtl(u32 tileClass) {
-    if (MapTile_IsNormalTallGrassDoubleBtl(tileClass) == TRUE ||
-        MapTile_IsReallyTallGrassDoubleBtl(tileClass) == TRUE) {
+BOOL MapTile_IsTallGrassDoubleBattle(u32 tileClass) {
+    if (MapTile_IsNormalTallGrassDoubleBattle(tileClass) == TRUE ||
+        MapTile_IsReallyTallGrassDoubleBattle(tileClass) == TRUE) {
         return TRUE;
     }
     return FALSE;
 }
 
 BOOL MapTile_IsTallGrass(u32 tileClass) {
-    if (MapTile_IsTallGrassSingleBtl(tileClass) == TRUE || MapTile_IsTallGrassDoubleBtl(tileClass) == TRUE) {
+    if (MapTile_IsTallGrassSingleBattle(tileClass) == TRUE || MapTile_IsTallGrassDoubleBattle(tileClass) == TRUE) {
         return TRUE;
     }
     return FALSE;
@@ -534,33 +534,33 @@ u32 MapTile_GetEncounterEffectKind(u32 tileType) {
     u16 flags = tileType >> 16;
 
     if (tileClass == TILE_CLASS_BRIDGE) {
-        return ENCOUNT_EFFECT_FLYING_SHADOW;
+        return ENCOUNTER_EFFECT_FLYING_SHADOW;
     }
-    if (!(flags & TILE_FLAG_ENCOUNT)) {
-        return ENCOUNT_EFFECT_NONE;
+    if (!(flags & TILE_FLAG_ENCOUNTER)) {
+        return ENCOUNTER_EFFECT_NONE;
     }
     switch (tileClass) {
     case TILE_CLASS_GRASS:
-        return ENCOUNT_EFFECT_GRASS;
+        return ENCOUNTER_EFFECT_GRASS;
     case TILE_CLASS_GRASS_B:
-        return ENCOUNT_EFFECT_GRASS_B;
+        return ENCOUNTER_EFFECT_GRASS_B;
     case TILE_CLASS_GRASS_C:
-        return ENCOUNT_EFFECT_GRASS_C;
+        return ENCOUNTER_EFFECT_GRASS_C;
     case TILE_CLASS_REALLY_TALL_GRASS:
-        return ENCOUNT_EFFECT_REALLY_TALL_GRASS;
+        return ENCOUNTER_EFFECT_REALLY_TALL_GRASS;
     case TILE_CLASS_CAVE:
-        return ENCOUNT_EFFECT_DUST_CLOUD;
+        return ENCOUNTER_EFFECT_DUST_CLOUD;
     case TILE_CLASS_WATER_3D:
-        return ENCOUNT_EFFECT_WATER_0;
+        return ENCOUNTER_EFFECT_WATER_0;
     case TILE_CLASS_WATER:
     case TILE_CLASS_WATER_43:
-        return ENCOUNT_EFFECT_WATER_1;
+        return ENCOUNTER_EFFECT_WATER_1;
     default:
-        return ENCOUNT_EFFECT_NONE;
+        return ENCOUNTER_EFFECT_NONE;
     }
 }
 
-u32 GetTileEncountType(u32 tileClass) {
+u32 GetTileEncounterType(u32 tileClass) {
     u32 i;
 
     for (i = 0; i < NELEMS(TILE_CLASS_BATTLE_TERRAINS); i++) {

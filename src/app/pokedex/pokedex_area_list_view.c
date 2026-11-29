@@ -741,7 +741,7 @@ BOOL PokedexAreaListView_IsPrinted(PokedexAreaListView *view) {
     return view->printed;
 }
 
-void PokedexAreaListView_Print(u32 window, StrBuf *strbuf, PokedexAreaListView *view, s16 x, s16 y, u16 width,
+void PokedexAreaListView_Print(u32 window, StrBuf *stringBuffer, PokedexAreaListView *view, s16 x, s16 y, u16 width,
                                u16 height, u16 color) {
     BmpWin *bmpWin;
 
@@ -754,7 +754,7 @@ void PokedexAreaListView_Print(u32 window, StrBuf *strbuf, PokedexAreaListView *
         break;
     }
     GFL_BitmapFillArea(BmpWin_GetBitmap(bmpWin), x, y, width, height, 0);
-    PrintWindow_Print(&view->printWindows[window], view->printQueue, x, y, strbuf, view->font, color);
+    PrintWindow_Print(&view->printWindows[window], view->printQueue, x, y, stringBuffer, view->font, color);
 }
 
 static void PokedexAreaListView_Blink(PokedexAreaListView *view) {

@@ -293,6 +293,6 @@ static BOOL GimmickGC6_HoverTask(void *data) {
     offset.x = 0;
     offset.y = sin * 3 + FX32_CONST(13.5);
     offset.z = 0;
-    SetActorWPosOffset(hover->actor, &offset);
+    SetActorWPositionOffset(hover->actor, &offset);
     return FALSE;
 }

@@ -39,7 +39,7 @@ enum {
 };
 
 // A beacon's type, GameBeacon.type. Types 0, 1, 0x12, 0x18, 0x32, 0x3c and 0x3d were named from the code; the rest
-// are ours from the message each type shows: BeaconView_GetTypeMsgId gives types 1 to 59 game_beacon.txt's
+// are ours from the message each type shows: BeaconView_GetTypeMessageId gives types 1 to 59 game_beacon.txt's
 // GameBeacon_Text_Nearby plus the type - 1, and a mission's GameBeacon_Text_Nearby itself. A type from
 // GAME_BEACON_TYPE_MISSION on is a Funfest mission's (GameBeacon_IsMissionType), and the mission's log takes the type
 // minus 0x3a as its kind (FestMissionLog_GetKind), whose message funfest_mission_view.txt has.

@@ -16,7 +16,7 @@
 #include "system/save_data/save_data_box.h"
 #include "system/save_data/save_data_pokedex.h"
 
-BOOL Scrcmd_DayCare_DayCareCheckSpawnFlag(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_DayCare_DayCareCheckSpawnFlag(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     DayCare *dayCare = Field_GetDayCare(GSYS_GetField(gsys));
@@ -24,7 +24,7 @@ BOOL Scrcmd_DayCare_DayCareCheckSpawnFlag(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_DayCare_DayCareBreed(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_DayCare_DayCareBreed(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     PokeParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
     DayCare *dayCare = Field_GetDayCare(GSYS_GetField(gsys));
@@ -32,14 +32,14 @@ BOOL Scrcmd_DayCare_DayCareBreed(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_DayCare_DayCareResetSeed(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_DayCare_DayCareResetSeed(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     DayCare *dayCare = Field_GetDayCare(GSYS_GetField(gsys));
     DayCare_CheckResetSeed(dayCare);
     return FALSE;
 }
 
-BOOL Scrcmd_DayCare_DayCareCallPokeSelect(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_DayCare_DayCareCallPokemonSelect(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     u16 *result = ScriptReadVar(vm, env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
@@ -47,11 +47,11 @@ BOOL Scrcmd_DayCare_DayCareCallPokeSelect(VM *vm, FieldScriptEnv *env) {
     Field *field = GSYS_GetField(gsys);
     GameData_GetParty(gameData);
     getDaycareBlockAddress(GameData_GetSaveControl(gameData));
-    ScriptWork_CallEvent(work, EventDayCarePokeSelect_Create(gsys, field, result));
+    ScriptWork_CallEvent(work, EventDayCarePokemonSelect_Create(gsys, field, result));
     return TRUE;
 }
 
-BOOL Scrcmd_DayCare_DayCareDeposit(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_DayCare_DayCareDeposit(VM *vm, FieldScriptEnv *env) {
     u16 slot = ScriptReadAny(vm, env);
     PokeParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
@@ -60,7 +60,7 @@ BOOL Scrcmd_DayCare_DayCareDeposit(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_DayCare_DayCareWithdraw(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_DayCare_DayCareWithdraw(VM *vm, FieldScriptEnv *env) {
     u16 slot = ScriptReadAny(vm, env);
     PokeParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
@@ -69,7 +69,7 @@ BOOL Scrcmd_DayCare_DayCareWithdraw(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_DayCare_DayCareGetPkmCount(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_DayCare_DayCareGetPkmCount(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     DayCare *dayCare = Field_GetDayCare(GSYS_GetField(gsys));
@@ -77,15 +77,15 @@ BOOL Scrcmd_DayCare_DayCareGetPkmCount(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_DayCare_DayCareCalcEggSpawnChance(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_DayCare_DayCareCalculationEggSpawnChance(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     DayCare *dayCare = Field_GetDayCare(GSYS_GetField(gsys));
-    *result = DayCare_CalcEggSpawnChance(dayCare);
+    *result = DayCare_CalculationEggSpawnChance(dayCare);
     return FALSE;
 }
 
-BOOL Scrcmd_DayCare_DayCareGetSpecies(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_DayCare_DayCareGetSpecies(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     u16 slot = ScriptReadAny(vm, env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
@@ -95,7 +95,7 @@ BOOL Scrcmd_DayCare_DayCareGetSpecies(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_DayCare_DayCareGetForme(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_DayCare_DayCareGetForme(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     u16 slot = ScriptReadAny(vm, env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
@@ -105,7 +105,7 @@ BOOL Scrcmd_DayCare_DayCareGetForme(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_DayCare_DayCareGetSex(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_DayCare_DayCareGetSex(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     u16 slot = ScriptReadAny(vm, env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
@@ -115,36 +115,36 @@ BOOL Scrcmd_DayCare_DayCareGetSex(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_DayCare_DayCareCalcNewLevel(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_DayCare_DayCareCalculationNewLevel(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     u16 slot = ScriptReadAny(vm, env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     DayCare *dayCare = Field_GetDayCare(GSYS_GetField(gsys));
-    *result = DayCare_CalcNewLevel(dayCare, slot);
+    *result = DayCare_CalculationNewLevel(dayCare, slot);
     return FALSE;
 }
 
-BOOL Scrcmd_DayCare_DayCareCalcLevelGain(VM *vm, FieldScriptEnv *env) {
-    u16 *result = ScriptReadVar(vm, env);
-    u16 slot = ScriptReadAny(vm, env);
-    GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
-    DayCare *dayCare = Field_GetDayCare(GSYS_GetField(gsys));
-    DayCare_GetPkm(dayCare, slot);
-    *result = DayCare_CalcLevelGain(dayCare, slot);
-    return FALSE;
-}
-
-BOOL Scrcmd_DayCare_DayCareCalcWithdrawCost(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_DayCare_DayCareCalculationLevelGain(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     u16 slot = ScriptReadAny(vm, env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     DayCare *dayCare = Field_GetDayCare(GSYS_GetField(gsys));
     DayCare_GetPkm(dayCare, slot);
-    *result = DayCare_CalcWithdrawCost(dayCare, slot);
+    *result = DayCare_CalculationLevelGain(dayCare, slot);
     return FALSE;
 }
 
-BOOL Scrcmd_DayCare_DayCareGetSexForNamePrint(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_DayCare_DayCareCalculationWithdrawCost(VM *vm, FieldScriptEnv *env) {
+    u16 *result = ScriptReadVar(vm, env);
+    u16 slot = ScriptReadAny(vm, env);
+    GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
+    DayCare *dayCare = Field_GetDayCare(GSYS_GetField(gsys));
+    DayCare_GetPkm(dayCare, slot);
+    *result = DayCare_CalculationWithdrawCost(dayCare, slot);
+    return FALSE;
+}
+
+BOOL ScriptCommand_DayCare_DayCareGetSexForNamePrint(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     DayCare *dayCare = Field_GetDayCare(GSYS_GetField(gsys));
     u16 *result = ScriptReadVar(vm, env);
@@ -182,14 +182,14 @@ u32 getNameGenderStatus(PartyPkm *pkm) {
 enum {
     DAY_CARE_SELECT_STEP_FADE_OUT,
     DAY_CARE_SELECT_STEP_CLOSE_FIELD,
-    DAY_CARE_SELECT_STEP_POKE_LIST,
+    DAY_CARE_SELECT_STEP_POKEMON_LIST,
     DAY_CARE_SELECT_STEP_OPEN_FIELD,
     DAY_CARE_SELECT_STEP_FADE_IN,
     DAY_CARE_SELECT_STEP_END,
 };
 
-GameEventReturnCode EventDayCarePokeSelect_Callback(GameEvent *event, u32 *state, void *data) {
-    DayCarePokeSelectWork *work = data;
+GameEventReturnCode EventDayCarePokemonSelect_Callback(GameEvent *event, u32 *state, void *data) {
+    DayCarePokemonSelectWork *work = data;
     GameSystem *gsys = work->gsys;
 
     switch (*state) {
@@ -201,9 +201,9 @@ GameEventReturnCode EventDayCarePokeSelect_Callback(GameEvent *event, u32 *state
     case DAY_CARE_SELECT_STEP_CLOSE_FIELD:
         GameEvent_ChainNext(event, CreateFieldCloseEvent(gsys, work->field));
         work->partyParam->index = work->summaryParam->partyIndex;
-        *state = DAY_CARE_SELECT_STEP_POKE_LIST;
+        *state = DAY_CARE_SELECT_STEP_POKEMON_LIST;
         break;
-    case DAY_CARE_SELECT_STEP_POKE_LIST:
+    case DAY_CARE_SELECT_STEP_POKEMON_LIST:
         GameEvent_ChainNext(event, EventPokeList_Create(gsys, work->field, work->partyParam, work->summaryParam));
         *state = DAY_CARE_SELECT_STEP_OPEN_FIELD;
         break;
@@ -225,7 +225,7 @@ GameEventReturnCode EventDayCarePokeSelect_Callback(GameEvent *event, u32 *state
     return GAMEEVENT_CONTINUE;
 }
 
-GameEvent *EventDayCarePokeSelect_Create(GameSystem *gsys, Field *field, u16 *result) {
+GameEvent *EventDayCarePokemonSelect_Create(GameSystem *gsys, Field *field, u16 *result) {
     GameData *gameData = GSYS_GetGameData(gsys);
     PokeParty *party = GameData_GetParty(gameData);
     PokeDexSave *pokedex = GameData_GetPokedex(gameData);
@@ -233,7 +233,7 @@ GameEvent *EventDayCarePokeSelect_Create(GameSystem *gsys, Field *field, u16 *re
     PStatusParam *summaryParam =
         GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PStatusParam), FALSE, "scrcmd_sodateya.c", 0x22e);
     GameEvent *event;
-    DayCarePokeSelectWork *work;
+    DayCarePokemonSelectWork *work;
 
     summaryParam->party = partyParam->party;
     summaryParam->trainerData = partyParam->trainerData;
@@ -244,7 +244,7 @@ GameEvent *EventDayCarePokeSelect_Create(GameSystem *gsys, Field *field, u16 *re
     summaryParam->page = PSTATUS_PAGE_INFO;
     summaryParam->partyIndex = 0;
     summaryParam->isNationalDex = PokeDex_IsNationalObtained(pokedex);
-    event = GameEvent_Create(gsys, NULL, EventDayCarePokeSelect_Callback, sizeof(DayCarePokeSelectWork));
+    event = GameEvent_Create(gsys, NULL, EventDayCarePokemonSelect_Callback, sizeof(DayCarePokemonSelectWork));
     work = GameEvent_GetData(event);
     work->gsys = gsys;
     work->field = field;

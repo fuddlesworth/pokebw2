@@ -21,8 +21,8 @@
 #include "system/save_data/save_data_trainer_log.h"
 #include "system/save_data/save_data_unity_tower.h"
 
-static BOOL calcPokerusDecay(AdventureTime *adventureTime, const RTCDate *date, const RTCTime *time, s32 *days,
-                             s32 *minutes);
+static BOOL calculationPokerusDecay(AdventureTime *adventureTime, const RTCDate *date, const RTCTime *time, s32 *days,
+                                    s32 *minutes);
 static void midnight(GameData *gameData, s32 days);
 static void minutesPassed(GameData *gameData, s32 minutes, const RTCTime *time);
 
@@ -37,7 +37,7 @@ void EvTime_Update(GameData *gameData) {
         return;
     }
     RTC_GetCachedDateTime(&date, &time);
-    if (!calcPokerusDecay(adventureTime, &date, &time, &days, &minutes)) {
+    if (!calculationPokerusDecay(adventureTime, &date, &time, &days, &minutes)) {
         return;
     }
     // A new day can't come without a minute passing
@@ -53,8 +53,8 @@ void EvTime_Update(GameData *gameData) {
     }
 }
 
-static BOOL calcPokerusDecay(AdventureTime *adventureTime, const RTCDate *date, const RTCTime *time, s32 *days,
-                             s32 *minutes) {
+static BOOL calculationPokerusDecay(AdventureTime *adventureTime, const RTCDate *date, const RTCTime *time, s32 *days,
+                                    s32 *minutes) {
     s64 last = RTC_ConvertDateTimeToSecond(&adventureTime->date, &adventureTime->time);
     s64 now = RTC_ConvertDateTimeToSecond(date, time);
     s32 day = RTC_ConvertDateToDay(date);

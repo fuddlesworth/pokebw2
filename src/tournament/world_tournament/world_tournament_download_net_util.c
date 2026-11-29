@@ -103,7 +103,7 @@ typedef struct {
     TCBExManager *tcbManager;
     WaitIcon *waitIcon;
     BmpWin *window;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     u16 color;
     u16 heapId;
     PrintWindow printWindow;
@@ -200,7 +200,7 @@ static u16 WbtDownloadMessage_IsDone(WbtDownloadMessage *p_wk);
 static void WbtDownloadMessage_StopWaitIcon(WbtDownloadMessage *p_wk);
 static void WbtDownloadMessage_DrawFrame(WbtDownloadMessage *p_wk, u16 frameChar, u8 palette);
 static void WbtDownloadMessage_Align(u32 align, const WbtDownloadMessagePos *origin, GFLBitmap *bitmap,
-                                     const StrBuf *strbuf, Font *font, WbtDownloadMessagePos *out);
+                                     const StrBuf *stringBuffer, Font *font, WbtDownloadMessagePos *out);
 static WbtDownloadStack *WbtDownloadStack_Create(int capacity, void *userData, WbtDownloadStackFunc func,
                                                  HeapID heapId);
 static void WbtDownloadStack_Free(WbtDownloadStack *stack);
@@ -239,7 +239,7 @@ static WbtDownloadMessage *WbtDownloadMessage_Create(u16 bg, u16 x, u16 y, u16 w
     p_wk->queue = PrintQueue_CreateDefault(heapId);
     p_wk->state = WBT_DOWNLOAD_MSG_STATE_IDLE;
     p_wk->heapId = heapId;
-    p_wk->strbuf = GFL_StrBufCreate(0x300, heapId);
+    p_wk->stringBuffer = GFL_StrBufCreate(0x300, heapId);
     p_wk->window = BmpWin_CreateDynamic(bg, x, y, width, height, palette, TRUE);
     PrintWindow_Init(&p_wk->printWindow, p_wk->window);
     GFL_BitmapFill(BmpWin_GetBitmap(p_wk->window), WbtDownloadMessage_GetBgColor(p_wk));
@@ -264,7 +264,7 @@ static void WbtDownloadMessage_Free(WbtDownloadMessage *p_wk) {
     GFL_TCBExMgrFree(p_wk->tcbManager);
     BmpWin_ClearFrame(p_wk->window, 2);
     BmpWin_Free(p_wk->window);
-    GFL_StrBufFree(p_wk->strbuf);
+    GFL_StrBufFree(p_wk->stringBuffer);
     PrintQueue_Free(p_wk->queue);
     GFL_HeapFree(p_wk);
 }
@@ -297,7 +297,7 @@ static void WbtDownloadMessage_Update(WbtDownloadMessage *p_wk) {
 }
 
 static void WbtDownloadMessage_PrintMsg(WbtDownloadMessage *p_wk, MsgData *msgData, u32 msgId, u32 mode) {
-    GFL_MsgDataLoadStrbuf(msgData, msgId, p_wk->strbuf);
+    GFL_MsgDataLoadStrbuf(msgData, msgId, p_wk->stringBuffer);
     WbtDownloadMessage_Print(p_wk, mode);
 }
 
@@ -320,17 +320,17 @@ static void WbtDownloadMessage_Print(WbtDownloadMessage *p_wk, u32 mode) {
         p_wk->p_keycursor = NULL;
     }
     WbtDownloadMessage_StopWaitIcon(p_wk);
-    WbtDownloadMessage_Align(p_wk->align, &p_wk->origin, BmpWin_GetBitmap(p_wk->window), p_wk->strbuf, p_wk->font,
+    WbtDownloadMessage_Align(p_wk->align, &p_wk->origin, BmpWin_GetBitmap(p_wk->window), p_wk->stringBuffer, p_wk->font,
                              &pos);
     switch (mode) {
     case WBT_DOWNLOAD_MSG_PRINT_WAIT:
         p_wk->waitIcon =
             WaitIcon_Create(GFL_VBlankGetTCBMgr(), p_wk->window, WbtDownloadMessage_GetBgColor(p_wk), 16, p_wk->heapId);
-        PrintWindow_Print(&p_wk->printWindow, p_wk->queue, pos.x, pos.y, p_wk->strbuf, p_wk->font, p_wk->color);
+        PrintWindow_Print(&p_wk->printWindow, p_wk->queue, pos.x, pos.y, p_wk->stringBuffer, p_wk->font, p_wk->color);
         p_wk->state = WBT_DOWNLOAD_MSG_STATE_QUEUE;
         break;
     case WBT_DOWNLOAD_MSG_PRINT:
-        PrintWindow_Print(&p_wk->printWindow, p_wk->queue, pos.x, pos.y, p_wk->strbuf, p_wk->font, p_wk->color);
+        PrintWindow_Print(&p_wk->printWindow, p_wk->queue, pos.x, pos.y, p_wk->stringBuffer, p_wk->font, p_wk->color);
         p_wk->state = WBT_DOWNLOAD_MSG_STATE_QUEUE;
         break;
     case WBT_DOWNLOAD_MSG_STREAM_NO_SKIP:
@@ -338,8 +338,8 @@ static void WbtDownloadMessage_Print(WbtDownloadMessage *p_wk, u32 mode) {
         AppPrintsysCommon_Init(&p_wk->printsys, APP_PRINTSYS_COMMON_KEYS | APP_PRINTSYS_COMMON_NO_SKIP);
         p_wk->p_keycursor = KeyCursor_Create(WbtDownloadMessage_GetBgColor(p_wk), TRUE, FALSE, p_wk->heapId);
         wait = TextSpeed_GetWait(1);
-        p_wk->stream = PrintStream_Create(p_wk->window, pos.x, pos.y, p_wk->strbuf, p_wk->font, wait, p_wk->tcbManager,
-                                          0, p_wk->heapId, WbtDownloadMessage_GetBgColor(p_wk));
+        p_wk->stream = PrintStream_Create(p_wk->window, pos.x, pos.y, p_wk->stringBuffer, p_wk->font, wait,
+                                          p_wk->tcbManager, 0, p_wk->heapId, WbtDownloadMessage_GetBgColor(p_wk));
         p_wk->state = WBT_DOWNLOAD_MSG_STATE_STREAM;
         break;
     case WBT_DOWNLOAD_MSG_STREAM:
@@ -347,8 +347,8 @@ static void WbtDownloadMessage_Print(WbtDownloadMessage *p_wk, u32 mode) {
         AppPrintsysCommon_Init(&p_wk->printsys, APP_PRINTSYS_COMMON_KEYS);
         p_wk->p_keycursor = KeyCursor_Create(WbtDownloadMessage_GetBgColor(p_wk), TRUE, FALSE, p_wk->heapId);
         wait = TextSpeed_GetCurrentWait();
-        p_wk->stream = PrintStream_Create(p_wk->window, pos.x, pos.y, p_wk->strbuf, p_wk->font, wait, p_wk->tcbManager,
-                                          0, p_wk->heapId, WbtDownloadMessage_GetBgColor(p_wk));
+        p_wk->stream = PrintStream_Create(p_wk->window, pos.x, pos.y, p_wk->stringBuffer, p_wk->font, wait,
+                                          p_wk->tcbManager, 0, p_wk->heapId, WbtDownloadMessage_GetBgColor(p_wk));
         p_wk->state = WBT_DOWNLOAD_MSG_STATE_STREAM;
         break;
     }
@@ -375,7 +375,7 @@ static void WbtDownloadMessage_DrawFrame(WbtDownloadMessage *p_wk, u16 frameChar
 }
 
 static void WbtDownloadMessage_Align(u32 align, const WbtDownloadMessagePos *origin, GFLBitmap *bitmap,
-                                     const StrBuf *strbuf, Font *font, WbtDownloadMessagePos *out) {
+                                     const StrBuf *stringBuffer, Font *font, WbtDownloadMessagePos *out) {
     switch (align) {
     case WBT_DOWNLOAD_ALIGN_ORIGIN:
         *out = *origin;
@@ -384,8 +384,8 @@ static void WbtDownloadMessage_Align(u32 align, const WbtDownloadMessagePos *ori
         u32 x = GFL_BitmapGetWidth(bitmap) / 2;
         u32 y = GFL_BitmapGetHeight(bitmap) / 2;
 
-        x -= GFL_FontGetBlockWidth(strbuf, font, 0) / 2;
-        y -= GFL_FontGetBlockHeight(strbuf, font) / 2;
+        x -= GFL_FontGetBlockWidth(stringBuffer, font, 0) / 2;
+        y -= GFL_FontGetBlockHeight(stringBuffer, font) / 2;
 
         out->x = x + origin->x;
         out->y = y + origin->y;
@@ -394,13 +394,13 @@ static void WbtDownloadMessage_Align(u32 align, const WbtDownloadMessagePos *ori
     case WBT_DOWNLOAD_ALIGN_CENTER_Y: {
         u32 y = GFL_BitmapGetHeight(bitmap) / 2;
 
-        y -= GFL_FontGetBlockHeight(strbuf, font) / 2;
+        y -= GFL_FontGetBlockHeight(stringBuffer, font) / 2;
         out->x = origin->x;
         out->y = y + origin->y;
         break;
     }
     case WBT_DOWNLOAD_ALIGN_RIGHT: {
-        int x = GFL_BitmapGetWidth(bitmap) - GFL_FontGetBlockWidth(strbuf, font, 0);
+        int x = GFL_BitmapGetWidth(bitmap) - GFL_FontGetBlockWidth(stringBuffer, font, 0);
 
         if (x < 0) {
             x = 0;

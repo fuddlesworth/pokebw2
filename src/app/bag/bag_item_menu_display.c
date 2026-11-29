@@ -94,7 +94,7 @@ static void ItemMenuDisp_ShowSelIcon(ItemMenuWork *work, u32 item);
 static BOOL ItemMenuDisp_IsFieldMoveTM(u16 item);
 static void ItemMenuDisp_CreateButtons(ItemMenuWork *work);
 static void ItemMenuDisp_DrawTMInfo(ItemMenuWork *work, u32 move);
-static void ItemMenuDisp_Print(ItemMenuWork *work, PrintWindow *window, StrBuf *strbuf, u16 x, s16 y, u16 color);
+static void ItemMenuDisp_Print(ItemMenuWork *work, PrintWindow *window, StrBuf *stringBuffer, u16 x, s16 y, u16 color);
 static void ItemMenuDisp_TransferScreen(PrintWindow *window);
 static BOOL ItemMenuDisp_ShowsCount(u8 pocket);
 
@@ -503,14 +503,14 @@ void ItemMenuDisp_DrawItemInfo(ItemMenuWork *work) {
     move = PML_ItemGetTMMoveID(slot->item);
     pocket = BagSave_GetExistingItemPocket(work->bag, slot->item);
     if (move == MOVE_NONE) {
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Empty_97, work->strbuf);
+        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Empty_97, work->stringBuffer);
         ItemMenu_SetItemName(work, 0, slot->item);
-        GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->strbuf);
+        GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
         ItemMenuDisp_Print(work, &work->itemNameWindow, work->expandBuf, 0, 4, ITEMMENU_TEXT_COLOR);
         if (ItemMenuDisp_ShowsCount(pocket)) {
-            GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_X, work->strbuf);
+            GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_X, work->stringBuffer);
             WordSetNumber(work->wordSet, 0, slot->count, 3, 0, TRUE);
-            GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->strbuf);
+            GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
             ItemMenuDisp_Print(work, &work->countWindow, work->expandBuf, 0, 4, ITEMMENU_TEXT_COLOR);
         } else {
             BmpWin_FlushChar(work->countWindow.window);
@@ -519,30 +519,30 @@ void ItemMenuDisp_DrawItemInfo(ItemMenuWork *work) {
     } else {
         hm = PML_ItemGetHMID(slot->item);
         if (hm == ITEM_TM_HM_NONE) {
-            GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_No, work->strbuf);
+            GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_No, work->stringBuffer);
             WordSetNumber(work->wordSet, 0, PML_ItemGetTMBitMask(slot->item) + 1, 2, 2, TRUE);
         } else {
-            GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Hidden, work->strbuf);
+            GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Hidden, work->stringBuffer);
             WordSetNumber(work->wordSet, 0, hm + 1, 2, 2, TRUE);
         }
         loadMoveNameToStrbuf(work->wordSet, 1, move);
-        GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->strbuf);
+        GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
         ItemMenuDisp_Print(work, &work->itemNameWindow, work->expandBuf, 0, 4, ITEMMENU_TEXT_COLOR);
         ItemMenuDisp_DrawTMInfo(work, move);
         BmpWin_FlushChar(work->countWindow.window);
     }
     if (work->pocket == BAG_POCKET_FREE_SPACE) {
         ItemMenu_SetPocketName(work, 0, pocket);
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Empty_100, work->strbuf);
-        GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->strbuf);
+        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Empty_100, work->stringBuffer);
+        GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
         x = (96 - GFL_FontGetBlockWidth(work->expandBuf, work->font, 0)) / 2;
         ItemMenuDisp_Print(work, &work->pocketLabelWindow, work->expandBuf, x, 0, ITEMMENU_TEXT_COLOR);
     } else {
         BmpWin_ClearScreen(work->pocketLabelWindow.window);
         BmpWin_FlushChar(work->pocketLabelWindow.window);
     }
-    setItemDescriptionTextToStrbuf(work->strbuf, slot->item, work->heapId);
-    ItemMenuDisp_Print(work, &work->descWindow, work->strbuf, 0, 4, ITEMMENU_TEXT_COLOR);
+    setItemDescriptionTextToStrbuf(work->stringBuffer, slot->item, work->heapId);
+    ItemMenuDisp_Print(work, &work->descWindow, work->stringBuffer, 0, 4, ITEMMENU_TEXT_COLOR);
     ItemMenuDisp_TransferScreen(&work->pocketLabelWindow);
     ItemMenuDisp_TransferScreen(&work->itemNameWindow);
     ItemMenuDisp_TransferScreen(&work->countWindow);
@@ -593,11 +593,11 @@ void ItemMenuDisp_Exit(ItemMenuWork *work) {
 static void ItemMenuDisp_DrawMenuTitle(ItemMenuWork *work) {
     GFL_BitmapFill(BmpWin_GetBitmap(work->menuTitleWindow.window), 0);
     if (ItemMenu_CountFilterActions(work) > 2 && work->pocket == BAG_POCKET_FREE_SPACE) {
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_CannotFind, work->strbuf);
+        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_CannotFind, work->stringBuffer);
     } else {
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_ItsEmpty, work->strbuf);
+        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_ItsEmpty, work->stringBuffer);
     }
-    ItemMenuDisp_Print(work, &work->menuTitleWindow, work->strbuf, 0, 4, ITEMMENU_TEXT_COLOR);
+    ItemMenuDisp_Print(work, &work->menuTitleWindow, work->stringBuffer, 0, 4, ITEMMENU_TEXT_COLOR);
 }
 
 // Creates the windows
@@ -624,16 +624,16 @@ void ItemMenuDisp_CreateWindows(ItemMenuWork *work) {
     work->selIconCel = ClActSys_LoadCellAnims(arc, 1, 0, work->heapId);
     GFL_ArcToolFree(arc);
 
-    GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Type, work->strbuf);
-    ItemMenuDisp_Print(work, &work->tmInfoWindow, work->strbuf, 8, 4, ITEMMENU_TEXT_COLOR);
-    GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Category, work->strbuf);
-    ItemMenuDisp_Print(work, &work->tmInfoWindow, work->strbuf, 8, 24, ITEMMENU_TEXT_COLOR);
-    GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Power, work->strbuf);
-    ItemMenuDisp_Print(work, &work->tmInfoWindow, work->strbuf, 112, 4, ITEMMENU_TEXT_COLOR);
-    GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Accuracy, work->strbuf);
-    ItemMenuDisp_Print(work, &work->tmInfoWindow, work->strbuf, 112, 24, ITEMMENU_TEXT_COLOR);
-    GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Pp, work->strbuf);
-    ItemMenuDisp_Print(work, &work->tmInfoWindow, work->strbuf, 208, 4, ITEMMENU_TEXT_COLOR);
+    GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Type, work->stringBuffer);
+    ItemMenuDisp_Print(work, &work->tmInfoWindow, work->stringBuffer, 8, 4, ITEMMENU_TEXT_COLOR);
+    GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Category, work->stringBuffer);
+    ItemMenuDisp_Print(work, &work->tmInfoWindow, work->stringBuffer, 8, 24, ITEMMENU_TEXT_COLOR);
+    GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Power, work->stringBuffer);
+    ItemMenuDisp_Print(work, &work->tmInfoWindow, work->stringBuffer, 112, 4, ITEMMENU_TEXT_COLOR);
+    GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Accuracy, work->stringBuffer);
+    ItemMenuDisp_Print(work, &work->tmInfoWindow, work->stringBuffer, 112, 24, ITEMMENU_TEXT_COLOR);
+    GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Pp, work->stringBuffer);
+    ItemMenuDisp_Print(work, &work->tmInfoWindow, work->stringBuffer, 208, 4, ITEMMENU_TEXT_COLOR);
     if (GCTX_HIDIsUsingTouch() == FALSE) {
         ItemMenuDisp_DrawItemInfo(work);
     }
@@ -817,14 +817,14 @@ void ItemMenuDisp_DrawList(ItemMenuWork *work) {
             color = PRINT_COLOR(4, 3, 13);
         }
         GFL_BitmapFill(work->rowNameBitmaps[i], 13);
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Empty_96, work->strbuf);
+        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Empty_96, work->stringBuffer);
         move = PML_ItemGetTMMoveID(slot->item);
         if (move == MOVE_NONE) {
             ItemMenu_SetItemName(work, 0, slot->item);
         } else {
             loadMoveNameToStrbuf(work->wordSet, 0, move);
         }
-        GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->strbuf);
+        GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
         GFL_TextRendererDrawToBitmapEx(work->rowNameBitmaps[i], 0, 0, work->expandBuf, work->font, color);
         if (work->pocket == BAG_POCKET_MEDICINE) {
             work->rowMarkTypes[i] = ITEMMENU_ROW_MARK_NONE;
@@ -1119,9 +1119,9 @@ void ItemMenuDisp_OpenFilterMenu(ItemMenuWork *work, u8 count) {
             work->menuItems[i].type = APP_TASKMENU_ITEM_RETURN;
         } else {
             work->menuItems[i].str = GFL_StrBufCreate(100, work->heapId);
-            GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Empty_100, work->strbuf);
+            GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Empty_100, work->stringBuffer);
             loadBagPocketNameToStrbuf(work->wordSet, 0, action);
-            GFL_WordSetFormatStrbuf(work->wordSet, work->menuItems[i].str, work->strbuf);
+            GFL_WordSetFormatStrbuf(work->wordSet, work->menuItems[i].str, work->stringBuffer);
             work->menuItems[i].color = ITEMMENU_MENU_COLOR;
             work->menuItems[i].type = 0;
         }
@@ -1160,26 +1160,26 @@ static void ItemMenuDisp_DrawTMInfo(ItemMenuWork *work, u32 move) {
     GFL_BitmapFillArea(BmpWin_GetBitmap(window->window), 176, 0, 32, 40, 0);
     GFL_BitmapFillArea(BmpWin_GetBitmap(window->window), 232, 0, 24, 24, 0);
     if (power <= 1) {
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Empty_15, work->strbuf);
-        ItemMenuDisp_Print(work, window, work->strbuf, 176, 4, ITEMMENU_TEXT_COLOR);
+        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Empty_15, work->stringBuffer);
+        ItemMenuDisp_Print(work, window, work->stringBuffer, 176, 4, ITEMMENU_TEXT_COLOR);
     } else {
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Empty_63, work->strbuf);
+        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Empty_63, work->stringBuffer);
         WordSetNumber(work->wordSet, 0, power, 3, 0, TRUE);
-        GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->strbuf);
+        GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
         ItemMenuDisp_Print(work, window, work->expandBuf, 176, 4, ITEMMENU_TEXT_COLOR);
     }
     if (accuracy == 0 || PML_MoveIsAlwaysHit(move) == TRUE) {
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Empty_15, work->strbuf);
-        ItemMenuDisp_Print(work, window, work->strbuf, 176, 24, ITEMMENU_TEXT_COLOR);
+        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Empty_15, work->stringBuffer);
+        ItemMenuDisp_Print(work, window, work->stringBuffer, 176, 24, ITEMMENU_TEXT_COLOR);
     } else {
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Empty_63, work->strbuf);
+        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Empty_63, work->stringBuffer);
         WordSetNumber(work->wordSet, 0, accuracy, 3, 0, TRUE);
-        GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->strbuf);
+        GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
         ItemMenuDisp_Print(work, window, work->expandBuf, 176, 24, ITEMMENU_TEXT_COLOR);
     }
-    GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Empty_62, work->strbuf);
+    GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Empty_62, work->stringBuffer);
     WordSetNumber(work->wordSet, 0, pp, 2, 0, TRUE);
-    GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->strbuf);
+    GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
     ItemMenuDisp_Print(work, window, work->expandBuf, 232, 4, ITEMMENU_TEXT_COLOR);
     ItemMenuDisp_TransferScreen(window);
 }
@@ -1209,9 +1209,9 @@ void ItemMenuDisp_ShowMessageNow(ItemMenuWork *work) {
 
 // Says what the player does with the item
 void ItemMenuDisp_SetItemMenuMessage(ItemMenuWork *work, u32 item) {
-    GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Selected, work->strbuf);
+    GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Selected, work->stringBuffer);
     ItemMenu_SetItemName(work, 0, item);
-    GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->strbuf);
+    GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
 }
 
 // Whether the message is printed and read
@@ -1265,9 +1265,9 @@ void ItemMenuDisp_DrawPocketName(ItemMenuWork *work, u32 pocket) {
     u32 x;
 
     GFL_BitmapFill(BmpWin_GetBitmap(work->pocketNameWindow.window), 0);
-    GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Empty_100, work->strbuf);
+    GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Empty_100, work->stringBuffer);
     loadBagPocketNameToStrbuf(work->wordSet, 0, pocket);
-    GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->strbuf);
+    GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
     x = (96 - GFL_FontGetBlockWidth(work->expandBuf, work->font, 0)) / 2;
     ItemMenuDisp_Print(work, &work->pocketNameWindow, work->expandBuf, x, 4, ITEMMENU_TITLE_COLOR);
     ItemMenuDisp_TransferScreen(&work->pocketNameWindow);
@@ -1277,12 +1277,12 @@ void ItemMenuDisp_DrawPocketName(ItemMenuWork *work, u32 pocket) {
 void ItemMenuDisp_DrawMoney(ItemMenuWork *work) {
     GFL_BitmapFill(BmpWin_GetBitmap(work->moneyValueWindow.window), 0);
     GFL_BitmapFill(BmpWin_GetBitmap(work->moneyWindow.window), 0);
-    GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Money, work->strbuf);
-    ItemMenuDisp_Print(work, &work->moneyWindow, work->strbuf, 0, 4, ITEMMENU_TITLE_COLOR);
+    GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Money, work->stringBuffer);
+    ItemMenuDisp_Print(work, &work->moneyWindow, work->stringBuffer, 0, 4, ITEMMENU_TITLE_COLOR);
     ItemMenuDisp_TransferScreen(&work->moneyWindow);
-    GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Empty_54, work->strbuf);
+    GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Empty_54, work->stringBuffer);
     WordSetNumber(work->wordSet, 0, getCash(getTrainerCardDataBlkAddress(work->gameData)), 7, 1, TRUE);
-    GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->strbuf);
+    GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
     ItemMenuDisp_Print(work, &work->moneyValueWindow, work->expandBuf, 0, 4, ITEMMENU_TITLE_COLOR);
     ItemMenuDisp_TransferScreen(&work->moneyValueWindow);
 }
@@ -1360,18 +1360,18 @@ void ItemMenuDisp_DrawQuantityFrame(ItemMenuWork *work) {
 // Draws the quantity, and the price when selling
 void ItemMenuDisp_DrawQuantity(ItemMenuWork *work, s32 quantity) {
     GFL_BitmapFill(BmpWin_GetBitmap(work->quantityWindow.window), 5);
-    GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_X, work->strbuf);
+    GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_X, work->stringBuffer);
     WordSetNumber(work->wordSet, 0, quantity, 3, 0, TRUE);
-    GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->strbuf);
+    GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
     ItemMenuDisp_Print(work, &work->quantityWindow, work->expandBuf, 0, 0, PRINT_COLOR(15, 14, 5));
     ItemMenuDisp_TransferScreen(&work->quantityWindow);
     if (work->quantityMode == ITEMMENU_QUANTITY_SELL) {
         PrintWindow *window = &work->priceWindow;
         s32 price = ItemMenu_GetSellPrice(work->item, work->quantity, work->heapId);
         GFL_BitmapFill(BmpWin_GetBitmap(window->window), 5);
-        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Empty_56, work->strbuf);
+        GFL_MsgDataLoadStrbuf(work->msgData, BagMenu_Text_Empty_56, work->stringBuffer);
         WordSetNumber(work->wordSet, 0, price, 7, 0, TRUE);
-        GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->strbuf);
+        GFL_WordSetFormatStrbuf(work->wordSet, work->expandBuf, work->stringBuffer);
         ItemMenuDisp_Print(work, window, work->expandBuf, 0, 0, PRINT_COLOR(15, 14, 5));
         ItemMenuDisp_TransferScreen(window);
     }
@@ -1532,8 +1532,8 @@ BOOL ItemMenuDisp_SlidePocketTabs(ItemMenuWork *work) {
     return TRUE;
 }
 
-static void ItemMenuDisp_Print(ItemMenuWork *work, PrintWindow *window, StrBuf *strbuf, u16 x, s16 y, u16 color) {
-    PrintWindow_Print(window, work->printQueue, x, y, strbuf, work->font, color);
+static void ItemMenuDisp_Print(ItemMenuWork *work, PrintWindow *window, StrBuf *stringBuffer, u16 x, s16 y, u16 color) {
+    PrintWindow_Print(window, work->printQueue, x, y, stringBuffer, work->font, color);
 }
 
 static void ItemMenuDisp_TransferScreen(PrintWindow *window) {

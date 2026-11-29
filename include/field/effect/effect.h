@@ -29,8 +29,8 @@ enum {
 };
 // playSE plays the bubble's sound. The first function's bubble stays when it is done, until its owner ends it, and
 // the second's ends itself. Then whether a bubble is done, which a NULL one is
-FieldEffectTask *FldeffEmotionBubble_SetActor(FieldEffects *effects, FieldActor *actor, u32 kind, BOOL playSE);
-FieldEffectTask *FldeffEmotionBubble_StartHeld(FieldEffects *effects, FieldActor *actor, u32 kind, BOOL playSE);
+FieldEffectTask *FieldEffectEmotionBubble_SetActor(FieldEffects *effects, FieldActor *actor, u32 kind, BOOL playSE);
+FieldEffectTask *FieldEffectEmotionBubble_StartHeld(FieldEffects *effects, FieldActor *actor, u32 kind, BOOL playSE);
 BOOL FldeffEmotionBubble_IsFinished(FieldEffectTask *task);
 // Chargestone Cave's stones (field_gimmick_d06.c): the effect over a stone at pos for actor, and the one at a mark
 // at pos. Then lighting a stone's effect, starting and the state of its other animation, and stopping a mark's
@@ -41,10 +41,10 @@ void StoneTask_FollowStartEnding(FieldEffectTask *task);
 u8 StoneTask_FollowIsEnded(FieldEffectTask *task);
 void StoneTask_PulseTrigger(FieldEffectTask *task);
 // Break the rock in front of an actor with Rock Smash
-void FldeffRockSmash_Start(FieldActor *actor, FieldEffects *effects);
+void FieldEffectRockSmash_Start(FieldActor *actor, FieldEffects *effects);
 // The ripples of a fishing line cast in dir from pos, and how fast they play
-FieldEffectTask *FldeffFishing_Start(FieldEffects *effects, const VecFx32 *pos, u32 dir, u32 sameHeight);
-void FldeffFishing_SetAnimeSpeed(FieldEffectTask *task, u16 speed);
+FieldEffectTask *FieldEffectFishing_Start(FieldEffects *effects, const VecFx32 *pos, u32 dir, u32 sameHeight);
+void FieldEffectFishing_SetAnimSpeed(FieldEffectTask *task, u16 speed);
 // The festival's sparkles: start their task, show one at pos, hide one or all, and whether one shows and its value
 FieldEffectTask *FldeffFesSparkle_Start(FieldEffects *effects);
 void FldeffFesSparkle_Show(FieldEffectTask *task, u8 idx, u16 value, const VecFx32 *pos);
@@ -53,16 +53,16 @@ void FldeffFesSparkle_HideAll(FieldEffectTask *task);
 u16 FldeffFesSparkle_IsShown(FieldEffectTask *task, u8 idx);
 u16 FldeffFesSparkle_GetValue(FieldEffectTask *task, u8 idx);
 // The field effect of a phenomenon, which fldeff_encount.c plays
-FieldEffectTask *EncountTask_Start(EncountSystem *system, FieldEffects *effects, u16 x, u16 z, fx32 height, u32 kind);
+FieldEffectTask *EncounterTask_Start(EncountSystem *system, FieldEffects *effects, u16 x, u16 z, fx32 height, u32 kind);
 // Pause and hide a phenomenon
-void EncountTask_SetPaused(FieldEffectTask *task, BOOL paused);
-void EncountTask_SetDrawHidden(FieldEffectTask *task, BOOL hidden);
+void EncounterTask_SetPaused(FieldEffectTask *task, BOOL paused);
+void EncounterTask_SetDrawHidden(FieldEffectTask *task, BOOL hidden);
 // The effects that actors make on the terrain
-void FldeffShadow_Start(FieldActor *actor, FieldEffects *effects);
+void FieldEffectShadow_Start(FieldActor *actor, FieldEffects *effects);
 // The dust of an actor landing
-void FldeffDust_Start(FieldActor *actor, FieldEffects *effects);
+void FieldEffectDust_Start(FieldActor *actor, FieldEffects *effects);
 // The dust in front of an actor
-void FldeffDust_StartFacing(FieldActor *actor, FieldEffects *effects);
+void FieldEffectDust_StartFacing(FieldActor *actor, FieldEffects *effects);
 void GrassTask_Start(FieldEffects *effects, FieldActor *actor, BOOL animate, int kind);
 // fldeff_footmark.c: the marks an actor leaves, by kind: footprints in sand and snow, the tracks of actors whose
 // footprint type is 2 in sand and snow, and tracks in deep sand. Tracks turn with the actor. The actor's map
@@ -83,57 +83,57 @@ enum {
     REFLECT_KIND_MIRROR,
 };
 void ReflectTask_SetActor(MMSys *system, FieldActor *actor, FieldEffects *effects, u32 kind);
-void FldeffRipple_Start(FieldEffects *effects, FieldActor *actor, u32 big, u32 atInit);
-void FldeffSplash_AddModel(FieldEffects *effects, FieldActor *actor);
+void FieldEffectRipple_Start(FieldEffects *effects, FieldActor *actor, u32 big, u32 atInit);
+void FieldEffectSplash_AddModel(FieldEffects *effects, FieldActor *actor);
 void D06Electric_StartSpark(FieldActor *actor, FieldEffects *effects);
-void FldeffLeaves_Start(FieldEffects *effects, FieldActor *actor);
+void FieldEffectLeaves_Start(FieldEffects *effects, FieldActor *actor);
 
 // field_effect.c: the effects a map has loaded, by ID, and the tasks that play them. An ID is the effect's slot in
 // field_effect.c's table, named after the file whose load and free functions fill it
 enum {
-    FLDEFF_SHADOW,
-    FLDEFF_DUST,
-    FLDEFF_GRASS,
-    FLDEFF_SURF_POKEMON,
-    FLDEFF_EMOTION_BUBBLE,
-    FLDEFF_FOOTMARK,
-    FLDEFF_REFLECT,
-    FLDEFF_RIPPLE,
-    FLDEFF_SURF_POKEMON_SPLASH,
-    FLDEFF_ROCK_SMASH,
-    FLDEFF_D06_ELECTRIC,
-    FLDEFF_CUT,
-    FLDEFF_FISHING,
-    FLDEFF_BTRAIN,
-    FLDEFF_HIDE,
-    FLDEFF_BUBBLE,
-    FLDEFF_SPLASH,
-    FLDEFF_LEAVES,
-    FLDEFF_FES_SPARKLE,
+    FIELD_EFFECT_SHADOW,
+    FIELD_EFFECT_DUST,
+    FIELD_EFFECT_GRASS,
+    FIELD_EFFECT_SURF_POKEMON,
+    FIELD_EFFECT_EMOTION_BUBBLE,
+    FIELD_EFFECT_FOOTMARK,
+    FIELD_EFFECT_REFLECT,
+    FIELD_EFFECT_RIPPLE,
+    FIELD_EFFECT_SURF_POKEMON_SPLASH,
+    FIELD_EFFECT_ROCK_SMASH,
+    FIELD_EFFECT_D06_ELECTRIC,
+    FIELD_EFFECT_CUT,
+    FIELD_EFFECT_FISHING,
+    FIELD_EFFECT_BTRAIN,
+    FIELD_EFFECT_HIDE,
+    FIELD_EFFECT_BUBBLE,
+    FIELD_EFFECT_SPLASH,
+    FIELD_EFFECT_LEAVES,
+    FIELD_EFFECT_FUNFEST_SPARKLE,
     // fldeff_encount.c's phenomena, in the order of fieldmap.h's ENCOUNT_EFFECT_* that play them
-    FLDEFF_ENCOUNT_GRASS,
-    FLDEFF_ENCOUNT_REALLY_TALL_GRASS,
-    FLDEFF_ENCOUNT_DUST_CLOUD,
-    FLDEFF_ENCOUNT_WATER_0,
-    FLDEFF_ENCOUNT_WATER_1,
-    FLDEFF_ENCOUNT_FLYING_SHADOW,
-    FLDEFF_MAX,
+    FIELD_EFFECT_ENCOUNTER_GRASS,
+    FIELD_EFFECT_ENCOUNTER_REALLY_TALL_GRASS,
+    FIELD_EFFECT_ENCOUNTER_DUST_CLOUD,
+    FIELD_EFFECT_ENCOUNTER_WATER_0,
+    FIELD_EFFECT_ENCOUNTER_WATER_1,
+    FIELD_EFFECT_ENCOUNTER_FLYING_SHADOW,
+    FIELD_EFFECT_MAX,
     // The ID of an empty slot, and of the empty last entry of the effects' table
-    FLDEFF_NONE = FLDEFF_MAX,
+    FIELD_EFFECT_NONE = FIELD_EFFECT_MAX,
 };
 
 typedef struct FieldEffectTaskStore FieldEffectTaskStore;
 
-typedef void (*FieldEffectTaskFunc)(FieldEffectTask *task, void *work);
+typedef void (*FieldEffectTaskFunction)(FieldEffectTask *task, void *work);
 
 // What a task does when it starts, ends, updates and draws
 typedef struct {
     // The size of the task's work
     u32 workSize;
-    FieldEffectTaskFunc init;
-    FieldEffectTaskFunc delete;
-    FieldEffectTaskFunc update;
-    FieldEffectTaskFunc draw;
+    FieldEffectTaskFunction init;
+    FieldEffectTaskFunction delete;
+    FieldEffectTaskFunction update;
+    FieldEffectTaskFunction draw;
 } FieldEffectTaskVTable;
 
 struct FieldEffectTask {
@@ -171,8 +171,8 @@ void FieldEffects_DeleteObject(FieldEffectTask *task);
 void FieldEffects_UpdateObject(FieldEffectTask *task);
 u32 FieldEffects_GetObjectMode(FieldEffectTask *task);
 void *FieldEffects_GetObjectParam(FieldEffectTask *task);
-void FieldEffects_GetObjectPos(FieldEffectTask *task, VecFx32 *pos);
-void FieldEffects_SetObjectPos(FieldEffectTask *task, const VecFx32 *pos);
+void FieldEffects_GetObjectPosition(FieldEffectTask *task, VecFx32 *pos);
+void FieldEffects_SetObjectPosition(FieldEffectTask *task, const VecFx32 *pos);
 void *FieldEffects_GetObjectWork(FieldEffectTask *task);
 void FieldEffects_SetLuminanceTable(FieldEffects *effects, const u8 *table);
 void FieldEffects_ApplyLuminanceTable(FieldEffects *effects, G3DResource *resource);
@@ -187,15 +187,15 @@ enum {
     // It follows the actor and leaves the actor's draw offset alone, without its wake
     SURF_POKEMON_FOLLOW_KEEP_OFFSET,
 };
-FieldEffectTask *FldeffSurfPokemon_Start(FieldEffects *effects, u16 dir, const VecFx32 *pos, FieldActor *actor,
-                                         u32 mode);
-void FldeffSurfPokemon_SetFollowMode(FieldEffectTask *task, u8 mode);
-void FldeffSurfPokemon_SetWakeEnabled(FieldEffectTask *task, BOOL showWake);
+FieldEffectTask *FieldEffectSurfPokemon_Start(FieldEffects *effects, u16 dir, const VecFx32 *pos, FieldActor *actor,
+                                              u32 mode);
+void FieldEffectSurfPokemon_SetFollowMode(FieldEffectTask *task, u8 mode);
+void FieldEffectSurfPokemon_SetWakeEnabled(FieldEffectTask *task, BOOL showWake);
 // A splash of a kind that follows the surfed Pokémon's task, or one at pos that ends with its animation, and
 // whether a splash's animation has ended
-FieldEffectTask *FldeffSurfPokemonSplash_StartOnEffect(FieldEffects *effects, u32 kind, FieldEffectTask *parent);
-FieldEffectTask *FldeffSurfPokemonSplash_StartAtPos(FieldEffects *effects, u32 kind, const VecFx32 *pos);
-BOOL FldeffSurfPokemonSplash_IsFinished(FieldEffectTask *task);
+FieldEffectTask *FieldEffectSurfPokemonSplash_StartOnEffect(FieldEffects *effects, u32 kind, FieldEffectTask *parent);
+FieldEffectTask *FieldEffectSurfPokemonSplash_StartAtPosition(FieldEffects *effects, u32 kind, const VecFx32 *pos);
+BOOL FieldEffectSurfPokemonSplash_IsFinished(FieldEffectTask *task);
 // The effects that every map loads, and their count
 extern const u32 STATIC_LOADED_FIELD_EFFECT_IDS[21];
 extern const u32 STATIC_LOADED_FIELD_EFFECT_COUNT;
@@ -207,26 +207,26 @@ void *playSmokeEffect(FieldEffects *effects, HeapID heapId);
 void freeSmokeEffect(FieldEffects *effects, void *data);
 void *loadGrassEffects(FieldEffects *effects, HeapID heapId);
 void freeGrassEffects(FieldEffects *effects, void *data);
-void *FldeffSurfPokemon_Create(FieldEffects *effects, HeapID heapId);
-void FldeffSurfPokemon_Delete(FieldEffects *effects, void *data);
-void *FldeffEmotionBubble_Create(FieldEffects *effects, HeapID heapId);
-void FldeffEmotionBubble_Delete(FieldEffects *effects, void *data);
+void *FieldEffectSurfPokemon_Create(FieldEffects *effects, HeapID heapId);
+void FieldEffectSurfPokemon_Delete(FieldEffects *effects, void *data);
+void *FieldEffectEmotionBubble_Create(FieldEffects *effects, HeapID heapId);
+void FieldEffectEmotionBubble_Delete(FieldEffects *effects, void *data);
 void *Footmark_Init(FieldEffects *effects, HeapID heapId);
 void Footmark_Delete(FieldEffects *effects, void *data);
-void *FldeffReflect_Create(FieldEffects *effects, HeapID heapId);
-void FldeffReflect_Delete(FieldEffects *effects, void *data);
-void *FldeffRipple_Create(FieldEffects *effects, HeapID heapId);
-void FldeffRipple_Delete(FieldEffects *effects, void *data);
-void *FldeffSurfPokemonSplash_Create(FieldEffects *effects, HeapID heapId);
-void FldeffSurfPokemonSplash_Delete(FieldEffects *effects, void *data);
-void *FldeffRockSmash_Create(FieldEffects *effects, HeapID heapId);
-void FldeffRockSmash_Delete(FieldEffects *effects, void *data);
+void *FieldEffectReflect_Create(FieldEffects *effects, HeapID heapId);
+void FieldEffectReflect_Delete(FieldEffects *effects, void *data);
+void *FieldEffectRipple_Create(FieldEffects *effects, HeapID heapId);
+void FieldEffectRipple_Delete(FieldEffects *effects, void *data);
+void *FieldEffectSurfPokemonSplash_Create(FieldEffects *effects, HeapID heapId);
+void FieldEffectSurfPokemonSplash_Delete(FieldEffects *effects, void *data);
+void *FieldEffectRockSmash_Create(FieldEffects *effects, HeapID heapId);
+void FieldEffectRockSmash_Delete(FieldEffects *effects, void *data);
 void *StoneTask_Create(FieldEffects *effects, HeapID heapId);
 void D06Electric_Delete(FieldEffects *effects, void *data);
-void *FldeffCut_Create(FieldEffects *effects, HeapID heapId);
-void FldeffCut_Delete(FieldEffects *effects, void *data);
-void *FldeffFishing_Create(FieldEffects *effects, HeapID heapId);
-void FldeffFishing_Delete(FieldEffects *effects, void *data);
+void *FieldEffectCut_Create(FieldEffects *effects, HeapID heapId);
+void FieldEffectCut_Delete(FieldEffects *effects, void *data);
+void *FieldEffectFishing_Create(FieldEffects *effects, HeapID heapId);
+void FieldEffectFishing_Delete(FieldEffects *effects, void *data);
 void *FieldEffect_BTrain_Create(FieldEffects *effects, HeapID heapId);
 void FieldEffect_BTrain_Free(FieldEffects *effects, void *data);
 void *Hide_CreateResources(FieldEffects *effects, HeapID heapId);
@@ -237,21 +237,21 @@ FieldEffectTask *HideTask_Start(FieldEffects *effects, FieldActor *actor, u32 ki
 void HideTask_RequestEnd(FieldEffectTask *task);
 u16 HideTask_IsFinished(FieldEffectTask *task);
 // The bubbles that rise from an actor in the water
-void FldeffBubble_Start(FieldActor *actor, FieldEffects *effects);
-void *FldeffBubble_CreateRes(FieldEffects *effects, HeapID heapId);
-void FldeffBubble_DeleteRes(FieldEffects *effects, void *data);
-void *FldeffSplash_CreateModelRes(FieldEffects *effects, HeapID heapId);
-void FldeffSplash_DeleteModelRes(FieldEffects *effects, void *data);
-void *FldeffLeaves_Create(FieldEffects *effects, HeapID heapId);
-void FldeffLeaves_Delete(FieldEffects *effects, void *data);
-void *FldeffFesSparkle_Create(FieldEffects *effects, HeapID heapId);
-void FldeffFesSparkle_Delete(FieldEffects *effects, void *data);
-void *EncountTask_CreateGrass(FieldEffects *effects, HeapID heapId);
-void *EncountTask_CreateReallyTallGrass(FieldEffects *effects, HeapID heapId);
-void *EncountTask_CreateDustCloud(FieldEffects *effects, HeapID heapId);
-void *EncountTask_CreateWater0(FieldEffects *effects, HeapID heapId);
-void *EncountTask_CreateWater1(FieldEffects *effects, HeapID heapId);
-void *EncountTask_CreateFlyingShadow(FieldEffects *effects, HeapID heapId);
-void EncountTask_Delete(FieldEffects *effects, void *data);
+void FieldEffectBubble_Start(FieldActor *actor, FieldEffects *effects);
+void *FieldEffectBubble_CreateResource(FieldEffects *effects, HeapID heapId);
+void FieldEffectBubble_DeleteResource(FieldEffects *effects, void *data);
+void *FieldEffectSplash_CreateModelResource(FieldEffects *effects, HeapID heapId);
+void FieldEffectSplash_DeleteModelResource(FieldEffects *effects, void *data);
+void *FieldEffectLeaves_Create(FieldEffects *effects, HeapID heapId);
+void FieldEffectLeaves_Delete(FieldEffects *effects, void *data);
+void *FieldEffectFunfestSparkle_Create(FieldEffects *effects, HeapID heapId);
+void FieldEffectFunfestSparkle_Delete(FieldEffects *effects, void *data);
+void *EncounterTask_CreateGrass(FieldEffects *effects, HeapID heapId);
+void *EncounterTask_CreateReallyTallGrass(FieldEffects *effects, HeapID heapId);
+void *EncounterTask_CreateDustCloud(FieldEffects *effects, HeapID heapId);
+void *EncounterTask_CreateWater0(FieldEffects *effects, HeapID heapId);
+void *EncounterTask_CreateWater1(FieldEffects *effects, HeapID heapId);
+void *EncounterTask_CreateFlyingShadow(FieldEffects *effects, HeapID heapId);
+void EncounterTask_Delete(FieldEffects *effects, void *data);
 
 #endif // POKEBW2_FIELD_EFFECT_EFFECT_H

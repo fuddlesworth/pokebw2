@@ -5,7 +5,7 @@
 #include "gfl/task/task_gf_overlay.h"
 #include "struct_decls.h"
 
-// The Union Room's touch screen (FLD_SUBSCREEN_ID_UNION_ROOM_STANDBY), overlay 82, named after the ROM's
+// The Union Room's touch screen (FIELD_SUBSCREEN_ID_UNION_ROOM_STANDBY), overlay 82, named after the ROM's
 // "union_subdisp.c": the icons that pick what to do, and the chat of what the players around say, in three lines that
 // scroll. Overlay 36's field subscreen table calls these
 #define OVERLAY_UNION_SUBDISP OVERLAY_ID(82)

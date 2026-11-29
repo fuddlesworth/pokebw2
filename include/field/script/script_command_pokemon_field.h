@@ -9,9 +9,9 @@
 #include "struct_decls.h"
 
 // Swaps the party Pokémon at partyIdx with the player's own dragon of the version from a box
-void ScrcmdPokemonFld_SwapPartyMonWithBoxedLegend(FieldScriptEnv *env, u32 partyIdx);
+void ScriptCommandPokemonField_SwapPartyMonWithBoxedLegend(FieldScriptEnv *env, u32 partyIdx);
 // Moves the player's own dragon of the version to the front of the party
-void ScrcmdPokemonFld_MoveLegendToFront(FieldScriptEnv *env);
+void ScriptCommandPokemonField_MoveLegendToFront(FieldScriptEnv *env);
 // The party index of the player's own dragon of the version, or -1
 int GetOTZekromPartyIdx(GameData *gameData);
 

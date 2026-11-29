@@ -22,7 +22,7 @@ typedef struct {
     FieldAsyncProcCallback draw;
 } FieldAsyncProcDef;
 
-FieldAsyncProcManager *Field_GetAsyncProcMgr(Field *field);
+FieldAsyncProcManager *Field_GetAsyncProcManager(Field *field);
 // Loads the overlay, unless it is OVERLAY_NONE, and starts the process. Returns NULL if there is no room for it
 FieldAsyncProc *FieldAsyncProcManager_AddProc(u32 overlayId, FieldAsyncProcManager *mgr, const FieldAsyncProcDef *def);
 void *FieldAsyncProc_GetData(FieldAsyncProc *proc);

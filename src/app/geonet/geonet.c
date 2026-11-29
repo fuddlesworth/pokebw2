@@ -307,7 +307,7 @@ static void Geonet_InitButtons(GeonetWork *work);
 static void Geonet_CreateButton(GeonetWork *work, int button);
 static void Geonet_FreeButton(GeonetWork *work, int button);
 static void Geonet_FreeBG(GeonetWork *work);
-static void Geonet_Print(GeonetWork *work, PrintWindow *print, BmpWin *window, StrBuf *strbuf, u8 x, u8 y);
+static void Geonet_Print(GeonetWork *work, PrintWindow *print, BmpWin *window, StrBuf *stringBuffer, u8 x, u8 y);
 static BOOL Geonet_PrintMessage(GeonetWork *work, u32 message, BOOL close);
 static void Geonet_ListCursorCallback(BmpMenuList *list, s32 value, u8 init);
 static void Geonet_CreateMenu(GeonetWork *work, const GeonetWindowSetup *setup, const BmpMenuListHeader *header,
@@ -1138,9 +1138,9 @@ static void Geonet_FreeBG(GeonetWork *work) {
     GFL_TextRndUpdateColorIndexLUT(work->textColors[0], work->textColors[1], work->textColors[2]);
 }
 
-static void Geonet_Print(GeonetWork *work, PrintWindow *print, BmpWin *window, StrBuf *strbuf, u8 x, u8 y) {
+static void Geonet_Print(GeonetWork *work, PrintWindow *print, BmpWin *window, StrBuf *stringBuffer, u8 x, u8 y) {
     PrintWindow_Init(print, window);
-    PrintWindow_PrintNoColor(print, work->queue, x, y, strbuf, work->font);
+    PrintWindow_PrintNoColor(print, work->queue, x, y, stringBuffer, work->font);
 }
 
 // Prints a message a character at a time. Returns whether it is done, which is once A is pressed unless `close`
@@ -1283,17 +1283,17 @@ static void Geonet_FreeList(GeonetWork *work) {
 }
 
 static void Geonet_ShowRegisteredPlace(GeonetWork *work) {
-    StrBuf *strbuf = GFL_StrBufCreate(0x400, work->heapId);
+    StrBuf *stringBuffer = GFL_StrBufCreate(0x400, work->heapId);
     StrBuf *format = GFL_StrBufCreate(0x400, work->heapId);
 
     work->windows[WINDOW_PLACE].window = Geonet_CreateWindow(&sGeonetPlaceWindow, TRUE);
     loadCountryToStrbuf(work->wordSet, 0, work->myCountry);
     loadCountryAreaToStrbuf(work->wordSet, 1, work->myCountry, work->myRegion);
     GFL_MsgDataLoadStrbuf(work->msgData, Geonet_Text_RegisteredLocation, format);
-    GFL_WordSetFormatStrbuf(work->wordSet, strbuf, format);
-    Geonet_Print(work, &work->windows[WINDOW_PLACE].print, work->windows[WINDOW_PLACE].window, strbuf, 0, 0);
+    GFL_WordSetFormatStrbuf(work->wordSet, stringBuffer, format);
+    Geonet_Print(work, &work->windows[WINDOW_PLACE].print, work->windows[WINDOW_PLACE].window, stringBuffer, 0, 0);
     GFL_StrBufFree(format);
-    GFL_StrBufFree(strbuf);
+    GFL_StrBufFree(stringBuffer);
     BmpWin_DrawFrame(work->windows[WINDOW_PLACE].window, 0, FRAME_MENU_CHAR, FRAME_MENU_PALETTE);
     BmpWin_FlushChar(work->windows[WINDOW_PLACE].window);
 }
@@ -1386,12 +1386,12 @@ static void Geonet_UpdateInfo(GeonetWork *work) {
     u32 index;
 
     if (work->infoMode == FALSE) {
-        StrBuf *strbuf = GFL_StrBufCreate(0x400, work->heapId);
+        StrBuf *stringBuffer = GFL_StrBufCreate(0x400, work->heapId);
 
         GFL_BitmapFill(BmpWin_GetBitmap(work->windows[WINDOW_INFO].window), 15);
-        GFL_MsgDataLoadStrbuf(work->msgData, Geonet_Text_DisplayRegisteredLocationsLine, strbuf);
-        Geonet_Print(work, &work->windows[WINDOW_INFO].print, work->windows[WINDOW_INFO].window, strbuf, 0, 0);
-        GFL_StrBufFree(strbuf);
+        GFL_MsgDataLoadStrbuf(work->msgData, Geonet_Text_DisplayRegisteredLocationsLine, stringBuffer);
+        Geonet_Print(work, &work->windows[WINDOW_INFO].print, work->windows[WINDOW_INFO].window, stringBuffer, 0, 0);
+        GFL_StrBufFree(stringBuffer);
     } else if (Geonet_FindNearestPlace(work, &index)) {
         StrBuf *countryName = GFL_StrBufCreate(64, work->heapId);
         StrBuf *regionName = GFL_StrBufCreate(64, work->heapId);

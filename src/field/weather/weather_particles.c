@@ -257,7 +257,7 @@ static BOOL Flake_Init(WeatherTask *task, u32 arg, HeapID heapId) {
     work->done = 0;
     WeatherTask_InitFog(task, 8, FLAKE_START_COLOR, arg);
     work->timer = 8;
-    WeatherTask_SaveCameraPos(task);
+    WeatherTask_SaveCameraPosition(task);
     return TRUE;
 }
 
@@ -356,13 +356,13 @@ static void Flake_Move(WeatherObj *obj) {
         WeatherTask_RemoveParticle(obj);
         return;
     }
-    WeatherTask_GetParticlePos(obj, &pos);
+    WeatherTask_GetParticlePosition(obj, &pos);
     pos.x += sFlakeSway[flake->swayIdx];
     if (flake->acc > flake->rate) {
         pos.y++;
         flake->acc %= flake->rate;
     }
-    WeatherTask_SetParticlePosWrapped(obj, &pos);
+    WeatherTask_SetParticlePositionWrapped(obj, &pos);
     flake->acc += 8;
     flake->swayIdx = (flake->swayIdx + 1) % NELEMS(sFlakeSway);
     if ((pos.y < -0x11c && pos.y > -0x128) || (pos.y > 0xd4 && pos.y < 0xe8)) {
@@ -404,7 +404,7 @@ static void Flake_Add(WeatherTask *task, int count, HeapID heapId) {
             } else {
                 pos.y = -8 - GFL_RandomLC(20);
             }
-            WeatherTask_SetParticlePosWrapped(obj, &pos);
+            WeatherTask_SetParticlePositionWrapped(obj, &pos);
         } while (++i < count);
     }
 }
@@ -419,7 +419,7 @@ static BOOL Blizzard_Init(WeatherTask *task, u32 arg, HeapID heapId) {
     work->scrollX = 0;
     work->scrollY = 0;
     work->scrollStep = 0;
-    WeatherTask_SaveCameraPos(task);
+    WeatherTask_SaveCameraPosition(task);
     WeatherTask_PlaySe(task, SEQ_SE_FLD_84);
     return TRUE;
 }
@@ -603,7 +603,7 @@ static BOOL Flutter_Init(WeatherTask *task, u32 arg, HeapID heapId) {
     WeatherTask_SetupSpawner(task, 0, 8, 1, 1, -4, 2, 1, Flutter_AddFlakes);
     WeatherTask_InitFog(task, 9, FLAKE_START_COLOR, arg);
     work->timer = 1;
-    WeatherTask_SaveCameraPos(task);
+    WeatherTask_SaveCameraPosition(task);
     WeatherTask_PlaySe(task, SEQ_SE_FLD_85);
     return TRUE;
 }
@@ -686,7 +686,7 @@ static void FlutterFlake_Move(WeatherObj *obj) {
     CellActor *actor = WeatherTask_GetParticleActor(obj);
     ClActorPos pos;
 
-    WeatherTask_GetParticlePos(obj, &pos);
+    WeatherTask_GetParticlePosition(obj, &pos);
     switch (flake->phase) {
     case FLUTTER_FLAKE_FALLING:
         if (++flake->frame > flake->lifetime) {
@@ -699,7 +699,7 @@ static void FlutterFlake_Move(WeatherObj *obj) {
         }
         pos.x += (s16)flake->speedX;
         pos.y += (s16)flake->speedY;
-        WeatherTask_SetParticlePosWrapped(obj, &pos);
+        WeatherTask_SetParticlePositionWrapped(obj, &pos);
         break;
     case FLUTTER_FLAKE_FLUTTERING:
         pos.x += (s16)flake->speedX;
@@ -716,7 +716,7 @@ static void FlutterFlake_Move(WeatherObj *obj) {
                 flake->speedX--;
             }
         }
-        WeatherTask_SetParticlePos(obj, &pos);
+        WeatherTask_SetParticlePosition(obj, &pos);
         if (flake->frame-- <= 0) {
             flake->phase = FLUTTER_FLAKE_GONE;
         }
@@ -768,7 +768,7 @@ static void Flutter_AddFlakes(WeatherTask *task, int count, HeapID heapId) {
         flake->lifetime = (seed & 3) + 1;
         pos.x = seed % 0x10e + (kind * 15 - 0x40);
         pos.y = (seed & 0xf) - 8;
-        WeatherTask_SetParticlePosWrapped(obj, &pos);
+        WeatherTask_SetParticlePositionWrapped(obj, &pos);
         flake->seed = seed;
     }
 }
@@ -858,7 +858,7 @@ static void Speck_Move(WeatherObj *obj) {
     ClActorPos pos;
 
     WeatherTask_GetParticleActor(obj);
-    WeatherTask_GetParticlePos(obj, &pos);
+    WeatherTask_GetParticlePosition(obj, &pos);
     speck->frame++;
     if (speck->frame % speck->periodX == 0) {
         pos.x += (s16)speck->stepX;
@@ -868,7 +868,7 @@ static void Speck_Move(WeatherObj *obj) {
     }
     // BUG: The new position is never set, so the specks stay where they appear
 #ifdef BUGFIX
-    WeatherTask_SetParticlePosWrapped(obj, &pos);
+    WeatherTask_SetParticlePositionWrapped(obj, &pos);
 #endif
     if (speck->frame >= speck->lifetime) {
         WeatherTask_RemoveParticle(obj);
@@ -907,7 +907,7 @@ static void Speck_Add(WeatherTask *task, int count, HeapID heapId) {
         frame = a % 20;
         pos.x = a % 0x180 - 0x40;
         pos.y = b % 256 - 8;
-        WeatherTask_SetParticlePosWrapped(obj, &pos);
+        WeatherTask_SetParticlePositionWrapped(obj, &pos);
         low = 50 - pos.x / 3;
         range = 0xce - pos.x / 3;
         if (range < 0) {

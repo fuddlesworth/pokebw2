@@ -49,7 +49,7 @@ WbtEntrant *WbtBattle_GetOpponent(WbtSystem *sys);
 u32 WbtBattle_GetOpponentFlag(WbtSystem *sys);
 u16 WbtBattle_GetOpponentObjCode(WbtSystem *sys);
 // The opponent's name
-void WbtBattle_GetOpponentName(WbtSystem *sys, StrBuf *strbuf);
-void WbtBattle_LoadOpponentLine(WbtSystem *sys, int index, StrBuf *strbuf);
+void WbtBattle_GetOpponentName(WbtSystem *sys, StrBuf *stringBuffer);
+void WbtBattle_LoadOpponentLine(WbtSystem *sys, int index, StrBuf *stringBuffer);
 
 #endif // POKEBW2_TOURNAMENT_WORLD_TOURNAMENT_WORLD_TOURNAMENT_BATTLE_H

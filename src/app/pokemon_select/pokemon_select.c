@@ -213,7 +213,7 @@ typedef struct {
     BOOL winDone[3];
     PrintStream *stream;
     TCBExManager *tcbMgr;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     AppTaskMenuRes *menuRes;
     AppTaskMenuWin *button;
     AppTaskMenu *yesNo;
@@ -1288,7 +1288,7 @@ static void PselText_Init(PselWork *wk) {
         wk->winDone[i] = TRUE;
     }
     wk->stream = NULL;
-    wk->strbuf = NULL;
+    wk->stringBuffer = NULL;
 }
 
 static void PselText_Free(PselWork *wk) {
@@ -1297,8 +1297,8 @@ static void PselText_Free(PselWork *wk) {
     if (wk->stream != NULL) {
         PrintStream_Delete(wk->stream);
     }
-    if (wk->strbuf != NULL) {
-        GFL_StrBufFree(wk->strbuf);
+    if (wk->stringBuffer != NULL) {
+        GFL_StrBufFree(wk->stringBuffer);
     }
     for (i = 0; i < 3; i++) {
         BmpWin_Free(wk->win[i]);
@@ -1344,12 +1344,12 @@ static void PselText_StartStream(PselWork *wk, u32 messageId) {
     if (wk->stream != NULL) {
         PrintStream_Delete(wk->stream);
     }
-    if (wk->strbuf != NULL) {
-        GFL_StrBufFree(wk->strbuf);
+    if (wk->stringBuffer != NULL) {
+        GFL_StrBufFree(wk->stringBuffer);
     }
-    wk->strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData, messageId);
-    width = GFL_FontGetBlockWidth(wk->strbuf, wk->font, 0);
-    height = GFL_FontGetBlockHeight(wk->strbuf, wk->font);
+    wk->stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, messageId);
+    width = GFL_FontGetBlockWidth(wk->stringBuffer, wk->font, 0);
+    height = GFL_FontGetBlockHeight(wk->stringBuffer, wk->font);
     winWidth = GFL_BitmapGetWidth(BmpWin_GetBitmap(win));
     winHeight = GFL_BitmapGetHeight(BmpWin_GetBitmap(win));
     if (winWidth > width) {
@@ -1358,8 +1358,8 @@ static void PselText_StartStream(PselWork *wk, u32 messageId) {
     if (winHeight > height) {
         y = (winHeight - height) / 2;
     }
-    wk->stream =
-        PrintStream_Create(win, x, y, wk->strbuf, wk->font, TextSpeed_GetCurrentWait(), wk->tcbMgr, 2, wk->heapId, 0);
+    wk->stream = PrintStream_Create(win, x, y, wk->stringBuffer, wk->font, TextSpeed_GetCurrentWait(), wk->tcbMgr, 2,
+                                    wk->heapId, 0);
     BmpWin_Transfer(win);
 }
 
@@ -1402,10 +1402,10 @@ static void PselText_ClearStream(PselWork *wk) {
         PrintStream_Delete(wk->stream);
     }
     wk->stream = NULL;
-    if (wk->strbuf != NULL) {
-        GFL_StrBufFree(wk->strbuf);
+    if (wk->stringBuffer != NULL) {
+        GFL_StrBufFree(wk->stringBuffer);
     }
-    wk->strbuf = NULL;
+    wk->stringBuffer = NULL;
 }
 
 // Prints the type and name of a ball's Pokémon on the sub screen

@@ -190,9 +190,9 @@ static s32 PokestarCount_TickTimer(PokestarCountWork *wk, u32 index);
 static void PokestarCount_InitWindows(PokestarCountWork *wk);
 static void PokestarCount_FreeWindows(PokestarCountWork *wk);
 static void PokestarCount_UpdateText(PokestarCountWork *wk);
-static void PokestarCount_PrintText(PokestarCountWork *wk, u32 window, s32 x, s32 y, const StrBuf *strbuf, u32 align,
-                                    u16 color);
-static u16 PokestarCount_GetAlignOffset(const StrBuf *strbuf, Font *font, u32 align);
+static void PokestarCount_PrintText(PokestarCountWork *wk, u32 window, s32 x, s32 y, const StrBuf *stringBuffer,
+                                    u32 align, u16 color);
+static u16 PokestarCount_GetAlignOffset(const StrBuf *stringBuffer, Font *font, u32 align);
 static void PokestarCount_PrintTitle(PokestarCountWork *wk);
 static u32 PokestarCount_GetTitleGraphicIdx(PokestarCountWork *wk);
 
@@ -909,20 +909,21 @@ static void PokestarCount_UpdateText(PokestarCountWork *wk) {
 }
 
 // Prints a text so that its left, right or center is at x
-static void PokestarCount_PrintText(PokestarCountWork *wk, u32 window, s32 x, s32 y, const StrBuf *strbuf, u32 align,
-                                    u16 color) {
-    u16 offset = PokestarCount_GetAlignOffset(strbuf, wk->font, align);
+static void PokestarCount_PrintText(PokestarCountWork *wk, u32 window, s32 x, s32 y, const StrBuf *stringBuffer,
+                                    u32 align, u16 color) {
+    u16 offset = PokestarCount_GetAlignOffset(stringBuffer, wk->font, align);
     PrintQueue *queue = wk->printQueue;
 
-    PrintQueue_PrintColor(queue, BmpWin_GetBitmap(wk->windows[window].window), x - offset, y, strbuf, wk->font, color);
+    PrintQueue_PrintColor(queue, BmpWin_GetBitmap(wk->windows[window].window), x - offset, y, stringBuffer, wk->font,
+                          color);
     wk->windows[window].printing = TRUE;
 }
 
-static u16 PokestarCount_GetAlignOffset(const StrBuf *strbuf, Font *font, u32 align) {
+static u16 PokestarCount_GetAlignOffset(const StrBuf *stringBuffer, Font *font, u32 align) {
     if (align == PRINT_ALIGN_RIGHT) {
-        return GFL_FontGetBlockWidth(strbuf, font, 0);
+        return GFL_FontGetBlockWidth(stringBuffer, font, 0);
     } else if (align == PRINT_ALIGN_CENTER) {
-        return GFL_FontGetBlockWidth(strbuf, font, 0) / 2;
+        return GFL_FontGetBlockWidth(stringBuffer, font, 0) / 2;
     }
     return 0;
 }

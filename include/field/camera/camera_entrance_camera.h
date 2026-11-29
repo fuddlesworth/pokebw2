@@ -39,14 +39,14 @@ typedef struct {
 // The events of a warp's ways out of a zone and into one, which EventWarpSequence_CreateOut and
 // EventWarpSequence_CreateIn pick by its type
 GameEventReturnCode EventWarpSequenceOut_RunPlain(GameEvent *event, u32 *state, void *data);
-GameEventReturnCode EventWarpSequenceOut_RunGroundAnime(GameEvent *event, u32 *state, void *data);
-GameEventReturnCode EventWarpSequenceOut_RunObjectAnime(GameEvent *event, u32 *state, void *data);
+GameEventReturnCode EventWarpSequenceOut_RunGroundAnim(GameEvent *event, u32 *state, void *data);
+GameEventReturnCode EventWarpSequenceOut_RunObjectAnim(GameEvent *event, u32 *state, void *data);
 GameEventReturnCode EventWarpSequenceOut_RunAppear(GameEvent *event, u32 *state, void *data);
 GameEventReturnCode EventWarpSequenceOut_RunCamera(GameEvent *event, u32 *state, void *data);
 GameEventReturnCode EventWarpSequenceOut_RunFadeSe(GameEvent *event, u32 *state, void *data);
 GameEventReturnCode EventWarpSequenceIn_RunPlain(GameEvent *event, u32 *state, void *data);
-GameEventReturnCode EventWarpSequenceIn_RunGroundAnime(GameEvent *event, u32 *state, void *data);
-GameEventReturnCode EventWarpSequenceIn_RunObjectAnime(GameEvent *event, u32 *state, void *data);
+GameEventReturnCode EventWarpSequenceIn_RunGroundAnim(GameEvent *event, u32 *state, void *data);
+GameEventReturnCode EventWarpSequenceIn_RunObjectAnim(GameEvent *event, u32 *state, void *data);
 GameEventReturnCode EventWarpSequence_CallbackSpinDown(GameEvent *event, u32 *state, void *data);
 GameEventReturnCode EventWarpSequenceIn_RunCamera(GameEvent *event, u32 *state, void *data);
 GameEventReturnCode EventWarpSequenceIn_RunFadeSe(GameEvent *event, u32 *state, void *data);
@@ -76,7 +76,7 @@ void EntranceCamera_ConfigureFileDeparture(EntranceCamera *camera);
 void EntranceCamera_ConfigureFileArrival(EntranceCamera *camera);
 // Reads the file of a transition type, and moves the camera's target to a position
 void EntranceCamera_ReadFile(EntranceCameraFile *dest, u32 index);
-void FieldCamera_ChangeRefPos(FieldCamera *camera, const VecFx32 *target);
+void FieldCamera_ChangeRefPosition(FieldCamera *camera, const VecFx32 *target);
 FieldCamera *EntranceCamera_GetFieldCamera(EntranceCamera *camera);
 EntranceCameraParam *EntranceCamera_GetParam(EntranceCamera *camera);
 void EntranceCamera_SetParam(EntranceCamera *camera, const EntranceCameraParam *param);

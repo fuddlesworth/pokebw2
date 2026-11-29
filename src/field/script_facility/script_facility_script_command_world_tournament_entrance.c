@@ -20,7 +20,7 @@
 // The commands of the Pokémon World Tournament's entrance (plugin 6) that overlay 55 doesn't have. The name is
 // descriptive
 
-static BSubwayScoreData *WbtEntrance_GetBSubwayScoreData(FieldScriptEnv *env) {
+static BSubwayScoreData *WorldTournamentEntrance_GetBSubwayScoreData(FieldScriptEnv *env) {
     return SaveControl_GetBlockPtr(GameData_GetSaveControl(FieldScriptEnv_GetGameData(env)), SAVE_BLOCK_BSUBWAY_SCORE);
 }
 
@@ -31,7 +31,7 @@ BOOL Scrcmd_WbtEntrance_AwardBattlePoints(VM *vm, FieldScriptEnv *env) {
     u16 battlePoints = WbtMakeMatch_GetBattlePoints(sys);
 
     if (battlePoints != 0) {
-        BSubwayScoreData_AddBattlePoints(WbtEntrance_GetBSubwayScoreData(env), battlePoints);
+        BSubwayScoreData_AddBattlePoints(WorldTournamentEntrance_GetBSubwayScoreData(env), battlePoints);
         RecordAdd(getTrainerCardInfoBlkAddress(GameData_GetSaveControl(FieldScriptEnv_GetGameData(env))), 0x21,
                   battlePoints);
     }

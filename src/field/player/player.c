@@ -26,7 +26,7 @@ struct FieldPlayer {
     Field *field;
     FieldPlayerCore *core;
     FieldPlayerGrid *grid;
-    FieldPlayerNoGrid *nogrid;
+    FieldPlayerNoGrid *noGrid;
 };
 
 // The controller types that Field_GetResolvedControllerTypeID returns
@@ -46,10 +46,10 @@ typedef struct {
 // clang-format off
 static const PlayerSprite PLAYER_SPRITE_MAP[2][PLAYER_FORM_COUNT] = {
     {
-        {OBJ_CODE_HERO, FLD_PLAYER_EXSTATE_NONE},
+        {OBJ_CODE_HERO, FIELD_PLAYER_EXSTATE_NONE},
         {OBJ_CODE_232, FLD_PLAYER_EXSTATE_CYCLING},
         {OBJ_CODE_233, FLD_PLAYER_EXSTATE_SURF},
-        {OBJ_CODE_233, FLD_PLAYER_EXSTATE_DIVE},
+        {OBJ_CODE_233, FIELD_PLAYER_EXSTATE_DIVE},
         {OBJ_CODE_234, 4},
         {OBJ_CODE_235, 4},
         {OBJ_CODE_236, 4},
@@ -58,10 +58,10 @@ static const PlayerSprite PLAYER_SPRITE_MAP[2][PLAYER_FORM_COUNT] = {
         {OBJ_CODE_237, 4},
     },
     {
-        {OBJ_CODE_HEROINE, FLD_PLAYER_EXSTATE_NONE},
+        {OBJ_CODE_HEROINE, FIELD_PLAYER_EXSTATE_NONE},
         {OBJ_CODE_241, FLD_PLAYER_EXSTATE_CYCLING},
         {OBJ_CODE_242, FLD_PLAYER_EXSTATE_SURF},
-        {OBJ_CODE_242, FLD_PLAYER_EXSTATE_DIVE},
+        {OBJ_CODE_242, FIELD_PLAYER_EXSTATE_DIVE},
         {OBJ_CODE_243, 4},
         {OBJ_CODE_244, 4},
         {OBJ_CODE_245, 4},
@@ -85,8 +85,8 @@ void FieldPlayer_Free(FieldPlayer *player) {
     if (player->grid != NULL) {
         FieldPlayerGrid_Free(player->grid);
     }
-    if (player->nogrid != NULL) {
-        FieldPlayerRail_Delete(player->nogrid);
+    if (player->noGrid != NULL) {
+        FieldPlayerRail_Delete(player->noGrid);
     }
     FieldPlayerCore_Free(player->core);
     GFL_HeapFree(player);
@@ -104,7 +104,7 @@ void FieldPlayer_SyncState(FieldPlayer *player) {
     if (Field_GetResolvedControllerTypeID(player->field) == CONTROLLER_GRID) {
         PlayerState_SetIsRail(state, FALSE);
     } else {
-        GetActorRailPos(actor, &railPos);
+        GetActorRailPosition(actor, &railPos);
         PlayerState_SetRailPos(state, &railPos);
         PlayerState_SetIsRail(state, TRUE);
     }
@@ -120,7 +120,7 @@ GameEvent *FieldPlayer_CheckObjContactEvent(FieldPlayer *player, u32 pressedKeys
 }
 
 void FieldPlayer_SetSpecialSeq(FieldPlayer *player, u32 seq) {
-    FieldPlayerCore_SetSpecialSeq(player->core, seq);
+    FieldPlayerCore_SetSpecialSequence(player->core, seq);
 }
 
 BOOL FieldPlayer_StepFormChange(FieldPlayer *player) {
@@ -135,7 +135,7 @@ void FieldPlayer_ForceBrake(FieldPlayer *player) {
     if (Field_GetResolvedControllerTypeID(player->field) == CONTROLLER_GRID) {
         FieldPlayerGrid_ForceBrake(player->grid);
     } else {
-        FieldPlayerRail_EndBlockedWalk(player->nogrid);
+        FieldPlayerRail_EndBlockedWalk(player->noGrid);
     }
 }
 
@@ -147,19 +147,19 @@ FieldEffectTask *FieldPlayer_GetRideEffect(FieldPlayer *player) {
     return FieldPlayerCore_GetTerrainEffectTCB(player->core);
 }
 
-u16 FieldPlayer_GetMoveDirByKey(FieldPlayer *player, u32 heldKeys) {
-    return FieldPlayerCore_GetMoveDirByKey(player->core, heldKeys);
+u16 FieldPlayer_GetMoveDirectionByKey(FieldPlayer *player, u32 heldKeys) {
+    return FieldPlayerCore_GetMoveDirectionByKey(player->core, heldKeys);
 }
 
 BOOL FieldPlayer_CheckMoveBusy(FieldPlayer *player) {
     if (Field_GetResolvedControllerTypeID(player->field) == CONTROLLER_GRID) {
         return FieldPlayerGrid_IsBraking(player->grid);
     }
-    return FieldPlayerRail_IsBlocked(player->nogrid);
+    return FieldPlayerRail_IsBlocked(player->noGrid);
 }
 
 void FieldPlayer_ChangeToNormalForm(FieldPlayer *player) {
-    FieldPlayerCore_SetSpecialSeq(player->core, 1);
+    FieldPlayerCore_SetSpecialSequence(player->core, 1);
     FieldPlayerCore_FinishFormChange(player->core);
 }
 
@@ -173,7 +173,7 @@ void FieldPlayer_UpdateActionStatusObserver(FieldPlayer *player) {
             FieldPlayerCore_ForceMoveObserveStatus(player->core, 2);
             return;
         }
-    } else if (FieldPlayerRail_IsForcedMove(player->nogrid) == TRUE) {
+    } else if (FieldPlayerRail_IsForcedMove(player->noGrid) == TRUE) {
         FieldPlayerCore_ForceMoveObserveStatus(player->core, 2);
         return;
     }
@@ -181,15 +181,15 @@ void FieldPlayer_UpdateActionStatusObserver(FieldPlayer *player) {
 }
 
 void FieldPlayer_GetWPos(FieldPlayer *player, VecFx32 *pos) {
-    FieldPlayerCore_GetWPos(player->core, pos);
+    FieldPlayerCore_GetWPosition(player->core, pos);
 }
 
-void FieldPlayer_SetWPos(FieldPlayer *player, const VecFx32 *pos) {
-    FieldPlayerCore_SetWPos(player->core, pos);
+void FieldPlayer_SetWPosition(FieldPlayer *player, const VecFx32 *pos) {
+    FieldPlayerCore_SetWPosition(player->core, pos);
 }
 
 u16 FieldPlayer_GetFaceDir(FieldPlayer *player) {
-    return FieldPlayerCore_GetFaceDir(player->core);
+    return FieldPlayerCore_GetFaceDirection(player->core);
 }
 
 void FieldPlayer_SetDirection(FieldPlayer *player, u16 dir) {
@@ -231,16 +231,16 @@ GameSystem *FieldPlayer_GetGameSystem(FieldPlayer *player) {
 u32 FieldPlayer_GetTileTypeUnder(FieldPlayer *player) {
     fx32 height;
 
-    return FieldPlayer_GetTileTypeInDirEx(player, PLAYER_DIR_NONE, &height);
+    return FieldPlayer_GetTileTypeInDirectionEx(player, PLAYER_DIRECTION_NONE, &height);
 }
 
-u32 FieldPlayer_GetTileTypeInDir(FieldPlayer *player, u16 direction) {
+u32 FieldPlayer_GetTileTypeInDirection(FieldPlayer *player, u16 direction) {
     fx32 height;
 
-    return FieldPlayer_GetTileTypeInDirEx(player, direction, &height);
+    return FieldPlayer_GetTileTypeInDirectionEx(player, direction, &height);
 }
 
-u32 FieldPlayer_GetTileTypeInDirEx(FieldPlayer *player, u16 direction, fx32 *height) {
+u32 FieldPlayer_GetTileTypeInDirectionEx(FieldPlayer *player, u16 direction, fx32 *height) {
     VecFx32 pos;
     MapTerrainBuf terrain;
     RailPosition railPos;
@@ -249,10 +249,10 @@ u32 FieldPlayer_GetTileTypeInDirEx(FieldPlayer *player, u16 direction, fx32 *hei
     if (Field_GetResolvedControllerTypeID(player->field) == CONTROLLER_GRID) {
         FieldG3DMapper *mapper = Field_GetG3DMapper(player->field);
 
-        if (direction == PLAYER_DIR_NONE) {
+        if (direction == PLAYER_DIRECTION_NONE) {
             FieldPlayer_GetWPos(player, &pos);
         } else {
-            FieldPlayer_GetWPosInDir(player, direction, &pos);
+            FieldPlayer_GetWPositionInDirection(player, direction, &pos);
         }
         if (FieldG3DMapper_GetTerrain(mapper, &pos, &terrain) == TRUE) {
             *height = terrain.height;
@@ -264,14 +264,14 @@ u32 FieldPlayer_GetTileTypeInDirEx(FieldPlayer *player, u16 direction, fx32 *hei
         NoGridMapper *mapper = Field_GetNoGridMapper(player->field);
         FieldRailSystem *rail = FieldNoGridMapper_GetRailSystem(mapper);
 
-        if (direction == PLAYER_DIR_NONE) {
-            GetActorRailPos(actor, &railPos);
-        } else if (!GetActorRailPosForDir(actor, direction, &railPos)) {
+        if (direction == PLAYER_DIRECTION_NONE) {
+            GetActorRailPosition(actor, &railPos);
+        } else if (!GetActorRailPositionForDirection(actor, direction, &railPos)) {
             return TILE_TYPE_NONE;
         }
         FieldRailSystem_GetLocationPos(rail, &railPos, &pos);
         *height = pos.y;
-        return FieldNoGridMapper_GetTileAtPos(mapper, &railPos);
+        return FieldNoGridMapper_GetTileAtPosition(mapper, &railPos);
     }
 }
 
@@ -310,7 +310,7 @@ u32 FieldPlayer_GetExStateByObjCode(u32 objCode) {
 BOOL FieldPlayer_CheckNotWaterForm(FieldPlayer *player) {
     switch (FieldPlayer_GetExState(player)) {
     case FLD_PLAYER_EXSTATE_SURF:
-    case FLD_PLAYER_EXSTATE_DIVE:
+    case FIELD_PLAYER_EXSTATE_DIVE:
         return FALSE;
     }
     return TRUE;
@@ -329,7 +329,7 @@ u32 FieldPlayer_CheckFormModel(FieldPlayer *player) {
 }
 
 BOOL FieldPlayer_CheckAnimePaused(FieldPlayer *player) {
-    return FieldPlayerCore_CheckAnimePaused(player->core);
+    return FieldPlayerCore_CheckAnimPaused(player->core);
 }
 
 FieldActor *FieldPlayer_GetActorInFront(FieldPlayer *player) {
@@ -358,49 +358,49 @@ FieldActor *FieldPlayer_GetActorInFrontEx(FieldPlayer *player, fx32 maxHeightDif
     return FindActorByRailPos(system, &railPos, FALSE);
 }
 
-void GetPlayerGPosPlusDir(FieldPlayer *player, u16 dir, s16 *x, s16 *y, s16 *z) {
+void GetPlayerGPositionPlusDirection(FieldPlayer *player, u16 dir, s16 *x, s16 *y, s16 *z) {
     FieldActor *actor = FieldPlayer_GetActor(player);
 
     if (Field_GetResolvedControllerTypeID(player->field) == CONTROLLER_GRID) {
         *x = GetGPosX(actor);
-        *y = FldAct_GetGPosY(actor);
+        *y = FieldActor_GetGPositionY(actor);
         *z = GetGPosZ(actor);
         *x += GetDirectionVectorCompX(dir);
         *z += GetDirectionVectorCompZ(dir);
     }
 }
 
-void FieldPlayer_GetWPosInDir(FieldPlayer *player, u16 direction, VecFx32 *position) {
+void FieldPlayer_GetWPositionInDirection(FieldPlayer *player, u16 direction, VecFx32 *position) {
     VecFx32 pos;
-    VecFx16 dirVec;
+    VecFx16 directionVec;
     RailPosition railPos;
     s16 x, y, z;
     FieldActor *actor = FieldPlayerCore_GetActor(player->core);
 
     if (Field_GetResolvedControllerTypeID(player->field) == CONTROLLER_GRID) {
-        GetPlayerGPosPlusDir(player, direction, &x, &y, &z);
+        GetPlayerGPositionPlusDirection(player, direction, &x, &y, &z);
         ConvGXZToVector(x, z, position);
         position->y = GRID_TO_FX32(y);
     } else {
         FieldRailSystem *rail = FieldNoGridMapper_GetRailSystem(Field_GetNoGridMapper(player->field));
         fx32 step;
 
-        GetActorRailPos(actor, &railPos);
+        GetActorRailPosition(actor, &railPos);
         FieldRailSystem_GetLocationPos(rail, &railPos, &pos);
-        RailActor_GetDrawOffsetByDir(actor, direction, &dirVec);
+        RailActor_GetDrawOffsetByDirection(actor, direction, &directionVec);
         step = FieldRailSystem_GetUnitScale(rail);
-        position->x = pos.x + FX_Mul(dirVec.x, step);
-        position->y = pos.y + FX_Mul(dirVec.y, step);
-        position->z = pos.z + FX_Mul(dirVec.z, step);
+        position->x = pos.x + FX_Mul(directionVec.x, step);
+        position->y = pos.y + FX_Mul(directionVec.y, step);
+        position->z = pos.z + FX_Mul(directionVec.z, step);
     }
 }
 
 void FieldPlayer_GetGPosInFront(FieldPlayer *player, s16 *x, s16 *y, s16 *z) {
-    GetPlayerGPosPlusDir(player, GetActorFaceDir(FieldPlayer_GetActor(player)), x, y, z);
+    GetPlayerGPositionPlusDirection(player, GetActorFaceDir(FieldPlayer_GetActor(player)), x, y, z);
 }
 
-void FieldPlayer_GetMoveOffsetInDir(FieldPlayer *player, u16 dir, VecFx32 *vec) {
-    VecFx16 dirVec;
+void FieldPlayer_GetMoveOffsetInDirection(FieldPlayer *player, u16 dir, VecFx32 *vec) {
+    VecFx16 directionVec;
     FieldActor *actor = FieldPlayerCore_GetActor(player->core);
 
     if (Field_GetResolvedControllerTypeID(player->field) == CONTROLLER_GRID) {
@@ -411,8 +411,8 @@ void FieldPlayer_GetMoveOffsetInDir(FieldPlayer *player, u16 dir, VecFx32 *vec) 
         vec->z = GRID_TO_FX32(vec->z);
         VEC_Normalize(vec, vec);
     } else {
-        RailActor_GetDrawOffsetByDir(actor, dir, &dirVec);
-        VEC_Set(vec, dirVec.x, dirVec.y, dirVec.z);
+        RailActor_GetDrawOffsetByDirection(actor, dir, &directionVec);
+        VEC_Set(vec, directionVec.x, directionVec.y, directionVec.z);
     }
 }
 
@@ -432,11 +432,11 @@ BOOL CheckSurfHeightAllow(FieldPlayer *player, u32 direction) {
     u32 tileUnder;
     u32 exState = FieldPlayer_GetExState(player);
 
-    if (exState == FLD_PLAYER_EXSTATE_SURF || exState == FLD_PLAYER_EXSTATE_DIVE) {
+    if (exState == FLD_PLAYER_EXSTATE_SURF || exState == FIELD_PLAYER_EXSTATE_DIVE) {
         return FALSE;
     }
-    tileUnder = FieldPlayer_GetTileTypeInDirEx(player, PLAYER_DIR_NONE, &height);
-    if (!CheckSurfBeginTiles(tileUnder, FieldPlayer_GetTileTypeInDirEx(player, direction, &frontHeight))) {
+    tileUnder = FieldPlayer_GetTileTypeInDirectionEx(player, PLAYER_DIRECTION_NONE, &height);
+    if (!CheckSurfBeginTiles(tileUnder, FieldPlayer_GetTileTypeInDirectionEx(player, direction, &frontHeight))) {
         return FALSE;
     }
     height -= frontHeight;
@@ -501,7 +501,7 @@ void FieldPlayer_GetGPos(FieldPlayer *player, s16 *x, s16 *y, s16 *z) {
     FieldActor *actor = FieldPlayerCore_GetActor(player->core);
 
     *x = GetGPosX(actor);
-    *y = FldAct_GetGPosY(actor);
+    *y = FieldActor_GetGPositionY(actor);
     *z = GetGPosZ(actor);
 }
 
@@ -520,44 +520,44 @@ void FieldPlayer_FinishGridHop(FieldPlayer *player) {
     }
 }
 
-void FieldPlayer_CreateNogrid(FieldPlayer *player, HeapID heapId) {
-    player->nogrid = FieldPlayerRail_Create(player->core, heapId);
+void FieldPlayer_CreateNoGrid(FieldPlayer *player, HeapID heapId) {
+    player->noGrid = FieldPlayerRail_Create(player->core, heapId);
 }
 
 void FieldPlayer_UpdateRailMovement(FieldPlayer *player, u32 pressedKeys, u32 heldKeys) {
-    FieldPlayerRail_UpdateMovement(player->nogrid, pressedKeys, heldKeys);
+    FieldPlayerRail_UpdateMovement(player->noGrid, pressedKeys, heldKeys);
 }
 
-void FieldPlayer_AttachNogridActor(FieldPlayer *player, const RailPosition *pos) {
-    FieldPlayerRail_AttachActor(player->nogrid, pos);
+void FieldPlayer_AttachNoGridActor(FieldPlayer *player, const RailPosition *pos) {
+    FieldPlayerRail_AttachActor(player->noGrid, pos);
 }
 
-void FieldPlayer_ResetNogrid(FieldPlayer *player) {
-    FieldPlayerRail_ClearRailWork(player->nogrid);
+void FieldPlayer_ResetNoGrid(FieldPlayer *player) {
+    FieldPlayerRail_ClearRailWork(player->noGrid);
 }
 
-BOOL FieldPlayer_IsNogridForcedMove(FieldPlayer *player) {
-    return FieldPlayerRail_IsForcedMove(player->nogrid);
+BOOL FieldPlayer_IsNoGridForcedMove(FieldPlayer *player) {
+    return FieldPlayerRail_IsForcedMove(player->noGrid);
 }
 
-RailUnit *FieldPlayer_GetNogridRailWork(FieldPlayer *player) {
-    return FieldPlayerRail_GetRailWork(player->nogrid);
+RailUnit *FieldPlayer_GetNoGridRailWork(FieldPlayer *player) {
+    return FieldPlayerRail_GetRailWork(player->noGrid);
 }
 
-void FieldPlayer_SetRailPos(FieldPlayer *player, const RailPosition *pos) {
-    FieldPlayerRail_SetRailPos(player->nogrid, pos);
+void FieldPlayer_SetRailPosition(FieldPlayer *player, const RailPosition *pos) {
+    FieldPlayerRail_SetRailPosition(player->noGrid, pos);
 }
 
 void FieldPlayer_GetNogridNextRailLocation(FieldPlayer *player, RailPosition *pos) {
-    FieldPlayerCore_GetRailPos(player->nogrid, pos);
+    FieldPlayerCore_GetRailPosition(player->noGrid, pos);
 }
 
-void FieldPlayer_GetNogridLocationByDir(FieldPlayer *player, u16 dir, RailPosition *pos) {
-    FieldPlayerRail_GetRailLocationByDir(player->nogrid, dir, pos);
+void FieldPlayer_GetNoGridLocationByDirection(FieldPlayer *player, u16 dir, RailPosition *pos) {
+    FieldPlayerRail_GetRailLocationByDirection(player->noGrid, dir, pos);
 }
 
-void FieldPlayer_GetRailWorldPos(FieldPlayer *player, VecFx32 *pos) {
-    FieldPlayerRail_GetWorldPos(player->nogrid, pos);
+void FieldPlayer_GetRailWorldPosition(FieldPlayer *player, VecFx32 *pos) {
+    FieldPlayerRail_GetWorldPosition(player->noGrid, pos);
 }
 
 FieldPlayerGrid *FieldPlayer_GetGrid(FieldPlayer *player) {

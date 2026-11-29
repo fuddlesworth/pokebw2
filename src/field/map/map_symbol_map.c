@@ -243,7 +243,7 @@ static const u8 *const SYMBOL_MAP_TABLE[14] = {
     SYMBOL_MAP_7, SYMBOL_MAP_8, SYMBOL_MAP_9, SYMBOL_MAP_10, SYMBOL_MAP_11, SYMBOL_MAP_12, SYMBOL_MAP_13,
 };
 
-static u8 SymbolMap_FindAreaPos(const u8 *map, u8 area);
+static u8 SymbolMap_FindAreaPosition(const u8 *map, u8 area);
 static u16 SymbolMap_GetAreaZone(const u8 *map, u8 area);
 static u32 SymbolMap_GetNextArea(const u8 *map, u8 area, u8 dir);
 static BOOL SymbolMap_GetMapLevels(GameSystem *gsys, u32 *deepestArea, u32 *group);
@@ -283,7 +283,7 @@ BOOL SymbolMap_ToggleKeepPokemon(AreaNPCSave *npcData, u32 index) {
     return TRUE;
 }
 
-static u8 SymbolMap_FindAreaPos(const u8 *map, u8 area) {
+static u8 SymbolMap_FindAreaPosition(const u8 *map, u8 area) {
     int i;
 
     for (i = 0; i < SYMBOL_MAP_SIZE; i++) {
@@ -295,7 +295,7 @@ static u8 SymbolMap_FindAreaPos(const u8 *map, u8 area) {
 }
 
 static u16 SymbolMap_GetAreaZone(const u8 *map, u8 area) {
-    int pos = SymbolMap_FindAreaPos(map, area);
+    int pos = SymbolMap_FindAreaPosition(map, area);
     BOOL left = FALSE;
     BOOL right;
     BOOL up;
@@ -351,7 +351,7 @@ static u16 SymbolMap_GetAreaZone(const u8 *map, u8 area) {
 }
 
 static u32 SymbolMap_GetNextArea(const u8 *map, u8 area, u8 dir) {
-    u8 pos = SymbolMap_FindAreaPos(map, area);
+    u8 pos = SymbolMap_FindAreaPosition(map, area);
 
     switch (dir) {
     case DIR_UP:

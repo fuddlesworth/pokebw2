@@ -29,9 +29,9 @@ typedef struct {
 extern const FieldActorMoveCode *const ACTOR_MOVE_CODE_FUNCTION_TABLES[MOVE_CODE_MAX];
 // Overlay 36's field_actor_movedata.c: the tables of the action commands' functions, by command, for the actors on the
 // grid and on the rails, and the rows of commands that differ only by direction, by direction
-extern const ActorAcmdFunc *const ACTOR_ACTION_COMMAND_TABLES[];
-extern const ActorAcmdFunc *const ACTOR_ACTION_COMMAND_TABLES_RAIL[];
-extern const u32 *const ACMD_DIR_LUT[];
+extern const ActorActionCommandFunction *const ACTOR_ACTION_COMMAND_TABLES[];
+extern const ActorActionCommandFunction *const ACTOR_ACTION_COMMAND_TABLES_RAIL[];
+extern const u32 *const ACTION_COMMAND_DIRECTION_LUT[];
 extern const FieldActorSceneNodeVTable *const FIELD_ACTOR_MAIN_VTABLES[];
 // Overlay 36's field_rail_loader.c: the functions of the kinds of scene node that FIELD_ACTOR_MAIN_VTABLES lists
 extern const FieldActorSceneNodeVTable FIELD_ACTOR_VTABLE_TWO_PATTERN;
@@ -39,17 +39,17 @@ extern const FieldActorSceneNodeVTable FIELD_ACTOR_VTABLE_THREE_PATTERN;
 extern const FieldActorSceneNodeVTable FIELD_ACTOR_VTABLE_WALKING;
 extern const FieldActorSceneNodeVTable FIELD_ACTOR_VTABLE_POSITION_ONLY;
 extern const FieldActorSceneNodeVTable FIELD_ACTOR_VTABLE_BILLBOARD_OFFSET;
-extern const FieldActorSceneNodeVTable FIELD_ACTOR_VTABLE_DIR_ANIME_MOVING;
+extern const FieldActorSceneNodeVTable FIELD_ACTOR_VTABLE_DIRECTION_ANIM_MOVING;
 extern const FieldActorSceneNodeVTable FIELD_ACTOR_VTABLE_VANISH;
 extern const FieldActorSceneNodeVTable FIELD_ACTOR_VTABLE_THREE_FRAME;
 extern const FieldActorSceneNodeVTable FIELD_ACTOR_VTABLE_TWO_FRAME;
-extern const FieldActorSceneNodeVTable FIELD_ACTOR_VTABLE_WALK_ANIME_B;
-extern const FieldActorSceneNodeVTable FIELD_ACTOR_VTABLE_WALK_ANIME;
-extern const FieldActorSceneNodeVTable FIELD_ACTOR_VTABLE_DIR_ANIME_SIZED;
-extern const FieldActorSceneNodeVTable FIELD_ACTOR_VTABLE_DIR_ANIME_B;
+extern const FieldActorSceneNodeVTable FIELD_ACTOR_VTABLE_WALK_ANIM_B;
+extern const FieldActorSceneNodeVTable FIELD_ACTOR_VTABLE_WALK_ANIM;
+extern const FieldActorSceneNodeVTable FIELD_ACTOR_VTABLE_DIRECTION_ANIM_SIZED;
+extern const FieldActorSceneNodeVTable FIELD_ACTOR_VTABLE_DIRECTION_ANIM_B;
 extern const FieldActorSceneNodeVTable FIELD_ACTOR_VTABLE_STATIC;
-extern const FieldActorSceneNodeVTable FIELD_ACTOR_VTABLE_DIR_ANIME_3;
-extern const FieldActorSceneNodeVTable FIELD_ACTOR_VTABLE_DIR_ANIME_1;
+extern const FieldActorSceneNodeVTable FIELD_ACTOR_VTABLE_DIRECTION_ANIM_3;
+extern const FieldActorSceneNodeVTable FIELD_ACTOR_VTABLE_DIRECTION_ANIM_1;
 extern const FieldActorSceneNodeVTable FIELD_ACTOR_VTABLE_MULTI_PATTERN;
 // Overlay 36's field_actor_g3dobj_draw.c: the functions of the actors drawn as a 3D model
 extern const FieldActorSceneNodeVTable FIELD_ACTOR_VTABLE_G3D_OBJ;
@@ -59,7 +59,7 @@ typedef struct {
     s16 x;
     s16 y;
     s16 z;
-} GPosXYZ;
+} GPositionXYZ;
 
 struct FieldActor {
     u32 flags;
@@ -74,26 +74,26 @@ struct FieldActor {
     u16 defaultDir;
     u16 faceDir;
     u16 motionDir;
-    u16 lastFaceDir;
-    u16 lastMotionDir;
+    u16 lastFaceDirection;
+    u16 lastMotionDirection;
     // The actor's user parameters 0 to 2
     u16 userParam0;
     u16 userParam1;
     u16 userParam2;
-    u16 nextAcmd;
-    u16 acmdState;
+    u16 nextActionCommand;
+    u16 actionCommandState;
     u16 drawStatus;
     s16 areaW;
     s16 areaH;
-    GPosXYZ defaultGPos;
+    GPositionXYZ defaultGPos;
     // The position before the last move
-    GPosXYZ initGPos;
-    GPosXYZ gPos;
+    GPositionXYZ initGPos;
+    GPositionXYZ gPos;
     s16 pad42;
     VecFx32 wPos;
-    VecFx32 wPosOffset;
+    VecFx32 wPositionOffset;
     VecFx32 outerDrawOffset;
-    VecFx32 attrDrawOffset;
+    VecFx32 attributeDrawOffset;
     u32 currentTileUnder;
     u32 currentTileUnderOrigY;
     u8 collisionWidth;
@@ -110,7 +110,7 @@ struct FieldActor {
     ActorPositionRail defaultRailPos;
     u32 unkA0;
     u8 moveSubProcWork[0x10];
-    u8 moveCmdWork[0x10];
+    u8 moveCommandWork[0x10];
     u8 billboardActorWork[0x20];
     FieldActorConfig config;
 };

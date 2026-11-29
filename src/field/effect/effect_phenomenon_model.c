@@ -17,15 +17,15 @@
 #include "system/game/game_data.h"
 #include "system/sound/sound_field_sound.h"
 
-// The effects of the phenomena, the slots of ENCOUNT_EFFECT_SPECS, in the order of field_effect.h's FLDEFF_ENCOUNT_*
+// The effects of the phenomena, the slots of ENCOUNTER_EFFECT_SPECS, in the order of field_effect.h's FLDEFF_ENCOUNT_*
 enum {
-    ENCOUNT_SPEC_GRASS,
-    ENCOUNT_SPEC_REALLY_TALL_GRASS,
-    ENCOUNT_SPEC_DUST_CLOUD,
-    ENCOUNT_SPEC_WATER_0,
-    ENCOUNT_SPEC_WATER_1,
-    ENCOUNT_SPEC_FLYING_SHADOW,
-    ENCOUNT_SPEC_MAX,
+    ENCOUNTER_SPEC_GRASS,
+    ENCOUNTER_SPEC_REALLY_TALL_GRASS,
+    ENCOUNTER_SPEC_DUST_CLOUD,
+    ENCOUNTER_SPEC_WATER_0,
+    ENCOUNTER_SPEC_WATER_1,
+    ENCOUNTER_SPEC_FLYING_SHADOW,
+    ENCOUNTER_SPEC_MAX,
 };
 
 // The models and animations of one kind of phenomenon. A kind can have variants, such as one per season, whose files
@@ -38,28 +38,28 @@ typedef struct {
     u8 byExterior : 1;
     u16 se;
     u16 mdlId;
-    u16 anmIds[4];
-} EncountEffectSpec;
+    u16 animIds[4];
+} EncounterEffectSpec;
 
 typedef struct {
     G3DActor *actor;
     G3DAnimation *anms[4];
     G3DModel *mdl;
-} EncountEffectObj;
+} EncounterEffectObj;
 
 typedef struct {
     FieldEffects *effects;
     u32 unk04;
     G3DResource *mdlRes[4];
     G3DResource *anmRes[4];
-    EncountEffectObj objs[4];
-    EncountEffectSpec spec;
-} FieldEffectEncount;
+    EncounterEffectObj objs[4];
+    EncounterEffectSpec spec;
+} FieldEffectEncounter;
 
 // What a phenomenon starts from
 typedef struct {
     EncountSystem *system;
-    FieldEffectEncount *effect;
+    FieldEffectEncounter *effect;
     MMSys *actorSys;
     u32 unk0C;
     u16 x;
@@ -67,53 +67,53 @@ typedef struct {
     u32 effectIndex;
     u8 variant;
     VecFx32 pos;
-} EncountTaskParams;
+} EncounterTaskParams;
 
 typedef struct {
     u16 unk00;
     // Set while the phenomenon is still, and while it is hidden
     u8 paused;
     u8 hidden;
-    EncountTaskParams params;
+    EncounterTaskParams params;
     u8 unk2C[8];
     EncountSystem *system;
-} EncountTask;
+} EncounterTask;
 
-static FieldEffectEncount *EncountTask_Create(FieldEffects *effects, HeapID heapId, u32 kind);
-static void EncountTask_LoadKind(FieldEffectEncount *effect, u32 kind);
-static void EncountEffectObj_Create(EncountEffectObj *obj, FieldEffectEncount *effect, u8 variant);
-static void EncountEffectObj_Free(EncountEffectObj *obj, FieldEffectEncount *effect);
-static void EncountTask_LoadKind0Models(FieldEffectEncount *effect, EncountEffectSpec *spec, ArcTool *arc);
-static void EncountTask_LoadModels(FieldEffectEncount *effect, EncountEffectSpec *spec, ArcTool *arc);
-static void EncountEffect_FreeResources(FieldEffectEncount *effect);
-static void EncountTask_Init(FieldEffectTask *task, void *work);
-static void EncountTask_Exit(FieldEffectTask *task, void *work);
-static void EncountTask_Update(FieldEffectTask *task, void *work);
-static void EncountTask_PlaySound(EncountTask *encountTask, FieldEffectEncount *effect);
-static void EncountTask_Draw(FieldEffectTask *task, void *work);
+static FieldEffectEncounter *EncounterTask_Create(FieldEffects *effects, HeapID heapId, u32 kind);
+static void EncounterTask_LoadKind(FieldEffectEncounter *effect, u32 kind);
+static void EncounterEffectObj_Create(EncounterEffectObj *obj, FieldEffectEncounter *effect, u8 variant);
+static void EncounterEffectObj_Free(EncounterEffectObj *obj, FieldEffectEncounter *effect);
+static void EncounterTask_LoadKind0Models(FieldEffectEncounter *effect, EncounterEffectSpec *spec, ArcTool *arc);
+static void EncounterTask_LoadModels(FieldEffectEncounter *effect, EncounterEffectSpec *spec, ArcTool *arc);
+static void EncounterEffect_FreeResources(FieldEffectEncounter *effect);
+static void EncounterTask_Init(FieldEffectTask *task, void *work);
+static void EncounterTask_Exit(FieldEffectTask *task, void *work);
+static void EncounterTask_Update(FieldEffectTask *task, void *work);
+static void EncounterTask_PlaySound(EncounterTask *encounterTask, FieldEffectEncounter *effect);
+static void EncounterTask_Draw(FieldEffectTask *task, void *work);
 
 // The volume of the phenomenon's sound by the player's distance, in steps of 5 tiles
-static const u8 ENCOUNT_EFFECT_VOLUMES[4] = { 127, 90, 60, 40 };
+static const u8 ENCOUNTER_EFFECT_VOLUMES[4] = { 127, 90, 60, 40 };
 
 // The effect of each kind of phenomenon; the first three are variants of the first effect
-static const u8 ENCOUNT_EFFECT_INDICES[ENCOUNT_EFFECT_NONE] = {
-    ENCOUNT_SPEC_GRASS,      ENCOUNT_SPEC_GRASS,   ENCOUNT_SPEC_GRASS,   ENCOUNT_SPEC_REALLY_TALL_GRASS,
-    ENCOUNT_SPEC_DUST_CLOUD, ENCOUNT_SPEC_WATER_0, ENCOUNT_SPEC_WATER_1, ENCOUNT_SPEC_FLYING_SHADOW,
+static const u8 ENCOUNTER_EFFECT_INDICES[ENCOUNTER_EFFECT_NONE] = {
+    ENCOUNTER_SPEC_GRASS,      ENCOUNTER_SPEC_GRASS,   ENCOUNTER_SPEC_GRASS,   ENCOUNTER_SPEC_REALLY_TALL_GRASS,
+    ENCOUNTER_SPEC_DUST_CLOUD, ENCOUNTER_SPEC_WATER_0, ENCOUNTER_SPEC_WATER_1, ENCOUNTER_SPEC_FLYING_SHADOW,
 };
 
 // clang-format off
-static const FieldEffectTaskVTable ENCOUNT_TASK_VTABLE = {
-    sizeof(EncountTask),
-    EncountTask_Init,
-    EncountTask_Exit,
-    EncountTask_Update,
-    EncountTask_Draw,
+static const FieldEffectTaskVTable ENCOUNTER_TASK_VTABLE = {
+    sizeof(EncounterTask),
+    EncounterTask_Init,
+    EncounterTask_Exit,
+    EncounterTask_Update,
+    EncounterTask_Draw,
 };
 
 // clang-format on
 
 // clang-format off
-static EncountEffectSpec ENCOUNT_EFFECT_SPECS[ENCOUNT_SPEC_MAX] = {
+static EncounterEffectSpec ENCOUNTER_EFFECT_SPECS[ENCOUNTER_SPEC_MAX] = {
     { 1, 3, 4, TRUE, FALSE, SEQ_SE_FLD_70, 60, { 141, 0, 0, 0 } },
     { 1, 1, 4, TRUE, FALSE, SEQ_SE_FLD_70, 68, { 149, 0, 0, 0 } },
     { 2, 1, 1, FALSE, FALSE, SEQ_SE_FLD_73, 76, { 154, 123, 0, 0 } },
@@ -124,56 +124,57 @@ static EncountEffectSpec ENCOUNT_EFFECT_SPECS[ENCOUNT_SPEC_MAX] = {
 
 // clang-format on
 
-void *EncountTask_CreateGrass(FieldEffects *effects, HeapID heapId) {
-    return EncountTask_Create(effects, heapId, ENCOUNT_SPEC_GRASS);
+void *EncounterTask_CreateGrass(FieldEffects *effects, HeapID heapId) {
+    return EncounterTask_Create(effects, heapId, ENCOUNTER_SPEC_GRASS);
 }
 
-void *EncountTask_CreateReallyTallGrass(FieldEffects *effects, HeapID heapId) {
-    return EncountTask_Create(effects, heapId, ENCOUNT_SPEC_REALLY_TALL_GRASS);
+void *EncounterTask_CreateReallyTallGrass(FieldEffects *effects, HeapID heapId) {
+    return EncounterTask_Create(effects, heapId, ENCOUNTER_SPEC_REALLY_TALL_GRASS);
 }
 
-void *EncountTask_CreateDustCloud(FieldEffects *effects, HeapID heapId) {
-    return EncountTask_Create(effects, heapId, ENCOUNT_SPEC_DUST_CLOUD);
+void *EncounterTask_CreateDustCloud(FieldEffects *effects, HeapID heapId) {
+    return EncounterTask_Create(effects, heapId, ENCOUNTER_SPEC_DUST_CLOUD);
 }
 
-void *EncountTask_CreateWater0(FieldEffects *effects, HeapID heapId) {
-    return EncountTask_Create(effects, heapId, ENCOUNT_SPEC_WATER_0);
+void *EncounterTask_CreateWater0(FieldEffects *effects, HeapID heapId) {
+    return EncounterTask_Create(effects, heapId, ENCOUNTER_SPEC_WATER_0);
 }
 
-void *EncountTask_CreateWater1(FieldEffects *effects, HeapID heapId) {
-    return EncountTask_Create(effects, heapId, ENCOUNT_SPEC_WATER_1);
+void *EncounterTask_CreateWater1(FieldEffects *effects, HeapID heapId) {
+    return EncounterTask_Create(effects, heapId, ENCOUNTER_SPEC_WATER_1);
 }
 
-void *EncountTask_CreateFlyingShadow(FieldEffects *effects, HeapID heapId) {
-    return EncountTask_Create(effects, heapId, ENCOUNT_SPEC_FLYING_SHADOW);
+void *EncounterTask_CreateFlyingShadow(FieldEffects *effects, HeapID heapId) {
+    return EncounterTask_Create(effects, heapId, ENCOUNTER_SPEC_FLYING_SHADOW);
 }
 
-void EncountTask_Delete(FieldEffects *effects, void *data) {
-    EncountEffect_FreeResources(data);
+void EncounterTask_Delete(FieldEffects *effects, void *data) {
+    EncounterEffect_FreeResources(data);
     GFL_HeapFree(data);
 }
 
-static FieldEffectEncount *EncountTask_Create(FieldEffects *effects, HeapID heapId, u32 kind) {
-    FieldEffectEncount *effect = GFL_HeapAllocate(heapId, sizeof(FieldEffectEncount), TRUE, "fldeff_encount.c", 286);
+static FieldEffectEncounter *EncounterTask_Create(FieldEffects *effects, HeapID heapId, u32 kind) {
+    FieldEffectEncounter *effect =
+        GFL_HeapAllocate(heapId, sizeof(FieldEffectEncounter), TRUE, "fldeff_encount.c", 286);
 
     effect->effects = effects;
-    EncountTask_LoadKind(effect, kind);
+    EncounterTask_LoadKind(effect, kind);
     return effect;
 }
 
-static void EncountTask_LoadKind(FieldEffectEncount *effect, u32 kind) {
+static void EncounterTask_LoadKind(FieldEffectEncounter *effect, u32 kind) {
     ArcTool *arc;
 
-    effect->spec = ENCOUNT_EFFECT_SPECS[kind];
+    effect->spec = ENCOUNTER_EFFECT_SPECS[kind];
     arc = FieldEffects_GetArc(effect->effects);
-    if (kind == ENCOUNT_SPEC_GRASS) {
-        EncountTask_LoadKind0Models(effect, &effect->spec, arc);
+    if (kind == ENCOUNTER_SPEC_GRASS) {
+        EncounterTask_LoadKind0Models(effect, &effect->spec, arc);
     } else {
-        EncountTask_LoadModels(effect, &effect->spec, arc);
+        EncounterTask_LoadModels(effect, &effect->spec, arc);
     }
 }
 
-static void EncountEffectObj_Create(EncountEffectObj *obj, FieldEffectEncount *effect, u8 variant) {
+static void EncounterEffectObj_Create(EncounterEffectObj *obj, FieldEffectEncounter *effect, u8 variant) {
     int i;
 
     obj->mdl = GFL_G3DMdlCreate(effect->mdlRes[variant], 0, effect->mdlRes[variant]);
@@ -186,7 +187,7 @@ static void EncountEffectObj_Create(EncountEffectObj *obj, FieldEffectEncount *e
     }
 }
 
-static void EncountEffectObj_Free(EncountEffectObj *obj, FieldEffectEncount *effect) {
+static void EncounterEffectObj_Free(EncounterEffectObj *obj, FieldEffectEncounter *effect) {
     int i;
 
     for (i = 0; i < effect->spec.anmCount; i++) {
@@ -197,25 +198,25 @@ static void EncountEffectObj_Free(EncountEffectObj *obj, FieldEffectEncount *eff
 }
 
 // The grass of the first kind: this season's, the next variant's, and the first
-static void EncountTask_LoadKind0Models(FieldEffectEncount *effect, EncountEffectSpec *spec, ArcTool *arc) {
+static void EncounterTask_LoadKind0Models(FieldEffectEncounter *effect, EncounterEffectSpec *spec, ArcTool *arc) {
     u32 season = FieldEffects_GetSeason(effect->effects);
 
     effect->mdlRes[0] = GFL_G3DSysReadArcToolResource(arc, spec->mdlId + season);
     GFL_G3DResUploadTexData(effect->mdlRes[0]);
-    effect->anmRes[0] = GFL_G3DSysReadArcToolResource(arc, spec->anmIds[0] + season);
-    EncountEffectObj_Create(&effect->objs[0], effect, 0);
+    effect->anmRes[0] = GFL_G3DSysReadArcToolResource(arc, spec->animIds[0] + season);
+    EncounterEffectObj_Create(&effect->objs[0], effect, 0);
     season += spec->variantStep;
     effect->mdlRes[1] = GFL_G3DSysReadArcToolResource(arc, spec->mdlId + season);
     GFL_G3DResUploadTexData(effect->mdlRes[1]);
-    effect->anmRes[1] = GFL_G3DSysReadArcToolResource(arc, spec->anmIds[0] + season);
-    EncountEffectObj_Create(&effect->objs[1], effect, 1);
+    effect->anmRes[1] = GFL_G3DSysReadArcToolResource(arc, spec->animIds[0] + season);
+    EncounterEffectObj_Create(&effect->objs[1], effect, 1);
     effect->mdlRes[2] = GFL_G3DSysReadArcToolResource(arc, spec->mdlId);
     GFL_G3DResUploadTexData(effect->mdlRes[2]);
-    effect->anmRes[2] = GFL_G3DSysReadArcToolResource(arc, spec->anmIds[0]);
-    EncountEffectObj_Create(&effect->objs[2], effect, 2);
+    effect->anmRes[2] = GFL_G3DSysReadArcToolResource(arc, spec->animIds[0]);
+    EncounterEffectObj_Create(&effect->objs[2], effect, 2);
 }
 
-static void EncountTask_LoadModels(FieldEffectEncount *effect, EncountEffectSpec *spec, ArcTool *arc) {
+static void EncounterTask_LoadModels(FieldEffectEncounter *effect, EncounterEffectSpec *spec, ArcTool *arc) {
     int i;
     int j;
     u32 offset = 0;
@@ -231,17 +232,17 @@ static void EncountTask_LoadModels(FieldEffectEncount *effect, EncountEffectSpec
         effect->mdlRes[i] = GFL_G3DSysReadArcToolResource(arc, spec->mdlId + fileOffset);
         GFL_G3DResUploadTexData(effect->mdlRes[i]);
         for (j = 0; j < spec->anmCount; j++) {
-            effect->anmRes[i * spec->anmCount + j] = GFL_G3DSysReadArcToolResource(arc, fileOffset + spec->anmIds[j]);
+            effect->anmRes[i * spec->anmCount + j] = GFL_G3DSysReadArcToolResource(arc, fileOffset + spec->animIds[j]);
         }
-        EncountEffectObj_Create(&effect->objs[i], effect, i);
+        EncounterEffectObj_Create(&effect->objs[i], effect, i);
     }
 }
 
-static void EncountEffect_FreeResources(FieldEffectEncount *effect) {
+static void EncounterEffect_FreeResources(FieldEffectEncounter *effect) {
     int i;
 
     for (i = 0; i < effect->spec.variantCount; i++) {
-        EncountEffectObj_Free(&effect->objs[i], effect);
+        EncounterEffectObj_Free(&effect->objs[i], effect);
     }
     for (i = 0; i < effect->spec.anmCount * effect->spec.variantCount; i++) {
         GFL_G3DResFree(effect->anmRes[i]);
@@ -253,28 +254,29 @@ static void EncountEffect_FreeResources(FieldEffectEncount *effect) {
 }
 
 // Start the phenomenon of the given kind on the tile, only on the grid
-FieldEffectTask *EncountTask_Start(EncountSystem *system, FieldEffects *effects, u16 x, u16 z, fx32 height, u32 kind) {
+FieldEffectTask *EncounterTask_Start(EncountSystem *system, FieldEffects *effects, u16 x, u16 z, fx32 height,
+                                     u32 kind) {
     Field *field = FieldEffects_GetField(effects);
     u32 effectIndex;
-    FieldEffectEncount *effect;
-    EncountTaskParams params;
+    FieldEffectEncounter *effect;
+    EncounterTaskParams params;
 
-    if (Field_GetResolvedControllerTypeID(field) != FIELDMAP_CTRL_TYPE_GRID) {
+    if (Field_GetResolvedControllerTypeID(field) != FIELD_MAP_CONTROL_TYPE_GRID) {
         return NULL;
     }
-    effectIndex = ENCOUNT_EFFECT_INDICES[kind];
-    effect = FieldEffects_GetHandleData(effects, FLDEFF_ENCOUNT_GRASS + effectIndex);
+    effectIndex = ENCOUNTER_EFFECT_INDICES[kind];
+    effect = FieldEffects_GetHandleData(effects, FIELD_EFFECT_ENCOUNTER_GRASS + effectIndex);
     if (effect == NULL) {
         return NULL;
     }
-    MI_CpuFill8(&params, 0, sizeof(EncountTaskParams));
+    MI_CpuFill8(&params, 0, sizeof(EncounterTaskParams));
     params.system = system;
     params.effect = effect;
     params.actorSys = Field_GetActorSystem(field);
     params.x = x;
     params.z = z;
     params.effectIndex = effectIndex;
-    if (effectIndex == ENCOUNT_SPEC_GRASS) {
+    if (effectIndex == ENCOUNTER_SPEC_GRASS) {
         params.variant = kind;
     } else {
         params.variant = 0;
@@ -282,61 +284,61 @@ FieldEffectTask *EncountTask_Start(EncountSystem *system, FieldEffects *effects,
     params.pos.x = (x << 16) + FX32_CONST(8);
     params.pos.z = (z << 16) + FX32_CONST(8);
     params.pos.y = height;
-    return FieldEffects_TCBCreate(effects, &ENCOUNT_TASK_VTABLE, NULL, TRUE, &params, 0);
+    return FieldEffects_TCBCreate(effects, &ENCOUNTER_TASK_VTABLE, NULL, TRUE, &params, 0);
 }
 
-void EncountTask_SetPaused(FieldEffectTask *task, BOOL paused) {
+void EncounterTask_SetPaused(FieldEffectTask *task, BOOL paused) {
     if (task != NULL) {
-        EncountTask *encountTask = FieldEffects_GetObjectWork(task);
+        EncounterTask *encounterTask = FieldEffects_GetObjectWork(task);
 
-        encountTask->paused = paused;
+        encounterTask->paused = paused;
     }
 }
 
-void EncountTask_SetDrawHidden(FieldEffectTask *task, BOOL hidden) {
+void EncounterTask_SetDrawHidden(FieldEffectTask *task, BOOL hidden) {
     if (task != NULL) {
-        EncountTask *encountTask = FieldEffects_GetObjectWork(task);
+        EncounterTask *encounterTask = FieldEffects_GetObjectWork(task);
 
-        encountTask->hidden = hidden;
+        encounterTask->hidden = hidden;
     }
 }
 
-static void EncountTask_Init(FieldEffectTask *task, void *work) {
-    EncountTask *encountTask = work;
-    EncountTaskParams *params = FieldEffects_GetObjectParam(task);
+static void EncounterTask_Init(FieldEffectTask *task, void *work) {
+    EncounterTask *encounterTask = work;
+    EncounterTaskParams *params = FieldEffects_GetObjectParam(task);
 
-    encountTask->system = params->system;
-    encountTask->params = *params;
-    FieldEffects_SetObjectPos(task, &params->pos);
+    encounterTask->system = params->system;
+    encounterTask->params = *params;
+    FieldEffects_SetObjectPosition(task, &params->pos);
     if (FieldEffects_GetObjectMode(task) == FALSE) {
-        encountTask->unk00 = 1;
+        encounterTask->unk00 = 1;
     }
     FieldEffects_UpdateObject(task);
 }
 
-static void EncountTask_Exit(FieldEffectTask *task, void *work) {
+static void EncounterTask_Exit(FieldEffectTask *task, void *work) {
 }
 
-static void EncountTask_Update(FieldEffectTask *task, void *work) {
+static void EncounterTask_Update(FieldEffectTask *task, void *work) {
     int i;
-    EncountTask *encountTask = work;
-    FieldEffectEncount *effect = encountTask->params.effect;
+    EncounterTask *encounterTask = work;
+    FieldEffectEncounter *effect = encounterTask->params.effect;
 
-    if (Field_CheckMapLoadFinished(FieldEffects_GetField(effect->effects)) && !encountTask->paused) {
-        EncountTask_PlaySound(encountTask, effect);
+    if (Field_CheckMapLoadFinished(FieldEffects_GetField(effect->effects)) && !encounterTask->paused) {
+        EncounterTask_PlaySound(encounterTask, effect);
         for (i = 0; i < effect->spec.anmCount; i++) {
-            GFL_G3DActorStepAnmFrameLoop(effect->objs[encountTask->params.variant].actor, i, FX32_ONE);
+            GFL_G3DActorStepAnmFrameLoop(effect->objs[encounterTask->params.variant].actor, i, FX32_ONE);
         }
     }
 }
 
 // Play the sound at the start of each loop, quieter the further away the player is
-static void EncountTask_PlaySound(EncountTask *encountTask, FieldEffectEncount *effect) {
+static void EncounterTask_PlaySound(EncounterTask *encounterTask, FieldEffectEncounter *effect) {
     u16 distance = 0;
     fx32 frame;
 
-    GFL_G3DActorGetAnmFrame(effect->objs[encountTask->params.variant].actor, 0, &frame);
-    if (frame == 0 && EffectEncount_GetSpotDistance(encountTask->system, &distance)) {
+    GFL_G3DActorGetAnmFrame(effect->objs[encounterTask->params.variant].actor, 0, &frame);
+    if (frame == 0 && EffectEncounter_GetSpotDistance(encounterTask->system, &distance)) {
         u8 volume;
         u16 se;
         FieldSound *sound;
@@ -345,21 +347,21 @@ static void EncountTask_PlaySound(EncountTask *encountTask, FieldEffectEncount *
         if (distance > 3) {
             distance = 3;
         }
-        volume = ENCOUNT_EFFECT_VOLUMES[distance];
+        volume = ENCOUNTER_EFFECT_VOLUMES[distance];
         se = effect->spec.se;
-        sound = GameData_GetFieldSoundSystem(encountTask->system->gameData);
+        sound = GameData_GetFieldSoundSystem(encounterTask->system->gameData);
         FieldSnd_PlayAmbienceEx(sound, se, volume);
     }
 }
 
-static void EncountTask_Draw(FieldEffectTask *task, void *work) {
+static void EncounterTask_Draw(FieldEffectTask *task, void *work) {
     SRTMatrix srt = { { 0, 0, 0 }, { FX32_ONE, FX32_ONE, FX32_ONE } };
-    EncountTask *encountTask = work;
-    FieldEffectEncount *effect = encountTask->params.effect;
+    EncounterTask *encounterTask = work;
+    FieldEffectEncounter *effect = encounterTask->params.effect;
 
-    if (!encountTask->hidden) {
+    if (!encounterTask->hidden) {
         MTX_Identity33_(&srt.rotation);
-        FieldEffects_GetObjectPos(task, &srt.translation);
-        GFL_G3DSysDrawObjBBoxCull(effect->objs[encountTask->params.variant].actor, &srt);
+        FieldEffects_GetObjectPosition(task, &srt.translation);
+        GFL_G3DSysDrawObjBBoxCull(effect->objs[encounterTask->params.variant].actor, &srt);
     }
 }

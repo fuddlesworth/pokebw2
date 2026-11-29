@@ -179,7 +179,7 @@ void GymIcirrus_ToggleMovementAtPlace(GameSystem *gsys, int place) {
 
     if (place < PLACE_COUNT && controllerType == CONTROLLER_TYPE_HYBRID) {
         if (GymIcirrus_IsPlaceSwitchReady(state, place)) {
-            FieldmapCtrlHybrid_ReplacePlayer(Field_GetController(field), field);
+            FieldMapControlHybrid_ReplacePlayer(Field_GetController(field), field);
         }
     }
 }

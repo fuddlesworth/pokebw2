@@ -245,8 +245,8 @@ void BadgeGate_InitActors(BadgeGateWork *work) {
     s32 i;
     s32 j;
     BadgeGateActor *actor;
-    FieldExpObjAnm *anm0;
-    FieldExpObjAnm *anm1;
+    FieldExpObjAnm *anim0;
+    FieldExpObjAnm *anim1;
 
     for (i = 0; i < 8; i++) {
         actor = &work->actors0[i];
@@ -271,16 +271,16 @@ void BadgeGate_InitActors(BadgeGateWork *work) {
         FieldExpObj_GetActorMatrixPtr(actor->expObj, 0, actor->actor)->translation = sGatePositions[j];
         FieldExpObj_SetActorHidden(actor->expObj, 0, actor->actor, TRUE);
         FieldExpObj_SetActorCulling(actor->expObj, 0, actor->actor, 1);
-        anm0 = FieldExpObj_GetAnmInfo(actor->expObj, actor->scene, actor->actor, 0);
+        anim0 = FieldExpObj_GetAnmInfo(actor->expObj, actor->scene, actor->actor, 0);
         FieldExpObj_SetAnm(actor->expObj, actor->scene, actor->actor, 0, TRUE);
         FieldExpObj_SetAnmFrame(actor->expObj, actor->scene, actor->actor, 0, 0);
-        FieldExpObjAnm_SetLooped(anm0, FALSE);
+        FieldExpObjAnm_SetLooped(anim0, FALSE);
         BadgeGate_SetAnimPaused(actor, 0, TRUE);
-        anm1 = FieldExpObj_GetAnmInfo(actor->expObj, actor->scene, actor->actor, 1);
+        anim1 = FieldExpObj_GetAnmInfo(actor->expObj, actor->scene, actor->actor, 1);
         BadgeGate_SetAnimPaused(actor, 1, TRUE);
         FieldExpObj_SetAnm(actor->expObj, actor->scene, actor->actor, 1, TRUE);
         FieldExpObj_SetAnmFrame(actor->expObj, actor->scene, actor->actor, 1, 0);
-        FieldExpObjAnm_SetLooped(anm1, FALSE);
+        FieldExpObjAnm_SetLooped(anim1, FALSE);
     }
     for (j = 0; j < 9; j++) {
         actor = &work->actors1[j];
@@ -425,8 +425,8 @@ fx32 BadgeGate_GetOpenAnimFrame(BadgeGateWork *work) {
     for (i = 0; i < 8; i++) {
         entry = BadgeGate_GetActor(work, i, GATE_SCENE_OPEN);
         anm = FieldExpObj_GetAnmInfo(entry->expObj, entry->scene, entry->actor, 0);
-        if (!FieldExpObjAnm_IsPaused(anm)) {
-            return FieldExpObj_GetAnmFrame(entry->expObj, entry->scene, entry->actor, 0);
+        if (!FieldExpObjAnim_IsPaused(anm)) {
+            return FieldExpObj_GetAnimFrame(entry->expObj, entry->scene, entry->actor, 0);
         }
     }
     return 0;
@@ -487,10 +487,10 @@ GameEventReturnCode BadgeGate_LastGateEvent(GameEvent *event, u32 *state, void *
         setup.flags.animatePitch = TRUE;
         setup.flags.animateYaw = TRUE;
         setup.flags.animateTargetDistance = TRUE;
-        setup.flags.animateTargetPos = TRUE;
+        setup.flags.animateTargetPosition = TRUE;
         setup.flags.animateExtraTranslation = FALSE;
         setup.flags.animateFOV = FALSE;
-        FieldCameraAnm_SetAnimation(data->camera, &setup, 1);
+        FieldCameraAnim_SetAnimation(data->camera, &setup, 1);
         BadgeGate_AddLastGateScene(&data->lastActor, data->gimmickWork->expObj);
         (*state)++;
         break;

@@ -111,35 +111,35 @@ enum {
 // ScriptNative_UpdateShopUI's sequence: turn the camera to the counter, run the menu, turn it back and end, or, once
 // a tutor's move was bought, choose the Pokémon that learns it
 enum {
-    SHOP_SEQ_FINISH_CAMERA_DELAY,
-    SHOP_SEQ_WAIT_CAMERA_DELAY,
-    SHOP_SEQ_START_CAMERA,
-    SHOP_SEQ_WAIT_CAMERA,
-    SHOP_SEQ_UPDATE_UI,
-    SHOP_SEQ_RETURN_CAMERA,
-    SHOP_SEQ_WAIT_RETURN_CAMERA,
-    SHOP_SEQ_END,
-    SHOP_SEQ_CHOOSE_POKEMON,
-    SHOP_SEQ_SET_RESULT,
+    SHOP_SEQUENCE_FINISH_CAMERA_DELAY,
+    SHOP_SEQUENCE_WAIT_CAMERA_DELAY,
+    SHOP_SEQUENCE_START_CAMERA,
+    SHOP_SEQUENCE_WAIT_CAMERA,
+    SHOP_SEQUENCE_UPDATE_UI,
+    SHOP_SEQUENCE_RETURN_CAMERA,
+    SHOP_SEQUENCE_WAIT_RETURN_CAMERA,
+    SHOP_SEQUENCE_END,
+    SHOP_SEQUENCE_CHOOSE_POKEMON,
+    SHOP_SEQUENCE_SET_RESULT,
 };
 
 // ShopUI_Update's sequence: browse the list, choose an amount, confirm (showing the bag's count when only one can be
 // bought), buy, and the message that every step waits on before its nextState
 enum {
-    SHOP_UI_SEQ_INIT,
-    SHOP_UI_SEQ_BROWSE,
-    SHOP_UI_SEQ_SHOW_AMOUNT,
-    SHOP_UI_SEQ_CHOOSE_AMOUNT,
-    SHOP_UI_SEQ_RETURN_TO_LIST,
-    SHOP_UI_SEQ_CONFIRM_ONE,
-    SHOP_UI_SEQ_CONFIRM,
-    SHOP_UI_SEQ_WAIT_CONFIRM,
-    SHOP_UI_SEQ_BUY_ITEM,
-    SHOP_UI_SEQ_BUY_MOVE,
-    SHOP_UI_SEQ_TEACH_MOVE,
-    SHOP_UI_SEQ_PREMIER_BALL,
-    SHOP_UI_SEQ_WAIT_MESSAGE,
-    SHOP_UI_SEQ_EXIT,
+    SHOP_UI_SEQUENCE_INIT,
+    SHOP_UI_SEQUENCE_BROWSE,
+    SHOP_UI_SEQUENCE_SHOW_AMOUNT,
+    SHOP_UI_SEQUENCE_CHOOSE_AMOUNT,
+    SHOP_UI_SEQUENCE_RETURN_TO_LIST,
+    SHOP_UI_SEQUENCE_CONFIRM_ONE,
+    SHOP_UI_SEQUENCE_CONFIRM,
+    SHOP_UI_SEQUENCE_WAIT_CONFIRM,
+    SHOP_UI_SEQUENCE_BUY_ITEM,
+    SHOP_UI_SEQUENCE_BUY_MOVE,
+    SHOP_UI_SEQUENCE_TEACH_MOVE,
+    SHOP_UI_SEQUENCE_PREMIER_BALL,
+    SHOP_UI_SEQUENCE_WAIT_MESSAGE,
+    SHOP_UI_SEQUENCE_EXIT,
 };
 
 // What ShopUI_ChangeItemAmount did to the amount
@@ -164,7 +164,7 @@ typedef struct {
     u16 shopId;
     // The file of the items for each level
     u8 fileIds[6];
-} SpecialPokeMartHeader;
+} SpecialPokemonMartHeader;
 
 typedef struct {
     u32 bg;
@@ -188,7 +188,7 @@ typedef struct {
     u32 palette;
     u32 chars;
     u32 cellAnims;
-} ShopClActRes;
+} ShopCellActorResource;
 
 // The arguments of overlay 20's party list, where the player chooses who learns a tutor's move
 typedef struct {
@@ -209,7 +209,7 @@ typedef struct {
     TrainerCardSave *trainerCard;
     BagSave *bag;
     GameRecords *records;
-    BSubwayScoreData *bsubwayScore;
+    BSubwayScoreData *battleSubwayScore;
     KeyDataSave *keyData;
     ShopItem entries[45];
     u16 entryCount;
@@ -219,7 +219,7 @@ typedef struct {
     ListMenuOption *options;
     BmpMenu *confirmDialog;
     MsgData *msgData;
-    MsgData *itemInfoMsgData;
+    MsgData *itemInfoMessageData;
     WordSet *wordSet;
     StrBuf *priceFormat;
     StrBuf *message;
@@ -232,7 +232,7 @@ typedef struct {
     PrintStream *printStream;
     CellActorUnit *clactUnit;
     CellActor *actors[5];
-    ShopClActRes res[3];
+    ShopCellActorResource res[3];
     ArcTool *iconArc;
     u16 item;
     u32 price;
@@ -240,7 +240,7 @@ typedef struct {
     s16 amount;
     u16 listShown;
     u32 tutorIndex;
-    MsgData *moveInfoMsgData;
+    MsgData *moveInfoMessageData;
     BOOL boughtMove;
     u16 move;
     // Each entry's place in the tutor's list
@@ -261,10 +261,10 @@ typedef struct {
     u16 slot;
 } ShopScriptWork;
 
-static void StartShopCameraAnime(ShopScriptWork *shop, Field *field, FieldCamera *camera);
+static void StartShopCameraAnim(ShopScriptWork *shop, Field *field, FieldCamera *camera);
 static BOOL ScriptNative_UpdateShopUI(VM *vm, void *env);
 static void ShopUI_Init(GameSystem *gsys, ShopUIWork *wk, u32 shopId, u32 subId);
-static void ShopUI_LoadCurrencyDispMsg(ShopUIWork *wk, u8 currency);
+static void ShopUI_LoadCurrencyDisplayMessage(ShopUIWork *wk, u8 currency);
 static u32 ShopUI_GetBalance(ShopUIWork *wk);
 static void ShopUI_TryBuyItem(ShopUIWork *wk);
 static void ShopUI_TryBuyMove(ShopUIWork *wk);
@@ -274,12 +274,12 @@ static void ShopUI_SpendMoney(ShopUIWork *wk, u32 amount);
 static BOOL ShopUI_Update(GameSystem *gsys, ShopUIWork *wk, u32 shopId, u32 subId);
 static BOOL ShopUI_CheckSellingTMHM(ShopItem *items, int count);
 static void ShopUI_AppendOption(ShopUIWork *wk, u32 index, u8 mode, u32 item, MsgData *msgData);
-static void ShopUI_LoadPokeMartItems(ShopUIWork *wk, u32 shopId, u32 fileId, u32 badges);
+static void ShopUI_LoadPokemonMartItems(ShopUIWork *wk, u32 shopId, u32 fileId, u32 badges);
 static void ShopUI_LoadBPShopItems(ShopUIWork *wk, u32 index);
-static void ShopUI_LoadSpecialPokeMartItems(ShopUIWork *wk, int shopId);
+static void ShopUI_LoadSpecialPokemonMartItems(ShopUIWork *wk, int shopId);
 static void ShopUI_LoadMoveTutorItems(ShopUIWork *wk, u32 tutor);
 static void ShopUI_FreeListMenu(ShopUIWork *wk);
-static u32 ShopUI_LoadMsgData(ShopUIWork *wk, u32 shopId);
+static u32 ShopUI_LoadMessageData(ShopUIWork *wk, u32 shopId);
 static void ShopUI_FreeText(ShopUIWork *wk);
 static void ShopUI_LoadG2D(ShopUIWork *wk);
 static void ShopUI_FreeBG(ShopUIWork *wk);
@@ -288,16 +288,16 @@ static void ShopUI_LoadItemIconResources(ShopUIWork *wk);
 static void ShopUI_LoadItemSprite(ShopUIWork *wk, u16 item);
 static void ShopUI_CreateActors(ShopUIWork *wk);
 static void ShopUI_SetupSprites(ShopUIWork *wk);
-static void ShopUI_FreeClActResources(ShopUIWork *wk);
-static void ShopUI_SetupBmpWin(ShopUIWork *wk);
+static void ShopUI_FreeCellActorResources(ShopUIWork *wk);
+static void ShopUI_SetupBmpWindow(ShopUIWork *wk);
 static void ShopUI_FreeSprites(ShopUIWork *wk);
-static void ShopUI_UpdateMoneyDisp(ShopUIWork *wk);
+static void ShopUI_UpdateMoneyDisplay(ShopUIWork *wk);
 static void ShopUI_PrintBagCount(ShopUIWork *wk, u16 item);
 static void ShopUI_PrintDescription(ShopUIWork *wk, u16 item);
-static void ShopUI_UpdateItemAmountDisp(ShopUIWork *wk, u16 amount, u32 price);
+static void ShopUI_UpdateItemAmountDisplay(ShopUIWork *wk, u16 amount, u32 price);
 static void ShopUI_SetupMenuList(ShopUIWork *wk);
-static void ShopUI_PrintToRow(PrintQueue *queue, GFLBitmap *bitmap, int x, int y, const StrBuf *strbuf, Font *font,
-                              u16 color);
+static void ShopUI_PrintToRow(PrintQueue *queue, GFLBitmap *bitmap, int x, int y, const StrBuf *stringBuffer,
+                              Font *font, u16 color);
 static void ShopUI_PrintPrice(BmpMenuList *list, s32 value, u8 y);
 static void ShopUI_PrintTMPrice(BmpMenuList *list, s32 value, u8 y);
 static void ShopUI_CursorCallback(BmpMenuList *list, s32 value, u8 init);
@@ -309,7 +309,7 @@ static void ShopUI_DrawMessageFrame(BmpWin *window);
 static void ShopUI_PrintMessageInFrame(ShopUIWork *wk, u32 msgId);
 static void ShopUI_PrintItemBuyMessage(ShopUIWork *wk, u32 msgId, u16 item, u32 price, u16 amount);
 static void ShopUI_PrintTMBuyMessage(ShopUIWork *wk, u32 msgId, u16 item, u32 price);
-static void ShopUI_SetupMoveBuyMsg(ShopUIWork *wk, u32 msgId, u16 move, u32 price);
+static void ShopUI_SetupMoveBuyMessage(ShopUIWork *wk, u32 msgId, u16 move, u32 price);
 static u32 ShopUI_ChangeItemAmount(s16 *amount, u16 max, s32 delta);
 static u8 ShopUI_UpdateInput(ShopUIWork *wk);
 static void ShopUI_ClearListScreen(u32 index);
@@ -327,7 +327,7 @@ static const u32 SHOP_UI_CURRENCY_MSGIDS[] = { ScrcmdShop_Text_Empty_10, ScrcmdS
 static const u16 MOVE_TUTOR_CURRENCY_ITEMS[] = { ITEM_RED_SHARD, ITEM_BLUE_SHARD, ITEM_YELLOW_SHARD, ITEM_GREEN_SHARD };
 
 // The list file of the badge Poké Mart for each number of badges
-static const u8 BADGE_SHOP_DAT_IDS[] = { 0, 1, 1, 2, 2, 3, 3, 4, 5 };
+static const u8 BADGE_SHOP_DATA_IDS[] = { 0, 1, 1, 2, 2, 3, 3, 4, 5 };
 
 static const ShopWindowSetup sWindowShards = { 1, 5, 2, 5, 2, 11, 38 };
 
@@ -378,7 +378,7 @@ static const VecFx32 sCameraTargetOffsets[] = {
 };
 
 // clang-format off
-static const SpecialPokeMartHeader SPECIAL_POKE_MART_HEADERS[] = {
+static const SpecialPokemonMartHeader SPECIAL_POKEMON_MART_HEADERS[] = {
     { SHOP_ID_SPECIAL_MART_0_FIRST, { 26, 27, 28, 29, 30, 31 } },
     { SHOP_ID_SPECIAL_MART_0_FIRST + 1, { 32, 33, 34, 35, 36, 37 } },
     { SHOP_ID_SPECIAL_MART_0_FIRST + 2, { 38, 39, 40, 41, 42, 43 } },
@@ -569,13 +569,13 @@ static const ShopWindowSetup *sMartWindows[] = {
     &sWindowTitle, &sWindowMoney, &sWindowList, &sWindowInBag, &sWindowAmount, &sWindowInfo, &sWindowMessage,
 };
 
-BOOL Scrcmd_Shop_CallFriendlyShopBuy(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Shop_CallFriendlyShopBuy(VM *vm, FieldScriptEnv *env) {
     u16 shopId = ScriptReadAny(vm, env);
     GameSystem *gsys;
     GameData *gameData;
     Field *field;
     void **heapPtr;
-    FieldMsgBG *msgBGSys;
+    FieldMsgBG *messageBGSystem;
     ShopScriptWork *shop;
 
     ScriptReadVar(vm, env);
@@ -583,14 +583,14 @@ BOOL Scrcmd_Shop_CallFriendlyShopBuy(VM *vm, FieldScriptEnv *env) {
     gameData = GSYS_GetGameData(gsys);
     field = GSYS_GetField(gsys);
     heapPtr = ScriptWork_GetUserHeapPtr(FieldScriptEnv_GetScriptWork(env));
-    msgBGSys = Field_GetMsgBGSys(field);
+    messageBGSystem = Field_GetMsgBGSys(field);
     shop = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(ShopScriptWork), TRUE, "scrcmd_shop.c", 293);
     *heapPtr = shop;
-    shop->work.font = MsgBGPrinter_GetFont(msgBGSys);
+    shop->work.font = MsgBGPrinter_GetFont(messageBGSystem);
     shop->work.trainerCard = getTrainerCardDataBlkAddress(gameData);
     shop->work.heapId = HEAPID_FIELDMAP;
     shop->work.bag = GameData_GetBag(gameData);
-    shop->work.bsubwayScore = SaveControl_GetBlockPtr(GameData_GetSaveControl(gameData), SAVE_BLOCK_BSUBWAY_SCORE);
+    shop->work.battleSubwayScore = SaveControl_GetBlockPtr(GameData_GetSaveControl(gameData), SAVE_BLOCK_BSUBWAY_SCORE);
     shop->work.records = GameData_GetRecords(gameData);
     shop->work.keyData = getKeyDataBlkAddress(GameData_GetSaveControl(gameData));
     switch (shopId) {
@@ -653,13 +653,13 @@ BOOL Scrcmd_Shop_CallFriendlyShopBuy(VM *vm, FieldScriptEnv *env) {
 }
 
 // Turns the camera toward the counter, from the way the player faces
-static void StartShopCameraAnime(ShopScriptWork *shop, Field *field, FieldCamera *camera) {
+static void StartShopCameraAnim(ShopScriptWork *shop, Field *field, FieldCamera *camera) {
     FieldEvCameraAnimationSetup setup;
     u32 dir;
 
     shop->useBoundary = FieldCamera_IsUseBoundaryEnable(camera);
     FieldCamera_SetUseBoundaryEnable(camera, FALSE);
-    FieldCameraAnm_EnsureInitDone(camera);
+    FieldCameraAnim_EnsureInitDone(camera);
     dir = FieldPlayer_GetFaceDir(Field_GetPlayer(field));
     FieldCamera_CoordsGetEye(camera, &setup.targetCoords.cameraPos);
     FieldCamera_CoordsGetTarget(camera, &setup.targetCoords.targetPos);
@@ -672,8 +672,8 @@ static void StartShopCameraAnime(ShopScriptWork *shop, Field *field, FieldCamera
     setup.flags.animateYaw = FALSE;
     setup.flags.animateTargetDistance = FALSE;
     setup.flags.animateFOV = FALSE;
-    setup.flags.animateTargetPos = TRUE;
-    FieldCameraAnm_SetAnimationRealTime(camera, &setup, 10);
+    setup.flags.animateTargetPosition = TRUE;
+    FieldCameraAnim_SetAnimationRealTime(camera, &setup, 10);
 }
 
 static BOOL ScriptNative_UpdateShopUI(VM *vm, void *env) {
@@ -685,57 +685,57 @@ static BOOL ScriptNative_UpdateShopUI(VM *vm, void *env) {
     FieldCamera *camera = Field_GetCameraSystem(field);
 
     switch (shop->state) {
-    case SHOP_SEQ_FINISH_CAMERA_DELAY:
+    case SHOP_SEQUENCE_FINISH_CAMERA_DELAY:
         FieldCamera_FinishDelay(camera);
         shop->state++;
         break;
-    case SHOP_SEQ_WAIT_CAMERA_DELAY:
+    case SHOP_SEQUENCE_WAIT_CAMERA_DELAY:
         if (!FieldCamera_IsDelayActive(camera)) {
             shop->state++;
         }
         break;
-    case SHOP_SEQ_START_CAMERA:
-        StartShopCameraAnime(shop, field, camera);
+    case SHOP_SEQUENCE_START_CAMERA:
+        StartShopCameraAnim(shop, field, camera);
         shop->state++;
         break;
-    case SHOP_SEQ_WAIT_CAMERA:
+    case SHOP_SEQUENCE_WAIT_CAMERA:
         if (!FieldCamera_IsAnimating(camera)) {
             shop->state++;
-            shop->work.state = SHOP_UI_SEQ_INIT;
+            shop->work.state = SHOP_UI_SEQUENCE_INIT;
             setAlphaBlend_wrapper(FALSE);
         }
         break;
-    case SHOP_SEQ_UPDATE_UI:
+    case SHOP_SEQUENCE_UPDATE_UI:
         if (ShopUI_Update(gsys, &shop->work, shop->shopId, shop->subId)) {
             if (shop->work.boughtMove == TRUE) {
-                shop->state = SHOP_SEQ_CHOOSE_POKEMON;
+                shop->state = SHOP_SEQUENCE_CHOOSE_POKEMON;
             } else {
                 shop->state++;
             }
         }
         break;
-    case SHOP_SEQ_RETURN_CAMERA: {
+    case SHOP_SEQUENCE_RETURN_CAMERA: {
         FieldEvCameraAnimationFlags flags = { FALSE, FALSE, FALSE, FALSE, FALSE, TRUE };
 
-        FieldCameraAnm_SetReturnAnimation(camera, &flags, 8);
+        FieldCameraAnim_SetReturnAnimation(camera, &flags, 8);
         shop->state++;
         shop->unk1 = 0;
         break;
     }
-    case SHOP_SEQ_WAIT_RETURN_CAMERA:
+    case SHOP_SEQUENCE_WAIT_RETURN_CAMERA:
         if (!FieldCamera_IsAnimating(camera)) {
             FieldCamera_ResetBind(camera);
             FieldCamera_SetUseBoundaryEnable(camera, shop->useBoundary);
             FieldCamera_EnableDelay(camera);
-            FieldCameraAnm_EVCameraEnd(camera);
+            FieldCameraAnim_EVCameraEnd(camera);
             setAlphaBlend_wrapper(TRUE);
             shop->state++;
         }
         break;
-    case SHOP_SEQ_END:
+    case SHOP_SEQUENCE_END:
         GFL_HeapFree(*heapPtr);
         return TRUE;
-    case SHOP_SEQ_CHOOSE_POKEMON: {
+    case SHOP_SEQUENCE_CHOOSE_POKEMON: {
         GameEvent *event = ScriptWork_GetEvent(scriptWork);
         ShopMoveTutorListArgs args;
 
@@ -743,12 +743,12 @@ static BOOL ScriptNative_UpdateShopUI(VM *vm, void *env) {
         args.slot = &shop->slot;
         GetMoveTutorShopSortimentBits(gsys, shop->work.tutorMoveIndex, shop->work.tutorIndex, &args.learnable);
         args.move = shop->work.move;
-        GameEvent_ChainNext(event, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_POKE_STATUS,
-                                                                   EventMoveTutorPokeSelect_Create, &args));
+        GameEvent_ChainNext(event, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_POKEMON_STATUS,
+                                                                   EventMoveTutorPokemonSelect_Create, &args));
         shop->state++;
         break;
     }
-    case SHOP_SEQ_SET_RESULT: {
+    case SHOP_SEQUENCE_SET_RESULT: {
         EventWork *eventWork = GameData_GetEventWork(GSYS_GetGameData(gsys));
         u16 *result = EventWork_GetWkPtr(eventWork, SHOP_VAR_RESULT);
         u16 *move = EventWork_GetWkPtr(eventWork, SHOP_VAR_MOVE);
@@ -769,7 +769,7 @@ static BOOL ScriptNative_UpdateShopUI(VM *vm, void *env) {
         } else {
             *result = MOVE_TUTOR_RESULT_NONE;
         }
-        shop->state = SHOP_SEQ_END;
+        shop->state = SHOP_SEQUENCE_END;
         break;
     }
     }
@@ -782,10 +782,10 @@ static void ShopUI_Init(GameSystem *gsys, ShopUIWork *wk, u32 shopId, u32 subId)
     // The player's info goes unused
     GetGameDataPlayerInfo(gameData);
     wk->listMode = SHOP_LIST_ITEMS;
-    shopId = ShopUI_LoadMsgData(wk, shopId);
+    shopId = ShopUI_LoadMessageData(wk, shopId);
     switch (shopId) {
     case SHOP_ID_BADGE_MART:
-        ShopUI_LoadPokeMartItems(wk, shopId, subId, getBadgeCount(getTrainerCardDataBlkAddress(gameData)));
+        ShopUI_LoadPokemonMartItems(wk, shopId, subId, getBadgeCount(getTrainerCardDataBlkAddress(gameData)));
         break;
     case SHOP_ID_BP_ITEMS:
         ShopUI_LoadBPShopItems(wk, 0);
@@ -804,7 +804,7 @@ static void ShopUI_Init(GameSystem *gsys, ShopUIWork *wk, u32 shopId, u32 subId)
     case SHOP_ID_SPECIAL_MART_0_FIRST + 1:
     case SHOP_ID_SPECIAL_MART_0_FIRST + 2:
     case SHOP_ID_SPECIAL_MART_0_LAST:
-        ShopUI_LoadSpecialPokeMartItems(wk, shopId);
+        ShopUI_LoadSpecialPokemonMartItems(wk, shopId);
         break;
     case SHOP_ID_MOVE_TUTOR_NACRENE:
     case SHOP_ID_MOVE_TUTOR_HUMILAU:
@@ -815,21 +815,21 @@ static void ShopUI_Init(GameSystem *gsys, ShopUIWork *wk, u32 shopId, u32 subId)
         ShopUI_LoadMoveTutorItems(wk, wk->tutorIndex);
         break;
     default:
-        ShopUI_LoadPokeMartItems(wk, shopId, subId, 0);
+        ShopUI_LoadPokemonMartItems(wk, shopId, subId, 0);
         break;
     }
-    ShopUI_LoadCurrencyDispMsg(wk, wk->currency);
+    ShopUI_LoadCurrencyDisplayMessage(wk, wk->currency);
     ShopUI_LoadG2D(wk);
-    ShopUI_SetupBmpWin(wk);
+    ShopUI_SetupBmpWindow(wk);
     ShopUI_SetupSprites(wk);
-    ShopUI_UpdateMoneyDisp(wk);
+    ShopUI_UpdateMoneyDisplay(wk);
     ShopUI_SetupMenuList(wk);
     if (wk->listMode == SHOP_LIST_MOVES) {
         ShopUI_LoadItemSprite(wk, MOVE_TUTOR_CURRENCY_ITEMS[wk->tutorIndex]);
     }
 }
 
-static void ShopUI_LoadCurrencyDispMsg(ShopUIWork *wk, u8 currency) {
+static void ShopUI_LoadCurrencyDisplayMessage(ShopUIWork *wk, u8 currency) {
     if (currency == SHOP_CURRENCY_SHARDS) {
         wk->priceFormat = GFL_MsgDataLoadStrbufNew(wk->msgData, ScrcmdShop_Text_Shards);
     } else if (currency == SHOP_CURRENCY_BP) {
@@ -845,7 +845,7 @@ static u32 ShopUI_GetBalance(ShopUIWork *wk) {
         return BagSave_GetItemCountByID(wk->bag, MOVE_TUTOR_CURRENCY_ITEMS[wk->tutorIndex], wk->heapId);
     }
     if (wk->currency == SHOP_CURRENCY_BP) {
-        return BSubwayScoreData_GetBattlePoints(wk->bsubwayScore);
+        return BSubwayScoreData_GetBattlePoints(wk->battleSubwayScore);
     }
     return getCash(wk->trainerCard);
 }
@@ -857,8 +857,8 @@ static void ShopUI_TryBuyItem(ShopUIWork *wk) {
 
     if (!BagSave_CheckAvailItemSpace(wk->bag, wk->item, 1, wk->heapId)) {
         ShopUI_SetStatusDialogue(wk, ScrcmdShop_Text_CantTakeAnyMore, wk->item, FALSE);
-        wk->state = SHOP_UI_SEQ_WAIT_MESSAGE;
-        wk->nextState = SHOP_UI_SEQ_RETURN_TO_LIST;
+        wk->state = SHOP_UI_SEQUENCE_WAIT_MESSAGE;
+        wk->nextState = SHOP_UI_SEQUENCE_RETURN_TO_LIST;
         return;
     }
     if (balance < wk->price) {
@@ -867,20 +867,20 @@ static void ShopUI_TryBuyItem(ShopUIWork *wk) {
         } else {
             ShopUI_SetStatusDialogue(wk, ScrcmdShop_Text_DontHaveEnoughBp, wk->item, FALSE);
         }
-        wk->state = SHOP_UI_SEQ_WAIT_MESSAGE;
-        wk->nextState = SHOP_UI_SEQ_RETURN_TO_LIST;
+        wk->state = SHOP_UI_SEQUENCE_WAIT_MESSAGE;
+        wk->nextState = SHOP_UI_SEQUENCE_RETURN_TO_LIST;
         return;
     }
     if (balance >= wk->price && balance < wk->price * 2) {
         ShopUI_SetBuyConfirmMessage(wk, wk->listMode);
-        wk->state = SHOP_UI_SEQ_WAIT_MESSAGE;
-        wk->nextState = SHOP_UI_SEQ_CONFIRM_ONE;
+        wk->state = SHOP_UI_SEQUENCE_WAIT_MESSAGE;
+        wk->nextState = SHOP_UI_SEQUENCE_CONFIRM_ONE;
         return;
     }
     if (wk->listMode == SHOP_LIST_ITEMS) {
         ShopUI_SetStatusDialogue(wk, ScrcmdShop_Text_CertainlyHowManyWould, wk->item, FALSE);
-        wk->state = SHOP_UI_SEQ_WAIT_MESSAGE;
-        wk->nextState = SHOP_UI_SEQ_SHOW_AMOUNT;
+        wk->state = SHOP_UI_SEQUENCE_WAIT_MESSAGE;
+        wk->nextState = SHOP_UI_SEQUENCE_SHOW_AMOUNT;
         wk->maxAmount = balance / wk->price;
         if (wk->maxAmount > 99) {
             wk->maxAmount = 99;
@@ -890,8 +890,8 @@ static void ShopUI_TryBuyItem(ShopUIWork *wk) {
         }
     } else {
         ShopUI_SetBuyConfirmMessage(wk, wk->listMode);
-        wk->state = SHOP_UI_SEQ_WAIT_MESSAGE;
-        wk->nextState = SHOP_UI_SEQ_CONFIRM;
+        wk->state = SHOP_UI_SEQUENCE_WAIT_MESSAGE;
+        wk->nextState = SHOP_UI_SEQUENCE_CONFIRM;
     }
 }
 
@@ -899,13 +899,13 @@ static void ShopUI_TryBuyItem(ShopUIWork *wk) {
 static void ShopUI_TryBuyMove(ShopUIWork *wk) {
     if (ShopUI_GetBalance(wk) < wk->price) {
         ShopUI_SetStatusDialogue(wk, ScrcmdShop_Text_DontHaveEnough, MOVE_TUTOR_CURRENCY_ITEMS[wk->tutorIndex], TRUE);
-        wk->state = SHOP_UI_SEQ_WAIT_MESSAGE;
-        wk->nextState = SHOP_UI_SEQ_RETURN_TO_LIST;
+        wk->state = SHOP_UI_SEQUENCE_WAIT_MESSAGE;
+        wk->nextState = SHOP_UI_SEQUENCE_RETURN_TO_LIST;
         return;
     }
     ShopUI_SetBuyConfirmMessage(wk, wk->listMode);
-    wk->state = SHOP_UI_SEQ_WAIT_MESSAGE;
-    wk->nextState = SHOP_UI_SEQ_CONFIRM;
+    wk->state = SHOP_UI_SEQUENCE_WAIT_MESSAGE;
+    wk->nextState = SHOP_UI_SEQUENCE_CONFIRM;
 }
 
 static void ShopUI_UpdateItemBrowse(ShopUIWork *wk) {
@@ -923,7 +923,7 @@ static void ShopUI_UpdateItemBrowse(ShopUIWork *wk) {
         return;
     }
     if (index == BMPMENULIST_CANCEL) {
-        wk->state = SHOP_UI_SEQ_EXIT;
+        wk->state = SHOP_UI_SEQUENCE_EXIT;
         return;
     }
     wk->item = wk->entries[index].item;
@@ -961,7 +961,7 @@ static void ShopUI_SpendMoney(ShopUIWork *wk, u32 amount) {
         subCashFromTotal(wk->trainerCard, amount);
         RecordAdd(wk->records, RECORD_MONEY_SPENT, amount);
     } else {
-        BSubwayScoreData_SubBattlePoints(wk->bsubwayScore, amount);
+        BSubwayScoreData_SubBattlePoints(wk->battleSubwayScore, amount);
         RecordAdd(wk->records, RECORD_BP_SPENT, amount);
     }
     RecordAddOne(wk->records, RECORD_SHOP_PURCHASES);
@@ -974,32 +974,32 @@ static BOOL ShopUI_Update(GameSystem *gsys, ShopUIWork *wk, u32 shopId, u32 subI
     u32 result;
 
     switch (wk->state) {
-    case SHOP_UI_SEQ_INIT:
+    case SHOP_UI_SEQUENCE_INIT:
         ShopUI_Init(gsys, wk, shopId, subId);
         wk->state++;
         break;
-    case SHOP_UI_SEQ_BROWSE:
+    case SHOP_UI_SEQUENCE_BROWSE:
         ShopUI_UpdateItemBrowse(wk);
         break;
-    case SHOP_UI_SEQ_SHOW_AMOUNT:
+    case SHOP_UI_SEQUENCE_SHOW_AMOUNT:
         ShopUI_PrintBagCount(wk, wk->item);
-        ShopUI_UpdateItemAmountDisp(wk, wk->amount, wk->price);
+        ShopUI_UpdateItemAmountDisplay(wk, wk->amount, wk->price);
         ClActor_SetVisible(wk->actors[3], TRUE);
-        wk->state = SHOP_UI_SEQ_CHOOSE_AMOUNT;
+        wk->state = SHOP_UI_SEQUENCE_CHOOSE_AMOUNT;
         break;
-    case SHOP_UI_SEQ_CHOOSE_AMOUNT:
+    case SHOP_UI_SEQUENCE_CHOOSE_AMOUNT:
         wk->state = ShopUI_UpdateInput(wk);
         break;
-    case SHOP_UI_SEQ_RETURN_TO_LIST:
+    case SHOP_UI_SEQUENCE_RETURN_TO_LIST:
         ShopUI_ClearListScreen(0);
         BmpWin_FlushMap(wk->windows[2]);
         BmpWin_FlushMap(wk->windows[5]);
         GFL_BGSysQueueScrLoad(1);
         ClActor_SetVisible(wk->actors[3], FALSE);
         BmpMenuList_Redraw(wk->list);
-        wk->state = SHOP_UI_SEQ_BROWSE;
+        wk->state = SHOP_UI_SEQUENCE_BROWSE;
         break;
-    case SHOP_UI_SEQ_CONFIRM_ONE:
+    case SHOP_UI_SEQUENCE_CONFIRM_ONE:
         ShopUI_ClearListScreen(1);
         BmpWin_FlushMap(wk->windows[2]);
         ClActor_SetVisible(wk->actors[3], FALSE);
@@ -1007,71 +1007,71 @@ static BOOL ShopUI_Update(GameSystem *gsys, ShopUIWork *wk, u32 shopId, u32 subI
         if (wk->listMode != SHOP_LIST_TMS) {
             ShopUI_PrintBagCount(wk, wk->item);
         }
-        wk->state = SHOP_UI_SEQ_WAIT_CONFIRM;
+        wk->state = SHOP_UI_SEQUENCE_WAIT_CONFIRM;
         break;
-    case SHOP_UI_SEQ_CONFIRM:
+    case SHOP_UI_SEQUENCE_CONFIRM:
         ShopUI_ClearListScreen(1);
         BmpWin_FlushMap(wk->windows[2]);
         ClActor_SetVisible(wk->actors[3], FALSE);
         wk->confirmDialog = ShopUI_CreateConfirmDialog(&sConfirmDialogSetup, 1, 9, 0, wk->heapId);
-        wk->state = SHOP_UI_SEQ_WAIT_CONFIRM;
+        wk->state = SHOP_UI_SEQUENCE_WAIT_CONFIRM;
         break;
-    case SHOP_UI_SEQ_WAIT_CONFIRM:
+    case SHOP_UI_SEQUENCE_WAIT_CONFIRM:
         result = ConfirmDialog_Update(wk->confirmDialog);
         if (result == BMPMENU_NULL) {
             break;
         }
         if (result == CONFIRM_DIALOG_RESULT_YES) {
             if (wk->listMode == SHOP_LIST_MOVES) {
-                wk->state = SHOP_UI_SEQ_BUY_MOVE;
+                wk->state = SHOP_UI_SEQUENCE_BUY_MOVE;
             } else {
-                wk->state = SHOP_UI_SEQ_BUY_ITEM;
+                wk->state = SHOP_UI_SEQUENCE_BUY_ITEM;
             }
             ShopUI_ClearListScreen(1);
             BmpMenuList_Redraw(wk->list);
             BmpWin_FlushMap(wk->windows[2]);
             GFL_BGSysQueueScrLoad(1);
         } else if (result == BMPMENU_CANCEL) {
-            wk->state = SHOP_UI_SEQ_RETURN_TO_LIST;
+            wk->state = SHOP_UI_SEQUENCE_RETURN_TO_LIST;
         }
         break;
-    case SHOP_UI_SEQ_BUY_ITEM:
+    case SHOP_UI_SEQUENCE_BUY_ITEM:
         GFL_SndSEPlay(SEQ_SE_SYS_22);
         ShopUI_SetStatusDialogue(wk, ScrcmdShop_Text_HereThankPutAway, wk->item, wk->amount > 1);
         ShopUI_SpendMoney(wk, wk->price * wk->amount);
-        ShopUI_UpdateMoneyDisp(wk);
+        ShopUI_UpdateMoneyDisplay(wk);
         BagSave_AddItem(wk->bag, wk->item, wk->amount, wk->heapId);
-        wk->state = SHOP_UI_SEQ_WAIT_MESSAGE;
-        wk->nextState = SHOP_UI_SEQ_PREMIER_BALL;
+        wk->state = SHOP_UI_SEQUENCE_WAIT_MESSAGE;
+        wk->nextState = SHOP_UI_SEQUENCE_PREMIER_BALL;
         break;
-    case SHOP_UI_SEQ_BUY_MOVE:
+    case SHOP_UI_SEQUENCE_BUY_MOVE:
         ShopUI_SetStatusDialogue(wk, ScrcmdShop_Text_PickPokemonWantLearn, wk->item, FALSE);
-        wk->state = SHOP_UI_SEQ_WAIT_MESSAGE;
-        wk->nextState = SHOP_UI_SEQ_TEACH_MOVE;
+        wk->state = SHOP_UI_SEQUENCE_WAIT_MESSAGE;
+        wk->nextState = SHOP_UI_SEQUENCE_TEACH_MOVE;
         break;
-    case SHOP_UI_SEQ_TEACH_MOVE:
+    case SHOP_UI_SEQUENCE_TEACH_MOVE:
         wk->boughtMove = TRUE;
         wk->move = wk->item;
-        wk->state = SHOP_UI_SEQ_EXIT;
+        wk->state = SHOP_UI_SEQUENCE_EXIT;
         break;
-    case SHOP_UI_SEQ_PREMIER_BALL:
+    case SHOP_UI_SEQUENCE_PREMIER_BALL:
         // A Premier Ball for ten Poké Balls
         if (wk->item == ITEM_POKE_BALL && wk->amount >= 10) {
             ShopUI_SetStatusDialogue(wk, ScrcmdShop_Text_AlsoGetPremierBall, wk->item, FALSE);
             BagSave_AddItem(wk->bag, ITEM_PREMIER_BALL, 1, wk->heapId);
             RecordAddOne(wk->records, RECORD_PREMIER_BALLS);
-            wk->state = SHOP_UI_SEQ_WAIT_MESSAGE;
-            wk->nextState = SHOP_UI_SEQ_RETURN_TO_LIST;
+            wk->state = SHOP_UI_SEQUENCE_WAIT_MESSAGE;
+            wk->nextState = SHOP_UI_SEQUENCE_RETURN_TO_LIST;
         } else {
-            wk->state = SHOP_UI_SEQ_RETURN_TO_LIST;
+            wk->state = SHOP_UI_SEQUENCE_RETURN_TO_LIST;
         }
         break;
-    case SHOP_UI_SEQ_WAIT_MESSAGE:
+    case SHOP_UI_SEQUENCE_WAIT_MESSAGE:
         wk->state = ShopUI_WaitAB(wk);
         break;
-    case SHOP_UI_SEQ_EXIT:
+    case SHOP_UI_SEQUENCE_EXIT:
         ShopUI_FreeMenuList(wk);
-        ShopUI_FreeClActResources(wk);
+        ShopUI_FreeCellActorResources(wk);
         ShopUI_FreeSprites(wk);
         ShopUI_FreeBG(wk);
         ShopUI_FreeListMenu(wk);
@@ -1111,7 +1111,7 @@ static void ShopUI_AppendOption(ShopUIWork *wk, u32 index, u8 mode, u32 item, Ms
     }
 }
 
-static void ShopUI_LoadPokeMartItems(ShopUIWork *wk, u32 shopId, u32 fileId, u32 badges) {
+static void ShopUI_LoadPokemonMartItems(ShopUIWork *wk, u32 shopId, u32 fileId, u32 badges) {
     int count;
     MsgData *msgData;
     u8 *counts;
@@ -1122,7 +1122,7 @@ static void ShopUI_LoadPokeMartItems(ShopUIWork *wk, u32 shopId, u32 fileId, u32
     msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_ITEM_NAMES, wk->heapId);
     counts = GFL_ArcSysReadHeapNew(ARCID_SHOP_ITEM_COUNTS, 0, HEAPID_TAIL(wk->heapId));
     if (shopId == SHOP_ID_BADGE_MART) {
-        file = BADGE_SHOP_DAT_IDS[badges];
+        file = BADGE_SHOP_DATA_IDS[badges];
     } else {
         file = fileId + 6;
     }
@@ -1165,7 +1165,7 @@ static void ShopUI_LoadBPShopItems(ShopUIWork *wk, u32 index) {
     GFL_MsgDataFree(msgData);
 }
 
-static void ShopUI_LoadSpecialPokeMartItems(ShopUIWork *wk, int shopId) {
+static void ShopUI_LoadSpecialPokemonMartItems(ShopUIWork *wk, int shopId) {
     u32 fileId = 0;
     u32 level = 0;
     int value;
@@ -1181,13 +1181,13 @@ static void ShopUI_LoadSpecialPokeMartItems(ShopUIWork *wk, int shopId) {
             level = i;
         }
     }
-    for (i = 0; i < NELEMS(SPECIAL_POKE_MART_HEADERS); i++) {
-        if (shopId == SPECIAL_POKE_MART_HEADERS[i].shopId) {
-            fileId = SPECIAL_POKE_MART_HEADERS[i].fileIds[level];
+    for (i = 0; i < NELEMS(SPECIAL_POKEMON_MART_HEADERS); i++) {
+        if (shopId == SPECIAL_POKEMON_MART_HEADERS[i].shopId) {
+            fileId = SPECIAL_POKEMON_MART_HEADERS[i].fileIds[level];
             break;
         }
     }
-    ShopUI_LoadPokeMartItems(wk, shopId, fileId, 8);
+    ShopUI_LoadPokemonMartItems(wk, shopId, fileId, 8);
 }
 
 static void ShopUI_LoadMoveTutorItems(ShopUIWork *wk, u32 tutor) {
@@ -1215,10 +1215,10 @@ static void ShopUI_FreeListMenu(ShopUIWork *wk) {
     ListMenuCore_FreeOptionList(wk->options);
 }
 
-static u32 ShopUI_LoadMsgData(ShopUIWork *wk, u32 shopId) {
+static u32 ShopUI_LoadMessageData(ShopUIWork *wk, u32 shopId) {
     wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_SCRCMD_SHOP, wk->heapId);
-    wk->itemInfoMsgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_ITEM_DESCRIPTIONS, wk->heapId);
-    wk->moveInfoMsgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MOVE_DESCRIPTIONS, wk->heapId);
+    wk->itemInfoMessageData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_ITEM_DESCRIPTIONS, wk->heapId);
+    wk->moveInfoMessageData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MOVE_DESCRIPTIONS, wk->heapId);
     wk->wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
     wk->message = GFL_StrBufCreate(200, wk->heapId);
     wk->tcbManager = GFL_TCBExMgrCreate(wk->heapId, wk->heapId, 32, 32);
@@ -1234,8 +1234,8 @@ static void ShopUI_FreeText(ShopUIWork *wk) {
     GFL_StrBufFree(wk->ownedLabel);
     GFL_StrBufFree(wk->priceFormat);
     GFL_MsgDataFree(wk->msgData);
-    GFL_MsgDataFree(wk->itemInfoMsgData);
-    GFL_MsgDataFree(wk->moveInfoMsgData);
+    GFL_MsgDataFree(wk->itemInfoMessageData);
+    GFL_MsgDataFree(wk->moveInfoMessageData);
 }
 
 static void ShopUI_LoadG2D(ShopUIWork *wk) {
@@ -1337,7 +1337,7 @@ static void ShopUI_SetupSprites(ShopUIWork *wk) {
     ShopUI_CreateActors(wk);
 }
 
-static void ShopUI_FreeClActResources(ShopUIWork *wk) {
+static void ShopUI_FreeCellActorResources(ShopUIWork *wk) {
     ClActSys_FreeCellAnims(wk->res[2].cellAnims);
     ClActSys_FreeCellAnims(wk->res[1].cellAnims);
     ClActSys_FreeCellAnims(wk->res[0].cellAnims);
@@ -1350,9 +1350,9 @@ static void ShopUI_FreeClActResources(ShopUIWork *wk) {
     ClActUnit_Delete(wk->clactUnit);
 }
 
-static void ShopUI_SetupBmpWin(ShopUIWork *wk) {
+static void ShopUI_SetupBmpWindow(ShopUIWork *wk) {
     const ShopWindowSetup **setups;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     int i;
 
     if (wk->currency == SHOP_CURRENCY_SHARDS) {
@@ -1368,9 +1368,10 @@ static void ShopUI_SetupBmpWin(ShopUIWork *wk) {
         wk->windows[i] =
             BmpWin_CreateDynamic(setup->bg, setup->x, setup->y, setup->width, setup->height, setup->palette, 1);
     }
-    strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData, ScrcmdShop_Text_Money);
-    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(wk->windows[0]), 0, 0, strbuf, wk->font, PRINT_COLOR(15, 2, 15));
-    GFL_StrBufFree(strbuf);
+    stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, ScrcmdShop_Text_Money);
+    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(wk->windows[0]), 0, 0, stringBuffer, wk->font,
+                                   PRINT_COLOR(15, 2, 15));
+    GFL_StrBufFree(stringBuffer);
     PrintWindow_Init(&wk->printWindow, wk->windows[2]);
     wk->printQueue = PrintQueue_CreateDefault(wk->heapId);
     if (wk->currency == SHOP_CURRENCY_BP || wk->currency == SHOP_CURRENCY_SHARDS) {
@@ -1391,49 +1392,49 @@ static void ShopUI_FreeSprites(ShopUIWork *wk) {
     }
 }
 
-static void ShopUI_UpdateMoneyDisp(ShopUIWork *wk) {
+static void ShopUI_UpdateMoneyDisplay(ShopUIWork *wk) {
     StrBuf *format;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     GFLBitmap *bitmap;
 
     if (wk->currency == SHOP_CURRENCY_SHARDS) {
         format = GFL_MsgDataLoadStrbufNew(wk->msgData, ScrcmdShop_Text_X_2);
-        strbuf = GFL_StrBufCreate(10, wk->heapId);
+        stringBuffer = GFL_StrBufCreate(10, wk->heapId);
         WordSetNumber(wk->wordSet, 0,
                       BagSave_GetItemCountByID(wk->bag, MOVE_TUTOR_CURRENCY_ITEMS[wk->tutorIndex], wk->heapId), 3,
                       NUM_PAD_SPACE, 1);
     } else if (wk->currency == SHOP_CURRENCY_BP) {
         format = GFL_MsgDataLoadStrbufNew(wk->msgData, ScrcmdShop_Text_Bp_2);
-        strbuf = GFL_StrBufCreate(10, wk->heapId);
-        WordSetNumber(wk->wordSet, 0, BSubwayScoreData_GetBattlePoints(wk->bsubwayScore), 4, NUM_PAD_SPACE, 1);
+        stringBuffer = GFL_StrBufCreate(10, wk->heapId);
+        WordSetNumber(wk->wordSet, 0, BSubwayScoreData_GetBattlePoints(wk->battleSubwayScore), 4, NUM_PAD_SPACE, 1);
     } else {
         format = GFL_MsgDataLoadStrbufNew(wk->msgData, ScrcmdShop_Text_Empty_9);
-        strbuf = GFL_StrBufCreate(10, wk->heapId);
+        stringBuffer = GFL_StrBufCreate(10, wk->heapId);
         WordSetNumber(wk->wordSet, 0, getCash(wk->trainerCard), 7, NUM_PAD_SPACE, 1);
     }
-    GFL_WordSetFormatStrbuf(wk->wordSet, strbuf, format);
+    GFL_WordSetFormatStrbuf(wk->wordSet, stringBuffer, format);
     bitmap = BmpWin_GetBitmap(wk->windows[1]);
     GFL_BitmapFill(bitmap, 0);
-    GFL_TextRendererDrawToBitmapEx(bitmap, 0, 0, strbuf, wk->font, PRINT_COLOR(15, 2, 15));
+    GFL_TextRendererDrawToBitmapEx(bitmap, 0, 0, stringBuffer, wk->font, PRINT_COLOR(15, 2, 15));
     BmpWin_TransferNow(wk->windows[1]);
-    GFL_StrBufFree(strbuf);
+    GFL_StrBufFree(stringBuffer);
     GFL_StrBufFree(format);
 }
 
 // How many of the item the bag holds
 static void ShopUI_PrintBagCount(ShopUIWork *wk, u16 item) {
     StrBuf *format = GFL_MsgDataLoadStrbufNew(wk->msgData, ScrcmdShop_Text_Bag);
-    StrBuf *strbuf = GFL_StrBufCreate(20, wk->heapId);
+    StrBuf *stringBuffer = GFL_StrBufCreate(20, wk->heapId);
     GFLBitmap *bitmap;
 
     BmpWin_DrawFrame(wk->windows[3], WINFRAME_TRANSFER_NONE, 228, 9);
     WordSetNumber(wk->wordSet, 0, BagSave_GetItemCountByID(wk->bag, item, wk->heapId), 3, NUM_PAD_NONE, 1);
-    GFL_WordSetFormatStrbuf(wk->wordSet, strbuf, format);
+    GFL_WordSetFormatStrbuf(wk->wordSet, stringBuffer, format);
     bitmap = BmpWin_GetBitmap(wk->windows[3]);
     GFL_BitmapFill(bitmap, 15);
-    GFL_TextRendererDrawToBitmapEx(bitmap, 0, 0, strbuf, wk->font, PRINT_COLOR(1, 2, 15));
+    GFL_TextRendererDrawToBitmapEx(bitmap, 0, 0, stringBuffer, wk->font, PRINT_COLOR(1, 2, 15));
     BmpWin_TransferNow(wk->windows[3]);
-    GFL_StrBufFree(strbuf);
+    GFL_StrBufFree(stringBuffer);
     GFL_StrBufFree(format);
 }
 
@@ -1443,39 +1444,39 @@ static void ShopUI_PrintDescription(ShopUIWork *wk, u16 item) {
 
     GFL_BitmapFill(bitmap, 0);
     if (item <= ITEM_LAST) {
-        StrBuf *strbuf;
+        StrBuf *stringBuffer;
 
         if (wk->listMode == SHOP_LIST_MOVES) {
-            strbuf = GFL_MsgDataLoadStrbufNew(wk->moveInfoMsgData, item);
+            stringBuffer = GFL_MsgDataLoadStrbufNew(wk->moveInfoMessageData, item);
         } else {
-            strbuf = GFL_MsgDataLoadStrbufNew(wk->itemInfoMsgData, item);
+            stringBuffer = GFL_MsgDataLoadStrbufNew(wk->itemInfoMessageData, item);
         }
-        GFL_TextRendererDrawToBitmapEx(bitmap, 0, 0, strbuf, wk->font, PRINT_COLOR(15, 2, 0));
-        GFL_StrBufFree(strbuf);
+        GFL_TextRendererDrawToBitmapEx(bitmap, 0, 0, stringBuffer, wk->font, PRINT_COLOR(15, 2, 0));
+        GFL_StrBufFree(stringBuffer);
     }
     BmpWin_TransferNow(wk->windows[5]);
 }
 
-static void ShopUI_UpdateItemAmountDisp(ShopUIWork *wk, u16 amount, u32 price) {
+static void ShopUI_UpdateItemAmountDisplay(ShopUIWork *wk, u16 amount, u32 price) {
     StrBuf *amountFormat = GFL_MsgDataLoadStrbufNew(wk->msgData, ScrcmdShop_Text_X);
     StrBuf *priceFormat = GFL_MsgDataLoadStrbufNew(wk->msgData, SHOP_UI_CURRENCY_MSGIDS[wk->currency]);
-    StrBuf *strbuf = GFL_StrBufCreate(20, wk->heapId);
+    StrBuf *stringBuffer = GFL_StrBufCreate(20, wk->heapId);
     GFLBitmap *bitmap = BmpWin_GetBitmap(wk->windows[4]);
 
     GFL_BitmapFill(bitmap, 15);
     BmpWin_DrawFrame(wk->windows[4], WINFRAME_TRANSFER_NONE, 228, 9);
     WordSetNumber(wk->wordSet, 0, amount, 2, NUM_PAD_NONE, 1);
-    GFL_WordSetFormatStrbuf(wk->wordSet, strbuf, amountFormat);
-    GFL_TextRendererDrawToBitmapEx(bitmap, 0, 0, strbuf, wk->font, PRINT_COLOR(1, 2, 15));
+    GFL_WordSetFormatStrbuf(wk->wordSet, stringBuffer, amountFormat);
+    GFL_TextRendererDrawToBitmapEx(bitmap, 0, 0, stringBuffer, wk->font, PRINT_COLOR(1, 2, 15));
     WordSetNumber(wk->wordSet, 0, amount * price, 7, NUM_PAD_SPACE, 1);
-    GFL_WordSetFormatStrbuf(wk->wordSet, strbuf, priceFormat);
+    GFL_WordSetFormatStrbuf(wk->wordSet, stringBuffer, priceFormat);
     if (wk->currency == SHOP_CURRENCY_MONEY) {
-        GFL_TextRendererDrawToBitmapEx(bitmap, 35, 0, strbuf, wk->font, PRINT_COLOR(1, 2, 15));
+        GFL_TextRendererDrawToBitmapEx(bitmap, 35, 0, stringBuffer, wk->font, PRINT_COLOR(1, 2, 15));
     } else {
-        GFL_TextRendererDrawToBitmapEx(bitmap, 29, 0, strbuf, wk->font, PRINT_COLOR(1, 2, 15));
+        GFL_TextRendererDrawToBitmapEx(bitmap, 29, 0, stringBuffer, wk->font, PRINT_COLOR(1, 2, 15));
     }
     BmpWin_TransferNow(wk->windows[4]);
-    GFL_StrBufFree(strbuf);
+    GFL_StrBufFree(stringBuffer);
     GFL_StrBufFree(priceFormat);
     GFL_StrBufFree(amountFormat);
 }
@@ -1516,12 +1517,12 @@ static void ShopUI_SetupMenuList(ShopUIWork *wk) {
 }
 
 // Prints straight to the bitmap in the first row, and through the print queue below it
-static void ShopUI_PrintToRow(PrintQueue *queue, GFLBitmap *bitmap, int x, int y, const StrBuf *strbuf, Font *font,
-                              u16 color) {
+static void ShopUI_PrintToRow(PrintQueue *queue, GFLBitmap *bitmap, int x, int y, const StrBuf *stringBuffer,
+                              Font *font, u16 color) {
     if (y <= 8) {
-        GFL_TextRendererDrawToBitmapEx(bitmap, x, y, strbuf, font, color);
+        GFL_TextRendererDrawToBitmapEx(bitmap, x, y, stringBuffer, font, color);
     } else {
-        PrintQueue_PrintColor(queue, bitmap, x, y, strbuf, font, color);
+        PrintQueue_PrintColor(queue, bitmap, x, y, stringBuffer, font, color);
     }
 }
 
@@ -1604,15 +1605,15 @@ static BOOL ShopUI_PrintStreamCallback(u32 event) {
 // Puts an item's name and pocket in the word set, and prints a message in a new frame
 static void ShopUI_SetStatusDialogue(ShopUIWork *wk, u32 msgId, u16 item, BOOL plural) {
     u32 pocket = BagSave_GetActualItemPocket(wk->bag, item);
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
 
     GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[6]), 15);
     BmpWin_DrawFrame(wk->windows[6], WINFRAME_TRANSFER_NOW, 228, 9);
     loadItemText(wk->wordSet, 0, item, plural, FALSE);
     loadBagPocketNameToStrbuf(wk->wordSet, 1, pocket);
-    strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData, msgId);
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->message, strbuf);
-    GFL_StrBufFree(strbuf);
+    stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, msgId);
+    GFL_WordSetFormatStrbuf(wk->wordSet, wk->message, stringBuffer);
+    GFL_StrBufFree(stringBuffer);
     wk->printStream =
         PrintStream_CreateWithCallback(wk->windows[6], 0, 0, wk->message, wk->font, TextSpeed_GetCurrentWait(),
                                        wk->tcbManager, 0, wk->heapId, 0xffff, ShopUI_PrintStreamCallback);
@@ -1622,7 +1623,7 @@ static void ShopUI_SetStatusDialogue(ShopUIWork *wk, u32 msgId, u16 item, BOOL p
 // Asks whether to buy the item, the TM or the move. The callers pass the list mode, which the menu's own replaces
 static void ShopUI_SetBuyConfirmMessage(ShopUIWork *wk, u8 listMode) {
     if (wk->listMode == SHOP_LIST_MOVES) {
-        ShopUI_SetupMoveBuyMsg(wk, ScrcmdShop_Text_GotWillOk, wk->item, wk->price);
+        ShopUI_SetupMoveBuyMessage(wk, ScrcmdShop_Text_GotWillOk, wk->item, wk->price);
     } else if (wk->listMode == SHOP_LIST_TMS) {
         if (wk->currency == SHOP_CURRENCY_BP) {
             ShopUI_PrintTMBuyMessage(wk, ScrcmdShop_Text_NoWillBpOk, wk->item, wk->price);
@@ -1645,10 +1646,10 @@ static void ShopUI_DrawMessageFrame(BmpWin *window) {
 
 // Prints a message in the frame that is there already
 static void ShopUI_PrintMessageInFrame(ShopUIWork *wk, u32 msgId) {
-    StrBuf *strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData, msgId);
+    StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, msgId);
 
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->message, strbuf);
-    GFL_StrBufFree(strbuf);
+    GFL_WordSetFormatStrbuf(wk->wordSet, wk->message, stringBuffer);
+    GFL_StrBufFree(stringBuffer);
     wk->printStream =
         PrintStream_CreateWithCallback(wk->windows[6], 0, 0, wk->message, wk->font, TextSpeed_GetCurrentWait(),
                                        wk->tcbManager, 0, wk->heapId, 0xffff, NULL);
@@ -1673,7 +1674,7 @@ static void ShopUI_PrintTMBuyMessage(ShopUIWork *wk, u32 msgId, u16 item, u32 pr
     ShopUI_PrintMessageInFrame(wk, msgId);
 }
 
-static void ShopUI_SetupMoveBuyMsg(ShopUIWork *wk, u32 msgId, u16 move, u32 price) {
+static void ShopUI_SetupMoveBuyMessage(ShopUIWork *wk, u32 msgId, u16 move, u32 price) {
     ShopUI_DrawMessageFrame(wk->windows[6]);
     loadMoveNameToStrbuf(wk->wordSet, 0, move);
     loadItemText(wk->wordSet, 1, MOVE_TUTOR_CURRENCY_ITEMS[wk->tutorIndex], price != 1, FALSE);
@@ -1730,35 +1731,35 @@ static u8 ShopUI_UpdateInput(ShopUIWork *wk) {
     if (GCTX_HIDGetTypedKeys() & PAD_KEY_UP) {
         if (ShopUI_ChangeItemAmount(&wk->amount, wk->maxAmount, 1)) {
             GFL_SndSEPlay(SEQ_SE_SELECT1);
-            ShopUI_UpdateItemAmountDisp(wk, wk->amount, wk->price);
+            ShopUI_UpdateItemAmountDisplay(wk, wk->amount, wk->price);
         }
     } else if (GCTX_HIDGetTypedKeys() & PAD_KEY_DOWN) {
         if (ShopUI_ChangeItemAmount(&wk->amount, wk->maxAmount, -1)) {
             GFL_SndSEPlay(SEQ_SE_SELECT1);
-            ShopUI_UpdateItemAmountDisp(wk, wk->amount, wk->price);
+            ShopUI_UpdateItemAmountDisplay(wk, wk->amount, wk->price);
         }
     } else if (GCTX_HIDGetTypedKeys() & PAD_KEY_LEFT) {
         if (ShopUI_ChangeItemAmount(&wk->amount, wk->maxAmount, -10)) {
             GFL_SndSEPlay(SEQ_SE_SELECT1);
-            ShopUI_UpdateItemAmountDisp(wk, wk->amount, wk->price);
+            ShopUI_UpdateItemAmountDisplay(wk, wk->amount, wk->price);
         }
     } else if (GCTX_HIDGetTypedKeys() & PAD_KEY_RIGHT) {
         if (ShopUI_ChangeItemAmount(&wk->amount, wk->maxAmount, 10)) {
             GFL_SndSEPlay(SEQ_SE_SELECT1);
-            ShopUI_UpdateItemAmountDisp(wk, wk->amount, wk->price);
+            ShopUI_UpdateItemAmountDisplay(wk, wk->amount, wk->price);
         }
     }
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
         GFL_SndSEPlay(SEQ_SE_DECIDE1);
         ShopUI_SetBuyConfirmMessage(wk, wk->listMode);
-        wk->nextState = SHOP_UI_SEQ_CONFIRM;
-        return SHOP_UI_SEQ_WAIT_MESSAGE;
+        wk->nextState = SHOP_UI_SEQUENCE_CONFIRM;
+        return SHOP_UI_SEQUENCE_WAIT_MESSAGE;
     }
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
         GFL_SndSEPlay(SEQ_SE_CANCEL1);
-        return SHOP_UI_SEQ_RETURN_TO_LIST;
+        return SHOP_UI_SEQUENCE_RETURN_TO_LIST;
     }
-    return SHOP_UI_SEQ_CHOOSE_AMOUNT;
+    return SHOP_UI_SEQUENCE_CHOOSE_AMOUNT;
 }
 
 static void ShopUI_ClearListScreen(u32 index) {

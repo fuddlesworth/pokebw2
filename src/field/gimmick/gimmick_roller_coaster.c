@@ -52,14 +52,14 @@
 
 // The frames of paths 2 to 5 at which the ride's sounds change: the ambience stops, with or without a sound effect,
 // or a sound effect plays
-#define PATH2_FRAME_STOP_FLD26 FX32_CONST(191)
+#define PATH2_FRAME_STOP_FIELD26 FX32_CONST(191)
 #define PATH2_FRAME_STOP FX32_CONST(235)
-#define PATH2_FRAME_FLD27 FX32_CONST(255)
-#define PATH3_FRAME_STOP_FLD26 FX32_CONST(264)
+#define PATH2_FRAME_FIELD27 FX32_CONST(255)
+#define PATH3_FRAME_STOP_FIELD26 FX32_CONST(264)
 #define PATH3_FRAME_STOP FX32_CONST(305)
-#define PATH3_FRAME_FLD27 FX32_CONST(328)
-#define PATH4_FRAME_STOP_FLD67 FX32_CONST(177)
-#define PATH5_FRAME_STOP_FLD67 FX32_CONST(182)
+#define PATH3_FRAME_FIELD27 FX32_CONST(328)
+#define PATH4_FRAME_STOP_FIELD67 FX32_CONST(177)
+#define PATH5_FRAME_STOP_FIELD67 FX32_CONST(182)
 
 // How far a car moves in a frame, which sets the volume of its sound
 #define SPEED_FASTEST FX32_CONST(32)
@@ -108,8 +108,8 @@ static void RollerCoaster_Task(TCB *task, void *data);
 static u8 RollerCoaster_GetSpotPath(RollerCoasterWork *work, u8 spot);
 static u8 RollerCoaster_GetSpotCar(u8 spot);
 static BOOL RollerCoaster_IsCarAtSpot(RollerCoasterWork *work, u8 spot);
-static fx32 RollerCoaster_GetAnmFrame(FieldExpObjSystem *expObj, u16 actor, u16 anm);
-static void RollerCoaster_SetAnmFrame(FieldExpObjSystem *expObj, u16 actor, u16 anm, fx32 frame);
+static fx32 RollerCoaster_GetAnimFrame(FieldExpObjSystem *expObj, u16 actor, u16 anm);
+static void RollerCoaster_SetAnimFrame(FieldExpObjSystem *expObj, u16 actor, u16 anm, fx32 frame);
 static GameEventReturnCode RollerCoaster_SwitchEvent(GameEvent *event, u32 *state, void *data);
 static BOOL RollerCoaster_IsIntroNeeded(RollerCoasterSave *save, int car);
 static void RollerCoaster_SetIntroSeen(RollerCoasterSave *save, u8 car);
@@ -232,12 +232,12 @@ static const G3DSceneActorSetup sActors[] = {
 
 static const G3DSceneSetup sSceneSetup = { sResources, NELEMS(sResources), sActors, NELEMS(sActors) };
 
-static inline FieldExpObjAnm *RollerCoaster_GetAnm(FieldExpObjSystem *expObj, u8 actor, u8 anm) {
+static inline FieldExpObjAnm *RollerCoaster_GetAnim(FieldExpObjSystem *expObj, u8 actor, u8 anm) {
     return FieldExpObj_GetAnmInfo(expObj, 0, actor, anm);
 }
 
-static inline void RollerCoaster_SetAnmPaused(FieldExpObjSystem *expObj, u8 actor, u8 anm, BOOL paused) {
-    FieldExpObjAnm_SetPaused(RollerCoaster_GetAnm(expObj, actor, anm), paused);
+static inline void RollerCoaster_SetAnimPaused(FieldExpObjSystem *expObj, u8 actor, u8 anm, BOOL paused) {
+    FieldExpObjAnm_SetPaused(RollerCoaster_GetAnim(expObj, actor, anm), paused);
 }
 
 // Shows a switch or its track at the end of its animation for the switch's state
@@ -246,7 +246,7 @@ static inline void RollerCoaster_ShowSwitchState(FieldExpObjSystem *expObj, u8 a
     FieldExpObjAnm_SetLooped(FieldExpObj_GetAnmInfo(expObj, 0, actor, 0), FALSE);
     FieldExpObjAnm_SetLooped(FieldExpObj_GetAnmInfo(expObj, 0, actor, 1), FALSE);
     FieldExpObj_SetAnmFrame(expObj, 0, actor, state,
-                            FieldExpObjAnm_GetLastFrame(FieldExpObj_GetAnmInfo(expObj, 0, actor, state)));
+                            FieldExpObjAnim_GetLastFrame(FieldExpObj_GetAnmInfo(expObj, 0, actor, state)));
 }
 
 static u8 RollerCoaster_FindSpot(int x, int z) {
@@ -326,7 +326,7 @@ void RollerCoaster_Init(Field *field) {
     }
 
     work = Field_GetGimmickWorkBlock(field, GIMMICK_ID);
-    work->task = GFL_TCBMgrAddTask(Field_GetTCBMgr(field), RollerCoaster_Task, field, 0);
+    work->task = GFL_TCBMgrAddTask(Field_GetTCBManager(field), RollerCoaster_Task, field, 0);
     for (j = 0; j < CAR_COUNT; j++) {
         work->pendingSwitch[j] = FALSE;
         work->paths[j] = j * 2 + save->switches[j];
@@ -354,7 +354,7 @@ static void RollerCoaster_Task(TCB *task, void *data) {
             u8 anm = i * 2 + 1 + newSwitch;
             u8 actor = ACTOR_CAR + i;
 
-            if (RollerCoaster_GetAnmFrame(expObj, actor, anm) == 0) {
+            if (RollerCoaster_GetAnimFrame(expObj, actor, anm) == 0) {
                 RollerCoaster_SwitchPath(expObj, newSwitch, i);
                 work->paths[i] = i * 2 + save->switches[i];
                 if (work->ridePath != NO_PATH && work->ridePath / 2 == i && work->ridePath != work->paths[i]) {
@@ -392,7 +392,7 @@ static void RollerCoaster_Task(TCB *task, void *data) {
         } else {
             u8 index;
 
-            if (RollerCoaster_IsAtStation(path, FieldExpObj_GetAnmFrame(expObj, 0, actor, anm), &index)) {
+            if (RollerCoaster_IsAtStation(path, FieldExpObj_GetAnimFrame(expObj, 0, actor, anm), &index)) {
                 FieldExpObjAnm_SetPaused(anmInfo, TRUE);
                 if (work->ridePath != NO_PATH && i == work->ridePath / 2) {
                     FieldSnd_StopAmbience(fieldSound, SEQ_SE_FLD_25);
@@ -408,13 +408,13 @@ static void RollerCoaster_Task(TCB *task, void *data) {
         VecFx32 pos = { 0, FX32_CONST(32), 0 };
         u8 car = work->ridePath / 2;
         u8 anm = work->ridePath + 1;
-        fx32 frame = FieldExpObj_GetAnmFrame(expObj, 0, car, anm);
+        fx32 frame = FieldExpObj_GetAnimFrame(expObj, 0, car, anm);
 
         if (GFL_G3DCurveGetNowTranslationLoop(work->curve, &pos, frame / FX32_ONE)) {
             pos.x += sCarOrigins[car].x;
             pos.y += sCarOrigins[car].y;
             pos.z += sCarOrigins[car].z;
-            FieldPlayer_SetWPos(Field_GetPlayer(field), &pos);
+            FieldPlayer_SetWPosition(Field_GetPlayer(field), &pos);
         }
     } else {
         RollerCoaster_UpdateAmbience(field, work);
@@ -446,7 +446,7 @@ void RollerCoaster_Update(Field *field) {
         u8 actor = ACTOR_CAR + i;
         u8 anm = work->paths[i] + 1;
 
-        save->frames[i] = RollerCoaster_GetAnmFrame(expObj, actor, anm);
+        save->frames[i] = RollerCoaster_GetAnimFrame(expObj, actor, anm);
     }
 }
 
@@ -474,14 +474,14 @@ static BOOL RollerCoaster_IsCarAtSpot(RollerCoasterWork *work, u8 spot) {
     return station == spot;
 }
 
-static fx32 RollerCoaster_GetAnmFrame(FieldExpObjSystem *expObj, u16 actor, u16 anm) {
+static fx32 RollerCoaster_GetAnimFrame(FieldExpObjSystem *expObj, u16 actor, u16 anm) {
     fx32 frame = 0;
 
     GFL_G3DActorGetAnmFrame(FieldExpObj_GetActor(expObj, 0, actor), anm, &frame);
     return frame;
 }
 
-static void RollerCoaster_SetAnmFrame(FieldExpObjSystem *expObj, u16 actor, u16 anm, fx32 frame) {
+static void RollerCoaster_SetAnimFrame(FieldExpObjSystem *expObj, u16 actor, u16 anm, fx32 frame) {
     GFL_G3DActorSetAnmFrame(FieldExpObj_GetActor(expObj, 0, actor), anm, &frame);
 }
 
@@ -527,8 +527,8 @@ static GameEventReturnCode RollerCoaster_SwitchEvent(GameEvent *event, u32 *stat
             FieldExpObj_SetAnm(expObj, 0, trackActor, 0, FALSE);
             FieldExpObj_SetAnm(expObj, 0, switchActor, 1, TRUE);
             FieldExpObj_SetAnm(expObj, 0, trackActor, 1, TRUE);
-            RollerCoaster_SetAnmPaused(expObj, switchActor, 1, FALSE);
-            RollerCoaster_SetAnmPaused(expObj, trackActor, 1, FALSE);
+            RollerCoaster_SetAnimPaused(expObj, switchActor, 1, FALSE);
+            RollerCoaster_SetAnimPaused(expObj, trackActor, 1, FALSE);
             FieldExpObj_SetAnmFrame(expObj, 0, switchActor, 1, 0);
             FieldExpObj_SetAnmFrame(expObj, 0, trackActor, 1, 0);
             work->switchState = 1;
@@ -537,8 +537,8 @@ static GameEventReturnCode RollerCoaster_SwitchEvent(GameEvent *event, u32 *stat
             FieldExpObj_SetAnm(expObj, 0, trackActor, 1, FALSE);
             FieldExpObj_SetAnm(expObj, 0, switchActor, 0, TRUE);
             FieldExpObj_SetAnm(expObj, 0, trackActor, 0, TRUE);
-            RollerCoaster_SetAnmPaused(expObj, switchActor, 0, FALSE);
-            RollerCoaster_SetAnmPaused(expObj, trackActor, 0, FALSE);
+            RollerCoaster_SetAnimPaused(expObj, switchActor, 0, FALSE);
+            RollerCoaster_SetAnimPaused(expObj, trackActor, 0, FALSE);
             FieldExpObj_SetAnmFrame(expObj, 0, switchActor, 0, 0);
             FieldExpObj_SetAnmFrame(expObj, 0, trackActor, 0, 0);
             work->switchState = 0;
@@ -550,10 +550,10 @@ static GameEventReturnCode RollerCoaster_SwitchEvent(GameEvent *event, u32 *stat
     case SWITCH_STEP_WAIT_ANIM: {
         u8 switchActor = work->switchId + ACTOR_SWITCH;
         u8 trackActor = work->switchId + ACTOR_TRACK;
-        FieldExpObjAnm *switchAnm = FieldExpObj_GetAnmInfo(expObj, 0, switchActor, work->switchState);
-        FieldExpObjAnm *trackAnm = FieldExpObj_GetAnmInfo(expObj, 0, trackActor, work->switchState);
+        FieldExpObjAnm *switchAnim = FieldExpObj_GetAnmInfo(expObj, 0, switchActor, work->switchState);
+        FieldExpObjAnm *trackAnim = FieldExpObj_GetAnmInfo(expObj, 0, trackActor, work->switchState);
 
-        if (FieldExpObjAnm_IsPlaybackFinished(switchAnm) && FieldExpObjAnm_IsPlaybackFinished(trackAnm)) {
+        if (FieldExpObjAnm_IsPlaybackFinished(switchAnim) && FieldExpObjAnm_IsPlaybackFinished(trackAnim)) {
             RollerCoaster_ToggleSwitch(field, expObj);
             work->switchId = -1;
             return GAMEEVENT_DONE;
@@ -585,7 +585,7 @@ GameEvent *RollerCoaster_CheckRide(GameSystem *gsys) {
         int car = RollerCoaster_GetSpotCar(spot);
 
         work->ridePath = RollerCoaster_GetSpotPath(work, spot);
-        RollerCoaster_SetAnmPaused(Field_GetExpObjSystem(field), car, work->ridePath + 1, TRUE);
+        RollerCoaster_SetAnimPaused(Field_GetExpObjSystem(field), car, work->ridePath + 1, TRUE);
         work->waitCar = car;
         if (RollerCoaster_IsIntroNeeded(save, car)) {
             return GameEvent_Create(gsys, NULL, RollerCoaster_IntroEvent, 0);
@@ -671,13 +671,13 @@ static GameEventReturnCode RollerCoaster_RideEvent(GameEvent *event, u32 *state,
         work->curve = GFL_G3DCurveCreateToLoadBufferEntire(HEAPID_TAIL(HEAPID_FIELDMAP), ARCID_ROLLER_COASTER,
                                                            sRideCurves[work->ridePath], work->curveBuffer,
                                                            sizeof(work->curveBuffer));
-        RollerCoaster_SetAnmFrame(expObj, actor, 0, 0);
+        RollerCoaster_SetAnimFrame(expObj, actor, 0, 0);
         FieldExpObjAnm_SetPaused(anmInfo, FALSE);
         GFL_SndSEPlay(SEQ_SE_FLD_22);
         (*state)++;
         break;
     case RIDE_STEP_BOARD_WAIT:
-        if (RollerCoaster_GetAnmFrame(expObj, actor, 0) >= FX32_CONST(15)) {
+        if (RollerCoaster_GetAnimFrame(expObj, actor, 0) >= FX32_CONST(15)) {
             FieldExpObjAnm_SetPaused(anmInfo, TRUE);
             EventScriptCall_Start(event, SCRIPT_RIDE_START, NULL, 0, HEAPID_TAIL(HEAPID_FIELDMAP));
             (*state)++;
@@ -692,7 +692,7 @@ static GameEventReturnCode RollerCoaster_RideEvent(GameEvent *event, u32 *state,
         if (FieldExpObjAnm_IsPlaybackFinished(anmInfo)) {
             SetActorHidden(FieldPlayer_GetActor(Field_GetPlayer(field)), TRUE);
             FieldExpObjAnm_SetPaused(anmInfo, TRUE);
-            RollerCoaster_SetAnmPaused(expObj, actor, work->ridePath + 1, FALSE);
+            RollerCoaster_SetAnimPaused(expObj, actor, work->ridePath + 1, FALSE);
             work->waits[car] = 0;
             work->stations[car] = NO_SPOT;
             work->waitCar = NO_CAR;
@@ -710,22 +710,22 @@ static GameEventReturnCode RollerCoaster_RideEvent(GameEvent *event, u32 *state,
         }
         break;
     case RIDE_STEP_ALIGHT_START: {
-        FieldExpObjAnm *pathAnm = RollerCoaster_GetAnm(expObj, actor, work->ridePath + 1);
+        FieldExpObjAnm *pathAnim = RollerCoaster_GetAnim(expObj, actor, work->ridePath + 1);
         FieldActor *playerActor;
 
         work->waitCar = car;
-        FieldExpObjAnm_SetPaused(pathAnm, TRUE);
-        RollerCoaster_SetAnmFrame(expObj, actor, 0, 0);
+        FieldExpObjAnm_SetPaused(pathAnim, TRUE);
+        RollerCoaster_SetAnimFrame(expObj, actor, 0, 0);
         FieldExpObjAnm_SetPaused(anmInfo, FALSE);
         GFL_SndSEPlay(SEQ_SE_FLD_22);
         playerActor = FieldPlayer_GetActor(Field_GetPlayer(field));
-        CheckSetActorFaceDir(playerActor, DIR_DOWN);
+        CheckSetActorFaceDirection(playerActor, DIR_DOWN);
         SetActorHidden(playerActor, FALSE);
         (*state)++;
         break;
     }
     case RIDE_STEP_ALIGHT_WAIT:
-        if (RollerCoaster_GetAnmFrame(expObj, actor, 0) >= FX32_CONST(15)) {
+        if (RollerCoaster_GetAnimFrame(expObj, actor, 0) >= FX32_CONST(15)) {
             FieldExpObjAnm_SetPaused(anmInfo, TRUE);
             {
                 FieldPlayer *fieldPlayer = Field_GetPlayer(field);
@@ -734,7 +734,7 @@ static GameEventReturnCode RollerCoaster_RideEvent(GameEvent *event, u32 *state,
 
                 pos.x = sSpots[spot].x * GRID_SIZE + GRID_SIZE / 2;
                 pos.z = (sSpots[spot].z - 2) * GRID_SIZE + GRID_SIZE / 2;
-                FieldPlayer_SetWPos(fieldPlayer, &pos);
+                FieldPlayer_SetWPosition(fieldPlayer, &pos);
             }
             work->riding = FALSE;
             (*state)++;
@@ -752,7 +752,7 @@ static GameEventReturnCode RollerCoaster_RideEvent(GameEvent *event, u32 *state,
     case RIDE_STEP_ALIGHT_FINISH:
         if (FieldExpObjAnm_IsPlaybackFinished(anmInfo)) {
             FieldExpObjAnm_SetPaused(anmInfo, TRUE);
-            RollerCoaster_SetAnmPaused(expObj, actor, work->ridePath + 1, FALSE);
+            RollerCoaster_SetAnimPaused(expObj, actor, work->ridePath + 1, FALSE);
             work->waits[car] = 0;
             work->stations[car] = NO_SPOT;
             GFL_G3DCurveFree(work->curve);
@@ -769,41 +769,41 @@ static GameEventReturnCode RollerCoaster_RideEvent(GameEvent *event, u32 *state,
     // Paths 2 to 5 go through tunnels, where the ambience stops
     if (work->ridePath == 2 || work->ridePath == 3 || work->ridePath == 4 || work->ridePath == 5) {
         anm = work->ridePath + 1;
-        frame = RollerCoaster_GetAnmFrame(expObj, actor, anm);
+        frame = RollerCoaster_GetAnimFrame(expObj, actor, anm);
         switch (work->ridePath) {
         case 2:
-            if (frame == PATH2_FRAME_STOP_FLD26) {
+            if (frame == PATH2_FRAME_STOP_FIELD26) {
                 FieldSnd_StopAmbience(fieldSound, SEQ_SE_FLD_25);
                 GFL_SndStop();
                 GFL_SndSEPlay(SEQ_SE_FLD_26);
             } else if (frame == PATH2_FRAME_STOP) {
                 FieldSnd_StopAmbience(fieldSound, SEQ_SE_FLD_25);
                 GFL_SndStop();
-            } else if (frame == PATH2_FRAME_FLD27) {
+            } else if (frame == PATH2_FRAME_FIELD27) {
                 GFL_SndSEPlay(SEQ_SE_FLD_27);
             }
             break;
         case 3:
-            if (frame == PATH3_FRAME_STOP_FLD26) {
+            if (frame == PATH3_FRAME_STOP_FIELD26) {
                 FieldSnd_StopAmbience(fieldSound, SEQ_SE_FLD_25);
                 GFL_SndStop();
                 GFL_SndSEPlay(SEQ_SE_FLD_26);
             } else if (frame == PATH3_FRAME_STOP) {
                 FieldSnd_StopAmbience(fieldSound, SEQ_SE_FLD_25);
                 GFL_SndStop();
-            } else if (frame == PATH3_FRAME_FLD27) {
+            } else if (frame == PATH3_FRAME_FIELD27) {
                 GFL_SndSEPlay(SEQ_SE_FLD_27);
             }
             break;
         case 4:
-            if (frame == PATH4_FRAME_STOP_FLD67) {
+            if (frame == PATH4_FRAME_STOP_FIELD67) {
                 FieldSnd_StopAmbience(fieldSound, SEQ_SE_FLD_25);
                 GFL_SndStop();
                 GFL_SndSEPlay(SEQ_SE_FLD_67);
             }
             break;
         case 5:
-            if (frame == PATH5_FRAME_STOP_FLD67) {
+            if (frame == PATH5_FRAME_STOP_FIELD67) {
                 FieldSnd_StopAmbience(fieldSound, SEQ_SE_FLD_25);
                 GFL_SndStop();
                 GFL_SndSEPlay(SEQ_SE_FLD_67);
@@ -824,8 +824,8 @@ static GameEventReturnCode RollerCoaster_RideEvent(GameEvent *event, u32 *state,
         VecFx32 move;
 
         anm = work->ridePath + 1;
-        lastFrame = FieldExpObjAnm_GetLastFrame(FieldExpObj_GetAnmInfo(expObj, 0, actor, anm));
-        frame = RollerCoaster_GetAnmFrame(expObj, actor, anm);
+        lastFrame = FieldExpObjAnim_GetLastFrame(FieldExpObj_GetAnmInfo(expObj, 0, actor, anm));
+        frame = RollerCoaster_GetAnimFrame(expObj, actor, anm);
         nextFrame = frame + FX32_ONE;
         if (nextFrame >= lastFrame) {
             nextFrame = 0;
@@ -877,13 +877,13 @@ static GameEventReturnCode RollerCoaster_IntroEvent(GameEvent *event, u32 *state
         (*state)++;
         break;
     case INTRO_STEP_BOARD_START:
-        RollerCoaster_SetAnmFrame(expObj, actor, 0, 0);
+        RollerCoaster_SetAnimFrame(expObj, actor, 0, 0);
         FieldExpObjAnm_SetPaused(anmInfo, FALSE);
         GFL_SndSEPlay(SEQ_SE_FLD_22);
         (*state)++;
         break;
     case INTRO_STEP_BOARD_WAIT:
-        if (RollerCoaster_GetAnmFrame(expObj, actor, 0) >= FX32_CONST(15)) {
+        if (RollerCoaster_GetAnimFrame(expObj, actor, 0) >= FX32_CONST(15)) {
             FieldExpObjAnm_SetPaused(anmInfo, TRUE);
             EventScriptCall_Start(event, SCRIPT_INTRO_RIDE, NULL, 0, HEAPID_TAIL(HEAPID_FIELDMAP));
             (*state)++;
@@ -897,7 +897,7 @@ static GameEventReturnCode RollerCoaster_IntroEvent(GameEvent *event, u32 *state
     case INTRO_STEP_BOARD_FINISH:
         if (FieldExpObjAnm_IsPlaybackFinished(anmInfo)) {
             FieldExpObjAnm_SetPaused(anmInfo, TRUE);
-            RollerCoaster_SetAnmPaused(expObj, actor, work->ridePath + 1, FALSE);
+            RollerCoaster_SetAnimPaused(expObj, actor, work->ridePath + 1, FALSE);
             work->waits[car] = 0;
             work->stations[car] = NO_SPOT;
             work->ridePath = NO_PATH;
@@ -935,26 +935,26 @@ static void RollerCoaster_ToggleSwitch(Field *field, FieldExpObjSystem *expObj) 
 
 // Moves a car to its other path at the same frame
 static void RollerCoaster_SwitchPath(FieldExpObjSystem *expObj, u8 oldSwitch, u8 car) {
-    u8 oldAnm;
-    u8 newAnm;
+    u8 oldAnim;
+    u8 newAnim;
     u8 actor;
     fx32 frame;
     u8 paused;
 
     if (oldSwitch == 0) {
-        oldAnm = car * 2 + 1;
-        newAnm = oldAnm + 1;
+        oldAnim = car * 2 + 1;
+        newAnim = oldAnim + 1;
     } else {
-        newAnm = car * 2 + 1;
-        oldAnm = newAnm + 1;
+        newAnim = car * 2 + 1;
+        oldAnim = newAnim + 1;
     }
     actor = ACTOR_CAR + car;
-    frame = RollerCoaster_GetAnmFrame(expObj, actor, oldAnm);
-    FieldExpObj_SetAnm(expObj, 0, actor, oldAnm, FALSE);
-    FieldExpObj_SetAnm(expObj, 0, actor, newAnm, TRUE);
-    RollerCoaster_SetAnmFrame(expObj, actor, newAnm, frame);
-    paused = FieldExpObjAnm_IsPaused(FieldExpObj_GetAnmInfo(expObj, 0, actor, oldAnm));
-    FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(expObj, 0, actor, newAnm), paused);
+    frame = RollerCoaster_GetAnimFrame(expObj, actor, oldAnim);
+    FieldExpObj_SetAnm(expObj, 0, actor, oldAnim, FALSE);
+    FieldExpObj_SetAnm(expObj, 0, actor, newAnim, TRUE);
+    RollerCoaster_SetAnimFrame(expObj, actor, newAnim, frame);
+    paused = FieldExpObjAnim_IsPaused(FieldExpObj_GetAnmInfo(expObj, 0, actor, oldAnim));
+    FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(expObj, 0, actor, newAnim), paused);
 }
 
 static BOOL RollerCoaster_IsAtStation(u8 path, fx32 frame, u8 *index) {
@@ -972,7 +972,7 @@ static BOOL RollerCoaster_IsAtStation(u8 path, fx32 frame, u8 *index) {
 static BOOL RollerCoaster_IsBeforeSwitch(FieldExpObjSystem *expObj, u8 car, u8 path) {
     u8 actor = ACTOR_CAR + car;
 
-    if (RollerCoaster_GetAnmFrame(expObj, actor, path + 1) <= sSwitchFrames[car] * FX32_ONE) {
+    if (RollerCoaster_GetAnimFrame(expObj, actor, path + 1) <= sSwitchFrames[car] * FX32_ONE) {
         return TRUE;
     }
     return FALSE;
@@ -1094,9 +1094,9 @@ read:
 
 // Sets the ambience's volume by the speed of the car nearest the player
 static void RollerCoaster_UpdateAmbience(Field *field, RollerCoasterWork *work) {
-    fx32 nearestDist;
+    fx32 nearestDistance;
     int nearestCar;
-    int nearestAnm;
+    int nearestAnim;
     BOOL first;
     FieldSound *fieldSound;
     FieldExpObjSystem *expObj;
@@ -1125,22 +1125,22 @@ static void RollerCoaster_UpdateAmbience(Field *field, RollerCoasterWork *work) 
         anm = work->paths[car] + 1;
         // The animation's info is fetched but not used
         FieldExpObj_GetAnmInfo(expObj, 0, carActor, anm);
-        frame = RollerCoaster_GetAnmFrame(expObj, carActor, anm);
+        frame = RollerCoaster_GetAnimFrame(expObj, carActor, anm);
         RollerCoaster_GetJointTrans(GFL_G3DAnmGetRenderObj(GFL_G3DActorGetAnm(actor, anm))->resAnm, 0, frame, &pos);
         VEC_Add(&pos, &sCarOrigins[car], &pos);
         FieldPlayer_GetWPos(Field_GetPlayer(field), &playerPos);
         VEC_Subtract(&pos, &playerPos, &diff);
         dist = VEC_Mag(&diff);
-        // The original compares nearestDist before testing first, so the first car reads it before it is set
-        if (nearestDist > dist || first) {
-            nearestDist = dist;
+        // The original compares nearestDistance before testing first, so the first car reads it before it is set
+        if (nearestDistance > dist || first) {
+            nearestDistance = dist;
             nearestCar = carActor;
-            nearestAnm = work->paths[car] + 1;
+            nearestAnim = work->paths[car] + 1;
             first = FALSE;
         }
     }
 
-    if (nearestDist >= AMBIENCE_RANGE) {
+    if (nearestDistance >= AMBIENCE_RANGE) {
         volume = 0;
     } else {
         G3DActor *nearestActor = FieldExpObj_GetActor(expObj, 0, nearestCar);
@@ -1148,13 +1148,13 @@ static void RollerCoaster_UpdateAmbience(Field *field, RollerCoasterWork *work) 
         fx32 nextFrame;
         NNSG3dAnmObj *anmObj;
 
-        lastFrame = FieldExpObjAnm_GetLastFrame(FieldExpObj_GetAnmInfo(expObj, 0, nearestCar, nearestAnm));
-        frame = RollerCoaster_GetAnmFrame(expObj, nearestCar, nearestAnm);
+        lastFrame = FieldExpObjAnim_GetLastFrame(FieldExpObj_GetAnmInfo(expObj, 0, nearestCar, nearestAnim));
+        frame = RollerCoaster_GetAnimFrame(expObj, nearestCar, nearestAnim);
         nextFrame = frame + FX32_ONE;
         if (nextFrame >= lastFrame) {
             nextFrame = 0;
         }
-        anmObj = GFL_G3DAnmGetRenderObj(GFL_G3DActorGetAnm(nearestActor, nearestAnm));
+        anmObj = GFL_G3DAnmGetRenderObj(GFL_G3DActorGetAnm(nearestActor, nearestAnim));
         RollerCoaster_GetJointTrans(anmObj->resAnm, 0, frame, &trans);
         RollerCoaster_GetJointTrans(anmObj->resAnm, 0, nextFrame, &nextTrans);
         VEC_Subtract(&trans, &nextTrans, &move);

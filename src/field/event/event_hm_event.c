@@ -1,7 +1,7 @@
-// The hidden moves' events (a descriptive name). CalcPlayerActionPossibilities is placed here as a guess: it fills the
-// PlayerActionPossibilities that this file's checks take and is the only caller of HiddenArea_ContainsUnlessFlag, but a
-// file of its own between field_encount_st.c and this one would give the same ROM. Names from swan
-// (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), in English: swan's Hiden (the HMs) is HM
+// The hidden moves' events (a descriptive name). CalculationPlayerActionPossibilities is placed here as a guess: it
+// fills the PlayerActionPossibilities that this file's checks take and is the only caller of
+// HiddenArea_ContainsUnlessFlag, but a file of its own between field_encount_st.c and this one would give the same ROM.
+// Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), in English: swan's Hiden (the HMs) is HM
 #include "types.h"
 #include "app/party_list/party_list.h"
 #include "constants/moves.h"
@@ -37,7 +37,7 @@ static const HiddenArea ABYSSAL_RUINS_STRENGTH_ROCK_RADIUS = { 40, 26, 1, 2 };
 // function-local static, or as two u16s, they give the same ROM
 const u32 HM_EVENT_UNUSED = 0;
 
-void CalcPlayerActionPossibilities(Field *field, PlayerActionPossibilities *action) {
+void CalculationPlayerActionPossibilities(Field *field, PlayerActionPossibilities *action) {
     FieldPlayer *player;
     FieldActor *actor;
     u16 objCode;
@@ -72,7 +72,7 @@ void CalcPlayerActionPossibilities(Field *field, PlayerActionPossibilities *acti
     }
     direction = FieldPlayer_GetFaceDir(player);
     tileUnder = FieldPlayer_GetTileTypeUnder(player);
-    tileInFront = FieldPlayer_GetTileTypeInDir(player, direction);
+    tileInFront = FieldPlayer_GetTileTypeInDirection(player, direction);
     if (CheckSurfHeightAllow(player, direction) == TRUE) {
         action->flags |= 1 << HM_EVENT_SURF;
     }
@@ -144,7 +144,7 @@ const HiddenEventSpec HM_EVENTS_RUINS[HM_EVENT_MAX] = {
 };
 
 u32 CheckAllowHMEvent(u32 kind, PlayerActionPossibilities *context) {
-    HiddenCheckFunc check = GetHMEventCheckFunc(context, kind);
+    HiddenCheckFunction check = GetHMEventCheckFunction(context, kind);
     if (check == NULL) {
         return TRUE;
     }
@@ -158,7 +158,7 @@ void HiddenEventArgs_Set(HiddenEventArgs *args, u16 partySlot, u16 kind, u32 val
 }
 
 GameEvent *CreateHMEvent(u32 kind, HiddenEventArgs *args, PlayerActionPossibilities *context) {
-    HiddenCtorFunc ctor = GetHMEventCtorFunc(context, kind);
+    HiddenCtorFunction ctor = GetHMEventCtorFunction(context, kind);
     if (ctor == NULL) {
         return NULL;
     }
@@ -204,7 +204,7 @@ u32 EventSurfCall_Check(PlayerActionPossibilities *context) {
     if (state == FLD_PLAYER_EXSTATE_SURF) {
         return POKELIST_HM_CHECK_ALREADY_SURFING;
     }
-    if (state == FLD_PLAYER_EXSTATE_DIVE) {
+    if (state == FIELD_PLAYER_EXSTATE_DIVE) {
         return POKELIST_HM_CHECK_UNAVAILABLE;
     }
     if (HMEvent_CheckContextFlag(context, HM_EVENT_SURF) != 0) {
@@ -369,7 +369,7 @@ GameEventReturnCode EventFlash_Callback(GameEvent *event, u32 *state, void *data
     gameData = GSYS_GetGameData(work->gsys);
     GameData_GetEventWork(gameData);
     status = GameData_GetFieldStatus(gameData);
-    flash = FieldSkillMapEff_GetFlash(Field_GetSkillMapEff(GSYS_GetField(work->gsys)));
+    flash = FieldSkillMapEffect_GetFlash(Field_GetSkillMapEffect(GSYS_GetField(work->gsys)));
     heapId = Field_GetHeapID(GSYS_GetField(work->gsys));
     switch (*state) {
     case EVENT_FLASH_STEP_START_SCRIPT:
@@ -607,7 +607,7 @@ GameEvent *EventRuinsFlash_Create(HiddenEventArgs *param, PlayerActionPossibilit
     return event;
 }
 
-HiddenCheckFunc GetHMEventCheckFunc(PlayerActionPossibilities *context, u32 kind) {
+HiddenCheckFunction GetHMEventCheckFunction(PlayerActionPossibilities *context, u32 kind) {
     if ((s32)kind >= HM_EVENT_MAX) {
         return NULL;
     }
@@ -617,7 +617,7 @@ HiddenCheckFunc GetHMEventCheckFunc(PlayerActionPossibilities *context, u32 kind
     return HM_EVENTS_NORMAL[kind].check;
 }
 
-HiddenCtorFunc GetHMEventCtorFunc(PlayerActionPossibilities *context, u32 kind) {
+HiddenCtorFunction GetHMEventCtorFunction(PlayerActionPossibilities *context, u32 kind) {
     if ((s32)kind >= HM_EVENT_MAX) {
         return NULL;
     }

@@ -28,13 +28,13 @@ void FieldExpObj_SetAnm(FieldExpObjSystem *system, u16 scene, u16 actor, u16 anm
 void FieldExpObj_SetAnmFrame(FieldExpObjSystem *system, u16 scene, u16 actor, u16 anm, fx32 frame);
 
 // Sets the frames the animation advances per step (swan names the field FrameStep)
-void FieldExpObjAnm_SetFrameStep(FieldExpObjAnm *anm, fx32 step);
+void FieldExpObjAnim_SetFrameStep(FieldExpObjAnm *anm, fx32 step);
 void FieldExpObjAnm_SetPaused(FieldExpObjAnm *anm, u8 paused);
-u8 FieldExpObjAnm_IsPaused(FieldExpObjAnm *anm);
+u8 FieldExpObjAnim_IsPaused(FieldExpObjAnm *anm);
 void FieldExpObjAnm_SetLooped(FieldExpObjAnm *anm, u8 looped);
 BOOL FieldExpObjAnm_IsPlaybackFinished(FieldExpObjAnm *anm);
-fx32 FieldExpObj_GetAnmFrame(FieldExpObjSystem *system, u16 scene, u16 actor, u16 anm);
-fx32 FieldExpObjAnm_GetLastFrame(FieldExpObjAnm *anm);
+fx32 FieldExpObj_GetAnimFrame(FieldExpObjSystem *system, u16 scene, u16 actor, u16 anm);
+fx32 FieldExpObjAnim_GetLastFrame(FieldExpObjAnm *anm);
 FieldExpObjSystem *FieldExpObj_Create(u32 resourceLimit, u32 actorLimit, u32 heapId);
 void FieldExpObj_Free(FieldExpObjSystem *system);
 void FieldExpObj_Draw(FieldExpObjSystem *system);

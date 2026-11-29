@@ -27,7 +27,7 @@ enum {
 };
 
 // How far ahead of the actor the slide starts, the height it slides down to, and how far it slides per frame
-#define SLIPDOWN_START_DIST FX32_CONST(16)
+#define SLIPDOWN_START_DISTANCE FX32_CONST(16)
 #define SLIPDOWN_END_Y (-FX32_CONST(10))
 #define SLIPDOWN_SPEED FX32_CONST(8)
 
@@ -64,7 +64,7 @@ RailSlipdown *RailSlipdown_Create(GameSystem *gsys, Field *field, FieldActor *ac
     work = GFL_HeapAllocate(Field_GetHeapID(field), sizeof(RailSlipdown), TRUE, "rail_slipdown.c", 128);
     work->mapper = Field_GetNoGridMapper(field);
     work->actor = actor;
-    work->railUnit = FldAct_GetRailUnit(actor);
+    work->railUnit = FieldActor_GetRailUnit(actor);
     work->effects = Field_GetFieldEffects(field);
     work->camera = Field_GetCameraSystem(field);
     if (stopPlayer) {
@@ -73,11 +73,11 @@ RailSlipdown *RailSlipdown_Create(GameSystem *gsys, Field *field, FieldActor *ac
     } else {
         work->player = NULL;
     }
-    FldAct_SetHeightCalcDisabled(work->actor, TRUE);
-    FldAct_SetMapAttrDisabled(work->actor, TRUE);
+    FieldActor_SetHeightCalculationDisabled(work->actor, TRUE);
+    FieldActor_SetMapAttributeDisabled(work->actor, TRUE);
     SetActorCollisionEnabled(work->actor, FALSE);
     DisableActorMovement(work->actor);
-    work->task = GFL_TCBMgrAddTask(Field_GetTCBMgr(field), RailSlipdown_Task, work, 0);
+    work->task = GFL_TCBMgrAddTask(Field_GetTCBManager(field), RailSlipdown_Task, work, 0);
     return work;
 }
 
@@ -115,10 +115,10 @@ static void RailSlipdown_Task(TCB *tcb, void *data) {
         found = FALSE;
         dir.y = 0;
         VEC_Fx16Normalize(&dir, &dir);
-        RailUnit_GetCalcPos(work->railUnit, &pos);
-        work->start.x = pos.x + FX_Mul(dir.x, SLIPDOWN_START_DIST);
-        work->start.y = pos.y + FX_Mul(dir.y, SLIPDOWN_START_DIST);
-        work->start.z = pos.z + FX_Mul(dir.z, SLIPDOWN_START_DIST);
+        RailUnit_GetCalculationPosition(work->railUnit, &pos);
+        work->start.x = pos.x + FX_Mul(dir.x, SLIPDOWN_START_DISTANCE);
+        work->start.y = pos.y + FX_Mul(dir.y, SLIPDOWN_START_DISTANCE);
+        work->start.z = pos.z + FX_Mul(dir.z, SLIPDOWN_START_DISTANCE);
         height = work->start.y - SLIPDOWN_END_Y;
         work->end.y = SLIPDOWN_END_Y;
         // The slope's length for its height, about 1.155 (2 / sqrt(3)) times it
@@ -135,7 +135,7 @@ static void RailSlipdown_Task(TCB *tcb, void *data) {
         // From two steps to the side, step across the rail and land on the last free tile before a blocked one
         railPos = work->railPos;
         maxSide = FieldRailSystem_GetLocationWidthGrid(rail, &work->railPos);
-        if (!(GetTileFlags(FieldNoGridMapper_GetTileAtPos(work->mapper, &railPos)) & 1)) {
+        if (!(GetTileFlags(FieldNoGridMapper_GetTileAtPosition(work->mapper, &railPos)) & 1)) {
             found = TRUE;
         }
         railPos.posSide += 2;
@@ -145,7 +145,7 @@ static void RailSlipdown_Task(TCB *tcb, void *data) {
         count = maxSide + railPos.posSide;
         for (i = 0; i < count; i++) {
             railPos.posSide--;
-            if (GetTileFlags(FieldNoGridMapper_GetTileAtPos(work->mapper, &railPos)) & 1) {
+            if (GetTileFlags(FieldNoGridMapper_GetTileAtPosition(work->mapper, &railPos)) & 1) {
                 break;
             }
             work->railPos = railPos;
@@ -184,7 +184,7 @@ static void RailSlipdown_Task(TCB *tcb, void *data) {
         FieldCamera_ChangeTransformType(work->camera, 2);
         FieldCamera_CoordsGetEye(work->camera, &work->eye);
         FieldCamera_CoordsGetTarget(work->camera, &work->target);
-        FieldNoGridMapper_SetPlayerPos(work->mapper, &work->railPos);
+        FieldNoGridMapper_SetPlayerPosition(work->mapper, &work->railPos);
         if (FieldCamera_GetBind(work->camera) != NULL) {
             FieldCamera_CoordsSetTarget(work->camera, &work->end);
             FieldCamera_ClearBind(work->camera);
@@ -221,13 +221,13 @@ static void RailSlipdown_Task(TCB *tcb, void *data) {
                     work->start.z + FX_Mul(work->dir.z, dist));
             // Dust every other frame
             if (work->frame % 2 == 0) {
-                FldeffDust_Start(work->actor, work->effects);
+                FieldEffectDust_Start(work->actor, work->effects);
             }
         }
         if (work->player != NULL) {
-            FieldPlayer_SetWPos(work->player, &pos);
+            FieldPlayer_SetWPosition(work->player, &pos);
         } else {
-            SetActorWPosValue(work->actor, &pos);
+            SetActorWPositionValue(work->actor, &pos);
         }
         if (work->player == NULL) {
             break;
@@ -248,17 +248,17 @@ static void RailSlipdown_Task(TCB *tcb, void *data) {
 
         GFL_SndPlayerStop(GFL_SndSeqGetPlayerIndex(SEQ_SE_FLD_92));
         if (work->player != NULL) {
-            FieldPlayer_SetRailPos(work->player, &work->railPos);
-            FieldPlayer_GetRailWorldPos(work->player, &pos);
-            FieldPlayer_SetWPos(work->player, &pos);
+            FieldPlayer_SetRailPosition(work->player, &work->railPos);
+            FieldPlayer_GetRailWorldPosition(work->player, &pos);
+            FieldPlayer_SetWPosition(work->player, &pos);
             FieldNoGridMapper_SetCameraAreaEnabled(work->mapper, TRUE);
             FieldNoGridMapper_ForceUpdateCamera(work->mapper);
         } else {
             SetActorInitedPositionRail(work->actor, &work->railPos);
         }
         ClearActorMovementFlag(work->actor, ACTOR_MOVEMENT_FLAG_HIDE_SHADOW);
-        FldAct_SetHeightCalcDisabled(work->actor, FALSE);
-        FldAct_SetMapAttrDisabled(work->actor, FALSE);
+        FieldActor_SetHeightCalculationDisabled(work->actor, FALSE);
+        FieldActor_SetMapAttributeDisabled(work->actor, FALSE);
         SetActorCollisionEnabled(work->actor, TRUE);
         EnableActorMovement(work->actor);
         work->state = SLIPDOWN_STATE_DONE;

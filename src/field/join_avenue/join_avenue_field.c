@@ -28,92 +28,92 @@
 
 // The sources of text displayed in a balloon
 enum {
-    RESORT_BUBBLE_GREETING = 0,
-    RESORT_BUBBLE_MESSAGE1 = 1,
-    RESORT_BUBBLE_MESSAGE2 = 2,
-    RESORT_BUBBLE_MESSAGE1_ALT = 3,
-    RESORT_BUBBLE_PLAYER_MESSAGE1 = 4,
-    RESORT_BUBBLE_PLAYER_MESSAGE2 = 5,
-    RESORT_BUBBLE_TITLE = 6,
-    RESORT_BUBBLE_FIXED_MESSAGE = 7,
+    JOIN_AVENUE_BUBBLE_GREETING = 0,
+    JOIN_AVENUE_BUBBLE_MESSAGE1 = 1,
+    JOIN_AVENUE_BUBBLE_MESSAGE2 = 2,
+    JOIN_AVENUE_BUBBLE_MESSAGE1_ALT = 3,
+    JOIN_AVENUE_BUBBLE_PLAYER_MESSAGE1 = 4,
+    JOIN_AVENUE_BUBBLE_PLAYER_MESSAGE2 = 5,
+    JOIN_AVENUE_BUBBLE_TITLE = 6,
+    JOIN_AVENUE_BUBBLE_FIXED_MESSAGE = 7,
 };
 
 // The function-table indices of sWalkerStates
 enum {
-    RESORT_WALKER_CHECK_STEPS = 0,
-    RESORT_WALKER_STEP = 1,
-    RESORT_WALKER_WAIT_STEP = 2,
-    RESORT_WALKER_LOOK_AROUND = 3,
-    RESORT_WALKER_STOP_AT_SHOP = 4,
+    JOIN_AVENUE_WALKER_CHECK_STEPS = 0,
+    JOIN_AVENUE_WALKER_STEP = 1,
+    JOIN_AVENUE_WALKER_WAIT_STEP = 2,
+    JOIN_AVENUE_WALKER_LOOK_AROUND = 3,
+    JOIN_AVENUE_WALKER_STOP_AT_SHOP = 4,
 };
 
 // The balloon display cycle
 enum {
-    RESORT_BUBBLES_DELAY = 0,
-    RESORT_BUBBLES_SHOW = 1,
-    RESORT_BUBBLES_WAIT = 2,
+    JOIN_AVENUE_BUBBLES_DELAY = 0,
+    JOIN_AVENUE_BUBBLES_SHOW = 1,
+    JOIN_AVENUE_BUBBLES_WAIT = 2,
 };
 
-// The steps of ResortWalker_StateStopAtShop
+// The steps of JoinAvenueWalker_StateStopAtShop
 enum {
-    RESORT_WALKER_STOP_FACE_SHOP,
-    RESORT_WALKER_STOP_WAIT_TURN,
-    RESORT_WALKER_STOP_START_ACTION,
-    RESORT_WALKER_STOP_WAIT_ACTION,
+    JOIN_AVENUE_WALKER_STOP_FACE_SHOP,
+    JOIN_AVENUE_WALKER_STOP_WAIT_TURN,
+    JOIN_AVENUE_WALKER_STOP_START_ACTION,
+    JOIN_AVENUE_WALKER_STOP_WAIT_ACTION,
 };
 
-// The steps of ResortWalker_StateLookAround
+// The steps of JoinAvenueWalker_StateLookAround
 enum {
-    RESORT_WALKER_LOOK_TURN,
-    RESORT_WALKER_LOOK_WAIT_TURN,
-    RESORT_WALKER_LOOK_PAUSE,
-    RESORT_WALKER_LOOK_TURN_BACK,
-    RESORT_WALKER_LOOK_WAIT_TURN_BACK,
-    RESORT_WALKER_LOOK_PAUSE_BACK,
+    JOIN_AVENUE_WALKER_LOOK_TURN,
+    JOIN_AVENUE_WALKER_LOOK_WAIT_TURN,
+    JOIN_AVENUE_WALKER_LOOK_PAUSE,
+    JOIN_AVENUE_WALKER_LOOK_TURN_BACK,
+    JOIN_AVENUE_WALKER_LOOK_WAIT_TURN_BACK,
+    JOIN_AVENUE_WALKER_LOOK_PAUSE_BACK,
 };
 
-// The steps of ResortWalker_Update
+// The steps of JoinAvenueWalker_Update
 enum {
-    RESORT_WALKER_SHOP_ACTION_START,
-    RESORT_WALKER_SHOP_ACTION_WAIT,
+    JOIN_AVENUE_WALKER_SHOP_ACTION_START,
+    JOIN_AVENUE_WALKER_SHOP_ACTION_WAIT,
 };
 
 // The gimmick of the avenue's main zone, made of the objects below, and of its other zone, which has only its people
 // and NPCs
 
-#define RESORT_WALKER_GROUPS 6
-#define RESORT_WALKER_GROUP_SIZE 5
-#define RESORT_WALKERS 30
-#define RESORT_WALKER_STOPS 8
-#define RESORT_BUBBLES 16
+#define JOIN_AVENUE_WALKER_GROUPS 6
+#define JOIN_AVENUE_WALKER_GROUP_SIZE 5
+#define JOIN_AVENUE_WALKERS 30
+#define JOIN_AVENUE_WALKER_STOPS 8
+#define JOIN_AVENUE_BUBBLES 16
 
-typedef struct ResortWalker ResortWalker;
+typedef struct JoinAvenueWalker JoinAvenueWalker;
 
 // Calls the callback of a watch on the people of the lists and the entries
-typedef BOOL (*ResortWatchCallback)(void *context, void *person, u32 storageType, u32 event);
+typedef BOOL (*JoinAvenueWatchCallback)(void *context, void *person, u32 storageType, u32 event);
 
 typedef struct {
     JoinAvenuePersonList *list;
     JoinAvenuePersonList *list2;
     JoinAvenueEntryList *entries;
     void *context;
-    ResortWatchCallback callback;
+    JoinAvenueWatchCallback callback;
     u32 interval;
-} ResortWatchSetup;
+} JoinAvenueWatchSetup;
 
 // Every interval frames, calls the callback with event 2 for each person of the lists whose param 28 is set, and puts
 // the param back if the callback returns FALSE; when changed, calls it with event 1 for each entry
 typedef struct {
-    ResortWatchSetup setup;
+    JoinAvenueWatchSetup setup;
     JoinAvenuePersonList *list;
     JoinAvenuePersonList *list2;
     JoinAvenueEntryList *entries;
     u32 timer;
     BOOL changed;
-} ResortWatch;
+} JoinAvenueWatch;
 
 // A person who walks up or down the avenue, stopping at the shops of its kind
-struct ResortWalker {
+struct JoinAvenueWalker {
     u32 magic;
     BOOL active;
     ResortPerson *person;
@@ -124,17 +124,17 @@ struct ResortWalker {
     u8 shopActionActive;
     u8 shopActionDone;
     u16 objCodeChanged;
-    void (*start)(ResortWalker *walker);
-    void (*update)(ResortWalker *walker, MMSys *mmSys, FieldPlayer *player);
+    void (*start)(JoinAvenueWalker *walker);
+    void (*update)(JoinAvenueWalker *walker, MMSys *mmSystem, FieldPlayer *player);
     s16 waitTimer;
     s16 waitTime;
     s16 lookCount;
     s16 nextLookSteps;
     s16 lookInterval;
     u8 lookState;
-    u8 lookDir;
-    u16 stopZ[RESORT_WALKER_STOPS];
-    u16 stopAcmd[RESORT_WALKER_STOPS];
+    u8 lookDirection;
+    u16 stopZ[JOIN_AVENUE_WALKER_STOPS];
+    u16 stopActionCommand[JOIN_AVENUE_WALKER_STOPS];
     u16 stopState;
     u16 stopCount;
     u16 stop;
@@ -143,40 +143,40 @@ struct ResortWalker {
 
 // The walkers that leave from a place at x, one at a time
 typedef struct {
-    ResortWalker *walkers[RESORT_WALKER_GROUP_SIZE];
+    JoinAvenueWalker *walkers[JOIN_AVENUE_WALKER_GROUP_SIZE];
     u16 unk14;
     u16 next;
     s16 timer;
     u16 count;
     u16 dir;
     u16 x;
-} ResortWalkerGroup;
+} JoinAvenueWalkerGroup;
 
 typedef struct {
-    ResortWalkerGroup groups[RESORT_WALKER_GROUPS];
-    ResortWalker walkers[RESORT_WALKERS];
+    JoinAvenueWalkerGroup groups[JOIN_AVENUE_WALKER_GROUPS];
+    JoinAvenueWalker walkers[JOIN_AVENUE_WALKERS];
     FieldPlayer *player;
-    MMSys *mmSys;
+    MMSys *mmSystem;
     ResortShopData *shops;
-    ResortBinary *posOffsets;
+    ResortBinary *positionOffsets;
     JoinAvenueOccupants *occupants;
-} ResortWalkers;
+} JoinAvenueWalkers;
 
 typedef struct {
-    ResortPeople *people;
-    ResortWalkers *walkers;
-    ResortWatch *watch;
-    ResortSys *sys;
-} ResortFieldPeople;
+    JoinAvenuePeople *people;
+    JoinAvenueWalkers *walkers;
+    JoinAvenueWatch *watch;
+    JoinAvenueSystem *sys;
+} JoinAvenueFieldPeople;
 
 // A balloon of the field's message BG, shown for 60 frames
 typedef struct {
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     u16 active;
     u16 unk6;
     u16 index;
     s16 timer;
-} ResortBubble;
+} JoinAvenueBubble;
 
 // Shows the people's names and greetings in balloons now and then
 typedef struct {
@@ -191,46 +191,46 @@ typedef struct {
     u16 count;
     u16 bubbleIndexes[3];
     u16 state;
-    FieldMsgBG *msgBGSys;
-    ResortPersonData **datas;
+    FieldMsgBG *messageBGSystem;
+    JoinAvenuePersonData **datas;
     JoinAvenueInfo *info;
     JoinAvenueOccupants *occupants;
     u32 unk30;
-    ResortBubble bubbles[RESORT_BUBBLES];
+    JoinAvenueBubble bubbles[JOIN_AVENUE_BUBBLES];
     BOOL mode;
     MsgData *msgData;
-} ResortBubbles;
+} JoinAvenueBubbles;
 
 // An animation of the scene: started, updated until it returns TRUE, and ended
-typedef struct ResortFieldScene ResortFieldScene;
+typedef struct JoinAvenueFieldScene JoinAvenueFieldScene;
 
 typedef struct {
-    void (*start)(ResortFieldScene *scene);
-    BOOL (*update)(ResortFieldScene *scene);
-    void (*end)(ResortFieldScene *scene);
-} ResortSceneAnim;
+    void (*start)(JoinAvenueFieldScene *scene);
+    BOOL (*update)(JoinAvenueFieldScene *scene);
+    void (*end)(JoinAvenueFieldScene *scene);
+} JoinAvenueSceneAnim;
 
-struct ResortFieldScene {
+struct JoinAvenueFieldScene {
     FieldExpObjSystem *expObj;
     FieldCamera *camera;
-    const ResortSceneAnim *anims[2];
+    const JoinAvenueSceneAnim *anims[2];
 };
 
 // The gimmick's work in the main zone
 typedef struct {
-    ResortFieldPeople *people;
-    ResortNPC *npc;
-    ResortSys *sys;
-    ResortBubbles *bubbles;
-    ResortFieldScene *scene;
-} ResortFieldWork;
+    JoinAvenueFieldPeople *people;
+    JoinAvenueNPC *npc;
+    JoinAvenueSystem *sys;
+    JoinAvenueBubbles *bubbles;
+    JoinAvenueFieldScene *scene;
+} JoinAvenueFieldWork;
 
 // And in the other zone
 typedef struct {
-    ResortPeople *people;
-    ResortSys *sys;
-    ResortNPC *npc;
-} ResortFieldWork0;
+    JoinAvenuePeople *people;
+    JoinAvenueSystem *sys;
+    JoinAvenueNPC *npc;
+} JoinAvenueFieldWork0;
 
 // The walkers' places, by the kind and index of the data
 typedef struct {
@@ -238,143 +238,152 @@ typedef struct {
     u16 index;
     u16 group;
     u32 slot;
-} ResortWalkerPlace;
+} JoinAvenueWalkerPlace;
 
-static ResortWatch *ResortWatch_Create(HeapID heapId, const ResortWatchSetup *setup);
-static void ResortWatch_Free(ResortWatch *watch);
-static void ResortWatch_Update(ResortWatch *watch);
-static void ResortWatch_SetCallback(ResortWatch *watch, ResortWatchCallback callback);
-static void ResortWatch_MarkChanged(ResortWatch *watch);
-static void ResortWatch_CheckLists(ResortWatch *watch);
-static void ResortWatch_CheckEntries(ResortWatch *watch);
-static ResortWalkers *ResortWalkers_Create(HeapID heapId, MMSys *mmSys, FieldPlayer *player, ResortShopData *shops,
-                                           ResortBinary *posOffsets, JoinAvenueOccupants *occupants);
-static void ResortWalkers_Free(ResortWalkers *walkers);
-static void ResortWalkers_Update(ResortWalkers *walkers, Field *field);
-static void ResortWalkers_Place(ResortWalkers *walkers, u32 mode);
-static void ResortWalkers_Add(ResortWalkers *walkers, ResortPerson *person);
-static void ResortWalkers_Remove(ResortWalkers *walkers, ResortPerson *person);
-static void ResortWalkers_MarkObjCodeChanged(ResortWalkers *walkers, ResortPerson *person);
-static void ResortField_SetActorPos(FieldActor *actor, u16 x, u16 z);
-static ResortWalker *ResortWalkers_Find(ResortWalkers *walkers, ResortPerson *person);
-static void ResortWalker_Init(ResortWalker *walker, HeapID heapId);
-static void ResortWalker_Release(ResortWalker *walker);
-static void ResortWalker_Update(ResortWalker *walker, MMSys *mmSys, FieldPlayer *player);
-static void ResortWalker_Assign(ResortWalker *walker, ResortPerson *person, ResortShopData *shops,
-                                ResortBinary *posOffsets, JoinAvenueOccupants *occupants);
-static void ResortWalker_Clear(ResortWalker *walker);
-static BOOL ResortWalker_IsPerson(const ResortWalker *walker, ResortPerson *person);
-static BOOL ResortWalker_IsAssigned(const ResortWalker *walker);
-static void ResortWalker_Start(ResortWalker *walker, u16 acmd, u16 dir, u16 x);
-static void ResortWalker_StartAt(ResortWalker *walker, u16 acmd, u16 dir, u16 x, u16 z);
-static BOOL ResortWalker_IsIdle(ResortWalker *walker);
-static BOOL ResortWalker_IsAtOrigin(ResortWalker *walker);
-static void ResortWalker_MarkObjCodeChanged(ResortWalker *walker);
-static BOOL ResortWalker_IsFast(ResortWalker *walker);
-static BOOL ResortWalker_IsBlocked(ResortWalker *walker, MMSys *mmSys, FieldPlayer *player, u32 a3, u32 a4);
-static void ResortWalker_SetupWalk(ResortWalker *walker);
-static BOOL ResortWalker_StateCheckSteps(ResortWalker *walker, MMSys *mmSys, FieldPlayer *player);
-static BOOL ResortWalker_StateStep(ResortWalker *walker, MMSys *mmSys, FieldPlayer *player);
-static BOOL ResortWalker_StateWaitStep(ResortWalker *walker, MMSys *mmSys, FieldPlayer *player);
-static BOOL ResortWalker_StateLookAround(ResortWalker *walker, MMSys *mmSys, FieldPlayer *player);
-static BOOL ResortWalker_StateStopAtShop(ResortWalker *walker, MMSys *mmSys, FieldPlayer *player);
-static void ResortWalker_RunStates(ResortWalker *walker, MMSys *mmSys, FieldPlayer *player);
-static void ResortWalker_FindStops(ResortWalker *walker, ResortShopData *shops, ResortBinary *posOffsets,
-                                   JoinAvenueOccupants *occupants);
-static BOOL ResortWalker_CheckStop(ResortWalker *walker, FieldPlayer *player);
-static void ResortWalkerMove_Init(FieldActor *actor);
-static void ResortWalkerMove_Update(FieldActor *actor);
-static void ResortWalkerMove_Delete(FieldActor *actor);
-static void ResortWalkerMove_Return(FieldActor *actor);
-static void ResortWalkerGroup_Init(ResortWalkerGroup *group, u16 x, u16 dir, HeapID heapId);
-static void ResortWalkerGroup_Clear(ResortWalkerGroup *group);
-static void ResortWalkerGroup_Update(ResortWalkerGroup *group, FieldPlayer *player);
-static void ResortWalkerGroup_Place(ResortWalkerGroup *group, u32 mode);
-static void ResortWalkerGroup_Add(ResortWalkerGroup *group, u16 slot, ResortWalker *walker);
-static void ResortWalkerGroup_Remove(ResortWalkerGroup *group, u16 slot);
-static BOOL ResortField_GetWalkerPlace(ResortPerson *person, u16 *group, u16 *slot);
-static ResortBubbles *ResortBubbles_Create(HeapID heapId, FieldMsgBG *msgBGSys, ResortPersonData **datas,
-                                           JoinAvenueInfo *info, JoinAvenueOccupants *occupants, BOOL enabled);
-static void ResortBubbles_Free(ResortBubbles *bubbles);
-static void ResortBubbles_Update(ResortBubbles *bubbles, Field *field);
-static void ResortBubbles_HideAll(ResortBubbles *bubbles);
-static void ResortBubbles_Enable(ResortBubbles *bubbles);
-static void ResortBubbles_SetEventMode(ResortBubbles *bubbles);
-static void ResortBubbles_SetActive(ResortBubbles *bubbles, BOOL start);
-static void ResortBubbles_UpdateInterval(ResortBubbles *bubbles);
-static ResortPersonData *ResortBubbles_PickData(ResortBubbles *bubbles);
-static void ResortBubble_Init(ResortBubble *bubble, u16 index, HeapID heapId);
-static void ResortBubble_Free(ResortBubble *bubble);
-static void ResortBubble_Update(ResortBubble *bubble, FieldMsgBG *msgBGSys);
-static BOOL ResortBubble_Overlaps(u16 a, u16 b, BOOL mode);
-static void ResortBubble_Show(ResortBubble *bubble, FieldMsgBG *msgBGSys, ResortPersonData *data, JoinAvenueInfo *info,
-                              JoinAvenueOccupants *occupants, MsgData *msgData, u32 kind, BOOL mode);
-static void ResortBubble_Hide(ResortBubble *bubble, FieldMsgBG *msgBGSys);
-static void ResortBubble_Reset(ResortBubble *bubble);
-static BOOL ResortBubble_IsDone(ResortBubble *bubble);
-static ResortFieldPeople *ResortFieldPeople_Create(HeapID heapId, ResortSys *sys, MMSys *mmSys, FieldPlayer *player,
-                                                   BOOL flag, u32 mapChangeFlag);
-static void ResortFieldPeople_CreatePeople(ResortFieldPeople *people, BOOL flag, u32 mapChangeFlag);
-static void ResortFieldPeople_Free(ResortFieldPeople *people);
-static void ResortFieldPeople_Update(ResortFieldPeople *people, Field *field);
-static void ResortFieldPeople_UseNormalWatch(ResortFieldPeople *people);
-static ResortPeople *ResortFieldPeople_GetPeople(ResortFieldPeople *people);
-static void ResortFieldPeople_RemoveWalker(ResortFieldPeople *people, ResortPerson *person);
-static ResortWalkers *ResortFieldPeople_GetWalkers(ResortFieldPeople *people);
-static void ResortFieldPeople_PlaceAtShops(ResortFieldPeople *people, ResortSys *sys, ResortNPC *npc);
-static void ResortFieldPeople_MarkChanged(ResortFieldPeople *people);
-static BOOL ResortFieldPeople_WatchCallback(void *context, void *person, u32 storageType, u32 event);
-static BOOL ResortFieldPeople_WatchCallbackFiltered(void *context, void *person, u32 storageType, u32 event);
-static ResortFieldScene *ResortFieldScene_Create(HeapID heapId, FieldExpObjSystem *expObj, FieldCamera *camera);
-static void ResortFieldScene_Free(ResortFieldScene *scene);
-static void ResortFieldScene_Update(ResortFieldScene *scene);
-static void ResortFieldScene_StartAnim(ResortFieldScene *scene, u32 index);
-static BOOL ResortFieldScene_IsAnimDone(ResortFieldScene *scene, u32 index);
-static void ResortFieldScene_EndAnim(ResortFieldScene *scene, u32 index);
-static void ResortSceneAnim0_Start(ResortFieldScene *scene);
-static BOOL ResortSceneAnim0_Update(ResortFieldScene *scene);
-static void ResortSceneAnim0_End(ResortFieldScene *scene);
-static void ResortSceneAnim1_Start(ResortFieldScene *scene);
-static BOOL ResortSceneAnim1_Update(ResortFieldScene *scene);
-static void ResortSceneAnim1_End(ResortFieldScene *scene);
-static void ResortField_AddInitialEntries(ResortSys *sys, GameData *gameData, HeapID heapId);
-static void ResortField_AddSpecialEntry(ResortSys *sys, GameData *gameData, HeapID heapId);
+static JoinAvenueWatch *JoinAvenueWatch_Create(HeapID heapId, const JoinAvenueWatchSetup *setup);
+static void JoinAvenueWatch_Free(JoinAvenueWatch *watch);
+static void JoinAvenueWatch_Update(JoinAvenueWatch *watch);
+static void JoinAvenueWatch_SetCallback(JoinAvenueWatch *watch, JoinAvenueWatchCallback callback);
+static void JoinAvenueWatch_MarkChanged(JoinAvenueWatch *watch);
+static void JoinAvenueWatch_CheckLists(JoinAvenueWatch *watch);
+static void JoinAvenueWatch_CheckEntries(JoinAvenueWatch *watch);
+static JoinAvenueWalkers *JoinAvenueWalkers_Create(HeapID heapId, MMSys *mmSystem, FieldPlayer *player,
+                                                   ResortShopData *shops, ResortBinary *positionOffsets,
+                                                   JoinAvenueOccupants *occupants);
+static void JoinAvenueWalkers_Free(JoinAvenueWalkers *walkers);
+static void JoinAvenueWalkers_Update(JoinAvenueWalkers *walkers, Field *field);
+static void JoinAvenueWalkers_Place(JoinAvenueWalkers *walkers, u32 mode);
+static void JoinAvenueWalkers_Add(JoinAvenueWalkers *walkers, ResortPerson *person);
+static void JoinAvenueWalkers_Remove(JoinAvenueWalkers *walkers, ResortPerson *person);
+static void JoinAvenueWalkers_MarkObjCodeChanged(JoinAvenueWalkers *walkers, ResortPerson *person);
+static void JoinAvenueField_SetActorPosition(FieldActor *actor, u16 x, u16 z);
+static JoinAvenueWalker *JoinAvenueWalkers_Find(JoinAvenueWalkers *walkers, ResortPerson *person);
+static void JoinAvenueWalker_Init(JoinAvenueWalker *walker, HeapID heapId);
+static void JoinAvenueWalker_Release(JoinAvenueWalker *walker);
+static void JoinAvenueWalker_Update(JoinAvenueWalker *walker, MMSys *mmSystem, FieldPlayer *player);
+static void JoinAvenueWalker_Assign(JoinAvenueWalker *walker, ResortPerson *person, ResortShopData *shops,
+                                    ResortBinary *positionOffsets, JoinAvenueOccupants *occupants);
+static void JoinAvenueWalker_Clear(JoinAvenueWalker *walker);
+static BOOL JoinAvenueWalker_IsPerson(const JoinAvenueWalker *walker, ResortPerson *person);
+static BOOL JoinAvenueWalker_IsAssigned(const JoinAvenueWalker *walker);
+static void JoinAvenueWalker_Start(JoinAvenueWalker *walker, u16 acmd, u16 dir, u16 x);
+static void JoinAvenueWalker_StartAt(JoinAvenueWalker *walker, u16 acmd, u16 dir, u16 x, u16 z);
+static BOOL JoinAvenueWalker_IsIdle(JoinAvenueWalker *walker);
+static BOOL JoinAvenueWalker_IsAtOrigin(JoinAvenueWalker *walker);
+static void JoinAvenueWalker_MarkObjCodeChanged(JoinAvenueWalker *walker);
+static BOOL JoinAvenueWalker_IsFast(JoinAvenueWalker *walker);
+static BOOL JoinAvenueWalker_IsBlocked(JoinAvenueWalker *walker, MMSys *mmSystem, FieldPlayer *player, u32 a3, u32 a4);
+static void JoinAvenueWalker_SetupWalk(JoinAvenueWalker *walker);
+static BOOL JoinAvenueWalker_StateCheckSteps(JoinAvenueWalker *walker, MMSys *mmSystem, FieldPlayer *player);
+static BOOL JoinAvenueWalker_StateStep(JoinAvenueWalker *walker, MMSys *mmSystem, FieldPlayer *player);
+static BOOL JoinAvenueWalker_StateWaitStep(JoinAvenueWalker *walker, MMSys *mmSystem, FieldPlayer *player);
+static BOOL JoinAvenueWalker_StateLookAround(JoinAvenueWalker *walker, MMSys *mmSystem, FieldPlayer *player);
+static BOOL JoinAvenueWalker_StateStopAtShop(JoinAvenueWalker *walker, MMSys *mmSystem, FieldPlayer *player);
+static void JoinAvenueWalker_RunStates(JoinAvenueWalker *walker, MMSys *mmSystem, FieldPlayer *player);
+static void JoinAvenueWalker_FindStops(JoinAvenueWalker *walker, ResortShopData *shops, ResortBinary *positionOffsets,
+                                       JoinAvenueOccupants *occupants);
+static BOOL JoinAvenueWalker_CheckStop(JoinAvenueWalker *walker, FieldPlayer *player);
+static void JoinAvenueWalkerMove_Init(FieldActor *actor);
+static void JoinAvenueWalkerMove_Update(FieldActor *actor);
+static void JoinAvenueWalkerMove_Delete(FieldActor *actor);
+static void JoinAvenueWalkerMove_Return(FieldActor *actor);
+static void JoinAvenueWalkerGroup_Init(JoinAvenueWalkerGroup *group, u16 x, u16 dir, HeapID heapId);
+static void JoinAvenueWalkerGroup_Clear(JoinAvenueWalkerGroup *group);
+static void JoinAvenueWalkerGroup_Update(JoinAvenueWalkerGroup *group, FieldPlayer *player);
+static void JoinAvenueWalkerGroup_Place(JoinAvenueWalkerGroup *group, u32 mode);
+static void JoinAvenueWalkerGroup_Add(JoinAvenueWalkerGroup *group, u16 slot, JoinAvenueWalker *walker);
+static void JoinAvenueWalkerGroup_Remove(JoinAvenueWalkerGroup *group, u16 slot);
+static BOOL JoinAvenueField_GetWalkerPlace(ResortPerson *person, u16 *group, u16 *slot);
+static JoinAvenueBubbles *JoinAvenueBubbles_Create(HeapID heapId, FieldMsgBG *messageBGSystem,
+                                                   JoinAvenuePersonData **datas, JoinAvenueInfo *info,
+                                                   JoinAvenueOccupants *occupants, BOOL enabled);
+static void JoinAvenueBubbles_Free(JoinAvenueBubbles *bubbles);
+static void JoinAvenueBubbles_Update(JoinAvenueBubbles *bubbles, Field *field);
+static void JoinAvenueBubbles_HideAll(JoinAvenueBubbles *bubbles);
+static void JoinAvenueBubbles_Enable(JoinAvenueBubbles *bubbles);
+static void JoinAvenueBubbles_SetEventMode(JoinAvenueBubbles *bubbles);
+static void JoinAvenueBubbles_SetActive(JoinAvenueBubbles *bubbles, BOOL start);
+static void JoinAvenueBubbles_UpdateInterval(JoinAvenueBubbles *bubbles);
+static JoinAvenuePersonData *JoinAvenueBubbles_PickData(JoinAvenueBubbles *bubbles);
+static void JoinAvenueBubble_Init(JoinAvenueBubble *bubble, u16 index, HeapID heapId);
+static void JoinAvenueBubble_Free(JoinAvenueBubble *bubble);
+static void JoinAvenueBubble_Update(JoinAvenueBubble *bubble, FieldMsgBG *messageBGSystem);
+static BOOL JoinAvenueBubble_Overlaps(u16 a, u16 b, BOOL mode);
+static void JoinAvenueBubble_Show(JoinAvenueBubble *bubble, FieldMsgBG *messageBGSystem, JoinAvenuePersonData *data,
+                                  JoinAvenueInfo *info, JoinAvenueOccupants *occupants, MsgData *msgData, u32 kind,
+                                  BOOL mode);
+static void JoinAvenueBubble_Hide(JoinAvenueBubble *bubble, FieldMsgBG *messageBGSystem);
+static void JoinAvenueBubble_Reset(JoinAvenueBubble *bubble);
+static BOOL JoinAvenueBubble_IsDone(JoinAvenueBubble *bubble);
+static JoinAvenueFieldPeople *JoinAvenueFieldPeople_Create(HeapID heapId, JoinAvenueSystem *sys, MMSys *mmSystem,
+                                                           FieldPlayer *player, BOOL flag, u32 mapChangeFlag);
+static void JoinAvenueFieldPeople_CreatePeople(JoinAvenueFieldPeople *people, BOOL flag, u32 mapChangeFlag);
+static void JoinAvenueFieldPeople_Free(JoinAvenueFieldPeople *people);
+static void JoinAvenueFieldPeople_Update(JoinAvenueFieldPeople *people, Field *field);
+static void JoinAvenueFieldPeople_UseNormalWatch(JoinAvenueFieldPeople *people);
+static JoinAvenuePeople *JoinAvenueFieldPeople_GetPeople(JoinAvenueFieldPeople *people);
+static void JoinAvenueFieldPeople_RemoveWalker(JoinAvenueFieldPeople *people, ResortPerson *person);
+static JoinAvenueWalkers *JoinAvenueFieldPeople_GetWalkers(JoinAvenueFieldPeople *people);
+static void JoinAvenueFieldPeople_PlaceAtShops(JoinAvenueFieldPeople *people, JoinAvenueSystem *sys,
+                                               JoinAvenueNPC *npc);
+static void JoinAvenueFieldPeople_MarkChanged(JoinAvenueFieldPeople *people);
+static BOOL JoinAvenueFieldPeople_WatchCallback(void *context, void *person, u32 storageType, u32 event);
+static BOOL JoinAvenueFieldPeople_WatchCallbackFiltered(void *context, void *person, u32 storageType, u32 event);
+static JoinAvenueFieldScene *JoinAvenueFieldScene_Create(HeapID heapId, FieldExpObjSystem *expObj, FieldCamera *camera);
+static void JoinAvenueFieldScene_Free(JoinAvenueFieldScene *scene);
+static void JoinAvenueFieldScene_Update(JoinAvenueFieldScene *scene);
+static void JoinAvenueFieldScene_StartAnim(JoinAvenueFieldScene *scene, u32 index);
+static BOOL JoinAvenueFieldScene_IsAnimDone(JoinAvenueFieldScene *scene, u32 index);
+static void JoinAvenueFieldScene_EndAnim(JoinAvenueFieldScene *scene, u32 index);
+static void JoinAvenueSceneAnim0_Start(JoinAvenueFieldScene *scene);
+static BOOL JoinAvenueSceneAnim0_Update(JoinAvenueFieldScene *scene);
+static void JoinAvenueSceneAnim0_End(JoinAvenueFieldScene *scene);
+static void JoinAvenueSceneAnim1_Start(JoinAvenueFieldScene *scene);
+static BOOL JoinAvenueSceneAnim1_Update(JoinAvenueFieldScene *scene);
+static void JoinAvenueSceneAnim1_End(JoinAvenueFieldScene *scene);
+static void JoinAvenueField_AddInitialEntries(JoinAvenueSystem *sys, GameData *gameData, HeapID heapId);
+static void JoinAvenueField_AddSpecialEntry(JoinAvenueSystem *sys, GameData *gameData, HeapID heapId);
 
 // Not referenced, as reading it is folded: the angle of the scene's second animation
-const u32 RESORT_FIELD_SCENE_ANGLE = 0xdd00;
-static const u32 sWalkerOccupantKinds[] = { RESORT_DATA_OCCUPANT };
+const u32 JOIN_AVENUE_FIELD_SCENE_ANGLE = 0xdd00;
+static const u32 sWalkerOccupantKinds[] = { JOIN_AVENUE_DATA_OCCUPANT };
 static const u8 sCountByRank[] = { 1, 2, 3, 4, 5 };
 static const u8 sInitialEntriesByStars[] = { 0, 1, 2, 3, 4, 5 };
 static const G3DSceneAnimationSetup sSceneAnimations1[] = { { 4, 0 }, { 5, 0 } };
 static const G3DSceneAnimationSetup sSceneAnimations0[] = { { 1, 0 }, { 2, 0 } };
 static const u8 sCountByBadges[] = { 0, 1, 1, 1, 1, 2, 2, 2, 2 };
-static const u16 sGroupXs[RESORT_WALKER_GROUPS] = { 12, 13, 14, 16, 17, 18 };
-static const u16 sGroupDirs[RESORT_WALKER_GROUPS] = { 0, 1, 0, 1, 0, 1 };
+static const u16 sGroupXs[JOIN_AVENUE_WALKER_GROUPS] = { 12, 13, 14, 16, 17, 18 };
+static const u16 sGroupDirs[JOIN_AVENUE_WALKER_GROUPS] = { 0, 1, 0, 1, 0, 1 };
 // clang-format off
-static const ResortWalkerPlace sWalkerPlaces[] = {
-    {RESORT_DATA_LIST, 0, 0, 0}, {RESORT_DATA_LIST, 1, 1, 0}, {RESORT_DATA_LIST, 2, 2, 0}, {RESORT_DATA_LIST, 3, 3, 0}, {RESORT_DATA_LIST, 4, 4, 0}, {RESORT_DATA_LIST, 5, 5, 0}, {RESORT_DATA_LIST, 6, 0, 1},
-    {RESORT_DATA_LIST, 7, 1, 1}, {RESORT_DATA_LIST2, 0, 2, 1}, {RESORT_DATA_LIST2, 1, 3, 1}, {RESORT_DATA_LIST2, 2, 4, 1}, {RESORT_DATA_LIST2, 3, 5, 1}, {RESORT_DATA_LIST2, 4, 0, 2}, {RESORT_DATA_LIST2, 5, 1, 2},
-    {RESORT_DATA_LIST2, 6, 2, 2}, {RESORT_DATA_LIST2, 7, 3, 2}, {RESORT_DATA_ENTRY, 0, 4, 2}, {RESORT_DATA_ENTRY, 1, 5, 2}, {RESORT_DATA_ENTRY, 2, 0, 3}, {RESORT_DATA_ENTRY, 3, 1, 3}, {RESORT_DATA_ENTRY, 4, 2, 3},
-    {RESORT_DATA_ENTRY, 5, 3, 3}, {RESORT_DATA_ENTRY, 6, 4, 3}, {RESORT_DATA_ENTRY, 7, 5, 3}, {RESORT_DATA_ENTRY, 8, 0, 4}, {RESORT_DATA_ENTRY, 9, 1, 4}, {RESORT_DATA_ENTRY, 10, 2, 4}, {RESORT_DATA_ENTRY, 11, 3, 4},
+static const JoinAvenueWalkerPlace sWalkerPlaces[] = {
+    {JOIN_AVENUE_DATA_LIST, 0, 0, 0}, {JOIN_AVENUE_DATA_LIST, 1, 1, 0}, {JOIN_AVENUE_DATA_LIST, 2, 2, 0}, {JOIN_AVENUE_DATA_LIST, 3, 3, 0}, {JOIN_AVENUE_DATA_LIST, 4, 4, 0}, {JOIN_AVENUE_DATA_LIST, 5, 5, 0}, {JOIN_AVENUE_DATA_LIST, 6, 0, 1},
+    {JOIN_AVENUE_DATA_LIST, 7, 1, 1}, {JOIN_AVENUE_DATA_LIST2, 0, 2, 1}, {JOIN_AVENUE_DATA_LIST2, 1, 3, 1}, {JOIN_AVENUE_DATA_LIST2, 2, 4, 1}, {JOIN_AVENUE_DATA_LIST2, 3, 5, 1}, {JOIN_AVENUE_DATA_LIST2, 4, 0, 2}, {JOIN_AVENUE_DATA_LIST2, 5, 1, 2},
+    {JOIN_AVENUE_DATA_LIST2, 6, 2, 2}, {JOIN_AVENUE_DATA_LIST2, 7, 3, 2}, {JOIN_AVENUE_DATA_ENTRY, 0, 4, 2}, {JOIN_AVENUE_DATA_ENTRY, 1, 5, 2}, {JOIN_AVENUE_DATA_ENTRY, 2, 0, 3}, {JOIN_AVENUE_DATA_ENTRY, 3, 1, 3}, {JOIN_AVENUE_DATA_ENTRY, 4, 2, 3},
+    {JOIN_AVENUE_DATA_ENTRY, 5, 3, 3}, {JOIN_AVENUE_DATA_ENTRY, 6, 4, 3}, {JOIN_AVENUE_DATA_ENTRY, 7, 5, 3}, {JOIN_AVENUE_DATA_ENTRY, 8, 0, 4}, {JOIN_AVENUE_DATA_ENTRY, 9, 1, 4}, {JOIN_AVENUE_DATA_ENTRY, 10, 2, 4}, {JOIN_AVENUE_DATA_ENTRY, 11, 3, 4},
 };
 
 // clang-format on
-static const u8 sBubbleYs[RESORT_BUBBLES] = { 6, 2, 19, 14, 17, 10, 14, 2, 10, 17, 10, 6, 2, 6, 14, 19 };
-static const u8 sBubbleXs1[RESORT_BUBBLES] = { 1, 16, 2, 15, 4, 16, 3, 13, 1, 13, 2, 16, 3, 15, 4, 14 };
-static const u8 sBubbleXs0[RESORT_BUBBLES] = { 1, 18, 2, 16, 4, 18, 3, 15, 1, 15, 2, 18, 3, 17, 4, 16 };
-static const u32 sBubbleIntervalKinds[] = { RESORT_DATA_OCCUPANT, RESORT_DATA_LIST, RESORT_DATA_LIST2,
-                                            RESORT_DATA_ENTRY };
-static const u32 sBubbleKinds[] = { RESORT_DATA_OCCUPANT, RESORT_DATA_LIST, RESORT_DATA_LIST2, RESORT_DATA_ENTRY };
-static BOOL (*const sWalkerStates[])(ResortWalker *walker, MMSys *mmSys, FieldPlayer *player) = {
-    ResortWalker_StateCheckSteps, ResortWalker_StateStep,       ResortWalker_StateWaitStep,
-    ResortWalker_StateLookAround, ResortWalker_StateStopAtShop,
+static const u8 sBubbleYs[JOIN_AVENUE_BUBBLES] = { 6, 2, 19, 14, 17, 10, 14, 2, 10, 17, 10, 6, 2, 6, 14, 19 };
+static const u8 sBubbleXs1[JOIN_AVENUE_BUBBLES] = { 1, 16, 2, 15, 4, 16, 3, 13, 1, 13, 2, 16, 3, 15, 4, 14 };
+static const u8 sBubbleXs0[JOIN_AVENUE_BUBBLES] = { 1, 18, 2, 16, 4, 18, 3, 15, 1, 15, 2, 18, 3, 17, 4, 16 };
+static const u32 sBubbleIntervalKinds[] = { JOIN_AVENUE_DATA_OCCUPANT, JOIN_AVENUE_DATA_LIST, JOIN_AVENUE_DATA_LIST2,
+                                            JOIN_AVENUE_DATA_ENTRY };
+static const u32 sBubbleKinds[] = { JOIN_AVENUE_DATA_OCCUPANT, JOIN_AVENUE_DATA_LIST, JOIN_AVENUE_DATA_LIST2,
+                                    JOIN_AVENUE_DATA_ENTRY };
+static BOOL (*const sWalkerStates[])(JoinAvenueWalker *walker, MMSys *mmSystem, FieldPlayer *player) = {
+    JoinAvenueWalker_StateCheckSteps, JoinAvenueWalker_StateStep,       JoinAvenueWalker_StateWaitStep,
+    JoinAvenueWalker_StateLookAround, JoinAvenueWalker_StateStopAtShop,
 };
 static const FieldActorMoveCode sWalkerMoveCode = {
-    MOVE_CODE_NONE, ResortWalkerMove_Init, ResortWalkerMove_Update, ResortWalkerMove_Delete, ResortWalkerMove_Return,
+    MOVE_CODE_NONE,
+    JoinAvenueWalkerMove_Init,
+    JoinAvenueWalkerMove_Update,
+    JoinAvenueWalkerMove_Delete,
+    JoinAvenueWalkerMove_Return,
 };
-static const ResortSceneAnim sSceneAnims[] = {
-    { ResortSceneAnim0_Start, ResortSceneAnim0_Update, ResortSceneAnim0_End },
-    { ResortSceneAnim1_Start, ResortSceneAnim1_Update, ResortSceneAnim1_End },
+static const JoinAvenueSceneAnim sSceneAnims[] = {
+    { JoinAvenueSceneAnim0_Start, JoinAvenueSceneAnim0_Update, JoinAvenueSceneAnim0_End },
+    { JoinAvenueSceneAnim1_Start, JoinAvenueSceneAnim1_Update, JoinAvenueSceneAnim1_End },
 };
 static const G3DSceneActorSetup sSceneActors[] = {
     { 0, 0, 0, 0, sSceneAnimations0, 2 },
@@ -386,21 +395,21 @@ static const G3DSceneResourceSetup sSceneResources[] = {
 };
 static const G3DSceneSetup sScene = { sSceneResources, 6, sSceneActors, 2 };
 
-void ResortField_Setup(Field *field) {
+void JoinAvenueField_Setup(Field *field) {
     HollowRivalSave *block;
     GameData *gameData;
     ResortWork *resortWork;
-    ResortFieldWork *work;
+    JoinAvenueFieldWork *work;
     HeapID heapId;
     JoinAvenueSave *joinAvenue;
     JoinAvenuePersonList **list2;
-    ResortSysSetup sysSetup;
+    JoinAvenueSystemSetup systemSetup;
     BOOL flag;
     u32 mapChangeFlag;
-    MMSys *mmSys;
-    ResortNPCSetup npcSetup;
-    FieldMsgBG *msgBGSys;
-    ResortPersonData **datas;
+    MMSys *mmSystem;
+    JoinAvenueNPCSetup npcSetup;
+    FieldMsgBG *messageBGSystem;
+    JoinAvenuePersonData **datas;
     JoinAvenueInfo *info;
     JoinAvenueOccupants *occupants;
     FieldExpObjSystem *expObj;
@@ -411,46 +420,47 @@ void ResortField_Setup(Field *field) {
     heapId = Field_GetHeapID(field);
     gameData = GSYS_GetGameData(Field_GetGameSystem(field));
     resortWork = GameData_GetResortWork(gameData);
-    work = Field_AllocGimmickWorkBlock(field, 1, heapId, sizeof(ResortFieldWork));
+    work = Field_AllocGimmickWorkBlock(field, 1, heapId, sizeof(JoinAvenueFieldWork));
     bubblesEnabled = TRUE;
     joinAvenue = SaveControl_GetJoinAvenue(GameData_GetSaveControl(gameData));
     list2 = GameData_GetJoinAvenuePersonListPtr(gameData);
-    MI_CpuFill8(&sysSetup, 0, sizeof(ResortSysSetup));
-    sysSetup.occupants = getAddressOfBeginningOfOccupants(joinAvenue);
-    sysSetup.list = JoinAvenue_GetPersonList(joinAvenue);
-    sysSetup.list2 = *list2;
-    sysSetup.entries = JoinAvenue_GetEntryList(joinAvenue);
-    sysSetup.info = JoinAvenue_GetInfo(joinAvenue);
-    work->sys = ResortSys_Create(&sysSetup, resortWork, heapId);
-    flag = JoinAvenue_GetParam(ResortSys_GetInfo(work->sys), JOIN_AVE_INFO_UNOPENED, NULL);
-    ResortField_AddSpecialEntry(work->sys, gameData, heapId);
-    ResortField_AddInitialEntries(work->sys, gameData, heapId);
+    MI_CpuFill8(&systemSetup, 0, sizeof(JoinAvenueSystemSetup));
+    systemSetup.occupants = getAddressOfBeginningOfOccupants(joinAvenue);
+    systemSetup.list = JoinAvenue_GetPersonList(joinAvenue);
+    systemSetup.list2 = *list2;
+    systemSetup.entries = JoinAvenue_GetEntryList(joinAvenue);
+    systemSetup.info = JoinAvenue_GetInfo(joinAvenue);
+    work->sys = JoinAvenueSystem_Create(&systemSetup, resortWork, heapId);
+    flag = JoinAvenue_GetParam(JoinAvenueSystem_GetInfo(work->sys), JOIN_AVE_INFO_UNOPENED, NULL);
+    JoinAvenueField_AddSpecialEntry(work->sys, gameData, heapId);
+    JoinAvenueField_AddInitialEntries(work->sys, gameData, heapId);
     mapChangeFlag = ResortWork_Get(resortWork, 8);
-    mmSys = GameData_GetMMSys(gameData);
-    work->people = ResortFieldPeople_Create(heapId, work->sys, mmSys, Field_GetPlayer(field), flag, mapChangeFlag);
-    ResortFieldPeople_CreatePeople(work->people, flag, mapChangeFlag);
+    mmSystem = GameData_GetMMSys(gameData);
+    work->people =
+        JoinAvenueFieldPeople_Create(heapId, work->sys, mmSystem, Field_GetPlayer(field), flag, mapChangeFlag);
+    JoinAvenueFieldPeople_CreatePeople(work->people, flag, mapChangeFlag);
 
-    MI_CpuFill8(&npcSetup, 0, sizeof(ResortNPCSetup));
-    npcSetup.mmSys = GameData_GetMMSys(gameData);
+    MI_CpuFill8(&npcSetup, 0, sizeof(JoinAvenueNPCSetup));
+    npcSetup.mmSystem = GameData_GetMMSys(gameData);
     npcSetup.unk4 = 16;
-    npcSetup.info = ResortSys_GetInfo(work->sys);
+    npcSetup.info = JoinAvenueSystem_GetInfo(work->sys);
     npcSetup.zone = ResortLayout_GetZoneIndex(Field_GetPlayerStateZoneID(field));
-    npcSetup.table = ResortSys_GetShopOpenings(work->sys);
-    work->npc = ResortNPC_Create(&npcSetup, heapId);
+    npcSetup.table = JoinAvenueSystem_GetShopOpenings(work->sys);
+    work->npc = JoinAvenueNPC_Create(&npcSetup, heapId);
 
-    msgBGSys = Field_GetMsgBGSys(field);
-    datas = ResortSys_GetDatas(work->sys);
-    info = ResortSys_GetInfo(work->sys);
-    occupants = ResortSys_GetOccupants(work->sys);
+    messageBGSystem = Field_GetMsgBGSys(field);
+    datas = JoinAvenueSystem_GetDatas(work->sys);
+    info = JoinAvenueSystem_GetInfo(work->sys);
+    occupants = JoinAvenueSystem_GetOccupants(work->sys);
     if (flag) {
         bubblesEnabled = FALSE;
     }
-    work->bubbles = ResortBubbles_Create(heapId, msgBGSys, datas, info, occupants, bubblesEnabled);
+    work->bubbles = JoinAvenueBubbles_Create(heapId, messageBGSystem, datas, info, occupants, bubblesEnabled);
     expObj = Field_GetExpObjSystem(field);
-    work->scene = ResortFieldScene_Create(heapId, expObj, Field_GetCameraSystem(field));
+    work->scene = JoinAvenueFieldScene_Create(heapId, expObj, Field_GetCameraSystem(field));
 
     block = getHollow_RivalBlk(GameData_GetSaveControl(gameData));
-    entries = ResortSys_GetEntries(work->sys);
+    entries = JoinAvenueSystem_GetEntries(work->sys);
     for (i = 0; i < JoinAvenueEntryList_GetCount(entries); i++) {
         JoinAvenueEntry *entry = JoinAvenueEntryList_Get(entries, i);
         if (!JoinAvenueEntry_IsEmpty(entry) &&
@@ -461,114 +471,114 @@ void ResortField_Setup(Field *field) {
     }
 }
 
-void ResortField_Delete(Field *field) {
-    ResortFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
-    ResortFieldScene_Free(work->scene);
-    ResortBubbles_Free(work->bubbles);
-    ResortNPC_Free(work->npc);
-    ResortFieldPeople_Free(work->people);
-    ResortSys_Free(work->sys);
+void JoinAvenueField_Delete(Field *field) {
+    JoinAvenueFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
+    JoinAvenueFieldScene_Free(work->scene);
+    JoinAvenueBubbles_Free(work->bubbles);
+    JoinAvenueNPC_Free(work->npc);
+    JoinAvenueFieldPeople_Free(work->people);
+    JoinAvenueSystem_Free(work->sys);
     Field_DeleteGimmickWorkBlock(field, 1);
 }
 
-void ResortField_Update(Field *field) {
-    ResortFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
-    ResortFieldPeople_Update(work->people, field);
-    ResortNPC_Update(work->npc, field);
-    ResortBubbles_Update(work->bubbles, field);
-    ResortFieldScene_Update(work->scene);
+void JoinAvenueField_Update(Field *field) {
+    JoinAvenueFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
+    JoinAvenueFieldPeople_Update(work->people, field);
+    JoinAvenueNPC_Update(work->npc, field);
+    JoinAvenueBubbles_Update(work->bubbles, field);
+    JoinAvenueFieldScene_Update(work->scene);
 }
 
-ResortPeople *ResortField_GetPeople(Field *field) {
-    ResortFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
-    return ResortFieldPeople_GetPeople(work->people);
+JoinAvenuePeople *JoinAvenueField_GetPeople(Field *field) {
+    JoinAvenueFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
+    return JoinAvenueFieldPeople_GetPeople(work->people);
 }
 
-ResortNPC *ResortField_GetNPC(Field *field) {
-    ResortFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
+JoinAvenueNPC *JoinAvenueField_GetNPC(Field *field) {
+    JoinAvenueFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
     return work->npc;
 }
 
-ResortSys *ResortField_GetSys(Field *field) {
-    ResortFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
+JoinAvenueSystem *JoinAvenueField_GetSystem(Field *field) {
+    JoinAvenueFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
     return work->sys;
 }
 
-void ResortField_RemoveWalker(Field *field, ResortPerson *person) {
-    ResortFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
-    ResortFieldPeople_RemoveWalker(work->people, person);
+void JoinAvenueField_RemoveWalker(Field *field, ResortPerson *person) {
+    JoinAvenueFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
+    JoinAvenueFieldPeople_RemoveWalker(work->people, person);
 }
 
-void ResortField_StartSceneAnim(Field *field, u32 index) {
-    ResortFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
-    ResortFieldScene_StartAnim(work->scene, index);
+void JoinAvenueField_StartSceneAnim(Field *field, u32 index) {
+    JoinAvenueFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
+    JoinAvenueFieldScene_StartAnim(work->scene, index);
 }
 
-BOOL ResortField_IsSceneAnimDone(Field *field, u32 index) {
-    ResortFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
-    return ResortFieldScene_IsAnimDone(work->scene, index);
+BOOL JoinAvenueField_IsSceneAnimDone(Field *field, u32 index) {
+    JoinAvenueFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
+    return JoinAvenueFieldScene_IsAnimDone(work->scene, index);
 }
 
-void ResortField_EndSceneAnim(Field *field, u32 index) {
-    ResortFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
-    ResortFieldScene_EndAnim(work->scene, index);
+void JoinAvenueField_EndSceneAnim(Field *field, u32 index) {
+    JoinAvenueFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
+    JoinAvenueFieldScene_EndAnim(work->scene, index);
 }
 
-void ResortField_RefreshPeople(Field *field) {
-    ResortFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
-    ResortFieldPeople_UseNormalWatch(work->people);
-    ResortBubbles_Enable(work->bubbles);
+void JoinAvenueField_RefreshPeople(Field *field) {
+    JoinAvenueFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
+    JoinAvenueFieldPeople_UseNormalWatch(work->people);
+    JoinAvenueBubbles_Enable(work->bubbles);
 }
 
-void ResortField_MarkPeopleChanged(Field *field) {
-    ResortFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
-    ResortFieldPeople_MarkChanged(work->people);
+void JoinAvenueField_MarkPeopleChanged(Field *field) {
+    JoinAvenueFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
+    JoinAvenueFieldPeople_MarkChanged(work->people);
 }
 
-void ResortField_EnterEventMode(Field *field) {
-    ResortFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
-    ResortBubbles_SetEventMode(work->bubbles);
-    ResortFieldPeople_PlaceAtShops(work->people, work->sys, work->npc);
+void JoinAvenueField_EnterEventMode(Field *field) {
+    JoinAvenueFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
+    JoinAvenueBubbles_SetEventMode(work->bubbles);
+    JoinAvenueFieldPeople_PlaceAtShops(work->people, work->sys, work->npc);
 }
 
-void ResortField_SetBubblesActive(Field *field, BOOL start) {
-    ResortFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
-    ResortBubbles_SetActive(work->bubbles, start);
+void JoinAvenueField_SetBubblesActive(Field *field, BOOL start) {
+    JoinAvenueFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
+    JoinAvenueBubbles_SetActive(work->bubbles, start);
 }
 
-static ResortWatch *ResortWatch_Create(HeapID heapId, const ResortWatchSetup *setup) {
-    ResortWatch *watch = GFL_HeapAllocate(heapId, sizeof(ResortWatch), TRUE, "resort_field.c", 659);
+static JoinAvenueWatch *JoinAvenueWatch_Create(HeapID heapId, const JoinAvenueWatchSetup *setup) {
+    JoinAvenueWatch *watch = GFL_HeapAllocate(heapId, sizeof(JoinAvenueWatch), TRUE, "resort_field.c", 659);
     watch->setup = *setup;
     watch->list = setup->list;
     watch->entries = setup->entries;
     watch->list2 = setup->list2;
     GameBeaconSys_SetAvenuePeople(watch->list2);
-    ResortWatch_MarkChanged(watch);
+    JoinAvenueWatch_MarkChanged(watch);
     return watch;
 }
 
-static void ResortWatch_Free(ResortWatch *watch) {
+static void JoinAvenueWatch_Free(JoinAvenueWatch *watch) {
     GameBeaconSys_SetAvenuePeople(NULL);
     GFL_HeapFree(watch);
 }
 
-static void ResortWatch_Update(ResortWatch *watch) {
+static void JoinAvenueWatch_Update(JoinAvenueWatch *watch) {
     if (watch->timer++ > watch->setup.interval) {
-        ResortWatch_CheckLists(watch);
-        ResortWatch_CheckEntries(watch);
+        JoinAvenueWatch_CheckLists(watch);
+        JoinAvenueWatch_CheckEntries(watch);
         watch->timer = 0;
     }
 }
 
-static void ResortWatch_SetCallback(ResortWatch *watch, ResortWatchCallback callback) {
+static void JoinAvenueWatch_SetCallback(JoinAvenueWatch *watch, JoinAvenueWatchCallback callback) {
     watch->setup.callback = callback;
 }
 
-static void ResortWatch_MarkChanged(ResortWatch *watch) {
+static void JoinAvenueWatch_MarkChanged(JoinAvenueWatch *watch) {
     watch->changed = TRUE;
 }
 
-static void ResortWatch_CheckLists(ResortWatch *watch) {
+static void JoinAvenueWatch_CheckLists(JoinAvenueWatch *watch) {
     u32 i;
     u32 j;
 
@@ -577,7 +587,7 @@ static void ResortWatch_CheckLists(ResortWatch *watch) {
         u32 value = joinAveTextHandler(person, JOIN_AVE_PARAM_STATUS, NULL);
         if (!JoinAvenuePerson_IsEmpty(person) && value != JOIN_AVE_STATUS_NONE) {
             JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_STATUS, JOIN_AVE_STATUS_NONE);
-            if (!watch->setup.callback(watch->setup.context, person, RESORT_PERSON_VISITOR, value)) {
+            if (!watch->setup.callback(watch->setup.context, person, JOIN_AVENUE_PERSON_VISITOR, value)) {
                 JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_STATUS, value);
             }
         }
@@ -587,130 +597,131 @@ static void ResortWatch_CheckLists(ResortWatch *watch) {
         u32 value = joinAveTextHandler(person, JOIN_AVE_PARAM_STATUS, NULL);
         if (!JoinAvenuePerson_IsEmpty(person) && value != JOIN_AVE_STATUS_NONE) {
             JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_STATUS, JOIN_AVE_STATUS_NONE);
-            if (!watch->setup.callback(watch->setup.context, person, RESORT_PERSON_VISITOR, value)) {
+            if (!watch->setup.callback(watch->setup.context, person, JOIN_AVENUE_PERSON_VISITOR, value)) {
                 JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_STATUS, value);
             }
         }
     }
 }
 
-static void ResortWatch_CheckEntries(ResortWatch *watch) {
+static void JoinAvenueWatch_CheckEntries(JoinAvenueWatch *watch) {
     if (watch->changed) {
         u32 i;
         for (i = 0; i < JoinAvenueEntryList_GetCount(watch->entries); i++) {
             JoinAvenueEntry *entry = JoinAvenueEntryList_Get(watch->entries, i);
             if (!JoinAvenueEntry_IsEmpty(entry)) {
-                watch->setup.callback(watch->setup.context, entry, RESORT_PERSON_ENTRY, JOIN_AVE_STATUS_ADDED);
+                watch->setup.callback(watch->setup.context, entry, JOIN_AVENUE_PERSON_ENTRY, JOIN_AVE_STATUS_ADDED);
             }
         }
         watch->changed = FALSE;
     }
 }
 
-static ResortWalkers *ResortWalkers_Create(HeapID heapId, MMSys *mmSys, FieldPlayer *player, ResortShopData *shops,
-                                           ResortBinary *posOffsets, JoinAvenueOccupants *occupants) {
+static JoinAvenueWalkers *JoinAvenueWalkers_Create(HeapID heapId, MMSys *mmSystem, FieldPlayer *player,
+                                                   ResortShopData *shops, ResortBinary *positionOffsets,
+                                                   JoinAvenueOccupants *occupants) {
     int i;
-    ResortWalkers *walkers = GFL_HeapAllocate(heapId, sizeof(ResortWalkers), TRUE, "resort_field.c", 950);
+    JoinAvenueWalkers *walkers = GFL_HeapAllocate(heapId, sizeof(JoinAvenueWalkers), TRUE, "resort_field.c", 950);
 
     walkers->player = player;
-    walkers->mmSys = mmSys;
+    walkers->mmSystem = mmSystem;
     walkers->shops = shops;
-    walkers->posOffsets = posOffsets;
+    walkers->positionOffsets = positionOffsets;
     walkers->occupants = occupants;
-    for (i = 0; i < RESORT_WALKERS; i++) {
-        ResortWalker_Init(&walkers->walkers[i], heapId);
+    for (i = 0; i < JOIN_AVENUE_WALKERS; i++) {
+        JoinAvenueWalker_Init(&walkers->walkers[i], heapId);
     }
-    for (i = 0; i < RESORT_WALKER_GROUPS; i++) {
-        ResortWalkerGroup_Init(&walkers->groups[i], sGroupXs[i], sGroupDirs[i], heapId);
+    for (i = 0; i < JOIN_AVENUE_WALKER_GROUPS; i++) {
+        JoinAvenueWalkerGroup_Init(&walkers->groups[i], sGroupXs[i], sGroupDirs[i], heapId);
     }
     return walkers;
 }
 
-static void ResortWalkers_Free(ResortWalkers *walkers) {
+static void JoinAvenueWalkers_Free(JoinAvenueWalkers *walkers) {
     int i;
-    for (i = 0; i < RESORT_WALKER_GROUPS; i++) {
-        ResortWalkerGroup_Clear(&walkers->groups[i]);
+    for (i = 0; i < JOIN_AVENUE_WALKER_GROUPS; i++) {
+        JoinAvenueWalkerGroup_Clear(&walkers->groups[i]);
     }
-    for (i = 0; i < RESORT_WALKERS; i++) {
-        ResortWalker_Release(&walkers->walkers[i]);
+    for (i = 0; i < JOIN_AVENUE_WALKERS; i++) {
+        JoinAvenueWalker_Release(&walkers->walkers[i]);
     }
     GFL_HeapFree(walkers);
 }
 
-static void ResortWalkers_Update(ResortWalkers *walkers, Field *field) {
+static void JoinAvenueWalkers_Update(JoinAvenueWalkers *walkers, Field *field) {
     int i;
     if (!Field_IsEventRunning(field)) {
-        for (i = 0; i < RESORT_WALKER_GROUPS; i++) {
-            ResortWalkerGroup_Update(&walkers->groups[i], walkers->player);
+        for (i = 0; i < JOIN_AVENUE_WALKER_GROUPS; i++) {
+            JoinAvenueWalkerGroup_Update(&walkers->groups[i], walkers->player);
         }
     }
-    for (i = 0; i < RESORT_WALKERS; i++) {
-        ResortWalker_Update(&walkers->walkers[i], walkers->mmSys, walkers->player);
+    for (i = 0; i < JOIN_AVENUE_WALKERS; i++) {
+        JoinAvenueWalker_Update(&walkers->walkers[i], walkers->mmSystem, walkers->player);
     }
 }
 
-static void ResortWalkers_Place(ResortWalkers *walkers, u32 mode) {
+static void JoinAvenueWalkers_Place(JoinAvenueWalkers *walkers, u32 mode) {
     int i;
-    for (i = 0; i < RESORT_WALKER_GROUPS; i++) {
-        ResortWalkerGroup_Place(&walkers->groups[i], mode);
+    for (i = 0; i < JOIN_AVENUE_WALKER_GROUPS; i++) {
+        JoinAvenueWalkerGroup_Place(&walkers->groups[i], mode);
     }
 }
 
-static void ResortWalkers_Add(ResortWalkers *walkers, ResortPerson *person) {
+static void JoinAvenueWalkers_Add(JoinAvenueWalkers *walkers, ResortPerson *person) {
     u16 group;
     u16 slot;
     int i;
 
-    if (ResortField_GetWalkerPlace(person, &group, &slot)) {
-        for (i = 0; i < RESORT_WALKERS; i++) {
-            if (!ResortWalker_IsAssigned(&walkers->walkers[i])) {
-                ResortWalker_Assign(&walkers->walkers[i], person, walkers->shops, walkers->posOffsets,
-                                    walkers->occupants);
-                ResortWalkerGroup_Add(&walkers->groups[group], slot, &walkers->walkers[i]);
+    if (JoinAvenueField_GetWalkerPlace(person, &group, &slot)) {
+        for (i = 0; i < JOIN_AVENUE_WALKERS; i++) {
+            if (!JoinAvenueWalker_IsAssigned(&walkers->walkers[i])) {
+                JoinAvenueWalker_Assign(&walkers->walkers[i], person, walkers->shops, walkers->positionOffsets,
+                                        walkers->occupants);
+                JoinAvenueWalkerGroup_Add(&walkers->groups[group], slot, &walkers->walkers[i]);
                 return;
             }
         }
     }
 }
 
-static void ResortWalkers_Remove(ResortWalkers *walkers, ResortPerson *person) {
+static void JoinAvenueWalkers_Remove(JoinAvenueWalkers *walkers, ResortPerson *person) {
     u16 group;
     u16 slot;
 
-    if (ResortField_GetWalkerPlace(person, &group, &slot)) {
-        ResortWalker *walker = ResortWalkers_Find(walkers, person);
+    if (JoinAvenueField_GetWalkerPlace(person, &group, &slot)) {
+        JoinAvenueWalker *walker = JoinAvenueWalkers_Find(walkers, person);
         if (walker != NULL) {
-            ResortWalkerGroup_Remove(&walkers->groups[group], slot);
-            ResortWalker_Release(walker);
+            JoinAvenueWalkerGroup_Remove(&walkers->groups[group], slot);
+            JoinAvenueWalker_Release(walker);
         }
     }
 }
 
-static void ResortWalkers_MarkObjCodeChanged(ResortWalkers *walkers, ResortPerson *person) {
-    ResortWalker *walker = ResortWalkers_Find(walkers, person);
+static void JoinAvenueWalkers_MarkObjCodeChanged(JoinAvenueWalkers *walkers, ResortPerson *person) {
+    JoinAvenueWalker *walker = JoinAvenueWalkers_Find(walkers, person);
     if (walker != NULL) {
-        ResortWalker_MarkObjCodeChanged(walker);
+        JoinAvenueWalker_MarkObjCodeChanged(walker);
     }
 }
 
-static void ResortField_SetActorPos(FieldActor *actor, u16 x, u16 z) {
+static void JoinAvenueField_SetActorPosition(FieldActor *actor, u16 x, u16 z) {
     VecFx32 pos;
     pos.x = (x << 16) + 0x8000;
     pos.y = 0;
     pos.z = (z << 16) + 0x8000;
-    SetActorWPosValue(actor, &pos);
-    SetActorGPosX(actor, x);
-    SetActorGPosZ(actor, z);
+    SetActorWPositionValue(actor, &pos);
+    SetActorGPositionX(actor, x);
+    SetActorGPositionZ(actor, z);
 }
 
-static ResortWalker *ResortWalkers_Find(ResortWalkers *walkers, ResortPerson *person) {
+static JoinAvenueWalker *JoinAvenueWalkers_Find(JoinAvenueWalkers *walkers, ResortPerson *person) {
     u16 group;
     u16 slot;
     int i;
 
-    if (ResortField_GetWalkerPlace(person, &group, &slot)) {
-        for (i = 0; i < RESORT_WALKERS; i++) {
-            if (ResortWalker_IsPerson(&walkers->walkers[i], person)) {
+    if (JoinAvenueField_GetWalkerPlace(person, &group, &slot)) {
+        for (i = 0; i < JOIN_AVENUE_WALKERS; i++) {
+            if (JoinAvenueWalker_IsPerson(&walkers->walkers[i], person)) {
                 return &walkers->walkers[i];
             }
         }
@@ -718,89 +729,89 @@ static ResortWalker *ResortWalkers_Find(ResortWalkers *walkers, ResortPerson *pe
     return NULL;
 }
 
-static void ResortWalker_Init(ResortWalker *walker, HeapID heapId) {
-    ResortWalker_Clear(walker);
+static void JoinAvenueWalker_Init(JoinAvenueWalker *walker, HeapID heapId) {
+    JoinAvenueWalker_Clear(walker);
 }
 
-static void ResortWalker_Release(ResortWalker *walker) {
-    if (ResortWalker_IsAssigned(walker)) {
-        ChangeActorMoveCodeSeq(ResortPerson_GetActor(walker->person), MOVE_CODE_NONE);
+static void JoinAvenueWalker_Release(JoinAvenueWalker *walker) {
+    if (JoinAvenueWalker_IsAssigned(walker)) {
+        ChangeActorMoveCodeSeq(JoinAvenuePerson_GetActor(walker->person), MOVE_CODE_NONE);
     }
-    ResortWalker_Clear(walker);
+    JoinAvenueWalker_Clear(walker);
 }
 
-static void ResortWalker_Update(ResortWalker *walker, MMSys *mmSys, FieldPlayer *player) {
-    if (ResortWalker_IsAssigned(walker)) {
-        FieldActor *actor = ResortPerson_GetActor(walker->person);
+static void JoinAvenueWalker_Update(JoinAvenueWalker *walker, MMSys *mmSystem, FieldPlayer *player) {
+    if (JoinAvenueWalker_IsAssigned(walker)) {
+        FieldActor *actor = JoinAvenuePerson_GetActor(walker->person);
         if (walker->shopActionActive && !walker->shopActionDone) {
             switch (walker->shopActionState) {
-            case RESORT_WALKER_SHOP_ACTION_START:
-                FldAct_SetLocalAcmd(actor, RESORT_SHOP_ACMD);
+            case JOIN_AVENUE_WALKER_SHOP_ACTION_START:
+                FieldActor_SetLocalActionCommand(actor, JOIN_AVENUE_SHOP_ACTION_COMMAND);
                 walker->shopActionState++;
-            case RESORT_WALKER_SHOP_ACTION_WAIT:
-                if (FieldAcmdTCB_Update(actor)) {
-                    walker->shopActionState = RESORT_WALKER_SHOP_ACTION_START;
+            case JOIN_AVENUE_WALKER_SHOP_ACTION_WAIT:
+                if (FieldActionCommandTCB_Update(actor)) {
+                    walker->shopActionState = JOIN_AVENUE_WALKER_SHOP_ACTION_START;
                     walker->shopActionActive = FALSE;
                     walker->shopActionDone = TRUE;
                 }
                 break;
             }
         }
-        if (walker->objCodeChanged && ResortWalker_IsIdle(walker)) {
-            ResortPerson_UpdateObjCode(walker->person);
+        if (walker->objCodeChanged && JoinAvenueWalker_IsIdle(walker)) {
+            JoinAvenuePerson_UpdateObjCode(walker->person);
             walker->objCodeChanged = FALSE;
         }
     }
 }
 
-static void ResortWalker_Assign(ResortWalker *walker, ResortPerson *person, ResortShopData *shops,
-                                ResortBinary *posOffsets, JoinAvenueOccupants *occupants) {
-    ResortWalker_Clear(walker);
+static void JoinAvenueWalker_Assign(JoinAvenueWalker *walker, ResortPerson *person, ResortShopData *shops,
+                                    ResortBinary *positionOffsets, JoinAvenueOccupants *occupants) {
+    JoinAvenueWalker_Clear(walker);
     walker->person = person;
-    FldAct_SetMoveCodeFuncs(ResortPerson_GetActor(person), &sWalkerMoveCode);
-    ResortPerson_SetVisible(walker->person, FALSE);
-    ResortWalker_FindStops(walker, shops, posOffsets, occupants);
-    switch (ResortPerson_GetAttr(walker->person, RESORT_PERSON_ATTR_TYPE)) {
-    case RESORT_PERSON_ENTRY:
-    case RESORT_PERSON_VISITOR:
-        walker->start = ResortWalker_SetupWalk;
-        walker->update = ResortWalker_RunStates;
+    FieldActor_SetMoveCodeFuncs(JoinAvenuePerson_GetActor(person), &sWalkerMoveCode);
+    JoinAvenuePerson_SetVisible(walker->person, FALSE);
+    JoinAvenueWalker_FindStops(walker, shops, positionOffsets, occupants);
+    switch (JoinAvenuePerson_GetAttribute(walker->person, JOIN_AVENUE_PERSON_ATTRIBUTE_TYPE)) {
+    case JOIN_AVENUE_PERSON_ENTRY:
+    case JOIN_AVENUE_PERSON_VISITOR:
+        walker->start = JoinAvenueWalker_SetupWalk;
+        walker->update = JoinAvenueWalker_RunStates;
         break;
     }
 }
 
-static void ResortWalker_Clear(ResortWalker *walker) {
-    MI_CpuFill8(walker, 0, sizeof(ResortWalker));
+static void JoinAvenueWalker_Clear(JoinAvenueWalker *walker) {
+    MI_CpuFill8(walker, 0, sizeof(JoinAvenueWalker));
     walker->magic = 0x765f573;
 }
 
-static BOOL ResortWalker_IsPerson(const ResortWalker *walker, ResortPerson *person) {
+static BOOL JoinAvenueWalker_IsPerson(const JoinAvenueWalker *walker, ResortPerson *person) {
     if (person == walker->person) {
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL ResortWalker_IsAssigned(const ResortWalker *walker) {
+static BOOL JoinAvenueWalker_IsAssigned(const JoinAvenueWalker *walker) {
     if (walker->person != NULL) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void ResortWalker_Start(ResortWalker *walker, u16 acmd, u16 dir, u16 x) {
-    ResortWalker_StartAt(walker, acmd, dir, x, 0);
+static void JoinAvenueWalker_Start(JoinAvenueWalker *walker, u16 acmd, u16 dir, u16 x) {
+    JoinAvenueWalker_StartAt(walker, acmd, dir, x, 0);
 }
 
-static void ResortWalker_StartAt(ResortWalker *walker, u16 acmd, u16 dir, u16 x, u16 z) {
+static void JoinAvenueWalker_StartAt(JoinAvenueWalker *walker, u16 acmd, u16 dir, u16 x, u16 z) {
     FieldActor *actor;
 
-    walker->state = RESORT_WALKER_CHECK_STEPS;
+    walker->state = JOIN_AVENUE_WALKER_CHECK_STEPS;
     walker->active = TRUE;
     walker->acmd = acmd;
     walker->dir = dir;
-    actor = ResortPerson_GetActor(walker->person);
-    if (ResortWalker_IsAtOrigin(walker)) {
+    actor = JoinAvenuePerson_GetActor(walker->person);
+    if (JoinAvenueWalker_IsAtOrigin(walker)) {
         if (walker->dir == DIR_UP) {
             if (z == 0) {
                 z = 77;
@@ -818,12 +829,12 @@ static void ResortWalker_StartAt(ResortWalker *walker, u16 acmd, u16 dir, u16 x,
                 walker->steps = 1;
             }
         }
-        ResortField_SetActorPos(actor, x, z);
+        JoinAvenueField_SetActorPosition(actor, x, z);
     } else {
         s16 actorZ = GetGPosZ(actor);
         if (walker->dir == DIR_UP) {
             if (actorZ < 9) {
-                ResortField_SetActorPos(actor, x, 77);
+                JoinAvenueField_SetActorPosition(actor, x, 77);
                 walker->steps = 69;
                 if (walker->steps <= 0) {
                     walker->steps = 1;
@@ -833,11 +844,11 @@ static void ResortWalker_StartAt(ResortWalker *walker, u16 acmd, u16 dir, u16 x,
                 if (walker->steps <= 0) {
                     walker->steps = 1;
                 }
-                ResortField_SetActorPos(actor, x, actorZ);
+                JoinAvenueField_SetActorPosition(actor, x, actorZ);
             }
         } else if (walker->dir == DIR_DOWN) {
             if (actorZ > 77) {
-                ResortField_SetActorPos(actor, x, 9);
+                JoinAvenueField_SetActorPosition(actor, x, 9);
                 walker->steps = 69;
                 if (walker->steps <= 0) {
                     walker->steps = 1;
@@ -847,26 +858,26 @@ static void ResortWalker_StartAt(ResortWalker *walker, u16 acmd, u16 dir, u16 x,
                 if (walker->steps <= 0) {
                     walker->steps = 1;
                 }
-                ResortField_SetActorPos(actor, x, actorZ);
+                JoinAvenueField_SetActorPosition(actor, x, actorZ);
             }
         }
     }
-    ResortPerson_SetVisible(walker->person, TRUE);
+    JoinAvenuePerson_SetVisible(walker->person, TRUE);
     ResortPerson_SetParam(walker->person, JOIN_AVE_PARAM_NO_EXPIRY, 1);
     if (walker->start != NULL) {
         walker->start(walker);
     }
 }
 
-static BOOL ResortWalker_IsIdle(ResortWalker *walker) {
+static BOOL JoinAvenueWalker_IsIdle(JoinAvenueWalker *walker) {
     if (walker->active == FALSE) {
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL ResortWalker_IsAtOrigin(ResortWalker *walker) {
-    FieldActor *actor = ResortPerson_GetActor(walker->person);
+static BOOL JoinAvenueWalker_IsAtOrigin(JoinAvenueWalker *walker) {
+    FieldActor *actor = JoinAvenuePerson_GetActor(walker->person);
     s16 x = GetGPosX(actor);
     s16 z = GetGPosZ(actor);
     if (x == 0 && z == 0) {
@@ -875,38 +886,38 @@ static BOOL ResortWalker_IsAtOrigin(ResortWalker *walker) {
     return FALSE;
 }
 
-static void ResortWalker_MarkObjCodeChanged(ResortWalker *walker) {
+static void JoinAvenueWalker_MarkObjCodeChanged(JoinAvenueWalker *walker) {
     walker->objCodeChanged = TRUE;
 }
 
-static BOOL ResortWalker_IsFast(ResortWalker *walker) {
-    u32 type = ResortPerson_GetAttr(walker->person, RESORT_PERSON_ATTR_TYPE);
-    u32 value = ResortPerson_GetParam(walker->person, JOIN_AVE_PARAM_SHOP_KIND, NULL);
-    if (type == RESORT_PERSON_ENTRY && (value == 2 || value == 3)) {
+static BOOL JoinAvenueWalker_IsFast(JoinAvenueWalker *walker) {
+    u32 type = JoinAvenuePerson_GetAttribute(walker->person, JOIN_AVENUE_PERSON_ATTRIBUTE_TYPE);
+    u32 value = JoinAvenuePerson_GetParam(walker->person, JOIN_AVE_PARAM_SHOP_KIND, NULL);
+    if (type == JOIN_AVENUE_PERSON_ENTRY && (value == 2 || value == 3)) {
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL ResortWalker_IsBlocked(ResortWalker *walker, MMSys *mmSys, FieldPlayer *player, u32 a3, u32 a4) {
-    if (ActorRouteCollCheckOneTileInDir(ResortPerson_GetActor(walker->person), walker->dir) & 4) {
+static BOOL JoinAvenueWalker_IsBlocked(JoinAvenueWalker *walker, MMSys *mmSystem, FieldPlayer *player, u32 a3, u32 a4) {
+    if (ActorRouteCollCheckOneTileInDirection(JoinAvenuePerson_GetActor(walker->person), walker->dir) & 4) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void ResortWalker_SetupWalk(ResortWalker *walker) {
+static void JoinAvenueWalker_SetupWalk(JoinAvenueWalker *walker) {
     s16 lookCount;
-    u16 speed = ResortPerson_GetParam(walker->person, JOIN_AVE_PARAM_DATA_COUNT, NULL);
+    u16 speed = JoinAvenuePerson_GetParam(walker->person, JOIN_AVE_PARAM_DATA_COUNT, NULL);
 
-    if (ResortPerson_GetAttr(walker->person, RESORT_PERSON_ATTR_TYPE) == RESORT_PERSON_ENTRY) {
-        u32 value = ResortPerson_GetParam(walker->person, JOIN_AVE_PARAM_SHOP_KIND, NULL);
+    if (JoinAvenuePerson_GetAttribute(walker->person, JOIN_AVENUE_PERSON_ATTRIBUTE_TYPE) == JOIN_AVENUE_PERSON_ENTRY) {
+        u32 value = JoinAvenuePerson_GetParam(walker->person, JOIN_AVE_PARAM_SHOP_KIND, NULL);
         if (value == 2 || value == 3) {
             speed = 7;
         }
     }
     lookCount = walker->steps * speed / 69;
-    walker->lookState = RESORT_WALKER_LOOK_TURN;
+    walker->lookState = JOIN_AVENUE_WALKER_LOOK_TURN;
     walker->waitTimer = 0;
     walker->waitTime = 15;
     walker->lookCount = lookCount;
@@ -917,87 +928,87 @@ static void ResortWalker_SetupWalk(ResortWalker *walker) {
     walker->nextLookSteps = walker->steps - walker->lookInterval;
 }
 
-static BOOL ResortWalker_StateCheckSteps(ResortWalker *walker, MMSys *mmSys, FieldPlayer *player) {
+static BOOL JoinAvenueWalker_StateCheckSteps(JoinAvenueWalker *walker, MMSys *mmSystem, FieldPlayer *player) {
     if (walker->steps <= 0) {
         walker->active = FALSE;
-        walker->state = RESORT_WALKER_CHECK_STEPS;
-        ResortPerson_SetVisible(walker->person, FALSE);
-        ResortField_SetActorPos(ResortPerson_GetActor(walker->person), 0, 0);
+        walker->state = JOIN_AVENUE_WALKER_CHECK_STEPS;
+        JoinAvenuePerson_SetVisible(walker->person, FALSE);
+        JoinAvenueField_SetActorPosition(JoinAvenuePerson_GetActor(walker->person), 0, 0);
         ResortPerson_SetParam(walker->person, JOIN_AVE_PARAM_NO_EXPIRY, 0);
         return FALSE;
     }
-    walker->state = RESORT_WALKER_STEP;
+    walker->state = JOIN_AVENUE_WALKER_STEP;
     return TRUE;
 }
 
-static BOOL ResortWalker_StateStep(ResortWalker *walker, MMSys *mmSys, FieldPlayer *player) {
-    FieldActor *actor = ResortPerson_GetActor(walker->person);
+static BOOL JoinAvenueWalker_StateStep(JoinAvenueWalker *walker, MMSys *mmSystem, FieldPlayer *player) {
+    FieldActor *actor = JoinAvenuePerson_GetActor(walker->person);
 
-    if (ResortWalker_IsBlocked(walker, mmSys, player, 1, 0)) {
-        FldAct_SetLocalAcmd(actor, 0x3f);
-        FldAct_SetMoving(actor);
-        walker->state = RESORT_WALKER_WAIT_STEP;
-    } else if (ResortWalker_CheckStop(walker, player)) {
-        walker->state = RESORT_WALKER_STOP_AT_SHOP;
+    if (JoinAvenueWalker_IsBlocked(walker, mmSystem, player, 1, 0)) {
+        FieldActor_SetLocalActionCommand(actor, 0x3f);
+        FieldActor_SetMoving(actor);
+        walker->state = JOIN_AVENUE_WALKER_WAIT_STEP;
+    } else if (JoinAvenueWalker_CheckStop(walker, player)) {
+        walker->state = JOIN_AVENUE_WALKER_STOP_AT_SHOP;
     } else if (walker->nextLookSteps == walker->steps) {
-        walker->lookState = RESORT_WALKER_LOOK_TURN;
-        walker->state = RESORT_WALKER_LOOK_AROUND;
+        walker->lookState = JOIN_AVENUE_WALKER_LOOK_TURN;
+        walker->state = JOIN_AVENUE_WALKER_LOOK_AROUND;
     } else {
-        FldAct_SetLocalAcmd(actor, GetAcmdForDir(walker->dir, walker->acmd));
-        SetActorMotionDir(actor, walker->dir);
-        FldAct_SetMoving(actor);
+        FieldActor_SetLocalActionCommand(actor, GetActionCommandForDirection(walker->dir, walker->acmd));
+        SetActorMotionDirection(actor, walker->dir);
+        FieldActor_SetMoving(actor);
         walker->steps--;
-        walker->state = RESORT_WALKER_WAIT_STEP;
+        walker->state = JOIN_AVENUE_WALKER_WAIT_STEP;
     }
     return TRUE;
 }
 
-static BOOL ResortWalker_StateWaitStep(ResortWalker *walker, MMSys *mmSys, FieldPlayer *player) {
-    FieldActor *actor = ResortPerson_GetActor(walker->person);
-    if (FieldAcmdTCB_Update(actor)) {
-        FldAct_ClearMoving(actor);
-        walker->state = RESORT_WALKER_CHECK_STEPS;
+static BOOL JoinAvenueWalker_StateWaitStep(JoinAvenueWalker *walker, MMSys *mmSystem, FieldPlayer *player) {
+    FieldActor *actor = JoinAvenuePerson_GetActor(walker->person);
+    if (FieldActionCommandTCB_Update(actor)) {
+        FieldActor_ClearMoving(actor);
+        walker->state = JOIN_AVENUE_WALKER_CHECK_STEPS;
     }
     return FALSE;
 }
 
-static BOOL ResortWalker_StateLookAround(ResortWalker *walker, MMSys *mmSys, FieldPlayer *player) {
-    FieldActor *actor = ResortPerson_GetActor(walker->person);
+static BOOL JoinAvenueWalker_StateLookAround(JoinAvenueWalker *walker, MMSys *mmSystem, FieldPlayer *player) {
+    FieldActor *actor = JoinAvenuePerson_GetActor(walker->person);
 
     switch (walker->lookState) {
-    case RESORT_WALKER_LOOK_TURN:
-        walker->lookDir = GFL_RandomMTRange(2) ? DIR_LEFT : DIR_RIGHT;
-        FldAct_SetLocalAcmd(actor, walker->lookDir);
+    case JOIN_AVENUE_WALKER_LOOK_TURN:
+        walker->lookDirection = GFL_RandomMTRange(2) ? DIR_LEFT : DIR_RIGHT;
+        FieldActor_SetLocalActionCommand(actor, walker->lookDirection);
         walker->lookState++;
-    case RESORT_WALKER_LOOK_WAIT_TURN:
-        if (FieldAcmdTCB_Update(actor)) {
+    case JOIN_AVENUE_WALKER_LOOK_WAIT_TURN:
+        if (FieldActionCommandTCB_Update(actor)) {
             walker->lookState++;
         } else {
             return FALSE;
         }
-    case RESORT_WALKER_LOOK_PAUSE:
+    case JOIN_AVENUE_WALKER_LOOK_PAUSE:
         if (walker->waitTimer++ >= walker->waitTime) {
             walker->waitTimer = 0;
             walker->lookState++;
         } else {
             return FALSE;
         }
-    case RESORT_WALKER_LOOK_TURN_BACK:
-        walker->lookDir = walker->lookDir == DIR_RIGHT ? DIR_LEFT : DIR_RIGHT;
-        FldAct_SetLocalAcmd(actor, walker->lookDir);
+    case JOIN_AVENUE_WALKER_LOOK_TURN_BACK:
+        walker->lookDirection = walker->lookDirection == DIR_RIGHT ? DIR_LEFT : DIR_RIGHT;
+        FieldActor_SetLocalActionCommand(actor, walker->lookDirection);
         walker->lookState++;
-    case RESORT_WALKER_LOOK_WAIT_TURN_BACK:
-        if (FieldAcmdTCB_Update(actor)) {
+    case JOIN_AVENUE_WALKER_LOOK_WAIT_TURN_BACK:
+        if (FieldActionCommandTCB_Update(actor)) {
             walker->lookState++;
         } else {
             return FALSE;
         }
-    case RESORT_WALKER_LOOK_PAUSE_BACK:
+    case JOIN_AVENUE_WALKER_LOOK_PAUSE_BACK:
         if (walker->waitTimer++ >= walker->waitTime) {
-            walker->lookState = RESORT_WALKER_LOOK_TURN;
+            walker->lookState = JOIN_AVENUE_WALKER_LOOK_TURN;
             walker->waitTimer = 0;
             walker->nextLookSteps = walker->steps - walker->lookInterval;
-            walker->state = RESORT_WALKER_CHECK_STEPS;
+            walker->state = JOIN_AVENUE_WALKER_CHECK_STEPS;
         } else {
             return FALSE;
         }
@@ -1006,29 +1017,29 @@ static BOOL ResortWalker_StateLookAround(ResortWalker *walker, MMSys *mmSys, Fie
     return TRUE;
 }
 
-static BOOL ResortWalker_StateStopAtShop(ResortWalker *walker, MMSys *mmSys, FieldPlayer *player) {
-    FieldActor *actor = ResortPerson_GetActor(walker->person);
+static BOOL JoinAvenueWalker_StateStopAtShop(JoinAvenueWalker *walker, MMSys *mmSystem, FieldPlayer *player) {
+    FieldActor *actor = JoinAvenuePerson_GetActor(walker->person);
 
     switch (walker->stopState) {
-    case RESORT_WALKER_STOP_FACE_SHOP:
-        FldAct_ClearMoving(actor);
-        FldAct_ClearMoveEnd(actor);
-        FldAct_SetLocalAcmd(actor, walker->stopAcmd[walker->stop]);
+    case JOIN_AVENUE_WALKER_STOP_FACE_SHOP:
+        FieldActor_ClearMoving(actor);
+        FieldActor_ClearMoveEnd(actor);
+        FieldActor_SetLocalActionCommand(actor, walker->stopActionCommand[walker->stop]);
         walker->stopState++;
-    case RESORT_WALKER_STOP_WAIT_TURN:
-        if (FieldAcmdTCB_Update(actor)) {
+    case JOIN_AVENUE_WALKER_STOP_WAIT_TURN:
+        if (FieldActionCommandTCB_Update(actor)) {
             walker->stopState++;
         } else {
             return FALSE;
         }
-    case RESORT_WALKER_STOP_START_ACTION:
-        walker->shopActionState = RESORT_WALKER_SHOP_ACTION_START;
+    case JOIN_AVENUE_WALKER_STOP_START_ACTION:
+        walker->shopActionState = JOIN_AVENUE_WALKER_SHOP_ACTION_START;
         walker->shopActionActive = TRUE;
         walker->shopActionDone = FALSE;
         walker->stopState++;
-    case RESORT_WALKER_STOP_WAIT_ACTION:
+    case JOIN_AVENUE_WALKER_STOP_WAIT_ACTION:
         if (walker->shopActionDone) {
-            walker->state = RESORT_WALKER_WAIT_STEP;
+            walker->state = JOIN_AVENUE_WALKER_WAIT_STEP;
         } else {
             return FALSE;
         }
@@ -1037,37 +1048,37 @@ static BOOL ResortWalker_StateStopAtShop(ResortWalker *walker, MMSys *mmSys, Fie
     return TRUE;
 }
 
-static void ResortWalker_RunStates(ResortWalker *walker, MMSys *mmSys, FieldPlayer *player) {
-    while (sWalkerStates[walker->state](walker, mmSys, player) == TRUE) {
+static void JoinAvenueWalker_RunStates(JoinAvenueWalker *walker, MMSys *mmSystem, FieldPlayer *player) {
+    while (sWalkerStates[walker->state](walker, mmSystem, player) == TRUE) {
     }
 }
 
-static void ResortWalker_FindStops(ResortWalker *walker, ResortShopData *shops, ResortBinary *posOffsets,
-                                   JoinAvenueOccupants *occupants) {
+static void JoinAvenueWalker_FindStops(JoinAvenueWalker *walker, ResortShopData *shops, ResortBinary *positionOffsets,
+                                       JoinAvenueOccupants *occupants) {
     int i;
-    u16 id = ResortPerson_GetParam(walker->person, JOIN_AVE_PARAM_SHOP_ID, NULL);
+    u16 id = JoinAvenuePerson_GetParam(walker->person, JOIN_AVE_PARAM_SHOP_ID, NULL);
     u16 shop = ResortShopData_GetShopParam(ResortShopData_GetShop(shops, id), 0);
 
-    GetGPosZ(ResortPerson_GetActor(walker->person));
-    for (i = 0; i < RESORT_WALKER_STOPS; i++) {
+    GetGPosZ(JoinAvenuePerson_GetActor(walker->person));
+    for (i = 0; i < JOIN_AVENUE_WALKER_STOPS; i++) {
         JoinAvenuePerson *occupant = JoinAvenueOccupants_GetPerson(occupants, i);
         if (!JoinAvenuePerson_IsEmpty(occupant) &&
             shop == ResortShopData_GetShopParam(ResortShopData_GetPersonShop(shops, occupant), 0)) {
-            u16 z = ResortBinary_Get(posOffsets, i, 2);
+            u16 z = ResortBinary_Get(positionOffsets, i, 2);
             walker->stopZ[walker->stopCount] = z + GFL_RandomMTRange(7);
-            walker->stopAcmd[walker->stopCount] = i % 2 == 0 ? DIR_RIGHT : DIR_LEFT;
+            walker->stopActionCommand[walker->stopCount] = i % 2 == 0 ? DIR_RIGHT : DIR_LEFT;
             walker->stopCount++;
         }
     }
     walker->stop = walker->stopCount;
 }
 
-static BOOL ResortWalker_CheckStop(ResortWalker *walker, FieldPlayer *player) {
+static BOOL JoinAvenueWalker_CheckStop(JoinAvenueWalker *walker, FieldPlayer *player) {
     s16 x;
     s16 y;
     s16 z;
     int i;
-    FieldActor *actor = ResortPerson_GetActor(walker->person);
+    FieldActor *actor = JoinAvenuePerson_GetActor(walker->person);
     s16 actorZ;
 
     FieldPlayer_GetGPos(player, &x, &y, &z);
@@ -1077,7 +1088,7 @@ static BOOL ResortWalker_CheckStop(ResortWalker *walker, FieldPlayer *player) {
     }
     for (i = 0; i < walker->stopCount; i++) {
         if (walker->stopZ[i] == GetGPosZ(actor) && walker->stop != i) {
-            walker->stopState = RESORT_WALKER_STOP_FACE_SHOP;
+            walker->stopState = JOIN_AVENUE_WALKER_STOP_FACE_SHOP;
             walker->stop = i;
             return TRUE;
         }
@@ -1085,40 +1096,40 @@ static BOOL ResortWalker_CheckStop(ResortWalker *walker, FieldPlayer *player) {
     return FALSE;
 }
 
-static void ResortWalkerMove_Init(FieldActor *actor) {
+static void JoinAvenueWalkerMove_Init(FieldActor *actor) {
 }
 
-static void ResortWalkerMove_Update(FieldActor *actor) {
-    MMSys *mmSys = GetActorMModelSystem(actor);
-    Field *field = GetMMSysField(mmSys);
-    ResortFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
-    ResortWalkers *walkers = ResortFieldPeople_GetWalkers(work->people);
-    ResortWalker *walker =
-        ResortWalkers_Find(walkers, ResortPeople_FindByActor(ResortFieldPeople_GetPeople(work->people), actor));
+static void JoinAvenueWalkerMove_Update(FieldActor *actor) {
+    MMSys *mmSystem = GetActorMModelSystem(actor);
+    Field *field = GetMMSystemField(mmSystem);
+    JoinAvenueFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
+    JoinAvenueWalkers *walkers = JoinAvenueFieldPeople_GetWalkers(work->people);
+    JoinAvenueWalker *walker = JoinAvenueWalkers_Find(
+        walkers, JoinAvenuePeople_FindByActor(JoinAvenueFieldPeople_GetPeople(work->people), actor));
 
     if (walker->update != NULL && walker->active) {
-        walker->update(walker, mmSys, Field_GetPlayer(field));
+        walker->update(walker, mmSystem, Field_GetPlayer(field));
     }
 }
 
-static void ResortWalkerMove_Delete(FieldActor *actor) {
+static void JoinAvenueWalkerMove_Delete(FieldActor *actor) {
 }
 
-static void ResortWalkerMove_Return(FieldActor *actor) {
+static void JoinAvenueWalkerMove_Return(FieldActor *actor) {
 }
 
-static void ResortWalkerGroup_Init(ResortWalkerGroup *group, u16 x, u16 dir, HeapID heapId) {
-    MI_CpuFill8(group, 0, sizeof(ResortWalkerGroup));
+static void JoinAvenueWalkerGroup_Init(JoinAvenueWalkerGroup *group, u16 x, u16 dir, HeapID heapId) {
+    MI_CpuFill8(group, 0, sizeof(JoinAvenueWalkerGroup));
     group->x = x;
     group->dir = dir;
     group->timer = GFL_RandomMTRange(239) + 1;
 }
 
-static void ResortWalkerGroup_Clear(ResortWalkerGroup *group) {
-    MI_CpuFill8(group, 0, sizeof(ResortWalkerGroup));
+static void JoinAvenueWalkerGroup_Clear(JoinAvenueWalkerGroup *group) {
+    MI_CpuFill8(group, 0, sizeof(JoinAvenueWalkerGroup));
 }
 
-static void ResortWalkerGroup_Update(ResortWalkerGroup *group, FieldPlayer *player) {
+static void JoinAvenueWalkerGroup_Update(JoinAvenueWalkerGroup *group, FieldPlayer *player) {
     int i;
     u32 active = 0;
     FieldActor *actor = FieldPlayer_GetActor(player);
@@ -1136,8 +1147,8 @@ static void ResortWalkerGroup_Update(ResortWalkerGroup *group, FieldPlayer *play
             }
         }
     }
-    for (i = 0; i < RESORT_WALKER_GROUP_SIZE; i++) {
-        if (group->walkers[i] != NULL && !ResortWalker_IsIdle(group->walkers[i])) {
+    for (i = 0; i < JOIN_AVENUE_WALKER_GROUP_SIZE; i++) {
+        if (group->walkers[i] != NULL && !JoinAvenueWalker_IsIdle(group->walkers[i])) {
             active++;
         }
     }
@@ -1146,64 +1157,64 @@ static void ResortWalkerGroup_Update(ResortWalkerGroup *group, FieldPlayer *play
     }
     while (group->walkers[group->next] == NULL) {
         group->next++;
-        group->next %= RESORT_WALKER_GROUP_SIZE;
+        group->next %= JOIN_AVENUE_WALKER_GROUP_SIZE;
     }
-    if (ResortWalker_IsFast(group->walkers[group->next])) {
+    if (JoinAvenueWalker_IsFast(group->walkers[group->next])) {
         group->timer = 0;
     }
     if (group->timer-- <= 0) {
-        if (ResortWalker_IsIdle(group->walkers[group->next])) {
-            ResortWalker_Start(group->walkers[group->next], 12, group->dir, group->x);
+        if (JoinAvenueWalker_IsIdle(group->walkers[group->next])) {
+            JoinAvenueWalker_Start(group->walkers[group->next], 12, group->dir, group->x);
             group->timer = GFL_RandomMTRange(239) + 1;
         }
         group->next++;
-        group->next %= RESORT_WALKER_GROUP_SIZE;
+        group->next %= JOIN_AVENUE_WALKER_GROUP_SIZE;
     }
 }
 
-static void ResortWalkerGroup_Place(ResortWalkerGroup *group, u32 mode) {
+static void JoinAvenueWalkerGroup_Place(JoinAvenueWalkerGroup *group, u32 mode) {
     int i;
-    for (i = 0; i < RESORT_WALKER_GROUP_SIZE; i++) {
-        if (group->walkers[i] != NULL && ResortWalker_IsAssigned(group->walkers[i])) {
+    for (i = 0; i < JOIN_AVENUE_WALKER_GROUP_SIZE; i++) {
+        if (group->walkers[i] != NULL && JoinAvenueWalker_IsAssigned(group->walkers[i])) {
             if (mode == 0) {
-                if (ResortWalker_IsAtOrigin(group->walkers[i])) {
+                if (JoinAvenueWalker_IsAtOrigin(group->walkers[i])) {
                     u16 z;
                     if (group->dir == DIR_UP) {
                         z = (GFL_RandomMTRange(8) + 8) * i;
                     } else {
                         z = (GFL_RandomMTRange(8) + 8) * (4 - i);
                     }
-                    ResortWalker_StartAt(group->walkers[i], 12, group->dir, group->x, z);
+                    JoinAvenueWalker_StartAt(group->walkers[i], 12, group->dir, group->x, z);
                     group->next = i + 1;
-                    group->next %= RESORT_WALKER_GROUP_SIZE;
+                    group->next %= JOIN_AVENUE_WALKER_GROUP_SIZE;
                 }
             } else if (mode == 1) {
-                if (!ResortWalker_IsAtOrigin(group->walkers[i])) {
-                    ResortWalker_Start(group->walkers[i], 12, group->dir, group->x);
+                if (!JoinAvenueWalker_IsAtOrigin(group->walkers[i])) {
+                    JoinAvenueWalker_Start(group->walkers[i], 12, group->dir, group->x);
                     group->timer = GFL_RandomMTRange(239) + 1;
                     group->next = i + 1;
-                    group->next %= RESORT_WALKER_GROUP_SIZE;
+                    group->next %= JOIN_AVENUE_WALKER_GROUP_SIZE;
                 }
             }
         }
     }
 }
 
-static void ResortWalkerGroup_Add(ResortWalkerGroup *group, u16 slot, ResortWalker *walker) {
+static void JoinAvenueWalkerGroup_Add(JoinAvenueWalkerGroup *group, u16 slot, JoinAvenueWalker *walker) {
     group->walkers[slot] = walker;
     group->count++;
 }
 
-static void ResortWalkerGroup_Remove(ResortWalkerGroup *group, u16 slot) {
+static void JoinAvenueWalkerGroup_Remove(JoinAvenueWalkerGroup *group, u16 slot) {
     group->count--;
     group->walkers[slot] = NULL;
 }
 
-static BOOL ResortField_GetWalkerPlace(ResortPerson *person, u16 *group, u16 *slot) {
+static BOOL JoinAvenueField_GetWalkerPlace(ResortPerson *person, u16 *group, u16 *slot) {
     u32 i;
-    ResortPersonData *data = ResortPerson_GetData(person);
-    u32 kind = ResortData_GetKind(data);
-    u16 index = ResortData_GetIndex(data);
+    JoinAvenuePersonData *data = JoinAvenuePerson_GetData(person);
+    u32 kind = JoinAvenueData_GetKind(data);
+    u16 index = JoinAvenueData_GetIndex(data);
 
     for (i = 0; i < NELEMS(sWalkerPlaces); i++) {
         if (kind == sWalkerPlaces[i].kind && index == sWalkerPlaces[i].index) {
@@ -1215,35 +1226,36 @@ static BOOL ResortField_GetWalkerPlace(ResortPerson *person, u16 *group, u16 *sl
     return FALSE;
 }
 
-static ResortBubbles *ResortBubbles_Create(HeapID heapId, FieldMsgBG *msgBGSys, ResortPersonData **datas,
-                                           JoinAvenueInfo *info, JoinAvenueOccupants *occupants, BOOL enabled) {
+static JoinAvenueBubbles *JoinAvenueBubbles_Create(HeapID heapId, FieldMsgBG *messageBGSystem,
+                                                   JoinAvenuePersonData **datas, JoinAvenueInfo *info,
+                                                   JoinAvenueOccupants *occupants, BOOL enabled) {
     int i;
-    ResortBubbles *bubbles = GFL_HeapAllocate(heapId, sizeof(ResortBubbles), TRUE, "resort_field.c", 2612);
+    JoinAvenueBubbles *bubbles = GFL_HeapAllocate(heapId, sizeof(JoinAvenueBubbles), TRUE, "resort_field.c", 2612);
 
-    bubbles->msgBGSys = msgBGSys;
+    bubbles->messageBGSystem = messageBGSystem;
     bubbles->datas = datas;
     bubbles->info = info;
     bubbles->occupants = occupants;
     bubbles->enabled = enabled;
     bubbles->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_JOIN_AVENUE, heapId);
-    for (i = 0; i < RESORT_BUBBLES; i++) {
-        ResortBubble_Init(&bubbles->bubbles[i], i, heapId);
+    for (i = 0; i < JOIN_AVENUE_BUBBLES; i++) {
+        JoinAvenueBubble_Init(&bubbles->bubbles[i], i, heapId);
     }
-    ResortBubbles_UpdateInterval(bubbles);
+    JoinAvenueBubbles_UpdateInterval(bubbles);
     return bubbles;
 }
 
-static void ResortBubbles_Free(ResortBubbles *bubbles) {
+static void JoinAvenueBubbles_Free(JoinAvenueBubbles *bubbles) {
     int i;
-    for (i = 0; i < RESORT_BUBBLES; i++) {
-        ResortBubble_Hide(&bubbles->bubbles[i], bubbles->msgBGSys);
-        ResortBubble_Free(&bubbles->bubbles[i]);
+    for (i = 0; i < JOIN_AVENUE_BUBBLES; i++) {
+        JoinAvenueBubble_Hide(&bubbles->bubbles[i], bubbles->messageBGSystem);
+        JoinAvenueBubble_Free(&bubbles->bubbles[i]);
     }
     GFL_MsgDataFree(bubbles->msgData);
     GFL_HeapFree(bubbles);
 }
 
-static void ResortBubbles_Update(ResortBubbles *bubbles, Field *field) {
+static void JoinAvenueBubbles_Update(JoinAvenueBubbles *bubbles, Field *field) {
     BOOL run = FALSE;
     BOOL clear = FALSE;
     int i;
@@ -1262,11 +1274,11 @@ static void ResortBubbles_Update(ResortBubbles *bubbles, Field *field) {
     }
     if (run) {
         switch (bubbles->state) {
-        case RESORT_BUBBLES_DELAY:
+        case JOIN_AVENUE_BUBBLES_DELAY:
             if (bubbles->timer++ < bubbles->interval) {
                 break;
             }
-            ResortBubbles_UpdateInterval(bubbles);
+            JoinAvenueBubbles_UpdateInterval(bubbles);
             bubbles->shown = 0;
             bubbles->count = GFL_RandomMTRange(2) + 1;
             bubbles->delay = 0;
@@ -1279,15 +1291,15 @@ static void ResortBubbles_Update(ResortBubbles *bubbles, Field *field) {
             bubbles->timer = 0;
             bubbles->state++;
             break;
-        case RESORT_BUBBLES_SHOW: {
-            ResortPersonData *data;
+        case JOIN_AVENUE_BUBBLES_SHOW: {
+            JoinAvenuePersonData *data;
             u16 bubble;
             u32 tries;
 
             if (bubbles->delay++ < bubbles->delayTime) {
                 break;
             }
-            data = ResortBubbles_PickData(bubbles);
+            data = JoinAvenueBubbles_PickData(bubbles);
             tries = 0;
             bubbles->delay = 0;
             if (data == NULL) {
@@ -1296,101 +1308,101 @@ static void ResortBubbles_Update(ResortBubbles *bubbles, Field *field) {
             switch (bubbles->shown) {
             case 0:
             default:
-                bubble = GFL_RandomMTRange(RESORT_BUBBLES);
+                bubble = GFL_RandomMTRange(JOIN_AVENUE_BUBBLES);
                 break;
             case 1:
                 do {
-                    bubble = GFL_RandomMTRange(RESORT_BUBBLES);
+                    bubble = GFL_RandomMTRange(JOIN_AVENUE_BUBBLES);
                     if (tries++ >= 30) {
                         bubbles->count--;
-                        bubbles->state = RESORT_BUBBLES_WAIT;
+                        bubbles->state = JOIN_AVENUE_BUBBLES_WAIT;
                         return;
                     }
-                } while (ResortBubble_Overlaps(bubble, bubbles->bubbleIndexes[0], bubbles->mode));
+                } while (JoinAvenueBubble_Overlaps(bubble, bubbles->bubbleIndexes[0], bubbles->mode));
                 break;
             case 2:
                 do {
-                    bubble = GFL_RandomMTRange(RESORT_BUBBLES);
+                    bubble = GFL_RandomMTRange(JOIN_AVENUE_BUBBLES);
                     if (tries++ >= 30) {
                         bubbles->count--;
-                        bubbles->state = RESORT_BUBBLES_WAIT;
+                        bubbles->state = JOIN_AVENUE_BUBBLES_WAIT;
                         return;
                     }
-                } while (ResortBubble_Overlaps(bubble, bubbles->bubbleIndexes[0], bubbles->mode) ||
-                         ResortBubble_Overlaps(bubble, bubbles->bubbleIndexes[1], bubbles->mode));
+                } while (JoinAvenueBubble_Overlaps(bubble, bubbles->bubbleIndexes[0], bubbles->mode) ||
+                         JoinAvenueBubble_Overlaps(bubble, bubbles->bubbleIndexes[1], bubbles->mode));
                 break;
             }
             bubbles->bubbleIndexes[bubbles->shown] = bubble;
             if (bubbles->mode == TRUE) {
                 bubbles->messageKind = GFL_RandomMTRange(4) + 4;
             }
-            ResortBubble_Show(&bubbles->bubbles[bubble], bubbles->msgBGSys, data, bubbles->info, bubbles->occupants,
-                              bubbles->msgData, bubbles->messageKind, bubbles->mode);
+            JoinAvenueBubble_Show(&bubbles->bubbles[bubble], bubbles->messageBGSystem, data, bubbles->info,
+                                  bubbles->occupants, bubbles->msgData, bubbles->messageKind, bubbles->mode);
             if (bubbles->shown++ >= bubbles->count) {
-                bubbles->state = RESORT_BUBBLES_WAIT;
+                bubbles->state = JOIN_AVENUE_BUBBLES_WAIT;
             }
             break;
         }
-        case RESORT_BUBBLES_WAIT: {
+        case JOIN_AVENUE_BUBBLES_WAIT: {
             BOOL done = TRUE;
             for (i = 0; i < bubbles->count; i++) {
-                done &= ResortBubble_IsDone(&bubbles->bubbles[bubbles->bubbleIndexes[i]]);
+                done &= JoinAvenueBubble_IsDone(&bubbles->bubbles[bubbles->bubbleIndexes[i]]);
             }
             if (done) {
-                bubbles->state = RESORT_BUBBLES_DELAY;
+                bubbles->state = JOIN_AVENUE_BUBBLES_DELAY;
                 bubbles->active = FALSE;
             }
             break;
         }
         }
-        for (i = 0; i < RESORT_BUBBLES; i++) {
-            ResortBubble_Update(&bubbles->bubbles[i], bubbles->msgBGSys);
+        for (i = 0; i < JOIN_AVENUE_BUBBLES; i++) {
+            JoinAvenueBubble_Update(&bubbles->bubbles[i], bubbles->messageBGSystem);
         }
     } else if (clear) {
-        ResortBubbles_HideAll(bubbles);
+        JoinAvenueBubbles_HideAll(bubbles);
     }
 }
 
-static void ResortBubbles_HideAll(ResortBubbles *bubbles) {
+static void JoinAvenueBubbles_HideAll(JoinAvenueBubbles *bubbles) {
     int i;
-    for (i = 0; i < RESORT_BUBBLES; i++) {
-        ResortBubble_Hide(&bubbles->bubbles[i], bubbles->msgBGSys);
+    for (i = 0; i < JOIN_AVENUE_BUBBLES; i++) {
+        JoinAvenueBubble_Hide(&bubbles->bubbles[i], bubbles->messageBGSystem);
     }
 }
 
-static void ResortBubbles_Enable(ResortBubbles *bubbles) {
+static void JoinAvenueBubbles_Enable(JoinAvenueBubbles *bubbles) {
     bubbles->enabled = TRUE;
 }
 
-static void ResortBubbles_SetEventMode(ResortBubbles *bubbles) {
+static void JoinAvenueBubbles_SetEventMode(JoinAvenueBubbles *bubbles) {
     bubbles->mode = TRUE;
 }
 
-static void ResortBubbles_SetActive(ResortBubbles *bubbles, BOOL start) {
+static void JoinAvenueBubbles_SetActive(JoinAvenueBubbles *bubbles, BOOL start) {
     if (bubbles->mode == TRUE) {
         if (start) {
             bubbles->state = 0;
             bubbles->timer = bubbles->interval;
             bubbles->active = TRUE;
         } else {
-            ResortBubbles_HideAll(bubbles);
+            JoinAvenueBubbles_HideAll(bubbles);
             bubbles->active = FALSE;
         }
     }
 }
 
 // The more people there are, the more often the bubbles show
-static void ResortBubbles_UpdateInterval(ResortBubbles *bubbles) {
+static void JoinAvenueBubbles_UpdateInterval(JoinAvenueBubbles *bubbles) {
     u32 count = 0;
-    ResortDataIter iter = ResortDatas_StartIter(bubbles->datas, sBubbleIntervalKinds, 4);
-    ResortPersonData *data;
+    JoinAvenueDataIter iter = JoinAvenueDatas_StartIter(bubbles->datas, sBubbleIntervalKinds, 4);
+    JoinAvenuePersonData *data;
 
     while (TRUE) {
-        data = ResortDatas_NextIter(bubbles->datas, &iter, sBubbleIntervalKinds, 4);
+        data = JoinAvenueDatas_NextIter(bubbles->datas, &iter, sBubbleIntervalKinds, 4);
         if (data == NULL) {
             break;
         }
-        if (!ResortData_IsEmpty(data)) {
+        if (!JoinAvenueData_IsEmpty(data)) {
             count++;
         }
     }
@@ -1413,28 +1425,28 @@ static u16 sDataIndexes[36];
 static u32 sDataKinds[36];
 
 // A random data of the people who are not empty
-static ResortPersonData *ResortBubbles_PickData(ResortBubbles *bubbles) {
+static JoinAvenuePersonData *JoinAvenueBubbles_PickData(JoinAvenueBubbles *bubbles) {
     int count = 0;
-    ResortDataIter iter = ResortDatas_StartIter(bubbles->datas, sBubbleKinds, 4);
-    ResortPersonData *data;
+    JoinAvenueDataIter iter = JoinAvenueDatas_StartIter(bubbles->datas, sBubbleKinds, 4);
+    JoinAvenuePersonData *data;
 
     while (TRUE) {
-        data = ResortDatas_NextIter(bubbles->datas, &iter, sBubbleKinds, 4);
+        data = JoinAvenueDatas_NextIter(bubbles->datas, &iter, sBubbleKinds, 4);
         if (data == NULL) {
             break;
         }
-        if (ResortData_IsEmpty(data)) {
+        if (JoinAvenueData_IsEmpty(data)) {
             continue;
         }
-        sDataKinds[count] = ResortData_GetKind(data);
-        sDataIndexes[count] = ResortData_GetIndex(data);
+        sDataKinds[count] = JoinAvenueData_GetKind(data);
+        sDataIndexes[count] = JoinAvenueData_GetIndex(data);
         count++;
     }
     if (count == 0) {
         return NULL;
     }
     if (count == 1) {
-        return ResortDatas_Get(bubbles->datas, sDataKinds[0], sDataIndexes[0]);
+        return JoinAvenueDatas_Get(bubbles->datas, sDataKinds[0], sDataIndexes[0]);
     }
     {
         int n = 0;
@@ -1443,35 +1455,35 @@ static ResortPersonData *ResortBubbles_PickData(ResortBubbles *bubbles) {
 
         for (i = 0; i < count; i++) {
             if (n++ == chosen) {
-                return ResortDatas_Get(bubbles->datas, sDataKinds[i], sDataIndexes[i]);
+                return JoinAvenueDatas_Get(bubbles->datas, sDataKinds[i], sDataIndexes[i]);
             }
         }
     }
     return NULL;
 }
 
-static void ResortBubble_Init(ResortBubble *bubble, u16 index, HeapID heapId) {
-    MI_CpuFill8(bubble, 0, sizeof(ResortBubble));
-    bubble->strbuf = GFL_StrBufCreate(33, heapId);
+static void JoinAvenueBubble_Init(JoinAvenueBubble *bubble, u16 index, HeapID heapId) {
+    MI_CpuFill8(bubble, 0, sizeof(JoinAvenueBubble));
+    bubble->stringBuffer = GFL_StrBufCreate(33, heapId);
     bubble->index = index;
 }
 
-static void ResortBubble_Free(ResortBubble *bubble) {
-    GFL_StrBufFree(bubble->strbuf);
-    MI_CpuFill8(bubble, 0, sizeof(ResortBubble));
+static void JoinAvenueBubble_Free(JoinAvenueBubble *bubble) {
+    GFL_StrBufFree(bubble->stringBuffer);
+    MI_CpuFill8(bubble, 0, sizeof(JoinAvenueBubble));
 }
 
-static void ResortBubble_Update(ResortBubble *bubble, FieldMsgBG *msgBGSys) {
+static void JoinAvenueBubble_Update(JoinAvenueBubble *bubble, FieldMsgBG *messageBGSystem) {
     if (bubble->active) {
         bubble->timer++;
         if (bubble->timer >= 60) {
-            ResortBubble_Hide(bubble, msgBGSys);
+            JoinAvenueBubble_Hide(bubble, messageBGSystem);
         }
     }
 }
 
 // Whether the bubbles at two places overlap
-static BOOL ResortBubble_Overlaps(u16 a, u16 b, BOOL mode) {
+static BOOL JoinAvenueBubble_Overlaps(u16 a, u16 b, BOOL mode) {
     const u8 *xs = sBubbleXs0;
     int width = 14;
     s16 bx;
@@ -1498,8 +1510,9 @@ static BOOL ResortBubble_Overlaps(u16 a, u16 b, BOOL mode) {
     return (aBottom >= by) & ((ay <= bBottom) & ((ax <= bRight) & (aRight >= bx)));
 }
 
-static void ResortBubble_Show(ResortBubble *bubble, FieldMsgBG *msgBGSys, ResortPersonData *data, JoinAvenueInfo *info,
-                              JoinAvenueOccupants *occupants, MsgData *msgData, u32 kind, BOOL mode) {
+static void JoinAvenueBubble_Show(JoinAvenueBubble *bubble, FieldMsgBG *messageBGSystem, JoinAvenuePersonData *data,
+                                  JoinAvenueInfo *info, JoinAvenueOccupants *occupants, MsgData *msgData, u32 kind,
+                                  BOOL mode) {
     u32 style;
     u8 width;
     u8 height;
@@ -1509,179 +1522,182 @@ static void ResortBubble_Show(ResortBubble *bubble, FieldMsgBG *msgBGSys, Resort
     bubble->timer = 0;
     style = 0;
     switch (kind) {
-    case RESORT_BUBBLE_GREETING: {
+    case JOIN_AVENUE_BUBBLE_GREETING: {
         u16 name[10];
-        ResortData_GetParam(data, JOIN_AVE_PARAM_GREETING, name);
-        GFL_StrBufLoadString(bubble->strbuf, name);
+        JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_GREETING, name);
+        GFL_StrBufLoadString(bubble->stringBuffer, name);
         break;
     }
-    case RESORT_BUBBLE_MESSAGE1:
-    case RESORT_BUBBLE_MESSAGE1_ALT:
+    case JOIN_AVENUE_BUBBLE_MESSAGE1:
+    case JOIN_AVENUE_BUBBLE_MESSAGE1_ALT:
     default: {
         u16 text[9];
-        ResortData_GetParam(data, JOIN_AVE_PARAM_MESSAGE1, text);
-        GFL_StrBufLoadString(bubble->strbuf, text);
+        JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_MESSAGE1, text);
+        GFL_StrBufLoadString(bubble->stringBuffer, text);
         style = 1;
         break;
     }
-    case RESORT_BUBBLE_MESSAGE2: {
+    case JOIN_AVENUE_BUBBLE_MESSAGE2: {
         u16 text[9];
-        ResortData_GetParam(data, JOIN_AVE_PARAM_MESSAGE2, text);
-        GFL_StrBufLoadString(bubble->strbuf, text);
+        JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_MESSAGE2, text);
+        GFL_StrBufLoadString(bubble->stringBuffer, text);
         style = 2;
         break;
     }
-    case RESORT_BUBBLE_PLAYER_MESSAGE1: {
+    case JOIN_AVENUE_BUBBLE_PLAYER_MESSAGE1: {
         u16 text[9];
         joinAveTextHandler(JoinAvenueOccupants_GetPlayerPerson(occupants), JOIN_AVE_PARAM_MESSAGE1, text);
-        GFL_StrBufLoadString(bubble->strbuf, text);
+        GFL_StrBufLoadString(bubble->stringBuffer, text);
         style = 1;
         break;
     }
-    case RESORT_BUBBLE_PLAYER_MESSAGE2: {
+    case JOIN_AVENUE_BUBBLE_PLAYER_MESSAGE2: {
         u16 text[9];
         joinAveTextHandler(JoinAvenueOccupants_GetPlayerPerson(occupants), JOIN_AVE_PARAM_MESSAGE2, text);
-        GFL_StrBufLoadString(bubble->strbuf, text);
+        GFL_StrBufLoadString(bubble->stringBuffer, text);
         style = 1;
         break;
     }
-    case RESORT_BUBBLE_TITLE: {
+    case JOIN_AVENUE_BUBBLE_TITLE: {
         u16 name[11];
         JoinAvenue_GetParam(info, JOIN_AVE_INFO_TITLE, name);
-        GFL_StrBufLoadString(bubble->strbuf, name);
+        GFL_StrBufLoadString(bubble->stringBuffer, name);
         style = 1;
         break;
     }
-    case RESORT_BUBBLE_FIXED_MESSAGE:
-        GFL_MsgDataLoadStrbuf(msgData, 29, bubble->strbuf);
+    case JOIN_AVENUE_BUBBLE_FIXED_MESSAGE:
+        GFL_MsgDataLoadStrbuf(msgData, 29, bubble->stringBuffer);
         style = 1;
         break;
     }
     xs = sBubbleXs0;
-    CalcMsgWindowDimensions(msgBGSys, bubble->strbuf, &width, &height);
+    CalculationMessageWindowDimensions(messageBGSystem, bubble->stringBuffer, &width, &height);
     if (mode == TRUE) {
         xs = sBubbleXs1;
     }
-    MsgBGPrinter_AddSubMsgWinStrFrame(msgBGSys, bubble->strbuf, bubble->index, xs[bubble->index],
-                                      sBubbleYs[bubble->index], width, 2, style);
+    MessageBGPrinter_AddSubMessageWindowStringFrame(messageBGSystem, bubble->stringBuffer, bubble->index,
+                                                    xs[bubble->index], sBubbleYs[bubble->index], width, 2, style);
 }
 
-static void ResortBubble_Hide(ResortBubble *bubble, FieldMsgBG *msgBGSys) {
+static void JoinAvenueBubble_Hide(JoinAvenueBubble *bubble, FieldMsgBG *messageBGSystem) {
     if (bubble->active) {
-        MsgBGPrinter_DeleteSubMsgWin(msgBGSys, bubble->index);
-        ResortBubble_Reset(bubble);
+        MessageBGPrinter_DeleteSubMessageWindow(messageBGSystem, bubble->index);
+        JoinAvenueBubble_Reset(bubble);
     }
 }
 
-static void ResortBubble_Reset(ResortBubble *bubble) {
+static void JoinAvenueBubble_Reset(JoinAvenueBubble *bubble) {
     bubble->timer = 0;
     bubble->active = FALSE;
 }
 
-static BOOL ResortBubble_IsDone(ResortBubble *bubble) {
+static BOOL JoinAvenueBubble_IsDone(JoinAvenueBubble *bubble) {
     if (bubble->active == FALSE) {
         return TRUE;
     }
     return FALSE;
 }
 
-static ResortFieldPeople *ResortFieldPeople_Create(HeapID heapId, ResortSys *sys, MMSys *mmSys, FieldPlayer *player,
-                                                   BOOL flag, u32 mapChangeFlag) {
-    ResortWatchSetup watchSetup;
-    ResortPeopleSetup peopleSetup;
-    ResortFieldPeople *people = GFL_HeapAllocate(heapId, sizeof(ResortFieldPeople), TRUE, "resort_field.c", 3601);
+static JoinAvenueFieldPeople *JoinAvenueFieldPeople_Create(HeapID heapId, JoinAvenueSystem *sys, MMSys *mmSystem,
+                                                           FieldPlayer *player, BOOL flag, u32 mapChangeFlag) {
+    JoinAvenueWatchSetup watchSetup;
+    JoinAvenuePeopleSetup peopleSetup;
+    JoinAvenueFieldPeople *people =
+        GFL_HeapAllocate(heapId, sizeof(JoinAvenueFieldPeople), TRUE, "resort_field.c", 3601);
 
     people->sys = sys;
-    MI_CpuFill8(&watchSetup, 0, sizeof(ResortWatchSetup));
-    watchSetup.list = ResortSys_GetList(sys);
-    watchSetup.list2 = ResortSys_GetList2(sys);
-    watchSetup.entries = ResortSys_GetEntries(sys);
+    MI_CpuFill8(&watchSetup, 0, sizeof(JoinAvenueWatchSetup));
+    watchSetup.list = JoinAvenueSystem_GetList(sys);
+    watchSetup.list2 = JoinAvenueSystem_GetList2(sys);
+    watchSetup.entries = JoinAvenueSystem_GetEntries(sys);
     watchSetup.context = people;
-    watchSetup.callback = flag ? ResortFieldPeople_WatchCallbackFiltered : ResortFieldPeople_WatchCallback;
+    watchSetup.callback = flag ? JoinAvenueFieldPeople_WatchCallbackFiltered : JoinAvenueFieldPeople_WatchCallback;
     watchSetup.interval = 0;
-    people->watch = ResortWatch_Create(heapId, &watchSetup);
+    people->watch = JoinAvenueWatch_Create(heapId, &watchSetup);
 
-    MI_CpuFill8(&peopleSetup, 0, sizeof(ResortPeopleSetup));
-    peopleSetup.mmSys = mmSys;
-    peopleSetup.slots = ResortSys_GetSlots(sys);
-    peopleSetup.datas = ResortSys_GetDatas(sys);
+    MI_CpuFill8(&peopleSetup, 0, sizeof(JoinAvenuePeopleSetup));
+    peopleSetup.mmSystem = mmSystem;
+    peopleSetup.slots = JoinAvenueSystem_GetSlots(sys);
+    peopleSetup.datas = JoinAvenueSystem_GetDatas(sys);
     peopleSetup.count = 64;
     peopleSetup.zone = 1;
-    peopleSetup.shops = ResortSys_GetShopData(sys);
-    peopleSetup.posOffsets = ResortSys_GetPosOffsets(sys);
-    people->people = ResortPeople_Create(&peopleSetup, heapId);
-    people->walkers = ResortWalkers_Create(heapId, mmSys, player, ResortSys_GetShopData(sys),
-                                           ResortSys_GetPosOffsets(sys), ResortSys_GetOccupants(sys));
+    peopleSetup.shops = JoinAvenueSystem_GetShopData(sys);
+    peopleSetup.positionOffsets = JoinAvenueSystem_GetPositionOffsets(sys);
+    people->people = JoinAvenuePeople_Create(&peopleSetup, heapId);
+    people->walkers =
+        JoinAvenueWalkers_Create(heapId, mmSystem, player, JoinAvenueSystem_GetShopData(sys),
+                                 JoinAvenueSystem_GetPositionOffsets(sys), JoinAvenueSystem_GetOccupants(sys));
     return people;
 }
 
-static void ResortFieldPeople_CreatePeople(ResortFieldPeople *people, BOOL flag, u32 mapChangeFlag) {
+static void JoinAvenueFieldPeople_CreatePeople(JoinAvenueFieldPeople *people, BOOL flag, u32 mapChangeFlag) {
     int i;
 
     if (flag) {
-        ResortPeople_CreateFromDatas(people->people);
+        JoinAvenuePeople_CreateFromDatas(people->people);
     } else {
-        ResortPeople_CreateFromSlots(people->people);
+        JoinAvenuePeople_CreateFromSlots(people->people);
     }
     for (i = 0; i < 64; i++) {
-        ResortPerson *person = ResortPeople_GetByIndex(people->people, i);
+        ResortPerson *person = JoinAvenuePeople_GetByIndex(people->people, i);
         if (person != NULL) {
-            ResortWalkers_Add(people->walkers, person);
+            JoinAvenueWalkers_Add(people->walkers, person);
         }
     }
-    ResortWalkers_Place(people->walkers, 1);
+    JoinAvenueWalkers_Place(people->walkers, 1);
 }
 
-static void ResortFieldPeople_Free(ResortFieldPeople *people) {
-    ResortWalkers_Free(people->walkers);
-    ResortPeople_Free(people->people);
-    ResortWatch_Free(people->watch);
+static void JoinAvenueFieldPeople_Free(JoinAvenueFieldPeople *people) {
+    JoinAvenueWalkers_Free(people->walkers);
+    JoinAvenuePeople_Free(people->people);
+    JoinAvenueWatch_Free(people->watch);
     GFL_HeapFree(people);
 }
 
-static void ResortFieldPeople_Update(ResortFieldPeople *people, Field *field) {
-    ResortWatch_Update(people->watch);
-    ResortPeople_Update(people->people, Field_GetPlayer(field));
-    ResortWalkers_Update(people->walkers, field);
+static void JoinAvenueFieldPeople_Update(JoinAvenueFieldPeople *people, Field *field) {
+    JoinAvenueWatch_Update(people->watch);
+    JoinAvenuePeople_Update(people->people, Field_GetPlayer(field));
+    JoinAvenueWalkers_Update(people->walkers, field);
 }
 
-static void ResortFieldPeople_UseNormalWatch(ResortFieldPeople *people) {
-    ResortWatch_MarkChanged(people->watch);
-    ResortWatch_SetCallback(people->watch, ResortFieldPeople_WatchCallback);
+static void JoinAvenueFieldPeople_UseNormalWatch(JoinAvenueFieldPeople *people) {
+    JoinAvenueWatch_MarkChanged(people->watch);
+    JoinAvenueWatch_SetCallback(people->watch, JoinAvenueFieldPeople_WatchCallback);
 }
 
-static ResortPeople *ResortFieldPeople_GetPeople(ResortFieldPeople *people) {
+static JoinAvenuePeople *JoinAvenueFieldPeople_GetPeople(JoinAvenueFieldPeople *people) {
     return people->people;
 }
 
-static void ResortFieldPeople_RemoveWalker(ResortFieldPeople *people, ResortPerson *person) {
-    ResortWalkers_Remove(people->walkers, person);
+static void JoinAvenueFieldPeople_RemoveWalker(JoinAvenueFieldPeople *people, ResortPerson *person) {
+    JoinAvenueWalkers_Remove(people->walkers, person);
 }
 
-static ResortWalkers *ResortFieldPeople_GetWalkers(ResortFieldPeople *people) {
+static JoinAvenueWalkers *JoinAvenueFieldPeople_GetWalkers(JoinAvenueFieldPeople *people) {
     return people->walkers;
 }
 
 // Moves the occupants' actors to the shops' doors at x 11 or 19, and turns the NPCs to them
-static void ResortFieldPeople_PlaceAtShops(ResortFieldPeople *people, ResortSys *sys, ResortNPC *npc) {
+static void JoinAvenueFieldPeople_PlaceAtShops(JoinAvenueFieldPeople *people, JoinAvenueSystem *sys,
+                                               JoinAvenueNPC *npc) {
     u32 i;
-    ResortPersonData **datas = ResortSys_GetDatas(people->sys);
-    ResortDataIter iter = ResortDatas_StartIter(datas, sWalkerOccupantKinds, 1);
-    ResortPersonData *data;
+    JoinAvenuePersonData **datas = JoinAvenueSystem_GetDatas(people->sys);
+    JoinAvenueDataIter iter = JoinAvenueDatas_StartIter(datas, sWalkerOccupantKinds, 1);
+    JoinAvenuePersonData *data;
 
     while (TRUE) {
         FieldActor *actor;
         s16 x;
         u16 dir;
 
-        data = ResortDatas_NextIter(datas, &iter, sWalkerOccupantKinds, 1);
+        data = JoinAvenueDatas_NextIter(datas, &iter, sWalkerOccupantKinds, 1);
         if (data == NULL) {
             break;
         }
-        if (ResortData_IsEmpty(data)) {
+        if (JoinAvenueData_IsEmpty(data)) {
             continue;
         }
-        actor = ResortPerson_GetActor(ResortPeople_FindByData(people->people, data));
+        actor = JoinAvenuePerson_GetActor(JoinAvenuePeople_FindByData(people->people, data));
         if (GetGPosX(actor) < 15) {
             x = 11;
             dir = DIR_RIGHT;
@@ -1689,22 +1705,22 @@ static void ResortFieldPeople_PlaceAtShops(ResortFieldPeople *people, ResortSys 
             x = 19;
             dir = DIR_LEFT;
         }
-        SetActorGPos(actor, x, 0, GetGPosZ(actor), dir);
+        SetActorGPosition(actor, x, 0, GetGPosZ(actor), dir);
     }
-    for (i = 0; i < ResortNPC_GetCount(npc); i++) {
-        FieldActor *actor = ResortNPC_GetActor(npc, i);
+    for (i = 0; i < JoinAvenueNPC_GetCount(npc); i++) {
+        FieldActor *actor = JoinAvenueNPC_GetActor(npc, i);
         if (actor != NULL) {
             ChangeActorMoveCodeSeq(actor, (GetGPosX(actor) < 15 ? DIR_RIGHT : DIR_LEFT) + MOVE_CODE_FACE_UP);
         }
     }
 }
 
-static void ResortFieldPeople_MarkChanged(ResortFieldPeople *people) {
-    ResortWatch_MarkChanged(people->watch);
+static void JoinAvenueFieldPeople_MarkChanged(JoinAvenueFieldPeople *people) {
+    JoinAvenueWatch_MarkChanged(people->watch);
 }
 
-static BOOL ResortFieldPeople_WatchCallback(void *context, void *person, u32 storageType, u32 event) {
-    ResortFieldPeople *people = context;
+static BOOL JoinAvenueFieldPeople_WatchCallback(void *context, void *person, u32 storageType, u32 event) {
+    JoinAvenueFieldPeople *people = context;
 
     switch (event) {
     default:
@@ -1712,59 +1728,61 @@ static BOOL ResortFieldPeople_WatchCallback(void *context, void *person, u32 sto
     case JOIN_AVE_STATUS_NONE:
         return TRUE;
     case JOIN_AVE_STATUS_CHANGED:
-        ResortWalkers_MarkObjCodeChanged(people->walkers, ResortPeople_FindByJoinAvenuePerson(people->people, person));
+        JoinAvenueWalkers_MarkObjCodeChanged(people->walkers,
+                                             JoinAvenuePeople_FindByJoinAvenuePerson(people->people, person));
         return TRUE;
     case JOIN_AVE_STATUS_UPDATED:
         return TRUE;
     case JOIN_AVE_STATUS_NEW: {
-        ResortPerson *resortPerson = ResortPeople_FindByJoinAvenuePerson(people->people, person);
-        if (resortPerson != NULL) {
-            ResortFieldPeople_RemoveWalker(people, resortPerson);
-            ResortPeople_Delete(people->people, resortPerson);
+        ResortPerson *joinAvenuePerson = JoinAvenuePeople_FindByJoinAvenuePerson(people->people, person);
+        if (joinAvenuePerson != NULL) {
+            JoinAvenueFieldPeople_RemoveWalker(people, joinAvenuePerson);
+            JoinAvenuePeople_Delete(people->people, joinAvenuePerson);
         }
     }
     case JOIN_AVE_STATUS_ADDED:
-        if (ResortPeople_FindByJoinAvenuePerson(people->people, person) == NULL) {
-            ResortPersonSource source;
-            MI_CpuFill8(&source, 0, sizeof(ResortPersonSource));
-            source.data = ResortDatas_FindByPerson(ResortSys_GetDatas(people->sys), person);
+        if (JoinAvenuePeople_FindByJoinAvenuePerson(people->people, person) == NULL) {
+            JoinAvenuePersonSource source;
+            MI_CpuFill8(&source, 0, sizeof(JoinAvenuePersonSource));
+            source.data = JoinAvenueDatas_FindByPerson(JoinAvenueSystem_GetDatas(people->sys), person);
             source.zone = 1;
-            ResortWalkers_Add(people->walkers, ResortPeople_AddAtEmptySlot(people->people, &source));
+            JoinAvenueWalkers_Add(people->walkers, JoinAvenuePeople_AddAtEmptySlot(people->people, &source));
         }
         return TRUE;
     }
     return TRUE;
 }
 
-static BOOL ResortFieldPeople_WatchCallbackFiltered(void *context, void *person, u32 storageType, u32 event) {
+static BOOL JoinAvenueFieldPeople_WatchCallbackFiltered(void *context, void *person, u32 storageType, u32 event) {
     BOOL handle = FALSE;
 
-    if (storageType == RESORT_PERSON_ENTRY) {
+    if (storageType == JOIN_AVENUE_PERSON_ENTRY) {
         u32 value = JoinAvenueEntry_GetParam(person, JOIN_AVE_PARAM_SHOP_KIND, NULL);
         if (value == 2 || value == 3) {
             handle = TRUE;
         }
     }
     if (handle) {
-        return ResortFieldPeople_WatchCallback(context, person, storageType, event);
+        return JoinAvenueFieldPeople_WatchCallback(context, person, storageType, event);
     }
     return FALSE;
 }
 
-static ResortFieldScene *ResortFieldScene_Create(HeapID heapId, FieldExpObjSystem *expObj, FieldCamera *camera) {
-    ResortFieldScene *scene = GFL_HeapAllocate(heapId, sizeof(ResortFieldScene), TRUE, "resort_field.c", 4098);
+static JoinAvenueFieldScene *JoinAvenueFieldScene_Create(HeapID heapId, FieldExpObjSystem *expObj,
+                                                         FieldCamera *camera) {
+    JoinAvenueFieldScene *scene = GFL_HeapAllocate(heapId, sizeof(JoinAvenueFieldScene), TRUE, "resort_field.c", 4098);
     scene->expObj = expObj;
     scene->camera = camera;
     FieldExpObj_AddScene(expObj, &sScene, 0);
     return scene;
 }
 
-static void ResortFieldScene_Free(ResortFieldScene *scene) {
+static void JoinAvenueFieldScene_Free(JoinAvenueFieldScene *scene) {
     FieldExpObj_FreeScene(scene->expObj, 0);
     GFL_HeapFree(scene);
 }
 
-static void ResortFieldScene_Update(ResortFieldScene *scene) {
+static void JoinAvenueFieldScene_Update(JoinAvenueFieldScene *scene) {
     int i;
 
     FieldExpObj_StepAllAnimations(scene->expObj);
@@ -1775,26 +1793,26 @@ static void ResortFieldScene_Update(ResortFieldScene *scene) {
     }
 }
 
-static void ResortFieldScene_StartAnim(ResortFieldScene *scene, u32 index) {
+static void JoinAvenueFieldScene_StartAnim(JoinAvenueFieldScene *scene, u32 index) {
     scene->anims[index] = &sSceneAnims[index];
     scene->anims[index]->start(scene);
 }
 
-static BOOL ResortFieldScene_IsAnimDone(ResortFieldScene *scene, u32 index) {
+static BOOL JoinAvenueFieldScene_IsAnimDone(JoinAvenueFieldScene *scene, u32 index) {
     if (scene->anims[index] == NULL) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void ResortFieldScene_EndAnim(ResortFieldScene *scene, u32 index) {
+static void JoinAvenueFieldScene_EndAnim(JoinAvenueFieldScene *scene, u32 index) {
     if (scene->anims[index] != NULL) {
         scene->anims[index]->end(scene);
         scene->anims[index] = NULL;
     }
 }
 
-static void ResortSceneAnim0_Start(ResortFieldScene *scene) {
+static void JoinAvenueSceneAnim0_Start(JoinAvenueFieldScene *scene) {
     u32 i = 0;
     SRTMatrix *matrix0 = FieldExpObj_GetActorMatrixPtr(scene->expObj, 0, 0);
     SRTMatrix *matrix1 = FieldExpObj_GetActorMatrixPtr(scene->expObj, 0, 1);
@@ -1817,7 +1835,7 @@ static void ResortSceneAnim0_Start(ResortFieldScene *scene) {
     }
 }
 
-static BOOL ResortSceneAnim0_Update(ResortFieldScene *scene) {
+static BOOL JoinAvenueSceneAnim0_Update(JoinAvenueFieldScene *scene) {
     u32 i = 0;
     VecFx32 target;
     FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(scene->expObj, 0, 0, 0);
@@ -1844,7 +1862,7 @@ static BOOL ResortSceneAnim0_Update(ResortFieldScene *scene) {
     return FALSE;
 }
 
-static void ResortSceneAnim0_End(ResortFieldScene *scene) {
+static void JoinAvenueSceneAnim0_End(JoinAvenueFieldScene *scene) {
     u32 i;
 
     FieldExpObj_SetActorHidden(scene->expObj, 0, 0, TRUE);
@@ -1861,24 +1879,24 @@ static void ResortSceneAnim0_End(ResortFieldScene *scene) {
     }
 }
 
-static void ResortSceneAnim1_Start(ResortFieldScene *scene) {
+static void JoinAvenueSceneAnim1_Start(JoinAvenueFieldScene *scene) {
     SRTMatrix *matrix0;
     SRTMatrix *matrix1;
     fx32 cos;
     fx32 sin;
 
-    ResortSceneAnim0_Start(scene);
+    JoinAvenueSceneAnim0_Start(scene);
     matrix0 = FieldExpObj_GetActorMatrixPtr(scene->expObj, 0, 0);
     matrix1 = FieldExpObj_GetActorMatrixPtr(scene->expObj, 0, 1);
-    cos = FX_CosIdx(RESORT_FIELD_SCENE_ANGLE);
-    sin = FX_SinIdx(RESORT_FIELD_SCENE_ANGLE);
+    cos = FX_CosIdx(JOIN_AVENUE_FIELD_SCENE_ANGLE);
+    sin = FX_SinIdx(JOIN_AVENUE_FIELD_SCENE_ANGLE);
     MTX_RotX33_(&matrix0->rotation, sin, cos);
     MTX_RotX33_(&matrix1->rotation, sin, cos);
 }
 
-static BOOL ResortSceneAnim1_Update(ResortFieldScene *scene) {
+static BOOL JoinAvenueSceneAnim1_Update(JoinAvenueFieldScene *scene) {
     VecFx32 target;
-    BOOL done = ResortSceneAnim0_Update(scene);
+    BOOL done = JoinAvenueSceneAnim0_Update(scene);
     SRTMatrix *matrix0 = FieldExpObj_GetActorMatrixPtr(scene->expObj, 0, 0);
     SRTMatrix *matrix1 = FieldExpObj_GetActorMatrixPtr(scene->expObj, 0, 1);
 
@@ -1890,13 +1908,13 @@ static BOOL ResortSceneAnim1_Update(ResortFieldScene *scene) {
     return done;
 }
 
-static void ResortSceneAnim1_End(ResortFieldScene *scene) {
-    ResortSceneAnim0_End(scene);
+static void JoinAvenueSceneAnim1_End(JoinAvenueFieldScene *scene) {
+    JoinAvenueSceneAnim0_End(scene);
 }
 
 // Adds people to the avenue from entries, by the player's progress, the first time
-static void ResortField_AddInitialEntries(ResortSys *sys, GameData *gameData, HeapID heapId) {
-    JoinAvenueInfo *info = ResortSys_GetInfo(sys);
+static void JoinAvenueField_AddInitialEntries(JoinAvenueSystem *sys, GameData *gameData, HeapID heapId) {
+    JoinAvenueInfo *info = JoinAvenueSystem_GetInfo(sys);
 
     if (JoinAvenue_GetParam(info, JOIN_AVE_INFO_UNOPENED, NULL) == 0 &&
         JoinAvenue_GetParam(info, JOIN_AVE_INFO_ENTRIES_ADDED, NULL) == 0) {
@@ -1910,7 +1928,7 @@ static void ResortField_AddInitialEntries(ResortSys *sys, GameData *gameData, He
         u32 added;
         int tries;
 
-        ResortSys_GetEntries(sys);
+        JoinAvenueSystem_GetEntries(sys);
         entry = JoinAvenueEntry_Create(HEAPID_TAIL(heapId));
         stars = TrainerCard_CountStars(gameData);
         badges = getBadgeCount(getTrainerGameInfoAddress(save));
@@ -1935,7 +1953,7 @@ static void ResortField_AddInitialEntries(ResortSys *sys, GameData *gameData, He
         tries = 0;
         while (added < count) {
             u32 result;
-            ResortSys_MakeShopEntry(sys, gameData, entry, 4, tries, heapId);
+            JoinAvenueSystem_MakeShopEntry(sys, gameData, entry, 4, tries, heapId);
             result = JoinAvenue_Add(joinAvenue, gameData, entry, 2);
             if (result == JOIN_AVE_ADD_ADDED) {
                 added++;
@@ -1949,17 +1967,17 @@ static void ResortField_AddInitialEntries(ResortSys *sys, GameData *gameData, He
     }
 }
 
-static void ResortField_AddSpecialEntry(ResortSys *sys, GameData *gameData, HeapID heapId) {
+static void JoinAvenueField_AddSpecialEntry(JoinAvenueSystem *sys, GameData *gameData, HeapID heapId) {
     SaveControl *save = GameData_GetSaveControl(gameData);
-    ResortBinary *table = ResortSys_GetRanks(sys);
-    JoinAvenueInfo *info = ResortSys_GetInfo(sys);
+    ResortBinary *table = JoinAvenueSystem_GetRanks(sys);
+    JoinAvenueInfo *info = JoinAvenueSystem_GetInfo(sys);
     EventWork *eventWork = GameData_GetEventWork(gameData);
     JoinAvenueSave *joinAvenue = SaveControl_GetJoinAvenue(save);
     BOOL add = FALSE;
 
     if (EventWork_FlagGet(eventWork, 2400) &&
         JoinAvenue_GetParam(info, JOIN_AVE_INFO_SPECIAL_ENTRY_CHECKED, NULL) == 0) {
-        JoinAvenueEntryList *entries = ResortSys_GetEntries(sys);
+        JoinAvenueEntryList *entries = JoinAvenueSystem_GetEntries(sys);
         u32 i;
 
         add = TRUE;
@@ -1978,7 +1996,7 @@ static void ResortField_AddSpecialEntry(ResortSys *sys, GameData *gameData, Heap
             table, ResortBinary_FindRange(table, JoinAvenue_GetParam(info, JOIN_AVE_INFO_RANK, NULL)), 10);
         if (JoinAvenueInfo_Random(info, 21, 100) < chance) {
             JoinAvenueEntry *entry = JoinAvenueEntry_Create(HEAPID_TAIL(heapId));
-            ResortSys_MakeShopEntry(sys, gameData, entry, 5, 0, heapId);
+            JoinAvenueSystem_MakeShopEntry(sys, gameData, entry, 5, 0, heapId);
             if (JoinAvenue_Add(joinAvenue, gameData, entry, 2) == JOIN_AVE_ADD_ADDED) {
                 JoinAvenueInfo_SetParam(info, JOIN_AVE_INFO_UNK_DC_13, 0);
             }
@@ -1987,82 +2005,82 @@ static void ResortField_AddSpecialEntry(ResortSys *sys, GameData *gameData, Heap
     }
 }
 
-void ResortField0_Setup(Field *field) {
+void JoinAvenueField0_Setup(Field *field) {
     GameData *gameData;
     HeapID heapId;
-    ResortFieldWork0 *work;
+    JoinAvenueFieldWork0 *work;
     ResortWork *resortWork;
     BOOL fill;
     JoinAvenueSave *joinAvenue;
-    ResortSysSetup sysSetup;
-    ResortPeopleSetup peopleSetup;
-    ResortNPCSetup npcSetup;
+    JoinAvenueSystemSetup systemSetup;
+    JoinAvenuePeopleSetup peopleSetup;
+    JoinAvenueNPCSetup npcSetup;
 
     heapId = Field_GetHeapID(field);
     gameData = GSYS_GetGameData(Field_GetGameSystem(field));
     SaveControl_GetJoinAvenue(GameData_GetSaveControl(gameData));
     resortWork = GameData_GetResortWork(gameData);
     fill = FALSE;
-    work = Field_AllocGimmickWorkBlock(field, 0, heapId, sizeof(ResortFieldWork0));
+    work = Field_AllocGimmickWorkBlock(field, 0, heapId, sizeof(JoinAvenueFieldWork0));
     joinAvenue = SaveControl_GetJoinAvenue(GameData_GetSaveControl(gameData));
-    MI_CpuFill8(&sysSetup, 0, sizeof(ResortSysSetup));
-    sysSetup.occupants = getAddressOfBeginningOfOccupants(joinAvenue);
-    sysSetup.list = JoinAvenue_GetPersonList(joinAvenue);
-    sysSetup.list2 = NULL;
-    sysSetup.entries = JoinAvenue_GetEntryList(joinAvenue);
-    sysSetup.info = JoinAvenue_GetInfo(joinAvenue);
-    work->sys = ResortSys_Create(&sysSetup, resortWork, heapId);
-    if (JoinAvenue_GetParam(ResortSys_GetInfo(work->sys), JOIN_AVE_INFO_UNOPENED, NULL) == 0) {
+    MI_CpuFill8(&systemSetup, 0, sizeof(JoinAvenueSystemSetup));
+    systemSetup.occupants = getAddressOfBeginningOfOccupants(joinAvenue);
+    systemSetup.list = JoinAvenue_GetPersonList(joinAvenue);
+    systemSetup.list2 = NULL;
+    systemSetup.entries = JoinAvenue_GetEntryList(joinAvenue);
+    systemSetup.info = JoinAvenue_GetInfo(joinAvenue);
+    work->sys = JoinAvenueSystem_Create(&systemSetup, resortWork, heapId);
+    if (JoinAvenue_GetParam(JoinAvenueSystem_GetInfo(work->sys), JOIN_AVE_INFO_UNOPENED, NULL) == 0) {
         fill = TRUE;
     }
 
-    MI_CpuFill8(&peopleSetup, 0, sizeof(ResortPeopleSetup));
-    peopleSetup.mmSys = GameData_GetMMSys(gameData);
-    peopleSetup.slots = ResortSys_GetSlots(work->sys);
-    peopleSetup.datas = ResortSys_GetDatas(work->sys);
+    MI_CpuFill8(&peopleSetup, 0, sizeof(JoinAvenuePeopleSetup));
+    peopleSetup.mmSystem = GameData_GetMMSys(gameData);
+    peopleSetup.slots = JoinAvenueSystem_GetSlots(work->sys);
+    peopleSetup.datas = JoinAvenueSystem_GetDatas(work->sys);
     peopleSetup.count = 16;
     peopleSetup.zone = 2;
-    peopleSetup.shops = ResortSys_GetShopData(work->sys);
-    peopleSetup.posOffsets = ResortSys_GetPosOffsets(work->sys);
-    work->people = ResortPeople_Create(&peopleSetup, heapId);
+    peopleSetup.shops = JoinAvenueSystem_GetShopData(work->sys);
+    peopleSetup.positionOffsets = JoinAvenueSystem_GetPositionOffsets(work->sys);
+    work->people = JoinAvenuePeople_Create(&peopleSetup, heapId);
     if (fill) {
-        ResortPeople_CreateFromSlots(work->people);
+        JoinAvenuePeople_CreateFromSlots(work->people);
     }
 
-    MI_CpuFill8(&npcSetup, 0, sizeof(ResortNPCSetup));
-    npcSetup.mmSys = GameData_GetMMSys(gameData);
+    MI_CpuFill8(&npcSetup, 0, sizeof(JoinAvenueNPCSetup));
+    npcSetup.mmSystem = GameData_GetMMSys(gameData);
     npcSetup.unk4 = 16;
-    npcSetup.info = ResortSys_GetInfo(work->sys);
+    npcSetup.info = JoinAvenueSystem_GetInfo(work->sys);
     npcSetup.zone = 2;
-    npcSetup.table = ResortSys_GetShopOpenings(work->sys);
-    work->npc = ResortNPC_Create(&npcSetup, heapId);
+    npcSetup.table = JoinAvenueSystem_GetShopOpenings(work->sys);
+    work->npc = JoinAvenueNPC_Create(&npcSetup, heapId);
 }
 
-void ResortField0_Delete(Field *field) {
-    ResortFieldWork0 *work = Field_GetGimmickWorkBlock(field, 0);
-    ResortNPC_Free(work->npc);
-    ResortPeople_Free(work->people);
-    ResortSys_Free(work->sys);
+void JoinAvenueField0_Delete(Field *field) {
+    JoinAvenueFieldWork0 *work = Field_GetGimmickWorkBlock(field, 0);
+    JoinAvenueNPC_Free(work->npc);
+    JoinAvenuePeople_Free(work->people);
+    JoinAvenueSystem_Free(work->sys);
     Field_DeleteGimmickWorkBlock(field, 0);
 }
 
-void ResortField0_Update(Field *field) {
-    ResortFieldWork0 *work = Field_GetGimmickWorkBlock(field, 0);
-    ResortNPC_Update(work->npc, field);
-    ResortPeople_Update(work->people, Field_GetPlayer(field));
+void JoinAvenueField0_Update(Field *field) {
+    JoinAvenueFieldWork0 *work = Field_GetGimmickWorkBlock(field, 0);
+    JoinAvenueNPC_Update(work->npc, field);
+    JoinAvenuePeople_Update(work->people, Field_GetPlayer(field));
 }
 
-ResortPeople *ResortField0_GetPeople(Field *field) {
-    ResortFieldWork0 *work = Field_GetGimmickWorkBlock(field, 0);
+JoinAvenuePeople *JoinAvenueField0_GetPeople(Field *field) {
+    JoinAvenueFieldWork0 *work = Field_GetGimmickWorkBlock(field, 0);
     return work->people;
 }
 
-ResortSys *ResortField0_GetSys(Field *field) {
-    ResortFieldWork0 *work = Field_GetGimmickWorkBlock(field, 0);
+JoinAvenueSystem *JoinAvenueField0_GetSystem(Field *field) {
+    JoinAvenueFieldWork0 *work = Field_GetGimmickWorkBlock(field, 0);
     return work->sys;
 }
 
-ResortNPC *ResortField0_GetNPC(Field *field) {
-    ResortFieldWork0 *work = Field_GetGimmickWorkBlock(field, 0);
+JoinAvenueNPC *JoinAvenueField0_GetNPC(Field *field) {
+    JoinAvenueFieldWork0 *work = Field_GetGimmickWorkBlock(field, 0);
     return work->npc;
 }

@@ -26,12 +26,12 @@ enum {
 
 // FieldFadeEvent_Callback's sequence: start the fade of its mode, then wait for it
 enum {
-    FIELD_FADE_SEQ_INIT,
-    FIELD_FADE_SEQ_OUT_BLACK,
-    FIELD_FADE_SEQ_IN_BLACK,
-    FIELD_FADE_SEQ_OUT_WHITE,
-    FIELD_FADE_SEQ_IN_WHITE,
-    FIELD_FADE_SEQ_WAIT,
+    FIELD_FADE_SEQUENCE_INIT,
+    FIELD_FADE_SEQUENCE_OUT_BLACK,
+    FIELD_FADE_SEQUENCE_IN_BLACK,
+    FIELD_FADE_SEQUENCE_OUT_WHITE,
+    FIELD_FADE_SEQUENCE_IN_WHITE,
+    FIELD_FADE_SEQUENCE_WAIT,
 };
 
 // The planes that the fades brighten and darken, every one but BG1, and all of them, which a white fade takes on the
@@ -53,7 +53,7 @@ static BOOL letBrightnessFinishAdjusting(VM *vm, void *env);
 static BOOL ScriptNative_WaitFieldFade(VM *vm, void *env);
 static GameEventReturnCode FieldFadeEvent_Callback(GameEvent *event, u32 *state, void *data);
 
-BOOL Scrcmd_Fade_FadeEx(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Fade_FadeEx(VM *vm, FieldScriptEnv *env) {
     u16 mode = VM_Read16(vm);
     u16 start = VM_Read16(vm);
     u16 end = VM_Read16(vm);
@@ -77,7 +77,7 @@ static BOOL ScriptNative_WaitFieldFade(VM *vm, void *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Fade_CallSeasonBanner(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Fade_CallSeasonBanner(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = GSYS_GetGameData(gsys);
@@ -89,7 +89,7 @@ BOOL Scrcmd_Fade_CallSeasonBanner(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Fade_FadeInBlackQ_01A8(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Fade_FadeInBlackQ_01A8(VM *vm, FieldScriptEnv *env) {
     FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
@@ -97,7 +97,7 @@ BOOL Scrcmd_Fade_FadeInBlackQ_01A8(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Fade_FadeInBlackQ(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Fade_FadeInBlackQ(VM *vm, FieldScriptEnv *env) {
     FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
@@ -105,7 +105,7 @@ BOOL Scrcmd_Fade_FadeInBlackQ(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Fade_FadeOutBlackQ(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Fade_FadeOutBlackQ(VM *vm, FieldScriptEnv *env) {
     FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
@@ -113,7 +113,7 @@ BOOL Scrcmd_Fade_FadeOutBlackQ(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Fade_FadeInWhiteQ(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Fade_FadeInWhiteQ(VM *vm, FieldScriptEnv *env) {
     FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
@@ -121,7 +121,7 @@ BOOL Scrcmd_Fade_FadeInWhiteQ(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Fade_FadeOutWhiteQ(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Fade_FadeOutWhiteQ(VM *vm, FieldScriptEnv *env) {
     FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
@@ -129,7 +129,7 @@ BOOL Scrcmd_Fade_FadeOutWhiteQ(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Fade_FadeInBlack(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Fade_FadeInBlack(VM *vm, FieldScriptEnv *env) {
     FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
@@ -137,7 +137,7 @@ BOOL Scrcmd_Fade_FadeInBlack(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Fade_FadeOutBlack(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Fade_FadeOutBlack(VM *vm, FieldScriptEnv *env) {
     FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
@@ -145,7 +145,7 @@ BOOL Scrcmd_Fade_FadeOutBlack(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Fade_FadeInWhite(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Fade_FadeInWhite(VM *vm, FieldScriptEnv *env) {
     FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
@@ -153,7 +153,7 @@ BOOL Scrcmd_Fade_FadeInWhite(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Fade_FadeOutWhite(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Fade_FadeOutWhite(VM *vm, FieldScriptEnv *env) {
     FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
@@ -161,18 +161,18 @@ BOOL Scrcmd_Fade_FadeOutWhite(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Fade_FadeExWait(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Fade_FadeExWait(VM *vm, FieldScriptEnv *env) {
     VM_SetNativeCallback(vm, letBrightnessFinishAdjusting);
     return TRUE;
 }
 
-BOOL Scrcmd_Fade_FadeWait(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Fade_FadeWait(VM *vm, FieldScriptEnv *env) {
     VM_SetNativeCallback(vm, ScriptNative_WaitFieldFade);
     return TRUE;
 }
 
 // Fades out to black when black is 1, otherwise white
-BOOL Scrcmd_Fade_CallFieldFadeOut(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Fade_CallFieldFadeOut(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     Field *field = GSYS_GetField(gsys);
@@ -198,7 +198,7 @@ BOOL Scrcmd_Fade_CallFieldFadeOut(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Fade_CallFieldFadeIn(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Fade_CallFieldFadeIn(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     Field *field = GSYS_GetField(gsys);
@@ -227,11 +227,11 @@ static GameEventReturnCode FieldFadeEvent_Callback(GameEvent *event, u32 *state,
     u32 enabledBGs;
 
     switch (*state) {
-    case FIELD_FADE_SEQ_INIT:
+    case FIELD_FADE_SEQUENCE_INIT:
         resetLCD = FALSE;
         switch (fade->mode) {
         case FIELD_FADE_OUT_BLACK:
-            *state = FIELD_FADE_SEQ_OUT_BLACK;
+            *state = FIELD_FADE_SEQUENCE_OUT_BLACK;
             break;
         case FIELD_FADE_IN_BLACK:
             if (fade->useSubscreenMasterBrightness == TRUE) {
@@ -239,10 +239,10 @@ static GameEventReturnCode FieldFadeEvent_Callback(GameEvent *event, u32 *state,
                 GXS_SetMasterBrightness(-16);
                 resetLCD = TRUE;
             }
-            *state = FIELD_FADE_SEQ_IN_BLACK;
+            *state = FIELD_FADE_SEQUENCE_IN_BLACK;
             break;
         case FIELD_FADE_OUT_WHITE:
-            *state = FIELD_FADE_SEQ_OUT_WHITE;
+            *state = FIELD_FADE_SEQUENCE_OUT_WHITE;
             break;
         case FIELD_FADE_IN_WHITE:
             if (fade->useSubscreenMasterBrightness == TRUE) {
@@ -250,7 +250,7 @@ static GameEventReturnCode FieldFadeEvent_Callback(GameEvent *event, u32 *state,
                 GXS_SetMasterBrightness(16);
                 resetLCD = TRUE;
             }
-            *state = FIELD_FADE_SEQ_IN_WHITE;
+            *state = FIELD_FADE_SEQUENCE_IN_WHITE;
             break;
         }
         if (resetLCD == TRUE) {
@@ -260,24 +260,24 @@ static GameEventReturnCode FieldFadeEvent_Callback(GameEvent *event, u32 *state,
             FieldG2D_Prepare3DSurface(fade->field);
         }
         break;
-    case FIELD_FADE_SEQ_OUT_BLACK:
+    case FIELD_FADE_SEQUENCE_OUT_BLACK:
         if (fade->useSubscreenMasterBrightness == TRUE) {
             BrightnessController_StartTransition(16, -16, 0, FIELD_FADE_PLANES, BRIGHTNESS_MAIN_SCREEN);
             GFL_FadeSet(FADE_ENGINE_B_BLACK, 0, 16, 1);
         } else {
             BrightnessController_StartTransition(4, -16, 0, FIELD_FADE_PLANES, BRIGHTNESS_BOTH_SCREENS);
         }
-        *state = FIELD_FADE_SEQ_WAIT;
+        *state = FIELD_FADE_SEQUENCE_WAIT;
         break;
-    case FIELD_FADE_SEQ_IN_BLACK:
+    case FIELD_FADE_SEQUENCE_IN_BLACK:
         if (fade->useSubscreenMasterBrightness == TRUE) {
             GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 1);
         } else {
             BrightnessController_StartTransition(6, 0, -16, FIELD_FADE_PLANES, BRIGHTNESS_BOTH_SCREENS);
         }
-        *state = FIELD_FADE_SEQ_WAIT;
+        *state = FIELD_FADE_SEQUENCE_WAIT;
         break;
-    case FIELD_FADE_SEQ_OUT_WHITE:
+    case FIELD_FADE_SEQUENCE_OUT_WHITE:
         if (fade->useSubscreenMasterBrightness == TRUE) {
             BrightnessController_StartTransition(16, 16, 0, FIELD_FADE_PLANES, BRIGHTNESS_MAIN_SCREEN);
             GFL_FadeSet(FADE_ENGINE_B_WHITE, 0, 16, 1);
@@ -285,18 +285,18 @@ static GameEventReturnCode FieldFadeEvent_Callback(GameEvent *event, u32 *state,
             BrightnessController_StartTransition(4, 16, 0, FIELD_FADE_PLANES, BRIGHTNESS_MAIN_SCREEN);
             BrightnessController_StartTransition(4, 16, 0, FIELD_FADE_PLANES_ALL, BRIGHTNESS_SUB_SCREEN);
         }
-        *state = FIELD_FADE_SEQ_WAIT;
+        *state = FIELD_FADE_SEQUENCE_WAIT;
         break;
-    case FIELD_FADE_SEQ_IN_WHITE:
+    case FIELD_FADE_SEQUENCE_IN_WHITE:
         if (fade->useSubscreenMasterBrightness == TRUE) {
             GFL_FadeSet(FADE_ENGINE_A_WHITE | FADE_ENGINE_B_WHITE, 16, 0, 1);
         } else {
             BrightnessController_StartTransition(6, 0, 16, FIELD_FADE_PLANES, BRIGHTNESS_MAIN_SCREEN);
             BrightnessController_StartTransition(6, 0, 16, FIELD_FADE_PLANES_ALL, BRIGHTNESS_SUB_SCREEN);
         }
-        *state = FIELD_FADE_SEQ_WAIT;
+        *state = FIELD_FADE_SEQUENCE_WAIT;
         break;
-    case FIELD_FADE_SEQ_WAIT:
+    case FIELD_FADE_SEQUENCE_WAIT:
         if (BrightnessController_IsTransitionComplete(BRIGHTNESS_BOTH_SCREENS) == TRUE &&
             GFL_FadeIsRunning() == FALSE) {
             if (fade->mode == FIELD_FADE_IN_BLACK || fade->mode == FIELD_FADE_IN_WHITE) {

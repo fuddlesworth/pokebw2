@@ -7,28 +7,28 @@
 #include "types.h"
 #include "struct_decls.h"
 
-BOOL Scrcmd_PokemonMisc_CallPokeSelect(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_PokemonMisc_TrainerCardSetFavePokemon(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_PokemonMisc_TrainerCardSaveGymVictoryParty(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_PokemonMisc_WordSetGymVictoryParty(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_PokemonMisc_PokePartyGetIV(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_PokemonMisc_PokeDexGetEvaluationParams(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_PokemonMisc_PokeDexIsComplete(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_PokemonMisc_MoveTutorCheckParty(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_PokemonMisc_MoveTutorGetMoveID(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_PokemonMisc_MoveTutorCheckPkm(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_PokemonMisc_MoveTutorCallPokeSelect(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_PokemonMisc_PokePartyCheckPokerus(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_PokemonMisc_PokePartyGetHiddenPowerType(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_PokemonMisc_CallPokeNameInput(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_PokemonMisc_CallPokeMoveReplace(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_PokemonMisc_CallEggHatch(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_PokemonMisc_FieldTradeCheck(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_PokemonMisc_FieldTradeStart(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_PokemonMisc_FieldTradeGetSpecies(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_PokemonMisc_ItemGetRandomOwnedTMMove(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_PokemonMisc_FieldTradeSavePokemon(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_PokemonMisc_WordSetLoadPastTradePkmName(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_PokemonMisc_ControlLegendMon(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PokemonMisc_CallPokemonSelect(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PokemonMisc_TrainerCardSetFavePokemon(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PokemonMisc_TrainerCardSaveGymVictoryParty(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PokemonMisc_WordSetGymVictoryParty(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PokemonMisc_PokemonPartyGetIV(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PokemonMisc_PokemonDexGetEvaluationParams(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PokemonMisc_PokemonDexIsComplete(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PokemonMisc_MoveTutorCheckParty(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PokemonMisc_MoveTutorGetMoveID(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PokemonMisc_MoveTutorCheckPkm(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PokemonMisc_MoveTutorCallPokemonSelect(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PokemonMisc_PokemonPartyCheckPokerus(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PokemonMisc_PokemonPartyGetHiddenPowerType(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PokemonMisc_CallPokemonNameInput(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PokemonMisc_CallPokemonMoveReplace(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PokemonMisc_CallEggHatch(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PokemonMisc_FieldTradeCheck(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PokemonMisc_FieldTradeStart(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PokemonMisc_FieldTradeGetSpecies(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PokemonMisc_ItemGetRandomOwnedTMMove(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PokemonMisc_FieldTradeSavePokemon(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PokemonMisc_WordSetLoadPastTradePkmName(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PokemonMisc_ControlLegendMon(VM *vm, FieldScriptEnv *env);
 
 #endif // POKEBW2_FIELD_SCRIPT_SCRIPT_COMMAND_POKEMON_MISC_H

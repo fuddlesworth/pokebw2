@@ -13,9 +13,9 @@
 FieldFlashG3D *FieldFlashG3D_Create(HeapID heapId);
 void FieldFlashG3D_Free(FieldFlashG3D *flash);
 void FieldFlashG3D_Draw(FieldFlashG3D *flash, fx32 scale, u32 alpha);
-BOOL Scrcmd_FldWipe3dobj_PlayFieldEffect(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_FldWipe3dobj_PlayHMCutInEffect(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_FldWipe3dobj_PlayAlderFlyEffect(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_FldWipe3dobj_FieldEffect(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_FieldWipe3dobj_PlayFieldEffect(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_FieldWipe3dobj_PlayHMCutInEffect(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_FieldWipe3dobj_PlayAlderFlyEffect(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_FieldWipe3dobj_FieldEffect(VM *vm, FieldScriptEnv *env);
 
 #endif // POKEBW2_FIELD_EFFECT_EFFECT_WIPE_3D_OBJ_H

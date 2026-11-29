@@ -225,7 +225,8 @@ static void WinRecord_SetActorAnim(WinRecordWork *wk, int kind, int index, int a
 static void WinRecord_SetActorVisible(WinRecordWork *wk, int kind, int index, BOOL visible);
 static BOOL WinRecord_IsActorAnimating(WinRecordWork *wk, int kind, int index);
 static void WinRecord_InitWindows(WinRecordWork *wk);
-static void WinRecord_Print(WinRecordWork *wk, int window, int x, int y, const StrBuf *strbuf, u32 align, u16 color);
+static void WinRecord_Print(WinRecordWork *wk, int window, int x, int y, const StrBuf *stringBuffer, u32 align,
+                            u16 color);
 static void WinRecord_ExitWindows(WinRecordWork *wk);
 static void WinRecord_PrintMsg(WinRecordWork *wk, int window, u32 msgId, int x, int y, u32 align);
 static void WinRecord_PrintTotal(WinRecordWork *wk);
@@ -837,8 +838,9 @@ static void WinRecord_InitWindows(WinRecordWork *wk) {
     WinRecord_PrintTotal(wk);
 }
 
-static void WinRecord_Print(WinRecordWork *wk, int window, int x, int y, const StrBuf *strbuf, u32 align, u16 color) {
-    PrintStrAligned(&wk->windows[window], wk->printQueue, x, y, strbuf, wk->font, color, align);
+static void WinRecord_Print(WinRecordWork *wk, int window, int x, int y, const StrBuf *stringBuffer, u32 align,
+                            u16 color) {
+    PrintStrAligned(&wk->windows[window], wk->printQueue, x, y, stringBuffer, wk->font, color, align);
 }
 
 static void WinRecord_ExitWindows(WinRecordWork *wk) {
@@ -850,50 +852,50 @@ static void WinRecord_ExitWindows(WinRecordWork *wk) {
 }
 
 static void WinRecord_PrintMsg(WinRecordWork *wk, int window, u32 msgId, int x, int y, u32 align) {
-    StrBuf *strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData[0], msgId);
+    StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData[0], msgId);
 
-    WinRecord_Print(wk, window, x, y, strbuf, align, 0x3c40);
-    GFL_StrBufFree(strbuf);
+    WinRecord_Print(wk, window, x, y, stringBuffer, align, 0x3c40);
+    GFL_StrBufFree(stringBuffer);
 }
 
 static void WinRecord_PrintTotal(WinRecordWork *wk) {
     // Unused, and only here for the layout of .rodata. As u16s it reads 1, 2, 0x22, 0x21 and 0x20, which may be the
     // messages the record prints
     static const u32 unused[] = { 0x00020001, 0x00210022, 0x00000020 };
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     StrBuf *name;
     StrBuf *format;
     StrBuf *number;
 
-    strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData[0], WinRecord_Text_Name);
-    WinRecord_Print(wk, 1, 0, 0, strbuf, 0, 0x39e0);
-    GFL_StrBufFree(strbuf);
+    stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData[0], WinRecord_Text_Name);
+    WinRecord_Print(wk, 1, 0, 0, stringBuffer, 0, 0x39e0);
+    GFL_StrBufFree(stringBuffer);
 
     name = GFL_StrBufCreate(64, wk->heapId);
     textCopy(wk->param->playerInfo->name, name);
     GFL_WordSetSetStrbuf(wk->wordSet, 0, name, 0, 1, 2);
-    strbuf = GFL_StrBufCreate(64, wk->heapId);
+    stringBuffer = GFL_StrBufCreate(64, wk->heapId);
     format = GFL_MsgDataLoadStrbufNew(wk->msgData[0], WinRecord_Text_Empty_3);
-    GFL_WordSetFormatStrbuf(wk->wordSet, strbuf, format);
-    WinRecord_Print(wk, 2, 0, 0, strbuf, 0, 0x39e0);
+    GFL_WordSetFormatStrbuf(wk->wordSet, stringBuffer, format);
+    WinRecord_Print(wk, 2, 0, 0, stringBuffer, 0, 0x39e0);
     GFL_StrBufFree(format);
     GFL_StrBufFree(name);
-    GFL_StrBufFree(strbuf);
+    GFL_StrBufFree(stringBuffer);
 
-    strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData[0], WinRecord_Text_TotalWins);
-    WinRecord_Print(wk, 3, 0, 0, strbuf, 0, 0x39e0);
-    GFL_StrBufFree(strbuf);
+    stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData[0], WinRecord_Text_TotalWins);
+    WinRecord_Print(wk, 3, 0, 0, stringBuffer, 0, 0x39e0);
+    GFL_StrBufFree(stringBuffer);
 
     number = GFL_StrBufCreate(64, wk->heapId);
     GFL_WordSetFormatNumber(number, wk->totalWins, 4, 1, TRUE);
     GFL_WordSetSetStrbuf(wk->wordSet, 0, number, 0, 1, 2);
-    strbuf = GFL_StrBufCreate(64, wk->heapId);
+    stringBuffer = GFL_StrBufCreate(64, wk->heapId);
     format = GFL_MsgDataLoadStrbufNew(wk->msgData[0], WinRecord_Text_Empty_2);
-    GFL_WordSetFormatStrbuf(wk->wordSet, strbuf, format);
-    WinRecord_Print(wk, 4, 0, 0, strbuf, 0, 0x39e0);
+    GFL_WordSetFormatStrbuf(wk->wordSet, stringBuffer, format);
+    WinRecord_Print(wk, 4, 0, 0, stringBuffer, 0, 0x39e0);
     GFL_StrBufFree(format);
     GFL_StrBufFree(number);
-    GFL_StrBufFree(strbuf);
+    GFL_StrBufFree(stringBuffer);
 }
 
 static void WinRecord_InitTouch(WinRecordWork *wk) {
@@ -1202,23 +1204,23 @@ static void WinRecord_PrintItemAt(WinRecordWork *wk, PrintWindow *window, PrintQ
                                   u32 msgId, u16 color, int y, u32 index) {
     // The x of the tournament's name and of its wins
     static const u16 columns[] = { 0, 144 };
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     StrBuf *number;
     StrBuf *format;
 
-    strbuf = GFL_MsgDataLoadStrbufNew(msgData, msgId);
-    PrintWindow_Print(window, queue, columns[0], y, strbuf, wk->font, color);
-    GFL_StrBufFree(strbuf);
+    stringBuffer = GFL_MsgDataLoadStrbufNew(msgData, msgId);
+    PrintWindow_Print(window, queue, columns[0], y, stringBuffer, wk->font, color);
+    GFL_StrBufFree(stringBuffer);
     number = GFL_StrBufCreate(64, wk->heapId);
     GFL_WordSetFormatNumber(number, wk->wins[wk->items[index]], 4, 1, TRUE);
     GFL_WordSetSetStrbuf(wk->wordSet, 0, number, 0, 1, 2);
-    strbuf = GFL_StrBufCreate(64, wk->heapId);
+    stringBuffer = GFL_StrBufCreate(64, wk->heapId);
     format = GFL_MsgDataLoadStrbufNew(wk->msgData[0], WinRecord_Text_Empty_2);
-    GFL_WordSetFormatStrbuf(wk->wordSet, strbuf, format);
-    PrintWindow_Print(window, queue, columns[1], y, strbuf, wk->font, color);
+    GFL_WordSetFormatStrbuf(wk->wordSet, stringBuffer, format);
+    PrintWindow_Print(window, queue, columns[1], y, stringBuffer, wk->font, color);
     GFL_StrBufFree(number);
     GFL_StrBufFree(format);
-    GFL_StrBufFree(strbuf);
+    GFL_StrBufFree(stringBuffer);
 }
 
 static void WinRecord_PrintItemLine(WinRecordWork *wk, PrintWindow *window, PrintQueue *queue, MsgData *msgData,

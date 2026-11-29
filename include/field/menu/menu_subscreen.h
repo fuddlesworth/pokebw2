@@ -9,24 +9,24 @@
 enum FieldSubscreenID {
     FLD_SUBSCREEN_ID_DEFAULT,
     FLD_SUBSCREEN_ID_FIELD_MENU,
-    FLD_SUBSCREEN_ID_UNION_ROOM_STANDBY,
-    FLD_SUBSCREEN_ID_BLANK_STANDBY,
+    FIELD_SUBSCREEN_ID_UNION_ROOM_STANDBY,
+    FIELD_SUBSCREEN_ID_BLANK_STANDBY,
     FLD_SUBSCREEN_ID_ENTRALINK,
-    FLD_SUBSCREEN_ID_BLANK_STANDBY_2,
-    FLD_SUBSCREEN_ID_DOWSING,
+    FIELD_SUBSCREEN_ID_BLANK_STANDBY_2,
+    FIELD_SUBSCREEN_ID_DOWSING,
     FLD_SUBSCREEN_ID_SAVE_REPORT,
-    FLD_SUBSCREEN_ID_CGEAR_WELCOME,
-    FLD_SUBSCREEN_ID_CGEAR_POWEROFF,
+    FIELD_SUBSCREEN_ID_CGEAR_WELCOME,
+    FIELD_SUBSCREEN_ID_CGEAR_POWEROFF,
     FLD_SUBSCREEN_ID_FUNFEST,
-    FLD_SUBSCREEN_ID_PWT,
+    FIELD_SUBSCREEN_ID_PWT,
     // inf_dungeon_retire.c's menu for leaving the dungeon, which swan calls FLD_SUBSCREEN_ID_12
-    FLD_SUBSCREEN_ID_INF_DUNGEON_RETIRE,
-    FLD_SUBSCREEN_ID_MAX,
+    FIELD_SUBSCREEN_ID_INF_DUNGEON_RETIRE,
+    FIELD_SUBSCREEN_ID_MAX,
 };
 
 void FieldSubscreen_ReqChange(FieldSubscreen *subscreen, u32 mode);
 // Changes the subscreen, calling the callback with work once it has changed
-void FieldSubscreen_ReqChangeEx(FieldSubscreen *subscreen, u32 mode, void (*callback)(void *work), void *work);
+void FieldSubscreen_RequestChangeEx(FieldSubscreen *subscreen, u32 mode, void (*callback)(void *work), void *work);
 u32 FieldSubscreen_GetIDForChange(FieldSubscreen *subscreen, u32 param);
 u32 FieldSubscreen_GetScreenID(FieldSubscreen *subscreen);
 u32 FieldSubscreen_GetReturnSubscreen(FieldSubscreen *subscreen);

@@ -5,7 +5,7 @@ them from the ROM once, and pack builds ARCID_FIELD_ACTOR_ANIMATION (a/2/0/0) fr
     field_actor_animation_data.py dump extract/b2_us/files res/field/actors/animations
     field_actor_animation_data.py pack res/field/actors/animations ARCHIVE
 
-<n>.json is animation n, which a script plays on an actor by its number (Scrcmd_FieldActorAnimation_ActorAnimationPlay,
+<n>.json is animation n, which a script plays on an actor by its number (ScriptCommand_FieldActorAnimation_ActorAnimationPlay,
 field_actor_animation.c): a curve (ica_anime.c), a scale, a rotation and a translation for each frame, of which the
 file has any. The values are the file's floats, written as the shortest decimals that give them back.
 

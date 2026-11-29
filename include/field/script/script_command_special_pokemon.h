@@ -7,8 +7,8 @@
 #include "struct_decls.h"
 #include "system/game/game_vm.h"
 
-BOOL Scrcmd_SpPoke_NuvemaGimmickSetVisible(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_SpPoke_NuvemaGimmickPlay(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_SpPoke_NuvemaGimmickWaitAnim(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_SpecialPokemon_NuvemaGimmickSetVisible(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_SpecialPokemon_NuvemaGimmickPlay(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_SpecialPokemon_NuvemaGimmickWaitAnim(VM *vm, FieldScriptEnv *env);
 
 #endif // POKEBW2_FIELD_SCRIPT_SCRIPT_COMMAND_SPECIAL_POKEMON_H

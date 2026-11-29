@@ -35,7 +35,7 @@ struct FieldSaveAnime {
 typedef struct {
     u16 nextBitmapFrame;
     u16 duration;
-} SaveAnimeStep;
+} SaveAnimStep;
 
 static void FieldSaveanime_LoadResource(FieldSaveAnime *anime, HeapID heapId);
 static void FieldSaveanime_DeleteResource(FieldSaveAnime *anime);
@@ -46,11 +46,11 @@ static void FieldSaveanime_HideWindow(FieldSaveAnime *anime);
 static void FieldSaveanime_DrawFrame(FieldSaveAnime *anime, int frame);
 static void FieldSaveanime_AnimTask(TCB *tcb, void *data);
 
-static const u32 SAVE_ANIME_PALETTE_OFFSETS[2] = { 0, 1 };
+static const u32 SAVE_ANIM_PALETTE_OFFSETS[2] = { 0, 1 };
 
-static const VecFx32 SAVE_ANIME_UP = { 0, FX32_ONE, 0 };
+static const VecFx32 SAVE_ANIM_UP = { 0, FX32_ONE, 0 };
 
-static const SaveAnimeStep SAVE_ANIME_STEPS[4] = { { 0, 20 }, { 1, 40 }, { 0, 60 }, { 2, 80 } };
+static const SaveAnimStep SAVE_ANIM_STEPS[4] = { { 0, 20 }, { 1, 40 }, { 0, 60 }, { 2, 80 } };
 
 FieldSaveAnime *FieldSaveanime_Create(HeapID heapId, Field *field) {
     FieldSaveAnime *anime = GFL_HeapAllocate(heapId, sizeof(FieldSaveAnime), TRUE, "field_saveanime.c", 143);
@@ -88,7 +88,7 @@ static void FieldSaveanime_LoadResource(FieldSaveAnime *anime, HeapID heapId) {
     u32 gender = getTrainerGender(GetGameDataPlayerInfo(GSYS_GetGameData(Field_GetGameSystem(anime->field))));
 
     anime->bitmap = GFL_G2DIOLoadBitmap(ARCID_FIELD_SAVEANIME, 0, FALSE, heapId);
-    GFL_G2DIOLoadArcNCLR(arc, 1, 0, SAVE_ANIME_PALETTE_OFFSETS[gender] << 5, 0x120, 0x20, heapId);
+    GFL_G2DIOLoadArcNCLR(arc, 1, 0, SAVE_ANIM_PALETTE_OFFSETS[gender] << 5, 0x120, 0x20, heapId);
     GFL_ArcToolFree(arc);
 }
 
@@ -117,7 +117,7 @@ static void FieldSaveanime_CreateWindow(FieldSaveAnime *anime) {
     flat = diff;
     flat.y = 0;
     VEC_Normalize(&flat, &flat);
-    VEC_CrossProduct(&flat, &SAVE_ANIME_UP, &right);
+    VEC_CrossProduct(&flat, &SAVE_ANIM_UP, &right);
     VEC_CrossProduct(&diff, &right, &vertical);
     VEC_Normalize(&vertical, &vertical);
     FieldPlayer_GetWPos(player, &pos);
@@ -178,12 +178,12 @@ static void FieldSaveanime_AnimTask(TCB *tcb, void *data) {
     FieldSaveAnime *anime = data;
 
     anime->timer++;
-    if (SAVE_ANIME_STEPS[anime->frame].duration <= anime->timer) {
+    if (SAVE_ANIM_STEPS[anime->frame].duration <= anime->timer) {
         anime->frame++;
         if (anime->frame >= 4) {
             anime->frame = 0;
             anime->timer = 0;
         }
-        FieldSaveanime_DrawFrame(anime, SAVE_ANIME_STEPS[anime->frame].nextBitmapFrame);
+        FieldSaveanime_DrawFrame(anime, SAVE_ANIM_STEPS[anime->frame].nextBitmapFrame);
     }
 }

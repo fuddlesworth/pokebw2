@@ -360,7 +360,7 @@ GameEventReturnCode EventIRC_Callback(GameEvent *event, u32 *state, void *data) 
         args.setup = work->btlSetup;
         args.players = &work->players;
         args.markNetErrShown = TRUE;
-        GameEvent_ChainNext(event, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_BATTLE, eventMakeFunc, &args));
+        GameEvent_ChainNext(event, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_BATTLE, eventMakeFunction, &args));
         (*state)++;
         break;
     }

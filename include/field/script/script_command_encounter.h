@@ -8,13 +8,13 @@
 #include "struct_decls.h"
 #include "system/game/game_vm.h"
 
-BOOL Scrcmd_Encount_CallWildBattle(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Encount_CallWildBattleEx(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Encount_CallWildBattleEnd(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Encount_CallCaptureDemo(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Encount_PhenomenonGetItemID(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Encount_SpawnMovePokemonIfInactive(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Encount_FishingChallengeGetRandomPkm(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Encount_RepelRearm(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Encounter_CallWildBattle(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Encounter_CallWildBattleEx(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Encounter_CallWildBattleEnd(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Encounter_CallCaptureDemo(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Encounter_PhenomenonGetItemID(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Encounter_SpawnMovePokemonIfInactive(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Encounter_FishingChallengeGetRandomPkm(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Encounter_RepelRearm(VM *vm, FieldScriptEnv *env);
 
 #endif // POKEBW2_FIELD_SCRIPT_SCRIPT_COMMAND_ENCOUNTER_H

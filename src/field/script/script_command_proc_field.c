@@ -45,11 +45,11 @@ typedef struct {
     TownMapParam *param;
 } PlaceSelectWork;
 
-static void ScrcmdProcFld_FinishPlaceSelect(void *work);
-static void ScrcmdProcFld_FreeXTransceiverParam(void *work);
+static void ScriptCommandProcField_FinishPlaceSelect(void *work);
+static void ScriptCommandProcField_FreeXTransceiverParam(void *work);
 
 // Store the Battle Box's team when it was edited, and whether the player closed the PC Box rather than backed out
-static void ScrcmdProcFld_FinishOv170Event(void *data) {
+static void ScriptCommandProcField_FinishOv170Event(void *data) {
     PCCallWork *work = data;
     u16 closed;
 
@@ -74,7 +74,7 @@ static void ScrcmdProcFld_FinishOv170Event(void *data) {
     GFL_HeapFree(work->param);
 }
 
-BOOL Scrcmd_ProcFld_CallPC(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_ProcField_CallPC(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = GSYS_GetGameData(gsys);
@@ -105,13 +105,13 @@ BOOL Scrcmd_ProcFld_CallPC(VM *vm, FieldScriptEnv *env) {
     callWork->gameData = gameData;
     callWork->result = result;
     callWork->param = param;
-    ScriptWork_CallEvent(work,
-                         EventFieldSubprocessCall_CreateWithCallback(gsys, field, OVERLAY_BOX2, &BOX2_PROC_FUNCTIONS,
-                                                                     param, ScrcmdProcFld_FinishOv170Event, callWork));
+    ScriptWork_CallEvent(
+        work, EventFieldSubprocessCall_CreateWithCallback(gsys, field, OVERLAY_BOX2, &BOX2_PROC_FUNCTIONS, param,
+                                                          ScriptCommandProcField_FinishOv170Event, callWork));
     return TRUE;
 }
 
-BOOL Scrcmd_ProcFld_CallGreetingPhraseInput(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_ProcField_CallGreetingPhraseInput(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     Field *field = GSYS_GetField(gsys);
@@ -120,7 +120,7 @@ BOOL Scrcmd_ProcFld_CallGreetingPhraseInput(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_ProcFld_CallThanksPhraseInput(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_ProcField_CallThanksPhraseInput(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     Field *field = GSYS_GetField(gsys);
@@ -129,7 +129,7 @@ BOOL Scrcmd_ProcFld_CallThanksPhraseInput(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_ProcFld_CallHappyPhraseInput(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_ProcField_CallHappyPhraseInput(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     Field *field = GSYS_GetField(gsys);
@@ -140,7 +140,7 @@ BOOL Scrcmd_ProcFld_CallHappyPhraseInput(VM *vm, FieldScriptEnv *env) {
 }
 
 // The game clear sequence takes over once the script ends
-BOOL Scrcmd_ProcFld_CallGameClear(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_ProcField_CallGameClear(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
@@ -150,7 +150,7 @@ BOOL Scrcmd_ProcFld_CallGameClear(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_ProcFld_CGearPowerOn(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_ProcField_CGearPowerOn(VM *vm, FieldScriptEnv *env) {
     CGearSettings *cgear = CGearSettings_GetFromSave(GameData_GetSaveControl(FieldScriptEnv_GetGameData(env)));
     u16 bootComm = ScriptReadAny(vm, env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
@@ -161,7 +161,7 @@ BOOL Scrcmd_ProcFld_CGearPowerOn(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_ProcFld_CallGeonet(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_ProcField_CallGeonet(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     Field *field = GSYS_GetField(gsys);
@@ -171,7 +171,7 @@ BOOL Scrcmd_ProcFld_CallGeonet(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_ProcFld_CallRecordSystem(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_ProcField_CallRecordSystem(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     u16 mode;
@@ -191,11 +191,11 @@ BOOL Scrcmd_ProcFld_CallRecordSystem(VM *vm, FieldScriptEnv *env) {
         option = 1;
         break;
     }
-    ScriptWork_CallEvent(work, Scrcmd_CreateSubProcEvent(gsys, option, result));
+    ScriptWork_CallEvent(work, ScriptCommand_CreateSubProcEvent(gsys, option, result));
     return TRUE;
 }
 
-BOOL Scrcmd_ProcFld_CallGameManual(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_ProcField_CallGameManual(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
 
@@ -203,7 +203,7 @@ BOOL Scrcmd_ProcFld_CallGameManual(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_ProcFld_CallXTransceiver(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_ProcField_CallXTransceiver(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     Field *field = GSYS_GetField(gsys);
@@ -216,13 +216,13 @@ BOOL Scrcmd_ProcFld_CallXTransceiver(VM *vm, FieldScriptEnv *env) {
     param->scriptId = scriptId;
     param->gameData = FieldScriptEnv_GetGameData(env);
     param->gsys = gsys;
-    ScriptWork_CallEvent(work, EventFieldSubprocessCall_CreateWithCallback(gsys, field, OVERLAY_XTRANSCEIVER,
-                                                                           &XTRANSCEIVER_PROC_FUNCTIONS, param,
-                                                                           ScrcmdProcFld_FreeXTransceiverParam, param));
+    ScriptWork_CallEvent(work, EventFieldSubprocessCall_CreateWithCallback(
+                                   gsys, field, OVERLAY_XTRANSCEIVER, &XTRANSCEIVER_PROC_FUNCTIONS, param,
+                                   ScriptCommandProcField_FreeXTransceiverParam, param));
     return TRUE;
 }
 
-BOOL Scrcmd_ProcFld_CallXTransceiverSecret(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_ProcField_CallXTransceiverSecret(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     Field *field = GSYS_GetField(gsys);
@@ -236,13 +236,13 @@ BOOL Scrcmd_ProcFld_CallXTransceiverSecret(VM *vm, FieldScriptEnv *env) {
     param->swapPalette = swapPalette;
     param->gameData = FieldScriptEnv_GetGameData(env);
     param->gsys = gsys;
-    ScriptWork_CallEvent(work, EventFieldSubprocessCall_CreateWithCallback(gsys, field, OVERLAY_XTRANSCEIVER,
-                                                                           &XTRANSCEIVER_PROC_FUNCTIONS, param,
-                                                                           ScrcmdProcFld_FreeXTransceiverParam, param));
+    ScriptWork_CallEvent(work, EventFieldSubprocessCall_CreateWithCallback(
+                                   gsys, field, OVERLAY_XTRANSCEIVER, &XTRANSCEIVER_PROC_FUNCTIONS, param,
+                                   ScriptCommandProcField_FreeXTransceiverParam, param));
     return TRUE;
 }
 
-static void ScrcmdProcFld_FinishPlaceSelect(void *data) {
+static void ScriptCommandProcField_FinishPlaceSelect(void *data) {
     PlaceSelectWork *work = data;
 
     if (work->param->result == TOWNMAP_RESULT_FLY) {
@@ -255,7 +255,7 @@ static void ScrcmdProcFld_FinishPlaceSelect(void *data) {
 }
 
 // Pick a place on the town map
-BOOL Scrcmd_ProcFld_CallPlaceSelect(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_ProcField_CallPlaceSelect(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = GSYS_GetGameData(gsys);
@@ -276,11 +276,11 @@ BOOL Scrcmd_ProcFld_CallPlaceSelect(VM *vm, FieldScriptEnv *env) {
     selectWork->param = param;
     ScriptWork_CallEvent(
         work, EventFieldSubprocessCall_CreateWithCallback(gsys, field, OVERLAY_TOWNMAP, &TOWNMAP_PROC_FUNCTIONS, param,
-                                                          ScrcmdProcFld_FinishPlaceSelect, selectWork));
+                                                          ScriptCommandProcField_FinishPlaceSelect, selectWork));
     return TRUE;
 }
 
-BOOL Scrcmd_ProcFld_CallRivalNameInput(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_ProcField_CallRivalNameInput(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
@@ -288,7 +288,7 @@ BOOL Scrcmd_ProcFld_CallRivalNameInput(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_ProcFld_CallWordSetPokeNameInput(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_ProcField_CallWordSetPokemonNameInput(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     WordSet *wordSet = ScriptWork_GetWordSet(work);
@@ -299,6 +299,6 @@ BOOL Scrcmd_ProcFld_CallWordSetPokeNameInput(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-static void ScrcmdProcFld_FreeXTransceiverParam(void *work) {
+static void ScriptCommandProcField_FreeXTransceiverParam(void *work) {
     GFL_HeapFree(work);
 }

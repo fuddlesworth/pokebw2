@@ -5,7 +5,7 @@ once, and pack builds ARCID_SCRCMD_HIDDEN_HOLLOW (a/2/7/3) from them, which the 
     hidden_hollow_data.py dump extract/b2_us/files res/field/hidden_hollows
     hidden_hollow_data.py pack res/field/hidden_hollows ARCHIVE
 
-<n>.json is grotto n's HollowFile (scrcmd_hidden_hollow.c), which Scrcmd_HiddenHollow_HiddenHollowGetParam reads
+<n>.json is grotto n's HollowFile (scrcmd_hidden_hollow.c), which ScriptCommand_HiddenHollow_HiddenHollowGetParam reads
 for the slot and group that the grotto rolled (hidden_hollow_generate.c): the Pokémon of slots 0 to 2, a HollowSlot
 each, in White 2 and in Black 2 (HOLLOW_FILE_VERSION), the items in balls of slots 3 to 6 and the hidden items of
 slots 7 to 10, each of these four values, one per group. Species and items are their SPECIES_* and ITEM_* constants.

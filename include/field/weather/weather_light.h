@@ -9,7 +9,7 @@
 #include "struct_decls.h"
 
 FieldLight *Field_GetLightSystem(Field *field);
-FieldFogCtrl *Field_GetFogCtrl(Field *field);
+FieldFogCtrl *Field_GetFogControl(Field *field);
 FieldWeather *Field_GetWeatherSystem(Field *field);
 u16 FieldWeather_GetWeatherId(FieldWeather *weatherSystem);
 u32 Field_GetWeatherForZone(Field *field, u16 zoneId);

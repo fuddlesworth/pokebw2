@@ -13,10 +13,10 @@ u16 InfinityDungeon_IsTargetSlot(InfinityDungeon *gimmick, u8 floor, u8 slot);
 u8 InfinityDungeon_GetVersion(InfinityDungeon *gimmick);
 u16 InfinityDungeon_GetTrainerId(InfinityDungeon *gimmick, u8 floor, u8 slot);
 const u16 *InfinityDungeon_GetRoomZones(u8 version);
-const InfinityDungeonPos *InfinityDungeon_GetFloorPos(u8 version);
-const InfinityDungeonPos *InfinityDungeon_GetArrivalPos(u32 index);
-const InfinityDungeonPos *InfinityDungeon_GetRoomEntryPos(u8 version, u8 kind, u16 direction);
-const InfinityDungeonPos *InfinityDungeon_GetTrainerPos(u8 version, u8 kind, u8 index);
+const InfinityDungeonPosition *InfinityDungeon_GetFloorPosition(u8 version);
+const InfinityDungeonPosition *InfinityDungeon_GetArrivalPosition(u32 index);
+const InfinityDungeonPosition *InfinityDungeon_GetRoomEntryPosition(u8 version, u8 kind, u16 direction);
+const InfinityDungeonPosition *InfinityDungeon_GetTrainerPosition(u8 version, u8 kind, u8 index);
 void InfinityDungeon_Seed(InfinityDungeon *gimmick, s32 seed);
 // (added for infinity_dungeon_creator.c)
 const InfinityDungeonTrainer *InfinityDungeon_GetTrainer(u16 trainer);

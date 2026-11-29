@@ -40,9 +40,9 @@ enum {
     SPIN_PHASE_WAIT,
 };
 
-typedef BOOL (*ActorEvTypeFunc)(FieldActor *actor);
+typedef BOOL (*ActorEvTypeFunction)(FieldActor *actor);
 
-typedef void (*ActorEvTypeInitFunc)(FieldActor *actor);
+typedef void (*ActorEvTypeInitFunction)(FieldActor *actor);
 
 static void ExecActorEvTypeFunction(FieldActor *actor);
 static BOOL FieldActorMovecode_CheckByEventType(FieldActor *actor);
@@ -62,9 +62,9 @@ static BOOL FieldActorMove_IsButtonBHeld(void);
 
 // The tables by event type, defined after the functions: there, MWCC's size sort lays the two 16-byte local
 // initializers of FieldActorMove_TurnLookAround out in the ROM's order
-static const ActorEvTypeInitFunc ACTOR_EVENTTYPE_FUNCS[ACTOR_EVENT_TYPE_MAX];
-static const ActorEvTypeFunc ACTOR_EVENTTYPE_CHECK_FUNCS[ACTOR_EVENT_TYPE_MAX];
-static const ActorEvTypeFunc ACTOR_EVENTTYPE_UPDATE_FUNCS[ACTOR_EVENT_TYPE_MAX];
+static const ActorEvTypeInitFunction ACTOR_EVENTTYPE_FUNCS[ACTOR_EVENT_TYPE_MAX];
+static const ActorEvTypeFunction ACTOR_EVENTTYPE_CHECK_FUNCS[ACTOR_EVENT_TYPE_MAX];
+static const ActorEvTypeFunction ACTOR_EVENTTYPE_UPDATE_FUNCS[ACTOR_EVENT_TYPE_MAX];
 
 void FieldActorMovecode_InitEventTypeProcThunk(FieldActor *actor) {
     ExecActorEvTypeFunction(actor);
@@ -93,20 +93,20 @@ static BOOL FieldActorMovecode_UpdateByEventType(FieldActor *actor) {
 }
 
 static BOOL FieldActorMovecode_HasLeftOldGrid(FieldActor *actor) {
-    if (GetGPosX(actor) != FldAct_GetInitGPosX(actor)) {
+    if (GetGPosX(actor) != FieldActor_GetInitGPositionX(actor)) {
         return TRUE;
     }
-    if (GetGPosZ(actor) != FldAct_GetInitGPosZ(actor)) {
+    if (GetGPosZ(actor) != FieldActor_GetInitGPositionZ(actor)) {
         return TRUE;
     }
     return FALSE;
 }
 
 static BOOL FieldActorMovecode_IsAtOldGrid(FieldActor *actor) {
-    if (GetGPosX(actor) != FldAct_GetInitGPosX(actor)) {
+    if (GetGPosX(actor) != FieldActor_GetInitGPositionX(actor)) {
         return FALSE;
     }
-    if (GetGPosZ(actor) == FldAct_GetInitGPosZ(actor)) {
+    if (GetGPosZ(actor) == FieldActor_GetInitGPositionZ(actor)) {
         return TRUE;
     }
     return FALSE;
@@ -124,13 +124,13 @@ static BOOL FieldActorMove_UpdateEvTypeNone(FieldActor *actor) {
 }
 
 static void FieldActorMove_InitWalkRepeatLookAround(FieldActor *actor) {
-    ActorSpinWork *work = FldAct_InitMoveSubProcWork(actor, sizeof(ActorSpinWork));
+    ActorSpinWork *work = FieldActor_InitMoveSubProcWork(actor, sizeof(ActorSpinWork));
 
     work->limit = GetActorUserParam(actor, 1);
 }
 
 static BOOL FieldActorMove_CheckWalkRepeatLookAround(FieldActor *actor) {
-    ActorSpinWork *work = FldAct_GetMoveSubProcWork(actor);
+    ActorSpinWork *work = FieldActor_GetMoveSubProcWork(actor);
 
     switch (work->state) {
     case SPIN_STATE_LEAVE_GRID:
@@ -162,7 +162,7 @@ static BOOL FieldActorMove_CheckWalkRepeatLookAround(FieldActor *actor) {
 }
 
 static BOOL FieldActorMove_TurnLookAround(FieldActor *actor) {
-    ActorSpinWork *work = FldAct_GetMoveSubProcWork(actor);
+    ActorSpinWork *work = FieldActor_GetMoveSubProcWork(actor);
     s32 wait;
 
     switch (work->phase) {
@@ -177,18 +177,18 @@ static BOOL FieldActorMove_TurnLookAround(FieldActor *actor) {
     case SPIN_PHASE_START_TURN: {
         s32 turnDirs[2][2] = { { DIR_LEFT, DIR_RIGHT }, { DIR_UP, DIR_DOWN } };
 
-        StartDirAcmd(actor, turnDirs[work->variant][work->turn], 0);
+        StartDirectionActionCommand(actor, turnDirs[work->variant][work->turn], 0);
         work->phase++;
     }
     case SPIN_PHASE_WAIT_TURN:
-        if (FieldAcmdTCB_Update(actor) == FALSE) {
+        if (FieldActionCommandTCB_Update(actor) == FALSE) {
             return TRUE;
         }
         work->phase++;
     case SPIN_PHASE_WAIT:
         wait = 8;
         if (GetActorEvType(actor) == ACTOR_EVENT_TYPE_LOOK_AROUND_DASH && FieldActorMove_IsButtonBHeld() == TRUE &&
-            FldAct_IsNearPlayer(actor) == TRUE) {
+            FieldActor_IsNearPlayer(actor) == TRUE) {
             wait = 4;
         }
         work->wait++;
@@ -202,7 +202,7 @@ static BOOL FieldActorMove_TurnLookAround(FieldActor *actor) {
             work->phase = SPIN_PHASE_START_TURN;
             return TRUE;
         }
-        CheckSetActorFaceDir(actor, work->dir);
+        CheckSetActorFaceDirection(actor, work->dir);
         work->phase++;
         work->turns = 0;
         work->state = SPIN_STATE_LEAVE_GRID;
@@ -211,7 +211,7 @@ static BOOL FieldActorMove_TurnLookAround(FieldActor *actor) {
 }
 
 static void FieldActorMove_InitWalkRepeatSpin(FieldActor *actor) {
-    ActorSpinWork *work = FldAct_InitMoveSubProcWork(actor, sizeof(ActorSpinWork));
+    ActorSpinWork *work = FieldActor_InitMoveSubProcWork(actor, sizeof(ActorSpinWork));
     u32 variant = 1;
     u16 evType;
 
@@ -225,7 +225,7 @@ static void FieldActorMove_InitWalkRepeatSpin(FieldActor *actor) {
 }
 
 static BOOL FieldActorMove_CheckWalkRepeatSpin(FieldActor *actor) {
-    ActorSpinWork *work = FldAct_GetMoveSubProcWork(actor);
+    ActorSpinWork *work = FieldActor_GetMoveSubProcWork(actor);
 
     switch (work->state) {
     case SPIN_STATE_LEAVE_GRID:
@@ -258,7 +258,7 @@ static BOOL FieldActorMove_CheckWalkRepeatSpin(FieldActor *actor) {
 
 static BOOL FieldActorMove_TurnSpin(FieldActor *actor) {
     s32 dirs[2][4] = { { DIR_UP, DIR_LEFT, DIR_DOWN, DIR_RIGHT }, { DIR_UP, DIR_RIGHT, DIR_DOWN, DIR_LEFT } };
-    ActorSpinWork *work = FldAct_GetMoveSubProcWork(actor);
+    ActorSpinWork *work = FieldActor_GetMoveSubProcWork(actor);
     s32 wait;
     s32 i;
     u32 face;
@@ -275,10 +275,10 @@ static BOOL FieldActorMove_TurnSpin(FieldActor *actor) {
         work->turn = i % 4;
         work->phase++;
     case SPIN_PHASE_START_TURN:
-        StartDirAcmd(actor, dirs[work->variant][work->turn], 0);
+        StartDirectionActionCommand(actor, dirs[work->variant][work->turn], 0);
         work->phase++;
     case SPIN_PHASE_WAIT_TURN:
-        if (FieldAcmdTCB_Update(actor) == FALSE) {
+        if (FieldActionCommandTCB_Update(actor) == FALSE) {
             return TRUE;
         }
         work->phase++;
@@ -289,7 +289,7 @@ static BOOL FieldActorMove_TurnSpin(FieldActor *actor) {
 
             if ((evType == ACTOR_EVENT_TYPE_SPIN_COUNTERCLOCKWISE_DASH ||
                  evType == ACTOR_EVENT_TYPE_SPIN_CLOCKWISE_DASH) &&
-                FieldActorMove_IsButtonBHeld() == TRUE && FldAct_IsNearPlayer(actor) == TRUE) {
+                FieldActorMove_IsButtonBHeld() == TRUE && FieldActor_IsNearPlayer(actor) == TRUE) {
                 wait = 4;
             }
         }
@@ -304,7 +304,7 @@ static BOOL FieldActorMove_TurnSpin(FieldActor *actor) {
             work->phase = SPIN_PHASE_START_TURN;
             return TRUE;
         }
-        CheckSetActorFaceDir(actor, work->dir);
+        CheckSetActorFaceDirection(actor, work->dir);
         work->phase++;
         work->turns = 0;
         work->state = SPIN_STATE_LEAVE_GRID;
@@ -319,7 +319,7 @@ static BOOL FieldActorMove_IsButtonBHeld(void) {
     return FALSE;
 }
 
-static const ActorEvTypeInitFunc ACTOR_EVENTTYPE_FUNCS[] = {
+static const ActorEvTypeInitFunction ACTOR_EVENTTYPE_FUNCS[] = {
     FieldActorMove_InitEvTypeNone,     FieldActorMove_InitEvTypeNone,           FieldActorMove_InitEvTypeNone,
     FieldActorMove_InitEvTypeNone,     FieldActorMove_InitWalkRepeatLookAround, FieldActorMove_InitWalkRepeatSpin,
     FieldActorMove_InitWalkRepeatSpin, FieldActorMove_InitEvTypeNone,           FieldActorMove_InitEvTypeNone,
@@ -329,7 +329,7 @@ static const ActorEvTypeInitFunc ACTOR_EVENTTYPE_FUNCS[] = {
     FieldActorMove_InitEvTypeNone,     FieldActorMove_InitEvTypeNone,           FieldActorMove_InitWalkRepeatSpin
 };
 
-static const ActorEvTypeFunc ACTOR_EVENTTYPE_CHECK_FUNCS[] = {
+static const ActorEvTypeFunction ACTOR_EVENTTYPE_CHECK_FUNCS[] = {
     FieldActorMove_CheckEvTypeNone,           FieldActorMove_CheckEvTypeNone,
     FieldActorMove_CheckEvTypeNone,           FieldActorMove_CheckEvTypeNone,
     FieldActorMove_CheckWalkRepeatLookAround, FieldActorMove_CheckWalkRepeatSpin,
@@ -343,7 +343,7 @@ static const ActorEvTypeFunc ACTOR_EVENTTYPE_CHECK_FUNCS[] = {
     FieldActorMove_CheckWalkRepeatSpin
 };
 
-static const ActorEvTypeFunc ACTOR_EVENTTYPE_UPDATE_FUNCS[] = {
+static const ActorEvTypeFunction ACTOR_EVENTTYPE_UPDATE_FUNCS[] = {
     FieldActorMove_UpdateEvTypeNone, FieldActorMove_UpdateEvTypeNone, FieldActorMove_UpdateEvTypeNone,
     FieldActorMove_UpdateEvTypeNone, FieldActorMove_TurnLookAround,   FieldActorMove_TurnSpin,
     FieldActorMove_TurnSpin,         FieldActorMove_UpdateEvTypeNone, FieldActorMove_UpdateEvTypeNone,

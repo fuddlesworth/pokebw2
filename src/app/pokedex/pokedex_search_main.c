@@ -435,11 +435,11 @@ void PokedexSearchMain_InitMsg(PokedexSearchWork *wk) {
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_POKEDEX_SEARCH);
     wk->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_POKEDEX_SEARCH);
     wk->printQueue = PrintQueue_CreateDefault(HEAPID_POKEDEX_SEARCH);
-    wk->strbuf = GFL_StrBufCreate(0x80, HEAPID_POKEDEX_SEARCH);
+    wk->stringBuffer = GFL_StrBufCreate(0x80, HEAPID_POKEDEX_SEARCH);
 }
 
 void PokedexSearchMain_ExitMsg(PokedexSearchWork *wk) {
-    GFL_StrBufFree(wk->strbuf);
+    GFL_StrBufFree(wk->stringBuffer);
     PrintQueue_Free(wk->printQueue);
     GFL_WordSetSystemFree(wk->wordSet);
     GFL_FontFree(wk->font);

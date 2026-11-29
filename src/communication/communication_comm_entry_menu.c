@@ -516,12 +516,12 @@ static const NetCommand sCommEntryNetCommands[] = {
 
 CommEntryMenu *CommEntryMenu_Create(const PlayerInfo *info, Field *field, u32 minCount, u32 maxCount, HeapID heapId,
                                     u32 kind, u32 mode, const u8 *mac) {
-    FieldMsgBG *msgBGSys = Field_GetMsgBGSys(field);
+    FieldMsgBG *messageBGSystem = Field_GetMsgBGSys(field);
     CommEntryMenu *menu = GFL_HeapAllocate(heapId, sizeof(CommEntryMenu), TRUE, "comm_entry_menu.c", 377);
 
     menu->wordSet = GFL_WordSetSystemCreateDefault(heapId);
-    menu->msgData = MsgBGPrinter_CreateMsgData(msgBGSys, TEXT_BANK_COMMUNICATION_ENTRY_MENU);
-    menu->msgWin = MsgBGPrinter_CreateBottomSysWin(msgBGSys, menu->msgData);
+    menu->msgData = MsgBGPrinter_CreateMsgData(messageBGSystem, TEXT_BANK_COMMUNICATION_ENTRY_MENU);
+    menu->msgWin = MsgBGPrinter_CreateBottomSysWin(messageBGSystem, menu->msgData);
     menu->msgBuf = GFL_StrBufCreate(100, heapId);
     menu->memberFmt = GFL_MsgDataLoadStrbufNew(menu->msgData, CommunicationEntryMenu_Text_Id);
     menu->memberBuf = GFL_StrBufCreate(64, heapId);
@@ -1532,19 +1532,19 @@ static BOOL CommEntryMenu_IsIdle(CommEntryMenu *menu) {
 }
 
 static void CommEntryMenu_CreateWindows(CommEntryMenu *menu) {
-    FieldMsgBG *msgBGSys = Field_GetMsgBGSys(menu->field);
+    FieldMsgBG *messageBGSystem = Field_GetMsgBGSys(menu->field);
     s16 bottom = 16;
 
     if (menu->kind != COMM_ENTRY_MENU_LEADER) {
         bottom = 14;
     }
-    menu->membersWin = FieldMsgBG_CreateMoneyWin(msgBGSys, menu->msgData, 2, 6, 18, bottom - 6);
-    menu->titleWin = FieldMsgBG_CreateMoneyWin(msgBGSys, menu->msgData, 2, 1, 28, 2);
+    menu->membersWin = FieldMsgBG_CreateMoneyWin(messageBGSystem, menu->msgData, 2, 6, 18, bottom - 6);
+    menu->titleWin = FieldMsgBG_CreateMoneyWin(messageBGSystem, menu->msgData, 2, 1, 28, 2);
     MsgBGPrinter_MsgWinPrintMsg(menu->titleWin, 0, 0, sCommEntryMessages[menu->mode].title);
 }
 
 static void CommEntryMenu_FreeWindows(CommEntryMenu *menu) {
-    FieldMsgBG *msgBGSys = Field_GetMsgBGSys(menu->field);
+    FieldMsgBG *messageBGSystem = Field_GetMsgBGSys(menu->field);
 
     if (menu->titleWin != NULL) {
         MsgBGPrinter_DeleteMsgWin(menu->titleWin);
@@ -1554,7 +1554,7 @@ static void CommEntryMenu_FreeWindows(CommEntryMenu *menu) {
         MsgBGPrinter_DeleteMsgWin(menu->membersWin);
         menu->membersWin = NULL;
     }
-    MsgBGPrinter_ClearPrintQue(msgBGSys);
+    MsgBGPrinter_ClearPrintQue(messageBGSystem);
 }
 
 // Prints how many more players can join or are needed
@@ -1681,11 +1681,11 @@ static void CommEntryMenu_SetMemberList(CommEntryMenu *menu, const CommEntryMemb
 }
 
 static void CommEntryMenu_CreateLeaderList(CommEntryMenu *menu) {
-    FieldMsgBG *msgBGSys = Field_GetMsgBGSys(menu->field);
+    FieldMsgBG *messageBGSystem = Field_GetMsgBGSys(menu->field);
 
     menu->list.options = InitListMenuOptionHeap(COMM_ENTRY_LEADER_MAX, menu->heapId);
     CommEntryMenu_BuildLeaderOptions(menu);
-    menu->list.menu = MsgBGPrinter_CreateMenuFunc(msgBGSys, &sLeaderListRequest, menu->list.options);
+    menu->list.menu = MsgBGPrinter_CreateMenuFunc(messageBGSystem, &sLeaderListRequest, menu->list.options);
     menu->list.seq = COMM_ENTRY_LIST_SEQ_PICK;
 }
 

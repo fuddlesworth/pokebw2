@@ -105,7 +105,7 @@ typedef struct {
     PrintQueue *printQueue;
     u32 unk1C;
     MsgData *msgData;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     // Scrolls sub BG 2, one way in Black 2 and the other in White 2
     s32 scroll;
 } TitleBG;
@@ -558,10 +558,11 @@ static void TitleBG_Init(TitleBG *bg, HeapID heapId) {
     bg->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, heapId);
     bg->printQueue = PrintQueue_CreateDefault(heapId);
     bg->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TITLE, heapId);
-    bg->strbuf = GFL_StrBufCreate(64, heapId);
-    GFL_MsgDataLoadStrbuf(bg->msgData, Title_Text_Empty_2, bg->strbuf);
-    width = GFL_FontGetBlockWidth(bg->strbuf, bg->font, 0);
-    PrintQueue_PrintColor(bg->printQueue, bg->bitmap, 128 - width / 2, 0, bg->strbuf, bg->font, PRINT_COLOR(1, 2, 0));
+    bg->stringBuffer = GFL_StrBufCreate(64, heapId);
+    GFL_MsgDataLoadStrbuf(bg->msgData, Title_Text_Empty_2, bg->stringBuffer);
+    width = GFL_FontGetBlockWidth(bg->stringBuffer, bg->font, 0);
+    PrintQueue_PrintColor(bg->printQueue, bg->bitmap, 128 - width / 2, 0, bg->stringBuffer, bg->font,
+                          PRINT_COLOR(1, 2, 0));
     bg->unk10 = TRUE;
 }
 
@@ -576,7 +577,7 @@ static void TitleBG_Update(TitleBG *bg, HeapID heapId) {
 }
 
 static void TitleBG_Free(TitleBG *bg) {
-    GFL_StrBufFree(bg->strbuf);
+    GFL_StrBufFree(bg->stringBuffer);
     GFL_MsgDataFree(bg->msgData);
     PrintQueue_Free(bg->printQueue);
     GFL_FontFree(bg->font);

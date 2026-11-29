@@ -76,7 +76,7 @@ struct ReportWork {
     ReportWindow window;
     PrintStream *stream;
     PrintQueue *printQueue;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     KeyCursor *cursor;
     // Set once the player has continued a paused message
     u32 continued;
@@ -123,7 +123,7 @@ u32 EventSave_Update(EventSaveWork *work, u32 *state) {
             work->report = GFL_HeapAllocate(work->heapId, sizeof(ReportWork), FALSE, "report_event.c", 159);
             work->report->msgData =
                 GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520, work->heapId);
-            work->report->strbuf = GFL_StrBufCreate(0x200, work->heapId);
+            work->report->stringBuffer = GFL_StrBufCreate(0x200, work->heapId);
             work->report->tcbManager = GFL_TCBExMgrCreate(work->heapId, work->heapId, 1, 4);
             work->report->cursor = KeyCursor_Create(0xf, 1, 1, work->heapId);
             work->report->printQueue = PrintQueue_CreateDefault(work->heapId);
@@ -216,7 +216,7 @@ u32 EventSave_Update(EventSaveWork *work, u32 *state) {
             wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
             str = GFL_MsgDataLoadStrbufNew(work->report->msgData, Global10520_Text_SavedGame);
             copyVarForText(wordSet, 0, GetGameDataPlayerInfo(GSYS_GetGameData(work->gameSystem)));
-            GFL_WordSetFormatStrbuf(wordSet, work->report->strbuf, str);
+            GFL_WordSetFormatStrbuf(wordSet, work->report->stringBuffer, str);
             GFL_StrBufFree(str);
             GFL_WordSetSystemFree(wordSet);
             Report_StartStream(work);
@@ -290,7 +290,7 @@ static void Report_Exit(EventSaveWork *work) {
     PrintQueue_Free(work->report->printQueue);
     KeyCursor_Free(work->report->cursor);
     GFL_TCBExMgrFree(work->report->tcbManager);
-    GFL_StrBufFree(work->report->strbuf);
+    GFL_StrBufFree(work->report->stringBuffer);
     GFL_MsgDataFree(work->report->msgData);
     GFL_HeapFree(work->report);
 }
@@ -306,7 +306,7 @@ static void Report_FreeWindow(EventSaveWork *work) {
 }
 
 static void Report_PrintMessage(EventSaveWork *work, u32 messageId) {
-    GFL_MsgDataLoadStrbuf(work->report->msgData, messageId, work->report->strbuf);
+    GFL_MsgDataLoadStrbuf(work->report->msgData, messageId, work->report->stringBuffer);
     Report_StartStream(work);
 }
 
@@ -318,7 +318,7 @@ static void Report_StartStream(EventSaveWork *work) {
     BmpWin_DrawFrame(work->report->window.window, 2, 1, 13);
     report = work->report;
     work->report->stream =
-        PrintStream_Create(report->window.window, 0, 0, report->strbuf, MsgBGPrinter_GetFont(work->msgBgSys),
+        PrintStream_Create(report->window.window, 0, 0, report->stringBuffer, MsgBGPrinter_GetFont(work->msgBgSys),
                            TextSpeed_GetCurrentWait(), report->tcbManager, 10, work->heapId, 15);
     work->report->continued = FALSE;
     window = work->report->window.window;

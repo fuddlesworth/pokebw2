@@ -31,8 +31,8 @@ struct GlobalScriptEntry {
     u16 start;
     u16 end;
     u16 fileId;
-    u16 msgArcId;
-    u16 msgFileNo;
+    u16 messageArcId;
+    u16 messageFileNumber;
 };
 
 // The feature levels at which a command may run
@@ -295,19 +295,19 @@ void FieldScriptTerminator_ReplaceEvent(GameEvent *event, void *arg) {
 }
 
 void FieldScriptSupervisor_SetPostEvent(FieldScriptSupervisor *supervisor, GameEvent *event) {
-    supervisor->postFunc = FieldScriptTerminator_ReplaceEvent;
+    supervisor->postFunction = FieldScriptTerminator_ReplaceEvent;
     supervisor->postArg = event;
 }
 
-void FieldScriptSupervisor_CallPostFunc(FieldScriptSupervisor *supervisor, GameEvent *event) {
-    supervisor->postFunc(event, supervisor->postArg);
+void FieldScriptSupervisor_CallPostFunction(FieldScriptSupervisor *supervisor, GameEvent *event) {
+    supervisor->postFunction(event, supervisor->postArg);
 }
 
-BOOL FieldScriptSupervisor_HasPostFunc(FieldScriptSupervisor *supervisor) {
-    return supervisor->postFunc != NULL;
+BOOL FieldScriptSupervisor_HasPostFunction(FieldScriptSupervisor *supervisor) {
+    return supervisor->postFunction != NULL;
 }
 
-u16 FieldScript_GetZoneIDFromGSys(GameSystem *gsys) {
+u16 FieldScript_GetZoneIDFromGSystem(GameSystem *gsys) {
     return PlayerState_GetZoneID(GSYS_GetPlayerState(gsys));
 }
 
@@ -322,8 +322,8 @@ GameEventReturnCode EventScriptCall_Callback(GameEvent *event, u32 *state, void 
         return FALSE;
     }
     ScriptWork_Free(work);
-    if (FieldScriptSupervisor_HasPostFunc(supervisor) == 1) {
-        FieldScriptSupervisor_CallPostFunc(supervisor, event);
+    if (FieldScriptSupervisor_HasPostFunction(supervisor) == 1) {
+        FieldScriptSupervisor_CallPostFunction(supervisor, event);
         FieldScriptSupervisor_Free(supervisor);
         return FALSE;
     }
@@ -341,7 +341,7 @@ GameEvent *EventScriptCall_CreateCore(GameSystem *gsys, HeapID heapId, u16 scrip
     data->supervisor = FieldScriptSupervisor_Create(4);
     data->work = ScriptWork_Create(4, gsys, event, scriptId, param, 0);
     ScriptWork_SetParentActor(data->work, actor);
-    zoneId = FieldScript_GetZoneIDFromGSys(gsys);
+    zoneId = FieldScript_GetZoneIDFromGSystem(gsys);
     ScriptWork_AddVM(data->work, zoneId, scriptId);
     return event;
 }
@@ -408,7 +408,7 @@ void FieldScript_Run(GameSystem *gsys, ScriptWork *work, u16 scriptId, u32 featu
         owned = ScriptWork_Create(4, gsys, NULL, scriptId, 0, featureLevel);
         work = owned;
     }
-    zoneId = FieldScript_GetZoneIDFromGSys(gsys);
+    zoneId = FieldScript_GetZoneIDFromGSystem(gsys);
     vm = FieldScript_CreateVM(4, work, zoneId, scriptId, featureLevel);
     while (VM_Run(vm) == 1) {
     }
@@ -428,7 +428,7 @@ u32 FieldScript_CallZoneInitCore(GameSystem *gsys, u32 unused, u32 mode, u32 fea
     result = 0;
     gameData = GSYS_GetGameData(gsys);
     eventData = GameData_GetEventData(gameData);
-    script = GetZoneInitScrPointer(eventData);
+    script = GetZoneInitScriptPointer(eventData);
     do {
         script = FieldScript_GetInitSCRID(script, mode, &scriptId);
         if (scriptId != 0xffff) {
@@ -464,7 +464,7 @@ GameEvent *FieldScript_CheckSceneChangeEvent(GameSystem *gsys, HeapID heapId) {
 
     gameData = GSYS_GetGameData(gsys);
     eventData = GameData_GetEventData(gameData);
-    scriptId = FieldScript_GetSceneChangeSCRID(gameData, GetZoneInitScrPointer(eventData), 1);
+    scriptId = FieldScript_GetSceneChangeSCRID(gameData, GetZoneInitScriptPointer(eventData), 1);
     if (scriptId == 0xffff) {
         return NULL;
     }
@@ -539,8 +539,8 @@ VM *FieldScript_CreateVM(HeapID heapId, ScriptWork *work, u16 zoneId, u16 script
     GameData *gameData;
     VM *vm;
     u16 fileId;
-    u16 msgArcId;
-    u16 msgFileNo;
+    u16 messageArcId;
+    u16 messageFileNumber;
     u32 scriptOffset;
     u32 reduced;
     u32 workSize;
@@ -559,16 +559,16 @@ VM *FieldScript_CreateVM(HeapID heapId, ScriptWork *work, u16 zoneId, u16 script
     param.workSize = workSize;
     param.commands = (const VMCommand *)EVCMD_TABLE;
     param.commandCount = EVCMD_MAX;
-    param.extraCommands = (const VMCommand *)GetCurrentScrPluginTable(gameData);
-    param.extraCommandCount = GetCurrentScrPluginCmdCount(gameData);
+    param.extraCommands = (const VMCommand *)GetCurrentScriptPluginTable(gameData);
+    param.extraCommandCount = GetCurrentScriptPluginCommandCount(gameData);
     param.extraCommandStart = 1000;
     vm = VM_Create(heapId, &param);
     VM_ChangeEnv(vm, env);
-    scriptOffset = FieldScript_ResolveSCRID(zoneId, scriptId, &fileId, &msgArcId, &msgFileNo);
+    scriptOffset = FieldScript_ResolveSCRID(zoneId, scriptId, &fileId, &messageArcId, &messageFileNumber);
     vm->scriptData = (u32)FieldScript_LoadData(fileId, heapId);
     workSize -= 0x41;
-    if (!reduced && msgFileNo != workSize) {
-        SetFieldScriptEnvMsgData(env, msgArcId, msgFileNo);
+    if (!reduced && messageFileNumber != workSize) {
+        SetFieldScriptEnvMessageData(env, messageArcId, messageFileNumber);
     }
     VM_LoadScript(vm, (void *)vm->scriptData);
     vm->pc += scriptOffset * 4;
@@ -586,7 +586,7 @@ void FieldScript_FreeVM(VM *vm) {
     VM_Free(vm);
 }
 
-u32 FieldScript_ResolveSCRID(u32 zoneId, u16 scriptId, u16 *fileId, u16 *msgArcId, u16 *msgFileNo) {
+u32 FieldScript_ResolveSCRID(u32 zoneId, u16 scriptId, u16 *fileId, u16 *messageArcId, u16 *messageFileNumber) {
     u32 i;
     u16 zoneScriptFile;
     u16 zoneTextFile;
@@ -597,8 +597,8 @@ u32 FieldScript_ResolveSCRID(u32 zoneId, u16 scriptId, u16 *fileId, u16 *msgArcI
         if (scriptId >= table[i].start) {
             GFL_ASSERT_MSG(scriptId <= table[i].end, "id=%d end=%d", scriptId, table[i].end);
             *fileId = table[i].fileId;
-            *msgArcId = table[i].msgArcId;
-            *msgFileNo = table[i].msgFileNo;
+            *messageArcId = table[i].messageArcId;
+            *messageFileNumber = table[i].messageFileNumber;
             return (u16)(scriptId - table[i].start);
         }
     }
@@ -606,13 +606,13 @@ u32 FieldScript_ResolveSCRID(u32 zoneId, u16 scriptId, u16 *fileId, u16 *msgArcI
         zoneScriptFile = ZoneData_GetScriptDatID(zoneId);
         zoneTextFile = ZoneData_GetTextDatID(zoneId);
         *fileId = zoneScriptFile;
-        *msgArcId = ARCID_SCRIPT_MESSAGE;
-        *msgFileNo = zoneTextFile;
+        *messageArcId = ARCID_SCRIPT_MESSAGE;
+        *messageFileNumber = zoneTextFile;
         return (u16)(scriptId - 1);
     }
     *fileId = SCRIPTS_GLOBAL_2000;
-    *msgArcId = ARCID_SCRIPT_MESSAGE;
-    *msgFileNo = SCRIPT_TEXT_GLOBAL_10520;
+    *messageArcId = ARCID_SCRIPT_MESSAGE;
+    *messageFileNumber = SCRIPT_TEXT_GLOBAL_10520;
     return 0;
 }
 

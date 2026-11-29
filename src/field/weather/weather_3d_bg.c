@@ -47,14 +47,14 @@ struct Field3DBg {
     Field3DBgQuad quad;
 };
 
-static void Field3DBG_LoadTexture(Field3DBgTex *tex, ArcTool *arc, const Field3DBgRes *res, u32 heapId);
+static void Field3DBG_LoadTexture(Field3DBgTex *tex, ArcTool *arc, const Field3DBgResource *res, u32 heapId);
 static void Field3DBG_FreeTexture(Field3DBgTex *tex);
 static void Field3DBG_ReleaseTextureVram(Field3DBgTex *tex);
 static u8 Field3DBG_IsTextureLoaded(Field3DBgTex *tex);
-static void Field3DBG_CalcQuadGeometry(Field3DBgQuad *quad, const Field3DBg *bg, Field3DBgTex *tex,
-                                       const MtxFx44 *proj);
+static void Field3DBG_CalculationQuadGeometry(Field3DBgQuad *quad, const Field3DBg *bg, Field3DBgTex *tex,
+                                              const MtxFx44 *proj);
 static void Field3DBG_DrawQuad(const Field3DBgQuad *quad);
-static void Field3DBG_SetPolygonAttr(Field3DBg *bg);
+static void Field3DBG_SetPolygonAttribute(Field3DBg *bg);
 static void Field3DBG_SetTextureParams(const Field3DBg *bg);
 
 Field3DBg *Field3DBG_CreateBillboard(const Field3DBgInit *init, u32 heapId) {
@@ -86,8 +86,8 @@ void Field3DBG_DrawBillboard(Field3DBg *bg) {
         G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
         G3_Identity();
         G3_PushMtx();
-        Field3DBG_CalcQuadGeometry(&bg->quad, bg, &bg->tex, &proj);
-        Field3DBG_SetPolygonAttr(bg);
+        Field3DBG_CalculationQuadGeometry(&bg->quad, bg, &bg->tex, &proj);
+        Field3DBG_SetPolygonAttribute(bg);
         Field3DBG_SetTextureParams(bg);
         Field3DBG_DrawQuad(&bg->quad);
         G3_PopMtx(1);
@@ -106,7 +106,7 @@ void Field3DBG_FreeBillboardTexture(Field3DBg *bg) {
     }
 }
 
-void Field3DBG_LoadBillboardTexture(Field3DBg *bg, ArcTool *arc, const Field3DBgRes *res, u32 heapId) {
+void Field3DBG_LoadBillboardTexture(Field3DBg *bg, ArcTool *arc, const Field3DBgResource *res, u32 heapId) {
     if (Field3DBG_IsTextureLoaded(&bg->tex)) {
         Field3DBG_FreeTexture(&bg->tex);
     }
@@ -141,7 +141,7 @@ void Field3DBG_SetBillboardScaleY(Field3DBg *bg, fx32 scaleY) {
     bg->scaleY = scaleY;
 }
 
-static void Field3DBG_LoadTexture(Field3DBgTex *tex, ArcTool *arc, const Field3DBgRes *res, u32 heapId) {
+static void Field3DBG_LoadTexture(Field3DBgTex *tex, ArcTool *arc, const Field3DBgResource *res, u32 heapId) {
     tex->texParams[0] = res->texParams[0];
     tex->texParams[1] = res->texParams[1];
     tex->texParams[2] = res->texParams[2];
@@ -173,8 +173,8 @@ static u8 Field3DBG_IsTextureLoaded(Field3DBgTex *tex) {
     return tex->loaded;
 }
 
-static void Field3DBG_CalcQuadGeometry(Field3DBgQuad *quad, const Field3DBg *bg, Field3DBgTex *tex,
-                                       const MtxFx44 *proj) {
+static void Field3DBG_CalculationQuadGeometry(Field3DBgQuad *quad, const Field3DBg *bg, Field3DBgTex *tex,
+                                              const MtxFx44 *proj) {
     MtxFx33 scaling;
     fx32 u;
     fx32 v;
@@ -226,7 +226,7 @@ static void Field3DBG_DrawQuad(const Field3DBgQuad *quad) {
     G3_End();
 }
 
-static void Field3DBG_SetPolygonAttr(Field3DBg *bg) {
+static void Field3DBG_SetPolygonAttribute(Field3DBg *bg) {
     G3_MaterialColorDiffAmb(0x7fff, 0x7fff, TRUE);
     G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_BACK, bg->polygonId, bg->alpha,
                    GX_POLYGON_ATTR_MISC_FOG);

@@ -289,7 +289,7 @@ static void FunfestMissionPeople_PlaceActors(GameSystem *gsys, FesMissionWork *w
     npc.direction = 1;
     npc.scrId = mission->info.target + 0x2a22;
     for (i = 0; i < work->actorCount; i++) {
-        MMSys *mmSys = GameData_GetMMSys(gameData);
+        MMSys *mmSystem = GameData_GetMMSys(gameData);
         const ZoneBGEntity *place = &work->places[work->placeIndex[i]];
 
         if (zone->removed[i] == FALSE) {
@@ -308,7 +308,7 @@ static void FunfestMissionPeople_PlaceActors(GameSystem *gsys, FesMissionWork *w
             npc.userParam0 = work->params[i][0];
             npc.userParam1 = work->params[i][1];
             npc.userParam2 = work->params[i][2];
-            work->actors[i] = CreateNewActorByEntityNoWKOBJCODE(mmSys, &npc, zoneId);
+            work->actors[i] = CreateNewActorByEntityNoWKOBJCODE(mmSystem, &npc, zoneId);
             SetActorMovementFlag(work->actors[i], 0x100000);
         }
     }

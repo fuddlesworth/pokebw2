@@ -201,7 +201,7 @@ GameEvent *EventGameClear_Create(GameSystem *gsys, u32 repeat) {
     work->counter = 0;
     work->ov295Param.gsys = gsys;
     work->ov295Param.repeat = repeat;
-    EncountSave_SpawnPendingEntries(gameData);
+    EncounterSave_SpawnPendingEntries(gameData);
     SetGameClearGameData(work);
     SetGameClearStaffRollParam(work);
     work->unovaLinkParam.gameData = gameData;

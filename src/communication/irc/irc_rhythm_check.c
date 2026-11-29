@@ -206,7 +206,7 @@ typedef struct {
 typedef struct {
     BmpWin *window;
     PrintWindow printWindow;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     u16 color;
 } IrcRhythmWindow;
 
@@ -735,7 +735,7 @@ static void IrcRhythmWindow_Init(IrcRhythmWindow *win, u8 bg, u8 x, u8 y, u8 wid
     MI_CpuFill8(win, 0, sizeof(IrcRhythmWindow));
     win->color = 15;
     win->window = BmpWin_CreateDynamic(bg, x, y, width, height, palette, TRUE);
-    win->strbuf = GFL_StrBufCreate(255, heapId);
+    win->stringBuffer = GFL_StrBufCreate(255, heapId);
     PrintWindow_Init(&win->printWindow, win->window);
     IrcRhythmWindow_Clear(win);
     BmpWin_TransferNow(win->window);
@@ -746,14 +746,14 @@ static void IrcRhythmWindow_InitWithColor(IrcRhythmWindow *win, u8 bg, u8 x, u8 
     MI_CpuFill8(win, 0, sizeof(IrcRhythmWindow));
     win->color = color;
     win->window = BmpWin_CreateDynamic(bg, x, y, width, height, palette, fromEnd);
-    win->strbuf = GFL_StrBufCreate(255, heapId);
+    win->stringBuffer = GFL_StrBufCreate(255, heapId);
     PrintWindow_Init(&win->printWindow, win->window);
     GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
     BmpWin_TransferNow(win->window);
 }
 
 static void IrcRhythmWindow_Free(IrcRhythmWindow *win) {
-    GFL_StrBufFree(win->strbuf);
+    GFL_StrBufFree(win->stringBuffer);
     BmpWin_Free(win->window);
     MI_CpuFill8(win, 0, sizeof(IrcRhythmWindow));
 }
@@ -769,8 +769,8 @@ static void IrcRhythmWindow_PrintMsg(IrcRhythmWindow *win, IrcRhythmText *text, 
     Font *font = IrcRhythmText_GetFont(text);
 
     GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
-    GFL_MsgDataLoadStrbuf(msgData, msgId, win->strbuf);
-    PrintWindow_PrintNoColor(&win->printWindow, queue, x, y, win->strbuf, font);
+    GFL_MsgDataLoadStrbuf(msgData, msgId, win->stringBuffer);
+    PrintWindow_PrintNoColor(&win->printWindow, queue, x, y, win->stringBuffer, font);
 }
 
 static void IrcRhythmWindow_PrintMsgCentered(IrcRhythmWindow *win, IrcRhythmText *text, u32 msgId) {
@@ -785,12 +785,12 @@ static void IrcRhythmWindow_PrintMsgCenteredColor(IrcRhythmWindow *win, IrcRhyth
     u16 y;
 
     GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
-    GFL_MsgDataLoadStrbuf(msgData, msgId, win->strbuf);
+    GFL_MsgDataLoadStrbuf(msgData, msgId, win->stringBuffer);
     x = BmpWin_GetSizeX(win->window) * 4;
     y = BmpWin_GetSizeY(win->window) * 4;
-    x -= (u16)(GFL_FontGetBlockWidth(win->strbuf, font, 0) / 2);
-    y -= (u16)(GFL_FontGetBlockHeight(win->strbuf, font) / 2);
-    PrintWindow_Print(&win->printWindow, queue, x, y, win->strbuf, font, color);
+    x -= (u16)(GFL_FontGetBlockWidth(win->stringBuffer, font, 0) / 2);
+    y -= (u16)(GFL_FontGetBlockHeight(win->stringBuffer, font) / 2);
+    PrintWindow_Print(&win->printWindow, queue, x, y, win->stringBuffer, font, color);
 }
 
 static void IrcRhythmWindow_PrintMsgPlayer(IrcRhythmWindow *win, IrcRhythmText *text, u32 msgId,
@@ -806,11 +806,11 @@ static void IrcRhythmWindow_PrintMsgPlayer(IrcRhythmWindow *win, IrcRhythmText *
     msgData = IrcRhythmText_GetMsgData(text);
     copyVarForText(wordSet, 0, &other->trainer);
     format = GFL_MsgDataLoadStrbufNew(msgData, msgId);
-    GFL_WordSetFormatStrbuf(wordSet, win->strbuf, format);
+    GFL_WordSetFormatStrbuf(wordSet, win->stringBuffer, format);
     GFL_StrBufFree(format);
     queue = IrcRhythmText_GetQueue(text);
     font = IrcRhythmText_GetFont(text);
-    PrintWindow_PrintNoColor(&win->printWindow, queue, x, y, win->strbuf, font);
+    PrintWindow_PrintNoColor(&win->printWindow, queue, x, y, win->stringBuffer, font);
 }
 
 static void IrcRhythmWindow_Clear(IrcRhythmWindow *win) {

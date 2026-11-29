@@ -36,7 +36,7 @@ typedef struct {
 
 typedef struct {
     u16 heapId;
-    ISS3DSoundSys *soundSys;
+    ISS3DSoundSys *soundSystem;
     FieldSoundEmitter *emitters[TRAIN_COUNT];
     s32 waits[TRAIN_COUNT];
     s32 waitMin[TRAIN_COUNT];
@@ -70,7 +70,7 @@ void TubelineBridge_Setup(Field *field) {
     work = Field_AllocGimmickWorkBlock(field, 0, heapId, sizeof(GimmickWork));
     TubelineBridge_Init(work, field);
     TubelineBridge_LoadFrames(work, field);
-    ISS3DSoundSys_ReqChangeMasterVolume(work->soundSys, 127);
+    ISS3DSoundSys_ReqChangeMasterVolume(work->soundSystem, 127);
 }
 
 void TubelineBridge_End(Field *field) {
@@ -78,7 +78,7 @@ void TubelineBridge_End(Field *field) {
     GimmickWork *work;
 
     work = Field_GetGimmickWorkBlock(field, 0);
-    ISS3DSoundSys_ReqChangeMasterVolume(work->soundSys, 0);
+    ISS3DSoundSys_ReqChangeMasterVolume(work->soundSystem, 0);
     TubelineBridge_SaveFrames(work, field);
     for (i = 0; i < TRAIN_COUNT; i++) {
         FieldSoundEmitter_Free(work->emitters[i]);
@@ -97,7 +97,7 @@ void TubelineBridge_Update(Field *field) {
     camera = FieldCamera_GetG3DCamera(Field_GetCameraSystem(field));
     GFL_G3DCameraGetLookatPos(camera, &pos);
     GFL_G3DCameraGetLookatTarget(camera, &target);
-    ISS3DSoundSys_SetListener(work->soundSys, &pos, &target);
+    ISS3DSoundSys_SetListener(work->soundSystem, &pos, &target);
     for (i = 0; i < TRAIN_COUNT; i++) {
         if (work->waits[i] > 0) {
             if (--work->waits[i] <= 0) {
@@ -119,7 +119,7 @@ static void TubelineBridge_Init(GimmickWork *work, Field *field) {
     heapId = Field_GetHeapID(field);
     system = Field_GetExpObjSystem(field);
     work->heapId = heapId;
-    work->soundSys = ISS_Get3DSoundSys(GameSystem_GetISS(Field_GetGameSystem(field)));
+    work->soundSystem = ISS_Get3DSoundSys(GameSystem_GetISS(Field_GetGameSystem(field)));
 
     params = GFL_ArcSysReadHeapNew(ARCID_TUBELINE_BRIDGE, 1, heapId);
     emitter = FieldSoundEmitter_CreateAndSet(field, FieldExpObj_GetActorMatrixPtr(system, 0, 0), 8,

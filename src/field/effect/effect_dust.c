@@ -9,7 +9,7 @@
 
 typedef struct {
     FieldEffects *effects;
-    u16 resGroup;
+    u16 resourceGroup;
 } FieldEffectSmoke;
 
 // What a puff starts from
@@ -24,20 +24,20 @@ typedef struct {
     u16 objIdx;
 } SmokeTask;
 
-static void FldeffDust_LoadResource(FieldEffectSmoke *smoke);
-static void FldeffDust_FreeResource(FieldEffectSmoke *smoke);
-static void FldeffDust_Init(FieldEffectTask *task, void *work);
-static void FldeffDust_Exit(FieldEffectTask *task, void *work);
-static void FldeffDust_Update(FieldEffectTask *task, void *work);
-static void FldeffDust_Draw(FieldEffectTask *task, void *work);
+static void FieldEffectDust_LoadResource(FieldEffectSmoke *smoke);
+static void FieldEffectDust_FreeResource(FieldEffectSmoke *smoke);
+static void FieldEffectDust_Init(FieldEffectTask *task, void *work);
+static void FieldEffectDust_Exit(FieldEffectTask *task, void *work);
+static void FieldEffectDust_Update(FieldEffectTask *task, void *work);
+static void FieldEffectDust_Draw(FieldEffectTask *task, void *work);
 
 // clang-format off
 static const FieldEffectTaskVTable SMOKE_TASK_VTABLE = {
     sizeof(SmokeTask),
-    FldeffDust_Init,
-    FldeffDust_Exit,
-    FldeffDust_Update,
-    FldeffDust_Draw,
+    FieldEffectDust_Init,
+    FieldEffectDust_Exit,
+    FieldEffectDust_Update,
+    FieldEffectDust_Draw,
 };
 
 // clang-format on
@@ -46,83 +46,83 @@ void *playSmokeEffect(FieldEffects *effects, HeapID heapId) {
     FieldEffectSmoke *smoke = GFL_HeapAllocate(heapId, sizeof(FieldEffectSmoke), TRUE, "fldeff_kemuri.c", 82);
 
     smoke->effects = effects;
-    FldeffDust_LoadResource(smoke);
+    FieldEffectDust_LoadResource(smoke);
     return smoke;
 }
 
 void freeSmokeEffect(FieldEffects *effects, void *data) {
-    FldeffDust_FreeResource(data);
+    FieldEffectDust_FreeResource(data);
     GFL_HeapFree(data);
 }
 
-static void FldeffDust_LoadResource(FieldEffectSmoke *smoke) {
-    FieldG3DObjResRequest request;
+static void FieldEffectDust_LoadResource(FieldEffectSmoke *smoke) {
+    FieldG3DObjResourceRequest request;
     FieldG3DObjSystem *objSys = FieldEffects_GetFieldMapData(smoke->effects);
     ArcTool *arc = FieldEffects_GetArc(smoke->effects);
 
-    FieldG3DObjResRequest_Clear(&request);
-    FieldG3DObjResRequest_SetModel(&request, arc, 48);
-    FieldG3DObjResRequest_SetAnmArc(&request, arc);
-    FieldG3DObjResRequest_AddAnm(&request, 100);
-    smoke->resGroup = FieldG3DObjSystem_AddResGroup(objSys, &request, FALSE);
+    FieldG3DObjResourceRequest_Clear(&request);
+    FieldG3DObjResourceRequest_SetModel(&request, arc, 48);
+    FieldG3DObjResourceRequest_SetAnimArc(&request, arc);
+    FieldG3DObjResourceRequest_AddAnim(&request, 100);
+    smoke->resourceGroup = FieldG3DObjSystem_AddResourceGroup(objSys, &request, FALSE);
 }
 
-static void FldeffDust_FreeResource(FieldEffectSmoke *smoke) {
-    FieldG3DObjSystem_FreeResGroup(FieldEffects_GetFieldMapData(smoke->effects), smoke->resGroup);
+static void FieldEffectDust_FreeResource(FieldEffectSmoke *smoke) {
+    FieldG3DObjSystem_FreeResourceGroup(FieldEffects_GetFieldMapData(smoke->effects), smoke->resourceGroup);
 }
 
 // A puff of dust under the actor
-void FldeffDust_Start(FieldActor *actor, FieldEffects *effects) {
+void FieldEffectDust_Start(FieldActor *actor, FieldEffects *effects) {
     VecFx32 pos;
     SmokeTaskParams params;
 
     CopyActorWPos(actor, &pos);
     pos.y += FX32_ONE;
     pos.z += FX32_CONST(6);
-    params.smoke = FieldEffects_GetHandleData(effects, FLDEFF_DUST);
+    params.smoke = FieldEffects_GetHandleData(effects, FIELD_EFFECT_DUST);
     params.pos = pos;
     FieldEffects_TCBCreate(effects, &SMOKE_TASK_VTABLE, NULL, 0, &params, 0);
 }
 
 // A puff of dust in front of the actor
-void FldeffDust_StartFacing(FieldActor *actor, FieldEffects *effects) {
+void FieldEffectDust_StartFacing(FieldActor *actor, FieldEffects *effects) {
     VecFx32 pos;
     SmokeTaskParams params;
-    u16 angle = FldActSys_GetCameraAngle(GetActorMModelSystem(actor));
+    u16 angle = FieldActorSystem_GetCameraAngle(GetActorMModelSystem(actor));
 
     CopyActorWPos(actor, &pos);
     pos.y += FX32_ONE;
     pos.z += FX_Mul(FX_CosIdx(angle), FX32_CONST(6));
     pos.x += FX_Mul(FX_SinIdx(angle), FX32_CONST(6));
-    params.smoke = FieldEffects_GetHandleData(effects, FLDEFF_DUST);
+    params.smoke = FieldEffects_GetHandleData(effects, FIELD_EFFECT_DUST);
     params.pos = pos;
     FieldEffects_TCBCreate(effects, &SMOKE_TASK_VTABLE, NULL, 0, &params, 0);
 }
 
-static void FldeffDust_Init(FieldEffectTask *task, void *work) {
+static void FieldEffectDust_Init(FieldEffectTask *task, void *work) {
     SmokeTask *smokeTask = work;
     SmokeTaskParams *params = FieldEffects_GetObjectParam(task);
 
     smokeTask->smoke = params->smoke;
     smokeTask->objSys = FieldEffects_GetFieldMapData(smokeTask->smoke->effects);
-    FieldEffects_SetObjectPos(task, &params->pos);
-    smokeTask->objIdx = FieldG3DObjSystem_AddObj(smokeTask->objSys, smokeTask->smoke->resGroup, 0, &params->pos);
+    FieldEffects_SetObjectPosition(task, &params->pos);
+    smokeTask->objIdx = FieldG3DObjSystem_AddObj(smokeTask->objSys, smokeTask->smoke->resourceGroup, 0, &params->pos);
 }
 
-static void FldeffDust_Exit(FieldEffectTask *task, void *work) {
+static void FieldEffectDust_Exit(FieldEffectTask *task, void *work) {
     SmokeTask *smokeTask = work;
 
     FieldG3DObjSystem_FreeObj(smokeTask->objSys, smokeTask->objIdx);
 }
 
 // End when the animation does
-static void FldeffDust_Update(FieldEffectTask *task, void *work) {
+static void FieldEffectDust_Update(FieldEffectTask *task, void *work) {
     SmokeTask *smokeTask = work;
 
-    if (!FieldG3DObjSystem_StepObjAnm(smokeTask->objSys, smokeTask->objIdx, FX32_ONE)) {
+    if (!FieldG3DObjSystem_StepObjAnim(smokeTask->objSys, smokeTask->objIdx, FX32_ONE)) {
         FieldEffects_DeleteObject(task);
     }
 }
 
-static void FldeffDust_Draw(FieldEffectTask *task, void *work) {
+static void FieldEffectDust_Draw(FieldEffectTask *task, void *work) {
 }

@@ -11,7 +11,7 @@ struct FieldScriptSupervisor {
     u8 vmCount;
     u8 padding;
     VM *vms[3];
-    void (*postFunc)(GameEvent *event, void *arg);
+    void (*postFunction)(GameEvent *event, void *arg);
     void *postArg;
     u32 unk18;
 };
@@ -27,8 +27,8 @@ VM *FieldScriptSupervisor_GetVM(FieldScriptSupervisor *supervisor, int index);
 void FieldScript_FreeVM(VM *vm);
 void FieldScriptTerminator_ReplaceEvent(GameEvent *event, void *arg);
 void FieldScriptSupervisor_SetPostEvent(FieldScriptSupervisor *supervisor, GameEvent *event);
-void FieldScriptSupervisor_CallPostFunc(FieldScriptSupervisor *supervisor, GameEvent *event);
-BOOL FieldScriptSupervisor_HasPostFunc(FieldScriptSupervisor *supervisor);
-u16 FieldScript_GetZoneIDFromGSys(GameSystem *gsys);
+void FieldScriptSupervisor_CallPostFunction(FieldScriptSupervisor *supervisor, GameEvent *event);
+BOOL FieldScriptSupervisor_HasPostFunction(FieldScriptSupervisor *supervisor);
+u16 FieldScript_GetZoneIDFromGSystem(GameSystem *gsys);
 
 #endif // POKEBW2_FIELD_SCRIPT_SCRIPT_SUPERVISOR_H

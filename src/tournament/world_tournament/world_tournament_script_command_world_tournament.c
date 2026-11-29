@@ -202,10 +202,10 @@ static BOOL Scrcmd_Wbt_SetTournamentNameWord(VM *vm, FieldScriptEnv *env) {
     WbtSystem *sys = WbtCmd_GetSystem(env);
     u8 index = VM_Read8(vm);
     u16 tournament = ScriptReadAny(vm, env);
-    StrBuf *strbuf = ScriptWork_GetAltStrBuf(work);
+    StrBuf *stringBuffer = ScriptWork_GetAltStrBuf(work);
 
-    WbtSystem_LoadTournamentName(sys, tournament, strbuf);
-    GFL_WordSetSetStrbuf(wordSet, index, strbuf, 2, 1, 2);
+    WbtSystem_LoadTournamentName(sys, tournament, stringBuffer);
+    GFL_WordSetSetStrbuf(wordSet, index, stringBuffer, 2, 1, 2);
     return FALSE;
 }
 

@@ -21,48 +21,48 @@
 typedef struct {
     u32 seq;
     s32 volume;
-} Plugin14SeqFadeOut;
+} Plugin14SequenceFadeOut;
 
-static BOOL Scrcmd_Plugin14_ShowGC6Model(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Plugin14_ShowGC6Model(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
     GimmickGC6_ShowModel01(gsys, VM_Read16(vm));
     return FALSE;
 }
 
-static BOOL Scrcmd_Plugin14_PlayGC6Model(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Plugin14_PlayGC6Model(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
     GimmickGC6_PlayModel01(gsys, VM_Read16(vm));
     return FALSE;
 }
 
-static BOOL Scrcmd_Plugin14_StartActorHover(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Plugin14_StartActorHover(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
     GimmickGC6_CallStartHover(gsys, VM_Read16(vm));
     return FALSE;
 }
 
-static BOOL Scrcmd_Plugin14_PlayGC6Model23(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Plugin14_PlayGC6Model23(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
     GimmickGC6_PlayModel23(gsys, ScriptReadAny(vm, env) == TRUE);
     return FALSE;
 }
 
-static BOOL Scrcmd_Plugin14_HideGC6Model3(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Plugin14_HideGC6Model3(VM *vm, FieldScriptEnv *env) {
     GimmickGC6_HideModel3(FieldScriptEnv_GetGameSystem(env));
     return FALSE;
 }
 
 // Moves an actor by whole units along x and z
-static BOOL Scrcmd_Plugin14_ShiftActor(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Plugin14_ShiftActor(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     u32 actorId = ScriptReadAny(vm, env);
     s16 dx = ScriptReadAny(vm, env);
     s16 dz = ScriptReadAny(vm, env);
-    FieldActor *actor = FindFieldActor(GetScrEnvActorSys(env), actorId);
+    FieldActor *actor = FindFieldActor(GetScriptEnvActorSystem(env), actorId);
 
     if (actor == NULL) {
         return FALSE;
@@ -72,12 +72,12 @@ static BOOL Scrcmd_Plugin14_ShiftActor(VM *vm, FieldScriptEnv *env) {
         CopyActorWPos(actor, &pos);
         pos.x += dx * FX32_ONE;
         pos.z += dz * FX32_ONE;
-        SetActorWPosValue(actor, &pos);
+        SetActorWPositionValue(actor, &pos);
     }
     return FALSE;
 }
 
-static BOOL Scrcmd_Plugin14_ResetLCDToBlack(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Plugin14_ResetLCDToBlack(VM *vm, FieldScriptEnv *env) {
     Field *field = GSYS_GetField(FieldScriptEnv_GetGameSystem(env));
     u32 enabledA = GFL_BGSysGetEnabledBGsA();
     u32 enabledB = GFL_BGSysGetEnabledBGsB();
@@ -93,27 +93,27 @@ static BOOL Scrcmd_Plugin14_ResetLCDToBlack(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_Plugin14_StartAspertiaSeasonAnimations(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Plugin14_StartAspertiaSeasonAnimations(VM *vm, FieldScriptEnv *env) {
     AspertiaCity_PlaySeasonModel(FieldScriptEnv_GetGameSystem(env));
     return FALSE;
 }
 
-static BOOL Scrcmd_Plugin14_StartLeagueCenterAnimations(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Plugin14_StartLeagueCenterAnimations(VM *vm, FieldScriptEnv *env) {
     LeagueCenter_PlayModel(FieldScriptEnv_GetGameSystem(env));
     return FALSE;
 }
 
-static BOOL Plugin14_SeqFadeOutTask(void *data);
+static BOOL Plugin14_SequenceFadeOutTask(void *data);
 
 // Fades a sound sequence out and stops it
-static BOOL Scrcmd_Plugin14_FadeOutSeq(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Plugin14_FadeOutSequence(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     Field *field = GSYS_GetField(FieldScriptEnv_GetGameSystem(env));
     HeapID heapId = Field_GetHeapID(field);
     u16 seq = ScriptReadAny(vm, env);
     FieldTaskManager *mgr = Field_GetTaskManager(field);
-    FieldTask *task = FieldTask_Create(heapId, sizeof(Plugin14SeqFadeOut), Plugin14_SeqFadeOutTask);
-    Plugin14SeqFadeOut *fade = FieldTask_GetData(task);
+    FieldTask *task = FieldTask_Create(heapId, sizeof(Plugin14SequenceFadeOut), Plugin14_SequenceFadeOutTask);
+    Plugin14SequenceFadeOut *fade = FieldTask_GetData(task);
 
     fade->seq = seq;
     fade->volume = 127;
@@ -121,8 +121,8 @@ static BOOL Scrcmd_Plugin14_FadeOutSeq(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Plugin14_SeqFadeOutTask(void *data) {
-    Plugin14SeqFadeOut *fade = data;
+static BOOL Plugin14_SequenceFadeOutTask(void *data) {
+    Plugin14SequenceFadeOut *fade = data;
     s32 volume = fade->volume - 2;
 
     fade->volume = volume;
@@ -134,12 +134,12 @@ static BOOL Plugin14_SeqFadeOutTask(void *data) {
     return FALSE;
 }
 
-static BOOL Scrcmd_Plugin14_LoadAspertiaBG3Picture(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Plugin14_LoadAspertiaBG3Picture(VM *vm, FieldScriptEnv *env) {
     AspertiaCity_RequestBG(FieldScriptEnv_GetGameSystem(env));
     return FALSE;
 }
 
-static BOOL Scrcmd_Plugin14_CallDT9ReleaseEvent(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Plugin14_CallDT9ReleaseEvent(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameEvent *event = GimmickDT9_CreateReleaseEvent(FieldScriptEnv_GetGameSystem(env));
 
@@ -150,7 +150,7 @@ static BOOL Scrcmd_Plugin14_CallDT9ReleaseEvent(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-static BOOL Scrcmd_Plugin14_CallDT9ThrowEvent(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Plugin14_CallDT9ThrowEvent(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     Field *field = GSYS_GetField(gsys);
@@ -179,7 +179,7 @@ static BOOL Scrcmd_Plugin14_CallDT9ThrowEvent(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-static BOOL Scrcmd_Plugin14_PlayDT9Thrown(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Plugin14_PlayDT9Thrown(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     u16 x = ScriptReadAny(vm, env);
     u16 y = ScriptReadAny(vm, env);
@@ -193,7 +193,7 @@ static BOOL Scrcmd_Plugin14_PlayDT9Thrown(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_Plugin14_CallDT9WaitThrownDoneEvent(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Plugin14_CallDT9WaitThrownDoneEvent(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameEvent *event = GimmickDT9_CreateWaitThrownDoneEvent(FieldScriptEnv_GetGameSystem(env));
 
@@ -204,7 +204,7 @@ static BOOL Scrcmd_Plugin14_CallDT9WaitThrownDoneEvent(VM *vm, FieldScriptEnv *e
     return TRUE;
 }
 
-static BOOL Scrcmd_Plugin14_CallDT9WaitFifthFrameEvent(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Plugin14_CallDT9WaitFifthFrameEvent(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameEvent *event = GimmickDT9_CreateWaitFifthFrameEvent(FieldScriptEnv_GetGameSystem(env));
 
@@ -216,22 +216,22 @@ static BOOL Scrcmd_Plugin14_CallDT9WaitFifthFrameEvent(VM *vm, FieldScriptEnv *e
 }
 
 const FieldScriptCommand PLUGIN_14_SCRIPT_COMMANDS[] = {
-    Scrcmd_Plugin14_StartAspertiaSeasonAnimations,
-    Scrcmd_Plugin14_ShowGC6Model,
-    Scrcmd_Plugin14_PlayGC6Model,
-    Scrcmd_Plugin14_StartActorHover,
-    Scrcmd_Plugin14_PlayGC6Model23,
-    Scrcmd_Plugin14_HideGC6Model3,
-    Scrcmd_Plugin14_ShiftActor,
-    Scrcmd_Plugin14_ResetLCDToBlack,
+    ScriptCommand_Plugin14_StartAspertiaSeasonAnimations,
+    ScriptCommand_Plugin14_ShowGC6Model,
+    ScriptCommand_Plugin14_PlayGC6Model,
+    ScriptCommand_Plugin14_StartActorHover,
+    ScriptCommand_Plugin14_PlayGC6Model23,
+    ScriptCommand_Plugin14_HideGC6Model3,
+    ScriptCommand_Plugin14_ShiftActor,
+    ScriptCommand_Plugin14_ResetLCDToBlack,
     NULL,
-    Scrcmd_Plugin14_StartLeagueCenterAnimations,
-    Scrcmd_Plugin14_FadeOutSeq,
-    Scrcmd_Plugin14_LoadAspertiaBG3Picture,
-    Scrcmd_Plugin14_CallDT9ReleaseEvent,
-    Scrcmd_Plugin14_CallDT9ThrowEvent,
-    Scrcmd_Plugin14_PlayDT9Thrown,
-    Scrcmd_Plugin14_CallDT9WaitThrownDoneEvent,
-    Scrcmd_Plugin14_CallDT9WaitFifthFrameEvent,
+    ScriptCommand_Plugin14_StartLeagueCenterAnimations,
+    ScriptCommand_Plugin14_FadeOutSequence,
+    ScriptCommand_Plugin14_LoadAspertiaBG3Picture,
+    ScriptCommand_Plugin14_CallDT9ReleaseEvent,
+    ScriptCommand_Plugin14_CallDT9ThrowEvent,
+    ScriptCommand_Plugin14_PlayDT9Thrown,
+    ScriptCommand_Plugin14_CallDT9WaitThrownDoneEvent,
+    ScriptCommand_Plugin14_CallDT9WaitFifthFrameEvent,
     (FieldScriptCommand)0xFFFFFFFF,
 };

@@ -1187,19 +1187,19 @@ static void PokedexHabitat_SeqAward(PokedexHabitatWork *wk) {
     switch (wk->step) {
     case AWARD_STEP_AREA_MESSAGE:
         if (wk->award == AWARD_AREA) {
-            StrBuf *strbuf;
+            StrBuf *stringBuffer;
             StrBuf *format;
 
             area = PokedexHabitat_GetArea(wk);
             loadLocationNameToStrbuf(wk->wordSet, 0, ZoneData_GetPlaceNameID(PokedexHabitat_GetArea(wk)->zone));
-            strbuf = GFL_StrBufCreate(0x100, HEAPID_POKEDEX_HABITAT);
+            stringBuffer = GFL_StrBufCreate(0x100, HEAPID_POKEDEX_HABITAT);
             format = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexHabitat_Text_YouveRegisteredEveryPokemon);
-            GFL_WordSetFormatStrbuf(wk->wordSet, strbuf, format);
+            GFL_WordSetFormatStrbuf(wk->wordSet, stringBuffer, format);
             PokedexHabitatSave_SetCaughtMessageShown(wk->habitat);
             PokedexHabitatGraphic_CreateMessageWindow(&wk->graphic, 10, 5);
-            PokedexHabitatGraphic_StartMessage(strbuf, &wk->graphic);
+            PokedexHabitatGraphic_StartMessage(stringBuffer, &wk->graphic);
             GFL_StrBufFree(format);
-            GFL_StrBufFree(strbuf);
+            GFL_StrBufFree(stringBuffer);
             GFL_SndBGMPush();
             GFL_SndBGMPlay(SEQ_ME_ZUKAN_01, 0xffff);
             PokedexHabitatSave_SetHabitatFlag(wk->habitat, PokedexHabitat_GetHabitatIndex(area->zone));
@@ -1287,20 +1287,20 @@ enum {
 
 // The message of the first stamp of each kind
 static void PokedexHabitat_SeqAllComplete(PokedexHabitatWork *wk) {
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
 
     switch (wk->step) {
     case ALL_COMPLETE_STEP_PRINT:
         if (wk->award == AWARD_CAUGHT) {
-            strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexHabitat_Text_WhenAllPokemonHabitat_2);
+            stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexHabitat_Text_WhenAllPokemonHabitat_2);
             PokedexHabitatSave_SetCaughtMessageShown(wk->habitat);
         } else {
-            strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexHabitat_Text_WhenAllPokemonHabitat);
+            stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexHabitat_Text_WhenAllPokemonHabitat);
             PokedexHabitatSave_SetSeenMessageShown(wk->habitat);
         }
         PokedexHabitatGraphic_CreateMessageWindow(&wk->graphic, 8, 9);
-        PokedexHabitatGraphic_StartMessage(strbuf, &wk->graphic);
-        GFL_StrBufFree(strbuf);
+        PokedexHabitatGraphic_StartMessage(stringBuffer, &wk->graphic);
+        GFL_StrBufFree(stringBuffer);
         wk->step++;
         break;
     case ALL_COMPLETE_STEP_WAIT:
@@ -1325,7 +1325,7 @@ static void PokedexHabitat_PrintHabitat(PokedexHabitatWork *wk) {
     PokedexHabitatArea *area = PokedexHabitat_GetArea(wk);
     u16 placeName = ZoneData_GetPlaceNameID(area->zone);
     u32 message;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     StrBuf *format;
 
     if (wk->empty == FALSE) {
@@ -1337,12 +1337,13 @@ static void PokedexHabitat_PrintHabitat(PokedexHabitatWork *wk) {
         message += wk->season + 1;
     }
     loadLocationNameToStrbuf(wk->wordSet, 0, placeName);
-    strbuf = GFL_StrBufCreate(0x100, HEAPID_POKEDEX_HABITAT);
+    stringBuffer = GFL_StrBufCreate(0x100, HEAPID_POKEDEX_HABITAT);
     format = GFL_MsgDataLoadStrbufNew(wk->msgData, message);
-    GFL_WordSetFormatStrbuf(wk->wordSet, strbuf, format);
-    PokedexHabitatGraphic_Print(POKEDEX_HABITAT_WIN_MAIN, strbuf, &wk->graphic, 12, 4, 240, 32, PRINT_COLOR(1, 2, 15));
+    GFL_WordSetFormatStrbuf(wk->wordSet, stringBuffer, format);
+    PokedexHabitatGraphic_Print(POKEDEX_HABITAT_WIN_MAIN, stringBuffer, &wk->graphic, 12, 4, 240, 32,
+                                PRINT_COLOR(1, 2, 15));
     GFL_StrBufFree(format);
-    GFL_StrBufFree(strbuf);
+    GFL_StrBufFree(stringBuffer);
 }
 
 static u32 PokedexHabitat_GetHabitatMessage(u32 type, u32 land) {
@@ -1371,10 +1372,10 @@ static u32 PokedexHabitat_ChooseMessage(u32 type, u32 land, const u32 *landMessa
 }
 
 static void PokedexHabitat_PrintInfoLabel(PokedexHabitatWork *wk, u16 color) {
-    StrBuf *strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexHabitat_Text_Info);
+    StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexHabitat_Text_Info);
 
-    PokedexHabitatGraphic_Print(POKEDEX_HABITAT_WIN_MAIN, strbuf, &wk->graphic, 124, 172, 96, 16, color);
-    GFL_StrBufFree(strbuf);
+    PokedexHabitatGraphic_Print(POKEDEX_HABITAT_WIN_MAIN, stringBuffer, &wk->graphic, 124, 172, 96, 16, color);
+    GFL_StrBufFree(stringBuffer);
 }
 
 static void PokedexHabitat_ClearInfoLabel(PokedexHabitatWork *wk) {
@@ -1382,16 +1383,17 @@ static void PokedexHabitat_ClearInfoLabel(PokedexHabitatWork *wk) {
 }
 
 static void PokedexHabitat_PrintAreaName(PokedexHabitatWork *wk) {
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     StrBuf *format;
 
     loadLocationNameToStrbuf(wk->wordSet, 0, ZoneData_GetPlaceNameID(PokedexHabitat_GetArea(wk)->zone));
-    strbuf = GFL_StrBufCreate(0x100, HEAPID_POKEDEX_HABITAT);
+    stringBuffer = GFL_StrBufCreate(0x100, HEAPID_POKEDEX_HABITAT);
     format = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexHabitat_Text_Empty_6);
-    GFL_WordSetFormatStrbuf(wk->wordSet, strbuf, format);
-    PokedexHabitatGraphic_Print(POKEDEX_HABITAT_WIN_SUB, strbuf, &wk->graphic, 8, 4, 256, 16, PRINT_COLOR(14, 15, 0));
+    GFL_WordSetFormatStrbuf(wk->wordSet, stringBuffer, format);
+    PokedexHabitatGraphic_Print(POKEDEX_HABITAT_WIN_SUB, stringBuffer, &wk->graphic, 8, 4, 256, 16,
+                                PRINT_COLOR(14, 15, 0));
     GFL_StrBufFree(format);
-    GFL_StrBufFree(strbuf);
+    GFL_StrBufFree(stringBuffer);
 }
 
 static PokedexHabitatArea *PokedexHabitat_GetArea(PokedexHabitatWork *wk) {

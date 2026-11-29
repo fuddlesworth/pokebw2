@@ -36,7 +36,7 @@ enum {
     FISHING_ANIMATION_HOOKED,
 };
 
-BOOL CreateSurfPos(GameData *context, Field *field, VecFx32 *position) {
+BOOL CreateSurfPosition(GameData *context, Field *field, VecFx32 *position) {
     VecFx32 targetPosition;
     MapTerrainBuf terrain;
     VecFx32 actorPosition;
@@ -50,7 +50,7 @@ BOOL CreateSurfPos(GameData *context, Field *field, VecFx32 *position) {
     player = Field_GetPlayer(field);
     actor = FieldPlayer_GetActor(player);
     direction = GetActorFaceDir(actor);
-    FieldPlayer_GetWPosInDir(player, direction, &targetPosition);
+    FieldPlayer_GetWPositionInDirection(player, direction, &targetPosition);
     if (Field_GetResolvedControllerTypeID(field) == 1) {
         return FALSE;
     }
@@ -58,7 +58,7 @@ BOOL CreateSurfPos(GameData *context, Field *field, VecFx32 *position) {
         return FALSE;
     }
     if (MapTile_IsSurfEdge(GetTileClass(terrain.tileType)) == TRUE) {
-        ExpandVecInGridDir(direction, &targetPosition, 1 << 16);
+        ExpandVecInGridDirection(direction, &targetPosition, 1 << 16);
         if (FieldG3DMapper_GetTerrain(mapper, &targetPosition, &terrain) == FALSE) {
             return FALSE;
         }
@@ -92,7 +92,7 @@ GameEvent *EventFieldFishing_Create(Field *field, GameSystem *gsys) {
     work->gsys = gsys;
     work->field = field;
     work->gameData = GSYS_GetGameData(gsys);
-    work->encountSystem = Field_GetEncountSystem(work->field);
+    work->encounterSystem = Field_GetEncountSystem(work->field);
     work->records = GameData_GetRecords(work->gameData);
     work->actorSystem = Field_GetActorSystem(work->field);
     work->player = Field_GetPlayer(field);
@@ -100,14 +100,14 @@ GameEvent *EventFieldFishing_Create(Field *field, GameSystem *gsys) {
     work->faceDirection = GetActorFaceDir(work->actor);
     FieldPlayer_GetWPos(work->player, &work->playerPos);
     work->playerExState = FieldPlayer_DeriveExState(work->player);
-    if (!CreateSurfPos(work->gameData, work->field, &work->fishingPos)) {
+    if (!CreateSurfPosition(work->gameData, work->field, &work->fishingPosition)) {
         work->noFishing = 1;
     }
-    work->gridX = (work->fishingPos.x >> 4) / 4096;
-    work->gridY = (work->fishingPos.y >> 4) / 4096;
-    work->gridZ = (work->fishingPos.z >> 4) / 4096;
+    work->gridX = (work->fishingPosition.x >> 4) / 4096;
+    work->gridY = (work->fishingPosition.y >> 4) / 4096;
+    work->gridZ = (work->fishingPosition.z >> 4) / 4096;
     position = work->playerPos;
-    ExpandVecInGridDir(1, &position, 0x10000);
+    ExpandVecInGridDirection(1, &position, 0x10000);
     hideReflection = 1;
     if (!FieldG3DMapper_GetTerrain(Field_GetG3DMapper(field), &position, &terrain)) {
         work->hideReflection = hideReflection;
@@ -117,12 +117,12 @@ GameEvent *EventFieldFishing_Create(Field *field, GameSystem *gsys) {
         }
         work->hideReflection = hideReflection;
     }
-    if (EncountState_CheckSpecialEncountPos(work->encountSystem, &work->gridX)) {
+    if (EncounterState_CheckSpecialEncounterPosition(work->encounterSystem, &work->gridX)) {
         work->isPhenomenon = TRUE;
-        work->battleSetup = BtlSetup_CreateFishing(work->encountSystem, TRUE);
+        work->battleSetup = BattleSetup_CreateFishing(work->encounterSystem, TRUE);
     } else {
         work->isPhenomenon = FALSE;
-        work->battleSetup = BtlSetup_CreateFishing(work->encountSystem, FALSE);
+        work->battleSetup = BattleSetup_CreateFishing(work->encounterSystem, FALSE);
     }
     DisableAllActorsMovement(work->actorSystem);
     return event;
@@ -164,7 +164,7 @@ GameEventReturnCode EventFieldFishing_Callback(GameEvent *event, u32 *state, voi
         ++*state;
     case FISHING_STEP_WAIT_FORM_CHANGE:
         if (FieldPlayer_StepFormChange(work->player) == TRUE) {
-            FldAct_SetDrawStatus(work->actor, DRAW_STATUS_STOP);
+            FieldActor_SetDrawStatus(work->actor, DRAW_STATUS_STOP);
             SetActorReflectionHidden(work->actor, work->hideReflection);
             GFL_SndSEPlay(SEQ_SE_FLD_19);
             ++*state;
@@ -196,7 +196,7 @@ GameEventReturnCode EventFieldFishing_Callback(GameEvent *event, u32 *state, voi
             Fishing_DeleteBubble(work);
             if (result == FISHING_WAIT_PRESSED) {
                 Fishing_DeleteLine(work);
-                FldAct_SetDrawStatus(work->actor, FISHING_ANIMATION_HOOKED);
+                FieldActor_SetDrawStatus(work->actor, FISHING_ANIMATION_HOOKED);
                 party = BtlSetup_GetParty(work->battleSetup, 1);
                 pkm = PokeParty_GetPkm(party, 0);
                 species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
@@ -222,11 +222,11 @@ GameEventReturnCode EventFieldFishing_Callback(GameEvent *event, u32 *state, voi
         Fishing_DeleteLine(work);
         if (work->battleSetup != NULL) {
             if (work->isPhenomenon == 1) {
-                EncountSystem_CancelPhenomenon(work->encountSystem);
+                EncountSystem_CancelPhenomenon(work->encounterSystem);
             }
             BtlSetup_Free(work->battleSetup);
         }
-        FldAct_SetDrawStatus(work->actor, FISHING_ANIMATION_REEL_IN_EMPTY);
+        FieldActor_SetDrawStatus(work->actor, FISHING_ANIMATION_REEL_IN_EMPTY);
         EventScriptCall_Start(event, 0x2792 + *state, NULL, 0, HEAPID_FIELDMAP);
         *state = FISHING_STEP_RETURN_FORM;
         break;
@@ -242,7 +242,7 @@ GameEventReturnCode EventFieldFishing_Callback(GameEvent *event, u32 *state, voi
     case FISHING_STEP_BATTLE:
         RecordAddOne(work->records, 8);
         JoinAvenue_RecordActivity(13);
-        battleMode = work->isPhenomenon == 1 ? ENCOUNT_MODE_EFFECT : ENCOUNT_MODE_FISHING;
+        battleMode = work->isPhenomenon == 1 ? ENCOUNTER_MODE_EFFECT : ENCOUNTER_MODE_FISHING;
         next = EventWildBattleCall_Create(work->gsys, work->field, work->battleSetup, 0, battleMode);
         GameEvent_Replace(event, next);
         return GAMEEVENT_CONTINUE;
@@ -281,9 +281,9 @@ void Fishing_ShowBite(FishingEventWork *work) {
     void *effects;
 
     effects = Field_GetFieldEffects(work->field);
-    FldAct_SetDrawStatus(work->actor, FISHING_ANIMATION_BITE);
-    work->bubble = FldeffEmotionBubble_SetActor(effects, work->actor, 0, 1);
-    FldeffFishing_SetAnimeSpeed(work->line, 1);
+    FieldActor_SetDrawStatus(work->actor, FISHING_ANIMATION_BITE);
+    work->bubble = FieldEffectEmotionBubble_SetActor(effects, work->actor, 0, 1);
+    FieldEffectFishing_SetAnimSpeed(work->line, 1);
 }
 
 void Fishing_DeleteBubble(FishingEventWork *work) {
@@ -299,10 +299,10 @@ void Fishing_StartLine(FishingEventWork *work) {
 
     effects = Field_GetFieldEffects(work->field);
     sameHeight = 1;
-    if (work->fishingPos.y != work->playerPos.y) {
+    if (work->fishingPosition.y != work->playerPos.y) {
         sameHeight = 0;
     }
-    work->line = FldeffFishing_Start(effects, &work->fishingPos, work->faceDirection, sameHeight);
+    work->line = FieldEffectFishing_Start(effects, &work->fishingPosition, work->faceDirection, sameHeight);
 }
 
 void Fishing_DeleteLine(FishingEventWork *work) {

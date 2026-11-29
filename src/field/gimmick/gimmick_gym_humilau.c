@@ -45,8 +45,8 @@
 
 // The platforms' models' animations: 0 floats, looping; 1 tilts the platform under the player's step
 enum {
-    ANM_FLOAT,
-    ANM_TILT,
+    ANIM_FLOAT,
+    ANIM_TILT,
 };
 
 // The platforms float this far below the ground
@@ -151,7 +151,7 @@ static void GymHumilau_StepAnimations(HumilauGymWork *work);
 static GameEvent *GymHumilau_CreateRideEvent(GameEvent *parent, GameSystem *gsys, u8 ride, u16 platform);
 static GameEventReturnCode GymHumilau_RideEventCallback(GameEvent *event, u32 *state, void *data);
 static BOOL GymHumilau_FindPlatform(FieldExpObjSystem *expObj, fx32 x, fx32 z, u16 *platform);
-static BOOL GymHumilau_GetRidePlatformPos(u8 ride, int *x, int *z);
+static BOOL GymHumilau_GetRidePlatformPosition(u8 ride, int *x, int *z);
 static void GymHumilau_AddNextAreas(HumilauGymWork *work);
 static void GymHumilau_RestoreAreas(HumilauGymWork *work);
 static void GymHumilau_ClearSlots(HumilauGymWork *work);
@@ -174,8 +174,8 @@ static void GymHumilau_AddRideAreas(HumilauGymWork *work, u8 ride);
 static void GymHumilau_AddPlatformAreas(HumilauGymWork *work, u16 platform);
 static void GymHumilau_StartEffect(HumilauGymWork *work, u16 actor, u8 anmCount);
 static void GymHumilau_EffectTask(TCB *tcb, void *data);
-static void GymHumilauState_SetPlatformPos(HumilauGymState *state, fx32 x, fx32 z, u16 platform);
-static void GymHumilauState_GetPlatformPos(HumilauGymState *state, fx32 *x, fx32 *z, u16 platform);
+static void GymHumilauState_SetPlatformPosition(HumilauGymState *state, fx32 x, fx32 z, u16 platform);
+static void GymHumilauState_GetPlatformPosition(HumilauGymState *state, fx32 *x, fx32 *z, u16 platform);
 static void GymHumilauState_SetSaved(HumilauGymState *state);
 static BOOL GymHumilauState_IsSaved(HumilauGymState *state);
 static void GymHumilauState_SetSlot(HumilauGymState *state, int slot, u8 platform);
@@ -251,9 +251,9 @@ void GymHumilau_Update(Field *field) {
     }
     if (work->standing != STANDING_NONE) {
         FieldActor *actor = FieldPlayer_GetActor(player);
-        s16 x = FldAct_GetInitGPosX(actor);
+        s16 x = FieldActor_GetInitGPositionX(actor);
 
-        switch (GymHumilau_GetStanding(work, x, FldAct_GetInitGPosZ(actor))) {
+        switch (GymHumilau_GetStanding(work, x, FieldActor_GetInitGPositionZ(actor))) {
         case STANDING_RIDE_PLATFORM:
             if (work->standing == STANDING_NEXT_PLATFORM) {
                 work->standing = STANDING_RIDE_PLATFORM;
@@ -295,7 +295,7 @@ GameEvent *GymHumilau_CheckRide(GameSystem *gsys) {
     FieldPlayer_GetGPos(player, &x, &y, &z);
     for (i = 0; i < RIDE_COUNT; i++) {
         if (x == sRides[i].x && z == sRides[i].z) {
-            GymHumilau_GetRidePlatformPos(i, &platformX, &platformZ);
+            GymHumilau_GetRidePlatformPosition(i, &platformX, &platformZ);
             if (GymHumilau_FindPlatform(work->expObj, platformX * FX32_CONST(16) + FX32_CONST(8),
                                         platformZ * FX32_CONST(16) + FX32_CONST(8), &platform)) {
                 return GymHumilau_CreateRideEvent(NULL, gsys, i, platform);
@@ -307,13 +307,13 @@ GameEvent *GymHumilau_CheckRide(GameSystem *gsys) {
 
 void GymHumilau_PlayLeaderSplash(GameSystem *gsys) {
     Field *field = GSYS_GetField(gsys);
-    MMSys *mmSys = Field_GetActorSystem(field);
+    MMSys *mmSystem = Field_GetActorSystem(field);
     FieldExpObjSystem *expObj = Field_GetExpObjSystem(field);
     VecFx32 pos;
     SRTMatrix *matrix;
     int i;
 
-    CopyActorWPos(FindFieldActor(mmSys, 0), &pos);
+    CopyActorWPos(FindFieldActor(mmSystem, 0), &pos);
     matrix = FieldExpObj_GetActorMatrixPtr(expObj, 0, ACTOR_LEADER_SPLASH);
     matrix->translation.x = pos.x;
     matrix->translation.z = pos.z;
@@ -330,13 +330,13 @@ void GymHumilau_PlayLeaderSplash(GameSystem *gsys) {
 
 void GymHumilau_PlayLeaderWaves(GameSystem *gsys) {
     Field *field = GSYS_GetField(gsys);
-    MMSys *mmSys = Field_GetActorSystem(field);
+    MMSys *mmSystem = Field_GetActorSystem(field);
     FieldExpObjSystem *expObj = Field_GetExpObjSystem(field);
     VecFx32 pos;
     SRTMatrix *matrix;
     int i;
 
-    CopyActorWPos(FindFieldActor(mmSys, 0), &pos);
+    CopyActorWPos(FindFieldActor(mmSystem, 0), &pos);
     matrix = FieldExpObj_GetActorMatrixPtr(expObj, 0, ACTOR_LEADER_WAVES);
     matrix->translation.x = pos.x;
     matrix->translation.z = pos.z;
@@ -382,7 +382,7 @@ static void GymHumilau_SetupObjects(HumilauGymWork *work) {
 
         for (; i < PLATFORM_COUNT; i++) {
             matrix = FieldExpObj_GetActorMatrixPtr(work->expObj, 0, i);
-            GymHumilauState_GetPlatformPos(work->state, &x, &z, i);
+            GymHumilauState_GetPlatformPosition(work->state, &x, &z, i);
             if (x == 0 && z == 0) {
                 if (!shortcutUsed) {
                     matrix->translation.x = startPositions[i].x;
@@ -399,13 +399,13 @@ static void GymHumilau_SetupObjects(HumilauGymWork *work) {
             FieldExpObj_SetActorCulling(work->expObj, 0, i, 1);
             FieldExpObj_SetActorHidden(work->expObj, 0, i, FALSE);
 
-            anm = FieldExpObj_GetAnmInfo(work->expObj, 0, i, ANM_FLOAT);
-            FieldExpObj_SetAnm(work->expObj, 0, i, ANM_FLOAT, TRUE);
+            anm = FieldExpObj_GetAnmInfo(work->expObj, 0, i, ANIM_FLOAT);
+            FieldExpObj_SetAnm(work->expObj, 0, i, ANIM_FLOAT, TRUE);
             FieldExpObjAnm_SetLooped(anm, TRUE);
             FieldExpObjAnm_SetPaused(anm, FALSE);
 
-            anm = FieldExpObj_GetAnmInfo(work->expObj, 0, i, ANM_TILT);
-            FieldExpObj_SetAnm(work->expObj, 0, i, ANM_TILT, FALSE);
+            anm = FieldExpObj_GetAnmInfo(work->expObj, 0, i, ANIM_TILT);
+            FieldExpObj_SetAnm(work->expObj, 0, i, ANIM_TILT, FALSE);
             FieldExpObjAnm_SetLooped(anm, FALSE);
             FieldExpObjAnm_SetPaused(anm, TRUE);
         }
@@ -476,7 +476,7 @@ static void GymHumilau_SavePlatforms(HumilauGymWork *work) {
         u16 platform = i;
         SRTMatrix *matrix = FieldExpObj_GetActorMatrixPtr(work->expObj, 0, platform);
 
-        GymHumilauState_SetPlatformPos(work->state, matrix->translation.x, matrix->translation.z, platform);
+        GymHumilauState_SetPlatformPosition(work->state, matrix->translation.x, matrix->translation.z, platform);
     }
     GymHumilauState_SetSaved(work->state);
     FieldExpObj_FreeScene(work->expObj, 0);
@@ -531,7 +531,7 @@ static GameEventReturnCode GymHumilau_RideEventCallback(GameEvent *event, u32 *s
         GymHumilau_AddRideAreas(work, ev->ride);
         actor = FieldPlayer_GetActor(ev->player);
         if (!FldAct_CheckAcmdEnd(actor) && FieldPlayer_CheckMoveBusy(ev->player) == TRUE) {
-            FldAct_FreeAcmd(actor);
+            FieldActor_FreeActionCommand(actor);
         }
         *state = RIDE_STEP_JUMP;
         break;
@@ -540,7 +540,7 @@ static GameEventReturnCode GymHumilau_RideEventCallback(GameEvent *event, u32 *s
         if (IsAllActorAcmdFinished(FieldPlayer_GetActor(ev->player))) {
             u32 dir = FieldPlayer_GetFaceDir(ev->player);
 
-            FldAct_SetAcmd(FieldPlayer_GetActor(ev->player), dir + ACMD_JUMP_2);
+            FldAct_SetAcmd(FieldPlayer_GetActor(ev->player), dir + ACTION_COMMAND_JUMP_2);
             ev->wait = 15;
             *state = RIDE_STEP_WAIT_JUMP;
         }
@@ -645,7 +645,7 @@ static GameEventReturnCode GymHumilau_RideEventCallback(GameEvent *event, u32 *s
 
             FieldCamera_CoordsSetEyeOffset(ev->camera, &offset);
         }
-        FieldCameraAnm_EVCameraEnd(ev->camera);
+        FieldCameraAnim_EVCameraEnd(ev->camera);
         FieldCamera_SetBind(ev->camera, ev->cameraBind);
         FieldCamera_EnableDelay(ev->camera);
         *state = RIDE_STEP_SAVE;
@@ -654,10 +654,11 @@ static GameEventReturnCode GymHumilau_RideEventCallback(GameEvent *event, u32 *s
     case RIDE_STEP_SAVE: {
         SRTMatrix *matrix = FieldExpObj_GetActorMatrixPtr(work->expObj, 0, ev->platform);
 
-        GymHumilauState_SetPlatformPos(work->state, matrix->translation.x, matrix->translation.z, ev->platform);
+        GymHumilauState_SetPlatformPosition(work->state, matrix->translation.x, matrix->translation.z, ev->platform);
         if (ev->hit == TRUE) {
             matrix = FieldExpObj_GetActorMatrixPtr(work->expObj, 0, ev->hitPlatform);
-            GymHumilauState_SetPlatformPos(work->state, matrix->translation.x, matrix->translation.z, ev->hitPlatform);
+            GymHumilauState_SetPlatformPosition(work->state, matrix->translation.x, matrix->translation.z,
+                                                ev->hitPlatform);
         }
         GymHumilauState_SetSlot(work->state, 0, ev->platform);
         GymHumilauState_SetSaved(work->state);
@@ -689,7 +690,7 @@ static BOOL GymHumilau_FindPlatform(FieldExpObjSystem *expObj, fx32 x, fx32 z, u
 }
 
 // The grid square of the center of the platform in front of a ride spot
-static BOOL GymHumilau_GetRidePlatformPos(u8 ride, int *x, int *z) {
+static BOOL GymHumilau_GetRidePlatformPosition(u8 ride, int *x, int *z) {
     int rideX, rideZ;
 
     // BUG: lets RIDE_COUNT through, which would read past sRides; no caller passes it
@@ -788,7 +789,7 @@ static int GymHumilau_GetRideLength(HumilauGymRideEvent *ev, u8 ride) {
     int x, z;
     int length, i;
 
-    GymHumilau_GetRidePlatformPos(ride, &x, &z);
+    GymHumilau_GetRidePlatformPosition(ride, &x, &z);
     for (i = 1, length = sRides[ride].length; i < sRides[ride].length; i++) {
         int nextX = x;
         int nextZ = z;
@@ -865,7 +866,7 @@ static BOOL GymHumilau_UpdateRide(HumilauGymRideEvent *ev) {
         bob = 0;
     }
     pos.y += bob;
-    FieldPlayer_SetWPos(ev->player, &pos);
+    FieldPlayer_SetWPosition(ev->player, &pos);
     FieldExpObj_GetActorMatrixPtr(expObj, 0, ev->platform)->translation = pos;
     if (mover->frame % 12 == 0) {
         GymHumilau_PlayWake(ev, ev->platform);
@@ -960,7 +961,7 @@ static BOOL GymHumilau_UpdateRock(HumilauGymRideEvent *ev) {
     }
     if (rock->amplitude == 0) {
         matrix->translation = rock->pos;
-        FieldPlayer_SetWPos(ev->player, &rock->pos);
+        FieldPlayer_SetWPosition(ev->player, &rock->pos);
         return TRUE;
     }
     offset = rock->amplitude * sin;
@@ -978,7 +979,7 @@ static BOOL GymHumilau_UpdateRock(HumilauGymRideEvent *ev) {
         matrix->translation.x = rock->pos.x + offset;
         break;
     }
-    FieldPlayer_SetWPos(ev->player, &matrix->translation);
+    FieldPlayer_SetWPosition(ev->player, &matrix->translation);
     return FALSE;
 }
 
@@ -998,19 +999,19 @@ static void GymHumilau_StartTilt(HumilauGymWork *work, u8 slot) {
     FieldExpObjAnm *anm;
 
     MAT3_RotationEulerZYX(rotation[0], rotation[1], rotation[2], &matrix->rotation);
-    anm = FieldExpObj_GetAnmInfo(work->expObj, 0, platform, ANM_FLOAT);
+    anm = FieldExpObj_GetAnmInfo(work->expObj, 0, platform, ANIM_FLOAT);
     FieldExpObjAnm_SetPaused(anm, TRUE);
-    FieldExpObj_SetAnm(expObj, 0, platform, ANM_FLOAT, FALSE);
-    anm = FieldExpObj_GetAnmInfo(work->expObj, 0, platform, ANM_TILT);
-    FieldExpObj_SetAnm(expObj, 0, platform, ANM_TILT, TRUE);
-    FieldExpObj_SetAnmFrame(expObj, 0, platform, ANM_TILT, 0);
+    FieldExpObj_SetAnm(expObj, 0, platform, ANIM_FLOAT, FALSE);
+    anm = FieldExpObj_GetAnmInfo(work->expObj, 0, platform, ANIM_TILT);
+    FieldExpObj_SetAnm(expObj, 0, platform, ANIM_TILT, TRUE);
+    FieldExpObj_SetAnmFrame(expObj, 0, platform, ANIM_TILT, 0);
     FieldExpObjAnm_SetPaused(anm, FALSE);
     work->tilting = TRUE;
     work->tiltPlatform = platform;
 }
 
 static BOOL GymHumilau_IsTiltFinished(HumilauGymWork *work) {
-    if (FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(work->expObj, 0, work->tiltPlatform, ANM_TILT))) {
+    if (FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(work->expObj, 0, work->tiltPlatform, ANIM_TILT))) {
         return TRUE;
     }
     return FALSE;
@@ -1021,11 +1022,11 @@ static void GymHumilau_EndTilt(HumilauGymWork *work) {
     u16 platform = work->tiltPlatform;
     FieldExpObjAnm *anm;
 
-    anm = FieldExpObj_GetAnmInfo(work->expObj, 0, platform, ANM_TILT);
-    FieldExpObj_SetAnm(expObj, 0, platform, ANM_TILT, FALSE);
+    anm = FieldExpObj_GetAnmInfo(work->expObj, 0, platform, ANIM_TILT);
+    FieldExpObj_SetAnm(expObj, 0, platform, ANIM_TILT, FALSE);
     FieldExpObjAnm_SetPaused(anm, TRUE);
-    anm = FieldExpObj_GetAnmInfo(work->expObj, 0, platform, ANM_FLOAT);
-    FieldExpObj_SetAnm(expObj, 0, platform, ANM_FLOAT, TRUE);
+    anm = FieldExpObj_GetAnmInfo(work->expObj, 0, platform, ANIM_FLOAT);
+    FieldExpObj_SetAnm(expObj, 0, platform, ANIM_FLOAT, TRUE);
     FieldExpObjAnm_SetPaused(anm, FALSE);
     work->tilting = FALSE;
 }
@@ -1096,7 +1097,7 @@ static void GymHumilau_PlayWake(HumilauGymRideEvent *ev, u16 platform) {
     u16 wake;
 
     for (actor = ACTOR_WAKE_FIRST; actor < ACTOR_WAKE_END; actor++) {
-        if (FieldExpObjAnm_IsPaused(FieldExpObj_GetAnmInfo(expObj, 0, actor, 0))) {
+        if (FieldExpObjAnim_IsPaused(FieldExpObj_GetAnmInfo(expObj, 0, actor, 0))) {
             wake = actor;
             allBusy = FALSE;
             break;
@@ -1198,7 +1199,7 @@ static void GymHumilau_AddRideAreas(HumilauGymWork *work, u8 ride) {
     HeightExList *areas = FieldG3DMapper_GetHeightEx(Field_GetG3DMapper(work->field));
     int x, z;
 
-    GymHumilau_GetRidePlatformPos(ride, &x, &z);
+    GymHumilau_GetRidePlatformPosition(ride, &x, &z);
     HeightEx_SetArea(work->areaCount++, x, z - 1, 1, 3, PLATFORM_Y, 0x800000, areas);
     HeightEx_SetArea(work->areaCount++, x - 1, z, 3, 1, PLATFORM_Y, 0x800000, areas);
 }
@@ -1214,7 +1215,7 @@ static void GymHumilau_AddPlatformAreas(HumilauGymWork *work, u16 platform) {
 }
 
 static void GymHumilau_StartEffect(HumilauGymWork *work, u16 actor, u8 anmCount) {
-    TCBManager *tcbMgr = Field_GetTCBMgr(work->field);
+    TCBManager *tcbMgr = Field_GetTCBManager(work->field);
     int i;
 
     for (i = 0; i < EFFECT_COUNT; i++) {
@@ -1252,12 +1253,12 @@ static void GymHumilau_EffectTask(TCB *tcb, void *data) {
     }
 }
 
-static void GymHumilauState_SetPlatformPos(HumilauGymState *state, fx32 x, fx32 z, u16 platform) {
+static void GymHumilauState_SetPlatformPosition(HumilauGymState *state, fx32 x, fx32 z, u16 platform) {
     state->x[platform] = x;
     state->z[platform] = z;
 }
 
-static void GymHumilauState_GetPlatformPos(HumilauGymState *state, fx32 *x, fx32 *z, u16 platform) {
+static void GymHumilauState_GetPlatformPosition(HumilauGymState *state, fx32 *x, fx32 *z, u16 platform) {
     *x = state->x[platform];
     *z = state->z[platform];
 }

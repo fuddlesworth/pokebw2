@@ -38,14 +38,14 @@ struct BagScriptResult {
     u16 *item;
 };
 
-BOOL Scrcmd_Proc_FieldOpen(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Proc_FieldOpen(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     ScriptWork_CallEvent(work, EventFieldOpen_CreateHeadless(gsys));
     return TRUE;
 }
 
-BOOL Scrcmd_Proc_FieldClose(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Proc_FieldClose(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     Field *field = GSYS_GetField(gsys);
@@ -53,8 +53,8 @@ BOOL Scrcmd_Proc_FieldClose(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-void CreateScrCmdOverlayProcess(VM *vm, FieldScriptEnv *env, s32 overlayId, const GameProcFunctions *functions,
-                                void *resource, void (*cleanup)(ScriptOverlayWork *), BagScriptResult *data) {
+void CreateScriptCommandOverlayProcess(VM *vm, FieldScriptEnv *env, s32 overlayId, const GameProcFunctions *functions,
+                                       void *resource, void (*cleanup)(ScriptOverlayWork *), BagScriptResult *data) {
     GameSystem *gsys;
     ScriptWork *scriptWork;
     void **heapPtr;
@@ -69,10 +69,10 @@ void CreateScrCmdOverlayProcess(VM *vm, FieldScriptEnv *env, s32 overlayId, cons
     work->cleanup = cleanup;
     GSYS_QueueProc(gsys, overlayId, functions, resource);
     *heapPtr = work;
-    VM_SetNativeCallback(vm, WaitScrCmdOverlayProcess);
+    VM_SetNativeCallback(vm, WaitScriptCommandOverlayProcess);
 }
 
-BOOL WaitScrCmdOverlayProcess(VM *vm, void *data) {
+BOOL WaitScriptCommandOverlayProcess(VM *vm, void *data) {
     FieldScriptEnv *env = data;
     GameSystem *gsys;
     ScriptWork *scriptWork;
@@ -98,7 +98,7 @@ BOOL WaitScrCmdOverlayProcess(VM *vm, void *data) {
     return TRUE;
 }
 
-BOOL Scrcmd_Proc_RTFreeUserHeap(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Proc_RTFreeUserHeap(VM *vm, FieldScriptEnv *env) {
     ScriptWork_FreeUserHeap(FieldScriptEnv_GetScriptWork(env));
     return TRUE;
 }
@@ -116,7 +116,7 @@ void CallBag_ReadResult(ScriptOverlayWork *work) {
     GFL_HeapFree(work->resource);
 }
 
-BOOL Scrcmd_Proc_CallBag(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Proc_CallBag(VM *vm, FieldScriptEnv *env) {
     u16 mode;
     u16 *hasSelection;
     u16 *item;
@@ -139,7 +139,7 @@ BOOL Scrcmd_Proc_CallBag(VM *vm, FieldScriptEnv *env) {
     result = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(BagScriptResult), TRUE, "scrcmd_proc.c", 280);
     result->hasSelection = hasSelection;
     result->item = item;
-    CreateScrCmdOverlayProcess(vm, env, OVERLAY_BAG, &BAG_PROC_FUNCTIONS, bag, CallBag_ReadResult, result);
+    CreateScriptCommandOverlayProcess(vm, env, OVERLAY_BAG, &BAG_PROC_FUNCTIONS, bag, CallBag_ReadResult, result);
     return TRUE;
 }
 
@@ -155,7 +155,7 @@ void CallMailbox_ReadResult(void *arg) {
     GFL_HeapFree(work->resource);
 }
 
-BOOL Scrcmd_Proc_CallMailbox(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Proc_CallMailbox(VM *vm, FieldScriptEnv *env) {
     ScriptWork *scriptWork;
     GameSystem *gsys;
     GameData *gameData;
@@ -198,7 +198,7 @@ void MoveReminder_ReadResult(void *arg) {
     MoveReminderProcessData_Free(work->resource);
 }
 
-BOOL Scrcmd_Proc_MoveReminderCallMoveSelect(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Proc_MoveReminderCallMoveSelect(VM *vm, FieldScriptEnv *env) {
     ScriptWork *scriptWork;
     GameSystem *gsys;
     GameData *gameData;
@@ -238,7 +238,7 @@ BOOL Scrcmd_Proc_MoveReminderCallMoveSelect(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Proc_CallMonolith(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Proc_CallMonolith(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
     GameCommSys *commSys;
     GameData *gameData;
@@ -260,11 +260,11 @@ BOOL Scrcmd_Proc_CallMonolith(VM *vm, FieldScriptEnv *env) {
     param->unk31 = 0;
     param->gsys = gsys;
     param->netId = 0;
-    CreateScrCmdOverlayProcess(vm, env, OVERLAY_MONOLITH, &MONOLITH_PROC_FUNCTIONS, param, NULL, NULL);
+    CreateScriptCommandOverlayProcess(vm, env, OVERLAY_MONOLITH, &MONOLITH_PROC_FUNCTIONS, param, NULL, NULL);
     return TRUE;
 }
 
-BOOL Scrcmd_Proc_Call3DDemo(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Proc_Call3DDemo(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work;
     GameSystem *gsys;
     u16 demoId;
@@ -282,7 +282,7 @@ BOOL Scrcmd_Proc_Call3DDemo(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Proc_CallPokedexDiploma(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Proc_CallPokedexDiploma(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
     GameData *gameData;
     PlayerInfo *playerInfo;
@@ -305,50 +305,51 @@ BOOL Scrcmd_Proc_CallPokedexDiploma(VM *vm, FieldScriptEnv *env) {
         award = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PokedexAwardParam), TRUE, "scrcmd_proc.c", 546);
         award->gameData = gameData;
         award->skipIntro = value;
-        CreateScrCmdOverlayProcess(vm, env, OVERLAY_REGIONAL_POKEDEX_AWARD, &REGIONAL_POKEDEX_AWARD_PROC_FUNCTIONS,
-                                   award, NULL, NULL);
+        CreateScriptCommandOverlayProcess(vm, env, OVERLAY_REGIONAL_POKEDEX_AWARD,
+                                          &REGIONAL_POKEDEX_AWARD_PROC_FUNCTIONS, award, NULL, NULL);
         break;
     case POKEDEX_DIPLOMA_NATIONAL:
         award = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PokedexAwardParam), TRUE, "scrcmd_proc.c", 554);
         award->gameData = gameData;
         award->skipIntro = value;
-        CreateScrCmdOverlayProcess(vm, env, OVERLAY_NATIONAL_POKEDEX_AWARD, &NATIONAL_POKEDEX_AWARD_PROC_FUNCTIONS,
-                                   award, NULL, NULL);
+        CreateScriptCommandOverlayProcess(vm, env, OVERLAY_NATIONAL_POKEDEX_AWARD,
+                                          &NATIONAL_POKEDEX_AWARD_PROC_FUNCTIONS, award, NULL, NULL);
         break;
     case POKEDEX_DIPLOMA_SUBWAY_MAP:
         subwayMap = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(SubwayMapParam), TRUE, "scrcmd_proc.c", 563);
         subwayMap->playerInfo = playerInfo;
-        CreateScrCmdOverlayProcess(vm, env, OVERLAY_SUBWAY_MAP, &SUBWAY_MAP_PROC_FUNCTIONS, subwayMap, NULL, NULL);
+        CreateScriptCommandOverlayProcess(vm, env, OVERLAY_SUBWAY_MAP, &SUBWAY_MAP_PROC_FUNCTIONS, subwayMap, NULL,
+                                          NULL);
         break;
     case POKEDEX_DIPLOMA_MARINE_TUBE_BOARD:
         board = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(MarineTubeBoardParam), TRUE, "scrcmd_proc.c", 570);
         board->gsys = gsys;
         board->board = value;
-        CreateScrCmdOverlayProcess(vm, env, OVERLAY_MARINE_TUBE_BOARD, &MARINE_TUBE_BOARD_PROC_FUNCTIONS, board, NULL,
-                                   NULL);
+        CreateScriptCommandOverlayProcess(vm, env, OVERLAY_MARINE_TUBE_BOARD, &MARINE_TUBE_BOARD_PROC_FUNCTIONS, board,
+                                          NULL, NULL);
         break;
     }
     return TRUE;
 }
 
-BOOL Scrcmd_Proc_callPoke3Select(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Proc_callPokemon3Select(VM *vm, FieldScriptEnv *env) {
     u16 *result;
     PselParam *param;
 
     result = ScriptReadVar(vm, env);
     param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PselParam), TRUE, "scrcmd_proc.c", 597);
     param->result = result;
-    CreateScrCmdOverlayProcess(vm, env, OVERLAY_PSEL, &PselProcFunctions, param, NULL, NULL);
+    CreateScriptCommandOverlayProcess(vm, env, OVERLAY_PSEL, &PselProcFunctions, param, NULL, NULL);
     return TRUE;
 }
 
-BOOL Scrcmd_Proc_Nop(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Proc_Nop(VM *vm, FieldScriptEnv *env) {
     FieldScriptEnv_GetScriptWork(env);
     FieldScriptEnv_GetGameSystem(env);
     return TRUE;
 }
 
-BOOL Scrcmd_Proc_NetConnectWiFiBattle(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Proc_NetConnectWiFiBattle(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work;
     GameSystem *gsys;
     u16 battleType;
@@ -396,7 +397,7 @@ BOOL Scrcmd_Proc_NetConnectWiFiBattle(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Proc_NetConnectBattleVideo(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Proc_NetConnectBattleVideo(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work;
     GameSystem *gsys;
     u16 mode;
@@ -406,7 +407,7 @@ BOOL Scrcmd_Proc_NetConnectBattleVideo(VM *vm, FieldScriptEnv *env) {
     work = FieldScriptEnv_GetScriptWork(env);
     gsys = FieldScriptEnv_GetGameSystem(env);
     mode = ScriptReadAny(vm, env);
-    if (mode == BATTLE_VIDEO_MODE_GLOBAL_BV) {
+    if (mode == BATTLE_VIDEO_MODE_GLOBAL_BATTLE_VIDEO) {
         mode = BR_MODE_GLOBAL_BV;
     } else {
         mode = BR_MODE_GLOBAL_MUSICAL;
@@ -418,7 +419,7 @@ BOOL Scrcmd_Proc_NetConnectBattleVideo(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Proc_GimmickSetNimbasaGym(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Proc_GimmickSetNimbasaGym(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
     u16 value;
 
@@ -430,7 +431,7 @@ BOOL Scrcmd_Proc_GimmickSetNimbasaGym(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Proc_GimmickResetOpelucid(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Proc_GimmickResetOpelucid(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
 
     gsys = FieldScriptEnv_GetGameSystem(env);
@@ -440,7 +441,7 @@ BOOL Scrcmd_Proc_GimmickResetOpelucid(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Proc_GimmickSetNimbasaFlags(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Proc_GimmickSetNimbasaFlags(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
     u16 *first;
     u16 *second;

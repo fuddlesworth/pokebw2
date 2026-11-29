@@ -88,7 +88,7 @@ typedef struct {
     s32 x;
     s32 y;
     s32 z;
-} InfinityDungeonPos;
+} InfinityDungeonPosition;
 
 // An NPC of the dungeon: how it moves and acts, how large the area it notices the player in is, and its script
 typedef struct {

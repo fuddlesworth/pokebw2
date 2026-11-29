@@ -1,17 +1,17 @@
 {
  "commands": {
   "0": {
-   "handler": "Scrcmd_Vm_VMNop",
+   "handler": "ScriptCommand_Vm_VMNop",
    "overlay": 12,
    "args": []
   },
   "1": {
-   "handler": "Scrcmd_Vm_VMNop2",
+   "handler": "ScriptCommand_Vm_VMNop2",
    "overlay": 12,
    "args": []
   },
   "2": {
-   "handler": "Scrcmd_Vm_VMHalt",
+   "handler": "ScriptCommand_Vm_VMHalt",
    "overlay": 12,
    "args": [],
    "flow": [
@@ -19,7 +19,7 @@
    ]
   },
   "3": {
-   "handler": "Scrcmd_Vm_VMSleep",
+   "handler": "ScriptCommand_Vm_VMSleep",
    "overlay": 12,
    "args": [
     "u16"
@@ -29,7 +29,7 @@
    ]
   },
   "4": {
-   "handler": "Scrcmd_Vm_VMCall",
+   "handler": "ScriptCommand_Vm_VMCall",
    "overlay": 12,
    "args": [
     "u32"
@@ -39,7 +39,7 @@
    ]
   },
   "5": {
-   "handler": "Scrcmd_Vm_VMReturn",
+   "handler": "ScriptCommand_Vm_VMReturn",
    "overlay": 12,
    "args": [],
    "flow": [
@@ -47,67 +47,67 @@
    ]
   },
   "6": {
-   "handler": "Scrcmd_Vm_DebugPrint",
+   "handler": "ScriptCommand_Vm_DebugPrint",
    "overlay": 12,
    "args": [
     "any"
    ]
   },
   "7": {
-   "handler": "Scrcmd_Vm_DebugStack",
+   "handler": "ScriptCommand_Vm_DebugStack",
    "overlay": 12,
    "args": [
     "any"
    ]
   },
   "8": {
-   "handler": "Scrcmd_Vm_VMStackPushConst",
+   "handler": "ScriptCommand_Vm_VMStackPushConst",
    "overlay": 12,
    "args": [
     "u16"
    ]
   },
   "9": {
-   "handler": "Scrcmd_Vm_VMStackPush",
+   "handler": "ScriptCommand_Vm_VMStackPush",
    "overlay": 12,
    "args": [
     "any"
    ]
   },
   "10": {
-   "handler": "Scrcmd_Vm_VMStackPop",
+   "handler": "ScriptCommand_Vm_VMStackPop",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "11": {
-   "handler": "Scrcmd_Vm_VMStackDiscard",
+   "handler": "ScriptCommand_Vm_VMStackDiscard",
    "overlay": 12,
    "args": []
   },
   "12": {
-   "handler": "Scrcmd_Vm_VMStackAdd",
+   "handler": "ScriptCommand_Vm_VMStackAdd",
    "overlay": 12,
    "args": []
   },
   "13": {
-   "handler": "Scrcmd_Vm_VMStackSub",
+   "handler": "ScriptCommand_Vm_VMStackSub",
    "overlay": 12,
    "args": []
   },
   "14": {
-   "handler": "Scrcmd_Vm_VMStackMul",
+   "handler": "ScriptCommand_Vm_VMStackMul",
    "overlay": 12,
    "args": []
   },
   "15": {
-   "handler": "Scrcmd_Vm_VMStackDiv",
+   "handler": "ScriptCommand_Vm_VMStackDiv",
    "overlay": 12,
    "args": []
   },
   "16": {
-   "handler": "Scrcmd_Vm_VMStackPushFlag",
+   "handler": "ScriptCommand_Vm_VMStackPushFlag",
    "overlay": 12,
    "args": [
     "any"
@@ -117,7 +117,7 @@
    ]
   },
   "17": {
-   "handler": "Scrcmd_Vm_VMStackCmp",
+   "handler": "ScriptCommand_Vm_VMStackCmp",
    "overlay": 12,
    "args": [
     "u16"
@@ -127,7 +127,7 @@
    ]
   },
   "18": {
-   "handler": "Scrcmd_Vm_WorkAnd",
+   "handler": "ScriptCommand_Vm_WorkAnd",
    "overlay": 12,
    "args": [
     "var",
@@ -135,7 +135,7 @@
    ]
   },
   "19": {
-   "handler": "Scrcmd_Vm_WorkOr",
+   "handler": "ScriptCommand_Vm_WorkOr",
    "overlay": 12,
    "args": [
     "var",
@@ -143,7 +143,7 @@
    ]
   },
   "20": {
-   "handler": "Scrcmd_Vm_VMRegSet8",
+   "handler": "ScriptCommand_Vm_VMRegSet8",
    "overlay": 12,
    "args": [
     "u8",
@@ -151,7 +151,7 @@
    ]
   },
   "21": {
-   "handler": "Scrcmd_Vm_VMRegSet32",
+   "handler": "ScriptCommand_Vm_VMRegSet32",
    "overlay": 12,
    "args": [
     "u8",
@@ -159,7 +159,7 @@
    ]
   },
   "22": {
-   "handler": "Scrcmd_Vm_VMRegMov",
+   "handler": "ScriptCommand_Vm_VMRegMov",
    "overlay": 12,
    "args": [
     "u8",
@@ -167,7 +167,7 @@
    ]
   },
   "23": {
-   "handler": "Scrcmd_Vm_VMRegCmp8",
+   "handler": "ScriptCommand_Vm_VMRegCmp8",
    "overlay": 12,
    "args": [
     "u8",
@@ -175,7 +175,7 @@
    ]
   },
   "24": {
-   "handler": "Scrcmd_Vm_VMRegCmpConst8",
+   "handler": "ScriptCommand_Vm_VMRegCmpConst8",
    "overlay": 12,
    "args": [
     "u8",
@@ -183,7 +183,7 @@
    ]
   },
   "25": {
-   "handler": "Scrcmd_Vm_WorkCmpConst",
+   "handler": "ScriptCommand_Vm_WorkCmpConst",
    "overlay": 12,
    "args": [
     "var",
@@ -191,7 +191,7 @@
    ]
   },
   "26": {
-   "handler": "Scrcmd_Vm_WorkCmpWork",
+   "handler": "ScriptCommand_Vm_WorkCmpWork",
    "overlay": 12,
    "args": [
     "var",
@@ -199,7 +199,7 @@
    ]
   },
   "27": {
-   "handler": "Scrcmd_Vm_RTCallGlobalAsync",
+   "handler": "ScriptCommand_Vm_RTCallGlobalAsync",
    "overlay": 12,
    "args": [
     "u16"
@@ -209,7 +209,7 @@
    ]
   },
   "28": {
-   "handler": "Scrcmd_Vm_RTCallGlobal",
+   "handler": "ScriptCommand_Vm_RTCallGlobal",
    "overlay": 12,
    "args": [
     "u16"
@@ -222,7 +222,7 @@
    ]
   },
   "29": {
-   "handler": "Scrcmd_Vm_RTEndGlobal",
+   "handler": "ScriptCommand_Vm_RTEndGlobal",
    "overlay": 12,
    "args": [],
    "flow": [
@@ -230,7 +230,7 @@
    ]
   },
   "30": {
-   "handler": "Scrcmd_Vm_VMJump",
+   "handler": "ScriptCommand_Vm_VMJump",
    "overlay": 12,
    "args": [
     "u32"
@@ -240,7 +240,7 @@
    ]
   },
   "31": {
-   "handler": "Scrcmd_Vm_VMJumpIf",
+   "handler": "ScriptCommand_Vm_VMJumpIf",
    "overlay": 12,
    "args": [
     "u8",
@@ -255,7 +255,7 @@
    ]
   },
   "32": {
-   "handler": "Scrcmd_Vm_VMCallIf",
+   "handler": "ScriptCommand_Vm_VMCallIf",
    "overlay": 12,
    "args": [
     "u8",
@@ -270,7 +270,7 @@
    ]
   },
   "33": {
-   "handler": "Scrcmd_Vm_RTReserveScript",
+   "handler": "ScriptCommand_Vm_RTReserveScript",
    "overlay": 12,
    "args": [
     "u16"
@@ -280,14 +280,14 @@
    ]
   },
   "34": {
-   "handler": "Scrcmd_Vm_FieldGetContinueFlag",
+   "handler": "ScriptCommand_Vm_FieldGetContinueFlag",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "35": {
-   "handler": "Scrcmd_Vm_FlagSet",
+   "handler": "ScriptCommand_Vm_FlagSet",
    "overlay": 12,
    "args": [
     "any"
@@ -297,7 +297,7 @@
    ]
   },
   "36": {
-   "handler": "Scrcmd_Vm_FlagReset",
+   "handler": "ScriptCommand_Vm_FlagReset",
    "overlay": 12,
    "args": [
     "any"
@@ -307,7 +307,7 @@
    ]
   },
   "37": {
-   "handler": "Scrcmd_Vm_FlagGet",
+   "handler": "ScriptCommand_Vm_FlagGet",
    "overlay": 12,
    "args": [
     "any",
@@ -319,7 +319,7 @@
    ]
   },
   "38": {
-   "handler": "Scrcmd_Vm_WorkAdd",
+   "handler": "ScriptCommand_Vm_WorkAdd",
    "overlay": 12,
    "args": [
     "var",
@@ -327,7 +327,7 @@
    ]
   },
   "39": {
-   "handler": "Scrcmd_Vm_WorkSub",
+   "handler": "ScriptCommand_Vm_WorkSub",
    "overlay": 12,
    "args": [
     "var",
@@ -335,7 +335,7 @@
    ]
   },
   "40": {
-   "handler": "Scrcmd_Vm_WorkSetConst",
+   "handler": "ScriptCommand_Vm_WorkSetConst",
    "overlay": 12,
    "args": [
     "var",
@@ -343,7 +343,7 @@
    ]
   },
   "41": {
-   "handler": "Scrcmd_Vm_WorkGet",
+   "handler": "ScriptCommand_Vm_WorkGet",
    "overlay": 12,
    "args": [
     "var",
@@ -351,7 +351,7 @@
    ]
   },
   "42": {
-   "handler": "Scrcmd_Vm_WorkSet",
+   "handler": "ScriptCommand_Vm_WorkSet",
    "overlay": 12,
    "args": [
     "var",
@@ -359,7 +359,7 @@
    ]
   },
   "43": {
-   "handler": "Scrcmd_Vm_WorkMul",
+   "handler": "ScriptCommand_Vm_WorkMul",
    "overlay": 12,
    "args": [
     "var",
@@ -367,7 +367,7 @@
    ]
   },
   "44": {
-   "handler": "Scrcmd_Vm_WorkDiv",
+   "handler": "ScriptCommand_Vm_WorkDiv",
    "overlay": 12,
    "args": [
     "var",
@@ -375,7 +375,7 @@
    ]
   },
   "45": {
-   "handler": "Scrcmd_Vm_WorkMod",
+   "handler": "ScriptCommand_Vm_WorkMod",
    "overlay": 12,
    "args": [
     "var",
@@ -383,7 +383,7 @@
    ]
   },
   "46": {
-   "handler": "Scrcmd_Vm_ActorsPauseAll",
+   "handler": "ScriptCommand_Vm_ActorsPauseAll",
    "overlay": 12,
    "args": [],
    "flow": [
@@ -391,17 +391,17 @@
    ]
   },
   "47": {
-   "handler": "Scrcmd_Vm_ActorsUnpauseAll",
+   "handler": "ScriptCommand_Vm_ActorsUnpauseAll",
    "overlay": 12,
    "args": []
   },
   "48": {
-   "handler": "Scrcmd_Vm_FinishAllEvents",
+   "handler": "ScriptCommand_Vm_FinishAllEvents",
    "overlay": 12,
    "args": []
   },
   "49": {
-   "handler": "Scrcmd_Vm_ABKeyWait",
+   "handler": "ScriptCommand_Vm_ABKeyWait",
    "overlay": 12,
    "args": [],
    "flow": [
@@ -409,7 +409,7 @@
    ]
   },
   "50": {
-   "handler": "Scrcmd_Vm_LastKeyWait",
+   "handler": "ScriptCommand_Vm_LastKeyWait",
    "overlay": 12,
    "args": [],
    "flow": [
@@ -417,14 +417,14 @@
    ]
   },
   "51": {
-   "handler": "Scrcmd_Msg_MsgSetAutoscrolls",
+   "handler": "ScriptCommand_Message_MessageSetAutoscrolls",
    "overlay": 36,
    "args": [
     "u16"
    ]
   },
   "52": {
-   "handler": "Scrcmd_Msg_SystemMsg",
+   "handler": "ScriptCommand_Message_SystemMessage",
    "overlay": 36,
    "args": [
     "any",
@@ -439,7 +439,7 @@
    ]
   },
   "53": {
-   "handler": "Scrcmd_Msg_SystemMsgAsync",
+   "handler": "ScriptCommand_Message_SystemMessageAsync",
    "overlay": 36,
    "args": [
     "any",
@@ -451,19 +451,19 @@
    ]
   },
   "54": {
-   "handler": "Scrcmd_Msg_SystemMsgClose",
+   "handler": "ScriptCommand_Message_SystemMessageClose",
    "overlay": 36,
    "args": []
   },
   "55": {
-   "handler": "Scrcmd_Msg_MsgSetLoadingSpinner",
+   "handler": "ScriptCommand_Message_MessageSetLoadingSpinner",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "56": {
-   "handler": "Scrcmd_Msg_InfoMsg",
+   "handler": "ScriptCommand_Message_InfoMessage",
    "overlay": 36,
    "args": [
     "any",
@@ -478,12 +478,12 @@
    ]
   },
   "57": {
-   "handler": "Scrcmd_Msg_InfoMsgClose",
+   "handler": "ScriptCommand_Message_InfoMessageClose",
    "overlay": 36,
    "args": []
   },
   "58": {
-   "handler": "Scrcmd_Msg_MultiMsg",
+   "handler": "ScriptCommand_Message_MultiMessage",
    "overlay": 36,
    "args": [
     "any",
@@ -493,14 +493,14 @@
    ]
   },
   "59": {
-   "handler": "Scrcmd_Msg_MsgWinCloseNo",
+   "handler": "ScriptCommand_Message_MessageWindowCloseNumber",
    "overlay": 36,
    "args": [
     "u16"
    ]
   },
   "60": {
-   "handler": "Scrcmd_Msg_ActorMsg",
+   "handler": "ScriptCommand_Message_ActorMessage",
    "overlay": 36,
    "args": [
     "any",
@@ -521,7 +521,7 @@
    ]
   },
   "61": {
-   "handler": "Scrcmd_Msg_ParentActorMsg",
+   "handler": "ScriptCommand_Message_ParentActorMessage",
    "overlay": 36,
    "args": [
     "any",
@@ -540,7 +540,7 @@
    ]
   },
   "62": {
-   "handler": "Scrcmd_Msg_ActorMsgClose",
+   "handler": "ScriptCommand_Message_ActorMessageClose",
    "overlay": 36,
    "args": [],
    "flow": [
@@ -548,7 +548,7 @@
    ]
   },
   "63": {
-   "handler": "Scrcmd_Msg_MsgWinCloseAll",
+   "handler": "ScriptCommand_Message_MessageWindowCloseAll",
    "overlay": 36,
    "args": [],
    "flow": [
@@ -556,7 +556,7 @@
    ]
   },
   "64": {
-   "handler": "Scrcmd_Msg_MoneyWinDisp",
+   "handler": "ScriptCommand_Message_MoneyWindowDisplay",
    "overlay": 36,
    "args": [
     "any",
@@ -564,17 +564,17 @@
    ]
   },
   "65": {
-   "handler": "Scrcmd_Msg_MoneyWinClose",
+   "handler": "ScriptCommand_Message_MoneyWindowClose",
    "overlay": 36,
    "args": []
   },
   "66": {
-   "handler": "Scrcmd_Msg_MoneyWinUpdate",
+   "handler": "ScriptCommand_Message_MoneyWindowUpdate",
    "overlay": 36,
    "args": []
   },
   "67": {
-   "handler": "Scrcmd_Msg_MsgPlaceSign",
+   "handler": "ScriptCommand_Message_MessagePlaceSign",
    "overlay": 36,
    "args": [
     "any",
@@ -589,12 +589,12 @@
    ]
   },
   "68": {
-   "handler": "Scrcmd_Msg_MsgPlaceSignClose",
+   "handler": "ScriptCommand_Message_MessagePlaceSignClose",
    "overlay": 36,
    "args": []
   },
   "69": {
-   "handler": "Scrcmd_Msg_CheckerMsg",
+   "handler": "ScriptCommand_Message_CheckerMessage",
    "overlay": 36,
    "args": [
     "u16",
@@ -613,19 +613,19 @@
    ]
   },
   "70": {
-   "handler": "Scrcmd_Msg_CheckerMsgClose",
+   "handler": "ScriptCommand_Message_CheckerMessageClose",
    "overlay": 36,
    "args": []
   },
   "71": {
-   "handler": "Scrcmd_Menu_YesNoWin",
+   "handler": "ScriptCommand_Menu_YesNoWindow",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "72": {
-   "handler": "Scrcmd_Msg_ActorMsgGendered",
+   "handler": "ScriptCommand_Message_ActorMessageGendered",
    "overlay": 36,
    "args": [
     "any",
@@ -649,7 +649,7 @@
    ]
   },
   "73": {
-   "handler": "Scrcmd_Msg_ActorMsgVersioned",
+   "handler": "ScriptCommand_Message_ActorMessageVersioned",
    "overlay": 36,
    "args": [
     "any",
@@ -672,7 +672,7 @@
    ]
   },
   "74": {
-   "handler": "Scrcmd_Msg_ScreamMsg",
+   "handler": "ScriptCommand_Message_ScreamMessage",
    "overlay": 36,
    "args": [
     "any",
@@ -687,7 +687,7 @@
    ]
   },
   "75": {
-   "handler": "Scrcmd_Msg_MsgWaitAdvance",
+   "handler": "ScriptCommand_Message_MessageWaitAdvance",
    "overlay": 36,
    "args": [],
    "flow": [
@@ -695,14 +695,14 @@
    ]
   },
   "76": {
-   "handler": "Scrcmd_Word_WordSetPlayerName",
+   "handler": "ScriptCommand_Word_WordSetPlayerName",
    "overlay": 36,
    "args": [
     "u8"
    ]
   },
   "77": {
-   "handler": "Scrcmd_Word_WordSetItemName",
+   "handler": "ScriptCommand_Word_WordSetItemName",
    "overlay": 36,
    "args": [
     "u8",
@@ -710,7 +710,7 @@
    ]
   },
   "78": {
-   "handler": "Scrcmd_Word_WordSetItemNameEx",
+   "handler": "ScriptCommand_Word_WordSetItemNameEx",
    "overlay": 36,
    "args": [
     "u8",
@@ -726,7 +726,7 @@
    ]
   },
   "79": {
-   "handler": "Scrcmd_Word_WordSetItemNameWithArticle",
+   "handler": "ScriptCommand_Word_WordSetItemNameWithArticle",
    "overlay": 36,
    "args": [
     "u8",
@@ -734,7 +734,7 @@
    ]
   },
   "80": {
-   "handler": "Scrcmd_Word_WordSetTMMoveName",
+   "handler": "ScriptCommand_Word_WordSetTMMoveName",
    "overlay": 36,
    "args": [
     "u8",
@@ -746,7 +746,7 @@
    ]
   },
   "81": {
-   "handler": "Scrcmd_Word_WordSetMoveName",
+   "handler": "ScriptCommand_Word_WordSetMoveName",
    "overlay": 36,
    "args": [
     "u8",
@@ -758,7 +758,7 @@
    ]
   },
   "82": {
-   "handler": "Scrcmd_Word_WordSetItemPocketName",
+   "handler": "ScriptCommand_Word_WordSetItemPocketName",
    "overlay": 36,
    "args": [
     "u8",
@@ -770,7 +770,7 @@
    ]
   },
   "83": {
-   "handler": "Scrcmd_Word_WordSetPartyPokeSpecies",
+   "handler": "ScriptCommand_Word_WordSetPartyPokemonSpecies",
    "overlay": 36,
    "args": [
     "u8",
@@ -778,7 +778,7 @@
    ]
   },
   "84": {
-   "handler": "Scrcmd_Word_WordSetPartyPokeName",
+   "handler": "ScriptCommand_Word_WordSetPartyPokemonName",
    "overlay": 36,
    "args": [
     "u8",
@@ -786,7 +786,7 @@
    ]
   },
   "85": {
-   "handler": "Scrcmd_Word_WordSetDaycarePokeSpecies",
+   "handler": "ScriptCommand_Word_WordSetDaycarePokemonSpecies",
    "overlay": 36,
    "args": [
     "u8",
@@ -794,7 +794,7 @@
    ]
   },
   "86": {
-   "handler": "Scrcmd_Word_WordSetPokeTypeName",
+   "handler": "ScriptCommand_Word_WordSetPokemonTypeName",
    "overlay": 36,
    "args": [
     "u8",
@@ -806,7 +806,7 @@
    ]
   },
   "87": {
-   "handler": "Scrcmd_Word_WordSetPokeSpecies",
+   "handler": "ScriptCommand_Word_WordSetPokemonSpecies",
    "overlay": 36,
    "args": [
     "u8",
@@ -814,7 +814,7 @@
    ]
   },
   "88": {
-   "handler": "Scrcmd_Word_WordSetPokeSpeciesWithArticle",
+   "handler": "ScriptCommand_Word_WordSetPokemonSpeciesWithArticle",
    "overlay": 36,
    "args": [
     "u8",
@@ -822,7 +822,7 @@
    ]
   },
   "89": {
-   "handler": "Scrcmd_Word_WordSetPlaceName",
+   "handler": "ScriptCommand_Word_WordSetPlaceName",
    "overlay": 36,
    "args": [
     "u8",
@@ -830,7 +830,7 @@
    ]
   },
   "90": {
-   "handler": "Scrcmd_Word_WordSetTrendName",
+   "handler": "ScriptCommand_Word_WordSetTrendName",
    "overlay": 36,
    "args": [
     "u8",
@@ -838,7 +838,7 @@
    ]
   },
   "91": {
-   "handler": "Scrcmd_Word_WordSetDaycarePokeName",
+   "handler": "ScriptCommand_Word_WordSetDaycarePokemonName",
    "overlay": 36,
    "args": [
     "u8",
@@ -846,7 +846,7 @@
    ]
   },
   "92": {
-   "handler": "Scrcmd_Word_WordSetNumber",
+   "handler": "ScriptCommand_Word_WordSetNumber",
    "overlay": 36,
    "args": [
     "u8",
@@ -855,7 +855,7 @@
    ]
   },
   "93": {
-   "handler": "Scrcmd_Musical_WordSetMusicalInfo",
+   "handler": "ScriptCommand_Musical_WordSetMusicalInfo",
    "overlay": 12,
    "args": [
     "u8",
@@ -864,7 +864,7 @@
    ]
   },
   "94": {
-   "handler": "Scrcmd_Word_WordSetCountry",
+   "handler": "ScriptCommand_Word_WordSetCountry",
    "overlay": 36,
    "args": [
     "u8",
@@ -872,7 +872,7 @@
    ]
   },
   "95": {
-   "handler": "Scrcmd_Word_WordSetHobbyName",
+   "handler": "ScriptCommand_Word_WordSetHobbyName",
    "overlay": 36,
    "args": [
     "u8",
@@ -880,7 +880,7 @@
    ]
   },
   "96": {
-   "handler": "Scrcmd_Word_WordSetPassPowerName",
+   "handler": "ScriptCommand_Word_WordSetPassPowerName",
    "overlay": 36,
    "args": [
     "u8",
@@ -888,7 +888,7 @@
    ]
   },
   "97": {
-   "handler": "Scrcmd_Word_WordSetTrainerClassName",
+   "handler": "ScriptCommand_Word_WordSetTrainerClassName",
    "overlay": 36,
    "args": [
     "u8",
@@ -896,7 +896,7 @@
    ]
   },
   "98": {
-   "handler": "Scrcmd_Word_WordSetTrainerClassNameWithArticle",
+   "handler": "ScriptCommand_Word_WordSetTrainerClassNameWithArticle",
    "overlay": 36,
    "args": [
     "u8",
@@ -904,7 +904,7 @@
    ]
   },
   "99": {
-   "handler": "Scrcmd_Word_WordSetSurveyAnswer",
+   "handler": "ScriptCommand_Word_WordSetSurveyAnswer",
    "overlay": 36,
    "args": [
     "u8",
@@ -912,7 +912,7 @@
    ]
   },
   "100": {
-   "handler": "Scrcmd_FieldActor_ActorCmdExec",
+   "handler": "ScriptCommand_FieldActor_ActorCommandExec",
    "overlay": 36,
    "args": [
     "any",
@@ -920,7 +920,7 @@
    ]
   },
   "101": {
-   "handler": "Scrcmd_FieldActor_ActorCmdWait",
+   "handler": "ScriptCommand_FieldActor_ActorCommandWait",
    "overlay": 36,
    "args": [],
    "flow": [
@@ -928,7 +928,7 @@
    ]
   },
   "102": {
-   "handler": "Scrcmd_FieldActor_ActorGetMoveCode",
+   "handler": "ScriptCommand_FieldActor_ActorGetMoveCode",
    "overlay": 36,
    "args": [
     "var",
@@ -936,7 +936,7 @@
    ]
   },
   "103": {
-   "handler": "Scrcmd_FieldActor_ActorGetGPos",
+   "handler": "ScriptCommand_FieldActor_ActorGetGPosition",
    "overlay": 36,
    "args": [
     "any",
@@ -945,7 +945,7 @@
    ]
   },
   "104": {
-   "handler": "Scrcmd_FieldActor_PlayerGetGPos",
+   "handler": "ScriptCommand_FieldActor_PlayerGetGPosition",
    "overlay": 36,
    "args": [
     "var",
@@ -953,7 +953,7 @@
    ]
   },
   "105": {
-   "handler": "Scrcmd_FieldActor_ActorNew",
+   "handler": "ScriptCommand_FieldActor_ActorNew",
    "overlay": 36,
    "args": [
     "any",
@@ -965,7 +965,7 @@
    ]
   },
   "106": {
-   "handler": "Scrcmd_FieldActor_ActorGetSpawnFlag",
+   "handler": "ScriptCommand_FieldActor_ActorGetSpawnFlag",
    "overlay": 36,
    "args": [
     "any",
@@ -973,21 +973,21 @@
    ]
   },
   "107": {
-   "handler": "Scrcmd_FieldActor_ActorAdd",
+   "handler": "ScriptCommand_FieldActor_ActorAdd",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "108": {
-   "handler": "Scrcmd_FieldActor_ActorDelete",
+   "handler": "ScriptCommand_FieldActor_ActorDelete",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "109": {
-   "handler": "Scrcmd_FieldActor_ActorSetGPos",
+   "handler": "ScriptCommand_FieldActor_ActorSetGPosition",
    "overlay": 36,
    "args": [
     "any",
@@ -998,14 +998,14 @@
    ]
   },
   "110": {
-   "handler": "Scrcmd_FieldActor_PlayerGetDir",
+   "handler": "ScriptCommand_FieldActor_PlayerGetDirection",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "111": {
-   "handler": "Scrcmd_FieldActor_PlayerGetActorInFront",
+   "handler": "ScriptCommand_FieldActor_PlayerGetActorInFront",
    "overlay": 36,
    "args": [
     "var",
@@ -1013,7 +1013,7 @@
    ]
   },
   "112": {
-   "handler": "Scrcmd_FieldActor_ActorFindByGPos",
+   "handler": "ScriptCommand_FieldActor_ActorFindByGPosition",
    "overlay": 36,
    "args": [
     "var",
@@ -1024,7 +1024,7 @@
    ]
   },
   "113": {
-   "handler": "Scrcmd_FieldActor_PlayerGetRailPos",
+   "handler": "ScriptCommand_FieldActor_PlayerGetRailPosition",
    "overlay": 36,
    "args": [
     "var",
@@ -1033,7 +1033,7 @@
    ]
   },
   "114": {
-   "handler": "Scrcmd_FieldActor_ActorGetRailPos",
+   "handler": "ScriptCommand_FieldActor_ActorGetRailPosition",
    "overlay": 36,
    "args": [
     "any",
@@ -1043,7 +1043,7 @@
    ]
   },
   "115": {
-   "handler": "Scrcmd_FieldActor_ActorSetMoveCode",
+   "handler": "ScriptCommand_FieldActor_ActorSetMoveCode",
    "overlay": 36,
    "args": [
     "any",
@@ -1051,12 +1051,12 @@
    ]
   },
   "116": {
-   "handler": "Scrcmd_FieldActor_ActorSetEyeToEye",
+   "handler": "ScriptCommand_FieldActor_ActorSetEyeToEye",
    "overlay": 36,
    "args": []
   },
   "117": {
-   "handler": "Scrcmd_FieldActor_PlayerSetSpecialSequence",
+   "handler": "ScriptCommand_FieldActor_PlayerSetSpecialSequence",
    "overlay": 36,
    "args": [
     "u16"
@@ -1066,7 +1066,7 @@
    ]
   },
   "118": {
-   "handler": "Scrcmd_FieldActor_PlayerMoveToYAsync",
+   "handler": "ScriptCommand_FieldActor_PlayerMoveToYAsync",
    "overlay": 36,
    "args": [
     "any",
@@ -1076,19 +1076,19 @@
    ]
   },
   "119": {
-   "handler": "Scrcmd_FieldActor_PlayerTurnByTrigger",
+   "handler": "ScriptCommand_FieldActor_PlayerTurnByTrigger",
    "overlay": 36,
    "args": []
   },
   "120": {
-   "handler": "Scrcmd_FieldActor_PlayerGetExState",
+   "handler": "ScriptCommand_FieldActor_PlayerGetExState",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "121": {
-   "handler": "Scrcmd_FieldActor_ActorGetUserParam",
+   "handler": "ScriptCommand_FieldActor_ActorGetUserParam",
    "overlay": 36,
    "args": [
     "any",
@@ -1097,14 +1097,14 @@
    ]
   },
   "122": {
-   "handler": "Scrcmd_FieldActor_ActorPlayRailSlipdown",
+   "handler": "ScriptCommand_FieldActor_ActorPlayRailSlipdown",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "123": {
-   "handler": "Scrcmd_FieldActor_ActorJumpToGPos",
+   "handler": "ScriptCommand_FieldActor_ActorJumpToGPosition",
    "overlay": 36,
    "args": [
     "any",
@@ -1114,7 +1114,7 @@
    ]
   },
   "124": {
-   "handler": "Scrcmd_FieldActor_PlayerSetRailPos",
+   "handler": "ScriptCommand_FieldActor_PlayerSetRailPosition",
    "overlay": 36,
    "args": [
     "any",
@@ -1123,7 +1123,7 @@
    ]
   },
   "125": {
-   "handler": "Scrcmd_FieldActor_ActorSetRailPos",
+   "handler": "ScriptCommand_FieldActor_ActorSetRailPosition",
    "overlay": 36,
    "args": [
     "any",
@@ -1133,14 +1133,14 @@
    ]
   },
   "126": {
-   "handler": "Scrcmd_FieldActor_ActorPlayTeleportSeq",
+   "handler": "ScriptCommand_FieldActor_ActorPlayTeleportSequence",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "127": {
-   "handler": "Scrcmd_Trainer_TrainerEyeGetTrainerID",
+   "handler": "ScriptCommand_Trainer_TrainerEyeGetTrainerID",
    "overlay": 36,
    "args": [
     "any",
@@ -1148,19 +1148,19 @@
    ]
   },
   "128": {
-   "handler": "Scrcmd_Trainer_TrainerEyeEventInit",
+   "handler": "ScriptCommand_Trainer_TrainerEyeEventInit",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "129": {
-   "handler": "Scrcmd_Trainer_TrainerEyeEventStart",
+   "handler": "ScriptCommand_Trainer_TrainerEyeEventStart",
    "overlay": 36,
    "args": []
   },
   "130": {
-   "handler": "Scrcmd_Trainer_TrainerGetActorID",
+   "handler": "ScriptCommand_Trainer_TrainerGetActorID",
    "overlay": 36,
    "args": [
     "any",
@@ -1168,21 +1168,21 @@
    ]
   },
   "131": {
-   "handler": "Scrcmd_Trainer_TrainerEyeGetBattleType",
+   "handler": "ScriptCommand_Trainer_TrainerEyeGetBattleType",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "132": {
-   "handler": "Scrcmd_Trainer_ActorGetTrainerID",
+   "handler": "ScriptCommand_Trainer_ActorGetTrainerID",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "133": {
-   "handler": "Scrcmd_Trainer_CallTrainerBattle",
+   "handler": "ScriptCommand_Trainer_CallTrainerBattle",
    "overlay": 36,
    "args": [
     "any",
@@ -1196,7 +1196,7 @@
    ]
   },
   "134": {
-   "handler": "Scrcmd_Trainer_CallTrainerMultiBattle",
+   "handler": "ScriptCommand_Trainer_CallTrainerMultiBattle",
    "overlay": 36,
    "args": [
     "any",
@@ -1206,7 +1206,7 @@
    ]
   },
   "135": {
-   "handler": "Scrcmd_Msg_TrainerSayMessage",
+   "handler": "ScriptCommand_Message_TrainerSayMessage",
    "overlay": 36,
    "args": [
     "any",
@@ -1223,7 +1223,7 @@
    ]
   },
   "136": {
-   "handler": "Scrcmd_Trainer_TrainerGetMessageTypes",
+   "handler": "ScriptCommand_Trainer_TrainerGetMessageTypes",
    "overlay": 36,
    "args": [
     "var",
@@ -1232,7 +1232,7 @@
    ]
   },
   "138": {
-   "handler": "Scrcmd_Trainer_TrainerGetBattleType",
+   "handler": "ScriptCommand_Trainer_TrainerGetBattleType",
    "overlay": 36,
    "args": [
     "any",
@@ -1244,7 +1244,7 @@
    ]
   },
   "139": {
-   "handler": "Scrcmd_Trainer_TrainerBGMPlayPush",
+   "handler": "ScriptCommand_Trainer_TrainerBGMPlayPush",
    "overlay": 36,
    "args": [
     "any"
@@ -1254,7 +1254,7 @@
    ]
   },
   "140": {
-   "handler": "Scrcmd_GameState_CallTrainerLose",
+   "handler": "ScriptCommand_GameState_CallTrainerLose",
    "overlay": 12,
    "args": [],
    "flow": [
@@ -1262,26 +1262,26 @@
    ]
   },
   "141": {
-   "handler": "Scrcmd_GameState_TrainerBattleIsVictory",
+   "handler": "ScriptCommand_GameState_TrainerBattleIsVictory",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "142": {
-   "handler": "Scrcmd_Trainer_CallTrainerBattleEnd",
+   "handler": "ScriptCommand_Trainer_CallTrainerBattleEnd",
    "overlay": 36,
    "args": []
   },
   "143": {
-   "handler": "Scrcmd_Trainer_TrainerClassBGMPlayPush",
+   "handler": "ScriptCommand_Trainer_TrainerClassBGMPlayPush",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "144": {
-   "handler": "Scrcmd_Trainer_TrainerBGMPlay",
+   "handler": "ScriptCommand_Trainer_TrainerBGMPlay",
    "overlay": 36,
    "args": [
     "any"
@@ -1291,7 +1291,7 @@
    ]
   },
   "146": {
-   "handler": "Scrcmd_Trainer_TrainerGetFieldAction",
+   "handler": "ScriptCommand_Trainer_TrainerGetFieldAction",
    "overlay": 36,
    "args": [
     "any",
@@ -1303,7 +1303,7 @@
    ]
   },
   "147": {
-   "handler": "Scrcmd_Trainer_TrainerGetPrizeItem",
+   "handler": "ScriptCommand_Trainer_TrainerGetPrizeItem",
    "overlay": 36,
    "args": [
     "any",
@@ -1315,7 +1315,7 @@
    ]
   },
   "148": {
-   "handler": "Scrcmd_Trainer_CallTradedPokemonBattle",
+   "handler": "ScriptCommand_Trainer_CallTradedPokemonBattle",
    "overlay": 36,
    "args": [
     "any",
@@ -1331,7 +1331,7 @@
    ]
   },
   "149": {
-   "handler": "Scrcmd_GameState_TrainerFlagSet",
+   "handler": "ScriptCommand_GameState_TrainerFlagSet",
    "overlay": 12,
    "args": [
     "any"
@@ -1341,7 +1341,7 @@
    ]
   },
   "150": {
-   "handler": "Scrcmd_GameState_TrainerFlagReset",
+   "handler": "ScriptCommand_GameState_TrainerFlagReset",
    "overlay": 12,
    "args": [
     "any"
@@ -1351,7 +1351,7 @@
    ]
   },
   "151": {
-   "handler": "Scrcmd_GameState_TrainerFlagGet",
+   "handler": "ScriptCommand_GameState_TrainerFlagGet",
    "overlay": 12,
    "args": [
     "any",
@@ -1363,7 +1363,7 @@
    ]
   },
   "152": {
-   "handler": "Scrcmd_Sound_BGMPlay",
+   "handler": "ScriptCommand_Sound_BGMPlay",
    "overlay": 36,
    "args": [
     "u16"
@@ -1373,7 +1373,7 @@
    ]
   },
   "155": {
-   "handler": "Scrcmd_Sound_BGMIsPlaying",
+   "handler": "ScriptCommand_Sound_BGMIsPlaying",
    "overlay": 36,
    "args": [
     "u16",
@@ -1381,12 +1381,12 @@
    ]
   },
   "158": {
-   "handler": "Scrcmd_Sound_BGMChangeMap",
+   "handler": "ScriptCommand_Sound_BGMChangeMap",
    "overlay": 36,
    "args": []
   },
   "159": {
-   "handler": "Scrcmd_Sound_BGMPlayPush",
+   "handler": "ScriptCommand_Sound_BGMPlayPush",
    "overlay": 36,
    "args": [
     "any"
@@ -1396,7 +1396,7 @@
    ]
   },
   "160": {
-   "handler": "Scrcmd_Sound_BGMWait",
+   "handler": "ScriptCommand_Sound_BGMWait",
    "overlay": 36,
    "args": [],
    "flow": [
@@ -1404,14 +1404,14 @@
    ]
   },
   "161": {
-   "handler": "Scrcmd_Sound_BGMPush",
+   "handler": "ScriptCommand_Sound_BGMPush",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "162": {
-   "handler": "Scrcmd_Sound_BGMPop",
+   "handler": "ScriptCommand_Sound_BGMPop",
    "overlay": 36,
    "args": [
     "any",
@@ -1419,21 +1419,21 @@
    ]
   },
   "163": {
-   "handler": "Scrcmd_Sound_ISSSwitchEnable",
+   "handler": "ScriptCommand_Sound_InteractiveSoundSwitchEnable",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "164": {
-   "handler": "Scrcmd_Sound_ISSSwitchDisable",
+   "handler": "ScriptCommand_Sound_InteractiveSoundSwitchDisable",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "165": {
-   "handler": "Scrcmd_Sound_ISSSwitchQuery",
+   "handler": "ScriptCommand_Sound_InteractiveSoundSwitchQuery",
    "overlay": 36,
    "args": [
     "var",
@@ -1441,7 +1441,7 @@
    ]
   },
   "166": {
-   "handler": "Scrcmd_Sound_SEPlay",
+   "handler": "ScriptCommand_Sound_SEPlay",
    "overlay": 36,
    "args": [
     "any"
@@ -1451,12 +1451,12 @@
    ]
   },
   "167": {
-   "handler": "Scrcmd_Sound_SEStop",
+   "handler": "ScriptCommand_Sound_SEStop",
    "overlay": 36,
    "args": []
   },
   "168": {
-   "handler": "Scrcmd_Sound_SEWait",
+   "handler": "ScriptCommand_Sound_SEWait",
    "overlay": 36,
    "args": [],
    "flow": [
@@ -1464,7 +1464,7 @@
    ]
   },
   "169": {
-   "handler": "Scrcmd_Sound_MEPlay",
+   "handler": "ScriptCommand_Sound_MEPlay",
    "overlay": 36,
    "args": [
     "any"
@@ -1474,7 +1474,7 @@
    ]
   },
   "170": {
-   "handler": "Scrcmd_Sound_MEWait",
+   "handler": "ScriptCommand_Sound_MEWait",
    "overlay": 36,
    "args": [],
    "flow": [
@@ -1482,7 +1482,7 @@
    ]
   },
   "171": {
-   "handler": "Scrcmd_Sound_PVPlay",
+   "handler": "ScriptCommand_Sound_PVPlay",
    "overlay": 36,
    "args": [
     "any",
@@ -1490,7 +1490,7 @@
    ]
   },
   "172": {
-   "handler": "Scrcmd_Sound_PVWait",
+   "handler": "ScriptCommand_Sound_PVWait",
    "overlay": 36,
    "args": [],
    "flow": [
@@ -1498,7 +1498,7 @@
    ]
   },
   "173": {
-   "handler": "Scrcmd_Menu_ListMenuInitCommon",
+   "handler": "ScriptCommand_Menu_ListMenuInitCommon",
    "overlay": 36,
    "args": [
     "u8",
@@ -1509,7 +1509,7 @@
    ]
   },
   "174": {
-   "handler": "Scrcmd_Menu_ListMenuAnchorTopLeft",
+   "handler": "ScriptCommand_Menu_ListMenuAnchorTopLeft",
    "overlay": 36,
    "args": [
     "u8",
@@ -1520,7 +1520,7 @@
    ]
   },
   "175": {
-   "handler": "Scrcmd_Menu_ListMenuAdd",
+   "handler": "ScriptCommand_Menu_ListMenuAdd",
    "overlay": 36,
    "args": [
     "u16",
@@ -1529,17 +1529,17 @@
    ]
   },
   "176": {
-   "handler": "Scrcmd_Menu_ListMenuShow",
+   "handler": "ScriptCommand_Menu_ListMenuShow",
    "overlay": 36,
    "args": []
   },
   "177": {
-   "handler": "Scrcmd_Menu_ListMenuShow2",
+   "handler": "ScriptCommand_Menu_ListMenuShow2",
    "overlay": 36,
    "args": []
   },
   "178": {
-   "handler": "Scrcmd_Menu_ListMenuAnchorTopRight",
+   "handler": "ScriptCommand_Menu_ListMenuAnchorTopRight",
    "overlay": 36,
    "args": [
     "u8",
@@ -1550,7 +1550,7 @@
    ]
   },
   "179": {
-   "handler": "Scrcmd_Fade_FadeEx",
+   "handler": "ScriptCommand_Fade_FadeEx",
    "overlay": 36,
    "args": [
     "u16",
@@ -1560,7 +1560,7 @@
    ]
   },
   "180": {
-   "handler": "Scrcmd_Fade_FadeExWait",
+   "handler": "ScriptCommand_Fade_FadeExWait",
    "overlay": 36,
    "args": [],
    "flow": [
@@ -1568,7 +1568,7 @@
    ]
   },
   "181": {
-   "handler": "Scrcmd_Item_ItemAdd",
+   "handler": "ScriptCommand_Item_ItemAdd",
    "overlay": 36,
    "args": [
     "any",
@@ -1582,7 +1582,7 @@
    ]
   },
   "182": {
-   "handler": "Scrcmd_Item_ItemSub",
+   "handler": "ScriptCommand_Item_ItemSub",
    "overlay": 36,
    "args": [
     "any",
@@ -1596,7 +1596,7 @@
    ]
   },
   "183": {
-   "handler": "Scrcmd_Item_ItemCheckSpace",
+   "handler": "ScriptCommand_Item_ItemCheckSpace",
    "overlay": 36,
    "args": [
     "any",
@@ -1610,7 +1610,7 @@
    ]
   },
   "184": {
-   "handler": "Scrcmd_Item_ItemCheckAmount",
+   "handler": "ScriptCommand_Item_ItemCheckAmount",
    "overlay": 36,
    "args": [
     "any",
@@ -1624,7 +1624,7 @@
    ]
   },
   "185": {
-   "handler": "Scrcmd_Item_ItemGetCount",
+   "handler": "ScriptCommand_Item_ItemGetCount",
    "overlay": 36,
    "args": [
     "any",
@@ -1636,7 +1636,7 @@
    ]
   },
   "186": {
-   "handler": "Scrcmd_Item_ItemIsTMHM",
+   "handler": "ScriptCommand_Item_ItemIsTMHM",
    "overlay": 36,
    "args": [
     "any",
@@ -1648,7 +1648,7 @@
    ]
   },
   "187": {
-   "handler": "Scrcmd_Item_ItemGetPocket",
+   "handler": "ScriptCommand_Item_ItemGetPocket",
    "overlay": 36,
    "args": [
     "any",
@@ -1660,14 +1660,14 @@
    ]
   },
   "188": {
-   "handler": "Scrcmd_Encount_PhenomenonGetItemID",
+   "handler": "ScriptCommand_Encounter_PhenomenonGetItemID",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "189": {
-   "handler": "Scrcmd_Item_ItemGetClass",
+   "handler": "ScriptCommand_Item_ItemGetClass",
    "overlay": 36,
    "args": [
     "any",
@@ -1679,7 +1679,7 @@
    ]
   },
   "190": {
-   "handler": "Scrcmd_Mapchange_MapChangeFake",
+   "handler": "ScriptCommand_MapChange_MapChangeFake",
    "overlay": 36,
    "args": [
     "u16",
@@ -1695,7 +1695,7 @@
    ]
   },
   "191": {
-   "handler": "Scrcmd_Mapchange_MapChangeWarpPad",
+   "handler": "ScriptCommand_MapChange_MapChangeWarpPad",
    "overlay": 36,
    "args": [
     "u16",
@@ -1711,7 +1711,7 @@
    ]
   },
   "192": {
-   "handler": "Scrcmd_Mapchange_MapChangeWarpRail",
+   "handler": "ScriptCommand_MapChange_MapChangeWarpRail",
    "overlay": 36,
    "args": [
     "u16",
@@ -1729,7 +1729,7 @@
    ]
   },
   "193": {
-   "handler": "Scrcmd_Mapchange_MapChangeQuicksand",
+   "handler": "ScriptCommand_MapChange_MapChangeQuicksand",
    "overlay": 36,
    "args": [
     "u16",
@@ -1743,7 +1743,7 @@
    ]
   },
   "194": {
-   "handler": "Scrcmd_Mapchange_MapChangeWarp",
+   "handler": "ScriptCommand_MapChange_MapChangeWarp",
    "overlay": 36,
    "args": [
     "u16",
@@ -1759,12 +1759,12 @@
    ]
   },
   "195": {
-   "handler": "Scrcmd_Mapchange_MapChangeUnionRoom",
+   "handler": "ScriptCommand_MapChange_MapChangeUnionRoom",
    "overlay": 36,
    "args": []
   },
   "196": {
-   "handler": "Scrcmd_Mapchange_MapChangeCore",
+   "handler": "ScriptCommand_MapChange_MapChangeCore",
    "overlay": 36,
    "args": [
     "u16",
@@ -1782,7 +1782,7 @@
    ]
   },
   "197": {
-   "handler": "Scrcmd_FieldMove_CallSurf",
+   "handler": "ScriptCommand_FieldMove_CallSurf",
    "overlay": 33,
    "args": [],
    "flow": [
@@ -1790,7 +1790,7 @@
    ]
   },
   "198": {
-   "handler": "Scrcmd_FieldMove_CallWaterfall",
+   "handler": "ScriptCommand_FieldMove_CallWaterfall",
    "overlay": 33,
    "args": [
     "any"
@@ -1800,25 +1800,25 @@
    ]
   },
   "199": {
-   "handler": "Scrcmd_FieldMove_CallCut",
+   "handler": "ScriptCommand_FieldMove_CallCut",
    "overlay": 33,
    "args": []
   },
   "200": {
-   "handler": "Scrcmd_FieldMove_CallDiving",
+   "handler": "ScriptCommand_FieldMove_CallDiving",
    "overlay": 33,
    "args": [
     "any"
    ]
   },
   "201": {
-   "handler": "Scrcmd_GameState_ConfigToggleKanji",
+   "handler": "ScriptCommand_GameState_ConfigToggleKanji",
    "overlay": 12,
    "args": [],
    "area": "TrainerData"
   },
   "202": {
-   "handler": "Scrcmd_GameState_ConfigGetKanji",
+   "handler": "ScriptCommand_GameState_ConfigGetKanji",
    "overlay": 12,
    "args": [
     "var"
@@ -1826,7 +1826,7 @@
    "area": "TrainerData"
   },
   "203": {
-   "handler": "Scrcmd_GameState_Random",
+   "handler": "ScriptCommand_GameState_Random",
    "overlay": 12,
    "args": [
     "var",
@@ -1834,35 +1834,35 @@
    ]
   },
   "204": {
-   "handler": "Scrcmd_GameState_RTGetTextFile",
+   "handler": "ScriptCommand_GameState_RTGetTextFile",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "205": {
-   "handler": "Scrcmd_GameState_RTCGetDayPart",
+   "handler": "ScriptCommand_GameState_RTCGetDayPart",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "206": {
-   "handler": "Scrcmd_GameState_TrainerCardGetStars",
+   "handler": "ScriptCommand_GameState_TrainerCardGetStars",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "207": {
-   "handler": "Scrcmd_GameState_RTCGetWeekDay",
+   "handler": "ScriptCommand_GameState_RTCGetWeekDay",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "208": {
-   "handler": "Scrcmd_GameState_RTCGetDate",
+   "handler": "ScriptCommand_GameState_RTCGetDate",
    "overlay": 12,
    "args": [
     "var",
@@ -1870,7 +1870,7 @@
    ]
   },
   "209": {
-   "handler": "Scrcmd_GameState_RTCGetTime",
+   "handler": "ScriptCommand_GameState_RTCGetTime",
    "overlay": 12,
    "args": [
     "var",
@@ -1878,21 +1878,21 @@
    ]
   },
   "210": {
-   "handler": "Scrcmd_GameState_RTCGetSeason",
+   "handler": "ScriptCommand_GameState_RTCGetSeason",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "211": {
-   "handler": "Scrcmd_GameState_RTGetZoneID",
+   "handler": "ScriptCommand_GameState_RTGetZoneID",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "212": {
-   "handler": "Scrcmd_GameState_TrainerCardGetBirthDate",
+   "handler": "ScriptCommand_GameState_TrainerCardGetBirthDate",
    "overlay": 12,
    "args": [
     "var",
@@ -1900,7 +1900,7 @@
    ]
   },
   "213": {
-   "handler": "Scrcmd_GameState_TrainerCardHasBadge",
+   "handler": "ScriptCommand_GameState_TrainerCardHasBadge",
    "overlay": 12,
    "args": [
     "var",
@@ -1908,21 +1908,21 @@
    ]
   },
   "214": {
-   "handler": "Scrcmd_GameState_TrainerCardAddBadge",
+   "handler": "ScriptCommand_GameState_TrainerCardAddBadge",
    "overlay": 12,
    "args": [
     "any"
    ]
   },
   "215": {
-   "handler": "Scrcmd_GameState_TrainerCardGetBadgeCount",
+   "handler": "ScriptCommand_GameState_TrainerCardGetBadgeCount",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "216": {
-   "handler": "Scrcmd_GameState_MapReplaceIsEventSet",
+   "handler": "ScriptCommand_GameState_MapReplaceIsEventSet",
    "overlay": 12,
    "args": [
     "any",
@@ -1930,14 +1930,14 @@
    ]
   },
   "217": {
-   "handler": "Scrcmd_GameState_FieldSetTeleportZone",
+   "handler": "ScriptCommand_GameState_FieldSetTeleportZone",
    "overlay": 12,
    "args": [
     "any"
    ]
   },
   "218": {
-   "handler": "Scrcmd_GameState_MapReplaceSetEvent",
+   "handler": "ScriptCommand_GameState_MapReplaceSetEvent",
    "overlay": 12,
    "args": [
     "any",
@@ -1946,12 +1946,12 @@
    ]
   },
   "219": {
-   "handler": "Scrcmd_GameState_FieldSetNextZoneHere",
+   "handler": "ScriptCommand_GameState_FieldSetNextZoneHere",
    "overlay": 12,
    "args": []
   },
   "220": {
-   "handler": "Scrcmd_GameState_FieldSetNextZone",
+   "handler": "ScriptCommand_GameState_FieldSetNextZone",
    "overlay": 12,
    "args": [
     "any",
@@ -1962,7 +1962,7 @@
    ]
   },
   "221": {
-   "handler": "Scrcmd_GameState_PokeDexGetCount",
+   "handler": "ScriptCommand_GameState_PokemonDexGetCount",
    "overlay": 12,
    "args": [
     "any",
@@ -1970,7 +1970,7 @@
    ]
   },
   "222": {
-   "handler": "Scrcmd_GameState_PokeDexRegist",
+   "handler": "ScriptCommand_GameState_PokemonDexRegist",
    "overlay": 12,
    "args": [
     "any",
@@ -1978,7 +1978,7 @@
    ]
   },
   "223": {
-   "handler": "Scrcmd_GameState_PokeDexIsRegist",
+   "handler": "ScriptCommand_GameState_PokemonDexIsRegist",
    "overlay": 12,
    "args": [
     "any",
@@ -1992,40 +1992,40 @@
    ]
   },
   "224": {
-   "handler": "Scrcmd_GameState_GameGetVersion",
+   "handler": "ScriptCommand_GameState_GameGetVersion",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "225": {
-   "handler": "Scrcmd_GameState_TrainerCardGetSex",
+   "handler": "ScriptCommand_GameState_TrainerCardGetSex",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "226": {
-   "handler": "Scrcmd_GameState_SaveDataCheckRequired",
+   "handler": "ScriptCommand_GameState_SaveDataCheckRequired",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "227": {
-   "handler": "Scrcmd_GameState_GiveRunningShoes",
+   "handler": "ScriptCommand_GameState_GiveRunningShoes",
    "overlay": 12,
    "args": []
   },
   "228": {
-   "handler": "Scrcmd_GameState_BoxUnlockWallpapers",
+   "handler": "ScriptCommand_GameState_BoxUnlockWallpapers",
    "overlay": 12,
    "args": [
     "any"
    ]
   },
   "229": {
-   "handler": "Scrcmd_GameState_GetTrainerViewGroupAndMarkSeen",
+   "handler": "ScriptCommand_GameState_GetTrainerViewGroupAndMarkSeen",
    "overlay": 12,
    "args": [
     "var",
@@ -2034,7 +2034,7 @@
    "area": "TimeSig"
   },
   "230": {
-   "handler": "Scrcmd_GameState_StartMenuIsItemUnlocked",
+   "handler": "ScriptCommand_GameState_StartMenuIsItemUnlocked",
    "overlay": 12,
    "args": [
     "any",
@@ -2043,7 +2043,7 @@
    "area": "TrainerCard"
   },
   "231": {
-   "handler": "Scrcmd_GameState_StartMenuUnlockItem",
+   "handler": "ScriptCommand_GameState_StartMenuUnlockItem",
    "overlay": 12,
    "args": [
     "any"
@@ -2051,7 +2051,7 @@
    "area": "TrainerCard"
   },
   "232": {
-   "handler": "Scrcmd_GameState_StartMenuIsItemSelected",
+   "handler": "ScriptCommand_GameState_StartMenuIsItemSelected",
    "overlay": 12,
    "args": [
     "any",
@@ -2060,59 +2060,59 @@
    "area": "TrainerCard"
   },
   "234": {
-   "handler": "Scrcmd_GameState_HOFCheckIntegrity",
+   "handler": "ScriptCommand_GameState_HOFCheckIntegrity",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "235": {
-   "handler": "Scrcmd_DayCare_DayCareCheckSpawnFlag",
+   "handler": "ScriptCommand_DayCare_DayCareCheckSpawnFlag",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "236": {
-   "handler": "Scrcmd_DayCare_DayCareBreed",
+   "handler": "ScriptCommand_DayCare_DayCareBreed",
    "overlay": 12,
    "args": []
   },
   "237": {
-   "handler": "Scrcmd_DayCare_DayCareResetSeed",
+   "handler": "ScriptCommand_DayCare_DayCareResetSeed",
    "overlay": 12,
    "args": []
   },
   "238": {
-   "handler": "Scrcmd_DayCare_DayCareGetPkmCount",
+   "handler": "ScriptCommand_DayCare_DayCareGetPkmCount",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "239": {
-   "handler": "Scrcmd_DayCare_DayCareCalcEggSpawnChance",
+   "handler": "ScriptCommand_DayCare_DayCareCalculationEggSpawnChance",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "240": {
-   "handler": "Scrcmd_DayCare_DayCareDeposit",
+   "handler": "ScriptCommand_DayCare_DayCareDeposit",
    "overlay": 12,
    "args": [
     "any"
    ]
   },
   "241": {
-   "handler": "Scrcmd_DayCare_DayCareWithdraw",
+   "handler": "ScriptCommand_DayCare_DayCareWithdraw",
    "overlay": 12,
    "args": [
     "any"
    ]
   },
   "242": {
-   "handler": "Scrcmd_DayCare_DayCareGetSpecies",
+   "handler": "ScriptCommand_DayCare_DayCareGetSpecies",
    "overlay": 12,
    "args": [
     "var",
@@ -2120,7 +2120,7 @@
    ]
   },
   "243": {
-   "handler": "Scrcmd_DayCare_DayCareGetForme",
+   "handler": "ScriptCommand_DayCare_DayCareGetForme",
    "overlay": 12,
    "args": [
     "var",
@@ -2128,7 +2128,7 @@
    ]
   },
   "244": {
-   "handler": "Scrcmd_DayCare_DayCareCalcNewLevel",
+   "handler": "ScriptCommand_DayCare_DayCareCalculationNewLevel",
    "overlay": 12,
    "args": [
     "var",
@@ -2136,7 +2136,7 @@
    ]
   },
   "245": {
-   "handler": "Scrcmd_DayCare_DayCareCalcLevelGain",
+   "handler": "ScriptCommand_DayCare_DayCareCalculationLevelGain",
    "overlay": 12,
    "args": [
     "var",
@@ -2144,7 +2144,7 @@
    ]
   },
   "246": {
-   "handler": "Scrcmd_DayCare_DayCareCalcWithdrawCost",
+   "handler": "ScriptCommand_DayCare_DayCareCalculationWithdrawCost",
    "overlay": 12,
    "args": [
     "var",
@@ -2152,14 +2152,14 @@
    ]
   },
   "247": {
-   "handler": "Scrcmd_DayCare_DayCareCallPokeSelect",
+   "handler": "ScriptCommand_DayCare_DayCareCallPokemonSelect",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "248": {
-   "handler": "Scrcmd_DayCare_DayCareGetSex",
+   "handler": "ScriptCommand_DayCare_DayCareGetSex",
    "overlay": 12,
    "args": [
     "var",
@@ -2167,21 +2167,21 @@
    ]
   },
   "249": {
-   "handler": "Scrcmd_Pokemon_MoneyAdd",
+   "handler": "ScriptCommand_Pokemon_MoneyAdd",
    "overlay": 12,
    "args": [
     "any"
    ]
   },
   "250": {
-   "handler": "Scrcmd_Pokemon_MoneySub",
+   "handler": "ScriptCommand_Pokemon_MoneySub",
    "overlay": 12,
    "args": [
     "any"
    ]
   },
   "251": {
-   "handler": "Scrcmd_Pokemon_MoneyCheck",
+   "handler": "ScriptCommand_Pokemon_MoneyCheck",
    "overlay": 12,
    "args": [
     "var",
@@ -2189,7 +2189,7 @@
    ]
   },
   "252": {
-   "handler": "Scrcmd_Pokemon_PokePartyGetHappiness",
+   "handler": "ScriptCommand_Pokemon_PokemonPartyGetHappiness",
    "overlay": 12,
    "args": [
     "var",
@@ -2197,7 +2197,7 @@
    ]
   },
   "253": {
-   "handler": "Scrcmd_Pokemon_PokePartyAdjustHappiness",
+   "handler": "ScriptCommand_Pokemon_PokemonPartyAdjustHappiness",
    "overlay": 12,
    "args": [
     "any",
@@ -2206,7 +2206,7 @@
    ]
   },
   "254": {
-   "handler": "Scrcmd_Pokemon_PokePartyGetSpecies",
+   "handler": "ScriptCommand_Pokemon_PokemonPartyGetSpecies",
    "overlay": 12,
    "args": [
     "var",
@@ -2214,7 +2214,7 @@
    ]
   },
   "255": {
-   "handler": "Scrcmd_Pokemon_PokePartyGetForme",
+   "handler": "ScriptCommand_Pokemon_PokemonPartyGetForme",
    "overlay": 12,
    "args": [
     "var",
@@ -2222,14 +2222,14 @@
    ]
   },
   "256": {
-   "handler": "Scrcmd_PokemonMisc_PokePartyCheckPokerus",
+   "handler": "ScriptCommand_PokemonMisc_PokemonPartyCheckPokerus",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "257": {
-   "handler": "Scrcmd_Pokemon_PokePartyIsFullHP",
+   "handler": "ScriptCommand_Pokemon_PokemonPartyIsFullHP",
    "overlay": 12,
    "args": [
     "var",
@@ -2237,7 +2237,7 @@
    ]
   },
   "258": {
-   "handler": "Scrcmd_Pokemon_PokePartyIsEgg",
+   "handler": "ScriptCommand_Pokemon_PokemonPartyIsEgg",
    "overlay": 12,
    "args": [
     "var",
@@ -2245,7 +2245,7 @@
    ]
   },
   "259": {
-   "handler": "Scrcmd_Pokemon_PokePartyGetCount",
+   "handler": "ScriptCommand_Pokemon_PokemonPartyGetCount",
    "overlay": 12,
    "args": [
     "var",
@@ -2253,12 +2253,12 @@
    ]
   },
   "260": {
-   "handler": "Scrcmd_Pokemon_PokePartyRecoverAll",
+   "handler": "ScriptCommand_Pokemon_PokemonPartyRecoverAll",
    "overlay": 12,
    "args": []
   },
   "261": {
-   "handler": "Scrcmd_PokemonMisc_CallPokeNameInput",
+   "handler": "ScriptCommand_PokemonMisc_CallPokemonNameInput",
    "overlay": 36,
    "args": [
     "var",
@@ -2267,14 +2267,14 @@
    ]
   },
   "262": {
-   "handler": "Scrcmd_PokemonMisc_CallEggHatch",
+   "handler": "ScriptCommand_PokemonMisc_CallEggHatch",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "263": {
-   "handler": "Scrcmd_PokemonMisc_CallPokeSelect",
+   "handler": "ScriptCommand_PokemonMisc_CallPokemonSelect",
    "overlay": 36,
    "args": [
     "u16",
@@ -2284,7 +2284,7 @@
    ]
   },
   "264": {
-   "handler": "Scrcmd_Pokemon_PokePartyGetMoveCount",
+   "handler": "ScriptCommand_Pokemon_PokemonPartyGetMoveCount",
    "overlay": 12,
    "args": [
     "var",
@@ -2292,7 +2292,7 @@
    ]
   },
   "265": {
-   "handler": "Scrcmd_PokemonMisc_CallPokeMoveReplace",
+   "handler": "ScriptCommand_PokemonMisc_CallPokemonMoveReplace",
    "overlay": 36,
    "args": [
     "var",
@@ -2302,7 +2302,7 @@
    ]
   },
   "266": {
-   "handler": "Scrcmd_Pokemon_PokePartyGetMove",
+   "handler": "ScriptCommand_Pokemon_PokemonPartyGetMove",
    "overlay": 12,
    "args": [
     "var",
@@ -2311,7 +2311,7 @@
    ]
   },
   "267": {
-   "handler": "Scrcmd_Pokemon_PokePartyLearnMove",
+   "handler": "ScriptCommand_Pokemon_PokemonPartyLearnMove",
    "overlay": 12,
    "args": [
     "any",
@@ -2320,7 +2320,7 @@
    ]
   },
   "268": {
-   "handler": "Scrcmd_Pokemon_PokePartyAdd",
+   "handler": "ScriptCommand_Pokemon_PokemonPartyAdd",
    "overlay": 12,
    "args": [
     "var",
@@ -2330,7 +2330,7 @@
    ]
   },
   "269": {
-   "handler": "Scrcmd_Pokemon_PokePartyGetMemberByType",
+   "handler": "ScriptCommand_Pokemon_PokemonPartyGetMemberByType",
    "overlay": 12,
    "args": [
     "var",
@@ -2338,7 +2338,7 @@
    ]
   },
   "270": {
-   "handler": "Scrcmd_Pokemon_PokePartyAddEx",
+   "handler": "ScriptCommand_Pokemon_PokemonPartyAddEx",
    "overlay": 12,
    "args": [
     "var",
@@ -2353,7 +2353,7 @@
    ]
   },
   "271": {
-   "handler": "Scrcmd_Pokemon_PokePartyAddEgg",
+   "handler": "ScriptCommand_Pokemon_PokemonPartyAddEgg",
    "overlay": 12,
    "args": [
     "var",
@@ -2362,7 +2362,7 @@
    ]
   },
   "272": {
-   "handler": "Scrcmd_Pokemon_PokePartyGetParam",
+   "handler": "ScriptCommand_Pokemon_PokemonPartyGetParam",
    "overlay": 12,
    "args": [
     "var",
@@ -2371,7 +2371,7 @@
    ]
   },
   "273": {
-   "handler": "Scrcmd_Pokemon_PokePartySetIV",
+   "handler": "ScriptCommand_Pokemon_PokemonPartySetIV",
    "overlay": 12,
    "args": [
     "any",
@@ -2380,7 +2380,7 @@
    ]
   },
   "274": {
-   "handler": "Scrcmd_Pokemon_PokePartyGetEVTotal",
+   "handler": "ScriptCommand_Pokemon_PokemonPartyGetEVTotal",
    "overlay": 12,
    "args": [
     "var",
@@ -2388,7 +2388,7 @@
    ]
   },
   "275": {
-   "handler": "Scrcmd_Pokemon_PokePartyIsOriginGame",
+   "handler": "ScriptCommand_Pokemon_PokemonPartyIsOriginGame",
    "overlay": 12,
    "args": [
     "var",
@@ -2396,7 +2396,7 @@
    ]
   },
   "276": {
-   "handler": "Scrcmd_Pokemon_PokePartyGetCountBySpecies",
+   "handler": "ScriptCommand_Pokemon_PokemonPartyGetCountBySpecies",
    "overlay": 12,
    "args": [
     "any",
@@ -2404,7 +2404,7 @@
    ]
   },
   "277": {
-   "handler": "Scrcmd_Pokemon_PokePartyHasMove",
+   "handler": "ScriptCommand_Pokemon_PokemonPartyHasMove",
    "overlay": 12,
    "args": [
     "var",
@@ -2413,7 +2413,7 @@
    ]
   },
   "278": {
-   "handler": "Scrcmd_Pokemon_PokePartyHasMoveAny",
+   "handler": "ScriptCommand_Pokemon_PokemonPartyHasMoveAny",
    "overlay": 12,
    "args": [
     "var",
@@ -2421,7 +2421,7 @@
    ]
   },
   "279": {
-   "handler": "Scrcmd_Pokemon_PokePartySetForme",
+   "handler": "ScriptCommand_Pokemon_PokemonPartySetForme",
    "overlay": 12,
    "args": [
     "any",
@@ -2429,7 +2429,7 @@
    ]
   },
   "280": {
-   "handler": "Scrcmd_Pokemon_PokePartyFindBySpecies",
+   "handler": "ScriptCommand_Pokemon_PokemonPartyFindBySpecies",
    "overlay": 12,
    "args": [
     "any",
@@ -2438,7 +2438,7 @@
    ]
   },
   "281": {
-   "handler": "Scrcmd_Pokemon_PokePartyIsFromWhiteForest",
+   "handler": "ScriptCommand_Pokemon_PokemonPartyIsFromWhiteForest",
    "overlay": 12,
    "args": [
     "var",
@@ -2447,7 +2447,7 @@
    ]
   },
   "282": {
-   "handler": "Scrcmd_Pokemon_PokePartyGetMetDate",
+   "handler": "ScriptCommand_Pokemon_PokemonPartyGetMetDate",
    "overlay": 12,
    "args": [
     "var",
@@ -2457,7 +2457,7 @@
    ]
   },
   "283": {
-   "handler": "Scrcmd_Pokemon_PokePartyGetTypes",
+   "handler": "ScriptCommand_Pokemon_PokemonPartyGetTypes",
    "overlay": 12,
    "args": [
     "var",
@@ -2466,7 +2466,7 @@
    ]
   },
   "284": {
-   "handler": "Scrcmd_Pokemon_PokePartyChangeRotomForme",
+   "handler": "ScriptCommand_Pokemon_PokemonPartyChangeRotomForme",
    "overlay": 12,
    "args": [
     "any",
@@ -2475,21 +2475,21 @@
    ]
   },
   "285": {
-   "handler": "Scrcmd_PokemonMisc_TrainerCardSetFavePokemon",
+   "handler": "ScriptCommand_PokemonMisc_TrainerCardSetFavePokemon",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "286": {
-   "handler": "Scrcmd_PokemonMisc_TrainerCardSaveGymVictoryParty",
+   "handler": "ScriptCommand_PokemonMisc_TrainerCardSaveGymVictoryParty",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "287": {
-   "handler": "Scrcmd_PokemonMisc_WordSetGymVictoryParty",
+   "handler": "ScriptCommand_PokemonMisc_WordSetGymVictoryParty",
    "overlay": 36,
    "args": [
     "any",
@@ -2497,7 +2497,7 @@
    ]
   },
   "288": {
-   "handler": "Scrcmd_PokemonMisc_FieldTradeSavePokemon",
+   "handler": "ScriptCommand_PokemonMisc_FieldTradeSavePokemon",
    "overlay": 36,
    "args": [
     "any",
@@ -2505,7 +2505,7 @@
    ]
   },
   "289": {
-   "handler": "Scrcmd_Pokemon_BoxGetCount",
+   "handler": "ScriptCommand_Pokemon_BoxGetCount",
    "overlay": 12,
    "args": [
     "var",
@@ -2513,7 +2513,7 @@
    ]
   },
   "290": {
-   "handler": "Scrcmd_Pokemon_BoxAdd",
+   "handler": "ScriptCommand_Pokemon_BoxAdd",
    "overlay": 12,
    "args": [
     "var",
@@ -2523,7 +2523,7 @@
    ]
   },
   "291": {
-   "handler": "Scrcmd_Pokemon_BoxAddEx",
+   "handler": "ScriptCommand_Pokemon_BoxAddEx",
    "overlay": 12,
    "args": [
     "var",
@@ -2538,7 +2538,7 @@
    ]
   },
   "292": {
-   "handler": "Scrcmd_Buildmodel_BMHndAnmPlay",
+   "handler": "ScriptCommand_Buildmodel_BMHndAnimPlay",
    "overlay": 36,
    "args": [
     "any",
@@ -2546,12 +2546,12 @@
    ]
   },
   "293": {
-   "handler": "Scrcmd_Buildmodel_BMPlayHOFMachineSeq",
+   "handler": "ScriptCommand_Buildmodel_BMPlayHOFMachineSequence",
    "overlay": 36,
    "args": []
   },
   "294": {
-   "handler": "Scrcmd_Buildmodel_BMChangeMdlID",
+   "handler": "ScriptCommand_Buildmodel_BMChangeMdlID",
    "overlay": 36,
    "args": [
     "any",
@@ -2561,7 +2561,7 @@
    ]
   },
   "295": {
-   "handler": "Scrcmd_Buildmodel_BMCreateHandleByGPos",
+   "handler": "ScriptCommand_Buildmodel_BMCreateHandleByGPosition",
    "overlay": 36,
    "args": [
     "var",
@@ -2571,14 +2571,14 @@
    ]
   },
   "296": {
-   "handler": "Scrcmd_Buildmodel_BMReleaseHandle",
+   "handler": "ScriptCommand_Buildmodel_BMReleaseHandle",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "297": {
-   "handler": "Scrcmd_Buildmodel_BMHndAudioVisualAnmPlay",
+   "handler": "ScriptCommand_Buildmodel_BMHndAudioVisualAnimPlay",
    "overlay": 36,
    "args": [
     "any",
@@ -2586,7 +2586,7 @@
    ]
   },
   "298": {
-   "handler": "Scrcmd_Buildmodel_BMHndAnmWait",
+   "handler": "ScriptCommand_Buildmodel_BMHndAnimWait",
    "overlay": 36,
    "args": [
     "any"
@@ -2596,7 +2596,7 @@
    ]
   },
   "299": {
-   "handler": "Scrcmd_Buildmodel_BMAnmPlayInv",
+   "handler": "ScriptCommand_Buildmodel_BMAnimPlayInv",
    "overlay": 36,
    "args": [
     "any",
@@ -2605,14 +2605,14 @@
    ]
   },
   "300": {
-   "handler": "Scrcmd_Buildmodel_BMHndAnmPause",
+   "handler": "ScriptCommand_Buildmodel_BMHndAnimPause",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "301": {
-   "handler": "Scrcmd_Buildmodel_BMSetVisible",
+   "handler": "ScriptCommand_Buildmodel_BMSetVisible",
    "overlay": 36,
    "args": [
     "any",
@@ -2622,7 +2622,7 @@
    ]
   },
   "302": {
-   "handler": "Scrcmd_Buildmodel_BMAnmPlayLoop",
+   "handler": "ScriptCommand_Buildmodel_BMAnimPlayLoop",
    "overlay": 36,
    "args": [
     "any",
@@ -2631,36 +2631,36 @@
    ]
   },
   "303": {
-   "handler": "Scrcmd_Buildmodel_PokecenPlayHealingSequence",
+   "handler": "ScriptCommand_Buildmodel_PokecenPlayHealingSequence",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "304": {
-   "handler": "Scrcmd_Buildmodel_PokecenPCOpen",
+   "handler": "ScriptCommand_Buildmodel_PokecenPCOpen",
    "overlay": 36,
    "args": []
   },
   "305": {
-   "handler": "Scrcmd_Buildmodel_PokecenPCIdle",
+   "handler": "ScriptCommand_Buildmodel_PokecenPCIdle",
    "overlay": 36,
    "args": []
   },
   "306": {
-   "handler": "Scrcmd_Buildmodel_PokecenPCClose",
+   "handler": "ScriptCommand_Buildmodel_PokecenPCClose",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "308": {
-   "handler": "Scrcmd_Misc_CasteliaRushInit",
+   "handler": "ScriptCommand_Misc_CasteliaRushInit",
    "overlay": 36,
    "args": []
   },
   "310": {
-   "handler": "Scrcmd_Weather_FieldSetWeather",
+   "handler": "ScriptCommand_Weather_FieldSetWeather",
    "overlay": 12,
    "args": [
     "any",
@@ -2668,14 +2668,14 @@
    ]
   },
   "311": {
-   "handler": "Scrcmd_Save_SaveDataWrite",
+   "handler": "ScriptCommand_Save_SaveDataWrite",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "312": {
-   "handler": "Scrcmd_GameState_SaveDataGetStatus",
+   "handler": "ScriptCommand_GameState_SaveDataGetStatus",
    "overlay": 12,
    "args": [
     "var",
@@ -2684,7 +2684,7 @@
    ]
   },
   "313": {
-   "handler": "Scrcmd_Network_GameCommDisconnect",
+   "handler": "ScriptCommand_Network_GameCommDisconnect",
    "overlay": 12,
    "args": [
     "var"
@@ -2694,56 +2694,56 @@
    ]
   },
   "314": {
-   "handler": "Scrcmd_Net_GameCommGetStatus",
+   "handler": "ScriptCommand_Net_GameCommGetStatus",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "315": {
-   "handler": "Scrcmd_Network_GameCommCheckDSiWiFi",
+   "handler": "ScriptCommand_Network_GameCommCheckDSiWiFi",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "316": {
-   "handler": "Scrcmd_Network_GameCommTryBoot",
+   "handler": "ScriptCommand_Network_GameCommTryBoot",
    "overlay": 12,
    "args": []
   },
   "317": {
-   "handler": "Scrcmd_Network_GameCommPause",
+   "handler": "ScriptCommand_Network_GameCommPause",
    "overlay": 12,
    "args": []
   },
   "318": {
-   "handler": "Scrcmd_Network_GameCommResume",
+   "handler": "ScriptCommand_Network_GameCommResume",
    "overlay": 12,
    "args": []
   },
   "319": {
-   "handler": "Scrcmd_Camera_EvCameraInit",
+   "handler": "ScriptCommand_Camera_EvCameraInit",
    "overlay": 36,
    "args": []
   },
   "320": {
-   "handler": "Scrcmd_Camera_EvCameraEnd",
+   "handler": "ScriptCommand_Camera_EvCameraEnd",
    "overlay": 36,
    "args": []
   },
   "321": {
-   "handler": "Scrcmd_Camera_EvCameraUnbind",
+   "handler": "ScriptCommand_Camera_EvCameraUnbind",
    "overlay": 36,
    "args": []
   },
   "322": {
-   "handler": "Scrcmd_Camera_EvCameraRebind",
+   "handler": "ScriptCommand_Camera_EvCameraRebind",
    "overlay": 36,
    "args": []
   },
   "323": {
-   "handler": "Scrcmd_Camera_EvCameraMoveTo",
+   "handler": "ScriptCommand_Camera_EvCameraMoveTo",
    "overlay": 36,
    "args": [
     "u16",
@@ -2756,19 +2756,19 @@
    ]
   },
   "324": {
-   "handler": "Scrcmd_Camera_EvCameraReturn",
+   "handler": "ScriptCommand_Camera_EvCameraReturn",
    "overlay": 36,
    "args": [
     "u16"
    ]
   },
   "325": {
-   "handler": "Scrcmd_Camera_EvCameraWait",
+   "handler": "ScriptCommand_Camera_EvCameraWait",
    "overlay": 36,
    "args": []
   },
   "326": {
-   "handler": "Scrcmd_Camera_EvCameraMoveToCommon",
+   "handler": "ScriptCommand_Camera_EvCameraMoveToCommon",
    "overlay": 36,
    "args": [
     "u16",
@@ -2776,14 +2776,14 @@
    ]
   },
   "327": {
-   "handler": "Scrcmd_Camera_EvCameraMoveToDefault",
+   "handler": "ScriptCommand_Camera_EvCameraMoveToDefault",
    "overlay": 36,
    "args": [
     "u16"
    ]
   },
   "328": {
-   "handler": "Scrcmd_Camera_EvCameraShake",
+   "handler": "ScriptCommand_Camera_EvCameraShake",
    "overlay": 36,
    "args": [
     "any",
@@ -2797,7 +2797,7 @@
    ]
   },
   "329": {
-   "handler": "Scrcmd_Shop_CallFriendlyShopBuy",
+   "handler": "ScriptCommand_Shop_CallFriendlyShopBuy",
    "overlay": 36,
    "args": [
     "any",
@@ -2808,22 +2808,22 @@
    ]
   },
   "330": {
-   "handler": "Scrcmd_Proc_FieldOpen",
+   "handler": "ScriptCommand_Proc_FieldOpen",
    "overlay": 12,
    "args": []
   },
   "331": {
-   "handler": "Scrcmd_Proc_FieldClose",
+   "handler": "ScriptCommand_Proc_FieldClose",
    "overlay": 12,
    "args": []
   },
   "332": {
-   "handler": "Scrcmd_Proc_RTFreeUserHeap",
+   "handler": "ScriptCommand_Proc_RTFreeUserHeap",
    "overlay": 12,
    "args": []
   },
   "333": {
-   "handler": "Scrcmd_ProcFld_CallRecordSystem",
+   "handler": "ScriptCommand_ProcField_CallRecordSystem",
    "overlay": 36,
    "args": [
     "any",
@@ -2831,7 +2831,7 @@
    ]
   },
   "334": {
-   "handler": "Scrcmd_Proc_CallBag",
+   "handler": "ScriptCommand_Proc_CallBag",
    "overlay": 12,
    "args": [
     "any",
@@ -2843,7 +2843,7 @@
    ]
   },
   "335": {
-   "handler": "Scrcmd_ProcFld_CallPC",
+   "handler": "ScriptCommand_ProcField_CallPC",
    "overlay": 36,
    "args": [
     "var",
@@ -2851,14 +2851,14 @@
    ]
   },
   "336": {
-   "handler": "Scrcmd_Proc_CallMailbox",
+   "handler": "ScriptCommand_Proc_CallMailbox",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "337": {
-   "handler": "Scrcmd_Proc_CallPokedexDiploma",
+   "handler": "ScriptCommand_Proc_CallPokedexDiploma",
    "overlay": 12,
    "args": [
     "any",
@@ -2869,12 +2869,12 @@
    ]
   },
   "338": {
-   "handler": "Scrcmd_ProcFld_CallGeonet",
+   "handler": "ScriptCommand_ProcField_CallGeonet",
    "overlay": 36,
    "args": []
   },
   "339": {
-   "handler": "Scrcmd_Proc_callPoke3Select",
+   "handler": "ScriptCommand_Proc_callPokemon3Select",
    "overlay": 12,
    "args": [
     "var"
@@ -2884,7 +2884,7 @@
    ]
   },
   "340": {
-   "handler": "Scrcmd_Proc_Call3DDemo",
+   "handler": "ScriptCommand_Proc_Call3DDemo",
    "overlay": 12,
    "args": [
     "any",
@@ -2892,7 +2892,7 @@
    ]
   },
   "341": {
-   "handler": "Scrcmd_ProcFld_CallXTransceiver",
+   "handler": "ScriptCommand_ProcField_CallXTransceiver",
    "overlay": 36,
    "args": [
     "any",
@@ -2900,7 +2900,7 @@
    ]
   },
   "342": {
-   "handler": "Scrcmd_ProcFld_CallGameClear",
+   "handler": "ScriptCommand_ProcField_CallGameClear",
    "overlay": 36,
    "args": [
     "any"
@@ -2910,60 +2910,60 @@
    ]
   },
   "343": {
-   "handler": "Scrcmd_FieldActorAnimation_ActorAnimationInit",
+   "handler": "ScriptCommand_FieldActorAnimation_ActorAnimationInit",
    "overlay": 33,
    "args": [
     "any"
    ]
   },
   "344": {
-   "handler": "Scrcmd_FieldActorAnimation_ActorAnimationFree",
+   "handler": "ScriptCommand_FieldActorAnimation_ActorAnimationFree",
    "overlay": 33,
    "args": []
   },
   "345": {
-   "handler": "Scrcmd_FieldActorAnimation_ActorAnimationPlay",
+   "handler": "ScriptCommand_FieldActorAnimation_ActorAnimationPlay",
    "overlay": 33,
    "args": [
     "any"
    ]
   },
   "346": {
-   "handler": "Scrcmd_FieldActorAnimation_ActorAnimationWait",
+   "handler": "ScriptCommand_FieldActorAnimation_ActorAnimationWait",
    "overlay": 33,
    "args": []
   },
   "347": {
-   "handler": "Scrcmd_Net_WifiListHasValidProfile",
+   "handler": "ScriptCommand_Net_WifiListHasValidProfile",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "348": {
-   "handler": "Scrcmd_Net_WifiListCountFriends",
+   "handler": "ScriptCommand_Net_WifiListCountFriends",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "349": {
-   "handler": "Scrcmd_Net_NetConnectWiFiClub",
+   "handler": "ScriptCommand_Net_NetConnectWiFiClub",
    "overlay": 36,
    "args": []
   },
   "350": {
-   "handler": "Scrcmd_Net_NetConnectGTS",
+   "handler": "ScriptCommand_Net_NetConnectGTS",
    "overlay": 36,
    "args": []
   },
   "351": {
-   "handler": "Scrcmd_Proc_Nop",
+   "handler": "ScriptCommand_Proc_Nop",
    "overlay": 12,
    "args": []
   },
   "352": {
-   "handler": "Scrcmd_Proc_NetConnectWiFiBattle",
+   "handler": "ScriptCommand_Proc_NetConnectWiFiBattle",
    "overlay": 12,
    "args": [
     "any",
@@ -2971,19 +2971,19 @@
    ]
   },
   "353": {
-   "handler": "Scrcmd_Proc_NetConnectBattleVideo",
+   "handler": "ScriptCommand_Proc_NetConnectBattleVideo",
    "overlay": 12,
    "args": [
     "any"
    ]
   },
   "354": {
-   "handler": "Scrcmd_Net_NetConnectGTSNegotiation",
+   "handler": "ScriptCommand_Net_NetConnectGTSNegotiation",
    "overlay": 36,
    "args": []
   },
   "355": {
-   "handler": "Scrcmd_Musical_MusicalCall",
+   "handler": "ScriptCommand_Musical_MusicalCall",
    "overlay": 12,
    "args": [
     "any",
@@ -2995,7 +2995,7 @@
    ]
   },
   "356": {
-   "handler": "Scrcmd_Musical_MusicalCallDressUp",
+   "handler": "ScriptCommand_Musical_MusicalCallDressUp",
    "overlay": 12,
    "args": [
     "any"
@@ -3003,7 +3003,7 @@
    "area": "Musical"
   },
   "357": {
-   "handler": "Scrcmd_Musical_MusicalGetInfo",
+   "handler": "ScriptCommand_Musical_MusicalGetInfo",
    "overlay": 12,
    "args": [
     "u8",
@@ -3013,7 +3013,7 @@
    "area": "Musical"
   },
   "358": {
-   "handler": "Scrcmd_Musical_MusicalGetAudienceGift",
+   "handler": "ScriptCommand_Musical_MusicalGetAudienceGift",
    "overlay": 12,
    "args": [
     "any",
@@ -3023,7 +3023,7 @@
    "area": "Musical"
   },
   "359": {
-   "handler": "Scrcmd_Musical_MusicalComm",
+   "handler": "ScriptCommand_Musical_MusicalComm",
    "overlay": 12,
    "args": [
     "any",
@@ -3036,7 +3036,7 @@
    ]
   },
   "360": {
-   "handler": "Scrcmd_Musical_MusicalAddProp",
+   "handler": "ScriptCommand_Musical_MusicalAddProp",
    "overlay": 12,
    "args": [
     "any"
@@ -3044,7 +3044,7 @@
    "area": "Musical"
   },
   "361": {
-   "handler": "Scrcmd_Musical_MusicalClearAudienceGift",
+   "handler": "ScriptCommand_Musical_MusicalClearAudienceGift",
    "overlay": 12,
    "args": [
     "any"
@@ -3052,7 +3052,7 @@
    "area": "Musical"
   },
   "362": {
-   "handler": "Scrcmd_Musical_MusicalSelectPoke",
+   "handler": "ScriptCommand_Musical_MusicalSelectPokemon",
    "overlay": 12,
    "args": [
     "var",
@@ -3060,7 +3060,7 @@
    ]
   },
   "366": {
-   "handler": "Scrcmd_Proc_CallMonolith",
+   "handler": "ScriptCommand_Proc_CallMonolith",
    "overlay": 12,
    "args": [],
    "area": "HighLink",
@@ -3084,7 +3084,7 @@
    ]
   },
   "372": {
-   "handler": "Scrcmd_Encount_CallWildBattle",
+   "handler": "ScriptCommand_Encounter_CallWildBattle",
    "overlay": 36,
    "args": [
     "any",
@@ -3093,12 +3093,12 @@
    ]
   },
   "373": {
-   "handler": "Scrcmd_Encount_CallWildBattleEnd",
+   "handler": "ScriptCommand_Encounter_CallWildBattleEnd",
    "overlay": 36,
    "args": []
   },
   "374": {
-   "handler": "Scrcmd_GameState_CallWildLose",
+   "handler": "ScriptCommand_GameState_CallWildLose",
    "overlay": 12,
    "args": [],
    "flow": [
@@ -3106,33 +3106,33 @@
    ]
   },
   "375": {
-   "handler": "Scrcmd_GameState_WildBattleIsVictory",
+   "handler": "ScriptCommand_GameState_WildBattleIsVictory",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "376": {
-   "handler": "Scrcmd_GameState_WildBattleGetResult",
+   "handler": "ScriptCommand_GameState_WildBattleGetResult",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "377": {
-   "handler": "Scrcmd_Encount_CallCaptureDemo",
+   "handler": "ScriptCommand_Encounter_CallCaptureDemo",
    "overlay": 36,
    "args": []
   },
   "378": {
-   "handler": "Scrcmd_FieldGimmickGate_GimmickGateViewBoard",
+   "handler": "ScriptCommand_FieldGimmickGate_GimmickGateViewBoard",
    "overlay": 104,
    "args": [
     "any"
    ]
   },
   "379": {
-   "handler": "Scrcmd_Proc_GimmickSetNimbasaFlags",
+   "handler": "ScriptCommand_Proc_GimmickSetNimbasaFlags",
    "overlay": 12,
    "args": [
     "var",
@@ -3140,33 +3140,33 @@
    ]
   },
   "380": {
-   "handler": "Scrcmd_Gym_RollerCoasterCallSwitch",
+   "handler": "ScriptCommand_Gym_RollerCoasterCallSwitch",
    "overlay": 36,
    "args": [
     "u16"
    ]
   },
   "381": {
-   "handler": "Scrcmd_Gym_RollerCoasterSetCarIntroSeen",
+   "handler": "ScriptCommand_Gym_RollerCoasterSetCarIntroSeen",
    "overlay": 36,
    "args": [
     "u16"
    ]
   },
   "390": {
-   "handler": "Scrcmd_Gym_DriftveilGymPrepareFreight",
+   "handler": "ScriptCommand_Gym_DriftveilGymPrepareFreight",
    "overlay": 36,
    "args": []
   },
   "391": {
-   "handler": "Scrcmd_Gym_DriftveilLiftPlaceAtBottom",
+   "handler": "ScriptCommand_Gym_DriftveilLiftPlaceAtBottom",
    "overlay": 36,
    "args": [
     "u16"
    ]
   },
   "396": {
-   "handler": "Scrcmd_Gym_DriftveilGymCallElevator",
+   "handler": "ScriptCommand_Gym_DriftveilGymCallElevator",
    "overlay": 36,
    "args": [
     "u16",
@@ -3174,89 +3174,89 @@
    ]
   },
   "397": {
-   "handler": "Scrcmd_Gym_DriftveilGymCallFreight",
+   "handler": "ScriptCommand_Gym_DriftveilGymCallFreight",
    "overlay": 36,
    "args": [
     "u16"
    ]
   },
   "398": {
-   "handler": "Scrcmd_Gym_DriftveilLiftCallMove",
+   "handler": "ScriptCommand_Gym_DriftveilLiftCallMove",
    "overlay": 36,
    "args": [
     "u16"
    ]
   },
   "399": {
-   "handler": "Scrcmd_Gym_IcirrusGymCallSwitchAnim",
+   "handler": "ScriptCommand_Gym_IcirrusGymCallSwitchAnim",
    "overlay": 36,
    "args": [
     "u16"
    ]
   },
   "400": {
-   "handler": "Scrcmd_Gym_IcirrusGymCallFlipSwitch",
+   "handler": "ScriptCommand_Gym_IcirrusGymCallFlipSwitch",
    "overlay": 36,
    "args": [
     "u16"
    ]
   },
   "401": {
-   "handler": "Scrcmd_Gym_IcirrusGymToggleMovementAtPlace",
+   "handler": "ScriptCommand_Gym_IcirrusGymToggleMovementAtPlace",
    "overlay": 36,
    "args": [
     "u16"
    ]
   },
   "407": {
-   "handler": "Scrcmd_ProcFld_CGearPowerOn",
+   "handler": "ScriptCommand_ProcField_CGearPowerOn",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "408": {
-   "handler": "Scrcmd_Field_FieldSubscreenChange",
+   "handler": "ScriptCommand_Field_FieldSubscreenChange",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "409": {
-   "handler": "Scrcmd_Field_FieldSubscreenReturn",
+   "handler": "ScriptCommand_Field_FieldSubscreenReturn",
    "overlay": 36,
    "args": []
   },
   "410": {
-   "handler": "Scrcmd_PokeDisp_CGearControlWarning",
+   "handler": "ScriptCommand_PokemonDisplay_CGearControlWarning",
    "overlay": 36,
    "args": [
     "u16"
    ]
   },
   "411": {
-   "handler": "Scrcmd_FldWipe3dobj_PlayFieldEffect",
+   "handler": "ScriptCommand_FieldWipe3dobj_PlayFieldEffect",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "412": {
-   "handler": "Scrcmd_FldWipe3dobj_PlayHMCutInEffect",
+   "handler": "ScriptCommand_FieldWipe3dobj_PlayHMCutInEffect",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "413": {
-   "handler": "Scrcmd_FldWipe3dobj_PlayAlderFlyEffect",
+   "handler": "ScriptCommand_FieldWipe3dobj_PlayAlderFlyEffect",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "417": {
-   "handler": "Scrcmd_RoyalUnova_PleasureBoatGetRoomInfo",
+   "handler": "ScriptCommand_RoyalUnova_PleasureBoatGetRoomInfo",
    "overlay": 12,
    "args": [
     "any",
@@ -3266,34 +3266,34 @@
    ]
   },
   "418": {
-   "handler": "Scrcmd_RoyalUnova_CallRoyalUnovaView",
+   "handler": "ScriptCommand_RoyalUnova_CallRoyalUnovaView",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "419": {
-   "handler": "Scrcmd_Fade_FadeInBlackQ",
+   "handler": "ScriptCommand_Fade_FadeInBlackQ",
    "overlay": 36,
    "args": []
   },
   "420": {
-   "handler": "Scrcmd_Fade_FadeOutBlackQ",
+   "handler": "ScriptCommand_Fade_FadeOutBlackQ",
    "overlay": 36,
    "args": []
   },
   "421": {
-   "handler": "Scrcmd_Fade_FadeInWhiteQ",
+   "handler": "ScriptCommand_Fade_FadeInWhiteQ",
    "overlay": 36,
    "args": []
   },
   "422": {
-   "handler": "Scrcmd_Fade_FadeOutWhiteQ",
+   "handler": "ScriptCommand_Fade_FadeOutWhiteQ",
    "overlay": 36,
    "args": []
   },
   "423": {
-   "handler": "Scrcmd_Fade_FadeWait",
+   "handler": "ScriptCommand_Fade_FadeWait",
    "overlay": 36,
    "args": [],
    "flow": [
@@ -3301,37 +3301,37 @@
    ]
   },
   "424": {
-   "handler": "Scrcmd_Fade_FadeInBlackQ_01A8",
+   "handler": "ScriptCommand_Fade_FadeInBlackQ_01A8",
    "overlay": 36,
    "args": []
   },
   "426": {
-   "handler": "Scrcmd_Fade_CallSeasonBanner",
+   "handler": "ScriptCommand_Fade_CallSeasonBanner",
    "overlay": 36,
    "args": []
   },
   "427": {
-   "handler": "Scrcmd_Fade_FadeInBlack",
+   "handler": "ScriptCommand_Fade_FadeInBlack",
    "overlay": 36,
    "args": []
   },
   "428": {
-   "handler": "Scrcmd_Fade_FadeOutBlack",
+   "handler": "ScriptCommand_Fade_FadeOutBlack",
    "overlay": 36,
    "args": []
   },
   "429": {
-   "handler": "Scrcmd_Fade_FadeInWhite",
+   "handler": "ScriptCommand_Fade_FadeInWhite",
    "overlay": 36,
    "args": []
   },
   "430": {
-   "handler": "Scrcmd_Fade_FadeOutWhite",
+   "handler": "ScriptCommand_Fade_FadeOutWhite",
    "overlay": 36,
    "args": []
   },
   "431": {
-   "handler": "Scrcmd_FldBattle_RegisterAllowedSpecies",
+   "handler": "ScriptCommand_FieldBattle_RegisterAllowedSpecies",
    "overlay": 36,
    "args": [
     "any",
@@ -3339,7 +3339,7 @@
    ]
   },
   "432": {
-   "handler": "Scrcmd_FldBattle_CheckPartyRegulation",
+   "handler": "ScriptCommand_FieldBattle_CheckPartyRegulation",
    "overlay": 36,
    "args": [
     "any",
@@ -3347,19 +3347,19 @@
    ]
   },
   "433": {
-   "handler": "Scrcmd_FldeffCut_CallLeagueLiftWarp",
+   "handler": "ScriptCommand_FieldEffectCut_CallLeagueLiftWarp",
    "overlay": 36,
    "args": []
   },
   "434": {
-   "handler": "Scrcmd_Encount_SpawnMovePokemonIfInactive",
+   "handler": "ScriptCommand_Encounter_SpawnMovePokemonIfInactive",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "435": {
-   "handler": "Scrcmd_SpPokeGimmick_ReadSaveByte",
+   "handler": "ScriptCommand_SpecialPokemonGimmick_ReadSaveByte",
    "overlay": 12,
    "args": [
     "any",
@@ -3367,7 +3367,7 @@
    ]
   },
   "436": {
-   "handler": "Scrcmd_PokemonMisc_FieldTradeStart",
+   "handler": "ScriptCommand_PokemonMisc_FieldTradeStart",
    "overlay": 36,
    "args": [
     "any",
@@ -3375,7 +3375,7 @@
    ]
   },
   "437": {
-   "handler": "Scrcmd_PokemonMisc_FieldTradeCheck",
+   "handler": "ScriptCommand_PokemonMisc_FieldTradeCheck",
    "overlay": 36,
    "args": [
     "var",
@@ -3389,26 +3389,26 @@
    ]
   },
   "449": {
-   "handler": "Scrcmd_Misc_ElevatorSetTablePtr",
+   "handler": "ScriptCommand_Misc_ElevatorSetTablePtr",
    "overlay": 36,
    "args": [
     "u32"
    ]
   },
   "450": {
-   "handler": "Scrcmd_Misc_ElevatorBuildListMenu",
+   "handler": "ScriptCommand_Misc_ElevatorBuildListMenu",
    "overlay": 36,
    "args": []
   },
   "451": {
-   "handler": "Scrcmd_Misc_ElevatorChangeMap",
+   "handler": "ScriptCommand_Misc_ElevatorChangeMap",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "452": {
-   "handler": "Scrcmd_PokemonMisc_PokeDexIsComplete",
+   "handler": "ScriptCommand_PokemonMisc_PokemonDexIsComplete",
    "overlay": 36,
    "args": [
     "var",
@@ -3416,7 +3416,7 @@
    ]
   },
   "453": {
-   "handler": "Scrcmd_PokemonMisc_PokeDexGetEvaluationParams",
+   "handler": "ScriptCommand_PokemonMisc_PokemonDexGetEvaluationParams",
    "overlay": 36,
    "args": [
     "any",
@@ -3426,24 +3426,24 @@
    ]
   },
   "454": {
-   "handler": "Scrcmd_GameState_PokeDexGiveNational",
+   "handler": "ScriptCommand_GameState_PokemonDexGiveNational",
    "overlay": 12,
    "args": []
   },
   "455": {
-   "handler": "Scrcmd_GameState_PokeDexHaveNational",
+   "handler": "ScriptCommand_GameState_PokemonDexHaveNational",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "456": {
-   "handler": "Scrcmd_GameState_PokeDexEnable",
+   "handler": "ScriptCommand_GameState_PokemonDexEnable",
    "overlay": 12,
    "args": []
   },
   "457": {
-   "handler": "Scrcmd_Ndemo_NDemoStart",
+   "handler": "ScriptCommand_NDemo_NDemoStart",
    "overlay": 12,
    "args": [
     "u16",
@@ -3452,24 +3452,24 @@
    ]
   },
   "458": {
-   "handler": "Scrcmd_Ndemo_NDemoEnd",
+   "handler": "ScriptCommand_NDemo_NDemoEnd",
    "overlay": 12,
    "args": []
   },
   "459": {
-   "handler": "Scrcmd_Ndemo_NDemoReadyTalkMotion",
+   "handler": "ScriptCommand_NDemo_NDemoReadyTalkMotion",
    "overlay": 12,
    "args": []
   },
   "460": {
-   "handler": "Scrcmd_Misc_ElevatorGetMysteryEntryCount",
+   "handler": "ScriptCommand_Misc_ElevatorGetMysteryEntryCount",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "461": {
-   "handler": "Scrcmd_Misc_ElevatorRegisterBirthdayEntry",
+   "handler": "ScriptCommand_Misc_ElevatorRegisterBirthdayEntry",
    "overlay": 36,
    "args": [
     "any"
@@ -3502,7 +3502,7 @@
    ]
   },
   "465": {
-   "handler": "Scrcmd_PokemonMisc_MoveTutorCheckParty",
+   "handler": "ScriptCommand_PokemonMisc_MoveTutorCheckParty",
    "overlay": 36,
    "args": [
     "any",
@@ -3510,7 +3510,7 @@
    ]
   },
   "466": {
-   "handler": "Scrcmd_PokemonMisc_MoveTutorCheckPkm",
+   "handler": "ScriptCommand_PokemonMisc_MoveTutorCheckPkm",
    "overlay": 36,
    "args": [
     "any",
@@ -3519,7 +3519,7 @@
    ]
   },
   "467": {
-   "handler": "Scrcmd_PokemonMisc_MoveTutorGetMoveID",
+   "handler": "ScriptCommand_PokemonMisc_MoveTutorGetMoveID",
    "overlay": 36,
    "args": [
     "any",
@@ -3528,7 +3528,7 @@
    ]
   },
   "468": {
-   "handler": "Scrcmd_PokemonMisc_MoveTutorCallPokeSelect",
+   "handler": "ScriptCommand_PokemonMisc_MoveTutorCallPokemonSelect",
    "overlay": 36,
    "args": [
     "any",
@@ -3537,7 +3537,7 @@
    ]
   },
   "469": {
-   "handler": "Scrcmd_Pokemon_MoveReminderCheckPkm",
+   "handler": "ScriptCommand_Pokemon_MoveReminderCheckPkm",
    "overlay": 12,
    "args": [
     "var",
@@ -3545,7 +3545,7 @@
    ]
   },
   "470": {
-   "handler": "Scrcmd_Proc_MoveReminderCallMoveSelect",
+   "handler": "ScriptCommand_Proc_MoveReminderCallMoveSelect",
    "overlay": 12,
    "args": [
     "var",
@@ -3553,7 +3553,7 @@
    ]
   },
   "471": {
-   "handler": "Scrcmd_GameState_ObjInitPointGPos",
+   "handler": "ScriptCommand_GameState_ObjInitPointGPosition",
    "overlay": 12,
    "args": [
     "any",
@@ -3563,7 +3563,7 @@
    ]
   },
   "472": {
-   "handler": "Scrcmd_GameState_ObjInitWarpGPos",
+   "handler": "ScriptCommand_GameState_ObjInitWarpGPosition",
    "overlay": 12,
    "args": [
     "any",
@@ -3573,7 +3573,7 @@
    ]
   },
   "473": {
-   "handler": "Scrcmd_GameState_ObjInitNPCGPos",
+   "handler": "ScriptCommand_GameState_ObjInitNPCGPosition",
    "overlay": 12,
    "args": [
     "any",
@@ -3584,7 +3584,7 @@
    ]
   },
   "474": {
-   "handler": "Scrcmd_PhraseSelect_CallPhraseSelect",
+   "handler": "ScriptCommand_PhraseSelect_CallPhraseSelect",
    "overlay": 12,
    "args": [
     "any",
@@ -3602,7 +3602,7 @@
    ]
   },
   "476": {
-   "handler": "Scrcmd_Musical_DreamWorldItems",
+   "handler": "ScriptCommand_Musical_DreamWorldItems",
    "overlay": 12,
    "args": [
     "any",
@@ -3611,7 +3611,7 @@
    "area": "DreamWorld"
   },
   "477": {
-   "handler": "Scrcmd_FldeffCut_BroadcastGameBeacon",
+   "handler": "ScriptCommand_FieldEffectCut_BroadcastGameBeacon",
    "overlay": 36,
    "args": [
     "any",
@@ -3620,7 +3620,7 @@
    ]
   },
   "478": {
-   "handler": "Scrcmd_FldeffCut_PassPowerPopDepletedID",
+   "handler": "ScriptCommand_FieldEffectCut_PassPowerPopDepletedID",
    "overlay": 36,
    "args": [
     "var",
@@ -3628,12 +3628,12 @@
    ]
   },
   "479": {
-   "handler": "Scrcmd_FldeffCut_CallPassPowerFlash",
+   "handler": "ScriptCommand_FieldEffectCut_CallPassPowerFlash",
    "overlay": 36,
    "args": []
   },
   "480": {
-   "handler": "Scrcmd_Stadium_StadiumSetupActorsDouble",
+   "handler": "ScriptCommand_Stadium_StadiumSetupActorsDouble",
    "overlay": 12,
    "args": [
     "any",
@@ -3643,17 +3643,17 @@
    ]
   },
   "481": {
-   "handler": "Scrcmd_Stadium_StadiumLoadTrainerTable",
+   "handler": "ScriptCommand_Stadium_StadiumLoadTrainerTable",
    "overlay": 12,
    "args": []
   },
   "482": {
-   "handler": "Scrcmd_Stadium_StadiumFreeTrainerTable",
+   "handler": "ScriptCommand_Stadium_StadiumFreeTrainerTable",
    "overlay": 12,
    "args": []
   },
   "483": {
-   "handler": "Scrcmd_Stadium_StadiumSetupActorSingle",
+   "handler": "ScriptCommand_Stadium_StadiumSetupActorSingle",
    "overlay": 12,
    "args": [
     "any",
@@ -3662,7 +3662,7 @@
    ]
   },
   "484": {
-   "handler": "Scrcmd_Stadium_StadiumSetupActorsTriple",
+   "handler": "ScriptCommand_Stadium_StadiumSetupActorsTriple",
    "overlay": 12,
    "args": [
     "any",
@@ -3674,29 +3674,29 @@
    ]
   },
   "485": {
-   "handler": "Scrcmd_Stadium_StadiumResetTrainerFlags",
+   "handler": "ScriptCommand_Stadium_StadiumResetTrainerFlags",
    "overlay": 12,
    "args": []
   },
   "486": {
-   "handler": "Scrcmd_TrialHouse_TrialHouseWorkInit",
+   "handler": "ScriptCommand_TrialHouse_TrialHouseWorkInit",
    "overlay": 12,
    "args": []
   },
   "487": {
-   "handler": "Scrcmd_TrialHouse_TrialHouseWorkDelete",
+   "handler": "ScriptCommand_TrialHouse_TrialHouseWorkDelete",
    "overlay": 12,
    "args": []
   },
   "488": {
-   "handler": "Scrcmd_TrialHouse_TrialHousePrepareParty",
+   "handler": "ScriptCommand_TrialHouse_TrialHousePrepareParty",
    "overlay": 12,
    "args": [
     "any"
    ]
   },
   "489": {
-   "handler": "Scrcmd_TrialHouse_TrialHouseCallTeamSelect",
+   "handler": "ScriptCommand_TrialHouse_TrialHouseCallTeamSelect",
    "overlay": 12,
    "args": [
     "any",
@@ -3705,7 +3705,7 @@
    ]
   },
   "490": {
-   "handler": "Scrcmd_TrialHouse_TrialHouseSetTrainer",
+   "handler": "ScriptCommand_TrialHouse_TrialHouseSetTrainer",
    "overlay": 12,
    "args": [
     "any",
@@ -3714,7 +3714,7 @@
    "area": "TrialHouse"
   },
   "491": {
-   "handler": "Scrcmd_TrialHouse_TrialHouseMsgDisp",
+   "handler": "ScriptCommand_TrialHouse_TrialHouseMessageDisplay",
    "overlay": 12,
    "args": [
     "any",
@@ -3722,12 +3722,12 @@
    ]
   },
   "492": {
-   "handler": "Scrcmd_TrialHouse_TrialHouseStartBattle",
+   "handler": "ScriptCommand_TrialHouse_TrialHouseStartBattle",
    "overlay": 12,
    "args": []
   },
   "493": {
-   "handler": "Scrcmd_TrialHouse_TrialHouseSetDownloadMode",
+   "handler": "ScriptCommand_TrialHouse_TrialHouseSetDownloadMode",
    "overlay": 12,
    "args": [
     "any"
@@ -3735,7 +3735,7 @@
    "area": "TrialHouse"
   },
   "494": {
-   "handler": "Scrcmd_TrialHouse_TrialHouseSetBattleTestRank",
+   "handler": "ScriptCommand_TrialHouse_TrialHouseSetBattleTestRank",
    "overlay": 12,
    "args": [
     "any"
@@ -3743,14 +3743,14 @@
    "area": "TrainerCard"
   },
   "495": {
-   "handler": "Scrcmd_TrialHouse_TrialHouseGetBattleTestRank",
+   "handler": "ScriptCommand_TrialHouse_TrialHouseGetBattleTestRank",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "496": {
-   "handler": "Scrcmd_TrialHouse_TrialHouseDownloadExamination",
+   "handler": "ScriptCommand_TrialHouse_TrialHouseDownloadExamination",
    "overlay": 12,
    "args": [
     "var"
@@ -3758,7 +3758,7 @@
    "area": "TrialHouse"
   },
   "497": {
-   "handler": "Scrcmd_TrialHouse_TrialHouseCalcPointsStars",
+   "handler": "ScriptCommand_TrialHouse_TrialHouseCalculationPointsStars",
    "overlay": 12,
    "args": [
     "var",
@@ -3766,7 +3766,7 @@
    ]
   },
   "498": {
-   "handler": "Scrcmd_TrialHouse_TrialHouseGetExaminationType",
+   "handler": "ScriptCommand_TrialHouse_TrialHouseGetExaminationType",
    "overlay": 12,
    "args": [
     "var"
@@ -3774,14 +3774,14 @@
    "area": "TrialHouse"
   },
   "499": {
-   "handler": "Scrcmd_TrialHouse_TrialHouseSaveData",
+   "handler": "ScriptCommand_TrialHouse_TrialHouseSaveData",
    "overlay": 12,
    "args": [
     "any"
    ]
   },
   "500": {
-   "handler": "Scrcmd_TrialHouse_TrialHouseCallResults",
+   "handler": "ScriptCommand_TrialHouse_TrialHouseCallResults",
    "overlay": 12,
    "args": [
     "any",
@@ -3790,14 +3790,14 @@
    "area": "TrialHouse"
   },
   "501": {
-   "handler": "Scrcmd_TrialHouse_TrialHouseGetRecordMask",
+   "handler": "ScriptCommand_TrialHouse_TrialHouseGetRecordMask",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "502": {
-   "handler": "Scrcmd_PhraseInput_CheckWifiListFlags",
+   "handler": "ScriptCommand_PhraseInput_CheckWifiListFlags",
    "overlay": 33,
    "args": [
     "any",
@@ -3807,7 +3807,7 @@
    ]
   },
   "503": {
-   "handler": "Scrcmd_PhraseInput_WifiListOperation",
+   "handler": "ScriptCommand_PhraseInput_WifiListOperation",
    "overlay": 33,
    "args": [
     "any",
@@ -3817,7 +3817,7 @@
    ]
   },
   "504": {
-   "handler": "Scrcmd_PhraseInput_SetWifiFriendNameWord",
+   "handler": "ScriptCommand_PhraseInput_SetWifiFriendNameWord",
    "overlay": 33,
    "args": [
     "any",
@@ -3825,7 +3825,7 @@
    ]
   },
   "505": {
-   "handler": "Scrcmd_Field_CheckPmsWordPair",
+   "handler": "ScriptCommand_Field_CheckEasyChatWordPair",
    "overlay": 36,
    "args": [
     "any",
@@ -3835,7 +3835,7 @@
    ]
   },
   "506": {
-   "handler": "Scrcmd_PepQuiz_PepQuizGenerate",
+   "handler": "ScriptCommand_PepQuiz_PepQuizGenerate",
    "overlay": 36,
    "args": [
     "any",
@@ -3845,7 +3845,7 @@
    ]
   },
   "507": {
-   "handler": "Scrcmd_Misc_ItemCollectorCheckGroup",
+   "handler": "ScriptCommand_Misc_ItemCollectorCheckGroup",
    "overlay": 36,
    "args": [
     "any",
@@ -3853,7 +3853,7 @@
    ]
   },
   "508": {
-   "handler": "Scrcmd_Misc_ItemCollectorGetPrice",
+   "handler": "ScriptCommand_Misc_ItemCollectorGetPrice",
    "overlay": 36,
    "args": [
     "any",
@@ -3927,21 +3927,21 @@
    ]
   },
   "517": {
-   "handler": "Scrcmd_ProcFld_CallGreetingPhraseInput",
+   "handler": "ScriptCommand_ProcField_CallGreetingPhraseInput",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "518": {
-   "handler": "Scrcmd_ProcFld_CallThanksPhraseInput",
+   "handler": "ScriptCommand_ProcField_CallThanksPhraseInput",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "519": {
-   "handler": "Scrcmd_Word_WordSetPasserbyCount",
+   "handler": "ScriptCommand_Word_WordSetPasserbyCount",
    "overlay": 36,
    "args": [
     "u8"
@@ -3949,7 +3949,7 @@
    "area": "TrainerGameInfo"
   },
   "520": {
-   "handler": "Scrcmd_Word_WordSetThankedCount",
+   "handler": "ScriptCommand_Word_WordSetThankedCount",
    "overlay": 36,
    "args": [
     "u8"
@@ -3984,7 +3984,7 @@
    "area": "TrainerGameInfo"
   },
   "525": {
-   "handler": "Scrcmd_SpPokeGimmick_PokePartyFindEx",
+   "handler": "ScriptCommand_SpecialPokemonGimmick_PokemonPartyFindEx",
    "overlay": 12,
    "args": [
     "any",
@@ -3994,7 +3994,7 @@
    ]
   },
   "526": {
-   "handler": "Scrcmd_SpPokeGimmick_SpPokeJump",
+   "handler": "ScriptCommand_SpecialPokemonGimmick_SpecialPokemonJump",
    "overlay": 12,
    "args": [
     "any",
@@ -4006,7 +4006,7 @@
    ]
   },
   "527": {
-   "handler": "Scrcmd_SpPokeGimmick_SpPokeAppear",
+   "handler": "ScriptCommand_SpecialPokemonGimmick_SpecialPokemonAppear",
    "overlay": 12,
    "args": [
     "any",
@@ -4016,21 +4016,21 @@
    ]
   },
   "528": {
-   "handler": "Scrcmd_SpPokeGimmick_SpPokeWaitAnimEnd",
+   "handler": "ScriptCommand_SpecialPokemonGimmick_SpecialPokemonWaitAnimEnd",
    "overlay": 12,
    "args": [
     "any"
    ]
   },
   "529": {
-   "handler": "Scrcmd_SpPokeGimmick_SpPokeWaitFrame",
+   "handler": "ScriptCommand_SpecialPokemonGimmick_SpecialPokemonWaitFrame",
    "overlay": 12,
    "args": [
     "any"
    ]
   },
   "530": {
-   "handler": "Scrcmd_ActorMove_ActorMoveToHeight",
+   "handler": "ScriptCommand_ActorMove_ActorMoveToHeight",
    "overlay": 12,
    "args": [
     "any",
@@ -4039,14 +4039,14 @@
    ]
   },
   "531": {
-   "handler": "Scrcmd_ActorMove_ActorHoldPos",
+   "handler": "ScriptCommand_ActorMove_ActorHoldPosition",
    "overlay": 12,
    "args": [
     "any"
    ]
   },
   "532": {
-   "handler": "Scrcmd_PokeDisp_CallPokemonPreview",
+   "handler": "ScriptCommand_PokemonDisplay_CallPokemonPreview",
    "overlay": 36,
    "args": [
     "any",
@@ -4056,7 +4056,7 @@
    ]
   },
   "533": {
-   "handler": "Scrcmd_SpPokeGimmick_SetSpecialTransferUsed",
+   "handler": "ScriptCommand_SpecialPokemonGimmick_SetSpecialTransferUsed",
    "overlay": 12,
    "args": [
     "any",
@@ -4064,7 +4064,7 @@
    ]
   },
   "534": {
-   "handler": "Scrcmd_PokeDisp_IsOneShotDRObtained",
+   "handler": "ScriptCommand_PokemonDisplay_IsOneShotDRObtained",
    "overlay": 36,
    "args": [
     "any",
@@ -4073,14 +4073,14 @@
    "area": "TrainerCard"
   },
   "535": {
-   "handler": "Scrcmd_EntreeForest_MapChangeEntreeForest",
+   "handler": "ScriptCommand_EntreeForest_MapChangeEntreeForest",
    "overlay": 12,
    "args": [
     "any"
    ]
   },
   "536": {
-   "handler": "Scrcmd_EntreeForest_EntreeForestGetInfo",
+   "handler": "ScriptCommand_EntreeForest_EntreeForestGetInfo",
    "overlay": 12,
    "args": [
     "any",
@@ -4089,7 +4089,7 @@
    "area": "AreaNPC"
   },
   "537": {
-   "handler": "Scrcmd_EntreeForest_EntreeForestToggleKeepPkm",
+   "handler": "ScriptCommand_EntreeForest_EntreeForestToggleKeepPkm",
    "overlay": 12,
    "args": [
     "any",
@@ -4098,7 +4098,7 @@
    "area": "AreaNPC"
   },
   "538": {
-   "handler": "Scrcmd_EntreeForest_WordSetLoadEntreeForestPkmName",
+   "handler": "ScriptCommand_EntreeForest_WordSetLoadEntreeForestPkmName",
    "overlay": 12,
    "args": [
     "any",
@@ -4106,12 +4106,12 @@
    ]
   },
   "539": {
-   "handler": "Scrcmd_EntreeForest_EntreeForestSpawnAllPkm",
+   "handler": "ScriptCommand_EntreeForest_EntreeForestSpawnAllPkm",
    "overlay": 12,
    "args": []
   },
   "540": {
-   "handler": "Scrcmd_EntreeForest_EntreeForestStartBattle",
+   "handler": "ScriptCommand_EntreeForest_EntreeForestStartBattle",
    "overlay": 12,
    "args": [
     "any",
@@ -4119,7 +4119,7 @@
    ]
   },
   "541": {
-   "handler": "Scrcmd_EntreeForest_EntreeForestRemovePkm",
+   "handler": "ScriptCommand_EntreeForest_EntreeForestRemovePkm",
    "overlay": 12,
    "args": [
     "any"
@@ -4127,14 +4127,14 @@
    "area": "AreaNPC"
   },
   "542": {
-   "handler": "Scrcmd_Encount_FishingChallengeGetRandomPkm",
+   "handler": "ScriptCommand_Encounter_FishingChallengeGetRandomPkm",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "543": {
-   "handler": "Scrcmd_GameState_SeasonTrainerGetObjCode",
+   "handler": "ScriptCommand_GameState_SeasonTrainerGetObjCode",
    "overlay": 12,
    "args": [
     "any",
@@ -4142,7 +4142,7 @@
    ]
   },
   "544": {
-   "handler": "Scrcmd_GameState_SeasonTrainerGetTrainerID",
+   "handler": "ScriptCommand_GameState_SeasonTrainerGetTrainerID",
    "overlay": 12,
    "args": [
     "any",
@@ -4150,7 +4150,7 @@
    ]
   },
   "545": {
-   "handler": "Scrcmd_Misc_AnvilleTrainGetModelID",
+   "handler": "ScriptCommand_Misc_AnvilleTrainGetModelID",
    "overlay": 36,
    "args": [
     "any",
@@ -4158,14 +4158,14 @@
    ]
   },
   "546": {
-   "handler": "Scrcmd_Misc_AnvilleTrainGetDailyIndex",
+   "handler": "ScriptCommand_Misc_AnvilleTrainGetDailyIndex",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "547": {
-   "handler": "Scrcmd_PokemonMisc_PokePartyGetHiddenPowerType",
+   "handler": "ScriptCommand_PokemonMisc_PokemonPartyGetHiddenPowerType",
    "overlay": 36,
    "args": [
     "var",
@@ -4173,7 +4173,7 @@
    ]
   },
   "548": {
-   "handler": "Scrcmd_PokemonMisc_PokePartyGetIV",
+   "handler": "ScriptCommand_PokemonMisc_PokemonPartyGetIV",
    "overlay": 36,
    "args": [
     "any",
@@ -4182,21 +4182,21 @@
    ]
   },
   "549": {
-   "handler": "Scrcmd_PokemonMisc_ItemGetRandomOwnedTMMove",
+   "handler": "ScriptCommand_PokemonMisc_ItemGetRandomOwnedTMMove",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "550": {
-   "handler": "Scrcmd_Enceff_StartCountOtherOtIdsTask",
+   "handler": "ScriptCommand_EncounterEffect_StartCountOtherOtIdsTask",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "551": {
-   "handler": "Scrcmd_PokeDisp_RecordAdd",
+   "handler": "ScriptCommand_PokemonDisplay_RecordAdd",
    "overlay": 36,
    "args": [
     "any",
@@ -4204,7 +4204,7 @@
    ]
   },
   "552": {
-   "handler": "Scrcmd_PokeDisp_RecordGet",
+   "handler": "ScriptCommand_PokemonDisplay_RecordGet",
    "overlay": 36,
    "args": [
     "any",
@@ -4212,7 +4212,7 @@
    ]
   },
   "554": {
-   "handler": "Scrcmd_PokeDisp_TVGenProgramMsgID",
+   "handler": "ScriptCommand_PokemonDisplay_TVGenProgramMessageID",
    "overlay": 36,
    "args": [
     "any",
@@ -4221,7 +4221,7 @@
    "area": "HollowRival"
   },
   "555": {
-   "handler": "Scrcmd_PokeDisp_StartSwapNpcEvent",
+   "handler": "ScriptCommand_PokemonDisplay_StartSwapNpcEvent",
    "overlay": 36,
    "args": [
     "any",
@@ -4229,21 +4229,21 @@
    ]
   },
   "557": {
-   "handler": "Scrcmd_FldWipe3dobj_FieldEffect",
+   "handler": "ScriptCommand_FieldWipe3dobj_FieldEffect",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "558": {
-   "handler": "Scrcmd_FieldActor_SetActorZoneDeleteOff",
+   "handler": "ScriptCommand_FieldActor_SetActorZoneDeleteOff",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "559": {
-   "handler": "Scrcmd_PokemonMisc_WordSetLoadPastTradePkmName",
+   "handler": "ScriptCommand_PokemonMisc_WordSetLoadPastTradePkmName",
    "overlay": 36,
    "args": [
     "any",
@@ -4251,7 +4251,7 @@
    ]
   },
   "560": {
-   "handler": "Scrcmd_Msg_MsgPlaceSignFont4",
+   "handler": "ScriptCommand_Message_MessagePlaceSignFont4",
    "overlay": 36,
    "args": [
     "any",
@@ -4266,14 +4266,14 @@
    ]
   },
   "561": {
-   "handler": "Scrcmd_ProcFld_CallGameManual",
+   "handler": "ScriptCommand_ProcField_CallGameManual",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "562": {
-   "handler": "Scrcmd_PokemonMisc_ControlLegendMon",
+   "handler": "ScriptCommand_PokemonMisc_ControlLegendMon",
    "overlay": 36,
    "args": [
     "any",
@@ -4281,14 +4281,14 @@
    ]
   },
   "563": {
-   "handler": "Scrcmd_Leaves_UnityTowerGetVisitorCountry",
+   "handler": "ScriptCommand_Leaves_UnityTowerGetVisitorCountry",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "564": {
-   "handler": "Scrcmd_FieldActor_ActorFallDownToXZ",
+   "handler": "ScriptCommand_FieldActor_ActorFallDownToXZ",
    "overlay": 36,
    "args": [
     "any",
@@ -4298,7 +4298,7 @@
    ]
   },
   "565": {
-   "handler": "Scrcmd_Sound_BGMPlayEx",
+   "handler": "ScriptCommand_Sound_BGMPlayEx",
    "overlay": 36,
    "args": [
     "u16",
@@ -4306,7 +4306,7 @@
    ]
   },
   "566": {
-   "handler": "Scrcmd_Misc_WordSetLoadItemCollectorPrice",
+   "handler": "ScriptCommand_Misc_WordSetLoadItemCollectorPrice",
    "overlay": 36,
    "args": [
     "any",
@@ -4316,7 +4316,7 @@
    ]
   },
   "567": {
-   "handler": "Scrcmd_Misc_ItemCollectorSell",
+   "handler": "ScriptCommand_Misc_ItemCollectorSell",
    "overlay": 36,
    "args": [
     "any",
@@ -4324,21 +4324,21 @@
    ]
   },
   "568": {
-   "handler": "Scrcmd_Sound_BGMChangeMapEx",
+   "handler": "ScriptCommand_Sound_BGMChangeMapEx",
    "overlay": 36,
    "args": [
     "u16"
    ]
   },
   "569": {
-   "handler": "Scrcmd_FieldActor_CheckPlayerFormModel",
+   "handler": "ScriptCommand_FieldActor_CheckPlayerFormModel",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "570": {
-   "handler": "Scrcmd_Sound_PokeVoicePlay",
+   "handler": "ScriptCommand_Sound_PokemonVoicePlay",
    "overlay": 36,
    "args": [
     "any",
@@ -4346,22 +4346,22 @@
    ]
   },
   "571": {
-   "handler": "Scrcmd_SpPoke_NuvemaGimmickSetVisible",
+   "handler": "ScriptCommand_SpecialPokemon_NuvemaGimmickSetVisible",
    "overlay": 12,
    "args": []
   },
   "572": {
-   "handler": "Scrcmd_SpPoke_NuvemaGimmickPlay",
+   "handler": "ScriptCommand_SpecialPokemon_NuvemaGimmickPlay",
    "overlay": 12,
    "args": []
   },
   "573": {
-   "handler": "Scrcmd_SpPoke_NuvemaGimmickWaitAnim",
+   "handler": "ScriptCommand_SpecialPokemon_NuvemaGimmickWaitAnim",
    "overlay": 12,
    "args": []
   },
   "574": {
-   "handler": "Scrcmd_DayCare_DayCareGetSexForNamePrint",
+   "handler": "ScriptCommand_DayCare_DayCareGetSexForNamePrint",
    "overlay": 12,
    "args": [
     "var",
@@ -4370,12 +4370,12 @@
    ]
   },
   "575": {
-   "handler": "Scrcmd_PlaceName_CallPlaceNameDisp",
+   "handler": "ScriptCommand_PlaceName_CallPlaceNameDisplay",
    "overlay": 36,
    "args": []
   },
   "576": {
-   "handler": "Scrcmd_Sound_FadeBgmVolume",
+   "handler": "ScriptCommand_Sound_FadeBgmVolume",
    "overlay": 36,
    "args": [
     "any",
@@ -4383,28 +4383,28 @@
    ]
   },
   "577": {
-   "handler": "Scrcmd_Sound_RestoreBgmVolume",
+   "handler": "ScriptCommand_Sound_RestoreBgmVolume",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "581": {
-   "handler": "Scrcmd_Sound_BGMFadeOut",
+   "handler": "ScriptCommand_Sound_BGMFadeOut",
    "overlay": 36,
    "args": [
     "u16"
    ]
   },
   "582": {
-   "handler": "Scrcmd_Sound_BGMFadeOutAll",
+   "handler": "ScriptCommand_Sound_BGMFadeOutAll",
    "overlay": 36,
    "args": [
     "u16"
    ]
   },
   "583": {
-   "handler": "Scrcmd_Mapchange_MapChangeRail",
+   "handler": "ScriptCommand_MapChange_MapChangeRail",
    "overlay": 36,
    "args": [
     "u16",
@@ -4422,7 +4422,7 @@
    ]
   },
   "584": {
-   "handler": "Scrcmd_FieldActor_PlayerMoveToYAsync_0248",
+   "handler": "ScriptCommand_FieldActor_PlayerMoveToYAsync_0248",
    "overlay": 36,
    "args": [
     "any",
@@ -4432,7 +4432,7 @@
    ]
   },
   "585": {
-   "handler": "Scrcmd_Stadium_GetRandomDistinctSix",
+   "handler": "ScriptCommand_Stadium_GetRandomDistinctSix",
    "overlay": 12,
    "args": [
     "var",
@@ -4444,29 +4444,29 @@
    ]
   },
   "586": {
-   "handler": "Scrcmd_Network_FieldSubscreenIsEnabled",
+   "handler": "ScriptCommand_Network_FieldSubscreenIsEnabled",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "587": {
-   "handler": "Scrcmd_Network_FieldSubscreenDisable",
+   "handler": "ScriptCommand_Network_FieldSubscreenDisable",
    "overlay": 12,
    "args": []
   },
   "588": {
-   "handler": "Scrcmd_Sound_BGMAmbienceResume",
+   "handler": "ScriptCommand_Sound_BGMAmbienceResume",
    "overlay": 36,
    "args": []
   },
   "589": {
-   "handler": "Scrcmd_Gym_RollerCoasterAmbienceStart",
+   "handler": "ScriptCommand_Gym_RollerCoasterAmbienceStart",
    "overlay": 36,
    "args": []
   },
   "590": {
-   "handler": "Scrcmd_Pokemon_PokePartyIsFullPP",
+   "handler": "ScriptCommand_Pokemon_PokemonPartyIsFullPP",
    "overlay": 12,
    "args": [
     "var",
@@ -4474,7 +4474,7 @@
    ]
   },
   "591": {
-   "handler": "Scrcmd_FieldActor_ActorWalkRoute",
+   "handler": "ScriptCommand_FieldActor_ActorWalkRoute",
    "overlay": 36,
    "args": [
     "any",
@@ -4487,7 +4487,7 @@
    "conditional": true
   },
   "592": {
-   "handler": "Scrcmd_PairSys_ActorPairSet",
+   "handler": "ScriptCommand_PairSystem_ActorPairSet",
    "overlay": 12,
    "args": [
     "any",
@@ -4498,7 +4498,7 @@
    ]
   },
   "593": {
-   "handler": "Scrcmd_PairSys_ActorPairEnd",
+   "handler": "ScriptCommand_PairSystem_ActorPairEnd",
    "overlay": 12,
    "args": [
     "any",
@@ -4510,33 +4510,33 @@
    ]
   },
   "594": {
-   "handler": "Scrcmd_PairSys_ActorPairGetTrID",
+   "handler": "ScriptCommand_PairSystem_ActorPairGetTrainerID",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "595": {
-   "handler": "Scrcmd_PairSys_ActorPairSetMoveEnable",
+   "handler": "ScriptCommand_PairSystem_ActorPairSetMoveEnable",
    "overlay": 12,
    "args": [
     "u8"
    ]
   },
   "602": {
-   "handler": "Scrcmd_Proc_GimmickSetNimbasaGym",
+   "handler": "ScriptCommand_Proc_GimmickSetNimbasaGym",
    "overlay": 12,
    "args": [
     "any"
    ]
   },
   "603": {
-   "handler": "Scrcmd_Gym_GymElecReapplyProgress",
+   "handler": "ScriptCommand_Gym_GymElecReapplyProgress",
    "overlay": 36,
    "args": []
   },
   "604": {
-   "handler": "Scrcmd_Gym_GymElecSetFollower",
+   "handler": "ScriptCommand_Gym_GymElecSetFollower",
    "overlay": 36,
    "args": [
     "u16",
@@ -4545,21 +4545,21 @@
    ]
   },
   "605": {
-   "handler": "Scrcmd_Gym_GymElecSetProgress",
+   "handler": "ScriptCommand_Gym_GymElecSetProgress",
    "overlay": 36,
    "args": [
     "u16"
    ]
   },
   "607": {
-   "handler": "Scrcmd_Gym_GymElecSetStage",
+   "handler": "ScriptCommand_Gym_GymElecSetStage",
    "overlay": 36,
    "args": [
     "u16"
    ]
   },
   "610": {
-   "handler": "Scrcmd_HollowRival_HollowRivalSetValue",
+   "handler": "ScriptCommand_HollowRival_HollowRivalSetValue",
    "overlay": 12,
    "args": [
     "u16",
@@ -4568,7 +4568,7 @@
    "area": "HollowRival"
   },
   "611": {
-   "handler": "Scrcmd_HollowRival_HollowRivalSetFlag",
+   "handler": "ScriptCommand_HollowRival_HollowRivalSetFlag",
    "overlay": 12,
    "args": [
     "u16"
@@ -4576,7 +4576,7 @@
    "area": "HollowRival"
   },
   "612": {
-   "handler": "Scrcmd_HollowRival_HollowRivalCheckCount",
+   "handler": "ScriptCommand_HollowRival_HollowRivalCheckCount",
    "overlay": 12,
    "args": [
     "var",
@@ -4585,7 +4585,7 @@
    "area": "HollowRival"
   },
   "613": {
-   "handler": "Scrcmd_ProcFld_CallXTransceiverSecret",
+   "handler": "ScriptCommand_ProcField_CallXTransceiverSecret",
    "overlay": 36,
    "args": [
     "any"
@@ -4593,7 +4593,7 @@
    "area": "HollowRival"
   },
   "614": {
-   "handler": "Scrcmd_HollowRival_HollowRivalGetCounter",
+   "handler": "ScriptCommand_HollowRival_HollowRivalGetCounter",
    "overlay": 12,
    "args": [
     "var"
@@ -4601,25 +4601,25 @@
    "area": "HollowRival"
   },
   "615": {
-   "handler": "Scrcmd_HollowRival_HollowRivalSetMet",
+   "handler": "ScriptCommand_HollowRival_HollowRivalSetMet",
    "overlay": 12,
    "args": [],
    "area": "HollowRival"
   },
   "616": {
-   "handler": "Scrcmd_Gym_GymInsectPlayObject",
+   "handler": "ScriptCommand_Gym_GymInsectPlayObject",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "617": {
-   "handler": "Scrcmd_Gym_GymInsectShowEffect",
+   "handler": "ScriptCommand_Gym_GymInsectShowEffect",
    "overlay": 36,
    "args": []
   },
   "620": {
-   "handler": "Scrcmd_Word_WordSetMedalName",
+   "handler": "ScriptCommand_Word_WordSetMedalName",
    "overlay": 36,
    "args": [
     "u8",
@@ -4627,7 +4627,7 @@
    ]
   },
   "621": {
-   "handler": "Scrcmd_Word_WordSetMedalRank",
+   "handler": "ScriptCommand_Word_WordSetMedalRank",
    "overlay": 36,
    "args": [
     "u8",
@@ -4635,7 +4635,7 @@
    ]
   },
   "622": {
-   "handler": "Scrcmd_Medal_MedalGetCount",
+   "handler": "ScriptCommand_Medal_MedalGetCount",
    "overlay": 36,
    "args": [
     "u8",
@@ -4643,7 +4643,7 @@
    ]
   },
   "625": {
-   "handler": "Scrcmd_Medal_MedalAcknowledge",
+   "handler": "ScriptCommand_Medal_MedalAcknowledge",
    "overlay": 36,
    "args": [
     "any",
@@ -4651,7 +4651,7 @@
    ]
   },
   "626": {
-   "handler": "Scrcmd_Medal_MedalGetSpinTradeActor",
+   "handler": "ScriptCommand_Medal_MedalGetSpinTradeActor",
    "overlay": 36,
    "args": [
     "var",
@@ -4659,7 +4659,7 @@
    ]
   },
   "627": {
-   "handler": "Scrcmd_Medal_MedalGive",
+   "handler": "ScriptCommand_Medal_MedalGive",
    "overlay": 36,
    "args": [
     "any"
@@ -4671,7 +4671,7 @@
    "args": []
   },
   "629": {
-   "handler": "Scrcmd_Word_WordSetFunfestMission",
+   "handler": "ScriptCommand_Word_WordSetFunfestMission",
    "overlay": 36,
    "args": [
     "u8",
@@ -4693,7 +4693,7 @@
    "args": []
   },
   "632": {
-   "handler": "Scrcmd_Msg_FunfestDispSalesmanMessage",
+   "handler": "ScriptCommand_Message_FunfestDisplaySalesmanMessage",
    "overlay": 36,
    "args": [
     "any",
@@ -4761,7 +4761,7 @@
    ]
   },
   "644": {
-   "handler": "Scrcmd_ProcFld_CallPlaceSelect",
+   "handler": "ScriptCommand_ProcField_CallPlaceSelect",
    "overlay": 36,
    "args": [
     "var",
@@ -4769,7 +4769,7 @@
    ]
   },
   "645": {
-   "handler": "Scrcmd_ProcFld_CallWordSetPokeNameInput",
+   "handler": "ScriptCommand_ProcField_CallWordSetPokemonNameInput",
    "overlay": 36,
    "args": [
     "any",
@@ -4778,7 +4778,7 @@
    ]
   },
   "650": {
-   "handler": "Scrcmd_Mapchange_MapChangeFlyWarp",
+   "handler": "ScriptCommand_MapChange_MapChangeFlyWarp",
    "overlay": 36,
    "args": [
     "u16",
@@ -4795,49 +4795,49 @@
    "args": []
   },
   "654": {
-   "handler": "Scrcmd_Gym_MistraltonGymFireCannon",
+   "handler": "ScriptCommand_Gym_MistraltonGymFireCannon",
    "overlay": 36,
    "args": [
     "u16"
    ]
   },
   "655": {
-   "handler": "Scrcmd_ProcFld_CallRivalNameInput",
+   "handler": "ScriptCommand_ProcField_CallRivalNameInput",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "656": {
-   "handler": "Scrcmd_Word_WordSetLoadRivalName",
+   "handler": "ScriptCommand_Word_WordSetLoadRivalName",
    "overlay": 36,
    "args": [
     "u8"
    ]
   },
   "657": {
-   "handler": "Scrcmd_Gym_VirbankGymStopModelAnimations",
+   "handler": "ScriptCommand_Gym_VirbankGymStopModelAnimations",
    "overlay": 36,
    "args": [
     "u16"
    ]
   },
   "658": {
-   "handler": "Scrcmd_Gym_VirbankGymSetActorFlag",
+   "handler": "ScriptCommand_Gym_VirbankGymSetActorFlag",
    "overlay": 36,
    "args": [
     "u16"
    ]
   },
   "659": {
-   "handler": "Scrcmd_HiddenHollow_HiddenHollowCallWarpIn",
+   "handler": "ScriptCommand_HiddenHollow_HiddenHollowCallWarpIn",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "660": {
-   "handler": "Scrcmd_HiddenHollow_HiddenHollowGetParam",
+   "handler": "ScriptCommand_HiddenHollow_HiddenHollowGetParam",
    "overlay": 36,
    "args": [
     "any",
@@ -4845,17 +4845,17 @@
    ]
   },
   "661": {
-   "handler": "Scrcmd_HiddenHollow_HiddenHollowReset",
+   "handler": "ScriptCommand_HiddenHollow_HiddenHollowReset",
    "overlay": 36,
    "args": []
   },
   "662": {
-   "handler": "Scrcmd_HiddenHollow_HiddenHollowCallWarpOut",
+   "handler": "ScriptCommand_HiddenHollow_HiddenHollowCallWarpOut",
    "overlay": 36,
    "args": []
   },
   "663": {
-   "handler": "Scrcmd_Encount_CallWildBattleEx",
+   "handler": "ScriptCommand_Encounter_CallWildBattleEx",
    "overlay": 36,
    "args": [
     "any",
@@ -4865,7 +4865,7 @@
    ]
   },
   "664": {
-   "handler": "Scrcmd_Word_WordSetEmptyFileMessage",
+   "handler": "ScriptCommand_Word_WordSetEmptyFileMessage",
    "overlay": 36,
    "args": [
     "u8",
@@ -4873,7 +4873,7 @@
    ]
   },
   "665": {
-   "handler": "Scrcmd_Word_WordSetLoadAbility",
+   "handler": "ScriptCommand_Word_WordSetLoadAbility",
    "overlay": 36,
    "args": [
     "u8",
@@ -4885,7 +4885,7 @@
    ]
   },
   "666": {
-   "handler": "Scrcmd_Word_WordSetLoadNature",
+   "handler": "ScriptCommand_Word_WordSetLoadNature",
    "overlay": 36,
    "args": [
     "u8",
@@ -4893,14 +4893,14 @@
    ]
   },
   "667": {
-   "handler": "Scrcmd_Word_WordSetLoadJoinAvenueName",
+   "handler": "ScriptCommand_Word_WordSetLoadJoinAvenueName",
    "overlay": 36,
    "args": [
     "u8"
    ]
   },
   "670": {
-   "handler": "Scrcmd_Medal_MedalGetFieldEffectID",
+   "handler": "ScriptCommand_Medal_MedalGetFieldEffectID",
    "overlay": 36,
    "args": [
     "any",
@@ -4908,14 +4908,14 @@
    ]
   },
   "671": {
-   "handler": "Scrcmd_Medal_MedalDiscover",
+   "handler": "ScriptCommand_Medal_MedalDiscover",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "672": {
-   "handler": "Scrcmd_Medal_MedalIsObtained",
+   "handler": "ScriptCommand_Medal_MedalIsObtained",
    "overlay": 36,
    "args": [
     "var",
@@ -4923,84 +4923,84 @@
    ]
   },
   "673": {
-   "handler": "Scrcmd_Medal_MedalGetMostCompleteCategory",
+   "handler": "ScriptCommand_Medal_MedalGetMostCompleteCategory",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "674": {
-   "handler": "Scrcmd_Gym_HumilauGymPlayLeaderSplash",
+   "handler": "ScriptCommand_Gym_HumilauGymPlayLeaderSplash",
    "overlay": 36,
    "args": []
   },
   "675": {
-   "handler": "Scrcmd_Gym_HumilauGymPlayLeaderWaves",
+   "handler": "ScriptCommand_Gym_HumilauGymPlayLeaderWaves",
    "overlay": 36,
    "args": []
   },
   "676": {
-   "handler": "Scrcmd_Proc_GimmickResetOpelucid",
+   "handler": "ScriptCommand_Proc_GimmickResetOpelucid",
    "overlay": 12,
    "args": []
   },
   "677": {
-   "handler": "Scrcmd_Gym_OpelucidGymCallMove",
+   "handler": "ScriptCommand_Gym_OpelucidGymCallMove",
    "overlay": 36,
    "args": [
     "u16"
    ]
   },
   "678": {
-   "handler": "Scrcmd_Gym_OpelucidGymRefreshVars",
+   "handler": "ScriptCommand_Gym_OpelucidGymRefreshVars",
    "overlay": 36,
    "args": []
   },
   "679": {
-   "handler": "Scrcmd_Gym_OpelucidGymCallButton",
+   "handler": "ScriptCommand_Gym_OpelucidGymCallButton",
    "overlay": 36,
    "args": [
     "u16"
    ]
   },
   "680": {
-   "handler": "Scrcmd_Gym_OpelucidGymFreeHeap",
+   "handler": "ScriptCommand_Gym_OpelucidGymFreeHeap",
    "overlay": 36,
    "args": []
   },
   "681": {
-   "handler": "Scrcmd_Gym_OpelucidGymCreateHeap",
+   "handler": "ScriptCommand_Gym_OpelucidGymCreateHeap",
    "overlay": 36,
    "args": []
   },
   "684": {
-   "handler": "Scrcmd_FldeffLeaves_CallLeafPileStuck",
+   "handler": "ScriptCommand_FieldEffectLeaves_CallLeafPileStuck",
    "overlay": 36,
    "args": []
   },
   "686": {
-   "handler": "Scrcmd_Keysystem_GameGetMyCity",
+   "handler": "ScriptCommand_Keysystem_GameGetMyCity",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "687": {
-   "handler": "Scrcmd_Keysystem_GameGetDifficulty",
+   "handler": "ScriptCommand_Keysystem_GameGetDifficulty",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "688": {
-   "handler": "Scrcmd_Keysystem_CallUnovaLinkKeyUnlock",
+   "handler": "ScriptCommand_Keysystem_CallUnovaLinkKeyUnlock",
    "overlay": 12,
    "args": [
     "any"
    ]
   },
   "689": {
-   "handler": "Scrcmd_Keysystem_KeyInfoGetChamberKey",
+   "handler": "ScriptCommand_Keysystem_KeyInfoGetChamberKey",
    "overlay": 12,
    "args": [
     "var"
@@ -5008,7 +5008,7 @@
    "area": "Keys"
   },
   "690": {
-   "handler": "Scrcmd_DownloadData_MemoryLinkCheckFlag",
+   "handler": "ScriptCommand_DownloadData_MemoryLinkCheckFlag",
    "overlay": 12,
    "args": [
     "any",
@@ -5016,7 +5016,7 @@
    ]
   },
   "691": {
-   "handler": "Scrcmd_DownloadData_MemoryLinkGetVar",
+   "handler": "ScriptCommand_DownloadData_MemoryLinkGetVar",
    "overlay": 12,
    "args": [
     "any",
@@ -5024,7 +5024,7 @@
    ]
   },
   "692": {
-   "handler": "Scrcmd_DownloadData_MemoryLinkIsPlayerLinked",
+   "handler": "ScriptCommand_DownloadData_MemoryLinkIsPlayerLinked",
    "overlay": 12,
    "args": [
     "any",
@@ -5032,7 +5032,7 @@
    ]
   },
   "693": {
-   "handler": "Scrcmd_DownloadData_WordSetMemoryLinkPlayerName",
+   "handler": "ScriptCommand_DownloadData_WordSetMemoryLinkPlayerName",
    "overlay": 12,
    "args": [
     "any",
@@ -5040,7 +5040,7 @@
    ]
   },
   "694": {
-   "handler": "Scrcmd_DownloadData_MemoryLinkCheckMusical",
+   "handler": "ScriptCommand_DownloadData_MemoryLinkCheckMusical",
    "overlay": 12,
    "args": [
     "any",
@@ -5049,7 +5049,7 @@
    "area": "Musical"
   },
   "695": {
-   "handler": "Scrcmd_DownloadData_MemoryLinkAddMusicalProps",
+   "handler": "ScriptCommand_DownloadData_MemoryLinkAddMusicalProps",
    "overlay": 12,
    "args": [
     "var"
@@ -5057,29 +5057,29 @@
    "area": "Musical"
   },
   "696": {
-   "handler": "Scrcmd_Pedometer_PedometerStart",
+   "handler": "ScriptCommand_Pedometer_PedometerStart",
    "overlay": 12,
    "args": []
   },
   "697": {
-   "handler": "Scrcmd_Pedometer_PedometerEnd",
+   "handler": "ScriptCommand_Pedometer_PedometerEnd",
    "overlay": 12,
    "args": []
   },
   "698": {
-   "handler": "Scrcmd_Pedometer_PedometerGet",
+   "handler": "ScriptCommand_Pedometer_PedometerGet",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "699": {
-   "handler": "Scrcmd_Gym_Gym0601FanAmbienceStart",
+   "handler": "ScriptCommand_Gym_Gym0601FanAmbienceStart",
    "overlay": 36,
    "args": []
   },
   "700": {
-   "handler": "Scrcmd_PokeDisp_TVCheckCommercial",
+   "handler": "ScriptCommand_PokemonDisplay_TVCheckCommercial",
    "overlay": 36,
    "args": [
     "any",
@@ -5087,14 +5087,14 @@
    ]
   },
   "701": {
-   "handler": "Scrcmd_PokeDisp_TVGenCommercialMsgID",
+   "handler": "ScriptCommand_PokemonDisplay_TVGenCommercialMessageID",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "702": {
-   "handler": "Scrcmd_FieldActor_ActorMoveLinear",
+   "handler": "ScriptCommand_FieldActor_ActorMoveLinear",
    "overlay": 36,
    "args": [
     "any",
@@ -5105,7 +5105,7 @@
    ]
   },
   "704": {
-   "handler": "Scrcmd_PokemonMisc_FieldTradeGetSpecies",
+   "handler": "ScriptCommand_PokemonMisc_FieldTradeGetSpecies",
    "overlay": 36,
    "args": [
     "var",
@@ -5117,14 +5117,14 @@
    ]
   },
   "706": {
-   "handler": "Scrcmd_Encount_RepelRearm",
+   "handler": "ScriptCommand_Encounter_RepelRearm",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "707": {
-   "handler": "Scrcmd_HollowRival_HollowRivalSetSpecies",
+   "handler": "ScriptCommand_HollowRival_HollowRivalSetSpecies",
    "overlay": 12,
    "args": [
     "any"
@@ -5137,14 +5137,14 @@
    "args": []
   },
   "709": {
-   "handler": "Scrcmd_PokeDisp_JoinAvenueRecordActivity",
+   "handler": "ScriptCommand_PokemonDisplay_JoinAvenueRecordActivity",
    "overlay": 36,
    "args": [
     "u16"
    ]
   },
   "710": {
-   "handler": "Scrcmd_JoinAvenueStore_JoinAvenueStoreStart",
+   "handler": "ScriptCommand_JoinAvenueStore_JoinAvenueStoreStart",
    "overlay": 12,
    "args": [],
    "swap": [
@@ -5153,7 +5153,7 @@
    ]
   },
   "711": {
-   "handler": "Scrcmd_JoinAvenueStore_JoinAvenueStoreEnd",
+   "handler": "ScriptCommand_JoinAvenueStore_JoinAvenueStoreEnd",
    "overlay": 12,
    "args": [],
    "swap": [
@@ -5162,21 +5162,21 @@
    ]
   },
   "714": {
-   "handler": "Scrcmd_ProcFld_CallHappyPhraseInput",
+   "handler": "ScriptCommand_ProcField_CallHappyPhraseInput",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "715": {
-   "handler": "Scrcmd_JoinAvenueStore_PokewoodGetLevel",
+   "handler": "ScriptCommand_JoinAvenueStore_PokestarGetLevel",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "719": {
-   "handler": "Scrcmd_Leaves_PokeDexCheckHabitatList",
+   "handler": "ScriptCommand_Leaves_PokemonDexCheckHabitatList",
    "overlay": 36,
    "args": [
     "any",
@@ -5186,12 +5186,12 @@
    ]
   },
   "720": {
-   "handler": "Scrcmd_GameState_PokeDexEnableHabitatList",
+   "handler": "ScriptCommand_GameState_PokemonDexEnableHabitatList",
    "overlay": 12,
    "args": []
   },
   "721": {
-   "handler": "Scrcmd_Leaves_KeyInfoGetMyCityProgress",
+   "handler": "ScriptCommand_Leaves_KeyInfoGetMyCityProgress",
    "overlay": 36,
    "args": [
     "var"
@@ -5199,12 +5199,12 @@
    "area": "Keys"
   },
   "722": {
-   "handler": "Scrcmd_GameState_FieldOpenRestoreLCD",
+   "handler": "ScriptCommand_GameState_FieldOpenRestoreLCD",
    "overlay": 12,
    "args": []
   },
   "723": {
-   "handler": "Scrcmd_HollowRival_HollowRivalGetValue",
+   "handler": "ScriptCommand_HollowRival_HollowRivalGetValue",
    "overlay": 12,
    "args": [
     "u16",
@@ -5213,14 +5213,14 @@
    "area": "HollowRival"
   },
   "724": {
-   "handler": "Scrcmd_Item_ItemGetTMCount",
+   "handler": "ScriptCommand_Item_ItemGetTMCount",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "725": {
-   "handler": "Scrcmd_Leaves_WbtIsTrainerBeaten",
+   "handler": "ScriptCommand_Leaves_WorldTournamentIsTrainerBeaten",
    "overlay": 36,
    "args": [
     "any",
@@ -5228,7 +5228,7 @@
    ]
   },
   "727": {
-   "handler": "Scrcmd_Leaves_GetWifiHistoryCountryCount",
+   "handler": "ScriptCommand_Leaves_GetWifiHistoryCountryCount",
    "overlay": 36,
    "args": [
     "any",
@@ -5237,7 +5237,7 @@
    "area": "UnityTower"
   },
   "728": {
-   "handler": "Scrcmd_Leaves_MarkPartnerCandidate",
+   "handler": "ScriptCommand_Leaves_MarkPartnerCandidate",
    "overlay": 36,
    "args": [
     "any"
@@ -5245,7 +5245,7 @@
    "area": "UnityTower"
   },
   "729": {
-   "handler": "Scrcmd_Leaves_UnityTowerGetVisitorParam",
+   "handler": "ScriptCommand_Leaves_UnityTowerGetVisitorParam",
    "overlay": 36,
    "args": [
     "any",
@@ -5254,7 +5254,7 @@
    "area": "UnityTower"
   },
   "730": {
-   "handler": "Scrcmd_Leaves_UnityTowerSetRatingLevel",
+   "handler": "ScriptCommand_Leaves_UnityTowerSetRatingLevel",
    "overlay": 36,
    "args": [
     "any"
@@ -5262,7 +5262,7 @@
    "area": "UnityTower"
   },
   "731": {
-   "handler": "Scrcmd_Leaves_UnityTowerSetFloor",
+   "handler": "ScriptCommand_Leaves_UnityTowerSetFloor",
    "overlay": 36,
    "args": [
     "any",
@@ -5270,7 +5270,7 @@
    ]
   },
   "732": {
-   "handler": "Scrcmd_Leaves_UnityTowerInitVisitorMessage",
+   "handler": "ScriptCommand_Leaves_UnityTowerInitVisitorMessage",
    "overlay": 36,
    "args": [
     "any",
@@ -5279,38 +5279,38 @@
    ]
   },
   "733": {
-   "handler": "Scrcmd_Leaves_UnityTowerGetVisitorCount",
+   "handler": "ScriptCommand_Leaves_UnityTowerGetVisitorCount",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "734": {
-   "handler": "Scrcmd_Leaves_UnityTowerSetHobby",
+   "handler": "ScriptCommand_Leaves_UnityTowerSetHobby",
    "overlay": 36,
    "args": [
     "any"
    ]
   },
   "735": {
-   "handler": "Scrcmd_Leaves_UnityTowerGetHobby",
+   "handler": "ScriptCommand_Leaves_UnityTowerGetHobby",
    "overlay": 36,
    "args": [
     "var"
    ]
   },
   "737": {
-   "handler": "Scrcmd_Medal_MedalDiscoverInitial",
+   "handler": "ScriptCommand_Medal_MedalDiscoverInitial",
    "overlay": 36,
    "args": []
   },
   "739": {
-   "handler": "Scrcmd_JoinAvenueStore_LensFlareRequest",
+   "handler": "ScriptCommand_JoinAvenueStore_LensFlareRequest",
    "overlay": 12,
    "args": []
   },
   "741": {
-   "handler": "Scrcmd_HiddenHollow_HiddenHollowSet",
+   "handler": "ScriptCommand_HiddenHollow_HiddenHollowSet",
    "overlay": 36,
    "args": [
     "any",
@@ -5320,12 +5320,12 @@
    ]
   },
   "742": {
-   "handler": "Scrcmd_HiddenHollow_HiddenHollowCreateEvents",
+   "handler": "ScriptCommand_HiddenHollow_HiddenHollowCreateEvents",
    "overlay": 36,
    "args": []
   },
   "744": {
-   "handler": "Scrcmd_Fade_CallFieldFadeOut",
+   "handler": "ScriptCommand_Fade_CallFieldFadeOut",
    "overlay": 36,
    "args": [
     "any",
@@ -5333,7 +5333,7 @@
    ]
   },
   "745": {
-   "handler": "Scrcmd_Fade_CallFieldFadeIn",
+   "handler": "ScriptCommand_Fade_CallFieldFadeIn",
    "overlay": 36,
    "args": [
     "any",
@@ -5341,7 +5341,7 @@
    ]
   },
   "746": {
-   "handler": "Scrcmd_Pokemon_PokePartyAddNPoke",
+   "handler": "ScriptCommand_Pokemon_PokemonPartyAddNPokemon",
    "overlay": 12,
    "args": [
     "var",
@@ -5353,7 +5353,7 @@
    ]
   },
   "749": {
-   "handler": "Scrcmd_GameState_SetSoftResetBlocked",
+   "handler": "ScriptCommand_GameState_SetSoftResetBlocked",
    "overlay": 12,
    "args": [
     "any",
@@ -5361,7 +5361,7 @@
    ]
   },
   "750": {
-   "handler": "Scrcmd_Musical_MusicalIsPropOwned",
+   "handler": "ScriptCommand_Musical_MusicalIsPropOwned",
    "overlay": 12,
    "args": [
     "any",
@@ -5369,14 +5369,14 @@
    ]
   },
   "751": {
-   "handler": "Scrcmd_Musical_MusicalGetOwnedPropCount",
+   "handler": "ScriptCommand_Musical_MusicalGetOwnedPropCount",
    "overlay": 12,
    "args": [
     "var"
    ]
   },
   "753": {
-   "handler": "Scrcmd_GameState_SetOneShotDRObtained",
+   "handler": "ScriptCommand_GameState_SetOneShotDRObtained",
    "overlay": 12,
    "args": [
     "any"
@@ -5384,7 +5384,7 @@
    "area": "TrainerCard"
   },
   "754": {
-   "handler": "Scrcmd_GameState_IsOneShotDRObtained_02F2",
+   "handler": "ScriptCommand_GameState_IsOneShotDRObtained_02F2",
    "overlay": 12,
    "args": [
     "any",
@@ -5413,12 +5413,12 @@
    ],
    "commands": {
     "1000": {
-     "handler": "Scrcmd_Bsubway_ClearWork",
+     "handler": "ScriptCommand_BattleSubway_ClearWork",
      "overlay": 50,
      "args": []
     },
     "1001": {
-     "handler": "Scrcmd_Bsubway_CreateWork",
+     "handler": "ScriptCommand_BattleSubway_CreateWork",
      "overlay": 50,
      "args": [
       "u16",
@@ -5426,12 +5426,12 @@
      ]
     },
     "1002": {
-     "handler": "Scrcmd_Bsubway_FreeWork",
+     "handler": "ScriptCommand_BattleSubway_FreeWork",
      "overlay": 50,
      "args": []
     },
     "1003": {
-     "handler": "Scrcmd_Bsubway_Tool",
+     "handler": "ScriptCommand_BattleSubway_Tool",
      "overlay": 50,
      "args": [
       "u16",
@@ -5454,7 +5454,7 @@
    ],
    "commands": {
     "1000": {
-     "handler": "Scrcmd_PleasureBoat_Create",
+     "handler": "ScriptCommand_PleasureBoat_Create",
      "overlay": 51,
      "args": [
       "any"
@@ -5464,12 +5464,12 @@
      ]
     },
     "1001": {
-     "handler": "Scrcmd_PleasureBoat_Free",
+     "handler": "ScriptCommand_PleasureBoat_Free",
      "overlay": 51,
      "args": []
     },
     "1002": {
-     "handler": "Scrcmd_PleasureBoat_GetInfo",
+     "handler": "ScriptCommand_PleasureBoat_GetInfo",
      "overlay": 51,
      "args": [
       "u16",
@@ -5477,7 +5477,7 @@
      ]
     },
     "1003": {
-     "handler": "Scrcmd_PleasureBoat_AdvanceClock",
+     "handler": "ScriptCommand_PleasureBoat_AdvanceClock",
      "overlay": 51,
      "args": [
       "u16",
@@ -5485,7 +5485,7 @@
      ]
     },
     "1004": {
-     "handler": "Scrcmd_PleasureBoat_SetTrainerInfo",
+     "handler": "ScriptCommand_PleasureBoat_SetTrainerInfo",
      "overlay": 51,
      "args": [
       "any",
@@ -5495,7 +5495,7 @@
      ]
     },
     "1005": {
-     "handler": "Scrcmd_PleasureBoat_StopClock",
+     "handler": "ScriptCommand_PleasureBoat_StopClock",
      "overlay": 51,
      "args": []
     }
@@ -5514,57 +5514,57 @@
    ],
    "commands": {
     "1000": {
-     "handler": "Scrcmd_PokemonLeague_DisableRailLines",
+     "handler": "ScriptCommand_PokemonLeague_DisableRailLines",
      "overlay": 52,
      "args": [
       "any"
      ]
     },
     "1001": {
-     "handler": "Scrcmd_PokemonLeague_SetCamera",
+     "handler": "ScriptCommand_PokemonLeague_SetCamera",
      "overlay": 52,
      "args": [
       "any"
      ]
     },
     "1002": {
-     "handler": "Scrcmd_PokemonLeague_PlayGrimsleyGroup",
+     "handler": "ScriptCommand_PokemonLeague_PlayGrimsleyGroup",
      "overlay": 52,
      "args": [
       "u16"
      ]
     },
     "1003": {
-     "handler": "Scrcmd_PokemonLeague_PlayGrimsleyModel0Animation",
+     "handler": "ScriptCommand_PokemonLeague_PlayGrimsleyModel0Animation",
      "overlay": 52,
      "args": [
       "u16"
      ]
     },
     "1004": {
-     "handler": "Scrcmd_PokemonLeague_PlayCaitlinAmbience",
+     "handler": "ScriptCommand_PokemonLeague_PlayCaitlinAmbience",
      "overlay": 52,
      "args": []
     },
     "1005": {
-     "handler": "Scrcmd_PokemonLeague_PlayCaitlinModels34Or5",
+     "handler": "ScriptCommand_PokemonLeague_PlayCaitlinModels34Or5",
      "overlay": 52,
      "args": [
       "u16"
      ]
     },
     "1006": {
-     "handler": "Scrcmd_PokemonLeague_CallCaitlinModel1Event",
+     "handler": "ScriptCommand_PokemonLeague_CallCaitlinModel1Event",
      "overlay": 52,
      "args": []
     },
     "1007": {
-     "handler": "Scrcmd_PokemonLeague_PlayCaitlinModel0",
+     "handler": "ScriptCommand_PokemonLeague_PlayCaitlinModel0",
      "overlay": 52,
      "args": []
     },
     "1008": {
-     "handler": "Scrcmd_PokemonLeague_DropCaitlinActor",
+     "handler": "ScriptCommand_PokemonLeague_DropCaitlinActor",
      "overlay": 52,
      "args": [
       "u16",
@@ -5572,77 +5572,77 @@
      ]
     },
     "1009": {
-     "handler": "Scrcmd_PokemonLeague_CallShauntalModel8Event",
+     "handler": "ScriptCommand_PokemonLeague_CallShauntalModel8Event",
      "overlay": 52,
      "args": []
     },
     "1010": {
-     "handler": "Scrcmd_PokemonLeague_PlayShauntalModel",
+     "handler": "ScriptCommand_PokemonLeague_PlayShauntalModel",
      "overlay": 52,
      "args": [
       "u16"
      ]
     },
     "1011": {
-     "handler": "Scrcmd_PokemonLeague_CallShauntalRoomChangeEvent",
+     "handler": "ScriptCommand_PokemonLeague_CallShauntalRoomChangeEvent",
      "overlay": 52,
      "args": [
       "u16"
      ]
     },
     "1012": {
-     "handler": "Scrcmd_PokemonLeague_CallShauntalModels6And9Event",
+     "handler": "ScriptCommand_PokemonLeague_CallShauntalModels6And9Event",
      "overlay": 52,
      "args": []
     },
     "1013": {
-     "handler": "Scrcmd_PokemonLeague_PlayMarshalModel0",
+     "handler": "ScriptCommand_PokemonLeague_PlayMarshalModel0",
      "overlay": 52,
      "args": []
     },
     "1014": {
-     "handler": "Scrcmd_PokemonLeague_PlayMarshalModel3Animation",
+     "handler": "ScriptCommand_PokemonLeague_PlayMarshalModel3Animation",
      "overlay": 52,
      "args": [
       "u16"
      ]
     },
     "1015": {
-     "handler": "Scrcmd_PokemonLeague_PlayMarshalModel1",
+     "handler": "ScriptCommand_PokemonLeague_PlayMarshalModel1",
      "overlay": 52,
      "args": []
     },
     "1016": {
-     "handler": "Scrcmd_PokemonLeague_CallMarshalPlatformEvent",
+     "handler": "ScriptCommand_PokemonLeague_CallMarshalPlatformEvent",
      "overlay": 52,
      "args": []
     },
     "1017": {
-     "handler": "Scrcmd_PokemonLeague_CallChampionChangeEvent",
+     "handler": "ScriptCommand_PokemonLeague_CallChampionChangeEvent",
      "overlay": 52,
      "args": []
     },
     "1018": {
-     "handler": "Scrcmd_PokemonLeague_CallChampionOpenEvent",
+     "handler": "ScriptCommand_PokemonLeague_CallChampionOpenEvent",
      "overlay": 52,
      "args": []
     },
     "1019": {
-     "handler": "Scrcmd_PokemonLeague_HideChampionActorShadow",
+     "handler": "ScriptCommand_PokemonLeague_HideChampionActorShadow",
      "overlay": 52,
      "args": [
       "u16"
      ]
     },
     "1020": {
-     "handler": "Scrcmd_PokemonLeague_ShowChampionActorShadow",
+     "handler": "ScriptCommand_PokemonLeague_ShowChampionActorShadow",
      "overlay": 52,
      "args": [
       "u16"
      ]
     },
     "1021": {
-     "handler": "Scrcmd_PokemonLeague_SetChampionRoomOpen",
+     "handler": "ScriptCommand_PokemonLeague_SetChampionRoomOpen",
      "overlay": 52,
      "args": []
     }
@@ -5657,12 +5657,12 @@
    ],
    "commands": {
     "1000": {
-     "handler": "Scrcmd_Palpark_CallMbParent",
+     "handler": "ScriptCommand_Palpark_CallMultibootParent",
      "overlay": 53,
      "args": []
     },
     "1001": {
-     "handler": "Scrcmd_Palpark_GetInfo",
+     "handler": "ScriptCommand_Palpark_GetInfo",
      "overlay": 53,
      "args": [
       "u8",
@@ -5684,12 +5684,12 @@
    ],
    "commands": {
     "1000": {
-     "handler": "Scrcmd_AbyssalRuins_StartUnderwaterEffect",
+     "handler": "ScriptCommand_AbyssalRuins_StartUnderwaterEffect",
      "overlay": 54,
      "args": []
     },
     "1001": {
-     "handler": "Scrcmd_AbyssalRuins_GetStepCounter",
+     "handler": "ScriptCommand_AbyssalRuins_GetStepCounter",
      "overlay": 54,
      "args": [
       "var"
@@ -6289,17 +6289,17 @@
    ],
    "commands": {
     "1000": {
-     "handler": "Scrcmd_Resort_StartTalk",
+     "handler": "ScriptCommand_JoinAvenue_StartTalk",
      "overlay": 59,
      "args": []
     },
     "1001": {
-     "handler": "Scrcmd_Resort_EndTalk",
+     "handler": "ScriptCommand_JoinAvenue_EndTalk",
      "overlay": 59,
      "args": []
     },
     "1002": {
-     "handler": "Scrcmd_Resort_GetValue",
+     "handler": "ScriptCommand_JoinAvenue_GetValue",
      "overlay": 59,
      "args": [
       "any",
@@ -6307,7 +6307,7 @@
      ]
     },
     "1003": {
-     "handler": "Scrcmd_Resort_GetScriptValue",
+     "handler": "ScriptCommand_JoinAvenue_GetScriptValue",
      "overlay": 59,
      "args": [
       "any",
@@ -6315,7 +6315,7 @@
      ]
     },
     "1004": {
-     "handler": "Scrcmd_Resort_ShowRecords",
+     "handler": "ScriptCommand_JoinAvenue_ShowRecords",
      "overlay": 59,
      "args": [
       "any",
@@ -6326,7 +6326,7 @@
      ]
     },
     "1005": {
-     "handler": "Scrcmd_Resort_MakeData",
+     "handler": "ScriptCommand_JoinAvenue_MakeData",
      "overlay": 59,
      "args": [
       "u16",
@@ -6334,14 +6334,14 @@
      ]
     },
     "1006": {
-     "handler": "Scrcmd_Resort_RecreatePeople",
+     "handler": "ScriptCommand_JoinAvenue_RecreatePeople",
      "overlay": 59,
      "args": [
       "any"
      ]
     },
     "1007": {
-     "handler": "Scrcmd_Resort_SetWord",
+     "handler": "ScriptCommand_JoinAvenue_SetWord",
      "overlay": 59,
      "args": [
       "u16",
@@ -6351,7 +6351,7 @@
      ]
     },
     "1008": {
-     "handler": "Scrcmd_Resort_RemovePerson",
+     "handler": "ScriptCommand_JoinAvenue_RemovePerson",
      "overlay": 59,
      "args": [
       "any",
@@ -6360,7 +6360,7 @@
      ]
     },
     "1009": {
-     "handler": "Scrcmd_Resort_AddShopExperience",
+     "handler": "ScriptCommand_JoinAvenue_AddShopExperience",
      "overlay": 59,
      "args": [
       "any",
@@ -6370,7 +6370,7 @@
      ]
     },
     "1010": {
-     "handler": "Scrcmd_Resort_AddPopularity",
+     "handler": "ScriptCommand_JoinAvenue_AddPopularity",
      "overlay": 59,
      "args": [
       "any",
@@ -6379,31 +6379,31 @@
      ]
     },
     "1011": {
-     "handler": "Scrcmd_Resort_StartTalk",
+     "handler": "ScriptCommand_JoinAvenue_StartTalk",
      "overlay": 59,
      "args": []
     },
     "1012": {
-     "handler": "Scrcmd_Resort_SaveShopId",
+     "handler": "ScriptCommand_JoinAvenue_SaveShopId",
      "overlay": 59,
      "args": []
     },
     "1013": {
-     "handler": "Scrcmd_Resort_SetOccupantsLocked",
+     "handler": "ScriptCommand_JoinAvenue_SetOccupantsLocked",
      "overlay": 59,
      "args": [
       "any"
      ]
     },
     "1014": {
-     "handler": "Scrcmd_Resort_HideActors",
+     "handler": "ScriptCommand_JoinAvenue_HideActors",
      "overlay": 59,
      "args": [
       "any"
      ]
     },
     "1015": {
-     "handler": "Scrcmd_Resort_RaffleShopItem",
+     "handler": "ScriptCommand_JoinAvenue_RaffleShopItem",
      "overlay": 59,
      "args": [
       "any",
@@ -6412,7 +6412,7 @@
      ]
     },
     "1016": {
-     "handler": "Scrcmd_Resort_SetFriendship",
+     "handler": "ScriptCommand_JoinAvenue_SetFriendship",
      "overlay": 59,
      "args": [
       "any",
@@ -6421,7 +6421,7 @@
      ]
     },
     "1017": {
-     "handler": "Scrcmd_Resort_RaiseLevel",
+     "handler": "ScriptCommand_JoinAvenue_RaiseLevel",
      "overlay": 59,
      "args": [
       "any",
@@ -6430,7 +6430,7 @@
      ]
     },
     "1018": {
-     "handler": "Scrcmd_Resort_ChangeEffortValue",
+     "handler": "ScriptCommand_JoinAvenue_ChangeEffortValue",
      "overlay": 59,
      "args": [
       "any",
@@ -6440,7 +6440,7 @@
      ]
     },
     "1019": {
-     "handler": "Scrcmd_Resort_ShortenEggSteps",
+     "handler": "ScriptCommand_JoinAvenue_ShortenEggSteps",
      "overlay": 59,
      "args": [
       "any",
@@ -6449,12 +6449,12 @@
      ]
     },
     "1020": {
-     "handler": "Scrcmd_Resort_SetShopFlag",
+     "handler": "ScriptCommand_JoinAvenue_SetShopFlag",
      "overlay": 59,
      "args": []
     },
     "1021": {
-     "handler": "Scrcmd_Resort_PayAndSetShopFlag",
+     "handler": "ScriptCommand_JoinAvenue_PayAndSetShopFlag",
      "overlay": 59,
      "args": [
       "any",
@@ -6463,7 +6463,7 @@
      "area": "TrainerCard"
     },
     "1022": {
-     "handler": "Scrcmd_Resort_GetPersonVisit",
+     "handler": "ScriptCommand_JoinAvenue_GetPersonVisit",
      "overlay": 59,
      "args": [
       "any",
@@ -6474,7 +6474,7 @@
      ]
     },
     "1023": {
-     "handler": "Scrcmd_Resort_NameEntry",
+     "handler": "ScriptCommand_JoinAvenue_NameEntry",
      "overlay": 59,
      "args": [
       "u16",
@@ -6482,7 +6482,7 @@
      ]
     },
     "1024": {
-     "handler": "Scrcmd_Resort_Visit",
+     "handler": "ScriptCommand_JoinAvenue_Visit",
      "overlay": 59,
      "args": [
       "any",
@@ -6492,19 +6492,19 @@
      ]
     },
     "1025": {
-     "handler": "Scrcmd_Resort_CheckRank100Unlock",
+     "handler": "ScriptCommand_JoinAvenue_CheckRank100Unlock",
      "overlay": 59,
      "args": [
       "var"
      ]
     },
     "1026": {
-     "handler": "Scrcmd_Resort_MarkRaffled",
+     "handler": "ScriptCommand_JoinAvenue_MarkRaffled",
      "overlay": 59,
      "args": []
     },
     "1027": {
-     "handler": "Scrcmd_Resort_AddRecordPerson",
+     "handler": "ScriptCommand_JoinAvenue_AddRecordPerson",
      "overlay": 59,
      "args": [
       "any",
@@ -6512,7 +6512,7 @@
      ]
     },
     "1028": {
-     "handler": "Scrcmd_Resort_AddEntryOrRecord",
+     "handler": "ScriptCommand_JoinAvenue_AddEntryOrRecord",
      "overlay": 59,
      "args": [
       "any",
@@ -6520,7 +6520,7 @@
      ]
     },
     "1029": {
-     "handler": "Scrcmd_Resort_GetNPCValue",
+     "handler": "ScriptCommand_JoinAvenue_GetNPCValue",
      "overlay": 59,
      "args": [
       "any",
@@ -6529,7 +6529,7 @@
      ]
     },
     "1030": {
-     "handler": "Scrcmd_Resort_SetOwnValue",
+     "handler": "ScriptCommand_JoinAvenue_SetOwnValue",
      "overlay": 59,
      "args": [
       "any",
@@ -6537,7 +6537,7 @@
      ]
     },
     "1031": {
-     "handler": "Scrcmd_Resort_GetOwnValue",
+     "handler": "ScriptCommand_JoinAvenue_GetOwnValue",
      "overlay": 59,
      "args": [
       "any",
@@ -6545,7 +6545,7 @@
      ]
     },
     "1032": {
-     "handler": "Scrcmd_Resort_SetOccupantWords",
+     "handler": "ScriptCommand_JoinAvenue_SetOccupantWords",
      "overlay": 59,
      "args": [
       "any",
@@ -6554,7 +6554,7 @@
      ]
     },
     "1033": {
-     "handler": "Scrcmd_Resort_SetNPCWord",
+     "handler": "ScriptCommand_JoinAvenue_SetNPCWord",
      "overlay": 59,
      "args": [
       "any",
@@ -6563,7 +6563,7 @@
      ]
     },
     "1034": {
-     "handler": "Scrcmd_Resort_GetGoodsValue",
+     "handler": "ScriptCommand_JoinAvenue_GetGoodsValue",
      "overlay": 59,
      "args": [
       "any",
@@ -6572,7 +6572,7 @@
      ]
     },
     "1035": {
-     "handler": "Scrcmd_Resort_DescribeOccupant",
+     "handler": "ScriptCommand_JoinAvenue_DescribeOccupant",
      "overlay": 59,
      "args": [
       "any",
@@ -6581,19 +6581,19 @@
      ]
     },
     "1036": {
-     "handler": "Scrcmd_Medalinfo_ShowMedalInfo",
+     "handler": "ScriptCommand_Medalinfo_ShowMedalInfo",
      "overlay": 59,
      "args": []
     },
     "1037": {
-     "handler": "Scrcmd_Resort_StartSceneAnim",
+     "handler": "ScriptCommand_JoinAvenue_StartSceneAnim",
      "overlay": 59,
      "args": [
       "any"
      ]
     },
     "1038": {
-     "handler": "Scrcmd_Resort_IsSceneAnimDone",
+     "handler": "ScriptCommand_JoinAvenue_IsSceneAnimDone",
      "overlay": 59,
      "args": [
       "any",
@@ -6601,7 +6601,7 @@
      ]
     },
     "1039": {
-     "handler": "Scrcmd_Resort_EndSceneAnim",
+     "handler": "ScriptCommand_JoinAvenue_EndSceneAnim",
      "overlay": 59,
      "args": [
       "any"
@@ -6611,7 +6611,7 @@
    "variants": {
     "60": {
      "1000": {
-      "handler": "Scrcmd_ResortShop_Open",
+      "handler": "ScriptCommand_JoinAvenueShop_Open",
       "overlay": 60,
       "args": [
        "any",
@@ -6629,7 +6629,7 @@
       ]
      },
      "1011": {
-      "handler": "Scrcmd_ResortShop_Open",
+      "handler": "ScriptCommand_JoinAvenueShop_Open",
       "overlay": 60,
       "args": [
        "any",
@@ -6669,12 +6669,12 @@
    ],
    "commands": {
     "1000": {
-     "handler": "Scrcmd_BlackTower_CreateWalls",
+     "handler": "ScriptCommand_BlackTower_CreateWalls",
      "overlay": 61,
      "args": []
     },
     "1001": {
-     "handler": "Scrcmd_BlackTower_ChangeRoom",
+     "handler": "ScriptCommand_BlackTower_ChangeRoom",
      "overlay": 61,
      "args": [
       "any",
@@ -6683,12 +6683,12 @@
      ]
     },
     "1003": {
-     "handler": "Scrcmd_BlackTower_StartRun",
+     "handler": "ScriptCommand_BlackTower_StartRun",
      "overlay": 61,
      "args": []
     },
     "1004": {
-     "handler": "Scrcmd_BlackTower_GetFloorInArea",
+     "handler": "ScriptCommand_BlackTower_GetFloorInArea",
      "overlay": 61,
      "args": [
       "var"
@@ -6696,14 +6696,14 @@
      "area": "Keys"
     },
     "1005": {
-     "handler": "Scrcmd_BlackTower_ChangeFloor",
+     "handler": "ScriptCommand_BlackTower_ChangeFloor",
      "overlay": 61,
      "args": [
       "any"
      ]
     },
     "1006": {
-     "handler": "Scrcmd_BlackTower_GetArea",
+     "handler": "ScriptCommand_BlackTower_GetArea",
      "overlay": 61,
      "args": [
       "var"
@@ -6711,19 +6711,19 @@
      "area": "Keys"
     },
     "1007": {
-     "handler": "Scrcmd_BlackTower_CallBattleEvent",
+     "handler": "ScriptCommand_BlackTower_CallBattleEvent",
      "overlay": 61,
      "args": []
     },
     "1008": {
-     "handler": "Scrcmd_BlackTower_GetAreaTrainerCode",
+     "handler": "ScriptCommand_BlackTower_GetAreaTrainerCode",
      "overlay": 61,
      "args": [
       "var"
      ]
     },
     "1009": {
-     "handler": "Scrcmd_BlackTower_SetTrainerDefeated",
+     "handler": "ScriptCommand_BlackTower_SetTrainerDefeated",
      "overlay": 61,
      "args": [
       "any",
@@ -6732,14 +6732,14 @@
      "area": "Keys"
     },
     "1010": {
-     "handler": "Scrcmd_BlackTower_GetAreaValue",
+     "handler": "ScriptCommand_BlackTower_GetAreaValue",
      "overlay": 61,
      "args": [
       "var"
      ]
     },
     "1011": {
-     "handler": "Scrcmd_BlackTower_IsTrainerDefeated",
+     "handler": "ScriptCommand_BlackTower_IsTrainerDefeated",
      "overlay": 61,
      "args": [
       "any",
@@ -6748,7 +6748,7 @@
      "area": "Keys"
     },
     "1012": {
-     "handler": "Scrcmd_BlackTower_GetNpcScript",
+     "handler": "ScriptCommand_BlackTower_GetNpcScript",
      "overlay": 61,
      "args": [
       "var"
@@ -6756,14 +6756,14 @@
      "area": "Keys"
     },
     "1013": {
-     "handler": "Scrcmd_BlackTower_GetNpcKind",
+     "handler": "ScriptCommand_BlackTower_GetNpcKind",
      "overlay": 61,
      "args": [
       "var"
      ]
     },
     "1014": {
-     "handler": "Scrcmd_BlackTower_GetSpecialTrainerFlag",
+     "handler": "ScriptCommand_BlackTower_GetSpecialTrainerFlag",
      "overlay": 61,
      "args": [
       "any",
@@ -6772,7 +6772,7 @@
      "area": "Keys"
     },
     "1015": {
-     "handler": "Scrcmd_BlackTower_SetSpecialTrainerFlag",
+     "handler": "ScriptCommand_BlackTower_SetSpecialTrainerFlag",
      "overlay": 61,
      "args": [
       "any",
@@ -6781,7 +6781,7 @@
      "area": "Keys"
     },
     "1016": {
-     "handler": "Scrcmd_BlackTower_CallDoorEvent",
+     "handler": "ScriptCommand_BlackTower_CallDoorEvent",
      "overlay": 61,
      "args": [
       "any",
@@ -6789,7 +6789,7 @@
      ]
     },
     "1017": {
-     "handler": "Scrcmd_BlackTower_GetGoalFloor",
+     "handler": "ScriptCommand_BlackTower_GetGoalFloor",
      "overlay": 61,
      "args": [
       "var"
@@ -6797,7 +6797,7 @@
      "area": "Keys"
     },
     "1018": {
-     "handler": "Scrcmd_BlackTower_GetTrainerClass",
+     "handler": "ScriptCommand_BlackTower_GetTrainerClass",
      "overlay": 61,
      "args": [
       "any",
@@ -6805,7 +6805,7 @@
      ]
     },
     "1019": {
-     "handler": "Scrcmd_BlackTower_SetProgress",
+     "handler": "ScriptCommand_BlackTower_SetProgress",
      "overlay": 61,
      "args": [
       "any"
@@ -6813,7 +6813,7 @@
      "area": "Keys"
     },
     "1020": {
-     "handler": "Scrcmd_BlackTower_IsInChallenge",
+     "handler": "ScriptCommand_BlackTower_IsInChallenge",
      "overlay": 61,
      "args": [
       "var"
@@ -6821,7 +6821,7 @@
      "area": "Keys"
     },
     "1021": {
-     "handler": "Scrcmd_BlackTower_SetInChallenge",
+     "handler": "ScriptCommand_BlackTower_SetInChallenge",
      "overlay": 61,
      "args": [
       "any"
@@ -6829,7 +6829,7 @@
      "area": "Keys"
     },
     "1022": {
-     "handler": "Scrcmd_BlackTower_GetTrainerId",
+     "handler": "ScriptCommand_BlackTower_GetTrainerId",
      "overlay": 61,
      "args": [
       "any",
@@ -6838,14 +6838,14 @@
      "area": "Keys"
     },
     "1023": {
-     "handler": "Scrcmd_BlackTower_GetVersion",
+     "handler": "ScriptCommand_BlackTower_GetVersion",
      "overlay": 61,
      "args": [
       "var"
      ]
     },
     "1024": {
-     "handler": "Scrcmd_BlackTower_GetInfo",
+     "handler": "ScriptCommand_BlackTower_GetInfo",
      "overlay": 61,
      "args": [
       "any",
@@ -6855,12 +6855,12 @@
      "area": "Keys"
     },
     "1025": {
-     "handler": "Scrcmd_BlackTower_CallMachineEvent",
+     "handler": "ScriptCommand_BlackTower_CallMachineEvent",
      "overlay": 61,
      "args": []
     },
     "1026": {
-     "handler": "Scrcmd_BlackTower_IsTargetSlot",
+     "handler": "ScriptCommand_BlackTower_IsTargetSlot",
      "overlay": 61,
      "args": [
       "any",
@@ -6869,7 +6869,7 @@
      "area": "Keys"
     },
     "1027": {
-     "handler": "Scrcmd_BlackTower_GetNpcScriptByResult",
+     "handler": "ScriptCommand_BlackTower_GetNpcScriptByResult",
      "overlay": 61,
      "args": [
       "any",
@@ -6878,26 +6878,26 @@
      "area": "Keys"
     },
     "1028": {
-     "handler": "Scrcmd_BlackTower_GetRoomNpcCount",
+     "handler": "ScriptCommand_BlackTower_GetRoomNpcCount",
      "overlay": 61,
      "args": [
       "var"
      ]
     },
     "1029": {
-     "handler": "Scrcmd_BlackTower_HasEarnedMoney",
+     "handler": "ScriptCommand_BlackTower_HasEarnedMoney",
      "overlay": 61,
      "args": [
       "var"
      ]
     },
     "1030": {
-     "handler": "Scrcmd_BlackTower_CallLiftEvent",
+     "handler": "ScriptCommand_BlackTower_CallLiftEvent",
      "overlay": 61,
      "args": []
     },
     "1031": {
-     "handler": "Scrcmd_BlackTower_TakeEarnedMoney",
+     "handler": "ScriptCommand_BlackTower_TakeEarnedMoney",
      "overlay": 61,
      "args": [
       "any"
@@ -7131,14 +7131,14 @@
    ],
    "commands": {
     "1000": {
-     "handler": "Scrcmd_BadgeGate_PlayCheck",
+     "handler": "ScriptCommand_BadgeGate_PlayCheck",
      "overlay": 63,
      "args": [
       "any"
      ]
     },
     "1001": {
-     "handler": "Scrcmd_BadgeGate_PlayLastGate",
+     "handler": "ScriptCommand_BadgeGate_PlayLastGate",
      "overlay": 63,
      "args": []
     }
@@ -7162,14 +7162,14 @@
    ],
    "commands": {
     "1000": {
-     "handler": "Scrcmd_PlasmaFrigate_PressSwitch",
+     "handler": "ScriptCommand_PlasmaFrigate_PressSwitch",
      "overlay": 64,
      "args": [
       "u16"
      ]
     },
     "1001": {
-     "handler": "Scrcmd_PlasmaFrigate_SetLightsState",
+     "handler": "ScriptCommand_PlasmaFrigate_SetLightsState",
      "overlay": 64,
      "args": [
       "u16",
@@ -7177,35 +7177,35 @@
      ]
     },
     "1002": {
-     "handler": "Scrcmd_PlasmaFrigate_PlayGroupASecond",
+     "handler": "ScriptCommand_PlasmaFrigate_PlayGroupASecond",
      "overlay": 64,
      "args": [
       "u16"
      ]
     },
     "1003": {
-     "handler": "Scrcmd_PlasmaFrigate_PlayGroupBSecond",
+     "handler": "ScriptCommand_PlasmaFrigate_PlayGroupBSecond",
      "overlay": 64,
      "args": [
       "u16"
      ]
     },
     "1004": {
-     "handler": "Scrcmd_PlasmaFrigate_EnterPassword",
+     "handler": "ScriptCommand_PlasmaFrigate_EnterPassword",
      "overlay": 64,
      "args": [
       "var"
      ]
     },
     "1005": {
-     "handler": "Scrcmd_PlasmaFrigate_GetPasswordIndex",
+     "handler": "ScriptCommand_PlasmaFrigate_GetPasswordIndex",
      "overlay": 64,
      "args": [
       "var"
      ]
     },
     "1006": {
-     "handler": "Scrcmd_PlasmaFrigate_SetSwitchLightState",
+     "handler": "ScriptCommand_PlasmaFrigate_SetSwitchLightState",
      "overlay": 64,
      "args": [
       "u16",
@@ -7213,14 +7213,14 @@
      ]
     },
     "1007": {
-     "handler": "Scrcmd_PlasmaFrigate_PlaySwitchAnim",
+     "handler": "ScriptCommand_PlasmaFrigate_PlaySwitchAnim",
      "overlay": 64,
      "args": [
       "u16"
      ]
     },
     "1008": {
-     "handler": "Scrcmd_PlasmaFrigate_PlaySwitchLightAnim",
+     "handler": "ScriptCommand_PlasmaFrigate_PlaySwitchLightAnim",
      "overlay": 64,
      "args": [
       "u16"
@@ -7256,14 +7256,14 @@
    ],
    "commands": {
     "1000": {
-     "handler": "Scrcmd_PokemonCenter_Medal",
+     "handler": "ScriptCommand_PokemonCenter_Medal",
      "overlay": 65,
      "args": [
       "u16"
      ]
     },
     "1001": {
-     "handler": "Scrcmd_PokemonCenter_FindEarnedMedal",
+     "handler": "ScriptCommand_PokemonCenter_FindEarnedMedal",
      "overlay": 65,
      "args": [
       "var",
@@ -7271,7 +7271,7 @@
      ]
     },
     "1005": {
-     "handler": "Scrcmd_PokemonCenter_GetMatchState",
+     "handler": "ScriptCommand_PokemonCenter_GetMatchState",
      "overlay": 65,
      "args": [
       "any",
@@ -7279,17 +7279,17 @@
      ]
     },
     "1006": {
-     "handler": "Scrcmd_PokemonCenter_SetMatchInProgress",
+     "handler": "ScriptCommand_PokemonCenter_SetMatchInProgress",
      "overlay": 65,
      "args": []
     },
     "1007": {
-     "handler": "Scrcmd_PokemonCenter_ClearMatchInProgress",
+     "handler": "ScriptCommand_PokemonCenter_ClearMatchInProgress",
      "overlay": 65,
      "args": []
     },
     "1008": {
-     "handler": "Scrcmd_PokemonCenter_SetMatchState",
+     "handler": "ScriptCommand_PokemonCenter_SetMatchState",
      "overlay": 65,
      "args": [
       "any",
@@ -7298,7 +7298,7 @@
      "area": "TrainerCard"
     },
     "1009": {
-     "handler": "Scrcmd_PokemonCenter_AddBattlePoints",
+     "handler": "ScriptCommand_PokemonCenter_AddBattlePoints",
      "overlay": 65,
      "args": [
       "any"
@@ -7319,45 +7319,45 @@
    ],
    "commands": {
     "1000": {
-     "handler": "Scrcmd_Plugin14_StartAspertiaSeasonAnimations",
+     "handler": "ScriptCommand_Plugin14_StartAspertiaSeasonAnimations",
      "overlay": 66,
      "args": []
     },
     "1001": {
-     "handler": "Scrcmd_Plugin14_ShowGC6Model",
+     "handler": "ScriptCommand_Plugin14_ShowGC6Model",
      "overlay": 66,
      "args": [
       "u16"
      ]
     },
     "1002": {
-     "handler": "Scrcmd_Plugin14_PlayGC6Model",
+     "handler": "ScriptCommand_Plugin14_PlayGC6Model",
      "overlay": 66,
      "args": [
       "u16"
      ]
     },
     "1003": {
-     "handler": "Scrcmd_Plugin14_StartActorHover",
+     "handler": "ScriptCommand_Plugin14_StartActorHover",
      "overlay": 66,
      "args": [
       "u16"
      ]
     },
     "1004": {
-     "handler": "Scrcmd_Plugin14_PlayGC6Model23",
+     "handler": "ScriptCommand_Plugin14_PlayGC6Model23",
      "overlay": 66,
      "args": [
       "any"
      ]
     },
     "1005": {
-     "handler": "Scrcmd_Plugin14_HideGC6Model3",
+     "handler": "ScriptCommand_Plugin14_HideGC6Model3",
      "overlay": 66,
      "args": []
     },
     "1006": {
-     "handler": "Scrcmd_Plugin14_ShiftActor",
+     "handler": "ScriptCommand_Plugin14_ShiftActor",
      "overlay": 66,
      "args": [
       "any",
@@ -7366,34 +7366,34 @@
      ]
     },
     "1007": {
-     "handler": "Scrcmd_Plugin14_ResetLCDToBlack",
+     "handler": "ScriptCommand_Plugin14_ResetLCDToBlack",
      "overlay": 66,
      "args": []
     },
     "1009": {
-     "handler": "Scrcmd_Plugin14_StartLeagueCenterAnimations",
+     "handler": "ScriptCommand_Plugin14_StartLeagueCenterAnimations",
      "overlay": 66,
      "args": []
     },
     "1010": {
-     "handler": "Scrcmd_Plugin14_FadeOutSeq",
+     "handler": "ScriptCommand_Plugin14_FadeOutSequence",
      "overlay": 66,
      "args": [
       "any"
      ]
     },
     "1011": {
-     "handler": "Scrcmd_Plugin14_LoadAspertiaBG3Picture",
+     "handler": "ScriptCommand_Plugin14_LoadAspertiaBG3Picture",
      "overlay": 66,
      "args": []
     },
     "1012": {
-     "handler": "Scrcmd_Plugin14_CallDT9ReleaseEvent",
+     "handler": "ScriptCommand_Plugin14_CallDT9ReleaseEvent",
      "overlay": 66,
      "args": []
     },
     "1013": {
-     "handler": "Scrcmd_Plugin14_CallDT9ThrowEvent",
+     "handler": "ScriptCommand_Plugin14_CallDT9ThrowEvent",
      "overlay": 66,
      "args": [
       "any",
@@ -7405,7 +7405,7 @@
      ]
     },
     "1014": {
-     "handler": "Scrcmd_Plugin14_PlayDT9Thrown",
+     "handler": "ScriptCommand_Plugin14_PlayDT9Thrown",
      "overlay": 66,
      "args": [
       "any",
@@ -7414,12 +7414,12 @@
      ]
     },
     "1015": {
-     "handler": "Scrcmd_Plugin14_CallDT9WaitThrownDoneEvent",
+     "handler": "ScriptCommand_Plugin14_CallDT9WaitThrownDoneEvent",
      "overlay": 66,
      "args": []
     },
     "1016": {
-     "handler": "Scrcmd_Plugin14_CallDT9WaitFifthFrameEvent",
+     "handler": "ScriptCommand_Plugin14_CallDT9WaitFifthFrameEvent",
      "overlay": 66,
      "args": []
     }
@@ -7436,7 +7436,7 @@
    ],
    "commands": {
     "1000": {
-     "handler": "Scrcmd_Plugin15_ShowSplash",
+     "handler": "ScriptCommand_Plugin15_ShowSplash",
      "overlay": 67,
      "args": [
       "any",
@@ -7445,7 +7445,7 @@
      ]
     },
     "1001": {
-     "handler": "Scrcmd_Plugin15_JumpActorOut",
+     "handler": "ScriptCommand_Plugin15_JumpActorOut",
      "overlay": 67,
      "args": [
       "any",
@@ -7467,50 +7467,50 @@
    ],
    "commands": {
     "1000": {
-     "handler": "Scrcmd_Plugin16_ShowRuinsModel",
+     "handler": "ScriptCommand_Plugin16_ShowRuinsModel",
      "overlay": 68,
      "args": [
       "any"
      ]
     },
     "1001": {
-     "handler": "Scrcmd_Plugin16_SetRuinsAnimFrame",
+     "handler": "ScriptCommand_Plugin16_SetRuinsAnimFrame",
      "overlay": 68,
      "args": [
       "any"
      ]
     },
     "1002": {
-     "handler": "Scrcmd_Plugin16_PlayRuinsAnim",
+     "handler": "ScriptCommand_Plugin16_PlayRuinsAnim",
      "overlay": 68,
      "args": [
       "any"
      ]
     },
     "1003": {
-     "handler": "Scrcmd_Plugin16_CallFormEvent",
+     "handler": "ScriptCommand_Plugin16_CallFormEvent",
      "overlay": 68,
      "args": []
     },
     "1004": {
-     "handler": "Scrcmd_Plugin16_HideActor2",
+     "handler": "ScriptCommand_Plugin16_HideActor2",
      "overlay": 68,
      "args": []
     },
     "1005": {
-     "handler": "Scrcmd_Plugin16_StartChase",
+     "handler": "ScriptCommand_Plugin16_StartChase",
      "overlay": 68,
      "args": [
       "any"
      ]
     },
     "1006": {
-     "handler": "Scrcmd_Plugin16_WaitChase",
+     "handler": "ScriptCommand_Plugin16_WaitChase",
      "overlay": 68,
      "args": []
     },
     "1007": {
-     "handler": "Scrcmd_Plugin16_DropActor",
+     "handler": "ScriptCommand_Plugin16_DropActor",
      "overlay": 68,
      "args": []
     }

@@ -78,7 +78,7 @@ u8 FieldLensFlareData_GetEffectSetSize(FieldLensFlareData *data, u32 effectSet) 
     return index;
 }
 
-u16 FieldLensFlareData_GetResDatID(FieldLensFlareData *data, u32 effectSet, u32 index) {
+u16 FieldLensFlareData_GetResourceDataID(FieldLensFlareData *data, u32 effectSet, u32 index) {
     switch (index) {
     case 0:
         return LENS_FLARE_RESOURCE_IDS[effectSet][0];

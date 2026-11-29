@@ -21,7 +21,7 @@
 // A row of two or three buttons at the bottom of the screen, of one of three layouts. Their labels come from system
 // message file 12
 #define BEACON_VIEW_MENU_BUTTON_MAX 3
-#define BEACON_VIEW_MENU_STR_MAX 4
+#define BEACON_VIEW_MENU_STRING_MAX 4
 
 enum {
     BEACON_VIEW_MENU_CHECK_YES_NO = 0,
@@ -47,7 +47,7 @@ typedef struct {
     MsgData *msgData;
     u8 type;
     u8 buttonCount;
-    StrBuf *strs[BEACON_VIEW_MENU_STR_MAX];
+    StrBuf *strs[BEACON_VIEW_MENU_STRING_MAX];
     BeaconViewMenuButton buttons[BEACON_VIEW_MENU_BUTTON_MAX];
 } BeaconViewMenu;
 
@@ -92,7 +92,7 @@ void BeaconViewMenu_Close(BeaconViewMenu *menu);
 // Counts *timer down, and returns TRUE once it runs out or a drawn pixel of the BG is touched
 BOOL BeaconView_WaitTimerOrTouch(u8 *timer, u8 bg);
 // 22 for a beacon of a type of 60 or more (the Funfest missions'), otherwise its type plus 21
-u32 BeaconView_GetTypeMsgId(const GameBeacon *beacon);
+u32 BeaconView_GetTypeMessageId(const GameBeacon *beacon);
 
 void BeaconViewOam_Init(BeaconViewOam *oam, BmpOamActorSetup *setup, BmpOamSys *sys, PrintQueue *queue, Font *font,
                         TCBExManager *tcbManager);
@@ -101,12 +101,12 @@ void BeaconViewOam_Free(BeaconViewOam *oam);
 // Prints a string into the window, at once if `now` and otherwise through the print queue, with a task that copies
 // the window to VRAM once it is printed. The window is first filled with `fill` if `clear`. *pending, if given,
 // counts the tasks still running
-void BeaconViewWin_PrintEx(BeaconViewWin *win, const StrBuf *strbuf, s16 x, s16 y, u8 fill, u16 color, int *pending,
-                           BOOL now, BOOL clear);
-void BeaconViewWin_Print(BeaconViewWin *win, const StrBuf *strbuf, s16 x, s16 y, u8 fill, u16 color, int *pending,
+void BeaconViewWin_PrintEx(BeaconViewWin *win, const StrBuf *stringBuffer, s16 x, s16 y, u8 fill, u16 color,
+                           int *pending, BOOL now, BOOL clear);
+void BeaconViewWin_Print(BeaconViewWin *win, const StrBuf *stringBuffer, s16 x, s16 y, u8 fill, u16 color, int *pending,
                          BOOL now);
 // BeaconViewWin_Print for a bitmap OAM, at its top left corner over color 0
-void BeaconViewOam_Print(BeaconViewOam *oam, const StrBuf *strbuf, u16 color, int *pending, BOOL now);
+void BeaconViewOam_Print(BeaconViewOam *oam, const StrBuf *stringBuffer, u16 color, int *pending, BOOL now);
 
 // Scrolls the BG's y from 0 to 64 over four frames, or back from 64 to 0 if `back`. *pending counts the tasks still
 // running

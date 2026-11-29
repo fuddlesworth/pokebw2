@@ -227,7 +227,7 @@ typedef struct {
 typedef struct {
     BmpWin *window;
     PrintWindow printWindow;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     u16 color;
 } IrcSyncCheckWindow;
 
@@ -878,7 +878,7 @@ static void IrcSyncCheckWindow_Init(IrcSyncCheckWindow *win, u8 bg, u8 x, u8 y, 
     MI_CpuFill8(win, 0, sizeof(IrcSyncCheckWindow));
     win->color = 15;
     win->window = BmpWin_CreateDynamic(bg, x, y, width, height, palette, TRUE);
-    win->strbuf = GFL_StrBufCreate(255, heapId);
+    win->stringBuffer = GFL_StrBufCreate(255, heapId);
     PrintWindow_Init(&win->printWindow, win->window);
     IrcSyncCheckWindow_Clear(win);
     BmpWin_TransferNow(win->window);
@@ -889,14 +889,14 @@ static void IrcSyncCheckWindow_InitWithColor(IrcSyncCheckWindow *win, u8 bg, u8 
     MI_CpuFill8(win, 0, sizeof(IrcSyncCheckWindow));
     win->color = color;
     win->window = BmpWin_CreateDynamic(bg, x, y, width, height, palette, fromEnd);
-    win->strbuf = GFL_StrBufCreate(255, heapId);
+    win->stringBuffer = GFL_StrBufCreate(255, heapId);
     PrintWindow_Init(&win->printWindow, win->window);
     GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
     BmpWin_TransferNow(win->window);
 }
 
 static void IrcSyncCheckWindow_Free(IrcSyncCheckWindow *win) {
-    GFL_StrBufFree(win->strbuf);
+    GFL_StrBufFree(win->stringBuffer);
     BmpWin_Free(win->window);
     MI_CpuFill8(win, 0, sizeof(IrcSyncCheckWindow));
 }
@@ -912,9 +912,9 @@ static void IrcSyncCheckWindow_PrintMsg(IrcSyncCheckWindow *win, IrcSyncCheckTex
     Font *font = IrcSyncCheckText_GetFont(text);
 
     GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
-    GFL_MsgDataLoadStrbuf(msgData, msgId, win->strbuf);
+    GFL_MsgDataLoadStrbuf(msgData, msgId, win->stringBuffer);
     PrintQueue_Clear(queue);
-    PrintWindow_PrintNoColor(&win->printWindow, queue, x, y, win->strbuf, font);
+    PrintWindow_PrintNoColor(&win->printWindow, queue, x, y, win->stringBuffer, font);
 }
 
 static void IrcSyncCheckWindow_PrintMsgCentered(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 msgId) {
@@ -925,13 +925,13 @@ static void IrcSyncCheckWindow_PrintMsgCentered(IrcSyncCheckWindow *win, IrcSync
     u16 y;
 
     GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
-    GFL_MsgDataLoadStrbuf(msgData, msgId, win->strbuf);
+    GFL_MsgDataLoadStrbuf(msgData, msgId, win->stringBuffer);
     x = BmpWin_GetSizeX(win->window) * 4;
     y = BmpWin_GetSizeY(win->window) * 4;
-    x -= (u16)(GFL_FontGetBlockWidth(win->strbuf, font, 0) / 2);
-    y -= (u16)(GFL_FontGetBlockHeight(win->strbuf, font) / 2);
+    x -= (u16)(GFL_FontGetBlockWidth(win->stringBuffer, font, 0) / 2);
+    y -= (u16)(GFL_FontGetBlockHeight(win->stringBuffer, font) / 2);
     PrintQueue_Clear(queue);
-    PrintWindow_Print(&win->printWindow, queue, x, y, win->strbuf, font, PRINT_COLOR(15, 14, 4));
+    PrintWindow_Print(&win->printWindow, queue, x, y, win->stringBuffer, font, PRINT_COLOR(15, 14, 4));
 }
 
 static void IrcSyncCheckWindow_PrintMsgPlayer(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 msgId,
@@ -947,12 +947,12 @@ static void IrcSyncCheckWindow_PrintMsgPlayer(IrcSyncCheckWindow *win, IrcSyncCh
     msgData = IrcSyncCheckText_GetMsgData(text);
     copyVarForText(wordSet, 0, &other->trainer);
     format = GFL_MsgDataLoadStrbufNew(msgData, msgId);
-    GFL_WordSetFormatStrbuf(wordSet, win->strbuf, format);
+    GFL_WordSetFormatStrbuf(wordSet, win->stringBuffer, format);
     GFL_StrBufFree(format);
     queue = IrcSyncCheckText_GetQueue(text);
     font = IrcSyncCheckText_GetFont(text);
     PrintQueue_Clear(queue);
-    PrintWindow_PrintNoColor(&win->printWindow, queue, x, y, win->strbuf, font);
+    PrintWindow_PrintNoColor(&win->printWindow, queue, x, y, win->stringBuffer, font);
 }
 
 // Prints a message with the other player's name in it, if there is a link

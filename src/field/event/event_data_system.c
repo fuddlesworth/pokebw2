@@ -18,14 +18,14 @@ EventData *EventData_Create(HeapID heapId) {
 
     data = GFL_HeapAllocate(heapId, sizeof(EventData), TRUE, "eventdata_system.c", 0xae);
     data->entityArc = GFL_ArcSysCreateFileHandle(ARCID_ZONE_ENTITIES, heapId);
-    data->encArc = GFL_ArcSysCreateFileHandle(ARCID_ENCOUNTDATA, heapId);
+    data->encounterArc = GFL_ArcSysCreateFileHandle(ARCID_ENCOUNTDATA, heapId);
     data->otherArc = GFL_ArcSysCreateFileHandle(ARCID_EVENT_SCRIPT, heapId);
     return data;
 }
 
 void EventData_Free(EventData *data) {
     GFL_ArcToolFree(data->entityArc);
-    GFL_ArcToolFree(data->encArc);
+    GFL_ArcToolFree(data->encounterArc);
     GFL_ArcToolFree(data->otherArc);
     GFL_HeapFree(data);
 }
@@ -35,14 +35,14 @@ void EventData_Reset(EventData *data) {
     // 0x2200 bytes into the entity file, far past the end of EventData, until LoadZoneEntities points it at the
     // file's init script
     data->initScript = data->cache + 0x2200;
-    data->encLoaded = 0;
-    data->encData.fishingEnable = 0;
+    data->encounterLoaded = 0;
+    data->encounterData.fishingEnable = 0;
 }
 
 void EventData_LoadZone(EventData *data, u16 zoneId, u8 season) {
     EventData_Reset(data);
     EventData_LoadEntities(data, zoneId, season);
-    EventData_LoadEncData(data, zoneId, season);
+    EventData_LoadEncounterData(data, zoneId, season);
 }
 
 void EventData_LoadEntities(EventData *data, u16 zoneId, u8 season) {
@@ -50,17 +50,17 @@ void EventData_LoadEntities(EventData *data, u16 zoneId, u8 season) {
     LoadZoneEntities(data, zoneId, season);
 }
 
-void EventData_LoadEncData(EventData *data, u16 zoneId, u8 season) {
-    EncData_Load(&data->encData, data->encArc, zoneId, season);
-    data->encLoaded = 1;
+void EventData_LoadEncounterData(EventData *data, u16 zoneId, u8 season) {
+    EncounterData_Load(&data->encounterData, data->encounterArc, zoneId, season);
+    data->encounterLoaded = 1;
 }
 
-void *GetZoneInitScrPointer(EventData *data) {
+void *GetZoneInitScriptPointer(EventData *data) {
     return data->initScript;
 }
 
-u32 IsEncountDataLoaded(EventData *data) {
-    return data->encLoaded;
+u32 IsEncounterDataLoaded(EventData *data) {
+    return data->encounterLoaded;
 }
 
 void LoadZoneEntities(EventData *data, u16 zoneId, u8 season) {
@@ -86,17 +86,17 @@ void LoadZoneEntities(EventData *data, u16 zoneId, u8 season) {
     offset += counts[2] * sizeof(ZoneWarp);
     data->triggerCount = counts[3];
     data->triggers = (ZoneTrigger *)(entries + offset);
-    data->prevEntityCount = data->entityCount;
-    data->prevNpcCount = data->npcCount;
-    data->prevWarpCount = data->warpCount;
-    data->prevTriggerCount = data->triggerCount;
+    data->previousEntityCount = data->entityCount;
+    data->previousNpcCount = data->npcCount;
+    data->previousWarpCount = data->warpCount;
+    data->previousTriggerCount = data->triggerCount;
 }
 
 void EventData_Clear(EventData *data) {
-    data->prevEntityCount = 0;
-    data->prevNpcCount = 0;
-    data->prevWarpCount = 0;
-    data->prevTriggerCount = 0;
+    data->previousEntityCount = 0;
+    data->previousNpcCount = 0;
+    data->previousWarpCount = 0;
+    data->previousTriggerCount = 0;
     data->entityCount = 0;
     data->npcCount = 0;
     data->warpCount = 0;
@@ -108,8 +108,8 @@ void EventData_Clear(EventData *data) {
     MI_CpuFill8(data->cache, 0, sizeof(data->cache));
 }
 
-EncData *GetEncountData(EventData *data) {
-    return &data->encData;
+EncData *GetEncounterData(EventData *data) {
+    return &data->encounterData;
 }
 
 s32 GetWarpAtPosition(EventData *data, const VecFx32 *position) {
@@ -124,12 +124,12 @@ s32 GetWarpAtPosition(EventData *data, const VecFx32 *position) {
     return 0xffff;
 }
 
-s32 GetWarpIDByPlayerPos(EventData *data, const VecFx32 *position, u8 direction) {
+s32 GetWarpIDByPlayerPosition(EventData *data, const VecFx32 *position, u8 direction) {
     VecFx32 front = *position;
     s32 index;
     ZoneWarp *warp = data->warps;
 
-    ExpandVecInGridDir(direction, &front, 0x10000);
+    ExpandVecInGridDirection(direction, &front, 0x10000);
     for (index = 0; index < data->warpCount; index++, warp++) {
         if (warp->transitionType == WARP_TRANSITION_MAT) {
             if (!IsWarpZoneOrWarpID0xFFFF(warp) && CheckWarpPositionMatch(warp, position) == TRUE) {
@@ -144,7 +144,7 @@ s32 GetWarpIDByPlayerPos(EventData *data, const VecFx32 *position, u8 direction)
     return 0xffff;
 }
 
-s32 GetWarpIDByPlayerPosRail(EventData *data, const RailPosition *position) {
+s32 GetWarpIDByPlayerPositionRail(EventData *data, const RailPosition *position) {
     s32 index;
     ZoneWarp *warp = data->warps;
 

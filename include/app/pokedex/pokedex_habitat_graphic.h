@@ -152,8 +152,8 @@ void PokedexHabitatGraphic_StartFade(PokedexHabitatGraphic *graphic, u8 start, u
 u16 PokedexHabitatGraphic_IsFading(PokedexHabitatGraphic *graphic);
 BOOL PokedexHabitatGraphic_IsPrinted(PokedexHabitatGraphic *graphic);
 // Prints a string in a window, over a cleared rectangle
-void PokedexHabitatGraphic_Print(u8 window, StrBuf *strbuf, PokedexHabitatGraphic *graphic, s16 x, s16 y, u16 width,
-                                 u16 height, u16 color);
+void PokedexHabitatGraphic_Print(u8 window, StrBuf *stringBuffer, PokedexHabitatGraphic *graphic, s16 x, s16 y,
+                                 u16 width, u16 height, u16 color);
 void PokedexHabitatGraphic_ClearArea(u8 window, PokedexHabitatGraphic *graphic, s16 x, s16 y, u16 width, u16 height);
 void PokedexHabitatGraphic_FillWindow(u8 window, u8 color, PokedexHabitatGraphic *graphic);
 CellActor *PokedexHabitatGraphic_GetActor(PokedexHabitatGraphic *graphic, u32 actor);
@@ -173,7 +173,7 @@ void PokedexHabitatGraphic_SetMark(PokedexHabitatGraphic *graphic, u16 cell, u32
 // The message: its window at a row of the main screen, its text, its state (PRINT_STREAM_*), the cursor that shows
 // once it is done, and its end
 void PokedexHabitatGraphic_CreateMessageWindow(PokedexHabitatGraphic *graphic, u8 y, u8 height);
-void PokedexHabitatGraphic_StartMessage(StrBuf *strbuf, PokedexHabitatGraphic *graphic);
+void PokedexHabitatGraphic_StartMessage(StrBuf *stringBuffer, PokedexHabitatGraphic *graphic);
 void PokedexHabitatGraphic_CloseMessage(PokedexHabitatGraphic *graphic);
 u32 PokedexHabitatGraphic_GetMessageState(PokedexHabitatGraphic *graphic);
 void PokedexHabitatGraphic_WaitMessage(PokedexHabitatGraphic *graphic);

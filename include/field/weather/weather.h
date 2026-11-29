@@ -16,13 +16,13 @@ typedef struct WeatherTask WeatherTask;
 typedef struct WeatherObj WeatherObj;
 
 // Called from FieldWeather_Update with the heap it was given
-typedef BOOL (*WeatherFunc)(WeatherTask *task, u32 arg, HeapID heapId);
+typedef BOOL (*WeatherFunction)(WeatherTask *task, u32 arg, HeapID heapId);
 // Adds count particles
-typedef void (*WeatherSpawnFunc)(WeatherTask *task, int count, HeapID heapId);
+typedef void (*WeatherSpawnFunction)(WeatherTask *task, int count, HeapID heapId);
 
 // The weather's graphics: its archive, whether it has particles, how many of the two background layers it uses, the
 // files of the particles' characters, palette, cells and cell animations, and each layer's texture, as a
-// field/field_3dbg.h Field3DBgRes
+// field/field_3dbg.h Field3DBgResource
 typedef struct {
     u16 arcId;
     u16 hasObjs;
@@ -31,7 +31,7 @@ typedef struct {
     u16 paletteFileId;
     u16 cellFileId;
     u16 cellAnimFileId;
-    u16 bgRes[2][6];
+    u16 bgResource[2][6];
     u16 unk26;
 } WeatherGraphics;
 
@@ -39,9 +39,9 @@ typedef struct {
     WeatherGraphics graphics;
     // The size of the work that WeatherTask_GetWorkBuffer returns
     u32 workSize;
-    WeatherFunc funcs[7];
+    WeatherFunction funcs[7];
     // Moves one particle, every frame
-    void (*objFunc)(WeatherObj *obj);
+    void (*objFunction)(WeatherObj *obj);
 } WeatherData;
 
 // Main: an entry of the u16 table at sWeatherLightIds, which the weather overlays pass as a sound
@@ -59,7 +59,7 @@ enum {
 // two, updates them, starts a weather (WEATHER_MODE_ALONE, or WEATHER_MODE_CROSSFADE over the other task's) and ends
 // one, and asks whether one is fading
 WeatherTask *WeatherTask_Create(CellActorUnit *unit, FieldCamera *camera, FieldLight *light, FieldFog *fog,
-                                FieldFogCtrl *fogCtrl, Field3DBg **bgs, FieldSound *fieldSound, u16 season,
+                                FieldFogCtrl *fogControl, Field3DBg **bgs, FieldSound *fieldSound, u16 season,
                                 HeapID heapId);
 void WeatherTask_Delete(WeatherTask *task);
 void WeatherTask_Update(WeatherTask *task, HeapID heapId);
@@ -78,13 +78,13 @@ BOOL WeatherTask_GetParticleCount(WeatherTask *task);
 WeatherObj *WeatherTask_AddParticle(WeatherTask *task, HeapID heapId);
 void WeatherTask_RemoveParticle(WeatherObj *obj);
 void WeatherTask_SetupSpawner(WeatherTask *task, u32 value, u32 interval, u32 valueTarget, int intervalTarget,
-                              int intervalStep, int stepsMax, int valueStep, WeatherSpawnFunc spawn);
+                              int intervalStep, int stepsMax, int valueStep, WeatherSpawnFunction spawn);
 void WeatherTask_RetargetSpawner(WeatherTask *task, u32 valueTarget, u32 intervalTarget, u32 intervalStep,
                                  int valueStep);
 BOOL WeatherTask_StepSpawner(WeatherTask *task, HeapID heapId);
 BOOL WeatherTask_StepSpawnTimer(WeatherTask *task, HeapID heapId);
-void WeatherTask_PrewarmParticles(WeatherTask *task, WeatherSpawnFunc spawn, int count, int rateInterval, int rateStep,
-                                  HeapID heapId);
+void WeatherTask_PrewarmParticles(WeatherTask *task, WeatherSpawnFunction spawn, int count, int rateInterval,
+                                  int rateStep, HeapID heapId);
 void WeatherTask_FadeLight(WeatherTask *task, u32 arcId, u32 fileId);
 void WeatherTask_FlashLight(WeatherTask *task, u16 color, u32 frames, u32 returnFrames);
 BOOL WeatherTask_IsLightFlashing(WeatherTask *task);
@@ -104,7 +104,7 @@ BOOL WeatherTask_IsZoneFogLight(WeatherTask *task);
 u32 WeatherTask_GetZoneFogOffset(WeatherTask *task);
 u32 WeatherTask_GetZoneFogSlope(WeatherTask *task);
 u32 WeatherTask_GetZoneFogLightId(WeatherTask *task);
-void WeatherTask_SaveCameraPos(WeatherTask *task);
+void WeatherTask_SaveCameraPosition(WeatherTask *task);
 // The camera's movement since the last frame, as a scroll
 void WeatherTask_GetCameraScroll(WeatherTask *task, int *x, int *y);
 void WeatherTask_ShiftParticles(WeatherTask *task, int x, int y);
@@ -114,9 +114,9 @@ void WeatherTask_PlaySeDirect(WeatherTask *task, u32 sound);
 void WeatherTask_PlaySeWithVolume(WeatherTask *task, u32 sound, u32 volume);
 void *WeatherTask_GetParticleWork(WeatherObj *obj);
 CellActor *WeatherTask_GetParticleActor(WeatherObj *obj);
-void WeatherTask_GetParticlePos(WeatherObj *obj, ClActorPos *pos);
-void WeatherTask_SetParticlePosWrapped(WeatherObj *obj, const ClActorPos *pos);
-void WeatherTask_SetParticlePos(WeatherObj *obj, const ClActorPos *pos);
+void WeatherTask_GetParticlePosition(WeatherObj *obj, ClActorPos *pos);
+void WeatherTask_SetParticlePositionWrapped(WeatherObj *obj, const ClActorPos *pos);
+void WeatherTask_SetParticlePosition(WeatherObj *obj, const ClActorPos *pos);
 
 // Overlay 74
 extern WeatherData SUNNY_WEATHER;
@@ -127,7 +127,7 @@ BOOL Sunny_Main(WeatherTask *task, u32 arg, HeapID heapId);
 BOOL Sunny_InitFadeOut(WeatherTask *task, u32 arg, HeapID heapId);
 BOOL Sunny_FadeOut(WeatherTask *task, u32 arg, HeapID heapId);
 BOOL Sunny_Exit(WeatherTask *task, u32 arg, HeapID heapId);
-FieldWeather *FieldWeather_Create(FieldCamera *camera, FieldLight *light, FieldFog *fog, FieldFogCtrl *fogCtrl,
+FieldWeather *FieldWeather_Create(FieldCamera *camera, FieldLight *light, FieldFog *fog, FieldFogCtrl *fogControl,
                                   FieldSound *sound, u16 season, HeapID heapId);
 void FieldWeather_Delete(FieldWeather *weather);
 void FieldWeather_Update(FieldWeather *weather, HeapID heapId);

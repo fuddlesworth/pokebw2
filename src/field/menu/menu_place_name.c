@@ -88,8 +88,8 @@ struct PlaceName {
     u32 mode;
     u8 state;
     u16 timer;
-    u16 prevZoneId;
-    u16 reqZoneId;
+    u16 previousZoneId;
+    u16 requestZoneId;
     u32 requested;
     u32 forced;
     PlaceNameLetter *objects[2];
@@ -119,11 +119,11 @@ void PlaceName_AllocBgChars(PlaceName *wk);
 void PlaceName_FreeBgChars(PlaceName *wk);
 void PlaceName_CreateRenderer(PlaceName *wk);
 void PlaceName_FreeRenderer(PlaceName *wk);
-void PlaceName_LoadClActResources(PlaceName *wk);
-void PlaceName_FreeClActResources(PlaceName *wk);
-void PlaceName_CreateClActUnit(PlaceName *wk);
-void PlaceName_FreeClActUnit(PlaceName *wk);
-void PlaceName_SetClActUnitRenderer(PlaceName *wk, u32 index);
+void PlaceName_LoadCellActorResources(PlaceName *wk);
+void PlaceName_FreeCellActorResources(PlaceName *wk);
+void PlaceName_CreateCellActorUnit(PlaceName *wk);
+void PlaceName_FreeCellActorUnit(PlaceName *wk);
+void PlaceName_SetCellActorUnitRenderer(PlaceName *wk, u32 index);
 void PlaceName_CreateArchive(PlaceName *wk);
 void PlaceName_FreeArchive(PlaceName *wk);
 void PlaceName_CreateLetters(PlaceName *wk);
@@ -164,10 +164,10 @@ PlaceName *FieldPlaceName_Alloc(HeapID heapId);
 void PlaceName_InitWork(PlaceName *wk, GameSystem *gsys);
 void PlaceName_FreeWork(PlaceName *wk);
 void PlaceName_CreatePrintQueue(PlaceName *wk);
-void PlaceName_CreateMsgData(PlaceName *wk);
+void PlaceName_CreateMessageData(PlaceName *wk);
 void PlaceName_CreateName(PlaceName *wk);
 void PlaceName_FreePrintQueue(PlaceName *wk);
-void PlaceName_FreeMsgData(PlaceName *wk);
+void PlaceName_FreeMessageData(PlaceName *wk);
 void PlaceName_FreeName(PlaceName *wk);
 HeapID FieldPlaceName_GetHeapID(PlaceName *wk);
 ArcTool *FieldPlaceName_GetArc(PlaceName *wk);
@@ -183,10 +183,10 @@ void PlaceName_ResetState(PlaceName *wk);
 void PlaceName_NextState(PlaceName *wk);
 void PlaceName_LoadZoneFromSave(PlaceName *wk);
 void PlaceName_SaveZoneToSave(PlaceName *wk);
-u16 PlaceName_GetReqZoneID(PlaceName *wk);
-void SetPlaceNameDispZone(PlaceName *wk, u16 zoneId);
+u16 PlaceName_GetRequestZoneID(PlaceName *wk);
+void SetPlaceNameDisplayZone(PlaceName *wk, u16 zoneId);
 StrBuf *PlaceName_GetName(PlaceName *wk);
-BOOL CheckPopupPlaceNameDispAuto(u16 zoneId, BOOL continued);
+BOOL CheckPopupPlaceNameDisplayAuto(u16 zoneId, BOOL continued);
 
 static const ClActSurfaceSetup sPlaceNameSurfaceSetup = { 0, 0, 256, 192, 0, 1 };
 
@@ -199,20 +199,20 @@ BOOL isGameVerWhite2(void) {
     return FALSE;
 }
 
-PlaceName *FieldPlaceName_Create(GameSystem *gsys, HeapID heapId, FieldMsgBG *msgBGSys) {
+PlaceName *FieldPlaceName_Create(GameSystem *gsys, HeapID heapId, FieldMsgBG *messageBGSystem) {
     PlaceName *wk = FieldPlaceName_Alloc(heapId);
     PlaceName_InitWork(wk, gsys);
     PlaceName_LoadZoneFromSave(wk);
     PlaceName_CreateArchive(wk);
     PlaceName_CreatePrintQueue(wk);
-    PlaceName_CreateMsgData(wk);
+    PlaceName_CreateMessageData(wk);
     PlaceName_CreateName(wk);
     PlaceName_SetHeapID(wk, heapId);
-    PlaceName_SetFont(wk, MsgBGPrinter_GetFont(msgBGSys));
+    PlaceName_SetFont(wk, MsgBGPrinter_GetFont(messageBGSystem));
     PlaceName_CreateRenderer(wk);
-    PlaceName_LoadClActResources(wk);
-    PlaceName_CreateClActUnit(wk);
-    PlaceName_SetClActUnitRenderer(wk, 0);
+    PlaceName_LoadCellActorResources(wk);
+    PlaceName_CreateCellActorUnit(wk);
+    PlaceName_SetCellActorUnitRenderer(wk, 0);
     PlaceName_CreateBmpOam(wk);
     PlaceName_CreateLetters(wk);
     GFL_BGSysCreateBG(3, &sPlaceNameBGSetup, BGMODE_TEXT);
@@ -238,11 +238,11 @@ void FieldPlaceName_Free(PlaceName *wk) {
     PlaceName_FreeLetters(wk);
     PlaceName_FreeName(wk);
     PlaceName_FreeBmpOam(wk);
-    PlaceName_FreeClActUnit(wk);
-    PlaceName_FreeClActResources(wk);
+    PlaceName_FreeCellActorUnit(wk);
+    PlaceName_FreeCellActorResources(wk);
     PlaceName_FreeRenderer(wk);
     PlaceName_FreePrintQueue(wk);
-    PlaceName_FreeMsgData(wk);
+    PlaceName_FreeMessageData(wk);
     PlaceName_FreeBgChars(wk);
     PlaceName_FreeArchive(wk);
     GFL_BGSysReleaseBG(3);
@@ -305,31 +305,31 @@ void PlaceName_Draw(PlaceName *wk) {
 }
 
 void PlaceName_OnZoneChange(PlaceName *wk, s32 zoneId) {
-    SetPlaceNameDispZone(wk, zoneId);
-    if (CheckPopupPlaceNameDispAuto(zoneId, FALSE)) {
+    SetPlaceNameDisplayZone(wk, zoneId);
+    if (CheckPopupPlaceNameDisplayAuto(zoneId, FALSE)) {
         PlaceName_Interrupt(wk);
         PlaceName_SetZoneChangeRequest(wk);
     }
 }
 
 void PlaceName_ShowForZone(PlaceName *wk, u32 zoneId) {
-    SetPlaceNameDispZone(wk, zoneId);
-    if (CheckPopupPlaceNameDispAuto(zoneId, FALSE)) {
+    SetPlaceNameDisplayZone(wk, zoneId);
+    if (CheckPopupPlaceNameDisplayAuto(zoneId, FALSE)) {
         PlaceName_Interrupt(wk);
         PlaceName_RequestForceShow(wk);
     }
 }
 
-void BeginContinuePlaceNameDisp(PlaceName *wk, s32 zoneId) {
-    SetPlaceNameDispZone(wk, zoneId);
-    if (CheckPopupPlaceNameDispAuto(zoneId, TRUE)) {
+void BeginContinuePlaceNameDisplay(PlaceName *wk, s32 zoneId) {
+    SetPlaceNameDisplayZone(wk, zoneId);
+    if (CheckPopupPlaceNameDisplayAuto(zoneId, TRUE)) {
         PlaceName_Interrupt(wk);
         PlaceName_RequestForceShow(wk);
     }
 }
 
-void BeginForcePlaceNameDisp(PlaceName *wk, s32 zoneId) {
-    SetPlaceNameDispZone(wk, zoneId);
+void BeginForcePlaceNameDisplay(PlaceName *wk, s32 zoneId) {
+    SetPlaceNameDisplayZone(wk, zoneId);
     PlaceName_Interrupt(wk);
     PlaceName_RequestForceShow(wk);
 }
@@ -442,7 +442,7 @@ void PlaceName_FreeRenderer(PlaceName *wk) {
     }
 }
 
-void PlaceName_LoadClActResources(PlaceName *wk) {
+void PlaceName_LoadCellActorResources(PlaceName *wk) {
     HeapID heapId = FieldPlaceName_GetHeapID(wk);
     ArcTool *arc = FieldPlaceName_GetArc(wk);
     wk->palettes[0] = ClActSys_LoadPlttRange(arc, 10, 0, 0x20, 0, 1, heapId);
@@ -451,7 +451,7 @@ void PlaceName_LoadClActResources(PlaceName *wk) {
     wk->cellAnims = ClActSys_LoadCellAnims(arc, 7, 6, heapId);
 }
 
-void PlaceName_FreeClActResources(PlaceName *wk) {
+void PlaceName_FreeCellActorResources(PlaceName *wk) {
     int i;
     ClActSys_FreeChars(wk->chars);
     ClActSys_FreeCellAnims(wk->cellAnims);
@@ -460,16 +460,16 @@ void PlaceName_FreeClActResources(PlaceName *wk) {
     }
 }
 
-void PlaceName_CreateClActUnit(PlaceName *wk) {
+void PlaceName_CreateCellActorUnit(PlaceName *wk) {
     wk->clactUnit = ClActUnit_Create(0x20, 1, FieldPlaceName_GetHeapID(wk));
     ClActUnit_SetActive(wk->clactUnit, TRUE);
 }
 
-void PlaceName_FreeClActUnit(PlaceName *wk) {
+void PlaceName_FreeCellActorUnit(PlaceName *wk) {
     ClActUnit_Delete(wk->clactUnit);
 }
 
-void PlaceName_SetClActUnitRenderer(PlaceName *wk, u32 index) {
+void PlaceName_SetCellActorUnitRenderer(PlaceName *wk, u32 index) {
     if (wk->renderer != NULL) {
         ClActUnit_SetRenderer((&wk->clactUnit)[index], wk->renderer);
     }
@@ -611,8 +611,8 @@ u32 PlaceName_GetForceShowRequest(PlaceName *wk) {
 }
 
 BOOL IsLocNameIdxChanged(PlaceName *wk) {
-    u16 prev = ZoneData_GetPlaceNameID(wk->prevZoneId);
-    u16 req = ZoneData_GetPlaceNameID(wk->reqZoneId);
+    u16 prev = ZoneData_GetPlaceNameID(wk->previousZoneId);
+    u16 req = ZoneData_GetPlaceNameID(wk->requestZoneId);
     if (prev != req) {
         return TRUE;
     }
@@ -620,7 +620,7 @@ BOOL IsLocNameIdxChanged(PlaceName *wk) {
 }
 
 void PlaceName_LoadMessage(PlaceName *wk) {
-    u16 zoneId = PlaceName_GetReqZoneID(wk);
+    u16 zoneId = PlaceName_GetRequestZoneID(wk);
     u16 nameId = ZoneData_GetPlaceNameID(zoneId);
     if (nameId >= PLACE_NAME_COUNT) {
         nameId = PLACE_NONE;
@@ -831,8 +831,8 @@ void PlaceName_InitWork(PlaceName *wk, GameSystem *gsys) {
     wk->forced = 0;
     wk->requested = 0;
     // The banner starts from no zone, before the save's is loaded
-    wk->prevZoneId = ZONE_MAX;
-    wk->reqZoneId = ZONE_MAX;
+    wk->previousZoneId = ZONE_MAX;
+    wk->requestZoneId = ZONE_MAX;
 }
 
 void PlaceName_FreeWork(PlaceName *wk) {
@@ -844,7 +844,7 @@ void PlaceName_CreatePrintQueue(PlaceName *wk) {
     PrintQueue_SetQueueAlways(wk->printQueue, TRUE);
 }
 
-void PlaceName_CreateMsgData(PlaceName *wk) {
+void PlaceName_CreateMessageData(PlaceName *wk) {
     wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PLACE_NAMES, FieldPlaceName_GetHeapID(wk));
 }
 
@@ -859,7 +859,7 @@ void PlaceName_FreePrintQueue(PlaceName *wk) {
     }
 }
 
-void PlaceName_FreeMsgData(PlaceName *wk) {
+void PlaceName_FreeMessageData(PlaceName *wk) {
     if (wk->msgData != NULL) {
         GFL_MsgDataFree(wk->msgData);
         wk->msgData = NULL;
@@ -922,29 +922,29 @@ void PlaceName_NextState(PlaceName *wk) {
 }
 
 void PlaceName_LoadZoneFromSave(PlaceName *wk) {
-    wk->reqZoneId =
+    wk->requestZoneId =
         PlayerSave_GetPlaceNameZoneID(SaveControl_GetPlayerSave(GameData_GetSaveControl(GSYS_GetGameData(wk->gsys))));
 }
 
 void PlaceName_SaveZoneToSave(PlaceName *wk) {
     PlayerSave_SetPlaceNameZoneID(SaveControl_GetPlayerSave(GameData_GetSaveControl(GSYS_GetGameData(wk->gsys))),
-                                  wk->reqZoneId);
+                                  wk->requestZoneId);
 }
 
-u16 PlaceName_GetReqZoneID(PlaceName *wk) {
-    return wk->reqZoneId;
+u16 PlaceName_GetRequestZoneID(PlaceName *wk) {
+    return wk->requestZoneId;
 }
 
-void SetPlaceNameDispZone(PlaceName *wk, u16 zoneId) {
-    wk->prevZoneId = wk->reqZoneId;
-    wk->reqZoneId = zoneId;
+void SetPlaceNameDisplayZone(PlaceName *wk, u16 zoneId) {
+    wk->previousZoneId = wk->requestZoneId;
+    wk->requestZoneId = zoneId;
 }
 
 StrBuf *PlaceName_GetName(PlaceName *wk) {
     return wk->name;
 }
 
-BOOL CheckPopupPlaceNameDispAuto(u16 zoneId, BOOL continued) {
+BOOL CheckPopupPlaceNameDisplayAuto(u16 zoneId, BOOL continued) {
     switch (GetZoneLocNameDispType(zoneId)) {
     case PLACE_NAME_DISP_NEVER:
         return FALSE;

@@ -8,19 +8,19 @@
 #include "struct_decls.h"
 #include "system/game/game_vm.h"
 
-BOOL Scrcmd_ProcFld_CallPC(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_ProcFld_CallGreetingPhraseInput(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_ProcFld_CallThanksPhraseInput(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_ProcFld_CallHappyPhraseInput(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_ProcFld_CallGameClear(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_ProcFld_CGearPowerOn(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_ProcFld_CallGeonet(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_ProcFld_CallRecordSystem(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_ProcFld_CallGameManual(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_ProcFld_CallXTransceiver(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_ProcFld_CallXTransceiverSecret(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_ProcFld_CallPlaceSelect(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_ProcFld_CallRivalNameInput(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_ProcFld_CallWordSetPokeNameInput(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_ProcField_CallPC(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_ProcField_CallGreetingPhraseInput(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_ProcField_CallThanksPhraseInput(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_ProcField_CallHappyPhraseInput(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_ProcField_CallGameClear(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_ProcField_CGearPowerOn(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_ProcField_CallGeonet(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_ProcField_CallRecordSystem(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_ProcField_CallGameManual(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_ProcField_CallXTransceiver(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_ProcField_CallXTransceiverSecret(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_ProcField_CallPlaceSelect(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_ProcField_CallRivalNameInput(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_ProcField_CallWordSetPokemonNameInput(VM *vm, FieldScriptEnv *env);
 
 #endif // POKEBW2_FIELD_SCRIPT_SCRIPT_COMMAND_PROC_FIELD_H

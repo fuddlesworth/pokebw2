@@ -109,7 +109,7 @@ void EventHallOfFameMachine_Init(EventHallOfFameMachineData *work, GameSystem *g
     props = FieldPropSystem_FindPropsInArea(work->propSystem, &bounds, 8, &count);
     if (props != NULL) {
         work->centerProp = props[0];
-        FieldChunkPropHolder_GetPosAbs(props[0], &work->basePosition);
+        FieldChunkPropHolder_GetPositionAbs(props[0], &work->basePosition);
     }
     GFL_HeapFree(props);
     if (work->centerProp != NULL) {
@@ -142,16 +142,16 @@ void EventHallOfFameMachine_StartAnimations(EventHallOfFameMachineData *work) {
     s32 i;
 
     for (i = 0; i < work->spawnedCount; i++) {
-        FieldPropHandle_CallAnmCmd(work->ballHandles[i], 0, 2);
+        FieldPropHandle_CallAnimCommand(work->ballHandles[i], 0, 2);
     }
     if (work->centerProp != NULL) {
-        FieldPropHandle_CallAnmCmd(work->centerHandle, 0, 0);
+        FieldPropHandle_CallAnimCommand(work->centerHandle, 0, 0);
     }
 }
 
 BOOL EventHallOfFameMachine_IsAnimationDone(EventHallOfFameMachineData *work) {
     if (work->centerProp != NULL) {
-        return FieldPropHandle_IsAnmFinished(work->centerHandle);
+        return FieldPropHandle_IsAnimFinished(work->centerHandle);
     }
     return TRUE;
 }

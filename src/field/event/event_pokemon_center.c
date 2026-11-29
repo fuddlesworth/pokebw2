@@ -25,11 +25,11 @@ static const VecFx32 POKECEN_HEAL_MONSBALL_POSITIONS[6] = {
 
 // clang-format on
 
-GameEvent *EventPokeCenHeal_Create(GameSystem *gsys, GameEvent *parent, u8 ballCount) {
+GameEvent *EventPokemonCenHeal_Create(GameSystem *gsys, GameEvent *parent, u8 ballCount) {
     GameEvent *event;
 
-    event = GameEvent_Create(gsys, parent, EventPokeCenHeal_Callback, sizeof(EventPokeCenHealData));
-    EventPokeCenHeal_Init(GameEvent_GetData(event), gsys, ballCount);
+    event = GameEvent_Create(gsys, parent, EventPokemonCenHeal_Callback, sizeof(EventPokeCenHealData));
+    EventPokemonCenHeal_Init(GameEvent_GetData(event), gsys, ballCount);
     return event;
 }
 
@@ -42,45 +42,45 @@ enum {
     POKECEN_HEAL_STEP_FINISH = 4,
 };
 
-GameEventReturnCode EventPokeCenHeal_Callback(GameEvent *event, u32 *state, void *data) {
+GameEventReturnCode EventPokemonCenHeal_Callback(GameEvent *event, u32 *state, void *data) {
     EventPokeCenHealData *work;
 
     work = data;
     switch (*state) {
     case POKECEN_HEAL_STEP_SPAWN_BALLS:
         if (work->frameCounter % 15 == 0) {
-            EventPokeCenHeal_SpawnMonsBall(work);
+            EventPokemonCenHeal_SpawnMonsBall(work);
             if (work->ballCount <= work->animationCount) {
-                EventPokeCenHeal_ChangeState(work, state, POKECEN_HEAL_STEP_START_ANIMATIONS);
+                EventPokemonCenHeal_ChangeState(work, state, POKECEN_HEAL_STEP_START_ANIMATIONS);
             }
         }
         break;
     case POKECEN_HEAL_STEP_START_ANIMATIONS:
         if (work->frameCounter > 10) {
-            EventPokeCenHeal_StartAnimations(work);
+            EventPokemonCenHeal_StartAnimations(work);
             GameEvent_ChainNext(event, EventMEPlay_Create(Field_GetGameSystem(work->field), 0x514));
-            EventPokeCenHeal_ChangeState(work, state, POKECEN_HEAL_STEP_WAIT_ANIMATIONS);
+            EventPokemonCenHeal_ChangeState(work, state, POKECEN_HEAL_STEP_WAIT_ANIMATIONS);
         }
         break;
     case POKECEN_HEAL_STEP_WAIT_ANIMATIONS:
-        if (EventPokeCenHeal_IsAnimationDone(work)) {
-            EventPokeCenHeal_PauseAnimation(work);
-            EventPokeCenHeal_ChangeState(work, state, POKECEN_HEAL_STEP_RESTORE_BGM);
+        if (EventPokemonCenHeal_IsAnimationDone(work)) {
+            EventPokemonCenHeal_PauseAnimation(work);
+            EventPokemonCenHeal_ChangeState(work, state, POKECEN_HEAL_STEP_RESTORE_BGM);
         }
         break;
     case POKECEN_HEAL_STEP_RESTORE_BGM:
         GameEvent_ChainNext(event, EventPushBGMFinish_Create(Field_GetGameSystem(work->field), 0, 6));
-        EventPokeCenHeal_ChangeState(work, state, POKECEN_HEAL_STEP_FINISH);
+        EventPokemonCenHeal_ChangeState(work, state, POKECEN_HEAL_STEP_FINISH);
         break;
     case POKECEN_HEAL_STEP_FINISH:
-        EventPokeCenHeal_End(work);
+        EventPokemonCenHeal_End(work);
         return GAMEEVENT_DONE;
     }
     work->frameCounter++;
     return GAMEEVENT_CONTINUE;
 }
 
-void EventPokeCenHeal_Init(EventPokeCenHealData *work, GameSystem *gsys, u8 ballCount) {
+void EventPokemonCenHeal_Init(EventPokeCenHealData *work, GameSystem *gsys, u8 ballCount) {
     u32 count;
     VecFx32 playerPosition;
     FieldPropAreaBounds bounds;
@@ -110,12 +110,12 @@ void EventPokeCenHeal_Init(EventPokeCenHealData *work, GameSystem *gsys, u8 ball
     props = FieldPropSystem_FindPropsInArea(work->propSystem, &bounds, 3, &count);
     if (props != NULL) {
         work->centerProp = props[0];
-        FieldChunkPropHolder_GetPosAbs(props[0], &work->basePosition);
+        FieldChunkPropHolder_GetPositionAbs(props[0], &work->basePosition);
     }
     GFL_HeapFree(props);
 }
 
-void EventPokeCenHeal_End(EventPokeCenHealData *work) {
+void EventPokemonCenHeal_End(EventPokeCenHealData *work) {
     s32 i;
 
     for (i = 0; i < work->ballCount; i++) {
@@ -123,12 +123,12 @@ void EventPokeCenHeal_End(EventPokeCenHealData *work) {
     }
 }
 
-void EventPokeCenHeal_ChangeState(EventPokeCenHealData *work, u32 *state, u32 newState) {
+void EventPokemonCenHeal_ChangeState(EventPokeCenHealData *work, u32 *state, u32 newState) {
     *state = newState;
     work->frameCounter = 0;
 }
 
-void EventPokeCenHeal_SpawnMonsBall(EventPokeCenHealData *work) {
+void EventPokemonCenHeal_SpawnMonsBall(EventPokeCenHealData *work) {
     SRTMatrix transform;
     u8 index;
 
@@ -143,30 +143,30 @@ void EventPokeCenHeal_SpawnMonsBall(EventPokeCenHealData *work) {
     }
 }
 
-void EventPokeCenHeal_StartAnimations(EventPokeCenHealData *work) {
+void EventPokemonCenHeal_StartAnimations(EventPokeCenHealData *work) {
     s32 i;
 
     for (i = 0; i < work->animationCount; i++) {
-        FieldPropHandle_CallAnmCmd(work->ballHandles[i], 0, 0);
+        FieldPropHandle_CallAnimCommand(work->ballHandles[i], 0, 0);
     }
     if (work->centerProp != NULL) {
-        FieldChunkPropHolder_CallAnmCmd(work->propSystem, work->centerProp, 0, 0);
+        FieldChunkPropHolder_CallAnimCommand(work->propSystem, work->centerProp, 0, 0);
     }
 }
 
-void EventPokeCenHeal_PauseAnimation(EventPokeCenHealData *work) {
+void EventPokemonCenHeal_PauseAnimation(EventPokeCenHealData *work) {
     s32 i;
 
     for (i = 0; i < work->animationCount; i++) {
-        FieldPropHandle_CallAnmCmd(work->ballHandles[i], 0, 3);
+        FieldPropHandle_CallAnimCommand(work->ballHandles[i], 0, 3);
     }
 }
 
-BOOL EventPokeCenHeal_IsAnimationDone(EventPokeCenHealData *work) {
+BOOL EventPokemonCenHeal_IsAnimationDone(EventPokeCenHealData *work) {
     s32 i;
 
     for (i = 0; i < work->animationCount; i++) {
-        if (FieldPropHandle_IsAnmIdle(work->ballHandles[i], 0) != TRUE) {
+        if (FieldPropHandle_IsAnimIdle(work->ballHandles[i], 0) != TRUE) {
             return FALSE;
         }
     }

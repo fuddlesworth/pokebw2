@@ -56,7 +56,7 @@ static GameEventReturnCode EventColosseumBattle_Callback(GameEvent *event, u32 *
         args.setup = &work->setup;
         args.players = work->players;
         args.markNetErrShown = FALSE;
-        GameEvent_ChainNext(event, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_ID(10), eventMakeFunc, &args));
+        GameEvent_ChainNext(event, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_ID(10), eventMakeFunction, &args));
         (*state)++;
         break;
     case COLOSSEUM_BATTLE_STEP_POP_BGM:

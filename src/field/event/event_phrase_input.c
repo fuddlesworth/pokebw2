@@ -143,7 +143,7 @@ void EventPhraseInput_StoreResult(struct EventPhraseInputData *data, NameEntryPa
     }
 }
 
-BOOL Scrcmd_PhraseInput_CheckWifiListFlags(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_PhraseInput_CheckWifiListFlags(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work;
     GameSystem *gsys;
     GameData *gameData;
@@ -178,7 +178,7 @@ enum {
     PHRASE_WIFI_LIST_OP_SET_RESULT_INDEX = 4,
 };
 
-BOOL Scrcmd_PhraseInput_WifiListOperation(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_PhraseInput_WifiListOperation(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work;
     GameSystem *gsys;
     GameData *gameData;
@@ -233,7 +233,7 @@ BOOL Scrcmd_PhraseInput_WifiListOperation(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_PhraseInput_SetWifiFriendNameWord(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_PhraseInput_SetWifiFriendNameWord(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work;
     GameSystem *gsys;
     GameData *gameData;
@@ -243,7 +243,7 @@ BOOL Scrcmd_PhraseInput_SetWifiFriendNameWord(VM *vm, FieldScriptEnv *env) {
     u16 input;
     u16 index;
     u16 *phrase;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
 
     work = FieldScriptEnv_GetScriptWork(env);
     gsys = FieldScriptEnv_GetGameSystem(env);
@@ -255,10 +255,10 @@ BOOL Scrcmd_PhraseInput_SetWifiFriendNameWord(VM *vm, FieldScriptEnv *env) {
     index = ScriptReadAny(vm, env);
     phrase = DreamWorldSave_GetResult(save, index);
     if (phrase != NULL && *phrase != DREAM_WORLD_RESULT_NONE && *phrase != 0) {
-        strbuf = GFL_StrBufCreate(14, heapId);
-        GFL_StrBufLoadFixedString(strbuf, phrase + 1, 13);
-        GFL_WordSetSetStrbuf(wordSet, input, strbuf, 0, 0, 2);
-        GFL_StrBufFree(strbuf);
+        stringBuffer = GFL_StrBufCreate(14, heapId);
+        GFL_StrBufLoadFixedString(stringBuffer, phrase + 1, 13);
+        GFL_WordSetSetStrbuf(wordSet, input, stringBuffer, 0, 0, 2);
+        GFL_StrBufFree(stringBuffer);
     }
     return FALSE;
 }

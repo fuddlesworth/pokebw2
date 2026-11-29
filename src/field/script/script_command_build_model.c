@@ -16,16 +16,16 @@
 #include "system/game/game_vm.h"
 #include "system/sound/sound_system.h"
 
-u16 g_ScrBMAnmWaitHandleID;
+u16 g_ScriptBMAnimWaitHandleID;
 
 // The world position of a tile
 #define GRID_TO_FX32(n) ((n) * FX32_CONST(16))
 
-static FieldPropSystem *GetScrEnvBMSystem(FieldScriptEnv *env);
-static FieldChunkPropHolder *FieldPropSystem_FindPropAtGPos(FieldPropSystem *system, u32 propId, u16 x, u16 z);
-static BOOL ScriptNative_BMHndAnmWait(VM *vm, void *env);
+static FieldPropSystem *GetScriptEnvBMSystem(FieldScriptEnv *env);
+static FieldChunkPropHolder *FieldPropSystem_FindPropAtGPosition(FieldPropSystem *system, u32 propId, u16 x, u16 z);
+static BOOL ScriptNative_BMHndAnimWait(VM *vm, void *env);
 
-BOOL Scrcmd_Buildmodel_BMPlayHOFMachineSeq(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Buildmodel_BMPlayHOFMachineSequence(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
 
@@ -33,17 +33,17 @@ BOOL Scrcmd_Buildmodel_BMPlayHOFMachineSeq(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Buildmodel_PokecenPlayHealingSequence(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Buildmodel_PokecenPlayHealingSequence(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     u16 ballCount = ScriptReadAny(vm, env);
 
     Field_GetPlayer(GSYS_GetField(gsys));
-    ScriptWork_CallEvent(work, EventPokeCenHeal_Create(gsys, ScriptWork_GetEvent(work), ballCount));
+    ScriptWork_CallEvent(work, EventPokemonCenHeal_Create(gsys, ScriptWork_GetEvent(work), ballCount));
     return TRUE;
 }
 
-BOOL Scrcmd_Buildmodel_PokecenPCOpen(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Buildmodel_PokecenPCOpen(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     Field *field = GSYS_GetField(gsys);
@@ -52,7 +52,7 @@ BOOL Scrcmd_Buildmodel_PokecenPCOpen(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Buildmodel_PokecenPCIdle(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Buildmodel_PokecenPCIdle(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     Field *field = GSYS_GetField(gsys);
@@ -61,7 +61,7 @@ BOOL Scrcmd_Buildmodel_PokecenPCIdle(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Buildmodel_PokecenPCClose(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Buildmodel_PokecenPCClose(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     Field *field = GSYS_GetField(gsys);
@@ -71,52 +71,52 @@ BOOL Scrcmd_Buildmodel_PokecenPCClose(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-static FieldPropSystem *GetScrEnvBMSystem(FieldScriptEnv *env) {
+static FieldPropSystem *GetScriptEnvBMSystem(FieldScriptEnv *env) {
     return FieldG3DMapper_GetBMSystem(Field_GetG3DMapper(GSYS_GetField(FieldScriptEnv_GetGameSystem(env))));
 }
 
-static FieldChunkPropHolder *FieldPropSystem_FindPropAtGPos(FieldPropSystem *system, u32 propId, u16 x, u16 z) {
+static FieldChunkPropHolder *FieldPropSystem_FindPropAtGPosition(FieldPropSystem *system, u32 propId, u16 x, u16 z) {
     VecFx32 pos;
 
     pos.x = GRID_TO_FX32(x);
     pos.y = 0;
     pos.z = GRID_TO_FX32(z);
-    return FieldPropSystem_FindPropAtPos(system, propId, &pos);
+    return FieldPropSystem_FindPropAtPosition(system, propId, &pos);
 }
 
-BOOL Scrcmd_Buildmodel_BMAnmPlayInv(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Buildmodel_BMAnimPlayInv(VM *vm, FieldScriptEnv *env) {
     u16 propId = ScriptReadAny(vm, env);
     u16 x = ScriptReadAny(vm, env);
     u16 z = ScriptReadAny(vm, env);
-    FieldPropSystem *system = GetScrEnvBMSystem(env);
-    FieldChunkPropHolder *prop = FieldPropSystem_FindPropAtGPos(system, propId, x, z);
+    FieldPropSystem *system = GetScriptEnvBMSystem(env);
+    FieldChunkPropHolder *prop = FieldPropSystem_FindPropAtGPosition(system, propId, x, z);
 
     if (prop != NULL) {
-        FieldChunkPropHolder_CallAnmCmd(system, prop, 0, 1);
-        FieldChunkPropHolder_CallAnmCmd(system, prop, 0, 3);
+        FieldChunkPropHolder_CallAnimCommand(system, prop, 0, 1);
+        FieldChunkPropHolder_CallAnimCommand(system, prop, 0, 3);
     }
     return FALSE;
 }
 
-BOOL Scrcmd_Buildmodel_BMAnmPlayLoop(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Buildmodel_BMAnimPlayLoop(VM *vm, FieldScriptEnv *env) {
     u16 propId = ScriptReadAny(vm, env);
     u16 x = ScriptReadAny(vm, env);
     u16 z = ScriptReadAny(vm, env);
-    FieldPropSystem *system = GetScrEnvBMSystem(env);
-    FieldChunkPropHolder *prop = FieldPropSystem_FindPropAtGPos(system, propId, x, z);
+    FieldPropSystem *system = GetScriptEnvBMSystem(env);
+    FieldChunkPropHolder *prop = FieldPropSystem_FindPropAtGPosition(system, propId, x, z);
 
     if (prop != NULL) {
-        FieldChunkPropHolder_CallAnmCmd(system, prop, 0, 2);
+        FieldChunkPropHolder_CallAnimCommand(system, prop, 0, 2);
     }
     return FALSE;
 }
 
-BOOL Scrcmd_Buildmodel_BMSetVisible(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Buildmodel_BMSetVisible(VM *vm, FieldScriptEnv *env) {
     u16 propId = ScriptReadAny(vm, env);
     u16 x = ScriptReadAny(vm, env);
     u16 z = ScriptReadAny(vm, env);
     u16 visible = ScriptReadAny(vm, env);
-    FieldChunkPropHolder *prop = FieldPropSystem_FindPropAtGPos(GetScrEnvBMSystem(env), propId, x, z);
+    FieldChunkPropHolder *prop = FieldPropSystem_FindPropAtGPosition(GetScriptEnvBMSystem(env), propId, x, z);
 
     if (prop != NULL) {
         FieldChunkPropHolder_SetVisible(prop, visible);
@@ -124,21 +124,21 @@ BOOL Scrcmd_Buildmodel_BMSetVisible(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Buildmodel_BMChangeMdlID(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Buildmodel_BMChangeMdlID(VM *vm, FieldScriptEnv *env) {
     u16 propId = ScriptReadAny(vm, env);
     u16 x = ScriptReadAny(vm, env);
     u16 z = ScriptReadAny(vm, env);
     u16 resId = ScriptReadAny(vm, env);
-    FieldPropSystem *system = GetScrEnvBMSystem(env);
-    FieldChunkPropHolder *prop = FieldPropSystem_FindPropAtGPos(system, propId, x, z);
+    FieldPropSystem *system = GetScriptEnvBMSystem(env);
+    FieldChunkPropHolder *prop = FieldPropSystem_FindPropAtGPosition(system, propId, x, z);
 
     if (prop != NULL) {
-        FieldChunkPropHolder_ChangeResID(system, prop, resId);
+        FieldChunkPropHolder_ChangeResourceID(system, prop, resId);
     }
     return FALSE;
 }
 
-BOOL Scrcmd_Buildmodel_BMCreateHandleByGPos(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Buildmodel_BMCreateHandleByGPosition(VM *vm, FieldScriptEnv *env) {
     VecFx32 pos;
     u16 *result = ScriptReadVar(vm, env);
     u16 propId = ScriptReadAny(vm, env);
@@ -150,13 +150,13 @@ BOOL Scrcmd_Buildmodel_BMCreateHandleByGPos(VM *vm, FieldScriptEnv *env) {
     pos.x = GRID_TO_FX32(x);
     pos.y = 0;
     pos.z = GRID_TO_FX32(z);
-    *result = FieldPropSystem_GetHandleID(system, FieldPropSystem_CreateHandleAtPos(system, propId, &pos));
+    *result = FieldPropSystem_GetHandleID(system, FieldPropSystem_CreateHandleAtPosition(system, propId, &pos));
     return FALSE;
 }
 
-BOOL Scrcmd_Buildmodel_BMReleaseHandle(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Buildmodel_BMReleaseHandle(VM *vm, FieldScriptEnv *env) {
     u16 id = ScriptReadAny(vm, env);
-    FieldPropHandle *handle = FieldPropSystem_FindHandleByID(GetScrEnvBMSystem(env), id);
+    FieldPropHandle *handle = FieldPropSystem_FindHandleByID(GetScriptEnvBMSystem(env), id);
 
     if (handle != NULL) {
         FieldPropHandle_Free(handle);
@@ -165,14 +165,14 @@ BOOL Scrcmd_Buildmodel_BMReleaseHandle(VM *vm, FieldScriptEnv *env) {
 }
 
 // Play the handle's animation and its sound
-BOOL Scrcmd_Buildmodel_BMHndAudioVisualAnmPlay(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Buildmodel_BMHndAudioVisualAnimPlay(VM *vm, FieldScriptEnv *env) {
     u16 soundId;
     u16 id = ScriptReadAny(vm, env);
     u16 animation = ScriptReadAny(vm, env);
-    FieldPropHandle *handle = FieldPropSystem_FindHandleByID(GetScrEnvBMSystem(env), id);
+    FieldPropHandle *handle = FieldPropSystem_FindHandleByID(GetScriptEnvBMSystem(env), id);
 
     if (handle != NULL) {
-        FieldPropHandle_CallAnmCmd(handle, animation, 0);
+        FieldPropHandle_CallAnimCommand(handle, animation, 0);
         if (FieldPropHandle_GetAnimSoundID(handle, &soundId)) {
             GFL_SndSEPlay(soundId);
         }
@@ -180,41 +180,41 @@ BOOL Scrcmd_Buildmodel_BMHndAudioVisualAnmPlay(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Buildmodel_BMHndAnmPlay(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Buildmodel_BMHndAnimPlay(VM *vm, FieldScriptEnv *env) {
     u16 id = ScriptReadAny(vm, env);
     u16 animation = ScriptReadAny(vm, env);
-    FieldPropHandle *handle = FieldPropSystem_FindHandleByID(GetScrEnvBMSystem(env), id);
+    FieldPropHandle *handle = FieldPropSystem_FindHandleByID(GetScriptEnvBMSystem(env), id);
 
     if (handle != NULL) {
-        FieldPropHandle_CallAnmCmd(handle, animation, 2);
+        FieldPropHandle_CallAnimCommand(handle, animation, 2);
     }
     return FALSE;
 }
 
-BOOL Scrcmd_Buildmodel_BMHndAnmPause(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Buildmodel_BMHndAnimPause(VM *vm, FieldScriptEnv *env) {
     u16 id = ScriptReadAny(vm, env);
-    FieldPropHandle *handle = FieldPropSystem_FindHandleByID(GetScrEnvBMSystem(env), id);
+    FieldPropHandle *handle = FieldPropSystem_FindHandleByID(GetScriptEnvBMSystem(env), id);
 
     if (handle != NULL) {
-        FieldPropHandle_CallAnmCmdSilent(handle, 3);
+        FieldPropHandle_CallAnimCommandSilent(handle, 3);
     }
     return FALSE;
 }
 
-BOOL Scrcmd_Buildmodel_BMHndAnmWait(VM *vm, FieldScriptEnv *env) {
-    g_ScrBMAnmWaitHandleID = ScriptReadAny(vm, env);
-    VM_SetNativeCallback(vm, ScriptNative_BMHndAnmWait);
+BOOL ScriptCommand_Buildmodel_BMHndAnimWait(VM *vm, FieldScriptEnv *env) {
+    g_ScriptBMAnimWaitHandleID = ScriptReadAny(vm, env);
+    VM_SetNativeCallback(vm, ScriptNative_BMHndAnimWait);
     return TRUE;
 }
 
 // Wait for the handle's animation and its sound to end
-static BOOL ScriptNative_BMHndAnmWait(VM *vm, void *env) {
-    FieldPropHandle *handle = FieldPropSystem_FindHandleByID(GetScrEnvBMSystem(env), g_ScrBMAnmWaitHandleID);
+static BOOL ScriptNative_BMHndAnimWait(VM *vm, void *env) {
+    FieldPropHandle *handle = FieldPropSystem_FindHandleByID(GetScriptEnvBMSystem(env), g_ScriptBMAnimWaitHandleID);
 
     if (handle == NULL) {
         return TRUE;
     }
-    if (!FieldPropHandle_IsAnmFinished(handle)) {
+    if (!FieldPropHandle_IsAnimFinished(handle)) {
         return FALSE;
     }
     if (!FieldPropHandle_IsAnimSoundFinished(handle)) {

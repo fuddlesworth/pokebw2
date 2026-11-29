@@ -42,7 +42,7 @@ static void GameBeacon_FillBattleSubwayTrophy(GameBeacon *info);
 static void GameBeacon_FillBattleInstituteChallenge(GameBeacon *info);
 static void GameBeacon_FillBattleInstituteRank(GameBeacon *info, u8 value);
 static void GameBeacon_FillFerrisWheel(GameBeacon *info);
-static void GameBeacon_FillPokeTransfer(GameBeacon *info);
+static void GameBeacon_FillPokemonTransfer(GameBeacon *info);
 static void GameBeacon_FillMusical(GameBeacon *info, const StrBuf *name);
 static void GameBeacon_FillReceivedPassPower(GameBeacon *info, u32 passPower);
 static void GameBeacon_FillThanks(GameBeacon *info, GameData *gameData, u16 value);
@@ -516,14 +516,14 @@ static void GameBeacon_FillFerrisWheel(GameBeacon *info) {
     GameBeacon_ClearRecent(info);
 }
 
-void GameBeacon_BroadcastPokeTransfer(void) {
+void GameBeacon_BroadcastPokemonTransfer(void) {
     if (GameBeaconSys_CanSendType(0x2e)) {
         GameBeaconSendSlot_Reset(&GameBeaconSys->mine);
-        GameBeacon_FillPokeTransfer(&GameBeaconSys->mine.beacon);
+        GameBeacon_FillPokemonTransfer(&GameBeaconSys->mine.beacon);
     }
 }
 
-static void GameBeacon_FillPokeTransfer(GameBeacon *info) {
+static void GameBeacon_FillPokemonTransfer(GameBeacon *info) {
     info->type = 0x2e;
     GameBeacon_ClearRecent(info);
 }
@@ -616,7 +616,7 @@ void GameBeacon_BroadcastTournamentChallenge(u16 value) {
     }
 }
 
-void GameBeacon_BroadcastTournamentWin(u16 value, u8 kind) {
+void GameBeacon_BroadcastTournamentWindow(u16 value, u8 kind) {
     u32 type = 0x38;
 
     if (kind != 3) {

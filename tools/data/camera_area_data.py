@@ -30,14 +30,14 @@ RECT = struct.Struct("<6HHHiHHiI3i3iHH")  # CameraAreaRect
 CIRCLE = struct.Struct("<2I2i3iii3i3i")  # CameraAreaCircle
 TAIL = struct.Struct("<i4H")  # CameraArea's unk3C and its functions
 assert RECT.size == CIRCLE.size == 0x3C and TAIL.size == AREA_SIZE - 0x3C
-SHAPES = ["circle", "rect"]  # CAM_COLL_CHECK_FUNCS
-CALC_FUNCS = ["FieldCameraAreaCalc_CIRCLE_AimPlayerCentre", "FieldCameraAreaCalc_CIRCLE_FixedLookAt",
-              "FieldCameraAreaCalc_RECT_PitchYawTZ", "FieldCameraAreaCalc_RECT_PitchYawTZ_BeginDisableDelay",
-              "FieldCameraAreaCalc_RECT_PitchYawTZ_ResetEnableDelay",
-              "FieldCameraAreaCalc_RECT_PitchYawTZLookatFOV_STAY",
-              "FieldCameraAreaCalc_RECT_PitchYawTZLookatFOV_BeginDisableDelay",
-              "FieldCameraAreaCalc_RECT_PitchYawTZLookatFOV_ResetEnableDelay"]  # CAM_CALC_FUNCS
-CALLS = ["stay", "enter", "exit"]  # stayFunc, enterFunc, exitFunc
+SHAPES = ["circle", "rect"]  # CAMERA_COLL_CHECK_FUNCS
+CALC_FUNCS = ["FieldCameraAreaCalculation_CIRCLE_AimPlayerCentre", "FieldCameraAreaCalculation_CIRCLE_FixedLookAt",
+              "FieldCameraAreaCalculation_RECT_PitchYawTZ", "FieldCameraAreaCalculation_RECT_PitchYawTZ_BeginDisableDelay",
+              "FieldCameraAreaCalculation_RECT_PitchYawTZ_ResetEnableDelay",
+              "FieldCameraAreaCalculation_RECT_PitchYawTZLookatFOV_STAY",
+              "FieldCameraAreaCalculation_RECT_PitchYawTZLookatFOV_BeginDisableDelay",
+              "FieldCameraAreaCalculation_RECT_PitchYawTZLookatFOV_ResetEnableDelay"]  # CAMERA_CALCULATION_FUNCS
+CALLS = ["stay", "enter", "exit"]  # stayFunction, enterFunction, exitFunction
 SETTING = ["pitch", "yaw", "distance"]
 
 

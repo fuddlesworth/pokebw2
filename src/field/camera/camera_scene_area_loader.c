@@ -14,52 +14,56 @@
 #include "nitro/fx.h"
 
 static BOOL FieldCameraArea_CIRCLE_CheckColl(FieldSceneArea *area, const CameraArea *cameraArea, const VecFx32 *pos);
-static void FieldCameraAreaCalc_CIRCLE_AimPlayerCentre(FieldSceneArea *area, const CameraArea *cameraArea,
-                                                       const VecFx32 *pos);
-static void FieldCameraAreaCalc_CIRCLE_FixedLookAt(FieldSceneArea *area, const CameraArea *cameraArea,
-                                                   const VecFx32 *pos);
-static BOOL FieldCameraAreaCalc_RECT_CheckColl(FieldSceneArea *area, const CameraArea *cameraArea, const VecFx32 *pos);
-static void FieldCameraAreaCalc_RECT_PitchYawTZ(FieldSceneArea *area, const CameraArea *cameraArea, const VecFx32 *pos);
-static void FieldCameraAreaCalc_RECT_PitchYawTZ_BeginDisableDelay(FieldSceneArea *area, const CameraArea *cameraArea,
-                                                                  const VecFx32 *pos);
-static void FieldCameraAreaCalc_RECT_PitchYawTZ_ResetEnableDelay(FieldSceneArea *area, const CameraArea *cameraArea,
-                                                                 const VecFx32 *pos);
-static void CalcFieldDynCameraLerpFactors(const CameraArea *cameraArea, const VecFx32 *pos, fx32 *length,
-                                          fx32 *progress);
-static void FieldCameraAreaCalc_RECT_PitchYawTZLookatFOV_STAY(FieldSceneArea *area, const CameraArea *cameraArea,
+static void FieldCameraAreaCalculation_CIRCLE_AimPlayerCentre(FieldSceneArea *area, const CameraArea *cameraArea,
                                                               const VecFx32 *pos);
-static void FieldCameraAreaCalc_RECT_PitchYawTZLookatFOV_BeginDisableDelay(FieldSceneArea *area,
-                                                                           const CameraArea *cameraArea,
-                                                                           const VecFx32 *pos);
-static void FieldCameraAreaCalc_RECT_PitchYawTZLookatFOV_ResetEnableDelay(FieldSceneArea *area,
-                                                                          const CameraArea *cameraArea,
-                                                                          const VecFx32 *pos);
-static void FieldCameraAreaCalc_RECT_LookatTargetOffs(FieldSceneArea *area, const CameraArea *cameraArea,
+static void FieldCameraAreaCalculation_CIRCLE_FixedLookAt(FieldSceneArea *area, const CameraArea *cameraArea,
+                                                          const VecFx32 *pos);
+static BOOL FieldCameraAreaCalculation_RECT_CheckColl(FieldSceneArea *area, const CameraArea *cameraArea,
                                                       const VecFx32 *pos);
-static void FieldCameraAreaCalc_RECT_FOV(FieldSceneArea *area, const CameraArea *cameraArea, const VecFx32 *pos);
+static void FieldCameraAreaCalculation_RECT_PitchYawTZ(FieldSceneArea *area, const CameraArea *cameraArea,
+                                                       const VecFx32 *pos);
+static void FieldCameraAreaCalculation_RECT_PitchYawTZ_BeginDisableDelay(FieldSceneArea *area,
+                                                                         const CameraArea *cameraArea,
+                                                                         const VecFx32 *pos);
+static void FieldCameraAreaCalculation_RECT_PitchYawTZ_ResetEnableDelay(FieldSceneArea *area,
+                                                                        const CameraArea *cameraArea,
+                                                                        const VecFx32 *pos);
+static void CalculationFieldDynCameraLerpFactors(const CameraArea *cameraArea, const VecFx32 *pos, fx32 *length,
+                                                 fx32 *progress);
+static void FieldCameraAreaCalculation_RECT_PitchYawTZLookatFOV_STAY(FieldSceneArea *area, const CameraArea *cameraArea,
+                                                                     const VecFx32 *pos);
+static void FieldCameraAreaCalculation_RECT_PitchYawTZLookatFOV_BeginDisableDelay(FieldSceneArea *area,
+                                                                                  const CameraArea *cameraArea,
+                                                                                  const VecFx32 *pos);
+static void FieldCameraAreaCalculation_RECT_PitchYawTZLookatFOV_ResetEnableDelay(FieldSceneArea *area,
+                                                                                 const CameraArea *cameraArea,
+                                                                                 const VecFx32 *pos);
+static void FieldCameraAreaCalculation_RECT_LookatTargetOffset(FieldSceneArea *area, const CameraArea *cameraArea,
+                                                               const VecFx32 *pos);
+static void FieldCameraAreaCalculation_RECT_FOV(FieldSceneArea *area, const CameraArea *cameraArea, const VecFx32 *pos);
 
 // The camera areas of the field maps, and of the other maps
 static const u32 FIELD_CAMERA_ARCIDS[2] = { ARCID_FIELD_SCENE_AREA, ARCID_FIELD_CAMERA_MAP_PARAM };
 
-static CameraAreaCollCheck CAM_COLL_CHECK_FUNCS[2] = {
+static CameraAreaCollCheck CAMERA_COLL_CHECK_FUNCS[2] = {
     FieldCameraArea_CIRCLE_CheckColl,
-    FieldCameraAreaCalc_RECT_CheckColl,
+    FieldCameraAreaCalculation_RECT_CheckColl,
 };
 
-static CameraAreaCalcFunc CAM_CALC_FUNCS[8] = {
-    FieldCameraAreaCalc_CIRCLE_AimPlayerCentre,
-    FieldCameraAreaCalc_CIRCLE_FixedLookAt,
-    FieldCameraAreaCalc_RECT_PitchYawTZ,
-    FieldCameraAreaCalc_RECT_PitchYawTZ_BeginDisableDelay,
-    FieldCameraAreaCalc_RECT_PitchYawTZ_ResetEnableDelay,
-    FieldCameraAreaCalc_RECT_PitchYawTZLookatFOV_STAY,
-    FieldCameraAreaCalc_RECT_PitchYawTZLookatFOV_BeginDisableDelay,
-    FieldCameraAreaCalc_RECT_PitchYawTZLookatFOV_ResetEnableDelay,
+static CameraAreaCalculationFunction CAMERA_CALCULATION_FUNCS[8] = {
+    FieldCameraAreaCalculation_CIRCLE_AimPlayerCentre,
+    FieldCameraAreaCalculation_CIRCLE_FixedLookAt,
+    FieldCameraAreaCalculation_RECT_PitchYawTZ,
+    FieldCameraAreaCalculation_RECT_PitchYawTZ_BeginDisableDelay,
+    FieldCameraAreaCalculation_RECT_PitchYawTZ_ResetEnableDelay,
+    FieldCameraAreaCalculation_RECT_PitchYawTZLookatFOV_STAY,
+    FieldCameraAreaCalculation_RECT_PitchYawTZLookatFOV_BeginDisableDelay,
+    FieldCameraAreaCalculation_RECT_PitchYawTZLookatFOV_ResetEnableDelay,
 };
 
 static const FieldDynCameraFunctions FIELD_CAMERA_AREA_FUNCS = {
-    CAM_COLL_CHECK_FUNCS,
-    CAM_CALC_FUNCS,
+    CAMERA_COLL_CHECK_FUNCS,
+    CAMERA_CALCULATION_FUNCS,
     2,
     8,
 };
@@ -70,7 +74,7 @@ FieldSceneAreaLoader *FieldSceneAreaLoader_Create(HeapID heapId) {
     int i;
 
     for (i = 0; i < 2; i++) {
-        loader->camArcTools[i] = GFL_ArcSysCreateFileHandle(FIELD_CAMERA_ARCIDS[i], heapId);
+        loader->cameraArcTools[i] = GFL_ArcSysCreateFileHandle(FIELD_CAMERA_ARCIDS[i], heapId);
     }
     return loader;
 }
@@ -80,7 +84,7 @@ void FreeFieldSceneAreaLoader(FieldSceneAreaLoader *loader) {
 
     ResetSceneAreaLoader(loader);
     for (i = 0; i < 2; i++) {
-        GFL_ArcToolFree(loader->camArcTools[i]);
+        GFL_ArcToolFree(loader->cameraArcTools[i]);
     }
     GFL_HeapFree(loader);
 }
@@ -88,7 +92,7 @@ void FreeFieldSceneAreaLoader(FieldSceneAreaLoader *loader) {
 void LoadCameraDataToSceneAreaLoader(FieldSceneAreaLoader *loader, u32 index, u32 cameraId, HeapID heapId) {
     u32 size;
 
-    loader->cameraData = GFL_ArcToolReadHeapNewLZGetLen(loader->camArcTools[index], cameraId, FALSE, heapId, &size);
+    loader->cameraData = GFL_ArcToolReadHeapNewLZGetLen(loader->cameraArcTools[index], cameraId, FALSE, heapId, &size);
     loader->cameraCount = size / sizeof(CameraArea);
 }
 
@@ -100,15 +104,15 @@ void ResetSceneAreaLoader(FieldSceneAreaLoader *loader) {
     }
 }
 
-CameraArea *GetFldSceneAreaLoaderCameraData(FieldSceneAreaLoader *loader) {
+CameraArea *GetFieldSceneAreaLoaderCameraData(FieldSceneAreaLoader *loader) {
     return loader->cameraData;
 }
 
-u32 GetFldSceneAreaLoaderCamCount(FieldSceneAreaLoader *loader) {
+u32 GetFieldSceneAreaLoaderCameraCount(FieldSceneAreaLoader *loader) {
     return loader->cameraCount;
 }
 
-const FieldDynCameraFunctions *GetFldSceneAreaLoaderCamFuncsStaticOffs(FieldSceneAreaLoader *loader) {
+const FieldDynCameraFunctions *GetFieldSceneAreaLoaderCameraFuncsStaticOffset(FieldSceneAreaLoader *loader) {
     return &FIELD_CAMERA_AREA_FUNCS;
 }
 
@@ -139,8 +143,8 @@ static BOOL FieldCameraArea_CIRCLE_CheckColl(FieldSceneArea *area, const CameraA
 }
 
 // The camera looks at the centre from behind the player
-static void FieldCameraAreaCalc_CIRCLE_AimPlayerCentre(FieldSceneArea *area, const CameraArea *cameraArea,
-                                                       const VecFx32 *pos) {
+static void FieldCameraAreaCalculation_CIRCLE_AimPlayerCentre(FieldSceneArea *area, const CameraArea *cameraArea,
+                                                              const VecFx32 *pos) {
     VecFx32 dir;
     VecFx32 target;
     VecFx32 normal;
@@ -161,8 +165,8 @@ static void FieldCameraAreaCalc_CIRCLE_AimPlayerCentre(FieldSceneArea *area, con
     VEC_Subtract(&dir, &target, &dir);
     VEC_Normalize(&dir, &normal);
     target.y = centerY;
-    eye.y = FX_Mul(FX_SinIdx(cameraArea->circle.pitch), cameraArea->circle.tzDist);
-    horizontal = FX_Mul(FX_CosIdx(cameraArea->circle.pitch), cameraArea->circle.tzDist);
+    eye.y = FX_Mul(FX_SinIdx(cameraArea->circle.pitch), cameraArea->circle.tzDistance);
+    horizontal = FX_Mul(FX_CosIdx(cameraArea->circle.pitch), cameraArea->circle.tzDistance);
     eye.x = FX_Mul(normal.x, horizontal);
     eye.z = FX_Mul(normal.z, horizontal);
     eye.x += target.x;
@@ -172,8 +176,8 @@ static void FieldCameraAreaCalc_CIRCLE_AimPlayerCentre(FieldSceneArea *area, con
     FieldCamera_CoordsSetEye(camera, &eye);
 }
 
-static void FieldCameraAreaCalc_CIRCLE_FixedLookAt(FieldSceneArea *area, const CameraArea *cameraArea,
-                                                   const VecFx32 *pos) {
+static void FieldCameraAreaCalculation_CIRCLE_FixedLookAt(FieldSceneArea *area, const CameraArea *cameraArea,
+                                                          const VecFx32 *pos) {
     VecFx32 target;
     VecFx32 eye;
     FieldCamera *camera = GetFieldSceneAreaCamera(area);
@@ -186,21 +190,22 @@ static void FieldCameraAreaCalc_CIRCLE_FixedLookAt(FieldSceneArea *area, const C
 }
 
 // Whether the position's tile is in the rectangle; never on a rail
-static BOOL FieldCameraAreaCalc_RECT_CheckColl(FieldSceneArea *area, const CameraArea *cameraArea, const VecFx32 *pos) {
-    VecFx32 tilePos;
+static BOOL FieldCameraAreaCalculation_RECT_CheckColl(FieldSceneArea *area, const CameraArea *cameraArea,
+                                                      const VecFx32 *pos) {
+    VecFx32 tilePosition;
     u16 gridX;
     u16 gridZ;
     u16 width;
     u16 height;
 
-    if (Field_GetResolvedControllerTypeID(GetFieldSceneAreaField(area)) == FIELDMAP_CTRL_TYPE_NOGRID) {
+    if (Field_GetResolvedControllerTypeID(GetFieldSceneAreaField(area)) == FIELD_MAP_CONTROL_TYPE_NO_GRID) {
         return FALSE;
     }
-    tilePos = *pos;
-    tilePos.x -= FX32_CONST(8);
-    tilePos.z -= FX32_CONST(8);
-    gridX = FX_Whole(tilePos.x) / 16;
-    gridZ = FX_Whole(tilePos.z) / 16;
+    tilePosition = *pos;
+    tilePosition.x -= FX32_CONST(8);
+    tilePosition.z -= FX32_CONST(8);
+    gridX = FX_Whole(tilePosition.x) / 16;
+    gridZ = FX_Whole(tilePosition.z) / 16;
     if (cameraArea->rect.gridW == 1) {
         width = cameraArea->rect.gridH;
         height = cameraArea->rect.unk06;
@@ -216,8 +221,8 @@ static BOOL FieldCameraAreaCalc_RECT_CheckColl(FieldSceneArea *area, const Camer
 }
 
 // The pitch, yaw and distance blend from the first setting to the second across the rectangle
-static void FieldCameraAreaCalc_RECT_PitchYawTZ(FieldSceneArea *area, const CameraArea *cameraArea,
-                                                const VecFx32 *pos) {
+static void FieldCameraAreaCalculation_RECT_PitchYawTZ(FieldSceneArea *area, const CameraArea *cameraArea,
+                                                       const VecFx32 *pos) {
     fx32 length;
     fx32 progress;
     fx32 pitch;
@@ -226,7 +231,7 @@ static void FieldCameraAreaCalc_RECT_PitchYawTZ(FieldSceneArea *area, const Came
     FieldCamera *camera = GetFieldSceneAreaCamera(area);
 
     FieldCamera_SetTransformType(camera, 0);
-    CalcFieldDynCameraLerpFactors(cameraArea, pos, &length, &progress);
+    CalculationFieldDynCameraLerpFactors(cameraArea, pos, &length, &progress);
     progress = FX_Div(progress, length);
     pitch = cameraArea->rect.pitch2 - cameraArea->rect.pitch1;
     pitch = pitch * progress / FX32_ONE;
@@ -241,66 +246,68 @@ static void FieldCameraAreaCalc_RECT_PitchYawTZ(FieldSceneArea *area, const Came
     FieldCamera_CoordsSetZoom(camera, tz);
 }
 
-static void FieldCameraAreaCalc_RECT_PitchYawTZ_BeginDisableDelay(FieldSceneArea *area, const CameraArea *cameraArea,
-                                                                  const VecFx32 *pos) {
+static void FieldCameraAreaCalculation_RECT_PitchYawTZ_BeginDisableDelay(FieldSceneArea *area,
+                                                                         const CameraArea *cameraArea,
+                                                                         const VecFx32 *pos) {
     FieldCamera *camera = GetFieldSceneAreaCamera(area);
 
     if (cameraArea->rect.forbidDelayManager) {
         FieldCamera_DisableDelay(camera);
     }
-    FieldCameraAreaCalc_RECT_PitchYawTZ(area, cameraArea, pos);
+    FieldCameraAreaCalculation_RECT_PitchYawTZ(area, cameraArea, pos);
 }
 
-static void FieldCameraAreaCalc_RECT_PitchYawTZ_ResetEnableDelay(FieldSceneArea *area, const CameraArea *cameraArea,
-                                                                 const VecFx32 *pos) {
+static void FieldCameraAreaCalculation_RECT_PitchYawTZ_ResetEnableDelay(FieldSceneArea *area,
+                                                                        const CameraArea *cameraArea,
+                                                                        const VecFx32 *pos) {
     FieldCamera *camera = GetFieldSceneAreaCamera(area);
 
-    FieldCameraAreaCalc_RECT_PitchYawTZ(area, cameraArea, pos);
+    FieldCameraAreaCalculation_RECT_PitchYawTZ(area, cameraArea, pos);
     if (cameraArea->rect.forbidDelayManager) {
         FieldCamera_EnableDelay(camera);
     }
 }
 
 // The length of the rectangle along the blend, and how far into it the position is
-static void CalcFieldDynCameraLerpFactors(const CameraArea *cameraArea, const VecFx32 *pos, fx32 *length,
-                                          fx32 *progress) {
-    VecFx32 tilePos = *pos;
+static void CalculationFieldDynCameraLerpFactors(const CameraArea *cameraArea, const VecFx32 *pos, fx32 *length,
+                                                 fx32 *progress) {
+    VecFx32 tilePosition = *pos;
 
-    tilePos.x -= FX32_CONST(8);
-    tilePos.z -= FX32_CONST(8);
+    tilePosition.x -= FX32_CONST(8);
+    tilePosition.z -= FX32_CONST(8);
     *length = cameraArea->rect.gridH * FX32_CONST(16);
     if (cameraArea->rect.gridW == 1) {
-        *progress = tilePos.x - cameraArea->rect.gridX * FX32_CONST(16);
+        *progress = tilePosition.x - cameraArea->rect.gridX * FX32_CONST(16);
     } else {
-        *progress = tilePos.z - cameraArea->rect.gridZ * FX32_CONST(16);
+        *progress = tilePosition.z - cameraArea->rect.gridZ * FX32_CONST(16);
     }
 }
 
-static void FieldCameraAreaCalc_RECT_PitchYawTZLookatFOV_STAY(FieldSceneArea *area, const CameraArea *cameraArea,
-                                                              const VecFx32 *pos) {
-    FieldCameraAreaCalc_RECT_PitchYawTZ(area, cameraArea, pos);
-    FieldCameraAreaCalc_RECT_LookatTargetOffs(area, cameraArea, pos);
-    FieldCameraAreaCalc_RECT_FOV(area, cameraArea, pos);
+static void FieldCameraAreaCalculation_RECT_PitchYawTZLookatFOV_STAY(FieldSceneArea *area, const CameraArea *cameraArea,
+                                                                     const VecFx32 *pos) {
+    FieldCameraAreaCalculation_RECT_PitchYawTZ(area, cameraArea, pos);
+    FieldCameraAreaCalculation_RECT_LookatTargetOffset(area, cameraArea, pos);
+    FieldCameraAreaCalculation_RECT_FOV(area, cameraArea, pos);
 }
 
-static void FieldCameraAreaCalc_RECT_PitchYawTZLookatFOV_BeginDisableDelay(FieldSceneArea *area,
-                                                                           const CameraArea *cameraArea,
-                                                                           const VecFx32 *pos) {
-    FieldCameraAreaCalc_RECT_PitchYawTZ_BeginDisableDelay(area, cameraArea, pos);
-    FieldCameraAreaCalc_RECT_LookatTargetOffs(area, cameraArea, pos);
-    FieldCameraAreaCalc_RECT_FOV(area, cameraArea, pos);
+static void FieldCameraAreaCalculation_RECT_PitchYawTZLookatFOV_BeginDisableDelay(FieldSceneArea *area,
+                                                                                  const CameraArea *cameraArea,
+                                                                                  const VecFx32 *pos) {
+    FieldCameraAreaCalculation_RECT_PitchYawTZ_BeginDisableDelay(area, cameraArea, pos);
+    FieldCameraAreaCalculation_RECT_LookatTargetOffset(area, cameraArea, pos);
+    FieldCameraAreaCalculation_RECT_FOV(area, cameraArea, pos);
 }
 
-static void FieldCameraAreaCalc_RECT_PitchYawTZLookatFOV_ResetEnableDelay(FieldSceneArea *area,
-                                                                          const CameraArea *cameraArea,
-                                                                          const VecFx32 *pos) {
-    FieldCameraAreaCalc_RECT_PitchYawTZ_ResetEnableDelay(area, cameraArea, pos);
-    FieldCameraAreaCalc_RECT_LookatTargetOffs(area, cameraArea, pos);
-    FieldCameraAreaCalc_RECT_FOV(area, cameraArea, pos);
+static void FieldCameraAreaCalculation_RECT_PitchYawTZLookatFOV_ResetEnableDelay(FieldSceneArea *area,
+                                                                                 const CameraArea *cameraArea,
+                                                                                 const VecFx32 *pos) {
+    FieldCameraAreaCalculation_RECT_PitchYawTZ_ResetEnableDelay(area, cameraArea, pos);
+    FieldCameraAreaCalculation_RECT_LookatTargetOffset(area, cameraArea, pos);
+    FieldCameraAreaCalculation_RECT_FOV(area, cameraArea, pos);
 }
 
-static void FieldCameraAreaCalc_RECT_LookatTargetOffs(FieldSceneArea *area, const CameraArea *cameraArea,
-                                                      const VecFx32 *pos) {
+static void FieldCameraAreaCalculation_RECT_LookatTargetOffset(FieldSceneArea *area, const CameraArea *cameraArea,
+                                                               const VecFx32 *pos) {
     fx32 length;
     fx32 progress;
     VecFx32 offset;
@@ -308,7 +315,7 @@ static void FieldCameraAreaCalc_RECT_LookatTargetOffs(FieldSceneArea *area, cons
     fx32 diffZ;
     FieldCamera *camera = GetFieldSceneAreaCamera(area);
 
-    CalcFieldDynCameraLerpFactors(cameraArea, pos, &length, &progress);
+    CalculationFieldDynCameraLerpFactors(cameraArea, pos, &length, &progress);
     diffY = cameraArea->rect.targetOffset2.y - cameraArea->rect.targetOffset1.y;
     diffZ = cameraArea->rect.targetOffset2.z - cameraArea->rect.targetOffset1.z;
     offset.x = cameraArea->rect.targetOffset1.x +
@@ -318,13 +325,14 @@ static void FieldCameraAreaCalc_RECT_LookatTargetOffs(FieldSceneArea *area, cons
     FieldCamera_CoordsSetTargetOffset(camera, &offset);
 }
 
-static void FieldCameraAreaCalc_RECT_FOV(FieldSceneArea *area, const CameraArea *cameraArea, const VecFx32 *pos) {
+static void FieldCameraAreaCalculation_RECT_FOV(FieldSceneArea *area, const CameraArea *cameraArea,
+                                                const VecFx32 *pos) {
     fx32 length;
     fx32 progress;
     fx32 diff;
     FieldCamera *camera = GetFieldSceneAreaCamera(area);
 
-    CalcFieldDynCameraLerpFactors(cameraArea, pos, &length, &progress);
+    CalculationFieldDynCameraLerpFactors(cameraArea, pos, &length, &progress);
     progress = FX_Div(progress, length);
     diff = cameraArea->rect.fov2 - cameraArea->rect.fov1;
     FieldCamera_SetFOV(camera, cameraArea->rect.fov1 + diff * progress / FX32_ONE);

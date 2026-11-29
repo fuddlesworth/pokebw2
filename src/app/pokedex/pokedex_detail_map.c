@@ -2072,13 +2072,13 @@ static void PokedexDetailMap_PrintPlace(PokedexDetailMapParam *param, PokedexDet
     PrintQueue_Clear(wk->printQueues[WINDOW_PLACE]);
     GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[WINDOW_PLACE]), 0);
     if (wk->place != NO_PLACE) {
-        StrBuf *strbuf = GFL_MsgDataLoadStrbufNew(
+        StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(
             wk->msgData[1], ZoneData_GetPlaceNameID(TownMapData_GetParam(wk->townmap, wk->place, TOWNMAP_PARAM_ZONE)));
         ClActorPos pos;
 
-        PrintQueue_PrintColor(wk->printQueues[WINDOW_PLACE], BmpWin_GetBitmap(wk->windows[WINDOW_PLACE]), 0, 1, strbuf,
-                              wk->font, PRINT_COLOR(15, 2, 0));
-        GFL_StrBufFree(strbuf);
+        PrintQueue_PrintColor(wk->printQueues[WINDOW_PLACE], BmpWin_GetBitmap(wk->windows[WINDOW_PLACE]), 0, 1,
+                              stringBuffer, wk->font, PRINT_COLOR(15, 2, 0));
+        GFL_StrBufFree(stringBuffer);
         wk->transferPending[WINDOW_PLACE] = TRUE;
         PokedexDetailMap_TransferWindow(param, wk, common, WINDOW_PLACE);
         pos.x = TownMapData_GetParam(wk->townmap, wk->place, TOWNMAP_PARAM_X);
@@ -2144,14 +2144,14 @@ static void PokedexDetailMap_FreeHabitat(PokedexHabitat *habitat) {
 
 static void PokedexDetailMap_PrintSeason(PokedexDetailMapParam *param, PokedexDetailMapWork *wk,
                                          PokedexDetailCommon *common) {
-    StrBuf *strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData[0], PokedexDetail_Text_Spring + wk->season);
-    u16 width = GFL_FontGetBlockWidth(strbuf, wk->font, 0);
+    StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData[0], PokedexDetail_Text_Spring + wk->season);
+    u16 width = GFL_FontGetBlockWidth(stringBuffer, wk->font, 0);
     int windowWidth = GFL_BitmapGetWidth(BmpWin_GetBitmap(wk->windows[WINDOW_SEASON]));
     u16 x = (windowWidth - width) / 2;
 
-    PrintQueue_PrintColor(wk->printQueues[WINDOW_SEASON], BmpWin_GetBitmap(wk->windows[WINDOW_SEASON]), x, 1, strbuf,
-                          wk->font, PRINT_COLOR(15, 2, 0));
-    GFL_StrBufFree(strbuf);
+    PrintQueue_PrintColor(wk->printQueues[WINDOW_SEASON], BmpWin_GetBitmap(wk->windows[WINDOW_SEASON]), x, 1,
+                          stringBuffer, wk->font, PRINT_COLOR(15, 2, 0));
+    GFL_StrBufFree(stringBuffer);
     wk->transferPending[WINDOW_SEASON] = TRUE;
     PokedexDetailMap_TransferWindow(param, wk, common, WINDOW_SEASON);
 }
@@ -2209,14 +2209,14 @@ static void PokedexDetailMap_ShowAreas(PokedexDetailMapParam *param, PokedexDeta
 
     if (wk->found == FALSE) {
         if (!unknownShown) {
-            StrBuf *strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData[0], PokedexDetail_Text_AreaUnknown);
-            u16 width = GFL_FontGetBlockWidth(strbuf, wk->font, 0);
+            StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData[0], PokedexDetail_Text_AreaUnknown);
+            u16 width = GFL_FontGetBlockWidth(stringBuffer, wk->font, 0);
             int windowWidth = GFL_BitmapGetWidth(BmpWin_GetBitmap(wk->windows[WINDOW_UNKNOWN]));
             u16 x = (windowWidth - width) / 2;
 
             PrintQueue_PrintColor(wk->printQueues[WINDOW_UNKNOWN], BmpWin_GetBitmap(wk->windows[WINDOW_UNKNOWN]), x, 1,
-                                  strbuf, wk->font, PRINT_COLOR(15, 2, 0));
-            GFL_StrBufFree(strbuf);
+                                  stringBuffer, wk->font, PRINT_COLOR(15, 2, 0));
+            GFL_StrBufFree(stringBuffer);
             wk->transferPending[WINDOW_UNKNOWN] = TRUE;
             PokedexDetailMap_TransferWindow(param, wk, common, WINDOW_UNKNOWN);
             ClActor_SetVisible(wk->actors[ACTOR_UNKNOWN], TRUE);
@@ -2238,16 +2238,16 @@ static void PokedexDetailMap_ShowAreas(PokedexDetailMapParam *param, PokedexDeta
 
 static void PokedexDetailMap_PrintButton(PokedexDetailMapParam *param, PokedexDetailMapWork *wk,
                                          PokedexDetailCommon *common, BOOL active) {
-    StrBuf *strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData[0], PokedexDetail_Text_ViewDetails);
+    StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData[0], PokedexDetail_Text_ViewDetails);
 
     if (active == TRUE) {
         PrintQueue_PrintColor(wk->printQueues[WINDOW_BUTTON], BmpWin_GetBitmap(wk->windows[WINDOW_BUTTON]), 0, 5,
-                              strbuf, wk->font, PRINT_COLOR(15, 2, 0));
+                              stringBuffer, wk->font, PRINT_COLOR(15, 2, 0));
     } else {
         PrintQueue_PrintColor(wk->printQueues[WINDOW_BUTTON], BmpWin_GetBitmap(wk->windows[WINDOW_BUTTON]), 0, 5,
-                              strbuf, wk->font, PRINT_COLOR(2, 1, 0));
+                              stringBuffer, wk->font, PRINT_COLOR(2, 1, 0));
     }
-    GFL_StrBufFree(strbuf);
+    GFL_StrBufFree(stringBuffer);
     wk->transferPending[WINDOW_BUTTON] = TRUE;
     PokedexDetailMap_TransferWindow(param, wk, common, WINDOW_BUTTON);
 }

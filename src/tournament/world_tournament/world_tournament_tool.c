@@ -36,22 +36,22 @@ static int WbtStyle_GetIndex(int style);
 static void WbtTournament_LoadWinCounts(GameData *gameData, u16 *counts);
 static BOOL WbtTournament_IsOpenByCounts(GameData *gameData, u32 tournament, u16 *counts);
 
-void WbtTool_LoadTrainerName(HeapID heapId, u32 message, StrBuf *strbuf) {
+void WbtTool_LoadTrainerName(HeapID heapId, u32 message, StrBuf *stringBuffer) {
     MsgData *msgData =
         GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_TRAINER_NAMES, heapId);
 
     if (msgData != NULL) {
-        GFL_MsgDataLoadStrbuf(msgData, message, strbuf);
+        GFL_MsgDataLoadStrbuf(msgData, message, stringBuffer);
         GFL_MsgDataFree(msgData);
     }
 }
 
-void WbtTool_LoadTrainerClassName(HeapID heapId, u32 message, StrBuf *strbuf) {
+void WbtTool_LoadTrainerClassName(HeapID heapId, u32 message, StrBuf *stringBuffer) {
     MsgData *msgData =
         GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_TRAINER_CLASS_NAMES, heapId);
 
     if (msgData != NULL) {
-        GFL_MsgDataLoadStrbuf(msgData, message, strbuf);
+        GFL_MsgDataLoadStrbuf(msgData, message, stringBuffer);
         GFL_MsgDataFree(msgData);
     }
 }
@@ -98,13 +98,13 @@ static int WbtStyle_GetIndex(int style) {
     return style;
 }
 
-void WbtStyle_LoadName(int style, StrBuf *strbuf) {
+void WbtStyle_LoadName(int style, StrBuf *stringBuffer) {
     u16 message = sBattleStyles[WbtStyle_GetIndex(style)].name;
     MsgData *msgData =
         GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_PARTY, HEAPID_FIELDMAP);
 
     if (msgData != NULL) {
-        GFL_MsgDataLoadStrbuf(msgData, message, strbuf);
+        GFL_MsgDataLoadStrbuf(msgData, message, stringBuffer);
         GFL_MsgDataFree(msgData);
     }
 }

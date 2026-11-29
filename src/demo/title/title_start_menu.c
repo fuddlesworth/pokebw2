@@ -244,7 +244,7 @@ typedef struct {
     Font *font;
     MsgData *msgData;
     WordSet *wordSet;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     PrintQueue *printQueue;
     PrintStream *printStream;
     TCBExManager *tcbManager;
@@ -1130,7 +1130,7 @@ static void StartMenu_InitMessage(StartMenuWork *wk) {
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, HEAPID_STARTMENU);
     wk->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_STARTMENU);
     wk->printQueue = PrintQueue_CreateDefault(HEAPID_STARTMENU);
-    wk->strbuf = GFL_StrBufCreate(1024, HEAPID_STARTMENU);
+    wk->stringBuffer = GFL_StrBufCreate(1024, HEAPID_STARTMENU);
     wk->tcbManager = GFL_TCBExMgrCreate(HEAPID_STARTMENU, HEAPID_STARTMENU, 1, 4);
     wk->keyCursor = KeyCursor_Create(15, TRUE, FALSE, HEAPID_STARTMENU);
 }
@@ -1138,7 +1138,7 @@ static void StartMenu_InitMessage(StartMenuWork *wk) {
 static void StartMenu_FreeMessage(StartMenuWork *wk) {
     KeyCursor_Free(wk->keyCursor);
     GFL_TCBExMgrFree(wk->tcbManager);
-    GFL_StrBufFree(wk->strbuf);
+    GFL_StrBufFree(wk->stringBuffer);
     PrintQueue_Free(wk->printQueue);
     GFL_WordSetSystemFree(wk->wordSet);
     GFL_FontFree(wk->font);
@@ -1176,12 +1176,12 @@ static void StartMenu_InitWindows(StartMenuWork *wk) {
 
     fmt = GFL_MsgDataLoadStrbufNew(wk->msgData, StartMenu_Text_Empty_3);
     copyVarForText(wk->wordSet, 0, wk->playerInfo);
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->strbuf, fmt);
+    GFL_WordSetFormatStrbuf(wk->wordSet, wk->stringBuffer, fmt);
     if (getTrainerGender(wk->playerInfo) == GENDER_MALE) {
-        PrintWindow_Print(&wk->windows[WINDOW_PLAYER_NAME], wk->printQueue, 0, 0, wk->strbuf, wk->font,
+        PrintWindow_Print(&wk->windows[WINDOW_PLAYER_NAME], wk->printQueue, 0, 0, wk->stringBuffer, wk->font,
                           PRINT_COLOR(3, 4, 0));
     } else {
-        PrintWindow_Print(&wk->windows[WINDOW_PLAYER_NAME], wk->printQueue, 0, 0, wk->strbuf, wk->font,
+        PrintWindow_Print(&wk->windows[WINDOW_PLAYER_NAME], wk->printQueue, 0, 0, wk->stringBuffer, wk->font,
                           PRINT_COLOR(5, 6, 0));
     }
     GFL_StrBufFree(fmt);
@@ -1214,16 +1214,18 @@ static void StartMenu_InitWindows(StartMenuWork *wk) {
         GFL_WordSetSetStrbuf(wk->wordSet, 0, name, 2, 1, 2);
         GFL_StrBufFree(name);
     }
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->strbuf, fmt);
-    PrintWindow_Print(&wk->windows[WINDOW_LOCATION], wk->printQueue, 0, 0, wk->strbuf, wk->font, PRINT_COLOR(1, 2, 0));
+    GFL_WordSetFormatStrbuf(wk->wordSet, wk->stringBuffer, fmt);
+    PrintWindow_Print(&wk->windows[WINDOW_LOCATION], wk->printQueue, 0, 0, wk->stringBuffer, wk->font,
+                      PRINT_COLOR(1, 2, 0));
     GFL_StrBufFree(fmt);
 
     fmt = GFL_MsgDataLoadStrbufNew(wk->msgData, StartMenu_Text_Time);
     time = SaveControl_GetPlayTime(wk->save);
     WordSetNumber(wk->wordSet, 0, PlayTime_GetHours(time), 3, NUM_PAD_NONE, 1);
     WordSetNumber(wk->wordSet, 1, PlayTime_GetMinutes(time), 2, NUM_PAD_ZERO, 1);
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->strbuf, fmt);
-    PrintWindow_Print(&wk->windows[WINDOW_TIME], wk->printQueue, 0, 0, wk->strbuf, wk->font, PRINT_COLOR(1, 2, 0));
+    GFL_WordSetFormatStrbuf(wk->wordSet, wk->stringBuffer, fmt);
+    PrintWindow_Print(&wk->windows[WINDOW_TIME], wk->printQueue, 0, 0, wk->stringBuffer, wk->font,
+                      PRINT_COLOR(1, 2, 0));
     GFL_StrBufFree(fmt);
 
     // The Pokédex after flag 0x962 is set
@@ -1231,16 +1233,17 @@ static void StartMenu_InitWindows(StartMenuWork *wk) {
         fmt = GFL_MsgDataLoadStrbufNew(wk->msgData, StartMenu_Text_Pokedex);
         WordSetNumber(wk->wordSet, 0, countSeenDexPokes(getPokedexSaveAddress(wk->save), HEAPID_STARTMENU), 3,
                       NUM_PAD_NONE, 1);
-        GFL_WordSetFormatStrbuf(wk->wordSet, wk->strbuf, fmt);
-        PrintWindow_Print(&wk->windows[WINDOW_POKEDEX], wk->printQueue, 0, 0, wk->strbuf, wk->font,
+        GFL_WordSetFormatStrbuf(wk->wordSet, wk->stringBuffer, fmt);
+        PrintWindow_Print(&wk->windows[WINDOW_POKEDEX], wk->printQueue, 0, 0, wk->stringBuffer, wk->font,
                           PRINT_COLOR(1, 2, 0));
         GFL_StrBufFree(fmt);
     }
 
     fmt = GFL_MsgDataLoadStrbufNew(wk->msgData, StartMenu_Text_Badges);
     WordSetNumber(wk->wordSet, 0, getBadgeCount(getTrainerGameInfoAddress(wk->save)), 2, NUM_PAD_NONE, 1);
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->strbuf, fmt);
-    PrintWindow_Print(&wk->windows[WINDOW_BADGES], wk->printQueue, 0, 0, wk->strbuf, wk->font, PRINT_COLOR(1, 2, 0));
+    GFL_WordSetFormatStrbuf(wk->wordSet, wk->stringBuffer, fmt);
+    PrintWindow_Print(&wk->windows[WINDOW_BADGES], wk->printQueue, 0, 0, wk->stringBuffer, wk->font,
+                      PRINT_COLOR(1, 2, 0));
     GFL_StrBufFree(fmt);
 
     str = GFL_MsgDataLoadStrbufNew(wk->msgData, StartMenu_Text_KeySystemSettings);
@@ -1815,10 +1818,10 @@ static void StartMenu_OpenDSiNotice(StartMenuWork *wk) {
 static void StartMenu_Print(StartMenuWork *wk, u32 messageId) {
     BmpWin *window;
 
-    GFL_MsgDataLoadStrbuf(wk->msgData, messageId, wk->strbuf);
+    GFL_MsgDataLoadStrbuf(wk->msgData, messageId, wk->stringBuffer);
     GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[WINDOW_MESSAGE].window), 15);
     BmpWin_DrawFrame(wk->windows[WINDOW_MESSAGE].window, WINFRAME_TRANSFER_NONE, 1, 14);
-    wk->printStream = PrintStream_Create(wk->windows[WINDOW_MESSAGE].window, 0, 0, wk->strbuf, wk->font,
+    wk->printStream = PrintStream_Create(wk->windows[WINDOW_MESSAGE].window, 0, 0, wk->stringBuffer, wk->font,
                                          TextSpeed_GetCurrentWait(), wk->tcbManager, 10, HEAPID_STARTMENU, 15);
     wk->continued = FALSE;
     window = wk->windows[WINDOW_MESSAGE].window;

@@ -22,7 +22,7 @@ enum {
 };
 
 // Runs one of the field's common events, a FIELD_COMMON_EVENT_*
-GameEvent *CallFieldCommonEventFunc(u32 id, GameSystem *gsys, Field *field);
+GameEvent *CallFieldCommonEventFunction(u32 id, GameSystem *gsys, Field *field);
 GameEvent *EventFieldToggleCycling_Create(Field *field, GameSystem *gsys);
 GameEvent *EventEntralinkWarpIn_CreateDefault(Field *field, GameSystem *gsys);
 GameEvent *EventFieldToggleDowsing_Create(Field *field, GameSystem *gsys);

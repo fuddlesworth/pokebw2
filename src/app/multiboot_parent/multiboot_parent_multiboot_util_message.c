@@ -55,7 +55,7 @@ struct MBUtilMsg {
     Font *font;
     PrintStream *stream;
     MsgData *msgData;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     WordSet *wordSet;
     AppPrintsysCommon printCommon;
     PrintQueue *queue;
@@ -96,7 +96,7 @@ MBUtilMsg *MBUtilMsg_Create(HeapID heapId, u8 msgBg, u8 menuBg, u32 fileId, BOOL
     GFL_TextRndResetColorIndexLUT();
     msg->tcbManager = GFL_TCBExMgrCreate(msg->heapId, msg->heapId, 3, 0x100);
     msg->stream = NULL;
-    msg->strbuf = NULL;
+    msg->stringBuffer = NULL;
     msg->wordSet = NULL;
     msg->queue = PrintQueue_CreateDefault(msg->heapId);
     msg->menuRes = AppTaskMenuRes_Create(msg->menuBg, 10, msg->font, msg->queue, msg->heapId);
@@ -146,8 +146,8 @@ void MBUtilMsg_Delete(MBUtilMsg *msg) {
     if (msg->stream != NULL) {
         PrintStream_Delete(msg->stream);
     }
-    if (msg->strbuf != NULL) {
-        GFL_StrBufFree(msg->strbuf);
+    if (msg->stringBuffer != NULL) {
+        GFL_StrBufFree(msg->stringBuffer);
     }
     if (msg->wordSet != NULL) {
         MBUtilMsg_FreeWordSet(msg);
@@ -246,21 +246,21 @@ void MBUtilMsg_Print(MBUtilMsg *msg, u32 msgId, s32 wait) {
     }
     msg->mapShown = FALSE;
     msg->showWaitIcon = FALSE;
-    if (msg->strbuf != NULL) {
-        GFL_StrBufFree(msg->strbuf);
-        msg->strbuf = NULL;
+    if (msg->stringBuffer != NULL) {
+        GFL_StrBufFree(msg->stringBuffer);
+        msg->stringBuffer = NULL;
     }
     GFL_BitmapFill(BmpWin_GetBitmap(msg->window), 15);
-    msg->strbuf = GFL_MsgDataLoadStrbufNew(msg->msgData, msgId);
+    msg->stringBuffer = GFL_MsgDataLoadStrbufNew(msg->msgData, msgId);
     if (msg->wordSet != NULL) {
-        StrBuf *strbuf = GFL_StrBufCreate(379, msg->heapId);
+        StrBuf *stringBuffer = GFL_StrBufCreate(379, msg->heapId);
 
-        GFL_WordSetFormatStrbuf(msg->wordSet, strbuf, msg->strbuf);
-        GFL_StrBufFree(msg->strbuf);
-        msg->strbuf = strbuf;
+        GFL_WordSetFormatStrbuf(msg->wordSet, stringBuffer, msg->stringBuffer);
+        GFL_StrBufFree(msg->stringBuffer);
+        msg->stringBuffer = stringBuffer;
     }
     msg->stream =
-        PrintStream_Create(msg->window, 0, 0, msg->strbuf, msg->font, wait, msg->tcbManager, 2, msg->heapId, 15);
+        PrintStream_Create(msg->window, 0, 0, msg->stringBuffer, msg->font, wait, msg->tcbManager, 2, msg->heapId, 15);
     if (msg->windowType == MB_UTIL_MSG_WINDOW_TALK) {
         TalkMsgWin_DrawWindowFrame(msg->talkWin, msg->window, TALKMSG_WIN_FRAME_NORMAL);
     } else {
@@ -282,20 +282,20 @@ void MBUtilMsg_PrintAtOnce(MBUtilMsg *msg, u32 msgId) {
         WaitIcon_Free(msg->waitIcon);
         msg->waitIcon = NULL;
     }
-    if (msg->strbuf != NULL) {
-        GFL_StrBufFree(msg->strbuf);
-        msg->strbuf = NULL;
+    if (msg->stringBuffer != NULL) {
+        GFL_StrBufFree(msg->stringBuffer);
+        msg->stringBuffer = NULL;
     }
     GFL_BitmapFill(BmpWin_GetBitmap(msg->window), 15);
-    msg->strbuf = GFL_MsgDataLoadStrbufNew(msg->msgData, msgId);
+    msg->stringBuffer = GFL_MsgDataLoadStrbufNew(msg->msgData, msgId);
     if (msg->wordSet != NULL) {
-        StrBuf *strbuf = GFL_StrBufCreate(379, msg->heapId);
+        StrBuf *stringBuffer = GFL_StrBufCreate(379, msg->heapId);
 
-        GFL_WordSetFormatStrbuf(msg->wordSet, strbuf, msg->strbuf);
-        GFL_StrBufFree(msg->strbuf);
-        msg->strbuf = strbuf;
+        GFL_WordSetFormatStrbuf(msg->wordSet, stringBuffer, msg->stringBuffer);
+        GFL_StrBufFree(msg->stringBuffer);
+        msg->stringBuffer = stringBuffer;
     }
-    PrintQueue_Print(msg->queue, BmpWin_GetBitmap(msg->window), 0, 0, msg->strbuf, msg->font);
+    PrintQueue_Print(msg->queue, BmpWin_GetBitmap(msg->window), 0, 0, msg->stringBuffer, msg->font);
     msg->queued = TRUE;
     if (msg->windowType == MB_UTIL_MSG_WINDOW_TALK) {
         TalkMsgWin_DrawWindowFrame(msg->talkWin, msg->window, TALKMSG_WIN_FRAME_NORMAL);
@@ -423,14 +423,14 @@ void MBUtilMsg_PrintNoWireless(MBUtilMsg *msg, s32 wait) {
     }
     msg->mapShown = FALSE;
     msg->showWaitIcon = FALSE;
-    if (msg->strbuf != NULL) {
-        GFL_StrBufFree(msg->strbuf);
-        msg->strbuf = NULL;
+    if (msg->stringBuffer != NULL) {
+        GFL_StrBufFree(msg->stringBuffer);
+        msg->stringBuffer = NULL;
     }
     GFL_BitmapFill(BmpWin_GetBitmap(msg->window), 15);
-    msg->strbuf = GFL_MsgDataLoadStrbufNew(msgData, Global10520_Text_WirelessCommunicationsTurnedOff);
+    msg->stringBuffer = GFL_MsgDataLoadStrbufNew(msgData, Global10520_Text_WirelessCommunicationsTurnedOff);
     msg->stream =
-        PrintStream_Create(msg->window, 0, 0, msg->strbuf, msg->font, wait, msg->tcbManager, 2, msg->heapId, 15);
+        PrintStream_Create(msg->window, 0, 0, msg->stringBuffer, msg->font, wait, msg->tcbManager, 2, msg->heapId, 15);
     BmpWin_DrawFrame(msg->window, TRUE, 1, 13);
     GFL_MsgDataFree(msgData);
     if (msg->useKeys == TRUE) {

@@ -18,7 +18,7 @@ struct FieldSoundEmitter {
     HeapID heapId;
     Field *field;
     // NULL for an emitter without a sound
-    ISS3DSoundSys *soundSys;
+    ISS3DSoundSys *soundSystem;
     ISS3DSoundUnitIndex unit;
     G3DCurve *curve;
     SRTMatrix *matrix;
@@ -30,17 +30,17 @@ static void FieldSoundEmitter_ApplyCurveRotation(FieldSoundEmitter *emitter);
 FieldSoundEmitter *FieldSoundEmitter_CreateAndSet(Field *field, SRTMatrix *matrix, ISS3DSoundUnitIndex unit, fx32 range,
                                                   s32 volume) {
     HeapID heapId = Field_GetHeapID(field);
-    ISS3DSoundSys *soundSys = ISS_Get3DSoundSys(GameSystem_GetISS(Field_GetGameSystem(field)));
+    ISS3DSoundSys *soundSystem = ISS_Get3DSoundSys(GameSystem_GetISS(Field_GetGameSystem(field)));
     FieldSoundEmitter *emitter = GFL_HeapAllocate(heapId, sizeof(FieldSoundEmitter), FALSE, "sound_obj.c", 60);
 
     emitter->heapId = heapId;
     emitter->field = field;
-    emitter->soundSys = soundSys;
+    emitter->soundSystem = soundSystem;
     emitter->unit = unit;
     emitter->curve = NULL;
     emitter->matrix = matrix;
-    if (!ISS3DSoundSys_IsUnitEnabled(soundSys, unit)) {
-        ISS3DSoundSys_EnableUnit(soundSys, unit, range, volume);
+    if (!ISS3DSoundSys_IsUnitEnabled(soundSystem, unit)) {
+        ISS3DSoundSys_EnableUnit(soundSystem, unit, range, volume);
     }
     return emitter;
 }
@@ -51,7 +51,7 @@ FieldSoundEmitter *FieldSoundEmitter_Create(Field *field, SRTMatrix *matrix) {
 
     emitter->heapId = heapId;
     emitter->field = field;
-    emitter->soundSys = NULL;
+    emitter->soundSystem = NULL;
     emitter->curve = NULL;
     emitter->matrix = matrix;
     return emitter;
@@ -102,8 +102,8 @@ static void FieldSoundEmitter_ApplyCurveLocation(FieldSoundEmitter *emitter) {
 
     if (emitter->curve != NULL && GFL_G3DCurveGetNowTranslation(emitter->curve, &pos) == TRUE) {
         VEC_Set(&emitter->matrix->translation, pos.x, pos.y, pos.z);
-        if (emitter->soundSys != NULL) {
-            ISS3DSoundSys_SetUnitLocation(emitter->soundSys, emitter->unit, &pos);
+        if (emitter->soundSystem != NULL) {
+            ISS3DSoundSys_SetUnitLocation(emitter->soundSystem, emitter->unit, &pos);
         }
     }
 }

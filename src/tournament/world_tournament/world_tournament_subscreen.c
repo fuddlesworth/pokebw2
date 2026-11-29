@@ -86,7 +86,7 @@ static void WbtSubscreen_FuncNone(WbtSubscreen *work);
 static void WbtSubscreen_InitBG(WbtSubscreen *work);
 static void WbtSubscreen_LoadGraphics(WbtSubscreen *work);
 static void WbtSubscreen_CreateWindows(WbtSubscreen *work);
-static void WbtSubscreen_PrintCentered(WbtSubscreen *work, u32 window, s32 x, s32 y, StrBuf *strbuf);
+static void WbtSubscreen_PrintCentered(WbtSubscreen *work, u32 window, s32 x, s32 y, StrBuf *stringBuffer);
 static void WbtSubscreen_FreeWindows(WbtSubscreen *work);
 static void WbtSubscreen_PrintTournament(WbtSubscreen *work);
 static void WbtSubscreen_InitWirelessIcons(WbtSubscreen *work);
@@ -248,11 +248,11 @@ static void WbtSubscreen_CreateWindows(WbtSubscreen *work) {
 }
 
 // Prints a string centered on x
-static void WbtSubscreen_PrintCentered(WbtSubscreen *work, u32 window, s32 x, s32 y, StrBuf *strbuf) {
-    u32 halfWidth = GFL_FontGetBlockWidth(strbuf, work->font, 0) / 2;
+static void WbtSubscreen_PrintCentered(WbtSubscreen *work, u32 window, s32 x, s32 y, StrBuf *stringBuffer) {
+    u32 halfWidth = GFL_FontGetBlockWidth(stringBuffer, work->font, 0) / 2;
 
-    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(work->windows[window].window), x - halfWidth, y, strbuf, work->font,
-                                   PRINT_COLOR(15, 14, 0));
+    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(work->windows[window].window), x - halfWidth, y, stringBuffer,
+                                   work->font, PRINT_COLOR(15, 14, 0));
     BmpWin_FlushMap(work->windows[window].window);
     GFL_BGSysLoadScr(BmpWin_GetBGIndex(work->windows[window].window));
     BmpWin_FlushChar(work->windows[window].window);
@@ -268,22 +268,22 @@ static void WbtSubscreen_FreeWindows(WbtSubscreen *work) {
 }
 
 static void WbtSubscreen_PrintTournament(WbtSubscreen *work) {
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     WbtSystem **sys = GameData_GetWbtSystemPtr(GSYS_GetGameData(work->gsys));
 
     if (sys == NULL || *sys == NULL) {
         return;
     }
 
-    strbuf = GFL_StrBufCreate(128, work->heapId);
-    WbtSystem_LoadTournamentName(*sys, WbtSystem_GetTournament(*sys), strbuf);
-    WbtSubscreen_PrintCentered(work, WINDOW_TOURNAMENT, 112, 0, strbuf);
-    GFL_StrBufFree(strbuf);
+    stringBuffer = GFL_StrBufCreate(128, work->heapId);
+    WbtSystem_LoadTournamentName(*sys, WbtSystem_GetTournament(*sys), stringBuffer);
+    WbtSubscreen_PrintCentered(work, WINDOW_TOURNAMENT, 112, 0, stringBuffer);
+    GFL_StrBufFree(stringBuffer);
 
-    strbuf = GFL_StrBufCreate(128, work->heapId);
-    WbtStyle_LoadName(WbtSystem_GetStyle(*sys), strbuf);
-    WbtSubscreen_PrintCentered(work, WINDOW_STYLE, 112, 0, strbuf);
-    GFL_StrBufFree(strbuf);
+    stringBuffer = GFL_StrBufCreate(128, work->heapId);
+    WbtStyle_LoadName(WbtSystem_GetStyle(*sys), stringBuffer);
+    WbtSubscreen_PrintCentered(work, WINDOW_STYLE, 112, 0, stringBuffer);
+    GFL_StrBufFree(stringBuffer);
 }
 
 static void WbtSubscreen_InitWirelessIcons(WbtSubscreen *work) {

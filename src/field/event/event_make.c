@@ -283,7 +283,7 @@ BOOL BattleProc_Main(GameProc *proc, u32 *state, void *param, void *work) {
     return FALSE;
 }
 
-GameEvent *eventMakeFunc(GameSystem *gsys, void *data) {
+GameEvent *eventMakeFunction(GameSystem *gsys, void *data) {
     const EventMakeArgs *args = data;
 
     return EventMake_Create(gsys, args->setup, args->players, args->markNetErrShown);

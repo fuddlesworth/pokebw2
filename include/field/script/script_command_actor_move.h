@@ -8,7 +8,7 @@
 #include "struct_decls.h"
 #include "system/game/game_vm.h"
 
-BOOL Scrcmd_ActorMove_ActorMoveToHeight(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_ActorMove_ActorHoldPos(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_ActorMove_ActorMoveToHeight(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_ActorMove_ActorHoldPosition(VM *vm, FieldScriptEnv *env);
 
 #endif // POKEBW2_FIELD_SCRIPT_SCRIPT_COMMAND_ACTOR_MOVE_H

@@ -32,7 +32,7 @@ MsgData *LocalTvtMessage_GetTalkMsgData(LocalTvtMessage *message);
 void LocalTvtMessage_SetColor(LocalTvtMessage *message, u16 color);
 void LocalTvtMessage_SetPosition(LocalTvtMessage *message, s16 x, s16 y, u32 align);
 void LocalTvtMessage_PrintMsg(LocalTvtMessage *message, BmpWin *window, MsgData *msgData, u32 messageId);
-void LocalTvtMessage_Print(LocalTvtMessage *message, BmpWin *window, const StrBuf *strbuf);
+void LocalTvtMessage_Print(LocalTvtMessage *message, BmpWin *window, const StrBuf *stringBuffer);
 // The nickname, level and gender of a party Pokémon
 void LocalTvtMessage_PrintPokemon(LocalTvtMessage *message, BmpWin *window, PartyPkm *pkm);
 void LocalTvtMessage_DrawFrame(LocalTvtMessage *message, BmpWin *window);

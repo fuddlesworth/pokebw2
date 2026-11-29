@@ -22,7 +22,7 @@ typedef struct {
     u8 texParams[6];
     u8 alpha;
     u8 unk09[3];
-} Field3DBgRes;
+} Field3DBgResource;
 
 Field3DBg *Field3DBG_CreateBillboard(const Field3DBgInit *init, u32 heapId);
 void Field3DBG_DeleteBillboard(Field3DBg *bg);
@@ -32,7 +32,7 @@ void Field3DBG_ReleaseBillboardTextureVram(Field3DBg *bg);
 // Frees the texture
 void Field3DBG_FreeBillboardTexture(Field3DBg *bg);
 // Loads the texture, in place of the last one
-void Field3DBG_LoadBillboardTexture(Field3DBg *bg, ArcTool *arc, const Field3DBgRes *res, u32 heapId);
+void Field3DBG_LoadBillboardTexture(Field3DBg *bg, ArcTool *arc, const Field3DBgResource *res, u32 heapId);
 void Field3DBG_SetBillboardVisible(Field3DBg *bg, u32 enabled);
 void Field3DBG_SetBillboardPolygonId(Field3DBg *bg, u8 polygonId);
 // Where the texture starts, in texels, and how it is scaled

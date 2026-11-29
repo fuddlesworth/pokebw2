@@ -135,7 +135,7 @@ GameEventReturnCode EventFieldMenu_Callback(GameEvent *event, u32 *state, void *
         return GAMEEVENT_DONE;
     case FIELD_MENU_EVENT_STATE_HM_EVENT:
         EnableAllActorsMovement(Field_GetActorSystem(work->field));
-        CalcPlayerActionPossibilities(GSYS_GetField(work->gameSystem), &action);
+        CalculationPlayerActionPossibilities(GSYS_GetField(work->gameSystem), &action);
         HiddenEventArgs_Set(&args, work->appCall.partySlot, work->appCall.eventId, work->appCall.eventValue);
         next = CreateHMEvent(work->appCall.eventId, &args, &action);
         if (next == NULL) {
@@ -164,7 +164,7 @@ GameEventReturnCode EventFieldMenu_Callback(GameEvent *event, u32 *state, void *
         break;
     case FIELD_MENU_EVENT_STATE_COMMON_EVENT:
         EnableAllActorsMovement(Field_GetActorSystem(work->field));
-        GameEvent_ChainNext(event, CallFieldCommonEventFunc(work->appCall.eventId, work->gameSystem, work->field));
+        GameEvent_ChainNext(event, CallFieldCommonEventFunction(work->appCall.eventId, work->gameSystem, work->field));
         work->state = FIELD_MENU_EVENT_STATE_END;
         break;
     case FIELD_MENU_EVENT_STATE_END:
@@ -183,7 +183,7 @@ GameEventReturnCode EventFieldMenu_Callback(GameEvent *event, u32 *state, void *
 // The app each item of the field menu opens, an index of FIELD_PROC_LINK_LIST, or -1 for none
 static const s32 sFieldMenuAppIds[9] = {
     -1,
-    FIELD_APP_POKELIST,
+    FIELD_APP_PARTY_LIST,
     FIELD_APP_POKEDEX,
     FIELD_APP_BAG,
     FIELD_APP_TRAINER_CARD,

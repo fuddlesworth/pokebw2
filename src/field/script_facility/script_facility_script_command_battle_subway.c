@@ -44,177 +44,177 @@
 // own command IDs: from 300 they need the subway's work
 
 enum {
-    BSUBWAY_TOOL_GET_ZONE_MODE = 0,
-    BSUBWAY_TOOL_RESET_SYSTEM = 1,
-    BSUBWAY_TOOL_CLEAR_SAVED_PLAY = 2,
-    BSUBWAY_TOOL_GET_PLAY_SAVED = 3,
-    BSUBWAY_TOOL_SET_RETURN_WARP = 4,
-    BSUBWAY_TOOL_CLEAR_ON_TRAIN = 5,
-    BSUBWAY_TOOL_GET_MODE_STREAK = 6,
-    BSUBWAY_TOOL_RESET_SAVED_PLAY = 7,
-    BSUBWAY_TOOL_GET_SAVED_CAR_NUMBER = 8,
-    BSUBWAY_TOOL_GET_CURRENT_CAR_NUMBER = 11,
-    BSUBWAY_TOOL_GET_PLAYER_OBJ_CODE = 12,
-    BSUBWAY_TOOL_SET_ACTOR_HIDDEN = 13,
-    BSUBWAY_TOOL_GET_MODE_CLEARED = 14,
-    BSUBWAY_TOOL_SET_MODE_CLEARED = 15,
-    BSUBWAY_TOOL_GET_PARTNER_INTRO_SEEN = 16,
-    BSUBWAY_TOOL_SET_PARTNER_INTRO_SEEN = 17,
-    BSUBWAY_TOOL_START_TRAIN_EFFECT = 18,
-    BSUBWAY_TOOL_SET_TRAIN_ANIMATION = 19,
-    BSUBWAY_TOOL_SET_TRAIN_HIDDEN = 20,
-    BSUBWAY_TOOL_GET_SAVED_MODE = 21,
-    BSUBWAY_TOOL_IS_MULTI_MODE = 22,
-    BSUBWAY_TOOL_SET_ACTOR_HEIGHT = 23,
-    BSUBWAY_TOOL_ENABLE_ACTOR_HEIGHT_CALC = 24,
-    BSUBWAY_TOOL_HAS_ACTOR = 25,
-    BSUBWAY_TOOL_GET_PASSENGER_MESSAGE = 26,
-    BSUBWAY_TOOL_GET_WIFI_RANK = 27,
-    BSUBWAY_TOOL_PROMOTE_WIFI_RANK = 28,
-    BSUBWAY_TOOL_CHECK_WIFI_DEMOTION = 29,
-    BSUBWAY_TOOL_GET_MODE_STAGE = 30,
-    BSUBWAY_TOOL_GET_PARTNER_OBJ_CODE = 31,
-    BSUBWAY_TOOL_HAS_BATTLE_BOX = 32,
-    BSUBWAY_TOOL_START_FIXED_TRAIN_EFFECT = 34,
-    BSUBWAY_TOOL_SET_ACTOR_FACING = 35,
-    BSUBWAY_TOOL_DISABLE_ACTOR_MOVEMENT = 36,
-    BSUBWAY_TOOL_SHOW_WIFI_LEADER_MESSAGE = 37,
-    BSUBWAY_TOOL_HAS_MODE_STAGE = 38,
-    BSUBWAY_TOOL_HAS_PASSENGER_GIFT = 39,
-    BSUBWAY_TOOL_GET_PASSENGER_GIFT_PROMPT = 40,
-    BSUBWAY_TOOL_GET_PASSENGER_GIFT_MESSAGE = 41,
-    BSUBWAY_TOOL_GET_PASSENGER_GIFT_ITEM = 42,
-    BSUBWAY_TOOL_GET_WIFI_LEADER_COUNT = 43,
-    BSUBWAY_TOOL_OPEN_YES_NO_MENU = 44,
-    BSUBWAY_TOOL_WARP_TO_ZONE_MODE = 45,
-    BSUBWAY_TOOL_SET_WIFI_RESULTS_PENDING = 100,
-    BSUBWAY_TOOL_GET_WIFI_RESULTS_PENDING = 101,
-    BSUBWAY_TOOL_UPLOAD_WIFI_RESULTS = 103,
-    BSUBWAY_TOOL_DOWNLOAD_WIFI_TRAIN = 104,
-    BSUBWAY_TOOL_DOWNLOAD_WIFI_LEADERS = 105,
-    BSUBWAY_TOOL_GET_DOWNLOADED_TRAIN_RANK = 106,
-    BSUBWAY_TOOL_HAS_WIFI_TRAIN = 107,
-    BSUBWAY_TOOL_SET_WIFI_RANKED_CHALLENGE = 108,
-    BSUBWAY_TOOL_GET_WIFI_RANKED_CHALLENGE = 109,
-    BSUBWAY_TOOL_HAS_WIFI_LEADERS = 110,
-    BSUBWAY_TOOL_SHOW_RECORDS = 111,
-    BSUBWAY_TOOL_GET_WIFI_LEADER_RANK = 112,
-    BSUBWAY_TOOL_GET_WIFI_LEADER_ROOM = 113,
-    BSUBWAY_TOOL_SELECT_MEMBERS = 300,
-    BSUBWAY_TOOL_SET_SELECTED_MEMBERS = 301,
-    BSUBWAY_TOOL_IS_WIN_MAX = 303,
-    BSUBWAY_TOOL_SET_LOSS_SCORE = 304,
-    BSUBWAY_TOOL_SET_CLEAR_SCORE = 305,
-    BSUBWAY_TOOL_SAVE_REST_PLAY = 306,
-    BSUBWAY_TOOL_CREATE_ROUND_TRAINERS = 307,
-    BSUBWAY_TOOL_GET_TRAINER_OBJ_CODE = 308,
-    BSUBWAY_TOOL_START_BATTLE = 309,
-    BSUBWAY_TOOL_GET_CURRENT_MODE = 310,
-    BSUBWAY_TOOL_SET_FIXED_REWARD = 311,
-    BSUBWAY_TOOL_GET_FIXED_REWARD = 312,
-    BSUBWAY_TOOL_ADD_BATTLE_POINTS = 313,
-    BSUBWAY_TOOL_SET_PARTNER_INDEX = 314,
-    BSUBWAY_TOOL_GET_PARTNER_INDEX = 315,
-    BSUBWAY_TOOL_DRAW_TRAINERS = 316,
-    BSUBWAY_TOOL_GET_MEMBER_SLOT = 317,
-    BSUBWAY_TOOL_CLEAR_RECEIVE_BUFFER = 319,
-    BSUBWAY_TOOL_SHOW_TRAINER_MESSAGE_TOP_RIGHT = 320,
-    BSUBWAY_TOOL_SAVE_MEMBERS = 321,
-    BSUBWAY_TOOL_WARP_TO_SAVED_MODE = 322,
-    BSUBWAY_TOOL_LOAD_MEMBERS = 323,
-    BSUBWAY_TOOL_SET_USE_BATTLE_BOX = 324,
-    BSUBWAY_TOOL_CHANGE_COMM_MULTI_MODE = 325,
-    BSUBWAY_TOOL_IS_SUPER_MODE = 326,
-    BSUBWAY_TOOL_PLACE_PASSENGERS = 329,
-    BSUBWAY_TOOL_SET_RETURN_SYNC_REQUIRED = 330,
-    BSUBWAY_TOOL_GET_RETURN_SYNC_REQUIRED = 331,
-    BSUBWAY_TOOL_IS_BATTLE_WON = 332,
-    BSUBWAY_TOOL_CLEAR_BATTLE_STATE = 333,
-    BSUBWAY_TOOL_SHOW_CAR_SWITCHES = 334,
-    BSUBWAY_TOOL_CREATE_PARTNERS = 335,
-    BSUBWAY_TOOL_GET_MEMBER_SPECIES = 336,
-    BSUBWAY_TOOL_SET_USE_EXISTING_NET = 337,
-    BSUBWAY_TOOL_GET_USE_EXISTING_NET = 338,
-    BSUBWAY_TOOL_CAN_PARTY_ENTER = 339,
-    BSUBWAY_TOOL_LOAD_BATTLE_BOX_COPY = 340,
-    BSUBWAY_TOOL_GET_REGULATION = 341,
-    BSUBWAY_TOOL_GET_MEMBER_COUNT = 342,
-    BSUBWAY_TOOL_CHECK_VIDEO_SLOT = 343,
-    BSUBWAY_TOOL_HAS_VIDEO_SLOT = 344,
-    BSUBWAY_TOOL_STORE_BATTLE_VIDEO = 345,
-    BSUBWAY_TOOL_SAVE_BATTLE_VIDEO = 346,
-    BSUBWAY_TOOL_FREE_BATTLE_SETUP = 347,
-    BSUBWAY_TOOL_SHOW_VIDEO_SAVE_SCREEN = 348,
-    BSUBWAY_TOOL_RESET_MODE_STAGE = 349,
-    BSUBWAY_TOOL_STOP_TRAIN_SHAKE = 350,
-    BSUBWAY_TOOL_GET_CURRENT_TRAINER = 351,
-    BSUBWAY_TOOL_SHOW_TRAINER_MESSAGE_BOTTOM_RIGHT = 352,
-    BSUBWAY_TOOL_ADD_WIFI_BATTLE_RECORD = 353,
-    BSUBWAY_TOOL_SET_VIDEO_SAVE_DISABLED = 354,
-    BSUBWAY_TOOL_GET_VIDEO_SAVE_DISABLED = 355,
-    BSUBWAY_TOOL_GET_USE_BATTLE_BOX = 356,
-    BSUBWAY_TOOL_ADVANCE_ROUND = 357,
-    BSUBWAY_TOOL_GET_WIN_COUNT = 358,
-    BSUBWAY_TOOL_START_MODE_STAGE = 359,
-    BSUBWAY_TOOL_START_COMM = 400,
-    BSUBWAY_TOOL_END_COMM = 401,
-    BSUBWAY_TOOL_WAIT_COMM_TIMING = 402,
-    BSUBWAY_TOOL_OPEN_PARENT_ENTRY_MENU = 403,
-    BSUBWAY_TOOL_OPEN_CHILD_ENTRY_MENU = 404,
-    BSUBWAY_TOOL_SEND_COMM_DATA = 405,
-    BSUBWAY_TOOL_WAIT_COMM_DATA = 406,
-    BSUBWAY_TOOL_GET_NET_ID = 407,
-    BSUBWAY_TOOL_START_IRC_MATCH = 408,
-    BSUBWAY_TOOL_GET_IRC_MATCH_RESULT = 409,
-    BSUBWAY_TOOL_ADD_MET_PARTNER = 410,
-    BSUBWAY_TOOL_GET_NET_PLAYER_0_OBJ_CODE = 411,
-    BSUBWAY_TOOL_GET_NET_PLAYER_1_OBJ_CODE = 412,
-    BSUBWAY_TOOL_MARK_NET_ERROR_SHOWN = 413,
-    BSUBWAY_TOOL_SET_NET_ERROR_PENDING = 414,
-    BSUBWAY_TOOL_HAS_NET_ERROR = 415,
-    BSUBWAY_TOOL_CAN_RECORD_BATTLE_VERSION = 416,
+    BATTLE_SUBWAY_TOOL_GET_ZONE_MODE = 0,
+    BATTLE_SUBWAY_TOOL_RESET_SYSTEM = 1,
+    BATTLE_SUBWAY_TOOL_CLEAR_SAVED_PLAY = 2,
+    BATTLE_SUBWAY_TOOL_GET_PLAY_SAVED = 3,
+    BATTLE_SUBWAY_TOOL_SET_RETURN_WARP = 4,
+    BATTLE_SUBWAY_TOOL_CLEAR_ON_TRAIN = 5,
+    BATTLE_SUBWAY_TOOL_GET_MODE_STREAK = 6,
+    BATTLE_SUBWAY_TOOL_RESET_SAVED_PLAY = 7,
+    BATTLE_SUBWAY_TOOL_GET_SAVED_CAR_NUMBER = 8,
+    BATTLE_SUBWAY_TOOL_GET_CURRENT_CAR_NUMBER = 11,
+    BATTLE_SUBWAY_TOOL_GET_PLAYER_OBJ_CODE = 12,
+    BATTLE_SUBWAY_TOOL_SET_ACTOR_HIDDEN = 13,
+    BATTLE_SUBWAY_TOOL_GET_MODE_CLEARED = 14,
+    BATTLE_SUBWAY_TOOL_SET_MODE_CLEARED = 15,
+    BATTLE_SUBWAY_TOOL_GET_PARTNER_INTRO_SEEN = 16,
+    BATTLE_SUBWAY_TOOL_SET_PARTNER_INTRO_SEEN = 17,
+    BATTLE_SUBWAY_TOOL_START_TRAIN_EFFECT = 18,
+    BATTLE_SUBWAY_TOOL_SET_TRAIN_ANIMATION = 19,
+    BATTLE_SUBWAY_TOOL_SET_TRAIN_HIDDEN = 20,
+    BATTLE_SUBWAY_TOOL_GET_SAVED_MODE = 21,
+    BATTLE_SUBWAY_TOOL_IS_MULTI_MODE = 22,
+    BATTLE_SUBWAY_TOOL_SET_ACTOR_HEIGHT = 23,
+    BATTLE_SUBWAY_TOOL_ENABLE_ACTOR_HEIGHT_CALCULATION = 24,
+    BATTLE_SUBWAY_TOOL_HAS_ACTOR = 25,
+    BATTLE_SUBWAY_TOOL_GET_PASSENGER_MESSAGE = 26,
+    BATTLE_SUBWAY_TOOL_GET_WIFI_RANK = 27,
+    BATTLE_SUBWAY_TOOL_PROMOTE_WIFI_RANK = 28,
+    BATTLE_SUBWAY_TOOL_CHECK_WIFI_DEMOTION = 29,
+    BATTLE_SUBWAY_TOOL_GET_MODE_STAGE = 30,
+    BATTLE_SUBWAY_TOOL_GET_PARTNER_OBJ_CODE = 31,
+    BATTLE_SUBWAY_TOOL_HAS_BATTLE_BOX = 32,
+    BATTLE_SUBWAY_TOOL_START_FIXED_TRAIN_EFFECT = 34,
+    BATTLE_SUBWAY_TOOL_SET_ACTOR_FACING = 35,
+    BATTLE_SUBWAY_TOOL_DISABLE_ACTOR_MOVEMENT = 36,
+    BATTLE_SUBWAY_TOOL_SHOW_WIFI_LEADER_MESSAGE = 37,
+    BATTLE_SUBWAY_TOOL_HAS_MODE_STAGE = 38,
+    BATTLE_SUBWAY_TOOL_HAS_PASSENGER_GIFT = 39,
+    BATTLE_SUBWAY_TOOL_GET_PASSENGER_GIFT_PROMPT = 40,
+    BATTLE_SUBWAY_TOOL_GET_PASSENGER_GIFT_MESSAGE = 41,
+    BATTLE_SUBWAY_TOOL_GET_PASSENGER_GIFT_ITEM = 42,
+    BATTLE_SUBWAY_TOOL_GET_WIFI_LEADER_COUNT = 43,
+    BATTLE_SUBWAY_TOOL_OPEN_YES_NO_MENU = 44,
+    BATTLE_SUBWAY_TOOL_WARP_TO_ZONE_MODE = 45,
+    BATTLE_SUBWAY_TOOL_SET_WIFI_RESULTS_PENDING = 100,
+    BATTLE_SUBWAY_TOOL_GET_WIFI_RESULTS_PENDING = 101,
+    BATTLE_SUBWAY_TOOL_UPLOAD_WIFI_RESULTS = 103,
+    BATTLE_SUBWAY_TOOL_DOWNLOAD_WIFI_TRAIN = 104,
+    BATTLE_SUBWAY_TOOL_DOWNLOAD_WIFI_LEADERS = 105,
+    BATTLE_SUBWAY_TOOL_GET_DOWNLOADED_TRAIN_RANK = 106,
+    BATTLE_SUBWAY_TOOL_HAS_WIFI_TRAIN = 107,
+    BATTLE_SUBWAY_TOOL_SET_WIFI_RANKED_CHALLENGE = 108,
+    BATTLE_SUBWAY_TOOL_GET_WIFI_RANKED_CHALLENGE = 109,
+    BATTLE_SUBWAY_TOOL_HAS_WIFI_LEADERS = 110,
+    BATTLE_SUBWAY_TOOL_SHOW_RECORDS = 111,
+    BATTLE_SUBWAY_TOOL_GET_WIFI_LEADER_RANK = 112,
+    BATTLE_SUBWAY_TOOL_GET_WIFI_LEADER_ROOM = 113,
+    BATTLE_SUBWAY_TOOL_SELECT_MEMBERS = 300,
+    BATTLE_SUBWAY_TOOL_SET_SELECTED_MEMBERS = 301,
+    BATTLE_SUBWAY_TOOL_IS_WIN_MAX = 303,
+    BATTLE_SUBWAY_TOOL_SET_LOSS_SCORE = 304,
+    BATTLE_SUBWAY_TOOL_SET_CLEAR_SCORE = 305,
+    BATTLE_SUBWAY_TOOL_SAVE_REST_PLAY = 306,
+    BATTLE_SUBWAY_TOOL_CREATE_ROUND_TRAINERS = 307,
+    BATTLE_SUBWAY_TOOL_GET_TRAINER_OBJ_CODE = 308,
+    BATTLE_SUBWAY_TOOL_START_BATTLE = 309,
+    BATTLE_SUBWAY_TOOL_GET_CURRENT_MODE = 310,
+    BATTLE_SUBWAY_TOOL_SET_FIXED_REWARD = 311,
+    BATTLE_SUBWAY_TOOL_GET_FIXED_REWARD = 312,
+    BATTLE_SUBWAY_TOOL_ADD_BATTLE_POINTS = 313,
+    BATTLE_SUBWAY_TOOL_SET_PARTNER_INDEX = 314,
+    BATTLE_SUBWAY_TOOL_GET_PARTNER_INDEX = 315,
+    BATTLE_SUBWAY_TOOL_DRAW_TRAINERS = 316,
+    BATTLE_SUBWAY_TOOL_GET_MEMBER_SLOT = 317,
+    BATTLE_SUBWAY_TOOL_CLEAR_RECEIVE_BUFFER = 319,
+    BATTLE_SUBWAY_TOOL_SHOW_TRAINER_MESSAGE_TOP_RIGHT = 320,
+    BATTLE_SUBWAY_TOOL_SAVE_MEMBERS = 321,
+    BATTLE_SUBWAY_TOOL_WARP_TO_SAVED_MODE = 322,
+    BATTLE_SUBWAY_TOOL_LOAD_MEMBERS = 323,
+    BATTLE_SUBWAY_TOOL_SET_USE_BATTLE_BOX = 324,
+    BATTLE_SUBWAY_TOOL_CHANGE_COMM_MULTI_MODE = 325,
+    BATTLE_SUBWAY_TOOL_IS_SUPER_MODE = 326,
+    BATTLE_SUBWAY_TOOL_PLACE_PASSENGERS = 329,
+    BATTLE_SUBWAY_TOOL_SET_RETURN_SYNC_REQUIRED = 330,
+    BATTLE_SUBWAY_TOOL_GET_RETURN_SYNC_REQUIRED = 331,
+    BATTLE_SUBWAY_TOOL_IS_BATTLE_WON = 332,
+    BATTLE_SUBWAY_TOOL_CLEAR_BATTLE_STATE = 333,
+    BATTLE_SUBWAY_TOOL_SHOW_CAR_SWITCHES = 334,
+    BATTLE_SUBWAY_TOOL_CREATE_PARTNERS = 335,
+    BATTLE_SUBWAY_TOOL_GET_MEMBER_SPECIES = 336,
+    BATTLE_SUBWAY_TOOL_SET_USE_EXISTING_NET = 337,
+    BATTLE_SUBWAY_TOOL_GET_USE_EXISTING_NET = 338,
+    BATTLE_SUBWAY_TOOL_CAN_PARTY_ENTER = 339,
+    BATTLE_SUBWAY_TOOL_LOAD_BATTLE_BOX_COPY = 340,
+    BATTLE_SUBWAY_TOOL_GET_REGULATION = 341,
+    BATTLE_SUBWAY_TOOL_GET_MEMBER_COUNT = 342,
+    BATTLE_SUBWAY_TOOL_CHECK_VIDEO_SLOT = 343,
+    BATTLE_SUBWAY_TOOL_HAS_VIDEO_SLOT = 344,
+    BATTLE_SUBWAY_TOOL_STORE_BATTLE_VIDEO = 345,
+    BATTLE_SUBWAY_TOOL_SAVE_BATTLE_VIDEO = 346,
+    BATTLE_SUBWAY_TOOL_FREE_BATTLE_SETUP = 347,
+    BATTLE_SUBWAY_TOOL_SHOW_VIDEO_SAVE_SCREEN = 348,
+    BATTLE_SUBWAY_TOOL_RESET_MODE_STAGE = 349,
+    BATTLE_SUBWAY_TOOL_STOP_TRAIN_SHAKE = 350,
+    BATTLE_SUBWAY_TOOL_GET_CURRENT_TRAINER = 351,
+    BATTLE_SUBWAY_TOOL_SHOW_TRAINER_MESSAGE_BOTTOM_RIGHT = 352,
+    BATTLE_SUBWAY_TOOL_ADD_WIFI_BATTLE_RECORD = 353,
+    BATTLE_SUBWAY_TOOL_SET_VIDEO_SAVE_DISABLED = 354,
+    BATTLE_SUBWAY_TOOL_GET_VIDEO_SAVE_DISABLED = 355,
+    BATTLE_SUBWAY_TOOL_GET_USE_BATTLE_BOX = 356,
+    BATTLE_SUBWAY_TOOL_ADVANCE_ROUND = 357,
+    BATTLE_SUBWAY_TOOL_GET_WIN_COUNT = 358,
+    BATTLE_SUBWAY_TOOL_START_MODE_STAGE = 359,
+    BATTLE_SUBWAY_TOOL_START_COMM = 400,
+    BATTLE_SUBWAY_TOOL_END_COMM = 401,
+    BATTLE_SUBWAY_TOOL_WAIT_COMM_TIMING = 402,
+    BATTLE_SUBWAY_TOOL_OPEN_PARENT_ENTRY_MENU = 403,
+    BATTLE_SUBWAY_TOOL_OPEN_CHILD_ENTRY_MENU = 404,
+    BATTLE_SUBWAY_TOOL_SEND_COMM_DATA = 405,
+    BATTLE_SUBWAY_TOOL_WAIT_COMM_DATA = 406,
+    BATTLE_SUBWAY_TOOL_GET_NET_ID = 407,
+    BATTLE_SUBWAY_TOOL_START_IRC_MATCH = 408,
+    BATTLE_SUBWAY_TOOL_GET_IRC_MATCH_RESULT = 409,
+    BATTLE_SUBWAY_TOOL_ADD_MET_PARTNER = 410,
+    BATTLE_SUBWAY_TOOL_GET_NET_PLAYER_0_OBJ_CODE = 411,
+    BATTLE_SUBWAY_TOOL_GET_NET_PLAYER_1_OBJ_CODE = 412,
+    BATTLE_SUBWAY_TOOL_MARK_NET_ERROR_SHOWN = 413,
+    BATTLE_SUBWAY_TOOL_SET_NET_ERROR_PENDING = 414,
+    BATTLE_SUBWAY_TOOL_HAS_NET_ERROR = 415,
+    BATTLE_SUBWAY_TOOL_CAN_RECORD_BATTLE_VERSION = 416,
 };
 
 enum {
-    BSUBWAY_RULE_SINGLE = 20,
-    BSUBWAY_RULE_DOUBLE = 21,
-    BSUBWAY_RULE_MULTI = 22,
+    BATTLE_SUBWAY_RULE_SINGLE = 20,
+    BATTLE_SUBWAY_RULE_DOUBLE = 21,
+    BATTLE_SUBWAY_RULE_MULTI = 22,
 };
 
 enum {
-    BSUBWAY_VIDEO_UNCHECKED = 0,
-    BSUBWAY_VIDEO_EMPTY = 1,
-    BSUBWAY_VIDEO_PRESENT = 2,
+    BATTLE_SUBWAY_VIDEO_UNCHECKED = 0,
+    BATTLE_SUBWAY_VIDEO_EMPTY = 1,
+    BATTLE_SUBWAY_VIDEO_PRESENT = 2,
 };
 
 enum {
-    BSUBWAY_ENTRY_DONE = 0,
-    BSUBWAY_ENTRY_CANCELLED = 1,
-    BSUBWAY_ENTRY_ERROR = 2,
+    BATTLE_SUBWAY_ENTRY_DONE = 0,
+    BATTLE_SUBWAY_ENTRY_CANCELLED = 1,
+    BATTLE_SUBWAY_ENTRY_ERROR = 2,
 };
 
 enum {
-    BSUBWAY_IRC_MATCH_READY = 0,
-    BSUBWAY_IRC_MATCH_QUIT = 1,
-    BSUBWAY_IRC_MATCH_BACK = 2,
+    BATTLE_SUBWAY_IRC_MATCH_READY = 0,
+    BATTLE_SUBWAY_IRC_MATCH_QUIT = 1,
+    BATTLE_SUBWAY_IRC_MATCH_BACK = 2,
 };
 
-#define BSUBWAY_WORK_COMMAND_MIN 300
-#define BSUBWAY_NO_MODE_CLEAR_FLAG 11
-#define BSUBWAY_PASSENGER_END 0xffff
+#define BATTLE_SUBWAY_WORK_COMMAND_MIN 300
+#define BATTLE_SUBWAY_NO_MODE_CLEAR_FLAG 11
+#define BATTLE_SUBWAY_PASSENGER_END 0xffff
 
 // Set while the player is on the subway
-#define FLAG_BSUBWAY_ON_TRAIN 0x965
-#define BSUBWAY_COUNT_MAX 9999
+#define FLAG_BATTLE_SUBWAY_ON_TRAIN 0x965
+#define BATTLE_SUBWAY_COUNT_MAX 9999
 
-#define OVERLAY_EVENT_WIFI_BSUBWAY OVERLAY_ID(9)
+#define OVERLAY_EVENT_WIFI_BATTLE_SUBWAY OVERLAY_ID(9)
 
 typedef struct {
     s16 x;
     s16 unk2;
     s16 z;
     s16 unk6;
-} BSubwayActorPos;
+} BSubwayActorPosition;
 
 typedef struct {
     u16 objCode;
@@ -233,21 +233,17 @@ typedef struct {
     u16 *var;
     ListMenuUI *window;
     u32 cursorRow;
-} BSubwayMsgEvent;
+} BSubwayMessageEvent;
 
 static const u16 sVideoModesByPlayMode[] = { BATTLE_REC_MODE_BATTLE_SUBWAY_SINGLE, BATTLE_REC_MODE_BATTLE_SUBWAY_DOUBLE,
                                              BATTLE_REC_MODE_BATTLE_SUBWAY_MULTI,  BATTLE_REC_MODE_BATTLE_SUBWAY_MULTI,
                                              BATTLE_REC_MODE_BATTLE_SUBWAY_SINGLE, BATTLE_REC_MODE_BATTLE_SUBWAY_SINGLE,
                                              BATTLE_REC_MODE_BATTLE_SUBWAY_DOUBLE, BATTLE_REC_MODE_BATTLE_SUBWAY_MULTI,
                                              BATTLE_REC_MODE_BATTLE_SUBWAY_MULTI };
-static const u16 sModeClearFlags[] = { BSUBWAY_SCORE_FLAG_SINGLE_CLEARED,
-                                       BSUBWAY_SCORE_FLAG_DOUBLE_CLEARED,
-                                       BSUBWAY_SCORE_FLAG_MULTI_CLEARED,
-                                       BSUBWAY_SCORE_FLAG_MULTI_CLEARED,
-                                       BSUBWAY_NO_MODE_CLEAR_FLAG,
-                                       BSUBWAY_SCORE_FLAG_SUPER_SINGLE_CLEARED,
-                                       BSUBWAY_SCORE_FLAG_SUPER_DOUBLE_CLEARED,
-                                       BSUBWAY_SCORE_FLAG_SUPER_MULTI_CLEARED,
+static const u16 sModeClearFlags[] = { BSUBWAY_SCORE_FLAG_SINGLE_CLEARED,       BSUBWAY_SCORE_FLAG_DOUBLE_CLEARED,
+                                       BSUBWAY_SCORE_FLAG_MULTI_CLEARED,        BSUBWAY_SCORE_FLAG_MULTI_CLEARED,
+                                       BATTLE_SUBWAY_NO_MODE_CLEAR_FLAG,        BSUBWAY_SCORE_FLAG_SUPER_SINGLE_CLEARED,
+                                       BSUBWAY_SCORE_FLAG_SUPER_DOUBLE_CLEARED, BSUBWAY_SCORE_FLAG_SUPER_MULTI_CLEARED,
                                        BSUBWAY_SCORE_FLAG_SUPER_MULTI_CLEARED };
 static const u16 sMaleLeaderObjCodes[] = { 44, 11, 12, 48, 72, 28, 13, 71, 30, 32 };
 static const u16 sFemaleLeaderObjCodes[] = { 33, 15, 16, 49, 53, 17, 31, 33, 45, 31 };
@@ -256,7 +252,7 @@ static const VecFx32 sTrainEffectPositions[] = {
     { 0x2f0000, -0x30000, 0x97000 },
 };
 static const u32 sTrainModelsByPlayMode[] = { 0, 2, 4, 4, 6, 1, 3, 5, 5 };
-static const BSubwayActorPos sActorPositions[] = {
+static const BSubwayActorPosition sActorPositions[] = {
     { 70, 0, 16, 0 }, { 61, 0, 14, 0 }, { 47, 0, 16, 0 }, { 37, 0, 14, 0 }, { 26, 0, 16, 0 },
 };
 // The zones to warp to for each play mode
@@ -297,7 +293,7 @@ static const BSubwayActor sActors[] = {
     { 45, 3, 25, 0, 14, 105, 0, 0 },    { 45, 5, 82, 0, 15, 106, 0, 0 },      { 45, 8, 50, 0, 15, 107, 0, 0 },
     { 44, 3, 26, 0, 14, 108, 0, 0 },    { 44, 6, 44, 0, 14, 109, 0, 0 },      { 44, 7, 48, 0, 16, 110, 0, 0 },
     { 44, 10, 58, 0, 16, 111, 0, 0 },   { 52, 6, 66, 0, 14, 112, 0, 0 },      { 52, 7, 55, 0, 13, 113, 0, 0 },
-    { 52, 10, 20, 0, 16, 114, 0, 0 },   { 52, 18, 28, 0, 14, 115, 116, 206 }, { BSUBWAY_PASSENGER_END },
+    { 52, 10, 20, 0, 16, 114, 0, 0 },   { 52, 18, 28, 0, 14, 115, 116, 206 }, { BATTLE_SUBWAY_PASSENGER_END },
 };
 
 static BOOL ScriptNative_BSubwaySendWait(VM *vm, void *env);
@@ -306,18 +302,18 @@ static BOOL ScriptNative_BSubwayParentEntryMenuWait(VM *vm, void *env);
 static BOOL ScriptNative_BSubwayChildEntryMenuWait(VM *vm, void *env);
 static BOOL ScriptNative_BSubwayRecvWait(VM *vm, void *env);
 static GameEvent *EventBSubwayCommEnd_Create(GameSystem *gsys, BSubwayScrWork *bsw);
-static GameEvent *EventBSubwayMsgWindow_Create(GameSystem *gsys, FieldScriptEnv *env, u16 *var, u32 cursorRow);
-static void BSubway_PlacePassengers(BSubwayScrWork *bsw, GameData *gameData, MMSys *mmSys, Field *field);
+static GameEvent *EventBSubwayMessageWindow_Create(GameSystem *gsys, FieldScriptEnv *env, u16 *var, u32 cursorRow);
+static void BSubway_PlacePassengers(BSubwayScrWork *bsw, GameData *gameData, MMSys *mmSystem, Field *field);
 static u16 BSubway_GetPassengerMessageId(FieldActor *actor);
-static BOOL BSubwayCmd_HasPassengerGift(BSubwayScrWork *bsw, u16 index);
-static void BSubwayCmd_GetPassengerGiftInfo(BSubwayScrWork *bsw, u16 index, u16 *beforeMessage, u16 *afterMessage,
-                                            u16 *giftItem);
-static BOOL ScriptNative_BSubwayBattleRecSaveWait(VM *vm, void *env);
+static BOOL BSubwayCommand_HasPassengerGift(BSubwayScrWork *bsw, u16 index);
+static void BSubwayCommand_GetPassengerGiftInfo(BSubwayScrWork *bsw, u16 index, u16 *beforeMessage, u16 *afterMessage,
+                                                u16 *giftItem);
+static BOOL ScriptNative_BSubwayBattleRecordSaveWait(VM *vm, void *env);
 static u32 BSubway_GetModeRegulation(u32 mode);
 static u32 BSubway_GetZonePlayMode(Field *field);
 static u16 BSubway_GetPlayerObjCode(PlayerInfo *info);
 
-BOOL Scrcmd_Bsubway_CreateWork(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_BattleSubway_CreateWork(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(work);
     GameSystem *gsys = ScriptWork_GetGameSystem(work);
@@ -327,7 +323,7 @@ BOOL Scrcmd_Bsubway_CreateWork(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Bsubway_ClearWork(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_BattleSubway_ClearWork(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(work);
 
@@ -335,7 +331,7 @@ BOOL Scrcmd_Bsubway_ClearWork(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Bsubway_FreeWork(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_BattleSubway_FreeWork(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(work);
     GameSystem *gsys = ScriptWork_GetGameSystem(work);
@@ -344,7 +340,7 @@ BOOL Scrcmd_Bsubway_FreeWork(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Bsubway_Tool(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
     PartyPkm *pkm;
     BOOL result = FALSE;
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
@@ -362,28 +358,28 @@ BOOL Scrcmd_Bsubway_Tool(VM *vm, FieldScriptEnv *env) {
     u16 cmd = VM_Read16(vm);
     u16 operand0 = ScriptReadAny(vm, env);
     u16 operand1 = ScriptReadAny(vm, env);
-    u16 retWkId = VM_Read16(vm);
-    u16 *retWk = ScriptWork_GetWkAddr(work, gameData, retWkId);
+    u16 retWorkId = VM_Read16(vm);
+    u16 *retWork = ScriptWork_GetWorkAddr(work, gameData, retWorkId);
     FieldActor *actor;
     EventWifiBSubwayArgs args;
 
-    if (bsw == NULL && cmd >= BSUBWAY_WORK_COMMAND_MIN) {
+    if (bsw == NULL && cmd >= BATTLE_SUBWAY_WORK_COMMAND_MIN) {
         return result;
     }
     switch (cmd) {
-    case BSUBWAY_TOOL_GET_ZONE_MODE:
-        *retWk = BSubway_GetZonePlayMode(field);
+    case BATTLE_SUBWAY_TOOL_GET_ZONE_MODE:
+        *retWork = BSubway_GetZonePlayMode(field);
         break;
-    case BSUBWAY_TOOL_RESET_SYSTEM:
+    case BATTLE_SUBWAY_TOOL_RESET_SYSTEM:
         OS_ResetSystem(0);
         break;
-    case BSUBWAY_TOOL_CLEAR_SAVED_PLAY:
+    case BATTLE_SUBWAY_TOOL_CLEAR_SAVED_PLAY:
         BSubwayPlayData_Init(playData);
         break;
-    case BSUBWAY_TOOL_GET_PLAY_SAVED:
-        *retWk = BSubwayPlayData_GetSaveFlag(playData);
+    case BATTLE_SUBWAY_TOOL_GET_PLAY_SAVED:
+        *retWork = BSubwayPlayData_GetSaveFlag(playData);
         break;
-    case BSUBWAY_TOOL_SET_RETURN_WARP: {
+    case BATTLE_SUBWAY_TOOL_SET_RETURN_WARP: {
         VecFx32 pos;
         ZoneSpawnInfo spawn;
         FieldPlayer *player = Field_GetPlayer(field);
@@ -410,79 +406,79 @@ BOOL Scrcmd_Bsubway_Tool(VM *vm, FieldScriptEnv *env) {
         }
         CreateZoneChangeData(&spawn, Field_GetPlayerStateZoneID(field), warpDir, pos.x, pos.y, pos.z);
         GameData_SetNextZone(gameData, &spawn);
-        EventWork_FlagSet(eventWork, FLAG_BSUBWAY_ON_TRAIN);
+        EventWork_FlagSet(eventWork, FLAG_BATTLE_SUBWAY_ON_TRAIN);
         break;
     }
-    case BSUBWAY_TOOL_CLEAR_ON_TRAIN:
-        EventWork_FlagReset(eventWork, FLAG_BSUBWAY_ON_TRAIN);
+    case BATTLE_SUBWAY_TOOL_CLEAR_ON_TRAIN:
+        EventWork_FlagReset(eventWork, FLAG_BATTLE_SUBWAY_ON_TRAIN);
         break;
-    case BSUBWAY_TOOL_GET_MODE_STREAK:
-        *retWk = BSubwayScoreData_GetStreak(score, operand0);
-        if (*retWk > BSUBWAY_COUNT_MAX) {
-            *retWk = BSUBWAY_COUNT_MAX;
+    case BATTLE_SUBWAY_TOOL_GET_MODE_STREAK:
+        *retWork = BSubwayScoreData_GetStreak(score, operand0);
+        if (*retWork > BATTLE_SUBWAY_COUNT_MAX) {
+            *retWork = BATTLE_SUBWAY_COUNT_MAX;
         }
         break;
-    case BSUBWAY_TOOL_RESET_SAVED_PLAY:
-        *retWk = BsubwayScr_ResetSavedPlay(gsys);
+    case BATTLE_SUBWAY_TOOL_RESET_SAVED_PLAY:
+        *retWork = BsubwayScr_ResetSavedPlay(gsys);
         break;
-    case BSUBWAY_TOOL_GET_PLAYER_OBJ_CODE:
-        *retWk = FieldPlayer_GetObjCodeByForme(FieldPlayer_GetSex(Field_GetPlayer(field)), 0);
+    case BATTLE_SUBWAY_TOOL_GET_PLAYER_OBJ_CODE:
+        *retWork = FieldPlayer_GetObjCodeByForme(FieldPlayer_GetSex(Field_GetPlayer(field)), 0);
         break;
-    case BSUBWAY_TOOL_SET_ACTOR_HIDDEN:
+    case BATTLE_SUBWAY_TOOL_SET_ACTOR_HIDDEN:
         actor = FindFieldActor(Field_GetActorSystem(field), operand0);
         if (actor != NULL) {
             SetActorHidden(actor, operand1);
         }
         break;
-    case BSUBWAY_TOOL_GET_SAVED_CAR_NUMBER:
-        *retWk = BSubwayPlayData_GetRound(playData) + 1;
+    case BATTLE_SUBWAY_TOOL_GET_SAVED_CAR_NUMBER:
+        *retWork = BSubwayPlayData_GetRound(playData) + 1;
         break;
-    case BSUBWAY_TOOL_GET_CURRENT_CAR_NUMBER:
-        *retWk = BSubwayPlayData_GetRound(bsw->playData);
-        *retWk = *retWk + 1;
+    case BATTLE_SUBWAY_TOOL_GET_CURRENT_CAR_NUMBER:
+        *retWork = BSubwayPlayData_GetRound(bsw->playData);
+        *retWork = *retWork + 1;
         break;
-    case BSUBWAY_TOOL_GET_MODE_CLEARED:
-        if (sModeClearFlags[operand0] == BSUBWAY_NO_MODE_CLEAR_FLAG) {
-            *retWk = TRUE;
+    case BATTLE_SUBWAY_TOOL_GET_MODE_CLEARED:
+        if (sModeClearFlags[operand0] == BATTLE_SUBWAY_NO_MODE_CLEAR_FLAG) {
+            *retWork = TRUE;
         } else {
-            *retWk = BSubwayScoreData_SetFlag(score, sModeClearFlags[operand0], BSUBWAY_FLAG_GET);
+            *retWork = BSubwayScoreData_SetFlag(score, sModeClearFlags[operand0], BSUBWAY_FLAG_GET);
         }
         break;
-    case BSUBWAY_TOOL_SET_MODE_CLEARED:
-        if (sModeClearFlags[operand0] != BSUBWAY_NO_MODE_CLEAR_FLAG) {
+    case BATTLE_SUBWAY_TOOL_SET_MODE_CLEARED:
+        if (sModeClearFlags[operand0] != BATTLE_SUBWAY_NO_MODE_CLEAR_FLAG) {
             BSubwayScoreData_SetFlag(score, sModeClearFlags[operand0], BSUBWAY_FLAG_SET);
         }
         break;
-    case BSUBWAY_TOOL_GET_PARTNER_INTRO_SEEN:
-        *retWk = BSubwayScoreData_SetFlag(score, BSUBWAY_SCORE_FLAG_PARTNER_INTRO_SEEN, BSUBWAY_FLAG_GET);
+    case BATTLE_SUBWAY_TOOL_GET_PARTNER_INTRO_SEEN:
+        *retWork = BSubwayScoreData_SetFlag(score, BSUBWAY_SCORE_FLAG_PARTNER_INTRO_SEEN, BSUBWAY_FLAG_GET);
         break;
-    case BSUBWAY_TOOL_SET_PARTNER_INTRO_SEEN:
+    case BATTLE_SUBWAY_TOOL_SET_PARTNER_INTRO_SEEN:
         BSubwayScoreData_SetFlag(score, BSUBWAY_SCORE_FLAG_PARTNER_INTRO_SEEN, BSUBWAY_FLAG_SET);
         break;
-    case BSUBWAY_TOOL_START_TRAIN_EFFECT:
+    case BATTLE_SUBWAY_TOOL_START_TRAIN_EFFECT:
         FieldGimmickBSubway_StartTrainEffect(field, sTrainModelsByPlayMode[operand0], &sTrainEffectPositions[operand1]);
         break;
-    case BSUBWAY_TOOL_SET_TRAIN_ANIMATION:
-        FldeffBtrain_SetAnime(FieldGimmickBSubway_GetTrainEffect(field), operand0);
+    case BATTLE_SUBWAY_TOOL_SET_TRAIN_ANIMATION:
+        FieldEffectBtrain_SetAnim(FieldGimmickBSubway_GetTrainEffect(field), operand0);
         break;
-    case BSUBWAY_TOOL_SET_TRAIN_HIDDEN:
-        FldeffBtrain_SetHidden(FieldGimmickBSubway_GetTrainEffect(field), operand0);
+    case BATTLE_SUBWAY_TOOL_SET_TRAIN_HIDDEN:
+        FieldEffectBtrain_SetHidden(FieldGimmickBSubway_GetTrainEffect(field), operand0);
         break;
-    case BSUBWAY_TOOL_GET_SAVED_MODE:
-        *retWk = BSubwayPlayData_GetData(playData, BSUBWAY_PLAY_MODE, NULL);
+    case BATTLE_SUBWAY_TOOL_GET_SAVED_MODE:
+        *retWork = BSubwayPlayData_GetData(playData, BSUBWAY_PLAY_MODE, NULL);
         break;
-    case BSUBWAY_TOOL_IS_MULTI_MODE:
-        *retWk = FALSE;
+    case BATTLE_SUBWAY_TOOL_IS_MULTI_MODE:
+        *retWork = FALSE;
         switch (operand0) {
         case BSUBWAY_MODE_MULTI:
         case BSUBWAY_MODE_COMM_MULTI:
         case BSUBWAY_MODE_SUPER_MULTI:
         case BSUBWAY_MODE_SUPER_COMM_MULTI:
-            *retWk = TRUE;
+            *retWork = TRUE;
             break;
         }
         break;
-    case BSUBWAY_TOOL_SET_ACTOR_HEIGHT: {
+    case BATTLE_SUBWAY_TOOL_SET_ACTOR_HEIGHT: {
         fx32 y = operand1 << 16;
         VecFx32 pos;
 
@@ -490,339 +486,340 @@ BOOL Scrcmd_Bsubway_Tool(VM *vm, FieldScriptEnv *env) {
         if (actor != NULL) {
             CopyActorWPos(actor, &pos);
             pos.y = y;
-            SetActorWPosAll(actor, &pos, GetActorFaceDir(actor));
-            FldAct_SetHeightCalcDisabled(actor, TRUE);
+            SetActorWPositionAll(actor, &pos, GetActorFaceDir(actor));
+            FieldActor_SetHeightCalculationDisabled(actor, TRUE);
         }
         break;
     }
-    case BSUBWAY_TOOL_ENABLE_ACTOR_HEIGHT_CALC:
+    case BATTLE_SUBWAY_TOOL_ENABLE_ACTOR_HEIGHT_CALCULATION:
         actor = FindFieldActor(Field_GetActorSystem(field), operand0);
         if (actor != NULL) {
-            FldAct_SetHeightCalcDisabled(actor, FALSE);
+            FieldActor_SetHeightCalculationDisabled(actor, FALSE);
         }
         break;
-    case BSUBWAY_TOOL_HAS_ACTOR:
+    case BATTLE_SUBWAY_TOOL_HAS_ACTOR:
         actor = FindFieldActor(Field_GetActorSystem(field), operand0);
-        *retWk = FALSE;
+        *retWork = FALSE;
         if (actor != NULL) {
-            *retWk = TRUE;
+            *retWork = TRUE;
         }
         break;
-    case BSUBWAY_TOOL_GET_PASSENGER_MESSAGE:
+    case BATTLE_SUBWAY_TOOL_GET_PASSENGER_MESSAGE:
         actor = FindFieldActor(Field_GetActorSystem(field), operand0);
-        *retWk = 0;
+        *retWork = 0;
         if (actor != NULL) {
-            *retWk = BSubway_GetPassengerMessageId(actor);
+            *retWork = BSubway_GetPassengerMessageId(actor);
         }
         break;
-    case BSUBWAY_TOOL_GET_WIFI_RANK:
-        *retWk = BsubwayScr_UpdateStageRank(score, gsys, BSUBWAY_RANK_GET);
-        if ((s16)*retWk <= 0) {
-            *retWk = 1;
+    case BATTLE_SUBWAY_TOOL_GET_WIFI_RANK:
+        *retWork = BsubwayScr_UpdateStageRank(score, gsys, BSUBWAY_RANK_GET);
+        if ((s16)*retWork <= 0) {
+            *retWork = 1;
         }
         break;
-    case BSUBWAY_TOOL_PROMOTE_WIFI_RANK:
-        *retWk = BsubwayScr_UpdateStageRank(score, gsys, BSUBWAY_RANK_PROMOTE);
+    case BATTLE_SUBWAY_TOOL_PROMOTE_WIFI_RANK:
+        *retWork = BsubwayScr_UpdateStageRank(score, gsys, BSUBWAY_RANK_PROMOTE);
         break;
-    case BSUBWAY_TOOL_CHECK_WIFI_DEMOTION:
-        *retWk = BsubwayScr_UpdateStageRank(score, gsys, BSUBWAY_RANK_CHECK_DEMOTION);
+    case BATTLE_SUBWAY_TOOL_CHECK_WIFI_DEMOTION:
+        *retWork = BsubwayScr_UpdateStageRank(score, gsys, BSUBWAY_RANK_CHECK_DEMOTION);
         break;
-    case BSUBWAY_TOOL_GET_MODE_STAGE:
-        *retWk = BSubwayScoreData_GetStage(score, operand0);
+    case BATTLE_SUBWAY_TOOL_GET_MODE_STAGE:
+        *retWork = BSubwayScoreData_GetStage(score, operand0);
         break;
-    case BSUBWAY_TOOL_GET_PARTNER_OBJ_CODE:
-        *retWk = FieldPlayer_GetObjCodeByExState(
+    case BATTLE_SUBWAY_TOOL_GET_PARTNER_OBJ_CODE:
+        *retWork = FieldPlayer_GetObjCodeByExState(
             getTrainerGender(&GameData_GetPlayerState(gameData)->playerInfo) == GENDER_MALE ? 1 : 0, 0);
         break;
-    case BSUBWAY_TOOL_HAS_BATTLE_BOX: {
+    case BATTLE_SUBWAY_TOOL_HAS_BATTLE_BOX: {
         BattleBoxSave *battleBox = getBattleBox(save);
 
-        *retWk = FALSE;
+        *retWork = FALSE;
         if (BattleBoxSave_HasPkm(battleBox) == TRUE) {
-            *retWk = TRUE;
+            *retWork = TRUE;
         }
         break;
     }
     case 33:
-        *retWk = 0;
+        *retWork = 0;
         break;
-    case BSUBWAY_TOOL_START_FIXED_TRAIN_EFFECT:
+    case BATTLE_SUBWAY_TOOL_START_FIXED_TRAIN_EFFECT:
         FieldGimmickBSubway_StartTrainEffect(field, 7, sTrainEffectPositions);
         break;
-    case BSUBWAY_TOOL_SET_ACTOR_FACING:
+    case BATTLE_SUBWAY_TOOL_SET_ACTOR_FACING:
         actor = FindFieldActor(Field_GetActorSystem(field), operand0);
         if (actor != NULL) {
-            CheckSetActorFaceDir(actor, operand1);
+            CheckSetActorFaceDirection(actor, operand1);
         }
         break;
-    case BSUBWAY_TOOL_DISABLE_ACTOR_MOVEMENT:
+    case BATTLE_SUBWAY_TOOL_DISABLE_ACTOR_MOVEMENT:
         actor = FindFieldActor(Field_GetActorSystem(field), operand0);
         if (actor != NULL) {
             DisableActorMovement(actor);
         }
         break;
-    case BSUBWAY_TOOL_SHOW_WIFI_LEADER_MESSAGE:
+    case BATTLE_SUBWAY_TOOL_SHOW_WIFI_LEADER_MESSAGE:
         actor = FindFieldActor(Field_GetActorSystem(field), operand0);
         ScriptWork_CallEvent(work, EventBSubwayLeaderMsg_Create(gsys, GetActorUserParam(actor, 0), operand0));
         result = TRUE;
         break;
-    case BSUBWAY_TOOL_HAS_MODE_STAGE:
-        *retWk = BSubwayScoreData_HasStage(score, operand0);
+    case BATTLE_SUBWAY_TOOL_HAS_MODE_STAGE:
+        *retWork = BSubwayScoreData_HasStage(score, operand0);
         break;
-    case BSUBWAY_TOOL_HAS_PASSENGER_GIFT: {
+    case BATTLE_SUBWAY_TOOL_HAS_PASSENGER_GIFT: {
         u16 index;
 
         actor = FindFieldActor(Field_GetActorSystem(field), operand0);
         index = GetActorUserParam(actor, 0);
-        *retWk = FALSE;
-        if (BSubwayCmd_HasPassengerGift(bsw, index) == TRUE) {
-            *retWk = TRUE;
+        *retWork = FALSE;
+        if (BSubwayCommand_HasPassengerGift(bsw, index) == TRUE) {
+            *retWork = TRUE;
         }
         break;
     }
-    case BSUBWAY_TOOL_GET_PASSENGER_GIFT_PROMPT: {
+    case BATTLE_SUBWAY_TOOL_GET_PASSENGER_GIFT_PROMPT: {
         u16 beforeMessage, afterMessage, giftItem;
 
         actor = FindFieldActor(Field_GetActorSystem(field), operand0);
-        BSubwayCmd_GetPassengerGiftInfo(bsw, GetActorUserParam(actor, 0), &beforeMessage, &afterMessage, &giftItem);
-        *retWk = beforeMessage;
+        BSubwayCommand_GetPassengerGiftInfo(bsw, GetActorUserParam(actor, 0), &beforeMessage, &afterMessage, &giftItem);
+        *retWork = beforeMessage;
         break;
     }
-    case BSUBWAY_TOOL_GET_PASSENGER_GIFT_MESSAGE: {
+    case BATTLE_SUBWAY_TOOL_GET_PASSENGER_GIFT_MESSAGE: {
         u16 beforeMessage, afterMessage, giftItem;
 
         actor = FindFieldActor(Field_GetActorSystem(field), operand0);
-        BSubwayCmd_GetPassengerGiftInfo(bsw, GetActorUserParam(actor, 0), &beforeMessage, &afterMessage, &giftItem);
-        *retWk = afterMessage;
+        BSubwayCommand_GetPassengerGiftInfo(bsw, GetActorUserParam(actor, 0), &beforeMessage, &afterMessage, &giftItem);
+        *retWork = afterMessage;
         break;
     }
-    case BSUBWAY_TOOL_GET_PASSENGER_GIFT_ITEM: {
+    case BATTLE_SUBWAY_TOOL_GET_PASSENGER_GIFT_ITEM: {
         u16 beforeMessage, afterMessage, giftItem;
 
         actor = FindFieldActor(Field_GetActorSystem(field), operand0);
-        BSubwayCmd_GetPassengerGiftInfo(bsw, GetActorUserParam(actor, 0), &beforeMessage, &afterMessage, &giftItem);
-        *retWk = giftItem;
+        BSubwayCommand_GetPassengerGiftInfo(bsw, GetActorUserParam(actor, 0), &beforeMessage, &afterMessage, &giftItem);
+        *retWork = giftItem;
         break;
     }
-    case BSUBWAY_TOOL_GET_WIFI_LEADER_COUNT: {
+    case BATTLE_SUBWAY_TOOL_GET_WIFI_LEADER_COUNT: {
         BSubwayWifiLeader *list = BSubwayWifiData_AllocLeaders(data3A, HEAPID_GAMEEVENT);
 
-        *retWk = BSubwayWifiLeader_CountList(list);
+        *retWork = BSubwayWifiLeader_CountList(list);
         GFL_HeapFree(list);
         break;
     }
-    case BSUBWAY_TOOL_OPEN_YES_NO_MENU: {
+    case BATTLE_SUBWAY_TOOL_OPEN_YES_NO_MENU: {
         BOOL cursorRow = FALSE;
 
         if (operand0 == TRUE) {
             cursorRow = TRUE;
         }
-        ScriptWork_CallEvent(work, EventBSubwayMsgWindow_Create(gsys, env, retWk, cursorRow));
+        ScriptWork_CallEvent(work, EventBSubwayMessageWindow_Create(gsys, env, retWork, cursorRow));
         result = TRUE;
         break;
     }
-    case BSUBWAY_TOOL_WARP_TO_ZONE_MODE: {
+    case BATTLE_SUBWAY_TOOL_WARP_TO_ZONE_MODE: {
         ZoneSpawnInfo spawn;
         u16 index = BSubway_GetZonePlayMode(field);
         const VecFx32 *pos = &sWarpPositions[index];
 
         CreateZoneChangeData(&spawn, sWarpZones[index], WARP_DIR_RIGHT, pos->x, pos->y, pos->z);
         GameData_SetNextZone(gameData, &spawn);
-        EventWork_FlagSet(eventWork, FLAG_BSUBWAY_ON_TRAIN);
+        EventWork_FlagSet(eventWork, FLAG_BATTLE_SUBWAY_ON_TRAIN);
         break;
     }
-    case BSUBWAY_TOOL_SET_WIFI_RESULTS_PENDING:
+    case BATTLE_SUBWAY_TOOL_SET_WIFI_RESULTS_PENDING:
         if (operand0 == 0) {
             BSubwayScoreData_SetFlag(score, BSUBWAY_SCORE_FLAG_WIFI_RESULTS_PENDING, BSUBWAY_FLAG_RESET);
         } else {
             BSubwayScoreData_SetFlag(score, BSUBWAY_SCORE_FLAG_WIFI_RESULTS_PENDING, BSUBWAY_FLAG_SET);
         }
         break;
-    case BSUBWAY_TOOL_GET_WIFI_RESULTS_PENDING:
-        *retWk = BSubwayScoreData_SetFlag(score, BSUBWAY_SCORE_FLAG_WIFI_RESULTS_PENDING, BSUBWAY_FLAG_GET);
+    case BATTLE_SUBWAY_TOOL_GET_WIFI_RESULTS_PENDING:
+        *retWork = BSubwayScoreData_SetFlag(score, BSUBWAY_SCORE_FLAG_WIFI_RESULTS_PENDING, BSUBWAY_FLAG_GET);
         break;
-    case BSUBWAY_TOOL_UPLOAD_WIFI_RESULTS:
+    case BATTLE_SUBWAY_TOOL_UPLOAD_WIFI_RESULTS:
         args.mode = WIFI_BSUBWAY_MODE_UPLOAD;
-        args.result = retWk;
-        ScriptWork_CallEvent(work, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_WIFI_BSUBWAY,
+        args.result = retWork;
+        ScriptWork_CallEvent(work, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_WIFI_BATTLE_SUBWAY,
                                                                    EventWifiBSubway_CreateFromArgs, &args));
         result = TRUE;
         break;
-    case BSUBWAY_TOOL_DOWNLOAD_WIFI_TRAIN:
+    case BATTLE_SUBWAY_TOOL_DOWNLOAD_WIFI_TRAIN:
         result = TRUE;
         args.mode = WIFI_BSUBWAY_MODE_DOWNLOAD_TRAIN;
-        args.result = retWk;
-        ScriptWork_CallEvent(work, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_WIFI_BSUBWAY,
+        args.result = retWork;
+        ScriptWork_CallEvent(work, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_WIFI_BATTLE_SUBWAY,
                                                                    EventWifiBSubway_CreateFromArgs, &args));
         break;
-    case BSUBWAY_TOOL_DOWNLOAD_WIFI_LEADERS:
+    case BATTLE_SUBWAY_TOOL_DOWNLOAD_WIFI_LEADERS:
         args.mode = WIFI_BSUBWAY_MODE_DOWNLOAD_LEADERS;
-        args.result = retWk;
-        ScriptWork_CallEvent(work, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_WIFI_BSUBWAY,
+        args.result = retWork;
+        ScriptWork_CallEvent(work, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_WIFI_BATTLE_SUBWAY,
                                                                    EventWifiBSubway_CreateFromArgs, &args));
         result = TRUE;
         break;
-    case BSUBWAY_TOOL_GET_DOWNLOADED_TRAIN_RANK:
-        *retWk = BSubwayWifiData_GetPlayerRank(data3A);
+    case BATTLE_SUBWAY_TOOL_GET_DOWNLOADED_TRAIN_RANK:
+        *retWork = BSubwayWifiData_GetPlayerRank(data3A);
         break;
-    case BSUBWAY_TOOL_HAS_WIFI_TRAIN:
-        *retWk = BSubwayWifiData_HasPlayers(data3A);
+    case BATTLE_SUBWAY_TOOL_HAS_WIFI_TRAIN:
+        *retWork = BSubwayWifiData_HasPlayers(data3A);
         break;
-    case BSUBWAY_TOOL_SET_WIFI_RANKED_CHALLENGE: {
+    case BATTLE_SUBWAY_TOOL_SET_WIFI_RANKED_CHALLENGE: {
         u8 value = operand0;
 
         BSubwayPlayData_SetData(playData, BSUBWAY_PLAY_WIFI_RANKED_CHALLENGE, &value);
         break;
     }
-    case BSUBWAY_TOOL_GET_WIFI_RANKED_CHALLENGE:
-        *retWk = BSubwayPlayData_GetData(playData, BSUBWAY_PLAY_WIFI_RANKED_CHALLENGE, NULL);
+    case BATTLE_SUBWAY_TOOL_GET_WIFI_RANKED_CHALLENGE:
+        *retWork = BSubwayPlayData_GetData(playData, BSUBWAY_PLAY_WIFI_RANKED_CHALLENGE, NULL);
         break;
-    case BSUBWAY_TOOL_HAS_WIFI_LEADERS:
-        *retWk = BSubwayWifiData_HasLeaders(data3A);
+    case BATTLE_SUBWAY_TOOL_HAS_WIFI_LEADERS:
+        *retWork = BSubwayWifiData_HasLeaders(data3A);
         break;
-    case BSUBWAY_TOOL_SHOW_RECORDS:
+    case BATTLE_SUBWAY_TOOL_SHOW_RECORDS:
         ScriptWork_CallEvent(work, EventBSubwayRecords_Create(gsys));
         result = TRUE;
         break;
-    case BSUBWAY_TOOL_GET_WIFI_LEADER_RANK:
-        *retWk = BSubwayWifiData_GetLeaderRank(data3A);
+    case BATTLE_SUBWAY_TOOL_GET_WIFI_LEADER_RANK:
+        *retWork = BSubwayWifiData_GetLeaderRank(data3A);
         break;
-    case BSUBWAY_TOOL_GET_WIFI_LEADER_ROOM:
-        *retWk = BSubwayWifiData_GetLeaderRoom(data3A);
+    case BATTLE_SUBWAY_TOOL_GET_WIFI_LEADER_ROOM:
+        *retWork = BSubwayWifiData_GetLeaderRoom(data3A);
         break;
     case 200:
-        *retWk = 0;
+        *retWork = 0;
         break;
     case 203:
-        *retWk = 0;
+        *retWork = 0;
         break;
-    case BSUBWAY_TOOL_WARP_TO_SAVED_MODE:
+    case BATTLE_SUBWAY_TOOL_WARP_TO_SAVED_MODE:
         if (mode < BSUBWAY_SCORE_MODE_MAX) {
             ZoneSpawnInfo spawn;
             const VecFx32 *pos = &sWarpPositions[mode];
 
             CreateZoneChangeData(&spawn, sWarpZones[mode], WARP_DIR_RIGHT, pos->x, pos->y, pos->z);
             GameData_SetNextZone(gameData, &spawn);
-            EventWork_FlagSet(eventWork, FLAG_BSUBWAY_ON_TRAIN);
+            EventWork_FlagSet(eventWork, FLAG_BATTLE_SUBWAY_ON_TRAIN);
         }
         break;
-    case BSUBWAY_TOOL_SELECT_MEMBERS: {
+    case BATTLE_SUBWAY_TOOL_SELECT_MEMBERS: {
         u8 value = BSubwayPlayData_GetData(playData, BSUBWAY_PLAY_USE_BATTLE_BOX, NULL);
 
         ScriptWork_CallEvent(work, EventBSubwayPokeSelect_Create(bsw, gsys, value));
         result = TRUE;
         break;
     }
-    case BSUBWAY_TOOL_SET_SELECTED_MEMBERS:
-        *retWk = BsubwayScr_SetSelectedMembers(bsw, gsys);
+    case BATTLE_SUBWAY_TOOL_SET_SELECTED_MEMBERS:
+        *retWork = BsubwayScr_SetSelectedMembers(bsw, gsys);
         break;
     case 302:
-        *retWk = 0;
+        *retWork = 0;
         break;
-    case BSUBWAY_TOOL_IS_WIN_MAX:
+    case BATTLE_SUBWAY_TOOL_IS_WIN_MAX:
         if (BsubwayScr_IsWinMax(bsw) == TRUE) {
-            *retWk = 1;
+            *retWork = 1;
         } else {
-            *retWk = 0;
+            *retWork = 0;
         }
         break;
-    case BSUBWAY_TOOL_SET_LOSS_SCORE:
+    case BATTLE_SUBWAY_TOOL_SET_LOSS_SCORE:
         BsubwayScr_SetLoseScore(gsys, bsw);
         break;
-    case BSUBWAY_TOOL_SET_CLEAR_SCORE:
+    case BATTLE_SUBWAY_TOOL_SET_CLEAR_SCORE:
         BsubwayScr_SetClearScore(bsw, gsys);
         break;
-    case BSUBWAY_TOOL_SAVE_REST_PLAY:
+    case BATTLE_SUBWAY_TOOL_SAVE_REST_PLAY:
         BsubwayScr_SaveRestPlayData(bsw);
         break;
-    case BSUBWAY_TOOL_CREATE_ROUND_TRAINERS:
+    case BATTLE_SUBWAY_TOOL_CREATE_ROUND_TRAINERS:
         BsubwayScr_CreateRoundTrainers(bsw);
         break;
-    case BSUBWAY_TOOL_GET_TRAINER_OBJ_CODE:
-        *retWk = BsubwayScr_GetTrainerObjCode(bsw, operand0);
+    case BATTLE_SUBWAY_TOOL_GET_TRAINER_OBJ_CODE:
+        *retWork = BsubwayScr_GetTrainerObjCode(bsw, operand0);
         break;
-    case BSUBWAY_TOOL_START_BATTLE:
+    case BATTLE_SUBWAY_TOOL_START_BATTLE:
         ScriptWork_CallEvent(work, EventBSubwayBattle_Create(bsw, gsys, field));
         result = TRUE;
         break;
-    case BSUBWAY_TOOL_GET_CURRENT_MODE:
-        *retWk = bsw->playMode;
+    case BATTLE_SUBWAY_TOOL_GET_CURRENT_MODE:
+        *retWork = bsw->playMode;
         break;
-    case BSUBWAY_TOOL_SET_FIXED_REWARD:
+    case BATTLE_SUBWAY_TOOL_SET_FIXED_REWARD:
         bsw->fixedReward = operand0;
         break;
-    case BSUBWAY_TOOL_GET_FIXED_REWARD:
-        *retWk = bsw->fixedReward;
+    case BATTLE_SUBWAY_TOOL_GET_FIXED_REWARD:
+        *retWork = bsw->fixedReward;
         break;
-    case BSUBWAY_TOOL_ADD_BATTLE_POINTS:
-        *retWk = BsubwayScr_AddBattlePoints(bsw);
+    case BATTLE_SUBWAY_TOOL_ADD_BATTLE_POINTS:
+        *retWork = BsubwayScr_AddBattlePoints(bsw);
         break;
-    case BSUBWAY_TOOL_SET_PARTNER_INDEX:
+    case BATTLE_SUBWAY_TOOL_SET_PARTNER_INDEX:
         bsw->partnerIndex = operand0;
         break;
-    case BSUBWAY_TOOL_GET_PARTNER_INDEX:
-        *retWk = bsw->partnerIndex;
+    case BATTLE_SUBWAY_TOOL_GET_PARTNER_INDEX:
+        *retWork = bsw->partnerIndex;
         break;
-    case BSUBWAY_TOOL_DRAW_TRAINERS:
+    case BATTLE_SUBWAY_TOOL_DRAW_TRAINERS:
         BsubwayScr_DrawTrainerNos(bsw);
         break;
-    case BSUBWAY_TOOL_GET_MEMBER_SLOT:
-        *retWk = bsw->memberSlots[operand0];
+    case BATTLE_SUBWAY_TOOL_GET_MEMBER_SLOT:
+        *retWork = bsw->memberSlots[operand0];
         break;
-    case BSUBWAY_TOOL_CLEAR_RECEIVE_BUFFER:
+    case BATTLE_SUBWAY_TOOL_CLEAR_RECEIVE_BUFFER:
         bsw->recvCount = 0;
         MI_CpuFill8(bsw->recvBuf, 0, sizeof(bsw->recvBuf));
         break;
-    case BSUBWAY_TOOL_SHOW_TRAINER_MESSAGE_TOP_RIGHT:
-        ScriptWork_CallEvent(work, EventBSubwayTrainerMsg_Create(bsw, gsys, operand0, operand1, MSG_WIN_POS_TOP_RIGHT));
+    case BATTLE_SUBWAY_TOOL_SHOW_TRAINER_MESSAGE_TOP_RIGHT:
+        ScriptWork_CallEvent(
+            work, EventBSubwayTrainerMsg_Create(bsw, gsys, operand0, operand1, MESSAGE_WINDOW_POSITION_TOP_RIGHT));
         result = TRUE;
         break;
-    case BSUBWAY_TOOL_SAVE_MEMBERS:
+    case BATTLE_SUBWAY_TOOL_SAVE_MEMBERS:
         BsubwayScr_SavePlayDataMembers(bsw);
         break;
-    case BSUBWAY_TOOL_LOAD_MEMBERS:
+    case BATTLE_SUBWAY_TOOL_LOAD_MEMBERS:
         BsubwayScr_LoadMembers(bsw, gsys);
         break;
-    case BSUBWAY_TOOL_SET_USE_BATTLE_BOX: {
+    case BATTLE_SUBWAY_TOOL_SET_USE_BATTLE_BOX: {
         u8 value = operand0;
 
         BSubwayPlayData_SetData(playData, BSUBWAY_PLAY_USE_BATTLE_BOX, &value);
         break;
     }
-    case BSUBWAY_TOOL_CHANGE_COMM_MULTI_MODE:
+    case BATTLE_SUBWAY_TOOL_CHANGE_COMM_MULTI_MODE:
         BsubwayScr_ChangeCommMultiMode(bsw);
         break;
-    case BSUBWAY_TOOL_IS_SUPER_MODE:
+    case BATTLE_SUBWAY_TOOL_IS_SUPER_MODE:
         if (mode == BSUBWAY_MODE_SUPER_SINGLE || mode == BSUBWAY_MODE_SUPER_DOUBLE ||
             mode == BSUBWAY_MODE_SUPER_MULTI || mode == BSUBWAY_MODE_SUPER_COMM_MULTI) {
-            *retWk = 1;
+            *retWork = 1;
         } else {
-            *retWk = 0;
+            *retWork = 0;
         }
         break;
-    case BSUBWAY_TOOL_PLACE_PASSENGERS:
+    case BATTLE_SUBWAY_TOOL_PLACE_PASSENGERS:
         BSubway_PlacePassengers(bsw, gameData, Field_GetActorSystem(field), field);
         break;
-    case BSUBWAY_TOOL_SET_RETURN_SYNC_REQUIRED:
+    case BATTLE_SUBWAY_TOOL_SET_RETURN_SYNC_REQUIRED:
         bsw->returnSyncRequired = operand0;
         break;
-    case BSUBWAY_TOOL_GET_RETURN_SYNC_REQUIRED:
-        *retWk = bsw->returnSyncRequired;
+    case BATTLE_SUBWAY_TOOL_GET_RETURN_SYNC_REQUIRED:
+        *retWork = bsw->returnSyncRequired;
         break;
-    case BSUBWAY_TOOL_IS_BATTLE_WON:
+    case BATTLE_SUBWAY_TOOL_IS_BATTLE_WON:
         if (bsw->btlSetup == NULL) {
-            *retWk = 0;
+            *retWork = 0;
         } else if (bsw->btlSetup->result == BTL_RESULT_VICTORY) {
-            *retWk = 1;
+            *retWork = 1;
         } else {
-            *retWk = 0;
+            *retWork = 0;
         }
         break;
-    case BSUBWAY_TOOL_CLEAR_BATTLE_STATE:
+    case BATTLE_SUBWAY_TOOL_CLEAR_BATTLE_STATE:
         BsubwayScr_ClearStateBits(bsw, gsys);
         break;
     // Fades in the switches for the train's cars
-    case BSUBWAY_TOOL_SHOW_CAR_SWITCHES: {
+    case BATTLE_SUBWAY_TOOL_SHOW_CAR_SWITCHES: {
         ISSSwitchIndex i = 0;
         u16 count = BSubwayPlayData_GetRound(playData);
         ISSSwitchSys *switchSys;
@@ -838,27 +835,27 @@ BOOL Scrcmd_Bsubway_Tool(VM *vm, FieldScriptEnv *env) {
         }
         break;
     }
-    case BSUBWAY_TOOL_CREATE_PARTNERS:
+    case BATTLE_SUBWAY_TOOL_CREATE_PARTNERS:
         BsubwayScr_CreatePartners(
             bsw, getTrainerGender(&GameData_GetPlayerState(gameData)->playerInfo) == GENDER_MALE ? 1 : 0);
         break;
-    case BSUBWAY_TOOL_GET_MEMBER_SPECIES:
-        *retWk = bsw->memberSpecies[operand0];
+    case BATTLE_SUBWAY_TOOL_GET_MEMBER_SPECIES:
+        *retWork = bsw->memberSpecies[operand0];
         break;
-    case BSUBWAY_TOOL_SET_USE_EXISTING_NET:
+    case BATTLE_SUBWAY_TOOL_SET_USE_EXISTING_NET:
         bsw->useExistingNet = operand0;
         break;
-    case BSUBWAY_TOOL_GET_USE_EXISTING_NET:
-        *retWk = bsw->useExistingNet;
+    case BATTLE_SUBWAY_TOOL_GET_USE_EXISTING_NET:
+        *retWork = bsw->useExistingNet;
         break;
-    case BSUBWAY_TOOL_CAN_PARTY_ENTER: {
+    case BATTLE_SUBWAY_TOOL_CAN_PARTY_ENTER: {
         PokeParty *party = NULL;
         u32 useBattleBox;
         Regulation *regulation;
         PokeParty *checked;
         u32 check;
 
-        *retWk = 0;
+        *retWork = 0;
         useBattleBox = BSubwayPlayData_GetData(playData, BSUBWAY_PLAY_USE_BATTLE_BOX, NULL);
         regulation = PokeRegulation_LoadNew(BSubway_GetModeRegulation(mode), HEAPID_GAMEEVENT);
         if (useBattleBox == TRUE) {
@@ -873,58 +870,58 @@ BOOL Scrcmd_Bsubway_Tool(VM *vm, FieldScriptEnv *env) {
             GFL_HeapFree(party);
         }
         if (check <= REGULATION_RESULT_LEVEL_TOTAL) {
-            *retWk = 1;
+            *retWork = 1;
         }
         break;
     }
-    case BSUBWAY_TOOL_LOAD_BATTLE_BOX_COPY:
+    case BATTLE_SUBWAY_TOOL_LOAD_BATTLE_BOX_COPY:
         BsubwayScr_LoadPartyCopy(bsw);
         break;
-    case BSUBWAY_TOOL_GET_REGULATION:
-        *retWk = BSubway_GetModeRegulation(mode);
+    case BATTLE_SUBWAY_TOOL_GET_REGULATION:
+        *retWork = BSubway_GetModeRegulation(mode);
         break;
-    case BSUBWAY_TOOL_GET_MEMBER_COUNT:
-        *retWk = BsubwayScr_GetMemberNum(mode);
+    case BATTLE_SUBWAY_TOOL_GET_MEMBER_COUNT:
+        *retWork = BsubwayScr_GetMemberNum(mode);
         break;
-    case BSUBWAY_TOOL_CHECK_VIDEO_SLOT: {
+    case BATTLE_SUBWAY_TOOL_CHECK_VIDEO_SLOT: {
         u32 buffer;
 
-        if (bsw->videoState == BSUBWAY_VIDEO_UNCHECKED) {
-            bsw->videoState = BSUBWAY_VIDEO_EMPTY;
+        if (bsw->videoState == BATTLE_SUBWAY_VIDEO_UNCHECKED) {
+            bsw->videoState = BATTLE_SUBWAY_VIDEO_EMPTY;
             if (BattleRec_IsSlotValid(save, 4, &buffer, 0) == 1) {
-                bsw->videoState = BSUBWAY_VIDEO_PRESENT;
+                bsw->videoState = BATTLE_SUBWAY_VIDEO_PRESENT;
             }
         }
         break;
     }
-    case BSUBWAY_TOOL_HAS_VIDEO_SLOT:
-        if (bsw->videoState == BSUBWAY_VIDEO_EMPTY) {
-            *retWk = 0;
+    case BATTLE_SUBWAY_TOOL_HAS_VIDEO_SLOT:
+        if (bsw->videoState == BATTLE_SUBWAY_VIDEO_EMPTY) {
+            *retWork = 0;
         } else {
-            *retWk = 1;
+            *retWork = 1;
         }
         break;
-    case BSUBWAY_TOOL_STORE_BATTLE_VIDEO:
+    case BATTLE_SUBWAY_TOOL_STORE_BATTLE_VIDEO:
         BattleRec_LoadToolOverlay();
         BattleRecTool_StoreSetup(bsw->btlSetup);
         BattleRec_UnloadToolOverlay();
         break;
-    case BSUBWAY_TOOL_SAVE_BATTLE_VIDEO:
+    case BATTLE_SUBWAY_TOOL_SAVE_BATTLE_VIDEO:
         bsw->videoSeq = 0;
         bsw->videoSaveSeq = 0;
         bsw->videoCounter = operand0;
-        VM_SetNativeCallback(vm, ScriptNative_BSubwayBattleRecSaveWait);
-        bsw->videoState = BSUBWAY_VIDEO_PRESENT;
+        VM_SetNativeCallback(vm, ScriptNative_BSubwayBattleRecordSaveWait);
+        bsw->videoState = BATTLE_SUBWAY_VIDEO_PRESENT;
         result = TRUE;
         break;
-    case BSUBWAY_TOOL_FREE_BATTLE_SETUP:
+    case BATTLE_SUBWAY_TOOL_FREE_BATTLE_SETUP:
         if (bsw->btlSetup != NULL) {
             freeVSPlayerBlkClearPtr();
             BtlSetup_Free(bsw->btlSetup);
             bsw->btlSetup = NULL;
         }
         break;
-    case BSUBWAY_TOOL_SHOW_VIDEO_SAVE_SCREEN:
+    case BATTLE_SUBWAY_TOOL_SHOW_VIDEO_SAVE_SCREEN:
         MI_CpuFill8(&bsw->ov306Param, 0, sizeof(bsw->ov306Param));
         bsw->ov306Param.gameData = gameData;
         bsw->ov306Param.compatible = 1;
@@ -932,22 +929,22 @@ BOOL Scrcmd_Bsubway_Tool(VM *vm, FieldScriptEnv *env) {
         bsw->ov306Param.recorded = 1;
         bsw->ov306Param.mode = sVideoModesByPlayMode[mode];
         bsw->ov306Param.counter = BsubwayScr_GetWinCount(bsw);
-        if (bsw->ov306Param.counter > BSUBWAY_COUNT_MAX) {
-            bsw->ov306Param.counter = BSUBWAY_COUNT_MAX;
+        if (bsw->ov306Param.counter > BATTLE_SUBWAY_COUNT_MAX) {
+            bsw->ov306Param.counter = BATTLE_SUBWAY_COUNT_MAX;
         }
         ScriptWork_CallEvent(work, EventFieldSubprocessTransition_CreateWithCallback(gsys, field, OVERLAY_ID(306),
                                                                                      &BtlRecSelProcFunctions,
                                                                                      &bsw->ov306Param, NULL, NULL));
         result = TRUE;
         break;
-    case BSUBWAY_TOOL_RESET_MODE_STAGE:
+    case BATTLE_SUBWAY_TOOL_RESET_MODE_STAGE:
         BSubwayPlayData_ResetRound(playData);
         BSubwayScoreData_ResetStage(score, mode);
         break;
-    case BSUBWAY_TOOL_STOP_TRAIN_SHAKE:
+    case BATTLE_SUBWAY_TOOL_STOP_TRAIN_SHAKE:
         FieldGimmickBSubway_StopShake(field);
         break;
-    case BSUBWAY_TOOL_GET_CURRENT_TRAINER: {
+    case BATTLE_SUBWAY_TOOL_GET_CURRENT_TRAINER: {
         u16 index = BSubwayPlayData_GetRound(playData);
 
         switch (mode) {
@@ -955,20 +952,20 @@ BOOL Scrcmd_Bsubway_Tool(VM *vm, FieldScriptEnv *env) {
         case BSUBWAY_MODE_COMM_MULTI:
         case BSUBWAY_MODE_SUPER_MULTI:
         case BSUBWAY_MODE_SUPER_COMM_MULTI:
-            *retWk = bsw->trainerNos[operand0 + index * 2];
+            *retWork = bsw->trainerNos[operand0 + index * 2];
             break;
         default:
-            *retWk = bsw->trainerNos[index];
+            *retWork = bsw->trainerNos[index];
             break;
         }
         break;
     }
-    case BSUBWAY_TOOL_SHOW_TRAINER_MESSAGE_BOTTOM_RIGHT:
-        ScriptWork_CallEvent(work,
-                             EventBSubwayTrainerMsg_Create(bsw, gsys, operand0, operand1, MSG_WIN_POS_BOTTOM_RIGHT));
+    case BATTLE_SUBWAY_TOOL_SHOW_TRAINER_MESSAGE_BOTTOM_RIGHT:
+        ScriptWork_CallEvent(
+            work, EventBSubwayTrainerMsg_Create(bsw, gsys, operand0, operand1, MESSAGE_WINDOW_POSITION_BOTTOM_RIGHT));
         result = TRUE;
         break;
-    case BSUBWAY_TOOL_ADD_WIFI_BATTLE_RECORD:
+    case BATTLE_SUBWAY_TOOL_ADD_WIFI_BATTLE_RECORD:
         if (bsw->btlSetup != NULL) {
             u8 a = bsw->btlSetup->turnCount;
             u8 b = bsw->btlSetup->playerFaintedCount;
@@ -991,83 +988,83 @@ BOOL Scrcmd_Bsubway_Tool(VM *vm, FieldScriptEnv *env) {
             BSubwayPlayData_AddWifiRecord(playData, b, a, maxHpSum - hpSum);
         }
         break;
-    case BSUBWAY_TOOL_SET_VIDEO_SAVE_DISABLED:
+    case BATTLE_SUBWAY_TOOL_SET_VIDEO_SAVE_DISABLED:
         bsw->videoSaveDisabled = operand0;
         break;
-    case BSUBWAY_TOOL_GET_VIDEO_SAVE_DISABLED:
-        *retWk = bsw->videoSaveDisabled;
+    case BATTLE_SUBWAY_TOOL_GET_VIDEO_SAVE_DISABLED:
+        *retWork = bsw->videoSaveDisabled;
         break;
-    case BSUBWAY_TOOL_GET_USE_BATTLE_BOX:
-        *retWk = BSubwayPlayData_GetData(playData, BSUBWAY_PLAY_USE_BATTLE_BOX, NULL);
+    case BATTLE_SUBWAY_TOOL_GET_USE_BATTLE_BOX:
+        *retWork = BSubwayPlayData_GetData(playData, BSUBWAY_PLAY_USE_BATTLE_BOX, NULL);
         break;
-    case BSUBWAY_TOOL_ADVANCE_ROUND:
+    case BATTLE_SUBWAY_TOOL_ADVANCE_ROUND:
         BSubwayPlayData_IncRound(playData);
         BsubwayScr_IncWinCount(bsw);
-        *retWk = BsubwayScr_GetWinCount(bsw);
-        if (*retWk > BSUBWAY_COUNT_MAX) {
-            *retWk = BSUBWAY_COUNT_MAX;
+        *retWork = BsubwayScr_GetWinCount(bsw);
+        if (*retWork > BATTLE_SUBWAY_COUNT_MAX) {
+            *retWork = BATTLE_SUBWAY_COUNT_MAX;
         }
         break;
-    case BSUBWAY_TOOL_GET_WIN_COUNT:
-        *retWk = BsubwayScr_GetWinCount(bsw);
-        if (*retWk > BSUBWAY_COUNT_MAX) {
-            *retWk = BSUBWAY_COUNT_MAX;
+    case BATTLE_SUBWAY_TOOL_GET_WIN_COUNT:
+        *retWork = BsubwayScr_GetWinCount(bsw);
+        if (*retWork > BATTLE_SUBWAY_COUNT_MAX) {
+            *retWork = BATTLE_SUBWAY_COUNT_MAX;
         }
         break;
-    case BSUBWAY_TOOL_START_MODE_STAGE:
+    case BATTLE_SUBWAY_TOOL_START_MODE_STAGE:
         if (BSubwayScoreData_HasStage(score, mode) == 0) {
             BSubwayScoreData_StartStage(score, mode);
             BSubwayPlayData_ResetRound(playData);
             BsubwayScr_ClearWinCount(bsw);
         }
         break;
-    case BSUBWAY_TOOL_START_COMM:
+    case BATTLE_SUBWAY_TOOL_START_COMM:
         if (bsw->useExistingNet == TRUE) {
             BSubwayComm_AddCommands(bsw);
         } else {
             BSubwayComm_InitNet(bsw);
         }
         break;
-    case BSUBWAY_TOOL_END_COMM:
+    case BATTLE_SUBWAY_TOOL_END_COMM:
         ScriptWork_CallEvent(work, EventBSubwayCommEnd_Create(gsys, bsw));
         result = TRUE;
         break;
-    case BSUBWAY_TOOL_WAIT_COMM_TIMING:
+    case BATTLE_SUBWAY_TOOL_WAIT_COMM_TIMING:
         bsw->timing = operand0;
-        bsw->resultVarId = retWkId;
+        bsw->resultVarId = retWorkId;
         BSubwayComm_SendTiming(bsw->timing);
         VM_SetNativeCallback(vm, ScriptNative_BSubwayTimingWait);
         result = TRUE;
         break;
-    case BSUBWAY_TOOL_OPEN_PARENT_ENTRY_MENU:
-        bsw->resultVar = retWk;
+    case BATTLE_SUBWAY_TOOL_OPEN_PARENT_ENTRY_MENU:
+        bsw->resultVar = retWork;
         bsw->entryMenu = CommEntryMenu_Create(GetGameDataPlayerInfo(gameData), field, 2, 2, HEAPID_GAMEEVENT,
                                               COMM_ENTRY_MENU_LEADER, COMM_ENTRY_MENU_BATTLE_SUBWAY, NULL);
         VM_SetNativeCallback(vm, ScriptNative_BSubwayParentEntryMenuWait);
         result = TRUE;
         break;
-    case BSUBWAY_TOOL_OPEN_CHILD_ENTRY_MENU:
-        bsw->resultVar = retWk;
+    case BATTLE_SUBWAY_TOOL_OPEN_CHILD_ENTRY_MENU:
+        bsw->resultVar = retWork;
         bsw->entryMenu = CommEntryMenu_Create(GetGameDataPlayerInfo(gameData), field, 2, 2, HEAPID_GAMEEVENT,
                                               COMM_ENTRY_MENU_SELECT_LEADER, COMM_ENTRY_MENU_BATTLE_SUBWAY, NULL);
         result = TRUE;
         VM_SetNativeCallback(vm, ScriptNative_BSubwayChildEntryMenuWait);
         break;
-    case BSUBWAY_TOOL_SEND_COMM_DATA:
+    case BATTLE_SUBWAY_TOOL_SEND_COMM_DATA:
         BSubwayComm_SetSendData(bsw, operand0, operand1);
         VM_SetNativeCallback(vm, ScriptNative_BSubwaySendWait);
         result = TRUE;
         break;
-    case BSUBWAY_TOOL_WAIT_COMM_DATA:
+    case BATTLE_SUBWAY_TOOL_WAIT_COMM_DATA:
         BSubwayComm_SetRecvMode(bsw, operand0);
-        bsw->resultVarId = retWkId;
+        bsw->resultVarId = retWorkId;
         VM_SetNativeCallback(vm, ScriptNative_BSubwayRecvWait);
         result = TRUE;
         break;
-    case BSUBWAY_TOOL_GET_NET_ID:
-        *retWk = NetSystem_GetNetId();
+    case BATTLE_SUBWAY_TOOL_GET_NET_ID:
+        *retWork = NetSystem_GetNetId();
         break;
-    case BSUBWAY_TOOL_START_IRC_MATCH:
+    case BATTLE_SUBWAY_TOOL_START_IRC_MATCH:
         MI_CpuFill8(&bsw->ircMatchParam, 0, sizeof(bsw->ircMatchParam));
         bsw->ircMatchParam.gameData = gameData;
         bsw->ircMatchParam.result = IRCBATTLEMATCH_MODE_BSUBWAY;
@@ -1076,51 +1073,51 @@ BOOL Scrcmd_Bsubway_Tool(VM *vm, FieldScriptEnv *env) {
                                        &bsw->ircMatchParam, NULL, NULL));
         result = TRUE;
         break;
-    case BSUBWAY_TOOL_GET_IRC_MATCH_RESULT:
+    case BATTLE_SUBWAY_TOOL_GET_IRC_MATCH_RESULT:
         switch (bsw->ircMatchParam.result) {
         case IRCBATTLEMATCH_MODE_BSUBWAY:
-            *retWk = BSUBWAY_IRC_MATCH_READY;
+            *retWork = BATTLE_SUBWAY_IRC_MATCH_READY;
             break;
         case IRCBATTLEMATCH_RESULT_QUIT:
-            *retWk = BSUBWAY_IRC_MATCH_QUIT;
+            *retWork = BATTLE_SUBWAY_IRC_MATCH_QUIT;
             break;
         case IRCBATTLEMATCH_RESULT_BACK:
-            *retWk = BSUBWAY_IRC_MATCH_BACK;
+            *retWork = BATTLE_SUBWAY_IRC_MATCH_BACK;
             break;
         default:
-            *retWk = BSUBWAY_IRC_MATCH_QUIT;
+            *retWork = BATTLE_SUBWAY_IRC_MATCH_QUIT;
             break;
         }
         break;
-    case BSUBWAY_TOOL_ADD_MET_PARTNER:
+    case BATTLE_SUBWAY_TOOL_ADD_MET_PARTNER:
         Misc_AddMetTrainer(getHollow_RivalData(save), bsw->partner.id);
         break;
-    case BSUBWAY_TOOL_GET_NET_PLAYER_0_OBJ_CODE:
-        *retWk = NetSystem_GetNetId() == FALSE
-                     ? FieldPlayer_GetObjCodeByForme(FieldPlayer_GetSex(Field_GetPlayer(field)), 0)
-                     : BSubway_GetPlayerObjCode(&bsw->partner);
+    case BATTLE_SUBWAY_TOOL_GET_NET_PLAYER_0_OBJ_CODE:
+        *retWork = NetSystem_GetNetId() == FALSE
+                       ? FieldPlayer_GetObjCodeByForme(FieldPlayer_GetSex(Field_GetPlayer(field)), 0)
+                       : BSubway_GetPlayerObjCode(&bsw->partner);
         break;
-    case BSUBWAY_TOOL_GET_NET_PLAYER_1_OBJ_CODE:
-        *retWk = NetSystem_GetNetId() == FALSE
-                     ? BSubway_GetPlayerObjCode(&bsw->partner)
-                     : FieldPlayer_GetObjCodeByForme(FieldPlayer_GetSex(Field_GetPlayer(field)), 0);
+    case BATTLE_SUBWAY_TOOL_GET_NET_PLAYER_1_OBJ_CODE:
+        *retWork = NetSystem_GetNetId() == FALSE
+                       ? BSubway_GetPlayerObjCode(&bsw->partner)
+                       : FieldPlayer_GetObjCodeByForme(FieldPlayer_GetSex(Field_GetPlayer(field)), 0);
         break;
-    case BSUBWAY_TOOL_MARK_NET_ERROR_SHOWN:
+    case BATTLE_SUBWAY_TOOL_MARK_NET_ERROR_SHOWN:
         GFL_NetErrMarkShown();
         break;
-    case BSUBWAY_TOOL_SET_NET_ERROR_PENDING:
+    case BATTLE_SUBWAY_TOOL_SET_NET_ERROR_PENDING:
         GSYS_SetNetErrorPending(gsys, 1);
         break;
-    case BSUBWAY_TOOL_HAS_NET_ERROR:
-        *retWk = FALSE;
+    case BATTLE_SUBWAY_TOOL_HAS_NET_ERROR:
+        *retWork = FALSE;
         if (GFL_NetErrCheck()) {
-            *retWk = TRUE;
+            *retWork = TRUE;
         }
         break;
-    case BSUBWAY_TOOL_CAN_RECORD_BATTLE_VERSION:
-        *retWk = FALSE;
+    case BATTLE_SUBWAY_TOOL_CAN_RECORD_BATTLE_VERSION:
+        *retWork = FALSE;
         if (bsw->btlSetup != NULL && BattleRec_IsVersionSupported(bsw->btlSetup->commonVersion) == TRUE) {
-            *retWk = TRUE;
+            *retWork = TRUE;
         }
         break;
     case 102:
@@ -1146,7 +1143,7 @@ static BOOL ScriptNative_BSubwayTimingWait(VM *vm, void *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameData *gameData = GSYS_GetGameData(ScriptWork_GetGameSystem(work));
     BSubwayScrWork *bsw = GameData_GetBSubwayScrWork(gameData);
-    u16 *var = ScriptWork_GetWkAddr(work, gameData, bsw->resultVarId);
+    u16 *var = ScriptWork_GetWorkAddr(work, gameData, bsw->resultVarId);
 
     if (GFL_NetErrCheck()) {
         *var = 0;
@@ -1175,14 +1172,14 @@ static BOOL ScriptNative_BSubwayParentEntryMenuWait(VM *vm, void *env) {
         bsw->entryMenu = NULL;
         switch (answer) {
         case COMM_ENTRY_MENU_DONE:
-            *bsw->resultVar = BSUBWAY_ENTRY_DONE;
+            *bsw->resultVar = BATTLE_SUBWAY_ENTRY_DONE;
             return TRUE;
         case COMM_ENTRY_MENU_CANCELLED:
-            *bsw->resultVar = BSUBWAY_ENTRY_CANCELLED;
+            *bsw->resultVar = BATTLE_SUBWAY_ENTRY_CANCELLED;
             return TRUE;
         case COMM_ENTRY_MENU_ERROR:
         default:
-            *bsw->resultVar = BSUBWAY_ENTRY_ERROR;
+            *bsw->resultVar = BATTLE_SUBWAY_ENTRY_ERROR;
             return TRUE;
         }
     }
@@ -1205,11 +1202,11 @@ static BOOL ScriptNative_BSubwayChildEntryMenuWait(VM *vm, void *env) {
         bsw->entryMenu = NULL;
         switch (answer) {
         case COMM_ENTRY_MENU_DONE:
-            *bsw->resultVar = BSUBWAY_ENTRY_DONE;
+            *bsw->resultVar = BATTLE_SUBWAY_ENTRY_DONE;
             return TRUE;
         case COMM_ENTRY_MENU_CANCELLED:
         default:
-            *bsw->resultVar = BSUBWAY_ENTRY_CANCELLED;
+            *bsw->resultVar = BATTLE_SUBWAY_ENTRY_CANCELLED;
             return TRUE;
         }
     }
@@ -1221,7 +1218,7 @@ static BOOL ScriptNative_BSubwayRecvWait(VM *vm, void *env) {
     GameData *gameData = GSYS_GetGameData(ScriptWork_GetGameSystem(work));
     BSubwayScrWork *bsw = GameData_GetBSubwayScrWork(gameData);
 
-    if (BSubwayComm_CheckRecv(bsw, ScriptWork_GetWkAddr(work, gameData, bsw->resultVarId)) == TRUE) {
+    if (BSubwayComm_CheckRecv(bsw, ScriptWork_GetWorkAddr(work, gameData, bsw->resultVarId)) == TRUE) {
         return TRUE;
     }
     return FALSE;
@@ -1276,27 +1273,27 @@ static GameEvent *EventBSubwayCommEnd_Create(GameSystem *gsys, BSubwayScrWork *b
 
 enum {
     STEP_SET_WAIT,
-    STEP_OPEN_YES_NO,
-    STEP_WAIT_YES_NO,
+    STEP_OPEN_YES_NUMBER,
+    STEP_WAIT_YES_NUMBER,
     STEP_CLOSE_MENU,
 };
 
-static GameEventReturnCode EventBSubwayMsgWindow_Callback(GameEvent *event, u32 *state, void *data) {
-    BSubwayMsgEvent *wk = data;
+static GameEventReturnCode EventBSubwayMessageWindow_Callback(GameEvent *event, u32 *state, void *data) {
+    BSubwayMessageEvent *wk = data;
     ScriptWork *work = FieldScriptEnv_GetScriptWork(wk->env);
 
     switch (*state) {
     case STEP_SET_WAIT:
         FieldScriptEnv_SetWaitCounter(wk->env, 1);
         (*state)++;
-    case STEP_OPEN_YES_NO:
+    case STEP_OPEN_YES_NUMBER:
         if (FieldScriptEnv_UpdateWaitCounter(wk->env) == TRUE) {
             wk->window = MsgBGPrinter_CreateYesNoMenu(
                 Field_GetMsgBGSys(GSYS_GetField(FieldScriptEnv_GetGameSystem(wk->env))), wk->cursorRow);
             (*state)++;
         }
         break;
-    case STEP_WAIT_YES_NO:
+    case STEP_WAIT_YES_NUMBER:
         switch (MsgBGPrinter_YesNoMenuMain(wk->window)) {
         case MSGBG_YES_NO_YES:
             *wk->var = MSGBG_YES_NO_YES;
@@ -1317,9 +1314,9 @@ static GameEventReturnCode EventBSubwayMsgWindow_Callback(GameEvent *event, u32 
     return GAMEEVENT_CONTINUE;
 }
 
-static GameEvent *EventBSubwayMsgWindow_Create(GameSystem *gsys, FieldScriptEnv *env, u16 *var, u32 cursorRow) {
-    GameEvent *event = GameEvent_Create(gsys, NULL, EventBSubwayMsgWindow_Callback, sizeof(BSubwayMsgEvent));
-    BSubwayMsgEvent *wk = GameEvent_GetData(event);
+static GameEvent *EventBSubwayMessageWindow_Create(GameSystem *gsys, FieldScriptEnv *env, u16 *var, u32 cursorRow) {
+    GameEvent *event = GameEvent_Create(gsys, NULL, EventBSubwayMessageWindow_Callback, sizeof(BSubwayMessageEvent));
+    BSubwayMessageEvent *wk = GameEvent_GetData(event);
 
     wk->env = env;
     wk->var = var;
@@ -1329,14 +1326,14 @@ static GameEvent *EventBSubwayMsgWindow_Create(GameSystem *gsys, FieldScriptEnv 
 
 // Places the subway's passengers: in mode 4 the players of the records in block 0x3a, and otherwise the actors of the
 // stage the player has reached
-static void BSubway_PlacePassengers(BSubwayScrWork *bsw, GameData *gameData, MMSys *mmSys, Field *field) {
+static void BSubway_PlacePassengers(BSubwayScrWork *bsw, GameData *gameData, MMSys *mmSystem, Field *field) {
     int i = 0;
     u32 zoneId = Field_GetPlayerStateZoneID(field);
     u16 id = 0x80;
     u8 mode = bsw->playMode;
 
     if (mode == BSUBWAY_MODE_WIFI) {
-        const BSubwayActorPos *pos = sActorPositions;
+        const BSubwayActorPosition *pos = sActorPositions;
         BSubwayWifiLeader *list = BSubwayWifiData_AllocLeaders(
             SaveControl_GetBlockPtr(GameData_GetSaveControl(gameData), SAVE_BLOCK_BSUBWAY_3A), HEAPID_GAMEEVENT);
         int count = BSubwayWifiLeader_CountList(list);
@@ -1354,7 +1351,8 @@ static void BSubway_PlacePassengers(BSubwayScrWork *bsw, GameData *gameData, MMS
                 } else {
                     objCode = sFemaleLeaderObjCodes[index];
                 }
-                actor = CreateNewActorByParam(mmSys, pos->x, pos->z, i % 4, id, objCode, MOVE_CODE_TURN_RANDOM, zoneId);
+                actor =
+                    CreateNewActorByParam(mmSystem, pos->x, pos->z, i % 4, id, objCode, MOVE_CODE_TURN_RANDOM, zoneId);
                 SetActorUserParam(actor, count - 1, 0);
                 SetActorSCRID(actor, 5);
                 i++;
@@ -1380,9 +1378,9 @@ static void BSubway_PlacePassengers(BSubwayScrWork *bsw, GameData *gameData, MMS
             stage += 3;
             break;
         }
-        while (entry->objCode != BSUBWAY_PASSENGER_END) {
+        while (entry->objCode != BATTLE_SUBWAY_PASSENGER_END) {
             if (sStages[entry->stage - 1] == stage) {
-                actor = CreateNewActorByParam(mmSys, entry->x, entry->z, i % 4, id, entry->objCode,
+                actor = CreateNewActorByParam(mmSystem, entry->x, entry->z, i % 4, id, entry->objCode,
                                               MOVE_CODE_TURN_RANDOM, zoneId);
                 SetActorUserParam(actor, i, 0);
                 SetActorUserParam(actor, entry->messageId, 1);
@@ -1401,7 +1399,7 @@ static u16 BSubway_GetPassengerMessageId(FieldActor *actor) {
     return GetActorUserParam(actor, 1);
 }
 
-static BOOL BSubwayCmd_HasPassengerGift(BSubwayScrWork *bsw, u16 index) {
+static BOOL BSubwayCommand_HasPassengerGift(BSubwayScrWork *bsw, u16 index) {
     const BSubwayActor *entry = &sActors[index];
 
     if (bsw->playMode == BSUBWAY_MODE_WIFI) {
@@ -1413,8 +1411,8 @@ static BOOL BSubwayCmd_HasPassengerGift(BSubwayScrWork *bsw, u16 index) {
     return FALSE;
 }
 
-static void BSubwayCmd_GetPassengerGiftInfo(BSubwayScrWork *bsw, u16 index, u16 *beforeMessage, u16 *afterMessage,
-                                            u16 *giftItem) {
+static void BSubwayCommand_GetPassengerGiftInfo(BSubwayScrWork *bsw, u16 index, u16 *beforeMessage, u16 *afterMessage,
+                                                u16 *giftItem) {
     const BSubwayActor *entry = &sActors[index];
 
     if (bsw->playMode == BSUBWAY_MODE_WIFI) {
@@ -1434,7 +1432,7 @@ static void BSubwayCmd_GetPassengerGiftInfo(BSubwayScrWork *bsw, u16 index, u16 
     *giftItem = entry->itemId;
 }
 
-static BOOL ScriptNative_BSubwayBattleRecSaveWait(VM *vm, void *env) {
+static BOOL ScriptNative_BSubwayBattleRecordSaveWait(VM *vm, void *env) {
     GameData *gameData = GSYS_GetGameData(ScriptWork_GetGameSystem(FieldScriptEnv_GetScriptWork(env)));
     BSubwayScrWork *bsw = GameData_GetBSubwayScrWork(gameData);
     u32 modeIndex = BATTLE_REC_MODE_BATTLE_SUBWAY_SINGLE;
@@ -1453,8 +1451,8 @@ static BOOL ScriptNative_BSubwayBattleRecSaveWait(VM *vm, void *env) {
         modeIndex = BATTLE_REC_MODE_BATTLE_SUBWAY_MULTI;
         break;
     }
-    if (count > BSUBWAY_COUNT_MAX) {
-        count = BSUBWAY_COUNT_MAX;
+    if (count > BATTLE_SUBWAY_COUNT_MAX) {
+        count = BATTLE_SUBWAY_COUNT_MAX;
     }
     result = BattleRec_FinishAndSaveSlot(gameData, 4, modeIndex, count, 0, &bsw->videoSeq, &bsw->videoSaveSeq);
     if (result == SAVE_RESULT_OK || result == SAVE_RESULT_NG) {
@@ -1465,18 +1463,18 @@ static BOOL ScriptNative_BSubwayBattleRecSaveWait(VM *vm, void *env) {
 
 // The regulation of a play mode, in arc 106
 static u32 BSubway_GetModeRegulation(u32 mode) {
-    u32 regulation = BSUBWAY_RULE_SINGLE;
+    u32 regulation = BATTLE_SUBWAY_RULE_SINGLE;
 
     switch (mode) {
     case BSUBWAY_MODE_DOUBLE:
     case BSUBWAY_MODE_SUPER_DOUBLE:
-        regulation = BSUBWAY_RULE_DOUBLE;
+        regulation = BATTLE_SUBWAY_RULE_DOUBLE;
         break;
     case BSUBWAY_MODE_MULTI:
     case BSUBWAY_MODE_COMM_MULTI:
     case BSUBWAY_MODE_SUPER_MULTI:
     case BSUBWAY_MODE_SUPER_COMM_MULTI:
-        regulation = BSUBWAY_RULE_MULTI;
+        regulation = BATTLE_SUBWAY_RULE_MULTI;
         break;
     }
     return regulation;

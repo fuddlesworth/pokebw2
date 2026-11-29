@@ -47,7 +47,7 @@ struct FieldAppCallInput {
 
 // The apps of FIELD_PROC_LINK_LIST, by index
 enum {
-    FIELD_APP_POKELIST,
+    FIELD_APP_PARTY_LIST,
     FIELD_APP_POKEDEX,
     FIELD_APP_BAG,
     FIELD_APP_TRAINER_CARD,
@@ -82,7 +82,7 @@ struct FieldAppCallWork {
     u16 pad02;
     // The app open, the one before it, and the one to open next
     s32 appId;
-    s32 prevAppId;
+    s32 previousAppId;
     s32 nextAppId;
     u32 result;
     GameEvent *event;
@@ -109,7 +109,7 @@ struct FieldAppCallWork {
 typedef struct {
     s32 overlayId;
     const GameProcFunctions *functions;
-    void *(*createParam)(FieldAppCallWork *work, s32 appParam, s32 prevAppId, const void *prevParam);
+    void *(*createParam)(FieldAppCallWork *work, s32 appParam, s32 previousAppId, const void *previousParam);
     u32 (*getResult)(FieldAppCallWork *work, void *param);
     // Called in place of a proc, if functions is NULL
     void (*call)(FieldAppCallWork *work, s32 appParam);
@@ -118,35 +118,44 @@ typedef struct {
 
 extern const FieldProcLink FIELD_PROC_LINK_LIST[FIELD_APP_MAX];
 
-void *FieldAppCall_CreatePokeListParam(FieldAppCallWork *work, s32 appParam, s32 prevAppId, const void *prevParam);
-u32 FieldAppCall_GetPokeListResult(FieldAppCallWork *work, void *param);
-void *FieldAppCall_CreatePokedexParam(FieldAppCallWork *work, s32 appParam, s32 prevAppId, const void *prevParam);
+void *FieldAppCall_CreatePokemonListParam(FieldAppCallWork *work, s32 appParam, s32 previousAppId,
+                                          const void *previousParam);
+u32 FieldAppCall_GetPokemonListResult(FieldAppCallWork *work, void *param);
+void *FieldAppCall_CreatePokedexParam(FieldAppCallWork *work, s32 appParam, s32 previousAppId,
+                                      const void *previousParam);
 u32 FieldAppCall_GetPokedexResult(FieldAppCallWork *work, void *param);
-void *FieldAppCall_CreatePStatusParam(FieldAppCallWork *work, s32 appParam, s32 prevAppId, const void *prevParam);
-u32 FieldAppCall_GetPStatusResult(FieldAppCallWork *work, void *param);
+void *FieldAppCall_CreatePokemonStatusParam(FieldAppCallWork *work, s32 appParam, s32 previousAppId,
+                                            const void *previousParam);
+u32 FieldAppCall_GetPokemonStatusResult(FieldAppCallWork *work, void *param);
 u32 FieldAppCall_GetBagMode(GameSystem *gsys);
-void *FieldAppCall_CreateBagParam(FieldAppCallWork *work, s32 appParam, s32 prevAppId, const void *prevParam);
+void *FieldAppCall_CreateBagParam(FieldAppCallWork *work, s32 appParam, s32 previousAppId, const void *previousParam);
 u32 FieldAppCall_GetBagResult(FieldAppCallWork *work, void *param);
-void *FieldAppCall_CreateTrainerCardParam(FieldAppCallWork *work, s32 appParam, s32 prevAppId, const void *prevParam);
+void *FieldAppCall_CreateTrainerCardParam(FieldAppCallWork *work, s32 appParam, s32 previousAppId,
+                                          const void *previousParam);
 u32 FieldAppCall_GetTrainerCardResult(FieldAppCallWork *work, void *param);
-void *FieldAppCall_CreateTownMapParam(FieldAppCallWork *work, s32 appParam, s32 prevAppId, const void *prevParam);
+void *FieldAppCall_CreateTownMapParam(FieldAppCallWork *work, s32 appParam, s32 previousAppId,
+                                      const void *previousParam);
 u32 FieldAppCall_GetTownMapResult(FieldAppCallWork *work, void *param);
-void *FieldAppCall_CreateConfigParam(FieldAppCallWork *work, s32 appParam, s32 prevAppId, const void *prevParam);
+void *FieldAppCall_CreateConfigParam(FieldAppCallWork *work, s32 appParam, s32 previousAppId,
+                                     const void *previousParam);
 u32 FieldAppCall_GetConfigResult(FieldAppCallWork *work, void *param);
 void FieldAppCall_CallSave(FieldAppCallWork *work, s32 appParam);
-void *FieldAppCall_CreateWifiNoteParam(FieldAppCallWork *work, s32 appParam, s32 prevAppId, const void *prevParam);
+void *FieldAppCall_CreateWifiNoteParam(FieldAppCallWork *work, s32 appParam, s32 previousAppId,
+                                       const void *previousParam);
 u32 FieldAppCall_GetWifiNoteResult(FieldAppCallWork *work, void *param);
-void *FieldAppCall_CreateMailParam(FieldAppCallWork *work, s32 appParam, s32 prevAppId, const void *prevParam);
+void *FieldAppCall_CreateMailParam(FieldAppCallWork *work, s32 appParam, s32 previousAppId, const void *previousParam);
 u32 FieldAppCall_GetMailResult(FieldAppCallWork *work, void *param);
 void FieldAppCall_FreeMailParam(void *param);
-void *script_evo(FieldAppCallWork *work, s32 appParam, s32 prevAppId, const void *prevParam);
+void *script_evo(FieldAppCallWork *work, s32 appParam, s32 previousAppId, const void *previousParam);
 u32 FieldAppCall_GetEvolutionDemoResult(FieldAppCallWork *work, void *param);
-void *FieldAppCall_CreateBattleRecorderParam(FieldAppCallWork *work, s32 appParam, s32 prevAppId,
-                                             const void *prevParam);
+void *FieldAppCall_CreateBattleRecorderParam(FieldAppCallWork *work, s32 appParam, s32 previousAppId,
+                                             const void *previousParam);
 u32 FieldAppCall_GetBattleRecorderResult(FieldAppCallWork *work, void *param);
-void *FieldAppCall_CreateXtransceiverParam(FieldAppCallWork *work, s32 appParam, s32 prevAppId, const void *prevParam);
+void *FieldAppCall_CreateXtransceiverParam(FieldAppCallWork *work, s32 appParam, s32 previousAppId,
+                                           const void *previousParam);
 u32 FieldAppCall_GetXtransceiverResult(FieldAppCallWork *work, void *param);
-void *FieldAppCall_CreateMedalBoxParam(FieldAppCallWork *work, s32 appParam, s32 prevAppId, const void *prevParam);
+void *FieldAppCall_CreateMedalBoxParam(FieldAppCallWork *work, s32 appParam, s32 previousAppId,
+                                       const void *previousParam);
 u32 FieldAppCall_GetMedalBoxResult(FieldAppCallWork *work, void *param);
 
 GameEventReturnCode EventFieldAppCall_Callback(GameEvent *event, u32 *state, void *data);

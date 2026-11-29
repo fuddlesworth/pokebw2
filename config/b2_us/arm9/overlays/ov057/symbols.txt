@@ -1,5 +1,5 @@
-WbtStadium_LoadRivalName kind:function(thumb,size=0x22) addr:0x021e75c0
-WbtStadium_LoadPartySpeciesName kind:function(thumb,size=0x26) addr:0x021e75e4
+WorldTournamentStadium_LoadRivalName kind:function(thumb,size=0x22) addr:0x021e75c0
+WorldTournamentStadium_LoadPartySpeciesName kind:function(thumb,size=0x26) addr:0x021e75e4
 Scrcmd_WbtStadium_GetOpponentObjCode kind:function(thumb,size=0x24) addr:0x021e760c
 Scrcmd_WbtStadium_ShowOpponentLine kind:function(thumb,size=0x78) addr:0x021e7630
 Scrcmd_WbtStadium_CallBattle kind:function(thumb,size=0x64) addr:0x021e76a8

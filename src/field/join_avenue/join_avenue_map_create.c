@@ -9,7 +9,7 @@
 #include "system/join_avenue/join_avenue_layout.h"
 #include "system/zone/zone_data.h"
 
-ResortMapCreateWork *ResortMapCreate_Create(HeapID heapId) {
+ResortMapCreateWork *JoinAvenueMapCreate_Create(HeapID heapId) {
     ResortMapCreateWork *work;
 
     work = GFL_HeapAllocate(heapId, sizeof(ResortMapCreateWork), TRUE, "resort_mapcreate.c", 73);
@@ -18,27 +18,27 @@ ResortMapCreateWork *ResortMapCreate_Create(HeapID heapId) {
     return work;
 }
 
-void ResortMapCreate_Free(ResortMapCreateWork *work) {
+void JoinAvenueMapCreate_Free(ResortMapCreateWork *work) {
     GFL_HeapFree(work);
 }
 
-void ResortMapCreate_Setup(ResortMapCreateWork *work, u16 zoneId, JoinAvenueInfo *info,
-                           JoinAvenueOccupants *occupants) {
+void JoinAvenueMapCreate_Setup(ResortMapCreateWork *work, u16 zoneId, JoinAvenueInfo *info,
+                               JoinAvenueOccupants *occupants) {
     work->zoneId = zoneId;
     work->info = info;
     work->occupants = occupants;
 }
 
-u32 ResortMapCreate_PatchChunk(ResortMapCreateWork *work, void *map, FieldPropSystem *propSystem,
-                               FieldChunk *fieldChunk, u32 propCount, u32 chunkIndex, HeapID heapId) {
+u32 JoinAvenueMapCreate_PatchChunk(ResortMapCreateWork *work, void *map, FieldPropSystem *propSystem,
+                                   FieldChunk *fieldChunk, u32 propCount, u32 chunkIndex, HeapID heapId) {
     if (IsZoneJoinAvenue(work->zoneId)) {
-        return ResortMapCreate_PatchShops(work, map, propSystem, fieldChunk, propCount, chunkIndex, heapId);
+        return JoinAvenueMapCreate_PatchShops(work, map, propSystem, fieldChunk, propCount, chunkIndex, heapId);
     }
     return propCount;
 }
 
-u32 ResortMapCreate_PatchShops(ResortMapCreateWork *work, void *map, FieldPropSystem *propSystem,
-                               FieldChunk *fieldChunk, u32 propCount, u32 chunkIndex, HeapID heapId) {
+u32 JoinAvenueMapCreate_PatchShops(ResortMapCreateWork *work, void *map, FieldPropSystem *propSystem,
+                                   FieldChunk *fieldChunk, u32 propCount, u32 chunkIndex, HeapID heapId) {
     ResortShopData *shops = ResortShopData_Load(HEAPID_TAIL(work->heapId));
     ResortBinary *table = ResortBinary_Load(3, 4, HEAPID_TAIL(work->heapId));
     s32 i;
@@ -80,7 +80,7 @@ u32 ResortMapCreate_PatchShops(ResortMapCreateWork *work, void *map, FieldPropSy
                     y = 0;
                     addBuildings = FALSE;
                 }
-                LandDataPatch_OverwriteAttr(patch, map, 0, srcY, x, y, 6, rows);
+                LandDataPatch_OverwriteAttribute(patch, map, 0, srcY, x, y, 6, rows);
                 if (addBuildings) {
                     propCount = LoadLandDataPatchBuildings(patch, propSystem, fieldChunk, propCount, x, y);
                 }
@@ -93,7 +93,7 @@ u32 ResortMapCreate_PatchShops(ResortMapCreateWork *work, void *map, FieldPropSy
     return propCount;
 }
 
-void ResortMapCreate_MoveShopEntities(ResortMapCreateWork *work, EventData *eventData) {
+void JoinAvenueMapCreate_MoveShopEntities(ResortMapCreateWork *work, EventData *eventData) {
     ResortShopData *shops = ResortShopData_Load(HEAPID_TAIL(work->heapId));
     ResortBinary *table = ResortBinary_Load(3, 4, HEAPID_TAIL(work->heapId));
     s32 i;

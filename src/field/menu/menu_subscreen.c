@@ -41,18 +41,18 @@
 #include "tournament/world_tournament/world_tournament_subscreen.h"
 
 // The previous screen that FieldSubscreen_Create gives the first screen's init. It is no screen, past
-// FLD_SUBSCREEN_ID_MAX, so it stays out of swan's FieldSubscreenID
-#define FLD_SUBSCREEN_ID_NONE 14
+// FIELD_SUBSCREEN_ID_MAX, so it stays out of swan's FieldSubscreenID
+#define FIELD_SUBSCREEN_ID_NONE 14
 
 // The steps of changing the screen, swan's FieldSubscreenState. swan has no step 3, which nothing sets, and so numbers
-// the last two one lower. FLD_SUBSCREEN_STATE_UNUSED is ours
+// the last two one lower. FIELD_SUBSCREEN_STATE_UNUSED is ours
 enum FieldSubscreenState {
-    FLD_SUBSCREEN_STATE_IDLE,
-    FLD_SUBSCREEN_STATE_FADE_OUT_SET,
-    FLD_SUBSCREEN_STATE_SWAP,
-    FLD_SUBSCREEN_STATE_UNUSED,
-    FLD_SUBSCREEN_STATE_FADE_IN_SET,
-    FLD_SUBSCREEN_STATE_NEW_ENTER_WAIT,
+    FIELD_SUBSCREEN_STATE_IDLE,
+    FIELD_SUBSCREEN_STATE_FADE_OUT_SET,
+    FIELD_SUBSCREEN_STATE_SWAP,
+    FIELD_SUBSCREEN_STATE_UNUSED,
+    FIELD_SUBSCREEN_STATE_FADE_IN_SET,
+    FIELD_SUBSCREEN_STATE_NEW_ENTER_WAIT,
 };
 
 struct FieldSubscreen {
@@ -62,7 +62,7 @@ struct FieldSubscreen {
     HeapID heapId;
     u32 returnScreenId;
     Field *field;
-    // Called once the C-Gear shows after a FieldSubscreen_ReqChangeEx to FLD_SUBSCREEN_ID_CGEAR_WELCOME
+    // Called once the C-Gear shows after a FieldSubscreen_RequestChangeEx to FIELD_SUBSCREEN_ID_CGEAR_WELCOME
     void (*callback)(void *work);
     void *callbackWork;
     // The current screen's work
@@ -93,10 +93,10 @@ static void FieldSubscreen_NoGear_Init(FieldSubscreen *subscreen, u32 previousSc
 static void FieldSubscreen_NoGear_Terminate(FieldSubscreen *subscreen);
 static void FieldSubscreen_NoGear_Draw(FieldSubscreen *subscreen);
 static void FieldSubscreen_NoGear_Update(FieldSubscreen *subscreen, BOOL active);
-static void FieldSubscreen_Wbt_Init(FieldSubscreen *subscreen, u32 previousScreenId);
-static void FieldSubscreen_Wbt_Terminate(FieldSubscreen *subscreen);
-static void FieldSubscreen_Wbt_Draw(FieldSubscreen *subscreen);
-static void FieldSubscreen_Wbt_Update(FieldSubscreen *subscreen, BOOL active);
+static void FieldSubscreen_WorldTournament_Init(FieldSubscreen *subscreen, u32 previousScreenId);
+static void FieldSubscreen_WorldTournament_Terminate(FieldSubscreen *subscreen);
+static void FieldSubscreen_WorldTournament_Draw(FieldSubscreen *subscreen);
+static void FieldSubscreen_WorldTournament_Update(FieldSubscreen *subscreen, BOOL active);
 static void FieldSubscreen_FieldMenu_Init(FieldSubscreen *subscreen, u32 previousScreenId);
 static void FieldSubscreen_FieldMenu_Terminate(FieldSubscreen *subscreen);
 static void FieldSubscreen_FieldMenu_Update(FieldSubscreen *subscreen, BOOL active);
@@ -110,11 +110,11 @@ static void FieldSubscreen_BeaconView_Terminate(FieldSubscreen *subscreen);
 static void FieldSubscreen_BeaconView_Update(FieldSubscreen *subscreen, BOOL active);
 static void FieldSubscreen_BeaconView_UpdateAltFrame(FieldSubscreen *subscreen, BOOL active);
 static GameEvent *FieldSubscreen_BeaconView_CheckEvent(FieldSubscreen *subscreen, BOOL enabled);
-static void FieldSubscreen_FMission_Init(FieldSubscreen *subscreen, u32 previousScreenId);
-static void FieldSubscreen_FMission_Terminate(FieldSubscreen *subscreen);
-static void FieldSubscreen_FMission_Update(FieldSubscreen *subscreen, BOOL active);
-static void FieldSubscreen_FMission_UpdateAltFrame(FieldSubscreen *subscreen, BOOL active);
-static GameEvent *FieldSubscreen_FMission_CheckEvent(FieldSubscreen *subscreen, BOOL enabled);
+static void FieldSubscreen_FunfestMission_Init(FieldSubscreen *subscreen, u32 previousScreenId);
+static void FieldSubscreen_FunfestMission_Terminate(FieldSubscreen *subscreen);
+static void FieldSubscreen_FunfestMission_Update(FieldSubscreen *subscreen, BOOL active);
+static void FieldSubscreen_FunfestMission_UpdateAltFrame(FieldSubscreen *subscreen, BOOL active);
+static GameEvent *FieldSubscreen_FunfestMission_CheckEvent(FieldSubscreen *subscreen, BOOL enabled);
 static void FieldSubscreen_Dowsing_Init(FieldSubscreen *subscreen, u32 previousScreenId);
 static void FieldSubscreen_Dowsing_Terminate(FieldSubscreen *subscreen);
 static void FieldSubscreen_Dowsing_Update(FieldSubscreen *subscreen, BOOL active);
@@ -146,49 +146,49 @@ static const BGSetup sFieldMenuBGSetup = {
     FALSE,
 };
 
-static const FieldSubscreenDef sFieldSubscreenDefs[FLD_SUBSCREEN_ID_MAX] = {
+static const FieldSubscreenDef sFieldSubscreenDefs[FIELD_SUBSCREEN_ID_MAX] = {
     { FLD_SUBSCREEN_ID_DEFAULT, FieldSubscreen_CGear_Init, FieldSubscreen_CGear_Update, NULL,
       FieldSubscreen_CGear_CheckEvent, FieldSubscreen_CGear_Terminate, FieldSubscreen_CGear_Draw },
     { FLD_SUBSCREEN_ID_FIELD_MENU, FieldSubscreen_FieldMenu_Init, FieldSubscreen_FieldMenu_Update,
       FieldSubscreen_FieldMenu_UpdateAltFrame, NULL, FieldSubscreen_FieldMenu_Terminate, NULL },
-    { FLD_SUBSCREEN_ID_UNION_ROOM_STANDBY, FieldSubscreen_Union_Init, FieldSubscreen_Union_Update,
+    { FIELD_SUBSCREEN_ID_UNION_ROOM_STANDBY, FieldSubscreen_Union_Init, FieldSubscreen_Union_Update,
       FieldSubscreen_Union_UpdateAltFrame, NULL, FieldSubscreen_Union_Terminate, NULL },
-    { FLD_SUBSCREEN_ID_BLANK_STANDBY, FieldSubscreen_NoGear_Init, FieldSubscreen_NoGear_Update, NULL, NULL,
+    { FIELD_SUBSCREEN_ID_BLANK_STANDBY, FieldSubscreen_NoGear_Init, FieldSubscreen_NoGear_Update, NULL, NULL,
       FieldSubscreen_NoGear_Terminate, FieldSubscreen_NoGear_Draw },
     { FLD_SUBSCREEN_ID_ENTRALINK, FieldSubscreen_BeaconView_Init, FieldSubscreen_BeaconView_Update,
       FieldSubscreen_BeaconView_UpdateAltFrame, FieldSubscreen_BeaconView_CheckEvent,
       FieldSubscreen_BeaconView_Terminate, NULL },
-    { FLD_SUBSCREEN_ID_BLANK_STANDBY_2, FieldSubscreen_NoGear_Init, FieldSubscreen_NoGear_Update, NULL, NULL,
+    { FIELD_SUBSCREEN_ID_BLANK_STANDBY_2, FieldSubscreen_NoGear_Init, FieldSubscreen_NoGear_Update, NULL, NULL,
       FieldSubscreen_NoGear_Terminate, FieldSubscreen_NoGear_Draw },
-    { FLD_SUBSCREEN_ID_DOWSING, FieldSubscreen_Dowsing_Init, FieldSubscreen_Dowsing_Update,
+    { FIELD_SUBSCREEN_ID_DOWSING, FieldSubscreen_Dowsing_Init, FieldSubscreen_Dowsing_Update,
       FieldSubscreen_Dowsing_UpdateAltFrame, NULL, FieldSubscreen_Dowsing_Terminate, NULL },
     { FLD_SUBSCREEN_ID_SAVE_REPORT, FieldSubscreen_Report_Init, FieldSubscreen_Report_Update,
       FieldSubscreen_Report_UpdateAltFrame, NULL, FieldSubscreen_Report_Terminate, NULL },
-    { FLD_SUBSCREEN_ID_CGEAR_WELCOME, FieldSubscreen_CGear_InitPowerOn, FieldSubscreen_CGear_Update, NULL,
+    { FIELD_SUBSCREEN_ID_CGEAR_WELCOME, FieldSubscreen_CGear_InitPowerOn, FieldSubscreen_CGear_Update, NULL,
       FieldSubscreen_CGear_CheckEvent, FieldSubscreen_CGear_Terminate, FieldSubscreen_CGear_Draw },
-    { FLD_SUBSCREEN_ID_CGEAR_POWEROFF, FieldSubscreen_CGearPowerOnOff_Init, FieldSubscreen_CGearPowerOnOff_Update, NULL,
-      NULL, FieldSubscreen_CGearPowerOnOff_Terminate, NULL },
-    { FLD_SUBSCREEN_ID_FUNFEST, FieldSubscreen_FMission_Init, FieldSubscreen_FMission_Update,
-      FieldSubscreen_FMission_UpdateAltFrame, FieldSubscreen_FMission_CheckEvent, FieldSubscreen_FMission_Terminate,
-      NULL },
-    { FLD_SUBSCREEN_ID_PWT, FieldSubscreen_Wbt_Init, FieldSubscreen_Wbt_Update, NULL, NULL,
-      FieldSubscreen_Wbt_Terminate, FieldSubscreen_Wbt_Draw },
-    { FLD_SUBSCREEN_ID_INF_DUNGEON_RETIRE, FieldSubscreen_InfDungeonRetire_Init, FieldSubscreen_InfDungeonRetire_Update,
-      NULL, NULL, FieldSubscreen_InfDungeonRetire_Terminate, NULL },
+    { FIELD_SUBSCREEN_ID_CGEAR_POWEROFF, FieldSubscreen_CGearPowerOnOff_Init, FieldSubscreen_CGearPowerOnOff_Update,
+      NULL, NULL, FieldSubscreen_CGearPowerOnOff_Terminate, NULL },
+    { FLD_SUBSCREEN_ID_FUNFEST, FieldSubscreen_FunfestMission_Init, FieldSubscreen_FunfestMission_Update,
+      FieldSubscreen_FunfestMission_UpdateAltFrame, FieldSubscreen_FunfestMission_CheckEvent,
+      FieldSubscreen_FunfestMission_Terminate, NULL },
+    { FIELD_SUBSCREEN_ID_PWT, FieldSubscreen_WorldTournament_Init, FieldSubscreen_WorldTournament_Update, NULL, NULL,
+      FieldSubscreen_WorldTournament_Terminate, FieldSubscreen_WorldTournament_Draw },
+    { FIELD_SUBSCREEN_ID_INF_DUNGEON_RETIRE, FieldSubscreen_InfDungeonRetire_Init,
+      FieldSubscreen_InfDungeonRetire_Update, NULL, NULL, FieldSubscreen_InfDungeonRetire_Terminate, NULL },
 };
 
 FieldSubscreen *FieldSubscreen_Create(u32 heapId, Field *field, u32 mode) {
     FieldSubscreen *subscreen = GFL_HeapAllocate(heapId, sizeof(FieldSubscreen), TRUE, "field_subscreen.c", 382);
     u32 screenId;
 
-    subscreen->state = FLD_SUBSCREEN_STATE_IDLE;
+    subscreen->state = FIELD_SUBSCREEN_STATE_IDLE;
     subscreen->heapId = heapId;
     subscreen->work = NULL;
     subscreen->field = field;
     screenId = FieldSubscreen_GetIDForChange(subscreen, mode);
     subscreen->screenId = screenId;
     subscreen->nextScreenId = screenId;
-    sFieldSubscreenDefs[screenId].init(subscreen, FLD_SUBSCREEN_ID_NONE);
+    sFieldSubscreenDefs[screenId].init(subscreen, FIELD_SUBSCREEN_ID_NONE);
     return subscreen;
 }
 
@@ -206,28 +206,28 @@ u8 FieldSubscreen_Free(FieldSubscreen *subscreen) {
 
 void FieldSubscreen_Update(FieldSubscreen *subscreen) {
     switch (subscreen->state) {
-    case FLD_SUBSCREEN_STATE_IDLE:
+    case FIELD_SUBSCREEN_STATE_IDLE:
         sFieldSubscreenDefs[subscreen->screenId].update(subscreen, !Field_IsEventRunning(subscreen->field));
         break;
-    case FLD_SUBSCREEN_STATE_FADE_OUT_SET:
+    case FIELD_SUBSCREEN_STATE_FADE_OUT_SET:
         GFL_WipeSet(WIPE_MODE_SUB, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, 1, 1, subscreen->heapId);
-        subscreen->state = FLD_SUBSCREEN_STATE_SWAP;
+        subscreen->state = FIELD_SUBSCREEN_STATE_SWAP;
         break;
-    case FLD_SUBSCREEN_STATE_SWAP:
+    case FIELD_SUBSCREEN_STATE_SWAP:
         if (GFL_WipeIsFinished() == TRUE) {
             sFieldSubscreenDefs[subscreen->screenId].terminate(subscreen);
             sFieldSubscreenDefs[subscreen->nextScreenId].init(subscreen, subscreen->screenId);
             subscreen->screenId = subscreen->nextScreenId;
-            subscreen->state = FLD_SUBSCREEN_STATE_FADE_IN_SET;
+            subscreen->state = FIELD_SUBSCREEN_STATE_FADE_IN_SET;
         }
         break;
-    case FLD_SUBSCREEN_STATE_FADE_IN_SET:
+    case FIELD_SUBSCREEN_STATE_FADE_IN_SET:
         GFL_WipeSet(WIPE_MODE_SUB, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 1, 1, subscreen->heapId);
-        subscreen->state = FLD_SUBSCREEN_STATE_NEW_ENTER_WAIT;
+        subscreen->state = FIELD_SUBSCREEN_STATE_NEW_ENTER_WAIT;
         break;
-    case FLD_SUBSCREEN_STATE_NEW_ENTER_WAIT:
+    case FIELD_SUBSCREEN_STATE_NEW_ENTER_WAIT:
         if (GFL_WipeIsFinished() == TRUE) {
-            subscreen->state = FLD_SUBSCREEN_STATE_IDLE;
+            subscreen->state = FIELD_SUBSCREEN_STATE_IDLE;
         }
         sFieldSubscreenDefs[subscreen->screenId].update(subscreen, !Field_IsEventRunning(subscreen->field));
         break;
@@ -236,49 +236,49 @@ void FieldSubscreen_Update(FieldSubscreen *subscreen) {
 
 void FieldSubscreen_UpdateAltFrame(FieldSubscreen *subscreen) {
     switch (subscreen->state) {
-    case FLD_SUBSCREEN_STATE_IDLE:
+    case FIELD_SUBSCREEN_STATE_IDLE:
         if (sFieldSubscreenDefs[subscreen->screenId].updateAltFrame != NULL) {
             sFieldSubscreenDefs[subscreen->screenId].updateAltFrame(subscreen, !Field_IsEventRunning(subscreen->field));
         }
         break;
-    case FLD_SUBSCREEN_STATE_FADE_OUT_SET:
-    case FLD_SUBSCREEN_STATE_SWAP:
-    case FLD_SUBSCREEN_STATE_UNUSED:
-    case FLD_SUBSCREEN_STATE_FADE_IN_SET:
-    case FLD_SUBSCREEN_STATE_NEW_ENTER_WAIT:
+    case FIELD_SUBSCREEN_STATE_FADE_OUT_SET:
+    case FIELD_SUBSCREEN_STATE_SWAP:
+    case FIELD_SUBSCREEN_STATE_UNUSED:
+    case FIELD_SUBSCREEN_STATE_FADE_IN_SET:
+    case FIELD_SUBSCREEN_STATE_NEW_ENTER_WAIT:
         break;
     }
 }
 
 GameEvent *FieldSubscreen_CheckGameEvents(FieldSubscreen *subscreen, BOOL enabled) {
-    if (subscreen->state == FLD_SUBSCREEN_STATE_IDLE && sFieldSubscreenDefs[subscreen->screenId].checkEvent != NULL) {
+    if (subscreen->state == FIELD_SUBSCREEN_STATE_IDLE && sFieldSubscreenDefs[subscreen->screenId].checkEvent != NULL) {
         return sFieldSubscreenDefs[subscreen->screenId].checkEvent(subscreen, enabled);
     }
     return NULL;
 }
 
 BOOL FieldSubscreen_IsReady(FieldSubscreen *subscreen) {
-    if (subscreen->state == FLD_SUBSCREEN_STATE_IDLE) {
+    if (subscreen->state == FIELD_SUBSCREEN_STATE_IDLE) {
         return TRUE;
     }
     return FALSE;
 }
 
-// The screen the place or the game's state forces, or FLD_SUBSCREEN_ID_MAX if none does
+// The screen the place or the game's state forces, or FIELD_SUBSCREEN_ID_MAX if none does
 static u32 FieldSubscreen_GetOverrideScreen(FieldSubscreen *subscreen, GameSystem *gsys, GameData *gameData) {
     u16 zoneId = Field_GetPlayerStateZoneID(subscreen->field);
 
     if (IsZoneRoyalUnova(zoneId) || IsZoneLEQ76(zoneId) || IsZoneEntralinkHub(zoneId) ||
         GetZoneIsEntreeForest(zoneId)) {
-        return FLD_SUBSCREEN_ID_BLANK_STANDBY_2;
+        return FIELD_SUBSCREEN_ID_BLANK_STANDBY_2;
     }
     if (CGearSettings_IsOn(CGearSettings_GetFromSave(GameData_GetSaveControl(gameData))) == 0) {
-        return FLD_SUBSCREEN_ID_BLANK_STANDBY_2;
+        return FIELD_SUBSCREEN_ID_BLANK_STANDBY_2;
     }
     if (getStatusOfFesMission(GSYS_GetLinkFestival(gsys)) != 0) {
         return FLD_SUBSCREEN_ID_FUNFEST;
     }
-    return FLD_SUBSCREEN_ID_MAX;
+    return FIELD_SUBSCREEN_ID_MAX;
 }
 
 u32 FieldSubscreen_GetIDForChange(FieldSubscreen *subscreen, u32 param) {
@@ -288,7 +288,7 @@ u32 FieldSubscreen_GetIDForChange(FieldSubscreen *subscreen, u32 param) {
 
     if (param == FLD_SUBSCREEN_ID_DEFAULT) {
         u8 powerRequest = GameData_GetCGearPowerRequest(gameData);
-        if (screenId != FLD_SUBSCREEN_ID_MAX) {
+        if (screenId != FIELD_SUBSCREEN_ID_MAX) {
             return screenId;
         }
         if (powerRequest == 1) {
@@ -297,7 +297,7 @@ u32 FieldSubscreen_GetIDForChange(FieldSubscreen *subscreen, u32 param) {
             }
             GameData_SetCGearPowerRequest(gameData, 0);
         }
-    } else if (param == FLD_SUBSCREEN_ID_ENTRALINK && screenId != FLD_SUBSCREEN_ID_MAX) {
+    } else if (param == FLD_SUBSCREEN_ID_ENTRALINK && screenId != FIELD_SUBSCREEN_ID_MAX) {
         return screenId;
     }
     return param;
@@ -305,7 +305,7 @@ u32 FieldSubscreen_GetIDForChange(FieldSubscreen *subscreen, u32 param) {
 
 void FieldSubscreen_ReqChange(FieldSubscreen *subscreen, u32 mode) {
     subscreen->nextScreenId = FieldSubscreen_GetIDForChange(subscreen, mode);
-    subscreen->state = FLD_SUBSCREEN_STATE_FADE_OUT_SET;
+    subscreen->state = FIELD_SUBSCREEN_STATE_FADE_OUT_SET;
 }
 
 void FieldSubscreen_ChangeImm(FieldSubscreen *subscreen, u32 mode) {
@@ -315,14 +315,14 @@ void FieldSubscreen_ChangeImm(FieldSubscreen *subscreen, u32 mode) {
     subscreen->nextScreenId = screenId;
     sFieldSubscreenDefs[screenId].init(subscreen, subscreen->screenId);
     subscreen->screenId = subscreen->nextScreenId;
-    subscreen->state = FLD_SUBSCREEN_STATE_IDLE;
+    subscreen->state = FIELD_SUBSCREEN_STATE_IDLE;
 }
 
-void FieldSubscreen_ReqChangeEx(FieldSubscreen *subscreen, u32 mode, void (*callback)(void *work), void *work) {
+void FieldSubscreen_RequestChangeEx(FieldSubscreen *subscreen, u32 mode, void (*callback)(void *work), void *work) {
     subscreen->callback = callback;
     subscreen->callbackWork = work;
     subscreen->nextScreenId = FieldSubscreen_GetIDForChange(subscreen, mode);
-    subscreen->state = FLD_SUBSCREEN_STATE_FADE_OUT_SET;
+    subscreen->state = FIELD_SUBSCREEN_STATE_FADE_OUT_SET;
 }
 
 u32 FieldSubscreen_GetScreenID(FieldSubscreen *subscreen) {
@@ -347,10 +347,10 @@ void FieldSubscreen_ResetReturnSubscreen(FieldSubscreen *subscreen) {
 }
 
 void FieldSubscreen_ResumeField(FieldSubscreen *subscreen, HeapID heapId) {
-    FieldDispControl_ReqSetAllA(FieldG2D_GetDispControl(subscreen->field), 1, 0, 0, 0, 0);
+    FieldDisplayControl_RequestSetAllA(FieldG2D_GetDispControl(subscreen->field), 1, 0, 0, 0, 0);
     setAlphaBlend_wrapper(FALSE);
     GFL_BGSysClearScr(1);
-    MsgBGPrinter_LoadWindowGraphics(1, heapId);
+    MessageBGPrinter_LoadWindowGraphics(1, heapId);
 }
 
 static void FieldSubscreen_CGear_Init(FieldSubscreen *subscreen, u32 previousScreenId) {
@@ -441,7 +441,7 @@ static void FieldSubscreen_NoGear_Update(FieldSubscreen *subscreen, BOOL active)
     NoGear_Update(subscreen->work);
 }
 
-static void FieldSubscreen_Wbt_Init(FieldSubscreen *subscreen, u32 previousScreenId) {
+static void FieldSubscreen_WorldTournament_Init(FieldSubscreen *subscreen, u32 previousScreenId) {
     CGearSettings *settings;
 
     GFL_OvlLoad(OVERLAY_WBT_SUBSCREEN);
@@ -450,16 +450,16 @@ static void FieldSubscreen_Wbt_Init(FieldSubscreen *subscreen, u32 previousScree
     subscreen->work = WbtSubscreen_Create(settings, subscreen, Field_GetGameSystem(subscreen->field));
 }
 
-static void FieldSubscreen_Wbt_Terminate(FieldSubscreen *subscreen) {
+static void FieldSubscreen_WorldTournament_Terminate(FieldSubscreen *subscreen) {
     WbtSubscreen_Free(subscreen->work);
     GFL_OvlUnload(OVERLAY_WBT_SUBSCREEN);
 }
 
-static void FieldSubscreen_Wbt_Draw(FieldSubscreen *subscreen) {
+static void FieldSubscreen_WorldTournament_Draw(FieldSubscreen *subscreen) {
     WbtSubscreen_Draw(subscreen->work);
 }
 
-static void FieldSubscreen_Wbt_Update(FieldSubscreen *subscreen, BOOL active) {
+static void FieldSubscreen_WorldTournament_Update(FieldSubscreen *subscreen, BOOL active) {
     WbtSubscreen_Update(subscreen->work);
 }
 
@@ -470,10 +470,10 @@ static void FieldSubscreen_FieldMenu_Init(FieldSubscreen *subscreen, u32 previou
     EventWork *eventWork = GameData_GetEventWork(gameData);
     BOOL open = FALSE;
 
-    if (previousScreenId == FLD_SUBSCREEN_ID_DEFAULT || previousScreenId == FLD_SUBSCREEN_ID_BLANK_STANDBY_2 ||
-        previousScreenId == FLD_SUBSCREEN_ID_UNION_ROOM_STANDBY || previousScreenId == FLD_SUBSCREEN_ID_BLANK_STANDBY ||
-        previousScreenId == FLD_SUBSCREEN_ID_ENTRALINK || previousScreenId == FLD_SUBSCREEN_ID_FUNFEST ||
-        previousScreenId == FLD_SUBSCREEN_ID_DOWSING) {
+    if (previousScreenId == FLD_SUBSCREEN_ID_DEFAULT || previousScreenId == FIELD_SUBSCREEN_ID_BLANK_STANDBY_2 ||
+        previousScreenId == FIELD_SUBSCREEN_ID_UNION_ROOM_STANDBY ||
+        previousScreenId == FIELD_SUBSCREEN_ID_BLANK_STANDBY || previousScreenId == FLD_SUBSCREEN_ID_ENTRALINK ||
+        previousScreenId == FLD_SUBSCREEN_ID_FUNFEST || previousScreenId == FIELD_SUBSCREEN_ID_DOWSING) {
         open = TRUE;
     }
     GFL_BGSysCreateBG(BGSYS_BG_SUB, &sFieldMenuBGSetup, BGMODE_TEXT);
@@ -529,12 +529,12 @@ void FieldSubscreen_LoadBackdrop(FieldSubscreen *subscreen, HeapID heapId) {
     GFL_BGSysLoadArcNCGRStatic(arc, 4, 1, 100, 0, FALSE, heapId);
     GFL_G2DIOLoadNSCRSync(arc, 17, 1, 0, 100, 0, FALSE, heapId);
     GFL_ArcToolFree(arc);
-    FieldDispControl_ReqSetAllA(FieldG2D_GetDispControl(subscreen->field), 1, 0, 0, 0, -6);
-    FieldDispControl_ReqSetBGEnabled(FieldG2D_GetDispControl(subscreen->field), 1, TRUE);
+    FieldDisplayControl_RequestSetAllA(FieldG2D_GetDispControl(subscreen->field), 1, 0, 0, 0, -6);
+    FieldDisplayControl_RequestSetBGEnabled(FieldG2D_GetDispControl(subscreen->field), 1, TRUE);
 }
 
 CGearSw *FieldSubscreen_GetCGear(FieldSubscreen *subscreen) {
-    if (subscreen->screenId == FLD_SUBSCREEN_ID_DEFAULT || subscreen->screenId == FLD_SUBSCREEN_ID_CGEAR_WELCOME) {
+    if (subscreen->screenId == FLD_SUBSCREEN_ID_DEFAULT || subscreen->screenId == FIELD_SUBSCREEN_ID_CGEAR_WELCOME) {
         return subscreen->work;
     }
     return NULL;
@@ -593,28 +593,28 @@ static GameEvent *FieldSubscreen_BeaconView_CheckEvent(FieldSubscreen *subscreen
     return BeaconView_CheckEvent(subscreen->work, enabled);
 }
 
-static void FieldSubscreen_FMission_Init(FieldSubscreen *subscreen, u32 previousScreenId) {
+static void FieldSubscreen_FunfestMission_Init(FieldSubscreen *subscreen, u32 previousScreenId) {
     GFL_OvlLoad(OVERLAY_BEACON_VIEW_COMMON);
     GFL_OvlLoad(OVERLAY_FMISSION_VIEW);
     subscreen->work = FMissionView_Create(Field_GetGameSystem(subscreen->field), subscreen);
 }
 
-static void FieldSubscreen_FMission_Terminate(FieldSubscreen *subscreen) {
+static void FieldSubscreen_FunfestMission_Terminate(FieldSubscreen *subscreen) {
     FMissionView_Free(subscreen->work);
     GFL_OvlUnload(OVERLAY_FMISSION_VIEW);
     GFL_OvlUnload(OVERLAY_BEACON_VIEW_COMMON);
 }
 
-static void FieldSubscreen_FMission_Update(FieldSubscreen *subscreen, BOOL active) {
+static void FieldSubscreen_FunfestMission_Update(FieldSubscreen *subscreen, BOOL active) {
     FMissionView_Update(subscreen->work, active);
 }
 
 // Prints the view's queued text, whether or not the queue empties
-static void FieldSubscreen_FMission_UpdateAltFrame(FieldSubscreen *subscreen, BOOL active) {
+static void FieldSubscreen_FunfestMission_UpdateAltFrame(FieldSubscreen *subscreen, BOOL active) {
     FMissionView_IsPrinting(subscreen->work);
 }
 
-static GameEvent *FieldSubscreen_FMission_CheckEvent(FieldSubscreen *subscreen, BOOL enabled) {
+static GameEvent *FieldSubscreen_FunfestMission_CheckEvent(FieldSubscreen *subscreen, BOOL enabled) {
     return FMissionView_CheckEvent(subscreen->work, enabled);
 }
 

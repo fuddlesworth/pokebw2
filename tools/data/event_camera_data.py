@@ -6,7 +6,7 @@ once, and pack builds ARCID_SCRCMD_CAMERA (a/1/6/1) from them, which the build d
     event_camera_data.py pack res/field/cameras/event ARCHIVE
 
 <n>.json is position n, an EvCameraMoveData (scrcmd_camera.c), which the script command
-Scrcmd_Camera_EvCameraMoveToCommon names by its number and moves the event camera to over a number of frames: the
+ScriptCommand_Camera_EvCameraMoveToCommon names by its number and moves the event camera to over a number of frames: the
 camera's pitch, yaw, distance and target, and which of them the move animates (FieldEvCameraAnimationFlags).
 Angles are in 65536ths of a turn and the distance and target in 4096ths of a unit, as the code passes them on.
 

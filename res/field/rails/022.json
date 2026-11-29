@@ -185,19 +185,19 @@
     ],
     "cameras": [
         {
-            "function": "RailCameraFuncSetStaticPYDist",
+            "function": "RailCameraFunctionSetStaticPYDistance",
             "params": [ 6968, 0, 962560, 0, 0, 0, 0, 0 ]
         },
         {
-            "function": "RailCameraFuncSetStaticPYDist",
+            "function": "RailCameraFunctionSetStaticPYDistance",
             "params": [ 6568, 0, 917504, 0, 0, 0, 0, 0 ]
         },
         {
-            "function": "RailCameraFuncSetStaticPYDist",
+            "function": "RailCameraFunctionSetStaticPYDistance",
             "params": [ 6568, 0, 917504, 0, 0, 0, 0, 0 ]
         },
         {
-            "function": "RailCameraFuncSetStaticPYDist",
+            "function": "RailCameraFunctionSetStaticPYDistance",
             "params": [ 6968, 0, 962560, 0, 0, 0, 0, 0 ]
         },
         {

@@ -48,7 +48,7 @@ typedef struct {
     MsgData *abilityInfo;
     MsgData *natureNames;
     WordSet *wordSet;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     StrBuf *strings[BOX_SEARCH_STRING_COUNT];
     BmpWin *windows[BOX_SEARCH_WINDOW_COUNT];
     PrintWindow printWindows[BOX_SEARCH_WINDOW_COUNT];

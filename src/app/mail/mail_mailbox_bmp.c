@@ -134,17 +134,17 @@ void MailBox_DrawMailFrame(MailBoxWork *work, u32 frame, u32 windowIndex, u32 ma
     printState = &work->view->printStates[windowIndex];
     GFL_BitmapFill(tileA, 4);
     GFL_BitmapFill(tileB, 4);
-    GFL_StrBufLoadString(work->view->strbuf, MailData_GetTrainerName(mail));
+    GFL_StrBufLoadString(work->view->stringBuffer, MailData_GetTrainerName(mail));
     for (i = 0; i < 8; i++) {
         GFL_BitmapCopyArea(BmpWin_GetBitmap(window), tileA, 0, 0, i * 8, 0, 8, 8, GFL_BITMAP_NO_COLOR_KEY);
         GFL_BitmapCopyArea(BmpWin_GetBitmap(window), tileB, 0, 0, i * 8, 8, 8, 8, GFL_BITMAP_NO_COLOR_KEY);
     }
     GFL_BitmapFill(BmpWin_GetBitmap(window), 4);
     if (MailData_GetTrainerGender(mail) == GENDER_MALE) {
-        MailBox_PrintString(window, work->view->strbuf, printState, work->view->printQueue, 0, 0, work->font,
+        MailBox_PrintString(window, work->view->stringBuffer, printState, work->view->printQueue, 0, 0, work->font,
                             PRINT_COLOR(5, 6, 4), PRINT_ALIGN_LEFT);
     } else {
-        MailBox_PrintString(window, work->view->strbuf, printState, work->view->printQueue, 0, 0, work->font,
+        MailBox_PrintString(window, work->view->stringBuffer, printState, work->view->printQueue, 0, 0, work->font,
                             PRINT_COLOR(7, 8, 4), PRINT_ALIGN_LEFT);
     }
     BGWinFrame_WriteBmpWin(work->view->frames, frame, window);
@@ -183,8 +183,9 @@ static void MailBox_PrintMessage(MailBoxWork *work) {
     BmpWin *window = work->view->windows[MAILBOX_WIN_MESSAGE];
 
     GFL_BitmapFill(BmpWin_GetBitmap(window), 15);
-    work->view->stream = PrintStream_Create(window, 0, 0, work->view->strbuf, work->font, TextSpeed_GetCurrentWait(),
-                                            work->view->tcbManager, 0, HEAPID_MAILBOX_VIEW, 15);
+    work->view->stream =
+        PrintStream_Create(window, 0, 0, work->view->stringBuffer, work->font, TextSpeed_GetCurrentWait(),
+                           work->view->tcbManager, 0, HEAPID_MAILBOX_VIEW, 15);
 }
 
 void MailBox_PrintWhatWouldYouLike(MailBoxWork *work) {
@@ -192,7 +193,7 @@ void MailBox_PrintWhatWouldYouLike(MailBoxWork *work) {
 
     MailBox_RegisterAuthorName(work, 0);
     str = GFL_MsgDataLoadStrbufNew(work->view->msgData, Mailbox_Text_WhatWouldLikeS);
-    GFL_WordSetFormatStrbuf(work->view->wordSet, work->view->strbuf, str);
+    GFL_WordSetFormatStrbuf(work->view->wordSet, work->view->stringBuffer, str);
     GFL_StrBufFree(str);
     MailBox_PrintMessage(work);
 }
@@ -213,19 +214,19 @@ void MailBox_HideMessageWindow(MailBoxWork *work) {
 void MailBox_SetMessage(MailBoxWork *work, u32 message) {
     switch (message) {
     case MAILBOX_MESSAGE_ERASE:
-        GFL_MsgDataLoadStrbuf(work->view->msgData, Mailbox_Text_MessageWillLostOk, work->view->strbuf);
+        GFL_MsgDataLoadStrbuf(work->view->msgData, Mailbox_Text_MessageWillLostOk, work->view->stringBuffer);
         break;
     case MAILBOX_MESSAGE_ERASED:
-        GFL_MsgDataLoadStrbuf(work->view->msgData, Mailbox_Text_MessageErased, work->view->strbuf);
+        GFL_MsgDataLoadStrbuf(work->view->msgData, Mailbox_Text_MessageErased, work->view->stringBuffer);
         break;
     case MAILBOX_MESSAGE_ASK_HOLD:
-        GFL_MsgDataLoadStrbuf(work->view->msgData, Mailbox_Text_LetPokemonHoldMail, work->view->strbuf);
+        GFL_MsgDataLoadStrbuf(work->view->msgData, Mailbox_Text_LetPokemonHoldMail, work->view->stringBuffer);
         break;
     case MAILBOX_MESSAGE_HOLD_DONE:
-        GFL_MsgDataLoadStrbuf(work->view->msgData, Mailbox_Text_MailsMessageErasedPut, work->view->strbuf);
+        GFL_MsgDataLoadStrbuf(work->view->msgData, Mailbox_Text_MailsMessageErasedPut, work->view->stringBuffer);
         break;
     case MAILBOX_MESSAGE_BAG_FULL:
-        GFL_MsgDataLoadStrbuf(work->view->msgData, Mailbox_Text_BagFullMailDiscarded, work->view->strbuf);
+        GFL_MsgDataLoadStrbuf(work->view->msgData, Mailbox_Text_BagFullMailDiscarded, work->view->stringBuffer);
         break;
     }
     MailBox_PrintMessage(work);
@@ -250,8 +251,8 @@ void MailBox_PrintMail(MailBoxWork *work) {
         PMSDraw_Print(work->view->pmsDraw, work->view->windows[MAILBOX_WIN_STAMP], &work->view->stampSentence, 3);
     }
     GFL_BitmapFill(BmpWin_GetBitmap(work->view->windows[MAILBOX_WIN_AUTHOR]), 0);
-    GFL_StrBufLoadString(work->view->strbuf, MailData_GetTrainerName(work->view->mails[work->mailIndex]));
-    MailBox_PrintString(work->view->windows[MAILBOX_WIN_AUTHOR], work->view->strbuf,
+    GFL_StrBufLoadString(work->view->stringBuffer, MailData_GetTrainerName(work->view->mails[work->mailIndex]));
+    MailBox_PrintString(work->view->windows[MAILBOX_WIN_AUTHOR], work->view->stringBuffer,
                         &work->view->printStates[MAILBOX_WIN_AUTHOR], work->view->printQueue, 0, 2, work->font,
                         PRINT_COLOR(1, 2, 0), PRINT_ALIGN_LEFT);
     window = work->view->windows[MAILBOX_WIN_AUTHOR];

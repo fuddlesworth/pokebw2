@@ -90,7 +90,7 @@ static GameEventReturnCode EventLeagueLiftWarp_Callback(GameEvent *event, u32 *s
         player = Field_GetPlayer(field);
         FieldPlayer_GetWPos(player, &pos);
         pos.y = translation.y;
-        FieldPlayer_SetWPos(player, &pos);
+        FieldPlayer_SetWPosition(player, &pos);
         if (GFL_G3DCurveFrameStepLoop(data->curve, FX32_ONE)) {
             GFL_G3DCurveFree(data->curve);
             (*state)++;
@@ -158,7 +158,7 @@ static void LeagueLiftArrival_PlacePlayer(LeagueLiftArrivalData *data) {
     VEC_Set(&pos, matrix->translation.x, matrix->translation.y, matrix->translation.z + FX32_CONST(32));
     pos.x = FX_Whole(pos.x) / 16 * FX32_CONST(16) + FX32_CONST(8);
     pos.z = FX_Whole(pos.z) / 16 * FX32_CONST(16) + FX32_CONST(8);
-    FieldPlayer_SetWPos(player, &pos);
+    FieldPlayer_SetWPosition(player, &pos);
 }
 
 // EventLeagueLiftArrival_Callback's steps: the curve and the camera's delay, the lift's animation and the fade in,
@@ -241,7 +241,7 @@ static GameEventReturnCode EventLeagueLiftArrival_Callback(GameEvent *event, u32
         FieldPlayer_GetWPos(player, &pos);
         GetHeightFromMap(actor, &pos, &height);
         pos.y = height;
-        FieldPlayer_SetWPos(player, &pos);
+        FieldPlayer_SetWPosition(player, &pos);
         (*state)++;
         break;
     case LEAGUE_LIFT_ARRIVAL_STEP_END:

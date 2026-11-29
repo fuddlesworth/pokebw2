@@ -7,7 +7,7 @@ the ROM once, and pack builds ARCID_LAND_DATA_PATCH (a/1/5/4) from them, which t
 
 <n>.json is the archive's file n, which a Join Avenue shop's column 6 or 7 names (ResortShopData_GetShopParam, for the
 occupants at odd and even places): the tiles that resort_mapcreate.c writes over the avenue's terrain where the shop
-stands (LandDataPatch_OverwriteAttr), an RD chunk's tiles with their two planes, and the props it adds there
+stands (LandDataPatch_OverwriteAttribute), an RD chunk's tiles with their two planes, and the props it adds there
 (LoadLandDataPatchBuildings).
 
 Both versions have the same files. land_patch.schema.json describes the fields.

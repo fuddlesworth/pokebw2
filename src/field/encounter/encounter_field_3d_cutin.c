@@ -60,11 +60,11 @@ typedef struct {
     u32 elapsed;
     fx32 step;
     TCB *tcb;
-} Fld3DCiFade;
+} Field3DCiFade;
 
-typedef BOOL (*Fld3DCiControlFunc)(GameEvent *event, Fld3DCi *ci);
+typedef BOOL (*Field3DCiControlFunction)(GameEvent *event, Fld3DCi *ci);
 
-// The scene of an effect, as Fld3DCi_LoadG3DSceneTemplate builds it from the effect's file, and what the effect
+// The scene of an effect, as Field3DCutin_LoadG3DSceneTemplate builds it from the effect's file, and what the effect
 // does with it
 typedef struct {
     G3DSceneResourceSetup *resources;
@@ -80,12 +80,12 @@ typedef struct {
     u8 animation1Count;
     u8 animation2Count;
     u16 dimCapture;
-    // The slot of the effect's sound and fade lists in FLD3DCI_SOUND_KEYS and FLD3DCI_FADE_KEYS
+    // The slot of the effect's sound and fade lists in FIELD_3D_CUTIN_SOUND_KEYS and FIELD_3D_CUTIN_FADE_KEYS
     u16 keyList;
     u32 disableMovement;
     u32 param;
     u32 fogEnabled;
-} Fld3DCiScene;
+} Field3DCiScene;
 
 // An effect's file in ARCID_FLD3D_CI_FILE
 typedef struct {
@@ -96,15 +96,15 @@ typedef struct {
     u16 animations1[4];
     u16 animations2[4];
     u16 dimCapture;
-    // The slot of the effect's sound and fade lists in FLD3DCI_SOUND_KEYS and FLD3DCI_FADE_KEYS
+    // The slot of the effect's sound and fade lists in FIELD_3D_CUTIN_SOUND_KEYS and FIELD_3D_CUTIN_FADE_KEYS
     u16 keyList;
-} Fld3DCiFile;
+} Field3DCiFile;
 
 // The data of the event that runs a field effect
 typedef struct {
     Fld3DCi *ci;
-    Fld3DCiScene scene;
-} Fld3DCiEvent;
+    Field3DCiScene scene;
+} Field3DCiEvent;
 
 typedef struct {
     u32 species;
@@ -117,7 +117,7 @@ typedef struct {
     u16 cryDelay;
     u16 cryHold;
     u32 voice;
-} PokeSpriteParam;
+} PokemonSpriteParam;
 
 typedef struct {
     u32 animation;
@@ -137,7 +137,7 @@ typedef struct {
 // model, and the graphics to put in them
 typedef struct {
     char texName[0x14];
-    char palName[0x14];
+    char paletteName[0x14];
     u8 resource;
     u8 charFile;
     u8 palFile;
@@ -146,24 +146,24 @@ typedef struct {
     u8 height;
     u8 srcStride;
     u8 srcOffset;
-} Fld3DCiBitmapEntry;
+} Field3DCiBitmapEntry;
 
 typedef union {
     struct {
         u8 unk0[0x80];
         BitmapConvParam conv;
     } bitmapConv;
-    PokeSpriteParam pokeSprite;
+    PokemonSpriteParam pokemonSprite;
     CutinParam cutin;
     u32 words[34];
-} Fld3DCiParam;
+} Field3DCiParam;
 
 // The state of a field effect: its 3D scene, its cameras and the effect that runs
 struct Fld3DCi {
     FieldParticle *particleSystem;
     G3DCamera *camera;
     G3DCamera *camera2;
-    u32 cameraSel;
+    u32 cameraSelect;
     u16 heapId;
     G3DManager *mgr;
     u32 scene;
@@ -184,12 +184,12 @@ struct Fld3DCi {
     GFLBitmap *bitmap;
     void *charData;
     void *paletteData;
-    Fld3DCiParam param;
+    Field3DCiParam param;
     u32 particleFinished;
     u32 actor1Finished;
     u32 actor2Finished;
     GameEventCallback callback;
-    Fld3DCiControlFunc control;
+    Field3DCiControlFunction control;
     // The step of the cut-ins' control, EventFieldEffectCutinSub_ControlEffect
     u32 controlState;
     u16 frame;
@@ -197,13 +197,14 @@ struct Fld3DCi {
     u16 fadeIndex;
     u8 pad13e[2];
     u32 dimDone;
-    Fld3DCiFade *fade;
+    Field3DCiFade *fade;
 };
 
 // The default camera, as the field's (FieldG3D_CreateCamera): a 40-degree perspective at 4:3, from 1 to 1024 units.
-// The up vector is the inline's own local, so it takes the lowest stack slot of Fld3DCi_Create's frame, and its
+// The up vector is the inline's own local, so it takes the lowest stack slot of Field3DCutin_Create's frame, and its
 // initializer is listed in MWCC's size sort of the file's data where the inline is defined, before the tables
-static inline G3DCamera *Fld3DCi_CreateDefaultCamera(const VecFx32 *position, const VecFx32 *target, HeapID heapId) {
+static inline G3DCamera *Field3DCutin_CreateDefaultCamera(const VecFx32 *position, const VecFx32 *target,
+                                                          HeapID heapId) {
     VecFx32 up = { 0, FX32_ONE, 0 };
 
     return GFL_G3DCameraCreate(G3DCAM_PROJECTION_PERSPECTIVE, FX_SinIdx(DEG_TO_IDX(20)), FX_CosIdx(DEG_TO_IDX(20)),
@@ -212,14 +213,14 @@ static inline G3DCamera *Fld3DCi_CreateDefaultCamera(const VecFx32 *position, co
 
 #define FIELD_EFFECT_COUNT 117
 
-static const Fld3DCiSoundKey FLD3DCI_SOUND_KEYS_06[] = {
+static const Field3DCiSoundKey FIELD_3D_CUTIN_SOUND_KEYS_06[] = {
     { SEQ_SE_TDEMO_003, 25 },        { SEQ_SE_SW_CI_VSCHAMP_01, 54 },
     { SEQ_SE_SW_CI_VSCHAMP_02, 55 }, { SEQ_SE_SW_CI_VSCHAMP_02, 65 },
     { SEQ_SE_SW_CI_VSCHAMP_03, 89 }, { SEQ_SE_SW_CI_VSCHAMP_04, 90 },
     { SEQ_SE_W009_01, 150 },         { -1 },
 };
 
-static const Fld3DCiSoundKey FLD3DCI_SOUND_KEYS_33[] = {
+static const Field3DCiSoundKey FIELD_3D_CUTIN_SOUND_KEYS_33[] = {
     { SEQ_SE_SW_KUSABI_IN_02, 2 },   { SEQ_SE_SW_KUSABI_IN_03, 5 },
     { SEQ_SE_SW_KUSABI_IN_04, 169 }, { SEQ_SE_SW_KUSABI_IN_05, 257 },
     { SEQ_SE_SW_KUSABI_IN_06, 260 }, { SEQ_SE_SW_KUSABI_IN_07, 446 },
@@ -229,7 +230,7 @@ static const Fld3DCiSoundKey FLD3DCI_SOUND_KEYS_33[] = {
     { SEQ_SE_SW_KUSABI_IN_13, 576 }, { -1 },
 };
 
-static const Fld3DCiSoundKey FLD3DCI_SOUND_KEYS_34[] = {
+static const Field3DCiSoundKey FIELD_3D_CUTIN_SOUND_KEYS_34[] = {
     { SEQ_SE_SW_KUSABI_IN_02, 2 },   { SEQ_SE_SW_KUSABI_IN_03, 5 },
     { SEQ_SE_SW_KUSABI_IN_04, 169 }, { SEQ_SE_SW_KUSABI_IN_05, 257 },
     { SEQ_SE_SW_KUSABI_IN_06, 260 }, { SEQ_SE_SW_KUSABI_IN_07, 446 },
@@ -241,27 +242,32 @@ static const Fld3DCiSoundKey FLD3DCI_SOUND_KEYS_34[] = {
 
 // The sound effects of each effect, by its key list. Declared before the fades, which puts the two tables in the
 // ROM's order in MWCC's size sort of the file's data
-static const Fld3DCiSoundKey *const FLD3DCI_SOUND_KEYS[] = {
-    FLD3DCI_SOUND_KEYS_00, FLD3DCI_SOUND_KEYS_01, FLD3DCI_SOUND_KEYS_02, FLD3DCI_SOUND_KEYS_03, FLD3DCI_SOUND_KEYS_04,
-    FLD3DCI_SOUND_KEYS_05, FLD3DCI_SOUND_KEYS_06, FLD3DCI_SOUND_KEYS_07, FLD3DCI_SOUND_KEYS_08, FLD3DCI_SOUND_KEYS_09,
-    FLD3DCI_SOUND_KEYS_10, FLD3DCI_SOUND_KEYS_11, FLD3DCI_SOUND_KEYS_12, FLD3DCI_SOUND_KEYS_13, FLD3DCI_SOUND_KEYS_14,
-    FLD3DCI_SOUND_KEYS_15, FLD3DCI_SOUND_KEYS_16, FLD3DCI_SOUND_KEYS_17, FLD3DCI_SOUND_KEYS_18, FLD3DCI_SOUND_KEYS_19,
-    FLD3DCI_SOUND_KEYS_20, FLD3DCI_SOUND_KEYS_21, FLD3DCI_SOUND_KEYS_22, FLD3DCI_SOUND_KEYS_23, FLD3DCI_SOUND_KEYS_24,
-    FLD3DCI_SOUND_KEYS_25, FLD3DCI_SOUND_KEYS_26, FLD3DCI_SOUND_KEYS_27, FLD3DCI_SOUND_KEYS_28, FLD3DCI_SOUND_KEYS_29,
-    FLD3DCI_SOUND_KEYS_30, FLD3DCI_SOUND_KEYS_31, FLD3DCI_SOUND_KEYS_32, FLD3DCI_SOUND_KEYS_33, FLD3DCI_SOUND_KEYS_34,
-    FLD3DCI_SOUND_KEYS_35,
+static const Field3DCiSoundKey *const FIELD_3D_CUTIN_SOUND_KEYS[] = {
+    FIELD_3D_CUTIN_SOUND_KEYS_00, FIELD_3D_CUTIN_SOUND_KEYS_01, FIELD_3D_CUTIN_SOUND_KEYS_02,
+    FIELD_3D_CUTIN_SOUND_KEYS_03, FIELD_3D_CUTIN_SOUND_KEYS_04, FIELD_3D_CUTIN_SOUND_KEYS_05,
+    FIELD_3D_CUTIN_SOUND_KEYS_06, FIELD_3D_CUTIN_SOUND_KEYS_07, FIELD_3D_CUTIN_SOUND_KEYS_08,
+    FIELD_3D_CUTIN_SOUND_KEYS_09, FIELD_3D_CUTIN_SOUND_KEYS_10, FIELD_3D_CUTIN_SOUND_KEYS_11,
+    FIELD_3D_CUTIN_SOUND_KEYS_12, FIELD_3D_CUTIN_SOUND_KEYS_13, FIELD_3D_CUTIN_SOUND_KEYS_14,
+    FIELD_3D_CUTIN_SOUND_KEYS_15, FIELD_3D_CUTIN_SOUND_KEYS_16, FIELD_3D_CUTIN_SOUND_KEYS_17,
+    FIELD_3D_CUTIN_SOUND_KEYS_18, FIELD_3D_CUTIN_SOUND_KEYS_19, FIELD_3D_CUTIN_SOUND_KEYS_20,
+    FIELD_3D_CUTIN_SOUND_KEYS_21, FIELD_3D_CUTIN_SOUND_KEYS_22, FIELD_3D_CUTIN_SOUND_KEYS_23,
+    FIELD_3D_CUTIN_SOUND_KEYS_24, FIELD_3D_CUTIN_SOUND_KEYS_25, FIELD_3D_CUTIN_SOUND_KEYS_26,
+    FIELD_3D_CUTIN_SOUND_KEYS_27, FIELD_3D_CUTIN_SOUND_KEYS_28, FIELD_3D_CUTIN_SOUND_KEYS_29,
+    FIELD_3D_CUTIN_SOUND_KEYS_30, FIELD_3D_CUTIN_SOUND_KEYS_31, FIELD_3D_CUTIN_SOUND_KEYS_32,
+    FIELD_3D_CUTIN_SOUND_KEYS_33, FIELD_3D_CUTIN_SOUND_KEYS_34, FIELD_3D_CUTIN_SOUND_KEYS_35,
 };
 
 // The screen fades of each effect, by its key list
-static const Fld3DCiFadeKey *const FLD3DCI_FADE_KEYS[] = {
-    FLD3DCI_FADE_KEYS_00, FLD3DCI_FADE_KEYS_01, FLD3DCI_FADE_KEYS_02, FLD3DCI_FADE_KEYS_03, FLD3DCI_FADE_KEYS_04,
-    FLD3DCI_FADE_KEYS_05, FLD3DCI_FADE_KEYS_06, FLD3DCI_FADE_KEYS_07, FLD3DCI_FADE_KEYS_08, FLD3DCI_FADE_KEYS_09,
-    FLD3DCI_FADE_KEYS_10, FLD3DCI_FADE_KEYS_11, FLD3DCI_FADE_KEYS_12, FLD3DCI_FADE_KEYS_13, FLD3DCI_FADE_KEYS_14,
-    FLD3DCI_FADE_KEYS_15, FLD3DCI_FADE_KEYS_16, FLD3DCI_FADE_KEYS_17, FLD3DCI_FADE_KEYS_18, FLD3DCI_FADE_KEYS_19,
-    FLD3DCI_FADE_KEYS_20, FLD3DCI_FADE_KEYS_21, FLD3DCI_FADE_KEYS_22, FLD3DCI_FADE_KEYS_23, FLD3DCI_FADE_KEYS_24,
-    FLD3DCI_FADE_KEYS_25, FLD3DCI_FADE_KEYS_26, FLD3DCI_FADE_KEYS_27, FLD3DCI_FADE_KEYS_28, FLD3DCI_FADE_KEYS_29,
-    FLD3DCI_FADE_KEYS_30, FLD3DCI_FADE_KEYS_31, FLD3DCI_FADE_KEYS_32, FLD3DCI_FADE_KEYS_33, FLD3DCI_FADE_KEYS_34,
-    FLD3DCI_FADE_KEYS_35,
+static const Field3DCiFadeKey *const FIELD_3D_CUTIN_FADE_KEYS[] = {
+    FIELD_3D_CUTIN_FADE_KEYS_00, FIELD_3D_CUTIN_FADE_KEYS_01, FIELD_3D_CUTIN_FADE_KEYS_02, FIELD_3D_CUTIN_FADE_KEYS_03,
+    FIELD_3D_CUTIN_FADE_KEYS_04, FIELD_3D_CUTIN_FADE_KEYS_05, FIELD_3D_CUTIN_FADE_KEYS_06, FIELD_3D_CUTIN_FADE_KEYS_07,
+    FIELD_3D_CUTIN_FADE_KEYS_08, FIELD_3D_CUTIN_FADE_KEYS_09, FIELD_3D_CUTIN_FADE_KEYS_10, FIELD_3D_CUTIN_FADE_KEYS_11,
+    FIELD_3D_CUTIN_FADE_KEYS_12, FIELD_3D_CUTIN_FADE_KEYS_13, FIELD_3D_CUTIN_FADE_KEYS_14, FIELD_3D_CUTIN_FADE_KEYS_15,
+    FIELD_3D_CUTIN_FADE_KEYS_16, FIELD_3D_CUTIN_FADE_KEYS_17, FIELD_3D_CUTIN_FADE_KEYS_18, FIELD_3D_CUTIN_FADE_KEYS_19,
+    FIELD_3D_CUTIN_FADE_KEYS_20, FIELD_3D_CUTIN_FADE_KEYS_21, FIELD_3D_CUTIN_FADE_KEYS_22, FIELD_3D_CUTIN_FADE_KEYS_23,
+    FIELD_3D_CUTIN_FADE_KEYS_24, FIELD_3D_CUTIN_FADE_KEYS_25, FIELD_3D_CUTIN_FADE_KEYS_26, FIELD_3D_CUTIN_FADE_KEYS_27,
+    FIELD_3D_CUTIN_FADE_KEYS_28, FIELD_3D_CUTIN_FADE_KEYS_29, FIELD_3D_CUTIN_FADE_KEYS_30, FIELD_3D_CUTIN_FADE_KEYS_31,
+    FIELD_3D_CUTIN_FADE_KEYS_32, FIELD_3D_CUTIN_FADE_KEYS_33, FIELD_3D_CUTIN_FADE_KEYS_34, FIELD_3D_CUTIN_FADE_KEYS_35,
 };
 
 // The free heap each effect needs; the effects after the 71st need none
@@ -274,59 +280,60 @@ static const u32 FIELD_EFFECT_HEAP_SIZES[FIELD_EFFECT_COUNT] = {
     0x29fac, 0x27630, 0x3438,  0x3438, 0x3438,  0x3438,  0xd530,  0xcf20,  0xcf20,  0xe570,  0xd530,
 };
 
-static void Fld3DCi_LoadG3DScene(Fld3DCi *ci, const G3DSceneSetup *setup);
-static GameEvent *EventFieldEffect_CreatePokeSpriteCore(GameSystem *gsys, Fld3DCi *ci, u32 species, u32 form, u32 sex,
-                                                        u32 rare, u32 egg);
+static void Field3DCutin_LoadG3DScene(Fld3DCi *ci, const G3DSceneSetup *setup);
+static GameEvent *EventFieldEffect_CreatePokemonSpriteCore(GameSystem *gsys, Fld3DCi *ci, u32 species, u32 form,
+                                                           u32 sex, u32 rare, u32 egg);
 static GameEventReturnCode EventFieldEffect_Callback(GameEvent *event, u32 *state, void *work);
-static BOOL Fld3DCi_UpdateParticles(Fld3DCi *ci);
-static BOOL Fld3DCi_UpdateActor1(Fld3DCi *ci);
-static BOOL Fld3DCi_UpdateActor2(Fld3DCi *ci);
-static void EventFieldEffect_LoadGraphics(GameEvent *event, Fld3DCi *ci, Fld3DCiScene *scene, u8 effectId);
-static void Fld3DCi_FreeG3D(Fld3DCi *ci, Fld3DCiScene *scene);
-static void Fld3DCi_CreateEmitter(Fld3DCi *ci, int id);
-static void Fld3DCi_FollowTargetCallback(SPLEmitter *emitter);
-static void Fld3DCi_LoadG3DSceneTemplate(Fld3DCiScene *scene, u32 fileId, HeapID heapId);
-static void Fld3DCi_FreeSceneTemplate(Fld3DCiScene *scene);
-static void Fld3DCi_RequestScreenCap(Fld3DCi *ci);
-static void Fld3DCi_ScreenCapTCB(TCB *tcb, void *work);
-static void Fld3DCi_BackupBGPriorities(Fld3DCi *ci);
-static void Fld3DCi_BackupScreenDispA(Fld3DCi *ci);
-static void Fld3DCi_RestoreBGPriorities(Fld3DCi *ci);
-static void Fld3DCi_RestoreScreenDispA(Fld3DCi *ci);
-static GameEventReturnCode EventFieldEffectPokeSpriteSub_Callback(GameEvent *event, u32 *state, void *work);
-static BOOL EventFieldEffectPokeSpriteSub_ControlEffect(GameEvent *event, Fld3DCi *ci);
+static BOOL Field3DCutin_UpdateParticles(Fld3DCi *ci);
+static BOOL Field3DCutin_UpdateActor1(Fld3DCi *ci);
+static BOOL Field3DCutin_UpdateActor2(Fld3DCi *ci);
+static void EventFieldEffect_LoadGraphics(GameEvent *event, Fld3DCi *ci, Field3DCiScene *scene, u8 effectId);
+static void Field3DCutin_FreeG3D(Fld3DCi *ci, Field3DCiScene *scene);
+static void Field3DCutin_CreateEmitter(Fld3DCi *ci, int id);
+static void Field3DCutin_FollowTargetCallback(SPLEmitter *emitter);
+static void Field3DCutin_LoadG3DSceneTemplate(Field3DCiScene *scene, u32 fileId, HeapID heapId);
+static void Field3DCutin_FreeSceneTemplate(Field3DCiScene *scene);
+static void Field3DCutin_RequestScreenCap(Fld3DCi *ci);
+static void Field3DCutin_ScreenCapTCB(TCB *tcb, void *work);
+static void Field3DCutin_BackupBGPriorities(Fld3DCi *ci);
+static void Field3DCutin_BackupScreenDisplayA(Fld3DCi *ci);
+static void Field3DCutin_RestoreBGPriorities(Fld3DCi *ci);
+static void Field3DCutin_RestoreScreenDisplayA(Fld3DCi *ci);
+static GameEventReturnCode EventFieldEffectPokemonSpriteSub_Callback(GameEvent *event, u32 *state, void *work);
+static BOOL EventFieldEffectPokemonSpriteSub_ControlEffect(GameEvent *event, Fld3DCi *ci);
 static GameEventReturnCode EventFieldEffectFadeOutWhite_Callback(GameEvent *event, u32 *state, void *work);
 static GameEventReturnCode EventFieldEffectFadeInWhiteTop_Callback(GameEvent *event, u32 *state, void *work);
 static GameEventReturnCode EventFieldEffectFadeInAllBlack_Callback(GameEvent *event, u32 *state, void *work);
-static BOOL Fld3DCi_IsFlyArrivalEffect(u16 effectId);
-static BOOL Fld3DCi_IsNoFadeOutEffect(u16 effectId);
-static u32 Fld3DCi_GetTexDataOffset(const NNSG3dResTex *tex, const NNSG3dResDictTexData *data);
-static u32 Fld3DCi_GetPlttDataOffset(const NNSG3dResTex *tex, const NNSG3dResDictPlttData *data);
+static BOOL Field3DCutin_IsFlyArrivalEffect(u16 effectId);
+static BOOL Field3DCutin_IsNoFadeOutEffect(u16 effectId);
+static u32 Field3DCutin_GetTexDataOffset(const NNSG3dResTex *tex, const NNSG3dResDictTexData *data);
+static u32 Field3DCutin_GetPlttDataOffset(const NNSG3dResTex *tex, const NNSG3dResDictPlttData *data);
 static u32 NNS_G3DResTexGetTexRAMAddress(const NNSG3dResTex *tex, const char *name);
 static u32 NNS_G3DResTexGetPltRAMAddress(const NNSG3dResTex *tex, const char *name);
 static void NNS_G3DNormalizeName(NNSG3dResName *dest, const char *name);
 static void EventFieldEffect_DimCaptureColor(void);
-static void Fld3DCi_InitEventData(Fld3DCi *ci, Fld3DCiEvent *data);
-static void Fld3DCi_UpdateSound(Fld3DCi *ci, u8 keyList);
-static void Fld3DCi_UpdateFade(Fld3DCi *ci, u8 keyList);
-static void Fld3DCi_DisplayRestoreTask(TCB *tcb, void *work);
-static Fld3DCiFade *Fld3DCiFade_Create(u32 heapId);
-static void Fld3DCi_AllFadeTCB(TCB *tcb, void *work);
-static void Fld3DCiFadeState_Apply(Fld3DCiFade *fade);
-static void Fld3DCiFadeState_Set(Fld3DCiFade *fade, u32 flags, int from, int to, int frames);
-static void Fld3DCiFade_Free(Fld3DCiFade *fade);
-static BOOL Fld3DCiFade_IsRunning(Fld3DCiFade *fade);
-static void Fld3DCi_ConvG2DToG3D(Fld3DCi *ci, const char *texName, const char *palName, u32 charFile, u32 palFile,
-                                 u8 width, u8 height, u8 srcStride, u8 srcOffset, u8 resource, u8 palOffset);
+static void Field3DCutin_InitEventData(Fld3DCi *ci, Field3DCiEvent *data);
+static void Field3DCutin_UpdateSound(Fld3DCi *ci, u8 keyList);
+static void Field3DCutin_UpdateFade(Fld3DCi *ci, u8 keyList);
+static void Field3DCutin_DisplayRestoreTask(TCB *tcb, void *work);
+static Field3DCiFade *Field3DCiFade_Create(u32 heapId);
+static void Field3DCutin_AllFadeTCB(TCB *tcb, void *work);
+static void Field3DCiFadeState_Apply(Field3DCiFade *fade);
+static void Field3DCiFadeState_Set(Field3DCiFade *fade, u32 flags, int from, int to, int frames);
+static void Field3DCiFade_Free(Field3DCiFade *fade);
+static BOOL Field3DCiFade_IsRunning(Field3DCiFade *fade);
+static void Field3DCutin_ConvG2DToG3D(Fld3DCi *ci, const char *texName, const char *paletteName, u32 charFile,
+                                      u32 palFile, u8 width, u8 height, u8 srcStride, u8 srcOffset, u8 resource,
+                                      u8 palOffset);
 static BOOL EventFieldEffectCutinSub_ControlEffect(GameEvent *event, Fld3DCi *ci);
 static GameEventReturnCode EventFieldEffectCutinSub_Callback(GameEvent *event, u32 *state, void *work);
-static GameEventReturnCode EventFld3DCiBitmapConv_Callback(GameEvent *event, u32 *state, void *work);
-static void EventFieldEffectCutinSub_DrawStrToTexture(PlayerInfo *info, RivalDataSave *rival, Fld3DCi *ci,
-                                                      const char *texName, const char *palName, u32 messageId,
-                                                      u16 color, u16 color2, BOOL measure);
-static void EventFieldEffectPokeSpriteSub_ConvertSprite(Fld3DCi *ci);
+static GameEventReturnCode EventField3DCiBitmapConv_Callback(GameEvent *event, u32 *state, void *work);
+static void EventFieldEffectCutinSub_DrawStringToTexture(PlayerInfo *info, RivalDataSave *rival, Fld3DCi *ci,
+                                                         const char *texName, const char *paletteName, u32 messageId,
+                                                         u16 color, u16 color2, BOOL measure);
+static void EventFieldEffectPokemonSpriteSub_ConvertSprite(Fld3DCi *ci);
 
-Fld3DCi *Fld3DCi_Create(HeapID heapId, FieldParticle *particleSystem) {
+Fld3DCi *Field3DCutin_Create(HeapID heapId, FieldParticle *particleSystem) {
     Fld3DCi *ci = GFL_HeapAllocate(heapId, sizeof(Fld3DCi), TRUE, "fld3d_ci.c", 481);
 
     ci->mgr = GFL_G3DMgrCreate(8, 2, heapId);
@@ -337,7 +344,7 @@ Fld3DCi *Fld3DCi_Create(HeapID heapId, FieldParticle *particleSystem) {
         VecFx32 position = { 0, 0, FX32_CONST(128) };
         VecFx32 target = { 0, 0, 0 };
 
-        ci->camera = Fld3DCi_CreateDefaultCamera(&position, &target, heapId);
+        ci->camera = Field3DCutin_CreateDefaultCamera(&position, &target, heapId);
     }
     {
         VecFx32 position = { 0, 0, FX32_CONST(128) };
@@ -347,18 +354,18 @@ Fld3DCi *Fld3DCi_Create(HeapID heapId, FieldParticle *particleSystem) {
         ci->camera2 = GFL_G3DCameraCreate(G3DCAM_PROJECTION_ORTHO, 0x30000, -0x30000, -0x40000, 0x40000, FX32_ONE,
                                           FX32_CONST(1024), 0, &position, &up, &target, heapId);
     }
-    ci->cameraSel = 0;
+    ci->cameraSelect = 0;
     return ci;
 }
 
-void Fld3DCi_Free(Fld3DCi *ci) {
+void Field3DCutin_Free(Fld3DCi *ci) {
     GFL_G3DCameraFree(ci->camera);
     GFL_G3DCameraFree(ci->camera2);
     GFL_G3DMgrFree(ci->mgr);
     GFL_HeapFree(ci);
 }
 
-static void Fld3DCi_LoadG3DScene(Fld3DCi *ci, const G3DSceneSetup *setup) {
+static void Field3DCutin_LoadG3DScene(Fld3DCi *ci, const G3DSceneSetup *setup) {
     ci->scene = GFL_G3DMgrNewScene(ci->mgr, setup);
     ci->srt.scale.x = FX32_ONE;
     ci->srt.scale.y = FX32_ONE;
@@ -369,12 +376,12 @@ static void Fld3DCi_LoadG3DScene(Fld3DCi *ci, const G3DSceneSetup *setup) {
     ci->srt.translation.z = 0;
 }
 
-void Fld3DCi_Draw(Fld3DCi *ci) {
+void Field3DCutin_Draw(Fld3DCi *ci) {
     int first;
     int count;
     u8 i;
 
-    GFL_G3DCameraFlush(ci->cameraSel == 0 ? ci->camera : ci->camera2);
+    GFL_G3DCameraFlush(ci->cameraSelect == 0 ? ci->camera : ci->camera2);
     if (ci->scene != -1) {
         first = GFL_G3DMgrGetSceneFirstActorIdx(ci->mgr, ci->scene);
         count = GFL_G3DSceneGetNodeActorCount(ci->mgr, ci->scene);
@@ -398,23 +405,23 @@ GameEvent *EventFieldEffect_Create(GameSystem *gsys, Fld3DCi *ci, u8 effectId) {
     ci->effectId = effectId;
     ci->callback = 0;
     ci->control = 0;
-    ci->cameraSel = 0;
+    ci->cameraSelect = 0;
     event = GameEvent_Create(gsys, NULL, EventFieldEffect_Callback, 0x44);
-    Fld3DCi_InitEventData(ci, GameEvent_GetData(event));
+    Field3DCutin_InitEventData(ci, GameEvent_GetData(event));
     return event;
 }
 
-static GameEvent *EventFieldEffect_CreatePokeSpriteCore(GameSystem *gsys, Fld3DCi *ci, u32 species, u32 form, u32 sex,
-                                                        u32 rare, u32 egg) {
+static GameEvent *EventFieldEffect_CreatePokemonSpriteCore(GameSystem *gsys, Fld3DCi *ci, u32 species, u32 form,
+                                                           u32 sex, u32 rare, u32 egg) {
     GameEvent *event = EventFieldEffect_Create(gsys, ci, FLD3DCI_POKE_SPRITE);
-    PokeSpriteParam *param;
+    PokemonSpriteParam *param;
 
     if (event == NULL) {
         return NULL;
     }
-    ci->callback = EventFieldEffectPokeSpriteSub_Callback;
-    ci->control = EventFieldEffectPokeSpriteSub_ControlEffect;
-    param = &ci->param.pokeSprite;
+    ci->callback = EventFieldEffectPokemonSpriteSub_Callback;
+    ci->control = EventFieldEffectPokemonSpriteSub_ControlEffect;
+    param = &ci->param.pokemonSprite;
     param->species = species;
     param->form = form;
     param->sex = sex;
@@ -426,7 +433,7 @@ static GameEvent *EventFieldEffect_CreatePokeSpriteCore(GameSystem *gsys, Fld3DC
     return event;
 }
 
-GameEvent *EventFieldEffect_CreatePokeSprite(GameSystem *gsys, Fld3DCi *ci, u8 partySlot) {
+GameEvent *EventFieldEffect_CreatePokemonSprite(GameSystem *gsys, Fld3DCi *ci, u8 partySlot) {
     PartyPkm *pkm = PokeParty_GetPkm(GameData_GetParty(GSYS_GetGameData(gsys)), partySlot);
     u32 species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
     u32 form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
@@ -434,12 +441,12 @@ GameEvent *EventFieldEffect_CreatePokeSprite(GameSystem *gsys, Fld3DCi *ci, u8 p
     BOOL rare = PokeParty_IsRare(pkm);
     u32 egg = PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL);
 
-    return EventFieldEffect_CreatePokeSpriteCore(gsys, ci, species, form, sex, rare, egg);
+    return EventFieldEffect_CreatePokemonSpriteCore(gsys, ci, species, form, sex, rare, egg);
 }
 
 GameEvent *EventFieldEffect_CreateBattleCutin(GameSystem *gsys, Fld3DCi *ci, u32 selection, u32 param) {
     GameEvent *event;
-    Fld3DCiEvent *data;
+    Field3DCiEvent *data;
     const BattleCutinParam *cutin;
     CutinParam *cutinParam;
     u8 header[4];
@@ -452,7 +459,7 @@ GameEvent *EventFieldEffect_CreateBattleCutin(GameSystem *gsys, Fld3DCi *ci, u32
         return NULL;
     }
     data = GameEvent_GetData(event);
-    Fld3DCi_InitEventData(ci, data);
+    Field3DCutin_InitEventData(ci, data);
     data->scene.param = param;
     GFL_ArcSysReadRange(header, ARCID_FLD3D_CI_BITMAP, cutin->cutin, 0, 4);
     if (header[1] != 0 || header[0] != 0) {
@@ -461,7 +468,7 @@ GameEvent *EventFieldEffect_CreateBattleCutin(GameSystem *gsys, Fld3DCi *ci, u32
         ci->callback = NULL;
     }
     ci->control = EventFieldEffectCutinSub_ControlEffect;
-    ci->cameraSel = 2;
+    ci->cameraSelect = 2;
     cutinParam = &ci->param.cutin;
     cutinParam->animation = cutin->animation;
     cutinParam->color = cutin->color;
@@ -476,42 +483,42 @@ GameEvent *EventFieldEffect_CreateBattleCutin(GameSystem *gsys, Fld3DCi *ci, u32
 // and fade in, wait for the sounds to load, run it until it ends and its fade with it, then free it and restore the
 // display
 enum {
-    FLD3DCI_STATE_START,
-    FLD3DCI_STATE_HIDE_ACTOR,
-    FLD3DCI_STATE_CAPTURE,
-    FLD3DCI_STATE_SETUP_3D,
-    FLD3DCI_STATE_LOAD,
-    FLD3DCI_STATE_CALLBACK,
-    FLD3DCI_STATE_START_SCENE,
-    FLD3DCI_STATE_FADE_IN,
-    FLD3DCI_STATE_WAIT_SOUND,
-    FLD3DCI_STATE_UPDATE,
-    FLD3DCI_STATE_WAIT_FADE,
-    FLD3DCI_STATE_FREE,
-    FLD3DCI_STATE_RESTORE_DISPLAY,
-    FLD3DCI_STATE_WAIT_RESTORE,
-    FLD3DCI_STATE_END,
+    FIELD_3D_CUTIN_STATE_START,
+    FIELD_3D_CUTIN_STATE_HIDE_ACTOR,
+    FIELD_3D_CUTIN_STATE_CAPTURE,
+    FIELD_3D_CUTIN_STATE_SETUP_3D,
+    FIELD_3D_CUTIN_STATE_LOAD,
+    FIELD_3D_CUTIN_STATE_CALLBACK,
+    FIELD_3D_CUTIN_STATE_START_SCENE,
+    FIELD_3D_CUTIN_STATE_FADE_IN,
+    FIELD_3D_CUTIN_STATE_WAIT_SOUND,
+    FIELD_3D_CUTIN_STATE_UPDATE,
+    FIELD_3D_CUTIN_STATE_WAIT_FADE,
+    FIELD_3D_CUTIN_STATE_FREE,
+    FIELD_3D_CUTIN_STATE_RESTORE_DISPLAY,
+    FIELD_3D_CUTIN_STATE_WAIT_RESTORE,
+    FIELD_3D_CUTIN_STATE_END,
 };
 
 static GameEventReturnCode EventFieldEffect_Callback(GameEvent *event, u32 *state, void *work) {
-    Fld3DCiEvent *data = work;
+    Field3DCiEvent *data = work;
     Fld3DCi *ci = data->ci;
     GameSystem *gsys = GameEvent_GetGameSystem(event);
     Field *field = GSYS_GetField(gsys);
 
     switch (*state) {
-    case FLD3DCI_STATE_START:
+    case FIELD_3D_CUTIN_STATE_START:
         if (data->scene.disableMovement) {
             DisableAllActorsMovement(Field_GetActorSystem(field));
         }
-        Fld3DCi_BackupBGPriorities(ci);
-        Fld3DCi_BackupScreenDispA(ci);
-        if (!Fld3DCi_IsFlyArrivalEffect(ci->effectId) && !Fld3DCi_IsNoFadeOutEffect(ci->effectId)) {
+        Field3DCutin_BackupBGPriorities(ci);
+        Field3DCutin_BackupScreenDisplayA(ci);
+        if (!Field3DCutin_IsFlyArrivalEffect(ci->effectId) && !Field3DCutin_IsNoFadeOutEffect(ci->effectId)) {
             GameEvent_ChainNext(event, GameEvent_Create(gsys, event, EventFieldEffectFadeOutWhite_Callback, 0));
         }
         (*state)++;
         break;
-    case FLD3DCI_STATE_HIDE_ACTOR:
+    case FIELD_3D_CUTIN_STATE_HIDE_ACTOR:
         (*state)++;
         if (ci->effectId == FLD3DCI_FLY_OUT_MALE || ci->effectId == FLD3DCI_FLY_OUT_FEMALE) {
             SetActorHidden(FieldPlayer_GetActor(Field_GetPlayer(field)), TRUE);
@@ -525,12 +532,12 @@ static GameEventReturnCode EventFieldEffect_Callback(GameEvent *event, u32 *stat
             }
             break;
         }
-    case FLD3DCI_STATE_CAPTURE:
+    case FIELD_3D_CUTIN_STATE_CAPTURE:
         Field_SetEffectRunningFlag(field, TRUE);
-        Fld3DCi_RequestScreenCap(ci);
+        Field3DCutin_RequestScreenCap(ci);
         (*state)++;
         break;
-    case FLD3DCI_STATE_SETUP_3D:
+    case FIELD_3D_CUTIN_STATE_SETUP_3D:
         if (ci->screenCapDone == 0) {
             break;
         }
@@ -553,11 +560,11 @@ static GameEventReturnCode EventFieldEffect_Callback(GameEvent *event, u32 *stat
         }
         (*state)++;
         break;
-    case FLD3DCI_STATE_LOAD:
+    case FIELD_3D_CUTIN_STATE_LOAD:
         EventFieldEffect_LoadGraphics(event, ci, &data->scene, ci->effectId);
         (*state)++;
         break;
-    case FLD3DCI_STATE_CALLBACK:
+    case FIELD_3D_CUTIN_STATE_CALLBACK:
         (*state)++;
         if (ci->callback != NULL) {
             GameSystem *gameSystem = GameEvent_GetGameSystem(event);
@@ -565,8 +572,8 @@ static GameEventReturnCode EventFieldEffect_Callback(GameEvent *event, u32 *stat
             GameEvent_ChainNext(event, GameEvent_Create(gameSystem, event, ci->callback, 0));
             break;
         }
-    case FLD3DCI_STATE_START_SCENE:
-        ci->fade = Fld3DCiFade_Create(ci->heapId);
+    case FIELD_3D_CUTIN_STATE_START_SCENE:
+        ci->fade = Field3DCiFade_Create(ci->heapId);
         GFL_BGSysSetBGEnabled(2, 1);
         GFL_BGSysSetBGEnabled(0, 1);
         GFL_HeapGetFreeSize(ci->heapId);
@@ -576,20 +583,20 @@ static GameEventReturnCode EventFieldEffect_Callback(GameEvent *event, u32 *stat
         }
         (*state)++;
         break;
-    case FLD3DCI_STATE_FADE_IN:
-        if (Fld3DCi_IsFlyArrivalEffect(ci->effectId)) {
+    case FIELD_3D_CUTIN_STATE_FADE_IN:
+        if (Field3DCutin_IsFlyArrivalEffect(ci->effectId)) {
             GameEvent_ChainNext(event, GameEvent_Create(gsys, event, EventFieldEffectFadeInAllBlack_Callback, 0));
         } else {
             GameEvent_ChainNext(event, GameEvent_Create(gsys, event, EventFieldEffectFadeInWhiteTop_Callback, 0));
         }
         (*state)++;
         break;
-    case FLD3DCI_STATE_WAIT_SOUND:
+    case FIELD_3D_CUTIN_STATE_WAIT_SOUND:
         if (GFL_SndIsLoadThreadRunning()) {
             break;
         }
         (*state)++;
-    case FLD3DCI_STATE_UPDATE: {
+    case FIELD_3D_CUTIN_STATE_UPDATE: {
         BOOL particleFinished;
         BOOL actor1Finished;
         BOOL actor2Finished;
@@ -597,15 +604,15 @@ static GameEventReturnCode EventFieldEffect_Callback(GameEvent *event, u32 *stat
         u8 keyList;
 
         ci->frame++;
-        particleFinished = Fld3DCi_UpdateParticles(ci);
-        actor1Finished = Fld3DCi_UpdateActor1(ci);
-        actor2Finished = Fld3DCi_UpdateActor2(ci);
+        particleFinished = Field3DCutin_UpdateParticles(ci);
+        actor1Finished = Field3DCutin_UpdateActor1(ci);
+        actor2Finished = Field3DCutin_UpdateActor2(ci);
         ci->particleFinished = particleFinished;
         ci->actor1Finished = actor1Finished;
         ci->actor2Finished = actor2Finished;
         keyList = data->scene.keyList;
-        Fld3DCi_UpdateSound(ci, keyList);
-        Fld3DCi_UpdateFade(ci, keyList);
+        Field3DCutin_UpdateSound(ci, keyList);
+        Field3DCutin_UpdateFade(ci, keyList);
         finished = FALSE;
         if (ci->control != NULL) {
             finished = ci->control(event, ci);
@@ -617,22 +624,22 @@ static GameEventReturnCode EventFieldEffect_Callback(GameEvent *event, u32 *stat
         }
         break;
     }
-    case FLD3DCI_STATE_WAIT_FADE:
+    case FIELD_3D_CUTIN_STATE_WAIT_FADE:
         ci->frame++;
-        Fld3DCi_UpdateFade(ci, data->scene.keyList);
-        if (!Fld3DCiFade_IsRunning(ci->fade)) {
+        Field3DCutin_UpdateFade(ci, data->scene.keyList);
+        if (!Field3DCiFade_IsRunning(ci->fade)) {
             (*state)++;
         }
         break;
-    case FLD3DCI_STATE_FREE:
+    case FIELD_3D_CUTIN_STATE_FREE:
         Field_SetRenderMode(field, 0);
-        Fld3DCi_FreeG3D(ci, &data->scene);
-        Fld3DCiFade_Free(ci->fade);
-        if (Fld3DCi_IsFlyArrivalEffect(ci->effectId)) {
+        Field3DCutin_FreeG3D(ci, &data->scene);
+        Field3DCiFade_Free(ci->fade);
+        if (Field3DCutin_IsFlyArrivalEffect(ci->effectId)) {
             FieldActor *player = FieldPlayer_GetActor(Field_GetPlayer(field));
 
             SetActorHidden(player, FALSE);
-            CheckSetActorFaceDir(player, 1);
+            CheckSetActorFaceDirection(player, 1);
             Field_SetEffectRunningFlag(field, FALSE);
         } else {
             GFL_BGSysSetBGEnabled(0, 0);
@@ -641,29 +648,29 @@ static GameEventReturnCode EventFieldEffect_Callback(GameEvent *event, u32 *stat
         FieldFog_SetEnabled(Field_GetFog(field), data->scene.fogEnabled);
         (*state)++;
         break;
-    case FLD3DCI_STATE_RESTORE_DISPLAY:
+    case FIELD_3D_CUTIN_STATE_RESTORE_DISPLAY:
         FieldLight_Flush(Field_GetLightSystem(field), TRUE);
         ci->dimDone = 0;
-        GFL_VBlankTCBAdd(Fld3DCi_DisplayRestoreTask, &ci->dimDone, 0);
+        GFL_VBlankTCBAdd(Field3DCutin_DisplayRestoreTask, &ci->dimDone, 0);
         (*state)++;
         break;
-    case FLD3DCI_STATE_WAIT_RESTORE: {
-        FieldMsgBG *msgBGSys;
+    case FIELD_3D_CUTIN_STATE_WAIT_RESTORE: {
+        FieldMsgBG *messageBGSystem;
         PlaceName *placeName;
 
         if (ci->dimDone == 0) {
             break;
         }
         GFL_HeapGetFreeSize(ci->heapId);
-        msgBGSys = Field_GetMsgBGSys(field);
+        messageBGSystem = Field_GetMsgBGSys(field);
         placeName = Field_GetPlaceName(field);
-        MsgBGPrinter_ReloadBg(msgBGSys);
+        MessageBGPrinter_ReloadBg(messageBGSystem);
         PlaceName_RestoreWindow(placeName);
-        MsgBGPrinter_RequestSysFrame(msgBGSys);
+        MessageBGPrinter_RequestSystemFrame(messageBGSystem);
         reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x1f18;
         GFL_BGSysClearBG(2);
-        Fld3DCi_RestoreBGPriorities(ci);
-        Fld3DCi_RestoreScreenDispA(ci);
+        Field3DCutin_RestoreBGPriorities(ci);
+        Field3DCutin_RestoreScreenDisplayA(ci);
         Field_SetEffectRunningFlag(field, FALSE);
         if (data->scene.disableMovement) {
             EnableAllActorsMovement(Field_GetActorSystem(field));
@@ -671,19 +678,19 @@ static GameEventReturnCode EventFieldEffect_Callback(GameEvent *event, u32 *stat
         (*state)++;
         break;
     }
-    case FLD3DCI_STATE_END:
+    case FIELD_3D_CUTIN_STATE_END:
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL Fld3DCi_UpdateParticles(Fld3DCi *ci) {
+static BOOL Field3DCutin_UpdateParticles(Fld3DCi *ci) {
     if (ci->particleDone == 0) {
         if (ci->particleStarted[0] == 0) {
             if (ci->particleDelay[0] != 0) {
                 ci->particleDelay[0]--;
             } else {
-                Fld3DCi_CreateEmitter(ci, 0);
+                Field3DCutin_CreateEmitter(ci, 0);
                 ci->particleStarted[0] = TRUE;
             }
         }
@@ -691,7 +698,7 @@ static BOOL Fld3DCi_UpdateParticles(Fld3DCi *ci) {
             if (ci->particleDelay[1] != 0) {
                 ci->particleDelay[1]--;
             } else {
-                Fld3DCi_CreateEmitter(ci, 1);
+                Field3DCutin_CreateEmitter(ci, 1);
                 ci->particleStarted[1] = TRUE;
             }
         }
@@ -704,7 +711,7 @@ static BOOL Fld3DCi_UpdateParticles(Fld3DCi *ci) {
     return FALSE;
 }
 
-static BOOL Fld3DCi_UpdateActor1(Fld3DCi *ci) {
+static BOOL Field3DCutin_UpdateActor1(Fld3DCi *ci) {
     G3DActor *actor;
     u8 i;
     int count;
@@ -728,7 +735,7 @@ static BOOL Fld3DCi_UpdateActor1(Fld3DCi *ci) {
     return FALSE;
 }
 
-static BOOL Fld3DCi_UpdateActor2(Fld3DCi *ci) {
+static BOOL Field3DCutin_UpdateActor2(Fld3DCi *ci) {
     G3DActor *actor;
     u8 i;
     int count;
@@ -752,21 +759,21 @@ static BOOL Fld3DCi_UpdateActor2(Fld3DCi *ci) {
     return FALSE;
 }
 
-static void EventFieldEffect_LoadGraphics(GameEvent *event, Fld3DCi *ci, Fld3DCiScene *scene, u8 effectId) {
-    void *particleRes;
+static void EventFieldEffect_LoadGraphics(GameEvent *event, Fld3DCi *ci, Field3DCiScene *scene, u8 effectId) {
+    void *particleResource;
     u8 i;
     int first;
     int count;
     u8 header[4];
 
     ci->particle = FieldParticle_CreateSystem(ci->particleSystem);
-    Fld3DCi_LoadG3DSceneTemplate(scene, effectId, ci->heapId);
-    Fld3DCi_LoadG3DScene(ci, &scene->setup);
+    Field3DCutin_LoadG3DSceneTemplate(scene, effectId, ci->heapId);
+    Field3DCutin_LoadG3DScene(ci, &scene->setup);
     if (scene->particle != 0xffff) {
-        particleRes = FieldParticle_LoadResource(ci->particleSystem, ARCID_FLD3D_CI_RESOURCES, scene->particle);
-        FieldParticle_SetResource(ci->particleSystem, particleRes, TRUE, NULL);
+        particleResource = FieldParticle_LoadResource(ci->particleSystem, ARCID_FLD3D_CI_RESOURCES, scene->particle);
+        FieldParticle_SetResource(ci->particleSystem, particleResource, TRUE, NULL);
     } else {
-        particleRes = NULL;
+        particleResource = NULL;
     }
     first = GFL_G3DMgrGetSceneFirstActorIdx(ci->mgr, ci->scene);
     count = GFL_G3DSceneGetNodeActorCount(ci->mgr, ci->scene);
@@ -785,7 +792,7 @@ static void EventFieldEffect_LoadGraphics(GameEvent *event, Fld3DCi *ci, Fld3DCi
     ci->particleDelay[1] = scene->particleDelay[1];
     ci->actorDelay[0] = scene->actorDelay[0];
     ci->actorDelay[1] = scene->actorDelay[1];
-    count = particleRes != NULL ? Particle_GetResourceEmitterCount(particleRes) : 0;
+    count = particleResource != NULL ? Particle_GetResourceEmitterCount(particleResource) : 0;
     if (count == 2) {
         ci->particleStarted[0] = 0;
         ci->particleStarted[1] = 0;
@@ -807,24 +814,24 @@ static void EventFieldEffect_LoadGraphics(GameEvent *event, Fld3DCi *ci, Fld3DCi
     GFL_ArcSysReadRange(header, ARCID_FLD3D_CI_BITMAP, effectId, 0, 4);
     if (header[0] != 0) {
         GameEvent_ChainNext(
-            event, GameEvent_Create(GameEvent_GetGameSystem(event), event, EventFld3DCiBitmapConv_Callback, 0));
+            event, GameEvent_Create(GameEvent_GetGameSystem(event), event, EventField3DCiBitmapConv_Callback, 0));
         ci->param.bitmapConv.conv.count = header[0];
         ci->param.bitmapConv.conv.file = effectId;
     }
 }
 
-static void Fld3DCi_FreeG3D(Fld3DCi *ci, Fld3DCiScene *scene) {
-    Fld3DCi_FreeSceneTemplate(scene);
+static void Field3DCutin_FreeG3D(Fld3DCi *ci, Field3DCiScene *scene) {
+    Field3DCutin_FreeSceneTemplate(scene);
     GFL_G3DMgrDeleteScene(ci->mgr, ci->scene);
     ci->scene = -1;
     FieldParticle_DeleteSystem(ci->particleSystem);
 }
 
-static void Fld3DCi_CreateEmitter(Fld3DCi *ci, int id) {
-    Particle_CreateEmitterWithCallback(ci->particle, id, Fld3DCi_FollowTargetCallback, NULL);
+static void Field3DCutin_CreateEmitter(Fld3DCi *ci, int id) {
+    Particle_CreateEmitterWithCallback(ci->particle, id, Field3DCutin_FollowTargetCallback, NULL);
 }
 
-static void Fld3DCi_FollowTargetCallback(SPLEmitter *emitter) {
+static void Field3DCutin_FollowTargetCallback(SPLEmitter *emitter) {
     VecFx32 offset = { 0, 0, 0 };
 
     offset.z = 64;
@@ -833,8 +840,8 @@ static void Fld3DCi_FollowTargetCallback(SPLEmitter *emitter) {
     emitter->position.z = offset.z + emitter->resource->header->emitterBasePos.z;
 }
 
-static void Fld3DCi_LoadG3DSceneTemplate(Fld3DCiScene *scene, u32 fileId, HeapID heapId) {
-    Fld3DCiFile file;
+static void Field3DCutin_LoadG3DSceneTemplate(Field3DCiScene *scene, u32 fileId, HeapID heapId) {
+    Field3DCiFile file;
     u16 ids[8];
     u8 actorCount;
     u8 anim1Count;
@@ -940,7 +947,7 @@ static void Fld3DCi_LoadG3DSceneTemplate(Fld3DCiScene *scene, u32 fileId, HeapID
     scene->keyList = file.keyList;
 }
 
-static void Fld3DCi_FreeSceneTemplate(Fld3DCiScene *scene) {
+static void Field3DCutin_FreeSceneTemplate(Field3DCiScene *scene) {
     if (scene->animations1 != NULL) {
         GFL_HeapFree(scene->animations1);
     }
@@ -955,13 +962,13 @@ static void Fld3DCi_FreeSceneTemplate(Fld3DCiScene *scene) {
     }
 }
 
-static void Fld3DCi_RequestScreenCap(Fld3DCi *ci) {
+static void Field3DCutin_RequestScreenCap(Fld3DCi *ci) {
     ci->screenCapDone = 0;
     GX_SetBankForLCDC(8);
-    GFL_VBlankTCBAdd(Fld3DCi_ScreenCapTCB, &ci->screenCapDone, 0);
+    GFL_VBlankTCBAdd(Field3DCutin_ScreenCapTCB, &ci->screenCapDone, 0);
 }
 
-static void Fld3DCi_ScreenCapTCB(TCB *tcb, void *work) {
+static void Field3DCutin_ScreenCapTCB(TCB *tcb, void *work) {
     u32 *done = work;
 
     reg_GX_DISPCAPCNT = 0x81330010;
@@ -971,7 +978,7 @@ static void Fld3DCi_ScreenCapTCB(TCB *tcb, void *work) {
     }
 }
 
-static void Fld3DCi_BackupBGPriorities(Fld3DCi *ci) {
+static void Field3DCutin_BackupBGPriorities(Fld3DCi *ci) {
     int i;
 
     for (i = 0; i < 4; i++) {
@@ -979,11 +986,11 @@ static void Fld3DCi_BackupBGPriorities(Fld3DCi *ci) {
     }
 }
 
-static void Fld3DCi_BackupScreenDispA(Fld3DCi *ci) {
+static void Field3DCutin_BackupScreenDisplayA(Fld3DCi *ci) {
     ci->enabledBGs = GFL_BGSysGetEnabledBGsA();
 }
 
-static void Fld3DCi_RestoreBGPriorities(Fld3DCi *ci) {
+static void Field3DCutin_RestoreBGPriorities(Fld3DCi *ci) {
     int i;
 
     for (i = 0; i < 4; i++) {
@@ -991,42 +998,42 @@ static void Fld3DCi_RestoreBGPriorities(Fld3DCi *ci) {
     }
 }
 
-static void Fld3DCi_RestoreScreenDispA(Fld3DCi *ci) {
+static void Field3DCutin_RestoreScreenDisplayA(Fld3DCi *ci) {
     GFL_BGSysSetEnabledBGsA(ci->enabledBGs);
 }
 
 // The steps of the Pokémon sprite's event: put the sprite into the scene's texture, free what it was made from, and end
 enum {
-    POKE_SPRITE_STATE_CONVERT,
-    POKE_SPRITE_STATE_FREE,
-    POKE_SPRITE_STATE_END,
+    POKEMON_SPRITE_STATE_CONVERT,
+    POKEMON_SPRITE_STATE_FREE,
+    POKEMON_SPRITE_STATE_END,
 };
 
-static GameEventReturnCode EventFieldEffectPokeSpriteSub_Callback(GameEvent *event, u32 *state, void *work) {
-    Fld3DCiEvent *data = GameEvent_GetData(GameEvent_GetReturnEvent(event));
+static GameEventReturnCode EventFieldEffectPokemonSpriteSub_Callback(GameEvent *event, u32 *state, void *work) {
+    Field3DCiEvent *data = GameEvent_GetData(GameEvent_GetReturnEvent(event));
     Fld3DCi *ci = data->ci;
 
     GSYS_GetField(GameEvent_GetGameSystem(event));
     switch (*state) {
-    case POKE_SPRITE_STATE_CONVERT:
-        EventFieldEffectPokeSpriteSub_ConvertSprite(ci);
+    case POKEMON_SPRITE_STATE_CONVERT:
+        EventFieldEffectPokemonSpriteSub_ConvertSprite(ci);
         (*state)++;
         break;
-    case POKE_SPRITE_STATE_FREE:
+    case POKEMON_SPRITE_STATE_FREE:
         GFL_BitmapFree(ci->bitmap);
         GFL_HeapFree(ci->charData);
         GFL_HeapFree(ci->paletteData);
         (*state)++;
         break;
-    case POKE_SPRITE_STATE_END:
+    case POKEMON_SPRITE_STATE_END:
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL EventFieldEffectPokeSpriteSub_ControlEffect(GameEvent *event, Fld3DCi *ci) {
+static BOOL EventFieldEffectPokemonSpriteSub_ControlEffect(GameEvent *event, Fld3DCi *ci) {
     BOOL done;
-    PokeSpriteParam *param = &ci->param.pokeSprite;
+    PokemonSpriteParam *param = &ci->param.pokemonSprite;
 
     if (param->playCry != 0 && param->cryDelay != 0) {
         param->cryDelay--;
@@ -1062,8 +1069,8 @@ static BOOL EventFieldEffectPokeSpriteSub_ControlEffect(GameEvent *event, Fld3DC
     return FALSE;
 }
 
-static void EventFieldEffectPokeSpriteSub_ConvertSprite(Fld3DCi *ci) {
-    PokeSpriteParam *param;
+static void EventFieldEffectPokemonSpriteSub_ConvertSprite(Fld3DCi *ci) {
+    PokemonSpriteParam *param;
     HeapID heapId = ci->heapId;
     G3DResource *res;
     u8 *charRaw;
@@ -1076,15 +1083,15 @@ static void EventFieldEffectPokeSpriteSub_ConvertSprite(Fld3DCi *ci) {
     u32 palFile;
     int tile;
     NNSGfdTexKey texKey;
-    NNSGfdPlttKey palKey;
+    NNSGfdPlttKey paletteKey;
 
     ci->bitmap = GFL_BitmapCreate(16, 16, 32, heapId);
     res = GFL_G3DMgrGetResource(ci->mgr, 0);
     texKey = GFL_G3DResGetTexVRAMHandle(res);
-    palKey = GFL_G3DResGetPltVRAMHandle(res);
+    paletteKey = GFL_G3DResGetPltVRAMHandle(res);
     texAddr = NNS_GfdGetTexKeyAddr(texKey);
-    palAddr = NNS_GfdGetPlttKeyAddr(palKey);
-    param = &ci->param.pokeSprite;
+    palAddr = NNS_GfdGetPlttKeyAddr(paletteKey);
+    param = &ci->param.pokemonSprite;
     charFile = GetPokemonSingleCellCharacterDataNo(GetPokemonGraphicsARCID(), param->species, param->form, param->sex,
                                                    param->rare, 0, param->egg);
     palFile = GetPokemonPaletteDataNo(GetPokemonGraphicsARCID(), param->species, param->form, param->sex, param->rare,
@@ -1129,18 +1136,18 @@ static void EventFieldEffectPokeSpriteSub_ConvertSprite(Fld3DCi *ci) {
 
 // The steps of the effects' fades: start the fade and wait for it
 enum {
-    FLD3DCI_FADE_START,
-    FLD3DCI_FADE_WAIT,
+    FIELD_3D_CUTIN_FADE_START,
+    FIELD_3D_CUTIN_FADE_WAIT,
 };
 
 static GameEventReturnCode EventFieldEffectFadeOutWhite_Callback(GameEvent *event, u32 *state, void *work) {
     GSYS_GetField(GameEvent_GetGameSystem(event));
     switch (*state) {
-    case FLD3DCI_FADE_START:
+    case FIELD_3D_CUTIN_FADE_START:
         GFL_FadeSet(FADE_ENGINE_A_WHITE, 0, 16, -1);
         (*state)++;
         break;
-    case FLD3DCI_FADE_WAIT:
+    case FIELD_3D_CUTIN_FADE_WAIT:
         if (!GFL_FadeIsRunning()) {
             return TRUE;
         }
@@ -1152,11 +1159,11 @@ static GameEventReturnCode EventFieldEffectFadeOutWhite_Callback(GameEvent *even
 static GameEventReturnCode EventFieldEffectFadeInWhiteTop_Callback(GameEvent *event, u32 *state, void *work) {
     GSYS_GetField(GameEvent_GetGameSystem(event));
     switch (*state) {
-    case FLD3DCI_FADE_START:
+    case FIELD_3D_CUTIN_FADE_START:
         GFL_FadeSet(FADE_ENGINE_A_WHITE, 16, 0, -1);
         (*state)++;
         break;
-    case FLD3DCI_FADE_WAIT:
+    case FIELD_3D_CUTIN_FADE_WAIT:
         if (!GFL_FadeIsRunning()) {
             return TRUE;
         }
@@ -1168,11 +1175,11 @@ static GameEventReturnCode EventFieldEffectFadeInWhiteTop_Callback(GameEvent *ev
 static GameEventReturnCode EventFieldEffectFadeInAllBlack_Callback(GameEvent *event, u32 *state, void *work) {
     GSYS_GetField(GameEvent_GetGameSystem(event));
     switch (*state) {
-    case FLD3DCI_FADE_START:
+    case FIELD_3D_CUTIN_FADE_START:
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 0);
         (*state)++;
         break;
-    case FLD3DCI_FADE_WAIT:
+    case FIELD_3D_CUTIN_FADE_WAIT:
         if (!GFL_FadeIsRunning()) {
             return TRUE;
         }
@@ -1181,22 +1188,23 @@ static GameEventReturnCode EventFieldEffectFadeInAllBlack_Callback(GameEvent *ev
     return FALSE;
 }
 
-static BOOL Fld3DCi_IsFlyArrivalEffect(u16 effectId) {
+static BOOL Field3DCutin_IsFlyArrivalEffect(u16 effectId) {
     if (effectId == FLD3DCI_FLY_IN_MALE || effectId == FLD3DCI_FLY_IN_FEMALE) {
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL Fld3DCi_IsNoFadeOutEffect(u16 effectId) {
+static BOOL Field3DCutin_IsNoFadeOutEffect(u16 effectId) {
     if (effectId == 115) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void Fld3DCi_ConvG2DToG3D(Fld3DCi *ci, const char *texName, const char *palName, u32 charFile, u32 palFile,
-                                 u8 width, u8 height, u8 srcStride, u8 srcOffset, u8 resource, u8 palOffset) {
+static void Field3DCutin_ConvG2DToG3D(Fld3DCi *ci, const char *texName, const char *paletteName, u32 charFile,
+                                      u32 palFile, u8 width, u8 height, u8 srcStride, u8 srcOffset, u8 resource,
+                                      u8 palOffset) {
     G3DResource *res;
     NNSG3dResTex *tex;
     u32 texAddr;
@@ -1212,7 +1220,7 @@ static void Fld3DCi_ConvG2DToG3D(Fld3DCi *ci, const char *texName, const char *p
     GFL_G3DResGetPltVRAMHandle(res);
     tex = NNS_G3dGetTex(GFL_G3DResGetResData(res));
     texAddr = NNS_G3DResTexGetTexRAMAddress(tex, texName);
-    palAddr = NNS_G3DResTexGetPltRAMAddress(tex, palName);
+    palAddr = NNS_G3DResTexGetPltRAMAddress(tex, paletteName);
     ci->character = NULL;
     ci->palette = NULL;
     ci->charData = GFL_G2DIOReadBGNCGR(ARCID_FLD3D_CI, charFile, TRUE, &ci->character, heapId);
@@ -1249,7 +1257,7 @@ static BOOL EventFieldEffectCutinSub_ControlEffect(GameEvent *event, Fld3DCi *ci
         }
         break;
     case CUTIN_CONTROL_FADE_OUT:
-        GFL_FadeSet(((Fld3DCiEvent *)GameEvent_GetData(event))->scene.param != 0
+        GFL_FadeSet(((Field3DCiEvent *)GameEvent_GetData(event))->scene.param != 0
                         ? FADE_ENGINE_A_WHITE | FADE_ENGINE_B_WHITE
                         : FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK,
                     0, 16, -1);
@@ -1274,7 +1282,7 @@ enum {
 };
 
 static GameEventReturnCode EventFieldEffectCutinSub_Callback(GameEvent *event, u32 *state, void *work) {
-    Fld3DCiEvent *data = GameEvent_GetData(GameEvent_GetReturnEvent(event));
+    Field3DCiEvent *data = GameEvent_GetData(GameEvent_GetReturnEvent(event));
     GameSystem *gsys = GameEvent_GetGameSystem(event);
     PlayerInfo *info = GetGameDataPlayerInfo(GSYS_GetGameData(gsys));
     RivalDataSave *rival = getHollow_RivalData(GameData_GetSaveControl(GSYS_GetGameData(gsys)));
@@ -1287,8 +1295,8 @@ static GameEventReturnCode EventFieldEffectCutinSub_Callback(GameEvent *event, u
     param = &ci->param.cutin;
     switch (*state) {
     case CUTIN_STATE_NAME_UP:
-        EventFieldEffectCutinSub_DrawStrToTexture(info, rival, ci, "name_up", "name_up_pl", param->animation,
-                                                  param->color, param->color2, FALSE);
+        EventFieldEffectCutinSub_DrawStringToTexture(info, rival, ci, "name_up", "name_up_pl", param->animation,
+                                                     param->color, param->color2, FALSE);
         (*state)++;
         break;
     case CUTIN_STATE_HERO_1:
@@ -1316,7 +1324,7 @@ static GameEventReturnCode EventFieldEffectCutinSub_Callback(GameEvent *event, u
             }
             (*state)++;
         }
-        Fld3DCi_ConvG2DToG3D(ci, "trsw_hero01", "trsw_hero01_pl", charFile, palFile, 16, 16, 16, 0, 0, 0);
+        Field3DCutin_ConvG2DToG3D(ci, "trsw_hero01", "trsw_hero01_pl", charFile, palFile, 16, 16, 16, 0, 0, 0);
         break;
     case CUTIN_STATE_HERO_2:
         GFL_BitmapFree(ci->bitmap);
@@ -1330,15 +1338,15 @@ static GameEventReturnCode EventFieldEffectCutinSub_Callback(GameEvent *event, u
             charFile = 0x34;
             palFile = 0x4b;
         }
-        Fld3DCi_ConvG2DToG3D(ci, "trsw_hero02", "trsw_hero02_pl", charFile, palFile, 16, 16, 16, 0, 0, 1);
+        Field3DCutin_ConvG2DToG3D(ci, "trsw_hero02", "trsw_hero02_pl", charFile, palFile, 16, 16, 16, 0, 0, 1);
         (*state)++;
         break;
     case CUTIN_STATE_NAME_DOWN:
         GFL_BitmapFree(ci->bitmap);
         GFL_HeapFree(ci->charData);
         GFL_HeapFree(ci->paletteData);
-        EventFieldEffectCutinSub_DrawStrToTexture(info, rival, ci, "name_down", "name_down_pl", Bank0368_Text_Empty,
-                                                  param->color, param->color2, TRUE);
+        EventFieldEffectCutinSub_DrawStringToTexture(info, rival, ci, "name_down", "name_down_pl", Bank0368_Text_Empty,
+                                                     param->color, param->color2, TRUE);
         (*state)++;
         break;
     case CUTIN_STATE_END:
@@ -1357,11 +1365,11 @@ enum {
     BITMAP_CONV_STATE_CONVERT,
 };
 
-static GameEventReturnCode EventFld3DCiBitmapConv_Callback(GameEvent *event, u32 *state, void *work) {
-    Fld3DCiEvent *data = GameEvent_GetData(GameEvent_GetReturnEvent(event));
+static GameEventReturnCode EventField3DCiBitmapConv_Callback(GameEvent *event, u32 *state, void *work) {
+    Field3DCiEvent *data = GameEvent_GetData(GameEvent_GetReturnEvent(event));
     Fld3DCi *ci = data->ci;
     BitmapConvParam *param = &ci->param.bitmapConv.conv;
-    Fld3DCiBitmapEntry *entry;
+    Field3DCiBitmapEntry *entry;
     u32 offset;
     u8 width;
     u8 height;
@@ -1376,7 +1384,7 @@ static GameEventReturnCode EventFld3DCiBitmapConv_Callback(GameEvent *event, u32
         (*state)++;
     case BITMAP_CONV_STATE_CONVERT:
         offset = param->index * 0x30;
-        entry = (Fld3DCiBitmapEntry *)((u8 *)param->entries + offset);
+        entry = (Field3DCiBitmapEntry *)((u8 *)param->entries + offset);
         width = entry->width;
         height = entry->height;
         srcStride = entry->srcStride;
@@ -1388,9 +1396,9 @@ static GameEventReturnCode EventFld3DCiBitmapConv_Callback(GameEvent *event, u32
             height = 16;
         }
         ci->bitmap = GFL_BitmapCreate(width, height, 32, ci->heapId);
-        entry = (Fld3DCiBitmapEntry *)((u8 *)param->entries + offset);
-        Fld3DCi_ConvG2DToG3D(ci, entry->texName, entry->palName, entry->charFile, entry->palFile, width, height,
-                             srcStride, srcOffset, entry->resource, entry->palOffset);
+        entry = (Field3DCiBitmapEntry *)((u8 *)param->entries + offset);
+        Field3DCutin_ConvG2DToG3D(ci, entry->texName, entry->paletteName, entry->charFile, entry->palFile, width,
+                                  height, srcStride, srcOffset, entry->resource, entry->palOffset);
         GFL_HeapFree(ci->charData);
         GFL_HeapFree(ci->paletteData);
         GFL_BitmapFree(ci->bitmap);
@@ -1404,11 +1412,11 @@ static GameEventReturnCode EventFld3DCiBitmapConv_Callback(GameEvent *event, u32
     return FALSE;
 }
 
-static u32 Fld3DCi_GetTexDataOffset(const NNSG3dResTex *tex, const NNSG3dResDictTexData *data) {
+static u32 Field3DCutin_GetTexDataOffset(const NNSG3dResTex *tex, const NNSG3dResDictTexData *data) {
     return (data->texImageParam << 16 >> 13) + NNS_GfdGetTexKeyAddr(tex->texInfo.vramKey);
 }
 
-static u32 Fld3DCi_GetPlttDataOffset(const NNSG3dResTex *tex, const NNSG3dResDictPlttData *data) {
+static u32 Field3DCutin_GetPlttDataOffset(const NNSG3dResTex *tex, const NNSG3dResDictPlttData *data) {
     return (data->offset << 3) + NNS_GfdGetPlttKeyAddr(tex->plttInfo.vramKey);
 }
 
@@ -1421,7 +1429,7 @@ static u32 NNS_G3DResTexGetTexRAMAddress(const NNSG3dResTex *tex, const char *na
     if (data == NULL) {
         return 0;
     }
-    return Fld3DCi_GetTexDataOffset(tex, data);
+    return Field3DCutin_GetTexDataOffset(tex, data);
 }
 
 static u32 NNS_G3DResTexGetPltRAMAddress(const NNSG3dResTex *tex, const char *name) {
@@ -1435,7 +1443,7 @@ static u32 NNS_G3DResTexGetPltRAMAddress(const NNSG3dResTex *tex, const char *na
     if (data == NULL) {
         return 0;
     }
-    return Fld3DCi_GetPlttDataOffset(tex, data);
+    return Field3DCutin_GetPlttDataOffset(tex, data);
 }
 
 static void NNS_G3DNormalizeName(NNSG3dResName *dest, const char *name) {
@@ -1451,9 +1459,9 @@ static void NNS_G3DNormalizeName(NNSG3dResName *dest, const char *name) {
     }
 }
 
-static void EventFieldEffectCutinSub_DrawStrToTexture(PlayerInfo *info, RivalDataSave *rival, Fld3DCi *ci,
-                                                      const char *texName, const char *palName, u32 messageId,
-                                                      u16 color, u16 color2, BOOL measure) {
+static void EventFieldEffectCutinSub_DrawStringToTexture(PlayerInfo *info, RivalDataSave *rival, Fld3DCi *ci,
+                                                         const char *texName, const char *paletteName, u32 messageId,
+                                                         u16 color, u16 color2, BOOL measure) {
     MsgData *msgData;
     G3DResource *res = GFL_G3DMgrGetResource(ci->mgr, 0);
     HeapID heapId = ci->heapId;
@@ -1502,7 +1510,7 @@ static void EventFieldEffectCutinSub_DrawStrToTexture(PlayerInfo *info, RivalDat
     raw = ci->palette->pRawData;
     raw[1] = color;
     raw[2] = color2;
-    G3DTextDraw_CreateResource(res, texName, (u32)raw, palName, str, (u16)width, 0, 0x440, heapId, &resource);
+    G3DTextDraw_CreateResource(res, texName, (u32)raw, paletteName, str, (u16)width, 0, 0x440, heapId, &resource);
     GFL_HeapFree(ci->paletteData);
     GFL_HeapFree(str);
     GFL_MsgDataFree(msgData);
@@ -1539,15 +1547,15 @@ static void EventFieldEffect_DimCaptureColor(void) {
     GX_SetBankForBG(banks);
 }
 
-static void Fld3DCi_InitEventData(Fld3DCi *ci, Fld3DCiEvent *data) {
-    MI_CpuFill8(data, 0, sizeof(Fld3DCiEvent));
+static void Field3DCutin_InitEventData(Fld3DCi *ci, Field3DCiEvent *data) {
+    MI_CpuFill8(data, 0, sizeof(Field3DCiEvent));
     data->ci = ci;
     data->scene.disableMovement = 0;
     data->scene.param = 0;
 }
 
-static void Fld3DCi_UpdateSound(Fld3DCi *ci, u8 keyList) {
-    const Fld3DCiSoundKey *keys = FLD3DCI_SOUND_KEYS[keyList];
+static void Field3DCutin_UpdateSound(Fld3DCi *ci, u8 keyList) {
+    const Field3DCiSoundKey *keys = FIELD_3D_CUTIN_SOUND_KEYS[keyList];
 
     if (keys[ci->soundIndex].se != -1 && ci->frame == keys[ci->soundIndex].frame) {
         GFL_SndSEPlay(keys[ci->soundIndex].se);
@@ -1555,17 +1563,17 @@ static void Fld3DCi_UpdateSound(Fld3DCi *ci, u8 keyList) {
     }
 }
 
-static void Fld3DCi_UpdateFade(Fld3DCi *ci, u8 keyList) {
-    const Fld3DCiFadeKey *keys = FLD3DCI_FADE_KEYS[keyList];
+static void Field3DCutin_UpdateFade(Fld3DCi *ci, u8 keyList) {
+    const Field3DCiFadeKey *keys = FIELD_3D_CUTIN_FADE_KEYS[keyList];
 
     if (keys[ci->fadeIndex].frame != -1 && ci->frame == keys[ci->fadeIndex].frame) {
-        Fld3DCiFadeState_Set(ci->fade, keys[ci->fadeIndex].flags, keys[ci->fadeIndex].from, keys[ci->fadeIndex].to,
-                             keys[ci->fadeIndex].frames);
+        Field3DCiFadeState_Set(ci->fade, keys[ci->fadeIndex].flags, keys[ci->fadeIndex].from, keys[ci->fadeIndex].to,
+                               keys[ci->fadeIndex].frames);
         ci->fadeIndex++;
     }
 }
 
-static void Fld3DCi_DisplayRestoreTask(TCB *tcb, void *work) {
+static void Field3DCutin_DisplayRestoreTask(TCB *tcb, void *work) {
     u32 *done = work;
 
     GFL_BGSysSetBGEnabled(0, 1);
@@ -1580,16 +1588,16 @@ static void Fld3DCi_DisplayRestoreTask(TCB *tcb, void *work) {
     }
 }
 
-static Fld3DCiFade *Fld3DCiFade_Create(u32 heapId) {
-    Fld3DCiFade *fade = GFL_HeapAllocate(heapId, sizeof(Fld3DCiFade), FALSE, "fld3d_ci.c", 3030);
+static Field3DCiFade *Field3DCiFade_Create(u32 heapId) {
+    Field3DCiFade *fade = GFL_HeapAllocate(heapId, sizeof(Field3DCiFade), FALSE, "fld3d_ci.c", 3030);
 
-    MI_CpuFill8(fade, 0, sizeof(Fld3DCiFade));
-    fade->tcb = GFL_VBlankTCBAdd(Fld3DCi_AllFadeTCB, fade, 1);
+    MI_CpuFill8(fade, 0, sizeof(Field3DCiFade));
+    fade->tcb = GFL_VBlankTCBAdd(Field3DCutin_AllFadeTCB, fade, 1);
     return fade;
 }
 
-static void Fld3DCi_AllFadeTCB(TCB *tcb, void *work) {
-    Fld3DCiFade *fade = work;
+static void Field3DCutin_AllFadeTCB(TCB *tcb, void *work) {
+    Field3DCiFade *fade = work;
 
     if (fade != NULL && (fade->flags & 0xf) != 0) {
         fade->current += fade->step;
@@ -1598,14 +1606,14 @@ static void Fld3DCi_AllFadeTCB(TCB *tcb, void *work) {
             fade->elapsed >= fade->frames) {
             fade->current = fade->target;
         }
-        Fld3DCiFadeState_Apply(fade);
+        Field3DCiFadeState_Apply(fade);
         if (fade->current == fade->target) {
             fade->flags = 0;
         }
     }
 }
 
-static void Fld3DCiFadeState_Apply(Fld3DCiFade *fade) {
+static void Field3DCiFadeState_Apply(Field3DCiFade *fade) {
     if (fade->flags & 1) {
         GX_SetMasterBrightness(-(fade->current >> 12));
     }
@@ -1620,7 +1628,7 @@ static void Fld3DCiFadeState_Apply(Fld3DCiFade *fade) {
     }
 }
 
-static void Fld3DCiFadeState_Set(Fld3DCiFade *fade, u32 flags, int from, int to, int frames) {
+static void Field3DCiFadeState_Set(Field3DCiFade *fade, u32 flags, int from, int to, int frames) {
     int diff;
     fx32 numer;
     fx32 denom;
@@ -1637,15 +1645,15 @@ static void Fld3DCiFadeState_Set(Fld3DCiFade *fade, u32 flags, int from, int to,
     if (fade->current > fade->target) {
         fade->step *= -1;
     }
-    Fld3DCiFadeState_Apply(fade);
+    Field3DCiFadeState_Apply(fade);
 }
 
-static void Fld3DCiFade_Free(Fld3DCiFade *fade) {
+static void Field3DCiFade_Free(Field3DCiFade *fade) {
     GFL_TCBRemove(fade->tcb);
     GFL_HeapFree(fade);
 }
 
-static BOOL Fld3DCiFade_IsRunning(Fld3DCiFade *fade) {
+static BOOL Field3DCiFade_IsRunning(Field3DCiFade *fade) {
     if (fade->flags != 0) {
         return TRUE;
     }

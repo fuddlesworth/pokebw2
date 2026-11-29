@@ -13,6 +13,6 @@ typedef struct BeaconDetailGraphic BeaconDetailGraphic;
 BeaconDetailGraphic *BeaconDetailGraphic_Create(u32 layout, HeapID heapId);
 void BeaconDetailGraphic_Free(BeaconDetailGraphic *graphic);
 void BeaconDetailGraphic_Update(BeaconDetailGraphic *graphic);
-CellActorUnit *BeaconDetailGraphic_GetClActUnit(BeaconDetailGraphic *graphic);
+CellActorUnit *BeaconDetailGraphic_GetCellActorUnit(BeaconDetailGraphic *graphic);
 
 #endif // POKEBW2_FIELD_BEACON_BEACON_DETAIL_GRAPHIC_H

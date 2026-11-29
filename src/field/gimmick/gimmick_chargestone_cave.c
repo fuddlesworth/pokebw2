@@ -29,13 +29,13 @@ typedef struct {
     s32 x;
     s32 y;
     s32 z;
-} StoneGridPos;
+} StoneGridPosition;
 
 // The stones and the marks of a zone
 typedef struct {
     u32 zone;
     u32 count;
-    const StoneGridPos *positions;
+    const StoneGridPosition *positions;
 } ZoneTable;
 
 // What the save keeps: whether the stones exist already
@@ -68,10 +68,10 @@ typedef struct {
 } PushData;
 
 static const ZoneTable *FindStoneTable(u32 zone);
-static const StoneGridPos *GetStonePositions(u32 zone);
+static const StoneGridPosition *GetStonePositions(u32 zone);
 static u32 GetStoneCount(u32 zone);
 static const ZoneTable *FindMarkTable(u32 zone);
-static const StoneGridPos *GetMarkPositions(u32 zone);
+static const StoneGridPosition *GetMarkPositions(u32 zone);
 static u32 GetMarkCount(u32 zone);
 static GameEvent *StartPush(Field *field, FieldActor *stone, u16 dir);
 static GameEventReturnCode PushEvent(GameEvent *event, u32 *state, void *data);
@@ -87,32 +87,32 @@ static FieldActor *CreateStone(Field *field, int x, int z);
 static StoneWork *GetWork(Field *field);
 static u32 GetGimmickId(u32 zone);
 
-static const StoneGridPos sStonesZone3[5] = {
+static const StoneGridPosition sStonesZone3[5] = {
     { 43, 1, 49 }, { 47, 1, 45 }, { 45, 0, 14 }, { 43, 0, 12 }, { 36, 0, 18 },
 };
 
-static const StoneGridPos sMarksZone3[11] = {
+static const StoneGridPosition sMarksZone3[11] = {
     { 54, -1, 51 }, { 31, -1, 48 }, { 31, -1, 49 }, { 31, -1, 50 }, { 61, 0, 37 },  { 46, 0, 41 },
     { 50, 0, 26 },  { 56, 0, 17 },  { 41, -1, 17 }, { 46, -1, 5 },  { 52, -1, 10 },
 };
 
-static const StoneGridPos sStonesZone4[3] = {
+static const StoneGridPosition sStonesZone4[3] = {
     { 9, 0, 23 },
     { 21, 0, 9 },
     { 24, 0, 3 },
 };
 
-static const StoneGridPos sMarksZone4[11] = {
+static const StoneGridPosition sMarksZone4[11] = {
     { 8, -1, 14 },  { 8, -3, 35 },  { 12, -3, 42 }, { 17, -3, 49 }, { 15, -5, 53 }, { 11, -6, 50 },
     { 20, -3, 35 }, { 24, -1, 25 }, { 25, -1, 14 }, { 27, -1, 6 },  { 23, -1, 12 },
 };
 
-static const StoneGridPos sStonesZone2[12] = {
+static const StoneGridPosition sStonesZone2[12] = {
     { 15, 0, 39 }, { 24, 0, 46 }, { 9, 0, 26 },  { 20, 1, 27 }, { 21, 1, 26 }, { 24, 1, 16 },
     { 24, 1, 17 }, { 34, 0, 26 }, { 40, 1, 12 }, { 60, 0, 42 }, { 61, 0, 52 }, { 61, 0, 53 },
 };
 
-static const StoneGridPos sMarksZone2[14] = {
+static const StoneGridPosition sMarksZone2[14] = {
     { 8, -1, 47 },  { 8, -1, 37 },  { 13, 0, 18 }, { 40, -1, 24 }, { 27, 0, 13 },  { 12, 0, 11 },  { 38, 0, 15 },
     { 55, -1, 50 }, { 62, -1, 45 }, { 50, 0, 16 }, { 66, -1, 25 }, { 63, -1, 24 }, { 64, -1, 26 }, { 25, -1, 54 },
 };
@@ -141,7 +141,7 @@ static const ZoneTable *FindStoneTable(u32 zone) {
     return &sStoneTables[0];
 }
 
-static const StoneGridPos *GetStonePositions(u32 zone) {
+static const StoneGridPosition *GetStonePositions(u32 zone) {
     return FindStoneTable(zone)->positions;
 }
 
@@ -161,7 +161,7 @@ static const ZoneTable *FindMarkTable(u32 zone) {
     return &sMarkTables[0];
 }
 
-static const StoneGridPos *GetMarkPositions(u32 zone) {
+static const StoneGridPosition *GetMarkPositions(u32 zone) {
     return FindMarkTable(zone)->positions;
 }
 
@@ -178,7 +178,7 @@ void GimmickD06_Setup(Field *field) {
     StoneWork *work;
     u32 effectId;
     u32 count;
-    const StoneGridPos *positions;
+    const StoneGridPosition *positions;
     u32 i;
 
     work = GFL_HeapAllocate(heapId, sizeof(StoneWork), TRUE, "field_gimmick_d06.c", 202);
@@ -186,7 +186,7 @@ void GimmickD06_Setup(Field *field) {
     work->state = state;
     work->field = field;
     work->zone = zone;
-    effectId = FLDEFF_D06_ELECTRIC;
+    effectId = FIELD_EFFECT_D06_ELECTRIC;
     FieldEffects_Load(effects, &effectId, 1);
     if (!state->initialized) {
         count = GetStoneCount(work->zone);
@@ -240,11 +240,11 @@ GameEvent *GimmickD06_CheckPush(Field *field, u16 dir) {
     s16 gridZ;
     u32 count;
     u32 i;
-    const StoneGridPos *positions;
+    const StoneGridPosition *positions;
     FieldActor *stone;
 
     FieldPlayer_GetWPos(Field_GetPlayer(field), &pos);
-    ExpandVecInGridDir(dir, &pos, FX32_ONE << 4);
+    ExpandVecInGridDirection(dir, &pos, FX32_ONE << 4);
     gridX = (s16)((pos.x >> 4) / FX32_ONE);
     gridZ = (s16)((pos.z >> 4) / FX32_ONE);
     count = GetMarkCount(work->zone);
@@ -311,7 +311,7 @@ static GameEventReturnCode PushEvent(GameEvent *event, u32 *state, void *data) {
     switch (*state) {
     case PUSH_STEP_START:
         if (IsAllActorAcmdFinished(player) == TRUE) {
-            FldAct_SetAcmd(player, GetAcmdForDir(push->dir, ACMD_STAY_WALK_16F));
+            FldAct_SetAcmd(player, GetActionCommandForDirection(push->dir, ACTION_COMMAND_STAY_WALK_16F));
             GFL_SndSEPlay(SEQ_SE_FLD_63);
             (*state)++;
         }
@@ -319,16 +319,16 @@ static GameEventReturnCode PushEvent(GameEvent *event, u32 *state, void *data) {
     case PUSH_STEP_SLIDE:
         if (IsAllActorAcmdFinished(push->slot->actor) == TRUE) {
             if (push->distance > 0) {
-                u16 acmd = ACMD_WALK_16F;
+                u16 acmd = ACTION_COMMAND_WALK_16F;
 
                 if (push->distance <= 1) {
-                    acmd = ACMD_WALK_4F;
+                    acmd = ACTION_COMMAND_WALK_4F;
                 } else if (push->distance <= 2) {
-                    acmd = ACMD_WALK_4F;
+                    acmd = ACTION_COMMAND_WALK_4F;
                 } else if (push->distance <= 4) {
-                    acmd = ACMD_WALK_8F;
+                    acmd = ACTION_COMMAND_WALK_8F;
                 }
-                FldAct_SetAcmd(push->slot->actor, GetAcmdForDir(push->dir, acmd));
+                FldAct_SetAcmd(push->slot->actor, GetActionCommandForDirection(push->dir, acmd));
                 push->distance--;
             } else {
                 GFL_SndSEPlay(SEQ_SE_FLD_50);
@@ -362,7 +362,7 @@ static GameEventReturnCode BlockedEvent(GameEvent *event, u32 *state, void *data
     switch (*state) {
     case BLOCKED_STEP_START:
         if (IsAllActorAcmdFinished(player) == TRUE) {
-            FldAct_SetAcmd(player, GetAcmdForDir(push->dir, ACMD_STAY_WALK_16F));
+            FldAct_SetAcmd(player, GetActionCommandForDirection(push->dir, ACTION_COMMAND_STAY_WALK_16F));
             GFL_SndSEPlay(SEQ_SE_WALL_HIT);
             (*state)++;
         }
@@ -423,17 +423,17 @@ static BOOL ProbeElectricRock(StoneWork *work, StoneSlot *slot, u16 dir, u16 max
     u32 walkable;
 
     x = GetGPosX(actor);
-    y = FldAct_GetGPosY(actor);
+    y = FieldActor_GetGPositionY(actor);
     z = GetGPosZ(actor);
     walkable = 1;
     do {
-        AdjusGridXZByDir(dir, &x, &z, 1);
+        AdjusGridXZByDirection(dir, &x, &z, 1);
         collision = ActorRouteCollCheck(actor, x, y, z, dir) & ~walkable;
         if (collision) {
             if (collision & 2) {
                 ConvGXZToVector(x, z, &pos);
-                pos.y = GetActorPosY(actor);
-                tileType = GetTileTypeAtPos(mapper, &pos);
+                pos.y = GetActorPositionY(actor);
+                tileType = GetTileTypeAtPosition(mapper, &pos);
                 if (tileType != TILE_TYPE_NONE && MapTile_IsElectricRock(GetTileClass(tileType)) == TRUE) {
                     found = TRUE;
                 }

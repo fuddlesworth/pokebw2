@@ -517,20 +517,20 @@ GameEventReturnCode EventGameTransition_RunDefaultFadeIn(GameEvent *event, u32 *
         (*state)++;
         break;
     case BUILDING_FADE_IN_PALETTES: {
-        FieldMsgBG *msgBGSys = Field_GetMsgBGSys(work->field);
-        if (!MsgBGPrinter_IsSetupDone(msgBGSys)) {
+        FieldMsgBG *messageBGSystem = Field_GetMsgBGSys(work->field);
+        if (!MessageBGPrinter_IsSetupDone(messageBGSystem)) {
             break;
         }
-        MsgBGPrinter_LoadWindowGraphicsStep(msgBGSys, MSGBG_LOAD_PALETTES);
+        MessageBGPrinter_LoadWindowGraphicsStep(messageBGSystem, MESSAGE_BG_LOAD_PALETTES);
         (*state)++;
         break;
     }
     case BUILDING_FADE_IN_SYSTEM_FRAME:
-        MsgBGPrinter_LoadWindowGraphicsStep(Field_GetMsgBGSys(work->field), MSGBG_LOAD_SYSTEM_FRAME);
+        MessageBGPrinter_LoadWindowGraphicsStep(Field_GetMsgBGSys(work->field), MESSAGE_BG_LOAD_SYSTEM_FRAME);
         (*state)++;
         break;
     case BUILDING_FADE_IN_LIST_FRAME:
-        MsgBGPrinter_LoadWindowGraphicsStep(Field_GetMsgBGSys(work->field), MSGBG_LOAD_LIST_FRAME);
+        MessageBGPrinter_LoadWindowGraphicsStep(Field_GetMsgBGSys(work->field), MESSAGE_BG_LOAD_LIST_FRAME);
         (*state)++;
         break;
     case BUILDING_FADE_IN_EMPTY:

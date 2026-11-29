@@ -103,7 +103,7 @@ typedef struct {
     Font *font;
     PrintQueue *printQueue;
     WordSet *wordSet;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     StrBuf *expanded;
     PrintStream *stream;
     BmpWin *msgWindow;
@@ -482,15 +482,15 @@ static UnSelectMsg *UnSelectMsg_Create(HeapID heapId) {
     msg->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_UNITY_TOWER_FLOOR_SELECT, heapId);
     msg->printQueue = PrintQueue_CreateDefault(heapId);
     msg->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, heapId);
-    msg->strbuf = GFL_StrBufCreate(1600, heapId);
+    msg->stringBuffer = GFL_StrBufCreate(1600, heapId);
     msg->expanded = GFL_StrBufCreate(1600, heapId);
     msg->tcbManager = GFL_TCBExMgrCreate(heapId, heapId, 1, 0);
     msg->msgWindow = BmpWin_CreateDynamic(0, 1, 19, 30, 4, 14, TRUE);
     window = msg->titleWindow = BmpWin_CreateDynamic(4, 1, 1, 30, 2, 6, TRUE);
     GFL_BitmapFill(BmpWin_GetBitmap(window), backColor);
     GFL_TextRndUpdateColorIndexLUT(1, 2, backColor);
-    GFL_MsgDataLoadStrbuf(msg->msgData, UnityTowerFloorSelect_Text_PleaseSelectFloor, msg->strbuf);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 4, 0, msg->strbuf, msg->font);
+    GFL_MsgDataLoadStrbuf(msg->msgData, UnityTowerFloorSelect_Text_PleaseSelectFloor, msg->stringBuffer);
+    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 4, 0, msg->stringBuffer, msg->font);
     BmpWin_Transfer(window);
     return msg;
 }
@@ -502,7 +502,7 @@ static void UnSelectMsg_Free(UnSelectMsg *msg) {
     }
     BmpWin_Free(msg->titleWindow);
     BmpWin_Free(msg->msgWindow);
-    GFL_StrBufFree(msg->strbuf);
+    GFL_StrBufFree(msg->stringBuffer);
     GFL_StrBufFree(msg->expanded);
     GFL_MsgDataFree(msg->msgData);
     PrintQueue_Free(msg->printQueue);
@@ -524,9 +524,9 @@ static void UnSelectMsg_PrintItem(UnSelectMsg *msg, PrintWindow *window, PrintQu
     u32 floor = UN_SELECT_FLOOR(pos);
 
     GFL_MsgDataLoadStrbuf(msg->msgData, floor == 2 ? UnityTowerFloorSelect_Text_F_2 : UnityTowerFloorSelect_Text_F,
-                          msg->strbuf);
+                          msg->stringBuffer);
     WordSetNumber(msg->wordSet, 2, floor, 3, 0, TRUE);
-    GFL_WordSetFormatStrbuf(msg->wordSet, msg->expanded, msg->strbuf);
+    GFL_WordSetFormatStrbuf(msg->wordSet, msg->expanded, msg->stringBuffer);
     PrintStrAligned(window, queue, 0, 12, msg->expanded, font, PRINT_COLOR(14, 15, 0), PRINT_ALIGN_LEFT);
     if (GFL_FontGetLineCount(msg->names[pos]) > 1) {
         y = 4;
@@ -541,8 +541,8 @@ static void UnSelectMsg_Print(UnSelectMsg *msg, u32 msgId) {
 
     GFL_BitmapFill(BmpWin_GetBitmap(window), backColor);
     GFL_TextRndUpdateColorIndexLUT(1, 2, backColor);
-    GFL_MsgDataLoadStrbuf(msg->msgData, msgId, msg->strbuf);
-    GFL_WordSetFormatStrbuf(msg->wordSet, msg->expanded, msg->strbuf);
+    GFL_MsgDataLoadStrbuf(msg->msgData, msgId, msg->stringBuffer);
+    GFL_WordSetFormatStrbuf(msg->wordSet, msg->expanded, msg->stringBuffer);
     msg->stream =
         PrintStream_Create(window, 4, 0, msg->expanded, msg->font, wait, msg->tcbManager, 0xffff, msg->heapId, 15);
     BmpWin_DrawFrame(msg->msgWindow, 2, 1, 15);

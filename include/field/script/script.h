@@ -13,7 +13,7 @@
 
 // What ScriptWork_GetFieldWork returns: the field's message BG system and the field, or NULLs outside the field
 typedef struct {
-    FieldMsgBG *msgBGSys;
+    FieldMsgBG *messageBGSystem;
     Field *field;
 } ScriptFieldWork;
 
@@ -46,7 +46,7 @@ struct ScriptWork {
     u8 pad41[3];
     TrainerClashSlot trainerState[2];
     u16 localWork[0x62];
-    FieldActorAnmProc *actorAnmProc;
+    FieldActorAnmProc *actorAnimProc;
     StadiumTrainerEntry *stadiumTrainers;
     ScriptSubwork *subwork;
 };
@@ -62,7 +62,7 @@ typedef struct {
     u8 align;
     u16 *result;
     WordSet *wordSet;
-    BOOL ownsMsgData;
+    BOOL ownsMessageData;
     MsgData *msgData;
     ListMenuOption *options;
     ListMenuUI *ui;
@@ -85,17 +85,17 @@ struct ScriptSubwork {
     ScriptWork *work;
     GameSystem *gsys;
     GameData *gameData;
-    MMSys *mmSys;
+    MMSys *mmSystem;
     TCB *playerGridEventTCB;
-    FieldAcmdTCB *acmdTasks[8];
+    FieldAcmdTCB *actionCommandTasks[8];
     ScriptListMenu listMenu;
     ScriptActorWork actorWork;
     // The message window open, which the registered sub-event says the kind of: a FieldMsgWin (the system message
     // window), InfoMsgWin, SignMsgWin, CheckerMsgWin or ActorMsgWin
     void *mapDisplayInfo;
     WaitIcon *specialMessageIcon;
-    u8 actorMsgPosActual;
-    u8 actorMsgPos;
+    u8 actorMessagePositionActual;
+    u8 actorMessagePosition;
     u16 waitCounter;
     u32 nowPkmVoice;
     ElevatorFloor *elevatorTable;
@@ -114,7 +114,7 @@ struct FieldScriptEnv {
     u16 pad02;
     FieldScriptEnvArgs args;
     MsgData *msgData;
-    u16 msgFileNo;
+    u16 messageFileNumber;
     u8 vmIndex;
     u8 pad1B;
     void *ownedHeap;
@@ -143,7 +143,7 @@ FieldScriptEnv *CreateFieldScriptEnv(const FieldScriptEnvArgs *args, HeapID heap
 void FreeFieldScriptEnv(FieldScriptEnv *env);
 u32 FieldScriptEnv_IsReducedFeatureLevel(FieldScriptEnv *env);
 u32 FieldScriptEnv_GetFeatureLevel(FieldScriptEnv *env);
-void FieldScriptEnv_RemoveAcmdTasks(FieldScriptEnv *env);
+void FieldScriptEnv_RemoveActionCommandTasks(FieldScriptEnv *env);
 // InitListMenu's align: x is the list's left edge, or its right edge
 enum {
     LIST_MENU_ANCHOR_TOP_LEFT,
@@ -163,17 +163,17 @@ BOOL FieldScriptEnv_UpdateListMenuEx(FieldScriptEnv *env);
 void ListMenu_ShowDescription(BmpMenuList *list, s32 value, u8 init);
 FieldMsgBG *FieldScriptEnv_GetMsgBGSys(FieldScriptEnv *env);
 MsgData *GetFieldScriptMsgData(FieldScriptEnv *env);
-u16 GetFieldScriptMsgFileNo(FieldScriptEnv *env);
+u16 GetFieldScriptMessageFileNumber(FieldScriptEnv *env);
 // The script's open message window, a FieldMsgWin, InfoMsgWin, SignMsgWin, CheckerMsgWin or ActorMsgWin
 void setMapDisplayInfoPtr(FieldScriptEnv *env, void *info);
 void *getMapDisplayInfoPtr(FieldScriptEnv *env);
 void SetSpecialMessageIconPtr(FieldScriptEnv *env, WaitIcon *icon);
 WaitIcon *GetSpecialMessageIconPtr(FieldScriptEnv *env);
-ScriptActorWork *GetFieldScriptActorWk(FieldScriptEnv *env);
-u8 ActorMsgWin_GetPosActual(FieldScriptEnv *env);
-void ActorMsgWin_SetPosActual(FieldScriptEnv *env, u8 pos);
-u8 ActorMsgWin_GetPos(FieldScriptEnv *env);
-void ActorMsgWin_SetPos(FieldScriptEnv *env, u8 pos);
+ScriptActorWork *GetFieldScriptActorWork(FieldScriptEnv *env);
+u8 ActorMessageWindow_GetPositionActual(FieldScriptEnv *env);
+void ActorMessageWindow_SetPositionActual(FieldScriptEnv *env, u8 pos);
+u8 ActorMessageWindow_GetPosition(FieldScriptEnv *env);
+void ActorMessageWindow_SetPosition(FieldScriptEnv *env, u8 pos);
 
 // Runs a script from an event, and returns its work
 ScriptWork *EventScriptCall_Start(GameEvent *event, u16 scriptId, FieldActor *actor, u32 param, HeapID heapId);
@@ -202,117 +202,117 @@ extern const u32 EVCMD_MAX;
 
 u32 FieldScript_IsVMFeatureSetReduced(u32 featureLevel);
 BOOL FieldScript_CheckSCRID(u16 scriptId);
-u32 FieldScript_ResolveSCRID(u32 zoneId, u16 scriptId, u16 *fileId, u16 *msgArcId, u16 *msgFileNo);
+u32 FieldScript_ResolveSCRID(u32 zoneId, u16 scriptId, u16 *fileId, u16 *messageArcId, u16 *messageFileNumber);
 void *FieldScript_LoadData(u16 fileId, HeapID heapId);
 void FieldScript_ThrowOpcodeAccessError(void);
 BOOL FieldScript_OpcodeGuard(VM *vm, void *env, void *gsys, u16 cmd);
 void FieldScript_AttachOpcodeGuard(VM *vm);
 
-BOOL Scrcmd_Vm_VMNop(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_VMNop2(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_VMHalt(VM *vm, FieldScriptEnv *env);
-BOOL swapToScrcmdEnvirDecPauseCtr(VM *vm, void *env);
-BOOL Scrcmd_Vm_VMSleep(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_VMCall(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_VMReturn(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_DebugPrint(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_DebugStack(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_VMRegSet8(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_VMRegSet32(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_VMRegMov(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_VMNop(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_VMNop2(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_VMHalt(VM *vm, FieldScriptEnv *env);
+BOOL swapToScriptCommandEnvirDecPauseCtr(VM *vm, void *env);
+BOOL ScriptCommand_Vm_VMSleep(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_VMCall(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_VMReturn(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_DebugPrint(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_DebugStack(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_VMRegSet8(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_VMRegSet32(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_VMRegMov(VM *vm, FieldScriptEnv *env);
 u8 VMCmp(u32 left, u32 right);
-BOOL Scrcmd_Vm_VMRegCmp8(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_VMRegCmpConst8(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_WorkCmpConst(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_WorkCmpWork(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_RTCallGlobalAsync(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_VMRegCmp8(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_VMRegCmpConst8(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_WorkCmpConst(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_WorkCmpWork(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_RTCallGlobalAsync(VM *vm, FieldScriptEnv *env);
 BOOL ScriptNative_WaitFinishSubScript(VM *vm, void *data);
-BOOL Scrcmd_Vm_RTCallGlobal(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_VMStackPushConst(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_VMStackPush(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_VMStackPop(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_VMStackDiscard(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_VMStackAdd(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_VMStackSub(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_VMStackMul(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_VMStackDiv(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_VMStackPushFlag(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Network_GameCommTryBoot(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Network_GameCommPause(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Network_GameCommResume(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Network_FieldSubscreenIsEnabled(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_RTCallGlobal(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_VMStackPushConst(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_VMStackPush(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_VMStackPop(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_VMStackDiscard(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_VMStackAdd(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_VMStackSub(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_VMStackMul(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_VMStackDiv(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_VMStackPushFlag(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Network_GameCommTryBoot(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Network_GameCommPause(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Network_GameCommResume(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Network_FieldSubscreenIsEnabled(VM *vm, FieldScriptEnv *env);
 // scrcmd_phrase_select.c and scrcmd_weather.c
-BOOL Scrcmd_PhraseSelect_CallPhraseSelect(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Weather_FieldSetWeather(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_PhraseSelect_CallPhraseSelect(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Weather_FieldSetWeather(VM *vm, FieldScriptEnv *env);
 // scrcmd_ndemo.c: the scenes with N, which overlay 155 plays
-BOOL Scrcmd_Ndemo_NDemoStart(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Ndemo_NDemoEnd(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Ndemo_NDemoReadyTalkMotion(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_NDemo_NDemoStart(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_NDemo_NDemoEnd(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_NDemo_NDemoReadyTalkMotion(VM *vm, FieldScriptEnv *env);
 // enceff.c: the count of the trainer IDs of the Pokémon the player didn't catch
-BOOL Scrcmd_Enceff_StartCountOtherOtIdsTask(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_EncounterEffect_StartCountOtherOtIdsTask(VM *vm, FieldScriptEnv *env);
 // fldeff_cut.c: the League's lift, the beacon commands, the Pass Power that ran out and its flash
-BOOL Scrcmd_FldeffCut_CallLeagueLiftWarp(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_FldeffCut_BroadcastGameBeacon(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_FldeffCut_PassPowerPopDepletedID(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_FldeffCut_CallPassPowerFlash(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_FieldEffectCut_CallLeagueLiftWarp(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_FieldEffectCut_BroadcastGameBeacon(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_FieldEffectCut_PassPowerPopDepletedID(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_FieldEffectCut_CallPassPowerFlash(VM *vm, FieldScriptEnv *env);
 // fldeff_leaves.c: the player sinking into a pile of leaves
-BOOL Scrcmd_FldeffLeaves_CallLeafPileStuck(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_FieldEffectLeaves_CallLeafPileStuck(VM *vm, FieldScriptEnv *env);
 
-BOOL Scrcmd_Leaves_PokeDexCheckHabitatList(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Leaves_KeyInfoGetMyCityProgress(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Leaves_WbtIsTrainerBeaten(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Leaves_GetWifiHistoryCountryCount(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Leaves_UnityTowerGetVisitorCount(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Leaves_MarkPartnerCandidate(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Leaves_UnityTowerGetVisitorParam(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Leaves_UnityTowerSetRatingLevel(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Leaves_UnityTowerSetHobby(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Leaves_UnityTowerGetHobby(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Leaves_UnityTowerSetFloor(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Leaves_UnityTowerInitVisitorMessage(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Leaves_UnityTowerGetVisitorCountry(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Network_FieldSubscreenDisable(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_DayCare_DayCareCheckSpawnFlag(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_DayCare_DayCareBreed(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_DayCare_DayCareResetSeed(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_DayCare_DayCareCallPokeSelect(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_DayCare_DayCareDeposit(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_DayCare_DayCareWithdraw(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_DayCare_DayCareGetPkmCount(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_DayCare_DayCareCalcEggSpawnChance(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_DayCare_DayCareGetSpecies(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_DayCare_DayCareGetForme(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_DayCare_DayCareGetSex(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_DayCare_DayCareCalcNewLevel(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_DayCare_DayCareCalcLevelGain(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_DayCare_DayCareCalcWithdrawCost(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_DayCare_DayCareGetSexForNamePrint(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_VMStackCmp(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_RTReserveScript(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_FieldGetContinueFlag(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_FlagSet(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_FlagReset(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_FlagGet(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_WorkAdd(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_WorkSub(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_WorkMul(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_WorkDiv(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_WorkMod(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_WorkAnd(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_WorkOr(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_WorkSetConst(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_WorkGet(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_WorkSet(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_RTEndGlobal(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_VMJump(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_VMJumpIf(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_VMCallIf(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Leaves_PokemonDexCheckHabitatList(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Leaves_KeyInfoGetMyCityProgress(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Leaves_WorldTournamentIsTrainerBeaten(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Leaves_GetWifiHistoryCountryCount(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Leaves_UnityTowerGetVisitorCount(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Leaves_MarkPartnerCandidate(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Leaves_UnityTowerGetVisitorParam(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Leaves_UnityTowerSetRatingLevel(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Leaves_UnityTowerSetHobby(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Leaves_UnityTowerGetHobby(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Leaves_UnityTowerSetFloor(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Leaves_UnityTowerInitVisitorMessage(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Leaves_UnityTowerGetVisitorCountry(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Network_FieldSubscreenDisable(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_DayCare_DayCareCheckSpawnFlag(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_DayCare_DayCareBreed(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_DayCare_DayCareResetSeed(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_DayCare_DayCareCallPokemonSelect(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_DayCare_DayCareDeposit(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_DayCare_DayCareWithdraw(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_DayCare_DayCareGetPkmCount(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_DayCare_DayCareCalculationEggSpawnChance(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_DayCare_DayCareGetSpecies(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_DayCare_DayCareGetForme(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_DayCare_DayCareGetSex(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_DayCare_DayCareCalculationNewLevel(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_DayCare_DayCareCalculationLevelGain(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_DayCare_DayCareCalculationWithdrawCost(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_DayCare_DayCareGetSexForNamePrint(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_VMStackCmp(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_RTReserveScript(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_FieldGetContinueFlag(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_FlagSet(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_FlagReset(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_FlagGet(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_WorkAdd(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_WorkSub(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_WorkMul(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_WorkDiv(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_WorkMod(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_WorkAnd(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_WorkOr(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_WorkSetConst(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_WorkGet(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_WorkSet(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_RTEndGlobal(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_VMJump(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_VMJumpIf(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_VMCallIf(VM *vm, FieldScriptEnv *env);
 BOOL testAB(VM *vm, void *env);
-BOOL Scrcmd_Vm_ABKeyWait(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_ABKeyWait(VM *vm, FieldScriptEnv *env);
 BOOL ScriptNative_LastKeyWait(VM *vm, void *env);
-BOOL Scrcmd_Vm_LastKeyWait(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_LastKeyWait(VM *vm, FieldScriptEnv *env);
 BOOL PauseEventMModels(VM *vm, FieldScriptEnv *env);
-void EnableAllActorsMovementScr(FieldScriptEnv *env);
+void EnableAllActorsMovementScript(FieldScriptEnv *env);
 // The work of the event that finishes the script's sub events, one by one
 typedef struct {
     GameSystem *gsys;
@@ -329,13 +329,13 @@ enum {
     SCRIPT_SUB_EVENT_EV_CAMERA,
     // The message windows: the system's, an actor's balloon, the message that the mouth moves with, a sign, the
     // numbered windows and the checkered window
-    SCRIPT_SUB_EVENT_SYSTEM_MSG,
-    SCRIPT_SUB_EVENT_ACTOR_MSG,
-    SCRIPT_SUB_EVENT_MSG,
+    SCRIPT_SUB_EVENT_SYSTEM_MESSAGE,
+    SCRIPT_SUB_EVENT_ACTOR_MESSAGE,
+    SCRIPT_SUB_EVENT_MESSAGE,
     SCRIPT_SUB_EVENT_SIGN,
-    SCRIPT_SUB_EVENT_MULTI_MSG,
-    SCRIPT_SUB_EVENT_CHECKER_MSG,
-    SCRIPT_SUB_EVENT_NDEMO,
+    SCRIPT_SUB_EVENT_MULTI_MESSAGE,
+    SCRIPT_SUB_EVENT_CHECKER_MESSAGE,
+    SCRIPT_SUB_EVENT_N_DEMO,
     SCRIPT_SUB_EVENT_SUBSCREEN,
     SCRIPT_SUB_EVENT_AUTOSCROLL,
     SCRIPT_SUB_EVENT_BGM_PUSH,
@@ -346,9 +346,9 @@ enum {
 };
 
 // Returns TRUE once the sub event is finished
-typedef BOOL (*FieldScriptSubEventFinishFunc)(FinishScriptSubEventsWork *work, u32 *state);
+typedef BOOL (*FieldScriptSubEventFinishFunction)(FinishScriptSubEventsWork *work, u32 *state);
 
-extern const FieldScriptSubEventFinishFunc FIELD_SCRIPT_SUB_EVENT_FINISH_FUNCS[SCRIPT_SUB_EVENT_MAX];
+extern const FieldScriptSubEventFinishFunction FIELD_SCRIPT_SUB_EVENT_FINISH_FUNCS[SCRIPT_SUB_EVENT_MAX];
 // scrcmd_network.c: tries to boot the game's communication again
 BOOL GameCommPause_Finish(FinishScriptSubEventsWork *work, u32 *state);
 // scrcmd_ndemo.c
@@ -356,9 +356,9 @@ BOOL FieldScriptSubEventFinish_NDemo(FinishScriptSubEventsWork *work, u32 *state
 
 GameEventReturnCode EventFinishScriptSubEvents_Callback(GameEvent *event, u32 *state, void *data);
 GameEvent *EventFinishScriptSubEvents_Create(FieldScriptEnv *env);
-BOOL Scrcmd_Vm_ActorsPauseAll(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_ActorsUnpauseAll(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Vm_FinishAllEvents(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_ActorsPauseAll(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_ActorsUnpauseAll(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Vm_FinishAllEvents(VM *vm, FieldScriptEnv *env);
 
 GameSystem *FieldScriptEnv_GetGameSystem(FieldScriptEnv *env);
 GameData *FieldScriptEnv_GetGameData(FieldScriptEnv *env);
@@ -368,8 +368,8 @@ u16 GetScriptEnvZoneID(FieldScriptEnv *env);
 ScriptWork *FieldScriptEnv_GetScriptWork(FieldScriptEnv *env);
 void FieldScriptEnv_SetPlayerGridEventTCB(FieldScriptEnv *env, TCB *task);
 TCB *FieldScriptEnv_GetPlayerGridEventTCB(FieldScriptEnv *env);
-FieldActorAnmProc *ScriptWork_GetActorAnmProc(ScriptWork *work);
-void ScriptWork_SetActorAnmProc(ScriptWork *work, FieldActorAnmProc *proc);
+FieldActorAnmProc *ScriptWork_GetActorAnimProc(ScriptWork *work);
+void ScriptWork_SetActorAnimProc(ScriptWork *work, FieldActorAnmProc *proc);
 void ScriptWork_SetStadiumTrainers(ScriptWork *work, StadiumTrainerEntry *trainers);
 StadiumTrainerEntry *ScriptWork_GetStadiumTrainers(ScriptWork *work);
 TrainerClashSlot *ScriptWork_GetTrainerState(ScriptWork *work, int index);
@@ -392,29 +392,29 @@ ScriptWork *EventScriptCall_Replace(GameEvent *event, u16 scriptId, FieldActor *
 u32 ScriptWork_AddVM(ScriptWork *work, u16 zoneId, u16 scriptId);
 BOOL FieldScript_VMExists(ScriptWork *work, u8 index);
 void FieldScript_Run(GameSystem *gsys, ScriptWork *work, u16 scriptId, u32 featureLevel);
-void UpdateScriptFieldWk(ScriptFieldWork *fieldWork, GameSystem *gsys);
+void UpdateScriptFieldWork(ScriptFieldWork *fieldWork, GameSystem *gsys);
 ScriptFieldWork *ScriptWork_GetFieldWork(ScriptWork *work);
 ScriptSubwork *ScriptWork_GetSubwork(ScriptWork *work);
 u8 *ScriptWork_GetSEBitMask(ScriptWork *work);
 u16 ScriptWork_GetSCRID(ScriptWork *work);
 // A variable of the script (IDs from 0x8000) or saved event work (from 0x4000)
-u16 *ScriptWork_GetWkAddr(ScriptWork *work, GameData *gameData, u16 id);
+u16 *ScriptWork_GetWorkAddr(ScriptWork *work, GameData *gameData, u16 id);
 u16 ScriptWork_ResolveHybridValue(ScriptWork *work, GameData *gameData, u16 value);
-BOOL ScriptWork_SetWkValue(ScriptWork *work, u16 id, u32 value);
+BOOL ScriptWork_SetWorkValue(ScriptWork *work, u16 id, u32 value);
 // Waits a number of frames: UpdateWaitCounter returns TRUE once they have passed
 void FieldScriptEnv_SetWaitCounter(FieldScriptEnv *env, u16 frames);
 BOOL FieldScriptEnv_UpdateWaitCounter(FieldScriptEnv *env);
-u32 GetScrEnvNowPkmVoice(FieldScriptEnv *env);
-void SetScrEnvNowPkmVoice(FieldScriptEnv *env, u32 voice);
+u32 GetScriptEnvNowPkmVoice(FieldScriptEnv *env);
+void SetScriptEnvNowPkmVoice(FieldScriptEnv *env, u32 voice);
 ElevatorFloor *FieldScriptEnv_GetElevatorTable(FieldScriptEnv *env);
 void FieldScriptEnv_SetElevatorTable(FieldScriptEnv *env, ElevatorFloor *table);
-void SetFieldScriptEnvMsgData(FieldScriptEnv *env, u32 arcId, u32 fileNo);
+void SetFieldScriptEnvMessageData(FieldScriptEnv *env, u32 arcId, u32 fileNo);
 void FieldScriptEnv_Save(FieldScriptEnv *env);
 void FieldScriptEnv_Restore(FieldScriptEnv *env);
-void SetScrEnvVMIndex(FieldScriptEnv *env, u32 index);
+void SetScriptEnvVMIndex(FieldScriptEnv *env, u32 index);
 u8 FieldScriptEnv_GetVMIndex(FieldScriptEnv *env);
-void FieldScriptEnv_AddAcmdTask(FieldScriptEnv *env, FieldAcmdTCB *task);
-BOOL FieldScriptEnv_CheckAcmdQueueRunning(FieldScriptEnv *env);
+void FieldScriptEnv_AddActionCommandTask(FieldScriptEnv *env, FieldAcmdTCB *task);
+BOOL FieldScriptEnv_CheckActionCommandQueueRunning(FieldScriptEnv *env);
 GameSystem *ScriptWork_GetGameSystem(ScriptWork *work);
 StrBuf *ScriptWork_GetMainStrBuf(ScriptWork *work);
 StrBuf *ScriptWork_GetAltStrBuf(ScriptWork *work);
@@ -430,6 +430,6 @@ void *ScriptWork_CreateVarCopy(ScriptWork *work);
 void ScriptWork_RestoreVarCopy(ScriptWork *work, void *copy);
 u16 *ScriptWork_GetLocalWork(ScriptWork *work, u16 id);
 WordSet *ScriptWork_GetWordSet(ScriptWork *work);
-MMSys *GetScrEnvActorSys(FieldScriptEnv *env);
+MMSys *GetScriptEnvActorSystem(FieldScriptEnv *env);
 
 #endif // POKEBW2_FIELD_SCRIPT_SCRIPT_H

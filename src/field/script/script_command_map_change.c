@@ -21,7 +21,7 @@
 // The world position of a tile
 #define GRID_TO_FX32(n) ((n) * FX32_CONST(16))
 
-BOOL Scrcmd_Mapchange_MapChangeWarp(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_MapChange_MapChangeWarp(VM *vm, FieldScriptEnv *env) {
     VecFx32 pos;
     GameSystem *gsys = ScriptWork_GetGameSystem(FieldScriptEnv_GetScriptWork(env));
     Field *field = GSYS_GetField(gsys);
@@ -39,7 +39,7 @@ BOOL Scrcmd_Mapchange_MapChangeWarp(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Mapchange_MapChangeFake(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_MapChange_MapChangeFake(VM *vm, FieldScriptEnv *env) {
     VecFx32 pos;
     GameSystem *gsys = ScriptWork_GetGameSystem(FieldScriptEnv_GetScriptWork(env));
     Field *field = GSYS_GetField(gsys);
@@ -58,8 +58,8 @@ BOOL Scrcmd_Mapchange_MapChangeFake(VM *vm, FieldScriptEnv *env) {
 }
 
 // Sink into the quicksand under the player
-BOOL Scrcmd_Mapchange_MapChangeQuicksand(VM *vm, FieldScriptEnv *env) {
-    VecFx32 effectPos;
+BOOL ScriptCommand_MapChange_MapChangeQuicksand(VM *vm, FieldScriptEnv *env) {
+    VecFx32 effectPosition;
     VecFx32 pos;
     VecFx32 playerPos;
     ZoneTrigger *trigger;
@@ -80,19 +80,19 @@ BOOL Scrcmd_Mapchange_MapChangeQuicksand(VM *vm, FieldScriptEnv *env) {
     FieldPlayer_GetWPos(Field_GetPlayer(field), &playerPos);
     trigger = FindQuicksandTrigger(eventData, eventWork, &playerPos, DIR_NONE);
     if (trigger != NULL) {
-        GetTriggerCenterPos(trigger, &effectPos);
+        GetTriggerCenterPos(trigger, &effectPosition);
     }
     pos.x = GRID_TO_FX32(x);
     pos.y = 0;
     pos.z = GRID_TO_FX32(z);
     event = GSYS_GetNowEvent(gsys);
-    GameEvent_ChainNext(event, EventMapChangeQuicksand_Create(gsys, field, &effectPos, zoneId, &pos));
+    GameEvent_ChainNext(event, EventMapChangeQuicksand_Create(gsys, field, &effectPosition, zoneId, &pos));
     actor = FieldPlayer_GetActor(Field_GetPlayer(field));
-    FldeffEmotionBubble_StartHeld(Field_GetFieldEffects(field), actor, 0, TRUE);
+    FieldEffectEmotionBubble_StartHeld(Field_GetFieldEffects(field), actor, 0, TRUE);
     return TRUE;
 }
 
-BOOL Scrcmd_Mapchange_MapChangeWarpPad(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_MapChange_MapChangeWarpPad(VM *vm, FieldScriptEnv *env) {
     VecFx32 pos;
     GameSystem *gsys = ScriptWork_GetGameSystem(FieldScriptEnv_GetScriptWork(env));
     Field *field = GSYS_GetField(gsys);
@@ -110,7 +110,7 @@ BOOL Scrcmd_Mapchange_MapChangeWarpPad(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Mapchange_MapChangeUnionRoom(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_MapChange_MapChangeUnionRoom(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = ScriptWork_GetGameSystem(FieldScriptEnv_GetScriptWork(env));
     Field *field = GSYS_GetField(gsys);
     GameEvent *event = GSYS_GetNowEvent(gsys);
@@ -119,7 +119,7 @@ BOOL Scrcmd_Mapchange_MapChangeUnionRoom(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Mapchange_MapChangeCore(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_MapChange_MapChangeCore(VM *vm, FieldScriptEnv *env) {
     VecFx32 pos;
     GameSystem *gsys = ScriptWork_GetGameSystem(FieldScriptEnv_GetScriptWork(env));
     Field *field = GSYS_GetField(gsys);
@@ -139,7 +139,7 @@ BOOL Scrcmd_Mapchange_MapChangeCore(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Mapchange_MapChangeWarpRail(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_MapChange_MapChangeWarpRail(VM *vm, FieldScriptEnv *env) {
     RailPosition pos;
     GameSystem *gsys = ScriptWork_GetGameSystem(FieldScriptEnv_GetScriptWork(env));
     Field *field = GSYS_GetField(gsys);
@@ -150,13 +150,13 @@ BOOL Scrcmd_Mapchange_MapChangeWarpRail(VM *vm, FieldScriptEnv *env) {
     u16 dir = VM_Read16(vm);
     GameEvent *event = GSYS_GetNowEvent(gsys);
 
-    FieldNoGridMapper_CreatePosExternal(Field_GetNoGridMapper(field), zoneId, componentId, front, side, &pos,
-                                        HEAPID_FIELDMAP);
+    FieldNoGridMapper_CreatePositionExternal(Field_GetNoGridMapper(field), zoneId, componentId, front, side, &pos,
+                                             HEAPID_FIELDMAP);
     GameEvent_ChainNext(event, EventMapChangeWarp_CreateRail(gsys, field, zoneId, &pos, dir, FALSE));
     return TRUE;
 }
 
-BOOL Scrcmd_Mapchange_MapChangeRail(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_MapChange_MapChangeRail(VM *vm, FieldScriptEnv *env) {
     RailPosition pos;
     GameSystem *gsys = ScriptWork_GetGameSystem(FieldScriptEnv_GetScriptWork(env));
     Field *field = GSYS_GetField(gsys);
@@ -167,14 +167,14 @@ BOOL Scrcmd_Mapchange_MapChangeRail(VM *vm, FieldScriptEnv *env) {
     u16 dir = VM_Read16(vm);
     GameEvent *event = GSYS_GetNowEvent(gsys);
 
-    FieldNoGridMapper_CreatePosExternal(Field_GetNoGridMapper(field), zoneId, componentId, front, side, &pos,
-                                        HEAPID_FIELDMAP);
+    FieldNoGridMapper_CreatePositionExternal(Field_GetNoGridMapper(field), zoneId, componentId, front, side, &pos,
+                                             HEAPID_FIELDMAP);
     GameEvent_ChainNext(event, EventMapChange_CreateRail(gsys, field, zoneId, &pos, dir, FALSE));
     return TRUE;
 }
 
 // Fly to the zone's spawn point
-BOOL Scrcmd_Mapchange_MapChangeFlyWarp(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_MapChange_MapChangeFlyWarp(VM *vm, FieldScriptEnv *env) {
     ZoneSpawnInfo spawn;
     GameEvent *event;
     GameSystem *gsys = ScriptWork_GetGameSystem(FieldScriptEnv_GetScriptWork(env));

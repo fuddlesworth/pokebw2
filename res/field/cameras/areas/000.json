@@ -33,9 +33,9 @@
             },
             "forbid_delay_manager": false,
             "unk3C": 0,
-            "stay": "FieldCameraAreaCalc_RECT_PitchYawTZLookatFOV_STAY",
-            "enter": "FieldCameraAreaCalc_RECT_PitchYawTZLookatFOV_BeginDisableDelay",
-            "exit": "FieldCameraAreaCalc_RECT_PitchYawTZLookatFOV_ResetEnableDelay"
+            "stay": "FieldCameraAreaCalculation_RECT_PitchYawTZLookatFOV_STAY",
+            "enter": "FieldCameraAreaCalculation_RECT_PitchYawTZLookatFOV_BeginDisableDelay",
+            "exit": "FieldCameraAreaCalculation_RECT_PitchYawTZLookatFOV_ResetEnableDelay"
         },
         {
             "shape": "rect",
@@ -69,9 +69,9 @@
             },
             "forbid_delay_manager": false,
             "unk3C": 0,
-            "stay": "FieldCameraAreaCalc_RECT_PitchYawTZLookatFOV_STAY",
-            "enter": "FieldCameraAreaCalc_RECT_PitchYawTZLookatFOV_BeginDisableDelay",
-            "exit": "FieldCameraAreaCalc_RECT_PitchYawTZLookatFOV_ResetEnableDelay"
+            "stay": "FieldCameraAreaCalculation_RECT_PitchYawTZLookatFOV_STAY",
+            "enter": "FieldCameraAreaCalculation_RECT_PitchYawTZLookatFOV_BeginDisableDelay",
+            "exit": "FieldCameraAreaCalculation_RECT_PitchYawTZLookatFOV_ResetEnableDelay"
         }
     ]
 }

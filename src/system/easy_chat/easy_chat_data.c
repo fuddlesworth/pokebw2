@@ -94,7 +94,7 @@ StrBuf *PMSData_ToStringWithWords(const PMSData *data, u32 heapId, int wordCount
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(heapId);
     int i;
     MsgData *msgData;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     StrBuf *sentence;
 
     for (i = 0; i < wordCount; i++) {
@@ -109,21 +109,21 @@ StrBuf *PMSData_ToStringWithWords(const PMSData *data, u32 heapId, int wordCount
         }
     }
     msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sSentenceMsgFiles[data->type], heapId);
-    strbuf = GFL_StrBufCreate(0x100, heapId);
+    stringBuffer = GFL_StrBufCreate(0x100, heapId);
     sentence = GFL_MsgDataLoadStrbufNew(msgData, data->id);
-    GFL_WordSetFormatStrbuf(wordSet, strbuf, sentence);
+    GFL_WordSetFormatStrbuf(wordSet, stringBuffer, sentence);
     GFL_StrBufFree(sentence);
     GFL_MsgDataFree(msgData);
     GFL_WordSetSystemFree(wordSet);
-    return strbuf;
+    return stringBuffer;
 }
 
 StrBuf *PMSData_GetSentenceString(const PMSData *data, u32 heapId) {
     MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sSentenceMsgFiles[data->type], heapId);
-    StrBuf *strbuf = GFL_MsgDataLoadStrbufNew(msgData, data->id);
+    StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(msgData, data->id);
 
     GFL_MsgDataFree(msgData);
-    return strbuf;
+    return stringBuffer;
 }
 
 BOOL PMSData_IsNotEmpty(const PMSData *data) {
@@ -144,12 +144,12 @@ BOOL PMSData_IsComplete(const PMSData *data, HeapID heapId) {
 
 static u32 GetSentenceWordCount(u16 type, u16 id, HeapID heapId) {
     MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sSentenceMsgFiles[type], heapId);
-    StrBuf *strbuf = GFL_MsgDataLoadStrbufNew(msgData, id);
+    StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(msgData, id);
     u32 count;
 
     GFL_MsgDataFree(msgData);
-    count = GFL_StrCmdGetWordSetCommandCount(strbuf);
-    GFL_StrBufFree(strbuf);
+    count = GFL_StrCmdGetWordSetCommandCount(stringBuffer);
+    GFL_StrBufFree(stringBuffer);
     return count;
 }
 

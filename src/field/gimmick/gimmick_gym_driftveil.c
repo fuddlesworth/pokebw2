@@ -63,7 +63,7 @@ enum {
 #define ELEVATOR_HEIGHT TILE(5)
 
 // The animation of an actor that loops and stays paused until it is told to run
-#define ANM_MAIN 0
+#define ANIM_MAIN 0
 
 // What the pads do: a pad tilts, and the slide takes a number of frames per tile
 #define SLIDE_FRAMES_PER_TILE 4
@@ -392,7 +392,7 @@ void DriftveilGym_PrepareFreight(GameSystem *gsys) {
     player = Field_GetPlayer(field);
     FieldPlayer_GetWPos(player, &pos);
     pos.y = height;
-    FieldPlayer_SetWPos(player, &pos);
+    FieldPlayer_SetWPosition(player, &pos);
 }
 
 static void DriftveilGym_InitObjects(DriftveilGymWork *work) {
@@ -434,11 +434,11 @@ static void DriftveilGym_InitObjects(DriftveilGymWork *work) {
             matrix->translation.z = pads[i].z + FX32_CONST(8);
             FieldExpObj_SetActorCulling(work->expObj, 0, i, 1);
             FieldExpObj_SetActorHidden(work->expObj, 0, i, FALSE);
-            anm = FieldExpObj_GetAnmInfo(work->expObj, 0, i, ANM_MAIN);
-            FieldExpObj_SetAnm(work->expObj, 0, i, ANM_MAIN, TRUE);
+            anm = FieldExpObj_GetAnmInfo(work->expObj, 0, i, ANIM_MAIN);
+            FieldExpObj_SetAnm(work->expObj, 0, i, ANIM_MAIN, TRUE);
             FieldExpObjAnm_SetLooped(anm, TRUE);
             FieldExpObjAnm_SetPaused(anm, TRUE);
-            FieldExpObjAnm_SetFrameStep(anm, PAD_ANM_STEP);
+            FieldExpObjAnim_SetFrameStep(anm, PAD_ANM_STEP);
         }
     }
     for (i = 0; i < SWITCH_COUNT; i++) {
@@ -449,8 +449,8 @@ static void DriftveilGym_InitObjects(DriftveilGymWork *work) {
         matrix->translation.z = TILE(11) * (i / SWITCH_COLUMNS) + TILE(7) + HALF_TILE;
         FieldExpObj_SetActorCulling(work->expObj, 0, actor, 1);
         FieldExpObj_SetActorHidden(work->expObj, 0, actor, TRUE);
-        anm = FieldExpObj_GetAnmInfo(work->expObj, 0, actor, ANM_MAIN);
-        FieldExpObj_SetAnm(work->expObj, 0, actor, ANM_MAIN, TRUE);
+        anm = FieldExpObj_GetAnmInfo(work->expObj, 0, actor, ANIM_MAIN);
+        FieldExpObj_SetAnm(work->expObj, 0, actor, ANIM_MAIN, TRUE);
         FieldExpObjAnm_SetLooped(anm, TRUE);
         FieldExpObjAnm_SetPaused(anm, TRUE);
     }
@@ -470,8 +470,8 @@ static void DriftveilGym_InitObjects(DriftveilGymWork *work) {
             matrix->translation.z = elevators[i].z;
             FieldExpObj_SetActorCulling(work->expObj, 0, actor, 1);
             FieldExpObj_SetActorHidden(work->expObj, 0, actor, FALSE);
-            anm = FieldExpObj_GetAnmInfo(work->expObj, 0, actor, ANM_MAIN);
-            FieldExpObj_SetAnm(work->expObj, 0, actor, ANM_MAIN, TRUE);
+            anm = FieldExpObj_GetAnmInfo(work->expObj, 0, actor, ANIM_MAIN);
+            FieldExpObj_SetAnm(work->expObj, 0, actor, ANIM_MAIN, TRUE);
             FieldExpObjAnm_SetLooped(anm, TRUE);
             FieldExpObjAnm_SetPaused(anm, TRUE);
         }
@@ -482,8 +482,8 @@ static void DriftveilGym_InitObjects(DriftveilGymWork *work) {
     matrix->translation.z = FX32_CONST(296);
     FieldExpObj_SetActorCulling(work->expObj, 0, ACTOR_FREIGHT_RIDER, 1);
     FieldExpObj_SetActorHidden(work->expObj, 0, ACTOR_FREIGHT_RIDER, FALSE);
-    anm = FieldExpObj_GetAnmInfo(work->expObj, 0, ACTOR_FREIGHT_RIDER, ANM_MAIN);
-    FieldExpObj_SetAnm(work->expObj, 0, ACTOR_FREIGHT_RIDER, ANM_MAIN, TRUE);
+    anm = FieldExpObj_GetAnmInfo(work->expObj, 0, ACTOR_FREIGHT_RIDER, ANIM_MAIN);
+    FieldExpObj_SetAnm(work->expObj, 0, ACTOR_FREIGHT_RIDER, ANIM_MAIN, TRUE);
     FieldExpObjAnm_SetLooped(anm, TRUE);
     FieldExpObjAnm_SetPaused(anm, FALSE);
     matrix = FieldExpObj_GetActorMatrixPtr(work->expObj, 0, ACTOR_FREIGHT);
@@ -492,8 +492,8 @@ static void DriftveilGym_InitObjects(DriftveilGymWork *work) {
     matrix->translation.z = FX32_CONST(1400);
     FieldExpObj_SetActorCulling(work->expObj, 0, ACTOR_FREIGHT, 1);
     FieldExpObj_SetActorHidden(work->expObj, 0, ACTOR_FREIGHT, FALSE);
-    anm = FieldExpObj_GetAnmInfo(work->expObj, 0, ACTOR_FREIGHT, ANM_MAIN);
-    FieldExpObj_SetAnm(work->expObj, 0, ACTOR_FREIGHT, ANM_MAIN, TRUE);
+    anm = FieldExpObj_GetAnmInfo(work->expObj, 0, ACTOR_FREIGHT, ANIM_MAIN);
+    FieldExpObj_SetAnm(work->expObj, 0, ACTOR_FREIGHT, ANIM_MAIN, TRUE);
     FieldExpObjAnm_SetLooped(anm, TRUE);
     FieldExpObjAnm_SetPaused(anm, TRUE);
     for (i = 0; i < 5; i++) {
@@ -542,7 +542,7 @@ static GameEventReturnCode DriftveilGym_SlideEventCallback(GameEvent *event, u32
     case SLIDE_STEP_JUMP_ON:
         if (FieldPlayer_CheckAnimePaused(ev->player)) {
             direction = FieldPlayer_GetFaceDir(ev->player);
-            FldAct_SetAcmd(FieldPlayer_GetActor(ev->player), direction + ACMD_JUMP_1);
+            FldAct_SetAcmd(FieldPlayer_GetActor(ev->player), direction + ACTION_COMMAND_JUMP_1);
             *state = SLIDE_STEP_START_SLIDE;
         }
         break;
@@ -605,7 +605,7 @@ static GameEventReturnCode DriftveilGym_SlideEventCallback(GameEvent *event, u32
     case SLIDE_STEP_JUMP_OFF:
         if (FieldPlayer_CheckAnimePaused(ev->player)) {
             direction = FieldPlayer_GetFaceDir(ev->player);
-            FldAct_SetAcmd(FieldPlayer_GetActor(ev->player), direction + ACMD_JUMP_1);
+            FldAct_SetAcmd(FieldPlayer_GetActor(ev->player), direction + ACTION_COMMAND_JUMP_1);
             *state = SLIDE_STEP_END;
         }
         break;
@@ -633,10 +633,10 @@ static u8 DriftveilGym_FindPad(s16 x, s16 z, u32 direction) {
 
 // The pad's model tilts the way the player slides
 static void DriftveilGym_StartPadAnimation(FieldExpObjSystem *expObj, u32 pad, u32 direction) {
-    FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(expObj, 0, pad >> 1, ANM_MAIN);
+    FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(expObj, 0, pad >> 1, ANIM_MAIN);
     fx32 step;
 
-    if (FieldExpObjAnm_IsPaused(anm) == 1) {
+    if (FieldExpObjAnim_IsPaused(anm) == 1) {
         switch (direction) {
         case DIR_UP:
         case DIR_RIGHT:
@@ -647,16 +647,16 @@ static void DriftveilGym_StartPadAnimation(FieldExpObjSystem *expObj, u32 pad, u
             step = -PAD_ANM_STEP;
             break;
         }
-        FieldExpObjAnm_SetFrameStep(anm, step);
+        FieldExpObjAnim_SetFrameStep(anm, step);
         FieldExpObjAnm_SetPaused(anm, FALSE);
     }
     GFL_SndSEPlay(SEQ_SE_SW_GRGYM_01);
 }
 
 static void DriftveilGym_StopPadAnimation(FieldExpObjSystem *expObj, u32 pad) {
-    FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(expObj, 0, pad >> 1, ANM_MAIN);
+    FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(expObj, 0, pad >> 1, ANIM_MAIN);
 
-    if (!FieldExpObjAnm_IsPaused(anm)) {
+    if (!FieldExpObjAnim_IsPaused(anm)) {
         FieldExpObjAnm_SetPaused(anm, TRUE);
     }
     GFL_SndPlayerStop(GFL_SndSeqGetPlayerIndex(SEQ_SE_SW_GRGYM_01));
@@ -671,8 +671,8 @@ static void DriftveilGym_ShowPressedSwitches(DriftveilGymWork *work) {
         if (work->pressed[i] == 1) {
             actor = ACTOR_SWITCH + i;
             FieldExpObj_SetActorHidden(work->expObj, 0, actor, FALSE);
-            anm = FieldExpObj_GetAnmInfo(work->expObj, 0, actor, ANM_MAIN);
-            FieldExpObj_SetAnm(work->expObj, 0, actor, ANM_MAIN, TRUE);
+            anm = FieldExpObj_GetAnmInfo(work->expObj, 0, actor, ANIM_MAIN);
+            FieldExpObj_SetAnm(work->expObj, 0, actor, ANIM_MAIN, TRUE);
             FieldExpObjAnm_SetPaused(anm, FALSE);
             if (i == SWITCH_ELEVATOR) {
                 work->elevatorSwitchPressed = TRUE;
@@ -689,8 +689,8 @@ static void DriftveilGym_PressSwitch(DriftveilGymWork *work, u32 index) {
         work->pressed[index] = TRUE;
         actor = ACTOR_SWITCH + index;
         FieldExpObj_SetActorHidden(work->expObj, 0, actor, FALSE);
-        anm = FieldExpObj_GetAnmInfo(work->expObj, 0, actor, ANM_MAIN);
-        FieldExpObj_SetAnm(work->expObj, 0, actor, ANM_MAIN, TRUE);
+        anm = FieldExpObj_GetAnmInfo(work->expObj, 0, actor, ANIM_MAIN);
+        FieldExpObj_SetAnm(work->expObj, 0, actor, ANIM_MAIN, TRUE);
         FieldExpObjAnm_SetPaused(anm, FALSE);
         GFL_SndSEPlay(SEQ_SE_SW_GRGYM_02);
         DriftveilGym_SaveSwitches(GameData_GetGimmickState(GSYS_GetGameData(Field_GetGameSystem(work->field))),
@@ -737,7 +737,7 @@ static GameEventReturnCode DriftveilGym_ElevatorEventCallback(GameEvent *event, 
     switch (*state) {
     case ELEVATOR_STEP_START:
         if (ev->down == 0) {
-            anm = FieldExpObj_GetAnmInfo(expObj, 0, ev->elevator + ACTOR_ELEVATOR, ANM_MAIN);
+            anm = FieldExpObj_GetAnmInfo(expObj, 0, ev->elevator + ACTOR_ELEVATOR, ANIM_MAIN);
             FieldExpObjAnm_SetPaused(anm, FALSE);
             DriftveilGym_ShowElevatorRider(ev, FALSE, ev->model);
         }
@@ -758,8 +758,8 @@ static GameEventReturnCode DriftveilGym_ElevatorEventCallback(GameEvent *event, 
         if (ev->down == 1) {
             u32 actor = ev->elevator + ACTOR_ELEVATOR;
 
-            anm = FieldExpObj_GetAnmInfo(expObj, 0, actor, ANM_MAIN);
-            FieldExpObj_SetAnmFrame(expObj, 0, actor, ANM_MAIN, 0);
+            anm = FieldExpObj_GetAnmInfo(expObj, 0, actor, ANIM_MAIN);
+            FieldExpObj_SetAnmFrame(expObj, 0, actor, ANIM_MAIN, 0);
             FieldExpObjAnm_SetPaused(anm, TRUE);
             DriftveilGym_ShowElevatorRider(ev, TRUE, ev->model);
         }
@@ -779,7 +779,7 @@ static void DriftveilGym_MoveElevator(DriftveilGymElevatorEvent *ev) {
     matrix->translation.y = ev->height;
     FieldPlayer_GetWPos(ev->player, &pos);
     pos.y = ev->height;
-    FieldPlayer_SetWPos(ev->player, &pos);
+    FieldPlayer_SetWPosition(ev->player, &pos);
     riderMatrix = FieldExpObj_GetActorMatrixPtr(expObj, 0, ev->model);
     riderMatrix->translation.y = ev->height - Field_GetActorYOffset(ev->field);
 }
@@ -854,7 +854,7 @@ static GameEvent *DriftveilGym_CreateFreight(GameEvent *parent, GameSystem *gsys
         ev->height = ELEVATOR_HEIGHT;
         ev->target = 0;
     }
-    anm = FieldExpObj_GetAnmInfo(Field_GetExpObjSystem(field), 0, ev->model, ANM_MAIN);
+    anm = FieldExpObj_GetAnmInfo(Field_GetExpObjSystem(field), 0, ev->model, ANIM_MAIN);
     FieldExpObjAnm_SetPaused(anm, FALSE);
     if (ev->target - ev->height < 0) {
         ev->step = -0x2000;
@@ -874,7 +874,7 @@ static GameEventReturnCode DriftveilGym_FreightEventCallback(GameEvent *event, u
     SRTMatrix *matrix;
     VecFx32 pos;
     VecFx32 playerPos;
-    VecFx32 riderPos;
+    VecFx32 riderPosition;
     u32 model;
     FieldPlayer *player;
 
@@ -933,12 +933,12 @@ static GameEventReturnCode DriftveilGym_FreightEventCallback(GameEvent *event, u
             player = Field_GetPlayer(field);
             FieldPlayer_GetWPos(player, &playerPos);
             playerPos.y = ev->height;
-            FieldPlayer_SetWPos(player, &playerPos);
+            FieldPlayer_SetWPosition(player, &playerPos);
             if (ev->rider != NULL) {
-                riderPos = *GetMModelWPosPtr(ev->rider);
-                riderPos.y = ev->height;
-                SetActorGPosY(ev->rider, (ev->height >> 4) / 4096);
-                SetActorWPosValue(ev->rider, &riderPos);
+                riderPosition = *GetMModelWPositionPtr(ev->rider);
+                riderPosition.y = ev->height;
+                SetActorGPositionY(ev->rider, (ev->height >> 4) / 4096);
+                SetActorWPositionValue(ev->rider, &riderPosition);
             }
         } else {
             if (getTrainerGender(GetGameDataPlayerInfo(GSYS_GetGameData(gsys))) == 0) {
@@ -960,12 +960,12 @@ static GameEventReturnCode DriftveilGym_FreightEventCallback(GameEvent *event, u
             if (work->cameraBind != NULL) {
                 FieldCamera_SetBind(camera, work->cameraBind);
             }
-            FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(expObj, 0, ev->model, ANM_MAIN), FALSE);
+            FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(expObj, 0, ev->model, ANIM_MAIN), FALSE);
             *state += 1;
         }
         break;
     case FREIGHT_STEP_FINISH:
-        if (FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(expObj, 0, ev->model, ANM_MAIN))) {
+        if (FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(expObj, 0, ev->model, ANIM_MAIN))) {
             DriftveilGym_ResetFreight(expObj);
             return TRUE;
         }
@@ -1034,9 +1034,9 @@ static BOOL DriftveilGym_UpdateShake(DriftveilGymShake *shake) {
 }
 
 static void DriftveilGym_ResetFreight(FieldExpObjSystem *expObj) {
-    FieldExpObj_SetAnm(expObj, 0, ACTOR_FREIGHT, ANM_MAIN, TRUE);
-    FieldExpObj_SetAnmFrame(expObj, 0, ACTOR_FREIGHT, ANM_MAIN, 0);
-    FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(expObj, 0, ACTOR_FREIGHT, ANM_MAIN), TRUE);
+    FieldExpObj_SetAnm(expObj, 0, ACTOR_FREIGHT, ANIM_MAIN, TRUE);
+    FieldExpObj_SetAnmFrame(expObj, 0, ACTOR_FREIGHT, ANIM_MAIN, 0);
+    FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(expObj, 0, ACTOR_FREIGHT, ANIM_MAIN), TRUE);
 }
 
 // Stores the switches that are pressed in the save, a bit each

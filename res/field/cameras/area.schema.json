@@ -14,12 +14,12 @@
                 "type": "object",
                 "required": [ "shape", "unk3C", "stay", "enter", "exit" ],
                 "properties": {
-                    "shape": { "enum": [ "circle", "rect" ], "description": "The area's shape and the check of whether the player is in it, of CAM_COLL_CHECK_FUNCS: FieldCameraArea_CIRCLE_CheckColl, between two radii and two angles around the center, or FieldCameraAreaCalc_RECT_CheckColl, a rectangle of tiles, which is never true on a rail map" },
+                    "shape": { "enum": [ "circle", "rect" ], "description": "The area's shape and the check of whether the player is in it, of CAMERA_COLL_CHECK_FUNCS: FieldCameraArea_CIRCLE_CheckColl, between two radii and two angles around the center, or FieldCameraAreaCalculation_RECT_CheckColl, a rectangle of tiles, which is never true on a rail map" },
                     "grid_x": { "$ref": "#/$defs/u16", "description": "A rectangle's west edge, in tiles" },
                     "grid_z": { "$ref": "#/$defs/u16", "description": "A rectangle's north edge, in tiles" },
                     "grid_w": { "$ref": "#/$defs/u16", "description": "A rectangle's width in tiles, east of grid_x; 1 for a rectangle that blends from west to east, whose width is then grid_h and its height unk06" },
                     "unk06": { "$ref": "#/$defs/u16", "description": "The height, in tiles, of a rectangle whose grid_w is 1" },
-                    "grid_h": { "$ref": "#/$defs/u16", "description": "A rectangle's height in tiles, south of grid_z, and the length of the blend, from north to south (or from west to east when grid_w is 1; CalcFieldDynCameraLerpFactors)" },
+                    "grid_h": { "$ref": "#/$defs/u16", "description": "A rectangle's height in tiles, south of grid_z, and the length of the blend, from north to south (or from west to east when grid_w is 1; CalculationFieldDynCameraLerpFactors)" },
                     "unk0A": { "$ref": "#/$defs/u16", "description": "Not read by the code" },
                     "start": { "$ref": "#/$defs/setting", "description": "A rectangle's camera at the start of the blend, its north (or west) edge" },
                     "end": { "$ref": "#/$defs/setting", "description": "A rectangle's camera at the end of the blend" },
@@ -28,11 +28,11 @@
                     "angle_end": { "$ref": "#/$defs/angle", "description": "To this angle; the ring passes angle 0 when it is less than angle_start" },
                     "radius_start": { "$ref": "#/$defs/fx32", "description": "A circle's ring, from this distance from the center, in 4096ths of a unit" },
                     "radius_end": { "$ref": "#/$defs/fx32", "description": "To this distance" },
-                    "center": { "$ref": "#/$defs/vector", "description": "A circle's center, which FieldCameraAreaCalc_CIRCLE_AimPlayerCentre looks at, in 4096ths of a unit" },
-                    "pitch": { "type": "integer", "minimum": -2147483648, "maximum": 2147483647, "description": "The pitch from which FieldCameraAreaCalc_CIRCLE_AimPlayerCentre looks at the center past the player, in 65536ths of a turn" },
+                    "center": { "$ref": "#/$defs/vector", "description": "A circle's center, which FieldCameraAreaCalculation_CIRCLE_AimPlayerCentre looks at, in 4096ths of a unit" },
+                    "pitch": { "type": "integer", "minimum": -2147483648, "maximum": 2147483647, "description": "The pitch from which FieldCameraAreaCalculation_CIRCLE_AimPlayerCentre looks at the center past the player, in 65536ths of a turn" },
                     "distance": { "$ref": "#/$defs/fx32", "description": "Its distance from the center, in 4096ths of a unit" },
-                    "target": { "$ref": "#/$defs/vector", "description": "Where FieldCameraAreaCalc_CIRCLE_FixedLookAt looks, in 4096ths of a unit" },
-                    "eye": { "$ref": "#/$defs/vector", "description": "Where FieldCameraAreaCalc_CIRCLE_FixedLookAt puts the camera, in 4096ths of a unit" },
+                    "target": { "$ref": "#/$defs/vector", "description": "Where FieldCameraAreaCalculation_CIRCLE_FixedLookAt looks, in 4096ths of a unit" },
+                    "eye": { "$ref": "#/$defs/vector", "description": "Where FieldCameraAreaCalculation_CIRCLE_FixedLookAt puts the camera, in 4096ths of a unit" },
                     "unk3C": { "type": "integer", "minimum": -2147483648, "maximum": 2147483647, "description": "Not read by the code" },
                     "stay": { "$ref": "#/$defs/calc", "description": "The function called while the player stays in the area" },
                     "enter": { "$ref": "#/$defs/calc", "description": "The function called when the player comes into the area" },
@@ -66,8 +66,8 @@
             }
         },
         "calc": {
-            "enum": [ "FieldCameraAreaCalc_CIRCLE_AimPlayerCentre", "FieldCameraAreaCalc_CIRCLE_FixedLookAt", "FieldCameraAreaCalc_RECT_PitchYawTZ", "FieldCameraAreaCalc_RECT_PitchYawTZ_BeginDisableDelay", "FieldCameraAreaCalc_RECT_PitchYawTZ_ResetEnableDelay", "FieldCameraAreaCalc_RECT_PitchYawTZLookatFOV_STAY", "FieldCameraAreaCalc_RECT_PitchYawTZLookatFOV_BeginDisableDelay", "FieldCameraAreaCalc_RECT_PitchYawTZLookatFOV_ResetEnableDelay" ],
-            "description": "A function of CAM_CALC_FUNCS in fld_scenearea_loader.c: a circle's, which look at its center from behind the player or from a fixed eye, or a rectangle's, which blend its start and end settings by the player's position across it: the pitch, yaw and distance, also the target offset and field of view (LookatFOV), turning the camera's delay off (BeginDisableDelay, for enter) or on again (ResetEnableDelay, for exit) when forbid_delay_manager is set"
+            "enum": [ "FieldCameraAreaCalculation_CIRCLE_AimPlayerCentre", "FieldCameraAreaCalculation_CIRCLE_FixedLookAt", "FieldCameraAreaCalculation_RECT_PitchYawTZ", "FieldCameraAreaCalculation_RECT_PitchYawTZ_BeginDisableDelay", "FieldCameraAreaCalculation_RECT_PitchYawTZ_ResetEnableDelay", "FieldCameraAreaCalculation_RECT_PitchYawTZLookatFOV_STAY", "FieldCameraAreaCalculation_RECT_PitchYawTZLookatFOV_BeginDisableDelay", "FieldCameraAreaCalculation_RECT_PitchYawTZLookatFOV_ResetEnableDelay" ],
+            "description": "A function of CAMERA_CALCULATION_FUNCS in fld_scenearea_loader.c: a circle's, which look at its center from behind the player or from a fixed eye, or a rectangle's, which blend its start and end settings by the player's position across it: the pitch, yaw and distance, also the target offset and field of view (LookatFOV), turning the camera's delay off (BeginDisableDelay, for enter) or on again (ResetEnableDelay, for exit) when forbid_delay_manager is set"
         }
     }
 }

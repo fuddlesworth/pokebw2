@@ -32,22 +32,25 @@
 // The event flag that lets N's Pokémon appear
 #define FLAG_N_POKEMON EVENT_FLAG_0x098a
 
-static void SetupEncountFlagsByPartyPokeAbil(EncountManager *manager, u16 weather);
-static BOOL FieldEncount_CheckLevelRepelled(EncountManager *manager, u8 level);
-static BOOL createSwarm(EncData *encData, EncountManager *manager, u16 zoneId, WildEncSlot *slots);
-static u8 FieldEncount_PrepareActiveSlots(EncData *encData, EncountManager *manager, u16 zoneId, WildEncSlot *slots);
-static void FieldEncount_SetupFromData(const WildEncSlot *slot, WildPkmParam *param);
-static u8 GetEncountIndexForPreferredType(EncountManager *manager, const WildEncSlot *slots, u8 type);
-static void FieldEncount_CheckApplyHighLevelWilds(const EncountManager *manager, const WildEncSlot *slots,
-                                                  WildPkmParam *param);
-static void FieldEncount_GenWildPokeParam(EncountManager *manager, const WildEncSlot *slots, WildPkmParam *param);
-static void FieldEncount_SetRandomHeldItem(PartyPkm *pkm, PersonalData *personal, BOOL compoundEyes, BOOL doubleBattle);
-static u32 FieldEncount_GenPID(const EncountManager *manager, PersonalData *personal, WildPkmParam *param);
-static int GetEncountSlotByProbability(const u8 *odds, int count);
-static int EncountMakeRnd12(int count);
-static int EncountMakeRnd5T1(int count);
-static int EncountMakeRnd5T2(int count);
-static int EncountMakeRndFull(int count);
+static void SetupEncounterFlagsByPartyPokemonAbil(EncounterManager *manager, u16 weather);
+static BOOL FieldEncounter_CheckLevelRepelled(EncounterManager *manager, u8 level);
+static BOOL createSwarm(EncData *encounterData, EncounterManager *manager, u16 zoneId, WildEncounterSlot *slots);
+static u8 FieldEncounter_PrepareActiveSlots(EncData *encounterData, EncounterManager *manager, u16 zoneId,
+                                            WildEncounterSlot *slots);
+static void FieldEncounter_SetupFromData(const WildEncounterSlot *slot, WildPkmParam *param);
+static u8 GetEncounterIndexForPreferredType(EncounterManager *manager, const WildEncounterSlot *slots, u8 type);
+static void FieldEncounter_CheckApplyHighLevelWilds(const EncounterManager *manager, const WildEncounterSlot *slots,
+                                                    WildPkmParam *param);
+static void FieldEncounter_GenWildPokemonParam(EncounterManager *manager, const WildEncounterSlot *slots,
+                                               WildPkmParam *param);
+static void FieldEncounter_SetRandomHeldItem(PartyPkm *pkm, PersonalData *personal, BOOL compoundEyes,
+                                             BOOL doubleBattle);
+static u32 FieldEncounter_GenPID(const EncounterManager *manager, PersonalData *personal, WildPkmParam *param);
+static int GetEncounterSlotByProbability(const u8 *odds, int count);
+static int EncounterMakeRnd12(int count);
+static int EncounterMakeRnd5T1(int count);
+static int EncounterMakeRnd5T2(int count);
+static int EncounterMakeRndFull(int count);
 
 // The chance of each held item of the species' three, in percent: without and with Compound Eyes, in normal and in dark
 // grass
@@ -61,11 +64,11 @@ static const u8 HELD_ITEM_RATES[4][3] = {
 
 // clang-format on
 
-static int (*const ENCOUNT_SLOT_RANDOMIZE_FUNCS[4])(int count) = {
-    EncountMakeRnd12,
-    EncountMakeRnd5T1,
-    EncountMakeRnd5T2,
-    EncountMakeRndFull,
+static int (*const ENCOUNTER_SLOT_RANDOMIZE_FUNCS[4])(int count) = {
+    EncounterMakeRnd12,
+    EncounterMakeRnd5T1,
+    EncounterMakeRnd5T2,
+    EncounterMakeRndFull,
 };
 
 // The chance of each slot, in percent, for each row the Lucky Encounter pass powers pick. The two five-slot tables are
@@ -101,7 +104,7 @@ static const u8 ENCOUNTRATE_RND12[4][12] = {
 // clang-format on
 
 // N's Pokémon: the zones they appear in, the species and level, the nature, and the sex and ability
-const NPokeSpec N_POKEMON_INFO[ENCOUNT_SAVE_N_POKE_COUNT] = {
+const NPokemonSpec N_POKEMON_INFO[ENCOUNT_SAVE_N_POKE_COUNT] = {
     { ZONE_ROUTE_2, 1, SPECIES_PURRLOIN, 7, NATURE_TIMID, GENDER_MALE, 1 },
     { ZONE_PINWHEEL_FOREST, 1, SPECIES_PIDOVE, 13, NATURE_SASSY, GENDER_MALE, 1 },
     { ZONE_PINWHEEL_FOREST, 1, SPECIES_TYMPOLE, 13, NATURE_MODEST, GENDER_MALE, 1 },
@@ -152,16 +155,16 @@ static const SwarmData SWARM_DATA[ENCOUNT_SAVE_SWARM_LOCATION_COUNT] = {
 #endif
 };
 
-void CreateEncountManager(EncountManager *manager, GameData *gameData, int encType, u32 mode, u16 weather) {
+void CreateEncounterManager(EncounterManager *manager, GameData *gameData, int encType, u32 mode, u16 weather) {
     SaveControl *save = GameData_GetSaveControl(gameData);
     PokeParty *party = GameData_GetParty(gameData);
     PartyPkm *lead;
 
-    MI_CpuFill8(manager, 0, sizeof(EncountManager));
+    MI_CpuFill8(manager, 0, sizeof(EncounterManager));
     manager->encType = encType;
     manager->mode = mode;
     manager->gameData = gameData;
-    manager->encountSave = SaveControl_GetEncountSave(save);
+    manager->encounterSave = SaveControl_GetEncountSave(save);
     if (encType == ENCTYPE_FISHING || encType == ENCTYPE_FISHING_RARE) {
         manager->isFishing = TRUE;
     }
@@ -175,17 +178,17 @@ void CreateEncountManager(EncountManager *manager, GameData *gameData, int encTy
         manager->leadAbility = PokeParty_GetParam(lead, PKM_PARAM_ABILITY, NULL);
         manager->leadSex = PokeParty_GetParam(lead, PKM_PARAM_SEX, NULL);
         manager->leadNature = PokeParty_GetNature(lead);
-        SetupEncountFlagsByPartyPokeAbil(manager, weather);
+        SetupEncounterFlagsByPartyPokemonAbil(manager, weather);
     }
     manager->swarmsEnabled = EventWork_FlagGet(GameData_GetEventWork(gameData), FLAG_SWARMS);
     if (!EncountSave_IsRepelDepleted(SaveControl_GetEncountSave(save))) {
         manager->repelActive = TRUE;
     }
-    if (manager->mode == ENCOUNT_MODE_SWEET_SCENT) {
+    if (manager->mode == ENCOUNTER_MODE_SWEET_SCENT) {
         manager->forced = TRUE;
-        manager->mode = ENCOUNT_MODE_NORMAL;
+        manager->mode = ENCOUNTER_MODE_NORMAL;
     }
-    if (manager->mode == ENCOUNT_MODE_EFFECT) {
+    if (manager->mode == ENCOUNTER_MODE_EFFECT) {
         manager->forced = TRUE;
     }
     manager->pairActive = GameData_CheckPairFlag(gameData);
@@ -203,7 +206,7 @@ void CreateEncountManager(EncountManager *manager, GameData *gameData, int encTy
     manager->pokeCount = manager->doubleBattle + 1;
 }
 
-u32 FieldEncount_CalcEncountRate(EncountManager *manager, GameData *gameData, u32 baseRate) {
+u32 FieldEncounter_CalculationEncounterRate(EncounterManager *manager, GameData *gameData, u32 baseRate) {
     u32 rate = baseRate;
 
     if (manager->isFishing) {
@@ -229,41 +232,42 @@ u32 FieldEncount_CalcEncountRate(EncountManager *manager, GameData *gameData, u3
     return PassPower_ApplyEncounter(rate);
 }
 
-static int FieldEncount_GenWildsCore(EncountManager *manager, const WildEncSlot *slots, WildPkmParam *params) {
+static int FieldEncounter_GenWildsCore(EncounterManager *manager, const WildEncounterSlot *slots,
+                                       WildPkmParam *params) {
     int count = 0;
     int i;
 
     for (i = 0; i < manager->pokeCount; i++) {
         WildPkmParam *param = &params[count];
 
-        FieldEncount_GenWildPokeParam(manager, slots, param);
-        if (!FieldEncount_CheckLevelRepelled(manager, param->level)) {
+        FieldEncounter_GenWildPokemonParam(manager, slots, param);
+        if (!FieldEncounter_CheckLevelRepelled(manager, param->level)) {
             count++;
         }
     }
     return count;
 }
 
-int FieldEncount_GenWilds(EncData *encData, EncountManager *manager, u16 zoneId, WildPkmParam *params) {
-    WildEncSlot slots[12];
+int FieldEncounter_GenWilds(EncData *encounterData, EncounterManager *manager, u16 zoneId, WildPkmParam *params) {
+    WildEncounterSlot slots[12];
 
     MIi_CpuClear32(0, slots, sizeof(slots));
-    FieldEncount_PrepareActiveSlots(encData, manager, zoneId, slots);
-    return FieldEncount_GenWildsCore(manager, slots, params);
+    FieldEncounter_PrepareActiveSlots(encounterData, manager, zoneId, slots);
+    return FieldEncounter_GenWildsCore(manager, slots, params);
 }
 
-RoamingPkm *FieldEncount_RndCheckRoaming(EncountManager *manager, u32 zoneId) {
+RoamingPkm *FieldEncounter_RndCheckRoaming(EncounterManager *manager, u32 zoneId) {
     RoamingPkm *roaming[ENCOUNT_SAVE_ROAMING_COUNT];
     u8 count = 0;
     u8 i;
 
     for (i = 0; i < ENCOUNT_SAVE_ROAMING_COUNT; i++) {
-        if (EncountSave_GetRoamingPkmStatus(manager->encountSave, i)) {
-            RoamingPkm *roamingPkm = EncountSave_GetRoamingPkm(manager->encountSave, i);
+        if (EncountSave_GetRoamingPkmStatus(manager->encounterSave, i)) {
+            RoamingPkm *roamingPkm = EncountSave_GetRoamingPkm(manager->encounterSave, i);
 
             if (zoneId == EncountSave_GetRoamingPkmParam(roamingPkm, ROAMING_PKM_PARAM_ZONE) &&
-                !FieldEncount_CheckLevelRepelled(manager,
-                                                 EncountSave_GetRoamingPkmParam(roamingPkm, ROAMING_PKM_PARAM_LEVEL))) {
+                !FieldEncounter_CheckLevelRepelled(
+                    manager, EncountSave_GetRoamingPkmParam(roamingPkm, ROAMING_PKM_PARAM_LEVEL))) {
                 roaming[count++] = roamingPkm;
             }
         }
@@ -274,7 +278,7 @@ RoamingPkm *FieldEncount_RndCheckRoaming(EncountManager *manager, u32 zoneId) {
     return roaming[GFL_RandomLCAlt(count)];
 }
 
-u8 FieldEncount_RndCheckNPoke(EncountManager *manager, u32 zoneId) {
+u8 FieldEncounter_RndCheckNPokemon(EncounterManager *manager, u32 zoneId) {
     u8 candidates[ENCOUNT_SAVE_N_POKE_COUNT];
     u8 count;
     u32 chance;
@@ -282,10 +286,10 @@ u8 FieldEncount_RndCheckNPoke(EncountManager *manager, u32 zoneId) {
     u8 i;
 
     if (!EventWork_FlagGet(GameData_GetEventWork(manager->gameData), FLAG_N_POKEMON)) {
-        return N_POKE_NONE;
+        return N_POKEMON_NONE;
     }
     chance = 5;
-    caught = GetAlreadyCaughtNPokeCount(manager->encountSave);
+    caught = GetAlreadyCaughtNPokeCount(manager->encounterSave);
     if (caught == 0) {
         chance = 40;
     } else if (caught < 6) {
@@ -294,13 +298,13 @@ u8 FieldEncount_RndCheckNPoke(EncountManager *manager, u32 zoneId) {
         chance = 10;
     }
     if (GFL_RandomLCAlt(100) >= chance) {
-        return N_POKE_NONE;
+        return N_POKEMON_NONE;
     }
     count = 0;
     for (i = 0; i < ENCOUNT_SAVE_N_POKE_COUNT; i++) {
-        const NPokeSpec *spec = &N_POKEMON_INFO[i];
+        const NPokemonSpec *spec = &N_POKEMON_INFO[i];
 
-        if (!IsNPokeAlreadyCaught(manager->encountSave, i)) {
+        if (!IsNPokeAlreadyCaught(manager->encounterSave, i)) {
             u8 zone;
 
             for (zone = 0; zone < spec->zoneCount; zone++) {
@@ -308,18 +312,18 @@ u8 FieldEncount_RndCheckNPoke(EncountManager *manager, u32 zoneId) {
                     break;
                 }
             }
-            if (zone != spec->zoneCount && !FieldEncount_CheckLevelRepelled(manager, spec->level)) {
+            if (zone != spec->zoneCount && !FieldEncounter_CheckLevelRepelled(manager, spec->level)) {
                 candidates[count++] = i;
             }
         }
     }
     if (count == 0) {
-        return N_POKE_NONE;
+        return N_POKEMON_NONE;
     }
     return candidates[GFL_RandomLCAlt(count)];
 }
 
-void FieldEncount_CreateWildPkm(PartyPkm *pkm, const EncountManager *manager, WildPkmParam *param) {
+void FieldEncounter_CreateWildPkm(PartyPkm *pkm, const EncounterManager *manager, WildPkmParam *param) {
     PersonalData *personal = PML_PersonalLoad(param->species, param->form, 4);
     u32 rolls = 1;
     u32 pid;
@@ -330,7 +334,7 @@ void FieldEncount_CreateWildPkm(PartyPkm *pkm, const EncountManager *manager, Wi
     }
     rolls = PassPower_ApplyLuckyShiny(rolls);
     for (i = 0; i < rolls; i++) {
-        pid = FieldEncount_GenPID(manager, personal, param);
+        pid = FieldEncounter_GenPID(manager, personal, param);
         if (PML_UtilPIDIsRare(manager->trainerId, pid)) {
             break;
         }
@@ -345,8 +349,8 @@ void FieldEncount_CreateWildPkm(PartyPkm *pkm, const EncountManager *manager, Wi
         if (param->item != 0) {
             PokeParty_SetParam(pkm, PKM_PARAM_ITEM, param->item);
         } else {
-            FieldEncount_SetRandomHeldItem(pkm, personal, manager->compoundEyes,
-                                           manager->encType == ENCTYPE_GRASS_RARE);
+            FieldEncounter_SetRandomHeldItem(pkm, personal, manager->compoundEyes,
+                                             manager->encType == ENCTYPE_GRASS_RARE);
         }
     }
     PokeParty_SetParam(pkm, PKM_PARAM_OT_GENDER, getTrainerGender(manager->playerInfo));
@@ -358,7 +362,7 @@ void FieldEncount_CreateWildPkm(PartyPkm *pkm, const EncountManager *manager, Wi
     PML_PersonalFree(personal);
 }
 
-void FieldEncount_GenRoamingPkm(PartyPkm *pkm, const EncountManager *manager, const RoamingPkm *roamingPkm) {
+void FieldEncounter_GenRoamingPkm(PartyPkm *pkm, const EncounterManager *manager, const RoamingPkm *roamingPkm) {
     u16 species = EncountSave_GetRoamingPkmParam(roamingPkm, ROAMING_PKM_PARAM_SPECIES);
     u8 level = EncountSave_GetRoamingPkmParam(roamingPkm, ROAMING_PKM_PARAM_LEVEL);
     u32 ivs = EncountSave_GetRoamingPkmParam(roamingPkm, ROAMING_PKM_PARAM_IVS);
@@ -371,11 +375,11 @@ void FieldEncount_GenRoamingPkm(PartyPkm *pkm, const EncountManager *manager, co
     PokeParty_RecalcStats(pkm);
 }
 
-void makeNPokeFromData(PartyPkm *pkm, u8 index) {
+void makeNPokemonFromData(PartyPkm *pkm, u8 index) {
     createNPkm(pkm, &N_POKEMON_INFO[index]);
 }
 
-void createNPkm(PartyPkm *pkm, const NPokeSpec *spec) {
+void createNPkm(PartyPkm *pkm, const NPokemonSpec *spec) {
     u32 pid = makeSpecialPID(2, spec->species, 0, spec->sex, spec->ability % 2, FALSE);
 
     PokeParty_CreatePkm(pkm, spec->species, spec->level, 2, 0x3def7bde, pid);
@@ -397,7 +401,7 @@ u16 getSwarmLevelRangeFromData(GameData *gameData) {
     return swarm->zoneId;
 }
 
-static void SetupEncountFlagsByPartyPokeAbil(EncountManager *manager, u16 weather) {
+static void SetupEncounterFlagsByPartyPokemonAbil(EncounterManager *manager, u16 weather) {
     switch (manager->leadAbility) {
     case ABILITY_ILLUMINATE:
     case ABILITY_ARENA_TRAP:
@@ -458,7 +462,7 @@ static void SetupEncountFlagsByPartyPokeAbil(EncountManager *manager, u16 weathe
     }
 }
 
-static BOOL FieldEncount_CheckLevelRepelled(EncountManager *manager, u8 level) {
+static BOOL FieldEncounter_CheckLevelRepelled(EncounterManager *manager, u8 level) {
     if (manager->forced) {
         return FALSE;
     }
@@ -485,7 +489,7 @@ const SwarmData *getSwarmDataPtr(GameData *gameData) {
     return &SWARM_DATA[location];
 }
 
-static BOOL createSwarm(EncData *encData, EncountManager *manager, u16 zoneId, WildEncSlot *slots) {
+static BOOL createSwarm(EncData *encounterData, EncounterManager *manager, u16 zoneId, WildEncounterSlot *slots) {
     const SwarmData *swarm = getSwarmDataPtr(manager->gameData);
 
     if (swarm == NULL || swarm->zoneId != zoneId) {
@@ -501,17 +505,18 @@ static BOOL createSwarm(EncData *encData, EncountManager *manager, u16 zoneId, W
     slots[0].minLevel = swarm->minLevel;
     slots[0].maxLevel = swarm->maxLevel;
     slots[0].form = swarm->form;
-    manager->slotFuncIndex = 3;
+    manager->slotFunctionIndex = 3;
     manager->slotCount = 1;
     return TRUE;
 }
 
-static u8 FieldEncount_PrepareActiveSlots(EncData *encData, EncountManager *manager, u16 zoneId, WildEncSlot *slots) {
+static u8 FieldEncounter_PrepareActiveSlots(EncData *encounterData, EncounterManager *manager, u16 zoneId,
+                                            WildEncounterSlot *slots) {
     u8 count = 0;
-    const WildEncSlot *src;
-    u32 funcIndex = 0;
+    const WildEncounterSlot *src;
+    u32 functionIndex = 0;
 
-    if (createSwarm(encData, manager, zoneId, slots)) {
+    if (createSwarm(encounterData, manager, zoneId, slots)) {
         return manager->slotCount;
     }
     if (manager->encType >= ENCTYPE_MAX) {
@@ -520,44 +525,44 @@ static u8 FieldEncount_PrepareActiveSlots(EncData *encData, EncountManager *mana
     switch (manager->encType) {
     case ENCTYPE_GRASS:
         count = 12;
-        src = encData->grass;
+        src = encounterData->grass;
         break;
     case ENCTYPE_GRASS_RARE:
         count = 12;
-        src = encData->grassRare;
+        src = encounterData->grassRare;
         break;
     case ENCTYPE_GRASS_SHAKING:
         count = 12;
-        src = encData->grassShaking;
+        src = encounterData->grassShaking;
         break;
     case ENCTYPE_SURF:
-        funcIndex = 1;
+        functionIndex = 1;
         count = 5;
-        src = encData->surf;
+        src = encounterData->surf;
         break;
     case ENCTYPE_SURF_RARE:
-        funcIndex = 1;
+        functionIndex = 1;
         count = 5;
-        src = encData->surfRare;
+        src = encounterData->surfRare;
         break;
     case ENCTYPE_FISHING:
-        funcIndex = 2;
+        functionIndex = 2;
         count = 5;
-        src = encData->fishing;
+        src = encounterData->fishing;
         break;
     case ENCTYPE_FISHING_RARE:
-        funcIndex = 2;
+        functionIndex = 2;
         count = 5;
-        src = encData->fishingRare;
+        src = encounterData->fishingRare;
         break;
     }
-    manager->slotFuncIndex = funcIndex;
+    manager->slotFunctionIndex = functionIndex;
     manager->slotCount = count;
-    MI_CpuCopy8(src, slots, count * sizeof(WildEncSlot));
+    MI_CpuCopy8(src, slots, count * sizeof(WildEncounterSlot));
     return count;
 }
 
-static void FieldEncount_SetupFromData(const WildEncSlot *slot, WildPkmParam *param) {
+static void FieldEncounter_SetupFromData(const WildEncounterSlot *slot, WildPkmParam *param) {
     s16 range = slot->maxLevel - slot->minLevel;
     u8 formCount;
 
@@ -568,7 +573,7 @@ static void FieldEncount_SetupFromData(const WildEncSlot *slot, WildPkmParam *pa
     param->level = slot->minLevel + GFL_RandomLC(100) % (range + 1);
     param->species = slot->species;
     formCount = PML_PersonalGetParamSingle(slot->species, 0, PERSONAL_FORM_COUNT);
-    if (slot->form == WILD_ENC_FORM_RANDOM) {
+    if (slot->form == WILD_ENCOUNTER_FORM_RANDOM) {
         param->form = GFL_RandomLCAlt(formCount);
     } else if (slot->form >= formCount) {
         param->form = 0;
@@ -577,16 +582,16 @@ static void FieldEncount_SetupFromData(const WildEncSlot *slot, WildPkmParam *pa
     }
 }
 
-// What GetEncountIndexForPreferredType returns when no slot has the type
-#define ENCOUNT_SLOT_NONE 0xff
+// What GetEncounterIndexForPreferredType returns when no slot has the type
+#define ENCOUNTER_SLOT_NONE 0xff
 
-static u8 GetEncountIndexForPreferredType(EncountManager *manager, const WildEncSlot *slots, u8 type) {
+static u8 GetEncounterIndexForPreferredType(EncounterManager *manager, const WildEncounterSlot *slots, u8 type) {
     u8 candidates[12];
     int count = 0;
     int i;
 
     for (i = 0; i < manager->slotCount; i++) {
-        if (slots[i].form != WILD_ENC_FORM_RANDOM) {
+        if (slots[i].form != WILD_ENCOUNTER_FORM_RANDOM) {
             u8 type1 = PML_PersonalGetParamSingle(slots[i].species, slots[i].form, PERSONAL_TYPE_1);
             u8 type2 = PML_PersonalGetParamSingle(slots[i].species, slots[i].form, PERSONAL_TYPE_2);
 
@@ -596,13 +601,13 @@ static u8 GetEncountIndexForPreferredType(EncountManager *manager, const WildEnc
         }
     }
     if (count == 0) {
-        return ENCOUNT_SLOT_NONE;
+        return ENCOUNTER_SLOT_NONE;
     }
     return candidates[GFL_RandomLC(count)];
 }
 
-static void FieldEncount_CheckApplyHighLevelWilds(const EncountManager *manager, const WildEncSlot *slots,
-                                                  WildPkmParam *param) {
+static void FieldEncounter_CheckApplyHighLevelWilds(const EncounterManager *manager, const WildEncounterSlot *slots,
+                                                    WildPkmParam *param) {
     u8 level = param->level;
     int i;
     u8 maxLevel = level;
@@ -626,23 +631,24 @@ static void FieldEncount_CheckApplyHighLevelWilds(const EncountManager *manager,
     }
 }
 
-static void FieldEncount_GenWildPokeParam(EncountManager *manager, const WildEncSlot *slots, WildPkmParam *param) {
-    u8 index = ENCOUNT_SLOT_NONE;
+static void FieldEncounter_GenWildPokemonParam(EncounterManager *manager, const WildEncounterSlot *slots,
+                                               WildPkmParam *param) {
+    u8 index = ENCOUNTER_SLOT_NONE;
 
     if (manager->magnetPull) {
-        index = GetEncountIndexForPreferredType(manager, slots, TYPE_STEEL);
+        index = GetEncounterIndexForPreferredType(manager, slots, TYPE_STEEL);
     } else if (manager->staticAbility) {
-        index = GetEncountIndexForPreferredType(manager, slots, TYPE_ELECTRIC);
+        index = GetEncounterIndexForPreferredType(manager, slots, TYPE_ELECTRIC);
     }
-    if (index == ENCOUNT_SLOT_NONE) {
-        index = ENCOUNT_SLOT_RANDOMIZE_FUNCS[manager->slotFuncIndex](manager->slotCount);
+    if (index == ENCOUNTER_SLOT_NONE) {
+        index = ENCOUNTER_SLOT_RANDOMIZE_FUNCS[manager->slotFunctionIndex](manager->slotCount);
     }
-    FieldEncount_SetupFromData(&slots[index], param);
-    FieldEncount_CheckApplyHighLevelWilds(manager, slots, param);
+    FieldEncounter_SetupFromData(&slots[index], param);
+    FieldEncounter_CheckApplyHighLevelWilds(manager, slots, param);
 }
 
-static void FieldEncount_SetRandomHeldItem(PartyPkm *pkm, PersonalData *personal, BOOL compoundEyes,
-                                           BOOL doubleBattle) {
+static void FieldEncounter_SetRandomHeldItem(PartyPkm *pkm, PersonalData *personal, BOOL compoundEyes,
+                                             BOOL doubleBattle) {
     u16 items[3];
     const u8 *odds;
     u8 roll;
@@ -668,7 +674,7 @@ static void FieldEncount_SetRandomHeldItem(PartyPkm *pkm, PersonalData *personal
     }
 }
 
-static u32 FieldEncount_GenPID(const EncountManager *manager, PersonalData *personal, WildPkmParam *param) {
+static u32 FieldEncounter_GenPID(const EncounterManager *manager, PersonalData *personal, WildPkmParam *param) {
     u32 sex = GENDER_UNKNOWN;
     u32 shiny;
     u32 pid;
@@ -705,7 +711,7 @@ static u32 FieldEncount_GenPID(const EncountManager *manager, PersonalData *pers
     return pid;
 }
 
-static int GetEncountSlotByProbability(const u8 *odds, int count) {
+static int GetEncounterSlotByProbability(const u8 *odds, int count) {
     u32 sum = 0;
     u32 roll = GFL_RandomLCAlt(100);
     int i;
@@ -719,18 +725,18 @@ static int GetEncountSlotByProbability(const u8 *odds, int count) {
     return count - 1;
 }
 
-static int EncountMakeRnd12(int count) {
-    return GetEncountSlotByProbability(ENCOUNTRATE_RND12[PassPower_ApplyLuckyEncProb(0)], count);
+static int EncounterMakeRnd12(int count) {
+    return GetEncounterSlotByProbability(ENCOUNTRATE_RND12[PassPower_ApplyLuckyEncProb(0)], count);
 }
 
-static int EncountMakeRnd5T1(int count) {
-    return GetEncountSlotByProbability(ENCOUNTRATE_RND5T1[PassPower_ApplyLuckyEncProb(0)], count);
+static int EncounterMakeRnd5T1(int count) {
+    return GetEncounterSlotByProbability(ENCOUNTRATE_RND5T1[PassPower_ApplyLuckyEncProb(0)], count);
 }
 
-static int EncountMakeRnd5T2(int count) {
-    return GetEncountSlotByProbability(ENCOUNTRATE_RND5T2[PassPower_ApplyLuckyEncProb(0)], count);
+static int EncounterMakeRnd5T2(int count) {
+    return GetEncounterSlotByProbability(ENCOUNTRATE_RND5T2[PassPower_ApplyLuckyEncProb(0)], count);
 }
 
-static int EncountMakeRndFull(int count) {
+static int EncounterMakeRndFull(int count) {
     return GFL_RandomLCAlt(count);
 }

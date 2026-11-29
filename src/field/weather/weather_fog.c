@@ -35,8 +35,8 @@ BOOL FieldFogAnimation_IsRunning(FieldFogAnimation *animation);
 void FieldFogAnimation_Set(FieldFogAnimation *animation, s32 offsetStart, s32 offsetEnd, u16 depthShiftStart,
                            u16 depthShiftEnd, u16 frameCount);
 void FieldFogAnimation_Step(FieldFogAnimation *animation);
-s32 FieldFogAnimation_CalcFogOffset(FieldFogAnimation *animation);
-u16 FieldFogAnimation_CalcFogDepthShift(FieldFogAnimation *animation);
+s32 FieldFogAnimation_CalculationFogOffset(FieldFogAnimation *animation);
+u16 FieldFogAnimation_CalculationFogDepthShift(FieldFogAnimation *animation);
 
 FieldFog *FieldFog_Create(HeapID heapId) {
     FieldFog *fog = GFL_HeapAllocate(heapId, sizeof(FieldFog), TRUE, "field_fog.c", 0x89);
@@ -55,8 +55,8 @@ void FieldFog_Free(FieldFog *fog) {
 void FieldFog_Update(FieldFog *fog) {
     if (FieldFogAnimation_IsRunning(&fog->animation)) {
         FieldFogAnimation_Step(&fog->animation);
-        fog->offset = FieldFogAnimation_CalcFogOffset(&fog->animation);
-        fog->depthShift = FieldFogAnimation_CalcFogDepthShift(&fog->animation);
+        fog->offset = FieldFogAnimation_CalculationFogOffset(&fog->animation);
+        fog->depthShift = FieldFogAnimation_CalculationFogDepthShift(&fog->animation);
         fog->dirty = TRUE;
     }
 }
@@ -158,14 +158,14 @@ void FieldFogAnimation_Step(FieldFogAnimation *animation) {
     }
 }
 
-s32 FieldFogAnimation_CalcFogOffset(FieldFogAnimation *animation) {
+s32 FieldFogAnimation_CalculationFogOffset(FieldFogAnimation *animation) {
     s32 offset = animation->offsetDelta * animation->frame / (s32)animation->frameCount;
 
     offset += animation->offsetStart;
     return offset;
 }
 
-u16 FieldFogAnimation_CalcFogDepthShift(FieldFogAnimation *animation) {
+u16 FieldFogAnimation_CalculationFogDepthShift(FieldFogAnimation *animation) {
     s32 depthShift = animation->depthShiftDelta * animation->frame / (s32)animation->frameCount;
 
     depthShift += animation->depthShiftStart;

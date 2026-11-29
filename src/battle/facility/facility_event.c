@@ -39,7 +39,7 @@ typedef struct {
     GameSystem *gsys;
     VecFx32 pos;
     ActorMsgWin *msgWin;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     u32 unk18;
 } BtlInstTrainerMsgWork;
 
@@ -133,7 +133,7 @@ static GameEventReturnCode EventBtlInstPokeSelect_Callback(GameEvent *event, u32
 GameEvent *EventBtlInstTrainerMsg_Create(GameSystem *gsys, BSubwayTrainer *trainers, u32 index, u16 actorId) {
     GameEvent *event;
     GameData *gameData = GSYS_GetGameData(gsys);
-    FieldMsgBG *msgBGSys = Field_GetMsgBGSys(GSYS_GetField(gsys));
+    FieldMsgBG *messageBGSystem = Field_GetMsgBGSys(GSYS_GetField(gsys));
     BtlInstTrainerMsgWork *work;
 
     event = GameEvent_Create(gsys, NULL, EventBtlInstTrainerMsg_Callback, sizeof(BtlInstTrainerMsgWork));
@@ -142,16 +142,16 @@ GameEvent *EventBtlInstTrainerMsg_Create(GameSystem *gsys, BSubwayTrainer *train
     if (trainers->message.type == 0xffff) {
         MsgData *msgData;
 
-        work->strbuf = GFL_StrBufCreate(0x5c, HEAPID_GAMEEVENT);
+        work->stringBuffer = GFL_StrBufCreate(0x5c, HEAPID_GAMEEVENT);
         msgData =
             GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_SUBWAY_TRAINER_MESSAGES, HEAPID_GAMEEVENT);
-        GFL_MsgDataLoadStrbuf(msgData, trainers->message.id, work->strbuf);
+        GFL_MsgDataLoadStrbuf(msgData, trainers->message.id, work->stringBuffer);
         GFL_MsgDataFree(msgData);
     } else {
-        work->strbuf = PMSData_ToString(&trainers[index].message, HEAPID_GAMEEVENT);
+        work->stringBuffer = PMSData_ToString(&trainers[index].message, HEAPID_GAMEEVENT);
     }
     CopyActorWPos(FindFieldActor(GameData_GetMMSys(gameData), actorId), &work->pos);
-    work->msgWin = ActorMsgWin_CheckAndCreate(msgBGSys, 1, &work->pos, work->strbuf, 0, 0);
+    work->msgWin = ActorMsgWin_CheckAndCreate(messageBGSystem, 1, &work->pos, work->stringBuffer, 0, 0);
     return event;
 }
 
@@ -172,7 +172,7 @@ static GameEventReturnCode EventBtlInstTrainerMsg_Callback(GameEvent *event, u32
         break;
     case 2:
         if (MsgBGPrinter_WaitTalkWinClose(work->msgWin) == TRUE) {
-            GFL_StrBufFree(work->strbuf);
+            GFL_StrBufFree(work->stringBuffer);
             return GAMEEVENT_DONE;
         }
         break;

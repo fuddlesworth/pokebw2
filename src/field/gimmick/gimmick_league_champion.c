@@ -136,11 +136,11 @@ GameEvent *GimmickChampion_CallOpenEvent(GameSystem *gsys) {
 }
 
 void GimmickChampion_HideActorShadow(GameSystem *gsys, u32 actorId) {
-    FldAct_SetForceOffShadow(FindFieldActor(Field_GetActorSystem(GSYS_GetField(gsys)), actorId), TRUE);
+    FieldActor_SetForceOffShadow(FindFieldActor(Field_GetActorSystem(GSYS_GetField(gsys)), actorId), TRUE);
 }
 
 void GimmickChampion_ShowActorShadow(GameSystem *gsys, u32 actorId) {
-    FldAct_SetForceOffShadow(FindFieldActor(Field_GetActorSystem(GSYS_GetField(gsys)), actorId), FALSE);
+    FieldActor_SetForceOffShadow(FindFieldActor(Field_GetActorSystem(GSYS_GetField(gsys)), actorId), FALSE);
 }
 
 void GimmickChampion_CallSetOpen(GameSystem *gsys) {
@@ -244,7 +244,7 @@ static void GimmickChampion_PlayModel4(ChampionRoomWork *work) {
 
 static BOOL GimmickChampion_IsModel4Done(ChampionRoomWork *work) {
     BOOL done = FALSE;
-    fx32 frame = FieldExpObj_GetAnmFrame(work->expObj, 0, MODEL_4, 0);
+    fx32 frame = FieldExpObj_GetAnimFrame(work->expObj, 0, MODEL_4, 0);
 
     if (frame >= FX32_CONST(8)) {
         done = TRUE;
@@ -261,7 +261,7 @@ static void GimmickChampion_ShowModel4End(ChampionRoomWork *work) {
     for (i = 0; i < 2; i++) {
         anm = FieldExpObj_GetAnmInfo(work->expObj, 0, MODEL_4, i);
         FieldExpObj_SetAnm(work->expObj, 0, MODEL_4, i, TRUE);
-        FieldExpObj_SetAnmFrame(work->expObj, 0, MODEL_4, i, FieldExpObjAnm_GetLastFrame(anm));
+        FieldExpObj_SetAnmFrame(work->expObj, 0, MODEL_4, i, FieldExpObjAnim_GetLastFrame(anm));
     }
 }
 
@@ -302,7 +302,7 @@ static GameEventReturnCode GimmickChampion_ChangeEvent(GameEvent *event, u32 *st
         FieldExpObj_SetActorHidden(work->expObj, 0, MODEL_2, TRUE);
         FieldExpObj_SetActorHidden(work->expObj, 0, MODEL_3, FALSE);
         FieldExpObj_GetAnmInfo(work->expObj, 0, MODEL_2, 0);
-        GimmickChampion_PlayAnimation(work->expObj, MODEL_3, 0, FieldExpObj_GetAnmFrame(work->expObj, 0, MODEL_2, 0),
+        GimmickChampion_PlayAnimation(work->expObj, MODEL_3, 0, FieldExpObj_GetAnimFrame(work->expObj, 0, MODEL_2, 0),
                                       TRUE);
         GimmickChampion_StopAnimation(work->expObj, MODEL_2, 0);
         GimmickChampion_SetChanged(work->state, TRUE);
@@ -431,7 +431,7 @@ static BOOL GimmickChampion_ShakeTask(void *data) {
             VecFx32 zero = { 0, 0, 0 };
 
             FieldCamera_CoordsSetEyeOffset(camera, &zero);
-            FieldCameraAnm_EVCameraEnd(camera);
+            FieldCameraAnim_EVCameraEnd(camera);
             if (FieldNoGridMapper_HasRailData(Field_GetNoGridMapper(work->field))) {
                 FieldCamera_SetRefBind(camera, work->refBind);
             }

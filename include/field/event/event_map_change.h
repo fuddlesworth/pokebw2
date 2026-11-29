@@ -17,7 +17,7 @@ GameEvent *EventMapChangeWarp_CreateRail(GameSystem *gsys, Field *field, u16 zon
                                          BOOL canChangeSeason);
 GameEvent *EventMapChange_CreateRail(GameSystem *gsys, Field *field, u16 zoneId, const RailPosition *pos, u16 dir,
                                      BOOL canChangeSeason);
-GameEvent *EventMapChangeQuicksand_Create(GameSystem *gsys, Field *field, const VecFx32 *effectPos, u16 zoneId,
+GameEvent *EventMapChangeQuicksand_Create(GameSystem *gsys, Field *field, const VecFx32 *effectPosition, u16 zoneId,
                                           VecFx32 *pos);
 GameEvent *EventMapChangeEscapeRope_Create(Field *field, GameSystem *gsys);
 GameEvent *EventMapChangeDig_Create(GameSystem *gsys);
@@ -44,13 +44,13 @@ void FieldMapControl_LoadBlackoutZone(GameSystem *gsys);
 void FieldMapControl_LoadZone(GameSystem *gsys, u16 zoneId);
 void FieldMapControl_InitSpawn(GameSystem *gsys, ZoneSpawnInfo *next);
 void FieldMapControl_DeleteAllActors(GameSystem *gsys);
-u16 ConvWarpDirToAngle(s32 warpDir);
+u16 ConvWarpDirectionToAngle(s32 warpDir);
 void SetupZoneChangeSpawn(EventData *eventData, ZoneSpawnInfo *next, ZoneSpawnInfo *spawn);
 void CallSpawnAllZoneNPCs(GameData *gameData, const ZoneSpawnInfo *spawn);
 void Field_SetPlayerHidden(Field *field, BOOL hidden);
 void GameData_DeleteAllActors(GameData *gameData);
 void GameData_UpdateJoinAvenueForZone(GameData *gameData, u16 zoneId);
-void GameData_UpdateZoneChangeFlag(GameData *gameData, u16 zoneId, u16 prevZoneId);
+void GameData_UpdateZoneChangeFlag(GameData *gameData, u16 zoneId, u16 previousZoneId);
 void GameData_UpdateFlashStatus(GameData *gameData, u16 zoneId);
 void GameData_SetGimmickByZone(GameData *gameData, s32 zoneId);
 void GameData_UpdateEscapeRopeZone(GameData *gameData, const ZoneSpawnInfo *spawn);

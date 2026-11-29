@@ -141,7 +141,7 @@ struct IrcBattleMatch {
     MsgData *msgData;
     WordSet *wordSet;
     Font *font;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     StrBuf *strbufFormatted;
     u32 padding29C[5];
     TCB *vblankTcb;
@@ -1058,11 +1058,11 @@ static void IrcBattleMatch_ShowFriendCount(u32 msgId, IrcBattleMatch *work) {
         BmpWin_DrawFrame(work->countWindow, 0, CHAR_POS(work->windowFrameChars), 14);
     }
     GFL_BitmapFill(BmpWin_GetBitmap(work->countWindow), 0xff);
-    GFL_MsgDataLoadStrbuf(work->msgData, msgId, work->strbuf);
+    GFL_MsgDataLoadStrbuf(work->msgData, msgId, work->stringBuffer);
     count = WifiList_CountFriends(GameData_GetWifiList(work->param->gameData));
     WordSetNumber(work->wordSet, 0, count, 2, 1, TRUE);
     WordSetNumber(work->wordSet, 1, 32, 2, 1, TRUE);
-    GFL_WordSetFormatStrbuf(work->wordSet, work->strbufFormatted, work->strbuf);
+    GFL_WordSetFormatStrbuf(work->wordSet, work->strbufFormatted, work->stringBuffer);
     GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(work->countWindow), 0, 2, work->strbufFormatted, work->font);
     BmpWin_FlushChar(work->countWindow);
 }
@@ -1076,9 +1076,9 @@ static void IrcBattleMatch_ShowMemberCount(u32 msgId, IrcBattleMatch *work) {
     BmpWin_FlushMap(work->countWindow);
     BmpWin_FlushChar(work->countWindow);
     BmpWin_DrawFrame(work->countWindow, 0, CHAR_POS(work->windowFrameChars), 14);
-    GFL_MsgDataLoadStrbuf(work->msgData, msgId, work->strbuf);
+    GFL_MsgDataLoadStrbuf(work->msgData, msgId, work->stringBuffer);
     WordSetNumber(work->wordSet, 0, GFL_NetIwGetLinkedCount(), 1, 0, TRUE);
-    GFL_WordSetFormatStrbuf(work->wordSet, work->strbufFormatted, work->strbuf);
+    GFL_WordSetFormatStrbuf(work->wordSet, work->strbufFormatted, work->stringBuffer);
     GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(work->countWindow), 0, 2, work->strbufFormatted, work->font);
     BmpWin_FlushChar(work->countWindow);
 }
@@ -1168,7 +1168,7 @@ static void IrcBattleMatch_InitScreen(IrcBattleMatch *work) {
     IrcBattleMatch_InitGraphics(work);
     IrcBattleMatch_SetupBGs(work);
     work->strbufFormatted = GFL_StrBufCreate(200, work->heapId);
-    work->strbuf = GFL_StrBufCreate(200, work->heapId);
+    work->stringBuffer = GFL_StrBufCreate(200, work->heapId);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
     work->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_BATTLE_MENU, work->heapId);
     arc = GFL_ArcSysCreateFileHandle(ARCID_IRCBATTLE, work->heapId);
@@ -1322,7 +1322,7 @@ static void IrcBattleMatch_FreeScreen(IrcBattleMatch *work) {
     GFL_BGSysReleaseBG(5);
     GFL_MsgDataFree(work->msgData);
     GFL_FontFree(work->font);
-    GFL_StrBufFree(work->strbuf);
+    GFL_StrBufFree(work->stringBuffer);
     GFL_StrBufFree(work->strbufFormatted);
     GFL_BGSysSetBGEnabled(5, FALSE);
     AppTaskMenuRes_Free(work->menuRes);

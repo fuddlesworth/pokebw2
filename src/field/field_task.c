@@ -10,7 +10,7 @@ struct FieldTask {
 };
 
 static void FieldTask_SetStartedCore(FieldTask *task);
-static void FieldTask_ReqEnd(FieldTask *task);
+static void FieldTask_RequestEnd(FieldTask *task);
 static void FieldTask_ExecCallback(FieldTask *task);
 
 FieldTask *FieldTask_Create(HeapID heapId, u32 dataSize, FieldTaskCallback callback) {
@@ -39,7 +39,7 @@ void *FieldTask_GetData(FieldTask *task) {
     return task->data;
 }
 
-BOOL FieldTask_CheckStateReqEnd(FieldTask *task) {
+BOOL FieldTask_CheckStateRequestEnd(FieldTask *task) {
     if (task->state == FIELD_TASK_STATE_END) {
         return TRUE;
     }
@@ -58,12 +58,12 @@ static void FieldTask_SetStartedCore(FieldTask *task) {
     task->state = FIELD_TASK_STATE_RUNNING;
 }
 
-static void FieldTask_ReqEnd(FieldTask *task) {
+static void FieldTask_RequestEnd(FieldTask *task) {
     task->state = FIELD_TASK_STATE_END;
 }
 
 static void FieldTask_ExecCallback(FieldTask *task) {
     if (task->state == FIELD_TASK_STATE_RUNNING && task->callback(task->data) == TRUE) {
-        FieldTask_ReqEnd(task);
+        FieldTask_RequestEnd(task);
     }
 }

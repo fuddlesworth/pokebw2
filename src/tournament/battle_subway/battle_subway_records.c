@@ -119,7 +119,7 @@ typedef struct {
     u8 unkEC[0x8];
     MsgData *msgData;
     WordSet *wordSet;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     StrBuf *messages[MESSAGE_COUNT];
     CellActorUnit *clUnits[2];
     CellActor *actors[ACTOR_COUNT];
@@ -318,7 +318,7 @@ static void BSubwayRecords_InitData(BSubwayRecordsWork *wk, BSubwayRecordsParam 
         wk->messages[i] = GFL_MsgDataLoadStrbufNew(wk->msgData, i);
         GFL_StrBufGetStringPtr(wk->messages[i]);
     }
-    wk->strbuf = GFL_StrBufCreate(0x40, HEAPID_BSUBWAY_RECORDS);
+    wk->stringBuffer = GFL_StrBufCreate(0x40, HEAPID_BSUBWAY_RECORDS);
     wk->wordSet = GFL_WordSetSystemCreate(8, 0x40, HEAPID_BSUBWAY_RECORDS);
     wk->vblankTcb = GFL_VBlankTCBAdd(BSubwayRecords_VBlank, wk, 0);
     wk->records =
@@ -334,7 +334,7 @@ static void BSubwayRecords_FreeData(BSubwayRecordsWork *wk) {
     for (i = 0; i < MESSAGE_COUNT; i++) {
         GFL_StrBufFree(wk->messages[i]);
     }
-    GFL_StrBufFree(wk->strbuf);
+    GFL_StrBufFree(wk->stringBuffer);
     GFL_WordSetSystemFree(wk->wordSet);
     GFL_MsgDataFree(wk->msgData);
     GFL_TCBRemove(wk->vblankTcb);
@@ -654,15 +654,17 @@ static void BSubwayRecords_ShowRecord(BSubwayRecordsWork *wk, BSubwayWifiLeader 
 
         GFL_StrBufLoadFixedString(name, records[index].name, 8);
         PrintWindow_Print(&wk->printWindows[INFO_WINDOW_NAME], wk->printQueue, 0, 0, name, wk->font, color);
-        GFL_WordSetFormatStrbuf(wk->wordSet, wk->strbuf, wk->messages[BattleSubwayRecords_Text_Rank]);
-        PrintWindow_Print(&wk->printWindows[INFO_WINDOW_RANK], wk->printQueue, 0, 0, wk->strbuf, wk->font, color);
-        GFL_WordSetFormatStrbuf(wk->wordSet, wk->strbuf, wk->messages[BattleSubwayRecords_Text_TrainNumber]);
-        PrintWindow_Print(&wk->printWindows[INFO_WINDOW_TRAIN_NUMBER], wk->printQueue, 0, 0, wk->strbuf, wk->font,
+        GFL_WordSetFormatStrbuf(wk->wordSet, wk->stringBuffer, wk->messages[BattleSubwayRecords_Text_Rank]);
+        PrintWindow_Print(&wk->printWindows[INFO_WINDOW_RANK], wk->printQueue, 0, 0, wk->stringBuffer, wk->font, color);
+        GFL_WordSetFormatStrbuf(wk->wordSet, wk->stringBuffer, wk->messages[BattleSubwayRecords_Text_TrainNumber]);
+        PrintWindow_Print(&wk->printWindows[INFO_WINDOW_TRAIN_NUMBER], wk->printQueue, 0, 0, wk->stringBuffer, wk->font,
                           color);
-        GFL_WordSetFormatStrbuf(wk->wordSet, wk->strbuf, wk->messages[BattleSubwayRecords_Text_Empty]);
-        PrintWindow_Print(&wk->printWindows[INFO_WINDOW_LOCATION], wk->printQueue, 0, 0, wk->strbuf, wk->font, color);
-        GFL_WordSetFormatStrbuf(wk->wordSet, wk->strbuf, wk->messages[BattleSubwayRecords_Text_Empty_2]);
-        PrintWindow_Print(&wk->printWindows[INFO_WINDOW_LOCATION], wk->printQueue, 0, 16, wk->strbuf, wk->font, color);
+        GFL_WordSetFormatStrbuf(wk->wordSet, wk->stringBuffer, wk->messages[BattleSubwayRecords_Text_Empty]);
+        PrintWindow_Print(&wk->printWindows[INFO_WINDOW_LOCATION], wk->printQueue, 0, 0, wk->stringBuffer, wk->font,
+                          color);
+        GFL_WordSetFormatStrbuf(wk->wordSet, wk->stringBuffer, wk->messages[BattleSubwayRecords_Text_Empty_2]);
+        PrintWindow_Print(&wk->printWindows[INFO_WINDOW_LOCATION], wk->printQueue, 0, 16, wk->stringBuffer, wk->font,
+                          color);
         text = PMSData_ToString(message, HEAPID_BSUBWAY_RECORDS);
         PrintWindow_Print(&wk->printWindows[INFO_WINDOW_QUOTE], wk->printQueue, 0, 0, text, wk->font, color);
         GFL_StrBufFree(text);

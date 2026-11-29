@@ -93,7 +93,7 @@ static FieldActionResult CheckFieldActionBlocked(u32 action, GameSystem *gsys, F
     return FIELD_ACTION_BLOCK_CHECKS[action](gameData, field, state);
 }
 
-GameEvent *CallFieldCommonEventFunc(u32 id, GameSystem *gsys, Field *field) {
+GameEvent *CallFieldCommonEventFunction(u32 id, GameSystem *gsys, Field *field) {
     return FIELD_COMMON_EVENTS[id].create(field, gsys);
 }
 
@@ -111,7 +111,7 @@ static FieldActionResult FieldActionBlockCheck_Cycling(GameData *gameData, Field
     if (!GetZoneFlagsEnableCycling(zoneId)) {
         return FIELD_ACTION_BLOCKED;
     }
-    if (exState != FLD_PLAYER_EXSTATE_NONE) {
+    if (exState != FIELD_PLAYER_EXSTATE_NONE) {
         return FIELD_ACTION_BLOCKED;
     }
     if (tileBlocks) {
@@ -149,7 +149,7 @@ static FieldActionResult FieldActionBlockCheck_Surf(GameData *gameData, Field *f
     if (!IsZoneNormal(PlayerState_GetZoneID(state))) {
         return FIELD_ACTION_BLOCKED;
     }
-    if (!CreateSurfPos(gameData, field, NULL)) {
+    if (!CreateSurfPosition(gameData, field, NULL)) {
         return FIELD_ACTION_BLOCKED;
     }
     if (GameData_CheckPairFlag(gameData)) {
@@ -223,10 +223,10 @@ static GameEventReturnCode EventFieldToggleDowsing_Callback(GameEvent *event, u3
     EventFieldToggleDowsingWork *work = data;
     FieldSubscreen *subscreen = Field_GetSubscreen(work->field);
 
-    if (FieldSubscreen_GetScreenID(subscreen) == FLD_SUBSCREEN_ID_DOWSING) {
+    if (FieldSubscreen_GetScreenID(subscreen) == FIELD_SUBSCREEN_ID_DOWSING) {
         FieldSubscreen_ReqChange(subscreen, FLD_SUBSCREEN_ID_DEFAULT);
     } else {
-        FieldSubscreen_ReqChange(subscreen, FLD_SUBSCREEN_ID_DOWSING);
+        FieldSubscreen_ReqChange(subscreen, FIELD_SUBSCREEN_ID_DOWSING);
     }
     return GAMEEVENT_DONE;
 }

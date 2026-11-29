@@ -52,29 +52,29 @@ static const struct {
     { ZONE_TWIST_MOUNTAIN_GATE, EVENT_FLAG_ARRIVED_MISTRALTON_CITY },
 };
 
-FieldPalaceSys *FieldPalaceSys_Create(HeapID heapId, GameSystem *gsys, Field *field, u16 zoneId) {
-    FieldPalaceSys *sys;
+FieldPalaceSystem *FieldPalaceSystem_Create(HeapID heapId, GameSystem *gsys, Field *field, u16 zoneId) {
+    FieldPalaceSystem *sys;
 
-    sys = GFL_HeapAllocate(heapId, sizeof(FieldPalaceSys), TRUE, "field_palace_sys.c", 67);
+    sys = GFL_HeapAllocate(heapId, sizeof(FieldPalaceSystem), TRUE, "field_palace_sys.c", 67);
     sys->gsys = gsys;
     sys->field = field;
     sys->luminanceTable = NULL;
-    FieldPalaceSys_InitPostFX(sys, zoneId, heapId);
+    FieldPalaceSystem_InitPostFX(sys, zoneId, heapId);
     return sys;
 }
 
-void FieldPalaceSys_Free(FieldPalaceSys *sys) {
+void FieldPalaceSystem_Free(FieldPalaceSystem *sys) {
     if (sys->luminanceTable != NULL) {
         GFL_HeapFree(sys->luminanceTable);
     }
     GFL_HeapFree(sys);
 }
 
-u8 *FieldPalaceSys_GetLuminanceTable(FieldPalaceSys *sys) {
+u8 *FieldPalaceSystem_GetLuminanceTable(FieldPalaceSystem *sys) {
     return sys->luminanceTable;
 }
 
-void FieldPalaceSys_InitPostFX(FieldPalaceSys *sys, u16 zoneId, HeapID heapId) {
+void FieldPalaceSystem_InitPostFX(FieldPalaceSystem *sys, u16 zoneId, HeapID heapId) {
     GameCommSys *commSys;
     GameData *gameData;
     BOOL flag;
@@ -84,7 +84,7 @@ void FieldPalaceSys_InitPostFX(FieldPalaceSys *sys, u16 zoneId, HeapID heapId) {
     commSys = GSYS_GetGameCommSystem(sys->gsys);
     if (GetZoneIsEntralinkAny(zoneId) == TRUE && commSys != NULL) {
         gameData = GSYS_GetGameData(sys->gsys);
-        flag = FieldPalaceSys_CheckEventFlag(gameData, zoneId);
+        flag = FieldPalaceSystem_CheckEventFlag(gameData, zoneId);
         state = Intrude_GetAreaOwnerVersionClass(commSys, gameData);
         fileId = LUMINANCE_FILE_NONE;
         if (state == 2) {
@@ -101,7 +101,7 @@ void FieldPalaceSys_InitPostFX(FieldPalaceSys *sys, u16 zoneId, HeapID heapId) {
             }
         }
         if (fileId != LUMINANCE_FILE_NONE) {
-            FieldPalaceSys_LoadLuminanceTable(sys, fileId, zoneId, getSeasonFromPlayerData(commSys), heapId);
+            FieldPalaceSystem_LoadLuminanceTable(sys, fileId, zoneId, getSeasonFromPlayerData(commSys), heapId);
         }
     }
 }
@@ -114,7 +114,7 @@ typedef struct {
     u8 table[0x20];
 } PalaceLuminanceEntry;
 
-void FieldPalaceSys_LoadLuminanceTable(FieldPalaceSys *sys, u32 fileId, u16 zoneId, u32 season, HeapID heapId) {
+void FieldPalaceSystem_LoadLuminanceTable(FieldPalaceSystem *sys, u32 fileId, u16 zoneId, u32 season, HeapID heapId) {
     u32 i;
     BOOL found = FALSE;
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_FIELD_PALACE_SYS, HEAPID_TAIL(heapId));
@@ -138,7 +138,7 @@ void FieldPalaceSys_LoadLuminanceTable(FieldPalaceSys *sys, u32 fileId, u16 zone
     GFL_ArcToolFree(arc);
 }
 
-BOOL FieldPalaceSys_CheckEventFlag(GameData *gameData, u16 zoneId) {
+BOOL FieldPalaceSystem_CheckEventFlag(GameData *gameData, u16 zoneId) {
     EventWork *eventWork;
     u32 index;
 

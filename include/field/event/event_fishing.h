@@ -8,7 +8,7 @@ struct FishingEventWork {
     GameSystem *gsys;
     GameData *gameData;
     Field *field;
-    EncountSystem *encountSystem;
+    EncountSystem *encounterSystem;
     GameRecords *records;
     MMSys *actorSystem;
     FieldPlayer *player;
@@ -22,7 +22,7 @@ struct FishingEventWork {
     FieldEffectTask *bubble;
     FieldEffectTask *line;
     VecFx32 playerPos;
-    VecFx32 fishingPos;
+    VecFx32 fishingPosition;
     u8 padding4c[12];
     u8 faceDirection;
     u8 isPhenomenon;

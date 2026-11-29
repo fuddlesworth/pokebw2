@@ -30,125 +30,125 @@ struct EncounterCutinWork {
 };
 
 // The create functions of the encounter effects that show a cut-in, by the cut-in they show
-GameEvent *EventEncountEffectCutin_Create01(GameSystem *gsys, Field *field, u32 param) {
-    return EventEncountEffectCutin_Create(gsys, field, 1, param);
+GameEvent *EventEncounterEffectCutin_Create01(GameSystem *gsys, Field *field, u32 param) {
+    return EventEncounterEffectCutin_Create(gsys, field, 1, param);
 }
 
-GameEvent *EventEncountEffectCutin_Create02(GameSystem *gsys, Field *field, u32 param) {
-    return EventEncountEffectCutin_Create(gsys, field, 2, param);
+GameEvent *EventEncounterEffectCutin_Create02(GameSystem *gsys, Field *field, u32 param) {
+    return EventEncounterEffectCutin_Create(gsys, field, 2, param);
 }
 
-GameEvent *EventEncountEffectCutin_Create03(GameSystem *gsys, Field *field, u32 param) {
-    return EventEncountEffectCutin_Create(gsys, field, 3, param);
+GameEvent *EventEncounterEffectCutin_Create03(GameSystem *gsys, Field *field, u32 param) {
+    return EventEncounterEffectCutin_Create(gsys, field, 3, param);
 }
 
-GameEvent *EventEncountEffectCutin_Create04(GameSystem *gsys, Field *field, u32 param) {
-    return EventEncountEffectCutin_Create(gsys, field, 4, param);
+GameEvent *EventEncounterEffectCutin_Create04(GameSystem *gsys, Field *field, u32 param) {
+    return EventEncounterEffectCutin_Create(gsys, field, 4, param);
 }
 
-GameEvent *EventEncountEffectCutin_Create05(GameSystem *gsys, Field *field, u32 param) {
-    return EventEncountEffectCutin_Create(gsys, field, 5, param);
+GameEvent *EventEncounterEffectCutin_Create05(GameSystem *gsys, Field *field, u32 param) {
+    return EventEncounterEffectCutin_Create(gsys, field, 5, param);
 }
 
-GameEvent *EventEncountEffectCutin_Create06(GameSystem *gsys, Field *field, u32 param) {
-    return EventEncountEffectCutin_Create(gsys, field, 6, param);
+GameEvent *EventEncounterEffectCutin_Create06(GameSystem *gsys, Field *field, u32 param) {
+    return EventEncounterEffectCutin_Create(gsys, field, 6, param);
 }
 
-GameEvent *EventEncountEffectCutin_Create07(GameSystem *gsys, Field *field, u32 param) {
-    return EventEncountEffectCutin_Create(gsys, field, 7, param);
+GameEvent *EventEncounterEffectCutin_Create07(GameSystem *gsys, Field *field, u32 param) {
+    return EventEncounterEffectCutin_Create(gsys, field, 7, param);
 }
 
-GameEvent *EventEncountEffectCutin_Create08(GameSystem *gsys, Field *field, u32 param) {
-    return EventEncountEffectCutin_Create(gsys, field, 8, param);
+GameEvent *EventEncounterEffectCutin_Create08(GameSystem *gsys, Field *field, u32 param) {
+    return EventEncounterEffectCutin_Create(gsys, field, 8, param);
 }
 
-GameEvent *EventEncountEffectCutin_Create09(GameSystem *gsys, Field *field, u32 param) {
-    return EventEncountEffectCutin_Create(gsys, field, 9, param);
+GameEvent *EventEncounterEffectCutin_Create09(GameSystem *gsys, Field *field, u32 param) {
+    return EventEncounterEffectCutin_Create(gsys, field, 9, param);
 }
 
-GameEvent *EventEncountEffectCutin_Create10(GameSystem *gsys, Field *field, u32 param) {
-    return EventEncountEffectCutin_Create(gsys, field, 10, param);
+GameEvent *EventEncounterEffectCutin_Create10(GameSystem *gsys, Field *field, u32 param) {
+    return EventEncounterEffectCutin_Create(gsys, field, 10, param);
 }
 
-GameEvent *EventEncountEffectCutin_Create11(GameSystem *gsys, Field *field, u32 param) {
-    return EventEncountEffectCutin_Create(gsys, field, 11, param);
+GameEvent *EventEncounterEffectCutin_Create11(GameSystem *gsys, Field *field, u32 param) {
+    return EventEncounterEffectCutin_Create(gsys, field, 11, param);
 }
 
-GameEvent *EventEncountEffectCutin_Create12(GameSystem *gsys, Field *field, u32 param) {
-    return EventEncountEffectCutin_Create(gsys, field, 12, param);
+GameEvent *EventEncounterEffectCutin_Create12(GameSystem *gsys, Field *field, u32 param) {
+    return EventEncounterEffectCutin_Create(gsys, field, 12, param);
 }
 
-GameEvent *EventEncountEffectCutin_Create00(GameSystem *gsys, Field *field, u32 param) {
-    return EventEncountEffectCutin_Create(gsys, field, 0, param);
+GameEvent *EventEncounterEffectCutin_Create00(GameSystem *gsys, Field *field, u32 param) {
+    return EventEncounterEffectCutin_Create(gsys, field, 0, param);
 }
 
-GameEvent *EventEncountEffectCutin_Create15(GameSystem *gsys, Field *field, u32 param) {
-    return EventEncountEffectCutin_Create(gsys, field, 15, param);
+GameEvent *EventEncounterEffectCutin_Create15(GameSystem *gsys, Field *field, u32 param) {
+    return EventEncounterEffectCutin_Create(gsys, field, 15, param);
 }
 
-GameEvent *EventEncountEffectCutin_Create14(GameSystem *gsys, Field *field, u32 param) {
-    return EventEncountEffectCutin_Create(gsys, field, 14, param);
+GameEvent *EventEncounterEffectCutin_Create14(GameSystem *gsys, Field *field, u32 param) {
+    return EventEncounterEffectCutin_Create(gsys, field, 14, param);
 }
 
-GameEvent *EventEncountEffectCutin_Create16(GameSystem *gsys, Field *field, u32 param) {
-    return EventEncountEffectCutin_Create(gsys, field, 16, param);
+GameEvent *EventEncounterEffectCutin_Create16(GameSystem *gsys, Field *field, u32 param) {
+    return EventEncounterEffectCutin_Create(gsys, field, 16, param);
 }
 
-GameEvent *EventEncountEffectCutin_Create13(GameSystem *gsys, Field *field, u32 param) {
-    return EventEncountEffectCutin_Create(gsys, field, 13, param);
+GameEvent *EventEncounterEffectCutin_Create13(GameSystem *gsys, Field *field, u32 param) {
+    return EventEncounterEffectCutin_Create(gsys, field, 13, param);
 }
 
-GameEvent *EventEncountEffectCutin_Create17(GameSystem *gsys, Field *field, u32 param) {
-    return EventEncountEffectCutin_Create(gsys, field, 17, param);
+GameEvent *EventEncounterEffectCutin_Create17(GameSystem *gsys, Field *field, u32 param) {
+    return EventEncounterEffectCutin_Create(gsys, field, 17, param);
 }
 
-GameEvent *EventEncountEffectCutin_Create18(GameSystem *gsys, Field *field, u32 param) {
-    return EventEncountEffectCutin_Create(gsys, field, 18, param);
+GameEvent *EventEncounterEffectCutin_Create18(GameSystem *gsys, Field *field, u32 param) {
+    return EventEncounterEffectCutin_Create(gsys, field, 18, param);
 }
 
-GameEvent *EventEncountEffectCutin_Create19(GameSystem *gsys, Field *field, u32 param) {
-    return EventEncountEffectCutin_Create(gsys, field, 19, param);
+GameEvent *EventEncounterEffectCutin_Create19(GameSystem *gsys, Field *field, u32 param) {
+    return EventEncounterEffectCutin_Create(gsys, field, 19, param);
 }
 
-GameEvent *EventEncountEffectCutin_Create20(GameSystem *gsys, Field *field, u32 param) {
-    return EventEncountEffectCutin_Create(gsys, field, 20, param);
+GameEvent *EventEncounterEffectCutin_Create20(GameSystem *gsys, Field *field, u32 param) {
+    return EventEncounterEffectCutin_Create(gsys, field, 20, param);
 }
 
-GameEvent *EventEncountEffectCutin_Create21(GameSystem *gsys, Field *field, u32 param) {
-    return EventEncountEffectCutin_Create(gsys, field, 21, param);
+GameEvent *EventEncounterEffectCutin_Create21(GameSystem *gsys, Field *field, u32 param) {
+    return EventEncounterEffectCutin_Create(gsys, field, 21, param);
 }
 
-GameEvent *EventEncountEffectCutin_Create22(GameSystem *gsys, Field *field, u32 param) {
-    return EventEncountEffectCutin_Create(gsys, field, 22, param);
+GameEvent *EventEncounterEffectCutin_Create22(GameSystem *gsys, Field *field, u32 param) {
+    return EventEncounterEffectCutin_Create(gsys, field, 22, param);
 }
 
-GameEvent *EventEncountEffectCutin_Create23(GameSystem *gsys, Field *field, u32 param) {
-    return EventEncountEffectCutin_Create(gsys, field, 23, param);
+GameEvent *EventEncounterEffectCutin_Create23(GameSystem *gsys, Field *field, u32 param) {
+    return EventEncounterEffectCutin_Create(gsys, field, 23, param);
 }
 
-GameEvent *EventEncountEffectCutin_Create24(GameSystem *gsys, Field *field, u32 param) {
-    return EventEncountEffectCutin_Create(gsys, field, 24, param);
+GameEvent *EventEncounterEffectCutin_Create24(GameSystem *gsys, Field *field, u32 param) {
+    return EventEncounterEffectCutin_Create(gsys, field, 24, param);
 }
 
-GameEvent *EventEncountEffectCutin_Create25(GameSystem *gsys, Field *field, u32 param) {
-    return EventEncountEffectCutin_Create(gsys, field, 25, param);
+GameEvent *EventEncounterEffectCutin_Create25(GameSystem *gsys, Field *field, u32 param) {
+    return EventEncounterEffectCutin_Create(gsys, field, 25, param);
 }
 
-GameEvent *EventEncountEffectCutin_Create26(GameSystem *gsys, Field *field, u32 param) {
-    return EventEncountEffectCutin_Create(gsys, field, 26, param);
+GameEvent *EventEncounterEffectCutin_Create26(GameSystem *gsys, Field *field, u32 param) {
+    return EventEncounterEffectCutin_Create(gsys, field, 26, param);
 }
 
-GameEvent *EventEncountEffectCutin_Create(GameSystem *gsys, Field *field, u32 selection, u32 param) {
+GameEvent *EventEncounterEffectCutin_Create(GameSystem *gsys, Field *field, u32 selection, u32 param) {
     EncounterCutinWork *work;
 
-    work = EncEff_AllocWorkArea(Field_GetEncEff(GSYS_GetField(gsys)), sizeof(EncounterCutinWork), 0x50);
+    work = EncounterEffect_AllocWorkArea(Field_GetEncEff(GSYS_GetField(gsys)), sizeof(EncounterCutinWork), 0x50);
     work->flashes = 0;
     work->selection = selection;
     work->param = param;
-    return GameEvent_Create(gsys, NULL, EventEncountEffectCutin_Callback, 0);
+    return GameEvent_Create(gsys, NULL, EventEncounterEffectCutin_Callback, 0);
 }
 
-GameEventReturnCode EventEncountEffectCutin_Callback(GameEvent *event, u32 *state, void *data) {
+GameEventReturnCode EventEncounterEffectCutin_Callback(GameEvent *event, u32 *state, void *data) {
     GameSystem *gsys;
     Field *field;
     EncounterCutinWork *work;
@@ -156,7 +156,7 @@ GameEventReturnCode EventEncountEffectCutin_Callback(GameEvent *event, u32 *stat
 
     gsys = GameEvent_GetGameSystem(event);
     field = GSYS_GetField(gsys);
-    work = EncEff_GetWorkArea(Field_GetEncEff(field));
+    work = EncounterEffect_GetWorkArea(Field_GetEncEff(field));
 
     switch (*state) {
     case STEP_START_FLASH:
@@ -180,7 +180,7 @@ GameEventReturnCode EventEncountEffectCutin_Callback(GameEvent *event, u32 *stat
                 if (next != NULL) {
                     GameEvent_ChainNext(event, next);
                 } else {
-                    next = GameEvent_Create(gsys, event, EventEncountEffectCutinFallback_Callback, 0);
+                    next = GameEvent_Create(gsys, event, EventEncounterEffectCutinFallback_Callback, 0);
                     GameEvent_ChainNext(event, next);
                 }
                 (*state)++;
@@ -193,7 +193,7 @@ GameEventReturnCode EventEncountEffectCutin_Callback(GameEvent *event, u32 *stat
     return GAMEEVENT_CONTINUE;
 }
 
-GameEventReturnCode EventEncountEffectCutinFallback_Callback(GameEvent *event, u32 *state, void *data) {
+GameEventReturnCode EventEncounterEffectCutinFallback_Callback(GameEvent *event, u32 *state, void *data) {
     GSYS_GetField(GameEvent_GetGameSystem(event));
     switch (*state) {
     case FALLBACK_STEP_START_FADE:

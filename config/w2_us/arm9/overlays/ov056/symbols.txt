@@ -1,4 +1,4 @@
-WbtEntrance_GetBSubwayScoreData kind:function(thumb,size=0x12) addr:0x021e7600
+WorldTournamentEntrance_GetBSubwayScoreData kind:function(thumb,size=0x12) addr:0x021e7600
 Scrcmd_WbtEntrance_AwardBattlePoints kind:function(thumb,size=0x4a) addr:0x021e7614
 Scrcmd_WbtEntrance_IsTournamentAvailable kind:function(thumb,size=0x54) addr:0x021e7660
 Scrcmd_WbtEntrance_WouldOpenTournament kind:function(thumb,size=0x40) addr:0x021e76b4

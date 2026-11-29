@@ -36,7 +36,7 @@ struct EventActionCallWork {
 GameEventReturnCode EventActionCall_Callback(GameEvent *event, u32 *state, void *data);
 GameEvent *EventActionCall_Create(GameSystem *gsys, Field *field, u16 actorId, const u32 *action);
 GameEvent *CallMoveOneTileFrontEvent(GameSystem *gsys, Field *field);
-FieldActor *EventActionCall_FindActor(MMSys *mmSys, u16 actorId);
+FieldActor *EventActionCall_FindActor(MMSys *mmSystem, u16 actorId);
 void EventActionCall_ClearTCBs(EventActionCallWork *work);
 void EventActionCall_AddTCB(EventActionCallWork *work, FieldAcmdTCB *task);
 BOOL EventActionCall_UpdateTCBs(EventActionCallWork *work);

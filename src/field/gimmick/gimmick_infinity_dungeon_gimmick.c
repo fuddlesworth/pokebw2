@@ -78,7 +78,7 @@ enum {
 // The kind of a door event that opens the door, where any other closes it
 #define DOOR_OPEN 1
 
-#define SCENE_ANM_COUNT 2
+#define SCENE_ANIM_COUNT 2
 
 // The bytes of the gimmick that its init clears, up to the dungeon
 #define INIT_CLEAR_SIZE 0x54
@@ -205,7 +205,7 @@ void InfinityDungeonGimmick_Setup(Field *field) {
         GFL_HeapAllocate(heapId, InfinityDungeonGimmick_GetDungeonSize(), FALSE, "infinity_dungeon_gimmick.c", 510);
     InfinityDungeonGimmick_SetupDungeon(gimmick->dungeon, gameData, heapId);
     InfinityDungeonGimmick_SetupScene(gimmick->dungeon, gimmick);
-    FldActSys_SetReflectLights(Field_GetActorSystem(field), 8);
+    FieldActorSystem_SetReflectLights(Field_GetActorSystem(field), 8);
 }
 
 void InfinityDungeonGimmick_Delete(Field *field) {
@@ -213,7 +213,7 @@ void InfinityDungeonGimmick_Delete(Field *field) {
     FieldExpObj_FreeScene(gimmick->expObjSystem, 0);
     GFL_HeapFree(gimmick->dungeon);
     Field_DeleteGimmickWorkBlock(field, 0);
-    FldActSys_SetReflectLights(Field_GetActorSystem(field), 1);
+    FieldActorSystem_SetReflectLights(Field_GetActorSystem(field), 1);
 }
 
 void InfinityDungeonGimmick_Update(Field *field) {
@@ -253,7 +253,7 @@ static void InfinityDungeonGimmick_SetupScene(InfinityDungeon *dungeon, Infinity
             matrix->translation.y = FX32_CONST(placements[j].y);
             matrix->translation.z = FX32_CONST(placements[j].z);
             FieldExpObj_SetActorHidden(object->expObj, 0, object->actor, FALSE);
-            for (anm = 0; anm < SCENE_ANM_COUNT; anm++) {
+            for (anm = 0; anm < SCENE_ANIM_COUNT; anm++) {
                 FieldExpObj_SetAnm(object->expObj, 0, object->actor, anm, TRUE);
                 FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(object->expObj, 0, object->actor, anm), TRUE);
             }
@@ -291,7 +291,7 @@ static void InfinityDungeonGimmick_SetupScene(InfinityDungeon *dungeon, Infinity
                 info = FieldExpObj_GetAnmInfo(lift->expObj, 0, lift->actor, anm);
                 FieldExpObjAnm_SetPaused(info, TRUE);
                 if (done == TRUE) {
-                    FieldExpObj_SetAnmFrame(lift->expObj, 0, lift->actor, anm, FieldExpObjAnm_GetLastFrame(info));
+                    FieldExpObj_SetAnmFrame(lift->expObj, 0, lift->actor, anm, FieldExpObjAnim_GetLastFrame(info));
                 }
             }
         }
@@ -367,7 +367,7 @@ static GameEventReturnCode InfinityDungeonGimmick_DoorEvent(GameEvent *event, u3
 
     switch (*state) {
     case DOOR_EVENT_START_ANIMATION:
-        for (anm = 0; anm < SCENE_ANM_COUNT; anm++) {
+        for (anm = 0; anm < SCENE_ANIM_COUNT; anm++) {
             FieldExpObjAnm *info = FieldExpObj_GetAnmInfo(object->expObj, 0, object->actor, anm);
             FieldExpObj_SetAnmFrame(object->expObj, 0, object->actor, anm, startFrame);
             FieldExpObjAnm_SetPaused(info, FALSE);
@@ -376,8 +376,8 @@ static GameEventReturnCode InfinityDungeonGimmick_DoorEvent(GameEvent *event, u3
         (*state)++;
         break;
     case DOOR_EVENT_WAIT_ANIMATION:
-        if (FieldExpObj_GetAnmFrame(object->expObj, 0, object->actor, 0) >= endFrame) {
-            for (anm = 0; anm < SCENE_ANM_COUNT; anm++) {
+        if (FieldExpObj_GetAnimFrame(object->expObj, 0, object->actor, 0) >= endFrame) {
+            for (anm = 0; anm < SCENE_ANIM_COUNT; anm++) {
                 FieldExpObjAnm_SetPaused(FieldExpObj_GetAnmInfo(object->expObj, 0, object->actor, anm), TRUE);
             }
             (*state)++;
@@ -398,7 +398,7 @@ static GameEventReturnCode InfinityDungeonGimmick_MachineEvent(GameEvent *event,
 
     switch (*state) {
     case MACHINE_EVENT_START_ANIMATION:
-        for (anm = 0; anm < SCENE_ANM_COUNT; anm++) {
+        for (anm = 0; anm < SCENE_ANIM_COUNT; anm++) {
             FieldExpObjAnm *info = FieldExpObj_GetAnmInfo(machineB->expObj, machineB->scene, machineB->actor, anm);
             FieldExpObj_SetAnmFrame(machineB->expObj, machineB->scene, machineB->actor, anm, 0);
             FieldExpObjAnm_SetPaused(info, FALSE);
@@ -472,8 +472,8 @@ static GameEventReturnCode InfinityDungeonGimmick_LiftEvent(GameEvent *event, u3
             setup.flags.animateYaw = TRUE;
             setup.flags.animateTargetDistance = TRUE;
             setup.flags.animateFOV = FALSE;
-            setup.flags.animateTargetPos = TRUE;
-            FieldCameraAnm_SetAnimation(camera, &setup, 1);
+            setup.flags.animateTargetPosition = TRUE;
+            FieldCameraAnim_SetAnimation(camera, &setup, 1);
         }
         (*state)++;
         break;
@@ -504,8 +504,8 @@ static GameEventReturnCode InfinityDungeonGimmick_LiftEvent(GameEvent *event, u3
         InfinityDungeonGimmick_HideLift(lift);
         InfinityDungeon_CreateCurrentWalls(Field_GetGameSystem(lift->field), lift->gimmick->dungeon);
         camera = Field_GetCameraSystem(lift->field);
-        FieldCameraAnm_SetLoadDefaultsAnimation(camera, 1);
-        FieldCameraAnm_EVCameraEnd(camera);
+        FieldCameraAnim_SetLoadDefaultsAnimation(camera, 1);
+        FieldCameraAnim_EVCameraEnd(camera);
         FieldCamera_EnableDelay(camera);
         FieldCamera_ResetBind(camera);
         (*state)++;
@@ -724,7 +724,7 @@ static GameEventReturnCode InfinityDungeonRoomChange_Event(GameEvent *event, u32
         destination = &roomChange->destination;
         InfinityDungeonRoomChange_SetNextPosition(roomChange);
         ZoneChange_ResetStrengthRocks(Field_GetActorSystem(roomChange->field));
-        if (roomChange->direction == INFINITY_DUNGEON_DIR_ARRIVAL) {
+        if (roomChange->direction == INFINITY_DUNGEON_DIRECTION_ARRIVAL) {
             SetPlayerSpecialState(GameData_GetPlayerState(roomChange->gameData), 0);
             GameData_ResetPhenomenonSteps(roomChange->gameData);
         }
@@ -735,11 +735,11 @@ static GameEventReturnCode InfinityDungeonRoomChange_Event(GameEvent *event, u32
         break;
     }
     case ROOM_CHANGE_EVENT_CREATE_ROOM:
-        if (FldActSys_IsAsyncLoadPending(Field_GetActorSystem(roomChange->field)) == TRUE) {
+        if (FieldActorSystem_IsAsyncLoadPending(Field_GetActorSystem(roomChange->field)) == TRUE) {
             break;
         }
         roomChange->dungeon = InfinityDungeonGimmick_GetDungeon(roomChange->field);
-        if (roomChange->direction != INFINITY_DUNGEON_DIR_ARRIVAL) {
+        if (roomChange->direction != INFINITY_DUNGEON_DIRECTION_ARRIVAL) {
             InfinityDungeonRoom *room = InfinityDungeonRoomChange_GetNextRoom(roomChange);
 
             if (room->kind != ROOM_KIND_GOAL) {
@@ -770,7 +770,7 @@ static GameEventReturnCode InfinityDungeonRoomChange_Event(GameEvent *event, u32
 
 static void InfinityDungeonRoomChange_SetNextPosition(InfinityDungeonRoomChange *roomChange) {
     if (roomChange->mode == INFINITY_DUNGEON_CHANGE_ROOM) {
-        if (roomChange->direction != INFINITY_DUNGEON_DIR_ARRIVAL) {
+        if (roomChange->direction != INFINITY_DUNGEON_DIRECTION_ARRIVAL) {
             InfinityDungeonRoomChange_SetNextRoom(roomChange);
             InfinityDungeonRoomChange_SetRoomPosition(roomChange);
         } else {
@@ -843,7 +843,8 @@ static void InfinityDungeonRoomChange_SetStartRoom(InfinityDungeonRoomChange *ro
 static void InfinityDungeonRoomChange_SetRoomPosition(InfinityDungeonRoomChange *roomChange) {
     u8 version = InfinityDungeon_GetVersion(roomChange->dungeon);
     InfinityDungeonRoom *room = InfinityDungeonRoomChange_GetNextRoom(roomChange);
-    const InfinityDungeonPos *pos = InfinityDungeon_GetRoomEntryPos(version, room->kind, roomChange->direction);
+    const InfinityDungeonPosition *pos =
+        InfinityDungeon_GetRoomEntryPosition(version, room->kind, roomChange->direction);
 
     InfinityDungeonGimmick_SetTilePosition(&roomChange->destination.pos, pos->x, pos->y, pos->z);
 }
@@ -855,19 +856,19 @@ static void InfinityDungeonRoomChange_SetArrivalZone(InfinityDungeonRoomChange *
 
 static void InfinityDungeonRoomChange_SetFloorPosition(InfinityDungeonRoomChange *roomChange) {
     u8 version = InfinityDungeon_GetVersion(roomChange->dungeon);
-    const InfinityDungeonPos *pos = InfinityDungeon_GetFloorPos(version);
+    const InfinityDungeonPosition *pos = InfinityDungeon_GetFloorPosition(version);
 
     InfinityDungeonGimmick_SetTilePosition(&roomChange->destination.pos, pos->x, pos->y, pos->z);
 }
 
 static void InfinityDungeonRoomChange_SetArrivalPosition(InfinityDungeonRoomChange *roomChange) {
     InfinityDungeonDestination *destination = &roomChange->destination;
-    const InfinityDungeonPos *pos;
+    const InfinityDungeonPosition *pos;
 
     if (roomChange->level <= 4) {
-        pos = InfinityDungeon_GetArrivalPos(0);
+        pos = InfinityDungeon_GetArrivalPosition(0);
     } else {
-        pos = InfinityDungeon_GetArrivalPos(1);
+        pos = InfinityDungeon_GetArrivalPosition(1);
     }
     InfinityDungeonGimmick_SetTilePosition(&destination->pos, pos->x, pos->y, pos->z);
 }

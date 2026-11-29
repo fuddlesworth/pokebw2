@@ -62,7 +62,7 @@ struct BeaconSearchWork {
     u32 timer;
     BeaconSearchBeacon beacon;
     BeaconSearchFound found;
-    WihDwcWork *wihDwc;
+    WihDwcWork *wirelessScanDwc;
 };
 
 static void GameBeaconSearch_OnNetInit(void *work);
@@ -157,14 +157,14 @@ static void GameBeaconSearch_OnNetInit(void *work) {
     BeaconSearchWork *search = work;
 
     search->state = 1;
-    search->wihDwc = WihDwc_Create(4, HEAPID_TAIL(HEAPID_TRIAL_HOUSE));
+    search->wirelessScanDwc = WihDwc_Create(4, HEAPID_TAIL(HEAPID_TRIAL_HOUSE));
 }
 
 BOOL GameBeaconSearch_Exit(u32 *seq, void *param, void *work) {
     GameSystem *gsys = param;
     BeaconSearchWork *search = work;
 
-    WihDwc_Destroy(search->wihDwc);
+    WihDwc_Destroy(search->wirelessScanDwc);
     GFL_NetExit(GameBeaconSearch_OnNetExit);
     return TRUE;
 }

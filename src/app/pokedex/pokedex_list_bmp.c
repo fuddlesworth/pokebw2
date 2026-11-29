@@ -80,19 +80,19 @@ void PokedexListBmp_Update(PokedexListWork *wk) {
 }
 
 static void PokedexListBmp_Print(PokedexListWork *wk, u32 window, u32 msg, u32 x, u32 y, u16 color, u32 align) {
-    StrBuf *strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData, msg);
+    StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, msg);
 
-    PrintStrAligned(&wk->windows[window], wk->printQueue, x, y, strbuf, wk->font, color, align);
-    GFL_StrBufFree(strbuf);
+    PrintStrAligned(&wk->windows[window], wk->printQueue, x, y, stringBuffer, wk->font, color, align);
+    GFL_StrBufFree(stringBuffer);
 }
 
 // Prints a message with the word set's words
 static void PokedexListBmp_PrintFormat(PokedexListWork *wk, u32 window, u32 msg, u32 x, u32 y, u16 color, u32 align) {
-    StrBuf *strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData, msg);
+    StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, msg);
 
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->strbuf, strbuf);
-    PrintStrAligned(&wk->windows[window], wk->printQueue, x, y, wk->strbuf, wk->font, color, align);
-    GFL_StrBufFree(strbuf);
+    GFL_WordSetFormatStrbuf(wk->wordSet, wk->stringBuffer, stringBuffer);
+    PrintStrAligned(&wk->windows[window], wk->printQueue, x, y, wk->stringBuffer, wk->font, color, align);
+    GFL_StrBufFree(stringBuffer);
 }
 
 static void PokedexListBmp_PutWindow(PrintWindow *window) {
@@ -213,16 +213,16 @@ void PokedexListBmp_PutSearchCount(PokedexListWork *wk) {
 
 void PokedexListBmp_PrintItem(PokedexListWork *wk, PrintWindow *window, StrBuf *name, u32 number) {
     PrintQueue *queue = FrameList_GetPrintQueue(wk->frameList);
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
 
     // The list holds national numbers
     if (PokeDex_GetMode(wk->param->pokedex) != DEX_NATIONAL) {
         number = wk->regionalNumbers[number];
     }
-    strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexList_Text_Empty_4);
+    stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexList_Text_Empty_4);
     WordSetNumber(wk->wordSet, 0, number, 3, 2, TRUE);
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->strbuf, strbuf);
-    GFL_StrBufFree(strbuf);
-    PrintStrAligned(window, queue, 0, 4, wk->strbuf, wk->font, COLOR_ITEM, PRINT_ALIGN_LEFT);
+    GFL_WordSetFormatStrbuf(wk->wordSet, wk->stringBuffer, stringBuffer);
+    GFL_StrBufFree(stringBuffer);
+    PrintStrAligned(window, queue, 0, 4, wk->stringBuffer, wk->font, COLOR_ITEM, PRINT_ALIGN_LEFT);
     PrintStrAligned(window, queue, 28, 4, name, wk->font, COLOR_ITEM, PRINT_ALIGN_LEFT);
 }

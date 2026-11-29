@@ -29,13 +29,13 @@ typedef struct {
 typedef struct {
     int x;
     int y;
-} InfinityDungeonGridPos;
+} InfinityDungeonGridPosition;
 
 // A walk through the grid that digs the passages, with the rooms it can go back to
 typedef struct {
     int top;
-    InfinityDungeonGridPos cur;
-    InfinityDungeonGridPos stack[INFINITY_DUNGEON_WALK_DEPTH];
+    InfinityDungeonGridPosition cur;
+    InfinityDungeonGridPosition stack[INFINITY_DUNGEON_WALK_DEPTH];
 } InfinityDungeonWalk;
 
 static void InfinityDungeon_ShuffleU8(u8 *array, int count, MATHRandContext32 *rand);
@@ -43,14 +43,15 @@ static const u8 *InfinityDungeon_GetRoomCounts(u16 rank, u8 floor, u8 version);
 static u8 InfinityDungeon_ListRoomTypes(u32 rank, u8 floor, u8 version, u8 *types);
 static u8 InfinityDungeon_ListGoalRoomTypes(u32 rank, u8 floor, u8 version, u8 *types);
 static int InfinityDungeon_ListGoalCandidates(InfinityDungeonRoom *rooms, int *list, int width, int height);
-static InfinityDungeonRoom *InfinityDungeon_GetGridRoom(const InfinityDungeonGridPos *pos, InfinityDungeonRoom *rooms);
-static const InfinityDungeonRoom *InfinityDungeon_GetGridRoomConst(const InfinityDungeonGridPos *pos,
+static InfinityDungeonRoom *InfinityDungeon_GetGridRoom(const InfinityDungeonGridPosition *pos,
+                                                        InfinityDungeonRoom *rooms);
+static const InfinityDungeonRoom *InfinityDungeon_GetGridRoomConst(const InfinityDungeonGridPosition *pos,
                                                                    const InfinityDungeonRoom *rooms);
 static void InfinityDungeonWalk_Dig(u8 direction, InfinityDungeonWalk *walk, InfinityDungeonRoom *rooms);
-static int InfinityDungeonWalk_GetDirections(const InfinityDungeonGridPos *pos, const InfinityDungeonRoom *rooms,
+static int InfinityDungeonWalk_GetDirections(const InfinityDungeonGridPosition *pos, const InfinityDungeonRoom *rooms,
                                              int *directions, int width, int height, BOOL allowVisited);
-static BOOL InfinityDungeon_IsRoomUndug(const InfinityDungeonGridPos *pos, const InfinityDungeonRoom *rooms);
-static void InfinityDungeonWalk_Push(InfinityDungeonWalk *walk, const InfinityDungeonGridPos *pos);
+static BOOL InfinityDungeon_IsRoomUndug(const InfinityDungeonGridPosition *pos, const InfinityDungeonRoom *rooms);
+static void InfinityDungeonWalk_Push(InfinityDungeonWalk *walk, const InfinityDungeonGridPosition *pos);
 static void InfinityDungeonWalk_Pop(InfinityDungeonWalk *walk);
 static BOOL InfinityDungeon_AreAllRoomsDug(const InfinityDungeonRoom *rooms, int width, int height);
 
@@ -78,14 +79,14 @@ static const InfinityDungeonLevelRange sLevelRanges[INFINITY_DUNGEON_AREA_COUNT]
 
 // clang-format on
 
-static const InfinityDungeonPos sWhite2FloorPosition = { 6, 0, 0 };
+static const InfinityDungeonPosition sWhite2FloorPosition = { 6, 0, 0 };
 
-static const InfinityDungeonPos sArrivalPositions[2] = {
+static const InfinityDungeonPosition sArrivalPositions[2] = {
     { 7, 0, 2 },
     { 11, 0, 2 },
 };
 
-static const InfinityDungeonPos sBlack2FloorPosition = { 6, 0, 0 };
+static const InfinityDungeonPosition sBlack2FloorPosition = { 6, 0, 0 };
 
 // clang-format off
 static const InfinityDungeonSize sSizes[INFINITY_DUNGEON_AREA_COUNT] = {
@@ -165,7 +166,7 @@ static const u8 sTrainerClassSharesBlack2[INFINITY_DUNGEON_AREA_COUNT][30] = {
     { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 3, 2, 2, 1, 2, 2, 3, 2, 3, 2, 0, 0, 1, 1, 0, 0 },
 };
 
-static const InfinityDungeonPos sBlack2TrainerPositions[6][5] = {
+static const InfinityDungeonPosition sBlack2TrainerPositions[6][5] = {
     {
         { 6, 0, 2 },
         { 6, 0, 13 },
@@ -210,7 +211,7 @@ static const InfinityDungeonPos sBlack2TrainerPositions[6][5] = {
     },
 };
 
-static const InfinityDungeonPos sWhite2TrainerPositions[6][5] = {
+static const InfinityDungeonPosition sWhite2TrainerPositions[6][5] = {
     {
         { 6, 0, 2 },
         { 6, 0, 13 },
@@ -255,7 +256,7 @@ static const InfinityDungeonPos sWhite2TrainerPositions[6][5] = {
     },
 };
 
-static const InfinityDungeonPos sBlack2RoomEntryPositions[6][5] = {
+static const InfinityDungeonPosition sBlack2RoomEntryPositions[6][5] = {
     {
         { 6, 0, 14 },
         { 6, 0, 1 },
@@ -300,7 +301,7 @@ static const InfinityDungeonPos sBlack2RoomEntryPositions[6][5] = {
     },
 };
 
-static const InfinityDungeonPos sWhite2RoomEntryPositions[6][5] = {
+static const InfinityDungeonPosition sWhite2RoomEntryPositions[6][5] = {
     {
         { 6, 0, 14 },
         { 6, 0, 1 },
@@ -1229,25 +1230,25 @@ const u16 *InfinityDungeon_GetRoomZones(u8 version) {
     return sWhite2Zones;
 }
 
-const InfinityDungeonPos *InfinityDungeon_GetFloorPos(u8 version) {
+const InfinityDungeonPosition *InfinityDungeon_GetFloorPosition(u8 version) {
     if (version == VERSION_BLACK2) {
         return &sBlack2FloorPosition;
     }
     return &sWhite2FloorPosition;
 }
 
-const InfinityDungeonPos *InfinityDungeon_GetArrivalPos(u32 index) {
+const InfinityDungeonPosition *InfinityDungeon_GetArrivalPosition(u32 index) {
     return &sArrivalPositions[index];
 }
 
-const InfinityDungeonPos *InfinityDungeon_GetRoomEntryPos(u8 version, u8 kind, u16 direction) {
+const InfinityDungeonPosition *InfinityDungeon_GetRoomEntryPosition(u8 version, u8 kind, u16 direction) {
     if (version == VERSION_BLACK2) {
         return &sBlack2RoomEntryPositions[kind][direction];
     }
     return &sWhite2RoomEntryPositions[kind][direction];
 }
 
-const InfinityDungeonPos *InfinityDungeon_GetTrainerPos(u8 version, u8 kind, u8 index) {
+const InfinityDungeonPosition *InfinityDungeon_GetTrainerPosition(u8 version, u8 kind, u8 index) {
     if (version == VERSION_BLACK2) {
         return &sBlack2TrainerPositions[kind][index];
     }
@@ -1407,15 +1408,15 @@ u16 InfinityDungeon_GetTrainerId(InfinityDungeon *dungeon, u8 floor, u8 slot) {
 void InfinityDungeon_LayoutFloors(InfinityDungeon *dungeon, u32 rank, u32 seed, int width, int height, u8 floorCount) {
     InfinityDungeonWalk walk;
     InfinityDungeonWalk extraWalk;
-    InfinityDungeonGridPos starts[INFINITY_DUNGEON_FLOOR_COUNT];
+    InfinityDungeonGridPosition starts[INFINITY_DUNGEON_FLOOR_COUNT];
     MATHRandContext32 rand;
     int rooms[INFINITY_DUNGEON_ROOM_COUNT];
     int directions[INFINITY_DUNGEON_PASSAGE_COUNT];
     int extraDirections[INFINITY_DUNGEON_PASSAGE_COUNT];
     u8 types[INFINITY_DUNGEON_ROOM_COUNT];
     u8 goalTypes[INFINITY_DUNGEON_ROOM_COUNT];
-    InfinityDungeonGridPos goal;
-    InfinityDungeonGridPos pos;
+    InfinityDungeonGridPosition goal;
+    InfinityDungeonGridPosition pos;
     int goalFloor;
     u8 goalRoom;
     int count;
@@ -1567,7 +1568,7 @@ static int InfinityDungeon_ListGoalCandidates(InfinityDungeonRoom *rooms, int *l
     int count = 0;
     int x;
     int y;
-    InfinityDungeonGridPos pos;
+    InfinityDungeonGridPosition pos;
 
     MI_CpuFill8(list, 16, 16 * sizeof(int));
     for (y = 0; y < height - 1; y++) {
@@ -1583,11 +1584,12 @@ static int InfinityDungeon_ListGoalCandidates(InfinityDungeonRoom *rooms, int *l
     return count;
 }
 
-static InfinityDungeonRoom *InfinityDungeon_GetGridRoom(const InfinityDungeonGridPos *pos, InfinityDungeonRoom *rooms) {
+static InfinityDungeonRoom *InfinityDungeon_GetGridRoom(const InfinityDungeonGridPosition *pos,
+                                                        InfinityDungeonRoom *rooms) {
     return &rooms[pos->x + pos->y * INFINITY_DUNGEON_GRID_WIDTH];
 }
 
-static const InfinityDungeonRoom *InfinityDungeon_GetGridRoomConst(const InfinityDungeonGridPos *pos,
+static const InfinityDungeonRoom *InfinityDungeon_GetGridRoomConst(const InfinityDungeonGridPosition *pos,
                                                                    const InfinityDungeonRoom *rooms) {
     return &rooms[pos->x + pos->y * INFINITY_DUNGEON_GRID_WIDTH];
 }
@@ -1623,13 +1625,13 @@ static void InfinityDungeonWalk_Dig(u8 direction, InfinityDungeonWalk *walk, Inf
 }
 
 // The directions that the walk can dig into from a room, which are rooms nobody has dug into yet unless allowVisited
-static int InfinityDungeonWalk_GetDirections(const InfinityDungeonGridPos *pos, const InfinityDungeonRoom *rooms,
+static int InfinityDungeonWalk_GetDirections(const InfinityDungeonGridPosition *pos, const InfinityDungeonRoom *rooms,
                                              int *directions, int width, int height, BOOL allowVisited) {
     int count = 0;
-    InfinityDungeonGridPos east;
-    InfinityDungeonGridPos west;
-    InfinityDungeonGridPos south;
-    InfinityDungeonGridPos north;
+    InfinityDungeonGridPosition east;
+    InfinityDungeonGridPosition west;
+    InfinityDungeonGridPosition south;
+    InfinityDungeonGridPosition north;
     u8 kind;
 
     MI_CpuFill8(directions, 4, INFINITY_DUNGEON_PASSAGE_COUNT * sizeof(int));
@@ -1694,7 +1696,7 @@ static int InfinityDungeonWalk_GetDirections(const InfinityDungeonGridPos *pos, 
 }
 
 // Whether no passage has been opened into or out of the room
-static BOOL InfinityDungeon_IsRoomUndug(const InfinityDungeonGridPos *pos, const InfinityDungeonRoom *rooms) {
+static BOOL InfinityDungeon_IsRoomUndug(const InfinityDungeonGridPosition *pos, const InfinityDungeonRoom *rooms) {
     const InfinityDungeonRoom *room = InfinityDungeon_GetGridRoomConst(pos, rooms);
     int i;
 
@@ -1706,7 +1708,7 @@ static BOOL InfinityDungeon_IsRoomUndug(const InfinityDungeonGridPos *pos, const
     return TRUE;
 }
 
-static void InfinityDungeonWalk_Push(InfinityDungeonWalk *walk, const InfinityDungeonGridPos *pos) {
+static void InfinityDungeonWalk_Push(InfinityDungeonWalk *walk, const InfinityDungeonGridPosition *pos) {
     walk->top++;
     walk->stack[walk->top] = *pos;
 }
@@ -1727,7 +1729,7 @@ static BOOL InfinityDungeon_AreAllRoomsDug(const InfinityDungeonRoom *rooms, int
 
     for (y = 0; y < height; y++) {
         for (x = 0; x < width; x++) {
-            InfinityDungeonGridPos pos = { x, y };
+            InfinityDungeonGridPosition pos = { x, y };
 
             if (InfinityDungeon_GetGridRoomConst(&pos, rooms)->kind != ROOM_KIND_GOAL &&
                 InfinityDungeon_IsRoomUndug(&pos, rooms) == TRUE) {

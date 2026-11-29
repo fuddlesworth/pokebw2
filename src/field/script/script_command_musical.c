@@ -66,15 +66,15 @@ BOOL ScriptNative_MusicalCommBootWait(VM *vm, void *arg);
 BOOL ScriptNative_MusicalCommEndWait(VM *vm, void *arg);
 BOOL ScriptNative_MusicalPokesRecvWait(VM *vm, void *arg);
 
-// What Scrcmd_Musical_MusicalCall does: plays the show with the party Pokémon at the argument, alone or online, or
-// opens the photos of the shows played
+// What ScriptCommand_Musical_MusicalCall does: plays the show with the party Pokémon at the argument, alone or online,
+// or opens the photos of the shows played
 enum {
     MUSICAL_CALL_OFFLINE_SHOW = 0,
     MUSICAL_CALL_ONLINE_SHOW = 1,
     MUSICAL_CALL_PHOTO = 2,
 };
 
-BOOL Scrcmd_Musical_MusicalCall(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Musical_MusicalCall(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
@@ -118,7 +118,7 @@ BOOL Scrcmd_Musical_MusicalCall(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Musical_MusicalCallDressUp(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Musical_MusicalCallDressUp(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
@@ -143,7 +143,7 @@ BOOL Scrcmd_Musical_MusicalCallDressUp(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Musical_MusicalGetInfo(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Musical_MusicalGetInfo(VM *vm, FieldScriptEnv *env) {
     GameData *gameData;
     u32 mostIndex;
     u32 fewestIndex;
@@ -173,7 +173,7 @@ BOOL Scrcmd_Musical_MusicalGetInfo(VM *vm, FieldScriptEnv *env) {
     gameData = FieldScriptEnv_GetGameData(env);
     save = getMusicalInfoBlkAddress(gameData);
     event = NULL;
-    if (kind >= MUSICAL_INFO_PLAYER_POS) {
+    if (kind >= MUSICAL_INFO_PLAYER_POSITION) {
         commWork = GameData_GetMusicalCommWork(gameData);
         if (commWork == NULL) {
             *result = 0;
@@ -281,7 +281,7 @@ BOOL Scrcmd_Musical_MusicalGetInfo(VM *vm, FieldScriptEnv *env) {
         }
         *result = count;
         break;
-    case MUSICAL_INFO_CAN_JOIN_POKE:
+    case MUSICAL_INFO_CAN_JOIN_POKEMON:
         if (MusicalSystem_CanJoin(PokeParty_GetPkm(GameData_GetParty(gameData), arg)) == TRUE) {
             *result = TRUE;
         } else {
@@ -297,7 +297,7 @@ BOOL Scrcmd_Musical_MusicalGetInfo(VM *vm, FieldScriptEnv *env) {
             }
         }
         break;
-    case MUSICAL_INFO_HAS_DIST_PROGRAM:
+    case MUSICAL_INFO_HAS_DISTANCE_PROGRAM:
         if (MusicalSave_HasDistProgram(save) == TRUE) {
             *result = TRUE;
         } else {
@@ -311,7 +311,7 @@ BOOL Scrcmd_Musical_MusicalGetInfo(VM *vm, FieldScriptEnv *env) {
             *result = FALSE;
         }
         break;
-    case MUSICAL_INFO_PLAYER_POS:
+    case MUSICAL_INFO_PLAYER_POSITION:
         *result = MusicalEvent_GetPlayerPos(event);
         break;
     case MUSICAL_INFO_MAX_POINTS:
@@ -329,7 +329,7 @@ BOOL Scrcmd_Musical_MusicalGetInfo(VM *vm, FieldScriptEnv *env) {
     case MUSICAL_INFO_TOP_KIND:
         *result = MusicalEvent_GetTopPropKind(event);
         break;
-    case MUSICAL_INFO_POS_AT_RANK:
+    case MUSICAL_INFO_POSITION_AT_RANK:
         *result = MusicalEvent_GetPosAtRank(event, arg);
         break;
     case MUSICAL_INFO_BEST_PROP_KIND:
@@ -342,7 +342,7 @@ BOOL Scrcmd_Musical_MusicalGetInfo(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Musical_MusicalGetAudienceGift(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Musical_MusicalGetAudienceGift(VM *vm, FieldScriptEnv *env) {
     u16 arg = ScriptReadAny(vm, env);
     u8 kind = VM_Read8(vm);
     u16 *result = ScriptReadVar(vm, env);
@@ -387,14 +387,14 @@ BOOL Scrcmd_Musical_MusicalGetAudienceGift(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Musical_MusicalAddProp(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Musical_MusicalAddProp(VM *vm, FieldScriptEnv *env) {
     u16 prop = ScriptReadAny(vm, env);
 
     MusicalSave_AddProp(getMusicalInfoBlkAddress(FieldScriptEnv_GetGameData(env)), prop);
     return FALSE;
 }
 
-BOOL Scrcmd_Musical_WordSetMusicalInfo(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Musical_WordSetMusicalInfo(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     HeapID heapId = FieldScriptEnv_GetHeapID(env);
@@ -456,7 +456,7 @@ BOOL Scrcmd_Musical_WordSetMusicalInfo(VM *vm, FieldScriptEnv *env) {
     case MUSICAL_WORD_OWNER_NAME:
         MusicalEvent_WordSetOwnerName(GameData_GetMusicalCommWork(gameData)->event, arg, wordSet, wordIndex);
         break;
-    case MUSICAL_WORD_POKE_NAME:
+    case MUSICAL_WORD_POKEMON_NAME:
         MusicalEvent_WordSetPokeName(GameData_GetMusicalCommWork(gameData)->event, arg, wordSet, wordIndex);
         break;
     case MUSICAL_WORD_RANKING:
@@ -508,29 +508,29 @@ BOOL Scrcmd_Musical_WordSetMusicalInfo(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Musical_MusicalClearAudienceGift(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Musical_MusicalClearAudienceGift(VM *vm, FieldScriptEnv *env) {
     u16 index = ScriptReadAny(vm, env);
 
     MusicalSave_GetAudienceGift(getMusicalInfoBlkAddress(FieldScriptEnv_GetGameData(env)), index)->hasProp = 0;
     return FALSE;
 }
 
-BOOL Scrcmd_Musical_MusicalSelectPoke(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Musical_MusicalSelectPokemon(VM *vm, FieldScriptEnv *env) {
     u16 *picked = ScriptReadVar(vm, env);
     u16 *index = ScriptReadVar(vm, env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
-    PokeSelectArgs args;
+    PokemonSelectArgs args;
 
-    MI_CpuFill8(&args, 0, sizeof(PokeSelectArgs));
+    MI_CpuFill8(&args, 0, sizeof(PokemonSelectArgs));
     args.picked = picked;
     args.index = index;
-    ScriptWork_CallEvent(
-        work, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_POKE_STATUS, EventMusicalPokeSelect_Create, &args));
+    ScriptWork_CallEvent(work, GameEvent_CreateOverlayDelegate(gsys, OVERLAY_EVENT_POKEMON_STATUS,
+                                                               EventMusicalPokemonSelect_Create, &args));
     return TRUE;
 }
 
-BOOL Scrcmd_Musical_MusicalComm(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Musical_MusicalComm(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
@@ -669,7 +669,7 @@ BOOL Scrcmd_Musical_MusicalComm(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Musical_MusicalIsPropOwned(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Musical_MusicalIsPropOwned(VM *vm, FieldScriptEnv *env) {
     u16 prop = ScriptReadAny(vm, env);
     u16 *result = ScriptReadVar(vm, env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
@@ -678,7 +678,7 @@ BOOL Scrcmd_Musical_MusicalIsPropOwned(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Musical_MusicalGetOwnedPropCount(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Musical_MusicalGetOwnedPropCount(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     MusicalSave *save = getMusicalInfoBlkAddress(gameData);
@@ -974,7 +974,7 @@ BOOL ScriptNative_MusicalPokesRecvWait(VM *vm, void *arg) {
 }
 
 // The items sent from the Dream World
-BOOL Scrcmd_Musical_DreamWorldItems(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Musical_DreamWorldItems(VM *vm, FieldScriptEnv *env) {
     u16 kind = ScriptReadAny(vm, env);
     u16 *result = ScriptReadVar(vm, env);
     HeapID heapId = FieldScriptEnv_GetHeapID(env);

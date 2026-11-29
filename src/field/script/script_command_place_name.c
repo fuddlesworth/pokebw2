@@ -8,10 +8,10 @@
 #include "system/game/game_system.h"
 #include "system/game/game_vm.h"
 
-BOOL Scrcmd_PlaceName_CallPlaceNameDisp(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_PlaceName_CallPlaceNameDisplay(VM *vm, FieldScriptEnv *env) {
     Field *field = GSYS_GetField(FieldScriptEnv_GetGameSystem(env));
     PlaceName *placeName = Field_GetPlaceName(field);
 
-    BeginForcePlaceNameDisp(placeName, Field_GetPlayerStateZoneID(field));
+    BeginForcePlaceNameDisplay(placeName, Field_GetPlayerStateZoneID(field));
     return FALSE;
 }

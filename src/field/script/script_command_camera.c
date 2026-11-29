@@ -26,7 +26,7 @@ static GameEventReturnCode EventWaitCameraSetEvCamera_Callback(GameEvent *event,
 static GameEventReturnCode EventFieldCameraWait_Callback(GameEvent *event, u32 *state, void *data);
 
 static void CloseEventCamera(Field *field, FieldCamera *camera) {
-    FieldCameraAnm_EVCameraEnd(camera);
+    FieldCameraAnim_EVCameraEnd(camera);
     if (FieldCamera_SupportsDelay(camera)) {
         FieldCamera_EnableDelay(camera);
     }
@@ -43,7 +43,7 @@ BOOL FieldScriptSubEventFinish_EvCamera(FinishScriptSubEventsWork *work, u32 *st
     return TRUE;
 }
 
-BOOL Scrcmd_Camera_EvCameraInit(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Camera_EvCameraInit(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     Field *field = GSYS_GetField(gsys);
     FieldCamera *camera = Field_GetCameraSystem(field);
@@ -63,24 +63,24 @@ BOOL Scrcmd_Camera_EvCameraInit(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Camera_EvCameraEnd(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Camera_EvCameraEnd(VM *vm, FieldScriptEnv *env) {
     Field *field = GSYS_GetField(FieldScriptEnv_GetGameSystem(env));
 
     CloseEventCamera(field, Field_GetCameraSystem(field));
     return FALSE;
 }
 
-BOOL Scrcmd_Camera_EvCameraUnbind(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Camera_EvCameraUnbind(VM *vm, FieldScriptEnv *env) {
     FieldCamera_ClearBind(Field_GetCameraSystem(GSYS_GetField(FieldScriptEnv_GetGameSystem(env))));
     return FALSE;
 }
 
-BOOL Scrcmd_Camera_EvCameraRebind(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Camera_EvCameraRebind(VM *vm, FieldScriptEnv *env) {
     FieldCamera_ResetBind(Field_GetCameraSystem(GSYS_GetField(FieldScriptEnv_GetGameSystem(env))));
     return FALSE;
 }
 
-BOOL Scrcmd_Camera_EvCameraMoveTo(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Camera_EvCameraMoveTo(VM *vm, FieldScriptEnv *env) {
     FieldEvCameraAnimationSetup setup;
     FieldCamera *camera = Field_GetCameraSystem(GSYS_GetField(FieldScriptEnv_GetGameSystem(env)));
 
@@ -95,12 +95,12 @@ BOOL Scrcmd_Camera_EvCameraMoveTo(VM *vm, FieldScriptEnv *env) {
     setup.flags.animateYaw = TRUE;
     setup.flags.animateTargetDistance = TRUE;
     setup.flags.animateFOV = FALSE;
-    setup.flags.animateTargetPos = TRUE;
-    FieldCameraAnm_SetAnimation(camera, &setup, VM_Read16(vm));
+    setup.flags.animateTargetPosition = TRUE;
+    FieldCameraAnim_SetAnimation(camera, &setup, VM_Read16(vm));
     return FALSE;
 }
 
-BOOL Scrcmd_Camera_EvCameraMoveToCommon(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Camera_EvCameraMoveToCommon(VM *vm, FieldScriptEnv *env) {
     FieldEvCameraAnimationSetup setup;
     EvCameraMoveData data;
     FieldCamera *camera = Field_GetCameraSystem(GSYS_GetField(FieldScriptEnv_GetGameSystem(env)));
@@ -113,11 +113,11 @@ BOOL Scrcmd_Camera_EvCameraMoveToCommon(VM *vm, FieldScriptEnv *env) {
     setup.targetCoords.distance = data.distance;
     setup.targetCoords.targetPos = data.targetPos;
     setup.flags = data.flags;
-    FieldCameraAnm_SetAnimation(camera, &setup, frames);
+    FieldCameraAnim_SetAnimation(camera, &setup, frames);
     return FALSE;
 }
 
-BOOL Scrcmd_Camera_EvCameraReturn(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Camera_EvCameraReturn(VM *vm, FieldScriptEnv *env) {
     FieldEvCameraAnimationFlags flags;
     FieldCamera *camera = Field_GetCameraSystem(GSYS_GetField(FieldScriptEnv_GetGameSystem(env)));
     u16 frames = VM_Read16(vm);
@@ -127,19 +127,19 @@ BOOL Scrcmd_Camera_EvCameraReturn(VM *vm, FieldScriptEnv *env) {
     flags.animateYaw = TRUE;
     flags.animateTargetDistance = TRUE;
     flags.animateFOV = TRUE;
-    flags.animateTargetPos = TRUE;
-    FieldCameraAnm_SetReturnAnimation(camera, &flags, frames);
+    flags.animateTargetPosition = TRUE;
+    FieldCameraAnim_SetReturnAnimation(camera, &flags, frames);
     return FALSE;
 }
 
-BOOL Scrcmd_Camera_EvCameraMoveToDefault(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Camera_EvCameraMoveToDefault(VM *vm, FieldScriptEnv *env) {
     FieldCamera *camera = Field_GetCameraSystem(GSYS_GetField(FieldScriptEnv_GetGameSystem(env)));
 
-    FieldCameraAnm_SetLoadDefaultsAnimation(camera, VM_Read16(vm));
+    FieldCameraAnim_SetLoadDefaultsAnimation(camera, VM_Read16(vm));
     return FALSE;
 }
 
-BOOL Scrcmd_Camera_EvCameraWait(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Camera_EvCameraWait(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
 
     ScriptWork_CallEvent(work,
@@ -147,7 +147,7 @@ BOOL Scrcmd_Camera_EvCameraWait(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Camera_EvCameraShake(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Camera_EvCameraShake(VM *vm, FieldScriptEnv *env) {
     FieldCameraShakeSetup shake;
     u16 amplitudeX = ScriptReadAny(vm, env);
     u16 amplitudeY = ScriptReadAny(vm, env);

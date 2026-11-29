@@ -72,10 +72,10 @@ void PokedexSearchBmp_Update(PokedexSearchWork *wk) {
 }
 
 static void PokedexSearchBmp_Print(PokedexSearchWork *wk, u32 window, u32 msg, u32 x, u32 y, u16 color, u32 align) {
-    StrBuf *strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData, msg);
+    StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, msg);
 
-    PrintStrAligned(&wk->windows[window], wk->printQueue, x, y, strbuf, wk->font, color, align);
-    GFL_StrBufFree(strbuf);
+    PrintStrAligned(&wk->windows[window], wk->printQueue, x, y, stringBuffer, wk->font, color, align);
+    GFL_StrBufFree(stringBuffer);
 }
 
 static void PokedexSearchBmp_PutWindow(PrintWindow *window) {
@@ -140,27 +140,29 @@ void PokedexSearchBmp_PutMain(PokedexSearchWork *wk) {
                                PRINT_ALIGN_CENTER);
     } else {
         // Two types, on either side of a separator
-        StrBuf *strbuf;
+        StrBuf *stringBuffer;
         u8 width;
         u8 x;
 
-        strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexSearchMain_Text_Empty_10);
-        PrintStrAligned(&wk->windows[POKEDEX_SEARCH_WIN_TYPE], wk->printQueue, 66, 4, strbuf, wk->font, COLOR_WHITE,
-                        PRINT_ALIGN_CENTER);
-        width = GFL_FontGetBlockWidth(strbuf, wk->font, 0);
-        GFL_StrBufFree(strbuf);
+        stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexSearchMain_Text_Empty_10);
+        PrintStrAligned(&wk->windows[POKEDEX_SEARCH_WIN_TYPE], wk->printQueue, 66, 4, stringBuffer, wk->font,
+                        COLOR_WHITE, PRINT_ALIGN_CENTER);
+        width = GFL_FontGetBlockWidth(stringBuffer, wk->font, 0);
+        GFL_StrBufFree(stringBuffer);
         x = 64 - (u8)(width / 2);
 
-        strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexSearchMain_GetTypeMsg(wk, wk->param->criteria->type1));
-        PrintStrAligned(&wk->windows[POKEDEX_SEARCH_WIN_TYPE], wk->printQueue, x + 2, 4, strbuf, wk->font, COLOR_WHITE,
-                        PRINT_ALIGN_RIGHT);
-        GFL_StrBufFree(strbuf);
+        stringBuffer =
+            GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexSearchMain_GetTypeMsg(wk, wk->param->criteria->type1));
+        PrintStrAligned(&wk->windows[POKEDEX_SEARCH_WIN_TYPE], wk->printQueue, x + 2, 4, stringBuffer, wk->font,
+                        COLOR_WHITE, PRINT_ALIGN_RIGHT);
+        GFL_StrBufFree(stringBuffer);
         x += width;
 
-        strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexSearchMain_GetTypeMsg(wk, wk->param->criteria->type2));
-        PrintStrAligned(&wk->windows[POKEDEX_SEARCH_WIN_TYPE], wk->printQueue, x + 2, 4, strbuf, wk->font, COLOR_WHITE,
-                        PRINT_ALIGN_LEFT);
-        GFL_StrBufFree(strbuf);
+        stringBuffer =
+            GFL_MsgDataLoadStrbufNew(wk->msgData, PokedexSearchMain_GetTypeMsg(wk, wk->param->criteria->type2));
+        PrintStrAligned(&wk->windows[POKEDEX_SEARCH_WIN_TYPE], wk->printQueue, x + 2, 4, stringBuffer, wk->font,
+                        COLOR_WHITE, PRINT_ALIGN_LEFT);
+        GFL_StrBufFree(stringBuffer);
     }
     PokedexSearchBmp_PutWindow(&wk->windows[POKEDEX_SEARCH_WIN_TYPE]);
 
@@ -307,10 +309,10 @@ void PokedexSearchBmp_PutShape(PokedexSearchWork *wk) {
     PokedexSearchBmp_PutWindow(&wk->windows[POKEDEX_SEARCH_WIN_TOP_LABEL]);
 }
 
-void PokedexSearchBmp_PrintItem(PokedexSearchWork *wk, PrintWindow *window, StrBuf *strbuf) {
+void PokedexSearchBmp_PrintItem(PokedexSearchWork *wk, PrintWindow *window, StrBuf *stringBuffer) {
     PrintQueue *queue = FrameList_GetPrintQueue(wk->frameList);
 
-    PrintStrAligned(window, queue, BmpWin_GetSizeX(window->window) * 8 / 2, 4, strbuf, wk->font, COLOR_ITEM,
+    PrintStrAligned(window, queue, BmpWin_GetSizeX(window->window) * 8 / 2, 4, stringBuffer, wk->font, COLOR_ITEM,
                     PRINT_ALIGN_CENTER);
 }
 

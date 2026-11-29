@@ -2730,7 +2730,7 @@
             "params": [ 6568, 917504, 1081344, 1081344, 0, 0, 0, 0 ]
         },
         {
-            "function": "RailCameraFuncSetStaticPYDist",
+            "function": "RailCameraFunctionSetStaticPYDistance",
             "params": [ 6568, 0, 917504, 0, 0, 0, 0, 0 ]
         },
         {

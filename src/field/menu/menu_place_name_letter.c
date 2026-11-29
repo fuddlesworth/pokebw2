@@ -379,13 +379,13 @@ static u32 PlaceNameText_Print(PlaceNameLetter *letter, PlaceNameTextWork *wk, s
 static void PlaceNameAnim_Init(Anim *anim, const AnimSpec *spec);
 static void PlaceNameAnim_Update(Anim *anim);
 static BOOL PlaceNameAnim_IsDone(Anim *anim);
-static void PlaceNameAnim_GetPos(Anim *anim, ClActorPos *pos);
+static void PlaceNameAnim_GetPosition(Anim *anim, ClActorPos *pos);
 static void PlaceNameMover_Init(Mover *mover, const MoveSpec *spec);
 static void PlaceNameMover_Update(Mover *mover);
 static BOOL PlaceNameMover_IsDone(Mover *mover);
-static void PlaceNameMover_GetPos(Mover *mover, ClActorPos *pos);
-static void PlaceNameText_SetPos(PlaceNameLetter *letter, PlaceNameTextWork *wk, const ClActorPos *pos);
-static void PlaceNameFrame_SetPos(PlaceNameLetter *letter, PlaceNameFrameWork *wk, const ClActorPos *pos);
+static void PlaceNameMover_GetPosition(Mover *mover, ClActorPos *pos);
+static void PlaceNameText_SetPosition(PlaceNameLetter *letter, PlaceNameTextWork *wk, const ClActorPos *pos);
+static void PlaceNameFrame_SetPosition(PlaceNameLetter *letter, PlaceNameFrameWork *wk, const ClActorPos *pos);
 
 static u32 PlaceNameText_SlideIn(PlaceNameLetter *letter, PlaceNameTextWork *wk, s32 *step) {
     // The slide in as a plain move, on the path of PLACE_NAME_LETTER_TEXT_ANIM_IN's. Nothing reads it, so which
@@ -417,8 +417,8 @@ static u32 PlaceNameText_SlideIn(PlaceNameLetter *letter, PlaceNameTextWork *wk,
     case PLACE_NAME_LETTER_SLIDE_DONE:
         return FALSE;
     }
-    PlaceNameAnim_GetPos(&wk->anim, &wk->pos);
-    PlaceNameText_SetPos(letter, wk, &wk->pos);
+    PlaceNameAnim_GetPosition(&wk->anim, &wk->pos);
+    PlaceNameText_SetPosition(letter, wk, &wk->pos);
     return TRUE;
 }
 
@@ -447,8 +447,8 @@ static u32 PlaceNameText_SlideOut(PlaceNameLetter *letter, PlaceNameTextWork *wk
     case PLACE_NAME_LETTER_SLIDE_DONE:
         return FALSE;
     }
-    PlaceNameMover_GetPos(&wk->mover, &wk->pos);
-    PlaceNameText_SetPos(letter, wk, &wk->pos);
+    PlaceNameMover_GetPosition(&wk->mover, &wk->pos);
+    PlaceNameText_SetPosition(letter, wk, &wk->pos);
     return TRUE;
 }
 
@@ -459,22 +459,22 @@ static u32 PlaceNameText_Hide(PlaceNameLetter *letter, PlaceNameTextWork *wk, s3
     return FALSE;
 }
 
-static void PlaceNameText_SetPos(PlaceNameLetter *letter, PlaceNameTextWork *wk, const ClActorPos *pos) {
-    ClActorPos letterPos;
-    ClActorPos oamPos;
+static void PlaceNameText_SetPosition(PlaceNameLetter *letter, PlaceNameTextWork *wk, const ClActorPos *pos) {
+    ClActorPos letterPosition;
+    ClActorPos oamPosition;
     ClActorPos actorPos;
-    letterPos = PLACE_NAME_LETTER_POSITIONS[4];
-    oamPos = PLACE_NAME_LETTER_POSITIONS[2];
+    letterPosition = PLACE_NAME_LETTER_POSITIONS[4];
+    oamPosition = PLACE_NAME_LETTER_POSITIONS[2];
     actorPos = PLACE_NAME_LETTER_POSITIONS[0];
-    letterPos.x += pos->x;
-    letterPos.y += pos->y;
-    ClActor_SetSurfacePos(letter->actor, &letterPos, letter->bgPriority);
+    letterPosition.x += pos->x;
+    letterPosition.y += pos->y;
+    ClActor_SetSurfacePos(letter->actor, &letterPosition, letter->bgPriority);
     actorPos.x += pos->x;
     actorPos.y += pos->y;
     ClActor_SetSurfacePos(wk->actor, &actorPos, letter->bgPriority);
-    oamPos.x += pos->x;
-    oamPos.y += pos->y;
-    BmpOam_ActorSetPos(wk->oamActor, oamPos.x, oamPos.y);
+    oamPosition.x += pos->x;
+    oamPosition.y += pos->y;
+    BmpOam_ActorSetPos(wk->oamActor, oamPosition.x, oamPosition.y);
 }
 
 static void PlaceNameFrame_Init(PlaceNameLetter *letter, void *work, const void *arg) {
@@ -555,8 +555,8 @@ static u32 PlaceNameFrame_SlideIn(PlaceNameLetter *letter, PlaceNameFrameWork *w
     case PLACE_NAME_LETTER_SLIDE_DONE:
         return FALSE;
     }
-    PlaceNameAnim_GetPos(&wk->anim, &wk->pos);
-    PlaceNameFrame_SetPos(letter, wk, &wk->pos);
+    PlaceNameAnim_GetPosition(&wk->anim, &wk->pos);
+    PlaceNameFrame_SetPosition(letter, wk, &wk->pos);
     return TRUE;
 }
 
@@ -584,8 +584,8 @@ static u32 PlaceNameFrame_SlideOut(PlaceNameLetter *letter, PlaceNameFrameWork *
     case PLACE_NAME_LETTER_SLIDE_DONE:
         return FALSE;
     }
-    PlaceNameMover_GetPos(&wk->mover, &wk->pos);
-    PlaceNameFrame_SetPos(letter, wk, &wk->pos);
+    PlaceNameMover_GetPosition(&wk->mover, &wk->pos);
+    PlaceNameFrame_SetPosition(letter, wk, &wk->pos);
     return TRUE;
 }
 
@@ -595,15 +595,15 @@ static u32 PlaceNameFrame_Hide(PlaceNameLetter *letter, PlaceNameFrameWork *wk, 
     return FALSE;
 }
 
-static void PlaceNameFrame_SetPos(PlaceNameLetter *letter, PlaceNameFrameWork *wk, const ClActorPos *pos) {
-    ClActorPos letterPos;
+static void PlaceNameFrame_SetPosition(PlaceNameLetter *letter, PlaceNameFrameWork *wk, const ClActorPos *pos) {
+    ClActorPos letterPosition;
     ClActorPos actorPos;
 
-    letterPos = PLACE_NAME_LETTER_POSITIONS[1];
+    letterPosition = PLACE_NAME_LETTER_POSITIONS[1];
     actorPos = PLACE_NAME_LETTER_POSITIONS[3];
-    letterPos.x += pos->x;
-    letterPos.y += pos->y;
-    ClActor_SetSurfacePos(letter->actor, &letterPos, letter->bgPriority);
+    letterPosition.x += pos->x;
+    letterPosition.y += pos->y;
+    ClActor_SetSurfacePos(letter->actor, &letterPosition, letter->bgPriority);
     actorPos.x += pos->x;
     actorPos.y += pos->y;
     ClActor_SetSurfacePos(wk->actor, &actorPos, letter->bgPriority);
@@ -640,7 +640,7 @@ static BOOL PlaceNameMover_IsDone(Mover *mover) {
     return FALSE;
 }
 
-static void PlaceNameMover_GetPos(Mover *mover, ClActorPos *pos) {
+static void PlaceNameMover_GetPosition(Mover *mover, ClActorPos *pos) {
     pos->x = mover->x;
     pos->y = mover->y;
 }
@@ -682,7 +682,7 @@ static BOOL PlaceNameSwing_IsDone(Swing *swing) {
     return FALSE;
 }
 
-static void PlaceNameSwing_GetPos(const Swing *swing, ClActorPos *pos) {
+static void PlaceNameSwing_GetPosition(const Swing *swing, ClActorPos *pos) {
     pos->x = swing->spec.baseX + (swing->spec.ampX * swing->sin >> 12);
     pos->y = swing->spec.baseY + (swing->spec.ampY * swing->sin >> 12);
 }
@@ -738,14 +738,14 @@ static BOOL PlaceNameAnim_IsDone(Anim *anim) {
     return anim->done;
 }
 
-static void PlaceNameAnim_GetPos(Anim *anim, ClActorPos *pos) {
+static void PlaceNameAnim_GetPosition(Anim *anim, ClActorPos *pos) {
     switch (anim->stage) {
     case PLACE_NAME_ANIM_STAGE_MOVE:
-        PlaceNameMover_GetPos(&anim->mover, pos);
+        PlaceNameMover_GetPosition(&anim->mover, pos);
         break;
     case PLACE_NAME_ANIM_STAGE_SWING:
     default:
-        PlaceNameSwing_GetPos(&anim->swing, pos);
+        PlaceNameSwing_GetPosition(&anim->swing, pos);
         break;
     }
 }

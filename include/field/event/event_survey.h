@@ -30,7 +30,7 @@ struct SurveyTextWork {
     GameSystem *gameSystem;
     GameData *gameData;
     Field *field;
-    FieldMsgBG *msgBGSys;
+    FieldMsgBG *messageBGSystem;
     MoneyWin *window;
     MsgData *message;
     WordSet *wordSet;

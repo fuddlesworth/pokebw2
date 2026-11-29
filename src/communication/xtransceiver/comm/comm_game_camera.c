@@ -115,7 +115,7 @@ typedef struct {
     PrintQueue *printQueue;
     BmpWin *window;
     WordSet *wordSet;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     StrBuf *expanded;
     u16 color;
 } CtvtGameCamMsgWin;
@@ -445,7 +445,7 @@ static void CtvtGameCamMsgWin_Init(CtvtGameCamMsgWin *win, Font *font, MsgData *
     win->wordSet = wordSet;
     win->msgData = msgData;
     win->printQueue = printQueue;
-    win->strbuf = GFL_StrBufCreate(109, heapId);
+    win->stringBuffer = GFL_StrBufCreate(109, heapId);
     win->expanded = GFL_StrBufCreate(109, heapId);
     win->window = BmpWin_CreateDynamic(1, 1, 19, 30, 4, 15, TRUE);
     BmpWin_DrawFrame(win->window, 2, 1, 14);
@@ -458,7 +458,7 @@ static void CtvtGameCamMsgWin_Init(CtvtGameCamMsgWin *win, Font *font, MsgData *
 static void CtvtGameCamMsgWin_Free(CtvtGameCamMsgWin *win) {
     BmpWin_Free(win->window);
     GFL_StrBufFree(win->expanded);
-    GFL_StrBufFree(win->strbuf);
+    GFL_StrBufFree(win->stringBuffer);
     MI_CpuFill8(win, 0, sizeof(CtvtGameCamMsgWin));
 }
 
@@ -492,13 +492,13 @@ static void CtvtGameCamMsg_Free(CtvtGameCamMsg *msg) {
 
 static void CtvtGameCamMsg_Print(CtvtGameCamMsg *msg, CtvtGameCamMsgWin *win, CtvtGameCamSeqFunc next, u32 msgId,
                                  HeapID heapId) {
-    GFL_MsgDataLoadStrbuf(win->msgData, msgId, win->strbuf);
+    GFL_MsgDataLoadStrbuf(win->msgData, msgId, win->stringBuffer);
     if (msg->stream != NULL) {
         PrintStream_Delete(msg->stream);
     }
     GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
     BmpWin_FlushChar(win->window);
-    msg->stream = PrintStream_Create(win->window, 0, 0, win->strbuf, win->font, TextSpeed_GetCurrentWait(),
+    msg->stream = PrintStream_Create(win->window, 0, 0, win->stringBuffer, win->font, TextSpeed_GetCurrentWait(),
                                      msg->tcbManager, 2, heapId, win->color);
     BmpWin_FlushMap(win->window);
     GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(win->window));
@@ -510,9 +510,9 @@ static void CtvtGameCamMsg_Print(CtvtGameCamMsg *msg, CtvtGameCamMsgWin *win, Ct
 
 static void CtvtGameCamMsg_PrintNumber(CtvtGameCamMsg *msg, CtvtGameCamMsgWin *win, CtvtGameCamSeqFunc next, u8 number,
                                        u32 msgId, HeapID heapId) {
-    GFL_MsgDataLoadStrbuf(win->msgData, msgId, win->strbuf);
+    GFL_MsgDataLoadStrbuf(win->msgData, msgId, win->stringBuffer);
     WordSetNumber(win->wordSet, 0, number, 1, 1, TRUE);
-    GFL_WordSetFormatStrbuf(win->wordSet, win->expanded, win->strbuf);
+    GFL_WordSetFormatStrbuf(win->wordSet, win->expanded, win->stringBuffer);
     if (msg->stream != NULL) {
         PrintStream_Delete(msg->stream);
     }

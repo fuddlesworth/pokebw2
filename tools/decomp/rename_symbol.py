@@ -5,7 +5,7 @@ Each rename is recorded in config/names.txt by module and address in the primary
 symbol of every other version through the version maps. `--apply` renames every symbol listed in names.txt, which
 regenerate_configs.py runs after importing names from swan.
 
-    rename_symbol.py func_ov035_0217ed70 ElScoreboard_Create
+    rename_symbol.py func_ov035_0217ed70 ElectronicScoreboard_Create
     rename_symbol.py sButtonAnims sTDownloadButtonAnims --module overlays/ov326   # a name several symbols share
     rename_symbol.py --file renames.txt
 

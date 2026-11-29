@@ -35,22 +35,22 @@ typedef struct {
     u32 actorIndex;
 } ShadowTask;
 
-static void FldeffShadow_CreateSlot(FieldEffectShadow *shadow);
-static void FldeffShadow_DeleteSlot(FieldEffectShadow *shadow);
-static void FldeffShadow_Init(FieldEffectTask *task, void *work);
-static void FldeffShadow_Exit(FieldEffectTask *task, void *work);
-static void FldeffShadow_Update(FieldEffectTask *task, void *work);
-static void FldeffShadow_Draw(FieldEffectTask *task, void *work);
+static void FieldEffectShadow_CreateSlot(FieldEffectShadow *shadow);
+static void FieldEffectShadow_DeleteSlot(FieldEffectShadow *shadow);
+static void FieldEffectShadow_Init(FieldEffectTask *task, void *work);
+static void FieldEffectShadow_Exit(FieldEffectTask *task, void *work);
+static void FieldEffectShadow_Update(FieldEffectTask *task, void *work);
+static void FieldEffectShadow_Draw(FieldEffectTask *task, void *work);
 
 static const VecFx32 SHADOW_SCALE = { FX32_ONE, FX32_ONE, FX32_CONST(0.75) };
 
 // clang-format off
 static const FieldEffectTaskVTable SHADOW_TASK_VTABLE = {
     sizeof(ShadowTask),
-    FldeffShadow_Init,
-    FldeffShadow_Exit,
-    FldeffShadow_Update,
-    FldeffShadow_Draw,
+    FieldEffectShadow_Init,
+    FieldEffectShadow_Exit,
+    FieldEffectShadow_Update,
+    FieldEffectShadow_Draw,
 };
 
 // clang-format on
@@ -65,16 +65,16 @@ void *FieldEffect_Shadow_Create(FieldEffects *effects, HeapID heapId) {
     shadow->billboardActor = Field_GetEffectBillboardActor(field);
     shadow->scene = BillboardActorSys_GetScene(shadow->billboardActor);
     shadow->postFx = Field_GetColorPostFX(field);
-    FldeffShadow_CreateSlot(shadow);
+    FieldEffectShadow_CreateSlot(shadow);
     return shadow;
 }
 
 void FieldEffect_Shadow_Free(FieldEffects *effects, void *data) {
-    FldeffShadow_DeleteSlot(data);
+    FieldEffectShadow_DeleteSlot(data);
     GFL_HeapFree(data);
 }
 
-static void FldeffShadow_CreateSlot(FieldEffectShadow *shadow) {
+static void FieldEffectShadow_CreateSlot(FieldEffectShadow *shadow) {
     BillboardActorMatRequest request;
     G3DResource *texture = GFL_G3DSysReadArcToolResource(FieldEffects_GetArc(shadow->effects), 47);
 
@@ -88,20 +88,20 @@ static void FldeffShadow_CreateSlot(FieldEffectShadow *shadow) {
     shadow->matIndex = BillboardActorSys_ExecMatLoadRequests(shadow->billboardActor, &request, 1);
 }
 
-static void FldeffShadow_DeleteSlot(FieldEffectShadow *shadow) {
+static void FieldEffectShadow_DeleteSlot(FieldEffectShadow *shadow) {
     BillboardActorSys_FreeMaterials(shadow->billboardActor, shadow->matIndex, 1);
 }
 
 // Give the actor a shadow
-void FldeffShadow_Start(FieldActor *actor, FieldEffects *effects) {
+void FieldEffectShadow_Start(FieldActor *actor, FieldEffects *effects) {
     ShadowTaskParams params;
 
-    params.shadow = FieldEffects_GetHandleData(effects, FLDEFF_SHADOW);
+    params.shadow = FieldEffects_GetHandleData(effects, FIELD_EFFECT_SHADOW);
     params.actor = actor;
     FieldEffects_TCBCreate(effects, &SHADOW_TASK_VTABLE, NULL, 0, &params, 0);
 }
 
-static void FldeffShadow_Init(FieldEffectTask *task, void *work) {
+static void FieldEffectShadow_Init(FieldEffectTask *task, void *work) {
     ShadowTask *shadowTask = work;
     const ShadowTaskParams *params = FieldEffects_GetObjectParam(task);
     BillboardActorRequest request;
@@ -109,7 +109,7 @@ static void FldeffShadow_Init(FieldEffectTask *task, void *work) {
 
     shadowTask->shadow = params->shadow;
     shadowTask->actor = params->actor;
-    FldAct_GetIdentity(params->actor, &shadowTask->identity);
+    FieldActor_GetIdentity(params->actor, &shadowTask->identity);
     request.texMat = 0;
     request.scaleX = FX32_ONE;
     request.scaleY = FX32_ONE;
@@ -130,7 +130,7 @@ static void FldeffShadow_Init(FieldEffectTask *task, void *work) {
     FieldEffects_UpdateObject(task);
 }
 
-static void FldeffShadow_Exit(FieldEffectTask *task, void *work) {
+static void FieldEffectShadow_Exit(FieldEffectTask *task, void *work) {
     ShadowTask *shadowTask = work;
 
     if (shadowTask->actorIndex != BILLBOARD_ACTOR_NONE) {
@@ -139,14 +139,14 @@ static void FldeffShadow_Exit(FieldEffectTask *task, void *work) {
 }
 
 // End with the actor; hide while the actor is hidden or its shadow is
-static void FldeffShadow_Update(FieldEffectTask *task, void *work) {
+static void FieldEffectShadow_Update(FieldEffectTask *task, void *work) {
     ShadowTask *shadowTask = work;
 
-    if (!FldAct_CheckIdentity(shadowTask->actor, &shadowTask->identity)) {
+    if (!FieldActor_CheckIdentity(shadowTask->actor, &shadowTask->identity)) {
         FieldEffects_DeleteObject(task);
         return;
     }
-    if (!FldActSys_AreShadowsEnabled(GetActorMModelSystem(shadowTask->actor))) {
+    if (!FieldActorSystem_AreShadowsEnabled(GetActorMModelSystem(shadowTask->actor))) {
         FieldEffects_DeleteObject(task);
         return;
     }
@@ -159,7 +159,7 @@ static void FldeffShadow_Update(FieldEffectTask *task, void *work) {
 }
 
 // Follow the actor, a little above its feet
-static void FldeffShadow_Draw(FieldEffectTask *task, void *work) {
+static void FieldEffectShadow_Draw(FieldEffectTask *task, void *work) {
     VecFx32 pos;
     VecFx32 offset;
     BOOL visible;
@@ -170,11 +170,11 @@ static void FldeffShadow_Draw(FieldEffectTask *task, void *work) {
     if (!shadowTask->hidden) {
         visible = TRUE;
         CopyActorWPos(shadowTask->actor, &pos);
-        CopyActorPosOffset(shadowTask->actor, &offset);
+        CopyActorPositionOffset(shadowTask->actor, &offset);
         VEC_Add(&pos, &offset, &pos);
         if (config->sceneNodeType == 10 || config->sceneNodeType == 11) {
             if (GetZoneIsEntreeForest(GetActorZoneID(shadowTask->actor))) {
-                CopyActorWPosOffset(shadowTask->actor, &offset);
+                CopyActorWPositionOffset(shadowTask->actor, &offset);
                 offset.y = 0;
             } else {
                 offset.x = 0;

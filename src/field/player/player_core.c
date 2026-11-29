@@ -18,14 +18,14 @@
 // The part of the field's player that grid and rail movement share: the player's actor, how it moves and which model
 // it wears, and the steps that change the model when the player starts or stops cycling, surfing or diving
 
-#define POS_TO_GRID_RAW(pos) (((pos) >> 4) / FX32_ONE)
-#define POS_TO_GRID(pos) ((s16)POS_TO_GRID_RAW(pos))
+#define POSITION_TO_GRID_RAW(pos) (((pos) >> 4) / FX32_ONE)
+#define POS_TO_GRID(pos) ((s16)POSITION_TO_GRID_RAW(pos))
 
 #define OBJ_CODE_NONE 0xffff
 #define PLAYER_ACTOR_ID 0xff
-#define SEQ_NONE 10
+#define SEQUENCE_NONE 10
 
-typedef BOOL (*ExStateChangeFunc)(FieldPlayerCore *core);
+typedef BOOL (*ExStateChangeFunction)(FieldPlayerCore *core);
 
 struct FieldPlayerCore {
     u32 unk0;
@@ -36,14 +36,14 @@ struct FieldPlayerCore {
     u32 moveStatus;
     u32 sex;
     FieldActor *actor;
-    u16 keyDirH;
-    u16 keyDirV;
-    u32 specialSeq;
+    u16 keyDirectionH;
+    u16 keyDirectionV;
+    u32 specialSequence;
     FieldEffectTask *terrainEffectTCB;
     u16 modelReadyFrames;
     // How many times the special sequence has changed the player's object code, which nothing reads
     u16 objCodeChanges;
-    s16 seqStep;
+    s16 sequenceStep;
     u16 seqDone;
 };
 
@@ -51,16 +51,16 @@ static void FieldPlayerCore_ChangeObjCode(FieldPlayerCore *core, u16 objCode);
 static void FieldPlayerCore_InitModelCore(FieldPlayerCore *core, u32 exState);
 static BOOL FieldPlayerCore_IsBaseFormeObjCode(FieldPlayerCore *core);
 static BOOL FieldPlayerCore_CheckDrawProcReady(FieldPlayerCore *core);
-static u32 GetMoveDirHByKey(u32 keys);
-static u32 GetMoveDirVByKey(u32 keys);
-static u16 FieldPlayerCore_GetMoveDirByKey_(FieldPlayerCore *core, u16 heldKeys);
-static void FieldPlayerCore_CalcSeparateKeyDirs_(FieldPlayerCore *core, u16 heldKeys);
+static u32 GetMoveDirectionHByKey(u32 keys);
+static u32 GetMoveDirectionVByKey(u32 keys);
+static u16 FieldPlayerCore_GetMoveDirectionByKey_(FieldPlayerCore *core, u16 heldKeys);
+static void FieldPlayerCore_CalculationSeparateKeyDirs_(FieldPlayerCore *core, u16 heldKeys);
 static BOOL FieldPlayerCore_CheckSpecialObjCode(FieldPlayerCore *core, u16 objCode);
-static void FieldPlayerCore_ReqSyncBGM(FieldPlayerCore *core);
-static BOOL FieldPlayerCore_ExStateChangeFunc_NONE(FieldPlayerCore *core);
-static BOOL FieldPlayerCore_ExStateChangeFunc_CYCLING(FieldPlayerCore *core);
+static void FieldPlayerCore_RequestSyncBGM(FieldPlayerCore *core);
+static BOOL FieldPlayerCore_ExStateChangeFunction_NONE(FieldPlayerCore *core);
+static BOOL FieldPlayerCore_ExStateChangeFunction_CYCLING(FieldPlayerCore *core);
 static BOOL FieldPlayerCore_FormStepCycleDone(FieldPlayerCore *core);
-static BOOL FieldPlayerCore_ExStateChangeFunc_SURF(FieldPlayerCore *core);
+static BOOL FieldPlayerCore_ExStateChangeFunction_SURF(FieldPlayerCore *core);
 static BOOL FieldPlayerCore_FormStepRestoreModel(FieldPlayerCore *core);
 static BOOL FieldPlayerCore_FormStepRestoreModelDone(FieldPlayerCore *core);
 static BOOL FieldPlayerCore_FormStepSlot4(FieldPlayerCore *core);
@@ -71,37 +71,37 @@ static BOOL FieldPlayerCore_FormStepSlot6(FieldPlayerCore *core);
 static BOOL FieldPlayerCore_FormStepSlot6Done(FieldPlayerCore *core);
 static BOOL FieldPlayerCore_FormStepSlot9(FieldPlayerCore *core);
 static BOOL FieldPlayerCore_FormStepSlot9Done(FieldPlayerCore *core);
-static BOOL FieldPlayerCore_ExStateChangeFunc_DIVE(FieldPlayerCore *core);
+static BOOL FieldPlayerCore_ExStateChangeFunction_DIVE(FieldPlayerCore *core);
 static BOOL FieldPlayerCore_FormStepSlot8(FieldPlayerCore *core);
 static BOOL FieldPlayerCore_FormStepSlot8Done(FieldPlayerCore *core);
 
 // MWCC lays these out in a different order than they are defined; this definition order gives the original layout
-static const ExStateChangeFunc PLAYER_EXSTATE_CHANGE_VTABLE_DIVE[] = { FieldPlayerCore_ExStateChangeFunc_DIVE };
-static const ExStateChangeFunc PLAYER_EXSTATE_CHANGE_VTABLE_NONE[] = { FieldPlayerCore_ExStateChangeFunc_NONE };
-static const ExStateChangeFunc PLAYER_EXSTATE_CHANGE_VTABLE_SURF[] = { FieldPlayerCore_ExStateChangeFunc_SURF };
-static const ExStateChangeFunc PLAYER_EXSTATE_CHANGE_VTABLE_SLOT9[] = { FieldPlayerCore_FormStepSlot9,
-                                                                        FieldPlayerCore_FormStepSlot9Done };
-static const ExStateChangeFunc PLAYER_EXSTATE_CHANGE_VTABLE_CYCLING[] = {
-    FieldPlayerCore_ExStateChangeFunc_CYCLING,
+static const ExStateChangeFunction PLAYER_EXSTATE_CHANGE_VTABLE_DIVE[] = { FieldPlayerCore_ExStateChangeFunction_DIVE };
+static const ExStateChangeFunction PLAYER_EXSTATE_CHANGE_VTABLE_NONE[] = { FieldPlayerCore_ExStateChangeFunction_NONE };
+static const ExStateChangeFunction PLAYER_EXSTATE_CHANGE_VTABLE_SURF[] = { FieldPlayerCore_ExStateChangeFunction_SURF };
+static const ExStateChangeFunction PLAYER_EXSTATE_CHANGE_VTABLE_SLOT9[] = { FieldPlayerCore_FormStepSlot9,
+                                                                            FieldPlayerCore_FormStepSlot9Done };
+static const ExStateChangeFunction PLAYER_EXSTATE_CHANGE_VTABLE_CYCLING[] = {
+    FieldPlayerCore_ExStateChangeFunction_CYCLING,
     FieldPlayerCore_FormStepCycleDone,
 };
-static const ExStateChangeFunc PLAYER_EXSTATE_CHANGE_VTABLE_SLOT4[] = { FieldPlayerCore_FormStepSlot4,
-                                                                        FieldPlayerCore_FormStepSlot4Done };
-static const ExStateChangeFunc PLAYER_EXSTATE_CHANGE_VTABLE_SLOT6[] = { FieldPlayerCore_FormStepSlot6,
-                                                                        FieldPlayerCore_FormStepSlot6Done };
-static const ExStateChangeFunc PLAYER_EXSTATE_CHANGE_VTABLE_RESTORE_MODEL[] = {
+static const ExStateChangeFunction PLAYER_EXSTATE_CHANGE_VTABLE_SLOT4[] = { FieldPlayerCore_FormStepSlot4,
+                                                                            FieldPlayerCore_FormStepSlot4Done };
+static const ExStateChangeFunction PLAYER_EXSTATE_CHANGE_VTABLE_SLOT6[] = { FieldPlayerCore_FormStepSlot6,
+                                                                            FieldPlayerCore_FormStepSlot6Done };
+static const ExStateChangeFunction PLAYER_EXSTATE_CHANGE_VTABLE_RESTORE_MODEL[] = {
     FieldPlayerCore_FormStepRestoreModel, FieldPlayerCore_FormStepRestoreModelDone
 };
-static const ExStateChangeFunc PLAYER_EXSTATE_CHANGE_VTABLE_SLOT8[] = { FieldPlayerCore_FormStepSlot8,
-                                                                        FieldPlayerCore_FormStepSlot8Done };
-static const ExStateChangeFunc PLAYER_EXSTATE_CHANGE_VTABLE_SLOT5[] = { FieldPlayerCore_FormStepSlot5,
-                                                                        FieldPlayerCore_FormStepSlot5Done };
+static const ExStateChangeFunction PLAYER_EXSTATE_CHANGE_VTABLE_SLOT8[] = { FieldPlayerCore_FormStepSlot8,
+                                                                            FieldPlayerCore_FormStepSlot8Done };
+static const ExStateChangeFunction PLAYER_EXSTATE_CHANGE_VTABLE_SLOT5[] = { FieldPlayerCore_FormStepSlot5,
+                                                                            FieldPlayerCore_FormStepSlot5Done };
 
 static const ZoneNPC PLAYER_NPC_TEMPLATE = {
     PLAYER_ACTOR_ID, OBJ_CODE_HERO, MOVE_CODE_NONE, ACTOR_EVENT_TYPE_NONE, 0, 0, 0, 0, 0, 0, 0xffff, 0xffff, FALSE,
 };
 
-static const ExStateChangeFunc *const PLAYER_EXSTATE_CHANGE_VTABLES[] = {
+static const ExStateChangeFunction *const PLAYER_EXSTATE_CHANGE_VTABLES[] = {
     PLAYER_EXSTATE_CHANGE_VTABLE_NONE,  PLAYER_EXSTATE_CHANGE_VTABLE_CYCLING,
     PLAYER_EXSTATE_CHANGE_VTABLE_SURF,  PLAYER_EXSTATE_CHANGE_VTABLE_RESTORE_MODEL,
     PLAYER_EXSTATE_CHANGE_VTABLE_SLOT4, PLAYER_EXSTATE_CHANGE_VTABLE_SLOT5,
@@ -113,15 +113,15 @@ FieldPlayerCore *FieldPlayerCore_Create(PlayerState *state, Field *field, const 
     FieldPlayerCore *core = GFL_HeapAllocate(heapId, sizeof(FieldPlayerCore), TRUE, "field_player_core.c", 151);
     u16 objCode;
     FieldActor *actor;
-    MMSys *mmSys;
+    MMSys *mmSystem;
 
     core->playerState = state;
     core->field = field;
     core->gameSystem = Field_GetGameSystem(field);
-    core->keyDirH = DIR_NONE;
-    core->keyDirV = DIR_NONE;
-    mmSys = Field_GetActorSystem(field);
-    core->actor = FindFieldActor(mmSys, PLAYER_ACTOR_ID);
+    core->keyDirectionH = DIR_NONE;
+    core->keyDirectionV = DIR_NONE;
+    mmSystem = Field_GetActorSystem(field);
+    core->actor = FindFieldActor(mmSystem, PLAYER_ACTOR_ID);
     core->sex = sex;
     objCode = FieldPlayerState_GetObjCode(core->playerState);
     actor = core->actor;
@@ -138,15 +138,15 @@ FieldPlayerCore *FieldPlayerCore_Create(PlayerState *state, Field *field, const 
         } else {
             npc.modelId = objCode;
         }
-        core->actor = CreateNewActorByEntityNoWKOBJCODE(mmSys, &npc, 0);
+        core->actor = CreateNewActorByEntityNoWKOBJCODE(mmSystem, &npc, 0);
     } else {
-        s32 y = POS_TO_GRID_RAW(pos->y);
-        s32 z = POS_TO_GRID_RAW(pos->z);
+        s32 y = POSITION_TO_GRID_RAW(pos->y);
+        s32 z = POSITION_TO_GRID_RAW(pos->z);
 
-        SetActorGPosX(actor, POS_TO_GRID(pos->x));
-        SetActorGPosY(actor, y);
-        SetActorGPosZ(actor, z);
-        SetActorWPosValue(actor, pos);
+        SetActorGPositionX(actor, POS_TO_GRID(pos->x));
+        SetActorGPositionY(actor, y);
+        SetActorGPositionZ(actor, z);
+        SetActorWPositionValue(actor, pos);
         if (objCode == OBJ_CODE_NONE) {
             FieldPlayerCore_InitModel(core);
         }
@@ -162,9 +162,9 @@ void FieldPlayerCore_Free(FieldPlayerCore *core) {
 void FieldPlayerCore_UpdateActionStatusObserver(FieldPlayerCore *core) {
     FieldActor *actor = core->actor;
     u32 moveStatus;
-    u32 prevObserve;
+    u32 previousObserve;
 
-    prevObserve = core->observeStatus;
+    previousObserve = core->observeStatus;
     core->observeStatus = PLAYER_OBSERVE_NONE;
     moveStatus = core->moveStatus;
     if (!IsAllActorAcmdFinished(actor)) {
@@ -172,7 +172,7 @@ void FieldPlayerCore_UpdateActionStatusObserver(FieldPlayerCore *core) {
         case PLAYER_MOVE_STATUS_NONE:
             return;
         case PLAYER_MOVE_STATUS_MOVE:
-            if (prevObserve == PLAYER_OBSERVE_NONE || prevObserve == PLAYER_OBSERVE_END) {
+            if (previousObserve == PLAYER_OBSERVE_NONE || previousObserve == PLAYER_OBSERVE_END) {
                 core->observeStatus = PLAYER_OBSERVE_START;
                 return;
             }
@@ -190,20 +190,20 @@ void FieldPlayerCore_UpdateActionStatusObserver(FieldPlayerCore *core) {
         case PLAYER_MOVE_STATUS_NONE:
             return;
         case PLAYER_MOVE_STATUS_MOVE:
-            if (prevObserve == PLAYER_OBSERVE_NONE) {
+            if (previousObserve == PLAYER_OBSERVE_NONE) {
                 return;
             }
-            if (prevObserve == PLAYER_OBSERVE_END) {
+            if (previousObserve == PLAYER_OBSERVE_END) {
                 core->observeStatus = PLAYER_OBSERVE_NONE;
                 return;
             }
             core->observeStatus = PLAYER_OBSERVE_END;
             return;
         case PLAYER_MOVE_STATUS_TURN:
-            if (prevObserve == PLAYER_OBSERVE_NONE) {
+            if (previousObserve == PLAYER_OBSERVE_NONE) {
                 return;
             }
-            if (prevObserve == PLAYER_OBSERVE_END) {
+            if (previousObserve == PLAYER_OBSERVE_END) {
                 core->observeStatus = PLAYER_OBSERVE_NONE;
                 return;
             }
@@ -215,31 +215,31 @@ void FieldPlayerCore_UpdateActionStatusObserver(FieldPlayerCore *core) {
     }
 }
 
-void FieldPlayerCore_GetWPos(FieldPlayerCore *core, VecFx32 *pos) {
+void FieldPlayerCore_GetWPosition(FieldPlayerCore *core, VecFx32 *pos) {
     CopyActorWPos(core->actor, pos);
 }
 
-void FieldPlayerCore_SetWPos(FieldPlayerCore *core, const VecFx32 *pos) {
-    s32 x = POS_TO_GRID_RAW(pos->x);
-    s32 y = POS_TO_GRID_RAW(pos->y);
-    s32 z = POS_TO_GRID_RAW(pos->z);
+void FieldPlayerCore_SetWPosition(FieldPlayerCore *core, const VecFx32 *pos) {
+    s32 x = POSITION_TO_GRID_RAW(pos->x);
+    s32 y = POSITION_TO_GRID_RAW(pos->y);
+    s32 z = POSITION_TO_GRID_RAW(pos->z);
     FieldActor *actor = core->actor;
 
-    SetActorInitialGPosX(actor, GetGPosX(actor));
-    SetActorInitialGPosY(actor, FldAct_GetGPosY(actor));
-    SetActorInitialGPosZ(actor, GetGPosZ(actor));
-    SetActorGPosX(actor, x);
-    SetActorGPosY(actor, y);
-    SetActorGPosZ(actor, z);
-    SetActorWPosValue(actor, pos);
+    SetActorInitialGPositionX(actor, GetGPosX(actor));
+    SetActorInitialGPositionY(actor, FieldActor_GetGPositionY(actor));
+    SetActorInitialGPositionZ(actor, GetGPosZ(actor));
+    SetActorGPositionX(actor, x);
+    SetActorGPositionY(actor, y);
+    SetActorGPositionZ(actor, z);
+    SetActorWPositionValue(actor, pos);
 }
 
-u16 FieldPlayerCore_GetFaceDir(FieldPlayerCore *core) {
+u16 FieldPlayerCore_GetFaceDirection(FieldPlayerCore *core) {
     return GetActorFaceDir(core->actor);
 }
 
 void FieldPlayerCore_SetDirection(FieldPlayerCore *core, u16 dir) {
-    CheckSetActorFaceDir(core->actor, dir);
+    CheckSetActorFaceDirection(core->actor, dir);
 }
 
 void FieldPlayerCore_ForceObjCode(FieldPlayerCore *core, u16 objCode) {
@@ -311,7 +311,7 @@ void FieldPlayerCore_SetFormSlotModel(FieldPlayerCore *core, u32 forme) {
 }
 
 BOOL FieldPlayerCore_WaitModelReady(FieldPlayerCore *core) {
-    if (FldAct_GetBillboardActorIdx(FieldPlayerCore_GetActor(core), 0) != BILLBOARD_ACTOR_NONE) {
+    if (FieldActor_GetBillboardActorIdx(FieldPlayerCore_GetActor(core), 0) != BILLBOARD_ACTOR_NONE) {
         if (core->modelReadyFrames == 1) {
             return TRUE;
         }
@@ -331,36 +331,37 @@ u32 FieldPlayerCore_CheckFormModel(FieldPlayerCore *core) {
     return TRUE;
 }
 
-BOOL FieldPlayerCore_CheckAnimePaused(FieldPlayerCore *core) {
-    BillboardActorSystem *billboardActorSys =
-        FieldBillboardActor_GetBillboardActorSys(FldActSys_GetFieldBillboardActor(GetActorMModelSystem(core->actor)));
+BOOL FieldPlayerCore_CheckAnimPaused(FieldPlayerCore *core) {
+    BillboardActorSystem *billboardActorSystem = FieldBillboardActor_GetBillboardActorSystem(
+        FieldActorSystem_GetFieldBillboardActor(GetActorMModelSystem(core->actor)));
     u32 idx;
     u16 cmd;
 
-    if (FieldAcmdTCB_CheckAnimePaused(core->actor) == TRUE && FldBillboardActor_GetEntryHookFlag(core->actor) == TRUE) {
+    if (FieldActionCommandTCB_CheckAnimPaused(core->actor) == TRUE &&
+        FieldBillboardActor_GetEntryHookFlag(core->actor) == TRUE) {
         return TRUE;
     }
-    idx = FldAct_GetBillboardActorIdx(core->actor, 0);
-    if (idx != BILLBOARD_ACTOR_NONE && BillboardActorSys_GetActorLastCmd(billboardActorSys, idx, &cmd) &&
+    idx = FieldActor_GetBillboardActorIdx(core->actor, 0);
+    if (idx != BILLBOARD_ACTOR_NONE && BillboardActorSys_GetActorLastCmd(billboardActorSystem, idx, &cmd) &&
         cmd == BILLBOARD_ACTOR_ANIM_CMD_END) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL FieldPlayerCore_IsAcmdFinished(FieldPlayerCore *core) {
+BOOL FieldPlayerCore_IsActionCommandFinished(FieldPlayerCore *core) {
     if (IsAllActorAcmdFinished(FieldPlayerCore_GetActor(core)) == TRUE) {
         return TRUE;
     }
     return FALSE;
 }
 
-u16 FieldPlayerCore_GetMoveDirByKey(FieldPlayerCore *core, u32 heldKeys) {
-    return FieldPlayerCore_GetMoveDirByKey_(core, heldKeys);
+u16 FieldPlayerCore_GetMoveDirectionByKey(FieldPlayerCore *core, u32 heldKeys) {
+    return FieldPlayerCore_GetMoveDirectionByKey_(core, heldKeys);
 }
 
-void FieldPlayerCore_CalcSeparateKeyDirs(FieldPlayerCore *core, u32 heldKeys) {
-    FieldPlayerCore_CalcSeparateKeyDirs_(core, heldKeys);
+void FieldPlayerCore_CalculationSeparateKeyDirs(FieldPlayerCore *core, u32 heldKeys) {
+    FieldPlayerCore_CalculationSeparateKeyDirs_(core, heldKeys);
 }
 
 void FieldPlayerCore_SetRideEffect(FieldPlayerCore *core, FieldEffectTask *tcb) {
@@ -373,20 +374,20 @@ FieldEffectTask *FieldPlayerCore_GetTerrainEffectTCB(FieldPlayerCore *core) {
 
 static void FieldPlayerCore_ChangeObjCode(FieldPlayerCore *core, u16 objCode) {
     FieldActor *actor = FieldPlayerCore_GetActor(core);
-    MMSys *mmSys = GetActorMModelSystem(actor);
+    MMSys *mmSystem = GetActorMModelSystem(actor);
     u16 currentObjCode = FldAct_GetObjCode(actor);
 
     if (objCode == OBJ_CODE_HERO || objCode == OBJ_CODE_HEROINE || currentObjCode == OBJ_CODE_HERO ||
         currentObjCode == OBJ_CODE_HEROINE) {
-        FldAct_SwapObjCode(actor, objCode);
-        FldActSys_ForceFullSync(mmSys);
+        FieldActor_SwapObjCode(actor, objCode);
+        FieldActorSystem_ForceFullSync(mmSystem);
         return;
     }
-    FldAct_UpdateBlInfoForNewObjCode(
-        actor, FieldPlayer_GetObjCodeByExState(FieldPlayerCore_GetSex(core), FLD_PLAYER_EXSTATE_NONE));
-    FldActSys_ForceFullSync(mmSys);
-    FldAct_SwapObjCode(actor, objCode);
-    FldActSys_ForceFullSync(mmSys);
+    FieldActor_UpdateBlInfoForNewObjCode(
+        actor, FieldPlayer_GetObjCodeByExState(FieldPlayerCore_GetSex(core), FIELD_PLAYER_EXSTATE_NONE));
+    FieldActorSystem_ForceFullSync(mmSystem);
+    FieldActor_SwapObjCode(actor, objCode);
+    FieldActorSystem_ForceFullSync(mmSystem);
 }
 
 static void FieldPlayerCore_InitModelCore(FieldPlayerCore *core, u32 exState) {
@@ -410,7 +411,7 @@ static BOOL FieldPlayerCore_IsBaseFormeObjCode(FieldPlayerCore *core) {
 }
 
 static BOOL FieldPlayerCore_CheckDrawProcReady(FieldPlayerCore *core) {
-    u16 idx = FldAct_GetBillboardActorIdx(core->actor, 0);
+    u16 idx = FieldActor_GetBillboardActorIdx(core->actor, 0);
 
     if (idx != BILLBOARD_ACTOR_NONE) {
         return TRUE;
@@ -418,45 +419,45 @@ static BOOL FieldPlayerCore_CheckDrawProcReady(FieldPlayerCore *core) {
     return FALSE;
 }
 
-static u16 FieldPlayerCore_GetMoveDirByKey_(FieldPlayerCore *core, u16 heldKeys) {
-    u32 dirH = GetMoveDirHByKey(heldKeys);
-    u32 dirV = GetMoveDirVByKey(heldKeys);
+static u16 FieldPlayerCore_GetMoveDirectionByKey_(FieldPlayerCore *core, u16 heldKeys) {
+    u32 directionH = GetMoveDirectionHByKey(heldKeys);
+    u32 directionV = GetMoveDirectionVByKey(heldKeys);
     u16 motionDir;
-    u16 prevH;
-    u16 prevV;
+    u16 previousH;
+    u16 previousV;
 
-    if (dirH == DIR_NONE) {
-        return dirV;
+    if (directionH == DIR_NONE) {
+        return directionV;
     }
-    if (dirV == DIR_NONE) {
-        return dirH;
+    if (directionV == DIR_NONE) {
+        return directionH;
     }
-    motionDir = GetActorMotionDir(FieldPlayerCore_GetActor(core));
-    prevH = core->keyDirH;
-    prevV = core->keyDirV;
+    motionDir = GetActorMotionDirection(FieldPlayerCore_GetActor(core));
+    previousH = core->keyDirectionH;
+    previousV = core->keyDirectionV;
     if (motionDir != DIR_NONE) {
-        if (dirH == prevH && dirV == prevV) {
-            if (dirV == motionDir) {
-                return dirV;
+        if (directionH == previousH && directionV == previousV) {
+            if (directionV == motionDir) {
+                return directionV;
             }
-            if (dirH == motionDir) {
-                return dirH;
+            if (directionH == motionDir) {
+                return directionH;
             }
         }
-        if (dirV != prevV) {
-            return dirV;
+        if (directionV != previousV) {
+            return directionV;
         }
-        return dirH;
+        return directionH;
     }
-    return dirV;
+    return directionV;
 }
 
-static void FieldPlayerCore_CalcSeparateKeyDirs_(FieldPlayerCore *core, u16 heldKeys) {
-    core->keyDirH = GetMoveDirHByKey(heldKeys);
-    core->keyDirV = GetMoveDirVByKey(heldKeys);
+static void FieldPlayerCore_CalculationSeparateKeyDirs_(FieldPlayerCore *core, u16 heldKeys) {
+    core->keyDirectionH = GetMoveDirectionHByKey(heldKeys);
+    core->keyDirectionV = GetMoveDirectionVByKey(heldKeys);
 }
 
-static u32 GetMoveDirHByKey(u32 keys) {
+static u32 GetMoveDirectionHByKey(u32 keys) {
     if (keys & PAD_KEY_LEFT) {
         return DIR_LEFT;
     }
@@ -466,7 +467,7 @@ static u32 GetMoveDirHByKey(u32 keys) {
     return DIR_NONE;
 }
 
-static u32 GetMoveDirVByKey(u32 keys) {
+static u32 GetMoveDirectionVByKey(u32 keys) {
     if (keys & PAD_KEY_UP) {
         return DIR_UP;
     }
@@ -478,19 +479,19 @@ static u32 GetMoveDirVByKey(u32 keys) {
 
 static u16 FieldPlayerCore_RunFormSteps(FieldPlayerCore *core, s32 index) {
     if (core->seqDone == 0) {
-        const ExStateChangeFunc *funcs = PLAYER_EXSTATE_CHANGE_VTABLES[index];
+        const ExStateChangeFunction *funcs = PLAYER_EXSTATE_CHANGE_VTABLES[index];
 
-        while (funcs[core->seqStep](core) == TRUE) {
+        while (funcs[core->sequenceStep](core) == TRUE) {
         }
     }
     return core->seqDone;
 }
 
 static s32 FieldPlayerCore_GetLowestFormSlot(u32 mask) {
-    s32 i = SEQ_NONE;
+    s32 i = SEQUENCE_NONE;
 
     if (mask != 0) {
-        for (i = 0; i < SEQ_NONE; i++) {
+        for (i = 0; i < SEQUENCE_NONE; i++) {
             if (mask & 1) {
                 break;
             }
@@ -500,18 +501,18 @@ static s32 FieldPlayerCore_GetLowestFormSlot(u32 mask) {
     return i;
 }
 
-void FieldPlayerCore_SetSpecialSeq(FieldPlayerCore *core, u32 seq) {
-    core->specialSeq = seq;
-    core->seqStep = 0;
+void FieldPlayerCore_SetSpecialSequence(FieldPlayerCore *core, u32 seq) {
+    core->specialSequence = seq;
+    core->sequenceStep = 0;
     core->seqDone = 0;
     core->modelReadyFrames = 0;
     core->objCodeChanges = 0;
 }
 
 BOOL FieldPlayerCore_StepFormChange(FieldPlayerCore *core) {
-    s32 index = FieldPlayerCore_GetLowestFormSlot(core->specialSeq);
+    s32 index = FieldPlayerCore_GetLowestFormSlot(core->specialSequence);
 
-    if (index >= SEQ_NONE) {
+    if (index >= SEQUENCE_NONE) {
         return TRUE;
     }
     if (FieldPlayerCore_RunFormSteps(core, index) == 1) {
@@ -521,9 +522,9 @@ BOOL FieldPlayerCore_StepFormChange(FieldPlayerCore *core) {
 }
 
 void FieldPlayerCore_FinishFormChange(FieldPlayerCore *core) {
-    s32 index = FieldPlayerCore_GetLowestFormSlot(core->specialSeq);
+    s32 index = FieldPlayerCore_GetLowestFormSlot(core->specialSequence);
 
-    if (index < SEQ_NONE) {
+    if (index < SEQUENCE_NONE) {
         while (FieldPlayerCore_RunFormSteps(core, index) == 0) {
         }
     }
@@ -558,7 +559,7 @@ static BOOL FieldPlayerCore_FinishFormSlotChange(FieldPlayerCore *core, u32 form
     return FALSE;
 }
 
-static BOOL FieldPlayerCore_ExStateChangeFunc_NONE(FieldPlayerCore *core) {
+static BOOL FieldPlayerCore_ExStateChangeFunction_NONE(FieldPlayerCore *core) {
     VecFx32 offset = { 0, 0, 0 };
     u32 sex = FieldPlayerCore_GetSex(core);
     FieldActor *actor = FieldPlayerCore_GetActor(core);
@@ -568,25 +569,25 @@ static BOOL FieldPlayerCore_ExStateChangeFunc_NONE(FieldPlayerCore *core) {
     if (objCode != FldAct_GetObjCode(actor)) {
         FieldPlayerCore_ChangeObjCode(core, objCode);
     }
-    FieldPlayerCore_SetExState(core, FLD_PLAYER_EXSTATE_NONE);
-    FieldPlayerCore_ReqSyncBGM(core);
+    FieldPlayerCore_SetExState(core, FIELD_PLAYER_EXSTATE_NONE);
+    FieldPlayerCore_RequestSyncBGM(core);
     tcb = FieldPlayerCore_GetTerrainEffectTCB(core);
     if (tcb != NULL) {
         FieldEffects_DeleteObject(tcb);
         FieldPlayerCore_SetRideEffect(core, NULL);
     }
-    FldAct_SetOuterDrawOffset(actor, &offset);
+    FieldActor_SetOuterDrawOffset(actor, &offset);
     core->seqDone = 1;
     return FALSE;
 }
 
-static BOOL FieldPlayerCore_ExStateChangeFunc_CYCLING(FieldPlayerCore *core) {
+static BOOL FieldPlayerCore_ExStateChangeFunction_CYCLING(FieldPlayerCore *core) {
     FieldPlayerCore_GetSex(core);
     FieldPlayerCore_GetActor(core);
     FieldPlayerCore_SetExState(core, FLD_PLAYER_EXSTATE_CYCLING);
-    FieldPlayerCore_ReqSyncBGM(core);
+    FieldPlayerCore_RequestSyncBGM(core);
     if (FieldPlayerCore_ChangeToFormSlot(core, 1) != TRUE) {
-        core->seqStep++;
+        core->sequenceStep++;
     }
     return FALSE;
 }
@@ -596,7 +597,7 @@ static BOOL FieldPlayerCore_FormStepCycleDone(FieldPlayerCore *core) {
     return FALSE;
 }
 
-static BOOL FieldPlayerCore_ExStateChangeFunc_SURF(FieldPlayerCore *core) {
+static BOOL FieldPlayerCore_ExStateChangeFunction_SURF(FieldPlayerCore *core) {
     VecFx32 pos;
     u32 sex = FieldPlayerCore_GetSex(core);
     FieldActor *actor = FieldPlayerCore_GetActor(core);
@@ -608,14 +609,14 @@ static BOOL FieldPlayerCore_ExStateChangeFunc_SURF(FieldPlayerCore *core) {
     if (FieldPlayerCore_GetExState(core) != FLD_PLAYER_EXSTATE_SURF) {
         FieldPlayerCore_SetExState(core, FLD_PLAYER_EXSTATE_SURF);
     }
-    FieldPlayerCore_ReqSyncBGM(core);
+    FieldPlayerCore_RequestSyncBGM(core);
     if (FieldPlayerCore_GetTerrainEffectTCB(core) == NULL) {
         FieldEffects *effects = Field_GetFieldEffects(core->field);
         u16 dir = GetActorFaceDir(actor);
 
         CopyActorWPos(actor, &pos);
         FieldPlayerCore_SetRideEffect(core,
-                                      FldeffSurfPokemon_Start(effects, dir, &pos, actor, SURF_POKEMON_FOLLOW_BOB));
+                                      FieldEffectSurfPokemon_Start(effects, dir, &pos, actor, SURF_POKEMON_FOLLOW_BOB));
     }
     core->seqDone = 1;
     return FALSE;
@@ -626,7 +627,7 @@ static BOOL FieldPlayerCore_FormStepRestoreModel(FieldPlayerCore *core) {
 
     if (FieldPlayerCore_CheckSpecialObjCode(
             core, FieldPlayer_GetObjCodeByExState(FieldPlayerCore_GetSex(core), exState)) != TRUE) {
-        core->seqStep++;
+        core->sequenceStep++;
     }
     return FALSE;
 }
@@ -645,7 +646,7 @@ static BOOL FieldPlayerCore_FormStepRestoreModelDone(FieldPlayerCore *core) {
 
 static BOOL FieldPlayerCore_FormStepSlot4(FieldPlayerCore *core) {
     if (FieldPlayerCore_ChangeToFormSlot(core, 4) != TRUE) {
-        core->seqStep++;
+        core->sequenceStep++;
     }
     return FALSE;
 }
@@ -657,7 +658,7 @@ static BOOL FieldPlayerCore_FormStepSlot4Done(FieldPlayerCore *core) {
 
 static BOOL FieldPlayerCore_FormStepSlot5(FieldPlayerCore *core) {
     if (FieldPlayerCore_ChangeToFormSlot(core, 5) != TRUE) {
-        core->seqStep++;
+        core->sequenceStep++;
     }
     return FALSE;
 }
@@ -669,7 +670,7 @@ static BOOL FieldPlayerCore_FormStepSlot5Done(FieldPlayerCore *core) {
 
 static BOOL FieldPlayerCore_FormStepSlot6(FieldPlayerCore *core) {
     if (FieldPlayerCore_ChangeToFormSlot(core, 6) != TRUE) {
-        core->seqStep++;
+        core->sequenceStep++;
     }
     return FALSE;
 }
@@ -681,7 +682,7 @@ static BOOL FieldPlayerCore_FormStepSlot6Done(FieldPlayerCore *core) {
 
 static BOOL FieldPlayerCore_FormStepSlot9(FieldPlayerCore *core) {
     if (FieldPlayerCore_ChangeToFormSlot(core, 9) != TRUE) {
-        core->seqStep++;
+        core->sequenceStep++;
     }
     return FALSE;
 }
@@ -691,7 +692,7 @@ static BOOL FieldPlayerCore_FormStepSlot9Done(FieldPlayerCore *core) {
     return FALSE;
 }
 
-static BOOL FieldPlayerCore_ExStateChangeFunc_DIVE(FieldPlayerCore *core) {
+static BOOL FieldPlayerCore_ExStateChangeFunction_DIVE(FieldPlayerCore *core) {
     FieldEffects *effects = Field_GetFieldEffects(core->field);
     u32 sex = FieldPlayerCore_GetSex(core);
     FieldActor *actor = FieldPlayerCore_GetActor(core);
@@ -701,20 +702,20 @@ static BOOL FieldPlayerCore_ExStateChangeFunc_DIVE(FieldPlayerCore *core) {
     if (objCode != FldAct_GetObjCode(actor)) {
         FieldPlayerCore_ChangeObjCode(core, objCode);
     }
-    if (FieldPlayerCore_GetExState(core) != FLD_PLAYER_EXSTATE_DIVE) {
-        FieldPlayerCore_SetExState(core, FLD_PLAYER_EXSTATE_DIVE);
+    if (FieldPlayerCore_GetExState(core) != FIELD_PLAYER_EXSTATE_DIVE) {
+        FieldPlayerCore_SetExState(core, FIELD_PLAYER_EXSTATE_DIVE);
     }
     if (FieldPlayerCore_GetTerrainEffectTCB(core) == NULL) {
         FieldEffects *fieldEffects = Field_GetFieldEffects(core->field);
         u16 dir = GetActorFaceDir(actor);
 
         CopyActorWPos(actor, &pos);
-        FieldPlayerCore_SetRideEffect(core,
-                                      FldeffSurfPokemon_Start(fieldEffects, dir, &pos, actor, SURF_POKEMON_FOLLOW_BOB));
+        FieldPlayerCore_SetRideEffect(
+            core, FieldEffectSurfPokemon_Start(fieldEffects, dir, &pos, actor, SURF_POKEMON_FOLLOW_BOB));
     }
-    FldeffBubble_Start(core->actor, effects);
+    FieldEffectBubble_Start(core->actor, effects);
     if (core->terrainEffectTCB != NULL) {
-        FldeffSurfPokemon_SetWakeEnabled(core->terrainEffectTCB, FALSE);
+        FieldEffectSurfPokemon_SetWakeEnabled(core->terrainEffectTCB, FALSE);
     }
     core->seqDone = 1;
     return FALSE;
@@ -722,7 +723,7 @@ static BOOL FieldPlayerCore_ExStateChangeFunc_DIVE(FieldPlayerCore *core) {
 
 static BOOL FieldPlayerCore_FormStepSlot8(FieldPlayerCore *core) {
     if (FieldPlayerCore_ChangeToFormSlot(core, 8) != TRUE) {
-        core->seqStep++;
+        core->sequenceStep++;
     }
     return FALSE;
 }
@@ -732,14 +733,14 @@ static BOOL FieldPlayerCore_FormStepSlot8Done(FieldPlayerCore *core) {
     if (core->seqDone == 1 && FieldPlayerCore_GetExState(core) == FLD_PLAYER_EXSTATE_SURF) {
         BOOL blocked = FALSE;
         FieldActor *actor = FieldPlayerCore_GetActor(core);
-        MMSys *mmSys = GetActorMModelSystem(actor);
+        MMSys *mmSystem = GetActorMModelSystem(actor);
         s16 x;
         s16 z;
 
         x = GetGPosX(actor);
         z = GetGPosZ(actor);
-        AdjusGridXZByDir(DIR_DOWN, &x, &z, 1);
-        if (GetFirstActorOnGPos(mmSys, x, z, TRUE) != NULL) {
+        AdjusGridXZByDirection(DIR_DOWN, &x, &z, 1);
+        if (GetFirstActorOnGPos(mmSystem, x, z, TRUE) != NULL) {
             blocked = TRUE;
         }
         RailActorAnim_SetState(actor, blocked);
@@ -747,7 +748,7 @@ static BOOL FieldPlayerCore_FormStepSlot8Done(FieldPlayerCore *core) {
     return FALSE;
 }
 
-static void FieldPlayerCore_ReqSyncBGM(FieldPlayerCore *core) {
+static void FieldPlayerCore_RequestSyncBGM(FieldPlayerCore *core) {
     GameData *gameData = GSYS_GetGameData(Field_GetGameSystem(core->field));
     FieldSound *fieldSound = GameData_GetFieldSoundSystem(gameData);
     u32 zoneId = Field_GetPlayerStateZoneID(core->field);

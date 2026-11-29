@@ -55,7 +55,7 @@ struct BtlvCore {
     s32 seq;
     BtlvSubProc subProc;
     u8 work[0x80];
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     Font *font;
     Font *font2;
     // The action being chosen
@@ -233,7 +233,7 @@ BtlvCore *BtlvCore_Create(BtlMainModule *mainModule, BtlClient *client, BtlPokeC
     core->clientId = BattleClient_GetClientId(client);
     core->cmd = BTLV_CMD_NONE;
     core->heapId = heapId;
-    core->strbuf = GFL_StrBufCreate(0x300, heapId);
+    core->stringBuffer = GFL_StrBufCreate(0x300, heapId);
     core->font = GFL_FontCreate(0x17, 0, 0, 0, heapId);
     core->font2 = GFL_FontCreate(0x17, 2, 0, 0, heapId);
     core->tcbManager = GFL_TCBExMgrCreate(heapId, heapId, 0x40, 0x80);
@@ -253,7 +253,7 @@ void BtlvCore_Delete(BtlvCore *core) {
     BtlvScd_Delete(core->scd);
     BtlvScu_Delete(core->scu);
     GFL_TCBExMgrFree(core->tcbManager);
-    GFL_StrBufFree(core->strbuf);
+    GFL_StrBufFree(core->stringBuffer);
     GFL_FontFree(core->font);
     GFL_FontFree(core->font2);
     GFL_HeapFree(core);
@@ -468,8 +468,8 @@ BOOL BtlvCore_CmdCaptureDemo(BtlvCore *core, s32 *seq, void *work) {
         break;
     case BTLV_CORE_CAPTURE_DEMO_SEQ_MSG_BALL_HINT:
         if (BtlvCore_WaitMsg(core)) {
-            GFL_MsgDataLoadStrbuf(wk->msgData, BattleViewCore_Text_JustHaveUsePoke, core->strbuf);
-            BtlvCore_StartMsgStr(core, core->strbuf, 0, NULL);
+            GFL_MsgDataLoadStrbuf(wk->msgData, BattleViewCore_Text_JustHaveUsePoke, core->stringBuffer);
+            BtlvCore_StartMsgStr(core, core->stringBuffer, 0, NULL);
             wk->wait = 60;
             (*seq)++;
         }
@@ -488,8 +488,8 @@ BOOL BtlvCore_CmdCaptureDemo(BtlvCore *core, s32 *seq, void *work) {
         break;
     case BTLV_CORE_CAPTURE_DEMO_SEQ_MSG_BIANCA_BALL:
         if (BtlvCore_WaitItemSelect(core)) {
-            GFL_MsgDataLoadStrbuf(wk->msgData, BattleViewCore_Text_BiancaUsedPokeBall, core->strbuf);
-            BtlvCore_StartMsgStr(core, core->strbuf, 0, NULL);
+            GFL_MsgDataLoadStrbuf(wk->msgData, BattleViewCore_Text_BiancaUsedPokeBall, core->stringBuffer);
+            BtlvCore_StartMsgStr(core, core->stringBuffer, 0, NULL);
             BtlvScd_ResetScreen(core->scd);
             (*seq)++;
         }
@@ -1442,79 +1442,79 @@ BOOL BtlvCore_ProcSwitchIn(s32 *seq, void *arg) {
     return FALSE;
 }
 
-void BtlvCore_MakeString(const BtlvStringParam *param, StrBuf *strbuf) {
+void BtlvCore_MakeString(const BtlvStringParam *param, StrBuf *stringBuffer) {
     switch (param->type) {
     case BTLV_STR_STD:
-        BtlString_FormatStdMsgArgs(strbuf, param->message, param->args);
+        BtlString_FormatStdMsgArgs(stringBuffer, param->message, param->args);
         break;
     case BTLV_STR_SET:
-        BtlString_FormatSetMsg(strbuf, param->message, param->args);
+        BtlString_FormatSetMsg(stringBuffer, param->message, param->args);
         break;
     case BTLV_STR_UI:
-        BtlString_LoadUIMsg(strbuf, param->message);
+        BtlString_LoadUIMsg(stringBuffer, param->message);
         break;
     case BTLV_STR_LEARN:
-        BtlString_FormatLearnMsg(strbuf, param->message, param->args);
+        BtlString_FormatLearnMsg(stringBuffer, param->message, param->args);
         break;
     case BTLV_STR_YES_NO:
-        BtlString_FormatYesNoMsg(strbuf, param->message, param->args);
+        BtlString_FormatYesNoMsg(stringBuffer, param->message, param->args);
         break;
     case BTLV_STR_MOVE:
-        BtlString_FormatMoveMsg(strbuf, param->args[0], param->args[1]);
+        BtlString_FormatMoveMsg(stringBuffer, param->args[0], param->args[1]);
         break;
     case BTLV_STR_TRAINER_WIN_LOSE:
-        BtlString_LoadTrainerWinLoseMsg(strbuf, param->args[0], param->args[1]);
+        BtlString_LoadTrainerWinLoseMsg(stringBuffer, param->args[0], param->args[1]);
         break;
     case BTLV_STR_MOVIE_SCRIPT:
-        BtlString_FormatMovieScriptMsg(strbuf, param->message);
+        BtlString_FormatMovieScriptMsg(stringBuffer, param->message);
         break;
     case BTLV_STR_MOVIE:
-        BtlString_FormatMovieMsg(strbuf, param->message);
+        BtlString_FormatMovieMsg(stringBuffer, param->message);
         break;
     }
 }
 
 void BtlvCore_CopyMsgStr(BtlvCore *core, const StrBuf *src) {
-    GFL_StrBufCopy(core->strbuf, src);
+    GFL_StrBufCopy(core->stringBuffer, src);
 }
 
 void BtlvCore_MakeMsg(BtlvCore *core, const BtlvStringParam *param) {
-    BtlvCore_MakeString(param, core->strbuf);
+    BtlvCore_MakeString(param, core->stringBuffer);
 }
 
 void BtlvCore_StartMadeMsg(BtlvCore *core) {
-    BtlvCore_StartMsgStr(core, core->strbuf, 0x50, NULL);
+    BtlvCore_StartMsgStr(core, core->stringBuffer, 0x50, NULL);
 }
 
 void BtlvCore_StartMsg(BtlvCore *core, const BtlvStringParam *param) {
-    BtlvCore_MakeString(param, core->strbuf);
-    BtlvCore_StartMsgStr(core, core->strbuf, param->mode, 0);
+    BtlvCore_MakeString(param, core->stringBuffer);
+    BtlvCore_StartMsgStr(core, core->stringBuffer, param->mode, 0);
 }
 
 void BtlvCore_StartMsgCallback(BtlvCore *core, const BtlvStringParam *param, BtlvMsgCallback callback) {
-    BtlvCore_MakeString(param, core->strbuf);
-    BtlvCore_StartMsgStr(core, core->strbuf, param->mode, callback);
+    BtlvCore_MakeString(param, core->stringBuffer);
+    BtlvCore_StartMsgStr(core, core->stringBuffer, param->mode, callback);
 }
 
 void BtlvCore_PrintMsg(BtlvCore *core, const BtlvStringParam *param) {
-    BtlvCore_MakeString(param, core->strbuf);
-    BtlvCore_PrintMsgStr(core, core->strbuf);
+    BtlvCore_MakeString(param, core->stringBuffer);
+    BtlvCore_PrintMsgStr(core, core->stringBuffer);
 }
 
 void BtlvCore_StartMsgStd(BtlvCore *core, u16 message, const u32 *args) {
-    BtlString_FormatStdMsgArgs(core->strbuf, message, args);
-    BtlvCore_StartMsgStr(core, core->strbuf, 0x50, NULL);
+    BtlString_FormatStdMsgArgs(core->stringBuffer, message, args);
+    BtlvCore_StartMsgStr(core, core->stringBuffer, 0x50, NULL);
 }
 
 void BtlvCore_StartMsgSet(BtlvCore *core, u16 message, const u32 *args) {
-    BtlString_FormatSetMsg(core->strbuf, message, args);
-    BtlvCore_StartMsgStr(core, core->strbuf, 0x50, NULL);
+    BtlString_FormatSetMsg(core->stringBuffer, message, args);
+    BtlvCore_StartMsgStr(core, core->stringBuffer, 0x50, NULL);
 }
 
 BOOL BtlvCore_StartMsgTrainer(BtlvCore *core, u32 trainerId, u32 msgId) {
     if (TrainerMsg_CheckExists(trainerId, msgId, core->heapId)) {
-        TrainerMsg_Load(trainerId, msgId, core->strbuf, core->heapId);
-        BtlvCore_StartMsgStr(core, core->strbuf, 0x50, NULL);
+        TrainerMsg_Load(trainerId, msgId, core->stringBuffer, core->heapId);
+        BtlvCore_StartMsgStr(core, core->stringBuffer, 0x50, NULL);
     } else {
         return FALSE;
     }
@@ -1522,8 +1522,8 @@ BOOL BtlvCore_StartMsgTrainer(BtlvCore *core, u32 trainerId, u32 msgId) {
 }
 
 void BtlvCore_StartMsgMove(BtlvCore *core, u8 monId, u16 move) {
-    BtlString_FormatMoveMsg(core->strbuf, monId, move);
-    BtlvCore_StartMsgStr(core, core->strbuf, 0x50, NULL);
+    BtlString_FormatMoveMsg(core->stringBuffer, monId, move);
+    BtlvCore_StartMsgStr(core, core->stringBuffer, 0x50, NULL);
 }
 
 BOOL BtlvCore_WaitMsg(BtlvCore *core) {
@@ -1534,14 +1534,14 @@ BOOL BtlvCore_IsMsgJustDone(BtlvCore *core) {
     return BtlvScu_IsMsgFinished(core->scu);
 }
 
-void BtlvCore_StartMsgStr(BtlvCore *core, const StrBuf *strbuf, u16 wait, BtlvMsgCallback callback) {
+void BtlvCore_StartMsgStr(BtlvCore *core, const StrBuf *stringBuffer, u16 wait, BtlvMsgCallback callback) {
     if (!BattleClient_IsChapterSkipping(core->client)) {
-        BtlvScu_StartMsg(core->scu, strbuf, wait, callback);
+        BtlvScu_StartMsg(core->scu, stringBuffer, wait, callback);
     }
 }
 
-void BtlvCore_PrintMsgStr(BtlvCore *core, const StrBuf *strbuf) {
-    BtlvScu_PrintMsgAtOnce(core->scu, strbuf);
+void BtlvCore_PrintMsgStr(BtlvCore *core, const StrBuf *stringBuffer) {
+    BtlvScu_PrintMsgAtOnce(core->scu, stringBuffer);
 }
 
 void BtlvCore_ShowAbilityWin(BtlvCore *core, u8 pos, BOOL flash) {

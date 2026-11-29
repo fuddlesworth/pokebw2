@@ -61,11 +61,11 @@ typedef struct {
     u8 npcIndex;
 } InfinityDungeonNpcScriptArg;
 
-typedef u32 (*InfinityDungeonNpcScriptFunc)(InfinityDungeonNpcScriptArg *arg);
+typedef u32 (*InfinityDungeonNpcScriptFunction)(InfinityDungeonNpcScriptArg *arg);
 
 static const u16 *InfinityDungeon_GetWallProps(InfinityDungeon *dungeon);
 static void InfinityDungeonRoomChange_CreateTrainerActor(const InfinityDungeonRoomChange *roomChange,
-                                                         const InfinityDungeonPos *pos);
+                                                         const InfinityDungeonPosition *pos);
 static BOOL InfinityDungeon_SetFixedFloors(KeyDataSave *keyData, InfinityDungeon *dungeon);
 static void InfinityDungeon_SetFixedTrainers(KeyDataSave *keyData, InfinityDungeon *dungeon);
 static u32 InfinityDungeon_GetGoalRoom(InfinityDungeon *dungeon);
@@ -275,8 +275,8 @@ void InfinityDungeonRoomChange_CreateTrainers(InfinityDungeonRoomChange *roomCha
         BOOL cleared = InfinityDungeon_IsTargetDefeated(roomChange->dungeon, roomChange->keyData);
 
         if (room->open[INFINITY_DUNGEON_PASSAGE_NORTH] == 0 || (visited == TRUE && cleared == FALSE)) {
-            const InfinityDungeonPos *src = InfinityDungeon_GetTrainerPos(version, room->kind, 0);
-            InfinityDungeonPos pos = *src;
+            const InfinityDungeonPosition *src = InfinityDungeon_GetTrainerPosition(version, room->kind, 0);
+            InfinityDungeonPosition pos = *src;
 
             InfinityDungeonRoomChange_CreateTrainerActor(roomChange, &pos);
             pos.x = src->x + 1;
@@ -284,8 +284,8 @@ void InfinityDungeonRoomChange_CreateTrainers(InfinityDungeonRoomChange *roomCha
             pos.x = src->x - 1;
             InfinityDungeonRoomChange_CreateTrainerActor(roomChange, &pos);
         } else if (visited == TRUE && cleared == TRUE) {
-            const InfinityDungeonPos *src = InfinityDungeon_GetTrainerPos(version, room->kind, 0);
-            InfinityDungeonPos pos = *src;
+            const InfinityDungeonPosition *src = InfinityDungeon_GetTrainerPosition(version, room->kind, 0);
+            InfinityDungeonPosition pos = *src;
 
             pos.x = src->x + 1;
             InfinityDungeonRoomChange_CreateTrainerActor(roomChange, &pos);
@@ -294,11 +294,12 @@ void InfinityDungeonRoomChange_CreateTrainers(InfinityDungeonRoomChange *roomCha
         }
     }
     if (room->open[INFINITY_DUNGEON_PASSAGE_SOUTH] == 0) {
-        InfinityDungeonRoomChange_CreateTrainerActor(roomChange, InfinityDungeon_GetTrainerPos(version, room->kind, 1));
+        InfinityDungeonRoomChange_CreateTrainerActor(roomChange,
+                                                     InfinityDungeon_GetTrainerPosition(version, room->kind, 1));
     }
     if (room->open[INFINITY_DUNGEON_PASSAGE_WEST] == 0) {
-        const InfinityDungeonPos *src = InfinityDungeon_GetTrainerPos(version, room->kind, 2);
-        InfinityDungeonPos pos = *src;
+        const InfinityDungeonPosition *src = InfinityDungeon_GetTrainerPosition(version, room->kind, 2);
+        InfinityDungeonPosition pos = *src;
 
         InfinityDungeonRoomChange_CreateTrainerActor(roomChange, &pos);
         pos.z = src->z - 1;
@@ -307,8 +308,8 @@ void InfinityDungeonRoomChange_CreateTrainers(InfinityDungeonRoomChange *roomCha
         InfinityDungeonRoomChange_CreateTrainerActor(roomChange, &pos);
     }
     if (room->open[INFINITY_DUNGEON_PASSAGE_EAST] == 0) {
-        const InfinityDungeonPos *src = InfinityDungeon_GetTrainerPos(version, room->kind, 3);
-        InfinityDungeonPos pos = *src;
+        const InfinityDungeonPosition *src = InfinityDungeon_GetTrainerPosition(version, room->kind, 3);
+        InfinityDungeonPosition pos = *src;
 
         InfinityDungeonRoomChange_CreateTrainerActor(roomChange, &pos);
         pos.z = src->z - 1;
@@ -319,7 +320,7 @@ void InfinityDungeonRoomChange_CreateTrainers(InfinityDungeonRoomChange *roomCha
 }
 
 static void InfinityDungeonRoomChange_CreateTrainerActor(const InfinityDungeonRoomChange *roomChange,
-                                                         const InfinityDungeonPos *pos) {
+                                                         const InfinityDungeonPosition *pos) {
     FieldActor *actor = CreateNewActorByParam(roomChange->actorSystem, pos->x, pos->z, DIR_UP, 0xd1, 0xb9,
                                               MOVE_CODE_NONE, roomChange->destination.zoneId);
     SetActorSCRID(actor, 2000);
@@ -346,7 +347,7 @@ u16 InfinityDungeon_GetEntryFacing(u16 direction) {
         return DIR_LEFT;
     case DIR_RIGHT:
         return DIR_RIGHT;
-    case INFINITY_DUNGEON_DIR_ARRIVAL:
+    case INFINITY_DUNGEON_DIRECTION_ARRIVAL:
         return DIR_DOWN;
     default:
         return DIR_DOWN;
@@ -570,7 +571,7 @@ static u32 InfinityDungeon_GetGoalRoom(InfinityDungeon *dungeon) {
 u32 InfinityDungeon_GetNpcScript(KeyDataSave *keyData, InfinityDungeon *dungeon, u16 objCode, u8 slot) {
     InfinityDungeonNpcScriptArg arg;
     u8 floor = KeyDataSave_GetFloorInArea(keyData);
-    InfinityDungeonNpcScriptFunc firstTimeScripts[9] = {
+    InfinityDungeonNpcScriptFunction firstTimeScripts[9] = {
         InfinityDungeonNpcScript_TargetDirection,
         InfinityDungeonNpcScript_TargetFloor,
         InfinityDungeonNpcScript_TargetTrainerCount,
@@ -581,7 +582,7 @@ u32 InfinityDungeon_GetNpcScript(KeyDataSave *keyData, InfinityDungeon *dungeon,
         InfinityDungeonNpcScript_Goal,
         InfinityDungeonNpcScript_Default,
     };
-    InfinityDungeonNpcScriptFunc defeatedScripts[9] = {
+    InfinityDungeonNpcScriptFunction defeatedScripts[9] = {
         InfinityDungeonNpcScript_Default, InfinityDungeonNpcScript_Default, InfinityDungeonNpcScript_Default,
         InfinityDungeonNpcScript_Default, InfinityDungeonNpcScript_Default, InfinityDungeonNpcScript_SpecialDirection,
         InfinityDungeonNpcScript_Plain,   InfinityDungeonNpcScript_Goal,    InfinityDungeonNpcScript_Default,
@@ -880,7 +881,8 @@ u32 InfinityDungeon_FindSpecialTrainer(InfinityDungeon *dungeon, u16 trainerId) 
 }
 
 BOOL InfinityDungeonRoomChange_UsesFade(InfinityDungeonRoomChange *roomChange) {
-    if (roomChange->mode == INFINITY_DUNGEON_CHANGE_FLOOR || roomChange->direction == INFINITY_DUNGEON_DIR_ARRIVAL) {
+    if (roomChange->mode == INFINITY_DUNGEON_CHANGE_FLOOR ||
+        roomChange->direction == INFINITY_DUNGEON_DIRECTION_ARRIVAL) {
         return TRUE;
     }
     return FALSE;

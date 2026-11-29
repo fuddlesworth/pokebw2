@@ -1,3 +1,3 @@
-RESORT_SCRIPT_COMMANDS kind:data(any) addr:0x021e5800
+JOIN_AVENUE_SCRIPT_COMMANDS kind:data(any) addr:0x021e5800
 data_ov058_021e5864 kind:data(any) addr:0x021e5864 ambiguous
 data_ov058_021e5868 kind:data(any) addr:0x021e5868 ambiguous

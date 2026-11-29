@@ -14,32 +14,35 @@
 #include "system/game/game_system.h"
 
 // The middle vertex, where the drops land
-#define CENTER_VERTEX (ENCEFF_RIPPLE_ROWS / 2 * ENCEFF_RIPPLE_COLUMNS + ENCEFF_RIPPLE_COLUMNS / 2)
+#define CENTER_VERTEX                                                                                                  \
+    (ENCOUNTER_EFFECT_RIPPLE_ROWS / 2 * ENCOUNTER_EFFECT_RIPPLE_COLUMNS + ENCOUNTER_EFFECT_RIPPLE_COLUMNS / 2)
 
-static GameEvent *EncEffRipple_InitWhite(GameSystem *gsys);
-static GameEventReturnCode EncEffRipple_EventCallback(GameEvent *event, u32 *state, void *data);
-static void EncEffRipple_Draw(EncEffRipple *ripple);
-static BOOL EncEffRipple_Update(EncEffRipple *ripple);
-static GameEvent *EncEffRipple_InitBlack(GameSystem *gsys);
+static GameEvent *EncounterEffectRipple_InitWhite(GameSystem *gsys);
+static GameEventReturnCode EncounterEffectRipple_EventCallback(GameEvent *event, u32 *state, void *data);
+static void EncounterEffectRipple_Draw(EncounterEffectRipple *ripple);
+static BOOL EncounterEffectRipple_Update(EncounterEffectRipple *ripple);
+static GameEvent *EncounterEffectRipple_InitBlack(GameSystem *gsys);
 
-GameEvent *EncEffRipple_CreateWhite(GameSystem *gsys, Field *field) {
+GameEvent *EncounterEffectRipple_CreateWhite(GameSystem *gsys, Field *field) {
     VecFx32 pos = { 0, 0, FX32_CONST(33) };
 
-    EncEff_LoadCaptureSubOvl(Field_GetEncEff(field));
-    return EncEffCapture_CreateFlashEvent(gsys, &pos, EncEffRipple_InitWhite,
-                                          (void (*)(EncEffGrid *))EncEffRipple_Draw);
+    EncounterEffect_LoadCaptureSubOvl(Field_GetEncEff(field));
+    return EncounterEffectCapture_CreateFlashEvent(gsys, &pos, EncounterEffectRipple_InitWhite,
+                                                   (void (*)(EncEffGrid *))EncounterEffectRipple_Draw);
 }
 
-GameEvent *EncEffRipple_CreateBlack(GameSystem *gsys, Field *field) {
+GameEvent *EncounterEffectRipple_CreateBlack(GameSystem *gsys, Field *field) {
     VecFx32 pos = { 0, 0, FX32_CONST(33) };
 
-    EncEff_LoadCaptureSubOvl(Field_GetEncEff(field));
-    return EncEffCapture_CreateEvent(gsys, &pos, EncEffRipple_InitBlack, (void (*)(EncEffGrid *))EncEffRipple_Draw);
+    EncounterEffect_LoadCaptureSubOvl(Field_GetEncEff(field));
+    return EncounterEffectCapture_CreateEvent(gsys, &pos, EncounterEffectRipple_InitBlack,
+                                              (void (*)(EncEffGrid *))EncounterEffectRipple_Draw);
 }
 
-static GameEvent *EncEffRipple_InitWhite(GameSystem *gsys) {
-    EncEffRipple *ripple = EncEff_AllocWorkArea(Field_GetEncEff(GSYS_GetField(gsys)), sizeof(EncEffRipple), 0x50);
-    GameEvent *event = GameEvent_Create(gsys, NULL, EncEffRipple_EventCallback, 0);
+static GameEvent *EncounterEffectRipple_InitWhite(GameSystem *gsys) {
+    EncounterEffectRipple *ripple =
+        EncounterEffect_AllocWorkArea(Field_GetEncEff(GSYS_GetField(gsys)), sizeof(EncounterEffectRipple), 0x50);
+    GameEvent *event = GameEvent_Create(gsys, NULL, EncounterEffectRipple_EventCallback, 0);
     int i;
 
     ripple->drops = 7;
@@ -49,31 +52,32 @@ static GameEvent *EncEffRipple_InitWhite(GameSystem *gsys) {
     ripple->settleTime = 0;
     ripple->fadeDelay = 50;
     ripple->fadeStarted = FALSE;
-    for (i = 0; i < ENCEFF_RIPPLE_VERTICES; i++) {
-        ripple->vertices[i].x = i % ENCEFF_RIPPLE_COLUMNS * FX32_ONE / 16;
-        ripple->vertices[i].y = i / ENCEFF_RIPPLE_COLUMNS * FX32_ONE / 16;
+    for (i = 0; i < ENCOUNTER_EFFECT_RIPPLE_VERTICES; i++) {
+        ripple->vertices[i].x = i % ENCOUNTER_EFFECT_RIPPLE_COLUMNS * FX32_ONE / 16;
+        ripple->vertices[i].y = i / ENCOUNTER_EFFECT_RIPPLE_COLUMNS * FX32_ONE / 16;
         ripple->vertices[i].z = 0;
     }
     ripple->fadeMode = FADE_ENGINE_A_WHITE | FADE_ENGINE_B_WHITE;
     return event;
 }
 
-static GameEventReturnCode EncEffRipple_EventCallback(GameEvent *event, u32 *state, void *data) {
+static GameEventReturnCode EncounterEffectRipple_EventCallback(GameEvent *event, u32 *state, void *data) {
     enum {
-        SEQ_RIPPLE,
+        SEQUENCE_RIPPLE,
         SEQ_WAIT_FADE,
     };
-    EncEffRipple *ripple = EncEff_GetWorkArea(Field_GetEncEff(GSYS_GetField(GameEvent_GetGameSystem(event))));
+    EncounterEffectRipple *ripple =
+        EncounterEffect_GetWorkArea(Field_GetEncEff(GSYS_GetField(GameEvent_GetGameSystem(event))));
 
     switch (*state) {
-    case SEQ_RIPPLE:
+    case SEQUENCE_RIPPLE:
         if (ripple->fadeDelay != 0) {
             ripple->fadeDelay--;
         } else if (!ripple->fadeStarted) {
             GFL_FadeSet(ripple->fadeMode, 0, 16, 0);
             ripple->fadeStarted = TRUE;
         }
-        if (EncEffRipple_Update(ripple)) {
+        if (EncounterEffectRipple_Update(ripple)) {
             ripple->timer = 6;
             (*state)++;
         }
@@ -89,15 +93,15 @@ static GameEventReturnCode EncEffRipple_EventCallback(GameEvent *event, u32 *sta
     return GAMEEVENT_CONTINUE;
 }
 
-void EncEffRipple_ClearAndDraw(EncEff *effect) {
-    EncEffCaptureWork *eventData = EncEff_GetEventData(effect);
+void EncounterEffectRipple_ClearAndDraw(EncEff *effect) {
+    EncEffCaptureWork *eventData = EncounterEffect_GetEventData(effect);
 
     G3X_SetClearColor(GX_RGB(16, 16, 16), 31, 0x7fff, 0, FALSE);
-    EncEffCapture_Draw(eventData);
+    EncounterEffectCapture_Draw(eventData);
 }
 
 // Draws the mesh as a quad strip per row, each vertex showing its part of the screen
-static void EncEffRipple_Draw(EncEffRipple *ripple) {
+static void EncounterEffectRipple_Draw(EncounterEffectRipple *ripple) {
     int x, y;
 
     G3_PushMtx();
@@ -112,19 +116,19 @@ static void EncEffRipple_Draw(EncEffRipple *ripple) {
         G3_Translate(trans.x, trans.y, trans.z);
         G3_Scale(scale.x, scale.y, scale.z);
     }
-    for (y = 0; y < ENCEFF_RIPPLE_ROWS - 1; y++) {
+    for (y = 0; y < ENCOUNTER_EFFECT_RIPPLE_ROWS - 1; y++) {
         // The row's t texture coordinate
         fx32 t;
 
         G3_Begin(GX_BEGIN_QUAD_STRIP);
         t = y * 8 * FX32_ONE;
-        for (x = 0; x < ENCEFF_RIPPLE_COLUMNS; x++) {
-            fx16 x0 = ripple->vertices[y * ENCEFF_RIPPLE_COLUMNS + x].x;
-            fx16 x1 = ripple->vertices[(y + 1) * ENCEFF_RIPPLE_COLUMNS + x].x;
-            fx16 y0 = ripple->vertices[y * ENCEFF_RIPPLE_COLUMNS + x].y;
-            fx16 y1 = ripple->vertices[(y + 1) * ENCEFF_RIPPLE_COLUMNS + x].y;
-            fx16 z0 = ripple->vertices[y * ENCEFF_RIPPLE_COLUMNS + x].z;
-            fx16 z1 = ripple->vertices[(y + 1) * ENCEFF_RIPPLE_COLUMNS + x].z;
+        for (x = 0; x < ENCOUNTER_EFFECT_RIPPLE_COLUMNS; x++) {
+            fx16 x0 = ripple->vertices[y * ENCOUNTER_EFFECT_RIPPLE_COLUMNS + x].x;
+            fx16 x1 = ripple->vertices[(y + 1) * ENCOUNTER_EFFECT_RIPPLE_COLUMNS + x].x;
+            fx16 y0 = ripple->vertices[y * ENCOUNTER_EFFECT_RIPPLE_COLUMNS + x].y;
+            fx16 y1 = ripple->vertices[(y + 1) * ENCOUNTER_EFFECT_RIPPLE_COLUMNS + x].y;
+            fx16 z0 = ripple->vertices[y * ENCOUNTER_EFFECT_RIPPLE_COLUMNS + x].z;
+            fx16 z1 = ripple->vertices[(y + 1) * ENCOUNTER_EFFECT_RIPPLE_COLUMNS + x].z;
 
             G3_Normal(0, 0, -FX16_ONE);
             G3_TexCoord(x * 8 * FX32_ONE, t);
@@ -139,12 +143,12 @@ static void EncEffRipple_Draw(EncEffRipple *ripple) {
 
 // Drops the next drop when it is time, then moves each vertex toward the average of its neighbors. Returns TRUE once
 // the drops are over and the water has had its time to settle
-static BOOL EncEffRipple_Update(EncEffRipple *ripple) {
-    s16 heights[ENCEFF_RIPPLE_VERTICES];
+static BOOL EncounterEffectRipple_Update(EncounterEffectRipple *ripple) {
+    s16 heights[ENCOUNTER_EFFECT_RIPPLE_VERTICES];
     int i;
     VecFx16 *vertex;
 
-    for (i = 0; i < ENCEFF_RIPPLE_VERTICES; i++) {
+    for (i = 0; i < ENCOUNTER_EFFECT_RIPPLE_VERTICES; i++) {
         heights[i] = ripple->vertices[i].z;
     }
     if (ripple->drops > 0) {
@@ -169,21 +173,21 @@ static BOOL EncEffRipple_Update(EncEffRipple *ripple) {
             return TRUE;
         }
     }
-    for (i = 0; i < ENCEFF_RIPPLE_VERTICES; i++) {
-        int x = i % ENCEFF_RIPPLE_COLUMNS;
-        int y = i / ENCEFF_RIPPLE_COLUMNS;
+    for (i = 0; i < ENCOUNTER_EFFECT_RIPPLE_VERTICES; i++) {
+        int x = i % ENCOUNTER_EFFECT_RIPPLE_COLUMNS;
+        int y = i / ENCOUNTER_EFFECT_RIPPLE_COLUMNS;
         int left, right, up, down;
         // The neighbor's column or row
         int n;
 
         n = x - 1;
-        left = n >= 0 ? heights[y * ENCEFF_RIPPLE_COLUMNS + n] : 0;
+        left = n >= 0 ? heights[y * ENCOUNTER_EFFECT_RIPPLE_COLUMNS + n] : 0;
         n = x + 1;
-        right = n < ENCEFF_RIPPLE_COLUMNS ? heights[y * ENCEFF_RIPPLE_COLUMNS + n] : 0;
+        right = n < ENCOUNTER_EFFECT_RIPPLE_COLUMNS ? heights[y * ENCOUNTER_EFFECT_RIPPLE_COLUMNS + n] : 0;
         n = y - 1;
-        up = n >= 0 ? heights[n * ENCEFF_RIPPLE_COLUMNS + x] : 0;
+        up = n >= 0 ? heights[n * ENCOUNTER_EFFECT_RIPPLE_COLUMNS + x] : 0;
         n = y + 1;
-        down = n < ENCEFF_RIPPLE_ROWS ? heights[n * ENCEFF_RIPPLE_COLUMNS + x] : 0;
+        down = n < ENCOUNTER_EFFECT_RIPPLE_ROWS ? heights[n * ENCOUNTER_EFFECT_RIPPLE_COLUMNS + x] : 0;
         vertex = &ripple->vertices[i];
 
         ripple->speeds[i] += (left + right + up + down) / 4 - vertex->z;
@@ -195,16 +199,17 @@ static BOOL EncEffRipple_Update(EncEffRipple *ripple) {
             vertex->z = -FX16_ONE;
         }
         // The edges stay flat
-        if (x == 0 || x == ENCEFF_RIPPLE_COLUMNS - 1 || y == 0 || y == ENCEFF_RIPPLE_ROWS - 1) {
+        if (x == 0 || x == ENCOUNTER_EFFECT_RIPPLE_COLUMNS - 1 || y == 0 || y == ENCOUNTER_EFFECT_RIPPLE_ROWS - 1) {
             vertex->z = 0;
         }
     }
     return FALSE;
 }
 
-static GameEvent *EncEffRipple_InitBlack(GameSystem *gsys) {
-    EncEffRipple *ripple = EncEff_AllocWorkArea(Field_GetEncEff(GSYS_GetField(gsys)), sizeof(EncEffRipple), 0x50);
-    GameEvent *event = GameEvent_Create(gsys, NULL, EncEffRipple_EventCallback, 0);
+static GameEvent *EncounterEffectRipple_InitBlack(GameSystem *gsys) {
+    EncounterEffectRipple *ripple =
+        EncounterEffect_AllocWorkArea(Field_GetEncEff(GSYS_GetField(gsys)), sizeof(EncounterEffectRipple), 0x50);
+    GameEvent *event = GameEvent_Create(gsys, NULL, EncounterEffectRipple_EventCallback, 0);
     int i;
 
     ripple->drops = 7;
@@ -214,9 +219,9 @@ static GameEvent *EncEffRipple_InitBlack(GameSystem *gsys) {
     ripple->settleTime = 45;
     ripple->fadeDelay = 55;
     ripple->fadeStarted = FALSE;
-    for (i = 0; i < ENCEFF_RIPPLE_VERTICES; i++) {
-        ripple->vertices[i].x = i % ENCEFF_RIPPLE_COLUMNS * FX32_ONE / 16;
-        ripple->vertices[i].y = i / ENCEFF_RIPPLE_COLUMNS * FX32_ONE / 16;
+    for (i = 0; i < ENCOUNTER_EFFECT_RIPPLE_VERTICES; i++) {
+        ripple->vertices[i].x = i % ENCOUNTER_EFFECT_RIPPLE_COLUMNS * FX32_ONE / 16;
+        ripple->vertices[i].y = i / ENCOUNTER_EFFECT_RIPPLE_COLUMNS * FX32_ONE / 16;
         ripple->vertices[i].z = 0;
     }
     ripple->fadeMode = FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK;

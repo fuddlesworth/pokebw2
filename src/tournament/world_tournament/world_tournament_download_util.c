@@ -89,7 +89,7 @@ typedef struct {
 
 static void TDownloadUtil_LoadBG(TDownloadWork *wk);
 static void TDownloadUtil_InitWindows(TDownloadWork *wk);
-static void TDownloadUtil_Print(TDownloadWork *wk, int window, int x, int y, const StrBuf *strbuf, u32 align,
+static void TDownloadUtil_Print(TDownloadWork *wk, int window, int x, int y, const StrBuf *stringBuffer, u32 align,
                                 u16 color);
 static void TDownloadUtil_ExitWindows(TDownloadWork *wk);
 static void TDownloadUtil_CreateActors(TDownloadWork *wk, u32 surface, const TDownloadActorData *data,
@@ -468,9 +468,9 @@ static void TDownloadUtil_InitWindows(TDownloadWork *wk) {
     GFL_ArcToolFree(arc);
 }
 
-static void TDownloadUtil_Print(TDownloadWork *wk, int window, int x, int y, const StrBuf *strbuf, u32 align,
+static void TDownloadUtil_Print(TDownloadWork *wk, int window, int x, int y, const StrBuf *stringBuffer, u32 align,
                                 u16 color) {
-    PrintStrAligned(&wk->windows[window], wk->printQueue, x, y, strbuf, wk->font, color, align);
+    PrintStrAligned(&wk->windows[window], wk->printQueue, x, y, stringBuffer, wk->font, color, align);
 }
 
 static void TDownloadUtil_ExitWindows(TDownloadWork *wk) {
@@ -786,7 +786,7 @@ void TDownloadUtil_ClearMessage(TDownloadWork *wk, BOOL clear) {
 
 void TDownloadUtil_PrintMessage(TDownloadWork *wk, int window, u32 message, BOOL stream) {
     BOOL formatted = FALSE;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     StrBuf *format;
     StrBuf *name;
     WbtDownloadData *record;
@@ -807,22 +807,22 @@ void TDownloadUtil_PrintMessage(TDownloadWork *wk, int window, u32 message, BOOL
             break;
         }
         if (formatted == FALSE) {
-            strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData[0], sTDownloadMessages[message]);
-            TDownloadUtil_Print(wk, window, 0, 0, strbuf, 0, 0x440);
-            GFL_StrBufFree(strbuf);
+            stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData[0], sTDownloadMessages[message]);
+            TDownloadUtil_Print(wk, window, 0, 0, stringBuffer, 0, 0x440);
+            GFL_StrBufFree(stringBuffer);
             return;
         }
         record = wk->record;
         format = GFL_MsgDataLoadStrbufNew(wk->msgData[0], sTDownloadMessages[message]);
         name = GFL_StrBufCreate(128, wk->heapId);
-        strbuf = GFL_StrBufCreate(128, wk->heapId);
+        stringBuffer = GFL_StrBufCreate(128, wk->heapId);
         TDownloadSave_LoadString(wk, record, T_DOWNLOAD_STRING_NAME, name);
         GFL_WordSetSetStrbuf(wk->wordSet, 0, name, 0, 1, 2);
-        GFL_WordSetFormatStrbuf(wk->wordSet, strbuf, format);
-        TDownloadUtil_Print(wk, window, 0, 0, strbuf, 0, 0x440);
+        GFL_WordSetFormatStrbuf(wk->wordSet, stringBuffer, format);
+        TDownloadUtil_Print(wk, window, 0, 0, stringBuffer, 0, 0x440);
         GFL_StrBufFree(format);
         GFL_StrBufFree(name);
-        GFL_StrBufFree(strbuf);
+        GFL_StrBufFree(stringBuffer);
     } else {
         TDownloadUtil_PrintStream(wk, window, message);
     }
@@ -856,7 +856,7 @@ void TDownloadUtil_PrintSlotInfo(TDownloadWork *wk, int type, int index) {
     StrBuf *name;
     StrBuf *buf;
     StrBuf *format;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     WbtDownloadData *data;
 
     if (type == T_DOWNLOAD_SOURCE_SAVED) {
@@ -878,27 +878,27 @@ void TDownloadUtil_PrintSlotInfo(TDownloadWork *wk, int type, int index) {
     GFL_StrBufFree(format);
     GFL_StrBufFree(buf);
 
-    strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData[0], messages[1]);
-    TDownloadUtil_Print(wk, 1, 0, 0, strbuf, 0, 0x39e0);
-    GFL_StrBufFree(strbuf);
+    stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData[0], messages[1]);
+    TDownloadUtil_Print(wk, 1, 0, 0, stringBuffer, 0, 0x39e0);
+    GFL_StrBufFree(stringBuffer);
 
-    strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData[0], sTDownloadRulesMsgs[data->rules.battleType & 3]);
-    TDownloadUtil_Print(wk, 2, 0, 0, strbuf, 0, 0x39e0);
-    GFL_StrBufFree(strbuf);
+    stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData[0], sTDownloadRulesMsgs[data->rules.battleType & 3]);
+    TDownloadUtil_Print(wk, 2, 0, 0, stringBuffer, 0, 0x39e0);
+    GFL_StrBufFree(stringBuffer);
 
-    strbuf = GFL_StrBufCreate(256, wk->heapId);
-    TDownloadSave_LoadString(wk, data, T_DOWNLOAD_STRING_TEXT, strbuf);
-    TDownloadUtil_Print(wk, 3, 0, 0, strbuf, 0, 0x39e0);
-    GFL_StrBufFree(strbuf);
+    stringBuffer = GFL_StrBufCreate(256, wk->heapId);
+    TDownloadSave_LoadString(wk, data, T_DOWNLOAD_STRING_TEXT, stringBuffer);
+    TDownloadUtil_Print(wk, 3, 0, 0, stringBuffer, 0, 0x39e0);
+    GFL_StrBufFree(stringBuffer);
 
-    strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData[0], messages[2]);
-    TDownloadUtil_Print(wk, 4, 0, 0, strbuf, 0, 0x39e0);
-    GFL_StrBufFree(strbuf);
+    stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData[0], messages[2]);
+    TDownloadUtil_Print(wk, 4, 0, 0, stringBuffer, 0, 0x39e0);
+    GFL_StrBufFree(stringBuffer);
 
-    strbuf = GFL_StrBufCreate(256, wk->heapId);
-    TDownloadSave_LoadString(wk, data, T_DOWNLOAD_STRING_AUTHOR, strbuf);
-    TDownloadUtil_Print(wk, 5, 0, 0, strbuf, 0, 0x39e0);
-    GFL_StrBufFree(strbuf);
+    stringBuffer = GFL_StrBufCreate(256, wk->heapId);
+    TDownloadSave_LoadString(wk, data, T_DOWNLOAD_STRING_AUTHOR, stringBuffer);
+    TDownloadUtil_Print(wk, 5, 0, 0, stringBuffer, 0, 0x39e0);
+    GFL_StrBufFree(stringBuffer);
     wk->record = data;
 }
 
@@ -1319,7 +1319,7 @@ BOOL TDownloadUtil_UpdatePageBar(TDownloadWork *wk, int tab, int page, BOOL touc
 }
 
 void TDownloadUtil_PrintTitle(TDownloadWork *wk, int mode, int tab) {
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     int index;
 
     TDownloadUtil_ClearWindow(wk, T_DOWNLOAD_WINDOW_TITLE);
@@ -1330,9 +1330,9 @@ void TDownloadUtil_PrintTitle(TDownloadWork *wk, int mode, int tab) {
     } else if (mode == T_DOWNLOAD_MODE_DETAIL) {
         index = tab + 2;
     }
-    strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData[0], sTDownloadTitleMsgs[index]);
-    TDownloadUtil_Print(wk, T_DOWNLOAD_WINDOW_TITLE, 0, 4, strbuf, 0, 0x3c40);
-    GFL_StrBufFree(strbuf);
+    stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData[0], sTDownloadTitleMsgs[index]);
+    TDownloadUtil_Print(wk, T_DOWNLOAD_WINDOW_TITLE, 0, 4, stringBuffer, 0, 0x3c40);
+    GFL_StrBufFree(stringBuffer);
 }
 
 int TDownloadUtil_GetTouch(TDownloadWork *wk, BOOL held, int mode) {

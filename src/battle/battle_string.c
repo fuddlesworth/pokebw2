@@ -18,7 +18,7 @@
 #include "system/ui/ui_print_system.h"
 #include "system/ui/ui_word_set.h"
 
-typedef void (*BtlStringFunc)(StrBuf *strbuf, u16 message, const u32 *args);
+typedef void (*BtlStringFunc)(StrBuf *stringBuffer, u16 message, const u32 *args);
 
 // A standard message that has its own way to pick its variant
 typedef struct BtlStringHandler {
@@ -30,7 +30,7 @@ typedef struct BtlStringWork {
     BtlMainModule *mainModule;
     const BtlPokeCon *pokeCon;
     WordSet *wordSet;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     MsgData *msgData[11];
     // The arguments of BtlString_FormatStdMsg
     u32 args[9];
@@ -47,19 +47,19 @@ static void SetMonTrueNickname(u8 monId, u32 index);
 static void SetMonSpeciesName(u8 monId, u8 index);
 static void SetTrainerClassName(WordSet *wordSet, u8 index, u8 clientId);
 static void SetTrainerName(WordSet *wordSet, u8 index, u8 clientId);
-static void FormatStdMsgCore(StrBuf *strbuf, u16 message, const u32 *args);
+static void FormatStdMsgCore(StrBuf *stringBuffer, u16 message, const u32 *args);
 static const u16 *FindNextWordSetCommand(const u16 *str, u32 *category, u16 *index, u8 *param);
-static u8 CountMonNames(const StrBuf *strbuf);
-static void RegisterArgWords(StrBuf *strbuf, const u32 *args, WordSet *wordSet);
-static void FormatSetMsgDefault(StrBuf *strbuf, u16 message, const u32 *args);
-static void FormatSetMsgOneMon(StrBuf *strbuf, u16 message, const u32 *args);
-static void FormatSetMsgTwoMons(StrBuf *strbuf, u16 message, const u32 *args);
-static void FormatItemStatRise(StrBuf *strbuf, u16 message, const u32 *args);
-static void FormatStatChange(StrBuf *strbuf, u16 message, const u32 *args);
-static void FormatStatLimit(StrBuf *strbuf, u16 message, const u32 *args);
-static void FormatClientSideMsg(StrBuf *strbuf, u16 message, const u32 *args);
-static void FormatLearnMsgCore(StrBuf *strbuf, u16 message, const u32 *args);
-static void FormatYesNoMsgCore(StrBuf *strbuf, u16 message, const u32 *args);
+static u8 CountMonNames(const StrBuf *stringBuffer);
+static void RegisterArgWords(StrBuf *stringBuffer, const u32 *args, WordSet *wordSet);
+static void FormatSetMsgDefault(StrBuf *stringBuffer, u16 message, const u32 *args);
+static void FormatSetMsgOneMon(StrBuf *stringBuffer, u16 message, const u32 *args);
+static void FormatSetMsgTwoMons(StrBuf *stringBuffer, u16 message, const u32 *args);
+static void FormatItemStatRise(StrBuf *stringBuffer, u16 message, const u32 *args);
+static void FormatStatChange(StrBuf *stringBuffer, u16 message, const u32 *args);
+static void FormatStatLimit(StrBuf *stringBuffer, u16 message, const u32 *args);
+static void FormatClientSideMsg(StrBuf *stringBuffer, u16 message, const u32 *args);
+static void FormatLearnMsgCore(StrBuf *stringBuffer, u16 message, const u32 *args);
+static void FormatYesNoMsgCore(StrBuf *stringBuffer, u16 message, const u32 *args);
 
 // The message files, in the order of BtlStringWork's msgData
 static const u16 sMsgFiles[] = {
@@ -153,7 +153,7 @@ void BtlString_Init(BtlMainModule *mainModule, u8 clientId, const BtlPokeCon *po
     sWork.noFoeVariants = BtlSetup_IsBattleType(mainModule, BTL_SETUP_FLAG_200);
     sWork.trueNames = FALSE;
     sWork.wordSet = GFL_WordSetSystemCreateDefault(heapId);
-    sWork.strbuf = GFL_StrBufCreate(0x2f4, heapId);
+    sWork.stringBuffer = GFL_StrBufCreate(0x2f4, heapId);
     for (i = 0; i < 9; i++) {
         fileId = sMsgFiles[i];
         if (mode == BTL_STUDIO_MODE_FILM && fileId == TEXT_BANK_0019) {
@@ -168,7 +168,7 @@ void BtlString_Exit(void) {
     int i;
 
     GFL_WordSetSystemFree(sWork.wordSet);
-    GFL_StrBufFree(sWork.strbuf);
+    GFL_StrBufFree(sWork.stringBuffer);
     for (i = 0; i < 11; i++) {
         if (sWork.msgData[i] != NULL) {
             GFL_MsgDataFree(sWork.msgData[i]);
@@ -220,7 +220,7 @@ static void SetTrainerName(WordSet *wordSet, u8 index, u8 clientId) {
     }
 }
 
-void BtlString_FormatStdMsg(StrBuf *strbuf, u16 message, u32 count, ...) {
+void BtlString_FormatStdMsg(StrBuf *stringBuffer, u16 message, u32 count, ...) {
     va_list list;
     u32 i;
 
@@ -232,10 +232,10 @@ void BtlString_FormatStdMsg(StrBuf *strbuf, u16 message, u32 count, ...) {
         sWork.args[i++] = 0;
     }
     va_end(list);
-    BtlString_FormatStdMsgArgs(strbuf, message, sWork.args);
+    BtlString_FormatStdMsgArgs(stringBuffer, message, sWork.args);
 }
 
-void BtlString_FormatStdMsgArgs(StrBuf *strbuf, u16 message, const u32 *args) {
+void BtlString_FormatStdMsgArgs(StrBuf *stringBuffer, u16 message, const u32 *args) {
     u32 i;
 
     for (i = 0; i < NELEMS(sSideMessages); i++) {
@@ -246,25 +246,25 @@ void BtlString_FormatStdMsgArgs(StrBuf *strbuf, u16 message, const u32 *args) {
             break;
         }
     }
-    FormatStdMsgCore(strbuf, message, args);
+    FormatStdMsgCore(stringBuffer, message, args);
 }
 
-static void FormatStdMsgCore(StrBuf *strbuf, u16 message, const u32 *args) {
-    GFL_MsgDataLoadStrbuf(sWork.msgData[0], message, sWork.strbuf);
-    RegisterArgWords(sWork.strbuf, args, sWork.wordSet);
-    GFL_WordSetFormatStrbuf(sWork.wordSet, strbuf, sWork.strbuf);
+static void FormatStdMsgCore(StrBuf *stringBuffer, u16 message, const u32 *args) {
+    GFL_MsgDataLoadStrbuf(sWork.msgData[0], message, sWork.stringBuffer);
+    RegisterArgWords(sWork.stringBuffer, args, sWork.wordSet);
+    GFL_WordSetFormatStrbuf(sWork.wordSet, stringBuffer, sWork.stringBuffer);
 }
 
-void BtlString_FormatSetMsg(StrBuf *strbuf, u16 message, const u32 *args) {
+void BtlString_FormatSetMsg(StrBuf *stringBuffer, u16 message, const u32 *args) {
     u32 i;
 
     for (i = 0; i < NELEMS(sHandlers); i++) {
         if (message == sHandlers[i].message) {
-            sHandlers[i].func(strbuf, message, args);
+            sHandlers[i].func(stringBuffer, message, args);
             return;
         }
     }
-    FormatSetMsgDefault(strbuf, message, args);
+    FormatSetMsgDefault(stringBuffer, message, args);
 }
 
 // Finds the next word set command in a string, and returns the string after it, or NULL at its end
@@ -292,14 +292,14 @@ static const u16 *FindNextWordSetCommand(const u16 *str, u32 *category, u16 *ind
 }
 
 // Counts the Pokémon names in a message
-static u8 CountMonNames(const StrBuf *strbuf) {
+static u8 CountMonNames(const StrBuf *stringBuffer) {
     u8 param;
     u16 index;
     u32 category;
     u8 count;
     const u16 *str;
 
-    str = GFL_StrBufGetStringPtr(strbuf);
+    str = GFL_StrBufGetStringPtr(stringBuffer);
     count = 0;
     while (str != NULL) {
         str = FindNextWordSetCommand(str, &category, &index, &param);
@@ -317,7 +317,7 @@ static u8 CountMonNames(const StrBuf *strbuf) {
 }
 
 // Fills the word set from the arguments, by the commands in the string
-static void RegisterArgWords(StrBuf *strbuf, const u32 *args, WordSet *wordSet) {
+static void RegisterArgWords(StrBuf *stringBuffer, const u32 *args, WordSet *wordSet) {
     u16 eom;
     u16 tag;
     u8 skip[8];
@@ -331,7 +331,7 @@ static void RegisterArgWords(StrBuf *strbuf, const u32 *args, WordSet *wordSet) 
     }
 
     // A trainer name command takes no argument of its own, so the words after it take earlier arguments
-    str = GFL_StrBufGetStringPtr(strbuf);
+    str = GFL_StrBufGetStringPtr(stringBuffer);
     while (*str != eom) {
         if (*str == tag) {
             if (GFL_StrCmdIsWordSet(str)) {
@@ -349,7 +349,7 @@ static void RegisterArgWords(StrBuf *strbuf, const u32 *args, WordSet *wordSet) 
         }
     }
 
-    str = GFL_StrBufGetStringPtr(strbuf);
+    str = GFL_StrBufGetStringPtr(stringBuffer);
     while (*str != eom) {
         if (*str == tag) {
             if (GFL_StrCmdIsWordSet(str)) {
@@ -410,25 +410,25 @@ static void RegisterArgWords(StrBuf *strbuf, const u32 *args, WordSet *wordSet) 
     }
 }
 
-static void FormatSetMsgDefault(StrBuf *strbuf, u16 message, const u32 *args) {
-    GFL_MsgDataLoadStrbuf(sWork.msgData[1], message, sWork.strbuf);
-    if (CountMonNames(sWork.strbuf) == 2) {
-        FormatSetMsgTwoMons(strbuf, message, args);
+static void FormatSetMsgDefault(StrBuf *stringBuffer, u16 message, const u32 *args) {
+    GFL_MsgDataLoadStrbuf(sWork.msgData[1], message, sWork.stringBuffer);
+    if (CountMonNames(sWork.stringBuffer) == 2) {
+        FormatSetMsgTwoMons(stringBuffer, message, args);
     } else {
-        FormatSetMsgOneMon(strbuf, message, args);
+        FormatSetMsgOneMon(stringBuffer, message, args);
     }
 }
 
 // A message about one Pokémon, args[0]
-static void FormatSetMsgOneMon(StrBuf *strbuf, u16 message, const u32 *args) {
-    GFL_MsgDataLoadStrbuf(sWork.msgData[1], (u16)(message + GetMonVariant(args[0])), sWork.strbuf);
-    RegisterArgWords(sWork.strbuf, args, sWork.wordSet);
-    GFL_WordSetFormatStrbuf(sWork.wordSet, strbuf, sWork.strbuf);
+static void FormatSetMsgOneMon(StrBuf *stringBuffer, u16 message, const u32 *args) {
+    GFL_MsgDataLoadStrbuf(sWork.msgData[1], (u16)(message + GetMonVariant(args[0])), sWork.stringBuffer);
+    RegisterArgWords(sWork.stringBuffer, args, sWork.wordSet);
+    GFL_WordSetFormatStrbuf(sWork.wordSet, stringBuffer, sWork.stringBuffer);
 }
 
 // A message about two Pokémon, args[0] and args[1], in seven variants: three for the player's Pokémon by the other's
 // variant, and two each for a wild or a foe's Pokémon, by whether the other is of the same kind
-static void FormatSetMsgTwoMons(StrBuf *strbuf, u16 message, const u32 *args) {
+static void FormatSetMsgTwoMons(StrBuf *stringBuffer, u16 message, const u32 *args) {
     u8 target = args[1];
     int variant = GetMonVariant(args[0]);
 
@@ -448,13 +448,13 @@ static void FormatSetMsgTwoMons(StrBuf *strbuf, u16 message, const u32 *args) {
         message += 1;
     }
 load:
-    GFL_MsgDataLoadStrbuf(sWork.msgData[1], message, sWork.strbuf);
-    RegisterArgWords(sWork.strbuf, args, sWork.wordSet);
-    GFL_WordSetFormatStrbuf(sWork.wordSet, strbuf, sWork.strbuf);
+    GFL_MsgDataLoadStrbuf(sWork.msgData[1], message, sWork.stringBuffer);
+    RegisterArgWords(sWork.stringBuffer, args, sWork.wordSet);
+    GFL_WordSetFormatStrbuf(sWork.wordSet, stringBuffer, sWork.stringBuffer);
 }
 
 // An item raised a stat: args are the Pokémon, the item, the stat and how many stages
-static void FormatItemStatRise(StrBuf *strbuf, u16 message, const u32 *args) {
+static void FormatItemStatRise(StrBuf *stringBuffer, u16 message, const u32 *args) {
     u8 stat = args[2] - 1;
     int degree = 0;
     int variant;
@@ -472,12 +472,12 @@ static void FormatItemStatRise(StrBuf *strbuf, u16 message, const u32 *args) {
     loadItemNameToStrbuf(sWork.wordSet, 1, args[1]);
     // The stat's message, before the variant is added: only a variable of its own puts the variant second in the add
     base = message + stat * 3;
-    GFL_MsgDataLoadStrbuf(sWork.msgData[1], (u16)(base + variant), sWork.strbuf);
-    GFL_WordSetFormatStrbuf(sWork.wordSet, strbuf, sWork.strbuf);
+    GFL_MsgDataLoadStrbuf(sWork.msgData[1], (u16)(base + variant), sWork.stringBuffer);
+    GFL_WordSetFormatStrbuf(sWork.wordSet, stringBuffer, sWork.stringBuffer);
 }
 
 // A stat rose or fell: args are the Pokémon, the stat and how many stages
-static void FormatStatChange(StrBuf *strbuf, u16 message, const u32 *args) {
+static void FormatStatChange(StrBuf *stringBuffer, u16 message, const u32 *args) {
     u8 stat = args[1] - 1;
     int degree = 0;
 
@@ -489,21 +489,21 @@ static void FormatStatChange(StrBuf *strbuf, u16 message, const u32 *args) {
     }
     message += degree * 21;
     SetMonNickname(args[0], 0);
-    GFL_MsgDataLoadStrbuf(sWork.msgData[1], (u16)(message + stat * 3 + GetMonVariant(args[0])), sWork.strbuf);
-    GFL_WordSetFormatStrbuf(sWork.wordSet, strbuf, sWork.strbuf);
+    GFL_MsgDataLoadStrbuf(sWork.msgData[1], (u16)(message + stat * 3 + GetMonVariant(args[0])), sWork.stringBuffer);
+    GFL_WordSetFormatStrbuf(sWork.wordSet, stringBuffer, sWork.stringBuffer);
 }
 
 // A stat can't go any higher or lower: args are the Pokémon and the stat
-static void FormatStatLimit(StrBuf *strbuf, u16 message, const u32 *args) {
+static void FormatStatLimit(StrBuf *stringBuffer, u16 message, const u32 *args) {
     u8 stat = args[1] - 1;
 
     SetMonNickname(args[0], 0);
-    GFL_MsgDataLoadStrbuf(sWork.msgData[1], (u16)(message + stat * 3 + GetMonVariant(args[0])), sWork.strbuf);
-    GFL_WordSetFormatStrbuf(sWork.wordSet, strbuf, sWork.strbuf);
+    GFL_MsgDataLoadStrbuf(sWork.msgData[1], (u16)(message + stat * 3 + GetMonVariant(args[0])), sWork.stringBuffer);
+    GFL_WordSetFormatStrbuf(sWork.wordSet, stringBuffer, sWork.stringBuffer);
 }
 
 // Picks one of three messages by whose client args[0] is
-static void FormatClientSideMsg(StrBuf *strbuf, u16 message, const u32 *args) {
+static void FormatClientSideMsg(StrBuf *stringBuffer, u16 message, const u32 *args) {
     u8 clientId = args[0];
 
     if (clientId != GetPlayerClientID(sWork.mainModule)) {
@@ -515,27 +515,27 @@ static void FormatClientSideMsg(StrBuf *strbuf, u16 message, const u32 *args) {
     } else {
         message = 0x21;
     }
-    GFL_MsgDataLoadStrbuf(sWork.msgData[0], message, sWork.strbuf);
-    RegisterArgWords(sWork.strbuf, args, sWork.wordSet);
-    GFL_WordSetFormatStrbuf(sWork.wordSet, strbuf, sWork.strbuf);
+    GFL_MsgDataLoadStrbuf(sWork.msgData[0], message, sWork.stringBuffer);
+    RegisterArgWords(sWork.stringBuffer, args, sWork.wordSet);
+    GFL_WordSetFormatStrbuf(sWork.wordSet, stringBuffer, sWork.stringBuffer);
 }
 
-void BtlString_FormatMoveMsg(StrBuf *strbuf, u8 monId, u16 move) {
+void BtlString_FormatMoveMsg(StrBuf *stringBuffer, u8 monId, u16 move) {
     int variant = GetMonVariant(monId);
 
     SetMonNickname(monId, 0);
     move *= 3;
-    GFL_MsgDataLoadStrbuf(sWork.msgData[2], (u16)(move + variant), sWork.strbuf);
-    GFL_WordSetFormatStrbuf(sWork.wordSet, strbuf, sWork.strbuf);
+    GFL_MsgDataLoadStrbuf(sWork.msgData[2], (u16)(move + variant), sWork.stringBuffer);
+    GFL_WordSetFormatStrbuf(sWork.wordSet, stringBuffer, sWork.stringBuffer);
 }
 
-void BtlString_LoadTrainerWinLoseMsg(StrBuf *strbuf, u16 trainerId, u32 result) {
+void BtlString_LoadTrainerWinLoseMsg(StrBuf *stringBuffer, u16 trainerId, u32 result) {
     if (trainerId >= 0x800) {
         BtlSetup *setup = GetBattleSetupParam(sWork.mainModule);
         if (result == BTL_RESULT_DEFEAT) {
-            GFL_StrBufCopy(strbuf, setup->trainerWinMsg);
+            GFL_StrBufCopy(stringBuffer, setup->trainerWinMsg);
         } else {
-            GFL_StrBufCopy(strbuf, setup->trainerLoseMsg);
+            GFL_StrBufCopy(stringBuffer, setup->trainerLoseMsg);
         }
     } else if (trainerId != 0) {
         u16 message = (trainerId - 1) * 3;
@@ -544,68 +544,68 @@ void BtlString_LoadTrainerWinLoseMsg(StrBuf *strbuf, u16 trainerId, u32 result) 
         } else {
             message += 2;
         }
-        GFL_MsgDataLoadStrbuf(sWork.msgData[7], message, strbuf);
+        GFL_MsgDataLoadStrbuf(sWork.msgData[7], message, stringBuffer);
     }
 }
 
-void BtlString_LoadUIMsg(StrBuf *strbuf, u16 message) {
-    GFL_MsgDataLoadStrbuf(sWork.msgData[3], message, strbuf);
+void BtlString_LoadUIMsg(StrBuf *stringBuffer, u16 message) {
+    GFL_MsgDataLoadStrbuf(sWork.msgData[3], message, stringBuffer);
 }
 
-void BtlString_FormatLearnMsg(StrBuf *strbuf, u16 message, const u32 *args) {
-    FormatLearnMsgCore(strbuf, message, args);
+void BtlString_FormatLearnMsg(StrBuf *stringBuffer, u16 message, const u32 *args) {
+    FormatLearnMsgCore(stringBuffer, message, args);
 }
 
-static void FormatLearnMsgCore(StrBuf *strbuf, u16 message, const u32 *args) {
-    GFL_MsgDataLoadStrbuf(sWork.msgData[5], message, sWork.strbuf);
+static void FormatLearnMsgCore(StrBuf *stringBuffer, u16 message, const u32 *args) {
+    GFL_MsgDataLoadStrbuf(sWork.msgData[5], message, sWork.stringBuffer);
     sWork.trueNames = TRUE;
-    RegisterArgWords(sWork.strbuf, args, sWork.wordSet);
+    RegisterArgWords(sWork.stringBuffer, args, sWork.wordSet);
     sWork.trueNames = FALSE;
-    GFL_WordSetFormatStrbuf(sWork.wordSet, strbuf, sWork.strbuf);
+    GFL_WordSetFormatStrbuf(sWork.wordSet, stringBuffer, sWork.stringBuffer);
 }
 
-void BtlString_FormatYesNoMsg(StrBuf *strbuf, u16 message, const u32 *args) {
-    FormatYesNoMsgCore(strbuf, message, args);
+void BtlString_FormatYesNoMsg(StrBuf *stringBuffer, u16 message, const u32 *args) {
+    FormatYesNoMsgCore(stringBuffer, message, args);
 }
 
-static void FormatYesNoMsgCore(StrBuf *strbuf, u16 message, const u32 *args) {
-    GFL_MsgDataLoadStrbuf(sWork.msgData[6], message, sWork.strbuf);
-    RegisterArgWords(sWork.strbuf, args, sWork.wordSet);
-    GFL_WordSetFormatStrbuf(sWork.wordSet, strbuf, sWork.strbuf);
+static void FormatYesNoMsgCore(StrBuf *stringBuffer, u16 message, const u32 *args) {
+    GFL_MsgDataLoadStrbuf(sWork.msgData[6], message, sWork.stringBuffer);
+    RegisterArgWords(sWork.stringBuffer, args, sWork.wordSet);
+    GFL_WordSetFormatStrbuf(sWork.wordSet, stringBuffer, sWork.stringBuffer);
 }
 
-void BtlString_FormatLevelUpGains(StrBuf *strbuf, int hp, int attack, int defense, int spAttack, int spDefense,
+void BtlString_FormatLevelUpGains(StrBuf *stringBuffer, int hp, int attack, int defense, int spAttack, int spDefense,
                                   int speed) {
-    GFL_MsgDataLoadStrbuf(sWork.msgData[3], 0x10, sWork.strbuf);
+    GFL_MsgDataLoadStrbuf(sWork.msgData[3], 0x10, sWork.stringBuffer);
     WordSetNumber(sWork.wordSet, 0, hp, 2, 0, 1);
     WordSetNumber(sWork.wordSet, 1, attack, 2, 0, 1);
     WordSetNumber(sWork.wordSet, 2, defense, 2, 0, 1);
     WordSetNumber(sWork.wordSet, 3, spAttack, 2, 0, 1);
     WordSetNumber(sWork.wordSet, 4, spDefense, 2, 0, 1);
     WordSetNumber(sWork.wordSet, 5, speed, 2, 0, 1);
-    GFL_WordSetFormatStrbuf(sWork.wordSet, strbuf, sWork.strbuf);
+    GFL_WordSetFormatStrbuf(sWork.wordSet, stringBuffer, sWork.stringBuffer);
 }
 
-void BtlString_FormatLevelUpStats(StrBuf *strbuf, int hp, int attack, int defense, int spAttack, int spDefense,
+void BtlString_FormatLevelUpStats(StrBuf *stringBuffer, int hp, int attack, int defense, int spAttack, int spDefense,
                                   int speed) {
-    GFL_MsgDataLoadStrbuf(sWork.msgData[3], 0x11, sWork.strbuf);
+    GFL_MsgDataLoadStrbuf(sWork.msgData[3], 0x11, sWork.stringBuffer);
     WordSetNumber(sWork.wordSet, 0, hp, 3, 0, 1);
     WordSetNumber(sWork.wordSet, 1, attack, 3, 0, 1);
     WordSetNumber(sWork.wordSet, 2, defense, 3, 0, 1);
     WordSetNumber(sWork.wordSet, 3, spAttack, 3, 0, 1);
     WordSetNumber(sWork.wordSet, 4, spDefense, 3, 0, 1);
     WordSetNumber(sWork.wordSet, 5, speed, 3, 0, 1);
-    GFL_WordSetFormatStrbuf(sWork.wordSet, strbuf, sWork.strbuf);
+    GFL_WordSetFormatStrbuf(sWork.wordSet, stringBuffer, sWork.stringBuffer);
 }
 
-void BtlString_FormatMovieScriptMsg(StrBuf *strbuf, u32 message) {
-    GFL_MsgDataLoadStrbuf(sWork.msgData[9], message, sWork.strbuf);
-    GFL_WordSetFormatStrbuf(sWork.wordSet, strbuf, sWork.strbuf);
+void BtlString_FormatMovieScriptMsg(StrBuf *stringBuffer, u32 message) {
+    GFL_MsgDataLoadStrbuf(sWork.msgData[9], message, sWork.stringBuffer);
+    GFL_WordSetFormatStrbuf(sWork.wordSet, stringBuffer, sWork.stringBuffer);
 }
 
-void BtlString_FormatMovieMsg(StrBuf *strbuf, u16 message) {
-    GFL_MsgDataLoadStrbuf(sWork.msgData[10], message, sWork.strbuf);
-    GFL_WordSetFormatStrbuf(sWork.wordSet, strbuf, sWork.strbuf);
+void BtlString_FormatMovieMsg(StrBuf *stringBuffer, u16 message) {
+    GFL_MsgDataLoadStrbuf(sWork.msgData[10], message, sWork.stringBuffer);
+    GFL_WordSetFormatStrbuf(sWork.wordSet, stringBuffer, sWork.stringBuffer);
 }
 
 void BtlString_SetStudioWords(void) {

@@ -49,16 +49,16 @@ typedef struct {
     fx32 speed;
 } EmotionBubbleTask;
 
-static void FldeffEmotionBubble_InitResource(FieldEffectEmotionBubble *emotionBubble);
-static void FldeffEmotionBubble_DeleteResource(FieldEffectEmotionBubble *emotionBubble);
-static void FldeffEmotionBubble_InitHeldTask(FieldEffectTask *task, void *work);
-static void FldeffEmotionBubble_DeleteTask(FieldEffectTask *task, void *work);
-static void FldeffEmotionBubble_UpdateHeldTask(FieldEffectTask *task, void *work);
-static void FldeffEmotionBubble_UpdateTask(FieldEffectTask *task, void *work);
-static void FldeffEmotionBubble_DrawTask(FieldEffectTask *task, void *work);
-static void FldeffEmotionBubble_PlaySe(u32 kind);
-static void FldeffEmotionBubble_RotateByCamera(G3DCamera *camera, const VecFx32 *src, VecFx32 *dest);
-static void FldeffEmotionBubble_StepAnimation(EmotionBubbleTask *emotionBubbleTask, VecFx32 *pos);
+static void FieldEffectEmotionBubble_InitResource(FieldEffectEmotionBubble *emotionBubble);
+static void FieldEffectEmotionBubble_DeleteResource(FieldEffectEmotionBubble *emotionBubble);
+static void FieldEffectEmotionBubble_InitHeldTask(FieldEffectTask *task, void *work);
+static void FieldEffectEmotionBubble_DeleteTask(FieldEffectTask *task, void *work);
+static void FieldEffectEmotionBubble_UpdateHeldTask(FieldEffectTask *task, void *work);
+static void FieldEffectEmotionBubble_UpdateTask(FieldEffectTask *task, void *work);
+static void FieldEffectEmotionBubble_DrawTask(FieldEffectTask *task, void *work);
+static void FieldEffectEmotionBubble_PlaySe(u32 kind);
+static void FieldEffectEmotionBubble_RotateByCamera(G3DCamera *camera, const VecFx32 *src, VecFx32 *dest);
+static void FieldEffectEmotionBubble_StepAnimation(EmotionBubbleTask *emotionBubbleTask, VecFx32 *pos);
 
 // The models of the bubbles in the field effects' archive, by kind
 static const u32 EMOTION_BUBBLE_MODEL_FILES[EMOTION_BUBBLE_KIND_COUNT] = { 50, 51, 52, 53 };
@@ -67,10 +67,10 @@ static const u32 EMOTION_BUBBLE_MODEL_FILES[EMOTION_BUBBLE_KIND_COUNT] = { 50, 5
 // clang-format off
 static const FieldEffectTaskVTable EMOTION_BUBBLE_TASK_VTABLE = {
     sizeof(EmotionBubbleTask),
-    FldeffEmotionBubble_InitHeldTask,
-    FldeffEmotionBubble_DeleteTask,
-    FldeffEmotionBubble_UpdateHeldTask,
-    FldeffEmotionBubble_DrawTask,
+    FieldEffectEmotionBubble_InitHeldTask,
+    FieldEffectEmotionBubble_DeleteTask,
+    FieldEffectEmotionBubble_UpdateHeldTask,
+    FieldEffectEmotionBubble_DrawTask,
 };
 
 // clang-format on
@@ -79,33 +79,33 @@ static const FieldEffectTaskVTable EMOTION_BUBBLE_TASK_VTABLE = {
 // clang-format off
 static const FieldEffectTaskVTable EMOTION_BUBBLE_AUTO_END_TASK_VTABLE = {
     sizeof(EmotionBubbleTask),
-    FldeffEmotionBubble_InitHeldTask,
-    FldeffEmotionBubble_DeleteTask,
-    FldeffEmotionBubble_UpdateTask,
-    FldeffEmotionBubble_DrawTask,
+    FieldEffectEmotionBubble_InitHeldTask,
+    FieldEffectEmotionBubble_DeleteTask,
+    FieldEffectEmotionBubble_UpdateTask,
+    FieldEffectEmotionBubble_DrawTask,
 };
 
 // clang-format on
 
-void *FldeffEmotionBubble_Create(FieldEffects *effects, HeapID heapId) {
+void *FieldEffectEmotionBubble_Create(FieldEffects *effects, HeapID heapId) {
     FieldEffectEmotionBubble *emotionBubble =
         GFL_HeapAllocate(heapId, sizeof(FieldEffectEmotionBubble), TRUE, "fldeff_gyoe.c", 111);
     int i;
 
     emotionBubble->effects = effects;
-    FldeffEmotionBubble_InitResource(emotionBubble);
+    FieldEffectEmotionBubble_InitResource(emotionBubble);
     for (i = 0; i < EMOTION_BUBBLE_KIND_COUNT; i++) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(GFL_G3DMdlGetEngineModel(emotionBubble->models[i])->resMdl, FALSE);
     }
     return emotionBubble;
 }
 
-void FldeffEmotionBubble_Delete(FieldEffects *effects, void *data) {
-    FldeffEmotionBubble_DeleteResource(data);
+void FieldEffectEmotionBubble_Delete(FieldEffects *effects, void *data) {
+    FieldEffectEmotionBubble_DeleteResource(data);
     GFL_HeapFree(data);
 }
 
-static void FldeffEmotionBubble_InitResource(FieldEffectEmotionBubble *emotionBubble) {
+static void FieldEffectEmotionBubble_InitResource(FieldEffectEmotionBubble *emotionBubble) {
     int i;
     ArcTool *arc = FieldEffects_GetArc(emotionBubble->effects);
 
@@ -118,7 +118,7 @@ static void FldeffEmotionBubble_InitResource(FieldEffectEmotionBubble *emotionBu
     emotionBubble->depthOffset = 4;
 }
 
-static void FldeffEmotionBubble_DeleteResource(FieldEffectEmotionBubble *emotionBubble) {
+static void FieldEffectEmotionBubble_DeleteResource(FieldEffectEmotionBubble *emotionBubble) {
     int i;
 
     for (i = 0; i < EMOTION_BUBBLE_KIND_COUNT; i++) {
@@ -128,32 +128,32 @@ static void FldeffEmotionBubble_DeleteResource(FieldEffectEmotionBubble *emotion
     }
 }
 
-FieldEffectTask *FldeffEmotionBubble_SetActor(FieldEffects *effects, FieldActor *actor, u32 kind, BOOL playSE) {
+FieldEffectTask *FieldEffectEmotionBubble_SetActor(FieldEffects *effects, FieldActor *actor, u32 kind, BOOL playSE) {
     EmotionBubbleTaskParams params;
 
     params.kind = kind;
     params.playSE = playSE;
-    params.emotionBubble = FieldEffects_GetHandleData(effects, FLDEFF_EMOTION_BUBBLE);
+    params.emotionBubble = FieldEffects_GetHandleData(effects, FIELD_EFFECT_EMOTION_BUBBLE);
     params.actor = actor;
-    FldAct_GetIdentity(actor, &params.identity);
+    FieldActor_GetIdentity(actor, &params.identity);
     params.field = FieldEffects_GetField(effects);
     if (playSE == TRUE) {
-        FldeffEmotionBubble_PlaySe(kind);
+        FieldEffectEmotionBubble_PlaySe(kind);
     }
     return FieldEffects_TCBCreate(effects, &EMOTION_BUBBLE_TASK_VTABLE, NULL, 0, &params, 0);
 }
 
-FieldEffectTask *FldeffEmotionBubble_StartHeld(FieldEffects *effects, FieldActor *actor, u32 kind, BOOL playSE) {
+FieldEffectTask *FieldEffectEmotionBubble_StartHeld(FieldEffects *effects, FieldActor *actor, u32 kind, BOOL playSE) {
     EmotionBubbleTaskParams params;
 
     params.kind = kind;
     params.playSE = playSE;
-    params.emotionBubble = FieldEffects_GetHandleData(effects, FLDEFF_EMOTION_BUBBLE);
+    params.emotionBubble = FieldEffects_GetHandleData(effects, FIELD_EFFECT_EMOTION_BUBBLE);
     params.actor = actor;
-    FldAct_GetIdentity(actor, &params.identity);
+    FieldActor_GetIdentity(actor, &params.identity);
     params.field = FieldEffects_GetField(effects);
     if (playSE == TRUE) {
-        FldeffEmotionBubble_PlaySe(kind);
+        FieldEffectEmotionBubble_PlaySe(kind);
     }
     return FieldEffects_TCBCreate(effects, &EMOTION_BUBBLE_AUTO_END_TASK_VTABLE, NULL, 0, &params, 0);
 }
@@ -167,7 +167,7 @@ BOOL FldeffEmotionBubble_IsFinished(FieldEffectTask *task) {
     return TRUE;
 }
 
-static void FldeffEmotionBubble_InitHeldTask(FieldEffectTask *task, void *work) {
+static void FieldEffectEmotionBubble_InitHeldTask(FieldEffectTask *task, void *work) {
     EmotionBubbleTask *emotionBubbleTask = work;
     EmotionBubbleTaskParams *params = FieldEffects_GetObjectParam(task);
 
@@ -176,40 +176,40 @@ static void FldeffEmotionBubble_InitHeldTask(FieldEffectTask *task, void *work) 
     FieldEffects_UpdateObject(task);
 }
 
-static void FldeffEmotionBubble_DeleteTask(FieldEffectTask *task, void *work) {
+static void FieldEffectEmotionBubble_DeleteTask(FieldEffectTask *task, void *work) {
 }
 
 // Follow the actor; when it is gone, the bubble is done
-static void FldeffEmotionBubble_UpdateHeldTask(FieldEffectTask *task, void *work) {
+static void FieldEffectEmotionBubble_UpdateHeldTask(FieldEffectTask *task, void *work) {
     EmotionBubbleTask *emotionBubbleTask = work;
     VecFx32 pos;
 
-    if (!FldAct_CheckIdentity(emotionBubbleTask->params.actor, &emotionBubbleTask->params.identity)) {
+    if (!FieldActor_CheckIdentity(emotionBubbleTask->params.actor, &emotionBubbleTask->params.identity)) {
         emotionBubbleTask->done = TRUE;
         return;
     }
     CopyActorWPos(emotionBubbleTask->params.actor, &pos);
-    FldeffEmotionBubble_StepAnimation(emotionBubbleTask, &pos);
-    FieldEffects_SetObjectPos(task, &pos);
+    FieldEffectEmotionBubble_StepAnimation(emotionBubbleTask, &pos);
+    FieldEffects_SetObjectPosition(task, &pos);
 }
 
 // Follow the actor, and end once the bubble is done or the actor is gone
-static void FldeffEmotionBubble_UpdateTask(FieldEffectTask *task, void *work) {
+static void FieldEffectEmotionBubble_UpdateTask(FieldEffectTask *task, void *work) {
     EmotionBubbleTask *emotionBubbleTask = work;
     VecFx32 pos;
 
     if (emotionBubbleTask->done == TRUE ||
-        !FldAct_CheckIdentity(emotionBubbleTask->params.actor, &emotionBubbleTask->params.identity)) {
+        !FieldActor_CheckIdentity(emotionBubbleTask->params.actor, &emotionBubbleTask->params.identity)) {
         FieldEffects_DeleteObject(task);
         return;
     }
     CopyActorWPos(emotionBubbleTask->params.actor, &pos);
-    FldeffEmotionBubble_StepAnimation(emotionBubbleTask, &pos);
-    FieldEffects_SetObjectPos(task, &pos);
+    FieldEffectEmotionBubble_StepAnimation(emotionBubbleTask, &pos);
+    FieldEffects_SetObjectPosition(task, &pos);
 }
 
 // Draw the bubble moved toward the camera by its depth offset, through the projection matrix
-static void FldeffEmotionBubble_DrawTask(FieldEffectTask *task, void *work) {
+static void FieldEffectEmotionBubble_DrawTask(FieldEffectTask *task, void *work) {
     EmotionBubbleTask *emotionBubbleTask = work;
     SRTMatrix status = { { 0, 0, 0 }, { FX32_ONE, FX32_ONE, FX32_ONE } };
     const MtxFx44 *proj = NNS_G3dGlbGetProjectionMtx();
@@ -224,14 +224,14 @@ static void FldeffEmotionBubble_DrawTask(FieldEffectTask *task, void *work) {
     NNS_G3dGlbFlushP();
     NNS_G3dGeFlushBuffer();
     MTX_Identity33_(&status.rotation);
-    FieldEffects_GetObjectPos(task, &status.translation);
+    FieldEffects_GetObjectPosition(task, &status.translation);
     GFL_G3DSysDrawObjBBoxCull(emotionBubbleTask->params.emotionBubble->actors[emotionBubbleTask->params.kind], &status);
     NNS_G3dGlbSetProjectionMtx(&saved);
     NNS_G3dGlbFlushP();
     NNS_G3dGeFlushBuffer();
 }
 
-static void FldeffEmotionBubble_PlaySe(u32 kind) {
+static void FieldEffectEmotionBubble_PlaySe(u32 kind) {
     u32 se = 0;
 
     switch (kind) {
@@ -251,7 +251,7 @@ static void FldeffEmotionBubble_PlaySe(u32 kind) {
 }
 
 // Turns src from the camera's view space into the world's
-static void FldeffEmotionBubble_RotateByCamera(G3DCamera *camera, const VecFx32 *src, VecFx32 *dest) {
+static void FieldEffectEmotionBubble_RotateByCamera(G3DCamera *camera, const VecFx32 *src, VecFx32 *dest) {
     VecFx32 camPos;
     VecFx32 camUp;
     VecFx32 target;
@@ -268,7 +268,7 @@ static void FldeffEmotionBubble_RotateByCamera(G3DCamera *camera, const VecFx32 
 }
 
 // The bubble hops up and comes back down, then stays for 30 frames, above the actor's head as the camera sees it
-static void FldeffEmotionBubble_StepAnimation(EmotionBubbleTask *emotionBubbleTask, VecFx32 *pos) {
+static void FieldEffectEmotionBubble_StepAnimation(EmotionBubbleTask *emotionBubbleTask, VecFx32 *pos) {
     VecFx32 vec;
     G3DCamera *camera;
 
@@ -296,6 +296,6 @@ static void FldeffEmotionBubble_StepAnimation(EmotionBubbleTask *emotionBubbleTa
 
         vec = offset;
     }
-    FldeffEmotionBubble_RotateByCamera(camera, &vec, &vec);
+    FieldEffectEmotionBubble_RotateByCamera(camera, &vec, &vec);
     VEC_Add(&vec, pos, pos);
 }

@@ -89,7 +89,7 @@ struct GameData {
     BoxSaveAccessor *boxes;
     WifiList *wifiList;
     BGMInfo *bgmInfo;
-    MMSys *mmSys;
+    MMSys *mmSystem;
     EventWork *eventWork;
     MapMatrix *mapMatrix;
     FieldSound *fieldSound;
@@ -198,7 +198,7 @@ GameData *GameData_Create(HeapID heapId) {
 
     gameData->eventWork = getConstDataBlock(gameData->saveControl);
     gameData->mapMatrix = InitMapMatrix(heapId);
-    gameData->mmSys =
+    gameData->mmSystem =
         FldActSys_Create(heapId, 64, SaveControl_GetBlockPtr(gameData->saveControl, SAVE_BLOCK_STRENGTH_ROCKS));
     gameData->fieldSound = FieldSnd_Create(gameData, heapId);
     gameData->fieldStatus = FieldStatus_Create(heapId);
@@ -257,7 +257,7 @@ void GameData_Free(GameData *gameData) {
     GFL_HeapFree(gameData->wifiList);
     BoxSaveAccessor_Free(gameData->boxes);
     GFL_HeapFree(gameData->bagCursor);
-    FldActSys_Free(gameData->mmSys);
+    FldActSys_Free(gameData->mmSystem);
     FreeMapMatrix(gameData->mapMatrix);
     EventData_Free(gameData->eventData);
     FieldStatus_Free(gameData->fieldStatus);
@@ -395,7 +395,7 @@ BGMInfo *GameData_GetBGMInfo(GameData *gameData) {
 }
 
 MMSys *GameData_GetMMSys(GameData *gameData) {
-    return gameData->mmSys;
+    return gameData->mmSystem;
 }
 
 EventWork *GameData_GetEventWork(GameData *gameData) {
@@ -674,7 +674,7 @@ ShortcutMenuPos *GameData_GetShortcutMenuPos(GameData *gameData) {
 // Copies the save's blocks into the game data, unless the save is new
 static void GameData_LoadBackup(GameData *gameData) {
     PlayerState *playerState;
-    MMSys *mmSys;
+    MMSys *mmSystem;
     CityState *cityState;
     PlayerSave *playerSave;
     WifiList *wifiList;
@@ -687,8 +687,8 @@ static void GameData_LoadBackup(GameData *gameData) {
     TrainerDataSave_LoadPlayerInfo(gameData->saveControl, playerState);
     SaveControl_LoadPlayerState(gameData->saveControl, playerState);
 
-    mmSys = GameData_GetMMSys(gameData);
-    ActorSave_Load(mmSys, SaveControl_GetBlockPtr(gameData->saveControl, SAVE_BLOCK_FIELD_ACTORS));
+    mmSystem = GameData_GetMMSys(gameData);
+    ActorSave_Load(mmSystem, SaveControl_GetBlockPtr(gameData->saveControl, SAVE_BLOCK_FIELD_ACTORS));
 
     HighLinkSave_GetLevels(gameData->saveControl, GameData_GetMyPassPowerLevels(gameData));
     cityState = GameData_GetMyCityState(gameData);
@@ -711,7 +711,7 @@ static void GameData_LoadBackup(GameData *gameData) {
 // Copies the game data's copies back into the save's blocks
 static void GameData_SaveBackup(GameData *gameData) {
     PlayerState *playerState;
-    MMSys *mmSys;
+    MMSys *mmSystem;
     CityState *cityState;
     PlayerSave *playerSave;
     WifiList *wifiList;
@@ -721,8 +721,8 @@ static void GameData_SaveBackup(GameData *gameData) {
     TrainerDataSave_StorePlayerInfo(gameData->saveControl, playerState);
     SaveControl_SavePlayerState(gameData->saveControl, playerState);
 
-    mmSys = GameData_GetMMSys(gameData);
-    ActorSave_Save(mmSys, SaveControl_GetBlockPtr(gameData->saveControl, SAVE_BLOCK_FIELD_ACTORS));
+    mmSystem = GameData_GetMMSys(gameData);
+    ActorSave_Save(mmSystem, SaveControl_GetBlockPtr(gameData->saveControl, SAVE_BLOCK_FIELD_ACTORS));
 
     HighLinkSave_SetLevels(gameData->saveControl, GameData_GetMyPassPowerLevels(gameData));
     cityState = GameData_GetMyCityState(gameData);

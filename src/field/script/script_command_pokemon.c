@@ -1,6 +1,6 @@
 // The ROM names this file scrcmd_pokemon.c.
-// Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0). swan gives wf_location, stats_list and iv_set
-// one byte after each table, and calls iv_set's second column iv_val
+// Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0). swan gives wifi_location, stats_list and
+// iv_set one byte after each table, and calls iv_set's second column iv_val
 #include "types.h"
 #include "constants/places.h"
 #include "constants/pokemon.h"
@@ -41,7 +41,7 @@ BOOL CheckGetPartyPokemon(FieldScriptEnv *env, u32 index, PartyPkm **pkm) {
     return found;
 }
 
-u32 GetScrPokeStat(FieldScriptEnv *env, u32 index, u32 param) {
+u32 GetScriptPokemonStat(FieldScriptEnv *env, u32 index, u32 param) {
     PartyPkm *pkm;
 
     if (CheckGetPartyPokemon(env, index, &pkm) == TRUE) {
@@ -50,7 +50,7 @@ u32 GetScrPokeStat(FieldScriptEnv *env, u32 index, u32 param) {
     return 0;
 }
 
-BOOL CheckPokeMoveLearned_NonEgg(PartyPkm *pkm, u16 move) {
+BOOL CheckPokemonMoveLearned_NonEgg(PartyPkm *pkm, u16 move) {
     if (PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL) != 0) {
         return FALSE;
     }
@@ -63,7 +63,7 @@ BOOL CheckPokeMoveLearned_NonEgg(PartyPkm *pkm, u16 move) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_PokePartyGetTypes(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartyGetTypes(VM *vm, FieldScriptEnv *env) {
     u16 *type1 = ScriptReadVar(vm, env);
     u16 *type2 = ScriptReadVar(vm, env);
     u16 index = ScriptReadAny(vm, env);
@@ -79,12 +79,12 @@ BOOL Scrcmd_Pokemon_PokePartyGetTypes(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_PokePartyRecoverAll(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartyRecoverAll(VM *vm, FieldScriptEnv *env) {
     PokeParty_RecoverAll(GameData_GetParty(FieldScriptEnv_GetGameData(env)));
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_PokePartyGetEVTotal(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartyGetEVTotal(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     u16 index = ScriptReadAny(vm, env);
     PartyPkm *pkm;
@@ -102,7 +102,7 @@ BOOL Scrcmd_Pokemon_PokePartyGetEVTotal(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_PokePartyIsFullHP(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartyIsFullHP(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     u16 index = ScriptReadAny(vm, env);
     PartyPkm *pkm;
@@ -118,7 +118,7 @@ BOOL Scrcmd_Pokemon_PokePartyIsFullHP(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_PokePartyIsFullPP(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartyIsFullPP(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     u16 index = ScriptReadAny(vm, env);
     PartyPkm *pkm;
@@ -152,7 +152,7 @@ BOOL Scrcmd_Pokemon_PokePartyIsFullPP(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_PokePartyIsEgg(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartyIsEgg(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     u16 index = ScriptReadAny(vm, env);
     PartyPkm *pkm;
@@ -168,7 +168,7 @@ BOOL Scrcmd_Pokemon_PokePartyIsEgg(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_PokePartyGetHappiness(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartyGetHappiness(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     u16 index = ScriptReadAny(vm, env);
     PartyPkm *pkm;
@@ -182,7 +182,7 @@ BOOL Scrcmd_Pokemon_PokePartyGetHappiness(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_PokePartyAdjustHappiness(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartyAdjustHappiness(VM *vm, FieldScriptEnv *env) {
     u16 index = ScriptReadAny(vm, env);
     u16 delta = ScriptReadAny(vm, env);
     u16 mode = VM_Read16(vm);
@@ -197,21 +197,21 @@ BOOL Scrcmd_Pokemon_PokePartyAdjustHappiness(VM *vm, FieldScriptEnv *env) {
     }
     happiness = (u8)PokeParty_GetParam(pkm, PKM_PARAM_HAPPINESS, NULL);
     switch (mode) {
-    case POKE_PARTY_HAPPINESS_SET:
+    case POKEMON_PARTY_HAPPINESS_SET:
         if (delta > 255) {
             happiness = 255;
         } else {
             happiness = (u8)delta;
         }
         break;
-    case POKE_PARTY_HAPPINESS_ADD:
+    case POKEMON_PARTY_HAPPINESS_ADD:
         if (happiness + delta > 255) {
             happiness = 255;
         } else {
             happiness += (u8)delta;
         }
         break;
-    case POKE_PARTY_HAPPINESS_SUBTRACT:
+    case POKEMON_PARTY_HAPPINESS_SUBTRACT:
         if (happiness < delta) {
             happiness = 0;
         } else {
@@ -223,26 +223,26 @@ BOOL Scrcmd_Pokemon_PokePartyAdjustHappiness(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_PokePartyGetSpecies(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartyGetSpecies(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     u16 index = ScriptReadAny(vm, env);
 
-    if (GetScrPokeStat(env, index, PKM_PARAM_IS_EGG) != 0) {
+    if (GetScriptPokemonStat(env, index, PKM_PARAM_IS_EGG) != 0) {
         *result = SPECIES_EGG;
     } else {
-        *result = GetScrPokeStat(env, index, PKM_PARAM_SPECIES);
+        *result = GetScriptPokemonStat(env, index, PKM_PARAM_SPECIES);
     }
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_PokePartyGetForme(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartyGetForme(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     u16 index = ScriptReadAny(vm, env);
-    *result = GetScrPokeStat(env, index, PKM_PARAM_FORM);
+    *result = GetScriptPokemonStat(env, index, PKM_PARAM_FORM);
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_PokePartyGetMemberByType(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartyGetMemberByType(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     u16 kind = ScriptReadAny(vm, env);
     PokeParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
@@ -263,29 +263,29 @@ BOOL Scrcmd_Pokemon_PokePartyGetMemberByType(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_PokePartyGetCount(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartyGetCount(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     u16 kind = ScriptReadAny(vm, env);
     PokeParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
     int count;
 
     switch (kind) {
-    case POKE_PARTY_COUNT_ALL:
+    case POKEMON_PARTY_COUNT_ALL:
         count = PokeParty_GetPkmCount(party);
         break;
-    case POKE_PARTY_COUNT_NON_EGGS:
+    case POKEMON_PARTY_COUNT_NON_EGGS:
         count = howManyPartyPokesAreNotEggs(party);
         break;
-    case POKE_PARTY_COUNT_BATTLE_READY:
+    case POKEMON_PARTY_COUNT_BATTLE_READY:
         count = howManyPokesAreAbleToFight(party);
         break;
-    case POKE_PARTY_COUNT_EGGS:
+    case POKEMON_PARTY_COUNT_EGGS:
         count = countAllEggsInParty(party);
         break;
-    case POKE_PARTY_COUNT_BAD_EGGS:
+    case POKEMON_PARTY_COUNT_BAD_EGGS:
         count = countSanityEggsInParty(party);
         break;
-    case POKE_PARTY_COUNT_EMPTY_SLOTS:
+    case POKEMON_PARTY_COUNT_EMPTY_SLOTS:
         count = PokeParty_GetCapacity(party);
         int partyCount = PokeParty_GetPkmCount(party);
         if (count < partyCount) {
@@ -302,7 +302,7 @@ BOOL Scrcmd_Pokemon_PokePartyGetCount(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_PokePartyGetCountBySpecies(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartyGetCountBySpecies(VM *vm, FieldScriptEnv *env) {
     u16 species = ScriptReadAny(vm, env);
     u16 *result = ScriptReadVar(vm, env);
     PokeParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
@@ -327,7 +327,7 @@ BOOL Scrcmd_Pokemon_PokePartyGetCountBySpecies(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_BoxGetCount(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_BoxGetCount(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     u16 kind = ScriptReadAny(vm, env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
@@ -362,7 +362,7 @@ BOOL Scrcmd_Pokemon_BoxGetCount(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_PokePartyFindBySpecies(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartyFindBySpecies(VM *vm, FieldScriptEnv *env) {
     u16 species = ScriptReadAny(vm, env);
     u16 *found = ScriptReadVar(vm, env);
     u16 *indexOut = ScriptReadVar(vm, env);
@@ -392,7 +392,7 @@ BOOL Scrcmd_Pokemon_PokePartyFindBySpecies(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_PokePartyHasMove(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartyHasMove(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     u16 move = ScriptReadAny(vm, env);
     u16 index = ScriptReadAny(vm, env);
@@ -400,14 +400,14 @@ BOOL Scrcmd_Pokemon_PokePartyHasMove(VM *vm, FieldScriptEnv *env) {
 
     *result = FALSE;
     if (CheckGetPartyPokemon(env, index, &pkm) == TRUE) {
-        if (CheckPokeMoveLearned_NonEgg(pkm, move) == TRUE) {
+        if (CheckPokemonMoveLearned_NonEgg(pkm, move) == TRUE) {
             *result = TRUE;
         }
     }
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_PokePartyHasMoveAny(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartyHasMoveAny(VM *vm, FieldScriptEnv *env) {
     PokeParty *party = GameData_GetParty(FieldScriptEnv_GetGameData(env));
     u16 *result = ScriptReadVar(vm, env);
     u16 move = ScriptReadAny(vm, env);
@@ -417,7 +417,7 @@ BOOL Scrcmd_Pokemon_PokePartyHasMoveAny(VM *vm, FieldScriptEnv *env) {
     *result = 6;
     for (i = 0; i < count; i++) {
         PartyPkm *pkm = PokeParty_GetPkm(party, i);
-        if (CheckPokeMoveLearned_NonEgg(pkm, move) == TRUE) {
+        if (CheckPokemonMoveLearned_NonEgg(pkm, move) == TRUE) {
             *result = i;
             break;
         }
@@ -425,7 +425,7 @@ BOOL Scrcmd_Pokemon_PokePartyHasMoveAny(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_PokePartyAdd(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartyAdd(VM *vm, FieldScriptEnv *env) {
     GameData *gameData;
     HeapID heapId;
     u16 *result;
@@ -457,7 +457,7 @@ BOOL Scrcmd_Pokemon_PokePartyAdd(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_PokePartyAddEx(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartyAddEx(VM *vm, FieldScriptEnv *env) {
     GameData *gameData;
     HeapID heapId;
     u16 *result;
@@ -492,8 +492,8 @@ BOOL Scrcmd_Pokemon_PokePartyAddEx(VM *vm, FieldScriptEnv *env) {
     params.level = level;
     params.item = item;
     params.ability = ability;
-    params.hiddenAbility = params.ability == POKE_ABILITY_HIDDEN ? TRUE : FALSE;
-    if (params.ability >= POKE_ABILITY_HIDDEN) {
+    params.hiddenAbility = params.ability == POKEMON_ABILITY_HIDDEN ? TRUE : FALSE;
+    if (params.ability >= POKEMON_ABILITY_HIDDEN) {
         params.ability = 2;
     }
     params.sex = sex;
@@ -509,7 +509,7 @@ BOOL Scrcmd_Pokemon_PokePartyAddEx(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_PokePartyAddNPoke(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartyAddNPokemon(VM *vm, FieldScriptEnv *env) {
     GameData *gameData;
     HeapID heapId;
     PokeParty *party;
@@ -521,7 +521,7 @@ BOOL Scrcmd_Pokemon_PokePartyAddNPoke(VM *vm, FieldScriptEnv *env) {
     u16 ability;
     u16 sex;
     PartyPkm *pkm;
-    NPokeSpec spec;
+    NPokemonSpec spec;
 
     FieldScriptEnv_GetGameSystem(env);
     gameData = FieldScriptEnv_GetGameData(env);
@@ -535,7 +535,7 @@ BOOL Scrcmd_Pokemon_PokePartyAddNPoke(VM *vm, FieldScriptEnv *env) {
     ability = ScriptReadAny(vm, env);
     sex = ScriptReadAny(vm, env);
     pkm = GFL_HeapAllocate(HEAPID_TAIL(heapId), PokeParty_GetPkmRawSize(), TRUE, "scrcmd_pokemon.c", 0x3bd);
-    MI_CpuFill8(&spec, 0, sizeof(NPokeSpec));
+    MI_CpuFill8(&spec, 0, sizeof(NPokemonSpec));
     spec.species = species;
     spec.level = level;
     spec.nature = nature;
@@ -552,7 +552,7 @@ BOOL Scrcmd_Pokemon_PokePartyAddNPoke(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_PokePartyGetMoveCount(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartyGetMoveCount(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     u16 index = ScriptReadAny(vm, env);
     PartyPkm *pkm;
@@ -570,7 +570,7 @@ BOOL Scrcmd_Pokemon_PokePartyGetMoveCount(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_PokePartyGetMove(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartyGetMove(VM *vm, FieldScriptEnv *env) {
     PartyPkm *pkm;
     u16 slot;
     u16 index;
@@ -588,7 +588,7 @@ BOOL Scrcmd_Pokemon_PokePartyGetMove(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_PokePartyLearnMove(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartyLearnMove(VM *vm, FieldScriptEnv *env) {
     u16 index = ScriptReadAny(vm, env);
     u16 slot = ScriptReadAny(vm, env);
     u16 move = ScriptReadAny(vm, env);
@@ -630,7 +630,7 @@ BOOL Scrcmd_Pokemon_PokePartyLearnMove(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_PokePartyIsOriginGame(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartyIsOriginGame(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     u16 index = ScriptReadAny(vm, env);
     PlayerInfo *playerInfo = GetGameDataPlayerInfo(FieldScriptEnv_GetGameData(env));
@@ -679,7 +679,7 @@ BOOL Scrcmd_Pokemon_PokePartyIsOriginGame(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_PokePartySetForme(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartySetForme(VM *vm, FieldScriptEnv *env) {
     u16 index = ScriptReadAny(vm, env);
     u16 forme = ScriptReadAny(vm, env);
     FieldScriptEnv_GetScriptWork(env);
@@ -690,7 +690,7 @@ BOOL Scrcmd_Pokemon_PokePartySetForme(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_PokePartyChangeRotomForme(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartyChangeRotomForme(VM *vm, FieldScriptEnv *env) {
     u16 index = ScriptReadAny(vm, env);
     u16 forme = ScriptReadAny(vm, env);
     u16 slot = ScriptReadAny(vm, env);
@@ -702,7 +702,7 @@ BOOL Scrcmd_Pokemon_PokePartyChangeRotomForme(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_MoveReminderCheckPkm(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_MoveReminderCheckPkm(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     u16 index = ScriptReadAny(vm, env);
     HeapID heapId = FieldScriptEnv_GetHeapID(env);
@@ -715,15 +715,16 @@ BOOL Scrcmd_Pokemon_MoveReminderCheckPkm(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-// The place Scrcmd_Pokemon_PokePartyIsFromWhiteForest checks the egg location against, by the index the script gives
-static const u16 wf_location[1] = { PLACE_WHITE_FOREST };
+// The place ScriptCommand_Pokemon_PokemonPartyIsFromWhiteForest checks the egg location against, by the index the
+// script gives
+static const u16 wifi_location[1] = { PLACE_WHITE_FOREST };
 
-BOOL Scrcmd_Pokemon_PokePartyIsFromWhiteForest(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartyIsFromWhiteForest(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     u16 index = ScriptReadAny(vm, env);
     u16 city = ScriptReadAny(vm, env);
-    u16 eggLocation = GetScrPokeStat(env, index, PKM_PARAM_EGG_LOCATION);
-    if (eggLocation == wf_location[city]) {
+    u16 eggLocation = GetScriptPokemonStat(env, index, PKM_PARAM_EGG_LOCATION);
+    if (eggLocation == wifi_location[city]) {
         *result = TRUE;
     } else {
         *result = FALSE;
@@ -731,7 +732,7 @@ BOOL Scrcmd_Pokemon_PokePartyIsFromWhiteForest(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_PokePartyGetMetDate(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartyGetMetDate(VM *vm, FieldScriptEnv *env) {
     u16 *year = ScriptReadVar(vm, env);
     u16 *month = ScriptReadVar(vm, env);
     u16 *day = ScriptReadVar(vm, env);
@@ -750,18 +751,18 @@ BOOL Scrcmd_Pokemon_PokePartyGetMetDate(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-// The IVs that Scrcmd_Pokemon_PokePartySetIV may set, each with its highest value
+// The IVs that ScriptCommand_Pokemon_PokemonPartySetIV may set, each with its highest value
 typedef struct {
     u16 param;
     u16 max;
-} ScrPokeIVLimit;
+} ScriptPokemonIVLimit;
 
-static const ScrPokeIVLimit iv_set[6] = {
+static const ScriptPokemonIVLimit iv_set[6] = {
     { PKM_PARAM_IV_HP, 31 },    { PKM_PARAM_IV_ATTACK, 31 },    { PKM_PARAM_IV_DEFENSE, 31 },
     { PKM_PARAM_IV_SPEED, 31 }, { PKM_PARAM_IV_SP_ATTACK, 31 }, { PKM_PARAM_IV_SP_DEFENSE, 31 },
 };
 
-BOOL Scrcmd_Pokemon_PokePartySetIV(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartySetIV(VM *vm, FieldScriptEnv *env) {
     u16 index = ScriptReadAny(vm, env);
     u16 param = ScriptReadAny(vm, env);
     u16 value = ScriptReadAny(vm, env);
@@ -782,7 +783,7 @@ BOOL Scrcmd_Pokemon_PokePartySetIV(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-// The parameters Scrcmd_Pokemon_PokePartyGetParam may read
+// The parameters ScriptCommand_Pokemon_PokemonPartyGetParam may read
 static const u8 stats_list[20] = {
     PKM_PARAM_SPECIES,   PKM_PARAM_ITEM,      PKM_PARAM_ABILITY,    PKM_PARAM_REGION,       PKM_PARAM_FATEFUL_ENCOUNTER,
     PKM_PARAM_SEX,       PKM_PARAM_FORM,      PKM_PARAM_NATURE,     PKM_PARAM_IS_NICKNAMED, PKM_PARAM_ORIGIN_GAME,
@@ -790,7 +791,7 @@ static const u8 stats_list[20] = {
     PKM_PARAM_SPEED,     PKM_PARAM_SP_ATTACK, PKM_PARAM_SP_DEFENSE, PKM_PARAM_N_POKEMON,    PKM_PARAM_HP,
 };
 
-BOOL Scrcmd_Pokemon_PokePartyGetParam(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartyGetParam(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     u16 index = ScriptReadAny(vm, env);
     u16 param = ScriptReadAny(vm, env);
@@ -798,7 +799,7 @@ BOOL Scrcmd_Pokemon_PokePartyGetParam(VM *vm, FieldScriptEnv *env) {
 
     for (i = 0; i < 20; i++) {
         if (param == stats_list[i]) {
-            *result = GetScrPokeStat(env, index, param);
+            *result = GetScriptPokemonStat(env, index, param);
             return FALSE;
         }
     }
@@ -806,7 +807,7 @@ BOOL Scrcmd_Pokemon_PokePartyGetParam(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_BoxAdd(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_BoxAdd(VM *vm, FieldScriptEnv *env) {
     GameData *gameData;
     HeapID heapId;
     u16 *result;
@@ -837,7 +838,7 @@ BOOL Scrcmd_Pokemon_BoxAdd(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_BoxAddEx(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_BoxAddEx(VM *vm, FieldScriptEnv *env) {
     GameData *gameData;
     HeapID heapId;
     u16 *result;
@@ -871,7 +872,7 @@ BOOL Scrcmd_Pokemon_BoxAddEx(VM *vm, FieldScriptEnv *env) {
     params.level = level;
     params.item = item;
     params.ability = ability;
-    if (params.ability >= POKE_ABILITY_HIDDEN)
+    if (params.ability >= POKEMON_ABILITY_HIDDEN)
         params.ability = 2;
     params.sex = sex;
     if (params.sex >= 3)
@@ -884,7 +885,7 @@ BOOL Scrcmd_Pokemon_BoxAddEx(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_PokePartyAddEgg(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_PokemonPartyAddEgg(VM *vm, FieldScriptEnv *env) {
     GameData *gameData;
     HeapID heapId;
     PokeParty *party;
@@ -996,7 +997,7 @@ BOOL addPkmToParty(GameData *gameData, BoxPkmCreateParams *params) {
     return TRUE;
 }
 
-BOOL Scrcmd_Pokemon_MoneyAdd(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_MoneyAdd(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     GameData_GetPlayerState(gameData);
     u32 amount = ScriptReadAny(vm, env);
@@ -1005,7 +1006,7 @@ BOOL Scrcmd_Pokemon_MoneyAdd(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_MoneySub(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_MoneySub(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     GameData_GetPlayerState(gameData);
     u32 amount = ScriptReadAny(vm, env);
@@ -1014,7 +1015,7 @@ BOOL Scrcmd_Pokemon_MoneySub(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Pokemon_MoneyCheck(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pokemon_MoneyCheck(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     u32 amount = ScriptReadAny(vm, env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);

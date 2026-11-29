@@ -309,7 +309,7 @@ static void RegionalPokedexAward_InitText(RegionalPokedexAwardWork *wk) {
     PlayerInfo *playerInfo = GetGameDataPlayerInfo(wk->param->gameData);
     WordSet *wordSet;
     StrBuf *format;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     u8 i;
 
     wk->msgData = NULL;
@@ -332,24 +332,24 @@ static void RegionalPokedexAward_InitText(RegionalPokedexAwardWork *wk) {
 
     wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
     format = GFL_MsgDataLoadStrbufNew(wk->msgData, ScriptTitle_Text_Player);
-    strbuf = GFL_StrBufCreate(32, wk->heapId);
+    stringBuffer = GFL_StrBufCreate(32, wk->heapId);
     copyVarForText(wordSet, 0, playerInfo);
-    GFL_WordSetFormatStrbuf(wordSet, strbuf, format);
-    PrintQueue_PrintColor(wk->printQueue, BmpWin_GetBitmap(wk->windows[WINDOW_PLAYER_NAME]), 0, 0, strbuf, wk->font,
-                          PRINT_COLOR(1, 2, 0));
-    GFL_StrBufFree(strbuf);
+    GFL_WordSetFormatStrbuf(wordSet, stringBuffer, format);
+    PrintQueue_PrintColor(wk->printQueue, BmpWin_GetBitmap(wk->windows[WINDOW_PLAYER_NAME]), 0, 0, stringBuffer,
+                          wk->font, PRINT_COLOR(1, 2, 0));
+    GFL_StrBufFree(stringBuffer);
     GFL_StrBufFree(format);
     GFL_WordSetSystemFree(wordSet);
 
-    strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData, ScriptTitle_Text_DocumentCertifiesHaveMade);
-    PrintQueue_PrintColor(wk->printQueue, BmpWin_GetBitmap(wk->windows[WINDOW_CERTIFIES]), 0, 0, strbuf, wk->font,
+    stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, ScriptTitle_Text_DocumentCertifiesHaveMade);
+    PrintQueue_PrintColor(wk->printQueue, BmpWin_GetBitmap(wk->windows[WINDOW_CERTIFIES]), 0, 0, stringBuffer, wk->font,
                           PRINT_COLOR(1, 2, 0));
-    GFL_StrBufFree(strbuf);
+    GFL_StrBufFree(stringBuffer);
 
-    strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData, ScriptTitle_Text_GameFreakAllStaff);
-    PrintQueue_PrintColor(wk->printQueue, BmpWin_GetBitmap(wk->windows[WINDOW_STAFF]), 0, 0, strbuf, wk->font,
+    stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, ScriptTitle_Text_GameFreakAllStaff);
+    PrintQueue_PrintColor(wk->printQueue, BmpWin_GetBitmap(wk->windows[WINDOW_STAFF]), 0, 0, stringBuffer, wk->font,
                           PRINT_COLOR(1, 2, 0));
-    GFL_StrBufFree(strbuf);
+    GFL_StrBufFree(stringBuffer);
 
     for (i = 1; i < WINDOW_COUNT; i++) {
         BmpWin_Transfer(wk->windows[i]);

@@ -78,12 +78,12 @@ void FieldFlashG3D_Draw(FieldFlashG3D *flash, fx32 scale, u32 alpha) {
     }
 }
 
-BOOL Scrcmd_FldWipe3dobj_PlayFieldEffect(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_FieldWipe3dobj_PlayFieldEffect(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
-    void *g3dCi = Field_Get3DCi(GSYS_GetField(gsys));
+    void *g3dCutin = Field_Get3DCi(GSYS_GetField(gsys));
     u16 effectId = ScriptReadAny(vm, env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
-    GameEvent *event = EventFieldEffect_Create(gsys, g3dCi, effectId);
+    GameEvent *event = EventFieldEffect_Create(gsys, g3dCutin, effectId);
 
     if (event != NULL) {
         ScriptWork_CallEvent(work, event);
@@ -91,12 +91,12 @@ BOOL Scrcmd_FldWipe3dobj_PlayFieldEffect(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_FldWipe3dobj_PlayHMCutInEffect(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_FieldWipe3dobj_PlayHMCutInEffect(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
-    void *g3dCi = Field_Get3DCi(GSYS_GetField(gsys));
+    void *g3dCutin = Field_Get3DCi(GSYS_GetField(gsys));
     u16 partySlot = ScriptReadAny(vm, env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
-    GameEvent *event = EventFieldEffect_CreatePokeSprite(gsys, g3dCi, partySlot);
+    GameEvent *event = EventFieldEffect_CreatePokemonSprite(gsys, g3dCutin, partySlot);
 
     if (event != NULL) {
         ScriptWork_CallEvent(work, event);
@@ -104,12 +104,12 @@ BOOL Scrcmd_FldWipe3dobj_PlayHMCutInEffect(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_FldWipe3dobj_PlayAlderFlyEffect(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_FieldWipe3dobj_PlayAlderFlyEffect(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
-    void *g3dCi = Field_Get3DCi(GSYS_GetField(gsys));
+    void *g3dCutin = Field_Get3DCi(GSYS_GetField(gsys));
     u16 param = ScriptReadAny(vm, env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
-    GameEvent *event = EventFieldEffect_CreateAlderFly(gsys, g3dCi, param);
+    GameEvent *event = EventFieldEffect_CreateAlderFly(gsys, g3dCutin, param);
 
     if (event != NULL) {
         ScriptWork_CallEvent(work, event);
@@ -117,9 +117,9 @@ BOOL Scrcmd_FldWipe3dobj_PlayAlderFlyEffect(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_FldWipe3dobj_FieldEffect(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_FieldWipe3dobj_FieldEffect(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
-    void *g3dCi = Field_Get3DCi(GSYS_GetField(gsys));
+    void *g3dCutin = Field_Get3DCi(GSYS_GetField(gsys));
     u16 scriptId = ScriptReadAny(vm, env);
     BOOL found = FALSE;
     u16 effectId;
@@ -134,7 +134,7 @@ BOOL Scrcmd_FldWipe3dobj_FieldEffect(VM *vm, FieldScriptEnv *env) {
     }
     if (found) {
         ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
-        GameEvent *event = EventFieldEffect_Create(gsys, g3dCi, effectId);
+        GameEvent *event = EventFieldEffect_Create(gsys, g3dCutin, effectId);
 
         if (event != NULL) {
             ScriptWork_CallEvent(work, event);

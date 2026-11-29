@@ -8,12 +8,12 @@
 #include "struct_decls.h"
 #include "system/game/game_vm.h"
 
-BOOL Scrcmd_Menu_YesNoWin(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Menu_ListMenuInitCommon(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Menu_ListMenuAnchorTopLeft(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Menu_ListMenuAnchorTopRight(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Menu_ListMenuAdd(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Menu_ListMenuShow(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Menu_ListMenuShow2(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Menu_YesNoWindow(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Menu_ListMenuInitCommon(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Menu_ListMenuAnchorTopLeft(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Menu_ListMenuAnchorTopRight(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Menu_ListMenuAdd(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Menu_ListMenuShow(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Menu_ListMenuShow2(VM *vm, FieldScriptEnv *env);
 
 #endif // POKEBW2_FIELD_SCRIPT_SCRIPT_COMMAND_MENU_H

@@ -20,10 +20,10 @@ typedef struct WaterCurrentTile {
     u16 dir;
 } WaterCurrentTile;
 
-typedef struct WaterCurrentTileAcmd {
+typedef struct WaterCurrentTileActionCommand {
     u16 tileClass;
     u16 acmd;
-} WaterCurrentTileAcmd;
+} WaterCurrentTileActionCommand;
 
 typedef struct EventWaterCurrentMove {
     GameSystem *gsys;
@@ -31,7 +31,7 @@ typedef struct EventWaterCurrentMove {
     FieldPlayer *player;
     FieldActor *actor;
     const WaterCurrentTile *tile;
-    const WaterCurrentTileAcmd *flowTile;
+    const WaterCurrentTileActionCommand *flowTile;
     BOOL flowing;
     s32 flowPlayer;
     s32 endPlayer;
@@ -46,13 +46,13 @@ enum {
 
 const WaterCurrentTile *GetWaterCurrentTileConfig(u32 tileClass);
 BOOL IsTileWaterCurrent_(u32 tileClass);
-const WaterCurrentTileAcmd *GetWaterCurrentFlowTileConfig(u32 tileClass);
-u16 WaterCurrent_GetTileAcmd(EventWaterCurrentMove *work);
-u16 WaterCurrent_GetFlowAcmd(EventWaterCurrentMove *work);
+const WaterCurrentTileActionCommand *GetWaterCurrentFlowTileConfig(u32 tileClass);
+u16 WaterCurrent_GetTileActionCommand(EventWaterCurrentMove *work);
+u16 WaterCurrent_GetFlowActionCommand(EventWaterCurrentMove *work);
 void WaterCurrent_SlidePlayBumpSe(EventWaterCurrentMove *work);
 void WaterCurrent_SlidePlayBumpEffectSe(EventWaterCurrentMove *work);
 
-static const WaterCurrentTileAcmd WATER_CURRENT_FLOW_TILES[4] = {
+static const WaterCurrentTileActionCommand WATER_CURRENT_FLOW_TILES[4] = {
     { TILE_CLASS_LEDGE_RIGHT, 0x78 },
     { TILE_CLASS_LEDGE_LEFT, 0x77 },
     { TILE_CLASS_LEDGE_UP, 0x75 },
@@ -60,10 +60,10 @@ static const WaterCurrentTileAcmd WATER_CURRENT_FLOW_TILES[4] = {
 };
 
 static const WaterCurrentTile WATER_CURRENT_TILES[4] = {
-    { TILE_CLASS_WATER_CURRENT_LEFT, ACMD_WALK_3F + DIR_LEFT, DIR_LEFT },
-    { TILE_CLASS_WATER_CURRENT_RIGHT, ACMD_WALK_3F + DIR_RIGHT, DIR_RIGHT },
-    { TILE_CLASS_WATER_CURRENT_UP, ACMD_WALK_3F + DIR_UP, DIR_UP },
-    { TILE_CLASS_WATER_CURRENT_DOWN, ACMD_WALK_3F + DIR_DOWN, DIR_DOWN },
+    { TILE_CLASS_WATER_CURRENT_LEFT, ACTION_COMMAND_WALK_3F + DIR_LEFT, DIR_LEFT },
+    { TILE_CLASS_WATER_CURRENT_RIGHT, ACTION_COMMAND_WALK_3F + DIR_RIGHT, DIR_RIGHT },
+    { TILE_CLASS_WATER_CURRENT_UP, ACTION_COMMAND_WALK_3F + DIR_UP, DIR_UP },
+    { TILE_CLASS_WATER_CURRENT_DOWN, ACTION_COMMAND_WALK_3F + DIR_DOWN, DIR_DOWN },
 };
 
 const WaterCurrentTile *GetWaterCurrentTileConfig(u32 tileClass) {
@@ -84,7 +84,7 @@ BOOL IsTileWaterCurrent_(u32 tileClass) {
     return FALSE;
 }
 
-const WaterCurrentTileAcmd *GetWaterCurrentFlowTileConfig(u32 tileClass) {
+const WaterCurrentTileActionCommand *GetWaterCurrentFlowTileConfig(u32 tileClass) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
@@ -113,7 +113,7 @@ GameEventReturnCode WaterCurrent_SlideTaskMain(GameEvent *event, u32 *state, voi
         if (!IsTileWaterCurrent_(WaterCurrent_GetTileClass(work))) {
             *state = WATER_CURRENT_STATE_END;
         } else {
-            FldeffSurfPokemon_SetWakeEnabled(FieldPlayer_GetRideEffect(work->player), FALSE);
+            FieldEffectSurfPokemon_SetWakeEnabled(FieldPlayer_GetRideEffect(work->player), FALSE);
             WaterCurrent_SlidePlayLoopSe(work);
             *state = WATER_CURRENT_STATE_FLOW;
         }
@@ -161,14 +161,14 @@ BOOL IsTileWaterCurrent(u32 tileClass) {
     return IsTileWaterCurrent_(tileClass);
 }
 
-u16 WaterCurrent_GetTileAcmd(EventWaterCurrentMove *work) {
+u16 WaterCurrent_GetTileActionCommand(EventWaterCurrentMove *work) {
     if (work->tile) {
         return work->tile->acmd;
     }
     return 0;
 }
 
-u16 WaterCurrent_GetFlowAcmd(EventWaterCurrentMove *work) {
+u16 WaterCurrent_GetFlowActionCommand(EventWaterCurrentMove *work) {
     if (work->flowTile) {
         return work->flowTile->acmd;
     }
@@ -179,30 +179,30 @@ u16 WaterCurrent_GetTileClass(EventWaterCurrentMove *work) {
     VecFx32 pos;
 
     FieldPlayer_GetWPos(work->player, &pos);
-    return GetTileClass(GetTileTypeAtPos(Field_GetG3DMapper(work->field), &pos));
+    return GetTileClass(GetTileTypeAtPosition(Field_GetG3DMapper(work->field), &pos));
 }
 
 void WaterCurrent_SlideStartStep(EventWaterCurrentMove *work) {
     if (work->flowTile) {
-        FldAct_SetAcmd(work->actor, WaterCurrent_GetFlowAcmd(work));
+        FldAct_SetAcmd(work->actor, WaterCurrent_GetFlowActionCommand(work));
         WaterCurrent_SlidePlayBumpSe(work);
         work->flowing = TRUE;
     } else if (work->tile) {
-        FldAct_SetAcmd(work->actor, WaterCurrent_GetTileAcmd(work));
+        FldAct_SetAcmd(work->actor, WaterCurrent_GetTileActionCommand(work));
     }
 }
 
 void WaterCurrent_SlideFinishBump(EventWaterCurrentMove *work) {
     if (work->flowTile) {
         FieldEffects *effects = Field_GetFieldEffects(work->field);
-        u32 effectId = FLDEFF_SURF_POKEMON_SPLASH;
+        u32 effectId = FIELD_EFFECT_SURF_POKEMON_SPLASH;
         VecFx32 pos;
 
         if (!FieldEffects_IsLoaded(effects, effectId)) {
             FieldEffects_Load(effects, &effectId, 1);
         }
         FieldPlayer_GetWPos(work->player, &pos);
-        FldeffSurfPokemonSplash_StartAtPos(effects, 0, &pos);
+        FieldEffectSurfPokemonSplash_StartAtPosition(effects, 0, &pos);
         WaterCurrent_SlidePlayBumpEffectSe(work);
         work->flowTile = NULL;
         work->flowing = FALSE;
@@ -218,7 +218,7 @@ void WaterCurrent_SlideSelectBumpEntry(EventWaterCurrentMove *work) {
 }
 
 void WaterCurrent_SlideShowSurfPokemon(EventWaterCurrentMove *work) {
-    FldeffSurfPokemon_SetWakeEnabled(FieldPlayer_GetRideEffect(work->player), TRUE);
+    FieldEffectSurfPokemon_SetWakeEnabled(FieldPlayer_GetRideEffect(work->player), TRUE);
     FieldPlayer_SetGridHopLanded(work->player);
 }
 

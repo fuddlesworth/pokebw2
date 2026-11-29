@@ -25,9 +25,9 @@
 // The message files of the word categories, loaded for a while
 PMSWordBank *PMSWordBank_Create(u32 heapId);
 void PMSWordBank_Free(PMSWordBank *bank);
-void PMSWordBank_LoadWord(PMSWordBank *bank, u16 word, StrBuf *strbuf);
+void PMSWordBank_LoadWord(PMSWordBank *bank, u16 word, StrBuf *stringBuffer);
 // Loads one word, or clears the string for PMS_WORD_NULL
-void loadSayingToString(u16 saying, StrBuf *strbuf, HeapID heapId);
+void loadSayingToString(u16 saying, StrBuf *stringBuffer, HeapID heapId);
 // The word that message index of message file fileId is, or PMS_WORD_NULL
 u16 PMSWord_FromMessage(u16 fileId, u16 index);
 // The category and message index of a word, FALSE if it is past the last category

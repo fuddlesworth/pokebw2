@@ -10,24 +10,24 @@
 #include "system/game/game_vm.h"
 #include "system/save_data/save_data_save_control.h"
 
-BOOL Scrcmd_TrialHouse_TrialHouseWorkInit(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_TrialHouse_TrialHouseWorkInit(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     TrialHouseWork **workPtr = GetTrialHouseWkPPtr(GSYS_GetGameData(gsys));
 
     if (*workPtr == NULL) {
-        *workPtr = CreateTrialHouseWk(gsys);
+        *workPtr = CreateTrialHouseWork(gsys);
     }
     return FALSE;
 }
 
-BOOL Scrcmd_TrialHouse_TrialHouseWorkDelete(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_TrialHouse_TrialHouseWorkDelete(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
     TrialHouseWorkDelete(gsys, GetTrialHouseWkPPtr(GSYS_GetGameData(gsys)));
     return FALSE;
 }
 
-BOOL Scrcmd_TrialHouse_TrialHousePrepareParty(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_TrialHouse_TrialHousePrepareParty(VM *vm, FieldScriptEnv *env) {
     TrialHouseWork **workPtr;
 
     FieldScriptEnv_GetScriptWork(env);
@@ -36,7 +36,7 @@ BOOL Scrcmd_TrialHouse_TrialHousePrepareParty(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_TrialHouse_TrialHouseCallTeamSelect(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_TrialHouse_TrialHouseCallTeamSelect(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     TrialHouseWork **workPtr = GetTrialHouseWkPPtr(GSYS_GetGameData(gsys));
@@ -48,7 +48,7 @@ BOOL Scrcmd_TrialHouse_TrialHouseCallTeamSelect(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_TrialHouse_TrialHouseSetTrainer(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_TrialHouse_TrialHouseSetTrainer(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
     TrialHouseWork **workPtr;
     u16 mode;
@@ -63,18 +63,18 @@ BOOL Scrcmd_TrialHouse_TrialHouseSetTrainer(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_TrialHouse_TrialHouseMsgDisp(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_TrialHouse_TrialHouseMessageDisplay(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     TrialHouseWork **workPtr = GetTrialHouseWkPPtr(GSYS_GetGameData(gsys));
     u16 index = ScriptReadAny(vm, env);
     u16 actorId = ScriptReadAny(vm, env);
 
-    ScriptWork_CallEvent(work, TrialHouse_CreateTrainerMsgEvent(gsys, *workPtr, index, actorId));
+    ScriptWork_CallEvent(work, TrialHouse_CreateTrainerMessageEvent(gsys, *workPtr, index, actorId));
     return TRUE;
 }
 
-BOOL Scrcmd_TrialHouse_TrialHouseStartBattle(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_TrialHouse_TrialHouseStartBattle(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
@@ -82,7 +82,7 @@ BOOL Scrcmd_TrialHouse_TrialHouseStartBattle(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_TrialHouse_TrialHouseSetDownloadMode(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_TrialHouse_TrialHouseSetDownloadMode(VM *vm, FieldScriptEnv *env) {
     TrialHouseWork **workPtr;
 
     FieldScriptEnv_GetScriptWork(env);
@@ -91,7 +91,7 @@ BOOL Scrcmd_TrialHouse_TrialHouseSetDownloadMode(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_TrialHouse_TrialHouseSetBattleTestRank(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_TrialHouse_TrialHouseSetBattleTestRank(VM *vm, FieldScriptEnv *env) {
     GameData *gameData;
     u16 rank;
 
@@ -102,7 +102,7 @@ BOOL Scrcmd_TrialHouse_TrialHouseSetBattleTestRank(VM *vm, FieldScriptEnv *env) 
     return FALSE;
 }
 
-BOOL Scrcmd_TrialHouse_TrialHouseGetBattleTestRank(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_TrialHouse_TrialHouseGetBattleTestRank(VM *vm, FieldScriptEnv *env) {
     GameData *gameData;
     u16 *result;
 
@@ -113,7 +113,7 @@ BOOL Scrcmd_TrialHouse_TrialHouseGetBattleTestRank(VM *vm, FieldScriptEnv *env) 
     return FALSE;
 }
 
-BOOL Scrcmd_TrialHouse_TrialHouseDownloadExamination(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_TrialHouse_TrialHouseDownloadExamination(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     TrialHouseWork **workPtr = GetTrialHouseWkPPtr(GSYS_GetGameData(gsys));
@@ -122,7 +122,7 @@ BOOL Scrcmd_TrialHouse_TrialHouseDownloadExamination(VM *vm, FieldScriptEnv *env
     return TRUE;
 }
 
-BOOL Scrcmd_TrialHouse_TrialHouseCalcPointsStars(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_TrialHouse_TrialHouseCalculationPointsStars(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
     TrialHouseWork **workPtr;
     u16 *rank;
@@ -133,11 +133,11 @@ BOOL Scrcmd_TrialHouse_TrialHouseCalcPointsStars(VM *vm, FieldScriptEnv *env) {
     workPtr = GetTrialHouseWkPPtr(GSYS_GetGameData(gsys));
     rank = ScriptReadVar(vm, env);
     points = ScriptReadVar(vm, env);
-    TrialHouseCalcPointScore(gsys, *workPtr, rank, points);
+    TrialHouseCalculationPointScore(gsys, *workPtr, rank, points);
     return FALSE;
 }
 
-BOOL Scrcmd_TrialHouse_TrialHouseGetExaminationType(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_TrialHouse_TrialHouseGetExaminationType(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
     TrialHouseWork **workPtr;
     u16 *result;
@@ -150,7 +150,7 @@ BOOL Scrcmd_TrialHouse_TrialHouseGetExaminationType(VM *vm, FieldScriptEnv *env)
     return FALSE;
 }
 
-BOOL Scrcmd_TrialHouse_TrialHouseSaveData(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_TrialHouse_TrialHouseSaveData(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     TrialHouseWork **workPtr = GetTrialHouseWkPPtr(GSYS_GetGameData(gsys));
@@ -159,7 +159,7 @@ BOOL Scrcmd_TrialHouse_TrialHouseSaveData(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_TrialHouse_TrialHouseCallResults(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_TrialHouse_TrialHouseCallResults(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     u16 downloaded;
@@ -172,7 +172,7 @@ BOOL Scrcmd_TrialHouse_TrialHouseCallResults(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_TrialHouse_TrialHouseGetRecordMask(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_TrialHouse_TrialHouseGetRecordMask(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
     u16 *result;
 

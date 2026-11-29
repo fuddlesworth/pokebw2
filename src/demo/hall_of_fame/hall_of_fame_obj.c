@@ -400,8 +400,8 @@ void HallOfFameDemoObj_PrintPokemonInfo(HallOfFameDemoWork *wk) {
 
     str = GFL_MsgDataLoadStrbufNew(wk->msgData, HallOfFameDemo_Text_Empty);
     loadBoxPokemonNameToStrbuf(wk->wordSet, 0, pkm);
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->strbuf, str);
-    HallOfFameDemoObj_PrintFontOam(wk, HALL_OF_FAME_DEMO_FOAM_NAME, wk->font, wk->strbuf, 8, 0);
+    GFL_WordSetFormatStrbuf(wk->wordSet, wk->stringBuffer, str);
+    HallOfFameDemoObj_PrintFontOam(wk, HALL_OF_FAME_DEMO_FOAM_NAME, wk->font, wk->stringBuffer, 8, 0);
     GFL_StrBufFree(str);
 
     str = GFL_MsgDataLoadStrbufNew(wk->msgData, HallOfFameDemo_Text_Lv);
@@ -411,8 +411,8 @@ void HallOfFameDemoObj_PrintPokemonInfo(HallOfFameDemoWork *wk) {
 
     str = GFL_MsgDataLoadStrbufNew(wk->msgData, HallOfFameDemo_Text_Empty_2);
     WordSetNumber(wk->wordSet, 0, PML_PkmGetParam(pkm, PKM_PARAM_LEVEL, NULL), 3, 0, TRUE);
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->strbuf, str);
-    HallOfFameDemoObj_PrintFontOam(wk, HALL_OF_FAME_DEMO_FOAM_NAME, wk->font, wk->strbuf, 112 + width, 0);
+    GFL_WordSetFormatStrbuf(wk->wordSet, wk->stringBuffer, str);
+    HallOfFameDemoObj_PrintFontOam(wk, HALL_OF_FAME_DEMO_FOAM_NAME, wk->font, wk->stringBuffer, 112 + width, 0);
     GFL_StrBufFree(str);
 
     PML_PkmReEncrypt(pkm, wasEncrypted);
@@ -457,21 +457,21 @@ static void HallOfFameDemoObj_InitFontOam2nd(HallOfFameDemoWork *wk) {
 
     str = GFL_MsgDataLoadStrbufNew(wk->msgData, HallOfFameDemo_Text_Empty_3);
     copyVarForText(wk->wordSet, 0, wk->param->playerInfo);
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->strbuf, str);
-    HallOfFameDemoObj_PrintFontOam(wk, HALL_OF_FAME_DEMO_FOAM_PLAYER, wk->font, wk->strbuf, 8, 0);
+    GFL_WordSetFormatStrbuf(wk->wordSet, wk->stringBuffer, str);
+    HallOfFameDemoObj_PrintFontOam(wk, HALL_OF_FAME_DEMO_FOAM_PLAYER, wk->font, wk->stringBuffer, 8, 0);
     GFL_StrBufFree(str);
 
     str = GFL_MsgDataLoadStrbufNew(wk->msgData, HallOfFameDemo_Text_IdNo);
     WordSetNumber(wk->wordSet, 0, getTrainerID(wk->param->playerInfo), 5, 2, TRUE);
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->strbuf, str);
-    HallOfFameDemoObj_PrintFontOam(wk, HALL_OF_FAME_DEMO_FOAM_PLAYER, wk->font, wk->strbuf, 92, 0);
+    GFL_WordSetFormatStrbuf(wk->wordSet, wk->stringBuffer, str);
+    HallOfFameDemoObj_PrintFontOam(wk, HALL_OF_FAME_DEMO_FOAM_PLAYER, wk->font, wk->stringBuffer, 92, 0);
     GFL_StrBufFree(str);
 
     str = GFL_MsgDataLoadStrbufNew(wk->msgData, HallOfFameDemo_Text_Empty_4);
     WordSetNumber(wk->wordSet, 0, PlayTime_GetHours(wk->param->playTime), 3, 0, TRUE);
     WordSetNumber(wk->wordSet, 1, PlayTime_GetMinutes(wk->param->playTime), 2, 2, TRUE);
-    GFL_WordSetFormatStrbuf(wk->wordSet, wk->strbuf, str);
-    HallOfFameDemoObj_PrintFontOam(wk, HALL_OF_FAME_DEMO_FOAM_PLAYER, wk->font, wk->strbuf, 200, 0);
+    GFL_WordSetFormatStrbuf(wk->wordSet, wk->stringBuffer, str);
+    HallOfFameDemoObj_PrintFontOam(wk, HALL_OF_FAME_DEMO_FOAM_PLAYER, wk->font, wk->stringBuffer, 200, 0);
     GFL_StrBufFree(str);
 }
 

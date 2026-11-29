@@ -13,7 +13,7 @@
 #include "system/save_data/save_data_save_control.h"
 #include "system/ui/ui_word_set.h"
 
-BOOL Scrcmd_DownloadData_MemoryLinkCheckFlag(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_DownloadData_MemoryLinkCheckFlag(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     MemoryLinkSave *data =
         SaveControl_GetMemoryLink(GameData_GetSaveControl(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env))));
@@ -24,7 +24,7 @@ BOOL Scrcmd_DownloadData_MemoryLinkCheckFlag(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_DownloadData_MemoryLinkGetVar(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_DownloadData_MemoryLinkGetVar(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     MemoryLinkSave *data =
         SaveControl_GetMemoryLink(GameData_GetSaveControl(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env))));
@@ -35,7 +35,7 @@ BOOL Scrcmd_DownloadData_MemoryLinkGetVar(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_DownloadData_MemoryLinkIsPlayerLinked(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_DownloadData_MemoryLinkIsPlayerLinked(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     MemoryLinkSave *data =
         SaveControl_GetMemoryLink(GameData_GetSaveControl(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env))));
@@ -47,7 +47,7 @@ BOOL Scrcmd_DownloadData_MemoryLinkIsPlayerLinked(VM *vm, FieldScriptEnv *env) {
 }
 
 // Puts the name of the entry in the buffer
-BOOL Scrcmd_DownloadData_WordSetMemoryLinkPlayerName(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_DownloadData_WordSetMemoryLinkPlayerName(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     MemoryLinkSave *data =
         SaveControl_GetMemoryLink(GameData_GetSaveControl(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env))));
@@ -57,16 +57,16 @@ BOOL Scrcmd_DownloadData_WordSetMemoryLinkPlayerName(VM *vm, FieldScriptEnv *env
     u16 bufIndex = ScriptReadAny(vm, env);
     u8 value = MemoryLinkSave_GetPlayerGender(data, index);
     const u16 *name = MemoryLinkSave_GetPlayerName(data, index);
-    StrBuf *strbuf = GFL_StrBufCreate(64, HEAPID_TAIL(heapId));
+    StrBuf *stringBuffer = GFL_StrBufCreate(64, HEAPID_TAIL(heapId));
 
-    GFL_StrBufLoadFixedString(strbuf, name, 8);
-    GFL_WordSetSetStrbuf(wordSet, bufIndex, strbuf, value, 1, 2);
-    GFL_StrBufFree(strbuf);
+    GFL_StrBufLoadFixedString(stringBuffer, name, 8);
+    GFL_WordSetSetStrbuf(wordSet, bufIndex, stringBuffer, value, 1, 2);
+    GFL_StrBufFree(stringBuffer);
     return FALSE;
 }
 
 // Mode 0: whether the downloaded props were added. Mode 1: whether the musical's program is at least the downloaded one
-BOOL Scrcmd_DownloadData_MemoryLinkCheckMusical(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_DownloadData_MemoryLinkCheckMusical(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     SaveControl *save = GameData_GetSaveControl(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env)));
     MusicalSave *musical = getAddressOfMusicalDataInfo(save);
@@ -93,7 +93,7 @@ BOOL Scrcmd_DownloadData_MemoryLinkCheckMusical(VM *vm, FieldScriptEnv *env) {
 }
 
 // Adds the downloaded props the musical doesn't have, and sets the result when it added any
-BOOL Scrcmd_DownloadData_MemoryLinkAddMusicalProps(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_DownloadData_MemoryLinkAddMusicalProps(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     SaveControl *save = GameData_GetSaveControl(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env)));
     MemoryLinkSave *data = SaveControl_GetMemoryLink(save);

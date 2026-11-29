@@ -108,15 +108,15 @@ void PMSWordBank_Free(PMSWordBank *bank) {
     GFL_HeapFree(bank);
 }
 
-void PMSWordBank_LoadWord(PMSWordBank *bank, u16 word, StrBuf *strbuf) {
+void PMSWordBank_LoadWord(PMSWordBank *bank, u16 word, StrBuf *stringBuffer) {
     u32 category;
     u32 index;
 
     PMSWord_GetMessage(word, &category, &index);
-    GFL_MsgDataLoadStrbuf(bank->msgData[category], index, strbuf);
+    GFL_MsgDataLoadStrbuf(bank->msgData[category], index, stringBuffer);
 }
 
-void loadSayingToString(u16 saying, StrBuf *strbuf, HeapID heapId) {
+void loadSayingToString(u16 saying, StrBuf *stringBuffer, HeapID heapId) {
     u32 fileId;
     u32 index;
     MsgData *msgData;
@@ -126,10 +126,10 @@ void loadSayingToString(u16 saying, StrBuf *strbuf, HeapID heapId) {
         // The category becomes its message file in place: a separate variable doesn't match
         fileId = sCategoryMsgFiles[fileId];
         msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, fileId, heapId);
-        GFL_MsgDataLoadStrbuf(msgData, index, strbuf);
+        GFL_MsgDataLoadStrbuf(msgData, index, stringBuffer);
         GFL_MsgDataFree(msgData);
     } else {
-        GFL_StrBufClear(strbuf);
+        GFL_StrBufClear(stringBuffer);
     }
 }
 

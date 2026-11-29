@@ -13,12 +13,12 @@
 // The script plugin of the Poké Transfer Lab (plugin 4), commands from 1000
 
 enum {
-    PAL_PARK_INFO_RESULT,
-    PAL_PARK_INFO_HIGH_SCORE,
+    PALETTE_PARK_INFO_RESULT,
+    PALETTE_PARK_INFO_HIGH_SCORE,
 };
 
 // Runs Poké Transfer, whose DS Download Play parent sends the game to the other system
-static BOOL Scrcmd_Palpark_CallMbParent(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Palpark_CallMultibootParent(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
@@ -33,24 +33,24 @@ static BOOL Scrcmd_Palpark_CallMbParent(VM *vm, FieldScriptEnv *env) {
 }
 
 // Sets a variable to the last Poké Transfer's result or the high score (PAL_PARK_INFO_*, a byte in the script)
-static BOOL Scrcmd_Palpark_GetInfo(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Palpark_GetInfo(VM *vm, FieldScriptEnv *env) {
     u8 info = VM_Read8(vm);
     u16 *var = ScriptReadVar(vm, env);
     TrainerGameInfoSave *gameInfo = getTrainerGameInfoAddress(GameData_GetSaveControl(FieldScriptEnv_GetGameData(env)));
 
     switch (info) {
-    case PAL_PARK_INFO_RESULT:
+    case PALETTE_PARK_INFO_RESULT:
         *var = TrainerGameInfo_GetPalParkResult(gameInfo);
         break;
-    case PAL_PARK_INFO_HIGH_SCORE:
+    case PALETTE_PARK_INFO_HIGH_SCORE:
         *var = TrainerGameInfo_GetPalParkHighScore(gameInfo);
         break;
     }
     return FALSE;
 }
 
-const FieldScriptCommand PAL_PARK_SCRIPT_COMMANDS[] = {
-    Scrcmd_Palpark_CallMbParent,
-    Scrcmd_Palpark_GetInfo,
+const FieldScriptCommand PALETTE_PARK_SCRIPT_COMMANDS[] = {
+    ScriptCommand_Palpark_CallMultibootParent,
+    ScriptCommand_Palpark_GetInfo,
     (FieldScriptCommand)0xFFFFFFFF,
 };

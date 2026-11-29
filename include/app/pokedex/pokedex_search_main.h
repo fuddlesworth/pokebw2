@@ -110,7 +110,7 @@ typedef struct {
     Font *font;
     MsgData *msgData;
     WordSet *wordSet;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     PrintQueue *printQueue;
     FrameList *frameList;
     StrBuf *itemNames[POKEDEX_SEARCH_ITEM_NAME_COUNT];

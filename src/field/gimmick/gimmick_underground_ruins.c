@@ -72,7 +72,7 @@ void UndergroundRuins_ShowModel(GameSystem *gsys, u8 model) {
     FieldExpObj_SetActorHidden(work->expObj, 0, model + 1, FALSE);
 }
 
-void UndergroundRuins_SetAnmEnd(GameSystem *gsys, u16 atEnd) {
+void UndergroundRuins_SetAnimEnd(GameSystem *gsys, u16 atEnd) {
     GameData *gameData;
     GimmickWork *work;
     FieldExpObjAnm *anm;
@@ -84,7 +84,7 @@ void UndergroundRuins_SetAnmEnd(GameSystem *gsys, u16 atEnd) {
     for (i = 0; i < NELEMS(sAnimations); i++) {
         anm = FieldExpObj_GetAnmInfo(work->expObj, 0, 0, i);
         FieldExpObj_SetAnm(work->expObj, 0, 0, i, TRUE);
-        lastFrame = FieldExpObjAnm_GetLastFrame(anm);
+        lastFrame = FieldExpObjAnim_GetLastFrame(anm);
         if (atEnd == 1) {
             FieldExpObj_SetAnmFrame(work->expObj, 0, 0, i, lastFrame);
         } else {
@@ -93,7 +93,7 @@ void UndergroundRuins_SetAnmEnd(GameSystem *gsys, u16 atEnd) {
     }
 }
 
-void UndergroundRuins_PlayAnm(GameSystem *gsys, u16 forward) {
+void UndergroundRuins_PlayAnim(GameSystem *gsys, u16 forward) {
     GameData *gameData;
     GimmickWork *work;
     int i;
@@ -105,9 +105,9 @@ void UndergroundRuins_PlayAnm(GameSystem *gsys, u16 forward) {
         anm = FieldExpObj_GetAnmInfo(work->expObj, 0, 0, i);
         FieldExpObj_SetAnm(work->expObj, 0, 0, i, TRUE);
         if (forward == 1) {
-            FieldExpObjAnm_SetFrameStep(anm, FX32_ONE);
+            FieldExpObjAnim_SetFrameStep(anm, FX32_ONE);
         } else {
-            FieldExpObjAnm_SetFrameStep(anm, -FX32_ONE);
+            FieldExpObjAnim_SetFrameStep(anm, -FX32_ONE);
         }
         FieldExpObjAnm_SetLooped(anm, FALSE);
         FieldExpObjAnm_SetPaused(anm, FALSE);

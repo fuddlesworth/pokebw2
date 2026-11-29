@@ -8,7 +8,7 @@ variable, that of its first live range. It reads the objects with LLVM's `llvm-d
 apply the RELA relocations of MWCC's debug sections.
 
     locals.py src/ov033/trial_house.c func_ov033_0217acd4    # builds the object with ninja first
-    locals.py build/b2_us/src/ov033/trial_house.o CreateTrialHouseWk func_ov033_0217acd4
+    locals.py build/b2_us/src/ov033/trial_house.o CreateTrialHouseWork func_ov033_0217acd4
 """
 import argparse
 import re

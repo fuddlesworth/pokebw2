@@ -36,7 +36,7 @@ BOOL ScriptNative_WaitGameCommDisconnect(VM *vm, void *arg) {
     return FALSE;
 }
 
-BOOL Scrcmd_Network_GameCommDisconnect(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Network_GameCommDisconnect(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work;
     void **slot;
     u16 *result;
@@ -53,13 +53,13 @@ BOOL Scrcmd_Network_GameCommDisconnect(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Network_GameCommCheckDSiWiFi(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Network_GameCommCheckDSiWiFi(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     *result = isWirelessEnabled();
     return FALSE;
 }
 
-BOOL Scrcmd_Network_GameCommTryBoot(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Network_GameCommTryBoot(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
 
     gsys = FieldScriptEnv_GetGameSystem(env);
@@ -67,7 +67,7 @@ BOOL Scrcmd_Network_GameCommTryBoot(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Network_GameCommPause(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Network_GameCommPause(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
     GameCommSys *commSys;
 
@@ -89,7 +89,7 @@ BOOL Scrcmd_Network_GameCommPause(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Network_GameCommResume(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Network_GameCommResume(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
 
     gsys = FieldScriptEnv_GetGameSystem(env);
@@ -108,7 +108,7 @@ BOOL GameCommPause_Finish(FinishScriptSubEventsWork *work, u32 *state) {
     return TRUE;
 }
 
-BOOL Scrcmd_Network_FieldSubscreenIsEnabled(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Network_FieldSubscreenIsEnabled(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
     u16 *value;
 
@@ -118,7 +118,7 @@ BOOL Scrcmd_Network_FieldSubscreenIsEnabled(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Network_FieldSubscreenDisable(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Network_FieldSubscreenDisable(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GSYS_SetCGearOn(gsys, 0);
     GameData_SetCGearPowerRequest(GSYS_GetGameData(gsys), 0);

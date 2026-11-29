@@ -25,9 +25,9 @@
                 "z": 0
             },
             "unk3C": 0,
-            "stay": "FieldCameraAreaCalc_CIRCLE_AimPlayerCentre",
-            "enter": "FieldCameraAreaCalc_CIRCLE_AimPlayerCentre",
-            "exit": "FieldCameraAreaCalc_CIRCLE_AimPlayerCentre"
+            "stay": "FieldCameraAreaCalculation_CIRCLE_AimPlayerCentre",
+            "enter": "FieldCameraAreaCalculation_CIRCLE_AimPlayerCentre",
+            "exit": "FieldCameraAreaCalculation_CIRCLE_AimPlayerCentre"
         }
     ]
 }

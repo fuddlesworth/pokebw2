@@ -35,7 +35,7 @@ typedef struct {
     u32 screenResult;
     u8 picked[6];
     TrialHouseWork *work;
-} TrialHousePokeSelectData;
+} TrialHousePokemonSelectData;
 
 typedef struct {
     GameSystem *gsys;
@@ -63,9 +63,9 @@ enum {
 GameEvent *CallTrialHouseTeamSelect(GameSystem *gsys, TrialHouseWork *work, u32 mode, BOOL battleBox, u16 *result) {
     GameEvent *event;
     GameData *gameData = GSYS_GetGameData(gsys);
-    TrialHousePokeSelectData *data;
+    TrialHousePokemonSelectData *data;
 
-    event = GameEvent_Create(gsys, NULL, EventTrialHouseTeamSelect_Callback, sizeof(TrialHousePokeSelectData));
+    event = GameEvent_Create(gsys, NULL, EventTrialHouseTeamSelect_Callback, sizeof(TrialHousePokemonSelectData));
     data = GameEvent_GetData(event);
 
     data->gsys = gsys;
@@ -101,7 +101,7 @@ enum {
 };
 
 static GameEventReturnCode EventTrialHouseTeamSelect_Callback(GameEvent *event, u32 *state, void *work) {
-    TrialHousePokeSelectData *data = work;
+    TrialHousePokemonSelectData *data = work;
     GameSystem *gsys = data->gsys;
 
     switch (*state) {
@@ -135,7 +135,7 @@ GameEvent *CallTrialHouseBattle(GameSystem *gsys, TrialHouseWork *work) {
     return CreateTrialHouseBattleEvent(gsys, field, setup);
 }
 
-void SyncTrialHouseWkStatsFromBattle(TrialHouseWork *work, BtlSetup *setup) {
+void SyncTrialHouseWorkStatsFromBattle(TrialHouseWork *work, BtlSetup *setup) {
     PokeParty *party;
     int count;
     int totalHp;

@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "What a Hidden Grotto holds: res/field/hidden_hollows/<n>.json",
-    "description": "File n of ARCID_SCRCMD_HIDDEN_HOLLOW (a/2/7/3), grotto n's HollowFile (scrcmd_hidden_hollow.c), which Scrcmd_HiddenHollow_HiddenHollowGetParam reads for the slot and the group that the grotto rolled (hidden_hollow_generate.c); a grotto's mission gives its own Pokémon instead. tools/data/hidden_hollow_data.py packs them in order.",
+    "description": "File n of ARCID_SCRCMD_HIDDEN_HOLLOW (a/2/7/3), grotto n's HollowFile (scrcmd_hidden_hollow.c), which ScriptCommand_HiddenHollow_HiddenHollowGetParam reads for the slot and the group that the grotto rolled (hidden_hollow_generate.c); a grotto's mission gives its own Pokémon instead. tools/data/hidden_hollow_data.py packs them in order.",
     "type": "object",
     "additionalProperties": false,
     "required": [ "pokemon", "items", "hidden_items" ],

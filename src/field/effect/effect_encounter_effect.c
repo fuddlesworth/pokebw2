@@ -28,14 +28,14 @@
 #include "system/zone/zone_area_data.h"
 #include "system/zone/zone_data.h"
 
-#define ENCEFF_OVERLAYS 3
+#define ENCOUNTER_EFFECT_OVERLAYS 3
 #define MAX_TRAINER_IDS 50
 
 struct EncEff {
     void *eventData;
     void (*render)(EncEff *effect);
     Field *field;
-    u32 overlays[ENCEFF_OVERLAYS];
+    u32 overlays[ENCOUNTER_EFFECT_OVERLAYS];
     s32 overlayCount;
     void *workArea;
 };
@@ -59,9 +59,9 @@ enum {
     COUNT_TRAINERS_STATE_BATTLE_BOX,
 };
 
-static void EncEff_FreeWorkArea(EncEff *encEff);
-static void EncEff_LoadSubOvl(EncEff *encEff, u32 overlayId);
-static void EncEff_UnloadAllSubOverlays(EncEff *encEff);
+static void EncounterEffect_FreeWorkArea(EncEff *encEff);
+static void EncounterEffect_LoadSubOvl(EncEff *encEff, u32 overlayId);
+static void EncounterEffect_UnloadAllSubOverlays(EncEff *encEff);
 static GameEventReturnCode CountTrainersEvent_Callback(GameEvent *event, u32 *state, void *data);
 static int CountTrainersEvent_ScanParty(u32 playerId, GameData *gameData, TrainerIdList *ids);
 static int CountTrainersEvent_ScanBox(u32 playerId, GameData *gameData, u32 box, TrainerIdList *ids);
@@ -75,11 +75,12 @@ static const u16 SPECIAL_TRAINER_BGM[14] = { SEQ_BGM_VS_GYMLEADER, SEQ_BGM_VS_SH
                                              SEQ_BGM_VS_NEW_G_CIS, SEQ_BGM_VS_ELITE_PLASMA, SEQ_BGM_VS_BANJIROU,
                                              SEQ_BGM_VS_ACHROMA,   SEQ_BGM_VS_RIVAL };
 
-static const u8 SPECIAL_TRAINER_ENCEFF[32] = { 0x0b, 0x0c, 0x0d, 0x0e, 0x0f, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15,
-                                               0x16, 0x05, 0x0a, 0x05, 0x18, 0x19, 0x1a, 0x1a, 0x1a, 0x1a, 0x17,
-                                               0x1b, 0x1e, 0x1f, 0x05, 0x05, 0x09, 0x09, 0x00, 0x00, 0x00 };
+static const u8 SPECIAL_TRAINER_ENCOUNTER_EFFECT[32] = { 0x0b, 0x0c, 0x0d, 0x0e, 0x0f, 0x10, 0x11, 0x12,
+                                                         0x13, 0x14, 0x15, 0x16, 0x05, 0x0a, 0x05, 0x18,
+                                                         0x19, 0x1a, 0x1a, 0x1a, 0x1a, 0x17, 0x1b, 0x1e,
+                                                         0x1f, 0x05, 0x05, 0x09, 0x09, 0x00, 0x00, 0x00 };
 
-EncEff *EncEff_Create(HeapID heapId, Field *field) {
+EncEff *EncounterEffect_Create(HeapID heapId, Field *field) {
     EncEff *encEff = GFL_HeapAllocate(heapId, sizeof(EncEff), TRUE, "enceff.c", 110);
 
     encEff->field = field;
@@ -87,9 +88,9 @@ EncEff *EncEff_Create(HeapID heapId, Field *field) {
     return encEff;
 }
 
-void EncEff_Free(EncEff *encEff) {
-    EncEff_FreeWorkArea(encEff);
-    EncEff_UnloadAllSubOverlays(encEff);
+void EncounterEffect_Free(EncEff *encEff) {
+    EncounterEffect_FreeWorkArea(encEff);
+    EncounterEffect_UnloadAllSubOverlays(encEff);
     GFL_HeapFree(encEff);
 }
 
@@ -100,62 +101,62 @@ void EncEff_StartEvent(EncEff *encEff, GameEvent *event, s32 effect) {
 
     gsys = Field_GetGameSystem(field);
 
-    if (effect >= ENCEFF_COUNT) {
+    if (effect >= ENCOUNTER_EFFECT_COUNT) {
         effect = 0;
     }
-    if (GFL_HeapGetHighestAllocatableSize(HEAPID_FIELDMAP) < ENC_EFFECT_CONTROLLERS[effect].heapSize) {
+    if (GFL_HeapGetHighestAllocatableSize(HEAPID_FIELDMAP) < ENCOUNTER_EFFECT_CONTROLLERS[effect].heapSize) {
         effect = 7;
     }
-    if (ENC_EFFECT_CONTROLLERS[effect].overlay != -1) {
-        EncEff_LoadSubOvl(encEff, ENC_EFFECT_CONTROLLERS[effect].overlay);
+    if (ENCOUNTER_EFFECT_CONTROLLERS[effect].overlay != -1) {
+        EncounterEffect_LoadSubOvl(encEff, ENCOUNTER_EFFECT_CONTROLLERS[effect].overlay);
     }
-    effectEvent = ENC_EFFECT_CONTROLLERS[effect].create(gsys, field, ENC_EFFECT_CONTROLLERS[effect].param);
+    effectEvent = ENCOUNTER_EFFECT_CONTROLLERS[effect].create(gsys, field, ENCOUNTER_EFFECT_CONTROLLERS[effect].param);
     GameEvent_ChainNext(event, effectEvent);
     encEff->eventData = GameEvent_GetData(effectEvent);
-    encEff->render = ENC_EFFECT_CONTROLLERS[effect].render;
+    encEff->render = ENCOUNTER_EFFECT_CONTROLLERS[effect].render;
 }
 
-void *EncEff_GetEventData(EncEff *encEff) {
+void *EncounterEffect_GetEventData(EncEff *encEff) {
     return encEff->eventData;
 }
 
-void EncEff_CallRenderFunc(EncEff *encEff) {
+void EncounterEffect_CallRenderFunction(EncEff *encEff) {
     if (encEff->render != NULL) {
         encEff->render(encEff);
     }
 }
 
-void *EncEff_AllocWorkArea(EncEff *encEff, u32 size, HeapID heapId) {
+void *EncounterEffect_AllocWorkArea(EncEff *encEff, u32 size, HeapID heapId) {
     encEff->workArea = GFL_HeapAllocate(heapId, size, TRUE, "enceff.c", 229);
     return encEff->workArea;
 }
 
-static void EncEff_FreeWorkArea(EncEff *encEff) {
+static void EncounterEffect_FreeWorkArea(EncEff *encEff) {
     if (encEff->workArea != NULL) {
         GFL_HeapFree(encEff->workArea);
         encEff->workArea = NULL;
     }
 }
 
-void *EncEff_GetWorkArea(EncEff *encEff) {
+void *EncounterEffect_GetWorkArea(EncEff *encEff) {
     return encEff->workArea;
 }
 
-static void EncEff_LoadSubOvl(EncEff *encEff, u32 overlayId) {
+static void EncounterEffect_LoadSubOvl(EncEff *encEff, u32 overlayId) {
     GFL_OvlLoad(overlayId);
     encEff->overlays[encEff->overlayCount++] = overlayId;
 }
 
-void EncEff_LoadCaptureGridSubOvls(EncEff *encEff) {
-    EncEff_LoadSubOvl(encEff, OVERLAY_ID(148));
-    EncEff_LoadSubOvl(encEff, OVERLAY_ID(150));
+void EncounterEffect_LoadCaptureGridSubOvls(EncEff *encEff) {
+    EncounterEffect_LoadSubOvl(encEff, OVERLAY_ID(148));
+    EncounterEffect_LoadSubOvl(encEff, OVERLAY_ID(150));
 }
 
-void EncEff_LoadCaptureSubOvl(EncEff *encEff) {
-    EncEff_LoadSubOvl(encEff, OVERLAY_ID(148));
+void EncounterEffect_LoadCaptureSubOvl(EncEff *encEff) {
+    EncounterEffect_LoadSubOvl(encEff, OVERLAY_ID(148));
 }
 
-static void EncEff_UnloadAllSubOverlays(EncEff *encEff) {
+static void EncounterEffect_UnloadAllSubOverlays(EncEff *encEff) {
     s32 i = encEff->overlayCount;
 
     if (i > 0) {
@@ -170,8 +171,8 @@ static void EncEff_UnloadAllSubOverlays(EncEff *encEff) {
     }
 }
 
-void EventBattleCall_DecideEnvWild(s32 species, s32 form, s32 encountMode, BOOL isDouble, Field *field, u32 *encEffect,
-                                   u16 *bgm) {
+void EventBattleCall_DecideEnvWild(s32 species, s32 form, s32 encounterMode, BOOL isDouble, Field *field,
+                                   u32 *encEffect, u16 *bgm) {
     u16 zoneId = Field_GetPlayerStateZoneID(field);
     u16 parentZone = GetZoneParentZone(zoneId);
     u32 tileType;
@@ -249,12 +250,12 @@ void EventBattleCall_DecideEnvWild(s32 species, s32 form, s32 encountMode, BOOL 
         return;
     }
 
-    if (encountMode == ENCOUNT_MODE_EFFECT) {
+    if (encounterMode == ENCOUNTER_MODE_EFFECT) {
         *bgm = SEQ_BGM_VS_TSUYOPOKE;
         *encEffect = 0x20;
         return;
     }
-    if (encountMode == ENCOUNT_MODE_FISHING) {
+    if (encounterMode == ENCOUNTER_MODE_FISHING) {
         if (parentZone == ZONE_VICTORY_ROAD_2) {
             *bgm = SEQ_BGM_VS_TSUYOPOKE;
         } else {
@@ -308,7 +309,7 @@ void EventBattleCall_DecideEnvTrainer(u32 trainerId, Field *field, u32 *encEffec
 
     if (bgmGroup < NELEMS(SPECIAL_TRAINER_BGM)) {
         *bgm = SPECIAL_TRAINER_BGM[bgmGroup];
-        *encEffect = SPECIAL_TRAINER_ENCEFF[special];
+        *encEffect = SPECIAL_TRAINER_ENCOUNTER_EFFECT[special];
         return;
     }
     tileType = FieldPlayer_GetTileTypeUnder(Field_GetPlayer(field));
@@ -330,7 +331,7 @@ void EventBattleCall_DecideEnvTrainer(u32 trainerId, Field *field, u32 *encEffec
     *encEffect = env;
 }
 
-BOOL Scrcmd_Enceff_StartCountOtherOtIdsTask(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_EncounterEffect_StartCountOtherOtIdsTask(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);

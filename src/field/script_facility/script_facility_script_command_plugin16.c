@@ -14,7 +14,7 @@ typedef struct {
     Field *field;
 } Plugin16WaitData;
 
-static BOOL Scrcmd_Plugin16_ShowRuinsModel(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Plugin16_ShowRuinsModel(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
@@ -22,25 +22,25 @@ static BOOL Scrcmd_Plugin16_ShowRuinsModel(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_Plugin16_SetRuinsAnimFrame(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Plugin16_SetRuinsAnimFrame(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
-    UndergroundRuins_SetAnmEnd(gsys, ScriptReadAny(vm, env));
+    UndergroundRuins_SetAnimEnd(gsys, ScriptReadAny(vm, env));
     return FALSE;
 }
 
-static BOOL Scrcmd_Plugin16_PlayRuinsAnim(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Plugin16_PlayRuinsAnim(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
-    UndergroundRuins_PlayAnm(gsys, ScriptReadAny(vm, env));
+    UndergroundRuins_PlayAnim(gsys, ScriptReadAny(vm, env));
     return FALSE;
 }
 
-static BOOL Scrcmd_Plugin16_CallFormEvent(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Plugin16_CallFormEvent(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
-    GameEvent *event = SpPokeGimmick_CallFormEvent(FieldScriptEnv_GetGameSystem(env));
+    GameEvent *event = SpecialPokemonGimmick_CallFormEvent(FieldScriptEnv_GetGameSystem(env));
 
     if (event == NULL) {
         return FALSE;
@@ -49,31 +49,31 @@ static BOOL Scrcmd_Plugin16_CallFormEvent(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-static BOOL Scrcmd_Plugin16_HideActor2(VM *vm, FieldScriptEnv *env) {
-    SpPokeGimmick_HideActor2(FieldScriptEnv_GetGameSystem(env));
+static BOOL ScriptCommand_Plugin16_HideActor2(VM *vm, FieldScriptEnv *env) {
+    SpecialPokemonGimmick_HideActor2(FieldScriptEnv_GetGameSystem(env));
     return FALSE;
 }
 
-static BOOL Scrcmd_Plugin16_StartChase(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Plugin16_StartChase(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     Field *field = GSYS_GetField(FieldScriptEnv_GetGameSystem(env));
     FieldPlayer *player = Field_GetPlayer(field);
 
-    SpPokeGimmick_StartChase(field, ScriptReadAny(vm, env));
+    SpecialPokemonGimmick_StartChase(field, ScriptReadAny(vm, env));
     return FALSE;
 }
 
-// Waits for SpPokeGimmick_IsChaseDone to return TRUE
+// Waits for SpecialPokemonGimmick_IsChaseDone to return TRUE
 static GameEventReturnCode Plugin16_WaitChaseEvent(GameEvent *event, u32 *state, void *data) {
     Plugin16WaitData *wait = data;
 
-    if (SpPokeGimmick_IsChaseDone(wait->field) == TRUE) {
+    if (SpecialPokemonGimmick_IsChaseDone(wait->field) == TRUE) {
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
 }
 
-static BOOL Scrcmd_Plugin16_WaitChase(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Plugin16_WaitChase(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     Field *field = GSYS_GetField(gsys);
@@ -88,15 +88,17 @@ static BOOL Scrcmd_Plugin16_WaitChase(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-static BOOL Scrcmd_Plugin16_DropActor(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_Plugin16_DropActor(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
 
-    SpPokeGimmick_DropActor(GSYS_GetField(FieldScriptEnv_GetGameSystem(env)));
+    SpecialPokemonGimmick_DropActor(GSYS_GetField(FieldScriptEnv_GetGameSystem(env)));
     return FALSE;
 }
 
 const FieldScriptCommand PLUGIN_16_SCRIPT_COMMANDS[] = {
-    Scrcmd_Plugin16_ShowRuinsModel, Scrcmd_Plugin16_SetRuinsAnimFrame, Scrcmd_Plugin16_PlayRuinsAnim,
-    Scrcmd_Plugin16_CallFormEvent,  Scrcmd_Plugin16_HideActor2,        Scrcmd_Plugin16_StartChase,
-    Scrcmd_Plugin16_WaitChase,      Scrcmd_Plugin16_DropActor,         (FieldScriptCommand)0xFFFFFFFF,
+    ScriptCommand_Plugin16_ShowRuinsModel, ScriptCommand_Plugin16_SetRuinsAnimFrame,
+    ScriptCommand_Plugin16_PlayRuinsAnim,  ScriptCommand_Plugin16_CallFormEvent,
+    ScriptCommand_Plugin16_HideActor2,     ScriptCommand_Plugin16_StartChase,
+    ScriptCommand_Plugin16_WaitChase,      ScriptCommand_Plugin16_DropActor,
+    (FieldScriptCommand)0xFFFFFFFF,
 };

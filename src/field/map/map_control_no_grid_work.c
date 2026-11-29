@@ -18,70 +18,70 @@
 typedef struct {
     FieldPlayer *player;
     u32 unk04;
-} FieldmapCtrlNoGrid;
+} FieldMapControlNoGrid;
 
-static void FieldmapCtrlNoGrid_Create(Field *field, VecFx32 *pos, u16 dir);
-static void FieldmapCtrlNoGrid_Free(Field *field);
-static void FieldmapCtrlNoGrid_Update(Field *field, VecFx32 *pos);
-static VecFx32 *FieldmapCtrlNoGrid_GetPos(Field *field);
-static FieldmapCtrlNoGrid *FieldmapCtrlNoGrid_CreateWork(Field *field, HeapID heapId);
-static void FieldmapCtrlNoGrid_FreeWork(FieldmapCtrlNoGrid *controller);
-static void FieldmapCtrlNoGrid_MovePlayer(FieldmapCtrlNoGrid *controller);
+static void FieldMapControlNoGrid_Create(Field *field, VecFx32 *pos, u16 dir);
+static void FieldMapControlNoGrid_Free(Field *field);
+static void FieldMapControlNoGrid_Update(Field *field, VecFx32 *pos);
+static VecFx32 *FieldMapControlNoGrid_GetPosition(Field *field);
+static FieldMapControlNoGrid *FieldMapControlNoGrid_CreateWork(Field *field, HeapID heapId);
+static void FieldMapControlNoGrid_FreeWork(FieldMapControlNoGrid *controller);
+static void FieldMapControlNoGrid_MovePlayer(FieldMapControlNoGrid *controller);
 
-const FieldmapCtrlVTable FIELDMAP_CTRL_NOGRID = {
-    FIELDMAP_CTRL_TYPE_NOGRID, FieldmapCtrlNoGrid_Create, FieldmapCtrlNoGrid_Update,
-    FieldmapCtrlNoGrid_Free,   FieldmapCtrlNoGrid_GetPos,
+const FieldmapCtrlVTable FIELD_MAP_CONTROL_NO_GRID = {
+    FIELD_MAP_CONTROL_TYPE_NO_GRID, FieldMapControlNoGrid_Create,      FieldMapControlNoGrid_Update,
+    FieldMapControlNoGrid_Free,     FieldMapControlNoGrid_GetPosition,
 };
 
-const FieldmapCtrlVTable FIELDMAP_CTRL_HYBRID = {
-    FIELDMAP_CTRL_TYPE_HYBRID, FieldmapCtrlHybrid_Create, FieldmapCtrlHybrid_Update,
-    FieldmapCtrlHybrid_Free,   FieldmapCtrlHybrid_GetPos,
+const FieldmapCtrlVTable FIELD_MAP_CONTROL_HYBRID = {
+    FIELD_MAP_CONTROL_TYPE_HYBRID, FieldMapControlHybrid_Create,      FieldMapControlHybrid_Update,
+    FieldMapControlHybrid_Free,    FieldMapControlHybrid_GetPosition,
 };
 
-static void FieldmapCtrlNoGrid_Create(Field *field, VecFx32 *pos, u16 dir) {
+static void FieldMapControlNoGrid_Create(Field *field, VecFx32 *pos, u16 dir) {
     FieldPlayer *player;
 
     Field_GetCameraSystem(field);
     Field_GetNoGridMapper(field);
     player = Field_GetPlayer(field);
-    Field_SetController(field, FieldmapCtrlNoGrid_CreateWork(field, Field_GetHeapID(field)));
-    Field_SetPlayerPosPtr(field, GetMModelWPosPtr(FieldPlayer_GetActor(player)));
-    FieldPlayer_SetRailPos(
+    Field_SetController(field, FieldMapControlNoGrid_CreateWork(field, Field_GetHeapID(field)));
+    Field_SetPlayerPositionPtr(field, GetMModelWPositionPtr(FieldPlayer_GetActor(player)));
+    FieldPlayer_SetRailPosition(
         player, PlayerState_GetRailPos(GameData_GetPlayerState(GSYS_GetGameData(Field_GetGameSystem(field)))));
-    FieldPlayer_GetRailWorldPos(player, pos);
-    FieldPlayer_SetWPos(player, pos);
+    FieldPlayer_GetRailWorldPosition(player, pos);
+    FieldPlayer_SetWPosition(player, pos);
     FieldPlayer_SetDirection(player, dir);
 }
 
-static void FieldmapCtrlNoGrid_Free(Field *field) {
-    FieldmapCtrlNoGrid_FreeWork(Field_GetController(field));
+static void FieldMapControlNoGrid_Free(Field *field) {
+    FieldMapControlNoGrid_FreeWork(Field_GetController(field));
 }
 
-static void FieldmapCtrlNoGrid_Update(Field *field, VecFx32 *pos) {
-    FieldmapCtrlNoGrid_MovePlayer(Field_GetController(field));
+static void FieldMapControlNoGrid_Update(Field *field, VecFx32 *pos) {
+    FieldMapControlNoGrid_MovePlayer(Field_GetController(field));
 }
 
-static VecFx32 *FieldmapCtrlNoGrid_GetPos(Field *field) {
-    return GetMModelWPosPtr(FieldPlayer_GetActor(Field_GetPlayer(field)));
+static VecFx32 *FieldMapControlNoGrid_GetPosition(Field *field) {
+    return GetMModelWPositionPtr(FieldPlayer_GetActor(Field_GetPlayer(field)));
 }
 
-static FieldmapCtrlNoGrid *FieldmapCtrlNoGrid_CreateWork(Field *field, HeapID heapId) {
+static FieldMapControlNoGrid *FieldMapControlNoGrid_CreateWork(Field *field, HeapID heapId) {
     NoGridMapper *mapper = Field_GetNoGridMapper(field);
-    FieldmapCtrlNoGrid *controller =
-        GFL_HeapAllocate(heapId, sizeof(FieldmapCtrlNoGrid), TRUE, "fieldmap_ctrl_nogrid_work.c", 62);
+    FieldMapControlNoGrid *controller =
+        GFL_HeapAllocate(heapId, sizeof(FieldMapControlNoGrid), TRUE, "fieldmap_ctrl_nogrid_work.c", 62);
     FieldPlayer *player = Field_GetPlayer(field);
 
     controller->player = player;
-    FieldPlayer_CreateNogrid(player, heapId);
-    FieldNoGridMapper_SetCameraParent(mapper, FieldPlayer_GetNogridRailWork(player));
+    FieldPlayer_CreateNoGrid(player, heapId);
+    FieldNoGridMapper_SetCameraParent(mapper, FieldPlayer_GetNoGridRailWork(player));
     return controller;
 }
 
-static void FieldmapCtrlNoGrid_FreeWork(FieldmapCtrlNoGrid *controller) {
+static void FieldMapControlNoGrid_FreeWork(FieldMapControlNoGrid *controller) {
     GFL_HeapFree(controller);
 }
 
-static void FieldmapCtrlNoGrid_MovePlayer(FieldmapCtrlNoGrid *controller) {
+static void FieldMapControlNoGrid_MovePlayer(FieldMapControlNoGrid *controller) {
     u32 pressedKeys = GCTX_HIDGetPressedKeys();
     u32 heldKeys = GCTX_HIDGetHeldKeys();
 

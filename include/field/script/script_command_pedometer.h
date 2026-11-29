@@ -8,8 +8,8 @@
 #include "struct_decls.h"
 #include "system/game/game_vm.h"
 
-BOOL Scrcmd_Pedometer_PedometerStart(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Pedometer_PedometerEnd(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Pedometer_PedometerGet(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Pedometer_PedometerStart(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Pedometer_PedometerEnd(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Pedometer_PedometerGet(VM *vm, FieldScriptEnv *env);
 
 #endif // POKEBW2_FIELD_SCRIPT_SCRIPT_COMMAND_PEDOMETER_H

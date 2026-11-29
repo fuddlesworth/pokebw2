@@ -158,7 +158,7 @@ void GrassTask_Start(FieldEffects *effects, FieldActor *actor, BOOL animate, int
     fx32 height;
 
     if (kind < GRASS_KIND_COUNT) {
-        params.grass = FieldEffects_GetHandleData(effects, FLDEFF_GRASS);
+        params.grass = FieldEffects_GetHandleData(effects, FIELD_EFFECT_GRASS);
         params.actor = actor;
         params.kind = kind;
         params.uid = GetActorUID(actor);
@@ -166,7 +166,7 @@ void GrassTask_Start(FieldEffects *effects, FieldActor *actor, BOOL animate, int
         params.gx = GetGPosX(actor);
         params.gz = GetGPosZ(actor);
         ConvGXZToVector(params.gx, params.gz, &pos);
-        pos.y = GetActorPosY(actor);
+        pos.y = GetActorPositionY(actor);
         // The step back in z is written in both branches, which sets the registers
         if (CheckActorFlag(actor, ACTOR_FLAG_RAIL)) {
             pos.y += FX32_CONST(7);
@@ -190,8 +190,8 @@ static void GrassTask_Init(FieldEffectTask *task, void *work) {
     u16 actorIndex;
 
     grassTask->params = *params;
-    FldAct_GetIdentity(params->actor, &grassTask->identity);
-    FieldEffects_SetObjectPos(task, &params->pos);
+    FieldActor_GetIdentity(params->actor, &grassTask->identity);
+    FieldEffects_SetObjectPosition(task, &params->pos);
     kind = grassTask->params.kind;
     request.texMat = grassTask->params.grass->matIndices[kind];
     request.scaleX = FX32_CONST(2);
@@ -237,8 +237,8 @@ static void GrassTask_Update(FieldEffectTask *task, void *work) {
         if (GRASS_ENDS_ON_LEAVE[grassTask->params.kind] == TRUE) {
             FieldActor *actor = grassTask->params.actor;
 
-            if (FldAct_CheckIdentity(actor, &grassTask->identity) == TRUE && !GrassTask_IsActorOnTile(grassTask) &&
-                GetActorMotionDir(actor) == DIR_DOWN) {
+            if (FieldActor_CheckIdentity(actor, &grassTask->identity) == TRUE && !GrassTask_IsActorOnTile(grassTask) &&
+                GetActorMotionDirection(actor) == DIR_DOWN) {
                 FieldEffects_DeleteObject(task);
                 return;
             }
@@ -248,7 +248,7 @@ static void GrassTask_Update(FieldEffectTask *task, void *work) {
         }
         break;
     case GRASS_STATE_SETTLE:
-        if (!FldAct_CheckIdentity(grassTask->params.actor, &grassTask->identity)) {
+        if (!FieldActor_CheckIdentity(grassTask->params.actor, &grassTask->identity)) {
             FieldEffects_DeleteObject(task);
             return;
         }
@@ -258,7 +258,7 @@ static void GrassTask_Update(FieldEffectTask *task, void *work) {
     case GRASS_STATE_SETTLED:
         grassTask->state++;
     case GRASS_STATE_WAIT_LEAVE:
-        if (!FldAct_CheckIdentity(grassTask->params.actor, &grassTask->identity)) {
+        if (!FieldActor_CheckIdentity(grassTask->params.actor, &grassTask->identity)) {
             FieldEffects_DeleteObject(task);
             return;
         }
@@ -280,9 +280,9 @@ static BOOL GrassTask_IsActorOnTile(GrassTask *grassTask) {
     u8 endsOnLeave = GRASS_ENDS_ON_LEAVE[grassTask->params.kind];
 
     if (grassTask->params.gx != gx || grassTask->params.gz != gz) {
-        if (endsOnLeave == FALSE && GetActorMotionDir(actor) == DIR_UP) {
-            gx = FldAct_GetInitGPosX(actor);
-            gz = FldAct_GetInitGPosZ(actor);
+        if (endsOnLeave == FALSE && GetActorMotionDirection(actor) == DIR_UP) {
+            gx = FieldActor_GetInitGPositionX(actor);
+            gz = FieldActor_GetInitGPositionZ(actor);
             if (grassTask->params.gx == gx && grassTask->params.gz == gz) {
                 return TRUE;
             }

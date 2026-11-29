@@ -8,10 +8,10 @@
         "$schema": { "type": "string", "description": "This schema, for editors" },
         "luminance": {
             "type": "array", "minItems": 4, "maxItems": 4,
-            "description": "The four files that FieldPalaceSys_InitPostFX picks from by the area owner's version class (Intrude_GetAreaOwnerVersionClass) and whether the player has been to the world's town (FieldPalaceSys_CheckEventFlag): 0 and 1 for class 2, 2 and 3 for class 1, the second of each once the player has",
+            "description": "The four files that FieldPalaceSystem_InitPostFX picks from by the area owner's version class (Intrude_GetAreaOwnerVersionClass) and whether the player has been to the world's town (FieldPalaceSystem_CheckEventFlag): 0 and 1 for class 2, 2 and 3 for class 1, the second of each once the player has",
             "items": {
                 "type": "array", "minItems": 1,
-                "description": "A file's entries, a PalaceLuminanceEntry each: FieldPalaceSys_LoadLuminanceTable takes the first from the second on that matches the area and the season, or else the first",
+                "description": "A file's entries, a PalaceLuminanceEntry each: FieldPalaceSystem_LoadLuminanceTable takes the first from the second on that matches the area and the season, or else the first",
                 "items": {
                     "type": "object", "additionalProperties": false, "required": [ "area", "season", "unk2", "table" ],
                     "properties": {

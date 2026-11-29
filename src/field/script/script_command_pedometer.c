@@ -8,19 +8,19 @@
 #include "system/game/game_vm.h"
 #include "system/save_data/save_data_save_control.h"
 
-BOOL Scrcmd_Pedometer_PedometerStart(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pedometer_PedometerStart(VM *vm, FieldScriptEnv *env) {
     PlayerSave_BeginStepCounter(
         SaveControl_GetPlayerSave(GameData_GetSaveControl(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env)))));
     return FALSE;
 }
 
-BOOL Scrcmd_Pedometer_PedometerEnd(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pedometer_PedometerEnd(VM *vm, FieldScriptEnv *env) {
     PlayerSave_EndStepCounter(
         SaveControl_GetPlayerSave(GameData_GetSaveControl(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env)))));
     return FALSE;
 }
 
-BOOL Scrcmd_Pedometer_PedometerGet(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Pedometer_PedometerGet(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env));
     u16 *result = ScriptReadVar(vm, env);
 

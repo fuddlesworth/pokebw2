@@ -5,7 +5,7 @@ Tint9_Main kind:function(thumb,size=0x4) addr:0x021e916c
 Tint9_InitFadeOut kind:function(thumb,size=0xe) addr:0x021e9170
 Tint9_FadeOut kind:function(thumb,size=0x4c) addr:0x021e9180
 Tint9_Exit kind:function(thumb,size=0x16) addr:0x021e91cc
-Tint9_ObjFunc kind:function(thumb,size=0x2) addr:0x021e91e4
+Tint9_ObjFunction kind:function(thumb,size=0x2) addr:0x021e91e4
 Tint10_Init kind:function(thumb,size=0x48) addr:0x021e91e8
 Tint11_Init kind:function(thumb,size=0x48) addr:0x021e9230
 Tint13_Init kind:function(thumb,size=0x48) addr:0x021e9278
@@ -16,7 +16,7 @@ Tint_Main kind:function(thumb,size=0x4) addr:0x021e9384
 Tint_InitFadeOut kind:function(thumb,size=0xe) addr:0x021e9388
 Tint_FadeOut kind:function(thumb,size=0x4c) addr:0x021e9398
 Tint_Exit kind:function(thumb,size=0x16) addr:0x021e93e4
-Tint_ObjFunc kind:function(thumb,size=0x2) addr:0x021e93fc
+Tint_ObjFunction kind:function(thumb,size=0x2) addr:0x021e93fc
 sLevels kind:data(any) addr:0x021e9400
 sColors kind:data(any) addr:0x021e9424
 TINT_WEATHER_14 kind:data(any) addr:0x021e94c0

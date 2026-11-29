@@ -218,7 +218,7 @@ GameEventReturnCode EventShortcutChoicePopup_Callback(GameEvent *event, u32 *sta
             id = work->input->eventId;
             GFL_HeapFree(work->input);
             work->input = NULL;
-            GameEvent_ChainNext(event, CallFieldCommonEventFunc(id, work->gameSystem, work->field));
+            GameEvent_ChainNext(event, CallFieldCommonEventFunction(id, work->gameSystem, work->field));
             *state = SHORTCUT_MENU_EVENT_STATE_END;
         }
         break;
@@ -238,7 +238,7 @@ GameEventReturnCode EventShortcutChoicePopup_Callback(GameEvent *event, u32 *sta
             GFL_HeapFree(work->input);
             work->input = NULL;
             GameEvent_ChainNext(
-                event, EventFieldItemUseBlock_Create(work->gameSystem, ITEM_USE_BLOCK_MSG_NO_RIBBON, ITEM_NONE));
+                event, EventFieldItemUseBlock_Create(work->gameSystem, ITEM_USE_BLOCK_MESSAGE_NO_RIBBON, ITEM_NONE));
             *state = SHORTCUT_MENU_EVENT_STATE_NO_RIBBON_END;
         }
         break;
@@ -247,7 +247,7 @@ GameEventReturnCode EventShortcutChoicePopup_Callback(GameEvent *event, u32 *sta
         return GAMEEVENT_DONE;
     case SHORTCUT_MENU_EVENT_STATE_HM_EVENT:
         EnableAllActorsMovement(Field_GetActorSystem(work->field));
-        CalcPlayerActionPossibilities(work->field, &possibilities);
+        CalculationPlayerActionPossibilities(work->field, &possibilities);
         HiddenEventArgs_Set(&args, work->input->partySlot, work->input->eventId, work->input->eventValue);
         next = CreateHMEvent(work->input->eventId, &args, &possibilities);
         if (next != NULL) {
@@ -330,7 +330,7 @@ GameEventReturnCode EventShortcutCallDirect_Callback(GameEvent *event, u32 *stat
         id = work->input->eventId;
         GFL_HeapFree(work->input);
         work->input = NULL;
-        GameEvent_ChainNext(event, CallFieldCommonEventFunc(id, work->gameSystem, work->field));
+        GameEvent_ChainNext(event, CallFieldCommonEventFunction(id, work->gameSystem, work->field));
         *state = SHORTCUT_CALL_DIRECT_STATE_END;
         break;
     case SHORTCUT_CALL_DIRECT_STATE_ITEM_USE_BLOCKED:
@@ -345,8 +345,8 @@ GameEventReturnCode EventShortcutCallDirect_Callback(GameEvent *event, u32 *stat
     case SHORTCUT_CALL_DIRECT_STATE_NO_RIBBON:
         GFL_HeapFree(work->input);
         work->input = NULL;
-        GameEvent_ChainNext(event,
-                            EventFieldItemUseBlock_Create(work->gameSystem, ITEM_USE_BLOCK_MSG_NO_RIBBON, ITEM_NONE));
+        GameEvent_ChainNext(
+            event, EventFieldItemUseBlock_Create(work->gameSystem, ITEM_USE_BLOCK_MESSAGE_NO_RIBBON, ITEM_NONE));
         *state = SHORTCUT_CALL_DIRECT_STATE_NO_RIBBON_END;
         break;
     case SHORTCUT_CALL_DIRECT_STATE_NO_RIBBON_END:
@@ -354,7 +354,7 @@ GameEventReturnCode EventShortcutCallDirect_Callback(GameEvent *event, u32 *stat
         return GAMEEVENT_DONE;
     case SHORTCUT_CALL_DIRECT_STATE_HM_EVENT:
         EnableAllActorsMovement(Field_GetActorSystem(work->field));
-        CalcPlayerActionPossibilities(work->field, &possibilities);
+        CalculationPlayerActionPossibilities(work->field, &possibilities);
         HiddenEventArgs_Set(&args, work->input->partySlot, work->input->eventId, work->input->eventValue);
         next = CreateHMEvent(work->input->eventId, &args, &possibilities);
         if (next != NULL) {
@@ -387,15 +387,15 @@ u32 ShortcutMenu_SetKeyItemID(FieldAppCallInput *input, u32 item) {
         input->eventId = FIELD_COMMON_EVENT_DOWSING;
         return SHORTCUT_CALL_COMMON_EVENT;
     case SHORTCUT_GRACIDEA:
-        input->appId = FIELD_APP_POKELIST;
+        input->appId = FIELD_APP_PARTY_LIST;
         input->appParam = ITEM_GRACIDEA;
         return SHORTCUT_CALL_APP;
     case SHORTCUT_DNA_SPLICERS_FUSE:
-        input->appId = FIELD_APP_POKELIST;
+        input->appId = FIELD_APP_PARTY_LIST;
         input->appParam = ITEM_DNA_SPLICERS_FUSE;
         return SHORTCUT_CALL_APP;
     case SHORTCUT_DNA_SPLICERS_SEPARATE:
-        input->appId = FIELD_APP_POKELIST;
+        input->appId = FIELD_APP_PARTY_LIST;
         input->appParam = ITEM_DNA_SPLICERS_SEPARATE;
         return SHORTCUT_CALL_APP;
     case SHORTCUT_PSTATUS_INFO:
@@ -488,11 +488,11 @@ u32 ShortcutMenu_SetKeyItemID(FieldAppCallInput *input, u32 item) {
         input->appId = FIELD_APP_MEDALBOX;
         return SHORTCUT_CALL_APP;
     case SHORTCUT_POKELIST:
-        input->appId = FIELD_APP_POKELIST;
+        input->appId = FIELD_APP_PARTY_LIST;
         input->appParam = -1;
         return SHORTCUT_CALL_APP;
     case SHORTCUT_REVEAL_GLASS:
-        input->appId = FIELD_APP_POKELIST;
+        input->appId = FIELD_APP_PARTY_LIST;
         input->appParam = ITEM_REVEAL_GLASS;
         return SHORTCUT_CALL_APP;
     default:
@@ -542,13 +542,13 @@ BOOL ShortcutMenu_GetActionFromKeyItem(s32 item, u32 *action, u32 *invalid) {
 void ShortcutMenu_Open(u32 mode, ShortcutMenuWork *work) {
     GameData *gameData;
     ShortcutMenuPos *listPos;
-    FieldMsgBG *msgBGSys;
+    FieldMsgBG *messageBGSystem;
 
     if (work->app == NULL && work->done == 0) {
         GFL_BGSysSetBGEnabled(1, 0);
-        msgBGSys = Field_GetMsgBGSys(work->field);
-        if (msgBGSys != NULL) {
-            MsgBGPrinter_ReleaseBg(msgBGSys);
+        messageBGSystem = Field_GetMsgBGSys(work->field);
+        if (messageBGSystem != NULL) {
+            MessageBGPrinter_ReleaseBg(messageBGSystem);
         }
         gameData = GSYS_GetGameData(work->gameSystem);
         listPos = GameData_GetShortcutMenuPos(gameData);
@@ -559,7 +559,7 @@ void ShortcutMenu_Open(u32 mode, ShortcutMenuWork *work) {
 // ShortcutMenu_Close's steps: deleting the menu's app, restoring the message background, and ending
 enum {
     SHORTCUT_MENU_CLOSE_STEP_DELETE_APP,
-    SHORTCUT_MENU_CLOSE_STEP_RESTORE_MSG_BG,
+    SHORTCUT_MENU_CLOSE_STEP_RESTORE_MESSAGE_BG,
     SHORTCUT_MENU_CLOSE_STEP_END,
 };
 
@@ -576,8 +576,8 @@ BOOL ShortcutMenu_Close(ShortcutMenuWork *work) {
                 work->state = 2;
             }
             break;
-        case SHORTCUT_MENU_CLOSE_STEP_RESTORE_MSG_BG:
-            MsgBGPrinter_SetupBgSingle(Field_GetMsgBGSys(work->field));
+        case SHORTCUT_MENU_CLOSE_STEP_RESTORE_MESSAGE_BG:
+            MessageBGPrinter_SetupBgSingle(Field_GetMsgBGSys(work->field));
             work->state = 2;
             break;
         case SHORTCUT_MENU_CLOSE_STEP_END:
@@ -635,12 +635,12 @@ BOOL ShortcutMenu_CanLeaveField(FieldAppCallInput *input, void *arg) {
 }
 
 void EventFieldItemUseBlock_Call(GameEvent *parent, GameSystem *gsys, u32 eventId, u32 blocked) {
-    u32 message = ITEM_USE_BLOCK_MSG_CANT_USE;
+    u32 message = ITEM_USE_BLOCK_MESSAGE_CANT_USE;
     u32 item = ITEM_NONE;
     GameEvent *event;
 
     if (blocked == FIELD_ACTION_ALLOWED_PAIRED) {
-        message = ITEM_USE_BLOCK_MSG_PAIRED;
+        message = ITEM_USE_BLOCK_MESSAGE_PAIRED;
         switch (eventId) {
         case FIELD_COMMON_EVENT_CYCLING:
             item = ITEM_BICYCLE;
@@ -657,7 +657,7 @@ void EventFieldItemUseBlock_Call(GameEvent *parent, GameSystem *gsys, u32 eventI
         PlayerState *state = GameData_GetPlayerState(gameData);
 
         if (FieldPlayerState_GetExState(state) == FLD_PLAYER_EXSTATE_CYCLING) {
-            message = ITEM_USE_BLOCK_MSG_CANT_DISMOUNT;
+            message = ITEM_USE_BLOCK_MESSAGE_CANT_DISMOUNT;
         }
     }
     event = EventFieldItemUseBlock_Create(gsys, message, item);

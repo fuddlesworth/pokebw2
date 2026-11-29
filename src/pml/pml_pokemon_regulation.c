@@ -417,7 +417,7 @@ void PokeRegulation_Load(u32 fileId, Regulation *regulation) {
 
 static StrBuf *makeCountText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMessage,
                              StrBuf *temp, HeapID heapId) {
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     u32 messageId;
 
     if (regulation->minCount == 1 && regulation->maxCount == PARTY_SIZE) {
@@ -431,15 +431,15 @@ static StrBuf *makeCountText(const Regulation *regulation, WordSet *wordset, Reg
     }
     WordSetNumber(wordset, 0, regulation->minCount, 1, 0, TRUE);
     WordSetNumber(wordset, 1, regulation->maxCount, 1, 0, TRUE);
-    strbuf = GFL_StrBufCreate(PRINT_MESSAGE_STRING_BUFFER_SIZE, heapId);
+    stringBuffer = GFL_StrBufCreate(PRINT_MESSAGE_STRING_BUFFER_SIZE, heapId);
     GFL_MsgDataLoadStrbuf(printMessage->msgData, messageId, temp);
-    GFL_WordSetFormatStrbuf(wordset, strbuf, temp);
-    return strbuf;
+    GFL_WordSetFormatStrbuf(wordset, stringBuffer, temp);
+    return stringBuffer;
 }
 
 static StrBuf *makeLevelText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMessage,
                              StrBuf *temp, HeapID heapId) {
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     u32 messageId;
 
     if (regulation->levelMode == 0) {
@@ -458,10 +458,10 @@ static StrBuf *makeLevelText(const Regulation *regulation, WordSet *wordset, Reg
         messageId = PokeRegulation_Text_NoRestrictions;
     }
     WordSetNumber(wordset, 0, regulation->level, 3, 0, TRUE);
-    strbuf = GFL_StrBufCreate(PRINT_MESSAGE_STRING_BUFFER_SIZE, heapId);
+    stringBuffer = GFL_StrBufCreate(PRINT_MESSAGE_STRING_BUFFER_SIZE, heapId);
     GFL_MsgDataLoadStrbuf(printMessage->msgData, messageId, temp);
-    GFL_WordSetFormatStrbuf(wordset, strbuf, temp);
-    return strbuf;
+    GFL_WordSetFormatStrbuf(wordset, stringBuffer, temp);
+    return stringBuffer;
 }
 
 static StrBuf *makeSpecialPokemonText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMessage,

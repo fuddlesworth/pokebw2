@@ -200,8 +200,8 @@ static void PokedexInfo_ClearDisplay(PokedexInfo *info);
 static void PokedexInfo_VBlankTask(TCB *tcb, void *data);
 static void PokedexInfo_InitWindows(PokedexInfo *info);
 static void PokedexInfo_FreeWindows(PokedexInfo *info);
-static void PokedexInfo_PrintStrbuf(HeapID heapId, BmpWin *window, PrintQueue *printQueue, Font *font, StrBuf *strbuf,
-                                    u16 x, u16 y, u16 color, u32 align, WordSet *wordSet);
+static void PokedexInfo_PrintStrbuf(HeapID heapId, BmpWin *window, PrintQueue *printQueue, Font *font,
+                                    StrBuf *stringBuffer, u16 x, u16 y, u16 color, u32 align, WordSet *wordSet);
 static void PokedexInfo_PrintMessage(HeapID heapId, BmpWin *window, MsgData *msgData, PrintQueue *printQueue,
                                      Font *font, u32 messageId, u16 x, u16 y, u16 color, u32 align, WordSet *wordSet);
 static void PokedexInfo_PrintEntry(PokedexInfo *info);
@@ -839,8 +839,8 @@ static void PokedexInfo_FreeWindows(PokedexInfo *info) {
 
 // Prints a string. x is where it starts, or where it ends for a right alignment; a centered one ignores it. With a
 // word set, the string is a format for it
-static void PokedexInfo_PrintStrbuf(HeapID heapId, BmpWin *window, PrintQueue *printQueue, Font *font, StrBuf *strbuf,
-                                    u16 x, u16 y, u16 color, u32 align, WordSet *wordSet) {
+static void PokedexInfo_PrintStrbuf(HeapID heapId, BmpWin *window, PrintQueue *printQueue, Font *font,
+                                    StrBuf *stringBuffer, u16 x, u16 y, u16 color, u32 align, WordSet *wordSet) {
     u16 left;
     u16 width;
     GFLBitmap *bitmap = BmpWin_GetBitmap(window);
@@ -848,9 +848,9 @@ static void PokedexInfo_PrintStrbuf(HeapID heapId, BmpWin *window, PrintQueue *p
 
     if (wordSet != NULL) {
         formatted = GFL_StrBufCreate(0x80, heapId);
-        GFL_WordSetFormatStrbuf(wordSet, formatted, strbuf);
+        GFL_WordSetFormatStrbuf(wordSet, formatted, stringBuffer);
     } else {
-        formatted = strbuf;
+        formatted = stringBuffer;
     }
 
     switch (align) {
@@ -875,10 +875,10 @@ static void PokedexInfo_PrintStrbuf(HeapID heapId, BmpWin *window, PrintQueue *p
 
 static void PokedexInfo_PrintMessage(HeapID heapId, BmpWin *window, MsgData *msgData, PrintQueue *printQueue,
                                      Font *font, u32 messageId, u16 x, u16 y, u16 color, u32 align, WordSet *wordSet) {
-    StrBuf *strbuf = GFL_MsgDataLoadStrbufNew(msgData, messageId);
+    StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(msgData, messageId);
 
-    PokedexInfo_PrintStrbuf(heapId, window, printQueue, font, strbuf, x, y, color, align, wordSet);
-    GFL_StrBufFree(strbuf);
+    PokedexInfo_PrintStrbuf(heapId, window, printQueue, font, stringBuffer, x, y, color, align, wordSet);
+    GFL_StrBufFree(stringBuffer);
 }
 
 static void PokedexInfo_PrintEntry(PokedexInfo *info) {

@@ -22,7 +22,7 @@
 
 typedef struct {
     FieldEffects *effects;
-    u16 resGroup;
+    u16 resourceGroup;
 } FieldEffectLeaves;
 
 // What a leaf effect starts from
@@ -63,50 +63,51 @@ enum {
     LEAF_PILE_STATE_END,
 };
 
-static void FldeffLeaves_LoadResource(FieldEffectLeaves *effect);
-static void FldeffLeaves_FreeResource(FieldEffectLeaves *effect);
-static void FldeffLeaves_Init(FieldEffectTask *task, void *work);
-static void FldeffLeaves_Exit(FieldEffectTask *task, void *work);
-static void FldeffLeaves_Update(FieldEffectTask *task, void *work);
-static void FldeffLeaves_Draw(FieldEffectTask *task, void *work);
+static void FieldEffectLeaves_LoadResource(FieldEffectLeaves *effect);
+static void FieldEffectLeaves_FreeResource(FieldEffectLeaves *effect);
+static void FieldEffectLeaves_Init(FieldEffectTask *task, void *work);
+static void FieldEffectLeaves_Exit(FieldEffectTask *task, void *work);
+static void FieldEffectLeaves_Update(FieldEffectTask *task, void *work);
+static void FieldEffectLeaves_Draw(FieldEffectTask *task, void *work);
 static GameEvent *EventLeafPileStuck_Create(GameEvent *parent, GameSystem *gsys);
 static GameEventReturnCode EventLeafPileStuck_Callback(GameEvent *event, u32 *state, void *data);
 
 static const FieldEffectTaskVTable LEAVES_TASK_VTABLE = {
-    sizeof(LeavesTask), FldeffLeaves_Init, FldeffLeaves_Exit, FldeffLeaves_Update, FldeffLeaves_Draw,
+    sizeof(LeavesTask),       FieldEffectLeaves_Init, FieldEffectLeaves_Exit,
+    FieldEffectLeaves_Update, FieldEffectLeaves_Draw,
 };
 
-void *FldeffLeaves_Create(FieldEffects *effects, HeapID heapId) {
+void *FieldEffectLeaves_Create(FieldEffects *effects, HeapID heapId) {
     FieldEffectLeaves *effect = GFL_HeapAllocate(heapId, sizeof(FieldEffectLeaves), TRUE, "fldeff_ochiba.c", 109);
 
     effect->effects = effects;
-    FldeffLeaves_LoadResource(effect);
+    FieldEffectLeaves_LoadResource(effect);
     return effect;
 }
 
-void FldeffLeaves_Delete(FieldEffects *effects, void *data) {
-    FldeffLeaves_FreeResource(data);
+void FieldEffectLeaves_Delete(FieldEffects *effects, void *data) {
+    FieldEffectLeaves_FreeResource(data);
     GFL_HeapFree(data);
 }
 
-static void FldeffLeaves_LoadResource(FieldEffectLeaves *effect) {
-    FieldG3DObjResRequest request;
+static void FieldEffectLeaves_LoadResource(FieldEffectLeaves *effect) {
+    FieldG3DObjResourceRequest request;
     FieldG3DObjSystem *objSys = FieldEffects_GetFieldMapData(effect->effects);
     ArcTool *arc = FieldEffects_GetArc(effect->effects);
 
-    FieldG3DObjResRequest_Clear(&request);
-    FieldG3DObjResRequest_SetModel(&request, arc, 0x60);
-    FieldG3DObjResRequest_SetAnmArc(&request, arc);
-    FieldG3DObjResRequest_AddAnm(&request, 0x84);
-    effect->resGroup = FieldG3DObjSystem_AddResGroup(objSys, &request, FALSE);
+    FieldG3DObjResourceRequest_Clear(&request);
+    FieldG3DObjResourceRequest_SetModel(&request, arc, 0x60);
+    FieldG3DObjResourceRequest_SetAnimArc(&request, arc);
+    FieldG3DObjResourceRequest_AddAnim(&request, 0x84);
+    effect->resourceGroup = FieldG3DObjSystem_AddResourceGroup(objSys, &request, FALSE);
 }
 
-static void FldeffLeaves_FreeResource(FieldEffectLeaves *effect) {
-    FieldG3DObjSystem_FreeResGroup(FieldEffects_GetFieldMapData(effect->effects), effect->resGroup);
+static void FieldEffectLeaves_FreeResource(FieldEffectLeaves *effect) {
+    FieldG3DObjSystem_FreeResourceGroup(FieldEffects_GetFieldMapData(effect->effects), effect->resourceGroup);
 }
 
 // Leaves under the actor, which face the way it does
-void FldeffLeaves_Start(FieldEffects *effects, FieldActor *actor) {
+void FieldEffectLeaves_Start(FieldEffects *effects, FieldActor *actor) {
     VecFx32 pos;
     LeavesTaskParams params;
     fx32 height;
@@ -120,14 +121,14 @@ void FldeffLeaves_Start(FieldEffects *effects, FieldActor *actor) {
     GetHeightFromMap(actor, &pos, &height);
     pos.y = height;
     dir = GetActorFaceDir(actor);
-    params.effect = FieldEffects_GetHandleData(effects, FLDEFF_LEAVES);
+    params.effect = FieldEffects_GetHandleData(effects, FIELD_EFFECT_LEAVES);
     params.actor = actor;
     params.pos = pos;
     params.dir = dir;
     FieldEffects_TCBCreate(effects, &LEAVES_TASK_VTABLE, &params.pos, 0, &params, 0);
 }
 
-static void FldeffLeaves_Init(FieldEffectTask *task, void *work) {
+static void FieldEffectLeaves_Init(FieldEffectTask *task, void *work) {
     LeavesTask *leavesTask = work;
     LeavesTaskParams *params = FieldEffects_GetObjectParam(task);
     FieldEffectLeaves *effect = params->effect;
@@ -137,38 +138,38 @@ static void FldeffLeaves_Init(FieldEffectTask *task, void *work) {
     objSys = FieldEffects_GetFieldMapData(effect->effects);
     leavesTask->dir = params->dir;
     leavesTask->objSys = objSys;
-    FieldEffects_SetObjectPos(task, &params->pos);
-    leavesTask->objIdx = FieldG3DObjSystem_AddObj(objSys, leavesTask->effect->resGroup, 0, &params->pos);
+    FieldEffects_SetObjectPosition(task, &params->pos);
+    leavesTask->objIdx = FieldG3DObjSystem_AddObj(objSys, leavesTask->effect->resourceGroup, 0, &params->pos);
     FieldG3DObjSystem_SetObjectManualDraw(objSys, leavesTask->objIdx, TRUE);
 }
 
-static void FldeffLeaves_Exit(FieldEffectTask *task, void *work) {
+static void FieldEffectLeaves_Exit(FieldEffectTask *task, void *work) {
     LeavesTask *leavesTask = work;
 
     FieldG3DObjSystem_FreeObj(leavesTask->objSys, leavesTask->objIdx);
 }
 
 // End when the animation does
-static void FldeffLeaves_Update(FieldEffectTask *task, void *work) {
+static void FieldEffectLeaves_Update(FieldEffectTask *task, void *work) {
     LeavesTask *leavesTask = work;
 
-    if (!FieldG3DObjSystem_StepObjAnm(leavesTask->objSys, leavesTask->objIdx, FX32_ONE)) {
+    if (!FieldG3DObjSystem_StepObjAnim(leavesTask->objSys, leavesTask->objIdx, FX32_ONE)) {
         FieldEffects_DeleteObject(task);
     }
 }
 
-static void FldeffLeaves_Draw(FieldEffectTask *task, void *work) {
+static void FieldEffectLeaves_Draw(FieldEffectTask *task, void *work) {
     LeavesTask *leavesTask = work;
     u16 rotations[4][3] = { { 0, 0xc000, 0 }, { 0, 0x4000, 0 }, { 0, 0, 0 }, { 0, 0x8000, 0 } };
     u16 *rot = rotations[leavesTask->dir];
     SRTMatrix *srt = FieldG3DObjSystem_GetObjTransform(leavesTask->objSys, leavesTask->objIdx);
 
     MAT3_RotationEulerZYX(rot[0], rot[1], rot[2], &srt->rotation);
-    FieldEffects_GetObjectPos(task, &srt->translation);
+    FieldEffects_GetObjectPosition(task, &srt->translation);
     FieldG3DObjSystem_DrawObj(leavesTask->objSys, leavesTask->objIdx);
 }
 
-BOOL Scrcmd_FldeffLeaves_CallLeafPileStuck(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_FieldEffectLeaves_CallLeafPileStuck(VM *vm, FieldScriptEnv *env) {
     ScriptWork *scriptWork = FieldScriptEnv_GetScriptWork(env);
 
     ScriptWork_CallEvent(scriptWork, EventLeafPileStuck_Create(NULL, FieldScriptEnv_GetGameSystem(env)));
@@ -202,7 +203,7 @@ static GameEventReturnCode EventLeafPileStuck_Callback(GameEvent *event, u32 *st
 
     switch (*state) {
     case LEAF_PILE_STATE_CHECK_FORM:
-        if (FieldPlayer_DeriveExState(work->args.player) == FLD_PLAYER_EXSTATE_NONE) {
+        if (FieldPlayer_DeriveExState(work->args.player) == FIELD_PLAYER_EXSTATE_NONE) {
             *state = LEAF_PILE_STATE_START_LEAVES;
         } else {
             *state = LEAF_PILE_STATE_RESET_FORM;
@@ -224,22 +225,22 @@ static GameEventReturnCode EventLeafPileStuck_Callback(GameEvent *event, u32 *st
         }
         FieldPlayer_GetWPos(work->args.player, &pos);
         pos.y = work->y;
-        FieldPlayer_SetWPos(work->args.player, &pos);
+        FieldPlayer_SetWPosition(work->args.player, &pos);
         break;
     case LEAF_PILE_STATE_STRUGGLE:
         actor = FieldPlayer_GetActor(work->args.player);
         keys = GCTX_HIDGetHeldKeys();
         if (keys & PAD_KEY_UP) {
-            FldAct_SetAcmd(actor, ACMD_STAY_WALK_4F + DIR_UP);
+            FldAct_SetAcmd(actor, ACTION_COMMAND_STAY_WALK_4F + DIR_UP);
         }
         if (keys & PAD_KEY_DOWN) {
-            FldAct_SetAcmd(actor, ACMD_STAY_WALK_4F + DIR_DOWN);
+            FldAct_SetAcmd(actor, ACTION_COMMAND_STAY_WALK_4F + DIR_DOWN);
         }
         if (keys & PAD_KEY_LEFT) {
-            FldAct_SetAcmd(actor, ACMD_STAY_WALK_4F + DIR_LEFT);
+            FldAct_SetAcmd(actor, ACTION_COMMAND_STAY_WALK_4F + DIR_LEFT);
         }
         if (keys & PAD_KEY_RIGHT) {
-            FldAct_SetAcmd(actor, ACMD_STAY_WALK_4F + DIR_RIGHT);
+            FldAct_SetAcmd(actor, ACTION_COMMAND_STAY_WALK_4F + DIR_RIGHT);
         }
         if (work->frames++ > 40) {
             *state = LEAF_PILE_STATE_LEAVE;

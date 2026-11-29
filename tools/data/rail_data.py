@@ -27,7 +27,7 @@ ARCHIVES = {"rails": "a/0/7/8", "headers": "a/1/1/0"}
 
 # NoGridMapperHeader
 HEADER = struct.Struct("<HH")
-NONE = 0xFFFF  # NOGRID_RAIL_NONE, NOGRID_CAMERA_NONE and RAIL_ID_NONE
+NONE = 0xFFFF  # NO_GRID_RAIL_NONE, NO_GRID_CAMERA_NONE and RAIL_ID_NONE
 
 # RailFileHeader: a tag that the code doesn't read, "RL" and 5, then the offsets of the tile width, points, lines,
 # cameras, curves and the end
@@ -44,8 +44,8 @@ LINES_PER_POINT = 4  # RAIL_POINT_LINE_MAX
 TILEMAP = struct.Struct("<HH")  # RailTilemap
 
 DIRS = ["none", "up", "right", "down", "left"]  # RAIL_DIR_*
-# RAIL_CAMERA_CURVE_FUNC_SET in rail_data_handle.c, by a camera's function ID
-CAMERA_FUNCS = ["RailCameraFuncSetStaticPYR", "RailCameraFuncSetStaticPYDist", "FieldRailCamera_BlendAngles",
+# RAIL_CAMERA_CURVE_FUNCTION_SET in rail_data_handle.c, by a camera's function ID
+CAMERA_FUNCS = ["RailCameraFunctionSetStaticPYR", "RailCameraFunctionSetStaticPYDistance", "FieldRailCamera_BlendAngles",
                 "FieldRailCamera_FixedEyeTarget", "FieldRailCamera_BlendEyeTarget", "FieldRailCamera_BlendOrbit",
                 "FieldRailCamera_Orbit", "FieldRailCamera_OrbitMovingPoint", "FieldRailCamera_YawFromPoint",
                 "FieldRailCamera_FollowHeading", "FieldRailCamera_FollowHeadingSlope",
@@ -131,7 +131,7 @@ def rail_json(data: bytes, attributes: bytes) -> dict:
                               "dir": DIRS[dir_], "curve": ident(curve), "camera": ident(camera), "length": length,
                               "tiles": tiles})
     for func, *params in cameras:
-        check(func < len(CAMERA_FUNCS), "a camera's function isn't in RAIL_CAMERA_CURVE_FUNC_SET")
+        check(func < len(CAMERA_FUNCS), "a camera's function isn't in RAIL_CAMERA_CURVE_FUNCTION_SET")
         rail["cameras"].append({"function": CAMERA_FUNCS[func], "params": params})
     for kind, x, y, z, *unk10 in curves:
         check(kind < len(CURVE_KINDS), "a curve's handler isn't in RAIL_CONV_RAIL_TO_WORLD_FUNCS")

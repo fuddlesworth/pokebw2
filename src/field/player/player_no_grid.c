@@ -25,29 +25,29 @@
 
 // What the player is doing, which the next command depends on
 enum {
-    NOGRID_STATE_IDLE,
-    NOGRID_STATE_MOVE,
-    NOGRID_STATE_TURN,
-    NOGRID_STATE_BRAKE,
+    NO_GRID_STATE_IDLE,
+    NO_GRID_STATE_MOVE,
+    NO_GRID_STATE_TURN,
+    NO_GRID_STATE_BRAKE,
 };
 
 // What the player does next
 enum {
-    NOGRID_COMMAND_NONE,
-    NOGRID_COMMAND_IDLE,
-    NOGRID_COMMAND_MOVE,
-    NOGRID_COMMAND_TURN,
-    NOGRID_COMMAND_BRAKE,
-    NOGRID_COMMAND_JUMP,
+    NO_GRID_COMMAND_NONE,
+    NO_GRID_COMMAND_IDLE,
+    NO_GRID_COMMAND_MOVE,
+    NO_GRID_COMMAND_TURN,
+    NO_GRID_COMMAND_BRAKE,
+    NO_GRID_COMMAND_JUMP,
 };
 
-#define NOGRID_FLAG_SLIDING 0x1
-#define NOGRID_FLAG_SLIDE_END_SPOT 0x2
-#define NOGRID_FLAG_4 0x4
-#define NOGRID_FLAG_SLIDE_A 0x8
-#define NOGRID_FLAG_SLIDE_B 0x10
-#define NOGRID_FLAG_SLIDE_C 0x20
-#define NOGRID_FLAG_SLIDE_PENDING 0x40
+#define NO_GRID_FLAG_SLIDING 0x1
+#define NO_GRID_FLAG_SLIDE_END_SPOT 0x2
+#define NO_GRID_FLAG_4 0x4
+#define NO_GRID_FLAG_SLIDE_A 0x8
+#define NO_GRID_FLAG_SLIDE_B 0x10
+#define NO_GRID_FLAG_SLIDE_C 0x20
+#define NO_GRID_FLAG_SLIDE_PENDING 0x40
 
 // The forced moves of the tiles under the player, which FieldPlayerRail_GetForcedMoveKind returns: by the tile checks
 // that find them, ice, the four ways that force a move, the tile that stops it, and the slope down
@@ -89,111 +89,111 @@ struct FieldPlayerNoGrid {
     RailUnit *railUnit;
 };
 
-typedef u16 (*SlideFunc)(FieldPlayerNoGrid *nogrid, u16 dir, u32 skipForcedMove);
+typedef u16 (*SlideFunction)(FieldPlayerNoGrid *noGrid, u16 dir, u32 skipForcedMove);
 
-static BOOL FieldPlayerRail_CheckAllowUpdate(FieldPlayerNoGrid *nogrid, u16 dir);
-static u32 FieldPlayerRail_CheckAction(FieldPlayerNoGrid *nogrid, u32 dir, u32 pressedKeys, u32 heldKeys, BOOL force);
-static void FieldPlayerRail_StartAction(FieldPlayerNoGrid *nogrid, u32 command, u32 dir, u32 pressedKeys, u32 heldKeys,
+static BOOL FieldPlayerRail_CheckAllowUpdate(FieldPlayerNoGrid *noGrid, u16 dir);
+static u32 FieldPlayerRail_CheckAction(FieldPlayerNoGrid *noGrid, u32 dir, u32 pressedKeys, u32 heldKeys, BOOL force);
+static void FieldPlayerRail_StartAction(FieldPlayerNoGrid *noGrid, u32 command, u32 dir, u32 pressedKeys, u32 heldKeys,
                                         BOOL force);
-static void FieldPlayerRail_UpdateFlagsAfterCheck(FieldPlayerNoGrid *nogrid, u32 heldKeys, u32 command);
-static u32 FieldPlayerRail_GetHitBits(FieldPlayerNoGrid *nogrid, FieldActor *actor, u16 dir, u32 *tileType);
-static void FieldPlayerRail_UpdateSpin(FieldPlayerNoGrid *nogrid);
-static void FieldPlayerRail_StartActionWalk(FieldPlayerNoGrid *nogrid, u32 command, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_UpdateFlagsAfterCheck(FieldPlayerNoGrid *noGrid, u32 heldKeys, u32 command);
+static u32 FieldPlayerRail_GetHitBits(FieldPlayerNoGrid *noGrid, FieldActor *actor, u16 dir, u32 *tileType);
+static void FieldPlayerRail_UpdateSpin(FieldPlayerNoGrid *noGrid);
+static void FieldPlayerRail_StartActionWalk(FieldPlayerNoGrid *noGrid, u32 command, u32 pressedKeys, u32 heldKeys,
                                             u16 dir, BOOL force);
-static u32 FieldPlayerRail_CheckActionWalk(FieldPlayerNoGrid *nogrid, u32 pressedKeys, u32 heldKeys, u16 dir,
+static u32 FieldPlayerRail_CheckActionWalk(FieldPlayerNoGrid *noGrid, u32 pressedKeys, u32 heldKeys, u16 dir,
                                            BOOL force);
-static u32 FieldPlayerRail_CheckWalkFromStand(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys,
+static u32 FieldPlayerRail_CheckWalkFromStand(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                               u32 heldKeys, u16 dir, BOOL force);
-static u32 FieldPlayerRail_CheckWalkStep(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static u32 FieldPlayerRail_CheckWalkStep(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                          u16 dir, BOOL force);
-static u32 FieldPlayerRail_CheckWalkFromTurn(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys,
+static u32 FieldPlayerRail_CheckWalkFromTurn(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                              u32 heldKeys, u16 dir, BOOL force);
-static u32 FieldPlayerRail_CheckWalkFromBlocked(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys,
+static u32 FieldPlayerRail_CheckWalkFromBlocked(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                                 u32 heldKeys, u16 dir, BOOL force);
-static void FieldPlayerRail_StartWalkNone(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartWalkNone(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                           u16 dir, BOOL force);
-static void FieldPlayerRail_StartWalkStand(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartWalkStand(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                            u16 dir, BOOL force);
-static void FieldPlayerRail_StartWalkStep(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartWalkStep(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                           u16 dir, BOOL force);
-static void FieldPlayerRail_StartWalkTurn(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartWalkTurn(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                           u16 dir, BOOL force);
-static void FieldPlayerRail_StartWalkBlocked(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys,
+static void FieldPlayerRail_StartWalkBlocked(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                              u32 heldKeys, u16 dir, BOOL force);
-static void FieldPlayerRail_StartWalkLedgeJump(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys,
+static void FieldPlayerRail_StartWalkLedgeJump(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                                u32 heldKeys, u16 dir, BOOL force);
-static void FieldPlayerRail_StartActionSlow(FieldPlayerNoGrid *nogrid, u32 command, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartActionSlow(FieldPlayerNoGrid *noGrid, u32 command, u32 pressedKeys, u32 heldKeys,
                                             u16 dir, BOOL force);
-static u32 FieldPlayerRail_CheckActionSlow(FieldPlayerNoGrid *nogrid, u32 pressedKeys, u32 heldKeys, u16 dir,
+static u32 FieldPlayerRail_CheckActionSlow(FieldPlayerNoGrid *noGrid, u32 pressedKeys, u32 heldKeys, u16 dir,
                                            BOOL force);
-static u32 FieldPlayerRail_CheckSlowFromStand(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys,
+static u32 FieldPlayerRail_CheckSlowFromStand(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                               u32 heldKeys, u16 dir, BOOL force);
-static u32 FieldPlayerRail_CheckSlowStep(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static u32 FieldPlayerRail_CheckSlowStep(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                          u16 dir, BOOL force);
-static u32 FieldPlayerRail_CheckSlowFromTurn(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys,
+static u32 FieldPlayerRail_CheckSlowFromTurn(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                              u32 heldKeys, u16 dir, BOOL force);
-static u32 FieldPlayerRail_CheckSlowFromBlocked(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys,
+static u32 FieldPlayerRail_CheckSlowFromBlocked(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                                 u32 heldKeys, u16 dir, BOOL force);
-static void FieldPlayerRail_StartSlowNone(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartSlowNone(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                           u16 dir, BOOL force);
-static void FieldPlayerRail_StartSlowStand(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartSlowStand(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                            u16 dir, BOOL force);
-static void FieldPlayerRail_StartSlowStep(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartSlowStep(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                           u16 dir, BOOL force);
-static void FieldPlayerRail_StartSlowTurn(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartSlowTurn(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                           u16 dir, BOOL force);
-static void FieldPlayerRail_StartSlowBlocked(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys,
+static void FieldPlayerRail_StartSlowBlocked(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                              u32 heldKeys, u16 dir, BOOL force);
-static void FieldPlayerRail_StartSlowLedgeJump(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys,
+static void FieldPlayerRail_StartSlowLedgeJump(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                                u32 heldKeys, u16 dir, BOOL force);
-static void FieldPlayerRail_StartActionRail(FieldPlayerNoGrid *nogrid, u32 command, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartActionRail(FieldPlayerNoGrid *noGrid, u32 command, u32 pressedKeys, u32 heldKeys,
                                             u16 dir, BOOL force);
-static void FieldPlayerRail_StartRailNone(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartRailNone(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                           u16 dir, BOOL force);
-static void FieldPlayerRail_StartRailStand(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartRailStand(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                            u16 dir, BOOL force);
-static void FieldPlayerRail_StartRailStep(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartRailStep(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                           u16 dir, BOOL force);
-static void FieldPlayerRail_StartRailTurn(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartRailTurn(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                           u16 dir, BOOL force);
-static void FieldPlayerRail_StartRailBlocked(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys,
+static void FieldPlayerRail_StartRailBlocked(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                              u32 heldKeys, u16 dir, BOOL force);
-static u32 FieldPlayerRail_CheckActionRail(FieldPlayerNoGrid *nogrid, u32 pressedKeys, u32 heldKeys, u16 dir,
+static u32 FieldPlayerRail_CheckActionRail(FieldPlayerNoGrid *noGrid, u32 pressedKeys, u32 heldKeys, u16 dir,
                                            BOOL force);
-static u32 FieldPlayerRail_CheckRailFromStand(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys,
+static u32 FieldPlayerRail_CheckRailFromStand(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                               u32 heldKeys, u16 dir, BOOL force);
-static u32 FieldPlayerRail_CheckRailStep(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static u32 FieldPlayerRail_CheckRailStep(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                          u16 dir, BOOL force);
-static u32 FieldPlayerRail_CheckRailFromTurn(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys,
+static u32 FieldPlayerRail_CheckRailFromTurn(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                              u32 heldKeys, u16 dir, BOOL force);
-static u32 FieldPlayerRail_CheckRailFromBlocked(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys,
+static u32 FieldPlayerRail_CheckRailFromBlocked(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                                 u32 heldKeys, u16 dir, BOOL force);
-static void FieldPlayerRail_SetFlags(FieldPlayerNoGrid *nogrid, u32 flag);
-static void FieldPlayerRail_ClearFlags(FieldPlayerNoGrid *nogrid, u32 flag);
-static BOOL FieldPlayerRail_HasFlags(FieldPlayerNoGrid *nogrid, u32 flag);
-static void FieldPlayerRail_SetForcedMove(FieldPlayerNoGrid *nogrid);
-static void FieldPlayerRail_ClearForcedMove(FieldPlayerNoGrid *nogrid);
-static void FieldPlayerRail_SetForcedMoveEnded(FieldPlayerNoGrid *nogrid);
-static void FieldPlayerRail_ClearForcedMoveEnded(FieldPlayerNoGrid *nogrid);
-static void FieldPlayerRail_ClearPending(FieldPlayerNoGrid *nogrid);
-static void FieldPlayerRail_SetSpinA(FieldPlayerNoGrid *nogrid);
-static void FieldPlayerRail_ClearSpinA(FieldPlayerNoGrid *nogrid);
-static void FieldPlayerRail_SetSpinB(FieldPlayerNoGrid *nogrid);
-static void FieldPlayerRail_ClearSpinB(FieldPlayerNoGrid *nogrid);
-static void FieldPlayerRail_SetFaceRight(FieldPlayerNoGrid *nogrid);
-static void FieldPlayerRail_ClearFaceRight(FieldPlayerNoGrid *nogrid);
-static void FieldPlayerRail_SetInputHold(FieldPlayerNoGrid *nogrid);
-static void FieldPlayerRail_ClearInputHold(FieldPlayerNoGrid *nogrid);
-static u32 FieldPlayerRail_GetForcedMoveKind(FieldPlayerNoGrid *nogrid);
-static u16 FieldPlayerRail_RunForcedMove(FieldPlayerNoGrid *nogrid, u16 dir, u32 skipForcedMove);
-static void FieldPlayerRail_EndForcedMove(FieldPlayerNoGrid *nogrid);
-static u16 FieldPlayerRail_ForcedSlide(FieldPlayerNoGrid *nogrid, u16 dir, u32 skipForcedMove);
-static u16 FieldPlayerRail_ForcedSlideSpinA(FieldPlayerNoGrid *nogrid, u16 dir, u32 skipForcedMove);
-static u16 FieldPlayerRail_ForcedSlideSpinB(FieldPlayerNoGrid *nogrid, u16 dir, u32 skipForcedMove);
-static u16 FieldPlayerRail_ForcedSlideWarnDir2(FieldPlayerNoGrid *nogrid, u16 dir, u32 skipForcedMove);
-static u16 FieldPlayerRail_ForcedSlideWarnDir3(FieldPlayerNoGrid *nogrid, u16 dir, u32 skipForcedMove);
-static u16 FieldPlayerRail_ForcedSlideFaceRight(FieldPlayerNoGrid *nogrid, u16 dir, u32 skipForcedMove);
-static u16 FieldPlayerRail_ForcedInputHold(FieldPlayerNoGrid *nogrid, u16 dir, u32 skipForcedMove);
+static void FieldPlayerRail_SetFlags(FieldPlayerNoGrid *noGrid, u32 flag);
+static void FieldPlayerRail_ClearFlags(FieldPlayerNoGrid *noGrid, u32 flag);
+static BOOL FieldPlayerRail_HasFlags(FieldPlayerNoGrid *noGrid, u32 flag);
+static void FieldPlayerRail_SetForcedMove(FieldPlayerNoGrid *noGrid);
+static void FieldPlayerRail_ClearForcedMove(FieldPlayerNoGrid *noGrid);
+static void FieldPlayerRail_SetForcedMoveEnded(FieldPlayerNoGrid *noGrid);
+static void FieldPlayerRail_ClearForcedMoveEnded(FieldPlayerNoGrid *noGrid);
+static void FieldPlayerRail_ClearPending(FieldPlayerNoGrid *noGrid);
+static void FieldPlayerRail_SetSpinA(FieldPlayerNoGrid *noGrid);
+static void FieldPlayerRail_ClearSpinA(FieldPlayerNoGrid *noGrid);
+static void FieldPlayerRail_SetSpinB(FieldPlayerNoGrid *noGrid);
+static void FieldPlayerRail_ClearSpinB(FieldPlayerNoGrid *noGrid);
+static void FieldPlayerRail_SetFaceRight(FieldPlayerNoGrid *noGrid);
+static void FieldPlayerRail_ClearFaceRight(FieldPlayerNoGrid *noGrid);
+static void FieldPlayerRail_SetInputHold(FieldPlayerNoGrid *noGrid);
+static void FieldPlayerRail_ClearInputHold(FieldPlayerNoGrid *noGrid);
+static u32 FieldPlayerRail_GetForcedMoveKind(FieldPlayerNoGrid *noGrid);
+static u16 FieldPlayerRail_RunForcedMove(FieldPlayerNoGrid *noGrid, u16 dir, u32 skipForcedMove);
+static void FieldPlayerRail_EndForcedMove(FieldPlayerNoGrid *noGrid);
+static u16 FieldPlayerRail_ForcedSlide(FieldPlayerNoGrid *noGrid, u16 dir, u32 skipForcedMove);
+static u16 FieldPlayerRail_ForcedSlideSpinA(FieldPlayerNoGrid *noGrid, u16 dir, u32 skipForcedMove);
+static u16 FieldPlayerRail_ForcedSlideSpinB(FieldPlayerNoGrid *noGrid, u16 dir, u32 skipForcedMove);
+static u16 FieldPlayerRail_ForcedSlideWarnDirection2(FieldPlayerNoGrid *noGrid, u16 dir, u32 skipForcedMove);
+static u16 FieldPlayerRail_ForcedSlideWarnDirection3(FieldPlayerNoGrid *noGrid, u16 dir, u32 skipForcedMove);
+static u16 FieldPlayerRail_ForcedSlideFaceRight(FieldPlayerNoGrid *noGrid, u16 dir, u32 skipForcedMove);
+static u16 FieldPlayerRail_ForcedInputHold(FieldPlayerNoGrid *noGrid, u16 dir, u32 skipForcedMove);
 static void FieldPlayerRail_StartSpin(StepSound *sound, u32 kind);
 static void FieldPlayerRail_StopSpin(StepSound *sound);
 static void FieldPlayerRail_AdvanceSpin(StepSound *sound, FieldActor *actor);
@@ -202,9 +202,9 @@ static void FieldPlayerRail_EnableInputHold(SlideState *slide);
 static void FieldPlayerRail_ResetInputHold(SlideState *slide);
 static void FieldPlayerRail_UpdateInputHold(SlideState *slide, u16 dir, FieldActor *actor);
 static void FieldPlayerRail_EndInputHoldFrame(SlideState *slide);
-static u32 FieldPlayerRail_GetInputHoldDir(SlideState *slide, u16 dir);
+static u32 FieldPlayerRail_GetInputHoldDirection(SlideState *slide, u16 dir);
 static u32 FieldPlayerRail_IsInputHoldKept(SlideState *slide);
-static BOOL FieldPlayerRail_HasConnectionAhead(FieldPlayerNoGrid *nogrid, u16 dir);
+static BOOL FieldPlayerRail_HasConnectionAhead(FieldPlayerNoGrid *noGrid, u16 dir);
 
 // The directions the player faces in turn while it spins, by the way it spins
 static const u8 SPIN_FACE_DIRS[2][4] = {
@@ -213,13 +213,13 @@ static const u8 SPIN_FACE_DIRS[2][4] = {
 };
 
 // What the player does on each kind of slide, by FieldPlayerRail_GetForcedMoveKind's result
-static const SlideFunc SLIDE_FUNCS[FORCED_MOVE_MAX] = {
+static const SlideFunction SLIDE_FUNCS[FORCED_MOVE_MAX] = {
     NULL,
     FieldPlayerRail_ForcedSlide,
     FieldPlayerRail_ForcedSlideSpinA,
     FieldPlayerRail_ForcedSlideSpinB,
-    FieldPlayerRail_ForcedSlideWarnDir2,
-    FieldPlayerRail_ForcedSlideWarnDir3,
+    FieldPlayerRail_ForcedSlideWarnDirection2,
+    FieldPlayerRail_ForcedSlideWarnDirection3,
     FieldPlayerRail_ForcedSlideFaceRight,
     FieldPlayerRail_ForcedInputHold,
 };
@@ -230,671 +230,671 @@ static ZoneNPC sPlayerTemplate = {
 };
 
 FieldPlayerNoGrid *FieldPlayerRail_Create(FieldPlayerCore *core, HeapID heapId) {
-    FieldPlayerNoGrid *nogrid = GFL_HeapAllocate(heapId, sizeof(FieldPlayerNoGrid), TRUE, "field_player_nogrid.c", 416);
+    FieldPlayerNoGrid *noGrid = GFL_HeapAllocate(heapId, sizeof(FieldPlayerNoGrid), TRUE, "field_player_nogrid.c", 416);
 
-    nogrid->core = core;
-    nogrid->field = FieldPlayerCore_GetField(core);
-    nogrid->actor = FieldPlayerCore_GetActor(nogrid->core);
-    if (GetActorMoveCode(nogrid->actor) != MOVE_CODE_RAIL_STAY) {
-        sPlayerTemplate.modelId = FldAct_GetObjCode(nogrid->actor);
-        FldAct_Transplant(nogrid->actor, &sPlayerTemplate);
+    noGrid->core = core;
+    noGrid->field = FieldPlayerCore_GetField(core);
+    noGrid->actor = FieldPlayerCore_GetActor(noGrid->core);
+    if (GetActorMoveCode(noGrid->actor) != MOVE_CODE_RAIL_STAY) {
+        sPlayerTemplate.modelId = FldAct_GetObjCode(noGrid->actor);
+        FieldActor_Transplant(noGrid->actor, &sPlayerTemplate);
     }
-    nogrid->railUnit = FldAct_GetRailUnit(nogrid->actor);
+    noGrid->railUnit = FieldActor_GetRailUnit(noGrid->actor);
     {
         RailPosition pos = { 0 };
 
-        SetActorInitedPositionRail(nogrid->actor, &pos);
+        SetActorInitedPositionRail(noGrid->actor, &pos);
     }
-    FieldPlayerRail_InitInputHold(&nogrid->slide);
+    FieldPlayerRail_InitInputHold(&noGrid->slide);
 
-    switch (FieldPlayerCore_GetExState(nogrid->core)) {
+    switch (FieldPlayerCore_GetExState(noGrid->core)) {
     case FLD_PLAYER_EXSTATE_SURF:
-        FieldPlayerCore_SetSpecialSeq(nogrid->core, 4);
-        FieldPlayerCore_FinishFormChange(nogrid->core);
+        FieldPlayerCore_SetSpecialSequence(noGrid->core, 4);
+        FieldPlayerCore_FinishFormChange(noGrid->core);
         break;
-    case FLD_PLAYER_EXSTATE_DIVE:
-        FieldPlayerCore_SetSpecialSeq(nogrid->core, 0x100);
-        FieldPlayerCore_FinishFormChange(nogrid->core);
+    case FIELD_PLAYER_EXSTATE_DIVE:
+        FieldPlayerCore_SetSpecialSequence(noGrid->core, 0x100);
+        FieldPlayerCore_FinishFormChange(noGrid->core);
         break;
     }
-    return nogrid;
+    return noGrid;
 }
 
-void FieldPlayerRail_Delete(FieldPlayerNoGrid *nogrid) {
-    GFL_HeapFree(nogrid);
+void FieldPlayerRail_Delete(FieldPlayerNoGrid *noGrid) {
+    GFL_HeapFree(noGrid);
 }
 
-void FieldPlayerRail_AttachActor(FieldPlayerNoGrid *nogrid, const RailPosition *pos) {
-    if (GetActorMoveCode(nogrid->actor) != MOVE_CODE_RAIL_STAY) {
-        sPlayerTemplate.modelId = FldAct_GetObjCode(nogrid->actor);
-        FldAct_Transplant(nogrid->actor, &sPlayerTemplate);
+void FieldPlayerRail_AttachActor(FieldPlayerNoGrid *noGrid, const RailPosition *pos) {
+    if (GetActorMoveCode(noGrid->actor) != MOVE_CODE_RAIL_STAY) {
+        sPlayerTemplate.modelId = FldAct_GetObjCode(noGrid->actor);
+        FieldActor_Transplant(noGrid->actor, &sPlayerTemplate);
     }
-    nogrid->railUnit = FldAct_GetRailUnit(nogrid->actor);
-    SetActorInitedPositionRail(nogrid->actor, pos);
+    noGrid->railUnit = FieldActor_GetRailUnit(noGrid->actor);
+    SetActorInitedPositionRail(noGrid->actor, pos);
 }
 
-void FieldPlayerRail_ClearRailWork(FieldPlayerNoGrid *nogrid) {
-    nogrid->railUnit = NULL;
+void FieldPlayerRail_ClearRailWork(FieldPlayerNoGrid *noGrid) {
+    noGrid->railUnit = NULL;
 }
 
-void FieldPlayerRail_UpdateMovement(FieldPlayerNoGrid *nogrid, u32 pressedKeys, u32 heldKeys) {
-    u16 dir = FieldPlayerCore_GetMoveDirByKey(nogrid->core, heldKeys);
+void FieldPlayerRail_UpdateMovement(FieldPlayerNoGrid *noGrid, u32 pressedKeys, u32 heldKeys) {
+    u16 dir = FieldPlayerCore_GetMoveDirectionByKey(noGrid->core, heldKeys);
 
-    if (FieldPlayerRail_CheckAllowUpdate(nogrid, dir)) {
+    if (FieldPlayerRail_CheckAllowUpdate(noGrid, dir)) {
         u32 command;
 
-        FieldPlayerCore_StepFormChange(nogrid->core);
-        FieldPlayerRail_UpdateInputHold(&nogrid->slide, dir, nogrid->actor);
-        dir = FieldPlayerRail_RunForcedMove(nogrid, dir, 0);
-        command = FieldPlayerRail_CheckAction(nogrid, dir, pressedKeys, heldKeys, FALSE);
-        FieldPlayerRail_UpdateFlagsAfterCheck(nogrid, heldKeys, command);
-        FieldPlayerRail_StartAction(nogrid, command, dir, pressedKeys, heldKeys, FALSE);
-        FieldPlayerRail_UpdateSpin(nogrid);
-        FieldPlayerRail_EndInputHoldFrame(&nogrid->slide);
+        FieldPlayerCore_StepFormChange(noGrid->core);
+        FieldPlayerRail_UpdateInputHold(&noGrid->slide, dir, noGrid->actor);
+        dir = FieldPlayerRail_RunForcedMove(noGrid, dir, 0);
+        command = FieldPlayerRail_CheckAction(noGrid, dir, pressedKeys, heldKeys, FALSE);
+        FieldPlayerRail_UpdateFlagsAfterCheck(noGrid, heldKeys, command);
+        FieldPlayerRail_StartAction(noGrid, command, dir, pressedKeys, heldKeys, FALSE);
+        FieldPlayerRail_UpdateSpin(noGrid);
+        FieldPlayerRail_EndInputHoldFrame(&noGrid->slide);
     }
 }
 
-BOOL FieldPlayerRail_IsBlocked(FieldPlayerNoGrid *nogrid) {
-    if (nogrid->state == NOGRID_STATE_BRAKE) {
+BOOL FieldPlayerRail_IsBlocked(FieldPlayerNoGrid *noGrid) {
+    if (noGrid->state == NO_GRID_STATE_BRAKE) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL FieldPlayerRail_IsForcedMove(FieldPlayerNoGrid *nogrid) {
-    return FieldPlayerRail_HasFlags(nogrid, NOGRID_FLAG_SLIDING) != 0;
+BOOL FieldPlayerRail_IsForcedMove(FieldPlayerNoGrid *noGrid) {
+    return FieldPlayerRail_HasFlags(noGrid, NO_GRID_FLAG_SLIDING) != 0;
 }
 
-void FieldPlayerRail_SetRailPos(FieldPlayerNoGrid *nogrid, const RailPosition *pos) {
-    SetActorInitedPositionRail(nogrid->actor, pos);
+void FieldPlayerRail_SetRailPosition(FieldPlayerNoGrid *noGrid, const RailPosition *pos) {
+    SetActorInitedPositionRail(noGrid->actor, pos);
 }
 
-void FieldPlayerCore_GetRailPos(FieldPlayerNoGrid *nogrid, RailPosition *pos) {
-    GetActorRailPos(nogrid->actor, pos);
+void FieldPlayerCore_GetRailPosition(FieldPlayerNoGrid *noGrid, RailPosition *pos) {
+    GetActorRailPosition(noGrid->actor, pos);
 }
 
-void FieldPlayerRail_GetRailLocationByDir(FieldPlayerNoGrid *nogrid, u16 dir, RailPosition *pos) {
-    GetActorRailPosForDir(nogrid->actor, dir, pos);
+void FieldPlayerRail_GetRailLocationByDirection(FieldPlayerNoGrid *noGrid, u16 dir, RailPosition *pos) {
+    GetActorRailPositionForDirection(noGrid->actor, dir, pos);
 }
 
-void FieldPlayerRail_GetWorldPos(FieldPlayerNoGrid *nogrid, VecFx32 *pos) {
-    RailUnit_GetCalcPos(nogrid->railUnit, pos);
+void FieldPlayerRail_GetWorldPosition(FieldPlayerNoGrid *noGrid, VecFx32 *pos) {
+    RailUnit_GetCalculationPosition(noGrid->railUnit, pos);
 }
 
-RailUnit *FieldPlayerRail_GetRailWork(FieldPlayerNoGrid *nogrid) {
-    return nogrid->railUnit;
+RailUnit *FieldPlayerRail_GetRailWork(FieldPlayerNoGrid *noGrid) {
+    return noGrid->railUnit;
 }
 
-void FieldPlayerRail_EndBlockedWalk(FieldPlayerNoGrid *nogrid) {
-    if (nogrid->state == NOGRID_STATE_BRAKE) {
-        FieldActor *actor = nogrid->actor;
+void FieldPlayerRail_EndBlockedWalk(FieldPlayerNoGrid *noGrid) {
+    if (noGrid->state == NO_GRID_STATE_BRAKE) {
+        FieldActor *actor = noGrid->actor;
         u16 dir = GetActorFaceDir(actor);
 
-        FldAct_FreeAcmd(actor);
-        CheckSetActorFaceDir(actor, dir);
-        FldAct_SetDrawStatus(actor, DRAW_STATUS_STOP);
-        FieldPlayerCore_SetMoveStatus(nogrid->core, PLAYER_MOVE_STATUS_NONE);
+        FieldActor_FreeActionCommand(actor);
+        CheckSetActorFaceDirection(actor, dir);
+        FieldActor_SetDrawStatus(actor, DRAW_STATUS_STOP);
+        FieldPlayerCore_SetMoveStatus(noGrid->core, PLAYER_MOVE_STATUS_NONE);
     }
 }
 
-static u32 FieldPlayerRail_CheckAction(FieldPlayerNoGrid *nogrid, u32 dir, u32 pressedKeys, u32 heldKeys, BOOL force) {
+static u32 FieldPlayerRail_CheckAction(FieldPlayerNoGrid *noGrid, u32 dir, u32 pressedKeys, u32 heldKeys, BOOL force) {
     u32 command;
 
-    switch (FieldPlayerCore_GetExState(nogrid->core)) {
-    case FLD_PLAYER_EXSTATE_NONE:
-        command = FieldPlayerRail_CheckActionWalk(nogrid, pressedKeys, heldKeys, dir, force);
+    switch (FieldPlayerCore_GetExState(noGrid->core)) {
+    case FIELD_PLAYER_EXSTATE_NONE:
+        command = FieldPlayerRail_CheckActionWalk(noGrid, pressedKeys, heldKeys, dir, force);
         break;
     case FLD_PLAYER_EXSTATE_CYCLING:
-        command = FieldPlayerRail_CheckActionSlow(nogrid, pressedKeys, heldKeys, dir, force);
+        command = FieldPlayerRail_CheckActionSlow(noGrid, pressedKeys, heldKeys, dir, force);
         break;
     case FLD_PLAYER_EXSTATE_SURF:
-    case FLD_PLAYER_EXSTATE_DIVE:
-        command = FieldPlayerRail_CheckActionRail(nogrid, pressedKeys, heldKeys, dir, force);
+    case FIELD_PLAYER_EXSTATE_DIVE:
+        command = FieldPlayerRail_CheckActionRail(noGrid, pressedKeys, heldKeys, dir, force);
         break;
     }
     return command;
 }
 
-static void FieldPlayerRail_StartAction(FieldPlayerNoGrid *nogrid, u32 command, u32 dir, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartAction(FieldPlayerNoGrid *noGrid, u32 command, u32 dir, u32 pressedKeys, u32 heldKeys,
                                         BOOL force) {
-    switch (FieldPlayerCore_GetExState(nogrid->core)) {
-    case FLD_PLAYER_EXSTATE_NONE:
-        FieldPlayerRail_StartActionWalk(nogrid, command, pressedKeys, heldKeys, dir, force);
+    switch (FieldPlayerCore_GetExState(noGrid->core)) {
+    case FIELD_PLAYER_EXSTATE_NONE:
+        FieldPlayerRail_StartActionWalk(noGrid, command, pressedKeys, heldKeys, dir, force);
         break;
     case FLD_PLAYER_EXSTATE_CYCLING:
-        FieldPlayerRail_StartActionSlow(nogrid, command, pressedKeys, heldKeys, dir, force);
+        FieldPlayerRail_StartActionSlow(noGrid, command, pressedKeys, heldKeys, dir, force);
         break;
     case FLD_PLAYER_EXSTATE_SURF:
-    case FLD_PLAYER_EXSTATE_DIVE:
-        FieldPlayerRail_StartActionRail(nogrid, command, pressedKeys, heldKeys, dir, force);
+    case FIELD_PLAYER_EXSTATE_DIVE:
+        FieldPlayerRail_StartActionRail(noGrid, command, pressedKeys, heldKeys, dir, force);
         break;
     }
 }
 
-static void FieldPlayerRail_UpdateFlagsAfterCheck(FieldPlayerNoGrid *nogrid, u32 heldKeys, u32 command) {
-    FieldPlayerCore_CalcSeparateKeyDirs(nogrid->core, heldKeys);
-    FieldPlayerRail_ClearPending(nogrid);
-    if (command == NOGRID_COMMAND_MOVE) {
-        FieldPlayerRail_ClearForcedMoveEnded(nogrid);
+static void FieldPlayerRail_UpdateFlagsAfterCheck(FieldPlayerNoGrid *noGrid, u32 heldKeys, u32 command) {
+    FieldPlayerCore_CalculationSeparateKeyDirs(noGrid->core, heldKeys);
+    FieldPlayerRail_ClearPending(noGrid);
+    if (command == NO_GRID_COMMAND_MOVE) {
+        FieldPlayerRail_ClearForcedMoveEnded(noGrid);
     }
 }
 
-static u32 FieldPlayerRail_GetHitBits(FieldPlayerNoGrid *nogrid, FieldActor *actor, u16 dir, u32 *tileType) {
-    return RailActor_GetHitBitsDir(actor, dir, tileType);
+static u32 FieldPlayerRail_GetHitBits(FieldPlayerNoGrid *noGrid, FieldActor *actor, u16 dir, u32 *tileType) {
+    return RailActor_GetHitBitsDirection(actor, dir, tileType);
 }
 
-static void FieldPlayerRail_UpdateSpin(FieldPlayerNoGrid *nogrid) {
-    if (FieldPlayerRail_HasFlags(nogrid, NOGRID_FLAG_SLIDE_A)) {
-        FieldPlayerRail_StartSpin(&nogrid->sound, 0);
-    } else if (FieldPlayerRail_HasFlags(nogrid, NOGRID_FLAG_SLIDE_B)) {
-        FieldPlayerRail_StartSpin(&nogrid->sound, 1);
+static void FieldPlayerRail_UpdateSpin(FieldPlayerNoGrid *noGrid) {
+    if (FieldPlayerRail_HasFlags(noGrid, NO_GRID_FLAG_SLIDE_A)) {
+        FieldPlayerRail_StartSpin(&noGrid->sound, 0);
+    } else if (FieldPlayerRail_HasFlags(noGrid, NO_GRID_FLAG_SLIDE_B)) {
+        FieldPlayerRail_StartSpin(&noGrid->sound, 1);
     } else {
-        FieldPlayerRail_StopSpin(&nogrid->sound);
+        FieldPlayerRail_StopSpin(&noGrid->sound);
     }
-    FieldPlayerRail_AdvanceSpin(&nogrid->sound, nogrid->actor);
+    FieldPlayerRail_AdvanceSpin(&noGrid->sound, noGrid->actor);
 }
 
-static BOOL FieldPlayerRail_CheckAllowUpdate(FieldPlayerNoGrid *nogrid, u16 dir) {
-    FieldActor *actor = nogrid->actor;
+static BOOL FieldPlayerRail_CheckAllowUpdate(FieldPlayerNoGrid *noGrid, u16 dir) {
+    FieldActor *actor = noGrid->actor;
 
     if (IsAllActorAcmdFinished(actor) == TRUE) {
         return TRUE;
     }
-    if (dir != DIR_NONE && nogrid->state == NOGRID_STATE_BRAKE && dir != GetActorFaceDir(actor)) {
+    if (dir != DIR_NONE && noGrid->state == NO_GRID_STATE_BRAKE && dir != GetActorFaceDir(actor)) {
         return TRUE;
     }
-    if (FieldPlayerRail_HasFlags(nogrid, NOGRID_FLAG_SLIDE_A | NOGRID_FLAG_SLIDE_B) == TRUE) {
+    if (FieldPlayerRail_HasFlags(noGrid, NO_GRID_FLAG_SLIDE_A | NO_GRID_FLAG_SLIDE_B) == TRUE) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void FieldPlayerRail_StartActionWalk(FieldPlayerNoGrid *nogrid, u32 command, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartActionWalk(FieldPlayerNoGrid *noGrid, u32 command, u32 pressedKeys, u32 heldKeys,
                                             u16 dir, BOOL force) {
-    FieldActor *actor = nogrid->actor;
+    FieldActor *actor = noGrid->actor;
 
     switch (command) {
-    case NOGRID_COMMAND_NONE:
-        FieldPlayerRail_StartWalkNone(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    case NO_GRID_COMMAND_NONE:
+        FieldPlayerRail_StartWalkNone(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
-    case NOGRID_COMMAND_IDLE:
-        FieldPlayerRail_StartWalkStand(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    case NO_GRID_COMMAND_IDLE:
+        FieldPlayerRail_StartWalkStand(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
-    case NOGRID_COMMAND_MOVE:
-        FieldPlayerRail_StartWalkStep(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    case NO_GRID_COMMAND_MOVE:
+        FieldPlayerRail_StartWalkStep(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
-    case NOGRID_COMMAND_TURN:
-        FieldPlayerRail_StartWalkTurn(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    case NO_GRID_COMMAND_TURN:
+        FieldPlayerRail_StartWalkTurn(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
-    case NOGRID_COMMAND_BRAKE:
-        FieldPlayerRail_StartWalkBlocked(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    case NO_GRID_COMMAND_BRAKE:
+        FieldPlayerRail_StartWalkBlocked(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
-    case NOGRID_COMMAND_JUMP:
-        FieldPlayerRail_StartWalkLedgeJump(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    case NO_GRID_COMMAND_JUMP:
+        FieldPlayerRail_StartWalkLedgeJump(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
     }
 }
 
-static u32 FieldPlayerRail_CheckActionWalk(FieldPlayerNoGrid *nogrid, u32 pressedKeys, u32 heldKeys, u16 dir,
+static u32 FieldPlayerRail_CheckActionWalk(FieldPlayerNoGrid *noGrid, u32 pressedKeys, u32 heldKeys, u16 dir,
                                            BOOL force) {
-    u32 command = NOGRID_COMMAND_NONE;
-    FieldActor *actor = nogrid->actor;
+    u32 command = NO_GRID_COMMAND_NONE;
+    FieldActor *actor = noGrid->actor;
 
-    switch (nogrid->state) {
-    case NOGRID_STATE_IDLE:
-        command = FieldPlayerRail_CheckWalkFromStand(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    switch (noGrid->state) {
+    case NO_GRID_STATE_IDLE:
+        command = FieldPlayerRail_CheckWalkFromStand(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
-    case NOGRID_STATE_MOVE:
-        command = FieldPlayerRail_CheckWalkStep(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    case NO_GRID_STATE_MOVE:
+        command = FieldPlayerRail_CheckWalkStep(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
-    case NOGRID_STATE_TURN:
-        command = FieldPlayerRail_CheckWalkFromTurn(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    case NO_GRID_STATE_TURN:
+        command = FieldPlayerRail_CheckWalkFromTurn(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
-    case NOGRID_STATE_BRAKE:
-        command = FieldPlayerRail_CheckWalkFromBlocked(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    case NO_GRID_STATE_BRAKE:
+        command = FieldPlayerRail_CheckWalkFromBlocked(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
     }
     return command;
 }
 
-static u32 FieldPlayerRail_CheckWalkFromStand(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys,
+static u32 FieldPlayerRail_CheckWalkFromStand(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                               u32 heldKeys, u16 dir, BOOL force) {
     if (IsAllActorAcmdFinished(actor) == TRUE) {
         if (dir != DIR_NONE) {
             if (dir != GetActorFaceDir(actor) && force == FALSE) {
-                return NOGRID_COMMAND_TURN;
+                return NO_GRID_COMMAND_TURN;
             }
-            return FieldPlayerRail_CheckWalkStep(nogrid, actor, pressedKeys, heldKeys, dir, force);
+            return FieldPlayerRail_CheckWalkStep(noGrid, actor, pressedKeys, heldKeys, dir, force);
         }
-        return NOGRID_COMMAND_IDLE;
+        return NO_GRID_COMMAND_IDLE;
     }
-    return NOGRID_COMMAND_NONE;
+    return NO_GRID_COMMAND_NONE;
 }
 
-static u32 FieldPlayerRail_CheckWalkStep(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static u32 FieldPlayerRail_CheckWalkStep(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                          u16 dir, BOOL force) {
     u32 hit;
 
     if (!IsAllActorAcmdFinished(actor)) {
-        return NOGRID_COMMAND_NONE;
+        return NO_GRID_COMMAND_NONE;
     }
     if (dir == DIR_NONE) {
-        return FieldPlayerRail_CheckWalkFromStand(nogrid, actor, pressedKeys, heldKeys, dir, force);
+        return FieldPlayerRail_CheckWalkFromStand(noGrid, actor, pressedKeys, heldKeys, dir, force);
     }
 
-    hit = FieldPlayerRail_GetHitBits(nogrid, actor, dir, NULL);
+    hit = FieldPlayerRail_GetHitBits(noGrid, actor, dir, NULL);
     if (force == TRUE && (hit & 2)) {
         hit = 0;
     }
     if (hit == 0) {
-        return NOGRID_COMMAND_MOVE;
+        return NO_GRID_COMMAND_MOVE;
     }
     if (hit & 2) {
         RailPosition pos;
         u32 tile;
         u32 tileClass;
-        u32 ledgeDir;
+        u32 ledgeDirection;
 
-        GetActorRailPosForDir(actor, dir, &pos);
-        tile = RailActor_GetLocationAttr(actor, &pos);
-        ledgeDir = DIR_NONE;
+        GetActorRailPositionForDirection(actor, dir, &pos);
+        tile = RailActor_GetLocationAttribute(actor, &pos);
+        ledgeDirection = DIR_NONE;
         tileClass = GetTileClass(tile);
         GetTileFlags(tile);
         if (MapTile_IsLedgeU(tileClass)) {
-            ledgeDir = DIR_UP;
+            ledgeDirection = DIR_UP;
         } else if (MapTile_IsLedgeD(tileClass)) {
-            ledgeDir = DIR_DOWN;
+            ledgeDirection = DIR_DOWN;
         } else if (MapTile_IsLedgeL(tileClass)) {
-            ledgeDir = DIR_LEFT;
+            ledgeDirection = DIR_LEFT;
         } else if (MapTile_IsLedgeR(tileClass)) {
-            ledgeDir = DIR_RIGHT;
+            ledgeDirection = DIR_RIGHT;
         }
-        if (ledgeDir != DIR_NONE && ledgeDir == dir) {
-            return NOGRID_COMMAND_JUMP;
+        if (ledgeDirection != DIR_NONE && ledgeDirection == dir) {
+            return NO_GRID_COMMAND_JUMP;
         }
     }
-    return NOGRID_COMMAND_BRAKE;
+    return NO_GRID_COMMAND_BRAKE;
 }
 
-static u32 FieldPlayerRail_CheckWalkFromTurn(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys,
+static u32 FieldPlayerRail_CheckWalkFromTurn(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                              u32 heldKeys, u16 dir, BOOL force) {
     if (!IsAllActorAcmdFinished(actor)) {
-        return NOGRID_COMMAND_NONE;
+        return NO_GRID_COMMAND_NONE;
     }
     if (dir == DIR_NONE) {
-        return FieldPlayerRail_CheckWalkFromStand(nogrid, actor, pressedKeys, heldKeys, dir, force);
+        return FieldPlayerRail_CheckWalkFromStand(noGrid, actor, pressedKeys, heldKeys, dir, force);
     }
-    return FieldPlayerRail_CheckWalkStep(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    return FieldPlayerRail_CheckWalkStep(noGrid, actor, pressedKeys, heldKeys, dir, force);
 }
 
-static u32 FieldPlayerRail_CheckWalkFromBlocked(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys,
+static u32 FieldPlayerRail_CheckWalkFromBlocked(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                                 u32 heldKeys, u16 dir, BOOL force) {
     u16 faceDir = GetActorFaceDir(actor);
 
     if (dir != DIR_NONE && dir != faceDir) {
-        FldAct_FreeAcmd(actor);
-        return FieldPlayerRail_CheckWalkStep(nogrid, actor, pressedKeys, heldKeys, dir, force);
+        FieldActor_FreeActionCommand(actor);
+        return FieldPlayerRail_CheckWalkStep(noGrid, actor, pressedKeys, heldKeys, dir, force);
     }
     if (!IsAllActorAcmdFinished(actor)) {
-        return NOGRID_COMMAND_NONE;
+        return NO_GRID_COMMAND_NONE;
     }
     if (dir == DIR_NONE) {
-        return FieldPlayerRail_CheckWalkFromStand(nogrid, actor, pressedKeys, heldKeys, dir, force);
+        return FieldPlayerRail_CheckWalkFromStand(noGrid, actor, pressedKeys, heldKeys, dir, force);
     }
-    return FieldPlayerRail_CheckWalkStep(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    return FieldPlayerRail_CheckWalkStep(noGrid, actor, pressedKeys, heldKeys, dir, force);
 }
 
-static void FieldPlayerRail_StartWalkNone(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartWalkNone(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                           u16 dir, BOOL force) {
 }
 
-static void FieldPlayerRail_StartWalkStand(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartWalkStand(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                            u16 dir, BOOL force) {
     if (dir == DIR_NONE) {
         dir = GetActorFaceDir(actor);
     }
-    FldAct_SetAcmd(actor, GetAcmdForDir(dir, ACMD_FACE));
-    nogrid->state = NOGRID_STATE_IDLE;
-    FieldPlayerCore_SetMoveStatus(nogrid->core, PLAYER_MOVE_STATUS_NONE);
+    FldAct_SetAcmd(actor, GetActionCommandForDirection(dir, ACMD_FACE));
+    noGrid->state = NO_GRID_STATE_IDLE;
+    FieldPlayerCore_SetMoveStatus(noGrid->core, PLAYER_MOVE_STATUS_NONE);
 }
 
-static void FieldPlayerRail_StartWalkStep(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartWalkStep(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                           u16 dir, BOOL force) {
     u16 acmd;
 
     if (force == TRUE) {
-        acmd = ACMD_WALK_2F;
+        acmd = ACTION_COMMAND_WALK_2F;
     } else if (heldKeys & PAD_BUTTON_B) {
-        acmd = ACMD_DASH;
+        acmd = ACTION_COMMAND_DASH;
     } else {
-        acmd = ACMD_WALK_8F;
+        acmd = ACTION_COMMAND_WALK_8F;
     }
-    FldAct_SetAcmd(actor, GetAcmdForDir(dir, acmd));
-    nogrid->state = NOGRID_STATE_MOVE;
-    FieldPlayerCore_SetMoveStatus(nogrid->core, PLAYER_MOVE_STATUS_MOVE);
+    FldAct_SetAcmd(actor, GetActionCommandForDirection(dir, acmd));
+    noGrid->state = NO_GRID_STATE_MOVE;
+    FieldPlayerCore_SetMoveStatus(noGrid->core, PLAYER_MOVE_STATUS_MOVE);
 }
 
-static void FieldPlayerRail_StartWalkTurn(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartWalkTurn(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                           u16 dir, BOOL force) {
-    FldAct_SetAcmd(actor, GetAcmdForDir(dir, ACMD_STAY_WALK_2F));
-    nogrid->state = NOGRID_STATE_TURN;
-    FieldPlayerCore_SetMoveStatus(nogrid->core, PLAYER_MOVE_STATUS_TURN);
+    FldAct_SetAcmd(actor, GetActionCommandForDirection(dir, ACTION_COMMAND_STAY_WALK_2F));
+    noGrid->state = NO_GRID_STATE_TURN;
+    FieldPlayerCore_SetMoveStatus(noGrid->core, PLAYER_MOVE_STATUS_TURN);
 }
 
-static void FieldPlayerRail_StartWalkBlocked(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys,
+static void FieldPlayerRail_StartWalkBlocked(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                              u32 heldKeys, u16 dir, BOOL force) {
-    FldAct_SetAcmd(actor, GetAcmdForDir(dir, ACMD_STAY_WALK_16F));
-    nogrid->state = NOGRID_STATE_BRAKE;
-    FieldPlayerCore_SetMoveStatus(nogrid->core, PLAYER_MOVE_STATUS_NONE);
-    if (!FieldPlayerRail_HasConnectionAhead(nogrid, dir)) {
+    FldAct_SetAcmd(actor, GetActionCommandForDirection(dir, ACTION_COMMAND_STAY_WALK_16F));
+    noGrid->state = NO_GRID_STATE_BRAKE;
+    FieldPlayerCore_SetMoveStatus(noGrid->core, PLAYER_MOVE_STATUS_NONE);
+    if (!FieldPlayerRail_HasConnectionAhead(noGrid, dir)) {
         GFL_SndSEPlay(SEQ_SE_WALL_HIT);
     }
 }
 
-static void FieldPlayerRail_StartWalkLedgeJump(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys,
+static void FieldPlayerRail_StartWalkLedgeJump(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                                u32 heldKeys, u16 dir, BOOL force) {
-    FldAct_SetAcmd(actor, GetAcmdForDir(dir, ACMD_JUMP_2));
-    nogrid->state = NOGRID_STATE_MOVE;
-    FieldPlayerCore_SetMoveStatus(nogrid->core, PLAYER_MOVE_STATUS_MOVE);
+    FldAct_SetAcmd(actor, GetActionCommandForDirection(dir, ACTION_COMMAND_JUMP_2));
+    noGrid->state = NO_GRID_STATE_MOVE;
+    FieldPlayerCore_SetMoveStatus(noGrid->core, PLAYER_MOVE_STATUS_MOVE);
 }
 
-static void FieldPlayerRail_StartActionSlow(FieldPlayerNoGrid *nogrid, u32 command, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartActionSlow(FieldPlayerNoGrid *noGrid, u32 command, u32 pressedKeys, u32 heldKeys,
                                             u16 dir, BOOL force) {
-    FieldActor *actor = nogrid->actor;
+    FieldActor *actor = noGrid->actor;
 
     switch (command) {
-    case NOGRID_COMMAND_NONE:
-        FieldPlayerRail_StartSlowNone(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    case NO_GRID_COMMAND_NONE:
+        FieldPlayerRail_StartSlowNone(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
-    case NOGRID_COMMAND_IDLE:
-        FieldPlayerRail_StartSlowStand(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    case NO_GRID_COMMAND_IDLE:
+        FieldPlayerRail_StartSlowStand(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
-    case NOGRID_COMMAND_MOVE:
-        FieldPlayerRail_StartSlowStep(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    case NO_GRID_COMMAND_MOVE:
+        FieldPlayerRail_StartSlowStep(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
-    case NOGRID_COMMAND_TURN:
-        FieldPlayerRail_StartSlowTurn(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    case NO_GRID_COMMAND_TURN:
+        FieldPlayerRail_StartSlowTurn(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
-    case NOGRID_COMMAND_BRAKE:
-        FieldPlayerRail_StartSlowBlocked(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    case NO_GRID_COMMAND_BRAKE:
+        FieldPlayerRail_StartSlowBlocked(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
-    case NOGRID_COMMAND_JUMP:
-        FieldPlayerRail_StartSlowLedgeJump(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    case NO_GRID_COMMAND_JUMP:
+        FieldPlayerRail_StartSlowLedgeJump(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
     }
 }
 
-static u32 FieldPlayerRail_CheckActionSlow(FieldPlayerNoGrid *nogrid, u32 pressedKeys, u32 heldKeys, u16 dir,
+static u32 FieldPlayerRail_CheckActionSlow(FieldPlayerNoGrid *noGrid, u32 pressedKeys, u32 heldKeys, u16 dir,
                                            BOOL force) {
-    u32 command = NOGRID_COMMAND_NONE;
-    FieldActor *actor = nogrid->actor;
+    u32 command = NO_GRID_COMMAND_NONE;
+    FieldActor *actor = noGrid->actor;
 
-    switch (nogrid->state) {
-    case NOGRID_STATE_IDLE:
-        command = FieldPlayerRail_CheckSlowFromStand(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    switch (noGrid->state) {
+    case NO_GRID_STATE_IDLE:
+        command = FieldPlayerRail_CheckSlowFromStand(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
-    case NOGRID_STATE_MOVE:
-        command = FieldPlayerRail_CheckSlowStep(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    case NO_GRID_STATE_MOVE:
+        command = FieldPlayerRail_CheckSlowStep(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
-    case NOGRID_STATE_TURN:
-        command = FieldPlayerRail_CheckSlowFromTurn(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    case NO_GRID_STATE_TURN:
+        command = FieldPlayerRail_CheckSlowFromTurn(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
-    case NOGRID_STATE_BRAKE:
-        command = FieldPlayerRail_CheckSlowFromBlocked(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    case NO_GRID_STATE_BRAKE:
+        command = FieldPlayerRail_CheckSlowFromBlocked(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
     }
     return command;
 }
 
-static u32 FieldPlayerRail_CheckSlowFromStand(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys,
+static u32 FieldPlayerRail_CheckSlowFromStand(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                               u32 heldKeys, u16 dir, BOOL force) {
     if (IsAllActorAcmdFinished(actor) == TRUE) {
         if (dir != DIR_NONE) {
             if (dir != GetActorFaceDir(actor) && force == FALSE) {
-                return NOGRID_COMMAND_TURN;
+                return NO_GRID_COMMAND_TURN;
             }
-            return FieldPlayerRail_CheckSlowStep(nogrid, actor, pressedKeys, heldKeys, dir, force);
+            return FieldPlayerRail_CheckSlowStep(noGrid, actor, pressedKeys, heldKeys, dir, force);
         }
-        return NOGRID_COMMAND_IDLE;
+        return NO_GRID_COMMAND_IDLE;
     }
-    return NOGRID_COMMAND_NONE;
+    return NO_GRID_COMMAND_NONE;
 }
 
-static u32 FieldPlayerRail_CheckSlowStep(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static u32 FieldPlayerRail_CheckSlowStep(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                          u16 dir, BOOL force) {
     u32 hit;
 
     if (!IsAllActorAcmdFinished(actor)) {
-        return NOGRID_COMMAND_NONE;
+        return NO_GRID_COMMAND_NONE;
     }
     if (dir == DIR_NONE) {
-        return FieldPlayerRail_CheckSlowFromStand(nogrid, actor, pressedKeys, heldKeys, dir, force);
+        return FieldPlayerRail_CheckSlowFromStand(noGrid, actor, pressedKeys, heldKeys, dir, force);
     }
 
-    hit = FieldPlayerRail_GetHitBits(nogrid, actor, dir, NULL);
+    hit = FieldPlayerRail_GetHitBits(noGrid, actor, dir, NULL);
     if (force == TRUE && (hit & 2)) {
         hit = 0;
     }
     if (hit == 0) {
-        return NOGRID_COMMAND_MOVE;
+        return NO_GRID_COMMAND_MOVE;
     }
     if (hit & 2) {
         RailPosition pos;
         u32 tile;
         u32 tileClass;
-        u32 ledgeDir;
+        u32 ledgeDirection;
 
-        GetActorRailPosForDir(actor, dir, &pos);
-        tile = RailActor_GetLocationAttr(actor, &pos);
-        ledgeDir = DIR_NONE;
+        GetActorRailPositionForDirection(actor, dir, &pos);
+        tile = RailActor_GetLocationAttribute(actor, &pos);
+        ledgeDirection = DIR_NONE;
         tileClass = GetTileClass(tile);
         GetTileFlags(tile);
         if (MapTile_IsLedgeU(tileClass)) {
-            ledgeDir = DIR_UP;
+            ledgeDirection = DIR_UP;
         } else if (MapTile_IsLedgeD(tileClass)) {
-            ledgeDir = DIR_DOWN;
+            ledgeDirection = DIR_DOWN;
         } else if (MapTile_IsLedgeL(tileClass)) {
-            ledgeDir = DIR_LEFT;
+            ledgeDirection = DIR_LEFT;
         } else if (MapTile_IsLedgeR(tileClass)) {
-            ledgeDir = DIR_RIGHT;
+            ledgeDirection = DIR_RIGHT;
         }
-        if (ledgeDir != DIR_NONE && ledgeDir == dir) {
-            return NOGRID_COMMAND_JUMP;
+        if (ledgeDirection != DIR_NONE && ledgeDirection == dir) {
+            return NO_GRID_COMMAND_JUMP;
         }
     }
-    return NOGRID_COMMAND_BRAKE;
+    return NO_GRID_COMMAND_BRAKE;
 }
 
-static u32 FieldPlayerRail_CheckSlowFromTurn(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys,
+static u32 FieldPlayerRail_CheckSlowFromTurn(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                              u32 heldKeys, u16 dir, BOOL force) {
     if (!IsAllActorAcmdFinished(actor)) {
-        return NOGRID_COMMAND_NONE;
+        return NO_GRID_COMMAND_NONE;
     }
     if (dir == DIR_NONE) {
-        return FieldPlayerRail_CheckSlowFromStand(nogrid, actor, pressedKeys, heldKeys, dir, force);
+        return FieldPlayerRail_CheckSlowFromStand(noGrid, actor, pressedKeys, heldKeys, dir, force);
     }
-    return FieldPlayerRail_CheckSlowStep(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    return FieldPlayerRail_CheckSlowStep(noGrid, actor, pressedKeys, heldKeys, dir, force);
 }
 
-static u32 FieldPlayerRail_CheckSlowFromBlocked(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys,
+static u32 FieldPlayerRail_CheckSlowFromBlocked(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                                 u32 heldKeys, u16 dir, BOOL force) {
     u16 faceDir = GetActorFaceDir(actor);
 
     if (dir != DIR_NONE && dir != faceDir) {
-        FldAct_FreeAcmd(actor);
-        return FieldPlayerRail_CheckSlowStep(nogrid, actor, pressedKeys, heldKeys, dir, force);
+        FieldActor_FreeActionCommand(actor);
+        return FieldPlayerRail_CheckSlowStep(noGrid, actor, pressedKeys, heldKeys, dir, force);
     }
     if (!IsAllActorAcmdFinished(actor)) {
-        return NOGRID_COMMAND_NONE;
+        return NO_GRID_COMMAND_NONE;
     }
     if (dir == DIR_NONE) {
-        return FieldPlayerRail_CheckSlowFromStand(nogrid, actor, pressedKeys, heldKeys, dir, force);
+        return FieldPlayerRail_CheckSlowFromStand(noGrid, actor, pressedKeys, heldKeys, dir, force);
     }
-    return FieldPlayerRail_CheckSlowStep(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    return FieldPlayerRail_CheckSlowStep(noGrid, actor, pressedKeys, heldKeys, dir, force);
 }
 
-static void FieldPlayerRail_StartSlowNone(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartSlowNone(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                           u16 dir, BOOL force) {
 }
 
-static void FieldPlayerRail_StartSlowStand(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartSlowStand(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                            u16 dir, BOOL force) {
     if (dir == DIR_NONE) {
         dir = GetActorFaceDir(actor);
     }
-    FldAct_SetAcmd(actor, GetAcmdForDir(dir, ACMD_FACE));
-    nogrid->state = NOGRID_STATE_IDLE;
-    FieldPlayerCore_SetMoveStatus(nogrid->core, PLAYER_MOVE_STATUS_NONE);
+    FldAct_SetAcmd(actor, GetActionCommandForDirection(dir, ACMD_FACE));
+    noGrid->state = NO_GRID_STATE_IDLE;
+    FieldPlayerCore_SetMoveStatus(noGrid->core, PLAYER_MOVE_STATUS_NONE);
 }
 
-static void FieldPlayerRail_StartSlowStep(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartSlowStep(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                           u16 dir, BOOL force) {
-    FldAct_SetAcmd(actor, GetAcmdForDir(dir, ACMD_WALK_2F));
-    nogrid->state = NOGRID_STATE_MOVE;
-    FieldPlayerCore_SetMoveStatus(nogrid->core, PLAYER_MOVE_STATUS_MOVE);
+    FldAct_SetAcmd(actor, GetActionCommandForDirection(dir, ACTION_COMMAND_WALK_2F));
+    noGrid->state = NO_GRID_STATE_MOVE;
+    FieldPlayerCore_SetMoveStatus(noGrid->core, PLAYER_MOVE_STATUS_MOVE);
 }
 
-static void FieldPlayerRail_StartSlowTurn(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartSlowTurn(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                           u16 dir, BOOL force) {
-    FldAct_SetAcmd(actor, GetAcmdForDir(dir, ACMD_STAY_WALK_2F));
-    nogrid->state = NOGRID_STATE_TURN;
-    FieldPlayerCore_SetMoveStatus(nogrid->core, PLAYER_MOVE_STATUS_TURN);
+    FldAct_SetAcmd(actor, GetActionCommandForDirection(dir, ACTION_COMMAND_STAY_WALK_2F));
+    noGrid->state = NO_GRID_STATE_TURN;
+    FieldPlayerCore_SetMoveStatus(noGrid->core, PLAYER_MOVE_STATUS_TURN);
 }
 
-static void FieldPlayerRail_StartSlowBlocked(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys,
+static void FieldPlayerRail_StartSlowBlocked(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                              u32 heldKeys, u16 dir, BOOL force) {
-    FldAct_SetAcmd(actor, GetAcmdForDir(dir, ACMD_STAY_WALK_16F));
-    nogrid->state = NOGRID_STATE_BRAKE;
-    FieldPlayerCore_SetMoveStatus(nogrid->core, PLAYER_MOVE_STATUS_NONE);
-    if (!FieldPlayerRail_HasConnectionAhead(nogrid, dir)) {
+    FldAct_SetAcmd(actor, GetActionCommandForDirection(dir, ACTION_COMMAND_STAY_WALK_16F));
+    noGrid->state = NO_GRID_STATE_BRAKE;
+    FieldPlayerCore_SetMoveStatus(noGrid->core, PLAYER_MOVE_STATUS_NONE);
+    if (!FieldPlayerRail_HasConnectionAhead(noGrid, dir)) {
         GFL_SndSEPlay(SEQ_SE_WALL_HIT);
     }
 }
 
-static void FieldPlayerRail_StartSlowLedgeJump(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys,
+static void FieldPlayerRail_StartSlowLedgeJump(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                                u32 heldKeys, u16 dir, BOOL force) {
-    FldAct_SetAcmd(actor, GetAcmdForDir(dir, ACMD_JUMP_2));
-    nogrid->state = NOGRID_STATE_MOVE;
-    FieldPlayerCore_SetMoveStatus(nogrid->core, PLAYER_MOVE_STATUS_MOVE);
+    FldAct_SetAcmd(actor, GetActionCommandForDirection(dir, ACTION_COMMAND_JUMP_2));
+    noGrid->state = NO_GRID_STATE_MOVE;
+    FieldPlayerCore_SetMoveStatus(noGrid->core, PLAYER_MOVE_STATUS_MOVE);
 }
 
-static void FieldPlayerRail_StartActionRail(FieldPlayerNoGrid *nogrid, u32 command, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartActionRail(FieldPlayerNoGrid *noGrid, u32 command, u32 pressedKeys, u32 heldKeys,
                                             u16 dir, BOOL force) {
-    FieldActor *actor = FieldPlayerCore_GetActor(nogrid->core);
+    FieldActor *actor = FieldPlayerCore_GetActor(noGrid->core);
 
     switch (command) {
-    case NOGRID_COMMAND_NONE:
-        FieldPlayerRail_StartRailNone(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    case NO_GRID_COMMAND_NONE:
+        FieldPlayerRail_StartRailNone(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
-    case NOGRID_COMMAND_IDLE:
-        FieldPlayerRail_StartRailStand(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    case NO_GRID_COMMAND_IDLE:
+        FieldPlayerRail_StartRailStand(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
-    case NOGRID_COMMAND_MOVE:
-        FieldPlayerRail_StartRailStep(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    case NO_GRID_COMMAND_MOVE:
+        FieldPlayerRail_StartRailStep(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
-    case NOGRID_COMMAND_TURN:
-        FieldPlayerRail_StartRailTurn(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    case NO_GRID_COMMAND_TURN:
+        FieldPlayerRail_StartRailTurn(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
-    case NOGRID_COMMAND_BRAKE:
-        FieldPlayerRail_StartRailBlocked(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    case NO_GRID_COMMAND_BRAKE:
+        FieldPlayerRail_StartRailBlocked(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
     }
 }
 
-static void FieldPlayerRail_StartRailNone(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartRailNone(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                           u16 dir, BOOL force) {
 }
 
-static void FieldPlayerRail_StartRailStand(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartRailStand(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                            u16 dir, BOOL force) {
     if (dir == DIR_NONE) {
         dir = GetActorFaceDir(actor);
     }
-    FldAct_SetAcmd(actor, GetAcmdForDir(dir, ACMD_FACE));
-    nogrid->state = NOGRID_STATE_IDLE;
-    FieldPlayerCore_SetMoveStatus(nogrid->core, PLAYER_MOVE_STATUS_NONE);
+    FldAct_SetAcmd(actor, GetActionCommandForDirection(dir, ACMD_FACE));
+    noGrid->state = NO_GRID_STATE_IDLE;
+    FieldPlayerCore_SetMoveStatus(noGrid->core, PLAYER_MOVE_STATUS_NONE);
 }
 
-static void FieldPlayerRail_StartRailStep(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartRailStep(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                           u16 dir, BOOL force) {
     u16 acmd;
 
     if (force == TRUE) {
-        acmd = ACMD_WALK_2F;
+        acmd = ACTION_COMMAND_WALK_2F;
     } else {
-        acmd = ACMD_WALK_4F;
+        acmd = ACTION_COMMAND_WALK_4F;
     }
-    FldAct_SetAcmd(actor, GetAcmdForDir(dir, acmd));
-    nogrid->state = NOGRID_STATE_MOVE;
-    FieldPlayerCore_SetMoveStatus(nogrid->core, PLAYER_MOVE_STATUS_MOVE);
+    FldAct_SetAcmd(actor, GetActionCommandForDirection(dir, acmd));
+    noGrid->state = NO_GRID_STATE_MOVE;
+    FieldPlayerCore_SetMoveStatus(noGrid->core, PLAYER_MOVE_STATUS_MOVE);
 }
 
-static void FieldPlayerRail_StartRailTurn(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static void FieldPlayerRail_StartRailTurn(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                           u16 dir, BOOL force) {
-    FldAct_SetAcmd(actor, GetAcmdForDir(dir, ACMD_STAY_WALK_2F));
-    nogrid->state = NOGRID_STATE_TURN;
-    FieldPlayerCore_SetMoveStatus(nogrid->core, PLAYER_MOVE_STATUS_TURN);
+    FldAct_SetAcmd(actor, GetActionCommandForDirection(dir, ACTION_COMMAND_STAY_WALK_2F));
+    noGrid->state = NO_GRID_STATE_TURN;
+    FieldPlayerCore_SetMoveStatus(noGrid->core, PLAYER_MOVE_STATUS_TURN);
 }
 
-static void FieldPlayerRail_StartRailBlocked(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys,
+static void FieldPlayerRail_StartRailBlocked(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                              u32 heldKeys, u16 dir, BOOL force) {
-    FldAct_SetAcmd(actor, GetAcmdForDir(dir, ACMD_STAY_WALK_16F));
-    nogrid->state = NOGRID_STATE_BRAKE;
-    FieldPlayerCore_SetMoveStatus(nogrid->core, PLAYER_MOVE_STATUS_NONE);
-    if (!FieldPlayerRail_HasConnectionAhead(nogrid, dir)) {
+    FldAct_SetAcmd(actor, GetActionCommandForDirection(dir, ACTION_COMMAND_STAY_WALK_16F));
+    noGrid->state = NO_GRID_STATE_BRAKE;
+    FieldPlayerCore_SetMoveStatus(noGrid->core, PLAYER_MOVE_STATUS_NONE);
+    if (!FieldPlayerRail_HasConnectionAhead(noGrid, dir)) {
         GFL_SndSEPlay(SEQ_SE_WALL_HIT);
     }
 }
 
-static u32 FieldPlayerRail_CheckActionRail(FieldPlayerNoGrid *nogrid, u32 pressedKeys, u32 heldKeys, u16 dir,
+static u32 FieldPlayerRail_CheckActionRail(FieldPlayerNoGrid *noGrid, u32 pressedKeys, u32 heldKeys, u16 dir,
                                            BOOL force) {
-    FieldActor *actor = FieldPlayerCore_GetActor(nogrid->core);
-    u32 command = NOGRID_COMMAND_NONE;
+    FieldActor *actor = FieldPlayerCore_GetActor(noGrid->core);
+    u32 command = NO_GRID_COMMAND_NONE;
 
-    switch (nogrid->state) {
-    case NOGRID_STATE_IDLE:
-        command = FieldPlayerRail_CheckRailFromStand(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    switch (noGrid->state) {
+    case NO_GRID_STATE_IDLE:
+        command = FieldPlayerRail_CheckRailFromStand(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
-    case NOGRID_STATE_MOVE:
-        command = FieldPlayerRail_CheckRailStep(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    case NO_GRID_STATE_MOVE:
+        command = FieldPlayerRail_CheckRailStep(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
-    case NOGRID_STATE_TURN:
-        command = FieldPlayerRail_CheckRailFromTurn(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    case NO_GRID_STATE_TURN:
+        command = FieldPlayerRail_CheckRailFromTurn(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
-    case NOGRID_STATE_BRAKE:
-        command = FieldPlayerRail_CheckRailFromBlocked(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    case NO_GRID_STATE_BRAKE:
+        command = FieldPlayerRail_CheckRailFromBlocked(noGrid, actor, pressedKeys, heldKeys, dir, force);
         break;
     }
     return command;
 }
 
-static u32 FieldPlayerRail_CheckRailFromStand(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys,
+static u32 FieldPlayerRail_CheckRailFromStand(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                               u32 heldKeys, u16 dir, BOOL force) {
     if (IsAllActorAcmdFinished(actor) == TRUE) {
         if (dir != DIR_NONE) {
             if (dir != GetActorFaceDir(actor) && force == FALSE) {
-                return NOGRID_COMMAND_TURN;
+                return NO_GRID_COMMAND_TURN;
             }
-            return FieldPlayerRail_CheckRailStep(nogrid, actor, pressedKeys, heldKeys, dir, force);
+            return FieldPlayerRail_CheckRailStep(noGrid, actor, pressedKeys, heldKeys, dir, force);
         }
-        return NOGRID_COMMAND_IDLE;
+        return NO_GRID_COMMAND_IDLE;
     }
-    return NOGRID_COMMAND_NONE;
+    return NO_GRID_COMMAND_NONE;
 }
 
-static u32 FieldPlayerRail_CheckRailStep(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
+static u32 FieldPlayerRail_CheckRailStep(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys, u32 heldKeys,
                                          u16 dir, BOOL force) {
     u32 hit;
     u32 tile;
 
     if (!IsAllActorAcmdFinished(actor)) {
-        return NOGRID_COMMAND_NONE;
+        return NO_GRID_COMMAND_NONE;
     }
     if (dir == DIR_NONE) {
-        return FieldPlayerRail_CheckRailFromStand(nogrid, actor, pressedKeys, heldKeys, dir, force);
+        return FieldPlayerRail_CheckRailFromStand(noGrid, actor, pressedKeys, heldKeys, dir, force);
     }
 
-    hit = FieldPlayerRail_GetHitBits(nogrid, actor, dir, &tile);
+    hit = FieldPlayerRail_GetHitBits(noGrid, actor, dir, &tile);
     if (force == TRUE && hit != 0 && !(hit & 0x10)) {
         hit = 0;
     }
@@ -905,116 +905,116 @@ static u32 FieldPlayerRail_CheckRailStep(FieldPlayerNoGrid *nogrid, FieldActor *
         flags = GetTileFlags(tile);
         if (hit == 0) {
             if (flags & 2) {
-                return NOGRID_COMMAND_MOVE;
+                return NO_GRID_COMMAND_MOVE;
             }
             if (force == TRUE) {
-                return NOGRID_COMMAND_MOVE;
+                return NO_GRID_COMMAND_MOVE;
             }
         }
     }
-    return NOGRID_COMMAND_BRAKE;
+    return NO_GRID_COMMAND_BRAKE;
 }
 
-static u32 FieldPlayerRail_CheckRailFromTurn(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys,
+static u32 FieldPlayerRail_CheckRailFromTurn(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                              u32 heldKeys, u16 dir, BOOL force) {
     if (!IsAllActorAcmdFinished(actor)) {
-        return NOGRID_COMMAND_NONE;
+        return NO_GRID_COMMAND_NONE;
     }
     if (dir == DIR_NONE) {
-        return FieldPlayerRail_CheckRailFromStand(nogrid, actor, pressedKeys, heldKeys, dir, force);
+        return FieldPlayerRail_CheckRailFromStand(noGrid, actor, pressedKeys, heldKeys, dir, force);
     }
-    return FieldPlayerRail_CheckRailStep(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    return FieldPlayerRail_CheckRailStep(noGrid, actor, pressedKeys, heldKeys, dir, force);
 }
 
-static u32 FieldPlayerRail_CheckRailFromBlocked(FieldPlayerNoGrid *nogrid, FieldActor *actor, u32 pressedKeys,
+static u32 FieldPlayerRail_CheckRailFromBlocked(FieldPlayerNoGrid *noGrid, FieldActor *actor, u32 pressedKeys,
                                                 u32 heldKeys, u16 dir, BOOL force) {
     u16 faceDir = GetActorFaceDir(actor);
 
     if (dir != DIR_NONE && dir != faceDir) {
-        FldAct_FreeAcmd(actor);
-        return FieldPlayerRail_CheckRailStep(nogrid, actor, pressedKeys, heldKeys, dir, force);
+        FieldActor_FreeActionCommand(actor);
+        return FieldPlayerRail_CheckRailStep(noGrid, actor, pressedKeys, heldKeys, dir, force);
     }
     if (!IsAllActorAcmdFinished(actor)) {
-        return NOGRID_COMMAND_NONE;
+        return NO_GRID_COMMAND_NONE;
     }
     if (dir == DIR_NONE) {
-        return FieldPlayerRail_CheckRailFromStand(nogrid, actor, pressedKeys, heldKeys, dir, force);
+        return FieldPlayerRail_CheckRailFromStand(noGrid, actor, pressedKeys, heldKeys, dir, force);
     }
-    return FieldPlayerRail_CheckRailStep(nogrid, actor, pressedKeys, heldKeys, dir, force);
+    return FieldPlayerRail_CheckRailStep(noGrid, actor, pressedKeys, heldKeys, dir, force);
 }
 
-static void FieldPlayerRail_SetFlags(FieldPlayerNoGrid *nogrid, u32 flag) {
-    nogrid->flags |= flag;
+static void FieldPlayerRail_SetFlags(FieldPlayerNoGrid *noGrid, u32 flag) {
+    noGrid->flags |= flag;
 }
 
-static void FieldPlayerRail_ClearFlags(FieldPlayerNoGrid *nogrid, u32 flag) {
-    nogrid->flags &= ~flag;
+static void FieldPlayerRail_ClearFlags(FieldPlayerNoGrid *noGrid, u32 flag) {
+    noGrid->flags &= ~flag;
 }
 
-static BOOL FieldPlayerRail_HasFlags(FieldPlayerNoGrid *nogrid, u32 flag) {
-    if (nogrid->flags & flag) {
+static BOOL FieldPlayerRail_HasFlags(FieldPlayerNoGrid *noGrid, u32 flag) {
+    if (noGrid->flags & flag) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void FieldPlayerRail_SetForcedMove(FieldPlayerNoGrid *nogrid) {
-    FieldPlayerRail_SetFlags(nogrid, NOGRID_FLAG_SLIDING);
+static void FieldPlayerRail_SetForcedMove(FieldPlayerNoGrid *noGrid) {
+    FieldPlayerRail_SetFlags(noGrid, NO_GRID_FLAG_SLIDING);
 }
 
-static void FieldPlayerRail_ClearForcedMove(FieldPlayerNoGrid *nogrid) {
-    FieldPlayerRail_ClearFlags(nogrid, NOGRID_FLAG_SLIDING);
+static void FieldPlayerRail_ClearForcedMove(FieldPlayerNoGrid *noGrid) {
+    FieldPlayerRail_ClearFlags(noGrid, NO_GRID_FLAG_SLIDING);
 }
 
-static void FieldPlayerRail_SetForcedMoveEnded(FieldPlayerNoGrid *nogrid) {
-    FieldPlayerRail_SetFlags(nogrid, NOGRID_FLAG_SLIDE_END_SPOT);
+static void FieldPlayerRail_SetForcedMoveEnded(FieldPlayerNoGrid *noGrid) {
+    FieldPlayerRail_SetFlags(noGrid, NO_GRID_FLAG_SLIDE_END_SPOT);
 }
 
-static void FieldPlayerRail_ClearForcedMoveEnded(FieldPlayerNoGrid *nogrid) {
-    FieldPlayerRail_ClearFlags(nogrid, NOGRID_FLAG_SLIDE_END_SPOT);
+static void FieldPlayerRail_ClearForcedMoveEnded(FieldPlayerNoGrid *noGrid) {
+    FieldPlayerRail_ClearFlags(noGrid, NO_GRID_FLAG_SLIDE_END_SPOT);
 }
 
-static void FieldPlayerRail_ClearPending(FieldPlayerNoGrid *nogrid) {
-    FieldPlayerRail_ClearFlags(nogrid, NOGRID_FLAG_4);
+static void FieldPlayerRail_ClearPending(FieldPlayerNoGrid *noGrid) {
+    FieldPlayerRail_ClearFlags(noGrid, NO_GRID_FLAG_4);
 }
 
-static void FieldPlayerRail_SetSpinA(FieldPlayerNoGrid *nogrid) {
-    FieldPlayerRail_SetFlags(nogrid, NOGRID_FLAG_SLIDE_A);
+static void FieldPlayerRail_SetSpinA(FieldPlayerNoGrid *noGrid) {
+    FieldPlayerRail_SetFlags(noGrid, NO_GRID_FLAG_SLIDE_A);
 }
 
-static void FieldPlayerRail_ClearSpinA(FieldPlayerNoGrid *nogrid) {
-    FieldPlayerRail_ClearFlags(nogrid, NOGRID_FLAG_SLIDE_A);
+static void FieldPlayerRail_ClearSpinA(FieldPlayerNoGrid *noGrid) {
+    FieldPlayerRail_ClearFlags(noGrid, NO_GRID_FLAG_SLIDE_A);
 }
 
-static void FieldPlayerRail_SetSpinB(FieldPlayerNoGrid *nogrid) {
-    FieldPlayerRail_SetFlags(nogrid, NOGRID_FLAG_SLIDE_B);
+static void FieldPlayerRail_SetSpinB(FieldPlayerNoGrid *noGrid) {
+    FieldPlayerRail_SetFlags(noGrid, NO_GRID_FLAG_SLIDE_B);
 }
 
-static void FieldPlayerRail_ClearSpinB(FieldPlayerNoGrid *nogrid) {
-    FieldPlayerRail_ClearFlags(nogrid, NOGRID_FLAG_SLIDE_B);
+static void FieldPlayerRail_ClearSpinB(FieldPlayerNoGrid *noGrid) {
+    FieldPlayerRail_ClearFlags(noGrid, NO_GRID_FLAG_SLIDE_B);
 }
 
-static void FieldPlayerRail_SetFaceRight(FieldPlayerNoGrid *nogrid) {
-    FieldPlayerRail_SetFlags(nogrid, NOGRID_FLAG_SLIDE_C);
+static void FieldPlayerRail_SetFaceRight(FieldPlayerNoGrid *noGrid) {
+    FieldPlayerRail_SetFlags(noGrid, NO_GRID_FLAG_SLIDE_C);
 }
 
-static void FieldPlayerRail_ClearFaceRight(FieldPlayerNoGrid *nogrid) {
-    FieldPlayerRail_ClearFlags(nogrid, NOGRID_FLAG_SLIDE_C);
+static void FieldPlayerRail_ClearFaceRight(FieldPlayerNoGrid *noGrid) {
+    FieldPlayerRail_ClearFlags(noGrid, NO_GRID_FLAG_SLIDE_C);
 }
 
-static void FieldPlayerRail_SetInputHold(FieldPlayerNoGrid *nogrid) {
-    FieldPlayerRail_SetFlags(nogrid, NOGRID_FLAG_SLIDE_PENDING);
+static void FieldPlayerRail_SetInputHold(FieldPlayerNoGrid *noGrid) {
+    FieldPlayerRail_SetFlags(noGrid, NO_GRID_FLAG_SLIDE_PENDING);
 }
 
-static void FieldPlayerRail_ClearInputHold(FieldPlayerNoGrid *nogrid) {
-    FieldPlayerRail_ClearFlags(nogrid, NOGRID_FLAG_SLIDE_PENDING);
+static void FieldPlayerRail_ClearInputHold(FieldPlayerNoGrid *noGrid) {
+    FieldPlayerRail_ClearFlags(noGrid, NO_GRID_FLAG_SLIDE_PENDING);
 }
 
-static u32 FieldPlayerRail_GetForcedMoveKind(FieldPlayerNoGrid *nogrid) {
-    u32 tile = GetCachedTileUnderActor(nogrid->actor);
+static u32 FieldPlayerRail_GetForcedMoveKind(FieldPlayerNoGrid *noGrid) {
+    u32 tile = GetCachedTileUnderActor(noGrid->actor);
     u32 tileClass;
 
-    if (!FieldPlayerRail_HasFlags(nogrid, NOGRID_FLAG_SLIDE_END_SPOT)) {
+    if (!FieldPlayerRail_HasFlags(noGrid, NO_GRID_FLAG_SLIDE_END_SPOT)) {
         tileClass = GetTileClass(tile);
         if (IsTileSlidingIce(tileClass) == TRUE) {
             return FORCED_MOVE_ICE;
@@ -1041,137 +1041,137 @@ static u32 FieldPlayerRail_GetForcedMoveKind(FieldPlayerNoGrid *nogrid) {
     return FORCED_MOVE_NONE;
 }
 
-static u16 FieldPlayerRail_RunForcedMove(FieldPlayerNoGrid *nogrid, u16 dir, u32 skipForcedMove) {
+static u16 FieldPlayerRail_RunForcedMove(FieldPlayerNoGrid *noGrid, u16 dir, u32 skipForcedMove) {
     u32 slide;
 
-    if (!IsAllActorAcmdFinished(nogrid->actor)) {
+    if (!IsAllActorAcmdFinished(noGrid->actor)) {
         return dir;
     }
-    if (skipForcedMove == 0 && (slide = FieldPlayerRail_GetForcedMoveKind(nogrid)) != FORCED_MOVE_NONE) {
-        return SLIDE_FUNCS[slide](nogrid, dir, skipForcedMove);
+    if (skipForcedMove == 0 && (slide = FieldPlayerRail_GetForcedMoveKind(noGrid)) != FORCED_MOVE_NONE) {
+        return SLIDE_FUNCS[slide](noGrid, dir, skipForcedMove);
     }
-    FieldPlayerRail_EndForcedMove(nogrid);
+    FieldPlayerRail_EndForcedMove(noGrid);
     return dir;
 }
 
-static void FieldPlayerRail_EndForcedMove(FieldPlayerNoGrid *nogrid) {
-    FieldActor *actor = nogrid->actor;
+static void FieldPlayerRail_EndForcedMove(FieldPlayerNoGrid *noGrid) {
+    FieldActor *actor = noGrid->actor;
 
-    if (FieldPlayerRail_HasFlags(nogrid, NOGRID_FLAG_SLIDING | NOGRID_FLAG_SLIDE_A | NOGRID_FLAG_SLIDE_B |
-                                             NOGRID_FLAG_SLIDE_PENDING)) {
+    if (FieldPlayerRail_HasFlags(noGrid, NO_GRID_FLAG_SLIDING | NO_GRID_FLAG_SLIDE_A | NO_GRID_FLAG_SLIDE_B |
+                                             NO_GRID_FLAG_SLIDE_PENDING)) {
         ClearActorFlag(actor, 0x18);
     }
-    if (FieldPlayerRail_HasFlags(nogrid, NOGRID_FLAG_SLIDING)) {
-        FieldPlayerRail_ClearForcedMove(nogrid);
-        FieldPlayerRail_SetForcedMoveEnded(nogrid);
-        FieldPlayerCore_SetMoveStatus(nogrid->core, PLAYER_MOVE_STATUS_NONE);
+    if (FieldPlayerRail_HasFlags(noGrid, NO_GRID_FLAG_SLIDING)) {
+        FieldPlayerRail_ClearForcedMove(noGrid);
+        FieldPlayerRail_SetForcedMoveEnded(noGrid);
+        FieldPlayerCore_SetMoveStatus(noGrid->core, PLAYER_MOVE_STATUS_NONE);
     }
-    if (FieldPlayerRail_HasFlags(nogrid, NOGRID_FLAG_SLIDE_A | NOGRID_FLAG_SLIDE_B)) {
-        FieldPlayerRail_ClearSpinA(nogrid);
-        FieldPlayerRail_ClearSpinB(nogrid);
-        ChangeActorDirection(actor, GetInverseDirection(GetActorMotionDir(actor)));
+    if (FieldPlayerRail_HasFlags(noGrid, NO_GRID_FLAG_SLIDE_A | NO_GRID_FLAG_SLIDE_B)) {
+        FieldPlayerRail_ClearSpinA(noGrid);
+        FieldPlayerRail_ClearSpinB(noGrid);
+        ChangeActorDirection(actor, GetInverseDirection(GetActorMotionDirection(actor)));
     }
-    if (FieldPlayerRail_HasFlags(nogrid, NOGRID_FLAG_SLIDE_C)) {
-        FieldPlayerRail_ClearFaceRight(nogrid);
+    if (FieldPlayerRail_HasFlags(noGrid, NO_GRID_FLAG_SLIDE_C)) {
+        FieldPlayerRail_ClearFaceRight(noGrid);
         ChangeActorDirection(actor, DIR_RIGHT);
     }
-    if (FieldPlayerRail_HasFlags(nogrid, NOGRID_FLAG_SLIDE_PENDING)) {
-        FieldPlayerRail_ClearInputHold(nogrid);
-        FieldPlayerRail_ResetInputHold(&nogrid->slide);
+    if (FieldPlayerRail_HasFlags(noGrid, NO_GRID_FLAG_SLIDE_PENDING)) {
+        FieldPlayerRail_ClearInputHold(noGrid);
+        FieldPlayerRail_ResetInputHold(&noGrid->slide);
     }
 }
 
-static u16 FieldPlayerRail_ForcedSlide(FieldPlayerNoGrid *nogrid, u16 dir, u32 skipForcedMove) {
-    FieldActor *actor = nogrid->actor;
-    u16 motionDir = GetActorMotionDir(actor);
+static u16 FieldPlayerRail_ForcedSlide(FieldPlayerNoGrid *noGrid, u16 dir, u32 skipForcedMove) {
+    FieldActor *actor = noGrid->actor;
+    u16 motionDir = GetActorMotionDirection(actor);
 
-    if (FieldPlayerRail_GetHitBits(nogrid, actor, motionDir, NULL) != 0) {
-        FieldPlayerRail_EndForcedMove(nogrid);
+    if (FieldPlayerRail_GetHitBits(noGrid, actor, motionDir, NULL) != 0) {
+        FieldPlayerRail_EndForcedMove(noGrid);
         return dir;
     }
-    FieldPlayerRail_SetForcedMove(nogrid);
-    FieldPlayerRail_ClearSpinA(nogrid);
-    FieldPlayerRail_ClearSpinB(nogrid);
-    CheckSetActorFaceDir(actor, motionDir);
-    FldAct_SetAcmd(actor, GetAcmdForDir(motionDir, ACMD_WALK_4F));
+    FieldPlayerRail_SetForcedMove(noGrid);
+    FieldPlayerRail_ClearSpinA(noGrid);
+    FieldPlayerRail_ClearSpinB(noGrid);
+    CheckSetActorFaceDirection(actor, motionDir);
+    FldAct_SetAcmd(actor, GetActionCommandForDirection(motionDir, ACTION_COMMAND_WALK_4F));
     SetActorFlag(actor, 0x18);
-    nogrid->state = NOGRID_STATE_MOVE;
-    FieldPlayerCore_SetMoveStatus(nogrid->core, PLAYER_MOVE_STATUS_MOVE);
+    noGrid->state = NO_GRID_STATE_MOVE;
+    FieldPlayerCore_SetMoveStatus(noGrid->core, PLAYER_MOVE_STATUS_MOVE);
     return motionDir;
 }
 
-static u16 FieldPlayerRail_ForcedSlideSpinA(FieldPlayerNoGrid *nogrid, u16 dir, u32 skipForcedMove) {
-    FieldActor *actor = nogrid->actor;
-    u16 motionDir = GetActorMotionDir(actor);
+static u16 FieldPlayerRail_ForcedSlideSpinA(FieldPlayerNoGrid *noGrid, u16 dir, u32 skipForcedMove) {
+    FieldActor *actor = noGrid->actor;
+    u16 motionDir = GetActorMotionDirection(actor);
 
-    if (FieldPlayerRail_GetHitBits(nogrid, actor, motionDir, NULL) != 0) {
-        FieldPlayerRail_EndForcedMove(nogrid);
+    if (FieldPlayerRail_GetHitBits(noGrid, actor, motionDir, NULL) != 0) {
+        FieldPlayerRail_EndForcedMove(noGrid);
         return dir;
     }
-    FieldPlayerRail_SetForcedMove(nogrid);
-    FieldPlayerRail_SetSpinA(nogrid);
-    FieldPlayerRail_ClearSpinB(nogrid);
-    FldAct_SetAcmd(actor, GetAcmdForDir(motionDir, ACMD_WALK_4F));
+    FieldPlayerRail_SetForcedMove(noGrid);
+    FieldPlayerRail_SetSpinA(noGrid);
+    FieldPlayerRail_ClearSpinB(noGrid);
+    FldAct_SetAcmd(actor, GetActionCommandForDirection(motionDir, ACTION_COMMAND_WALK_4F));
     SetActorFlag(actor, 0x18);
-    nogrid->state = NOGRID_STATE_MOVE;
-    FieldPlayerCore_SetMoveStatus(nogrid->core, PLAYER_MOVE_STATUS_MOVE);
+    noGrid->state = NO_GRID_STATE_MOVE;
+    FieldPlayerCore_SetMoveStatus(noGrid->core, PLAYER_MOVE_STATUS_MOVE);
     return motionDir;
 }
 
-static u16 FieldPlayerRail_ForcedSlideSpinB(FieldPlayerNoGrid *nogrid, u16 dir, u32 skipForcedMove) {
-    FieldActor *actor = nogrid->actor;
-    u16 motionDir = GetActorMotionDir(actor);
+static u16 FieldPlayerRail_ForcedSlideSpinB(FieldPlayerNoGrid *noGrid, u16 dir, u32 skipForcedMove) {
+    FieldActor *actor = noGrid->actor;
+    u16 motionDir = GetActorMotionDirection(actor);
 
-    if (FieldPlayerRail_GetHitBits(nogrid, actor, motionDir, NULL) != 0) {
-        FieldPlayerRail_EndForcedMove(nogrid);
+    if (FieldPlayerRail_GetHitBits(noGrid, actor, motionDir, NULL) != 0) {
+        FieldPlayerRail_EndForcedMove(noGrid);
         return dir;
     }
-    FieldPlayerRail_SetForcedMove(nogrid);
-    FieldPlayerRail_SetSpinB(nogrid);
-    FieldPlayerRail_ClearSpinA(nogrid);
-    FldAct_SetAcmd(actor, GetAcmdForDir(motionDir, ACMD_WALK_4F));
+    FieldPlayerRail_SetForcedMove(noGrid);
+    FieldPlayerRail_SetSpinB(noGrid);
+    FieldPlayerRail_ClearSpinA(noGrid);
+    FldAct_SetAcmd(actor, GetActionCommandForDirection(motionDir, ACTION_COMMAND_WALK_4F));
     SetActorFlag(actor, 0x18);
-    nogrid->state = NOGRID_STATE_MOVE;
-    FieldPlayerCore_SetMoveStatus(nogrid->core, PLAYER_MOVE_STATUS_MOVE);
+    noGrid->state = NO_GRID_STATE_MOVE;
+    FieldPlayerCore_SetMoveStatus(noGrid->core, PLAYER_MOVE_STATUS_MOVE);
     return motionDir;
 }
 
-static u16 FieldPlayerRail_ForcedSlideWarnDir2(FieldPlayerNoGrid *nogrid, u16 dir, u32 skipForcedMove) {
-    if (GetActorMotionDir(nogrid->actor) == DIR_LEFT) {
+static u16 FieldPlayerRail_ForcedSlideWarnDirection2(FieldPlayerNoGrid *noGrid, u16 dir, u32 skipForcedMove) {
+    if (GetActorMotionDirection(noGrid->actor) == DIR_LEFT) {
         GFL_SndSEPlay(SEQ_SE_DANSA);
     }
-    return FieldPlayerRail_ForcedSlide(nogrid, dir, skipForcedMove);
+    return FieldPlayerRail_ForcedSlide(noGrid, dir, skipForcedMove);
 }
 
-static u16 FieldPlayerRail_ForcedSlideWarnDir3(FieldPlayerNoGrid *nogrid, u16 dir, u32 skipForcedMove) {
-    if (GetActorMotionDir(nogrid->actor) == DIR_RIGHT) {
+static u16 FieldPlayerRail_ForcedSlideWarnDirection3(FieldPlayerNoGrid *noGrid, u16 dir, u32 skipForcedMove) {
+    if (GetActorMotionDirection(noGrid->actor) == DIR_RIGHT) {
         GFL_SndSEPlay(SEQ_SE_DANSA);
     }
-    return FieldPlayerRail_ForcedSlide(nogrid, dir, skipForcedMove);
+    return FieldPlayerRail_ForcedSlide(noGrid, dir, skipForcedMove);
 }
 
-static u16 FieldPlayerRail_ForcedSlideFaceRight(FieldPlayerNoGrid *nogrid, u16 dir, u32 skipForcedMove) {
-    u16 result = FieldPlayerRail_ForcedSlide(nogrid, dir, skipForcedMove);
+static u16 FieldPlayerRail_ForcedSlideFaceRight(FieldPlayerNoGrid *noGrid, u16 dir, u32 skipForcedMove) {
+    u16 result = FieldPlayerRail_ForcedSlide(noGrid, dir, skipForcedMove);
 
-    FieldPlayerRail_SetFaceRight(nogrid);
+    FieldPlayerRail_SetFaceRight(noGrid);
     return result;
 }
 
-static u16 FieldPlayerRail_ForcedInputHold(FieldPlayerNoGrid *nogrid, u16 dir, u32 skipForcedMove) {
+static u16 FieldPlayerRail_ForcedInputHold(FieldPlayerNoGrid *noGrid, u16 dir, u32 skipForcedMove) {
     u16 result;
 
-    if (!FieldPlayerRail_HasFlags(nogrid, NOGRID_FLAG_SLIDE_PENDING)) {
-        FieldPlayerRail_SetInputHold(nogrid);
-        FieldPlayerRail_EnableInputHold(&nogrid->slide);
+    if (!FieldPlayerRail_HasFlags(noGrid, NO_GRID_FLAG_SLIDE_PENDING)) {
+        FieldPlayerRail_SetInputHold(noGrid);
+        FieldPlayerRail_EnableInputHold(&noGrid->slide);
     }
-    result = FieldPlayerRail_GetInputHoldDir(&nogrid->slide, dir);
-    if (FieldPlayerRail_IsInputHoldKept(&nogrid->slide)) {
-        SetActorFlag(nogrid->actor, 0x18);
-        FldAct_SetAcmd(nogrid->actor, GetAcmdForDir(result, ACMD_WALK_16F));
-        FieldPlayerCore_SetMoveStatus(nogrid->core, PLAYER_MOVE_STATUS_MOVE);
+    result = FieldPlayerRail_GetInputHoldDirection(&noGrid->slide, dir);
+    if (FieldPlayerRail_IsInputHoldKept(&noGrid->slide)) {
+        SetActorFlag(noGrid->actor, 0x18);
+        FldAct_SetAcmd(noGrid->actor, GetActionCommandForDirection(result, ACTION_COMMAND_WALK_16F));
+        FieldPlayerCore_SetMoveStatus(noGrid->core, PLAYER_MOVE_STATUS_MOVE);
         result = DIR_NONE;
     } else {
-        ClearActorFlag(nogrid->actor, 0x18);
+        ClearActorFlag(noGrid->actor, 0x18);
     }
     return result;
 }
@@ -1196,7 +1196,7 @@ static void FieldPlayerRail_StopSpin(StepSound *sound) {
 static void FieldPlayerRail_AdvanceSpin(StepSound *sound, FieldActor *actor) {
     if (sound->active != 0) {
         sound->step = (sound->step + 1) % 4;
-        SetActorFaceDir(actor, SPIN_FACE_DIRS[sound->kind][sound->step]);
+        SetActorFaceDirection(actor, SPIN_FACE_DIRS[sound->kind][sound->step]);
     }
 }
 
@@ -1251,7 +1251,7 @@ static void FieldPlayerRail_EndInputHoldFrame(SlideState *slide) {
     }
 }
 
-static u32 FieldPlayerRail_GetInputHoldDir(SlideState *slide, u16 dir) {
+static u32 FieldPlayerRail_GetInputHoldDirection(SlideState *slide, u16 dir) {
     u32 ret;
 
     if (slide->pending) {
@@ -1268,13 +1268,13 @@ static u32 FieldPlayerRail_IsInputHoldKept(SlideState *slide) {
     return slide->held;
 }
 
-static BOOL FieldPlayerRail_HasConnectionAhead(FieldPlayerNoGrid *nogrid, u16 dir) {
-    FieldActor *actor = FieldPlayerCore_GetActor(nogrid->core);
-    EventData *eventData = GameData_GetEventData(GSYS_GetGameData(Field_GetGameSystem(nogrid->field)));
+static BOOL FieldPlayerRail_HasConnectionAhead(FieldPlayerNoGrid *noGrid, u16 dir) {
+    FieldActor *actor = FieldPlayerCore_GetActor(noGrid->core);
+    EventData *eventData = GameData_GetEventData(GSYS_GetGameData(Field_GetGameSystem(noGrid->field)));
     RailPosition pos;
 
-    GetActorRailPosForDir(actor, dir, &pos);
-    if (GetWarpIDByPlayerPosRail(eventData, &pos) != WARP_ID_NONE) {
+    GetActorRailPositionForDirection(actor, dir, &pos);
+    if (GetWarpIDByPlayerPositionRail(eventData, &pos) != WARP_ID_NONE) {
         return TRUE;
     }
     return FALSE;

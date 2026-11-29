@@ -33,7 +33,7 @@ u16 GetPairMember2SCRIDFromTrainerID(u32 trainerId) {
     return trainerId + 0x1388;
 }
 
-BOOL isTrainerScrIdDoublePair2(u32 scriptId) {
+BOOL isTrainerScriptIdDoublePair2(u32 scriptId) {
     return scriptId >= 0x1388;
 }
 

@@ -269,7 +269,7 @@ struct PokemonTradeWork {
     // The text of the panels, and its message before the words go in
     StrBuf *drawStr;
     StrBuf *drawTemplate;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     StrBuf *strbufTemplate;
     PrintQueue *printQueue;
     TCBExManager *tcbEx;

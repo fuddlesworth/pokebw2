@@ -420,7 +420,7 @@ u32 BtlInst_MakeRomPokemon(BSubwayPokemon *pkm, u32 arcId, u16 file, u32 id, u32
 }
 
 static void genSubwayBtlInstitutePoke(const BSubwayPokemon *src, PartyPkm *pkm, u16 level) {
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     const u16 *name;
     u16 nickname[11];
     int i;
@@ -447,16 +447,16 @@ static void genSubwayBtlInstitutePoke(const BSubwayPokemon *src, PartyPkm *pkm, 
     PokeParty_SetParam(pkm, PKM_PARAM_ABILITY, src->ability);
     PokeParty_SetParam(pkm, PKM_PARAM_HAPPINESS, src->happiness);
     PokeParty_SetNature(pkm, src->nature);
-    strbuf = GFL_StrBufCreate(NELEMS(nickname), HEAPID_GAMEEVENT);
+    stringBuffer = GFL_StrBufCreate(NELEMS(nickname), HEAPID_GAMEEVENT);
     terminator = GFL_StrBufGetTerminator();
     name = src->nickname;
     for (i = 0; i < 11; i++) {
         nickname[i] = name[i];
     }
     nickname[i - 1] = terminator;
-    GFL_StrBufLoadString(strbuf, nickname);
-    PokeParty_SetParam(pkm, PKM_PARAM_NICKNAME, (u32)strbuf);
-    GFL_StrBufFree(strbuf);
+    GFL_StrBufLoadString(stringBuffer, nickname);
+    PokeParty_SetParam(pkm, PKM_PARAM_NICKNAME, (u32)stringBuffer);
+    GFL_StrBufFree(stringBuffer);
     PokeParty_SetParam(pkm, PKM_PARAM_REGION, src->region);
     PokeParty_SetParam(pkm, PKM_PARAM_LEVEL, PokeParty_GetLevel(pkm));
 }

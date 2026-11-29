@@ -123,7 +123,7 @@ void PokedexAreaListView_StartFade(PokedexAreaListView *view, u8 start, u8 end);
 u32 PokedexAreaListView_IsFading(PokedexAreaListView *view);
 BOOL PokedexAreaListView_IsPrinted(PokedexAreaListView *view);
 // Prints a string into a POKEDEX_AREA_LIST_WIN_* after clearing the rectangle given
-void PokedexAreaListView_Print(u32 window, StrBuf *strbuf, PokedexAreaListView *view, s16 x, s16 y, u16 width,
+void PokedexAreaListView_Print(u32 window, StrBuf *stringBuffer, PokedexAreaListView *view, s16 x, s16 y, u16 width,
                                u16 height, u16 color);
 void PokedexAreaListView_FillWindow(u32 window, u8 color, PokedexAreaListView *view);
 CellActor *PokedexAreaListView_GetActor(PokedexAreaListView *view, u32 index);

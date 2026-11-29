@@ -40,7 +40,7 @@ WifiLoginMessage *WifiLoginMessage_Create(HeapID heapId, u32 bank, u32 style) {
     GFL_TextRndInitColorIndexLUT();
     msg->tcbManager = GFL_TCBExMgrCreate(msg->heapId, msg->heapId, 1, 0);
     msg->printQueue = PrintQueue_CreateDefault(msg->heapId);
-    msg->strbuf = GFL_StrBufCreate(400, msg->heapId);
+    msg->stringBuffer = GFL_StrBufCreate(400, msg->heapId);
     msg->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, msg->heapId);
     msg->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, bank, msg->heapId);
     msg->wordSet = GFL_WordSetSystemCreateDefault(msg->heapId);
@@ -79,7 +79,7 @@ void WifiLoginMessage_Free(WifiLoginMessage *msg) {
     GFL_WordSetSystemFree(msg->wordSet);
     GFL_MsgDataFree(msg->msgData);
     GFL_FontFree(msg->font);
-    GFL_StrBufFree(msg->strbuf);
+    GFL_StrBufFree(msg->stringBuffer);
     AppTaskMenuRes_Free(msg->menu.res);
     GFL_TCBExMgrFree(msg->tcbManager);
     PrintQueue_Clear(msg->printQueue);
@@ -111,7 +111,7 @@ void WifiLoginMessage_PrintFrom(WifiLoginMessage *msg, MsgData *msgData, u32 msg
     u32 flags;
     u8 y;
 
-    GFL_MsgDataLoadStrbuf(msgData, msgNo, msg->strbuf);
+    GFL_MsgDataLoadStrbuf(msgData, msgNo, msg->stringBuffer);
     y = 1;
     if (msg->style != WIFILOGIN_MESSAGE_STYLE_PDWACC) {
         y = 19;
@@ -130,8 +130,8 @@ void WifiLoginMessage_PrintFrom(WifiLoginMessage *msg, MsgData *msgData, u32 msg
     if (msg->stream != NULL) {
         PrintStream_Delete(msg->stream);
     }
-    msg->stream = PrintStream_Create(window, 0, 0, msg->strbuf, msg->font, TextSpeed_GetCurrentWait(), msg->tcbManager,
-                                     2, msg->heapId, 15);
+    msg->stream = PrintStream_Create(window, 0, 0, msg->stringBuffer, msg->font, TextSpeed_GetCurrentWait(),
+                                     msg->tcbManager, 2, msg->heapId, 15);
     BmpWin_DrawFrame(window, WINFRAME_TRANSFER_VBLANK, msg->frameChars, 12);
     BmpWin_FlushChar(window);
     BmpWin_FlushMap(window);
@@ -187,8 +187,8 @@ void WifiLoginMessage_PrintTitle(WifiLoginMessage *msg, u32 msgNo) {
     }
     window = msg->titleWin;
     GFL_BitmapFill(BmpWin_GetBitmap(window), 0);
-    GFL_MsgDataLoadStrbuf(msg->msgData, msgNo, msg->strbuf);
-    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(window), 0, 0, msg->strbuf, msg->font, PRINT_COLOR(15, 6, 0));
+    GFL_MsgDataLoadStrbuf(msg->msgData, msgNo, msg->stringBuffer);
+    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(window), 0, 0, msg->stringBuffer, msg->font, PRINT_COLOR(15, 6, 0));
     BmpWin_FlushChar(window);
     BmpWin_FlushMap(window);
     GFL_BGSysQueueScrLoad(WIFILOGIN_MESSAGE_TITLE_BG);
@@ -312,16 +312,16 @@ void WifiLoginMessage_PrintNotice(WifiLoginMessage *msg, u32 msgNo) {
     StrBuf *formatted;
     BmpWin *window;
 
-    GFL_MsgDataLoadStrbuf(msg->msgData, msgNo, msg->strbuf);
-    formatted = GFL_StrBufClone(msg->strbuf, msg->heapId);
-    GFL_WordSetFormatStrbuf(msg->wordSet, msg->strbuf, formatted);
+    GFL_MsgDataLoadStrbuf(msg->msgData, msgNo, msg->stringBuffer);
+    formatted = GFL_StrBufClone(msg->stringBuffer, msg->heapId);
+    GFL_WordSetFormatStrbuf(msg->wordSet, msg->stringBuffer, formatted);
     if (msg->noticeWin == NULL) {
         msg->noticeWin = BmpWin_CreateDynamic(WifiLoginMessage_GetNoticeBG(msg->style), 1, 1, 30, 16, 11, TRUE);
     }
     window = msg->noticeWin;
     GFL_BitmapFill(BmpWin_GetBitmap(window), 15);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 0, 0, msg->strbuf, msg->font);
+    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 0, 0, msg->stringBuffer, msg->font);
     BmpWin_DrawFrame(window, WINFRAME_TRANSFER_VBLANK, msg->frameCharsOther, 12);
     BmpWin_FlushChar(window);
     BmpWin_FlushMap(window);

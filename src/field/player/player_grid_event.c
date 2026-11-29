@@ -99,8 +99,8 @@ GameEvent *FieldPlayerGrid_CheckObjContactEvent(FieldPlayerGrid *grid, u32 press
     FieldPlayerCore *core = FieldPlayerGrid_GetPlayerCore(grid);
 
     FieldPlayerGrid_GetPlayerActor(grid);
-    dir = FieldPlayerCore_GetMoveDirByKey(core, heldKeys);
-    if (!FieldPlayerGrid_IsAcmdFinished(grid, dir)) {
+    dir = FieldPlayerCore_GetMoveDirectionByKey(core, heldKeys);
+    if (!FieldPlayerGrid_IsActionCommandFinished(grid, dir)) {
         return NULL;
     }
     event = FieldPlayerGrid_CheckObjContactEventCore(grid, dir, flags);
@@ -112,7 +112,7 @@ GameEvent *FieldPlayerGrid_CheckObjContactEvent(FieldPlayerGrid *grid, u32 press
 
 static GameEvent *FieldPlayerGrid_CheckObjContactEventCore(FieldPlayerGrid *grid, u16 dir, u32 flags) {
     GameEvent *event = NULL;
-    u32 contType = FieldPlayerGrid_GetMoveDirContType(grid, dir);
+    u32 contType = FieldPlayerGrid_GetMoveDirectionContType(grid, dir);
 
     if (flags & OBJ_CONTACT_STRENGTH) {
         event = FieldPlayerGrid_CheckStrengthRockPushEvent(grid, dir, contType);
@@ -130,7 +130,7 @@ enum {
 
 static u32 StrengthRockSpaceCheck(FieldActor *rock, u16 dir, FieldG3DMapper *mapper) {
     VecFx32 pos;
-    VecFx32 tilePos;
+    VecFx32 tilePosition;
     u32 tileType;
     u32 tileClass;
     u8 width;
@@ -141,15 +141,15 @@ static u32 StrengthRockSpaceCheck(FieldActor *rock, u16 dir, FieldG3DMapper *map
     u8 height;
 
     CopyActorWPos(rock, &pos);
-    ExpandVecInGridDir(dir, &pos, FX32_CONST(16));
+    ExpandVecInGridDirection(dir, &pos, FX32_CONST(16));
     width = GetActorCollWidth(rock);
     height = GetActorCollHeight(rock);
     hasFree = FALSE;
     hasHole = FALSE;
     for (i = 0; i < height; i++, pos.z -= FX32_CONST(16)) {
-        tilePos = pos;
-        for (j = 0; j < width; j++, tilePos.x += FX32_CONST(16)) {
-            tileType = GetTileTypeAtPos(mapper, &tilePos);
+        tilePosition = pos;
+        for (j = 0; j < width; j++, tilePosition.x += FX32_CONST(16)) {
+            tileType = GetTileTypeAtPosition(mapper, &tilePosition);
             tileClass = GetTileClass(tileType);
             if (MapTile_BlocksCollision(tileType)) {
                 if (!MapTile_IsStrengthHole(tileClass)) {
@@ -177,12 +177,12 @@ static GameEvent *FieldPlayerGrid_CheckStrengthRockPushEvent(FieldPlayerGrid *gr
     u32 coll;
     BOOL fillsHole;
 
-    if (contType == MOVE_DIR_CONT_MOVE) {
+    if (contType == MOVE_DIRECTION_CONT_MOVE) {
         rock = FieldPlayerGrid_FindFrontActor(grid, dir);
         if (rock != NULL && IsNPCStrengthRock(FldAct_GetObjCode(rock)) == TRUE) {
             space = StrengthRockSpaceCheck(
                 rock, dir, Field_GetG3DMapper(FieldPlayerCore_GetField(FieldPlayerGrid_GetPlayerCore(grid))));
-            coll = ActorRouteCollCheckOneTileInDir(rock, dir) & ~ACTOR_COLL_WALK_AREA;
+            coll = ActorRouteCollCheckOneTileInDirection(rock, dir) & ~ACTOR_COLL_WALK_AREA;
             if ((coll & ACTOR_COLL_BLOCKED) &&
                 (space == STRENGTH_ROCK_SPACE_PART_HOLE || space == STRENGTH_ROCK_SPACE_HOLE)) {
                 coll &= ~ACTOR_COLL_BLOCKED;
@@ -226,9 +226,9 @@ enum {
 
 static GameEventReturnCode EventStrengthRockPush_Callback(GameEvent *event, u32 *state, void *data) {
     StrengthRockPushEvent *push = data;
-    VecFx32 holePos;
-    VecFx32 fallPos;
-    VecFx32 settlePos;
+    VecFx32 holePosition;
+    VecFx32 fallPosition;
+    VecFx32 settlePosition;
 
     switch (*state) {
     case STRENGTH_PUSH_STATE_START:
@@ -238,8 +238,8 @@ static GameEventReturnCode EventStrengthRockPush_Callback(GameEvent *event, u32 
         if (!IsAllActorAcmdFinished(push->player) && !FieldPlayerGrid_StopTurnOrBlocked(push->grid)) {
             break;
         }
-        FldAct_SetAcmd(push->rock, GetAcmdForDir(push->dir, ACMD_WALK_16F));
-        FldAct_SetAcmd(push->player, GetAcmdForDir(push->dir, ACMD_STAY_WALK_8F));
+        FldAct_SetAcmd(push->rock, GetActionCommandForDirection(push->dir, ACTION_COMMAND_WALK_16F));
+        FldAct_SetAcmd(push->player, GetActionCommandForDirection(push->dir, ACTION_COMMAND_STAY_WALK_8F));
         GFL_SndSEPlay(SEQ_SE_FLD_03);
         (*state)++;
         break;
@@ -254,39 +254,39 @@ static GameEventReturnCode EventStrengthRockPush_Callback(GameEvent *event, u32 
             *state = STRENGTH_PUSH_STATE_END;
             break;
         }
-        CopyActorWPos(push->rock, &holePos);
-        GetHeightFromMap(push->rock, &holePos, &push->height);
+        CopyActorWPos(push->rock, &holePosition);
+        GetHeightFromMap(push->rock, &holePosition, &push->height);
         if (FldAct_GetObjCode(push->rock) == OBJ_CODE_STRENGTH_ROCK) {
             push->height -= FX32_CONST(14);
         } else {
             push->height -= FX32_CONST(26);
         }
-        FldAct_SetHeightCalcDisabled(push->rock, TRUE);
+        FieldActor_SetHeightCalculationDisabled(push->rock, TRUE);
         SetActorCollisionEnabled(push->rock, FALSE);
         GFL_SndSEPlay(SEQ_SE_FLD_04);
         (*state)++;
         break;
     case STRENGTH_PUSH_STATE_FALL:
-        CopyActorWPos(push->rock, &fallPos);
-        if (push->height < fallPos.y) {
-            fallPos.y -= FX32_CONST(4);
-            if (push->height > fallPos.y) {
-                fallPos.y = push->height;
+        CopyActorWPos(push->rock, &fallPosition);
+        if (push->height < fallPosition.y) {
+            fallPosition.y -= FX32_CONST(4);
+            if (push->height > fallPosition.y) {
+                fallPosition.y = push->height;
             }
-        } else if (push->height > fallPos.y) {
-            fallPos.y += FX32_CONST(4);
-            if (push->height < fallPos.y) {
-                fallPos.y = push->height;
+        } else if (push->height > fallPosition.y) {
+            fallPosition.y += FX32_CONST(4);
+            if (push->height < fallPosition.y) {
+                fallPosition.y = push->height;
             }
         }
-        SetActorWPosValue(push->rock, &fallPos);
-        if (push->height == fallPos.y) {
+        SetActorWPositionValue(push->rock, &fallPosition);
+        if (push->height == fallPosition.y) {
             push->offset.y = FX32_CONST(2);
             (*state)++;
         }
         break;
     case STRENGTH_PUSH_STATE_SETTLE:
-        FldAct_SetOuterDrawOffset(push->rock, &push->offset);
+        FieldActor_SetOuterDrawOffset(push->rock, &push->offset);
         push->offset.y = -push->offset.y;
         push->counter++;
         if (push->counter & 4) {
@@ -297,9 +297,9 @@ static GameEventReturnCode EventStrengthRockPush_Callback(GameEvent *event, u32 
             }
         }
         if (push->offset.y == 0) {
-            CopyActorWPos(push->rock, &settlePos);
-            SetActorWPosAll(push->rock, &settlePos, push->dir);
-            FldAct_SetOuterDrawOffset(push->rock, &push->offset);
+            CopyActorWPos(push->rock, &settlePosition);
+            SetActorWPositionAll(push->rock, &settlePosition, push->dir);
+            FieldActor_SetOuterDrawOffset(push->rock, &push->offset);
             SaveActorStrengthRockPosition(push->rock);
             (*state)++;
         }
@@ -320,7 +320,7 @@ TCB *FieldSurfTCB_Create(FieldPlayer *player, u32 direction, u32 tileType, HeapI
     if (MapTile_IsSurfEdge(GetTileClass(tileType)) == TRUE) {
         surf->onSurfEdge = TRUE;
     }
-    return GFL_TCBMgrAddTask(Field_GetTCBMgr(surf->field), FieldSurfTCB_Callback, surf, 0);
+    return GFL_TCBMgrAddTask(Field_GetTCBManager(surf->field), FieldSurfTCB_Callback, surf, 0);
 }
 
 BOOL FieldSurfTCB_CheckEnd(TCB *tcb) {
@@ -352,7 +352,7 @@ static void FieldSurfTCB_Callback(TCB *tcb, void *work) {
     fx32 height;
     fx32 distance;
     VecFx32 pos;
-    s16 gridPos[3];
+    s16 gridPosition[3];
     s16 gx;
     s16 gz;
     FieldEffectTask *task;
@@ -369,18 +369,19 @@ static void FieldSurfTCB_Callback(TCB *tcb, void *work) {
         if (surf->onSurfEdge == TRUE) {
             distance *= 2;
         }
-        ExpandVecInGridDir(dir, &pos, distance);
+        ExpandVecInGridDirection(dir, &pos, distance);
         height = 0;
         GetHeightFromMap(actor, &pos, &height);
         pos.y = height;
-        task = FldeffSurfPokemon_Start(Field_GetFieldEffects(surf->field), dir, &pos, actor, SURF_POKEMON_FOLLOW_NONE);
+        task = FieldEffectSurfPokemon_Start(Field_GetFieldEffects(surf->field), dir, &pos, actor,
+                                            SURF_POKEMON_FOLLOW_NONE);
         FieldPlayer_SetRideEffect(surf->player, task);
         encounter = Field_GetEncountSystem(surf->field);
-        gridPos[0] = HEIGHT_TO_GRID(pos.x);
-        gridPos[1] = HEIGHT_TO_GRID(pos.y);
-        gridPos[2] = HEIGHT_TO_GRID(pos.z);
-        if (EncountState_CheckSpecialEncountPos(encounter, gridPos)) {
-            EffectEncount_SetEffectHidden(encounter, TRUE);
+        gridPosition[0] = HEIGHT_TO_GRID(pos.x);
+        gridPosition[1] = HEIGHT_TO_GRID(pos.y);
+        gridPosition[2] = HEIGHT_TO_GRID(pos.z);
+        if (EncounterState_CheckSpecialEncounterPosition(encounter, gridPosition)) {
+            EffectEncounter_SetEffectHidden(encounter, TRUE);
         }
         surf->state++;
         break;
@@ -392,9 +393,9 @@ static void FieldSurfTCB_Callback(TCB *tcb, void *work) {
         break;
     case SURF_STATE_JUMP:
         dir = GetActorFaceDir(actor);
-        acmd = GetAcmdForDir(dir, ACMD_JUMP_1);
+        acmd = GetActionCommandForDirection(dir, ACTION_COMMAND_JUMP_1);
         if (surf->onSurfEdge == TRUE) {
-            acmd = GetAcmdForDir(dir, ACMD_JUMP_2);
+            acmd = GetActionCommandForDirection(dir, ACTION_COMMAND_JUMP_2);
         }
         FldAct_SetAcmd(actor, acmd);
         surf->state++;
@@ -404,7 +405,7 @@ static void FieldSurfTCB_Callback(TCB *tcb, void *work) {
             break;
         }
         FldAct_EndAcmd(actor);
-        FldeffSurfPokemon_SetFollowMode(FieldPlayer_GetRideEffect(surf->player), SURF_POKEMON_FOLLOW_BOB);
+        FieldEffectSurfPokemon_SetFollowMode(FieldPlayer_GetRideEffect(surf->player), SURF_POKEMON_FOLLOW_BOB);
         FieldPlayer_SetSpecialSeq(surf->player, 4);
         surf->state++;
         // fall through
@@ -434,13 +435,13 @@ TCB *FieldWaterfallTCB_Create(FieldPlayer *player, u32 direction, u32 param, Hea
     actor = FieldPlayer_GetActor(player);
     CopyActorWPos(actor, &pos);
     ahead = pos;
-    ExpandVecInGridDir(waterfall->dir, &ahead, FX32_CONST(32));
+    ExpandVecInGridDirection(waterfall->dir, &ahead, FX32_CONST(32));
     GetHeightFromMap(actor, &ahead, &height);
     if (height > pos.y) {
         waterfall->up = TRUE;
     }
     waterfall->grid = FieldPlayer_GetGrid(waterfall->player);
-    return GFL_TCBMgrAddTask(Field_GetTCBMgr(waterfall->field), FieldWaterfallTCB_Callback, waterfall, 0);
+    return GFL_TCBMgrAddTask(Field_GetTCBManager(waterfall->field), FieldWaterfallTCB_Callback, waterfall, 0);
 }
 
 BOOL FieldWaterfallTCB_CheckEnd(TCB *tcb) {
@@ -459,7 +460,7 @@ static void Waterfall_SetShakeOffset(FieldActor *actor, const VecFx32 *shake) {
 
     offset.y += FX32_CONST(1);
     offset.z += FX32_CONST(5);
-    FldAct_SetOuterDrawOffset(actor, &offset);
+    FieldActor_SetOuterDrawOffset(actor, &offset);
 }
 
 static BOOL FieldPlayerGrid_JumpUpStart(WaterfallTCB *waterfall) {
@@ -473,13 +474,13 @@ static BOOL FieldPlayerGrid_JumpUpStart(WaterfallTCB *waterfall) {
     u32 kind;
     u32 effectId;
 
-    FldAct_SetHeightCalcDisabled(actor, TRUE);
+    FieldActor_SetHeightCalculationDisabled(actor, TRUE);
     CopyActorWPos(actor, &pos);
     posA = pos;
     posB = posA;
     posC = posA;
-    ExpandVecInGridDir(waterfall->dir, &posB, FX32_CONST(16));
-    ExpandVecInGridDir(waterfall->dir, &posC, FX32_CONST(32));
+    ExpandVecInGridDirection(waterfall->dir, &posB, FX32_CONST(16));
+    ExpandVecInGridDirection(waterfall->dir, &posC, FX32_CONST(32));
     ConvGXZToVector(HEIGHT_TO_GRID(posB.x), HEIGHT_TO_GRID(posB.z), &posB);
     ConvGXZToVector(HEIGHT_TO_GRID(posC.x), HEIGHT_TO_GRID(posC.z), &waterfall->dest);
     waterfall->dest = posC;
@@ -489,15 +490,15 @@ static BOOL FieldPlayerGrid_JumpUpStart(WaterfallTCB *waterfall) {
     waterfall->stepY = FX32_CONST(6);
     waterfall->shake.y = FX32_ONE;
     task = FieldPlayer_GetRideEffect(waterfall->player);
-    FldeffSurfPokemon_SetFollowMode(task, SURF_POKEMON_FOLLOW_KEEP_OFFSET);
+    FieldEffectSurfPokemon_SetFollowMode(task, SURF_POKEMON_FOLLOW_KEEP_OFFSET);
     kind = 1;
     if (waterfall->dir == DIR_LEFT || waterfall->dir == DIR_RIGHT) {
         kind = 3;
     }
     effects = Field_GetFieldEffects(waterfall->field);
-    effectId = FLDEFF_SURF_POKEMON_SPLASH;
+    effectId = FIELD_EFFECT_SURF_POKEMON_SPLASH;
     FieldEffects_Load(effects, &effectId, 1);
-    waterfall->splash = FldeffSurfPokemonSplash_StartOnEffect(effects, kind, task);
+    waterfall->splash = FieldEffectSurfPokemonSplash_StartOnEffect(effects, kind, task);
     FieldCameraZoomTCB_Create(waterfall->field, 16, FX32_CONST(32));
     GFL_SndSEPlay(SEQ_SE_FLD_81);
     waterfall->state++;
@@ -513,7 +514,7 @@ static BOOL FieldPlayerGrid_JumpUpApproach(WaterfallTCB *waterfall) {
     CopyActorWPos(actor, &pos);
     pos.x += waterfall->stepX;
     pos.z += waterfall->stepZ;
-    SetActorWPosValue(actor, &pos);
+    SetActorWPositionValue(actor, &pos);
     waterfall->shake.y = -waterfall->shake.y;
     waterfall->counter++;
     if (waterfall->counter >= 16) {
@@ -526,7 +527,8 @@ static BOOL FieldPlayerGrid_JumpUpApproach(WaterfallTCB *waterfall) {
         if (waterfall->dir == DIR_LEFT || waterfall->dir == DIR_RIGHT) {
             kind = 2;
         }
-        waterfall->splash = FldeffSurfPokemonSplash_StartOnEffect(Field_GetFieldEffects(waterfall->field), kind, task);
+        waterfall->splash =
+            FieldEffectSurfPokemonSplash_StartOnEffect(Field_GetFieldEffects(waterfall->field), kind, task);
     }
     Waterfall_SetShakeOffset(actor, &waterfall->shake);
     return FALSE;
@@ -549,7 +551,7 @@ static BOOL FieldPlayerGrid_JumpUpRise(WaterfallTCB *waterfall) {
         FieldCameraZoomTCB_Create(waterfall->field, 16, -0x8000 * 4);
         FieldEffects_DeleteObject(waterfall->splash);
     }
-    SetActorWPosValue(actor, &pos);
+    SetActorWPositionValue(actor, &pos);
     return FALSE;
 }
 
@@ -590,7 +592,7 @@ static BOOL FieldPlayerGrid_JumpUpArc(WaterfallTCB *waterfall) {
         waterfall->shake.z = 0;
         waterfall->state++;
     }
-    SetActorWPosValue(actor, &pos);
+    SetActorWPositionValue(actor, &pos);
     Waterfall_SetShakeOffset(actor, &waterfall->shake);
     return FALSE;
 }
@@ -599,11 +601,11 @@ static BOOL FieldPlayerGrid_JumpUpLand(WaterfallTCB *waterfall) {
     FieldActor *actor = FieldPlayer_GetActor(waterfall->player);
     FieldEffectTask *task;
 
-    FldAct_SetHeightCalcDisabled(actor, FALSE);
-    SetActorWPosAll(actor, &waterfall->dest, waterfall->dir);
+    FieldActor_SetHeightCalculationDisabled(actor, FALSE);
+    SetActorWPositionAll(actor, &waterfall->dest, waterfall->dir);
     task = FieldPlayer_GetRideEffect(waterfall->player);
-    FldeffSurfPokemon_SetFollowMode(task, SURF_POKEMON_FOLLOW_BOB);
-    waterfall->splash = FldeffSurfPokemonSplash_StartOnEffect(Field_GetFieldEffects(waterfall->field), 0, task);
+    FieldEffectSurfPokemon_SetFollowMode(task, SURF_POKEMON_FOLLOW_BOB);
+    waterfall->splash = FieldEffectSurfPokemonSplash_StartOnEffect(Field_GetFieldEffects(waterfall->field), 0, task);
     GFL_SndSEPlay(SEQ_SE_FLD_83);
     waterfall->state++;
     return FALSE;
@@ -612,10 +614,10 @@ static BOOL FieldPlayerGrid_JumpUpLand(WaterfallTCB *waterfall) {
 static BOOL FieldPlayerGrid_JumpUpWaitEffect(WaterfallTCB *waterfall) {
     FieldEffects *effects;
 
-    if (waterfall->splash != NULL && FldeffSurfPokemonSplash_IsFinished(waterfall->splash) == TRUE) {
+    if (waterfall->splash != NULL && FieldEffectSurfPokemonSplash_IsFinished(waterfall->splash) == TRUE) {
         effects = Field_GetFieldEffects(waterfall->field);
         FieldEffects_DeleteObject(waterfall->splash);
-        FieldEffects_FreeEffect(effects, FLDEFF_SURF_POKEMON_SPLASH);
+        FieldEffects_FreeEffect(effects, FIELD_EFFECT_SURF_POKEMON_SPLASH);
         FieldPlayer_SetGridHopLanded(waterfall->player);
         waterfall->splash = NULL;
         waterfall->finished = TRUE;
@@ -645,15 +647,15 @@ static void FieldPlayerGrid_UpdateJumpDown(WaterfallTCB *waterfall) {
 
     switch (waterfall->state) {
     case WATERFALL_DOWN_START:
-        FldAct_SetHeightCalcDisabled(actor, TRUE);
+        FieldActor_SetHeightCalculationDisabled(actor, TRUE);
         CopyActorWPos(actor, &startPos);
         posA = startPos;
         posB = posA;
         posC = posA;
-        ExpandVecInGridDir(waterfall->dir, &posB, FX32_CONST(16));
-        ExpandVecInGridDir(waterfall->dir, &posC, FX32_CONST(32));
+        ExpandVecInGridDirection(waterfall->dir, &posB, FX32_CONST(16));
+        ExpandVecInGridDirection(waterfall->dir, &posC, FX32_CONST(32));
         ConvGXZToVector(HEIGHT_TO_GRID(posB.x), HEIGHT_TO_GRID(posB.z), &posB);
-        ExpandVecInGridDir(waterfall->dir, &posB, FX32_CONST(4));
+        ExpandVecInGridDirection(waterfall->dir, &posB, FX32_CONST(4));
         ConvGXZToVector(HEIGHT_TO_GRID(posC.x), HEIGHT_TO_GRID(posC.z), &posC);
         waterfall->dest = posC;
         GetHeightFromMap(actor, &posC, &waterfall->dest.y);
@@ -662,16 +664,16 @@ static void FieldPlayerGrid_UpdateJumpDown(WaterfallTCB *waterfall) {
         waterfall->stepY = -0x6000;
         waterfall->shake.y = FX32_ONE;
         task = FieldPlayer_GetRideEffect(waterfall->player);
-        FldeffSurfPokemon_SetFollowMode(task, SURF_POKEMON_FOLLOW_KEEP_OFFSET);
-        FldeffSurfPokemon_SetWakeEnabled(task, FALSE);
+        FieldEffectSurfPokemon_SetFollowMode(task, SURF_POKEMON_FOLLOW_KEEP_OFFSET);
+        FieldEffectSurfPokemon_SetWakeEnabled(task, FALSE);
         kind = 1;
         if (waterfall->dir == DIR_LEFT || waterfall->dir == DIR_RIGHT) {
             kind = 3;
         }
         effects = Field_GetFieldEffects(waterfall->field);
-        effectId = FLDEFF_SURF_POKEMON_SPLASH;
+        effectId = FIELD_EFFECT_SURF_POKEMON_SPLASH;
         FieldEffects_Load(effects, &effectId, 1);
-        waterfall->splash = FldeffSurfPokemonSplash_StartOnEffect(effects, kind, task);
+        waterfall->splash = FieldEffectSurfPokemonSplash_StartOnEffect(effects, kind, task);
         FieldCameraZoomTCB_Create(waterfall->field, 16, FX32_CONST(32));
         GFL_SndSEPlay(SEQ_SE_FLD_82);
         waterfall->state++;
@@ -680,7 +682,7 @@ static void FieldPlayerGrid_UpdateJumpDown(WaterfallTCB *waterfall) {
         CopyActorWPos(actor, &pos);
         pos.x += waterfall->stepX;
         pos.z += waterfall->stepZ;
-        SetActorWPosValue(actor, &pos);
+        SetActorWPositionValue(actor, &pos);
         waterfall->shake.y = -waterfall->shake.y;
         waterfall->counter++;
         if (waterfall->counter >= 16) {
@@ -694,7 +696,7 @@ static void FieldPlayerGrid_UpdateJumpDown(WaterfallTCB *waterfall) {
                 kind = 2;
             }
             waterfall->splash =
-                FldeffSurfPokemonSplash_StartOnEffect(Field_GetFieldEffects(waterfall->field), kind, task);
+                FieldEffectSurfPokemonSplash_StartOnEffect(Field_GetFieldEffects(waterfall->field), kind, task);
         }
         Waterfall_SetShakeOffset(actor, &waterfall->shake);
         break;
@@ -709,25 +711,26 @@ static void FieldPlayerGrid_UpdateJumpDown(WaterfallTCB *waterfall) {
             FieldCameraZoomTCB_Create(waterfall->field, 16, -FX32_CONST(32));
             FieldEffects_DeleteObject(waterfall->splash);
             task = FieldPlayer_GetRideEffect(waterfall->player);
-            FldeffSurfPokemon_SetFollowMode(task, SURF_POKEMON_FOLLOW_BOB);
-            waterfall->splash = FldeffSurfPokemonSplash_StartOnEffect(Field_GetFieldEffects(waterfall->field), 0, task);
+            FieldEffectSurfPokemon_SetFollowMode(task, SURF_POKEMON_FOLLOW_BOB);
+            waterfall->splash =
+                FieldEffectSurfPokemonSplash_StartOnEffect(Field_GetFieldEffects(waterfall->field), 0, task);
         }
-        SetActorWPosValue(actor, &pos);
+        SetActorWPositionValue(actor, &pos);
         break;
     case WATERFALL_DOWN_LAND:
         CopyActorWPos(actor, &pos);
         pos.x += waterfall->stepX;
         pos.z += waterfall->stepZ;
-        SetActorWPosValue(actor, &pos);
+        SetActorWPositionValue(actor, &pos);
         waterfall->counter++;
         if (waterfall->counter >= 16) {
             effects = Field_GetFieldEffects(waterfall->field);
-            FldAct_SetHeightCalcDisabled(actor, FALSE);
-            SetActorWPosAll(actor, &waterfall->dest, waterfall->dir);
+            FieldActor_SetHeightCalculationDisabled(actor, FALSE);
+            SetActorWPositionAll(actor, &waterfall->dest, waterfall->dir);
             FieldEffects_DeleteObject(waterfall->splash);
-            FieldEffects_FreeEffect(effects, FLDEFF_SURF_POKEMON_SPLASH);
+            FieldEffects_FreeEffect(effects, FIELD_EFFECT_SURF_POKEMON_SPLASH);
             FieldPlayer_SetGridHopLanded(waterfall->player);
-            FldeffSurfPokemon_SetWakeEnabled(FieldPlayer_GetRideEffect(waterfall->player), TRUE);
+            FieldEffectSurfPokemon_SetWakeEnabled(FieldPlayer_GetRideEffect(waterfall->player), TRUE);
             waterfall->splash = NULL;
             waterfall->finished = TRUE;
             GFL_SndSEPlay(SEQ_SE_FLD_83);
@@ -754,5 +757,5 @@ static FieldActor *FieldPlayerGrid_FindFrontActor(FieldPlayerGrid *grid, u16 dir
     int x = GetGPosX(player) + GetDirectionVectorCompX(dir);
     int z = GetGPosZ(player) + GetDirectionVectorCompZ(dir);
 
-    return FindActorByGPos(system, x, z, GetActorPosY(player), 1, FALSE);
+    return FindActorByGPos(system, x, z, GetActorPositionY(player), 1, FALSE);
 }

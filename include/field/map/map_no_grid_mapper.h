@@ -25,13 +25,13 @@ void FieldNoGridMapper_ReleaseUnit(NoGridMapper *mapper, RailUnit *unit);
 // Makes the camera follow the unit, or not
 void FieldNoGridMapper_SetCameraParent(NoGridMapper *mapper, RailUnit *unit);
 void FieldNoGridMapper_ClearCameraParent(NoGridMapper *mapper);
-u32 FieldNoGridMapper_GetTileAtPos(NoGridMapper *mapper, const RailPosition *pos);
-void FieldNoGridMapper_SetPlayerPos(NoGridMapper *mapper, const RailPosition *pos);
+u32 FieldNoGridMapper_GetTileAtPosition(NoGridMapper *mapper, const RailPosition *pos);
+void FieldNoGridMapper_SetPlayerPosition(NoGridMapper *mapper, const RailPosition *pos);
 // Turns a rail line on or off; the rail system treats a line that is off as missing
 void FieldNoGridMapper_SetLineEnabled(NoGridMapper *mapper, u32 lineId, BOOL enabled);
 // Sets pos to line componentId of another zone's rails, front steps along it and side steps from its edge
-void FieldNoGridMapper_CreatePosExternal(NoGridMapper *mapper, u32 zoneId, u16 componentId, u16 front, u16 side,
-                                         RailPosition *pos, HeapID heapId);
+void FieldNoGridMapper_CreatePositionExternal(NoGridMapper *mapper, u32 zoneId, u16 componentId, u16 front, u16 side,
+                                              RailPosition *pos, HeapID heapId);
 FieldRailSystem *FieldNoGridMapper_GetRailSystem(NoGridMapper *mapper);
 
 #endif // POKEBW2_FIELD_MAP_MAP_NO_GRID_MAPPER_H

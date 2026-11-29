@@ -221,7 +221,7 @@ typedef struct {
     TCB *vblankTask;
     Font *fonts[2];
     MsgData *msgData;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     StaffRollLineBitmap lineBitmaps[LINE_BITMAP_MAX];
     u16 lineBitmapCount;
     u8 drawnLineBitmaps;
@@ -778,7 +778,7 @@ static void StaffRoll_FreeVBlank(StaffRollWork *work) {
 
 static void StaffRoll_InitMessage(StaffRollWork *work) {
     work->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_STAFF_ROLL, HEAPID_STAFF_ROLL);
-    work->strbuf = GFL_StrBufCreate(128, HEAPID_STAFF_ROLL);
+    work->stringBuffer = GFL_StrBufCreate(128, HEAPID_STAFF_ROLL);
     work->fonts[0] = GFL_FontCreate(ARCID_FONT, 0, 1, FALSE, HEAPID_STAFF_ROLL);
     work->fonts[1] = GFL_FontCreate(ARCID_FONT, 2, 1, FALSE, HEAPID_STAFF_ROLL);
 }
@@ -786,7 +786,7 @@ static void StaffRoll_InitMessage(StaffRollWork *work) {
 static void StaffRoll_FreeMessage(StaffRollWork *work) {
     GFL_FontFree(work->fonts[1]);
     GFL_FontFree(work->fonts[0]);
-    GFL_StrBufFree(work->strbuf);
+    GFL_StrBufFree(work->stringBuffer);
     GFL_MsgDataFree(work->msgData);
 }
 
@@ -973,20 +973,20 @@ static void StaffRoll_Scroll(StaffRollWork *work) {
 static void StaffRoll_DrawLine(StaffRollWork *work, StaffRollLine *line, GFLBitmap *bitmap, int y) {
     int x;
 
-    GFL_MsgDataLoadStrbuf(work->msgData, line->msgId, work->strbuf);
+    GFL_MsgDataLoadStrbuf(work->msgData, line->msgId, work->stringBuffer);
     if (line->align == ALIGN_LEFT) {
         x = line->x + line->offset;
     } else if (line->align == ALIGN_RIGHT) {
-        u32 width = GFL_FontGetBlockWidth(work->strbuf, work->fonts[line->font], 0);
+        u32 width = GFL_FontGetBlockWidth(work->stringBuffer, work->fonts[line->font], 0);
 
         x = line->x + line->offset - width;
     } else if (line->align == ALIGN_CENTER) {
         // Any other alignment leaves x unset; the original tests the third value too (an else is 8 bytes shorter)
-        u32 width = GFL_FontGetBlockWidth(work->strbuf, work->fonts[line->font], 0);
+        u32 width = GFL_FontGetBlockWidth(work->stringBuffer, work->fonts[line->font], 0);
 
         x = line->x + line->offset - width / 2;
     }
-    GFL_TextRendererDrawToBitmapEx(bitmap, x, y, work->strbuf, work->fonts[line->font], sLineColors[line->color]);
+    GFL_TextRendererDrawToBitmapEx(bitmap, x, y, work->stringBuffer, work->fonts[line->font], sLineColors[line->color]);
 }
 
 // Draws a line below the bottom screen

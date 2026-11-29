@@ -81,7 +81,7 @@ enum {
 };
 
 // Overlay 12's event_royal_unova.c
-BOOL Scrcmd_RoyalUnova_PleasureBoatGetRoomInfo(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_RoyalUnova_CallRoyalUnovaView(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_RoyalUnova_PleasureBoatGetRoomInfo(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_RoyalUnova_CallRoyalUnovaView(VM *vm, FieldScriptEnv *env);
 
 #endif // POKEBW2_FIELD_EVENT_EVENT_PLEASURE_BOAT_H

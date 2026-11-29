@@ -315,13 +315,13 @@ HGSS code and pret's decomps:
 ```c
 /* Wrong, in field_controller.h and fieldmap_ctrl_grid.c */
 typedef union {
-    FieldmapCtrlGrid grid;
-    FieldmapCtrlNoGrid noGrid;
-    FieldmapCtrlHybrid hybrid;
+    FieldMapControlGrid grid;
+    FieldMapControlNoGrid noGrid;
+    FieldMapControlHybrid hybrid;
 } FieldmapCtrl;
 FieldmapCtrl *Field_GetController(Field *field);
 
-    FieldmapCtrlGrid *controller = &Field_GetController(field)->grid;
+    FieldMapControlGrid *controller = &Field_GetController(field)->grid;
     setMapDisplayInfoPtr(env, (ScriptMsgWin *)window);
 ```
 
@@ -330,10 +330,10 @@ struct holds inline.
 
 ```c
 /* Right, in field_controller.h, fieldmap_ctrl_grid.c and festival.h */
-// The field's controller: a FieldmapCtrlGrid, FieldmapCtrlNoGrid or FieldmapCtrlHybrid, by the kind of map
+// The field's controller: a FieldMapControlGrid, FieldMapControlNoGrid or FieldMapControlHybrid, by the kind of map
 void *Field_GetController(Field *field);
 
-    FieldmapCtrlGrid *controller = Field_GetController(field);
+    FieldMapControlGrid *controller = Field_GetController(field);
 
 union FestMissionWork {
     RivalEntry hollows[224];

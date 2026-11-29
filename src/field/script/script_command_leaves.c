@@ -83,25 +83,25 @@ const HabitatListHeader HABITAT_LIST_HEADERS[57] = {
 // clang-format on
 
 void LeavesEffect_Start(LeavesEffectArgs *args) {
-    TCBManager *tcbManager = Field_GetTCBMgr(args->field);
+    TCBManager *tcbManager = Field_GetTCBManager(args->field);
     LeavesEffectWork *work = GFL_HeapAllocate(HEAPID_TAIL(Field_GetHeapID(args->field)), sizeof(LeavesEffectWork), TRUE,
                                               "scrcmd_ochiba.c", 0x134);
     void *effects = Field_GetFieldEffects(args->field);
     VecFx32 position;
     FieldG3DObjSystem *sys;
     ArcTool *arc;
-    FieldG3DObjResRequest request;
+    FieldG3DObjResourceRequest request;
 
     FieldPlayer_GetWPos(args->player, &position);
     sys = FieldEffects_GetFieldMapData(effects);
     arc = FieldEffects_GetArc(effects);
-    FieldG3DObjResRequest_Clear(&request);
-    FieldG3DObjResRequest_SetModel(&request, arc, 0x61);
-    FieldG3DObjResRequest_SetAnmArc(&request, arc);
-    FieldG3DObjResRequest_AddAnm(&request, 0x85);
+    FieldG3DObjResourceRequest_Clear(&request);
+    FieldG3DObjResourceRequest_SetModel(&request, arc, 0x61);
+    FieldG3DObjResourceRequest_SetAnimArc(&request, arc);
+    FieldG3DObjResourceRequest_AddAnim(&request, 0x85);
     work->sys = sys;
-    work->resGroup = FieldG3DObjSystem_AddResGroup(sys, &request, FALSE);
-    work->obj = FieldG3DObjSystem_AddObj(sys, work->resGroup, 0, &position);
+    work->resourceGroup = FieldG3DObjSystem_AddResourceGroup(sys, &request, FALSE);
+    work->obj = FieldG3DObjSystem_AddObj(sys, work->resourceGroup, 0, &position);
     GFL_SndSEPlay(SEQ_SE_OCHIBA_01);
     GFL_TCBMgrAddTask(tcbManager, LeavesEffect_UpdateTCB, work, 0);
 }
@@ -109,9 +109,9 @@ void LeavesEffect_Start(LeavesEffectArgs *args) {
 void LeavesEffect_UpdateTCB(TCB *tcb, void *data) {
     LeavesEffectWork *work = data;
 
-    if (FieldG3DObjSystem_StepObjAnm(work->sys, work->obj, FX32_ONE) != TRUE) {
+    if (FieldG3DObjSystem_StepObjAnim(work->sys, work->obj, FX32_ONE) != TRUE) {
         FieldG3DObjSystem_FreeObj(work->sys, work->obj);
-        FieldG3DObjSystem_FreeResGroup(work->sys, work->resGroup);
+        FieldG3DObjSystem_FreeResourceGroup(work->sys, work->resourceGroup);
         GFL_HeapFree(work);
         GFL_TCBRemove(tcb);
     }
@@ -124,12 +124,12 @@ const WbtTournamentInfo *GetPWTTournamentInfo(s32 tournament) {
     return &PWT_TOURNAMENT_INFO[tournament - 1];
 }
 
-void LoadPWTTournamentTypeText(HeapID heapId, u32 tournament, StrBuf *strbuf) {
+void LoadPWTTournamentTypeText(HeapID heapId, u32 tournament, StrBuf *stringBuffer) {
     u16 name = GetPWTTournamentInfo(tournament)->name;
     MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_PARTY, heapId);
 
     if (msgData != NULL) {
-        GFL_MsgDataLoadStrbuf(msgData, name, strbuf);
+        GFL_MsgDataLoadStrbuf(msgData, name, stringBuffer);
         GFL_MsgDataFree(msgData);
     }
 }
@@ -138,7 +138,7 @@ u8 GetPWTSeason(const WbtSystem *wbt) {
     return wbt->season;
 }
 
-BOOL Scrcmd_Leaves_PokeDexCheckHabitatList(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Leaves_PokemonDexCheckHabitatList(VM *vm, FieldScriptEnv *env) {
     HeapID heapId;
     PokeDexSave *pokedex;
     GameSystem *gsys;
@@ -197,7 +197,7 @@ BOOL CheckHabitatList(const HabitatList *list, PokeDexSave *pokedex, u8 time, u3
     return TRUE;
 }
 
-BOOL Scrcmd_Leaves_KeyInfoGetMyCityProgress(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Leaves_KeyInfoGetMyCityProgress(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env));
     SaveControl *save = GameData_GetSaveControl(gameData);
     u16 *result = ScriptReadVar(vm, env);
@@ -207,7 +207,7 @@ BOOL Scrcmd_Leaves_KeyInfoGetMyCityProgress(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Leaves_WbtIsTrainerBeaten(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Leaves_WorldTournamentIsTrainerBeaten(VM *vm, FieldScriptEnv *env) {
     WbtSave *block = GameData_GetWbtSave(FieldScriptEnv_GetGameData(env));
     u16 index = ScriptReadAny(vm, env);
     u16 *result = ScriptReadVar(vm, env);
@@ -216,7 +216,7 @@ BOOL Scrcmd_Leaves_WbtIsTrainerBeaten(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Leaves_GetWifiHistoryCountryCount(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Leaves_GetWifiHistoryCountryCount(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
     u16 index;
     u16 *result;
@@ -233,7 +233,7 @@ BOOL Scrcmd_Leaves_GetWifiHistoryCountryCount(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Leaves_UnityTowerGetVisitorCount(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Leaves_UnityTowerGetVisitorCount(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
     u16 *result;
 
@@ -245,7 +245,7 @@ BOOL Scrcmd_Leaves_UnityTowerGetVisitorCount(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Leaves_MarkPartnerCandidate(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Leaves_MarkPartnerCandidate(VM *vm, FieldScriptEnv *env) {
     GameData *gameData;
     UnityTowerFloor *unityTower;
     u8 visitor;
@@ -263,7 +263,7 @@ BOOL Scrcmd_Leaves_MarkPartnerCandidate(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Leaves_UnityTowerGetVisitorParam(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Leaves_UnityTowerGetVisitorParam(VM *vm, FieldScriptEnv *env) {
     GameData *gameData;
     UnityTowerFloor *unityTower;
     u16 visitor;
@@ -285,7 +285,7 @@ BOOL Scrcmd_Leaves_UnityTowerGetVisitorParam(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Leaves_UnityTowerSetRatingLevel(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Leaves_UnityTowerSetRatingLevel(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
     u8 index;
 
@@ -297,7 +297,7 @@ BOOL Scrcmd_Leaves_UnityTowerSetRatingLevel(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Leaves_UnityTowerSetHobby(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Leaves_UnityTowerSetHobby(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
     u8 hobby;
     UnityTowerSurveySave *save;
@@ -310,7 +310,7 @@ BOOL Scrcmd_Leaves_UnityTowerSetHobby(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Leaves_UnityTowerGetHobby(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Leaves_UnityTowerGetHobby(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
     u16 *result;
     UnityTowerSurveySave *save;
@@ -323,7 +323,7 @@ BOOL Scrcmd_Leaves_UnityTowerGetHobby(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Leaves_UnityTowerSetFloor(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Leaves_UnityTowerSetFloor(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
     u16 floor;
     u16 value;
@@ -336,7 +336,7 @@ BOOL Scrcmd_Leaves_UnityTowerSetFloor(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Leaves_UnityTowerInitVisitorMessage(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Leaves_UnityTowerInitVisitorMessage(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work;
     GameSystem *gsys;
     UnityTowerFloor *save;
@@ -356,7 +356,7 @@ BOOL Scrcmd_Leaves_UnityTowerInitVisitorMessage(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Leaves_UnityTowerGetVisitorCountry(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Leaves_UnityTowerGetVisitorCountry(VM *vm, FieldScriptEnv *env) {
     u16 *result;
     GameSystem *gsys;
 

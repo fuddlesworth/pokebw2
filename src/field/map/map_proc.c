@@ -15,30 +15,30 @@
 
 // The field menu's heap, which the field map's heap leaves room for, and the cell actors' heap, in memory of its own
 #define FIELD_MENU_HEAP_SIZE 0xf000
-#define FIELD_CLACT_HEAP_SIZE 0x10000
+#define FIELD_CELL_ACTOR_HEAP_SIZE 0x10000
 
-// The steps of FieldmapProc_Init
+// The steps of FieldMapProc_Init
 enum {
-    SEQ_CREATE_FIELD,
-    SEQ_END_COMM,
+    SEQUENCE_CREATE_FIELD,
+    SEQUENCE_END_COMM,
 };
 
-u8 g_FieldHeapMemory[FIELD_CLACT_HEAP_SIZE];
+u8 g_FieldHeapMemory[FIELD_CELL_ACTOR_HEAP_SIZE];
 
-const GameProcFunctions FIELDMAP_PROC_FUNCS = { FieldmapProc_Init, FieldmapProc_Update, FieldmapProc_End };
+const GameProcFunctions FIELDMAP_PROC_FUNCS = { FieldMapProc_Init, FieldMapProc_Update, FieldMapProc_End };
 
-BOOL FieldmapProc_Init(GameProc *proc, u32 *seq, void *param, void *work) {
+BOOL FieldMapProc_Init(GameProc *proc, u32 *seq, void *param, void *work) {
     GameSystem *gsys = param;
 
     switch (*seq) {
-    case SEQ_CREATE_FIELD: {
+    case SEQUENCE_CREATE_FIELD: {
         Field **procWork;
-        u32 heapSize = GetFieldmapZoneHeapSize(PlayerState_GetZoneID(GSYS_GetPlayerState(gsys))) - FIELD_MENU_HEAP_SIZE;
+        u32 heapSize = GetFieldMapZoneHeapSize(PlayerState_GetZoneID(GSYS_GetPlayerState(gsys))) - FIELD_MENU_HEAP_SIZE;
 
         GFL_HeapCreateChild(HEAPID_USER, HEAPID_FIELDMAP, heapSize);
         GFL_HeapCreateChild(HEAPID_USER, HEAPID_FIELD_MENU, FIELD_MENU_HEAP_SIZE);
         GFL_HeapCreateChild(HEAPID_FIELDMAP, HEAPID_FIELD_PARTICLE, 0xc000);
-        GFL_HeapCreateRoot(g_FieldHeapMemory, FIELD_CLACT_HEAP_SIZE, HEAPID_FIELD_CLACT);
+        GFL_HeapCreateRoot(g_FieldHeapMemory, FIELD_CELL_ACTOR_HEAP_SIZE, HEAPID_FIELD_CLACT);
         GFL_HeapCreateChild(HEAPID_FIELD_CLACT, HEAPID_FIELD_WEATHER, 0x6400);
         GFL_HeapCreateChild(HEAPID_FIELD_CLACT, HEAPID_FIELD_PLACE_NAME, 0x7400);
         GFL_HeapCreateChild(HEAPID_FIELD_CLACT, HEAPID_FIELD_SCENEAREA, 0x500);
@@ -48,7 +48,7 @@ BOOL FieldmapProc_Init(GameProc *proc, u32 *seq, void *param, void *work) {
         (*seq)++;
         break;
     }
-    case SEQ_END_COMM:
+    case SEQUENCE_END_COMM:
         // Without the C-Gear, the beacon search and Entralink end
         if (!GSYS_IsCGearOn(gsys)) {
             GameCommSys *comm = GSYS_GetGameCommSystem(gsys);
@@ -66,14 +66,14 @@ BOOL FieldmapProc_Init(GameProc *proc, u32 *seq, void *param, void *work) {
     return FALSE;
 }
 
-BOOL FieldmapProc_Update(GameProc *proc, u32 *seq, void *param, void *work) {
+BOOL FieldMapProc_Update(GameProc *proc, u32 *seq, void *param, void *work) {
     if (Field_CallRoutines(param, *(Field **)work) == TRUE) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL FieldmapProc_End(GameProc *proc, u32 *seq, void *param, void *work) {
+BOOL FieldMapProc_End(GameProc *proc, u32 *seq, void *param, void *work) {
     GameSystem *gsys = param;
 
     Field_Free(*(Field **)work);

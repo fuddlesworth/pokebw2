@@ -65,7 +65,7 @@ struct PdcMsg {
     MsgData *msgData;
     Font *font;
     TCBExManager *tcbManager;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     WordSet *wordSet;
     s32 printWait;
     u8 instant; // printed at once, not a character at a time
@@ -109,7 +109,7 @@ PdcMsg *PdcMsg_Create(Font *font, const Config *config, TCBExManager *tcbManager
     msg->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_ENTREE_FOREST_CAPTURE, msg->heapId);
     msg->font = font;
     msg->printWait = TextSpeed_GetWait(Config_GetTextSpeed(config));
-    msg->strbuf = GFL_StrBufCreate(256, heapId);
+    msg->stringBuffer = GFL_StrBufCreate(256, heapId);
     msg->wordSet = GFL_WordSetSystemCreateDefault(heapId);
     GFL_BGSysFillScrArea(PDC_MSG_BG, 0, 0, 0, 32, 32, 17);
     GFL_BGSysFillChar(PDC_MSG_BG, 0, 1, 0);
@@ -125,7 +125,7 @@ PdcMsg *PdcMsg_Create(Font *font, const Config *config, TCBExManager *tcbManager
 }
 
 void PdcMsg_Free(PdcMsg *msg) {
-    GFL_StrBufFree(msg->strbuf);
+    GFL_StrBufFree(msg->stringBuffer);
     GFL_WordSetSystemFree(msg->wordSet);
     if (msg->stream != NULL) {
         PrintStream_Delete(msg->stream);
@@ -140,7 +140,7 @@ void PdcMsg_StartSawDream(PdcMsg *msg, PdcWork *pdc) {
     StrBuf *src = GFL_MsgDataLoadStrbufNew(msg->msgData, EntreeForestCapture_Text_PokemonSawDreamAppeared);
 
     loadPokemonNicknameToStrbuf(msg->wordSet, 0, PdcWork_GetPkm(pdc));
-    GFL_WordSetFormatStrbuf(msg->wordSet, msg->strbuf, src);
+    GFL_WordSetFormatStrbuf(msg->wordSet, msg->stringBuffer, src);
     PdcMsg_Print(msg, 80);
     GFL_StrBufFree(src);
 }
@@ -149,7 +149,7 @@ void PdcMsg_StartWhatWill(PdcMsg *msg, PdcWork *pdc) {
     StrBuf *src = GFL_MsgDataLoadStrbufNew(msg->msgData, EntreeForestCapture_Text_WhatWill);
 
     copyVarForText(msg->wordSet, 0, PdcWork_GetPlayerInfo(pdc));
-    GFL_WordSetFormatStrbuf(msg->wordSet, msg->strbuf, src);
+    GFL_WordSetFormatStrbuf(msg->wordSet, msg->stringBuffer, src);
     PdcMsg_Print(msg, 0);
     GFL_StrBufFree(src);
 }
@@ -158,7 +158,7 @@ void PdcMsg_StartComeHere(PdcMsg *msg, PdcWork *pdc) {
     StrBuf *src = GFL_MsgDataLoadStrbufNew(msg->msgData, EntreeForestCapture_Text_ComeHere);
 
     loadPokemonNicknameToStrbuf(msg->wordSet, 0, PdcWork_GetPkm(pdc));
-    GFL_WordSetFormatStrbuf(msg->wordSet, msg->strbuf, src);
+    GFL_WordSetFormatStrbuf(msg->wordSet, msg->stringBuffer, src);
     PdcMsg_Print(msg, 80);
     GFL_StrBufFree(src);
 }
@@ -167,7 +167,7 @@ void PdcMsg_StartJoinedParty(PdcMsg *msg, PdcWork *pdc) {
     StrBuf *src = GFL_MsgDataLoadStrbufNew(msg->msgData, EntreeForestCapture_Text_YesHasJoinedParty);
 
     loadPokemonNicknameToStrbuf(msg->wordSet, 0, PdcWork_GetPkm(pdc));
-    GFL_WordSetFormatStrbuf(msg->wordSet, msg->strbuf, src);
+    GFL_WordSetFormatStrbuf(msg->wordSet, msg->stringBuffer, src);
     PdcMsg_Print(msg, 80);
     GFL_StrBufFree(src);
 }
@@ -176,7 +176,7 @@ void PdcMsg_StartLeft(PdcMsg *msg, PdcWork *pdc) {
     StrBuf *src = GFL_MsgDataLoadStrbufNew(msg->msgData, EntreeForestCapture_Text_Left);
 
     copyVarForText(msg->wordSet, 0, PdcWork_GetPlayerInfo(pdc));
-    GFL_WordSetFormatStrbuf(msg->wordSet, msg->strbuf, src);
+    GFL_WordSetFormatStrbuf(msg->wordSet, msg->stringBuffer, src);
     PdcMsg_Print(msg, 80);
     GFL_StrBufFree(src);
 }
@@ -268,12 +268,12 @@ static void PdcMsg_Print(PdcMsg *msg, int waitFrames) {
     GFL_TextRndUpdateColorIndexLUT(1, 9, 12);
     GFL_BGSysSetBGEnabled(PDC_MSG_BG, TRUE);
     if (waitFrames != 0) {
-        msg->stream = PrintStream_Create(msg->win, 0, 0, msg->strbuf, msg->font, msg->printWait, msg->tcbManager, 0,
-                                         msg->heapId, 12);
+        msg->stream = PrintStream_Create(msg->win, 0, 0, msg->stringBuffer, msg->font, msg->printWait, msg->tcbManager,
+                                         0, msg->heapId, 12);
         PrintStream_Pause(msg->stream);
         msg->instant = FALSE;
     } else {
-        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(msg->win), 0, 0, msg->strbuf, msg->font);
+        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(msg->win), 0, 0, msg->stringBuffer, msg->font);
         BmpWin_FlushMap(msg->win);
         GFL_BGSysLoadScr(PDC_MSG_BG);
         BmpWin_FlushChar(msg->win);

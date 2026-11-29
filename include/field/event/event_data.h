@@ -12,7 +12,7 @@
 struct EventData {
     u8 padding0[4];
     ArcTool *entityArc;
-    ArcTool *encArc;
+    ArcTool *encounterArc;
     ArcTool *otherArc;
     u16 zoneId;
     u16 entityCount;
@@ -24,12 +24,12 @@ struct EventData {
     ZoneNPC *npcs;
     ZoneWarp *warps;
     ZoneTrigger *triggers;
-    u16 prevEntityCount;
-    u16 prevNpcCount;
-    u16 prevWarpCount;
-    u16 prevTriggerCount;
-    u32 encLoaded;
-    EncData encData;
+    u16 previousEntityCount;
+    u16 previousNpcCount;
+    u16 previousWarpCount;
+    u16 previousTriggerCount;
+    u32 encounterLoaded;
+    EncData encounterData;
     void *initScript;
     // The zone's entity file, read from here: the offset of its init script from the counts, then the counts of the
     // entities, NPCs, warps and triggers and the entities themselves
@@ -49,10 +49,10 @@ ZoneTrigger *FindQuicksandTrigger(EventData *data, EventWork *eventWork, const V
 void EventData_LoadZone(EventData *data, u16 zoneId, u8 season);
 void EventData_LoadEntities(EventData *data, u16 zoneId, u8 season);
 void LoadZoneEntities(EventData *data, u16 zoneId, u8 season);
-void EventData_LoadEncData(EventData *data, u16 zoneId, u8 season);
-void *GetZoneInitScrPointer(EventData *data);
-u32 IsEncountDataLoaded(EventData *data);
-EncData *GetEncountData(EventData *data);
+void EventData_LoadEncounterData(EventData *data, u16 zoneId, u8 season);
+void *GetZoneInitScriptPointer(EventData *data);
+u32 IsEncounterDataLoaded(EventData *data);
+EncData *GetEncounterData(EventData *data);
 ZoneBGEntity *GetZoneProxiesAndCount(EventData *data, u32 *count);
 u16 CheckProxyEntityEvent(EventData *data, EventWork *eventWork, const void *position, u16 direction);
 u16 CheckProxyEntityEventGrid(EventData *data, EventWork *eventWork, const VecFx32 *position, u16 direction);
@@ -60,7 +60,7 @@ u16 CheckProxyEntityEventRail(EventData *data, EventWork *eventWork, const RailP
 // What the warp lookups return where there is no warp (our name)
 #define WARP_ID_NONE 0xffff
 s32 GetWarpAtPosition(EventData *data, const VecFx32 *position);
-s32 GetWarpIDByPlayerPos(EventData *data, const VecFx32 *position, u8 direction);
-s32 GetWarpIDByPlayerPosRail(EventData *data, const RailPosition *position);
+s32 GetWarpIDByPlayerPosition(EventData *data, const VecFx32 *position, u8 direction);
+s32 GetWarpIDByPlayerPositionRail(EventData *data, const RailPosition *position);
 
 #endif // POKEBW2_FIELD_EVENT_EVENT_DATA_H

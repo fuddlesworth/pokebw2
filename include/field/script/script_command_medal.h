@@ -27,14 +27,14 @@ u32 CountMedalsByStatus(FieldScriptEnv *env, u32 status);
 u32 GetHintableMedalCount(FieldScriptEnv *env);
 
 // The medals' script commands
-BOOL Scrcmd_Medal_MedalGetCount(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Medal_MedalAcknowledge(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Medal_MedalGetSpinTradeActor(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Medal_MedalGive(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Medal_MedalDiscover(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Medal_MedalGetFieldEffectID(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Medal_MedalIsObtained(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Medal_MedalGetMostCompleteCategory(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Medal_MedalDiscoverInitial(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Medal_MedalGetCount(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Medal_MedalAcknowledge(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Medal_MedalGetSpinTradeActor(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Medal_MedalGive(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Medal_MedalDiscover(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Medal_MedalGetFieldEffectID(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Medal_MedalIsObtained(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Medal_MedalGetMostCompleteCategory(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Medal_MedalDiscoverInitial(VM *vm, FieldScriptEnv *env);
 
 #endif // POKEBW2_FIELD_SCRIPT_SCRIPT_COMMAND_MEDAL_H

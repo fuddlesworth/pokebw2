@@ -5,18 +5,18 @@
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
-typedef struct FieldPalaceSys {
+typedef struct FieldPalaceSystem {
     GameSystem *gsys;
     Field *field;
     u8 *luminanceTable;
-} FieldPalaceSys;
+} FieldPalaceSystem;
 
-FieldPalaceSys *FieldPalaceSys_Create(HeapID heapId, GameSystem *gsys, Field *field, u16 zoneId);
-void FieldPalaceSys_InitPostFX(FieldPalaceSys *sys, u16 zoneId, HeapID heapId);
-void FieldPalaceSys_LoadLuminanceTable(FieldPalaceSys *sys, u32 fileId, u16 zoneId, u32 season, HeapID heapId);
-void FieldPalaceSys_Free(FieldPalaceSys *sys);
-u8 *FieldPalaceSys_GetLuminanceTable(FieldPalaceSys *sys);
-BOOL FieldPalaceSys_CheckEventFlag(GameData *gameData, u16 zoneId);
+FieldPalaceSystem *FieldPalaceSystem_Create(HeapID heapId, GameSystem *gsys, Field *field, u16 zoneId);
+void FieldPalaceSystem_InitPostFX(FieldPalaceSystem *sys, u16 zoneId, HeapID heapId);
+void FieldPalaceSystem_LoadLuminanceTable(FieldPalaceSystem *sys, u32 fileId, u16 zoneId, u32 season, HeapID heapId);
+void FieldPalaceSystem_Free(FieldPalaceSystem *sys);
+u8 *FieldPalaceSystem_GetLuminanceTable(FieldPalaceSystem *sys);
+BOOL FieldPalaceSystem_CheckEventFlag(GameData *gameData, u16 zoneId);
 
 // Overlay 12
 

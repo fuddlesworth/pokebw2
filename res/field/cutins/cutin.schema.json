@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "A field 3D cut-in effect: res/field/cutins/<n>.json",
-    "description": "Effect n of fld3d_ci.c (FLD3DCI_* in field_event.h): file n of ARCID_FLD3D_CI_FILE (a/1/1/8, Fld3DCiFile) and of ARCID_FLD3D_CI_BITMAP (a/2/6/8), which tools/data/field_cutin_data.py packs. Models and animations are files of ARCID_FLD3D_CI_RESOURCES (a/1/1/6), null for none (0xffff).",
+    "description": "Effect n of fld3d_ci.c (FLD3DCI_* in field_event.h): file n of ARCID_FLD3D_CI_FILE (a/1/1/8, Field3DCiFile) and of ARCID_FLD3D_CI_BITMAP (a/2/6/8), which tools/data/field_cutin_data.py packs. Models and animations are files of ARCID_FLD3D_CI_RESOURCES (a/1/1/6), null for none (0xffff).",
     "type": "object",
     "additionalProperties": false,
     "required": [
@@ -71,7 +71,7 @@
                 "minimum": 0,
                 "maximum": 65534
             },
-            "description": "The first actor's animations; Fld3DCi_LoadG3DSceneTemplate loads the first three"
+            "description": "The first actor's animations; Field3DCutin_LoadG3DSceneTemplate loads the first three"
         },
         "animations2": {
             "type": "array",
@@ -94,7 +94,7 @@
             "type": "integer",
             "minimum": 0,
             "maximum": 65535,
-            "description": "The slot of the effect's sound and fade lists in FLD3DCI_SOUND_KEYS and FLD3DCI_FADE_KEYS"
+            "description": "The slot of the effect's sound and fade lists in FIELD_3D_CUTIN_SOUND_KEYS and FIELD_3D_CUTIN_FADE_KEYS"
         },
         "bitmap_flag": {
             "type": "integer",
@@ -105,7 +105,7 @@
         "bitmaps": {
             "type": "array",
             "maxItems": 255,
-            "description": "The graphics that EventFld3DCiBitmapConv_Callback converts into the model's textures (Fld3DCiBitmapEntry)",
+            "description": "The graphics that EventField3DCiBitmapConv_Callback converts into the model's textures (Field3DCiBitmapEntry)",
             "items": {
                 "type": "object",
                 "additionalProperties": false,
@@ -130,7 +130,7 @@
                     "palette": {
                         "type": "string",
                         "pattern": "^[ -~]{0,19}$",
-                        "description": "The model's palette to fill (palName), the same"
+                        "description": "The model's palette to fill (paletteName), the same"
                     },
                     "resource": {
                         "type": "integer",

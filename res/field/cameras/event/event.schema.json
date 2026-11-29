@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "An event camera position: res/field/cameras/event/<n>.json",
-    "description": "File n of ARCID_SCRCMD_CAMERA (a/1/6/1), an EvCameraMoveData (scrcmd_camera.c): a position that the script command Scrcmd_Camera_EvCameraMoveToCommon names by its number and moves the event camera to (FieldCameraAnm_SetAnimation). tools/data/event_camera_data.py packs them in order.",
+    "description": "File n of ARCID_SCRCMD_CAMERA (a/1/6/1), an EvCameraMoveData (scrcmd_camera.c): a position that the script command ScriptCommand_Camera_EvCameraMoveToCommon names by its number and moves the event camera to (FieldCameraAnim_SetAnimation). tools/data/event_camera_data.py packs them in order.",
     "type": "object",
     "additionalProperties": false,
     "required": [ "pitch", "yaw", "distance", "target", "animate" ],

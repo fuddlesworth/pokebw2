@@ -169,11 +169,11 @@ WbtEntrant *WbtSystem_GetPlayerEntrant(WbtSystem *sys) {
     return sys->entrants;
 }
 
-void WbtSystem_LoadTournamentName(WbtSystem *sys, u32 tournament, StrBuf *strbuf) {
+void WbtSystem_LoadTournamentName(WbtSystem *sys, u32 tournament, StrBuf *stringBuffer) {
     if (tournament == WBT_TOURNAMENT_DOWNLOADED) {
-        GFL_StrBufLoadFixedString(strbuf, sys->download.name, NELEMS(sys->download.name));
+        GFL_StrBufLoadFixedString(stringBuffer, sys->download.name, NELEMS(sys->download.name));
     } else {
-        LoadPWTTournamentTypeText(sys->heapId, tournament, strbuf);
+        LoadPWTTournamentTypeText(sys->heapId, tournament, stringBuffer);
     }
 }
 

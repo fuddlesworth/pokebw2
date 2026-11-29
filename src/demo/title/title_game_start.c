@@ -608,25 +608,25 @@ static void DebugGameStart_CreateBG(const BGSetup *setup, u8 bg) {
 static void DebugGameStart_CreateWindows(DebugGameStartWork *wk) {
     MsgData *msgData =
         GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_GAME_START_DEBUG, HEAPID_DEBUG_GENDER_SELECT);
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     u8 i;
 
     wk->cursor = 0;
     wk->questionWindow = BmpWin_CreateDynamic(5, 1, 19, 29, 4, 0, 1);
     BmpWin_FlushMap(wk->questionWindow);
     GFL_BitmapFill(BmpWin_GetBitmap(wk->questionWindow), 15);
-    strbuf = GFL_MsgDataLoadStrbufNew(msgData, wk->question);
+    stringBuffer = GFL_MsgDataLoadStrbufNew(msgData, wk->question);
     BmpWin_DrawFrame(wk->questionWindow, WINFRAME_TRANSFER_NOW, 1, 1);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->questionWindow), 2, 2, strbuf, wk->font);
-    GFL_StrBufFree(strbuf);
+    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->questionWindow), 2, 2, stringBuffer, wk->font);
+    GFL_StrBufFree(stringBuffer);
     BmpWin_FlushChar(wk->questionWindow);
     for (i = 0; i < 2; i++) {
         wk->answerWindows[i] = BmpWin_CreateDynamic(1, 6, 12 + i * 4, 20, 2, 0, 1);
         BmpWin_FlushMap(wk->answerWindows[i]);
         GFL_BitmapFill(BmpWin_GetBitmap(wk->answerWindows[i]), 15);
-        strbuf = GFL_MsgDataLoadStrbufNew(msgData, 5 + i + wk->question * 2);
-        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->answerWindows[i]), 2, 2, strbuf, wk->font);
-        GFL_StrBufFree(strbuf);
+        stringBuffer = GFL_MsgDataLoadStrbufNew(msgData, 5 + i + wk->question * 2);
+        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->answerWindows[i]), 2, 2, stringBuffer, wk->font);
+        GFL_StrBufFree(stringBuffer);
         BmpWin_FlushChar(wk->answerWindows[i]);
     }
     GFL_MsgDataFree(msgData);

@@ -176,8 +176,8 @@ typedef struct {
     s32 x;       // the recorder's BG 4 scroll
     s32 y;
     s32 wait;
-    StrBuf *strbuf; // the recorder's message
-    u32 prevScreen; // other to standby
+    StrBuf *stringBuffer; // the recorder's message
+    u32 prevScreen;       // other to standby
 } BtlvInputScreenTask;
 
 // The work of a task that needs at most one value
@@ -646,7 +646,7 @@ static void BtlvInput_WindowDarkenTask(TCB *tcb, void *data);
 static void BtlvInput_WindowClearTask(TCB *tcb, void *data);
 static void BtlvInput_StartClearBlend(BtlvInput *work);
 static void BtlvInput_ClearBlendTask(TCB *tcb, void *data);
-static void BtlvInput_GetStringWidth(const StrBuf *strbuf, Font *font, int *width, int *blocks);
+static void BtlvInput_GetStringWidth(const StrBuf *stringBuffer, Font *font, int *width, int *blocks);
 static void BtlvInput_DrawMoveTiles(BtlvInput *work, const BtlvInputMoveParam *param);
 static void BtlvInput_DrawTargetPanels(BtlvInput *work, BtlvInputScreenTask *task, const BtlvInputTargetParam *param);
 static void BtlvInput_DrawYesNo(BtlvInput *work, const BtlvInputYesNoParam *param);
@@ -1182,7 +1182,7 @@ void BtlvInput_SetScreen(BtlvInput *work, u32 screen, void *param) {
     case BTLV_INPUT_SCREEN_RECORDER: {
         BtlvInputScreenTask *task;
         const BtlvInputRecorderParam *recorder = param;
-        StrBuf *strbuf = NULL;
+        StrBuf *stringBuffer = NULL;
         // A Pokestar Studios movie's playback shows this screen without its count and animation
         BOOL studioPlayback = FALSE;
         int i;
@@ -1203,7 +1203,7 @@ void BtlvInput_SetScreen(BtlvInput *work, u32 screen, void *param) {
         case BTLV_RECORDER_MSG_DATA_CORRUPTED:
         case BTLV_RECORDER_MSG_SKIPPING:
             GFL_TextRndUpdateColorIndexLUT(1, 2, 0);
-            strbuf = GFL_MsgDataLoadStrbufNew(work->msgData, recorder->mode + BattleViewInput_Text_Empty_8);
+            stringBuffer = GFL_MsgDataLoadStrbufNew(work->msgData, recorder->mode + BattleViewInput_Text_Empty_8);
             break;
         }
         if (work->screen == BTLV_INPUT_SCREEN_STANDBY) {
@@ -1218,7 +1218,7 @@ void BtlvInput_SetScreen(BtlvInput *work, u32 screen, void *param) {
                 task->x = 0x100;
                 task->y = 0;
             }
-            task->strbuf = strbuf;
+            task->stringBuffer = stringBuffer;
             BtlvInput_AddTask(work, GFL_TCBMgrAddTask(work->tcbMgr, BtlvInput_StandbyToMessageTask, task, 1),
                               BtlvInput_ScreenTaskEnd);
         } else {
@@ -1231,9 +1231,9 @@ void BtlvInput_SetScreen(BtlvInput *work, u32 screen, void *param) {
                                              INPUT_LAYER_KEEP);
                 }
             }
-            if (strbuf != NULL) {
-                GFL_TextRendererDrawToBitmap(work->msgBitmap, 24, 56, strbuf, work->font);
-                GFL_StrBufFree(strbuf);
+            if (stringBuffer != NULL) {
+                GFL_TextRendererDrawToBitmap(work->msgBitmap, 24, 56, stringBuffer, work->font);
+                GFL_StrBufFree(stringBuffer);
             }
             BmpWin_FlushMap(work->msgWin);
             GFL_BGSysLoadScr(6);
@@ -1959,9 +1959,10 @@ static void BtlvInput_StandbyToMessageTask(TCB *tcb, void *data) {
     case INPUT_MESSAGE_OPEN_WAIT_ANIMATION:
     default:
         if (param->work->subTaskCount == 0) {
-            if (param->strbuf != NULL) {
-                GFL_TextRendererDrawToBitmap(param->work->msgBitmap, 0x18, 0x38, param->strbuf, param->work->font);
-                GFL_StrBufFree(param->strbuf);
+            if (param->stringBuffer != NULL) {
+                GFL_TextRendererDrawToBitmap(param->work->msgBitmap, 0x18, 0x38, param->stringBuffer,
+                                             param->work->font);
+                GFL_StrBufFree(param->stringBuffer);
             }
             BmpWin_FlushMap(param->work->msgWin);
             GFL_BGSysLoadScr(6);
@@ -2629,8 +2630,8 @@ static void BtlvInput_ClearBlendTask(TCB *tcb, void *data) {
 }
 
 // A string's width in pixels and in 8-pixel blocks
-static void BtlvInput_GetStringWidth(const StrBuf *strbuf, Font *font, int *width, int *blocks) {
-    int w = GFL_FontGetBlockWidth(strbuf, font, 0);
+static void BtlvInput_GetStringWidth(const StrBuf *stringBuffer, Font *font, int *width, int *blocks) {
+    int w = GFL_FontGetBlockWidth(stringBuffer, font, 0);
     int b = w / 8;
 
     if (FX_ModS32(w, 8) != 0) {
@@ -3184,7 +3185,7 @@ static void BtlvInput_CreateStruggleActor(BtlvInput *work) {
     NNSG2dImageProxy proxy;
     u8 letter, shadow, background;
     s32 width, tiles;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     StrBuf *src;
     WordSet *wordSet;
     GFLBitmap *bitmap;
@@ -3200,7 +3201,7 @@ static void BtlvInput_CreateStruggleActor(BtlvInput *work) {
     ClActor_SetAutoAnim(work->struggleActor, TRUE);
     ClActor_SetSequence(work->struggleActor, 20);
 
-    strbuf = GFL_StrBufCreate(16, work->heapId);
+    stringBuffer = GFL_StrBufCreate(16, work->heapId);
     src = GFL_MsgDataLoadStrbufNew(work->msgData, BattleViewInput_Text_Empty);
     wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
     bitmap = GFL_BitmapCreate(14, 4, 0x20, work->heapId);
@@ -3208,9 +3209,9 @@ static void BtlvInput_CreateStruggleActor(BtlvInput *work) {
     GFL_TextRndGetGlobalColors(&letter, &shadow, &background);
     GFL_TextRndUpdateColorIndexLUT(14, 10, 0);
     loadMoveNameToStrbuf(wordSet, 0, MOVE_STRUGGLE);
-    GFL_WordSetFormatStrbuf(wordSet, strbuf, src);
-    BtlvInput_GetStringWidth(strbuf, work->font, &width, &tiles);
-    GFL_TextRendererDrawToBitmap(bitmap, 56 - width / 2, 8, strbuf, work->font);
+    GFL_WordSetFormatStrbuf(wordSet, stringBuffer, src);
+    BtlvInput_GetStringWidth(stringBuffer, work->font, &width, &tiles);
+    GFL_TextRendererDrawToBitmap(bitmap, 56 - width / 2, 8, stringBuffer, work->font);
     GFL_TextRndUpdateColorIndexLUT(letter, shadow, background);
 
     pixels = GFL_BitmapGetPixelData(bitmap);
@@ -3230,7 +3231,7 @@ static void BtlvInput_CreateStruggleActor(BtlvInput *work) {
             0x40);
     }
 
-    GFL_StrBufFree(strbuf);
+    GFL_StrBufFree(stringBuffer);
     GFL_StrBufFree(src);
     GFL_WordSetSystemFree(wordSet);
     GFL_BitmapFree(bitmap);
@@ -3527,25 +3528,25 @@ static void BtlvInput_PrintLauncherPoints(BtlvInput *work, BtlvInputCommandParam
     u8 letter, shadow, background;
     s32 width, tiles;
     WordSet *wordSet;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     StrBuf *src;
 
     if (!BtlvEffect_IsShooterEnabled()) {
         return;
     }
     wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-    strbuf = GFL_StrBufCreate(6, work->heapId);
+    stringBuffer = GFL_StrBufCreate(6, work->heapId);
     src = GFL_MsgDataLoadStrbufNew(work->msgData, BattleViewInput_Text_Empty_8);
     GFL_TextRndGetGlobalColors(&letter, &shadow, &background);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 0);
     WordSetNumber(wordSet, 0, param->launcherPoints, 2, 0, TRUE);
-    GFL_WordSetFormatStrbuf(wordSet, strbuf, src);
-    BtlvInput_GetStringWidth(strbuf, work->font, &width, &tiles);
-    GFL_TextRendererDrawToBitmap(work->subBitmap, 12 - width / 2, 0, strbuf, work->font);
+    GFL_WordSetFormatStrbuf(wordSet, stringBuffer, src);
+    BtlvInput_GetStringWidth(stringBuffer, work->font, &width, &tiles);
+    GFL_TextRendererDrawToBitmap(work->subBitmap, 12 - width / 2, 0, stringBuffer, work->font);
     GFL_TextRndUpdateColorIndexLUT(letter, shadow, background);
     GFL_WordSetSystemFree(wordSet);
     GFL_StrBufFree(src);
-    GFL_StrBufFree(strbuf);
+    GFL_StrBufFree(stringBuffer);
 }
 
 static void BtlvInput_StartFingerCursor(BtlvInput *work) {

@@ -221,7 +221,7 @@ void TrCardBmp_Flush(TrainerCardWork *wk, BmpWin **win);
 void TrCardBmp_DrawBack(TrainerCardWork *wk, BmpWin **win, TrainerCardData *data);
 void TrCardBmp_InitRows(TrainerCardWork *wk, TrainerCardData *shown, TrainerCardData *own);
 void TrCardBmp_DrawList(TrainerCardWork *wk, int scroll, BOOL flush, int color);
-void TrCardBmp_Stub(TrainerCardWork *wk, BmpWin *win, u32 a2, StrBuf *strbuf);
+void TrCardBmp_Stub(TrainerCardWork *wk, BmpWin *win, u32 a2, StrBuf *stringBuffer);
 
 // trcard_obj.c
 void TrCardObj_Init(TrainerCardObjWork *obj, const BGSysVRAMConfig *vram);

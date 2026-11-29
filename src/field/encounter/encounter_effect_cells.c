@@ -2,26 +2,27 @@
 #include "field/effect/effect_encounter_effect.h"
 #include "field/map/map.h"
 
-GameEvent *EncEffCells_Create(GameSystem *gsys, Field *field) {
+GameEvent *EncounterEffectCells_Create(GameSystem *gsys, Field *field) {
     VecFx32 pos = { 0, 0, FX32_CONST(264) };
 
-    EncEff_LoadCaptureGridSubOvls(Field_GetEncEff(field));
-    return EncEffCapture_CreateFlashEvent(gsys, &pos, EncEffCells_CreateGridEvent, EncEffGrid_Draw);
+    EncounterEffect_LoadCaptureGridSubOvls(Field_GetEncEff(field));
+    return EncounterEffectCapture_CreateFlashEvent(gsys, &pos, EncounterEffectCells_CreateGridEvent,
+                                                   EncounterEffectGrid_Draw);
 }
 
-GameEvent *EncEffCells_CreateGridEvent(GameSystem *gsys) {
+GameEvent *EncounterEffectCells_CreateGridEvent(GameSystem *gsys) {
     EncEffGridParam param;
 
     param.cellWidth = 4;
     param.cellHeight = 4;
     param.init = NULL;
-    param.update = EncEffCells_Update;
-    param.cellUpdate = EncEffCells_UpdateCell;
-    return EncEffGrid_CreateEvent(gsys, &param, 0);
+    param.update = EncounterEffectCells_Update;
+    param.cellUpdate = EncounterEffectCells_UpdateCell;
+    return EncounterEffectGrid_CreateEvent(gsys, &param, 0);
 }
 
 // Shows one cell at a time
-void EncEffCells_Update(EncEffGrid *grid) {
+void EncounterEffectCells_Update(EncEffGrid *grid) {
     s32 *work = grid->work;
 
     if (work[0] < grid->columns * grid->rows) {
@@ -35,7 +36,7 @@ void EncEffCells_Update(EncEffGrid *grid) {
     }
 }
 
-BOOL EncEffCells_UpdateCell(EncEffCell *cell) {
+BOOL EncounterEffectCells_UpdateCell(EncEffCell *cell) {
     if (cell->frame < 1) {
         cell->offset += FX32_ONE;
         if (cell->offset >= FX32_CONST(16)) {

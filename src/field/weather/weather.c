@@ -54,7 +54,7 @@ typedef struct WeatherOverlay {
     u32 overlayId;
 } WeatherOverlay;
 
-typedef void (*WeatherTransitionFunc)(FieldWeather *weather, HeapID heapId);
+typedef void (*WeatherTransitionFunction)(FieldWeather *weather, HeapID heapId);
 
 static void FieldWeather_LoadOverlay(FieldWeather *weather, u32 overlayId);
 static void FieldWeather_UnloadOverlay(FieldWeather *weather);
@@ -82,12 +82,12 @@ static const WeatherOverlay WEATHER_OVERLAYS[WEATHER_MAX] = {
     { &TINT_WEATHER_14, OVERLAY_ID(78) },
 };
 
-static WeatherTransitionFunc WEATHER_TRANSITION_FUNCS[2] = {
+static WeatherTransitionFunction WEATHER_TRANSITION_FUNCS[2] = {
     FieldWeather_UpdateSequential,
     FieldWeather_UpdateCrossfade,
 };
 
-FieldWeather *FieldWeather_Create(FieldCamera *camera, FieldLight *light, FieldFog *fog, FieldFogCtrl *fogCtrl,
+FieldWeather *FieldWeather_Create(FieldCamera *camera, FieldLight *light, FieldFog *fog, FieldFogCtrl *fogControl,
                                   FieldSound *sound, u16 season, HeapID heapId) {
     FieldWeather *weather;
     CellActorRenderer *renderer;
@@ -110,8 +110,8 @@ FieldWeather *FieldWeather_Create(FieldCamera *camera, FieldLight *light, FieldF
     ClActUnit_SetVisibleAnimOnly(weather->actUnit, TRUE);
     ClActUnit_SetSharedParams(weather->actUnit, TRUE);
     for (i = 0; i < 2; i++) {
-        weather->tasks[i] =
-            WeatherTask_Create(weather->actUnit, camera, light, fog, fogCtrl, weather->layers, sound, season, heapId);
+        weather->tasks[i] = WeatherTask_Create(weather->actUnit, camera, light, fog, fogControl, weather->layers, sound,
+                                               season, heapId);
     }
     weather->tcb = GFL_VBlankTCBAdd(FieldWeather_ReleaseBillboardVramTask, weather, 0x40);
     return weather;

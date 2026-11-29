@@ -73,25 +73,25 @@ enum {
 
 // The screen's windows: the message, and the total
 enum {
-    BEACON_VIEW_WIN_MESSAGE,
+    BEACON_VIEW_WINDOW_MESSAGE,
     BEACON_VIEW_WIN_TOTAL,
     BEACON_VIEW_WIN_COUNT,
 };
 
 // The sets of OAM resources: the screen's own, the trainers' and the icons'
 enum {
-    BEACON_VIEW_RES_COMMON,
-    BEACON_VIEW_RES_TRAINER,
-    BEACON_VIEW_RES_ICON,
-    BEACON_VIEW_RES_COUNT,
+    BEACON_VIEW_RESOURCE_COMMON,
+    BEACON_VIEW_RESOURCE_TRAINER,
+    BEACON_VIEW_RESOURCE_ICON,
+    BEACON_VIEW_RESOURCE_COUNT,
 };
 
 // The kinds of resource in a set
 enum {
-    BEACON_VIEW_RES_PALETTE,
-    BEACON_VIEW_RES_CHARS,
-    BEACON_VIEW_RES_CELLS,
-    BEACON_VIEW_RES_KINDS,
+    BEACON_VIEW_RESOURCE_PALETTE,
+    BEACON_VIEW_RESOURCE_CHARS,
+    BEACON_VIEW_RESOURCE_CELLS,
+    BEACON_VIEW_RESOURCE_KINDS,
 };
 
 // The three animation states of the four screen buttons.
@@ -148,16 +148,16 @@ enum {
 typedef struct {
     u32 count;
     u32 *ids;
-} BeaconViewResList;
+} BeaconViewResourceList;
 
 typedef struct {
-    BeaconViewResList lists[BEACON_VIEW_RES_KINDS];
-} BeaconViewRes;
+    BeaconViewResourceList lists[BEACON_VIEW_RESOURCE_KINDS];
+} BeaconViewResource;
 
 typedef struct {
     BeaconViewWin win;
     u32 unused;
-} BeaconViewWinSlot;
+} BeaconViewWindowSlot;
 
 // A character file kept in memory, to change an actor's characters from
 typedef struct {
@@ -258,7 +258,7 @@ typedef struct BeaconViewWork {
     int seq;
     int subSeq;
     // The sequence to go back to once the bar is let go of
-    int barReturnSeq;
+    int barReturnSequence;
     u16 eventRequest;
     u16 eventRunning;
     int wait;
@@ -284,11 +284,11 @@ typedef struct BeaconViewWork {
     FestMissionConfig mission;
     u8 scrolling;
     u8 scrollEnd;
-    u8 scrollReturnSeq;
+    u8 scrollReturnSequence;
     int scrollDir;
     int scrollFrames;
     u32 paddingd8[2];
-    u16 resHeapId;
+    u16 resourceHeapId;
     u16 tmpHeapId;
     u16 heapId;
     ArcTool *arc;
@@ -304,15 +304,15 @@ typedef struct BeaconViewWork {
     BeaconViewMenu *menu;
     WordSet *wordSet;
     MsgData *msgData;
-    StrBuf *strTemplate;
-    StrBuf *strExpand;
-    StrBuf *strMessage;
+    StrBuf *stringTemplate;
+    StrBuf *stringExpand;
+    StrBuf *stringMessage;
     BmpOamSys *bmpOam;
     CellActorUnit *clUnit;
     CellActorRenderer *renderer;
     u32 padding130;
-    BeaconViewRes res[BEACON_VIEW_RES_COUNT];
-    BeaconViewWinSlot wins[BEACON_VIEW_WIN_COUNT];
+    BeaconViewResource res[BEACON_VIEW_RESOURCE_COUNT];
+    BeaconViewWindowSlot wins[BEACON_VIEW_WIN_COUNT];
     BeaconViewOam countOam;
     BeaconViewPanel panels[BEACON_VIEW_PANEL_MAX];
     CellActor *actors[BEACON_VIEW_ACTOR_COUNT];

@@ -49,7 +49,7 @@ struct PartySelectList {
     u16 itemCells;
     u16 itemChars;
     WordSet *wordSet;
-    FieldMsgBG *msgBGSys;
+    FieldMsgBG *messageBGSystem;
     MsgData *msgData;
     ListMenuUI *list;
     FieldMsgWin *infoWin;
@@ -173,7 +173,7 @@ BOOL PartySelectList_Main(PartySelectList *psl) {
         }
         break;
     case PARTY_SELECT_STATE_MENU:
-        if (MsgBGPrinter_IsPrintQueFinished(psl->msgBGSys) == TRUE) {
+        if (MsgBGPrinter_IsPrintQueFinished(psl->messageBGSystem) == TRUE) {
             u32 result = PartySelectList_UpdateMenu(psl);
 
             if (result != BMPMENULIST_NULL) {
@@ -458,10 +458,10 @@ static void PartySelectList_ShowItemIcons(PartySelectList *psl, u32 mode) {
 }
 
 static void PartySelectList_CreateMessages(PartySelectList *psl) {
-    FieldMsgBG *msgBGSys = Field_GetMsgBGSys(psl->field);
+    FieldMsgBG *messageBGSystem = Field_GetMsgBGSys(psl->field);
 
-    psl->msgData = MsgBGPrinter_CreateMsgData(msgBGSys, TEXT_BANK_0104);
-    psl->msgBGSys = msgBGSys;
+    psl->msgData = MsgBGPrinter_CreateMsgData(messageBGSystem, TEXT_BANK_0104);
+    psl->messageBGSystem = messageBGSystem;
     psl->wordSet = GFL_WordSetSystemCreateDefault(psl->heapId);
 }
 
@@ -475,7 +475,7 @@ static void PartySelectList_CreateMenu(PartySelectList *psl) {
         MsgBGPrinter_CreateMenuItemsFromTable(sPartySelectRows, NELEMS(sPartySelectRows), psl->msgData, psl->heapId);
 
     psl->list =
-        MsgBGPrinter_CreateMenuFuncCallback(psl->msgBGSys, &sPartySelectRequest, options, 0, 0,
+        MsgBGPrinter_CreateMenuFuncCallback(psl->messageBGSystem, &sPartySelectRequest, options, 0, 0,
                                             PartySelectList_CursorCallback, PartySelectList_RowColorCallback, psl);
 }
 
@@ -513,7 +513,7 @@ static void PartySelectList_RowColorCallback(BmpMenuList *list, s32 value, u8 y)
 }
 
 static void PartySelectList_CreateMessageWindow(PartySelectList *psl) {
-    psl->infoWin = MsgBGPrinter_CreateBottomSysWin(psl->msgBGSys, psl->msgData);
+    psl->infoWin = MsgBGPrinter_CreateBottomSysWin(psl->messageBGSystem, psl->msgData);
 }
 
 static void PartySelectList_FreeMessageWindow(PartySelectList *psl) {
@@ -530,7 +530,7 @@ static BOOL PartySelectList_IsMessageDone(PartySelectList *psl) {
 
 static void PartySelectList_CreatePreviewWindow(PartySelectList *psl) {
     if (psl->moneyWin == NULL) {
-        psl->moneyWin = FieldMsgBG_CreateMoneyWin(psl->msgBGSys, psl->msgData, 1, 2, 30, 6);
+        psl->moneyWin = FieldMsgBG_CreateMoneyWin(psl->messageBGSystem, psl->msgData, 1, 2, 30, 6);
     }
 }
 

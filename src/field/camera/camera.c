@@ -41,7 +41,7 @@ static void FieldCameraDelay_Update(FieldCameraDelay *delay, const VecFx32 *targ
 static void FieldCameraDelay_Disable(FieldCameraDelay *delay);
 static void FieldCamera_FreeDelayManager(FieldCamera *camera);
 static void FieldCamera_ApplyDelay(FieldCamera *camera);
-static void FieldCamera_CallTransformCalcFunc(FieldCamera *camera, u16 heldKeys);
+static void FieldCamera_CallTransformCalculationFunction(FieldCamera *camera, u16 heldKeys);
 static void FieldCameraApply_SetInitTgtBase(FieldCamera *camera);
 static BOOL FieldCameraApply_SetInitEyeBase(FieldCamera *camera);
 static void FieldCameraApply_MakeEyeByTarget(FieldCamera *camera);
@@ -52,7 +52,7 @@ static void FieldCameraBoundary_LoadFile(FieldCamera *camera, const u32 *file);
 static void FieldCamera_UpdateViewAngles(FieldCamera *camera, const VecFx32 *target, const VecFx32 *eye);
 static void FieldCamera_RefineDerivedAngles(const VecFx32 *dir, u16 yaw, u16 pitch, u16 *outYaw, u16 *outPitch);
 static void FieldCamera_CoordsDerive_(const VecFx32 *vec, u16 *pitch, u16 *yaw, fx32 *zoom);
-static void FieldCamera_CoordsSetFromDir(FieldCamera *camera, const VecFx32 *vec);
+static void FieldCamera_CoordsSetFromDirection(FieldCamera *camera, const VecFx32 *vec);
 static BOOL FieldCameraBoundary_RestrictRect(const FieldCameraBoundary *bound, const VecFx32 *in, VecFx32 *out);
 static BOOL FieldCameraBoundary_RestrictCircle(const FieldCameraBoundary *bound, const VecFx32 *in, VecFx32 *out);
 // The side of a rectangle that a point inside it is pushed out through
@@ -134,7 +134,7 @@ FieldCamera *FieldCamera_Create(u32 cameraIndex, u32 transformType, G3DCamera *g
     camera->boundaryId = 0xffff;
     FieldCamera_CoordsLoadDefaults(camera, target);
     FieldCameraDelay_Create(7, 6, 2, heapId, camera);
-    camera->calcFunc = NULL;
+    camera->calculationFunction = NULL;
     return camera;
 }
 
@@ -145,11 +145,11 @@ void FieldCamera_Free(FieldCamera *camera) {
     GFL_HeapFree(camera);
 }
 
-void FieldCamera_CalcTransform(FieldCamera *camera, u16 heldKeys) {
-    if (camera->calcFunc != NULL) {
-        camera->calcFunc(camera, camera->ev.calcArg);
+void FieldCamera_CalculationTransform(FieldCamera *camera, u16 heldKeys) {
+    if (camera->calculationFunction != NULL) {
+        camera->calculationFunction(camera, camera->ev.calculationArg);
     }
-    FieldCamera_CallTransformCalcFunc(camera, heldKeys);
+    FieldCamera_CallTransformCalculationFunction(camera, heldKeys);
 }
 
 void FieldCamera_SetTransformType(FieldCamera *camera, u32 type) {
@@ -320,7 +320,7 @@ static void FieldCameraApply_FinishLookAtMatrix(FieldCamera *camera) {
     FieldCamera_UpdateViewAngles(camera, &target, &camera->eyeActual);
 }
 
-static void FieldCamera_CallTransformCalcFunc(FieldCamera *camera, u16 heldKeys) {
+static void FieldCamera_CallTransformCalculationFunction(FieldCamera *camera, u16 heldKeys) {
     FIELD_CAMERA_TRANSFORM_FUNCS[camera->transformType](camera, heldKeys);
 }
 
@@ -374,7 +374,7 @@ static void FieldCamera_CoordsDerive_(const VecFx32 *vec, u16 *pitch, u16 *yaw, 
     *zoom = mag;
 }
 
-static void FieldCamera_CoordsSetFromDir(FieldCamera *camera, const VecFx32 *vec) {
+static void FieldCamera_CoordsSetFromDirection(FieldCamera *camera, const VecFx32 *vec) {
     fx32 zoom;
     u16 angles[2];
     FieldCamera_CoordsDerive_(vec, &angles[1], &angles[0], &zoom);
@@ -390,7 +390,7 @@ static void FieldCameraTransform_TARGET_REL_ConvertTo(FieldCamera *camera) {
         camera->pitch += 0x8000;
     } else {
         VEC_Subtract(&camera->eye, &camera->targetActual, &dir);
-        FieldCamera_CoordsSetFromDir(camera, &dir);
+        FieldCamera_CoordsSetFromDirection(camera, &dir);
     }
 }
 
@@ -401,7 +401,7 @@ static void FieldCameraTransform_CAMERA_REL_ConvertTo(FieldCamera *camera) {
         camera->pitch += 0x8000;
     } else {
         VEC_Subtract(&camera->target, &camera->eyeActual, &dir);
-        FieldCamera_CoordsSetFromDir(camera, &dir);
+        FieldCamera_CoordsSetFromDirection(camera, &dir);
     }
 }
 

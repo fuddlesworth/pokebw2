@@ -27,10 +27,10 @@ enum {
 // What an encounter knows of the player's lead Pokémon and how it rolls the wild ones
 typedef struct {
     GameData *gameData;
-    EncountSave *encountSave;
+    EncountSave *encounterSave;
     int encType;
     u32 mode;
-    u32 slotFuncIndex;
+    u32 slotFunctionIndex;
     u8 slotCount;
     u8 pokeCount;
     u16 leadSpecies;
@@ -58,7 +58,7 @@ typedef struct {
     u32 staticAbility : 1;
     u32 higherLevel : 1;
     u32 repelsWeaker : 1;
-} EncountManager;
+} EncounterManager;
 
 // A swarm: its zone, species and form, and level range
 typedef struct {
@@ -98,17 +98,17 @@ enum {
     WILD_SEX_FEMALE,
 };
 
-void CreateEncountManager(EncountManager *manager, GameData *gameData, int encType, u32 mode, u16 weather);
-u32 FieldEncount_CalcEncountRate(EncountManager *manager, GameData *gameData, u32 rate);
-int FieldEncount_GenWilds(EncData *encData, EncountManager *manager, u16 zoneId, WildPkmParam *params);
-RoamingPkm *FieldEncount_RndCheckRoaming(EncountManager *manager, u32 zoneId);
-// What FieldEncount_RndCheckNPoke returns when none of N's Pokémon appears
-#define N_POKE_NONE 0xff
+void CreateEncounterManager(EncounterManager *manager, GameData *gameData, int encType, u32 mode, u16 weather);
+u32 FieldEncounter_CalculationEncounterRate(EncounterManager *manager, GameData *gameData, u32 rate);
+int FieldEncounter_GenWilds(EncData *encounterData, EncounterManager *manager, u16 zoneId, WildPkmParam *params);
+RoamingPkm *FieldEncounter_RndCheckRoaming(EncounterManager *manager, u32 zoneId);
+// What FieldEncounter_RndCheckNPokemon returns when none of N's Pokémon appears
+#define N_POKEMON_NONE 0xff
 
-u8 FieldEncount_RndCheckNPoke(EncountManager *manager, u32 zoneId);
-void FieldEncount_CreateWildPkm(PartyPkm *pkm, const EncountManager *manager, WildPkmParam *param);
-void FieldEncount_GenRoamingPkm(PartyPkm *pkm, const EncountManager *manager, const RoamingPkm *roamingPkm);
-void makeNPokeFromData(PartyPkm *pkm, u8 index);
+u8 FieldEncounter_RndCheckNPokemon(EncounterManager *manager, u32 zoneId);
+void FieldEncounter_CreateWildPkm(PartyPkm *pkm, const EncounterManager *manager, WildPkmParam *param);
+void FieldEncounter_GenRoamingPkm(PartyPkm *pkm, const EncounterManager *manager, const RoamingPkm *roamingPkm);
+void makeNPokemonFromData(PartyPkm *pkm, u8 index);
 const SwarmData *getSwarmDataPtr(GameData *gameData);
 
 #endif // POKEBW2_FIELD_ENCOUNTER_ENCOUNTER_POKEMON_SET_H

@@ -18,7 +18,7 @@ struct TrialHouseWork {
     PokeParty *party;
     u32 battleType;
     u32 selectionFlag;
-    // The battle's statistics, which TrialHouseCalcPointScore scores
+    // The battle's statistics, which TrialHouseCalculationPointScore scores
     u16 stats[12];
     BattleExaminationSave *saveBuffer;
     u32 initState;
@@ -43,7 +43,7 @@ struct TrialHouseEffectEvent {
 
 extern const char data_ov033_0217c630[];
 
-struct TrialHouseWork *CreateTrialHouseWk(GameSystem *gsys);
+struct TrialHouseWork *CreateTrialHouseWork(GameSystem *gsys);
 void TrialHouse_LoadDeliveryState(GameSystem *gsys, struct TrialHouseWork *work);
 void TrialHouseWorkDelete(void *unused, struct TrialHouseWork **work);
 void TrialHouse_SetBattleMode(TrialHouseWork *work, u32 mode);
@@ -53,12 +53,12 @@ void TrialHouse_BuildTrainerFromMode(TrialHouseWork *work, u32 trainerIndex);
 void TrialHouse_LoadDeliveredTrainer(GameSystem *gsys, TrialHouseWork *work, u32 trainerIndex);
 u32 TrialHouse_GetTrainerObjCode(TrialHouseWork *work);
 // The Trainer's message in a balloon over the actor
-GameEvent *TrialHouse_CreateTrainerMsgEvent(GameSystem *gsys, TrialHouseWork *work, u32 index, u32 actorId);
+GameEvent *TrialHouse_CreateTrainerMessageEvent(GameSystem *gsys, TrialHouseWork *work, u32 index, u32 actorId);
 GameEvent *TrialHouse_CreateDeliveryTask(GameSystem *gsys, TrialHouseWork *work, u16 *result);
 GameEventReturnCode TrialHouse_DeliveryTaskMain(GameEvent *event, u32 *state, void *data);
 u8 TrialHouse_IsDeliveryIdReceived(TrialHouseSave *save, u32 index);
 void TrialHouse_MarkDeliveryIdReceived(TrialHouseSave *save, u32 index);
-void TrialHouseCalcPointScore(GameSystem *gsys, TrialHouseWork *work, u16 *rankOut, u16 *pointsOut);
+void TrialHouseCalculationPointScore(GameSystem *gsys, TrialHouseWork *work, u16 *rankOut, u16 *pointsOut);
 u32 TrialHouse_GetDeliveryState(GameSystem *gsys, TrialHouseWork *work);
 GameEvent *TrialHouse_CreateSaveTask(GameSystem *gsys, TrialHouseWork *work, u32 mode);
 u32 TrialHouse_GetRecordSlotsState(GameSystem *gsys);
@@ -69,7 +69,7 @@ GameEventReturnCode TrialHouse_SaveTaskMain(GameEvent *event, u32 *state, void *
 // Pokémon were picked
 GameEvent *CallTrialHouseTeamSelect(GameSystem *gsys, TrialHouseWork *work, u32 mode, BOOL battleBox, u16 *result);
 GameEvent *CallTrialHouseBattle(GameSystem *gsys, TrialHouseWork *work);
-void SyncTrialHouseWkStatsFromBattle(TrialHouseWork *work, BtlSetup *setup);
+void SyncTrialHouseWorkStatsFromBattle(TrialHouseWork *work, BtlSetup *setup);
 // Overlay 313's results screen
 GameEvent *CallTrialHouseResults(GameSystem *gsys, u32 downloaded, u32 playJingle);
 

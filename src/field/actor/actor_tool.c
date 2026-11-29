@@ -35,42 +35,42 @@ static const s32 DIRECTION_VEC_X[4] = { 0, 0, -1, 1 };
 
 static const s32 DIRECTION_VEC_Z[4] = { -1, 1, 0, 0 };
 
-static const u32 INV_DIR_TABLE[4] = { DIR_DOWN, DIR_UP, DIR_RIGHT, DIR_LEFT };
+static const u32 INV_DIRECTION_TABLE[4] = { DIR_DOWN, DIR_UP, DIR_RIGHT, DIR_LEFT };
 
 // The quarter turn of each sixteenth of a turn, and each direction turned by a number of quarters, for
 // RotateDirByAngle
 static const u8 ANGLE_SECTOR_QUARTERS[16] = { 0, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3, 3, 3, 3, 3, 0 };
 
-static const u8 ROTATED_DIR_TABLE[4][4] = {
+static const u8 ROTATED_DIRECTION_TABLE[4][4] = {
     { 0, 1, 2, 3 },
     { 3, 2, 0, 1 },
     { 1, 0, 3, 2 },
     { 2, 3, 1, 0 },
 };
 
-void FldAct_InitMoveProcGrid(FieldActor *actor) {
-    FldAct_CallMoveInitProc(actor);
+void FieldActor_InitMoveProcGrid(FieldActor *actor) {
+    FieldActor_CallMoveInitProc(actor);
     FieldActorMovecode_InitEventTypeProcThunk(actor);
     SetActorFlag(actor, 2);
 }
 
-void FldAct_UpdateMoveProcGrid(FieldActor *actor) {
-    if (CheckActorMMSysFlag(actor, 2) == 0) {
-        FldAct_RecalcHeightIfError(actor);
-        FldAct_CacheTerrainIfError(actor);
-        FldAct_ProcPendingMoveStart(actor);
+void FieldActor_UpdateMoveProcGrid(FieldActor *actor) {
+    if (CheckActorMMSystemFlag(actor, 2) == 0) {
+        FieldActor_RecalcHeightIfError(actor);
+        FieldActor_CacheTerrainIfError(actor);
+        FieldActor_ProcPendingMoveStart(actor);
         if (CheckActorMovementFlag(actor, 0x200)) {
-            FieldAcmdTCB_RunCmds(actor);
-        } else if (IsActorMovementDisabled(actor) == FALSE && FldAct_CanRunMoveProc(actor) == TRUE &&
+            FieldActionCommandTCB_RunCmds(actor);
+        } else if (IsActorMovementDisabled(actor) == FALSE && FieldActor_CanRunMoveProc(actor) == TRUE &&
                    FieldActorMovecode_UpdateEventTypeProc(actor) == FALSE) {
-            FldAct_CallMoveProc(actor);
+            FieldActor_CallMoveProc(actor);
         }
-        FldAct_ProcMoveStartEffects(actor);
-        FldAct_ProcMoveEndEffects(actor);
+        FieldActor_ProcMoveStartEffects(actor);
+        FieldActor_ProcMoveEndEffects(actor);
     }
 }
 
-BOOL FldAct_CanRunMoveProc(FieldActor *actor) {
+BOOL FieldActor_CanRunMoveProc(FieldActor *actor) {
     u32 flags;
 
     if (IsActorFlag16(actor) == FALSE) {
@@ -81,37 +81,37 @@ BOOL FldAct_CanRunMoveProc(FieldActor *actor) {
             return TRUE;
         }
         flags = GetActorMovementFlags(actor);
-        if ((flags & 0x1000) && FldAct_IsHeightCalcDisabled(actor) == FALSE) {
+        if ((flags & 0x1000) && FieldActor_IsHeightCalculationDisabled(actor) == FALSE) {
             return FALSE;
         }
-        if ((flags & 0x800) && FldAct_IsMapAttrDisabled(actor) == FALSE) {
+        if ((flags & 0x800) && FieldActor_IsMapAttributeDisabled(actor) == FALSE) {
             return FALSE;
         }
     }
     return TRUE;
 }
 
-void FldAct_RecalcHeightIfError(FieldActor *actor) {
+void FieldActor_RecalcHeightIfError(FieldActor *actor) {
     if (CheckActorMovementFlag(actor, 0x1000)) {
         CheckRecalcActorY(actor);
     }
 }
 
-void FldAct_CacheTerrainIfError(FieldActor *actor) {
-    if (CheckActorMovementFlag(actor, 0x800) && FldAct_CacheTerrainInfo(actor) == TRUE) {
-        FldAct_SetMoveStart(actor);
+void FieldActor_CacheTerrainIfError(FieldActor *actor) {
+    if (CheckActorMovementFlag(actor, 0x800) && FieldActor_CacheTerrainInfo(actor) == TRUE) {
+        FieldActor_SetMoveStart(actor);
     }
 }
 
-void FldAct_ProcPendingMoveStart(FieldActor *actor) {
+void FieldActor_ProcPendingMoveStart(FieldActor *actor) {
     if (CheckActorMovementFlag(actor, 0x20)) {
-        FldAct_StopAcmdWalkCodes(actor);
+        FieldActor_StopActionCommandWalkCodes(actor);
         ActorTerrainEffect_ApplyOnSet(actor);
     }
     ClearActorMovementFlag(actor, 0xa0);
 }
 
-void FldAct_ProcMoveStartEffects(FieldActor *actor) {
+void FieldActor_ProcMoveStartEffects(FieldActor *actor) {
     if (CheckActorMovementFlag(actor, 0x80)) {
         ActorTerrainEffect_ApplyJumpStart(actor);
     } else if (CheckActorMovementFlag(actor, 0x20)) {
@@ -120,7 +120,7 @@ void FldAct_ProcMoveStartEffects(FieldActor *actor) {
     ClearActorMovementFlag(actor, 0xa0);
 }
 
-void FldAct_ProcMoveEndEffects(FieldActor *actor) {
+void FieldActor_ProcMoveEndEffects(FieldActor *actor) {
     if (CheckActorMovementFlag(actor, 0x100)) {
         ActorTerrainEffect_ApplyJumpEnd(actor);
     } else if (CheckActorMovementFlag(actor, 0x40)) {
@@ -142,15 +142,15 @@ void ActorTerrainEffect_InitParam(FieldActor *actor, ActorTerrainEffectParam *pa
         param->tileFlagsOrigY = GetTileFlags(param->tileTypeOrigY);
     }
     param->config = GetActorMdlInfo(actor);
-    param->effects = Field_GetFieldEffects(GetMMSysField(GetActorMModelSystem(actor)));
+    param->effects = Field_GetFieldEffects(GetMMSystemField(GetActorMModelSystem(actor)));
     param->season = FieldEffects_GetSeason(param->effects);
 }
 
 void ActorTerrainEffect_ApplyOnSet(FieldActor *actor) {
     ActorTerrainEffectParam param;
 
-    FldAct_CacheTerrainInfo(actor);
-    if (CheckActorMovementFlag(actor, 0x800) == 0 && FldAct_IsDrawReady(actor) == TRUE) {
+    FieldActor_CacheTerrainInfo(actor);
+    if (CheckActorMovementFlag(actor, 0x800) == 0 && FieldActor_IsDrawReady(actor) == TRUE) {
         ActorTerrainEffect_InitParam(actor, &param);
         ActorTerrainEffect_GrassStill(actor, &param);
         ActorTerrainEffect_Splash(actor, &param);
@@ -164,8 +164,8 @@ void ActorTerrainEffect_ApplyOnSet(FieldActor *actor) {
 void ActorTerrainEffect_ApplyAll(FieldActor *actor) {
     ActorTerrainEffectParam param;
 
-    FldAct_CacheTerrainInfo(actor);
-    if (CheckActorMovementFlag(actor, 0x800) == 0 && FldAct_IsDrawReady(actor) == TRUE) {
+    FieldActor_CacheTerrainInfo(actor);
+    if (CheckActorMovementFlag(actor, 0x800) == 0 && FieldActor_IsDrawReady(actor) == TRUE) {
         ActorTerrainEffect_InitParam(actor, &param);
         ActorTerrainEffect_TallGrass(actor, &param);
         ActorTerrainEffect_Footmark(actor, &param);
@@ -182,8 +182,8 @@ void ActorTerrainEffect_ApplyAll(FieldActor *actor) {
 void ActorTerrainEffect_ApplyJumpStart(FieldActor *actor) {
     ActorTerrainEffectParam param;
 
-    FldAct_CacheTerrainInfo(actor);
-    if (CheckActorMovementFlag(actor, 0x800) == 0 && FldAct_IsDrawReady(actor) == TRUE) {
+    FieldActor_CacheTerrainInfo(actor);
+    if (CheckActorMovementFlag(actor, 0x800) == 0 && FieldActor_IsDrawReady(actor) == TRUE) {
         ActorTerrainEffect_InitParam(actor, &param);
         ActorTerrainEffect_AddShadow(actor, &param);
         ActorTerrainEffect_Reflection(actor, &param);
@@ -196,8 +196,8 @@ void ActorTerrainEffect_ApplyJumpStart(FieldActor *actor) {
 void ActorTerrainEffect_ApplyMoveEnd(FieldActor *actor) {
     ActorTerrainEffectParam param;
 
-    FldAct_CacheTerrainInfo(actor);
-    if (CheckActorMovementFlag(actor, 0x800) == 0 && FldAct_IsDrawReady(actor) == TRUE) {
+    FieldActor_CacheTerrainInfo(actor);
+    if (CheckActorMovementFlag(actor, 0x800) == 0 && FieldActor_IsDrawReady(actor) == TRUE) {
         ActorTerrainEffect_InitParam(actor, &param);
         ActorTerrainEffect_DeepSand(actor, &param);
         ActorTerrainEffect_TallGrassUp(actor, &param);
@@ -213,8 +213,8 @@ void ActorTerrainEffect_ApplyMoveEnd(FieldActor *actor) {
 void ActorTerrainEffect_ApplyJumpEnd(FieldActor *actor) {
     ActorTerrainEffectParam param;
 
-    FldAct_CacheTerrainInfo(actor);
-    if (CheckActorMovementFlag(actor, 0x800) == 0 && FldAct_IsDrawReady(actor) == TRUE) {
+    FieldActor_CacheTerrainInfo(actor);
+    if (CheckActorMovementFlag(actor, 0x800) == 0 && FieldActor_IsDrawReady(actor) == TRUE) {
         ActorTerrainEffect_InitParam(actor, &param);
         ActorTerrainEffect_DeepSand(actor, &param);
         ActorTerrainEffect_Ripple(actor, &param);
@@ -229,13 +229,13 @@ void ActorTerrainEffect_ApplyJumpEnd(FieldActor *actor) {
 }
 
 void ActorTerrainEffect_DeepSand(FieldActor *actor, ActorTerrainEffectParam *param) {
-    if (FldAct_CheckStatusBitAttrOffsetOff(actor) == FALSE && MapTile_IsDeepSand(param->tileClass)) {
+    if (FieldActor_CheckStatusBitAttributeOffsetOff(actor) == FALSE && MapTile_IsDeepSand(param->tileClass)) {
         // How far an actor sinks into deep sand
         VecFx32 offset = { 0, -FX32_CONST(7), 0 };
-        FldAct_SetAttrDrawOffset(actor, &offset);
+        FieldActor_SetAttributeDrawOffset(actor, &offset);
     } else {
         VecFx32 offset = { 0, 0, 0 };
-        FldAct_SetAttrDrawOffset(actor, &offset);
+        FieldActor_SetAttributeDrawOffset(actor, &offset);
     }
 }
 
@@ -255,11 +255,11 @@ u32 ActorTerrainEffect_GetGrassKind(u32 tileClass, u8 season) {
         if (season == SEASON_WINTER) {
             kind = 4;
         }
-    } else if (MapTile_IsNormalTallGrassDoubleBtl(tileClass)) {
+    } else if (MapTile_IsNormalTallGrassDoubleBattle(tileClass)) {
         kind = 1;
-    } else if (MapTile_IsReallyTallGrassSingleBtl(tileClass)) {
+    } else if (MapTile_IsReallyTallGrassSingleBattle(tileClass)) {
         kind = 2;
-    } else if (MapTile_IsReallyTallGrassDoubleBtl(tileClass)) {
+    } else if (MapTile_IsReallyTallGrassDoubleBattle(tileClass)) {
         kind = 3;
     }
     return kind;
@@ -276,7 +276,7 @@ void ActorTerrainEffect_TallGrass(FieldActor *actor, ActorTerrainEffectParam *pa
     u32 kind;
 
     if (param->tileFlags & 0x20) {
-        dir = GetActorMotionDir(actor);
+        dir = GetActorMotionDirection(actor);
         kind = ActorTerrainEffect_GetGrassKind(param->tileClass, param->season);
         if (dir != DIR_UP) {
             GrassTask_Start(param->effects, actor, TRUE, kind);
@@ -289,7 +289,7 @@ void ActorTerrainEffect_TallGrassUp(FieldActor *actor, ActorTerrainEffectParam *
     u32 kind;
 
     if (param->tileFlags & 0x20) {
-        dir = GetActorMotionDir(actor);
+        dir = GetActorMotionDirection(actor);
         kind = ActorTerrainEffect_GetGrassKind(param->tileClass, param->season);
         if (dir == DIR_UP) {
             GrassTask_Start(param->effects, actor, TRUE, kind);
@@ -344,40 +344,41 @@ void ActorTerrainEffect_Footmark(FieldActor *actor, ActorTerrainEffectParam *par
 
 void ActorTerrainEffect_FallenLeaves(FieldActor *actor, ActorTerrainEffectParam *param) {
     if (MapTile_IsFallenLeaves(param->tileClassOrigY) == TRUE) {
-        FldeffLeaves_Start(param->effects, actor);
+        FieldEffectLeaves_Start(param->effects, actor);
     }
 }
 
 void ActorTerrainEffect_Splash(FieldActor *actor, ActorTerrainEffectParam *param) {
     if (MapTile_IsSplashWater(param->tileClass) == TRUE) {
-        if (FldAct_IsSplashed(actor) == FALSE) {
-            FldeffSplash_AddModel(param->effects, actor);
-            FldAct_SetSplashed(actor, TRUE);
+        if (FieldActor_IsSplashed(actor) == FALSE) {
+            FieldEffectSplash_AddModel(param->effects, actor);
+            FieldActor_SetSplashed(actor, TRUE);
         }
     } else {
-        FldAct_SetSplashed(actor, FALSE);
+        FieldActor_SetSplashed(actor, FALSE);
     }
 }
 
 void ActorTerrainEffect_SplashOrSwamp(FieldActor *actor, ActorTerrainEffectParam *param) {
     if (MapTile_IsSplashWater(param->tileClass) == TRUE) {
-        if (FldAct_IsSplashed(actor) == FALSE) {
-            FldeffSplash_AddModel(param->effects, actor);
-            FldAct_SetSplashed(actor, TRUE);
+        if (FieldActor_IsSplashed(actor) == FALSE) {
+            FieldEffectSplash_AddModel(param->effects, actor);
+            FieldActor_SetSplashed(actor, TRUE);
         }
     } else if (MapTile_IsSwamp(param->tileClass) == TRUE) {
-        FldeffRipple_Start(param->effects, actor, 1, 0);
+        FieldEffectRipple_Start(param->effects, actor, 1, 0);
     } else {
-        FldAct_SetSplashed(actor, FALSE);
+        FieldActor_SetSplashed(actor, FALSE);
     }
 }
 
 void ActorTerrainEffect_ClearSplash(FieldActor *actor, ActorTerrainEffectParam *param) {
-    FldAct_SetSplashed(actor, FALSE);
+    FieldActor_SetSplashed(actor, FALSE);
 }
 
 BOOL ActorTerrainEffect_IsShadowEnabled(FieldActor *actor, ActorTerrainEffectParam *param) {
-    if (FldActSys_AreShadowsEnabled(GetActorMModelSystem(actor)) == FALSE || param->config->enableShadow == FALSE) {
+    if (FieldActorSystem_AreShadowsEnabled(GetActorMModelSystem(actor)) == FALSE ||
+        param->config->enableShadow == FALSE) {
         return FALSE;
     }
     return TRUE;
@@ -396,7 +397,7 @@ BOOL ActorTerrainEffect_IsShadowTile(ActorTerrainEffectParam *param) {
 void ActorTerrainEffect_AddShadow(FieldActor *actor, ActorTerrainEffectParam *param) {
     if (ActorTerrainEffect_IsShadowEnabled(actor, param) == TRUE && ActorTerrainEffect_IsShadowTile(param) == TRUE &&
         CheckActorMovementFlag(actor, 0x4000) == 0) {
-        FldeffShadow_Start(actor, param->effects);
+        FieldEffectShadow_Start(actor, param->effects);
         SetActorMovementFlag(actor, 0x4000);
     }
 }
@@ -412,20 +413,20 @@ void ActorTerrainEffect_UpdateShadowVisible(FieldActor *actor, ActorTerrainEffec
 }
 
 void ActorTerrainEffect_LandingDust(FieldActor *actor, ActorTerrainEffectParam *param) {
-    if (!(param->tileFlags & 2) && FldAct_IsLandingDustDisabled(actor) == FALSE) {
-        FldeffDust_Start(actor, param->effects);
+    if (!(param->tileFlags & 2) && FieldActor_IsLandingDustDisabled(actor) == FALSE) {
+        FieldEffectDust_Start(actor, param->effects);
     }
 }
 
 void ActorTerrainEffect_RippleOrigY(FieldActor *actor, ActorTerrainEffectParam *param) {
     if (MapTile_IsRippleWater(param->tileClassOrigY) == TRUE) {
-        FldeffRipple_Start(param->effects, actor, 0, 1);
+        FieldEffectRipple_Start(param->effects, actor, 0, 1);
     }
 }
 
 void ActorTerrainEffect_Ripple(FieldActor *actor, ActorTerrainEffectParam *param) {
     if (MapTile_IsRippleWater(param->tileClass) == TRUE) {
-        FldeffRipple_Start(param->effects, actor, 0, 0);
+        FieldEffectRipple_Start(param->effects, actor, 0, 0);
     }
 }
 
@@ -436,12 +437,12 @@ void ActorTerrainEffect_Reflection(FieldActor *actor, ActorTerrainEffectParam *p
     u32 kind;
     MMSys *system;
 
-    if (param->config->enableReflections && FldAct_CheckReflectingFlag(actor) == FALSE) {
+    if (param->config->enableReflections && FieldActor_CheckReflectingFlag(actor) == FALSE) {
         tileType = TILE_TYPE_NONE;
         if (param->tileFlags & 0x40) {
             tileType = param->tileType;
         } else {
-            nextTileType = FldAct_GetTileTypeInDir(actor, DIR_DOWN);
+            nextTileType = FieldActor_GetTileTypeInDirection(actor, DIR_DOWN);
             if (GetTileFlags(nextTileType) & 0x40) {
                 tileType = nextTileType;
             }
@@ -454,7 +455,7 @@ void ActorTerrainEffect_Reflection(FieldActor *actor, ActorTerrainEffectParam *p
                 kind = 2;
             }
             ReflectTask_SetActor(system, actor, param->effects, kind);
-            FldAct_SetReflectingFlag(actor, TRUE);
+            FieldActor_SetReflectingFlag(actor, TRUE);
         }
     }
 }
@@ -462,12 +463,12 @@ void ActorTerrainEffect_Reflection(FieldActor *actor, ActorTerrainEffectParam *p
 void ActorTerrainEffect_UpdateReflection(FieldActor *actor, ActorTerrainEffectParam *param) {
     u32 tileType;
 
-    if (param->config->enableReflections && FldAct_CheckReflectingFlag(actor)) {
-        tileType = FldAct_GetTileTypeInDir(actor, DIR_DOWN);
+    if (param->config->enableReflections && FieldActor_CheckReflectingFlag(actor)) {
+        tileType = FieldActor_GetTileTypeInDirection(actor, DIR_DOWN);
         if (tileType == TILE_TYPE_NONE) {
-            FldAct_SetReflectingFlag(actor, FALSE);
+            FieldActor_SetReflectingFlag(actor, FALSE);
         } else if (!(GetTileFlags(tileType) & 0x40)) {
-            FldAct_SetReflectingFlag(actor, FALSE);
+            FieldActor_SetReflectingFlag(actor, FALSE);
         }
     }
 }
@@ -483,9 +484,9 @@ void ActorTerrainEffect_None(FieldActor *actor, ActorTerrainEffectParam *param) 
 
 void ActorTerrainEffect_Shadow(FieldActor *actor, ActorTerrainEffectParam *param) {
     if (param->tileFlags & 0x100) {
-        FldAct_SetShadowGroup(actor, 1);
+        FieldActor_SetShadowGroup(actor, 1);
     } else {
-        FldAct_SetShadowGroup(actor, 0);
+        FieldActor_SetShadowGroup(actor, 0);
     }
 }
 
@@ -499,7 +500,7 @@ u32 ActorRouteCollCheckCore(FieldActor *actor, const VecFx32 *position, s16 x, s
     newPosition.x = (x << 16) + 0x8000;
     newPosition.y = position->y;
     newPosition.z = (z << 16) + 0x8000;
-    if (IsGPosOutsideActorWalkArea(actor, x, z) == TRUE) {
+    if (IsGPositionOutsideActorWalkArea(actor, x, z) == TRUE) {
         result |= 1;
     }
     if (CheckBlockedCollPathToPosition(actor, dir, newPosition) == TRUE) {
@@ -517,10 +518,10 @@ u32 ActorRouteCollCheckCore(FieldActor *actor, const VecFx32 *position, s16 x, s
     } else {
         result |= 8;
     }
-    if (CheckActorNewPosOtherActorCollision(actor, x, y, z) == TRUE) {
+    if (CheckActorNewPositionOtherActorCollision(actor, x, y, z) == TRUE) {
         result |= 4;
     }
-    if (FieldG3DMapper_IsPosOutOfBounds(GetMMSysG3DMapper(GetActorMModelSystem(actor)), &newPosition) == TRUE) {
+    if (FieldG3DMapper_IsPositionOutOfBounds(GetMMSystemG3DMapper(GetActorMModelSystem(actor)), &newPosition) == TRUE) {
         result |= 0x10;
     }
     return result;
@@ -533,9 +534,9 @@ u32 ActorRouteCollCheck(FieldActor *actor, s16 x, s16 y, s16 z, u16 dir) {
     return ActorRouteCollCheckCore(actor, &position, x, y, z, dir);
 }
 
-u32 ActorRouteCollCheckOneTileInDir(FieldActor *actor, u16 dir) {
+u32 ActorRouteCollCheckOneTileInDirection(FieldActor *actor, u16 dir) {
     s16 x = GetGPosX(actor) + GetDirectionVectorCompX(dir);
-    s16 y = FldAct_GetGPosY(actor);
+    s16 y = FieldActor_GetGPositionY(actor);
     s16 z = GetGPosZ(actor) + GetDirectionVectorCompZ(dir);
 
     return ActorRouteCollCheck(actor, x, y, z, dir);
@@ -547,7 +548,8 @@ static inline s16 GetCollExtent(u8 size) {
 }
 
 // Whether an area of the grid overlaps an actor's collision at a position
-static inline BOOL CheckAreaOverActor(FieldActor *actor, const GPosXYZ *pos, s16 minX, s16 maxX, s16 minZ, s16 maxZ) {
+static inline BOOL CheckAreaOverActor(FieldActor *actor, const GPositionXYZ *pos, s16 minX, s16 maxX, s16 minZ,
+                                      s16 maxZ) {
     s16 extent = GetCollExtent(actor->collisionWidth);
 
     if (minX > pos->x + extent || maxX < pos->x) {
@@ -560,7 +562,7 @@ static inline BOOL CheckAreaOverActor(FieldActor *actor, const GPosXYZ *pos, s16
     return TRUE;
 }
 
-BOOL CheckActorNewPosOtherActorCollision(const FieldActor *actor, s16 x, s16 y, s16 z) {
+BOOL CheckActorNewPositionOtherActorCollision(const FieldActor *actor, s16 x, s16 y, s16 z) {
     const MMSys *system = actor->actorSystem;
     u32 ignoreFlags;
     s16 maxX;
@@ -592,7 +594,7 @@ BOOL CheckActorNewPosOtherActorCollision(const FieldActor *actor, s16 x, s16 y, 
     return FALSE;
 }
 
-BOOL CheckActorVolumeOverGPos(FieldActor *actor, s16 x, s16 z, BOOL checkInit) {
+BOOL CheckActorVolumeOverGPosition(FieldActor *actor, s16 x, s16 z, BOOL checkInit) {
     if (CheckAreaOverActor(actor, &actor->gPos, x, x, z, z)) {
         return TRUE;
     }
@@ -602,13 +604,13 @@ BOOL CheckActorVolumeOverGPos(FieldActor *actor, s16 x, s16 z, BOOL checkInit) {
     return FALSE;
 }
 
-BOOL IsGPosOutsideActorWalkArea(FieldActor *actor, s16 x, s16 z) {
+BOOL IsGPositionOutsideActorWalkArea(FieldActor *actor, s16 x, s16 z) {
     s16 center;
     s16 range;
     s16 min;
     s16 max;
 
-    center = GetActorDefaultGPosX(actor);
+    center = GetActorDefaultGPositionX(actor);
     range = GetActorWalkAreaW(actor);
     if (range != -1) {
         max = center + range;
@@ -617,7 +619,7 @@ BOOL IsGPosOutsideActorWalkArea(FieldActor *actor, s16 x, s16 z) {
             return TRUE;
         }
     }
-    center = GetActorDefaultGPosZ(actor);
+    center = GetActorDefaultGPositionZ(actor);
     range = GetActorWalkAreaH(actor);
     if (range != -1) {
         max = center + range;
@@ -641,14 +643,14 @@ BOOL CheckBlockedCollPathToPosition(FieldActor *actor, u16 dir, VecFx32 position
     VecFx32 rowPosition;
     VecFx32 tilePosition;
 
-    if (FldAct_IsMapAttrDisabled(actor) == FALSE) {
+    if (FieldActor_IsMapAttributeDisabled(actor) == FALSE) {
         found = FALSE;
         width = GetActorCollWidth(actor);
         height = GetActorCollHeight(actor);
         rowPosition = position;
         for (j = 0; j < height; j++, rowPosition.z -= FX32_CONST(16)) {
             for (i = 0, tilePosition = rowPosition; i < width; i++, tilePosition.x += FX32_CONST(16)) {
-                if (GetTileTypeAtPosByActor(actor, &tilePosition, &tileType) == FALSE) {
+                if (GetTileTypeAtPositionByActor(actor, &tilePosition, &tileType) == FALSE) {
                     return TRUE;
                 }
                 if (MapTile_BlocksCollision(tileType) == TRUE) {
@@ -673,20 +675,20 @@ BOOL CheckBlockedCollPathToPosition(FieldActor *actor, u16 dir, VecFx32 position
     return TRUE;
 }
 
-BOOL GetTerrainAtPosByActor(FieldActor *actor, const VecFx32 *position, MapTerrainBuf *terrain) {
+BOOL GetTerrainAtPositionByActor(FieldActor *actor, const VecFx32 *position, MapTerrainBuf *terrain) {
     MMSys *system;
     FieldG3DMapper *mapper;
 
     system = GetActorMModelSystem(actor);
-    mapper = GetMMSysG3DMapper(system);
+    mapper = GetMMSystemG3DMapper(system);
     return FieldG3DMapper_GetTerrain(mapper, position, terrain);
 }
 
-BOOL GetTileTypeAtPosByActor(FieldActor *actor, const VecFx32 *position, u32 *tileType) {
+BOOL GetTileTypeAtPositionByActor(FieldActor *actor, const VecFx32 *position, u32 *tileType) {
     MapTerrainBuf terrain;
 
     *tileType = 0;
-    if (GetTerrainAtPosByActor(actor, position, &terrain) == TRUE) {
+    if (GetTerrainAtPositionByActor(actor, position, &terrain) == TRUE) {
         *tileType = terrain.tileType;
         return TRUE;
     }
@@ -697,58 +699,58 @@ BOOL GetHeightFromMap(FieldActor *actor, const VecFx32 *position, fx32 *height) 
     MapTerrainBuf terrain;
 
     *height = 0;
-    if (GetTerrainAtPosByActor(actor, position, &terrain) == TRUE) {
+    if (GetTerrainAtPositionByActor(actor, position, &terrain) == TRUE) {
         *height = terrain.height;
         return TRUE;
     }
     return FALSE;
 }
 
-void FldAct_StepGPosInDir(FieldActor *actor, u16 dir) {
+void FieldActor_StepGPositionInDirection(FieldActor *actor, u16 dir) {
     fx32 height;
     VecFx32 position;
 
-    SetActorInitialGPosX(actor, GetGPosX(actor));
-    SetActorInitialGPosY(actor, FldAct_GetGPosY(actor));
-    SetActorInitialGPosZ(actor, GetGPosZ(actor));
-    adjustXPos(actor, GetDirectionVectorCompX(dir));
-    adjustYPos(actor, GetDirectionVectorCompZ(dir));
+    SetActorInitialGPositionX(actor, GetGPosX(actor));
+    SetActorInitialGPositionY(actor, FieldActor_GetGPositionY(actor));
+    SetActorInitialGPositionZ(actor, GetGPosZ(actor));
+    adjustXPosition(actor, GetDirectionVectorCompX(dir));
+    adjustYPosition(actor, GetDirectionVectorCompZ(dir));
     height = 0;
     ConvGXZToVector(GetGPosX(actor), GetGPosZ(actor), &position);
-    position.y = GetActorPosY(actor);
+    position.y = GetActorPositionY(actor);
     GetHeightFromMap(actor, &position, &height);
-    SetActorGPosY(actor, HEIGHT_TO_GRID(height));
+    SetActorGPositionY(actor, HEIGHT_TO_GRID(height));
 }
 
-void SetActorInitialGPosToNowGPos(FieldActor *actor) {
-    SetActorInitialGPosX(actor, GetGPosX(actor));
-    SetActorInitialGPosY(actor, FldAct_GetGPosY(actor));
-    SetActorInitialGPosZ(actor, GetGPosZ(actor));
+void SetActorInitialGPositionToNowGPosition(FieldActor *actor) {
+    SetActorInitialGPositionX(actor, GetGPosX(actor));
+    SetActorInitialGPositionY(actor, FieldActor_GetGPositionY(actor));
+    SetActorInitialGPositionZ(actor, GetGPosZ(actor));
 }
 
-u32 FldAct_GetTileTypeInDir(FieldActor *actor, u16 dir) {
+u32 FieldActor_GetTileTypeInDirection(FieldActor *actor, u16 dir) {
     u32 tileType;
     VecFx32 position;
 
     tileType = TILE_TYPE_NONE;
     ConvGXZToVector(GetGPosX(actor), GetGPosZ(actor), &position);
-    position.y = GetActorPosY(actor);
-    ExpandVecInGridDir(dir, &position, FX32_CONST(16));
-    GetTileTypeAtPosByActor(actor, &position, &tileType);
+    position.y = GetActorPositionY(actor);
+    ExpandVecInGridDirection(dir, &position, FX32_CONST(16));
+    GetTileTypeAtPositionByActor(actor, &position, &tileType);
     return tileType;
 }
 
-void FldAct_AddWPos(FieldActor *actor, const VecFx32 *offset) {
+void FieldActor_AddWPosition(FieldActor *actor, const VecFx32 *offset) {
     VecFx32 position;
 
     CopyActorWPos(actor, &position);
     position.x += offset->x;
     position.y += offset->y;
     position.z += offset->z;
-    SetActorWPosValue(actor, &position);
+    SetActorWPositionValue(actor, &position);
 }
 
-void FldAct_MoveWPosInDir(FieldActor *actor, u16 dir, fx32 distance) {
+void FieldActor_MoveWPositionInDirection(FieldActor *actor, u16 dir, fx32 distance) {
     VecFx32 position;
 
     CopyActorWPos(actor, &position);
@@ -766,7 +768,7 @@ void FldAct_MoveWPosInDir(FieldActor *actor, u16 dir, fx32 distance) {
         position.x += distance;
         break;
     }
-    SetActorWPosValue(actor, &position);
+    SetActorWPositionValue(actor, &position);
 }
 
 BOOL CheckRecalcActorY(FieldActor *actor) {
@@ -780,16 +782,16 @@ BOOL CheckRecalcActorY(FieldActor *actor) {
     if (CheckActorFlag(actor, ACTOR_FLAG_RAIL)) {
         return FALSE;
     }
-    if (FldAct_IsHeightCalcDisabled(actor) == TRUE) {
+    if (FieldActor_IsHeightCalculationDisabled(actor) == TRUE) {
         ClearActorMovementFlag(actor, 0x1000);
         return FALSE;
     }
     result = GetHeightFromMap(actor, &terrainPosition, &height);
     if (result == TRUE) {
         position.y = height;
-        SetActorWPosValue(actor, &position);
-        SetActorInitialGPosY(actor, FldAct_GetGPosY(actor));
-        SetActorGPosY(actor, HEIGHT_TO_GRID(height));
+        SetActorWPositionValue(actor, &position);
+        SetActorInitialGPositionY(actor, FieldActor_GetGPositionY(actor));
+        SetActorGPositionY(actor, HEIGHT_TO_GRID(height));
         ClearActorMovementFlag(actor, 0x1000);
     } else {
         SetActorMovementFlag(actor, 0x1000);
@@ -797,7 +799,7 @@ BOOL CheckRecalcActorY(FieldActor *actor) {
     return result;
 }
 
-BOOL FldAct_CacheTerrainInfo(FieldActor *actor) {
+BOOL FieldActor_CacheTerrainInfo(FieldActor *actor) {
     s32 x;
     s32 y;
     s32 z;
@@ -811,19 +813,19 @@ BOOL FldAct_CacheTerrainInfo(FieldActor *actor) {
     found = FALSE;
     tileTypeOrigY = TILE_TYPE_NONE;
     tileType = TILE_TYPE_NONE;
-    if (FldAct_IsMapAttrDisabled(actor) == FALSE) {
-        x = FldAct_GetInitGPosX(actor);
-        y = FldAct_GetInitGPosY(actor);
-        z = FldAct_GetInitGPosZ(actor);
+    if (FieldActor_IsMapAttributeDisabled(actor) == FALSE) {
+        x = FieldActor_GetInitGPositionX(actor);
+        y = FieldActor_GetInitGPositionY(actor);
+        z = FieldActor_GetInitGPositionZ(actor);
         position.x = x << 16;
         position.y = y << 16;
         position.z = z << 16;
-        foundOrigY = GetTileTypeAtPosByActor(actor, &position, &tileTypeOrigY);
+        foundOrigY = GetTileTypeAtPositionByActor(actor, &position, &tileTypeOrigY);
         x = GetGPosX(actor);
         z = GetGPosZ(actor);
         ConvGXZToVector((s16)x, (s16)z, &position);
-        position.y = GetActorPosY(actor);
-        found = GetTileTypeAtPosByActor(actor, &position, &tileType);
+        position.y = GetActorPositionY(actor);
+        found = GetTileTypeAtPositionByActor(actor, &position, &tileType);
     }
     if (foundOrigY == TRUE) {
         SetCachedOrigYTileUnderActor(actor, tileTypeOrigY);
@@ -839,7 +841,7 @@ BOOL FldAct_CacheTerrainInfo(FieldActor *actor) {
     return FALSE;
 }
 
-BOOL FldAct_IsNearPlayer(FieldActor *actor) {
+BOOL FieldActor_IsNearPlayer(FieldActor *actor) {
     FieldActor *player;
     s16 playerX;
     s16 playerZ;
@@ -863,12 +865,12 @@ BOOL FldAct_IsNearPlayer(FieldActor *actor) {
     return FALSE;
 }
 
-void FldAct_StopAcmdWalkCodes(FieldActor *actor) {
+void FieldActor_StopActionCommandWalkCodes(FieldActor *actor) {
     u16 moveCode = GetActorMoveCode(actor);
 
     if (moveCode == MOVE_CODE_HIDE_33 || moveCode == MOVE_CODE_HIDE_34 || moveCode == MOVE_CODE_HIDE_35 ||
         moveCode == MOVE_CODE_HIDE_36 || moveCode == MOVE_CODE_HIDE_LEAVES) {
-        FldAct_CallMoveProc(actor);
+        FieldActor_CallMoveProc(actor);
     }
 }
 
@@ -880,7 +882,7 @@ s16 GetDirectionVectorCompZ(u16 direction) {
     return DIRECTION_VEC_Z[direction];
 }
 
-void ExpandVecInGridDir(u16 direction, VecFx32 *position, fx32 amount) {
+void ExpandVecInGridDirection(u16 direction, VecFx32 *position, fx32 amount) {
     switch (direction) {
     case DIR_UP:
         position->z -= amount;
@@ -897,7 +899,7 @@ void ExpandVecInGridDir(u16 direction, VecFx32 *position, fx32 amount) {
     }
 }
 
-void AdjusGridXZByDir(u32 direction, s16 *x, s16 *z, s16 amount) {
+void AdjusGridXZByDirection(u32 direction, s16 *x, s16 *z, s16 amount) {
     switch (direction) {
     case DIR_UP:
         *z = (s16)(*z - amount);
@@ -926,7 +928,7 @@ void VecGPosToWPos(s32 x, s32 y, s32 z, VecFx32 *position) {
 }
 
 u16 GetInverseDirection(u32 direction) {
-    return INV_DIR_TABLE[direction];
+    return INV_DIRECTION_TABLE[direction];
 }
 
 u16 GetDirFromPosToPos(s32 x1, s32 z1, s32 x2, s32 z2) {
@@ -948,7 +950,7 @@ u16 GetDirFromPosToPos(s32 x1, s32 z1, s32 x2, s32 z2) {
 u8 RotateDirByAngle(u32 direction, u16 angle) {
     u16 rotated = DIRECTION_ANGLES[direction] + angle;
 
-    return ROTATED_DIR_TABLE[ANGLE_SECTOR_QUARTERS[rotated / 0x1000]][DIR_DOWN];
+    return ROTATED_DIRECTION_TABLE[ANGLE_SECTOR_QUARTERS[rotated / 0x1000]][DIR_DOWN];
 }
 
 void SetRailActorFlag(FieldActor *actor) {
@@ -965,7 +967,7 @@ void InitRailActor(FieldActor *actor, const ZoneNPC *npc) {
     position.railDirection = ConvDirToRailDir((s16)npc->direction);
     position.posFront = rail->frontPos;
     position.posSide = rail->sidePos;
-    if (CheckMMSysFlag(GetActorMModelSystem(actor), 0x10)) {
+    if (CheckMMSystemFlag(GetActorMModelSystem(actor), 0x10)) {
         SetActorInitedPositionRail(actor, &position);
         return;
     }
@@ -974,16 +976,16 @@ void InitRailActor(FieldActor *actor, const ZoneNPC *npc) {
 }
 
 void SetActorInitPositionRail(FieldActor *actor, const RailPosition *position) {
-    ActorPositionRail *rail = GetNPCRailPosPtrAddr(actor);
+    ActorPositionRail *rail = GetNPCRailPositionPtrAddr(actor);
 
     rail->position = *position;
-    rail->magic = ACTOR_RAIL_POS_SET;
+    rail->magic = ACTOR_RAIL_POSITION_SET;
 }
 
 BOOL GetActorInitPositionRail(FieldActor *actor, RailPosition *position) {
-    ActorPositionRail *rail = GetNPCRailPosPtrAddr(actor);
+    ActorPositionRail *rail = GetNPCRailPositionPtrAddr(actor);
 
-    if (rail->magic == ACTOR_RAIL_POS_SET) {
+    if (rail->magic == ACTOR_RAIL_POSITION_SET) {
         *position = rail->position;
         return TRUE;
     }

@@ -4,10 +4,10 @@
 // The rail system of the no-grid maps, where the player moves along rails. Function names from swan
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except FieldRailSystem_Free, FieldRailSystem_Reset and
 // FieldRailSystem_SetLineEnabled, RailUnit_GetMoveDirection, RailUnit_IsMovePending, RailUnit_GetLineDirection,
-// RailUnit_RequestMove, RailUnit_UpdateMove, RailUnit_GetRailPos, RailUnit_IsRailPosInBounds,
-// RailUnit_PredictNextPos and RailUnit_GetPreviousCalcPos, which are our descriptive names. Layouts from swan's
-// RailPoint, RailLine, RailCurve, RailCamera, RailDataHandle, RailUnit and FieldRailSystem. Additional movement state
-// field names describe recovered behavior; direction follows swan's Direction field.
+// RailUnit_RequestMove, RailUnit_UpdateMove, RailUnit_GetRailPosition, RailUnit_IsRailPositionInBounds,
+// RailUnit_PredictNextPosition and RailUnit_GetPreviousCalculationPosition, which are our descriptive names. Layouts
+// from swan's RailPoint, RailLine, RailCurve, RailCamera, RailDataHandle, RailUnit and FieldRailSystem. Additional
+// movement state field names describe recovered behavior; direction follows swan's Direction field.
 
 #include "types.h"
 #include "gfl/heap/heap.h"
@@ -24,7 +24,7 @@
 
 // The directions on the rails, which ConvDirToRailDir gives for the actors' directions, clockwise from up
 enum {
-    RAIL_DIR_NONE,
+    RAIL_DIRECTION_NONE,
     RAIL_DIR_UP,
     RAIL_DIR_RIGHT,
     RAIL_DIR_DOWN,
@@ -65,7 +65,7 @@ struct RailLine {
 
 // A camera of the rails: the camera function to call, and its parameters
 struct RailCamera {
-    u32 funcId;
+    u32 functionId;
     // The function's parameters, which each reads as its own: a pitch, yaw and zoom, an eye and a target, or an angle,
     // a distance and the targets it moves between
     s32 params[8];
@@ -78,10 +78,10 @@ struct RailCurve {
     u8 pad10[0x14];
 };
 
-typedef void (*RailCameraFunc)(FieldRailSystem *rail);
-typedef void (*RailToWorldFunc)(RailUnit *unit, VecFx32 *pos);
-typedef BOOL (*WorldToRailFunc)(u32 lineId, FieldRailSystem *rail, const VecFx32 *pos, RailPosition *railPos,
-                                VecFx32 *alignedPos);
+typedef void (*RailCameraFunction)(FieldRailSystem *rail);
+typedef void (*RailToWorldFunction)(RailUnit *unit, VecFx32 *pos);
+typedef BOOL (*WorldToRailFunction)(u32 lineId, FieldRailSystem *rail, const VecFx32 *pos, RailPosition *railPos,
+                                    VecFx32 *alignedPosition);
 
 // The points, lines, cameras and curves of a map's rails, and the function tables that the cameras and curves index
 struct RailDataHandle {
@@ -89,7 +89,7 @@ struct RailDataHandle {
     u16 lineCount;
     u16 cameraCount;
     u16 curveCount;
-    u16 camFuncCount;
+    u16 cameraFunctionCount;
     u16 railToWorldCount;
     u16 worldToRailCount;
     u16 pad0E;
@@ -97,9 +97,9 @@ struct RailDataHandle {
     RailLine *lines;
     RailCamera *cameras;
     RailCurve *curves;
-    RailCameraFunc *camFuncs;
-    RailToWorldFunc *railToWorldFuncs;
-    WorldToRailFunc *worldToRailFuncs;
+    RailCameraFunction *cameraFuncs;
+    RailToWorldFunction *railToWorldFuncs;
+    WorldToRailFunction *worldToRailFuncs;
     fx32 tileWidth;
 };
 
@@ -135,21 +135,21 @@ struct RailUnit {
     RailDisabledLines *disabled;
     u8 movePending;
     s8 moveProgress; // Attempted sixteenths toward the current 16-sixteenth request
-    u16 pendingDir;
+    u16 pendingDirection;
     u16 pendingSpeedIndex;
     u8 direction;          // Placement/accepted move direction, distinct from dir in the stored rail position
     u8 lastMoveSpeedIndex; // Accepted request speed index; placement initializes it to 1
     // Set by the frame whose pending move went along the rail
     u8 stepped;
-    VecFx32 calcPos;
-    VecFx32 prevCalcPos;
+    VecFx32 calculationPosition;
+    VecFx32 previousCalculationPosition;
     VecFx32 nextVec;
     RailPosition railPos;
-    RailPosition prevRailPos;
+    RailPosition previousRailPosition;
     RailPosition nextPos;
     u8 nextCached;
     u8 nextOk;
-    u8 nextDir;
+    u8 nextDirection;
     FieldRailSystem *rail;
 };
 
@@ -168,13 +168,13 @@ struct FieldRailSystem {
 };
 
 // rail_attr.c: the tile attributes of the rail lines
-typedef struct RailAttr RailAttr;
+typedef struct RailAttribute RailAttribute;
 
-RailAttr *AllocateRailAttrBlock(u32 heapId);
-void FieldRailTilemap_Delete(RailAttr *attr);
-void FieldRailTilemap_Load(RailAttr *attr, u32 fileId, u32 heapId);
-void FieldRailTilemap_Release(RailAttr *attr);
-u32 FieldRailTilemap_GetTileAtPos(RailAttr *attr, const RailPosition *pos);
+RailAttribute *AllocateRailAttributeBlock(u32 heapId);
+void FieldRailTilemap_Delete(RailAttribute *attr);
+void FieldRailTilemap_Load(RailAttribute *attr, u32 fileId, u32 heapId);
+void FieldRailTilemap_Release(RailAttribute *attr);
+u32 FieldRailTilemap_GetTileAtPosition(RailAttribute *attr, const RailPosition *pos);
 // Whether a tile class is one of the rails' special tiles
 BOOL FieldRailTilemap_IsSignBoard(u16 tileClass);
 BOOL FieldRailTilemap_IsJumpStart(u32 tileClass);
@@ -196,7 +196,7 @@ RailUnit *FieldRailSystem_AcquireUnit(FieldRailSystem *rail);
 void FieldRailSystem_ReleaseUnit(FieldRailSystem *rail, RailUnit *unit);
 void FieldRailSystem_SetCameraParent(FieldRailSystem *rail, RailUnit *unit);
 void FieldRailSystem_ClearCameraParent(FieldRailSystem *rail);
-void FieldRailSystem_GetCameraParentPos(FieldRailSystem *rail, VecFx32 *pos);
+void FieldRailSystem_GetCameraParentPosition(FieldRailSystem *rail, VecFx32 *pos);
 // Does nothing: what is left of a check whether the rails are loaded and active
 void FieldRailSystem_Update(FieldRailSystem *rail);
 // Updates the camera from its parent unit when the unit asks for it, the camera is dirty or force is set
@@ -209,26 +209,27 @@ void FieldRailSystem_SetLineEnabled(FieldRailSystem *rail, u32 lineId, BOOL enab
 // The length of a step on the rails
 fx32 FieldRailSystem_GetUnitScale(FieldRailSystem *rail);
 // Sets pos to line componentId of the rail data, front steps along it and side steps from its edge
-void FieldRailSystem_NormalizePos(FieldRailSystem *rail, RailDataHandle *data, u16 componentId, u16 front, u16 side,
-                                  RailPosition *pos);
+void FieldRailSystem_NormalizePosition(FieldRailSystem *rail, RailDataHandle *data, u16 componentId, u16 front,
+                                       u16 side, RailPosition *pos);
 // The world position a step from the rail position in a direction, and whether that step stays on the rails
-BOOL FieldRailSystem_StepLocation(FieldRailSystem *rail, const RailPosition *pos, u32 railDir, VecFx32 *calcPos);
+BOOL FieldRailSystem_StepLocation(FieldRailSystem *rail, const RailPosition *pos, u32 railDir,
+                                  VecFx32 *calculationPosition);
 // The rail position a step from railPos in a direction, and whether that step stays on the rails
 BOOL FieldRailSystem_TryStepLocation(FieldRailSystem *rail, const RailPosition *railPos, u32 railDir,
                                      RailPosition *next);
 // The world position of the rail position
 void FieldRailSystem_GetLocationPos(FieldRailSystem *rail, const RailPosition *railPos, VecFx32 *pos);
 s32 FieldRailSystem_GetLocationWidthGrid(FieldRailSystem *rail, const RailPosition *pos);
-void FieldRailSystem_SetPlayerPos(FieldRailSystem *rail, const RailPosition *pos);
-void RailUnit_GetRailPos(const RailUnit *unit, RailPosition *pos);
+void FieldRailSystem_SetPlayerPosition(FieldRailSystem *rail, const RailPosition *pos);
+void RailUnit_GetRailPosition(const RailUnit *unit, RailPosition *pos);
 // Checks the component ID and, for lines, the front and side bounds
-BOOL RailUnit_IsRailPosInBounds(RailUnit *unit, const RailPosition *pos);
+BOOL RailUnit_IsRailPositionInBounds(RailUnit *unit, const RailPosition *pos);
 // Caches a one-tile attempt in dir until the unit moves. Either output may be NULL; requested outputs are filled
 // even when the attempt fails.
-u8 RailUnit_PredictNextPos(RailUnit *unit, u32 dir, RailPosition *outPos, VecFx32 *outVec);
-void RailUnit_GetPreviousCalcPos(RailUnit *unit, VecFx32 *pos);
-void RailUnit_SetRailPos(RailUnit *unit, const RailPosition *pos);
-void RailUnit_GetCalcPos(RailUnit *unit, VecFx32 *pos);
+u8 RailUnit_PredictNextPosition(RailUnit *unit, u32 dir, RailPosition *outPos, VecFx32 *outVec);
+void RailUnit_GetPreviousCalculationPosition(RailUnit *unit, VecFx32 *pos);
+void RailUnit_SetRailPosition(RailUnit *unit, const RailPosition *pos);
+void RailUnit_GetCalculationPosition(RailUnit *unit, VecFx32 *pos);
 // The placement direction or most recent accepted movement result
 u8 RailUnit_GetMoveDirection(RailUnit *unit);
 // Whether a move is queued or in progress
@@ -252,24 +253,24 @@ void FieldRailSystem_ClampLocation(const FieldRailSystem *rail, const RailPositi
 // Returns the RAIL_COMPONENT_* tag
 u16 RailUnit_IsOnLine(RailUnit *unit);
 RailLine *GetCurrentLine(RailUnit *unit);
-s32 GetCurrentLinePosV(RailUnit *unit);
+s32 GetCurrentLinePositionV(RailUnit *unit);
 s32 GetCurrentLineLength(RailUnit *unit);
-s32 GetCurrentLinePosH(RailUnit *unit);
+s32 GetCurrentLinePositionH(RailUnit *unit);
 s32 RailUnit_GetWidthLimit(RailUnit *unit);
 fx32 RailUnit_GetTileWidth(RailUnit *unit);
-RailCamera *GetRailCameraByCamHandler(RailUnit *unit);
-void RailUnit_GetCentrePos(RailUnit *unit, VecFx32 *pos);
-void RailUnit_GetPosAtLineOffset(RailUnit *unit, s32 front, VecFx32 *pos);
+RailCamera *GetRailCameraByCameraHandler(RailUnit *unit);
+void RailUnit_GetCentrePosition(RailUnit *unit, VecFx32 *pos);
+void RailUnit_GetPositionAtLineOffset(RailUnit *unit, s32 front, VecFx32 *pos);
 RailPoint *GetCurrentRailLinePoint1(RailUnit *unit);
 RailPoint *GetCurrentRailLinePoint2(RailUnit *unit);
 RailCurve *RailUnit_GetCurve(RailUnit *unit);
 RailCamera *GetRailCameraByPoint(RailUnit *unit, RailPoint *point);
 s32 FieldRailSystem_RoundToGrid(s32 value);
 // Whether two positions are within dist of each other across and half a tile up or down
-BOOL FieldRailSystem_IsPosNear(const VecFx32 *a, const VecFx32 *b, fx32 dist);
+BOOL FieldRailSystem_IsPositionNear(const VecFx32 *a, const VecFx32 *b, fx32 dist);
 // Writes the unit's rail position to three script variables, or sets it from three values: the line, the steps along
 // it and the steps across it from its edge
-void SetWkToActorRailPos(const RailUnit *unit, u16 *lineIndex, u16 *front, u16 *side);
+void SetWorkToActorRailPosition(const RailUnit *unit, u16 *lineIndex, u16 *front, u16 *side);
 void RailUnit_SetLineLocation(RailUnit *unit, u16 lineIndex, u16 front, u16 side);
 // field_rail_func.c: the curves' conversions between rail and world positions
 void RailMath_RailToWorldNoCurve(RailUnit *unit, VecFx32 *out);
@@ -280,8 +281,8 @@ BOOL RailMath_WorldToRailNoCurve(u32 lineId, FieldRailSystem *rail, const VecFx3
 BOOL RailMath_WorldToRailSlerp(u32 lineId, FieldRailSystem *rail, const VecFx32 *pos, RailPosition *outPos,
                                VecFx32 *outWorld);
 // The camera functions of the rails' cameras
-void RailCameraFuncSetStaticPYR(FieldRailSystem *rail);
-void RailCameraFuncSetStaticPYDist(FieldRailSystem *rail);
+void RailCameraFunctionSetStaticPYR(FieldRailSystem *rail);
+void RailCameraFunctionSetStaticPYDistance(FieldRailSystem *rail);
 void FieldRailCamera_FixedAngleAtCentre(FieldRailSystem *rail);
 void FieldRailCamera_BlendAngles(FieldRailSystem *rail);
 void FieldRailCamera_BlendAnglesAtFocus(FieldRailSystem *rail);

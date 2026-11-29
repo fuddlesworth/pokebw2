@@ -25,7 +25,7 @@
 #include "system/save_data/save_data_save_control.h"
 #include <stddef.h>
 
-struct TrialHouseWork *CreateTrialHouseWk(GameSystem *gsys) {
+struct TrialHouseWork *CreateTrialHouseWork(GameSystem *gsys) {
     u32 saveSize = BattleExamination_GetSize();
     GameData *gameData = GSYS_GetGameData(gsys);
     struct TrialHouseWork *work;
@@ -162,7 +162,7 @@ u32 TrialHouse_GetTrainerObjCode(TrialHouseWork *work) {
     return BtlInst_GetTrainerClassObjCode(work->trainer.trainerId);
 }
 
-GameEvent *TrialHouse_CreateTrainerMsgEvent(GameSystem *gsys, TrialHouseWork *work, u32 index, u32 actorId) {
+GameEvent *TrialHouse_CreateTrainerMessageEvent(GameSystem *gsys, TrialHouseWork *work, u32 index, u32 actorId) {
     return EventBtlInstTrainerMsg_Create(gsys, &work->trainer, index, (u16)actorId);
 }
 
@@ -295,7 +295,7 @@ GameEventReturnCode TrialHouse_DeliveryTaskMain(GameEvent *event, u32 *state, vo
     return GAMEEVENT_CONTINUE;
 }
 
-void TrialHouseCalcPointScore(GameSystem *gsys, TrialHouseWork *work, u16 *rankOut, u16 *pointsOut) {
+void TrialHouseCalculationPointScore(GameSystem *gsys, TrialHouseWork *work, u16 *rankOut, u16 *pointsOut) {
     u16 *stats = work->stats;
     s32 total;
     SaveControl *save;

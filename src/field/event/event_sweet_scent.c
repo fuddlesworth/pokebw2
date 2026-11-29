@@ -80,7 +80,7 @@ GameEventReturnCode EventSweetScent_Callback(GameEvent *event, u32 *state, void 
         if (FldAct_EndAcmd(FieldPlayer_GetActor(work->player)) != TRUE) {
             break;
         }
-        next = EventFieldEffect_CreatePokeSprite(work->gsys, Field_Get3DCi(work->field), work->partySlot);
+        next = EventFieldEffect_CreatePokemonSprite(work->gsys, Field_Get3DCi(work->field), work->partySlot);
         if (next != NULL) {
             GameEvent_ChainNext(event, next);
         }
@@ -103,7 +103,7 @@ GameEventReturnCode EventSweetScent_Callback(GameEvent *event, u32 *state, void 
         *state = SWEET_SCENT_STEP_ENCOUNTER;
         break;
     case SWEET_SCENT_STEP_ENCOUNTER:
-        next = EventWildBattleCall_CreateRandom(Field_GetEncountSystem(work->field), ENCOUNT_MODE_SWEET_SCENT);
+        next = EventWildBattleCall_CreateRandom(Field_GetEncountSystem(work->field), ENCOUNTER_MODE_SWEET_SCENT);
         if (next == NULL) {
             *state = SWEET_SCENT_STEP_NO_ENCOUNTER;
             break;
@@ -169,7 +169,7 @@ GameEventReturnCode EventSweetScent_FadeMain(GameEvent *event, u32 *state, void 
     case SWEET_SCENT_FADE_STEP_FADE_IN:
         if (work->timer++ >= work->step) {
             work->alpha++;
-            FieldDispControl_ReqAdjustAlphaA(work->displayControl, work->alpha, 16 - work->alpha);
+            FieldDisplayControl_RequestAdjustAlphaA(work->displayControl, work->alpha, 16 - work->alpha);
             work->timer = 0;
         }
         if (work->alpha >= 8) {
@@ -184,7 +184,7 @@ GameEventReturnCode EventSweetScent_FadeMain(GameEvent *event, u32 *state, void 
     case SWEET_SCENT_FADE_STEP_FADE_OUT:
         if (work->timer++ >= work->step) {
             work->alpha--;
-            FieldDispControl_ReqAdjustAlphaA(work->displayControl, work->alpha, 16 - work->alpha);
+            FieldDisplayControl_RequestAdjustAlphaA(work->displayControl, work->alpha, 16 - work->alpha);
             work->timer = 0;
         }
         if (work->alpha == 0) {
@@ -192,8 +192,8 @@ GameEventReturnCode EventSweetScent_FadeMain(GameEvent *event, u32 *state, void 
         }
         break;
     case SWEET_SCENT_FADE_STEP_CLEAR:
-        FieldDispControl_ReqSetAlphaA(work->displayControl, 0, 0, 0, 0x1f);
-        FieldDispControl_ReqSetBGEnabled(work->displayControl, work->bgId, FALSE);
+        FieldDisplayControl_RequestSetAlphaA(work->displayControl, 0, 0, 0, 0x1f);
+        FieldDisplayControl_RequestSetBGEnabled(work->displayControl, work->bgId, FALSE);
         (*state)++;
         break;
     default:
@@ -210,8 +210,8 @@ void EventSweetScent_FadeSetup(SweetScentScreenWork *work) {
     GFL_BGSysFillChar(work->bgId, 1, 1, 0x100);
     GFL_BGSysFillScrArea(work->bgId, 0x100, 0, 0, 0x20, 0x20, 1);
     GFL_BGSysLoadScr(work->bgId);
-    FieldDispControl_ReqSetAlphaA(work->displayControl, 8, 0x37, work->alpha, 16 - work->alpha);
-    FieldDispControl_ReqSetBGEnabled(work->displayControl, work->bgId, TRUE);
+    FieldDisplayControl_RequestSetAlphaA(work->displayControl, 8, 0x37, work->alpha, 16 - work->alpha);
+    FieldDisplayControl_RequestSetBGEnabled(work->displayControl, work->bgId, TRUE);
 }
 
 void EventSweetScent_FadeCleanup(SweetScentScreenWork *work) {

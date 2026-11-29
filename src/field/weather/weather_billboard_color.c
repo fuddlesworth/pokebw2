@@ -24,7 +24,7 @@ struct FldActMatColorPreset {
     u16 emissive[3];
 };
 
-static u16 DecideAbyssalRuinsDiveZoneByUndellaBayPos(u32 zoneId, u32 x, u32 z);
+static u16 DecideAbyssalRuinsDiveZoneByUndellaBayPosition(u32 zoneId, u32 x, u32 z);
 
 // Dive spots of Undella Bay: zone, x, z, the Abyssal Ruins zone they lead to
 static const u16 UNDELLA_BAY_DIVE_WARPS[4][4] = {
@@ -34,7 +34,7 @@ static const u16 UNDELLA_BAY_DIVE_WARPS[4][4] = {
     { ZONE_UNDELLA_BAY, 0x320, 0x133, ZONE_ABYSSAL_RUINS_4 },
 };
 
-FldActMatColorPreset *FldActMatColorPreset_Create(HeapID heapId) {
+FldActMatColorPreset *FieldActorMatColorPreset_Create(HeapID heapId) {
     FldActMatColorPreset *preset =
         GFL_HeapAllocate(heapId, sizeof(FldActMatColorPreset), TRUE, "field_bbd_color.c", 91);
 
@@ -42,16 +42,16 @@ FldActMatColorPreset *FldActMatColorPreset_Create(HeapID heapId) {
     return preset;
 }
 
-void FldActMatColorPreset_Free(FldActMatColorPreset *preset) {
+void FieldActorMatColorPreset_Free(FldActMatColorPreset *preset) {
     GFL_ArcToolFree(preset->arcTool);
     GFL_HeapFree(preset);
 }
 
-void FldActMatColorPreset_Load(FldActMatColorPreset *preset, u32 presetId) {
+void FieldActorMatColorPreset_Load(FldActMatColorPreset *preset, u32 presetId) {
     GFL_ArcToolRead(preset->arcTool, presetId, preset->normal);
 }
 
-void FldActMatColorPreset_Apply(FldActMatColorPreset *preset, BillboardActorScene *scene) {
+void FieldActorMatColorPreset_Apply(FldActMatColorPreset *preset, BillboardActorScene *scene) {
     VecFx16 normal;
     GXRgb diffuse, ambient, specular, emissive;
 
@@ -71,7 +71,7 @@ void FldActMatColorPreset_Apply(FldActMatColorPreset *preset, BillboardActorScen
 }
 
 // The Abyssal Ruins zone of the dive spot at x, z in zoneId, or ZONE_MAX off the dive spots
-static u16 DecideAbyssalRuinsDiveZoneByUndellaBayPos(u32 zoneId, u32 x, u32 z) {
+static u16 DecideAbyssalRuinsDiveZoneByUndellaBayPosition(u32 zoneId, u32 x, u32 z) {
     u32 i;
     const u16 *warp = UNDELLA_BAY_DIVE_WARPS[0];
 
@@ -89,7 +89,7 @@ u16 GetAbyssalRuinsDiveZoneID(Field *field, u16 *zoneId) {
     u16 x = GetGPosX(actor);
     u16 z = GetGPosZ(actor);
 
-    *zoneId = DecideAbyssalRuinsDiveZoneByUndellaBayPos(playerZoneId, x, z);
+    *zoneId = DecideAbyssalRuinsDiveZoneByUndellaBayPosition(playerZoneId, x, z);
     if (*zoneId != ZONE_MAX) {
         return TRUE;
     }

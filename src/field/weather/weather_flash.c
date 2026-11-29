@@ -41,14 +41,14 @@ void FieldFlashAnimation_SetScale(FieldFlashAnimation *animation, fx32 scale);
 u8 FieldFlashAnimation_GetAlpha(FieldFlashAnimation *animation);
 void FieldFlashAnimation_SetAlpha(FieldFlashAnimation *animation, u32 alpha);
 
-void FieldFlashAnimation_CmdInit(FieldFlash *flash);
-void FieldFlashAnimation_CmdExpand(FieldFlash *flash);
+void FieldFlashAnimation_CommandInit(FieldFlash *flash);
+void FieldFlashAnimation_CommandExpand(FieldFlash *flash);
 void FieldFlashAnimation_ShowExpanded(FieldFlash *flash);
 void FieldFlashAnimation_HideMask(FieldFlash *flash);
 
 static void (*const FIELD_FLASH_FUNCTIONS[])(FieldFlash *) = {
-    FieldFlashAnimation_CmdInit,
-    FieldFlashAnimation_CmdExpand,
+    FieldFlashAnimation_CommandInit,
+    FieldFlashAnimation_CommandExpand,
     FieldFlashAnimation_ShowExpanded,
     FieldFlashAnimation_HideMask,
 };
@@ -149,13 +149,13 @@ void FieldFlashAnimation_SetAlpha(FieldFlashAnimation *animation, u32 alpha) {
     animation->alpha = alpha;
 }
 
-void FieldFlashAnimation_CmdInit(FieldFlash *flash) {
+void FieldFlashAnimation_CommandInit(FieldFlash *flash) {
     flash->state = FIELD_FLASH_STATE_DARK;
     FieldFlashAnimation_SetScale(&flash->animation, 0x3000);
     FieldFlashAnimation_SetAlpha(&flash->animation, 0x1f);
 }
 
-void FieldFlashAnimation_CmdExpand(FieldFlash *flash) {
+void FieldFlashAnimation_CommandExpand(FieldFlash *flash) {
     flash->state = FIELD_FLASH_STATE_WIDENING;
     FieldFlashAnimation_Set(&flash->animation, 0x3000, 0xaa00, 0x1f, 0x1f, 0xf);
     GFL_SndSEPlay(SEQ_SE_FLD_127);

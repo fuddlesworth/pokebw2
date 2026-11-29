@@ -9,7 +9,7 @@
 #include "struct_decls.h"
 
 // The position in front of the player, where an entrance the player walks into stands
-void EntranceEffect_GetEntryPos(Field *field, VecFx32 *pos);
+void EntranceEffect_GetEntryPosition(Field *field, VecFx32 *pos);
 // The events of the warp's entrance as the player comes out of it and goes into it
 GameEvent *EntranceEffect_CreateA(WarpSequence *warp);
 GameEvent *EntranceEffect_CreateB(WarpSequence *warp);

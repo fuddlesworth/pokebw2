@@ -25,8 +25,8 @@ ScriptSubwork *InitScriptSubwork(ScriptWork *work, HeapID heapId) {
     subwork->work = work;
     subwork->gsys = ScriptWork_GetGameSystem(work);
     subwork->gameData = GSYS_GetGameData(subwork->gsys);
-    subwork->mmSys = GameData_GetMMSys(subwork->gameData);
-    subwork->actorMsgPosActual = 7;
+    subwork->mmSystem = GameData_GetMMSys(subwork->gameData);
+    subwork->actorMessagePositionActual = 7;
     return subwork;
 }
 
@@ -50,7 +50,7 @@ void FreeFieldScriptEnv(FieldScriptEnv *env) {
     if (env->msgData != NULL) {
         GFL_MsgDataFree(env->msgData);
     }
-    FieldScriptEnv_RemoveAcmdTasks(env);
+    FieldScriptEnv_RemoveActionCommandTasks(env);
     GFL_HeapFree(env);
 }
 
@@ -78,8 +78,8 @@ GameData *FieldScriptEnv_GetGameData(FieldScriptEnv *env) {
     return env->subwork->gameData;
 }
 
-MMSys *GetScrEnvActorSys(FieldScriptEnv *env) {
-    return env->subwork->mmSys;
+MMSys *GetScriptEnvActorSystem(FieldScriptEnv *env) {
+    return env->subwork->mmSystem;
 }
 
 ScriptWork *FieldScriptEnv_GetScriptWork(FieldScriptEnv *env) {
@@ -87,15 +87,15 @@ ScriptWork *FieldScriptEnv_GetScriptWork(FieldScriptEnv *env) {
 }
 
 FieldMsgBG *FieldScriptEnv_GetMsgBGSys(FieldScriptEnv *env) {
-    return ScriptWork_GetFieldWork(FieldScriptEnv_GetScriptWork(env))->msgBGSys;
+    return ScriptWork_GetFieldWork(FieldScriptEnv_GetScriptWork(env))->messageBGSystem;
 }
 
 MsgData *GetFieldScriptMsgData(FieldScriptEnv *env) {
     return env->msgData;
 }
 
-u16 GetFieldScriptMsgFileNo(FieldScriptEnv *env) {
-    return env->msgFileNo;
+u16 GetFieldScriptMessageFileNumber(FieldScriptEnv *env) {
+    return env->messageFileNumber;
 }
 
 void setMapDisplayInfoPtr(FieldScriptEnv *env, void *info) {
@@ -114,7 +114,7 @@ WaitIcon *GetSpecialMessageIconPtr(FieldScriptEnv *env) {
     return env->subwork->specialMessageIcon;
 }
 
-ScriptActorWork *GetFieldScriptActorWk(FieldScriptEnv *env) {
+ScriptActorWork *GetFieldScriptActorWork(FieldScriptEnv *env) {
     return &env->subwork->actorWork;
 }
 
@@ -126,20 +126,20 @@ TCB *FieldScriptEnv_GetPlayerGridEventTCB(FieldScriptEnv *env) {
     return env->subwork->playerGridEventTCB;
 }
 
-u8 ActorMsgWin_GetPosActual(FieldScriptEnv *env) {
-    return env->subwork->actorMsgPosActual;
+u8 ActorMessageWindow_GetPositionActual(FieldScriptEnv *env) {
+    return env->subwork->actorMessagePositionActual;
 }
 
-void ActorMsgWin_SetPosActual(FieldScriptEnv *env, u8 pos) {
-    env->subwork->actorMsgPosActual = pos;
+void ActorMessageWindow_SetPositionActual(FieldScriptEnv *env, u8 pos) {
+    env->subwork->actorMessagePositionActual = pos;
 }
 
-u8 ActorMsgWin_GetPos(FieldScriptEnv *env) {
-    return env->subwork->actorMsgPos;
+u8 ActorMessageWindow_GetPosition(FieldScriptEnv *env) {
+    return env->subwork->actorMessagePosition;
 }
 
-void ActorMsgWin_SetPos(FieldScriptEnv *env, u8 pos) {
-    env->subwork->actorMsgPos = pos;
+void ActorMessageWindow_SetPosition(FieldScriptEnv *env, u8 pos) {
+    env->subwork->actorMessagePosition = pos;
 }
 
 void FieldScriptEnv_SetWaitCounter(FieldScriptEnv *env, u16 frames) {
@@ -154,11 +154,11 @@ BOOL FieldScriptEnv_UpdateWaitCounter(FieldScriptEnv *env) {
     return FALSE;
 }
 
-u32 GetScrEnvNowPkmVoice(FieldScriptEnv *env) {
+u32 GetScriptEnvNowPkmVoice(FieldScriptEnv *env) {
     return env->subwork->nowPkmVoice;
 }
 
-void SetScrEnvNowPkmVoice(FieldScriptEnv *env, u32 voice) {
+void SetScriptEnvNowPkmVoice(FieldScriptEnv *env, u32 voice) {
     env->subwork->nowPkmVoice = voice;
 }
 
@@ -170,26 +170,26 @@ void FieldScriptEnv_SetElevatorTable(FieldScriptEnv *env, ElevatorFloor *table) 
     env->subwork->elevatorTable = table;
 }
 
-void FieldScriptEnv_AddAcmdTask(FieldScriptEnv *env, FieldAcmdTCB *task) {
+void FieldScriptEnv_AddActionCommandTask(FieldScriptEnv *env, FieldAcmdTCB *task) {
     int i;
 
     for (i = 0; i < 8; i++) {
-        if (env->subwork->acmdTasks[i] == NULL) {
-            env->subwork->acmdTasks[i] = task;
+        if (env->subwork->actionCommandTasks[i] == NULL) {
+            env->subwork->actionCommandTasks[i] = task;
             return;
         }
     }
 }
 
-BOOL FieldScriptEnv_CheckAcmdQueueRunning(FieldScriptEnv *env) {
+BOOL FieldScriptEnv_CheckActionCommandQueueRunning(FieldScriptEnv *env) {
     int i;
     BOOL running = FALSE;
 
     for (i = 0; i < 8; i++) {
-        if (env->subwork->acmdTasks[i] != NULL) {
-            if (FieldAcmdTCB_CheckEnded(env->subwork->acmdTasks[i]) == TRUE) {
-                FieldAcmdTCB_Remove(env->subwork->acmdTasks[i]);
-                env->subwork->acmdTasks[i] = NULL;
+        if (env->subwork->actionCommandTasks[i] != NULL) {
+            if (FieldActionCommandTCB_CheckEnded(env->subwork->actionCommandTasks[i]) == TRUE) {
+                FieldActionCommandTCB_Remove(env->subwork->actionCommandTasks[i]);
+                env->subwork->actionCommandTasks[i] = NULL;
             } else {
                 running = TRUE;
             }
@@ -199,20 +199,20 @@ BOOL FieldScriptEnv_CheckAcmdQueueRunning(FieldScriptEnv *env) {
     return running;
 }
 
-void FieldScriptEnv_RemoveAcmdTasks(FieldScriptEnv *env) {
+void FieldScriptEnv_RemoveActionCommandTasks(FieldScriptEnv *env) {
     int i;
 
     for (i = 0; i < 8; i++) {
-        if (env->subwork->acmdTasks[i] != NULL) {
-            FieldAcmdTCB_Remove(env->subwork->acmdTasks[i]);
-            env->subwork->acmdTasks[i] = NULL;
+        if (env->subwork->actionCommandTasks[i] != NULL) {
+            FieldActionCommandTCB_Remove(env->subwork->actionCommandTasks[i]);
+            env->subwork->actionCommandTasks[i] = NULL;
         }
     }
 }
 
-void SetFieldScriptEnvMsgData(FieldScriptEnv *env, u32 arcId, u32 fileNo) {
+void SetFieldScriptEnvMessageData(FieldScriptEnv *env, u32 arcId, u32 fileNo) {
     env->msgData = GFL_MsgSysLoadData(FALSE, (u16)arcId, (u16)fileNo, env->heapId);
-    env->msgFileNo = (u16)fileNo;
+    env->messageFileNumber = (u16)fileNo;
 }
 
 // The list menu's window
@@ -236,7 +236,7 @@ void InitListMenu(FieldScriptEnv *env, u16 x, u16 y, u16 cursor, u16 flags, u32 
     menu->msgData = msgData;
     MIi_CpuClear32(0, menu->descriptions, sizeof(menu->descriptions));
     if (menu->msgData == NULL) {
-        menu->ownsMsgData = TRUE;
+        menu->ownsMessageData = TRUE;
         menu->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_SCRCMD_WORK, env->heapId);
     }
     menu->options = InitListMenuOptionHeap(32, env->heapId);
@@ -265,7 +265,7 @@ void FieldScriptEnv_ShowListMenu(FieldScriptEnv *env) {
     u32 width;
     ScriptListMenu *menu = &env->subwork->listMenu;
     ListMenuRequest request = sListMenuRequest;
-    FieldMsgBG *msgBGSys = FieldScriptEnv_GetMsgBGSys(env);
+    FieldMsgBG *messageBGSystem = FieldScriptEnv_GetMsgBGSys(env);
     u32 count;
     u32 rows;
     BOOL scrolls;
@@ -275,24 +275,24 @@ void FieldScriptEnv_ShowListMenu(FieldScriptEnv *env) {
         menu->flags &= 0x7f;
         request.rowHeight = 14;
     }
-    width = CalcListMenuWidth(msgBGSys, menu->options, request.fontSizeX, request.letterSpacing);
+    width = CalculationListMenuWidth(messageBGSystem, menu->options, request.fontSizeX, request.letterSpacing);
     if (menu->align == 1) {
         menu->x -= (u16)width;
     }
     count = ListMenuCore_GetOptionCount(menu->options);
     rows = count > 6 ? 6 : count;
     scrolls = count > 6 ? TRUE : FALSE;
-    height = CalcListMenuHeight(rows, request.rowHeight, request.lineSpacing, scrolls);
+    height = CalculationListMenuHeight(rows, request.rowHeight, request.lineSpacing, scrolls);
     ListMenuRequest_Set(&request, ListMenuCore_GetOptionCount(menu->options), menu->x, menu->y, width, height);
-    menu->ui = ListMenuUI_Create(msgBGSys, &request, menu->options, ListMenu_ShowDescription, env, 0, menu->cursor,
-                                 menu->flags);
+    menu->ui = ListMenuUI_Create(messageBGSystem, &request, menu->options, ListMenu_ShowDescription, env, 0,
+                                 menu->cursor, menu->flags);
 }
 
 void FreeListMenuWork(ScriptListMenu *menu) {
     s32 i;
 
     MsgBGPrinter_DeleteMenuFunc(menu->ui);
-    if (menu->ownsMsgData == TRUE) {
+    if (menu->ownsMessageData == TRUE) {
         GFL_MsgDataFree(menu->msgData);
     }
     for (i = 0; i < 32; i++) {
@@ -343,12 +343,12 @@ void ListMenu_ShowDescription(BmpMenuList *list, s32 value, u8 init) {
     if (menu->descriptions[index] == NULL) {
         return;
     }
-    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_SYSTEM_MSG)) {
+    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_SYSTEM_MESSAGE)) {
         window = getMapDisplayInfoPtr(env);
-        MsgBGPrinter_ClearInfoSysWin(window);
-        MsgBGPrinter_InfoSysWinPrintStrNow(window, 0, 0, menu->descriptions[index]);
-    } else if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_ACTOR_MSG)) {
-    } else if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_MSG)) {
+        MessageBGPrinter_ClearInfoSystemWindow(window);
+        MessageBGPrinter_InfoSystemWindowPrintStringNow(window, 0, 0, menu->descriptions[index]);
+    } else if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_ACTOR_MESSAGE)) {
+    } else if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_MESSAGE)) {
     }
 }
 
@@ -363,7 +363,7 @@ void FieldScriptEnv_Restore(FieldScriptEnv *env) {
     env->ownedHeap = NULL;
 }
 
-void SetScrEnvVMIndex(FieldScriptEnv *env, u32 index) {
+void SetScriptEnvVMIndex(FieldScriptEnv *env, u32 index) {
     env->vmIndex = index;
 }
 

@@ -41,8 +41,8 @@ BOOL G3DTextDraw_CreateResource(G3DResource *texture, const char *texName, u32 p
                                 const StrBuf *text, u16 x, u16 y, u16 color, HeapID heapId,
                                 G3DTextDrawResource *resource) {
     G3DTextDrawResource res;
-    NNSG3dResName texResName;
-    NNSG3dResName plResName;
+    NNSG3dResName texResourceName;
+    NNSG3dResName plResourceName;
     G3DTextDrawWork work;
     u16 dictOffset;
     NNSG3dResTex *texData;
@@ -64,12 +64,12 @@ BOOL G3DTextDraw_CreateResource(G3DResource *texture, const char *texName, u32 p
     res.plttVramKey = texData->plttInfo.vramKey;
     dictOffset = texData->texInfo.ofsDict;
     for (i = 0; i < STD_GetStringLength(texName); i++) {
-        texResName.name[i] = texName[i];
+        texResourceName.name[i] = texName[i];
     }
     for (; i < 16; i++) {
-        texResName.name[i] = 0;
+        texResourceName.name[i] = 0;
     }
-    texEntry = NNS_G3dGetResDataByName((NNSG3dResDict *)((u8 *)texData + dictOffset), &texResName);
+    texEntry = NNS_G3dGetResDataByName((NNSG3dResDict *)((u8 *)texData + dictOffset), &texResourceName);
     if (texEntry == NULL) {
         return FALSE;
     }
@@ -91,12 +91,12 @@ BOOL G3DTextDraw_CreateResource(G3DResource *texture, const char *texName, u32 p
     }
     dictOffset = texData->plttInfo.ofsDict;
     for (i = 0; i < STD_GetStringLength(plName); i++) {
-        plResName.name[i] = plName[i];
+        plResourceName.name[i] = plName[i];
     }
     for (; i < 16; i++) {
-        plResName.name[i] = 0;
+        plResourceName.name[i] = 0;
     }
-    plEntry = NNS_G3dGetResDataByName((NNSG3dResDict *)((u8 *)texData + dictOffset), &plResName);
+    plEntry = NNS_G3dGetResDataByName((NNSG3dResDict *)((u8 *)texData + dictOffset), &plResourceName);
     if (plEntry == NULL) {
         return FALSE;
     }

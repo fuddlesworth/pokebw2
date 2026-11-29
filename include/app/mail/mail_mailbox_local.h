@@ -183,7 +183,7 @@ struct MailBoxView {
     TCBExManager *tcbManager;
     MsgData *msgData;
     WordSet *wordSet;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     u8 padding1DC;
     u8 waitForInput;
     u32 yesNoIndex;

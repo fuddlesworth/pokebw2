@@ -36,8 +36,8 @@
 #define HOLLOW_FILE_VERSION 0
 #endif
 
-// What Scrcmd_HiddenHollow_HiddenHollowGetParam gives of the grotto's slot: the Pokémon's species, level, form and
-// whether it is female, the item in a ball or the hidden item, whether the slot is a hidden item, and the grotto
+// What ScriptCommand_HiddenHollow_HiddenHollowGetParam gives of the grotto's slot: the Pokémon's species, level, form
+// and whether it is female, the item in a ball or the hidden item, whether the slot is a hidden item, and the grotto
 enum {
     HIDDEN_HOLLOW_PARAM_SPECIES,
     HIDDEN_HOLLOW_PARAM_LEVEL,
@@ -97,7 +97,7 @@ typedef struct {
 static const u8 HOLLOW_MISSION_LEVELS[HIDDEN_HOLLOW_COUNT] = { 15, 25, 25, 30, 30, 35, 40, 40, 40, 50,
                                                                45, 55, 40, 40, 60, 60, 60, 60, 60, 60 };
 
-static void CreateHiddenHollowWarpPosVec(VecFx32 *pos, u32 x, u32 y, u32 z);
+static void CreateHiddenHollowWarpPositionVec(VecFx32 *pos, u32 x, u32 y, u32 z);
 static void SetupHiddenHollowEvents(HollowEventWork *work);
 static void CreateGenericHiddenHollowPokemonActor(HollowEventWork *work);
 static void CreateHiddenHollowPokemonActor(MMSys *actors, u16 species, u16 sex, u16 form, u32 moves, u32 heapId);
@@ -110,7 +110,7 @@ static void CreateMissionHiddenHollowPokemonActor(HollowEventWork *work);
 static void ActivateHiddenHollowMission(HollowEventWork *work);
 static u32 GetHiddenHollowMissionLevel(u32 hollow);
 
-BOOL Scrcmd_HiddenHollow_HiddenHollowGetParam(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_HiddenHollow_HiddenHollowGetParam(VM *vm, FieldScriptEnv *env) {
     FesGimmick *gimmick;
     Field *field;
     u8 slot;
@@ -208,7 +208,7 @@ BOOL Scrcmd_HiddenHollow_HiddenHollowGetParam(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_HiddenHollow_HiddenHollowReset(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_HiddenHollow_HiddenHollowReset(VM *vm, FieldScriptEnv *env) {
     GameData *gameData;
     Field *field;
     RivalDataSave *rival;
@@ -233,7 +233,7 @@ BOOL Scrcmd_HiddenHollow_HiddenHollowReset(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_HiddenHollow_HiddenHollowCallWarpIn(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_HiddenHollow_HiddenHollowCallWarpIn(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     ScriptWork *scriptWork = FieldScriptEnv_GetScriptWork(env);
@@ -269,13 +269,13 @@ static GameEventReturnCode EventHiddenHollowWarpIn_Callback(GameEvent *event, u3
         (*state)++;
         break;
     case HOLLOW_WARP_STATE_MAP_CHANGE:
-        CreateHiddenHollowWarpPosVec(&pos, 15, 0, 27);
+        CreateHiddenHollowWarpPositionVec(&pos, 15, 0, 27);
         next = EventMapChange_CreateGridDefault(work->gsys, work->field, ZONE_HIDDEN_GROTTO, &pos, DIR_UP);
         GameEvent_ChainNext(event, next);
         (*state)++;
         break;
     case HOLLOW_WARP_STATE_FADE_IN:
-        if (FldActSys_IsAsyncLoadPending(Field_GetActorSystem(work->field)) == TRUE) {
+        if (FieldActorSystem_IsAsyncLoadPending(Field_GetActorSystem(work->field)) == TRUE) {
             break;
         }
         next = CallFieldMapEntranceInTransition(work->gsys, work->field, FIELD_TRANSITION_FADE_BLACK, TRUE, TRUE, 0, 0);
@@ -289,7 +289,7 @@ static GameEventReturnCode EventHiddenHollowWarpIn_Callback(GameEvent *event, u3
     return GAMEEVENT_CONTINUE;
 }
 
-static void CreateHiddenHollowWarpPosVec(VecFx32 *pos, u32 x, u32 y, u32 z) {
+static void CreateHiddenHollowWarpPositionVec(VecFx32 *pos, u32 x, u32 y, u32 z) {
     pos->x = (x * 16 + 8) << FX32_SHIFT;
     pos->y = (y * 16 + 8) << FX32_SHIFT;
     pos->z = (z * 16 + 8) << FX32_SHIFT;
@@ -369,7 +369,7 @@ static void CreateHiddenHollowItemActor(MMSys *actors) {
     SetActorSCRID(actor, 2);
 }
 
-BOOL Scrcmd_HiddenHollow_HiddenHollowCallWarpOut(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_HiddenHollow_HiddenHollowCallWarpOut(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     ScriptWork *scriptWork = FieldScriptEnv_GetScriptWork(env);
@@ -405,14 +405,14 @@ static GameEventReturnCode EventHiddenHollowWarpOut_Callback(GameEvent *event, u
         u32 y = GetHiddenHollowEntranceParam(work->hollow, HIDDEN_HOLLOW_ENTRANCE_Y);
         u32 z = GetHiddenHollowEntranceParam(work->hollow, HIDDEN_HOLLOW_ENTRANCE_Z);
 
-        CreateHiddenHollowWarpPosVec(&pos, x, y, z);
+        CreateHiddenHollowWarpPositionVec(&pos, x, y, z);
         next = EventMapChange_CreateGridDefault(work->gsys, work->field, zone, &pos, DIR_DOWN);
         GameEvent_ChainNext(event, next);
         (*state)++;
         break;
     }
     case HOLLOW_WARP_STATE_FADE_IN:
-        if (FldActSys_IsAsyncLoadPending(Field_GetActorSystem(work->field)) == TRUE) {
+        if (FieldActorSystem_IsAsyncLoadPending(Field_GetActorSystem(work->field)) == TRUE) {
             break;
         }
         next = CallFieldMapEntranceInTransition(work->gsys, work->field, FIELD_TRANSITION_FADE_WHITE, TRUE, TRUE, 0, 0);
@@ -430,7 +430,7 @@ static HollowSlot *getSlotFilePtr(HollowFile *file, u32 slot) {
     return &file->slots[HOLLOW_FILE_VERSION][slot];
 }
 
-BOOL Scrcmd_HiddenHollow_HiddenHollowSet(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_HiddenHollow_HiddenHollowSet(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     u8 hollow = ScriptReadAny(vm, env);
     u16 slot = ScriptReadAny(vm, env);
@@ -466,7 +466,7 @@ static void ActivateHiddenHollowMission(HollowEventWork *work) {
     }
 }
 
-BOOL Scrcmd_HiddenHollow_HiddenHollowCreateEvents(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_HiddenHollow_HiddenHollowCreateEvents(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     RivalDataSave *rival;

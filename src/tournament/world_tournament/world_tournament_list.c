@@ -184,7 +184,7 @@ typedef struct {
     PrintWindow windows[WINDOW_COUNT];
     PrintStream *stream;
     TCBExManager *tcbManager;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     KeyCursor *keyCursor;
     AppPrintsysCommon printCommon;
     s32 mode;
@@ -288,7 +288,7 @@ static void WbtList_Sequence(WbtList *work);
 static void WbtList_SetTimer(WbtList *work, s32 timer, s32 frames);
 static s32 WbtList_TickTimer(WbtList *work, s32 timer);
 static void WbtList_CreateWindows(WbtList *work);
-static void WbtList_PrintTitle(WbtList *work, s32 window, s32 x, s32 y, StrBuf *strbuf);
+static void WbtList_PrintTitle(WbtList *work, s32 window, s32 x, s32 y, StrBuf *stringBuffer);
 static void WbtList_FreeWindows(WbtList *work);
 static void WbtList_InitObjects(WbtList *work);
 static void WbtList_LoadObjResources(WbtList *work, u32 vramType, const WbtListObjResSetup *resSetups);
@@ -452,7 +452,7 @@ static BOOL WbtListProc_Init(GameProc *proc, u32 *state, void *param, void *work
     list->queue = PrintQueue_CreateDefault(list->heapId);
     list->tcbManager = GFL_TCBExMgrCreate(list->heapId, list->heapId, 32, 32);
     list->stream = NULL;
-    list->strbuf = NULL;
+    list->stringBuffer = NULL;
     WbtList_LoadBG(&list->bg, list->heapId);
     WbtList_InitView(list);
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, list->heapId);
@@ -580,7 +580,7 @@ static void WbtList_InitView(WbtList *work) {
     ArcTool *arc;
 
     WbtList_Stub(work);
-    work->strbuf = GFL_StrBufCreate(200, work->heapId);
+    work->stringBuffer = GFL_StrBufCreate(200, work->heapId);
     work->mode = work->setup->mode;
     work->state = STATE_START;
     work->step = 0;
@@ -603,9 +603,9 @@ static void WbtList_InitView(WbtList *work) {
     WbtList_InitObjects(work);
     for (i = 0; i < ENTRANT_COUNT; i++) {
         GFL_BitmapFill(work->nameBitmaps[i], 0);
-        GFL_StrBufClear(work->strbuf);
-        GFL_StrBufUncompress(work->strbuf, work->setup->entrants[i].name);
-        GFL_TextRendererDrawToBitmapEx(work->nameBitmaps[i], 0, 0, work->strbuf, work->font, TEXT_COLOR);
+        GFL_StrBufClear(work->stringBuffer);
+        GFL_StrBufUncompress(work->stringBuffer, work->setup->entrants[i].name);
+        GFL_TextRendererDrawToBitmapEx(work->nameBitmaps[i], 0, 0, work->stringBuffer, work->font, TEXT_COLOR);
         BmpOam_ActorBmpTrans(work->nameActors[i]);
     }
     WbtList_InitEntrants(work);
@@ -812,8 +812,9 @@ static void WbtList_CreateWindows(WbtList *work) {
     }
 }
 
-static void WbtList_PrintTitle(WbtList *work, s32 window, s32 x, s32 y, StrBuf *strbuf) {
-    PrintStrAligned(&work->windows[window], work->queue, x, y, strbuf, work->font, TEXT_COLOR, PRINT_ALIGN_CENTER);
+static void WbtList_PrintTitle(WbtList *work, s32 window, s32 x, s32 y, StrBuf *stringBuffer) {
+    PrintStrAligned(&work->windows[window], work->queue, x, y, stringBuffer, work->font, TEXT_COLOR,
+                    PRINT_ALIGN_CENTER);
     BmpWin_FlushMap(work->windows[window].window);
     GFL_BGSysLoadScr(BmpWin_GetBGIndex(work->windows[window].window));
 }
@@ -824,8 +825,8 @@ static void WbtList_FreeWindows(WbtList *work) {
     for (i = 0; i < WINDOW_COUNT; i++) {
         BmpWin_Free(work->windows[i].window);
     }
-    if (work->strbuf != NULL) {
-        GFL_StrBufFree(work->strbuf);
+    if (work->stringBuffer != NULL) {
+        GFL_StrBufFree(work->stringBuffer);
     }
     if (work->stream != NULL) {
         PrintStream_Delete(work->stream);
@@ -1200,13 +1201,13 @@ static void WbtList_PrintMessage(WbtList *work, u32 messageId) {
     if (work->stream != NULL) {
         PrintStream_Delete(work->stream);
     }
-    if (work->strbuf != NULL) {
-        GFL_StrBufFree(work->strbuf);
-        work->strbuf = GFL_StrBufCreate(200, work->heapId);
+    if (work->stringBuffer != NULL) {
+        GFL_StrBufFree(work->stringBuffer);
+        work->stringBuffer = GFL_StrBufCreate(200, work->heapId);
     }
     src = GFL_MsgDataLoadStrbufNew(work->msgData, messageId);
-    GFL_WordSetFormatStrbuf(wordSet, work->strbuf, src);
-    work->stream = PrintStream_Create(work->windows[WINDOW_MESSAGE].window, 0, 0, work->strbuf, work->font,
+    GFL_WordSetFormatStrbuf(wordSet, work->stringBuffer, src);
+    work->stream = PrintStream_Create(work->windows[WINDOW_MESSAGE].window, 0, 0, work->stringBuffer, work->font,
                                       TextSpeed_GetCurrentWait(), work->tcbManager, 4, work->heapId, 15);
     window = work->windows[WINDOW_MESSAGE].window;
     BmpWin_TransferNow(window);

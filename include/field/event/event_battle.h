@@ -11,9 +11,9 @@
 // A wild battle, and the same with the index of the special Pokémon met, 0xff for none
 // callerReturns is whether the caller returns to the field after the battle, and handles a loss, itself
 GameEvent *EventWildBattleCall_CreateCore(GameSystem *gsys, Field *field, BtlSetup *setup, u8 callerReturns,
-                                          u32 encountMode, u8 specialIndex);
+                                          u32 encounterMode, u8 specialIndex);
 GameEvent *EventWildBattleCall_Create(GameSystem *gsys, Field *field, BtlSetup *setup, u8 callerReturns,
-                                      u32 encountMode);
+                                      u32 encounterMode);
 // A battle against a trainer of the field, with flags for its kind
 GameEvent *EventTrainerBattleCall_Create(GameSystem *gsys, Field *field, u32 style, u32 partnerId, u32 trainerId,
                                          u32 trainerId2, u32 flags);

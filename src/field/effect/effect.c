@@ -48,7 +48,7 @@ struct FieldEffects {
     u16 taskCount;
     u8 season;
     u8 isExterior;
-    void *tcbMgrWork;
+    void *tcbManagerWork;
     TCBManager *tcbMgr;
     FieldEffectTaskStore *taskStore;
     const u8 *luminanceTable;
@@ -63,8 +63,8 @@ static void FieldEffects_TCBManagerUpdate(FieldEffects *effects);
 static void FieldEffects_DrawObjects(FieldEffects *effects);
 static FieldEffectTaskStore *FieldEffectTCBStore_Create(HeapID heapId, TCBManager *tcbMgr, u32 count,
                                                         FieldEffects *effects);
-static void FieldEffects_DeleteObjectMgr(FieldEffectTaskStore *store);
-static void FieldEffects_DrawObjectMgr(FieldEffectTaskStore *store);
+static void FieldEffects_DeleteObjectManager(FieldEffectTaskStore *store);
+static void FieldEffects_DrawObjectManager(FieldEffectTaskStore *store);
 static FieldEffectTask *FieldTerrainEffectTCB_Create(FieldEffectTaskStore *store, const FieldEffectTaskVTable *vtable,
                                                      const VecFx32 *pos, u32 mode, void *params, u32 priority);
 static void FieldEffects_ObjectTask(TCB *tcb, void *data);
@@ -76,56 +76,56 @@ const u32 STATIC_LOADED_FIELD_EFFECT_COUNT = 21;
 static const VecFx32 FIELD_EFFECT_SCALE = { FX32_CONST(8), FX32_CONST(8), FX32_CONST(8) };
 
 const u32 STATIC_LOADED_FIELD_EFFECT_IDS[21] = {
-    FLDEFF_SHADOW,
-    FLDEFF_DUST,
-    FLDEFF_GRASS,
-    FLDEFF_SURF_POKEMON,
-    FLDEFF_EMOTION_BUBBLE,
-    FLDEFF_FOOTMARK,
-    FLDEFF_REFLECT,
-    FLDEFF_RIPPLE,
-    FLDEFF_HIDE,
-    FLDEFF_BUBBLE,
-    FLDEFF_SPLASH,
-    FLDEFF_FISHING,
-    FLDEFF_CUT,
-    FLDEFF_LEAVES,
-    FLDEFF_FES_SPARKLE,
-    FLDEFF_ENCOUNT_GRASS,
-    FLDEFF_ENCOUNT_REALLY_TALL_GRASS,
-    FLDEFF_ENCOUNT_DUST_CLOUD,
-    FLDEFF_ENCOUNT_WATER_0,
-    FLDEFF_ENCOUNT_WATER_1,
-    FLDEFF_ENCOUNT_FLYING_SHADOW,
+    FIELD_EFFECT_SHADOW,
+    FIELD_EFFECT_DUST,
+    FIELD_EFFECT_GRASS,
+    FIELD_EFFECT_SURF_POKEMON,
+    FIELD_EFFECT_EMOTION_BUBBLE,
+    FIELD_EFFECT_FOOTMARK,
+    FIELD_EFFECT_REFLECT,
+    FIELD_EFFECT_RIPPLE,
+    FIELD_EFFECT_HIDE,
+    FIELD_EFFECT_BUBBLE,
+    FIELD_EFFECT_SPLASH,
+    FIELD_EFFECT_FISHING,
+    FIELD_EFFECT_CUT,
+    FIELD_EFFECT_LEAVES,
+    FIELD_EFFECT_FUNFEST_SPARKLE,
+    FIELD_EFFECT_ENCOUNTER_GRASS,
+    FIELD_EFFECT_ENCOUNTER_REALLY_TALL_GRASS,
+    FIELD_EFFECT_ENCOUNTER_DUST_CLOUD,
+    FIELD_EFFECT_ENCOUNTER_WATER_0,
+    FIELD_EFFECT_ENCOUNTER_WATER_1,
+    FIELD_EFFECT_ENCOUNTER_FLYING_SHADOW,
 };
 
-static const FieldEffectVTable FIELD_EFFECT_VTABLES[FLDEFF_MAX + 1] = {
-    { FLDEFF_SHADOW, FieldEffect_Shadow_Create, FieldEffect_Shadow_Free },
-    { FLDEFF_DUST, playSmokeEffect, freeSmokeEffect },
-    { FLDEFF_GRASS, loadGrassEffects, freeGrassEffects },
-    { FLDEFF_SURF_POKEMON, FldeffSurfPokemon_Create, FldeffSurfPokemon_Delete },
-    { FLDEFF_EMOTION_BUBBLE, FldeffEmotionBubble_Create, FldeffEmotionBubble_Delete },
-    { FLDEFF_FOOTMARK, Footmark_Init, Footmark_Delete },
-    { FLDEFF_REFLECT, FldeffReflect_Create, FldeffReflect_Delete },
-    { FLDEFF_RIPPLE, FldeffRipple_Create, FldeffRipple_Delete },
-    { FLDEFF_SURF_POKEMON_SPLASH, FldeffSurfPokemonSplash_Create, FldeffSurfPokemonSplash_Delete },
-    { FLDEFF_ROCK_SMASH, FldeffRockSmash_Create, FldeffRockSmash_Delete },
-    { FLDEFF_D06_ELECTRIC, StoneTask_Create, D06Electric_Delete },
-    { FLDEFF_CUT, FldeffCut_Create, FldeffCut_Delete },
-    { FLDEFF_FISHING, FldeffFishing_Create, FldeffFishing_Delete },
-    { FLDEFF_BTRAIN, FieldEffect_BTrain_Create, FieldEffect_BTrain_Free },
-    { FLDEFF_HIDE, Hide_CreateResources, Hide_DeleteResources },
-    { FLDEFF_BUBBLE, FldeffBubble_CreateRes, FldeffBubble_DeleteRes },
-    { FLDEFF_SPLASH, FldeffSplash_CreateModelRes, FldeffSplash_DeleteModelRes },
-    { FLDEFF_LEAVES, FldeffLeaves_Create, FldeffLeaves_Delete },
-    { FLDEFF_FES_SPARKLE, FldeffFesSparkle_Create, FldeffFesSparkle_Delete },
-    { FLDEFF_ENCOUNT_GRASS, EncountTask_CreateGrass, EncountTask_Delete },
-    { FLDEFF_ENCOUNT_REALLY_TALL_GRASS, EncountTask_CreateReallyTallGrass, EncountTask_Delete },
-    { FLDEFF_ENCOUNT_DUST_CLOUD, EncountTask_CreateDustCloud, EncountTask_Delete },
-    { FLDEFF_ENCOUNT_WATER_0, EncountTask_CreateWater0, EncountTask_Delete },
-    { FLDEFF_ENCOUNT_WATER_1, EncountTask_CreateWater1, EncountTask_Delete },
-    { FLDEFF_ENCOUNT_FLYING_SHADOW, EncountTask_CreateFlyingShadow, EncountTask_Delete },
-    { FLDEFF_NONE, NULL, NULL },
+static const FieldEffectVTable FIELD_EFFECT_VTABLES[FIELD_EFFECT_MAX + 1] = {
+    { FIELD_EFFECT_SHADOW, FieldEffect_Shadow_Create, FieldEffect_Shadow_Free },
+    { FIELD_EFFECT_DUST, playSmokeEffect, freeSmokeEffect },
+    { FIELD_EFFECT_GRASS, loadGrassEffects, freeGrassEffects },
+    { FIELD_EFFECT_SURF_POKEMON, FieldEffectSurfPokemon_Create, FieldEffectSurfPokemon_Delete },
+    { FIELD_EFFECT_EMOTION_BUBBLE, FieldEffectEmotionBubble_Create, FieldEffectEmotionBubble_Delete },
+    { FIELD_EFFECT_FOOTMARK, Footmark_Init, Footmark_Delete },
+    { FIELD_EFFECT_REFLECT, FieldEffectReflect_Create, FieldEffectReflect_Delete },
+    { FIELD_EFFECT_RIPPLE, FieldEffectRipple_Create, FieldEffectRipple_Delete },
+    { FIELD_EFFECT_SURF_POKEMON_SPLASH, FieldEffectSurfPokemonSplash_Create, FieldEffectSurfPokemonSplash_Delete },
+    { FIELD_EFFECT_ROCK_SMASH, FieldEffectRockSmash_Create, FieldEffectRockSmash_Delete },
+    { FIELD_EFFECT_D06_ELECTRIC, StoneTask_Create, D06Electric_Delete },
+    { FIELD_EFFECT_CUT, FieldEffectCut_Create, FieldEffectCut_Delete },
+    { FIELD_EFFECT_FISHING, FieldEffectFishing_Create, FieldEffectFishing_Delete },
+    { FIELD_EFFECT_BTRAIN, FieldEffect_BTrain_Create, FieldEffect_BTrain_Free },
+    { FIELD_EFFECT_HIDE, Hide_CreateResources, Hide_DeleteResources },
+    { FIELD_EFFECT_BUBBLE, FieldEffectBubble_CreateResource, FieldEffectBubble_DeleteResource },
+    { FIELD_EFFECT_SPLASH, FieldEffectSplash_CreateModelResource, FieldEffectSplash_DeleteModelResource },
+    { FIELD_EFFECT_LEAVES, FieldEffectLeaves_Create, FieldEffectLeaves_Delete },
+    { FIELD_EFFECT_FUNFEST_SPARKLE, FieldEffectFunfestSparkle_Create, FieldEffectFunfestSparkle_Delete },
+    { FIELD_EFFECT_ENCOUNTER_GRASS, EncounterTask_CreateGrass, EncounterTask_Delete },
+    { FIELD_EFFECT_ENCOUNTER_REALLY_TALL_GRASS, EncounterTask_CreateReallyTallGrass, EncounterTask_Delete },
+    { FIELD_EFFECT_ENCOUNTER_DUST_CLOUD, EncounterTask_CreateDustCloud, EncounterTask_Delete },
+    { FIELD_EFFECT_ENCOUNTER_WATER_0, EncounterTask_CreateWater0, EncounterTask_Delete },
+    { FIELD_EFFECT_ENCOUNTER_WATER_1, EncounterTask_CreateWater1, EncounterTask_Delete },
+    { FIELD_EFFECT_ENCOUNTER_FLYING_SHADOW, EncounterTask_CreateFlyingShadow, EncounterTask_Delete },
+    { FIELD_EFFECT_NONE, NULL, NULL },
 };
 
 FieldEffects *FieldEffects_Create(Field *field, int count, HeapID heapId) {
@@ -170,7 +170,7 @@ Field *FieldEffects_GetField(FieldEffects *effects) {
 }
 
 struct FieldG3DObjSystem *FieldEffects_GetFieldMapData(FieldEffects *effects) {
-    return Field_GetG3DObjSys(effects->field);
+    return Field_GetG3DObjSystem(effects->field);
 }
 
 ArcTool *FieldEffects_GetArc(FieldEffects *effects) {
@@ -190,7 +190,7 @@ void FieldEffects_Load(FieldEffects *effects, const u32 *ids, u32 count) {
     const FieldEffectVTable *vtable;
 
     while (count != 0) {
-        handle = FieldEffects_GetHandleByID(effects, FLDEFF_NONE);
+        handle = FieldEffects_GetHandleByID(effects, FIELD_EFFECT_NONE);
         vtable = FieldEffects_GetVTable(*ids);
         handle->id = *ids;
         handle->data = vtable->create(effects, effects->heapId);
@@ -204,7 +204,7 @@ void FieldEffects_FreeEffect(FieldEffects *effects, u32 id) {
 
     if (handle != NULL) {
         FieldEffects_GetVTable(id)->free(effects, handle->data);
-        handle->id = FLDEFF_NONE;
+        handle->id = FIELD_EFFECT_NONE;
         handle->data = NULL;
     }
 }
@@ -227,7 +227,7 @@ static void FieldEffects_InitEffectBuffer(FieldEffects *effects) {
     handle = GFL_HeapAllocate(effects->heapId, effects->count * sizeof(FieldEffectHandle), TRUE, "field_effect.c", 373);
     effects->handles = handle;
     for (i = 0; i < effects->count; i++, handle++) {
-        handle->id = FLDEFF_NONE;
+        handle->id = FIELD_EFFECT_NONE;
     }
 }
 
@@ -236,9 +236,9 @@ static void FieldEffects_FreeEffectBuffer(FieldEffects *effects) {
     FieldEffectHandle *handle = effects->handles;
 
     for (i = 0; i < effects->count; i++, handle++) {
-        if (handle->id != FLDEFF_NONE) {
+        if (handle->id != FIELD_EFFECT_NONE) {
             FieldEffects_GetVTable(handle->id)->free(effects, handle->data);
-            handle->id = FLDEFF_NONE;
+            handle->id = FIELD_EFFECT_NONE;
             handle->data = NULL;
         }
     }
@@ -263,7 +263,7 @@ static const FieldEffectVTable *FieldEffects_GetVTable(u32 id) {
     int i;
     const FieldEffectVTable *vtable = FIELD_EFFECT_VTABLES;
 
-    for (i = 0; i < FLDEFF_MAX; i++, vtable++) {
+    for (i = 0; i < FIELD_EFFECT_MAX; i++, vtable++) {
         if (vtable->id == id) {
             return vtable;
         }
@@ -273,9 +273,9 @@ static const FieldEffectVTable *FieldEffects_GetVTable(u32 id) {
 
 void FieldEffects_TCBManagerInit(FieldEffects *effects, u32 count) {
     effects->taskCount = count;
-    effects->tcbMgrWork =
+    effects->tcbManagerWork =
         GFL_HeapAllocate(effects->heapId, GFL_TCBMgrCalcAllocSize(count), FALSE, "field_effect.c", 476);
-    effects->tcbMgr = GFL_TCBMgrCreate(count, effects->tcbMgrWork);
+    effects->tcbMgr = GFL_TCBMgrCreate(count, effects->tcbManagerWork);
     effects->taskStore = FieldEffectTCBStore_Create(effects->heapId, effects->tcbMgr, count, effects);
 }
 
@@ -286,9 +286,9 @@ FieldEffectTask *FieldEffects_TCBCreate(FieldEffects *effects, const FieldEffect
 
 static void FieldEffects_ExitObjectSystem(FieldEffects *effects) {
     if (effects->taskStore != NULL) {
-        FieldEffects_DeleteObjectMgr(effects->taskStore);
+        FieldEffects_DeleteObjectManager(effects->taskStore);
         GFL_TCBMgrDelete(effects->tcbMgr);
-        GFL_HeapFree(effects->tcbMgrWork);
+        GFL_HeapFree(effects->tcbManagerWork);
     }
 }
 
@@ -300,7 +300,7 @@ static void FieldEffects_TCBManagerUpdate(FieldEffects *effects) {
 
 static void FieldEffects_DrawObjects(FieldEffects *effects) {
     if (effects->taskStore != NULL) {
-        FieldEffects_DrawObjectMgr(effects->taskStore);
+        FieldEffects_DrawObjectManager(effects->taskStore);
     }
 }
 
@@ -316,7 +316,7 @@ static FieldEffectTaskStore *FieldEffectTCBStore_Create(HeapID heapId, TCBManage
     return store;
 }
 
-static void FieldEffects_DeleteObjectMgr(FieldEffectTaskStore *store) {
+static void FieldEffects_DeleteObjectManager(FieldEffectTaskStore *store) {
     u32 i;
 
     for (i = 0; i < store->count; i++) {
@@ -328,7 +328,7 @@ static void FieldEffects_DeleteObjectMgr(FieldEffectTaskStore *store) {
     GFL_HeapFree(store);
 }
 
-static void FieldEffects_DrawObjectMgr(FieldEffectTaskStore *store) {
+static void FieldEffects_DrawObjectManager(FieldEffectTaskStore *store) {
     u32 i;
 
     for (i = 0; i < store->count; i++) {
@@ -412,13 +412,13 @@ void *FieldEffects_GetObjectParam(FieldEffectTask *task) {
     return NULL;
 }
 
-void FieldEffects_GetObjectPos(FieldEffectTask *task, VecFx32 *pos) {
+void FieldEffects_GetObjectPosition(FieldEffectTask *task, VecFx32 *pos) {
     if (task != NULL) {
         *pos = task->pos;
     }
 }
 
-void FieldEffects_SetObjectPos(FieldEffectTask *task, const VecFx32 *pos) {
+void FieldEffects_SetObjectPosition(FieldEffectTask *task, const VecFx32 *pos) {
     if (task != NULL) {
         task->pos = *pos;
     }

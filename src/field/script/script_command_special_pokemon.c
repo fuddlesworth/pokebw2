@@ -11,17 +11,17 @@
 
 static void NuvemaGimmick_SetVisible(GameSystem *gsys);
 
-BOOL Scrcmd_SpPoke_NuvemaGimmickSetVisible(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_SpecialPokemon_NuvemaGimmickSetVisible(VM *vm, FieldScriptEnv *env) {
     NuvemaGimmick_SetVisible(FieldScriptEnv_GetGameSystem(env));
     return FALSE;
 }
 
-BOOL Scrcmd_SpPoke_NuvemaGimmickPlay(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_SpecialPokemon_NuvemaGimmickPlay(VM *vm, FieldScriptEnv *env) {
     GimmickNuvema_PlayModel(GSYS_GetField(FieldScriptEnv_GetGameSystem(env)));
     return FALSE;
 }
 
-BOOL Scrcmd_SpPoke_NuvemaGimmickWaitAnim(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_SpecialPokemon_NuvemaGimmickWaitAnim(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
 
     ScriptWork_CallEvent(work, GimmickNuvema_CreateWaitEvent(FieldScriptEnv_GetGameSystem(env)));

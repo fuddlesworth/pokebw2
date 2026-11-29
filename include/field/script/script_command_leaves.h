@@ -16,7 +16,7 @@ typedef struct {
 
 typedef struct {
     struct FieldG3DObjSystem *sys;
-    u16 resGroup;
+    u16 resourceGroup;
     u16 obj;
 } LeavesEffectWork;
 

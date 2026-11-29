@@ -20,14 +20,14 @@
 // The commands of the Pokémon World Tournament's stadium (plugin 7) that overlay 55 doesn't have
 
 // Puts the rival's name in a word of the WordSet
-static void WbtStadium_LoadRivalName(FieldScriptEnv *env, WordSet *wordSet, u32 index) {
+static void WorldTournamentStadium_LoadRivalName(FieldScriptEnv *env, WordSet *wordSet, u32 index) {
     GFL_WordSetLoadStr(
         wordSet, index,
         getPtrToRivalName(getHollow_RivalData(GameData_GetSaveControl(FieldScriptEnv_GetGameData(env)))));
 }
 
 // Puts the species of a Pokémon of the party in a word of the script's WordSet
-static void WbtStadium_LoadPartySpeciesName(FieldScriptEnv *env, PokeParty *party, u8 slot, u32 index) {
+static void WorldTournamentStadium_LoadPartySpeciesName(FieldScriptEnv *env, PokeParty *party, u8 slot, u32 index) {
     WordSet *wordSet = ScriptWork_GetWordSet(FieldScriptEnv_GetScriptWork(env));
 
     setPartyPokemonSpeciesNameToStrbuf(wordSet, index, PokeParty_GetPkm(party, slot));
@@ -46,14 +46,14 @@ BOOL Scrcmd_WbtStadium_ShowOpponentLine(VM *vm, FieldScriptEnv *env) {
     WbtSystem *sys = WbtCmd_GetSystem(env);
     u16 message = ScriptReadAny(vm, env);
     u16 value = ScriptReadAny(vm, env);
-    StrBuf *strbuf = ScriptWork_GetMainStrBuf(work);
+    StrBuf *stringBuffer = ScriptWork_GetMainStrBuf(work);
     WordSet *wordSet = ScriptWork_GetWordSet(work);
     StrBuf *text = ScriptWork_GetAltStrBuf(work);
 
     WbtBattle_LoadOpponentLine(sys, message, text);
-    WbtStadium_LoadRivalName(env, wordSet, 1);
-    GFL_WordSetFormatStrbuf(wordSet, strbuf, text);
-    return CallFieldActorMessageDispStrBuf(vm, env, strbuf, value, 0, 0);
+    WorldTournamentStadium_LoadRivalName(env, wordSet, 1);
+    GFL_WordSetFormatStrbuf(wordSet, stringBuffer, text);
+    return CallFieldActorMessageDisplayStringBuf(vm, env, stringBuffer, value, 0, 0);
 }
 
 BOOL Scrcmd_WbtStadium_CallBattle(VM *vm, FieldScriptEnv *env) {
@@ -71,16 +71,16 @@ BOOL Scrcmd_WbtStadium_CallBattle(VM *vm, FieldScriptEnv *env) {
 
 BOOL Scrcmd_WbtStadium_ShowOpponentLine7(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
-    StrBuf *strbuf = ScriptWork_GetMainStrBuf(work);
+    StrBuf *stringBuffer = ScriptWork_GetMainStrBuf(work);
     u16 value = ScriptReadAny(vm, env);
     WbtSystem *sys = WbtCmd_GetSystem(env);
     WordSet *wordSet = ScriptWork_GetWordSet(work);
     StrBuf *text = ScriptWork_GetAltStrBuf(work);
 
     WbtBattle_LoadOpponentLine(sys, WBT_TRAINER_LINE_INTRODUCTION, text);
-    WbtStadium_LoadRivalName(env, wordSet, 1);
-    GFL_WordSetFormatStrbuf(wordSet, strbuf, text);
-    return loadMsgBox(vm, env, strbuf, 0, value);
+    WorldTournamentStadium_LoadRivalName(env, wordSet, 1);
+    GFL_WordSetFormatStrbuf(wordSet, stringBuffer, text);
+    return loadMessageBox(vm, env, stringBuffer, 0, value);
 }
 
 // Puts the opponent's name in a word of the script's WordSet
@@ -90,10 +90,10 @@ BOOL Scrcmd_WbtStadium_WordSetOpponentName(VM *vm, FieldScriptEnv *env) {
     WbtSystem *sys = WbtCmd_GetSystem(env);
     u8 index = VM_Read8(vm);
     u32 gender = WbtBattle_GetOpponentFlag(sys);
-    StrBuf *strbuf = ScriptWork_GetAltStrBuf(work);
+    StrBuf *stringBuffer = ScriptWork_GetAltStrBuf(work);
 
-    WbtBattle_GetOpponentName(sys, strbuf);
-    GFL_WordSetSetStrbuf(wordSet, index, strbuf, gender, 1, 2);
+    WbtBattle_GetOpponentName(sys, stringBuffer);
+    GFL_WordSetSetStrbuf(wordSet, index, stringBuffer, gender, 1, 2);
     return FALSE;
 }
 
@@ -178,7 +178,7 @@ BOOL Scrcmd_WbtStadium_WordSetPickSpecies(VM *vm, FieldScriptEnv *env) {
     } else {
         party = WbtSystem_GetOpponentParty(sys);
     }
-    WbtStadium_LoadPartySpeciesName(env, party, slot, index);
+    WorldTournamentStadium_LoadPartySpeciesName(env, party, slot, index);
     return FALSE;
 }
 
@@ -186,7 +186,7 @@ BOOL Scrcmd_WbtStadium_WordSetPickSpecies(VM *vm, FieldScriptEnv *env) {
 BOOL Scrcmd_WbtStadium_ListPartyPokemon(VM *vm, FieldScriptEnv *env) {
     WbtSystem *sys = WbtCmd_GetSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
-    StrBuf *strbuf = ScriptWork_GetMainStrBuf(work);
+    StrBuf *stringBuffer = ScriptWork_GetMainStrBuf(work);
     StrBuf *text = ScriptWork_GetAltStrBuf(work);
     int count = WbtSystem_GetEntryCount(sys);
     PokeParty *party = WbtSystem_GetOpponentParty(sys);
@@ -203,8 +203,8 @@ BOOL Scrcmd_WbtStadium_ListPartyPokemon(VM *vm, FieldScriptEnv *env) {
             value = count;
             message = 55;
         }
-        WbtStadium_LoadPartySpeciesName(env, party, i, 0);
-        AddItemToListMenu(env, message, LIST_MENU_DESCRIPTION_NONE, value, strbuf, text);
+        WorldTournamentStadium_LoadPartySpeciesName(env, party, i, 0);
+        AddItemToListMenu(env, message, LIST_MENU_DESCRIPTION_NONE, value, stringBuffer, text);
     }
     return FALSE;
 }
@@ -228,7 +228,7 @@ BOOL Scrcmd_WbtStadium_SetNamePlates(VM *vm, FieldScriptEnv *env) {
     u16 trainerClass;
     StrBuf *name;
     StrBuf *playerName;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     u16 playerClass;
     u8 mode;
 
@@ -244,11 +244,11 @@ BOOL Scrcmd_WbtStadium_SetNamePlates(VM *vm, FieldScriptEnv *env) {
     switch (mode) {
     case WBT_STADIUM_NAMES_BOTH:
         name = ScriptWork_GetAltStrBuf(work);
-        strbuf = GFL_StrBufCreate(16, heapId);
-        WbtBattle_GetOpponentName(sys, strbuf);
+        stringBuffer = GFL_StrBufCreate(16, heapId);
+        WbtBattle_GetOpponentName(sys, stringBuffer);
         GFL_StrBufClear(name);
-        GFL_StrBufUncompress(name, strbuf);
-        GFL_StrBufFree(strbuf);
+        GFL_StrBufUncompress(name, stringBuffer);
+        GFL_StrBufFree(stringBuffer);
         playerName = copyTrainerNameToNewStrbuf(GetGameDataPlayerInfo(gameData)->name, heapId);
         break;
     case WBT_STADIUM_NAMES_PLAYER: {
@@ -263,11 +263,11 @@ BOOL Scrcmd_WbtStadium_SetNamePlates(VM *vm, FieldScriptEnv *env) {
     }
     case WBT_STADIUM_NAMES_OPPONENT:
         name = ScriptWork_GetAltStrBuf(work);
-        strbuf = GFL_StrBufCreate(16, heapId);
-        WbtBattle_GetOpponentName(sys, strbuf);
+        stringBuffer = GFL_StrBufCreate(16, heapId);
+        WbtBattle_GetOpponentName(sys, stringBuffer);
         GFL_StrBufClear(name);
-        GFL_StrBufUncompress(name, strbuf);
-        GFL_StrBufFree(strbuf);
+        GFL_StrBufUncompress(name, stringBuffer);
+        GFL_StrBufFree(stringBuffer);
         playerName = NULL;
         playerClass = 0;
         break;

@@ -21,8 +21,8 @@ GameEventReturnCode pcIdle(GameEvent *event, u32 *state, void *data);
 GameEvent *CreatePCIdleCallEvent(GameEvent *parent, GameSystem *gsys, Field *field);
 GameEventReturnCode pcLogOffSound(GameEvent *event, u32 *state, void *data);
 GameEvent *CreatePCLogOffCallEvent(GameEvent *parent, GameSystem *gsys, Field *field, u32 skipSound);
-GameEvent *Scrcmd_CreateSubProcEvent(GameSystem *gsys, u16 option, u16 *result);
-GameEventReturnCode Scrcmd_SubProcEventMain(GameEvent *event, u32 *state, void *data);
+GameEvent *ScriptCommand_CreateSubProcEvent(GameSystem *gsys, u16 option, u16 *result);
+GameEventReturnCode ScriptCommand_SubProcEventMain(GameEvent *event, u32 *state, void *data);
 
 extern const GameProcFunctions HALL_OF_FAME_PC_PROC_FUNCTIONS;
 

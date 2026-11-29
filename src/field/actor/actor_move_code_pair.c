@@ -51,11 +51,11 @@ typedef struct {
 
 // ActorTurnWork's state: turn to the actor's own facing, then to the player's whenever the player turns
 enum {
-    FACE_DIR_STEP_TURN_SELF,
-    FACE_DIR_STEP_WAIT_TURN,
-    FACE_DIR_STEP_RESOLVE_PLAYER_DIR,
-    FACE_DIR_STEP_TURN_PLAYER_DIR,
-    FACE_DIR_STEP_WAIT_PLAYER_TURN,
+    FACE_DIRECTION_STEP_TURN_SELF,
+    FACE_DIRECTION_STEP_WAIT_TURN,
+    FACE_DIRECTION_STEP_RESOLVE_PLAYER_DIRECTION,
+    FACE_DIRECTION_STEP_TURN_PLAYER_DIRECTION,
+    FACE_DIRECTION_STEP_WAIT_PLAYER_TURN,
 };
 
 // ActorWallWalkWork's mode: keep a hand on the wall, or turn back and change hands at the edge of the walk area
@@ -76,8 +76,8 @@ static BOOL FieldActorMove_LookPlayerWaitStep(FieldActor *actor, ActorFollowWork
 static BOOL FieldActorMove_UpdatePlayerTracking(FieldActor *actor, ActorFollowWork *work);
 static void FieldActorMove_StartPlayerTracking(FieldActor *actor, ActorFollowWork *work);
 static BOOL FieldActorMove_HasPlayerMoved(FieldActor *actor, ActorFollowWork *work);
-static void FieldActorMove_SavePlayerGridPos(FieldActor *actor, ActorFollowWork *work);
-static u32 FieldActorMove_GetPlayerCopyAcmd(FieldActor *actor);
+static void FieldActorMove_SavePlayerGridPosition(FieldActor *actor, ActorFollowWork *work);
+static u32 FieldActorMove_GetPlayerCopyActionCommand(FieldActor *actor);
 static BOOL FieldActorMove_StepToPlayerInitGrid(FieldActor *actor);
 static BOOL FieldActorMove_LookFellowTurn(FieldActor *actor, ActorFollowWork *work);
 static BOOL FieldActorMove_LookFellowWaitTurn(FieldActor *actor, ActorFollowWork *work);
@@ -86,26 +86,26 @@ static void FieldActorMove_StartFellowTracking(FieldActor *actor, ActorFollowWor
 static BOOL FieldActorMove_CanTurnToFellow(FieldActor *actor, ActorFollowWork *work);
 static BOOL FieldActorMove_TurnToFellow(FieldActor *actor, ActorFollowWork *work);
 static void FieldActorMove_InitHide(FieldActor *actor, u32 kind);
-static FieldEffectTask *FldeffHide_Create(FieldActor *actor, u32 kind);
+static FieldEffectTask *FieldEffectHide_Create(FieldActor *actor, u32 kind);
 static BOOL FieldActorMove_HideCreateEffect(FieldActor *actor, ActorEffectWork *work);
 static BOOL FieldActorMove_HideKeepEffect(FieldActor *actor, ActorEffectWork *work);
-static void FieldActorMove_InitFaceDir(FieldActor *actor, u32 unused, u32 flag);
-static BOOL FieldActorMove_FaceDirTurnSelf(FieldActor *actor, ActorTurnWork *work);
-static BOOL FieldActorMove_FaceDirWaitTurn(FieldActor *actor, ActorTurnWork *work);
-static BOOL FieldActorMove_FaceDirResolvePlayerDir(FieldActor *actor, ActorTurnWork *work);
-static BOOL FieldActorMove_FaceDirTurnPlayerDir(FieldActor *actor, ActorTurnWork *work);
-static BOOL FieldActorMove_FaceDirWaitPlayerTurn(FieldActor *actor, ActorTurnWork *work);
+static void FieldActorMove_InitFaceDirection(FieldActor *actor, u32 unused, u32 flag);
+static BOOL FieldActorMove_FaceDirectionTurnSelf(FieldActor *actor, ActorTurnWork *work);
+static BOOL FieldActorMove_FaceDirectionWaitTurn(FieldActor *actor, ActorTurnWork *work);
+static BOOL FieldActorMove_FaceDirectionResolvePlayerDirection(FieldActor *actor, ActorTurnWork *work);
+static BOOL FieldActorMove_FaceDirectionTurnPlayerDirection(FieldActor *actor, ActorTurnWork *work);
+static BOOL FieldActorMove_FaceDirectionWaitPlayerTurn(FieldActor *actor, ActorTurnWork *work);
 static void FieldActorMove_InitWallWalk(FieldActor *actor, s32 mode, s32 hand);
 static BOOL FieldActorMove_WallWalkStart(FieldActor *actor, ActorWallWalkWork *work);
 static BOOL FieldActorMove_WallWalkStep(FieldActor *actor, ActorWallWalkWork *work);
 static BOOL FieldActorMove_WallWalkWaitStep(FieldActor *actor, ActorWallWalkWork *work);
-static BOOL FieldActorMove_IsWallBesidePos(FieldActor *actor, const VecFx32 *pos, u32 dir, u32 hand);
-static BOOL FieldActorMove_IsWallBehindPos(FieldActor *actor, const VecFx32 *pos, u32 dir, u32 hand);
+static BOOL FieldActorMove_IsWallBesidePosition(FieldActor *actor, const VecFx32 *pos, u32 dir, u32 hand);
+static BOOL FieldActorMove_IsWallBehindPosition(FieldActor *actor, const VecFx32 *pos, u32 dir, u32 hand);
 static BOOL FieldActorMove_IsWallBeside(FieldActor *actor, u32 dir, u32 hand);
 static BOOL FieldActorMove_IsWallBehind(FieldActor *actor, u32 dir, u32 hand);
-static u32 FieldActorMove_GetWallWalkDir(FieldActor *actor, u32 dir, u32 hand);
-static u32 FieldActorMove_HitCheckWallWalkDir(FieldActor *actor, u32 *dir, u32 hand);
-static BOOL FieldActorMove_WallWalkStepOnce(FieldActor *actor, ActorWallWalkWork *work, u32 walkAcmd);
+static u32 FieldActorMove_GetWallWalkDirection(FieldActor *actor, u32 dir, u32 hand);
+static u32 FieldActorMove_HitCheckWallWalkDirection(FieldActor *actor, u32 *dir, u32 hand);
+static BOOL FieldActorMove_WallWalkStepOnce(FieldActor *actor, ActorWallWalkWork *work, u32 walkActionCommand);
 
 // The tables are declared in this order because MWCC lays out objects of the same size by where each was declared:
 // it is one that gives the ROM's .rodata (found with tools/decomp/rodata_order.py's model)
@@ -116,9 +116,10 @@ static BOOL (*const sLookPlayerSteps[])(FieldActor *actor,
 static BOOL (*const sHideSteps[])(FieldActor *actor, ActorEffectWork *work) = { FieldActorMove_HideCreateEffect,
                                                                                 FieldActorMove_HideKeepEffect };
 
-static BOOL (*const sFaceDirSteps[])(FieldActor *actor, ActorTurnWork *work) = {
-    FieldActorMove_FaceDirTurnSelf, FieldActorMove_FaceDirWaitTurn, FieldActorMove_FaceDirResolvePlayerDir,
-    FieldActorMove_FaceDirTurnPlayerDir, FieldActorMove_FaceDirWaitPlayerTurn
+static BOOL (*const sFaceDirectionSteps[])(FieldActor *actor, ActorTurnWork *work) = {
+    FieldActorMove_FaceDirectionTurnSelf, FieldActorMove_FaceDirectionWaitTurn,
+    FieldActorMove_FaceDirectionResolvePlayerDirection, FieldActorMove_FaceDirectionTurnPlayerDirection,
+    FieldActorMove_FaceDirectionWaitPlayerTurn
 };
 
 static BOOL (*const sLookFellowSteps[])(FieldActor *actor,
@@ -156,13 +157,13 @@ void FieldActorMove_InitLookPlayer(FieldActor *actor) {
     ActorFollowWork *work = ClearActorPositionBlock(actor, 8);
 
     FieldActorMove_UpdatePlayerTracking(actor, work);
-    FldAct_SetDrawStatus(actor, DRAW_STATUS_STOP);
-    FldAct_ClearMoving(actor);
+    FieldActor_SetDrawStatus(actor, DRAW_STATUS_STOP);
+    FieldActor_ClearMoving(actor);
     SetActorFlag8000(actor, 0);
 }
 
 void FieldActorMove_MoveLookPlayer(FieldActor *actor) {
-    ActorFollowWork *work = GetNPCRailPosPtrAddr(actor);
+    ActorFollowWork *work = GetNPCRailPositionPtrAddr(actor);
 
     if (FieldActorMove_UpdatePlayerTracking(actor, work)) {
         while (sLookPlayerSteps[work->state](actor, work) == TRUE) {
@@ -174,15 +175,15 @@ void FieldActorMove_DeleteLookPlayer(FieldActor *actor) {
 }
 
 static BOOL FieldActorMove_LookPlayerWaitPlayerStep(FieldActor *actor, ActorFollowWork *work) {
-    FldAct_ClearMoving(actor);
-    FldAct_ClearMoveEnd(actor);
+    FieldActor_ClearMoving(actor);
+    FieldActor_ClearMoveEnd(actor);
     if (IsActorHidden(actor)) {
         return FALSE;
     }
     if (FieldActorMove_HasPlayerMoved(actor, work) == TRUE) {
-        FieldActorMove_SavePlayerGridPos(actor, work);
+        FieldActorMove_SavePlayerGridPosition(actor, work);
         if (FieldActorMove_StepToPlayerInitGrid(actor) == TRUE) {
-            FldAct_SetMoving(actor);
+            FieldActor_SetMoving(actor);
             work->state++;
             return TRUE;
         }
@@ -191,8 +192,8 @@ static BOOL FieldActorMove_LookPlayerWaitPlayerStep(FieldActor *actor, ActorFoll
 }
 
 static BOOL FieldActorMove_LookPlayerWaitStep(FieldActor *actor, ActorFollowWork *work) {
-    if (FieldAcmdTCB_Update(actor) == TRUE) {
-        FldAct_ClearMoving(actor);
+    if (FieldActionCommandTCB_Update(actor) == TRUE) {
+        FieldActor_ClearMoving(actor);
         work->state = 0;
     }
     return FALSE;
@@ -232,33 +233,33 @@ static BOOL FieldActorMove_HasPlayerMoved(FieldActor *actor, ActorFollowWork *wo
     return FALSE;
 }
 
-static void FieldActorMove_SavePlayerGridPos(FieldActor *actor, ActorFollowWork *work) {
+static void FieldActorMove_SavePlayerGridPosition(FieldActor *actor, ActorFollowWork *work) {
     FieldActor *player = FindPlayerFieldActor(GetActorMModelSystem(actor));
 
     work->x = GetGPosX(player);
     work->z = GetGPosZ(player);
 }
 
-static u32 FieldActorMove_GetPlayerCopyAcmd(FieldActor *actor) {
-    u16 acmd = FldAct_GetAcmd(FindPlayerFieldActor(GetActorMModelSystem(actor)));
+static u32 FieldActorMove_GetPlayerCopyActionCommand(FieldActor *actor) {
+    u16 acmd = FieldActor_GetActionCommand(FindPlayerFieldActor(GetActorMModelSystem(actor)));
 
     switch (acmd) {
-    case ACMD_DASH + DIR_UP:
-        return ACMD_WALK_4F + DIR_UP;
-    case ACMD_DASH + DIR_DOWN:
-        return ACMD_WALK_4F + DIR_DOWN;
-    case ACMD_DASH + DIR_LEFT:
-        return ACMD_WALK_4F + DIR_LEFT;
-    case ACMD_DASH + DIR_RIGHT:
-        return ACMD_WALK_4F + DIR_RIGHT;
-    case ACMD_DASH_UPHILL + DIR_UP:
-        return ACMD_WALK_UPHILL_4F + DIR_UP;
-    case ACMD_DASH_UPHILL + DIR_DOWN:
-        return ACMD_WALK_UPHILL_4F + DIR_DOWN;
-    case ACMD_DASH_UPHILL + DIR_LEFT:
-        return ACMD_WALK_UPHILL_4F + DIR_LEFT;
-    case ACMD_DASH_UPHILL + DIR_RIGHT:
-        return ACMD_WALK_UPHILL_4F + DIR_RIGHT;
+    case ACTION_COMMAND_DASH + DIR_UP:
+        return ACTION_COMMAND_WALK_4F + DIR_UP;
+    case ACTION_COMMAND_DASH + DIR_DOWN:
+        return ACTION_COMMAND_WALK_4F + DIR_DOWN;
+    case ACTION_COMMAND_DASH + DIR_LEFT:
+        return ACTION_COMMAND_WALK_4F + DIR_LEFT;
+    case ACTION_COMMAND_DASH + DIR_RIGHT:
+        return ACTION_COMMAND_WALK_4F + DIR_RIGHT;
+    case ACTION_COMMAND_DASH_UPHILL + DIR_UP:
+        return ACTION_COMMAND_WALK_UPHILL_4F + DIR_UP;
+    case ACTION_COMMAND_DASH_UPHILL + DIR_DOWN:
+        return ACTION_COMMAND_WALK_UPHILL_4F + DIR_DOWN;
+    case ACTION_COMMAND_DASH_UPHILL + DIR_LEFT:
+        return ACTION_COMMAND_WALK_UPHILL_4F + DIR_LEFT;
+    case ACTION_COMMAND_DASH_UPHILL + DIR_RIGHT:
+        return ACTION_COMMAND_WALK_UPHILL_4F + DIR_RIGHT;
     }
     return acmd;
 }
@@ -267,16 +268,16 @@ static BOOL FieldActorMove_StepToPlayerInitGrid(FieldActor *actor) {
     FieldActor *player = FindPlayerFieldActor(GetActorMModelSystem(actor));
     s32 x = GetGPosX(actor);
     s32 z = GetGPosZ(actor);
-    s32 playerInitX = FldAct_GetInitGPosX(player);
-    s32 playerInitZ = FldAct_GetInitGPosZ(player);
+    s32 playerInitX = FieldActor_GetInitGPositionX(player);
+    s32 playerInitZ = FieldActor_GetInitGPositionZ(player);
     u32 acmd;
 
     if (x != playerInitX || z != playerInitZ) {
-        acmd = FieldActorMove_GetPlayerCopyAcmd(actor);
-        if (acmd == ACMD_NONE) {
+        acmd = FieldActorMove_GetPlayerCopyActionCommand(actor);
+        if (acmd == ACTION_COMMAND_NONE) {
             return FALSE;
         }
-        StartDirAcmd(actor, GetDirFromPosToPos(x, z, playerInitX, playerInitZ), acmd);
+        StartDirectionActionCommand(actor, GetDirFromPosToPos(x, z, playerInitX, playerInitZ), acmd);
         return TRUE;
     }
     return FALSE;
@@ -286,13 +287,13 @@ void FieldActorMove_InitLookFellow(FieldActor *actor) {
     ActorFollowWork *work = ClearActorPositionBlock(actor, 12);
 
     FieldActorMove_UpdateFellowTracking(actor, work);
-    FldAct_SetDrawStatus(actor, DRAW_STATUS_STOP);
-    FldAct_ClearMoving(actor);
+    FieldActor_SetDrawStatus(actor, DRAW_STATUS_STOP);
+    FieldActor_ClearMoving(actor);
     work->active = 0;
 }
 
 void FieldActorMove_MoveLookFellow(FieldActor *actor) {
-    ActorFollowWork *work = GetNPCRailPosPtrAddr(actor);
+    ActorFollowWork *work = GetNPCRailPositionPtrAddr(actor);
 
     if (FieldActorMove_UpdateFellowTracking(actor, work)) {
         while (sLookFellowSteps[work->state](actor, work) == TRUE) {
@@ -304,17 +305,17 @@ void FieldActorMove_DeleteLookFellow(FieldActor *actor) {
 }
 
 void FieldActorMove_ClearFellowTracking(FieldActor *actor) {
-    ActorFollowWork *work = GetNPCRailPosPtrAddr(actor);
+    ActorFollowWork *work = GetNPCRailPositionPtrAddr(actor);
 
     work->active = 0;
 }
 
 static BOOL FieldActorMove_LookFellowTurn(FieldActor *actor, ActorFollowWork *work) {
-    FldAct_ClearMoving(actor);
-    FldAct_ClearMoveEnd(actor);
+    FieldActor_ClearMoving(actor);
+    FieldActor_ClearMoveEnd(actor);
     if (FieldActorMove_CanTurnToFellow(actor, work) == TRUE) {
         if (FieldActorMove_TurnToFellow(actor, work) == TRUE) {
-            FldAct_SetMoving(actor);
+            FieldActor_SetMoving(actor);
             work->state++;
             return TRUE;
         }
@@ -323,10 +324,10 @@ static BOOL FieldActorMove_LookFellowTurn(FieldActor *actor, ActorFollowWork *wo
 }
 
 static BOOL FieldActorMove_LookFellowWaitTurn(FieldActor *actor, ActorFollowWork *work) {
-    if (!FieldAcmdTCB_Update(actor)) {
+    if (!FieldActionCommandTCB_Update(actor)) {
         return FALSE;
     }
-    FldAct_ClearMoving(actor);
+    FieldActor_ClearMoving(actor);
     work->state = 0;
     return FALSE;
 }
@@ -336,7 +337,7 @@ FieldActor *FindPairedTrainerActor(FieldActor *actor) {
     u32 index = 0;
     u16 evType = GetActorEvType(actor);
     u16 zoneId = GetActorZoneID(actor);
-    MMSys *mmSys = GetActorMModelSystem(actor);
+    MMSys *mmSystem = GetActorMModelSystem(actor);
     u16 trainerId = GetNPCTrainerID(actor);
 
     switch (evType) {
@@ -349,7 +350,7 @@ FieldActor *FindPairedTrainerActor(FieldActor *actor) {
     case ACTOR_EVENT_TYPE_TRAINER_WALK_SPIN_COUNTERCLOCKWISE:
     case ACTOR_EVENT_TYPE_TRAINER_WALK_SPIN_CLOCKWISE:
     case ACTOR_EVENT_TYPE_SPIN_COUNTERCLOCKWISE:
-        while (NextActor(mmSys, &other, &index) == TRUE) {
+        while (NextActor(mmSystem, &other, &index) == TRUE) {
             if (actor != other && zoneId == GetActorZoneID(other) && trainerId == GetNPCTrainerID(other)) {
                 return other;
             }
@@ -364,13 +365,13 @@ static BOOL FieldActorMove_UpdateFellowTracking(FieldActor *actor, ActorFollowWo
     u16 trainerId;
     u32 index;
     FieldActor *other;
-    MMSys *mmSys;
+    MMSys *mmSystem;
 
-    mmSys = GetActorMModelSystem(actor);
+    mmSystem = GetActorMModelSystem(actor);
     index = 0;
     zoneId = GetActorZoneID(actor);
     trainerId = GetNPCTrainerID(actor);
-    while (NextActor(mmSys, &other, &index) == TRUE) {
+    while (NextActor(mmSystem, &other, &index) == TRUE) {
         if (actor != other && zoneId == GetActorZoneID(other) && trainerId == GetNPCTrainerID(other)) {
             if (work->active == 0) {
                 FieldActorMove_StartFellowTracking(actor, work, other);
@@ -394,8 +395,8 @@ static BOOL FieldActorMove_CanTurnToFellow(FieldActor *actor, ActorFollowWork *w
     FieldActor *target = work->target;
     s32 x = GetGPosX(actor);
     s32 z = GetGPosZ(actor);
-    s32 targetInitX = FldAct_GetInitGPosX(target);
-    s32 targetInitZ = FldAct_GetInitGPosZ(target);
+    s32 targetInitX = FieldActor_GetInitGPositionX(target);
+    s32 targetInitZ = FieldActor_GetInitGPositionZ(target);
 
     if (x != targetInitX || z != targetInitZ) {
         if (IsActorFlag16(target) == TRUE || !CheckActorMovementFlag(target, 0x1808)) {
@@ -410,8 +411,8 @@ static BOOL FieldActorMove_TurnToFellow(FieldActor *actor, ActorFollowWork *work
     s32 z = GetGPosZ(actor);
     s32 targetX = GetGPosX(work->target);
     s32 targetZ = GetGPosZ(work->target);
-    s32 targetInitX = FldAct_GetInitGPosX(work->target);
-    s32 targetInitZ = FldAct_GetInitGPosZ(work->target);
+    s32 targetInitX = FieldActor_GetInitGPositionX(work->target);
+    s32 targetInitZ = FieldActor_GetInitGPositionZ(work->target);
     s32 dir;
 
     if (x == targetX && z == targetZ) {
@@ -421,7 +422,7 @@ static BOOL FieldActorMove_TurnToFellow(FieldActor *actor, ActorFollowWork *work
     x += GetDirectionVectorCompX(dir);
     z += GetDirectionVectorCompZ(dir);
     if (x != targetX || z != targetZ) {
-        StartDirAcmd(actor, dir, ACMD_WALK_8F);
+        StartDirectionActionCommand(actor, dir, ACTION_COMMAND_WALK_8F);
         return TRUE;
     }
     return FALSE;
@@ -431,12 +432,12 @@ static void FieldActorMove_InitHide(FieldActor *actor, u32 kind) {
     ActorEffectWork *work = ClearActorPositionBlock(actor, 8);
 
     work->kind = kind;
-    FldAct_SetDrawStatus(actor, DRAW_STATUS_STOP);
-    FldAct_ClearMoving(actor);
+    FieldActor_SetDrawStatus(actor, DRAW_STATUS_STOP);
+    FieldActor_ClearMoving(actor);
     SetActorMovementFlag(actor, ACTOR_MOVEMENT_FLAG_HIDE_SHADOW);
     VecFx32 offset = { 0, -32 * FX32_ONE, 0 };
 
-    SetActorWPosOffset(actor, &offset);
+    SetActorWPositionOffset(actor, &offset);
 }
 
 void FieldActorMove_InitHideKind0Code33(FieldActor *actor) {
@@ -460,7 +461,7 @@ void FieldActorMove_InitHideKind2Code55(FieldActor *actor) {
 }
 
 void FieldActorMove_MoveHide(FieldActor *actor) {
-    ActorEffectWork *work = GetNPCRailPosPtrAddr(actor);
+    ActorEffectWork *work = GetNPCRailPositionPtrAddr(actor);
 
     while (sHideSteps[work->state](actor, work) == TRUE) {
     }
@@ -475,28 +476,28 @@ void FieldActorMove_DeleteHide(FieldActor *actor) {
 }
 
 void FieldActorMove_RecoverHide(FieldActor *actor) {
-    ActorEffectWork *work = GetNPCRailPosPtrAddr(actor);
+    ActorEffectWork *work = GetNPCRailPositionPtrAddr(actor);
 
     work->state = 0;
     FieldActorMove_SetHideEffect(actor, NULL);
     if (work->hasEffect == 0) {
         VecFx32 offset = { 0, -32 * FX32_ONE, 0 };
 
-        SetActorWPosOffset(actor, &offset);
+        SetActorWPositionOffset(actor, &offset);
         SetActorMovementFlag(actor, ACTOR_MOVEMENT_FLAG_HIDE_SHADOW);
     }
 }
 
-static FieldEffectTask *FldeffHide_Create(FieldActor *actor, u32 kind) {
-    return HideTask_Start(Field_GetFieldEffects(GetMMSysField(GetActorMModelSystem(actor))), actor, kind);
+static FieldEffectTask *FieldEffectHide_Create(FieldActor *actor, u32 kind) {
+    return HideTask_Start(Field_GetFieldEffects(GetMMSystemField(GetActorMModelSystem(actor))), actor, kind);
 }
 
 static BOOL FieldActorMove_HideCreateEffect(FieldActor *actor, ActorEffectWork *work) {
     if (work->hasEffect == 0) {
-        FieldActorMove_SetHideEffect(actor, FldeffHide_Create(actor, work->kind));
+        FieldActorMove_SetHideEffect(actor, FieldEffectHide_Create(actor, work->kind));
     }
-    FldAct_ClearMoving(actor);
-    FldAct_ClearMoveEnd(actor);
+    FieldActor_ClearMoving(actor);
+    FieldActor_ClearMoveEnd(actor);
     work->state++;
     return FALSE;
 }
@@ -504,8 +505,8 @@ static BOOL FieldActorMove_HideCreateEffect(FieldActor *actor, ActorEffectWork *
 static BOOL FieldActorMove_HideKeepEffect(FieldActor *actor, ActorEffectWork *work) {
     if (work->hasEffect == 0) {
         if (FieldActorMove_GetHideEffect(actor) == NULL) {
-            if (FldAct_IsDrawReady(actor) == TRUE) {
-                FieldActorMove_SetHideEffect(actor, FldeffHide_Create(actor, work->kind));
+            if (FieldActor_IsDrawReady(actor) == TRUE) {
+                FieldActorMove_SetHideEffect(actor, FieldEffectHide_Create(actor, work->kind));
             }
         }
         SetActorMovementFlag(actor, ACTOR_MOVEMENT_FLAG_HIDE_SHADOW);
@@ -514,117 +515,118 @@ static BOOL FieldActorMove_HideKeepEffect(FieldActor *actor, ActorEffectWork *wo
 }
 
 void FieldActorMove_SetHideEffect(FieldActor *actor, FieldEffectTask *task) {
-    ActorEffectWork *work = GetNPCRailPosPtrAddr(actor);
+    ActorEffectWork *work = GetNPCRailPositionPtrAddr(actor);
 
     work->task = task;
 }
 
 FieldEffectTask *FieldActorMove_GetHideEffect(FieldActor *actor) {
-    ActorEffectWork *work = GetNPCRailPosPtrAddr(actor);
+    ActorEffectWork *work = GetNPCRailPositionPtrAddr(actor);
 
     return work->task;
 }
 
 void FieldActorMove_SetHideNoEffect(FieldActor *actor) {
-    ActorEffectWork *work = GetNPCRailPosPtrAddr(actor);
+    ActorEffectWork *work = GetNPCRailPositionPtrAddr(actor);
 
     work->hasEffect = 1;
 }
 
-static void FieldActorMove_InitFaceDir(FieldActor *actor, u32 unused, u32 flag) {
+static void FieldActorMove_InitFaceDirection(FieldActor *actor, u32 unused, u32 flag) {
     ActorTurnWork *work = ClearActorPositionBlock(actor, 4);
 
     work->dir = DIR_NONE;
     work->flag = flag;
-    CheckSetActorFaceDir(actor, DIR_UP);
+    CheckSetActorFaceDirection(actor, DIR_UP);
 }
 
-void FieldActorMove_InitFaceDirSet0(FieldActor *actor) {
-    FieldActorMove_InitFaceDir(actor, 0, 0);
+void FieldActorMove_InitFaceDirectionSet0(FieldActor *actor) {
+    FieldActorMove_InitFaceDirection(actor, 0, 0);
 }
 
-void FieldActorMove_InitFaceDirSet1(FieldActor *actor) {
-    FieldActorMove_InitFaceDir(actor, 1, 0);
+void FieldActorMove_InitFaceDirectionSet1(FieldActor *actor) {
+    FieldActorMove_InitFaceDirection(actor, 1, 0);
 }
 
-void FieldActorMove_InitFaceDirSet2(FieldActor *actor) {
-    FieldActorMove_InitFaceDir(actor, 2, 0);
+void FieldActorMove_InitFaceDirectionSet2(FieldActor *actor) {
+    FieldActorMove_InitFaceDirection(actor, 2, 0);
 }
 
-void FieldActorMove_InitFaceDirSet3(FieldActor *actor) {
-    FieldActorMove_InitFaceDir(actor, 3, 0);
+void FieldActorMove_InitFaceDirectionSet3(FieldActor *actor) {
+    FieldActorMove_InitFaceDirection(actor, 3, 0);
 }
 
-void FieldActorMove_InitFaceDirFlagSet0(FieldActor *actor) {
-    FieldActorMove_InitFaceDir(actor, 0, 1);
+void FieldActorMove_InitFaceDirectionFlagSet0(FieldActor *actor) {
+    FieldActorMove_InitFaceDirection(actor, 0, 1);
 }
 
-void FieldActorMove_InitFaceDirFlagSet1(FieldActor *actor) {
-    FieldActorMove_InitFaceDir(actor, 1, 1);
+void FieldActorMove_InitFaceDirectionFlagSet1(FieldActor *actor) {
+    FieldActorMove_InitFaceDirection(actor, 1, 1);
 }
 
-void FieldActorMove_InitFaceDirFlagSet2(FieldActor *actor) {
-    FieldActorMove_InitFaceDir(actor, 2, 1);
+void FieldActorMove_InitFaceDirectionFlagSet2(FieldActor *actor) {
+    FieldActorMove_InitFaceDirection(actor, 2, 1);
 }
 
-void FieldActorMove_InitFaceDirFlagSet3(FieldActor *actor) {
-    FieldActorMove_InitFaceDir(actor, 3, 1);
+void FieldActorMove_InitFaceDirectionFlagSet3(FieldActor *actor) {
+    FieldActorMove_InitFaceDirection(actor, 3, 1);
 }
 
-void FieldActorMove_MoveFaceDir(FieldActor *actor) {
-    ActorTurnWork *work = GetNPCRailPosPtrAddr(actor);
+void FieldActorMove_MoveFaceDirection(FieldActor *actor) {
+    ActorTurnWork *work = GetNPCRailPositionPtrAddr(actor);
 
-    while (sFaceDirSteps[work->state](actor, work) == TRUE) {
+    while (sFaceDirectionSteps[work->state](actor, work) == TRUE) {
     }
 }
 
-static BOOL FieldActorMove_FaceDirTurnSelf(FieldActor *actor, ActorTurnWork *work) {
+static BOOL FieldActorMove_FaceDirectionTurnSelf(FieldActor *actor, ActorTurnWork *work) {
     u32 dir = GetActorFaceDir(actor);
 
-    StartDirAcmd(actor, dir, ACMD_FACE);
-    FldAct_ClearMoving(actor);
-    FldAct_ClearMoveEnd(actor);
-    work->state = FACE_DIR_STEP_WAIT_TURN;
+    StartDirectionActionCommand(actor, dir, ACMD_FACE);
+    FieldActor_ClearMoving(actor);
+    FieldActor_ClearMoveEnd(actor);
+    work->state = FACE_DIRECTION_STEP_WAIT_TURN;
     return TRUE;
 }
 
-static BOOL FieldActorMove_FaceDirWaitTurn(FieldActor *actor, ActorTurnWork *work) {
-    if (FieldAcmdTCB_Update(actor) == TRUE) {
-        work->state = FACE_DIR_STEP_RESOLVE_PLAYER_DIR;
+static BOOL FieldActorMove_FaceDirectionWaitTurn(FieldActor *actor, ActorTurnWork *work) {
+    if (FieldActionCommandTCB_Update(actor) == TRUE) {
+        work->state = FACE_DIRECTION_STEP_RESOLVE_PLAYER_DIRECTION;
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL FieldActorMove_FaceDirResolvePlayerDir(FieldActor *actor, ActorTurnWork *work) {
+static BOOL FieldActorMove_FaceDirectionResolvePlayerDirection(FieldActor *actor, ActorTurnWork *work) {
     if (work->dir == DIR_NONE) {
         FieldActor *player = FindPlayerFieldActor(GetActorMModelSystem(actor));
 
         if (player != NULL) {
-            work->dir = GetActorMotionDir(player);
+            work->dir = GetActorMotionDirection(player);
         }
     }
-    FldAct_ClearMoving(actor);
-    FldAct_ClearMoveEnd(actor);
-    work->state = FACE_DIR_STEP_TURN_PLAYER_DIR;
+    FieldActor_ClearMoving(actor);
+    FieldActor_ClearMoveEnd(actor);
+    work->state = FACE_DIRECTION_STEP_TURN_PLAYER_DIRECTION;
     return TRUE;
 }
 
-static BOOL FieldActorMove_FaceDirTurnPlayerDir(FieldActor *actor, ActorTurnWork *work) {
-    u32 acmd = GetAcmdForDir(GetActorMotionDir(FindPlayerFieldActor(GetActorMModelSystem(actor))), ACMD_FACE);
+static BOOL FieldActorMove_FaceDirectionTurnPlayerDirection(FieldActor *actor, ActorTurnWork *work) {
+    u32 acmd = GetActionCommandForDirection(GetActorMotionDirection(FindPlayerFieldActor(GetActorMModelSystem(actor))),
+                                            ACMD_FACE);
 
-    FldAct_SetLocalAcmd(actor, acmd);
-    work->state = FACE_DIR_STEP_WAIT_PLAYER_TURN;
+    FieldActor_SetLocalActionCommand(actor, acmd);
+    work->state = FACE_DIRECTION_STEP_WAIT_PLAYER_TURN;
     return TRUE;
 }
 
-static BOOL FieldActorMove_FaceDirWaitPlayerTurn(FieldActor *actor, ActorTurnWork *work) {
-    if (!FieldAcmdTCB_Update(actor)) {
+static BOOL FieldActorMove_FaceDirectionWaitPlayerTurn(FieldActor *actor, ActorTurnWork *work) {
+    if (!FieldActionCommandTCB_Update(actor)) {
         return FALSE;
     }
-    FldAct_ClearMoving(actor);
-    FldAct_ClearMoveEnd(actor);
-    work->state = FACE_DIR_STEP_RESOLVE_PLAYER_DIR;
+    FieldActor_ClearMoving(actor);
+    FieldActor_ClearMoveEnd(actor);
+    work->state = FACE_DIRECTION_STEP_RESOLVE_PLAYER_DIRECTION;
     return FALSE;
 }
 
@@ -652,33 +654,33 @@ void FieldActorMove_InitWallWalkRightHandReversing(FieldActor *actor) {
 }
 
 void FieldActorMove_MoveWallWalk(FieldActor *actor) {
-    ActorWallWalkWork *work = GetNPCRailPosPtrAddr(actor);
+    ActorWallWalkWork *work = GetNPCRailPositionPtrAddr(actor);
 
     while (sWallWalkSteps[work->state](actor, work) == TRUE) {
     }
 }
 
 static BOOL FieldActorMove_WallWalkStart(FieldActor *actor, ActorWallWalkWork *work) {
-    FldAct_ClearMoving(actor);
+    FieldActor_ClearMoving(actor);
     work->state++;
     return TRUE;
 }
 
 static BOOL FieldActorMove_WallWalkStep(FieldActor *actor, ActorWallWalkWork *work) {
-    FieldActorMove_WallWalkStepOnce(actor, work, ACMD_WALK_8F);
+    FieldActorMove_WallWalkStepOnce(actor, work, ACTION_COMMAND_WALK_8F);
     work->state++;
     return TRUE;
 }
 
 static BOOL FieldActorMove_WallWalkWaitStep(FieldActor *actor, ActorWallWalkWork *work) {
-    if (FieldAcmdTCB_Update(actor) == TRUE) {
-        FldAct_ClearMoving(actor);
+    if (FieldActionCommandTCB_Update(actor) == TRUE) {
+        FieldActor_ClearMoving(actor);
         work->state = 0;
     }
     return FALSE;
 }
 
-static BOOL FieldActorMove_IsWallBesidePos(FieldActor *actor, const VecFx32 *pos, u32 dir, u32 hand) {
+static BOOL FieldActorMove_IsWallBesidePosition(FieldActor *actor, const VecFx32 *pos, u32 dir, u32 hand) {
     u32 tileType;
     BOOL blocked = FALSE;
     VecFx32 target = *pos;
@@ -689,7 +691,7 @@ static BOOL FieldActorMove_IsWallBesidePos(FieldActor *actor, const VecFx32 *pos
     z += sWallBesideOffsetsZ[dir][hand];
     target.x = GRID_TO_FX32(x);
     target.z = GRID_TO_FX32(z);
-    if (GetTileTypeAtPosByActor(actor, &target, &tileType) == TRUE) {
+    if (GetTileTypeAtPositionByActor(actor, &target, &tileType) == TRUE) {
         if (MapTile_BlocksCollision(tileType)) {
             blocked = TRUE;
         }
@@ -697,7 +699,7 @@ static BOOL FieldActorMove_IsWallBesidePos(FieldActor *actor, const VecFx32 *pos
     return blocked;
 }
 
-static BOOL FieldActorMove_IsWallBehindPos(FieldActor *actor, const VecFx32 *pos, u32 dir, u32 hand) {
+static BOOL FieldActorMove_IsWallBehindPosition(FieldActor *actor, const VecFx32 *pos, u32 dir, u32 hand) {
     u32 tileType;
     BOOL blocked = FALSE;
     VecFx32 target = *pos;
@@ -708,7 +710,7 @@ static BOOL FieldActorMove_IsWallBehindPos(FieldActor *actor, const VecFx32 *pos
     z += sWallBehindOffsetsZ[dir][hand];
     target.x = GRID_TO_FX32(x);
     target.z = GRID_TO_FX32(z);
-    if (GetTileTypeAtPosByActor(actor, &target, &tileType) == TRUE) {
+    if (GetTileTypeAtPositionByActor(actor, &target, &tileType) == TRUE) {
         if (MapTile_BlocksCollision(tileType)) {
             blocked = TRUE;
         }
@@ -720,17 +722,17 @@ static BOOL FieldActorMove_IsWallBeside(FieldActor *actor, u32 dir, u32 hand) {
     VecFx32 pos;
 
     CopyActorWPos(actor, &pos);
-    return FieldActorMove_IsWallBesidePos(actor, &pos, dir, hand);
+    return FieldActorMove_IsWallBesidePosition(actor, &pos, dir, hand);
 }
 
 static BOOL FieldActorMove_IsWallBehind(FieldActor *actor, u32 dir, u32 hand) {
     VecFx32 pos;
 
     CopyActorWPos(actor, &pos);
-    return FieldActorMove_IsWallBehindPos(actor, &pos, dir, hand);
+    return FieldActorMove_IsWallBehindPosition(actor, &pos, dir, hand);
 }
 
-static u32 FieldActorMove_GetWallWalkDir(FieldActor *actor, u32 dir, u32 hand) {
+static u32 FieldActorMove_GetWallWalkDirection(FieldActor *actor, u32 dir, u32 hand) {
     if (!FieldActorMove_IsWallBeside(actor, dir, hand)) {
         if (!FieldActorMove_IsWallBehind(actor, dir, hand)) {
             return DIR_NONE;
@@ -740,68 +742,68 @@ static u32 FieldActorMove_GetWallWalkDir(FieldActor *actor, u32 dir, u32 hand) {
     return dir;
 }
 
-static u32 FieldActorMove_HitCheckWallWalkDir(FieldActor *actor, u32 *dir, u32 hand) {
-    *dir = FieldActorMove_GetWallWalkDir(actor, *dir, hand);
+static u32 FieldActorMove_HitCheckWallWalkDirection(FieldActor *actor, u32 *dir, u32 hand) {
+    *dir = FieldActorMove_GetWallWalkDirection(actor, *dir, hand);
     if (*dir != DIR_NONE) {
-        return ActorRouteCollCheckOneTileInDir(actor, *dir);
+        return ActorRouteCollCheckOneTileInDirection(actor, *dir);
     }
     return 0;
 }
 
-static BOOL FieldActorMove_WallWalkStepOnce(FieldActor *actor, ActorWallWalkWork *work, u32 walkAcmd) {
+static BOOL FieldActorMove_WallWalkStepOnce(FieldActor *actor, ActorWallWalkWork *work, u32 walkActionCommand) {
     u32 acmd;
     u32 hand = work->hand;
-    u32 dir = GetActorMotionDir(actor);
-    u32 result = FieldActorMove_HitCheckWallWalkDir(actor, &dir, hand);
+    u32 dir = GetActorMotionDirection(actor);
+    u32 result = FieldActorMove_HitCheckWallWalkDirection(actor, &dir, hand);
 
     if (dir == DIR_NONE) {
-        dir = GetActorMotionDir(actor);
-        acmd = GetAcmdForDir(dir, ACMD_STAY_WALK_16F);
-        FldAct_SetLocalAcmd(actor, acmd);
+        dir = GetActorMotionDirection(actor);
+        acmd = GetActionCommandForDirection(dir, ACTION_COMMAND_STAY_WALK_16F);
+        FieldActor_SetLocalActionCommand(actor, acmd);
         return FALSE;
     }
     if (result == 0) {
-        acmd = GetAcmdForDir(dir, walkAcmd);
-        FldAct_SetMoving(actor);
-        FldAct_SetLocalAcmd(actor, acmd);
+        acmd = GetActionCommandForDirection(dir, walkActionCommand);
+        FieldActor_SetMoving(actor);
+        FieldActor_SetLocalActionCommand(actor, acmd);
         return TRUE;
     }
     if ((result & 1) && work->mode == WALL_WALK_REVERSING) {
-        dir = GetInverseDirection(GetActorMotionDir(actor));
+        dir = GetInverseDirection(GetActorMotionDirection(actor));
         hand = sOtherHands[hand];
         work->hand = hand;
-        result = FieldActorMove_HitCheckWallWalkDir(actor, &dir, hand);
+        result = FieldActorMove_HitCheckWallWalkDirection(actor, &dir, hand);
         if (dir == DIR_NONE) {
-            dir = GetActorMotionDir(actor);
-            acmd = GetAcmdForDir(dir, ACMD_STAY_WALK_16F);
-            FldAct_SetLocalAcmd(actor, acmd);
+            dir = GetActorMotionDirection(actor);
+            acmd = GetActionCommandForDirection(dir, ACTION_COMMAND_STAY_WALK_16F);
+            FieldActor_SetLocalActionCommand(actor, acmd);
             return FALSE;
         }
         if (result == 0) {
-            acmd = GetAcmdForDir(dir, walkAcmd);
-            FldAct_SetMoving(actor);
-            FldAct_SetLocalAcmd(actor, acmd);
+            acmd = GetActionCommandForDirection(dir, walkActionCommand);
+            FieldActor_SetMoving(actor);
+            FieldActor_SetLocalActionCommand(actor, acmd);
             return TRUE;
         }
     }
     if (result & 2) {
         dir = sWallTurnFromDirs[dir][hand];
-        result = FieldActorMove_HitCheckWallWalkDir(actor, &dir, hand);
+        result = FieldActorMove_HitCheckWallWalkDirection(actor, &dir, hand);
         if (dir == DIR_NONE) {
-            dir = GetActorMotionDir(actor);
-            acmd = GetAcmdForDir(dir, ACMD_STAY_WALK_16F);
-            FldAct_SetLocalAcmd(actor, acmd);
+            dir = GetActorMotionDirection(actor);
+            acmd = GetActionCommandForDirection(dir, ACTION_COMMAND_STAY_WALK_16F);
+            FieldActor_SetLocalActionCommand(actor, acmd);
             return FALSE;
         }
         if (result == 0) {
-            acmd = GetAcmdForDir(dir, walkAcmd);
-            FldAct_SetMoving(actor);
-            FldAct_SetLocalAcmd(actor, acmd);
+            acmd = GetActionCommandForDirection(dir, walkActionCommand);
+            FieldActor_SetMoving(actor);
+            FieldActor_SetLocalActionCommand(actor, acmd);
             return TRUE;
         }
     }
-    dir = GetActorMotionDir(actor);
-    acmd = GetAcmdForDir(dir, ACMD_STAY_WALK_16F);
-    FldAct_SetLocalAcmd(actor, acmd);
+    dir = GetActorMotionDirection(actor);
+    acmd = GetActionCommandForDirection(dir, ACTION_COMMAND_STAY_WALK_16F);
+    FieldActor_SetLocalActionCommand(actor, acmd);
     return FALSE;
 }

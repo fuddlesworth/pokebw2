@@ -18,7 +18,7 @@
 
 #define REGULATION_NAME_STRING_BUFFER_SIZE 26
 
-static void loadBattleTypeTextToStringBuffer(Regulation *regulation, StrBuf *strbuf);
+static void loadBattleTypeTextToStringBuffer(Regulation *regulation, StrBuf *stringBuffer);
 static void TournamentTeam_SetField(TournamentTeam *team, u32 field, u8 index, u32 value);
 
 u32 getSizeofTourneyBlock(void) {
@@ -37,18 +37,18 @@ Regulation *TournamentEntry_GetRegulation(TournamentEntry *entry) {
     return &entry->regulation;
 }
 
-static void loadBattleTypeTextToStringBuffer(Regulation *regulation, StrBuf *strbuf) {
+static void loadBattleTypeTextToStringBuffer(Regulation *regulation, StrBuf *stringBuffer) {
     MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_TYPE_NAMES, HEAPID_USER);
 
-    GFL_MsgDataLoadStrbuf(msgData, regulation->name, strbuf);
+    GFL_MsgDataLoadStrbuf(msgData, regulation->name, stringBuffer);
     GFL_MsgDataFree(msgData);
 }
 
 StrBuf *makeStrbufLoadBattleTypeText(Regulation *regulation, HeapID heapId) {
-    StrBuf *strbuf = GFL_StrBufCreate(REGULATION_NAME_STRING_BUFFER_SIZE, heapId);
+    StrBuf *stringBuffer = GFL_StrBufCreate(REGULATION_NAME_STRING_BUFFER_SIZE, heapId);
 
-    loadBattleTypeTextToStringBuffer(regulation, strbuf);
-    return strbuf;
+    loadBattleTypeTextToStringBuffer(regulation, stringBuffer);
+    return stringBuffer;
 }
 
 u32 Regulation_GetParam(Regulation *regulation, u32 param) {

@@ -133,16 +133,16 @@ void GameData_SetEventMapReplace(GameData *gameData, u16 uid, BOOL set);
 BOOL GameData_IsMapReplaceEventSet(GameData *gameData, u16 uid);
 void MapReplace_LoadVariables(MapReplaceVariables *variables, GameSystem *gsys);
 void MapMatrix_Patch(MapMatrix *matrix, GameSystem *gsys, HeapID heapId);
-// What GetTileTypeAtPos returns where there is no terrain
+// What GetTileTypeAtPosition returns where there is no terrain
 #define TILE_TYPE_NONE 0xffffffff
 
-u32 GetTileTypeAtPos(FieldG3DMapper *mapper, const VecFx32 *position);
+u32 GetTileTypeAtPosition(FieldG3DMapper *mapper, const VecFx32 *position);
 // The tile flags that GetTileFlags returns: the one that MapTile_BlocksCollision tests, the one of water, which the
 // player can't jump onto from the water and which gives battles their water music, the one of the tiles where wild
 // Pokémon appear, and the one of the tiles that show an actor's reflection, on them or on the tile below
 #define TILE_FLAG_COLLISION 0x1
 #define TILE_FLAG_WATER 0x2
-#define TILE_FLAG_ENCOUNT 0x4
+#define TILE_FLAG_ENCOUNTER 0x4
 #define TILE_FLAG_REFLECT 0x40
 
 // The tile classes that GetTileClass returns, as map_attr.c's and rail_attr.c's predicates, the slope and water
@@ -269,13 +269,13 @@ BOOL MapTile_IsValid(u32 tileType);
 BOOL MapTile_BlocksCollision(u32 tileType);
 BOOL MapTile_IsBlocksCycling(u16 tileClass);
 BOOL MapTile_IsReallyTallGrass(u16 tileClass);
-BOOL MapTile_IsNormalTallGrassDoubleBtl(u32 tileClass);
-BOOL MapTile_IsTallGrassDoubleBtl(u32 tileClass);
+BOOL MapTile_IsNormalTallGrassDoubleBattle(u32 tileClass);
+BOOL MapTile_IsTallGrassDoubleBattle(u32 tileClass);
 BOOL MapTile_IsTallGrass(u32 tileClass);
 // The battle terrain of the tile class
-u32 GetTileEncountType(u32 tileClass);
-BOOL MapTile_IsReallyTallGrassSingleBtl(u32 tileClass);
-BOOL MapTile_IsReallyTallGrassDoubleBtl(u32 tileClass);
+u32 GetTileEncounterType(u32 tileClass);
+BOOL MapTile_IsReallyTallGrassSingleBattle(u32 tileClass);
+BOOL MapTile_IsReallyTallGrassDoubleBattle(u32 tileClass);
 BOOL MapTile_IsRippleWater(u32 tileClass);
 BOOL MapTile_IsSplashWater(u32 tileClass);
 BOOL MapTile_IsSnowNoCycling(u32 tileClass);
@@ -334,15 +334,15 @@ BOOL MapTile_IsHiddenGrottoEntranceGrass(u32 tileClass);
 // them: three kinds of grass, which share one effect, really tall grass, a dust cloud, two kinds of water and a flying
 // Pokémon's shadow, or none
 enum {
-    ENCOUNT_EFFECT_GRASS,
-    ENCOUNT_EFFECT_GRASS_B,
-    ENCOUNT_EFFECT_GRASS_C,
-    ENCOUNT_EFFECT_REALLY_TALL_GRASS,
-    ENCOUNT_EFFECT_DUST_CLOUD,
-    ENCOUNT_EFFECT_WATER_0,
-    ENCOUNT_EFFECT_WATER_1,
-    ENCOUNT_EFFECT_FLYING_SHADOW,
-    ENCOUNT_EFFECT_NONE,
+    ENCOUNTER_EFFECT_GRASS,
+    ENCOUNTER_EFFECT_GRASS_B,
+    ENCOUNTER_EFFECT_GRASS_C,
+    ENCOUNTER_EFFECT_REALLY_TALL_GRASS,
+    ENCOUNTER_EFFECT_DUST_CLOUD,
+    ENCOUNTER_EFFECT_WATER_0,
+    ENCOUNTER_EFFECT_WATER_1,
+    ENCOUNTER_EFFECT_FLYING_SHADOW,
+    ENCOUNTER_EFFECT_NONE,
 };
 
 u32 MapTile_GetEncounterEffectKind(u32 tileType);
@@ -354,8 +354,8 @@ typedef struct LandDataPatch LandDataPatch;
 LandDataPatch *ReadLandDataPatchA154Data(u16 fileId, HeapID heapId);
 void FreeLandDataPatch(LandDataPatch *patch);
 // Copies height rows of width cells, from srcX and srcY in the patch to destX and destY in the map
-void LandDataPatch_OverwriteAttr(LandDataPatch *patch, LandPatchGrid *map, u32 srcX, u32 srcY, u32 destX, u32 destY,
-                                 u32 width, u32 height);
+void LandDataPatch_OverwriteAttribute(LandDataPatch *patch, LandPatchGrid *map, u32 srcX, u32 srcY, u32 destX,
+                                      u32 destY, u32 width, u32 height);
 // Adds the patch's buildings at x and y, after the count already added, and returns the new count
 u32 LoadLandDataPatchBuildings(LandDataPatch *patch, FieldPropSystem *propSystem, FieldChunk *chunk, u32 count, u32 x,
                                u32 y);

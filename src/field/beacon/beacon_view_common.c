@@ -25,14 +25,14 @@
 typedef struct {
     u8 count;
     u8 x;
-    u8 strIds[BEACON_VIEW_MENU_BUTTON_MAX];
+    u8 stringIds[BEACON_VIEW_MENU_BUTTON_MAX];
 } BeaconViewMenuLayout;
 
 typedef struct {
     u32 unused;
     BeaconViewWin *win;
     int *pending;
-} BeaconViewWinTask;
+} BeaconViewWindowTask;
 
 typedef struct {
     u32 unused;
@@ -50,9 +50,9 @@ typedef struct {
     int *pending;
 } BeaconViewBGSlideTask;
 
-static void BeaconViewWin_StartFlushTask(BeaconViewWin *win, int *pending);
-static void BeaconViewWin_FlushTask(TCBEx *task, void *data);
-static void BeaconViewOam_PrintEx(BeaconViewOam *oam, const StrBuf *strbuf, u16 color, int *pending, BOOL now,
+static void BeaconViewWindow_StartFlushTask(BeaconViewWin *win, int *pending);
+static void BeaconViewWindow_FlushTask(TCBEx *task, void *data);
+static void BeaconViewOam_PrintEx(BeaconViewOam *oam, const StrBuf *stringBuffer, u16 color, int *pending, BOOL now,
                                   BOOL clear);
 static void BeaconViewOam_StartFlushTask(BeaconViewOam *oam, int *pending);
 static void BeaconViewOam_FlushTask(TCBEx *task, void *data);
@@ -96,7 +96,7 @@ BeaconViewMenu *BeaconViewMenu_Create(u8 bg, u8 palette, Font *font, PrintQueue 
     menu->heapId = heapId;
     menu->res = AppTaskMenuRes_Create(bg, palette, font, queue, heapId);
     menu->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BEACON_VIEW_COMMON, heapId);
-    for (i = 0; i < BEACON_VIEW_MENU_STR_MAX; i++) {
+    for (i = 0; i < BEACON_VIEW_MENU_STRING_MAX; i++) {
         menu->strs[i] = GFL_MsgDataLoadStrbufNew(menu->msgData, i);
     }
     for (i = 0; i < BEACON_VIEW_MENU_BUTTON_MAX; i++) {
@@ -116,7 +116,7 @@ void BeaconViewMenu_Free(BeaconViewMenu *menu) {
             AppTaskMenuWin_Free(menu->buttons[i].win);
         }
     }
-    for (i = 0; i < BEACON_VIEW_MENU_STR_MAX; i++) {
+    for (i = 0; i < BEACON_VIEW_MENU_STRING_MAX; i++) {
         GFL_StrBufFree(menu->strs[i]);
     }
     GFL_MsgDataFree(menu->msgData);
@@ -130,7 +130,7 @@ void BeaconViewMenu_Open(BeaconViewMenu *menu, u8 type) {
     menu->type = type;
     menu->buttonCount = sBeaconViewMenuLayouts[menu->type].count;
     for (i = 0; i < menu->buttonCount; i++) {
-        menu->buttons[i].item.str = menu->strs[sBeaconViewMenuLayouts[menu->type].strIds[i]];
+        menu->buttons[i].item.str = menu->strs[sBeaconViewMenuLayouts[menu->type].stringIds[i]];
         menu->buttons[i].win =
             AppTaskMenuWin_CreateEx(menu->res, &menu->buttons[i].item, sBeaconViewMenuLayouts[menu->type].x + i * 8, 21,
                                     8, 3, TRUE, FALSE, menu->heapId);
@@ -210,7 +210,7 @@ BOOL BeaconView_WaitTimerOrTouch(u8 *timer, u8 bg) {
     return FALSE;
 }
 
-u32 BeaconView_GetTypeMsgId(const GameBeacon *beacon) {
+u32 BeaconView_GetTypeMessageId(const GameBeacon *beacon) {
     int type = GameBeacon_GetType(beacon);
 
     if (type == 0 || type >= 60) {
@@ -235,30 +235,30 @@ void BeaconViewOam_Free(BeaconViewOam *oam) {
     MI_CpuFill8(oam, 0, sizeof(BeaconViewOam));
 }
 
-void BeaconViewWin_PrintEx(BeaconViewWin *win, const StrBuf *strbuf, s16 x, s16 y, u8 fill, u16 color, int *pending,
-                           BOOL now, BOOL clear) {
+void BeaconViewWin_PrintEx(BeaconViewWin *win, const StrBuf *stringBuffer, s16 x, s16 y, u8 fill, u16 color,
+                           int *pending, BOOL now, BOOL clear) {
     if (clear) {
         GFL_BitmapFill(win->bitmap, fill);
     }
     if (now) {
-        GFL_TextRendererDrawToBitmapEx(win->bitmap, x, y, strbuf, win->font, color);
+        GFL_TextRendererDrawToBitmapEx(win->bitmap, x, y, stringBuffer, win->font, color);
         BmpWin_TransferNow(win->window);
     } else {
-        PrintWindow_Print(&win->printWindow, win->queue, x, y, strbuf, win->font, color);
-        BeaconViewWin_StartFlushTask(win, pending);
+        PrintWindow_Print(&win->printWindow, win->queue, x, y, stringBuffer, win->font, color);
+        BeaconViewWindow_StartFlushTask(win, pending);
     }
 }
 
-void BeaconViewWin_Print(BeaconViewWin *win, const StrBuf *strbuf, s16 x, s16 y, u8 fill, u16 color, int *pending,
+void BeaconViewWin_Print(BeaconViewWin *win, const StrBuf *stringBuffer, s16 x, s16 y, u8 fill, u16 color, int *pending,
                          BOOL now) {
-    BeaconViewWin_PrintEx(win, strbuf, x, y, fill, color, pending, now, TRUE);
+    BeaconViewWin_PrintEx(win, stringBuffer, x, y, fill, color, pending, now, TRUE);
 }
 
-static void BeaconViewWin_StartFlushTask(BeaconViewWin *win, int *pending) {
-    BeaconViewWinTask *data =
-        GFL_TCBExGetData(GFL_TCBExMgrAddTask(win->tcbManager, BeaconViewWin_FlushTask, sizeof(BeaconViewWinTask), 0));
+static void BeaconViewWindow_StartFlushTask(BeaconViewWin *win, int *pending) {
+    BeaconViewWindowTask *data = GFL_TCBExGetData(
+        GFL_TCBExMgrAddTask(win->tcbManager, BeaconViewWindow_FlushTask, sizeof(BeaconViewWindowTask), 0));
 
-    MI_CpuFill8(data, 0, sizeof(BeaconViewWinTask));
+    MI_CpuFill8(data, 0, sizeof(BeaconViewWindowTask));
     data->win = win;
     if (pending != NULL) {
         data->pending = pending;
@@ -266,8 +266,8 @@ static void BeaconViewWin_StartFlushTask(BeaconViewWin *win, int *pending) {
     }
 }
 
-static void BeaconViewWin_FlushTask(TCBEx *task, void *data) {
-    BeaconViewWinTask *flush = data;
+static void BeaconViewWindow_FlushTask(TCBEx *task, void *data) {
+    BeaconViewWindowTask *flush = data;
     BeaconViewWin *win = flush->win;
     PrintQueue *queue = win->queue;
     PrintWindow *printWindow = &win->printWindow;
@@ -283,22 +283,22 @@ static void BeaconViewWin_FlushTask(TCBEx *task, void *data) {
     }
 }
 
-static void BeaconViewOam_PrintEx(BeaconViewOam *oam, const StrBuf *strbuf, u16 color, int *pending, BOOL now,
+static void BeaconViewOam_PrintEx(BeaconViewOam *oam, const StrBuf *stringBuffer, u16 color, int *pending, BOOL now,
                                   BOOL clear) {
     if (clear) {
         GFL_BitmapFill(oam->bitmap, 0);
     }
     if (now) {
-        GFL_TextRendererDrawToBitmapEx(oam->bitmap, 0, 0, strbuf, oam->font, color);
+        GFL_TextRendererDrawToBitmapEx(oam->bitmap, 0, 0, stringBuffer, oam->font, color);
         BmpOam_ActorBmpTrans(oam->actor);
     } else {
-        PrintQueue_PrintColor(oam->queue, oam->bitmap, 0, 0, strbuf, oam->font, color);
+        PrintQueue_PrintColor(oam->queue, oam->bitmap, 0, 0, stringBuffer, oam->font, color);
         BeaconViewOam_StartFlushTask(oam, pending);
     }
 }
 
-void BeaconViewOam_Print(BeaconViewOam *oam, const StrBuf *strbuf, u16 color, int *pending, BOOL now) {
-    BeaconViewOam_PrintEx(oam, strbuf, color, pending, now, TRUE);
+void BeaconViewOam_Print(BeaconViewOam *oam, const StrBuf *stringBuffer, u16 color, int *pending, BOOL now) {
+    BeaconViewOam_PrintEx(oam, stringBuffer, color, pending, now, TRUE);
 }
 
 static void BeaconViewOam_StartFlushTask(BeaconViewOam *oam, int *pending) {

@@ -40,14 +40,14 @@
 #include "text/script/global_10520.h"
 
 // The rows of the system and info windows at the top and the bottom of the screen
-#define MSG_WIN_ROW_TOP 1
-#define MSG_WIN_ROW_BOTTOM 0x13
+#define MESSAGE_WINDOW_ROW_TOP 1
+#define MESSAGE_WINDOW_ROW_BOTTOM 0x13
 
 static StrBuf *setupFormattedTextBuffer(FieldScriptEnv *env, StrBuf *dest, u32 fileNo, u32 msgId);
 static StrBuf *LoadFieldScriptMessage(FieldScriptEnv *env, u32 fileNo, u32 msgId);
 
 // The up axis the balloon's offset is computed against
-static const VecFx32 ACTOR_MSGWIN_CALC_AXIS_Y = { 0, FX32_ONE, 0 };
+static const VecFx32 ACTOR_MSGWIN_CALCULATION_AXIS_Y = { 0, FX32_ONE, 0 };
 
 // The offset of a balloon from its actor, by the half of the screen the actor is in and the column of the screen
 // clang-format off
@@ -68,61 +68,61 @@ static const VecFx32 ACTOR_MSGWIN_ORIGIN_OFFSET_TABLE[2][4] = {
 
 // clang-format on
 
-// Opens the system message window at the top or the bottom of the screen, or for MSG_WIN_POS_AUTO on the side of the
-// balloon over an actor
-static void SystemMsgWin_Open(FieldScriptEnv *env, u8 pos) {
+// Opens the system message window at the top or the bottom of the screen, or for MESSAGE_WINDOW_POSITION_AUTO on the
+// side of the balloon over an actor
+static void SystemMessageWindow_Open(FieldScriptEnv *env, u8 pos) {
     ScriptFieldWork *fieldWork;
     MsgData *msgData;
     FieldMsgWin *window;
-    u32 row = MSG_WIN_ROW_TOP;
+    u32 row = MESSAGE_WINDOW_ROW_TOP;
 
-    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_SYSTEM_MSG)) {
-        MsgBGPrinter_ClearInfoSysWin(getMapDisplayInfoPtr(env));
+    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_SYSTEM_MESSAGE)) {
+        MessageBGPrinter_ClearInfoSystemWindow(getMapDisplayInfoPtr(env));
         return;
     }
     fieldWork = ScriptWork_GetFieldWork(FieldScriptEnv_GetScriptWork(env));
     msgData = GetFieldScriptMsgData(env);
-    if (pos != MSG_WIN_POS_TOP) {
-        if (pos == MSG_WIN_POS_BOTTOM) {
-            row = MSG_WIN_ROW_BOTTOM;
-        } else if (pos == MSG_WIN_POS_AUTO) {
-            switch (ActorMsgWin_GetPosActual(env)) {
-            case MSG_WIN_POS_TOP:
-            case MSG_WIN_POS_TOP_LEFT:
-            case MSG_WIN_POS_TOP_RIGHT:
-                pos = MSG_WIN_POS_TOP;
+    if (pos != MESSAGE_WINDOW_POSITION_TOP) {
+        if (pos == MESSAGE_WINDOW_POSITION_BOTTOM) {
+            row = MESSAGE_WINDOW_ROW_BOTTOM;
+        } else if (pos == MESSAGE_WINDOW_POSITION_AUTO) {
+            switch (ActorMessageWindow_GetPositionActual(env)) {
+            case MESSAGE_WINDOW_POSITION_TOP:
+            case MESSAGE_WINDOW_POSITION_TOP_LEFT:
+            case MESSAGE_WINDOW_POSITION_TOP_RIGHT:
+                pos = MESSAGE_WINDOW_POSITION_TOP;
                 break;
-            case MSG_WIN_POS_BOTTOM:
-            case MSG_WIN_POS_BOTTOM_LEFT:
-            case MSG_WIN_POS_BOTTOM_RIGHT:
-                row = MSG_WIN_ROW_BOTTOM;
-                pos = MSG_WIN_POS_BOTTOM;
+            case MESSAGE_WINDOW_POSITION_BOTTOM:
+            case MESSAGE_WINDOW_POSITION_BOTTOM_LEFT:
+            case MESSAGE_WINDOW_POSITION_BOTTOM_RIGHT:
+                row = MESSAGE_WINDOW_ROW_BOTTOM;
+                pos = MESSAGE_WINDOW_POSITION_BOTTOM;
                 break;
             // A position past the balloons', at the bottom as any other
             case 7:
-                row = MSG_WIN_ROW_BOTTOM;
-                pos = MSG_WIN_POS_BOTTOM;
+                row = MESSAGE_WINDOW_ROW_BOTTOM;
+                pos = MESSAGE_WINDOW_POSITION_BOTTOM;
                 break;
             default:
-                row = MSG_WIN_ROW_BOTTOM;
-                pos = MSG_WIN_POS_BOTTOM;
+                row = MESSAGE_WINDOW_ROW_BOTTOM;
+                pos = MESSAGE_WINDOW_POSITION_BOTTOM;
                 break;
             }
         } else {
-            row = MSG_WIN_ROW_BOTTOM;
-            pos = MSG_WIN_POS_BOTTOM;
+            row = MESSAGE_WINDOW_ROW_BOTTOM;
+            pos = MESSAGE_WINDOW_POSITION_BOTTOM;
         }
     }
-    window = MsgBGPrinter_CreateInfoSysWin(fieldWork->msgBGSys, msgData, row);
-    ActorMsgWin_SetPosActual(env, pos);
+    window = MsgBGPrinter_CreateInfoSysWin(fieldWork->messageBGSystem, msgData, row);
+    ActorMessageWindow_SetPositionActual(env, pos);
     setMapDisplayInfoPtr(env, window);
-    FieldScriptSubEvent_Register(SCRIPT_SUB_EVENT_SYSTEM_MSG);
+    FieldScriptSubEvent_Register(SCRIPT_SUB_EVENT_SYSTEM_MESSAGE);
 }
 
-static void SystemMsgWin_Close(FieldScriptEnv *env) {
+static void SystemMessageWindow_Close(FieldScriptEnv *env) {
     WaitIcon *icon;
 
-    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_SYSTEM_MSG)) {
+    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_SYSTEM_MESSAGE)) {
         MsgBGPrinter_DeleteInfoSysWin(getMapDisplayInfoPtr(env));
         icon = GetSpecialMessageIconPtr(env);
         if (icon != NULL) {
@@ -130,49 +130,49 @@ static void SystemMsgWin_Close(FieldScriptEnv *env) {
             SetSpecialMessageIconPtr(env, NULL);
         }
         setMapDisplayInfoPtr(env, NULL);
-        FieldScriptSubEvent_Unregister(SCRIPT_SUB_EVENT_SYSTEM_MSG);
+        FieldScriptSubEvent_Unregister(SCRIPT_SUB_EVENT_SYSTEM_MESSAGE);
     }
 }
 
-static BOOL ScriptNative_SystemMsgWinWait(VM *vm, void *env) {
+static BOOL ScriptNative_SystemMessageWindowWait(VM *vm, void *env) {
     if (MsgBGPrinter_InfoSysWinMain(getMapDisplayInfoPtr(env)) == TRUE) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL Scrcmd_Msg_SystemMsg(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Message_SystemMessage(VM *vm, FieldScriptEnv *env) {
     FieldScriptEnv_GetScriptWork(env);
     u16 msgId = ScriptReadAny(vm, env);
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
 
-    SystemMsgWin_Open(env, VM_Read16(vm));
-    strbuf = LoadFieldScriptMessage(env, MSGFILE_SCRIPT, msgId);
-    MsgBGPrinter_InfoSysWinPrintStr(getMapDisplayInfoPtr(env), 0, 0, strbuf);
-    VM_SetNativeCallback(vm, ScriptNative_SystemMsgWinWait);
+    SystemMessageWindow_Open(env, VM_Read16(vm));
+    stringBuffer = LoadFieldScriptMessage(env, MSGFILE_SCRIPT, msgId);
+    MessageBGPrinter_InfoSystemWindowPrintString(getMapDisplayInfoPtr(env), 0, 0, stringBuffer);
+    VM_SetNativeCallback(vm, ScriptNative_SystemMessageWindowWait);
     return TRUE;
 }
 
-BOOL Scrcmd_Msg_SystemMsgAsync(VM *vm, FieldScriptEnv *env) {
-    StrBuf *strbuf = ScriptWork_GetMainStrBuf(FieldScriptEnv_GetScriptWork(env));
+BOOL ScriptCommand_Message_SystemMessageAsync(VM *vm, FieldScriptEnv *env) {
+    StrBuf *stringBuffer = ScriptWork_GetMainStrBuf(FieldScriptEnv_GetScriptWork(env));
     u16 msgId = ScriptReadAny(vm, env);
     FieldMsgWin *window;
 
-    SystemMsgWin_Open(env, VM_Read16(vm));
+    SystemMessageWindow_Open(env, VM_Read16(vm));
     LoadFieldScriptMessage(env, MSGFILE_SCRIPT, msgId);
     window = getMapDisplayInfoPtr(env);
-    MsgBGPrinter_ClearInfoSysWin(window);
-    MsgBGPrinter_InfoSysWinPrintStrNow(window, 0, 0, strbuf);
+    MessageBGPrinter_ClearInfoSystemWindow(window);
+    MessageBGPrinter_InfoSystemWindowPrintStringNow(window, 0, 0, stringBuffer);
     return FALSE;
 }
 
-BOOL Scrcmd_Msg_MsgSetLoadingSpinner(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Message_MessageSetLoadingSpinner(VM *vm, FieldScriptEnv *env) {
     HeapID heapId = Field_GetHeapID(GSYS_GetField(FieldScriptEnv_GetGameSystem(env)));
     u16 hide = ScriptReadAny(vm, env);
     WaitIcon *icon;
     BmpWin *window;
 
-    if (!FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_SYSTEM_MSG)) {
+    if (!FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_SYSTEM_MESSAGE)) {
         return FALSE;
     }
     icon = GetSpecialMessageIconPtr(env);
@@ -181,94 +181,94 @@ BOOL Scrcmd_Msg_MsgSetLoadingSpinner(VM *vm, FieldScriptEnv *env) {
         SetSpecialMessageIconPtr(env, NULL);
     }
     if (hide == 0) {
-        window = MsgBGPrinter_GetInfoSysWinBmpWin(getMapDisplayInfoPtr(env));
+        window = MessageBGPrinter_GetInfoSystemWindowBmpWindow(getMapDisplayInfoPtr(env));
         SetSpecialMessageIconPtr(env, WaitIcon_Create(GFL_VBlankGetTCBMgr(), window, 0xf, 0x10, heapId));
     }
     return FALSE;
 }
 
-BOOL Scrcmd_Msg_SystemMsgClose(VM *vm, FieldScriptEnv *env) {
-    SystemMsgWin_Close(env);
+BOOL ScriptCommand_Message_SystemMessageClose(VM *vm, FieldScriptEnv *env) {
+    SystemMessageWindow_Close(env);
     return FALSE;
 }
 
-BOOL FieldScriptSubEventFinish_SystemMsg(FinishScriptSubEventsWork *work, u32 *state) {
-    SystemMsgWin_Close(work->env);
+BOOL FieldScriptSubEventFinish_SystemMessage(FinishScriptSubEventsWork *work, u32 *state) {
+    SystemMessageWindow_Close(work->env);
     return TRUE;
 }
 
-BOOL Scrcmd_Msg_MoneyWinDisp(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Message_MoneyWindowDisplay(VM *vm, FieldScriptEnv *env) {
     u16 x = ScriptReadAny(vm, env);
     u16 y = ScriptReadAny(vm, env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = GSYS_GetGameData(gsys);
     GameData_GetPlayerState(gameData);
     Field *field = GSYS_GetField(gsys);
-    FieldMsgBG *msgBGSys = Field_GetMsgBGSys(field);
-    MoneyWin *moneyWin = Field_GetMoneyWin(field);
+    FieldMsgBG *messageBGSystem = Field_GetMsgBGSys(field);
+    MoneyWin *moneyWin = Field_GetMoneyWindow(field);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     WordSet *wordSet = ScriptWork_GetWordSet(work);
     StrBuf *text = ScriptWork_GetAltStrBuf(work);
     HeapID heapId = Field_GetHeapID(field);
     MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520, heapId);
-    StrBuf *strbuf = GFL_StrBufCreate(0x80, heapId);
+    StrBuf *stringBuffer = GFL_StrBufCreate(0x80, heapId);
     u32 cash = getCash(getTrainerCardDataBlkAddress(gameData));
 
     if (moneyWin != NULL) {
         MsgBGPrinter_DeleteMsgWin(moneyWin);
     }
-    moneyWin = FieldMsgBG_CreateMoneyWin(msgBGSys, msgData, x - 9, y, 9, 2);
-    Field_SetMoneyWin(field, moneyWin);
+    moneyWin = FieldMsgBG_CreateMoneyWin(messageBGSystem, msgData, x - 9, y, 9, 2);
+    Field_SetMoneyWindow(field, moneyWin);
     WordSetNumber(wordSet, 2, cash, 7, 1, TRUE);
     GFL_MsgDataLoadStrbuf(msgData, Global10520_Text_Empty_2, text);
-    GFL_WordSetFormatStrbuf(wordSet, strbuf, text);
-    MsgBGPrinter_MsgWinPrintStr(moneyWin, 0, 0, strbuf);
-    GFL_StrBufFree(strbuf);
+    GFL_WordSetFormatStrbuf(wordSet, stringBuffer, text);
+    MsgBGPrinter_MsgWinPrintStr(moneyWin, 0, 0, stringBuffer);
+    GFL_StrBufFree(stringBuffer);
     GFL_MsgDataFree(msgData);
     return FALSE;
 }
 
-BOOL Scrcmd_Msg_MoneyWinUpdate(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Message_MoneyWindowUpdate(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = GSYS_GetGameData(gsys);
     GameData_GetPlayerState(gameData);
     Field *field = GSYS_GetField(gsys);
-    MoneyWin *moneyWin = Field_GetMoneyWin(field);
+    MoneyWin *moneyWin = Field_GetMoneyWindow(field);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     WordSet *wordSet = ScriptWork_GetWordSet(work);
     StrBuf *text = ScriptWork_GetAltStrBuf(work);
     HeapID heapId = Field_GetHeapID(field);
     MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520, heapId);
-    StrBuf *strbuf = GFL_StrBufCreate(0x80, heapId);
+    StrBuf *stringBuffer = GFL_StrBufCreate(0x80, heapId);
 
     WordSetNumber(wordSet, 2, getCash(getTrainerCardDataBlkAddress(gameData)), 7, 1, TRUE);
     GFL_MsgDataLoadStrbuf(msgData, Global10520_Text_Empty_2, text);
-    GFL_WordSetFormatStrbuf(wordSet, strbuf, text);
+    GFL_WordSetFormatStrbuf(wordSet, stringBuffer, text);
     MsgBGPrinter_ClearMsgWin(moneyWin);
-    MsgBGPrinter_MsgWinPrintStr(moneyWin, 0, 0, strbuf);
-    GFL_StrBufFree(strbuf);
+    MsgBGPrinter_MsgWinPrintStr(moneyWin, 0, 0, stringBuffer);
+    GFL_StrBufFree(stringBuffer);
     GFL_MsgDataFree(msgData);
     return FALSE;
 }
 
-BOOL Scrcmd_Msg_MoneyWinClose(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Message_MoneyWindowClose(VM *vm, FieldScriptEnv *env) {
     Field *field = GSYS_GetField(FieldScriptEnv_GetGameSystem(env));
-    MoneyWin *moneyWin = Field_GetMoneyWin(field);
+    MoneyWin *moneyWin = Field_GetMoneyWindow(field);
 
     if (moneyWin != NULL) {
         MsgBGPrinter_DeleteMsgWin(moneyWin);
-        Field_SetMoneyWin(field, NULL);
+        Field_SetMoneyWindow(field, NULL);
     }
     return FALSE;
 }
 
 // The offset of a balloon over an actor at pos, by where on the screen the actor is. The field camera is passed along
 // from GetAttachmentOffset but not used
-static void ActorMsgWin_CalcAttachmentOffsetDynamic(const VecFx32 *pos, VecFx32 *offset, G3DCamera *g3dCamera,
-                                                    FieldCamera *camera) {
+static void ActorMessageWindow_CalculationAttachmentOffsetDynamic(const VecFx32 *pos, VecFx32 *offset,
+                                                                  G3DCamera *g3dCamera, FieldCamera *camera) {
     VecFx32 world = *pos;
     VecFx32 dir;
-    VecFx32 flatDir;
+    VecFx32 flatDirection;
     VecFx32 side;
     VecFx32 up;
     VecFx32 camPos;
@@ -282,10 +282,10 @@ static void ActorMsgWin_CalcAttachmentOffsetDynamic(const VecFx32 *pos, VecFx32 
     GFL_G3DCameraGetLookatTarget(g3dCamera, &target);
     GFL_G3DCameraGetLookatPos(g3dCamera, &camPos);
     VEC_Subtract(&target, &camPos, &dir);
-    flatDir = dir;
-    flatDir.y = 0;
-    VEC_Normalize(&flatDir, &flatDir);
-    VEC_CrossProduct(&flatDir, &ACTOR_MSGWIN_CALC_AXIS_Y, &side);
+    flatDirection = dir;
+    flatDirection.y = 0;
+    VEC_Normalize(&flatDirection, &flatDirection);
+    VEC_CrossProduct(&flatDirection, &ACTOR_MSGWIN_CALCULATION_AXIS_Y, &side);
     VEC_CrossProduct(&dir, &side, &up);
     VEC_Normalize(&up, &up);
     world.x += up.x;
@@ -314,7 +314,7 @@ static void ActorMsgWin_CalcAttachmentOffsetDynamic(const VecFx32 *pos, VecFx32 
 }
 
 // Turns vec from the camera's space to the world's
-static void ActorMsgWin_MulVecInvCamRot(VecFx32 *vec, G3DCamera *camera) {
+static void ActorMessageWindow_MulVecInvCameraRot(VecFx32 *vec, G3DCamera *camera) {
     VecFx32 camPos;
     VecFx32 camUp;
     VecFx32 target;
@@ -330,117 +330,117 @@ static void ActorMsgWin_MulVecInvCamRot(VecFx32 *vec, G3DCamera *camera) {
     MTX_MultVec33(vec, &rot, vec);
 }
 
-static void ActorMsgWin_GetAttachmentOffset(const VecFx32 *pos, VecFx32 *offset, G3DCamera *g3dCamera,
-                                            FieldCamera *camera, u8 winPos) {
+static void ActorMessageWindow_GetAttachmentOffset(const VecFx32 *pos, VecFx32 *offset, G3DCamera *g3dCamera,
+                                                   FieldCamera *camera, u8 winPos) {
     u32 column = 0;
     u32 half = 0;
 
     switch (winPos) {
-    case MSG_WIN_POS_TOP_LEFT:
+    case MESSAGE_WINDOW_POSITION_TOP_LEFT:
         column = 1;
         break;
-    case MSG_WIN_POS_BOTTOM_LEFT:
+    case MESSAGE_WINDOW_POSITION_BOTTOM_LEFT:
         column = 1;
         half = 1;
         break;
-    case MSG_WIN_POS_TOP_RIGHT:
+    case MESSAGE_WINDOW_POSITION_TOP_RIGHT:
         column = 2;
         break;
-    case MSG_WIN_POS_BOTTOM_RIGHT:
+    case MESSAGE_WINDOW_POSITION_BOTTOM_RIGHT:
         column = 2;
         half = 1;
         break;
-    case MSG_WIN_POS_AUTO:
-    case MSG_WIN_POS_TOP:
-    case MSG_WIN_POS_BOTTOM:
-        ActorMsgWin_CalcAttachmentOffsetDynamic(pos, offset, g3dCamera, camera);
-        ActorMsgWin_MulVecInvCamRot(offset, g3dCamera);
+    case MESSAGE_WINDOW_POSITION_AUTO:
+    case MESSAGE_WINDOW_POSITION_TOP:
+    case MESSAGE_WINDOW_POSITION_BOTTOM:
+        ActorMessageWindow_CalculationAttachmentOffsetDynamic(pos, offset, g3dCamera, camera);
+        ActorMessageWindow_MulVecInvCameraRot(offset, g3dCamera);
         return;
     }
     *offset = ACTOR_MSGWIN_ORIGIN_OFFSET_TABLE[half][column];
-    ActorMsgWin_MulVecInvCamRot(offset, g3dCamera);
+    ActorMessageWindow_MulVecInvCameraRot(offset, g3dCamera);
 }
 
-void ActorMsgWin_GetBalloonOffset(const VecFx32 *pos, VecFx32 *offset, G3DCamera *g3dCamera, FieldCamera *camera,
-                                  u8 winPos) {
-    ActorMsgWin_GetAttachmentOffset(pos, offset, g3dCamera, camera, winPos);
+void ActorMessageWindow_GetBalloonOffset(const VecFx32 *pos, VecFx32 *offset, G3DCamera *g3dCamera, FieldCamera *camera,
+                                         u8 winPos) {
+    ActorMessageWindow_GetAttachmentOffset(pos, offset, g3dCamera, camera, winPos);
 }
 
 // The balloon (ACTOR_MSG_WIN_) and the side of its tail (TALKMSG_WIN_TAIL_) of a position
-void ActorMsgWin_GetBalloonTailParams(u32 winPos, u32 *type, u32 *tail) {
-    *type = ACTOR_MSG_WIN_TOP;
-    *tail = TALKMSG_WIN_TAIL_NONE;
+void ActorMessageWindow_GetBalloonTailParams(u32 winPos, u32 *type, u32 *tail) {
+    *type = ACTOR_MESSAGE_WINDOW_TOP;
+    *tail = TALKMSG_WINDOW_TAIL_NONE;
     switch (winPos) {
-    case MSG_WIN_POS_TOP_LEFT:
-        *tail = TALKMSG_WIN_TAIL_BOTTOM_LEFT;
+    case MESSAGE_WINDOW_POSITION_TOP_LEFT:
+        *tail = TALKMSG_WINDOW_TAIL_BOTTOM_LEFT;
         break;
-    case MSG_WIN_POS_BOTTOM_LEFT:
-        *type = ACTOR_MSG_WIN_BOTTOM;
-        *tail = TALKMSG_WIN_TAIL_TOP_LEFT;
+    case MESSAGE_WINDOW_POSITION_BOTTOM_LEFT:
+        *type = ACTOR_MESSAGE_WINDOW_BOTTOM;
+        *tail = TALKMSG_WINDOW_TAIL_TOP_LEFT;
         break;
-    case MSG_WIN_POS_TOP_RIGHT:
-        *tail = TALKMSG_WIN_TAIL_BOTTOM_RIGHT;
+    case MESSAGE_WINDOW_POSITION_TOP_RIGHT:
+        *tail = TALKMSG_WINDOW_TAIL_BOTTOM_RIGHT;
         break;
-    case MSG_WIN_POS_BOTTOM_RIGHT:
-        *type = ACTOR_MSG_WIN_BOTTOM;
-        *tail = TALKMSG_WIN_TAIL_TOP_RIGHT;
+    case MESSAGE_WINDOW_POSITION_BOTTOM_RIGHT:
+        *type = ACTOR_MESSAGE_WINDOW_BOTTOM;
+        *tail = TALKMSG_WINDOW_TAIL_TOP_RIGHT;
         break;
-    case MSG_WIN_POS_BOTTOM:
-        *type = ACTOR_MSG_WIN_BOTTOM;
+    case MESSAGE_WINDOW_POSITION_BOTTOM:
+        *type = ACTOR_MESSAGE_WINDOW_BOTTOM;
         break;
-    case MSG_WIN_POS_AUTO:
-        *type = ACTOR_MSG_WIN_BOTTOM;
-        *tail = TALKMSG_WIN_TAIL_BOTTOM;
+    case MESSAGE_WINDOW_POSITION_AUTO:
+        *type = ACTOR_MESSAGE_WINDOW_BOTTOM;
+        *tail = TALKMSG_WINDOW_TAIL_BOTTOM;
         break;
     }
 }
 
-u8 ActorMsgWin_CalcWinPosAuto(FieldActor *player, const VecFx32 *pos) {
+u8 ActorMessageWindow_CalculationWindowPositionAuto(FieldActor *player, const VecFx32 *pos) {
     VecFx32 playerPos;
-    u8 winPos = MSG_WIN_POS_BOTTOM;
+    u8 winPos = MESSAGE_WINDOW_POSITION_BOTTOM;
 
     CopyActorWPos(player, &playerPos);
     if (pos->z < playerPos.z) {
-        winPos = MSG_WIN_POS_TOP;
+        winPos = MESSAGE_WINDOW_POSITION_TOP;
     }
     return winPos;
 }
 
-static BOOL ScriptNative_ActorMsgWinWaitClosed(VM *vm, void *env) {
+static BOOL ScriptNative_ActorMessageWindowWaitClosed(VM *vm, void *env) {
     if (MsgBGPrinter_WaitTalkWinClose(getMapDisplayInfoPtr(env)) == TRUE) {
         setMapDisplayInfoPtr(env, NULL);
-        FieldScriptSubEvent_Unregister(SCRIPT_SUB_EVENT_ACTOR_MSG);
+        FieldScriptSubEvent_Unregister(SCRIPT_SUB_EVENT_ACTOR_MESSAGE);
         return TRUE;
     }
     return FALSE;
 }
 
-static void ActorMsgWin_CloseAsync(VM *vm, FieldScriptEnv *env) {
-    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_ACTOR_MSG)) {
+static void ActorMessageWindow_CloseAsync(VM *vm, FieldScriptEnv *env) {
+    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_ACTOR_MESSAGE)) {
         MsgBGPrinter_DeleteTalkWin(getMapDisplayInfoPtr(env));
-        VM_SetNativeCallback(vm, ScriptNative_ActorMsgWinWaitClosed);
+        VM_SetNativeCallback(vm, ScriptNative_ActorMessageWindowWaitClosed);
     }
 }
 
-static void ActorMsgWin_CloseImmediate(FieldScriptEnv *env) {
-    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_ACTOR_MSG)) {
-        MsgBGPrinter_ClearTalkWin(getMapDisplayInfoPtr(env));
+static void ActorMessageWindow_CloseImmediate(FieldScriptEnv *env) {
+    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_ACTOR_MESSAGE)) {
+        MessageBGPrinter_ClearTalkWindow(getMapDisplayInfoPtr(env));
         setMapDisplayInfoPtr(env, NULL);
-        FieldScriptSubEvent_Unregister(SCRIPT_SUB_EVENT_ACTOR_MSG);
+        FieldScriptSubEvent_Unregister(SCRIPT_SUB_EVENT_ACTOR_MESSAGE);
     }
 }
 
-static void ActorMsgWin_CreateWindow(FieldScriptEnv *env, FieldMsgBG *msgBGSys, u32 type, const VecFx32 *pos,
-                                     StrBuf *strbuf, u32 frameType, u32 tail) {
-    setMapDisplayInfoPtr(env, ActorMsgWin_CheckAndCreate(msgBGSys, type, pos, strbuf, frameType, tail));
-    FieldScriptSubEvent_Register(SCRIPT_SUB_EVENT_ACTOR_MSG);
+static void ActorMessageWindow_CreateWindow(FieldScriptEnv *env, FieldMsgBG *messageBGSystem, u32 type,
+                                            const VecFx32 *pos, StrBuf *stringBuffer, u32 frameType, u32 tail) {
+    setMapDisplayInfoPtr(env, ActorMsgWin_CheckAndCreate(messageBGSystem, type, pos, stringBuffer, frameType, tail));
+    FieldScriptSubEvent_Register(SCRIPT_SUB_EVENT_ACTOR_MESSAGE);
 }
 
 // Moves the balloon with its actor. force recomputes the offset even when the actor hasn't moved
-static void ActorMsgWin_CalcAttachmentPos(FieldScriptEnv *env, BOOL force) {
-    MMSys *mmSys = GetScrEnvActorSys(env);
-    ScriptActorWork *actorWork = GetFieldScriptActorWk(env);
-    FieldActor *actor = FindFieldActor(mmSys, actorWork->actorId);
+static void ActorMessageWindow_CalculationAttachmentPosition(FieldScriptEnv *env, BOOL force) {
+    MMSys *mmSystem = GetScriptEnvActorSystem(env);
+    ScriptActorWork *actorWork = GetFieldScriptActorWork(env);
+    FieldActor *actor = FindFieldActor(mmSystem, actorWork->actorId);
     VecFx32 pos;
     FieldCamera *camera;
     G3DCamera *g3dCamera;
@@ -453,8 +453,8 @@ static void ActorMsgWin_CalcAttachmentPos(FieldScriptEnv *env, BOOL force) {
             actorWork->actorPos = pos;
             camera = Field_GetCameraSystem(GSYS_GetField(FieldScriptEnv_GetGameSystem(env)));
             g3dCamera = FieldCamera_GetG3DCamera(camera);
-            ActorMsgWin_GetAttachmentOffset(&actorWork->actorPos, &actorWork->offset, g3dCamera, camera,
-                                            ActorMsgWin_GetPos(env));
+            ActorMessageWindow_GetAttachmentOffset(&actorWork->actorPos, &actorWork->offset, g3dCamera, camera,
+                                                   ActorMessageWindow_GetPosition(env));
         }
         actorWork->pos.x = actorWork->actorPos.x + actorWork->offset.x;
         actorWork->pos.y = actorWork->actorPos.y + actorWork->offset.y;
@@ -462,13 +462,13 @@ static void ActorMsgWin_CalcAttachmentPos(FieldScriptEnv *env, BOOL force) {
     }
 }
 
-// Shows strbuf in a balloon over the actor, at pos, or where CalcWinPosAuto puts it for MSG_WIN_POS_AUTO
-static BOOL SetupActorMessageWindow(FieldScriptEnv *env, StrBuf *strbuf, u16 actorId, u16 pos, u32 frameType) {
+// Shows strbuf in a balloon over the actor, at pos, or where CalcWinPosAuto puts it for MESSAGE_WINDOW_POSITION_AUTO
+static BOOL SetupActorMessageWindow(FieldScriptEnv *env, StrBuf *stringBuffer, u16 actorId, u16 pos, u32 frameType) {
     u16 winPos = pos;
     ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(FieldScriptEnv_GetScriptWork(env));
-    MMSys *mmSys = GetScrEnvActorSys(env);
-    FieldActor *player = FindFieldActor(mmSys, ACTOR_UID_PLAYER);
-    FieldActor *actor = FindFieldActor(mmSys, actorId);
+    MMSys *mmSystem = GetScriptEnvActorSystem(env);
+    FieldActor *player = FindFieldActor(mmSystem, ACTOR_UID_PLAYER);
+    FieldActor *actor = FindFieldActor(mmSystem, actorId);
     ScriptActorWork *actorWork;
     VecFx32 actorPos;
     u32 type;
@@ -477,62 +477,63 @@ static BOOL SetupActorMessageWindow(FieldScriptEnv *env, StrBuf *strbuf, u16 act
     if (actor == NULL) {
         return FALSE;
     }
-    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_ACTOR_MSG)) {
-        MsgBGPrinter_TalkWinPrintStr(getMapDisplayInfoPtr(env), strbuf);
+    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_ACTOR_MESSAGE)) {
+        MessageBGPrinter_TalkWindowPrintString(getMapDisplayInfoPtr(env), stringBuffer);
     } else {
-        actorWork = GetFieldScriptActorWk(env);
+        actorWork = GetFieldScriptActorWork(env);
         MI_CpuFill8(actorWork, 0, sizeof(ScriptActorWork));
         actorWork->actorId = actorId;
-        if (pos == MSG_WIN_POS_AUTO) {
+        if (pos == MESSAGE_WINDOW_POSITION_AUTO) {
             CopyActorWPos(actor, &actorPos);
-            winPos = ActorMsgWin_CalcWinPosAuto(player, &actorPos);
+            winPos = ActorMessageWindow_CalculationWindowPositionAuto(player, &actorPos);
         }
-        ActorMsgWin_GetBalloonTailParams(winPos, &type, &tail);
+        ActorMessageWindow_GetBalloonTailParams(winPos, &type, &tail);
         actorWork->winType = type;
-        ActorMsgWin_SetPosActual(env, winPos);
-        ActorMsgWin_SetPos(env, pos);
-        ActorMsgWin_CalcAttachmentPos(env, TRUE);
-        ActorMsgWin_CreateWindow(env, fieldWork->msgBGSys, type, &actorWork->pos, strbuf, frameType, tail);
+        ActorMessageWindow_SetPositionActual(env, winPos);
+        ActorMessageWindow_SetPosition(env, pos);
+        ActorMessageWindow_CalculationAttachmentPosition(env, TRUE);
+        ActorMessageWindow_CreateWindow(env, fieldWork->messageBGSystem, type, &actorWork->pos, stringBuffer, frameType,
+                                        tail);
     }
     return TRUE;
 }
 
-static BOOL ScriptNative_ActorMsgWinWait(VM *vm, void *env) {
+static BOOL ScriptNative_ActorMessageWindowWait(VM *vm, void *env) {
     ActorMsgWin *msgWin = getMapDisplayInfoPtr(env);
 
-    ActorMsgWin_CalcAttachmentPos(env, FALSE);
+    ActorMessageWindow_CalculationAttachmentPosition(env, FALSE);
     return MsgBGPrinter_TalkWinMain(msgWin) == TRUE;
 }
 
-BOOL CallFieldActorMessageDispStrBuf(VM *vm, FieldScriptEnv *env, StrBuf *message, u16 actorId, u16 pos,
-                                     u32 frameType) {
+BOOL CallFieldActorMessageDisplayStringBuf(VM *vm, FieldScriptEnv *env, StrBuf *message, u16 actorId, u16 pos,
+                                           u32 frameType) {
     if (SetupActorMessageWindow(env, message, actorId, pos, frameType) == TRUE) {
-        VM_SetNativeCallback(vm, ScriptNative_ActorMsgWinWait);
+        VM_SetNativeCallback(vm, ScriptNative_ActorMessageWindowWait);
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL CallFieldActorMessageDisp(VM *vm, FieldScriptEnv *env, u16 fileNo, u16 msgId, u16 actorId, u16 pos,
-                                      u32 frameType) {
+static BOOL CallFieldActorMessageDisplay(VM *vm, FieldScriptEnv *env, u16 fileNo, u16 msgId, u16 actorId, u16 pos,
+                                         u32 frameType) {
     if (SetupActorMessageWindow(env, LoadFieldScriptMessage(env, fileNo, msgId), actorId, pos, frameType) == TRUE) {
-        VM_SetNativeCallback(vm, ScriptNative_ActorMsgWinWait);
+        VM_SetNativeCallback(vm, ScriptNative_ActorMessageWindowWait);
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL Scrcmd_Msg_ActorMsg(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Message_ActorMessage(VM *vm, FieldScriptEnv *env) {
     u16 fileNo = ScriptReadAny(vm, env);
     u16 msgId = ScriptReadAny(vm, env);
     u16 actorId = ScriptReadAny(vm, env);
     u16 pos = ScriptReadAny(vm, env);
     u16 frameType = ScriptReadAny(vm, env);
 
-    return CallFieldActorMessageDisp(vm, env, fileNo, msgId, actorId, pos, frameType);
+    return CallFieldActorMessageDisplay(vm, env, fileNo, msgId, actorId, pos, frameType);
 }
 
-BOOL Scrcmd_Msg_ParentActorMsg(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Message_ParentActorMessage(VM *vm, FieldScriptEnv *env) {
     FieldActor *actor = ScriptWork_GetParentActor(FieldScriptEnv_GetScriptWork(env));
     u16 fileNo = ScriptReadAny(vm, env);
     u16 msgId = ScriptReadAny(vm, env);
@@ -542,26 +543,26 @@ BOOL Scrcmd_Msg_ParentActorMsg(VM *vm, FieldScriptEnv *env) {
     if (actor == NULL) {
         return TRUE;
     }
-    return CallFieldActorMessageDisp(vm, env, fileNo, msgId, (u8)GetActorUID(actor), pos, frameType);
+    return CallFieldActorMessageDisplay(vm, env, fileNo, msgId, (u8)GetActorUID(actor), pos, frameType);
 }
 
 // Shows the first or the second message
-static BOOL CallFieldActorMessageDispSelect(VM *vm, FieldScriptEnv *env, u8 second) {
+static BOOL CallFieldActorMessageDisplaySelect(VM *vm, FieldScriptEnv *env, u8 second) {
     // A message file, which the command ignores
     ScriptReadAny(vm, env);
     u16 msgId = ScriptReadAny(vm, env);
-    u16 secondMsgId = ScriptReadAny(vm, env);
+    u16 secondMessageId = ScriptReadAny(vm, env);
     u16 actorId = ScriptReadAny(vm, env);
     u16 pos = ScriptReadAny(vm, env);
     u16 frameType = ScriptReadAny(vm, env);
 
     if (second) {
-        msgId = secondMsgId;
+        msgId = secondMessageId;
     }
-    return CallFieldActorMessageDisp(vm, env, MSGFILE_SCRIPT, msgId, actorId, pos, frameType);
+    return CallFieldActorMessageDisplay(vm, env, MSGFILE_SCRIPT, msgId, actorId, pos, frameType);
 }
 
-BOOL Scrcmd_Msg_FunfestDispSalesmanMessage(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Message_FunfestDisplaySalesmanMessage(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     u32 count = FesGimmick_IsOnSale(Field_GetFesGimmick(GSYS_GetField(FieldScriptEnv_GetGameSystem(env))));
     u16 actorId = ScriptWork_ResolveHybridValue(work, FieldScriptEnv_GetGameData(env), 0x8011);
@@ -570,44 +571,44 @@ BOOL Scrcmd_Msg_FunfestDispSalesmanMessage(VM *vm, FieldScriptEnv *env) {
     u16 pos = ScriptReadAny(vm, env);
 
     msgId += count * step;
-    return CallFieldActorMessageDisp(vm, env, MSGFILE_SCRIPT, msgId, actorId, pos, TALKMSG_WIN_FRAME_NORMAL);
+    return CallFieldActorMessageDisplay(vm, env, MSGFILE_SCRIPT, msgId, actorId, pos, TALKMSG_WIN_FRAME_NORMAL);
 }
 
-BOOL Scrcmd_Msg_ActorMsgGendered(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Message_ActorMessageGendered(VM *vm, FieldScriptEnv *env) {
     PlayerState *playerState = GameData_GetPlayerState(FieldScriptEnv_GetGameData(env));
 
-    return CallFieldActorMessageDispSelect(vm, env, getTrainerGender(&playerState->playerInfo) != 0);
+    return CallFieldActorMessageDisplaySelect(vm, env, getTrainerGender(&playerState->playerInfo) != 0);
 }
 
-BOOL Scrcmd_Msg_ActorMsgVersioned(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Message_ActorMessageVersioned(VM *vm, FieldScriptEnv *env) {
 #ifdef BLACK2
-    return CallFieldActorMessageDispSelect(vm, env, TRUE);
+    return CallFieldActorMessageDisplaySelect(vm, env, TRUE);
 #else
-    return CallFieldActorMessageDispSelect(vm, env, FALSE);
+    return CallFieldActorMessageDisplaySelect(vm, env, FALSE);
 #endif
 }
 
-BOOL Scrcmd_Msg_ActorMsgClose(VM *vm, FieldScriptEnv *env) {
-    ActorMsgWin_CloseAsync(vm, env);
+BOOL ScriptCommand_Message_ActorMessageClose(VM *vm, FieldScriptEnv *env) {
+    ActorMessageWindow_CloseAsync(vm, env);
     return TRUE;
 }
 
-BOOL FieldScriptSubEventFinish_ActorMsg(FinishScriptSubEventsWork *work, u32 *state) {
-    ActorMsgWin_CloseImmediate(work->env);
+BOOL FieldScriptSubEventFinish_ActorMessage(FinishScriptSubEventsWork *work, u32 *state) {
+    ActorMessageWindow_CloseImmediate(work->env);
     return TRUE;
 }
 
-BOOL Scrcmd_Msg_TrainerSayMessage(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Message_TrainerSayMessage(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(work);
     u16 trainerId = ScriptReadAny(vm, env);
     u16 msgType = ScriptReadAny(vm, env);
     u16 actorId = ScriptReadAny(vm, env);
-    u16 scriptId = FldAct_GetSCRID(ScriptWork_GetParentActor(work));
-    StrBuf *strbuf = ScriptWork_GetMainStrBuf(work);
+    u16 scriptId = FieldActor_GetSCRID(ScriptWork_GetParentActor(work));
+    StrBuf *stringBuffer = ScriptWork_GetMainStrBuf(work);
     ScriptActorWork *actorWork;
     FieldPlayer *player;
-    MMSys *mmSys;
+    MMSys *mmSystem;
     FieldActor *playerActor;
     VecFx32 actorPos;
     u8 winPos;
@@ -616,35 +617,35 @@ BOOL Scrcmd_Msg_TrainerSayMessage(VM *vm, FieldScriptEnv *env) {
     if (scriptId == SCRID_SPECIAL_TRAINER) {
         trainerId += 0x500;
     }
-    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_ACTOR_MSG)) {
+    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_ACTOR_MESSAGE)) {
         return TRUE;
     }
-    TrainerMsg_Load(trainerId, msgType, strbuf, FieldScriptEnv_GetHeapID(env));
-    if (FindFieldActor(GetScrEnvActorSys(env), actorId) == NULL) {
+    TrainerMsg_Load(trainerId, msgType, stringBuffer, FieldScriptEnv_GetHeapID(env));
+    if (FindFieldActor(GetScriptEnvActorSystem(env), actorId) == NULL) {
         actorId = ACTOR_UID_PLAYER;
     }
-    actorWork = GetFieldScriptActorWk(env);
-    type = ACTOR_MSG_WIN_TOP;
+    actorWork = GetFieldScriptActorWork(env);
+    type = ACTOR_MESSAGE_WINDOW_TOP;
     MI_CpuFill8(actorWork, 0, sizeof(ScriptActorWork));
     actorWork->actorId = actorId;
     player = Field_GetPlayer(fieldWork->field);
-    mmSys = GetScrEnvActorSys(env);
+    mmSystem = GetScriptEnvActorSystem(env);
     playerActor = FieldPlayer_GetActor(player);
-    CopyActorWPos(FindFieldActor(mmSys, actorWork->actorId), &actorPos);
-    winPos = ActorMsgWin_CalcWinPosAuto(playerActor, &actorPos);
-    if (winPos != MSG_WIN_POS_TOP) {
-        type = ACTOR_MSG_WIN_BOTTOM;
+    CopyActorWPos(FindFieldActor(mmSystem, actorWork->actorId), &actorPos);
+    winPos = ActorMessageWindow_CalculationWindowPositionAuto(playerActor, &actorPos);
+    if (winPos != MESSAGE_WINDOW_POSITION_TOP) {
+        type = ACTOR_MESSAGE_WINDOW_BOTTOM;
     }
     actorWork->winType = type;
-    ActorMsgWin_CalcAttachmentPos(env, TRUE);
-    ActorMsgWin_CreateWindow(env, fieldWork->msgBGSys, type, &actorWork->pos, strbuf, TALKMSG_WIN_FRAME_NORMAL,
-                             TALKMSG_WIN_TAIL_NONE);
-    ActorMsgWin_SetPosActual(env, winPos);
-    VM_SetNativeCallback(vm, ScriptNative_ActorMsgWinWait);
+    ActorMessageWindow_CalculationAttachmentPosition(env, TRUE);
+    ActorMessageWindow_CreateWindow(env, fieldWork->messageBGSystem, type, &actorWork->pos, stringBuffer,
+                                    TALKMSG_WIN_FRAME_NORMAL, TALKMSG_WINDOW_TAIL_NONE);
+    ActorMessageWindow_SetPositionActual(env, winPos);
+    VM_SetNativeCallback(vm, ScriptNative_ActorMessageWindowWait);
     return TRUE;
 }
 
-static BOOL ScriptNative_InfoMsgWinWait(VM *vm, void *env) {
+static BOOL ScriptNative_InfoMessageWindowWait(VM *vm, void *env) {
     if (MsgBGPrinter_PlainWinMain(getMapDisplayInfoPtr(env)) == TRUE) {
         return TRUE;
     }
@@ -656,59 +657,59 @@ static BOOL displayText(VM *vm, FieldScriptEnv *env, u32 frameType) {
     u16 msgId = ScriptReadAny(vm, env);
     u8 pos = VM_Read8(vm);
 
-    return loadMsgBox(vm, env, LoadFieldScriptMessage(env, MSGFILE_SCRIPT, msgId), frameType, pos);
+    return loadMessageBox(vm, env, LoadFieldScriptMessage(env, MSGFILE_SCRIPT, msgId), frameType, pos);
 }
 
-// Shows message in the info window at the top (MSG_WIN_POS_TOP) or the bottom of the screen, framed in a
+// Shows message in the info window at the top (MESSAGE_WINDOW_POSITION_TOP) or the bottom of the screen, framed in a
 // TALKMSG_WIN_FRAME_ style
-BOOL loadMsgBox(VM *vm, FieldScriptEnv *env, StrBuf *message, u32 frameType, u8 pos) {
+BOOL loadMessageBox(VM *vm, FieldScriptEnv *env, StrBuf *message, u32 frameType, u8 pos) {
     ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(FieldScriptEnv_GetScriptWork(env));
     InfoMsgWin *window;
-    u16 row = MSG_WIN_ROW_TOP;
+    u16 row = MESSAGE_WINDOW_ROW_TOP;
 
-    if (pos != MSG_WIN_POS_TOP) {
-        row = MSG_WIN_ROW_BOTTOM;
+    if (pos != MESSAGE_WINDOW_POSITION_TOP) {
+        row = MESSAGE_WINDOW_ROW_BOTTOM;
     }
-    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_MSG)) {
+    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_MESSAGE)) {
         window = getMapDisplayInfoPtr(env);
         MsgBGPrinter_ClearPlainWin(window);
     } else {
-        window = MsgBGPrinter_CreatePlainWin(fieldWork->msgBGSys, NULL, frameType, 1, row, 0x1e, 4);
+        window = MsgBGPrinter_CreatePlainWin(fieldWork->messageBGSystem, NULL, frameType, 1, row, 0x1e, 4);
         setMapDisplayInfoPtr(env, window);
     }
     MsgBGPrinter_PlainWinPrintStream(window, 8, 0, message);
-    FieldScriptSubEvent_Register(SCRIPT_SUB_EVENT_MSG);
-    VM_SetNativeCallback(vm, ScriptNative_InfoMsgWinWait);
+    FieldScriptSubEvent_Register(SCRIPT_SUB_EVENT_MESSAGE);
+    VM_SetNativeCallback(vm, ScriptNative_InfoMessageWindowWait);
     return TRUE;
 }
 
-static void InfoMsgWin_Close(FieldScriptEnv *env) {
-    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_MSG)) {
+static void InfoMessageWindow_Close(FieldScriptEnv *env) {
+    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_MESSAGE)) {
         MsgBGPrinter_DeletePlainWin(getMapDisplayInfoPtr(env));
         setMapDisplayInfoPtr(env, NULL);
-        FieldScriptSubEvent_Unregister(SCRIPT_SUB_EVENT_MSG);
+        FieldScriptSubEvent_Unregister(SCRIPT_SUB_EVENT_MESSAGE);
     }
 }
 
-BOOL Scrcmd_Msg_InfoMsg(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Message_InfoMessage(VM *vm, FieldScriptEnv *env) {
     return displayText(vm, env, TALKMSG_WIN_FRAME_NORMAL);
 }
 
-BOOL Scrcmd_Msg_ScreamMsg(VM *vm, FieldScriptEnv *env) {
-    return displayText(vm, env, TALKMSG_WIN_FRAME_SPIKY);
+BOOL ScriptCommand_Message_ScreamMessage(VM *vm, FieldScriptEnv *env) {
+    return displayText(vm, env, TALKMSG_WINDOW_FRAME_SPIKY);
 }
 
-BOOL Scrcmd_Msg_InfoMsgClose(VM *vm, FieldScriptEnv *env) {
-    InfoMsgWin_Close(env);
+BOOL ScriptCommand_Message_InfoMessageClose(VM *vm, FieldScriptEnv *env) {
+    InfoMessageWindow_Close(env);
     return FALSE;
 }
 
-BOOL FieldScriptSubEventFinish_InfoMsg(FinishScriptSubEventsWork *work, u32 *state) {
-    InfoMsgWin_Close(work->env);
+BOOL FieldScriptSubEventFinish_InfoMessage(FinishScriptSubEventsWork *work, u32 *state) {
+    InfoMessageWindow_Close(work->env);
     return TRUE;
 }
 
-BOOL Scrcmd_Msg_MultiMsg(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Message_MultiMessage(VM *vm, FieldScriptEnv *env) {
     ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(FieldScriptEnv_GetScriptWork(env));
     u16 msgId = ScriptReadAny(vm, env);
     u16 x = ScriptReadAny(vm, env);
@@ -716,61 +717,61 @@ BOOL Scrcmd_Msg_MultiMsg(VM *vm, FieldScriptEnv *env) {
     u16 index = ScriptReadAny(vm, env);
     u8 width;
     u8 height = 2;
-    StrBuf *strbuf = GFL_StrBufCreate(0x40, FieldScriptEnv_GetHeapID(env));
+    StrBuf *stringBuffer = GFL_StrBufCreate(0x40, FieldScriptEnv_GetHeapID(env));
 
-    setupFormattedTextBuffer(env, strbuf, MSGFILE_SCRIPT, msgId);
-    CalcMsgWindowDimensions(fieldWork->msgBGSys, strbuf, &width, &height);
+    setupFormattedTextBuffer(env, stringBuffer, MSGFILE_SCRIPT, msgId);
+    CalculationMessageWindowDimensions(fieldWork->messageBGSystem, stringBuffer, &width, &height);
     if (x + width > 31) {
         x = 31 - width;
     }
     if (y + height > 24) {
         y = height = 4;
     }
-    MsgBGPrinter_AddSubMsgWinStr(fieldWork->msgBGSys, strbuf, index, x, y, width, height);
-    GFL_StrBufFree(strbuf);
-    FieldScriptSubEvent_Register(SCRIPT_SUB_EVENT_MULTI_MSG);
+    MessageBGPrinter_AddSubMessageWindowString(fieldWork->messageBGSystem, stringBuffer, index, x, y, width, height);
+    GFL_StrBufFree(stringBuffer);
+    FieldScriptSubEvent_Register(SCRIPT_SUB_EVENT_MULTI_MESSAGE);
     return FALSE;
 }
 
-BOOL Scrcmd_Msg_MsgWinCloseNo(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Message_MessageWindowCloseNumber(VM *vm, FieldScriptEnv *env) {
     ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(FieldScriptEnv_GetScriptWork(env));
 
-    MsgBGPrinter_DeleteSubMsgWin(fieldWork->msgBGSys, VM_Read16(vm));
-    if (!MsgBGPrinter_ExistsSubMsgWin(fieldWork->msgBGSys)) {
-        FieldScriptSubEvent_Unregister(SCRIPT_SUB_EVENT_MULTI_MSG);
+    MessageBGPrinter_DeleteSubMessageWindow(fieldWork->messageBGSystem, VM_Read16(vm));
+    if (!MessageBGPrinter_ExistsSubMessageWindow(fieldWork->messageBGSystem)) {
+        FieldScriptSubEvent_Unregister(SCRIPT_SUB_EVENT_MULTI_MESSAGE);
     }
     return FALSE;
 }
 
-static void NumberedMsgWins_CloseAll(FieldScriptEnv *env) {
-    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_MULTI_MSG)) {
+static void NumberedMessageWins_CloseAll(FieldScriptEnv *env) {
+    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_MULTI_MESSAGE)) {
         ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(FieldScriptEnv_GetScriptWork(env));
 
-        MsgBGPrinter_DeleteAllSubMsgWin(fieldWork->msgBGSys);
-        FieldScriptSubEvent_Unregister(SCRIPT_SUB_EVENT_MULTI_MSG);
+        MessageBGPrinter_DeleteAllSubMessageWindow(fieldWork->messageBGSystem);
+        FieldScriptSubEvent_Unregister(SCRIPT_SUB_EVENT_MULTI_MESSAGE);
     }
 }
 
-BOOL FieldScriptSubEventFinish_MultiMsg(FinishScriptSubEventsWork *work, u32 *state) {
-    NumberedMsgWins_CloseAll(work->env);
+BOOL FieldScriptSubEventFinish_MultiMessage(FinishScriptSubEventsWork *work, u32 *state) {
+    NumberedMessageWins_CloseAll(work->env);
     return TRUE;
 }
 
-static BOOL ScriptNative_SignMsgWinWait(VM *vm, void *env) {
-    StrBuf *strbuf = ScriptWork_GetMainStrBuf(FieldScriptEnv_GetScriptWork(env));
+static BOOL ScriptNative_SignMessageWindowWait(VM *vm, void *env) {
+    StrBuf *stringBuffer = ScriptWork_GetMainStrBuf(FieldScriptEnv_GetScriptWork(env));
 
-    if (MsgBGPrinter_BgWinMain(getMapDisplayInfoPtr(env), strbuf) == TRUE) {
+    if (MessageBGPrinter_BgWindowMain(getMapDisplayInfoPtr(env), stringBuffer) == TRUE) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void SignMsgWin_Close(FieldScriptEnv *env) {
+static void SignMessageWindow_Close(FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     Font *font;
 
     if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_SIGN)) {
-        MsgBGPrinter_DeleteBgWin(getMapDisplayInfoPtr(env));
+        MessageBGPrinter_DeleteBgWindow(getMapDisplayInfoPtr(env));
         font = ScriptWork_GetSignFont(work);
         ScriptWork_SetSignFont(work, NULL);
         if (font != NULL) {
@@ -781,22 +782,22 @@ static void SignMsgWin_Close(FieldScriptEnv *env) {
     }
 }
 
-BOOL Scrcmd_Msg_MsgPlaceSign(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Message_MessagePlaceSign(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     u16 msgId = ScriptReadAny(vm, env);
     u16 type = VM_Read16(vm);
     ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(work);
     GetFieldScriptMsgData(env);
 
-    setMapDisplayInfoPtr(env, MsgBGPrinter_CreateBgWin(fieldWork->msgBGSys, type));
+    setMapDisplayInfoPtr(env, MessageBGPrinter_CreateBgWindow(fieldWork->messageBGSystem, type));
     LoadFieldScriptMessage(env, MSGFILE_SCRIPT, msgId);
-    VM_SetNativeCallback(vm, ScriptNative_SignMsgWinWait);
+    VM_SetNativeCallback(vm, ScriptNative_SignMessageWindowWait);
     FieldScriptSubEvent_Register(SCRIPT_SUB_EVENT_SIGN);
     return TRUE;
 }
 
 // A sign in font 4, which only the Abyssal Ruins' scripts use
-BOOL Scrcmd_Msg_MsgPlaceSignFont4(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Message_MessagePlaceSignFont4(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(work);
     u16 msgId = ScriptReadAny(vm, env);
@@ -807,82 +808,82 @@ BOOL Scrcmd_Msg_MsgPlaceSignFont4(VM *vm, FieldScriptEnv *env) {
     Font *font = GFL_FontCreate(ARCID_FONT, 4, 0, FALSE, heapId);
 
     ScriptWork_SetSignFont(work, font);
-    setMapDisplayInfoPtr(env, MsgBGPrinter_CreateBgWinFont(fieldWork2->msgBGSys, type, font));
+    setMapDisplayInfoPtr(env, MessageBGPrinter_CreateBgWindowFont(fieldWork2->messageBGSystem, type, font));
     LoadFieldScriptMessage(env, MSGFILE_SCRIPT, msgId);
-    VM_SetNativeCallback(vm, ScriptNative_SignMsgWinWait);
+    VM_SetNativeCallback(vm, ScriptNative_SignMessageWindowWait);
     FieldScriptSubEvent_Register(SCRIPT_SUB_EVENT_SIGN);
     return TRUE;
 }
 
-BOOL Scrcmd_Msg_MsgPlaceSignClose(VM *vm, FieldScriptEnv *env) {
-    SignMsgWin_Close(env);
+BOOL ScriptCommand_Message_MessagePlaceSignClose(VM *vm, FieldScriptEnv *env) {
+    SignMessageWindow_Close(env);
     return FALSE;
 }
 
 BOOL FieldScriptSubEventFinish_Sign(FinishScriptSubEventsWork *work, u32 *state) {
-    SignMsgWin_Close(work->env);
+    SignMessageWindow_Close(work->env);
     return TRUE;
 }
 
-static void CheckerMsgWin_Close(FieldScriptEnv *env) {
-    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_CHECKER_MSG)) {
-        CheckerMsgWin_Free(getMapDisplayInfoPtr(env));
+static void CheckerMessageWindow_Close(FieldScriptEnv *env) {
+    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_CHECKER_MESSAGE)) {
+        CheckerMessageWindow_Free(getMapDisplayInfoPtr(env));
         setMapDisplayInfoPtr(env, NULL);
-        FieldScriptSubEvent_Unregister(SCRIPT_SUB_EVENT_CHECKER_MSG);
+        FieldScriptSubEvent_Unregister(SCRIPT_SUB_EVENT_CHECKER_MESSAGE);
     }
 }
 
-static BOOL ScriptNative_CheckerMsgWinWait(VM *vm, void *env) {
-    if (CheckerMsgWin_Update(getMapDisplayInfoPtr(env)) == TRUE) {
+static BOOL ScriptNative_CheckerMessageWindowWait(VM *vm, void *env) {
+    if (CheckerMessageWindow_Update(getMapDisplayInfoPtr(env)) == TRUE) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL Scrcmd_Msg_CheckerMsg(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Message_CheckerMessage(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     u16 msgId = VM_Read16(vm);
     u8 x = VM_Read8(vm);
     u8 y = VM_Read8(vm);
     u16 type = VM_Read16(vm);
-    StrBuf *strbuf = LoadFieldScriptMessage(env, MSGFILE_SCRIPT, msgId);
+    StrBuf *stringBuffer = LoadFieldScriptMessage(env, MSGFILE_SCRIPT, msgId);
     ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(work);
-    u16 width = CheckerMsgWin_CalcWidth(fieldWork->msgBGSys, strbuf, 4);
-    u16 height = CheckerMsgWin_CalcHeight(fieldWork->msgBGSys, strbuf, 4);
-    CheckerMsgWin *window = CheckerMsgWin_Create(fieldWork->msgBGSys, type, x, y, width, height);
+    u16 width = CheckerMessageWindow_CalculationWidth(fieldWork->messageBGSystem, stringBuffer, 4);
+    u16 height = CheckerMessageWindow_CalculationHeight(fieldWork->messageBGSystem, stringBuffer, 4);
+    CheckerMsgWin *window = CheckerMessageWindow_Create(fieldWork->messageBGSystem, type, x, y, width, height);
 
     setMapDisplayInfoPtr(env, window);
-    CheckerMsgWin_PrintStrBuf(window, 4, 4, strbuf);
-    VM_SetNativeCallback(vm, ScriptNative_CheckerMsgWinWait);
-    FieldScriptSubEvent_Register(SCRIPT_SUB_EVENT_CHECKER_MSG);
+    CheckerMessageWindow_PrintStringBuf(window, 4, 4, stringBuffer);
+    VM_SetNativeCallback(vm, ScriptNative_CheckerMessageWindowWait);
+    FieldScriptSubEvent_Register(SCRIPT_SUB_EVENT_CHECKER_MESSAGE);
     return TRUE;
 }
 
-BOOL Scrcmd_Msg_CheckerMsgClose(VM *vm, FieldScriptEnv *env) {
-    CheckerMsgWin_Close(env);
+BOOL ScriptCommand_Message_CheckerMessageClose(VM *vm, FieldScriptEnv *env) {
+    CheckerMessageWindow_Close(env);
     return FALSE;
 }
 
-BOOL FieldScriptSubEventFinish_CheckerMsg(FinishScriptSubEventsWork *work, u32 *state) {
-    CheckerMsgWin_Close(work->env);
+BOOL FieldScriptSubEventFinish_CheckerMessage(FinishScriptSubEventsWork *work, u32 *state) {
+    CheckerMessageWindow_Close(work->env);
     return TRUE;
 }
 
-BOOL Scrcmd_Msg_MsgWinCloseAll(VM *vm, FieldScriptEnv *env) {
-    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_SYSTEM_MSG)) {
-        SystemMsgWin_Close(env);
+BOOL ScriptCommand_Message_MessageWindowCloseAll(VM *vm, FieldScriptEnv *env) {
+    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_SYSTEM_MESSAGE)) {
+        SystemMessageWindow_Close(env);
     }
-    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_MSG)) {
-        InfoMsgWin_Close(env);
+    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_MESSAGE)) {
+        InfoMessageWindow_Close(env);
     }
     if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_SIGN)) {
-        SignMsgWin_Close(env);
+        SignMessageWindow_Close(env);
     }
-    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_CHECKER_MSG)) {
-        CheckerMsgWin_Close(env);
+    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_CHECKER_MESSAGE)) {
+        CheckerMessageWindow_Close(env);
     }
-    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_ACTOR_MSG)) {
-        ActorMsgWin_CloseAsync(vm, env);
+    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_ACTOR_MESSAGE)) {
+        ActorMessageWindow_CloseAsync(vm, env);
     }
     return TRUE;
 }
@@ -896,41 +897,41 @@ static BOOL ScriptNative_AdvanceMessages(VM *vm, void *env) {
         GFL_SndSEPlay(SEQ_SE_MESSAGE);
         return TRUE;
     }
-    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_SYSTEM_MSG)) {
-        MsgBGPrinter_SysWinDrawCursor(window);
-    } else if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_MSG)) {
-        MsgBGPrinter_PlainWinDrawCursor(window);
-    } else if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_ACTOR_MSG)) {
-        MsgBGPrinter_TalkWinDrawCursor(window);
+    if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_SYSTEM_MESSAGE)) {
+        MessageBGPrinter_SystemWindowDrawCursor(window);
+    } else if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_MESSAGE)) {
+        MessageBGPrinter_PlainWindowDrawCursor(window);
+    } else if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_ACTOR_MESSAGE)) {
+        MessageBGPrinter_TalkWindowDrawCursor(window);
     } else {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL Scrcmd_Msg_MsgWaitAdvance(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Message_MessageWaitAdvance(VM *vm, FieldScriptEnv *env) {
     VM_SetNativeCallback(vm, ScriptNative_AdvanceMessages);
     return TRUE;
 }
 
-BOOL Scrcmd_Msg_MsgSetAutoscrolls(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Message_MessageSetAutoscrolls(VM *vm, FieldScriptEnv *env) {
     ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(FieldScriptEnv_GetScriptWork(env));
 
     if (VM_Read16(vm)) {
-        MsgBGPrinter_SetAutoMode(fieldWork->msgBGSys, TRUE);
+        MessageBGPrinter_SetAutoMode(fieldWork->messageBGSystem, TRUE);
         FieldScriptSubEvent_Register(SCRIPT_SUB_EVENT_AUTOSCROLL);
     } else {
-        MsgBGPrinter_SetAutoMode(fieldWork->msgBGSys, FALSE);
+        MessageBGPrinter_SetAutoMode(fieldWork->messageBGSystem, FALSE);
         FieldScriptSubEvent_Unregister(SCRIPT_SUB_EVENT_AUTOSCROLL);
     }
     return FALSE;
 }
 
-BOOL ActorMsgWin_CleanupAutoMode(FinishScriptSubEventsWork *work, u32 *state) {
+BOOL ActorMessageWindow_CleanupAutoMode(FinishScriptSubEventsWork *work, u32 *state) {
     ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(work->scriptWork);
 
     if (FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_AUTOSCROLL)) {
-        MsgBGPrinter_SetAutoMode(fieldWork->msgBGSys, FALSE);
+        MessageBGPrinter_SetAutoMode(fieldWork->messageBGSystem, FALSE);
         FieldScriptSubEvent_Unregister(SCRIPT_SUB_EVENT_AUTOSCROLL);
     }
     return TRUE;
@@ -942,14 +943,14 @@ static StrBuf *setupFormattedTextBuffer(FieldScriptEnv *env, StrBuf *dest, u32 f
     MsgData *msgData = GetFieldScriptMsgData(env);
     WordSet *wordSet = ScriptWork_GetWordSet(work);
     StrBuf *text = ScriptWork_GetAltStrBuf(work);
-    MsgData *fileMsgData;
+    MsgData *fileMessageData;
 
     if (fileNo == MSGFILE_SCRIPT) {
         GFL_MsgDataLoadStrbuf(msgData, msgId, text);
     } else {
-        fileMsgData = GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, fileNo, FieldScriptEnv_GetHeapID(env));
-        GFL_MsgDataLoadStrbuf(fileMsgData, msgId, text);
-        GFL_MsgDataFree(fileMsgData);
+        fileMessageData = GFL_MsgSysLoadData(FALSE, ARCID_SCRIPT_MESSAGE, fileNo, FieldScriptEnv_GetHeapID(env));
+        GFL_MsgDataLoadStrbuf(fileMessageData, msgId, text);
+        GFL_MsgDataFree(fileMessageData);
     }
     GFL_WordSetFormatStrbuf(wordSet, dest, text);
     return dest;

@@ -24,7 +24,7 @@ BOOL ScriptNative_SurfTCBWait(VM *vm, void *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_FieldMove_CallSurf(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_FieldMove_CallSurf(VM *vm, FieldScriptEnv *env) {
     VecFx32 position;
     Field *field;
     FieldPlayer *player;
@@ -39,8 +39,8 @@ BOOL Scrcmd_FieldMove_CallSurf(VM *vm, FieldScriptEnv *env) {
     direction = GetActorFaceDir(FieldPlayer_GetActor(player));
     mapper = Field_GetG3DMapper(field);
     heapId = FieldScriptEnv_GetHeapID(env);
-    FieldPlayer_GetWPosInDir(player, direction, &position);
-    tileType = GetTileTypeAtPos(mapper, &position);
+    FieldPlayer_GetWPositionInDirection(player, direction, &position);
+    tileType = GetTileTypeAtPosition(mapper, &position);
     tcb = FieldSurfTCB_Create(player, direction, tileType, heapId);
     FieldScriptEnv_SetPlayerGridEventTCB(env, tcb);
     VM_SetNativeCallback(vm, ScriptNative_SurfTCBWait);
@@ -58,7 +58,7 @@ BOOL ScriptNative_WaterfallTCBWait(VM *vm, void *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_FieldMove_CallWaterfall(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_FieldMove_CallWaterfall(VM *vm, FieldScriptEnv *env) {
     FieldPlayer *player;
     HeapID heapId;
     u32 direction;
@@ -75,17 +75,17 @@ BOOL Scrcmd_FieldMove_CallWaterfall(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_FieldMove_CallCut(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_FieldMove_CallCut(VM *vm, FieldScriptEnv *env) {
     Field *field;
     FieldActor *actor;
 
     field = GSYS_GetField(FieldScriptEnv_GetGameSystem(env));
     actor = FieldPlayer_GetActor(Field_GetPlayer(field));
-    FldeffCut_Start(actor, Field_GetFieldEffects(field));
+    FieldEffectCut_Start(actor, Field_GetFieldEffects(field));
     return FALSE;
 }
 
-BOOL Scrcmd_FieldMove_CallDiving(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_FieldMove_CallDiving(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     Field *field = GSYS_GetField(gsys);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);

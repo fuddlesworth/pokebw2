@@ -292,11 +292,11 @@ void MailBox_FreeFrames(MailBoxWork *work) {
 void MailBox_LoadMessages(MailBoxView *view) {
     view->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MAILBOX_MSG_FILE, HEAPID_MAILBOX_VIEW);
     view->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_MAILBOX_VIEW);
-    view->strbuf = GFL_StrBufCreate(0x400, HEAPID_MAILBOX_VIEW);
+    view->stringBuffer = GFL_StrBufCreate(0x400, HEAPID_MAILBOX_VIEW);
 }
 
 void MailBox_FreeMessages(MailBoxView *view) {
-    GFL_StrBufFree(view->strbuf);
+    GFL_StrBufFree(view->stringBuffer);
     GFL_WordSetSystemFree(view->wordSet);
     GFL_MsgDataFree(view->msgData);
 }

@@ -35,7 +35,7 @@ GameEvent *Event3DDemo_Create(GameSystem *gsys, GameEvent *parent, u32 demoId, u
     Event3DDemoWork *work = GameEvent_GetData(event);
     MI_CpuFill8(work, 0, sizeof(Event3DDemoWork));
     work->gameSystem = gsys;
-    work->gameCommSys = GSYS_GetGameCommSystem(gsys);
+    work->gameCommSystem = GSYS_GetGameCommSystem(gsys);
     work->demoId = demoId;
     if (realTime) {
         SetupPlaySequenceEventRealTime(&work->param, gsys, demoId, param);
@@ -55,15 +55,15 @@ GameEventReturnCode Event3DDemo_Callback(GameEvent *event, u32 *state, void *dat
     case EVENT_3D_DEMO_STEP_PAUSE_COMM:
         work->savedState = GSYS_IsGameCommPaused(work->gameSystem);
         GSYS_SetGameCommPaused(work->gameSystem, 1);
-        if (!GameCommSys_BootCheck(work->gameCommSys)) {
+        if (!GameCommSys_BootCheck(work->gameCommSystem)) {
             *state += 2;
         } else {
-            GameCommSys_ExitReq(work->gameCommSys);
+            GameCommSys_ExitReq(work->gameCommSystem);
             (*state)++;
         }
         break;
     case EVENT_3D_DEMO_STEP_WAIT_COMM_EXIT:
-        if (!GameCommSys_BootCheck(work->gameCommSys)) {
+        if (!GameCommSys_BootCheck(work->gameCommSystem)) {
             (*state)++;
         }
         break;
@@ -90,8 +90,8 @@ GameEventReturnCode Event3DDemo_Callback(GameEvent *event, u32 *state, void *dat
     return GAMEEVENT_CONTINUE;
 }
 
-void CreateSeqLoadParam(Demo3DParam *out, GameSystem *gsys, u32 demoId, u8 param, u32 startFrame, u8 hour, u8 minute,
-                        u8 season) {
+void CreateSequenceLoadParam(Demo3DParam *out, GameSystem *gsys, u32 demoId, u8 param, u32 startFrame, u8 hour,
+                             u8 minute, u8 season) {
     MI_CpuFill8(out, 0, sizeof(Demo3DParam));
     out->gsys = gsys;
     out->demoId = demoId;
@@ -109,7 +109,7 @@ void SetupPlaySequenceEventRealTime(Demo3DParam *out, GameSystem *gsys, u8 demoI
 
     RTC_GetCachedTime(&time);
     season = Season_GetRealTime();
-    CreateSeqLoadParam(out, gsys, demoId, param, 0, time.hour, time.minute, season);
+    CreateSequenceLoadParam(out, gsys, demoId, param, 0, time.hour, time.minute, season);
 }
 
 void SetupPlaySequenceEventGameTime(Demo3DParam *out, GameSystem *gsys, u8 demoId, u8 param) {
@@ -122,5 +122,5 @@ void SetupPlaySequenceEventGameTime(Demo3DParam *out, GameSystem *gsys, u8 demoI
     hour = getCurrentHour(data);
     minute = getCurrentMinute(data);
     season = GameData_GetSeason(data);
-    CreateSeqLoadParam(out, gsys, demoId, param, 0, hour, minute, season);
+    CreateSequenceLoadParam(out, gsys, demoId, param, 0, hour, minute, season);
 }

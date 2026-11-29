@@ -10,12 +10,12 @@
 #include "system/ui/ui_word_set.h"
 #include "text/system/fraction.h"
 
-static u16 GetStrWidthForAlign(const StrBuf *strbuf, Font *font, u32 align);
+static u16 GetStrWidthForAlign(const StrBuf *stringBuffer, Font *font, u32 align);
 
-void PrintStrAligned(PrintWindow *window, PrintQueue *queue, u16 x, u16 y, const StrBuf *strbuf, Font *font, u16 color,
-                     u32 align) {
-    x -= GetStrWidthForAlign(strbuf, font, align);
-    PrintWindow_Print(window, queue, x, y, strbuf, font, color);
+void PrintStrAligned(PrintWindow *window, PrintQueue *queue, u16 x, u16 y, const StrBuf *stringBuffer, Font *font,
+                     u16 color, u32 align) {
+    x -= GetStrWidthForAlign(stringBuffer, font, align);
+    PrintWindow_Print(window, queue, x, y, stringBuffer, font, color);
 }
 
 // Prints "number1/number2" with the slash centered at x
@@ -50,12 +50,12 @@ void PrintFraction(PrintWindow *window, PrintQueue *queue, Font *font, u16 x, u1
 }
 
 // The offset to subtract from x: the whole width to align right, half of it to center
-static u16 GetStrWidthForAlign(const StrBuf *strbuf, Font *font, u32 align) {
+static u16 GetStrWidthForAlign(const StrBuf *stringBuffer, Font *font, u32 align) {
     if (align == PRINT_ALIGN_RIGHT) {
-        return GFL_FontGetBlockWidth(strbuf, font, 0);
+        return GFL_FontGetBlockWidth(stringBuffer, font, 0);
     }
     if (align == PRINT_ALIGN_CENTER) {
-        return GFL_FontGetBlockWidth(strbuf, font, 0) >> 1;
+        return GFL_FontGetBlockWidth(stringBuffer, font, 0) >> 1;
     }
     return 0;
 }

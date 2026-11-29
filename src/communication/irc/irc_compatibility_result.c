@@ -109,7 +109,7 @@ typedef struct {
 typedef struct {
     BmpWin *window;
     PrintWindow printWindow;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     u16 color;
 } IrcCompatWindow;
 
@@ -587,7 +587,7 @@ static void IrcCompatWindow_Init(IrcCompatWindow *win, u8 bg, u8 x, u8 y, u8 wid
     MI_CpuFill8(win, 0, sizeof(IrcCompatWindow));
     win->color = 15;
     win->window = BmpWin_CreateDynamic(bg, x, y, width, height, palette, TRUE);
-    win->strbuf = GFL_StrBufCreate(255, heapId);
+    win->stringBuffer = GFL_StrBufCreate(255, heapId);
     PrintWindow_Init(&win->printWindow, win->window);
     GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
     BmpWin_TransferNow(win->window);
@@ -598,14 +598,14 @@ static void IrcCompatWindow_InitWithColor(IrcCompatWindow *win, u8 bg, u8 x, u8 
     MI_CpuFill8(win, 0, sizeof(IrcCompatWindow));
     win->color = color;
     win->window = BmpWin_CreateDynamic(bg, x, y, width, height, palette, fromEnd);
-    win->strbuf = GFL_StrBufCreate(255, heapId);
+    win->stringBuffer = GFL_StrBufCreate(255, heapId);
     PrintWindow_Init(&win->printWindow, win->window);
     GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
     BmpWin_TransferNow(win->window);
 }
 
 static void IrcCompatWindow_Free(IrcCompatWindow *win) {
-    GFL_StrBufFree(win->strbuf);
+    GFL_StrBufFree(win->stringBuffer);
     BmpWin_Free(win->window);
     MI_CpuFill8(win, 0, sizeof(IrcCompatWindow));
 }
@@ -621,8 +621,8 @@ static void IrcCompatWindow_PrintMsg(IrcCompatWindow *win, IrcCompatText *text, 
     Font *font = IrcCompatText_GetFont(text);
 
     GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
-    GFL_MsgDataLoadStrbuf(msgData, msgId, win->strbuf);
-    PrintWindow_PrintNoColor(&win->printWindow, queue, x, y, win->strbuf, font);
+    GFL_MsgDataLoadStrbuf(msgData, msgId, win->stringBuffer);
+    PrintWindow_PrintNoColor(&win->printWindow, queue, x, y, win->stringBuffer, font);
 }
 
 static void IrcCompatWindow_PrintMsgCentered(IrcCompatWindow *win, IrcCompatText *text, u32 msgId) {
@@ -633,12 +633,12 @@ static void IrcCompatWindow_PrintMsgCentered(IrcCompatWindow *win, IrcCompatText
     u16 y;
 
     GFL_BitmapFill(BmpWin_GetBitmap(win->window), win->color);
-    GFL_MsgDataLoadStrbuf(msgData, msgId, win->strbuf);
+    GFL_MsgDataLoadStrbuf(msgData, msgId, win->stringBuffer);
     x = BmpWin_GetSizeX(win->window) * 4;
     y = BmpWin_GetSizeY(win->window) * 4;
-    x -= (u16)(GFL_FontGetBlockWidth(win->strbuf, font, 0) / 2);
-    y -= (u16)(GFL_FontGetBlockHeight(win->strbuf, font) / 2);
-    PrintWindow_Print(&win->printWindow, queue, x, y, win->strbuf, font, PRINT_COLOR(15, 14, 4));
+    x -= (u16)(GFL_FontGetBlockWidth(win->stringBuffer, font, 0) / 2);
+    y -= (u16)(GFL_FontGetBlockHeight(win->stringBuffer, font) / 2);
+    PrintWindow_Print(&win->printWindow, queue, x, y, win->stringBuffer, font, PRINT_COLOR(15, 14, 4));
 }
 
 static void IrcCompatWindow_PrintMsgNumber(IrcCompatWindow *win, IrcCompatText *text, u8 msgId, u8 number, u16 index) {
@@ -653,11 +653,11 @@ static void IrcCompatWindow_PrintMsgNumber(IrcCompatWindow *win, IrcCompatText *
     msgData = IrcCompatText_GetMsgData(text);
     WordSetNumber(wordSet, index, number, 3, 0, TRUE);
     format = GFL_MsgDataLoadStrbufNew(msgData, msgId);
-    GFL_WordSetFormatStrbuf(wordSet, win->strbuf, format);
+    GFL_WordSetFormatStrbuf(wordSet, win->stringBuffer, format);
     GFL_StrBufFree(format);
     queue = IrcCompatText_GetQueue(text);
     font = IrcCompatText_GetFont(text);
-    PrintWindow_PrintNoColor(&win->printWindow, queue, 0, 0, win->strbuf, font);
+    PrintWindow_PrintNoColor(&win->printWindow, queue, 0, 0, win->stringBuffer, font);
 }
 
 static void IrcCompatWindow_PrintMsgPlayers(IrcCompatWindow *win, IrcCompatText *text, u32 msgId,
@@ -675,11 +675,11 @@ static void IrcCompatWindow_PrintMsgPlayers(IrcCompatWindow *win, IrcCompatText 
     copyVarForText(wordSet, 0, (PlayerInfo *)&other->trainer);
     copyVarForText(wordSet, 1, (PlayerInfo *)&own->trainer);
     format = GFL_MsgDataLoadStrbufNew(msgData, msgId);
-    GFL_WordSetFormatStrbuf(wordSet, win->strbuf, format);
+    GFL_WordSetFormatStrbuf(wordSet, win->stringBuffer, format);
     GFL_StrBufFree(format);
     queue = IrcCompatText_GetQueue(text);
     font = IrcCompatText_GetFont(text);
-    PrintWindow_PrintNoColor(&win->printWindow, queue, 0, 0, win->strbuf, font);
+    PrintWindow_PrintNoColor(&win->printWindow, queue, 0, 0, win->stringBuffer, font);
 }
 
 static void IrcCompatWindow_PrintMsgReward(IrcCompatWindow *win, IrcCompatText *text, const CompatibleIrcProfile *own,
@@ -702,11 +702,11 @@ static void IrcCompatWindow_PrintMsgReward(IrcCompatWindow *win, IrcCompatText *
     loadItemText(wordSet, 1, ITEM_SWEET_HEART, plural, FALSE);
     WordSetNumber(wordSet, 2, count, 1, 0, TRUE);
     format = GFL_MsgDataLoadStrbufNew(msgData, msgId);
-    GFL_WordSetFormatStrbuf(wordSet, win->strbuf, format);
+    GFL_WordSetFormatStrbuf(wordSet, win->stringBuffer, format);
     GFL_StrBufFree(format);
     queue = IrcCompatText_GetQueue(text);
     font = IrcCompatText_GetFont(text);
-    PrintWindow_PrintNoColor(&win->printWindow, queue, 0, 0, win->strbuf, font);
+    PrintWindow_PrintNoColor(&win->printWindow, queue, 0, 0, win->stringBuffer, font);
 }
 
 static void IrcCompatResult_SetStep(IrcCompatResultWork *wk, IrcCompatStepFunc step) {

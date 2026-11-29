@@ -10,14 +10,14 @@
 #include "system/game/game_system.h"
 #include "system/ui/ui_word_set.h"
 
-void UpdateScriptFieldWk(ScriptFieldWork *fieldWork, GameSystem *gsys) {
+void UpdateScriptFieldWork(ScriptFieldWork *fieldWork, GameSystem *gsys) {
     Field *field;
 
     field = GSYS_GetField(gsys);
     MIi_CpuClear32(0, fieldWork, sizeof(ScriptFieldWork));
     fieldWork->field = field;
     if (field != NULL) {
-        fieldWork->msgBGSys = Field_GetMsgBGSys(field);
+        fieldWork->messageBGSystem = Field_GetMsgBGSys(field);
     }
 }
 
@@ -47,7 +47,7 @@ ScriptWork *ScriptWork_Create(HeapID heapId, GameSystem *gsys, GameEvent *event,
         work->altStrBuf = NULL;
     }
     work->subwork = InitScriptSubwork(work, heapId);
-    UpdateScriptFieldWk(&work->fieldWork, gsys);
+    UpdateScriptFieldWork(&work->fieldWork, gsys);
     if (work->reducedFeatureLevel == 0) {
         FieldScriptSubEvent_ResetAll();
     }
@@ -78,7 +78,7 @@ GameSystem *ScriptWork_GetGameSystem(ScriptWork *work) {
 }
 
 ScriptFieldWork *ScriptWork_GetFieldWork(ScriptWork *work) {
-    UpdateScriptFieldWk(&work->fieldWork, work->gsys);
+    UpdateScriptFieldWork(&work->fieldWork, work->gsys);
     return &work->fieldWork;
 }
 
@@ -144,7 +144,7 @@ u16 *ScriptWork_GetLocalWork(ScriptWork *work, u16 id) {
     return &work->localWork[id - 0x8000];
 }
 
-u16 *ScriptWork_GetWkAddr(ScriptWork *work, GameData *gameData, u16 id) {
+u16 *ScriptWork_GetWorkAddr(ScriptWork *work, GameData *gameData, u16 id) {
     EventWork *eventWork = GameData_GetEventWork(gameData);
     if (id < 0x4000) {
         return NULL;
@@ -159,16 +159,16 @@ u16 *ScriptWork_GetWkAddr(ScriptWork *work, GameData *gameData, u16 id) {
 }
 
 u16 ScriptWork_ResolveHybridValue(ScriptWork *work, GameData *gameData, u16 value) {
-    u16 *ptr = ScriptWork_GetWkAddr(work, gameData, value);
+    u16 *ptr = ScriptWork_GetWorkAddr(work, gameData, value);
     if (ptr != NULL) {
         value = *ptr;
     }
     return value;
 }
 
-BOOL ScriptWork_SetWkValue(ScriptWork *work, u16 id, u32 value) {
+BOOL ScriptWork_SetWorkValue(ScriptWork *work, u16 id, u32 value) {
     GameData *gameData = GSYS_GetGameData(work->gsys);
-    u16 *ptr = ScriptWork_GetWkAddr(work, gameData, id);
+    u16 *ptr = ScriptWork_GetWorkAddr(work, gameData, id);
     if (ptr == NULL) {
         return FALSE;
     }
@@ -177,10 +177,10 @@ BOOL ScriptWork_SetWkValue(ScriptWork *work, u16 id, u32 value) {
 }
 
 void ScriptWork_SetParams(ScriptWork *work, u16 value8000, u32 value8001, u16 value8002, u16 value8003) {
-    ScriptWork_SetWkValue(work, 0x8000, value8000);
-    ScriptWork_SetWkValue(work, 0x8001, value8001);
-    ScriptWork_SetWkValue(work, 0x8002, value8002);
-    ScriptWork_SetWkValue(work, 0x8003, value8003);
+    ScriptWork_SetWorkValue(work, 0x8000, value8000);
+    ScriptWork_SetWorkValue(work, 0x8001, value8001);
+    ScriptWork_SetWorkValue(work, 0x8002, value8002);
+    ScriptWork_SetWorkValue(work, 0x8003, value8003);
 }
 
 void *ScriptWork_CreateVarCopy(ScriptWork *work) {
@@ -201,12 +201,12 @@ void ScriptWork_RestoreVarCopy(ScriptWork *work, void *copy) {
     GFL_HeapFree(copy);
 }
 
-void ScriptWork_SetActorAnmProc(ScriptWork *work, FieldActorAnmProc *proc) {
-    work->actorAnmProc = proc;
+void ScriptWork_SetActorAnimProc(ScriptWork *work, FieldActorAnmProc *proc) {
+    work->actorAnimProc = proc;
 }
 
-FieldActorAnmProc *ScriptWork_GetActorAnmProc(ScriptWork *work) {
-    return work->actorAnmProc;
+FieldActorAnmProc *ScriptWork_GetActorAnimProc(ScriptWork *work) {
+    return work->actorAnimProc;
 }
 
 void ScriptWork_SetStadiumTrainers(ScriptWork *work, StadiumTrainerEntry *trainers) {

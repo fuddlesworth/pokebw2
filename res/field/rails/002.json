@@ -407,7 +407,7 @@
     ],
     "cameras": [
         {
-            "function": "RailCameraFuncSetStaticPYDist",
+            "function": "RailCameraFunctionSetStaticPYDistance",
             "params": [ 6149, 52773, 917312, 0, 0, 0, 0, 0 ]
         },
         {
@@ -435,7 +435,7 @@
             "params": [ 1048576, 1086477, 2871423, 1048576, 485461, 1922790, 0, 0 ]
         },
         {
-            "function": "RailCameraFuncSetStaticPYDist",
+            "function": "RailCameraFunctionSetStaticPYDistance",
             "params": [ 6568, 0, 917504, 0, 0, 0, 0, 0 ]
         },
         {

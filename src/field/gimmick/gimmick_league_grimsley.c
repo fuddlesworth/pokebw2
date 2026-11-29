@@ -192,7 +192,7 @@ static void GrimsleyRoom_ShowSavedState(GrimsleyRoomWork *work) {
     if (group0Played == TRUE && group1Played == FALSE) {
         anm = FieldExpObj_GetAnmInfo(work->expObj, 0, MODEL_0, 0);
         FieldExpObj_SetAnm(work->expObj, 0, MODEL_0, 0, TRUE);
-        FieldExpObj_SetAnmFrame(work->expObj, 0, MODEL_0, 0, FieldExpObjAnm_GetLastFrame(anm));
+        FieldExpObj_SetAnmFrame(work->expObj, 0, MODEL_0, 0, FieldExpObjAnim_GetLastFrame(anm));
     }
 }
 
@@ -231,7 +231,7 @@ static BOOL GrimsleyRoom_IsGroupFinished(GroupPlayback *playback) {
     for (model = sGroupFirstModels[playback->group]; model <= lastModel; model++) {
         for (anim = 0; anim <= 1; anim++) {
             anm = FieldExpObj_GetAnmInfo(playback->expObj, 0, model, anim);
-            FieldExpObj_GetAnmFrame(playback->expObj, 0, model, anim);
+            FieldExpObj_GetAnimFrame(playback->expObj, 0, model, anim);
             if (!FieldExpObjAnm_IsPlaybackFinished(anm)) {
                 return FALSE;
             }

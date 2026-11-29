@@ -45,14 +45,14 @@ typedef struct {
     VecFx32 from;
     VecFx32 axis;
     u16 angle;
-} FieldLightDirInterpolator;
+} FieldLightDirectionInterpolator;
 
 typedef struct {
     u16 period;
     s16 minute;
     u8 enabled[4];
     FieldLightColorInterpolator colors[4];
-    FieldLightDirInterpolator dirs[4];
+    FieldLightDirectionInterpolator dirs[4];
     FieldLightColorInterpolator materials[6];
     u16 frame;
     u16 frames;
@@ -120,11 +120,12 @@ static BOOL FieldLight_UpdateFlash(FieldLightFlashInfo *info, FieldLightInterpol
                                    FieldLightEntry *current, const FieldLightEntry *target);
 static BOOL FieldLightFlashInfo_IsRunning(const FieldLightFlashInfo *info);
 static void FieldLightColorInterpolator_Set(FieldLightColorInterpolator *interpolator, GXRgb from, GXRgb to);
-static GXRgb FieldLightColorInterpolator_Calc(const FieldLightColorInterpolator *interpolator, s32 frame, s32 frames);
-static void FieldLightDirInterpolator_Set(FieldLightDirInterpolator *interpolator, const VecFx16 *from,
-                                          const VecFx16 *to);
-static void FieldLightDirInterpolator_Calc(const FieldLightDirInterpolator *interpolator, s32 frame, s32 frames,
-                                           VecFx16 *out);
+static GXRgb FieldLightColorInterpolator_Calculation(const FieldLightColorInterpolator *interpolator, s32 frame,
+                                                     s32 frames);
+static void FieldLightDirectionInterpolator_Set(FieldLightDirectionInterpolator *interpolator, const VecFx16 *from,
+                                                const VecFx16 *to);
+static void FieldLightDirectionInterpolator_Calculation(const FieldLightDirectionInterpolator *interpolator, s32 frame,
+                                                        s32 frames, VecFx16 *out);
 
 FieldLight *FieldLight_Create(u32 lightsId, s32 daySeconds, u32 season, FieldFog *fog, G3DLight *lights,
                               HeapID heapId) {
@@ -153,21 +154,21 @@ void FieldLight_Update(FieldLight *light, s32 daySeconds) {
             s32 endSeconds = FieldLight_GetLightEndSecond(light->season, &light->entries[light->index]);
             BOOL wrapped = FALSE;
             s32 prevIndex = light->index - 1;
-            s32 prevEndSeconds;
+            s32 previousEndSeconds;
 
             if (prevIndex < 0) {
-                prevEndSeconds = 0;
+                previousEndSeconds = 0;
                 s32 lastEndSeconds = FieldLight_GetLightEndSecond(light->season, &light->entries[light->count - 1]);
 
                 if (lastEndSeconds <= daySeconds) {
-                    prevEndSeconds = lastEndSeconds;
+                    previousEndSeconds = lastEndSeconds;
                     wrapped = TRUE;
                     endSeconds += 86400;
                 }
             } else {
-                prevEndSeconds = FieldLight_GetLightEndSecond(light->season, &light->entries[prevIndex]);
+                previousEndSeconds = FieldLight_GetLightEndSecond(light->season, &light->entries[prevIndex]);
             }
-            if ((prevEndSeconds > daySeconds || endSeconds <= daySeconds) && !wrapped) {
+            if ((previousEndSeconds > daySeconds || endSeconds <= daySeconds) && !wrapped) {
                 light->index = (light->index + 1) % light->count;
                 FieldLightInterpolator_BeginDefault(&light->interpolator, &light->current,
                                                     &light->entries[light->index]);
@@ -226,7 +227,7 @@ BOOL FieldLight_IsFlashRunning(FieldLight *light) {
 }
 
 static void FieldLight_FlushCore(const FieldLight *light, FieldFog *fog, G3DLight *lights) {
-    VecFx16 zeroDir = { 0, 0, 0 };
+    VecFx16 zeroDirection = { 0, 0, 0 };
     GXRgb zeroColor = 0;
     s32 i;
 
@@ -236,7 +237,7 @@ static void FieldLight_FlushCore(const FieldLight *light, FieldFog *fog, G3DLigh
                 GFL_G3DLightSetDirVector(lights, i, &light->current.dirs[i]);
                 GFL_G3DLightSetColor(lights, i, &light->current.colors[i]);
             } else {
-                GFL_G3DLightSetDirVector(lights, i, &zeroDir);
+                GFL_G3DLightSetDirVector(lights, i, &zeroDirection);
                 GFL_G3DLightSetColor(lights, i, &zeroColor);
             }
         }
@@ -269,16 +270,16 @@ static void FieldLight_Dummy(FieldLight *light) {
 }
 
 static u32 FieldLight_GetUsedEntryIndex(FieldLight *light, s32 daySeconds) {
-    s32 prevEndSeconds = 0;
+    s32 previousEndSeconds = 0;
     u32 i;
 
     for (i = 0; i < light->count; i++) {
         s32 endSeconds = FieldLight_GetLightEndSecond(light->season, &light->entries[i]);
 
-        if (prevEndSeconds <= daySeconds && endSeconds > daySeconds) {
+        if (previousEndSeconds <= daySeconds && endSeconds > daySeconds) {
             return i;
         }
-        prevEndSeconds = endSeconds;
+        previousEndSeconds = endSeconds;
     }
     return 0;
 }
@@ -298,7 +299,8 @@ static void FieldLightColorInterpolator_Set(FieldLightColorInterpolator *interpo
     interpolator->db = (s16)((to & GX_RGB_B_MASK) >> GX_RGB_B_SHIFT) - interpolator->b;
 }
 
-static GXRgb FieldLightColorInterpolator_Calc(const FieldLightColorInterpolator *interpolator, s32 frame, s32 frames) {
+static GXRgb FieldLightColorInterpolator_Calculation(const FieldLightColorInterpolator *interpolator, s32 frame,
+                                                     s32 frames) {
     s16 r = interpolator->dr * frame / frames;
     s16 g;
     s16 b;
@@ -311,8 +313,8 @@ static GXRgb FieldLightColorInterpolator_Calc(const FieldLightColorInterpolator 
     return GX_RGB(r, g, b);
 }
 
-static void FieldLightDirInterpolator_Set(FieldLightDirInterpolator *interpolator, const VecFx16 *from,
-                                          const VecFx16 *to) {
+static void FieldLightDirectionInterpolator_Set(FieldLightDirectionInterpolator *interpolator, const VecFx16 *from,
+                                                const VecFx16 *to) {
     VecFx16 axis;
 
     VEC_Set(&interpolator->from, from->x, from->y, from->z);
@@ -321,8 +323,8 @@ static void FieldLightDirInterpolator_Set(FieldLightDirInterpolator *interpolato
     interpolator->angle = FX_AcosIdx(VEC_Fx16DotProduct(from, to));
 }
 
-static void FieldLightDirInterpolator_Calc(const FieldLightDirInterpolator *interpolator, s32 frame, s32 frames,
-                                           VecFx16 *out) {
+static void FieldLightDirectionInterpolator_Calculation(const FieldLightDirectionInterpolator *interpolator, s32 frame,
+                                                        s32 frames, VecFx16 *out) {
     MtxFx43 rotation;
     VecFx32 dir;
     u16 angle = interpolator->angle * frame / frames;
@@ -348,7 +350,7 @@ static void FieldLightInterpolator_Begin(FieldLightInterpolator *interpolator, c
     interpolator->minute = to->minute;
     for (i = 0; i < 4; i++) {
         FieldLightColorInterpolator_Set(&interpolator->colors[i], from->colors[i], to->colors[i]);
-        FieldLightDirInterpolator_Set(&interpolator->dirs[i], &from->dirs[i], &to->dirs[i]);
+        FieldLightDirectionInterpolator_Set(&interpolator->dirs[i], &from->dirs[i], &to->dirs[i]);
         interpolator->enabled[i] = to->enabled[i];
     }
     FieldLightColorInterpolator_Set(&interpolator->materials[0], from->materials[0], to->materials[0]);
@@ -369,7 +371,7 @@ static void FieldLightInterpolator_BeginToConstColor(FieldLightInterpolator *int
     interpolator->minute = from->minute;
     for (i = 0; i < 4; i++) {
         FieldLightColorInterpolator_Set(&interpolator->colors[i], from->colors[i], color);
-        FieldLightDirInterpolator_Set(&interpolator->dirs[i], &from->dirs[i], &from->dirs[i]);
+        FieldLightDirectionInterpolator_Set(&interpolator->dirs[i], &from->dirs[i], &from->dirs[i]);
         interpolator->enabled[i] = from->enabled[i];
     }
     FieldLightColorInterpolator_Set(&interpolator->materials[0], from->materials[0], color);
@@ -399,24 +401,24 @@ static void FieldLightInterpolator_Apply(const FieldLightInterpolator *interpola
     out->period = interpolator->period;
     out->minute = interpolator->minute;
     for (i = 0; i < 4; i++) {
-        out->colors[i] =
-            FieldLightColorInterpolator_Calc(&interpolator->colors[i], interpolator->frame, interpolator->frames);
-        FieldLightDirInterpolator_Calc(&interpolator->dirs[i], interpolator->frame, interpolator->frames,
-                                       &out->dirs[i]);
+        out->colors[i] = FieldLightColorInterpolator_Calculation(&interpolator->colors[i], interpolator->frame,
+                                                                 interpolator->frames);
+        FieldLightDirectionInterpolator_Calculation(&interpolator->dirs[i], interpolator->frame, interpolator->frames,
+                                                    &out->dirs[i]);
         out->enabled[i] = interpolator->enabled[i];
     }
     out->materials[0] =
-        FieldLightColorInterpolator_Calc(&interpolator->materials[0], interpolator->frame, interpolator->frames);
+        FieldLightColorInterpolator_Calculation(&interpolator->materials[0], interpolator->frame, interpolator->frames);
     out->materials[1] =
-        FieldLightColorInterpolator_Calc(&interpolator->materials[1], interpolator->frame, interpolator->frames);
+        FieldLightColorInterpolator_Calculation(&interpolator->materials[1], interpolator->frame, interpolator->frames);
     out->materials[2] =
-        FieldLightColorInterpolator_Calc(&interpolator->materials[2], interpolator->frame, interpolator->frames);
+        FieldLightColorInterpolator_Calculation(&interpolator->materials[2], interpolator->frame, interpolator->frames);
     out->materials[3] =
-        FieldLightColorInterpolator_Calc(&interpolator->materials[3], interpolator->frame, interpolator->frames);
+        FieldLightColorInterpolator_Calculation(&interpolator->materials[3], interpolator->frame, interpolator->frames);
     out->materials[4] =
-        FieldLightColorInterpolator_Calc(&interpolator->materials[4], interpolator->frame, interpolator->frames);
+        FieldLightColorInterpolator_Calculation(&interpolator->materials[4], interpolator->frame, interpolator->frames);
     out->materials[5] =
-        FieldLightColorInterpolator_Calc(&interpolator->materials[5], interpolator->frame, interpolator->frames);
+        FieldLightColorInterpolator_Calculation(&interpolator->materials[5], interpolator->frame, interpolator->frames);
 }
 
 static void FieldLightFlashInfo_Set(FieldLightFlashInfo *info, u16 frames, u16 returnFrames, u16 color) {

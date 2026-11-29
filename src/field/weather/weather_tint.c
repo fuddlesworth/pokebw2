@@ -39,7 +39,7 @@ static BOOL Tint9_Main(WeatherTask *task, u32 arg, HeapID heapId);
 static BOOL Tint9_InitFadeOut(WeatherTask *task, u32 arg, HeapID heapId);
 static BOOL Tint9_FadeOut(WeatherTask *task, u32 arg, HeapID heapId);
 static BOOL Tint9_Exit(WeatherTask *task, u32 arg, HeapID heapId);
-static void Tint9_ObjFunc(WeatherObj *obj);
+static void Tint9_ObjFunction(WeatherObj *obj);
 static BOOL Tint10_Init(WeatherTask *task, u32 arg, HeapID heapId);
 static BOOL Tint11_Init(WeatherTask *task, u32 arg, HeapID heapId);
 static BOOL Tint13_Init(WeatherTask *task, u32 arg, HeapID heapId);
@@ -50,7 +50,7 @@ static BOOL Tint_Main(WeatherTask *task, u32 arg, HeapID heapId);
 static BOOL Tint_InitFadeOut(WeatherTask *task, u32 arg, HeapID heapId);
 static BOOL Tint_FadeOut(WeatherTask *task, u32 arg, HeapID heapId);
 static BOOL Tint_Exit(WeatherTask *task, u32 arg, HeapID heapId);
-static void Tint_ObjFunc(WeatherObj *obj);
+static void Tint_ObjFunction(WeatherObj *obj);
 
 // The level of the tint by the camera's defaults index
 static const u8 sLevels[TINT_DEFAULTS_COUNT] = {
@@ -80,7 +80,7 @@ WeatherData TINT_WEATHER_9 = {
         Tint9_FadeOut,
         Tint9_Exit,
     },
-    Tint9_ObjFunc,
+    Tint9_ObjFunction,
 };
 
 WeatherData TINT_WEATHER_10 = {
@@ -95,7 +95,7 @@ WeatherData TINT_WEATHER_10 = {
         Tint_FadeOut,
         Tint_Exit,
     },
-    Tint_ObjFunc,
+    Tint_ObjFunction,
 };
 
 WeatherData TINT_WEATHER_11 = {
@@ -110,7 +110,7 @@ WeatherData TINT_WEATHER_11 = {
         Tint_FadeOut,
         Tint_Exit,
     },
-    Tint_ObjFunc,
+    Tint_ObjFunction,
 };
 
 WeatherData TINT_WEATHER_13 = {
@@ -125,7 +125,7 @@ WeatherData TINT_WEATHER_13 = {
         Tint_FadeOut,
         Tint_Exit,
     },
-    Tint_ObjFunc,
+    Tint_ObjFunction,
 };
 
 WeatherData TINT_WEATHER_14 = {
@@ -140,7 +140,7 @@ WeatherData TINT_WEATHER_14 = {
         Tint_FadeOut,
         Tint_Exit,
     },
-    Tint_ObjFunc,
+    Tint_ObjFunction,
 };
 
 static BOOL Tint9_Init(WeatherTask *task, u32 arg, HeapID heapId) {
@@ -203,7 +203,7 @@ static BOOL Tint9_Exit(WeatherTask *task, u32 arg, HeapID heapId) {
     return TRUE;
 }
 
-static void Tint9_ObjFunc(WeatherObj *obj) {
+static void Tint9_ObjFunction(WeatherObj *obj) {
 }
 
 static BOOL Tint10_Init(WeatherTask *task, u32 arg, HeapID heapId) {
@@ -304,5 +304,5 @@ static BOOL Tint_Exit(WeatherTask *task, u32 arg, HeapID heapId) {
     return TRUE;
 }
 
-static void Tint_ObjFunc(WeatherObj *obj) {
+static void Tint_ObjFunction(WeatherObj *obj) {
 }

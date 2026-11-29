@@ -9,9 +9,9 @@
 
 // The kinds of controller, a FieldmapCtrlVTable's typeId
 enum {
-    FIELDMAP_CTRL_TYPE_GRID,
-    FIELDMAP_CTRL_TYPE_NOGRID,
-    FIELDMAP_CTRL_TYPE_HYBRID,
+    FIELD_MAP_CONTROL_TYPE_GRID,
+    FIELD_MAP_CONTROL_TYPE_NO_GRID,
+    FIELD_MAP_CONTROL_TYPE_HYBRID,
 };
 
 // What a kind of map's controller does: its type, making, updating and freeing it, and where its player is
@@ -25,11 +25,11 @@ struct FieldmapCtrlVTable {
 
 // The three kinds of controller, which fieldmap.c's table of map kinds lists: fieldmap_ctrl_grid.c's, and
 // fieldmap_ctrl_nogrid_work.c's for the rail and the hybrid maps
-extern const FieldmapCtrlVTable FIELDMAP_CTRL_GRID;
-extern const FieldmapCtrlVTable FIELDMAP_CTRL_NOGRID;
-extern const FieldmapCtrlVTable FIELDMAP_CTRL_HYBRID;
+extern const FieldmapCtrlVTable FIELD_MAP_CONTROL_GRID;
+extern const FieldmapCtrlVTable FIELD_MAP_CONTROL_NO_GRID;
+extern const FieldmapCtrlVTable FIELD_MAP_CONTROL_HYBRID;
 
-// The field's controller: a FieldmapCtrlGrid, FieldmapCtrlNoGrid or FieldmapCtrlHybrid, by the kind of map
+// The field's controller: a FieldMapControlGrid, FieldMapControlNoGrid or FieldMapControlHybrid, by the kind of map
 void *Field_GetController(Field *field);
 void Field_SetController(Field *field, void *controller);
 u32 Field_GetControllerTypeID(Field *field);

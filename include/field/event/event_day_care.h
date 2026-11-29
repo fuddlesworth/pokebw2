@@ -15,22 +15,22 @@ typedef struct {
     PokeListParam *partyParam;
     PStatusParam *summaryParam;
     u16 *result;
-} DayCarePokeSelectWork;
+} DayCarePokemonSelectWork;
 
 DayCare *Field_GetDayCare(Field *field);
 BOOL DayCare_CheckSpawnFlag(DayCare *dayCare);
 void DayCare_Breed(DayCare *dayCare, PokeParty *party);
 void DayCare_CheckResetSeed(DayCare *dayCare);
-GameEvent *EventDayCarePokeSelect_Create(GameSystem *gsys, Field *field, u16 *result);
-GameEventReturnCode EventDayCarePokeSelect_Callback(GameEvent *event, u32 *state, void *data);
+GameEvent *EventDayCarePokemonSelect_Create(GameSystem *gsys, Field *field, u16 *result);
+GameEventReturnCode EventDayCarePokemonSelect_Callback(GameEvent *event, u32 *state, void *data);
 void DayCare_AddPkm(DayCare *dayCare, PokeParty *party, u32 slot);
 void DayCare_RemovePkm(DayCare *dayCare, u32 slot, PokeParty *party);
 u8 DayCare_GetPkmCount(DayCare *dayCare);
-u32 DayCare_CalcEggSpawnChance(DayCare *dayCare);
+u32 DayCare_CalculationEggSpawnChance(DayCare *dayCare);
 PartyPkm *DayCare_GetPkm(DayCare *dayCare, u32 slot);
-u32 DayCare_CalcNewLevel(DayCare *dayCare, u32 slot);
-u32 DayCare_CalcLevelGain(DayCare *dayCare, u32 slot);
-u32 DayCare_CalcWithdrawCost(DayCare *dayCare, u32 slot);
+u32 DayCare_CalculationNewLevel(DayCare *dayCare, u32 slot);
+u32 DayCare_CalculationLevelGain(DayCare *dayCare, u32 slot);
+u32 DayCare_CalculationWithdrawCost(DayCare *dayCare, u32 slot);
 u32 getNameGenderStatus(PartyPkm *pkm);
 // The day care's work for the field, over the day care's save data
 DayCare *DayCare_Create(HeapID heapId, Field *field, DayCareSave *save);

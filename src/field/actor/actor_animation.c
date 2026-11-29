@@ -16,13 +16,13 @@ struct EventActorAnmProcWaitWork {
 };
 
 // Whether to clear the animation's shadow-hiding flag when its curve ends
-static const u32 FIELD_ACTOR_ANM_RESTORE_SHADOW_ON_END[6] = { TRUE, FALSE, FALSE, FALSE, FALSE, TRUE };
+static const u32 FIELD_ACTOR_ANIM_RESTORE_SHADOW_ON_END[6] = { TRUE, FALSE, FALSE, FALSE, FALSE, TRUE };
 
-static const FieldAsyncProcDef FIELD_ACTOR_ANM_ASYNC_PROC_TEMPLATE = {
-    0, 0x1a0, NULL, NULL, FieldActorAnmProc_Update, FieldActorAnmProc_Draw,
+static const FieldAsyncProcDef FIELD_ACTOR_ANIM_ASYNC_PROC_TEMPLATE = {
+    0, 0x1a0, NULL, NULL, FieldActorAnimProc_Update, FieldActorAnimProc_Draw,
 };
 
-BOOL Scrcmd_FieldActorAnimation_ActorAnimationInit(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_FieldActorAnimation_ActorAnimationInit(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(work);
     HeapID heapId = Field_GetHeapID(fieldWork->field);
@@ -30,47 +30,47 @@ BOOL Scrcmd_FieldActorAnimation_ActorAnimationInit(VM *vm, FieldScriptEnv *env) 
     VecFx32 pos;
 
     FieldPlayer_GetWPos(Field_GetPlayer(fieldWork->field), &pos);
-    ScriptWork_SetActorAnmProc(work, FieldActorAnmProc_Create(fieldWork->field, actorId, &pos, heapId));
+    ScriptWork_SetActorAnimProc(work, FieldActorAnimProc_Create(fieldWork->field, actorId, &pos, heapId));
     return FALSE;
 }
 
-BOOL Scrcmd_FieldActorAnimation_ActorAnimationFree(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_FieldActorAnimation_ActorAnimationFree(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
 
-    FieldActorAnmProc_Free(ScriptWork_GetActorAnmProc(work));
-    ScriptWork_SetActorAnmProc(work, NULL);
+    FieldActorAnimProc_Free(ScriptWork_GetActorAnimProc(work));
+    ScriptWork_SetActorAnimProc(work, NULL);
     return FALSE;
 }
 
-BOOL Scrcmd_FieldActorAnimation_ActorAnimationPlay(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_FieldActorAnimation_ActorAnimationPlay(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     u16 animation = ScriptReadAny(vm, env);
 
-    FieldActorAnmProc_Play(ScriptWork_GetActorAnmProc(work), animation);
+    FieldActorAnimProc_Play(ScriptWork_GetActorAnimProc(work), animation);
     return FALSE;
 }
 
-GameEventReturnCode EventActorAnmProcWait_Callback(GameEvent *event, u32 *state, void *data) {
+GameEventReturnCode EventActorAnimProcWait_Callback(GameEvent *event, u32 *state, void *data) {
     EventActorAnmProcWaitWork *work = data;
 
-    return FieldActorAnmProc_IsFinished(work->proc) == TRUE ? GAMEEVENT_DONE : GAMEEVENT_CONTINUE;
+    return FieldActorAnimProc_IsFinished(work->proc) == TRUE ? GAMEEVENT_DONE : GAMEEVENT_CONTINUE;
 }
 
-BOOL Scrcmd_FieldActorAnimation_ActorAnimationWait(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_FieldActorAnimation_ActorAnimationWait(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
-    GameEvent *event = GameEvent_Create(gsys, NULL, EventActorAnmProcWait_Callback, sizeof(EventActorAnmProcWaitWork));
+    GameEvent *event = GameEvent_Create(gsys, NULL, EventActorAnimProcWait_Callback, sizeof(EventActorAnmProcWaitWork));
     EventActorAnmProcWaitWork *eventWork = GameEvent_GetData(event);
 
-    eventWork->proc = ScriptWork_GetActorAnmProc(work);
+    eventWork->proc = ScriptWork_GetActorAnimProc(work);
     ScriptWork_CallEvent(work, event);
     return TRUE;
 }
 
-FieldActorAnmProc *FieldActorAnmProc_Create(Field *field, u16 actorId, const VecFx32 *pos, HeapID heapId) {
+FieldActorAnmProc *FieldActorAnimProc_Create(Field *field, u16 actorId, const VecFx32 *pos, HeapID heapId) {
     MMSys *actors = Field_GetActorSystem(field);
-    FieldAsyncProc *asyncProc =
-        FieldAsyncProcManager_AddProc(OVERLAY_NONE, Field_GetAsyncProcMgr(field), &FIELD_ACTOR_ANM_ASYNC_PROC_TEMPLATE);
+    FieldAsyncProc *asyncProc = FieldAsyncProcManager_AddProc(OVERLAY_NONE, Field_GetAsyncProcManager(field),
+                                                              &FIELD_ACTOR_ANIM_ASYNC_PROC_TEMPLATE);
     FieldActorAnmProc *work = FieldAsyncProc_GetData(asyncProc);
 
     work->asyncProc = asyncProc;
@@ -80,29 +80,29 @@ FieldActorAnmProc *FieldActorAnmProc_Create(Field *field, u16 actorId, const Vec
     return work;
 }
 
-void FieldActorAnmProc_Free(FieldActorAnmProc *proc) {
+void FieldActorAnimProc_Free(FieldActorAnmProc *proc) {
     FieldAsyncProc_End(proc->asyncProc);
 }
 
-void FieldActorAnmProc_Play(FieldActorAnmProc *proc, u16 animation) {
+void FieldActorAnimProc_Play(FieldActorAnmProc *proc, u16 animation) {
     proc->curve = GFL_G3DCurveCreateToLoadBuffer(proc->heapId, ARCID_FIELD_ACTOR_ANIMATION, animation, 0xa,
                                                  proc->curveBuffer, sizeof(proc->curveBuffer));
     proc->isPlaying = TRUE;
     proc->animation = animation;
-    FieldActorAnmProc_CommitTransform(proc->curve, proc->actor, &proc->pos);
+    FieldActorAnimProc_CommitTransform(proc->curve, proc->actor, &proc->pos);
     SetActorMovementFlag(proc->actor, ACTOR_MOVEMENT_FLAG_HIDE_SHADOW);
 }
 
-BOOL FieldActorAnmProc_IsFinished(FieldActorAnmProc *proc) {
+BOOL FieldActorAnimProc_IsFinished(FieldActorAnmProc *proc) {
     return proc->isPlaying == 0;
 }
 
-void FieldActorAnmProc_Update(FieldAsyncProc *asyncProc, Field *field, void *data) {
+void FieldActorAnimProc_Update(FieldAsyncProc *asyncProc, Field *field, void *data) {
     FieldActorAnmProc *work = data;
 
     if (work->isPlaying != 0 && work->isPlaying == 1) {
         if (GFL_G3DCurveFrameStepLoop(work->curve, FX32_ONE) == 0) {
-            FieldActorAnmProc_CommitTransform(work->curve, work->actor, &work->pos);
+            FieldActorAnimProc_CommitTransform(work->curve, work->actor, &work->pos);
         } else {
             VecFx32 pos;
 
@@ -110,26 +110,26 @@ void FieldActorAnmProc_Update(FieldAsyncProc *asyncProc, Field *field, void *dat
             work->curve = NULL;
             work->isPlaying = 0;
             CopyActorWPos(work->actor, &pos);
-            SetActorWPosAll(work->actor, &pos, GetActorFaceDir(work->actor));
-            if (FIELD_ACTOR_ANM_RESTORE_SHADOW_ON_END[work->animation] != 0) {
+            SetActorWPositionAll(work->actor, &pos, GetActorFaceDir(work->actor));
+            if (FIELD_ACTOR_ANIM_RESTORE_SHADOW_ON_END[work->animation] != 0) {
                 ClearActorMovementFlag(work->actor, ACTOR_MOVEMENT_FLAG_HIDE_SHADOW);
             }
         }
-        FldAct_InvokeUpdateCallback(work->actor);
+        FieldActor_InvokeUpdateCallback(work->actor);
     }
 }
 
-void FieldActorAnmProc_Draw(FieldAsyncProc *asyncProc, Field *field, void *data) {
+void FieldActorAnimProc_Draw(FieldAsyncProc *asyncProc, Field *field, void *data) {
 }
 
-void FieldActorAnmProc_CommitTransform(G3DCurve *curve, FieldActor *actor, VecFx32 *pos) {
+void FieldActorAnimProc_CommitTransform(G3DCurve *curve, FieldActor *actor, VecFx32 *pos) {
     VecFx32 translation;
     VecFx32 rotation;
 
     GFL_G3DCurveGetNowTranslation(curve, &translation);
     GFL_G3DCurveGetNowRotation(curve, &rotation);
     VEC_Add(&translation, pos, &translation);
-    SetActorWPosValue(actor, &translation);
+    SetActorWPositionValue(actor, &translation);
 
     switch (rotation.y) {
     case 0:

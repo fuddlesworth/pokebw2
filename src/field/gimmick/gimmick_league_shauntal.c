@@ -42,7 +42,7 @@ enum {
 
 // The steps of GimmickShauntal_RoomChangeEvent. No step 3
 enum {
-    ROOM_CHANGE_STEP_PLAYER_ACT,
+    ROOM_CHANGE_STEP_PLAYER_ACTOR,
     ROOM_CHANGE_STEP_WAIT_PLAYER,
     ROOM_CHANGE_STEP_WAIT_OPENING,
     ROOM_CHANGE_STEP_WAIT = 4,
@@ -245,7 +245,7 @@ GameEvent *GimmickShauntal_CallModel8Event(GameSystem *gsys) {
 void GimmickShauntal_PlayModelFromIndex(GameSystem *gsys, u16 index) {
     Field *field = GSYS_GetField(gsys);
     ShauntalRoomWork *work = Field_GetGimmickWorkBlock(field, GIMMICK_WORK_ID);
-    TCBManager *tcbManager = Field_GetTCBMgr(field);
+    TCBManager *tcbManager = Field_GetTCBManager(field);
     ModelTaskWork *task = &work->tasks[index];
 
     task->expObj = Field_GetExpObjSystem(field);
@@ -413,7 +413,7 @@ static void GimmickShauntal_ShowModel0End(ShauntalRoomWork *work) {
     fx32 lastFrame;
 
     FieldExpObj_SetAnm(work->expObj, 0, MODEL_0, 5, TRUE);
-    lastFrame = FieldExpObjAnm_GetLastFrame(anm);
+    lastFrame = FieldExpObjAnim_GetLastFrame(anm);
     FieldExpObj_SetActorHidden(work->expObj, 0, MODEL_0, FALSE);
     FieldExpObj_SetAnmFrame(work->expObj, 0, MODEL_0, 5, lastFrame);
 }
@@ -681,7 +681,7 @@ static GameEventReturnCode GimmickShauntal_RoomChangeEvent(GameEvent *event, u32
 
     work = Field_GetGimmickWorkBlock(eventWork->field, GIMMICK_WORK_ID);
     switch (*state) {
-    case ROOM_CHANGE_STEP_PLAYER_ACT:
+    case ROOM_CHANGE_STEP_PLAYER_ACTOR:
         FldAct_SetAcmd(eventWork->player, 0x4b);
         *state = ROOM_CHANGE_STEP_WAIT_PLAYER;
         break;

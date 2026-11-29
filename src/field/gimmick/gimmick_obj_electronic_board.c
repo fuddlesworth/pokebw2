@@ -59,7 +59,7 @@ struct GimmickGateEventData {
     VecFx32 targetOffset;
 };
 
-Elboard *Elboard_Create(ElboardInit *init) {
+Elboard *ElectronicBoard_Create(ElboardInit *init) {
     s32 i;
     Elboard *state = GFL_HeapAllocate(init->heapId, sizeof(Elboard), FALSE, "gimmick_obj_elboard.c", 0x5f);
 
@@ -83,47 +83,47 @@ Elboard *Elboard_Create(ElboardInit *init) {
     return state;
 }
 
-void Elboard_AddMessage(Elboard *state, const ElboardMessageArg *arg) {
+void ElectronicBoard_AddMessage(Elboard *state, const ElboardMessageArg *arg) {
     if (state->capacity > state->count) {
-        state->messages[state->count] = ElboardMessage_Create(state, arg, state->count);
+        state->messages[state->count] = ElectronicBoardMessage_Create(state, arg, state->count);
         state->count++;
     }
 }
 
-void Elboard_Free(Elboard *state) {
+void ElectronicBoard_Free(Elboard *state) {
     s32 i;
 
     GFL_FontFree(state->font);
     for (i = 0; i < state->count; i++) {
-        ElboardMessage_Free(state->messages[i]);
+        ElectronicBoardMessage_Free(state->messages[i]);
     }
     GFL_HeapFree(state->messages);
     GFL_HeapFree(state->startRequests);
     GFL_HeapFree(state);
 }
 
-void Elboard_Update(Elboard *state, u32 frameStep) {
+void ElectronicBoard_Update(Elboard *state, u32 frameStep) {
     s32 i;
 
     for (i = 0; i < state->count; i++) {
-        Elboard_UpdateMessage(state, state->messages[i], frameStep);
+        ElectronicBoard_UpdateMessage(state, state->messages[i], frameStep);
     }
     state->elapsedTime += frameStep;
 }
 
-s32 Elboard_GetTime(Elboard *state) {
+s32 ElectronicBoard_GetTime(Elboard *state) {
     return state->elapsedTime;
 }
 
-u16 Elboard_GetHeapID(Elboard *state) {
+u16 ElectronicBoard_GetHeapID(Elboard *state) {
     return state->heapId;
 }
 
-u8 Elboard_GetMessageCount(Elboard *state) {
+u8 ElectronicBoard_GetMessageCount(Elboard *state) {
     return state->count;
 }
 
-void Elboard_SetTime(Elboard *state, fx32 time) {
+void ElectronicBoard_SetTime(Elboard *state, fx32 time) {
     s32 wholeFrames = FX_Whole(time);
     s32 *starts =
         GFL_HeapAllocate(HEAPID_TAIL(state->heapId), state->count * sizeof(s32), FALSE, "gimmick_obj_elboard.c", 0x119);
@@ -176,7 +176,7 @@ void Elboard_SetTime(Elboard *state, fx32 time) {
     GFL_HeapFree(frames);
 }
 
-ElboardMessage *ElboardMessage_Create(Elboard *state, const ElboardMessageArg *arg, u32 index) {
+ElboardMessage *ElectronicBoardMessage_Create(Elboard *state, const ElboardMessageArg *arg, u32 index) {
     ElboardMessage *message =
         GFL_HeapAllocate(state->heapId, sizeof(ElboardMessage), FALSE, "gimmick_obj_elboard.c", 0x17f);
     MsgData *msgData = GFL_MsgSysLoadData(FALSE, arg->messageArc, arg->messageFile, state->heapId);
@@ -198,8 +198,9 @@ ElboardMessage *ElboardMessage_Create(Elboard *state, const ElboardMessageArg *a
         text = GFL_MsgDataLoadStrbufNew(msgData, arg->messageId);
     }
     width = GFL_FontGetBlockWidth(text, state->font, 1);
-    message->scoreboard = ElScoreboard_Create(GFL_G3DMdlGetTexResource(GFL_G3DActorGetMdl(state->actor)), arg->name,
-                                              arg->plName, text, (u16)(state->textOffset * 14), 1, state->heapId);
+    message->scoreboard =
+        ElectronicScoreboard_Create(GFL_G3DMdlGetTexResource(GFL_G3DActorGetMdl(state->actor)), arg->name, arg->plName,
+                                    text, (u16)(state->textOffset * 14), 1, state->heapId);
     GFL_HeapFree(text);
     GFL_MsgDataFree(msgData);
     frameCount = NNS_G3dAnmObjGetNumFrame(GFL_G3DAnmGetRenderObj(GFL_G3DActorGetAnm(state->actor, arg->animation)));
@@ -223,12 +224,12 @@ ElboardMessage *ElboardMessage_Create(Elboard *state, const ElboardMessageArg *a
     return message;
 }
 
-void ElboardMessage_Free(ElboardMessage *message) {
-    ElScoreboard_Free(message->scoreboard);
+void ElectronicBoardMessage_Free(ElboardMessage *message) {
+    ElectronicScoreboard_Free(message->scoreboard);
     GFL_HeapFree(message);
 }
 
-void ElboardMessage_Start(ElboardMessage *message) {
+void ElectronicBoardMessage_Start(ElboardMessage *message) {
     if (message->active != TRUE) {
         message->active = TRUE;
         message->nextMessageTriggered = FALSE;
@@ -238,11 +239,11 @@ void ElboardMessage_Start(ElboardMessage *message) {
     }
 }
 
-void Elboard_UpdateMessage(Elboard *state, ElboardMessage *message, u32 frameStep) {
+void ElectronicBoard_UpdateMessage(Elboard *state, ElboardMessage *message, u32 frameStep) {
     s32 next;
 
     if (message->active == TRUE) {
-        ElScoreboard_Update(message->scoreboard);
+        ElectronicScoreboard_Update(message->scoreboard);
         GFL_G3DActorStepAnmFrame(message->actor, message->animation, frameStep);
         message->elapsed += frameStep;
         if (message->triggerTime < message->elapsed && message->nextMessageTriggered != TRUE) {
@@ -251,15 +252,15 @@ void Elboard_UpdateMessage(Elboard *state, ElboardMessage *message, u32 frameSte
             message->nextMessageTriggered = TRUE;
         }
         if (message->duration < message->elapsed) {
-            ElboardMessage_Stop(message);
+            ElectronicBoardMessage_Stop(message);
         }
     } else if (state->startRequests[message->index] == TRUE) {
-        ElboardMessage_Start(message);
+        ElectronicBoardMessage_Start(message);
         state->startRequests[message->index] = FALSE;
     }
 }
 
-void ElboardMessage_Stop(ElboardMessage *message) {
+void ElectronicBoardMessage_Stop(ElboardMessage *message) {
     if (message->active == TRUE) {
         message->active = FALSE;
         GFL_G3DActorUnbindAnm(message->actor, message->animation);
@@ -328,7 +329,7 @@ GameEventReturnCode GimmickGateEvent_ViewBoard(GameEvent *event, u32 *state, voi
         zoomTask = FieldCameraMoveTaskZoom_Create(field, work->duration, zoom);
         pitchTask = FieldCameraMoveTaskPitch_Callback(field, work->duration, pitch);
         yawTask = FieldCameraMoveTaskYaw_Callback(field, work->duration, yaw);
-        offsetTask = FieldCameraMoveTaskTargetOffs_Create(field, work->duration, &offset);
+        offsetTask = FieldCameraMoveTaskTargetOffset_Create(field, work->duration, &offset);
         FieldTaskManager_AddTask(tasks, zoomTask, 0);
         FieldTaskManager_AddTask(tasks, pitchTask, 0);
         FieldTaskManager_AddTask(tasks, yawTask, 0);
@@ -350,7 +351,7 @@ GameEventReturnCode GimmickGateEvent_ViewBoard(GameEvent *event, u32 *state, voi
         zoomTask = FieldCameraMoveTaskZoom_Create(field, work->duration, work->zoom);
         pitchTask = FieldCameraMoveTaskPitch_Callback(field, work->duration, work->pitch);
         yawTask = FieldCameraMoveTaskYaw_Callback(field, work->duration, work->yaw);
-        offsetTask = FieldCameraMoveTaskTargetOffs_Create(field, work->duration, &work->targetOffset);
+        offsetTask = FieldCameraMoveTaskTargetOffset_Create(field, work->duration, &work->targetOffset);
         FieldTaskManager_AddTask(tasks, zoomTask, 0);
         FieldTaskManager_AddTask(tasks, pitchTask, 0);
         FieldTaskManager_AddTask(tasks, yawTask, 0);

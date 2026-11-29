@@ -33,7 +33,7 @@ struct LandDataPatch {
     u8 *data;
 };
 
-static LandPatchGrid *LandDataPatch_GetAttrBlock(LandDataPatch *patch);
+static LandPatchGrid *LandDataPatch_GetAttributeBlock(LandDataPatch *patch);
 static LandPatchBuildings *GetLandDataPatchBMDataPtr(LandDataPatch *patch);
 
 LandDataPatch *ReadLandDataPatchA154Data(u16 fileId, HeapID heapId) {
@@ -48,9 +48,9 @@ void FreeLandDataPatch(LandDataPatch *patch) {
     GFL_HeapFree(patch);
 }
 
-void LandDataPatch_OverwriteAttr(LandDataPatch *patch, LandPatchGrid *src, u32 srcX, u32 srcY, u32 destX, u32 destY,
-                                 u32 width, u32 height) {
-    LandPatchGrid *dest = LandDataPatch_GetAttrBlock(patch);
+void LandDataPatch_OverwriteAttribute(LandDataPatch *patch, LandPatchGrid *src, u32 srcX, u32 srcY, u32 destX,
+                                      u32 destY, u32 width, u32 height) {
+    LandPatchGrid *dest = LandDataPatch_GetAttributeBlock(patch);
     LandPatchCell *srcCells = src->cells;
     LandPatchCell *destCells = dest->cells;
     u32 i;
@@ -78,7 +78,7 @@ u32 LoadLandDataPatchBuildings(LandDataPatch *patch, FieldPropSystem *propSystem
     return count + buildings->count;
 }
 
-static LandPatchGrid *LandDataPatch_GetAttrBlock(LandDataPatch *patch) {
+static LandPatchGrid *LandDataPatch_GetAttributeBlock(LandDataPatch *patch) {
     return (LandPatchGrid *)(patch->data + *(u16 *)patch->data);
 }
 

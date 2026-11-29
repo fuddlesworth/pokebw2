@@ -628,7 +628,7 @@ static void GimmickPlasmaFrigate_ShowPanelOff(PlasmaFrigateWork *work, u16 model
     FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(work->expObj, 0, model, 0);
 
     FieldExpObj_SetAnm(work->expObj, 0, model, 0, TRUE);
-    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 0, FieldExpObjAnm_GetLastFrame(anm));
+    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 0, FieldExpObjAnim_GetLastFrame(anm));
     GimmickPlasmaFrigate_StopAnimation(work->expObj, model, 1);
     GimmickPlasmaFrigate_StopAnimation(work->expObj, model, 2);
 }
@@ -640,7 +640,7 @@ static void GimmickPlasmaFrigate_ShowPanelOn(PlasmaFrigateWork *work, u16 model)
     u16 linkedModel;
 
     FieldExpObj_SetAnm(work->expObj, 0, model, 2, TRUE);
-    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 2, FieldExpObjAnm_GetLastFrame(anm));
+    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 2, FieldExpObjAnim_GetLastFrame(anm));
     if (GimmickPlasmaFrigate_IsPanelListed(model) == TRUE) {
         linkedModel = 0;
         if (GimmickPlasmaFrigate_FindLinkedModel(work, model, &linkedModel) == FALSE) {
@@ -650,7 +650,7 @@ static void GimmickPlasmaFrigate_ShowPanelOn(PlasmaFrigateWork *work, u16 model)
     if (showLit == TRUE) {
         anm = FieldExpObj_GetAnmInfo(work->expObj, 0, model, 1);
         FieldExpObj_SetAnm(work->expObj, 0, model, 1, TRUE);
-        FieldExpObj_SetAnmFrame(work->expObj, 0, model, 1, FieldExpObjAnm_GetLastFrame(anm));
+        FieldExpObj_SetAnmFrame(work->expObj, 0, model, 1, FieldExpObjAnim_GetLastFrame(anm));
     }
     GimmickPlasmaFrigate_StopAnimation(work->expObj, model, 0);
 }
@@ -675,7 +675,7 @@ static void GimmickPlasmaFrigate_ShowFirstEnd(PlasmaFrigateWork *work, u16 index
     FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(work->expObj, 0, model, 0);
 
     FieldExpObj_SetAnm(work->expObj, 0, model, 0, TRUE);
-    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 0, FieldExpObjAnm_GetLastFrame(anm));
+    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 0, FieldExpObjAnim_GetLastFrame(anm));
     GimmickPlasmaFrigate_StopAnimation(work->expObj, model, 1);
 }
 
@@ -685,7 +685,7 @@ static void GimmickPlasmaFrigate_ShowSecondEnd(PlasmaFrigateWork *work, u16 inde
     FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(work->expObj, 0, model, 1);
 
     FieldExpObj_SetAnm(work->expObj, 0, model, 1, TRUE);
-    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 1, FieldExpObjAnm_GetLastFrame(anm));
+    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 1, FieldExpObjAnim_GetLastFrame(anm));
     GimmickPlasmaFrigate_StopAnimation(work->expObj, model, 0);
 }
 
@@ -699,7 +699,7 @@ static void GimmickPlasmaFrigate_ShowGroupASecondEnd(PlasmaFrigateWork *work, u1
     FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(work->expObj, 0, model, 1);
 
     FieldExpObj_SetAnm(work->expObj, 0, model, 1, TRUE);
-    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 1, FieldExpObjAnm_GetLastFrame(anm));
+    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 1, FieldExpObjAnim_GetLastFrame(anm));
     GimmickPlasmaFrigate_StopAnimation(work->expObj, model, 0);
 }
 
@@ -723,7 +723,7 @@ static void GimmickPlasmaFrigate_ShowGroupBFirstEnd(PlasmaFrigateWork *work, u16
     FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(work->expObj, 0, model, 0);
 
     FieldExpObj_SetAnm(work->expObj, 0, model, 0, TRUE);
-    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 0, FieldExpObjAnm_GetLastFrame(anm));
+    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 0, FieldExpObjAnim_GetLastFrame(anm));
     GimmickPlasmaFrigate_StopAnimation(work->expObj, model, 1);
 }
 
@@ -732,7 +732,7 @@ static void GimmickPlasmaFrigate_ShowGroupBSecondEnd(PlasmaFrigateWork *work, u1
     FieldExpObjAnm *anm = FieldExpObj_GetAnmInfo(work->expObj, 0, model, 1);
 
     FieldExpObj_SetAnm(work->expObj, 0, model, 1, TRUE);
-    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 1, FieldExpObjAnm_GetLastFrame(anm));
+    FieldExpObj_SetAnmFrame(work->expObj, 0, model, 1, FieldExpObjAnim_GetLastFrame(anm));
     GimmickPlasmaFrigate_StopAnimation(work->expObj, model, 0);
 }
 

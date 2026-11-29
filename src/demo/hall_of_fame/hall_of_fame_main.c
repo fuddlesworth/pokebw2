@@ -223,11 +223,11 @@ void HallOfFameDemoMain_InitMessage(HallOfFameDemoWork *wk) {
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_HALL_OF_FAME_DEMO);
     wk->fontSmall = GFL_FontCreate(ARCID_FONT, 3, 0, FALSE, HEAPID_HALL_OF_FAME_DEMO);
     wk->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_HALL_OF_FAME_DEMO);
-    wk->strbuf = GFL_StrBufCreate(0x400, HEAPID_HALL_OF_FAME_DEMO);
+    wk->stringBuffer = GFL_StrBufCreate(0x400, HEAPID_HALL_OF_FAME_DEMO);
 }
 
 void HallOfFameDemoMain_ExitMessage(HallOfFameDemoWork *wk) {
-    GFL_StrBufFree(wk->strbuf);
+    GFL_StrBufFree(wk->stringBuffer);
     GFL_WordSetSystemFree(wk->wordSet);
     GFL_FontFree(wk->fontSmall);
     GFL_FontFree(wk->font);

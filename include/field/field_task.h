@@ -28,7 +28,7 @@ void FieldTask_Free(FieldTask *task);
 void FieldTask_Run(FieldTask *task);
 void FieldTask_SetStarted(FieldTask *task);
 void *FieldTask_GetData(FieldTask *task);
-BOOL FieldTask_CheckStateReqEnd(FieldTask *task);
+BOOL FieldTask_CheckStateRequestEnd(FieldTask *task);
 u32 FieldTask_GetState(FieldTask *task);
 FieldTaskCallback FieldTask_GetCallback(FieldTask *task);
 void FieldTaskManager_AddTask(FieldTaskManager *mgr, FieldTask *task, FieldTask *parent);
@@ -55,7 +55,7 @@ FieldTask *FieldFadeTask_Create(Field *field, u32 mode, u32 from, u32 to, u32 sp
 FieldTask *FieldCameraMoveTaskZoom_Create(Field *field, u16 duration, fx32 zoom);
 FieldTask *FieldCameraMoveTaskPitch_Callback(Field *field, u32 duration, u16 pitch);
 FieldTask *FieldCameraMoveTaskYaw_Callback(Field *field, u32 duration, u16 yaw);
-FieldTask *FieldCameraMoveTaskTargetOffs_Create(Field *field, u32 duration, const VecFx32 *offset);
+FieldTask *FieldCameraMoveTaskTargetOffset_Create(Field *field, u32 duration, const VecFx32 *offset);
 // Moves the camera's target from one position to another
 FieldTask *FieldCameraMoveTaskTarget_Create(Field *field, u16 duration, const VecFx32 *from, const VecFx32 *to);
 FieldTaskManager *FieldTaskManager_Create(u32 count, HeapID heapId);

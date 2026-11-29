@@ -9,12 +9,12 @@
 #include "nitro/fx.h"
 
 #define BTRAIN_COUNT 8
-#define BTRAIN_ANM_COUNT 4
+#define BTRAIN_ANIM_COUNT 4
 
 typedef struct {
     FieldEffects *effects;
     G3DResource *mdlRes[BTRAIN_COUNT];
-    G3DResource *anmRes[BTRAIN_ANM_COUNT];
+    G3DResource *anmRes[BTRAIN_ANIM_COUNT];
     G3DModel *mdl[BTRAIN_COUNT];
 } FieldEffectBTrain;
 
@@ -28,26 +28,27 @@ typedef struct {
     u8 unk0;
     u8 hidden;
     u8 anmIdx;
-    u8 anmDone;
+    u8 animDone;
     FieldEffectBTrain *effect;
     u32 trainIdx;
     G3DActor *actor;
-    G3DAnimation *anm[BTRAIN_ANM_COUNT];
+    G3DAnimation *anm[BTRAIN_ANIM_COUNT];
 } BTrainTask;
 
-static void FldeffBtrain_LoadResources(FieldEffectBTrain *effect, u32 trainIdx);
-static void FldeffBtrain_FreeResources(FieldEffectBTrain *effect);
-static void FldeffBtrain_Init(FieldEffectTask *task, void *work);
-static void FldeffBtrain_Exit(FieldEffectTask *task, void *work);
-static void FldeffBtrain_Update(FieldEffectTask *task, void *work);
-static void FldeffBtrain_Draw(FieldEffectTask *task, void *work);
+static void FieldEffectBtrain_LoadResources(FieldEffectBTrain *effect, u32 trainIdx);
+static void FieldEffectBtrain_FreeResources(FieldEffectBTrain *effect);
+static void FieldEffectBtrain_Init(FieldEffectTask *task, void *work);
+static void FieldEffectBtrain_Exit(FieldEffectTask *task, void *work);
+static void FieldEffectBtrain_Update(FieldEffectTask *task, void *work);
+static void FieldEffectBtrain_Draw(FieldEffectTask *task, void *work);
 
-static const u16 BTRAIN_ANM_DATIDS[BTRAIN_ANM_COUNT] = { 0x80, 0x81, 0x82, 0x83 };
+static const u16 BTRAIN_ANIM_DATIDS[BTRAIN_ANIM_COUNT] = { 0x80, 0x81, 0x82, 0x83 };
 
 static const u16 BATTLE_SUBWAY_TRAIN_EFFECT_DATIDS[BTRAIN_COUNT] = { 0x55, 0x56, 0x57, 0x58, 0x59, 0x5a, 0x5b, 0x5c };
 
 static const FieldEffectTaskVTable BTRAIN_TASK_VTABLE = {
-    sizeof(BTrainTask), FldeffBtrain_Init, FldeffBtrain_Exit, FldeffBtrain_Update, FldeffBtrain_Draw,
+    sizeof(BTrainTask),       FieldEffectBtrain_Init, FieldEffectBtrain_Exit,
+    FieldEffectBtrain_Update, FieldEffectBtrain_Draw,
 };
 
 static const SRTMatrix BTRAIN_SRT = { { 0, 0, 0 }, { FX32_ONE, FX32_ONE, FX32_ONE } };
@@ -60,14 +61,14 @@ void *FieldEffect_BTrain_Create(FieldEffects *effects, HeapID heapId) {
 }
 
 void FieldEffect_BTrain_Free(FieldEffects *effects, void *data) {
-    FldeffBtrain_FreeResources(data);
+    FieldEffectBtrain_FreeResources(data);
     GFL_HeapFree(data);
 }
 
-static void FldeffBtrain_LoadResources(FieldEffectBTrain *effect, u32 trainIdx) {
+static void FieldEffectBtrain_LoadResources(FieldEffectBTrain *effect, u32 trainIdx) {
     ArcTool *arc = FieldEffects_GetArc(effect->effects);
     const u16 *trainIds = BATTLE_SUBWAY_TRAIN_EFFECT_DATIDS;
-    const u16 *anmIds;
+    const u16 *animIds;
     int i;
 
     if (effect->mdlRes[trainIdx] == NULL) {
@@ -75,15 +76,15 @@ static void FldeffBtrain_LoadResources(FieldEffectBTrain *effect, u32 trainIdx) 
         GFL_G3DResUploadTexData(effect->mdlRes[trainIdx]);
         effect->mdl[trainIdx] = GFL_G3DMdlCreate(effect->mdlRes[trainIdx], 0, effect->mdlRes[trainIdx]);
     }
-    anmIds = BTRAIN_ANM_DATIDS;
-    for (i = 0; i < BTRAIN_ANM_COUNT; i++, anmIds++) {
+    animIds = BTRAIN_ANIM_DATIDS;
+    for (i = 0; i < BTRAIN_ANIM_COUNT; i++, animIds++) {
         if (effect->anmRes[i] == NULL) {
-            effect->anmRes[i] = GFL_G3DSysReadArcToolResource(arc, *anmIds);
+            effect->anmRes[i] = GFL_G3DSysReadArcToolResource(arc, *animIds);
         }
     }
 }
 
-static void FldeffBtrain_FreeResources(FieldEffectBTrain *effect) {
+static void FieldEffectBtrain_FreeResources(FieldEffectBTrain *effect) {
     int i;
 
     for (i = 0; i < BTRAIN_COUNT; i++) {
@@ -93,7 +94,7 @@ static void FldeffBtrain_FreeResources(FieldEffectBTrain *effect) {
             GFL_G3DResFree(effect->mdlRes[i]);
         }
     }
-    for (i = 0; i < BTRAIN_ANM_COUNT; i++) {
+    for (i = 0; i < BTRAIN_ANIM_COUNT; i++) {
         if (effect->anmRes[i] != NULL) {
             GFL_G3DResFree(effect->anmRes[i]);
         }
@@ -101,22 +102,22 @@ static void FldeffBtrain_FreeResources(FieldEffectBTrain *effect) {
 }
 
 // A train of the given kind, which starts at pos
-FieldEffectTask *FldeffBtrain_Start(FieldEffects *effects, u32 trainIdx, const VecFx32 *pos) {
+FieldEffectTask *FieldEffectBtrain_Start(FieldEffects *effects, u32 trainIdx, const VecFx32 *pos) {
     BTrainTaskParams params;
 
-    params.effect = FieldEffects_GetHandleData(effects, FLDEFF_BTRAIN);
+    params.effect = FieldEffects_GetHandleData(effects, FIELD_EFFECT_BTRAIN);
     params.trainIdx = trainIdx;
-    FldeffBtrain_LoadResources(params.effect, trainIdx);
+    FieldEffectBtrain_LoadResources(params.effect, trainIdx);
     return FieldEffects_TCBCreate(effects, &BTRAIN_TASK_VTABLE, pos, 0, &params, 0);
 }
 
 // Plays the animation anmIdx from its start
-void FldeffBtrain_SetAnime(FieldEffectTask *task, u16 anmIdx) {
+void FieldEffectBtrain_SetAnim(FieldEffectTask *task, u16 anmIdx) {
     if (task != NULL) {
         int i;
         BTrainTask *trainTask = FieldEffects_GetObjectWork(task);
 
-        for (i = 0; i < BTRAIN_ANM_COUNT; i++) {
+        for (i = 0; i < BTRAIN_ANIM_COUNT; i++) {
             GFL_G3DActorResetAnmFrame(trainTask->actor, i);
             if (i == anmIdx) {
                 GFL_G3DActorBindAnm(trainTask->actor, i);
@@ -125,11 +126,11 @@ void FldeffBtrain_SetAnime(FieldEffectTask *task, u16 anmIdx) {
             }
         }
         trainTask->anmIdx = anmIdx;
-        trainTask->anmDone = FALSE;
+        trainTask->animDone = FALSE;
     }
 }
 
-void FldeffBtrain_SetHidden(FieldEffectTask *task, u16 hidden) {
+void FieldEffectBtrain_SetHidden(FieldEffectTask *task, u16 hidden) {
     if (task != NULL) {
         BTrainTask *trainTask = FieldEffects_GetObjectWork(task);
 
@@ -137,7 +138,7 @@ void FldeffBtrain_SetHidden(FieldEffectTask *task, u16 hidden) {
     }
 }
 
-static void FldeffBtrain_Init(FieldEffectTask *task, void *work) {
+static void FieldEffectBtrain_Init(FieldEffectTask *task, void *work) {
     BTrainTask *trainTask = work;
     BTrainTaskParams *params = FieldEffects_GetObjectParam(task);
     FieldEffectBTrain *effect = params->effect;
@@ -147,45 +148,45 @@ static void FldeffBtrain_Init(FieldEffectTask *task, void *work) {
 
     trainTask->effect = effect;
     trainTask->trainIdx = trainIdx;
-    for (i = 0; i < BTRAIN_ANM_COUNT; i++) {
+    for (i = 0; i < BTRAIN_ANIM_COUNT; i++) {
         trainTask->anm[i] = GFL_G3DAnmCreate(effect->mdl[trainIdx], effect->anmRes[i], 0);
     }
-    trainTask->anmIdx = BTRAIN_ANM_COUNT;
-    trainTask->actor = GFL_G3DActorCreate(effect->mdl[trainIdx], trainTask->anm, BTRAIN_ANM_COUNT);
-    for (j = 0; j < BTRAIN_ANM_COUNT; j++) {
+    trainTask->anmIdx = BTRAIN_ANIM_COUNT;
+    trainTask->actor = GFL_G3DActorCreate(effect->mdl[trainIdx], trainTask->anm, BTRAIN_ANIM_COUNT);
+    for (j = 0; j < BTRAIN_ANIM_COUNT; j++) {
         GFL_G3DActorUnbindAnm(trainTask->actor, j);
     }
 }
 
-static void FldeffBtrain_Exit(FieldEffectTask *task, void *work) {
+static void FieldEffectBtrain_Exit(FieldEffectTask *task, void *work) {
     BTrainTask *trainTask = work;
     int i;
 
     GFL_G3DActorFree(trainTask->actor);
-    for (i = 0; i < BTRAIN_ANM_COUNT; i++) {
+    for (i = 0; i < BTRAIN_ANIM_COUNT; i++) {
         GFL_G3DAnmFree(trainTask->anm[i]);
     }
 }
 
-static void FldeffBtrain_Update(FieldEffectTask *task, void *work) {
+static void FieldEffectBtrain_Update(FieldEffectTask *task, void *work) {
     BTrainTask *trainTask = work;
 
-    if (trainTask->anmIdx != BTRAIN_ANM_COUNT) {
-        trainTask->anmDone = FALSE;
+    if (trainTask->anmIdx != BTRAIN_ANIM_COUNT) {
+        trainTask->animDone = FALSE;
         if (!GFL_G3DActorStepAnmFrame(trainTask->actor, trainTask->anmIdx, FX32_ONE)) {
-            trainTask->anmDone = TRUE;
+            trainTask->animDone = TRUE;
         }
     }
 }
 
-static void FldeffBtrain_Draw(FieldEffectTask *task, void *work) {
+static void FieldEffectBtrain_Draw(FieldEffectTask *task, void *work) {
     BTrainTask *trainTask = work;
     SRTMatrix srt;
 
     if (trainTask->hidden == 0) {
         srt = BTRAIN_SRT;
         MTX_Identity33_(&srt.rotation);
-        FieldEffects_GetObjectPos(task, &srt.translation);
+        FieldEffects_GetObjectPosition(task, &srt.translation);
         GFL_G3DSysDrawObjBBoxCull(trainTask->actor, &srt);
     }
 }

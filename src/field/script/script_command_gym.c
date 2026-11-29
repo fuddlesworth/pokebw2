@@ -19,8 +19,8 @@
 #include "system/game/game_vm.h"
 #include "system/sound/sound_field_sound.h"
 
-// What Scrcmd_Gym_GymElecSetStage does: set the effects to one of three modes, show the first model or the player's,
-// fade in or play stage object 5, or brighten the screen and reset it
+// What ScriptCommand_Gym_GymElecSetStage does: set the effects to one of three modes, show the first model or the
+// player's, fade in or play stage object 5, or brighten the screen and reset it
 enum {
     GYM_ELEC_STAGE_EFFECTS_MODE_0,
     GYM_ELEC_STAGE_EFFECTS_MODE_1,
@@ -33,26 +33,27 @@ enum {
     GYM_ELEC_STAGE_RESET_BRIGHTNESS,
 };
 
-// How Scrcmd_Gym_DriftveilGymCallFreight rides the freight elevator
+// How ScriptCommand_Gym_DriftveilGymCallFreight rides the freight elevator
 enum {
     FREIGHT_RIDE_DOWN,
     FREIGHT_RIDE_UP,
     FREIGHT_RIDE_UP_WITH_RIDER,
 };
 
-// How Scrcmd_Gym_DriftveilLiftCallMove rides the lift: the first lift up or down, or the second up with its rider
+// How ScriptCommand_Gym_DriftveilLiftCallMove rides the lift: the first lift up or down, or the second up with its
+// rider
 enum {
     LIFT_RIDE_UP,
     LIFT_RIDE_DOWN,
     LIFT_RIDE_UP_WITH_RIDER,
 };
 
-BOOL Scrcmd_Gym_GymElecReapplyProgress(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Gym_GymElecReapplyProgress(VM *vm, FieldScriptEnv *env) {
     GymElec_ReapplyProgress(GSYS_GetField(FieldScriptEnv_GetGameSystem(env)));
     return FALSE;
 }
 
-BOOL Scrcmd_Gym_GymElecSetFollower(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Gym_GymElecSetFollower(VM *vm, FieldScriptEnv *env) {
     Field *field = GSYS_GetField(FieldScriptEnv_GetGameSystem(env));
     u16 attach = VM_Read16(vm);
     u16 actorId = VM_Read16(vm);
@@ -62,7 +63,7 @@ BOOL Scrcmd_Gym_GymElecSetFollower(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Gym_GymElecSetProgress(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Gym_GymElecSetProgress(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     u8 progress = VM_Read16(vm);
     GameEvent *event = GymElec_SetProgress(gsys, progress);
@@ -74,7 +75,7 @@ BOOL Scrcmd_Gym_GymElecSetProgress(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Gym_GymElecSetStage(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Gym_GymElecSetStage(VM *vm, FieldScriptEnv *env) {
     Field *field = GSYS_GetField(FieldScriptEnv_GetGameSystem(env));
 
     switch (VM_Read16(vm)) {
@@ -109,19 +110,19 @@ BOOL Scrcmd_Gym_GymElecSetStage(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Gym_GymInsectPlayObject(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Gym_GymInsectPlayObject(VM *vm, FieldScriptEnv *env) {
     Field *field = GSYS_GetField(FieldScriptEnv_GetGameSystem(env));
 
     GymInsect_PlayObject(field, ScriptReadAny(vm, env));
     return FALSE;
 }
 
-BOOL Scrcmd_Gym_GymInsectShowEffect(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Gym_GymInsectShowEffect(VM *vm, FieldScriptEnv *env) {
     GymInsect_ShowEffect(GSYS_GetField(FieldScriptEnv_GetGameSystem(env)));
     return FALSE;
 }
 
-BOOL Scrcmd_Gym_DriftveilGymCallElevator(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Gym_DriftveilGymCallElevator(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     u16 elevator = VM_Read16(vm);
@@ -135,7 +136,7 @@ BOOL Scrcmd_Gym_DriftveilGymCallElevator(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Gym_DriftveilGymCallFreight(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Gym_DriftveilGymCallFreight(VM *vm, FieldScriptEnv *env) {
     GameEvent *event;
     BOOL up = FALSE;
     BOOL withRider = FALSE;
@@ -161,7 +162,7 @@ BOOL Scrcmd_Gym_DriftveilGymCallFreight(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Gym_DriftveilLiftCallMove(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Gym_DriftveilLiftCallMove(VM *vm, FieldScriptEnv *env) {
     GameEvent *event;
     BOOL down;
     BOOL withRider = FALSE;
@@ -190,19 +191,19 @@ BOOL Scrcmd_Gym_DriftveilLiftCallMove(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Gym_DriftveilGymPrepareFreight(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Gym_DriftveilGymPrepareFreight(VM *vm, FieldScriptEnv *env) {
     DriftveilGym_PrepareFreight(FieldScriptEnv_GetGameSystem(env));
     return FALSE;
 }
 
-BOOL Scrcmd_Gym_DriftveilLiftPlaceAtBottom(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Gym_DriftveilLiftPlaceAtBottom(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
     DriftveilLift_PlaceAtBottom(gsys, VM_Read16(vm));
     return FALSE;
 }
 
-BOOL Scrcmd_Gym_MistraltonGymFireCannon(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Gym_MistraltonGymFireCannon(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GSYS_GetField(gsys);
@@ -215,13 +216,13 @@ BOOL Scrcmd_Gym_MistraltonGymFireCannon(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Gym_Gym0601FanAmbienceStart(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Gym_Gym0601FanAmbienceStart(VM *vm, FieldScriptEnv *env) {
     FieldSnd_PlayAmbience(GameData_GetFieldSoundSystem(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env))),
                           SEQ_SE_GYM_H02);
     return FALSE;
 }
 
-BOOL Scrcmd_Gym_IcirrusGymCallSwitchAnim(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Gym_IcirrusGymCallSwitchAnim(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameEvent *event = GymIcirrus_CreateSwitchAnimEvent(gsys, VM_Read16(vm));
@@ -233,7 +234,7 @@ BOOL Scrcmd_Gym_IcirrusGymCallSwitchAnim(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Gym_IcirrusGymCallFlipSwitch(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Gym_IcirrusGymCallFlipSwitch(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameEvent *event = GymIcirrus_CreateFlipSwitchEvent(gsys, VM_Read16(vm));
@@ -245,14 +246,14 @@ BOOL Scrcmd_Gym_IcirrusGymCallFlipSwitch(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Gym_IcirrusGymToggleMovementAtPlace(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Gym_IcirrusGymToggleMovementAtPlace(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
     GymIcirrus_ToggleMovementAtPlace(gsys, VM_Read16(vm));
     return FALSE;
 }
 
-BOOL Scrcmd_Gym_OpelucidGymCallMove(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Gym_OpelucidGymCallMove(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameEvent *event = GymOpelucid_CreateMoveEvent(gsys, VM_Read16(vm));
@@ -264,7 +265,7 @@ BOOL Scrcmd_Gym_OpelucidGymCallMove(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Gym_OpelucidGymCallButton(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Gym_OpelucidGymCallButton(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameEvent *event = GymOpelucid_CreateButtonEvent(gsys, VM_Read16(vm));
@@ -276,22 +277,22 @@ BOOL Scrcmd_Gym_OpelucidGymCallButton(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Gym_OpelucidGymRefreshVars(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Gym_OpelucidGymRefreshVars(VM *vm, FieldScriptEnv *env) {
     GymOpelucid_RefreshVars(FieldScriptEnv_GetGameSystem(env));
     return FALSE;
 }
 
-BOOL Scrcmd_Gym_OpelucidGymFreeHeap(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Gym_OpelucidGymFreeHeap(VM *vm, FieldScriptEnv *env) {
     GymOpelucid_FreeHeap(FieldScriptEnv_GetGameSystem(env));
     return FALSE;
 }
 
-BOOL Scrcmd_Gym_OpelucidGymCreateHeap(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Gym_OpelucidGymCreateHeap(VM *vm, FieldScriptEnv *env) {
     GymOpelucid_CreateHeap(FieldScriptEnv_GetGameSystem(env));
     return FALSE;
 }
 
-BOOL Scrcmd_Gym_VirbankGymStopModelAnimations(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Gym_VirbankGymStopModelAnimations(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GSYS_GetField(gsys);
 
@@ -299,14 +300,14 @@ BOOL Scrcmd_Gym_VirbankGymStopModelAnimations(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Gym_VirbankGymSetActorFlag(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Gym_VirbankGymSetActorFlag(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
     GymVirbank_SetActorFlag(gsys, VM_Read16(vm));
     return TRUE;
 }
 
-BOOL Scrcmd_Gym_HumilauGymPlayLeaderSplash(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Gym_HumilauGymPlayLeaderSplash(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GSYS_GetField(gsys);
 
@@ -314,7 +315,7 @@ BOOL Scrcmd_Gym_HumilauGymPlayLeaderSplash(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Gym_HumilauGymPlayLeaderWaves(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Gym_HumilauGymPlayLeaderWaves(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GSYS_GetField(gsys);
 
@@ -322,7 +323,7 @@ BOOL Scrcmd_Gym_HumilauGymPlayLeaderWaves(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Gym_RollerCoasterCallSwitch(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Gym_RollerCoasterCallSwitch(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     u8 switchId = VM_Read16(vm);
@@ -335,7 +336,7 @@ BOOL Scrcmd_Gym_RollerCoasterCallSwitch(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Gym_RollerCoasterSetCarIntroSeen(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Gym_RollerCoasterSetCarIntroSeen(VM *vm, FieldScriptEnv *env) {
     FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
@@ -345,7 +346,7 @@ BOOL Scrcmd_Gym_RollerCoasterSetCarIntroSeen(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Gym_RollerCoasterAmbienceStart(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Gym_RollerCoasterAmbienceStart(VM *vm, FieldScriptEnv *env) {
     RollerCoaster_StartAmbience(FieldScriptEnv_GetGameSystem(env));
     return FALSE;
 }

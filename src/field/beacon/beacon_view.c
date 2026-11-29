@@ -26,14 +26,14 @@
 // The view's sequences
 enum {
     SEQ_MAIN,
-    SEQ_NEW_BEACON,
+    SEQUENCE_NEW_BEACON,
     SEQ_WAIT_TASKS,
     SEQ_SCROLL,
     SEQ_BAR,
-    SEQ_THANKS,
+    SEQUENCE_THANKS,
 };
 
-// What SEQ_THANKS does
+// What SEQUENCE_THANKS does
 enum {
     THANKS_START,
     THANKS_WAIT_BUTTON,
@@ -57,12 +57,12 @@ enum {
     STEP_NEW_ADD_LINE,
 };
 
-static int BeaconView_SeqMain(BeaconViewWork *work);
-static int BeaconView_SeqNewBeacon(BeaconViewWork *work);
-static int BeaconView_SeqWaitTasks(BeaconViewWork *work);
-static int BeaconView_SeqScroll(BeaconViewWork *work);
-static int BeaconView_SeqBar(BeaconViewWork *work);
-static int BeaconView_SeqThanks(BeaconViewWork *work);
+static int BeaconView_SequenceMain(BeaconViewWork *work);
+static int BeaconView_SequenceNewBeacon(BeaconViewWork *work);
+static int BeaconView_SequenceWaitTasks(BeaconViewWork *work);
+static int BeaconView_SequenceScroll(BeaconViewWork *work);
+static int BeaconView_SequenceBar(BeaconViewWork *work);
+static int BeaconView_SequenceThanks(BeaconViewWork *work);
 static void BeaconView_SetDimmed(BeaconViewWork *work, BOOL dimmed);
 static void BeaconView_DrawAll(BeaconViewWork *work);
 static int BeaconView_CheckTouch(BeaconViewWork *work);
@@ -120,22 +120,22 @@ void BeaconView_Update(BeaconViewWork *work, BOOL active) {
     GFL_TCBExMgrUpdate(work->tcbManager);
     switch (work->seq) {
     case SEQ_MAIN:
-        work->seq = BeaconView_SeqMain(work);
+        work->seq = BeaconView_SequenceMain(work);
         break;
-    case SEQ_NEW_BEACON:
-        work->seq = BeaconView_SeqNewBeacon(work);
+    case SEQUENCE_NEW_BEACON:
+        work->seq = BeaconView_SequenceNewBeacon(work);
         break;
     case SEQ_WAIT_TASKS:
-        work->seq = BeaconView_SeqWaitTasks(work);
+        work->seq = BeaconView_SequenceWaitTasks(work);
         break;
     case SEQ_SCROLL:
-        work->seq = BeaconView_SeqScroll(work);
+        work->seq = BeaconView_SequenceScroll(work);
         break;
     case SEQ_BAR:
-        work->seq = BeaconView_SeqBar(work);
+        work->seq = BeaconView_SequenceBar(work);
         break;
-    case SEQ_THANKS:
-        work->seq = BeaconView_SeqThanks(work);
+    case SEQUENCE_THANKS:
+        work->seq = BeaconView_SequenceThanks(work);
         break;
     case 6:
     case 7:
@@ -152,7 +152,7 @@ GameEvent *BeaconView_CheckEvent(BeaconViewWork *work, BOOL enabled) {
     return BeaconView_CreateEvent(work, enabled);
 }
 
-static int BeaconView_SeqMain(BeaconViewWork *work) {
+static int BeaconView_SequenceMain(BeaconViewWork *work) {
     int seq;
 
     if (BeaconView_CheckGreeting(work)) {
@@ -182,18 +182,18 @@ static int BeaconView_SeqMain(BeaconViewWork *work) {
         return SEQ_MAIN;
     }
     work->wait = MESSAGE_WAIT;
-    return SEQ_NEW_BEACON;
+    return SEQUENCE_NEW_BEACON;
 }
 
-static int BeaconView_SeqNewBeacon(BeaconViewWork *work) {
+static int BeaconView_SequenceNewBeacon(BeaconViewWork *work) {
     if (!BeaconView_ShowNewBeacon(work)) {
-        return SEQ_NEW_BEACON;
+        return SEQUENCE_NEW_BEACON;
     }
     work->subSeq = 0;
     return SEQ_WAIT_TASKS;
 }
 
-static int BeaconView_SeqWaitTasks(BeaconViewWork *work) {
+static int BeaconView_SequenceWaitTasks(BeaconViewWork *work) {
     if (work->pending != 0) {
         return SEQ_WAIT_TASKS;
     }
@@ -203,7 +203,7 @@ static int BeaconView_SeqWaitTasks(BeaconViewWork *work) {
 }
 
 // Scrolls on, a line at a time, for as long as the arrow is held
-static int BeaconView_SeqScroll(BeaconViewWork *work) {
+static int BeaconView_SequenceScroll(BeaconViewWork *work) {
     if (!work->scrollEnd) {
         int dir = BeaconView_GetHeldArrow(work);
 
@@ -219,12 +219,12 @@ static int BeaconView_SeqScroll(BeaconViewWork *work) {
         work->scrollEnd = FALSE;
         work->scrollFrames = 0;
         work->scrolling = FALSE;
-        if (work->scrollReturnSeq == SEQ_MAIN) {
+        if (work->scrollReturnSequence == SEQ_MAIN) {
             BeaconView_SetButtonAnim(work, BEACON_VIEW_BUTTON_ALL, BEACON_VIEW_BUTTON_IDLE);
         }
         BeaconView_ResetArrows(work);
         BeaconView_SetPrintTimeLimit(work->printQueue, FALSE);
-        return work->scrollReturnSeq;
+        return work->scrollReturnSequence;
     }
     if (work->pending == 0) {
         BeaconView_ScrollOn(work);
@@ -232,11 +232,11 @@ static int BeaconView_SeqScroll(BeaconViewWork *work) {
     return SEQ_SCROLL;
 }
 
-static int BeaconView_SeqBar(BeaconViewWork *work) {
+static int BeaconView_SequenceBar(BeaconViewWork *work) {
     return BeaconView_UpdateBarDrag(work);
 }
 
-static int BeaconView_SeqThanks(BeaconViewWork *work) {
+static int BeaconView_SequenceThanks(BeaconViewWork *work) {
     return BeaconView_UpdateThanks(work);
 }
 
@@ -299,7 +299,7 @@ static int BeaconView_CheckTouch(BeaconViewWork *work) {
             BeaconView_RequestEvent(work, BEACON_VIEW_EVENT_GREETING);
             break;
         case BEACON_VIEW_ACTOR_THANKS:
-            return SEQ_THANKS;
+            return SEQUENCE_THANKS;
         case BEACON_VIEW_ACTOR_RETURN:
             BeaconView_RequestEvent(work, BEACON_VIEW_EVENT_MENU);
             break;
@@ -342,7 +342,7 @@ static int BeaconView_CheckTouch(BeaconViewWork *work) {
         return SEQ_SCROLL;
     }
     if (BeaconView_HitTestBar(work, &touch) != TOUCH_RECT_NONE) {
-        work->barReturnSeq = SEQ_MAIN;
+        work->barReturnSequence = SEQ_MAIN;
         return SEQ_BAR;
     }
     return SEQ_MAIN;
@@ -374,12 +374,12 @@ static int BeaconView_UpdateBarDrag(BeaconViewWork *work) {
     }
     if (work->barTarget == work->top) {
         if (!work->barDragging) {
-            if (work->barReturnSeq == SEQ_MAIN) {
+            if (work->barReturnSequence == SEQ_MAIN) {
                 BeaconView_SetButtonAnim(work, BEACON_VIEW_BUTTON_ALL, BEACON_VIEW_BUTTON_IDLE);
             } else {
                 BeaconView_SetButtonAnim(work, BEACON_VIEW_ACTOR_THANKS, BEACON_VIEW_BUTTON_IDLE);
             }
-            return work->barReturnSeq;
+            return work->barReturnSequence;
         }
     } else {
         BeaconView_StartJump(work, work->barTarget);
@@ -421,14 +421,14 @@ static BOOL BeaconView_CheckGreeting(BeaconViewWork *work) {
 
 // Offers a Pass Power that a beacon gave, or that a record gives
 static BOOL BeaconView_CheckPassPower(BeaconViewWork *work) {
-    u32 passPower = BeaconStatus_GetGivenPassPower(work->status, work->strTemplate);
+    u32 passPower = BeaconStatus_GetGivenPassPower(work->status, work->stringTemplate);
 
     if (passPower != PASS_POWER_NONE) {
         if (passPower == PassPower_GetUsedIDByPassPower(passPower, work->passPowerData)) {
             BeaconStatus_ClearGivenPassPower(work->status);
             return FALSE;
         }
-        GFL_WordSetSetStrbuf(work->wordSet, 0, work->strTemplate, 0, 1, 2);
+        GFL_WordSetSetStrbuf(work->wordSet, 0, work->stringTemplate, 0, 1, 2);
         BeaconView_OfferPassPower(work, passPower, FALSE, &work->pending);
         return TRUE;
     }
@@ -451,12 +451,12 @@ static BOOL BeaconView_CheckMission(BeaconViewWork *work) {
     if (getStatusOfFesMission(work->festival)) {
         return FALSE;
     }
-    if (!BeaconView_GetMissionOffer(work->festival, &config, work->strTemplate)) {
+    if (!BeaconView_GetMissionOffer(work->festival, &config, work->stringTemplate)) {
         return FALSE;
     }
-    GFL_WordSetSetStrbuf(work->wordSet, 0, work->strTemplate, 0, 1, 2);
-    FestMission_GetMessage(work->festText, work->strTemplate, &config, work->tmpHeapId);
-    GFL_WordSetSetStrbuf(work->wordSet, 1, work->strTemplate, 0, 1, 2);
+    GFL_WordSetSetStrbuf(work->wordSet, 0, work->stringTemplate, 0, 1, 2);
+    FestMission_GetMessage(work->festText, work->stringTemplate, &config, work->tmpHeapId);
+    GFL_WordSetSetStrbuf(work->wordSet, 1, work->stringTemplate, 0, 1, 2);
     BeaconView_OfferMission(work, &config, &work->pending);
     return TRUE;
 }
@@ -583,7 +583,7 @@ static BOOL BeaconView_ShowNewBeacon(BeaconViewWork *work) {
 // The player thanks one of the players of the log by touching its line
 static int BeaconView_UpdateThanks(BeaconViewWork *work) {
     if (work->pending != 0) {
-        return SEQ_THANKS;
+        return SEQUENCE_THANKS;
     }
     switch (work->subSeq) {
     case THANKS_START:
@@ -638,7 +638,7 @@ static int BeaconView_UpdateThanks(BeaconViewWork *work) {
         work->subSeq = 0;
         return SEQ_MAIN;
     }
-    return SEQ_THANKS;
+    return SEQUENCE_THANKS;
 }
 
 static int BeaconView_CheckThanksTouch(BeaconViewWork *work) {
@@ -663,11 +663,11 @@ static int BeaconView_CheckThanksTouch(BeaconViewWork *work) {
     }
     hit = BeaconView_HitTestArrow(work, &touch);
     if (hit != TOUCH_RECT_NONE) {
-        BeaconView_StartScroll(work, hit, SEQ_THANKS);
+        BeaconView_StartScroll(work, hit, SEQUENCE_THANKS);
         return THANKS_SCROLL_END;
     }
     if (BeaconView_HitTestBar(work, &touch) != TOUCH_RECT_NONE) {
-        work->barReturnSeq = SEQ_THANKS;
+        work->barReturnSequence = SEQUENCE_THANKS;
         return THANKS_BAR;
     }
     return THANKS_INPUT;

@@ -92,7 +92,7 @@
     ],
     "cameras": [
         {
-            "function": "RailCameraFuncSetStaticPYDist",
+            "function": "RailCameraFunctionSetStaticPYDistance",
             "params": [ 9830, 0, 1839104, 0, 0, 0, 0, 0 ]
         },
         {

@@ -6,12 +6,12 @@ build does.
     shop_data.py dump extract/b2_us/files res/field/shops
     shop_data.py pack res/field/shops ITEMS COUNTS
 
-ShopUI_LoadPokeMartItems (scrcmd_shop.c) reads a list, its items as u16 ITEM_* IDs, and its count from the counts'
+ShopUI_LoadPokemonMartItems (scrcmd_shop.c) reads a list, its items as u16 ITEM_* IDs, and its count from the counts'
 one file, a byte per list. The lists are, in the archive's order:
-- badge_marts: the Poké Mart whose stock grows with the badges, the list BADGE_SHOP_DAT_IDS gives each number of
+- badge_marts: the Poké Mart whose stock grows with the badges, the list BADGE_SHOP_DATA_IDS gives each number of
   badges: 0 for none, 1 for one or two, 2 for three or four, 3 for five or six, 4 for seven and 5 for eight;
 - marts: the other Poké Marts' lists, by the shop ID that the script's command names (file ID + 6);
-- special_marts: the eight marts of SPECIAL_POKE_MART_HEADERS, whose stock grows with the key system's progress, each
+- special_marts: the eight marts of SPECIAL_POKEMON_MART_HEADERS, whose stock grows with the key system's progress, each
   a list per level, all empty in both versions.
 
 Both versions have the same lists. shops.schema.json describes the fields.
@@ -26,9 +26,9 @@ from tools.data.datajson import DataError, label, load, load_schema, value, writ
 from tools.data.gen_constants import LISTS_DIR, parse  # noqa: E402
 from tools.data.narc import read_narc, write_narc  # noqa: E402
 
-BADGE_MARTS = 6  # BADGE_SHOP_DAT_IDS' lists
+BADGE_MARTS = 6  # BADGE_SHOP_DATA_IDS' lists
 MARTS = 26  # the shop IDs below the special marts' files
-SPECIAL_MARTS = 8  # SPECIAL_POKE_MART_HEADERS
+SPECIAL_MARTS = 8  # SPECIAL_POKEMON_MART_HEADERS
 SPECIAL_MART_LEVELS = 6  # sSpecialMartLevels
 LISTS = BADGE_MARTS + MARTS + SPECIAL_MARTS * SPECIAL_MART_LEVELS
 

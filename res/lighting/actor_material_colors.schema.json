@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "The billboard actors' material colors: res/lighting/actor_material_colors.json",
-    "description": "The files of ARCID_FIELD_BBD_COLOR (a/1/7/3), in order: the preset that an area's actor_material_color names (res/field/areas/; AreaData_GetActorMatColorID), which Field_LoadActorMatColorPreset gives the field's billboard actors as it loads the area (FldActMatColorPreset_Apply, field_bbd_color.c). tools/data/area_color_data.py packs them.",
+    "description": "The files of ARCID_FIELD_BBD_COLOR (a/1/7/3), in order: the preset that an area's actor_material_color names (res/field/areas/; AreaData_GetActorMatColorID), which Field_LoadActorMatColorPreset gives the field's billboard actors as it loads the area (FieldActorMatColorPreset_Apply, field_bbd_color.c). tools/data/area_color_data.py packs them.",
     "type": "object",
     "additionalProperties": false,
     "required": [ "presets" ],

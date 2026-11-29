@@ -6,7 +6,7 @@
 // RailLine_CheckEndpointDirections, RailPoint_GetLineDirection/CheckConnections, RailDataHandle_Clear/Copy,
 // RailDisabledLines_* and GetRailLineIfEnabled are our descriptive names.
 // RailUnit_GetMoveDirection/IsMovePending/GetLineDirection/RequestMove/UpdateMove are descriptive names too.
-// RailUnit_GetRailPos/IsRailPosInBounds/PredictNextPos/GetPreviousCalcPos describe the stored-position API.
+// RailUnit_GetRailPosition/IsRailPosInBounds/PredictNextPos/GetPreviousCalcPos describe the stored-position API.
 #include "types.h"
 #include "field/rail/rail_field_rail.h"
 #include "gfl/gfl_gf_standard.h"
@@ -30,19 +30,19 @@ static RailPoint *GetRailPoint(const RailDataHandle *data, u32 id);
 static RailLine *GetRailLine(const RailDataHandle *data, u32 id);
 static RailCamera *GetRailCamera(const RailDataHandle *data, u32 id);
 static RailCurve *GetRailCurve(const RailDataHandle *data, u32 id);
-static RailCameraFunc GetRailCameraCurveFunc(const RailDataHandle *data, u32 id);
-static RailToWorldFunc GetHandler1CurveFunc(const RailDataHandle *data, u32 id);
-static WorldToRailFunc GetHandler2CurveFunc(const RailDataHandle *data, u32 id);
+static RailCameraFunction GetRailCameraCurveFunction(const RailDataHandle *data, u32 id);
+static RailToWorldFunction GetHandler1CurveFunction(const RailDataHandle *data, u32 id);
+static WorldToRailFunction GetHandler2CurveFunction(const RailDataHandle *data, u32 id);
 static u32 RailUnit_MoveOnLine(RailUnit *unit, u32 dir, s32 step);
 static void RailUnit_SetDataCore(RailUnit *unit, const RailDataHandle *data, FieldRailSystem *rail);
 static void RailUnit_SetData(RailUnit *unit, const RailDataHandle *data);
 static u32 RailUnit_GetState(RailUnit *unit);
 static BOOL RailUnit_IsActive(RailUnit *unit);
 static RailCamera *GetRailCameraByHandlerImpl(RailUnit *unit);
-static void RailUnit_GetSpotPos(RailUnit *unit, VecFx32 *pos);
+static void RailUnit_GetSpotPosition(RailUnit *unit, VecFx32 *pos);
 static void RailUnit_GetLocationFromSpot(const RailUnit *unit, RailPosition *pos);
 static s32 GetLineTileLengthWorldSpace(const RailLine *line, fx32 tileWidth, const RailDataHandle *data);
-static s32 GetLerpedLineWidthByLineYPos(const RailLine *line, s32 y, s32 length, const RailDataHandle *data);
+static s32 GetLerpedLineWidthByLineYPosition(const RailLine *line, s32 y, s32 length, const RailDataHandle *data);
 static u32 RailUnit_ClampSideToLineWidth(RailUnit *unit, RailLine *line, s32 length, u32 dir);
 static BOOL FieldRailSystem_ProbeStep(FieldRailSystem *rail, RailPosition *pos, u32 dir, s32 extra, VecFx32 *out);
 static u32 RailDirection_GetOpposite(u32 dir);
@@ -60,7 +60,7 @@ static BOOL RailDisabledLines_AllowsPosition(RailDisabledLines *disabled, RailLi
 static u32 RailPoint_GetLineDirection(RailPoint *point, RailLine *line, const RailDataHandle *data);
 static BOOL RailLine_CheckEndpointDirections(RailLine *line, const RailDataHandle *data);
 static BOOL RailPoint_CheckConnections(RailPoint *point, const RailDataHandle *data);
-static void FieldRailSystem_DebugPrintPos(const char *prefix, VecFx32 *pos, const char *suffix);
+static void FieldRailSystem_DebugPrintPosition(const char *prefix, VecFx32 *pos, const char *suffix);
 static void RailPoint_DebugPrint(const char *prefix, RailPoint *point, const char *suffix);
 static void RailUnit_DebugCheck(RailUnit *unit);
 static int RailDataHandle_GetPointIndex(const RailDataHandle *data, RailPoint *point);
@@ -141,9 +141,9 @@ void FieldRailSystem_ClearCameraParent(FieldRailSystem *rail) {
     rail->cameraParent = NULL;
 }
 
-void FieldRailSystem_GetCameraParentPos(FieldRailSystem *rail, VecFx32 *pos) {
+void FieldRailSystem_GetCameraParentPosition(FieldRailSystem *rail, VecFx32 *pos) {
     if (rail->cameraParent != NULL) {
-        RailUnit_GetCalcPos(rail->cameraParent, pos);
+        RailUnit_GetCalculationPosition(rail->cameraParent, pos);
     }
 }
 
@@ -155,7 +155,7 @@ void FieldRailSystem_Update(FieldRailSystem *rail) {
 
 BOOL FieldRailSystem_UpdateCamera(FieldRailSystem *rail, BOOL force) {
     RailUnit *unit = rail->cameraParent;
-    RailCameraFunc func = NULL;
+    RailCameraFunction func = NULL;
     u32 cameraId;
 
     if (rail->loaded == 0) {
@@ -177,13 +177,13 @@ BOOL FieldRailSystem_UpdateCamera(FieldRailSystem *rail, BOOL force) {
     case RAIL_COMPONENT_POINT:
         cameraId = unit->component.point->cameraId;
         if (cameraId != RAIL_ID_NONE) {
-            func = GetRailCameraCurveFunc(unit->handle, GetRailCamera(unit->handle, cameraId)->funcId);
+            func = GetRailCameraCurveFunction(unit->handle, GetRailCamera(unit->handle, cameraId)->functionId);
         }
         break;
     case RAIL_COMPONENT_LINE:
         cameraId = unit->component.line->cameraId;
         if (cameraId != RAIL_ID_NONE) {
-            func = GetRailCameraCurveFunc(unit->handle, GetRailCamera(unit->handle, cameraId)->funcId);
+            func = GetRailCameraCurveFunction(unit->handle, GetRailCamera(unit->handle, cameraId)->functionId);
         }
         break;
     }
@@ -203,9 +203,9 @@ BOOL CalculateRailCurves(FieldRailSystem *rail, const VecFx32 *start, const VecF
     VecFx32 bestHit;
     VecFx32 startPos = *start;
     VecFx32 endPos = *end;
-    RailPosition bestRailPos;
+    RailPosition bestRailPosition;
     s32 i;
-    fx32 bestDist;
+    fx32 bestDistance;
     BOOL found = FALSE;
 
     for (i = 0; i < rail->data.lineCount; i++) {
@@ -213,7 +213,7 @@ BOOL CalculateRailCurves(FieldRailSystem *rail, const VecFx32 *start, const VecF
         RailPoint *pointA;
         RailPoint *pointB;
         RailCurve *curve;
-        WorldToRailFunc handler;
+        WorldToRailFunction handler;
 
         if (line == NULL) {
             continue;
@@ -226,7 +226,7 @@ BOOL CalculateRailCurves(FieldRailSystem *rail, const VecFx32 *start, const VecF
         if (!FieldRailSystem_IntersectSegmentPlane(&diff, &normal, &pointB->pos, &startPos, &endPos, &cross)) {
             continue;
         }
-        handler = GetHandler2CurveFunc(&rail->data, curve->handlerId);
+        handler = GetHandler2CurveFunction(&rail->data, curve->handlerId);
         if (handler == NULL) {
             continue;
         }
@@ -234,22 +234,22 @@ BOOL CalculateRailCurves(FieldRailSystem *rail, const VecFx32 *start, const VecF
             continue;
         }
         if (!found) {
-            bestRailPos = *railPos;
+            bestRailPosition = *railPos;
             bestHit = *hit;
-            bestDist = VEC_Distance(&startPos, hit);
+            bestDistance = VEC_Distance(&startPos, hit);
             found = TRUE;
         } else {
             fx32 dist = VEC_Distance(&startPos, hit);
 
-            if (dist < bestDist) {
-                bestRailPos = *railPos;
+            if (dist < bestDistance) {
+                bestRailPosition = *railPos;
                 bestHit = *hit;
-                bestDist = dist;
+                bestDistance = dist;
             }
         }
     }
     if (found) {
-        *railPos = bestRailPos;
+        *railPos = bestRailPosition;
         *hit = bestHit;
     }
     return found;
@@ -269,8 +269,8 @@ fx32 FieldRailSystem_GetUnitScale(FieldRailSystem *rail) {
     return FX_Mul(rail->data.tileWidth, 16 * FX32_ONE);
 }
 
-void FieldRailSystem_NormalizePos(FieldRailSystem *rail, RailDataHandle *data, u16 componentId, u16 front, u16 side,
-                                  RailPosition *pos) {
+void FieldRailSystem_NormalizePosition(FieldRailSystem *rail, RailDataHandle *data, u16 componentId, u16 front,
+                                       u16 side, RailPosition *pos) {
     RailUnit *unit = rail->playerUnit;
 
     unit->handle = data;
@@ -278,81 +278,82 @@ void FieldRailSystem_NormalizePos(FieldRailSystem *rail, RailDataHandle *data, u
     pos->componentIsLine = 1;
     pos->posSide = 0;
     pos->posFront = front;
-    RailUnit_SetRailPos(unit, pos);
+    RailUnit_SetRailPosition(unit, pos);
     pos->posSide = side - unit->width / 16;
     unit->handle = &rail->data;
 }
 
-BOOL FieldRailSystem_StepLocation(FieldRailSystem *rail, const RailPosition *pos, u32 arg, VecFx32 *calcPos) {
-    RailUnit_SetRailPos(rail->playerUnit, pos);
+BOOL FieldRailSystem_StepLocation(FieldRailSystem *rail, const RailPosition *pos, u32 arg,
+                                  VecFx32 *calculationPosition) {
+    RailUnit_SetRailPosition(rail->playerUnit, pos);
     RailUnit_RequestMove(rail->playerUnit, RAIL_SPEED_16, arg);
     RailUnit_UpdateMove(rail->playerUnit);
-    RailUnit_GetCalcPos(rail->playerUnit, calcPos);
+    RailUnit_GetCalculationPosition(rail->playerUnit, calculationPosition);
     if (GFL_STD_MemCmp(pos, &rail->playerUnit->railPos, sizeof(RailPosition)) == 0) {
         return FALSE;
     }
-    return RailUnit_IsRailPosInBounds(rail->playerUnit, &rail->playerUnit->railPos);
+    return RailUnit_IsRailPositionInBounds(rail->playerUnit, &rail->playerUnit->railPos);
 }
 
 BOOL FieldRailSystem_TryStepLocation(FieldRailSystem *rail, const RailPosition *railPos, u32 railDir,
                                      RailPosition *next) {
     RailPosition start = *railPos;
 
-    RailUnit_SetRailPos(rail->playerUnit, railPos);
+    RailUnit_SetRailPosition(rail->playerUnit, railPos);
     RailUnit_RequestMove(rail->playerUnit, RAIL_SPEED_16, railDir);
     RailUnit_UpdateMove(rail->playerUnit);
-    RailUnit_GetRailPos(rail->playerUnit, next);
+    RailUnit_GetRailPosition(rail->playerUnit, next);
     if (GFL_STD_MemCmp(&start, next, sizeof(RailPosition)) == 0) {
         return FALSE;
     }
-    return RailUnit_IsRailPosInBounds(rail->playerUnit, next);
+    return RailUnit_IsRailPositionInBounds(rail->playerUnit, next);
 }
 
 void FieldRailSystem_GetLocationPos(FieldRailSystem *rail, const RailPosition *railPos, VecFx32 *pos) {
-    RailUnit_SetRailPos(rail->playerUnit, railPos);
-    RailUnit_GetCalcPos(rail->playerUnit, pos);
+    RailUnit_SetRailPosition(rail->playerUnit, railPos);
+    RailUnit_GetCalculationPosition(rail->playerUnit, pos);
 }
 
 s32 FieldRailSystem_GetLocationWidthGrid(FieldRailSystem *rail, const RailPosition *pos) {
-    RailUnit_SetRailPos(rail->playerUnit, pos);
+    RailUnit_SetRailPosition(rail->playerUnit, pos);
     return rail->playerUnit->width / 16;
 }
 
-void FieldRailSystem_SetPlayerPos(FieldRailSystem *rail, const RailPosition *pos) {
-    RailCameraFunc func = NULL;
-    RailUnit *prevParent;
+void FieldRailSystem_SetPlayerPosition(FieldRailSystem *rail, const RailPosition *pos) {
+    RailCameraFunction func = NULL;
+    RailUnit *previousParent;
     RailUnit *unit;
     u32 cameraId;
 
-    RailUnit_SetRailPos(rail->playerUnit, pos);
-    prevParent = rail->cameraParent;
+    RailUnit_SetRailPosition(rail->playerUnit, pos);
+    previousParent = rail->cameraParent;
     unit = rail->playerUnit;
     rail->cameraParent = unit;
     switch (unit->onLine) {
     case RAIL_COMPONENT_POINT:
         cameraId = unit->component.point->cameraId;
         if (cameraId != RAIL_ID_NONE) {
-            func = GetRailCameraCurveFunc(unit->handle, GetRailCamera(unit->handle, cameraId)->funcId);
+            func = GetRailCameraCurveFunction(unit->handle, GetRailCamera(unit->handle, cameraId)->functionId);
         }
         break;
     case RAIL_COMPONENT_LINE:
         cameraId = unit->component.line->cameraId;
         if (cameraId != RAIL_ID_NONE) {
-            func = GetRailCameraCurveFunc(unit->handle, GetRailCamera(unit->handle, cameraId)->funcId);
+            func = GetRailCameraCurveFunction(unit->handle, GetRailCamera(unit->handle, cameraId)->functionId);
         }
         break;
     }
     if (func != NULL) {
         func(rail);
     }
-    rail->cameraParent = prevParent;
+    rail->cameraParent = previousParent;
 }
 
-void RailUnit_GetRailPos(const RailUnit *unit, RailPosition *pos) {
+void RailUnit_GetRailPosition(const RailUnit *unit, RailPosition *pos) {
     *pos = unit->railPos;
 }
 
-BOOL RailUnit_IsRailPosInBounds(RailUnit *unit, const RailPosition *pos) {
+BOOL RailUnit_IsRailPositionInBounds(RailUnit *unit, const RailPosition *pos) {
     RailLine *line;
     RailLine *lines;
     s32 front;
@@ -373,7 +374,7 @@ BOOL RailUnit_IsRailPosInBounds(RailUnit *unit, const RailPosition *pos) {
         front = pos->posFront * 16;
         side = pos->posSide * 16;
         length = GetLineTileLengthWorldSpace(line, unit->tileWidth, unit->handle);
-        width = GetLerpedLineWidthByLineYPos(line, front, length, unit->handle);
+        width = GetLerpedLineWidthByLineYPosition(line, front, length, unit->handle);
         if (-width > side || side > width) {
             return FALSE;
         }
@@ -384,12 +385,12 @@ BOOL RailUnit_IsRailPosInBounds(RailUnit *unit, const RailPosition *pos) {
     return TRUE;
 }
 
-u8 RailUnit_PredictNextPos(RailUnit *unit, u32 dir, RailPosition *outPos, VecFx32 *outVec) {
-    if (!unit->nextCached || dir != unit->nextDir) {
+u8 RailUnit_PredictNextPosition(RailUnit *unit, u32 dir, RailPosition *outPos, VecFx32 *outVec) {
+    if (!unit->nextCached || dir != unit->nextDirection) {
         unit->nextOk = FieldRailSystem_TryStepLocation(unit->rail, &unit->railPos, dir, &unit->nextPos);
         FieldRailSystem_GetLocationPos(unit->rail, &unit->nextPos, &unit->nextVec);
         unit->nextCached = 1;
-        unit->nextDir = dir;
+        unit->nextDirection = dir;
     }
     if (outPos != NULL) {
         MI_CpuCopy8(&unit->nextPos, outPos, sizeof(RailPosition));
@@ -400,11 +401,11 @@ u8 RailUnit_PredictNextPos(RailUnit *unit, u32 dir, RailPosition *outPos, VecFx3
     return unit->nextOk;
 }
 
-void RailUnit_GetPreviousCalcPos(RailUnit *unit, VecFx32 *pos) {
-    *pos = unit->prevCalcPos;
+void RailUnit_GetPreviousCalculationPosition(RailUnit *unit, VecFx32 *pos) {
+    *pos = unit->previousCalculationPosition;
 }
 
-void RailUnit_SetRailPos(RailUnit *unit, const RailPosition *pos) {
+void RailUnit_SetRailPosition(RailUnit *unit, const RailPosition *pos) {
     RailLine *line = NULL;
     s32 front;
     s32 side;
@@ -450,19 +451,19 @@ void RailUnit_SetRailPos(RailUnit *unit, const RailPosition *pos) {
         dir = pos->railDirection;
     }
     length = GetLineTileLengthWorldSpace(line, unit->tileWidth, unit->handle);
-    width = GetLerpedLineWidthByLineYPos(line, front, length, unit->handle);
+    width = GetLerpedLineWidthByLineYPosition(line, front, length, unit->handle);
     RailUnit_SetLineInfo(unit, line, dir, front, side, length, width);
     unit->lastMoveSpeedIndex = RAIL_SPEED_2;
     unit->direction = dir;
     unit->positionInitialized = 1;
-    RailUnit_GetSpotPos(unit, &unit->calcPos);
+    RailUnit_GetSpotPosition(unit, &unit->calculationPosition);
     unit->railPos = *pos;
-    unit->prevRailPos = *pos;
-    unit->prevCalcPos = unit->calcPos;
+    unit->previousRailPosition = *pos;
+    unit->previousCalculationPosition = unit->calculationPosition;
 }
 
-void RailUnit_GetCalcPos(RailUnit *unit, VecFx32 *pos) {
-    *pos = unit->calcPos;
+void RailUnit_GetCalculationPosition(RailUnit *unit, VecFx32 *pos) {
+    *pos = unit->calculationPosition;
 }
 
 u8 RailUnit_GetMoveDirection(RailUnit *unit) {
@@ -488,7 +489,7 @@ void RailUnit_GetStepVector(RailUnit *unit, VecFx16 *dir) {
 
     savedSide = unit->side;
     unit->side = 0;
-    RailUnit_GetSpotPos(unit, &from);
+    RailUnit_GetSpotPosition(unit, &from);
     unit->side = savedSide;
     savedFront = unit->front;
     length = unit->length;
@@ -496,7 +497,7 @@ void RailUnit_GetStepVector(RailUnit *unit, VecFx16 *dir) {
     if (nextFront < length) {
         unit->front += 16;
         unit->side = 0;
-        RailUnit_GetSpotPos(unit, &to);
+        RailUnit_GetSpotPosition(unit, &to);
         unit->side = savedSide;
         unit->front = savedFront;
     } else {
@@ -517,7 +518,7 @@ BOOL RailUnit_RequestMove(RailUnit *unit, u32 speedIndex, u32 dir) {
     if (unit->movePending == 0) {
         unit->movePending = 1;
         unit->moveProgress = 0;
-        unit->pendingDir = dir;
+        unit->pendingDirection = dir;
         unit->pendingSpeedIndex = speedIndex;
         return TRUE;
     }
@@ -525,7 +526,7 @@ BOOL RailUnit_RequestMove(RailUnit *unit, u32 speedIndex, u32 dir) {
 }
 
 void RailUnit_UpdateMove(RailUnit *unit) {
-    u32 resultDir;
+    u32 resultDirection;
     u16 onLine;
     u8 step;
     u16 dir;
@@ -534,35 +535,35 @@ void RailUnit_UpdateMove(RailUnit *unit) {
     if (unit->rail->loaded == 0 || unit->positionInitialized == 0 || !RailUnit_IsActive(unit)) {
         return;
     }
-    resultDir = RAIL_DIR_NONE;
+    resultDirection = RAIL_DIRECTION_NONE;
     unit->stepped = FALSE;
     if (unit->movePending == 0) {
         return;
     }
-    dir = unit->pendingDir;
+    dir = unit->pendingDirection;
     onLine = unit->onLine;
     step = sPendingSteps[unit->pendingSpeedIndex];
     unit->moveProgress += step;
     if (onLine == RAIL_COMPONENT_LINE) {
-        resultDir = RailUnit_MoveOnLine(unit, dir, step);
+        resultDirection = RailUnit_MoveOnLine(unit, dir, step);
     }
-    if (resultDir != RAIL_DIR_NONE) {
-        unit->direction = resultDir;
+    if (resultDirection != RAIL_DIRECTION_NONE) {
+        unit->direction = resultDirection;
         unit->lastMoveSpeedIndex = unit->pendingSpeedIndex;
         unit->stepped = TRUE;
-        RailUnit_GetSpotPos(unit, &unit->calcPos);
+        RailUnit_GetSpotPosition(unit, &unit->calculationPosition);
     }
     if (onLine != unit->onLine) {
         RailUnit_DebugCheck(unit);
     }
-    if (unit->moveProgress < 16 && resultDir != RAIL_DIR_NONE) {
+    if (unit->moveProgress < 16 && resultDirection != RAIL_DIRECTION_NONE) {
         return;
     }
     unit->movePending = 0;
     unit->nextCached = 0;
-    unit->prevRailPos = unit->railPos;
+    unit->previousRailPosition = unit->railPos;
     RailUnit_GetLocationFromSpot(unit, &unit->railPos);
-    unit->prevCalcPos = unit->calcPos;
+    unit->previousCalculationPosition = unit->calculationPosition;
     rem = unit->front % 16;
     if (rem == 0) {
         return;
@@ -616,7 +617,7 @@ void FieldRailSystem_ClampLocation(const FieldRailSystem *rail, const RailPositi
     front = pos.posFront * 16;
     side = pos.posSide * 16;
     length = GetLineTileLengthWorldSpace(line, rail->data.tileWidth, &rail->data);
-    width = GetLerpedLineWidthByLineYPos(line, front, length, &rail->data);
+    width = GetLerpedLineWidthByLineYPosition(line, front, length, &rail->data);
     if (front >= length) {
         out->posFront = (length - 1) / 16;
     }
@@ -637,7 +638,7 @@ RailLine *GetCurrentLine(RailUnit *unit) {
     return unit->component.line;
 }
 
-s32 GetCurrentLinePosV(RailUnit *unit) {
+s32 GetCurrentLinePositionV(RailUnit *unit) {
     return unit->front;
 }
 
@@ -645,7 +646,7 @@ s32 GetCurrentLineLength(RailUnit *unit) {
     return unit->length;
 }
 
-s32 GetCurrentLinePosH(RailUnit *unit) {
+s32 GetCurrentLinePositionH(RailUnit *unit) {
     return unit->side;
 }
 
@@ -657,23 +658,23 @@ fx32 RailUnit_GetTileWidth(RailUnit *unit) {
     return unit->tileWidth;
 }
 
-RailCamera *GetRailCameraByCamHandler(RailUnit *unit) {
+RailCamera *GetRailCameraByCameraHandler(RailUnit *unit) {
     return GetRailCameraByHandlerImpl(unit);
 }
 
-void RailUnit_GetCentrePos(RailUnit *unit, VecFx32 *pos) {
+void RailUnit_GetCentrePosition(RailUnit *unit, VecFx32 *pos) {
     s32 saved = unit->side;
 
     unit->side = 0;
-    RailUnit_GetSpotPos(unit, pos);
+    RailUnit_GetSpotPosition(unit, pos);
     unit->side = saved;
 }
 
-void RailUnit_GetPosAtLineOffset(RailUnit *unit, s32 front, VecFx32 *pos) {
+void RailUnit_GetPositionAtLineOffset(RailUnit *unit, s32 front, VecFx32 *pos) {
     s32 saved = unit->front;
 
     unit->front = front;
-    RailUnit_GetSpotPos(unit, pos);
+    RailUnit_GetSpotPosition(unit, pos);
     unit->front = saved;
 }
 
@@ -705,7 +706,7 @@ s32 FieldRailSystem_RoundToGrid(s32 value) {
     return value / 16;
 }
 
-BOOL FieldRailSystem_IsPosNear(const VecFx32 *a, const VecFx32 *b, fx32 dist) {
+BOOL FieldRailSystem_IsPositionNear(const VecFx32 *a, const VecFx32 *b, fx32 dist) {
     s32 dx = (a->x >> 12) - (b->x >> 12);
     s32 dz = (a->z >> 12) - (b->z >> 12);
     s32 distSq = dx * dx + dz * dz;
@@ -721,9 +722,9 @@ BOOL FieldRailSystem_IsPosNear(const VecFx32 *a, const VecFx32 *b, fx32 dist) {
     return FALSE;
 }
 
-void SetWkToActorRailPos(const RailUnit *unit, u16 *lineIndex, u16 *front, u16 *side) {
-    s32 width = GetLerpedLineWidthByLineYPos(unit->component.line, 0, unit->length, unit->handle);
-    s32 endWidth = GetLerpedLineWidthByLineYPos(unit->component.line, unit->length, unit->length, unit->handle);
+void SetWorkToActorRailPosition(const RailUnit *unit, u16 *lineIndex, u16 *front, u16 *side) {
+    s32 width = GetLerpedLineWidthByLineYPosition(unit->component.line, 0, unit->length, unit->handle);
+    s32 endWidth = GetLerpedLineWidthByLineYPosition(unit->component.line, unit->length, unit->length, unit->handle);
     s32 index;
     s32 i;
 
@@ -744,16 +745,16 @@ void SetWkToActorRailPos(const RailUnit *unit, u16 *lineIndex, u16 *front, u16 *
 void RailUnit_SetLineLocation(RailUnit *unit, u16 lineIndex, u16 front, u16 side) {
     RailPosition pos;
 
-    RailUnit_GetRailPos(unit, &pos);
+    RailUnit_GetRailPosition(unit, &pos);
     pos.componentId = lineIndex;
     pos.posSide = 0;
     pos.posFront = front;
-    RailUnit_SetRailPos(unit, &pos);
+    RailUnit_SetRailPosition(unit, &pos);
     pos.posSide = side - unit->width / 16;
-    RailUnit_GetSpotPos(unit, &unit->calcPos);
+    RailUnit_GetSpotPosition(unit, &unit->calculationPosition);
     unit->railPos = pos;
-    unit->prevRailPos = pos;
-    unit->prevCalcPos = unit->calcPos;
+    unit->previousRailPosition = pos;
+    unit->previousCalculationPosition = unit->calculationPosition;
 }
 
 static RailLine *GetLineContinueInDirection(const RailPoint *point, u32 dir, const RailDataHandle *data,
@@ -776,10 +777,10 @@ static u32 RailUnit_TryEnterLine(RailUnit *unit, RailLine *line, u32 dir, s32 fr
     RailPoint *point;
 
     if (!RailDisabledLines_AllowsPosition(unit->disabled, line, front, side, unit->handle, unit->tileWidth)) {
-        return RAIL_DIR_NONE;
+        return RAIL_DIRECTION_NONE;
     }
     if (MATH_ABS(side) > width) {
-        return RAIL_DIR_NONE;
+        return RAIL_DIRECTION_NONE;
     }
     if ((front >= length || front < 0)) {
         if (front >= length) {
@@ -792,24 +793,24 @@ static u32 RailUnit_TryEnterLine(RailUnit *unit, RailLine *line, u32 dir, s32 fr
         }
         if (next == NULL) {
             if (front > length) {
-                return RAIL_DIR_NONE;
+                return RAIL_DIRECTION_NONE;
             }
         } else {
             line = next;
             if (front >= length) {
                 front -= length;
                 length = GetLineTileLengthWorldSpace(line, unit->tileWidth, unit->handle);
-                width = GetLerpedLineWidthByLineYPos(line, front, length, unit->handle);
+                width = GetLerpedLineWidthByLineYPosition(line, front, length, unit->handle);
             } else if (front < 0) {
                 length = GetLineTileLengthWorldSpace(line, unit->tileWidth, unit->handle);
                 front += length;
-                width = GetLerpedLineWidthByLineYPos(line, front, length, unit->handle);
+                width = GetLerpedLineWidthByLineYPosition(line, front, length, unit->handle);
             }
             if (front >= length) {
-                return RAIL_DIR_NONE;
+                return RAIL_DIRECTION_NONE;
             }
             if (MATH_ABS(side) > width) {
-                return RAIL_DIR_NONE;
+                return RAIL_DIRECTION_NONE;
             }
         }
     }
@@ -850,7 +851,7 @@ static void SetupLineWidthForLineChange(const RailDataHandle *data, const RailLi
     RailLine *l2;
     RailLine *l3;
     s32 length;
-    s32 curWidth;
+    s32 currentWidth;
     s32 w;
     s32 len;
 
@@ -860,21 +861,21 @@ static void SetupLineWidthForLineChange(const RailDataHandle *data, const RailLi
     l2 = GetLineContinueInDirection(point, RailDirection_TurnLeft(line->dir), data, disabled, TRUE);
     l3 = GetLineContinueInDirection(point, RailDirection_TurnRight(line->dir), data, disabled, TRUE);
     length = GetLineTileLengthWorldSpace(line, tileWidth, data);
-    curWidth = GetLerpedLineWidthByLineYPos(line, 0, length, data);
+    currentWidth = GetLerpedLineWidthByLineYPosition(line, 0, length, data);
 
     if (l1 != NULL) {
         len = GetLineTileLengthWorldSpace(l1, tileWidth, data);
-        w = GetLerpedLineWidthByLineYPos(l1, len, len, data);
-        if (w > curWidth) {
-            curWidth = w;
+        w = GetLerpedLineWidthByLineYPosition(l1, len, len, data);
+        if (w > currentWidth) {
+            currentWidth = w;
         }
     }
     if (l2 != NULL) {
         len = GetLineTileLengthWorldSpace(l2, tileWidth, data);
         if (RailLine_IsPointA(data, l2, point)) {
-            w = GetLerpedLineWidthByLineYPos(l2, 0, len, data);
+            w = GetLerpedLineWidthByLineYPosition(l2, 0, len, data);
         } else {
-            w = GetLerpedLineWidthByLineYPos(l2, len, len, data);
+            w = GetLerpedLineWidthByLineYPosition(l2, len, len, data);
         }
         if (w > 0) {
             nextWidth = w;
@@ -883,16 +884,16 @@ static void SetupLineWidthForLineChange(const RailDataHandle *data, const RailLi
     if (l3 != NULL) {
         len = GetLineTileLengthWorldSpace(l3, tileWidth, data);
         if (RailLine_IsPointA(data, l3, point)) {
-            w = GetLerpedLineWidthByLineYPos(l3, 0, len, data);
+            w = GetLerpedLineWidthByLineYPosition(l3, 0, len, data);
         } else {
-            w = GetLerpedLineWidthByLineYPos(l3, len, len, data);
+            w = GetLerpedLineWidthByLineYPosition(l3, len, len, data);
         }
         if (w > nextWidth) {
             nextWidth = w;
         }
     }
     *outNext = nextWidth;
-    *outCur = curWidth;
+    *outCur = currentWidth;
 }
 
 static void RailDataHandle_Clear(RailDataHandle *data) {
@@ -947,17 +948,17 @@ static RailCurve *GetRailCurve(const RailDataHandle *data, u32 id) {
     return (RailCurve *)&DEFAULT_RAIL_CURVE;
 }
 
-static RailCameraFunc GetRailCameraCurveFunc(const RailDataHandle *data, u32 id) {
-    if (data->camFuncCount > id) {
-        return data->camFuncs[id];
+static RailCameraFunction GetRailCameraCurveFunction(const RailDataHandle *data, u32 id) {
+    if (data->cameraFunctionCount > id) {
+        return data->cameraFuncs[id];
     }
     if (id == RAIL_ID_NONE) {
         return NULL;
     }
-    return data->camFuncs[0];
+    return data->cameraFuncs[0];
 }
 
-static RailToWorldFunc GetHandler1CurveFunc(const RailDataHandle *data, u32 id) {
+static RailToWorldFunction GetHandler1CurveFunction(const RailDataHandle *data, u32 id) {
     if (data->railToWorldCount > id) {
         return data->railToWorldFuncs[id];
     }
@@ -967,7 +968,7 @@ static RailToWorldFunc GetHandler1CurveFunc(const RailDataHandle *data, u32 id) 
     return data->railToWorldFuncs[0];
 }
 
-static WorldToRailFunc GetHandler2CurveFunc(const RailDataHandle *data, u32 id) {
+static WorldToRailFunction GetHandler2CurveFunction(const RailDataHandle *data, u32 id) {
     if (data->worldToRailCount > id) {
         return data->worldToRailFuncs[id];
     }
@@ -978,7 +979,8 @@ static WorldToRailFunc GetHandler2CurveFunc(const RailDataHandle *data, u32 id) 
 }
 
 // Moves the unit step sixteenths of a tile along or across its line, onto a line that continues from one of the
-// line's points where it reaches one; the result is the direction moved, or RAIL_DIR_NONE when the unit can't move
+// line's points where it reaches one; the result is the direction moved, or RAIL_DIRECTION_NONE when the unit can't
+// move
 static u32 RailUnit_MoveOnLine(RailUnit *unit, u32 dir, s32 step) {
     RailLine *line = unit->component.line;
     s32 length = unit->length;
@@ -992,7 +994,7 @@ static u32 RailUnit_MoveOnLine(RailUnit *unit, u32 dir, s32 step) {
         RailLine *right;
         BOOL outsideWidth;
         s32 width;
-        u32 resultDir;
+        u32 resultDirection;
 
         point = GetRailPoint(unit->handle, line->pointB);
         outsideWidth = FALSE;
@@ -1001,7 +1003,7 @@ static u32 RailUnit_MoveOnLine(RailUnit *unit, u32 dir, s32 step) {
         right = GetLineContinueInDirection(point, RailDirection_TurnRight(dir), unit->handle, unit->disabled, FALSE);
         RailUnit_ApplyLineStep(unit->disabled, unit, step, 0, dir);
         if (unit->front < length) {
-            width = GetLerpedLineWidthByLineYPos(line, unit->front, length, unit->handle);
+            width = GetLerpedLineWidthByLineYPosition(line, unit->front, length, unit->handle);
             if (width >= MATH_ABS(unit->side)) {
                 return dir;
             }
@@ -1010,30 +1012,31 @@ static u32 RailUnit_MoveOnLine(RailUnit *unit, u32 dir, s32 step) {
         if (ahead != NULL && !outsideWidth) {
             RailPoint_CheckConnections(point, unit->handle);
             nextLength = GetLineTileLengthWorldSpace(ahead, unit->tileWidth, unit->handle);
-            width = GetLerpedLineWidthByLineYPos(ahead, unit->front - length, nextLength, unit->handle);
-            resultDir = RailUnit_TryEnterLine(unit, ahead, dir, unit->front - length, unit->side, nextLength, width);
-            if (resultDir != RAIL_DIR_NONE) {
-                return resultDir;
+            width = GetLerpedLineWidthByLineYPosition(ahead, unit->front - length, nextLength, unit->handle);
+            resultDirection =
+                RailUnit_TryEnterLine(unit, ahead, dir, unit->front - length, unit->side, nextLength, width);
+            if (resultDirection != RAIL_DIRECTION_NONE) {
+                return resultDirection;
             }
         }
         if (left != NULL && unit->side <= 0) {
             if (RailLine_IsPointA(unit->handle, left, point)) {
                 RailPoint_CheckConnections(point, unit->handle);
                 nextLength = GetLineTileLengthWorldSpace(left, unit->tileWidth, unit->handle);
-                width = GetLerpedLineWidthByLineYPos(left, -unit->side, nextLength, unit->handle);
-                resultDir =
+                width = GetLerpedLineWidthByLineYPosition(left, -unit->side, nextLength, unit->handle);
+                resultDirection =
                     RailUnit_TryEnterLine(unit, left, dir, -unit->side, unit->front - length, nextLength, width);
-                if (resultDir != RAIL_DIR_NONE) {
-                    return resultDir;
+                if (resultDirection != RAIL_DIRECTION_NONE) {
+                    return resultDirection;
                 }
             } else if (RailLine_IsPointB(unit->handle, left, point)) {
                 RailPoint_CheckConnections(point, unit->handle);
                 nextLength = GetLineTileLengthWorldSpace(left, unit->tileWidth, unit->handle);
-                width = GetLerpedLineWidthByLineYPos(left, nextLength + unit->side, nextLength, unit->handle);
-                resultDir = RailUnit_TryEnterLine(unit, left, dir, nextLength + unit->side, -(unit->front - length),
-                                                  nextLength, width);
-                if (resultDir != RAIL_DIR_NONE) {
-                    return resultDir;
+                width = GetLerpedLineWidthByLineYPosition(left, nextLength + unit->side, nextLength, unit->handle);
+                resultDirection = RailUnit_TryEnterLine(unit, left, dir, nextLength + unit->side,
+                                                        -(unit->front - length), nextLength, width);
+                if (resultDirection != RAIL_DIRECTION_NONE) {
+                    return resultDirection;
                 }
             }
         }
@@ -1041,20 +1044,20 @@ static u32 RailUnit_MoveOnLine(RailUnit *unit, u32 dir, s32 step) {
             if (RailLine_IsPointA(unit->handle, right, point)) {
                 RailPoint_CheckConnections(point, unit->handle);
                 nextLength = GetLineTileLengthWorldSpace(right, unit->tileWidth, unit->handle);
-                width = GetLerpedLineWidthByLineYPos(right, unit->side, nextLength, unit->handle);
-                resultDir =
+                width = GetLerpedLineWidthByLineYPosition(right, unit->side, nextLength, unit->handle);
+                resultDirection =
                     RailUnit_TryEnterLine(unit, right, dir, unit->side, -(unit->front - length), nextLength, width);
-                if (resultDir != RAIL_DIR_NONE) {
-                    return resultDir;
+                if (resultDirection != RAIL_DIRECTION_NONE) {
+                    return resultDirection;
                 }
             } else if (RailLine_IsPointB(unit->handle, right, point)) {
                 RailPoint_CheckConnections(point, unit->handle);
                 nextLength = GetLineTileLengthWorldSpace(right, unit->tileWidth, unit->handle);
-                width = GetLerpedLineWidthByLineYPos(right, nextLength - unit->side, nextLength, unit->handle);
-                resultDir = RailUnit_TryEnterLine(unit, right, dir, nextLength - unit->side, unit->front - length,
-                                                  nextLength, width);
-                if (resultDir != RAIL_DIR_NONE) {
-                    return resultDir;
+                width = GetLerpedLineWidthByLineYPosition(right, nextLength - unit->side, nextLength, unit->handle);
+                resultDirection = RailUnit_TryEnterLine(unit, right, dir, nextLength - unit->side, unit->front - length,
+                                                        nextLength, width);
+                if (resultDirection != RAIL_DIRECTION_NONE) {
+                    return resultDirection;
                 }
             }
         }
@@ -1065,7 +1068,7 @@ static u32 RailUnit_MoveOnLine(RailUnit *unit, u32 dir, s32 step) {
             return dir;
         }
         unit->front -= step;
-        return RAIL_DIR_NONE;
+        return RAIL_DIRECTION_NONE;
     } else if (dir == RailDirection_GetOpposite(line->dir)) {
         // Back along the line toward point A, the same way
         RailPoint *point;
@@ -1074,7 +1077,7 @@ static u32 RailUnit_MoveOnLine(RailUnit *unit, u32 dir, s32 step) {
         RailLine *ahead;
         BOOL outsideWidth;
         s32 width;
-        u32 resultDir;
+        u32 resultDirection;
 
         point = GetRailPoint(unit->handle, line->pointA);
         right = GetLineContinueInDirection(point, RailDirection_TurnRight(dir), unit->handle, unit->disabled, FALSE);
@@ -1083,7 +1086,7 @@ static u32 RailUnit_MoveOnLine(RailUnit *unit, u32 dir, s32 step) {
         ahead = GetLineContinueInDirection(point, dir, unit->handle, unit->disabled, FALSE);
         RailUnit_ApplyLineStep(unit->disabled, unit, -step, 0, dir);
         if (unit->front >= 0) {
-            width = GetLerpedLineWidthByLineYPos(line, unit->front, length, unit->handle);
+            width = GetLerpedLineWidthByLineYPosition(line, unit->front, length, unit->handle);
             if (width >= MATH_ABS(unit->side)) {
                 return dir;
             }
@@ -1092,30 +1095,31 @@ static u32 RailUnit_MoveOnLine(RailUnit *unit, u32 dir, s32 step) {
         if (ahead != NULL && !outsideWidth) {
             RailPoint_CheckConnections(point, unit->handle);
             nextLength = GetLineTileLengthWorldSpace(ahead, unit->tileWidth, unit->handle);
-            width = GetLerpedLineWidthByLineYPos(ahead, nextLength - MATH_ABS(unit->front), nextLength, unit->handle);
-            resultDir = RailUnit_TryEnterLine(unit, ahead, dir, nextLength - MATH_ABS(unit->front), unit->side,
-                                              nextLength, width);
-            if (resultDir != RAIL_DIR_NONE) {
-                return resultDir;
+            width =
+                GetLerpedLineWidthByLineYPosition(ahead, nextLength - MATH_ABS(unit->front), nextLength, unit->handle);
+            resultDirection = RailUnit_TryEnterLine(unit, ahead, dir, nextLength - MATH_ABS(unit->front), unit->side,
+                                                    nextLength, width);
+            if (resultDirection != RAIL_DIRECTION_NONE) {
+                return resultDirection;
             }
         }
         if (right != NULL && unit->side <= 0) {
             if (RailLine_IsPointA(unit->handle, right, point)) {
                 RailPoint_CheckConnections(point, unit->handle);
                 nextLength = GetLineTileLengthWorldSpace(right, unit->tileWidth, unit->handle);
-                width = GetLerpedLineWidthByLineYPos(right, -unit->side, nextLength, unit->handle);
-                resultDir = RailUnit_TryEnterLine(unit, right, dir, -unit->side, unit->front, nextLength, width);
-                if (resultDir != RAIL_DIR_NONE) {
-                    return resultDir;
+                width = GetLerpedLineWidthByLineYPosition(right, -unit->side, nextLength, unit->handle);
+                resultDirection = RailUnit_TryEnterLine(unit, right, dir, -unit->side, unit->front, nextLength, width);
+                if (resultDirection != RAIL_DIRECTION_NONE) {
+                    return resultDirection;
                 }
             } else if (RailLine_IsPointB(unit->handle, right, point)) {
                 RailPoint_CheckConnections(point, unit->handle);
                 nextLength = GetLineTileLengthWorldSpace(right, unit->tileWidth, unit->handle);
-                width = GetLerpedLineWidthByLineYPos(right, nextLength + unit->side, nextLength, unit->handle);
-                resultDir =
+                width = GetLerpedLineWidthByLineYPosition(right, nextLength + unit->side, nextLength, unit->handle);
+                resultDirection =
                     RailUnit_TryEnterLine(unit, right, dir, nextLength + unit->side, -unit->front, nextLength, width);
-                if (resultDir != RAIL_DIR_NONE) {
-                    return resultDir;
+                if (resultDirection != RAIL_DIRECTION_NONE) {
+                    return resultDirection;
                 }
             }
         }
@@ -1123,20 +1127,20 @@ static u32 RailUnit_MoveOnLine(RailUnit *unit, u32 dir, s32 step) {
             if (RailLine_IsPointA(unit->handle, left, point)) {
                 RailPoint_CheckConnections(point, unit->handle);
                 nextLength = GetLineTileLengthWorldSpace(left, unit->tileWidth, unit->handle);
-                width = GetLerpedLineWidthByLineYPos(left, unit->side, nextLength, unit->handle);
-                resultDir = RailUnit_TryEnterLine(unit, left, dir, unit->side, -unit->front, nextLength, width);
-                if (resultDir != RAIL_DIR_NONE) {
-                    return resultDir;
+                width = GetLerpedLineWidthByLineYPosition(left, unit->side, nextLength, unit->handle);
+                resultDirection = RailUnit_TryEnterLine(unit, left, dir, unit->side, -unit->front, nextLength, width);
+                if (resultDirection != RAIL_DIRECTION_NONE) {
+                    return resultDirection;
                 }
             }
             if (RailLine_IsPointB(unit->handle, left, point)) {
                 RailPoint_CheckConnections(point, unit->handle);
                 nextLength = GetLineTileLengthWorldSpace(left, unit->tileWidth, unit->handle);
-                width = GetLerpedLineWidthByLineYPos(left, nextLength - unit->side, nextLength, unit->handle);
-                resultDir =
+                width = GetLerpedLineWidthByLineYPosition(left, nextLength - unit->side, nextLength, unit->handle);
+                resultDirection =
                     RailUnit_TryEnterLine(unit, left, dir, nextLength - unit->side, unit->front, nextLength, width);
-                if (resultDir != RAIL_DIR_NONE) {
-                    return resultDir;
+                if (resultDirection != RAIL_DIRECTION_NONE) {
+                    return resultDirection;
                 }
             }
         }
@@ -1144,14 +1148,14 @@ static u32 RailUnit_MoveOnLine(RailUnit *unit, u32 dir, s32 step) {
             return RailUnit_ClampSideToLineWidth(unit, line, length, dir);
         }
         unit->front += step;
-        return RAIL_DIR_NONE;
+        return RAIL_DIRECTION_NONE;
     } else if (dir == RailDirection_TurnRight(line->dir)) {
         // To the right of the line: at each whole tile, onto a line that leaves point A or point B in dir
         RailPoint *pointA;
         RailPoint *pointB;
         RailLine *next;
         s32 width;
-        u32 resultDir;
+        u32 resultDirection;
 
         RailUnit_ApplyLineStep(unit->disabled, unit, 0, step, dir);
         if (unit->side > 0 && unit->side % 16 == 0) {
@@ -1161,20 +1165,21 @@ static u32 RailUnit_MoveOnLine(RailUnit *unit, u32 dir, s32 step) {
                 if (RailLine_IsPointA(unit->handle, next, pointA)) {
                     RailPoint_CheckConnections(pointA, unit->handle);
                     nextLength = GetLineTileLengthWorldSpace(next, unit->tileWidth, unit->handle);
-                    width = GetLerpedLineWidthByLineYPos(next, unit->side, nextLength, unit->handle);
-                    resultDir = RailUnit_TryEnterLine(unit, next, dir, unit->side, -unit->front, nextLength, width);
-                    if (resultDir != RAIL_DIR_NONE) {
-                        return resultDir;
+                    width = GetLerpedLineWidthByLineYPosition(next, unit->side, nextLength, unit->handle);
+                    resultDirection =
+                        RailUnit_TryEnterLine(unit, next, dir, unit->side, -unit->front, nextLength, width);
+                    if (resultDirection != RAIL_DIRECTION_NONE) {
+                        return resultDirection;
                     }
                 }
                 if (RailLine_IsPointB(unit->handle, next, pointA)) {
                     RailPoint_CheckConnections(pointA, unit->handle);
                     nextLength = GetLineTileLengthWorldSpace(next, unit->tileWidth, unit->handle);
-                    width = GetLerpedLineWidthByLineYPos(next, nextLength - unit->side, nextLength, unit->handle);
-                    resultDir =
+                    width = GetLerpedLineWidthByLineYPosition(next, nextLength - unit->side, nextLength, unit->handle);
+                    resultDirection =
                         RailUnit_TryEnterLine(unit, next, dir, nextLength - unit->side, unit->front, nextLength, width);
-                    if (resultDir != RAIL_DIR_NONE) {
-                        return resultDir;
+                    if (resultDirection != RAIL_DIRECTION_NONE) {
+                        return resultDirection;
                     }
                 }
             }
@@ -1184,21 +1189,21 @@ static u32 RailUnit_MoveOnLine(RailUnit *unit, u32 dir, s32 step) {
                 if (RailLine_IsPointA(unit->handle, next, pointB)) {
                     RailPoint_CheckConnections(pointB, unit->handle);
                     nextLength = GetLineTileLengthWorldSpace(next, unit->tileWidth, unit->handle);
-                    width = GetLerpedLineWidthByLineYPos(next, unit->side, nextLength, unit->handle);
-                    resultDir =
+                    width = GetLerpedLineWidthByLineYPosition(next, unit->side, nextLength, unit->handle);
+                    resultDirection =
                         RailUnit_TryEnterLine(unit, next, dir, unit->side, length - unit->front, nextLength, width);
-                    if (resultDir != RAIL_DIR_NONE) {
-                        return resultDir;
+                    if (resultDirection != RAIL_DIRECTION_NONE) {
+                        return resultDirection;
                     }
                 }
                 if (RailLine_IsPointB(unit->handle, next, pointB)) {
                     RailPoint_CheckConnections(pointB, unit->handle);
                     nextLength = GetLineTileLengthWorldSpace(next, unit->tileWidth, unit->handle);
-                    width = GetLerpedLineWidthByLineYPos(next, nextLength - unit->side, nextLength, unit->handle);
-                    resultDir = RailUnit_TryEnterLine(unit, next, dir, nextLength - unit->side, -(length - unit->front),
-                                                      nextLength, width);
-                    if (resultDir != RAIL_DIR_NONE) {
-                        return resultDir;
+                    width = GetLerpedLineWidthByLineYPosition(next, nextLength - unit->side, nextLength, unit->handle);
+                    resultDirection = RailUnit_TryEnterLine(unit, next, dir, nextLength - unit->side,
+                                                            -(length - unit->front), nextLength, width);
+                    if (resultDirection != RAIL_DIRECTION_NONE) {
+                        return resultDirection;
                     }
                 }
             }
@@ -1213,7 +1218,7 @@ static u32 RailUnit_MoveOnLine(RailUnit *unit, u32 dir, s32 step) {
         RailLine *nextA;
         RailLine *nextB;
         s32 width;
-        u32 resultDir;
+        u32 resultDirection;
 
         RailUnit_ApplyLineStep(unit->disabled, unit, 0, -step, dir);
         if (unit->side < 0 && MATH_ABS(unit->side) % 16 == 0) {
@@ -1223,22 +1228,22 @@ static u32 RailUnit_MoveOnLine(RailUnit *unit, u32 dir, s32 step) {
                 if (RailLine_IsPointA(unit->handle, nextA, point)) {
                     RailPoint_CheckConnections(point, unit->handle);
                     nextLength = GetLineTileLengthWorldSpace(nextA, unit->tileWidth, unit->handle);
-                    width = GetLerpedLineWidthByLineYPos(nextA, MATH_ABS(unit->side), nextLength, unit->handle);
-                    resultDir =
+                    width = GetLerpedLineWidthByLineYPosition(nextA, MATH_ABS(unit->side), nextLength, unit->handle);
+                    resultDirection =
                         RailUnit_TryEnterLine(unit, nextA, dir, MATH_ABS(unit->side), unit->front, nextLength, width);
-                    if (resultDir != RAIL_DIR_NONE) {
-                        return resultDir;
+                    if (resultDirection != RAIL_DIRECTION_NONE) {
+                        return resultDirection;
                     }
                 }
                 if (RailLine_IsPointB(unit->handle, nextA, point)) {
                     RailPoint_CheckConnections(point, unit->handle);
                     nextLength = GetLineTileLengthWorldSpace(nextA, unit->tileWidth, unit->handle);
-                    width = GetLerpedLineWidthByLineYPos(nextA, nextLength - MATH_ABS(unit->side), nextLength,
-                                                         unit->handle);
-                    resultDir = RailUnit_TryEnterLine(unit, nextA, dir, nextLength - MATH_ABS(unit->side), -unit->front,
-                                                      nextLength, width);
-                    if (resultDir != RAIL_DIR_NONE) {
-                        return resultDir;
+                    width = GetLerpedLineWidthByLineYPosition(nextA, nextLength - MATH_ABS(unit->side), nextLength,
+                                                              unit->handle);
+                    resultDirection = RailUnit_TryEnterLine(unit, nextA, dir, nextLength - MATH_ABS(unit->side),
+                                                            -unit->front, nextLength, width);
+                    if (resultDirection != RAIL_DIRECTION_NONE) {
+                        return resultDirection;
                     }
                 }
             }
@@ -1248,22 +1253,22 @@ static u32 RailUnit_MoveOnLine(RailUnit *unit, u32 dir, s32 step) {
                 if (RailLine_IsPointA(unit->handle, nextB, point)) {
                     RailPoint_CheckConnections(point, unit->handle);
                     nextLength = GetLineTileLengthWorldSpace(nextB, unit->tileWidth, unit->handle);
-                    width = GetLerpedLineWidthByLineYPos(nextB, MATH_ABS(unit->side), nextLength, unit->handle);
-                    resultDir = RailUnit_TryEnterLine(unit, nextB, dir, MATH_ABS(unit->side), -(length - unit->front),
-                                                      nextLength, width);
-                    if (resultDir != RAIL_DIR_NONE) {
-                        return resultDir;
+                    width = GetLerpedLineWidthByLineYPosition(nextB, MATH_ABS(unit->side), nextLength, unit->handle);
+                    resultDirection = RailUnit_TryEnterLine(unit, nextB, dir, MATH_ABS(unit->side),
+                                                            -(length - unit->front), nextLength, width);
+                    if (resultDirection != RAIL_DIRECTION_NONE) {
+                        return resultDirection;
                     }
                 }
                 if (RailLine_IsPointB(unit->handle, nextB, point)) {
                     RailPoint_CheckConnections(point, unit->handle);
                     nextLength = GetLineTileLengthWorldSpace(nextB, unit->tileWidth, unit->handle);
-                    width = GetLerpedLineWidthByLineYPos(nextB, nextLength - MATH_ABS(unit->side), nextLength,
-                                                         unit->handle);
-                    resultDir = RailUnit_TryEnterLine(unit, nextB, dir, nextLength - MATH_ABS(unit->side),
-                                                      length - unit->front, nextLength, width);
-                    if (resultDir != RAIL_DIR_NONE) {
-                        return resultDir;
+                    width = GetLerpedLineWidthByLineYPosition(nextB, nextLength - MATH_ABS(unit->side), nextLength,
+                                                              unit->handle);
+                    resultDirection = RailUnit_TryEnterLine(unit, nextB, dir, nextLength - MATH_ABS(unit->side),
+                                                            length - unit->front, nextLength, width);
+                    if (resultDirection != RAIL_DIRECTION_NONE) {
+                        return resultDirection;
                     }
                 }
             }
@@ -1273,7 +1278,7 @@ static u32 RailUnit_MoveOnLine(RailUnit *unit, u32 dir, s32 step) {
         }
         return dir;
     }
-    return RAIL_DIR_NONE;
+    return RAIL_DIRECTION_NONE;
 }
 
 static void RailUnit_SetDataCore(RailUnit *unit, const RailDataHandle *data, FieldRailSystem *rail) {
@@ -1281,13 +1286,13 @@ static void RailUnit_SetDataCore(RailUnit *unit, const RailDataHandle *data, Fie
     unit->onLine = RAIL_COMPONENT_NONE;
     unit->tileWidth = data->tileWidth;
     unit->lastMoveSpeedIndex = RAIL_SPEED_1;
-    unit->direction = RAIL_DIR_NONE;
+    unit->direction = RAIL_DIRECTION_NONE;
     unit->movePending = 0;
     unit->rail = rail;
     unit->component.point = NULL;
     unit->front = 0;
     unit->side = 0;
-    unit->dir = RAIL_DIR_NONE;
+    unit->dir = RAIL_DIRECTION_NONE;
     unit->disabled = &rail->disabledLines;
     unit->nextCached = 0;
     unit->positionInitialized = 0;
@@ -1318,12 +1323,12 @@ static RailCamera *GetRailCameraByHandlerImpl(RailUnit *unit) {
     return (RailCamera *)&DEFAULT_RAIL_CAMERA;
 }
 
-static void RailUnit_GetSpotPos(RailUnit *unit, VecFx32 *pos) {
+static void RailUnit_GetSpotPosition(RailUnit *unit, VecFx32 *pos) {
     if (unit->onLine == RAIL_COMPONENT_POINT) {
         *pos = unit->component.point->pos;
     } else if (unit->onLine == RAIL_COMPONENT_LINE) {
         RailCurve *curve = GetRailCurve(unit->handle, unit->component.line->curveId);
-        RailToWorldFunc func = GetHandler1CurveFunc(unit->handle, curve->handlerId);
+        RailToWorldFunction func = GetHandler1CurveFunction(unit->handle, curve->handlerId);
 
         if (func != NULL) {
             func(unit, pos);
@@ -1351,7 +1356,7 @@ static s32 GetLineTileLengthWorldSpace(const RailLine *line, fx32 tileWidth, con
     return line->length << 4;
 }
 
-static s32 GetLerpedLineWidthByLineYPos(const RailLine *line, s32 y, s32 length, const RailDataHandle *data) {
+static s32 GetLerpedLineWidthByLineYPosition(const RailLine *line, s32 y, s32 length, const RailDataHandle *data) {
     RailPoint *pointA = &data->points[line->pointA];
     RailPoint *pointB = &data->points[line->pointB];
     s32 widthA;
@@ -1388,7 +1393,7 @@ static s32 GetLerpedLineWidthByLineYPos(const RailLine *line, s32 y, s32 length,
 
 // Refreshes the width, clamps the lateral position and preserves the requested direction.
 static u32 RailUnit_ClampSideToLineWidth(RailUnit *unit, RailLine *line, s32 length, u32 dir) {
-    s32 width = GetLerpedLineWidthByLineYPos(line, unit->front, length, unit->handle);
+    s32 width = GetLerpedLineWidthByLineYPosition(line, unit->front, length, unit->handle);
     s32 side = unit->side;
 
     unit->width = width;
@@ -1405,20 +1410,20 @@ static u32 RailUnit_ClampSideToLineWidth(RailUnit *unit, RailLine *line, s32 len
 static BOOL FieldRailSystem_ProbeStep(FieldRailSystem *rail, RailPosition *pos, u32 dir, s32 extra, VecFx32 *out) {
     s32 i;
 
-    RailUnit_SetRailPos(rail->playerUnit, pos);
+    RailUnit_SetRailPosition(rail->playerUnit, pos);
     RailUnit_RequestMove(rail->playerUnit, RAIL_SPEED_16, dir);
     RailUnit_UpdateMove(rail->playerUnit);
     RailUnit_RequestMove(rail->playerUnit, RAIL_SPEED_1, dir);
     for (i = 0; i < 16; i++) {
         if (extra == i) {
-            RailUnit_GetCalcPos(rail->playerUnit, out);
+            RailUnit_GetCalculationPosition(rail->playerUnit, out);
         }
         RailUnit_UpdateMove(rail->playerUnit);
     }
     if (GFL_STD_MemCmp(pos, &rail->playerUnit->railPos, sizeof(RailPosition)) == 0) {
         return FALSE;
     }
-    return RailUnit_IsRailPosInBounds(rail->playerUnit, &rail->playerUnit->railPos);
+    return RailUnit_IsRailPositionInBounds(rail->playerUnit, &rail->playerUnit->railPos);
 }
 
 static u32 RailDirection_GetOpposite(u32 dir) {
@@ -1432,7 +1437,7 @@ static u32 RailDirection_GetOpposite(u32 dir) {
     case RAIL_DIR_RIGHT:
         return RAIL_DIR_LEFT;
     }
-    return RAIL_DIR_NONE;
+    return RAIL_DIRECTION_NONE;
 }
 
 static u32 RailDirection_TurnRight(u32 dir) {
@@ -1446,7 +1451,7 @@ static u32 RailDirection_TurnRight(u32 dir) {
     case RAIL_DIR_RIGHT:
         return RAIL_DIR_DOWN;
     }
-    return RAIL_DIR_NONE;
+    return RAIL_DIRECTION_NONE;
 }
 
 static u32 RailDirection_TurnLeft(u32 dir) {
@@ -1460,7 +1465,7 @@ static u32 RailDirection_TurnLeft(u32 dir) {
     case RAIL_DIR_RIGHT:
         return RAIL_DIR_UP;
     }
-    return RAIL_DIR_NONE;
+    return RAIL_DIRECTION_NONE;
 }
 
 static void RailDisabledLines_Clear(RailDisabledLines *disabled) {
@@ -1527,13 +1532,13 @@ static RailLine *GetRailLineIfEnabled(RailDisabledLines *disabled, const RailDat
 // Applies rail-space deltas, limiting movement at disabled-line junctions.
 static void RailUnit_ApplyLineStep(RailDisabledLines *disabled, RailUnit *unit, s32 frontStep, s32 sideStep, u32 dir) {
     s32 nextWidth;
-    s32 curWidth;
+    s32 currentWidth;
 
     if (RailDisabledLines_ContainsLine(disabled, unit->component.line, unit->handle)) {
         RailPoint *point = GetRailPoint(unit->handle, unit->component.line->pointA);
         RailLine *next = GetLineContinueInDirection(point, dir, unit->handle, disabled, FALSE);
 
-        SetupLineWidthForLineChange(unit->handle, unit->component.line, &nextWidth, &curWidth, disabled,
+        SetupLineWidthForLineChange(unit->handle, unit->component.line, &nextWidth, &currentWidth, disabled,
                                     unit->tileWidth);
         unit->front += frontStep;
         unit->side += sideStep;
@@ -1543,11 +1548,11 @@ static void RailUnit_ApplyLineStep(RailDisabledLines *disabled, RailUnit *unit, 
         if (next == NULL) {
             s32 side = unit->side;
 
-            if (MATH_ABS(side) > curWidth) {
+            if (MATH_ABS(side) > currentWidth) {
                 if (side > 0) {
-                    unit->side = curWidth;
+                    unit->side = currentWidth;
                 } else {
-                    unit->side = -curWidth;
+                    unit->side = -currentWidth;
                 }
             }
         }
@@ -1561,11 +1566,11 @@ static void RailUnit_ApplyLineStep(RailDisabledLines *disabled, RailUnit *unit, 
 static BOOL RailDisabledLines_AllowsPosition(RailDisabledLines *disabled, RailLine *line, s32 front, s32 side,
                                              const RailDataHandle *data, fx32 tileWidth) {
     s32 nextWidth;
-    s32 curWidth;
+    s32 currentWidth;
 
     if (RailDisabledLines_ContainsLine(disabled, line, data)) {
-        SetupLineWidthForLineChange(data, line, &nextWidth, &curWidth, disabled, tileWidth);
-        if (front <= nextWidth && MATH_ABS(side) <= curWidth) {
+        SetupLineWidthForLineChange(data, line, &nextWidth, &currentWidth, disabled, tileWidth);
+        if (front <= nextWidth && MATH_ABS(side) <= currentWidth) {
             return TRUE;
         }
         return FALSE;
@@ -1581,32 +1586,32 @@ static u32 RailPoint_GetLineDirection(RailPoint *point, RailLine *line, const Ra
             return point->dirs[i];
         }
     }
-    return RAIL_DIR_NONE;
+    return RAIL_DIRECTION_NONE;
 }
 
 static BOOL RailLine_CheckEndpointDirections(RailLine *line, const RailDataHandle *data) {
     RailPoint *pointA;
     RailPoint *pointB;
-    u32 dirA;
-    u32 dirB;
+    u32 directionA;
+    u32 directionB;
 
     if (line->pointA == RAIL_ID_NONE || line->pointB == RAIL_ID_NONE) {
         return FALSE;
     }
     pointA = GetRailPoint(data, line->pointA);
     pointB = GetRailPoint(data, line->pointB);
-    dirA = RailPoint_GetLineDirection(pointA, line, data);
-    if (dirA == RAIL_DIR_NONE) {
+    directionA = RailPoint_GetLineDirection(pointA, line, data);
+    if (directionA == RAIL_DIRECTION_NONE) {
         return FALSE;
     }
-    if (dirA != line->dir) {
+    if (directionA != line->dir) {
         return FALSE;
     }
-    dirB = RailPoint_GetLineDirection(pointB, line, data);
-    if (dirB == RAIL_DIR_NONE) {
+    directionB = RailPoint_GetLineDirection(pointB, line, data);
+    if (directionB == RAIL_DIRECTION_NONE) {
         return FALSE;
     }
-    if (dirB == RailDirection_GetOpposite(line->dir)) {
+    if (directionB == RailDirection_GetOpposite(line->dir)) {
         return TRUE;
     }
     return FALSE;
@@ -1616,7 +1621,7 @@ static BOOL RailPoint_CheckConnections(RailPoint *point, const RailDataHandle *d
     s32 i;
 
     for (i = 0; i < RAIL_POINT_LINE_MAX; i++) {
-        if ((point->dirs[i] == RAIL_DIR_NONE) != (point->lineIds[i] == RAIL_ID_NONE)) {
+        if ((point->dirs[i] == RAIL_DIRECTION_NONE) != (point->lineIds[i] == RAIL_ID_NONE)) {
             return FALSE;
         }
         if (point->lineIds[i] != RAIL_ID_NONE) {
@@ -1628,7 +1633,7 @@ static BOOL RailPoint_CheckConnections(RailPoint *point, const RailDataHandle *d
             if (pointA != point && pointB != point) {
                 return FALSE;
             }
-            if (point->dirs[i] != RAIL_DIR_NONE) {
+            if (point->dirs[i] != RAIL_DIRECTION_NONE) {
                 for (j = i + 1; j < 4; j++) {
                     if (point->dirs[i] == RailDirection_GetOpposite(point->dirs[j]) &&
                         line->dir != GetRailLine(data, point->lineIds[j])->dir) {
@@ -1641,12 +1646,12 @@ static BOOL RailPoint_CheckConnections(RailPoint *point, const RailDataHandle *d
     return TRUE;
 }
 
-static void FieldRailSystem_DebugPrintPos(const char *prefix, VecFx32 *pos, const char *suffix) {
+static void FieldRailSystem_DebugPrintPosition(const char *prefix, VecFx32 *pos, const char *suffix) {
 }
 
 static void RailPoint_DebugPrint(const char *prefix, RailPoint *point, const char *suffix) {
     if (point != NULL) {
-        FieldRailSystem_DebugPrintPos(prefix, &point->pos, suffix);
+        FieldRailSystem_DebugPrintPosition(prefix, &point->pos, suffix);
     }
 }
 

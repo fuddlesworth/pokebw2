@@ -46,7 +46,7 @@ static const BillboardActorAnimStep RIPPLE_ANIM_SPREAD[] = {
 
 static const BillboardActorAnimStep *RIPPLE_ANIMS[] = { RIPPLE_ANIM_SPREAD };
 
-void *FldeffRipple_Create(FieldEffects *effects, HeapID heapId) {
+void *FieldEffectRipple_Create(FieldEffects *effects, HeapID heapId) {
     FieldEffectRipple *ripple = GFL_HeapAllocate(heapId, sizeof(FieldEffectRipple), TRUE, "fldeff_ripple.c", 88);
 
     ripple->effects = effects;
@@ -55,7 +55,7 @@ void *FldeffRipple_Create(FieldEffects *effects, HeapID heapId) {
     return ripple;
 }
 
-void FldeffRipple_Delete(FieldEffects *effects, void *data) {
+void FieldEffectRipple_Delete(FieldEffects *effects, void *data) {
     FieldEffectRipple_FreeMaterial(data);
     GFL_HeapFree(data);
 }
@@ -79,17 +79,17 @@ static void FieldEffectRipple_FreeMaterial(FieldEffectRipple *ripple) {
 }
 
 // Start a ripple at the actor's feet, further back if big, and at its first tile if atInit
-void FldeffRipple_Start(FieldEffects *effects, FieldActor *actor, u32 big, u32 atInit) {
+void FieldEffectRipple_Start(FieldEffects *effects, FieldActor *actor, u32 big, u32 atInit) {
     VecFx32 pos;
     RippleTaskParams params;
     GridPos gpos;
 
     if (atInit) {
-        GetActorInitGPos(actor, &gpos);
+        GetActorInitGPosition(actor, &gpos);
         ConvGXZToVector(gpos.x, gpos.z, &pos);
         // BUG: The initial-position path leaves the ripple height uninitialized.
 #ifdef BUGFIX
-        pos.y = GetActorPosY(actor);
+        pos.y = GetActorPositionY(actor);
 #endif
     } else {
         CopyActorWPos(actor, &pos);
@@ -101,7 +101,7 @@ void FldeffRipple_Start(FieldEffects *effects, FieldActor *actor, u32 big, u32 a
         pos.y -= FX32_CONST(14);
         pos.z -= FX32_CONST(10);
     }
-    params.ripple = FieldEffects_GetHandleData(effects, FLDEFF_RIPPLE);
+    params.ripple = FieldEffects_GetHandleData(effects, FIELD_EFFECT_RIPPLE);
     params.pos = pos;
     FieldEffects_TCBCreate(effects, &RIPPLE_TASK_VTABLE, NULL, 0, &params, 0);
 }
@@ -114,7 +114,7 @@ static void RippleTask_Init(FieldEffectTask *task, void *work) {
     u16 actorIndex;
 
     rippleTask->ripple = params->ripple;
-    FieldEffects_SetObjectPos(task, &params->pos);
+    FieldEffects_SetObjectPosition(task, &params->pos);
     billboardActor = rippleTask->ripple->billboardActor;
     request.texMat = rippleTask->ripple->matIndex;
     request.scaleX = FX32_CONST(1);

@@ -1385,25 +1385,25 @@ static void PokedexDetailForm_PrintName(PokedexDetailFormParam *param, PokedexDe
         {
             WordSet *wordSet = GFL_WordSetSystemCreateDefault(param->heapId);
             StrBuf *template = wk->strbufs[STRBUF_FORM_COUNT];
-            StrBuf *strbuf = GFL_StrBufCreate(8, param->heapId);
+            StrBuf *stringBuffer = GFL_StrBufCreate(8, param->heapId);
 
             WordSetNumber(wordSet, 0, wk->nameCount, 2, 1, TRUE);
-            GFL_WordSetFormatStrbuf(wordSet, strbuf, template);
-            PrintQueue_PrintColor(wk->printQueues[WINDOW_COUNTS], bitmap, 0, 1, strbuf, wk->font,
+            GFL_WordSetFormatStrbuf(wordSet, stringBuffer, template);
+            PrintQueue_PrintColor(wk->printQueues[WINDOW_COUNTS], bitmap, 0, 1, stringBuffer, wk->font,
                                   PRINT_COLOR(15, 2, 0));
-            GFL_StrBufFree(strbuf);
+            GFL_StrBufFree(stringBuffer);
             GFL_WordSetSystemFree(wordSet);
         }
         {
             WordSet *wordSet = GFL_WordSetSystemCreateDefault(param->heapId);
             StrBuf *template = wk->strbufs[STRBUF_RARE_COUNT];
-            StrBuf *strbuf = GFL_StrBufCreate(8, param->heapId);
+            StrBuf *stringBuffer = GFL_StrBufCreate(8, param->heapId);
 
             WordSetNumber(wordSet, 0, wk->rareCount, 2, 1, TRUE);
-            GFL_WordSetFormatStrbuf(wordSet, strbuf, template);
-            PrintQueue_PrintColor(wk->printQueues[WINDOW_COUNTS], bitmap, 0, 17, strbuf, wk->font,
+            GFL_WordSetFormatStrbuf(wordSet, stringBuffer, template);
+            PrintQueue_PrintColor(wk->printQueues[WINDOW_COUNTS], bitmap, 0, 17, stringBuffer, wk->font,
                                   PRINT_COLOR(15, 2, 0));
-            GFL_StrBufFree(strbuf);
+            GFL_StrBufFree(stringBuffer);
             GFL_WordSetSystemFree(wordSet);
         }
         wk->flushPending[WINDOW_COUNTS] = TRUE;

@@ -9,7 +9,7 @@
 
 #define HOLLOW_COUNT 15
 
-BOOL Scrcmd_HollowRival_HollowRivalSetValue(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_HollowRival_HollowRivalSetValue(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env));
     u16 index = VM_Read16(vm);
     u16 value = VM_Read16(vm);
@@ -18,7 +18,7 @@ BOOL Scrcmd_HollowRival_HollowRivalSetValue(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_HollowRival_HollowRivalGetValue(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_HollowRival_HollowRivalGetValue(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env));
     u16 index = VM_Read16(vm);
     u16 *result = ScriptReadVar(vm, env);
@@ -27,7 +27,7 @@ BOOL Scrcmd_HollowRival_HollowRivalGetValue(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_HollowRival_HollowRivalSetFlag(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_HollowRival_HollowRivalSetFlag(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env));
     u16 index = VM_Read16(vm);
 
@@ -35,7 +35,7 @@ BOOL Scrcmd_HollowRival_HollowRivalSetFlag(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_HollowRival_HollowRivalCheckCount(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_HollowRival_HollowRivalCheckCount(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env));
     u16 *result = ScriptReadVar(vm, env);
     HollowRivalSave *block;
@@ -54,7 +54,7 @@ BOOL Scrcmd_HollowRival_HollowRivalCheckCount(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_HollowRival_HollowRivalGetCounter(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_HollowRival_HollowRivalGetCounter(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env));
     u16 *result = ScriptReadVar(vm, env);
 
@@ -62,7 +62,7 @@ BOOL Scrcmd_HollowRival_HollowRivalGetCounter(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_HollowRival_HollowRivalSetMet(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_HollowRival_HollowRivalSetMet(VM *vm, FieldScriptEnv *env) {
     HollowRivalSave *block =
         getHollow_RivalBlk(GameData_GetSaveControl(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env))));
 
@@ -71,7 +71,7 @@ BOOL Scrcmd_HollowRival_HollowRivalSetMet(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_HollowRival_HollowRivalSetSpecies(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_HollowRival_HollowRivalSetSpecies(VM *vm, FieldScriptEnv *env) {
     HollowRivalSave *block =
         getHollow_RivalBlk(GameData_GetSaveControl(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env))));
     u16 value = ScriptReadAny(vm, env);

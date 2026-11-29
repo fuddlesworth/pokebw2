@@ -64,7 +64,7 @@ typedef struct {
     Font *font;
     MsgData *msgData;
     u8 langId;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     PrintStream *printStream;
     TCBExManager *tcbManager;
     BmpWin *window;
@@ -301,7 +301,7 @@ static void DeleteSave_InitMessage(DeleteSaveWork *wk) {
     GFL_MsgDataSetDefaultLangID(0);
     wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_DELETE_SAVE, HEAPID_SAVEDATA_DELETE);
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, HEAPID_SAVEDATA_DELETE);
-    wk->strbuf = GFL_StrBufCreate(1024, HEAPID_SAVEDATA_DELETE);
+    wk->stringBuffer = GFL_StrBufCreate(1024, HEAPID_SAVEDATA_DELETE);
     wk->tcbManager = GFL_TCBExMgrCreate(HEAPID_SAVEDATA_DELETE, HEAPID_SAVEDATA_DELETE, 1, 4);
     wk->keyCursor = KeyCursor_Create(15, TRUE, FALSE, HEAPID_SAVEDATA_DELETE);
 }
@@ -309,7 +309,7 @@ static void DeleteSave_InitMessage(DeleteSaveWork *wk) {
 static void DeleteSave_FreeMessage(DeleteSaveWork *wk) {
     KeyCursor_Free(wk->keyCursor);
     GFL_TCBExMgrFree(wk->tcbManager);
-    GFL_StrBufFree(wk->strbuf);
+    GFL_StrBufFree(wk->stringBuffer);
     GFL_FontFree(wk->font);
     GFL_MsgDataFree(wk->msgData);
     GFL_MsgDataSetDefaultLangID(wk->langId);
@@ -341,11 +341,11 @@ static void DeleteSave_RemoveVBlankTask(DeleteSaveWork *wk) {
 }
 
 static void DeleteSave_Print(DeleteSaveWork *wk, u32 messageId) {
-    GFL_MsgDataLoadStrbuf(wk->msgData, messageId, wk->strbuf);
+    GFL_MsgDataLoadStrbuf(wk->msgData, messageId, wk->stringBuffer);
     GFL_BitmapFill(BmpWin_GetBitmap(wk->window), 15);
     BmpWin_DrawFrame(wk->window, WINFRAME_TRANSFER_NONE, 1, 14);
-    wk->printStream = PrintStream_Create(wk->window, 0, 0, wk->strbuf, wk->font, TextSpeed_GetWait(0), wk->tcbManager,
-                                         10, HEAPID_SAVEDATA_DELETE, 15);
+    wk->printStream = PrintStream_Create(wk->window, 0, 0, wk->stringBuffer, wk->font, TextSpeed_GetWait(0),
+                                         wk->tcbManager, 10, HEAPID_SAVEDATA_DELETE, 15);
     wk->continued = FALSE;
     BmpWin_Transfer(wk->window);
 }

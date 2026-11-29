@@ -403,7 +403,7 @@ void SurveyTextWork_Init(SurveyTextWork *work, GameSystem *gsys) {
     work->gameSystem = gsys;
     work->gameData = GSYS_GetGameData(gsys);
     work->field = field;
-    work->msgBGSys = Field_GetMsgBGSys(field);
+    work->messageBGSystem = Field_GetMsgBGSys(field);
 }
 
 void getSurveyText(SurveyTextWork *work) {
@@ -437,7 +437,7 @@ void SurveyTextWork_CreateWindow(SurveyTextWork *work) {
         height = 8;
         break;
     }
-    work->window = FieldMsgBG_CreateMoneyWin(work->msgBGSys, work->message, position, position, width, height);
+    work->window = FieldMsgBG_CreateMoneyWin(work->messageBGSystem, work->message, position, position, width, height);
 }
 
 void SurveyTextWork_DeleteWindow(SurveyTextWork *work) {

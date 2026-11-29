@@ -7,11 +7,11 @@
 #include "types.h"
 #include "struct_decls.h"
 
-BOOL Scrcmd_HiddenHollow_HiddenHollowGetParam(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_HiddenHollow_HiddenHollowReset(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_HiddenHollow_HiddenHollowCallWarpIn(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_HiddenHollow_HiddenHollowCallWarpOut(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_HiddenHollow_HiddenHollowSet(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_HiddenHollow_HiddenHollowCreateEvents(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_HiddenHollow_HiddenHollowGetParam(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_HiddenHollow_HiddenHollowReset(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_HiddenHollow_HiddenHollowCallWarpIn(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_HiddenHollow_HiddenHollowCallWarpOut(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_HiddenHollow_HiddenHollowSet(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_HiddenHollow_HiddenHollowCreateEvents(VM *vm, FieldScriptEnv *env);
 
 #endif // POKEBW2_FIELD_SCRIPT_SCRIPT_COMMAND_HIDDEN_HOLLOW_H

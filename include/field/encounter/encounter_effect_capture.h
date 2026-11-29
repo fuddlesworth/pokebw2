@@ -12,7 +12,7 @@
 // grid of cells: it captures the 3D screen to VRAM bank D, maps the bank as a texture, then chains the effect's event.
 // The file's name is a guess, since the overlay has no strings
 
-// The event's data, which the effects' render functions get back from EncEff_GetEventData
+// The event's data, which the effects' render functions get back from EncounterEffect_GetEventData
 struct EncEffCaptureWork {
     // How many times the screen has flashed white
     s32 flashes;
@@ -32,9 +32,9 @@ struct EncEffCaptureWork {
 };
 
 // The event of an effect without the flashes: init makes the effect's event, and render draws it. The event with two
-// white flashes first, EncEffCapture_CreateFlashEvent, and the draw function, EncEffCapture_Draw, are declared in
-// field/encounter_effect.h
-GameEvent *EncEffCapture_CreateEvent(GameSystem *gsys, const VecFx32 *pos, GameEvent *(*init)(GameSystem *gsys),
-                                     void (*render)(EncEffGrid *grid));
+// white flashes first, EncounterEffectCapture_CreateFlashEvent, and the draw function, EncounterEffectCapture_Draw, are
+// declared in field/encounter_effect.h
+GameEvent *EncounterEffectCapture_CreateEvent(GameSystem *gsys, const VecFx32 *pos,
+                                              GameEvent *(*init)(GameSystem *gsys), void (*render)(EncEffGrid *grid));
 
 #endif // POKEBW2_FIELD_ENCOUNTER_ENCOUNTER_EFFECT_CAPTURE_H

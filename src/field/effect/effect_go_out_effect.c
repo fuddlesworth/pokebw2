@@ -128,7 +128,7 @@ void FieldLensFlare_Update(FieldLensFlare *lensFlare, FieldCamera *camera) {
             lensFlare->requested = FALSE;
             break;
         }
-        FieldLensFlare_CalcPos(lensFlare, FieldCamera_GetG3DCamera(camera));
+        FieldLensFlare_CalculationPosition(lensFlare, FieldCamera_GetG3DCamera(camera));
         FieldExpObj_StepAllAnimations(lensFlare->expObjSys);
     }
 }
@@ -156,7 +156,7 @@ void FieldLensFlare_Cancel(FieldLensFlare *lensFlare) {
     }
 }
 
-void FieldLensFlare_DecideForZoneTransit(FieldLensFlare *lensFlare, u16 zoneId, u16 prevZoneId, u32 fog) {
+void FieldLensFlare_DecideForZoneTransit(FieldLensFlare *lensFlare, u16 zoneId, u16 previousZoneId, u32 fog) {
     BOOL useEntry;
     BOOL applicable;
     u32 weather;
@@ -178,14 +178,14 @@ void FieldLensFlare_DecideForZoneTransit(FieldLensFlare *lensFlare, u16 zoneId, 
     if (!applicable) {
         useEntry = FALSE;
     }
-    index = FieldLensFlareData_GetIdxForZoneTransit(lensFlare->ownedData, zoneId, prevZoneId);
+    index = FieldLensFlareData_GetIdxForZoneTransit(lensFlare->ownedData, zoneId, previousZoneId);
     if (useEntry == FALSE) {
         index = FieldLensFlareData_BytesToEntryCount(lensFlare->ownedData);
     }
     GameData_SetLensFlareEntryIdx(lensFlare->gameData, index);
 }
 
-void FieldLensFlare_CalcPos(FieldLensFlare *lensFlare, G3DCamera *camera) {
+void FieldLensFlare_CalculationPosition(FieldLensFlare *lensFlare, G3DCamera *camera) {
     VecFx32 position;
     VecFx32 up;
     VecFx32 target;
@@ -215,7 +215,7 @@ void FieldLensFlare_Load(FieldExpObjSystem *expObjSys, FieldLensFlareData *data,
 
     resourceCount = 0;
     for (index = 0; index < 5; index++) {
-        resourceId = FieldLensFlareData_GetResDatID(data, effectId, index);
+        resourceId = FieldLensFlareData_GetResourceDataID(data, effectId, index);
         if (resourceId != LENS_FLARE_RESOURCE_NONE) {
             resources[resourceCount].arcId = ARCID_FIELD_GOOUT_EFFECT;
             resources[resourceCount].fileId = resourceId;

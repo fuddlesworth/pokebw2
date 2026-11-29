@@ -21,11 +21,11 @@ typedef struct {
 typedef struct {
     CellActorUnit *unit;
     CellActorRenderer *renderer;
-} BeaconDetailClAct;
+} BeaconDetailCellActor;
 
 struct BeaconDetailGraphic {
     BeaconDetailBG bg;
-    BeaconDetailClAct clact;
+    BeaconDetailCellActor clact;
     TCB *vblankTask;
 };
 
@@ -41,14 +41,14 @@ static void BeaconDetailBG_Init(BeaconDetailBG *bg, HeapID heapId);
 static void BeaconDetailBG_Free(BeaconDetailBG *bg);
 static void BeaconDetailBG_Update(BeaconDetailBG *bg);
 static void BeaconDetailBG_VBlank(BeaconDetailBG *bg);
-static void BeaconDetailClAct_Init(BeaconDetailClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void BeaconDetailClAct_Free(BeaconDetailClAct *clact);
-static void BeaconDetailClAct_Update(BeaconDetailClAct *clact);
-static void BeaconDetailClAct_VBlank(BeaconDetailClAct *clact);
-static CellActorUnit *BeaconDetailClAct_GetUnit(BeaconDetailClAct *clact);
+static void BeaconDetailCellActor_Init(BeaconDetailCellActor *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void BeaconDetailCellActor_Free(BeaconDetailCellActor *clact);
+static void BeaconDetailCellActor_Update(BeaconDetailCellActor *clact);
+static void BeaconDetailCellActor_VBlank(BeaconDetailCellActor *clact);
+static CellActorUnit *BeaconDetailCellActor_GetUnit(BeaconDetailCellActor *clact);
 
 static const BGSysLCDConfig sBeaconDetailLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_5, GX_BGMODE_0, GX_BG0_AS_2D };
-static const ClActSysSetup sBeaconDetailClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
+static const ClActSysSetup sBeaconDetailCellActorSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
 
 static const BGSysVRAMConfig sBeaconDetailVRAMConfig = {
     GX_VRAM_A | GX_VRAM_D, GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,       GX_VRAM_SUB_BGEXTPLTT_NONE,
@@ -117,14 +117,14 @@ BeaconDetailGraphic *BeaconDetailGraphic_Create(u32 layout, HeapID heapId) {
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     BeaconDetailBG_Init(&graphic->bg, heapId);
-    BeaconDetailClAct_Init(&graphic->clact, &sBeaconDetailVRAMConfig, heapId);
+    BeaconDetailCellActor_Init(&graphic->clact, &sBeaconDetailVRAMConfig, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(BeaconDetailGraphic_VBlank, graphic, 0);
     return graphic;
 }
 
 void BeaconDetailGraphic_Free(BeaconDetailGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
-    BeaconDetailClAct_Free(&graphic->clact);
+    BeaconDetailCellActor_Free(&graphic->clact);
     BeaconDetailBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -136,19 +136,19 @@ void BeaconDetailGraphic_Free(BeaconDetailGraphic *graphic) {
 }
 
 void BeaconDetailGraphic_Update(BeaconDetailGraphic *graphic) {
-    BeaconDetailClAct_Update(&graphic->clact);
+    BeaconDetailCellActor_Update(&graphic->clact);
     BeaconDetailBG_Update(&graphic->bg);
 }
 
-CellActorUnit *BeaconDetailGraphic_GetClActUnit(BeaconDetailGraphic *graphic) {
-    return BeaconDetailClAct_GetUnit(&graphic->clact);
+CellActorUnit *BeaconDetailGraphic_GetCellActorUnit(BeaconDetailGraphic *graphic) {
+    return BeaconDetailCellActor_GetUnit(&graphic->clact);
 }
 
 static void BeaconDetailGraphic_VBlank(TCB *tcb, void *data) {
     BeaconDetailGraphic *graphic = data;
 
     BeaconDetailBG_VBlank(&graphic->bg);
-    BeaconDetailClAct_VBlank(&graphic->clact);
+    BeaconDetailCellActor_VBlank(&graphic->clact);
 }
 
 static void BeaconDetailBG_Init(BeaconDetailBG *bg, HeapID heapId) {
@@ -185,9 +185,9 @@ static void BeaconDetailBG_VBlank(BeaconDetailBG *bg) {
 
 // The unit draws through a renderer of its own, whose sub screen's surface is the default one's: the screens'
 // actors are positioned on a surface
-static void BeaconDetailClAct_Init(BeaconDetailClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(BeaconDetailClAct));
-    ClActSys_Create(&sBeaconDetailClActSetup, vramConfig, heapId);
+static void BeaconDetailCellActor_Init(BeaconDetailCellActor *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+    MI_CpuFill8(clact, 0, sizeof(BeaconDetailCellActor));
+    ClActSys_Create(&sBeaconDetailCellActorSetup, vramConfig, heapId);
     clact->unit = ClActUnit_Create(128, 0, heapId);
     {
         ClActSurfaceSetup surfaces[] = {
@@ -203,21 +203,21 @@ static void BeaconDetailClAct_Init(BeaconDetailClAct *clact, const BGSysVRAMConf
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void BeaconDetailClAct_Free(BeaconDetailClAct *clact) {
+static void BeaconDetailCellActor_Free(BeaconDetailCellActor *clact) {
     ClActRenderer_Delete(clact->renderer);
     ClActUnit_Delete(clact->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(BeaconDetailClAct));
+    MI_CpuFill8(clact, 0, sizeof(BeaconDetailCellActor));
 }
 
-static void BeaconDetailClAct_Update(BeaconDetailClAct *clact) {
+static void BeaconDetailCellActor_Update(BeaconDetailCellActor *clact) {
     ClActSys_Draw();
 }
 
-static void BeaconDetailClAct_VBlank(BeaconDetailClAct *clact) {
+static void BeaconDetailCellActor_VBlank(BeaconDetailCellActor *clact) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *BeaconDetailClAct_GetUnit(BeaconDetailClAct *clact) {
+static CellActorUnit *BeaconDetailCellActor_GetUnit(BeaconDetailCellActor *clact) {
     return clact->unit;
 }

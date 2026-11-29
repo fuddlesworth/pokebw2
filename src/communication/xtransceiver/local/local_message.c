@@ -53,7 +53,7 @@ struct LocalTvtMessage {
     KeyCursor *cursor;
     AppPrintsysCommon printCommon;
     u16 heapId;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     WordSet *wordSet;
     PrintQueue *queue;
     BmpWin *talkWindow;
@@ -72,8 +72,8 @@ struct LocalTvtMessage {
     BOOL talkEndAllowed;
 };
 
-static void LocalTvtMessage_GetPrintPosition(LocalTvtMessage *message, BmpWin *window, const StrBuf *strbuf, s16 *x,
-                                             s16 *y);
+static void LocalTvtMessage_GetPrintPosition(LocalTvtMessage *message, BmpWin *window, const StrBuf *stringBuffer,
+                                             s16 *x, s16 *y);
 static void LocalTvtMessage_UpdateTalk(LocalTvtMessage *message);
 static void LocalTvtMessage_UpdateTalkKeyWait(LocalTvtMessage *message);
 
@@ -111,7 +111,7 @@ LocalTvtMessage *LocalTvtMessage_Create(HeapID heapId) {
     message->tcbManager = GFL_TCBExMgrCreate(message->heapId, message->heapId, 3, 0x100);
     message->stream = NULL;
     message->talkWindow = NULL;
-    message->strbuf = GFL_StrBufCreate(0x400, message->heapId);
+    message->stringBuffer = GFL_StrBufCreate(0x400, message->heapId);
     message->wordSet = GFL_WordSetSystemCreateDefault(message->heapId);
     message->queue = PrintQueue_CreateDefault(message->heapId);
     message->cursor = KeyCursor_CreateEx(15, TRUE, TRUE, message->heapId, sLocalTvtKeyCursor);
@@ -132,7 +132,7 @@ void LocalTvtMessage_Free(LocalTvtMessage *message) {
     KeyCursor_Free(message->cursor);
     PrintQueue_Free(message->queue);
     GFL_WordSetSystemFree(message->wordSet);
-    GFL_StrBufFree(message->strbuf);
+    GFL_StrBufFree(message->stringBuffer);
     GFL_TCBExMgrFree(message->tcbManager);
     GFL_FontFree(message->smallFont);
     GFL_FontFree(message->font);
@@ -190,13 +190,13 @@ void LocalTvtMessage_SetPosition(LocalTvtMessage *message, s16 x, s16 y, u32 ali
 }
 
 void LocalTvtMessage_PrintMsg(LocalTvtMessage *message, BmpWin *window, MsgData *msgData, u32 messageId) {
-    StrBuf *strbuf = GFL_MsgDataLoadStrbufNew(msgData, messageId);
+    StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(msgData, messageId);
 
-    LocalTvtMessage_Print(message, window, strbuf);
-    GFL_StrBufFree(strbuf);
+    LocalTvtMessage_Print(message, window, stringBuffer);
+    GFL_StrBufFree(stringBuffer);
 }
 
-void LocalTvtMessage_Print(LocalTvtMessage *message, BmpWin *window, const StrBuf *strbuf) {
+void LocalTvtMessage_Print(LocalTvtMessage *message, BmpWin *window, const StrBuf *stringBuffer) {
     LocalTvtPrint *print = NULL;
     PrintQueue *queue;
     int i;
@@ -210,11 +210,12 @@ void LocalTvtMessage_Print(LocalTvtMessage *message, BmpWin *window, const StrBu
     }
     print->window = window;
     print->pending = FALSE;
-    GFL_WordSetFormatStrbuf(message->wordSet, message->strbuf, strbuf);
+    GFL_WordSetFormatStrbuf(message->wordSet, message->stringBuffer, stringBuffer);
     GFL_BitmapFill(BmpWin_GetBitmap(window), message->color & 0x1f);
-    LocalTvtMessage_GetPrintPosition(message, window, message->strbuf, &x, &y);
+    LocalTvtMessage_GetPrintPosition(message, window, message->stringBuffer, &x, &y);
     queue = message->queue;
-    PrintQueue_PrintColor(queue, BmpWin_GetBitmap(print->window), x, y, message->strbuf, message->font, message->color);
+    PrintQueue_PrintColor(queue, BmpWin_GetBitmap(print->window), x, y, message->stringBuffer, message->font,
+                          message->color);
     print->pending = TRUE;
     LocalTvtMessage_SetPosition(message, 0, 0, LOCAL_TVT_ALIGN_LEFT);
     LocalTvtMessage_SetColor(message, PRINT_COLOR(15, 2, 0));
@@ -223,7 +224,7 @@ void LocalTvtMessage_Print(LocalTvtMessage *message, BmpWin *window, const StrBu
 void LocalTvtMessage_PrintPokemon(LocalTvtMessage *message, BmpWin *window, PartyPkm *pkm) {
     LocalTvtPrint *print = NULL;
     int i;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
 
     for (i = 0; i < PRINT_COUNT; i++) {
         if (!message->prints[i].pending) {
@@ -233,30 +234,30 @@ void LocalTvtMessage_PrintPokemon(LocalTvtMessage *message, BmpWin *window, Part
     print->window = window;
     print->pending = TRUE;
     GFL_BitmapFill(BmpWin_GetBitmap(window), message->color & 0x1f);
-    strbuf = GFL_MsgDataLoadStrbufNew(message->pokemonMsgData, 3);
+    stringBuffer = GFL_MsgDataLoadStrbufNew(message->pokemonMsgData, 3);
     loadPokemonNicknameToStrbuf(message->wordSet, 0, pkm);
-    GFL_WordSetFormatStrbuf(message->wordSet, message->strbuf, strbuf);
-    PrintQueue_PrintColor(message->queue, BmpWin_GetBitmap(window), 32, 8, message->strbuf, message->font,
+    GFL_WordSetFormatStrbuf(message->wordSet, message->stringBuffer, stringBuffer);
+    PrintQueue_PrintColor(message->queue, BmpWin_GetBitmap(window), 32, 8, message->stringBuffer, message->font,
                           PRINT_COLOR(15, 2, 0));
-    GFL_StrBufFree(strbuf);
+    GFL_StrBufFree(stringBuffer);
     if (!PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL)) {
-        strbuf = GFL_MsgDataLoadStrbufNew(message->pokemonMsgData, 2);
+        stringBuffer = GFL_MsgDataLoadStrbufNew(message->pokemonMsgData, 2);
         WordSetNumber(message->wordSet, 0, PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL), 3, 0, TRUE);
-        GFL_WordSetFormatStrbuf(message->wordSet, message->strbuf, strbuf);
-        PrintQueue_PrintColor(message->queue, BmpWin_GetBitmap(window), 0, 24, message->strbuf, message->smallFont,
-                              PRINT_COLOR(15, 2, 0));
-        GFL_StrBufFree(strbuf);
+        GFL_WordSetFormatStrbuf(message->wordSet, message->stringBuffer, stringBuffer);
+        PrintQueue_PrintColor(message->queue, BmpWin_GetBitmap(window), 0, 24, message->stringBuffer,
+                              message->smallFont, PRINT_COLOR(15, 2, 0));
+        GFL_StrBufFree(stringBuffer);
     }
     if (!PokeParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL)) {
         switch (PokeParty_GetParam(pkm, PKM_PARAM_SEX, NULL)) {
         case GENDER_MALE:
-            GFL_MsgDataLoadStrbuf(message->pokemonMsgData, 7, message->strbuf);
-            PrintQueue_PrintColor(message->queue, BmpWin_GetBitmap(window), 96, 8, message->strbuf, message->font,
+            GFL_MsgDataLoadStrbuf(message->pokemonMsgData, 7, message->stringBuffer);
+            PrintQueue_PrintColor(message->queue, BmpWin_GetBitmap(window), 96, 8, message->stringBuffer, message->font,
                                   PRINT_COLOR(5, 6, 0));
             break;
         case GENDER_FEMALE:
-            GFL_MsgDataLoadStrbuf(message->pokemonMsgData, 8, message->strbuf);
-            PrintQueue_PrintColor(message->queue, BmpWin_GetBitmap(window), 96, 8, message->strbuf, message->font,
+            GFL_MsgDataLoadStrbuf(message->pokemonMsgData, 8, message->stringBuffer);
+            PrintQueue_PrintColor(message->queue, BmpWin_GetBitmap(window), 96, 8, message->stringBuffer, message->font,
                                   PRINT_COLOR(3, 4, 0));
             break;
         }
@@ -288,10 +289,10 @@ void LocalTvtMessage_SetPokemonNickname(LocalTvtMessage *message, PartyPkm *pkm,
 }
 
 void LocalTvtMessage_SetWord(LocalTvtMessage *message, MsgData *msgData, u16 messageId, u16 index) {
-    StrBuf *strbuf = GFL_MsgDataLoadStrbufNew(msgData, messageId);
+    StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(msgData, messageId);
 
-    GFL_WordSetSetStrbuf(message->wordSet, index, strbuf, 2, 1, 1);
-    GFL_StrBufFree(strbuf);
+    GFL_WordSetSetStrbuf(message->wordSet, index, stringBuffer, 2, 1, 1);
+    GFL_StrBufFree(stringBuffer);
 }
 
 void LocalTvtMessage_SetPlaceName(LocalTvtMessage *message, GameData *gameData, u32 index) {
@@ -325,14 +326,14 @@ void LocalTvtMessage_StartTalk(LocalTvtMessage *message, MsgData *msgData, u32 m
         message->stream = NULL;
     }
     GFL_BitmapFill(BmpWin_GetBitmap(message->talkWindow), 15);
-    GFL_MsgDataLoadStrbuf(msgData, messageId, message->strbuf);
+    GFL_MsgDataLoadStrbuf(msgData, messageId, message->stringBuffer);
     if (message->wordSet != NULL) {
-        StrBuf *strbuf = GFL_MsgDataLoadStrbufNew(msgData, messageId);
+        StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(msgData, messageId);
 
-        GFL_WordSetFormatStrbuf(message->wordSet, message->strbuf, strbuf);
-        GFL_StrBufFree(strbuf);
+        GFL_WordSetFormatStrbuf(message->wordSet, message->stringBuffer, stringBuffer);
+        GFL_StrBufFree(stringBuffer);
     }
-    message->stream = PrintStream_Create(message->talkWindow, 0, 0, message->strbuf, message->font,
+    message->stream = PrintStream_Create(message->talkWindow, 0, 0, message->stringBuffer, message->font,
                                          TextSpeed_GetCurrentWait(), message->tcbManager, 2, message->heapId, 15);
     switch (keyWait) {
     case FALSE:
@@ -370,8 +371,8 @@ BOOL LocalTvtMessage_IsTalkDone(LocalTvtMessage *message) {
     return FALSE;
 }
 
-static void LocalTvtMessage_GetPrintPosition(LocalTvtMessage *message, BmpWin *window, const StrBuf *strbuf, s16 *x,
-                                             s16 *y) {
+static void LocalTvtMessage_GetPrintPosition(LocalTvtMessage *message, BmpWin *window, const StrBuf *stringBuffer,
+                                             s16 *x, s16 *y) {
     switch (message->align) {
     case LOCAL_TVT_ALIGN_LEFT:
         *x = message->x;
@@ -381,8 +382,8 @@ static void LocalTvtMessage_GetPrintPosition(LocalTvtMessage *message, BmpWin *w
         u32 centerX = GFL_BitmapGetWidth(BmpWin_GetBitmap(window)) / 2;
         u32 centerY = GFL_BitmapGetHeight(BmpWin_GetBitmap(window)) / 2;
 
-        centerX -= GFL_FontGetBlockWidth(strbuf, message->font, 0) / 2;
-        centerY -= GFL_FontGetBlockHeight(strbuf, message->font) / 2;
+        centerX -= GFL_FontGetBlockWidth(stringBuffer, message->font, 0) / 2;
+        centerY -= GFL_FontGetBlockHeight(stringBuffer, message->font) / 2;
         *x = centerX + message->x;
         *y = centerY + message->y;
         break;

@@ -39,16 +39,16 @@ enum {
 };
 
 static const SlopeSlipTileConfig SLOPE_SLIP_TILES[4] = {
-    { TILE_CLASS_SLOPE_SLIP_LEFT, ACMD_WALK_8F + DIR_LEFT, DIR_LEFT, 2 },
-    { TILE_CLASS_SLOPE_SLIP_RIGHT, ACMD_WALK_8F + DIR_RIGHT, DIR_RIGHT, 2 },
-    { TILE_CLASS_SLOPE_SLIP_UP, ACMD_WALK_8F + DIR_UP, DIR_UP, 2 },
-    { TILE_CLASS_SLOPE_SLIP_DOWN, ACMD_WALK_8F + DIR_DOWN, DIR_DOWN, 2 },
+    { TILE_CLASS_SLOPE_SLIP_LEFT, ACTION_COMMAND_WALK_8F + DIR_LEFT, DIR_LEFT, 2 },
+    { TILE_CLASS_SLOPE_SLIP_RIGHT, ACTION_COMMAND_WALK_8F + DIR_RIGHT, DIR_RIGHT, 2 },
+    { TILE_CLASS_SLOPE_SLIP_UP, ACTION_COMMAND_WALK_8F + DIR_UP, DIR_UP, 2 },
+    { TILE_CLASS_SLOPE_SLIP_DOWN, ACTION_COMMAND_WALK_8F + DIR_DOWN, DIR_DOWN, 2 },
 };
 
 const SlopeSlipTileConfig *GetSlopeSlipTileConfig(u32 tileClass);
 BOOL IsTileSlopeSlip_(u32 tileClass);
 GameEventReturnCode SlopeSlip_SpinTaskMain(GameEvent *event, u32 *state, void *data);
-u16 SlopeSlip_GetAcmd(SlopeSlipWork *work);
+u16 SlopeSlip_GetActionCommand(SlopeSlipWork *work);
 u16 SlopeSlip_GetDirection(SlopeSlipWork *work);
 u16 SlopeSlip_GetTurnInterval(SlopeSlipWork *work);
 
@@ -124,7 +124,7 @@ BOOL IsTileSlopeSlip(u32 tileClass) {
     return IsTileSlopeSlip_(tileClass);
 }
 
-u16 SlopeSlip_GetAcmd(SlopeSlipWork *work) {
+u16 SlopeSlip_GetActionCommand(SlopeSlipWork *work) {
     if (work->config != NULL) {
         return work->config->acmd;
     }
@@ -149,7 +149,7 @@ u16 SlopeSlip_GetTileClass(SlopeSlipWork *work) {
     VecFx32 pos;
 
     FieldPlayer_GetWPos(work->player, &pos);
-    return GetTileClass(GetTileTypeAtPos(Field_GetG3DMapper(work->field), &pos));
+    return GetTileClass(GetTileTypeAtPosition(Field_GetG3DMapper(work->field), &pos));
 }
 
 void SlopeSlip_SpinTick(SlopeSlipWork *work) {
@@ -159,13 +159,13 @@ void SlopeSlip_SpinTick(SlopeSlipWork *work) {
     if (work->frames % interval == 0) {
         work->dir = (work->dir + 1) % 4;
         ClearActorFlag(work->actor, ACTOR_FLAG_FACE_DIR_LOCK);
-        CheckSetActorFaceDir(work->actor, work->dir);
+        CheckSetActorFaceDirection(work->actor, work->dir);
         SetActorFlag(work->actor, ACTOR_FLAG_FACE_DIR_LOCK);
     }
 }
 
 void SlopeSlip_SpinStartStep(SlopeSlipWork *work) {
-    FldAct_SetAcmd(work->actor, SlopeSlip_GetAcmd(work));
+    FldAct_SetAcmd(work->actor, SlopeSlip_GetActionCommand(work));
     SetActorFlag(work->actor, ACTOR_FLAG_FACE_DIR_LOCK);
     if (!GFL_SndPlayerIsActive(GFL_SndSeqGetPlayerIndex(SEQ_SE_FLD_35))) {
         GFL_SndSEPlay(SEQ_SE_FLD_35);
@@ -181,7 +181,7 @@ void SlopeSlip_SpinSelectEntry(SlopeSlipWork *work) {
 }
 
 BOOL SlopeSlip_SpinIsBlocked(SlopeSlipWork *work) {
-    if (ActorRouteCollCheckOneTileInDir(work->actor, SlopeSlip_GetDirection(work))) {
+    if (ActorRouteCollCheckOneTileInDirection(work->actor, SlopeSlip_GetDirection(work))) {
         return TRUE;
     }
     return FALSE;
@@ -190,6 +190,6 @@ BOOL SlopeSlip_SpinIsBlocked(SlopeSlipWork *work) {
 void SlopeSlip_SpinFinish(SlopeSlipWork *work) {
     ClearActorFlag(work->actor, ACTOR_FLAG_FACE_DIR_LOCK);
     if (work->config != NULL) {
-        CheckSetActorFaceDir(work->actor, SlopeSlip_GetDirection(work));
+        CheckSetActorFaceDirection(work->actor, SlopeSlip_GetDirection(work));
     }
 }

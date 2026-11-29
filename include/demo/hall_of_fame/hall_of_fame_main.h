@@ -137,7 +137,7 @@ typedef struct {
     Font *fontSmall;
     MsgData *msgData;
     WordSet *wordSet;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     CellActorUnit *clUnit;
     CellActor *clact[HALL_OF_FAME_DEMO_OBJ_COUNT];
     u32 chrRes[HALL_OF_FAME_DEMO_CHARACTER_COUNT];

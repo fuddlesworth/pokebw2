@@ -8,22 +8,22 @@
 #include "struct_decls.h"
 #include "system/game/game_vm.h"
 
-BOOL Scrcmd_Trainer_TrainerEyeEventInit(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Trainer_TrainerEyeEventStart(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Trainer_TrainerEyeGetBattleType(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Trainer_TrainerEyeGetTrainerID(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Trainer_TrainerGetActorID(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Trainer_ActorGetTrainerID(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Trainer_CallTrainerBattle(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Trainer_CallTrainerMultiBattle(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Trainer_TrainerGetMessageTypes(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Trainer_TrainerGetBattleType(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Trainer_TrainerBGMPlayPush(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Trainer_TrainerClassBGMPlayPush(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Trainer_TrainerBGMPlay(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Trainer_CallTrainerBattleEnd(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Trainer_TrainerGetFieldAction(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Trainer_TrainerGetPrizeItem(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Trainer_CallTradedPokemonBattle(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Trainer_TrainerEyeEventInit(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Trainer_TrainerEyeEventStart(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Trainer_TrainerEyeGetBattleType(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Trainer_TrainerEyeGetTrainerID(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Trainer_TrainerGetActorID(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Trainer_ActorGetTrainerID(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Trainer_CallTrainerBattle(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Trainer_CallTrainerMultiBattle(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Trainer_TrainerGetMessageTypes(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Trainer_TrainerGetBattleType(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Trainer_TrainerBGMPlayPush(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Trainer_TrainerClassBGMPlayPush(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Trainer_TrainerBGMPlay(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Trainer_CallTrainerBattleEnd(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Trainer_TrainerGetFieldAction(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Trainer_TrainerGetPrizeItem(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Trainer_CallTradedPokemonBattle(VM *vm, FieldScriptEnv *env);
 
 #endif // POKEBW2_FIELD_SCRIPT_SCRIPT_COMMAND_TRAINER_H

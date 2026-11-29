@@ -42,7 +42,7 @@ BOOL FieldScriptSubEvent_IsRegisteredCore(int id) {
 
 GameEventReturnCode EventFinishScriptSubEvents_Callback(GameEvent *event, u32 *state, void *data) {
     FinishScriptSubEventsWork *work = data;
-    FieldScriptSubEventFinishFunc finish;
+    FieldScriptSubEventFinishFunction finish;
 
     do {
         finish = FIELD_SCRIPT_SUB_EVENT_FINISH_FUNCS[work->index];

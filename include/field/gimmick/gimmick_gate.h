@@ -16,7 +16,7 @@ struct GimmickGateZoneData {
     u32 direction;
     u32 messageIds[19];
     u32 fallbackZones[4];
-    u32 anmIndex;
+    u32 animIndex;
     u32 enabled;
 };
 
@@ -48,6 +48,6 @@ void GimmickGate_Update(Field *field);
 u32 GimmickGate_GetDirection(Field *field);
 
 // Script command 0x17a: plays a sound and views the board, using the script argument for camera-move frames
-BOOL Scrcmd_FieldGimmickGate_GimmickGateViewBoard(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_FieldGimmickGate_GimmickGateViewBoard(VM *vm, FieldScriptEnv *env);
 
 #endif // POKEBW2_FIELD_GIMMICK_GIMMICK_GATE_H

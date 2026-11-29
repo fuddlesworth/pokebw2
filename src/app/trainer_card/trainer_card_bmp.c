@@ -59,7 +59,7 @@ typedef struct {
     u8 palette;
 } TrCardBmpWinDef;
 
-static void TrCardBmp_Print(BmpWin *win, TrainerCardWork *wk, int x, int y, StrBuf *strbuf, int color);
+static void TrCardBmp_Print(BmpWin *win, TrainerCardWork *wk, int x, int y, StrBuf *stringBuffer, int color);
 static void TrCardBmp_FormatAvenueLabel(TrainerCardWork *wk, StrBuf *dest, int label);
 static void TrCardBmp_DrawRow(TrainerCardWork *wk, BmpWin *win, u32 row, int y, int color);
 static void TrCardBmp_AddRow(TrainerCardWork *wk, int row);
@@ -75,7 +75,7 @@ static void TrCardBmp_PrintSeenCount(TrainerCardWork *wk, BmpWin *win, int x, in
                                      u32 pad, int color);
 static void TrCardBmp_PrintTimeNumber(TrainerCardWork *wk, BmpWin *win, int x, int margin, int y, StrBuf *tmp,
                                       u32 value, u8 digits, u32 pad, int unused1, int unused2, int color);
-static void TrCardBmp_PrintRight(TrainerCardWork *wk, BmpWin *win, int x, int margin, int y, StrBuf *strbuf);
+static void TrCardBmp_PrintRight(TrainerCardWork *wk, BmpWin *win, int x, int margin, int y, StrBuf *stringBuffer);
 static void TrCardBmp_PrintPlayTime(TrainerCardWork *wk, BmpWin *win, int y, const TrainerCardData *data, StrBuf *tmp,
                                     int color);
 
@@ -149,18 +149,18 @@ void TrCardBmp_DrawFront(TrainerCardWork *wk, BmpWin **win, const TrainerCardDat
 // The name of the union room appearance's trainer class
 void TrCardBmp_DrawUnionView(TrainerCardWork *wk, u32 view, BOOL flush) {
     MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TRAINER_CLASS_NAMES, wk->heapId);
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     u32 width;
 
     if (TimeSigSave_IsUnionViewChanged(getTimeSigSaveBlock(wk->param->gameData))) {
-        strbuf = GFL_MsgDataLoadStrbufNew(msgData, UnionView_GetClassNameId(view));
+        stringBuffer = GFL_MsgDataLoadStrbufNew(msgData, UnionView_GetClassNameId(view));
     } else {
-        strbuf = GFL_MsgDataLoadStrbufNew(msgData, 0);
+        stringBuffer = GFL_MsgDataLoadStrbufNew(msgData, 0);
     }
-    width = GFL_FontGetBlockWidth(strbuf, wk->font, 0);
+    width = GFL_FontGetBlockWidth(stringBuffer, wk->font, 0);
     GFL_BitmapFill(BmpWin_GetBitmap(wk->win[TRCARD_WIN_UNION]), 0);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->win[TRCARD_WIN_UNION]), 128 - width, 0, strbuf, wk->font);
-    GFL_StrBufFree(strbuf);
+    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->win[TRCARD_WIN_UNION]), 128 - width, 0, stringBuffer, wk->font);
+    GFL_StrBufFree(stringBuffer);
     GFL_MsgDataFree(msgData);
     if (flush) {
         BmpWin_FlushMap(wk->win[TRCARD_WIN_UNION]);
@@ -170,14 +170,15 @@ void TrCardBmp_DrawUnionView(TrainerCardWork *wk, u32 view, BOOL flush) {
 }
 
 void TrCardBmp_DrawPersonality(TrainerCardWork *wk, u32 personality, BOOL flush) {
-    StrBuf *strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData, personality + 35);
-    u32 width = GFL_FontGetBlockWidth(strbuf, wk->font, 0);
+    StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, personality + 35);
+    u32 width = GFL_FontGetBlockWidth(stringBuffer, wk->font, 0);
 
     GFL_BitmapFill(BmpWin_GetBitmap(wk->win[TRCARD_WIN_PERSONALITY]), 0);
     GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->win[TRCARD_WIN_PERSONALITY]), 0, 0,
                                  wk->labels[TRCARD_WIN_PERSONALITY], wk->font);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->win[TRCARD_WIN_PERSONALITY]), 128 - width, 0, strbuf, wk->font);
-    GFL_StrBufFree(strbuf);
+    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(wk->win[TRCARD_WIN_PERSONALITY]), 128 - width, 0, stringBuffer,
+                                 wk->font);
+    GFL_StrBufFree(stringBuffer);
     if (flush) {
         BmpWin_FlushMap(wk->win[TRCARD_WIN_PERSONALITY]);
         BmpWin_FlushChar(wk->win[TRCARD_WIN_PERSONALITY]);
@@ -208,8 +209,8 @@ void TrCardBmp_DrawBack(TrainerCardWork *wk, BmpWin **win, TrainerCardData *data
     TrCardBmp_DrawList(wk, wk->scroll, FALSE, TRCARD_LIST_COLOR_NORMAL);
 }
 
-static void TrCardBmp_Print(BmpWin *win, TrainerCardWork *wk, int x, int y, StrBuf *strbuf, int color) {
-    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(win), x, y, strbuf, wk->font, sTrCardBmpColors[color]);
+static void TrCardBmp_Print(BmpWin *win, TrainerCardWork *wk, int x, int y, StrBuf *stringBuffer, int color) {
+    GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(win), x, y, stringBuffer, wk->font, sTrCardBmpColors[color]);
 }
 
 // A label that names the player's Join Avenue
@@ -467,10 +468,10 @@ static void TrCardBmp_PrintTimeNumber(TrainerCardWork *wk, BmpWin *win, int x, i
                                    sTrCardBmpColors[color]);
 }
 
-static void TrCardBmp_PrintRight(TrainerCardWork *wk, BmpWin *win, int x, int margin, int y, StrBuf *strbuf) {
-    u32 width = GFL_FontGetBlockWidth(strbuf, wk->font, 0);
+static void TrCardBmp_PrintRight(TrainerCardWork *wk, BmpWin *win, int x, int margin, int y, StrBuf *stringBuffer) {
+    u32 width = GFL_FontGetBlockWidth(stringBuffer, wk->font, 0);
 
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(win), x - (width + margin), y, strbuf, wk->font);
+    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(win), x - (width + margin), y, stringBuffer, wk->font);
 }
 
 // The play time, which keeps running on the player's own card
@@ -493,5 +494,5 @@ static void TrCardBmp_PrintPlayTime(TrainerCardWork *wk, BmpWin *win, int y, con
     }
 }
 
-void TrCardBmp_Stub(TrainerCardWork *wk, BmpWin *win, u32 a2, StrBuf *strbuf) {
+void TrCardBmp_Stub(TrainerCardWork *wk, BmpWin *win, u32 a2, StrBuf *stringBuffer) {
 }

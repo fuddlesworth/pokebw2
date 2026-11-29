@@ -20,11 +20,11 @@ struct ChatotEventWork {
     FieldPlayer *player;
     PartyPkm *pkm;
     MsgData *msgData;
-    FieldMsgBG *msgBGSys;
+    FieldMsgBG *messageBGSystem;
     FieldMsgWin *talkWindow;
     ListMenuUI *yesNo;
     WordSet *wordSet;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     BmpWin *window;
     WaitIcon *waitIcon;
     CellActorUnit *unit;
@@ -46,9 +46,9 @@ GameEventReturnCode EventChatotRecord_Main(GameEvent *event, u32 *state, void *d
 void EventChatotRecord_OnRecorded(u32 result, u32 *done);
 void EventChatotRecord_PauseActors(ChatotEventWork *work);
 void EventChatotRecord_ResumeActors(ChatotEventWork *work);
-void EventChatotRecord_CreatePokeIcon(ChatotEventWork *work);
-void EventChatotRecord_DeletePokeIcon(ChatotEventWork *work);
-u32 EventChatotRecord_HopPokeIcon(ChatotEventWork *work);
+void EventChatotRecord_CreatePokemonIcon(ChatotEventWork *work);
+void EventChatotRecord_DeletePokemonIcon(ChatotEventWork *work);
+u32 EventChatotRecord_HopPokemonIcon(ChatotEventWork *work);
 void EventChatotRecord_SetupWindow(ChatotEventWork *work);
 void EventChatotRecord_Cleanup(ChatotEventWork *work);
 

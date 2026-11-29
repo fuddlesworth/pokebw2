@@ -89,7 +89,7 @@ struct FieldMenu {
     Field *field;
     FieldSubscreen *subscreen;
     u32 state;
-    FieldMsgBG *msgBGSys;
+    FieldMsgBG *messageBGSystem;
     EventWork *eventWork;
     PlayerInfo *playerInfo;
     u16 zoneId;
@@ -104,7 +104,7 @@ struct FieldMenu {
     BOOL keyMode;
     u32 selectedItemId;
     FieldMenuItem items[FIELD_MENU_SLOT_COUNT];
-    FieldMenuItem *curItem;
+    FieldMenuItem *currentItem;
     s16 scrollY;
     BOOL scrollDirty;
     u32 menuPalette;
@@ -158,7 +158,7 @@ static inline GXRgb FieldMenu_InterpolateCursorColor(const FieldMenuCursorColor 
 static void FieldMenu_RestoreSubscreenOnCancel(FieldMenu *menu);
 static void FieldMenu_EnableBGs(void);
 static void FieldMenu_ScrollActors(FieldMenu *menu);
-static void FieldMenu_LoadResources(FieldMenu *menu, ArcTool *arc, u8 menuType, FieldMsgBG *msgBGSys);
+static void FieldMenu_LoadResources(FieldMenu *menu, ArcTool *arc, u8 menuType, FieldMsgBG *messageBGSystem);
 static int FieldMenu_CountItems(u8 menuType);
 static void LoadFieldMenuTexts(FieldMenu *menu, ArcTool *arc, u8 menuType);
 static void FieldMenu_PulseCursorTCB(TCB *tcb, void *data);
@@ -278,11 +278,11 @@ FieldMenu *FieldMenu_Create(HeapID heapId, HeapID tmpHeapId, FieldSubscreen *sub
     menu->zoneId = PlayerState_GetZoneID(GSYS_GetPlayerState(gsys));
     menu->eventWork = GameData_GetEventWork(gameData);
     menu->playerInfo = GetGameDataPlayerInfo(gameData);
-    menu->msgBGSys = Field_GetMsgBGSys(field);
+    menu->messageBGSystem = Field_GetMsgBGSys(field);
     menu->cursorX = 0;
     menu->cursorY = 0;
     menu->cursorDirty = menu->keyMode = GCTX_HIDIsUsingTouch() ^ TRUE;
-    menu->curItem = NULL;
+    menu->currentItem = NULL;
     menu->vblankTcb = GFL_VBlankTCBAdd(FieldMenu_PulseCursorTCB, menu, 0);
     menu->printQueue = PrintQueue_CreateDefault(menu->heapId);
     menu->scrollDirty = FALSE;
@@ -290,7 +290,7 @@ FieldMenu *FieldMenu_Create(HeapID heapId, HeapID tmpHeapId, FieldSubscreen *sub
     arc = GFL_ArcSysCreateFileHandle(ARCID_FIELD_MENU, menu->tmpHeapId);
     menuType = FieldMenu_GetMenuType(gameData, menu->eventWork, menu->zoneId);
     menu->menuType = menuType;
-    FieldMenu_LoadResources(menu, arc, menuType, menu->msgBGSys);
+    FieldMenu_LoadResources(menu, arc, menuType, menu->messageBGSystem);
     LoadFieldMenuTexts(menu, arc, menuType);
     GFL_ArcToolFree(arc);
     GFL_BGSysSetBGEnabled(1, TRUE);
@@ -413,9 +413,9 @@ void FieldMenu_Update(FieldMenu *menu) {
             GFL_BGSysSetBGEnabled(6, TRUE);
             GFL_BGSysSetBGEnabled(7, TRUE);
             ClActor_SetVisible(menu->returnButton, FALSE);
-        } else if (menu->curItem->icon != NULL) {
+        } else if (menu->currentItem->icon != NULL) {
             menu->decideFrames = 0;
-            FieldMenu_SetCursorPosition(menu, menu->curItem->cursorX, menu->curItem->cursorY);
+            FieldMenu_SetCursorPosition(menu, menu->currentItem->cursorX, menu->currentItem->cursorY);
             ClActor_SetSequence(menu->cursor, 1);
             ClActor_SetVisible(menu->cursor, TRUE);
             menu->state = FIELD_MENU_STATE_WAIT_CURSOR;
@@ -488,7 +488,7 @@ void FieldMenu_UpdateScroll(FieldMenu *menu) {
     }
 }
 
-static void FieldMenu_LoadResources(FieldMenu *menu, ArcTool *arc, u8 menuType, FieldMsgBG *msgBGSys) {
+static void FieldMenu_LoadResources(FieldMenu *menu, ArcTool *arc, u8 menuType, FieldMsgBG *messageBGSystem) {
     static const BGSetup sFieldMenuBG6Setup = { 0, 0, 0x1000, 0, 2, 0, 0xc, 0, 0x5800, 0, 1, 0, 0 };
     static const BGSetup sFieldMenuBG7Setup = { 0, 0, 0x800, 0, 1, 0, 0xa, 0, 0x5800, 0, 3, 0, 0 };
     // An unused background setup retained in the menu's resources.
@@ -692,10 +692,10 @@ static void FieldMenu_SetOpeningScroll(FieldMenu *menu) {
 }
 
 u32 FieldMenu_GetSelectedItem(FieldMenu *menu) {
-    if (menu->curItem == NULL) {
+    if (menu->currentItem == NULL) {
         return FIELD_MENU_ITEM_RETURN;
     }
-    return menu->curItem->itemId;
+    return menu->currentItem->itemId;
 }
 
 void FieldMenu_SetCursorItem(FieldMenu *menu, u32 itemId) {
@@ -752,7 +752,7 @@ static void FieldMenu_UpdateKeys(FieldMenu *menu) {
         }
         GFL_SndSEPlay(SEQ_SE_SELECT1);
         menu->keyMode = TRUE;
-        menu->curItem = NULL;
+        menu->currentItem = NULL;
         menu->cursorDirty = TRUE;
         ClActor_SetVisible(menu->cursor, TRUE);
         return;
@@ -845,12 +845,12 @@ static void FieldMenu_UpdateCursor(FieldMenu *menu) {
     FieldMenuItem *prev;
 
     if (menu->cursorDirty == TRUE) {
-        prev = menu->curItem;
-        menu->curItem = &menu->items[menu->cursorX + menu->cursorY * 2];
+        prev = menu->currentItem;
+        menu->currentItem = &menu->items[menu->cursorX + menu->cursorY * 2];
         ClActor_SetSequence(menu->cursor, 0);
-        FieldMenu_SetCursorPosition(menu, menu->curItem->cursorX, menu->curItem->cursorY);
-        if (menu->curItem->icon != NULL && menu->keyMode == TRUE) {
-            ClActor_SetSequence(menu->curItem->icon, 1);
+        FieldMenu_SetCursorPosition(menu, menu->currentItem->cursorX, menu->currentItem->cursorY);
+        if (menu->currentItem->icon != NULL && menu->keyMode == TRUE) {
+            ClActor_SetSequence(menu->currentItem->icon, 1);
         }
         if (prev != NULL && prev->icon != NULL) {
             ClActor_SetSequence(prev->icon, 0);

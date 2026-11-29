@@ -46,7 +46,7 @@ struct IntroMessage {
     IntroMenu menu;
     PrintWindow menuPrint;
     BmpWin *menuWindow;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     StrBuf *expanded;
     WaitIcon *waitIcon;
 };
@@ -72,7 +72,7 @@ IntroMessage *IntroMessage_Create(HeapID heapId) {
     LoadSysMsgBox(1, FRAME_0_CHAR, FRAME_0_PALETTE, 0, heapId);
     LoadSysMsgBox(1, FRAME_1_CHAR, FRAME_1_PALETTE, 1, heapId);
     msg->font = GFL_FontCreate(ARCID_FONT, 0, 1, 0, msg->heapId);
-    msg->strbuf = GFL_StrBufCreate(STRING_BUFFER_SIZE, msg->heapId);
+    msg->stringBuffer = GFL_StrBufCreate(STRING_BUFFER_SIZE, msg->heapId);
     msg->expanded = GFL_StrBufCreate(STRING_BUFFER_SIZE, msg->heapId);
     msg->menuWindow = BmpWin_CreateDynamic(1, 22, 13, 9, 4, WINDOW_PALETTE, 1);
     GFL_BitmapFill(BmpWin_GetBitmap(msg->menuWindow), 0);
@@ -89,7 +89,7 @@ IntroMessage *IntroMessage_Create(HeapID heapId) {
 void IntroMessage_Free(IntroMessage *msg) {
     IntroMessage_HideWaitIcon(msg);
     KeyCursor_Free(msg->keyCursor);
-    GFL_StrBufFree(msg->strbuf);
+    GFL_StrBufFree(msg->stringBuffer);
     GFL_StrBufFree(msg->expanded);
     GFL_FontFree(msg->font);
     if (msg->printStream != NULL) {
@@ -126,8 +126,8 @@ void IntroMessage_Print(IntroMessage *msg, u32 messageId, BOOL frame) {
 
     GFL_BitmapFill(BmpWin_GetBitmap(window), 15);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
-    GFL_MsgDataLoadStrbuf(msg->msgData, messageId, msg->strbuf);
-    GFL_WordSetFormatStrbuf(msg->wordSet, msg->expanded, msg->strbuf);
+    GFL_MsgDataLoadStrbuf(msg->msgData, messageId, msg->stringBuffer);
+    GFL_WordSetFormatStrbuf(msg->wordSet, msg->expanded, msg->stringBuffer);
     msg->printStream =
         PrintStream_Create(window, 4, 0, msg->expanded, msg->font, wait, msg->tcbManager, 0xffff, msg->heapId, 15);
     if (!frame) {
@@ -199,8 +199,8 @@ void IntroMessage_OpenMenu(IntroMessage *msg, const IntroMenuItem *items, u32 co
     menu->options = ListMenuCore_CreateOptionList(count, heapId);
     for (i = 0; i < count; i++) {
         item = &items[i];
-        GFL_MsgDataLoadStrbuf(msg->msgData, item->message, msg->strbuf);
-        ListMenuCore_AppendStrBufOption(&menu->options[i], msg->strbuf, item->value, heapId);
+        GFL_MsgDataLoadStrbuf(msg->msgData, item->message, msg->stringBuffer);
+        ListMenuCore_AppendStrBufOption(&menu->options[i], msg->stringBuffer, item->value, heapId);
     }
     MI_CpuFill8(&header, 0, sizeof(BmpMenuListHeader));
     header.options = menu->options;

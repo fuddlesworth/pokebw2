@@ -15,7 +15,7 @@ MsgData *GFL_MsgSysLoadData(BOOL preload, u16 arcId, u16 fileId, HeapID heapId);
 MsgData *GFL_MsgDataCreateFromHandle(void *file, HeapID heapId);
 void GFL_MsgDataFree(MsgData *msgData);
 // Loads a message to a buffer, or to a new one, which is cleared if there is no such message
-void GFL_MsgDataLoadStrbuf(MsgData *msgData, u32 messageId, StrBuf *strbuf);
+void GFL_MsgDataLoadStrbuf(MsgData *msgData, u32 messageId, StrBuf *stringBuffer);
 StrBuf *GFL_MsgDataLoadStrbufNew(MsgData *msgData, u32 messageId);
 u32 GFL_MsgDataGetLineCount(MsgData *msgData);
 // Loads up to size characters of a message, and the terminator after them

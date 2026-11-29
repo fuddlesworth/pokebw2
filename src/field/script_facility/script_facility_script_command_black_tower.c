@@ -25,7 +25,7 @@ typedef struct {
 
 static const BlackTowerUnkPair *BlackTower_GetAreaPair(FieldScriptEnv *env);
 
-static BOOL Scrcmd_BlackTower_CreateWalls(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_CreateWalls(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
 
@@ -33,7 +33,7 @@ static BOOL Scrcmd_BlackTower_CreateWalls(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_BlackTower_ChangeRoom(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_ChangeRoom(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     u16 a = ScriptReadAny(vm, env);
     u16 b = ScriptReadAny(vm, env);
@@ -44,7 +44,7 @@ static BOOL Scrcmd_BlackTower_ChangeRoom(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-static BOOL Scrcmd_BlackTower_ChangeFloor(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_ChangeFloor(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     u16 a = ScriptReadAny(vm, env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
@@ -53,7 +53,7 @@ static BOOL Scrcmd_BlackTower_ChangeFloor(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-static BOOL Scrcmd_BlackTower_SetProgress(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_SetProgress(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env));
     SaveControl *save = GameData_GetSaveControl(gameData);
     u8 value = ScriptReadAny(vm, env);
@@ -63,7 +63,7 @@ static BOOL Scrcmd_BlackTower_SetProgress(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_BlackTower_StartRun(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_StartRun(VM *vm, FieldScriptEnv *env) {
     SaveControl *save = GameData_GetSaveControl(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env)));
     u32 random = GFL_RandomMT();
     KeyDataSave *keyData = getKeyDataBlkAddress(save);
@@ -75,7 +75,7 @@ static BOOL Scrcmd_BlackTower_StartRun(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_BlackTower_GetFloorInArea(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_GetFloorInArea(VM *vm, FieldScriptEnv *env) {
     SaveControl *save = GameData_GetSaveControl(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env)));
     u16 *var = ScriptReadVar(vm, env);
 
@@ -83,7 +83,7 @@ static BOOL Scrcmd_BlackTower_GetFloorInArea(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_BlackTower_GetArea(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_GetArea(VM *vm, FieldScriptEnv *env) {
     SaveControl *save = GameData_GetSaveControl(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env)));
     u16 *var = ScriptReadVar(vm, env);
 
@@ -91,7 +91,7 @@ static BOOL Scrcmd_BlackTower_GetArea(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_BlackTower_CallBattleEvent(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_CallBattleEvent(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     Field *field = GSYS_GetField(gsys);
@@ -101,7 +101,7 @@ static BOOL Scrcmd_BlackTower_CallBattleEvent(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-static BOOL Scrcmd_BlackTower_CallDoorEvent(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_CallDoorEvent(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     Field *field = GSYS_GetField(gsys);
@@ -112,7 +112,7 @@ static BOOL Scrcmd_BlackTower_CallDoorEvent(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-static BOOL Scrcmd_BlackTower_CallMachineEvent(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_CallMachineEvent(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
@@ -120,7 +120,7 @@ static BOOL Scrcmd_BlackTower_CallMachineEvent(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-static BOOL Scrcmd_BlackTower_CallLiftEvent(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_CallLiftEvent(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
@@ -128,14 +128,14 @@ static BOOL Scrcmd_BlackTower_CallLiftEvent(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-static BOOL Scrcmd_BlackTower_GetAreaTrainerCode(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_GetAreaTrainerCode(VM *vm, FieldScriptEnv *env) {
     u16 *var = ScriptReadVar(vm, env);
 
     *var = BlackTower_GetAreaPair(env)->unk0;
     return FALSE;
 }
 
-static BOOL Scrcmd_BlackTower_SetTrainerDefeated(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_SetTrainerDefeated(VM *vm, FieldScriptEnv *env) {
     SaveControl *save = GameData_GetSaveControl(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env)));
     u16 actor = ScriptReadAny(vm, env) - 0xb0;
     u16 set = ScriptReadAny(vm, env);
@@ -145,7 +145,7 @@ static BOOL Scrcmd_BlackTower_SetTrainerDefeated(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_BlackTower_IsTrainerDefeated(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_IsTrainerDefeated(VM *vm, FieldScriptEnv *env) {
     SaveControl *save = GameData_GetSaveControl(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env)));
     u16 actor = ScriptReadAny(vm, env) - 0xb0;
     u16 *var = ScriptReadVar(vm, env);
@@ -155,7 +155,7 @@ static BOOL Scrcmd_BlackTower_IsTrainerDefeated(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_BlackTower_GetNpcScript(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_GetNpcScript(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = GSYS_GetGameData(gsys);
     u16 *var = ScriptReadVar(vm, env);
@@ -169,14 +169,14 @@ static BOOL Scrcmd_BlackTower_GetNpcScript(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_BlackTower_GetAreaValue(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_GetAreaValue(VM *vm, FieldScriptEnv *env) {
     u16 *var = ScriptReadVar(vm, env);
 
     *var = BlackTower_GetAreaPair(env)->unk4;
     return FALSE;
 }
 
-static BOOL Scrcmd_BlackTower_GetNpcKind(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_GetNpcKind(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     u16 objCode = FldAct_GetObjCode(ScriptWork_GetParentActor(work));
@@ -192,7 +192,7 @@ static BOOL Scrcmd_BlackTower_GetNpcKind(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_BlackTower_SetSpecialTrainerFlag(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_SetSpecialTrainerFlag(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     SaveControl *save = GameData_GetSaveControl(GSYS_GetGameData(gsys));
     Field *field = GSYS_GetField(gsys);
@@ -204,7 +204,7 @@ static BOOL Scrcmd_BlackTower_SetSpecialTrainerFlag(VM *vm, FieldScriptEnv *env)
     return FALSE;
 }
 
-static BOOL Scrcmd_BlackTower_GetSpecialTrainerFlag(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_GetSpecialTrainerFlag(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = GSYS_GetGameData(gsys);
     Field *field = GSYS_GetField(gsys);
@@ -218,7 +218,7 @@ static BOOL Scrcmd_BlackTower_GetSpecialTrainerFlag(VM *vm, FieldScriptEnv *env)
     return FALSE;
 }
 
-static BOOL Scrcmd_BlackTower_GetGoalFloor(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_GetGoalFloor(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     SaveControl *save = GameData_GetSaveControl(GSYS_GetGameData(gsys));
     InfinityDungeon *dungeon = InfinityDungeonGimmick_GetDungeon(GSYS_GetField(gsys));
@@ -230,7 +230,7 @@ static BOOL Scrcmd_BlackTower_GetGoalFloor(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_BlackTower_GetRoomNpcCount(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_GetRoomNpcCount(VM *vm, FieldScriptEnv *env) {
     InfinityDungeon *dungeon = InfinityDungeonGimmick_GetDungeon(GSYS_GetField(FieldScriptEnv_GetGameSystem(env)));
     u16 *var = ScriptReadVar(vm, env);
 
@@ -238,7 +238,7 @@ static BOOL Scrcmd_BlackTower_GetRoomNpcCount(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_BlackTower_GetTrainerClass(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_GetTrainerClass(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     SaveControl *save = GameData_GetSaveControl(GSYS_GetGameData(gsys));
     HeapID heapId = Field_GetHeapID(GSYS_GetField(gsys));
@@ -249,7 +249,7 @@ static BOOL Scrcmd_BlackTower_GetTrainerClass(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_BlackTower_IsInChallenge(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_IsInChallenge(VM *vm, FieldScriptEnv *env) {
     SaveControl *save = GameData_GetSaveControl(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env)));
     u16 *var = ScriptReadVar(vm, env);
 
@@ -257,7 +257,7 @@ static BOOL Scrcmd_BlackTower_IsInChallenge(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_BlackTower_SetInChallenge(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_SetInChallenge(VM *vm, FieldScriptEnv *env) {
     SaveControl *save = GameData_GetSaveControl(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env)));
     u8 value = ScriptReadAny(vm, env);
 
@@ -265,7 +265,7 @@ static BOOL Scrcmd_BlackTower_SetInChallenge(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_BlackTower_GetTrainerId(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_GetTrainerId(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     SaveControl *save = GameData_GetSaveControl(GSYS_GetGameData(gsys));
     InfinityDungeon *dungeon = InfinityDungeonGimmick_GetDungeon(GSYS_GetField(gsys));
@@ -276,7 +276,7 @@ static BOOL Scrcmd_BlackTower_GetTrainerId(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_BlackTower_GetVersion(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_GetVersion(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     InfinityDungeon *dungeon = InfinityDungeonGimmick_GetDungeon(GSYS_GetField(gsys));
@@ -286,7 +286,7 @@ static BOOL Scrcmd_BlackTower_GetVersion(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-// What Scrcmd_BlackTower_GetInfo is asked for
+// What ScriptCommand_BlackTower_GetInfo is asked for
 enum {
     BLACK_TOWER_INFO_AREA_FIRST_FLOOR,
     BLACK_TOWER_INFO_AREA_FLOOR_COUNT,
@@ -300,7 +300,7 @@ enum {
     BLACK_TOWER_INFO_NO_PROGRESS,
 };
 
-static BOOL Scrcmd_BlackTower_GetInfo(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_GetInfo(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     InfinityDungeon *dungeon = InfinityDungeonGimmick_GetDungeon(GSYS_GetField(gsys));
@@ -378,7 +378,7 @@ static const BlackTowerUnkPair *BlackTower_GetAreaPair(FieldScriptEnv *env) {
     return &pairs[level];
 }
 
-static BOOL Scrcmd_BlackTower_IsTargetSlot(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_IsTargetSlot(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     InfinityDungeon *dungeon = InfinityDungeonGimmick_GetDungeon(GSYS_GetField(gsys));
     KeyDataSave *keyData = getKeyDataBlkAddress(GameData_GetSaveControl(GSYS_GetGameData(gsys)));
@@ -389,7 +389,7 @@ static BOOL Scrcmd_BlackTower_IsTargetSlot(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_BlackTower_GetNpcScriptByResult(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_GetNpcScriptByResult(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = GSYS_GetGameData(gsys);
     u16 a = ScriptReadAny(vm, env);
@@ -403,7 +403,7 @@ static BOOL Scrcmd_BlackTower_GetNpcScriptByResult(VM *vm, FieldScriptEnv *env) 
     return FALSE;
 }
 
-static BOOL Scrcmd_BlackTower_HasEarnedMoney(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_HasEarnedMoney(VM *vm, FieldScriptEnv *env) {
     SaveControl *save = GameData_GetSaveControl(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env)));
     KeyDataSave *keyData = getKeyDataBlkAddress(save);
     TrainerGameInfoSave *gameInfo = getTrainerGameInfoAddress(save);
@@ -418,7 +418,7 @@ static BOOL Scrcmd_BlackTower_HasEarnedMoney(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_BlackTower_TakeEarnedMoney(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_BlackTower_TakeEarnedMoney(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     SaveControl *save = GameData_GetSaveControl(GSYS_GetGameData(gsys));
@@ -445,37 +445,37 @@ static BOOL Scrcmd_BlackTower_TakeEarnedMoney(VM *vm, FieldScriptEnv *env) {
 }
 
 const FieldScriptCommand BLACK_TOWER_SCRIPT_COMMANDS[] = {
-    Scrcmd_BlackTower_CreateWalls,
-    Scrcmd_BlackTower_ChangeRoom,
+    ScriptCommand_BlackTower_CreateWalls,
+    ScriptCommand_BlackTower_ChangeRoom,
     NULL,
-    Scrcmd_BlackTower_StartRun,
-    Scrcmd_BlackTower_GetFloorInArea,
-    Scrcmd_BlackTower_ChangeFloor,
-    Scrcmd_BlackTower_GetArea,
-    Scrcmd_BlackTower_CallBattleEvent,
-    Scrcmd_BlackTower_GetAreaTrainerCode,
-    Scrcmd_BlackTower_SetTrainerDefeated,
-    Scrcmd_BlackTower_GetAreaValue,
-    Scrcmd_BlackTower_IsTrainerDefeated,
-    Scrcmd_BlackTower_GetNpcScript,
-    Scrcmd_BlackTower_GetNpcKind,
-    Scrcmd_BlackTower_GetSpecialTrainerFlag,
-    Scrcmd_BlackTower_SetSpecialTrainerFlag,
-    Scrcmd_BlackTower_CallDoorEvent,
-    Scrcmd_BlackTower_GetGoalFloor,
-    Scrcmd_BlackTower_GetTrainerClass,
-    Scrcmd_BlackTower_SetProgress,
-    Scrcmd_BlackTower_IsInChallenge,
-    Scrcmd_BlackTower_SetInChallenge,
-    Scrcmd_BlackTower_GetTrainerId,
-    Scrcmd_BlackTower_GetVersion,
-    Scrcmd_BlackTower_GetInfo,
-    Scrcmd_BlackTower_CallMachineEvent,
-    Scrcmd_BlackTower_IsTargetSlot,
-    Scrcmd_BlackTower_GetNpcScriptByResult,
-    Scrcmd_BlackTower_GetRoomNpcCount,
-    Scrcmd_BlackTower_HasEarnedMoney,
-    Scrcmd_BlackTower_CallLiftEvent,
-    Scrcmd_BlackTower_TakeEarnedMoney,
+    ScriptCommand_BlackTower_StartRun,
+    ScriptCommand_BlackTower_GetFloorInArea,
+    ScriptCommand_BlackTower_ChangeFloor,
+    ScriptCommand_BlackTower_GetArea,
+    ScriptCommand_BlackTower_CallBattleEvent,
+    ScriptCommand_BlackTower_GetAreaTrainerCode,
+    ScriptCommand_BlackTower_SetTrainerDefeated,
+    ScriptCommand_BlackTower_GetAreaValue,
+    ScriptCommand_BlackTower_IsTrainerDefeated,
+    ScriptCommand_BlackTower_GetNpcScript,
+    ScriptCommand_BlackTower_GetNpcKind,
+    ScriptCommand_BlackTower_GetSpecialTrainerFlag,
+    ScriptCommand_BlackTower_SetSpecialTrainerFlag,
+    ScriptCommand_BlackTower_CallDoorEvent,
+    ScriptCommand_BlackTower_GetGoalFloor,
+    ScriptCommand_BlackTower_GetTrainerClass,
+    ScriptCommand_BlackTower_SetProgress,
+    ScriptCommand_BlackTower_IsInChallenge,
+    ScriptCommand_BlackTower_SetInChallenge,
+    ScriptCommand_BlackTower_GetTrainerId,
+    ScriptCommand_BlackTower_GetVersion,
+    ScriptCommand_BlackTower_GetInfo,
+    ScriptCommand_BlackTower_CallMachineEvent,
+    ScriptCommand_BlackTower_IsTargetSlot,
+    ScriptCommand_BlackTower_GetNpcScriptByResult,
+    ScriptCommand_BlackTower_GetRoomNpcCount,
+    ScriptCommand_BlackTower_HasEarnedMoney,
+    ScriptCommand_BlackTower_CallLiftEvent,
+    ScriptCommand_BlackTower_TakeEarnedMoney,
     (FieldScriptCommand)0xFFFFFFFF,
 };

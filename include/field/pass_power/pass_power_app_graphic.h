@@ -7,14 +7,14 @@
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
 
-typedef struct GPowerAppGraphic GPowerAppGraphic;
+typedef struct PassPowerAppGraphic PassPowerAppGraphic;
 
-GPowerAppGraphic *GPowerAppGraphic_Create(u32 layout, HeapID heapId);
-void GPowerAppGraphic_Free(GPowerAppGraphic *graphic);
-void GPowerAppGraphic_Update(GPowerAppGraphic *graphic);
+PassPowerAppGraphic *PassPowerAppGraphic_Create(u32 layout, HeapID heapId);
+void PassPowerAppGraphic_Free(PassPowerAppGraphic *graphic);
+void PassPowerAppGraphic_Update(PassPowerAppGraphic *graphic);
 // Around the frame's 3D drawing; the screen has none, so both are empty
-void GPowerAppGraphic_Begin3D(GPowerAppGraphic *graphic);
-void GPowerAppGraphic_End3D(GPowerAppGraphic *graphic);
-CellActorUnit *GPowerAppGraphic_GetClActUnit(GPowerAppGraphic *graphic);
+void PassPowerAppGraphic_Begin3D(PassPowerAppGraphic *graphic);
+void PassPowerAppGraphic_End3D(PassPowerAppGraphic *graphic);
+CellActorUnit *PassPowerAppGraphic_GetCellActorUnit(PassPowerAppGraphic *graphic);
 
 #endif // POKEBW2_FIELD_PASS_POWER_PASS_POWER_APP_GRAPHIC_H

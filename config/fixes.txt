@@ -2367,7 +2367,7 @@ overlays/ov135 0x021ef656 reloc_module overlay(55)
 overlays/ov135 0x021ef7b4 reloc_module overlay(55)
 overlays/ov135 0x021efbaa reloc_module overlay(55)
 overlays/ov136 0x021eef5c add_data GIMMICK_POKEWOOD_POSTER_UNUSED
-overlays/ov137 0x021f52ac add_data RESORT_FIELD_SCENE_ANGLE
+overlays/ov137 0x021f52ac add_data JOIN_AVENUE_FIELD_SCENE_ANGLE
 overlays/ov137 0x021f5308 remove_reloc
 overlays/ov137 0x021f5688 add_data data_ov137_021f5688
 overlays/ov140 0x0219d040 overlay_id 139
@@ -4828,7 +4828,7 @@ overlays/ov326 0x021a3178 add_data data_ov326_021a3178
 overlays/ov327 0x021b6964 reloc_module overlay(196)
 overlays/ov327 0x021b6bb0 reloc_module overlay(196)
 overlays/ov327 0x021b6be8 reloc_module overlay(196)
-overlays/ov328 0x0219ec58 add_data sGPowerAppMessages
+overlays/ov328 0x0219ec58 add_data sPassPowerAppMessages
 overlays/ov328 0x0219ed40 remove_symbol
 overlays/ov328 0x0219ee40 remove_symbol
 overlays/ov328 0x0219eecc remove_symbol

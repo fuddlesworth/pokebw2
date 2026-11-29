@@ -59,7 +59,7 @@
 // EventBattleCall_Callback's steps
 enum {
     BATTLE_CALL_STEP_PLAY_BGM,
-    BATTLE_CALL_STEP_ENC_EFFECT,
+    BATTLE_CALL_STEP_ENCOUNTER_EFFECT,
     BATTLE_CALL_STEP_CLOSE_FIELD,
     BATTLE_CALL_STEP_BATTLE,
     BATTLE_CALL_STEP_BATTLE_RETURN,
@@ -115,7 +115,7 @@ typedef struct {
     // Whether the battle started on a fishing cast, whose start hid the player's reflection
     u8 wasFishing;
     // An ENCOUNT_MODE_*
-    u32 encountMode;
+    u32 encounterMode;
 } EventWildBattleCallWork;
 
 static GameEventReturnCode EventBattleCall_Callback(GameEvent *event, u32 *state, void *work);
@@ -126,7 +126,7 @@ static void EventBattleCall_RecordEnemyFled(EventBattleCallWork *work);
 static BOOL EventBattleCall_IsResultDefeat(EventBattleCallWork *work);
 static void EventBattleCall_SyncGameDataOnReturn(EventBattleCallWork *work, GameData *gameData);
 static void EventBattleCall_Setup(EventBattleCallWork *work, GameSystem *gsys, BtlSetup *setup);
-static void EventBattleCall_ReleaseBtlSetup(EventBattleCallWork *work);
+static void EventBattleCall_ReleaseBattleSetup(EventBattleCallWork *work);
 static void *EventBattleCall_DSProtTamper1(void *seed, void *work);
 static void *EventBattleCall_DSProtNop1(void *seed, void *work);
 static void *EventBattleCall_DSProtTamper3(void *seed, void *work);
@@ -146,7 +146,7 @@ static void (*const TRAINER_BATTLE_BEACONS[3][2])(u16 trainerId) = {
 
 // Whether each battle result is not a defeat, for each battle type
 // clang-format off
-static const u8 BTL_RESULT_LUT[7][5] = {
+static const u8 BATTLE_RESULT_LUT[7][5] = {
     {0, 0, 0, 0, 0},
     {1, 1, 1, 1, 0},
     {0, 0, 0, 0, 0},
@@ -193,8 +193,8 @@ static GameEventReturnCode EventWildBattleCall_Callback(GameEvent *event, u32 *s
         species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
         form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
         field = GSYS_GetField(gsys);
-        EventBattleCall_DecideEnvWild(species, form, wk->encountMode, wk->setup->battleStyle == BTL_STYLE_DOUBLE, field,
-                                      &battleWork->encEffect, &battleWork->setup->fieldSituation.bgm);
+        EventBattleCall_DecideEnvWild(species, form, wk->encounterMode, wk->setup->battleStyle == BTL_STYLE_DOUBLE,
+                                      field, &battleWork->encEffect, &battleWork->setup->fieldSituation.bgm);
         GameEvent_ChainNext(event, battle);
         (*state)++;
         break;
@@ -203,7 +203,7 @@ static GameEventReturnCode EventWildBattleCall_Callback(GameEvent *event, u32 *s
         u32 result = GameData_GetLastBtlResult(gameData);
         BOOL defeat = IsBattleResultDefeat(result, 0);
 
-        if (result == BTL_RESULT_CAPTURE && wk->specialIndex != N_POKE_NONE) {
+        if (result == BTL_RESULT_CAPTURE && wk->specialIndex != N_POKEMON_NONE) {
             EncountSave *save = SaveControl_GetEncountSave(GameData_GetSaveControl(gameData));
 
             SetNPokeCaught(save, wk->specialIndex);
@@ -243,45 +243,45 @@ static GameEventReturnCode EventWildBattleCall_Callback(GameEvent *event, u32 *s
 }
 
 GameEvent *EventWildBattleCall_CreateCore(GameSystem *gsys, Field *field, BtlSetup *setup, u8 callerReturns,
-                                          u32 encountMode, u8 specialIndex) {
+                                          u32 encounterMode, u8 specialIndex) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventWildBattleCall_Callback, sizeof(EventWildBattleCallWork));
     EventWildBattleCallWork *work = GameEvent_GetData(event);
 
     work->gsys = gsys;
     work->setup = setup;
     work->callerReturns = callerReturns;
-    work->encountMode = encountMode;
+    work->encounterMode = encounterMode;
     work->specialIndex = specialIndex;
     work->wasFishing = BtlSetup_CheckFlag(setup, BTL_SETUP_FLAG_FISHING);
-    if (encountMode == ENCOUNT_MODE_EFFECT) {
+    if (encounterMode == ENCOUNTER_MODE_EFFECT) {
         BtlSetup_SetFlag(setup, BTL_SETUP_FLAG_EFFECT_ENCOUNT);
     }
     EventBattleCall_BroadcastWildBattle(setup, BATTLE_BEACON_START);
     RecordAddOne(GameData_GetRecords(GSYS_GetGameData(gsys)), 5);
-    EffectEncount_ConsumeSpot(Field_GetEncountSystem(field));
+    EffectEncounter_ConsumeSpot(Field_GetEncountSystem(field));
     return event;
 }
 
 GameEvent *EventWildBattleCall_Create(GameSystem *gsys, Field *field, BtlSetup *setup, u8 callerReturns,
-                                      u32 encountMode) {
-    return EventWildBattleCall_CreateCore(gsys, field, setup, callerReturns, encountMode, N_POKE_NONE);
+                                      u32 encounterMode) {
+    return EventWildBattleCall_CreateCore(gsys, field, setup, callerReturns, encounterMode, N_POKEMON_NONE);
 }
 
 GameEvent *EventTrainerBattleCall_Create(GameSystem *gsys, Field *field, u32 style, u32 partnerId, u32 trainerId,
                                          u32 trainerId2, u32 flags) {
     GameEvent *event = GameEvent_Create(gsys, NULL, EventBattleCall_Callback, sizeof(EventBattleCallWork));
     EventBattleCallWork *work = GameEvent_GetData(event);
-    EncountSystem *encountSystem;
+    EncountSystem *encounterSystem;
     GameData *gameData;
     GameRecords *records;
     BtlSetup *setup;
 
     work->flags = flags;
-    encountSystem = Field_GetEncountSystem(field);
+    encounterSystem = Field_GetEncountSystem(field);
     gameData = GSYS_GetGameData(gsys);
     records = GameData_GetRecords(gameData);
     setup = BtlSetup_Create(4);
-    BtlSetup_SetTrainerLocal(encountSystem, setup, style, partnerId, trainerId, trainerId2, 4);
+    BattleSetup_SetTrainerLocal(encounterSystem, setup, style, partnerId, trainerId, trainerId2, 4);
     adjustPkmLvForChallengeKeys(setup, gameData, Field_GetPlayerStateZoneID(field));
     EventBattleCall_BroadcastTrainerBattle(trainerId, BATTLE_BEACON_START);
     RecordAddOne(records, 6);
@@ -309,7 +309,7 @@ GameEvent *EventTrainerBattleCall_Create(GameSystem *gsys, Field *field, u32 sty
         }
     }
     EventBattleCall_DecideEnvTrainer(trainerId, field, &work->encEffect, &work->setup->fieldSituation.bgm);
-    EffectEncount_ConsumeSpot(Field_GetEncountSystem(field));
+    EffectEncounter_ConsumeSpot(Field_GetEncountSystem(field));
     return event;
 }
 
@@ -322,7 +322,7 @@ GameEvent *EventBSubwayBattleCall_Create(GameSystem *gsys, Field *field, BtlSetu
     work->noBlackout = TRUE;
     work->callerFreesSetup = TRUE;
     work->encEffect = 9;
-    EffectEncount_ConsumeSpot(Field_GetEncountSystem(field));
+    EffectEncounter_ConsumeSpot(Field_GetEncountSystem(field));
     return event;
 }
 
@@ -336,7 +336,7 @@ GameEvent *CreateTrialHouseBattleEvent(GameSystem *gsys, Field *field, BtlSetup 
     work->noBlackout = TRUE;
     work->encEffect = 9;
     work->setup->fieldSituation.bgm = SEQ_BGM_VS_SUBWAY_TRAINER;
-    EffectEncount_ConsumeSpot(Field_GetEncountSystem(field));
+    EffectEncounter_ConsumeSpot(Field_GetEncountSystem(field));
     return event;
 }
 
@@ -354,7 +354,7 @@ GameEvent *EventInfinityDungeonBattleCall_Create(GameSystem *gsys, Field *field,
     work->encEffect = 9;
     work->setup->fieldSituation.bgm = SEQ_BGM_VS_TRAINER;
     work->setup->fieldSituation.winBgm = SEQ_BGM_WIN2;
-    EffectEncount_ConsumeSpot(Field_GetEncountSystem(field));
+    EffectEncounter_ConsumeSpot(Field_GetEncountSystem(field));
     return event;
 }
 
@@ -367,7 +367,7 @@ GameEvent *EventWbtBattleCall_Create(GameSystem *gsys, Field *field, BtlSetup *s
     work->noBlackout = TRUE;
     work->callerFreesSetup = TRUE;
     work->encEffect = 0x1c;
-    EffectEncount_ConsumeSpot(Field_GetEncountSystem(field));
+    EffectEncounter_ConsumeSpot(Field_GetEncountSystem(field));
     return event;
 }
 
@@ -447,7 +447,7 @@ static GameEventReturnCode EventBattleCall_Callback(GameEvent *event, u32 *state
         GameEvent_ChainNext(event, EventBattleBGMPlay_Create(gsys, wk->setup->fieldSituation.bgm));
         (*state)++;
         break;
-    case BATTLE_CALL_STEP_ENC_EFFECT:
+    case BATTLE_CALL_STEP_ENCOUNTER_EFFECT:
         EncEff_StartEvent(Field_GetEncEff(field), event, wk->encEffect);
         (*state)++;
         break;
@@ -500,7 +500,7 @@ static GameEventReturnCode EventBattleCall_Callback(GameEvent *event, u32 *state
         }
         EventBattleCall_SyncGameDataOnReturn(wk, gameData);
         if (wk->isTrialHouse) {
-            SyncTrialHouseWkStatsFromBattle(*GetTrialHouseWkPPtr(gameData), wk->setup);
+            SyncTrialHouseWorkStatsFromBattle(*GetTrialHouseWkPPtr(gameData), wk->setup);
         }
         (*state)++;
         index = OS_GetVBlankCount() & 1;
@@ -535,10 +535,10 @@ static GameEventReturnCode EventBattleCall_Callback(GameEvent *event, u32 *state
     case BATTLE_CALL_STEP_OPEN_FIELD:
         if (wk->noBlackout == FALSE && EventBattleCall_IsResultDefeat(wk) == TRUE) {
             if (wk->callerReturns == TRUE) {
-                EventBattleCall_ReleaseBtlSetup(wk);
+                EventBattleCall_ReleaseBattleSetup(wk);
                 return GAMEEVENT_DONE;
             }
-            EventBattleCall_ReleaseBtlSetup(wk);
+            EventBattleCall_ReleaseBattleSetup(wk);
             GameEvent_Replace(event, EventBattleLose_Create(gsys));
             return GAMEEVENT_CONTINUE;
         }
@@ -560,7 +560,7 @@ static GameEventReturnCode EventBattleCall_Callback(GameEvent *event, u32 *state
         (*state)++;
         break;
     case BATTLE_CALL_STEP_END:
-        EventBattleCall_ReleaseBtlSetup(wk);
+        EventBattleCall_ReleaseBattleSetup(wk);
         return GAMEEVENT_DONE;
     }
     if (seed % 0x1933 != 0) {
@@ -681,7 +681,7 @@ BOOL IsBattleResultDefeat(u32 result, u32 battleType) {
     if (battleType == BTL_TYPE_CAPTURE_DEMO) {
         return FALSE;
     }
-    if (BTL_RESULT_LUT[result][battleType] == 0) {
+    if (BATTLE_RESULT_LUT[result][battleType] == 0) {
         return TRUE;
     }
     return FALSE;
@@ -717,7 +717,7 @@ static void EventBattleCall_Setup(EventBattleCallWork *work, GameSystem *gsys, B
     work->isTrialHouse = FALSE;
 }
 
-static void EventBattleCall_ReleaseBtlSetup(EventBattleCallWork *work) {
+static void EventBattleCall_ReleaseBattleSetup(EventBattleCallWork *work) {
     if (work->callerFreesSetup == FALSE) {
         BtlSetup_Free(work->setup);
     }

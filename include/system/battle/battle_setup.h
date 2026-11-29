@@ -99,7 +99,7 @@ enum {
 
 // What BtlSetup.flags holds, which BtlSetup_SetFlag sets and BtlSetup_CheckFlag and BtlSetup_IsBattleType read
 enum {
-    // A fishing encounter (BtlSetup_CreateFishing): the Dive Ball's bonus, and the player's reflection after it
+    // A fishing encounter (BattleSetup_CreateFishing): the Dive Ball's bonus, and the player's reflection after it
     BTL_SETUP_FLAG_FISHING = 1 << 0,
     // The player has met Amanita, from the event flag that picks whose PC a caught Pokémon is sent to
     // (event_battle_return.c)
@@ -127,9 +127,9 @@ enum {
     BTL_SETUP_FLAG_SHORT_IDLE_WAIT = 1 << 11,
     // A link battle keeps the players' text speed and battle scene settings rather than fast text without effects
     BTL_SETUP_FLAG_PLAYER_CONFIG = 1 << 12,
-    // One of N's Pokémon (FieldEncount_SetupNPoke), with its own encounter message
+    // One of N's Pokémon (FieldEncounter_SetupNPokemon), with its own encounter message
     BTL_SETUP_FLAG_N_POKEMON = 1 << 13,
-    // An encounter in rustling grass, a dust cloud or rippling water (ENCOUNT_MODE_EFFECT), which a Funfest mission
+    // An encounter in rustling grass, a dust cloud or rippling water (ENCOUNTER_MODE_EFFECT), which a Funfest mission
     // counts (GameBeaconSys_SendDefeatMission)
     BTL_SETUP_FLAG_EFFECT_ENCOUNT = 1 << 14,
     // A Pokémon disguised as an item, as the scripts' Foongus and Amoonguss are, which a Funfest mission counts

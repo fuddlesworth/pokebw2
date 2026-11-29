@@ -81,7 +81,7 @@ struct FaceUpWork {
     FaceUpAnim mouth;
     BOOL endBlack;
     // No message has printed since the mouth was readied
-    BOOL waitingForMsg;
+    BOOL waitingForMessage;
 };
 
 static GameEventReturnCode EventFaceUpStart_Callback(GameEvent *event, u32 *state, void *data);
@@ -152,10 +152,10 @@ GameEvent *EventFaceUpStart_Create(u8 type, u8 unused, u16 endBlack, GameSystem 
     work->eyes.interval = 2;
 
     event = GameEvent_Create(gsys, NULL, EventFaceUpStart_Callback, 0);
-    work->tcb = GFL_TCBMgrAddTask(Field_GetTCBMgr(field), FaceUp_Task, work, 0);
+    work->tcb = GFL_TCBMgrAddTask(Field_GetTCBManager(field), FaceUp_Task, work, 0);
     work->vblankTcb = GFL_VBlankTCBAdd(FaceUp_VBlankTask, work, 1);
     work->talkEnded = FALSE;
-    work->waitingForMsg = TRUE;
+    work->waitingForMessage = TRUE;
     return event;
 }
 
@@ -193,7 +193,7 @@ static GameEventReturnCode EventFaceUpStart_Callback(GameEvent *event, u32 *stat
 }
 
 static void FaceUp_LoadGraphics(FaceUpWork *work, Field *field) {
-    FieldMsgBG *msgBGSys;
+    FieldMsgBG *messageBGSystem;
     BGSetup setup;
     u32 charFile;
     u32 scrFile;
@@ -212,9 +212,9 @@ static void FaceUp_LoadGraphics(FaceUpWork *work, Field *field) {
                          GX_BG_CHARBASE(0x04000));
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG3, GX_PLANEMASK_BG2, 0, 16);
 
-    msgBGSys = Field_GetMsgBGSys(field);
-    if (MsgBGPrinter_ReleaseSysFrame(msgBGSys)) {
-        MsgBGPrinter_RequestSysFrame(msgBGSys);
+    messageBGSystem = Field_GetMsgBGSys(field);
+    if (MessageBGPrinter_ReleaseSystemFrame(messageBGSystem)) {
+        MessageBGPrinter_RequestSystemFrame(messageBGSystem);
     } else {
         GFL_BGSysReleaseBG(FACEUP_BG_FACE);
     }
@@ -286,7 +286,7 @@ void FaceUp_StartTalk(Field *field) {
     FaceUpWork *work = *Field_GetNDemoDataHandle(field);
 
     work->talkEnded = FALSE;
-    work->waitingForMsg = TRUE;
+    work->waitingForMessage = TRUE;
 }
 
 static GameEventReturnCode EventFaceUpEnd_Callback(GameEvent *event, u32 *state, void *data) {
@@ -339,7 +339,7 @@ static void FaceUp_Free(Field *field, FaceUpWork *work) {
     G2_SetBG3ControlText(work->bg3Control.screenSize, work->bg3Control.colorMode, work->bg3Control.screenBase,
                          work->bg3Control.charBase);
     PlaceName_RestoreWindow(placeName);
-    MsgBGPrinter_RequestSysFrame(Field_GetMsgBGSys(field));
+    MessageBGPrinter_RequestSystemFrame(Field_GetMsgBGSys(field));
     G2_BlendNone();
     FaceUp_RestoreBGPriorities(work);
     FaceUp_RestoreEnabledBGs(work);
@@ -386,15 +386,15 @@ static BOOL FaceUp_UpdateFadeIn(FaceUpWork *work) {
 static void FaceUp_Task(TCB *tcb, void *data) {
     FaceUpWork *work = data;
     InfoMsgWin *window;
-    u32 msgState;
+    u32 messageState;
 
-    if (!work->talkEnded && FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_MSG) &&
+    if (!work->talkEnded && FieldScriptSubEvent_IsRegistered(SCRIPT_SUB_EVENT_MESSAGE) &&
         (window = getMapDisplayInfoPtr(work->env)) != NULL) {
-        msgState = MsgBGPrinter_GetPlainWinStreamState(window);
-        if (msgState == PRINT_STREAM_RUNNING) {
+        messageState = MessageBGPrinter_GetPlainWindowStreamState(window);
+        if (messageState == PRINT_STREAM_RUNNING) {
             work->mouth.stopped = FALSE;
-            work->waitingForMsg = FALSE;
-        } else if (msgState == PRINT_STREAM_DONE && !work->waitingForMsg) {
+            work->waitingForMessage = FALSE;
+        } else if (messageState == PRINT_STREAM_DONE && !work->waitingForMessage) {
             work->talkEnded = TRUE;
         }
     }

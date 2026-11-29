@@ -10,33 +10,33 @@
 
 // Sets the character that ends strings, 0xffff unless changed
 void GFL_StrBufSetTerminator(u16 terminator);
-BOOL GFL_StrBufIsValid(const StrBuf *strbuf);
+BOOL GFL_StrBufIsValid(const StrBuf *stringBuffer);
 // A buffer for size characters, the terminator included
 StrBuf *GFL_StrBufCreate(u32 size, HeapID heapId);
-void GFL_StrBufFree(StrBuf *strbuf);
-void GFL_StrBufClear(StrBuf *strbuf);
+void GFL_StrBufFree(StrBuf *stringBuffer);
+void GFL_StrBufClear(StrBuf *stringBuffer);
 // Copies a string to a buffer that is large enough for it, or leaves the buffer as it was
 void GFL_StrBufCopy(StrBuf *dest, const StrBuf *src);
 void GFL_StrBufCopyString(StrBuf *dest, const u16 *str, u32 length);
-StrBuf *GFL_StrBufClone(const StrBuf *strbuf, HeapID heapId);
+StrBuf *GFL_StrBufClone(const StrBuf *stringBuffer, HeapID heapId);
 // Returns TRUE if the strings are the same
 BOOL GFL_StrBufCmp(const StrBuf *a, const StrBuf *b);
-u32 GFL_StrBufGetCharCount(const StrBuf *strbuf);
+u32 GFL_StrBufGetCharCount(const StrBuf *stringBuffer);
 // Cuts the string to length characters
-void GFL_StringBufInsertTerminator(StrBuf *strbuf, u32 length);
+void GFL_StringBufInsertTerminator(StrBuf *stringBuffer, u32 length);
 // Sets a buffer to a terminated string, or as much of it as fits
-void GFL_StrBufLoadString(StrBuf *strbuf, const u16 *src);
+void GFL_StrBufLoadString(StrBuf *stringBuffer, const u16 *src);
 // Sets a string buffer to a string of up to length characters
-void GFL_StrBufLoadFixedString(StrBuf *strbuf, const u16 *str, unsigned int length);
+void GFL_StrBufLoadFixedString(StrBuf *stringBuffer, const u16 *str, unsigned int length);
 // Sets a buffer to length characters, the terminator included
-void GFL_StrBufCopyString(StrBuf *strbuf, const u16 *src, u32 length);
+void GFL_StrBufCopyString(StrBuf *stringBuffer, const u16 *src, u32 length);
 // Copies the string out, at most size characters
-void GFL_StrBufStoreString(const StrBuf *strbuf, u16 *dest, u32 size);
-const u16 *GFL_StrBufGetStringPtr(const StrBuf *strbuf);
+void GFL_StrBufStoreString(const StrBuf *stringBuffer, u16 *dest, u32 size);
+const u16 *GFL_StrBufGetStringPtr(const StrBuf *stringBuffer);
 u16 GFL_StrBufGetTerminator(void);
 // Appends a string, if it fits whole, or a character
 void GFL_StrBufConcat(StrBuf *dest, const StrBuf *src);
-void GFL_StrBufAppend(StrBuf *strbuf, u16 c);
+void GFL_StrBufAppend(StrBuf *stringBuffer, u16 c);
 
 // From mystatus.c
 void textCopy(const u16 *src, StrBuf *dest);

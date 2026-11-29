@@ -14,13 +14,13 @@ typedef struct {
     // Whether a player's actor that moves far in a frame is drawn running
     u16 allowRun;
     FieldActor *actor;
-} FldCommActEntry;
+} FieldCommActorEntry;
 
 struct FldCommActSys {
     u16 count;
     u16 allowRun;
     MMSys *actorSystem;
-    FldCommActEntry *entries;
+    FieldCommActorEntry *entries;
 };
 
 // What an actor's position block holds while it is another player's actor
@@ -28,15 +28,15 @@ typedef struct {
     const u16 *dir;
     const VecFx32 *pos;
     const u32 *hidden;
-    FldCommActEntry *entry;
-} FldCommActLink;
+    FieldCommActorEntry *entry;
+} FieldCommActorLink;
 
-static void FieldCommActor_Reset(FldCommActEntry *entry);
+static void FieldCommActor_Reset(FieldCommActorEntry *entry);
 static FieldActor *FieldCommActor_Add(FldCommActSys *sys, u16 modelId, const u16 *dir, const VecFx32 *pos,
-                                      const u32 *hidden, FldCommActEntry *entry);
+                                      const u32 *hidden, FieldCommActorEntry *entry);
 static void FieldCommActor_SetMoveWork(FieldActor *actor, const u16 *dir, const VecFx32 *pos, const u32 *hidden,
-                                       FldCommActEntry *entry);
-static u16 FieldCommActor_ConvertDir(u16 dir);
+                                       FieldCommActorEntry *entry);
+static u16 FieldCommActor_ConvertDirection(u16 dir);
 
 FldCommActSys *FldCommActSys_Create(u8 count, MMSys *actorSystem, HeapID heapId, BOOL allowRun) {
     FldCommActSys *sys = GFL_HeapAllocate(heapId, sizeof(FldCommActSys), TRUE, "field_comm_actor.c", 93);
@@ -44,13 +44,13 @@ FldCommActSys *FldCommActSys_Create(u8 count, MMSys *actorSystem, HeapID heapId,
     sys->count = count;
     sys->allowRun = allowRun;
     sys->actorSystem = actorSystem;
-    sys->entries = GFL_HeapAllocate(heapId, sizeof(FldCommActEntry) * count, TRUE, "field_comm_actor.c", 99);
+    sys->entries = GFL_HeapAllocate(heapId, sizeof(FieldCommActorEntry) * count, TRUE, "field_comm_actor.c", 99);
     return sys;
 }
 
 void FldCommActSys_Free(FldCommActSys *sys) {
     u16 i;
-    FldCommActEntry *entry = sys->entries;
+    FieldCommActorEntry *entry = sys->entries;
 
     for (i = 0; i < sys->count; i++, entry++) {
         if (entry->actor != NULL) {
@@ -64,9 +64,9 @@ void FldCommActSys_Free(FldCommActSys *sys) {
 void FldCommActSys_CreateActor(FldCommActSys *sys, u32 netId, u16 modelId, const u16 *dir, const VecFx32 *pos,
                                const u32 *hidden) {
     u16 i;
-    FldCommActEntry *entry = sys->entries;
+    FieldCommActorEntry *entry = sys->entries;
 
-    FieldCommActor_ConvertDir(*dir);
+    FieldCommActor_ConvertDirection(*dir);
     for (i = 0; i < sys->count; i++, entry++) {
         if (entry->actor == NULL) {
             entry->actor = FieldCommActor_Add(sys, modelId, dir, pos, hidden, entry);
@@ -79,7 +79,7 @@ void FldCommActSys_CreateActor(FldCommActSys *sys, u32 netId, u16 modelId, const
 
 void FldCommActSys_DeleteActor(FldCommActSys *sys, u32 netId) {
     u16 i;
-    FldCommActEntry *entry = sys->entries;
+    FieldCommActorEntry *entry = sys->entries;
 
     for (i = 0; i < sys->count; i++, entry++) {
         if (entry->actor != NULL && entry->netId == netId) {
@@ -91,7 +91,7 @@ void FldCommActSys_DeleteActor(FldCommActSys *sys, u32 netId) {
 
 BOOL FldCommActSys_FindActor(FldCommActSys *sys, s16 x, s16 y, s16 z, u32 *netId, u32 *index) {
     u16 count = sys->count;
-    FldCommActEntry *entry;
+    FieldCommActorEntry *entry;
 
     if (*index < count) {
         entry = &sys->entries[*index];
@@ -107,11 +107,11 @@ BOOL FldCommActSys_FindActor(FldCommActSys *sys, s16 x, s16 y, s16 z, u32 *netId
 #endif
                 continue;
             }
-            dy = FldAct_GetGPosY(entry->actor) - y;
+            dy = FieldActor_GetGPositionY(entry->actor) - y;
             if (dy < 0) {
                 dy = -dy;
             }
-            if (dy < 1 && CheckActorVolumeOverGPos(entry->actor, x, z, TRUE)) {
+            if (dy < 1 && CheckActorVolumeOverGPosition(entry->actor, x, z, TRUE)) {
                 *netId = entry->netId;
                 return TRUE;
             }
@@ -121,11 +121,11 @@ BOOL FldCommActSys_FindActor(FldCommActSys *sys, s16 x, s16 y, s16 z, u32 *netId
     return FALSE;
 }
 
-static void FieldCommActor_Reset(FldCommActEntry *entry) {
+static void FieldCommActor_Reset(FieldCommActorEntry *entry) {
     if (entry->actorDeleted == 0) {
         DeleteActor(entry->actor);
     }
-    MI_CpuFill8(entry, 0, sizeof(FldCommActEntry));
+    MI_CpuFill8(entry, 0, sizeof(FieldCommActorEntry));
 }
 
 // The entity that the actors are created from, with the model of each player filled in
@@ -134,7 +134,7 @@ static const ZoneNPC FIELD_COMM_ACTOR_NPC = {
 };
 
 static FieldActor *FieldCommActor_Add(FldCommActSys *sys, u16 modelId, const u16 *dir, const VecFx32 *pos,
-                                      const u32 *hidden, FldCommActEntry *entry) {
+                                      const u32 *hidden, FieldCommActorEntry *entry) {
     MMSys *actorSystem = sys->actorSystem;
     ZoneNPC npc = FIELD_COMM_ACTOR_NPC;
     FieldActor *actor;
@@ -142,36 +142,36 @@ static FieldActor *FieldCommActor_Add(FldCommActSys *sys, u16 modelId, const u16
     npc.modelId = modelId;
     actor = CreateNewActorByEntityNoWKOBJCODE(actorSystem, &npc, 0);
     FieldCommActor_SetMoveWork(actor, dir, pos, hidden, entry);
-    SetActorWPosAll(actor, pos, FieldCommActor_ConvertDir(*dir));
-    FldAct_SetHeightCalcDisabled(actor, TRUE);
-    FldAct_SetMapAttrDisabled(actor, TRUE);
+    SetActorWPositionAll(actor, pos, FieldCommActor_ConvertDirection(*dir));
+    FieldActor_SetHeightCalculationDisabled(actor, TRUE);
+    FieldActor_SetMapAttributeDisabled(actor, TRUE);
     SetActorFlag32(actor, TRUE);
     SetActorCollisionEnabled(actor, FALSE);
-    FldAct_SetIgnoreDisableAll(actor, TRUE);
-    FldAct_SetMoveBitAttrEffectOff(actor, TRUE);
+    FieldActor_SetIgnoreDisableAll(actor, TRUE);
+    FieldActor_SetMoveBitAttributeEffectOff(actor, TRUE);
     return actor;
 }
 
 void FieldCommActor_MoveInit(FieldActor *actor) {
-    ClearActorPositionBlock(actor, sizeof(FldCommActLink));
+    ClearActorPositionBlock(actor, sizeof(FieldCommActorLink));
 }
 
 void FieldCommActor_MoveDelete(FieldActor *actor) {
-    FldCommActLink *link = GetNPCRailPosPtrAddr(actor);
+    FieldCommActorLink *link = GetNPCRailPositionPtrAddr(actor);
 
     link->entry->actorDeleted = 1;
 }
 
 void FieldCommActor_Move(FieldActor *actor) {
-    FldCommActLink *link = GetNPCRailPosPtrAddr(actor);
+    FieldCommActorLink *link = GetNPCRailPositionPtrAddr(actor);
     VecFx32 pos;
     u32 state;
 
-    CheckSetActorFaceDir(actor, FieldCommActor_ConvertDir(*link->dir));
+    CheckSetActorFaceDirection(actor, FieldCommActor_ConvertDirection(*link->dir));
     state = DRAW_STATUS_STOP;
     CopyActorWPos(actor, &pos);
     if (pos.x != link->pos->x || pos.y != link->pos->y || pos.z != link->pos->z) {
-        SetActorWPosAll(actor, link->pos, GetActorFaceDir(actor));
+        SetActorWPositionAll(actor, link->pos, GetActorFaceDir(actor));
         state = DRAW_STATUS_WALK_8F;
         if (link->entry->allowRun != 0) {
             u16 objCode = FldAct_GetObjCode(actor);
@@ -191,12 +191,12 @@ void FieldCommActor_Move(FieldActor *actor) {
                     dz = -dz;
                 }
                 if (dist + dz >= FX32_CONST(4)) {
-                    state = DRAW_STATUS_ANIME_10;
+                    state = DRAW_STATUS_ANIM_10;
                 }
             }
         }
     }
-    FldAct_SetDrawStatus(actor, state);
+    FieldActor_SetDrawStatus(actor, state);
     if (link->hidden != NULL) {
         BOOL hide = FALSE;
 
@@ -208,8 +208,8 @@ void FieldCommActor_Move(FieldActor *actor) {
 }
 
 static void FieldCommActor_SetMoveWork(FieldActor *actor, const u16 *dir, const VecFx32 *pos, const u32 *hidden,
-                                       FldCommActEntry *entry) {
-    FldCommActLink *link = GetNPCRailPosPtrAddr(actor);
+                                       FieldCommActorEntry *entry) {
+    FieldCommActorLink *link = GetNPCRailPositionPtrAddr(actor);
 
     link->dir = dir;
     link->pos = pos;
@@ -217,6 +217,6 @@ static void FieldCommActor_SetMoveWork(FieldActor *actor, const u16 *dir, const 
     link->entry = entry;
 }
 
-static u16 FieldCommActor_ConvertDir(u16 dir) {
+static u16 FieldCommActor_ConvertDirection(u16 dir) {
     return dir;
 }

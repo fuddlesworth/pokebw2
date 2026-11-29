@@ -39,17 +39,17 @@ typedef struct {
     PStatusParam *summaryParam;
     u16 *forgot;
     u16 *slot;
-} PokeMoveReplaceWork;
+} PokemonMoveReplaceWork;
 
-static GameEventReturnCode EventPokeSelect_Callback(GameEvent *event, u32 *state, void *data);
-static GameEventReturnCode EventPokeMoveReplace_Callback(GameEvent *event, u32 *state, void *data);
+static GameEventReturnCode EventPokemonSelect_Callback(GameEvent *event, u32 *state, void *data);
+static GameEventReturnCode EventPokemonMoveReplace_Callback(GameEvent *event, u32 *state, void *data);
 
-GameEvent *EventPokeSelect_Create(GameSystem *gsys, void *args) {
-    PokeSelectArgs *selectArgs = args;
+GameEvent *EventPokemonSelect_Create(GameSystem *gsys, void *args) {
+    PokemonSelectArgs *selectArgs = args;
     GameData *gameData = GSYS_GetGameData(gsys);
     PokeListParam *listParam =
         PokeListParam_Create(gameData, selectArgs->mode, GameData_GetParty(gameData), HEAPID_GAMEEVENT);
-    GameEvent *event = GameEvent_Create(gsys, NULL, EventPokeSelect_Callback, sizeof(PokeSelectWork));
+    GameEvent *event = GameEvent_Create(gsys, NULL, EventPokemonSelect_Callback, sizeof(PokeSelectWork));
     PokeSelectWork *work = GameEvent_GetData(event);
 
     work->gsys = gsys;
@@ -61,8 +61,8 @@ GameEvent *EventPokeSelect_Create(GameSystem *gsys, void *args) {
     return event;
 }
 
-GameEvent *EventMoveTutorPokeSelect_Create(GameSystem *gsys, void *args) {
-    MoveTutorPokeSelectArgs *selectArgs = args;
+GameEvent *EventMoveTutorPokemonSelect_Create(GameSystem *gsys, void *args) {
+    MoveTutorPokemonSelectArgs *selectArgs = args;
     GameData *gameData = GSYS_GetGameData(gsys);
     PokeListParam *listParam = PokeListParam_Create(gameData, 0x18, GameData_GetParty(gameData), HEAPID_GAMEEVENT);
     GameEvent *event;
@@ -70,7 +70,7 @@ GameEvent *EventMoveTutorPokeSelect_Create(GameSystem *gsys, void *args) {
 
     listParam->learnable = selectArgs->learnable;
     listParam->move = selectArgs->move;
-    event = GameEvent_Create(gsys, NULL, EventPokeSelect_Callback, sizeof(PokeSelectWork));
+    event = GameEvent_Create(gsys, NULL, EventPokemonSelect_Callback, sizeof(PokeSelectWork));
     work = GameEvent_GetData(event);
     work->gsys = gsys;
     work->field = GSYS_GetField(gsys);
@@ -81,8 +81,8 @@ GameEvent *EventMoveTutorPokeSelect_Create(GameSystem *gsys, void *args) {
     return event;
 }
 
-GameEvent *EventMusicalPokeSelect_Create(GameSystem *gsys, void *args) {
-    PokeSelectArgs *selectArgs = args;
+GameEvent *EventMusicalPokemonSelect_Create(GameSystem *gsys, void *args) {
+    PokemonSelectArgs *selectArgs = args;
     GameData *gameData = GSYS_GetGameData(gsys);
     PokeParty *party = GameData_GetParty(gameData);
     PokeDexSave *pokedex = GameData_GetPokedex(gameData);
@@ -100,7 +100,7 @@ GameEvent *EventMusicalPokeSelect_Create(GameSystem *gsys, void *args) {
     summaryParam->page = PSTATUS_PAGE_INFO;
     summaryParam->isNationalDex = PokeDex_IsNationalObtained(pokedex);
     summaryParam->fromFieldMenu = FALSE;
-    event = GameEvent_Create(gsys, NULL, EventPokeSelect_Callback, sizeof(PokeSelectWork));
+    event = GameEvent_Create(gsys, NULL, EventPokemonSelect_Callback, sizeof(PokeSelectWork));
     work = GameEvent_GetData(event);
     work->gsys = gsys;
     work->field = GSYS_GetField(gsys);
@@ -111,7 +111,7 @@ GameEvent *EventMusicalPokeSelect_Create(GameSystem *gsys, void *args) {
     return event;
 }
 
-static GameEventReturnCode EventPokeSelect_Callback(GameEvent *event, u32 *state, void *data) {
+static GameEventReturnCode EventPokemonSelect_Callback(GameEvent *event, u32 *state, void *data) {
     PokeSelectWork *work = data;
     GameSystem *gsys = work->gsys;
 
@@ -156,14 +156,14 @@ static GameEventReturnCode EventPokeSelect_Callback(GameEvent *event, u32 *state
     return GAMEEVENT_CONTINUE;
 }
 
-GameEvent *EventPokeMoveReplace_Create(GameSystem *gsys, void *args) {
-    PokeMoveReplaceArgs *replaceArgs = args;
+GameEvent *EventPokemonMoveReplace_Create(GameSystem *gsys, void *args) {
+    PokemonMoveReplaceArgs *replaceArgs = args;
     GameData *gameData = GSYS_GetGameData(gsys);
     PokeParty *party = GameData_GetParty(gameData);
     PStatusParam *summaryParam =
         GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PStatusParam), TRUE, "event_poke_status.c", 269);
     GameEvent *event;
-    PokeMoveReplaceWork *work;
+    PokemonMoveReplaceWork *work;
 
     summaryParam->party = party;
     summaryParam->dataType = PSTATUS_DATA_PARTY;
@@ -178,7 +178,7 @@ GameEvent *EventPokeMoveReplace_Create(GameSystem *gsys, void *args) {
     }
     summaryParam->fromFieldMenu = FALSE;
     summaryParam->gameData = gameData;
-    event = GameEvent_Create(gsys, NULL, EventPokeMoveReplace_Callback, sizeof(PokeMoveReplaceWork));
+    event = GameEvent_Create(gsys, NULL, EventPokemonMoveReplace_Callback, sizeof(PokemonMoveReplaceWork));
     work = GameEvent_GetData(event);
     work->gsys = gsys;
     work->field = GSYS_GetField(gsys);
@@ -188,8 +188,8 @@ GameEvent *EventPokeMoveReplace_Create(GameSystem *gsys, void *args) {
     return event;
 }
 
-static GameEventReturnCode EventPokeMoveReplace_Callback(GameEvent *event, u32 *state, void *data) {
-    PokeMoveReplaceWork *work = data;
+static GameEventReturnCode EventPokemonMoveReplace_Callback(GameEvent *event, u32 *state, void *data) {
+    PokemonMoveReplaceWork *work = data;
     GameSystem *gsys = work->gsys;
 
     switch (*state) {

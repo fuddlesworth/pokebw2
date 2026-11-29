@@ -9,11 +9,11 @@
 #include "struct_decls.h"
 
 // The direction that stands for the player's own tile, and for no direction held
-#define PLAYER_DIR_NONE 9
+#define PLAYER_DIRECTION_NONE 9
 
 BOOL Field_HasPlayer(Field *field);
 BOOL Field_ToggleCycling(Field *field);
-void FieldPlayer_GetWPosInDir(FieldPlayer *player, u16 direction, VecFx32 *position);
+void FieldPlayer_GetWPositionInDirection(FieldPlayer *player, u16 direction, VecFx32 *position);
 u32 FieldPlayer_GetExState(FieldPlayer *player);
 u32 FieldPlayer_DeriveExState(FieldPlayer *player);
 void FieldPlayer_SetSpecialState(FieldPlayer *player, u32 state);
@@ -26,8 +26,8 @@ BOOL FieldPlayer_WaitModelReady(FieldPlayer *player);
 u32 FieldPlayer_GetTileTypeUnder(FieldPlayer *player);
 // The player's grid and rail movement
 void FieldPlayer_InitGrid(FieldPlayer *player, HeapID heapId);
-void FieldPlayer_CreateNogrid(FieldPlayer *player, HeapID heapId);
-u16 FieldPlayer_GetMoveDirByKey(FieldPlayer *player, u32 heldKeys);
+void FieldPlayer_CreateNoGrid(FieldPlayer *player, HeapID heapId);
+u16 FieldPlayer_GetMoveDirectionByKey(FieldPlayer *player, u32 heldKeys);
 BOOL FieldPlayer_CheckMoveBusy(FieldPlayer *player);
 BOOL FieldPlayer_CheckRunningShoesFlag(FieldPlayer *player);
 // The flags of FieldPlayer_UpdateGridMovement: the player has the running shoes, and runs with B held
@@ -35,11 +35,11 @@ BOOL FieldPlayer_CheckRunningShoesFlag(FieldPlayer *player);
 
 void FieldPlayer_UpdateGridMovement(FieldPlayer *player, u32 pressedKeys, u32 heldKeys, u32 flags);
 void FieldPlayer_UpdateRailMovement(FieldPlayer *player, u32 pressedKeys, u32 heldKeys);
-void FieldPlayer_AttachNogridActor(FieldPlayer *player, const RailPosition *pos);
-void FieldPlayer_ResetNogrid(FieldPlayer *player);
-BOOL FieldPlayer_IsNogridForcedMove(FieldPlayer *player);
-RailUnit *FieldPlayer_GetNogridRailWork(FieldPlayer *player);
-u32 FieldPlayer_GetTileTypeInDir(FieldPlayer *player, u16 direction);
+void FieldPlayer_AttachNoGridActor(FieldPlayer *player, const RailPosition *pos);
+void FieldPlayer_ResetNoGrid(FieldPlayer *player);
+BOOL FieldPlayer_IsNoGridForcedMove(FieldPlayer *player);
+RailUnit *FieldPlayer_GetNoGridRailWork(FieldPlayer *player);
+u32 FieldPlayer_GetTileTypeInDirection(FieldPlayer *player, u16 direction);
 FieldActor *FieldPlayer_GetActorInFront(FieldPlayer *player);
 FieldActor *FieldPlayer_GetActorInFrontEx(FieldPlayer *player, fx32 maxHeightDiff);
 BOOL CheckSurfHeightAllow(FieldPlayer *player, u32 direction);
@@ -48,8 +48,8 @@ FieldPlayer *FieldPlayer_Create(PlayerState *state, Field *field, const VecFx32 
 void FieldPlayer_Free(FieldPlayer *player);
 void FieldPlayer_SyncState(FieldPlayer *player);
 void FieldPlayer_ForceBrake(FieldPlayer *player);
-void FieldPlayer_SetRailPos(FieldPlayer *player, const RailPosition *pos);
-void FieldPlayer_GetRailWorldPos(FieldPlayer *player, VecFx32 *pos);
+void FieldPlayer_SetRailPosition(FieldPlayer *player, const RailPosition *pos);
+void FieldPlayer_GetRailWorldPosition(FieldPlayer *player, VecFx32 *pos);
 // The event of walking into an actor, or NULL. Only on the grid. The flags say which events may start: a boulder's
 // push, once the flag that Strength sets is set
 #define OBJ_CONTACT_STRENGTH 0x1
@@ -81,9 +81,9 @@ enum {
 u32 FieldPlayer_GetMoveStatus(FieldPlayer *player);
 u32 FieldPlayer_GetMoveObserveStatus(FieldPlayer *player);
 GameSystem *FieldPlayer_GetGameSystem(FieldPlayer *player);
-// The tile type under the player (PLAYER_DIR_NONE) or a step in the direction, and its height. 0xffffffff if there is
-// no terrain
-u32 FieldPlayer_GetTileTypeInDirEx(FieldPlayer *player, u16 direction, fx32 *height);
+// The tile type under the player (PLAYER_DIRECTION_NONE) or a step in the direction, and its height. 0xffffffff if
+// there is no terrain
+u32 FieldPlayer_GetTileTypeInDirectionEx(FieldPlayer *player, u16 direction, fx32 *height);
 // The player's forms, the hero's and heroine's models
 #define PLAYER_FORM_COUNT 10
 

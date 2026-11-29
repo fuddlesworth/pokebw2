@@ -11,8 +11,8 @@
 #include "nitro/fx.h"
 #include "system/system_aeabi.h"
 
-#define G3DOBJ_ANM_MAX 8
-#define G3DOBJ_ANM_ALL 8
+#define G3DOBJ_ANIM_MAX 8
+#define G3DOBJ_ANIM_ALL 8
 
 // The state of a resource group's textures, none in VRAM, in VRAM, or waiting to be put there, and of an object, free,
 // set up, or waiting for its group's textures before it is
@@ -26,11 +26,11 @@ enum {
 typedef struct {
     G3DResource *model;
     G3DResource *texture;
-    G3DResource *animations[G3DOBJ_ANM_MAX];
+    G3DResource *animations[G3DOBJ_ANIM_MAX];
     u8 animationCount;
     u8 state;
     u8 pad[2];
-} FieldG3DObjResGroup;
+} FieldG3DObjResourceGroup;
 
 typedef struct {
     u32 state : 2;
@@ -40,39 +40,40 @@ typedef struct {
     u32 manualDraw : 1;
     // Set by the object's user once a frame's animation is stepped, and cleared when the frame is drawn
     u32 redraw : 1;
-    u16 resGroup;
+    u16 resourceGroup;
     u16 modelIndex;
     SRTMatrix transform;
     G3DActor *actor;
-    G3DAnimation *animations[G3DOBJ_ANM_MAX];
+    G3DAnimation *animations[G3DOBJ_ANIM_MAX];
 } FieldG3DObj;
 
 struct FieldG3DObjSystem {
     u16 heapId;
     u16 ready;
-    u16 resGroupCount;
+    u16 resourceGroupCount;
     u16 objCount;
-    FieldG3DObjResGroup *resGroups;
+    FieldG3DObjResourceGroup *resourceGroups;
     FieldG3DObj *objs;
     FieldColorPostFX *colorPostFx;
 };
 
-void FieldG3DObjResGroup_SetupTextures(FieldG3DObjResGroup *group);
-void FieldG3DObjResGroup_LoadResources(FieldG3DObjResGroup *group, u16 heapId, FieldG3DObjResRequest *request,
-                                       BOOL setupTextures, FieldColorPostFX *colorPostFx);
-void FieldG3DObjResGroup_Free(FieldG3DObjResGroup *group);
-void FieldG3DObj_Setup(FieldG3DObj *obj, FieldG3DObjResGroup *group, u16 resGroup, u16 modelIndex, u16 heapId,
+void FieldG3DObjResourceGroup_SetupTextures(FieldG3DObjResourceGroup *group);
+void FieldG3DObjResourceGroup_LoadResources(FieldG3DObjResourceGroup *group, u16 heapId,
+                                            FieldG3DObjResourceRequest *request, BOOL setupTextures,
+                                            FieldColorPostFX *colorPostFx);
+void FieldG3DObjResourceGroup_Free(FieldG3DObjResourceGroup *group);
+void FieldG3DObj_Setup(FieldG3DObj *obj, FieldG3DObjResourceGroup *group, u16 resourceGroup, u16 modelIndex, u16 heapId,
                        const VecFx32 *position, BOOL initTransform);
-void FieldG3DObj_Free(FieldG3DObj *obj, FieldG3DObjResGroup *group);
+void FieldG3DObj_Free(FieldG3DObj *obj, FieldG3DObjResourceGroup *group);
 
-FieldG3DObjSystem *FieldG3DObjSystem_Create(HeapID heapId, u16 resGroupCount, u16 objCount) {
+FieldG3DObjSystem *FieldG3DObjSystem_Create(HeapID heapId, u16 resourceGroupCount, u16 objCount) {
     FieldG3DObjSystem *system = GFL_HeapAllocate(heapId, sizeof(FieldG3DObjSystem), TRUE, "field_g3dobj.c", 115);
 
-    system->resGroups =
-        GFL_HeapAllocate(heapId, resGroupCount * sizeof(FieldG3DObjResGroup), TRUE, "field_g3dobj.c", 118);
+    system->resourceGroups =
+        GFL_HeapAllocate(heapId, resourceGroupCount * sizeof(FieldG3DObjResourceGroup), TRUE, "field_g3dobj.c", 118);
     system->objs = GFL_HeapAllocate(heapId, objCount * sizeof(FieldG3DObj), TRUE, "field_g3dobj.c", 121);
     system->heapId = heapId;
-    system->resGroupCount = resGroupCount;
+    system->resourceGroupCount = resourceGroupCount;
     system->objCount = objCount;
     system->ready = TRUE;
     return system;
@@ -81,21 +82,21 @@ FieldG3DObjSystem *FieldG3DObjSystem_Create(HeapID heapId, u16 resGroupCount, u1
 void FieldG3DObjSystem_Free(FieldG3DObjSystem *system) {
     u32 i;
     FieldG3DObj *obj;
-    FieldG3DObjResGroup *group;
+    FieldG3DObjResourceGroup *group;
 
     system->ready = FALSE;
     obj = system->objs;
     for (i = 0; i < system->objCount; i++, obj++) {
         if (obj->state == G3DOBJ_STATE_READY && obj->actor != NULL) {
-            FieldG3DObj_Free(obj, &system->resGroups[obj->resGroup]);
+            FieldG3DObj_Free(obj, &system->resourceGroups[obj->resourceGroup]);
         }
     }
     GFL_HeapFree(system->objs);
-    group = system->resGroups;
-    for (i = 0; i < system->resGroupCount; i++, group++) {
-        FieldG3DObjResGroup_Free(group);
+    group = system->resourceGroups;
+    for (i = 0; i < system->resourceGroupCount; i++, group++) {
+        FieldG3DObjResourceGroup_Free(group);
     }
-    GFL_HeapFree(system->resGroups);
+    GFL_HeapFree(system->resourceGroups);
     GFL_HeapFree(system);
 }
 
@@ -103,23 +104,23 @@ void FieldG3DObjSystem_SetupResources(FieldG3DObjSystem *system) {
     int i;
     int j;
     FieldG3DObj *obj;
-    FieldG3DObjResGroup *group;
-    FieldG3DObjResGroup *groups;
+    FieldG3DObjResourceGroup *group;
+    FieldG3DObjResourceGroup *groups;
 
     if (system->ready == TRUE) {
         obj = system->objs;
-        group = system->resGroups;
-        for (i = 0; i < system->resGroupCount; i++) {
+        group = system->resourceGroups;
+        for (i = 0; i < system->resourceGroupCount; i++) {
             if (group->state == G3DOBJ_STATE_PENDING) {
-                FieldG3DObjResGroup_SetupTextures(group);
+                FieldG3DObjResourceGroup_SetupTextures(group);
             }
             group++;
         }
-        groups = system->resGroups;
+        groups = system->resourceGroups;
         for (j = 0; j < system->objCount; j++) {
             if (obj->state == G3DOBJ_STATE_PENDING) {
-                FieldG3DObj_Setup(obj, &groups[obj->resGroup], obj->resGroup, obj->modelIndex, system->heapId, NULL,
-                                  FALSE);
+                FieldG3DObj_Setup(obj, &groups[obj->resourceGroup], obj->resourceGroup, obj->modelIndex, system->heapId,
+                                  NULL, FALSE);
             }
             obj++;
         }
@@ -149,38 +150,39 @@ void FieldG3DObjSystem_SetColorPostFX(FieldG3DObjSystem *system, FieldColorPostF
     system->colorPostFx = colorPostFx;
 }
 
-u16 FieldG3DObjSystem_AddResGroupCore(FieldG3DObjSystem *system, FieldG3DObjResRequest *request, BOOL setupTextures,
-                                      FieldColorPostFX *colorPostFx) {
+u16 FieldG3DObjSystem_AddResourceGroupCore(FieldG3DObjSystem *system, FieldG3DObjResourceRequest *request,
+                                           BOOL setupTextures, FieldColorPostFX *colorPostFx) {
     u16 i;
-    FieldG3DObjResGroup *group = system->resGroups;
+    FieldG3DObjResourceGroup *group = system->resourceGroups;
 
-    for (i = 0; i < system->resGroupCount; i++, group++) {
+    for (i = 0; i < system->resourceGroupCount; i++, group++) {
         if (group->model == NULL) {
-            FieldG3DObjResGroup_LoadResources(group, system->heapId, request, setupTextures, colorPostFx);
+            FieldG3DObjResourceGroup_LoadResources(group, system->heapId, request, setupTextures, colorPostFx);
             return i;
         }
     }
     return 0;
 }
 
-u16 FieldG3DObjSystem_AddResGroup(FieldG3DObjSystem *system, FieldG3DObjResRequest *request, BOOL setupTextures) {
-    return FieldG3DObjSystem_AddResGroupCore(system, request, setupTextures, system->colorPostFx);
+u16 FieldG3DObjSystem_AddResourceGroup(FieldG3DObjSystem *system, FieldG3DObjResourceRequest *request,
+                                       BOOL setupTextures) {
+    return FieldG3DObjSystem_AddResourceGroupCore(system, request, setupTextures, system->colorPostFx);
 }
 
-void FieldG3DObjSystem_FreeResGroup(FieldG3DObjSystem *system, u16 resGroup) {
-    FieldG3DObjResGroup_Free(&system->resGroups[resGroup]);
+void FieldG3DObjSystem_FreeResourceGroup(FieldG3DObjSystem *system, u16 resourceGroup) {
+    FieldG3DObjResourceGroup_Free(&system->resourceGroups[resourceGroup]);
 }
 
-u16 FieldG3DObjSystem_AddObj(FieldG3DObjSystem *system, u16 resGroup, u16 modelIndex, const VecFx32 *position) {
+u16 FieldG3DObjSystem_AddObj(FieldG3DObjSystem *system, u16 resourceGroup, u16 modelIndex, const VecFx32 *position) {
     u16 i;
     FieldG3DObj *obj = system->objs;
 
     for (i = 0; i < system->objCount; i++, obj++) {
         if (obj->state == G3DOBJ_STATE_NONE && obj->actor == NULL) {
-            FieldG3DObjResGroup *group = &system->resGroups[resGroup];
+            FieldG3DObjResourceGroup *group = &system->resourceGroups[resourceGroup];
 
             if (group->state == G3DOBJ_STATE_PENDING) {
-                obj->resGroup = resGroup;
+                obj->resourceGroup = resourceGroup;
                 obj->modelIndex = modelIndex;
                 obj->state = G3DOBJ_STATE_PENDING;
                 obj->bboxCull = 1;
@@ -192,7 +194,7 @@ u16 FieldG3DObjSystem_AddObj(FieldG3DObjSystem *system, u16 resGroup, u16 modelI
                 }
                 MTX_Identity33_(&obj->transform.rotation);
             } else {
-                FieldG3DObj_Setup(obj, group, resGroup, modelIndex, system->heapId, position, TRUE);
+                FieldG3DObj_Setup(obj, group, resourceGroup, modelIndex, system->heapId, position, TRUE);
             }
             return i;
         }
@@ -205,7 +207,7 @@ void FieldG3DObjSystem_FreeObj(FieldG3DObjSystem *system, u16 objIndex) {
 
     system->ready = FALSE;
     if (obj->state == G3DOBJ_STATE_READY) {
-        FieldG3DObj_Free(obj, &system->resGroups[obj->resGroup]);
+        FieldG3DObj_Free(obj, &system->resourceGroups[obj->resourceGroup]);
     }
     system->ready = TRUE;
 }
@@ -222,14 +224,14 @@ void FieldG3DObjSystem_SetObjectHidden(FieldG3DObjSystem *system, u16 objIndex, 
     system->objs[objIndex].hidden = value;
 }
 
-BOOL FieldG3DObjSystem_StepObjAnm(FieldG3DObjSystem *system, u16 objIndex, fx32 speed) {
+BOOL FieldG3DObjSystem_StepObjAnim(FieldG3DObjSystem *system, u16 objIndex, fx32 speed) {
     BOOL playing = FALSE;
     FieldG3DObj *obj = &system->objs[objIndex];
     int i;
     int count;
 
     if (obj->state == G3DOBJ_STATE_READY) {
-        count = system->resGroups[obj->resGroup].animationCount;
+        count = system->resourceGroups[obj->resourceGroup].animationCount;
         for (i = 0; i < count; i++) {
             if (GFL_G3DActorStepAnmFrame(obj->actor, i, speed)) {
                 playing = TRUE;
@@ -241,14 +243,14 @@ BOOL FieldG3DObjSystem_StepObjAnm(FieldG3DObjSystem *system, u16 objIndex, fx32 
     return playing;
 }
 
-BOOL FieldG3DObjSystem_StepObjAnmLoop(FieldG3DObjSystem *system, u16 objIndex, fx32 speed) {
+BOOL FieldG3DObjSystem_StepObjAnimLoop(FieldG3DObjSystem *system, u16 objIndex, fx32 speed) {
     BOOL playing = FALSE;
     FieldG3DObj *obj = &system->objs[objIndex];
     int i;
     int count;
 
     if (obj->state == G3DOBJ_STATE_READY) {
-        count = system->resGroups[obj->resGroup].animationCount;
+        count = system->resourceGroups[obj->resourceGroup].animationCount;
         for (i = 0; i < count; i++) {
             if (GFL_G3DActorStepAnmFrameLoop(obj->actor, i, speed)) {
                 playing = TRUE;
@@ -260,29 +262,29 @@ BOOL FieldG3DObjSystem_StepObjAnmLoop(FieldG3DObjSystem *system, u16 objIndex, f
     return playing;
 }
 
-void FieldG3DObjSystem_SetAnmFrame(FieldG3DObjSystem *system, u16 objIndex, int anmIndex, fx32 frame) {
+void FieldG3DObjSystem_SetAnimFrame(FieldG3DObjSystem *system, u16 objIndex, int animIndex, fx32 frame) {
     FieldG3DObj *obj = &system->objs[objIndex];
     int count;
     int i;
 
     if (obj->state == G3DOBJ_STATE_READY) {
-        count = system->resGroups[obj->resGroup].animationCount;
-        if (anmIndex == G3DOBJ_ANM_ALL) {
+        count = system->resourceGroups[obj->resourceGroup].animationCount;
+        if (animIndex == G3DOBJ_ANIM_ALL) {
             for (i = 0; i < count; i++) {
                 GFL_G3DActorSetAnmFrame(obj->actor, i, &frame);
             }
-        } else if (anmIndex < count) {
-            GFL_G3DActorSetAnmFrame(obj->actor, anmIndex, &frame);
+        } else if (animIndex < count) {
+            GFL_G3DActorSetAnmFrame(obj->actor, animIndex, &frame);
         }
     }
 }
 
-fx32 FieldG3DObjSystem_GetAnmFrame(FieldG3DObjSystem *system, u16 objIndex, u32 anmIndex) {
+fx32 FieldG3DObjSystem_GetAnimFrame(FieldG3DObjSystem *system, u16 objIndex, u32 animIndex) {
     fx32 frame = 0;
     FieldG3DObj *obj = &system->objs[objIndex];
 
     if (obj->state == G3DOBJ_STATE_READY) {
-        if (!GFL_G3DActorGetAnmFrame(obj->actor, anmIndex, &frame)) {
+        if (!GFL_G3DActorGetAnmFrame(obj->actor, animIndex, &frame)) {
             frame = 0;
         }
     }
@@ -313,7 +315,7 @@ u32 FieldG3DObjSystem_GetObjectRedrawFlag(FieldG3DObjSystem *system, u16 objInde
     return system->objs[objIndex].redraw;
 }
 
-void FieldG3DObjResGroup_SetupTextures(FieldG3DObjResGroup *group) {
+void FieldG3DObjResourceGroup_SetupTextures(FieldG3DObjResourceGroup *group) {
     group->state = G3DOBJ_STATE_NONE;
     if (group->texture != NULL) {
         GFL_G3DResUploadTexData(group->texture);
@@ -323,15 +325,16 @@ void FieldG3DObjResGroup_SetupTextures(FieldG3DObjResGroup *group) {
     group->state = G3DOBJ_STATE_READY;
 }
 
-void FieldG3DObjResGroup_LoadResources(FieldG3DObjResGroup *group, u16 heapId, FieldG3DObjResRequest *request,
-                                       BOOL setupTextures, FieldColorPostFX *colorPostFx) {
+void FieldG3DObjResourceGroup_LoadResources(FieldG3DObjResourceGroup *group, u16 heapId,
+                                            FieldG3DObjResourceRequest *request, BOOL setupTextures,
+                                            FieldColorPostFX *colorPostFx) {
     int i;
 
     if (request->mdlArc != NULL) {
-        group->model = GFL_G3DSysReadArcToolResource(request->mdlArc, request->mdlDatID);
+        group->model = GFL_G3DSysReadArcToolResource(request->mdlArc, request->mdlDataID);
     }
     if (request->texArc != NULL) {
-        group->texture = GFL_G3DSysReadArcToolResource(request->texArc, request->texDatID);
+        group->texture = GFL_G3DSysReadArcToolResource(request->texArc, request->texDataID);
     }
     if (colorPostFx != NULL) {
         G3DResource *res = NULL;
@@ -346,7 +349,7 @@ void FieldG3DObjResGroup_LoadResources(FieldG3DObjResGroup *group, u16 heapId, F
     }
     if (group->model != NULL || group->texture != NULL) {
         if (setupTextures == TRUE) {
-            FieldG3DObjResGroup_SetupTextures(group);
+            FieldG3DObjResourceGroup_SetupTextures(group);
         } else {
             group->state = G3DOBJ_STATE_PENDING;
         }
@@ -355,12 +358,12 @@ void FieldG3DObjResGroup_LoadResources(FieldG3DObjResGroup *group, u16 heapId, F
         group->animationCount = request->anmCount;
         MIi_CpuClear32(0, group->animations, sizeof(group->animations));
         for (i = 0; i < group->animationCount; i++) {
-            group->animations[i] = GFL_G3DSysReadArcToolResource(request->anmArc, request->anmDatIDs[i]);
+            group->animations[i] = GFL_G3DSysReadArcToolResource(request->animArc, request->animDataIDs[i]);
         }
     }
 }
 
-void FieldG3DObjResGroup_Free(FieldG3DObjResGroup *group) {
+void FieldG3DObjResourceGroup_Free(FieldG3DObjResourceGroup *group) {
     int i;
     u8 state = group->state;
 
@@ -383,17 +386,17 @@ void FieldG3DObjResGroup_Free(FieldG3DObjResGroup *group) {
             GFL_G3DResFree(group->animations[i]);
         }
     }
-    MI_CpuFill(group, 0, sizeof(FieldG3DObjResGroup));
+    MI_CpuFill(group, 0, sizeof(FieldG3DObjResourceGroup));
     group->state = G3DOBJ_STATE_READY;
 }
 
-void FieldG3DObj_Setup(FieldG3DObj *obj, FieldG3DObjResGroup *group, u16 resGroup, u16 modelIndex, u16 heapId,
+void FieldG3DObj_Setup(FieldG3DObj *obj, FieldG3DObjResourceGroup *group, u16 resourceGroup, u16 modelIndex, u16 heapId,
                        const VecFx32 *position, BOOL initTransform) {
     int i;
     G3DResource *texture = NULL;
     G3DModel *model;
 
-    obj->resGroup = resGroup;
+    obj->resourceGroup = resourceGroup;
     obj->modelIndex = modelIndex;
     if (group->state == G3DOBJ_STATE_READY) {
         texture = group->model;
@@ -427,7 +430,7 @@ void FieldG3DObj_Setup(FieldG3DObj *obj, FieldG3DObjResGroup *group, u16 resGrou
     obj->state = G3DOBJ_STATE_READY;
 }
 
-void FieldG3DObj_Free(FieldG3DObj *obj, FieldG3DObjResGroup *group) {
+void FieldG3DObj_Free(FieldG3DObj *obj, FieldG3DObjResourceGroup *group) {
     int i;
     G3DModel *model;
 
@@ -444,20 +447,20 @@ void FieldG3DObj_Free(FieldG3DObj *obj, FieldG3DObjResGroup *group) {
     MI_CpuFill(obj, 0, sizeof(FieldG3DObj));
 }
 
-void FieldG3DObjResRequest_Clear(FieldG3DObjResRequest *request) {
-    MIi_CpuClear32(0, request, sizeof(FieldG3DObjResRequest));
+void FieldG3DObjResourceRequest_Clear(FieldG3DObjResourceRequest *request) {
+    MIi_CpuClear32(0, request, sizeof(FieldG3DObjResourceRequest));
 }
 
-void FieldG3DObjResRequest_SetModel(FieldG3DObjResRequest *request, ArcTool *arc, u16 file) {
+void FieldG3DObjResourceRequest_SetModel(FieldG3DObjResourceRequest *request, ArcTool *arc, u16 file) {
     request->mdlArc = arc;
-    request->mdlDatID = file;
+    request->mdlDataID = file;
 }
 
-void FieldG3DObjResRequest_SetAnmArc(FieldG3DObjResRequest *request, ArcTool *arc) {
-    request->anmArc = arc;
+void FieldG3DObjResourceRequest_SetAnimArc(FieldG3DObjResourceRequest *request, ArcTool *arc) {
+    request->animArc = arc;
 }
 
-void FieldG3DObjResRequest_AddAnm(FieldG3DObjResRequest *request, u16 file) {
-    request->anmDatIDs[request->anmCount] = file;
+void FieldG3DObjResourceRequest_AddAnim(FieldG3DObjResourceRequest *request, u16 file) {
+    request->animDataIDs[request->anmCount] = file;
     request->anmCount++;
 }

@@ -134,7 +134,7 @@ struct ItemMenuWork {
     KeyCursor *keyCursor;
     MsgData *msgData;
     WordSet *wordSet;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     StrBuf *expandBuf;
     StrBuf *tempBuf;
     Font *font;

@@ -5,7 +5,7 @@
 #include "gfl/task/task_gf_overlay.h"
 #include "struct_decls.h"
 
-// The Pokémon World Tournament's touch screen (FLD_SUBSCREEN_ID_PWT), overlay 81, named after the ROM's
+// The Pokémon World Tournament's touch screen (FIELD_SUBSCREEN_ID_PWT), overlay 81, named after the ROM's
 // "wbt_subscreen.c". Overlay 36's field subscreen table calls these
 #define OVERLAY_WBT_SUBSCREEN OVERLAY_ID(81)
 

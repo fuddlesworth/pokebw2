@@ -9,12 +9,13 @@
 #include "system/game/game_vm.h"
 #include "system/zone/zone_weather.h"
 
-// The script command that sets the field's weather (a descriptive name). Scrcmd_Weather_FieldSetWeather is swan's name
+// The script command that sets the field's weather (a descriptive name). ScriptCommand_Weather_FieldSetWeather is
+// swan's name
 
 // The zone's own weather
 #define WEATHER_OF_ZONE 0xffff
 
-BOOL Scrcmd_Weather_FieldSetWeather(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Weather_FieldSetWeather(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
     GameData *gameData;
     Field *field;

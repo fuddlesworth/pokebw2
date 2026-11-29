@@ -47,7 +47,7 @@ typedef struct WifiLoginMessage {
     MsgData *msgData;
     WordSet *wordSet;
     Font *font;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     BmpWin *messageWin;
     BmpWin *noticeWin;
     BmpWin *titleWin;

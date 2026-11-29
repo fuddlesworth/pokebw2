@@ -16,7 +16,7 @@
 struct NoGridMapper {
     FieldRailSystem *railSystem;
     RailLoader *railLoader;
-    RailAttr *tilemap;
+    RailAttribute *tilemap;
     FieldSceneArea *sceneArea;
     FieldSceneAreaLoader *sceneAreaLoader;
     BOOL cameraAreaDisabled;
@@ -24,14 +24,14 @@ struct NoGridMapper {
 
 // A map's file in ARCID_RAIL_DATA
 // A header's railFileId or cameraId when the map has no rails or no camera areas
-#define NOGRID_RAIL_NONE 0xffff
-#define NOGRID_CAMERA_NONE 0xffff
+#define NO_GRID_RAIL_NONE 0xffff
+#define NO_GRID_CAMERA_NONE 0xffff
 
 typedef struct {
     // The rail data in ARCID_RAIL_HEADERS, whose second half holds the rails' tile attributes in the same order, or
-    // NOGRID_RAIL_NONE
+    // NO_GRID_RAIL_NONE
     u16 railFileId;
-    // The camera areas, or NOGRID_CAMERA_NONE
+    // The camera areas, or NO_GRID_CAMERA_NONE
     u16 cameraId;
 } NoGridMapperHeader;
 
@@ -46,7 +46,7 @@ NoGridMapper *FieldNoGridMapper_Create(u32 heapId, FieldCamera *camera, FieldSce
     mapper->railLoader = FieldRailLoader_Create(heapId);
     mapper->sceneArea = sceneArea;
     mapper->sceneAreaLoader = sceneAreaLoader;
-    mapper->tilemap = AllocateRailAttrBlock(heapId);
+    mapper->tilemap = AllocateRailAttributeBlock(heapId);
     return mapper;
 }
 
@@ -68,18 +68,18 @@ void FieldNoGridMapper_SetCameraAreaEnabled(NoGridMapper *mapper, BOOL enabled) 
 
 static void FieldNoGridMapper_Load(NoGridMapper *mapper, const NoGridMapperHeader *header, u32 heapId) {
     FieldNoGridMapper_Reset(mapper);
-    if (header->railFileId != NOGRID_RAIL_NONE) {
+    if (header->railFileId != NO_GRID_RAIL_NONE) {
         u32 fileCount = GFL_ArcSysGetDataMax(ARCID_RAIL_HEADERS);
 
         FieldRailLoader_LoadFile(mapper->railLoader, header->railFileId, heapId);
         FieldRailSystem_Load(mapper->railSystem, FieldRailLoader_GetRailData(mapper->railLoader));
         FieldRailTilemap_Load(mapper->tilemap, header->railFileId + fileCount / 2, heapId);
     }
-    if (header->cameraId != NOGRID_CAMERA_NONE) {
+    if (header->cameraId != NO_GRID_CAMERA_NONE) {
         LoadCameraDataToSceneAreaLoader(mapper->sceneAreaLoader, 0, header->cameraId, heapId);
-        BuildSceneArea(mapper->sceneArea, GetFldSceneAreaLoaderCameraData(mapper->sceneAreaLoader),
-                       GetFldSceneAreaLoaderCamCount(mapper->sceneAreaLoader),
-                       GetFldSceneAreaLoaderCamFuncsStaticOffs(mapper->sceneAreaLoader));
+        BuildSceneArea(mapper->sceneArea, GetFieldSceneAreaLoaderCameraData(mapper->sceneAreaLoader),
+                       GetFieldSceneAreaLoaderCameraCount(mapper->sceneAreaLoader),
+                       GetFieldSceneAreaLoaderCameraFuncsStaticOffset(mapper->sceneAreaLoader));
     }
 }
 
@@ -135,20 +135,20 @@ void FieldNoGridMapper_ClearCameraParent(NoGridMapper *mapper) {
     FieldRailSystem_ClearCameraParent(mapper->railSystem);
 }
 
-u32 FieldNoGridMapper_GetTileAtPos(NoGridMapper *mapper, const RailPosition *pos) {
-    return FieldRailTilemap_GetTileAtPos(mapper->tilemap, pos);
+u32 FieldNoGridMapper_GetTileAtPosition(NoGridMapper *mapper, const RailPosition *pos) {
+    return FieldRailTilemap_GetTileAtPosition(mapper->tilemap, pos);
 }
 
-void FieldNoGridMapper_SetPlayerPos(NoGridMapper *mapper, const RailPosition *pos) {
-    FieldRailSystem_SetPlayerPos(mapper->railSystem, pos);
+void FieldNoGridMapper_SetPlayerPosition(NoGridMapper *mapper, const RailPosition *pos) {
+    FieldRailSystem_SetPlayerPosition(mapper->railSystem, pos);
 }
 
 void FieldNoGridMapper_SetLineEnabled(NoGridMapper *mapper, u32 lineId, BOOL enabled) {
     FieldRailSystem_SetLineEnabled(mapper->railSystem, lineId, enabled);
 }
 
-void FieldNoGridMapper_CreatePosExternal(NoGridMapper *mapper, u32 zoneId, u16 componentId, u16 front, u16 side,
-                                         RailPosition *pos, HeapID heapId) {
+void FieldNoGridMapper_CreatePositionExternal(NoGridMapper *mapper, u32 zoneId, u16 componentId, u16 front, u16 side,
+                                              RailPosition *pos, HeapID heapId) {
     HeapID tailHeapId = HEAPID_TAIL(heapId);
     NoGridMapperHeader *header =
         GFL_HeapAllocate(tailHeapId, GFL_ArcSysGetDataLength(ARCID_RAIL_DATA, GetRailIDForZone(zoneId)), TRUE,
@@ -158,8 +158,8 @@ void FieldNoGridMapper_CreatePosExternal(NoGridMapper *mapper, u32 zoneId, u16 c
     GFL_ArcSysRead(header, ARCID_RAIL_DATA, GetRailIDForZone(zoneId));
     loader = FieldRailLoader_Create(tailHeapId);
     FieldRailLoader_LoadFile(loader, header->railFileId, tailHeapId);
-    FieldRailSystem_NormalizePos(mapper->railSystem, FieldRailLoader_GetRailData(loader), componentId, front, side,
-                                 pos);
+    FieldRailSystem_NormalizePosition(mapper->railSystem, FieldRailLoader_GetRailData(loader), componentId, front, side,
+                                      pos);
     FieldRailLoader_Free(loader);
     GFL_HeapFree(header);
 }

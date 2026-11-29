@@ -11,12 +11,12 @@
 #include "system/sound/sound_system.h"
 
 #define D06ELECTRIC_MDL_COUNT 4
-#define D06ELECTRIC_ANM_COUNT 5
+#define D06ELECTRIC_ANIM_COUNT 5
 
 typedef struct {
     FieldEffects *effects;
     G3DResource *mdlRes[D06ELECTRIC_MDL_COUNT];
-    G3DResource *anmRes[D06ELECTRIC_ANM_COUNT];
+    G3DResource *anmRes[D06ELECTRIC_ANIM_COUNT];
     G3DAnimation *anm;
     G3DModel *mdl;
     G3DActor *actor;
@@ -52,7 +52,7 @@ typedef struct {
     G3DActor *stoneActor;
     G3DAnimation *anms[2];
     G3DModel *stoneMdl;
-    VecFx32 glowPos;
+    VecFx32 glowPosition;
     G3DActor *glowActor;
     G3DModel *glowMdl;
 } StoneTask;
@@ -97,7 +97,7 @@ void D06Electric_Delete(FieldEffects *effects, void *data) {
 
 static void D06Electric_LoadResources(FieldEffectD06Electric *effect) {
     u32 mdlIds[D06ELECTRIC_MDL_COUNT] = { 80, 78, 79, 81 };
-    u32 anmIds[D06ELECTRIC_ANM_COUNT] = { 106, 124, 125, 126, 127 };
+    u32 animIds[D06ELECTRIC_ANIM_COUNT] = { 106, 124, 125, 126, 127 };
     u32 i;
     ArcTool *arc = FieldEffects_GetArc(effect->effects);
 
@@ -105,8 +105,8 @@ static void D06Electric_LoadResources(FieldEffectD06Electric *effect) {
         effect->mdlRes[i] = GFL_G3DSysReadArcToolResource(arc, mdlIds[i]);
         GFL_G3DResUploadTexData(effect->mdlRes[i]);
     }
-    for (i = 0; i < D06ELECTRIC_ANM_COUNT; i++) {
-        effect->anmRes[i] = GFL_G3DSysReadArcToolResource(arc, anmIds[i]);
+    for (i = 0; i < D06ELECTRIC_ANIM_COUNT; i++) {
+        effect->anmRes[i] = GFL_G3DSysReadArcToolResource(arc, animIds[i]);
     }
     effect->mdl = GFL_G3DMdlCreate(effect->mdlRes[0], 0, effect->mdlRes[0]);
     effect->anm = GFL_G3DAnmCreate(effect->mdl, effect->anmRes[0], 0);
@@ -124,7 +124,7 @@ static void D06Electric_FreeResources(FieldEffectD06Electric *effect) {
         GFL_G3DResFreeTexData(effect->mdlRes[i]);
         GFL_G3DResFree(effect->mdlRes[i]);
     }
-    for (i = 0; i < D06ELECTRIC_ANM_COUNT; i++) {
+    for (i = 0; i < D06ELECTRIC_ANIM_COUNT; i++) {
         GFL_G3DResFree(effect->anmRes[i]);
     }
 }
@@ -146,7 +146,7 @@ void D06Electric_StartSpark(FieldActor *actor, FieldEffects *effects) {
     SparkTaskParams params;
 
     CopyActorWPos(actor, &pos);
-    params.effect = FieldEffects_GetHandleData(effects, FLDEFF_D06_ELECTRIC);
+    params.effect = FieldEffects_GetHandleData(effects, FIELD_EFFECT_D06_ELECTRIC);
     params.pos = pos;
     FieldEffects_TCBCreate(effects, &SPARK_TASK_VTABLE, NULL, 0, &params, 0);
 }
@@ -156,7 +156,7 @@ void FieldTerrainEffectElec_Init(FieldEffectTask *task, void *work) {
     SparkTaskParams *params = FieldEffects_GetObjectParam(task);
 
     sparkTask->effect = params->effect;
-    FieldEffects_SetObjectPos(task, &params->pos);
+    FieldEffects_SetObjectPosition(task, &params->pos);
     GFL_SndSEPlay(SEQ_SE_FLD_49);
 }
 
@@ -186,7 +186,7 @@ static void SparkTask_Draw(FieldEffectTask *task, void *work) {
             sparkTask->done = TRUE;
         }
         MTX_Identity33_(&srt.rotation);
-        FieldEffects_GetObjectPos(task, &srt.translation);
+        FieldEffects_GetObjectPosition(task, &srt.translation);
         GFL_G3DSysDrawObjBBoxCull(actor, &srt);
     }
 }
@@ -194,7 +194,7 @@ static void SparkTask_Draw(FieldEffectTask *task, void *work) {
 FieldEffectTask *StoneTask_StartFollow(FieldEffects *effects, const VecFx32 *pos, FieldActor *actor) {
     StoneTaskParams params;
 
-    params.effect = FieldEffects_GetHandleData(effects, FLDEFF_D06_ELECTRIC);
+    params.effect = FieldEffects_GetHandleData(effects, FIELD_EFFECT_D06_ELECTRIC);
     params.pos = *pos;
     params.actor = actor;
     return FieldEffects_TCBCreate(effects, &STONE_TASK_VTABLE, NULL, 0, &params, 0);
@@ -233,7 +233,7 @@ static void StoneTask_Init(FieldEffectTask *task, void *work) {
     StoneTaskParams *params = FieldEffects_GetObjectParam(task);
 
     *(StoneTaskParams *)stoneTask = *params;
-    FieldEffects_SetObjectPos(task, &stoneTask->pos);
+    FieldEffects_SetObjectPosition(task, &stoneTask->pos);
     stoneTask->stoneMdl = GFL_G3DMdlCreate(stoneTask->effect->mdlRes[1], 0, stoneTask->effect->mdlRes[1]);
     stoneTask->anms[0] = GFL_G3DAnmCreate(stoneTask->stoneMdl, stoneTask->effect->anmRes[1], 0);
     stoneTask->anms[1] = GFL_G3DAnmCreate(stoneTask->stoneMdl, stoneTask->effect->anmRes[2], 0);
@@ -262,10 +262,10 @@ static void StoneTask_Update(FieldEffectTask *task, void *work) {
         VecFx32 pos;
 
         CopyActorWPos(stoneTask->actor, &pos);
-        stoneTask->glowPos = pos;
-        FieldEffects_SetObjectPos(task, &pos);
-        stoneTask->glowPos.y -= FX32_CONST(4);
-        stoneTask->glowPos.z += FX32_CONST(2.5);
+        stoneTask->glowPosition = pos;
+        FieldEffects_SetObjectPosition(task, &pos);
+        stoneTask->glowPosition.y -= FX32_CONST(4);
+        stoneTask->glowPosition.z += FX32_CONST(2.5);
         if (stoneTask->paused == FALSE) {
             GFL_G3DActorStepAnmFrameLoop(stoneTask->stoneActor, 0, FX32_ONE);
         }
@@ -282,16 +282,16 @@ static void StoneTask_Draw(FieldEffectTask *task, void *work) {
     StoneTask *stoneTask = work;
 
     MTX_Identity33_(&srt.rotation);
-    FieldEffects_GetObjectPos(task, &srt.translation);
+    FieldEffects_GetObjectPosition(task, &srt.translation);
     GFL_G3DSysDrawObjBBoxCull(stoneTask->stoneActor, &srt);
-    srt.translation = stoneTask->glowPos;
+    srt.translation = stoneTask->glowPosition;
     GFL_G3DSysDrawObjBBoxCull(stoneTask->glowActor, &srt);
 }
 
 FieldEffectTask *StoneTask_StartPulse(FieldEffects *effects, const VecFx32 *pos) {
     SparkTaskParams params;
 
-    params.effect = FieldEffects_GetHandleData(effects, FLDEFF_D06_ELECTRIC);
+    params.effect = FieldEffects_GetHandleData(effects, FIELD_EFFECT_D06_ELECTRIC);
     params.pos = *pos;
     return FieldEffects_TCBCreate(effects, &MARK_TASK_VTABLE, NULL, 0, &params, 0);
 }
@@ -314,7 +314,7 @@ static void MarkTask_Init(FieldEffectTask *task, void *work) {
     SparkTaskParams *params = FieldEffects_GetObjectParam(task);
 
     *(SparkTaskParams *)markTask = *params;
-    FieldEffects_SetObjectPos(task, &markTask->pos);
+    FieldEffects_SetObjectPosition(task, &markTask->pos);
     markTask->mdl = GFL_G3DMdlCreate(markTask->effect->mdlRes[2], 0, markTask->effect->mdlRes[2]);
     markTask->anms[0] = GFL_G3DAnmCreate(markTask->mdl, markTask->effect->anmRes[3], 0);
     markTask->anms[1] = GFL_G3DAnmCreate(markTask->mdl, markTask->effect->anmRes[4], 0);
@@ -348,6 +348,6 @@ static void MarkTask_Draw(FieldEffectTask *task, void *work) {
     MarkTask *markTask = work;
 
     MTX_Identity33_(&srt.rotation);
-    FieldEffects_GetObjectPos(task, &srt.translation);
+    FieldEffects_GetObjectPosition(task, &srt.translation);
     GFL_G3DSysDrawObjBBoxCull(markTask->actor, &srt);
 }

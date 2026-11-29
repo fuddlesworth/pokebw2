@@ -37,19 +37,19 @@ GameEventReturnCode GimmickGateEvent_ViewBoard(GameEvent *event, u32 *state, voi
 BOOL GimmickGateBoardEntry_Load(GimmickGateBoardEntry *entry, u32 arc, u32 index);
 BOOL GimmickGateBoardEntry_MatchesZone(GimmickGateBoardEntry *entry, u16 zone);
 BOOL GimmickGateBoardEntry_MatchesVersion(GimmickGateBoardEntry *entry);
-void Elboard_Free(Elboard *state);
-void Elboard_Update(Elboard *state, u32 frameStep);
-s32 Elboard_GetTime(Elboard *state);
-u16 Elboard_GetHeapID(Elboard *state);
-void Elboard_SetTime(Elboard *state, fx32 time);
-void Elboard_AddMessage(Elboard *state, const ElboardMessageArg *arg);
-u8 Elboard_GetMessageCount(Elboard *state);
-ElboardMessage *ElboardMessage_Create(Elboard *state, const ElboardMessageArg *arg, u32 index);
-void ElboardMessage_Free(ElboardMessage *message);
-void ElboardMessage_Start(ElboardMessage *message);
-void Elboard_UpdateMessage(Elboard *state, ElboardMessage *message, u32 amount);
-void ElboardMessage_Stop(ElboardMessage *message);
+void ElectronicBoard_Free(Elboard *state);
+void ElectronicBoard_Update(Elboard *state, u32 frameStep);
+s32 ElectronicBoard_GetTime(Elboard *state);
+u16 ElectronicBoard_GetHeapID(Elboard *state);
+void ElectronicBoard_SetTime(Elboard *state, fx32 time);
+void ElectronicBoard_AddMessage(Elboard *state, const ElboardMessageArg *arg);
+u8 ElectronicBoard_GetMessageCount(Elboard *state);
+ElboardMessage *ElectronicBoardMessage_Create(Elboard *state, const ElboardMessageArg *arg, u32 index);
+void ElectronicBoardMessage_Free(ElboardMessage *message);
+void ElectronicBoardMessage_Start(ElboardMessage *message);
+void ElectronicBoard_UpdateMessage(Elboard *state, ElboardMessage *message, u32 amount);
+void ElectronicBoardMessage_Stop(ElboardMessage *message);
 BOOL GimmickGateZoneData_Load(GimmickGateZoneData *dest, u32 arcId, u32 fileId);
-Elboard *Elboard_Create(ElboardInit *init);
+Elboard *ElectronicBoard_Create(ElboardInit *init);
 
 #endif // POKEBW2_FIELD_GIMMICK_GIMMICK_OBJ_ELECTRONIC_BOARD_H

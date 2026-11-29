@@ -140,7 +140,7 @@ typedef struct {
     u16 heapId;
     PokestarSelectScreenBG bg;
     PokestarSelectScreenParam *param;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     PokestarSelectScreenGraphic *graphic;
     TouchBar *touchBar;
     PokestarSelectScreenActorResource touchBarResource;
@@ -250,7 +250,7 @@ static s32 PokestarSelectScreen_ReadKeys(PokestarSelectScreenWork *wk);
 static void PokestarSelectScreen_InitText(PokestarSelectScreenWork *wk);
 static void PokestarSelectScreen_FreeText(PokestarSelectScreenWork *wk);
 static void PokestarSelectScreen_PrintScreens(PokestarSelectScreenWork *wk);
-static void PokestarSelectScreen_PrintCentered(PrintWindow *window, PrintQueue *queue, StrBuf *strbuf, s32 y,
+static void PokestarSelectScreen_PrintCentered(PrintWindow *window, PrintQueue *queue, StrBuf *stringBuffer, s32 y,
                                                Font *font, u16 color);
 static void PokestarSelectScreen_PrintMovie(PokestarSelectScreenWork *wk, s32 screen);
 static void PokestarSelectScreen_SetBlink(PokestarSelectScreenWork *wk, s32 cursor);
@@ -517,7 +517,7 @@ static BOOL PokestarSelectScreen_Exit(GameProc *proc, u32 *state, void *param, v
     PokestarSelectScreen_FreeMarkResource(wk);
     AppTaskMenuRes_Free(wk->menuRes);
     PokestarSelectScreen_FreeTouchBar(wk);
-    GFL_StrBufFree(wk->strbuf);
+    GFL_StrBufFree(wk->stringBuffer);
     PokestarSelectScreen_FreeText(wk);
     PokestarSelectScreenGraphic_Free(wk->graphic);
     heapId = wk->heapId;
@@ -910,7 +910,7 @@ static void PokestarSelectScreen_InitText(PokestarSelectScreenWork *wk) {
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, wk->heapId);
     GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 0, 15 * 0x20, 0x20, HEAPID_POKESTAR_SELECTSCREEN);
     wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_LINES, wk->heapId);
-    wk->strbuf = GFL_StrBufCreate(104, HEAPID_POKESTAR_SELECTSCREEN);
+    wk->stringBuffer = GFL_StrBufCreate(104, HEAPID_POKESTAR_SELECTSCREEN);
     for (i = 0; i < SCREEN_COUNT; i++) {
         wk->movies[i].wordSet = GFL_WordSetSystemCreateDefault(HEAPID_POKESTAR_SELECTSCREEN);
     }
@@ -934,7 +934,7 @@ static void PokestarSelectScreen_FreeText(PokestarSelectScreenWork *wk) {
 
 // Prints the page's rows: the screen's name and the title of its movie
 static void PokestarSelectScreen_PrintScreens(PokestarSelectScreenWork *wk) {
-    StrBuf *strbuf = GFL_StrBufCreate(104, HEAPID_POKESTAR_SELECTSCREEN | HEAPID_TAIL_BIT);
+    StrBuf *stringBuffer = GFL_StrBufCreate(104, HEAPID_POKESTAR_SELECTSCREEN | HEAPID_TAIL_BIT);
     s32 i;
 
     for (i = 0; i < PAGE_SIZE; i++) {
@@ -942,29 +942,29 @@ static void PokestarSelectScreen_PrintScreens(PokestarSelectScreenWork *wk) {
 
         GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[WINDOW_SCREEN + i].window), 0);
         if (wk->sorted[screen]->loaded) {
-            GFL_MsgDataLoadStrbuf(wk->msgData, PokewoodLines_Text_Screen1 + screen, strbuf);
-            PrintWindow_Print(&wk->windows[WINDOW_SCREEN + i], wk->printQueue, 0, 4, strbuf, wk->font,
+            GFL_MsgDataLoadStrbuf(wk->msgData, PokewoodLines_Text_Screen1 + screen, stringBuffer);
+            PrintWindow_Print(&wk->windows[WINDOW_SCREEN + i], wk->printQueue, 0, 4, stringBuffer, wk->font,
                               PRINT_COLOR(1, 2, 0));
-            GFL_MsgDataLoadStrbuf(wk->msgData, PokewoodLines_Text_BrycenMan + wk->sorted[screen]->movie, strbuf);
-            PrintWindow_Print(&wk->windows[WINDOW_SCREEN + i], wk->printQueue, 0, 20, strbuf, wk->font,
+            GFL_MsgDataLoadStrbuf(wk->msgData, PokewoodLines_Text_BrycenMan + wk->sorted[screen]->movie, stringBuffer);
+            PrintWindow_Print(&wk->windows[WINDOW_SCREEN + i], wk->printQueue, 0, 20, stringBuffer, wk->font,
                               PRINT_COLOR(1, 2, 0));
         }
         PokestarSelectScreen_ShowWindow(wk, WINDOW_SCREEN + i);
     }
-    GFL_StrBufFree(strbuf);
+    GFL_StrBufFree(stringBuffer);
 }
 
-static void PokestarSelectScreen_PrintCentered(PrintWindow *window, PrintQueue *queue, StrBuf *strbuf, s32 y,
+static void PokestarSelectScreen_PrintCentered(PrintWindow *window, PrintQueue *queue, StrBuf *stringBuffer, s32 y,
                                                Font *font, u16 color) {
-    s32 textWidth = GFL_FontGetBlockWidth(strbuf, font, 0);
+    s32 textWidth = GFL_FontGetBlockWidth(stringBuffer, font, 0);
     s32 width = BmpWin_GetSizeX(window->window) * 8;
 
-    PrintWindow_Print(window, queue, width / 2 - textWidth / 2, y, strbuf, font, color);
+    PrintWindow_Print(window, queue, width / 2 - textWidth / 2, y, stringBuffer, font, color);
 }
 
 // Prints the upper screen's text for the movie of a screen: its title, tagline and release date
 static void PokestarSelectScreen_PrintMovie(PokestarSelectScreenWork *wk, s32 screen) {
-    StrBuf *strbuf = GFL_StrBufCreate(104, HEAPID_POKESTAR_SELECTSCREEN | HEAPID_TAIL_BIT);
+    StrBuf *stringBuffer = GFL_StrBufCreate(104, HEAPID_POKESTAR_SELECTSCREEN | HEAPID_TAIL_BIT);
     StrBuf *formatted = GFL_StrBufCreate(104, HEAPID_POKESTAR_SELECTSCREEN | HEAPID_TAIL_BIT);
     u32 gender = getTrainerGender(wk->param->playerInfo);
     BOOL empty = FALSE;
@@ -982,28 +982,30 @@ static void PokestarSelectScreen_PrintMovie(PokestarSelectScreenWork *wk, s32 sc
         wk->posterDirty = TRUE;
     } else {
         GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[WINDOW_TITLE].window), 0);
-        GFL_MsgDataLoadStrbuf(wk->msgData, PokewoodLines_Text_BrycenMan + wk->sorted[screen]->movie, strbuf);
-        PokestarSelectScreen_PrintCentered(&wk->windows[WINDOW_TITLE], wk->printQueue, strbuf, 8, wk->font,
+        GFL_MsgDataLoadStrbuf(wk->msgData, PokewoodLines_Text_BrycenMan + wk->sorted[screen]->movie, stringBuffer);
+        PokestarSelectScreen_PrintCentered(&wk->windows[WINDOW_TITLE], wk->printQueue, stringBuffer, 8, wk->font,
                                            PRINT_COLOR(13, 12, 0));
         GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[WINDOW_TAGLINE].window), 0);
-        GFL_MsgDataLoadStrbuf(wk->msgData, sPokestarSelectScreenTaglines[wk->sorted[screen]->movie][gender], strbuf);
-        GFL_WordSetFormatStrbuf(wk->sorted[screen]->wordSet, formatted, strbuf);
+        GFL_MsgDataLoadStrbuf(wk->msgData, sPokestarSelectScreenTaglines[wk->sorted[screen]->movie][gender],
+                              stringBuffer);
+        GFL_WordSetFormatStrbuf(wk->sorted[screen]->wordSet, formatted, stringBuffer);
         PokestarSelectScreen_PrintCentered(&wk->windows[WINDOW_TAGLINE], wk->printQueue, formatted, 6, wk->font,
                                            PRINT_COLOR(13, 12, 0));
         GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[WINDOW_RELEASE].window), 0);
-        GFL_MsgDataLoadStrbuf(wk->msgData, sPokestarSelectScreenReleaseMessages[2], strbuf);
-        PrintWindow_Print(&wk->windows[WINDOW_RELEASE], wk->printQueue, 0, 0, strbuf, wk->font, PRINT_COLOR(15, 14, 0));
-        GFL_MsgDataLoadStrbuf(wk->msgData, sPokestarSelectScreenReleaseMessages[0], strbuf);
+        GFL_MsgDataLoadStrbuf(wk->msgData, sPokestarSelectScreenReleaseMessages[2], stringBuffer);
+        PrintWindow_Print(&wk->windows[WINDOW_RELEASE], wk->printQueue, 0, 0, stringBuffer, wk->font,
+                          PRINT_COLOR(15, 14, 0));
+        GFL_MsgDataLoadStrbuf(wk->msgData, sPokestarSelectScreenReleaseMessages[0], stringBuffer);
         WordSetNumber(wk->wordSet, 0, 2000 + (u8)(wk->sorted[screen]->date >> 24), 4, 0, TRUE);
         WordSetNumber(wk->wordSet, 1, (u8)(wk->sorted[screen]->date >> 16), 2, 2, TRUE);
         WordSetNumber(wk->wordSet, 2, (u8)(wk->sorted[screen]->date >> 8), 2, 2, TRUE);
-        GFL_WordSetFormatStrbuf(wk->wordSet, formatted, strbuf);
+        GFL_WordSetFormatStrbuf(wk->wordSet, formatted, stringBuffer);
         PrintWindow_Print(&wk->windows[WINDOW_RELEASE], wk->printQueue, 96, 0, formatted, wk->font,
                           PRINT_COLOR(15, 14, 0));
-        GFL_MsgDataLoadStrbuf(wk->msgData, sPokestarSelectScreenReleaseMessages[1], strbuf);
+        GFL_MsgDataLoadStrbuf(wk->msgData, sPokestarSelectScreenReleaseMessages[1], stringBuffer);
         WordSetNumber(wk->wordSet, 0, (u8)(wk->sorted[screen]->time >> 16), 2, 2, TRUE);
         WordSetNumber(wk->wordSet, 1, (u8)(wk->sorted[screen]->time >> 8), 2, 2, TRUE);
-        GFL_WordSetFormatStrbuf(wk->wordSet, formatted, strbuf);
+        GFL_WordSetFormatStrbuf(wk->wordSet, formatted, stringBuffer);
         PrintWindow_Print(&wk->windows[WINDOW_RELEASE], wk->printQueue, 184, 0, formatted, wk->font,
                           PRINT_COLOR(15, 14, 0));
         PokestarSelectScreen_SetMarkSequence(wk, 0, sPokestarSelectScreenRankSequences[wk->sorted[screen]->rank]);
@@ -1015,7 +1017,7 @@ static void PokestarSelectScreen_PrintMovie(PokestarSelectScreenWork *wk, s32 sc
         wk->posterDirty = TRUE;
     }
     GFL_StrBufFree(formatted);
-    GFL_StrBufFree(strbuf);
+    GFL_StrBufFree(stringBuffer);
     PokestarSelectScreen_ShowWindow(wk, WINDOW_TITLE);
     PokestarSelectScreen_ShowWindow(wk, WINDOW_TAGLINE);
     PokestarSelectScreen_ShowWindow(wk, WINDOW_RELEASE);
@@ -1054,9 +1056,9 @@ static void PokestarSelectScreen_PrintMessage(PokestarSelectScreenWork *wk, u32 
     wk->windows[WINDOW_MESSAGE].window = window;
     BmpWin_DrawFrame(window, 2, 0x20, 14);
     GFL_BitmapFill(BmpWin_GetBitmap(window), 0xff);
-    GFL_MsgDataLoadStrbuf(wk->msgData, messageId, wk->strbuf);
-    wk->stream = PrintStream_Create(window, 0, 0, wk->strbuf, wk->font, TextSpeed_GetCurrentWait(), wk->tcbManager, 4,
-                                    HEAPID_POKESTAR_SELECTSCREEN, 15);
+    GFL_MsgDataLoadStrbuf(wk->msgData, messageId, wk->stringBuffer);
+    wk->stream = PrintStream_Create(window, 0, 0, wk->stringBuffer, wk->font, TextSpeed_GetCurrentWait(),
+                                    wk->tcbManager, 4, HEAPID_POKESTAR_SELECTSCREEN, 15);
     BmpWin_TransferNow(window);
 }
 
@@ -1097,13 +1099,13 @@ static void PokestarSelectScreen_PrintDetails(PokestarSelectScreenWork *wk, int 
         }
         WordSetNumber(wk->sorted[screen]->wordSet, 4, tenths, 1, 2, TRUE);
         WordSetNumber(wk->sorted[screen]->wordSet, 2, amount, 4, 0, TRUE);
-        GFL_WordSetFormatStrbuf(wk->sorted[screen]->wordSet, wk->strbuf, gross);
+        GFL_WordSetFormatStrbuf(wk->sorted[screen]->wordSet, wk->stringBuffer, gross);
     } else {
         gross = GFL_MsgDataLoadStrbufNew(wk->msgData, PokewoodLines_Text_Billion_2);
-        GFL_StrBufCopy(wk->strbuf, gross);
+        GFL_StrBufCopy(wk->stringBuffer, gross);
     }
-    width = GFL_FontGetBlockWidth(wk->strbuf, wk->font, 0);
-    PrintWindow_PrintNoColor(&wk->windows[WINDOW_DETAILS], wk->printQueue, 216 - width, 56, wk->strbuf, wk->font);
+    width = GFL_FontGetBlockWidth(wk->stringBuffer, wk->font, 0);
+    PrintWindow_PrintNoColor(&wk->windows[WINDOW_DETAILS], wk->printQueue, 216 - width, 56, wk->stringBuffer, wk->font);
     for (i = 0; i < CAST_COUNT; i++) {
         if (wk->sorted[screen]->cast[i] != 0) {
             StrBuf *name = GFL_MsgDataLoadStrbufNew(g_PMLSpeciesNamesResident, wk->sorted[screen]->cast[i]);

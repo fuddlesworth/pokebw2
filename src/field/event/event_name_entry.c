@@ -31,7 +31,7 @@ typedef struct {
     u16 *result;
     BOOL transition;
     StrBuf *name;
-} EventPokeNameEntry;
+} EventPokemonNameEntry;
 
 // The name of the player on the avenue, or of one of the passerbys' messages
 typedef struct {
@@ -59,7 +59,7 @@ typedef struct {
     u16 species;
     u16 form;
     WordSet *wordSet;
-} EventPokeNameWordSetInput;
+} EventPokemonNameWordSetInput;
 
 // The records' entry that counts the Pokémon nicknamed
 #define RECORD_NICKNAMES 30
@@ -70,15 +70,15 @@ enum {
     NAME_ENTRY_STATE_RESULT,
 };
 
-static GameEventReturnCode PokeNameEntry_Callback(GameEvent *event, u32 *state, void *data);
+static GameEventReturnCode PokemonNameEntry_Callback(GameEvent *event, u32 *state, void *data);
 static GameEventReturnCode JoinAvenueNameEntry_Callback(GameEvent *event, u32 *state, void *data);
 static GameEventReturnCode RivalNameEntry_Callback(GameEvent *event, u32 *state, void *data);
-static GameEventReturnCode EventPokeNameWordSetInput_Callback(GameEvent *event, u32 *state, void *data);
+static GameEventReturnCode EventPokemonNameWordSetInput_Callback(GameEvent *event, u32 *state, void *data);
 
 GameEvent *prepareForPokemonNameEntryData(GameSystem *gsys, u16 *result, int slot, BOOL transition) {
     PartyPkm *pkm;
     TrainerGameInfoSave *gameInfo;
-    EventPokeNameEntry *work;
+    EventPokemonNameEntry *work;
     GameEvent *event;
     GameData *gameData;
     u32 species;
@@ -87,7 +87,7 @@ GameEvent *prepareForPokemonNameEntryData(GameSystem *gsys, u16 *result, int slo
     if (PokeParty_GetPkmCount(GameData_GetParty(GSYS_GetGameData(gsys))) <= slot) {
         slot = 0;
     }
-    event = GameEvent_Create(gsys, 0, PokeNameEntry_Callback, sizeof(EventPokeNameEntry));
+    event = GameEvent_Create(gsys, 0, PokemonNameEntry_Callback, sizeof(EventPokemonNameEntry));
     work = GameEvent_GetData(event);
     work->gsys = gsys;
     work->field = GSYS_GetField(gsys);
@@ -105,8 +105,8 @@ GameEvent *prepareForPokemonNameEntryData(GameSystem *gsys, u16 *result, int slo
     return event;
 }
 
-static GameEventReturnCode PokeNameEntry_Callback(GameEvent *event, u32 *state, void *data) {
-    EventPokeNameEntry *work = data;
+static GameEventReturnCode PokemonNameEntry_Callback(GameEvent *event, u32 *state, void *data) {
+    EventPokemonNameEntry *work = data;
 
     switch (*state) {
     case NAME_ENTRY_STATE_CALL:
@@ -291,10 +291,10 @@ static GameEventReturnCode RivalNameEntry_Callback(GameEvent *event, u32 *state,
 
 GameEvent *EventPokeNameWordSetInput_Create(GameSystem *gsys, u16 species, u16 form, u16 *result, WordSet *wordSet) {
     TrainerGameInfoSave *gameInfo = getTrainerGameInfoAddress(GameData_GetSaveControl(GSYS_GetGameData(gsys)));
-    EventPokeNameWordSetInput *work;
+    EventPokemonNameWordSetInput *work;
     GameEvent *event;
 
-    event = GameEvent_Create(gsys, 0, EventPokeNameWordSetInput_Callback, sizeof(EventPokeNameWordSetInput));
+    event = GameEvent_Create(gsys, 0, EventPokemonNameWordSetInput_Callback, sizeof(EventPokemonNameWordSetInput));
     work = GameEvent_GetData(event);
     work->gsys = gsys;
     work->field = GSYS_GetField(gsys);
@@ -306,8 +306,8 @@ GameEvent *EventPokeNameWordSetInput_Create(GameSystem *gsys, u16 species, u16 f
     return event;
 }
 
-static GameEventReturnCode EventPokeNameWordSetInput_Callback(GameEvent *event, u32 *state, void *data) {
-    EventPokeNameWordSetInput *work = data;
+static GameEventReturnCode EventPokemonNameWordSetInput_Callback(GameEvent *event, u32 *state, void *data) {
+    EventPokemonNameWordSetInput *work = data;
     StrBuf *speciesName;
 
     switch (*state) {

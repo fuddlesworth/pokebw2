@@ -19,15 +19,15 @@
 
 #define WORK_ID 1
 
-static GameEventReturnCode SpPokeEvent_JumpMain(GameEvent *event, u32 *state, void *data);
-static GameEventReturnCode SpPokeEvent_WaitFrame(GameEvent *event, u32 *state, void *data);
-static GameEventReturnCode SpPokeEvent_WaitAnimEnd(GameEvent *event, u32 *state, void *data);
-static GameEventReturnCode SpPokeEvent_AppearMain(GameEvent *event, u32 *state, void *data);
+static GameEventReturnCode SpecialPokemonEvent_JumpMain(GameEvent *event, u32 *state, void *data);
+static GameEventReturnCode SpecialPokemonEvent_WaitFrame(GameEvent *event, u32 *state, void *data);
+static GameEventReturnCode SpecialPokemonEvent_WaitAnimEnd(GameEvent *event, u32 *state, void *data);
+static GameEventReturnCode SpecialPokemonEvent_AppearMain(GameEvent *event, u32 *state, void *data);
 
-GameEvent *SpPokeEvent_CreateJump(GameSystem *gsys, u16 mode, const VecFx32 *start, const VecFx32 *end, fx32 height,
-                                  u32 frames) {
+GameEvent *SpecialPokemonEvent_CreateJump(GameSystem *gsys, u16 mode, const VecFx32 *start, const VecFx32 *end,
+                                          fx32 height, u32 frames) {
     Field *field = GSYS_GetField(gsys);
-    SpPokeGimmickWork *work = Field_GetGimmickWorkBlock(field, WORK_ID);
+    SpecialPokemonGimmickWork *work = Field_GetGimmickWorkBlock(field, WORK_ID);
     int actor = 1;
     GameEvent *event;
     int i;
@@ -49,12 +49,12 @@ GameEvent *SpPokeEvent_CreateJump(GameSystem *gsys, u16 mode, const VecFx32 *sta
     work->frames = frames;
     work->frame = 0;
     work->height = height;
-    event = GameEvent_Create(gsys, NULL, SpPokeEvent_JumpMain, 0);
+    event = GameEvent_Create(gsys, NULL, SpecialPokemonEvent_JumpMain, 0);
     work->mode = mode;
     return event;
 }
 
-void SpPokeEvent_Appear(GameSystem *gsys, u16 mode, const VecFx32 *pos) {
+void SpecialPokemonEvent_Appear(GameSystem *gsys, u16 mode, const VecFx32 *pos) {
     Field *field = GSYS_GetField(gsys);
     int actor = 1;
     int i;
@@ -77,33 +77,33 @@ void SpPokeEvent_Appear(GameSystem *gsys, u16 mode, const VecFx32 *pos) {
     }
 }
 
-GameEvent *SpPokeEvent_CreateWaitFrame(GameSystem *gsys, u16 mode) {
-    SpPokeGimmickWork *work = Field_GetGimmickWorkBlock(GSYS_GetField(gsys), WORK_ID);
-    GameEvent *event = GameEvent_Create(gsys, NULL, SpPokeEvent_WaitFrame, 0);
+GameEvent *SpecialPokemonEvent_CreateWaitFrame(GameSystem *gsys, u16 mode) {
+    SpecialPokemonGimmickWork *work = Field_GetGimmickWorkBlock(GSYS_GetField(gsys), WORK_ID);
+    GameEvent *event = GameEvent_Create(gsys, NULL, SpecialPokemonEvent_WaitFrame, 0);
 
     work->mode = mode;
     return event;
 }
 
-GameEvent *SpPokeEvent_CreateWaitAnimEnd(GameSystem *gsys, u16 mode) {
-    SpPokeGimmickWork *work = Field_GetGimmickWorkBlock(GSYS_GetField(gsys), WORK_ID);
-    GameEvent *event = GameEvent_Create(gsys, NULL, SpPokeEvent_WaitAnimEnd, 0);
+GameEvent *SpecialPokemonEvent_CreateWaitAnimEnd(GameSystem *gsys, u16 mode) {
+    SpecialPokemonGimmickWork *work = Field_GetGimmickWorkBlock(GSYS_GetField(gsys), WORK_ID);
+    GameEvent *event = GameEvent_Create(gsys, NULL, SpecialPokemonEvent_WaitAnimEnd, 0);
 
     work->mode = mode;
     return event;
 }
 
 // The value that is step of steps of the way from a to b
-static inline fx32 SpPokeEvent_Lerp(fx32 a, fx32 b, int step, int steps) {
+static inline fx32 SpecialPokemonEvent_Lerp(fx32 a, fx32 b, int step, int steps) {
     fx32 d = b - a;
     return a + d * step / steps;
 }
 
 // Moves the Pokémon a step along the line from the start to the end, raised by an arc that peaks half way
-static GameEventReturnCode SpPokeEvent_JumpMain(GameEvent *event, u32 *state, void *data) {
+static GameEventReturnCode SpecialPokemonEvent_JumpMain(GameEvent *event, u32 *state, void *data) {
     Field *field = GSYS_GetField(GameEvent_GetGameSystem(event));
     FieldExpObjSystem *system = Field_GetExpObjSystem(field);
-    SpPokeGimmickWork *work = Field_GetGimmickWorkBlock(field, WORK_ID);
+    SpecialPokemonGimmickWork *work = Field_GetGimmickWorkBlock(field, WORK_ID);
     int actor = 1;
     VecFx32 pos;
     int arcFrame;
@@ -112,9 +112,9 @@ static GameEventReturnCode SpPokeEvent_JumpMain(GameEvent *event, u32 *state, vo
         actor = 0;
     }
     work->frame++;
-    pos.x = SpPokeEvent_Lerp(work->start.x, work->end.x, work->frame, work->frames);
-    pos.y = SpPokeEvent_Lerp(work->start.y, work->end.y, work->frame, work->frames);
-    pos.z = SpPokeEvent_Lerp(work->start.z, work->end.z, work->frame, work->frames);
+    pos.x = SpecialPokemonEvent_Lerp(work->start.x, work->end.x, work->frame, work->frames);
+    pos.y = SpecialPokemonEvent_Lerp(work->start.y, work->end.y, work->frame, work->frames);
+    pos.z = SpecialPokemonEvent_Lerp(work->start.z, work->end.z, work->frame, work->frames);
     arcFrame = work->frame;
     if (arcFrame >= (work->frames + 1) / 2) {
         arcFrame = work->frames - arcFrame;
@@ -131,10 +131,10 @@ static GameEventReturnCode SpPokeEvent_JumpMain(GameEvent *event, u32 *state, vo
 }
 
 // Waits until the Pokémon's first animation is at a frame
-static GameEventReturnCode SpPokeEvent_WaitFrame(GameEvent *event, u32 *state, void *data) {
+static GameEventReturnCode SpecialPokemonEvent_WaitFrame(GameEvent *event, u32 *state, void *data) {
     Field *field = GSYS_GetField(GameEvent_GetGameSystem(event));
     FieldExpObjSystem *system = Field_GetExpObjSystem(field);
-    SpPokeGimmickWork *work = Field_GetGimmickWorkBlock(field, WORK_ID);
+    SpecialPokemonGimmickWork *work = Field_GetGimmickWorkBlock(field, WORK_ID);
     fx32 frame;
     int actor = 1;
 
@@ -144,16 +144,16 @@ static GameEventReturnCode SpPokeEvent_WaitFrame(GameEvent *event, u32 *state, v
     } else {
         frame = FX32_CONST(34);
     }
-    if (FieldExpObj_GetAnmFrame(system, 0, actor, 0) >= frame) {
+    if (FieldExpObj_GetAnimFrame(system, 0, actor, 0) >= frame) {
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
 }
 
-static GameEventReturnCode SpPokeEvent_WaitAnimEnd(GameEvent *event, u32 *state, void *data) {
+static GameEventReturnCode SpecialPokemonEvent_WaitAnimEnd(GameEvent *event, u32 *state, void *data) {
     Field *field = GSYS_GetField(GameEvent_GetGameSystem(event));
     FieldExpObjSystem *system = Field_GetExpObjSystem(field);
-    SpPokeGimmickWork *work = Field_GetGimmickWorkBlock(field, WORK_ID);
+    SpecialPokemonGimmickWork *work = Field_GetGimmickWorkBlock(field, WORK_ID);
     int actor = 1;
 
     if (work->mode == 0) {
@@ -165,12 +165,12 @@ static GameEventReturnCode SpPokeEvent_WaitAnimEnd(GameEvent *event, u32 *state,
     return GAMEEVENT_CONTINUE;
 }
 
-GameEvent *SpPokeEvent_CreateAppear(GameSystem *gsys, const VecFx32 *pos, u16 actorId, u16 uid) {
+GameEvent *SpecialPokemonEvent_CreateAppear(GameSystem *gsys, const VecFx32 *pos, u16 actorId, u16 uid) {
     Field *field = GSYS_GetField(gsys);
-    SpPokeGimmickWork *work = Field_GetGimmickWorkBlock(field, WORK_ID);
+    SpecialPokemonGimmickWork *work = Field_GetGimmickWorkBlock(field, WORK_ID);
     int i;
     FieldExpObjSystem *system = Field_GetExpObjSystem(field);
-    SpPokeGimmickNpc *npc = work->data.npc;
+    SpecialPokemonGimmickNpc *npc = work->data.npc;
 
     npc->actorId = actorId;
     npc->uid = uid;
@@ -181,18 +181,18 @@ GameEvent *SpPokeEvent_CreateAppear(GameSystem *gsys, const VecFx32 *pos, u16 ac
         FieldExpObj_SetAnm(system, 0, 2, i, TRUE);
         FieldExpObj_SetAnmFrame(system, 0, 2, i, 0);
     }
-    return GameEvent_Create(gsys, NULL, SpPokeEvent_AppearMain, 0);
+    return GameEvent_Create(gsys, NULL, SpecialPokemonEvent_AppearMain, 0);
 }
 
 // At a frame of actor 2's animation, replaces the NPC's actor with the zone's own definition of it, and waits for the
 // animation to end
-static GameEventReturnCode SpPokeEvent_AppearMain(GameEvent *event, u32 *state, void *data) {
+static GameEventReturnCode SpecialPokemonEvent_AppearMain(GameEvent *event, u32 *state, void *data) {
     GameSystem *gsys = GameEvent_GetGameSystem(event);
     Field *field = GSYS_GetField(gsys);
     FieldExpObjSystem *system = Field_GetExpObjSystem(field);
-    SpPokeGimmickWork *work = Field_GetGimmickWorkBlock(field, WORK_ID);
+    SpecialPokemonGimmickWork *work = Field_GetGimmickWorkBlock(field, WORK_ID);
 
-    if (FieldExpObj_GetAnmFrame(system, 0, 2, 0) == FX32_CONST(15)) {
+    if (FieldExpObj_GetAnimFrame(system, 0, 2, 0) == FX32_CONST(15)) {
         u16 actorId = work->data.npc->actorId;
         u16 uid = work->data.npc->uid;
         MMSys *actorSystem = Field_GetActorSystem(field);

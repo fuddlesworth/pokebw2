@@ -20,8 +20,8 @@ void GFL_StrBufSetTerminator(u16 terminator) {
     sTerminator = terminator;
 }
 
-BOOL GFL_StrBufIsValid(const StrBuf *strbuf) {
-    if (strbuf != NULL && strbuf->magic == STRING_BUFFER_MAGIC) {
+BOOL GFL_StrBufIsValid(const StrBuf *stringBuffer) {
+    if (stringBuffer != NULL && stringBuffer->magic == STRING_BUFFER_MAGIC) {
         return TRUE;
     }
     return FALSE;
@@ -29,24 +29,24 @@ BOOL GFL_StrBufIsValid(const StrBuf *strbuf) {
 
 StrBuf *GFL_StrBufCreate(u32 size, HeapID heapId) {
     // The header and size characters, and one more
-    StrBuf *strbuf =
+    StrBuf *stringBuffer =
         GFL_HeapAllocate(heapId, size * sizeof(u16) + sizeof(StrBuf) - sizeof(u16), FALSE, "strbuf.c", 100);
 
-    strbuf->magic = STRING_BUFFER_MAGIC;
-    strbuf->size = size;
-    strbuf->length = 0;
-    strbuf->chars[0] = sTerminator;
-    return strbuf;
+    stringBuffer->magic = STRING_BUFFER_MAGIC;
+    stringBuffer->size = size;
+    stringBuffer->length = 0;
+    stringBuffer->chars[0] = sTerminator;
+    return stringBuffer;
 }
 
-void GFL_StrBufFree(StrBuf *strbuf) {
-    strbuf->magic = 0;
-    GFL_HeapFree(strbuf);
+void GFL_StrBufFree(StrBuf *stringBuffer) {
+    stringBuffer->magic = 0;
+    GFL_HeapFree(stringBuffer);
 }
 
-void GFL_StrBufClear(StrBuf *strbuf) {
-    strbuf->length = 0;
-    strbuf->chars[0] = sTerminator;
+void GFL_StrBufClear(StrBuf *stringBuffer) {
+    stringBuffer->length = 0;
+    stringBuffer->chars[0] = sTerminator;
 }
 
 void GFL_StrBufCopy(StrBuf *dest, const StrBuf *src) {
@@ -56,10 +56,10 @@ void GFL_StrBufCopy(StrBuf *dest, const StrBuf *src) {
     }
 }
 
-StrBuf *GFL_StrBufClone(const StrBuf *strbuf, HeapID heapId) {
-    StrBuf *clone = GFL_StrBufCreate(strbuf->length + 1, heapId);
+StrBuf *GFL_StrBufClone(const StrBuf *stringBuffer, HeapID heapId) {
+    StrBuf *clone = GFL_StrBufCreate(stringBuffer->length + 1, heapId);
 
-    GFL_StrBufCopy(clone, strbuf);
+    GFL_StrBufCopy(clone, stringBuffer);
     return clone;
 }
 
@@ -74,57 +74,57 @@ BOOL GFL_StrBufCmp(const StrBuf *a, const StrBuf *b) {
     return FALSE;
 }
 
-u32 GFL_StrBufGetCharCount(const StrBuf *strbuf) {
-    return strbuf->length;
+u32 GFL_StrBufGetCharCount(const StrBuf *stringBuffer) {
+    return stringBuffer->length;
 }
 
-void GFL_StringBufInsertTerminator(StrBuf *strbuf, u32 length) {
-    if (length < strbuf->length) {
-        strbuf->chars[length] = sTerminator;
-        strbuf->length = length;
+void GFL_StringBufInsertTerminator(StrBuf *stringBuffer, u32 length) {
+    if (length < stringBuffer->length) {
+        stringBuffer->chars[length] = sTerminator;
+        stringBuffer->length = length;
     }
 }
 
-void GFL_StrBufLoadString(StrBuf *strbuf, const u16 *src) {
-    strbuf->length = 0;
+void GFL_StrBufLoadString(StrBuf *stringBuffer, const u16 *src) {
+    stringBuffer->length = 0;
     while (*src != sTerminator) {
-        if (strbuf->length >= strbuf->size - 1) {
+        if (stringBuffer->length >= stringBuffer->size - 1) {
             break;
         }
-        strbuf->chars[strbuf->length++] = *src++;
+        stringBuffer->chars[stringBuffer->length++] = *src++;
     }
-    strbuf->chars[strbuf->length] = sTerminator;
+    stringBuffer->chars[stringBuffer->length] = sTerminator;
 }
 
-void GFL_StrBufLoadFixedString(StrBuf *strbuf, const u16 *str, unsigned int length) {
+void GFL_StrBufLoadFixedString(StrBuf *stringBuffer, const u16 *str, unsigned int length) {
     unsigned int i;
 
-    if (length <= strbuf->size) {
+    if (length <= stringBuffer->size) {
         for (i = 0; i < length - 1; i++) {
-            strbuf->chars[i] = str[i];
-            if (strbuf->chars[i] == sTerminator) {
+            stringBuffer->chars[i] = str[i];
+            if (stringBuffer->chars[i] == sTerminator) {
                 break;
             }
         }
-        strbuf->length = i;
+        stringBuffer->length = i;
         if (i == length - 1) {
-            strbuf->chars[length - 1] = sTerminator;
+            stringBuffer->chars[length - 1] = sTerminator;
         }
     }
 }
 
-void GFL_StrBufCopyString(StrBuf *strbuf, const u16 *src, u32 length) {
-    if (length != 0 && length <= strbuf->size) {
-        MI_CpuCopy8(src, strbuf->chars, length * sizeof(u16));
-        strbuf->length = length - 1;
+void GFL_StrBufCopyString(StrBuf *stringBuffer, const u16 *src, u32 length) {
+    if (length != 0 && length <= stringBuffer->size) {
+        MI_CpuCopy8(src, stringBuffer->chars, length * sizeof(u16));
+        stringBuffer->length = length - 1;
     }
 }
 
-void GFL_StrBufStoreString(const StrBuf *strbuf, u16 *dest, u32 size) {
+void GFL_StrBufStoreString(const StrBuf *stringBuffer, u16 *dest, u32 size) {
     u32 i;
 
     for (i = 0; i < size; i++) {
-        dest[i] = strbuf->chars[i];
+        dest[i] = stringBuffer->chars[i];
         if (dest[i] == sTerminator) {
             break;
         }
@@ -134,8 +134,8 @@ void GFL_StrBufStoreString(const StrBuf *strbuf, u16 *dest, u32 size) {
     }
 }
 
-const u16 *GFL_StrBufGetStringPtr(const StrBuf *strbuf) {
-    return strbuf->chars;
+const u16 *GFL_StrBufGetStringPtr(const StrBuf *stringBuffer) {
+    return stringBuffer->chars;
 }
 
 u16 GFL_StrBufGetTerminator(void) {
@@ -149,9 +149,9 @@ void GFL_StrBufConcat(StrBuf *dest, const StrBuf *src) {
     }
 }
 
-void GFL_StrBufAppend(StrBuf *strbuf, u16 c) {
-    if (strbuf->length + 1 < strbuf->size) {
-        strbuf->chars[strbuf->length++] = c;
-        strbuf->chars[strbuf->length] = sTerminator;
+void GFL_StrBufAppend(StrBuf *stringBuffer, u16 c) {
+    if (stringBuffer->length + 1 < stringBuffer->size) {
+        stringBuffer->chars[stringBuffer->length++] = c;
+        stringBuffer->chars[stringBuffer->length] = sTerminator;
     }
 }

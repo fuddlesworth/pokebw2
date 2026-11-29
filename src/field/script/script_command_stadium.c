@@ -14,14 +14,14 @@
 #include "system/game/game_vm.h"
 #include "system/zone/zone_data.h"
 
-BOOL Scrcmd_Stadium_StadiumLoadTrainerTable(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Stadium_StadiumLoadTrainerTable(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     StadiumTrainerEntry *trainers = GFL_ArcSysReadHeapNewLZ(ARCID_SCRCMD_STADIUM, 0, 0, HEAPID_TAIL(4));
     ScriptWork_SetStadiumTrainers(work, trainers);
     return FALSE;
 }
 
-BOOL Scrcmd_Stadium_StadiumFreeTrainerTable(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Stadium_StadiumFreeTrainerTable(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     StadiumTrainerEntry *trainers = ScriptWork_GetStadiumTrainers(work);
     if (trainers != NULL) {
@@ -31,7 +31,7 @@ BOOL Scrcmd_Stadium_StadiumFreeTrainerTable(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Stadium_StadiumSetupActorSingle(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Stadium_StadiumSetupActorSingle(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     u16 a = ScriptReadAny(vm, env);
     u16 b = ScriptReadAny(vm, env);
@@ -45,7 +45,7 @@ BOOL Scrcmd_Stadium_StadiumSetupActorSingle(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Stadium_StadiumSetupActorsDouble(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Stadium_StadiumSetupActorsDouble(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     u16 a = ScriptReadAny(vm, env);
     u16 b = ScriptReadAny(vm, env);
@@ -59,7 +59,7 @@ BOOL Scrcmd_Stadium_StadiumSetupActorsDouble(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Stadium_StadiumSetupActorsTriple(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Stadium_StadiumSetupActorsTriple(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     u16 npc1 = ScriptReadAny(vm, env);
     u16 npc2 = ScriptReadAny(vm, env);
@@ -79,7 +79,7 @@ BOOL Scrcmd_Stadium_StadiumSetupActorsTriple(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Stadium_StadiumResetTrainerFlags(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Stadium_StadiumResetTrainerFlags(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work;
     EventWork *eventWork;
     s32 i;
@@ -96,7 +96,7 @@ BOOL Scrcmd_Stadium_StadiumResetTrainerFlags(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Stadium_GetRandomDistinctSix(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Stadium_GetRandomDistinctSix(VM *vm, FieldScriptEnv *env) {
     u16 *results[6];
 
     FieldScriptEnv_GetScriptWork(env);

@@ -85,13 +85,13 @@ int TDownloadSave_LoadDownloaded(TDownloadWork *wk) {
     return TDownloadSave_LoadReceived(wk);
 }
 
-void TDownloadSave_LoadString(TDownloadWork *wk, const WbtDownloadData *data, int kind, StrBuf *strbuf) {
+void TDownloadSave_LoadString(TDownloadWork *wk, const WbtDownloadData *data, int kind, StrBuf *stringBuffer) {
     if (kind == T_DOWNLOAD_STRING_NAME) {
-        GFL_StrBufLoadFixedString(strbuf, data->name, WBT_DOWNLOAD_NAME_LENGTH);
+        GFL_StrBufLoadFixedString(stringBuffer, data->name, WBT_DOWNLOAD_NAME_LENGTH);
     } else if (kind == T_DOWNLOAD_STRING_AUTHOR) {
-        GFL_StrBufLoadFixedString(strbuf, data->author, WBT_DOWNLOAD_AUTHOR_LENGTH);
+        GFL_StrBufLoadFixedString(stringBuffer, data->author, WBT_DOWNLOAD_AUTHOR_LENGTH);
     } else if (kind == T_DOWNLOAD_STRING_TEXT) {
-        GFL_StrBufLoadFixedString(strbuf, data->text, WBT_DOWNLOAD_TEXT_LENGTH);
+        GFL_StrBufLoadFixedString(stringBuffer, data->text, WBT_DOWNLOAD_TEXT_LENGTH);
     }
 }
 

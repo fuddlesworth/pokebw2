@@ -126,7 +126,7 @@ static void WbtSetup_LoadActorConfig(ArcTool *handle, u16 objCode, u8 *face, s16
 
     GFL_ArcToolReadRange(handle, 0, offset, sizeof(record), &record);
     *face = WbtSetup_GetBillboardFace(record.spriteControllerType);
-    *resIndex = record.rscIndices.res1;
+    *resIndex = record.rscIndices.resource1;
 }
 
 WbtOv326Param *WbtSetup_CreateWinRecordParam(HeapID heapId, GameSystem *gsys, u16 *var) {

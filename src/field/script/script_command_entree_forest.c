@@ -34,7 +34,7 @@
 // The script variable that holds the actor the player talks to
 #define VAR_TALK_ACTOR 0x8011
 // The area of the forest that isn't one, for warps out of it
-#define ENTREE_FOREST_DIR_EXIT 9
+#define ENTREE_FOREST_DIRECTION_EXIT 9
 
 // The steps of EventEntreeForestBattleCall_Callback: the battle's BGM, the encounter's effect and a step for it to
 // start, the field's close, the capture and its result, the BGM's return, and the field's opening
@@ -86,7 +86,7 @@ typedef struct {
 } EntreeForestWarpData;
 
 // Where the player arrives in the Entralink, leaving the forest by its entrance
-static const VecFx32 sEntralinkArrivalPos = { 0x1f8000, 0x20000, 0x168000 };
+static const VecFx32 sEntralinkArrivalPosition = { 0x1f8000, 0x20000, 0x168000 };
 
 static FieldActor *FieldScriptEnv_FindActor(FieldScriptEnv *env, u16 actorId);
 static void GetTalkActorEntreeForestPkm(FieldScriptEnv *env, EntreeForestPokemon *pokemon);
@@ -95,11 +95,11 @@ static PartyPkm *CreateEntreeForestPkmFromActor(FieldScriptEnv *env, FieldActor 
 static GameEvent *EventEntreeForestBattleCall_Create(GameSystem *gsys, Field *field, PartyPkm *pkm,
                                                      EntreeForestPokemon pokemon, u16 *result, HeapID heapId);
 static GameEventReturnCode EventEntreeForestBattleCall_Callback(GameEvent *event, u32 *state, void *work);
-static void GetEntreeForestArrivalPos(const VecFx32 *pos, u32 dir, VecFx32 *dest);
+static void GetEntreeForestArrivalPosition(const VecFx32 *pos, u32 dir, VecFx32 *dest);
 static GameEvent *EventEntreeForestWarp_CreateToAnother(GameSystem *gsys, u32 dir, u32 area);
 static GameEventReturnCode EventEntreeForestWarp_Callback(GameEvent *event, u32 *state, void *work);
 
-BOOL Scrcmd_EntreeForest_EntreeForestStartBattle(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_EntreeForest_EntreeForestStartBattle(VM *vm, FieldScriptEnv *env) {
     u16 actorId = ScriptReadAny(vm, env);
     u16 *result = ScriptReadVar(vm, env);
     FieldActor *actor;
@@ -118,7 +118,7 @@ BOOL Scrcmd_EntreeForest_EntreeForestStartBattle(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_EntreeForest_EntreeForestSpawnAllPkm(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_EntreeForest_EntreeForestSpawnAllPkm(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     Field *field = GSYS_GetField(gsys);
     u32 actorIdBase;
@@ -131,7 +131,7 @@ BOOL Scrcmd_EntreeForest_EntreeForestSpawnAllPkm(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_EntreeForest_EntreeForestRemovePkm(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_EntreeForest_EntreeForestRemovePkm(VM *vm, FieldScriptEnv *env) {
     u16 actorId = ScriptReadAny(vm, env);
     AreaNPCSave *npcData = getAreaNPCData(GameData_GetSaveControl(FieldScriptEnv_GetGameData(env)));
     FieldActor *actor = FieldScriptEnv_FindActor(env, actorId);
@@ -142,7 +142,7 @@ BOOL Scrcmd_EntreeForest_EntreeForestRemovePkm(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_EntreeForest_EntreeForestToggleKeepPkm(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_EntreeForest_EntreeForestToggleKeepPkm(VM *vm, FieldScriptEnv *env) {
     u16 actorId = ScriptReadAny(vm, env);
     u16 *result = ScriptReadVar(vm, env);
     AreaNPCSave *npcData = getAreaNPCData(GameData_GetSaveControl(FieldScriptEnv_GetGameData(env)));
@@ -156,7 +156,7 @@ BOOL Scrcmd_EntreeForest_EntreeForestToggleKeepPkm(VM *vm, FieldScriptEnv *env) 
     return FALSE;
 }
 
-BOOL Scrcmd_EntreeForest_WordSetLoadEntreeForestPkmName(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_EntreeForest_WordSetLoadEntreeForestPkmName(VM *vm, FieldScriptEnv *env) {
     u16 actorId = ScriptReadAny(vm, env);
     u16 index = ScriptReadAny(vm, env);
     FieldActor *actor;
@@ -171,7 +171,7 @@ BOOL Scrcmd_EntreeForest_WordSetLoadEntreeForestPkmName(VM *vm, FieldScriptEnv *
     return FALSE;
 }
 
-BOOL Scrcmd_EntreeForest_EntreeForestGetInfo(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_EntreeForest_EntreeForestGetInfo(VM *vm, FieldScriptEnv *env) {
     u16 mode = ScriptReadAny(vm, env);
     u16 *result = ScriptReadVar(vm, env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
@@ -203,7 +203,7 @@ BOOL Scrcmd_EntreeForest_EntreeForestGetInfo(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_EntreeForest_MapChangeEntreeForest(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_EntreeForest_MapChangeEntreeForest(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
@@ -217,11 +217,11 @@ BOOL Scrcmd_EntreeForest_MapChangeEntreeForest(VM *vm, FieldScriptEnv *env) {
     if (dir == DIR_DOWN && SymbolMap_IsEntranceArea(area)) {
         field = GSYS_GetField(gsys);
         FieldPlayer_GetWPos(Field_GetPlayer(field), &playerPos);
-        pos = sEntralinkArrivalPos;
+        pos = sEntralinkArrivalPosition;
         pos.x += playerPos.x - FX32_CONST(248);
         event = EventMapChangeWarp_CreateGrid(gsys, field, ZONE_ENTRALINK, &pos, 1, 0);
     } else {
-        if (dir != ENTREE_FOREST_DIR_EXIT) {
+        if (dir != ENTREE_FOREST_DIRECTION_EXIT) {
             area = SymbolMap_GetAdjacentArea(gsys, GameData_GetEntreeForestArea(gameData), dir);
         }
         event = EventEntreeForestWarp_CreateToAnother(gsys, dir, area);
@@ -368,7 +368,7 @@ static GameEventReturnCode EventEntreeForestBattleCall_Callback(GameEvent *event
 }
 
 // Where the player comes out in the area in the direction
-static void GetEntreeForestArrivalPos(const VecFx32 *pos, u32 dir, VecFx32 *dest) {
+static void GetEntreeForestArrivalPosition(const VecFx32 *pos, u32 dir, VecFx32 *dest) {
     *dest = *pos;
     switch (dir) {
     case DIR_UP:
@@ -383,7 +383,7 @@ static void GetEntreeForestArrivalPos(const VecFx32 *pos, u32 dir, VecFx32 *dest
     case DIR_RIGHT:
         dest->x = FX32_CONST(88);
         break;
-    case ENTREE_FOREST_DIR_EXIT:
+    case ENTREE_FOREST_DIRECTION_EXIT:
         break;
     }
 }
@@ -410,8 +410,8 @@ static GameEvent *EventEntreeForestWarp_CreateToAnother(GameSystem *gsys, u32 di
     VecFx32 pos;
 
     GSYS_GetGameData(gsys);
-    GetEntreeForestArrivalPos(GetMModelWPosPtr(FieldPlayer_GetActor(Field_GetPlayer(field))), dir, &pos);
-    return EventEntreeForestWarp_Create(gsys, dir != ENTREE_FOREST_DIR_EXIT, &pos, dir, area);
+    GetEntreeForestArrivalPosition(GetMModelWPositionPtr(FieldPlayer_GetActor(Field_GetPlayer(field))), dir, &pos);
+    return EventEntreeForestWarp_Create(gsys, dir != ENTREE_FOREST_DIRECTION_EXIT, &pos, dir, area);
 }
 
 static GameEventReturnCode EventEntreeForestWarp_Callback(GameEvent *event, u32 *state, void *work) {
@@ -440,7 +440,7 @@ static GameEventReturnCode EventEntreeForestWarp_Callback(GameEvent *event, u32 
         (*state)++;
         break;
     case ENTREE_FOREST_WARP_STEP_WAIT_LOAD:
-        if (FldActSys_IsAsyncLoadPending(Field_GetActorSystem(GSYS_GetField(gsys))) != TRUE) {
+        if (FieldActorSystem_IsAsyncLoadPending(Field_GetActorSystem(GSYS_GetField(gsys))) != TRUE) {
             GameEvent_ChainNext(
                 event, CallFieldMapEntranceInTransition(gsys, field, FIELD_TRANSITION_WIPE_FACING, 0, 0, 0, 0));
             (*state)++;

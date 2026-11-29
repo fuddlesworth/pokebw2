@@ -40,7 +40,7 @@ typedef struct {
 
 typedef struct {
     WordSetAttr attr;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
 } WordSetBuf;
 
 struct WordSet {
@@ -53,7 +53,7 @@ struct WordSet {
 
 static void GFL_WordSetClearBufFlags(WordSetAttr *attr);
 static void GFL_WordSetClearBuf(WordSet *wordSet, u32 index);
-static void GFL_WordSetCopyStrbuf(WordSet *wordSet, u32 index, const StrBuf *strbuf, const WordSetAttr *attr);
+static void GFL_WordSetCopyStrbuf(WordSet *wordSet, u32 index, const StrBuf *stringBuffer, const WordSetAttr *attr);
 static void GFL_WordSetLoadMsg(WordSet *wordSet, u32 index, u32 fileId, u32 messageId);
 
 WordSet *GFL_WordSetSystemCreateDefault(HeapID heapId) {
@@ -73,8 +73,8 @@ WordSet *GFL_WordSetSystemCreate(u32 count, u32 length, HeapID heapId) {
             if (wordSet->bufs != NULL) {
                 for (i = 0; i < count; i++) {
                     GFL_WordSetClearBufFlags(&wordSet->bufs[i].attr);
-                    wordSet->bufs[i].strbuf = GFL_StrBufCreate(length, heapId);
-                    if (wordSet->bufs[i].strbuf == NULL) {
+                    wordSet->bufs[i].stringBuffer = GFL_StrBufCreate(length, heapId);
+                    if (wordSet->bufs[i].stringBuffer == NULL) {
                         break;
                     }
                 }
@@ -92,10 +92,10 @@ void GFL_WordSetSystemFree(WordSet *wordSet) {
 
     if (wordSet->bufs != NULL) {
         for (i = 0; i < wordSet->count; i++) {
-            if (wordSet->bufs[i].strbuf == NULL) {
+            if (wordSet->bufs[i].stringBuffer == NULL) {
                 break;
             }
-            GFL_StrBufFree(wordSet->bufs[i].strbuf);
+            GFL_StrBufFree(wordSet->bufs[i].stringBuffer);
         }
         GFL_HeapFree(wordSet->bufs);
     }
@@ -113,17 +113,17 @@ static void GFL_WordSetClearBufFlags(WordSetAttr *attr) {
 
 static void GFL_WordSetClearBuf(WordSet *wordSet, u32 index) {
     GFL_WordSetClearBufFlags(&wordSet->bufs[index].attr);
-    GFL_StrBufClear(wordSet->bufs[index].strbuf);
+    GFL_StrBufClear(wordSet->bufs[index].stringBuffer);
 }
 
-static void GFL_WordSetCopyStrbuf(WordSet *wordSet, u32 index, const StrBuf *strbuf, const WordSetAttr *attr) {
+static void GFL_WordSetCopyStrbuf(WordSet *wordSet, u32 index, const StrBuf *stringBuffer, const WordSetAttr *attr) {
     if (index < wordSet->count) {
         if (attr != NULL) {
             wordSet->bufs[index].attr = *attr;
         } else {
             GFL_WordSetClearBufFlags(&wordSet->bufs[index].attr);
         }
-        GFL_StrBufCopy(wordSet->bufs[index].strbuf, strbuf);
+        GFL_StrBufCopy(wordSet->bufs[index].stringBuffer, stringBuffer);
     }
 }
 
@@ -137,13 +137,14 @@ static void GFL_WordSetLoadMsg(WordSet *wordSet, u32 index, u32 fileId, u32 mess
     }
 }
 
-void GFL_WordSetSetStrbuf(WordSet *wordSet, u32 index, const StrBuf *strbuf, u32 gender, u32 singular, u32 language) {
+void GFL_WordSetSetStrbuf(WordSet *wordSet, u32 index, const StrBuf *stringBuffer, u32 gender, u32 singular,
+                          u32 language) {
     WordSetAttr attr;
 
     GFL_WordSetClearBufFlags(&attr);
     attr.gender = gender;
     attr.plural = singular == 0 ? TRUE : FALSE;
-    GFL_WordSetCopyStrbuf(wordSet, index, strbuf, &attr);
+    GFL_WordSetCopyStrbuf(wordSet, index, stringBuffer, &attr);
 }
 
 void WordSet_LoadSpeciesName(WordSet *wordSet, u32 index, u32 species) {
@@ -439,9 +440,9 @@ void GFL_WordSetFormatStrbuf(WordSet *wordSet, StrBuf *dest, const StrBuf *src) 
                 if (buf->attr.addLayoutCmd) {
                     u16 param = 0x54;
 
-                    GFL_StrCmdBuild(buf->strbuf, STRCMD_CATEGORY_LAYOUT, STRCMD_LAYOUT_MOVE_X, 1, &param);
+                    GFL_StrCmdBuild(buf->stringBuffer, STRCMD_CATEGORY_LAYOUT, STRCMD_LAYOUT_MOVE_X, 1, &param);
                 }
-                GFL_StrBufUncompress(dest, wordSet->bufs[i].strbuf);
+                GFL_StrBufUncompress(dest, wordSet->bufs[i].stringBuffer);
                 str = GFL_StrCmdSkipCommand(str);
             } else {
                 const u16 *cmd = str;
@@ -461,6 +462,6 @@ void GFL_WordSetClearAll(WordSet *wordSet) {
     u32 i;
 
     for (i = 0; i < wordSet->count; i++) {
-        GFL_StrBufClear(wordSet->bufs[i].strbuf);
+        GFL_StrBufClear(wordSet->bufs[i].stringBuffer);
     }
 }

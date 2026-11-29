@@ -46,20 +46,20 @@ struct HiddenEventData {
     HiddenEventArgs args;
 };
 
-typedef u32 (*HiddenCheckFunc)(PlayerActionPossibilities *context);
-typedef GameEvent *(*HiddenCtorFunc)(HiddenEventArgs *args, PlayerActionPossibilities *context);
+typedef u32 (*HiddenCheckFunction)(PlayerActionPossibilities *context);
+typedef GameEvent *(*HiddenCtorFunction)(HiddenEventArgs *args, PlayerActionPossibilities *context);
 
 typedef struct {
-    HiddenCtorFunc create;
-    HiddenCheckFunc check;
+    HiddenCtorFunction create;
+    HiddenCheckFunction check;
 } HiddenEventSpec;
 
 extern const HiddenEventSpec HM_EVENTS_NORMAL[HM_EVENT_MAX];
 extern const HiddenEventSpec HM_EVENTS_RUINS[HM_EVENT_MAX];
 
-void CalcPlayerActionPossibilities(Field *field, PlayerActionPossibilities *action);
-HiddenCheckFunc GetHMEventCheckFunc(PlayerActionPossibilities *context, u32 kind);
-HiddenCtorFunc GetHMEventCtorFunc(PlayerActionPossibilities *context, u32 kind);
+void CalculationPlayerActionPossibilities(Field *field, PlayerActionPossibilities *action);
+HiddenCheckFunction GetHMEventCheckFunction(PlayerActionPossibilities *context, u32 kind);
+HiddenCtorFunction GetHMEventCtorFunction(PlayerActionPossibilities *context, u32 kind);
 u32 CheckAllowHMEvent(u32 kind, PlayerActionPossibilities *context);
 void HiddenEventArgs_Set(HiddenEventArgs *args, u16 partySlot, u16 kind, u32 value);
 GameEvent *CreateHMEvent(u32 kind, HiddenEventArgs *args, PlayerActionPossibilities *context);

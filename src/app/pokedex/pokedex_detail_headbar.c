@@ -170,17 +170,17 @@ static void PokedexDetailHeadbar_PrintTitle(PokedexDetailHeadbar *headbar) {
         // The palette of each title's bar
         u32 palettes[POKEDEX_DETAIL_HEADBAR_TITLE_COUNT] = { 0, 2, 1, 3, 3 };
         GFLBitmap *bitmap;
-        StrBuf *strbuf;
+        StrBuf *stringBuffer;
 
         GFL_G2DIOLoadArcNCLR(arc, 4, PALTYPE_SUB_BG, palettes[headbar->title] * 32, 13 * 32, 32, headbar->heapId);
         GFL_ArcToolFree(arc);
         bitmap = GFL_G2DIOLoadBitmap(ARCID_POKEDEX_GRA, 14, FALSE, headbar->heapId);
         GFL_BitmapCopy(bitmap, headbar->bitmap);
         GFL_BitmapFree(bitmap);
-        strbuf = GFL_MsgDataLoadStrbufNew(headbar->msgData, PokedexDetail_Text_Info + headbar->title);
-        PrintQueue_PrintColor(headbar->printQueue, headbar->bitmap, 24, 5, strbuf, headbar->font,
+        stringBuffer = GFL_MsgDataLoadStrbufNew(headbar->msgData, PokedexDetail_Text_Info + headbar->title);
+        PrintQueue_PrintColor(headbar->printQueue, headbar->bitmap, 24, 5, stringBuffer, headbar->font,
                               PRINT_COLOR(15, 14, 0));
-        GFL_StrBufFree(strbuf);
+        GFL_StrBufFree(stringBuffer);
         headbar->transferPending = TRUE;
         PokedexDetailHeadbar_TransferTitle(headbar);
     }

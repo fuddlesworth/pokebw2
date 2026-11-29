@@ -27,7 +27,7 @@ typedef struct {
     u32 zoneId;
 } InfinityDungeonDestination;
 
-#define INFINITY_DUNGEON_DIR_ARRIVAL 4
+#define INFINITY_DUNGEON_DIRECTION_ARRIVAL 4
 
 #define INFINITY_DUNGEON_OBJECT_COUNT 4
 #define INFINITY_DUNGEON_WALL_COUNT 4
@@ -66,7 +66,7 @@ struct InfinityDungeonRoomChange {
     u8 mode;          // INFINITY_DUNGEON_CHANGE_*
     u8 inTransition;  // INFINITY_DUNGEON_TRANSITION_*
     u8 outTransition; // INFINITY_DUNGEON_TRANSITION_*
-    u16 direction;    // DIR_*, or INFINITY_DUNGEON_DIR_ARRIVAL
+    u16 direction;    // DIR_*, or INFINITY_DUNGEON_DIRECTION_ARRIVAL
     InfinityDungeonDestination destination;
     const u16 *roomZones;
     u32 room;

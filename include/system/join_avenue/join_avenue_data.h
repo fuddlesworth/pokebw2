@@ -92,7 +92,8 @@ typedef enum {
     JOIN_AVE_PARAM_RANK = 17,
     JOIN_AVE_PARAM_KEEP_SHOP_LEVEL = 18,
     JOIN_AVE_PARAM_SHOP_ID = 19,
-    // Set once the person's shop item was raffled (Scrcmd_Resort_MarkRaffled); entries and records keep it too
+    // Set once the person's shop item was raffled (ScriptCommand_JoinAvenue_MarkRaffled); entries and records keep it
+    // too
     JOIN_AVE_PARAM_RAFFLED = 20,
     // When the person arrived
     JOIN_AVE_PARAM_YEAR = 21,

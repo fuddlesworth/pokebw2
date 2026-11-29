@@ -73,7 +73,7 @@ typedef struct {
     BOOL continueDirect;
 } EntranceEffectWork;
 
-static void EntranceEffect_FreePlayerAcmd(Field *field);
+static void EntranceEffect_FreePlayerActionCommand(Field *field);
 static void EntranceEffect_SetArrivalSteps(EntranceEffectWork *work);
 static GameEventReturnCode EntranceEffect_ArrivalCallback(GameEvent *event, u32 *state, void *data);
 static void EntranceEffect_SetDepartureSteps(EntranceEffectWork *work);
@@ -96,12 +96,12 @@ static void EntranceEffect_ChainArrivalTransition(GameEvent *event, EntranceEffe
 static void EntranceEffect_ChainDepartureTransition(GameEvent *event, EntranceEffectWork *work);
 static BOOL EntranceEffect_ShouldPlayStairsSound(EntranceEffectWork *work);
 
-void EntranceEffect_GetEntryPos(Field *field, VecFx32 *pos) {
+void EntranceEffect_GetEntryPosition(Field *field, VecFx32 *pos) {
     EntranceEffect_GetFrontPosition(field, pos);
 }
 
-static void EntranceEffect_FreePlayerAcmd(Field *field) {
-    FldAct_FreeAcmd(FieldPlayer_GetActor(Field_GetPlayer(field)));
+static void EntranceEffect_FreePlayerActionCommand(Field *field) {
+    FieldActor_FreeActionCommand(FieldPlayer_GetActor(Field_GetPlayer(field)));
 }
 
 GameEvent *EntranceEffect_CreateA(WarpSequence *warp) {
@@ -401,7 +401,7 @@ static GameEventReturnCode EntranceEffect_DepartureCallback(GameEvent *event, u3
         }
         break;
     case DEPARTURE_STEP_WALK:
-        EntranceEffect_FreePlayerAcmd(field);
+        EntranceEffect_FreePlayerActionCommand(field);
         GameEvent_ChainNext(event, EventWarpSequence_CreateWalkEvent(gsys, warp));
         *state = EntranceEffect_GetNextStep(work);
         EntranceEffect_AdvanceStep(work);
@@ -441,7 +441,7 @@ static void EntranceEffect_GetPlayerPosition(Field *field, VecFx32 *pos) {
 }
 
 static void EntranceEffect_GetFrontPosition(Field *field, VecFx32 *pos) {
-    if (Field_GetResolvedControllerTypeID(field) == FIELDMAP_CTRL_TYPE_NOGRID) {
+    if (Field_GetResolvedControllerTypeID(field) == FIELD_MAP_CONTROL_TYPE_NO_GRID) {
         EntranceEffect_GetRailFrontPosition(field, pos);
     } else {
         EntranceEffect_GetGridFrontPosition(field, pos);
@@ -453,13 +453,13 @@ static void EntranceEffect_GetGridFrontPosition(Field *field, VecFx32 *pos) {
     FieldPlayer *player = Field_GetPlayer(field);
     u16 dir = FieldPlayer_GetFaceDir(player);
     VecFx32 playerPos;
-    VecFx32 dirVec;
+    VecFx32 directionVec;
     VecFx32 front;
     fx32 height;
 
     FieldPlayer_GetWPos(player, &playerPos);
-    FieldPlayer_GetMoveOffsetInDir(player, dir, &dirVec);
-    VEC_MultAdd(FX32_CONST(16), &dirVec, &playerPos, &front);
+    FieldPlayer_GetMoveOffsetInDirection(player, dir, &directionVec);
+    VEC_MultAdd(FX32_CONST(16), &directionVec, &playerPos, &front);
     GetHeightFromMap(FieldPlayer_GetActor(player), &front, &height);
     front.y = height;
     *pos = front;
@@ -473,7 +473,7 @@ static void EntranceEffect_GetRailFrontPosition(Field *field, VecFx32 *pos) {
     VecFx32 front;
     RailPosition railPos;
 
-    FieldPlayer_GetNogridLocationByDir(player, dir, &railPos);
+    FieldPlayer_GetNoGridLocationByDirection(player, dir, &railPos);
     FieldRailSystem_GetLocationPos(rail, &railPos, &front);
     *pos = front;
 }
@@ -492,8 +492,8 @@ static void EntranceEffect_AdvanceStep(EntranceEffectWork *work) {
 }
 
 static void EntranceEffect_CreateDoorHandle(EntranceEffectWork *work) {
-    work->door = FieldPropSystem_CreateHandleAtPos(FieldG3DMapper_GetBMSystem(Field_GetG3DMapper(work->warp->field)), 1,
-                                                   &work->pos);
+    work->door = FieldPropSystem_CreateHandleAtPosition(
+        FieldG3DMapper_GetBMSystem(Field_GetG3DMapper(work->warp->field)), 1, &work->pos);
 }
 
 static void EntranceEffect_FreeDoorHandle(EntranceEffectWork *work) {
@@ -507,7 +507,7 @@ static BOOL EntranceEffect_IsDoorAnimationDone(EntranceEffectWork *work) {
     if (!EntranceEffect_HasDoor(work)) {
         return TRUE;
     }
-    if (FieldPropHandle_IsAnmFinished(work->door)) {
+    if (FieldPropHandle_IsAnimFinished(work->door)) {
         return TRUE;
     }
     return FALSE;
@@ -525,7 +525,7 @@ static void EntranceEffect_OpenDoor(EntranceEffectWork *work) {
     u16 soundId;
 
     if (EntranceEffect_HasDoor(work)) {
-        FieldPropHandle_CallAnmCmd(work->door, 0, 0);
+        FieldPropHandle_CallAnimCommand(work->door, 0, 0);
         if (FieldPropHandle_GetAnimSoundID(work->door, &soundId)) {
             GFL_SndSEPlay(soundId);
         }
@@ -536,7 +536,7 @@ static void EntranceEffect_CloseDoor(EntranceEffectWork *work) {
     u16 soundId;
 
     if (EntranceEffect_HasDoor(work)) {
-        FieldPropHandle_CallAnmCmd(work->door, 1, 0);
+        FieldPropHandle_CallAnimCommand(work->door, 1, 0);
         if (FieldPropHandle_GetAnimSoundID(work->door, &soundId)) {
             GFL_SndSEPlay(soundId);
         }

@@ -31,10 +31,10 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from tools.data.gen_constants import header_text  # noqa: E402
 
-SOURCE = ROOT / "src" / "ov209" / "script_command.c"
+SOURCE = ROOT / "src" / "musical" / "musical_script_command.c"
 INC = ROOT / "include" / "asm" / "sta_script.inc"
 SCRIPTS = ROOT / "res" / "musicals"
-HANDLER_PREFIX = "StaScriptCmd_"
+HANDLER_PREFIX = "StaScriptCommand_"
 
 # The arguments of each command, in ID order, with their kinds, and what the command does. The kinds:
 #   value  a 32-bit value

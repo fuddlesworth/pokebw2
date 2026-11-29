@@ -93,7 +93,7 @@ void GimmickNuvema_Update(Field *field) {
     work = Field_GetGimmickWorkBlock(field, 1);
     if (work->playing) {
         FieldExpObj_StepAllAnimations(system);
-        if (!work->night && FieldExpObj_GetAnmFrame(system, 0, 0, 0) == FX32_CONST(60)) {
+        if (!work->night && FieldExpObj_GetAnimFrame(system, 0, 0, 0) == FX32_CONST(60)) {
             GFL_SndSEPlay(SEQ_SE_OPEN_03);
         }
         if (FieldExpObjAnm_IsPlaybackFinished(FieldExpObj_GetAnmInfo(system, 0, 0, 0))) {

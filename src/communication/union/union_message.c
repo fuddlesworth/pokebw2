@@ -506,7 +506,7 @@ static void UnionMsg_SetupWordSet(UnionSystem *unisys) {
     const u16 *name;
     u8 language;
     u8 gender;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     u32 messageId;
     UnionBeaconEntry *target;
 
@@ -524,10 +524,10 @@ static void UnionMsg_SetupWordSet(UnionSystem *unisys) {
         gender = getTrainerGender(playerInfo);
     }
 
-    strbuf = GFL_StrBufCreate(0x20, UNION_HEAPID);
-    GFL_StrBufLoadString(strbuf, name);
-    GFL_WordSetSetStrbuf(unisys->wordset, 0, strbuf, gender, TRUE, language);
-    GFL_StrBufFree(strbuf);
+    stringBuffer = GFL_StrBufCreate(0x20, UNION_HEAPID);
+    GFL_StrBufLoadString(stringBuffer, name);
+    GFL_WordSetSetStrbuf(unisys->wordset, 0, stringBuffer, gender, TRUE, language);
+    GFL_StrBufFree(stringBuffer);
     copyVarForText(unisys->wordset, 1, playerInfo);
 
     switch (language) {
@@ -556,9 +556,9 @@ static void UnionMsg_SetupWordSet(UnionSystem *unisys) {
         messageId = UnionRoomMessages_Text_HELL;
         break;
     }
-    strbuf = GFL_MsgDataLoadStrbufNew(unisys->msgdata, messageId);
-    GFL_WordSetSetStrbuf(unisys->wordset, 2, strbuf, gender, TRUE, language);
-    GFL_StrBufFree(strbuf);
+    stringBuffer = GFL_MsgDataLoadStrbufNew(unisys->msgdata, messageId);
+    GFL_WordSetSetStrbuf(unisys->wordset, 2, stringBuffer, gender, TRUE, language);
+    GFL_StrBufFree(stringBuffer);
 
     if (situ->mycomm.target != NULL && situ->mycomm.target->beacon.country != 0) {
         loadCountryToStrbuf(unisys->wordset, 3, situ->mycomm.target->beacon.country);
@@ -697,12 +697,12 @@ BOOL UnionMsg_UpdateYesNo(UnionSystem *unisys, BOOL *yes) {
 
 static void UnionMsg_CreateMenu(UnionSystem *unisys, Field *field, const ListMenuRow *rows, u32 count,
                                 ListMenuRequest *request) {
-    FieldMsgBG *msgBGSys = Field_GetMsgBGSys(field);
+    FieldMsgBG *messageBGSystem = Field_GetMsgBGSys(field);
 
     if (unisys->fldmenu_func == NULL) {
         ListMenuOption *options = MsgBGPrinter_CreateMenuItemsFromTable(rows, count, unisys->msgdata, UNION_HEAPID);
 
-        unisys->fldmenu_func = ListMenuUI_Create(msgBGSys, request, options, NULL, NULL, 0, 0, TRUE);
+        unisys->fldmenu_func = ListMenuUI_Create(messageBGSystem, request, options, NULL, NULL, 0, 0, TRUE);
     }
 }
 
@@ -871,9 +871,9 @@ u32 UnionMsg_UpdateRuleMenu(UnionSystem *unisys, BOOL *picked, u8 *ruleSel, BOOL
 
 void UnionMsg_CreateInfoWindow(UnionSystem *unisys, Field *field) {
     if (unisys->fldmsgwin == NULL) {
-        FieldMsgBG *msgBGSys = Field_GetMsgBGSys(field);
+        FieldMsgBG *messageBGSystem = Field_GetMsgBGSys(field);
 
-        unisys->fldmsgwin = MsgBGPrinter_CreatePlainWin(msgBGSys, unisys->msgdata, 0, 1, 1, 0x1e, 2);
+        unisys->fldmsgwin = MsgBGPrinter_CreatePlainWin(messageBGSystem, unisys->msgdata, 0, 1, 1, 0x1e, 2);
         MsgBGPrinter_PlainWinPrintMsg(unisys->fldmsgwin, 0, 0, UnionRoomMessages_Text_BattleFormatMultiBattle);
     }
 }
@@ -887,7 +887,7 @@ void UnionMsg_FreeInfoWindow(UnionSystem *unisys) {
 
 // Opens the window that lists the regulation's rules, each in the color of whether the party meets it
 void UnionMsg_CreateRulesWindow(UnionSystem *unisys, Field *field, u32 okMask, u32 hasLauncher, u32 mode) {
-    FieldMsgBG *msgBGSys = Field_GetMsgBGSys(field);
+    FieldMsgBG *messageBGSystem = Field_GetMsgBGSys(field);
     BOOL launcher;
     int i;
 
@@ -899,7 +899,7 @@ void UnionMsg_CreateRulesWindow(UnionSystem *unisys, Field *field, u32 okMask, u
     if (hasLauncher != 1) {
         launcher = FALSE;
     }
-    unisys->fldmsgwin = MsgBGPrinter_CreatePlainWin(msgBGSys, unisys->msgdata, 0, 1, 1, 0x1a, 0x10);
+    unisys->fldmsgwin = MsgBGPrinter_CreatePlainWin(messageBGSystem, unisys->msgdata, 0, 1, 1, 0x1a, 0x10);
     unisys->alloc.rpm =
         PokeRegulation_CreatePrintMsg(unisys->alloc.regulation, unisys->wordset, UNION_HEAPID, launcher);
     UnionMsg_SetupWordSet(unisys);

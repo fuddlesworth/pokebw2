@@ -151,12 +151,12 @@ void Footmark_SetActor(FieldActor *actor, FieldEffects *effects, u32 kind) {
     FootmarkTaskParams params;
     VecFx32 pos;
     u16 texture;
-    FieldEffectFootmark *footmark = FieldEffects_GetHandleData(effects, FLDEFF_FOOTMARK);
+    FieldEffectFootmark *footmark = FieldEffects_GetHandleData(effects, FIELD_EFFECT_FOOTMARK);
 
     params.footmark = footmark;
-    texture = Footmark_GetTexture(footmark, kind, GetActorFaceDir(actor), GetActorLastFaceDir(actor));
+    texture = Footmark_GetTexture(footmark, kind, GetActorFaceDir(actor), GetActorLastFaceDirection(actor));
     CopyActorWPos(actor, &pos);
-    ConvGXZToVector(FldAct_GetInitGPosX(actor), FldAct_GetInitGPosZ(actor), &pos);
+    ConvGXZToVector(FieldActor_GetInitGPositionX(actor), FieldActor_GetInitGPositionZ(actor), &pos);
     // Footprints to the left or right, whose texture is the direction, sit a little further back.
     // The retail deep-sand branch tests directional IDs outside its 20-25 track texture range.
     if (kind == FOOTMARK_KIND_SAND && (texture == DIR_LEFT || texture == DIR_RIGHT)) {
@@ -186,7 +186,7 @@ static void FootmarkTask_Init(FieldEffectTask *task, void *work) {
     request.lights = 1;
     request.callback = NULL;
     request.callbackData = fmTask;
-    FieldEffects_GetObjectPos(task, &request.pos);
+    FieldEffects_GetObjectPosition(task, &request.pos);
     fmTask->actor = BillboardActorSys_ExecActorRequests(fmTask->params.footmark->billboardActor, 0, &request, 1, 3);
     if (fmTask->actor == BILLBOARD_ACTOR_NONE) {
         FieldEffects_DeleteObject(task);

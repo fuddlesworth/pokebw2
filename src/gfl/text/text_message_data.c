@@ -37,7 +37,7 @@ struct MsgData {
 };
 
 static u32 GFL_MessageDataDecryptString(u16 *str, u32 length, u32 messageId);
-static void GFL_MessageDataDecryptStringBuffer(StrBuf *strbuf, u32 messageId);
+static void GFL_MessageDataDecryptStringBuffer(StrBuf *stringBuffer, u32 messageId);
 static MessageFileHeader *GFL_MessageDataLoadHeader(ArcTool *arc, u32 offset, HeapID heapId);
 static void GFL_MessageDataPreloadFull(MsgData *msgData);
 static void GFL_MessageDataUpdateLanguage(MsgData *msgData);
@@ -87,11 +87,11 @@ MsgData *GFL_MsgDataCreateFromHandle(void *file, HeapID heapId) {
     return msgData;
 }
 
-void GFL_MsgDataLoadStrbuf(MsgData *msgData, u32 messageId, StrBuf *strbuf) {
+void GFL_MsgDataLoadStrbuf(MsgData *msgData, u32 messageId, StrBuf *stringBuffer) {
     MessageEntry *entry;
 
     if (messageId >= msgData->header->lineCount) {
-        GFL_StrBufClear(strbuf);
+        GFL_StrBufClear(stringBuffer);
         return;
     }
     GFL_MessageDataUpdateLanguage(msgData);
@@ -111,20 +111,20 @@ void GFL_MsgDataLoadStrbuf(MsgData *msgData, u32 messageId, StrBuf *strbuf) {
             GFL_ArcToolSeek(msgData->arc,
                             entry->offset + (msgData->fileOffset + msgData->header->langOffsets[msgData->lang]));
             GFL_ArcToolReadRaw(msgData->arc, size, buf);
-            GFL_StrBufCopyString(strbuf, buf, entry->length);
+            GFL_StrBufCopyString(stringBuffer, buf, entry->length);
             GFL_HeapFree(buf);
         }
     } else {
-        GFL_StrBufCopyString(strbuf, (u16 *)((u8 *)msgData->block + entry->offset), entry->length);
+        GFL_StrBufCopyString(stringBuffer, (u16 *)((u8 *)msgData->block + entry->offset), entry->length);
     }
-    GFL_MessageDataDecryptStringBuffer(strbuf, messageId);
+    GFL_MessageDataDecryptStringBuffer(stringBuffer, messageId);
 }
 
-static void GFL_MessageDataDecryptStringBuffer(StrBuf *strbuf, u32 messageId) {
-    u32 length = GFL_StrBufGetCharCount(strbuf);
+static void GFL_MessageDataDecryptStringBuffer(StrBuf *stringBuffer, u32 messageId) {
+    u32 length = GFL_StrBufGetCharCount(stringBuffer);
 
     GFL_StringBufInsertTerminator(
-        strbuf, GFL_MessageDataDecryptString((u16 *)GFL_StrBufGetStringPtr(strbuf), length + 1, messageId));
+        stringBuffer, GFL_MessageDataDecryptString((u16 *)GFL_StrBufGetStringPtr(stringBuffer), length + 1, messageId));
 }
 
 // Decrypts a message up to its terminator, and returns its length
@@ -146,7 +146,7 @@ static u32 GFL_MessageDataDecryptString(u16 *str, u32 length, u32 messageId) {
 
 StrBuf *GFL_MsgDataLoadStrbufNew(MsgData *msgData, u32 messageId) {
     MessageEntry *entry;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
 
     GFL_MessageDataUpdateLanguage(msgData);
     if (!msgData->preloaded) {
@@ -157,9 +157,9 @@ StrBuf *GFL_MsgDataLoadStrbufNew(MsgData *msgData, u32 messageId) {
     } else {
         entry = (MessageEntry *)((u8 *)msgData->block + sizeof(u32)) + messageId;
     }
-    strbuf = GFL_StrBufCreate(entry->length, msgData->heapId);
-    GFL_MsgDataLoadStrbuf(msgData, messageId, strbuf);
-    return strbuf;
+    stringBuffer = GFL_StrBufCreate(entry->length, msgData->heapId);
+    GFL_MsgDataLoadStrbuf(msgData, messageId, stringBuffer);
+    return stringBuffer;
 }
 
 u32 GFL_MsgDataGetLineCount(MsgData *msgData) {

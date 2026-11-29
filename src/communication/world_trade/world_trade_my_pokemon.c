@@ -454,7 +454,7 @@ static u16 MyPoke_SexMarkColor(int sex) {
 
 void WorldTrade_MyPokeInfoPrint(MsgData *msgManager, MsgData *monsNameManager, WordSet *wordSet, BmpWin **win,
                                 BoxPkm *pkm, Dpw_Tr_PokemonDataSimple *post, WorldTradePrint *print) {
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     StrBuf *sexbuf;
     StrBuf *levelLabel;
     StrBuf *levelbuf;
@@ -481,7 +481,7 @@ void WorldTrade_MyPokeInfoPrint(MsgData *msgManager, MsgData *monsNameManager, W
     levelLabel = GFL_MsgDataLoadStrbufNew(msgManager, 0x70);
     WordSetNumber(wordSet, 3, level, 3, 0, TRUE);
     levelbuf = WorldTrade_ExpandMessage(wordSet, msgManager, 0x71, HEAPID_WORLDTRADE);
-    strbuf = GFL_MsgDataLoadStrbufNew(monsNameManager, monsno);
+    stringBuffer = GFL_MsgDataLoadStrbufNew(monsNameManager, monsno);
     setItemNameToStrbuf(itembuf, itemNo, HEAPID_WORLDTRADE);
     nameLabel = GFL_MsgDataLoadStrbufNew(msgManager, 0x41);
 
@@ -493,7 +493,7 @@ void WorldTrade_MyPokeInfoPrint(MsgData *msgManager, MsgData *monsNameManager, W
     if (sex != WT_POKEMON_SEX_GENDERLESS && showSex) {
         WorldTrade_SysPrint(win[0], sexbuf, 64, 0, WT_TEXT_ALIGN_LEFT, MyPoke_SexMarkColor(sex), print);
     }
-    WorldTrade_SysPrint(win[1], strbuf, 7, 0, WT_TEXT_ALIGN_LEFT, 0x440, print);
+    WorldTrade_SysPrint(win[1], stringBuffer, 7, 0, WT_TEXT_ALIGN_LEFT, 0x440, print);
     WorldTrade_SysPrint(win[2], levelLabel, 0, 0, WT_TEXT_ALIGN_LEFT, 0x440, print);
     WorldTrade_SysPrint(win[3], levelbuf, 0, 0, WT_TEXT_ALIGN_LEFT, 0x440, print);
     WorldTrade_SysPrint(win[4], itemLabel, 0, 0, WT_TEXT_ALIGN_LEFT, 0x3c40, print);
@@ -506,7 +506,7 @@ void WorldTrade_MyPokeInfoPrint(MsgData *msgManager, MsgData *monsNameManager, W
     GFL_StrBufFree(levelbuf);
     GFL_StrBufFree(sexbuf);
     GFL_StrBufFree(namebuf);
-    GFL_StrBufFree(strbuf);
+    GFL_StrBufFree(stringBuffer);
     GFL_StrBufFree(nameLabel);
 }
 

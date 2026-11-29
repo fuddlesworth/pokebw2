@@ -225,7 +225,7 @@ extern const WbtTournamentInfo PWT_TOURNAMENT_INFO[15];
 
 const WbtTournamentInfo *GetPWTTournamentInfo(s32 tournament);
 
-void LoadPWTTournamentTypeText(HeapID heapId, u32 tournament, StrBuf *strbuf);
+void LoadPWTTournamentTypeText(HeapID heapId, u32 tournament, StrBuf *stringBuffer);
 
 // The overworld setup of the tournament's Trainers, which overlay 22 shows
 typedef struct {
@@ -281,7 +281,7 @@ WbtPartyList *WbtSystem_GetPartyList(WbtSystem *sys);
 void WbtSystem_SetRentalMode(WbtSystem *sys, u32 value);
 WbtEntrant *WbtSystem_GetEntrant(WbtSystem *sys, u32 index);
 WbtEntrant *WbtSystem_GetPlayerEntrant(WbtSystem *sys);
-void WbtSystem_LoadTournamentName(WbtSystem *sys, u32 tournament, StrBuf *strbuf);
+void WbtSystem_LoadTournamentName(WbtSystem *sys, u32 tournament, StrBuf *stringBuffer);
 PokeParty *WbtSystem_GetPlayerParty(WbtSystem *sys);
 PokeParty *WbtSystem_GetOpponentParty(WbtSystem *sys);
 // The number of Pokémon each Trainer enters with, by the battle style
@@ -303,8 +303,8 @@ void WbtSystem_PlayFirstRounds(WbtSystem *sys, MATHRandContext32 *rand);
 
 // wbt_tool.c
 // Load a Trainer's name and Trainer class from message files 409 and 410
-void WbtTool_LoadTrainerName(HeapID heapId, u32 message, StrBuf *strbuf);
-void WbtTool_LoadTrainerClassName(HeapID heapId, u32 message, StrBuf *strbuf);
+void WbtTool_LoadTrainerName(HeapID heapId, u32 message, StrBuf *stringBuffer);
+void WbtTool_LoadTrainerClassName(HeapID heapId, u32 message, StrBuf *stringBuffer);
 WbtTrainers *WbtTrainers_Load(HeapID heapId);
 void WbtTrainers_Free(WbtTrainers *trainers);
 void WbtTrainers_Get(WbtTrainers *trainers, u32 index, WbtTrainer *dest);
@@ -312,7 +312,7 @@ BOOL WbtTrainers_IsValid(WbtTrainers *trainers, u8 index);
 u16 WbtTrainers_GetObjCode(WbtTrainers *trainers, u8 index);
 int WbtTrainers_GetRank(WbtTrainers *trainers, u8 index);
 // The battle styles: single, double, triple and rotation
-void WbtStyle_LoadName(int style, StrBuf *strbuf);
+void WbtStyle_LoadName(int style, StrBuf *stringBuffer);
 u8 WbtStyle_GetPokemonCount(int style);
 u32 WbtStyle_GetBattleMode(int style);
 int WbtStyle_Clamp(int style);

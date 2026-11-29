@@ -6,9 +6,9 @@ ARCID_SCRCMD_STADIUM (a/2/0/6) from it, which the build does.
     stadium_data.py pack res/field/stadium ARCHIVE
 
 The archive's one file is a table of 0x84 StadiumTrainerEntry (include/field/stadium_script.h), which the stadium's
-script commands load (scrcmd_stadium.c): Scrcmd_Stadium_StadiumSetupActorSingle and ...Double find a trainer by its
+script commands load (scrcmd_stadium.c): ScriptCommand_Stadium_StadiumSetupActorSingle and ...Double find a trainer by its
 two keys (FindStadiumTrainerIndex) and give an NPC the trainer's battle script, ...Triple takes three trainers by
-their place and gives three NPCs their models too, and Scrcmd_Stadium_StadiumResetTrainerFlags clears every trainer's
+their place and gives three NPCs their models too, and ScriptCommand_Stadium_StadiumResetTrainerFlags clears every trainer's
 battle flag. Models are their OBJ_CODE_* constants and trainers their TRAINER_* constants of generated/trainers.txt.
 
 Both versions have the same table. trainers.schema.json describes the fields.
@@ -25,7 +25,7 @@ from tools.data.narc import read_narc, write_narc  # noqa: E402
 
 ARCHIVE = "a/2/0/6"
 ENTRY = struct.Struct("<4H")  # StadiumTrainerEntry
-COUNT = 0x84  # FindStadiumTrainerIndex and Scrcmd_Stadium_StadiumResetTrainerFlags read this many
+COUNT = 0x84  # FindStadiumTrainerIndex and ScriptCommand_Stadium_StadiumResetTrainerFlags read this many
 
 
 def dump(files: Path, output: Path):

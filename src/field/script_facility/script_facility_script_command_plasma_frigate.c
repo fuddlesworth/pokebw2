@@ -47,7 +47,7 @@ typedef struct {
 static GameEvent *PlasmaFrigate_CreatePasswordEvent(GameSystem *gsys, u16 *result);
 static u8 PlasmaFrigate_GetPasswordIndex(PlayerInfo *playerInfo);
 
-static BOOL Scrcmd_PlasmaFrigate_PressSwitch(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_PlasmaFrigate_PressSwitch(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameEvent *event = GimmickPlasmaFrigate_CallSwitchEvent(gsys, VM_Read16(vm));
@@ -59,7 +59,7 @@ static BOOL Scrcmd_PlasmaFrigate_PressSwitch(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-static BOOL Scrcmd_PlasmaFrigate_SetLightsState(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_PlasmaFrigate_SetLightsState(VM *vm, FieldScriptEnv *env) {
     u16 index;
     GameSystem *gsys;
 
@@ -69,14 +69,14 @@ static BOOL Scrcmd_PlasmaFrigate_SetLightsState(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_PlasmaFrigate_PlayGroupASecond(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_PlasmaFrigate_PlayGroupASecond(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
     GimmickPlasmaFrigate_CallPlayGroupASecond(gsys, VM_Read16(vm));
     return FALSE;
 }
 
-static BOOL Scrcmd_PlasmaFrigate_PlayGroupBSecond(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_PlasmaFrigate_PlayGroupBSecond(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
     GimmickPlasmaFrigate_CallPlayGroupBSecond(gsys, VM_Read16(vm));
@@ -84,7 +84,7 @@ static BOOL Scrcmd_PlasmaFrigate_PlayGroupBSecond(VM *vm, FieldScriptEnv *env) {
 }
 
 // Lets the player enter a password, and sets a variable to whether it is the player's
-static BOOL Scrcmd_PlasmaFrigate_EnterPassword(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_PlasmaFrigate_EnterPassword(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameEvent *event = PlasmaFrigate_CreatePasswordEvent(gsys, ScriptReadVar(vm, env));
@@ -97,7 +97,7 @@ static BOOL Scrcmd_PlasmaFrigate_EnterPassword(VM *vm, FieldScriptEnv *env) {
 }
 
 // Sets a variable to which of the passwords is the player's
-static BOOL Scrcmd_PlasmaFrigate_GetPasswordIndex(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_PlasmaFrigate_GetPasswordIndex(VM *vm, FieldScriptEnv *env) {
     PlayerInfo *playerInfo = GetGameDataPlayerInfo(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env)));
     u16 *var = ScriptReadVar(vm, env);
 
@@ -105,7 +105,7 @@ static BOOL Scrcmd_PlasmaFrigate_GetPasswordIndex(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-static BOOL Scrcmd_PlasmaFrigate_SetSwitchLightState(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_PlasmaFrigate_SetSwitchLightState(VM *vm, FieldScriptEnv *env) {
     u16 index;
     GameSystem *gsys;
 
@@ -115,14 +115,14 @@ static BOOL Scrcmd_PlasmaFrigate_SetSwitchLightState(VM *vm, FieldScriptEnv *env
     return FALSE;
 }
 
-static BOOL Scrcmd_PlasmaFrigate_PlaySwitchAnim(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_PlasmaFrigate_PlaySwitchAnim(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
     PlasmaFrigateLights_PlaySwitchAnim(gsys, VM_Read16(vm));
     return FALSE;
 }
 
-static BOOL Scrcmd_PlasmaFrigate_PlaySwitchLightAnim(VM *vm, FieldScriptEnv *env) {
+static BOOL ScriptCommand_PlasmaFrigate_PlaySwitchLightAnim(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
 
     PlasmaFrigateLights_PlayLightAnim(gsys, VM_Read16(vm));
@@ -195,9 +195,9 @@ static u8 PlasmaFrigate_GetPasswordIndex(PlayerInfo *playerInfo) {
 }
 
 const FieldScriptCommand PLASMA_FRIGATE_SCRIPT_COMMANDS[] = {
-    Scrcmd_PlasmaFrigate_PressSwitch,         Scrcmd_PlasmaFrigate_SetLightsState,
-    Scrcmd_PlasmaFrigate_PlayGroupASecond,    Scrcmd_PlasmaFrigate_PlayGroupBSecond,
-    Scrcmd_PlasmaFrigate_EnterPassword,       Scrcmd_PlasmaFrigate_GetPasswordIndex,
-    Scrcmd_PlasmaFrigate_SetSwitchLightState, Scrcmd_PlasmaFrigate_PlaySwitchAnim,
-    Scrcmd_PlasmaFrigate_PlaySwitchLightAnim, (FieldScriptCommand)0xFFFFFFFF,
+    ScriptCommand_PlasmaFrigate_PressSwitch,         ScriptCommand_PlasmaFrigate_SetLightsState,
+    ScriptCommand_PlasmaFrigate_PlayGroupASecond,    ScriptCommand_PlasmaFrigate_PlayGroupBSecond,
+    ScriptCommand_PlasmaFrigate_EnterPassword,       ScriptCommand_PlasmaFrigate_GetPasswordIndex,
+    ScriptCommand_PlasmaFrigate_SetSwitchLightState, ScriptCommand_PlasmaFrigate_PlaySwitchAnim,
+    ScriptCommand_PlasmaFrigate_PlaySwitchLightAnim, (FieldScriptCommand)0xFFFFFFFF,
 };

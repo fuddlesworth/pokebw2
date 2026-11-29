@@ -15,7 +15,7 @@
 #define HIDE_KIND_COUNT 3
 
 typedef struct {
-    u16 resGroup[HIDE_KIND_COUNT];
+    u16 resourceGroup[HIDE_KIND_COUNT];
     u16 pad;
     FieldEffects *effects;
     u16 objIdx[HIDE_KIND_COUNT];
@@ -42,7 +42,7 @@ typedef struct {
 typedef struct {
     u16 modelId;
     u16 anmId;
-} HideResIds;
+} HideResourceIds;
 
 static void Hide_LoadObjects(FieldEffectHide *effect);
 static void Hide_FreeObjects(FieldEffectHide *effect);
@@ -53,7 +53,7 @@ static void HideTask_Draw(FieldEffectTask *task, void *work);
 
 static const u32 HIDE_SE_IDS[HIDE_KIND_COUNT] = { SEQ_SE_TB_START, SEQ_SE_FLD_149, SEQ_SE_OCHIBA_01 };
 
-static const HideResIds HIDE_RES_IDS[HIDE_KIND_COUNT] = { { 0x5e, 0x6d }, { 0x5d, 0x6c }, { 0x62, 0x86 } };
+static const HideResourceIds HIDE_RESOURCE_IDS[HIDE_KIND_COUNT] = { { 0x5e, 0x6d }, { 0x5d, 0x6c }, { 0x62, 0x86 } };
 
 static const FieldEffectTaskVTable HIDE_TASK_VTABLE = {
     sizeof(HideTask), HideTask_Init, HideTask_Exit, HideTask_UpdatePosition, HideTask_Draw,
@@ -73,19 +73,19 @@ void Hide_DeleteResources(FieldEffects *effects, void *data) {
 }
 
 static void Hide_LoadObjects(FieldEffectHide *effect) {
-    FieldG3DObjResRequest request;
+    FieldG3DObjResourceRequest request;
     int i = 0;
-    const HideResIds *ids = HIDE_RES_IDS;
+    const HideResourceIds *ids = HIDE_RESOURCE_IDS;
     ArcTool *arc = FieldEffects_GetArc(effect->effects);
     FieldG3DObjSystem *objSys = FieldEffects_GetFieldMapData(effect->effects);
 
     for (; i < HIDE_KIND_COUNT; i++, ids++) {
-        FieldG3DObjResRequest_Clear(&request);
-        FieldG3DObjResRequest_SetModel(&request, arc, ids->modelId);
-        FieldG3DObjResRequest_SetAnmArc(&request, arc);
-        FieldG3DObjResRequest_AddAnm(&request, ids->anmId);
-        effect->resGroup[i] = FieldG3DObjSystem_AddResGroup(objSys, &request, FALSE);
-        effect->objIdx[i] = FieldG3DObjSystem_AddObj(objSys, effect->resGroup[i], 0, NULL);
+        FieldG3DObjResourceRequest_Clear(&request);
+        FieldG3DObjResourceRequest_SetModel(&request, arc, ids->modelId);
+        FieldG3DObjResourceRequest_SetAnimArc(&request, arc);
+        FieldG3DObjResourceRequest_AddAnim(&request, ids->anmId);
+        effect->resourceGroup[i] = FieldG3DObjSystem_AddResourceGroup(objSys, &request, FALSE);
+        effect->objIdx[i] = FieldG3DObjSystem_AddObj(objSys, effect->resourceGroup[i], 0, NULL);
         FieldG3DObjSystem_SetObjectManualDraw(objSys, effect->objIdx[i], TRUE);
     }
 }
@@ -96,7 +96,7 @@ static void Hide_FreeObjects(FieldEffectHide *effect) {
 
     for (; i < HIDE_KIND_COUNT; i++) {
         FieldG3DObjSystem_FreeObj(objSys, effect->objIdx[i]);
-        FieldG3DObjSystem_FreeResGroup(objSys, effect->resGroup[i]);
+        FieldG3DObjSystem_FreeResourceGroup(objSys, effect->resourceGroup[i]);
     }
 }
 
@@ -104,7 +104,7 @@ static void Hide_FreeObjects(FieldEffectHide *effect) {
 FieldEffectTask *HideTask_Start(FieldEffects *effects, FieldActor *actor, u32 kind) {
     HideTaskParams params;
 
-    params.effect = FieldEffects_GetHandleData(effects, FLDEFF_HIDE);
+    params.effect = FieldEffects_GetHandleData(effects, FIELD_EFFECT_HIDE);
     params.objSys = FieldEffects_GetFieldMapData(effects);
     params.actor = actor;
     params.kind = kind;
@@ -136,14 +136,14 @@ static void HideTask_Init(FieldEffectTask *task, void *work) {
     HideTaskParams *params = FieldEffects_GetObjectParam(task);
 
     hideTask->params = *params;
-    FldAct_GetIdentity(hideTask->params.actor, &hideTask->identity);
+    FieldActor_GetIdentity(hideTask->params.actor, &hideTask->identity);
     hideTask->objIdx = hideTask->params.effect->objIdx[hideTask->params.kind];
 }
 
 static void HideTask_Exit(FieldEffectTask *task, void *work) {
     HideTask *hideTask = work;
 
-    if (FldAct_CheckIdentity(hideTask->params.actor, &hideTask->identity) == TRUE) {
+    if (FieldActor_CheckIdentity(hideTask->params.actor, &hideTask->identity) == TRUE) {
         FieldActorMove_SetHideEffect(hideTask->params.actor, NULL);
     }
 }
@@ -153,7 +153,7 @@ static void HideTask_UpdatePosition(FieldEffectTask *task, void *work) {
     VecFx32 pos;
     fx32 height;
 
-    if (FldAct_CheckIdentity(hideTask->params.actor, &hideTask->identity) == FALSE) {
+    if (FieldActor_CheckIdentity(hideTask->params.actor, &hideTask->identity) == FALSE) {
         FieldEffects_DeleteObject(task);
         return;
     }
@@ -161,7 +161,7 @@ static void HideTask_UpdatePosition(FieldEffectTask *task, void *work) {
     if (GetHeightFromMap(hideTask->params.actor, &pos, &height) == TRUE) {
         pos.y = height;
     }
-    FieldEffects_SetObjectPos(task, &pos);
+    FieldEffects_SetObjectPosition(task, &pos);
 }
 
 static void HideTask_Draw(FieldEffectTask *task, void *work) {
@@ -169,15 +169,15 @@ static void HideTask_Draw(FieldEffectTask *task, void *work) {
     VecFx32 pos;
 
     if (hideTask->soundPlayed == TRUE && hideTask->animDone == FALSE) {
-        FieldG3DObjSystem_SetAnmFrame(hideTask->params.objSys, hideTask->objIdx, 0, hideTask->anmFrame);
-        if (!FieldG3DObjSystem_StepObjAnm(hideTask->params.objSys, hideTask->objIdx, FX32_ONE)) {
+        FieldG3DObjSystem_SetAnimFrame(hideTask->params.objSys, hideTask->objIdx, 0, hideTask->anmFrame);
+        if (!FieldG3DObjSystem_StepObjAnim(hideTask->params.objSys, hideTask->objIdx, FX32_ONE)) {
             hideTask->animDone = TRUE;
         }
-        hideTask->anmFrame = FieldG3DObjSystem_GetAnmFrame(hideTask->params.objSys, hideTask->objIdx, 0);
+        hideTask->anmFrame = FieldG3DObjSystem_GetAnimFrame(hideTask->params.objSys, hideTask->objIdx, 0);
     } else {
-        FieldG3DObjSystem_SetAnmFrame(hideTask->params.objSys, hideTask->objIdx, 0, hideTask->anmFrame);
+        FieldG3DObjSystem_SetAnimFrame(hideTask->params.objSys, hideTask->objIdx, 0, hideTask->anmFrame);
     }
-    FieldEffects_GetObjectPos(task, &pos);
+    FieldEffects_GetObjectPosition(task, &pos);
     FieldG3DObjSystem_SetObjPosition(hideTask->params.objSys, hideTask->objIdx, &pos);
     FieldG3DObjSystem_DrawObj(hideTask->params.objSys, hideTask->objIdx);
 }

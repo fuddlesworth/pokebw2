@@ -117,7 +117,7 @@ GameEvent *GimmickHumilau_CreateJumpEvent(GameSystem *gsys, u16 actorId, u16 x, 
     start.x = 791 * GRID_SIZE + GRID_SIZE / 2;
     start.y = -5 * GRID_SIZE;
     start.z = 151 * GRID_SIZE + GRID_SIZE / 2;
-    SetActorWPosValue(actor, &start);
+    SetActorWPositionValue(actor, &start);
 
     height = 0;
     end.x = x * GRID_SIZE + GRID_SIZE / 2;
@@ -182,34 +182,34 @@ static void GimmickHumilau_PlayActor(FieldExpObjSystem *system, u16 actor) {
 // Moves the actor along the jump, then lowers it to the ground
 static GameEventReturnCode GimmickHumilau_JumpEvent(GameEvent *event, u32 *state, void *data) {
     enum {
-        SEQ_JUMP,
-        SEQ_LOWER,
+        SEQUENCE_JUMP,
+        SEQUENCE_LOWER,
     };
     JumpWork *work = data;
     VecFx32 pos;
 
     switch (*state) {
-    case SEQ_JUMP:
+    case SEQUENCE_JUMP:
         pos = work->start;
         pos.y += sJumpHeights[work->frame];
         pos.x += FX_Div(FX_Mul(work->distance.x, work->frame * FX32_ONE), FX32_CONST(22));
         pos.z += FX_Div(FX_Mul(work->distance.z, work->frame * FX32_ONE), FX32_CONST(22));
-        SetActorWPosValue(work->actor, &pos);
+        SetActorWPositionValue(work->actor, &pos);
         work->frame++;
         if (work->frame > NELEMS(sJumpHeights) - 1) {
             (*state)++;
         }
         break;
-    case SEQ_LOWER:
+    case SEQUENCE_LOWER:
         CopyActorWPos(work->actor, &pos);
         if (pos.y > work->end.y) {
             pos.y -= FX32_ONE;
-            SetActorWPosValue(work->actor, &pos);
+            SetActorWPositionValue(work->actor, &pos);
         } else {
             pos.y = work->end.y;
             pos.x = work->end.x;
             pos.z = work->end.z;
-            SetActorWPosAll(work->actor, &pos, GetActorFaceDir(work->actor));
+            SetActorWPositionAll(work->actor, &pos, GetActorFaceDir(work->actor));
             GFL_SndSEPlay(SEQ_SE_FLD_17);
             return GAMEEVENT_DONE;
         }

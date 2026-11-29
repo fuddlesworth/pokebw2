@@ -135,7 +135,7 @@ typedef struct {
     u32 frameChars;
     BmpWin *window;
     PrintStream *stream;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
 } Demo3DMessage;
 
 typedef struct {
@@ -570,10 +570,10 @@ static void Demo3DCommand_MessageTask(TCBEx *task, void *data) {
         MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, work->textBank, sys->tailHeapId);
         BmpWin *window;
 
-        work->strbuf = GFL_MsgDataLoadStrbufNew(msgData, work->message);
+        work->stringBuffer = GFL_MsgDataLoadStrbufNew(msgData, work->message);
         GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
-        work->stream = PrintStream_Create(work->window, 0, 0, work->strbuf, sys->font, sys->textSpeed, sys->tcbMgr, 0,
-                                          sys->heapId, 15);
+        work->stream = PrintStream_Create(work->window, 0, 0, work->stringBuffer, sys->font, sys->textSpeed,
+                                          sys->tcbMgr, 0, sys->heapId, 15);
         window = work->window;
         BmpWin_FlushChar(window);
         BmpWin_FlushMap(window);
@@ -612,7 +612,7 @@ static void Demo3DCommand_FreeMessage(Demo3DMessage *work) {
     if (work->stream != NULL) {
         PrintStream_Delete(work->stream);
     }
-    GFL_StrBufFree(work->strbuf);
+    GFL_StrBufFree(work->stringBuffer);
     GFL_TextRndResetColorIndexLUT();
     BmpWin_ClearFrame(work->window, 1);
     BmpWin_Free(work->window);

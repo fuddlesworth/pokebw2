@@ -119,7 +119,7 @@ typedef struct {
     s32 duration;
     VecFx32 start;
     VecFx32 end;
-} FieldCameraTargetOffsTask;
+} FieldCameraTargetOffsetTask;
 
 typedef struct {
     u8 state;
@@ -155,25 +155,25 @@ static void FieldTaskManager_EndTask(FieldTaskManager *mgr, u8 index);
 static void FieldTaskManager_RunTask(FieldTaskManager *mgr, u8 index);
 static void FieldTaskManager_UpdateParentControlTransfer(FieldTaskManager *mgr, u8 index);
 static void FieldTaskManager_UpdateEndTasks(FieldTaskManager *mgr, u8 index);
-static BOOL FieldCameraMoveTaskZoom_Calc(void *taskData);
-static void FieldCameraMoveTaskAngle_CalcStartValues(FieldCameraAngleTask *data);
-static void FieldCameraMoveTaskAngle_Calc(FieldCameraAngleTask *data);
+static BOOL FieldCameraMoveTaskZoom_Calculation(void *taskData);
+static void FieldCameraMoveTaskAngle_CalculationStartValues(FieldCameraAngleTask *data);
+static void FieldCameraMoveTaskAngle_Calculation(FieldCameraAngleTask *data);
 static BOOL FieldCameraMoveTaskAngle_Callback(void *work);
-static u16 FieldActorSpinTask_CalcSpinDirAcmd(f32 elapsed, f32 duration, f32 turns);
-static u16 FieldActorSpinTask_CalcSpinDirAcmdQuad(f32 elapsed, f32 duration, f32 turns);
-static u16 FieldActorSpinTask_CalcSpinDirAcmdSqrt(f32 elapsed, f32 duration, f32 turns);
+static u16 FieldActorSpinTask_CalculationSpinDirectionActionCommand(f32 elapsed, f32 duration, f32 turns);
+static u16 FieldActorSpinTask_CalculationSpinDirectionActionCommandQuad(f32 elapsed, f32 duration, f32 turns);
+static u16 FieldActorSpinTask_CalculationSpinDirectionActionCommandSqrt(f32 elapsed, f32 duration, f32 turns);
 static BOOL FieldActorSpinTask_Callback(void *work);
 static BOOL FieldActorSpinTask_CallbackAccel(void *work);
 static BOOL FieldActorSpinTask_CallbackDeaccel(void *work);
 static BOOL FieldPlayerMoveTask_Callback(void *work);
-static void FieldActorFallTask_CalcFallPos(VecFx32 *pos, f32 elapsed, f32 duration, f32 height);
+static void FieldActorFallTask_CalculationFallPosition(VecFx32 *pos, f32 elapsed, f32 duration, f32 height);
 static BOOL FieldActorFallTask_Callback(void *work);
 static BOOL FieldWaitTask_Callback(void *work);
 static BOOL FieldFadeTask_Callback(void *work);
 static void FieldActorMoveTask_InterpVector(VecFx32 *dest, u32 elapsed, VecFx32 *vec, u32 duration);
 static BOOL FieldActorMoveTask_CallbackRel(void *work);
 static BOOL FieldActorMoveTask_CallbackAbs(void *work);
-static BOOL FieldCameraTargetMoveTaskTargetOffs_Callback(void *work);
+static BOOL FieldCameraTargetMoveTaskTargetOffset_Callback(void *work);
 static BOOL FieldCameraMoveTaskTarget_Callback(void *work);
 static BOOL FieldActorEffectTask_Callback(void *work);
 static BOOL FieldCameraShakeTask_Callback(void *work);
@@ -289,7 +289,7 @@ static void FieldTaskManager_UpdateParentControlTransfer(FieldTaskManager *mgr, 
 
 static void FieldTaskManager_UpdateEndTasks(FieldTaskManager *mgr, u8 index) {
     if (mgr->tasks[index] != NULL) {
-        if (FieldTask_CheckStateReqEnd(mgr->tasks[index]) == TRUE) {
+        if (FieldTask_CheckStateRequestEnd(mgr->tasks[index]) == TRUE) {
             FieldTaskManager_EndTask(mgr, index);
         }
     }
@@ -297,7 +297,7 @@ static void FieldTaskManager_UpdateEndTasks(FieldTaskManager *mgr, u8 index) {
 
 FieldTask *FieldCameraMoveTaskZoom_Create(Field *field, u16 duration, fx32 zoom) {
     FieldTask *task =
-        FieldTask_Create(Field_GetHeapID(field), sizeof(FieldCameraZoomTask), FieldCameraMoveTaskZoom_Calc);
+        FieldTask_Create(Field_GetHeapID(field), sizeof(FieldCameraZoomTask), FieldCameraMoveTaskZoom_Calculation);
     FieldCameraZoomTask *data = FieldTask_GetData(task);
 
     data->state = TASK_STATE_START;
@@ -308,7 +308,7 @@ FieldTask *FieldCameraMoveTaskZoom_Create(Field *field, u16 duration, fx32 zoom)
     return task;
 }
 
-static BOOL FieldCameraMoveTaskZoom_Calc(void *taskData) {
+static BOOL FieldCameraMoveTaskZoom_Calculation(void *taskData) {
     FieldCameraZoomTask *data = taskData;
     FieldCamera *camera = Field_GetCameraSystem(data->field);
 
@@ -372,7 +372,7 @@ FieldTask *FieldCameraMoveTaskPitch_Callback(Field *field, u32 duration, u16 pit
     return task;
 }
 
-static void FieldCameraMoveTaskAngle_CalcStartValues(FieldCameraAngleTask *data) {
+static void FieldCameraMoveTaskAngle_CalculationStartValues(FieldCameraAngleTask *data) {
     FieldCamera *camera = data->camera;
     u32 start;
     u32 target = data->target;
@@ -399,7 +399,7 @@ static void FieldCameraMoveTaskAngle_CalcStartValues(FieldCameraAngleTask *data)
     data->target = target;
 }
 
-static void FieldCameraMoveTaskAngle_Calc(FieldCameraAngleTask *data) {
+static void FieldCameraMoveTaskAngle_Calculation(FieldCameraAngleTask *data) {
     u16 duration = data->duration;
     FieldCamera *camera = data->camera;
 
@@ -428,11 +428,11 @@ static BOOL FieldCameraMoveTaskAngle_Callback(void *work) {
 
     switch (data->state) {
     case TASK_STATE_START:
-        FieldCameraMoveTaskAngle_CalcStartValues(data);
+        FieldCameraMoveTaskAngle_CalculationStartValues(data);
         data->state++;
         break;
     case TASK_STATE_UPDATE:
-        FieldCameraMoveTaskAngle_Calc(data);
+        FieldCameraMoveTaskAngle_Calculation(data);
         if (data->duration <= data->frame) {
             return TRUE;
         }
@@ -501,7 +501,7 @@ FieldTask *FieldActorSpinTask_CreatePlayerDeaccel(Field *field, u32 duration, u3
 
 // The animation command that turns the actor to the direction it has after elapsed of duration frames of a spin of
 // the given number of turns, steady
-static u16 FieldActorSpinTask_CalcSpinDirAcmd(f32 elapsed, f32 duration, f32 turns) {
+static u16 FieldActorSpinTask_CalculationSpinDirectionActionCommand(f32 elapsed, f32 duration, f32 turns) {
     u16 acmds[4] = { ACMD_FACE + DIR_DOWN, ACMD_FACE + DIR_RIGHT, ACMD_FACE + DIR_UP, ACMD_FACE + DIR_LEFT };
     f32 rate = 4.0f * turns / duration;
 
@@ -509,7 +509,7 @@ static u16 FieldActorSpinTask_CalcSpinDirAcmd(f32 elapsed, f32 duration, f32 tur
 }
 
 // The same, speeding up
-static u16 FieldActorSpinTask_CalcSpinDirAcmdQuad(f32 elapsed, f32 duration, f32 turns) {
+static u16 FieldActorSpinTask_CalculationSpinDirectionActionCommandQuad(f32 elapsed, f32 duration, f32 turns) {
     u16 acmds[4] = { ACMD_FACE + DIR_DOWN, ACMD_FACE + DIR_RIGHT, ACMD_FACE + DIR_UP, ACMD_FACE + DIR_LEFT };
 
     f32 rate = 4.0f * turns / (duration * duration);
@@ -518,7 +518,7 @@ static u16 FieldActorSpinTask_CalcSpinDirAcmdQuad(f32 elapsed, f32 duration, f32
 }
 
 // The same, slowing down
-static u16 FieldActorSpinTask_CalcSpinDirAcmdSqrt(f32 elapsed, f32 duration, f32 turns) {
+static u16 FieldActorSpinTask_CalculationSpinDirectionActionCommandSqrt(f32 elapsed, f32 duration, f32 turns) {
     u16 acmds[4] = { ACMD_FACE + DIR_DOWN, ACMD_FACE + DIR_RIGHT, ACMD_FACE + DIR_UP, ACMD_FACE + DIR_LEFT };
     f32 distance = 4.0f * turns;
     f32 rate = distance * distance / duration;
@@ -532,7 +532,8 @@ static BOOL FieldActorSpinTask_Callback(void *work) {
     FieldActor *actor = data->actor;
     u16 acmd;
 
-    FldAct_SetAcmd(actor, FieldActorSpinTask_CalcSpinDirAcmd(data->frame, data->duration, data->turns));
+    FldAct_SetAcmd(actor,
+                   FieldActorSpinTask_CalculationSpinDirectionActionCommand(data->frame, data->duration, data->turns));
     data->frame++;
     if (data->duration < data->frame) {
         switch (data->dir) {
@@ -561,7 +562,8 @@ static BOOL FieldActorSpinTask_CallbackAccel(void *work) {
     FieldActor *actor = data->actor;
     u16 acmd;
 
-    FldAct_SetAcmd(actor, FieldActorSpinTask_CalcSpinDirAcmdQuad(data->frame, data->duration, data->turns));
+    FldAct_SetAcmd(
+        actor, FieldActorSpinTask_CalculationSpinDirectionActionCommandQuad(data->frame, data->duration, data->turns));
     data->frame++;
     if (data->duration < data->frame) {
         switch (data->dir) {
@@ -589,10 +591,11 @@ static BOOL FieldActorSpinTask_CallbackDeaccel(void *work) {
     FieldActorSpinTask *data = work;
     FieldActor *actor = data->actor;
 
-    FldAct_SetAcmd(actor, FieldActorSpinTask_CalcSpinDirAcmdSqrt(data->frame, data->duration, data->turns));
+    FldAct_SetAcmd(
+        actor, FieldActorSpinTask_CalculationSpinDirectionActionCommandSqrt(data->frame, data->duration, data->turns));
     data->frame++;
     if (data->duration < data->frame) {
-        CheckSetActorFaceDir(actor, data->dir);
+        CheckSetActorFaceDirection(actor, data->dir);
         return TRUE;
     }
     return FALSE;
@@ -637,9 +640,9 @@ static BOOL FieldPlayerMoveTask_Callback(void *work) {
         VEC_Add(&startPart, &endPart, &pos);
         FieldPlayer_GetWPos(player, &current);
         pos.y = current.y;
-        FieldPlayer_SetWPos(player, &pos);
+        FieldPlayer_SetWPosition(player, &pos);
         CheckRecalcActorY(actor);
-        FieldAcmdSyncBillboardPos(actor);
+        FieldActionCommandSyncBillboardPosition(actor);
         if (data->duration <= data->frame) {
             return TRUE;
         }
@@ -662,7 +665,7 @@ FieldTask *FieldActorFallTask_Create(Field *field, FieldActor *actor, u32 durati
     return task;
 }
 
-static void FieldActorFallTask_CalcFallPos(VecFx32 *pos, f32 elapsed, f32 duration, f32 height) {
+static void FieldActorFallTask_CalculationFallPosition(VecFx32 *pos, f32 elapsed, f32 duration, f32 height) {
     f32 accel = height / (duration * duration);
     f32 y = height - accel * elapsed * elapsed;
 
@@ -679,17 +682,17 @@ static BOOL FieldActorFallTask_Callback(void *work) {
 
     switch (data->state) {
     case TASK_STATE_START:
-        FieldActorFallTask_CalcFallPos(&pos, data->frame, data->duration, data->height);
-        SetActorWPosOffset(actor, &pos);
+        FieldActorFallTask_CalculationFallPosition(&pos, data->frame, data->duration, data->height);
+        SetActorWPositionOffset(actor, &pos);
         GFL_SndSEPlay(SEQ_SE_FLD_16);
         data->state++;
         break;
     case TASK_STATE_UPDATE:
         data->frame++;
-        FieldActorFallTask_CalcFallPos(&pos, data->frame, data->duration, data->height);
-        SetActorWPosOffset(actor, &pos);
+        FieldActorFallTask_CalculationFallPosition(&pos, data->frame, data->duration, data->height);
+        SetActorWPositionOffset(actor, &pos);
         if (data->duration <= data->frame) {
-            FldeffDust_Start(actor, Field_GetFieldEffects(data->field));
+            FieldEffectDust_Start(actor, Field_GetFieldEffects(data->field));
             GFL_SndSEPlay(SEQ_SE_FLD_17);
             return TRUE;
         }
@@ -805,7 +808,7 @@ static BOOL FieldActorMoveTask_CallbackRel(void *work) {
             FieldActorMoveTask_InterpVector(&offset, (u16)(data->duration - data->frame), &data->offset,
                                             data->duration);
         }
-        SetActorWPosOffset(actor, &offset);
+        SetActorWPositionOffset(actor, &offset);
         if (data->duration <= data->frame) {
             return TRUE;
         }
@@ -826,7 +829,7 @@ static BOOL FieldActorMoveTask_CallbackAbs(void *work) {
             FieldActorMoveTask_InterpVector(&pos, (u16)(data->duration - data->frame), &data->offset, data->duration);
         }
         VEC_Add(&pos, &data->start, &pos);
-        SetActorWPosValue(actor, &pos);
+        SetActorWPositionValue(actor, &pos);
         if (data->duration <= data->frame) {
             return TRUE;
         }
@@ -834,10 +837,10 @@ static BOOL FieldActorMoveTask_CallbackAbs(void *work) {
     return FALSE;
 }
 
-FieldTask *FieldCameraMoveTaskTargetOffs_Create(Field *field, u32 duration, const VecFx32 *offset) {
-    FieldTask *task = FieldTask_Create(Field_GetHeapID(field), sizeof(FieldCameraTargetOffsTask),
-                                       FieldCameraTargetMoveTaskTargetOffs_Callback);
-    FieldCameraTargetOffsTask *data = FieldTask_GetData(task);
+FieldTask *FieldCameraMoveTaskTargetOffset_Create(Field *field, u32 duration, const VecFx32 *offset) {
+    FieldTask *task = FieldTask_Create(Field_GetHeapID(field), sizeof(FieldCameraTargetOffsetTask),
+                                       FieldCameraTargetMoveTaskTargetOffset_Callback);
+    FieldCameraTargetOffsetTask *data = FieldTask_GetData(task);
 
     data->state = TASK_STATE_START;
     data->field = field;
@@ -847,8 +850,8 @@ FieldTask *FieldCameraMoveTaskTargetOffs_Create(Field *field, u32 duration, cons
     return task;
 }
 
-static BOOL FieldCameraTargetMoveTaskTargetOffs_Callback(void *work) {
-    FieldCameraTargetOffsTask *data = work;
+static BOOL FieldCameraTargetMoveTaskTargetOffset_Callback(void *work) {
+    FieldCameraTargetOffsetTask *data = work;
     FieldCamera *camera = Field_GetCameraSystem(data->field);
 
     switch (data->state) {
@@ -953,7 +956,7 @@ static BOOL FieldActorEffectTask_Callback(void *work) {
 
     if (data->state == 0) {
         if (data->frame % data->interval == 0) {
-            FldeffRockSmash_Start(data->actor, data->effects);
+            FieldEffectRockSmash_Start(data->actor, data->effects);
         }
         if (data->duration <= data->frame++) {
             return TRUE;
@@ -1028,7 +1031,7 @@ static BOOL FieldCameraShakeTask_Callback(void *work) {
             VecFx32 zero = { 0, 0, 0 };
 
             FieldCamera_CoordsSetEyeOffset(camera, &zero);
-            FieldCameraAnm_EVCameraEnd(camera);
+            FieldCameraAnim_EVCameraEnd(camera);
             FieldCamera_SetBind(camera, data->bind);
             FieldCamera_EnableDelay(camera);
             data->state++;

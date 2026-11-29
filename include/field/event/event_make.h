@@ -1,7 +1,7 @@
 #ifndef POKEBW2_FIELD_EVENT_EVENT_MAKE_H
 #define POKEBW2_FIELD_EVENT_EVENT_MAKE_H
 
-// eventMakeFunc name from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0).
+// eventMakeFunction name from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0).
 
 #include "types.h"
 #include "battle/battle_proc.h"
@@ -27,6 +27,6 @@ typedef struct {
 GameEvent *EventMake_Create(GameSystem *gsys, BtlSetup *setup, BattlePlayers *players, u32 markNetErrShown);
 GameEventReturnCode EventMake_Callback(GameEvent *event, u32 *state, void *data);
 // A GameEventProvider, for GameEvent_CreateOverlayDelegate
-GameEvent *eventMakeFunc(GameSystem *gsys, void *data);
+GameEvent *eventMakeFunction(GameSystem *gsys, void *data);
 
 #endif // POKEBW2_FIELD_EVENT_EVENT_MAKE_H

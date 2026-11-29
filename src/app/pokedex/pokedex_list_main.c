@@ -396,11 +396,11 @@ void PokedexListMain_InitMsg(PokedexListWork *wk) {
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_POKEDEX_LIST);
     wk->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_POKEDEX_LIST);
     wk->printQueue = PrintQueue_CreateDefault(HEAPID_POKEDEX_LIST);
-    wk->strbuf = GFL_StrBufCreate(0x80, HEAPID_POKEDEX_LIST);
+    wk->stringBuffer = GFL_StrBufCreate(0x80, HEAPID_POKEDEX_LIST);
 }
 
 void PokedexListMain_ExitMsg(PokedexListWork *wk) {
-    GFL_StrBufFree(wk->strbuf);
+    GFL_StrBufFree(wk->stringBuffer);
     PrintQueue_Free(wk->printQueue);
     GFL_WordSetSystemFree(wk->wordSet);
     GFL_FontFree(wk->font);

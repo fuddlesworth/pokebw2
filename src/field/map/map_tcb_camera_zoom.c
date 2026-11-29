@@ -21,13 +21,13 @@ typedef struct {
 
 static void FieldCameraZoomTCB_LinearCallback(TCB *tcb, void *data);
 static void FieldCameraZoomTCB_Callback(TCB *tcb, void *data);
-static void FieldCameraZoomTCB_CalcLinear(FieldCameraZoomTCB *zoom);
-static void FieldCameraZoomTCB_Calc(FieldCameraZoomTCB *zoom);
+static void FieldCameraZoomTCB_CalculationLinear(FieldCameraZoomTCB *zoom);
+static void FieldCameraZoomTCB_Calculation(FieldCameraZoomTCB *zoom);
 
 void FieldCameraZoomTCB_CreateLinear(Field *field, u32 frameCount, fx32 zoomDelta) {
     HeapID heapId = Field_GetHeapID(field);
     FieldCamera *camera = Field_GetCameraSystem(field);
-    TCBManager *tcbMgr = Field_GetTCBMgr(field);
+    TCBManager *tcbMgr = Field_GetTCBManager(field);
     FieldCameraZoomTCB *zoom =
         GFL_HeapAllocate(HEAPID_TAIL(heapId), sizeof(FieldCameraZoomTCB), FALSE, "fieldmap_tcb_camera_zoom.c", 68);
 
@@ -42,7 +42,7 @@ void FieldCameraZoomTCB_CreateLinear(Field *field, u32 frameCount, fx32 zoomDelt
 void FieldCameraZoomTCB_Create(Field *field, u32 frameCount, fx32 zoomDelta) {
     HeapID heapId = Field_GetHeapID(field);
     FieldCamera *camera = Field_GetCameraSystem(field);
-    TCBManager *tcbMgr = Field_GetTCBMgr(field);
+    TCBManager *tcbMgr = Field_GetTCBManager(field);
     FieldCameraZoomTCB *zoom =
         GFL_HeapAllocate(HEAPID_TAIL(heapId), sizeof(FieldCameraZoomTCB), FALSE, "fieldmap_tcb_camera_zoom.c", 95);
 
@@ -57,7 +57,7 @@ void FieldCameraZoomTCB_Create(Field *field, u32 frameCount, fx32 zoomDelta) {
 static void FieldCameraZoomTCB_LinearCallback(TCB *tcb, void *data) {
     FieldCameraZoomTCB *zoom = data;
 
-    FieldCameraZoomTCB_CalcLinear(zoom);
+    FieldCameraZoomTCB_CalculationLinear(zoom);
     zoom->frame++;
     if (zoom->frameCount < zoom->frame) {
         GFL_HeapFree(zoom);
@@ -68,7 +68,7 @@ static void FieldCameraZoomTCB_LinearCallback(TCB *tcb, void *data) {
 static void FieldCameraZoomTCB_Callback(TCB *tcb, void *data) {
     FieldCameraZoomTCB *zoom = data;
 
-    FieldCameraZoomTCB_Calc(zoom);
+    FieldCameraZoomTCB_Calculation(zoom);
     zoom->frame++;
     if (zoom->frameCount < zoom->frame) {
         GFL_HeapFree(zoom);
@@ -76,7 +76,7 @@ static void FieldCameraZoomTCB_Callback(TCB *tcb, void *data) {
     }
 }
 
-static void FieldCameraZoomTCB_CalcLinear(FieldCameraZoomTCB *zoom) {
+static void FieldCameraZoomTCB_CalculationLinear(FieldCameraZoomTCB *zoom) {
     FieldCamera *camera = Field_GetCameraSystem(zoom->field);
     u16 frameCount = zoom->frameCount;
 
@@ -90,7 +90,7 @@ static void FieldCameraZoomTCB_CalcLinear(FieldCameraZoomTCB *zoom) {
     }
 }
 
-static void FieldCameraZoomTCB_Calc(FieldCameraZoomTCB *zoom) {
+static void FieldCameraZoomTCB_Calculation(FieldCameraZoomTCB *zoom) {
     FieldCamera *camera = Field_GetCameraSystem(zoom->field);
     u16 frameCount = zoom->frameCount;
 

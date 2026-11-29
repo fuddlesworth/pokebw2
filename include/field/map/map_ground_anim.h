@@ -13,13 +13,13 @@ typedef struct FieldTerrainAnimator FieldTerrainAnimator;
 typedef struct FieldTerrainSRTAnimatorChunkState FieldTerrainSRTAnimatorChunkState;
 
 // An area without that kind of terrain animation
-#define FIELD_TERRAIN_ANM_NONE 0xffffffff
+#define FIELD_TERRAIN_ANIM_NONE 0xffffffff
 
-// The animation files of an area, FIELD_TERRAIN_ANM_NONE for none
+// The animation files of an area, FIELD_TERRAIN_ANIM_NONE for none
 typedef struct {
     u32 srtAnimeId;
     u32 patAnimeId;
-} FieldTerrainAnmInfo;
+} FieldTerrainAnimInfo;
 
 typedef struct {
     u16 hasSRT : 8;

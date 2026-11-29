@@ -8,14 +8,14 @@
 #include "struct_decls.h"
 #include "system/game/game_vm.h"
 
-BOOL Scrcmd_Item_ItemAdd(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Item_ItemSub(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Item_ItemCheckSpace(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Item_ItemCheckAmount(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Item_ItemGetCount(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Item_ItemIsTMHM(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Item_ItemGetPocket(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Item_ItemGetClass(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Item_ItemGetTMCount(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Item_ItemAdd(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Item_ItemSub(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Item_ItemCheckSpace(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Item_ItemCheckAmount(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Item_ItemGetCount(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Item_ItemIsTMHM(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Item_ItemGetPocket(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Item_ItemGetClass(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Item_ItemGetTMCount(VM *vm, FieldScriptEnv *env);
 
 #endif // POKEBW2_FIELD_SCRIPT_SCRIPT_COMMAND_ITEM_H

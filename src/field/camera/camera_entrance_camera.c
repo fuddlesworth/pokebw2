@@ -46,8 +46,8 @@ struct EntranceCamera {
 // pick by its transition type
 enum {
     WARP_EVENT_PLAIN,
-    WARP_EVENT_GROUND_ANIME,
-    WARP_EVENT_OBJECT_ANIME,
+    WARP_EVENT_GROUND_ANIM,
+    WARP_EVENT_OBJECT_ANIM,
     WARP_EVENT_APPEAR,
     WARP_EVENT_CAMERA,
     WARP_EVENT_FADE_SE,
@@ -69,7 +69,7 @@ static BOOL EventWarpSequence_UpdateTCB(WarpSequence *warp);
 static GameEventReturnCode EventWarpSequence_WalkTaskCallback(GameEvent *event, u32 *state, void *data);
 static void EventWarpSequenceOut_ChangeToZoneBGM(WarpOutData *out);
 static BOOL EventWarpSequenceOut_ShouldKeepBGM(WarpOutData *out);
-static BOOL EventWarpSequenceOut_CheckISSPersist(WarpOutData *out);
+static BOOL EventWarpSequenceOut_CheckInteractiveSoundPersist(WarpOutData *out);
 static u32 EventWarpSequenceOut_GetPlayerExState(WarpOutData *out);
 static void EventWarpSequenceOut_FadeOutBGM(WarpOutData *out, GameEvent *event);
 static void EventWarpSequenceOut_PlayTransition(WarpOutData *out, GameEvent *event);
@@ -80,8 +80,8 @@ static void EventWarpSequenceIn_ShowPlaceName(WarpInData *in);
 
 GameEvent *EventWarpSequence_CreateOut(WarpSequence *warp) {
     const GameEventCallback callbacks[] = {
-        EventWarpSequenceOut_RunPlain,  EventWarpSequenceOut_RunGroundAnime, EventWarpSequenceOut_RunObjectAnime,
-        EventWarpSequenceOut_RunAppear, EventWarpSequenceOut_RunCamera,      EventWarpSequenceOut_RunFadeSe,
+        EventWarpSequenceOut_RunPlain,  EventWarpSequenceOut_RunGroundAnim, EventWarpSequenceOut_RunObjectAnim,
+        EventWarpSequenceOut_RunAppear, EventWarpSequenceOut_RunCamera,     EventWarpSequenceOut_RunFadeSe,
     };
     int index;
     GameEvent *event;
@@ -95,13 +95,13 @@ GameEvent *EventWarpSequence_CreateOut(WarpSequence *warp) {
         index = WARP_EVENT_PLAIN;
         break;
     case WARP_TRANSITION_WALK_IN_2:
-        index = WARP_EVENT_OBJECT_ANIME;
+        index = WARP_EVENT_OBJECT_ANIM;
         break;
     case WARP_TRANSITION_DOOR:
-        index = WARP_EVENT_GROUND_ANIME;
+        index = WARP_EVENT_GROUND_ANIM;
         break;
     case WARP_TRANSITION_WALK_IN:
-        index = WARP_EVENT_OBJECT_ANIME;
+        index = WARP_EVENT_OBJECT_ANIM;
         break;
     case WARP_TRANSITION_WARP_PAD:
         index = WARP_EVENT_APPEAR;
@@ -145,7 +145,7 @@ GameEventReturnCode EventWarpSequenceOut_RunPlain(GameEvent *event, u32 *state, 
     return GAMEEVENT_CONTINUE;
 }
 
-GameEventReturnCode EventWarpSequenceOut_RunGroundAnime(GameEvent *event, u32 *state, void *work) {
+GameEventReturnCode EventWarpSequenceOut_RunGroundAnim(GameEvent *event, u32 *state, void *work) {
     WarpOutData *out = work;
     WarpSequence *warp = out->warp;
 
@@ -161,13 +161,13 @@ GameEventReturnCode EventWarpSequenceOut_RunGroundAnime(GameEvent *event, u32 *s
 }
 
 static void EventWarpSequence_StartWalkTask(WarpSequence *warp) {
-    MMSys *mmSys = Field_GetActorSystem(warp->field);
+    MMSys *mmSystem = Field_GetActorSystem(warp->field);
     FieldActor *player = FieldPlayer_GetActor(Field_GetPlayer(warp->field));
     FieldActor *pair;
 
-    warp->walkTask = FieldAcmdTCB_CreateWalkOneTile(player, GetActorFaceDir(player));
+    warp->walkTask = FieldActionCommandTCB_CreateWalkOneTile(player, GetActorFaceDir(player));
     if (GameData_CheckPairFlag(warp->gameData)) {
-        pair = FindFieldActor(mmSys, 0xfe);
+        pair = FindFieldActor(mmSystem, 0xfe);
         if (pair != NULL) {
             EnableActorMovement(pair);
         }
@@ -175,10 +175,10 @@ static void EventWarpSequence_StartWalkTask(WarpSequence *warp) {
 }
 
 static BOOL EventWarpSequence_UpdateTCB(WarpSequence *warp) {
-    if (!FieldAcmdTCB_CheckEnded(warp->walkTask)) {
+    if (!FieldActionCommandTCB_CheckEnded(warp->walkTask)) {
         return FALSE;
     }
-    FieldAcmdTCB_Remove(warp->walkTask);
+    FieldActionCommandTCB_Remove(warp->walkTask);
     warp->walkTask = NULL;
     return TRUE;
 }
@@ -210,7 +210,7 @@ enum {
     WARP_OUT_WALK_END,
 };
 
-GameEventReturnCode EventWarpSequenceOut_RunObjectAnime(GameEvent *event, u32 *state, void *work) {
+GameEventReturnCode EventWarpSequenceOut_RunObjectAnim(GameEvent *event, u32 *state, void *work) {
     WarpOutData *out = work;
     WarpSequence *warp = out->warp;
 
@@ -321,7 +321,7 @@ static BOOL EventWarpSequenceOut_ShouldKeepBGM(WarpOutData *out) {
     WarpSequence *warp = out->warp;
     GameData *gameData = warp->gameData;
 
-    if (!EventWarpSequenceOut_CheckISSPersist(out)) {
+    if (!EventWarpSequenceOut_CheckInteractiveSoundPersist(out)) {
         return FALSE;
     }
     if (GameData_IsZoneBGMOverriden(gameData, (u16)warp->spawn.zoneId)) {
@@ -334,7 +334,7 @@ static BOOL EventWarpSequenceOut_ShouldKeepBGM(WarpOutData *out) {
     return TRUE;
 }
 
-static BOOL EventWarpSequenceOut_CheckISSPersist(WarpOutData *out) {
+static BOOL EventWarpSequenceOut_CheckInteractiveSoundPersist(WarpOutData *out) {
     WarpSequence *warp = out->warp;
     ISSDungeonSys *dungeonSys = ISS_GetDungeonSys(GameSystem_GetISS(warp->gsys));
 
@@ -379,8 +379,8 @@ static void EventWarpSequenceOut_PlayTransition(WarpOutData *out, GameEvent *eve
 
 GameEvent *EventWarpSequence_CreateIn(WarpSequence *warp) {
     const GameEventCallback callbacks[] = {
-        EventWarpSequenceIn_RunPlain,       EventWarpSequenceIn_RunGroundAnime, EventWarpSequenceIn_RunObjectAnime,
-        EventWarpSequence_CallbackSpinDown, EventWarpSequenceIn_RunCamera,      EventWarpSequenceIn_RunFadeSe,
+        EventWarpSequenceIn_RunPlain,       EventWarpSequenceIn_RunGroundAnim, EventWarpSequenceIn_RunObjectAnim,
+        EventWarpSequence_CallbackSpinDown, EventWarpSequenceIn_RunCamera,     EventWarpSequenceIn_RunFadeSe,
     };
     int index;
     GameEvent *event;
@@ -394,13 +394,13 @@ GameEvent *EventWarpSequence_CreateIn(WarpSequence *warp) {
         index = WARP_EVENT_PLAIN;
         break;
     case WARP_TRANSITION_WALK_IN_2:
-        index = WARP_EVENT_OBJECT_ANIME;
+        index = WARP_EVENT_OBJECT_ANIM;
         break;
     case WARP_TRANSITION_DOOR:
-        index = WARP_EVENT_GROUND_ANIME;
+        index = WARP_EVENT_GROUND_ANIM;
         break;
     case WARP_TRANSITION_WALK_IN:
-        index = WARP_EVENT_OBJECT_ANIME;
+        index = WARP_EVENT_OBJECT_ANIM;
         break;
     case WARP_TRANSITION_WARP_PAD:
         index = WARP_EVENT_APPEAR;
@@ -415,7 +415,7 @@ GameEvent *EventWarpSequence_CreateIn(WarpSequence *warp) {
     event = GameEvent_Create(warp->gsys, warp->parent, callbacks[index], sizeof(WarpInData));
     data = GameEvent_GetData(event);
     data->warp = warp;
-    if (index == WARP_EVENT_OBJECT_ANIME) {
+    if (index == WARP_EVENT_OBJECT_ANIM) {
         TryRespawnFollowActor(warp->gameData, TRUE);
     } else {
         TryRespawnFollowActor(warp->gameData, FALSE);
@@ -442,7 +442,7 @@ GameEventReturnCode EventWarpSequenceIn_RunPlain(GameEvent *event, u32 *state, v
     return GAMEEVENT_CONTINUE;
 }
 
-GameEventReturnCode EventWarpSequenceIn_RunGroundAnime(GameEvent *event, u32 *state, void *work) {
+GameEventReturnCode EventWarpSequenceIn_RunGroundAnim(GameEvent *event, u32 *state, void *work) {
     WarpInData *in = work;
     WarpSequence *warp = in->warp;
 
@@ -466,7 +466,7 @@ enum {
     WARP_IN_WALK_END,
 };
 
-GameEventReturnCode EventWarpSequenceIn_RunObjectAnime(GameEvent *event, u32 *state, void *work) {
+GameEventReturnCode EventWarpSequenceIn_RunObjectAnim(GameEvent *event, u32 *state, void *work) {
     WarpInData *in = work;
     WarpSequence *warp = in->warp;
     GameSystem *gsys = warp->gsys;
@@ -707,7 +707,7 @@ void EntranceCamera_ConfigureDefaultDeparture(EntranceCamera *camera) {
         animation->disableBoundary = FALSE;
         animation->releaseBind = FALSE;
         if (EntranceCamera_AimsAtEntrance(camera)) {
-            EntranceEffect_GetEntryPos(camera->field, &pos);
+            EntranceEffect_GetEntryPosition(camera->field, &pos);
         } else {
             FieldPlayer_GetWPos(player, &pos);
         }
@@ -776,7 +776,7 @@ void EntranceCamera_ConfigureDefaultArrival(EntranceCamera *camera) {
         animation->disableBoundary = FALSE;
         animation->releaseBind = FALSE;
         if (EntranceCamera_AimsAtEntrance(camera)) {
-            EntranceEffect_GetEntryPos(camera->field, &pos);
+            EntranceEffect_GetEntryPosition(camera->field, &pos);
         } else {
             FieldPlayer_GetWPos(player, &pos);
         }
@@ -795,7 +795,7 @@ void EntranceCamera_ConfigureDefaultArrival(EntranceCamera *camera) {
             break;
         }
         if (EntranceCamera_AimsAtEntrance(camera)) {
-            FieldCamera_ChangeRefPos(fieldCamera, &pos);
+            FieldCamera_ChangeRefPosition(fieldCamera, &pos);
         }
         FieldCameraAnimationController_PrepareCamera(camera->controller);
         FieldCamera_GetAnimationCoords(camera->camera, &animation->src);
@@ -836,7 +836,7 @@ void EntranceCamera_ConfigureFileDeparture(EntranceCamera *camera) {
     camera->hasArrivalAnimation = file.hasArrivalAnimation;
     if (camera->hasDepartureAnimation) {
         if (EntranceCamera_AimsAtEntrance(camera)) {
-            EntranceEffect_GetEntryPos(camera->field, &pos);
+            EntranceEffect_GetEntryPosition(camera->field, &pos);
         } else {
             FieldPlayer_GetWPos(player, &pos);
         }
@@ -874,12 +874,12 @@ void EntranceCamera_ConfigureFileArrival(EntranceCamera *camera) {
     camera->hasArrivalAnimation = file.hasArrivalAnimation;
     if (camera->hasArrivalAnimation) {
         if (EntranceCamera_AimsAtEntrance(camera)) {
-            EntranceEffect_GetEntryPos(camera->field, &pos);
+            EntranceEffect_GetEntryPosition(camera->field, &pos);
         } else {
             FieldPlayer_GetWPos(player, &pos);
         }
         if (animation->releaseBind && EntranceCamera_AimsAtEntrance(camera)) {
-            FieldCamera_ChangeRefPos(fieldCamera, &pos);
+            FieldCamera_ChangeRefPosition(fieldCamera, &pos);
         }
         FieldCameraAnimationController_PrepareCamera(camera->controller);
         FieldCamera_GetAnimationCoords(camera->camera, dst);
@@ -904,10 +904,10 @@ void EntranceCamera_ReadFile(EntranceCameraFile *dest, u32 index) {
     GFL_ArcSysRead(dest, ARCID_ENTRANCE_CAMERA, index - WARP_TRANSITION_CAMERA);
 }
 
-void FieldCamera_ChangeRefPos(FieldCamera *camera, const VecFx32 *target) {
+void FieldCamera_ChangeRefPosition(FieldCamera *camera, const VecFx32 *target) {
     FieldCamera_ClearBind(camera);
     FieldCamera_CoordsSetTarget(camera, target);
-    FieldCamera_CalcTransform(camera, 0);
+    FieldCamera_CalculationTransform(camera, 0);
     FieldCamera_ResetBind(camera);
 }
 

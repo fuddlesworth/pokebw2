@@ -12,16 +12,16 @@
 #include "system/game/game_event.h"
 
 // The mesh's vertices, one more than its quads in each direction
-#define ENCEFF_RIPPLE_COLUMNS 33
-#define ENCEFF_RIPPLE_ROWS 25
-#define ENCEFF_RIPPLE_VERTICES (ENCEFF_RIPPLE_COLUMNS * ENCEFF_RIPPLE_ROWS)
+#define ENCOUNTER_EFFECT_RIPPLE_COLUMNS 33
+#define ENCOUNTER_EFFECT_RIPPLE_ROWS 25
+#define ENCOUNTER_EFFECT_RIPPLE_VERTICES (ENCOUNTER_EFFECT_RIPPLE_COLUMNS * ENCOUNTER_EFFECT_RIPPLE_ROWS)
 
 // The effect's work area, 0x19e0 bytes
-typedef struct EncEffRipple {
+typedef struct EncounterEffectRipple {
     // z is the height of the water at the vertex
-    VecFx16 vertices[ENCEFF_RIPPLE_VERTICES];
+    VecFx16 vertices[ENCOUNTER_EFFECT_RIPPLE_VERTICES];
     // How fast each vertex's height changes
-    s16 speeds[ENCEFF_RIPPLE_VERTICES];
+    s16 speeds[ENCOUNTER_EFFECT_RIPPLE_VERTICES];
     // Frames until the next drop, and then until the effect ends
     s16 timer;
     s16 drops;
@@ -35,13 +35,13 @@ typedef struct EncEffRipple {
     // Frames before the fade starts
     s32 fadeDelay;
     BOOL fadeStarted;
-} EncEffRipple;
+} EncounterEffectRipple;
 
 // Two white flashes, then drops that ripple the screen as it fades to white
-GameEvent *EncEffRipple_CreateWhite(GameSystem *gsys, Field *field);
+GameEvent *EncounterEffectRipple_CreateWhite(GameSystem *gsys, Field *field);
 // Quicker and stronger drops, without the flashes, as the screen fades to black
-GameEvent *EncEffRipple_CreateBlack(GameSystem *gsys, Field *field);
+GameEvent *EncounterEffectRipple_CreateBlack(GameSystem *gsys, Field *field);
 // The effect's render function: clears the screen to gray, then draws the ripples with overlay 148
-void EncEffRipple_ClearAndDraw(EncEff *effect);
+void EncounterEffectRipple_ClearAndDraw(EncEff *effect);
 
 #endif // POKEBW2_FIELD_ENCOUNTER_ENCOUNTER_EFFECT_RIPPLE_H

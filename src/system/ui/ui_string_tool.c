@@ -43,11 +43,11 @@ static const u16 SPECIAL_COMPRESSED_CHAR_TABLE[] = {
 
 // Not in the ROM: MWCC leaves out static functions that nothing calls, but the global tables they read stay. These are
 // reconstructed from those tables, as GFL_WordSetFormatNumber for unsigned decimal and for hexadecimal numbers
-static void FormatDecimal(StrBuf *strbuf, u32 number, u32 digits, u32 pad, BOOL ascii) {
+static void FormatDecimal(StrBuf *stringBuffer, u32 number, u32 digits, u32 pad, BOOL ascii) {
     const u16 *chars = ascii == FALSE ? digitsMono : digitsAscii;
     u32 div;
 
-    GFL_StrBufClear(strbuf);
+    GFL_StrBufClear(stringBuffer);
     for (div = decimalExponents[digits - 1]; div != 0; div /= 10) {
         u16 digit = number / div;
 
@@ -57,18 +57,18 @@ static void FormatDecimal(StrBuf *strbuf, u32 number, u32 digits, u32 pad, BOOL 
         }
         if (pad == NUM_PAD_ZERO || digit != 0 || div == 1) {
             pad = NUM_PAD_ZERO;
-            GFL_StrBufAppend(strbuf, chars[digit]);
+            GFL_StrBufAppend(stringBuffer, chars[digit]);
         } else if (pad == NUM_PAD_SPACE) {
-            GFL_StrBufAppend(strbuf, ascii == FALSE ? 0x3000 : ' ');
+            GFL_StrBufAppend(stringBuffer, ascii == FALSE ? 0x3000 : ' ');
         }
     }
 }
 
-static void FormatHex(StrBuf *strbuf, u32 number, u32 digits, u32 pad, BOOL ascii) {
+static void FormatHex(StrBuf *stringBuffer, u32 number, u32 digits, u32 pad, BOOL ascii) {
     const u16 *chars = ascii == FALSE ? hexDigitsMono : hexDigitsAscii;
     u32 div;
 
-    GFL_StrBufClear(strbuf);
+    GFL_StrBufClear(stringBuffer);
     for (div = hexExponents[digits - 1]; div != 0; div /= 16) {
         u16 digit = number / div;
 
@@ -78,9 +78,9 @@ static void FormatHex(StrBuf *strbuf, u32 number, u32 digits, u32 pad, BOOL asci
         }
         if (pad == NUM_PAD_ZERO || digit != 0 || div == 1) {
             pad = NUM_PAD_ZERO;
-            GFL_StrBufAppend(strbuf, chars[digit]);
+            GFL_StrBufAppend(stringBuffer, chars[digit]);
         } else if (pad == NUM_PAD_SPACE) {
-            GFL_StrBufAppend(strbuf, ascii == FALSE ? 0x3000 : ' ');
+            GFL_StrBufAppend(stringBuffer, ascii == FALSE ? 0x3000 : ' ');
         }
     }
 }
@@ -92,16 +92,16 @@ static void FormatHex(StrBuf *strbuf, u32 number, u32 digits, u32 pad, BOOL asci
 #define COMPRESSED_SPECIAL_START 0x100
 #define COMPRESSED_SPECIAL_END (COMPRESSED_SPECIAL_START + NELEMS(SPECIAL_COMPRESSED_CHAR_TABLE))
 
-void GFL_WordSetFormatNumber(StrBuf *strbuf, s32 number, u32 digits, u32 pad, BOOL ascii) {
+void GFL_WordSetFormatNumber(StrBuf *stringBuffer, s32 number, u32 digits, u32 pad, BOOL ascii) {
     const u16 *chars = ascii == FALSE ? mono_0_9_Q : ascii_0_9_Q;
     u32 div;
     u16 negative;
 
-    GFL_StrBufClear(strbuf);
+    GFL_StrBufClear(stringBuffer);
     negative = number < 0 ? TRUE : FALSE;
     if (negative) {
         number *= -1;
-        GFL_StrBufAppend(strbuf, ascii == FALSE ? 0x30fc : '-');
+        GFL_StrBufAppend(stringBuffer, ascii == FALSE ? 0x30fc : '-');
     }
     for (div = tenExponents[digits]; div != 0; div /= 10) {
         u16 digit = (u32)number / div;
@@ -111,13 +111,13 @@ void GFL_WordSetFormatNumber(StrBuf *strbuf, s32 number, u32 digits, u32 pad, BO
             digit = 10;
         }
         if (pad == NUM_PAD_ZERO) {
-            GFL_StrBufAppend(strbuf, chars[digit]);
+            GFL_StrBufAppend(stringBuffer, chars[digit]);
         } else if (digit != 0 || div == 1) {
             // Digits after the first one that is not zero are all printed
             pad = NUM_PAD_ZERO;
-            GFL_StrBufAppend(strbuf, chars[digit]);
+            GFL_StrBufAppend(stringBuffer, chars[digit]);
         } else if (pad == NUM_PAD_SPACE) {
-            GFL_StrBufAppend(strbuf, ascii == FALSE ? 0x3000 : ' ');
+            GFL_StrBufAppend(stringBuffer, ascii == FALSE ? 0x3000 : ' ');
         }
     }
 }
@@ -191,8 +191,8 @@ BOOL GFL_StrBufCmpIgnoreAccents(const StrBuf *a, const StrBuf *b) {
     return TRUE;
 }
 
-BOOL GFL_StrBufIsCompressed(const StrBuf *strbuf) {
-    if (GFL_StrBufGetCharCount(strbuf) != 0 && *GFL_StrBufGetStringPtr(strbuf) == COMPRESSED_STRING_MARK) {
+BOOL GFL_StrBufIsCompressed(const StrBuf *stringBuffer) {
+    if (GFL_StrBufGetCharCount(stringBuffer) != 0 && *GFL_StrBufGetStringPtr(stringBuffer) == COMPRESSED_STRING_MARK) {
         return TRUE;
     }
     return FALSE;

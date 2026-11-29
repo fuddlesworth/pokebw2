@@ -6,16 +6,16 @@
 // MWCC lays out by size within a file, so it is in a file of its own, linked before the commands.
 
 const FieldScriptCommand POKEMON_CENTER_SCRIPT_COMMANDS[] = {
-    Scrcmd_PokemonCenter_Medal,
-    Scrcmd_PokemonCenter_FindEarnedMedal,
+    ScriptCommand_PokemonCenter_Medal,
+    ScriptCommand_PokemonCenter_FindEarnedMedal,
     NULL,
     NULL,
     NULL,
-    Scrcmd_PokemonCenter_GetMatchState,
-    Scrcmd_PokemonCenter_SetMatchInProgress,
-    Scrcmd_PokemonCenter_ClearMatchInProgress,
-    Scrcmd_PokemonCenter_SetMatchState,
-    Scrcmd_PokemonCenter_AddBattlePoints,
+    ScriptCommand_PokemonCenter_GetMatchState,
+    ScriptCommand_PokemonCenter_SetMatchInProgress,
+    ScriptCommand_PokemonCenter_ClearMatchInProgress,
+    ScriptCommand_PokemonCenter_SetMatchState,
+    ScriptCommand_PokemonCenter_AddBattlePoints,
     NULL,
     NULL,
     NULL,

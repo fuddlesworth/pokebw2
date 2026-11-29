@@ -233,7 +233,7 @@ static void MarineTube_SaveFrames(MarineTubeWork *work) {
     for (i = 0; i < MODEL_COUNT; i++) {
         animCount = sAnimationCounts[i];
         for (j = 0; j < animCount; j++) {
-            state->frames[i + j] = FieldExpObj_GetAnmFrame(expObj, 0, i, (u16)j);
+            state->frames[i + j] = FieldExpObj_GetAnimFrame(expObj, 0, i, (u16)j);
         }
     }
 }

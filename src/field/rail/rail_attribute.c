@@ -10,7 +10,7 @@
 #include "gfl/heap/heap.h"
 #include "system/zone/zone_data.h"
 
-#define RAIL_ATTR_NONE 0xffffffff
+#define RAIL_ATTRIBUTE_NONE 0xffffffff
 
 // A rail line's tiles, across it and along it
 typedef struct {
@@ -19,23 +19,23 @@ typedef struct {
     u32 tiles[];
 } RailTilemap;
 
-struct RailAttr {
+struct RailAttribute {
     u8 *data;
     u32 size;
     u32 count;
     RailTilemap **tilemaps;
 };
 
-RailAttr *AllocateRailAttrBlock(u32 heapId) {
-    return GFL_HeapAllocate(heapId, sizeof(RailAttr), TRUE, "rail_attr.c", 92);
+RailAttribute *AllocateRailAttributeBlock(u32 heapId) {
+    return GFL_HeapAllocate(heapId, sizeof(RailAttribute), TRUE, "rail_attr.c", 92);
 }
 
-void FieldRailTilemap_Delete(RailAttr *attr) {
+void FieldRailTilemap_Delete(RailAttribute *attr) {
     FieldRailTilemap_Release(attr);
     GFL_HeapFree(attr);
 }
 
-void FieldRailTilemap_Load(RailAttr *attr, u32 fileId, u32 heapId) {
+void FieldRailTilemap_Load(RailAttribute *attr, u32 fileId, u32 heapId) {
     u32 i = 0;
     u32 offset;
 
@@ -49,7 +49,7 @@ void FieldRailTilemap_Load(RailAttr *attr, u32 fileId, u32 heapId) {
     }
 }
 
-void FieldRailTilemap_Release(RailAttr *attr) {
+void FieldRailTilemap_Release(RailAttribute *attr) {
     if (attr->data != NULL) {
         GFL_HeapFree(attr->tilemaps);
         GFL_HeapFree(attr->data);
@@ -59,9 +59,9 @@ void FieldRailTilemap_Release(RailAttr *attr) {
     }
 }
 
-// The attributes of the tile at a position on a line, or RAIL_ATTR_NONE
-u32 FieldRailTilemap_GetTileAtPos(RailAttr *attr, const RailPosition *pos) {
-    u32 tile = RAIL_ATTR_NONE;
+// The attributes of the tile at a position on a line, or RAIL_ATTRIBUTE_NONE
+u32 FieldRailTilemap_GetTileAtPosition(RailAttribute *attr, const RailPosition *pos) {
+    u32 tile = RAIL_ATTRIBUTE_NONE;
 
     if (pos->componentIsLine == TRUE && attr->count > pos->componentId) {
         RailTilemap *tilemap = attr->tilemaps[pos->componentId];

@@ -30,71 +30,71 @@
 #include "system/zone/zone_data.h"
 #include "system/zone/zone_weather.h"
 
-static int FieldEncount_DecideTypeByTerrain(u32 tileType, u32 mode);
-static const EncountRateConfig *EncSys_GetEncountRateConfig(EncountSystem *system, int encType);
-static BOOL EncSys_CheckRNGEncounter(EncountSystem *system, EncountState *state, u32 rate, int encType);
-static void FieldEncount_SetupNormal(EncountSystem *system, EncountManager *manager, BtlSetup *setup, HeapID heapId,
-                                     WildPkmParam *params);
-static void FieldEncount_SetupRoaming(EncountSystem *system, EncountManager *manager, BtlSetup *setup, HeapID heapId,
-                                      RoamingPkm *roamingPkm);
-static void FieldEncount_SetupNPoke(EncountSystem *system, EncountManager *manager, BtlSetup *setup, HeapID heapId,
-                                    u8 index);
-static void EncountState_SyncToPlayer(EncountState *state, FieldPlayer *player);
-static void EncountState_UpdateTerrain(EncountState *state, u32 tileType);
-static void EncSys_UpdateEncountRate(EncountSystem *system, EncountState *state, u32 tileType);
-static u32 EncountState_GetEncountRateStepCounter(EncountState *state);
+static int FieldEncounter_DecideTypeByTerrain(u32 tileType, u32 mode);
+static const EncounterRateConfig *EncounterSystem_GetEncounterRateConfig(EncountSystem *system, int encType);
+static BOOL EncounterSystem_CheckRNGEncounter(EncountSystem *system, EncountState *state, u32 rate, int encType);
+static void FieldEncounter_SetupNormal(EncountSystem *system, EncounterManager *manager, BtlSetup *setup, HeapID heapId,
+                                       WildPkmParam *params);
+static void FieldEncounter_SetupRoaming(EncountSystem *system, EncounterManager *manager, BtlSetup *setup,
+                                        HeapID heapId, RoamingPkm *roamingPkm);
+static void FieldEncounter_SetupNPokemon(EncountSystem *system, EncounterManager *manager, BtlSetup *setup,
+                                         HeapID heapId, u8 index);
+static void EncounterState_SyncToPlayer(EncountState *state, FieldPlayer *player);
+static void EncounterState_UpdateTerrain(EncountState *state, u32 tileType);
+static void EncounterSystem_UpdateEncounterRate(EncountSystem *system, EncountState *state, u32 tileType);
+static u32 EncounterState_GetEncounterRateStepCounter(EncountState *state);
 
 // How the encounter rate climbs, for each setting of the zone's encounter data
-static const EncountRateConfig ENCOUNT_RATE_CONFIGS[12] = {
+static const EncounterRateConfig ENCOUNTER_RATE_CONFIGS[12] = {
     { 3, 1, 13, 2 }, { 3, 1, 19, 2 }, { 2, 3, 13, 3 }, { 2, 2, 19, 2 }, { 5, 1, 31, 2 }, { 5, 1, 31, 2 },
     { 2, 18, 7, 8 }, { 2, 9, 7, 4 },  { 2, 3, 13, 3 }, { 1, 12, 7, 3 }, { 1, 9, 7, 3 },  { 2, 3, 13, 3 },
 };
 
-EncountSystem *EncSys_Create(Field *field) {
+EncountSystem *EncounterSystem_Create(Field *field) {
     HeapID heapId = Field_GetHeapID(field);
     EncountSystem *system = GFL_HeapAllocate(heapId, sizeof(EncountSystem), TRUE, "field_encount.c", 103);
 
     system->field = field;
     system->gsys = Field_GetGameSystem(field);
     system->gameData = GSYS_GetGameData(system->gsys);
-    system->encData = GetEncountData(GameData_GetEventData(system->gameData));
-    system->effectEncountState = EffectEncountState_Create(heapId);
-    PrepareFieldEncountSystem(system, system->effectEncountState);
+    system->encounterData = GetEncounterData(GameData_GetEventData(system->gameData));
+    system->effectEncounterState = EffectEncounterState_Create(heapId);
+    PrepareFieldEncounterSystem(system, system->effectEncounterState);
     return system;
 }
 
-void EncSys_Free(EncountSystem *system) {
-    EffectEncount_Exit(system, system->effectEncountState);
-    EffectEncountState_Free(system->effectEncountState);
+void EncounterSystem_Free(EncountSystem *system) {
+    EffectEncounter_Exit(system, system->effectEncounterState);
+    EffectEncounterState_Free(system->effectEncounterState);
     GFL_HeapFree(system);
 }
 
-BOOL EncSys_IsActive(EncountSystem *system, u32 unused) {
-    if (system == NULL || system->encData == NULL || !system->encData->fishingEnable) {
+BOOL EncounterSystem_IsActive(EncountSystem *system, u32 unused) {
+    if (system == NULL || system->encounterData == NULL || !system->encounterData->fishingEnable) {
         return FALSE;
     }
     if (GetZoneEncID(Field_GetPlayerStateZoneID(system->field)) == 0x1fff) {
-        MI_CpuFill8(system->encData, 0, sizeof(EncData));
+        MI_CpuFill8(system->encounterData, 0, sizeof(EncData));
         return FALSE;
     }
     return TRUE;
 }
 
-void EncSys_Update(EncountSystem *system, BOOL moved, BOOL turned) {
+void EncounterSystem_Update(EncountSystem *system, BOOL moved, BOOL turned) {
     EncountState *state = GameData_GetEncountState(system->gameData);
     FieldPlayer *player = Field_GetPlayer(system->field);
     u32 tileType;
 
     FieldPlayer_GetActor(player);
     tileType = FieldPlayer_GetTileTypeUnder(player);
-    if (EncSys_IsActive(system, 1)) {
+    if (EncounterSystem_IsActive(system, 1)) {
         if (moved || turned) {
-            EncountState_UpdateTerrain(state, tileType);
+            EncounterState_UpdateTerrain(state, tileType);
         }
         if (state->rateStepIncrement) {
-            EncSys_UpdateEncountRate(system, state, tileType);
+            EncounterSystem_UpdateEncounterRate(system, state, tileType);
         } else if (moved) {
-            EncSys_UpdateEncountRate(system, state, tileType);
+            EncounterSystem_UpdateEncounterRate(system, state, tileType);
             state->rateStepIncrement = 1;
         }
     }
@@ -102,11 +102,11 @@ void EncSys_Update(EncountSystem *system, BOOL moved, BOOL turned) {
 
 GameEvent *EventWildBattleCall_CreateRandom(EncountSystem *system, u32 mode) {
     WildPkmParam params[2];
-    EncountManager manager;
+    EncounterManager manager;
     int encType;
     BOOL forced = FALSE;
     BtlSetup *setup;
-    u8 nIndex = N_POKE_NONE;
+    u8 nIndex = N_POKEMON_NONE;
     RoamingPkm *roamingPkm = NULL;
     EncountState *state;
     FieldPlayer *player;
@@ -114,42 +114,44 @@ GameEvent *EventWildBattleCall_CreateRandom(EncountSystem *system, u32 mode) {
     player = Field_GetPlayer(system->field);
     state = GameData_GetEncountState(system->gameData);
 
-    if (mode == ENCOUNT_MODE_EFFECT || mode == ENCOUNT_MODE_SWEET_SCENT) {
+    if (mode == ENCOUNTER_MODE_EFFECT || mode == ENCOUNTER_MODE_SWEET_SCENT) {
         forced = TRUE;
     }
-    if (!EncSys_IsActive(system, 1)) {
+    if (!EncounterSystem_IsActive(system, 1)) {
         return NULL;
     }
-    encType = FieldEncount_DecideTypeByTerrain(FieldPlayer_GetTileTypeUnder(player), mode);
-    if (encType >= ENCTYPE_MAX || system->encData->userData[encType] == 0) {
+    encType = FieldEncounter_DecideTypeByTerrain(FieldPlayer_GetTileTypeUnder(player), mode);
+    if (encType >= ENCTYPE_MAX || system->encounterData->userData[encType] == 0) {
         return NULL;
     }
-    CreateEncountManager(&manager, system->gameData, encType, mode,
-                         FieldWeather_GetWeatherId(Field_GetWeatherSystem(system->field)));
+    CreateEncounterManager(&manager, system->gameData, encType, mode,
+                           FieldWeather_GetWeatherId(Field_GetWeatherSystem(system->field)));
     if (!forced &&
-        !EncSys_CheckRNGEncounter(
-            system, state, FieldEncount_CalcEncountRate(&manager, system->gameData, state->encountRate), encType)) {
+        !EncounterSystem_CheckRNGEncounter(
+            system, state, FieldEncounter_CalculationEncounterRate(&manager, system->gameData, state->encounterRate),
+            encType)) {
         return NULL;
     }
-    if (mode == ENCOUNT_MODE_EFFECT) {
+    if (mode == ENCOUNTER_MODE_EFFECT) {
         RecordAddOne(GameData_GetRecords(system->gameData), 0x70);
     } else {
         u16 zoneId = Field_GetPlayerStateZoneID(system->field);
 
-        roamingPkm = FieldEncount_RndCheckRoaming(&manager, zoneId);
-        nIndex = FieldEncount_RndCheckNPoke(&manager, zoneId);
+        roamingPkm = FieldEncounter_RndCheckRoaming(&manager, zoneId);
+        nIndex = FieldEncounter_RndCheckNPokemon(&manager, zoneId);
     }
     if (roamingPkm != NULL) {
         setup = BtlSetup_Create(4);
-        FieldEncount_SetupRoaming(system, &manager, setup, 4, roamingPkm);
-    } else if (nIndex != N_POKE_NONE) {
+        FieldEncounter_SetupRoaming(system, &manager, setup, 4, roamingPkm);
+    } else if (nIndex != N_POKEMON_NONE) {
         setup = BtlSetup_Create(4);
-        FieldEncount_SetupNPoke(system, &manager, setup, 4, nIndex);
+        FieldEncounter_SetupNPokemon(system, &manager, setup, 4, nIndex);
     } else {
         int count;
 
         MI_CpuFill8(params, 0, sizeof(params));
-        count = FieldEncount_GenWilds(system->encData, &manager, Field_GetPlayerStateZoneID(system->field), params);
+        count =
+            FieldEncounter_GenWilds(system->encounterData, &manager, Field_GetPlayerStateZoneID(system->field), params);
         if (count == 0) {
             return NULL;
         }
@@ -161,46 +163,46 @@ GameEvent *EventWildBattleCall_CreateRandom(EncountSystem *system, u32 mode) {
             manager.pokeCount = count;
         }
         setup = BtlSetup_Create(4);
-        FieldEncount_SetupNormal(system, &manager, setup, 4, params);
+        FieldEncounter_SetupNormal(system, &manager, setup, 4, params);
     }
-    EncountState_SyncToPlayer(state, player);
+    EncounterState_SyncToPlayer(state, player);
     return EventWildBattleCall_CreateCore(system->gsys, system->field, setup, 0, mode, nIndex);
 }
 
 GameEvent *EventWildBattleCall_CreateStatic(EncountSystem *system, u16 species, u8 level, u8 form, u16 flags) {
     BtlSetup *setup;
     WildPkmParam params[2];
-    EncountManager manager;
+    EncounterManager manager;
     WildPkmParam *param;
 
     Field_GetPlayer(system->field);
-    CreateEncountManager(&manager, system->gameData, ENCTYPE_NONE, ENCOUNT_MODE_NORMAL,
-                         FieldWeather_GetWeatherId(Field_GetWeatherSystem(system->field)));
+    CreateEncounterManager(&manager, system->gameData, ENCTYPE_NONE, ENCOUNTER_MODE_NORMAL,
+                           FieldWeather_GetWeatherId(Field_GetWeatherSystem(system->field)));
     param = &params[0];
     MI_CpuFill8(params, 0, sizeof(params));
     param->species = species;
     param->level = level;
     param->form = form;
-    if (flags & STATIC_ENC_FLAG_NO_ITEM) {
+    if (flags & STATIC_ENCOUNTER_FLAG_NO_ITEM) {
         param->item = 0xffff;
     }
-    if (flags & STATIC_ENC_FLAG_SHINY) {
+    if (flags & STATIC_ENCOUNTER_FLAG_SHINY) {
         param->shinyLock = WILD_SHINY_FORCED;
-    } else if (flags & STATIC_ENC_FLAG_NOT_SHINY) {
+    } else if (flags & STATIC_ENCOUNTER_FLAG_NOT_SHINY) {
         param->shinyLock = WILD_SHINY_NEVER;
     } else {
         param->shinyLock = WILD_SHINY_RANDOM;
     }
-    if (flags & STATIC_ENC_FLAG_HIDDEN_ABILITY) {
+    if (flags & STATIC_ENCOUNTER_FLAG_HIDDEN_ABILITY) {
         param->hiddenAbility = TRUE;
     }
-    if (flags & STATIC_ENC_FLAG_MALE) {
+    if (flags & STATIC_ENCOUNTER_FLAG_MALE) {
         param->sex = WILD_SEX_MALE;
-    } else if (flags & STATIC_ENC_FLAG_FEMALE) {
+    } else if (flags & STATIC_ENCOUNTER_FLAG_FEMALE) {
         param->sex = WILD_SEX_FEMALE;
     }
     setup = BtlSetup_Create(4);
-    FieldEncount_SetupNormal(system, &manager, setup, 4, params);
+    FieldEncounter_SetupNormal(system, &manager, setup, 4, params);
     if (flags & 0x200) {
         setup->fieldSituation.env.terrain = 5;
         setup->fieldSituation.env.bgType = 6;
@@ -223,43 +225,43 @@ GameEvent *EventWildBattleCall_CreateStatic(EncountSystem *system, u16 species, 
     if (species == SPECIES_KYUREM) {
         setup->fieldSituation.env.bgType = 0x14;
     }
-    return EventWildBattleCall_Create(system->gsys, system->field, setup, 1, ENCOUNT_MODE_NORMAL);
+    return EventWildBattleCall_Create(system->gsys, system->field, setup, 1, ENCOUNTER_MODE_NORMAL);
 }
 
-BtlSetup *BtlSetup_CreateFishing(EncountSystem *system, BOOL rare) {
+BtlSetup *BattleSetup_CreateFishing(EncountSystem *system, BOOL rare) {
     WildPkmParam params[2];
-    EncountManager manager;
+    EncounterManager manager;
     int encType;
     u8 rate;
     BtlSetup *setup;
 
-    if (system->encData == NULL || !system->encData->fishingEnable) {
+    if (system->encounterData == NULL || !system->encounterData->fishingEnable) {
         return NULL;
     }
     encType = ENCTYPE_FISHING_RARE;
     if (rare != TRUE) {
         encType = ENCTYPE_FISHING;
     }
-    rate = system->encData->userData[encType];
+    rate = system->encounterData->userData[encType];
     if (rate == 0) {
         return NULL;
     }
-    CreateEncountManager(&manager, system->gameData, encType, rare,
-                         FieldWeather_GetWeatherId(Field_GetWeatherSystem(system->field)));
+    CreateEncounterManager(&manager, system->gameData, encType, rare,
+                           FieldWeather_GetWeatherId(Field_GetWeatherSystem(system->field)));
     if (rare != TRUE) {
-        u32 encountRate = FieldEncount_CalcEncountRate(&manager, system->gameData, rate);
+        u32 encounterRate = FieldEncounter_CalculationEncounterRate(&manager, system->gameData, rate);
 
-        if (GFL_RandomLC(100) > encountRate) {
+        if (GFL_RandomLC(100) > encounterRate) {
             return NULL;
         }
     }
     MI_CpuFill8(params, 0, sizeof(params));
-    if ((u32)FieldEncount_GenWilds(system->encData, &manager, Field_GetPlayerStateZoneID(system->field), params) <
-        manager.pokeCount) {
+    if ((u32)FieldEncounter_GenWilds(system->encounterData, &manager, Field_GetPlayerStateZoneID(system->field),
+                                     params) < manager.pokeCount) {
         return NULL;
     }
     setup = BtlSetup_Create(4);
-    FieldEncount_SetupNormal(system, &manager, setup, 4, params);
+    FieldEncounter_SetupNormal(system, &manager, setup, 4, params);
     BtlSetup_SetFlag(setup, BTL_SETUP_FLAG_FISHING);
     setup->fieldSituation.env.terrain = 6;
     return setup;
@@ -271,16 +273,16 @@ void SaveBtlFieldStatus(BtlFieldStatus *status, GameData *gameData, Field *field
     RTCTime time;
 
     status->bgId = GetZoneBattleBGID(zoneId);
-    status->terrain = GetTileEncountType(GetTileClass(FieldPlayer_GetTileTypeUnder(player)));
+    status->terrain = GetTileEncounterType(GetTileClass(FieldPlayer_GetTileTypeUnder(player)));
     status->zoneId = zoneId;
     RTC_GetCachedTime(&time);
     status->hour = time.hour;
     status->minute = time.minute;
-    status->weather = ConvFieldWeatherToBtl(field);
+    status->weather = ConvFieldWeatherToBattle(field);
     status->season = GameData_GetSeason(gameData);
 }
 
-static int FieldEncount_DecideTypeByTerrain(u32 tileType, u32 mode) {
+static int FieldEncounter_DecideTypeByTerrain(u32 tileType, u32 mode) {
     u32 flags;
     u32 tileClass;
 
@@ -288,40 +290,40 @@ static int FieldEncount_DecideTypeByTerrain(u32 tileType, u32 mode) {
         return ENCTYPE_NONE;
     }
     flags = GetTileFlags(tileType);
-    if (mode != ENCOUNT_MODE_EFFECT && !(flags & TILE_FLAG_ENCOUNT)) {
+    if (mode != ENCOUNTER_MODE_EFFECT && !(flags & TILE_FLAG_ENCOUNTER)) {
         return ENCTYPE_NONE;
     }
     tileClass = GetTileClass(tileType);
     if (flags & TILE_FLAG_WATER) {
-        if (mode == ENCOUNT_MODE_EFFECT) {
+        if (mode == ENCOUNTER_MODE_EFFECT) {
             return ENCTYPE_SURF_RARE;
         }
         return ENCTYPE_SURF;
     }
-    if (mode == ENCOUNT_MODE_EFFECT) {
+    if (mode == ENCOUNTER_MODE_EFFECT) {
         return ENCTYPE_GRASS_SHAKING;
     }
-    if (MapTile_IsTallGrassDoubleBtl(tileClass)) {
+    if (MapTile_IsTallGrassDoubleBattle(tileClass)) {
         return ENCTYPE_GRASS_RARE;
     }
     return ENCTYPE_GRASS;
 }
 
-static const EncountRateConfig *EncSys_GetEncountRateConfig(EncountSystem *system, int encType) {
+static const EncounterRateConfig *EncounterSystem_GetEncounterRateConfig(EncountSystem *system, int encType) {
     u8 index;
 
     if (encType >= ENCTYPE_FISHING) {
         return NULL;
     }
-    index = system->encData->userData[encType] - 1;
+    index = system->encounterData->userData[encType] - 1;
     if (index >= 12) {
         index = 0;
     }
-    return &ENCOUNT_RATE_CONFIGS[index];
+    return &ENCOUNTER_RATE_CONFIGS[index];
 }
 
-static BOOL EncSys_CheckRNGEncounter(EncountSystem *system, EncountState *state, u32 rate, int encType) {
-    const EncountRateConfig *config = EncSys_GetEncountRateConfig(system, encType);
+static BOOL EncounterSystem_CheckRNGEncounter(EncountSystem *system, EncountState *state, u32 rate, int encType) {
+    const EncounterRateConfig *config = EncounterSystem_GetEncounterRateConfig(system, encType);
 
     if (config == NULL) {
         return FALSE;
@@ -329,7 +331,7 @@ static BOOL EncSys_CheckRNGEncounter(EncountSystem *system, EncountState *state,
     if (rate > 100) {
         rate = 100;
     }
-    if (EncountState_GetEncountRateStepCounter(state) <= config->steps) {
+    if (EncounterState_GetEncounterRateStepCounter(state) <= config->steps) {
         return FALSE;
     }
     if (GFL_RandomLC(100) <= rate) {
@@ -338,20 +340,20 @@ static BOOL EncSys_CheckRNGEncounter(EncountSystem *system, EncountState *state,
     return FALSE;
 }
 
-static void FieldEncount_SetupNormal(EncountSystem *system, EncountManager *manager, BtlSetup *setup, HeapID heapId,
-                                     WildPkmParam *params) {
+static void FieldEncounter_SetupNormal(EncountSystem *system, EncounterManager *manager, BtlSetup *setup, HeapID heapId,
+                                       WildPkmParam *params) {
     PokeParty *party = PokeParty_Create(heapId);
     PartyPkm *pkm = GFL_HeapAllocate(heapId, PokeParty_GetPkmRawSize(), TRUE, "field_encount.c", 648);
     BtlFieldStatus status;
     int i;
 
     for (i = 0; i < (u8)manager->doubleBattle + 1; i++) {
-        FieldEncount_CreateWildPkm(pkm, manager, &params[i]);
+        FieldEncounter_CreateWildPkm(pkm, manager, &params[i]);
         PokeParty_AddPkm(party, pkm);
     }
     SaveBtlFieldStatus(&status, system->gameData, system->field);
     if (manager->pairActive) {
-        BtlSetup_SetWildMulti(setup, system->gameData, party, GetNowFollowerAllyTrID(system->gameData), &status,
+        BtlSetup_SetWildMulti(setup, system->gameData, party, GetNowFollowerAllyTrainerID(system->gameData), &status,
                               heapId);
     } else {
         BtlSetup_SetWildNormal(setup, system->gameData, party, &status, manager->doubleBattle, heapId);
@@ -363,13 +365,13 @@ static void FieldEncount_SetupNormal(EncountSystem *system, EncountManager *mana
     GFL_HeapFree(party);
 }
 
-static void FieldEncount_SetupRoaming(EncountSystem *system, EncountManager *manager, BtlSetup *setup, HeapID heapId,
-                                      RoamingPkm *roamingPkm) {
+static void FieldEncounter_SetupRoaming(EncountSystem *system, EncounterManager *manager, BtlSetup *setup,
+                                        HeapID heapId, RoamingPkm *roamingPkm) {
     PokeParty *party = PokeParty_Create(heapId);
     PartyPkm *pkm = GFL_HeapAllocate(HEAPID_TAIL(heapId), PokeParty_GetPkmRawSize(), TRUE, "field_encount.c", 684);
     BtlFieldStatus status;
 
-    FieldEncount_GenRoamingPkm(pkm, manager, roamingPkm);
+    FieldEncounter_GenRoamingPkm(pkm, manager, roamingPkm);
     PokeParty_AddPkm(party, pkm);
     SaveBtlFieldStatus(&status, system->gameData, system->field);
     BtlSetup_SetWildNormal(setup, system->gameData, party, &status, FALSE, heapId);
@@ -378,13 +380,13 @@ static void FieldEncount_SetupRoaming(EncountSystem *system, EncountManager *man
     GFL_HeapFree(party);
 }
 
-static void FieldEncount_SetupNPoke(EncountSystem *system, EncountManager *manager, BtlSetup *setup, HeapID heapId,
-                                    u8 index) {
+static void FieldEncounter_SetupNPokemon(EncountSystem *system, EncounterManager *manager, BtlSetup *setup,
+                                         HeapID heapId, u8 index) {
     PokeParty *party = PokeParty_Create(heapId);
     PartyPkm *pkm = GFL_HeapAllocate(HEAPID_TAIL(heapId), PokeParty_GetPkmRawSize(), TRUE, "field_encount.c", 712);
     BtlFieldStatus status;
 
-    makeNPokeFromData(pkm, index);
+    makeNPokemonFromData(pkm, index);
     PokeParty_AddPkm(party, pkm);
     SaveBtlFieldStatus(&status, system->gameData, system->field);
     BtlSetup_SetWildNormal(setup, system->gameData, party, &status, FALSE, heapId);
@@ -393,14 +395,14 @@ static void FieldEncount_SetupNPoke(EncountSystem *system, EncountManager *manag
     GFL_HeapFree(party);
 }
 
-void BtlSetup_SetTrainerLocal(EncountSystem *encountSystem, BtlSetup *setup, u32 style, u32 partnerId, u32 trainerId,
-                              u32 trainerId2, HeapID heapId) {
-    GameData *gameData = encountSystem->gameData;
+void BattleSetup_SetTrainerLocal(EncountSystem *encounterSystem, BtlSetup *setup, u32 style, u32 partnerId,
+                                 u32 trainerId, u32 trainerId2, HeapID heapId) {
+    GameData *gameData = encounterSystem->gameData;
     u32 terrain;
     BtlFieldStatus status;
 
     BtlSetup_Reset(setup);
-    SaveBtlFieldStatus(&status, encountSystem->gameData, encountSystem->field);
+    SaveBtlFieldStatus(&status, encounterSystem->gameData, encounterSystem->field);
     terrain = GetTrainerClassBattlePedestal(TrainerData_GetParam(trainerId, TRAINER_PARAM_CLASS));
     if (terrain != TRAINER_PEDESTAL_NONE) {
         status.terrain = terrain;
@@ -430,7 +432,7 @@ void BtlSetup_SetTrainerLocal(EncountSystem *encountSystem, BtlSetup *setup, u32
     }
 }
 
-u32 ConvFieldWeatherToBtl(Field *field) {
+u32 ConvFieldWeatherToBattle(Field *field) {
     switch (FieldWeather_GetWeatherId(Field_GetWeatherSystem(field))) {
     case WEATHER_RAIN:
     case WEATHER_THUNDERSTORM:
@@ -447,23 +449,23 @@ u32 ConvFieldWeatherToBtl(Field *field) {
     }
 }
 
-static void EncountState_SyncToPlayer(EncountState *state, FieldPlayer *player) {
+static void EncounterState_SyncToPlayer(EncountState *state, FieldPlayer *player) {
     FieldActor *actor = FieldPlayer_GetActor(player);
 
     MI_CpuFill8(state, 0, 0x14);
     state->x = GetGPosX(actor);
-    state->y = FldAct_GetGPosY(actor);
+    state->y = FieldActor_GetGPositionY(actor);
     state->z = GetGPosZ(actor);
-    EncountState_SetTerrain(state, FieldPlayer_GetTileTypeUnder(player));
+    EncounterState_SetTerrain(state, FieldPlayer_GetTileTypeUnder(player));
 }
 
-static void EncountState_UpdateTerrain(EncountState *state, u32 tileType) {
-    u32 grass = GetTileFlags(tileType) & TILE_FLAG_ENCOUNT;
+static void EncounterState_UpdateTerrain(EncountState *state, u32 tileType) {
+    u32 grass = GetTileFlags(tileType) & TILE_FLAG_ENCOUNTER;
     u32 tileClass;
     u32 oldClass;
 
-    if (grass != (GetTileFlags(state->terrain) & TILE_FLAG_ENCOUNT)) {
-        EncountState_SetTerrain(state, tileType);
+    if (grass != (GetTileFlags(state->terrain) & TILE_FLAG_ENCOUNTER)) {
+        EncounterState_SetTerrain(state, tileType);
         return;
     }
     tileClass = GetTileClass(tileType);
@@ -473,17 +475,17 @@ static void EncountState_UpdateTerrain(EncountState *state, u32 tileType) {
             state->terrain = tileType;
             return;
         }
-        if (GetTileEncountType(tileClass) == GetTileEncountType(oldClass)) {
+        if (GetTileEncounterType(tileClass) == GetTileEncounterType(oldClass)) {
             state->terrain = tileType;
             return;
         }
-        EncountState_SetTerrain(state, tileType);
+        EncounterState_SetTerrain(state, tileType);
     }
 }
 
-static void EncSys_UpdateEncountRate(EncountSystem *system, EncountState *state, u32 tileType) {
-    int encType = FieldEncount_DecideTypeByTerrain(tileType, ENCOUNT_MODE_NORMAL);
-    const EncountRateConfig *config = EncSys_GetEncountRateConfig(system, encType);
+static void EncounterSystem_UpdateEncounterRate(EncountSystem *system, EncountState *state, u32 tileType) {
+    int encType = FieldEncounter_DecideTypeByTerrain(tileType, ENCOUNTER_MODE_NORMAL);
+    const EncounterRateConfig *config = EncounterSystem_GetEncounterRateConfig(system, encType);
 
     if (config == NULL || state->rateStepCounter >= 10 * FX32_ONE || encType == ENCTYPE_NONE) {
         return;
@@ -497,13 +499,13 @@ static void EncSys_UpdateEncountRate(EncountSystem *system, EncountState *state,
         return;
     }
     state->rateBlockCounter = 0;
-    if (state->encountRate + config->increase > config->max) {
-        state->encountRate = config->max;
+    if (state->encounterRate + config->increase > config->max) {
+        state->encounterRate = config->max;
     } else {
-        state->encountRate += config->increase;
+        state->encounterRate += config->increase;
     }
 }
 
-static u32 EncountState_GetEncountRateStepCounter(EncountState *state) {
+static u32 EncounterState_GetEncounterRateStepCounter(EncountState *state) {
     return state->rateStepCounter;
 }

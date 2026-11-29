@@ -2,9 +2,9 @@
 // camera's shake. The ROM has no name for the file; scrcmd_poke_disp.c is descriptive, after its first command. It
 // is a file of its own because overlay 36's .rodata has its 8-byte actor setup after the 62-byte answer list of
 // scrcmd_pep_quiz.c, which one file's size sort can't give. Names from swan
-// (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except Scrcmd_PokeDisp_IsOneShotDRObtained,
-// Scrcmd_PokeDisp_TVGenProgramMsgID, Scrcmd_PokeDisp_StartSwapNpcEvent and Scrcmd_PokeDisp_JoinAvenueRecordActivity,
-// which are ours
+// (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except ScriptCommand_PokemonDisplay_IsOneShotDRObtained,
+// ScriptCommand_PokemonDisplay_TVGenProgramMessageID, ScriptCommand_PokemonDisplay_StartSwapNpcEvent and
+// ScriptCommand_PokemonDisplay_JoinAvenueRecordActivity, which are ours
 #include "types.h"
 #include "constants/arc.h"
 #include "constants/pokemon.h"
@@ -39,7 +39,7 @@ typedef struct {
     u32 palette;
     u32 cellAnims;
     u32 frames;
-} EventFieldPokeDisp;
+} EventFieldPokemonDisplay;
 
 typedef struct {
     FieldTask *task;
@@ -50,13 +50,13 @@ typedef struct {
 
 // The steps of the Pokémon's display: show it for 16 frames, wait for A or B, then free its window
 enum {
-    POKE_DISP_STATE_DELAY,
-    POKE_DISP_STATE_WAIT_INPUT,
-    POKE_DISP_STATE_END,
+    POKEMON_DISPLAY_STATE_DELAY,
+    POKEMON_DISPLAY_STATE_WAIT_INPUT,
+    POKEMON_DISPLAY_STATE_END,
 };
 
-// The TV programs whose messages Scrcmd_PokeDisp_TVGenProgramMsgID picks: Interview Unova, or Pokémon Idol Chat for the
-// rest of its rolls; Moves for Living; and the Personality Assessment and Horoscope
+// The TV programs whose messages ScriptCommand_PokemonDisplay_TVGenProgramMessageID picks: Interview Unova, or Pokémon
+// Idol Chat for the rest of its rolls; Moves for Living; and the Personality Assessment and Horoscope
 enum {
     TV_PROGRAM_INTERVIEW,
     TV_PROGRAM_MOVES_FOR_LIVING,
@@ -69,15 +69,15 @@ enum {
     EV_CAMERA_SHAKE_STATE_WAIT,
 };
 
-static void EventFieldPokeDisp_InitBmpWin(EventFieldPokeDisp *data);
-static void EventFieldPokeDisp_UpdateBmpWin(EventFieldPokeDisp *data);
-static void EventFieldPokeDisp_InitClAct(EventFieldPokeDisp *data, u32 species, u32 form, u32 sex, u32 rare,
-                                         u32 personality);
-static void EventFieldPokeDisp_UpdateClAct(EventFieldPokeDisp *data);
-static GameEventReturnCode EventFieldPokeDisp_Callback(GameEvent *event, u32 *state, void *data);
+static void EventFieldPokemonDisplay_InitBmpWindow(EventFieldPokemonDisplay *data);
+static void EventFieldPokemonDisplay_UpdateBmpWindow(EventFieldPokemonDisplay *data);
+static void EventFieldPokemonDisplay_InitCellActor(EventFieldPokemonDisplay *data, u32 species, u32 form, u32 sex,
+                                                   u32 rare, u32 personality);
+static void EventFieldPokemonDisplay_UpdateCellActor(EventFieldPokemonDisplay *data);
+static GameEventReturnCode EventFieldPokemonDisplay_Callback(GameEvent *event, u32 *state, void *data);
 static GameEventReturnCode EventEvCameraShake_Callback(GameEvent *event, u32 *state, void *data);
 
-BOOL Scrcmd_PokeDisp_CallPokemonPreview(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_PokemonDisplay_CallPokemonPreview(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     u16 species;
     u16 form;
@@ -85,7 +85,7 @@ BOOL Scrcmd_PokeDisp_CallPokemonPreview(VM *vm, FieldScriptEnv *env) {
     u16 rare;
     ScriptWork *work;
     GameEvent *event;
-    EventFieldPokeDisp *data;
+    EventFieldPokemonDisplay *data;
 
     GSYS_GetField(gsys);
     species = ScriptReadAny(vm, env);
@@ -93,16 +93,16 @@ BOOL Scrcmd_PokeDisp_CallPokemonPreview(VM *vm, FieldScriptEnv *env) {
     sex = ScriptReadAny(vm, env);
     rare = ScriptReadAny(vm, env);
     work = FieldScriptEnv_GetScriptWork(env);
-    event = GameEvent_Create(gsys, NULL, EventFieldPokeDisp_Callback, sizeof(EventFieldPokeDisp));
+    event = GameEvent_Create(gsys, NULL, EventFieldPokemonDisplay_Callback, sizeof(EventFieldPokemonDisplay));
     data = GameEvent_GetData(event);
     data->frames = 0;
-    EventFieldPokeDisp_InitBmpWin(data);
-    EventFieldPokeDisp_InitClAct(data, species, form, sex, rare, 0);
+    EventFieldPokemonDisplay_InitBmpWindow(data);
+    EventFieldPokemonDisplay_InitCellActor(data, species, form, sex, rare, 0);
     ScriptWork_CallEvent(work, event);
     return TRUE;
 }
 
-static void EventFieldPokeDisp_InitBmpWin(EventFieldPokeDisp *data) {
+static void EventFieldPokemonDisplay_InitBmpWindow(EventFieldPokemonDisplay *data) {
     data->window = BmpWin_CreateDynamic(1, 10, 3, 12, 12, 10, 1);
     GFL_BitmapFill(BmpWin_GetBitmap(data->window), 0x11);
     BmpWin_FlushChar(data->window);
@@ -110,12 +110,12 @@ static void EventFieldPokeDisp_InitBmpWin(EventFieldPokeDisp *data) {
     BmpWin_DrawFrame(data->window, 1, 1, 10);
 }
 
-static void EventFieldPokeDisp_UpdateBmpWin(EventFieldPokeDisp *data) {
+static void EventFieldPokemonDisplay_UpdateBmpWindow(EventFieldPokemonDisplay *data) {
     BmpWin_ClearFrame(data->window, 1);
 }
 
-static void EventFieldPokeDisp_InitClAct(EventFieldPokeDisp *data, u32 species, u32 form, u32 sex, u32 rare,
-                                         u32 personality) {
+static void EventFieldPokemonDisplay_InitCellActor(EventFieldPokemonDisplay *data, u32 species, u32 form, u32 sex,
+                                                   u32 rare, u32 personality) {
     ArcTool *arc;
 
     data->unit = ClActUnit_Create(1, 0, HEAPID_TAIL(HEAPID_FIELDMAP));
@@ -134,7 +134,7 @@ static void EventFieldPokeDisp_InitClAct(EventFieldPokeDisp *data, u32 species, 
     }
 }
 
-static void EventFieldPokeDisp_UpdateClAct(EventFieldPokeDisp *data) {
+static void EventFieldPokemonDisplay_UpdateCellActor(EventFieldPokemonDisplay *data) {
     ClActor_Delete(data->actor);
     ClActSys_FreeChars(data->chars);
     ClActSys_FreePltt(data->palette);
@@ -142,31 +142,31 @@ static void EventFieldPokeDisp_UpdateClAct(EventFieldPokeDisp *data) {
     ClActUnit_Delete(data->unit);
 }
 
-static GameEventReturnCode EventFieldPokeDisp_Callback(GameEvent *event, u32 *state, void *data) {
-    EventFieldPokeDisp *disp = data;
+static GameEventReturnCode EventFieldPokemonDisplay_Callback(GameEvent *event, u32 *state, void *data) {
+    EventFieldPokemonDisplay *disp = data;
 
     switch (*state) {
-    case POKE_DISP_STATE_DELAY:
+    case POKEMON_DISPLAY_STATE_DELAY:
         disp->frames++;
         if (disp->frames > 15) {
             (*state)++;
         }
         break;
-    case POKE_DISP_STATE_WAIT_INPUT:
+    case POKEMON_DISPLAY_STATE_WAIT_INPUT:
         if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
-            EventFieldPokeDisp_UpdateClAct(disp);
-            EventFieldPokeDisp_UpdateBmpWin(disp);
+            EventFieldPokemonDisplay_UpdateCellActor(disp);
+            EventFieldPokemonDisplay_UpdateBmpWindow(disp);
             (*state)++;
         }
         break;
-    case POKE_DISP_STATE_END:
+    case POKEMON_DISPLAY_STATE_END:
         BmpWin_Free(disp->window);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
 }
 
-BOOL Scrcmd_PokeDisp_IsOneShotDRObtained(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_PokemonDisplay_IsOneShotDRObtained(VM *vm, FieldScriptEnv *env) {
     u16 flag = ScriptReadAny(vm, env);
     u16 *result = ScriptReadVar(vm, env);
     GameData *gameData = GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env));
@@ -176,26 +176,27 @@ BOOL Scrcmd_PokeDisp_IsOneShotDRObtained(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_PokeDisp_CGearControlWarning(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_PokemonDisplay_CGearControlWarning(VM *vm, FieldScriptEnv *env) {
     ScriptFieldWork *fieldWork = ScriptWork_GetFieldWork(FieldScriptEnv_GetScriptWork(env));
     HeapID heapId = Field_GetHeapID(fieldWork->field);
-    FieldMsgBG *msgBGSys = Field_GetMsgBGSys(fieldWork->field);
+    FieldMsgBG *messageBGSystem = Field_GetMsgBGSys(fieldWork->field);
 
     if (VM_Read16(vm)) {
         MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_C_GEAR_POWER_WARNING, heapId);
         BmpWin *window = BmpWin_CreateStatic(2, 1, 1, 30, 10, 14, 0x40);
-        StrBuf *strbuf;
+        StrBuf *stringBuffer;
 
         GFL_BitmapFill(BmpWin_GetBitmap(window), 0xf);
         BmpWin_FlushChar(window);
         BmpWin_FlushMap(window);
         BmpWin_DrawFrame(window, 0, 1, 13);
-        strbuf = GFL_StrBufCreate(180, heapId);
-        GFL_MsgDataLoadStrbuf(msgData, CGearPowerWarning_Text_WarningPleaseTurnC, strbuf);
-        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 0, 0, strbuf, MsgBGPrinter_GetFont(msgBGSys));
+        stringBuffer = GFL_StrBufCreate(180, heapId);
+        GFL_MsgDataLoadStrbuf(msgData, CGearPowerWarning_Text_WarningPleaseTurnC, stringBuffer);
+        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 0, 0, stringBuffer,
+                                     MsgBGPrinter_GetFont(messageBGSystem));
         BmpWin_FlushChar(window);
         GFL_BGSysQueueScrLoad(2);
-        GFL_StrBufFree(strbuf);
+        GFL_StrBufFree(stringBuffer);
         GFL_MsgDataFree(msgData);
         BmpWin_Free(window);
     } else {
@@ -205,7 +206,7 @@ BOOL Scrcmd_PokeDisp_CGearControlWarning(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_PokeDisp_RecordAdd(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_PokemonDisplay_RecordAdd(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     u16 id = ScriptReadAny(vm, env);
     u16 value = ScriptReadAny(vm, env);
@@ -214,7 +215,7 @@ BOOL Scrcmd_PokeDisp_RecordAdd(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_PokeDisp_RecordGet(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_PokemonDisplay_RecordGet(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     u16 id = ScriptReadAny(vm, env);
     u16 *result = ScriptReadVar(vm, env);
@@ -223,12 +224,12 @@ BOOL Scrcmd_PokeDisp_RecordGet(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_PokeDisp_JoinAvenueRecordActivity(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_PokemonDisplay_JoinAvenueRecordActivity(VM *vm, FieldScriptEnv *env) {
     JoinAvenue_RecordActivity(VM_Read16(vm));
     return FALSE;
 }
 
-BOOL Scrcmd_PokeDisp_TVGenProgramMsgID(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_PokemonDisplay_TVGenProgramMessageID(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameData *gameData = GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env));
     PlayerInfo *playerInfo = GetGameDataPlayerInfo(gameData);
@@ -311,7 +312,7 @@ BOOL Scrcmd_PokeDisp_TVGenProgramMsgID(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_PokeDisp_TVCheckCommercial(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_PokemonDisplay_TVCheckCommercial(VM *vm, FieldScriptEnv *env) {
     BOOL show = FALSE;
     u16 rare = ScriptReadAny(vm, env);
     u16 *result = ScriptReadVar(vm, env);
@@ -332,7 +333,7 @@ BOOL Scrcmd_PokeDisp_TVCheckCommercial(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_PokeDisp_TVGenCommercialMsgID(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_PokemonDisplay_TVGenCommercialMessageID(VM *vm, FieldScriptEnv *env) {
     u16 *result;
 
     FieldScriptEnv_GetScriptWork(env);
@@ -375,7 +376,7 @@ static GameEventReturnCode EventEvCameraShake_Callback(GameEvent *event, u32 *st
     return GAMEEVENT_CONTINUE;
 }
 
-BOOL Scrcmd_PokeDisp_StartSwapNpcEvent(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_PokemonDisplay_StartSwapNpcEvent(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     u16 actorId;
@@ -386,8 +387,8 @@ BOOL Scrcmd_PokeDisp_StartSwapNpcEvent(VM *vm, FieldScriptEnv *env) {
     GSYS_GetField(gsys);
     actorId = ScriptReadAny(vm, env);
     uid = ScriptReadAny(vm, env);
-    CopyActorWPos(FindFieldActor(GetScrEnvActorSys(env), actorId), &pos);
-    event = SpPokeEvent_CreateAppear(gsys, &pos, actorId, uid);
+    CopyActorWPos(FindFieldActor(GetScriptEnvActorSystem(env), actorId), &pos);
+    event = SpecialPokemonEvent_CreateAppear(gsys, &pos, actorId, uid);
     if (event == NULL) {
         return TRUE;
     }

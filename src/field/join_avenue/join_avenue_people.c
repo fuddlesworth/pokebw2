@@ -9,28 +9,28 @@
 #include "system/join_avenue/join_avenue_data.h"
 #include "system/join_avenue/join_avenue_layout.h"
 
-// The people's actors have the UIDs from RESORT_PERSON_UID_FIRST, by their index
-#define RESORT_PERSON_UID_FIRST 0x50
-#define RESORT_PERSON_UID_END 0x94
+// The people's actors have the UIDs from JOIN_AVENUE_PERSON_UID_FIRST, by their index
+#define JOIN_AVENUE_PERSON_UID_FIRST 0x50
+#define JOIN_AVENUE_PERSON_UID_END 0x94
 
 // What a person is created with
 typedef struct {
-    ResortPersonData *data;
+    JoinAvenuePersonData *data;
     u16 index;
     u32 zone;
-    MMSys *mmSys;
+    MMSys *mmSystem;
     ResortBinary *table;
     ResortShopData *shops;
-    ResortBinary *posOffsets;
+    ResortBinary *positionOffsets;
     u32 unk1c;
     BOOL fromSlots;
-} ResortPersonSetup;
+} JoinAvenuePersonSetup;
 
 // The functions of a type of person: the actor it is created as, and where the actor stands
 typedef struct {
-    void (*setupNpc)(ResortPerson *person, const ResortPersonSetup *setup, ZoneNPC *npc);
+    void (*setupNpc)(ResortPerson *person, const JoinAvenuePersonSetup *setup, ZoneNPC *npc);
     void (*getPos)(ResortPerson *person, u16 *x, u16 *z, u16 *dir);
-} ResortPersonType;
+} JoinAvenuePersonType;
 
 struct ResortPerson {
     u32 type;
@@ -38,74 +38,74 @@ struct ResortPerson {
     u32 talking;
     BOOL visible;
     BOOL fromSlots;
-    MMSys *mmSys;
+    MMSys *mmSystem;
     FieldActor *actor;
-    ResortPersonData *data;
+    JoinAvenuePersonData *data;
     const u16 *row;
-    const ResortPersonType *funcs;
+    const JoinAvenuePersonType *funcs;
     ResortShopData *shops;
-    ResortBinary *posOffsets;
+    ResortBinary *positionOffsets;
 };
 
-struct ResortPeople {
-    ResortPeopleSetup setup;
+struct JoinAvenuePeople {
+    JoinAvenuePeopleSetup setup;
     HeapID heapId;
     ResortBinary *table;
     ResortPerson *persons[];
 };
 
 static void ResortPerson_Free(ResortPerson *person);
-static BOOL ResortPerson_HasActor(ResortPerson *person, FieldActor *actor);
-static void ResortPerson_Recreate(ResortPerson *person, const ResortPersonSetup *setup);
-static BOOL ResortPerson_IsJoinAvenuePerson(ResortPerson *person, JoinAvenuePerson *joinPerson);
-static BOOL ResortPerson_HasData(ResortPerson *person, ResortPersonData *data);
-static void ResortPerson_SetupOccupantNpc(ResortPerson *person, const ResortPersonSetup *setup, ZoneNPC *npc);
-static void ResortPerson_GetOccupantPos(ResortPerson *person, u16 *x, u16 *z, u16 *dir);
-static void ResortPerson_SetupEntryNpc(ResortPerson *person, const ResortPersonSetup *setup, ZoneNPC *npc);
-static void ResortPerson_SetupListNpc(ResortPerson *person, const ResortPersonSetup *setup, ZoneNPC *npc);
-static void ResortPerson_SetupRecordNpc(ResortPerson *person, const ResortPersonSetup *setup, ZoneNPC *npc);
-static void ResortPerson_GetRecordPos(ResortPerson *person, u16 *x, u16 *z, u16 *dir);
-static void ResortPerson_CreateActor(ResortPerson *person, const ResortPersonSetup *setup);
-static ResortPerson *ResortPeople_AddPerson(ResortPeople *people, const ResortPersonSource *source, BOOL fromSlots,
-                                            u16 index);
-static void ResortPeople_RemovePerson(ResortPeople *people, ResortPerson *person);
-static void ResortPeople_FreeAll(ResortPeople *people);
-static void ResortPeople_DeleteOrphanActors(ResortPeople *people);
-static void ResortPeople_MakeSetup(ResortPeople *people, const ResortPersonSource *source, u32 index,
-                                   ResortPersonSetup *setup);
-static BOOL ResortPeople_IsPersonUID(int uid);
+static BOOL JoinAvenuePerson_HasActor(ResortPerson *person, FieldActor *actor);
+static void JoinAvenuePerson_Recreate(ResortPerson *person, const JoinAvenuePersonSetup *setup);
+static BOOL JoinAvenuePerson_IsJoinAvenuePerson(ResortPerson *person, JoinAvenuePerson *joinPerson);
+static BOOL JoinAvenuePerson_HasData(ResortPerson *person, JoinAvenuePersonData *data);
+static void JoinAvenuePerson_SetupOccupantNpc(ResortPerson *person, const JoinAvenuePersonSetup *setup, ZoneNPC *npc);
+static void JoinAvenuePerson_GetOccupantPosition(ResortPerson *person, u16 *x, u16 *z, u16 *dir);
+static void JoinAvenuePerson_SetupEntryNpc(ResortPerson *person, const JoinAvenuePersonSetup *setup, ZoneNPC *npc);
+static void JoinAvenuePerson_SetupListNpc(ResortPerson *person, const JoinAvenuePersonSetup *setup, ZoneNPC *npc);
+static void JoinAvenuePerson_SetupRecordNpc(ResortPerson *person, const JoinAvenuePersonSetup *setup, ZoneNPC *npc);
+static void JoinAvenuePerson_GetRecordPosition(ResortPerson *person, u16 *x, u16 *z, u16 *dir);
+static void JoinAvenuePerson_CreateActor(ResortPerson *person, const JoinAvenuePersonSetup *setup);
+static ResortPerson *JoinAvenuePeople_AddPerson(JoinAvenuePeople *people, const JoinAvenuePersonSource *source,
+                                                BOOL fromSlots, u16 index);
+static void JoinAvenuePeople_RemovePerson(JoinAvenuePeople *people, ResortPerson *person);
+static void JoinAvenuePeople_FreeAll(JoinAvenuePeople *people);
+static void JoinAvenuePeople_DeleteOrphanActors(JoinAvenuePeople *people);
+static void JoinAvenuePeople_MakeSetup(JoinAvenuePeople *people, const JoinAvenuePersonSource *source, u32 index,
+                                       JoinAvenuePersonSetup *setup);
+static BOOL JoinAvenuePeople_IsPersonUID(int uid);
 
-static const u32 sKinds[] = { RESORT_DATA_OCCUPANT, RESORT_DATA_ENTRY };
+static const u32 sKinds[] = { JOIN_AVENUE_DATA_OCCUPANT, JOIN_AVENUE_DATA_ENTRY };
 // clang-format off
-static const ResortPersonType sTypes[] = {
-    {ResortPerson_SetupOccupantNpc, ResortPerson_GetOccupantPos},
-    {ResortPerson_SetupEntryNpc, NULL},
-    {ResortPerson_SetupListNpc, NULL},
-    {ResortPerson_SetupRecordNpc, ResortPerson_GetRecordPos},
+static const JoinAvenuePersonType sTypes[] = {
+    {JoinAvenuePerson_SetupOccupantNpc, JoinAvenuePerson_GetOccupantPosition},
+    {JoinAvenuePerson_SetupEntryNpc, NULL},
+    {JoinAvenuePerson_SetupListNpc, NULL},
+    {JoinAvenuePerson_SetupRecordNpc, JoinAvenuePerson_GetRecordPosition},
 };
 
 // clang-format on
 static const ZoneNPC sNpcTemplate = { 0 };
 
-static ResortPerson *ResortPerson_Create(HeapID heapId, const ResortPersonSetup *setup) {
+static ResortPerson *ResortPerson_Create(HeapID heapId, const JoinAvenuePersonSetup *setup) {
     u32 a;
     u32 b;
     ResortPerson *person = GFL_HeapAllocate(heapId, sizeof(ResortPerson), TRUE, "resort_people.c", 166);
 
     person->index = setup->index;
-    person->mmSys = setup->mmSys;
+    person->mmSystem = setup->mmSystem;
     person->data = setup->data;
     person->fromSlots = setup->fromSlots;
     person->shops = setup->shops;
-    person->posOffsets = setup->posOffsets;
-    person->type = ResortData_GetType(person->data);
-    a = ResortData_GetParam(person->data, JOIN_AVE_PARAM_SHOP_KIND, NULL);
-    b = ResortData_GetParam(person->data, JOIN_AVE_PARAM_GENDER, NULL);
+    person->positionOffsets = setup->positionOffsets;
+    person->type = JoinAvenueData_GetType(person->data);
+    a = JoinAvenueData_GetParam(person->data, JOIN_AVE_PARAM_SHOP_KIND, NULL);
+    b = JoinAvenueData_GetParam(person->data, JOIN_AVE_PARAM_GENDER, NULL);
     person->row = ResortBinary_FindRow(setup->table, person->type, a, b);
     person->funcs = &sTypes[person->type];
-    person->actor = FindFieldActor(person->mmSys, person->index + RESORT_PERSON_UID_FIRST);
+    person->actor = FindFieldActor(person->mmSystem, person->index + JOIN_AVENUE_PERSON_UID_FIRST);
     if (person->actor == NULL) {
-        ResortPerson_CreateActor(person, setup);
+        JoinAvenuePerson_CreateActor(person, setup);
     }
     person->visible = !IsActorHidden(person->actor);
     return person;
@@ -115,60 +115,60 @@ static void ResortPerson_Free(ResortPerson *person) {
     GFL_HeapFree(person);
 }
 
-static BOOL ResortPerson_HasActor(ResortPerson *person, FieldActor *actor) {
-    if (actor == ResortPerson_GetActor(person)) {
+static BOOL JoinAvenuePerson_HasActor(ResortPerson *person, FieldActor *actor) {
+    if (actor == JoinAvenuePerson_GetActor(person)) {
         return TRUE;
     }
     return FALSE;
 }
 
-JoinAvenuePerson *ResortPerson_GetJoinAvenuePerson(ResortPerson *person) {
-    return ResortData_GetPerson(person->data);
+JoinAvenuePerson *JoinAvenuePerson_GetJoinAvenuePerson(ResortPerson *person) {
+    return JoinAvenueData_GetPerson(person->data);
 }
 
-void ResortPerson_UpdateObjCode(ResortPerson *person) {
-    FieldActor *actor = ResortPerson_GetActor(person);
-    u16 objCode = ResortData_GetParam(person->data, JOIN_AVE_PARAM_TRAINER_TYPE, NULL);
+void JoinAvenuePerson_UpdateObjCode(ResortPerson *person) {
+    FieldActor *actor = JoinAvenuePerson_GetActor(person);
+    u16 objCode = JoinAvenueData_GetParam(person->data, JOIN_AVE_PARAM_TRAINER_TYPE, NULL);
 
-    FldAct_UpdateBlInfoForNewObjCode(actor, objCode);
+    FieldActor_UpdateBlInfoForNewObjCode(actor, objCode);
 }
 
-void ResortPerson_SetTalking(ResortPerson *person, u32 value) {
+void JoinAvenuePerson_SetTalking(ResortPerson *person, u32 value) {
     person->talking = value;
 }
 
-static void ResortPerson_Recreate(ResortPerson *person, const ResortPersonSetup *setup) {
+static void JoinAvenuePerson_Recreate(ResortPerson *person, const JoinAvenuePersonSetup *setup) {
     if (person->actor != NULL) {
         DeleteActor(person->actor);
         person->actor = NULL;
     }
-    ResortPerson_CreateActor(person, setup);
+    JoinAvenuePerson_CreateActor(person, setup);
 }
 
 JoinAvenueShop *ResortPerson_GetShop(ResortPerson *person) {
-    return JoinAvenuePerson_GetShop(ResortData_GetPerson(person->data));
+    return JoinAvenuePerson_GetShop(JoinAvenueData_GetPerson(person->data));
 }
 
-void ResortPerson_MoveToHome(ResortPerson *person) {
+void JoinAvenuePerson_MoveToHome(ResortPerson *person) {
     if (person->funcs->getPos != NULL) {
         u16 x;
         u16 z;
         u16 dir;
         VecFx32 pos;
-        FieldActor *actor = ResortPerson_GetActor(person);
+        FieldActor *actor = JoinAvenuePerson_GetActor(person);
 
         person->funcs->getPos(person, &x, &z, &dir);
         pos.x = (x << 16) + 0x8000;
         pos.y = 0;
         pos.z = (z << 16) + 0x8000;
-        SetActorWPosValue(actor, &pos);
-        SetActorGPosX(actor, x);
-        SetActorGPosZ(actor, z);
-        CheckSetActorFaceDir(actor, dir);
+        SetActorWPositionValue(actor, &pos);
+        SetActorGPositionX(actor, x);
+        SetActorGPositionZ(actor, z);
+        CheckSetActorFaceDirection(actor, dir);
     }
 }
 
-void ResortPerson_GetFacingPos(ResortPerson *person, u16 *x, u16 *z, u16 *dir) {
+void JoinAvenuePerson_GetFacingPosition(ResortPerson *person, u16 *x, u16 *z, u16 *dir) {
     person->funcs->getPos(person, x, z, dir);
     if (*dir == DIR_LEFT) {
         *x -= 1;
@@ -179,81 +179,81 @@ void ResortPerson_GetFacingPos(ResortPerson *person, u16 *x, u16 *z, u16 *dir) {
     }
 }
 
-static BOOL ResortPerson_IsJoinAvenuePerson(ResortPerson *person, JoinAvenuePerson *joinPerson) {
-    if (ResortData_GetPerson(person->data) == joinPerson) {
+static BOOL JoinAvenuePerson_IsJoinAvenuePerson(ResortPerson *person, JoinAvenuePerson *joinPerson) {
+    if (JoinAvenueData_GetPerson(person->data) == joinPerson) {
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL ResortPerson_HasData(ResortPerson *person, ResortPersonData *data) {
+static BOOL JoinAvenuePerson_HasData(ResortPerson *person, JoinAvenuePersonData *data) {
     if (person->data == data) {
         return TRUE;
     }
     return FALSE;
 }
 
-void ResortPerson_SetVisible(ResortPerson *person, BOOL visible) {
-    FieldActor *actor = ResortPerson_GetActor(person);
+void JoinAvenuePerson_SetVisible(ResortPerson *person, BOOL visible) {
+    FieldActor *actor = JoinAvenuePerson_GetActor(person);
     SetActorHidden(actor, visible == FALSE);
     SetActorCollisionEnabled(actor, visible);
     person->visible = visible;
 }
 
-void ResortPerson_ApplyVisibility(ResortPerson *person, u32 mode) {
-    FieldActor *actor = ResortPerson_GetActor(person);
+void JoinAvenuePerson_ApplyVisibility(ResortPerson *person, u32 mode) {
+    FieldActor *actor = JoinAvenuePerson_GetActor(person);
     IsActorHidden(actor);
     switch (mode) {
-    case RESORT_VISIBILITY_SHOW:
+    case JOIN_AVENUE_VISIBILITY_SHOW:
         SetActorHidden(actor, FALSE);
         break;
-    case RESORT_VISIBILITY_HIDE:
+    case JOIN_AVENUE_VISIBILITY_HIDE:
         SetActorHidden(actor, TRUE);
         break;
-    case RESORT_VISIBILITY_RESTORE:
+    case JOIN_AVENUE_VISIBILITY_RESTORE:
         SetActorHidden(actor, person->visible == FALSE);
         break;
     }
 }
 
 void ResortPerson_SetParam(ResortPerson *person, JoinAvenuePersonParam param, u32 value) {
-    ResortData_SetParam(person->data, param, value);
+    JoinAvenueData_SetParam(person->data, param, value);
 }
 
-u32 ResortPerson_GetParam(ResortPerson *person, JoinAvenuePersonParam param, void *buffer) {
-    return ResortData_GetParam(person->data, param, buffer);
+u32 JoinAvenuePerson_GetParam(ResortPerson *person, JoinAvenuePersonParam param, void *buffer) {
+    return JoinAvenueData_GetParam(person->data, param, buffer);
 }
 
-u32 ResortPerson_GetAttr(ResortPerson *person, u32 which) {
+u32 JoinAvenuePerson_GetAttribute(ResortPerson *person, u32 which) {
     switch (which) {
-    case RESORT_PERSON_ATTR_TYPE:
+    case JOIN_AVENUE_PERSON_ATTRIBUTE_TYPE:
         return person->type;
-    case RESORT_PERSON_ATTR_FROM_SLOTS:
+    case JOIN_AVENUE_PERSON_ATTRIBUTE_FROM_SLOTS:
         return person->fromSlots;
     }
     return 0;
 }
 
-FieldActor *ResortPerson_GetActor(ResortPerson *person) {
+FieldActor *JoinAvenuePerson_GetActor(ResortPerson *person) {
     return person->actor;
 }
 
-ResortPersonData *ResortPerson_GetData(ResortPerson *person) {
+JoinAvenuePersonData *JoinAvenuePerson_GetData(ResortPerson *person) {
     return person->data;
 }
 
-static void ResortPerson_SetupOccupantNpc(ResortPerson *person, const ResortPersonSetup *setup, ZoneNPC *npc) {
+static void JoinAvenuePerson_SetupOccupantNpc(ResortPerson *person, const JoinAvenuePersonSetup *setup, ZoneNPC *npc) {
     u16 x;
     u16 z;
     u16 dir;
 
-    ResortPerson_GetOccupantPos(person, &x, &z, &dir);
+    JoinAvenuePerson_GetOccupantPosition(person, &x, &z, &dir);
     npc->direction = dir;
     ZoneNPC_SetGridPos(npc, x, z, 0);
 }
 
-static void ResortPerson_GetOccupantPos(ResortPerson *person, u16 *x, u16 *z, u16 *dir) {
-    u16 index = ResortData_GetIndex(person->data);
+static void JoinAvenuePerson_GetOccupantPosition(ResortPerson *person, u16 *x, u16 *z, u16 *dir) {
+    u16 index = JoinAvenueData_GetIndex(person->data);
     u16 id = JoinAvenueShop_GetField(ResortPerson_GetShop(person), 0);
     u32 column = 0;
     const u16 *row = ResortShopData_GetShop(person->shops, id);
@@ -262,120 +262,120 @@ static void ResortPerson_GetOccupantPos(ResortPerson *person, u16 *x, u16 *z, u1
         column = 1;
     }
     ResortLayout_GetOccupantPlace(ResortShopData_GetShopParam(row, column + 6), x, z, dir);
-    *x += ResortBinary_Get(person->posOffsets, index, 1);
-    *z += ResortBinary_Get(person->posOffsets, index, 2);
+    *x += ResortBinary_Get(person->positionOffsets, index, 1);
+    *z += ResortBinary_Get(person->positionOffsets, index, 2);
 }
 
-static void ResortPerson_SetupEntryNpc(ResortPerson *person, const ResortPersonSetup *setup, ZoneNPC *npc) {
+static void JoinAvenuePerson_SetupEntryNpc(ResortPerson *person, const JoinAvenuePersonSetup *setup, ZoneNPC *npc) {
     npc->direction = 0;
     ZoneNPC_SetGridPos(npc, 0, 0, 0);
 }
 
-static void ResortPerson_SetupListNpc(ResortPerson *person, const ResortPersonSetup *setup, ZoneNPC *npc) {
+static void JoinAvenuePerson_SetupListNpc(ResortPerson *person, const JoinAvenuePersonSetup *setup, ZoneNPC *npc) {
     npc->direction = 0;
     ZoneNPC_SetGridPos(npc, 0, 0, 0);
 }
 
-static void ResortPerson_SetupRecordNpc(ResortPerson *person, const ResortPersonSetup *setup, ZoneNPC *npc) {
+static void JoinAvenuePerson_SetupRecordNpc(ResortPerson *person, const JoinAvenuePersonSetup *setup, ZoneNPC *npc) {
     u16 x;
     u16 z;
     u16 dir;
 
-    ResortPerson_GetRecordPos(person, &x, &z, &dir);
+    JoinAvenuePerson_GetRecordPosition(person, &x, &z, &dir);
     npc->direction = dir;
     ZoneNPC_SetGridPos(npc, x, z, 0);
 }
 
-static void ResortPerson_GetRecordPos(ResortPerson *person, u16 *x, u16 *z, u16 *dir) {
-    ResortLayout_GetRecordPlace(ResortData_GetParam(person->data, JOIN_AVE_PARAM_SHOP_KIND, NULL), x, z, dir);
+static void JoinAvenuePerson_GetRecordPosition(ResortPerson *person, u16 *x, u16 *z, u16 *dir) {
+    ResortLayout_GetRecordPlace(JoinAvenueData_GetParam(person->data, JOIN_AVE_PARAM_SHOP_KIND, NULL), x, z, dir);
 }
 
-static void ResortPerson_CreateActor(ResortPerson *person, const ResortPersonSetup *setup) {
+static void JoinAvenuePerson_CreateActor(ResortPerson *person, const JoinAvenuePersonSetup *setup) {
     ZoneNPC npc = sNpcTemplate;
 
-    npc.modelId = (u8)ResortData_GetParam(person->data, JOIN_AVE_PARAM_TRAINER_TYPE, NULL);
+    npc.modelId = (u8)JoinAvenueData_GetParam(person->data, JOIN_AVE_PARAM_TRAINER_TYPE, NULL);
     npc.scrId = ResortBinary_GetFoundValue(person->row);
-    npc.uid = setup->index + RESORT_PERSON_UID_FIRST;
+    npc.uid = setup->index + JOIN_AVENUE_PERSON_UID_FIRST;
     person->funcs->setupNpc(person, setup, &npc);
-    person->actor = CreateNewActorByEntityNoWKOBJCODE(setup->mmSys, &npc, ResortLayout_GetZoneId(setup->zone));
+    person->actor = CreateNewActorByEntityNoWKOBJCODE(setup->mmSystem, &npc, ResortLayout_GetZoneId(setup->zone));
     ResortPerson_SetParam(person, JOIN_AVE_PARAM_SLOT, setup->index);
     ResortPerson_SetParam(person, JOIN_AVE_PARAM_ROW, setup->zone);
     person->visible = !IsActorHidden(person->actor);
 }
 
-ResortPeople *ResortPeople_Create(const ResortPeopleSetup *setup, HeapID heapId) {
-    ResortPeople *people = GFL_HeapAllocate(heapId, sizeof(ResortPeople) + sizeof(ResortPerson *) * setup->count, TRUE,
-                                            "resort_people.c", 712);
+JoinAvenuePeople *JoinAvenuePeople_Create(const JoinAvenuePeopleSetup *setup, HeapID heapId) {
+    JoinAvenuePeople *people = GFL_HeapAllocate(
+        heapId, sizeof(JoinAvenuePeople) + sizeof(ResortPerson *) * setup->count, TRUE, "resort_people.c", 712);
     people->setup = *setup;
     people->heapId = heapId;
     people->table = ResortBinary_Load(0, 4, heapId);
     return people;
 }
 
-void ResortPeople_Free(ResortPeople *people) {
+void JoinAvenuePeople_Free(JoinAvenuePeople *people) {
     u32 i;
     for (i = 0; i < people->setup.count; i++) {
-        ResortPerson *person = ResortPeople_GetByIndex(people, i);
+        ResortPerson *person = JoinAvenuePeople_GetByIndex(people, i);
         if (person != NULL) {
-            FieldActor *actor = ResortPerson_GetActor(person);
-            if (FldAct_GetAcmd(actor) == RESORT_SHOP_ACMD) {
-                FldAct_FreeAcmd(actor);
+            FieldActor *actor = JoinAvenuePerson_GetActor(person);
+            if (FieldActor_GetActionCommand(actor) == JOIN_AVENUE_SHOP_ACTION_COMMAND) {
+                FieldActor_FreeActionCommand(actor);
             }
         }
     }
-    ResortPeople_FreeAll(people);
+    JoinAvenuePeople_FreeAll(people);
     ResortBinary_Free(people->table);
     GFL_HeapFree(people);
 }
 
-void ResortPeople_Update(ResortPeople *people, FieldPlayer *player) {
+void JoinAvenuePeople_Update(JoinAvenuePeople *people, FieldPlayer *player) {
 }
 
-u32 ResortPeople_GetCount(ResortPeople *people) {
+u32 JoinAvenuePeople_GetCount(JoinAvenuePeople *people) {
     return people->setup.count;
 }
 
-void ResortPeople_CreateFromSlots(ResortPeople *people) {
+void JoinAvenuePeople_CreateFromSlots(JoinAvenuePeople *people) {
     u32 row = people->setup.zone;
     int pos;
 
     for (pos = 0; pos < 64; pos++) {
-        if (!ResortSlots_IsEmpty(people->setup.slots, row, pos)) {
-            ResortPersonSource source;
-            MI_CpuFill8(&source, 0, sizeof(ResortPersonSource));
-            source.data = ResortSlots_GetData(people->setup.slots, row, pos);
+        if (!JoinAvenueSlots_IsEmpty(people->setup.slots, row, pos)) {
+            JoinAvenuePersonSource source;
+            MI_CpuFill8(&source, 0, sizeof(JoinAvenuePersonSource));
+            source.data = JoinAvenueSlots_GetData(people->setup.slots, row, pos);
             source.zone = people->setup.zone;
-            ResortPeople_AddPerson(people, &source, TRUE, pos);
+            JoinAvenuePeople_AddPerson(people, &source, TRUE, pos);
         }
     }
-    ResortPeople_DeleteOrphanActors(people);
+    JoinAvenuePeople_DeleteOrphanActors(people);
 }
 
-void ResortPeople_CreateFromDatas(ResortPeople *people) {
+void JoinAvenuePeople_CreateFromDatas(JoinAvenuePeople *people) {
     u32 row = people->setup.zone;
-    ResortDataIter iter = ResortDatas_StartIter(people->setup.datas, sKinds, 2);
-    ResortPersonSource source;
-    ResortPersonData *data;
+    JoinAvenueDataIter iter = JoinAvenueDatas_StartIter(people->setup.datas, sKinds, 2);
+    JoinAvenuePersonSource source;
+    JoinAvenuePersonData *data;
 
     while (TRUE) {
         BOOL create;
         u32 pos;
         u16 shopKind;
 
-        data = ResortDatas_NextIter(people->setup.datas, &iter, sKinds, 2);
+        data = JoinAvenueDatas_NextIter(people->setup.datas, &iter, sKinds, 2);
         if (data == NULL) {
             break;
         }
-        if (ResortData_IsEmpty(data)) {
+        if (JoinAvenueData_IsEmpty(data)) {
             continue;
         }
         create = FALSE;
-        pos = ResortData_GetParam(data, JOIN_AVE_PARAM_SLOT, NULL);
-        if (!ResortSlots_IsEmpty(people->setup.slots, row, pos)) {
+        pos = JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_SLOT, NULL);
+        if (!JoinAvenueSlots_IsEmpty(people->setup.slots, row, pos)) {
             create = TRUE;
         }
-        shopKind = ResortData_GetParam(data, JOIN_AVE_PARAM_SHOP_KIND, NULL);
-        if (ResortData_GetKind(data) == RESORT_DATA_ENTRY) {
+        shopKind = JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_SHOP_KIND, NULL);
+        if (JoinAvenueData_GetKind(data) == JOIN_AVENUE_DATA_ENTRY) {
             if (shopKind == 2 || shopKind == 3) {
                 create |= TRUE;
             } else {
@@ -383,41 +383,41 @@ void ResortPeople_CreateFromDatas(ResortPeople *people) {
             }
         }
         if (create) {
-            MI_CpuFill8(&source, 0, sizeof(ResortPersonSource));
+            MI_CpuFill8(&source, 0, sizeof(JoinAvenuePersonSource));
             source.data = data;
             source.zone = people->setup.zone;
-            ResortPeople_AddPerson(people, &source, FALSE, pos);
+            JoinAvenuePeople_AddPerson(people, &source, FALSE, pos);
         }
     }
-    ResortPeople_DeleteOrphanActors(people);
+    JoinAvenuePeople_DeleteOrphanActors(people);
 }
 
-static inline ResortPerson *ResortPeople_GetPerson(ResortPeople *people, int index) {
+static inline ResortPerson *JoinAvenuePeople_GetPerson(JoinAvenuePeople *people, int index) {
     return people->persons[index];
 }
 
-static ResortPerson *ResortPeople_AddPerson(ResortPeople *people, const ResortPersonSource *source, BOOL fromSlots,
-                                            u16 index) {
-    if (ResortPeople_GetPerson(people, index) == NULL) {
-        ResortPersonSetup setup;
-        ResortPeople_MakeSetup(people, source, index, &setup);
+static ResortPerson *JoinAvenuePeople_AddPerson(JoinAvenuePeople *people, const JoinAvenuePersonSource *source,
+                                                BOOL fromSlots, u16 index) {
+    if (JoinAvenuePeople_GetPerson(people, index) == NULL) {
+        JoinAvenuePersonSetup setup;
+        JoinAvenuePeople_MakeSetup(people, source, index, &setup);
         setup.fromSlots = fromSlots;
         people->persons[index] = ResortPerson_Create(people->heapId, &setup);
-        ResortSlots_Fill(people->setup.slots);
+        JoinAvenueSlots_Fill(people->setup.slots);
         return people->persons[index];
     }
     return NULL;
 }
 
-ResortPerson *ResortPeople_AddAtEmptySlot(ResortPeople *people, const ResortPersonSource *source) {
-    u32 pos = ResortSlots_FindEmpty(people->setup.slots, source->zone);
-    if (pos != RESORT_SLOT_NONE) {
-        return ResortPeople_AddPerson(people, source, FALSE, pos);
+ResortPerson *JoinAvenuePeople_AddAtEmptySlot(JoinAvenuePeople *people, const JoinAvenuePersonSource *source) {
+    u32 pos = JoinAvenueSlots_FindEmpty(people->setup.slots, source->zone);
+    if (pos != JOIN_AVENUE_SLOT_NONE) {
+        return JoinAvenuePeople_AddPerson(people, source, FALSE, pos);
     }
     return NULL;
 }
 
-static void ResortPeople_RemovePerson(ResortPeople *people, ResortPerson *person) {
+static void JoinAvenuePeople_RemovePerson(JoinAvenuePeople *people, ResortPerson *person) {
     u32 i;
     for (i = 0; i < people->setup.count; i++) {
         if (person == people->persons[i]) {
@@ -428,7 +428,7 @@ static void ResortPeople_RemovePerson(ResortPeople *people, ResortPerson *person
     }
 }
 
-static void ResortPeople_FreeAll(ResortPeople *people) {
+static void JoinAvenuePeople_FreeAll(JoinAvenuePeople *people) {
     u32 i;
     for (i = 0; i < people->setup.count; i++) {
         if (people->persons[i] != NULL) {
@@ -438,65 +438,65 @@ static void ResortPeople_FreeAll(ResortPeople *people) {
     }
 }
 
-void ResortPeople_ApplyVisibility(ResortPeople *people) {
+void JoinAvenuePeople_ApplyVisibility(JoinAvenuePeople *people) {
     u32 i;
     for (i = 0; i < people->setup.count; i++) {
         if (people->persons[i] != NULL) {
-            ResortPerson_ApplyVisibility(people->persons[i], 2);
+            JoinAvenuePerson_ApplyVisibility(people->persons[i], 2);
         }
     }
 }
 
-void ResortPeople_Recreate(ResortPeople *people, ResortPerson *person) {
-    u32 pos = ResortPerson_GetParam(person, JOIN_AVE_PARAM_SLOT, NULL);
-    ResortPersonSource source;
-    ResortPersonSetup setup;
+void JoinAvenuePeople_Recreate(JoinAvenuePeople *people, ResortPerson *person) {
+    u32 pos = JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_SLOT, NULL);
+    JoinAvenuePersonSource source;
+    JoinAvenuePersonSetup setup;
 
-    MI_CpuFill8(&source, 0, sizeof(ResortPersonSource));
-    source.data = ResortPerson_GetData(person);
-    source.zone = ResortPerson_GetParam(person, JOIN_AVE_PARAM_ROW, NULL);
-    ResortPeople_MakeSetup(people, &source, pos, &setup);
-    setup.fromSlots = ResortPerson_GetAttr(person, RESORT_PERSON_ATTR_FROM_SLOTS);
-    ResortPerson_Recreate(person, &setup);
+    MI_CpuFill8(&source, 0, sizeof(JoinAvenuePersonSource));
+    source.data = JoinAvenuePerson_GetData(person);
+    source.zone = JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_ROW, NULL);
+    JoinAvenuePeople_MakeSetup(people, &source, pos, &setup);
+    setup.fromSlots = JoinAvenuePerson_GetAttribute(person, JOIN_AVENUE_PERSON_ATTRIBUTE_FROM_SLOTS);
+    JoinAvenuePerson_Recreate(person, &setup);
 }
 
-void ResortPeople_Delete(ResortPeople *people, ResortPerson *person) {
-    DeleteActor(ResortPerson_GetActor(person));
-    ResortPeople_RemovePerson(people, person);
-    ResortSlots_Fill(people->setup.slots);
+void JoinAvenuePeople_Delete(JoinAvenuePeople *people, ResortPerson *person) {
+    DeleteActor(JoinAvenuePerson_GetActor(person));
+    JoinAvenuePeople_RemovePerson(people, person);
+    JoinAvenueSlots_Fill(people->setup.slots);
 }
 
-ResortPerson *ResortPeople_FindByActor(ResortPeople *people, FieldActor *actor) {
+ResortPerson *JoinAvenuePeople_FindByActor(JoinAvenuePeople *people, FieldActor *actor) {
     u32 i;
     for (i = 0; i < people->setup.count; i++) {
         ResortPerson *person = people->persons[i];
-        if (person != NULL && ResortPerson_HasActor(person, actor)) {
+        if (person != NULL && JoinAvenuePerson_HasActor(person, actor)) {
             return person;
         }
     }
     return NULL;
 }
 
-ResortPerson *ResortPeople_FindByJoinAvenuePerson(ResortPeople *people, JoinAvenuePerson *joinPerson) {
+ResortPerson *JoinAvenuePeople_FindByJoinAvenuePerson(JoinAvenuePeople *people, JoinAvenuePerson *joinPerson) {
     u32 i;
     for (i = 0; i < people->setup.count; i++) {
         ResortPerson *person = people->persons[i];
-        if (person != NULL && ResortPerson_IsJoinAvenuePerson(person, joinPerson)) {
+        if (person != NULL && JoinAvenuePerson_IsJoinAvenuePerson(person, joinPerson)) {
             return person;
         }
     }
     return NULL;
 }
 
-ResortPerson *ResortPeople_GetByIndex(ResortPeople *people, u32 index) {
+ResortPerson *JoinAvenuePeople_GetByIndex(JoinAvenuePeople *people, u32 index) {
     return people->persons[index];
 }
 
-ResortPerson *ResortPeople_FindByData(ResortPeople *people, ResortPersonData *data) {
+ResortPerson *JoinAvenuePeople_FindByData(JoinAvenuePeople *people, JoinAvenuePersonData *data) {
     u32 i;
     for (i = 0; i < people->setup.count; i++) {
         ResortPerson *person = people->persons[i];
-        if (person != NULL && ResortPerson_HasData(person, data)) {
+        if (person != NULL && JoinAvenuePerson_HasData(person, data)) {
             return person;
         }
     }
@@ -504,32 +504,32 @@ ResortPerson *ResortPeople_FindByData(ResortPeople *people, ResortPersonData *da
 }
 
 // Deletes the actors of the zone's people that no person has
-static void ResortPeople_DeleteOrphanActors(ResortPeople *people) {
+static void JoinAvenuePeople_DeleteOrphanActors(JoinAvenuePeople *people) {
     FieldActor *actor;
     u32 index = 0;
 
-    while (NextActor(people->setup.mmSys, &actor, &index) == TRUE) {
-        if (ResortPeople_IsPersonUID(GetActorUID(actor)) &&
+    while (NextActor(people->setup.mmSystem, &actor, &index) == TRUE) {
+        if (JoinAvenuePeople_IsPersonUID(GetActorUID(actor)) &&
             GetActorZoneID(actor) == ResortLayout_GetZoneId(people->setup.zone)) {
-            if (ResortPeople_FindByActor(people, actor) == NULL) {
+            if (JoinAvenuePeople_FindByActor(people, actor) == NULL) {
                 DeleteActor(actor);
             }
         }
     }
 }
 
-static void ResortPeople_MakeSetup(ResortPeople *people, const ResortPersonSource *source, u32 index,
-                                   ResortPersonSetup *setup) {
-    MI_CpuFill8(setup, 0, sizeof(ResortPersonSetup));
+static void JoinAvenuePeople_MakeSetup(JoinAvenuePeople *people, const JoinAvenuePersonSource *source, u32 index,
+                                       JoinAvenuePersonSetup *setup) {
+    MI_CpuFill8(setup, 0, sizeof(JoinAvenuePersonSetup));
     setup->data = source->data;
     setup->index = index;
     setup->zone = source->zone;
     setup->table = people->table;
-    setup->mmSys = people->setup.mmSys;
+    setup->mmSystem = people->setup.mmSystem;
     setup->shops = people->setup.shops;
-    setup->posOffsets = people->setup.posOffsets;
+    setup->positionOffsets = people->setup.positionOffsets;
 }
 
-static BOOL ResortPeople_IsPersonUID(int uid) {
-    return uid >= RESORT_PERSON_UID_FIRST && uid < RESORT_PERSON_UID_END;
+static BOOL JoinAvenuePeople_IsPersonUID(int uid) {
+    return uid >= JOIN_AVENUE_PERSON_UID_FIRST && uid < JOIN_AVENUE_PERSON_UID_END;
 }

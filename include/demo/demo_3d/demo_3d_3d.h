@@ -9,7 +9,7 @@
 // The 3D demos, overlay 293 (demo3d.c; the headers of its other files are in app/demo3d/)
 #define OVERLAY_DEMO3D OVERLAY_ID(293)
 
-// What a demo is started with, which CreateSeqLoadParam fills in
+// What a demo is started with, which CreateSequenceLoadParam fills in
 typedef struct {
     GameSystem *gsys;
     u32 demoId;

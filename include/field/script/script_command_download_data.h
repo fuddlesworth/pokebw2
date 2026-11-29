@@ -15,11 +15,11 @@ enum {
     MEMORY_LINK_MUSICAL_PROGRAM_UP_TO_DATE,
 };
 
-BOOL Scrcmd_DownloadData_MemoryLinkCheckFlag(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_DownloadData_MemoryLinkGetVar(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_DownloadData_MemoryLinkIsPlayerLinked(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_DownloadData_WordSetMemoryLinkPlayerName(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_DownloadData_MemoryLinkCheckMusical(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_DownloadData_MemoryLinkAddMusicalProps(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_DownloadData_MemoryLinkCheckFlag(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_DownloadData_MemoryLinkGetVar(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_DownloadData_MemoryLinkIsPlayerLinked(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_DownloadData_WordSetMemoryLinkPlayerName(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_DownloadData_MemoryLinkCheckMusical(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_DownloadData_MemoryLinkAddMusicalProps(VM *vm, FieldScriptEnv *env);
 
 #endif // POKEBW2_FIELD_SCRIPT_SCRIPT_COMMAND_DOWNLOAD_DATA_H

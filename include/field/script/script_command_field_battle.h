@@ -7,7 +7,7 @@
 #include "struct_decls.h"
 #include "system/game/game_vm.h"
 
-BOOL Scrcmd_FldBattle_RegisterAllowedSpecies(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_FldBattle_CheckPartyRegulation(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_FieldBattle_RegisterAllowedSpecies(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_FieldBattle_CheckPartyRegulation(VM *vm, FieldScriptEnv *env);
 
 #endif // POKEBW2_FIELD_SCRIPT_SCRIPT_COMMAND_FIELD_BATTLE_H

@@ -562,10 +562,10 @@ text to `grep -n` there. Entries without a key come from later work and still be
 - Context snapshot copy calls differ: recover explicit SDK copies (`rcv_finished`).
   (matching.md: "saves and restores whole transcript contexts")
 
-- A zero text-origin component missing from measured bounds: `CalcMsgWindowDimensions` shares a paired origin's
+- A zero text-origin component missing from measured bounds: `CalculationMessageWindowDimensions` shares a paired origin's
   field-by-field inline initializer with printer placement. (matching.md: "bounds include both components")
 - Cut-in text allocation heap IDs: pass `HEAPID_TAIL` at each call; saved `u32` and `HeapID` locals change
-  narrowing and sharing. (matching.md: "`field/encounter/encounter_field_3d_cutin.c`'s `EventFieldEffectCutinSub_DrawStrToTexture`")
+  narrowing and sharing. (matching.md: "`field/encounter/encounter_field_3d_cutin.c`'s `EventFieldEffectCutinSub_DrawStringToTexture`")
 
 - A constant built by `rsb`/`sub` from a small value already in a register (`mov r0, #5; rsb r0, r0, #0x204`): that
   value is a local built in steps. (matching.md: "A constant that a local holds and changes in steps")
@@ -962,7 +962,7 @@ text to `grep -n` there. Entries without a key come from later work and still be
 - An extra block that sets the default's value in a case: let the case fall through into `default`, and stack an
   empty case on `default:` where the SDK compiled out a warning. (matching.md: "A case that falls through")
 - A `case` label for a value the switch already reaches through `default:` changes the compiled switch even when it
-  shares the default's body: `Scrcmd_Pokemon_PokePartyGetMemberByType` grows from 0x40 to 0x44 bytes. Leave such a
+  shares the default's body: `ScriptCommand_Pokemon_PokemonPartyGetMemberByType` grows from 0x40 to 0x44 bytes. Leave such a
   value to its `default` and keep its constant in the header.
 - A case's table entry at the `b` ending the case before it, where an empty case goes to the switch's end: the case held
   a debug print compiled out; write `(void)0;` with a comment (2.0/sp2). (matching.md: "compiled out to `(void)0`")

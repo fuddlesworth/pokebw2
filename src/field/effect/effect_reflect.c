@@ -22,8 +22,8 @@ typedef struct {
     FieldEffectReflect *effect;
     u32 type;
     FieldActor *actor;
-    MMSys *mmSys;
-    BillboardActorSystem *billboardActorSys;
+    MMSys *mmSystem;
+    BillboardActorSystem *billboardActorSystem;
 } ReflectTaskParams;
 
 typedef struct {
@@ -35,13 +35,14 @@ typedef struct {
     u8 created;
     u8 initialized;
     ReflectTaskParams params;
-    // The material's flags and the reflection's billboard actor, as FldBillboardActor_AddActorPosOrReserve gives them
+    // The material's flags and the reflection's billboard actor, as FieldBillboardActor_AddActorPositionOrReserve gives
+    // them
     u16 billboardActor[2];
     FieldActorIdentity identity;
 } ReflectTask;
 
-static void FldeffReflect_InitResource(FieldEffectReflect *effect);
-static void FldeffReflect_DeleteResource(FieldEffectReflect *effect);
+static void FieldEffectReflect_InitResource(FieldEffectReflect *effect);
+static void FieldEffectReflect_DeleteResource(FieldEffectReflect *effect);
 static void ReflectTask_Init(FieldEffectTask *task, void *data);
 static void ReflectTask_Free(FieldEffectTask *task, void *data);
 static void ReflectTask_Update(FieldEffectTask *task, void *data);
@@ -59,34 +60,35 @@ static const fx32 REFLECT_TYPE_OFFSET_Y[3] = { -0x19000, -0x21000, -0x19000 };
 static const fx32 REFLECT_BILLBOARD_OFFSET_Y[3] = { 0, 0, 0 };
 static const fx32 REFLECT_BILLBOARD_OFFSET_Z[3] = { 0xc000, 0x6000, 0x19000 };
 
-void *FldeffReflect_Create(FieldEffects *effects, HeapID heapId) {
+void *FieldEffectReflect_Create(FieldEffects *effects, HeapID heapId) {
     FieldEffectReflect *effect = GFL_HeapAllocate(heapId, sizeof(FieldEffectReflect), TRUE, "fldeff_reflect.c", 131);
 
     effect->effects = effects;
-    FldeffReflect_InitResource(effect);
+    FieldEffectReflect_InitResource(effect);
     return effect;
 }
 
-void FldeffReflect_Delete(FieldEffects *effects, void *effect) {
-    FldeffReflect_DeleteResource(effect);
+void FieldEffectReflect_Delete(FieldEffects *effects, void *effect) {
+    FieldEffectReflect_DeleteResource(effect);
     GFL_HeapFree(effect);
 }
 
-static void FldeffReflect_InitResource(FieldEffectReflect *effect) {
+static void FieldEffectReflect_InitResource(FieldEffectReflect *effect) {
 }
 
-static void FldeffReflect_DeleteResource(FieldEffectReflect *effect) {
+static void FieldEffectReflect_DeleteResource(FieldEffectReflect *effect) {
 }
 
-void ReflectTask_SetActor(MMSys *mmSys, FieldActor *actor, FieldEffects *effects, u32 type) {
+void ReflectTask_SetActor(MMSys *mmSystem, FieldActor *actor, FieldEffects *effects, u32 type) {
     ReflectTaskParams params;
 
     FieldEffects_GetField(effects);
     params.type = type;
     params.actor = actor;
-    params.mmSys = mmSys;
-    params.billboardActorSys = FieldBillboardActor_GetBillboardActorSys(FldActSys_GetFieldBillboardActor(mmSys));
-    params.effect = FieldEffects_GetHandleData(effects, FLDEFF_REFLECT);
+    params.mmSystem = mmSystem;
+    params.billboardActorSystem =
+        FieldBillboardActor_GetBillboardActorSystem(FieldActorSystem_GetFieldBillboardActor(mmSystem));
+    params.effect = FieldEffects_GetHandleData(effects, FIELD_EFFECT_REFLECT);
     FieldEffects_TCBCreate(effects, &REFLECT_TASK_VTABLE, NULL, 0, &params, 0);
 }
 
@@ -101,7 +103,7 @@ static void ReflectTask_Init(FieldEffectTask *task, void *data) {
     if (work->params.type == REFLECT_KIND_MIRROR) {
         work->swingSpeed = 0;
     }
-    FldAct_GetIdentity(params->actor, &work->identity);
+    FieldActor_GetIdentity(params->actor, &work->identity);
 }
 
 static void ReflectTask_Free(FieldEffectTask *task, void *data) {
@@ -109,7 +111,7 @@ static void ReflectTask_Free(FieldEffectTask *task, void *data) {
 
     if (work->created) {
         work->created = FALSE;
-        FldBillboardActor_DeleteActorPos(work->params.mmSys, work->billboardActor);
+        FieldBillboardActor_DeleteActorPosition(work->params.mmSystem, work->billboardActor);
     }
 }
 
@@ -119,11 +121,12 @@ static void ReflectTask_Update(FieldEffectTask *task, void *data) {
     u16 x;
     u16 y;
 
-    if (!FldAct_CheckIdentity(work->params.actor, &work->identity) || !FldAct_CheckReflectingFlag(work->params.actor)) {
+    if (!FieldActor_CheckIdentity(work->params.actor, &work->identity) ||
+        !FieldActor_CheckReflectingFlag(work->params.actor)) {
         FieldEffects_DeleteObject(task);
         return;
     }
-    billboardActorIdx = FldAct_GetBillboardActorIdx(work->params.actor, 0);
+    billboardActorIdx = FieldActor_GetBillboardActorIdx(work->params.actor, 0);
     if (!work->created) {
         if (billboardActorIdx == BILLBOARD_ACTOR_NONE) {
             return;
@@ -132,15 +135,15 @@ static void ReflectTask_Update(FieldEffectTask *task, void *data) {
             // Created at the origin; ReflectTask_UpdateBillboard places it below the actor
             VecFx32 pos = { 0, 0, 0 };
 
-            FldBillboardActor_AddActorPosOrReserve(work->params.mmSys, GetActorMdlInfo(work->params.actor),
-                                                   work->billboardActor, &pos, ReflectTask_UpdateBillboard, work,
-                                                   FldActSys_GetReflectLights(work->params.mmSys));
+            FieldBillboardActor_AddActorPositionOrReserve(work->params.mmSystem, GetActorMdlInfo(work->params.actor),
+                                                          work->billboardActor, &pos, ReflectTask_UpdateBillboard, work,
+                                                          FieldActorSystem_GetReflectLights(work->params.mmSystem));
         }
         work->created = TRUE;
     }
     if (work->billboardActor[1] != BILLBOARD_ACTOR_NONE) {
         if (!work->initialized) {
-            FldBillboardActor_GetActorSize(work->params.actor, &x, &y);
+            FieldBillboardActor_GetActorSize(work->params.actor, &x, &y);
             work->base = x;
             work->scaleY = y;
             work->swing = x;
@@ -162,7 +165,7 @@ static void ReflectTask_Update(FieldEffectTask *task, void *data) {
 static void ReflectTask_Draw(FieldEffectTask *task, void *data) {
     ReflectTask *work = data;
 
-    if (FldAct_CheckIdentity(work->params.actor, &work->identity) == 1 && work->created &&
+    if (FieldActor_CheckIdentity(work->params.actor, &work->identity) == 1 && work->created &&
         work->billboardActor[1] != BILLBOARD_ACTOR_NONE) {
         ReflectTask_UpdateBillboard(work->billboardActor[1], work);
     }
@@ -170,9 +173,9 @@ static void ReflectTask_Draw(FieldEffectTask *task, void *data) {
 
 static void ReflectTask_UpdateBillboard(u16 billboardActorIdx, void *data) {
     ReflectTask *work = data;
-    BillboardActorSystem *sys = work->params.billboardActorSys;
+    BillboardActorSystem *sys = work->params.billboardActorSystem;
     BillboardActorScene *scene = BillboardActorSys_GetScene(sys);
-    u32 actorIdx = FldAct_GetBillboardActorIdx(work->params.actor, 0);
+    u32 actorIdx = FieldActor_GetBillboardActorIdx(work->params.actor, 0);
     u32 zoneId;
     u16 visible;
     FieldActor *actor;
@@ -201,14 +204,14 @@ static void ReflectTask_UpdateBillboard(u16 billboardActorIdx, void *data) {
     config = GetActorMdlInfo(actor);
     CopyActorWPos(actor, &pos);
     pos.z += REFLECT_BILLBOARD_OFFSET_Z[config->billboardSize];
-    CopyActorWPosOffset(actor, &offset);
+    CopyActorWPositionOffset(actor, &offset);
     pos.x += offset.x;
     pos.z -= offset.z;
     if (GetHeightFromMap(actor, &pos, &height) == 1) {
         pos.y = height;
     }
     pos.y += REFLECT_TYPE_OFFSET_Y[work->params.type];
-    FldAct_GetOuterDrawOffset(actor, &offset);
+    FieldActor_GetOuterDrawOffset(actor, &offset);
     pos.x += offset.x;
     pos.y -= offset.y;
     pos.z -= offset.z;

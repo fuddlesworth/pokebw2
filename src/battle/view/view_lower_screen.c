@@ -82,7 +82,7 @@ typedef struct BtlvScdTargetList {
 struct BtlvScd {
     u8 unk00[8];
     Font *font;                   // 0x08
-    StrBuf *strbuf;               // 0x0C 0x80 characters, never used
+    StrBuf *stringBuffer;         // 0x0C 0x80 characters, never used
     BtlClient *client;            // 0x10
     PrintQueue *printQueue;       // 0x14
     u8 unk18[8];                  // 0x18
@@ -525,7 +525,7 @@ BtlvScd *BtlvScd_Create(BtlvCore *core, BtlMainModule *mainModule, BtlPokeCon *p
     scd->font = font;
     scd->client = client;
     scd->party = GetClientParty(pokeCon, BattleClient_GetClientId(client));
-    scd->strbuf = GFL_StrBufCreate(0x80, heapId);
+    scd->stringBuffer = GFL_StrBufCreate(0x80, heapId);
     scd->unk74 = 0;
     scd->scdState = scdState;
     scd->shooterEnergy = 0;
@@ -608,7 +608,7 @@ BOOL BtlvScd_IsIdle(BtlvScd *scd) {
 void BtlvScd_Delete(BtlvScd *scd) {
     GameData_SetBattleKeyCursorFlag(GetGameData(scd->mainModule), scd->keyCursorFlag);
     PrintQueue_Free(scd->printQueue);
-    GFL_StrBufFree(scd->strbuf);
+    GFL_StrBufFree(scd->stringBuffer);
     BtlvInput_Delete(scd->input);
     GFL_HeapFree(scd);
 }

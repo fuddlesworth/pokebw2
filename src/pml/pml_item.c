@@ -862,25 +862,25 @@ void *PML_ItemReadDataFile(u16 item, u32 type, HeapID heapId) {
     return NULL;
 }
 
-void setItemNameToStrbuf(StrBuf *strbuf, u16 item, HeapID heapId) {
+void setItemNameToStrbuf(StrBuf *stringBuffer, u16 item, HeapID heapId) {
     MsgData *msgData;
 
     if (item > ITEM_LAST) {
         item = ITEM_NONE;
     }
     msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_ITEM_NAMES, heapId);
-    GFL_MsgDataLoadStrbuf(msgData, item, strbuf);
+    GFL_MsgDataLoadStrbuf(msgData, item, stringBuffer);
     GFL_MsgDataFree(msgData);
 }
 
-void setItemDescriptionTextToStrbuf(StrBuf *strbuf, u16 item, HeapID heapId) {
+void setItemDescriptionTextToStrbuf(StrBuf *stringBuffer, u16 item, HeapID heapId) {
     MsgData *msgData;
 
     if (item > ITEM_LAST) {
         item = ITEM_NONE;
     }
     msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_ITEM_DESCRIPTIONS, heapId);
-    GFL_MsgDataLoadStrbuf(msgData, item, strbuf);
+    GFL_MsgDataLoadStrbuf(msgData, item, stringBuffer);
     GFL_MsgDataFree(msgData);
 }
 

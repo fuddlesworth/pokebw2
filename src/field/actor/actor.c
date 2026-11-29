@@ -46,7 +46,7 @@ typedef struct {
     FieldActor *actors[16];
 } FieldActorList;
 
-static void FldActSys_FreeFieldResources(MMSys *system);
+static void FieldActorSystem_FreeFieldResources(MMSys *system);
 static FieldActor *CreateNewActorByEntity(MMSys *system, const ZoneNPC *npc, s32 zoneId, EventWork *eventWork);
 static void LoadZoneNPCParamsToActor(FieldActor *actor, const ZoneNPC *npc);
 static void SetupNPCPositionBasic(FieldActor *actor, const ZoneNPC *npc);
@@ -54,52 +54,52 @@ static void LoadActorParamsByZoneNPC(FieldActor *actor, const ZoneNPC *npc, Even
 static void SetupActorOnRailIfRail(FieldActor *actor, const ZoneNPC *npc, u32 unused);
 static void InitActorZoneNPCGridPositon(FieldActor *actor, const ZoneNPC *npc);
 static void InitNewActor(FieldActor *actor, MMSys *system, s32 zoneId);
-static void SetAllActorDirToDefault(FieldActor *actor);
+static void SetAllActorDirectionToDefault(FieldActor *actor);
 static void UpdateActorMoveCodeExecutor(FieldActor *actor);
-static void FldAct_SetupMoveCode(MMSys *system, FieldActor *actor);
-static void FldAct_InitMoveProc(MMSys *system, FieldActor *actor);
-static void FldAct_UpdateMoveProc(FieldActor *actor);
-static void FldAct_Update(FieldActor *actor);
-static void FldAct_UpdateTask(TCB *tcb, void *data);
-static void FldAct_UpdateDraw(FieldActor *actor);
-static void FldActSys_SetFlag(MMSys *system, u32 flag);
-static void ClearMMSysFlag(MMSys *system, u32 flag);
-static void IncrementMMSysActorCount(MMSys *system);
-static void FldActSys_DecrementActorCount(MMSys *system);
+static void FieldActor_SetupMoveCode(MMSys *system, FieldActor *actor);
+static void FieldActor_InitMoveProc(MMSys *system, FieldActor *actor);
+static void FieldActor_UpdateMoveProc(FieldActor *actor);
+static void FieldActor_Update(FieldActor *actor);
+static void FieldActor_UpdateTask(TCB *tcb, void *data);
+static void FieldActor_UpdateDraw(FieldActor *actor);
+static void FieldActorSystem_SetFlag(MMSys *system, u32 flag);
+static void ClearMMSystemFlag(MMSys *system, u32 flag);
+static void IncrementMMSystemActorCount(MMSys *system);
+static void FieldActorSystem_DecrementActorCount(MMSys *system);
 static void SetFieldActorUID(FieldActor *actor, u16 uid);
 static void SetActorZoneID(FieldActor *actor, u16 zoneId);
-static void FldAct_SetObjCode(FieldActor *actor, u16 objCode);
+static void FieldActor_SetObjCode(FieldActor *actor, u16 objCode);
 static void SetActorMoveCode(FieldActor *actor, u16 moveCode);
 static void SetActorSpawnFlag(FieldActor *actor, u16 flag);
 static BOOL GetActorSCRIDIsMinusOne(FieldActor *actor);
-static void FldAct_CallMoveReturnProc(FieldActor *actor);
-static void FldAct_InvokeOnCreateCallback(FieldActor *actor);
-static void FldAct_InvokeSuspendCallback(FieldActor *actor);
-static void FldAct_InvokeWakeUpCallback(FieldActor *actor);
-static void SetActorDefaultGPosX(FieldActor *actor, s16 x);
-static void SetActorDefaultGPosY(FieldActor *actor, s16 y);
-static void SetActorDefaultGPosZ(FieldActor *actor, s16 z);
-static BOOL FldActSys_IsDrawInited(MMSys *system);
-static void FldAct_SetDrawCreated(FieldActor *actor);
-static void FldAct_ClearDrawCreated(FieldActor *actor);
+static void FieldActor_CallMoveReturnProc(FieldActor *actor);
+static void FieldActor_InvokeOnCreateCallback(FieldActor *actor);
+static void FieldActor_InvokeSuspendCallback(FieldActor *actor);
+static void FieldActor_InvokeWakeUpCallback(FieldActor *actor);
+static void SetActorDefaultGPositionX(FieldActor *actor, s16 x);
+static void SetActorDefaultGPositionY(FieldActor *actor, s16 y);
+static void SetActorDefaultGPositionZ(FieldActor *actor, s16 z);
+static BOOL FieldActorSystem_IsDrawInited(MMSys *system);
+static void FieldActor_SetDrawCreated(FieldActor *actor);
+static void FieldActor_ClearDrawCreated(FieldActor *actor);
 static void SetActorIsNonInteractibleFlag(FieldActor *actor, BOOL value);
 static BOOL checkBit11Set(FieldActor *actor);
 static BOOL isBit19Set(FieldActor *actor);
-static BOOL FldAct_IsForceOffShadow(FieldActor *actor);
-static s32 GetAllActorsOverGPos(MMSys *system, s16 x, s16 z, BOOL checkInit, FieldActorList *list);
+static BOOL FieldActor_IsForceOffShadow(FieldActor *actor);
+static s32 GetAllActorsOverGPosition(MMSys *system, s16 x, s16 z, BOOL checkInit, FieldActorList *list);
 static FieldActor *GetPtrToFirstFreeActorSlot(MMSys *system);
-static void FldAct_AddTask(FieldActor *actor, MMSys *system);
-static void FldAct_CreateDraw(FieldActor *actor);
-static void FldAct_LoadVTable(FieldActor *actor);
-static void FldAct_ClearEffectFlags(FieldActor *actor);
-static void FldAct_Reset(FieldActor *actor);
-static void FldAct_RefreshTerrainEffects(FieldActor *actor);
-static void FldActSys_InitConfigArc(MMSys *system, HeapID heapId);
-static void FldActSys_FreeConfigArc(MMSys *system);
+static void FieldActor_AddTask(FieldActor *actor, MMSys *system);
+static void FieldActor_CreateDraw(FieldActor *actor);
+static void FieldActor_LoadVTable(FieldActor *actor);
+static void FieldActor_ClearEffectFlags(FieldActor *actor);
+static void FieldActor_Reset(FieldActor *actor);
+static void FieldActor_RefreshTerrainEffects(FieldActor *actor);
+static void FieldActorSystem_InitConfigArc(MMSys *system, HeapID heapId);
+static void FieldActorSystem_FreeConfigArc(MMSys *system);
 static void LoadInfoForNewActorModelID(MMSys *system, u16 objCode, FieldActor *actor);
 static u16 GetWKOBJCODENPCOBJCODE(EventWork *eventWork, u16 objCode);
 static const FieldActorMoveCode *GetMoveCodeExecutorFunction(u16 moveCode);
-static const FieldActorSceneNodeVTable *FldAct_GetMainVTableAddr(u8 sceneNodeType);
+static const FieldActorSceneNodeVTable *FieldActor_GetMainVTableAddr(u8 sceneNodeType);
 static BOOL IsNPCSCRID0xFFFF(const ZoneNPC *npc);
 static BOOL CheckNPCSpawnFlag(EventWork *eventWork, u16 flag);
 static BOOL IsStrengthRockLastPositionInSaveData(StrengthRockSave *save, s32 slot);
@@ -189,24 +189,24 @@ MMSys *FldActSys_Create(HeapID heapId, u32 capacity, StrengthRockSave *save) {
     system->mmodelSave = save;
     system->taskPriority = 0x80;
     system->reflectLights = 1;
-    FldActSys_InitConfigArc(system, heapId);
+    FieldActorSystem_InitConfigArc(system, heapId);
     system->actorConfigCache = GFL_HeapAllocate(heapId, 0x310, TRUE, "fldmmdl.c", 215);
     return system;
 }
 
 void FldActSys_Free(MMSys *system) {
-    FldActSys_FreeConfigArc(system);
+    FieldActorSystem_FreeConfigArc(system);
     GFL_HeapFree(system->actorConfigCache);
     GFL_HeapFree(system->actorHeap);
     GFL_HeapFree(system);
 }
 
-void FldActSys_ClearCache(MMSys *system) {
+void FieldActorSystem_ClearCache(MMSys *system) {
     MI_CpuFill8(system->actorConfigCache, 0, 0x310);
 }
 
-void FldActSys_AttachField(MMSys *system, HeapID heapId, GameData *gameData, Field *field, FieldG3DMapper *mapper,
-                           NoGridMapper *noGridMapper, FieldColorPostFX *colorPostFx) {
+void FieldActorSystem_AttachField(MMSys *system, HeapID heapId, GameData *gameData, Field *field,
+                                  FieldG3DMapper *mapper, NoGridMapper *noGridMapper, FieldColorPostFX *colorPostFx) {
     system->g3dMapper = mapper;
     system->fieldHeapId = heapId;
     system->colorPostFx = colorPostFx;
@@ -217,44 +217,44 @@ void FldActSys_AttachField(MMSys *system, HeapID heapId, GameData *gameData, Fie
     system->tcbMgr = GFL_TCBMgrCreate(system->actorCapacity, system->tcbMgrHeap);
     system->dataArc = GFL_ArcSysCreateFileHandle(0x30, heapId);
     system->noGridMapper = noGridMapper;
-    FldActSys_SetFlag(system, 0x10);
+    FieldActorSystem_SetFlag(system, 0x10);
 }
 
-static void FldActSys_FreeFieldResources(MMSys *system) {
+static void FieldActorSystem_FreeFieldResources(MMSys *system) {
     GFL_TCBMgrDelete(system->tcbMgr);
     GFL_HeapFree(system->tcbMgrHeap);
     GFL_ArcToolFree(system->dataArc);
-    ClearMMSysFlag(system, 0x10);
+    ClearMMSystemFlag(system, 0x10);
 }
 
-void FldActSys_DetachField(MMSys *system) {
-    FieldAcmdTCB_DeleteDrawSys(system);
+void FieldActorSystem_DetachField(MMSys *system) {
+    FieldActionCommandTCB_DeleteDrawSystem(system);
     system->cameraAngle = NULL;
-    FldActSys_FreeFieldResources(system);
+    FieldActorSystem_FreeFieldResources(system);
 }
 
-void FldActSys_Update(MMSys *system) {
+void FieldActorSystem_Update(MMSys *system) {
     GFL_TCBMgrUpdate(system->tcbMgr);
-    FldActSys_UpdateResourceLoader(system);
+    FieldActorSystem_UpdateResourceLoader(system);
 }
 
-void FldActSys_FinishAsyncMatLoadSafe(MMSys *system) {
+void FieldActorSystem_FinishAsyncMatLoadSafe(MMSys *system) {
     if (system->fieldBillboardActor != NULL) {
-        FldActSys_FinishAsyncMatLoad(system);
+        FieldActorSystem_FinishAsyncMatLoad(system);
     }
 }
 
-void FldActSys_ForceFullSync(MMSys *system) {
-    while (FldActSys_IsAsyncLoadPending(system) == TRUE) {
-        FldActSys_Update(system);
+void FieldActorSystem_ForceFullSync(MMSys *system) {
+    while (FieldActorSystem_IsAsyncLoadPending(system) == TRUE) {
+        FieldActorSystem_Update(system);
         OS_WaitInterrupt(TRUE, 1);
-        FldActSys_FinishAsyncMatLoadSafe(system);
+        FieldActorSystem_FinishAsyncMatLoadSafe(system);
     }
 }
 
-void FldActSys_InitDraw(MMSys *system, u16 *cameraAngle) {
+void FieldActorSystem_InitDraw(MMSys *system, u16 *cameraAngle) {
     system->cameraAngle = cameraAngle;
-    FldActSys_SetDrawInited(system, TRUE);
+    FieldActorSystem_SetDrawInited(system, TRUE);
 }
 
 static FieldActor *CreateNewActorByEntity(MMSys *system, const ZoneNPC *npc, s32 zoneId, EventWork *eventWork) {
@@ -264,27 +264,28 @@ static FieldActor *CreateNewActorByEntity(MMSys *system, const ZoneNPC *npc, s32
     actor = GetPtrToFirstFreeActorSlot(system);
     InitNewActor(actor, system, zoneId);
     LoadActorParamsByZoneNPC(actor, &entity, eventWork, system);
-    SetAllActorDirToDefault(actor);
+    SetAllActorDirectionToDefault(actor);
     if (IsActorLastPositionInSaveData(actor) == TRUE) {
         SetActorFlag(actor, 0x280);
     }
-    if (CheckMMSysFlag(system, 0x10)) {
-        FldAct_SetupMoveCode(system, actor);
-        FldAct_InitMoveProc(system, actor);
+    if (CheckMMSystemFlag(system, 0x10)) {
+        FieldActor_SetupMoveCode(system, actor);
+        FieldActor_InitMoveProc(system, actor);
     }
-    if (CheckMMSysFlag(system, 1)) {
-        FldAct_CreateDraw(actor);
+    if (CheckMMSystemFlag(system, 1)) {
+        FieldActor_CreateDraw(actor);
     }
-    IncrementMMSysActorCount(GetActorMModelSystem(actor));
+    IncrementMMSystemActorCount(GetActorMModelSystem(actor));
     SetupActorOnRailIfRail(actor, &entity, 0);
     return actor;
 }
 
-FieldActor *CreateNewActorByEntityNoWKOBJCODE(MMSys *mmSys, const ZoneNPC *npc, u32 zoneId) {
-    return CreateNewActorByEntity(mmSys, npc, zoneId, NULL);
+FieldActor *CreateNewActorByEntityNoWKOBJCODE(MMSys *mmSystem, const ZoneNPC *npc, u32 zoneId) {
+    return CreateNewActorByEntity(mmSystem, npc, zoneId, NULL);
 }
 
-FieldActor *CreateNewActorByParam(MMSys *mmSys, s16 x, s16 z, u16 dir, u16 id, u16 objCode, u16 moveCode, u32 zoneId) {
+FieldActor *CreateNewActorByParam(MMSys *mmSystem, s16 x, s16 z, u16 dir, u16 id, u16 objCode, u16 moveCode,
+                                  u32 zoneId) {
     ZoneNPC npc;
     ZoneNPCGridPosition *pos;
 
@@ -297,19 +298,19 @@ FieldActor *CreateNewActorByParam(MMSys *mmSys, s16 x, s16 z, u16 dir, u16 id, u
     pos = &npc.pos.grid;
     pos->x = x;
     pos->z = z;
-    return CreateNewActorByEntityNoWKOBJCODE(mmSys, &npc, zoneId);
+    return CreateNewActorByEntityNoWKOBJCODE(mmSystem, &npc, zoneId);
 }
 
-void SpawnAllZoneNPCs(MMSys *mmSys, ZoneNPC *npcs, s32 zoneId, u32 count, EventWork *eventWork) {
+void SpawnAllZoneNPCs(MMSys *mmSystem, ZoneNPC *npcs, s32 zoneId, u32 count, EventWork *eventWork) {
     do {
         if (IsNPCSCRID0xFFFF(npcs) == TRUE || CheckNPCSpawnFlag(eventWork, npcs->spawnFlag) == FALSE) {
-            CreateNewActorByEntity(mmSys, npcs, zoneId, eventWork);
+            CreateNewActorByEntity(mmSystem, npcs, zoneId, eventWork);
         }
         npcs++;
     } while (--count);
 }
 
-FieldActor *SpawnZoneNPCByUID(MMSys *mmSys, ZoneNPC *npcs, s32 zoneId, u32 count, EventWork *eventWork, u16 uid) {
+FieldActor *SpawnZoneNPCByUID(MMSys *mmSystem, ZoneNPC *npcs, s32 zoneId, u32 count, EventWork *eventWork, u16 uid) {
     // BUG: The actor is not set when no entity has the ID
 #ifdef BUGFIX
     FieldActor *actor = NULL;
@@ -320,7 +321,7 @@ FieldActor *SpawnZoneNPCByUID(MMSys *mmSys, ZoneNPC *npcs, s32 zoneId, u32 count
     do {
         if (IsNPCSCRID0xFFFF(npcs) == FALSE && npcs->uid == uid &&
             CheckNPCSpawnFlag(eventWork, npcs->spawnFlag) == FALSE) {
-            actor = CreateNewActorByEntity(mmSys, npcs, zoneId, eventWork);
+            actor = CreateNewActorByEntity(mmSystem, npcs, zoneId, eventWork);
             break;
         }
         npcs++;
@@ -336,7 +337,7 @@ static inline void RemoveActorTCB(FieldActor *actor) {
 }
 
 void DeleteActor(FieldActor *actor) {
-    if (FldActSys_IsDrawInited(actor->actorSystem)) {
+    if (FieldActorSystem_IsDrawInited(actor->actorSystem)) {
         if (actor->sceneNodeVTable->onDelete != NULL) {
             actor->sceneNodeVTable->onDelete(actor);
         }
@@ -351,20 +352,20 @@ void DeleteActor(FieldActor *actor) {
     MIi_CpuClear32(0, actor, sizeof(FieldActor));
 }
 
-void FldActSys_DeleteAllActors(MMSys *mmSys) {
+void FieldActorSystem_DeleteAllActors(MMSys *mmSystem) {
     u32 index = 0;
     FieldActor *actor;
 
-    while (NextActor(mmSys, &actor, &index)) {
-        if (FldActSys_IsDrawInited(mmSys) == TRUE) {
+    while (NextActor(mmSystem, &actor, &index)) {
+        if (FieldActorSystem_IsDrawInited(mmSystem) == TRUE) {
             if (actor->sceneNodeVTable->onDelete != NULL) {
                 actor->sceneNodeVTable->onDelete(actor);
             }
         }
         // The result is not used: the actor's task is not removed here, as DeleteActor does
         CheckActorFlag(actor, 2);
-        FldActSys_DecrementActorCount(actor->actorSystem);
-        FldAct_Reset(actor);
+        FieldActorSystem_DecrementActorCount(actor->actorSystem);
+        FieldActor_Reset(actor);
     }
 }
 
@@ -397,7 +398,7 @@ static void LoadActorParamsByZoneNPC(FieldActor *actor, const ZoneNPC *npc, Even
 
     LoadZoneNPCParamsToActor(actor, npc);
     objCode = GetWKOBJCODENPCOBJCODE(eventWork, npc->modelId);
-    FldAct_SetObjCode(actor, objCode);
+    FieldActor_SetObjCode(actor, objCode);
     LoadInfoForNewActorModelID(system, objCode, actor);
     config = &actor->config;
     if (objCode == OBJ_CODE_185) {
@@ -431,12 +432,12 @@ static void InitActorZoneNPCGridPositon(FieldActor *actor, const ZoneNPC *npc) {
     s32 gridY;
     fx32 y;
     VecFx32 pos;
-    const ZoneNPCGridPosition *gridPos = &npc->pos.grid;
+    const ZoneNPCGridPosition *gridPosition = &npc->pos.grid;
 
     if (IsActorLastPositionInSaveData(actor) == FALSE) {
-        x = gridPos->x;
-        z = gridPos->z;
-        y = gridPos->y;
+        x = gridPosition->x;
+        z = gridPosition->z;
+        y = gridPosition->y;
     } else {
         LoadSaveDataStrengthRockPosition(actor, &pos);
         x = (pos.x >> 4) / FX32_ONE;
@@ -444,20 +445,20 @@ static void InitActorZoneNPCGridPositon(FieldActor *actor, const ZoneNPC *npc) {
         y = pos.y;
     }
     pos.x = (x << 16) + 0x8000;
-    SetActorDefaultGPosX(actor, gridPos->x);
-    SetActorInitialGPosX(actor, x);
-    SetActorGPosX(actor, x);
-    gridY = (gridPos->y >> 4) / FX32_ONE;
-    SetActorDefaultGPosY(actor, gridY);
+    SetActorDefaultGPositionX(actor, gridPosition->x);
+    SetActorInitialGPositionX(actor, x);
+    SetActorGPositionX(actor, x);
+    gridY = (gridPosition->y >> 4) / FX32_ONE;
+    SetActorDefaultGPositionY(actor, gridY);
     pos.y = y;
     gridY = (y >> 4) / FX32_ONE;
-    SetActorInitialGPosY(actor, gridY);
-    SetActorGPosY(actor, gridY);
+    SetActorInitialGPositionY(actor, gridY);
+    SetActorGPositionY(actor, gridY);
     pos.z = (z << 16) + 0x8000;
-    SetActorDefaultGPosZ(actor, gridPos->z);
-    SetActorInitialGPosZ(actor, z);
-    SetActorGPosZ(actor, z);
-    SetActorWPosValue(actor, &pos);
+    SetActorDefaultGPositionZ(actor, gridPosition->z);
+    SetActorInitialGPositionZ(actor, z);
+    SetActorGPositionZ(actor, z);
+    SetActorWPositionValue(actor, &pos);
 }
 
 static void InitNewActor(FieldActor *actor, MMSys *system, s32 zoneId) {
@@ -468,97 +469,97 @@ static void InitNewActor(FieldActor *actor, MMSys *system, s32 zoneId) {
     if (GetActorSCRIDIsMinusOne(actor) == TRUE) {
         SetActorIsNonInteractibleFlag(actor, TRUE);
     }
-    FldAct_FreeAcmd(actor);
+    FieldActor_FreeActionCommand(actor);
 }
 
-static void SetAllActorDirToDefault(FieldActor *actor) {
-    SetActorFaceDir(actor, GetDefaultActorDir(actor));
-    SetActorMotionDir(actor, GetDefaultActorDir(actor));
+static void SetAllActorDirectionToDefault(FieldActor *actor) {
+    SetActorFaceDirection(actor, GetDefaultActorDirection(actor));
+    SetActorMotionDirection(actor, GetDefaultActorDirection(actor));
 }
 
 static void UpdateActorMoveCodeExecutor(FieldActor *actor) {
     actor->moveCodeVTable = GetMoveCodeExecutorFunction(GetActorMoveCode(actor));
 }
 
-static void FldAct_SetupMoveCode(MMSys *system, FieldActor *actor) {
+static void FieldActor_SetupMoveCode(MMSys *system, FieldActor *actor) {
     UpdateActorMoveCodeExecutor(actor);
-    FldAct_AddTask(actor, system);
+    FieldActor_AddTask(actor, system);
     SetActorMovementFlag(actor, 0x1820);
 }
 
-static void FldAct_InitMoveProc(MMSys *system, FieldActor *actor) {
+static void FieldActor_InitMoveProc(MMSys *system, FieldActor *actor) {
     if (!CheckActorFlag(actor, ACTOR_FLAG_RAIL)) {
-        FldAct_InitMoveProcGrid(actor);
+        FieldActor_InitMoveProcGrid(actor);
     } else {
         RailActor_InitMove(actor);
     }
 }
 
-static void FldAct_UpdateMoveProc(FieldActor *actor) {
+static void FieldActor_UpdateMoveProc(FieldActor *actor) {
     if (!CheckActorFlag(actor, ACTOR_FLAG_RAIL)) {
-        FldAct_UpdateMoveProcGrid(actor);
+        FieldActor_UpdateMoveProcGrid(actor);
     } else {
         RailActor_UpdateMove(actor);
     }
 }
 
-void FldActSys_SuspendAllActors(MMSys *system) {
+void FieldActorSystem_SuspendAllActors(MMSys *system) {
     u32 index = 0;
     FieldActor *actor;
 
-    if (FldActSys_IsDrawInited(system)) {
+    if (FieldActorSystem_IsDrawInited(system)) {
         while (NextActor(system, &actor, &index) == TRUE) {
             RemoveActorTCB(actor);
-            FldAct_InvokeSuspendCallback(actor);
+            FieldActor_InvokeSuspendCallback(actor);
             SetActorMovementFlag(actor, 5);
         }
     }
 }
 
-void FldActSys_WakeUpAllActors(MMSys *system) {
+void FieldActorSystem_WakeUpAllActors(MMSys *system) {
     u16 moveCode;
     u32 index = 0;
     FieldActor *actor;
 
     while (NextActor(system, &actor, &index) == TRUE) {
         moveCode = GetActorMoveCode(actor);
-        FldAct_SetupMoveCode(system, actor);
+        FieldActor_SetupMoveCode(system, actor);
         if (!CheckActorFlag(actor, 2)) {
-            FldAct_InitMoveProc(system, actor);
+            FieldActor_InitMoveProc(system, actor);
         }
         if (moveCode != MOVE_CODE_HIDE_LEAVES && CheckActorMovementFlag(actor, 1)) {
-            FldAct_CallMoveReturnProc(actor);
+            FieldActor_CallMoveReturnProc(actor);
             ClearActorMovementFlag(actor, 1);
         }
-        if (!FldAct_IsDrawCreated(actor)) {
-            FldAct_CreateDraw(actor);
+        if (!FieldActor_IsDrawCreated(actor)) {
+            FieldActor_CreateDraw(actor);
         }
         if (CheckActorMovementFlag(actor, 4)) {
-            FldAct_InvokeWakeUpCallback(actor);
+            FieldActor_InvokeWakeUpCallback(actor);
             ClearActorMovementFlag(actor, 4);
         }
-        FldAct_ClearEffectFlags(actor);
+        FieldActor_ClearEffectFlags(actor);
         if (moveCode == MOVE_CODE_HIDE_LEAVES && CheckActorMovementFlag(actor, 1)) {
-            FldAct_CallMoveReturnProc(actor);
+            FieldActor_CallMoveReturnProc(actor);
             ClearActorMovementFlag(actor, 1);
         }
     }
 }
 
-static void FldAct_Update(FieldActor *actor) {
-    FldAct_UpdateMoveProc(actor);
+static void FieldActor_Update(FieldActor *actor) {
+    FieldActor_UpdateMoveProc(actor);
     if (FldAct_IsInUse(actor) == TRUE) {
-        FldAct_UpdateDraw(actor);
+        FieldActor_UpdateDraw(actor);
     }
 }
 
-static void FldAct_UpdateTask(TCB *tcb, void *data) {
-    FldAct_Update(data);
+static void FieldActor_UpdateTask(TCB *tcb, void *data) {
+    FieldActor_Update(data);
 }
 
-static void FldAct_UpdateDraw(FieldActor *actor) {
-    if (FldActSys_IsDrawInited(GetActorMModelSystem(actor)) == TRUE) {
-        FieldAcmdTCB_DrawIfInitialized(actor);
+static void FieldActor_UpdateDraw(FieldActor *actor) {
+    if (FieldActorSystem_IsDrawInited(GetActorMModelSystem(actor)) == TRUE) {
+        FieldActionCommandTCB_DrawIfInitialized(actor);
     }
 }
 
@@ -576,15 +577,15 @@ BOOL IsAllActorAcmdFinished(FieldActor *actor) {
 }
 
 void FldAct_SetAcmd(FieldActor *actor, u16 acmd) {
-    SetNextActorAcmd(actor, acmd);
-    FldAct_SetAcmdState(actor, 0);
+    SetNextActorActionCommand(actor, acmd);
+    FieldActor_SetActionCommandState(actor, 0);
     SetActorMovementFlag(actor, 0x200);
     ClearActorMovementFlag(actor, 0x400);
 }
 
-void FldAct_SetLocalAcmd(FieldActor *actor, u16 acmd) {
-    SetNextActorAcmd(actor, acmd);
-    FldAct_SetAcmdState(actor, 0);
+void FieldActor_SetLocalActionCommand(FieldActor *actor, u16 acmd) {
+    SetNextActorActionCommand(actor, acmd);
+    FieldActor_SetActionCommandState(actor, 0);
     ClearActorMovementFlag(actor, 0x400);
 }
 
@@ -609,21 +610,21 @@ BOOL FldAct_EndAcmd(FieldActor *actor) {
     return TRUE;
 }
 
-void FldAct_FreeAcmd(FieldActor *actor) {
+void FieldActor_FreeActionCommand(FieldActor *actor) {
     ClearActorMovementFlag(actor, 0x600);
-    SetNextActorAcmd(actor, 0xff);
-    FldAct_SetAcmdState(actor, 0);
+    SetNextActorActionCommand(actor, 0xff);
+    FieldActor_SetActionCommandState(actor, 0);
 }
 
-u32 CheckMMSysFlag(MMSys *system, u32 flag) {
+u32 CheckMMSystemFlag(MMSys *system, u32 flag) {
     return system->flags & flag;
 }
 
-static void FldActSys_SetFlag(MMSys *system, u32 flag) {
+static void FieldActorSystem_SetFlag(MMSys *system, u32 flag) {
     system->flags |= flag;
 }
 
-static void ClearMMSysFlag(MMSys *system, u32 flag) {
+static void ClearMMSystemFlag(MMSys *system, u32 flag) {
     system->flags &= ~flag;
 }
 
@@ -631,70 +632,70 @@ u16 GetActorLimit(const MMSys *system) {
     return system->actorCapacity;
 }
 
-u16 FldActSys_GetTaskPriority(MMSys *system) {
+u16 FieldActorSystem_GetTaskPriority(MMSys *system) {
     return system->taskPriority;
 }
 
-HeapID FldActSys_GetFieldHeapID(MMSys *system) {
+HeapID FieldActorSystem_GetFieldHeapID(MMSys *system) {
     return system->fieldHeapId;
 }
 
-static void IncrementMMSysActorCount(MMSys *system) {
+static void IncrementMMSystemActorCount(MMSys *system) {
     system->actorCount++;
 }
 
-static void FldActSys_DecrementActorCount(MMSys *system) {
+static void FieldActorSystem_DecrementActorCount(MMSys *system) {
     system->actorCount--;
 }
 
-TCBManager *GetMMSysTCBMgr(MMSys *system) {
+TCBManager *GetMMSystemTCBManager(MMSys *system) {
     return system->tcbMgr;
 }
 
-ArcTool *GetMMSysDataArcHandle(MMSys *system) {
+ArcTool *GetMMSystemDataArcHandle(MMSys *system) {
     return system->dataArc;
 }
 
-void FldActSys_BindFieldBillboardActor(MMSys *system, FieldBillboardActor *fieldBillboardActor) {
+void FieldActorSystem_BindFieldBillboardActor(MMSys *system, FieldBillboardActor *fieldBillboardActor) {
     system->fieldBillboardActor = fieldBillboardActor;
 }
 
-FieldBillboardActor *FldActSys_GetFieldBillboardActor(MMSys *system) {
+FieldBillboardActor *FieldActorSystem_GetFieldBillboardActor(MMSys *system) {
     return system->fieldBillboardActor;
 }
 
-void FldActSys_BindActorG3DSystem(MMSys *system, ActorG3DSystem *actorG3DSystem) {
+void FieldActorSystem_BindActorG3DSystem(MMSys *system, ActorG3DSystem *actorG3DSystem) {
     system->actorG3DSystem = actorG3DSystem;
 }
 
-ActorG3DSystem *FldActSys_GetActorG3DSystem(MMSys *system) {
+ActorG3DSystem *FieldActorSystem_GetActorG3DSystem(MMSys *system) {
     return system->actorG3DSystem;
 }
 
-FieldG3DMapper *GetMMSysG3DMapper(MMSys *system) {
+FieldG3DMapper *GetMMSystemG3DMapper(MMSys *system) {
     return system->g3dMapper;
 }
 
-NoGridMapper *FldActSys_GetNoGridMapper(MMSys *system) {
+NoGridMapper *FieldActorSystem_GetNoGridMapper(MMSys *system) {
     return system->noGridMapper;
 }
 
-Field *GetMMSysField(MMSys *mmSys) {
-    return mmSys->field;
+Field *GetMMSystemField(MMSys *mmSystem) {
+    return mmSystem->field;
 }
 
-u16 FldActSys_GetCameraAngle(MMSys *system) {
+u16 FieldActorSystem_GetCameraAngle(MMSys *system) {
     if (system->cameraAngle != NULL) {
         return *system->cameraAngle;
     }
     return 0;
 }
 
-u32 FldActSys_GetReflectLights(MMSys *system) {
+u32 FieldActorSystem_GetReflectLights(MMSys *system) {
     return system->reflectLights;
 }
 
-void FldActSys_SetReflectLights(MMSys *system, u32 value) {
+void FieldActorSystem_SetReflectLights(MMSys *system, u32 value) {
     system->reflectLights = value;
 }
 
@@ -742,7 +743,7 @@ u16 GetActorZoneID(FieldActor *actor) {
     return actor->zoneId;
 }
 
-static void FldAct_SetObjCode(FieldActor *actor, u16 objCode) {
+static void FieldActor_SetObjCode(FieldActor *actor, u16 objCode) {
     actor->modelId = objCode;
 }
 
@@ -778,29 +779,29 @@ void SetActorSCRID(FieldActor *actor, u16 scriptId) {
     actor->scrId = scriptId;
 }
 
-u16 FldAct_GetSCRID(FieldActor *actor) {
+u16 FieldActor_GetSCRID(FieldActor *actor) {
     return actor->scrId;
 }
 
 static BOOL GetActorSCRIDIsMinusOne(FieldActor *actor) {
-    if (FldAct_GetSCRID(actor) == 0xffff) {
+    if (FieldActor_GetSCRID(actor) == 0xffff) {
         return TRUE;
     }
     return FALSE;
 }
 
-u32 GetDefaultActorDir(FieldActor *actor) {
+u32 GetDefaultActorDirection(FieldActor *actor) {
     return actor->defaultDir;
 }
 
-void SetActorFaceDir(FieldActor *actor, u16 dir) {
-    actor->lastFaceDir = actor->faceDir;
+void SetActorFaceDirection(FieldActor *actor, u16 dir) {
+    actor->lastFaceDirection = actor->faceDir;
     actor->faceDir = dir;
 }
 
-void CheckSetActorFaceDir(FieldActor *actor, u16 dir) {
+void CheckSetActorFaceDirection(FieldActor *actor, u16 dir) {
     if (!CheckActorFlag(actor, ACTOR_FLAG_FACE_DIR_LOCK)) {
-        actor->lastFaceDir = actor->faceDir;
+        actor->lastFaceDirection = actor->faceDir;
         actor->faceDir = dir;
     }
 }
@@ -809,22 +810,22 @@ u16 GetActorFaceDir(FieldActor *actor) {
     return actor->faceDir;
 }
 
-u16 GetActorLastFaceDir(FieldActor *actor) {
-    return actor->lastFaceDir;
+u16 GetActorLastFaceDirection(FieldActor *actor) {
+    return actor->lastFaceDirection;
 }
 
-void SetActorMotionDir(FieldActor *actor, u16 dir) {
-    actor->lastMotionDir = actor->motionDir;
+void SetActorMotionDirection(FieldActor *actor, u16 dir) {
+    actor->lastMotionDirection = actor->motionDir;
     actor->motionDir = dir;
 }
 
-u16 GetActorMotionDir(FieldActor *actor) {
+u16 GetActorMotionDirection(FieldActor *actor) {
     return actor->motionDir;
 }
 
 void ChangeActorDirection(FieldActor *actor, u16 dir) {
-    CheckSetActorFaceDir(actor, dir);
-    SetActorMotionDir(actor, dir);
+    CheckSetActorFaceDirection(actor, dir);
+    SetActorMotionDirection(actor, dir);
 }
 
 void SetActorUserParam(FieldActor *actor, u16 value, u32 index) {
@@ -869,11 +870,11 @@ s16 GetActorWalkAreaH(FieldActor *actor) {
     return actor->areaH;
 }
 
-void FldAct_SetDrawStatus(FieldActor *actor, u32 value) {
+void FieldActor_SetDrawStatus(FieldActor *actor, u32 value) {
     actor->drawStatus = value;
 }
 
-u16 FldAct_GetDrawStatus(FieldActor *actor) {
+u16 FieldActor_GetDrawStatus(FieldActor *actor) {
     return actor->drawStatus;
 }
 
@@ -882,116 +883,116 @@ MMSys *GetActorMModelSystem(FieldActor *actor) {
 }
 
 void *ClearActorPositionBlock(FieldActor *actor, u32 size) {
-    void *block = GetNPCRailPosPtrAddr(actor);
+    void *block = GetNPCRailPositionPtrAddr(actor);
 
     MI_CpuFill8(block, 0, size);
     return block;
 }
 
-void *GetNPCRailPosPtrAddr(FieldActor *actor) {
+void *GetNPCRailPositionPtrAddr(FieldActor *actor) {
     return &actor->defaultRailPos;
 }
 
-void *FldAct_InitMoveSubProcWork(FieldActor *actor, u32 size) {
-    void *block = FldAct_GetMoveSubProcWork(actor);
+void *FieldActor_InitMoveSubProcWork(FieldActor *actor, u32 size) {
+    void *block = FieldActor_GetMoveSubProcWork(actor);
 
     MI_CpuFill8(block, 0, size);
     return block;
 }
 
-void *FldAct_GetMoveSubProcWork(FieldActor *actor) {
+void *FieldActor_GetMoveSubProcWork(FieldActor *actor) {
     return actor->moveSubProcWork;
 }
 
-void *FldAct_InitMoveCmdWork(FieldActor *actor, u32 size) {
-    void *block = FldAct_GetMoveCmdWork(actor);
+void *FieldActor_InitMoveCommandWork(FieldActor *actor, u32 size) {
+    void *block = FieldActor_GetMoveCommandWork(actor);
 
     MI_CpuFill8(block, 0, size);
     return block;
 }
 
-void *FldAct_GetMoveCmdWork(FieldActor *actor) {
-    return actor->moveCmdWork;
+void *FieldActor_GetMoveCommandWork(FieldActor *actor) {
+    return actor->moveCommandWork;
 }
 
-void *FldAct_ResetBillboardActorWork(FieldActor *actor, u32 size) {
-    void *work = FldAct_GetBillboardActorWorkPtr(actor);
+void *FieldActor_ResetBillboardActorWork(FieldActor *actor, u32 size) {
+    void *work = FieldActor_GetBillboardActorWorkPtr(actor);
 
     MI_CpuFill8(work, 0, size);
     return work;
 }
 
-void *FldAct_GetBillboardActorWorkPtr(FieldActor *actor) {
+void *FieldActor_GetBillboardActorWorkPtr(FieldActor *actor) {
     return actor->billboardActorWork;
 }
 
-void FldAct_CallMoveInitProc(FieldActor *actor) {
+void FieldActor_CallMoveInitProc(FieldActor *actor) {
     if (actor->moveCodeVTable->init != NULL) {
         actor->moveCodeVTable->init(actor);
     }
 }
 
-void FldAct_CallMoveProc(FieldActor *actor) {
+void FieldActor_CallMoveProc(FieldActor *actor) {
     if (actor->moveCodeVTable->move != NULL) {
         actor->moveCodeVTable->move(actor);
     }
 }
 
-static void FldAct_CallMoveReturnProc(FieldActor *actor) {
+static void FieldActor_CallMoveReturnProc(FieldActor *actor) {
     if (actor->moveCodeVTable->returnProc != NULL) {
         actor->moveCodeVTable->returnProc(actor);
     }
 }
 
-static void FldAct_InvokeOnCreateCallback(FieldActor *actor) {
+static void FieldActor_InvokeOnCreateCallback(FieldActor *actor) {
     if (actor->sceneNodeVTable->onCreate != NULL) {
         actor->sceneNodeVTable->onCreate(actor);
     }
 }
 
-void FldAct_InvokeUpdateCallback(FieldActor *actor) {
+void FieldActor_InvokeUpdateCallback(FieldActor *actor) {
     if (actor->sceneNodeVTable->update != NULL) {
         actor->sceneNodeVTable->update(actor);
     }
 }
 
-static void FldAct_InvokeSuspendCallback(FieldActor *actor) {
+static void FieldActor_InvokeSuspendCallback(FieldActor *actor) {
     if (actor->sceneNodeVTable->suspend != NULL) {
         actor->sceneNodeVTable->suspend(actor);
     }
 }
 
-static void FldAct_InvokeWakeUpCallback(FieldActor *actor) {
+static void FieldActor_InvokeWakeUpCallback(FieldActor *actor) {
     if (actor->sceneNodeVTable->wakeUp != NULL) {
         actor->sceneNodeVTable->wakeUp(actor);
     }
 }
 
-u32 FldAct_GetBillboardActorIdx(FieldActor *actor, u32 param) {
+u32 FieldActor_GetBillboardActorIdx(FieldActor *actor, u32 param) {
     if (actor->sceneNodeVTable->getBillboardActorIdx != NULL) {
         return actor->sceneNodeVTable->getBillboardActorIdx(actor, param);
     }
     return 0;
 }
 
-void SetNextActorAcmd(FieldActor *actor, u16 acmd) {
-    actor->nextAcmd = acmd;
+void SetNextActorActionCommand(FieldActor *actor, u16 acmd) {
+    actor->nextActionCommand = acmd;
 }
 
-u16 FldAct_GetAcmd(FieldActor *actor) {
-    return actor->nextAcmd;
+u16 FieldActor_GetActionCommand(FieldActor *actor) {
+    return actor->nextActionCommand;
 }
 
-void FldAct_SetAcmdState(FieldActor *actor, u16 state) {
-    actor->acmdState = state;
+void FieldActor_SetActionCommandState(FieldActor *actor, u16 state) {
+    actor->actionCommandState = state;
 }
 
-void FieldActor_NextAcmdState(FieldActor *actor) {
-    actor->acmdState++;
+void FieldActor_NextActionCommandState(FieldActor *actor) {
+    actor->actionCommandState++;
 }
 
-u16 FldAct_GetAcmdState(FieldActor *actor) {
-    return actor->acmdState;
+u16 FieldActor_GetActionCommandState(FieldActor *actor) {
+    return actor->actionCommandState;
 }
 
 void SetCachedTileUnderActor(FieldActor *actor, u32 tileType) {
@@ -1010,53 +1011,53 @@ u32 GetCachedOrigYTileUnderActor(FieldActor *actor) {
     return actor->currentTileUnderOrigY;
 }
 
-s16 GetActorDefaultGPosX(FieldActor *actor) {
+s16 GetActorDefaultGPositionX(FieldActor *actor) {
     return actor->defaultGPos.x;
 }
 
-static void SetActorDefaultGPosX(FieldActor *actor, s16 x) {
+static void SetActorDefaultGPositionX(FieldActor *actor, s16 x) {
     actor->defaultGPos.x = x;
 }
 
-static void SetActorDefaultGPosY(FieldActor *actor, s16 y) {
+static void SetActorDefaultGPositionY(FieldActor *actor, s16 y) {
     actor->defaultGPos.y = y;
 }
 
-s16 GetActorDefaultGPosZ(FieldActor *actor) {
+s16 GetActorDefaultGPositionZ(FieldActor *actor) {
     return actor->defaultGPos.z;
 }
 
-static void SetActorDefaultGPosZ(FieldActor *actor, s16 z) {
+static void SetActorDefaultGPositionZ(FieldActor *actor, s16 z) {
     actor->defaultGPos.z = z;
 }
 
-void GetActorInitGPos(FieldActor *actor, GridPos *pos) {
+void GetActorInitGPosition(FieldActor *actor, GridPos *pos) {
     pos->x = actor->initGPos.x;
     pos->y = actor->initGPos.y;
     pos->z = actor->initGPos.z;
 }
 
-s16 FldAct_GetInitGPosX(FieldActor *actor) {
+s16 FieldActor_GetInitGPositionX(FieldActor *actor) {
     return actor->initGPos.x;
 }
 
-void SetActorInitialGPosX(FieldActor *actor, s16 x) {
+void SetActorInitialGPositionX(FieldActor *actor, s16 x) {
     actor->initGPos.x = x;
 }
 
-s16 FldAct_GetInitGPosY(FieldActor *actor) {
+s16 FieldActor_GetInitGPositionY(FieldActor *actor) {
     return actor->initGPos.y;
 }
 
-void SetActorInitialGPosY(FieldActor *actor, s16 y) {
+void SetActorInitialGPositionY(FieldActor *actor, s16 y) {
     actor->initGPos.y = y;
 }
 
-s16 FldAct_GetInitGPosZ(FieldActor *actor) {
+s16 FieldActor_GetInitGPositionZ(FieldActor *actor) {
     return actor->initGPos.z;
 }
 
-void SetActorInitialGPosZ(FieldActor *actor, s16 z) {
+void SetActorInitialGPositionZ(FieldActor *actor, s16 z) {
     actor->initGPos.z = z;
 }
 
@@ -1070,23 +1071,23 @@ s16 GetGPosX(FieldActor *actor) {
     return actor->gPos.x;
 }
 
-void SetActorGPosX(FieldActor *actor, s16 x) {
+void SetActorGPositionX(FieldActor *actor, s16 x) {
     actor->gPos.x = x;
 }
 
-void adjustXPos(FieldActor *actor, s16 dx) {
+void adjustXPosition(FieldActor *actor, s16 dx) {
     actor->gPos.x += dx;
 }
 
-s16 FldAct_GetGPosY(FieldActor *actor) {
+s16 FieldActor_GetGPositionY(FieldActor *actor) {
     return actor->gPos.y;
 }
 
-void SetActorGPosY(FieldActor *actor, s16 y) {
+void SetActorGPositionY(FieldActor *actor, s16 y) {
     actor->gPos.y = y;
 }
 
-void adjustZPos(FieldActor *actor, s16 dy) {
+void adjustZPosition(FieldActor *actor, s16 dy) {
     actor->gPos.y += dy;
 }
 
@@ -1094,15 +1095,15 @@ s16 GetGPosZ(FieldActor *actor) {
     return actor->gPos.z;
 }
 
-void SetActorGPosZ(FieldActor *actor, s16 z) {
+void SetActorGPositionZ(FieldActor *actor, s16 z) {
     actor->gPos.z = z;
 }
 
-void adjustYPos(FieldActor *actor, s16 dz) {
+void adjustYPosition(FieldActor *actor, s16 dz) {
     actor->gPos.z += dz;
 }
 
-VecFx32 *GetMModelWPosPtr(FieldActor *actor) {
+VecFx32 *GetMModelWPositionPtr(FieldActor *actor) {
     return &actor->wPos;
 }
 
@@ -1110,40 +1111,40 @@ void CopyActorWPos(FieldActor *actor, VecFx32 *dest) {
     *dest = actor->wPos;
 }
 
-void SetActorWPosValue(FieldActor *actor, const VecFx32 *pos) {
+void SetActorWPositionValue(FieldActor *actor, const VecFx32 *pos) {
     actor->wPos = *pos;
 }
 
-fx32 GetActorPosY(FieldActor *actor) {
+fx32 GetActorPositionY(FieldActor *actor) {
     return actor->wPos.y;
 }
 
-void CopyActorWPosOffset(FieldActor *actor, VecFx32 *dest) {
-    *dest = actor->wPosOffset;
+void CopyActorWPositionOffset(FieldActor *actor, VecFx32 *dest) {
+    *dest = actor->wPositionOffset;
 }
 
-void SetActorWPosOffset(FieldActor *actor, const VecFx32 *offset) {
-    actor->wPosOffset = *offset;
+void SetActorWPositionOffset(FieldActor *actor, const VecFx32 *offset) {
+    actor->wPositionOffset = *offset;
 }
 
-void FldAct_GetOuterDrawOffset(FieldActor *actor, VecFx32 *dest) {
+void FieldActor_GetOuterDrawOffset(FieldActor *actor, VecFx32 *dest) {
     *dest = actor->outerDrawOffset;
 }
 
-void FldAct_SetOuterDrawOffset(FieldActor *actor, const VecFx32 *value) {
+void FieldActor_SetOuterDrawOffset(FieldActor *actor, const VecFx32 *value) {
     actor->outerDrawOffset = *value;
 }
 
-void FldAct_GetAttrDrawOffset(FieldActor *actor, VecFx32 *dest) {
-    *dest = actor->attrDrawOffset;
+void FieldActor_GetAttributeDrawOffset(FieldActor *actor, VecFx32 *dest) {
+    *dest = actor->attributeDrawOffset;
 }
 
-void FldAct_SetAttrDrawOffset(FieldActor *actor, const VecFx32 *offset) {
-    actor->attrDrawOffset = *offset;
+void FieldActor_SetAttributeDrawOffset(FieldActor *actor, const VecFx32 *offset) {
+    actor->attributeDrawOffset = *offset;
 }
 
-FieldBillboardActor *FldAct_GetFieldBillboardActor(FieldActor *actor) {
-    return FldActSys_GetFieldBillboardActor(GetActorMModelSystem(actor));
+FieldBillboardActor *FieldActor_GetFieldBillboardActor(FieldActor *actor) {
+    return FieldActorSystem_GetFieldBillboardActor(GetActorMModelSystem(actor));
 }
 
 u8 GetActorCollWidth(FieldActor *actor) {
@@ -1154,68 +1155,68 @@ u8 GetActorCollHeight(FieldActor *actor) {
     return actor->collisionHeight;
 }
 
-void CopyActorPosOffset(FieldActor *actor, VecFx32 *offset) {
+void CopyActorPositionOffset(FieldActor *actor, VecFx32 *offset) {
     offset->x = actor->modelPosOffsetX * FX32_ONE;
     offset->y = actor->modelPosOffsetY * FX32_ONE;
     offset->z = actor->modelPosOffsetZ * FX32_ONE;
 }
 
-static BOOL FldActSys_IsDrawInited(MMSys *system) {
+static BOOL FieldActorSystem_IsDrawInited(MMSys *system) {
     BOOL result = TRUE;
 
-    if (!CheckMMSysFlag(system, 1)) {
+    if (!CheckMMSystemFlag(system, 1)) {
         result = FALSE;
     }
     return result;
 }
 
-void FldActSys_SetDrawInited(MMSys *system, BOOL flag) {
+void FieldActorSystem_SetDrawInited(MMSys *system, BOOL flag) {
     if (flag == TRUE) {
-        FldActSys_SetFlag(system, 1);
+        FieldActorSystem_SetFlag(system, 1);
     } else {
-        ClearMMSysFlag(system, 1);
+        ClearMMSystemFlag(system, 1);
     }
 }
 
-void FldActSys_SetShadowsEnabled(MMSys *system, BOOL flag) {
+void FieldActorSystem_SetShadowsEnabled(MMSys *system, BOOL flag) {
     if (flag == FALSE) {
-        FldActSys_SetFlag(system, 8);
+        FieldActorSystem_SetFlag(system, 8);
     } else {
-        ClearMMSysFlag(system, 8);
+        ClearMMSystemFlag(system, 8);
     }
 }
 
-BOOL FldActSys_AreShadowsEnabled(MMSys *system) {
-    if (!CheckMMSysFlag(system, 8)) {
+BOOL FieldActorSystem_AreShadowsEnabled(MMSys *system) {
+    if (!CheckMMSystemFlag(system, 8)) {
         return TRUE;
     }
     return FALSE;
 }
 
-void DisableAllActorsMovement(MMSys *mmSys) {
+void DisableAllActorsMovement(MMSys *mmSystem) {
     u32 index = 0;
     FieldActor *actor;
 
-    while (NextActor(mmSys, &actor, &index) == TRUE) {
+    while (NextActor(mmSystem, &actor, &index) == TRUE) {
         if (!isBit19Set(actor)) {
             DisableActorMovement(actor);
         }
     }
-    FldActSys_SetFlag(mmSys, 0x20);
+    FieldActorSystem_SetFlag(mmSystem, 0x20);
 }
 
-void EnableAllActorsMovement(MMSys *mmSys) {
+void EnableAllActorsMovement(MMSys *mmSystem) {
     u32 index = 0;
     FieldActor *actor;
 
-    while (NextActor(mmSys, &actor, &index) == TRUE) {
+    while (NextActor(mmSystem, &actor, &index) == TRUE) {
         EnableActorMovement(actor);
     }
-    ClearMMSysFlag(mmSys, 0x20);
+    ClearMMSystemFlag(mmSystem, 0x20);
 }
 
-u32 CheckActorMMSysFlag(FieldActor *actor, u32 flag) {
-    return CheckMMSysFlag(GetActorMModelSystem(actor), flag);
+u32 CheckActorMMSystemFlag(FieldActor *actor, u32 flag) {
+    return CheckMMSystemFlag(GetActorMModelSystem(actor), flag);
 }
 
 BOOL FldAct_IsInUse(FieldActor *actor) {
@@ -1227,11 +1228,11 @@ BOOL FldAct_IsInUse(FieldActor *actor) {
     return result;
 }
 
-void FldAct_SetMoving(FieldActor *actor) {
+void FieldActor_SetMoving(FieldActor *actor) {
     SetActorMovementFlag(actor, 0x10);
 }
 
-void FldAct_ClearMoving(FieldActor *actor) {
+void FieldActor_ClearMoving(FieldActor *actor) {
     ClearActorMovementFlag(actor, 0x10);
 }
 
@@ -1242,23 +1243,23 @@ BOOL IsActorFlag16(FieldActor *actor) {
     return FALSE;
 }
 
-void FldAct_SetMoveStart(FieldActor *actor) {
+void FieldActor_SetMoveStart(FieldActor *actor) {
     SetActorMovementFlag(actor, 0x20);
 }
 
-void FldAct_ClearMoveEnd(FieldActor *actor) {
+void FieldActor_ClearMoveEnd(FieldActor *actor) {
     ClearActorMovementFlag(actor, 0x40);
 }
 
-static void FldAct_SetDrawCreated(FieldActor *actor) {
+static void FieldActor_SetDrawCreated(FieldActor *actor) {
     SetActorMovementFlag(actor, 2);
 }
 
-static void FldAct_ClearDrawCreated(FieldActor *actor) {
+static void FieldActor_ClearDrawCreated(FieldActor *actor) {
     ClearActorMovementFlag(actor, 2);
 }
 
-BOOL FldAct_IsDrawCreated(FieldActor *actor) {
+BOOL FieldActor_IsDrawCreated(FieldActor *actor) {
     if (CheckActorMovementFlag(actor, 2)) {
         return TRUE;
     }
@@ -1341,17 +1342,17 @@ BOOL IsActorMovementDisabled(FieldActor *actor) {
     return FALSE;
 }
 
-BOOL FldAct_IsDrawReady(FieldActor *actor) {
-    if (!FldActSys_IsDrawInited(GetActorMModelSystem(actor))) {
+BOOL FieldActor_IsDrawReady(FieldActor *actor) {
+    if (!FieldActorSystem_IsDrawInited(GetActorMModelSystem(actor))) {
         return FALSE;
     }
-    if (FldAct_IsDrawCreated(actor)) {
+    if (FieldActor_IsDrawCreated(actor)) {
         return TRUE;
     }
     return FALSE;
 }
 
-void FldAct_SetHeightCalcDisabled(FieldActor *actor, BOOL disabled) {
+void FieldActor_SetHeightCalculationDisabled(FieldActor *actor, BOOL disabled) {
     if (disabled == TRUE) {
         SetActorFlag(actor, 0x200);
     } else {
@@ -1359,7 +1360,7 @@ void FldAct_SetHeightCalcDisabled(FieldActor *actor, BOOL disabled) {
     }
 }
 
-BOOL FldAct_IsHeightCalcDisabled(FieldActor *actor) {
+BOOL FieldActor_IsHeightCalculationDisabled(FieldActor *actor) {
     if (CheckActorFlag(actor, 0x200)) {
         return TRUE;
     }
@@ -1389,7 +1390,7 @@ static BOOL checkBit11Set(FieldActor *actor) {
     return FALSE;
 }
 
-void FldAct_SetSplashed(FieldActor *actor, BOOL value) {
+void FieldActor_SetSplashed(FieldActor *actor, BOOL value) {
     if (value == TRUE) {
         SetActorMovementFlag(actor, 0x40000);
     } else {
@@ -1397,21 +1398,21 @@ void FldAct_SetSplashed(FieldActor *actor, BOOL value) {
     }
 }
 
-BOOL FldAct_IsSplashed(FieldActor *actor) {
+BOOL FieldActor_IsSplashed(FieldActor *actor) {
     if (CheckActorMovementFlag(actor, 0x40000)) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL FldAct_CheckStatusBitAttrOffsetOff(FieldActor *actor) {
+BOOL FieldActor_CheckStatusBitAttributeOffsetOff(FieldActor *actor) {
     if (CheckActorFlag(actor, 0x1000)) {
         return TRUE;
     }
     return FALSE;
 }
 
-void FldAct_SetReflectingFlag(FieldActor *actor, BOOL value) {
+void FieldActor_SetReflectingFlag(FieldActor *actor, BOOL value) {
     if (value == TRUE) {
         SetActorMovementFlag(actor, 0x20000);
     } else {
@@ -1419,21 +1420,21 @@ void FldAct_SetReflectingFlag(FieldActor *actor, BOOL value) {
     }
 }
 
-BOOL FldAct_CheckReflectingFlag(FieldActor *actor) {
+BOOL FieldActor_CheckReflectingFlag(FieldActor *actor) {
     if (CheckActorMovementFlag(actor, 0x20000)) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL FldAct_CheckAcmdSet(FieldActor *actor) {
+BOOL FieldActor_CheckActionCommandSet(FieldActor *actor) {
     if (CheckActorMovementFlag(actor, 0x200)) {
         return TRUE;
     }
     return FALSE;
 }
 
-void FldAct_SetIgnoreDisableAll(FieldActor *actor, BOOL value) {
+void FieldActor_SetIgnoreDisableAll(FieldActor *actor, BOOL value) {
     if (value == TRUE) {
         SetActorMovementFlag(actor, 0x80000);
     } else {
@@ -1448,7 +1449,7 @@ static BOOL isBit19Set(FieldActor *actor) {
     return FALSE;
 }
 
-void FldAct_SetMapAttrDisabled(FieldActor *actor, BOOL value) {
+void FieldActor_SetMapAttributeDisabled(FieldActor *actor, BOOL value) {
     if (value == TRUE) {
         SetActorFlag(actor, 0x400);
     } else {
@@ -1456,14 +1457,14 @@ void FldAct_SetMapAttrDisabled(FieldActor *actor, BOOL value) {
     }
 }
 
-BOOL FldAct_IsMapAttrDisabled(FieldActor *actor) {
+BOOL FieldActor_IsMapAttributeDisabled(FieldActor *actor) {
     if (CheckActorFlag(actor, 0x400)) {
         return TRUE;
     }
     return FALSE;
 }
 
-void FldAct_SetMoveBitAttrEffectOff(FieldActor *actor, BOOL value) {
+void FieldActor_SetMoveBitAttributeEffectOff(FieldActor *actor, BOOL value) {
     if (value == TRUE) {
         SetActorMovementFlag(actor, 0x100000);
     } else {
@@ -1471,7 +1472,7 @@ void FldAct_SetMoveBitAttrEffectOff(FieldActor *actor, BOOL value) {
     }
 }
 
-void FldAct_SetLandingDustDisabled(FieldActor *actor, BOOL value) {
+void FieldActor_SetLandingDustDisabled(FieldActor *actor, BOOL value) {
     if (value == TRUE) {
         SetActorMovementFlag(actor, 0x200000);
     } else {
@@ -1479,28 +1480,28 @@ void FldAct_SetLandingDustDisabled(FieldActor *actor, BOOL value) {
     }
 }
 
-BOOL FldAct_IsLandingDustDisabled(FieldActor *actor) {
+BOOL FieldActor_IsLandingDustDisabled(FieldActor *actor) {
     if (CheckActorMovementFlag(actor, 0x200000)) {
         return TRUE;
     }
     return FALSE;
 }
 
-void FldAct_SetShadowGroup(FieldActor *actor, u32 group) {
-    if (FldAct_IsForceOffShadow(actor)) {
+void FieldActor_SetShadowGroup(FieldActor *actor, u32 group) {
+    if (FieldActor_IsForceOffShadow(actor)) {
         group = 0;
     }
     actor->shadowGroup = group;
 }
 
-u8 FldAct_GetShadowGroup(FieldActor *actor) {
-    if (FldAct_IsForceOffShadow(actor)) {
+u8 FieldActor_GetShadowGroup(FieldActor *actor) {
+    if (FieldActor_IsForceOffShadow(actor)) {
         return 0;
     }
     return actor->shadowGroup;
 }
 
-void FldAct_SetForceOffShadow(FieldActor *actor, BOOL value) {
+void FieldActor_SetForceOffShadow(FieldActor *actor, BOOL value) {
     if (value == TRUE) {
         SetActorFlag(actor, 0x10000);
     } else {
@@ -1508,19 +1509,19 @@ void FldAct_SetForceOffShadow(FieldActor *actor, BOOL value) {
     }
 }
 
-static BOOL FldAct_IsForceOffShadow(FieldActor *actor) {
+static BOOL FieldActor_IsForceOffShadow(FieldActor *actor) {
     if (CheckActorFlag(actor, 0x10000)) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL NextActor(const MMSys *mmSys, FieldActor **actor, u32 *index) {
-    u32 limit = GetActorLimit(mmSys);
+BOOL NextActor(const MMSys *mmSystem, FieldActor **actor, u32 *index) {
+    u32 limit = GetActorLimit(mmSystem);
     FieldActor *candidate;
 
     if (*index < limit) {
-        candidate = &mmSys->actorHeap[*index];
+        candidate = &mmSystem->actorHeap[*index];
         do {
             (*index)++;
             if (CheckActorFlag(candidate, 1)) {
@@ -1533,13 +1534,13 @@ BOOL NextActor(const MMSys *mmSys, FieldActor **actor, u32 *index) {
     return FALSE;
 }
 
-static s32 GetAllActorsOverGPos(MMSys *system, s16 x, s16 z, BOOL checkInit, FieldActorList *list) {
+static s32 GetAllActorsOverGPosition(MMSys *system, s16 x, s16 z, BOOL checkInit, FieldActorList *list) {
     u32 index = 0;
     FieldActor *actor;
 
     MI_CpuFill8(list, 0, sizeof(FieldActorList));
     while (NextActor(system, &actor, &index) == TRUE) {
-        if (CheckActorVolumeOverGPos(actor, x, z, checkInit) == TRUE) {
+        if (CheckActorVolumeOverGPosition(actor, x, z, checkInit) == TRUE) {
             list->actors[list->count++] = actor;
             if (list->count >= 16) {
                 break;
@@ -1552,7 +1553,7 @@ static s32 GetAllActorsOverGPos(MMSys *system, s16 x, s16 z, BOOL checkInit, Fie
 FieldActor *GetFirstActorOnGPos(MMSys *system, s16 x, s16 z, BOOL checkInit) {
     FieldActorList list;
 
-    if (GetAllActorsOverGPos(system, x, z, checkInit, &list)) {
+    if (GetAllActorsOverGPosition(system, x, z, checkInit, &list)) {
         return list.actors[0];
     }
     return NULL;
@@ -1567,7 +1568,7 @@ FieldActor *FindActorByGPos_(MMSys *system, s16 x, s16 z, fx32 y, fx32 maxHeight
     u32 i;
     fx32 diff;
     FieldActorList list;
-    u32 count = GetAllActorsOverGPos(system, x, z, checkInit, &list);
+    u32 count = GetAllActorsOverGPosition(system, x, z, checkInit, &list);
 
     if (count == 0) {
         return NULL;
@@ -1576,7 +1577,7 @@ FieldActor *FindActorByGPos_(MMSys *system, s16 x, s16 z, fx32 y, fx32 maxHeight
         if (exclude != NULL && list.actors[i] == exclude) {
             continue;
         }
-        diff = GetActorPosY(list.actors[i]) - y;
+        diff = GetActorPositionY(list.actors[i]) - y;
         if (diff < 0) {
             diff = FX_MUL(diff, -FX32_ONE);
         }
@@ -1587,11 +1588,11 @@ FieldActor *FindActorByGPos_(MMSys *system, s16 x, s16 z, fx32 y, fx32 maxHeight
     return NULL;
 }
 
-FieldActor *FindActorByMoveCode(MMSys *mmSys, u16 code) {
+FieldActor *FindActorByMoveCode(MMSys *mmSystem, u16 code) {
     u32 index = 0;
     FieldActor *actor;
 
-    while (NextActor(mmSys, &actor, &index) == TRUE) {
+    while (NextActor(mmSystem, &actor, &index) == TRUE) {
         if (code == GetActorMoveCode(actor)) {
             return actor;
         }
@@ -1599,11 +1600,11 @@ FieldActor *FindActorByMoveCode(MMSys *mmSys, u16 code) {
     return NULL;
 }
 
-FieldActor *FindFieldActor(MMSys *mmSys, u16 id) {
+FieldActor *FindFieldActor(MMSys *mmSystem, u16 id) {
     u32 index = 0;
     FieldActor *actor;
 
-    while (NextActor(mmSys, &actor, &index) == TRUE) {
+    while (NextActor(mmSystem, &actor, &index) == TRUE) {
         if (!checkBit11Set(actor) && id == GetActorUID(actor)) {
             return actor;
         }
@@ -1611,8 +1612,8 @@ FieldActor *FindFieldActor(MMSys *mmSys, u16 id) {
     return NULL;
 }
 
-FieldActor *FindPlayerFieldActor(MMSys *mmSys) {
-    return FindFieldActor(mmSys, ACTOR_UID_PLAYER);
+FieldActor *FindPlayerFieldActor(MMSys *mmSystem) {
+    return FindFieldActor(mmSystem, ACTOR_UID_PLAYER);
 }
 
 static FieldActor *GetPtrToFirstFreeActorSlot(MMSys *system) {
@@ -1634,7 +1635,7 @@ void DeleteAllActors(MMSys *system) {
     u32 i;
     FieldActor *actor;
     u32 limit = GetActorLimit(system);
-    BOOL created = FldActSys_IsDrawInited(system);
+    BOOL created = FieldActorSystem_IsDrawInited(system);
 
     for (i = 0; i < limit; i++) {
         actor = &system->actorHeap[i];
@@ -1654,9 +1655,9 @@ void DeleteAllActors(MMSys *system) {
     }
 }
 
-static void FldAct_AddTask(FieldActor *actor, MMSys *system) {
+static void FieldActor_AddTask(FieldActor *actor, MMSys *system) {
     s32 priorityOffset = 0;
-    u16 priority = FldActSys_GetTaskPriority(system);
+    u16 priority = FieldActorSystem_GetTaskPriority(system);
     u16 moveCode = GetActorMoveCode(actor);
 
     if (moveCode == MOVE_CODE_FOLLOW_PLAYER || moveCode == MOVE_CODE_FOLLOW_PAIRED_TRAINER) {
@@ -1664,10 +1665,11 @@ static void FldAct_AddTask(FieldActor *actor, MMSys *system) {
     } else if (GetActorUID(actor) == ACTOR_UID_PLAYER) {
         priorityOffset--;
     }
-    actor->tcb = GFL_TCBMgrAddTask(GetMMSysTCBMgr(system), FldAct_UpdateTask, actor, priority + priorityOffset);
+    actor->tcb =
+        GFL_TCBMgrAddTask(GetMMSystemTCBManager(system), FieldActor_UpdateTask, actor, priority + priorityOffset);
 }
 
-BOOL FldAct_CheckObjCodeShared(FieldActor *actor, u16 objCode) {
+BOOL FieldActor_CheckObjCodeShared(FieldActor *actor, u16 objCode) {
     u16 otherObjCode;
     u32 index = 0;
     FieldActor *other;
@@ -1684,28 +1686,28 @@ BOOL FldAct_CheckObjCodeShared(FieldActor *actor, u16 objCode) {
     return FALSE;
 }
 
-void SetActorWPosAll(FieldActor *actor, const VecFx32 *pos, u16 dir) {
-    SetActorGPosX(actor, POS_TO_GRID(pos->x));
-    SetActorGPosY(actor, POS_TO_GRID(pos->y));
-    SetActorGPosZ(actor, POS_TO_GRID(pos->z));
-    SetActorWPosValue(actor, pos);
-    SetActorInitialGPosToNowGPos(actor);
-    SetActorFaceDir(actor, dir);
-    FldAct_FreeAcmd(actor);
+void SetActorWPositionAll(FieldActor *actor, const VecFx32 *pos, u16 dir) {
+    SetActorGPositionX(actor, POS_TO_GRID(pos->x));
+    SetActorGPositionY(actor, POS_TO_GRID(pos->y));
+    SetActorGPositionZ(actor, POS_TO_GRID(pos->z));
+    SetActorWPositionValue(actor, pos);
+    SetActorInitialGPositionToNowGPosition(actor);
+    SetActorFaceDirection(actor, dir);
+    FieldActor_FreeActionCommand(actor);
     SetActorMovementFlag(actor, 0x20);
     ClearActorMovementFlag(actor, 0x50);
 }
 
-void SetActorGPos(FieldActor *actor, s16 x, s16 y, s16 z, u16 dir) {
+void SetActorGPosition(FieldActor *actor, s16 x, s16 y, s16 z, u16 dir) {
     VecFx32 pos;
 
     pos.x = (x << 16) + 0x8000;
     pos.y = y << 16;
     pos.z = (z << 16) + 0x8000;
-    SetActorWPosAll(actor, &pos, dir);
+    SetActorWPositionAll(actor, &pos, dir);
 }
 
-void FldAct_Transplant(FieldActor *actor, const ZoneNPC *npc) {
+void FieldActor_Transplant(FieldActor *actor, const ZoneNPC *npc) {
     MMSys *system = GetActorMModelSystem(actor);
 
     if (actor->moveCodeVTable->delete != NULL) {
@@ -1714,7 +1716,7 @@ void FldAct_Transplant(FieldActor *actor, const ZoneNPC *npc) {
     LoadZoneNPCParamsToActor(actor, npc);
     SetupNPCPositionBasic(actor, npc);
     UpdateActorMoveCodeExecutor(actor);
-    FldAct_InitMoveProc(system, actor);
+    FieldActor_InitMoveProc(system, actor);
     SetupActorOnRailIfRail(actor, npc, 0);
 }
 
@@ -1726,53 +1728,53 @@ void ChangeActorMoveCodeSeq(FieldActor *actor, u16 moveCode) {
     }
     SetActorMoveCode(actor, moveCode);
     UpdateActorMoveCodeExecutor(actor);
-    FldAct_InitMoveProc(system, actor);
+    FieldActor_InitMoveProc(system, actor);
 }
 
-static void FldAct_CreateDraw(FieldActor *actor) {
-    if (FldActSys_IsDrawInited(GetActorMModelSystem(actor))) {
+static void FieldActor_CreateDraw(FieldActor *actor) {
+    if (FieldActorSystem_IsDrawInited(GetActorMModelSystem(actor))) {
         if (CheckActorMovementFlag(actor, 0x1000)) {
             CheckRecalcActorY(actor);
         }
-        FldAct_SetDrawStatus(actor, DRAW_STATUS_STOP);
-        if (!FldAct_IsDrawCreated(actor)) {
-            FldAct_LoadVTable(actor);
-            FldAct_InvokeOnCreateCallback(actor);
-            FldAct_SetDrawCreated(actor);
+        FieldActor_SetDrawStatus(actor, DRAW_STATUS_STOP);
+        if (!FieldActor_IsDrawCreated(actor)) {
+            FieldActor_LoadVTable(actor);
+            FieldActor_InvokeOnCreateCallback(actor);
+            FieldActor_SetDrawCreated(actor);
         }
     }
 }
 
-static void FldAct_LoadVTable(FieldActor *actor) {
-    actor->sceneNodeVTable = FldAct_GetMainVTableAddr(GetActorMdlInfo(actor)->sceneNodeType);
+static void FieldActor_LoadVTable(FieldActor *actor) {
+    actor->sceneNodeVTable = FieldActor_GetMainVTableAddr(GetActorMdlInfo(actor)->sceneNodeType);
 }
 
-static void FldAct_ClearEffectFlags(FieldActor *actor) {
+static void FieldActor_ClearEffectFlags(FieldActor *actor) {
     ClearActorMovementFlag(actor, 0x6c000);
 }
 
 void ChangeActorUID(FieldActor *actor, u16 uid) {
     SetFieldActorUID(actor, uid);
-    FldAct_SetMoveStart(actor);
-    FldAct_ClearEffectFlags(actor);
+    FieldActor_SetMoveStart(actor);
+    FieldActor_ClearEffectFlags(actor);
 }
 
-static void FldAct_Reset(FieldActor *actor) {
+static void FieldActor_Reset(FieldActor *actor) {
     MI_CpuFill8(actor, 0, sizeof(FieldActor));
 }
 
-static void FldAct_RefreshTerrainEffects(FieldActor *actor) {
+static void FieldActor_RefreshTerrainEffects(FieldActor *actor) {
     SetActorMovementFlag(actor, 0x20);
-    FldAct_ClearEffectFlags(actor);
+    FieldActor_ClearEffectFlags(actor);
 }
 
-void FldAct_GetIdentity(FieldActor *actor, FieldActorIdentity *identity) {
+void FieldActor_GetIdentity(FieldActor *actor, FieldActorIdentity *identity) {
     identity->uid = GetActorUID(actor);
     identity->objCode = FldAct_GetObjCode(actor);
     identity->zoneId = GetActorZoneID(actor);
 }
 
-BOOL FldAct_CheckIdentity(FieldActor *actor, const FieldActorIdentity *identity) {
+BOOL FieldActor_CheckIdentity(FieldActor *actor, const FieldActorIdentity *identity) {
     if (CheckActorFlag(actor, 1) && identity->uid == GetActorUID(actor) &&
         identity->objCode == FldAct_GetObjCode(actor) && identity->zoneId == GetActorZoneID(actor)) {
         return TRUE;
@@ -1780,15 +1782,15 @@ BOOL FldAct_CheckIdentity(FieldActor *actor, const FieldActorIdentity *identity)
     return FALSE;
 }
 
-void FldAct_UpdateBlInfoForNewObjCode(FieldActor *actor, u16 objCode) {
+void FieldActor_UpdateBlInfoForNewObjCode(FieldActor *actor, u16 objCode) {
     const FieldActorConfig *config;
     MMSys *system = GetActorMModelSystem(actor);
 
-    if (FldActSys_IsDrawInited(system) == TRUE && FldAct_IsDrawCreated(actor) == TRUE &&
+    if (FieldActorSystem_IsDrawInited(system) == TRUE && FieldActor_IsDrawCreated(actor) == TRUE &&
         actor->sceneNodeVTable->onDelete != NULL) {
         actor->sceneNodeVTable->onDelete(actor);
     }
-    FldAct_SetObjCode(actor, objCode);
+    FieldActor_SetObjCode(actor, objCode);
     LoadInfoForNewActorModelID(system, objCode, actor);
     config = &actor->config;
     actor->collisionWidth = config->collWidth;
@@ -1796,24 +1798,24 @@ void FldAct_UpdateBlInfoForNewObjCode(FieldActor *actor, u16 objCode) {
     actor->modelPosOffsetX = config->wPosOffsetX;
     actor->modelPosOffsetY = config->wPosOffsetY;
     actor->modelPosOffsetZ = config->wPosOffsetZ;
-    FldAct_ClearDrawCreated(actor);
-    FldAct_RefreshTerrainEffects(actor);
-    FldAct_CreateDraw(actor);
+    FieldActor_ClearDrawCreated(actor);
+    FieldActor_RefreshTerrainEffects(actor);
+    FieldActor_CreateDraw(actor);
 }
 
-static void FldActSys_InitConfigArc(MMSys *system, HeapID heapId) {
+static void FieldActorSystem_InitConfigArc(MMSys *system, HeapID heapId) {
     system->actorConfigArc = GFL_ArcSysCreateFileHandle(0x2f, heapId);
 }
 
-static void FldActSys_FreeConfigArc(MMSys *system) {
+static void FieldActorSystem_FreeConfigArc(MMSys *system) {
     GFL_ArcToolFree(system->actorConfigArc);
 }
 
-void LoadMModelSystemInfoCache(MMSys *mmSys, s32 index) {
-    GFL_ArcSysRead(mmSys->actorConfigCache, ARCID_FIELD_ACTOR_CONFIG, index);
+void LoadMModelSystemInfoCache(MMSys *mmSystem, s32 index) {
+    GFL_ArcSysRead(mmSystem->actorConfigCache, ARCID_FIELD_ACTOR_CONFIG, index);
 }
 
-void GetMMSysMdlInfoCacheEntry(MMSys *system, u32 index, FieldActorConfig *config) {
+void GetMMSystemMdlInfoCacheEntry(MMSys *system, u32 index, FieldActorConfig *config) {
     u16 *cache = system->actorConfigCache;
     u16 count = cache[0];
 
@@ -1825,7 +1827,7 @@ void GetMMSysMdlInfoCacheEntry(MMSys *system, u32 index, FieldActorConfig *confi
     }
 }
 
-u16 GetMMSysMdlInfoCacheEntryCount(MMSys *system) {
+u16 GetMMSystemMdlInfoCacheEntryCount(MMSys *system) {
     return system->actorConfigCache[0];
 }
 
@@ -1869,11 +1871,11 @@ const FieldActorConfig *GetActorMdlInfo(FieldActor *actor) {
     return &actor->config;
 }
 
-const FieldActorResGroup *GetNPCMdlInfoG2DRscGroup(const FieldActorConfig *config) {
+const FieldActorResourceGroup *GetNPCMdlInfoG2DRscGroup(const FieldActorConfig *config) {
     return &config->rscIndices;
 }
 
-const FieldActorResGroup *GetNPCMdlInfoG3DRscGroup(const FieldActorConfig *config) {
+const FieldActorResourceGroup *GetNPCMdlInfoG3DRscGroup(const FieldActorConfig *config) {
     return &config->rscIndices;
 }
 
@@ -1896,7 +1898,7 @@ static const FieldActorMoveCode *GetMoveCodeExecutorFunction(u16 moveCode) {
     return ACTOR_MOVE_CODE_FUNCTION_TABLES[moveCode];
 }
 
-static const FieldActorSceneNodeVTable *FldAct_GetMainVTableAddr(u8 sceneNodeType) {
+static const FieldActorSceneNodeVTable *FieldActor_GetMainVTableAddr(u8 sceneNodeType) {
     return FIELD_ACTOR_MAIN_VTABLES[sceneNodeType];
 }
 
@@ -1943,12 +1945,12 @@ u32 StrengthRockSave_GetSize(void) {
 }
 
 void StrengthRockSave_Init(StrengthRockSave *save) {
-    MIi_CpuClear16(STRENGTH_ROCK_POS_NONE, save, sizeof(StrengthRockSave));
+    MIi_CpuClear16(STRENGTH_ROCK_POSITION_NONE, save, sizeof(StrengthRockSave));
 }
 
 static BOOL IsStrengthRockLastPositionInSaveData(StrengthRockSave *save, s32 slot) {
-    if (save->x[slot] != STRENGTH_ROCK_POS_NONE || save->y[slot] != STRENGTH_ROCK_POS_NONE ||
-        save->z[slot] != STRENGTH_ROCK_POS_NONE) {
+    if (save->x[slot] != STRENGTH_ROCK_POSITION_NONE || save->y[slot] != STRENGTH_ROCK_POSITION_NONE ||
+        save->z[slot] != STRENGTH_ROCK_POSITION_NONE) {
         return TRUE;
     }
     return FALSE;
@@ -2037,9 +2039,9 @@ void ResetStrengthRockSaveDataPosition(MMSys *system, u16 zoneId, u16 uid) {
 
     if (slot != STRENGTH_ROCK_SLOT_NONE) {
         save = system->mmodelSave;
-        save->x[slot] = STRENGTH_ROCK_POS_NONE;
-        save->y[slot] = STRENGTH_ROCK_POS_NONE;
-        save->z[slot] = STRENGTH_ROCK_POS_NONE;
+        save->x[slot] = STRENGTH_ROCK_POSITION_NONE;
+        save->y[slot] = STRENGTH_ROCK_POSITION_NONE;
+        save->z[slot] = STRENGTH_ROCK_POSITION_NONE;
     }
 }
 
@@ -2083,7 +2085,7 @@ void ZoneNPC_SetRailPos(ZoneNPC *npc, u16 railIndex, u16 frontPos, u16 sidePos) 
     pos->sidePos = sidePos;
 }
 
-void FldAct_SetMoveCodeFuncs(FieldActor *actor, const FieldActorMoveCode *moveCode) {
+void FieldActor_SetMoveCodeFuncs(FieldActor *actor, const FieldActorMoveCode *moveCode) {
     MMSys *system = GetActorMModelSystem(actor);
 
     if (actor->moveCodeVTable->delete != NULL) {
@@ -2091,5 +2093,5 @@ void FldAct_SetMoveCodeFuncs(FieldActor *actor, const FieldActorMoveCode *moveCo
     }
     SetActorMoveCode(actor, moveCode->code);
     actor->moveCodeVTable = moveCode;
-    FldAct_InitMoveProc(system, actor);
+    FieldActor_InitMoveProc(system, actor);
 }

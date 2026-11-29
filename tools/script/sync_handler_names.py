@@ -3,6 +3,7 @@
 
     sync_handler_names.py              # rewrite the manifest, the macros and the scripts
     sync_handler_names.py --dry-run    # list the macros that would be renamed
+    sync_handler_names.py --base REF   # take the old macro names from REF, when commits since renamed handlers
 
 tools/script/field_commands.json names each command's handler. A handler still named by its address (func_...) is
 looked up at that address in config/b2_us/arm9's symbols.txt and takes the name it has there; a handler that
@@ -26,6 +27,8 @@ import tools.script.btlv_effvm_script as btlv_effvm_script  # noqa: E402
 import tools.script.sta_script as sta_script  # noqa: E402
 
 MANIFEST = ROOT / "tools" / "script" / "field_commands.json"
+# The commit whose manifest, generator and symbols made the macros the scripts use now (--base)
+BASE = "HEAD"
 INC = ROOT / "include" / "asm" / "field_script.inc"
 CONFIG = ROOT / "config" / "b2_us" / "arm9"
 
@@ -62,7 +65,7 @@ def handler_addresses(old_manifest: dict, by_address: dict) -> dict[str, tuple[s
 def config_names() -> dict[str, tuple[str, int]]:
     """Each function name of HEAD's symbols.txt, at its module and address, to follow a handler renamed since,
     swan's names included."""
-    files = subprocess.run(["git", "ls-tree", "-r", "--name-only", "HEAD", "config/b2_us/arm9"], capture_output=True,
+    files = subprocess.run(["git", "ls-tree", "-r", "--name-only", BASE, "config/b2_us/arm9"], capture_output=True,
                            text=True, cwd=ROOT).stdout.split()
     out = {}
     for path in files:
@@ -70,7 +73,7 @@ def config_names() -> dict[str, tuple[str, int]]:
             continue
         parent = Path(path).parent
         module = parent.name if parent.parent.name == "overlays" else "main"
-        text = subprocess.run(["git", "show", f"HEAD:{path}"], capture_output=True, text=True, cwd=ROOT).stdout
+        text = subprocess.run(["git", "show", f"{BASE}:{path}"], capture_output=True, text=True, cwd=ROOT).stdout
         for line in text.splitlines():
             m = re.match(r"(\S+) kind:function\S* addr:0x([0-9a-f]+)", line)
             if m:
@@ -96,7 +99,7 @@ def head_generator(tmp: Path):
     """HEAD's field_script.py, which made the macros the scripts use now: the old names come from it, in case the
     working tree's names its commands differently."""
     import importlib.util
-    source = subprocess.run(["git", "show", "HEAD:tools/script/field_script.py"], capture_output=True, text=True,
+    source = subprocess.run(["git", "show", f"{BASE}:tools/script/field_script.py"], capture_output=True, text=True,
                             cwd=ROOT).stdout
     if not source:
         return field_script
@@ -123,7 +126,11 @@ def macro_names(table: Path, generator=field_script) -> dict:
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dry-run", action="store_true", help="list the renames and change nothing")
+    parser.add_argument("--base", default="HEAD", help="the commit the scripts' macros were made at, when commits since "
+                        "renamed handlers without syncing (default HEAD)")
     args = parser.parse_args()
+    global BASE
+    BASE = args.base
 
     # The battle effect VM's commands take their names from btlv_effvm.c's MOVE_SCRIPT_COMMAND
     btlv_effvm_script.sync(args.dry_run)
@@ -131,7 +138,7 @@ def main():
     sta_script.sync(args.dry_run)
     raw = MANIFEST.read_text()
     by_address = symbols_by_address()
-    head = subprocess.run(["git", "show", "HEAD:tools/script/field_commands.json"], capture_output=True, text=True,
+    head = subprocess.run(["git", "show", f"{BASE}:tools/script/field_commands.json"], capture_output=True, text=True,
                           cwd=ROOT).stdout
     renames = {}
     for name, place in handler_addresses(json.loads(head or raw), by_address).items():

@@ -418,7 +418,7 @@ static void PMSSelect_ReleaseScreen(PMSSelectWork *wk) {
 
 static void PMSSelect_BGLoad(PMSSelectBG *bg, HeapID heapId, Font *font, PrintQueue *queue, MsgData *msgData) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_PMSI, heapId);
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
 
     GFL_G2DIOLoadArcNCLRDefault(arc, 0, 0, 0, 9 * 0x20, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 0, 4, 0, 8 * 0x20, heapId);
@@ -447,10 +447,10 @@ static void PMSSelect_BGLoad(PMSSelectBG *bg, HeapID heapId, Font *font, PrintQu
     GFL_BGSysSetScrPaletteNo(5, 0, 0, 32, 32, 8);
     bg->titleWindow = BmpWin_CreateDynamic(5, 3, 5, 26, 7, 8, TRUE);
     GFL_BitmapFill(BmpWin_GetBitmap(bg->titleWindow), 7);
-    strbuf = GFL_MsgDataLoadStrbufNew(msgData, 21);
-    PrintQueue_PrintColor(queue, BmpWin_GetBitmap(bg->titleWindow), 2, 4, strbuf, font, PRINT_COLOR(14, 15, 7));
+    stringBuffer = GFL_MsgDataLoadStrbufNew(msgData, 21);
+    PrintQueue_PrintColor(queue, BmpWin_GetBitmap(bg->titleWindow), 2, 4, stringBuffer, font, PRINT_COLOR(14, 15, 7));
     bg->titleFlushPending = TRUE;
-    GFL_StrBufFree(strbuf);
+    GFL_StrBufFree(stringBuffer);
     GFL_ArcToolFree(arc);
 }
 
@@ -902,7 +902,7 @@ static BOOL PMSSelect_FlushWindow(PrintQueue *queue, BmpWin *window, BOOL *flush
 }
 
 static void PMSSelect_DrawNewPlate(PMSSelectWork *wk, u8 line, u8 index, BOOL active) {
-    StrBuf *strbuf = GFL_MsgDataLoadStrbufNew(wk->msgData, PmsInput_Text_AddNewMessages);
+    StrBuf *stringBuffer = GFL_MsgDataLoadStrbufNew(wk->msgData, PmsInput_Text_AddNewMessages);
     u16 color;
 
     PMSSelect_BGDrawPlate(&wk->bg, line, 6, active);
@@ -913,8 +913,8 @@ static void PMSSelect_DrawNewPlate(PMSSelectWork *wk, u8 line, u8 index, BOOL ac
         GFL_BitmapFill(BmpWin_GetBitmap(wk->windows[line]), 13);
         color = PRINT_COLOR(1, 2, 13);
     }
-    PrintQueue_PrintColor(wk->queue, BmpWin_GetBitmap(wk->windows[line]), 0, 0, strbuf, wk->font, color);
-    GFL_StrBufFree(strbuf);
+    PrintQueue_PrintColor(wk->queue, BmpWin_GetBitmap(wk->windows[line]), 0, 0, stringBuffer, wk->font, color);
+    GFL_StrBufFree(stringBuffer);
     BmpWin_FlushMap(wk->windows[line]);
     GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(wk->windows[line]));
     wk->flushPending[line] = TRUE;

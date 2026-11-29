@@ -7,8 +7,8 @@ and pack builds ARCID_ITEM_COLLECTOR (a/2/0/5) from it, which the build does.
 
 Each of the archive's files is the price list of a group of collectors, an ItemCollectorPrice per item (scrcmd_misc.c),
 which ITEM_COLLECTOR_FILES gives each ITEM_COLLECTOR_* group: the script commands look an item's price up in it
-(Scrcmd_Misc_ItemCollectorGetPrice, ...Sell and ...WordSetLoadItemCollectorPrice) or check whether the player has any
-of its items (Scrcmd_Misc_ItemCollectorCheckGroup). The file has the lists by group, in the archive's order. Items are
+(ScriptCommand_Misc_ItemCollectorGetPrice, ...Sell and ...WordSetLoadItemCollectorPrice) or check whether the player has any
+of its items (ScriptCommand_Misc_ItemCollectorCheckGroup). The file has the lists by group, in the archive's order. Items are
 their ITEM_* constants.
 
 Both versions have the same lists. item_collectors.schema.json describes the fields.

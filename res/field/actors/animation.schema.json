@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "A field actor's scripted animation: res/field/actors/animations/<n>.json",
-    "description": "File n of ARCID_FIELD_ACTOR_ANIMATION (a/2/0/0), which a script plays on an actor by its number (Scrcmd_FieldActorAnimation_ActorAnimationPlay, field_actor_animation.c): a curve (ica_anime.c) that FieldActorAnmProc_Update steps a frame at a time, moving the actor to its translation from where it started and turning it to face down, right, up or left as its rotation's Y is 0, 90, 180 or 270 degrees (FieldActorAnmProc_CommitTransform). The game turns each float into fixed point (FX32_CONST). tools/data/field_actor_animation_data.py packs them in order.",
+    "description": "File n of ARCID_FIELD_ACTOR_ANIMATION (a/2/0/0), which a script plays on an actor by its number (ScriptCommand_FieldActorAnimation_ActorAnimationPlay, field_actor_animation.c): a curve (ica_anime.c) that FieldActorAnimProc_Update steps a frame at a time, moving the actor to its translation from where it started and turning it to face down, right, up or left as its rotation's Y is 0, 90, 180 or 270 degrees (FieldActorAnimProc_CommitTransform). The game turns each float into fixed point (FX32_CONST). tools/data/field_actor_animation_data.py packs them in order.",
     "type": "object",
     "additionalProperties": false,
     "required": [ "values", "frames" ],

@@ -10,16 +10,16 @@
 #include "nitro/fx.h"
 
 static void FieldActorG3DObjDraw_Create(FieldActor *actor) {
-    u16 *work = FldAct_ResetBillboardActorWork(actor, 2);
+    u16 *work = FieldActor_ResetBillboardActorWork(actor, 2);
 
     *work = FieldActorG3DSystem_AddObj(actor);
 }
 
 static void FieldActorG3DObjDraw_Update(FieldActor *actor) {
-    u16 *work = FldAct_GetBillboardActorWorkPtr(actor);
+    u16 *work = FieldActor_GetBillboardActorWorkPtr(actor);
     BOOL hidden;
     VecFx32 pos;
-    FieldG3DObjSystem *g3d = FldAct_GetG3DObjSystem(actor);
+    FieldG3DObjSystem *g3d = FieldActor_GetG3DObjSystem(actor);
 
     CopyActorPosAllAdd(actor, &pos);
     FieldG3DObjSystem_SetObjPosition(g3d, *work, &pos);
@@ -28,13 +28,13 @@ static void FieldActorG3DObjDraw_Update(FieldActor *actor) {
         hidden = TRUE;
     }
     FieldG3DObjSystem_SetObjectHidden(g3d, *work, hidden);
-    if (!FieldAcmdTCB_CheckAnimePaused(actor)) {
-        FieldG3DObjSystem_StepObjAnmLoop(g3d, *work, 0x1000);
+    if (!FieldActionCommandTCB_CheckAnimPaused(actor)) {
+        FieldG3DObjSystem_StepObjAnimLoop(g3d, *work, 0x1000);
     }
 }
 
 static void FieldActorG3DObjDraw_Delete(FieldActor *actor) {
-    u16 *work = FldAct_GetBillboardActorWorkPtr(actor);
+    u16 *work = FieldActor_GetBillboardActorWorkPtr(actor);
 
     FieldActorG3DSystem_DelObj(actor, *work);
 }

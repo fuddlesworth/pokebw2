@@ -381,7 +381,7 @@ static BOOL GimmickCaitlin_ActorDropTask(void *data) {
 
     CopyActorWPos(drop->actor, &pos);
     pos.y -= drop->speed;
-    SetActorWPosValue(drop->actor, &pos);
+    SetActorWPositionValue(drop->actor, &pos);
     if (pos.y <= drop->targetY) {
         CheckRecalcActorY(drop->actor);
         GimmickCaitlin_PlayModel2(drop->room);

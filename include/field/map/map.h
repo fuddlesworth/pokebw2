@@ -13,8 +13,8 @@
 #include "struct_decls.h"
 #include "system/ui/ui_bmp_menu_list.h"
 
-void BeginContinuePlaceNameDisp(PlaceName *placeName, s32 zoneId);
-void BeginForcePlaceNameDisp(PlaceName *placeName, s32 zoneId);
+void BeginContinuePlaceNameDisplay(PlaceName *placeName, s32 zoneId);
+void BeginForcePlaceNameDisplay(PlaceName *placeName, s32 zoneId);
 void EncEff_StartEvent(EncEff *encEff, GameEvent *event, s32 effect);
 void FieldG2D_Prepare3DSurface(Field *field);
 void FieldG2D_SetLCDConfig(void);
@@ -24,11 +24,11 @@ u32 FieldPlayer_GetSex(FieldPlayer *player);
 void FieldPlayer_GetWPos(FieldPlayer *player, VecFx32 *pos);
 u16 FieldPlayer_GetFaceDir(FieldPlayer *player);
 // The unit vector of the direction on the grid, and the rail position a step in the direction on rails
-void FieldPlayer_GetMoveOffsetInDir(FieldPlayer *player, u16 dir, VecFx32 *vec);
+void FieldPlayer_GetMoveOffsetInDirection(FieldPlayer *player, u16 dir, VecFx32 *vec);
 // Whether the player is on a catwalk, and takes them off it
 BOOL FieldPlayer_IsGridHopping(FieldPlayer *player);
 void FieldPlayer_FinishGridHop(FieldPlayer *player);
-void FieldPlayer_GetNogridLocationByDir(FieldPlayer *player, u16 dir, RailPosition *pos);
+void FieldPlayer_GetNoGridLocationByDirection(FieldPlayer *player, u16 dir, RailPosition *pos);
 // The player's object code for a sex, in a form or an extra state
 u16 FieldPlayer_GetObjCodeByForme(u32 sex, u32 forme);
 u16 FieldPlayer_GetObjCodeByExState(u32 sex, u32 exState);
@@ -45,10 +45,10 @@ FaceUpWork **Field_GetNDemoDataHandle(Field *field);
 void Field_SetCasteliaRush(Field *field, CasteliaRush *rush);
 CasteliaRush *Field_GetCasteliaRush(Field *field);
 FieldColorPostFX *Field_GetColorPostFX(Field *field);
-void Field_SetPlayerPosPtr(Field *field, VecFx32 *position);
+void Field_SetPlayerPositionPtr(Field *field, VecFx32 *position);
 // The money window that the scripts show on the field's message BG
-MoneyWin *Field_GetMoneyWin(Field *field);
-void Field_SetMoneyWin(Field *field, MoneyWin *moneyWin);
+MoneyWin *Field_GetMoneyWindow(Field *field);
+void Field_SetMoneyWindow(Field *field, MoneyWin *moneyWin);
 // The field's color post-FX (field_light.c), which recolors textures as they load: by a luminance table, or to the
 // colors of a flashback
 struct FieldColorPostFX {
@@ -63,7 +63,7 @@ void FieldPlayer_GetGPos(FieldPlayer *player, s16 *x, s16 *y, s16 *z);
 // A number below 6 that overlay 137 reads from the game data
 u32 TrainerCard_CountStars(GameData *gameData);
 // The grid position in front of the player, facing dir
-void GetPlayerGPosPlusDir(FieldPlayer *player, u16 dir, s16 *x, s16 *y, s16 *z);
+void GetPlayerGPositionPlusDirection(FieldPlayer *player, u16 dir, s16 *x, s16 *y, s16 *z);
 // What a Join Avenue name entry names: the avenue, its title, and the player's favorite phrase and phrase when
 // impressed, which the passerbys say
 enum {
@@ -101,10 +101,10 @@ PartySelectList *PartySelectList_Create(Field *field, PokeParty *party, PokePart
                                         u32 battleBoxIneligible, HeapID heapId);
 BOOL PartySelectList_Main(PartySelectList *select);
 int PartySelectList_Delete(PartySelectList *select, u32 *ineligible);
-FieldEffectTask *FldeffBtrain_Start(FieldEffects *effects, u32 trainIdx, const VecFx32 *pos);
-void FldeffBtrain_SetAnime(FieldEffectTask *task, u16 anmIdx);
-void FldeffBtrain_SetHidden(FieldEffectTask *task, u16 hidden);
-void FieldPlayer_SetWPos(FieldPlayer *player, const VecFx32 *pos);
+FieldEffectTask *FieldEffectBtrain_Start(FieldEffects *effects, u32 trainIdx, const VecFx32 *pos);
+void FieldEffectBtrain_SetAnim(FieldEffectTask *task, u16 anmIdx);
+void FieldEffectBtrain_SetHidden(FieldEffectTask *task, u16 hidden);
+void FieldPlayer_SetWPosition(FieldPlayer *player, const VecFx32 *pos);
 void FieldPlayer_SetDirection(FieldPlayer *player, u16 dir);
 // field_fade.c's fade of the field's screens, by type: in or out, quickly or at the slower speed. white fades from or
 // to white rather than black, and skipWait lets the field go on without waiting for the fade
@@ -130,15 +130,15 @@ void HeightEx_FreeTable(HeightExList *list);
 u32 HeightEx_GetAreaCount(HeightExList *list);
 BOOL HeightEx_IsPointInAreaAt(s32 x, s32 z, HeightExList *list, u8 index);
 u32 HeightEx_GetAreaHeight(u8 index, HeightExList *list);
-u32 HeightEx_GetAreaAttr(u8 index, HeightExList *list);
+u32 HeightEx_GetAreaAttribute(u8 index, HeightExList *list);
 // Sets whether the entry at index is in use, which HeightEx_SetArea checks before it fills one in
 void HeightEx_SetAreaInUse(u8 index, BOOL inUse, HeightExList *list);
 // Overlay 36's field_fade.c: whether a grid position is in the rectangle of an entry of the list
 BOOL HeightEx_IsPointInArea(s32 x, s32 z, const HeightExEntry *entry);
 // The mapper's WFBC work
-FieldWFBC *FieldWFBC_Create(HeapID heapId);
-void FieldWFBC_Free(FieldWFBC *wfbc);
-void FieldWFBC_Setup(FieldWFBC *wfbc, CityState *city, BOOL isOther, HeapID heapId);
+FieldWFBC *FieldBlackCityWhiteForest_Create(HeapID heapId);
+void FieldBlackCityWhiteForest_Free(FieldWFBC *blackCityWhiteForest);
+void FieldBlackCityWhiteForest_Setup(FieldWFBC *blackCityWhiteForest, CityState *city, BOOL isOther, HeapID heapId);
 void FieldSubscreen_ChangeImm(FieldSubscreen *subscreen, u32 mode);
 BOOL FieldTaskManager_IsIdle(FieldTaskManager *taskManager);
 u32 FieldTaskManager_GetActiveTaskCount(FieldTaskManager *taskManager);
@@ -152,7 +152,7 @@ FieldFog *Field_GetFog(Field *field);
 FieldG3DMapper *Field_GetG3DMapper(Field *field);
 GameSystem *Field_GetGameSystem(Field *field);
 AreaData *Field_GetAreaData(Field *field);
-TCBManager *Field_GetTCBMgr(Field *field);
+TCBManager *Field_GetTCBManager(Field *field);
 EncEff *Field_GetEncEff(Field *field);
 EncountSystem *Field_GetEncountSystem(Field *field);
 u16 Field_GetHeapID(Field *field);
@@ -169,7 +169,7 @@ void ShutdownFollowWork(GameData *gameData);
 void EvTime_Update(GameData *gameData);
 void FestMission_OnZoneEnter(GameSystem *gsys, u16 zoneId);
 void FieldPlayer_GetNogridNextRailLocation(FieldPlayer *player, RailPosition *pos);
-void EffectEncount_SetEffectPaused(EncountSystem *encount, u32 paused);
+void EffectEncounter_SetEffectPaused(EncountSystem *encount, u32 paused);
 
 // One of N's Pokémon, which createNPkm makes
 typedef struct {
@@ -182,17 +182,17 @@ typedef struct {
     u8 sex;
     // 0 or 1 for the species' abilities, 2 for its hidden ability
     u8 ability;
-} NPokeSpec;
+} NPokemonSpec;
 
-void createNPkm(PartyPkm *pkm, const NPokeSpec *spec);
+void createNPkm(PartyPkm *pkm, const NPokemonSpec *spec);
 
 void Field_RequestClose(Field *field);
 BOOL Field_CheckMapLoadFinished(Field *field);
 void FieldRenderPhase2_FieldEffect(Field *field);
-void FieldRenderPhase2_EncountEffect(Field *field);
+void FieldRenderPhase2_EncounterEffect(Field *field);
 FieldDispControl *FieldG2D_GetDispControl(Field *field);
 FieldEffects *Field_GetFieldEffects(Field *field);
-FieldG3DObjSystem *Field_GetG3DObjSys(Field *field);
+FieldG3DObjSystem *Field_GetG3DObjSystem(Field *field);
 // No fog, which GetZoneFogIndex and GetZoneFogIndexAll return for a zone without one
 #define ZONE_FOG_NONE 0x0fffffff
 
@@ -205,9 +205,9 @@ BOOL IsZoneFirstBlackTowerOrWhiteTreehollow(u16 zoneId);
 u32 GetZoneMapType(u16 zoneId);
 u32 GetZoneMapType2(u16 zoneId);
 void SetupLoadZoneMapTypeData(u16 zoneId, AreaData *area, FieldG3DMapperConfig *config, MapMatrix *matrix);
-const FieldmapCtrlVTable *GetZoneFieldmapCtrlVTable(u16 zoneId);
-u32 GetFieldmapZoneHeapSize(u16 zoneId);
-PlaceName *FieldPlaceName_Create(GameSystem *gsys, HeapID heapId, FieldMsgBG *msgBGSys);
+const FieldmapCtrlVTable *GetZoneFieldMapControlVTable(u16 zoneId);
+u32 GetFieldMapZoneHeapSize(u16 zoneId);
+PlaceName *FieldPlaceName_Create(GameSystem *gsys, HeapID heapId, FieldMsgBG *messageBGSystem);
 void FieldPlaceName_Free(PlaceName *placeName);
 void PlaceName_Main(PlaceName *placeName);
 void PlaceName_Draw(PlaceName *placeName);
@@ -223,9 +223,9 @@ BOOL Field_CheckGimmickID(Field *field, u32 id);
 #define GIMMICK_HUMILAU_GYM 38
 #define GIMMICK_ROLLER_COASTER 48
 void PlaceName_RestoreWindow(PlaceName *placeName);
-BOOL FieldmapProc_Init(GameProc *proc, u32 *seq, void *param, void *work);
-BOOL FieldmapProc_Update(GameProc *proc, u32 *seq, void *param, void *work);
-BOOL FieldmapProc_End(GameProc *proc, u32 *seq, void *param, void *work);
+BOOL FieldMapProc_Init(GameProc *proc, u32 *seq, void *param, void *work);
+BOOL FieldMapProc_Update(GameProc *proc, u32 *seq, void *param, void *work);
+BOOL FieldMapProc_End(GameProc *proc, u32 *seq, void *param, void *work);
 Field *Field_Create(GameSystem *gsys, HeapID heapId);
 void Field_Free(Field *field);
 void Field_RenderStart(Field *field);
@@ -239,14 +239,14 @@ void FieldG3D_Update(Field *field);
 void FieldG3D_RenderPhase1(Field *field);
 void FieldG3D_RenderPhase2(Field *field);
 void FieldG3D_Free(Field *field);
-void FldActSys_AsyncMatLoadTCBFunc(TCB *tcb, void *data);
-void FldActSys_VRAMUploadFunc(BOOL type, u32 dest, void *src, u32 size);
+void FieldActorSystem_AsyncMatLoadTCBFunction(TCB *tcb, void *data);
+void FieldActorSystem_VRAMUploadFunction(BOOL type, u32 dest, void *src, u32 size);
 void Field_LoadEdgeColorTable(AreaData *area, u16 zoneId);
 void Field_LoadActorMatColorPreset(Field *field);
 void Field_InitActorSystem(Field *field);
 void Field_SuspendActorSystem(Field *field);
 BOOL Field_CheckDoRealTimeLoad(Field *field);
-BOOL Field_UpdateZoneStatePos(Field *field);
+BOOL Field_UpdateZoneStatePosition(Field *field);
 BOOL Field_ShouldSwapZone(Field *field);
 void Field_SwapZoneByMatrix(Field *field);
 void Field_HotswapSpawnActors(Field *field, GameData *gameData, MMSys *actorSystem, EventData *eventData, u32 zoneId);
@@ -258,15 +258,15 @@ void Field_UpdatePlayerStateZoneID(GameData *gameData, u32 zoneId);
 void Field_SwapCameraBoundaries(Field *field, u32 zoneId);
 void Field_ResetController(Field *field);
 void FieldCameraBoundary_ChangeZone(Field *field, u32 zoneId, HeapID heapId);
-void Field_LoadWFBC(GameData *gameData, Field *field, u32 zoneId);
+void Field_LoadBlackCityWhiteForest(GameData *gameData, Field *field, u32 zoneId);
 void Field_LoadJoinAvenue(GameData *gameData, Field *field, u32 zoneId);
 void Field_LoadSceneArea(Field *field, u32 zoneId);
 u32 Field_GetCommKind(GameCommSys *comm);
 BOOL Field_CheckCommExit(GameCommSys *comm);
 
-void FieldRenderPhase1_Fieldmap(Field *field);
-void FieldRenderPhase2_Fieldmap(Field *field);
-fx32 Field_CalcActorYOffset(Field *field);
+void FieldRenderPhase1_FieldMap(Field *field);
+void FieldRenderPhase2_FieldMap(Field *field);
+fx32 Field_CalculationActorYOffset(Field *field);
 void FieldColorPostFX_Set(FieldColorPostFX *postFx, const u8 *luminanceTable, BOOL flashback);
 
 #endif // POKEBW2_FIELD_MAP_MAP_H

@@ -195,7 +195,7 @@ typedef struct {
     BOOL busy;
     IrcRankingPoint offset;
     int align;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     BmpOamActor *actor;
     PrintQueue *queue;
 } IrcRankingLabel;
@@ -1406,7 +1406,7 @@ static BOOL IrcRankingFling_IsActive(IrcRankingFling *fling) {
 // Prints a message with the player's name in it, in the middle of a window
 static void IrcRanking_PrintCentered(BmpWin *window, StrBuf *format, PlayerInfo *player, Font *font) {
     WordSet *wordSet;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     u16 x;
     u16 y;
 
@@ -1419,15 +1419,15 @@ static void IrcRanking_PrintCentered(BmpWin *window, StrBuf *format, PlayerInfo 
         return;
     }
     wordSet = GFL_WordSetSystemCreateDefault(HEAPID_TAIL(HEAP_ID));
-    strbuf = GFL_StrBufCreate(128, HEAPID_TAIL(HEAP_ID));
+    stringBuffer = GFL_StrBufCreate(128, HEAPID_TAIL(HEAP_ID));
     copyVarForText(wordSet, 0, player);
-    GFL_WordSetFormatStrbuf(wordSet, strbuf, format);
+    GFL_WordSetFormatStrbuf(wordSet, stringBuffer, format);
     x = BmpWin_GetSizeX(window) * 4;
     y = BmpWin_GetSizeY(window) * 4;
-    x -= (u16)(GFL_FontGetBlockWidth(strbuf, font, 0) / 2);
-    y -= (u16)(GFL_FontGetBlockHeight(strbuf, font) / 2);
-    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), x, y, strbuf, font);
-    GFL_StrBufFree(strbuf);
+    x -= (u16)(GFL_FontGetBlockWidth(stringBuffer, font, 0) / 2);
+    y -= (u16)(GFL_FontGetBlockHeight(stringBuffer, font) / 2);
+    GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), x, y, stringBuffer, font);
+    GFL_StrBufFree(stringBuffer);
     GFL_WordSetSystemFree(wordSet);
 }
 
@@ -1450,7 +1450,7 @@ static IrcRankingLabel *IrcRankingLabel_Create(const ClActorSetup *setup, u8 wid
     label = GFL_HeapAllocate(heapId, sizeof(IrcRankingLabel), FALSE, "irc_ranking.c", 3402);
     MI_CpuFill8(label, 0, sizeof(IrcRankingLabel));
     label->queue = queue;
-    label->strbuf = GFL_StrBufCreate(128, heapId);
+    label->stringBuffer = GFL_StrBufCreate(128, heapId);
     label->bitmap = GFL_BitmapCreate(width, height, 32, heapId);
     MI_CpuFill8(&actorSetup, 0, sizeof(BmpOamActorSetup));
     actorSetup.bitmap = label->bitmap;
@@ -1469,7 +1469,7 @@ static IrcRankingLabel *IrcRankingLabel_Create(const ClActorSetup *setup, u8 wid
 static void IrcRankingLabel_Free(IrcRankingLabel *label) {
     BmpOam_ActorDel(label->actor);
     GFL_BitmapFree(label->bitmap);
-    GFL_StrBufFree(label->strbuf);
+    GFL_StrBufFree(label->stringBuffer);
     GFL_HeapFree(label);
 }
 
@@ -1477,9 +1477,9 @@ static void IrcRankingLabel_PrintMsg(IrcRankingLabel *label, MsgData *msgData, u
     IrcRankingPoint pos;
 
     GFL_BitmapFill(label->bitmap, label->color & 0x1f);
-    GFL_MsgDataLoadStrbuf(msgData, msgId, label->strbuf);
+    GFL_MsgDataLoadStrbuf(msgData, msgId, label->stringBuffer);
     IrcRankingLabel_GetPosition(label, font, &pos);
-    PrintQueue_PrintColor(label->queue, label->bitmap, pos.x, pos.y, label->strbuf, font, label->color);
+    PrintQueue_PrintColor(label->queue, label->bitmap, pos.x, pos.y, label->stringBuffer, font, label->color);
     label->busy = TRUE;
 }
 
@@ -1518,14 +1518,14 @@ static void IrcRankingLabel_GetPosition(IrcRankingLabel *label, Font *font, IrcR
     case LABEL_ALIGN_CENTER:
         halfWidth = GFL_BitmapGetWidth(label->bitmap) / 2;
         halfHeight = GFL_BitmapGetHeight(label->bitmap) / 2;
-        halfWidth -= GFL_FontGetBlockWidth(label->strbuf, font, 0) / 2;
-        y = halfHeight - GFL_FontGetBlockHeight(label->strbuf, font) / 2;
+        halfWidth -= GFL_FontGetBlockWidth(label->stringBuffer, font, 0) / 2;
+        y = halfHeight - GFL_FontGetBlockHeight(label->stringBuffer, font) / 2;
         pos->x = halfWidth + label->offset.x;
         pos->y = y + label->offset.y;
         break;
     case LABEL_ALIGN_CENTER_Y:
         halfHeight = GFL_BitmapGetHeight(label->bitmap) / 2;
-        y = halfHeight - GFL_FontGetBlockHeight(label->strbuf, font) / 2;
+        y = halfHeight - GFL_FontGetBlockHeight(label->stringBuffer, font) / 2;
         pos->x = label->offset.x;
         pos->y = y + label->offset.y;
         break;

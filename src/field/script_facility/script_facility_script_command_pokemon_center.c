@@ -39,7 +39,7 @@
 // A MedalDef's check from this is an index into sMedalChecks, and below it a record that must reach the threshold
 #define MEDAL_CHECK_FIRST 10000
 
-// The actions of Scrcmd_PokemonCenter_Medal
+// The actions of ScriptCommand_PokemonCenter_Medal
 enum {
     MEDAL_ACTION_CHECK = 1000,
     MEDAL_ACTION_ACKNOWLEDGE,
@@ -55,17 +55,17 @@ enum {
     MEDAL_KIND_DISCOVERED_BY_RANK,
 };
 
-// What Scrcmd_PokemonCenter_GetMatchState reads
+// What ScriptCommand_PokemonCenter_GetMatchState reads
 enum {
     MATCH_INFO_IN_PROGRESS,
     MATCH_INFO_MAC_ADDRESS_SAME,
     MATCH_INFO_TIMED_OUT,
-    // Reads and resets the points that the scripts award with Scrcmd_PokemonCenter_AddBattlePoints
+    // Reads and resets the points that the scripts award with ScriptCommand_PokemonCenter_AddBattlePoints
     MATCH_INFO_TAKE_BATTLE_POINTS,
     MATCH_INFO_RESULT_PENDING,
 };
 
-// What Scrcmd_PokemonCenter_SetMatchState does
+// What ScriptCommand_PokemonCenter_SetMatchState does
 enum {
     MATCH_ACTION_SET_RESULT_PENDING = 4,
     MATCH_ACTION_COUNT_RECORD_0x35,
@@ -121,7 +121,7 @@ static void PokemonCenter_CheckBoxPkm(BoxPkm *pkm, MedalCheckContext *ctx);
 static void PokemonCenter_CheckPartyPkm(MedalCheckContext *ctx, PartyPkm *pkm);
 static u32 PokemonCenter_CountSetFlags(const u32 *flags, EventWork *eventWork, int count);
 
-BOOL Scrcmd_PokemonCenter_Medal(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_PokemonCenter_Medal(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     SaveControl *save = GameData_GetSaveControl(gameData);
     MedalBox *box = SaveControl_GetMedalBox(save);
@@ -170,7 +170,7 @@ static s32 PokemonCenter_FindEarnedMedal(FieldScriptEnv *env) {
     return -1;
 }
 
-BOOL Scrcmd_PokemonCenter_FindEarnedMedal(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_PokemonCenter_FindEarnedMedal(VM *vm, FieldScriptEnv *env) {
     u16 *found = ScriptReadVar(vm, env);
     u16 *medal = ScriptReadVar(vm, env);
     s32 index = PokemonCenter_FindEarnedMedal(env);
@@ -821,7 +821,7 @@ static u32 PokemonCenter_CountSetFlags(const u32 *flags, EventWork *eventWork, i
     return set;
 }
 
-BOOL Scrcmd_PokemonCenter_GetMatchState(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_PokemonCenter_GetMatchState(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameData *gameData = GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env));
     RecordSave *record = SaveControl_GetRecordSave(GameData_GetSaveControl(gameData));
@@ -849,7 +849,7 @@ BOOL Scrcmd_PokemonCenter_GetMatchState(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_PokemonCenter_SetMatchInProgress(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_PokemonCenter_SetMatchInProgress(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameData *gameData = GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env));
 
@@ -858,7 +858,7 @@ BOOL Scrcmd_PokemonCenter_SetMatchInProgress(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_PokemonCenter_ClearMatchInProgress(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_PokemonCenter_ClearMatchInProgress(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
 
     RecordSave_ClearMatchInProgress(
@@ -866,9 +866,9 @@ BOOL Scrcmd_PokemonCenter_ClearMatchInProgress(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-// MATCH_ACTION_SET_RESULT_PENDING sets the flag that Scrcmd_PokemonCenter_GetMatchState's MATCH_INFO_RESULT_PENDING
-// returns: set when a Random Matchup starts, cleared once its result was taken
-BOOL Scrcmd_PokemonCenter_SetMatchState(VM *vm, FieldScriptEnv *env) {
+// MATCH_ACTION_SET_RESULT_PENDING sets the flag that ScriptCommand_PokemonCenter_GetMatchState's
+// MATCH_INFO_RESULT_PENDING returns: set when a Random Matchup starts, cleared once its result was taken
+BOOL ScriptCommand_PokemonCenter_SetMatchState(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     SaveControl *save = GameData_GetSaveControl(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env)));
     RecordSave *record = getRecordBlkAddress(save);
@@ -886,7 +886,7 @@ BOOL Scrcmd_PokemonCenter_SetMatchState(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_PokemonCenter_AddBattlePoints(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_PokemonCenter_AddBattlePoints(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameData *gameData = GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env));
     RecordSave *record = getRecordBlkAddress(GameData_GetSaveControl(gameData));

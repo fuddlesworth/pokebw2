@@ -317,7 +317,7 @@ static const ReportWindowSetup sWindowSetups[REPORT_WINDOW_MAX] = {
 static void Report_PrintWindows(ReportScreen *wk) {
     MsgData *msgData;
     WordSet *wordSet;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
     StrBuf *fmt;
     GameData *gameData;
     SaveControl *save;
@@ -334,14 +334,15 @@ static void Report_PrintWindows(ReportScreen *wk) {
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, wk->heapId);
     msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_REPORT, wk->heapId);
     wordSet = GFL_WordSetSystemCreateDefault(wk->heapId);
-    strbuf = GFL_StrBufCreate(0x100, wk->heapId);
+    stringBuffer = GFL_StrBufCreate(0x100, wk->heapId);
     gameData = GSYS_GetGameData(wk->gsys);
     save = GameData_GetSaveControl(gameData);
 
     fmt = GFL_MsgDataLoadStrbufNew(msgData, REPORT_WINDOW_NAME);
     copyVarForText(wordSet, 0, GetGameDataPlayerInfo(gameData));
-    GFL_WordSetFormatStrbuf(wordSet, strbuf, fmt);
-    PrintWindow_Print(&wk->windows[REPORT_WINDOW_NAME], wk->printQueue, 0, 4, strbuf, wk->font, PRINT_COLOR(13, 12, 0));
+    GFL_WordSetFormatStrbuf(wordSet, stringBuffer, fmt);
+    PrintWindow_Print(&wk->windows[REPORT_WINDOW_NAME], wk->printQueue, 0, 4, stringBuffer, wk->font,
+                      PRINT_COLOR(13, 12, 0));
     GFL_StrBufFree(fmt);
 
     {
@@ -352,8 +353,8 @@ static void Report_PrintWindows(ReportScreen *wk) {
         WordSetNumber(wordSet, 0, date.year, 2, NUM_PAD_ZERO, TRUE);
         WordSetNumber(wordSet, 1, date.month, 2, NUM_PAD_NONE, TRUE);
         WordSetNumber(wordSet, 2, date.day, 2, NUM_PAD_NONE, TRUE);
-        GFL_WordSetFormatStrbuf(wordSet, strbuf, fmt);
-        PrintWindow_Print(&wk->windows[REPORT_WINDOW_DATE], wk->printQueue, 0, 0, strbuf, wk->font,
+        GFL_WordSetFormatStrbuf(wordSet, stringBuffer, fmt);
+        PrintWindow_Print(&wk->windows[REPORT_WINDOW_DATE], wk->printQueue, 0, 0, stringBuffer, wk->font,
                           PRINT_COLOR(15, 14, 0));
         GFL_StrBufFree(fmt);
     }
@@ -365,8 +366,8 @@ static void Report_PrintWindows(ReportScreen *wk) {
         RTC_GetTime(&time);
         WordSetNumber(wordSet, 0, time.hour, 2, NUM_PAD_NONE, TRUE);
         WordSetNumber(wordSet, 1, time.minute, 2, NUM_PAD_ZERO, TRUE);
-        GFL_WordSetFormatStrbuf(wordSet, strbuf, fmt);
-        PrintWindow_Print(&wk->windows[REPORT_WINDOW_TIME], wk->printQueue, 0, 0, strbuf, wk->font,
+        GFL_WordSetFormatStrbuf(wordSet, stringBuffer, fmt);
+        PrintWindow_Print(&wk->windows[REPORT_WINDOW_TIME], wk->printQueue, 0, 0, stringBuffer, wk->font,
                           PRINT_COLOR(15, 14, 0));
         GFL_StrBufFree(fmt);
     }
@@ -388,16 +389,16 @@ static void Report_PrintWindows(ReportScreen *wk) {
         } else {
             loadLocationNameToStrbuf(wordSet, 0, ZoneData_GetPlaceNameID(zoneId));
         }
-        GFL_WordSetFormatStrbuf(wordSet, strbuf, fmt);
-        PrintWindow_Print(&wk->windows[REPORT_WINDOW_LOCATION], wk->printQueue, 0, 0, strbuf, wk->font,
+        GFL_WordSetFormatStrbuf(wordSet, stringBuffer, fmt);
+        PrintWindow_Print(&wk->windows[REPORT_WINDOW_LOCATION], wk->printQueue, 0, 0, stringBuffer, wk->font,
                           PRINT_COLOR(15, 14, 0));
         GFL_StrBufFree(fmt);
     }
 
     fmt = GFL_MsgDataLoadStrbufNew(msgData, REPORT_WINDOW_BADGES);
     WordSetNumber(wordSet, 0, getBadgeCount(getTrainerCardDataBlkAddress(gameData)), 2, NUM_PAD_NONE, TRUE);
-    GFL_WordSetFormatStrbuf(wordSet, strbuf, fmt);
-    PrintWindow_Print(&wk->windows[REPORT_WINDOW_BADGES], wk->printQueue, 0, 0, strbuf, wk->font,
+    GFL_WordSetFormatStrbuf(wordSet, stringBuffer, fmt);
+    PrintWindow_Print(&wk->windows[REPORT_WINDOW_BADGES], wk->printQueue, 0, 0, stringBuffer, wk->font,
                       PRINT_COLOR(15, 14, 0));
     GFL_StrBufFree(fmt);
 
@@ -405,8 +406,8 @@ static void Report_PrintWindows(ReportScreen *wk) {
     if (EventWork_FlagGet(GameData_GetEventWork(GSYS_GetGameData(wk->gsys)), 0x962) == TRUE) {
         fmt = GFL_MsgDataLoadStrbufNew(msgData, REPORT_WINDOW_POKEDEX);
         WordSetNumber(wordSet, 0, countSeenDexPokes(GameData_GetPokedex(gameData), wk->heapId), 3, NUM_PAD_NONE, TRUE);
-        GFL_WordSetFormatStrbuf(wordSet, strbuf, fmt);
-        PrintWindow_Print(&wk->windows[REPORT_WINDOW_POKEDEX], wk->printQueue, 0, 0, strbuf, wk->font,
+        GFL_WordSetFormatStrbuf(wordSet, stringBuffer, fmt);
+        PrintWindow_Print(&wk->windows[REPORT_WINDOW_POKEDEX], wk->printQueue, 0, 0, stringBuffer, wk->font,
                           PRINT_COLOR(15, 14, 0));
         GFL_StrBufFree(fmt);
     }
@@ -418,8 +419,8 @@ static void Report_PrintWindows(ReportScreen *wk) {
         playTime = GameData_GetPlayTime(gameData);
         WordSetNumber(wordSet, 0, PlayTime_GetHours(playTime), 3, NUM_PAD_NONE, TRUE);
         WordSetNumber(wordSet, 1, PlayTime_GetMinutes(playTime), 2, NUM_PAD_ZERO, TRUE);
-        GFL_WordSetFormatStrbuf(wordSet, strbuf, fmt);
-        PrintWindow_Print(&wk->windows[REPORT_WINDOW_PLAY_TIME], wk->printQueue, 0, 0, strbuf, wk->font,
+        GFL_WordSetFormatStrbuf(wordSet, stringBuffer, fmt);
+        PrintWindow_Print(&wk->windows[REPORT_WINDOW_PLAY_TIME], wk->printQueue, 0, 0, stringBuffer, wk->font,
                           PRINT_COLOR(15, 14, 0));
         GFL_StrBufFree(fmt);
     }
@@ -434,15 +435,15 @@ static void Report_PrintWindows(ReportScreen *wk) {
         WordSetNumber(wordSet, 2, PlayTime_GetLastSavedDay(saveTime), 2, NUM_PAD_NONE, TRUE);
         WordSetNumber(wordSet, 3, PlayTime_GetLastSavedHour(saveTime), 2, NUM_PAD_NONE, TRUE);
         WordSetNumber(wordSet, 4, PlayTime_GetLastSavedMinute(saveTime), 2, NUM_PAD_ZERO, TRUE);
-        GFL_WordSetFormatStrbuf(wordSet, strbuf, fmt);
-        PrintWindow_Print(&wk->windows[REPORT_WINDOW_LAST_SAVE], wk->printQueue, 0, 4, strbuf, wk->font,
+        GFL_WordSetFormatStrbuf(wordSet, stringBuffer, fmt);
+        PrintWindow_Print(&wk->windows[REPORT_WINDOW_LAST_SAVE], wk->printQueue, 0, 4, stringBuffer, wk->font,
                           PRINT_COLOR(13, 12, 0));
         GFL_StrBufFree(fmt);
     } else {
         BmpWin_FlushChar(wk->windows[REPORT_WINDOW_LAST_SAVE].window);
     }
 
-    GFL_StrBufFree(strbuf);
+    GFL_StrBufFree(stringBuffer);
     GFL_WordSetSystemFree(wordSet);
     GFL_MsgDataFree(msgData);
 }

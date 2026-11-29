@@ -68,7 +68,7 @@ GameEventReturnCode EventFly_Callback(GameEvent *event, u32 *state, void *data) 
     FlyEventWork *work = data;
     Field *field = GSYS_GetField(work->gsys);
     FieldCamera *camera = Field_GetCameraSystem(field);
-    void *g3dCi = Field_Get3DCi(field);
+    void *g3dCutin = Field_Get3DCi(field);
     NoGridMapper *mapper = Field_GetNoGridMapper(field);
     GameEvent *next;
     FieldActor *actor;
@@ -105,8 +105,8 @@ GameEventReturnCode EventFly_Callback(GameEvent *event, u32 *state, void *data) 
         takeoffSetup.flags.animateYaw = FALSE;
         takeoffSetup.flags.animateTargetDistance = TRUE;
         takeoffSetup.flags.animateFOV = TRUE;
-        takeoffSetup.flags.animateTargetPos = TRUE;
-        FieldCameraAnm_SetAnimation(camera, &takeoffSetup, 10);
+        takeoffSetup.flags.animateTargetPosition = TRUE;
+        FieldCameraAnim_SetAnimation(camera, &takeoffSetup, 10);
         (*state)++;
     }
     case FLY_STEP_PLAY_TAKEOFF_EFFECT:
@@ -114,7 +114,7 @@ GameEventReturnCode EventFly_Callback(GameEvent *event, u32 *state, void *data) 
             break;
         }
         DisableAllActorsMovement(Field_GetActorSystem(field));
-        next = EventFieldEffect_Create(work->gsys, g3dCi, work->effectOut);
+        next = EventFieldEffect_Create(work->gsys, g3dCutin, work->effectOut);
         if (next != NULL) {
             GameEvent_ChainNext(event, next);
         }
@@ -123,7 +123,7 @@ GameEventReturnCode EventFly_Callback(GameEvent *event, u32 *state, void *data) 
     case FLY_STEP_FADE_OUT:
         EnableAllActorsMovement(Field_GetActorSystem(field));
         SetActorHidden(FieldPlayer_GetActor(Field_GetPlayer(field)), TRUE);
-        FieldCameraAnm_EVCameraEnd(camera);
+        FieldCameraAnim_EVCameraEnd(camera);
         GameEvent_ChainNext(event,
                             EventGameTransition_CreateFadeOutEvent(work->gsys, field, FIELD_TRANSITION_FADE_BLACK, 0));
         (*state)++;
@@ -147,7 +147,7 @@ GameEventReturnCode EventFly_Callback(GameEvent *event, u32 *state, void *data) 
         }
         FieldNoGridMapper_SetCameraAreaEnabled(mapper, FALSE);
         FieldCamera_ClearBind(camera);
-        FieldCameraAnm_EnsureInitDone(camera);
+        FieldCameraAnim_EnsureInitDone(camera);
         FieldCamera_SetUseBoundaryEnable(camera, FALSE);
         FieldPlayer_GetWPos(Field_GetPlayer(field), &landingPosition);
         landingSetup.targetCoords.pitch = 0x25d8;
@@ -163,8 +163,8 @@ GameEventReturnCode EventFly_Callback(GameEvent *event, u32 *state, void *data) 
         landingSetup.flags.animateYaw = FALSE;
         landingSetup.flags.animateTargetDistance = TRUE;
         landingSetup.flags.animateFOV = TRUE;
-        landingSetup.flags.animateTargetPos = TRUE;
-        FieldCameraAnm_SetAnimation(camera, &landingSetup, 1);
+        landingSetup.flags.animateTargetPosition = TRUE;
+        FieldCameraAnim_SetAnimation(camera, &landingSetup, 1);
         (*state)++;
     }
     case FLY_STEP_PREPARE_LANDING_SURFACE:
@@ -180,13 +180,13 @@ GameEventReturnCode EventFly_Callback(GameEvent *event, u32 *state, void *data) 
         break;
     case FLY_STEP_PLAY_LANDING_EFFECT:
         DisableAllActorsMovement(Field_GetActorSystem(field));
-        next = EventFieldEffect_Create(work->gsys, g3dCi, work->effectIn);
+        next = EventFieldEffect_Create(work->gsys, g3dCutin, work->effectIn);
         if (next != NULL) {
             GameEvent_ChainNext(event, next);
         } else {
             actor = FieldPlayer_GetActor(Field_GetPlayer(field));
             SetActorHidden(actor, FALSE);
-            CheckSetActorFaceDir(actor, 1);
+            CheckSetActorFaceDirection(actor, 1);
             next = GameEvent_Create(work->gsys, event, EventFly_FadeOutEventMain, 0);
             GameEvent_ChainNext(event, next);
         }
@@ -202,8 +202,8 @@ GameEventReturnCode EventFly_Callback(GameEvent *event, u32 *state, void *data) 
         returnFlags.animateYaw = FALSE;
         returnFlags.animateTargetDistance = TRUE;
         returnFlags.animateFOV = TRUE;
-        returnFlags.animateTargetPos = TRUE;
-        FieldCameraAnm_SetReturnAnimation(camera, &returnFlags, 10);
+        returnFlags.animateTargetPosition = TRUE;
+        FieldCameraAnim_SetReturnAnimation(camera, &returnFlags, 10);
         (*state)++;
     }
     case FLY_STEP_WAIT_RETURN_CAMERA:
@@ -215,7 +215,7 @@ GameEventReturnCode EventFly_Callback(GameEvent *event, u32 *state, void *data) 
         }
         FieldCamera_EnableDelay(camera);
         FieldNoGridMapper_SetCameraAreaEnabled(mapper, TRUE);
-        FieldCameraAnm_EVCameraEnd(camera);
+        FieldCameraAnim_EVCameraEnd(camera);
         FieldCamera_SetUseBoundaryEnable(camera, TRUE);
         return GAMEEVENT_DONE;
     }

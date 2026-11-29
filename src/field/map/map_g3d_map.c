@@ -96,7 +96,7 @@ BOOL FieldChunk_Draw(FieldChunk *chunk, G3DCamera *camera) {
     BOOL drawn = FALSE;
 
     if (FieldChunk_RenderMap(chunk) == TRUE) {
-        if (chunk->propResBank != NULL) {
+        if (chunk->propResourceBank != NULL) {
             FieldChunk_RenderProps(chunk, camera);
         }
         drawn = TRUE;
@@ -126,12 +126,12 @@ void FieldChunk_UnbindMapTextures(FieldChunk *chunk) {
     chunk->mapTextures = NULL;
 }
 
-void FieldChunk_BindPropResInstanceBank(FieldChunk *chunk, FieldPropResBank *bank) {
-    chunk->propResBank = bank;
+void FieldChunk_BindPropResourceInstanceBank(FieldChunk *chunk, FieldPropResBank *bank) {
+    chunk->propResourceBank = bank;
 }
 
-void FieldChunk_UnbindPropResInstanceBank(FieldChunk *chunk) {
-    chunk->propResBank = NULL;
+void FieldChunk_UnbindPropResourceInstanceBank(FieldChunk *chunk) {
+    chunk->propResourceBank = NULL;
 }
 
 void FieldPropSystem_InstantiateProp(FieldChunk *chunk, FieldPropInstance *instance, u32 propIndex) {
@@ -161,7 +161,7 @@ FieldPropInstance *FieldChunk_GetPropInstance(FieldChunk *chunk, u32 propIndex) 
     return instance;
 }
 
-void FieldChunk_ChangeDatID(FieldChunk *chunk, u32 datID) {
+void FieldChunk_ChangeDataID(FieldChunk *chunk, u32 dataID) {
     u16 magic;
     u32 i;
 
@@ -169,8 +169,8 @@ void FieldChunk_ChangeDatID(FieldChunk *chunk, u32 datID) {
     FieldChunk_UnbindModel(chunk);
     FieldChunk_FreeTexRsc(chunk);
     FieldChunk_ResetProps(chunk);
-    chunk->reqLoadDatID = datID;
-    GFL_ArcToolReadRange(chunk->arc, datID, 0, sizeof(magic), &magic);
+    chunk->requestLoadDataID = dataID;
+    GFL_ArcToolReadRange(chunk->arc, dataID, 0, sizeof(magic), &magic);
     i = 0;
     while (chunk->vtable[i].magic != 0xffffffff) {
         if (magic == chunk->vtable[i].magic) {
@@ -198,11 +198,11 @@ u16 FieldChunk_IsActive(FieldChunk *chunk) {
     return chunk->active;
 }
 
-void FieldChunk_SetWorldPos(FieldChunk *chunk, const VecFx32 *position) {
+void FieldChunk_SetWorldPosition(FieldChunk *chunk, const VecFx32 *position) {
     chunk->worldPos = *position;
 }
 
-void FieldChunk_GetWorldPos(FieldChunk *chunk, VecFx32 *position) {
+void FieldChunk_GetWorldPosition(FieldChunk *chunk, VecFx32 *position) {
     *position = chunk->worldPos;
 }
 
@@ -214,8 +214,8 @@ void GetChunkRawDataContainer(FieldChunk *chunk, void **container) {
     *container = chunk->container;
 }
 
-void FieldChunk_GetDatID(FieldChunk *chunk, u32 *datID) {
-    *datID = chunk->reqLoadDatID;
+void FieldChunk_GetDataID(FieldChunk *chunk, u32 *dataID) {
+    *dataID = chunk->requestLoadDataID;
 }
 
 void FieldChunk_GetRawDataLength(FieldChunk *chunk, u32 *length) {
@@ -259,17 +259,17 @@ void FieldChunk_ResetStreamer(FieldChunk *chunk) {
     chunk->loader.terrainLoadDone = 0;
 }
 
-void FieldChunk_BeginLoad(FieldChunk *chunk, u32 datID) {
+void FieldChunk_BeginLoad(FieldChunk *chunk, u32 dataID) {
     u8 *dest;
 
     if (chunk->disableStreamer) {
-        FieldChunk_LoadAtOnce(chunk, datID);
+        FieldChunk_LoadAtOnce(chunk, dataID);
         return;
     }
     dest = (u8 *)chunk->container + chunk->loader.nowLoadedLength;
-    chunk->loader.totalRawLength = GFL_ArcToolGetDataLength(chunk->arc, datID);
+    chunk->loader.totalRawLength = GFL_ArcToolGetDataLength(chunk->arc, dataID);
     chunk->loader.bufferLoadedLength = 0;
-    GFL_ArcToolReadRange(chunk->arc, datID, 0, chunk->streamerBufSize, dest);
+    GFL_ArcToolReadRange(chunk->arc, dataID, 0, chunk->streamerBufSize, dest);
     chunk->loader.nowLoadedLength += chunk->streamerBufSize;
     chunk->loader.bufferLoadedLength += chunk->streamerBufSize;
 }
@@ -315,8 +315,8 @@ BOOL FieldChunk_RenderMap(FieldChunk *chunk) {
 }
 
 void FieldChunk_RenderProps(FieldChunk *chunk, G3DCamera *camera) {
-    FieldPropResInstanceHandle *handles = chunk->propResBank->handles;
-    u32 count = chunk->propResBank->count;
+    FieldPropResInstanceHandle *handles = chunk->propResourceBank->handles;
+    u32 count = chunk->propResourceBank->count;
     s32 i;
     u32 resIndex;
     NNSG3dRenderObj *obj;
@@ -401,7 +401,7 @@ void FieldChunk_Reset(FieldChunk *chunk) {
     chunk->worldPos.y = 0;
     chunk->worldPos.z = 0;
     chunk->loader.state = 0;
-    chunk->reqLoadDatID = 0;
+    chunk->requestLoadDataID = 0;
     FieldChunk_ResetProps(chunk);
 }
 
@@ -482,11 +482,11 @@ G3DResource *FieldChunk_GetUsedTexRscCore(FieldChunk *chunk) {
     return chunk->texRsc;
 }
 
-void FieldChunk_LoadAtOnce(FieldChunk *chunk, u32 datID) {
+void FieldChunk_LoadAtOnce(FieldChunk *chunk, u32 dataID) {
     void *container = chunk->container;
-    u32 length = GFL_ArcToolGetDataLength(chunk->arc, datID);
+    u32 length = GFL_ArcToolGetDataLength(chunk->arc, dataID);
 
-    GFL_ArcToolRead(chunk->arc, datID, container);
+    GFL_ArcToolRead(chunk->arc, dataID, container);
     chunk->loader.totalRawLength = length;
     chunk->loader.nowLoadedLength = length;
     chunk->loader.bufferLoadedLength = length;

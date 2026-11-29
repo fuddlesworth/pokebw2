@@ -10,7 +10,7 @@
 #include "system/save_data/save_data_adventure.h"
 #include "system/save_data/save_data_save_control.h"
 
-BOOL Scrcmd_PepQuiz_PepQuizGenerate(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_PepQuiz_PepQuizGenerate(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     u16 hard = ScriptReadAny(vm, env);
     u16 *question = ScriptReadVar(vm, env);

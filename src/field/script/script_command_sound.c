@@ -25,9 +25,9 @@ typedef struct {
     // Plays the save's Chatot recording in place of Chatot's cry
     BOOL chatter;
     FieldScriptEnv *env;
-} PokeVoiceEvent;
+} PokemonVoiceEvent;
 
-static GameEventReturnCode EventPokeVoicePlay_Callback(GameEvent *event, u32 *state, void *data);
+static GameEventReturnCode EventPokemonVoicePlay_Callback(GameEvent *event, u32 *state, void *data);
 
 // Plays a cry with the save's Chatot recording, which Chatot's cry plays in place of its own. The callback reads the
 // species and form before it makes the recording's info, as the arguments of a call
@@ -38,7 +38,7 @@ static inline u32 playChatterVoice(u32 species, u32 form) {
     return PokeVoice_Play(species, form, 64, 0, 0, 0, 0, &chatterInfo);
 }
 
-BOOL Scrcmd_Sound_BGMPlay(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Sound_BGMPlay(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
 
@@ -48,7 +48,7 @@ BOOL Scrcmd_Sound_BGMPlay(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Sound_BGMPlayEx(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Sound_BGMPlayEx(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     u16 bgm = VM_Read16(vm);
@@ -60,7 +60,7 @@ BOOL Scrcmd_Sound_BGMPlayEx(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Sound_BGMFadeOutAll(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Sound_BGMFadeOutAll(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
 
@@ -70,7 +70,7 @@ BOOL Scrcmd_Sound_BGMFadeOutAll(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Sound_BGMFadeOut(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Sound_BGMFadeOut(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
 
@@ -79,7 +79,7 @@ BOOL Scrcmd_Sound_BGMFadeOut(VM *vm, FieldScriptEnv *env) {
 }
 
 // The BGM it reads is unused: the result is whether any BGM is playing
-BOOL Scrcmd_Sound_BGMIsPlaying(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Sound_BGMIsPlaying(VM *vm, FieldScriptEnv *env) {
     VM_Read16(vm);
     u16 *result = ScriptReadVar(vm, env);
 
@@ -97,13 +97,13 @@ static BOOL isSequenceNotPlaying(VM *vm, void *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Sound_BGMWait(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Sound_BGMWait(VM *vm, FieldScriptEnv *env) {
     VM_SetNativeCallback(vm, isSequenceNotPlaying);
     return TRUE;
 }
 
 // Fades the BGM players' volume
-BOOL Scrcmd_Sound_FadeBgmVolume(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Sound_FadeBgmVolume(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = GSYS_GetGameData(gsys);
     GSYS_GetField(gsys);
@@ -118,7 +118,7 @@ BOOL Scrcmd_Sound_FadeBgmVolume(VM *vm, FieldScriptEnv *env) {
 }
 
 // Fades the BGM players' volume back to full
-BOOL Scrcmd_Sound_RestoreBgmVolume(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Sound_RestoreBgmVolume(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = GSYS_GetGameData(gsys);
     GSYS_GetField(gsys);
@@ -136,7 +136,7 @@ enum {
     SOUND_FINISH_END,
 };
 
-// Finishes Scrcmd_Sound_FadeBgmVolume's sub event: the volume goes back to full at once
+// Finishes ScriptCommand_Sound_FadeBgmVolume's sub event: the volume goes back to full at once
 BOOL ScriptWork_RestoreBgmVolumeEvent(FinishScriptSubEventsWork *work, u32 *state) {
     FieldSound *fieldSound = GameData_GetFieldSoundSystem(GSYS_GetGameData(work->gsys));
 
@@ -151,7 +151,7 @@ BOOL ScriptWork_RestoreBgmVolumeEvent(FinishScriptSubEventsWork *work, u32 *stat
     return FALSE;
 }
 
-BOOL Scrcmd_Sound_BGMChangeMap(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Sound_BGMChangeMap(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = GSYS_GetGameData(gsys);
     Field *field = GSYS_GetField(gsys);
@@ -166,7 +166,7 @@ BOOL Scrcmd_Sound_BGMChangeMap(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Sound_BGMChangeMapEx(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Sound_BGMChangeMapEx(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = GSYS_GetGameData(gsys);
     Field *field = GSYS_GetField(gsys);
@@ -182,7 +182,7 @@ BOOL Scrcmd_Sound_BGMChangeMapEx(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Sound_BGMPlayPush(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Sound_BGMPlayPush(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GSYS_GetGameData(gsys);
     GSYS_GetField(gsys);
@@ -193,7 +193,7 @@ BOOL Scrcmd_Sound_BGMPlayPush(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Sound_BGMPush(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Sound_BGMPush(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
 
@@ -202,7 +202,7 @@ BOOL Scrcmd_Sound_BGMPush(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Sound_BGMPop(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Sound_BGMPop(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     u16 fadeOutFrames = ScriptReadAny(vm, env);
@@ -213,7 +213,7 @@ BOOL Scrcmd_Sound_BGMPop(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-// Finishes Scrcmd_Sound_BGMPush's sub event: the pushed BGM comes back
+// Finishes ScriptCommand_Sound_BGMPush's sub event: the pushed BGM comes back
 BOOL FieldScriptSubEventFinish_MEPlayback(FinishScriptSubEventsWork *work, u32 *state) {
     ScriptWork *scriptWork = work->scriptWork;
     ScriptWork_GetFieldWork(scriptWork);
@@ -229,7 +229,7 @@ BOOL FieldScriptSubEventFinish_MEPlayback(FinishScriptSubEventsWork *work, u32 *
     return FALSE;
 }
 
-BOOL Scrcmd_Sound_BGMAmbienceResume(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Sound_BGMAmbienceResume(VM *vm, FieldScriptEnv *env) {
     FieldSnd_ResumeAmbience(GameData_GetFieldSoundSystem(GSYS_GetGameData(FieldScriptEnv_GetGameSystem(env))),
                             FIELD_SND_AMBIENCE_STOP_SCRIPT_BGM);
     FieldScriptSubEvent_Unregister(SCRIPT_SUB_EVENT_BGM_PLAY);
@@ -257,7 +257,7 @@ static void ScriptWork_SESyncStoppedPlayers(ScriptWork *work) {
     }
 }
 
-static void ScriptWork_SESetSndBit(ScriptWork *work, u16 se) {
+static void ScriptWork_SESetSoundBit(ScriptWork *work, u16 se) {
     u8 *mask = ScriptWork_GetSEBitMask(work);
 
     *mask |= (u8)(1 << GFL_SndSeqGetPlayerIndex(se));
@@ -289,17 +289,17 @@ static void ScriptWork_SEStop(ScriptWork *work) {
     *mask = 0;
 }
 
-BOOL Scrcmd_Sound_SEPlay(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Sound_SEPlay(VM *vm, FieldScriptEnv *env) {
     u16 se = ScriptReadAny(vm, env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
 
     ScriptWork_SESyncStoppedPlayers(work);
     GFL_SndSEPlay(se);
-    ScriptWork_SESetSndBit(work, se);
+    ScriptWork_SESetSoundBit(work, se);
     return FALSE;
 }
 
-BOOL Scrcmd_Sound_SEStop(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Sound_SEStop(VM *vm, FieldScriptEnv *env) {
     ScriptWork_SEStop(FieldScriptEnv_GetScriptWork(env));
     return FALSE;
 }
@@ -311,12 +311,12 @@ static BOOL ScriptNative_SEWait(VM *vm, void *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Sound_SEWait(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Sound_SEWait(VM *vm, FieldScriptEnv *env) {
     VM_SetNativeCallback(vm, ScriptNative_SEWait);
     return TRUE;
 }
 
-BOOL Scrcmd_Sound_MEPlay(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Sound_MEPlay(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
 
@@ -337,18 +337,18 @@ static BOOL ScriptNative_MEWait(VM *vm, void *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_Sound_MEWait(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Sound_MEWait(VM *vm, FieldScriptEnv *env) {
     VM_SetNativeCallback(vm, ScriptNative_MEWait);
     return TRUE;
 }
 
-BOOL Scrcmd_Sound_PVPlay(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Sound_PVPlay(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     u16 species = ScriptReadAny(vm, env);
     u16 form = ScriptReadAny(vm, env);
-    GameEvent *event = GameEvent_Create(gsys, NULL, EventPokeVoicePlay_Callback, sizeof(PokeVoiceEvent));
-    PokeVoiceEvent *voice = GameEvent_GetData(event);
+    GameEvent *event = GameEvent_Create(gsys, NULL, EventPokemonVoicePlay_Callback, sizeof(PokemonVoiceEvent));
+    PokemonVoiceEvent *voice = GameEvent_GetData(event);
 
     voice->species = species;
     voice->form = form;
@@ -358,13 +358,13 @@ BOOL Scrcmd_Sound_PVPlay(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_Sound_PokeVoicePlay(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Sound_PokemonVoicePlay(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     u16 species = ScriptReadAny(vm, env);
     u16 form = ScriptReadAny(vm, env);
-    GameEvent *event = GameEvent_Create(gsys, NULL, EventPokeVoicePlay_Callback, sizeof(PokeVoiceEvent));
-    PokeVoiceEvent *voice = GameEvent_GetData(event);
+    GameEvent *event = GameEvent_Create(gsys, NULL, EventPokemonVoicePlay_Callback, sizeof(PokemonVoiceEvent));
+    PokemonVoiceEvent *voice = GameEvent_GetData(event);
 
     voice->species = species;
     voice->form = form;
@@ -375,32 +375,32 @@ BOOL Scrcmd_Sound_PokeVoicePlay(VM *vm, FieldScriptEnv *env) {
 }
 
 static BOOL ScriptNative_VoiceWait(VM *vm, void *env) {
-    if (PokeVoice_IsPlaying(GetScrEnvNowPkmVoice(env)) == FALSE) {
+    if (PokeVoice_IsPlaying(GetScriptEnvNowPkmVoice(env)) == FALSE) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL Scrcmd_Sound_PVWait(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Sound_PVWait(VM *vm, FieldScriptEnv *env) {
     VM_SetNativeCallback(vm, ScriptNative_VoiceWait);
     return TRUE;
 }
 
-BOOL Scrcmd_Sound_ISSSwitchEnable(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Sound_InteractiveSoundSwitchEnable(VM *vm, FieldScriptEnv *env) {
     ISSSwitchSys *switchSys = ISS_GetSwitchSys(GameSystem_GetISS(FieldScriptEnv_GetGameSystem(env)));
 
     ISSSwitchSys_ReqSwitchFadeIn(switchSys, ScriptReadAny(vm, env));
     return FALSE;
 }
 
-BOOL Scrcmd_Sound_ISSSwitchDisable(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Sound_InteractiveSoundSwitchDisable(VM *vm, FieldScriptEnv *env) {
     ISSSwitchSys *switchSys = ISS_GetSwitchSys(GameSystem_GetISS(FieldScriptEnv_GetGameSystem(env)));
 
     ISSSwitchSys_ReqSwitchFadeOut(switchSys, ScriptReadAny(vm, env));
     return FALSE;
 }
 
-BOOL Scrcmd_Sound_ISSSwitchQuery(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_Sound_InteractiveSoundSwitchQuery(VM *vm, FieldScriptEnv *env) {
     ISSSwitchSys *switchSys = ISS_GetSwitchSys(GameSystem_GetISS(FieldScriptEnv_GetGameSystem(env)));
     u16 *result = ScriptReadVar(vm, env);
 
@@ -408,9 +408,9 @@ BOOL Scrcmd_Sound_ISSSwitchQuery(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-// Plays the cry once no other sound blocks it, and keeps its handle for Scrcmd_Sound_PVWait
-static GameEventReturnCode EventPokeVoicePlay_Callback(GameEvent *event, u32 *state, void *data) {
-    PokeVoiceEvent *voice = data;
+// Plays the cry once no other sound blocks it, and keeps its handle for ScriptCommand_Sound_PVWait
+static GameEventReturnCode EventPokemonVoicePlay_Callback(GameEvent *event, u32 *state, void *data) {
+    PokemonVoiceEvent *voice = data;
     u32 handle;
 
     if (GFL_SndIsLoadThreadRunning()) {
@@ -421,6 +421,6 @@ static GameEventReturnCode EventPokeVoicePlay_Callback(GameEvent *event, u32 *st
     } else {
         handle = PokeVoice_Play(voice->species, voice->form, 64, 0, 0, 0, 0, NULL);
     }
-    SetScrEnvNowPkmVoice(voice->env, handle);
+    SetScriptEnvNowPkmVoice(voice->env, handle);
     return GAMEEVENT_DONE;
 }

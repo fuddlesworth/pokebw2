@@ -8,11 +8,11 @@
 #include "struct_decls.h"
 #include "system/game/game_vm.h"
 
-BOOL Scrcmd_Net_GameCommGetStatus(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Net_WifiListHasValidProfile(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Net_WifiListCountFriends(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Net_NetConnectWiFiClub(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Net_NetConnectGTS(VM *vm, FieldScriptEnv *env);
-BOOL Scrcmd_Net_NetConnectGTSNegotiation(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Net_GameCommGetStatus(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Net_WifiListHasValidProfile(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Net_WifiListCountFriends(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Net_NetConnectWiFiClub(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Net_NetConnectGTS(VM *vm, FieldScriptEnv *env);
+BOOL ScriptCommand_Net_NetConnectGTSNegotiation(VM *vm, FieldScriptEnv *env);
 
 #endif // POKEBW2_FIELD_SCRIPT_SCRIPT_COMMAND_NET_H

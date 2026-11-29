@@ -75,7 +75,7 @@ u32 HeightEx_GetAreaHeight(u8 index, HeightExList *list) {
     return list->entries[index].value;
 }
 
-u32 HeightEx_GetAreaAttr(u8 index, HeightExList *list) {
+u32 HeightEx_GetAreaAttribute(u8 index, HeightExList *list) {
     return list->entries[index].flags;
 }
 

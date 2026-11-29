@@ -102,13 +102,13 @@ static void shayminTransform(PartyPkm *pkm);
 static void DayCare_SyncPokedex(DayCare *dayCare, PartyPkm *pkm);
 static void setPartyHasSpaceToConst(Field *field);
 static void setPartyFullToConst(Field *field);
-static u32 DayCare_CalcNewExp(u32 exp, u32 steps);
+static u32 DayCare_CalculationNewExp(u32 exp, u32 steps);
 static void DayCare_CommitPkmGrowth(PartyPkm *pkm, u32 steps);
 static void writeLvUpMoveOpenSlot(PartyPkm *pkm, u32 move);
 static BOOL DayCare_MonKnowsMove(PartyPkm *pkm, int move);
 static void DayCareSave_ShiftPkms(DayCareSave *save);
-static u32 DayCare_CalcBaseEggSpawnChance(PartyPkm *pkm1, PartyPkm *pkm2);
-static u32 DayCare_CalcBaseEggSpawnChanceCore(PartyPkm *pkm1, PartyPkm *pkm2);
+static u32 DayCare_CalculationBaseEggSpawnChance(PartyPkm *pkm1, PartyPkm *pkm2);
+static u32 DayCare_CalculationBaseEggSpawnChanceCore(PartyPkm *pkm1, PartyPkm *pkm2);
 static BOOL DayCare_CheckEggSpawn(DayCare *dayCare);
 static void DayCare_CreateChildPkm(DayCare *dayCare, PartyPkm *egg);
 static void updateChatotPartyStatus(Field *field, PokeParty *party);
@@ -264,7 +264,7 @@ u8 DayCare_GetPkmCount(DayCare *dayCare) {
     return DayCareSave_GetPkmCount(dayCare->save);
 }
 
-u32 DayCare_CalcNewLevel(DayCare *dayCare, u32 slot) {
+u32 DayCare_CalculationNewLevel(DayCare *dayCare, u32 slot) {
     PartyPkm *pkm;
     u32 species;
     u32 form;
@@ -278,19 +278,20 @@ u32 DayCare_CalcNewLevel(DayCare *dayCare, u32 slot) {
     form = PokeParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
     exp = PokeParty_GetParam(pkm, PKM_PARAM_EXP, NULL);
     PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
-    return CalcLevelByExp(species, form, DayCare_CalcNewExp(exp, DayCareSave_GetPkmStepCounter(dayCare->save, slot)));
+    return CalcLevelByExp(species, form,
+                          DayCare_CalculationNewExp(exp, DayCareSave_GetPkmStepCounter(dayCare->save, slot)));
 }
 
-u32 DayCare_CalcLevelGain(DayCare *dayCare, u32 slot) {
+u32 DayCare_CalculationLevelGain(DayCare *dayCare, u32 slot) {
     u32 level = PokeParty_GetParam(DayCareSave_GetPkm(dayCare->save, slot), PKM_PARAM_LEVEL, NULL);
-    return DayCare_CalcNewLevel(dayCare, slot) - level;
+    return DayCare_CalculationNewLevel(dayCare, slot) - level;
 }
 
-u32 DayCare_CalcWithdrawCost(DayCare *dayCare, u32 slot) {
-    return (DayCare_CalcLevelGain(dayCare, slot) + 1) * 100;
+u32 DayCare_CalculationWithdrawCost(DayCare *dayCare, u32 slot) {
+    return (DayCare_CalculationLevelGain(dayCare, slot) + 1) * 100;
 }
 
-u32 DayCare_CalcEggSpawnChance(DayCare *dayCare) {
+u32 DayCare_CalculationEggSpawnChance(DayCare *dayCare) {
     u8 chance;
     PartyPkm *pkm1;
     PartyPkm *pkm2;
@@ -301,7 +302,7 @@ u32 DayCare_CalcEggSpawnChance(DayCare *dayCare) {
     }
     pkm1 = DayCareSave_GetPkm(dayCare->save, 0);
     pkm2 = DayCareSave_GetPkm(dayCare->save, 1);
-    chance = DayCare_CalcBaseEggSpawnChance(pkm1, pkm2);
+    chance = DayCare_CalculationBaseEggSpawnChance(pkm1, pkm2);
     bag = GameData_GetBag(GSYS_GetGameData(Field_GetGameSystem(dayCare->field)));
     if (BagSave_CheckAmount(bag, ITEM_OVAL_CHARM, 1, dayCare->heapId)) {
         switch (chance) {
@@ -326,7 +327,7 @@ PartyPkm *DayCare_GetPkm(DayCare *dayCare, u32 slot) {
     return DayCareSave_GetPkm(dayCare->save, slot);
 }
 
-static u32 DayCare_CalcNewExp(u32 exp, u32 steps) {
+static u32 DayCare_CalculationNewExp(u32 exp, u32 steps) {
     u64 sum = (u64)exp + steps;
 
     if (sum > 0xffffffff) {
@@ -342,7 +343,7 @@ static void DayCare_CommitPkmGrowth(PartyPkm *pkm, u32 steps) {
     u32 maxExp = PML_UtilGetPkmLvExp(species, form, 100);
     int oldLevel = PokeParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
     u32 exp = PokeParty_GetParam(pkm, PKM_PARAM_EXP, NULL);
-    u32 newExp = DayCare_CalcNewExp(exp, steps);
+    u32 newExp = DayCare_CalculationNewExp(exp, steps);
     int newLevel;
     int i;
 
@@ -410,7 +411,7 @@ static void DayCareSave_ShiftPkms(DayCareSave *save) {
     }
 }
 
-static u32 DayCare_CalcBaseEggSpawnChance(PartyPkm *pkm1, PartyPkm *pkm2) {
+static u32 DayCare_CalculationBaseEggSpawnChance(PartyPkm *pkm1, PartyPkm *pkm2) {
     u32 species[2];
     u32 form[2];
     u32 sex[2];
@@ -437,7 +438,7 @@ static u32 DayCare_CalcBaseEggSpawnChance(PartyPkm *pkm1, PartyPkm *pkm2) {
         return 0;
     }
     if (species[0] == SPECIES_DITTO || species[1] == SPECIES_DITTO) {
-        return DayCare_CalcBaseEggSpawnChanceCore(pkm1, pkm2);
+        return DayCare_CalculationBaseEggSpawnChanceCore(pkm1, pkm2);
     }
     if (sex[0] == sex[1]) {
         return 0;
@@ -449,10 +450,10 @@ static u32 DayCare_CalcBaseEggSpawnChance(PartyPkm *pkm1, PartyPkm *pkm2) {
         eggGroup2[0] != eggGroup2[1]) {
         return 0;
     }
-    return DayCare_CalcBaseEggSpawnChanceCore(pkm1, pkm2);
+    return DayCare_CalculationBaseEggSpawnChanceCore(pkm1, pkm2);
 }
 
-static u32 DayCare_CalcBaseEggSpawnChanceCore(PartyPkm *pkm1, PartyPkm *pkm2) {
+static u32 DayCare_CalculationBaseEggSpawnChanceCore(PartyPkm *pkm1, PartyPkm *pkm2) {
     u32 species[2];
     u32 ids[2];
     PartyPkm *pkms[2];
@@ -483,7 +484,7 @@ static BOOL DayCare_CheckEggSpawn(DayCare *dayCare) {
     if (steps > 0xff) {
         dayCare->steps = 0;
         if ((int)DayCareSave_GetPkmCount(dayCare->save) >= 2) {
-            u32 chance = DayCare_CalcEggSpawnChance(dayCare);
+            u32 chance = DayCare_CalculationEggSpawnChance(dayCare);
             if (GFL_RandomLCAlt(1600) < chance) {
                 return TRUE;
             }

@@ -71,7 +71,7 @@ PARAM_PREFIXES = {
 }
 
 
-# The moves of the type move tutor, by their bit in the record's first tutor word: PokeParty_GetTutorMoveID tests bits 0
+# The moves of the type move tutor, by their bit in the record's first tutor word: PokemonParty_GetTutorMoveID tests bits 0
 # to 5 for the pledges and the starters' ultimate moves, and bit 6, Draco Meteor, is set for dragons only
 TYPE_TUTOR_MOVES = ["MOVE_GRASS_PLEDGE", "MOVE_FIRE_PLEDGE", "MOVE_WATER_PLEDGE", "MOVE_FRENZY_PLANT",
                     "MOVE_BLAST_BURN", "MOVE_HYDRO_CANNON", "MOVE_DRACO_METEOR"]

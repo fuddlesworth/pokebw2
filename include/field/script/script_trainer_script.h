@@ -33,7 +33,7 @@ void SetupTrainerClashSlot(GameEvent *event, int index, const TrainerClashData *
 u16 GetNPCTrainerIDFromSCRID(u32 scriptId);
 u16 GetNormalSCRIDFromTrainerID(u32 trainerId);
 u16 GetPairMember2SCRIDFromTrainerID(u32 trainerId);
-BOOL isTrainerScrIdDoublePair2(u32 scriptId);
+BOOL isTrainerScriptIdDoublePair2(u32 scriptId);
 BOOL isDoubleBattle(u32 trainerId);
 u8 getBattleType(u16 trainerId);
 BOOL TrainerFlagGet(EventWork *eventWork, u16 trainerId);

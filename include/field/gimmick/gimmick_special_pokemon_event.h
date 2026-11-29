@@ -10,13 +10,13 @@
 
 // A jump of the Pokémon: mode 0 sets it off from the start, which is the player, and 1 lands it at the end. frames is
 // how long the jump takes
-GameEvent *SpPokeEvent_CreateJump(GameSystem *gsys, u16 mode, const VecFx32 *start, const VecFx32 *end, fx32 height,
-                                  u32 frames);
-void SpPokeEvent_Appear(GameSystem *gsys, u16 mode, const VecFx32 *pos);
-GameEvent *SpPokeEvent_CreateWaitFrame(GameSystem *gsys, u16 mode);
-GameEvent *SpPokeEvent_CreateWaitAnimEnd(GameSystem *gsys, u16 mode);
+GameEvent *SpecialPokemonEvent_CreateJump(GameSystem *gsys, u16 mode, const VecFx32 *start, const VecFx32 *end,
+                                          fx32 height, u32 frames);
+void SpecialPokemonEvent_Appear(GameSystem *gsys, u16 mode, const VecFx32 *pos);
+GameEvent *SpecialPokemonEvent_CreateWaitFrame(GameSystem *gsys, u16 mode);
+GameEvent *SpecialPokemonEvent_CreateWaitAnimEnd(GameSystem *gsys, u16 mode);
 // Shows actor 2 at pos and, at a frame of its animation, replaces the actor actorId with the zone's own definition of
 // the NPC uid
-GameEvent *SpPokeEvent_CreateAppear(GameSystem *gsys, const VecFx32 *pos, u16 actorId, u16 uid);
+GameEvent *SpecialPokemonEvent_CreateAppear(GameSystem *gsys, const VecFx32 *pos, u16 actorId, u16 uid);
 
 #endif // POKEBW2_FIELD_GIMMICK_GIMMICK_SPECIAL_POKEMON_EVENT_H

@@ -85,7 +85,7 @@ typedef struct {
     void *gimmickData;
     FieldExpObjSystem *expObj;
     FieldPlayer *player;
-    MMSys *mmSys;
+    MMSys *mmSystem;
     FieldActor *playerActor;
     FieldCamera *camera;
     EventWork *eventWork;
@@ -204,7 +204,7 @@ void GymInsect_Init(Field *field) {
     wk->tailHeapId = HEAPID_TAIL(HEAPID_FIELDMAP);
     wk->expObj = Field_GetExpObjSystem(field);
     wk->player = Field_GetPlayer(field);
-    wk->mmSys = GameData_GetMMSys(wk->gameData);
+    wk->mmSystem = GameData_GetMMSys(wk->gameData);
     wk->playerActor = FieldPlayer_GetActor(wk->player);
     wk->camera = Field_GetCameraSystem(field);
     wk->eventWork = GameData_GetEventWork(wk->gameData);
@@ -246,9 +246,9 @@ static u8 GymInsect_FindRide(GymInsectWork *wk, GameSystem *gsys, u8 dir) {
     GridPos pos;
 
     FldAct_GetGPos(wk->playerActor, &pos);
-    AdjusGridXZByDir(dir, &pos.x, &pos.z, 1);
+    AdjusGridXZByDirection(dir, &pos.x, &pos.z, 1);
     ahead = pos;
-    AdjusGridXZByDir(dir, &ahead.x, &ahead.z, 1);
+    AdjusGridXZByDirection(dir, &ahead.x, &ahead.z, 1);
     for (i = 0; i < NELEMS(sRides); i++) {
         entry = &sRides[i];
         if (wk->inZone488 != entry->zone488) {
@@ -333,7 +333,7 @@ static GameEventReturnCode GymInsect_RideEvent(GameEvent *event, u32 *state, voi
     switch (*state) {
     case RIDE_STEP_WAIT_PLAYER:
         if (IsAllActorAcmdFinished(wk->playerActor)) {
-            DisableAllActorsMovement(wk->mmSys);
+            DisableAllActorsMovement(wk->mmSystem);
             EventScriptCall_Start(event, 1, NULL, 0, wk->tailHeapId);
             (*state)++;
         }
@@ -375,7 +375,7 @@ static GameEventReturnCode GymInsect_RideEvent(GameEvent *event, u32 *state, voi
         }
         break;
     default:
-        EnableAllActorsMovement(wk->mmSys);
+        EnableAllActorsMovement(wk->mmSystem);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -395,7 +395,7 @@ static GameEventReturnCode GymInsect_RideEventZone488(GameEvent *event, u32 *sta
     switch (*state) {
     case ZONE488_STEP_WAIT_PLAYER:
         if (IsAllActorAcmdFinished(wk->playerActor)) {
-            DisableAllActorsMovement(wk->mmSys);
+            DisableAllActorsMovement(wk->mmSystem);
             EventScriptCall_Start(event, ride->entry->script + 1, NULL, 0, wk->tailHeapId);
             (*state)++;
         }
@@ -404,7 +404,7 @@ static GameEventReturnCode GymInsect_RideEventZone488(GameEvent *event, u32 *sta
         SetActorHidden(wk->playerActor, TRUE);
         GymInsect_StartRide(wk, ride);
         FieldCamera_DisableDelay(wk->camera);
-        FieldCamera_CalcTransform(wk->camera, 0);
+        FieldCamera_CalculationTransform(wk->camera, 0);
         FieldCamera_EnableDelay(wk->camera);
         FieldFadeTCB_Start(wk->gsys, wk->field, FIELD_FADE_TYPE_IN_QUICK, 0, 0);
         (*state)++;
@@ -412,7 +412,7 @@ static GameEventReturnCode GymInsect_RideEventZone488(GameEvent *event, u32 *sta
     case ZONE488_STEP_RIDING:
         if (GymInsect_StepRide(wk, ride)) {
             GymInsect_EndRide(wk, ride);
-            FldAct_SetShadowGroup(FieldPlayer_GetActor(wk->player), 1);
+            FieldActor_SetShadowGroup(FieldPlayer_GetActor(wk->player), 1);
             (*state)++;
         }
         break;
@@ -423,7 +423,7 @@ static GameEventReturnCode GymInsect_RideEventZone488(GameEvent *event, u32 *sta
         }
         break;
     default:
-        EnableAllActorsMovement(wk->mmSys);
+        EnableAllActorsMovement(wk->mmSystem);
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -469,7 +469,7 @@ static void GymInsect_EndRide(GymInsectWork *wk, RideWork *ride) {
     if (ride->entry->destX + ride->entry->destY + ride->entry->destZ != 0) {
         ConvGXZToVector(ride->entry->destX, ride->entry->destZ, &pos);
         pos.y = ride->entry->destY * FX32_CONST(16);
-        FieldPlayer_SetWPos(wk->player, &pos);
+        FieldPlayer_SetWPosition(wk->player, &pos);
     }
     GFL_SndStop();
     FieldExpObj_SetActorHidden(wk->expObj, 0, ACTOR_RIDE, TRUE);
@@ -488,7 +488,7 @@ static void GymInsect_UpdateRide(GymInsectWork *wk, RideWork *ride) {
     }
     pos.x += FX32_CONST(256);
     pos.z += FX32_CONST(256);
-    FieldPlayer_SetWPos(wk->player, &pos);
+    FieldPlayer_SetWPosition(wk->player, &pos);
     GFL_SndPlayerSetParams(ride->soundPlayer, -1, GymInsect_GetRideSpeedParam(ride), -1);
     {
         VecFx32 rotation = { 0, 0, 0 };
@@ -528,7 +528,7 @@ static BOOL GymInsect_StepRide(GymInsectWork *wk, RideWork *ride) {
 // Plays the effect on the tile ahead of the player, turned the way the player faces, for a script
 void GymInsect_ShowEffect(Field *field) {
     GymInsectWork *wk = Field_GetGimmickWorkBlock(field, GIMMICK_ID);
-    TCBManager *tcbManager = Field_GetTCBMgr(field);
+    TCBManager *tcbManager = Field_GetTCBManager(field);
     EffectWork *effect =
         GFL_HeapAllocate(HEAPID_TAIL(Field_GetHeapID(field)), sizeof(EffectWork), TRUE, "gym_insect.c", 656);
     SRTMatrix *matrix;
@@ -541,7 +541,7 @@ void GymInsect_ShowEffect(Field *field) {
     matrix = FieldExpObj_GetActorMatrixPtr(wk->expObj, 0, ACTOR_EFFECT);
     dir = GetActorFaceDir(effect->playerActor);
     CopyActorWPos(effect->playerActor, &matrix->translation);
-    ExpandVecInGridDir(dir, &matrix->translation, FX32_CONST(32));
+    ExpandVecInGridDirection(dir, &matrix->translation, FX32_CONST(32));
     angle = 0;
     if (dir == DIR_LEFT) {
         angle = 90;
@@ -627,7 +627,7 @@ static void GymInsect_InitObjects(GymInsectWork *wk) {
             FieldExpObj_SetAnm(wk->expObj, 0, object, i, TRUE);
             FieldExpObjAnm_SetLooped(anm, FALSE);
             FieldExpObjAnm_SetPaused(anm, TRUE);
-            FieldExpObj_SetAnmFrame(wk->expObj, 0, object, i, FieldExpObjAnm_GetLastFrame(anm) * wk->objectFlags[j]);
+            FieldExpObj_SetAnmFrame(wk->expObj, 0, object, i, FieldExpObjAnim_GetLastFrame(anm) * wk->objectFlags[j]);
         }
     }
 }

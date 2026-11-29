@@ -33,10 +33,10 @@ static void HallOfFameTeam_Set(HallOfFameTeam *team, PokeParty *party, const RTC
     BOOL wasEncrypted;
     PartyPkm *pkm;
     HallOfFameSavePokemon *pokemon;
-    StrBuf *strbuf;
+    StrBuf *stringBuffer;
 
     count = PokeParty_GetPkmCount(party);
-    strbuf = GFL_StrBufCreate(HALL_OF_FAME_NICKNAME_LENGTH, heapId);
+    stringBuffer = GFL_StrBufCreate(HALL_OF_FAME_NICKNAME_LENGTH, heapId);
     MI_CpuFill8(team->pokemon, 0, sizeof(team->pokemon));
     for (i = 0, slot = 0; i < count; i++) {
         pkm = PokeParty_GetPkm(party, i);
@@ -53,11 +53,11 @@ static void HallOfFameTeam_Set(HallOfFameTeam *team, PokeParty *party, const RTC
             pokemon->moves[1] = PokeParty_GetParam(pkm, PKM_PARAM_MOVE1 + 1, NULL);
             pokemon->moves[2] = PokeParty_GetParam(pkm, PKM_PARAM_MOVE1 + 2, NULL);
             pokemon->moves[3] = PokeParty_GetParam(pkm, PKM_PARAM_MOVE1 + 3, NULL);
-            if (strbuf != NULL) {
-                PokeParty_GetParam(pkm, PKM_PARAM_NICKNAME, strbuf);
-                GFL_StrBufStoreString(strbuf, pokemon->nickname, HALL_OF_FAME_NICKNAME_LENGTH);
-                PokeParty_GetParam(pkm, PKM_PARAM_OT_NAME, strbuf);
-                GFL_StrBufStoreString(strbuf, pokemon->trainerName, HALL_OF_FAME_TRAINER_NAME_LENGTH);
+            if (stringBuffer != NULL) {
+                PokeParty_GetParam(pkm, PKM_PARAM_NICKNAME, stringBuffer);
+                GFL_StrBufStoreString(stringBuffer, pokemon->nickname, HALL_OF_FAME_NICKNAME_LENGTH);
+                PokeParty_GetParam(pkm, PKM_PARAM_OT_NAME, stringBuffer);
+                GFL_StrBufStoreString(stringBuffer, pokemon->trainerName, HALL_OF_FAME_TRAINER_NAME_LENGTH);
             } else {
                 pokemon->nickname[0] = GFL_StrBufGetTerminator();
                 pokemon->trainerName[0] = GFL_StrBufGetTerminator();
@@ -69,8 +69,8 @@ static void HallOfFameTeam_Set(HallOfFameTeam *team, PokeParty *party, const RTC
     team->year = date->year;
     team->month = date->month;
     team->day = date->day;
-    if (strbuf != NULL) {
-        GFL_StrBufFree(strbuf);
+    if (stringBuffer != NULL) {
+        GFL_StrBufFree(stringBuffer);
     }
 }
 

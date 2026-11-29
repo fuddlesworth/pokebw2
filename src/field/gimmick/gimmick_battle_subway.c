@@ -51,12 +51,12 @@ typedef struct {
     u32 gimmickId;
 } BSubwayZoneGimmick;
 
-typedef void (*BSubwayGimmickFunc)(BSubwayGimmickWork *work, Field *field);
+typedef void (*BSubwayGimmickFunction)(BSubwayGimmickWork *work, Field *field);
 
 typedef struct {
-    BSubwayGimmickFunc setup;
-    BSubwayGimmickFunc end;
-    BSubwayGimmickFunc move;
+    BSubwayGimmickFunction setup;
+    BSubwayGimmickFunction end;
+    BSubwayGimmickFunction move;
 } BSubwayGimmickFuncs;
 
 static void TrainSetup(BSubwayGimmickWork *work, Field *field);
@@ -160,7 +160,7 @@ void FieldGimmickBSubway_StartTrainEffect(Field *field, u32 trainIdx, const VecF
     state = GameData_GetGimmickState(GSYS_GetGameData(Field_GetGameSystem(field)));
     GetZoneGimmick(Field_GetPlayerStateZoneID(field), &gimmickId, &index);
     train = ((BSubwayGimmickWork *)GimmickState_GetUserData(state, gimmickId))->data;
-    train->effect = FldeffBtrain_Start(Field_GetFieldEffects(field), trainIdx, pos);
+    train->effect = FieldEffectBtrain_Start(Field_GetFieldEffects(field), trainIdx, pos);
 }
 
 FieldEffectTask *FieldGimmickBSubway_GetTrainEffect(Field *field) {
@@ -183,7 +183,7 @@ static void TrainSetup(BSubwayGimmickWork *work, Field *field) {
 
     effects = Field_GetFieldEffects(field);
     work->data = GFL_HeapAllocate(work->heapId, sizeof(TrainWork), TRUE, "field_gimmick_bsubway.c", 274);
-    id = FLDEFF_BTRAIN;
+    id = FIELD_EFFECT_BTRAIN;
     FieldEffects_Load(effects, &id, 1);
 }
 

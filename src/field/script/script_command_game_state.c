@@ -36,7 +36,7 @@
 #include "system/save_data/save_data_save_control.h"
 #include "system/zone/zone_data.h"
 
-BOOL Scrcmd_GameState_GameGetVersion(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_GameGetVersion(VM *vm, FieldScriptEnv *env) {
     u16 *value = ScriptReadVar(vm, env);
 #if defined(BLACK2)
     *value = VERSION_BLACK2;
@@ -46,7 +46,7 @@ BOOL Scrcmd_GameState_GameGetVersion(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_ConfigToggleKanji(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_ConfigToggleKanji(VM *vm, FieldScriptEnv *env) {
     GameData *gameData;
     SaveControl *save;
     Config *trainerData;
@@ -65,7 +65,7 @@ BOOL Scrcmd_GameState_ConfigToggleKanji(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_ConfigGetKanji(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_ConfigGetKanji(VM *vm, FieldScriptEnv *env) {
     GameData *gameData;
     SaveControl *save;
     Config *trainerData;
@@ -79,20 +79,20 @@ BOOL Scrcmd_GameState_ConfigGetKanji(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_Random(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_Random(VM *vm, FieldScriptEnv *env) {
     u16 *value = ScriptReadVar(vm, env);
     u16 range = ScriptReadAny(vm, env);
     *value = GFL_RandomLC(range);
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_RTGetTextFile(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_RTGetTextFile(VM *vm, FieldScriptEnv *env) {
     u16 *value = ScriptReadVar(vm, env);
-    *value = GetFieldScriptMsgFileNo(env);
+    *value = GetFieldScriptMessageFileNumber(env);
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_TrainerCardGetStars(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_TrainerCardGetStars(VM *vm, FieldScriptEnv *env) {
     GameData *gameData;
     u16 *value;
 
@@ -102,21 +102,21 @@ BOOL Scrcmd_GameState_TrainerCardGetStars(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_RTCGetDayPart(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_RTCGetDayPart(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     u16 *value = ScriptReadVar(vm, env);
     *value = GameData_GetDayPeriod(gameData);
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_RTCGetWeekDay(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_RTCGetWeekDay(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     u16 *value = ScriptReadVar(vm, env);
     *value = getCurrentDayOfWeek(gameData);
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_RTCGetDate(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_RTCGetDate(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     u16 *month = ScriptReadVar(vm, env);
     u16 *day = ScriptReadVar(vm, env);
@@ -125,7 +125,7 @@ BOOL Scrcmd_GameState_RTCGetDate(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_RTCGetTime(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_RTCGetTime(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     u16 *hour = ScriptReadVar(vm, env);
     u16 *minute = ScriptReadVar(vm, env);
@@ -134,14 +134,14 @@ BOOL Scrcmd_GameState_RTCGetTime(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_RTCGetSeason(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_RTCGetSeason(VM *vm, FieldScriptEnv *env) {
     u16 *value = ScriptReadVar(vm, env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     *value = GameData_GetSeason(gameData);
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_TrainerCardGetBirthDate(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_TrainerCardGetBirthDate(VM *vm, FieldScriptEnv *env) {
     u16 *month;
     u16 *day;
     OSOwnerInfoEx info;
@@ -154,7 +154,7 @@ BOOL Scrcmd_GameState_TrainerCardGetBirthDate(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_TrainerCardGetSex(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_TrainerCardGetSex(VM *vm, FieldScriptEnv *env) {
     u16 *value;
     GameData *gameData;
     PlayerState *state;
@@ -166,7 +166,7 @@ BOOL Scrcmd_GameState_TrainerCardGetSex(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_TrainerCardHasBadge(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_TrainerCardHasBadge(VM *vm, FieldScriptEnv *env) {
     u16 *value;
     u16 badgeId;
     GameData *gameData;
@@ -180,7 +180,7 @@ BOOL Scrcmd_GameState_TrainerCardHasBadge(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_TrainerCardAddBadge(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_TrainerCardAddBadge(VM *vm, FieldScriptEnv *env) {
     u16 badgeId;
     GameData *gameData;
     TrainerCardSave *card;
@@ -197,7 +197,7 @@ BOOL Scrcmd_GameState_TrainerCardAddBadge(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_TrainerCardGetBadgeCount(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_TrainerCardGetBadgeCount(VM *vm, FieldScriptEnv *env) {
     u16 *value;
     GameData *gameData;
     TrainerCardSave *card;
@@ -209,7 +209,7 @@ BOOL Scrcmd_GameState_TrainerCardGetBadgeCount(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_SaveDataGetStatus(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_SaveDataGetStatus(VM *vm, FieldScriptEnv *env) {
     SaveControl *save = GameData_GetSaveControl(FieldScriptEnv_GetGameData(env));
     u16 *present = ScriptReadVar(vm, env);
     u16 *status = ScriptReadVar(vm, env);
@@ -228,13 +228,13 @@ BOOL Scrcmd_GameState_SaveDataGetStatus(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_RTGetZoneID(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_RTGetZoneID(VM *vm, FieldScriptEnv *env) {
     u16 *value = ScriptReadVar(vm, env);
     *value = GetScriptEnvZoneID(env);
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_FieldSetTeleportZone(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_FieldSetTeleportZone(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     u16 zone = ScriptReadAny(vm, env);
     if (RangeCheckTeleportZone(zone) == TRUE) {
@@ -243,7 +243,7 @@ BOOL Scrcmd_GameState_FieldSetTeleportZone(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_FieldSetNextZoneHere(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_FieldSetNextZoneHere(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     PlayerState *playerState = GameData_GetPlayerState(gameData);
     VecFx32 *pos = PlayerState_GetWPos(playerState);
@@ -256,7 +256,7 @@ BOOL Scrcmd_GameState_FieldSetNextZoneHere(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_FieldSetNextZone(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_FieldSetNextZone(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     u16 zone = ScriptReadAny(vm, env);
     u16 direction = ScriptReadAny(vm, env);
@@ -270,7 +270,7 @@ BOOL Scrcmd_GameState_FieldSetNextZone(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_MapReplaceSetEvent(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_MapReplaceSetEvent(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     u16 uid = ScriptReadAny(vm, env);
@@ -292,7 +292,7 @@ BOOL Scrcmd_GameState_MapReplaceSetEvent(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_MapReplaceIsEventSet(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_MapReplaceIsEventSet(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     u16 uid = ScriptReadAny(vm, env);
     u16 *result = ScriptReadVar(vm, env);
@@ -300,7 +300,7 @@ BOOL Scrcmd_GameState_MapReplaceIsEventSet(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_PokeDexRegist(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_PokemonDexRegist(VM *vm, FieldScriptEnv *env) {
     PokeDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
     HeapID heapId = FieldScriptEnv_GetHeapID(env);
     u16 kind = ScriptReadAny(vm, env);
@@ -319,7 +319,7 @@ BOOL Scrcmd_GameState_PokeDexRegist(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_PokeDexIsRegist(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_PokemonDexIsRegist(VM *vm, FieldScriptEnv *env) {
     PokeDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
     u16 kind = ScriptReadAny(vm, env);
     u16 species = ScriptReadAny(vm, env);
@@ -339,7 +339,7 @@ BOOL Scrcmd_GameState_PokeDexIsRegist(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_PokeDexGetCount(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_PokemonDexGetCount(VM *vm, FieldScriptEnv *env) {
     PokeDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
     u16 kind = ScriptReadAny(vm, env);
     u16 *result = ScriptReadVar(vm, env);
@@ -358,36 +358,36 @@ BOOL Scrcmd_GameState_PokeDexGetCount(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_PokeDexGiveNational(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_PokemonDexGiveNational(VM *vm, FieldScriptEnv *env) {
     PokeDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
     PokeDex_EnableHabitatList(pokedex);
     PokeDex_SetNationalObtained(pokedex);
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_PokeDexHaveNational(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_PokemonDexHaveNational(VM *vm, FieldScriptEnv *env) {
     u16 *value = ScriptReadVar(vm, env);
     PokeDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
     *value = PokeDex_IsNationalObtained(pokedex);
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_PokeDexEnable(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_PokemonDexEnable(VM *vm, FieldScriptEnv *env) {
     PokeDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
     givePlayerPokedex(pokedex);
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_PokeDexEnableHabitatList(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_PokemonDexEnableHabitatList(VM *vm, FieldScriptEnv *env) {
     PokeDexSave *pokedex = GameData_GetPokedex(FieldScriptEnv_GetGameData(env));
     PokeDex_EnableHabitatList(pokedex);
     return FALSE;
 }
 
-// The system UI flags that Scrcmd_GameState_SetSoftResetBlocked sets and clears
+// The system UI flags that ScriptCommand_GameState_SetSoftResetBlocked sets and clears
 static const u32 sSystemUIFlags[1] = { 0x40 };
 
-BOOL Scrcmd_GameState_SetSoftResetBlocked(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_SetSoftResetBlocked(VM *vm, FieldScriptEnv *env) {
     u16 mode = ScriptReadAny(vm, env);
     u16 index = ScriptReadAny(vm, env);
 
@@ -402,7 +402,7 @@ BOOL Scrcmd_GameState_SetSoftResetBlocked(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_SetOneShotDRObtained(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_SetOneShotDRObtained(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     PlayerInfo *playerInfo = GetGameDataPlayerInfo(gameData);
     TrainerCardSave *card = getTrainerCardDataBlkAddress(gameData);
@@ -411,7 +411,7 @@ BOOL Scrcmd_GameState_SetOneShotDRObtained(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_IsOneShotDRObtained_02F2(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_IsOneShotDRObtained_02F2(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     PlayerInfo *playerInfo = GetGameDataPlayerInfo(gameData);
     TrainerCardSave *card = getTrainerCardDataBlkAddress(gameData);
@@ -422,7 +422,7 @@ BOOL Scrcmd_GameState_IsOneShotDRObtained_02F2(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_SaveDataCheckRequired(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_SaveDataCheckRequired(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     GameData *gameData = GSYS_GetGameData(gsys);
     SaveControl *save = GameData_GetSaveControl(gameData);
@@ -440,13 +440,13 @@ BOOL Scrcmd_GameState_SaveDataCheckRequired(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_GiveRunningShoes(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_GiveRunningShoes(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     EventWork_FlagSet(GameData_GetEventWork(gameData), 0x963);
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_BoxUnlockWallpapers(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_BoxUnlockWallpapers(VM *vm, FieldScriptEnv *env) {
     u16 flags = ScriptReadAny(vm, env);
     BoxSaveAccessor *box = GameData_GetBoxSaveAccessor(FieldScriptEnv_GetGameData(env));
 
@@ -456,7 +456,7 @@ BOOL Scrcmd_GameState_BoxUnlockWallpapers(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_GetTrainerViewGroupAndMarkSeen(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_GetTrainerViewGroupAndMarkSeen(VM *vm, FieldScriptEnv *env) {
     u16 *flag = ScriptReadVar(vm, env);
     u16 *value = ScriptReadVar(vm, env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
@@ -469,7 +469,7 @@ BOOL Scrcmd_GameState_GetTrainerViewGroupAndMarkSeen(VM *vm, FieldScriptEnv *env
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_StartMenuIsItemUnlocked(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_StartMenuIsItemUnlocked(VM *vm, FieldScriptEnv *env) {
     u16 item = ScriptReadAny(vm, env);
     u16 *result = ScriptReadVar(vm, env);
 
@@ -480,14 +480,14 @@ BOOL Scrcmd_GameState_StartMenuIsItemUnlocked(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_StartMenuUnlockItem(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_StartMenuUnlockItem(VM *vm, FieldScriptEnv *env) {
     u16 item = ScriptReadAny(vm, env);
 
     TrainerGameInfo_AddStartMenuItemFlags(getTrainerCardDataBlkAddress(FieldScriptEnv_GetGameData(env)), item, 1);
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_StartMenuIsItemSelected(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_StartMenuIsItemSelected(VM *vm, FieldScriptEnv *env) {
     u16 item = ScriptReadAny(vm, env);
     u16 *result = ScriptReadVar(vm, env);
 
@@ -500,7 +500,7 @@ BOOL Scrcmd_GameState_StartMenuIsItemSelected(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_HOFCheckIntegrity(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_HOFCheckIntegrity(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     EventWork *eventWork = GameData_GetEventWork(gameData);
     u16 *result = ScriptReadVar(vm, env);
@@ -531,7 +531,7 @@ BOOL Scrcmd_GameState_HOFCheckIntegrity(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_ObjInitPointGPos(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_ObjInitPointGPosition(VM *vm, FieldScriptEnv *env) {
     u16 index = ScriptReadAny(vm, env);
     s16 x = ScriptReadAny(vm, env);
     s16 z = ScriptReadAny(vm, env);
@@ -541,7 +541,7 @@ BOOL Scrcmd_GameState_ObjInitPointGPos(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_ObjInitWarpGPos(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_ObjInitWarpGPosition(VM *vm, FieldScriptEnv *env) {
     u16 warpId = ScriptReadAny(vm, env);
     s16 x = ScriptReadAny(vm, env);
     s16 y = ScriptReadAny(vm, env);
@@ -551,7 +551,7 @@ BOOL Scrcmd_GameState_ObjInitWarpGPos(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_ObjInitNPCGPos(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_ObjInitNPCGPosition(VM *vm, FieldScriptEnv *env) {
     u16 npcId = ScriptReadAny(vm, env);
     u16 direction = ScriptReadAny(vm, env);
     s16 x = ScriptReadAny(vm, env);
@@ -562,21 +562,21 @@ BOOL Scrcmd_GameState_ObjInitNPCGPos(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_TrainerFlagSet(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_TrainerFlagSet(VM *vm, FieldScriptEnv *env) {
     EventWork *eventWork = GameData_GetEventWork(FieldScriptEnv_GetGameData(env));
     u16 trainerId = ScriptReadAny(vm, env);
     setTrainerBattleFlag(eventWork, trainerId);
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_TrainerFlagReset(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_TrainerFlagReset(VM *vm, FieldScriptEnv *env) {
     EventWork *eventWork = GameData_GetEventWork(FieldScriptEnv_GetGameData(env));
     u16 trainerId = ScriptReadAny(vm, env);
     clearTrainerBattleFlag(eventWork, trainerId);
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_TrainerFlagGet(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_TrainerFlagGet(VM *vm, FieldScriptEnv *env) {
     EventWork *eventWork = GameData_GetEventWork(FieldScriptEnv_GetGameData(env));
     u16 trainerId = ScriptReadAny(vm, env);
     u16 *result = ScriptReadVar(vm, env);
@@ -584,7 +584,7 @@ BOOL Scrcmd_GameState_TrainerFlagGet(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_CallTrainerLose(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_CallTrainerLose(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     ScriptWork_SetPostEvent(work, EventBattleLose_Create(gsys));
@@ -592,7 +592,7 @@ BOOL Scrcmd_GameState_CallTrainerLose(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_GameState_TrainerBattleIsVictory(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_TrainerBattleIsVictory(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     u32 battleResult = GameData_GetLastBtlResult(gameData);
@@ -604,7 +604,7 @@ BOOL Scrcmd_GameState_TrainerBattleIsVictory(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_CallWildLose(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_CallWildLose(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     ScriptWork_SetPostEvent(work, EventBattleLose_Create(gsys));
@@ -612,7 +612,7 @@ BOOL Scrcmd_GameState_CallWildLose(VM *vm, FieldScriptEnv *env) {
     return TRUE;
 }
 
-BOOL Scrcmd_GameState_WildBattleIsVictory(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_WildBattleIsVictory(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     u32 battleResult = GameData_GetLastBtlResult(gameData);
@@ -624,7 +624,7 @@ BOOL Scrcmd_GameState_WildBattleIsVictory(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_WildBattleGetResult(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_WildBattleGetResult(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     u32 battleResult = GameData_GetLastBtlResult(gameData);
     u16 *result = ScriptReadVar(vm, env);
@@ -633,7 +633,7 @@ BOOL Scrcmd_GameState_WildBattleGetResult(VM *vm, FieldScriptEnv *env) {
 }
 
 // A trainer for each season and the player's sex, by the season times 2 plus the sex as the scripts index them: its
-// look and the trainer, which Scrcmd_GameState_SeasonTrainerGetObjCode and _GetTrainerID give
+// look and the trainer, which ScriptCommand_GameState_SeasonTrainerGetObjCode and _GetTrainerID give
 static const u16 sSeasonTrainerObjCodes[8] = {
     OBJ_CODE_LASS,    OBJ_CODE_DANCER, OBJ_CODE_NURSERY_AIDE, OBJ_CODE_CLERK_M_67,
     OBJ_CODE_CLERK_F, OBJ_CODE_HIKER,  OBJ_CODE_303,          OBJ_CODE_GUITARIST,
@@ -643,21 +643,21 @@ static const u16 sSeasonTrainers[8] = {
     TRAINER_CLERK_F_TRISHA,  TRAINER_HIKER_ANDY,  TRAINER_BEAUTY_DECEMBER,   TRAINER_GUITARIST_JANUARY,
 };
 
-BOOL Scrcmd_GameState_SeasonTrainerGetObjCode(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_SeasonTrainerGetObjCode(VM *vm, FieldScriptEnv *env) {
     u16 index = ScriptReadAny(vm, env);
 
     *ScriptReadVar(vm, env) = sSeasonTrainerObjCodes[index];
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_SeasonTrainerGetTrainerID(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_SeasonTrainerGetTrainerID(VM *vm, FieldScriptEnv *env) {
     u16 index = ScriptReadAny(vm, env);
 
     *ScriptReadVar(vm, env) = sSeasonTrainers[index];
     return FALSE;
 }
 
-BOOL Scrcmd_GameState_FieldOpenRestoreLCD(VM *vm, FieldScriptEnv *env) {
+BOOL ScriptCommand_GameState_FieldOpenRestoreLCD(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     ScriptWork_CallEvent(work, EventFieldOpenRestoreLCD_Create(gsys));

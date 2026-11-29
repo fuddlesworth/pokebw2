@@ -144,12 +144,12 @@ static u32 BeaconDetailSub_GetVersionPalette(const GameBeacon *beacon);
 static const BeaconDetailRecent *BeaconDetailSub_FindRecent(u32 kind);
 static void BeaconDetailSub_SetRecentWords(const GameBeacon *beacon, WordSet *wordSet);
 static void BeaconDetailSub_SetActorAnim(CellActor *actor, u8 anim);
-static void BeaconDetailSub_SetActorPos(CellActor *actor, s16 x, s16 y, u16 surface);
+static void BeaconDetailSub_SetActorPosition(CellActor *actor, s16 x, s16 y, u16 surface);
 static void BeaconDetailSub_FormatMessage(BeaconDetailWork *work, u8 messageId);
 static void BeaconDetailSub_SetMapTrainer(BeaconDetailWork *work, u8 view);
 static void BeaconDetailSub_DrawLabels(BeaconDetailWork *work);
-static void BeaconDetailSub_DrawRow(BeaconDetailWork *work, BeaconDetailWindow *window, StrBuf *strbuf, u8 clearX, u8 x,
-                                    u8 width, u8 height, u8 style);
+static void BeaconDetailSub_DrawRow(BeaconDetailWork *work, BeaconDetailWindow *window, StrBuf *stringBuffer, u8 clearX,
+                                    u8 x, u8 width, u8 height, u8 style);
 static void BeaconDetailSub_SetPanelVisible(BeaconDetailWork *work, u8 page, BOOL visible);
 static void BeaconDetailSub_ScrollPanel(BeaconDetailPanel *panel, s16 y);
 static void BeaconDetailSub_DrawPanel(BeaconDetailWork *work, GameBeacon *beacon, u16 time, u8 page);
@@ -165,8 +165,8 @@ static void BeaconDetailSub_PanelSlideTask(TCBEx *task, void *data);
 static void BeaconDetailSub_TurnPage(BeaconDetailWork *work, u8 direction);
 static void BeaconDetailSub_StartPageTask(BeaconDetailWork *work, u8 direction, int *taskCount);
 static void BeaconDetailSub_PageTask(TCBEx *task, void *data);
-static void BeaconDetailSub_Print(BeaconDetailWork *work, BeaconDetailWindow *window, s16 x, s16 y, StrBuf *strbuf,
-                                  u16 color);
+static void BeaconDetailSub_Print(BeaconDetailWork *work, BeaconDetailWindow *window, s16 x, s16 y,
+                                  StrBuf *stringBuffer, u16 color);
 static void BeaconDetailSub_StartFlushTask(BeaconDetailWork *work, BeaconDetailWindow *window, int *taskCount);
 static void BeaconDetailSub_FlushTask(TCBEx *task, void *data);
 static BOOL BeaconDetailSub_IsOffMap(const GameBeacon *beacon);
@@ -213,29 +213,29 @@ u32 BeaconDetailSub_Input(BeaconDetailWork *work) {
 
     if (GSYS_IsLowBatteryCGearOff(work->param->gsys)) {
         work->param->lowBatteryExit = TRUE;
-        return BEACON_DETAIL_SEQ_FADE_OUT;
+        return BEACON_DETAIL_SEQUENCE_FADE_OUT;
     }
     if (touched == TOUCHBAR_ICON_RETURN) {
         work->param->lowBatteryExit = FALSE;
-        return BEACON_DETAIL_SEQ_FADE_OUT;
+        return BEACON_DETAIL_SEQUENCE_FADE_OUT;
     }
     if (touched == TOUCHBAR_ICON_UP && work->index != 0) {
         BeaconDetailSub_TurnPage(work, PAGE_PREV);
-        return BEACON_DETAIL_SEQ_WAIT;
+        return BEACON_DETAIL_SEQUENCE_WAIT;
     }
     if (touched == TOUCHBAR_ICON_DOWN && work->index < work->count - 1) {
         BeaconDetailSub_TurnPage(work, PAGE_NEXT);
-        return BEACON_DETAIL_SEQ_WAIT;
+        return BEACON_DETAIL_SEQUENCE_WAIT;
     }
     if (!work->hasPlace) {
-        return BEACON_DETAIL_SEQ_INPUT;
+        return BEACON_DETAIL_SEQUENCE_INPUT;
     }
     if (BeaconDetailSub_IsMarkerTouched(work) || (keys & PAD_BUTTON_A)) {
         BeaconDetailSub_PlaySE(SEQ_SE_DECIDE1);
         BeaconDetailSub_StartPopup(work);
-        return BEACON_DETAIL_SEQ_WAIT;
+        return BEACON_DETAIL_SEQUENCE_WAIT;
     }
-    return BEACON_DETAIL_SEQ_INPUT;
+    return BEACON_DETAIL_SEQUENCE_INPUT;
 }
 
 void BeaconDetailSub_EndWait(BeaconDetailWork *work) {
@@ -352,7 +352,7 @@ static void BeaconDetailSub_SetActorAnim(CellActor *actor, u8 anim) {
     ClActor_RestartAnim(actor);
 }
 
-static void BeaconDetailSub_SetActorPos(CellActor *actor, s16 x, s16 y, u16 surface) {
+static void BeaconDetailSub_SetActorPosition(CellActor *actor, s16 x, s16 y, u16 surface) {
     ClActorPos pos;
 
     pos.x = x;
@@ -370,7 +370,7 @@ static void BeaconDetailSub_FormatMessage(BeaconDetailWork *work, u8 messageId) 
 static void BeaconDetailSub_SetMapTrainer(BeaconDetailWork *work, u8 view) {
     u8 color;
 
-    ClActSys_ReplaceCharData(work->unionRes.chars, work->unionChars[view].data);
+    ClActSys_ReplaceCharData(work->unionResource.chars, work->unionChars[view].data);
     color = sBeaconDetailUnionPalettes[view] * 16;
     BeaconDetailSub_LoadPalette(&work->unionPalette.raw[color], PALETTE_OBJ_MAIN, 10 * 16, 16);
 }
@@ -410,10 +410,10 @@ static void BeaconDetailSub_DrawLabels(BeaconDetailWork *work) {
 }
 
 // Clears a window from a column on, width by height characters, and prints a string there
-static void BeaconDetailSub_DrawRow(BeaconDetailWork *work, BeaconDetailWindow *window, StrBuf *strbuf, u8 clearX, u8 x,
-                                    u8 width, u8 height, u8 style) {
+static void BeaconDetailSub_DrawRow(BeaconDetailWork *work, BeaconDetailWindow *window, StrBuf *stringBuffer, u8 clearX,
+                                    u8 x, u8 width, u8 height, u8 style) {
     GFL_BitmapFillArea(window->bitmap, clearX * 8, 0, width * 8, height * 8, sBeaconDetailRowStyles[style].background);
-    BeaconDetailSub_Print(work, window, x, 0, strbuf, sBeaconDetailRowStyles[style].color);
+    BeaconDetailSub_Print(work, window, x, 0, stringBuffer, sBeaconDetailRowStyles[style].color);
     BmpWin_TransferNow(window->window);
 }
 
@@ -432,8 +432,8 @@ static void BeaconDetailSub_SetPanelVisible(BeaconDetailWork *work, u8 page, BOO
 
 static void BeaconDetailSub_ScrollPanel(BeaconDetailPanel *panel, s16 y) {
     GFL_BGSysMoveBG(panel->bg, BG_MOVE_SET_Y, -y);
-    BeaconDetailSub_SetActorPos(panel->trainerActor, 220, y + 44, CLACT_SURFACE_SUB);
-    BeaconDetailSub_SetActorPos(panel->rankActor, 200, y + 80, CLACT_SURFACE_SUB);
+    BeaconDetailSub_SetActorPosition(panel->trainerActor, 220, y + 44, CLACT_SURFACE_SUB);
+    BeaconDetailSub_SetActorPosition(panel->rankActor, 200, y + 80, CLACT_SURFACE_SUB);
 }
 
 // Draws a beacon's profile into a panel
@@ -549,8 +549,8 @@ static void BeaconDetailSub_DrawMap(BeaconDetailWork *work) {
         } else if (work->markerX > 240) {
             work->markerX = 240;
         }
-        BeaconDetailSub_SetActorPos(work->actors[BEACON_DETAIL_ACTOR_TRAINER], work->markerX, work->markerY,
-                                    CLACT_SURFACE_MAIN);
+        BeaconDetailSub_SetActorPosition(work->actors[BEACON_DETAIL_ACTOR_TRAINER], work->markerX, work->markerY,
+                                         CLACT_SURFACE_MAIN);
         ClActor_SetVisible(work->actors[BEACON_DETAIL_ACTOR_TRAINER], TRUE);
         if (recent->icon) {
             // To the trainer's left, or to the right at the map's left edge
@@ -559,7 +559,8 @@ static void BeaconDetailSub_DrawMap(BeaconDetailWork *work) {
             if (x < 16) {
                 x = work->markerX + 24;
             }
-            BeaconDetailSub_SetActorPos(work->actors[BEACON_DETAIL_ACTOR_RECENT], x, work->markerY, CLACT_SURFACE_MAIN);
+            BeaconDetailSub_SetActorPosition(work->actors[BEACON_DETAIL_ACTOR_RECENT], x, work->markerY,
+                                             CLACT_SURFACE_MAIN);
             BeaconDetailSub_SetActorAnim(work->actors[BEACON_DETAIL_ACTOR_RECENT], recent->icon - 1);
         }
         ClActor_SetVisible(work->actors[BEACON_DETAIL_ACTOR_RECENT], recent->icon != 0);
@@ -793,9 +794,9 @@ static void BeaconDetailSub_PageTask(TCBEx *task, void *data) {
 }
 
 // Prints into a window through the queue, with a task that sends the window to VRAM once it is printed
-static void BeaconDetailSub_Print(BeaconDetailWork *work, BeaconDetailWindow *window, s16 x, s16 y, StrBuf *strbuf,
-                                  u16 color) {
-    PrintWindow_Print(&window->print, work->printQueue, x, y, strbuf, work->font, color);
+static void BeaconDetailSub_Print(BeaconDetailWork *work, BeaconDetailWindow *window, s16 x, s16 y,
+                                  StrBuf *stringBuffer, u16 color) {
+    PrintWindow_Print(&window->print, work->printQueue, x, y, stringBuffer, work->font, color);
     BeaconDetailSub_StartFlushTask(work, window, &work->taskCount);
 }
 

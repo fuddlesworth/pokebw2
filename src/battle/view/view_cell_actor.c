@@ -457,15 +457,15 @@ void BtlvClact_ShowPopup(BtlvClact *wk, int number, Font *font) {
 
 // Draws the message into the gauge's characters, centered on a bitmap 8 by 2 tiles
 static void BtlvClact_PrintPopupMessage(BtlvClact *wk, int number, Font *font) {
-    StrBuf *strbuf = GFL_StrBufCreate(10, wk->heapId);
+    StrBuf *stringBuffer = GFL_StrBufCreate(10, wk->heapId);
     GFLBitmap *bitmap = GFL_BitmapCreate(8, 2, 0x20, wk->heapId);
     int width;
 
-    BtlString_FormatStdMsg(strbuf, number + 0xc9, 0);
-    width = GFL_FontGetBlockWidth(strbuf, font, 0);
+    BtlString_FormatStdMsg(stringBuffer, number + 0xc9, 0);
+    width = GFL_FontGetBlockWidth(stringBuffer, font, 0);
     GFL_BitmapFill(bitmap, 0xff);
-    GFL_TextRendererDrawToBitmapEx(bitmap, 32 - width / 2, 0, strbuf, font, 0x1d0f);
+    GFL_TextRendererDrawToBitmapEx(bitmap, 32 - width / 2, 0, stringBuffer, font, 0x1d0f);
     ClActSys_WriteCharData(wk->gauge[0].chars, GFL_BitmapGetPixelData(bitmap), 0x200, 0x680, CLACT_VRAM_MAIN);
-    GFL_StrBufFree(strbuf);
+    GFL_StrBufFree(stringBuffer);
     GFL_BitmapFree(bitmap);
 }

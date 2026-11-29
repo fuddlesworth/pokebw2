@@ -173,14 +173,14 @@ L_015C:
     VMReturn
 ```
 
-A command's handler is `Scrcmd_<Group>_<Name>`, where `<Group>` is its file, `scrcmd_<group>.c` (or the file's name
-without `event_` for the few outside those), and the command is `<Name>`: `Scrcmd_Vm_FlagReset` is `FlagReset`, and
-`Scrcmd_Msg_InfoMsgClose` `InfoMsgClose`. swan's handlers (`s0024_FlagReset`) take this form too. Handlers that are
+A command's handler is `ScriptCommand_<Group>_<Name>`, where `<Group>` is its file, `script_command_<group>.c` (or the file's name
+without `event_` for the few outside those), and the command is `<Name>`: `ScriptCommand_Vm_FlagReset` is `FlagReset`, and
+`ScriptCommand_Message_InfoMessageClose` `InfoMsgClose`. swan's handlers (`s0024_FlagReset`) take this form too. Handlers that are
 still address-named and whose calls only tell the save data they use get its area, such as `AreaNPCCmd_0218`, and the
 rest are `Cmd_NNNN`.
 
 Commands from ID 1000 up come from the script plugin, overlays that the zone loads. They take their handler's `<Name>`
-once it has one, as the base commands do (`Scrcmd_BadgeGate_PlayCheck` is `PlayCheck`), with the group in front where
+once it has one, as the base commands do (`ScriptCommand_BadgeGate_PlayCheck` is `PlayCheck`), with the group in front where
 another command has the name already (`BlackTower_GetInfo`, beside other plugins' `GetInfo`), and are `PluginN_CmdNNNN`
 until then. A handler that serves commands of two numbers names each with its number, such as `ResetPicks_1023` and
 `ResetPicks_1031`. Overlay 12's `SCRIPT_PLUGIN_TABLE` lists the plugins:

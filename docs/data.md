@@ -345,7 +345,7 @@ The baby species archive stops before the forms, which have no `baby_species`. T
 table of the species' Unova Pokédex numbers, which their files hold as `regional_dex_number`: its 301
 numbers match the game's Unova Pokédex, from #000 for Victini to #300. The TMs and HMs a species learns are named, and
 so are its tutor moves: the record keeps them as a bit per move of each tutor, and the packer finds each move's bit, the
-type tutor's (the pledges, the starters' ultimate moves and Draco Meteor, in the order `PokeParty_GetTutorMoveID` tests
+type tutor's (the pledges, the starters' ultimate moves and Draco Meteor, in the order `PokemonParty_GetTutorMoveID` tests
 them) or its place in the shop table of the tutor of Driftveil City, Lentimas Town, Humilau City or Nacrene City in
 `field/script/script_command_shop.c`. A mod that changes a tutor's table keeps every species' tutor moves. Three flags are named
 after the species that have them: `underground` (Diglett and Dugtrio, tested by the battle animations), `asymmetric`
@@ -873,11 +873,11 @@ are null for random ones. The field scripts name the trades they start, as `Fiel
 
 The Poké Marts' lists of items are `res/field/shops/shops.json`, which `tools/data/shop_data.py` packs into `a/2/8/2`
 (`ARCID_SHOP_ITEMS`), a list of u16 items per file, and `a/2/8/3` (`ARCID_SHOP_ITEM_COUNTS`), their lengths, a byte
-each; `ShopUI_LoadPokeMartItems` in `field/script/script_command_shop.c` reads them. Items are their `ITEM_*` constants, in the menu's order,
+each; `ShopUI_LoadPokemonMartItems` in `field/script/script_command_shop.c` reads them. Items are their `ITEM_*` constants, in the menu's order,
 at their price in the item data, and a list whose first item is a TM or HM is shown as TMs with their moves. The file
 has the archive's three parts in order: `badge_marts`, the mart whose stock grows with the badges, the list that
-`BADGE_SHOP_DAT_IDS` gives each number of badges; `marts`, the other marts by the shop ID that the script's shop
-command names; and `special_marts`, the eight of `SPECIAL_POKE_MART_HEADERS`, a list per level of the key system's
+`BADGE_SHOP_DATA_IDS` gives each number of badges; `marts`, the other marts by the shop ID that the script's shop
+command names; and `special_marts`, the eight of `SPECIAL_POKEMON_MART_HEADERS`, a list per level of the key system's
 progress, all empty. The Battle Point shops and the move tutors keep their lists in the code. `shops.schema.json`
 describes the fields, and both versions have the same lists.
 
@@ -918,7 +918,7 @@ Zones are their `ZONE_*` constants, directions `DIR_*`, versions `VERSION_*` and
 Some of the field script's commands read tables of their own, each packed by its script, the same in both versions:
 
 - `res/field/cameras/event/<n>.json` (`a/1/6/1`, `ARCID_SCRCMD_CAMERA`), which `tools/data/event_camera_data.py`
-  packs: the event camera's stored positions, which `Scrcmd_Camera_EvCameraMoveToCommon` names by number and moves
+  packs: the event camera's stored positions, which `ScriptCommand_Camera_EvCameraMoveToCommon` names by number and moves
   the camera to: its pitch and yaw in 65536ths of a turn, its distance and target in 4096ths of a unit, and which of
   them the move animates (`field/script/script_command_camera.c`).
 - `res/field/stadium/trainers.json` (`a/2/0/6`, `ARCID_SCRCMD_STADIUM`), which `tools/data/stadium_data.py` packs:
@@ -1222,7 +1222,7 @@ A few zones have camera areas, where the camera changes as the player moves (`fi
 (`a/0/7/9`) the files that a rail map's header names (see below). Each lists its areas (`CameraArea`): a rectangle of
 tiles, across which the camera blends its pitch, yaw and distance, and with some functions the target's offset and the
 field of view, from the setting at its start to the one at its end, or a ring around a point, where the camera looks
-at the point from behind the player or from a fixed eye; and the functions of `CAM_CALC_FUNCS` that run as the player
+at the point from behind the player or from a fixed eye; and the functions of `CAMERA_CALCULATION_FUNCS` that run as the player
 enters the area, stays in it and leaves it. `area.schema.json` describes the fields.
 
 The maps without a grid, where the player walks on rails, have their data in `res/field/rails/`, which
@@ -1230,7 +1230,7 @@ The maps without a grid, where the player walks on rails, have their data in `re
 `ZONE_RAIL_ASSIGNMENTS` in `system/zone/zone_data.c`, and `headers.json` (`a/1/1/0`) gives each rail ID its rail file and its
 camera areas, of `res/field/cameras/rail_areas/` (`NoGridMapperHeader`), null for none. A rail file, `<n>.json`
 (`a/0/7/8`'s file n), is the width of a tile, the points, where up to four lines meet, the lines between them, the
-cameras, which name their function of `RAIL_CAMERA_CURVE_FUNC_SET` and its eight parameters, and the curves that bend
+cameras, which name their function of `RAIL_CAMERA_CURVE_FUNCTION_SET` and its eight parameters, and the curves that bend
 the lines (`field/rail/rail_field_rail.h`); points, lines, cameras and curves name each other by their place in their lists. Each line
 also has its tiles, which the archive keeps after all the rail files, in its file n plus their count (`field/rail/rail_attribute.c`):
 a row for each tile along the line, each the tiles across it, a map tile type in hex with its flags in the high 16 bits

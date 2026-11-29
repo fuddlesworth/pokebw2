@@ -25,7 +25,7 @@ typedef struct {
     u16 cells;
     u32 bgActive[2];
     ArcTool *arc;
-} WeatherRes;
+} WeatherResource;
 
 // WeatherSound's state: no sound, the sound playing, or waiting for the BGM to finish loading to play it
 enum {
@@ -54,7 +54,7 @@ typedef struct {
     s16 intervalStep;
     s16 stepsMax;
     s32 valueStep;
-    WeatherSpawnFunc func;
+    WeatherSpawnFunction func;
 } WeatherTimer;
 
 struct WeatherObj {
@@ -72,7 +72,7 @@ struct WeatherTask {
     FieldFog *fog;
     FieldLight *light;
     FieldSound *fieldSound;
-    FieldFogCtrl *fogCtrl;
+    FieldFogCtrl *fogControl;
     FieldCamera *camera;
     Field3DBg **bgs;
     u16 season;
@@ -82,7 +82,7 @@ struct WeatherTask {
     u8 stagedLoad;
     u8 state;
     u8 loaded;
-    WeatherRes res;
+    WeatherResource res;
     void *work;
     WeatherSound sound;
     WeatherTimer timer;
@@ -126,7 +126,7 @@ static void WeatherTask_LoadResources(WeatherTask *task, HeapID heapId);
 static void WeatherTask_InitBillboards(WeatherTask *task, HeapID heapId);
 static void WeatherTask_AllocParticles(WeatherTask *task, HeapID heapId);
 static void WeatherTask_MarkStarted(WeatherTask *task);
-static BOOL WeatherTask_CallStageFunc(WeatherTask *task, WeatherFunc func, HeapID heapId);
+static BOOL WeatherTask_CallStageFunction(WeatherTask *task, WeatherFunction func, HeapID heapId);
 static void WeatherTask_ResumeSound(WeatherSound *sound, FieldSound *fieldSound);
 static void WeatherTask_UpdateParticles(WeatherTask *task);
 static u8 WeatherTask_IsStarted(WeatherTask *task);
@@ -134,7 +134,7 @@ static void WeatherTask_FreeParticles(WeatherTask *task);
 static void WeatherTask_FreeBillboards(WeatherTask *task);
 static void WeatherTask_UnloadResources(WeatherTask *task);
 static void WeatherTask_Reset(WeatherTask *task);
-static void WeatherTask_SetSoundUseSoundSys(WeatherSound *sound, u32 ambience);
+static void WeatherTask_SetSoundUseSoundSystem(WeatherSound *sound, u32 ambience);
 static u8 WeatherTask_GetStagePhase(WeatherTask *task);
 static WeatherObj *WeatherTask_FindFreeParticle(WeatherTask *task);
 static void WeatherTask_LinkParticle(WeatherTask *task, WeatherObj *obj);
@@ -145,18 +145,19 @@ static BOOL WeatherTask_TickSpawner(WeatherTimer *timer, HeapID heapId);
 static BOOL WeatherTask_TickSpawnTimer(WeatherTimer *timer, HeapID heapId);
 static void WeatherTask_InitSpawner(WeatherTimer *timer, WeatherTask *owner, int interval, int value, int valueTarget,
                                     int intervalTarget, int intervalStep, int stepsMax, int valueStep,
-                                    WeatherSpawnFunc func);
+                                    WeatherSpawnFunction func);
 static void WeatherTask_SetSpawnerTarget(WeatherTimer *timer, int valueTarget, int intervalTarget, int intervalStep,
                                          int valueStep);
 static void WeatherTask_GetViewScale(const MtxFx44 *proj, fx32 distance, fx32 *x, fx32 *y);
 static CellActor *WeatherTask_GetParticleActorPtr(WeatherObj *obj);
-static void WeatherTask_LoadArchive(WeatherRes *res, const WeatherData *data, HeapID heapId);
-static void WeatherTask_LoadSpriteResources(WeatherRes *res, const WeatherData *data, HeapID heapId);
-static void WeatherTask_FreeSpriteResources(WeatherRes *res);
-static void WeatherTask_FreeArchive(WeatherRes *res);
-static void WeatherTask_InitBillboard(WeatherRes *res, int index, Field3DBg *bg, const void *config, HeapID heapId);
-static void WeatherTask_FreeBillboard(WeatherRes *res, int index, Field3DBg *bg);
-static void WeatherTask_CreateParticleActor(WeatherObj *obj, WeatherTask *task, const WeatherRes *res,
+static void WeatherTask_LoadArchive(WeatherResource *res, const WeatherData *data, HeapID heapId);
+static void WeatherTask_LoadSpriteResources(WeatherResource *res, const WeatherData *data, HeapID heapId);
+static void WeatherTask_FreeSpriteResources(WeatherResource *res);
+static void WeatherTask_FreeArchive(WeatherResource *res);
+static void WeatherTask_InitBillboard(WeatherResource *res, int index, Field3DBg *bg, const void *config,
+                                      HeapID heapId);
+static void WeatherTask_FreeBillboard(WeatherResource *res, int index, Field3DBg *bg);
+static void WeatherTask_CreateParticleActor(WeatherObj *obj, WeatherTask *task, const WeatherResource *res,
                                             CellActorUnit *unit, HeapID heapId);
 static void WeatherTask_DestroyParticleActor(WeatherObj *obj);
 static void WeatherTask_ClearParticle(WeatherObj *obj);
@@ -165,14 +166,14 @@ static void WeatherTask_PlaySound(WeatherSound *sound, FieldSound *fieldSound, u
 static void WeatherTask_StopSound(WeatherSound *sound, FieldSound *fieldSound);
 
 WeatherTask *WeatherTask_Create(CellActorUnit *unit, FieldCamera *camera, FieldLight *light, FieldFog *fog,
-                                FieldFogCtrl *fogCtrl, Field3DBg **bgs, FieldSound *fieldSound, u16 season,
+                                FieldFogCtrl *fogControl, Field3DBg **bgs, FieldSound *fieldSound, u16 season,
                                 HeapID heapId) {
     WeatherTask *task = GFL_HeapAllocate(heapId, sizeof(WeatherTask), TRUE, "weather_task.c", 0x17e);
     task->unit = unit;
     task->camera = camera;
     task->fog = fog;
     task->light = light;
-    task->fogCtrl = fogCtrl;
+    task->fogControl = fogControl;
     task->bgs = bgs;
     task->fieldSound = fieldSound;
     task->season = season;
@@ -210,7 +211,7 @@ void WeatherTask_Update(WeatherTask *task, HeapID heapId) {
         task->state = WEATHER_TASK_INIT;
         break;
     case WEATHER_TASK_INIT:
-        if (WeatherTask_CallStageFunc(task, task->data->funcs[0], heapId)) {
+        if (WeatherTask_CallStageFunction(task, task->data->funcs[0], heapId)) {
             if (task->fade != 0) {
                 task->state = WEATHER_TASK_FADE_IN;
             } else {
@@ -221,32 +222,32 @@ void WeatherTask_Update(WeatherTask *task, HeapID heapId) {
         WeatherTask_MarkStarted(task);
         break;
     case WEATHER_TASK_FADE_IN:
-        if (WeatherTask_CallStageFunc(task, task->data->funcs[1], heapId)) {
+        if (WeatherTask_CallStageFunction(task, task->data->funcs[1], heapId)) {
             task->state = WEATHER_TASK_MAIN;
         }
         WeatherTask_UpdateParticles(task);
         WeatherTask_ResumeSound(&task->sound, task->fieldSound);
         break;
     case WEATHER_TASK_START:
-        if (WeatherTask_CallStageFunc(task, task->data->funcs[2], heapId)) {
+        if (WeatherTask_CallStageFunction(task, task->data->funcs[2], heapId)) {
             task->state = WEATHER_TASK_MAIN;
         }
         WeatherTask_ResumeSound(&task->sound, task->fieldSound);
         break;
     case WEATHER_TASK_MAIN:
-        WeatherTask_CallStageFunc(task, task->data->funcs[3], heapId);
+        WeatherTask_CallStageFunction(task, task->data->funcs[3], heapId);
         WeatherTask_UpdateParticles(task);
         WeatherTask_ResumeSound(&task->sound, task->fieldSound);
         break;
     case WEATHER_TASK_FADE_OUT:
-        if (WeatherTask_CallStageFunc(task, task->data->funcs[4], heapId)) {
+        if (WeatherTask_CallStageFunction(task, task->data->funcs[4], heapId)) {
             task->state = WEATHER_TASK_FADE_OUT_END;
         }
         WeatherTask_UpdateParticles(task);
         WeatherTask_ResumeSound(&task->sound, task->fieldSound);
         break;
     case WEATHER_TASK_FADE_OUT_END:
-        if (WeatherTask_CallStageFunc(task, task->data->funcs[5], heapId)) {
+        if (WeatherTask_CallStageFunction(task, task->data->funcs[5], heapId)) {
             task->state = WEATHER_TASK_EXIT;
         }
         WeatherTask_UpdateParticles(task);
@@ -254,7 +255,7 @@ void WeatherTask_Update(WeatherTask *task, HeapID heapId) {
         break;
     case WEATHER_TASK_EXIT:
         if (WeatherTask_IsStarted(task)) {
-            WeatherTask_CallStageFunc(task, task->data->funcs[6], heapId);
+            WeatherTask_CallStageFunction(task, task->data->funcs[6], heapId);
         }
         task->state = WEATHER_TASK_FREE;
         break;
@@ -279,7 +280,7 @@ void WeatherTask_Start(WeatherTask *task, const WeatherData *data, u8 stagedLoad
     } else if (task->stagedLoad == TRUE) {
         task->state = WEATHER_TASK_LOAD_RESOURCES;
     }
-    WeatherTask_SetSoundUseSoundSys(&task->sound, ambience);
+    WeatherTask_SetSoundUseSoundSystem(&task->sound, ambience);
 }
 
 void WeatherTask_RequestEnd(WeatherTask *task, u32 fade, u32 mode) {
@@ -300,7 +301,7 @@ void WeatherTask_RequestEnd(WeatherTask *task, u32 fade, u32 mode) {
 void WeatherTask_ForceEnd(WeatherTask *task) {
     if (task->state != WEATHER_TASK_NONE) {
         if (task->state <= WEATHER_TASK_EXIT) {
-            WeatherTask_CallStageFunc(task, task->data->funcs[6], 0);
+            WeatherTask_CallStageFunction(task, task->data->funcs[6], 0);
         }
         if (task->state <= WEATHER_TASK_FREE) {
             WeatherTask_FreeParticles(task);
@@ -388,7 +389,7 @@ void WeatherTask_RemoveParticle(WeatherObj *obj) {
 }
 
 void WeatherTask_SetupSpawner(WeatherTask *task, u32 value, u32 interval, u32 valueTarget, int intervalTarget,
-                              int intervalStep, int stepsMax, int valueStep, WeatherSpawnFunc spawn) {
+                              int intervalStep, int stepsMax, int valueStep, WeatherSpawnFunction spawn) {
     WeatherTask_InitSpawner(&task->timer, task, interval, value, valueTarget, intervalTarget, intervalStep, stepsMax,
                             valueStep, spawn);
 }
@@ -406,8 +407,8 @@ BOOL WeatherTask_StepSpawnTimer(WeatherTask *task, HeapID heapId) {
     return WeatherTask_TickSpawnTimer(&task->timer, heapId);
 }
 
-void WeatherTask_PrewarmParticles(WeatherTask *task, WeatherSpawnFunc spawn, int count, int rateInterval, int rateStep,
-                                  HeapID heapId) {
+void WeatherTask_PrewarmParticles(WeatherTask *task, WeatherSpawnFunction spawn, int count, int rateInterval,
+                                  int rateStep, HeapID heapId) {
     int j;
     int i;
     WeatherObj *obj;
@@ -421,7 +422,7 @@ void WeatherTask_PrewarmParticles(WeatherTask *task, WeatherSpawnFunc spawn, int
         next = obj->next;
         for (i = 0; i < count; i++) {
             for (j = 0; j < rate; j++) {
-                task->data->objFunc(obj);
+                task->data->objFunction(obj);
                 if (!WeatherTask_IsParticleLinked(obj)) {
                     break;
                 }
@@ -489,33 +490,33 @@ BOOL WeatherTask_IsFogIdle(WeatherTask *task) {
 }
 
 BOOL WeatherTask_IsZoneFogActive(WeatherTask *task) {
-    if (FieldFogCtrl_IsLoadRequest(task->fogCtrl) == 1) {
+    if (FieldFogControl_IsLoadRequest(task->fogControl) == 1) {
         return TRUE;
     }
     return FALSE;
 }
 
 BOOL WeatherTask_IsZoneFog(WeatherTask *task) {
-    return FieldFogCtrl_CheckArc(task->fogCtrl);
+    return FieldFogControl_CheckArc(task->fogControl);
 }
 
 BOOL WeatherTask_IsZoneFogLight(WeatherTask *task) {
-    return FieldFogCtrl_IsStaticLightExists(task->fogCtrl);
+    return FieldFogControl_IsStaticLightExists(task->fogControl);
 }
 
 u32 WeatherTask_GetZoneFogOffset(WeatherTask *task) {
-    return FieldFogCtrl_GetFogParam0(task->fogCtrl);
+    return FieldFogControl_GetFogParam0(task->fogControl);
 }
 
 u32 WeatherTask_GetZoneFogSlope(WeatherTask *task) {
-    return FieldFogCtrl_GetFogParam1(task->fogCtrl);
+    return FieldFogControl_GetFogParam1(task->fogControl);
 }
 
 u32 WeatherTask_GetZoneFogLightId(WeatherTask *task) {
-    return FieldFogCtrl_GetStaticLightIndex(task->fogCtrl);
+    return FieldFogControl_GetStaticLightIndex(task->fogControl);
 }
 
-void WeatherTask_SaveCameraPos(WeatherTask *task) {
+void WeatherTask_SaveCameraPosition(WeatherTask *task) {
     if (task->camera != NULL) {
         VecFx32 target;
         GFL_G3DCameraGetLookatTarget(FieldCamera_GetG3DCamera(task->camera), &target);
@@ -633,11 +634,11 @@ CellActor *WeatherTask_GetParticleActor(WeatherObj *obj) {
     return WeatherTask_GetParticleActorPtr(obj);
 }
 
-void WeatherTask_GetParticlePos(WeatherObj *obj, ClActorPos *pos) {
+void WeatherTask_GetParticlePosition(WeatherObj *obj, ClActorPos *pos) {
     ClActor_GetSurfacePos(WeatherTask_GetParticleActorPtr(obj), pos, 0);
 }
 
-void WeatherTask_SetParticlePosWrapped(WeatherObj *obj, const ClActorPos *pos) {
+void WeatherTask_SetParticlePositionWrapped(WeatherObj *obj, const ClActorPos *pos) {
     ClActorPos wrapped = *pos;
     if (wrapped.x > 0x140) {
         wrapped.x %= 0x140;
@@ -652,14 +653,14 @@ void WeatherTask_SetParticlePosWrapped(WeatherObj *obj, const ClActorPos *pos) {
     ClActor_SetSurfacePos(WeatherTask_GetParticleActorPtr(obj), &wrapped, 0);
 }
 
-void WeatherTask_SetParticlePos(WeatherObj *obj, const ClActorPos *pos) {
+void WeatherTask_SetParticlePosition(WeatherObj *obj, const ClActorPos *pos) {
     ClActor_SetSurfacePos(WeatherTask_GetParticleActorPtr(obj), pos, 0);
 }
 
 static void WeatherTask_Reset(WeatherTask *task) {
     CellActorUnit *unit = task->unit;
     FieldFog *fog = task->fog;
-    FieldFogCtrl *fogCtrl = task->fogCtrl;
+    FieldFogCtrl *fogControl = task->fogControl;
     FieldLight *light = task->light;
     Field3DBg **bgs = task->bgs;
     FieldCamera *camera = task->camera;
@@ -673,10 +674,10 @@ static void WeatherTask_Reset(WeatherTask *task) {
     task->light = light;
     task->season = season;
     task->bgs = bgs;
-    task->fogCtrl = fogCtrl;
+    task->fogControl = fogControl;
 }
 
-static BOOL WeatherTask_CallStageFunc(WeatherTask *task, WeatherFunc func, HeapID heapId) {
+static BOOL WeatherTask_CallStageFunction(WeatherTask *task, WeatherFunction func, HeapID heapId) {
     if (func != NULL) {
         return func(task, task->mode, heapId);
     }
@@ -734,11 +735,11 @@ static void WeatherTask_UnlinkParticle(WeatherTask *task, WeatherObj *obj) {
 }
 
 static void WeatherTask_UpdateParticles(WeatherTask *task) {
-    if (task->objHead != NULL && task->data->objFunc != NULL) {
+    if (task->objHead != NULL && task->data->objFunction != NULL) {
         WeatherObj *obj = task->objHead;
         WeatherObj *next = obj->next;
         do {
-            task->data->objFunc(obj);
+            task->data->objFunction(obj);
             obj = next;
             next = next->next;
             if (obj == task->objHead) {
@@ -761,7 +762,7 @@ static void WeatherTask_UnloadResources(WeatherTask *task) {
 static void WeatherTask_InitBillboards(WeatherTask *task, HeapID heapId) {
     int i;
     for (i = 0; i < task->data->graphics.bgCount; i++) {
-        WeatherTask_InitBillboard(&task->res, i, task->bgs[i], task->data->graphics.bgRes[i], heapId);
+        WeatherTask_InitBillboard(&task->res, i, task->bgs[i], task->data->graphics.bgResource[i], heapId);
     }
 }
 
@@ -805,20 +806,20 @@ static u8 WeatherTask_IsStarted(WeatherTask *task) {
     return task->loaded;
 }
 
-static void WeatherTask_LoadArchive(WeatherRes *res, const WeatherData *data, HeapID heapId) {
+static void WeatherTask_LoadArchive(WeatherResource *res, const WeatherData *data, HeapID heapId) {
     if (data->graphics.hasObjs != 0 || data->graphics.bgCount != 0) {
         res->arc = GFL_ArcSysCreateFileHandle(data->graphics.arcId, heapId);
     }
 }
 
-static void WeatherTask_FreeArchive(WeatherRes *res) {
+static void WeatherTask_FreeArchive(WeatherResource *res) {
     if (res->arc != NULL) {
         GFL_ArcToolFree(res->arc);
         res->arc = NULL;
     }
 }
 
-static void WeatherTask_LoadSpriteResources(WeatherRes *res, const WeatherData *data, HeapID heapId) {
+static void WeatherTask_LoadSpriteResources(WeatherResource *res, const WeatherData *data, HeapID heapId) {
     if (data->graphics.hasObjs != 0) {
         res->chars = ClActSys_LoadChars(res->arc, data->graphics.charsFileId, FALSE, 0, heapId);
         res->palette = ClActSys_LoadPlttRange(res->arc, data->graphics.paletteFileId, 0, 0, 0, 1, heapId);
@@ -827,7 +828,7 @@ static void WeatherTask_LoadSpriteResources(WeatherRes *res, const WeatherData *
     }
 }
 
-static void WeatherTask_FreeSpriteResources(WeatherRes *res) {
+static void WeatherTask_FreeSpriteResources(WeatherResource *res) {
     if (res->loaded != 0) {
         ClActSys_FreeChars(res->chars);
         ClActSys_FreePltt(res->palette);
@@ -837,20 +838,21 @@ static void WeatherTask_FreeSpriteResources(WeatherRes *res) {
 }
 
 // The layer's texture, from the weather's data, at full alpha
-static void WeatherTask_InitBillboard(WeatherRes *res, int index, Field3DBg *bg, const void *config, HeapID heapId) {
-    static Field3DBgRes bgRes;
+static void WeatherTask_InitBillboard(WeatherResource *res, int index, Field3DBg *bg, const void *config,
+                                      HeapID heapId) {
+    static Field3DBgResource bgResource;
 
-    MI_CpuCopy8(config, &bgRes, sizeof(Field3DBgRes));
-    if (bgRes.alpha != 0x1f) {
-        bgRes.alpha = 0x1f;
+    MI_CpuCopy8(config, &bgResource, sizeof(Field3DBgResource));
+    if (bgResource.alpha != 0x1f) {
+        bgResource.alpha = 0x1f;
     }
-    Field3DBG_LoadBillboardTexture(bg, res->arc, &bgRes, heapId);
+    Field3DBG_LoadBillboardTexture(bg, res->arc, &bgResource, heapId);
     Field3DBG_SetBillboardVisible(bg, 0);
     Field3DBG_SetBillboardPolygonId(bg, 0x20);
     res->bgActive[index] = 1;
 }
 
-static void WeatherTask_FreeBillboard(WeatherRes *res, int index, Field3DBg *bg) {
+static void WeatherTask_FreeBillboard(WeatherResource *res, int index, Field3DBg *bg) {
     if (res->bgActive[index] != 0) {
         Field3DBG_FreeBillboardTexture(bg);
         res->bgActive[index] = 0;
@@ -859,7 +861,7 @@ static void WeatherTask_FreeBillboard(WeatherRes *res, int index, Field3DBg *bg)
 
 static void WeatherTask_InitSpawner(WeatherTimer *timer, WeatherTask *owner, int interval, int value, int valueTarget,
                                     int intervalTarget, int intervalStep, int stepsMax, int valueStep,
-                                    WeatherSpawnFunc func) {
+                                    WeatherSpawnFunction func) {
     timer->owner = owner;
     timer->counter = 0;
     timer->stepCount = 0;
@@ -945,7 +947,7 @@ static BOOL WeatherTask_IsParticleLinked(WeatherObj *obj) {
     return FALSE;
 }
 
-static void WeatherTask_CreateParticleActor(WeatherObj *obj, WeatherTask *task, const WeatherRes *res,
+static void WeatherTask_CreateParticleActor(WeatherObj *obj, WeatherTask *task, const WeatherResource *res,
                                             CellActorUnit *unit, HeapID heapId) {
     obj->task = task;
     obj->actor = ClActor_Create(unit, res->chars, res->palette, res->cells, &WEATHER_OBJ_SETUP, 0, heapId);
@@ -968,7 +970,7 @@ static CellActor *WeatherTask_GetParticleActorPtr(WeatherObj *obj) {
     return obj->actor;
 }
 
-static void WeatherTask_SetSoundUseSoundSys(WeatherSound *sound, u32 ambience) {
+static void WeatherTask_SetSoundUseSoundSystem(WeatherSound *sound, u32 ambience) {
     sound->ambience = ambience;
 }
 

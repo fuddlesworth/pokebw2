@@ -140,11 +140,11 @@ void PoketradeSave_OpenMessageWindow(PokemonTradeWork *wk, BOOL instant, u32 x, 
     GFL_BitmapFill(BmpWin_GetBitmap(window), 15);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
     if (!instant) {
-        wk->printStream = PrintStream_Create(window, 0, 0, wk->strbuf, wk->font, TextSpeed_GetCurrentWait(), wk->tcbEx,
-                                             2, wk->heapId, 15);
+        wk->printStream = PrintStream_Create(window, 0, 0, wk->stringBuffer, wk->font, TextSpeed_GetCurrentWait(),
+                                             wk->tcbEx, 2, wk->heapId, 15);
         AppPrintsysCommon_Init(&wk->printWait, 2);
     } else {
-        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 0, 0, wk->strbuf, wk->font);
+        GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(window), 0, 0, wk->stringBuffer, wk->font);
     }
     BmpWin_DrawFrame(window, 1, wk->cursorImage, 15);
     BmpWin_FlushChar(window);
@@ -206,7 +206,7 @@ void PoketradeSave_CreateMessageResources(PokemonTradeWork *wk) {
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, wk->heapId);
     wk->drawStr = GFL_StrBufCreate(128, wk->heapId);
     wk->drawTemplate = GFL_StrBufCreate(128, wk->heapId);
-    wk->strbuf = GFL_StrBufCreate(128, wk->heapId);
+    wk->stringBuffer = GFL_StrBufCreate(128, wk->heapId);
     wk->strbufTemplate = GFL_StrBufCreate(128, wk->heapId);
     wk->printQueue = PrintQueue_CreateDefault(wk->heapId);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
@@ -249,7 +249,7 @@ void PoketradeSave_DeleteMessageResources(PokemonTradeWork *wk) {
         GFL_FontFree(wk->font);
         GFL_StrBufFree(wk->drawStr);
         GFL_StrBufFree(wk->drawTemplate);
-        GFL_StrBufFree(wk->strbuf);
+        GFL_StrBufFree(wk->stringBuffer);
         GFL_StrBufFree(wk->strbufTemplate);
         PrintQueue_Clear(wk->printQueue);
         PrintQueue_Free(wk->printQueue);
