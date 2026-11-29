@@ -29,20 +29,20 @@ typedef struct {
     u32 tournament;
     u8 type;
     u16 trainerCount;
-    WbtTrainer *trainers;
+    WorldTournamentTrainer *trainers;
     u64 seed;
     // The seven Trainers of a downloaded tournament
     const WbtDownloadEntrantSlot *downloadSlots;
-} WbtMatchParam;
+} WorldTournamentMatchParam;
 
 typedef struct {
-    const WbtMatchParam *param;
+    const WorldTournamentMatchParam *param;
     MATHRandContext32 rand;
     // Per Trainer of the table: 0 when it isn't up for the pick, 1 when it is, 2 when it was picked
     u8 *status;
     // Per Trainer: 0 for an eligible, tracked, unbeaten Trainer; otherwise 1
     u8 *encountered;
-} WbtMakeMatch;
+} WorldTournamentMakeMatch;
 
 // One of the eight Trainers picked: the number of its Trainer, which is in the table unless the kind says otherwise
 typedef union {
@@ -51,103 +51,116 @@ typedef union {
         u8 kind;
     };
     u16 value;
-} WbtBracketEntry;
+} WorldTournamentBracketEntry;
 
 // The slots of the save's downloaded tournaments; slot 0 is none
-typedef enum { WBT_DOWNLOAD_SLOT_FIRST = 1, WBT_DOWNLOAD_SLOT_END = 4 } WbtDownloadSlot;
+typedef enum {
+    WORLD_TOURNAMENT_DOWNLOAD_NET_SLOT_FIRST = 1,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_SLOT_END = 4
+} WorldTournamentDownloadNetSlot;
 
 enum {
-    WBT_STATUS_UNUSED,
-    WBT_STATUS_CANDIDATE,
-    WBT_STATUS_PICKED,
+    WORLD_TOURNAMENT_STATUS_UNUSED,
+    WORLD_TOURNAMENT_STATUS_CANDIDATE,
+    WORLD_TOURNAMENT_STATUS_PICKED,
 };
 
 // What a slot of a downloaded tournament picks
 enum {
-    WBT_SLOT_FIRST_TEN,
-    WBT_SLOT_SECOND_TEN,
-    WBT_SLOT_DOWNLOADED,
-    WBT_SLOT_NUMBER,
+    WORLD_TOURNAMENT_SLOT_FIRST_TEN,
+    WORLD_TOURNAMENT_SLOT_SECOND_TEN,
+    WORLD_TOURNAMENT_SLOT_DOWNLOADED,
+    WORLD_TOURNAMENT_SLOT_NUMBER,
 };
 
 // Packed bracket entry: index 0, with the PLAYER kind in its high byte.
-#define WBT_BRACKET_PLAYER_VALUE 0xff00
+#define WORLD_TOURNAMENT_BRACKET_PLAYER_VALUE 0xff00
 
 // The table entry whose displayed name comes from the player's rival-name save.
-#define WBT_RIVAL_TRAINER_INDEX 0x37
+#define WORLD_TOURNAMENT_RIVAL_TRAINER_INDEX 0x37
 
 // Any, for the count of Trainers the player has beaten
-#define WBT_ANY 2
+#define WORLD_TOURNAMENT_ANY 2
 
 enum {
-    WBT_KIND_TABLE,
+    WORLD_TOURNAMENT_KIND_TABLE,
     // The first of four kinds that stand for a Trainer of the downloaded tournament
-    WBT_KIND_CAST_FIRST = 0xf1,
-    WBT_KIND_CAST_LAST = 0xf4,
-    WBT_KIND_PLAYER = 0xff,
+    WORLD_TOURNAMENT_KIND_CAST_FIRST = 0xf1,
+    WORLD_TOURNAMENT_KIND_CAST_LAST = 0xf4,
+    WORLD_TOURNAMENT_KIND_PLAYER = 0xff,
 };
 
-static WbtMakeMatch *WbtMakeMatch_Create(HeapID heapId, WbtSave *record, const WbtMatchParam *param);
-static void WbtMakeMatch_Free(WbtMakeMatch *m);
-static void WbtMakeMatch_GetPicks(WbtMakeMatch *m, WbtBracketEntry *result);
-static u32 WbtMakeMatch_CountCandidates(WbtMakeMatch *m, u32 status, u32 rank, u32 encountered);
-static u32 WbtMakeMatch_FindCandidate(WbtMakeMatch *m, u32 rank, u32 encountered, u8 n);
-static int WbtMakeMatch_PickRank(WbtMakeMatch *m, u32 rank, u8 count);
-static BOOL WbtMakeMatch_IsEligible(const WbtMatchParam *param, WbtTrainer *trainer);
-static void WbtMakeMatch_InitStatus(WbtMakeMatch *m, WbtSave *record);
-static void WbtMakeMatch_PickDownloaded(const WbtDownloadEntrantSlot *slots, WbtMakeMatch *m, WbtBracketEntry *result);
-static void WbtMakeMatch_PickChampions(WbtMakeMatch *m, WbtBracketEntry *result);
-static void WbtMakeMatch_PickWorldLeaders(WbtMakeMatch *m, WbtBracketEntry *result);
-static void WbtMakeMatch_PickRegionalLeaders(WbtMakeMatch *m, WbtBracketEntry *result);
-static void WbtMakeMatch_PickDefault(WbtMakeMatch *m, WbtBracketEntry *result);
-static void WbtMakeMatch_PickFirstDriftveil(WbtMakeMatch *m, WbtBracketEntry *result);
-static void WbtMakeMatch_PickRental(WbtMakeMatch *m, WbtBracketEntry *result);
-static void WbtMakeMatch_PickMix(WbtMakeMatch *m, WbtBracketEntry *result);
-static void WbtMakeMatch_PickRentalMaster(WbtMakeMatch *m, WbtBracketEntry *result);
-static void WbtMakeMatch_PickMixMaster(WbtMakeMatch *m, WbtBracketEntry *result);
-static void WbtMakeMatch_PickTypeExpert(WbtMakeMatch *m, WbtBracketEntry *result);
-static void WbtMakeMatch_PickBracket(GameData *gameData, WbtMatchParam *param, WbtBracketEntry *result);
-static void WbtMakeMatch_ShuffleEntrants(MATHRandContext32 *rand, WbtEntrant **items, u32 count);
-static void WbtMakeMatch_PlaceEntrants(WbtEntrant *entrants, u64 seed, HeapID heapId);
-static void WbtEntrant_Set(WbtEntrant *entrant, u32 kind, u32 trainerId, u8 gender, u8 rank, u8 iv, u8 downloadedRound,
-                           BOOL hasSpecialPokemon, u8 type, u16 objCode, u16 trainerClass, u8 aiBits);
-static void WbtEntrant_SetFromTable(WbtSystem *sys, HeapID heapId, WbtEntrant *entrant, u32 index);
-static void WbtEntrant_SetPlayer(WbtEntrant *entrant, WbtSystem *sys, GameData *gameData);
-static void WbtEntrant_SetDownloaded(WbtEntrant *entrant, const WbtDownloadedTrainer *trainer, u32 downloadedRound,
-                                     u8 rank);
-static void WbtEntrant_SetTableForDownloaded(WbtEntrant *entrant, WbtSystem *sys, u8 index,
-                                             WbtDownloadedTrainer *trainer, u32 downloadedRound, u32 rank);
-static void WbtMakeMatch_SetEntrants(WbtSystem *sys, GameData *gameData, WbtBracketEntry *result);
-static BOOL WbtMakeMatch_IsDownloadValid(GameData *gameData, u32 slot);
-static void WbtMakeMatch_ClearDownload(WbtSystem *sys);
+static WorldTournamentMakeMatch *WorldTournamentMakeMatch_Create(HeapID heapId, WbtSave *record,
+                                                                 const WorldTournamentMatchParam *param);
+static void WorldTournamentMakeMatch_Free(WorldTournamentMakeMatch *m);
+static void WorldTournamentMakeMatch_GetPicks(WorldTournamentMakeMatch *m, WorldTournamentBracketEntry *result);
+static u32 WorldTournamentMakeMatch_CountCandidates(WorldTournamentMakeMatch *m, u32 status, u32 rank, u32 encountered);
+static u32 WorldTournamentMakeMatch_FindCandidate(WorldTournamentMakeMatch *m, u32 rank, u32 encountered, u8 n);
+static int WorldTournamentMakeMatch_PickRank(WorldTournamentMakeMatch *m, u32 rank, u8 count);
+static BOOL WorldTournamentMakeMatch_IsEligible(const WorldTournamentMatchParam *param,
+                                                WorldTournamentTrainer *trainer);
+static void WorldTournamentMakeMatch_InitStatus(WorldTournamentMakeMatch *m, WbtSave *record);
+static void WorldTournamentMakeMatch_PickDownloaded(const WbtDownloadEntrantSlot *slots, WorldTournamentMakeMatch *m,
+                                                    WorldTournamentBracketEntry *result);
+static void WorldTournamentMakeMatch_PickChampions(WorldTournamentMakeMatch *m, WorldTournamentBracketEntry *result);
+static void WorldTournamentMakeMatch_PickWorldLeaders(WorldTournamentMakeMatch *m, WorldTournamentBracketEntry *result);
+static void WorldTournamentMakeMatch_PickRegionalLeaders(WorldTournamentMakeMatch *m,
+                                                         WorldTournamentBracketEntry *result);
+static void WorldTournamentMakeMatch_PickDefault(WorldTournamentMakeMatch *m, WorldTournamentBracketEntry *result);
+static void WorldTournamentMakeMatch_PickFirstDriftveil(WorldTournamentMakeMatch *m,
+                                                        WorldTournamentBracketEntry *result);
+static void WorldTournamentMakeMatch_PickRental(WorldTournamentMakeMatch *m, WorldTournamentBracketEntry *result);
+static void WorldTournamentMakeMatch_PickMix(WorldTournamentMakeMatch *m, WorldTournamentBracketEntry *result);
+static void WorldTournamentMakeMatch_PickRentalMaster(WorldTournamentMakeMatch *m, WorldTournamentBracketEntry *result);
+static void WorldTournamentMakeMatch_PickMixMaster(WorldTournamentMakeMatch *m, WorldTournamentBracketEntry *result);
+static void WorldTournamentMakeMatch_PickTypeExpert(WorldTournamentMakeMatch *m, WorldTournamentBracketEntry *result);
+static void WorldTournamentMakeMatch_PickBracket(GameData *gameData, WorldTournamentMatchParam *param,
+                                                 WorldTournamentBracketEntry *result);
+static void WorldTournamentMakeMatch_ShuffleEntrants(MATHRandContext32 *rand, WbtEntrant **items, u32 count);
+static void WorldTournamentMakeMatch_PlaceEntrants(WbtEntrant *entrants, u64 seed, HeapID heapId);
+static void WorldTournamentEntrant_Set(WbtEntrant *entrant, u32 kind, u32 trainerId, u8 gender, u8 rank, u8 iv,
+                                       u8 downloadedRound, BOOL hasSpecialPokemon, u8 type, u16 objCode,
+                                       u16 trainerClass, u8 aiBits);
+static void WorldTournamentEntrant_SetFromTable(WbtSystem *sys, HeapID heapId, WbtEntrant *entrant, u32 index);
+static void WorldTournamentEntrant_SetPlayer(WbtEntrant *entrant, WbtSystem *sys, GameData *gameData);
+static void WorldTournamentEntrant_SetDownloaded(WbtEntrant *entrant, const WbtDownloadedTrainer *trainer,
+                                                 u32 downloadedRound, u8 rank);
+static void WorldTournamentEntrant_SetTableForDownloaded(WbtEntrant *entrant, WbtSystem *sys, u8 index,
+                                                         WbtDownloadedTrainer *trainer, u32 downloadedRound, u32 rank);
+static void WorldTournamentMakeMatch_SetEntrants(WbtSystem *sys, GameData *gameData,
+                                                 WorldTournamentBracketEntry *result);
+static BOOL WorldTournamentMakeMatch_IsDownloadValid(GameData *gameData, u32 slot);
+static void WorldTournamentMakeMatch_ClearDownload(WbtSystem *sys);
 
-static WbtMakeMatch *WbtMakeMatch_Create(HeapID heapId, WbtSave *record, const WbtMatchParam *param) {
-    WbtMakeMatch *m = GFL_HeapAllocate(HEAPID_TAIL(heapId), sizeof(WbtMakeMatch), FALSE, "wbt_makematch.c", 71);
+static WorldTournamentMakeMatch *WorldTournamentMakeMatch_Create(HeapID heapId, WbtSave *record,
+                                                                 const WorldTournamentMatchParam *param) {
+    WorldTournamentMakeMatch *m =
+        GFL_HeapAllocate(HEAPID_TAIL(heapId), sizeof(WorldTournamentMakeMatch), FALSE, "wbt_makematch.c", 71);
 
     m->param = param;
     m->status = GFL_HeapAllocate(HEAPID_TAIL(heapId), param->trainerCount, FALSE, "wbt_makematch.c", 74);
     m->encountered = GFL_HeapAllocate(HEAPID_TAIL(heapId), param->trainerCount, FALSE, "wbt_makematch.c", 75);
-    WbtMakeMatch_InitStatus(m, record);
+    WorldTournamentMakeMatch_InitStatus(m, record);
     MATH_InitRand32(&m->rand, param->seed);
     return m;
 }
 
-static void WbtMakeMatch_Free(WbtMakeMatch *m) {
+static void WorldTournamentMakeMatch_Free(WorldTournamentMakeMatch *m) {
     GFL_HeapFree(m->status);
     GFL_HeapFree(m->encountered);
     GFL_HeapFree(m);
 }
 
 // Puts the picked Trainers after the player in the order of the table
-static void WbtMakeMatch_GetPicks(WbtMakeMatch *m, WbtBracketEntry *result) {
+static void WorldTournamentMakeMatch_GetPicks(WorldTournamentMakeMatch *m, WorldTournamentBracketEntry *result) {
     u32 count;
     u32 i;
 
     count = 0;
-    result[count++].value = WBT_BRACKET_PLAYER_VALUE;
+    result[count++].value = WORLD_TOURNAMENT_BRACKET_PLAYER_VALUE;
     for (i = 0; i < m->param->trainerCount; i++) {
-        if (m->status[i] == WBT_STATUS_PICKED && count < 8) {
-            result[count].kind = WBT_KIND_TABLE;
+        if (m->status[i] == WORLD_TOURNAMENT_STATUS_PICKED && count < 8) {
+            result[count].kind = WORLD_TOURNAMENT_KIND_TABLE;
             result[count].index = i;
             count++;
         }
@@ -155,13 +168,14 @@ static void WbtMakeMatch_GetPicks(WbtMakeMatch *m, WbtBracketEntry *result) {
 }
 
 // How many Trainers of the rank have the status, and have or haven't been beaten by the player
-static u32 WbtMakeMatch_CountCandidates(WbtMakeMatch *m, u32 status, u32 rank, u32 encountered) {
+static u32 WorldTournamentMakeMatch_CountCandidates(WorldTournamentMakeMatch *m, u32 status, u32 rank,
+                                                    u32 encountered) {
     u32 count = 0;
     int i;
 
     for (i = 0; i < m->param->trainerCount; i++) {
         if (m->status[i] == status && (rank == 0 || rank == m->param->trainers[i].rank) &&
-            (encountered == WBT_ANY || encountered == m->encountered[i])) {
+            (encountered == WORLD_TOURNAMENT_ANY || encountered == m->encountered[i])) {
             count++;
         }
     }
@@ -169,13 +183,13 @@ static u32 WbtMakeMatch_CountCandidates(WbtMakeMatch *m, u32 status, u32 rank, u
 }
 
 // The nth candidate of the rank that has or hasn't been beaten by the player, or the number of Trainers
-static u32 WbtMakeMatch_FindCandidate(WbtMakeMatch *m, u32 rank, u32 encountered, u8 n) {
+static u32 WorldTournamentMakeMatch_FindCandidate(WorldTournamentMakeMatch *m, u32 rank, u32 encountered, u8 n) {
     u32 left = n;
     u32 i;
 
     for (i = 0; i < m->param->trainerCount; i++) {
-        if (m->status[i] == WBT_STATUS_CANDIDATE && (rank == 0 || rank == m->param->trainers[i].rank) &&
-            (encountered == WBT_ANY || encountered == m->encountered[i])) {
+        if (m->status[i] == WORLD_TOURNAMENT_STATUS_CANDIDATE && (rank == 0 || rank == m->param->trainers[i].rank) &&
+            (encountered == WORLD_TOURNAMENT_ANY || encountered == m->encountered[i])) {
             left--;
             if (left == 0) {
                 return i;
@@ -187,10 +201,11 @@ static u32 WbtMakeMatch_FindCandidate(WbtMakeMatch *m, u32 rank, u32 encountered
 
 // Picks count Trainers of the rank at random, the ones the player hasn't beaten first. Returns how many it
 // couldn't pick
-static int WbtMakeMatch_PickRank(WbtMakeMatch *m, u32 rank, u8 count) {
+static int WorldTournamentMakeMatch_PickRank(WorldTournamentMakeMatch *m, u32 rank, u8 count) {
     u8 *status = m->status;
-    u32 candidates = WbtMakeMatch_CountCandidates(m, WBT_STATUS_CANDIDATE, rank, WBT_ANY);
-    u32 unbeaten = WbtMakeMatch_CountCandidates(m, WBT_STATUS_CANDIDATE, rank, 0);
+    u32 candidates =
+        WorldTournamentMakeMatch_CountCandidates(m, WORLD_TOURNAMENT_STATUS_CANDIDATE, rank, WORLD_TOURNAMENT_ANY);
+    u32 unbeaten = WorldTournamentMakeMatch_CountCandidates(m, WORLD_TOURNAMENT_STATUS_CANDIDATE, rank, 0);
     u32 remaining = count;
     int i;
 
@@ -198,55 +213,57 @@ static int WbtMakeMatch_PickRank(WbtMakeMatch *m, u32 rank, u8 count) {
         u32 pick;
 
         if (candidates == 1) {
-            pick = WbtMakeMatch_FindCandidate(m, rank, WBT_ANY, 1);
+            pick = WorldTournamentMakeMatch_FindCandidate(m, rank, WORLD_TOURNAMENT_ANY, 1);
         } else if (unbeaten == 0) {
-            pick = WbtMakeMatch_FindCandidate(m, rank, WBT_ANY, MATH_Rand32(&m->rand, candidates) + 1);
+            pick = WorldTournamentMakeMatch_FindCandidate(m, rank, WORLD_TOURNAMENT_ANY,
+                                                          MATH_Rand32(&m->rand, candidates) + 1);
         } else if (unbeaten == 1) {
-            pick = WbtMakeMatch_FindCandidate(m, rank, 0, 1);
+            pick = WorldTournamentMakeMatch_FindCandidate(m, rank, 0, 1);
         } else {
-            pick = WbtMakeMatch_FindCandidate(m, rank, 0, MATH_Rand32(&m->rand, unbeaten) + 1);
+            pick = WorldTournamentMakeMatch_FindCandidate(m, rank, 0, MATH_Rand32(&m->rand, unbeaten) + 1);
         }
-        status[pick] = WBT_STATUS_PICKED;
+        status[pick] = WORLD_TOURNAMENT_STATUS_PICKED;
         candidates--;
-        unbeaten = WbtMakeMatch_CountCandidates(m, WBT_STATUS_CANDIDATE, rank, 0);
+        unbeaten = WorldTournamentMakeMatch_CountCandidates(m, WORLD_TOURNAMENT_STATUS_CANDIDATE, rank, 0);
         remaining--;
         if (candidates == 0 && remaining != 0) {
             return remaining;
         }
     }
     for (i = 0; i < m->param->trainerCount; i++) {
-        if (status[i] == WBT_STATUS_CANDIDATE && (rank == 0 || rank == m->param->trainers[i].rank)) {
-            status[i] = WBT_STATUS_UNUSED;
+        if (status[i] == WORLD_TOURNAMENT_STATUS_CANDIDATE && (rank == 0 || rank == m->param->trainers[i].rank)) {
+            status[i] = WORLD_TOURNAMENT_STATUS_UNUSED;
         }
     }
     return 0;
 }
 
 // Whether the tournament takes the Trainer
-static BOOL WbtMakeMatch_IsEligible(const WbtMatchParam *param, WbtTrainer *trainer) {
+static BOOL WorldTournamentMakeMatch_IsEligible(const WorldTournamentMatchParam *param,
+                                                WorldTournamentTrainer *trainer) {
     switch (param->tournament) {
-    case WBT_TOURNAMENT_MIX:
+    case WORLD_TOURNAMENT_TOURNAMENT_MIX:
         return trainer->inTournament14;
-    case WBT_TOURNAMENT_MIX_MASTER:
+    case WORLD_TOURNAMENT_TOURNAMENT_MIX_MASTER:
         return trainer->inTournament15;
-    case WBT_TOURNAMENT_RENTAL:
+    case WORLD_TOURNAMENT_TOURNAMENT_RENTAL:
         return trainer->inTournament12;
-    case WBT_TOURNAMENT_RENTAL_MASTER:
+    case WORLD_TOURNAMENT_TOURNAMENT_RENTAL_MASTER:
         return trainer->inTournament13;
-    case WBT_TOURNAMENT_CHAMPIONS:
-    case WBT_TOURNAMENT_UNOVA_LEADERS:
-    case WBT_TOURNAMENT_KANTO_LEADERS:
-    case WBT_TOURNAMENT_JOHTO_LEADERS:
-    case WBT_TOURNAMENT_HOENN_LEADERS:
-    case WBT_TOURNAMENT_SINNOH_LEADERS:
+    case WORLD_TOURNAMENT_TOURNAMENT_CHAMPIONS:
+    case WORLD_TOURNAMENT_TOURNAMENT_UNOVA_LEADERS:
+    case WORLD_TOURNAMENT_TOURNAMENT_KANTO_LEADERS:
+    case WORLD_TOURNAMENT_TOURNAMENT_JOHTO_LEADERS:
+    case WORLD_TOURNAMENT_TOURNAMENT_HOENN_LEADERS:
+    case WORLD_TOURNAMENT_TOURNAMENT_SINNOH_LEADERS:
         return trainer->tournament == param->tournament;
     case WBT_TOURNAMENT_TYPE_EXPERT:
         return trainer->expertType == param->type || trainer->expertType == TYPE_NULL;
-    case WBT_TOURNAMENT_DRIFTVEIL:
+    case WORLD_TOURNAMENT_TOURNAMENT_DRIFTVEIL:
         return trainer->inTournament4;
-    case WBT_TOURNAMENT_DRIFTVEIL_FIRST:
+    case WORLD_TOURNAMENT_TOURNAMENT_DRIFTVEIL_FIRST:
         return trainer->inTournament11;
-    case WBT_TOURNAMENT_WORLD_LEADERS:
+    case WORLD_TOURNAMENT_TOURNAMENT_WORLD_LEADERS:
         return trainer->inTournament10;
     case WBT_TOURNAMENT_DOWNLOADED:
         return TRUE;
@@ -254,14 +271,14 @@ static BOOL WbtMakeMatch_IsEligible(const WbtMatchParam *param, WbtTrainer *trai
     return FALSE;
 }
 
-static void WbtMakeMatch_InitStatus(WbtMakeMatch *m, WbtSave *record) {
+static void WorldTournamentMakeMatch_InitStatus(WorldTournamentMakeMatch *m, WbtSave *record) {
     int i;
 
-    MI_CpuFill8(m->status, WBT_STATUS_UNUSED, m->param->trainerCount);
+    MI_CpuFill8(m->status, WORLD_TOURNAMENT_STATUS_UNUSED, m->param->trainerCount);
     MI_CpuFill8(m->encountered, 1, m->param->trainerCount);
     for (i = 0; i < m->param->trainerCount; i++) {
-        if (WbtMakeMatch_IsEligible(m->param, &m->param->trainers[i]) == TRUE) {
-            m->status[i] = WBT_STATUS_CANDIDATE;
+        if (WorldTournamentMakeMatch_IsEligible(m->param, &m->param->trainers[i]) == TRUE) {
+            m->status[i] = WORLD_TOURNAMENT_STATUS_CANDIDATE;
             if (i < 0x40 && !WbtSave_IsTrainerBeaten(record, i)) {
                 m->encountered[i] = 0;
             }
@@ -271,7 +288,8 @@ static void WbtMakeMatch_InitStatus(WbtMakeMatch *m, WbtSave *record) {
 
 // A downloaded tournament picks from the table ten Trainers at random and has seven slots, each a Trainer of the
 // table, of the first or the second ten, or of the downloaded tournament, or by its number
-static void WbtMakeMatch_PickDownloaded(const WbtDownloadEntrantSlot *slots, WbtMakeMatch *m, WbtBracketEntry *result) {
+static void WorldTournamentMakeMatch_PickDownloaded(const WbtDownloadEntrantSlot *slots, WorldTournamentMakeMatch *m,
+                                                    WorldTournamentBracketEntry *result) {
     u8 order[10];
     int i = 0;
     int next = 0;
@@ -287,27 +305,27 @@ static void WbtMakeMatch_PickDownloaded(const WbtDownloadEntrantSlot *slots, Wbt
         order[n - 1] = order[j];
         order[j] = tmp;
     }
-    MI_CpuFill8(result, 0, 8 * sizeof(WbtBracketEntry));
-    result[i++].value = WBT_BRACKET_PLAYER_VALUE;
+    MI_CpuFill8(result, 0, 8 * sizeof(WorldTournamentBracketEntry));
+    result[i++].value = WORLD_TOURNAMENT_BRACKET_PLAYER_VALUE;
     for (; i < 8; i++) {
         int slot = i - 1;
 
         switch (slots[slot].type) {
-        case WBT_SLOT_FIRST_TEN:
+        case WORLD_TOURNAMENT_SLOT_FIRST_TEN:
         default:
-            result[i].kind = WBT_KIND_TABLE;
+            result[i].kind = WORLD_TOURNAMENT_KIND_TABLE;
             result[i].index = 0x44 + order[next++];
             break;
-        case WBT_SLOT_SECOND_TEN:
-            result[i].kind = WBT_KIND_TABLE;
+        case WORLD_TOURNAMENT_SLOT_SECOND_TEN:
+            result[i].kind = WORLD_TOURNAMENT_KIND_TABLE;
             result[i].index = 0x4e + order[next++];
             break;
-        case WBT_SLOT_NUMBER:
-            result[i].kind = WBT_KIND_TABLE;
+        case WORLD_TOURNAMENT_SLOT_NUMBER:
+            result[i].kind = WORLD_TOURNAMENT_KIND_TABLE;
             result[i].index = slots[slot].index;
             break;
-        case WBT_SLOT_DOWNLOADED:
-            result[i].kind = WBT_KIND_CAST_FIRST + slot;
+        case WORLD_TOURNAMENT_SLOT_DOWNLOADED:
+            result[i].kind = WORLD_TOURNAMENT_KIND_CAST_FIRST + slot;
             result[i].index = slots[slot].index;
             break;
         }
@@ -315,16 +333,16 @@ static void WbtMakeMatch_PickDownloaded(const WbtDownloadEntrantSlot *slots, Wbt
 }
 
 // Tournament 1 takes its Trainers in the order of the table
-static void WbtMakeMatch_PickChampions(WbtMakeMatch *m, WbtBracketEntry *result) {
+static void WorldTournamentMakeMatch_PickChampions(WorldTournamentMakeMatch *m, WorldTournamentBracketEntry *result) {
     int i;
     int count;
 
-    MI_CpuFill8(result, 0, 8 * sizeof(WbtBracketEntry));
+    MI_CpuFill8(result, 0, 8 * sizeof(WorldTournamentBracketEntry));
     count = 0;
-    result[count++].value = WBT_BRACKET_PLAYER_VALUE;
+    result[count++].value = WORLD_TOURNAMENT_BRACKET_PLAYER_VALUE;
     for (i = 0; i < m->param->trainerCount; i++) {
-        if (m->param->trainers[i].tournament == WBT_TOURNAMENT_CHAMPIONS) {
-            result[count].kind = WBT_KIND_TABLE;
+        if (m->param->trainers[i].tournament == WORLD_TOURNAMENT_TOURNAMENT_CHAMPIONS) {
+            result[count].kind = WORLD_TOURNAMENT_KIND_TABLE;
             result[count].index = i;
             count++;
             if (count >= 8) {
@@ -335,122 +353,127 @@ static void WbtMakeMatch_PickChampions(WbtMakeMatch *m, WbtBracketEntry *result)
 }
 
 // Tournament 10
-static void WbtMakeMatch_PickWorldLeaders(WbtMakeMatch *m, WbtBracketEntry *result) {
-    WbtMakeMatch_PickRank(m, 3, 7);
-    WbtMakeMatch_GetPicks(m, result);
+static void WorldTournamentMakeMatch_PickWorldLeaders(WorldTournamentMakeMatch *m,
+                                                      WorldTournamentBracketEntry *result) {
+    WorldTournamentMakeMatch_PickRank(m, 3, 7);
+    WorldTournamentMakeMatch_GetPicks(m, result);
 }
 
 // Tournaments 5 to 9
-static void WbtMakeMatch_PickRegionalLeaders(WbtMakeMatch *m, WbtBracketEntry *result) {
-    WbtMakeMatch_PickRank(m, 3, 7);
-    WbtMakeMatch_GetPicks(m, result);
+static void WorldTournamentMakeMatch_PickRegionalLeaders(WorldTournamentMakeMatch *m,
+                                                         WorldTournamentBracketEntry *result) {
+    WorldTournamentMakeMatch_PickRank(m, 3, 7);
+    WorldTournamentMakeMatch_GetPicks(m, result);
 }
 
 // Tournaments 0 and 4
-static void WbtMakeMatch_PickDefault(WbtMakeMatch *m, WbtBracketEntry *result) {
-    WbtMakeMatch_PickRank(m, 3, 2);
-    WbtMakeMatch_PickRank(m, 2, 1);
-    WbtMakeMatch_PickRank(m, 1, 4);
-    WbtMakeMatch_GetPicks(m, result);
+static void WorldTournamentMakeMatch_PickDefault(WorldTournamentMakeMatch *m, WorldTournamentBracketEntry *result) {
+    WorldTournamentMakeMatch_PickRank(m, 3, 2);
+    WorldTournamentMakeMatch_PickRank(m, 2, 1);
+    WorldTournamentMakeMatch_PickRank(m, 1, 4);
+    WorldTournamentMakeMatch_GetPicks(m, result);
 }
 
 // Tournament 11
-static void WbtMakeMatch_PickFirstDriftveil(WbtMakeMatch *m, WbtBracketEntry *result) {
-    WbtMakeMatch_PickRank(m, 5, 1);
-    WbtMakeMatch_PickRank(m, 4, 1);
-    WbtMakeMatch_PickRank(m, 3, 1);
-    WbtMakeMatch_PickRank(m, 1, 4);
-    WbtMakeMatch_GetPicks(m, result);
+static void WorldTournamentMakeMatch_PickFirstDriftveil(WorldTournamentMakeMatch *m,
+                                                        WorldTournamentBracketEntry *result) {
+    WorldTournamentMakeMatch_PickRank(m, 5, 1);
+    WorldTournamentMakeMatch_PickRank(m, 4, 1);
+    WorldTournamentMakeMatch_PickRank(m, 3, 1);
+    WorldTournamentMakeMatch_PickRank(m, 1, 4);
+    WorldTournamentMakeMatch_GetPicks(m, result);
 }
 
 // Tournament 12
-static void WbtMakeMatch_PickRental(WbtMakeMatch *m, WbtBracketEntry *result) {
-    WbtMakeMatch_PickRank(m, 3, 2);
-    WbtMakeMatch_PickRank(m, 2, 2);
-    WbtMakeMatch_PickRank(m, 1, 3);
-    WbtMakeMatch_GetPicks(m, result);
+static void WorldTournamentMakeMatch_PickRental(WorldTournamentMakeMatch *m, WorldTournamentBracketEntry *result) {
+    WorldTournamentMakeMatch_PickRank(m, 3, 2);
+    WorldTournamentMakeMatch_PickRank(m, 2, 2);
+    WorldTournamentMakeMatch_PickRank(m, 1, 3);
+    WorldTournamentMakeMatch_GetPicks(m, result);
 }
 
 // Tournament 14
-static void WbtMakeMatch_PickMix(WbtMakeMatch *m, WbtBracketEntry *result) {
-    WbtMakeMatch_PickRank(m, 3, 2);
-    WbtMakeMatch_PickRank(m, 2, 2);
-    WbtMakeMatch_PickRank(m, 1, 3);
-    WbtMakeMatch_GetPicks(m, result);
+static void WorldTournamentMakeMatch_PickMix(WorldTournamentMakeMatch *m, WorldTournamentBracketEntry *result) {
+    WorldTournamentMakeMatch_PickRank(m, 3, 2);
+    WorldTournamentMakeMatch_PickRank(m, 2, 2);
+    WorldTournamentMakeMatch_PickRank(m, 1, 3);
+    WorldTournamentMakeMatch_GetPicks(m, result);
 }
 
 // Tournament 13
-static void WbtMakeMatch_PickRentalMaster(WbtMakeMatch *m, WbtBracketEntry *result) {
-    WbtMakeMatch_PickRank(m, 3, 7);
-    WbtMakeMatch_GetPicks(m, result);
+static void WorldTournamentMakeMatch_PickRentalMaster(WorldTournamentMakeMatch *m,
+                                                      WorldTournamentBracketEntry *result) {
+    WorldTournamentMakeMatch_PickRank(m, 3, 7);
+    WorldTournamentMakeMatch_GetPicks(m, result);
 }
 
 // Tournament 15
-static void WbtMakeMatch_PickMixMaster(WbtMakeMatch *m, WbtBracketEntry *result) {
-    WbtMakeMatch_PickRank(m, 3, 7);
-    WbtMakeMatch_GetPicks(m, result);
+static void WorldTournamentMakeMatch_PickMixMaster(WorldTournamentMakeMatch *m, WorldTournamentBracketEntry *result) {
+    WorldTournamentMakeMatch_PickRank(m, 3, 7);
+    WorldTournamentMakeMatch_GetPicks(m, result);
 }
 
 // The Type Expert Tournament takes as many Trainers of each rank as there are
-static void WbtMakeMatch_PickTypeExpert(WbtMakeMatch *m, WbtBracketEntry *result) {
-    u32 rank3 = WbtMakeMatch_CountCandidates(m, WBT_STATUS_CANDIDATE, 3, WBT_ANY);
+static void WorldTournamentMakeMatch_PickTypeExpert(WorldTournamentMakeMatch *m, WorldTournamentBracketEntry *result) {
+    u32 rank3 = WorldTournamentMakeMatch_CountCandidates(m, WORLD_TOURNAMENT_STATUS_CANDIDATE, 3, WORLD_TOURNAMENT_ANY);
     u32 rank2;
 
-    WbtMakeMatch_PickRank(m, 3, rank3);
-    rank2 = WbtMakeMatch_CountCandidates(m, WBT_STATUS_CANDIDATE, 2, WBT_ANY);
-    WbtMakeMatch_PickRank(m, 2, rank2);
-    WbtMakeMatch_PickRank(m, 1, 7 - rank3 - rank2);
-    WbtMakeMatch_GetPicks(m, result);
+    WorldTournamentMakeMatch_PickRank(m, 3, rank3);
+    rank2 = WorldTournamentMakeMatch_CountCandidates(m, WORLD_TOURNAMENT_STATUS_CANDIDATE, 2, WORLD_TOURNAMENT_ANY);
+    WorldTournamentMakeMatch_PickRank(m, 2, rank2);
+    WorldTournamentMakeMatch_PickRank(m, 1, 7 - rank3 - rank2);
+    WorldTournamentMakeMatch_GetPicks(m, result);
 }
 
 // Picks the eight Trainers of the tournament, the player first
-static void WbtMakeMatch_PickBracket(GameData *gameData, WbtMatchParam *param, WbtBracketEntry *result) {
-    WbtMakeMatch *m = WbtMakeMatch_Create(param->heapId, GameData_GetWbtSave(gameData), param);
+static void WorldTournamentMakeMatch_PickBracket(GameData *gameData, WorldTournamentMatchParam *param,
+                                                 WorldTournamentBracketEntry *result) {
+    WorldTournamentMakeMatch *m = WorldTournamentMakeMatch_Create(param->heapId, GameData_GetWbtSave(gameData), param);
 
     switch (param->tournament) {
     default:
-        WbtMakeMatch_PickDefault(m, result);
+        WorldTournamentMakeMatch_PickDefault(m, result);
         break;
-    case WBT_TOURNAMENT_CHAMPIONS:
-        WbtMakeMatch_PickChampions(m, result);
+    case WORLD_TOURNAMENT_TOURNAMENT_CHAMPIONS:
+        WorldTournamentMakeMatch_PickChampions(m, result);
         break;
     case WBT_TOURNAMENT_TYPE_EXPERT:
-        WbtMakeMatch_PickTypeExpert(m, result);
+        WorldTournamentMakeMatch_PickTypeExpert(m, result);
         break;
-    case WBT_TOURNAMENT_UNOVA_LEADERS:
-    case WBT_TOURNAMENT_KANTO_LEADERS:
-    case WBT_TOURNAMENT_JOHTO_LEADERS:
-    case WBT_TOURNAMENT_HOENN_LEADERS:
-    case WBT_TOURNAMENT_SINNOH_LEADERS:
-        WbtMakeMatch_PickRegionalLeaders(m, result);
+    case WORLD_TOURNAMENT_TOURNAMENT_UNOVA_LEADERS:
+    case WORLD_TOURNAMENT_TOURNAMENT_KANTO_LEADERS:
+    case WORLD_TOURNAMENT_TOURNAMENT_JOHTO_LEADERS:
+    case WORLD_TOURNAMENT_TOURNAMENT_HOENN_LEADERS:
+    case WORLD_TOURNAMENT_TOURNAMENT_SINNOH_LEADERS:
+        WorldTournamentMakeMatch_PickRegionalLeaders(m, result);
         break;
-    case WBT_TOURNAMENT_WORLD_LEADERS:
-        WbtMakeMatch_PickWorldLeaders(m, result);
+    case WORLD_TOURNAMENT_TOURNAMENT_WORLD_LEADERS:
+        WorldTournamentMakeMatch_PickWorldLeaders(m, result);
         break;
-    case WBT_TOURNAMENT_DRIFTVEIL_FIRST:
-        WbtMakeMatch_PickFirstDriftveil(m, result);
+    case WORLD_TOURNAMENT_TOURNAMENT_DRIFTVEIL_FIRST:
+        WorldTournamentMakeMatch_PickFirstDriftveil(m, result);
         break;
-    case WBT_TOURNAMENT_MIX:
-        WbtMakeMatch_PickMix(m, result);
+    case WORLD_TOURNAMENT_TOURNAMENT_MIX:
+        WorldTournamentMakeMatch_PickMix(m, result);
         break;
-    case WBT_TOURNAMENT_MIX_MASTER:
-        WbtMakeMatch_PickMixMaster(m, result);
+    case WORLD_TOURNAMENT_TOURNAMENT_MIX_MASTER:
+        WorldTournamentMakeMatch_PickMixMaster(m, result);
         break;
-    case WBT_TOURNAMENT_RENTAL:
-        WbtMakeMatch_PickRental(m, result);
+    case WORLD_TOURNAMENT_TOURNAMENT_RENTAL:
+        WorldTournamentMakeMatch_PickRental(m, result);
         break;
-    case WBT_TOURNAMENT_RENTAL_MASTER:
-        WbtMakeMatch_PickRentalMaster(m, result);
+    case WORLD_TOURNAMENT_TOURNAMENT_RENTAL_MASTER:
+        WorldTournamentMakeMatch_PickRentalMaster(m, result);
         break;
     case WBT_TOURNAMENT_DOWNLOADED:
-        WbtMakeMatch_PickDownloaded(param->downloadSlots, m, result);
+        WorldTournamentMakeMatch_PickDownloaded(param->downloadSlots, m, result);
         break;
     }
-    WbtMakeMatch_Free(m);
+    WorldTournamentMakeMatch_Free(m);
 }
 
 // Shuffles the items
-static void WbtMakeMatch_ShuffleEntrants(MATHRandContext32 *rand, WbtEntrant **items, u32 count) {
+static void WorldTournamentMakeMatch_ShuffleEntrants(MATHRandContext32 *rand, WbtEntrant **items, u32 count) {
     while (count != 0) {
         u32 j = MATH_Rand32(rand, count);
         WbtEntrant *tmp;
@@ -467,7 +490,7 @@ static const u8 sFirstPlace[8] = { 4, 4, 4, 4, 0, 0, 0, 0 };
 static const u8 sSecondPlace[8] = { 2, 2, 0, 0, 6, 6, 4, 4 };
 static const u8 sThirdPlace[8] = { 1, 0, 3, 2, 5, 4, 7, 6 };
 
-static inline void WbtMakeMatch_SwapEntrants(WbtEntrant **items, u32 a, u32 b) {
+static inline void WorldTournamentMakeMatch_SwapEntrants(WbtEntrant **items, u32 a, u32 b) {
     WbtEntrant *tmp = items[a];
 
     items[a] = items[b];
@@ -476,7 +499,7 @@ static inline void WbtMakeMatch_SwapEntrants(WbtEntrant **items, u32 a, u32 b) {
 
 // Puts the eight Trainers into the bracket's places: the player at random, the best two of the others as far from
 // the player as they can be, and the rest at random
-static void WbtMakeMatch_PlaceEntrants(WbtEntrant *entrants, u64 seed, HeapID heapId) {
+static void WorldTournamentMakeMatch_PlaceEntrants(WbtEntrant *entrants, u64 seed, HeapID heapId) {
     WbtEntrant *others[8];
     WbtEntrant *places[8];
     MATHRandContext32 rand;
@@ -492,10 +515,10 @@ static void WbtMakeMatch_PlaceEntrants(WbtEntrant *entrants, u64 seed, HeapID he
     for (i = 0; i < 8; i++) {
         others[i] = &entrants[i];
     }
-    WbtMakeMatch_ShuffleEntrants(&rand, others, 8);
+    WorldTournamentMakeMatch_ShuffleEntrants(&rand, others, 8);
     playerPlace = 8 - 9;
     for (i = 0; i < 8; i++) {
-        if (WbtEntrant_GetKind(others[i]) == WBT_ENTRANT_KIND_PLAYER) {
+        if (WorldTournamentEntrant_GetKind(others[i]) == WORLD_TOURNAMENT_ENTRANT_KIND_PLAYER) {
             places[i] = others[i];
             playerPlace = i;
             for (; i < 7; i++) {
@@ -507,15 +530,15 @@ static void WbtMakeMatch_PlaceEntrants(WbtEntrant *entrants, u64 seed, HeapID he
     others[7] = NULL;
     for (j = 0; j < 6; j++) {
         for (i = j + 1; i < 7; i++) {
-            if (WbtEntrant_GetRank(others[j]) < WbtEntrant_GetRank(others[i])) {
-                WbtMakeMatch_SwapEntrants(others, j, i);
+            if (WorldTournamentEntrant_GetRank(others[j]) < WorldTournamentEntrant_GetRank(others[i])) {
+                WorldTournamentMakeMatch_SwapEntrants(others, j, i);
             }
         }
     }
     places[(u8)(sFirstPlace[playerPlace] + MATH_Rand32(&rand, 4))] = others[0];
     places[(u8)(sSecondPlace[playerPlace] + MATH_Rand32(&rand, 2))] = others[1];
     places[sThirdPlace[playerPlace]] = others[2];
-    WbtMakeMatch_ShuffleEntrants(&rand, &others[3], 4);
+    WorldTournamentMakeMatch_ShuffleEntrants(&rand, &others[3], 4);
     for (next = 3, i = 0; i < 8; i++) {
         if (places[i] == NULL) {
             places[i] = others[next];
@@ -533,8 +556,9 @@ static void WbtMakeMatch_PlaceEntrants(WbtEntrant *entrants, u64 seed, HeapID he
     GFL_HeapFree(copy);
 }
 
-static void WbtEntrant_Set(WbtEntrant *entrant, u32 kind, u32 trainerId, u8 gender, u8 rank, u8 iv, u8 downloadedRound,
-                           BOOL hasSpecialPokemon, u8 type, u16 objCode, u16 trainerClass, u8 aiBits) {
+static void WorldTournamentEntrant_Set(WbtEntrant *entrant, u32 kind, u32 trainerId, u8 gender, u8 rank, u8 iv,
+                                       u8 downloadedRound, BOOL hasSpecialPokemon, u8 type, u16 objCode,
+                                       u16 trainerClass, u8 aiBits) {
     entrant->kind = kind;
     entrant->trainerId = trainerId;
     entrant->gender = gender;
@@ -549,61 +573,64 @@ static void WbtEntrant_Set(WbtEntrant *entrant, u32 kind, u32 trainerId, u8 gend
 }
 
 // A Trainer of the table
-static void WbtEntrant_SetFromTable(WbtSystem *sys, HeapID heapId, WbtEntrant *entrant, u32 index) {
-    WbtTrainer trainer;
+static void WorldTournamentEntrant_SetFromTable(WbtSystem *sys, HeapID heapId, WbtEntrant *entrant, u32 index) {
+    WorldTournamentTrainer trainer;
 
-    WbtTrainers_Get(sys->trainers, index, &trainer);
-    WbtEntrant_Set(entrant, WBT_ENTRANT_KIND_TABLE, index, trainer.gender, trainer.rank, trainer.iv, 0,
-                   trainer.specialPokemon != 0, trainer.type, trainer.objCode, trainer.trainerClass, 15);
-    WbtTool_LoadTrainerName(heapId, index, entrant->name);
+    WorldTournamentTrainers_Get(sys->trainers, index, &trainer);
+    WorldTournamentEntrant_Set(entrant, WORLD_TOURNAMENT_ENTRANT_KIND_TABLE, index, trainer.gender, trainer.rank,
+                               trainer.iv, 0, trainer.specialPokemon != 0, trainer.type, trainer.objCode,
+                               trainer.trainerClass, 15);
+    WorldTournamentTool_LoadTrainerName(heapId, index, entrant->name);
 }
 
-static void WbtEntrant_SetPlayer(WbtEntrant *entrant, WbtSystem *sys, GameData *gameData) {
+static void WorldTournamentEntrant_SetPlayer(WbtEntrant *entrant, WbtSystem *sys, GameData *gameData) {
     PlayerInfo *playerInfo = GetGameDataPlayerInfo(gameData);
-    void *wbtSave = GameData_GetWbtSave(gameData);
+    void *worldTournamentSave = GameData_GetWbtSave(gameData);
     u16 objCode = 0xe7;
     u8 playerTrainerClass = 0;
     u8 gender = getTrainerGender(playerInfo);
     u8 rank = 3;
 
-    if (WbtSave_GetCount(wbtSave, WBT_RECORD_CHAMPIONS)) {
+    if (WbtSave_GetCount(worldTournamentSave, WORLD_TOURNAMENT_RECORD_CHAMPIONS)) {
         rank = 4;
     }
     if (gender == GENDER_FEMALE) {
         objCode = 0xf0;
         playerTrainerClass = 1;
     }
-    WbtEntrant_Set(entrant, WBT_ENTRANT_KIND_PLAYER, 0, gender, rank, 0, 0, FALSE,
-                   WbtTool_GetPartyMainType(sys->playerParty, sys->seed), objCode, playerTrainerClass, 1);
+    WorldTournamentEntrant_Set(entrant, WORLD_TOURNAMENT_ENTRANT_KIND_PLAYER, 0, gender, rank, 0, 0, FALSE,
+                               WorldTournamentTool_GetPartyMainType(sys->playerParty, sys->seed), objCode,
+                               playerTrainerClass, 1);
     textCopy(playerInfo->name, entrant->name);
 }
 
 // A Trainer of a downloaded tournament
-static void WbtEntrant_SetDownloaded(WbtEntrant *entrant, const WbtDownloadedTrainer *trainer, u32 downloadedRound,
-                                     u8 rank) {
-    u32 trainerClass = WbtTool_GetDownloadedTrainerClass(trainer->classIndex);
+static void WorldTournamentEntrant_SetDownloaded(WbtEntrant *entrant, const WbtDownloadedTrainer *trainer,
+                                                 u32 downloadedRound, u8 rank) {
+    u32 trainerClass = WorldTournamentTool_GetDownloadedTrainerClass(trainer->classIndex);
     u32 objCode = BtlInst_GetTrainerClassObjCode(trainerClass);
 
-    WbtEntrant_Set(entrant, WBT_ENTRANT_KIND_DOWNLOADED, 0, TrainerClass_GetSex(trainerClass), rank, 0, downloadedRound,
-                   FALSE, TYPE_NULL, objCode, trainerClass, trainer->aiBits);
+    WorldTournamentEntrant_Set(entrant, WORLD_TOURNAMENT_ENTRANT_KIND_DOWNLOADED, 0, TrainerClass_GetSex(trainerClass),
+                               rank, 0, downloadedRound, FALSE, TYPE_NULL, objCode, trainerClass, trainer->aiBits);
     GFL_StrBufLoadFixedString(entrant->name, trainer->name, 14);
     GFL_StrBufLoadFixedString(entrant->className, trainer->className, 22);
 }
 
 // A Trainer of the table that a downloaded tournament uses in place of one of its own; the original takes the
 // downloaded Trainer and a rank too, and does nothing with them
-static void WbtEntrant_SetTableForDownloaded(WbtEntrant *entrant, WbtSystem *sys, u8 index,
-                                             WbtDownloadedTrainer *trainer, u32 downloadedRound, u32 rank) {
-    WbtTrainer table;
+static void WorldTournamentEntrant_SetTableForDownloaded(WbtEntrant *entrant, WbtSystem *sys, u8 index,
+                                                         WbtDownloadedTrainer *trainer, u32 downloadedRound, u32 rank) {
+    WorldTournamentTrainer table;
 
-    WbtTrainers_Get(sys->trainers, index, &table);
-    WbtEntrant_Set(entrant, WBT_ENTRANT_KIND_DOWNLOADED_TABLE, index, table.gender, table.rank, table.iv,
-                   downloadedRound, FALSE, table.type, table.objCode, table.trainerClass, 15);
-    WbtTool_LoadTrainerName(sys->heapId, index, entrant->name);
+    WorldTournamentTrainers_Get(sys->trainers, index, &table);
+    WorldTournamentEntrant_Set(entrant, WORLD_TOURNAMENT_ENTRANT_KIND_DOWNLOADED_TABLE, index, table.gender, table.rank,
+                               table.iv, downloadedRound, FALSE, table.type, table.objCode, table.trainerClass, 15);
+    WorldTournamentTool_LoadTrainerName(sys->heapId, index, entrant->name);
 }
 
 // Fills in the eight Trainers from the picks
-static void WbtMakeMatch_SetEntrants(WbtSystem *sys, GameData *gameData, WbtBracketEntry *result) {
+static void WorldTournamentMakeMatch_SetEntrants(WbtSystem *sys, GameData *gameData,
+                                                 WorldTournamentBracketEntry *result) {
     int i;
     int rankIndex = 0;
 
@@ -613,55 +640,57 @@ static void WbtMakeMatch_SetEntrants(WbtSystem *sys, GameData *gameData, WbtBrac
         u8 slot;
 
         switch (result[i].kind) {
-        case WBT_KIND_PLAYER:
-            WbtEntrant_SetPlayer(entrant, sys, gameData);
-            WbtTool_LoadTrainerClassName(sys->heapId, entrant->trainerId, entrant->className);
+        case WORLD_TOURNAMENT_KIND_PLAYER:
+            WorldTournamentEntrant_SetPlayer(entrant, sys, gameData);
+            WorldTournamentTool_LoadTrainerClassName(sys->heapId, entrant->trainerId, entrant->className);
             break;
-        case WBT_KIND_CAST_FIRST:
-        case WBT_KIND_CAST_FIRST + 1:
-        case WBT_KIND_CAST_FIRST + 2:
-        case WBT_KIND_CAST_LAST:
-            slot = result[i].kind - WBT_KIND_CAST_FIRST;
+        case WORLD_TOURNAMENT_KIND_CAST_FIRST:
+        case WORLD_TOURNAMENT_KIND_CAST_FIRST + 1:
+        case WORLD_TOURNAMENT_KIND_CAST_FIRST + 2:
+        case WORLD_TOURNAMENT_KIND_CAST_LAST:
+            slot = result[i].kind - WORLD_TOURNAMENT_KIND_CAST_FIRST;
             trainer = &sys->download.trainers[slot];
             if (result[i].index == 0) {
-                WbtEntrant_SetDownloaded(entrant, trainer, result[i].kind - WBT_KIND_CAST_FIRST, 3);
+                WorldTournamentEntrant_SetDownloaded(entrant, trainer,
+                                                     result[i].kind - WORLD_TOURNAMENT_KIND_CAST_FIRST, 3);
             } else {
                 u8 index = result[i].index - 1;
 
-                WbtEntrant_SetTableForDownloaded(entrant, sys, index, trainer, result[i].kind - WBT_KIND_CAST_FIRST, 3);
-                WbtTool_LoadTrainerClassName(sys->heapId, index, entrant->className);
+                WorldTournamentEntrant_SetTableForDownloaded(entrant, sys, index, trainer,
+                                                             result[i].kind - WORLD_TOURNAMENT_KIND_CAST_FIRST, 3);
+                WorldTournamentTool_LoadTrainerClassName(sys->heapId, index, entrant->className);
             }
             break;
         default:
-            WbtEntrant_SetFromTable(sys, sys->heapId, entrant, result[i].index);
+            WorldTournamentEntrant_SetFromTable(sys, sys->heapId, entrant, result[i].index);
             // The rival's number in the table, whose name the player chose
-            if (result[i].index == WBT_RIVAL_TRAINER_INDEX) {
+            if (result[i].index == WORLD_TOURNAMENT_RIVAL_TRAINER_INDEX) {
                 GFL_StrBufLoadString(entrant->name,
                                      getPtrToRivalName(getHollow_RivalData(GameData_GetSaveControl(gameData))));
             }
-            WbtTool_LoadTrainerClassName(sys->heapId, entrant->trainerId, entrant->className);
+            WorldTournamentTool_LoadTrainerClassName(sys->heapId, entrant->trainerId, entrant->className);
             break;
         }
-        if (sys->tournament == WBT_TOURNAMENT_DOWNLOADED && entrant->kind != WBT_ENTRANT_KIND_PLAYER) {
+        if (sys->tournament == WBT_TOURNAMENT_DOWNLOADED && entrant->kind != WORLD_TOURNAMENT_ENTRANT_KIND_PLAYER) {
             entrant->rank = sys->download.entrantSlots[rankIndex].rank;
             rankIndex++;
         }
         switch (sys->tournament) {
-        case WBT_TOURNAMENT_RENTAL:
-        case WBT_TOURNAMENT_RENTAL_MASTER:
-        case WBT_TOURNAMENT_MIX:
-        case WBT_TOURNAMENT_MIX_MASTER:
+        case WORLD_TOURNAMENT_TOURNAMENT_RENTAL:
+        case WORLD_TOURNAMENT_TOURNAMENT_RENTAL_MASTER:
+        case WORLD_TOURNAMENT_TOURNAMENT_MIX:
+        case WORLD_TOURNAMENT_TOURNAMENT_MIX_MASTER:
             entrant->type = TYPE_NULL;
             break;
         }
     }
 }
 
-void WbtMakeMatch_Make(WbtSystem *sys, GameData *gameData) {
-    WbtBracketEntry result[8];
-    WbtMatchParam param;
+void WorldTournamentMakeMatch_Make(WbtSystem *sys, GameData *gameData) {
+    WorldTournamentBracketEntry result[8];
+    WorldTournamentMatchParam param;
 
-    MI_CpuFill8(&param, 0, sizeof(WbtMatchParam));
+    MI_CpuFill8(&param, 0, sizeof(WorldTournamentMatchParam));
     param.heapId = sys->heapId;
     param.tournament = sys->tournament;
     param.type = sys->type;
@@ -672,13 +701,14 @@ void WbtMakeMatch_Make(WbtSystem *sys, GameData *gameData) {
     if (sys->downloadValid != 0) {
         param.downloadSlots = sys->download.entrantSlots;
     }
-    WbtMakeMatch_PickBracket(gameData, &param, result);
-    WbtMakeMatch_SetEntrants(sys, gameData, result);
-    WbtMakeMatch_PlaceEntrants(sys->entrants, sys->seed, sys->heapId);
+    WorldTournamentMakeMatch_PickBracket(gameData, &param, result);
+    WorldTournamentMakeMatch_SetEntrants(sys, gameData, result);
+    WorldTournamentMakeMatch_PlaceEntrants(sys->entrants, sys->seed, sys->heapId);
 }
 
 u8 WbtMakeMatch_GetBattlePoints(WbtSystem *sys) {
-    if (sys->tournament == WBT_TOURNAMENT_CHAMPIONS || sys->tournament == WBT_TOURNAMENT_WORLD_LEADERS) {
+    if (sys->tournament == WORLD_TOURNAMENT_TOURNAMENT_CHAMPIONS ||
+        sys->tournament == WORLD_TOURNAMENT_TOURNAMENT_WORLD_LEADERS) {
         u8 total;
         int i;
 
@@ -687,11 +717,11 @@ u8 WbtMakeMatch_GetBattlePoints(WbtSystem *sys) {
         }
         return total;
     }
-    return WbtTournament_GetBattlePoints(sys->tournament, sys->style);
+    return WorldTournamentTournament_GetBattlePoints(sys->tournament, sys->style);
 }
 
 // Whether the downloaded tournament of the slot is in the save and its checksum holds
-static BOOL WbtMakeMatch_IsDownloadValid(GameData *gameData, u32 slot) {
+static BOOL WorldTournamentMakeMatch_IsDownloadValid(GameData *gameData, u32 slot) {
     SaveControl *save;
     u32 block;
     BOOL valid;
@@ -710,17 +740,18 @@ static BOOL WbtMakeMatch_IsDownloadValid(GameData *gameData, u32 slot) {
 // How many downloaded tournaments are in the save
 u32 WbtMakeMatch_CountDownloads(WbtSystem *sys, GameData *gameData) {
     u32 count;
-    WbtDownloadSlot slot;
+    WorldTournamentDownloadNetSlot slot;
 
-    for (slot = WBT_DOWNLOAD_SLOT_FIRST, count = 0; slot < WBT_DOWNLOAD_SLOT_END; slot++) {
-        if (WbtMakeMatch_IsDownloadValid(gameData, slot) == TRUE) {
+    for (slot = WORLD_TOURNAMENT_DOWNLOAD_NET_SLOT_FIRST, count = 0; slot < WORLD_TOURNAMENT_DOWNLOAD_NET_SLOT_END;
+         slot++) {
+        if (WorldTournamentMakeMatch_IsDownloadValid(gameData, slot) == TRUE) {
             count++;
         }
     }
     return count;
 }
 
-static void WbtMakeMatch_ClearDownload(WbtSystem *sys) {
+static void WorldTournamentMakeMatch_ClearDownload(WbtSystem *sys) {
     MIi_CpuClear32(0, &sys->download, sizeof(sys->download));
     sys->downloadValid = FALSE;
 }
@@ -736,7 +767,7 @@ void WbtMakeMatch_LoadDownload(WbtSystem *sys, GameData *gameData) {
     slot = sys->downloadSlot;
     valid = FALSE;
     if (slot == 0) {
-        WbtMakeMatch_ClearDownload(sys);
+        WorldTournamentMakeMatch_ClearDownload(sys);
         return;
     }
     block = slot + 0x10;
@@ -747,7 +778,7 @@ void WbtMakeMatch_LoadDownload(WbtSystem *sys, GameData *gameData) {
     }
     if (valid) {
         MIi_CpuCopy32(data, &sys->download, sizeof(sys->download));
-        sys->style = WbtStyle_Clamp(sys->download.rules.battleType);
+        sys->style = WorldTournamentStyle_Clamp(sys->download.rules.battleType);
     } else {
         MIi_CpuClear32(0, &sys->download, sizeof(sys->download));
     }
@@ -755,7 +786,7 @@ void WbtMakeMatch_LoadDownload(WbtSystem *sys, GameData *gameData) {
     sys->downloadValid = valid;
 }
 
-void WbtMakeMatch_ReadPick(WbtSystem *sys, PokeListParam *param) {
+void WorldTournamentMakeMatch_ReadPick(WbtSystem *sys, PokeListParam *param) {
     MI_CpuCopy8(param->picked, sys->castSlots, sizeof(sys->castSlots));
     sys->listIndex = param->index;
     sys->listResult = param->result;
@@ -768,7 +799,8 @@ void WbtMakeMatch_ReadPick(WbtSystem *sys, PokeListParam *param) {
 }
 
 PokeParty *WbtMakeMatch_GetParty(WbtSystem *sys, GameData *gameData) {
-    if (sys->tournament == WBT_TOURNAMENT_RENTAL || sys->tournament == WBT_TOURNAMENT_RENTAL_MASTER) {
+    if (sys->tournament == WORLD_TOURNAMENT_TOURNAMENT_RENTAL ||
+        sys->tournament == WORLD_TOURNAMENT_TOURNAMENT_RENTAL_MASTER) {
         return sys->initialParty;
     }
     if (sys->useBattleBox == 0) {
@@ -777,7 +809,7 @@ PokeParty *WbtMakeMatch_GetParty(WbtSystem *sys, GameData *gameData) {
     return sys->battleBoxParty;
 }
 
-void WbtMakeMatch_LoadBattleBoxParty(WbtSystem *sys, GameData *gameData) {
+void WorldTournamentMakeMatch_LoadBattleBoxParty(WbtSystem *sys, GameData *gameData) {
     BattleBoxSave *battleBox = getBattleBox(GameData_GetSaveControl(gameData));
 
     if (BattleBoxSave_HasPkm(battleBox)) {
@@ -785,7 +817,7 @@ void WbtMakeMatch_LoadBattleBoxParty(WbtSystem *sys, GameData *gameData) {
     }
 }
 
-void WbtMakeMatch_SetupPokeList(WbtSystem *sys, GameData *gameData, PokeListParam *param) {
+void WorldTournamentMakeMatch_SetupPokemonList(WbtSystem *sys, GameData *gameData, PokeListParam *param) {
     int mode;
 
     PokeListParam_Setup(param, gameData, POKELIST_MODE_BATTLE_TEAM_CANCEL, WbtMakeMatch_GetParty(sys, gameData));
@@ -805,11 +837,11 @@ void WbtMakeMatch_SetupPokeList(WbtSystem *sys, GameData *gameData, PokeListPara
         break;
     }
     param->regulation = WbtSystem_GetRegulation(sys);
-    param->extraRule = WbtSystem_GetExtraRule(sys);
+    param->extraRule = WorldTournamentSystem_GetExtraRule(sys);
     param->unk48 = mode;
 }
 
-void WbtMakeMatch_SetupPStatus(WbtSystem *sys, GameData *gameData, PStatusParam *param) {
+void WorldTournamentMakeMatch_SetupPokemonStatus(WbtSystem *sys, GameData *gameData, PStatusParam *param) {
     PokeDexSave *pokedex = GameData_GetPokedex(gameData);
     PokeParty *party;
 

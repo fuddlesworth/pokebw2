@@ -19,15 +19,15 @@
 
 typedef struct {
     u32 unk0;
-} WbtListBG;
+} WorldTournamentListBG;
 
 typedef struct {
     CellActorUnit *unit;
-} WbtListClAct;
+} WorldTournamentListCellActor;
 
-struct WbtListGraphic {
-    WbtListBG bg;
-    WbtListClAct clact;
+struct WorldTournamentListGraphic {
+    WorldTournamentListBG bg;
+    WorldTournamentListCellActor clact;
     u32 unk8;
     TCB *vblankTask;
 };
@@ -37,24 +37,27 @@ typedef struct {
     BGSetup setup;
     u32 mode;
     u32 enabled;
-} WbtListBGSetup;
+} WorldTournamentListBGSetup;
 
-static void WbtListGraphic_VBlank(TCB *tcb, void *data);
-static void WbtListBG_Init(WbtListBG *bg, HeapID heapId);
-static void WbtListBG_Free(WbtListBG *bg);
-static void WbtListBG_Update(WbtListBG *bg);
-static void WbtListBG_VBlank(WbtListBG *bg);
-static void WbtListClAct_Init(WbtListClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void WbtListClAct_Free(WbtListClAct *clact);
-static void WbtListClAct_Update(WbtListClAct *clact);
-static void WbtListClAct_VBlank(WbtListClAct *clact);
-static CellActorUnit *WbtListClAct_GetUnit(WbtListClAct *clact);
+static void WorldTournamentListGraphic_VBlank(TCB *tcb, void *data);
+static void WorldTournamentListBG_Init(WorldTournamentListBG *bg, HeapID heapId);
+static void WorldTournamentListBG_Free(WorldTournamentListBG *bg);
+static void WorldTournamentListBG_Update(WorldTournamentListBG *bg);
+static void WorldTournamentListBG_VBlank(WorldTournamentListBG *bg);
+static void WorldTournamentListCellActor_Init(WorldTournamentListCellActor *clact, const BGSysVRAMConfig *vramConfig,
+                                              HeapID heapId);
+static void WorldTournamentListCellActor_Free(WorldTournamentListCellActor *clact);
+static void WorldTournamentListCellActor_Update(WorldTournamentListCellActor *clact);
+static void WorldTournamentListCellActor_VBlank(WorldTournamentListCellActor *clact);
+static CellActorUnit *WorldTournamentListCellActor_GetUnit(WorldTournamentListCellActor *clact);
 
-static const BGSysLCDConfig sWbtListLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
-static const ClActSysSetup sWbtListClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
+static const BGSysLCDConfig sWorldTournamentListLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
+                                                              GX_BG0_AS_2D };
+static const ClActSysSetup sWorldTournamentListCellActorSetup = { 0, 0,  0,  512, 4,  124, 4, 124,
+                                                                  0, 32, 32, 32,  32, 16,  16 };
 
 // clang-format off
-static const BGSysVRAMConfig sWbtListVRAMConfig = {
+static const BGSysVRAMConfig sWorldTournamentListVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_128_B, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_128_D,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_NONE,  GX_VRAM_TEXPLTT_NONE,    GX_OBJVRAMMODE_CHAR_1D_32K,  GX_OBJVRAMMODE_CHAR_1D_32K,
@@ -62,7 +65,7 @@ static const BGSysVRAMConfig sWbtListVRAMConfig = {
 
 // clang-format on
 
-static const WbtListBGSetup sWbtListBGSetups[BG_COUNT] = {
+static const WorldTournamentListBGSetup sWorldTournamentListBGSetups[BG_COUNT] = {
     { 0,
       { 0, 0, 0x800, 0, BGRES_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE(0x0000), GX_BG_CHARBASE(0x4000), 0x8000,
         GX_BG_EXTPLTT_01, 0, GX_BG_AREAOVER_XLU, 0 },
@@ -100,117 +103,120 @@ static const WbtListBGSetup sWbtListBGSetups[BG_COUNT] = {
       TRUE }
 };
 
-WbtListGraphic *WbtListGraphic_Create(u32 layout, HeapID heapId) {
-    WbtListGraphic *graphic = GFL_HeapAllocate(heapId, sizeof(WbtListGraphic), FALSE, "wbt_list_graphic.c", 455);
+WorldTournamentListGraphic *WorldTournamentListGraphic_Create(u32 layout, HeapID heapId) {
+    WorldTournamentListGraphic *graphic =
+        GFL_HeapAllocate(heapId, sizeof(WorldTournamentListGraphic), FALSE, "wbt_list_graphic.c", 455);
 
-    MI_CpuFill8(graphic, 0, sizeof(WbtListGraphic));
+    MI_CpuFill8(graphic, 0, sizeof(WorldTournamentListGraphic));
     G2_BlendNone();
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
     GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sWbtListVRAMConfig);
+    GFL_BGSysSetVRAMBanks(&sWorldTournamentListVRAMConfig);
     GFL_BGSysSetDisplayLayout(layout);
     GFL_BGSysEnableEngines();
     GFL_BGSysDisableAllA();
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
-    WbtListBG_Init(&graphic->bg, heapId);
-    WbtListClAct_Init(&graphic->clact, &sWbtListVRAMConfig, heapId);
-    graphic->vblankTask = GFL_VBlankTCBAdd(WbtListGraphic_VBlank, graphic, 0);
+    WorldTournamentListBG_Init(&graphic->bg, heapId);
+    WorldTournamentListCellActor_Init(&graphic->clact, &sWorldTournamentListVRAMConfig, heapId);
+    graphic->vblankTask = GFL_VBlankTCBAdd(WorldTournamentListGraphic_VBlank, graphic, 0);
     return graphic;
 }
 
-void WbtListGraphic_Free(WbtListGraphic *graphic) {
+void WorldTournamentListGraphic_Free(WorldTournamentListGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
-    WbtListClAct_Free(&graphic->clact);
-    WbtListBG_Free(&graphic->bg);
+    WorldTournamentListCellActor_Free(&graphic->clact);
+    WorldTournamentListBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    MI_CpuFill8(graphic, 0, sizeof(WbtListGraphic));
+    MI_CpuFill8(graphic, 0, sizeof(WorldTournamentListGraphic));
     GFL_HeapFree(graphic);
 }
 
-void WbtListGraphic_Update(WbtListGraphic *graphic) {
-    WbtListClAct_Update(&graphic->clact);
-    WbtListBG_Update(&graphic->bg);
+void WorldTournamentListGraphic_Update(WorldTournamentListGraphic *graphic) {
+    WorldTournamentListCellActor_Update(&graphic->clact);
+    WorldTournamentListBG_Update(&graphic->bg);
 }
 
-void WbtListGraphic_Begin3D(WbtListGraphic *graphic) {
+void WorldTournamentListGraphic_Begin3D(WorldTournamentListGraphic *graphic) {
 }
 
-void WbtListGraphic_End3D(WbtListGraphic *graphic) {
+void WorldTournamentListGraphic_End3D(WorldTournamentListGraphic *graphic) {
 }
 
-CellActorUnit *WbtListGraphic_GetClActUnit(WbtListGraphic *graphic) {
-    return WbtListClAct_GetUnit(&graphic->clact);
+CellActorUnit *WorldTournamentListGraphic_GetCellActorUnit(WorldTournamentListGraphic *graphic) {
+    return WorldTournamentListCellActor_GetUnit(&graphic->clact);
 }
 
-static void WbtListGraphic_VBlank(TCB *tcb, void *data) {
-    WbtListGraphic *graphic = data;
+static void WorldTournamentListGraphic_VBlank(TCB *tcb, void *data) {
+    WorldTournamentListGraphic *graphic = data;
 
-    WbtListBG_VBlank(&graphic->bg);
-    WbtListClAct_VBlank(&graphic->clact);
+    WorldTournamentListBG_VBlank(&graphic->bg);
+    WorldTournamentListCellActor_VBlank(&graphic->clact);
 }
 
-static void WbtListBG_Init(WbtListBG *bg, HeapID heapId) {
+static void WorldTournamentListBG_Init(WorldTournamentListBG *bg, HeapID heapId) {
     u32 i;
 
-    MI_CpuFill8(bg, 0, sizeof(WbtListBG));
+    MI_CpuFill8(bg, 0, sizeof(WorldTournamentListBG));
     GFL_BGSysCreate(heapId);
     BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sWbtListLCDConfig);
-    for (i = 0; i < NELEMS(sWbtListBGSetups); i++) {
-        GFL_BGSysCreateBG(sWbtListBGSetups[i].bg, &sWbtListBGSetups[i].setup, sWbtListBGSetups[i].mode);
-        GFL_BGSysClearBG(sWbtListBGSetups[i].bg);
-        GFL_BGSysSetBGEnabled(sWbtListBGSetups[i].bg, sWbtListBGSetups[i].enabled);
+    GFL_BGSysSetLCDConfig(&sWorldTournamentListLCDConfig);
+    for (i = 0; i < NELEMS(sWorldTournamentListBGSetups); i++) {
+        GFL_BGSysCreateBG(sWorldTournamentListBGSetups[i].bg, &sWorldTournamentListBGSetups[i].setup,
+                          sWorldTournamentListBGSetups[i].mode);
+        GFL_BGSysClearBG(sWorldTournamentListBGSetups[i].bg);
+        GFL_BGSysSetBGEnabled(sWorldTournamentListBGSetups[i].bg, sWorldTournamentListBGSetups[i].enabled);
     }
 }
 
-static void WbtListBG_Free(WbtListBG *bg) {
+static void WorldTournamentListBG_Free(WorldTournamentListBG *bg) {
     u32 i;
 
-    for (i = 0; i < NELEMS(sWbtListBGSetups); i++) {
-        GFL_BGSysReleaseBG(sWbtListBGSetups[i].bg);
+    for (i = 0; i < NELEMS(sWorldTournamentListBGSetups); i++) {
+        GFL_BGSysReleaseBG(sWorldTournamentListBGSetups[i].bg);
     }
     BmpWin_FreeAllocator();
     GFL_BGSysFree();
-    MI_CpuFill8(bg, 0, sizeof(WbtListBG));
+    MI_CpuFill8(bg, 0, sizeof(WorldTournamentListBG));
 }
 
-static void WbtListBG_Update(WbtListBG *bg) {
+static void WorldTournamentListBG_Update(WorldTournamentListBG *bg) {
 }
 
-static void WbtListBG_VBlank(WbtListBG *bg) {
+static void WorldTournamentListBG_VBlank(WorldTournamentListBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void WbtListClAct_Init(WbtListClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(WbtListClAct));
-    ClActSys_Create(&sWbtListClActSetup, vramConfig, heapId);
+static void WorldTournamentListCellActor_Init(WorldTournamentListCellActor *clact, const BGSysVRAMConfig *vramConfig,
+                                              HeapID heapId) {
+    MI_CpuFill8(clact, 0, sizeof(WorldTournamentListCellActor));
+    ClActSys_Create(&sWorldTournamentListCellActorSetup, vramConfig, heapId);
     clact->unit = ClActUnit_Create(128, 0, heapId);
     ClActUnit_UseSystemRenderer(clact->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void WbtListClAct_Free(WbtListClAct *clact) {
+static void WorldTournamentListCellActor_Free(WorldTournamentListCellActor *clact) {
     ClActUnit_Delete(clact->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(WbtListClAct));
+    MI_CpuFill8(clact, 0, sizeof(WorldTournamentListCellActor));
 }
 
-static void WbtListClAct_Update(WbtListClAct *clact) {
+static void WorldTournamentListCellActor_Update(WorldTournamentListCellActor *clact) {
     ClActSys_Draw();
 }
 
-static void WbtListClAct_VBlank(WbtListClAct *clact) {
+static void WorldTournamentListCellActor_VBlank(WorldTournamentListCellActor *clact) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *WbtListClAct_GetUnit(WbtListClAct *clact) {
+static CellActorUnit *WorldTournamentListCellActor_GetUnit(WorldTournamentListCellActor *clact) {
     return clact->unit;
 }

@@ -83,7 +83,7 @@ enum {
 
 // What the touch and key input gives besides the cursor's choices
 enum {
-    INPUT_PREV_PAGE,
+    INPUT_PREVIOUS_PAGE,
     INPUT_NEXT_PAGE,
     INPUT_BACK,
     INPUT_NONE = -1,
@@ -145,9 +145,9 @@ static void BSubwayRecords_InitBG(BSubwayRecordsWork *wk);
 static void BSubwayRecords_FreeBG(BSubwayRecordsWork *wk);
 static void BSubwayRecords_LoadBG(BSubwayRecordsWork *wk);
 static void BSubwayRecords_FreeFrames(BSubwayRecordsWork *wk);
-static void BSubwayRecords_InitObjRes(BSubwayRecordsWork *wk);
+static void BSubwayRecords_InitObjResource(BSubwayRecordsWork *wk);
 static void BSubwayRecords_CreateActors(BSubwayRecordsWork *wk);
-static void BSubwayRecords_FreeObjRes(BSubwayRecordsWork *wk);
+static void BSubwayRecords_FreeObjResource(BSubwayRecordsWork *wk);
 static void BSubwayRecords_CreateWindows(BSubwayRecordsWork *wk);
 static void BSubwayRecords_FreeWindows(BSubwayRecordsWork *wk);
 static void BSubwayRecords_InitText(BSubwayRecordsWork *wk);
@@ -261,7 +261,7 @@ static BOOL BSubwayRecords_Init(GameProc *proc, u32 *state, void *param, void *w
     BSubwayRecords_InitVRAM();
     BSubwayRecords_InitBG(wk);
     BSubwayRecords_LoadBG(wk);
-    BSubwayRecords_InitObjRes(wk);
+    BSubwayRecords_InitObjResource(wk);
     BSubwayRecords_CreateActors(wk);
     BSubwayRecords_CreateWindows(wk);
     BSubwayRecords_InitText(wk);
@@ -291,7 +291,7 @@ static BOOL BSubwayRecords_Exit(GameProc *proc, u32 *state, void *param, void *w
     BSubwayRecords_FreeCursor(wk);
     BSubwayRecords_FreeText(wk);
     BSubwayRecords_FreeWindows(wk);
-    BSubwayRecords_FreeObjRes(wk);
+    BSubwayRecords_FreeObjResource(wk);
     BSubwayRecords_FreeFrames(wk);
     BSubwayRecords_FreeBG(wk);
     BSubwayRecords_FreeData(wk);
@@ -430,7 +430,7 @@ static void BSubwayRecords_FreeFrames(BSubwayRecordsWork *wk) {
     BGWinFrame_Delete(wk->frames);
 }
 
-static void BSubwayRecords_InitObjRes(BSubwayRecordsWork *wk) {
+static void BSubwayRecords_InitObjResource(BSubwayRecordsWork *wk) {
     ArcTool *uiArc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), HEAPID_BSUBWAY_RECORDS);
 
     ClActSys_Create(&gClActSysSetupSplitScreens, &sBSubwayRecordsVRAMConfig, HEAPID_BSUBWAY_RECORDS);
@@ -468,7 +468,7 @@ static void BSubwayRecords_CreateActors(BSubwayRecordsWork *wk) {
     }
 }
 
-static void BSubwayRecords_FreeObjRes(BSubwayRecordsWork *wk) {
+static void BSubwayRecords_FreeObjResource(BSubwayRecordsWork *wk) {
     ClActSys_FreeChars(wk->objRes[4]);
     ClActSys_FreePltt(wk->objRes[3]);
     ClActSys_FreeCellAnims(wk->objRes[5]);
@@ -561,7 +561,7 @@ static BOOL BSubwayRecords_StateInput(BSubwayRecordsWork *wk) {
     if (input == INPUT_NONE) {
         input = CursorMove_UpdatePressed(wk->cursor);
         if (input == CURSOR_MOVE_EDGE_LEFT) {
-            BSubwayRecords_HandleInput(wk, INPUT_PREV_PAGE);
+            BSubwayRecords_HandleInput(wk, INPUT_PREVIOUS_PAGE);
         } else if (input == CURSOR_MOVE_EDGE_RIGHT) {
             BSubwayRecords_HandleInput(wk, INPUT_NEXT_PAGE);
         }
@@ -688,7 +688,7 @@ static int BSubwayRecords_GetInput(BSubwayRecordsWork *wk) {
 
 static void BSubwayRecords_HandleInput(BSubwayRecordsWork *wk, int input) {
     switch (input) {
-    case INPUT_PREV_PAGE:
+    case INPUT_PREVIOUS_PAGE:
         if (BSubwayRecords_StepPage(wk, input)) {
             GFL_SndSEPlay(SEQ_SE_SELECT1);
             ClActor_SetSequence(wk->actors[ACTOR_ARROW_LEFT], 12);

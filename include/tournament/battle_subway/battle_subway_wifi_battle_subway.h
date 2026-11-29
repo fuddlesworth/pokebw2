@@ -8,10 +8,10 @@
 
 // The Wi-Fi Battle Subway: the screen that connects to the Battle Subway's server to send the player's Wi-Fi train
 // record, or to download the trainers of a Wi-Fi train or the leaders of one. The names are ours
-#define OVERLAY_WIFI_BSUBWAY OVERLAY_ID(191)
+#define OVERLAY_WIFI_BATTLE_SUBWAY OVERLAY_ID(191)
 
 // The screen's heap, a child of HEAPID_USER
-#define HEAPID_WIFI_BSUBWAY 0x7d
+#define HEAPID_WIFI_BATTLE_SUBWAY 0x7d
 
 // What the screen does
 enum {
@@ -25,11 +25,11 @@ enum {
 
 // How the screen ended
 enum {
-    WIFI_BSUBWAY_RESULT_OK,
+    WIFI_BATTLE_SUBWAY_RESULT_OK,
     // An error ended it
-    WIFI_BSUBWAY_RESULT_ERROR,
+    WIFI_BATTLE_SUBWAY_RESULT_ERROR,
     // The player gave up, at the login or at a question
-    WIFI_BSUBWAY_RESULT_CANCEL,
+    WIFI_BATTLE_SUBWAY_RESULT_CANCEL,
 };
 
 // The proc's parameter
@@ -41,6 +41,6 @@ typedef struct {
     u32 result;
 } WifiBSubwayParam;
 
-extern const GameProcFunctions WIFI_BSUBWAY_PROC_FUNCTIONS;
+extern const GameProcFunctions WIFI_BATTLE_SUBWAY_PROC_FUNCTIONS;
 
 #endif // POKEBW2_TOURNAMENT_BATTLE_SUBWAY_BATTLE_SUBWAY_WIFI_BATTLE_SUBWAY_H

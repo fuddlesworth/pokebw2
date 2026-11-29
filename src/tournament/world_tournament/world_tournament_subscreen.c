@@ -22,7 +22,7 @@
 // battle style, centered on the sub screen, over a background from archive 245. The names are ours
 
 // The most entries a table of resources can have before its terminator
-#define RES_MAX 4
+#define RESOURCE_MAX 4
 
 // Ends a table of resources or of windows, in its first field
 #define TABLE_END 0xff
@@ -33,15 +33,15 @@ enum {
     WINDOW_MAX,
 };
 
-typedef void (*WbtSubscreenFunc)(WbtSubscreen *work);
+typedef void (*WorldTournamentSubscreenFunction)(WorldTournamentSubscreen *work);
 
 typedef struct {
     BmpWin *window;
     u32 unused;
-} WbtSubscreenWindow;
+} WorldTournamentSubscreenWindow;
 
-struct WbtSubscreen {
-    WbtSubscreenFunc func;
+struct WorldTournamentSubscreen {
+    WorldTournamentSubscreenFunction func;
     u32 unk04;
     u16 heapId;
     u32 unk0C;
@@ -50,7 +50,7 @@ struct WbtSubscreen {
     u32 bg6Chars;
     GameSystem *gsys;
     Font *font;
-    WbtSubscreenWindow windows[WINDOW_MAX];
+    WorldTournamentSubscreenWindow windows[WINDOW_MAX];
     u32 unk30;
 };
 
@@ -61,7 +61,7 @@ typedef struct {
     u8 fileId;
     u8 offset;
     u8 size;
-} WbtSubscreenRes;
+} WorldTournamentSubscreenResource;
 
 typedef struct {
     u8 bg;
@@ -70,50 +70,51 @@ typedef struct {
     u8 width;
     u8 height;
     u8 palette;
-} WbtSubscreenWindowSetup;
+} WorldTournamentSubscreenWindowSetup;
 
 typedef struct {
     u32 bg;
     BGSetup setup;
     u32 mode;
     u32 enabled;
-} WbtSubscreenBGSetup;
+} WorldTournamentSubscreenBGSetup;
 
-static void WbtSubscreen_SetFunc(WbtSubscreen *work, WbtSubscreenFunc func);
-static void WbtSubscreen_Init(WbtSubscreen *work);
-static void WbtSubscreen_Exit(WbtSubscreen *work);
-static void WbtSubscreen_FuncNone(WbtSubscreen *work);
-static void WbtSubscreen_InitBG(WbtSubscreen *work);
-static void WbtSubscreen_LoadGraphics(WbtSubscreen *work);
-static void WbtSubscreen_CreateWindows(WbtSubscreen *work);
-static void WbtSubscreen_PrintCentered(WbtSubscreen *work, u32 window, s32 x, s32 y, StrBuf *stringBuffer);
-static void WbtSubscreen_FreeWindows(WbtSubscreen *work);
-static void WbtSubscreen_PrintTournament(WbtSubscreen *work);
-static void WbtSubscreen_InitWirelessIcons(WbtSubscreen *work);
+static void WorldTournamentSubscreen_SetFunction(WorldTournamentSubscreen *work, WorldTournamentSubscreenFunction func);
+static void WorldTournamentSubscreen_Init(WorldTournamentSubscreen *work);
+static void WorldTournamentSubscreen_Exit(WorldTournamentSubscreen *work);
+static void WorldTournamentSubscreen_FunctionNone(WorldTournamentSubscreen *work);
+static void WorldTournamentSubscreen_InitBG(WorldTournamentSubscreen *work);
+static void WorldTournamentSubscreen_LoadGraphics(WorldTournamentSubscreen *work);
+static void WorldTournamentSubscreen_CreateWindows(WorldTournamentSubscreen *work);
+static void WorldTournamentSubscreen_PrintCentered(WorldTournamentSubscreen *work, u32 window, s32 x, s32 y,
+                                                   StrBuf *stringBuffer);
+static void WorldTournamentSubscreen_FreeWindows(WorldTournamentSubscreen *work);
+static void WorldTournamentSubscreen_PrintTournament(WorldTournamentSubscreen *work);
+static void WorldTournamentSubscreen_InitWirelessIcons(WorldTournamentSubscreen *work);
 
-static const WbtSubscreenRes sWbtSubscreenPalettes[] = {
+static const WorldTournamentSubscreenResource sWorldTournamentSubscreenPalettes[] = {
     { PALTYPE_SUB_BG, 0, 0, 3 },
     { TABLE_END },
 };
 
-static const WbtSubscreenRes sWbtSubscreenChars[] = {
+static const WorldTournamentSubscreenResource sWorldTournamentSubscreenChars[] = {
     { 6, 3, 0 },
     { TABLE_END },
 };
 
-static const WbtSubscreenRes sWbtSubscreenScreens[] = {
+static const WorldTournamentSubscreenResource sWorldTournamentSubscreenScreens[] = {
     { 5, 8, 0 },
     { 6, 7, 0 },
     { TABLE_END },
 };
 
-static const WbtSubscreenWindowSetup sWbtSubscreenWindows[] = {
+static const WorldTournamentSubscreenWindowSetup sWorldTournamentSubscreenWindows[] = {
     { 4, 2, 4, 28, 2, 2 },
     { 4, 2, 17, 28, 2, 2 },
     { TABLE_END },
 };
 
-static const WbtSubscreenBGSetup sWbtSubscreenBGSetups[] = {
+static const WorldTournamentSubscreenBGSetup sWorldTournamentSubscreenBGSetups[] = {
     { 4,
       { 0, 0, 0x800, 0, BGRES_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE(0x6800), GX_BG_CHARBASE(0x04000), 0x2000,
         GX_BG_EXTPLTT_01, 0, GX_BG_AREAOVER_XLU, FALSE },
@@ -131,20 +132,21 @@ static const WbtSubscreenBGSetup sWbtSubscreenBGSetups[] = {
       TRUE },
 };
 
-static void WbtSubscreen_SetFunc(WbtSubscreen *work, WbtSubscreenFunc func) {
+static void WorldTournamentSubscreen_SetFunction(WorldTournamentSubscreen *work,
+                                                 WorldTournamentSubscreenFunction func) {
     work->func = func;
 }
 
-static void WbtSubscreen_Init(WbtSubscreen *work) {
-    WbtSubscreen_InitBG(work);
-    WbtSubscreen_LoadGraphics(work);
-    WbtSubscreen_CreateWindows(work);
-    WbtSubscreen_PrintTournament(work);
-    WbtSubscreen_InitWirelessIcons(work);
-    WbtSubscreen_SetFunc(work, WbtSubscreen_FuncNone);
+static void WorldTournamentSubscreen_Init(WorldTournamentSubscreen *work) {
+    WorldTournamentSubscreen_InitBG(work);
+    WorldTournamentSubscreen_LoadGraphics(work);
+    WorldTournamentSubscreen_CreateWindows(work);
+    WorldTournamentSubscreen_PrintTournament(work);
+    WorldTournamentSubscreen_InitWirelessIcons(work);
+    WorldTournamentSubscreen_SetFunction(work, WorldTournamentSubscreen_FunctionNone);
 }
 
-static void WbtSubscreen_Exit(WbtSubscreen *work) {
+static void WorldTournamentSubscreen_Exit(WorldTournamentSubscreen *work) {
     GFL_BGSysFreeCharMemory(6, CHAR_POS(work->bg6Chars), CHAR_SIZE(work->bg6Chars));
     GFL_BGSysReleaseBG(4);
     GFL_BGSysReleaseBG(5);
@@ -153,45 +155,46 @@ static void WbtSubscreen_Exit(WbtSubscreen *work) {
     GFL_BGSysSetBGEnabled(5, FALSE);
     GFL_BGSysSetBGEnabled(6, FALSE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
-    WbtSubscreen_FreeWindows(work);
+    WorldTournamentSubscreen_FreeWindows(work);
 }
 
-static void WbtSubscreen_FuncNone(WbtSubscreen *work) {
+static void WorldTournamentSubscreen_FunctionNone(WorldTournamentSubscreen *work) {
 }
 
-WbtSubscreen *WbtSubscreen_Create(CGearSettings *saveData, FieldSubscreen *subscreen, GameSystem *gsys) {
-    WbtSubscreen *work = GFL_HeapAllocate(HEAPID_FIELDMAP, sizeof(WbtSubscreen), TRUE, "wbt_subscreen.c", 426);
+WorldTournamentSubscreen *WbtSubscreen_Create(CGearSettings *saveData, FieldSubscreen *subscreen, GameSystem *gsys) {
+    WorldTournamentSubscreen *work =
+        GFL_HeapAllocate(HEAPID_FIELDMAP, sizeof(WorldTournamentSubscreen), TRUE, "wbt_subscreen.c", 426);
     work->heapId = HEAPID_FIELDMAP;
     work->gsys = gsys;
-    WbtSubscreen_Init(work);
+    WorldTournamentSubscreen_Init(work);
     return work;
 }
 
-void WbtSubscreen_Update(WbtSubscreen *work) {
+void WbtSubscreen_Update(WorldTournamentSubscreen *work) {
     if (work->func != NULL) {
         work->func(work);
     }
     WihDwc_GetStatus(GameData_GetWifiList(GSYS_GetGameData(work->gsys)));
 }
 
-void WbtSubscreen_Draw(WbtSubscreen *work) {
+void WbtSubscreen_Draw(WorldTournamentSubscreen *work) {
 }
 
-void WbtSubscreen_Free(WbtSubscreen *work) {
-    WbtSubscreen_Exit(work);
+void WbtSubscreen_Free(WorldTournamentSubscreen *work) {
+    WorldTournamentSubscreen_Exit(work);
     G2S_BlendNone();
     GFL_HeapFree(work);
 }
 
-static void WbtSubscreen_InitBG(WbtSubscreen *work) {
+static void WorldTournamentSubscreen_InitBG(WorldTournamentSubscreen *work) {
     int i;
 
     // The sub engine's BGs
     for (i = 4; i <= 7; i++) {
         GFL_BGSysSetBGEnabled(i, FALSE);
     }
-    for (i = 0; i < NELEMS(sWbtSubscreenBGSetups); i++) {
-        const WbtSubscreenBGSetup *bgSetup = &sWbtSubscreenBGSetups[i];
+    for (i = 0; i < NELEMS(sWorldTournamentSubscreenBGSetups); i++) {
+        const WorldTournamentSubscreenBGSetup *bgSetup = &sWorldTournamentSubscreenBGSetups[i];
         u32 bg = bgSetup->bg;
         GFL_BGSysCreateBG(bg, &bgSetup->setup, bgSetup->mode);
         GFL_BGSysClearBG(bg);
@@ -200,14 +203,14 @@ static void WbtSubscreen_InitBG(WbtSubscreen *work) {
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
 }
 
-static void WbtSubscreen_LoadGraphics(WbtSubscreen *work) {
+static void WorldTournamentSubscreen_LoadGraphics(WorldTournamentSubscreen *work) {
     int i;
-    const WbtSubscreenRes *palette = sWbtSubscreenPalettes;
-    const WbtSubscreenRes *chars = sWbtSubscreenChars;
-    const WbtSubscreenRes *screens = sWbtSubscreenScreens;
+    const WorldTournamentSubscreenResource *palette = sWorldTournamentSubscreenPalettes;
+    const WorldTournamentSubscreenResource *chars = sWorldTournamentSubscreenChars;
+    const WorldTournamentSubscreenResource *screens = sWorldTournamentSubscreenScreens;
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_WBT_SUBSCREEN, work->heapId);
 
-    for (i = 0; i < RES_MAX; i++) {
+    for (i = 0; i < RESOURCE_MAX; i++) {
         if (palette->target == TABLE_END) {
             break;
         }
@@ -215,14 +218,14 @@ static void WbtSubscreen_LoadGraphics(WbtSubscreen *work) {
                                     work->heapId);
         palette++;
     }
-    for (i = 0; i < RES_MAX; i++) {
+    for (i = 0; i < RESOURCE_MAX; i++) {
         if (chars->target == TABLE_END) {
             break;
         }
         GFL_BGSysLoadArcNCGRStatic(arc, chars->fileId, chars->target, chars->offset, 0, FALSE, work->heapId);
         chars++;
     }
-    for (i = 0; i < RES_MAX; i++) {
+    for (i = 0; i < RESOURCE_MAX; i++) {
         if (screens->target == TABLE_END) {
             break;
         }
@@ -233,9 +236,9 @@ static void WbtSubscreen_LoadGraphics(WbtSubscreen *work) {
     GFL_ArcToolFree(arc);
 }
 
-static void WbtSubscreen_CreateWindows(WbtSubscreen *work) {
+static void WorldTournamentSubscreen_CreateWindows(WorldTournamentSubscreen *work) {
     int i;
-    const WbtSubscreenWindowSetup *setup = sWbtSubscreenWindows;
+    const WorldTournamentSubscreenWindowSetup *setup = sWorldTournamentSubscreenWindows;
 
     for (i = 0; i < WINDOW_MAX; i++) {
         if (setup->bg == TABLE_END) {
@@ -248,7 +251,8 @@ static void WbtSubscreen_CreateWindows(WbtSubscreen *work) {
 }
 
 // Prints a string centered on x
-static void WbtSubscreen_PrintCentered(WbtSubscreen *work, u32 window, s32 x, s32 y, StrBuf *stringBuffer) {
+static void WorldTournamentSubscreen_PrintCentered(WorldTournamentSubscreen *work, u32 window, s32 x, s32 y,
+                                                   StrBuf *stringBuffer) {
     u32 halfWidth = GFL_FontGetBlockWidth(stringBuffer, work->font, 0) / 2;
 
     GFL_TextRendererDrawToBitmapEx(BmpWin_GetBitmap(work->windows[window].window), x - halfWidth, y, stringBuffer,
@@ -258,7 +262,7 @@ static void WbtSubscreen_PrintCentered(WbtSubscreen *work, u32 window, s32 x, s3
     BmpWin_FlushChar(work->windows[window].window);
 }
 
-static void WbtSubscreen_FreeWindows(WbtSubscreen *work) {
+static void WorldTournamentSubscreen_FreeWindows(WorldTournamentSubscreen *work) {
     int i;
 
     for (i = 0; i < WINDOW_MAX; i++) {
@@ -267,7 +271,7 @@ static void WbtSubscreen_FreeWindows(WbtSubscreen *work) {
     GFL_FontFree(work->font);
 }
 
-static void WbtSubscreen_PrintTournament(WbtSubscreen *work) {
+static void WorldTournamentSubscreen_PrintTournament(WorldTournamentSubscreen *work) {
     StrBuf *stringBuffer;
     WbtSystem **sys = GameData_GetWbtSystemPtr(GSYS_GetGameData(work->gsys));
 
@@ -276,17 +280,17 @@ static void WbtSubscreen_PrintTournament(WbtSubscreen *work) {
     }
 
     stringBuffer = GFL_StrBufCreate(128, work->heapId);
-    WbtSystem_LoadTournamentName(*sys, WbtSystem_GetTournament(*sys), stringBuffer);
-    WbtSubscreen_PrintCentered(work, WINDOW_TOURNAMENT, 112, 0, stringBuffer);
+    WorldTournamentSystem_LoadTournamentName(*sys, WbtSystem_GetTournament(*sys), stringBuffer);
+    WorldTournamentSubscreen_PrintCentered(work, WINDOW_TOURNAMENT, 112, 0, stringBuffer);
     GFL_StrBufFree(stringBuffer);
 
     stringBuffer = GFL_StrBufCreate(128, work->heapId);
-    WbtStyle_LoadName(WbtSystem_GetStyle(*sys), stringBuffer);
-    WbtSubscreen_PrintCentered(work, WINDOW_STYLE, 112, 0, stringBuffer);
+    WorldTournamentStyle_LoadName(WorldTournamentSystem_GetStyle(*sys), stringBuffer);
+    WorldTournamentSubscreen_PrintCentered(work, WINDOW_STYLE, 112, 0, stringBuffer);
     GFL_StrBufFree(stringBuffer);
 }
 
-static void WbtSubscreen_InitWirelessIcons(WbtSubscreen *work) {
+static void WorldTournamentSubscreen_InitWirelessIcons(WorldTournamentSubscreen *work) {
     GFL_NetSetIconScreen(FALSE, work->heapId);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }

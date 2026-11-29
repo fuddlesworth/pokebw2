@@ -5707,38 +5707,38 @@
    ],
    "commands": {
     "1000": {
-     "handler": "Scrcmd_Wbt_Create",
+     "handler": "ScriptCommand_WorldTournament_Create",
      "overlay": 55,
      "args": []
     },
     "1001": {
-     "handler": "Scrcmd_Wbt_Free",
+     "handler": "ScriptCommand_WorldTournament_Free",
      "overlay": 55,
      "args": []
     },
     "1002": {
-     "handler": "Scrcmd_Wbt_IsCreated",
+     "handler": "ScriptCommand_WorldTournament_IsCreated",
      "overlay": 55,
      "args": [
       "var"
      ]
     },
     "1003": {
-     "handler": "Scrcmd_Wbt_SetRound",
+     "handler": "ScriptCommand_WorldTournament_SetRound",
      "overlay": 55,
      "args": [
       "any"
      ]
     },
     "1004": {
-     "handler": "Scrcmd_Wbt_GetRound",
+     "handler": "ScriptCommand_WorldTournament_GetRound",
      "overlay": 55,
      "args": [
       "var"
      ]
     },
     "1005": {
-     "handler": "Scrcmd_Wbt_MakeMatch",
+     "handler": "ScriptCommand_WorldTournament_MakeMatch",
      "overlay": 55,
      "args": []
     },
@@ -5766,68 +5766,68 @@
      ]
     },
     "1009": {
-     "handler": "Scrcmd_Wbt_SetStyle",
+     "handler": "ScriptCommand_WorldTournament_SetStyle",
      "overlay": 55,
      "args": [
       "any"
      ]
     },
     "1010": {
-     "handler": "Scrcmd_Wbt_GetStyle",
+     "handler": "ScriptCommand_WorldTournament_GetStyle",
      "overlay": 55,
      "args": [
       "var"
      ]
     },
     "1011": {
-     "handler": "Scrcmd_Wbt_SetTournament",
+     "handler": "ScriptCommand_WorldTournament_SetTournament",
      "overlay": 55,
      "args": [
       "any"
      ]
     },
     "1012": {
-     "handler": "Scrcmd_Wbt_GetTournament",
+     "handler": "ScriptCommand_WorldTournament_GetTournament",
      "overlay": 55,
      "args": [
       "var"
      ]
     },
     "1013": {
-     "handler": "Scrcmd_Wbt_SetType",
+     "handler": "ScriptCommand_WorldTournament_SetType",
      "overlay": 55,
      "args": [
       "any"
      ]
     },
     "1014": {
-     "handler": "Scrcmd_Wbt_GetType",
+     "handler": "ScriptCommand_WorldTournament_GetType",
      "overlay": 55,
      "args": [
       "var"
      ]
     },
     "1015": {
-     "handler": "Scrcmd_Wbt_SetCategory",
+     "handler": "ScriptCommand_WorldTournament_SetCategory",
      "overlay": 55,
      "args": [
       "any"
      ]
     },
     "1016": {
-     "handler": "Scrcmd_Wbt_GetCategory",
+     "handler": "ScriptCommand_WorldTournament_GetCategory",
      "overlay": 55,
      "args": [
       "var"
      ]
     },
     "1017": {
-     "handler": "Scrcmd_Wbt_RecordWin",
+     "handler": "ScriptCommand_WorldTournament_RecordWin",
      "overlay": 55,
      "args": []
     },
     "1018": {
-     "handler": "Scrcmd_Wbt_GetWinCount",
+     "handler": "ScriptCommand_WorldTournament_GetWinCount",
      "overlay": 55,
      "args": [
       "any",
@@ -5860,7 +5860,7 @@
      ]
     },
     "1024": {
-     "handler": "Scrcmd_Wbt_GetEntryCount",
+     "handler": "ScriptCommand_WorldTournament_GetEntryCount",
      "overlay": 55,
      "args": [
       "var"
@@ -5911,7 +5911,7 @@
      ]
     },
     "1044": {
-     "handler": "Scrcmd_Wbt_SetTournamentNameWord",
+     "handler": "ScriptCommand_WorldTournament_SetTournamentNameWord",
      "overlay": 55,
      "args": [
       "u8",
@@ -5926,7 +5926,7 @@
      ]
     },
     "1047": {
-     "handler": "Scrcmd_Wbt_ShowTrainerList",
+     "handler": "ScriptCommand_WorldTournament_ShowTrainerList",
      "overlay": 55,
      "args": [
       "any"
@@ -5995,104 +5995,104 @@
    ],
    "commands": {
     "1000": {
-     "handler": "Scrcmd_Wbt_Create",
+     "handler": "ScriptCommand_WorldTournament_Create",
      "overlay": 55,
      "args": []
     },
     "1001": {
-     "handler": "Scrcmd_Wbt_Free",
+     "handler": "ScriptCommand_WorldTournament_Free",
      "overlay": 55,
      "args": []
     },
     "1002": {
-     "handler": "Scrcmd_Wbt_IsCreated",
+     "handler": "ScriptCommand_WorldTournament_IsCreated",
      "overlay": 55,
      "args": [
       "var"
      ]
     },
     "1003": {
-     "handler": "Scrcmd_Wbt_SetRound",
+     "handler": "ScriptCommand_WorldTournament_SetRound",
      "overlay": 55,
      "args": [
       "any"
      ]
     },
     "1004": {
-     "handler": "Scrcmd_Wbt_GetRound",
+     "handler": "ScriptCommand_WorldTournament_GetRound",
      "overlay": 55,
      "args": [
       "var"
      ]
     },
     "1005": {
-     "handler": "Scrcmd_Wbt_MakeMatch",
+     "handler": "ScriptCommand_WorldTournament_MakeMatch",
      "overlay": 55,
      "args": []
     },
     "1009": {
-     "handler": "Scrcmd_Wbt_SetStyle",
+     "handler": "ScriptCommand_WorldTournament_SetStyle",
      "overlay": 55,
      "args": [
       "any"
      ]
     },
     "1010": {
-     "handler": "Scrcmd_Wbt_GetStyle",
+     "handler": "ScriptCommand_WorldTournament_GetStyle",
      "overlay": 55,
      "args": [
       "var"
      ]
     },
     "1011": {
-     "handler": "Scrcmd_Wbt_SetTournament",
+     "handler": "ScriptCommand_WorldTournament_SetTournament",
      "overlay": 55,
      "args": [
       "any"
      ]
     },
     "1012": {
-     "handler": "Scrcmd_Wbt_GetTournament",
+     "handler": "ScriptCommand_WorldTournament_GetTournament",
      "overlay": 55,
      "args": [
       "var"
      ]
     },
     "1013": {
-     "handler": "Scrcmd_Wbt_SetType",
+     "handler": "ScriptCommand_WorldTournament_SetType",
      "overlay": 55,
      "args": [
       "any"
      ]
     },
     "1014": {
-     "handler": "Scrcmd_Wbt_GetType",
+     "handler": "ScriptCommand_WorldTournament_GetType",
      "overlay": 55,
      "args": [
       "var"
      ]
     },
     "1015": {
-     "handler": "Scrcmd_Wbt_SetCategory",
+     "handler": "ScriptCommand_WorldTournament_SetCategory",
      "overlay": 55,
      "args": [
       "any"
      ]
     },
     "1016": {
-     "handler": "Scrcmd_Wbt_GetCategory",
+     "handler": "ScriptCommand_WorldTournament_GetCategory",
      "overlay": 55,
      "args": [
       "var"
      ]
     },
     "1017": {
-     "handler": "Scrcmd_Wbt_RecordWin",
+     "handler": "ScriptCommand_WorldTournament_RecordWin",
      "overlay": 55,
      "args": []
     },
     "1018": {
-     "handler": "Scrcmd_Wbt_GetWinCount",
+     "handler": "ScriptCommand_WorldTournament_GetWinCount",
      "overlay": 55,
      "args": [
       "any",
@@ -6113,7 +6113,7 @@
      "args": []
     },
     "1024": {
-     "handler": "Scrcmd_Wbt_GetEntryCount",
+     "handler": "ScriptCommand_WorldTournament_GetEntryCount",
      "overlay": 55,
      "args": [
       "var"
@@ -6213,7 +6213,7 @@
      ]
     },
     "1044": {
-     "handler": "Scrcmd_Wbt_SetTournamentNameWord",
+     "handler": "ScriptCommand_WorldTournament_SetTournamentNameWord",
      "overlay": 55,
      "args": [
       "u8",
@@ -6228,7 +6228,7 @@
      ]
     },
     "1047": {
-     "handler": "Scrcmd_Wbt_ShowTrainerList",
+     "handler": "ScriptCommand_WorldTournament_ShowTrainerList",
      "overlay": 55,
      "args": [
       "any"

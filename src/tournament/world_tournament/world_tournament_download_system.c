@@ -17,47 +17,47 @@
 // wbt_download_net_util.c, logs out and shows the tournaments with overlay 326's T_DOWNLOAD. The name is the ROM's
 // string, from GFL_HeapAllocate's call. Our names
 
-// The steps of the download, which index sWbtDownloadSteps
+// The steps of the download, which index sWorldTournamentDownloadNetSteps
 enum {
-    WBT_DOWNLOAD_STEP_LOGIN,
-    WBT_DOWNLOAD_STEP_LOGOUT,
-    WBT_DOWNLOAD_STEP_DOWNLOAD,
-    WBT_DOWNLOAD_STEP_TOURNAMENTS,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_STEP_LOGIN,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_STEP_LOGOUT,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_STEP_DOWNLOAD,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_STEP_TOURNAMENTS,
 };
 
 // What the step runner does at each call
 enum {
-    WBT_DOWNLOAD_SEQ_NEXT,
-    WBT_DOWNLOAD_SEQ_SETUP,
-    WBT_DOWNLOAD_SEQ_RUN,
-    WBT_DOWNLOAD_SEQ_FINISH,
-    WBT_DOWNLOAD_SEQ_DONE,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_SEQUENCE_NEXT,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_SEQUENCE_SETUP,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_SEQUENCE_RUN,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_SEQUENCE_FINISH,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_SEQUENCE_DONE,
 };
 
 // The outer process defers once, runs its steps, then ends.
 enum {
-    WBT_DOWNLOAD_MAIN_DEFER = 0,
-    WBT_DOWNLOAD_MAIN_RUN_STEPS = 1,
-    WBT_DOWNLOAD_MAIN_END = 2,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_MAIN_DEFER = 0,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_MAIN_RUN_STEPS = 1,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_MAIN_END = 2,
 };
 
 // What to do after the download has logged out.
 enum {
-    WBT_DOWNLOAD_AFTER_LOGOUT_SHOW_TOURNAMENTS = 0,
-    WBT_DOWNLOAD_AFTER_LOGOUT_END = 1,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_AFTER_LOGOUT_SHOW_TOURNAMENTS = 0,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_AFTER_LOGOUT_END = 1,
 };
 
-typedef struct WbtDownloadWork WbtDownloadWork;
+typedef struct WorldTournamentDownloadNetWork WorldTournamentDownloadNetWork;
 
 // A step: the process to run, and the functions that make its parameter and use its result
 typedef struct {
     s32 overlayId;
     const GameProcFunctions *procFunctions;
     // Makes the process's parameter, from the step that ran before
-    void *(*setup)(HeapID heapId, WbtDownloadWork *wk, u32 prevStep);
+    void *(*setup)(HeapID heapId, WorldTournamentDownloadNetWork *wk, u32 prevStep);
     // Takes the result, and frees the parameter
-    void (*finish)(void *param, WbtDownloadWork *wk);
-} WbtDownloadStep;
+    void (*finish)(void *param, WorldTournamentDownloadNetWork *wk);
+} WorldTournamentDownloadNetStep;
 
 // Runs the steps one after the other, each as a process of its own
 typedef struct {
@@ -66,110 +66,117 @@ typedef struct {
     void *p_proc_param;
     u32 unkC;
     u16 heapId;
-    WbtDownloadWork *p_userdata;
-    const WbtDownloadStep *steps;
+    WorldTournamentDownloadNetWork *p_userdata;
+    const WorldTournamentDownloadNetStep *steps;
     u32 prevStep;
     u32 nextStep;
     u32 currentStep;
-} WbtDownloadSeq;
+} WorldTournamentDownloadNetSequence;
 
-struct WbtDownloadWork {
-    WbtDownloadSeq seq;
-    WbtDownloadParam *param;
+struct WorldTournamentDownloadNetWork {
+    WorldTournamentDownloadNetSequence seq;
+    WorldTournamentDownloadNetParam *param;
     void *buffer;
     // 0 if the download worked and the tournaments are to be shown
     u32 result;
 };
 
-static BOOL WbtDownload_Init(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL WbtDownload_Exit(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL WbtDownload_Main(GameProc *proc, u32 *state, void *param, void *work);
-static void WbtDownloadSeq_Init(WbtDownloadSeq *p_wk, const WbtDownloadStep *steps, WbtDownloadWork *p_userdata,
-                                HeapID heapId);
-static BOOL WbtDownloadSeq_Update(WbtDownloadSeq *p_wk);
-static void WbtDownloadSeq_Free(WbtDownloadSeq *p_wk);
-static void WbtDownloadSeq_SetNext(WbtDownloadSeq *p_wk, u32 step);
-static void *WbtDownload_SetupLogin(HeapID heapId, WbtDownloadWork *wk, u32 prevStep);
-static void WbtDownload_FinishLogin(void *param, WbtDownloadWork *wk);
-static void *WbtDownload_SetupLogout(HeapID heapId, WbtDownloadWork *wk, u32 prevStep);
-static void WbtDownload_FinishLogout(void *param, WbtDownloadWork *wk);
-static void *WbtDownload_SetupDownload(HeapID heapId, WbtDownloadWork *wk, u32 prevStep);
-static void WbtDownload_FinishDownload(void *param, WbtDownloadWork *wk);
-static void *WbtDownload_SetupTournaments(HeapID heapId, WbtDownloadWork *wk, u32 prevStep);
-static void WbtDownload_FinishTournaments(void *param, WbtDownloadWork *wk);
+static BOOL WorldTournamentDownloadNet_Init(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL WorldTournamentDownloadNet_Exit(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL WorldTournamentDownloadNet_Main(GameProc *proc, u32 *state, void *param, void *work);
+static void WorldTournamentDownloadNetSequence_Init(WorldTournamentDownloadNetSequence *p_wk,
+                                                    const WorldTournamentDownloadNetStep *steps,
+                                                    WorldTournamentDownloadNetWork *p_userdata, HeapID heapId);
+static BOOL WorldTournamentDownloadNetSequence_Update(WorldTournamentDownloadNetSequence *p_wk);
+static void WorldTournamentDownloadNetSequence_Free(WorldTournamentDownloadNetSequence *p_wk);
+static void WorldTournamentDownloadNetSequence_SetNext(WorldTournamentDownloadNetSequence *p_wk, u32 step);
+static void *WorldTournamentDownloadNet_SetupLogin(HeapID heapId, WorldTournamentDownloadNetWork *wk, u32 prevStep);
+static void WorldTournamentDownloadNet_FinishLogin(void *param, WorldTournamentDownloadNetWork *wk);
+static void *WorldTournamentDownloadNet_SetupLogout(HeapID heapId, WorldTournamentDownloadNetWork *wk, u32 prevStep);
+static void WorldTournamentDownloadNet_FinishLogout(void *param, WorldTournamentDownloadNetWork *wk);
+static void *WorldTournamentDownloadNet_SetupDownload(HeapID heapId, WorldTournamentDownloadNetWork *wk, u32 prevStep);
+static void WorldTournamentDownloadNet_FinishDownload(void *param, WorldTournamentDownloadNetWork *wk);
+static void *WorldTournamentDownloadNet_SetupTournaments(HeapID heapId, WorldTournamentDownloadNetWork *wk,
+                                                         u32 prevStep);
+static void WorldTournamentDownloadNet_FinishTournaments(void *param, WorldTournamentDownloadNetWork *wk);
 
-const GameProcFunctions WBT_DOWNLOAD_PROC_FUNCTIONS = {
-    WbtDownload_Init,
-    WbtDownload_Main,
-    WbtDownload_Exit,
+const GameProcFunctions WORLD_TOURNAMENT_DOWNLOAD_NET_PROC_FUNCTIONS = {
+    WorldTournamentDownloadNet_Init,
+    WorldTournamentDownloadNet_Main,
+    WorldTournamentDownloadNet_Exit,
 };
 
-static const WbtDownloadStep sWbtDownloadSteps[] = {
-    { OVERLAY_WIFILOGIN, &WIFILOGIN_PROC_FUNCTIONS, WbtDownload_SetupLogin, WbtDownload_FinishLogin },
-    { OVERLAY_WIFILOGIN, &WIFILOGOUT_PROC_FUNCTIONS, WbtDownload_SetupLogout, WbtDownload_FinishLogout },
-    { OVERLAY_NONE, &WBT_DOWNLOAD_NET_PROC_FUNCTIONS, WbtDownload_SetupDownload, WbtDownload_FinishDownload },
-    { OVERLAY_T_DOWNLOAD, &T_DOWNLOAD_PROC_FUNCTIONS, WbtDownload_SetupTournaments, WbtDownload_FinishTournaments },
+static const WorldTournamentDownloadNetStep sWorldTournamentDownloadNetSteps[] = {
+    { OVERLAY_WIFILOGIN, &WIFILOGIN_PROC_FUNCTIONS, WorldTournamentDownloadNet_SetupLogin,
+      WorldTournamentDownloadNet_FinishLogin },
+    { OVERLAY_WIFILOGIN, &WIFILOGOUT_PROC_FUNCTIONS, WorldTournamentDownloadNet_SetupLogout,
+      WorldTournamentDownloadNet_FinishLogout },
+    { OVERLAY_NONE, &WORLD_TOURNAMENT_DOWNLOAD_NET_NET_PROC_FUNCTIONS, WorldTournamentDownloadNet_SetupDownload,
+      WorldTournamentDownloadNet_FinishDownload },
+    { OVERLAY_WORLD_TOURNAMENT_DOWNLOAD, &WORLD_TOURNAMENT_DOWNLOAD_PROC_FUNCTIONS,
+      WorldTournamentDownloadNet_SetupTournaments, WorldTournamentDownloadNet_FinishTournaments },
 };
 
-static BOOL WbtDownload_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    WbtDownloadWork *wk;
+static BOOL WorldTournamentDownloadNet_Init(GameProc *proc, u32 *state, void *param, void *work) {
+    WorldTournamentDownloadNetWork *wk;
 
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_WBT_DOWNLOAD, 0x20000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(WbtDownloadWork), HEAPID_WBT_DOWNLOAD);
-    MI_CpuFill8(wk, 0, sizeof(WbtDownloadWork));
+    wk = GFL_ProcInitSubsystem(proc, sizeof(WorldTournamentDownloadNetWork), HEAPID_WBT_DOWNLOAD);
+    MI_CpuFill8(wk, 0, sizeof(WorldTournamentDownloadNetWork));
     wk->buffer = GFL_HeapAllocate(HEAPID_WBT_DOWNLOAD, 0xe000, TRUE, "wbt_download_sys.c", 225);
     wk->param = param;
-    WbtDownloadSeq_Init(&wk->seq, sWbtDownloadSteps, wk, HEAPID_WBT_DOWNLOAD);
+    WorldTournamentDownloadNetSequence_Init(&wk->seq, sWorldTournamentDownloadNetSteps, wk, HEAPID_WBT_DOWNLOAD);
     GFL_SndBGMPush();
-    WbtDownloadSeq_SetNext(&wk->seq, WBT_DOWNLOAD_STEP_LOGIN);
+    WorldTournamentDownloadNetSequence_SetNext(&wk->seq, WORLD_TOURNAMENT_DOWNLOAD_NET_STEP_LOGIN);
     return TRUE;
 }
 
-static BOOL WbtDownload_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    WbtDownloadWork *wk = work;
+static BOOL WorldTournamentDownloadNet_Exit(GameProc *proc, u32 *state, void *param, void *work) {
+    WorldTournamentDownloadNetWork *wk = work;
 
-    WbtDownloadSeq_Free(&wk->seq);
+    WorldTournamentDownloadNetSequence_Free(&wk->seq);
     GFL_HeapFree(wk->buffer);
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_WBT_DOWNLOAD);
     return TRUE;
 }
 
-static BOOL WbtDownload_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    WbtDownloadWork *wk = work;
+static BOOL WorldTournamentDownloadNet_Main(GameProc *proc, u32 *state, void *param, void *work) {
+    WorldTournamentDownloadNetWork *wk = work;
 
     switch (*state) {
-    case WBT_DOWNLOAD_MAIN_DEFER:
+    case WORLD_TOURNAMENT_DOWNLOAD_NET_MAIN_DEFER:
         (*state)++;
         break;
-    case WBT_DOWNLOAD_MAIN_RUN_STEPS:
-        if (WbtDownloadSeq_Update(&wk->seq)) {
+    case WORLD_TOURNAMENT_DOWNLOAD_NET_MAIN_RUN_STEPS:
+        if (WorldTournamentDownloadNetSequence_Update(&wk->seq)) {
             (*state)++;
         }
         break;
-    case WBT_DOWNLOAD_MAIN_END:
+    case WORLD_TOURNAMENT_DOWNLOAD_NET_MAIN_END:
         return TRUE;
     }
     return FALSE;
 }
 
-static void WbtDownloadSeq_Init(WbtDownloadSeq *p_wk, const WbtDownloadStep *steps, WbtDownloadWork *p_userdata,
-                                HeapID heapId) {
-    MI_CpuFill8(p_wk, 0, sizeof(WbtDownloadSeq));
+static void WorldTournamentDownloadNetSequence_Init(WorldTournamentDownloadNetSequence *p_wk,
+                                                    const WorldTournamentDownloadNetStep *steps,
+                                                    WorldTournamentDownloadNetWork *p_userdata, HeapID heapId) {
+    MI_CpuFill8(p_wk, 0, sizeof(WorldTournamentDownloadNetSequence));
     p_wk->p_manager = CreateGameProcManager(heapId);
     p_wk->p_userdata = p_userdata;
     p_wk->steps = steps;
     p_wk->heapId = heapId;
 }
 
-static BOOL WbtDownloadSeq_Update(WbtDownloadSeq *p_wk) {
+static BOOL WorldTournamentDownloadNetSequence_Update(WorldTournamentDownloadNetSequence *p_wk) {
     switch (p_wk->state) {
-    case WBT_DOWNLOAD_SEQ_NEXT:
+    case WORLD_TOURNAMENT_DOWNLOAD_NET_SEQUENCE_NEXT:
         p_wk->prevStep = p_wk->currentStep;
         p_wk->currentStep = p_wk->nextStep;
-        p_wk->state = WBT_DOWNLOAD_SEQ_SETUP;
+        p_wk->state = WORLD_TOURNAMENT_DOWNLOAD_NET_SEQUENCE_SETUP;
         break;
-    case WBT_DOWNLOAD_SEQ_SETUP:
+    case WORLD_TOURNAMENT_DOWNLOAD_NET_SEQUENCE_SETUP:
         if (p_wk->steps[p_wk->currentStep].setup != NULL) {
             p_wk->p_proc_param = p_wk->steps[p_wk->currentStep].setup(p_wk->heapId, p_wk->p_userdata, p_wk->prevStep);
         } else {
@@ -177,50 +184,50 @@ static BOOL WbtDownloadSeq_Update(WbtDownloadSeq *p_wk) {
         }
         QueueGameProc(p_wk->p_manager, p_wk->steps[p_wk->currentStep].overlayId,
                       p_wk->steps[p_wk->currentStep].procFunctions, p_wk->p_proc_param);
-        p_wk->state = WBT_DOWNLOAD_SEQ_RUN;
+        p_wk->state = WORLD_TOURNAMENT_DOWNLOAD_NET_SEQUENCE_RUN;
         break;
-    case WBT_DOWNLOAD_SEQ_RUN: {
+    case WORLD_TOURNAMENT_DOWNLOAD_NET_SEQUENCE_RUN: {
         BOOL running = GFL_ProcMgrUpdate(p_wk->p_manager);
 
         if (running == PROCMGR_DONE || running == PROCMGR_PROC_ENDED) {
             GFL_NetErrShow(0);
         }
         if (running == PROCMGR_DONE) {
-            p_wk->state = WBT_DOWNLOAD_SEQ_FINISH;
+            p_wk->state = WORLD_TOURNAMENT_DOWNLOAD_NET_SEQUENCE_FINISH;
         }
         break;
     }
-    case WBT_DOWNLOAD_SEQ_FINISH: {
-        const WbtDownloadStep *step = &p_wk->steps[p_wk->currentStep];
+    case WORLD_TOURNAMENT_DOWNLOAD_NET_SEQUENCE_FINISH: {
+        const WorldTournamentDownloadNetStep *step = &p_wk->steps[p_wk->currentStep];
 
         if (step->finish != NULL) {
             step->finish(p_wk->p_proc_param, p_wk->p_userdata);
             p_wk->p_proc_param = NULL;
         }
         if (p_wk->currentStep != p_wk->nextStep) {
-            p_wk->state = WBT_DOWNLOAD_SEQ_NEXT;
+            p_wk->state = WORLD_TOURNAMENT_DOWNLOAD_NET_SEQUENCE_NEXT;
         } else {
-            p_wk->state = WBT_DOWNLOAD_SEQ_DONE;
+            p_wk->state = WORLD_TOURNAMENT_DOWNLOAD_NET_SEQUENCE_DONE;
         }
         break;
     }
-    case WBT_DOWNLOAD_SEQ_DONE:
+    case WORLD_TOURNAMENT_DOWNLOAD_NET_SEQUENCE_DONE:
         return TRUE;
     }
     return FALSE;
 }
 
-static void WbtDownloadSeq_Free(WbtDownloadSeq *p_wk) {
+static void WorldTournamentDownloadNetSequence_Free(WorldTournamentDownloadNetSequence *p_wk) {
     GFL_ASSERT(p_wk->p_proc_param == NULL);
     FreeGameProcManager(p_wk->p_manager);
-    MI_CpuFill8(p_wk, 0, sizeof(WbtDownloadSeq));
+    MI_CpuFill8(p_wk, 0, sizeof(WorldTournamentDownloadNetSequence));
 }
 
-static void WbtDownloadSeq_SetNext(WbtDownloadSeq *p_wk, u32 step) {
+static void WorldTournamentDownloadNetSequence_SetNext(WorldTournamentDownloadNetSequence *p_wk, u32 step) {
     p_wk->nextStep = step;
 }
 
-static void *WbtDownload_SetupLogin(HeapID heapId, WbtDownloadWork *wk, u32 prevStep) {
+static void *WorldTournamentDownloadNet_SetupLogin(HeapID heapId, WorldTournamentDownloadNetWork *wk, u32 prevStep) {
     WifiLoginParam *login = GFL_HeapAllocate(heapId, sizeof(WifiLoginParam), TRUE, "wbt_download_sys.c", 494);
 
     login->gameData = wk->param->gameData;
@@ -229,7 +236,7 @@ static void *WbtDownload_SetupLogin(HeapID heapId, WbtDownloadWork *wk, u32 prev
     login->buffer = NULL;
     login->keepBgm = 1;
     login->serviceId = WIFILOGIN_SERVICE_TOURNAMENT_DOWNLOAD;
-    if (prevStep == WBT_DOWNLOAD_STEP_DOWNLOAD) {
+    if (prevStep == WORLD_TOURNAMENT_DOWNLOAD_NET_STEP_DOWNLOAD) {
         login->mode = WIFILOGIN_MODE_RETRY;
     } else {
         GFL_SndBGMPlay(SEQ_BGM_WIFI_ACCESS, SND_CHANNEL_MASK_ALL);
@@ -239,12 +246,12 @@ static void *WbtDownload_SetupLogin(HeapID heapId, WbtDownloadWork *wk, u32 prev
     return login;
 }
 
-static void WbtDownload_FinishLogin(void *param, WbtDownloadWork *wk) {
+static void WorldTournamentDownloadNet_FinishLogin(void *param, WorldTournamentDownloadNetWork *wk) {
     WifiLoginParam *login = param;
 
     switch (login->result) {
     case WIFILOGIN_RESULT_OK:
-        WbtDownloadSeq_SetNext(&wk->seq, WBT_DOWNLOAD_STEP_DOWNLOAD);
+        WorldTournamentDownloadNetSequence_SetNext(&wk->seq, WORLD_TOURNAMENT_DOWNLOAD_NET_STEP_DOWNLOAD);
         break;
     case WIFILOGIN_RESULT_FAILED:
         GFL_SndBGMPop();
@@ -253,7 +260,7 @@ static void WbtDownload_FinishLogin(void *param, WbtDownloadWork *wk) {
     GFL_HeapFree(login);
 }
 
-static void *WbtDownload_SetupLogout(HeapID heapId, WbtDownloadWork *wk, u32 prevStep) {
+static void *WorldTournamentDownloadNet_SetupLogout(HeapID heapId, WorldTournamentDownloadNetWork *wk, u32 prevStep) {
     WifiLogoutParam *logout = GFL_HeapAllocate(heapId, sizeof(WifiLogoutParam), TRUE, "wbt_download_sys.c", 559);
 
     logout->gameData = wk->param->gameData;
@@ -264,14 +271,14 @@ static void *WbtDownload_SetupLogout(HeapID heapId, WbtDownloadWork *wk, u32 pre
     return logout;
 }
 
-static void WbtDownload_FinishLogout(void *param, WbtDownloadWork *wk) {
+static void WorldTournamentDownloadNet_FinishLogout(void *param, WorldTournamentDownloadNetWork *wk) {
     WifiLogoutParam *logout = param;
 
     switch (wk->result) {
-    case WBT_DOWNLOAD_AFTER_LOGOUT_SHOW_TOURNAMENTS:
-        WbtDownloadSeq_SetNext(&wk->seq, WBT_DOWNLOAD_STEP_TOURNAMENTS);
+    case WORLD_TOURNAMENT_DOWNLOAD_NET_AFTER_LOGOUT_SHOW_TOURNAMENTS:
+        WorldTournamentDownloadNetSequence_SetNext(&wk->seq, WORLD_TOURNAMENT_DOWNLOAD_NET_STEP_TOURNAMENTS);
         break;
-    case WBT_DOWNLOAD_AFTER_LOGOUT_END:
+    case WORLD_TOURNAMENT_DOWNLOAD_NET_AFTER_LOGOUT_END:
         break;
     }
     GFL_SndBGMFadeOut(6);
@@ -279,35 +286,37 @@ static void WbtDownload_FinishLogout(void *param, WbtDownloadWork *wk) {
     GFL_HeapFree(logout);
 }
 
-static void *WbtDownload_SetupDownload(HeapID heapId, WbtDownloadWork *wk, u32 prevStep) {
-    WbtDownloadNetParam *net = GFL_HeapAllocate(heapId, sizeof(WbtDownloadNetParam), TRUE, "wbt_download_sys.c", 614);
+static void *WorldTournamentDownloadNet_SetupDownload(HeapID heapId, WorldTournamentDownloadNetWork *wk, u32 prevStep) {
+    WorldTournamentDownloadNetNetParam *net =
+        GFL_HeapAllocate(heapId, sizeof(WorldTournamentDownloadNetNetParam), TRUE, "wbt_download_sys.c", 614);
 
     net->gameData = wk->param->gameData;
     net->buffer = wk->buffer;
     return net;
 }
 
-static void WbtDownload_FinishDownload(void *param, WbtDownloadWork *wk) {
-    WbtDownloadNetParam *net = param;
+static void WorldTournamentDownloadNet_FinishDownload(void *param, WorldTournamentDownloadNetWork *wk) {
+    WorldTournamentDownloadNetNetParam *net = param;
 
     switch (net->result) {
-    case WBT_DOWNLOAD_NET_RESULT_VALID_FILE:
+    case WORLD_TOURNAMENT_DOWNLOAD_NET_NET_RESULT_VALID_FILE:
     default:
-        wk->result = WBT_DOWNLOAD_AFTER_LOGOUT_SHOW_TOURNAMENTS;
-        WbtDownloadSeq_SetNext(&wk->seq, WBT_DOWNLOAD_STEP_LOGOUT);
+        wk->result = WORLD_TOURNAMENT_DOWNLOAD_NET_AFTER_LOGOUT_SHOW_TOURNAMENTS;
+        WorldTournamentDownloadNetSequence_SetNext(&wk->seq, WORLD_TOURNAMENT_DOWNLOAD_NET_STEP_LOGOUT);
         break;
-    case WBT_DOWNLOAD_NET_RESULT_NO_VALID_FILE:
-        wk->result = WBT_DOWNLOAD_AFTER_LOGOUT_END;
-        WbtDownloadSeq_SetNext(&wk->seq, WBT_DOWNLOAD_STEP_LOGOUT);
+    case WORLD_TOURNAMENT_DOWNLOAD_NET_NET_RESULT_NO_VALID_FILE:
+        wk->result = WORLD_TOURNAMENT_DOWNLOAD_NET_AFTER_LOGOUT_END;
+        WorldTournamentDownloadNetSequence_SetNext(&wk->seq, WORLD_TOURNAMENT_DOWNLOAD_NET_STEP_LOGOUT);
         break;
-    case WBT_DOWNLOAD_NET_RESULT_RETRY_LOGIN:
-        WbtDownloadSeq_SetNext(&wk->seq, WBT_DOWNLOAD_STEP_LOGIN);
+    case WORLD_TOURNAMENT_DOWNLOAD_NET_NET_RESULT_RETRY_LOGIN:
+        WorldTournamentDownloadNetSequence_SetNext(&wk->seq, WORLD_TOURNAMENT_DOWNLOAD_NET_STEP_LOGIN);
         break;
     }
     GFL_HeapFree(net);
 }
 
-static void *WbtDownload_SetupTournaments(HeapID heapId, WbtDownloadWork *wk, u32 prevStep) {
+static void *WorldTournamentDownloadNet_SetupTournaments(HeapID heapId, WorldTournamentDownloadNetWork *wk,
+                                                         u32 prevStep) {
     WbtOv326Param2 *tournaments = GFL_HeapAllocate(heapId, sizeof(WbtOv326Param2), TRUE, "wbt_download_sys.c", 673);
 
     tournaments->gsys = wk->param->gsys;
@@ -316,6 +325,6 @@ static void *WbtDownload_SetupTournaments(HeapID heapId, WbtDownloadWork *wk, u3
     return tournaments;
 }
 
-static void WbtDownload_FinishTournaments(void *param, WbtDownloadWork *wk) {
+static void WorldTournamentDownloadNet_FinishTournaments(void *param, WorldTournamentDownloadNetWork *wk) {
     GFL_HeapFree(param);
 }

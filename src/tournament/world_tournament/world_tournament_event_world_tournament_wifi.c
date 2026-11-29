@@ -19,22 +19,24 @@ enum {
 typedef struct {
     GameSystem *gsys;
     Field *field;
-    WbtDownloadParam *param;
-} EventWbtWifi;
+    WorldTournamentDownloadNetParam *param;
+} EventWorldTournamentWifi;
 
-GameEventReturnCode EventWbtWifi_Callback(GameEvent *event, u32 *state, void *data);
+GameEventReturnCode EventWorldTournamentWifi_Callback(GameEvent *event, u32 *state, void *data);
 
 // Called through GameEvent_CreateOverlayDelegate, by a script command in overlay 56
 GameEvent *EventWbtWifi_Create(GameSystem *gsys, void *args) {
     Field *field = GSYS_GetField(gsys);
-    GameEvent *event = GameEvent_Create(gsys, NULL, EventWbtWifi_Callback, sizeof(EventWbtWifi));
-    EventWbtWifi *wk = GameEvent_GetData(event);
-    WbtDownloadParam *param;
+    GameEvent *event =
+        GameEvent_Create(gsys, NULL, EventWorldTournamentWifi_Callback, sizeof(EventWorldTournamentWifi));
+    EventWorldTournamentWifi *wk = GameEvent_GetData(event);
+    WorldTournamentDownloadNetParam *param;
 
-    MI_CpuFill8(wk, 0, sizeof(EventWbtWifi));
+    MI_CpuFill8(wk, 0, sizeof(EventWorldTournamentWifi));
     wk->gsys = gsys;
     wk->field = field;
-    wk->param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(WbtDownloadParam), TRUE, "event_wbt_wifi.c", 105);
+    wk->param =
+        GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(WorldTournamentDownloadNetParam), TRUE, "event_wbt_wifi.c", 105);
     param = wk->param;
     param->gsys = gsys;
     param->gameData = GSYS_GetGameData(gsys);
@@ -44,8 +46,8 @@ GameEvent *EventWbtWifi_Create(GameSystem *gsys, void *args) {
     return event;
 }
 
-GameEventReturnCode EventWbtWifi_Callback(GameEvent *event, u32 *state, void *data) {
-    EventWbtWifi *wk = data;
+GameEventReturnCode EventWorldTournamentWifi_Callback(GameEvent *event, u32 *state, void *data) {
+    EventWorldTournamentWifi *wk = data;
 
     switch (*state) {
     case STEP_WAIT_COMM_EXIT:
@@ -55,8 +57,9 @@ GameEventReturnCode EventWbtWifi_Callback(GameEvent *event, u32 *state, void *da
         }
         break;
     case STEP_START_DOWNLOAD:
-        GameEvent_ChainNext(event, EventFieldSubprocessTransition_Create(wk->gsys, wk->field, OVERLAY_WBT_DOWNLOAD,
-                                                                         &WBT_DOWNLOAD_PROC_FUNCTIONS, wk->param));
+        GameEvent_ChainNext(
+            event, EventFieldSubprocessTransition_Create(wk->gsys, wk->field, OVERLAY_WORLD_TOURNAMENT_DOWNLOAD_NET,
+                                                         &WORLD_TOURNAMENT_DOWNLOAD_NET_PROC_FUNCTIONS, wk->param));
         *state = STEP_END;
         break;
     case STEP_END:

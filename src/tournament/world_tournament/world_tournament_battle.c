@@ -53,7 +53,7 @@ typedef struct {
     u16 unk0;
     u16 count;
     u16 files[];
-} WbtTrainerFile;
+} WorldTournamentTrainerFile;
 
 // The message of the Trainers' lines that each of the 78 Trainers' sets starts at, for the tournaments 12 and 13
 // and for the others
@@ -73,36 +73,36 @@ static const u16 sTrainerLines[78][2] = {
     { 0x240, 0x240 }, { 0x248, 0x248 }, { 0x250, 0x250 }, { 0x258, 0x258 }, { 0x260, 0x260 }, { 0x268, 0x268 },
 };
 
-static BOOL WbtBattle_IsDownloadedPokemonUsed(const WbtDownloadedPokemon *pkm);
-static void WbtBattle_MakePartyPkm(PartyPkm *pkm, const WbtDownloadedPokemon *src, HeapID heapId);
-static void WbtBattle_MakeDownloadedParty(PokeParty *party, WbtDownloadData *download, u32 round, u32 count,
-                                          HeapID heapId);
-static int WbtBattle_GetRivalTrainerId(GameSystem *gsys);
-static void WbtBattle_MakeTournamentPokemon(BSubwayPokemon *dest, u32 tournament, WbtEntrant *entrant, u8 count,
-                                            HeapID heapId);
-static void WbtBattle_MakeTournamentParty(PokeParty *party, WbtEntrant *entrant, u32 tournament, u8 count,
-                                          HeapID heapId);
-static void WbtBattle_SetBattleTrainer(BtlSetupTrainer *trainer, const WbtEntrant *entrant);
-static int WbtBattle_CountRemainingPokemon(PokeParty *party, const u8 *slots);
-static u8 WbtBattle_GetRoundSlot(u32 round);
-static void WbtBattle_SetRoundRemaining(WbtSystem *sys, u32 round, u8 remaining);
-static void WbtBattle_GetBattleMusic(WbtSystem *sys, u16 *bgm, u16 *winBgm);
-static void WbtBattle_LoadTrainerLine(StrBuf *stringBuffer, HeapID heapId, u32 tournament, WbtEntrant *entrant,
-                                      u32 index);
-static u16 *WbtBattle_GetDownloadedLine(WbtSystem *sys, u8 round, u32 index, u16 *messageSet);
+static BOOL WorldTournamentBattle_IsDownloadedPokemonUsed(const WbtDownloadedPokemon *pkm);
+static void WorldTournamentBattle_MakePartyPkm(PartyPkm *pkm, const WbtDownloadedPokemon *src, HeapID heapId);
+static void WorldTournamentBattle_MakeDownloadedParty(PokeParty *party, WbtDownloadData *download, u32 round, u32 count,
+                                                      HeapID heapId);
+static int WorldTournamentBattle_GetRivalTrainerId(GameSystem *gsys);
+static void WorldTournamentBattle_MakeTournamentPokemon(BSubwayPokemon *dest, u32 tournament, WbtEntrant *entrant,
+                                                        u8 count, HeapID heapId);
+static void WorldTournamentBattle_MakeTournamentParty(PokeParty *party, WbtEntrant *entrant, u32 tournament, u8 count,
+                                                      HeapID heapId);
+static void WorldTournamentBattle_SetBattleTrainer(BtlSetupTrainer *trainer, const WbtEntrant *entrant);
+static int WorldTournamentBattle_CountRemainingPokemon(PokeParty *party, const u8 *slots);
+static u8 WorldTournamentBattle_GetRoundSlot(u32 round);
+static void WorldTournamentBattle_SetRoundRemaining(WbtSystem *sys, u32 round, u8 remaining);
+static void WorldTournamentBattle_GetBattleMusic(WbtSystem *sys, u16 *bgm, u16 *winBgm);
+static void WorldTournamentBattle_LoadTrainerLine(StrBuf *stringBuffer, HeapID heapId, u32 tournament,
+                                                  WbtEntrant *entrant, u32 index);
+static u16 *WorldTournamentBattle_GetDownloadedLine(WbtSystem *sys, u8 round, u32 index, u16 *messageSet);
 
 // Swaps the Pokémon that the player and the opponent have picked, in the rounds that the script decides
 void WbtBattle_SwapPickedPokemon(WbtSystem *sys) {
     HeapID heapId = HEAPID_TAIL(sys->heapId);
     PartyPkm *tmp = GFL_HeapAllocate(heapId, PokeParty_GetPkmRawSize(), FALSE, "wbt_battle.c", 251);
-    PartyPkm *first = PokeParty_GetPkm(sys->playerParty, sys->picks[WBT_PICK_PLAYER_FIRST]);
+    PartyPkm *first = PokeParty_GetPkm(sys->playerParty, sys->picks[WORLD_TOURNAMENT_PICK_PLAYER_FIRST]);
     PartyPkm *second = PokeParty_GetPkm(sys->opponentParty, sys->picks[WBT_PICK_OPPONENT_FIRST]);
 
     copyPartyPkm(first, tmp);
     copyPartyPkm(second, first);
     copyPartyPkm(tmp, second);
     if (sys->style == WBT_STYLE_TRIPLE) {
-        first = PokeParty_GetPkm(sys->playerParty, sys->picks[WBT_PICK_PLAYER_SECOND]);
+        first = PokeParty_GetPkm(sys->playerParty, sys->picks[WORLD_TOURNAMENT_PICK_PLAYER_SECOND]);
         second = PokeParty_GetPkm(sys->opponentParty, sys->picks[WBT_PICK_OPPONENT_SECOND]);
         copyPartyPkm(first, tmp);
         copyPartyPkm(second, first);
@@ -111,14 +111,14 @@ void WbtBattle_SwapPickedPokemon(WbtSystem *sys) {
     GFL_HeapFree(tmp);
 }
 
-#define WBT_PICK_NONE 0xff
+#define WORLD_TOURNAMENT_PICK_NONE 0xff
 
 void WbtBattle_ResetPicks(WbtSystem *sys) {
     PokeParty_Copy(sys->initialParty, sys->playerParty);
-    sys->picks[WBT_PICK_PLAYER_FIRST] = GFL_RandomLC(WbtSystem_GetEntryCount(sys));
-    sys->picks[WBT_PICK_PLAYER_SECOND] = WBT_PICK_NONE;
-    sys->picks[WBT_PICK_OPPONENT_FIRST] = WBT_PICK_NONE;
-    sys->picks[WBT_PICK_OPPONENT_SECOND] = WBT_PICK_NONE;
+    sys->picks[WORLD_TOURNAMENT_PICK_PLAYER_FIRST] = GFL_RandomLC(WbtSystem_GetEntryCount(sys));
+    sys->picks[WORLD_TOURNAMENT_PICK_PLAYER_SECOND] = WORLD_TOURNAMENT_PICK_NONE;
+    sys->picks[WBT_PICK_OPPONENT_FIRST] = WORLD_TOURNAMENT_PICK_NONE;
+    sys->picks[WBT_PICK_OPPONENT_SECOND] = WORLD_TOURNAMENT_PICK_NONE;
 }
 
 void WbtBattle_SetPick(WbtSystem *sys, u32 index, u8 value) {
@@ -130,13 +130,13 @@ void WbtBattle_RandomPick(WbtSystem *sys, u32 index) {
     u8 value;
 
     switch (index) {
-    case WBT_PICK_PLAYER_FIRST:
+    case WORLD_TOURNAMENT_PICK_PLAYER_FIRST:
     case WBT_PICK_OPPONENT_FIRST:
         value = GFL_RandomLC(count);
         break;
-    case WBT_PICK_PLAYER_SECOND:
+    case WORLD_TOURNAMENT_PICK_PLAYER_SECOND:
         value = GFL_RandomLC(count - 1);
-        if (value >= sys->picks[WBT_PICK_PLAYER_FIRST]) {
+        if (value >= sys->picks[WORLD_TOURNAMENT_PICK_PLAYER_FIRST]) {
             value = value + 1;
         }
         break;
@@ -179,8 +179,8 @@ void WbtBattle_ShowPartyList(WbtPartyList *list) {
 
     list->window = FieldMsgBG_CreateMoneyWin(list->messageBGSystem, list->msgData, 1, 7, 11, ((size + 7) & ~7) / 8);
     count = WbtSystem_GetEntryCount(list->sys);
-    picked1 = WbtBattle_GetPick(list->sys, WBT_PICK_PLAYER_FIRST);
-    picked2 = WbtBattle_GetPick(list->sys, WBT_PICK_PLAYER_SECOND);
+    picked1 = WbtBattle_GetPick(list->sys, WORLD_TOURNAMENT_PICK_PLAYER_FIRST);
+    picked2 = WbtBattle_GetPick(list->sys, WORLD_TOURNAMENT_PICK_PLAYER_SECOND);
     for (i = 0; i < count; i++) {
         u16 message = 54;
         PartyPkm *pkm = PokeParty_GetPkm(party, i);
@@ -206,7 +206,7 @@ void WbtBattle_FreePartyList(WbtPartyList *work) {
     GFL_HeapFree(work);
 }
 
-static BOOL WbtBattle_IsDownloadedPokemonUsed(const WbtDownloadedPokemon *pkm) {
+static BOOL WorldTournamentBattle_IsDownloadedPokemonUsed(const WbtDownloadedPokemon *pkm) {
     if (pkm->species == 0 || pkm->level == 0) {
         return FALSE;
     }
@@ -214,7 +214,7 @@ static BOOL WbtBattle_IsDownloadedPokemonUsed(const WbtDownloadedPokemon *pkm) {
 }
 
 // Makes a party Pokémon of a Pokémon of a downloaded tournament
-static void WbtBattle_MakePartyPkm(PartyPkm *pkm, const WbtDownloadedPokemon *src, HeapID heapId) {
+static void WorldTournamentBattle_MakePartyPkm(PartyPkm *pkm, const WbtDownloadedPokemon *src, HeapID heapId) {
     u8 ability = src->ability;
     u32 ability1 = PML_PersonalGetParamSingle(src->species, src->form, PERSONAL_ABILITY_1);
     u32 ability2 = PML_PersonalGetParamSingle(src->species, src->form, PERSONAL_ABILITY_2);
@@ -274,13 +274,14 @@ static void WbtBattle_MakePartyPkm(PartyPkm *pkm, const WbtDownloadedPokemon *sr
     PokeParty_RecalcStats(pkm);
 }
 
-static inline WbtDownloadedPokemon *WbtDownload_GetPokemon(WbtDownloadData *download, u8 round, u8 index) {
+static inline WbtDownloadedPokemon *WorldTournamentDownloadNet_GetPokemon(WbtDownloadData *download, u8 round,
+                                                                          u8 index) {
     return &download->trainers[round].pokemon[index];
 }
 
 // Makes a party of the Pokémon of a downloaded tournament's Trainer, in a random order
-static void WbtBattle_MakeDownloadedParty(PokeParty *party, WbtDownloadData *download, u32 round, u32 count,
-                                          HeapID heapId) {
+static void WorldTournamentBattle_MakeDownloadedParty(PokeParty *party, WbtDownloadData *download, u32 round, u32 count,
+                                                      HeapID heapId) {
     WbtDownloadedPokemon *used[6];
     int i;
     int usedCount = 0;
@@ -289,9 +290,9 @@ static void WbtBattle_MakeDownloadedParty(PokeParty *party, WbtDownloadData *dow
 
     MI_CpuClear32(used, sizeof(used));
     for (i = 0; i < 6; i++) {
-        WbtDownloadedPokemon *candidate = WbtDownload_GetPokemon(download, round, i);
+        WbtDownloadedPokemon *candidate = WorldTournamentDownloadNet_GetPokemon(download, round, i);
 
-        if (WbtBattle_IsDownloadedPokemonUsed(candidate)) {
+        if (WorldTournamentBattle_IsDownloadedPokemonUsed(candidate)) {
             used[usedCount] = candidate;
             usedCount++;
         }
@@ -313,8 +314,8 @@ static void WbtBattle_MakeDownloadedParty(PokeParty *party, WbtDownloadData *dow
     for (i = 0; i < limit; i++) {
         WbtDownloadedPokemon *candidate = used[i];
 
-        if (WbtBattle_IsDownloadedPokemonUsed(candidate)) {
-            WbtBattle_MakePartyPkm(pkm, candidate, heapId);
+        if (WorldTournamentBattle_IsDownloadedPokemonUsed(candidate)) {
+            WorldTournamentBattle_MakePartyPkm(pkm, candidate, heapId);
             PokeParty_AddPkm(party, pkm);
         }
     }
@@ -322,7 +323,7 @@ static void WbtBattle_MakeDownloadedParty(PokeParty *party, WbtDownloadData *dow
 }
 
 // The rival whom the player battles in the tournament, by the starter that the player picked
-static int WbtBattle_GetRivalTrainerId(GameSystem *gsys) {
+static int WorldTournamentBattle_GetRivalTrainerId(GameSystem *gsys) {
     u16 *starter = EventWork_GetWkPtr(GameData_GetEventWork(GSYS_GetGameData(gsys)), EVENT_WORK_0x4030);
 
     switch (*starter) {
@@ -338,46 +339,46 @@ static int WbtBattle_GetRivalTrainerId(GameSystem *gsys) {
 
 // Makes the Pokémon that a Trainer of the tournament enters with. A Trainer with the flag first has one Pokémon of
 // the tournament's special file, and the rest are picked at random from the files, as the filter allows
-static void WbtBattle_MakeTournamentPokemon(BSubwayPokemon *dest, u32 tournament, WbtEntrant *entrant, u8 count,
-                                            HeapID heapId) {
-    WbtTrainerFile *trainerFile;
-    u8 iv = WbtEntrant_GetIv(entrant);
-    u8 trainer = WbtEntrant_GetTrainerId(entrant);
-    u32 arc = WbtTournament_GetTrainerArc(tournament);
-    WbtPartyFilter *filter = WbtPartyFilter_Create(heapId, tournament);
+static void WorldTournamentBattle_MakeTournamentPokemon(BSubwayPokemon *dest, u32 tournament, WbtEntrant *entrant,
+                                                        u8 count, HeapID heapId) {
+    WorldTournamentTrainerFile *trainerFile;
+    u8 iv = WorldTournamentEntrant_GetIv(entrant);
+    u8 trainer = WorldTournamentEntrant_GetTrainerId(entrant);
+    u32 arc = WorldTournamentTournament_GetTrainerArc(tournament);
+    WorldTournamentPartyFilter *filter = WorldTournamentPartyFilter_Create(heapId, tournament);
     u16 files[6];
     int i;
 
-    if (WbtEntrant_HasSpecialPokemon(entrant) == TRUE) {
+    if (WorldTournamentEntrant_HasSpecialPokemon(entrant) == TRUE) {
         u16 file;
 
         trainerFile = BtlInst_LoadTrainerData(arc, trainer, heapId);
         file = trainerFile->files[0];
         BtlInst_MakeRomPokemon(dest, arc + 2, file, trainer, 0, iv, 0, FALSE, heapId);
-        WbtPartyFilter_AddSpecies(filter, dest->species);
-        WbtPartyFilter_AddItem(filter, dest->item);
-        WbtPartyFilter_AddFile(filter, file);
+        WorldTournamentPartyFilter_AddSpecies(filter, dest->species);
+        WorldTournamentPartyFilter_AddItem(filter, dest->item);
+        WorldTournamentPartyFilter_AddFile(filter, file);
         count--;
         dest++;
         GFL_HeapFree(trainerFile);
     }
     MI_CpuClear16(files, sizeof(files));
     trainerFile = BtlInst_LoadTrainerData(arc + 1, trainer, heapId);
-    WbtParty_PickFiles(files, filter, heapId, trainerFile->count, trainerFile->files, arc + 2, count, NULL);
+    WorldTournamentParty_PickFiles(files, filter, heapId, trainerFile->count, trainerFile->files, arc + 2, count, NULL);
     for (i = 0; i < count; i++) {
         BtlInst_MakeRomPokemon(&dest[i], arc + 2, files[i], trainer, 0, iv, i, FALSE, heapId);
     }
     GFL_HeapFree(trainerFile);
-    WbtPartyFilter_Free(filter);
+    WorldTournamentPartyFilter_Free(filter);
 }
 
 // Makes a party of a Trainer of the tournament
-static void WbtBattle_MakeTournamentParty(PokeParty *party, WbtEntrant *entrant, u32 tournament, u8 count,
-                                          HeapID heapId) {
+static void WorldTournamentBattle_MakeTournamentParty(PokeParty *party, WbtEntrant *entrant, u32 tournament, u8 count,
+                                                      HeapID heapId) {
     BSubwayPokemon *pokemon =
         GFL_HeapAllocate(HEAPID_TAIL(heapId), 6 * sizeof(BSubwayPokemon), FALSE, "wbt_battle.c", 769);
 
-    WbtBattle_MakeTournamentPokemon(pokemon, tournament, entrant, count, heapId);
+    WorldTournamentBattle_MakeTournamentPokemon(pokemon, tournament, entrant, count, heapId);
     BtlInst_MakeParty(party, pokemon, 50, count, heapId);
     GFL_HeapFree(pokemon);
 }
@@ -388,25 +389,26 @@ void WbtBattle_MakeOpponentParty(WbtSystem *sys, GameSystem *gsys, const WbtEntr
     u32 count = WbtSystem_GetEntryCount(sys);
 
     switch (opponent->kind) {
-    case WBT_ENTRANT_KIND_TABLE:
+    case WORLD_TOURNAMENT_ENTRANT_KIND_TABLE:
         if (opponent->trainerClass == TRAINER_CLASS_PKMN_TRAINER_RIVAL) {
-            TrainerUtil_LoadParty(WbtBattle_GetRivalTrainerId(gsys), sys->opponentParty, heapId);
+            TrainerUtil_LoadParty(WorldTournamentBattle_GetRivalTrainerId(gsys), sys->opponentParty, heapId);
             return;
         }
         // The getters of wbt_system.c that this reaches don't take a const entrant
-        WbtBattle_MakeTournamentParty(sys->opponentParty, (WbtEntrant *)opponent, WbtSystem_GetTournament(sys), count,
-                                      heapId);
+        WorldTournamentBattle_MakeTournamentParty(sys->opponentParty, (WbtEntrant *)opponent,
+                                                  WbtSystem_GetTournament(sys), count, heapId);
         return;
-    case WBT_ENTRANT_KIND_DOWNLOADED:
-    case WBT_ENTRANT_KIND_DOWNLOADED_TABLE:
-        WbtBattle_MakeDownloadedParty(sys->opponentParty, &sys->download, opponent->downloadedRound, count, heapId);
+    case WORLD_TOURNAMENT_ENTRANT_KIND_DOWNLOADED:
+    case WORLD_TOURNAMENT_ENTRANT_KIND_DOWNLOADED_TABLE:
+        WorldTournamentBattle_MakeDownloadedParty(sys->opponentParty, &sys->download, opponent->downloadedRound, count,
+                                                  heapId);
         break;
-    case WBT_ENTRANT_KIND_PLAYER:
+    case WORLD_TOURNAMENT_ENTRANT_KIND_PLAYER:
         break;
     }
 }
 
-static void WbtBattle_SetBattleTrainer(BtlSetupTrainer *trainer, const WbtEntrant *entrant) {
+static void WorldTournamentBattle_SetBattleTrainer(BtlSetupTrainer *trainer, const WbtEntrant *entrant) {
     u32 aiFlags = 0;
     u32 flags = entrant->aiBits;
 
@@ -417,51 +419,51 @@ static void WbtBattle_SetBattleTrainer(BtlSetupTrainer *trainer, const WbtEntran
     trainer->trainerId = 0x800 + entrant->trainerId;
     trainer->aiFlags = aiFlags;
     trainer->trainerClass = entrant->trainerClass;
-    WbtEntrant_GetName(entrant, trainer->name);
+    WorldTournamentEntrant_GetName(entrant, trainer->name);
     MI_CpuClear16(trainer->items, sizeof(trainer->items));
     PMSData_Clear(&trainer->winWords);
     PMSData_Clear(&trainer->loseWords);
 }
 
 // The two lines that the opponent says in the battle
-static inline void BtlSetup_SetLines(BtlSetup *setup, StrBuf *loseMsg, StrBuf *winMsg) {
-    setup->trainerLoseMsg = loseMsg;
-    setup->trainerWinMsg = winMsg;
+static inline void BattleSetup_SetLines(BtlSetup *setup, StrBuf *loseMessage, StrBuf *windowMessage) {
+    setup->trainerLoseMsg = loseMessage;
+    setup->trainerWinMsg = windowMessage;
 }
 
 // The battle of the current round
-BtlSetup *WbtBattle_SetupBattle(WbtSystem *sys, GameSystem *gsys) {
-    u32 mode = WbtStyle_GetBattleMode(WbtSystem_GetStyle(sys));
+BtlSetup *WorldTournamentBattle_SetupBattle(WbtSystem *sys, GameSystem *gsys) {
+    u32 mode = WorldTournamentStyle_GetBattleMode(WorldTournamentSystem_GetStyle(sys));
     WbtEntrant *opponent = WbtBattle_GetOpponent(sys);
     BtlSetup *setup = BtlSetup_SetTrainerRental(gsys, sys->playerParty, mode);
 
-    if (WbtSystem_GetTournament(sys) != WBT_TOURNAMENT_DRIFTVEIL_FIRST) {
+    if (WbtSystem_GetTournament(sys) != WORLD_TOURNAMENT_TOURNAMENT_DRIFTVEIL_FIRST) {
         PokeRegulation_ApplyLevelToParty(WbtSystem_GetRegulation(sys), setup->party[0]);
     }
-    WbtBattle_SetBattleTrainer(setup->trainers[1], opponent);
+    WorldTournamentBattle_SetBattleTrainer(setup->trainers[1], opponent);
     PokeParty_Copy(sys->opponentParty, setup->party[1]);
     PokeRegulation_ApplyLevelToParty(WbtSystem_GetRegulation(sys), setup->party[1]);
     setup->trainerNames[1] = opponent->className;
     sys->trainerLoseMsg = GFL_StrBufCreate(0x130, sys->heapId);
     sys->trainerWinMsg = GFL_StrBufCreate(0x130, sys->heapId);
-    WbtBattle_LoadOpponentLine(sys, WBT_TRAINER_LINE_DEFEAT, sys->trainerLoseMsg);
-    WbtBattle_LoadOpponentLine(sys, WBT_TRAINER_LINE_VICTORY, sys->trainerWinMsg);
-    BtlSetup_SetLines(setup, sys->trainerLoseMsg, sys->trainerWinMsg);
-    WbtBattle_GetBattleMusic(sys, &setup->fieldSituation.bgm, &setup->fieldSituation.winBgm);
+    WbtBattle_LoadOpponentLine(sys, WORLD_TOURNAMENT_TRAINER_LINE_DEFEAT, sys->trainerLoseMsg);
+    WbtBattle_LoadOpponentLine(sys, WORLD_TOURNAMENT_TRAINER_LINE_VICTORY, sys->trainerWinMsg);
+    BattleSetup_SetLines(setup, sys->trainerLoseMsg, sys->trainerWinMsg);
+    WorldTournamentBattle_GetBattleMusic(sys, &setup->fieldSituation.bgm, &setup->fieldSituation.winBgm);
     if (WbtSystem_GetTournament(sys) == WBT_TOURNAMENT_DOWNLOADED && sys->download.rules.isWcs == TRUE) {
         setup->fieldSituation.env.bgType = 0x12;
         setup->fieldSituation.env.terrain = 0xe;
     } else {
         setup->fieldSituation.env.bgType = 0x13;
         setup->fieldSituation.env.terrain = 0xe;
-        if (WbtSystem_GetRound(sys) == WBT_ROUND_FINAL) {
+        if (WbtSystem_GetRound(sys) == WORLD_TOURNAMENT_ROUND_FINAL) {
             setup->alternateFieldVariant = TRUE;
         }
     }
     return setup;
 }
 
-void WbtBattle_FreeBattle(WbtSystem *sys, BtlSetup *setup) {
+void WorldTournamentBattle_FreeBattle(WbtSystem *sys, BtlSetup *setup) {
     if (sys->trainerLoseMsg != NULL) {
         GFL_StrBufFree(sys->trainerLoseMsg);
     }
@@ -472,7 +474,7 @@ void WbtBattle_FreeBattle(WbtSystem *sys, BtlSetup *setup) {
 }
 
 // How many of the party's Pokémon the battle left standing, out of those it started with
-static int WbtBattle_CountRemainingPokemon(PokeParty *party, const u8 *slots) {
+static int WorldTournamentBattle_CountRemainingPokemon(PokeParty *party, const u8 *slots) {
     int fainted = 0;
     int i;
 
@@ -485,40 +487,41 @@ static int WbtBattle_CountRemainingPokemon(PokeParty *party, const u8 *slots) {
 }
 
 // Which of the three results a round of the tournament keeps
-static u8 WbtBattle_GetRoundSlot(u32 round) {
+static u8 WorldTournamentBattle_GetRoundSlot(u32 round) {
     u32 slot = 0;
 
     switch (round) {
-    case WBT_ROUND_FIRST:
+    case WORLD_TOURNAMENT_ROUND_FIRST:
         slot = 2;
         break;
-    case WBT_ROUND_SEMIFINAL:
+    case WORLD_TOURNAMENT_ROUND_SEMIFINAL:
         slot = 1;
         break;
-    case WBT_ROUND_FINAL:
+    case WORLD_TOURNAMENT_ROUND_FINAL:
         break;
     }
     return slot;
 }
 
 u8 WbtBattle_GetRoundRemaining(WbtSystem *sys, u16 round) {
-    return sys->roundRemaining[WbtBattle_GetRoundSlot(round)];
+    return sys->roundRemaining[WorldTournamentBattle_GetRoundSlot(round)];
 }
 
-static void WbtBattle_SetRoundRemaining(WbtSystem *sys, u32 round, u8 remaining) {
-    sys->roundRemaining[WbtBattle_GetRoundSlot(round)] = remaining;
+static void WorldTournamentBattle_SetRoundRemaining(WbtSystem *sys, u32 round, u8 remaining) {
+    sys->roundRemaining[WorldTournamentBattle_GetRoundSlot(round)] = remaining;
 }
 
 // Ends the battle: records its result, and the Trainer beaten, and whether the player may go on
-void WbtBattle_EndBattle(WbtSystem *sys, GameData *gameData, BtlSetup *setup) {
-    u16 *resultVar = WbtSystem_GetResultVar(sys);
+void WorldTournamentBattle_EndBattle(WbtSystem *sys, GameData *gameData, BtlSetup *setup) {
+    u16 *resultVar = WorldTournamentSystem_GetResultVar(sys);
     u32 result = GameData_GetLastBtlResult(gameData);
     WbtEntrant *opponent;
     void *save;
     u8 i;
 
-    WbtBattle_CountRemainingPokemon(setup->party[1], setup->monStatus[1]);
-    WbtBattle_SetRoundRemaining(sys, sys->round, WbtBattle_CountRemainingPokemon(setup->party[0], setup->monStatus[0]));
+    WorldTournamentBattle_CountRemainingPokemon(setup->party[1], setup->monStatus[1]);
+    WorldTournamentBattle_SetRoundRemaining(
+        sys, sys->round, WorldTournamentBattle_CountRemainingPokemon(setup->party[0], setup->monStatus[0]));
     switch (result) {
     case BTL_RESULT_DEFEAT:
     case BTL_RESULT_VICTORY:
@@ -532,7 +535,7 @@ void WbtBattle_EndBattle(WbtSystem *sys, GameData *gameData, BtlSetup *setup) {
     opponent = WbtBattle_GetOpponent(sys);
     save = GameData_GetWbtSave(gameData);
     if (sys->tournament != WBT_TOURNAMENT_DOWNLOADED && opponent->trainerId < 54) {
-        u8 slot = WbtBattle_GetRoundSlot(sys->round);
+        u8 slot = WorldTournamentBattle_GetRoundSlot(sys->round);
 
         if (opponent->trainerId == 53) {
             WbtSave_SetSlot(save, slot, 0xff);
@@ -540,7 +543,7 @@ void WbtBattle_EndBattle(WbtSystem *sys, GameData *gameData, BtlSetup *setup) {
             WbtSave_SetSlot(save, slot, opponent->trainerId);
         }
         WbtSave_SetTrainerBeaten(save, opponent->trainerId);
-    } else if (sys->tournament == WBT_TOURNAMENT_DRIFTVEIL_FIRST && opponent->trainerId == 56) {
+    } else if (sys->tournament == WORLD_TOURNAMENT_TOURNAMENT_DRIFTVEIL_FIRST && opponent->trainerId == 56) {
         WbtSave_SetTrainerBeaten(save, 0);
     }
     if (result == BTL_RESULT_DEFEAT || sys->clearOpponentSlots == TRUE) {
@@ -553,7 +556,7 @@ void WbtBattle_EndBattle(WbtSystem *sys, GameData *gameData, BtlSetup *setup) {
 
 // The player's opponent in the current round
 WbtEntrant *WbtBattle_GetOpponent(WbtSystem *sys) {
-    return WbtSystem_GetEntrant(sys, WbtSystem_GetOpponentSeat(sys));
+    return WorldTournamentSystem_GetEntrant(sys, WorldTournamentSystem_GetOpponentSeat(sys));
 }
 
 u32 WbtBattle_GetOpponentFlag(WbtSystem *sys) {
@@ -565,14 +568,14 @@ u16 WbtBattle_GetOpponentObjCode(WbtSystem *sys) {
 }
 
 void WbtBattle_GetOpponentName(WbtSystem *sys, StrBuf *stringBuffer) {
-    WbtEntrant_GetName(WbtBattle_GetOpponent(sys), stringBuffer);
+    WorldTournamentEntrant_GetName(WbtBattle_GetOpponent(sys), stringBuffer);
 }
 
 // The music of the battle against the opponent, and of winning it
-static void WbtBattle_GetBattleMusic(WbtSystem *sys, u16 *bgm, u16 *winBgm) {
+static void WorldTournamentBattle_GetBattleMusic(WbtSystem *sys, u16 *bgm, u16 *winBgm) {
     WbtEntrant *opponent = WbtBattle_GetOpponent(sys);
-    u32 kind = WbtEntrant_GetKind(opponent);
-    WbtTrainer trainer;
+    u32 kind = WorldTournamentEntrant_GetKind(opponent);
+    WorldTournamentTrainer trainer;
 
     if (sys->tournament == WBT_TOURNAMENT_DOWNLOADED && sys->download.rules.isWcs != 0) {
         *bgm = SEQ_BGM_VS_WCS;
@@ -580,17 +583,17 @@ static void WbtBattle_GetBattleMusic(WbtSystem *sys, u16 *bgm, u16 *winBgm) {
         return;
     }
     switch (kind) {
-    case WBT_ENTRANT_KIND_DOWNLOADED:
+    case WORLD_TOURNAMENT_ENTRANT_KIND_DOWNLOADED:
     default:
         *bgm = SEQ_BGM_VS_WBT;
         *winBgm = SEQ_BGM_WIN_WBT;
         return;
-    case WBT_ENTRANT_KIND_TABLE:
-    case WBT_ENTRANT_KIND_DOWNLOADED_TABLE:
-        WbtTrainers_Get(sys->trainers, opponent->trainerId, &trainer);
+    case WORLD_TOURNAMENT_ENTRANT_KIND_TABLE:
+    case WORLD_TOURNAMENT_ENTRANT_KIND_DOWNLOADED_TABLE:
+        WorldTournamentTrainers_Get(sys->trainers, opponent->trainerId, &trainer);
         *bgm = trainer.bgm;
         *winBgm = trainer.winBgm;
-        if (sys->round == WBT_ROUND_FINAL && sys->tournament != WBT_TOURNAMENT_CHAMPIONS) {
+        if (sys->round == WORLD_TOURNAMENT_ROUND_FINAL && sys->tournament != WORLD_TOURNAMENT_TOURNAMENT_CHAMPIONS) {
             *bgm = SEQ_BGM_VS_WBT;
             *winBgm = SEQ_BGM_WIN_WBT;
         }
@@ -599,17 +602,17 @@ static void WbtBattle_GetBattleMusic(WbtSystem *sys, u16 *bgm, u16 *winBgm) {
 }
 
 // Loads the line of the Trainer's set of lines, which the tournament decides the version of
-static void WbtBattle_LoadTrainerLine(StrBuf *stringBuffer, HeapID heapId, u32 tournament, WbtEntrant *entrant,
-                                      u32 index) {
+static void WorldTournamentBattle_LoadTrainerLine(StrBuf *stringBuffer, HeapID heapId, u32 tournament,
+                                                  WbtEntrant *entrant, u32 index) {
     u32 trainer;
     u32 version = 0;
     MsgData *msgData;
     u16 message;
 
-    if (tournament - WBT_TOURNAMENT_RENTAL <= 1) {
+    if (tournament - WORLD_TOURNAMENT_TOURNAMENT_RENTAL <= 1) {
         version = 1;
     }
-    trainer = WbtEntrant_GetTrainerId(entrant);
+    trainer = WorldTournamentEntrant_GetTrainerId(entrant);
     if (trainer >= 78) {
         trainer = 0;
     }
@@ -620,29 +623,29 @@ static void WbtBattle_LoadTrainerLine(StrBuf *stringBuffer, HeapID heapId, u32 t
 }
 
 // A line of a downloaded tournament's Trainer, and which set of messages it is of unless it is written out
-static u16 *WbtBattle_GetDownloadedLine(WbtSystem *sys, u8 round, u32 index, u16 *messageSet) {
+static u16 *WorldTournamentBattle_GetDownloadedLine(WbtSystem *sys, u8 round, u32 index, u16 *messageSet) {
     WbtDownloadedTrainer *trainer = &sys->download.trainers[round];
     u16 *line = NULL;
 
     *messageSet = 1;
     switch (index) {
-    case WBT_TRAINER_LINE_FIRST_ROUND:
-    case WBT_TRAINER_LINE_SECOND_ROUND:
-    case WBT_TRAINER_LINE_FINAL_ROUND:
+    case WORLD_TOURNAMENT_TRAINER_LINE_FIRST_ROUND:
+    case WORLD_TOURNAMENT_TRAINER_LINE_SECOND_ROUND:
+    case WORLD_TOURNAMENT_TRAINER_LINE_FINAL_ROUND:
         *messageSet = trainer->messageSets[0];
         line = trainer->lines[0];
         break;
-    case WBT_TRAINER_LINE_DEFEAT:
+    case WORLD_TOURNAMENT_TRAINER_LINE_DEFEAT:
         *messageSet = trainer->messageSets[3];
         break;
-    case WBT_TRAINER_LINE_VICTORY:
+    case WORLD_TOURNAMENT_TRAINER_LINE_VICTORY:
         *messageSet = trainer->messageSets[4];
         break;
-    case WBT_TRAINER_LINE_AFTER_DEFEAT:
+    case WORLD_TOURNAMENT_TRAINER_LINE_AFTER_DEFEAT:
         *messageSet = trainer->messageSets[1];
         line = trainer->lines[1];
         break;
-    case WBT_TRAINER_LINE_AFTER_VICTORY:
+    case WORLD_TOURNAMENT_TRAINER_LINE_AFTER_VICTORY:
         *messageSet = trainer->messageSets[2];
         line = trainer->lines[2];
         break;
@@ -662,33 +665,33 @@ static u16 *WbtBattle_GetDownloadedLine(WbtSystem *sys, u8 round, u32 index, u16
 void WbtBattle_LoadOpponentLine(WbtSystem *sys, int index, StrBuf *stringBuffer) {
     HeapID heapId = sys->heapId;
     WbtEntrant *opponent = WbtBattle_GetOpponent(sys);
-    u32 kind = WbtEntrant_GetKind(opponent);
+    u32 kind = WorldTournamentEntrant_GetKind(opponent);
 
-    if (index >= WBT_TRAINER_LINE_COUNT) {
+    if (index >= WORLD_TOURNAMENT_TRAINER_LINE_COUNT) {
         return;
     }
     switch (kind) {
-    case WBT_ENTRANT_KIND_TABLE:
+    case WORLD_TOURNAMENT_ENTRANT_KIND_TABLE:
     default:
-        WbtBattle_LoadTrainerLine(stringBuffer, heapId, sys->tournament, opponent, index);
+        WorldTournamentBattle_LoadTrainerLine(stringBuffer, heapId, sys->tournament, opponent, index);
         return;
-    case WBT_ENTRANT_KIND_DOWNLOADED_TABLE: {
-        u32 round = WbtEntrant_GetDownloadedRound(opponent);
+    case WORLD_TOURNAMENT_ENTRANT_KIND_DOWNLOADED_TABLE: {
+        u32 round = WorldTournamentEntrant_GetDownloadedRound(opponent);
         u16 messageSet = 1;
-        u16 *line = WbtBattle_GetDownloadedLine(sys, round, index, &messageSet);
+        u16 *line = WorldTournamentBattle_GetDownloadedLine(sys, round, index, &messageSet);
 
         if (messageSet == 0) {
             GFL_StrBufLoadFixedString(stringBuffer, line, 0x4a);
         } else {
-            WbtBattle_LoadTrainerLine(stringBuffer, heapId, sys->tournament, opponent, index);
+            WorldTournamentBattle_LoadTrainerLine(stringBuffer, heapId, sys->tournament, opponent, index);
         }
         return;
     }
-    case WBT_ENTRANT_KIND_DOWNLOADED: {
-        u32 round = WbtEntrant_GetDownloadedRound(opponent);
+    case WORLD_TOURNAMENT_ENTRANT_KIND_DOWNLOADED: {
+        u32 round = WorldTournamentEntrant_GetDownloadedRound(opponent);
         u16 messageSet = 1;
         u32 set;
-        u16 *line = WbtBattle_GetDownloadedLine(sys, round, index, &messageSet);
+        u16 *line = WorldTournamentBattle_GetDownloadedLine(sys, round, index, &messageSet);
         set = messageSet;
         if (set == 0) {
             GFL_StrBufLoadFixedString(stringBuffer, line, 0x4a);
@@ -696,7 +699,8 @@ void WbtBattle_LoadOpponentLine(WbtSystem *sys, int index, StrBuf *stringBuffer)
             MsgData *msgData =
                 GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_TRAINER_MESSAGES_2, heapId);
 
-            GFL_MsgDataLoadStrbuf(msgData, (u16)((set - 1) * WBT_TRAINER_LINE_COUNT + index), stringBuffer);
+            GFL_MsgDataLoadStrbuf(msgData, (u16)((set - 1) * WORLD_TOURNAMENT_TRAINER_LINE_COUNT + index),
+                                  stringBuffer);
             GFL_MsgDataFree(msgData);
         }
         return;

@@ -115,11 +115,11 @@ static BOOL BSubwayComm_IsMatchingBeacon(int a, int b) {
 
 void BSubwayComm_AddCommands(BSubwayScrWork *bsw) {
     // The count passed is the end command, not the table's length
-    NetCommand_AddTable(BSUBWAY_COMM_MEMBERS, sBSubwayCommCommands, BSUBWAY_COMM_MAX, bsw);
+    NetCommand_AddTable(BATTLE_SUBWAY_COMM_MEMBERS, sBSubwayCommCommands, BATTLE_SUBWAY_COMM_MAX, bsw);
 }
 
 void BSubwayComm_RemoveCommands(BSubwayScrWork *bsw) {
-    NetCommand_RemoveTable(BSUBWAY_COMM_MEMBERS);
+    NetCommand_RemoveTable(BATTLE_SUBWAY_COMM_MEMBERS);
 }
 
 void BSubwayComm_SendTiming(u8 timing) {
@@ -132,14 +132,14 @@ BOOL BSubwayComm_IsTimingRecv(u8 timing) {
 
 static void BSubwayComm_SetMembersData(BSubwayScrWork *bsw, GameData *gameData) {
     PlayerInfo *info = GetGameDataPlayerInfo(gameData);
-    PokeParty *party = BsubwayScr_GetParty(bsw);
+    PokeParty *party = BattleSubwayScript_GetParty(bsw);
     int i;
 
     bsw->sendBuf[0] = getTrainerGender(info);
     for (i = 0; i < 2; i++) {
         bsw->sendBuf[1 + i] = PokeParty_GetParam(PokeParty_GetPkm(party, bsw->memberSlots[i]), PKM_PARAM_SPECIES, NULL);
     }
-    bsw->sendBuf[3] = BsubwayScr_GetStageNo(BsubwayScr_GetWinCount(bsw));
+    bsw->sendBuf[3] = BattleSubwayScript_GetStageNumber(BsubwayScr_GetWinCount(bsw));
 }
 
 static void BSubwayComm_SetTrainersData(BSubwayScrWork *bsw) {
@@ -172,39 +172,39 @@ void BSubwayComm_SetSendData(BSubwayScrWork *bsw, u16 mode, u16 value) {
 
     switch (mode) {
     case 0:
-        bsw->sendCommand = BSUBWAY_COMM_MEMBERS;
+        bsw->sendCommand = BATTLE_SUBWAY_COMM_MEMBERS;
         BSubwayComm_SetMembersData(bsw, gameData);
         break;
     case 1:
-        bsw->sendCommand = BSUBWAY_COMM_TRAINERS;
+        bsw->sendCommand = BATTLE_SUBWAY_COMM_TRAINERS;
         BSubwayComm_SetTrainersData(bsw);
         break;
     case 2:
-        bsw->sendCommand = BSUBWAY_COMM_RETIRE;
+        bsw->sendCommand = BATTLE_SUBWAY_COMM_RETIRE;
         BSubwayComm_SetRetireData(bsw, value);
         break;
     case 3:
-        bsw->sendCommand = BSUBWAY_COMM_PLAYER_INFO;
+        bsw->sendCommand = BATTLE_SUBWAY_COMM_PLAYER_INFO;
         PlayerInfo_Copy(GetGameDataPlayerInfo(gameData), (PlayerInfo *)bsw->sendBuf);
         break;
     case 4:
-        bsw->sendCommand = BSUBWAY_COMM_PLAY_MODE;
+        bsw->sendCommand = BATTLE_SUBWAY_COMM_PLAY_MODE;
         BSubwayComm_SetPlayModeData(bsw);
         break;
     case 5:
-        bsw->sendCommand = BSUBWAY_COMM_5;
+        bsw->sendCommand = BATTLE_SUBWAY_COMM_5;
         BSubwayComm_SetCommand5Data(bsw, value);
         break;
     case 6:
-        bsw->sendCommand = BSUBWAY_COMM_6;
+        bsw->sendCommand = BATTLE_SUBWAY_COMM_6;
         BSubwayComm_SetCommand6Data(bsw, value);
         break;
     case 7:
-        bsw->sendCommand = BSUBWAY_COMM_7;
+        bsw->sendCommand = BATTLE_SUBWAY_COMM_7;
         BSubwayComm_SetCommand7Data(bsw, value);
         break;
     default:
-        bsw->sendCommand = BSUBWAY_COMM_MAX;
+        bsw->sendCommand = BATTLE_SUBWAY_COMM_MAX;
         break;
     }
 }
@@ -216,7 +216,7 @@ BOOL BSubwayComm_Send(BSubwayScrWork *bsw) {
         return TRUE;
     }
     command = bsw->sendCommand;
-    if (command >= BSUBWAY_COMM_MAX) {
+    if (command >= BATTLE_SUBWAY_COMM_MAX) {
         return TRUE;
     }
     if (GFL_NetSendCommand(NetHandle_GetOwn(), command, sizeof(bsw->sendBuf), bsw->sendBuf) == TRUE) {
@@ -261,7 +261,7 @@ static void BSubwayComm_RecvMembers(int netId, int size, const void *data, void 
     bsw->partnerGender = recv[0];
     bsw->partnerSpecies[0] = recv[1];
     bsw->partnerSpecies[1] = recv[2];
-    bsw->partnerStageNo = recv[3];
+    bsw->partnerStageNumber = recv[3];
     bsw->partnerIndex = bsw->partnerGender + 5;
     if (bsw->memberSpecies[0] == bsw->partnerSpecies[0] || bsw->memberSpecies[0] == bsw->partnerSpecies[1]) {
         result += 1;

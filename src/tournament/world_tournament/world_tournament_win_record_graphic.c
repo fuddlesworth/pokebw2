@@ -20,11 +20,11 @@ typedef struct {
 
 typedef struct {
     CellActorUnit *unit;
-} WinRecordClAct;
+} WinRecordCellActor;
 
 struct WinRecordGraphic {
     WinRecordBG bg;
-    WinRecordClAct clact;
+    WinRecordCellActor clact;
     u32 unused;
     TCB *vblankTask;
 };
@@ -41,15 +41,15 @@ static void WinRecordGraphic_BGInit(WinRecordBG *bg, HeapID heapId);
 static void WinRecordGraphic_BGExit(WinRecordBG *bg);
 static void WinRecordGraphic_BGMain(WinRecordBG *bg);
 static void WinRecordGraphic_BGVBlank(WinRecordBG *bg);
-static void WinRecordGraphic_ClActInit(WinRecordClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void WinRecordGraphic_ClActExit(WinRecordClAct *clact);
-static void WinRecordGraphic_ClActMain(WinRecordClAct *clact);
-static void WinRecordGraphic_ClActVBlank(WinRecordClAct *clact);
-static CellActorUnit *WinRecordGraphic_ClActGetUnit(WinRecordClAct *clact);
+static void WinRecordGraphic_CellActorInit(WinRecordCellActor *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void WinRecordGraphic_CellActorExit(WinRecordCellActor *clact);
+static void WinRecordGraphic_CellActorMain(WinRecordCellActor *clact);
+static void WinRecordGraphic_CellActorVBlank(WinRecordCellActor *clact);
+static CellActorUnit *WinRecordGraphic_CellActorGetUnit(WinRecordCellActor *clact);
 
 static const BGSysLCDConfig sWinRecordLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
-static const ClActSysSetup sWinRecordClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
+static const ClActSysSetup sWinRecordCellActorSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
 
 static const BGSysVRAMConfig sWinRecordVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,        GX_VRAM_SUB_BGEXTPLTT_NONE,
@@ -116,14 +116,14 @@ WinRecordGraphic *WinRecordGraphic_Create(u32 layout, HeapID heapId) {
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     WinRecordGraphic_BGInit(&graphic->bg, heapId);
-    WinRecordGraphic_ClActInit(&graphic->clact, &sWinRecordVRAMConfig, heapId);
+    WinRecordGraphic_CellActorInit(&graphic->clact, &sWinRecordVRAMConfig, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(WinRecordGraphic_VBlank, graphic, 0);
     return graphic;
 }
 
 void WinRecordGraphic_Delete(WinRecordGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
-    WinRecordGraphic_ClActExit(&graphic->clact);
+    WinRecordGraphic_CellActorExit(&graphic->clact);
     WinRecordGraphic_BGExit(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -135,7 +135,7 @@ void WinRecordGraphic_Delete(WinRecordGraphic *graphic) {
 }
 
 void WinRecordGraphic_Main(WinRecordGraphic *graphic) {
-    WinRecordGraphic_ClActMain(&graphic->clact);
+    WinRecordGraphic_CellActorMain(&graphic->clact);
     WinRecordGraphic_BGMain(&graphic->bg);
 }
 
@@ -145,15 +145,15 @@ void WinRecordGraphic_Begin3D(WinRecordGraphic *graphic) {
 void WinRecordGraphic_End3D(WinRecordGraphic *graphic) {
 }
 
-CellActorUnit *WinRecordGraphic_GetClActUnit(WinRecordGraphic *graphic) {
-    return WinRecordGraphic_ClActGetUnit(&graphic->clact);
+CellActorUnit *WinRecordGraphic_GetCellActorUnit(WinRecordGraphic *graphic) {
+    return WinRecordGraphic_CellActorGetUnit(&graphic->clact);
 }
 
 static void WinRecordGraphic_VBlank(TCB *tcb, void *data) {
     WinRecordGraphic *graphic = data;
 
     WinRecordGraphic_BGVBlank(&graphic->bg);
-    WinRecordGraphic_ClActVBlank(&graphic->clact);
+    WinRecordGraphic_CellActorVBlank(&graphic->clact);
 }
 
 static void WinRecordGraphic_BGInit(WinRecordBG *bg, HeapID heapId) {
@@ -188,29 +188,30 @@ static void WinRecordGraphic_BGVBlank(WinRecordBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void WinRecordGraphic_ClActInit(WinRecordClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(WinRecordClAct));
-    ClActSys_Create(&sWinRecordClActSetup, vramConfig, heapId);
+static void WinRecordGraphic_CellActorInit(WinRecordCellActor *clact, const BGSysVRAMConfig *vramConfig,
+                                           HeapID heapId) {
+    MI_CpuFill8(clact, 0, sizeof(WinRecordCellActor));
+    ClActSys_Create(&sWinRecordCellActorSetup, vramConfig, heapId);
     clact->unit = ClActUnit_Create(128, 0, heapId);
     ClActUnit_UseSystemRenderer(clact->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void WinRecordGraphic_ClActExit(WinRecordClAct *clact) {
+static void WinRecordGraphic_CellActorExit(WinRecordCellActor *clact) {
     ClActUnit_Delete(clact->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(WinRecordClAct));
+    MI_CpuFill8(clact, 0, sizeof(WinRecordCellActor));
 }
 
-static void WinRecordGraphic_ClActMain(WinRecordClAct *clact) {
+static void WinRecordGraphic_CellActorMain(WinRecordCellActor *clact) {
     ClActSys_Draw();
 }
 
-static void WinRecordGraphic_ClActVBlank(WinRecordClAct *clact) {
+static void WinRecordGraphic_CellActorVBlank(WinRecordCellActor *clact) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *WinRecordGraphic_ClActGetUnit(WinRecordClAct *clact) {
+static CellActorUnit *WinRecordGraphic_CellActorGetUnit(WinRecordCellActor *clact) {
     return clact->unit;
 }

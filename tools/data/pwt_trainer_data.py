@@ -5,7 +5,7 @@ writes it from the ROM once, and pack builds the archive from it, which the buil
     pwt_trainer_data.py dump extract/b2_us/files res/trainers/facilities/pwt_trainers.json
     pwt_trainer_data.py pack res/trainers/facilities/pwt_trainers.json ARCHIVE
 
-The archive's one file is a WbtTrainer (field/wbt.h) for each Trainer, which WbtTrainers_Load reads: the tournaments
+The archive's one file is a WorldTournamentTrainer (field/wbt.h) for each Trainer, which WbtTrainers_Load reads: the tournaments
 the Trainer enters, the type the Type Expert Tournament picks them for, their trainer class and the music of their
 battle, by constants, and the values that wbt_makematch.c passes to the Trainer's entrant.
 
@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.data.datajson import DataError, label, load, load_schema, name, value, write  # noqa: E402
 from tools.data.narc import read_narc, write_narc  # noqa: E402
 
-TRAINER = struct.Struct("<BBHBBBBBBHHH")  # WbtTrainer
+TRAINER = struct.Struct("<BBHBBBBBBHHH")  # WorldTournamentTrainer
 TOURNAMENT_BITS = [11, 4, 10, 12, 14, 13, 15]  # inTournament11 to inTournament15, from bit 0
 
 

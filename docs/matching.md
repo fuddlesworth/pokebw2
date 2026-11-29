@@ -632,7 +632,7 @@ Same instructions, registers swapped.
   constant locals, inline helpers and loops did not reproduce it.
 - A register argument or a loop counter that takes its 0 from another variable's stack slot
   (`ldr r1, [sp, #0x20]` for `MI_CpuFill8`'s 0, and for `i = 0`) where the original has `movs r1, #0`: an earlier
-  statement nested a call in another call's arguments. `WbtDownloadNetBG_Load` wrote
+  statement nested a call in another call's arguments. `WorldTournamentDownloadNetNetBG_Load` wrote
   `GFL_G2DIOLoadNSCRSync(arc, 6, 4, 0, (u16)GFL_BGSysLoadArcNCGRDynamic(...), 0, FALSE, heapId);` three times; with
   the inner call's result in a local first (`chars = GFL_BGSysLoadArcNCGRDynamic(...);` then the call with
   `(u16)chars`) the zeros stored for the stack arguments still come from the hoisted `count = 0` slot, as in the
@@ -686,9 +686,9 @@ Same instructions, registers swapped.
   `requesters[count++] = i;` and `requests += chosen << 16;` as its own statement before the call were each needed.
 - A struct field that is a pointer to `const` explains several users at once: loop bounds read through it are loaded
   again on each pass, and a `u64` copied through it is `ldr, ldr, str, str`. The World Tournament's
-  `WbtMakeMatch.param` as `const WbtMatchParam *` matched `WbtMakeMatch_Create`, `CountCandidates` and
+  `WorldTournamentMakeMatch.param` as `const WorldTournamentMatchParam *` matched `WorldTournamentMakeMatch_Create`, `CountCandidates` and
   `FindCandidate`. A callee's parameter type can also reorder its caller's stack-argument stores while the callee's
-  own code is the same either way (`WbtEntrant_SetTableForDownloaded`'s `u8 index` matched `WbtMakeMatch_SetEntrants`):
+  own code is the same either way (`WorldTournamentEntrant_SetTableForDownloaded`'s `u8 index` matched `WorldTournamentMakeMatch_SetEntrants`):
   sweep callee types when only the argument order differs.
 - A `const` by-value parameter stays in a register although its address is passed on: the musical stage's
   `StagePokemon_SetShowFlag` has `const BOOL show` in its definition. In the same overlay `a = x; a += y;` fixed a load
@@ -1116,10 +1116,10 @@ Same code, other `sp` offsets or frame size.
   `FieldExpObj_GetAnimFrame` taking `u16 anm`, like the other callee, where its old prototype took a `u32`; a `(u16)`
   cast at the call does not do it. When such a local's slot is off, check the callees' prototypes first.
 - A spilled local's width for the rule below can come from its callee's return: `tournament/world_tournament/world_tournament_list.c`'s
-  `WbtList_PrintMessage` stores its first name call's last stack argument before the name's address, as the
-  original does, only with `s16 first` set from `WbtList_GetMatchValue` returning `s16` (and its `value` local
+  `WorldTournamentList_PrintMessage` stores its first name call's last stack argument before the name's address, as the
+  original does, only with `s16 first` set from `WorldTournamentList_GetMatchValue` returning `s16` (and its `value` local
   `s16`). An `s16` local from an `s32` return, or any other pairing, swaps the two. The callee's other callers
-  bound the width: `WbtList_UpdateMessage`'s `u16 message = WbtList_GetMatchValue(...)` keeps its narrowing
+  bound the width: `WorldTournamentList_UpdateMessage`'s `u16 message = WorldTournamentList_GetMatchValue(...)` keeps its narrowing
   only with a signed or wider return. `battle/battle_main.c`'s `BtlMain_CommCreateDouble` reloads its spilled bag mode, from
   `func_ov167_0219a004` and passed on to four calls, after the calls' stack argument stores and after the store of
   the new client to `mainModule->clients[clientId]`, only with the callee returning `u8` into a `u8` local, the type
@@ -2636,7 +2636,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   first call's store moved above the buffer's load (the reverse case under "Loads through a pointer are not moved").
 - A shifted index that the original computes again after a loop, where ours reuses the loop's, is the same index in
   another type: MWCC shares `palette << 5` only between uses of one type. The World Tournament list's
-  `WbtList_SetPaletteGray` runs its gray loop in a `static inline` taking `u32 palette` while the function has
+  `WorldTournamentList_SetPaletteGray` runs its gray loop in a `static inline` taking `u32 palette` while the function has
   `s32 palette`, so the tail computes the offset again with `palette` in `r7` and `work` spilled (75 bytes off
   without it). `work->grayPalettes[(u32)palette]` in the tail shows the same thing.
 - A `MI_CpuFill8(p, 0, size)` whose size is computed before the zero is loaded was `GFL_STD_MemClear(p, size)`.
@@ -3570,14 +3570,14 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   of 5 also do. The bag's `ItemMenuDisp_IsFieldMoveTM` has 15 and 19 in one group, which requires that precision.
 - A jump-table entry (or `beq`) that lands on a lone `b` to another case's code is a case whose body was written
   out again, not a fall-through. MWCC merges the identical body into the earlier case but keeps a one-instruction
-  stub for the later one. `WbtDownloadMessage_Print` has `case 0` at a `b` placed after the shared print block: it
+  stub for the later one. `WorldTournamentDownloadNetMessage_Print` has `case 0` at a `b` placed after the shared print block: it
   matches as
 
   ```c
-  case WBT_DOWNLOAD_MSG_PRINT_WAIT:
+  case WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_PRINT_WAIT:
       p_wk->waitIcon = WaitIcon_Create(...);
       PrintWindow_Print(...); p_wk->state = ...; break;
-  case WBT_DOWNLOAD_MSG_PRINT:
+  case WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_PRINT:
       PrintWindow_Print(...); p_wk->state = ...; break;
   ```
 
@@ -3603,7 +3603,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   four empty labels between 1 and 20 beside its four handled cases there (8 in a span of 20); with every unhandled
   state listed the table took in 34, and with none there was no table.
 - A three-case `switch` is not range-folded where the `||` chain over the same values is, which frees a register:
-  the tournament download's `TDownload_SelectTouch` and `TDownload_SavedTouch` test their touched button with
+  the tournament download's `WorldTournamentDownload_SelectTouch` and `WorldTournamentDownload_SavedTouch` test their touched button with
   `switch (touched) { case 3: case 4: case 5: }`. A constant stored to a spilled local as the last statement of a
   block is emitted at the top of the block, in the register of a later call argument of the same value
   (`movs r2, #1; str r2, [sp]` for `result = TRUE;` at the end of the block), and a spilled local's zero store lands

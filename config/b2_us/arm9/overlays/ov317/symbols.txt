@@ -13,12 +13,12 @@ SubwayMapBG_Init kind:function(thumb,size=0x60) addr:0x0219d33c
 SubwayMapBG_Free kind:function(thumb,size=0x38) addr:0x0219d39c
 SubwayMapBG_Update kind:function(thumb,size=0x2) addr:0x0219d3d4
 SubwayMapBG_VBlank kind:function(thumb,size=0x8) addr:0x0219d3d8
-SubwayMapClAct_Init kind:function(thumb,size=0x40) addr:0x0219d3e0
-SubwayMapClAct_Free kind:function(thumb,size=0x1a) addr:0x0219d420
-SubwayMapClAct_Update kind:function(thumb,size=0x8) addr:0x0219d43c
-SubwayMapClAct_VBlank kind:function(thumb,size=0x8) addr:0x0219d444
-SubwayMapG3dSys_Init kind:function(thumb,size=0x6c) addr:0x0219d44c
-SubwayMapG3dSys_Free kind:function(thumb,size=0xe) addr:0x0219d4b8
+SubwayMapCellActor_Init kind:function(thumb,size=0x40) addr:0x0219d3e0
+SubwayMapCellActor_Free kind:function(thumb,size=0x1a) addr:0x0219d420
+SubwayMapCellActor_Update kind:function(thumb,size=0x8) addr:0x0219d43c
+SubwayMapCellActor_VBlank kind:function(thumb,size=0x8) addr:0x0219d444
+SubwayMapG3dSystem_Init kind:function(thumb,size=0x6c) addr:0x0219d44c
+SubwayMapG3dSystem_Free kind:function(thumb,size=0xe) addr:0x0219d4b8
 SUBWAY_MAP_PROC_FUNCTIONS kind:data(any) addr:0x0219d4c8 ambiguous
 sSubBGSetups kind:data(any) addr:0x0219d4d4
 data_ov317_0219d4f5 kind:data(any) addr:0x0219d4f5 ambiguous
@@ -26,7 +26,7 @@ sSubwayMapCameraUpVector kind:data(any) addr:0x0219d500
 sSubwayMapCameraPosition kind:data(any) addr:0x0219d50c
 sSubwayMapCameraTarget kind:data(any) addr:0x0219d518
 sSubwayMapLCDConfig kind:data(any) addr:0x0219d524
-sSubwayMapClActSetup kind:data(any) addr:0x0219d534
+sSubwayMapCellActorSetup kind:data(any) addr:0x0219d534
 sSubwayMapLights kind:data(any) addr:0x0219d550
 sSubwayMapVRAMConfig kind:data(any) addr:0x0219d570
 sSubwayMapBGSetups kind:data(any) addr:0x0219d5a0

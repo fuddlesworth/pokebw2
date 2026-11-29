@@ -16,7 +16,7 @@
 // bsubway_scr.c and overlay 12 keep it, and script plugin 1 (overlay 50) drives it
 
 // A Pokémon of a Battle Subway Trainer, which genSubwayBtlInstitutePoke makes a party Pokémon of. The fields are
-// the PokeParty fields BsubwayScr_PackBattleMon copies into it
+// the PokeParty fields BattleSubwayScript_PackBattleMon copies into it
 struct BSubwayPokemon {
     u16 species : 11;
     u16 form : 5;
@@ -73,19 +73,19 @@ struct BSubwayTrainer {
 
 // The commands the multi-battle partners send each other, from GFL net command 0x2c00
 enum {
-    BSUBWAY_COMM_MEMBERS = 0x2c00,
-    BSUBWAY_COMM_TRAINERS,
-    BSUBWAY_COMM_RETIRE,
-    BSUBWAY_COMM_PLAYER_INFO,
-    BSUBWAY_COMM_PLAY_MODE,
-    BSUBWAY_COMM_5,
-    BSUBWAY_COMM_6,
-    BSUBWAY_COMM_7,
-    BSUBWAY_COMM_MAX,
+    BATTLE_SUBWAY_COMM_MEMBERS = 0x2c00,
+    BATTLE_SUBWAY_COMM_TRAINERS,
+    BATTLE_SUBWAY_COMM_RETIRE,
+    BATTLE_SUBWAY_COMM_PLAYER_INFO,
+    BATTLE_SUBWAY_COMM_PLAY_MODE,
+    BATTLE_SUBWAY_COMM_5,
+    BATTLE_SUBWAY_COMM_6,
+    BATTLE_SUBWAY_COMM_7,
+    BATTLE_SUBWAY_COMM_MAX,
 };
 
 // The size of a command's data, in u16s
-#define BSUBWAY_COMM_BUF_LEN 35
+#define BATTLE_SUBWAY_COMM_BUF_LEN 35
 
 // The beacon of a Battle Subway multi battle
 typedef struct {
@@ -129,7 +129,7 @@ struct BSubwayScrWork {
     u16 sendCommand;
     u8 padding14[4];
     // The wireless partner's stage number, the least the trainers are drawn at
-    u16 partnerStageNo;
+    u16 partnerStageNumber;
     u16 partnerSpecies[2];
     // The party slots and species and items of the members entered
     u8 memberSlots[4];
@@ -154,8 +154,8 @@ struct BSubwayScrWork {
     u8 partnerRentalItems[4];
     // The data of the command to send, and of the one received. Some commands write a PlayerInfo or a u32 over it,
     // which the array's 2-byte alignment and odd length rule out as a union member
-    u16 sendBuf[BSUBWAY_COMM_BUF_LEN];
-    u16 recvBuf[BSUBWAY_COMM_BUF_LEN];
+    u16 sendBuf[BATTLE_SUBWAY_COMM_BUF_LEN];
+    u16 recvBuf[BATTLE_SUBWAY_COMM_BUF_LEN];
     BSubwayBeacon beacon;
     // The menu that gathers the partner of a multi train over the wireless network
     CommEntryMenu *entryMenu;
@@ -232,28 +232,28 @@ void BsubwayScr_CreateRoundTrainers(BSubwayScrWork *bsw);
 u32 BsubwayScr_GetTrainerObjCode(BSubwayScrWork *bsw, u16 index);
 u16 BsubwayScr_UpdateStageRank(BSubwayScoreData *score, GameSystem *gsys, u32 op);
 void BsubwayScr_LoadPartyCopy(BSubwayScrWork *bsw);
-PokeParty *BsubwayScr_GetParty(BSubwayScrWork *bsw);
-BOOL BsubwayScr_IsTrainerNoUsed(const u16 *list, u16 value, u16 count);
-u16 BsubwayScr_GetStageNo(s32 value);
+PokeParty *BattleSubwayScript_GetParty(BSubwayScrWork *bsw);
+BOOL BattleSubwayScript_IsTrainerNoUsed(const u16 *list, u16 value, u16 count);
+u16 BattleSubwayScript_GetStageNumber(s32 value);
 u16 BsubwayScr_GetWinCount(BSubwayScrWork *bsw);
 void BsubwayScr_IncWinCount(BSubwayScrWork *bsw);
-void BsubwayScr_SetWinCount(BSubwayScrWork *bsw, u32 score);
-void BsubwayScr_SaveRecordParty(BSubwayScrWork *bsw, SaveControl *save, u32 a2, u32 winCount);
-void BsubwayScr_SaveMemberParty(BSubwayScrWork *bsw, SaveControl *save, u32 value);
+void BattleSubwayScript_SetWinCount(BSubwayScrWork *bsw, u32 score);
+void BattleSubwayScript_SaveRecordParty(BSubwayScrWork *bsw, SaveControl *save, u32 a2, u32 winCount);
+void BattleSubwayScript_SaveMemberParty(BSubwayScrWork *bsw, SaveControl *save, u32 value);
 void BsubwayScr_ClearWinCount(BSubwayScrWork *bsw);
-void BsubwayScr_SetWinCountFromRound(BSubwayScrWork *bsw, u32 count, u32 extra);
+void BattleSubwayScript_SetWinCountFromRound(BSubwayScrWork *bsw, u32 count, u32 extra);
 u16 BsubwayScr_GetMemberNum(u16 mode);
 void BsubwayScr_CreatePartners(BSubwayScrWork *bsw, u8 variant);
 void BsubwayScr_DrawTrainerNos(BSubwayScrWork *bsw);
-void BsubwayScr_PackBattleMon(BSubwayPokemon *dest, PartyPkm *pkm);
+void BattleSubwayScript_PackBattleMon(BSubwayPokemon *dest, PartyPkm *pkm);
 void *BsubwayScr_GetNameInputEncounterWork(BSubwayScrWork *bsw);
 BtlSetup *BsubwayScr_CreateBtlSetup(BSubwayScrWork *bsw, GameSystem *gsys);
-BOOL BsubwayScr_CreateTrainer(BSubwayScrWork *bsw, BSubwayTrainer *trainer, u16 trainerId, u32 count,
-                              const u16 *species, const u16 *items, BSubwayTeamConfig *config, HeapID heapId);
-u16 BsubwayScr_DrawTrainerNo(BSubwayScrWork *bsw, u16 level, u8 index, u32 mode, u8 side);
-u8 BsubwayScr_GetMonIv(u32 value);
-void BsubwayScr_CreatePartnerMons(BSubwayScrWork *bsw, BSubwayTrainer *trainer, u16 trainerId, u32 count,
-                                  const BSubwayTeamConfig *config, HeapID heapId);
+BOOL BattleSubwayScript_CreateTrainer(BSubwayScrWork *bsw, BSubwayTrainer *trainer, u16 trainerId, u32 count,
+                                      const u16 *species, const u16 *items, BSubwayTeamConfig *config, HeapID heapId);
+u16 BattleSubwayScreen_DrawTrainerNumber(BSubwayScrWork *bsw, u16 level, u8 index, u32 mode, u8 side);
+u8 BattleSubwayScript_GetMonIv(u32 value);
+void BattleSubwayScript_CreatePartnerMons(BSubwayScrWork *bsw, BSubwayTrainer *trainer, u16 trainerId, u32 count,
+                                          const BSubwayTeamConfig *config, HeapID heapId);
 // Function name from swan
 u16 randFFFFFFFFdivFFFF(BSubwayScrWork *bsw);
 

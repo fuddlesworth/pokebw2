@@ -9,12 +9,12 @@
 // "wbt_subscreen.c". Overlay 36's field subscreen table calls these
 #define OVERLAY_WBT_SUBSCREEN OVERLAY_ID(81)
 
-typedef struct WbtSubscreen WbtSubscreen;
+typedef struct WorldTournamentSubscreen WorldTournamentSubscreen;
 
 // The first two arguments are unused
-WbtSubscreen *WbtSubscreen_Create(CGearSettings *saveData, FieldSubscreen *subscreen, GameSystem *gsys);
-void WbtSubscreen_Update(WbtSubscreen *work);
-void WbtSubscreen_Draw(WbtSubscreen *work);
-void WbtSubscreen_Free(WbtSubscreen *work);
+WorldTournamentSubscreen *WbtSubscreen_Create(CGearSettings *saveData, FieldSubscreen *subscreen, GameSystem *gsys);
+void WbtSubscreen_Update(WorldTournamentSubscreen *work);
+void WbtSubscreen_Draw(WorldTournamentSubscreen *work);
+void WbtSubscreen_Free(WorldTournamentSubscreen *work);
 
 #endif // POKEBW2_TOURNAMENT_WORLD_TOURNAMENT_WORLD_TOURNAMENT_SUBSCREEN_H

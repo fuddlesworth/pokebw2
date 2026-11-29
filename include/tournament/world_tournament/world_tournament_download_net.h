@@ -7,13 +7,13 @@
 #include "struct_decls.h"
 
 // Downloads battle tournaments over Wi-Fi
-#define OVERLAY_WBT_DOWNLOAD OVERLAY_ID(327)
+#define OVERLAY_WORLD_TOURNAMENT_DOWNLOAD_NET OVERLAY_ID(327)
 
 typedef struct {
     GameSystem *gsys;
     GameData *gameData;
-} WbtDownloadParam;
+} WorldTournamentDownloadNetParam;
 
-extern const GameProcFunctions WBT_DOWNLOAD_PROC_FUNCTIONS;
+extern const GameProcFunctions WORLD_TOURNAMENT_DOWNLOAD_NET_PROC_FUNCTIONS;
 
 #endif // POKEBW2_TOURNAMENT_WORLD_TOURNAMENT_WORLD_TOURNAMENT_DOWNLOAD_NET_H

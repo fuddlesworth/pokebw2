@@ -4738,8 +4738,8 @@ overlays/ov320 0x0219e2a4 reloc_addend 2
 overlays/ov320 0x0219e2a8 reloc_addend 3
 overlays/ov320 0x0219e2ac reloc_addend 1
 overlays/ov320 0x0219e374 reloc_addend 2
-overlays/ov320 0x0219edb4 add_data sWbtListTitleX
-overlays/ov320 0x0219edb8 add_data sWbtListColumnX
+overlays/ov320 0x0219edb4 add_data sWorldTournamentListTitleX
+overlays/ov320 0x0219edb8 add_data sWorldTournamentListColumnX
 overlays/ov320 0x0219edc1 remove_symbol
 overlays/ov320 0x0219edc2 remove_symbol
 overlays/ov320 0x0219edc3 remove_symbol

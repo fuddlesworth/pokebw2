@@ -961,7 +961,7 @@ its sets at random, and the facility sets the level and IVs. The sets are a pool
 they are files of their own that trainers name.
 
 The tournament's own table of its Trainers is `res/trainers/facilities/pwt_trainers.json` (`a/2/4/7`,
-`ARCID_WBT_TOOL`, `WbtTrainer` in `tournament/world_tournament/world_tournament.h`), which `WbtTrainers_Load` reads: for each, the tournaments it takes
+`ARCID_WBT_TOOL`, `WorldTournamentTrainer` in `tournament/world_tournament/world_tournament.h`), which `WbtTrainers_Load` reads: for each, the tournaments it takes
 part in, the type the Type Expert Tournament picks it for, its trainer class and the music of its battle and its win,
 by their constants, and the values that `tournament/world_tournament/world_tournament_make_match.c` gives its entrant. `tools/data/pwt_trainer_data.py` packs
 it, the same in both versions, and `pwt_trainers.schema.json` describes the fields.

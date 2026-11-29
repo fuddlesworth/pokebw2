@@ -71,7 +71,7 @@ GameEventReturnCode EventWifiBSubway_Callback(GameEvent *event, u32 *state, void
         (*state)++;
         break;
     case STEP_START_PROC:
-        GSYS_QueueProc(gsys, OVERLAY_WIFI_BSUBWAY, &WIFI_BSUBWAY_PROC_FUNCTIONS, wk);
+        GSYS_QueueProc(gsys, OVERLAY_WIFI_BATTLE_SUBWAY, &WIFI_BATTLE_SUBWAY_PROC_FUNCTIONS, wk);
         (*state)++;
         break;
     case STEP_WAIT_PROC:

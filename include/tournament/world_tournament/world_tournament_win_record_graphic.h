@@ -16,6 +16,6 @@ void WinRecordGraphic_Main(WinRecordGraphic *graphic);
 // Begin and end the frame's 3D, which the win record doesn't draw
 void WinRecordGraphic_Begin3D(WinRecordGraphic *graphic);
 void WinRecordGraphic_End3D(WinRecordGraphic *graphic);
-CellActorUnit *WinRecordGraphic_GetClActUnit(WinRecordGraphic *graphic);
+CellActorUnit *WinRecordGraphic_GetCellActorUnit(WinRecordGraphic *graphic);
 
 #endif // POKEBW2_TOURNAMENT_WORLD_TOURNAMENT_WORLD_TOURNAMENT_WIN_RECORD_GRAPHIC_H

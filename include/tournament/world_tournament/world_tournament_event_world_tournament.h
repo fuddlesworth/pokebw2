@@ -9,8 +9,8 @@
 
 // Picks the Pokémon to enter the tournament with on the party screen, for the WbtSystem
 GameEvent *EventWbtPokeSelect_Create(GameSystem *gsys, void *args);
-// Shows the tournament's Trainers from a WbtSetup on overlay 320's screen, then frees it
-GameEvent *EventWbtList_Create(GameSystem *gsys, void *args);
+// Shows the tournament's Trainers from a WorldTournamentSetup on overlay 320's screen, then frees it
+GameEvent *EventWorldTournamentList_Create(GameSystem *gsys, void *args);
 // The battle of the WbtSystem's current round
 GameEvent *EventWbtBattle_Create(GameSystem *gsys, void *args);
 // Runs overlay 326's records screen with a WbtOv326Param, then frees it

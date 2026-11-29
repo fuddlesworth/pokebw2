@@ -42,58 +42,58 @@
 // string, from GFL_HeapAllocate's call. Function names are ours
 
 // The tournaments in the file, and the size of the file
-#define WBT_DOWNLOAD_TOURNAMENT_COUNT 12
-#define WBT_DOWNLOAD_FILE_SIZE 0xd8f4
-#define WBT_DOWNLOAD_BUFFER_SIZE 0xe000
+#define WORLD_TOURNAMENT_DOWNLOAD_NET_TOURNAMENT_COUNT 12
+#define WORLD_TOURNAMENT_DOWNLOAD_NET_FILE_SIZE 0xd8f4
+#define WORLD_TOURNAMENT_DOWNLOAD_NET_BUFFER_SIZE 0xe000
 
 // Selects the frame characters loaded for main BG 1 or BG 2.
 enum {
-    WBT_DOWNLOAD_FRAME_BG1 = 0,
-    WBT_DOWNLOAD_FRAME_BG2 = 1,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_FRAME_BG1 = 0,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_FRAME_BG2 = 1,
 };
 
 // The messages of text bank 404
-#define WBT_DOWNLOAD_MSG_CONNECTING 0xd
-#define WBT_DOWNLOAD_MSG_RECEIVED 0x16
-#define WBT_DOWNLOAD_MSG_INVALID 0x24
-#define WBT_DOWNLOAD_MSG_TIMEOUT 0x26
-#define WBT_DOWNLOAD_MSG_NO_FILE 0x25
+#define WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_CONNECTING 0xd
+#define WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_RECEIVED 0x16
+#define WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_INVALID 0x24
+#define WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_TIMEOUT 0x26
+#define WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_NO_FILE 0x25
 
-// How WbtDownloadMessage_Print prints a message
+// How WorldTournamentDownloadNetMessage_Print prints a message
 enum {
     // At once, through the print queue
-    WBT_DOWNLOAD_MSG_PRINT,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_PRINT,
     // A character at a time, with a key cursor that A and B and the touch screen continue
-    WBT_DOWNLOAD_MSG_STREAM,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STREAM,
     // At once, with the wait icon over the window
-    WBT_DOWNLOAD_MSG_PRINT_WAIT,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_PRINT_WAIT,
     // The same stream, that can't be sped up
-    WBT_DOWNLOAD_MSG_STREAM_NO_SKIP,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STREAM_NO_SKIP,
 };
 
 // Where a message goes in its window
 enum {
-    WBT_DOWNLOAD_ALIGN_ORIGIN,
-    WBT_DOWNLOAD_ALIGN_CENTER,
-    WBT_DOWNLOAD_ALIGN_CENTER_Y,
-    WBT_DOWNLOAD_ALIGN_RIGHT,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_ALIGN_ORIGIN,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_ALIGN_CENTER,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_ALIGN_CENTER_Y,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_ALIGN_RIGHT,
 };
 
 // The states of a message
 enum {
     // Printed through the queue
-    WBT_DOWNLOAD_MSG_STATE_QUEUE,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_QUEUE,
     // Printing as a stream
-    WBT_DOWNLOAD_MSG_STATE_STREAM,
-    WBT_DOWNLOAD_MSG_STATE_2,
-    WBT_DOWNLOAD_MSG_STATE_3,
-    WBT_DOWNLOAD_MSG_STATE_IDLE,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_STREAM,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_2,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_3,
+    WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_IDLE,
 };
 
 typedef struct {
     int x;
     int y;
-} WbtDownloadMessagePos;
+} WorldTournamentDownloadNetMessagePosition;
 
 // A window that shows the messages
 typedef struct {
@@ -115,141 +115,154 @@ typedef struct {
     u16 frameDrawn;
     KeyCursor *p_keycursor;
     AppPrintsysCommon printsys;
-    WbtDownloadMessagePos origin;
+    WorldTournamentDownloadNetMessagePosition origin;
     u32 align;
-} WbtDownloadMessage;
+} WorldTournamentDownloadNetMessage;
 
-typedef struct WbtDownloadStack WbtDownloadStack;
+typedef struct WorldTournamentDownloadNetStack WorldTournamentDownloadNetStack;
 
 // A step of the stack, which gets the stack, its state and the user data
-typedef void (*WbtDownloadStackFunc)(WbtDownloadStack *stack, u32 *state, void *userData);
+typedef void (*WorldTournamentDownloadNetStackFunction)(WorldTournamentDownloadNetStack *stack, u32 *state,
+                                                        void *userData);
 
 typedef struct {
-    WbtDownloadStackFunc func;
+    WorldTournamentDownloadNetStackFunction func;
     u32 state;
     u32 unk8;
-} WbtDownloadStackEntry;
+} WorldTournamentDownloadNetStackEntry;
 
 // The steps that the process runs one at a time: the last one pushed runs, and when it pops itself the one below it
 // goes on
-struct WbtDownloadStack {
+struct WorldTournamentDownloadNetStack {
     void *userData;
     int depth;
     int capacity;
-    WbtDownloadStackEntry entries[1];
+    WorldTournamentDownloadNetStackEntry entries[1];
 };
 
 // What the Dream World account screens' palette cycle, which the background of the download copies, keeps
-#define WBT_DOWNLOAD_PALETTE_COUNT 15
-#define WBT_DOWNLOAD_BLEND_STEPS 4
+#define WORLD_TOURNAMENT_DOWNLOAD_NET_PALETTE_COUNT 15
+#define WORLD_TOURNAMENT_DOWNLOAD_NET_BLEND_STEPS 4
 
 // Palette 1's colors 4 to 10 cycle through blends of 15 palettes, a step every other frame, with a scrolling BG
 typedef struct {
     TCB *task;
     BOOL active;
-    u16 palettes[WBT_DOWNLOAD_PALETTE_COUNT][16];
-    u16 blended[WBT_DOWNLOAD_PALETTE_COUNT * WBT_DOWNLOAD_BLEND_STEPS][16];
+    u16 palettes[WORLD_TOURNAMENT_DOWNLOAD_NET_PALETTE_COUNT][16];
+    u16 blended[WORLD_TOURNAMENT_DOWNLOAD_NET_PALETTE_COUNT * WORLD_TOURNAMENT_DOWNLOAD_NET_BLEND_STEPS][16];
     s16 frame;
     u8 unk96A;
     u8 skip;
     u8 scrollBg;
     u8 unk96D[3];
-} WbtDownloadPaletteCycle;
+} WorldTournamentDownloadNetPaletteCycle;
 
 typedef struct {
-    WbtDownloadPaletteCycle cycle;
+    WorldTournamentDownloadNetPaletteCycle cycle;
     // The characters of the windows' frames on BG 1 and BG 2
     u32 frameChars1;
     u32 frameChars2;
-} WbtDownloadBG;
+} WorldTournamentDownloadNetBG;
 
 typedef struct {
-    WbtDownloadNetParam *param;
-    WbtDownloadStack *stack;
-    WbtDownloadGraphic *graphic;
+    WorldTournamentDownloadNetNetParam *param;
+    WorldTournamentDownloadNetStack *stack;
+    WorldTournamentDownloadNetGraphic *graphic;
     NetCommonDownload *download;
-    WbtDownloadBG bg;
+    WorldTournamentDownloadNetBG bg;
     Font *font;
     PrintQueue *queue;
     MsgData *msgData;
     WordSet *wordSet;
-    WbtDownloadMessage *message;
-} WbtDownloadNetWork;
+    WorldTournamentDownloadNetMessage *message;
+} WorldTournamentDownloadNetNetWork;
 
 typedef struct {
-    WbtDownloadData tournaments[WBT_DOWNLOAD_TOURNAMENT_COUNT];
+    WbtDownloadData tournaments[WORLD_TOURNAMENT_DOWNLOAD_NET_TOURNAMENT_COUNT];
     u32 checksum;
-} WbtDownloadFile;
+} WorldTournamentDownloadNetFile;
 
-static BOOL WbtDownloadNet_Init(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL WbtDownloadNet_Exit(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL WbtDownloadNet_Main(GameProc *proc, u32 *state, void *param, void *work);
-static void WbtDownloadNet_FirstStep(WbtDownloadStack *stack, u32 *state, void *userData);
-static void WbtDownloadNet_DownloadStep(WbtDownloadStack *stack, u32 *state, void *userData);
-static void WbtDownloadNet_FadeInStep(WbtDownloadStack *stack, u32 *state, void *userData);
-static void WbtDownloadNet_FadeOutStep(WbtDownloadStack *stack, u32 *state, void *userData);
-static u32 WbtDownloadNet_SelectFile(DWCNdFileInfo *files, u32 count);
-static WbtDownloadMessage *WbtDownloadMessage_Create(u16 bg, u16 x, u16 y, u16 width, u16 height, u16 palette,
-                                                     Font *font, HeapID heapId);
-static void WbtDownloadMessage_Free(WbtDownloadMessage *p_wk);
-static void WbtDownloadMessage_Update(WbtDownloadMessage *p_wk);
-static void WbtDownloadMessage_PrintMsg(WbtDownloadMessage *p_wk, MsgData *msgData, u32 msgId, u32 mode);
-static void WbtDownloadMessage_SetColor(WbtDownloadMessage *p_wk, u16 color);
-static void WbtDownloadMessage_Print(WbtDownloadMessage *p_wk, u32 mode);
-static u16 WbtDownloadMessage_IsDone(WbtDownloadMessage *p_wk);
-static void WbtDownloadMessage_StopWaitIcon(WbtDownloadMessage *p_wk);
-static void WbtDownloadMessage_DrawFrame(WbtDownloadMessage *p_wk, u16 frameChar, u8 palette);
-static void WbtDownloadMessage_Align(u32 align, const WbtDownloadMessagePos *origin, GFLBitmap *bitmap,
-                                     const StrBuf *stringBuffer, Font *font, WbtDownloadMessagePos *out);
-static WbtDownloadStack *WbtDownloadStack_Create(int capacity, void *userData, WbtDownloadStackFunc func,
-                                                 HeapID heapId);
-static void WbtDownloadStack_Free(WbtDownloadStack *stack);
-static void WbtDownloadStack_Run(WbtDownloadStack *stack);
-static BOOL WbtDownloadStack_IsEmpty(WbtDownloadStack *stack);
-static void WbtDownloadStack_SetFunc(WbtDownloadStack *stack, WbtDownloadStackFunc func);
-static void WbtDownloadStack_Push(WbtDownloadStack *stack, WbtDownloadStackFunc func);
-static void WbtDownloadStack_Pop(WbtDownloadStack *stack);
-static WbtDownloadStackEntry *WbtDownloadStack_GetEntry(WbtDownloadStack *stack, int index);
-static void WbtDownloadNetBG_Create(WbtDownloadBG *bg, HeapID heapId);
-static void WbtDownloadNetBG_Free(WbtDownloadBG *bg);
-static void WbtDownloadNetBG_Update(WbtDownloadBG *bg);
-static void WbtDownloadNetBG_Load(WbtDownloadBG *bg, HeapID heapId);
-static void WbtDownloadNetBG_CyclePalette(TCB *task, void *work);
-static void WbtDownloadNetBG_Unload(WbtDownloadBG *bg);
-static u32 WbtDownloadNetBG_GetFrameChars(WbtDownloadBG *bg, u32 which);
+static BOOL WorldTournamentDownloadNetNet_Init(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL WorldTournamentDownloadNetNet_Exit(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL WorldTournamentDownloadNetNet_Main(GameProc *proc, u32 *state, void *param, void *work);
+static void WorldTournamentDownloadNetNet_FirstStep(WorldTournamentDownloadNetStack *stack, u32 *state, void *userData);
+static void WorldTournamentDownloadNetNet_DownloadStep(WorldTournamentDownloadNetStack *stack, u32 *state,
+                                                       void *userData);
+static void WorldTournamentDownloadNetNet_FadeInStep(WorldTournamentDownloadNetStack *stack, u32 *state,
+                                                     void *userData);
+static void WorldTournamentDownloadNetNet_FadeOutStep(WorldTournamentDownloadNetStack *stack, u32 *state,
+                                                      void *userData);
+static u32 WorldTournamentDownloadNetNet_SelectFile(DWCNdFileInfo *files, u32 count);
+static WorldTournamentDownloadNetMessage *WorldTournamentDownloadNetMessage_Create(u16 bg, u16 x, u16 y, u16 width,
+                                                                                   u16 height, u16 palette, Font *font,
+                                                                                   HeapID heapId);
+static void WorldTournamentDownloadNetMessage_Free(WorldTournamentDownloadNetMessage *p_wk);
+static void WorldTournamentDownloadNetMessage_Update(WorldTournamentDownloadNetMessage *p_wk);
+static void WorldTournamentDownloadNetMessage_PrintMessage(WorldTournamentDownloadNetMessage *p_wk, MsgData *msgData,
+                                                           u32 msgId, u32 mode);
+static void WorldTournamentDownloadNetMessage_SetColor(WorldTournamentDownloadNetMessage *p_wk, u16 color);
+static void WorldTournamentDownloadNetMessage_Print(WorldTournamentDownloadNetMessage *p_wk, u32 mode);
+static u16 WorldTournamentDownloadNetMessage_IsDone(WorldTournamentDownloadNetMessage *p_wk);
+static void WorldTournamentDownloadNetMessage_StopWaitIcon(WorldTournamentDownloadNetMessage *p_wk);
+static void WorldTournamentDownloadNetMessage_DrawFrame(WorldTournamentDownloadNetMessage *p_wk, u16 frameChar,
+                                                        u8 palette);
+static void WorldTournamentDownloadNetMessage_Align(u32 align, const WorldTournamentDownloadNetMessagePosition *origin,
+                                                    GFLBitmap *bitmap, const StrBuf *stringBuffer, Font *font,
+                                                    WorldTournamentDownloadNetMessagePosition *out);
+static WorldTournamentDownloadNetStack *
+WorldTournamentDownloadNetStack_Create(int capacity, void *userData, WorldTournamentDownloadNetStackFunction func,
+                                       HeapID heapId);
+static void WorldTournamentDownloadNetStack_Free(WorldTournamentDownloadNetStack *stack);
+static void WorldTournamentDownloadNetStack_Run(WorldTournamentDownloadNetStack *stack);
+static BOOL WorldTournamentDownloadNetStack_IsEmpty(WorldTournamentDownloadNetStack *stack);
+static void WorldTournamentDownloadNetStack_SetFunction(WorldTournamentDownloadNetStack *stack,
+                                                        WorldTournamentDownloadNetStackFunction func);
+static void WorldTournamentDownloadNetStack_Push(WorldTournamentDownloadNetStack *stack,
+                                                 WorldTournamentDownloadNetStackFunction func);
+static void WorldTournamentDownloadNetStack_Pop(WorldTournamentDownloadNetStack *stack);
+static WorldTournamentDownloadNetStackEntry *
+WorldTournamentDownloadNetStack_GetEntry(WorldTournamentDownloadNetStack *stack, int index);
+static void WorldTournamentDownloadNetNetBG_Create(WorldTournamentDownloadNetBG *bg, HeapID heapId);
+static void WorldTournamentDownloadNetNetBG_Free(WorldTournamentDownloadNetBG *bg);
+static void WorldTournamentDownloadNetNetBG_Update(WorldTournamentDownloadNetBG *bg);
+static void WorldTournamentDownloadNetNetBG_Load(WorldTournamentDownloadNetBG *bg, HeapID heapId);
+static void WorldTournamentDownloadNetNetBG_CyclePalette(TCB *task, void *work);
+static void WorldTournamentDownloadNetNetBG_Unload(WorldTournamentDownloadNetBG *bg);
+static u32 WorldTournamentDownloadNetNetBG_GetFrameChars(WorldTournamentDownloadNetBG *bg, u32 which);
 
 // The background color of the message's color
-static inline u8 WbtDownloadMessage_GetBgColor(const WbtDownloadMessage *p_wk) {
+static inline u8 WorldTournamentDownloadNetMessage_GetBgColor(const WorldTournamentDownloadNetMessage *p_wk) {
     return p_wk->color & 0x1f;
 }
 
-const GameProcFunctions WBT_DOWNLOAD_NET_PROC_FUNCTIONS = {
-    WbtDownloadNet_Init,
-    WbtDownloadNet_Main,
-    WbtDownloadNet_Exit,
+const GameProcFunctions WORLD_TOURNAMENT_DOWNLOAD_NET_NET_PROC_FUNCTIONS = {
+    WorldTournamentDownloadNetNet_Init,
+    WorldTournamentDownloadNetNet_Main,
+    WorldTournamentDownloadNetNet_Exit,
 };
 
-static WbtDownloadMessage *WbtDownloadMessage_Create(u16 bg, u16 x, u16 y, u16 width, u16 height, u16 palette,
-                                                     Font *font, HeapID heapId) {
-    WbtDownloadMessage *p_wk =
-        GFL_HeapAllocate(heapId, sizeof(WbtDownloadMessage), FALSE, "wbt_download_net_util.c", 94);
+static WorldTournamentDownloadNetMessage *WorldTournamentDownloadNetMessage_Create(u16 bg, u16 x, u16 y, u16 width,
+                                                                                   u16 height, u16 palette, Font *font,
+                                                                                   HeapID heapId) {
+    WorldTournamentDownloadNetMessage *p_wk =
+        GFL_HeapAllocate(heapId, sizeof(WorldTournamentDownloadNetMessage), FALSE, "wbt_download_net_util.c", 94);
 
-    MI_CpuFill8(p_wk, 0, sizeof(WbtDownloadMessage));
+    MI_CpuFill8(p_wk, 0, sizeof(WorldTournamentDownloadNetMessage));
     p_wk->font = font;
     p_wk->queue = PrintQueue_CreateDefault(heapId);
-    p_wk->state = WBT_DOWNLOAD_MSG_STATE_IDLE;
+    p_wk->state = WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_IDLE;
     p_wk->heapId = heapId;
     p_wk->stringBuffer = GFL_StrBufCreate(0x300, heapId);
     p_wk->window = BmpWin_CreateDynamic(bg, x, y, width, height, palette, TRUE);
     PrintWindow_Init(&p_wk->printWindow, p_wk->window);
-    GFL_BitmapFill(BmpWin_GetBitmap(p_wk->window), WbtDownloadMessage_GetBgColor(p_wk));
+    GFL_BitmapFill(BmpWin_GetBitmap(p_wk->window), WorldTournamentDownloadNetMessage_GetBgColor(p_wk));
     BmpWin_FlushChar(p_wk->window);
     BmpWin_FlushMap(p_wk->window);
     p_wk->tcbManager = GFL_TCBExMgrCreate(heapId, heapId, 1, 0x20);
     return p_wk;
 }
 
-static void WbtDownloadMessage_Free(WbtDownloadMessage *p_wk) {
+static void WorldTournamentDownloadNetMessage_Free(WorldTournamentDownloadNetMessage *p_wk) {
     if (p_wk->stream != NULL) {
         PrintStream_Delete(p_wk->stream);
         p_wk->stream = NULL;
@@ -269,18 +282,18 @@ static void WbtDownloadMessage_Free(WbtDownloadMessage *p_wk) {
     GFL_HeapFree(p_wk);
 }
 
-static void WbtDownloadMessage_Update(WbtDownloadMessage *p_wk) {
+static void WorldTournamentDownloadNetMessage_Update(WorldTournamentDownloadNetMessage *p_wk) {
     PrintQueue_Main(p_wk->queue);
     switch (p_wk->state) {
-    case WBT_DOWNLOAD_MSG_STATE_2:
+    case WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_2:
         PrintWindow_Flush(&p_wk->printWindow, p_wk->queue);
         break;
-    case WBT_DOWNLOAD_MSG_STATE_QUEUE:
+    case WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_QUEUE:
         PrintWindow_Flush(&p_wk->printWindow, p_wk->queue);
         p_wk->done = PrintWindow_IsPrinted(&p_wk->printWindow);
         break;
-    case WBT_DOWNLOAD_MSG_STATE_STREAM:
-    case WBT_DOWNLOAD_MSG_STATE_3:
+    case WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_STREAM:
+    case WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_3:
         if (p_wk->stream != NULL) {
             if (p_wk->p_keycursor != NULL) {
                 KeyCursor_Update(p_wk->p_keycursor, p_wk->stream, p_wk->window);
@@ -290,27 +303,28 @@ static void WbtDownloadMessage_Update(WbtDownloadMessage *p_wk) {
             }
         }
         break;
-    case WBT_DOWNLOAD_MSG_STATE_IDLE:
+    case WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_IDLE:
         break;
     }
     GFL_TCBExMgrUpdate(p_wk->tcbManager);
 }
 
-static void WbtDownloadMessage_PrintMsg(WbtDownloadMessage *p_wk, MsgData *msgData, u32 msgId, u32 mode) {
+static void WorldTournamentDownloadNetMessage_PrintMessage(WorldTournamentDownloadNetMessage *p_wk, MsgData *msgData,
+                                                           u32 msgId, u32 mode) {
     GFL_MsgDataLoadStrbuf(msgData, msgId, p_wk->stringBuffer);
-    WbtDownloadMessage_Print(p_wk, mode);
+    WorldTournamentDownloadNetMessage_Print(p_wk, mode);
 }
 
-static void WbtDownloadMessage_SetColor(WbtDownloadMessage *p_wk, u16 color) {
+static void WorldTournamentDownloadNetMessage_SetColor(WorldTournamentDownloadNetMessage *p_wk, u16 color) {
     p_wk->color = color;
 }
 
-static void WbtDownloadMessage_Print(WbtDownloadMessage *p_wk, u32 mode) {
-    WbtDownloadMessagePos pos;
+static void WorldTournamentDownloadNetMessage_Print(WorldTournamentDownloadNetMessage *p_wk, u32 mode) {
+    WorldTournamentDownloadNetMessagePosition pos;
     int wait;
 
     PrintQueue_Clear(p_wk->queue);
-    GFL_BitmapFill(BmpWin_GetBitmap(p_wk->window), WbtDownloadMessage_GetBgColor(p_wk));
+    GFL_BitmapFill(BmpWin_GetBitmap(p_wk->window), WorldTournamentDownloadNetMessage_GetBgColor(p_wk));
     if (p_wk->stream != NULL) {
         PrintStream_Delete(p_wk->stream);
         p_wk->stream = NULL;
@@ -319,47 +333,51 @@ static void WbtDownloadMessage_Print(WbtDownloadMessage *p_wk, u32 mode) {
         KeyCursor_Free(p_wk->p_keycursor);
         p_wk->p_keycursor = NULL;
     }
-    WbtDownloadMessage_StopWaitIcon(p_wk);
-    WbtDownloadMessage_Align(p_wk->align, &p_wk->origin, BmpWin_GetBitmap(p_wk->window), p_wk->stringBuffer, p_wk->font,
-                             &pos);
+    WorldTournamentDownloadNetMessage_StopWaitIcon(p_wk);
+    WorldTournamentDownloadNetMessage_Align(p_wk->align, &p_wk->origin, BmpWin_GetBitmap(p_wk->window),
+                                            p_wk->stringBuffer, p_wk->font, &pos);
     switch (mode) {
-    case WBT_DOWNLOAD_MSG_PRINT_WAIT:
-        p_wk->waitIcon =
-            WaitIcon_Create(GFL_VBlankGetTCBMgr(), p_wk->window, WbtDownloadMessage_GetBgColor(p_wk), 16, p_wk->heapId);
+    case WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_PRINT_WAIT:
+        p_wk->waitIcon = WaitIcon_Create(GFL_VBlankGetTCBMgr(), p_wk->window,
+                                         WorldTournamentDownloadNetMessage_GetBgColor(p_wk), 16, p_wk->heapId);
         PrintWindow_Print(&p_wk->printWindow, p_wk->queue, pos.x, pos.y, p_wk->stringBuffer, p_wk->font, p_wk->color);
-        p_wk->state = WBT_DOWNLOAD_MSG_STATE_QUEUE;
+        p_wk->state = WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_QUEUE;
         break;
-    case WBT_DOWNLOAD_MSG_PRINT:
+    case WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_PRINT:
         PrintWindow_Print(&p_wk->printWindow, p_wk->queue, pos.x, pos.y, p_wk->stringBuffer, p_wk->font, p_wk->color);
-        p_wk->state = WBT_DOWNLOAD_MSG_STATE_QUEUE;
+        p_wk->state = WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_QUEUE;
         break;
-    case WBT_DOWNLOAD_MSG_STREAM_NO_SKIP:
+    case WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STREAM_NO_SKIP:
         GFL_ASSERT(p_wk->p_keycursor == NULL);
         AppPrintsysCommon_Init(&p_wk->printsys, APP_PRINTSYS_COMMON_KEYS | APP_PRINTSYS_COMMON_NO_SKIP);
-        p_wk->p_keycursor = KeyCursor_Create(WbtDownloadMessage_GetBgColor(p_wk), TRUE, FALSE, p_wk->heapId);
+        p_wk->p_keycursor =
+            KeyCursor_Create(WorldTournamentDownloadNetMessage_GetBgColor(p_wk), TRUE, FALSE, p_wk->heapId);
         wait = TextSpeed_GetWait(1);
-        p_wk->stream = PrintStream_Create(p_wk->window, pos.x, pos.y, p_wk->stringBuffer, p_wk->font, wait,
-                                          p_wk->tcbManager, 0, p_wk->heapId, WbtDownloadMessage_GetBgColor(p_wk));
-        p_wk->state = WBT_DOWNLOAD_MSG_STATE_STREAM;
+        p_wk->stream =
+            PrintStream_Create(p_wk->window, pos.x, pos.y, p_wk->stringBuffer, p_wk->font, wait, p_wk->tcbManager, 0,
+                               p_wk->heapId, WorldTournamentDownloadNetMessage_GetBgColor(p_wk));
+        p_wk->state = WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_STREAM;
         break;
-    case WBT_DOWNLOAD_MSG_STREAM:
+    case WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STREAM:
         GFL_ASSERT(p_wk->p_keycursor == NULL);
         AppPrintsysCommon_Init(&p_wk->printsys, APP_PRINTSYS_COMMON_KEYS);
-        p_wk->p_keycursor = KeyCursor_Create(WbtDownloadMessage_GetBgColor(p_wk), TRUE, FALSE, p_wk->heapId);
+        p_wk->p_keycursor =
+            KeyCursor_Create(WorldTournamentDownloadNetMessage_GetBgColor(p_wk), TRUE, FALSE, p_wk->heapId);
         wait = TextSpeed_GetCurrentWait();
-        p_wk->stream = PrintStream_Create(p_wk->window, pos.x, pos.y, p_wk->stringBuffer, p_wk->font, wait,
-                                          p_wk->tcbManager, 0, p_wk->heapId, WbtDownloadMessage_GetBgColor(p_wk));
-        p_wk->state = WBT_DOWNLOAD_MSG_STATE_STREAM;
+        p_wk->stream =
+            PrintStream_Create(p_wk->window, pos.x, pos.y, p_wk->stringBuffer, p_wk->font, wait, p_wk->tcbManager, 0,
+                               p_wk->heapId, WorldTournamentDownloadNetMessage_GetBgColor(p_wk));
+        p_wk->state = WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_STREAM;
         break;
     }
     p_wk->done = FALSE;
 }
 
-static u16 WbtDownloadMessage_IsDone(WbtDownloadMessage *p_wk) {
+static u16 WorldTournamentDownloadNetMessage_IsDone(WorldTournamentDownloadNetMessage *p_wk) {
     return p_wk->done;
 }
 
-static void WbtDownloadMessage_StopWaitIcon(WbtDownloadMessage *p_wk) {
+static void WorldTournamentDownloadNetMessage_StopWaitIcon(WorldTournamentDownloadNetMessage *p_wk) {
     p_wk->done = TRUE;
     if (p_wk->waitIcon != NULL) {
         WaitIcon_Free(p_wk->waitIcon);
@@ -369,18 +387,20 @@ static void WbtDownloadMessage_StopWaitIcon(WbtDownloadMessage *p_wk) {
     }
 }
 
-static void WbtDownloadMessage_DrawFrame(WbtDownloadMessage *p_wk, u16 frameChar, u8 palette) {
+static void WorldTournamentDownloadNetMessage_DrawFrame(WorldTournamentDownloadNetMessage *p_wk, u16 frameChar,
+                                                        u8 palette) {
     BmpWin_DrawFrame(p_wk->window, 2, frameChar, palette);
     p_wk->frameDrawn = TRUE;
 }
 
-static void WbtDownloadMessage_Align(u32 align, const WbtDownloadMessagePos *origin, GFLBitmap *bitmap,
-                                     const StrBuf *stringBuffer, Font *font, WbtDownloadMessagePos *out) {
+static void WorldTournamentDownloadNetMessage_Align(u32 align, const WorldTournamentDownloadNetMessagePosition *origin,
+                                                    GFLBitmap *bitmap, const StrBuf *stringBuffer, Font *font,
+                                                    WorldTournamentDownloadNetMessagePosition *out) {
     switch (align) {
-    case WBT_DOWNLOAD_ALIGN_ORIGIN:
+    case WORLD_TOURNAMENT_DOWNLOAD_NET_ALIGN_ORIGIN:
         *out = *origin;
         break;
-    case WBT_DOWNLOAD_ALIGN_CENTER: {
+    case WORLD_TOURNAMENT_DOWNLOAD_NET_ALIGN_CENTER: {
         u32 x = GFL_BitmapGetWidth(bitmap) / 2;
         u32 y = GFL_BitmapGetHeight(bitmap) / 2;
 
@@ -391,7 +411,7 @@ static void WbtDownloadMessage_Align(u32 align, const WbtDownloadMessagePos *ori
         out->y = y + origin->y;
         break;
     }
-    case WBT_DOWNLOAD_ALIGN_CENTER_Y: {
+    case WORLD_TOURNAMENT_DOWNLOAD_NET_ALIGN_CENTER_Y: {
         u32 y = GFL_BitmapGetHeight(bitmap) / 2;
 
         y -= GFL_FontGetBlockHeight(stringBuffer, font) / 2;
@@ -399,7 +419,7 @@ static void WbtDownloadMessage_Align(u32 align, const WbtDownloadMessagePos *ori
         out->y = y + origin->y;
         break;
     }
-    case WBT_DOWNLOAD_ALIGN_RIGHT: {
+    case WORLD_TOURNAMENT_DOWNLOAD_NET_ALIGN_RIGHT: {
         int x = GFL_BitmapGetWidth(bitmap) - GFL_FontGetBlockWidth(stringBuffer, font, 0);
 
         if (x < 0) {
@@ -412,53 +432,56 @@ static void WbtDownloadMessage_Align(u32 align, const WbtDownloadMessagePos *ori
     }
 }
 
-static WbtDownloadStack *WbtDownloadStack_Create(int capacity, void *userData, WbtDownloadStackFunc func,
-                                                 HeapID heapId) {
-    u32 size = (capacity + 1) * sizeof(WbtDownloadStackEntry);
-    WbtDownloadStack *stack = GFL_HeapAllocate(heapId, size, FALSE, "wbt_download_net_util.c", 1236);
+static WorldTournamentDownloadNetStack *
+WorldTournamentDownloadNetStack_Create(int capacity, void *userData, WorldTournamentDownloadNetStackFunction func,
+                                       HeapID heapId) {
+    u32 size = (capacity + 1) * sizeof(WorldTournamentDownloadNetStackEntry);
+    WorldTournamentDownloadNetStack *stack = GFL_HeapAllocate(heapId, size, FALSE, "wbt_download_net_util.c", 1236);
 
     MI_CpuFill8(stack, 0, size);
     stack->userData = userData;
     stack->capacity = capacity;
-    WbtDownloadStack_SetFunc(stack, func);
+    WorldTournamentDownloadNetStack_SetFunction(stack, func);
     return stack;
 }
 
-static void WbtDownloadStack_Free(WbtDownloadStack *stack) {
+static void WorldTournamentDownloadNetStack_Free(WorldTournamentDownloadNetStack *stack) {
     GFL_HeapFree(stack);
 }
 
-static void WbtDownloadStack_Run(WbtDownloadStack *stack) {
-    WbtDownloadStackEntry *entry = WbtDownloadStack_GetEntry(stack, stack->depth);
+static void WorldTournamentDownloadNetStack_Run(WorldTournamentDownloadNetStack *stack) {
+    WorldTournamentDownloadNetStackEntry *entry = WorldTournamentDownloadNetStack_GetEntry(stack, stack->depth);
 
     if (entry->func != NULL) {
         entry->func(stack, &entry->state, stack->userData);
     }
 }
 
-static BOOL WbtDownloadStack_IsEmpty(WbtDownloadStack *stack) {
+static BOOL WorldTournamentDownloadNetStack_IsEmpty(WorldTournamentDownloadNetStack *stack) {
     BOOL empty = FALSE;
 
-    if (WbtDownloadStack_GetEntry(stack, 0)->func == NULL) {
+    if (WorldTournamentDownloadNetStack_GetEntry(stack, 0)->func == NULL) {
         empty = TRUE;
     }
     return empty;
 }
 
-static void WbtDownloadStack_SetFunc(WbtDownloadStack *stack, WbtDownloadStackFunc func) {
-    WbtDownloadStackEntry *entry = WbtDownloadStack_GetEntry(stack, stack->depth);
+static void WorldTournamentDownloadNetStack_SetFunction(WorldTournamentDownloadNetStack *stack,
+                                                        WorldTournamentDownloadNetStackFunction func) {
+    WorldTournamentDownloadNetStackEntry *entry = WorldTournamentDownloadNetStack_GetEntry(stack, stack->depth);
 
-    MI_CpuFill8(entry, 0, sizeof(WbtDownloadStackEntry));
+    MI_CpuFill8(entry, 0, sizeof(WorldTournamentDownloadNetStackEntry));
     entry->func = func;
 }
 
-static void WbtDownloadStack_Push(WbtDownloadStack *stack, WbtDownloadStackFunc func) {
+static void WorldTournamentDownloadNetStack_Push(WorldTournamentDownloadNetStack *stack,
+                                                 WorldTournamentDownloadNetStackFunction func) {
     stack->depth++;
-    WbtDownloadStack_SetFunc(stack, func);
+    WorldTournamentDownloadNetStack_SetFunction(stack, func);
 }
 
-static void WbtDownloadStack_Pop(WbtDownloadStack *stack) {
-    WbtDownloadStack_SetFunc(stack, NULL);
+static void WorldTournamentDownloadNetStack_Pop(WorldTournamentDownloadNetStack *stack) {
+    WorldTournamentDownloadNetStack_SetFunction(stack, NULL);
     if (stack->depth > 0) {
         stack->depth--;
     }
@@ -492,7 +515,8 @@ enum {
     DOWNLOAD_END,
 };
 
-static void WbtDownloadNet_FadeInStep(WbtDownloadStack *stack, u32 *state, void *userData) {
+static void WorldTournamentDownloadNetNet_FadeInStep(WorldTournamentDownloadNetStack *stack, u32 *state,
+                                                     void *userData) {
     switch (*state) {
     case FADE_IN_START:
         GFL_FadeSet(3, 16, 0, 0);
@@ -504,12 +528,13 @@ static void WbtDownloadNet_FadeInStep(WbtDownloadStack *stack, u32 *state, void 
         }
         break;
     case FADE_IN_END:
-        WbtDownloadStack_Pop(stack);
+        WorldTournamentDownloadNetStack_Pop(stack);
         break;
     }
 }
 
-static void WbtDownloadNet_FadeOutStep(WbtDownloadStack *stack, u32 *state, void *userData) {
+static void WorldTournamentDownloadNetNet_FadeOutStep(WorldTournamentDownloadNetStack *stack, u32 *state,
+                                                      void *userData) {
     switch (*state) {
     case FADE_OUT_START:
         GFL_FadeSet(3, 0, 16, 0);
@@ -521,55 +546,61 @@ static void WbtDownloadNet_FadeOutStep(WbtDownloadStack *stack, u32 *state, void
         }
         break;
     case FADE_OUT_END:
-        WbtDownloadStack_Pop(stack);
+        WorldTournamentDownloadNetStack_Pop(stack);
         break;
     }
 }
 
-static WbtDownloadStackEntry *WbtDownloadStack_GetEntry(WbtDownloadStack *stack, int index) {
+static WorldTournamentDownloadNetStackEntry *
+WorldTournamentDownloadNetStack_GetEntry(WorldTournamentDownloadNetStack *stack, int index) {
     return &stack->entries[index];
 }
 
-static BOOL WbtDownloadNet_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    WbtDownloadNetWork *wk;
+static BOOL WorldTournamentDownloadNetNet_Init(GameProc *proc, u32 *state, void *param, void *work) {
+    WorldTournamentDownloadNetNetWork *wk;
     NetCommonDownloadParam downloadParam;
 
     GFL_OvlLoad(OVERLAY_ID(196));
     GFL_OvlLoad(OVERLAY_ID(189));
     GFL_HeapCreateChild(HEAPID_USER, HEAPID_WBT_DOWNLOAD_NET, 0x50000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(WbtDownloadNetWork), HEAPID_WBT_DOWNLOAD_NET);
-    MI_CpuFill8(wk, 0, sizeof(WbtDownloadNetWork));
+    wk = GFL_ProcInitSubsystem(proc, sizeof(WorldTournamentDownloadNetNetWork), HEAPID_WBT_DOWNLOAD_NET);
+    MI_CpuFill8(wk, 0, sizeof(WorldTournamentDownloadNetNetWork));
     wk->param = param;
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_WBT_DOWNLOAD_NET);
     wk->queue = PrintQueue_CreateDefault(HEAPID_WBT_DOWNLOAD_NET);
     wk->msgData =
         GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_DOWNLOAD, HEAPID_WBT_DOWNLOAD_NET);
     wk->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_WBT_DOWNLOAD_NET);
-    wk->graphic = WbtDownloadGraphic_Create(1, HEAPID_WBT_DOWNLOAD_NET);
-    WbtDownloadNetBG_Create(&wk->bg, HEAPID_WBT_DOWNLOAD_NET);
+    wk->graphic = WorldTournamentDownloadNetGraphic_Create(1, HEAPID_WBT_DOWNLOAD_NET);
+    WorldTournamentDownloadNetNetBG_Create(&wk->bg, HEAPID_WBT_DOWNLOAD_NET);
     MI_CpuFill8(&downloadParam, 0, sizeof(NetCommonDownloadParam));
     downloadParam.mode = 0;
     downloadParam.gameData = wk->param->gameData;
-    downloadParam.dataSize = WBT_DOWNLOAD_BUFFER_SIZE;
+    downloadParam.dataSize = WORLD_TOURNAMENT_DOWNLOAD_NET_BUFFER_SIZE;
     downloadParam.heapId = HEAPID_WBT_DOWNLOAD_NET;
     wk->download = NetCommonDownload_Create(&downloadParam);
     GFL_NetSetIconScreen(TRUE, HEAPID_WBT_DOWNLOAD_NET);
-    wk->message = WbtDownloadMessage_Create(1, 1, 0x13, 0x1e, 4, 0xc, wk->font, HEAPID_WBT_DOWNLOAD_NET);
-    WbtDownloadMessage_SetColor(wk->message, PRINT_COLOR(1, 2, 15));
-    WbtDownloadMessage_DrawFrame(wk->message, WbtDownloadNetBG_GetFrameChars(&wk->bg, WBT_DOWNLOAD_FRAME_BG1), 0xd);
-    WbtDownloadMessage_PrintMsg(wk->message, wk->msgData, WBT_DOWNLOAD_MSG_CONNECTING, WBT_DOWNLOAD_MSG_PRINT_WAIT);
-    wk->stack = WbtDownloadStack_Create(5, wk, WbtDownloadNet_FirstStep, HEAPID_WBT_DOWNLOAD_NET);
+    wk->message = WorldTournamentDownloadNetMessage_Create(1, 1, 0x13, 0x1e, 4, 0xc, wk->font, HEAPID_WBT_DOWNLOAD_NET);
+    WorldTournamentDownloadNetMessage_SetColor(wk->message, PRINT_COLOR(1, 2, 15));
+    WorldTournamentDownloadNetMessage_DrawFrame(
+        wk->message, WorldTournamentDownloadNetNetBG_GetFrameChars(&wk->bg, WORLD_TOURNAMENT_DOWNLOAD_NET_FRAME_BG1),
+        0xd);
+    WorldTournamentDownloadNetMessage_PrintMessage(wk->message, wk->msgData,
+                                                   WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_CONNECTING,
+                                                   WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_PRINT_WAIT);
+    wk->stack =
+        WorldTournamentDownloadNetStack_Create(5, wk, WorldTournamentDownloadNetNet_FirstStep, HEAPID_WBT_DOWNLOAD_NET);
     return TRUE;
 }
 
-static BOOL WbtDownloadNet_Exit(GameProc *proc, u32 *state, void *param, void *work) {
-    WbtDownloadNetWork *wk = work;
+static BOOL WorldTournamentDownloadNetNet_Exit(GameProc *proc, u32 *state, void *param, void *work) {
+    WorldTournamentDownloadNetNetWork *wk = work;
 
-    WbtDownloadStack_Free(wk->stack);
-    WbtDownloadMessage_Free(wk->message);
+    WorldTournamentDownloadNetStack_Free(wk->stack);
+    WorldTournamentDownloadNetMessage_Free(wk->message);
     NetCommonDownload_Free(wk->download);
-    WbtDownloadNetBG_Free(&wk->bg);
-    WbtDownloadGraphic_Free(wk->graphic);
+    WorldTournamentDownloadNetNetBG_Free(&wk->bg);
+    WorldTournamentDownloadNetGraphic_Free(wk->graphic);
     GFL_WordSetSystemFree(wk->wordSet);
     GFL_MsgDataFree(wk->msgData);
     PrintQueue_Free(wk->queue);
@@ -581,8 +612,8 @@ static BOOL WbtDownloadNet_Exit(GameProc *proc, u32 *state, void *param, void *w
     return TRUE;
 }
 
-static BOOL WbtDownloadNet_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    WbtDownloadNetWork *wk = work;
+static BOOL WorldTournamentDownloadNetNet_Main(GameProc *proc, u32 *state, void *param, void *work) {
+    WorldTournamentDownloadNetNetWork *wk = work;
 
     switch (NetCommonDownload_Update(wk->download)) {
     case NET_COMMON_DOWNLOAD_UPDATE_RUNNING:
@@ -592,57 +623,58 @@ static BOOL WbtDownloadNet_Main(GameProc *proc, u32 *state, void *param, void *w
         NetCommonDownload_ResetUpdate(wk->download);
         return FALSE;
     case NET_COMMON_DOWNLOAD_UPDATE_ERROR:
-        wk->param->result = WBT_DOWNLOAD_NET_RESULT_RETRY_LOGIN;
+        wk->param->result = WORLD_TOURNAMENT_DOWNLOAD_NET_NET_RESULT_RETRY_LOGIN;
         return TRUE;
     }
     NetCommonDownload_Start(wk->download);
-    WbtDownloadStack_Run(wk->stack);
-    WbtDownloadGraphic_Update(wk->graphic);
-    WbtDownloadNetBG_Update(&wk->bg);
+    WorldTournamentDownloadNetStack_Run(wk->stack);
+    WorldTournamentDownloadNetGraphic_Update(wk->graphic);
+    WorldTournamentDownloadNetNetBG_Update(&wk->bg);
     PrintQueue_Main(wk->queue);
-    WbtDownloadMessage_Update(wk->message);
+    WorldTournamentDownloadNetMessage_Update(wk->message);
     NetCommonDownload_Step(wk->download);
-    if (WbtDownloadStack_IsEmpty(wk->stack)) {
+    if (WorldTournamentDownloadNetStack_IsEmpty(wk->stack)) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void WbtDownloadNet_FirstStep(WbtDownloadStack *stack, u32 *state, void *userData) {
+static void WorldTournamentDownloadNetNet_FirstStep(WorldTournamentDownloadNetStack *stack, u32 *state,
+                                                    void *userData) {
     switch (*state) {
     case FIRST_FADE_IN:
-        WbtDownloadStack_Push(stack, WbtDownloadNet_FadeInStep);
+        WorldTournamentDownloadNetStack_Push(stack, WorldTournamentDownloadNetNet_FadeInStep);
         (*state)++;
         break;
     case FIRST_DOWNLOAD:
-        WbtDownloadStack_Push(stack, WbtDownloadNet_DownloadStep);
+        WorldTournamentDownloadNetStack_Push(stack, WorldTournamentDownloadNetNet_DownloadStep);
         (*state)++;
         break;
     case FIRST_FADE_OUT:
-        WbtDownloadStack_Push(stack, WbtDownloadNet_FadeOutStep);
+        WorldTournamentDownloadNetStack_Push(stack, WorldTournamentDownloadNetNet_FadeOutStep);
         (*state)++;
         break;
     case FIRST_END:
-        WbtDownloadStack_Pop(stack);
+        WorldTournamentDownloadNetStack_Pop(stack);
         break;
     }
 }
 
 #ifdef BLACK2
-#define WBT_DOWNLOAD_IS_BLACK2 TRUE
-#define WBT_DOWNLOAD_IS_WHITE2 FALSE
+#define WORLD_TOURNAMENT_DOWNLOAD_NET_IS_BLACK2 TRUE
+#define WORLD_TOURNAMENT_DOWNLOAD_NET_IS_WHITE2 FALSE
 #else
-#define WBT_DOWNLOAD_IS_BLACK2 FALSE
-#define WBT_DOWNLOAD_IS_WHITE2 TRUE
+#define WORLD_TOURNAMENT_DOWNLOAD_NET_IS_BLACK2 FALSE
+#define WORLD_TOURNAMENT_DOWNLOAD_NET_IS_WHITE2 TRUE
 #endif
 
 // Whether a tournament of this kind is for this version
-static inline BOOL WbtDownloadData_IsForThisVersion(u32 kind) {
+static inline BOOL WorldTournamentDownloadNetData_IsForThisVersion(u32 kind) {
     switch (kind) {
     case WBT_DOWNLOAD_KIND_WHITE2:
-        return WBT_DOWNLOAD_IS_WHITE2;
+        return WORLD_TOURNAMENT_DOWNLOAD_NET_IS_WHITE2;
     case WBT_DOWNLOAD_KIND_BLACK2:
-        return WBT_DOWNLOAD_IS_BLACK2;
+        return WORLD_TOURNAMENT_DOWNLOAD_NET_IS_BLACK2;
     case WBT_DOWNLOAD_KIND_BOTH:
         return TRUE;
     default:
@@ -650,23 +682,24 @@ static inline BOOL WbtDownloadData_IsForThisVersion(u32 kind) {
     }
 }
 
-static inline BOOL WbtDownloadData_IsChecksumValid(const WbtDownloadData *tournament) {
+static inline BOOL WorldTournamentDownloadNetData_IsChecksumValid(const WbtDownloadData *tournament) {
     if (tournament->crc == getCRC16(tournament, offsetof(WbtDownloadData, crc))) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL WbtDownloadData_IsValid(const WbtDownloadData *tournament) {
-    if (tournament->id != 0 && WbtDownloadData_IsForThisVersion(tournament->kind) &&
-        tournament->state == WBT_DOWNLOAD_STATE_VALID && WbtDownloadData_IsChecksumValid(tournament)) {
+static inline BOOL WorldTournamentDownloadNetData_IsValid(const WbtDownloadData *tournament) {
+    if (tournament->id != 0 && WorldTournamentDownloadNetData_IsForThisVersion(tournament->kind) &&
+        tournament->state == WBT_DOWNLOAD_STATE_VALID && WorldTournamentDownloadNetData_IsChecksumValid(tournament)) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void WbtDownloadNet_DownloadStep(WbtDownloadStack *stack, u32 *state, void *userData) {
-    WbtDownloadNetWork *wk = userData;
+static void WorldTournamentDownloadNetNet_DownloadStep(WorldTournamentDownloadNetStack *stack, u32 *state,
+                                                       void *userData) {
+    WorldTournamentDownloadNetNetWork *wk = userData;
 
     switch (*state) {
     case DOWNLOAD_REQUEST: {
@@ -678,8 +711,8 @@ static void WbtDownloadNet_DownloadStep(WbtDownloadStack *stack, u32 *state, voi
         // The ROM's strings for these are two bytes long, not one: they hold two NULs
         args.attr2 = "\0";
         args.attr3 = "\0";
-        args.select = WbtDownloadNet_SelectFile;
-        args.fileSize = WBT_DOWNLOAD_FILE_SIZE;
+        args.select = WorldTournamentDownloadNetNet_SelectFile;
+        args.fileSize = WORLD_TOURNAMENT_DOWNLOAD_NET_FILE_SIZE;
         if (NetCommonDownload_Request(wk->download, NET_COMMON_DOWNLOAD_FILE_LIST, &args)) {
             (*state)++;
         }
@@ -690,25 +723,27 @@ static void WbtDownloadNet_DownloadStep(WbtDownloadStack *stack, u32 *state, voi
             void *data = NetCommonDownload_GetData(wk->download);
 
             if (NetCommonDownload_GetStatus(wk->download) == NET_COMMON_DOWNLOAD_STATUS_DONE) {
-                MI_CpuCopy8(data, wk->param->buffer, WBT_DOWNLOAD_BUFFER_SIZE);
+                MI_CpuCopy8(data, wk->param->buffer, WORLD_TOURNAMENT_DOWNLOAD_NET_BUFFER_SIZE);
             }
             (*state)++;
         }
         break;
     case DOWNLOAD_CHECK: {
-        WbtDownloadFile *file = NetCommonDownload_GetData(wk->download);
+        WorldTournamentDownloadNetFile *file = NetCommonDownload_GetData(wk->download);
         BOOL success = FALSE;
 
         switch (NetCommonDownload_GetStatus(wk->download)) {
         case NET_COMMON_DOWNLOAD_STATUS_DONE: {
             int validCount;
             int i;
-            BOOL fileValid = file->checksum == getCRC16(file, WBT_DOWNLOAD_FILE_SIZE - sizeof(u32)) ? TRUE : success;
+            BOOL fileValid = file->checksum == getCRC16(file, WORLD_TOURNAMENT_DOWNLOAD_NET_FILE_SIZE - sizeof(u32))
+                                 ? TRUE
+                                 : success;
 
             if (fileValid) {
                 validCount = 0;
-                for (i = 0; i < WBT_DOWNLOAD_TOURNAMENT_COUNT; i++) {
-                    if (WbtDownloadData_IsValid(&file->tournaments[i])) {
+                for (i = 0; i < WORLD_TOURNAMENT_DOWNLOAD_NET_TOURNAMENT_COUNT; i++) {
+                    if (WorldTournamentDownloadNetData_IsValid(&file->tournaments[i])) {
                         validCount++;
                     }
                 }
@@ -717,58 +752,65 @@ static void WbtDownloadNet_DownloadStep(WbtDownloadStack *stack, u32 *state, voi
             }
             if (validCount > 0) {
                 success = TRUE;
-                WbtDownloadMessage_PrintMsg(wk->message, wk->msgData, WBT_DOWNLOAD_MSG_RECEIVED,
-                                            WBT_DOWNLOAD_MSG_STREAM);
+                WorldTournamentDownloadNetMessage_PrintMessage(wk->message, wk->msgData,
+                                                               WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_RECEIVED,
+                                                               WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STREAM);
             } else {
-                WbtDownloadMessage_PrintMsg(wk->message, wk->msgData, WBT_DOWNLOAD_MSG_INVALID,
-                                            WBT_DOWNLOAD_MSG_STREAM);
+                WorldTournamentDownloadNetMessage_PrintMessage(wk->message, wk->msgData,
+                                                               WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_INVALID,
+                                                               WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STREAM);
             }
             break;
         }
         case NET_COMMON_DOWNLOAD_STATUS_TIMEOUT:
-            WbtDownloadMessage_PrintMsg(wk->message, wk->msgData, WBT_DOWNLOAD_MSG_TIMEOUT, WBT_DOWNLOAD_MSG_STREAM);
+            WorldTournamentDownloadNetMessage_PrintMessage(wk->message, wk->msgData,
+                                                           WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_TIMEOUT,
+                                                           WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STREAM);
             break;
         case NET_COMMON_DOWNLOAD_STATUS_NONE:
         case NET_COMMON_DOWNLOAD_STATUS_NO_FILE:
         case NET_COMMON_DOWNLOAD_STATUS_CANCELLED:
         case NET_COMMON_DOWNLOAD_STATUS_ERROR:
         default:
-            WbtDownloadMessage_PrintMsg(wk->message, wk->msgData, WBT_DOWNLOAD_MSG_NO_FILE, WBT_DOWNLOAD_MSG_STREAM);
+            WorldTournamentDownloadNetMessage_PrintMessage(wk->message, wk->msgData,
+                                                           WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_NO_FILE,
+                                                           WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STREAM);
             break;
         }
         if (success) {
-            wk->param->result = WBT_DOWNLOAD_NET_RESULT_VALID_FILE;
+            wk->param->result = WORLD_TOURNAMENT_DOWNLOAD_NET_NET_RESULT_VALID_FILE;
         } else {
-            wk->param->result = WBT_DOWNLOAD_NET_RESULT_NO_VALID_FILE;
+            wk->param->result = WORLD_TOURNAMENT_DOWNLOAD_NET_NET_RESULT_NO_VALID_FILE;
         }
         (*state)++;
         break;
     }
     case DOWNLOAD_WAIT_MESSAGE:
-        if (WbtDownloadMessage_IsDone(wk->message)) {
+        if (WorldTournamentDownloadNetMessage_IsDone(wk->message)) {
             (*state)++;
         }
         break;
     case DOWNLOAD_END:
-        WbtDownloadStack_Pop(stack);
+        WorldTournamentDownloadNetStack_Pop(stack);
         break;
     }
 }
 
-static void WbtDownloadNetBG_Create(WbtDownloadBG *bg, HeapID heapId) {
-    MI_CpuFill8(bg, 0, sizeof(WbtDownloadBG));
-    WbtDownloadNetBG_Load(bg, heapId);
+static void WorldTournamentDownloadNetNetBG_Create(WorldTournamentDownloadNetBG *bg, HeapID heapId) {
+    MI_CpuFill8(bg, 0, sizeof(WorldTournamentDownloadNetBG));
+    WorldTournamentDownloadNetNetBG_Load(bg, heapId);
 }
 
-static void WbtDownloadNetBG_Free(WbtDownloadBG *bg) {
-    WbtDownloadNetBG_Unload(bg);
+static void WorldTournamentDownloadNetNetBG_Free(WorldTournamentDownloadNetBG *bg) {
+    WorldTournamentDownloadNetNetBG_Unload(bg);
 }
 
-static void WbtDownloadNetBG_Update(WbtDownloadBG *bg) {
+static void WorldTournamentDownloadNetNetBG_Update(WorldTournamentDownloadNetBG *bg) {
 }
 
 // Loads the palettes the cycle blends between, makes the blends and starts the cycle
-static inline void WbtDownloadNetBG_InitCycle(WbtDownloadBG *bg, ArcTool *arc, u32 heapId) {
+static inline void WorldTournamentDownloadNetNetBG_InitCycle(WorldTournamentDownloadNetBG *bg, ArcTool *arc,
+                                                             u32 heapId) {
     int i;
     int count = 0;
     NNSG2dPaletteData *palette;
@@ -781,13 +823,13 @@ static inline void WbtDownloadNetBG_InitCycle(WbtDownloadBG *bg, ArcTool *arc, u
     GFL_HeapFree(file);
 
     // Colors 4 to 10 of each palette, blended into the next in 4 steps
-    for (i = 0; i < WBT_DOWNLOAD_PALETTE_COUNT; i++) {
+    for (i = 0; i < WORLD_TOURNAMENT_DOWNLOAD_NET_PALETTE_COUNT; i++) {
         int next = i + 1;
         fx32 fraction;
         BOOL done;
 
-        if (next >= WBT_DOWNLOAD_PALETTE_COUNT) {
-            next -= WBT_DOWNLOAD_PALETTE_COUNT;
+        if (next >= WORLD_TOURNAMENT_DOWNLOAD_NET_PALETTE_COUNT) {
+            next -= WORLD_TOURNAMENT_DOWNLOAD_NET_PALETTE_COUNT;
         }
         fraction = 0;
         done = FALSE;
@@ -811,12 +853,12 @@ static inline void WbtDownloadNetBG_InitCycle(WbtDownloadBG *bg, ArcTool *arc, u
     }
     DC_FlushRange(bg->cycle.blended, sizeof(bg->cycle.blended));
     bg->cycle.active = TRUE;
-    bg->cycle.task = GFL_VBlankTCBAdd(WbtDownloadNetBG_CyclePalette, &bg->cycle, 20);
+    bg->cycle.task = GFL_VBlankTCBAdd(WorldTournamentDownloadNetNetBG_CyclePalette, &bg->cycle, 20);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG0, GX_BLEND_PLANEMASK_BG3, 8, 16);
     bg->cycle.scrollBg = 0;
 }
 
-static void WbtDownloadNetBG_Load(WbtDownloadBG *bg, HeapID heapId) {
+static void WorldTournamentDownloadNetNetBG_Load(WorldTournamentDownloadNetBG *bg, HeapID heapId) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_PDWACC, heapId);
     u32 chars;
 
@@ -828,7 +870,7 @@ static void WbtDownloadNetBG_Load(WbtDownloadBG *bg, HeapID heapId) {
     GFL_G2DIOLoadNSCRSync(arc, 5, 0, 0, (u16)chars, 0, FALSE, heapId);
     chars = GFL_BGSysLoadArcNCGRDynamic(arc, 4, 3, 0, FALSE, heapId);
     GFL_G2DIOLoadNSCRSync(arc, 7, 3, 0, (u16)chars, 0, FALSE, heapId);
-    WbtDownloadNetBG_InitCycle(bg, arc, heapId);
+    WorldTournamentDownloadNetNetBG_InitCycle(bg, arc, heapId);
     GFL_ArcToolFree(arc);
     GFL_BGSysAllocChar(1, 0x20, 0);
     GFL_BGSysAllocChar(2, 0x20, 0);
@@ -837,8 +879,8 @@ static void WbtDownloadNetBG_Load(WbtDownloadBG *bg, HeapID heapId) {
     GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0x180, 0x20, heapId);
 }
 
-static void WbtDownloadNetBG_CyclePalette(TCB *task, void *work) {
-    WbtDownloadPaletteCycle *cycle = work;
+static void WorldTournamentDownloadNetNetBG_CyclePalette(TCB *task, void *work) {
+    WorldTournamentDownloadNetPaletteCycle *cycle = work;
 
     if (cycle->active) {
         cycle->skip ^= 1;
@@ -846,7 +888,8 @@ static void WbtDownloadNetBG_CyclePalette(TCB *task, void *work) {
             GX_LoadBGPltt(&cycle->blended[cycle->frame][4], 0x20 + 4 * 2, 7 * 2);
             GXS_LoadBGPltt(&cycle->blended[cycle->frame][4], 0x20 + 4 * 2, 7 * 2);
             cycle->frame++;
-            if (cycle->frame >= WBT_DOWNLOAD_PALETTE_COUNT * WBT_DOWNLOAD_BLEND_STEPS) {
+            if (cycle->frame >=
+                WORLD_TOURNAMENT_DOWNLOAD_NET_PALETTE_COUNT * WORLD_TOURNAMENT_DOWNLOAD_NET_BLEND_STEPS) {
                 cycle->frame = 0;
             }
             GFL_BGSysMoveBG(cycle->scrollBg, BG_MOVE_LEFT, 7);
@@ -854,7 +897,7 @@ static void WbtDownloadNetBG_CyclePalette(TCB *task, void *work) {
     }
 }
 
-static void WbtDownloadNetBG_Unload(WbtDownloadBG *bg) {
+static void WorldTournamentDownloadNetNetBG_Unload(WorldTournamentDownloadNetBG *bg) {
     GFL_BGSysFreeCharMemory(1, (u16)bg->frameChars1, (u16)(bg->frameChars1 >> 16));
     GFL_BGSysFreeCharMemory(2, (u16)bg->frameChars2, (u16)(bg->frameChars2 >> 16));
     if (bg->cycle.task != NULL) {
@@ -865,18 +908,18 @@ static void WbtDownloadNetBG_Unload(WbtDownloadBG *bg) {
     *(vu16 *)REG_BLDCNT_ADDR = 0;
 }
 
-static u32 WbtDownloadNetBG_GetFrameChars(WbtDownloadBG *bg, u32 which) {
+static u32 WorldTournamentDownloadNetNetBG_GetFrameChars(WorldTournamentDownloadNetBG *bg, u32 which) {
     switch (which) {
-    case WBT_DOWNLOAD_FRAME_BG1:
+    case WORLD_TOURNAMENT_DOWNLOAD_NET_FRAME_BG1:
         return (u16)bg->frameChars1;
-    case WBT_DOWNLOAD_FRAME_BG2:
+    case WORLD_TOURNAMENT_DOWNLOAD_NET_FRAME_BG2:
         return (u16)bg->frameChars2;
     default:
         return 0;
     }
 }
 
-static u32 WbtDownloadNet_SelectFile(DWCNdFileInfo *files, u32 count) {
+static u32 WorldTournamentDownloadNetNet_SelectFile(DWCNdFileInfo *files, u32 count) {
     DWCNdFileInfo empty = { 0 };
     u32 i;
 

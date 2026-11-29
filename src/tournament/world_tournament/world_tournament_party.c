@@ -20,20 +20,20 @@
 #include "tournament/world_tournament/world_tournament_battle.h"
 
 // The exclusion lists and their unused file marker.
-#define WBT_PARTY_FILTER_CAPACITY 12
-#define WBT_PARTY_FILE_NONE 0xffff
-#define WBT_RENTAL_MIXED_SECOND_POOL_COUNT 3
+#define WORLD_TOURNAMENT_PARTY_FILTER_CAPACITY 12
+#define WORLD_TOURNAMENT_PARTY_FILE_NONE 0xffff
+#define WORLD_TOURNAMENT_RENTAL_MIXED_SECOND_POOL_COUNT 3
 
 typedef struct {
     u8 available;
     u16 file;
     BSubwayPokemonData data;
-} WbtPartyChoice;
+} WorldTournamentPartyChoice;
 
 typedef struct {
     u16 count;
-    WbtPartyChoice *choices;
-} WbtPartyChoices;
+    WorldTournamentPartyChoice *choices;
+} WorldTournamentPartyChoices;
 
 // The first and last files of the rental Pokémon, by the group and the tournament
 static u16 sRentalFiles[2][2][2] = {
@@ -41,52 +41,63 @@ static u16 sRentalFiles[2][2][2] = {
     { { 133, 208 }, { 559, 908 } },
 };
 
-static u16 WbtParty_Random(MATHRandContext32 *rand);
-static BOOL WbtPartyFilter_Excludes(const WbtPartyFilter *filter, u16 species, u16 item, s16 file);
-static WbtPartyChoices *WbtPartyChoices_Load(HeapID heapId, u32 arcId, u16 count, const u16 *files);
-static void WbtPartyChoices_Free(WbtPartyChoices *choices);
-static u16 WbtPartyChoices_Filter(WbtPartyChoices *choices, WbtPartyFilter *filter);
-static u16 WbtPartyChoices_GetAvailable(WbtPartyChoices *choices, u32 index);
-static void WbtPartyChoices_Take(WbtPartyChoices *choices, WbtPartyFilter *filter, u16 index);
-static void WbtPartyChoices_Pick(u16 *dest, WbtPartyChoices *choices, u32 count, WbtPartyFilter *filter,
-                                 MATHRandContext32 *rand, HeapID heapId);
-static void WbtParty_GetRentalFileRange(u32 tournament, u32 group, u16 *first, u16 *last);
-static u16 *WbtParty_CreateRentalFiles(u32 tournament, u32 group, HeapID heapId, u16 *count);
-static void WbtParty_MakeParty(WbtSystem *sys, PokeParty *party, u32 id, u8 iv, u8 count, const u16 *species);
+static u16 WorldTournamentParty_Random(MATHRandContext32 *rand);
+static BOOL WorldTournamentPartyFilter_Excludes(const WorldTournamentPartyFilter *filter, u16 species, u16 item,
+                                                s16 file);
+static WorldTournamentPartyChoices *WorldTournamentPartyChoices_Load(HeapID heapId, u32 arcId, u16 count,
+                                                                     const u16 *files);
+static void WorldTournamentPartyChoices_Free(WorldTournamentPartyChoices *choices);
+static u16 WorldTournamentPartyChoices_Filter(WorldTournamentPartyChoices *choices, WorldTournamentPartyFilter *filter);
+static u16 WorldTournamentPartyChoices_GetAvailable(WorldTournamentPartyChoices *choices, u32 index);
+static void WorldTournamentPartyChoices_Take(WorldTournamentPartyChoices *choices, WorldTournamentPartyFilter *filter,
+                                             u16 index);
+static void WorldTournamentPartyChoices_Pick(u16 *dest, WorldTournamentPartyChoices *choices, u32 count,
+                                             WorldTournamentPartyFilter *filter, MATHRandContext32 *rand,
+                                             HeapID heapId);
+static void WorldTournamentParty_GetRentalFileRange(u32 tournament, u32 group, u16 *first, u16 *last);
+static u16 *WorldTournamentParty_CreateRentalFiles(u32 tournament, u32 group, HeapID heapId, u16 *count);
+static void WorldTournamentParty_MakeParty(WbtSystem *sys, PokeParty *party, u32 id, u8 iv, u8 count,
+                                           const u16 *species);
 
 // A random number below 0x10000, from rand, or from GFL_RandomLC without it
-static u16 WbtParty_Random(MATHRandContext32 *rand) {
+static u16 WorldTournamentParty_Random(MATHRandContext32 *rand) {
     if (rand == NULL) {
         return GFL_RandomLC(0xffffffff) / 0xffff;
     }
     return MATH_Rand32(rand, 0xffffffff) / 0xffff;
 }
 
-WbtPartyFilter *WbtPartyFilter_Create(HeapID heapId, u32 tournament) {
-    WbtPartyFilter *filter = GFL_HeapAllocate(heapId, sizeof(WbtPartyFilter), TRUE, "wbt_party.c", 127);
+WorldTournamentPartyFilter *WorldTournamentPartyFilter_Create(HeapID heapId, u32 tournament) {
+    WorldTournamentPartyFilter *filter =
+        GFL_HeapAllocate(heapId, sizeof(WorldTournamentPartyFilter), TRUE, "wbt_party.c", 127);
 
     filter->allowSameSpecies = FALSE;
-    if (tournament != WBT_TOURNAMENT_RENTAL && WbtTournament_GetKind(tournament) == WBT_TOURNAMENT_KIND_UNRESTRICTED) {
+    if (tournament != WORLD_TOURNAMENT_TOURNAMENT_RENTAL &&
+        WorldTournamentTournament_GetKind(tournament) == WORLD_TOURNAMENT_TOURNAMENT_KIND_UNRESTRICTED) {
         filter->allowSameSpecies = TRUE;
     }
-    filter->speciesCount = WBT_PARTY_FILTER_CAPACITY;
-    filter->itemCount = WBT_PARTY_FILTER_CAPACITY;
-    filter->fileCount = WBT_PARTY_FILTER_CAPACITY;
-    filter->species = GFL_HeapAllocate(heapId, WBT_PARTY_FILTER_CAPACITY * sizeof(u16), TRUE, "wbt_party.c", 136);
-    filter->items = GFL_HeapAllocate(heapId, WBT_PARTY_FILTER_CAPACITY * sizeof(u16), TRUE, "wbt_party.c", 137);
-    filter->files = GFL_HeapAllocate(heapId, WBT_PARTY_FILTER_CAPACITY * sizeof(u16), FALSE, "wbt_party.c", 138);
-    MIi_CpuClear16(WBT_PARTY_FILE_NONE, filter->files, WBT_PARTY_FILTER_CAPACITY * sizeof(u16));
+    filter->speciesCount = WORLD_TOURNAMENT_PARTY_FILTER_CAPACITY;
+    filter->itemCount = WORLD_TOURNAMENT_PARTY_FILTER_CAPACITY;
+    filter->fileCount = WORLD_TOURNAMENT_PARTY_FILTER_CAPACITY;
+    filter->species =
+        GFL_HeapAllocate(heapId, WORLD_TOURNAMENT_PARTY_FILTER_CAPACITY * sizeof(u16), TRUE, "wbt_party.c", 136);
+    filter->items =
+        GFL_HeapAllocate(heapId, WORLD_TOURNAMENT_PARTY_FILTER_CAPACITY * sizeof(u16), TRUE, "wbt_party.c", 137);
+    filter->files =
+        GFL_HeapAllocate(heapId, WORLD_TOURNAMENT_PARTY_FILTER_CAPACITY * sizeof(u16), FALSE, "wbt_party.c", 138);
+    MIi_CpuClear16(WORLD_TOURNAMENT_PARTY_FILE_NONE, filter->files,
+                   WORLD_TOURNAMENT_PARTY_FILTER_CAPACITY * sizeof(u16));
     return filter;
 }
 
-void WbtPartyFilter_Free(WbtPartyFilter *filter) {
+void WorldTournamentPartyFilter_Free(WorldTournamentPartyFilter *filter) {
     GFL_HeapFree(filter->species);
     GFL_HeapFree(filter->items);
     GFL_HeapFree(filter->files);
     GFL_HeapFree(filter);
 }
 
-void WbtPartyFilter_AddItem(WbtPartyFilter *filter, u16 item) {
+void WorldTournamentPartyFilter_AddItem(WorldTournamentPartyFilter *filter, u16 item) {
     int i;
 
     for (i = 0; i < filter->itemCount; i++) {
@@ -97,7 +108,7 @@ void WbtPartyFilter_AddItem(WbtPartyFilter *filter, u16 item) {
     }
 }
 
-void WbtPartyFilter_AddSpecies(WbtPartyFilter *filter, u16 species) {
+void WorldTournamentPartyFilter_AddSpecies(WorldTournamentPartyFilter *filter, u16 species) {
     int i;
 
     for (i = 0; i < filter->speciesCount; i++) {
@@ -108,11 +119,11 @@ void WbtPartyFilter_AddSpecies(WbtPartyFilter *filter, u16 species) {
     }
 }
 
-void WbtPartyFilter_AddFile(WbtPartyFilter *filter, s16 file) {
+void WorldTournamentPartyFilter_AddFile(WorldTournamentPartyFilter *filter, s16 file) {
     int i;
 
     for (i = 0; i < filter->fileCount; i++) {
-        if (filter->files[i] == WBT_PARTY_FILE_NONE) {
+        if (filter->files[i] == WORLD_TOURNAMENT_PARTY_FILE_NONE) {
             filter->files[i] = file;
             return;
         }
@@ -120,7 +131,8 @@ void WbtPartyFilter_AddFile(WbtPartyFilter *filter, s16 file) {
 }
 
 // Whether the filter keeps out the Pokémon
-static BOOL WbtPartyFilter_Excludes(const WbtPartyFilter *filter, u16 species, u16 item, s16 file) {
+static BOOL WorldTournamentPartyFilter_Excludes(const WorldTournamentPartyFilter *filter, u16 species, u16 item,
+                                                s16 file) {
     int i;
 
     if (filter == NULL) {
@@ -139,23 +151,25 @@ static BOOL WbtPartyFilter_Excludes(const WbtPartyFilter *filter, u16 species, u
         }
     }
     for (i = 0; i < filter->fileCount; i++) {
-        if (file != WBT_PARTY_FILE_NONE && file == filter->files[i]) {
+        if (file != WORLD_TOURNAMENT_PARTY_FILE_NONE && file == filter->files[i]) {
             return TRUE;
         }
     }
     return FALSE;
 }
 
-static WbtPartyChoices *WbtPartyChoices_Load(HeapID heapId, u32 arcId, u16 count, const u16 *files) {
-    WbtPartyChoices *choices = GFL_HeapAllocate(heapId, sizeof(WbtPartyChoices), TRUE, "wbt_party.c", 274);
+static WorldTournamentPartyChoices *WorldTournamentPartyChoices_Load(HeapID heapId, u32 arcId, u16 count,
+                                                                     const u16 *files) {
+    WorldTournamentPartyChoices *choices =
+        GFL_HeapAllocate(heapId, sizeof(WorldTournamentPartyChoices), TRUE, "wbt_party.c", 274);
     ArcTool *handle;
     int i;
 
     choices->count = count;
-    choices->choices = GFL_HeapAllocate(heapId, count * sizeof(WbtPartyChoice), TRUE, "wbt_party.c", 276);
+    choices->choices = GFL_HeapAllocate(heapId, count * sizeof(WorldTournamentPartyChoice), TRUE, "wbt_party.c", 276);
     handle = GFL_ArcSysCreateFileHandle(arcId, HEAPID_TAIL(heapId));
     for (i = 0; i < count; i++) {
-        WbtPartyChoice *choice = &choices->choices[i];
+        WorldTournamentPartyChoice *choice = &choices->choices[i];
 
         choice->available = TRUE;
         choice->file = files[i];
@@ -165,20 +179,22 @@ static WbtPartyChoices *WbtPartyChoices_Load(HeapID heapId, u32 arcId, u16 count
     return choices;
 }
 
-static void WbtPartyChoices_Free(WbtPartyChoices *choices) {
+static void WorldTournamentPartyChoices_Free(WorldTournamentPartyChoices *choices) {
     GFL_HeapFree(choices->choices);
     GFL_HeapFree(choices);
 }
 
 // Takes the choices the filter keeps out away, and counts those left
-static u16 WbtPartyChoices_Filter(WbtPartyChoices *choices, WbtPartyFilter *filter) {
+static u16 WorldTournamentPartyChoices_Filter(WorldTournamentPartyChoices *choices,
+                                              WorldTournamentPartyFilter *filter) {
     int count = 0;
     int i;
 
     for (i = 0; i < choices->count; i++) {
-        WbtPartyChoice *choice = &choices->choices[i];
+        WorldTournamentPartyChoice *choice = &choices->choices[i];
 
-        if (WbtPartyFilter_Excludes(filter, choice->data.species, choice->data.item, choice->file) == TRUE) {
+        if (WorldTournamentPartyFilter_Excludes(filter, choice->data.species, choice->data.item, choice->file) ==
+            TRUE) {
             choice->available = FALSE;
         }
         if (choice->available) {
@@ -189,7 +205,7 @@ static u16 WbtPartyChoices_Filter(WbtPartyChoices *choices, WbtPartyFilter *filt
 }
 
 // The index of the choice that is the index-th of those left
-static u16 WbtPartyChoices_GetAvailable(WbtPartyChoices *choices, u32 index) {
+static u16 WorldTournamentPartyChoices_GetAvailable(WorldTournamentPartyChoices *choices, u32 index) {
     u32 i;
 
     for (i = 0; i < choices->count; i++) {
@@ -203,17 +219,19 @@ static u16 WbtPartyChoices_GetAvailable(WbtPartyChoices *choices, u32 index) {
     return i;
 }
 
-static void WbtPartyChoices_Take(WbtPartyChoices *choices, WbtPartyFilter *filter, u16 index) {
-    WbtPartyChoice *choice;
+static void WorldTournamentPartyChoices_Take(WorldTournamentPartyChoices *choices, WorldTournamentPartyFilter *filter,
+                                             u16 index) {
+    WorldTournamentPartyChoice *choice;
 
     choices->choices[index].available = FALSE;
     choice = &choices->choices[index];
-    WbtPartyFilter_AddSpecies(filter, choice->data.species);
-    WbtPartyFilter_AddItem(filter, choice->data.item);
+    WorldTournamentPartyFilter_AddSpecies(filter, choice->data.species);
+    WorldTournamentPartyFilter_AddItem(filter, choice->data.item);
 }
 
-static void WbtPartyChoices_Pick(u16 *dest, WbtPartyChoices *choices, u32 count, WbtPartyFilter *filter,
-                                 MATHRandContext32 *rand, HeapID heapId) {
+static void WorldTournamentPartyChoices_Pick(u16 *dest, WorldTournamentPartyChoices *choices, u32 count,
+                                             WorldTournamentPartyFilter *filter, MATHRandContext32 *rand,
+                                             HeapID heapId) {
     u16 picked[6];
     u16 index;
     int i;
@@ -222,10 +240,10 @@ static void WbtPartyChoices_Pick(u16 *dest, WbtPartyChoices *choices, u32 count,
     i = 0;
     MI_CpuFill8(picked, 0, sizeof(picked));
     for (; i != count; i++) {
-        u32 left = WbtPartyChoices_Filter(choices, filter);
+        u32 left = WorldTournamentPartyChoices_Filter(choices, filter);
 
-        index = WbtPartyChoices_GetAvailable(choices, WbtParty_Random(rand) % left);
-        WbtPartyChoices_Take(choices, filter, index);
+        index = WorldTournamentPartyChoices_GetAvailable(choices, WorldTournamentParty_Random(rand) % left);
+        WorldTournamentPartyChoices_Take(choices, filter, index);
         picked[i] = index;
     }
     for (j = 0; j < i; j++) {
@@ -233,15 +251,15 @@ static void WbtPartyChoices_Pick(u16 *dest, WbtPartyChoices *choices, u32 count,
     }
 }
 
-static void WbtParty_GetRentalFileRange(u32 tournament, u32 group, u16 *first, u16 *last) {
+static void WorldTournamentParty_GetRentalFileRange(u32 tournament, u32 group, u16 *first, u16 *last) {
     int master;
 
     switch (tournament) {
-    case WBT_TOURNAMENT_RENTAL:
+    case WORLD_TOURNAMENT_TOURNAMENT_RENTAL:
     default:
         master = 0;
         break;
-    case WBT_TOURNAMENT_RENTAL_MASTER:
+    case WORLD_TOURNAMENT_TOURNAMENT_RENTAL_MASTER:
         master = 1;
         break;
     }
@@ -249,14 +267,14 @@ static void WbtParty_GetRentalFileRange(u32 tournament, u32 group, u16 *first, u
     *last = sRentalFiles[group][master][1];
 }
 
-static u16 *WbtParty_CreateRentalFiles(u32 tournament, u32 group, HeapID heapId, u16 *count) {
+static u16 *WorldTournamentParty_CreateRentalFiles(u32 tournament, u32 group, HeapID heapId, u16 *count) {
     u16 first;
     u16 last;
     u16 n;
     u16 *files;
     int i;
 
-    WbtParty_GetRentalFileRange(tournament, group, &first, &last);
+    WorldTournamentParty_GetRentalFileRange(tournament, group, &first, &last);
     n = last - first + 1;
     files = GFL_HeapAllocate(heapId, n * sizeof(u16), TRUE, "wbt_party.c", 505);
     for (i = 0; i < n; i++) {
@@ -266,20 +284,21 @@ static u16 *WbtParty_CreateRentalFiles(u32 tournament, u32 group, HeapID heapId,
     return files;
 }
 
-void WbtParty_PickFiles(u16 *dest, WbtPartyFilter *filter, HeapID heapId, u16 fileCount, const u16 *files, u32 arcId,
-                        u8 count, MATHRandContext32 *rand) {
-    WbtPartyChoices *choices;
+void WorldTournamentParty_PickFiles(u16 *dest, WorldTournamentPartyFilter *filter, HeapID heapId, u16 fileCount,
+                                    const u16 *files, u32 arcId, u8 count, MATHRandContext32 *rand) {
+    WorldTournamentPartyChoices *choices;
 
     OS_GetTick();
-    choices = WbtPartyChoices_Load(heapId, arcId, fileCount, files);
-    WbtPartyChoices_Pick(dest, choices, count, filter, rand, heapId);
-    WbtPartyChoices_Free(choices);
+    choices = WorldTournamentPartyChoices_Load(heapId, arcId, fileCount, files);
+    WorldTournamentPartyChoices_Pick(dest, choices, count, filter, rand, heapId);
+    WorldTournamentPartyChoices_Free(choices);
     OS_GetTick();
 }
 
-static void WbtParty_MakeParty(WbtSystem *sys, PokeParty *party, u32 id, u8 iv, u8 count, const u16 *species) {
+static void WorldTournamentParty_MakeParty(WbtSystem *sys, PokeParty *party, u32 id, u8 iv, u8 count,
+                                           const u16 *species) {
     HeapID heapId = HEAPID_TAIL(sys->heapId);
-    WbtPartyFilter *filter = WbtPartyFilter_Create(heapId, sys->tournament);
+    WorldTournamentPartyFilter *filter = WorldTournamentPartyFilter_Create(heapId, sys->tournament);
     u16 fileCount;
     u16 picked[6];
     u16 *files;
@@ -288,35 +307,37 @@ static void WbtParty_MakeParty(WbtSystem *sys, PokeParty *party, u32 id, u8 iv, 
 
     if (species != NULL) {
         for (i = 0; i < count; i++) {
-            WbtPartyFilter_AddSpecies(filter, species[i]);
+            WorldTournamentPartyFilter_AddSpecies(filter, species[i]);
         }
     }
     MI_CpuFill8(picked, 0, sizeof(picked));
     switch (sys->rentalMode) {
-    case WBT_RENTAL_MODE_FIRST_POOL:
+    case WORLD_TOURNAMENT_RENTAL_MODE_FIRST_POOL:
     default:
-        files = WbtParty_CreateRentalFiles(sys->tournament, 0, heapId, &fileCount);
-        WbtParty_PickFiles(picked, filter, heapId, fileCount, files, 257, count, NULL);
+        files = WorldTournamentParty_CreateRentalFiles(sys->tournament, 0, heapId, &fileCount);
+        WorldTournamentParty_PickFiles(picked, filter, heapId, fileCount, files, 257, count, NULL);
         GFL_HeapFree(files);
         break;
-    case WBT_RENTAL_MODE_SECOND_POOL:
-        files = WbtParty_CreateRentalFiles(sys->tournament, 1, heapId, &fileCount);
-        WbtParty_PickFiles(picked, filter, heapId, fileCount, files, 257, count, NULL);
+    case WORLD_TOURNAMENT_RENTAL_MODE_SECOND_POOL:
+        files = WorldTournamentParty_CreateRentalFiles(sys->tournament, 1, heapId, &fileCount);
+        WorldTournamentParty_PickFiles(picked, filter, heapId, fileCount, files, 257, count, NULL);
         GFL_HeapFree(files);
         break;
-    case WBT_RENTAL_MODE_MIXED_POOLS:
-        files = WbtParty_CreateRentalFiles(sys->tournament, 1, heapId, &fileCount);
-        WbtParty_PickFiles(picked, filter, heapId, fileCount, files, 257, WBT_RENTAL_MIXED_SECOND_POOL_COUNT, NULL);
+    case WORLD_TOURNAMENT_RENTAL_MODE_MIXED_POOLS:
+        files = WorldTournamentParty_CreateRentalFiles(sys->tournament, 1, heapId, &fileCount);
+        WorldTournamentParty_PickFiles(picked, filter, heapId, fileCount, files, 257,
+                                       WORLD_TOURNAMENT_RENTAL_MIXED_SECOND_POOL_COUNT, NULL);
         GFL_HeapFree(files);
-        if (count > WBT_RENTAL_MIXED_SECOND_POOL_COUNT) {
-            files = WbtParty_CreateRentalFiles(sys->tournament, 0, heapId, &fileCount);
-            WbtParty_PickFiles(&picked[WBT_RENTAL_MIXED_SECOND_POOL_COUNT], filter, heapId, fileCount, files, 257,
-                               count - WBT_RENTAL_MIXED_SECOND_POOL_COUNT, NULL);
+        if (count > WORLD_TOURNAMENT_RENTAL_MIXED_SECOND_POOL_COUNT) {
+            files = WorldTournamentParty_CreateRentalFiles(sys->tournament, 0, heapId, &fileCount);
+            WorldTournamentParty_PickFiles(&picked[WORLD_TOURNAMENT_RENTAL_MIXED_SECOND_POOL_COUNT], filter, heapId,
+                                           fileCount, files, 257,
+                                           count - WORLD_TOURNAMENT_RENTAL_MIXED_SECOND_POOL_COUNT, NULL);
             GFL_HeapFree(files);
         }
         break;
     }
-    WbtPartyFilter_Free(filter);
+    WorldTournamentPartyFilter_Free(filter);
     pkms = GFL_HeapAllocate(HEAPID_TAIL(heapId), 6 * sizeof(BSubwayPokemon), FALSE, "wbt_party.c", 626);
     for (i = 0; i < count; i++) {
         BtlInst_MakeRomPokemon(&pkms[i], 257, picked[i], id, 0, iv, i, 0, heapId);
@@ -333,7 +354,7 @@ void WbtParty_MakeRentalParty(WbtSystem *sys, u32 rentalMode, PlayerInfo *player
     PartyPkm *pkm;
     int i;
 
-    WbtParty_MakeParty(sys, sys->initialParty, 41122, 20, 6, NULL);
+    WorldTournamentParty_MakeParty(sys, sys->initialParty, 41122, 20, 6, NULL);
     heapId = HEAPID_TAIL(sys->heapId);
     name = GFL_StrBufCreate(14, heapId);
     msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_PARTY, heapId);
@@ -355,7 +376,7 @@ void WbtParty_MakeRentalParty(WbtSystem *sys, u32 rentalMode, PlayerInfo *player
 void WbtParty_MakeOpponentParty(WbtSystem *sys) {
     u32 count = WbtSystem_GetEntryCount(sys);
     int n = PokeParty_GetPkmCount(sys->playerParty);
-    u8 iv = WbtEntrant_GetIv(WbtBattle_GetOpponent(sys));
+    u8 iv = WorldTournamentEntrant_GetIv(WbtBattle_GetOpponent(sys));
     u16 species[6];
     int i;
 
@@ -363,5 +384,5 @@ void WbtParty_MakeOpponentParty(WbtSystem *sys) {
     for (i = 0; i < n; i++) {
         species[i] = PokeParty_GetParam(PokeParty_GetPkm(sys->playerParty, i), PKM_PARAM_SPECIES, NULL);
     }
-    WbtParty_MakeParty(sys, sys->opponentParty, 12345, iv, count, species);
+    WorldTournamentParty_MakeParty(sys, sys->opponentParty, 12345, iv, count, species);
 }

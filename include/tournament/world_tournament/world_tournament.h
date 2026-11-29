@@ -14,48 +14,48 @@
 
 // Tournament IDs, in PWT_TOURNAMENT_INFO order; the first Driftveil visit uses a separate ID.
 enum {
-    WBT_TOURNAMENT_NONE = 0,
-    WBT_TOURNAMENT_CHAMPIONS = 1,
+    WORLD_TOURNAMENT_TOURNAMENT_NONE = 0,
+    WORLD_TOURNAMENT_TOURNAMENT_CHAMPIONS = 1,
     WBT_TOURNAMENT_TYPE_EXPERT = 2,
     WBT_TOURNAMENT_DOWNLOADED = 3,
-    WBT_TOURNAMENT_DRIFTVEIL = 4,
-    WBT_TOURNAMENT_UNOVA_LEADERS = 5,
-    WBT_TOURNAMENT_KANTO_LEADERS = 6,
-    WBT_TOURNAMENT_JOHTO_LEADERS = 7,
-    WBT_TOURNAMENT_HOENN_LEADERS = 8,
-    WBT_TOURNAMENT_SINNOH_LEADERS = 9,
-    WBT_TOURNAMENT_WORLD_LEADERS = 10,
-    WBT_TOURNAMENT_DRIFTVEIL_FIRST = 11,
-    WBT_TOURNAMENT_RENTAL = 12,
-    WBT_TOURNAMENT_RENTAL_MASTER = 13,
-    WBT_TOURNAMENT_MIX = 14,
-    WBT_TOURNAMENT_MIX_MASTER = 15,
-    WBT_TOURNAMENT_MAX = 16,
+    WORLD_TOURNAMENT_TOURNAMENT_DRIFTVEIL = 4,
+    WORLD_TOURNAMENT_TOURNAMENT_UNOVA_LEADERS = 5,
+    WORLD_TOURNAMENT_TOURNAMENT_KANTO_LEADERS = 6,
+    WORLD_TOURNAMENT_TOURNAMENT_JOHTO_LEADERS = 7,
+    WORLD_TOURNAMENT_TOURNAMENT_HOENN_LEADERS = 8,
+    WORLD_TOURNAMENT_TOURNAMENT_SINNOH_LEADERS = 9,
+    WORLD_TOURNAMENT_TOURNAMENT_WORLD_LEADERS = 10,
+    WORLD_TOURNAMENT_TOURNAMENT_DRIFTVEIL_FIRST = 11,
+    WORLD_TOURNAMENT_TOURNAMENT_RENTAL = 12,
+    WORLD_TOURNAMENT_TOURNAMENT_RENTAL_MASTER = 13,
+    WORLD_TOURNAMENT_TOURNAMENT_MIX = 14,
+    WORLD_TOURNAMENT_TOURNAMENT_MIX_MASTER = 15,
+    WORLD_TOURNAMENT_TOURNAMENT_MAX = 16,
 };
 
 // Save records 0 to 16 are the Type Expert Tournament's Pokemon types.
 enum {
-    WBT_RECORD_CHAMPIONS = 17,
-    WBT_RECORD_DRIFTVEIL = 18,
-    WBT_RECORD_UNOVA_LEADERS = 19,
-    WBT_RECORD_KANTO_LEADERS = 20,
-    WBT_RECORD_JOHTO_LEADERS = 21,
-    WBT_RECORD_HOENN_LEADERS = 22,
-    WBT_RECORD_SINNOH_LEADERS = 23,
-    WBT_RECORD_WORLD_LEADERS = 24,
-    WBT_RECORD_RENTAL = 25,
-    WBT_RECORD_RENTAL_MASTER = 26,
-    WBT_RECORD_MIX = 27,
-    WBT_RECORD_MIX_MASTER = 28,
-    WBT_RECORD_MAX = 29,
+    WORLD_TOURNAMENT_RECORD_CHAMPIONS = 17,
+    WORLD_TOURNAMENT_RECORD_DRIFTVEIL = 18,
+    WORLD_TOURNAMENT_RECORD_UNOVA_LEADERS = 19,
+    WORLD_TOURNAMENT_RECORD_KANTO_LEADERS = 20,
+    WORLD_TOURNAMENT_RECORD_JOHTO_LEADERS = 21,
+    WORLD_TOURNAMENT_RECORD_HOENN_LEADERS = 22,
+    WORLD_TOURNAMENT_RECORD_SINNOH_LEADERS = 23,
+    WORLD_TOURNAMENT_RECORD_WORLD_LEADERS = 24,
+    WORLD_TOURNAMENT_RECORD_RENTAL = 25,
+    WORLD_TOURNAMENT_RECORD_RENTAL_MASTER = 26,
+    WORLD_TOURNAMENT_RECORD_MIX = 27,
+    WORLD_TOURNAMENT_RECORD_MIX_MASTER = 28,
+    WORLD_TOURNAMENT_RECORD_MAX = 29,
 };
 
 // Rule groups: the unrestricted and restricted regulation tables, type rules, or a download.
 enum {
-    WBT_TOURNAMENT_KIND_UNRESTRICTED = 0,
-    WBT_TOURNAMENT_KIND_RESTRICTED = 1,
-    WBT_TOURNAMENT_KIND_TYPE_EXPERT = 2,
-    WBT_TOURNAMENT_KIND_DOWNLOADED = 4,
+    WORLD_TOURNAMENT_TOURNAMENT_KIND_UNRESTRICTED = 0,
+    WORLD_TOURNAMENT_TOURNAMENT_KIND_RESTRICTED = 1,
+    WORLD_TOURNAMENT_TOURNAMENT_KIND_TYPE_EXPERT = 2,
+    WORLD_TOURNAMENT_TOURNAMENT_KIND_DOWNLOADED = 4,
 };
 
 // The four battle styles; MAX is the initial, unselected value.
@@ -64,24 +64,24 @@ enum {
     WBT_STYLE_DOUBLE = 1,
     WBT_STYLE_TRIPLE = 2,
     WBT_STYLE_ROTATION = 3,
-    WBT_STYLE_MAX = 4,
+    WORLD_TOURNAMENT_STYLE_MAX = 4,
 };
 
 // Script stages: preview before the first match, the three matches, then completion.
 enum {
-    WBT_ROUND_NONE = 0,
-    WBT_ROUND_PREVIEW = 1,
-    WBT_ROUND_FIRST = 2,
-    WBT_ROUND_SEMIFINAL = 3,
-    WBT_ROUND_FINAL = 4,
-    WBT_ROUND_COMPLETE = 5,
+    WORLD_TOURNAMENT_ROUND_NONE = 0,
+    WORLD_TOURNAMENT_ROUND_PREVIEW = 1,
+    WORLD_TOURNAMENT_ROUND_FIRST = 2,
+    WORLD_TOURNAMENT_ROUND_SEMIFINAL = 3,
+    WORLD_TOURNAMENT_ROUND_FINAL = 4,
+    WORLD_TOURNAMENT_ROUND_COMPLETE = 5,
 };
 
 // Rental file pools; mixed mode takes three from the second pool before the first.
 enum {
-    WBT_RENTAL_MODE_FIRST_POOL = 0,
-    WBT_RENTAL_MODE_SECOND_POOL = 1,
-    WBT_RENTAL_MODE_MIXED_POOLS = 2,
+    WORLD_TOURNAMENT_RENTAL_MODE_FIRST_POOL = 0,
+    WORLD_TOURNAMENT_RENTAL_MODE_SECOND_POOL = 1,
+    WORLD_TOURNAMENT_RENTAL_MODE_MIXED_POOLS = 2,
 };
 
 // A Trainer of the tournaments, from arc 247
@@ -111,11 +111,11 @@ typedef struct {
     u16 winBgm;
     // Nonzero when the Trainer has a special Pokémon
     u16 specialPokemon;
-} WbtTrainer;
+} WorldTournamentTrainer;
 
 typedef struct {
     u32 count;
-    WbtTrainer trainers[];
+    WorldTournamentTrainer trainers[];
 } WbtTrainers;
 
 // One of the eight Trainers of a tournament
@@ -138,17 +138,17 @@ typedef struct {
 
 // WbtEntrant's kind
 enum {
-    WBT_ENTRANT_KIND_TABLE,
-    WBT_ENTRANT_KIND_DOWNLOADED,
-    WBT_ENTRANT_KIND_DOWNLOADED_TABLE,
-    WBT_ENTRANT_KIND_PLAYER,
+    WORLD_TOURNAMENT_ENTRANT_KIND_TABLE,
+    WORLD_TOURNAMENT_ENTRANT_KIND_DOWNLOADED,
+    WORLD_TOURNAMENT_ENTRANT_KIND_DOWNLOADED_TABLE,
+    WORLD_TOURNAMENT_ENTRANT_KIND_PLAYER,
 };
 
 // The result of a match of the bracket: whether the first Trainer won, and how
 typedef struct {
     u8 firstWon;
     u8 score;
-} WbtMatch;
+} WorldTournamentMatch;
 
 struct WbtSystem {
     HeapID heapId;
@@ -170,9 +170,9 @@ struct WbtSystem {
     u64 seed;
     MATHRandContext32 rand;
     WbtEntrant entrants[8];
-    WbtMatch matches[7];
+    WorldTournamentMatch matches[7];
     Regulation regulation;
-    // The rule WbtSystem_GetExtraRule makes for the party screen
+    // The rule WorldTournamentSystem_GetExtraRule makes for the party screen
     RegulationExtraRule extraRule;
     u8 padding18E[2];
     // Whether the downloaded tournament of the slot downloadSlot is in the save and its checksum holds
@@ -237,101 +237,101 @@ typedef struct {
     u8 type;
     u8 isPlayer;
     u8 padB;
-} WbtSetupEntrant;
+} WorldTournamentSetupEntrant;
 
 typedef struct {
     u32 firstWon;
     u8 message;
     u8 pad5[3];
-} WbtSetupMatch;
+} WorldTournamentSetupMatch;
 
 typedef struct {
     GameSystem *gsys;
     u32 mode;
-    WbtSetupEntrant entrants[8];
-    WbtSetupMatch firstRound[4];
-    WbtSetupMatch secondRound[2];
+    WorldTournamentSetupEntrant entrants[8];
+    WorldTournamentSetupMatch firstRound[4];
+    WorldTournamentSetupMatch secondRound[2];
     StrBuf *tournamentName;
     StrBuf *styleName;
     // Whether the list screen runs through EventFieldSubprocessTransition_Create
     u32 useTransition;
-} WbtSetup;
+} WorldTournamentSetup;
 
 // wbt_system.c
-WbtSystem *WbtSystem_Create(HeapID heapId, BOOL clearOpponentSlots);
-void WbtSystem_Free(WbtSystem *sys);
-void WbtSystem_SetTournament(WbtSystem *sys, u32 tournament);
+WbtSystem *WorldTournamentSystem_Create(HeapID heapId, BOOL clearOpponentSlots);
+void WorldTournamentSystem_Free(WbtSystem *sys);
+void WorldTournamentSystem_SetTournament(WbtSystem *sys, u32 tournament);
 u32 WbtSystem_GetTournament(WbtSystem *sys);
-void WbtSystem_SetStyle(WbtSystem *sys, u32 style);
-u32 WbtSystem_GetStyle(WbtSystem *sys);
-void WbtSystem_SetType(WbtSystem *sys, u8 type);
-u8 WbtSystem_GetType(WbtSystem *sys);
-void WbtSystem_SetCategory(WbtSystem *sys, u32 value);
+void WorldTournamentSystem_SetStyle(WbtSystem *sys, u32 style);
+u32 WorldTournamentSystem_GetStyle(WbtSystem *sys);
+void WorldTournamentSystem_SetType(WbtSystem *sys, u8 type);
+u8 WorldTournamentSystem_GetType(WbtSystem *sys);
+void WorldTournamentSystem_SetCategory(WbtSystem *sys, u32 value);
 u32 WbtSystem_GetCategory(WbtSystem *sys);
-void WbtSystem_SetRound(WbtSystem *sys, u32 round);
+void WorldTournamentSystem_SetRound(WbtSystem *sys, u32 round);
 u32 WbtSystem_GetRound(WbtSystem *sys);
-u64 WbtSystem_GetSeed(WbtSystem *sys);
+u64 WorldTournamentSystem_GetSeed(WbtSystem *sys);
 void WbtSystem_SetDownloadSlot(WbtSystem *sys, u8 value);
 u8 WbtSystem_GetDownloadSlot(WbtSystem *sys);
 void WbtSystem_SetResultVar(WbtSystem *sys, u16 *var);
-u16 *WbtSystem_GetResultVar(WbtSystem *sys);
+u16 *WorldTournamentSystem_GetResultVar(WbtSystem *sys);
 void WbtSystem_SetUseBattleBox(WbtSystem *sys, u8 value);
 void WbtSystem_SetPartyList(WbtSystem *sys, WbtPartyList *list);
 WbtPartyList *WbtSystem_GetPartyList(WbtSystem *sys);
 void WbtSystem_SetRentalMode(WbtSystem *sys, u32 value);
-WbtEntrant *WbtSystem_GetEntrant(WbtSystem *sys, u32 index);
+WbtEntrant *WorldTournamentSystem_GetEntrant(WbtSystem *sys, u32 index);
 WbtEntrant *WbtSystem_GetPlayerEntrant(WbtSystem *sys);
-void WbtSystem_LoadTournamentName(WbtSystem *sys, u32 tournament, StrBuf *stringBuffer);
+void WorldTournamentSystem_LoadTournamentName(WbtSystem *sys, u32 tournament, StrBuf *stringBuffer);
 PokeParty *WbtSystem_GetPlayerParty(WbtSystem *sys);
 PokeParty *WbtSystem_GetOpponentParty(WbtSystem *sys);
 // The number of Pokémon each Trainer enters with, by the battle style
 u32 WbtSystem_GetEntryCount(WbtSystem *sys);
-u32 WbtEntrant_GetRank(WbtEntrant *entrant);
-u8 WbtEntrant_GetIv(WbtEntrant *entrant);
-u32 WbtEntrant_GetDownloadedRound(WbtEntrant *entrant);
-u8 WbtEntrant_GetTrainerId(WbtEntrant *entrant);
+u32 WorldTournamentEntrant_GetRank(WbtEntrant *entrant);
+u8 WorldTournamentEntrant_GetIv(WbtEntrant *entrant);
+u32 WorldTournamentEntrant_GetDownloadedRound(WbtEntrant *entrant);
+u8 WorldTournamentEntrant_GetTrainerId(WbtEntrant *entrant);
 u16 WbtEntrant_GetTrainerClass(WbtEntrant *entrant);
-u32 WbtEntrant_GetKind(WbtEntrant *entrant);
-void WbtEntrant_GetName(const WbtEntrant *entrant, StrBuf *dest);
-u32 WbtEntrant_HasSpecialPokemon(WbtEntrant *entrant);
-void WbtSystem_SetPickedParty(WbtSystem *sys, GameData *gameData);
+u32 WorldTournamentEntrant_GetKind(WbtEntrant *entrant);
+void WorldTournamentEntrant_GetName(const WbtEntrant *entrant, StrBuf *dest);
+u32 WorldTournamentEntrant_HasSpecialPokemon(WbtEntrant *entrant);
+void WorldTournamentSystem_SetPickedParty(WbtSystem *sys, GameData *gameData);
 u8 WbtSystem_GetRegulationId(WbtSystem *sys);
 Regulation *WbtSystem_GetRegulation(WbtSystem *sys);
-RegulationExtraRule *WbtSystem_GetExtraRule(WbtSystem *sys);
-u32 WbtSystem_GetOpponentSeat(WbtSystem *sys);
-void WbtSystem_PlayFirstRounds(WbtSystem *sys, MATHRandContext32 *rand);
+RegulationExtraRule *WorldTournamentSystem_GetExtraRule(WbtSystem *sys);
+u32 WorldTournamentSystem_GetOpponentSeat(WbtSystem *sys);
+void WorldTournamentSystem_PlayFirstRounds(WbtSystem *sys, MATHRandContext32 *rand);
 
 // wbt_tool.c
 // Load a Trainer's name and Trainer class from message files 409 and 410
-void WbtTool_LoadTrainerName(HeapID heapId, u32 message, StrBuf *stringBuffer);
-void WbtTool_LoadTrainerClassName(HeapID heapId, u32 message, StrBuf *stringBuffer);
+void WorldTournamentTool_LoadTrainerName(HeapID heapId, u32 message, StrBuf *stringBuffer);
+void WorldTournamentTool_LoadTrainerClassName(HeapID heapId, u32 message, StrBuf *stringBuffer);
 WbtTrainers *WbtTrainers_Load(HeapID heapId);
 void WbtTrainers_Free(WbtTrainers *trainers);
-void WbtTrainers_Get(WbtTrainers *trainers, u32 index, WbtTrainer *dest);
+void WorldTournamentTrainers_Get(WbtTrainers *trainers, u32 index, WorldTournamentTrainer *dest);
 BOOL WbtTrainers_IsValid(WbtTrainers *trainers, u8 index);
 u16 WbtTrainers_GetObjCode(WbtTrainers *trainers, u8 index);
 int WbtTrainers_GetRank(WbtTrainers *trainers, u8 index);
 // The battle styles: single, double, triple and rotation
-void WbtStyle_LoadName(int style, StrBuf *stringBuffer);
-u8 WbtStyle_GetPokemonCount(int style);
-u32 WbtStyle_GetBattleMode(int style);
-int WbtStyle_Clamp(int style);
+void WorldTournamentStyle_LoadName(int style, StrBuf *stringBuffer);
+u8 WorldTournamentStyle_GetPokemonCount(int style);
+u32 WorldTournamentStyle_GetBattleMode(int style);
+int WorldTournamentStyle_Clamp(int style);
 // The type that most of the party's Pokémon have, or a random one of those that tie
-u8 WbtTool_GetPartyMainType(PokeParty *party, u64 seed);
+u8 WorldTournamentTool_GetPartyMainType(PokeParty *party, u64 seed);
 // Whether the tournament is open, by the wins that the save counts
 BOOL WbtTournament_IsOpen(GameData *gameData, u32 tournament);
 // Whether winning the tournament would open another
 BOOL WbtTournament_WouldOpen(GameData *gameData, u32 won, u32 tournament);
 // The save's count of the tournament, where type is the Type Expert Tournament's
-u32 WbtTournament_GetRecord(u32 tournament, u32 type);
+u32 WorldTournamentTournament_GetRecord(u32 tournament, u32 type);
 // The tournament whose wins a count of the save counts
-u32 WbtTournament_FromRecord(int record);
-u32 WbtTournament_GetKind(u32 tournament);
+u32 WorldTournamentTournament_FromRecord(int record);
+u32 WorldTournamentTournament_GetKind(u32 tournament);
 BOOL WbtTournament_IsInCategory(u32 tournament, u32 value);
-u16 WbtTournament_GetTrainerArc(u32 tournament);
+u16 WorldTournamentTournament_GetTrainerArc(u32 tournament);
 // The Battle Points for winning the tournament in the battle style
-u32 WbtTournament_GetBattlePoints(u32 tournament, int style);
-u8 WbtTool_GetDownloadedTrainerClass(u32 index);
+u32 WorldTournamentTournament_GetBattlePoints(u32 tournament, int style);
+u8 WorldTournamentTool_GetDownloadedTrainerClass(u32 index);
 
 // What wbt_setup.c fills in for overlay 326's screens
 typedef struct {
@@ -355,13 +355,13 @@ typedef struct {
 } WbtOv326Param2;
 
 // wbt_setup.c
-WbtSetup *WbtSetup_Create(HeapID heapId, GameSystem *gsys);
-void WbtSetup_Free(WbtSetup *setup);
-void WbtSetup_Load(GameSystem *gsys, WbtSystem *sys, WbtSetup *setup);
+WorldTournamentSetup *WorldTournamentSetup_Create(HeapID heapId, GameSystem *gsys);
+void WorldTournamentSetup_Free(WorldTournamentSetup *setup);
+void WorldTournamentSetup_Load(GameSystem *gsys, WbtSystem *sys, WorldTournamentSetup *setup);
 WbtOv326Param *WbtSetup_CreateWinRecordParam(HeapID heapId, GameSystem *gsys, u16 *var);
-void WbtSetup_FreeWinRecordParam(WbtOv326Param *param);
+void WorldTournamentSetup_FreeWinRecordParam(WbtOv326Param *param);
 WbtOv326Param2 *WbtSetup_CreateDownloadParam(HeapID heapId, GameSystem *gsys, u32 mode, u16 *yesVar, u16 *slotVar);
-void WbtSetup_FreeDownloadParam(WbtOv326Param2 *param);
+void WorldTournamentSetup_FreeDownloadParam(WbtOv326Param2 *param);
 
 // wbt_party.c
 // What a party picked from the Battle Subway's Pokémon may not repeat: the species, unless allowSameSpecies is set, the
@@ -375,16 +375,16 @@ typedef struct {
     u16 *items;
     // 0xffff for none
     u16 *files;
-} WbtPartyFilter;
+} WorldTournamentPartyFilter;
 
-WbtPartyFilter *WbtPartyFilter_Create(HeapID heapId, u32 tournament);
-void WbtPartyFilter_Free(WbtPartyFilter *filter);
-void WbtPartyFilter_AddItem(WbtPartyFilter *filter, u16 item);
-void WbtPartyFilter_AddSpecies(WbtPartyFilter *filter, u16 species);
-void WbtPartyFilter_AddFile(WbtPartyFilter *filter, s16 file);
+WorldTournamentPartyFilter *WorldTournamentPartyFilter_Create(HeapID heapId, u32 tournament);
+void WorldTournamentPartyFilter_Free(WorldTournamentPartyFilter *filter);
+void WorldTournamentPartyFilter_AddItem(WorldTournamentPartyFilter *filter, u16 item);
+void WorldTournamentPartyFilter_AddSpecies(WorldTournamentPartyFilter *filter, u16 species);
+void WorldTournamentPartyFilter_AddFile(WorldTournamentPartyFilter *filter, s16 file);
 // Picks count of the files at random, as the filter allows, and adds them to the filter
-void WbtParty_PickFiles(u16 *dest, WbtPartyFilter *filter, HeapID heapId, u16 fileCount, const u16 *files, u32 arcId,
-                        u8 count, MATHRandContext32 *rand);
+void WorldTournamentParty_PickFiles(u16 *dest, WorldTournamentPartyFilter *filter, HeapID heapId, u16 fileCount,
+                                    const u16 *files, u32 arcId, u8 count, MATHRandContext32 *rand);
 void WbtParty_MakeRentalParty(WbtSystem *sys, u32 rentalMode, PlayerInfo *playerInfo, u16 placeName);
 void WbtParty_MakeOpponentParty(WbtSystem *sys);
 

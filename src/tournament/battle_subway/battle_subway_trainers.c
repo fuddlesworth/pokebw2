@@ -20,7 +20,7 @@
 
 // Battle Subway trainer selection and team construction. The file name is descriptive; the ROM gives none here.
 
-static inline u16 BSubwayScr_PickTrainerInRanges(BSubwayScrWork *bsw, const BSubwayTrainerRange *ranges, u16 level);
+static inline u16 BSubwayScript_PickTrainerInRanges(BSubwayScrWork *bsw, const BSubwayTrainerRange *ranges, u16 level);
 
 BtlSetup *BsubwayScr_CreateBtlSetup(BSubwayScrWork *bsw, GameSystem *gsys) {
     PokeParty *party;
@@ -30,7 +30,7 @@ BtlSetup *BsubwayScr_CreateBtlSetup(BSubwayScrWork *bsw, GameSystem *gsys) {
     s32 i;
 
     party = PokeParty_Create(0x8004);
-    source = BsubwayScr_GetParty(bsw);
+    source = BattleSubwayScript_GetParty(bsw);
     PokeParty_InitCore(party, bsw->memberCount);
     for (i = 0; i < bsw->memberCount; i++) {
         pkm = PokeParty_GetPkm(source, bsw->memberSlots[i]);
@@ -81,14 +81,14 @@ static const BSubwayTrainerRange sSuperLastTrainerRanges[4] = {
     { 220, 239 },
 };
 
-static inline u16 BSubwayScr_PickTrainerInRanges(BSubwayScrWork *bsw, const BSubwayTrainerRange *ranges, u16 level) {
+static inline u16 BSubwayScript_PickTrainerInRanges(BSubwayScrWork *bsw, const BSubwayTrainerRange *ranges, u16 level) {
     const BSubwayTrainerRange *range = ranges + level;
     u16 count = range->max - range->min + 1;
 
     return range->min + randFFFFFFFFdivFFFF(bsw) % count;
 }
 
-u16 BsubwayScr_DrawTrainerNo(BSubwayScrWork *bsw, u16 level, u8 index, u32 mode, u8 side) {
+u16 BattleSubwayScreen_DrawTrainerNumber(BSubwayScrWork *bsw, u16 level, u8 index, u32 mode, u8 side) {
     BOOL super;
     s32 boss;
     u16 trainerId;
@@ -153,16 +153,16 @@ u16 BsubwayScr_DrawTrainerNo(BSubwayScrWork *bsw, u16 level, u8 index, u32 mode,
     } else if (!super) {
         if (level < 3) {
             if (index < 6) {
-                trainerId = BSubwayScr_PickTrainerInRanges(bsw, sNormalTrainerRanges, level);
+                trainerId = BSubwayScript_PickTrainerInRanges(bsw, sNormalTrainerRanges, level);
             } else if (level < 2) {
-                trainerId = BSubwayScr_PickTrainerInRanges(bsw, sNormalLastTrainerRanges, level);
+                trainerId = BSubwayScript_PickTrainerInRanges(bsw, sNormalLastTrainerRanges, level);
             }
         }
     } else if (level < 4) {
         if (index < 6) {
-            trainerId = BSubwayScr_PickTrainerInRanges(bsw, sSuperTrainerRanges, level);
+            trainerId = BSubwayScript_PickTrainerInRanges(bsw, sSuperTrainerRanges, level);
         } else {
-            trainerId = BSubwayScr_PickTrainerInRanges(bsw, sSuperLastTrainerRanges, level);
+            trainerId = BSubwayScript_PickTrainerInRanges(bsw, sSuperLastTrainerRanges, level);
         }
     } else {
         trainerId = sSuperTopTrainerRange[0].min +
@@ -171,12 +171,12 @@ u16 BsubwayScr_DrawTrainerNo(BSubwayScrWork *bsw, u16 level, u8 index, u32 mode,
     return trainerId;
 }
 
-BOOL BsubwayScr_CreateTrainer(BSubwayScrWork *bsw, BSubwayTrainer *trainer, u16 trainerId, u32 count,
-                              const u16 *species, const u16 *items, BSubwayTeamConfig *config, HeapID heapId) {
+BOOL BattleSubwayScript_CreateTrainer(BSubwayScrWork *bsw, BSubwayTrainer *trainer, u16 trainerId, u32 count,
+                                      const u16 *species, const u16 *items, BSubwayTeamConfig *config, HeapID heapId) {
     return BtlInst_MakeRomTrainerAndTeam(trainer, trainerId, count, species, items, config, heapId);
 }
 
-u8 BsubwayScr_GetMonIv(u32 value) {
+u8 BattleSubwayScript_GetMonIv(u32 value) {
     if (value < 100) {
         return 3;
     }
@@ -201,14 +201,14 @@ u8 BsubwayScr_GetMonIv(u32 value) {
     return 31;
 }
 
-void BsubwayScr_CreatePartnerMons(BSubwayScrWork *bsw, BSubwayTrainer *trainer, u16 trainerId, u32 count,
-                                  const BSubwayTeamConfig *config, HeapID heapId) {
+void BattleSubwayScript_CreatePartnerMons(BSubwayScrWork *bsw, BSubwayTrainer *trainer, u16 trainerId, u32 count,
+                                          const BSubwayTeamConfig *config, HeapID heapId) {
     u8 iv;
     void *temp;
     s32 i;
 
     temp = BtlInst_MakeRomTrainer(trainer, 0xd4, trainerId, 15, heapId);
-    iv = BsubwayScr_GetMonIv(trainerId);
+    iv = BattleSubwayScript_GetMonIv(trainerId);
     for (i = 0; i < 2; i++) {
         BtlInst_MakeRomPokemon(&trainer->pokemon[i], 0xd3, config->files[i], config->id, config->pids[i], iv, i, count,
                                heapId);
