@@ -18,7 +18,7 @@ enum {
 // or Pokéstar Studios' block keeps, and back
 
 // Makes a party Pokémon of a recorded one, which it encrypts
-void BattleRecordTool_LoadPkm(BattleRecordPkm *rec, PartyPkm *pkm);
+void BattleRecordTool_LoadPkm(BattleRecordPkm *record, PartyPkm *pkm);
 // Store a battle's setup in the loaded video, or in Pokéstar Studios' block when setup->studioMode is 1 or 2, and load
 // it from either, by BATTLE_REC_TOOL_SOURCE_*
 void BattleRecordTool_StoreSetup(BtlSetup *setup);

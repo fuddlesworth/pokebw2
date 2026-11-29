@@ -32,7 +32,7 @@ u32 AreaData_GetTexSetID(AreaData *areaData) {
 }
 
 u32 AreaData_GetSRTAnimID(AreaData *areaData) {
-    u32 id = areaData->srtAnmId;
+    u32 id = areaData->srtAnimId;
 
     if (id == AREA_ANIM_NONE) {
         return 0xffffffff;

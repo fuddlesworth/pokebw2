@@ -13,7 +13,7 @@
 
 // The model and animations of the sparkle
 typedef struct {
-    u8 anmCount;
+    u8 animCount;
     u16 mdlId;
     u16 animIds[4];
 } FunfestSparkleSpec;
@@ -102,11 +102,11 @@ static void FunfestSparkleObj_Create(FunfestSparkleObj *obj, FieldEffectFunfestS
     int i;
 
     obj->mdl = GFL_G3DMdlCreate(effect->mdlResource, 0, effect->mdlResource);
-    for (i = 0; i < effect->spec.anmCount; i++) {
+    for (i = 0; i < effect->spec.animCount; i++) {
         obj->anms[i] = GFL_G3DAnimCreate(obj->mdl, effect->animResource[i], 0);
     }
-    obj->actor = GFL_G3DActorCreate(obj->mdl, obj->anms, effect->spec.anmCount);
-    for (i = 0; i < effect->spec.anmCount; i++) {
+    obj->actor = GFL_G3DActorCreate(obj->mdl, obj->anms, effect->spec.animCount);
+    for (i = 0; i < effect->spec.animCount; i++) {
         GFL_G3DActorBindAnim(obj->actor, i);
     }
 }
@@ -114,7 +114,7 @@ static void FunfestSparkleObj_Create(FunfestSparkleObj *obj, FieldEffectFunfestS
 static void FunfestSparkleObj_Free(FunfestSparkleObj *obj, FieldEffectFunfestSparkle *effect) {
     int i;
 
-    for (i = 0; i < effect->spec.anmCount; i++) {
+    for (i = 0; i < effect->spec.animCount; i++) {
         GFL_G3DAnimFree(obj->anms[i]);
     }
     GFL_G3DActorFree(obj->actor);
@@ -127,7 +127,7 @@ static void FieldEffectFunfestSparkle_LoadModel(FieldEffectFunfestSparkle *effec
 
     effect->mdlResource = GFL_G3DSystemReadArcToolResource(arc, spec->mdlId);
     GFL_G3DResourceUploadTexData(effect->mdlResource);
-    for (i = 0; i < spec->anmCount; i++) {
+    for (i = 0; i < spec->animCount; i++) {
         effect->animResource[i] = GFL_G3DSystemReadArcToolResource(arc, spec->animIds[i]);
     }
     FunfestSparkleObj_Create(&effect->obj, effect);
@@ -137,7 +137,7 @@ static void FieldEffectFunfestSparkle_FreeResources(FieldEffectFunfestSparkle *e
     int i;
 
     FunfestSparkleObj_Free(&effect->obj, effect);
-    for (i = 0; i < effect->spec.anmCount; i++) {
+    for (i = 0; i < effect->spec.animCount; i++) {
         GFL_G3DResourceFree(effect->animResource[i]);
     }
     GFL_G3DResourceFreeTexData(effect->mdlResource);
@@ -222,7 +222,7 @@ static void FieldEffectFunfestSparkle_Update(FieldEffectTask *task, void *work) 
     FunfestSparkleTask *sparkleTask = work;
     FieldEffectFunfestSparkle *effect = sparkleTask->params.effect;
 
-    for (i = 0; i < effect->spec.anmCount; i++) {
+    for (i = 0; i < effect->spec.animCount; i++) {
         GFL_G3DActorStepAnimFrameLoop(effect->obj.actor, i, FX32_ONE);
     }
 }

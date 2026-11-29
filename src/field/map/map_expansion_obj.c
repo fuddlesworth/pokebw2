@@ -200,12 +200,12 @@ void FieldExpObj_SetSceneFrameStep(FieldExpObjSystem *system, u16 scene, fx32 fr
 
         for (i = 0; i < actorCount; i++) {
             u8 j;
-            int anmCount;
+            int animCount;
 
             // The actor is fetched and not used
             FieldExpObj_GetActor(system, scene, i);
-            anmCount = system->scenes[scene].animSets[i].count;
-            for (j = 0; j < anmCount; j++) {
+            animCount = system->scenes[scene].animSets[i].count;
+            for (j = 0; j < animCount; j++) {
                 if (system->scenes[scene].animSets[i].anms[j].active) {
                     FieldExpObjAnim_SetFrameStep(&system->scenes[scene].animSets[i].anms[j], frameStep);
                 }
@@ -241,7 +241,7 @@ void FieldExpObj_Draw(FieldExpObjSystem *system) {
 void FieldExpObj_StepAllAnimations(FieldExpObjSystem *system) {
     u8 i, j, k;
     u16 actorCount;
-    int anmCount;
+    int animCount;
     G3DActor *g3dActor;
     FieldExpObjAnm *anm;
 
@@ -250,8 +250,8 @@ void FieldExpObj_StepAllAnimations(FieldExpObjSystem *system) {
             actorCount = GFL_G3DSceneGetNodeActorCount(system->g3d, system->scenes[i].scene);
             for (j = 0; j < actorCount; j++) {
                 g3dActor = FieldExpObj_GetActor(system, i, j);
-                anmCount = system->scenes[i].animSets[j].count;
-                for (k = 0; k < anmCount; k++) {
+                animCount = system->scenes[i].animSets[j].count;
+                for (k = 0; k < animCount; k++) {
                     anm = &system->scenes[i].animSets[j].anms[k];
                     if (anm->active && !anm->paused) {
                         if (anm->looped) {

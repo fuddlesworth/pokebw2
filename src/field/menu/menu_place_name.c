@@ -72,7 +72,7 @@ struct PlaceName {
     PrintQueue *printQueue;
     u16 heapId;
     ArcTool *arc;
-    MsgData *msgData;
+    MsgData *messageData;
     Font *font;
     StrBuf *name;
     u8 charCount;
@@ -635,7 +635,7 @@ void PlaceName_LoadMessage(PlaceName *work) {
                             JoinAvenue_GetInfo(SaveControl_GetJoinAvenue(GameData_GetSaveControl(work->gameData))),
                             JOIN_AVE_INFO_NAME, 0));
     } else {
-        GFL_MessageDataLoadStringBuffer(work->msgData, nameId, work->name);
+        GFL_MessageDataLoadStringBuffer(work->messageData, nameId, work->name);
     }
     work->season = GameData_GetSeason(work->gameData);
     work->charCount = GFL_StringBufGetCharCount(work->name);
@@ -846,7 +846,7 @@ void PlaceName_CreatePrintQueue(PlaceName *work) {
 }
 
 void PlaceName_CreateMessageData(PlaceName *work) {
-    work->msgData =
+    work->messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PLACE_NAMES, FieldPlaceName_GetHeapID(work));
 }
 
@@ -862,9 +862,9 @@ void PlaceName_FreePrintQueue(PlaceName *work) {
 }
 
 void PlaceName_FreeMessageData(PlaceName *work) {
-    if (work->msgData != NULL) {
-        GFL_MessageDataFree(work->msgData);
-        work->msgData = NULL;
+    if (work->messageData != NULL) {
+        GFL_MessageDataFree(work->messageData);
+        work->messageData = NULL;
     }
 }
 

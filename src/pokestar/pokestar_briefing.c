@@ -216,7 +216,7 @@ typedef struct {
     u32 unk1B4;
     Font *font;
     PrintQueue *printQueue;
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     // The briefing's line and the next one, by turns
     StrBuf *lines[2];
@@ -1383,12 +1383,12 @@ static void PokestarBriefingText_FreeBG(PokestarBriefingText *text) {
 
 static void PokestarBriefingText_LoadBriefing(PokestarBriefingText *text, s32 movie, PlayerInfo *playerInfo,
                                               HeapID heapId) {
-    text->msgData =
+    text->messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_BRIEFING_MOVIE_00 + movie, heapId);
     text->lines[0] = GFL_StringBufCreate(304, heapId);
     text->lines[1] = GFL_StringBufCreate(304, heapId);
     text->empty = GFL_StringBufCreate(304, heapId);
-    GFL_MessageDataLoadStringBuffer(text->msgData, LINE_END, text->empty);
+    GFL_MessageDataLoadStringBuffer(text->messageData, LINE_END, text->empty);
     text->wordSet = GFL_WordSetSystemCreateDefault(heapId);
     setPartyPokemonSpeciesNameToStringBuffer(text->wordSet, 0, PokemonParty_GetPkm(text->playerParty, 0));
     copyVarForText(text->wordSet, 1, playerInfo);
@@ -1399,7 +1399,7 @@ static void PokestarBriefingText_FreeBriefing(PokestarBriefingText *text) {
     GFL_StringBufFree(text->lines[1]);
     GFL_StringBufFree(text->lines[0]);
     GFL_WordSetSystemFree(text->wordSet);
-    GFL_MessageDataFree(text->msgData);
+    GFL_MessageDataFree(text->messageData);
 }
 
 static void PokestarBriefingText_SwapCredits(PokestarBriefingText *text, s32 a, s32 b) {
@@ -1435,15 +1435,15 @@ static StrBuf *PokestarBriefing_CreatePlayerName(PokestarBriefingParam *param, H
     if (param->movie < MOVIE_NO_PLAYER) {
         name = copyTrainerNameToNewStringBuffer(param->playerInfo->name, heapId);
     } else {
-        MsgData *msgData =
+        MsgData *messageData =
             GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_CAST_NAMES, HEAPID_TAIL(heapId));
         StrBuf *compressed;
 
         name = GFL_StringBufCreate(16, heapId);
-        compressed = GFL_MessageDataLoadStringBufferNew(msgData, PokewoodCastNames_Text_PopRoxie);
+        compressed = GFL_MessageDataLoadStringBufferNew(messageData, PokewoodCastNames_Text_PopRoxie);
         GFL_StringBufUncompress(name, compressed);
         GFL_StringBufFree(compressed);
-        GFL_MessageDataFree(msgData);
+        GFL_MessageDataFree(messageData);
     }
     return name;
 }
@@ -1454,31 +1454,33 @@ static void PokestarBriefing_LoadCredits(PokestarBriefingParam *param, PokestarB
     PokewoodSave *save = PokestarSave_Get(param->gameData);
     s32 i;
     s32 starLevel;
-    MsgData *msgData;
+    MsgData *messageData;
     s32 actorName2;
     s32 actorName;
     StrBuf *stringBuffer;
     PokestarBriefingMovieFile *file;
 
-    text->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_BRIEFING_COMMON, heapId);
+    text->messageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_BRIEFING_COMMON, heapId);
     text->wordSet = GFL_WordSetSystemCreateDefault(heapId);
-    text->empty = GFL_MessageDataLoadStringBufferNew(text->msgData, PokewoodBriefingCommon_Text_Empty_327);
-    text->unusedCreditsText = GFL_MessageDataLoadStringBufferNew(text->msgData, PokewoodBriefingCommon_Text_Empty_328);
+    text->empty = GFL_MessageDataLoadStringBufferNew(text->messageData, PokewoodBriefingCommon_Text_Empty_327);
+    text->unusedCreditsText =
+        GFL_MessageDataLoadStringBufferNew(text->messageData, PokewoodBriefingCommon_Text_Empty_328);
     for (i = 0; i < 15; i++) {
-        text->credits[CREDIT_MOVIE + i] = GFL_MessageDataLoadStringBufferNew(text->msgData, movie * 15 + i);
+        text->credits[CREDIT_MOVIE + i] = GFL_MessageDataLoadStringBufferNew(text->messageData, movie * 15 + i);
     }
     text->credits[CREDIT_SCREENPLAY] =
-        GFL_MessageDataLoadStringBufferNew(text->msgData, PokewoodBriefingCommon_Text_Screenplay);
-    text->credits[CREDIT_VFX] = GFL_MessageDataLoadStringBufferNew(text->msgData, PokewoodBriefingCommon_Text_Vfx);
+        GFL_MessageDataLoadStringBufferNew(text->messageData, PokewoodBriefingCommon_Text_Screenplay);
+    text->credits[CREDIT_VFX] = GFL_MessageDataLoadStringBufferNew(text->messageData, PokewoodBriefingCommon_Text_Vfx);
     text->credits[CREDIT_ART] =
-        GFL_MessageDataLoadStringBufferNew(text->msgData, PokewoodBriefingCommon_Text_PokestarStudiosArt);
+        GFL_MessageDataLoadStringBufferNew(text->messageData, PokewoodBriefingCommon_Text_PokestarStudiosArt);
     text->credits[CREDIT_DIRECTOR] =
-        GFL_MessageDataLoadStringBufferNew(text->msgData, PokewoodBriefingCommon_Text_Director);
+        GFL_MessageDataLoadStringBufferNew(text->messageData, PokewoodBriefingCommon_Text_Director);
     text->credits[CREDIT_PLAYER_ROLE] =
-        GFL_MessageDataLoadStringBufferNew(text->msgData, movie * 15 + PokewoodBriefingCommon_Text_Kid + sex);
+        GFL_MessageDataLoadStringBufferNew(text->messageData, movie * 15 + PokewoodBriefingCommon_Text_Kid + sex);
     text->credits[CREDIT_PLAYER_NAME] = PokestarBriefing_CreatePlayerName(param, heapId);
 
-    msgData =
+    messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_CAST_NAMES, HEAPID_TAIL(heapId));
     actorName2 = 0;
     if (sex == GENDER_MALE) {
@@ -1489,17 +1491,17 @@ static void PokestarBriefing_LoadCredits(PokestarBriefingParam *param, PokestarB
     }
     text->credits[CREDIT_ACTOR_NAME] = GFL_StringBufCreate(16, heapId);
     text->credits[CREDIT_ACTOR_NAME_2] = GFL_StringBufCreate(16, heapId);
-    stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, actorName + movie);
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, actorName + movie);
     GFL_StringBufUncompress(text->credits[CREDIT_ACTOR_NAME], stringBuffer);
     GFL_StringBufFree(stringBuffer);
-    stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, actorName2 + movie);
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, actorName2 + movie);
     GFL_StringBufUncompress(text->credits[CREDIT_ACTOR_NAME_2], stringBuffer);
     GFL_StringBufFree(stringBuffer);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
 
     file = GFL_ArcSystemReadHeapNew(ARCID_POKEWOOD_MOVIE, movie, HEAPID_TAIL(heapId));
-    text->credits[CREDIT_DIRECTOR_NAME] =
-        GFL_MessageDataLoadStringBufferNew(text->msgData, PokewoodBriefingCommon_Text_DavidPokench + file->director);
+    text->credits[CREDIT_DIRECTOR_NAME] = GFL_MessageDataLoadStringBufferNew(
+        text->messageData, PokewoodBriefingCommon_Text_DavidPokench + file->director);
     starLevel = file->starLevel;
     GFL_HeapFree(file);
 
@@ -1535,7 +1537,7 @@ static void PokestarBriefingText_FreeCredits(PokestarBriefingText *text) {
     GFL_StringBufFree(text->unusedCreditsText);
     GFL_StringBufFree(text->empty);
     GFL_WordSetSystemFree(text->wordSet);
-    GFL_MessageDataFree(text->msgData);
+    GFL_MessageDataFree(text->messageData);
 }
 
 static void PokestarBriefingText_CreateBriefingWindows(PokestarBriefingText *text, HeapID heapId) {
@@ -1846,9 +1848,9 @@ static void PokestarBriefingText_PrintLine(PokestarBriefingText *text, s32 line,
     u8 height;
 
     if (sex == GENDER_MALE) {
-        stringBuffer = GFL_MessageDataLoadStringBufferNew(text->msgData, line);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(text->messageData, line);
     } else {
-        stringBuffer = GFL_MessageDataLoadStringBufferNew(text->msgData, line + LINE_COUNT);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(text->messageData, line + LINE_COUNT);
     }
     GFL_WordSetFormatStringBuffer(text->wordSet, text->lines[0], stringBuffer);
     GFL_StringBufFree(stringBuffer);
@@ -1865,9 +1867,9 @@ static void PokestarBriefingText_CountLines(PokestarBriefingText *text, u32 sex)
         StrBuf *stringBuffer;
 
         if (sex == GENDER_MALE) {
-            stringBuffer = GFL_MessageDataLoadStringBufferNew(text->msgData, i);
+            stringBuffer = GFL_MessageDataLoadStringBufferNew(text->messageData, i);
         } else {
-            stringBuffer = GFL_MessageDataLoadStringBufferNew(text->msgData, i + LINE_COUNT);
+            stringBuffer = GFL_MessageDataLoadStringBufferNew(text->messageData, i + LINE_COUNT);
         }
         text->lineHeights[i] = GFL_FontGetLineCount(stringBuffer);
         GFL_StringBufFree(stringBuffer);
@@ -1880,9 +1882,9 @@ static BOOL PokestarBriefing_IsLastLine(PokestarBriefingWork *work) {
     s32 buffer = line % 2;
 
     if (work->sex == GENDER_MALE) {
-        GFL_MessageDataLoadStringBuffer(work->text.msgData, line, work->text.lines[buffer]);
+        GFL_MessageDataLoadStringBuffer(work->text.messageData, line, work->text.lines[buffer]);
     } else {
-        GFL_MessageDataLoadStringBuffer(work->text.msgData, line + LINE_COUNT, work->text.lines[buffer]);
+        GFL_MessageDataLoadStringBuffer(work->text.messageData, line + LINE_COUNT, work->text.lines[buffer]);
     }
     return GFL_StringBufCmp(work->text.lines[buffer], work->text.empty);
 }

@@ -313,7 +313,7 @@ typedef struct {
     PrintQueue *printQueue;
     PrintWindow subWindows[WINDOW_MAX];
     PrintWindow windows[WINDOW_MAX];
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     FrameList *list;
     s32 state;
@@ -403,7 +403,7 @@ typedef struct {
 
 // A group of cell actors: its resources, how many it has and which of the work's groups it is
 typedef struct {
-    s16 paletteRes;
+    s16 paletteResource;
     s16 charsResource;
     s16 cellResource;
     s16 count;
@@ -474,11 +474,11 @@ static void PokestarRecordMonitor_PrintListItem(void *work, u32 index, PrintWind
 static void PokestarRecordMonitor_OnListSelect(void *work, u32 index, BOOL moved);
 static void PokestarRecordMonitor_OnListScroll(void *work, s16 delta);
 static void PokestarRecordMonitor_PrintItem(PokestarRecordMonitorWork *work, u32 index, PrintWindow *window,
-                                            MsgData *msgData);
+                                            MsgData *messageData);
 static void PokestarRecordMonitor_PrintCentered(PokestarRecordMonitorWork *work, PrintWindow *window, PrintQueue *queue,
-                                                MsgData *msgData, u32 message, u16 color, s32 y);
+                                                MsgData *messageData, u32 message, u16 color, s32 y);
 static void PokestarRecordMonitor_PrintTitle(PokestarRecordMonitorWork *work, PrintWindow *window, PrintQueue *queue,
-                                             MsgData *msgData, u32 message);
+                                             MsgData *messageData, u32 message);
 static void PokestarRecordMonitor_ShowScrollBar(PokestarRecordMonitorWork *work);
 static void PokestarRecordMonitor_UpdateScrollBar(PokestarRecordMonitorWork *work);
 static void PokestarRecordMonitor_UpdateListMarks(PokestarRecordMonitorWork *work, BOOL reset);
@@ -785,7 +785,7 @@ static void PokestarRecordMonitor_Setup(PokestarRecordMonitorWork *work) {
         work->windows[i].window = NULL;
     }
     work->positions = GFL_ArcSystemReadHeapNew(ARCID_PKWD, POSITIONS_FILE, work->heapId);
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_LINES, work->heapId);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_LINES, work->heapId);
     PokestarRecordMonitor_LoadMovies(work);
     PokestarRecordMonitor_GetMovie(work, work->selected);
     PokestarRecordMonitor_LoadBG(work);
@@ -817,9 +817,9 @@ static void PokestarRecordMonitor_Cleanup(PokestarRecordMonitorWork *work) {
     GFL_HeapFree(work->positions);
     PokestarRecordMonitor_FreeWindows(work, SCREEN_MAIN);
     PokestarRecordMonitor_FreeWindows(work, SCREEN_SUB);
-    if (work->msgData != NULL) {
-        GFL_MessageDataFree(work->msgData);
-        work->msgData = NULL;
+    if (work->messageData != NULL) {
+        GFL_MessageDataFree(work->messageData);
+        work->messageData = NULL;
     }
     PokestarRecordMonitor_FreeList(work);
     PokestarRecordMonitor_FreeActors(work);
@@ -998,7 +998,7 @@ static void PokestarRecordMonitor_CreateActors(PokestarRecordMonitorWork *work, 
     CellActorUnit *unit = PokestarRecordMonitorGraphic_GetCellActorUnit(work->graphic);
     CellActorSetup actorSetup;
     CellActor **actors;
-    s16 paletteRes;
+    s16 paletteResource;
     s16 cellResource;
     s16 count;
     s16 kind;
@@ -1008,7 +1008,7 @@ static void PokestarRecordMonitor_CreateActors(PokestarRecordMonitorWork *work, 
     BOOL flag;
 
     MI_CpuFill8(&actorSetup, 0, sizeof(CellActorSetup));
-    paletteRes = group->paletteRes;
+    paletteResource = group->paletteResource;
     cellResource = group->cellResource;
     count = group->count;
     kind = group->group;
@@ -1033,7 +1033,7 @@ static void PokestarRecordMonitor_CreateActors(PokestarRecordMonitorWork *work, 
         actorSetup.sequence = setup->sequence;
         actorSetup.priority = setup->priority;
         actorSetup.bgPriority = setup->bgPriority;
-        actors[i] = CellActor_Create(unit, work->res.all[setup->charsResource], work->res.all[paletteRes],
+        actors[i] = CellActor_Create(unit, work->res.all[setup->charsResource], work->res.all[paletteResource],
                                      work->res.all[cellResource], &actorSetup, surface, work->heapId);
         flag = FALSE;
         if (setup->visible == TRUE) {
@@ -1343,7 +1343,8 @@ static void PokestarRecordMonitor_PrintLabels(PokestarRecordMonitorWork *work, u
         }
         message = labels[i].message;
         window = labels[i].window;
-        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData, sPokestarRecordMonitorLabelMessages[message]);
+        stringBuffer =
+            GFL_MessageDataLoadStringBufferNew(work->messageData, sPokestarRecordMonitorLabelMessages[message]);
         if (message == LABEL_HEADING) {
             PokestarRecordMonitor_Print(work, screen, window, 0, 0, stringBuffer, PRINT_ALIGN_CENTER,
                                         PRINT_COLOR(1, 2, 0));
@@ -1582,7 +1583,7 @@ static void PokestarRecordMonitor_PrintMovie(PokestarRecordMonitorWork *work, BO
     u32 sex;
 
     if (!movieOnly) {
-        format = GFL_MessageDataLoadStringBufferNew(work->msgData,
+        format = GFL_MessageDataLoadStringBufferNew(work->messageData,
                                                     sPokestarRecordMonitorMovieMessages[MOVIE_MESSAGE_PLAYER]);
         stringBuffer = GFL_StringBufCreate(8, work->heapId);
         copyVarForText(work->wordSet, 1, work->param->playerInfo);
@@ -1593,7 +1594,7 @@ static void PokestarRecordMonitor_PrintMovie(PokestarRecordMonitorWork *work, BO
         GFL_StringBufFree(stringBuffer);
     }
     record = PokestarSave_GetRecord(work->param->save, movie);
-    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData,
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData,
                                                       movie + sPokestarRecordMonitorMovieMessages[MOVIE_MESSAGE_TITLE]);
     PokestarRecordMonitor_Print(work, SCREEN_MAIN, WINDOW_TITLE, 0, 0, stringBuffer, PRINT_ALIGN_LEFT,
                                 PRINT_COLOR(13, 10, 11));
@@ -1604,7 +1605,7 @@ static void PokestarRecordMonitor_PrintMovie(PokestarRecordMonitorWork *work, BO
         message = movie + sPokestarRecordMonitorMovieMessages[MOVIE_MESSAGE_TAGLINE_GIRL];
     }
     stringBuffer = GFL_StringBufCreate(0x80, work->heapId);
-    format = GFL_MessageDataLoadStringBufferNew(work->msgData, message);
+    format = GFL_MessageDataLoadStringBufferNew(work->messageData, message);
     PokemonIcon_UnpackSpecies(record->cast[0], &species, &form, &sex);
     WordSet_LoadSpeciesName(work->wordSet, 0, (u16)species);
     copyVarForText(work->wordSet, 1, work->param->playerInfo);
@@ -1614,7 +1615,7 @@ static void PokestarRecordMonitor_PrintMovie(PokestarRecordMonitorWork *work, BO
                                 PRINT_COLOR(13, 10, 11));
     GFL_StringBufFree(stringBuffer);
     format =
-        GFL_MessageDataLoadStringBufferNew(work->msgData, sPokestarRecordMonitorMovieMessages[MOVIE_MESSAGE_GROSS]);
+        GFL_MessageDataLoadStringBufferNew(work->messageData, sPokestarRecordMonitorMovieMessages[MOVIE_MESSAGE_GROSS]);
     stringBuffer = GFL_StringBufCreate(0x80, work->heapId);
     score = record->score;
     if (score > SCORE_MAX) {
@@ -1971,7 +1972,7 @@ static void PokestarRecordMonitor_StoreListPosition(PokestarRecordMonitorWork *w
 static void PokestarRecordMonitor_PrintListItem(void *data, u32 index, PrintWindow *window, s16 y, BOOL firstBG) {
     PokestarRecordMonitorWork *work = data;
 
-    PokestarRecordMonitor_PrintItem(work, index, window, work->msgData);
+    PokestarRecordMonitor_PrintItem(work, index, window, work->messageData);
 }
 
 static void PokestarRecordMonitor_OnListSelect(void *data, u32 index, BOOL moved) {
@@ -1986,16 +1987,16 @@ static void PokestarRecordMonitor_OnListScroll(void *data, s16 delta) {
 }
 
 static void PokestarRecordMonitor_PrintItem(PokestarRecordMonitorWork *work, u32 index, PrintWindow *window,
-                                            MsgData *msgData) {
+                                            MsgData *messageData) {
     PrintQueue *queue = FrameList_GetPrintQueue(work->list);
 
-    PokestarRecordMonitor_PrintTitle(work, window, queue, msgData, FrameList_GetValue(work->list, index));
+    PokestarRecordMonitor_PrintTitle(work, window, queue, messageData, FrameList_GetValue(work->list, index));
 }
 
 // Prints a message in the middle of a window
 static void PokestarRecordMonitor_PrintCentered(PokestarRecordMonitorWork *work, PrintWindow *window, PrintQueue *queue,
-                                                MsgData *msgData, u32 message, u16 color, s32 y) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, message);
+                                                MsgData *messageData, u32 message, u16 color, s32 y) {
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, message);
     s32 width = GFL_FontGetBlockWidth(stringBuffer, work->font, 0);
     s32 windowWidth = BmpWindow_GetSizeX(window->window) * 8;
 
@@ -2004,8 +2005,8 @@ static void PokestarRecordMonitor_PrintCentered(PokestarRecordMonitorWork *work,
 }
 
 static void PokestarRecordMonitor_PrintTitle(PokestarRecordMonitorWork *work, PrintWindow *window, PrintQueue *queue,
-                                             MsgData *msgData, u32 message) {
-    PokestarRecordMonitor_PrintCentered(work, window, queue, msgData, message, PRINT_COLOR(15, 14, 0), 4);
+                                             MsgData *messageData, u32 message) {
+    PokestarRecordMonitor_PrintCentered(work, window, queue, messageData, message, PRINT_COLOR(15, 14, 0), 4);
 }
 
 // Shows the scroll bar when the list has more movies than rows

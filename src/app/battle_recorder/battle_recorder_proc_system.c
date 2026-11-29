@@ -26,7 +26,7 @@ typedef struct {
 } BattleRecorderProcStack;
 
 struct BrProcSys {
-    GameProcManager *procMgr;
+    GameProcManager *procManager;
     const BattleRecorderProcData *tbl;
     u16 table_max;
     void *work;
@@ -59,7 +59,7 @@ BrProcSys *BattleRecorderProcSystem_Init(u16 procID, const BattleRecorderProcDat
     p_work->work = data;
     p_work->tbl = tbl;
     p_work->recovery = recovery;
-    p_work->procMgr = CreateGameProcManager(heapId);
+    p_work->procManager = CreateGameProcManager(heapId);
     BattleRecorderProcSystem_ClearStack(&p_work->now);
     BattleRecorderProcSystem_ClearStack(&p_work->next);
     BattleRecorderProcSystem_ClearStack(&p_work->prev);
@@ -77,7 +77,7 @@ BrProcSys *BattleRecorderProcSystem_Init(u16 procID, const BattleRecorderProcDat
 }
 
 void BattleRecorderProcSystem_Exit(BrProcSys *p_work) {
-    FreeGameProcManager(p_work->procMgr);
+    FreeGameProcManager(p_work->procManager);
     GFL_HeapFree(p_work);
 }
 
@@ -111,12 +111,12 @@ void BattleRecorderProcSystem_Main(BrProcSys *p_work) {
         if (p_previous->param != NULL) {
             GFL_HeapFree(p_previous->param);
         }
-        QueueGameProc(p_work->procMgr, p_now->cp_data->overlayId, p_now->cp_data->procFuncs, p_now->param);
+        QueueGameProc(p_work->procManager, p_now->cp_data->overlayId, p_now->cp_data->procFuncs, p_now->param);
         p_work->seq = BATTLE_RECORDER_PROC_SYSTEM_SEQUENCE_MAIN;
         break;
     }
     case BATTLE_RECORDER_PROC_SYSTEM_SEQUENCE_MAIN:
-        if (!GFL_ProcManagerUpdate(p_work->procMgr)) {
+        if (!GFL_ProcManagerUpdate(p_work->procManager)) {
             p_work->seq = BATTLE_RECORDER_PROC_SYSTEM_SEQUENCE_END;
         }
         break;

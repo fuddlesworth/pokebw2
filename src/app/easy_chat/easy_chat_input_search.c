@@ -22,7 +22,7 @@ struct PMSISearch {
     const PMSInputData *dwk;
     u16 heapId;
     // The names of the words of each initial
-    MsgData *msgData[EASY_CHAT_INPUT_INITIAL_COUNT];
+    MsgData *messageData[EASY_CHAT_INPUT_INITIAL_COUNT];
     MessageSearch *search;
     MessageSearchResult results[EASY_CHAT_INPUT_SEARCH_RESULT_MAX];
     u16 words[EASY_CHAT_INPUT_SEARCH_RESULT_MAX + 2];
@@ -52,10 +52,10 @@ PMSISearch *EasyChatInputSearch_Create(const PMSInputWork *mwk, const PMSInputDa
     ss->heapId = heapId;
     EasyChatInputSearch_Reset(ss);
     for (i = 0; i < EASY_CHAT_INPUT_INITIAL_COUNT; i++) {
-        ss->msgData[i] =
+        ss->messageData[i] =
             GFL_MessageSystemLoadData(TRUE, ARCID_SYSTEM_MESSAGE, sEasyChatInputSearchInitialMessageFiles[i], heapId);
     }
-    ss->search = MessageSearch_Create(ss->msgData, EASY_CHAT_INPUT_INITIAL_COUNT, ss->heapId);
+    ss->search = MessageSearch_Create(ss->messageData, EASY_CHAT_INPUT_INITIAL_COUNT, ss->heapId);
     ss->inputString = GFL_StringBufCreate(27, heapId);
     return ss;
 }
@@ -66,7 +66,7 @@ void EasyChatInputSearch_Delete(PMSISearch *ss) {
     GFL_StringBufFree(ss->inputString);
     MessageSearch_Free(ss->search);
     for (i = 0; i < EASY_CHAT_INPUT_INITIAL_COUNT; i++) {
-        GFL_MessageDataFree(ss->msgData[i]);
+        GFL_MessageDataFree(ss->messageData[i]);
     }
     GFL_HeapFree(ss);
 }
@@ -133,7 +133,7 @@ BOOL EasyChatInputSearch_Search(PMSISearch *ss) {
     GFL_StringBufClear(ss->inputString);
     EasyChatInputSearch_GetInputString(ss, ss->inputString);
     if (initial == EASY_CHAT_INPUT_INITIAL_COUNT - 1) {
-        count = GFL_MessageDataGetLineCount(ss->msgData[initial]);
+        count = GFL_MessageDataGetLineCount(ss->messageData[initial]);
         u32 n = 0;
         u16 words[EASY_CHAT_INPUT_SEARCH_RESULT_MAX + 1] = { 0 };
 

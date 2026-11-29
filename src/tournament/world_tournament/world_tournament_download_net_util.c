@@ -172,7 +172,7 @@ typedef struct {
     WorldTournamentDownloadNetBG bg;
     Font *font;
     PrintQueue *queue;
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     WorldTournamentDownloadNetMessage *message;
 } WorldTournamentDownloadNetNetWork;
@@ -198,8 +198,8 @@ static WorldTournamentDownloadNetMessage *WorldTournamentDownloadNetMessage_Crea
                                                                                    HeapID heapId);
 static void WorldTournamentDownloadNetMessage_Free(WorldTournamentDownloadNetMessage *p_work);
 static void WorldTournamentDownloadNetMessage_Update(WorldTournamentDownloadNetMessage *p_work);
-static void WorldTournamentDownloadNetMessage_PrintMessage(WorldTournamentDownloadNetMessage *p_work, MsgData *msgData,
-                                                           u32 msgId, u32 mode);
+static void WorldTournamentDownloadNetMessage_PrintMessage(WorldTournamentDownloadNetMessage *p_work,
+                                                           MsgData *messageData, u32 messageId, u32 mode);
 static void WorldTournamentDownloadNetMessage_SetColor(WorldTournamentDownloadNetMessage *p_work, u16 color);
 static void WorldTournamentDownloadNetMessage_Print(WorldTournamentDownloadNetMessage *p_work, u32 mode);
 static u16 WorldTournamentDownloadNetMessage_IsDone(WorldTournamentDownloadNetMessage *p_work);
@@ -309,9 +309,9 @@ static void WorldTournamentDownloadNetMessage_Update(WorldTournamentDownloadNetM
     GFL_TCBExManagerUpdate(p_work->tcbManager);
 }
 
-static void WorldTournamentDownloadNetMessage_PrintMessage(WorldTournamentDownloadNetMessage *p_work, MsgData *msgData,
-                                                           u32 msgId, u32 mode) {
-    GFL_MessageDataLoadStringBuffer(msgData, msgId, p_work->stringBuffer);
+static void WorldTournamentDownloadNetMessage_PrintMessage(WorldTournamentDownloadNetMessage *p_work,
+                                                           MsgData *messageData, u32 messageId, u32 mode) {
+    GFL_MessageDataLoadStringBuffer(messageData, messageId, p_work->stringBuffer);
     WorldTournamentDownloadNetMessage_Print(p_work, mode);
 }
 
@@ -579,8 +579,8 @@ static BOOL WorldTournamentDownloadNetNet_Init(GameProc *proc, u32 *state, void 
     work->param = param;
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
     work->queue = PrintQueue_CreateDefault(HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_DOWNLOAD,
-                                              HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_DOWNLOAD,
+                                                  HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
     work->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
     work->graphic = WorldTournamentDownloadNetGraphic_Create(1, HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
     WorldTournamentDownloadNetNetBG_Create(&work->bg, HEAPID_WORLD_TOURNAMENT_DOWNLOAD_NET_NET);
@@ -597,7 +597,7 @@ static BOOL WorldTournamentDownloadNetNet_Init(GameProc *proc, u32 *state, void 
     WorldTournamentDownloadNetMessage_DrawFrame(
         work->message,
         WorldTournamentDownloadNetNetBG_GetFrameChars(&work->bg, WORLD_TOURNAMENT_DOWNLOAD_NET_FRAME_BG1), 0xd);
-    WorldTournamentDownloadNetMessage_PrintMessage(work->message, work->msgData,
+    WorldTournamentDownloadNetMessage_PrintMessage(work->message, work->messageData,
                                                    WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_CONNECTING,
                                                    WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_PRINT_WAIT);
     work->stack = WorldTournamentDownloadNetStack_Create(5, work, WorldTournamentDownloadNetNet_FirstStep,
@@ -614,7 +614,7 @@ static BOOL WorldTournamentDownloadNetNet_Exit(GameProc *proc, u32 *state, void 
     WorldTournamentDownloadNetNetBG_Free(&work->bg);
     WorldTournamentDownloadNetGraphic_Free(work->graphic);
     GFL_WordSetSystemFree(work->wordSet);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     PrintQueue_Free(work->queue);
     GFL_FontFree(work->font);
     GFL_ProcReleaseSubsystem(proc);
@@ -765,18 +765,18 @@ static void WorldTournamentDownloadNetNet_DownloadStep(WorldTournamentDownloadNe
             }
             if (validCount > 0) {
                 success = TRUE;
-                WorldTournamentDownloadNetMessage_PrintMessage(work->message, work->msgData,
+                WorldTournamentDownloadNetMessage_PrintMessage(work->message, work->messageData,
                                                                WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_RECEIVED,
                                                                WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STREAM);
             } else {
-                WorldTournamentDownloadNetMessage_PrintMessage(work->message, work->msgData,
+                WorldTournamentDownloadNetMessage_PrintMessage(work->message, work->messageData,
                                                                WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_INVALID,
                                                                WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STREAM);
             }
             break;
         }
         case NET_COMMON_DOWNLOAD_STATUS_TIMEOUT:
-            WorldTournamentDownloadNetMessage_PrintMessage(work->message, work->msgData,
+            WorldTournamentDownloadNetMessage_PrintMessage(work->message, work->messageData,
                                                            WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_TIMEOUT,
                                                            WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STREAM);
             break;
@@ -785,7 +785,7 @@ static void WorldTournamentDownloadNetNet_DownloadStep(WorldTournamentDownloadNe
         case NET_COMMON_DOWNLOAD_STATUS_CANCELLED:
         case NET_COMMON_DOWNLOAD_STATUS_ERROR:
         default:
-            WorldTournamentDownloadNetMessage_PrintMessage(work->message, work->msgData,
+            WorldTournamentDownloadNetMessage_PrintMessage(work->message, work->messageData,
                                                            WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_NO_FILE,
                                                            WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STREAM);
             break;

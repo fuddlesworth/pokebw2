@@ -124,19 +124,20 @@ BOOL ScriptCommand_Musical_MusicalCallDressUp(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     u16 slot;
     MusicalSave *save;
-    MusicalPoke *poke;
+    MusicalPoke *pokemon;
     GameEvent *event;
     MusicalDressUpEvent *data;
 
     GSYS_GetField(gsys);
     slot = ScriptReadAny(vm, env);
     save = getMusicalInfoBlkAddress(gameData);
-    poke = MusicalSystem_InitPokemonFromPkm(PokemonParty_GetPkm(GameData_GetParty(gameData), slot), HEAPID_GAMEEVENT);
+    pokemon =
+        MusicalSystem_InitPokemonFromPkm(PokemonParty_GetPkm(GameData_GetParty(gameData), slot), HEAPID_GAMEEVENT);
     event = GameEvent_Create(gsys, NULL, MusicalDressUpEvent_Callback, sizeof(MusicalDressUpEvent));
     data = GameEvent_GetData(event);
     MI_CpuFill8(data, 0, sizeof(MusicalDressUpEvent));
     data->param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(MusicalDressUpParam), TRUE, "scrcmd_musical.c", 218);
-    data->param->poke = poke;
+    data->param->pokemon = pokemon;
     data->param->save = save;
     data->param->comm = NULL;
     ScriptWork_CallEvent(work, event);
@@ -404,7 +405,7 @@ BOOL ScriptCommand_Musical_WordSetMusicalInfo(VM *vm, FieldScriptEnv *env) {
     u16 arg = ScriptReadAny(vm, env);
     MusicalSave *save;
     MusicalSave *musical;
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *str;
     u8 i;
     u8 j;
@@ -425,14 +426,14 @@ BOOL ScriptCommand_Musical_WordSetMusicalInfo(VM *vm, FieldScriptEnv *env) {
     case MUSICAL_WORD_PROP_NAME:
     case MUSICAL_WORD_PROP_NAME_ARTICLE:
         if (kind == MUSICAL_WORD_PROP_NAME) {
-            msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_PROP_NAMES, heapId);
+            messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_PROP_NAMES, heapId);
         } else {
-            msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SCRCMD_MUSICAL, heapId);
+            messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SCRCMD_MUSICAL, heapId);
         }
-        str = GFL_MessageDataLoadStringBufferNew(msgData, arg + 3);
+        str = GFL_MessageDataLoadStringBufferNew(messageData, arg + 3);
         GFL_WordSetSetStringBuffer(wordSet, wordIndex, str, 0, 1, 2);
         GFL_StringBufFree(str);
-        GFL_MessageDataFree(msgData);
+        GFL_MessageDataFree(messageData);
         break;
     case MUSICAL_WORD_PROGRAM_TITLE:
         str = MusicalEvent_GetProgramTitle(GameData_GetMusicalCommWork(gameData)->event, heapId);
@@ -440,18 +441,18 @@ BOOL ScriptCommand_Musical_WordSetMusicalInfo(VM *vm, FieldScriptEnv *env) {
         GFL_StringBufFree(str);
         break;
     case MUSICAL_WORD_AUDIENCE:
-        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_INFO_WORDS, heapId);
-        str = GFL_MessageDataLoadStringBufferNew(msgData, arg);
+        messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_INFO_WORDS, heapId);
+        str = GFL_MessageDataLoadStringBufferNew(messageData, arg);
         GFL_WordSetSetStringBuffer(wordSet, wordIndex, str, 0, 1, 2);
         GFL_StringBufFree(str);
-        GFL_MessageDataFree(msgData);
+        GFL_MessageDataFree(messageData);
         break;
     case MUSICAL_WORD_STYLE:
-        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_INFO_WORDS, heapId);
-        str = GFL_MessageDataLoadStringBufferNew(msgData, arg + 4);
+        messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_INFO_WORDS, heapId);
+        str = GFL_MessageDataLoadStringBufferNew(messageData, arg + 4);
         GFL_WordSetSetStringBuffer(wordSet, wordIndex, str, 0, 1, 2);
         GFL_StringBufFree(str);
-        GFL_MessageDataFree(msgData);
+        GFL_MessageDataFree(messageData);
         break;
     case MUSICAL_WORD_OWNER_NAME:
         MusicalEvent_WordSetOwnerName(GameData_GetMusicalCommWork(gameData)->event, arg, wordSet, wordIndex);
@@ -496,13 +497,13 @@ BOOL ScriptCommand_Musical_WordSetMusicalInfo(VM *vm, FieldScriptEnv *env) {
         } else {
             messages[2] = order[3] + 4;
         }
-        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_INFO_WORDS, heapId);
+        messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_INFO_WORDS, heapId);
         for (i = 0; i < 3; i++) {
-            str = GFL_MessageDataLoadStringBufferNew(msgData, messages[i]);
+            str = GFL_MessageDataLoadStringBufferNew(messageData, messages[i]);
             GFL_WordSetSetStringBuffer(wordSet, i, str, 0, 1, 2);
             GFL_StringBufFree(str);
         }
-        GFL_MessageDataFree(msgData);
+        GFL_MessageDataFree(messageData);
         break;
     }
     return FALSE;
@@ -790,7 +791,7 @@ GameEventReturnCode MusicalDressUpEvent_Callback(GameEvent *event, u32 *state, v
         (*state)++;
         break;
     case 6:
-        GFL_HeapFree(data->param->poke);
+        GFL_HeapFree(data->param->pokemon);
         GFL_HeapFree(data->param);
         return GAMEEVENT_DONE;
     }

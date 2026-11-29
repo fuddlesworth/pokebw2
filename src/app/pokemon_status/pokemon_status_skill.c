@@ -466,7 +466,7 @@ static void PokemonStatusSkill_PrintStatValues(PStatusWork *work, PStaSkillWork 
     u32 nature = PokemonParty_GetParam(pkm, PKM_PARAM_NATURE, NULL);
     WordSet *wordSet;
     u32 ability;
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *str;
 
     PokemonStatus_PrintToWindow(work, skill->windows[0], 0x6e, 25, 1, PRINT_COLOR(15, 2, 0));
@@ -513,18 +513,18 @@ static void PokemonStatusSkill_PrintStatValues(PStatusWork *work, PStaSkillWork 
 
     PokemonStatus_PrintToWindow(work, skill->windows[7], 0x74, 5, 1, PRINT_COLOR(15, 2, 0));
     ability = PokemonParty_GetParam(pkm, PKM_PARAM_ABILITY, NULL);
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_ABILITY_DESCRIPTIONS, work->heapId);
-    str = GFL_MessageDataLoadStringBufferNew(msgData, ability);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_ABILITY_DESCRIPTIONS, work->heapId);
+    str = GFL_MessageDataLoadStringBufferNew(messageData, ability);
     PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(skill->windows[7]), 5, 17, str, work->font,
                           PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(str);
-    GFL_MessageDataFree(msgData);
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_ABILITY_NAMES, work->heapId);
-    str = GFL_MessageDataLoadStringBufferNew(msgData, ability);
+    GFL_MessageDataFree(messageData);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_ABILITY_NAMES, work->heapId);
+    str = GFL_MessageDataLoadStringBufferNew(messageData, ability);
     PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(skill->windows[7]), 65, 1, str, work->font,
                           PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(str);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     skill->redrawStats = TRUE;
 }
 
@@ -560,7 +560,7 @@ static void PokemonStatusSkill_PrintMoveDetail(PStatusWork *work, PStaSkillWork 
     u32 power;
     WordSet *wordSet;
     u32 accuracy;
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *str;
     NNSG2dImageProxy proxy;
 
@@ -603,12 +603,12 @@ static void PokemonStatusSkill_PrintMoveDetail(PStatusWork *work, PStaSkillWork 
         PokemonStatus_PrintFormattedToWindow(work, skill->windows[10], wordSet, 0x97, 81, 1, PRINT_COLOR(1, 2, 0));
         GFL_WordSetSystemFree(wordSet);
     }
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MOVE_DESCRIPTIONS, work->heapId);
-    str = GFL_MessageDataLoadStringBufferNew(msgData, move);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MOVE_DESCRIPTIONS, work->heapId);
+    str = GFL_MessageDataLoadStringBufferNew(messageData, move);
     PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(skill->windows[11]), 1, 1, str, work->font,
                           PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(str);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     skill->redrawMessage = FALSE;
     skill->redrawDetail = TRUE;
 }
@@ -1248,7 +1248,7 @@ static void PokemonStatusSkill_LoadPlate(PStatusWork *work, PStaSkillWork *skill
     u32 move;
     u32 pp;
     u32 maxPp;
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *str;
     WordSet *ppWordSet;
     WordSet *maxPpWordSet;
@@ -1263,11 +1263,11 @@ static void PokemonStatusSkill_LoadPlate(PStatusWork *work, PStaSkillWork *skill
         maxPp = pp = PML_MoveGetParam(move, MOVE_PARAM_PP);
     }
     plate->bitmap = GFL_BitmapCreate(11, 4, 32, work->heapId);
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MOVE_NAMES, work->heapId);
-    str = GFL_MessageDataLoadStringBufferNew(msgData, move);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MOVE_NAMES, work->heapId);
+    str = GFL_MessageDataLoadStringBufferNew(messageData, move);
     PrintQueue_PrintColor(work->printQueue, plate->bitmap, 3, 2, str, work->font, PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(str);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     if (move != MOVE_NONE) {
         PokemonStatus_Print(work, plate->bitmap, 0x87, 13, 17, PRINT_COLOR(1, 2, 0));
         ppWordSet = GFL_WordSetSystemCreateDefault(work->heapId);

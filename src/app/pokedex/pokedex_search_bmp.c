@@ -72,7 +72,7 @@ void PokedexSearchBmp_Update(PokedexSearchWork *work) {
 }
 
 static void PokedexSearchBmp_Print(PokedexSearchWork *work, u32 window, u32 msg, u32 x, u32 y, u16 color, u32 align) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData, msg);
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, msg);
 
     PrintStringAligned(&work->windows[window], work->printQueue, x, y, stringBuffer, work->font, color, align);
     GFL_StringBufFree(stringBuffer);
@@ -146,7 +146,7 @@ void PokedexSearchBmp_PutMain(PokedexSearchWork *work) {
         u8 width;
         u8 x;
 
-        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData, PokedexSearchMain_Text_Empty_10);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, PokedexSearchMain_Text_Empty_10);
         PrintStringAligned(&work->windows[POKEDEX_SEARCH_WINDOW_TYPE], work->printQueue, 66, 4, stringBuffer,
                            work->font, COLOR_WHITE, PRINT_ALIGN_CENTER);
         width = GFL_FontGetBlockWidth(stringBuffer, work->font, 0);
@@ -154,14 +154,14 @@ void PokedexSearchBmp_PutMain(PokedexSearchWork *work) {
         x = 64 - (u8)(width / 2);
 
         stringBuffer = GFL_MessageDataLoadStringBufferNew(
-            work->msgData, PokedexSearchMain_GetTypeMessage(work, work->param->criteria->type1));
+            work->messageData, PokedexSearchMain_GetTypeMessage(work, work->param->criteria->type1));
         PrintStringAligned(&work->windows[POKEDEX_SEARCH_WINDOW_TYPE], work->printQueue, x + 2, 4, stringBuffer,
                            work->font, COLOR_WHITE, PRINT_ALIGN_RIGHT);
         GFL_StringBufFree(stringBuffer);
         x += width;
 
         stringBuffer = GFL_MessageDataLoadStringBufferNew(
-            work->msgData, PokedexSearchMain_GetTypeMessage(work, work->param->criteria->type2));
+            work->messageData, PokedexSearchMain_GetTypeMessage(work, work->param->criteria->type2));
         PrintStringAligned(&work->windows[POKEDEX_SEARCH_WINDOW_TYPE], work->printQueue, x + 2, 4, stringBuffer,
                            work->font, COLOR_WHITE, PRINT_ALIGN_LEFT);
         GFL_StringBufFree(stringBuffer);

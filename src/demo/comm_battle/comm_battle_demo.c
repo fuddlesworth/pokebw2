@@ -233,7 +233,7 @@ typedef struct {
     CommBattleDemoGraphic *graphic;
     Font *font;
     PrintQueue *printQueue;
-    MsgData *msgData;
+    MsgData *messageData;
     UIScene *scene;
     u8 type;
     u32 battleResult;
@@ -435,7 +435,7 @@ static BOOL CommBattleDemoProc_Init(GameProc *proc, u32 *state, void *param, voi
     CommBattleDemo_ResetStates(prm);
     work->graphic = CommBattleDemoGraphic_Create(GX_DISP_SELECT_SUB_MAIN, work->heapId);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MIC_TEST, work->heapId);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MIC_TEST, work->heapId);
     work->printQueue = PrintQueue_CreateDefault(work->heapId);
     work->scene =
         UIScene_Create(work->heapId, sCommBattleDemoSteps, SCENE_COUNT, CommBattleDemo_GetFirstScene(prm), work);
@@ -460,7 +460,7 @@ static BOOL CommBattleDemoProc_End(GameProc *proc, u32 *state, void *param, void
         CommBattleDemo_AddRecords(work);
     }
     UIScene_Free(work->scene);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     PrintQueue_Free(work->printQueue);
     GFL_FontFree(work->font);
     CommBattleDemoObj_Free(&work->obj);

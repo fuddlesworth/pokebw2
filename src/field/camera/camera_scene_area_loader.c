@@ -120,16 +120,16 @@ const FieldDynCameraFunctions *GetFieldSceneAreaLoaderCameraFuncsStaticOffset(Fi
 static BOOL FieldCameraArea_CIRCLE_CheckColl(FieldSceneArea *area, const CameraArea *cameraArea, const VecFx32 *pos) {
     VecFx32 dir;
     VecFx32 center;
-    fx32 dist;
+    fx32 distance;
     u32 angle;
 
     VEC_Set(&center, cameraArea->circle.x, cameraArea->circle.y, cameraArea->circle.z);
     VEC_Subtract(pos, &center, &dir);
     dir.y = 0;
-    dist = VEC_Mag(&dir);
+    distance = VEC_Mag(&dir);
     VEC_Normalize(&dir, &dir);
     angle = FX_Atan2Idx(dir.x, dir.z);
-    if (cameraArea->circle.radiusStart <= dist && cameraArea->circle.radiusEnd > dist) {
+    if (cameraArea->circle.radiusStart <= distance && cameraArea->circle.radiusEnd > distance) {
         if (cameraArea->circle.angleEnd < cameraArea->circle.angleStart) {
             // The ring passes angle 0
             if (cameraArea->circle.angleEnd >= angle || (angle < 0x10000 && angle >= cameraArea->circle.angleStart)) {

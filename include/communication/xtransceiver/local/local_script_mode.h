@@ -9,7 +9,7 @@
 // local_tvt_scriptmode.c: plays a call's script
 
 LocalTvtScriptMode *LocalXtransceiverScriptMode_Create(HeapID heapId, GameSystem *gsys, GameData *gameData,
-                                                       u16 scriptId, LocalTvtChara *chara);
+                                                       u16 scriptId, LocalTvtChara *character);
 void LocalXtransceiverScriptMode_Free(LocalTvtScriptMode *mode);
 BOOL LocalXtransceiverScriptMode_Main(LocalTvtScriptMode *mode);
 

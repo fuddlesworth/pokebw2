@@ -157,8 +157,8 @@ void WifiBattleMatchMessageBox_Update(WifiBattleMatchMessageBox *p_work) {
     GFL_TCBExManagerUpdate(p_work->tcbManager);
 }
 
-void WifiBattleMatchMessageBox_Print(WifiBattleMatchMessageBox *p_work, MsgData *msgData, u32 msgId, u32 mode) {
-    GFL_MessageDataLoadStringBuffer(msgData, msgId, p_work->stringBuf);
+void WifiBattleMatchMessageBox_Print(WifiBattleMatchMessageBox *p_work, MsgData *messageData, u32 messageId, u32 mode) {
+    GFL_MessageDataLoadStringBuffer(messageData, messageId, p_work->stringBuf);
     WifiBattleMatchUtil_MessageBoxStart(p_work, mode);
 }
 
@@ -273,13 +273,13 @@ WifiBattleMatchMenu *WifiBattleMatchMenu_Create(const WifiBattleMatchMenuParam *
     PrintWindow_Init(&menu->printWindow, menu->window);
     menu->options = ListMenuCore_CreateOptionList(param->count, heapId);
     for (i = 0; i < param->count; i++) {
-        ListMenuCore_AppendMessageOption(menu->options, param->msgData, param->messageIds[i], i, heapId);
+        ListMenuCore_AppendMessageOption(menu->options, param->messageData, param->messageIds[i], i, heapId);
     }
     header = sMenuListHeader;
     header.options = menu->options;
     header.count = param->count;
     header.maxShown = param->count;
-    header.msgData = param->msgData;
+    header.messageData = param->messageData;
     header.printWindow = &menu->printWindow;
     header.queue = param->printQueue;
     header.font = param->font;

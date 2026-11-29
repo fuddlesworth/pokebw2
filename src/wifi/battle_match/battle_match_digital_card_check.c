@@ -151,7 +151,7 @@ static inline u32 DigitalCardCheck_PackBytes(u32 high, u32 middle, u32 low) {
 
 struct DigitalCardCheck {
     // The messages of the digital card (event_fishing.h's)
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     WifiBattleMatchCard *card;
     WifiBattleMatchMenu *menu;
@@ -176,7 +176,7 @@ static void DigitalCardCheck_ShowCard(DigitalCardCheck *check, u32 page);
 static void DigitalCardCheck_OpenMenu(DigitalCardCheck *check, u32 kind);
 static void DigitalCardCheck_CloseMenu(DigitalCardCheck *check);
 static s32 DigitalCardCheck_GetMenuChoice(DigitalCardCheck *check);
-static void DigitalCardCheck_Print(DigitalCardCheck *check, u32 msgId, u32 style);
+static void DigitalCardCheck_Print(DigitalCardCheck *check, u32 messageId, u32 style);
 static BOOL DigitalCardCheck_IsPrinted(DigitalCardCheck *check);
 static void DigitalCardCheck_SetBGEnabled(DigitalCardCheck *check, u32 enabled);
 static void DigitalCardCheck_ClearMessage(DigitalCardCheck *check);
@@ -188,7 +188,7 @@ DigitalCardCheck *DigitalCardCheck_Create(const DigitalCardCheckParam *param, He
     check->param = *param;
     check->heapId = heapId;
     WifiBattleMatchResource_LoadBG(check->param.seq, WIFIBATTLEMATCH_BG_CARD, heapId);
-    check->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_BATTLE_MATCH, heapId);
+    check->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_BATTLE_MATCH, heapId);
     check->wordSet = GFL_WordSetSystemCreate(8, 64, heapId);
     check->task = WifiBattleMatchTask_Create(check, DigitalCardCheck_TaskStart, heapId);
     return check;
@@ -198,7 +198,7 @@ void DigitalCardCheck_Delete(DigitalCardCheck *check) {
     WifiBattleMatchTask_Free(check->task);
     DigitalCardCheck_DeleteCard(check);
     GFL_WordSetSystemFree(check->wordSet);
-    GFL_MessageDataFree(check->msgData);
+    GFL_MessageDataFree(check->messageData);
     GFL_HeapFree(check);
 }
 
@@ -743,8 +743,8 @@ static void DigitalCardCheck_CreateCard(DigitalCardCheck *check) {
                                                   TournamentEntry_GetField(entry, TOURNAMENT_FIELD_END_DAY));
         info.variant = TournamentEntry_GetField(entry, TOURNAMENT_FIELD_VARIANT);
         check->card = WifiBattleMatchWifiCard_Create(&info, 0, playerInfo, link, check->param.seq, check->param.font,
-                                                     check->param.printQueue, check->msgData, check->wordSet, cardData,
-                                                     1, check->heapId);
+                                                     check->param.printQueue, check->messageData, check->wordSet,
+                                                     cardData, 1, check->heapId);
     } else {
         WifiBattleMatchLiveCardInfo info;
         LiveMatchData *results;
@@ -765,8 +765,8 @@ static void DigitalCardCheck_CreateCard(DigitalCardCheck *check) {
                                                   TournamentEntry_GetField(entry, TOURNAMENT_FIELD_END_DAY));
         info.variant = TournamentEntry_GetField(entry, TOURNAMENT_FIELD_VARIANT);
         check->card = WifiBattleMatchLiveCard_Create(&info, playerInfo, link, check->param.seq, check->param.font,
-                                                     check->param.printQueue, check->msgData, check->wordSet, cardData,
-                                                     1, check->heapId);
+                                                     check->param.printQueue, check->messageData, check->wordSet,
+                                                     cardData, 1, check->heapId);
     }
     DigitalCardCheck_SetBGEnabled(check, 0);
 }
@@ -794,11 +794,11 @@ static BOOL DigitalCardCheck_IsCardDone(DigitalCardCheck *check) {
 
 static void DigitalCardCheck_ShowCard(DigitalCardCheck *check, u32 page) {
     if (check->param.mode == DIGITAL_CARD_CHECK_WIFI) {
-        WifiBattleMatchWifiCard_ShowPage(check->card, page, check->msgData, check->param.printQueue, check->param.font,
-                                         check->heapId);
+        WifiBattleMatchWifiCard_ShowPage(check->card, page, check->messageData, check->param.printQueue,
+                                         check->param.font, check->heapId);
     } else {
-        WifiBattleMatchLiveCard_ShowPage(check->card, page, check->msgData, check->param.printQueue, check->param.font,
-                                         check->heapId);
+        WifiBattleMatchLiveCard_ShowPage(check->card, page, check->messageData, check->param.printQueue,
+                                         check->param.font, check->heapId);
     }
 }
 
@@ -811,7 +811,7 @@ static void DigitalCardCheck_OpenMenu(DigitalCardCheck *check, u32 kind) {
         return;
     }
     MI_CpuFill8(&param, 0, sizeof(WifiBattleMatchMenuParam));
-    param.msgData = check->msgData;
+    param.messageData = check->messageData;
     param.font = check->param.font;
     param.printQueue = check->param.printQueue;
     param.bg = 0;
@@ -876,8 +876,8 @@ static s32 DigitalCardCheck_GetMenuChoice(DigitalCardCheck *check) {
     return -1;
 }
 
-static void DigitalCardCheck_Print(DigitalCardCheck *check, u32 msgId, u32 style) {
-    WifiBattleMatchMessageBox_Print(check->param.messageBox, check->msgData, msgId, style);
+static void DigitalCardCheck_Print(DigitalCardCheck *check, u32 messageId, u32 style) {
+    WifiBattleMatchMessageBox_Print(check->param.messageBox, check->messageData, messageId, style);
 }
 
 static BOOL DigitalCardCheck_IsPrinted(DigitalCardCheck *check) {

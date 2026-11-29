@@ -55,7 +55,7 @@ void MusicalMultiCellSprite_SetFlip(MusicalMcss *multiCellSprite);
 void MusicalMultiCellSprite_ResetFlip(MusicalMcss *multiCellSprite);
 void MusicalMultiCellSprite_StopAnim(MusicalMcss *multiCellSprite);
 void MusicalMultiCellSprite_StartAnim(MusicalMcss *multiCellSprite);
-void MusicalMultiCellSprite_ChangeAnim(MusicalMcss *multiCellSprite, u16 anime);
+void MusicalMultiCellSprite_ChangeAnim(MusicalMcss *multiCellSprite, u16 anim);
 BOOL MusicalMultiCellSprite_IsHidden(MusicalMcss *multiCellSprite);
 void MusicalMultiCellSprite_Hide(MusicalMcss *multiCellSprite);
 void MusicalMultiCellSprite_Show(MusicalMcss *multiCellSprite);

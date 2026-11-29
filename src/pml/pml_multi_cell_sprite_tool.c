@@ -96,7 +96,7 @@ void SetupPokemonLoaderFSTool(u32 species, u32 form, u32 sex, BOOL rare, BOOL eg
     info->character = GetPokemonCharacterDataNumber(info->arcId, species, form, sex, rare, dir, egg);
     info->palette = GetPokemonPaletteDataNumber(info->arcId, species, form, sex, rare, dir, egg);
     info->cells = GetPokemonCellsDataNumber(info->arcId, species, form, sex, rare, dir, egg);
-    info->cellAnime = GetPokemonCellAnimDataNumber(info->arcId, species, form, sex, rare, dir, egg);
+    info->cellAnim = GetPokemonCellAnimDataNumber(info->arcId, species, form, sex, rare, dir, egg);
     info->multiCells = GetPokemonMultiCellsDataNumber(info->arcId, species, form, sex, rare, dir, egg);
     info->multiCellAnim = GetPokemonMultiCellAnimDataNumber(info->arcId, species, form, sex, rare, dir, egg);
     info->bin = GetPokemonBinFileDataNumber(info->arcId, species, form, sex, rare, dir, egg);
@@ -108,7 +108,7 @@ void GetTrainerSpriteResourceIDs(u32 trainerType, MultiCellSpriteLoadInfo *info,
     info->character = GetTrainerSpriteCharacter2DataID(trainerType, back);
     info->palette = GetTrainerSpritePaletteDataID(trainerType, back);
     info->cells = GetTrainerSpriteCellDataID(trainerType, back);
-    info->cellAnime = GetTrainerSpriteCellAnimDataID(trainerType, back);
+    info->cellAnim = GetTrainerSpriteCellAnimDataID(trainerType, back);
     info->multiCells = GetTrainerSpriteMultiCellDataID(trainerType, back);
     info->multiCellAnim = GetTrainerSpriteMultiCellAnimDataID(trainerType, back);
     info->bin = GetTrainerSpriteBinDataID(trainerType, back);

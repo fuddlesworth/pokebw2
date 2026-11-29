@@ -37,7 +37,7 @@ struct MusItemDrawSys {
     BillboardActorScene *billboardActor;
     MusicalItemDraw *items;
     // Overlay 210's table of the props
-    MusItemData *itemData;
+    MusicalItemTable *itemData;
     u16 count;
     GXRgb shadowPalette[16];
 };
@@ -73,6 +73,6 @@ void MusicalItemDraw_GetRotation(MusItemDrawSys *sys, MusicalItemDraw *item, u16
 void MusicalItemDraw_SetUseOffset(MusItemDrawSys *sys, MusicalItemDraw *item, BOOL useOffset);
 BOOL MusicalItemDraw_GetUseOffset(MusItemDrawSys *sys, MusicalItemDraw *item);
 void MusicalItemDraw_GetItemOffset(MusicalItemDraw *item, s32 *offset);
-MusItemData *MusicalItemDraw_GetItemData(MusItemDrawSys *sys);
+MusicalItemTable *MusicalItemDraw_GetItemData(MusItemDrawSys *sys);
 
 #endif // POKEBW2_MUSICAL_MUSICAL_ITEM_DRAW_H

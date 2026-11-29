@@ -428,7 +428,8 @@ static void FunfestMissionViewSetup_InitSystems(FunfestMissionView *view) {
     view->font = MessageBGPrinter_GetFont(Field_GetMessageBGSystem(view->field));
     GFL_TextRndResetColorIndexLUT();
     view->wordSet = GFL_WordSetSystemCreateDefault(view->heapId);
-    view->msgData = GFL_MessageSystemLoadData(TRUE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_FUNFEST_MISSION_VIEW, view->heapId);
+    view->messageData =
+        GFL_MessageSystemLoadData(TRUE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_FUNFEST_MISSION_VIEW, view->heapId);
     view->tmpString = GFL_StringBufCreate(217, view->heapId);
     view->message = GFL_StringBufCreate(217, view->heapId);
     view->messageCopy = GFL_StringBufCreate(217, view->heapId);
@@ -438,7 +439,7 @@ static void FunfestMissionViewSetup_FreeSystems(FunfestMissionView *view) {
     GFL_StringBufFree(view->messageCopy);
     GFL_StringBufFree(view->message);
     GFL_StringBufFree(view->tmpString);
-    GFL_MessageDataFree(view->msgData);
+    GFL_MessageDataFree(view->messageData);
     GFL_WordSetSystemFree(view->wordSet);
     PrintQueue_Clear(view->printQueue);
     PrintQueue_Free(view->printQueue);

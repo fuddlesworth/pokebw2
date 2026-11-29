@@ -36,7 +36,7 @@ typedef struct {
     PrintQueue *que;
     BrMsgWin *text;
     BrSeq *seq;
-    BrMsgWin *msgWin[MSGWIN_MAX];
+    BrMsgWin *messageWindow[MSGWIN_MAX];
     // For the main and the sub screen
     BrBallEffect *ballEffect[2];
     u16 heapId;
@@ -143,8 +143,8 @@ static BOOL BattleRecorderBattleVideoDelete_ProcMain(GameProc *proc, u32 *state,
         BattleRecorderText_Main(p_work->text);
     }
     for (i = 0; i < MSGWIN_MAX; i++) {
-        if (p_work->msgWin[i] != NULL) {
-            BattleRecorderMessageWindow_Main(p_work->msgWin[i]);
+        if (p_work->messageWindow[i] != NULL) {
+            BattleRecorderMessageWindow_Main(p_work->messageWindow[i]);
         }
     }
     return FALSE;
@@ -349,9 +349,9 @@ static void BattleRecorderBattleVideoDelete_CreateConfirm(BattleRecorderBattleVi
     for (i = 0; i < MSGWIN_MAX; i++) {
         const BattleRecorderBattleVideoDeleteMessageWindowData *data = &sBattleRecorderBattleVideoDeleteConfirmWins[i];
 
-        p_work->msgWin[i] =
+        p_work->messageWindow[i] =
             BattleRecorderMessageWindow_Init(4, data->x, data->y, data->w, data->h, 14, p_work->que, p_work->heapId);
-        BattleRecorderMessageWindow_Print(p_work->msgWin[i], msg, data->messageID, font,
+        BattleRecorderMessageWindow_Print(p_work->messageWindow[i], msg, data->messageID, font,
                                           BATTLE_RECORDER_BATTLE_VIDEO_DELETE_PRINT_COLOR);
     }
 }
@@ -369,9 +369,9 @@ static void BattleRecorderBattleVideoDelete_DeleteConfirm(BattleRecorderBattleVi
     int i;
 
     for (i = 0; i < MSGWIN_MAX; i++) {
-        if (p_work->msgWin[i] != NULL) {
-            BattleRecorderMessageWindow_Exit(p_work->msgWin[i]);
-            p_work->msgWin[i] = NULL;
+        if (p_work->messageWindow[i] != NULL) {
+            BattleRecorderMessageWindow_Exit(p_work->messageWindow[i]);
+            p_work->messageWindow[i] = NULL;
         }
     }
     GFL_BGSystemLoadScript(4);

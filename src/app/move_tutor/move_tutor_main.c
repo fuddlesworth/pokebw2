@@ -191,7 +191,7 @@ typedef struct {
 typedef struct {
     MoveReminderProcessData *param;
     BmpWin *windows[WINDOW_COUNT];
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     StrBuf *stringBuffer;
     StrBuf *ppLabel;
@@ -546,12 +546,12 @@ static void MoveTutor_InitMenu(MoveTutorWork *data) {
     data->printQueue = PrintQueue_CreateDefault(HEAPID_MOVE_TUTOR);
     data->menuResource = AppTaskMenuResource_Create(4, 10, data->font, data->printQueue, HEAPID_MOVE_TUTOR);
     for (i = 0; i < 2; i++) {
-        data->buttonItems[i].str = GFL_MessageDataLoadStringBufferNew(data->msgData, sMoveTutorButtonItems[i].msg);
+        data->buttonItems[i].str = GFL_MessageDataLoadStringBufferNew(data->messageData, sMoveTutorButtonItems[i].msg);
         data->buttonItems[i].color = PRINT_COLOR(14, 15, 3);
         data->buttonItems[i].type = sMoveTutorButtonItems[i].type;
     }
     for (i = 0; i < 2; i++) {
-        data->yesNoItems[i].str = GFL_MessageDataLoadStringBufferNew(data->msgData, sMoveTutorYesNoItems[i].msg);
+        data->yesNoItems[i].str = GFL_MessageDataLoadStringBufferNew(data->messageData, sMoveTutorYesNoItems[i].msg);
         data->yesNoItems[i].color = PRINT_COLOR(14, 15, 3);
         data->yesNoItems[i].type = sMoveTutorYesNoItems[i].type;
     }
@@ -810,15 +810,16 @@ static void MoveTutor_FreeWindows(MoveTutorWork *data) {
 }
 
 static void MoveTutor_InitMessage(MoveTutorWork *data) {
-    data->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MOVE_LEARNING, HEAPID_MOVE_TUTOR);
+    data->messageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MOVE_LEARNING, HEAPID_MOVE_TUTOR);
     data->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_MOVE_TUTOR);
     data->stringBuffer = GFL_StringBufCreate(0x100, HEAPID_MOVE_TUTOR);
-    data->ppLabel = GFL_MessageDataLoadStringBufferNew(data->msgData, MoveLearning_Text_Pp);
-    data->ppFormat = GFL_MessageDataLoadStringBufferNew(data->msgData, MoveLearning_Text_Empty_12);
+    data->ppLabel = GFL_MessageDataLoadStringBufferNew(data->messageData, MoveLearning_Text_Pp);
+    data->ppFormat = GFL_MessageDataLoadStringBufferNew(data->messageData, MoveLearning_Text_Empty_12);
 }
 
 static void MoveTutor_FreeMessage(MoveTutorWork *data) {
-    GFL_MessageDataFree(data->msgData);
+    GFL_MessageDataFree(data->messageData);
     GFL_WordSetSystemFree(data->wordSet);
     GFL_StringBufFree(data->stringBuffer);
     GFL_StringBufFree(data->ppLabel);
@@ -1012,7 +1013,7 @@ static void MoveTutor_PrintText(MoveTutorWork *data, u32 window, Font *font, u16
 
 // Formats a message with a number into the work's string buffer
 static void MoveTutor_FormatNumber(MoveTutorWork *data, u32 msg, u32 number, u32 digits, u8 pad) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(data->msgData, msg);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(data->messageData, msg);
 
     WordSetNumber(data->wordSet, 0, number, digits, pad, TRUE);
     GFL_WordSetFormatStringBuffer(data->wordSet, data->stringBuffer, str);
@@ -1027,17 +1028,17 @@ static void MoveTutor_DrawText(MoveTutorWork *data) {
     u32 i;
     u16 move;
 
-    GFL_MessageDataLoadStringBuffer(data->msgData, MoveLearning_Text_Teach, data->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(data->messageData, MoveLearning_Text_Teach, data->stringBuffer);
     MoveTutor_PrintText(data, WINDOW_TEACH, data->font, PRINT_COLOR(15, 2, 0), ALIGN_CENTER, 4);
-    GFL_MessageDataLoadStringBuffer(data->msgData, MoveLearning_Text_Power, data->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(data->messageData, MoveLearning_Text_Power, data->stringBuffer);
     MoveTutor_PrintText(data, WINDOW_POWER_LABEL, data->font, PRINT_COLOR(1, 2, 0), ALIGN_LEFT, 0);
     BmpWindow_Transfer(data->windows[WINDOW_POWER_LABEL]);
-    GFL_MessageDataLoadStringBuffer(data->msgData, MoveLearning_Text_Accuracy, data->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(data->messageData, MoveLearning_Text_Accuracy, data->stringBuffer);
     MoveTutor_PrintText(data, WINDOW_ACCURACY_LABEL, data->font, PRINT_COLOR(1, 2, 0), ALIGN_LEFT, 0);
     BmpWindow_Transfer(data->windows[WINDOW_ACCURACY_LABEL]);
 
     str = GFL_StringBufCreate(0x100, HEAPID_MOVE_TUTOR);
-    GFL_MessageDataLoadStringBuffer(data->msgData, MoveLearning_Text_LearnedMoves, str);
+    GFL_MessageDataLoadStringBuffer(data->messageData, MoveLearning_Text_LearnedMoves, str);
     loadPokemonNicknameToStringBuffer(data->wordSet, 0, data->param->pkm);
     GFL_WordSetFormatStringBuffer(data->wordSet, data->stringBuffer, str);
     MoveTutor_PrintText(data, WINDOW_TITLE, data->font, PRINT_COLOR(15, 2, 0), ALIGN_LEFT, 4);
@@ -1067,13 +1068,13 @@ static void MoveTutor_DrawText(MoveTutorWork *data) {
     }
     BmpWindow_Transfer(data->windows[WINDOW_KNOWN_MOVES]);
 
-    GFL_MessageDataLoadStringBuffer(data->msgData, MoveLearning_Text_Empty_16, str);
+    GFL_MessageDataLoadStringBuffer(data->messageData, MoveLearning_Text_Empty_16, str);
     setPartyPokemonSpeciesNameToStringBuffer(data->wordSet, 0, data->param->pkm);
     GFL_WordSetFormatStringBuffer(data->wordSet, data->stringBuffer, str);
     GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(data->windows[WINDOW_POKEMON]), 0, 0, data->stringBuffer,
                                    data->font, PRINT_COLOR(1, 2, 0));
     BmpWindow_Transfer(data->windows[WINDOW_POKEMON]);
-    GFL_MessageDataLoadStringBuffer(data->msgData, MoveLearning_Text_Lv, str);
+    GFL_MessageDataLoadStringBuffer(data->messageData, MoveLearning_Text_Lv, str);
     WordSetNumber(data->wordSet, 0, PML_PkmGetParam(boxPkm, PKM_PARAM_LEVEL, NULL), 3, 1, TRUE);
     GFL_WordSetFormatStringBuffer(data->wordSet, data->stringBuffer, str);
     MoveTutor_PrintText(data, WINDOW_POKEMON, data->font, PRINT_COLOR(1, 2, 0), ALIGN_RIGHT, 16);
@@ -1141,7 +1142,7 @@ static void MoveTutor_InitList(MoveTutorWork *data) {
             ListMenuCore_AppendMessageOption(data->moveList, moveNames, data->param->moves[i], data->param->moves[i],
                                              HEAPID_MOVE_TUTOR);
         } else {
-            ListMenuCore_AppendMessageOption(data->moveList, data->msgData, MoveLearning_Text_Empty_13, -2,
+            ListMenuCore_AppendMessageOption(data->moveList, data->messageData, MoveLearning_Text_Empty_13, -2,
                                              HEAPID_MOVE_TUTOR);
             break;
         }
@@ -1169,14 +1170,14 @@ static void MoveTutor_DrawMoveInfo(MoveTutorWork *data, u32 move) {
     if (move != NO_MOVE) {
         power = PML_MoveGetParam(move, MOVE_PARAM_POWER);
         if (power <= 1) {
-            GFL_MessageDataLoadStringBuffer(data->msgData, MoveLearning_Text_Empty_14, data->stringBuffer);
+            GFL_MessageDataLoadStringBuffer(data->messageData, MoveLearning_Text_Empty_14, data->stringBuffer);
         } else {
             MoveTutor_FormatNumber(data, MoveLearning_Text_Empty_10, power, 3, 0);
         }
         MoveTutor_PrintText(data, WINDOW_POWER, data->font, PRINT_COLOR(1, 2, 0), ALIGN_RIGHT, 0);
         accuracy = PML_MoveGetParam(move, MOVE_PARAM_ACCURACY);
         if (accuracy == 0 || PML_MoveIsAlwaysHit(move)) {
-            GFL_MessageDataLoadStringBuffer(data->msgData, MoveLearning_Text_Empty_14, data->stringBuffer);
+            GFL_MessageDataLoadStringBuffer(data->messageData, MoveLearning_Text_Empty_14, data->stringBuffer);
         } else {
             MoveTutor_FormatNumber(data, MoveLearning_Text_Empty_11, accuracy, 3, 0);
         }
@@ -1243,7 +1244,7 @@ static void MoveTutor_FormatMessage(MoveTutorWork *data, u32 msg) {
         loadMoveNameToStringBuffer(data->wordSet, 0, MoveTutor_GetReplacedMove(data));
         break;
     }
-    str = GFL_MessageDataLoadStringBufferNew(data->msgData, sMoveTutorMessages[data->param->mode][msg]);
+    str = GFL_MessageDataLoadStringBufferNew(data->messageData, sMoveTutorMessages[data->param->mode][msg]);
     GFL_WordSetFormatStringBuffer(data->wordSet, data->stringBuffer, str);
     GFL_StringBufFree(str);
 }

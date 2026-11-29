@@ -131,7 +131,7 @@ static const LocalTvtSecretStage sLocalXtransceiverSecretStages[] = {
 
 // clang-format on
 
-void LocalXtransceiverSecret_Setup(LocalTvtPersonFuncs *funcs, MsgData *msgData, GameData *gameData,
+void LocalXtransceiverSecret_Setup(LocalTvtPersonFuncs *funcs, MsgData *messageData, GameData *gameData,
                                    LocalTvtCallData *callData, BOOL unk, HeapID heapId) {
     u32 callType;
     BOOL male;
@@ -160,7 +160,7 @@ void LocalXtransceiverSecret_Setup(LocalTvtPersonFuncs *funcs, MsgData *msgData,
     if (male == TRUE) {
         funcs->menuMessage += SECRET_MESSAGE_OTHER_GENDER;
     }
-    funcs->msgData = msgData;
+    funcs->messageData = messageData;
 }
 
 u16 LocalXtransceiverSecret_GetFacePerson(LocalTvtCallData *data) {
@@ -259,11 +259,11 @@ static BOOL LocalXtransceiverSecret_Bye(LocalTvtPerson *person, const LocalTvtPe
 static BOOL LocalXtransceiverSecret_TalkGreeting(LocalTvtPerson *person, const LocalTvtPersonSetup *setup,
                                                  LocalTvtSecret *secret, int *step) {
     u32 messageId = 0;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->chara, 0);
+    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (*step) {
     case LOCAL_XTRANSCEIVER_SECRET_TALK_START: {
-        MsgData *msgData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        MsgData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
         BOOL male = LocalXtransceiverCallData_IsPlayerMale(setup->callData);
 
         messageId = LocalXtransceiverCallData_GetGreetingMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_SECRET);
@@ -271,12 +271,12 @@ static BOOL LocalXtransceiverSecret_TalkGreeting(LocalTvtPerson *person, const L
         if (male == TRUE) {
             messageId += SECRET_MESSAGE_OTHER_GENDER;
         }
-        LocalXtransceiverFace_Talk(face, msgData, messageId);
+        LocalXtransceiverFace_Talk(face, messageData, messageId);
         (*step)++;
         break;
     }
     case LOCAL_XTRANSCEIVER_SECRET_TALK_WAIT:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             (*step)++;
         }
         break;
@@ -290,11 +290,11 @@ static BOOL LocalXtransceiverSecret_TalkGreeting(LocalTvtPerson *person, const L
 static BOOL LocalXtransceiverSecret_TalkChat(LocalTvtPerson *person, const LocalTvtPersonSetup *setup,
                                              LocalTvtSecret *secret, int *step) {
     BOOL male = FALSE;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->chara, 0);
+    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (*step) {
     case LOCAL_XTRANSCEIVER_SECRET_TALK_START: {
-        MsgData *msgData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        MsgData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
         u32 messageId;
 
         male = LocalXtransceiverCallData_IsPlayerMale(setup->callData);
@@ -308,13 +308,13 @@ static BOOL LocalXtransceiverSecret_TalkChat(LocalTvtPerson *person, const Local
         if (male == TRUE) {
             messageId += SECRET_MESSAGE_OTHER_GENDER;
         }
-        LocalXtransceiverFace_Talk(face, msgData, messageId);
+        LocalXtransceiverFace_Talk(face, messageData, messageId);
         secret->chatted = TRUE;
         (*step)++;
         break;
     }
     case LOCAL_XTRANSCEIVER_SECRET_TALK_WAIT:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             (*step)++;
         }
         break;
@@ -327,11 +327,11 @@ static BOOL LocalXtransceiverSecret_TalkChat(LocalTvtPerson *person, const Local
 
 static BOOL LocalXtransceiverSecret_TalkBye(LocalTvtPerson *person, const LocalTvtPersonSetup *setup,
                                             LocalTvtSecret *secret, int *step) {
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->chara, 0);
+    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (*step) {
     case LOCAL_XTRANSCEIVER_SECRET_TALK_START: {
-        MsgData *msgData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        MsgData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
         BOOL male = LocalXtransceiverCallData_IsPlayerMale(setup->callData);
         u16 messageId = LocalXtransceiverCallData_GetByeMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_SECRET);
         u32 meeting = LocalXtransceiverSecret_GetMeeting(setup->callData);
@@ -342,12 +342,12 @@ static BOOL LocalXtransceiverSecret_TalkBye(LocalTvtPerson *person, const LocalT
         if (male == TRUE) {
             messageId += SECRET_MESSAGE_OTHER_GENDER;
         }
-        LocalXtransceiverFace_Talk(face, msgData, messageId);
+        LocalXtransceiverFace_Talk(face, messageData, messageId);
         (*step)++;
         break;
     }
     case LOCAL_XTRANSCEIVER_SECRET_TALK_WAIT:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             (*step)++;
         }
         break;
@@ -379,23 +379,23 @@ static BOOL LocalXtransceiverSecret_TalkBye(LocalTvtPerson *person, const LocalT
 static BOOL LocalXtransceiverSecret_ShortCall(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
     LocalTvtSecret *secret = work;
     u32 messageId = 0;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->chara, 0);
+    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (secret->step) {
     case LOCAL_XTRANSCEIVER_SECRET_TALK_START: {
-        MsgData *msgData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        MsgData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
         BOOL male = LocalXtransceiverCallData_IsPlayerMale(setup->callData);
 
         messageId = LocalXtransceiverCallData_GetChatMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_SECRET);
         if (male == TRUE) {
             messageId += SECRET_MESSAGE_OTHER_GENDER;
         }
-        LocalXtransceiverFace_Talk(face, msgData, messageId);
+        LocalXtransceiverFace_Talk(face, messageData, messageId);
         secret->step++;
         break;
     }
     case LOCAL_XTRANSCEIVER_SECRET_TALK_WAIT:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             secret->step++;
         }
         break;
@@ -487,11 +487,11 @@ static void LocalXtransceiverSecret_SetWords(LocalTvtCallData *data, LocalTvtMes
         LocalXtransceiverMessage_SetNumber(message, LocalXtransceiverCallData_GetBadgeCount(data), 1, 1);
     } else if (callCount == SECRET_CALL_STARTER) {
         u16 *starter = EventWork_GetWorkPtr(GameData_GetEventWork(gameData), EVENT_WORK_0x4030);
-        MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TYPE_NAMES,
-                                                     HEAPID_TAIL(HEAPID_LOCAL_XTRANSCEIVER));
+        MsgData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TYPE_NAMES,
+                                                         HEAPID_TAIL(HEAPID_LOCAL_XTRANSCEIVER));
 
-        LocalXtransceiverMessage_SetWord(message, msgData, sLocalXtransceiverStarterTypes[*starter], 1);
-        GFL_MessageDataFree(msgData);
+        LocalXtransceiverMessage_SetWord(message, messageData, sLocalXtransceiverStarterTypes[*starter], 1);
+        GFL_MessageDataFree(messageData);
     } else if (callCount < SECRET_SURVEY_CALLS && answered) {
         LocalXtransceiverMessage_SetSurveyAnswer(message, 1, answerMessage);
     }

@@ -47,7 +47,7 @@ sLCDConfig kind:data(any) addr:0x0219a578
 sKeyStops kind:data(any) addr:0x0219a588
 sCellActorSystemSetup kind:data(any) addr:0x0219a5a0
 sVRAMConfig kind:data(any) addr:0x0219a5bc
-sMsgBGSetup kind:data(any) addr:0x0219a5ec
+sMessageBGSetup kind:data(any) addr:0x0219a5ec
 data_ov172_0219a620 kind:data(any) addr:0x0219a620
 data_ov172_0219a628 kind:data(any) addr:0x0219a628
 data_ov172_0219a634 kind:data(any) addr:0x0219a634

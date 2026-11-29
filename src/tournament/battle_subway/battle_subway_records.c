@@ -104,7 +104,7 @@ typedef struct {
     int y;
     int sequence;
     u32 charIndex;
-    u32 palIndex;
+    u32 paletteIndex;
     u32 cellIndex;
 } BSubwayRecordsActor;
 
@@ -117,7 +117,7 @@ typedef struct {
     PrintWindow printWindows[WINDOW_COUNT];
     PrintQueue *printQueue;
     u8 unkEC[0x8];
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     StrBuf *stringBuffer;
     StrBuf *messages[MESSAGE_COUNT];
@@ -312,10 +312,10 @@ static void BSubwayRecords_InitData(BSubwayRecordsWork *work, BSubwayRecordsPara
     work->param = param;
     work->unk15C = 0;
     work->arc = GFL_ArcSystemCreateFileHandle(ARCID_BSUBWAY_RECORDS, HEAPID_BATTLE_SUBWAY_RECORDS);
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_SUBWAY_RECORDS,
-                                              HEAPID_BATTLE_SUBWAY_RECORDS);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_SUBWAY_RECORDS,
+                                                  HEAPID_BATTLE_SUBWAY_RECORDS);
     for (i = 0; i < MESSAGE_COUNT; i++) {
-        work->messages[i] = GFL_MessageDataLoadStringBufferNew(work->msgData, i);
+        work->messages[i] = GFL_MessageDataLoadStringBufferNew(work->messageData, i);
         GFL_StringBufGetStringPtr(work->messages[i]);
     }
     work->stringBuffer = GFL_StringBufCreate(0x40, HEAPID_BATTLE_SUBWAY_RECORDS);
@@ -336,7 +336,7 @@ static void BSubwayRecords_FreeData(BSubwayRecordsWork *work) {
     }
     GFL_StringBufFree(work->stringBuffer);
     GFL_WordSetSystemFree(work->wordSet);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_TCBRemove(work->vblankTcb);
     GFL_ArcToolFree(work->arc);
 }
@@ -468,7 +468,7 @@ static void BSubwayRecords_CreateActors(BSubwayRecordsWork *work) {
         setup.bgPriority = 0;
         setup.priority = 0;
         work->actors[i] =
-            CellActor_Create(work->clUnits[0], work->objResource[def->charIndex], work->objResource[def->palIndex],
+            CellActor_Create(work->clUnits[0], work->objResource[def->charIndex], work->objResource[def->paletteIndex],
                              work->objResource[def->cellIndex], &setup, 0, HEAPID_BATTLE_SUBWAY_RECORDS);
         CellActor_SetAutoAnim(work->actors[i], TRUE);
     }

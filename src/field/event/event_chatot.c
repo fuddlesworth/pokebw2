@@ -86,8 +86,8 @@ GameEventReturnCode EventChatotRecord_Main(GameEvent *event, u32 *state, void *d
         *state = CHATOT_RECORD_STEP_OPEN_PROMPT;
         break;
     case CHATOT_RECORD_STEP_OPEN_PROMPT:
-        work->msgData = MessageBGPrinter_CreateMessageData(work->messageBGSystem, 0x6c);
-        work->talkWindow = MessageBGPrinter_CreateBottomSystemWindow(work->messageBGSystem, work->msgData);
+        work->messageData = MessageBGPrinter_CreateMessageData(work->messageBGSystem, 0x6c);
+        work->talkWindow = MessageBGPrinter_CreateBottomSystemWindow(work->messageBGSystem, work->messageData);
         work->wordSet = GFL_WordSetSystemCreateDefault(21);
         work->stringBuffer = GFL_StringBufCreate(0x400, 21);
         EventChatotRecord_SetupWindow(work);
@@ -143,7 +143,7 @@ GameEventReturnCode EventChatotRecord_Main(GameEvent *event, u32 *state, void *d
             if (SoundMicrophone_StartRecording(EventChatotRecord_OnRecorded, &work->recorded) == 0) {
                 *state = CHATOT_RECORD_STEP_WAIT_RECORDING;
             } else {
-                message = GFL_MessageDataLoadStringBufferNew(work->msgData, 3);
+                message = GFL_MessageDataLoadStringBufferNew(work->messageData, 3);
                 loadPokemonNicknameToStringBuffer(work->wordSet, 0, work->pkm);
                 GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBuffer, message);
                 GFL_StringBufFree(message);
@@ -167,7 +167,7 @@ GameEventReturnCode EventChatotRecord_Main(GameEvent *event, u32 *state, void *d
         break;
     case CHATOT_RECORD_STEP_ANIMATE_ICON:
         if (!EventChatotRecord_HopPokemonIcon(work)) {
-            message = GFL_MessageDataLoadStringBufferNew(work->msgData, 2);
+            message = GFL_MessageDataLoadStringBufferNew(work->messageData, 2);
             loadPokemonNicknameToStringBuffer(work->wordSet, 0, work->pkm);
             GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBuffer, message);
             GFL_StringBufFree(message);
@@ -201,7 +201,7 @@ GameEventReturnCode EventChatotRecord_Main(GameEvent *event, u32 *state, void *d
         GFL_StringBufFree(work->stringBuffer);
         GFL_WordSetSystemFree(work->wordSet);
         MessageBGPrinter_DeleteSystemWindow(work->talkWindow);
-        MessageBGPrinter_DeleteMessageData(work->msgData);
+        MessageBGPrinter_DeleteMessageData(work->messageData);
         *state = CHATOT_RECORD_STEP_RESUME_ACTORS;
         break;
     case CHATOT_RECORD_STEP_RESUME_ACTORS:

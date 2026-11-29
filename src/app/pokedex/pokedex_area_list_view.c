@@ -786,7 +786,7 @@ void PokedexAreaListView_InitList(PokedexAreaListView *view, u32 count, PokedexH
                                   u16 cursorPos) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_AREA_LIST);
     FrameListSetup setup = sPokedexAreaListSetup;
-    MsgData *msgData;
+    MsgData *messageData;
     u32 i;
 
     setup.count = POKEDEX_AREA_LIST_NAME_MAX;
@@ -821,12 +821,13 @@ void PokedexAreaListView_InitList(PokedexAreaListView *view, u32 count, PokedexH
     FrameList_LoadScreen(view->list, arc, 121, FALSE, 9);
     GFL_ArcToolFree(arc);
 
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PLACE_NAMES, HEAPID_POKEDEX_AREA_LIST);
+    messageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PLACE_NAMES, HEAPID_POKEDEX_AREA_LIST);
     for (i = 0; i < count; i++) {
-        view->names[i] = GFL_MessageDataLoadStringBufferNew(msgData, ZoneData_GetPlaceNameID(areas[i].zone));
+        view->names[i] = GFL_MessageDataLoadStringBufferNew(messageData, ZoneData_GetPlaceNameID(areas[i].zone));
         FrameList_AddItem(view->list, PokedexAreaListView_GetItemScreen(&areas[i]), ITEM_AREA);
     }
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
 
     arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_AREA_LIST);
     FrameList_LoadCursorPalette(view->list, arc, 49, 7, 7);

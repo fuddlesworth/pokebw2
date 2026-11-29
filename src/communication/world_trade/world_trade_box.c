@@ -137,21 +137,21 @@ static int Box_SubSequenceCBallDepositYesNoSelect(WorldTradeWork *work);
 static int Box_SubSequenceCancelWait(WorldTradeWork *work);
 static int Box_SubSequenceMessageWait(WorldTradeWork *work);
 static int Box_SubSequenceMessageClearWait(WorldTradeWork *work);
-static void Box_SubSequenceMessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 dat,
+static void Box_SubSequenceMessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 data,
                                         int winFlag);
 static void *Box_CharDataGetbyHandle(ArcTool *handle, u32 dataIdx, NNSG2dCharacterData **charData, u32 heapId);
 static void Box_TransPokemonIconCharacterPalette(int species, int form, int sex, int egg, int no, CellActor *icon,
                                                  ArcTool *handle, WorldTradePokemonBuf *pbuf);
-static void Box_PokemonLevelSet(BoxPkm *pkm, Dpw_Tr_PokemonDataSimple *dat);
+static void Box_PokemonLevelSet(BoxPkm *pkm, Dpw_Tr_PokemonDataSimple *data);
 static void Box_PokemonIconDraw(WorldTradeWork *work);
 static void Box_PokemonIconSet(BoxPkm *pkm, CellActor *icon, CellActor *itemActor, u16 *no, int pos, ArcTool *handle,
-                               Dpw_Tr_PokemonDataSimple *dat, WorldTradePokemonBuf *pbuf);
+                               Dpw_Tr_PokemonDataSimple *data, WorldTradePokemonBuf *pbuf);
 static void Box_NowBoxPageInfoGet(WorldTradeWork *work, int now);
 static BOOL Box_CheckPocket(PokeParty *party, BoxSaveAccessor *box, int tray, int pos);
 static u32 Box_PokemonRibbonCheck(BoxPkm *pkm);
 static BOOL Box_PokemonNewItemCheck(BoxPkm *pkm);
 static int Box_PokemonCheck(PokeParty *party, BoxSaveAccessor *box, int tray, int pos);
-static BOOL Box_CompareSearchData(Dpw_Tr_PokemonDataSimple *poke, Dpw_Tr_PokemonSearchData *search);
+static BOOL Box_CompareSearchData(Dpw_Tr_PokemonDataSimple *pokemon, Dpw_Tr_PokemonSearchData *search);
 static BOOL Box_WantPokemonCheck(BoxPkm *pkm, Dpw_Tr_PokemonSearchData *want);
 static void Box_MakeExchangePokemonData(Dpw_Tr_Data *dtd, WorldTradeWork *work);
 static void Box_PokemonIconPaletteSet(Dpw_Tr_PokemonDataSimple *box, CellActor **icons, Dpw_Tr_PokemonSearchData *want,
@@ -467,9 +467,9 @@ static void Box_BmpWindowInit(WorldTradeWork *work) {
     BmpWindow_FlushMap(win);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
 
-    work->msgWin = BmpWindow_CreateDynamic(0, 2, 21, 27, 2, 13, TRUE);
-    GFL_BitmapFill(BmpWindow_GetBitmap(work->msgWin), 0);
-    win = work->msgWin;
+    work->messageWindow = BmpWindow_CreateDynamic(0, 2, 21, 27, 2, 13, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 0);
+    win = work->messageWindow;
     BmpWindow_FlushChar(win);
     BmpWindow_FlushMap(win);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
@@ -480,19 +480,19 @@ static void Box_BmpWindowInit(WorldTradeWork *work) {
 #ifdef BUGFIX
     win = work->talkWindow;
 #else
-    win = work->msgWin;
+    win = work->messageWindow;
 #endif
     BmpWindow_FlushChar(win);
     BmpWindow_FlushMap(win);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
 
-    work->menuWin[1] = BmpWindow_CreateDynamic(1, 24, 16, 6, 2, 0, TRUE);
-    GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWin[1]), 4);
-    win = work->menuWin[1];
+    work->menuWindow[1] = BmpWindow_CreateDynamic(1, 24, 16, 6, 2, 0, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWindow[1]), 4);
+    win = work->menuWindow[1];
     BmpWindow_FlushChar(win);
     BmpWindow_FlushMap(win);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
-    WorldTrade_SystemPrint(work->menuWin[1], work->endString, 0, 1, WT_TEXT_ALIGN_CENTER, 0x3dc4, &work->print);
+    WorldTrade_SystemPrint(work->menuWindow[1], work->endString, 0, 1, WT_TEXT_ALIGN_CENTER, 0x3dc4, &work->print);
 
     if (work->subProcessMode == WT_MODE_DEPOSIT_SELECT) {
         WorldTrade_SubLcdExplainPut(work, 3);
@@ -505,8 +505,8 @@ static void Box_BmpWindowDelete(WorldTradeWork *work) {
     WorldTrade_PrintClear(&work->print);
     BmpWindow_Free(work->explainWindow);
     BmpWindow_Free(work->talkWindow);
-    BmpWindow_Free(work->menuWin[1]);
-    BmpWindow_Free(work->msgWin);
+    BmpWindow_Free(work->menuWindow[1]);
+    BmpWindow_Free(work->messageWindow);
     BmpWindow_Free(work->subWindow);
 }
 
@@ -841,7 +841,7 @@ static int Box_SubSequenceSelectWait(WorldTradeWork *work) {
     case BOX_DEPOSIT_SUMMARY:
         WorldTrade_SelectBoxEnd(work);
         ListMenuCore_FreeOptionList(work->menuList);
-        BmpWindow_ClearFrame(work->msgWin, 0);
+        BmpWindow_ClearFrame(work->messageWindow, 0);
         work->subprocessSequence = BOX_SEQUENCE_END;
         WorldTrade_SubProcessChange(work, WORLDTRADE_STATUS, WT_MODE_DEPOSIT_SELECT);
         break;
@@ -873,7 +873,7 @@ static int Box_SubSequenceSelectWait(WorldTradeWork *work) {
     case BMPMENULIST_CANCEL:
         WorldTrade_SelectBoxEnd(work);
         ListMenuCore_FreeOptionList(work->menuList);
-        BmpWindow_ClearFrame(work->msgWin, 0);
+        BmpWindow_ClearFrame(work->messageWindow, 0);
         work->subprocessSequence = BOX_SEQUENCE_START;
         break;
     }
@@ -907,7 +907,7 @@ static int Box_SubSequenceExchangeSelectWait(WorldTradeWork *work) {
     case BOX_EXCHANGE_PROCEED:
         WorldTrade_SelectBoxEnd(work);
         ListMenuCore_FreeOptionList(work->menuList);
-        BmpWindow_ClearFrame(work->msgWin, 0);
+        BmpWindow_ClearFrame(work->messageWindow, 0);
         pkm = WorldTrade_GetPokemonPtr(work->param->myparty, work->param->mybox, work->boxTrayNumber,
                                        work->boxCursorPosition);
         if (Box_PokemonRibbonCheck(pkm)) {
@@ -934,7 +934,7 @@ static int Box_SubSequenceExchangeSelectWait(WorldTradeWork *work) {
     case BMPMENULIST_CANCEL:
         WorldTrade_SelectBoxEnd(work);
         ListMenuCore_FreeOptionList(work->menuList);
-        BmpWindow_ClearFrame(work->msgWin, 0);
+        BmpWindow_ClearFrame(work->messageWindow, 0);
         work->subprocessSequence = BOX_SEQUENCE_START;
         break;
     }
@@ -1070,14 +1070,14 @@ static int Box_SubSequenceMessageClearWait(WorldTradeWork *work) {
     return WT_SEQUENCE_MAIN;
 }
 
-static void Box_SubSequenceMessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 dat,
+static void Box_SubSequenceMessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 data,
                                         int winFlag) {
     StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageManager, messageNumber);
     BmpWin *win;
 
     GFL_WordSetFormatStringBuffer(work->wordSet, work->talkString, str);
     if (winFlag == 0) {
-        win = work->msgWin;
+        win = work->messageWindow;
     } else {
         win = work->talkWindow;
     }
@@ -1115,8 +1115,8 @@ static void Box_TransPokemonIconCharacterPalette(int species, int form, int sex,
     GFL_HeapFree(file);
 }
 
-static void Box_PokemonLevelSet(BoxPkm *pkm, Dpw_Tr_PokemonDataSimple *dat) {
-    dat->level = PML_PkmGetLevel(pkm);
+static void Box_PokemonLevelSet(BoxPkm *pkm, Dpw_Tr_PokemonDataSimple *data) {
+    data->level = PML_PkmGetLevel(pkm);
 }
 
 static void Box_PokemonIconDraw(WorldTradeWork *work) {
@@ -1134,7 +1134,7 @@ static void Box_PokemonIconDraw(WorldTradeWork *work) {
 }
 
 static void Box_PokemonIconSet(BoxPkm *pkm, CellActor *icon, CellActor *itemActor, u16 *no, int pos, ArcTool *handle,
-                               Dpw_Tr_PokemonDataSimple *dat, WorldTradePokemonBuf *pbuf) {
+                               Dpw_Tr_PokemonDataSimple *data, WorldTradePokemonBuf *pbuf) {
     int exists;
     int item;
     int egg;
@@ -1146,15 +1146,15 @@ static void Box_PokemonIconSet(BoxPkm *pkm, CellActor *icon, CellActor *itemActo
     form = PML_PkmGetParam(pkm, PKM_PARAM_FORM, NULL);
     egg = PML_PkmGetParam(pkm, PKM_PARAM_IS_EGG, NULL);
     item = PML_PkmGetParam(pkm, PKM_PARAM_ITEM, NULL);
-    dat->characterNo = *no;
-    dat->gender = PML_PkmGetParam(pkm, PKM_PARAM_SEX, NULL) + 1;
+    data->characterNo = *no;
+    data->gender = PML_PkmGetParam(pkm, PKM_PARAM_SEX, NULL) + 1;
     if (egg) {
-        dat->level = 0;
+        data->level = 0;
     }
     PML_PkmReEncrypt(pkm, TRUE);
 
     if (exists) {
-        Box_TransPokemonIconCharacterPalette(*no, form, dat->gender - 1, egg, pos, icon, handle, pbuf);
+        Box_TransPokemonIconCharacterPalette(*no, form, data->gender - 1, egg, pos, icon, handle, pbuf);
         CellActor_SetVisible(icon, TRUE);
         if (item) {
             CellActor_SetVisible(itemActor, TRUE);
@@ -1310,32 +1310,32 @@ static int Box_PokemonCheck(PokeParty *party, BoxSaveAccessor *box, int tray, in
     return BOX_POKEMON_NON_EGG;
 }
 
-static BOOL Box_CompareSearchData(Dpw_Tr_PokemonDataSimple *poke, Dpw_Tr_PokemonSearchData *search) {
-    if (poke->characterNo != search->characterNo) {
+static BOOL Box_CompareSearchData(Dpw_Tr_PokemonDataSimple *pokemon, Dpw_Tr_PokemonSearchData *search) {
+    if (pokemon->characterNo != search->characterNo) {
         return FALSE;
     }
-    if (search->gender != SEARCH_GENDER_ANY && search->gender != poke->gender) {
+    if (search->gender != SEARCH_GENDER_ANY && search->gender != pokemon->gender) {
         return FALSE;
     }
-    if (poke->level == 0) {
+    if (pokemon->level == 0) {
         return FALSE;
     }
-    if (search->level_min != 0 && search->level_min > poke->level) {
+    if (search->level_min != 0 && search->level_min > pokemon->level) {
         return FALSE;
     }
-    if (search->level_max != 0 && search->level_max < poke->level) {
+    if (search->level_max != 0 && search->level_max < pokemon->level) {
         return FALSE;
     }
     return TRUE;
 }
 
 static BOOL Box_WantPokemonCheck(BoxPkm *pkm, Dpw_Tr_PokemonSearchData *want) {
-    Dpw_Tr_PokemonDataSimple poke;
+    Dpw_Tr_PokemonDataSimple pokemon;
 
-    poke.characterNo = PML_PkmGetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    poke.gender = PML_PkmGetParam(pkm, PKM_PARAM_SEX, NULL) + 1;
-    poke.level = PML_PkmGetLevel(pkm);
-    return Box_CompareSearchData(&poke, want);
+    pokemon.characterNo = PML_PkmGetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    pokemon.gender = PML_PkmGetParam(pkm, PKM_PARAM_SEX, NULL) + 1;
+    pokemon.level = PML_PkmGetLevel(pkm);
+    return Box_CompareSearchData(&pokemon, want);
 }
 
 static void Box_MakeExchangePokemonData(Dpw_Tr_Data *dtd, WorldTradeWork *work) {

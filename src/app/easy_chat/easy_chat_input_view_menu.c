@@ -61,7 +61,7 @@ struct PMSIVMenu {
     u32 returnCellAnims;
     CellActor *returnButton;
     int returnSequence;
-    MsgData *msgData;
+    MsgData *messageData;
     AppTaskMenuRes *taskMenuResource[3];
     AppTaskMenuItem items[3];
     AppTaskMenuWin *buttons[3];
@@ -124,8 +124,8 @@ PMSIVMenu *EasyChatInputViewMenu_Create(PMSInputView *vwk, const PMSInputWork *m
     work->mwk = mwk;
     work->dwk = dwk;
     work->keyMode = EasyChatInput_GetKeyModePtr(mwk);
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, EASY_CHAT_INPUT_VIEW_MENU_MESSAGE_FILE,
-                                              HEAPID_EASY_CHAT_INPUT);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, EASY_CHAT_INPUT_VIEW_MENU_MESSAGE_FILE,
+                                                  HEAPID_EASY_CHAT_INPUT);
     for (i = 0; i < 3; i++) {
         work->taskMenuResource[i] = AppTaskMenuResource_Create(
             0, EASY_CHAT_INPUT_VIEW_MENU_BUTTON_PALETTE, EasyChatInputView_GetFont(work->vwk),
@@ -153,7 +153,7 @@ void EasyChatInputViewMenu_Delete(PMSIVMenu *work) {
     EasyChatInputViewMenu_FreeColors(work);
     EasyChatInputViewMenu_FreeArrows(work);
     EasyChatInputViewMenu_FreeTypeButtons(work);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_HeapFree(work);
 }
 
@@ -213,7 +213,7 @@ void EasyChatInputViewMenu_SetupEditButtons(PMSIVMenu *work) {
     for (i = 0; i < 2; i++) {
         AppTaskMenuItem *item = &work->items[i];
 
-        work->items[i].str = GFL_MessageDataLoadStringBufferNew(work->msgData, i + 14);
+        work->items[i].str = GFL_MessageDataLoadStringBufferNew(work->messageData, i + 14);
         work->items[i].color = EASY_CHAT_INPUT_VIEW_MENU_TEXT_COLOR;
         work->items[i].type = i == 1 ? APP_TASKMENU_ITEM_RETURN : 0;
         work->buttons[i] =
@@ -578,7 +578,7 @@ static void EasyChatInputViewMenu_SetupSearchButtons(PMSIVMenu *work) {
     for (i = 0; i < 3; i++) {
         AppTaskMenuItem *item = &work->items[i];
 
-        work->items[i].str = GFL_MessageDataLoadStringBufferNew(work->msgData, i + 18);
+        work->items[i].str = GFL_MessageDataLoadStringBufferNew(work->messageData, i + 18);
         work->items[i].color = EASY_CHAT_INPUT_VIEW_MENU_TEXT_COLOR;
         work->items[i].type = i == EASY_CHAT_INPUT_VIEW_SEARCH_SLOT_BACK ? APP_TASKMENU_ITEM_RETURN : 0;
         work->buttons[i] =

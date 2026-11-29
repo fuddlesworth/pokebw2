@@ -161,7 +161,7 @@ enum {
 };
 
 struct PokedexDetailPaletteFade {
-    TCBManager *tcbMgr;
+    TCBManager *tcbManager;
     void *tcbBuffer;
     PaletteFade *palette;
     // The POKEDEX_DETAIL_PALFADE_* palettes that it fades

@@ -266,7 +266,7 @@ u16 FunfestMissionPeople_GetObjCode(FunfestMissionWork *work, FestMissionConfig 
     return FunfestMissionPeople_GetPerson(mission)->objCode;
 }
 
-FesMissionZone *FunfestMissionPeople_GetZone(FunfestMissionWork *work, u16 zoneId) {
+FunfestMissionZone *FunfestMissionPeople_GetZone(FunfestMissionWork *work, u16 zoneId) {
     int i;
 
     for (i = 0; i < work->zoneCount; i++) {
@@ -280,14 +280,14 @@ FesMissionZone *FunfestMissionPeople_GetZone(FunfestMissionWork *work, u16 zoneI
 static void FunfestMissionPeople_PlaceActors(GameSystem *gsys, FunfestMissionWork *work, FestMissionConfig *mission,
                                              u16 zoneId) {
     GameData *gameData = GSYS_GetGameData(gsys);
-    FesMissionZone *zone = FunfestMissionPeople_GetZone(work, zoneId);
+    FunfestMissionZone *zone = FunfestMissionPeople_GetZone(work, zoneId);
     ZoneNPC npc;
     int i;
 
     MI_CpuFill8(&npc, 0, sizeof(ZoneNPC));
     npc.modelId = FunfestMissionPeople_GetObjCode(work, mission);
     npc.direction = 1;
-    npc.scrId = mission->info.target + 0x2a22;
+    npc.scriptId = mission->info.target + 0x2a22;
     for (i = 0; i < work->actorCount; i++) {
         MMSys *mmSystem = GameData_GetMMSystem(gameData);
         const ZoneBGEntity *place = &work->places[work->placeIndex[i]];
@@ -512,7 +512,7 @@ static void FunfestMissionPeople_AddZone(FunfestMissionWork *work, u16 zoneId) {
             index = work->zoneCount - 1;
         }
     }
-    MI_CpuFill8(&work->zones[index], 0, sizeof(FesMissionZone));
+    MI_CpuFill8(&work->zones[index], 0, sizeof(FunfestMissionZone));
     work->zones[index].zoneId = zoneId;
     work->zones[index].count = work->actorCount;
 }

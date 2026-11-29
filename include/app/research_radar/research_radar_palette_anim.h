@@ -9,15 +9,15 @@
 // The names of these functions and types are ours
 
 PaletteAnime *PaletteAnim_Create(HeapID heapId);
-void PaletteAnim_Delete(PaletteAnime *anime);
+void PaletteAnim_Delete(PaletteAnime *anim);
 // Animates count colors at dst, from the colors at src, which it copies
-void PaletteAnim_Setup(PaletteAnime *anime, u16 *dst, const u16 *src, u8 count);
-void PaletteAnim_Update(PaletteAnime *anime);
+void PaletteAnim_Setup(PaletteAnime *anim, u16 *dst, const u16 *src, u8 count);
+void PaletteAnim_Update(PaletteAnime *anim);
 // Starts an animation of the colors toward color; the modes pulse, flash or fade in different ways
-void PaletteAnim_Start(PaletteAnime *anime, u32 mode, u16 color);
-void PaletteAnim_Stop(PaletteAnime *anime);
+void PaletteAnim_Start(PaletteAnime *anim, u32 mode, u16 color);
+void PaletteAnim_Stop(PaletteAnime *anim);
 // Puts back the colors that were copied
-void PaletteAnim_Restore(PaletteAnime *anime);
-BOOL PaletteAnim_IsActive(PaletteAnime *anime);
+void PaletteAnim_Restore(PaletteAnime *anim);
+BOOL PaletteAnim_IsActive(PaletteAnime *anim);
 
 #endif // POKEBW2_APP_RESEARCH_RADAR_RESEARCH_RADAR_PALETTE_ANIM_H

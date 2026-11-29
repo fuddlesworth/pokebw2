@@ -312,13 +312,13 @@ static BOOL ScriptCommand_Pokestar_SetMessageWord(VM *vm, FieldScriptEnv *env) {
     u8 index = VM_Read8(vm);
     u16 message = ScriptReadAny(vm, env);
     HeapID heapId = FieldScriptEnv_GetHeapID(env);
-    u32 msgId = message + 42;
+    u32 messageId = message + 42;
     StrBuf *stringBuffer = ScriptWork_GetAltStringBuf(work);
-    MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, POKESTAR_MESSAGE_FILE, heapId);
+    MsgData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, POKESTAR_MESSAGE_FILE, heapId);
 
-    if (msgData != NULL) {
-        GFL_MessageDataLoadStringBuffer(msgData, msgId, stringBuffer);
-        GFL_MessageDataFree(msgData);
+    if (messageData != NULL) {
+        GFL_MessageDataLoadStringBuffer(messageData, messageId, stringBuffer);
+        GFL_MessageDataFree(messageData);
     }
     GFL_WordSetSetStringBuffer(wordSet, index, stringBuffer, 2, 1, 2);
     return FALSE;

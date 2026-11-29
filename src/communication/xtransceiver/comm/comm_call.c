@@ -165,7 +165,7 @@ struct CtvtCall {
     BOOL infoWindowPending;
     BOOL recordingStarted;
     // The bottom screen's message and the top screen's
-    BmpWin *msgWin;
+    BmpWin *messageWindow;
     BmpWin *infoWindow;
     u16 waitTimer;
     u16 ringTimer;
@@ -188,8 +188,8 @@ static void XtransceiverCommCall_UpdateRowActors(CommTvtWork *sys, CtvtCall *cal
 static void XtransceiverCommCall_UpdateMenu(CommTvtWork *sys, CtvtCall *call);
 static void XtransceiverCommCall_UpdateFoundMessage(CommTvtWork *sys, CtvtCall *call);
 static BOOL XtransceiverCommCall_IsFriend(CommTvtWork *sys, CtvtCall *call, const u16 *name, u32 id, u32 gender);
-static void XtransceiverCommCall_PrintMessage(CommTvtWork *sys, CtvtCall *call, u32 msgId);
-static void XtransceiverCommCall_PrintInfo(CommTvtWork *sys, CtvtCall *call, u32 msgId);
+static void XtransceiverCommCall_PrintMessage(CommTvtWork *sys, CtvtCall *call, u32 messageId);
+static void XtransceiverCommCall_PrintInfo(CommTvtWork *sys, CtvtCall *call, u32 messageId);
 
 static const TouchRect sReturnButton[] = {
     { 0xa8, 0xc0, 0xe0, 0xf8 },
@@ -285,7 +285,7 @@ void XtransceiverCommCall_Enter(CommTvtWork *sys, CtvtCall *call) {
         call->rows[i].entry = XTRANSCEIVER_COMM_CALL_NONE;
         call->rows[i].window = BmpWindow_CreateDynamic(6, 3, i * 4 + 1, 25, 2, 10, TRUE);
     }
-    call->msgWin = BmpWindow_CreateDynamic(4, 1, 21, 21, 2, 10, TRUE);
+    call->messageWindow = BmpWindow_CreateDynamic(4, 1, 21, 21, 2, 10, TRUE);
     call->infoWindow = BmpWindow_CreateDynamic(4, 2, 9, 28, 2, 10, TRUE);
 
     call->showInfo = FALSE;
@@ -337,8 +337,8 @@ void XtransceiverCommCall_Leave(CommTvtWork *sys, CtvtCall *call) {
         AppTaskMenuWindow_Free(call->menu);
         call->menu = NULL;
     }
-    XtransceiverCommCall_ClearWindow(call->msgWin);
-    BmpWindow_Free(call->msgWin);
+    XtransceiverCommCall_ClearWindow(call->messageWindow);
+    BmpWindow_Free(call->messageWindow);
     XtransceiverCommCall_ClearWindow(call->infoWindow);
     BmpWindow_Free(call->infoWindow);
     CellActor_Delete(call->scrollBar);
@@ -524,8 +524,8 @@ int XtransceiverCommCall_Main(CommTvtWork *sys, CtvtCall *call) {
         }
         break;
     case CALL_STATE_PHOTO_NOTICE:
-        BmpWindow_Free(call->msgWin);
-        call->msgWin = BmpWindow_CreateDynamic(4, 2, 5, 28, 14, 10, TRUE);
+        BmpWindow_Free(call->messageWindow);
+        call->messageWindow = BmpWindow_CreateDynamic(4, 2, 5, 28, 14, 10, TRUE);
         XtransceiverCommCall_PrintMessage(sys, call, 41);
         call->state = CALL_STATE_WAIT_PHOTO_NOTICE;
         call->photoTimer = XTRANSCEIVER_COMM_CALL_PHOTO_NOTICE_FRAMES;
@@ -541,10 +541,10 @@ int XtransceiverCommCall_Main(CommTvtWork *sys, CtvtCall *call) {
         }
         if (GFL_HIDIsTouchPressed() == TRUE || CommXtransceiver_GetEndRequested(sys) == TRUE || call->photoTimer <= 0) {
             GFL_SoundSEPlay(SEQ_SE_DECIDE1);
-            BmpWindow_ClearFrame(call->msgWin, 1);
-            XtransceiverCommCall_ClearWindow(call->msgWin);
-            BmpWindow_Free(call->msgWin);
-            call->msgWin = BmpWindow_CreateDynamic(4, 1, 21, 21, 2, 10, TRUE);
+            BmpWindow_ClearFrame(call->messageWindow, 1);
+            XtransceiverCommCall_ClearWindow(call->messageWindow);
+            BmpWindow_Free(call->messageWindow);
+            call->messageWindow = BmpWindow_CreateDynamic(4, 1, 21, 21, 2, 10, TRUE);
             CommXtransceiver_ClearCanExchangePhotos(sys);
             if (param->startMode == COMM_XTRANSCEIVER_START_ANSWER ||
                 param->startMode == COMM_XTRANSCEIVER_START_EXISTING) {
@@ -622,9 +622,9 @@ int XtransceiverCommCall_Main(CommTvtWork *sys, CtvtCall *call) {
     }
 
     if (call->messageWindowPending == TRUE &&
-        !PrintQueue_IsBitmapPending(CommXtransceiver_GetPrintQueue(sys), BmpWindow_GetBitmap(call->msgWin))) {
-        BmpWindow_FlushChar(call->msgWin);
-        BmpWindow_FlushMap(call->msgWin);
+        !PrintQueue_IsBitmapPending(CommXtransceiver_GetPrintQueue(sys), BmpWindow_GetBitmap(call->messageWindow))) {
+        BmpWindow_FlushChar(call->messageWindow);
+        BmpWindow_FlushMap(call->messageWindow);
         GFL_BGSystemLoadScript(4);
         call->messageWindowPending = FALSE;
     }
@@ -1011,7 +1011,7 @@ static void XtransceiverCommCall_DrawRow(CommTvtWork *sys, CtvtCall *call, Xtran
         return;
     }
     if (row->entry != XTRANSCEIVER_COMM_CALL_NONE) {
-        MsgData *msgData;
+        MsgData *messageData;
         PrintQueue *queue;
         StrBuf *name;
         StrBuf *str;
@@ -1024,7 +1024,7 @@ static void XtransceiverCommCall_DrawRow(CommTvtWork *sys, CtvtCall *call, Xtran
 
         heapId = CommXtransceiver_GetHeapId(sys);
         font = CommXtransceiver_GetFont(sys);
-        msgData = CommXtransceiver_GetMessageData(sys);
+        messageData = CommXtransceiver_GetMessageData(sys);
         queue = CommXtransceiver_GetPrintQueue(sys);
         entry = &call->entries[row->entry];
         wordSet = GFL_WordSetSystemCreateDefault(heapId);
@@ -1039,7 +1039,7 @@ static void XtransceiverCommCall_DrawRow(CommTvtWork *sys, CtvtCall *call, Xtran
         PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(row->window), 6, 0, name, font, 0x3c40);
         GFL_StringBufFree(name);
 
-        format = GFL_MessageDataLoadStringBufferNew(msgData, 14);
+        format = GFL_MessageDataLoadStringBufferNew(messageData, 14);
         str = GFL_StringBufCreate(32, heapId);
         if (entry->gameServiceId == XTRANSCEIVER_COMM_CALL_SERVICE_XTRANSCEIVER_COMM) {
             WordSetNumber(wordSet, 0, XtransceiverCommBeacon_GetTrainerID(entry->beacon), 5, 2, TRUE);
@@ -1057,7 +1057,7 @@ static void XtransceiverCommCall_DrawRow(CommTvtWork *sys, CtvtCall *call, Xtran
 
             beacon = entry->beacon;
             entry->memberCount = beacon->memberCount;
-            memberFormat = GFL_MessageDataLoadStringBufferNew(msgData, 16);
+            memberFormat = GFL_MessageDataLoadStringBufferNew(messageData, 16);
             members = GFL_StringBufCreate(32, heapId);
             WordSetNumber(wordSet, 0, beacon->memberCount, 1, 0, TRUE);
             GFL_WordSetFormatStringBuffer(wordSet, members, memberFormat);
@@ -1132,7 +1132,7 @@ static void XtransceiverCommCall_UpdateRowActors(CommTvtWork *sys, CtvtCall *cal
 static void XtransceiverCommCall_UpdateMenu(CommTvtWork *sys, CtvtCall *call) {
     u8 inviteCount = 0;
     HeapID heapId = CommXtransceiver_GetHeapId(sys);
-    MsgData *msgData = CommXtransceiver_GetMessageData(sys);
+    MsgData *messageData = CommXtransceiver_GetMessageData(sys);
     AppTaskMenuRes *res = CommXtransceiver_GetTaskMenuResource(sys);
     u8 i;
 
@@ -1145,13 +1145,13 @@ static void XtransceiverCommCall_UpdateMenu(CommTvtWork *sys, CtvtCall *call) {
         if (call->menuMode != CALL_MENU_JOIN) {
             AppTaskMenuItem item = { 0 };
 
-            XtransceiverCommCall_ClearWindowQueued(call->msgWin);
-            BmpWindow_ClearFrame(call->msgWin, 1);
+            XtransceiverCommCall_ClearWindowQueued(call->messageWindow);
+            BmpWindow_ClearFrame(call->messageWindow, 1);
             if (call->menu != NULL) {
                 AppTaskMenuWindow_Free(call->menu);
                 call->menu = NULL;
             }
-            item.str = GFL_MessageDataLoadStringBufferNew(msgData, 19);
+            item.str = GFL_MessageDataLoadStringBufferNew(messageData, 19);
             item.color = 0x39e3;
             item.type = 0;
             call->menu = AppTaskMenuWindow_Create(res, &item, 0, 21, 21, heapId);
@@ -1162,13 +1162,13 @@ static void XtransceiverCommCall_UpdateMenu(CommTvtWork *sys, CtvtCall *call) {
         if (call->menuMode != CALL_MENU_CALL) {
             AppTaskMenuItem item = { 0 };
 
-            XtransceiverCommCall_ClearWindowQueued(call->msgWin);
-            BmpWindow_ClearFrame(call->msgWin, 1);
+            XtransceiverCommCall_ClearWindowQueued(call->messageWindow);
+            BmpWindow_ClearFrame(call->messageWindow, 1);
             if (call->menu != NULL) {
                 AppTaskMenuWindow_Free(call->menu);
                 call->menu = NULL;
             }
-            item.str = GFL_MessageDataLoadStringBufferNew(msgData, 18);
+            item.str = GFL_MessageDataLoadStringBufferNew(messageData, 18);
             item.color = 0x39e3;
             item.type = 0;
             call->menu = AppTaskMenuWindow_Create(res, &item, 0, 21, 21, heapId);
@@ -1193,8 +1193,8 @@ static void XtransceiverCommCall_UpdateFoundMessage(CommTvtWork *sys, CtvtCall *
         if (call->rowCount == 0) {
             XtransceiverCommCall_PrintInfo(sys, call, 28);
             call->showInfo = TRUE;
-            XtransceiverCommCall_ClearWindowQueued(call->msgWin);
-            BmpWindow_ClearFrame(call->msgWin, 1);
+            XtransceiverCommCall_ClearWindowQueued(call->messageWindow);
+            BmpWindow_ClearFrame(call->messageWindow, 1);
         } else if (call->previousRowCount == 0 && call->rowCount != 0) {
             XtransceiverCommCall_PrintMessage(sys, call, 17);
             CommXtransceiver_DeleteTimeIcon(sys);
@@ -1209,28 +1209,28 @@ static BOOL XtransceiverCommCall_IsFriend(CommTvtWork *sys, CtvtCall *call, cons
     return WifiList_FindFriend(GameData_GetWifiList(CommXtransceiver_GetParam(sys)->gameData), name, id, gender, NULL);
 }
 
-static void XtransceiverCommCall_PrintMessage(CommTvtWork *sys, CtvtCall *call, u32 msgId) {
+static void XtransceiverCommCall_PrintMessage(CommTvtWork *sys, CtvtCall *call, u32 messageId) {
     Font *font = CommXtransceiver_GetFont(sys);
-    MsgData *msgData = CommXtransceiver_GetMessageData(sys);
+    MsgData *messageData = CommXtransceiver_GetMessageData(sys);
     PrintQueue *queue = CommXtransceiver_GetPrintQueue(sys);
     StrBuf *str;
 
-    GFL_BitmapFill(BmpWindow_GetBitmap(call->msgWin), 15);
-    str = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
-    PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(call->msgWin), 0, 0, str, font, 0x440);
+    GFL_BitmapFill(BmpWindow_GetBitmap(call->messageWindow), 15);
+    str = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
+    PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(call->messageWindow), 0, 0, str, font, 0x440);
     GFL_StringBufFree(str);
-    BmpWindow_DrawFrame(call->msgWin, 2, 0x140, 9);
+    BmpWindow_DrawFrame(call->messageWindow, 2, 0x140, 9);
     call->messageWindowPending = TRUE;
 }
 
-static void XtransceiverCommCall_PrintInfo(CommTvtWork *sys, CtvtCall *call, u32 msgId) {
+static void XtransceiverCommCall_PrintInfo(CommTvtWork *sys, CtvtCall *call, u32 messageId) {
     Font *font = CommXtransceiver_GetFont(sys);
-    MsgData *msgData = CommXtransceiver_GetMessageData(sys);
+    MsgData *messageData = CommXtransceiver_GetMessageData(sys);
     PrintQueue *queue = CommXtransceiver_GetPrintQueue(sys);
     StrBuf *str;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(call->infoWindow), 15);
-    str = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
+    str = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
     PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(call->infoWindow), 0, 0, str, font, 0x440);
     GFL_StringBufFree(str);
     BmpWindow_DrawFrame(call->infoWindow, 2, 0x140, 9);

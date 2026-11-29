@@ -66,7 +66,7 @@ struct BrPokeSearch {
     BOOL is_end;
     HeapID heap_id;
     BrRes *res;
-    BrBtn *btn;
+    BrBtn *button;
     BrFade *fade;
     CellActorUnit *unit;
     BmpOamSys *bmpoam;
@@ -165,7 +165,7 @@ void BattleRecorderPokemonSearch_Main(BrPokeSearch *p_work) {
 
             p_work->letter = BattleRecorderPokemonSearch_CheckTouch(p_work);
             isTouch = GFL_HIDGetTouchPressedPoint(&x, &y);
-            if (BattleRecorderButton_GetTrg(p_work->btn, x, y) & isTouch) {
+            if (BattleRecorderButton_GetTrg(p_work->button, x, y) & isTouch) {
                 BattleRecorderPoint pos;
 
                 pos.x = x;
@@ -186,7 +186,7 @@ void BattleRecorderPokemonSearch_Main(BrPokeSearch *p_work) {
             BattleRecorderList_Main(p_work->p_list);
             p_work->species = BattleRecorderList_GetSelect(p_work->p_list);
             isTouch = GFL_HIDGetTouchPressedPoint(&x, &y);
-            if (BattleRecorderButton_GetTrg(p_work->btn, x, y) & isTouch) {
+            if (BattleRecorderButton_GetTrg(p_work->button, x, y) & isTouch) {
                 BattleRecorderPoint pos;
 
                 pos.x = x;
@@ -307,12 +307,12 @@ static void BattleRecorderPokemonSearch_InitButton(BrPokeSearch *p_work) {
     // The back button
     ret = BattleRecorderResource_GetObjData(p_work->res, BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S, &obj);
     GFL_ASSERT(ret);
-    p_work->btn =
+    p_work->button =
         BattleRecorderButton_InitEx(&setup, 4, 96, 1, p_work->unit, p_work->bmpoam, font, msg, &obj, p_work->heap_id);
 }
 
 static void BattleRecorderPokemonSearch_ExitButton(BrPokeSearch *p_work) {
-    BattleRecorderButton_Exit(p_work->btn);
+    BattleRecorderButton_Exit(p_work->button);
 }
 
 static void BattleRecorderPokemonSearch_InitLetterWindow(BrPokeSearch *p_work) {

@@ -712,7 +712,7 @@ static void GFL_NetErrDisplayMessage(u32 fatal, BOOL disconnecting) {
     GFLBitmap *bitmap;
     WordSet *wordSet;
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     u32 message;
     StrBuf *src;
     StrBuf *str;
@@ -732,12 +732,12 @@ static void GFL_NetErrDisplayMessage(u32 fatal, BOOL disconnecting) {
     wordSet = GFL_WordSetSystemCreateDefault(HEAPID_USER);
     font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_USER);
     if (disconnecting == TRUE) {
-        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_ERROR, HEAPID_USER);
+        messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_ERROR, HEAPID_USER);
         message = WifiError_Text_CommunicationErrorDisconnectingFrom;
     } else if (work->netType == GFL_NET_TYPE_WIFI || work->netType == GFL_NET_TYPE_WIFI_LOBBY ||
                work->netType == GFL_NET_TYPE_WIFI_GTS) {
         WordSetNumber(wordSet, 0, work->info.code, 5, 2, TRUE);
-        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_ERROR, HEAPID_USER);
+        messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_ERROR, HEAPID_USER);
         if (work->messageGiven) {
             message = work->message;
             work->messageGiven = FALSE;
@@ -746,20 +746,20 @@ static void GFL_NetErrDisplayMessage(u32 fatal, BOOL disconnecting) {
         }
     } else {
         WordSetNumber(wordSet, 0, work->stateError, 5, 2, TRUE);
-        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NET_ERROR, HEAPID_USER);
+        messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NET_ERROR, HEAPID_USER);
         if (fatal == TRUE) {
             message = NetError_Text_CommunicationErrorPleaseTurn;
         } else {
             message = NetError_Text_CommunicationError;
         }
     }
-    src = GFL_MessageDataLoadStringBufferNew(msgData, message);
+    src = GFL_MessageDataLoadStringBufferNew(messageData, message);
     str = GFL_StringBufCreate(0x189, HEAPID_USER);
     GFL_WordSetFormatStringBuffer(wordSet, str, src);
     GFL_TextRendererDrawToBitmapEx(bitmap, 0, 0, str, font, PRINT_COLOR(4, 11, TEXT_BACKGROUND));
     GFL_StringBufFree(str);
     GFL_StringBufFree(src);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     GFL_FontFree(font);
     GFL_WordSetSystemFree(wordSet);
     GFL_BitmapFree(bitmap);

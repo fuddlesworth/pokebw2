@@ -37,19 +37,19 @@ struct GSyncMessage {
     u32 frameChars;
     u8 unkC[0x10];
     ButtonMan *buttonManager;
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     Font *font;
     StrBuf *stringBuf;
     StrBuf *tmpBuf;
     u8 unk34[0xc];
     KeyCursor *keyCursor;
-    BmpWin *msgWin;
+    BmpWin *messageWindow;
     BmpWin *infoWindow;
     BmpWin *wins[GAME_SYNC_MESSAGE_WIN_MAX];
     WaitIcon *waitIcon;
     PrintStream *printStream;
-    TCBExManager *tcbMgr;
+    TCBExManager *tcbManager;
     PrintQueue *printQueue;
     AppTaskMenuItem yesNoItems[2];
     AppTaskMenuRes *menuResource;
@@ -60,7 +60,7 @@ struct GSyncMessage {
 static void GameSyncMessage_DeleteButtons(GSyncMessage *msg);
 
 // The characters of a Game Sync ID, without I, O, 0 and 1
-static const u16 sGSyncIdChars[32] = {
+static const u16 sGameSyncIdChars[32] = {
     'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 'L', 'M', 'N', 'P', 'Q', 'R',
     'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', '2', '3', '4', '5', '6', '7', '8', '9',
 };
@@ -79,12 +79,12 @@ GSyncMessage *GameSyncMessage_Create(HeapID heapId, u32 messageFile) {
     msg->wordSet = GFL_WordSetSystemCreateDefault(msg->heapId);
     BmpWindow_InitAllocator(msg->heapId);
     GFL_TextRndInitColorIndexLUT();
-    msg->tcbMgr = GFL_TCBExManagerCreate(msg->heapId, msg->heapId, 2, 0);
+    msg->tcbManager = GFL_TCBExManagerCreate(msg->heapId, msg->heapId, 2, 0);
     msg->printQueue = PrintQueue_CreateDefault(msg->heapId);
     msg->stringBuf = GFL_StringBufCreate(400, msg->heapId);
     msg->tmpBuf = GFL_StringBufCreate(400, msg->heapId);
     msg->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, msg->heapId);
-    msg->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, messageFile, msg->heapId);
+    msg->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, messageFile, msg->heapId);
     msg->keyCursor = KeyCursor_Create(15, TRUE, TRUE, msg->heapId);
     msg->menuResource = AppTaskMenuResource_Create(5, 9, msg->font, msg->printQueue, msg->heapId);
     msg->frameChars = LoadCursorImageEndOfHeap(5, 12, 0, msg->heapId);
@@ -95,7 +95,7 @@ GSyncMessage *GameSyncMessage_Create(HeapID heapId, u32 messageFile) {
 }
 
 void GameSyncMessage_Main(GSyncMessage *msg) {
-    GFL_TCBExManagerUpdate(msg->tcbMgr);
+    GFL_TCBExManagerUpdate(msg->tcbManager);
     PrintQueue_Main(msg->printQueue);
 }
 
@@ -103,8 +103,8 @@ void GameSyncMessage_Free(GSyncMessage *msg) {
     int i;
 
     GameSyncMessage_ClearMessage(msg);
-    if (msg->msgWin != NULL) {
-        BmpWindow_Free(msg->msgWin);
+    if (msg->messageWindow != NULL) {
+        BmpWindow_Free(msg->messageWindow);
     }
     if (msg->infoWindow != NULL) {
         BmpWindow_Free(msg->infoWindow);
@@ -120,14 +120,14 @@ void GameSyncMessage_Free(GSyncMessage *msg) {
     KeyCursor_Free(msg->keyCursor);
     GFL_WordSetSystemFree(msg->wordSet);
     GFL_TextRndResetColorIndexLUT();
-    GFL_MessageDataFree(msg->msgData);
+    GFL_MessageDataFree(msg->messageData);
     GFL_FontFree(msg->font);
     GFL_StringBufFree(msg->stringBuf);
     GFL_StringBufFree(msg->tmpBuf);
     AppTaskMenuResource_Free(msg->menuResource);
     PrintQueue_Clear(msg->printQueue);
     PrintQueue_Free(msg->printQueue);
-    GFL_TCBExManagerFree(msg->tcbMgr);
+    GFL_TCBExManagerFree(msg->tcbManager);
     BmpWindow_FreeAllocator();
     GFL_HeapFree(msg);
 }
@@ -135,17 +135,17 @@ void GameSyncMessage_Free(GSyncMessage *msg) {
 void GameSyncMessage_PrintLoaded(GSyncMessage *msg, BOOL now) {
     BmpWin *win;
 
-    if (msg->msgWin == NULL) {
-        msg->msgWin = BmpWindow_CreateDynamic(5, 1, 1, 30, 4, 11, TRUE);
+    if (msg->messageWindow == NULL) {
+        msg->messageWindow = BmpWindow_CreateDynamic(5, 1, 1, 30, 4, 11, TRUE);
     }
-    win = msg->msgWin;
+    win = msg->messageWindow;
     GFL_BitmapFill(BmpWindow_GetBitmap(win), 15);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
     if (now) {
         GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(win), 0, 0, msg->stringBuf, msg->font);
     } else {
         msg->printStream = PrintStream_Create(win, 0, 0, msg->stringBuf, msg->font, TextSpeed_GetCurrentWait(),
-                                              msg->tcbMgr, 2, msg->heapId, 15);
+                                              msg->tcbManager, 2, msg->heapId, 15);
         AppPrintSystemCommon_Init(&msg->printCommon, APP_PRINT_SYSTEM_COMMON_KEYS | APP_PRINT_SYSTEM_COMMON_TOUCH);
     }
     BmpWindow_DrawFrame(win, TRUE, msg->frameChars, 12);
@@ -154,18 +154,18 @@ void GameSyncMessage_PrintLoaded(GSyncMessage *msg, BOOL now) {
     GFL_BGSystemQueueScriptLoad(5);
 }
 
-void GameSyncMessage_PrintStream(GSyncMessage *msg, u32 msgId) {
-    GFL_MessageDataLoadStringBuffer(msg->msgData, msgId, msg->stringBuf);
+void GameSyncMessage_PrintStream(GSyncMessage *msg, u32 messageId) {
+    GFL_MessageDataLoadStringBuffer(msg->messageData, messageId, msg->stringBuf);
     GameSyncMessage_PrintLoaded(msg, FALSE);
 }
 
-void GameSyncMessage_Print(GSyncMessage *msg, u32 msgId) {
-    GFL_MessageDataLoadStringBuffer(msg->msgData, msgId, msg->stringBuf);
+void GameSyncMessage_Print(GSyncMessage *msg, u32 messageId) {
+    GFL_MessageDataLoadStringBuffer(msg->messageData, messageId, msg->stringBuf);
     GameSyncMessage_PrintLoaded(msg, TRUE);
 }
 
-void GameSyncMessage_FormatPokemonNumber(GSyncMessage *msg, u32 msgId, s32 number, PartyPkm *pkm) {
-    GFL_MessageDataLoadStringBuffer(msg->msgData, msgId, msg->tmpBuf);
+void GameSyncMessage_FormatPokemonNumber(GSyncMessage *msg, u32 messageId, s32 number, PartyPkm *pkm) {
+    GFL_MessageDataLoadStringBuffer(msg->messageData, messageId, msg->tmpBuf);
     loadPokemonNicknameToStringBuffer(msg->wordSet, 0, pkm);
     WordSetNumber(msg->wordSet, 1, number, 3, 1, TRUE);
     GFL_WordSetFormatStringBuffer(msg->wordSet, msg->stringBuf, msg->tmpBuf);
@@ -173,7 +173,7 @@ void GameSyncMessage_FormatPokemonNumber(GSyncMessage *msg, u32 msgId, s32 numbe
 
 BOOL GameSyncMessage_IsPrintFinished(GSyncMessage *msg) {
     if (msg->printStream != NULL) {
-        KeyCursor_Update(msg->keyCursor, msg->printStream, msg->msgWin);
+        KeyCursor_Update(msg->keyCursor, msg->printStream, msg->messageWindow);
         if (!AppPrintSystemCommon_Update(&msg->printCommon, msg->printStream)) {
             return FALSE;
         }
@@ -192,9 +192,9 @@ void GameSyncMessage_ClearMessage(GSyncMessage *msg) {
         PrintStream_Delete(msg->printStream);
         msg->printStream = NULL;
     }
-    if (msg->msgWin != NULL) {
-        BmpWindow_ClearFrame(msg->msgWin, 2);
-        BmpWindow_ClearScreen(msg->msgWin);
+    if (msg->messageWindow != NULL) {
+        BmpWindow_ClearFrame(msg->messageWindow, 2);
+        BmpWindow_ClearScreen(msg->messageWindow);
         GFL_BGSystemQueueScriptLoad(5);
     }
 }
@@ -221,10 +221,10 @@ AppTaskMenu *GameSyncMessage_CreateYesNumber(GSyncMessage *msg, int pos) {
     init.width = 13;
     init.height = 3;
     msg->yesNoItems[0].str = GFL_StringBufCreate(100, msg->heapId);
-    GFL_MessageDataLoadStringBuffer(msg->msgData, GameSyncMenu_Text_Yes, msg->yesNoItems[0].str);
+    GFL_MessageDataLoadStringBuffer(msg->messageData, GameSyncMenu_Text_Yes, msg->yesNoItems[0].str);
     msg->yesNoItems[0].color = PRINT_COLOR(14, 15, 0);
     msg->yesNoItems[1].str = GFL_StringBufCreate(100, msg->heapId);
-    GFL_MessageDataLoadStringBuffer(msg->msgData, GameSyncMenu_Text_No, msg->yesNoItems[1].str);
+    GFL_MessageDataLoadStringBuffer(msg->messageData, GameSyncMenu_Text_No, msg->yesNoItems[1].str);
     msg->yesNoItems[1].color = PRINT_COLOR(14, 15, 0);
     menu = AppTaskMenu_Create(&init, msg->menuResource);
     GFL_StringBufFree(msg->yesNoItems[0].str);
@@ -233,8 +233,8 @@ AppTaskMenu *GameSyncMessage_CreateYesNumber(GSyncMessage *msg, int pos) {
     return menu;
 }
 
-void GameSyncMessage_LoadString(GSyncMessage *msg, u32 msgId) {
-    GFL_MessageDataLoadStringBuffer(msg->msgData, msgId, msg->stringBuf);
+void GameSyncMessage_LoadString(GSyncMessage *msg, u32 messageId) {
+    GFL_MessageDataLoadStringBuffer(msg->messageData, messageId, msg->stringBuf);
 }
 
 void GameSyncMessage_PrintInfoAt(GSyncMessage *msg, int y, int height) {
@@ -282,7 +282,7 @@ void GameSyncMessage_StartWaitIcon(GSyncMessage *msg) {
         WaitIcon_Free(msg->waitIcon);
         msg->waitIcon = NULL;
     }
-    msg->waitIcon = WaitIcon_CreateTCBEx(msg->tcbMgr, msg->msgWin, 15, 16, msg->heapId);
+    msg->waitIcon = WaitIcon_CreateTCBEx(msg->tcbManager, msg->messageWindow, 15, 16, msg->heapId);
 }
 
 void GameSyncMessage_FormatGameSyncId(GSyncMessage *msg, u32 id) {
@@ -299,7 +299,7 @@ void GameSyncMessage_FormatGameSyncId(GSyncMessage *msg, u32 id) {
         u16 index = code & 0x1f;
 
         code >>= 5;
-        GFL_StringBufAppend(stringBuf, sGSyncIdChars[index]);
+        GFL_StringBufAppend(stringBuf, sGameSyncIdChars[index]);
         GFL_StringCommandBuild(stringBuf, STRCMD_CATEGORY_LAYOUT, STRCMD_LAYOUT_MOVE_X, 1, params);
     }
 }

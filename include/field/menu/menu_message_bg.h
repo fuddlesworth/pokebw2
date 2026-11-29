@@ -102,7 +102,7 @@ PrintQueue *MessageBGPrinter_GetPrintQue(FieldMsgBG *sys);
 Font *MessageBGPrinter_GetFont(FieldMsgBG *sys);
 // Loads a file of the system messages, and frees it
 MsgData *MessageBGPrinter_CreateMessageData(FieldMsgBG *sys, u32 fileId);
-void MessageBGPrinter_DeleteMessageData(MsgData *msgData);
+void MessageBGPrinter_DeleteMessageData(MsgData *messageData);
 // Sets up the second BG again before the next window on it
 void MessageBGPrinter_RequestSystemFrame(FieldMsgBG *sys);
 // Whether the messages advance on their own, without the A or B button
@@ -110,7 +110,7 @@ void MessageBGPrinter_SetAutoMode(FieldMsgBG *sys, BOOL enable);
 
 // The money window, framed on the second BG: create, free, print a message of its message data, a string, or a string
 // in a color and a font, whether it has printed, clear all or an area, and its bitmap window
-MoneyWin *FieldMessageBG_CreateMoneyWindow(FieldMsgBG *sys, MsgData *msgData, u16 x, u16 y, u16 width, u16 height);
+MoneyWin *FieldMessageBG_CreateMoneyWindow(FieldMsgBG *sys, MsgData *messageData, u16 x, u16 y, u16 width, u16 height);
 void MessageBGPrinter_DeleteMessageWindow(MoneyWin *win);
 void MessageBGPrinter_MessageWindowPrintMessage(MoneyWin *win, u16 x, u16 y, u32 messageId);
 void MessageBGPrinter_MessageWindowPrintString(MoneyWin *win, u16 x, u16 y, StrBuf *stringBuffer);
@@ -121,7 +121,7 @@ void MessageBGPrinter_ClearMessageWindow(MoneyWin *win);
 void MessageBGPrinter_FillMessageWindow(MoneyWin *win, u32 x, u32 y, u32 width, u32 height);
 BmpWin *MessageBGPrinter_GetMessageWindowBmpWindow(MoneyWin *win);
 // The list window, with the frame of the system message window: create, free, print a string, and clear
-MoneyWin *MessageBGPrinter_CreateInfoMessageWindow(FieldMsgBG *sys, MsgData *msgData, u16 x, u16 y, u16 width,
+MoneyWin *MessageBGPrinter_CreateInfoMessageWindow(FieldMsgBG *sys, MsgData *messageData, u16 x, u16 y, u16 width,
                                                    u16 height);
 void MessageBGPrinter_DeleteInfoMessageWindow(MoneyWin *win);
 void MessageBGPrinter_InfoMessageWindowPrintString(MoneyWin *win, u16 x, u16 y, StrBuf *stringBuffer);
@@ -144,7 +144,7 @@ s32 ListMenuUI_Update(ListMenuUI *menu);
 void MessageBGPrinter_RewriteMenuFunction(ListMenuUI *menu);
 // The menu's options: allocate them, add the rows' messages, add a string, free the strings, and count them
 ListMenuOption *InitListMenuOptionHeap(u32 count, HeapID heapId);
-ListMenuOption *MessageBGPrinter_CreateMenuItemsFromTable(const ListMenuRow *rows, s32 count, MsgData *msgData,
+ListMenuOption *MessageBGPrinter_CreateMenuItemsFromTable(const ListMenuRow *rows, s32 count, MsgData *messageData,
                                                           HeapID heapId);
 void AppendListMenuOption(ListMenuOption *options, StrBuf *text, u32 value, HeapID heapId);
 void MessageBGPrinter_DeleteMenuItems(ListMenuOption *options);
@@ -165,13 +165,13 @@ void MessageBGPrinter_DeleteSystemWindow(FieldMsgWin *win);
 void MessageBGPrinter_SystemWindowPrintMessage(FieldMsgWin *win, u16 x, u16 y, u32 messageId);
 void MessageBGPrinter_SystemWindowPrintString(FieldMsgWin *win, u16 x, u16 y, StrBuf *stringBuffer);
 BOOL MessageBGPrinter_SystemWindowMain(FieldMsgWin *win);
-FieldMsgWin *MessageBGPrinter_CreateBottomSystemWindow(FieldMsgBG *sys, MsgData *msgData);
+FieldMsgWin *MessageBGPrinter_CreateBottomSystemWindow(FieldMsgBG *sys, MsgData *messageData);
 void MessageBGPrinter_ClearSystemWindow(FieldMsgWin *win);
 BmpWin *MessageBGPrinter_GetSystemWindowBmpWindow(FieldMsgWin *win);
 // The system message window at a row of the screen, with the list window's frame: create, free, print a message or a
 // string a character at a time, update it (TRUE once printed), draw the wait-for-input cursor, clear, print a string at
 // once, and its bitmap window
-FieldMsgWin *MessageBGPrinter_CreateInfoSystemWindow(FieldMsgBG *sys, MsgData *msgData, u32 y);
+FieldMsgWin *MessageBGPrinter_CreateInfoSystemWindow(FieldMsgBG *sys, MsgData *messageData, u32 y);
 void MessageBGPrinter_DeleteInfoSystemWindow(FieldMsgWin *win);
 void MessageBGPrinter_InfoSystemWindowPrintMessage(FieldMsgWin *win, u16 x, u16 y, u32 messageId);
 void MessageBGPrinter_InfoSystemWindowPrintString(FieldMsgWin *win, u16 x, u16 y, StrBuf *stringBuffer);
@@ -197,7 +197,7 @@ void MessageBGPrinter_TalkWindowDrawCursor(ActorMsgWin *actorWindow);
 // The info window, framed like the talk windows: create, free, clear, clear its frame, print a message of its message
 // data, a string or a string in a color at once, or a string a character at a time, update it (TRUE once printed), draw
 // the wait-for-input cursor, and its print stream's state (PRINT_STREAM_), which fld_faceup.c moves a mouth with
-InfoMsgWin *MessageBGPrinter_CreatePlainWindow(FieldMsgBG *sys, MsgData *msgData, u32 frameType, u16 x, u16 y,
+InfoMsgWin *MessageBGPrinter_CreatePlainWindow(FieldMsgBG *sys, MsgData *messageData, u32 frameType, u16 x, u16 y,
                                                u16 width, u16 height);
 void MessageBGPrinter_DeletePlainWindow(InfoMsgWin *win);
 void MessageBGPrinter_ClearPlainWindow(InfoMsgWin *win);
@@ -214,8 +214,8 @@ u32 MessageBGPrinter_GetPlainWindowStreamState(InfoMsgWin *win);
 void CalculationMessageWindowDimensions(FieldMsgBG *sys, StrBuf *str, u8 *width, u8 *height);
 // The numbered talk windows, up to eight, each with a user's ID: create one with a message or a string, the latter in
 // a frame style (TALKMSG_WIN_FRAME_), close the user's, close all, and whether any is open
-void MessageBGPrinter_AddSubMessageWindowMessage(FieldMsgBG *sys, MsgData *msgData, u32 msgId, u16 userId, u8 x, u8 y,
-                                                 u8 width, u8 height);
+void MessageBGPrinter_AddSubMessageWindowMessage(FieldMsgBG *sys, MsgData *messageData, u32 messageId, u16 userId, u8 x,
+                                                 u8 y, u8 width, u8 height);
 void MessageBGPrinter_AddSubMessageWindowString(FieldMsgBG *sys, StrBuf *stringBuffer, u16 userId, u8 x, u8 y, u8 width,
                                                 u8 height);
 void MessageBGPrinter_AddSubMessageWindowStringFrame(FieldMsgBG *sys, StrBuf *stringBuffer, u16 userId, u8 x, u8 y,

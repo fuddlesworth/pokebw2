@@ -20,10 +20,10 @@ struct MusicalStageParam {
 MusicalStageParam *MusicalStageParam_Create(HeapID heapId, MusCommWork *comm);
 void MusicalStageParam_Free(MusicalStageParam *param);
 // Puts a Pokémon on the stage
-void MusicalStageParam_SetPlayerPokemon(MusicalStageParam *param, u8 pos, MusicalPoke *poke);
+void MusicalStageParam_SetPlayerPokemon(MusicalStageParam *param, u8 pos, MusicalPoke *pokemon);
 void MusicalStageParam_CreateNpcPokemon(MusicalStageParam *param, u8 pos, u16 species, u8 form, u32 personality,
                                         u16 handPropUse, HeapID heapId);
-void MusicalStageParam_SetCommPokemon(MusicalStageParam *param, u8 pos, MusicalPoke *poke);
+void MusicalStageParam_SetCommPokemon(MusicalStageParam *param, u8 pos, MusicalPoke *pokemon);
 void MusicalStageParam_SetEquip(MusicalStageParam *param, u8 pos, u8 slot, u16 itemId, s16 rotation, u8 order);
 
 extern GameProcFunctions MUSICAL_STAGE_PROC_FUNCTIONS;

@@ -685,7 +685,7 @@ void BattleViewLowerScreen_StartCommandSelect(BtlvScd *lowerScreen, BattleMon *m
                                               BattleAction *action) {
     lowerScreen->mon = mon;
     lowerScreen->action = action;
-    lowerScreen->result = BTLV_COMMAND_NONE;
+    lowerScreen->result = BATTLE_VIEW_COMMAND_NONE;
     lowerScreen->slot = slot;
     lowerScreen->shooterEnergy = shooterEnergy;
     BattleViewLowerScreen_PushProc(lowerScreen, BattleViewLowerScreen_CommandInit, BattleViewLowerScreen_CommandMain);
@@ -694,7 +694,7 @@ void BattleViewLowerScreen_StartCommandSelect(BtlvScd *lowerScreen, BattleMon *m
 void BattleViewLowerScreen_StartCommandDemo(BtlvScd *lowerScreen, BattleMon *mon, u8 slot, BattleAction *action) {
     lowerScreen->mon = mon;
     lowerScreen->action = action;
-    lowerScreen->result = BTLV_COMMAND_NONE;
+    lowerScreen->result = BATTLE_VIEW_COMMAND_NONE;
     lowerScreen->slot = slot;
     BattleViewLowerScreen_PushProc(lowerScreen, BattleViewLowerScreen_CommandInit,
                                    BattleViewLowerScreen_FingerDemoMain);
@@ -704,7 +704,7 @@ u32 BattleViewLowerScreen_GetCommandResult(BtlvScd *lowerScreen) {
     if (BattleViewLowerScreen_RunProcs(lowerScreen)) {
         return lowerScreen->result;
     }
-    return BTLV_COMMAND_NONE;
+    return BATTLE_VIEW_COMMAND_NONE;
 }
 
 void BattleViewLowerScreen_StartMoveSelect(BtlvScd *lowerScreen, BattleMon *mon, BattleAction *action) {

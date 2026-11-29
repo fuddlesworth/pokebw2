@@ -28,9 +28,9 @@ static void LinkFestivalBest_InitMine(LinkFestival *festival, LinkFestivalBest *
 static void ClearLinkFestivalData(LinkFestival *festival);
 static void LinkFestival_SetCurrentRecord(LinkFestival *festival, FestMissionConfig *config);
 static BOOL LinkFestival_HasRecord(LinkFestival *festival, FestMissionConfig *config);
-static void FunfestMissionRecord_Set(FestMissionRecord *record, const FestMissionConfig *config);
-static BOOL FunfestMissionRecord_Matches(const FestMissionRecord *record, const FestMissionConfig *config);
-static void FunfestMissionRecord_Clear(FestMissionRecord *record);
+static void FunfestMissionRecord_Set(LinkFestivalRecord *record, const FestMissionConfig *config);
+static BOOL FunfestMissionRecord_Matches(const LinkFestivalRecord *record, const FestMissionConfig *config);
+static void FunfestMissionRecord_Clear(LinkFestivalRecord *record);
 
 LinkFestival *CreateLinkFestival(HeapID heapId, GameSystem *gsys) {
     LinkFestival *festival = GFL_HeapAllocate(heapId, sizeof(LinkFestival), TRUE, "link_festival.c", 56);
@@ -490,20 +490,20 @@ static BOOL LinkFestival_HasRecord(LinkFestival *festival, FestMissionConfig *co
     return FALSE;
 }
 
-static void FunfestMissionRecord_Set(FestMissionRecord *record, const FestMissionConfig *config) {
+static void FunfestMissionRecord_Set(LinkFestivalRecord *record, const FestMissionConfig *config) {
     record->mission.seed = config->seed;
     record->mission.word0 = config->words[0];
 }
 
-static BOOL FunfestMissionRecord_Matches(const FestMissionRecord *record, const FestMissionConfig *config) {
+static BOOL FunfestMissionRecord_Matches(const LinkFestivalRecord *record, const FestMissionConfig *config) {
     if (record->mission.seed != config->seed || record->mission.word0 != config->words[0]) {
         return FALSE;
     }
     return TRUE;
 }
 
-static void FunfestMissionRecord_Clear(FestMissionRecord *record) {
-    MI_CpuFill8(record, 0, sizeof(FestMissionRecord));
+static void FunfestMissionRecord_Clear(LinkFestivalRecord *record) {
+    MI_CpuFill8(record, 0, sizeof(LinkFestivalRecord));
     record->header.index = FUNFEST_MISSION_NONE;
 }
 
@@ -517,7 +517,7 @@ void FunfestMissionEntry_Clear(FestMissionEntry *entry) {
 // and 2 or 4 for a known one, 2 when the member's zone changed, plus 1 when the score rose. out gets the score
 int LinkFestival_UpdateMember(LinkFestival *festival, FestMissionEntry *entry, u32 *out) {
     int i = 0;
-    FestMissionRecord *record;
+    LinkFestivalRecord *record;
 
     *out = 0;
     if (!FunfestMissionConfig_IsSame(&festival->config, &entry->config)) {

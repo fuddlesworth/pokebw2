@@ -35,7 +35,7 @@ struct FieldEffectTaskStore {
     u32 count;
     u16 heapId;
     FieldEffectTask *tasks;
-    TCBManager *tcbMgr;
+    TCBManager *tcbManager;
     FieldEffects *effects;
 };
 
@@ -49,7 +49,7 @@ struct FieldEffects {
     u8 season;
     u8 isExterior;
     void *tcbManagerWork;
-    TCBManager *tcbMgr;
+    TCBManager *tcbManager;
     FieldEffectTaskStore *taskStore;
     const u8 *luminanceTable;
 };
@@ -61,7 +61,7 @@ static const FieldEffectVTable *FieldEffects_GetVTable(u32 id);
 static void FieldEffects_ExitObjectSystem(FieldEffects *effects);
 static void FieldEffects_TCBManagerUpdate(FieldEffects *effects);
 static void FieldEffects_DrawObjects(FieldEffects *effects);
-static FieldEffectTaskStore *FieldEffectTCBStore_Create(HeapID heapId, TCBManager *tcbMgr, u32 count,
+static FieldEffectTaskStore *FieldEffectTCBStore_Create(HeapID heapId, TCBManager *tcbManager, u32 count,
                                                         FieldEffects *effects);
 static void FieldEffects_DeleteObjectManager(FieldEffectTaskStore *store);
 static void FieldEffects_DrawObjectManager(FieldEffectTaskStore *store);
@@ -275,8 +275,8 @@ void FieldEffects_TCBManagerInit(FieldEffects *effects, u32 count) {
     effects->taskCount = count;
     effects->tcbManagerWork =
         GFL_HeapAllocate(effects->heapId, GFL_TCBManagerCalculationAllocSize(count), FALSE, "field_effect.c", 476);
-    effects->tcbMgr = GFL_TCBManagerCreate(count, effects->tcbManagerWork);
-    effects->taskStore = FieldEffectTCBStore_Create(effects->heapId, effects->tcbMgr, count, effects);
+    effects->tcbManager = GFL_TCBManagerCreate(count, effects->tcbManagerWork);
+    effects->taskStore = FieldEffectTCBStore_Create(effects->heapId, effects->tcbManager, count, effects);
 }
 
 FieldEffectTask *FieldEffects_TCBCreate(FieldEffects *effects, const FieldEffectTaskVTable *vtable, const VecFx32 *pos,
@@ -287,14 +287,14 @@ FieldEffectTask *FieldEffects_TCBCreate(FieldEffects *effects, const FieldEffect
 static void FieldEffects_ExitObjectSystem(FieldEffects *effects) {
     if (effects->taskStore != NULL) {
         FieldEffects_DeleteObjectManager(effects->taskStore);
-        GFL_TCBManagerDelete(effects->tcbMgr);
+        GFL_TCBManagerDelete(effects->tcbManager);
         GFL_HeapFree(effects->tcbManagerWork);
     }
 }
 
 static void FieldEffects_TCBManagerUpdate(FieldEffects *effects) {
-    if (effects->tcbMgr != NULL) {
-        GFL_TCBManagerUpdate(effects->tcbMgr);
+    if (effects->tcbManager != NULL) {
+        GFL_TCBManagerUpdate(effects->tcbManager);
     }
 }
 
@@ -304,14 +304,14 @@ static void FieldEffects_DrawObjects(FieldEffects *effects) {
     }
 }
 
-static FieldEffectTaskStore *FieldEffectTCBStore_Create(HeapID heapId, TCBManager *tcbMgr, u32 count,
+static FieldEffectTaskStore *FieldEffectTCBStore_Create(HeapID heapId, TCBManager *tcbManager, u32 count,
                                                         FieldEffects *effects) {
     FieldEffectTaskStore *store = GFL_HeapAllocate(heapId, sizeof(FieldEffectTaskStore), TRUE, "field_effect.c", 571);
 
     store->count = count;
     store->heapId = heapId;
     store->tasks = GFL_HeapAllocate(heapId, count * sizeof(FieldEffectTask), TRUE, "field_effect.c", 575);
-    store->tcbMgr = tcbMgr;
+    store->tcbManager = tcbManager;
     store->effects = effects;
     return store;
 }
@@ -355,7 +355,7 @@ static FieldEffectTask *FieldTerrainEffectTCB_Create(FieldEffectTaskStore *store
                 task->pos = *pos;
             }
             task->store = store;
-            task->tcb = GFL_TCBManagerAddTask(store->tcbMgr, FieldEffects_ObjectTask, task, priority);
+            task->tcb = GFL_TCBManagerAddTask(store->tcbManager, FieldEffects_ObjectTask, task, priority);
             break;
         }
         i++;

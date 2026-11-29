@@ -101,7 +101,7 @@ struct UnionSubDisplay {
     UnionSubDisplayFlash flash[LINE_COUNT];
     PrintQueue *queue;
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     BmpWin *windows[LINE_COUNT];
     u32 content[LINE_COUNT];
     PrintWindow print[LINE_COUNT];
@@ -321,12 +321,12 @@ static void UnionSubDisplay_InitUnit(UnionSubDisplay *work) {
     work->unit = CellActorUnit_Create(12, 5, HEAPID_FIELD_MAP);
     work->queue = PrintQueue_CreateDefault(HEAPID_FIELD_MAP);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_FIELD_MAP);
-    work->msgData =
+    work->messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_UNION_ROOM_SUB_SCREEN, HEAPID_FIELD_MAP);
 }
 
 static void UnionSubDisplay_FreeUnit(UnionSubDisplay *work) {
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_FontFree(work->font);
     PrintQueue_Clear(work->queue);
     PrintQueue_Free(work->queue);
@@ -582,23 +582,23 @@ static void UnionSubDisplay_DrawLine(UnionSubDisplay *work, UnionVisitor *chat, 
             switch (chat->kind) {
             case UNION_CHAT_KIND_ENTERED:
                 stringBuffer =
-                    GFL_MessageDataLoadStringBufferNew(work->msgData, UnionRoomSubScreen_Text_IveEnteredUnionRoom);
+                    GFL_MessageDataLoadStringBufferNew(work->messageData, UnionRoomSubScreen_Text_IveEnteredUnionRoom);
                 break;
             case UNION_CHAT_KIND_BATTLE:
                 stringBuffer =
-                    GFL_MessageDataLoadStringBufferNew(work->msgData, UnionRoomSubScreen_Text_TouchBattleIconIf);
+                    GFL_MessageDataLoadStringBufferNew(work->messageData, UnionRoomSubScreen_Text_TouchBattleIconIf);
                 break;
             case UNION_CHAT_KIND_TRADE:
                 stringBuffer =
-                    GFL_MessageDataLoadStringBufferNew(work->msgData, UnionRoomSubScreen_Text_TouchTradeIconIf);
+                    GFL_MessageDataLoadStringBufferNew(work->messageData, UnionRoomSubScreen_Text_TouchTradeIconIf);
                 break;
             case UNION_CHAT_KIND_DRAW:
                 stringBuffer =
-                    GFL_MessageDataLoadStringBufferNew(work->msgData, UnionRoomSubScreen_Text_TouchDrawIconIf);
+                    GFL_MessageDataLoadStringBufferNew(work->messageData, UnionRoomSubScreen_Text_TouchDrawIconIf);
                 break;
             case UNION_CHAT_KIND_SPIN_TRADE:
                 stringBuffer =
-                    GFL_MessageDataLoadStringBufferNew(work->msgData, UnionRoomSubScreen_Text_TouchSpinTradeIcon);
+                    GFL_MessageDataLoadStringBufferNew(work->messageData, UnionRoomSubScreen_Text_TouchSpinTradeIcon);
                 break;
             default:
                 return;
@@ -622,7 +622,7 @@ static void UnionSubDisplay_DrawLine(UnionSubDisplay *work, UnionVisitor *chat, 
         if (chat->subKind != UNION_CHAT_RELATION_FRIEND) {
             message = UnionRoomSubScreen_Text_Player;
         }
-        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData, message);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, message);
         PrintQueue_PrintColor(work->queue, BmpWindow_GetBitmap(*window), 0x74, 0, stringBuffer, work->font,
                               PRINT_COLOR_LINE);
         GFL_StringBufFree(stringBuffer);

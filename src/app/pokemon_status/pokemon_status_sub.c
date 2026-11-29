@@ -439,7 +439,7 @@ static void PokemonStatusSub_PrintInfo(PStatusWork *work, PStaSubWork *sub, BoxP
 
     PML_PkmGetParam(pkm, PKM_PARAM_NICKNAME, name);
     GFL_WordSetSetStringBuffer(wordSet, 0, name, 0, 1, 2);
-    format = GFL_MessageDataLoadStringBufferNew(work->msgData, 0);
+    format = GFL_MessageDataLoadStringBufferNew(work->messageData, 0);
     GFL_WordSetFormatStringBuffer(wordSet, str, format);
     PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(sub->nameWindow), 25, 1, str, work->font,
                           PRINT_COLOR(1, 2, 0));
@@ -451,12 +451,12 @@ static void PokemonStatusSub_PrintInfo(PStatusWork *work, PStaSubWork *sub, BoxP
     if (work->isEgg == FALSE && PML_PkmGetParam(pkm, PKM_PARAM_SHOW_SEX, NULL) == TRUE) {
         sex = PML_PkmGetParam(pkm, PKM_PARAM_SEX, NULL);
         if (sex == GENDER_MALE) {
-            str = GFL_MessageDataLoadStringBufferNew(work->msgData, 1);
+            str = GFL_MessageDataLoadStringBufferNew(work->messageData, 1);
             PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(sub->nameWindow), 89, 1, str, work->font,
                                   PRINT_COLOR(5, 6, 0));
             GFL_StringBufFree(str);
         } else if (sex == GENDER_FEMALE) {
-            str = GFL_MessageDataLoadStringBufferNew(work->msgData, 2);
+            str = GFL_MessageDataLoadStringBufferNew(work->messageData, 2);
             PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(sub->nameWindow), 89, 1, str, work->font,
                                   PRINT_COLOR(3, 4, 0));
             GFL_StringBufFree(str);
@@ -467,7 +467,7 @@ static void PokemonStatusSub_PrintInfo(PStatusWork *work, PStaSubWork *sub, BoxP
         wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
         str = GFL_StringBufCreate(16, work->heapId);
         WordSetNumber(wordSet, 0, PML_PkmGetLevel(pkm), 3, 0, 1);
-        format = GFL_MessageDataLoadStringBufferNew(work->msgData, 3);
+        format = GFL_MessageDataLoadStringBufferNew(work->messageData, 3);
         GFL_WordSetFormatStringBuffer(wordSet, str, format);
         PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(sub->nameWindow), 9, 17, str, work->font,
                               PRINT_COLOR(1, 2, 0));
@@ -476,7 +476,7 @@ static void PokemonStatusSub_PrintInfo(PStatusWork *work, PStaSubWork *sub, BoxP
         GFL_WordSetSystemFree(wordSet);
     }
 
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, 4);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, 4);
     PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(sub->itemWindow), 10, 1, str, work->font,
                           PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(str);
@@ -484,7 +484,7 @@ static void PokemonStatusSub_PrintInfo(PStatusWork *work, PStaSubWork *sub, BoxP
     wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
     str = GFL_StringBufCreate(16, work->heapId);
     loadItemNameToStringBuffer(wordSet, 0, PML_PkmGetParam(pkm, PKM_PARAM_ITEM, NULL));
-    format = GFL_MessageDataLoadStringBufferNew(work->msgData, 5);
+    format = GFL_MessageDataLoadStringBufferNew(work->messageData, 5);
     GFL_WordSetFormatStringBuffer(wordSet, str, format);
     PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(sub->itemWindow), 6, 17, str, work->font,
                           PRINT_COLOR(1, 2, 0));
@@ -572,7 +572,7 @@ static BOOL PokemonStatusSub_AnimSwipeX(PStatusWork *work, PStaSubWork *sub) {
     VecFx32 offset = { 0, 0, 0 };
     s16 sin;
     u8 width;
-    int dist;
+    int distance;
 
     if (sub->noBounce == FALSE) {
         sin = FX_SinIdx((u16)(sub->animFrame * 0x8000 / 15));
@@ -583,19 +583,19 @@ static BOOL PokemonStatusSub_AnimSwipeX(PStatusWork *work, PStaSubWork *sub) {
         PokemonStatusSub_SetBounce(work, sub, offset.y);
     }
     width = (work->happiness >> 6) + 16;
-    dist = sub->animFrame * width / 15;
+    distance = sub->animFrame * width / 15;
     switch (sub->animStep) {
     case SWIPE_RIGHT_OUT:
-        pos.x += FX32_CONST(dist);
+        pos.x += FX32_CONST(distance);
         break;
     case SWIPE_RIGHT_BACK:
-        pos.x += FX32_CONST(width - dist);
+        pos.x += FX32_CONST(width - distance);
         break;
     case SWIPE_LEFT_OUT:
-        pos.x -= FX32_CONST(dist);
+        pos.x -= FX32_CONST(distance);
         break;
     case SWIPE_LEFT_BACK:
-        pos.x -= FX32_CONST(width - dist);
+        pos.x -= FX32_CONST(width - distance);
         break;
     }
     MultiCellSprite_SetPosition(sub->multiCellSprite[0], &pos);

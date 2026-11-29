@@ -65,7 +65,7 @@ typedef struct {
 // The sprites' work, 0x5b4 bytes. Each kind of task keeps a mask of the positions it runs on, and a counter by position
 // that a new task of the kind bumps, so that an older task on the position stops
 struct BtlvMcss {
-    TCBManager *tcbMgr;                           // 0x000
+    TCBManager *tcbManager;                       // 0x000
     MultiCellSpriteSystem *multiCellSpriteSystem; // 0x004
     BattleViewMultiCellSpriteEntry
         entries[BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_MAX]; // 0x008  slots, found by their pos
@@ -254,12 +254,12 @@ static const BattleViewMultiCellSpriteShadow SPECIES_SHADOWS[] = {
 // The frames an idle animation waits for
 static u8 sIdleWaits[] = { 0x30, 0x38, 0x40 };
 
-BtlvMcss *BattleViewMultiCellSprite_Create(u32 battleStyle, TCBManager *tcbMgr, HeapID heapId) {
+BtlvMcss *BattleViewMultiCellSprite_Create(u32 battleStyle, TCBManager *tcbManager, HeapID heapId) {
     BtlvMcss *work = GFL_HeapAllocate(heapId, sizeof(BtlvMcss), TRUE, "btlv_mcss.c", 0x186);
     int i;
 
     work->multiCellSpriteSystem = MultiCellSpriteSystem_Create(BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_MAX, heapId);
-    work->tcbMgr = tcbMgr;
+    work->tcbManager = tcbManager;
     work->heapId = heapId;
     MultiCellSpriteSystem_SetCellDepth(work->multiCellSpriteSystem, 0x100);
     MultiCellSpriteSystem_SetOrthoNear(work->multiCellSpriteSystem, TRUE);
@@ -905,9 +905,9 @@ void BattleViewMultiCellSprite_Blink(BtlvMcss *work, int pos, int type, s32 wait
         task->move.count = count * 2;
         work->blinkSequence[pos]++;
         task->seq = work->blinkSequence[pos];
-        BattleViewEffect_AddTask(GFL_TCBManagerAddTask(work->tcbMgr, BattleViewMultiCellSprite_MoveTask_Blink, task, 0),
-                                 BattleViewMultiCellSprite_MoveTaskEnd_Blink,
-                                 BATTLE_VIEW_EFFECT_TASK_MULTI_CELL_SPRITE);
+        BattleViewEffect_AddTask(
+            GFL_TCBManagerAddTask(work->tcbManager, BattleViewMultiCellSprite_MoveTask_Blink, task, 0),
+            BattleViewMultiCellSprite_MoveTaskEnd_Blink, BATTLE_VIEW_EFFECT_TASK_MULTI_CELL_SPRITE);
         work->blinkTasks |= BattleViewEffect_PositionBit(pos);
         break;
     }
@@ -966,8 +966,9 @@ void BattleViewMultiCellSprite_MoveCircle(BtlvMcss *work, BattleViewMultiCellSpr
     task->speed = 0x10000 / param->frames;
     work->moveSequence[task->pos]++;
     task->seq = work->moveSequence[task->pos];
-    BattleViewEffect_AddTask(GFL_TCBManagerAddTask(work->tcbMgr, BattleViewMultiCellSprite_MoveTask_Circle, task, 0),
-                             BattleViewMultiCellSprite_MoveTaskEnd_Circle, BATTLE_VIEW_EFFECT_TASK_MULTI_CELL_SPRITE);
+    BattleViewEffect_AddTask(
+        GFL_TCBManagerAddTask(work->tcbManager, BattleViewMultiCellSprite_MoveTask_Circle, task, 0),
+        BattleViewMultiCellSprite_MoveTaskEnd_Circle, BATTLE_VIEW_EFFECT_TASK_MULTI_CELL_SPRITE);
     work->moveTasks |= BattleViewEffect_PositionBit(task->pos);
 }
 
@@ -984,7 +985,7 @@ void BattleViewMultiCellSprite_Shake(BtlvMcss *work, BattleViewMultiCellSpriteSh
     MultiCellSprite_GetPosition(work->entries[index].multiCellSprite, &task->start);
     work->moveSequence[task->pos]++;
     task->seq = work->moveSequence[task->pos];
-    BattleViewEffect_AddTask(GFL_TCBManagerAddTask(work->tcbMgr, BattleViewMultiCellSprite_MoveTask_Shake, task, 0),
+    BattleViewEffect_AddTask(GFL_TCBManagerAddTask(work->tcbManager, BattleViewMultiCellSprite_MoveTask_Shake, task, 0),
                              BattleViewMultiCellSprite_MoveTaskEnd_Shake, BATTLE_VIEW_EFFECT_TASK_MULTI_CELL_SPRITE);
     work->moveTasks |= BattleViewEffect_PositionBit(task->pos);
 }
@@ -1180,7 +1181,7 @@ void BattleViewMultiCellSprite_SetSubstitute(BtlvMcss *work, int pos, BOOL subst
         info.character = (pos & 1) ? 0x3aac : 0x3ab2;
         info.palette = 0x3ab8;
         info.cells = (pos & 1) ? 0x3aad : 0x3ab3;
-        info.cellAnime = (pos & 1) ? 0x3aae : 0x3ab4;
+        info.cellAnim = (pos & 1) ? 0x3aae : 0x3ab4;
         info.multiCells = (pos & 1) ? 0x3aaf : 0x3ab5;
         info.multiCellAnim = (pos & 1) ? 0x3ab0 : 0x3ab6;
         info.bin = (pos & 1) ? 0x3ab1 : 0x3ab7;
@@ -1215,14 +1216,14 @@ void BattleViewMultiCellSprite_Transform(BtlvMcss *work, int targetPosition, int
     if (targetPosition & 1) {
         work->entries[index].info.character = work->entries[target].info.character + 9;
         work->entries[index].info.cells = work->entries[target].info.cells + 9;
-        work->entries[index].info.cellAnime = work->entries[target].info.cellAnime + 9;
+        work->entries[index].info.cellAnim = work->entries[target].info.cellAnim + 9;
         work->entries[index].info.multiCells = work->entries[target].info.multiCells + 9;
         work->entries[index].info.multiCellAnim = work->entries[target].info.multiCellAnim + 9;
         work->entries[index].info.bin = work->entries[target].info.bin + 9;
     } else {
         work->entries[index].info.character = work->entries[target].info.character - 9;
         work->entries[index].info.cells = work->entries[target].info.cells - 9;
-        work->entries[index].info.cellAnime = work->entries[target].info.cellAnime - 9;
+        work->entries[index].info.cellAnim = work->entries[target].info.cellAnim - 9;
         work->entries[index].info.multiCells = work->entries[target].info.multiCells - 9;
         work->entries[index].info.multiCellAnim = work->entries[target].info.multiCellAnim - 9;
         work->entries[index].info.bin = work->entries[target].info.bin - 9;
@@ -1317,7 +1318,7 @@ void BattleViewMultiCellSprite_StartRotation(BtlvMcss *work, int side, int dir, 
     task->side = side;
     task->dir = dir;
     work->rotating = TRUE;
-    BattleViewEffect_AddTask(GFL_TCBManagerAddTask(work->tcbMgr, BattleViewMultiCellSprite_RotationTask, task, 0),
+    BattleViewEffect_AddTask(GFL_TCBManagerAddTask(work->tcbManager, BattleViewMultiCellSprite_RotationTask, task, 0),
                              BattleViewMultiCellSprite_RotationTaskEnd, BATTLE_VIEW_EFFECT_TASK_MULTI_CELL_SPRITE);
 }
 
@@ -1565,7 +1566,7 @@ static void BattleViewMultiCellSprite_StartMoveTask(BtlvMcss *work, int pos, int
         }
         break;
     }
-    BattleViewEffect_AddTask(GFL_TCBManagerAddTask(work->tcbMgr, func, task, 0), endFunction,
+    BattleViewEffect_AddTask(GFL_TCBManagerAddTask(work->tcbManager, func, task, 0), endFunction,
                              BATTLE_VIEW_EFFECT_TASK_MULTI_CELL_SPRITE);
 }
 
@@ -2161,7 +2162,7 @@ static void BattleViewMultiCellSprite_OnAnimationEnd(u32 index, fx32 frame) {
             MultiCellSprite_SetAnimation(work->entries[index].multiCellSprite, 1);
         }
         work->entries[index].idleTask =
-            GFL_TCBManagerAddTask(work->tcbMgr, BattleViewMultiCellSprite_IdleTask, idle, 0);
+            GFL_TCBManagerAddTask(work->tcbManager, BattleViewMultiCellSprite_IdleTask, idle, 0);
     }
 }
 

@@ -804,7 +804,7 @@ static void MBParent_DrawTopScreen(MBParentWork *work) {
     u8 bg;
     ArcTool *arc;
     BmpWin *window;
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *stringBuffer;
 
     if (work->startMenu == FALSE) {
@@ -824,8 +824,8 @@ static void MBParent_DrawTopScreen(MBParentWork *work) {
     GFL_BGSystemLoadScript(bg);
     GFL_ArcToolFree(arc);
     window = BmpWindow_CreateDynamic(bg, 1, 4, 30, 8, 7, TRUE);
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NET_ERROR, work->heapId);
-    stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, NetError_Text_CommunicationErrorPleaseTurn);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NET_ERROR, work->heapId);
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, NetError_Text_CommunicationErrorPleaseTurn);
     GFL_BitmapFill(BmpWindow_GetBitmap(window), 7);
     GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(window), 0, 0, stringBuffer, MBUtilMsg_GetFont(work->msg),
                                    0x1167);
@@ -833,7 +833,7 @@ static void MBParent_DrawTopScreen(MBParentWork *work) {
     BmpWindow_FlushMap(window);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
     GFL_StringBufFree(stringBuffer);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     BmpWindow_Free(window);
     ((u16 *)HW_BG_PLTT)[0] = GX_RGB(10, 23, 31);
     ((u16 *)HW_DB_BG_PLTT)[0] = GX_RGB(10, 23, 31);

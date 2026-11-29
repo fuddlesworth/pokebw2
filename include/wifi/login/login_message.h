@@ -44,11 +44,11 @@ typedef struct WifiLoginMessage {
     u32 frameChars;
     u32 frameCharsOther;
     u8 padding8[0x14];
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     Font *font;
     StrBuf *stringBuffer;
-    BmpWin *messageWin;
+    BmpWin *messageWindow;
     BmpWin *noticeWindow;
     BmpWin *titleWindow;
     PrintStream *stream;
@@ -67,7 +67,7 @@ void WifiLoginMessage_Free(WifiLoginMessage *msg);
 // Print a message of the loaded bank (WifiLoginMessage_PrintFrom: of msgData), and wait for it with
 // WifiLoginMessage_IsDone
 void WifiLoginMessage_Print(WifiLoginMessage *msg, u32 messageNumber);
-void WifiLoginMessage_PrintFrom(WifiLoginMessage *msg, MsgData *msgData, u32 messageNumber);
+void WifiLoginMessage_PrintFrom(WifiLoginMessage *msg, MsgData *messageData, u32 messageNumber);
 // The same, then with the wait icon on the window
 void WifiLoginMessage_PrintWaiting(WifiLoginMessage *msg, u32 messageNumber);
 BOOL WifiLoginMessage_IsDone(WifiLoginMessage *msg);

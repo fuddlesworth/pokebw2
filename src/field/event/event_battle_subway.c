@@ -61,7 +61,7 @@ typedef struct {
     GameSystem *gsys;
     u32 unk04;
     VecFx32 pos;
-    ActorMsgWin *msgWin;
+    ActorMsgWin *messageWindow;
     StrBuf *stringBuffer;
     u16 actorId;
     u8 unk1E[0xca];
@@ -102,7 +102,7 @@ typedef struct {
     GameSystem *gsys;
     u32 unk04;
     VecFx32 pos;
-    ActorMsgWin *msgWin;
+    ActorMsgWin *messageWindow;
     StrBuf *stringBuffer;
 } BSubwayLeaderMessageData;
 
@@ -249,21 +249,21 @@ static GameEventReturnCode EventBSubwayTrainerMessage_Callback(GameEvent *event,
 
     switch (*state) {
     case BATTLE_SUBWAY_MESSAGE_STEP_PRINT:
-        if (!MessageBGPrinter_TalkWindowMain(data->msgWin)) {
+        if (!MessageBGPrinter_TalkWindowMain(data->messageWindow)) {
             break;
         }
         (*state)++;
         // fallthrough
     case BATTLE_SUBWAY_MESSAGE_STEP_WAIT_INPUT:
-        MessageBGPrinter_TalkWindowDrawCursor(data->msgWin);
+        MessageBGPrinter_TalkWindowDrawCursor(data->messageWindow);
         if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
             GFL_SoundSEPlay(SEQ_SE_MESSAGE);
-            MessageBGPrinter_DeleteTalkWindow(data->msgWin);
+            MessageBGPrinter_DeleteTalkWindow(data->messageWindow);
             (*state)++;
         }
         break;
     case BATTLE_SUBWAY_MESSAGE_STEP_WAIT_CLOSE:
-        if (MessageBGPrinter_WaitTalkWindowClose(data->msgWin) == TRUE) {
+        if (MessageBGPrinter_WaitTalkWindowClose(data->messageWindow) == TRUE) {
             GFL_StringBufFree(data->stringBuffer);
             return GAMEEVENT_DONE;
         }
@@ -280,7 +280,7 @@ GameEvent *EventBSubwayTrainerMessage_Create(BSubwayScrWork *bsw, GameSystem *gs
     Field *field;
     BSubwayTrainerMessageData *data;
     PMSData *message;
-    MsgData *msgData;
+    MsgData *messageData;
     u16 messageId;
     FieldCamera *camera;
     VecFx32 offset;
@@ -297,14 +297,14 @@ GameEvent *EventBSubwayTrainerMessage_Create(BSubwayScrWork *bsw, GameSystem *gs
     message = &bsw->trainers[index].message;
     if (message->type == EASY_CHAT_WORD_NULL) {
         data->stringBuffer = GFL_StringBufCreate(0x300, HEAPID_GAMEEVENT);
-        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_SUBWAY_TRAINER_MESSAGES,
-                                            HEAPID_GAMEEVENT);
+        messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_SUBWAY_TRAINER_MESSAGES,
+                                                HEAPID_GAMEEVENT);
         messageId = bsw->trainers[index].message.id;
         if (messageId >= BATTLE_SUBWAY_TRAINER_MESSAGE_COUNT) {
             messageId = 0;
         }
-        GFL_MessageDataLoadStringBuffer(msgData, messageId, data->stringBuffer);
-        GFL_MessageDataFree(msgData);
+        GFL_MessageDataLoadStringBuffer(messageData, messageId, data->stringBuffer);
+        GFL_MessageDataFree(messageData);
     } else {
         data->stringBuffer = EasyChatData_ToString(message, HEAPID_GAMEEVENT);
     }
@@ -315,7 +315,7 @@ GameEvent *EventBSubwayTrainerMessage_Create(BSubwayScrWork *bsw, GameSystem *gs
     data->pos.y += offset.y;
     data->pos.z += offset.z;
     ActorMessageWindow_GetBalloonTailParams(windowPosition, &windowX, &windowY);
-    data->msgWin =
+    data->messageWindow =
         ActorMessageWindow_CheckAndCreate(messageBGSystem, windowX, &data->pos, data->stringBuffer, 0, windowY);
     return event;
 }
@@ -553,18 +553,18 @@ static GameEventReturnCode EventBSubwayLeaderMessage_Callback(GameEvent *event, 
 
     switch (*state) {
     case BATTLE_SUBWAY_MESSAGE_STEP_PRINT:
-        if (MessageBGPrinter_TalkWindowMain(data->msgWin) == TRUE) {
+        if (MessageBGPrinter_TalkWindowMain(data->messageWindow) == TRUE) {
             (*state)++;
         }
         break;
     case BATTLE_SUBWAY_MESSAGE_STEP_WAIT_INPUT:
         if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
-            MessageBGPrinter_DeleteTalkWindow(data->msgWin);
+            MessageBGPrinter_DeleteTalkWindow(data->messageWindow);
             (*state)++;
         }
         break;
     case BATTLE_SUBWAY_MESSAGE_STEP_WAIT_CLOSE:
-        if (MessageBGPrinter_WaitTalkWindowClose(data->msgWin) == TRUE) {
+        if (MessageBGPrinter_WaitTalkWindowClose(data->messageWindow) == TRUE) {
             GFL_StringBufFree(data->stringBuffer);
             return GAMEEVENT_DONE;
         }
@@ -604,7 +604,7 @@ GameEvent *EventBSubwayLeaderMessage_Create(GameSystem *gsys, u16 index, u16 act
     data->stringBuffer = EasyChatData_ToString(&leaders[index].message, HEAPID_GAMEEVENT);
     GFL_HeapFree(leaders);
     ActorMessageWindow_GetBalloonTailParams(windowPosition, &windowX, &windowY);
-    data->msgWin =
+    data->messageWindow =
         ActorMessageWindow_CheckAndCreate(messageBGSystem, windowX, &data->pos, data->stringBuffer, 0, windowY);
     return event;
 }

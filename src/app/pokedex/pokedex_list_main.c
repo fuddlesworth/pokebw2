@@ -393,7 +393,8 @@ void PokedexListMain_ExitWindow(void) {
 }
 
 void PokedexListMain_InitMessage(PokedexListWork *work) {
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_LIST, HEAPID_POKEDEX_LIST);
+    work->messageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_LIST, HEAPID_POKEDEX_LIST);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_POKEDEX_LIST);
     work->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_POKEDEX_LIST);
     work->printQueue = PrintQueue_CreateDefault(HEAPID_POKEDEX_LIST);
@@ -405,7 +406,7 @@ void PokedexListMain_ExitMessage(PokedexListWork *work) {
     PrintQueue_Free(work->printQueue);
     GFL_WordSetSystemFree(work->wordSet);
     GFL_FontFree(work->font);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
 }
 
 void PokedexListMain_LoadRegionalNumbers(PokedexListWork *work) {
@@ -500,7 +501,7 @@ void PokedexListMain_InitList(PokedexListWork *work) {
             GFL_StringBufFree(name);
             FrameList_AddItem(work->frameList, 1, work->param->list[i] | POKEDEX_LIST_ITEM_SEEN);
         } else {
-            work->names[i] = GFL_MessageDataLoadStringBufferNew(work->msgData, PokedexList_Text_Empty_3);
+            work->names[i] = GFL_MessageDataLoadStringBufferNew(work->messageData, PokedexList_Text_Empty_3);
             FrameList_AddItem(work->frameList, 2, work->param->list[i]);
         }
     }

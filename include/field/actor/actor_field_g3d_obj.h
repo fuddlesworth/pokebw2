@@ -18,7 +18,7 @@ typedef struct {
     u16 mdlDataID;
     u16 texDataID;
     u16 animDataIDs[8];
-    u8 anmCount;
+    u8 animCount;
 } FieldG3DObjResourceRequest;
 
 u16 FieldG3DObjSystem_AddResourceGroup(FieldG3DObjSystem *sys, FieldG3DObjResourceRequest *req, BOOL preloadTextures);

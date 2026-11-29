@@ -88,7 +88,7 @@ typedef struct BattleScenarioWork {
     Font *smallFont;                                          // 0x00c
     PrintQueue *printQueue;                                   // 0x010
     BattleScenarioWindow windows[BATTLE_SCENARIO_WINDOW_MAX]; // 0x014
-    MsgData *msgData[2];                                      // 0x084  the screen's texts, and the film's script
+    MsgData *messageData[2];                                  // 0x084  the screen's texts, and the film's script
     WordSet *wordSet;                                         // 0x08c
     CellActorUnit *unit;                                      // 0x090
     CellActor *typeActors[6];                                 // 0x094

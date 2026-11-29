@@ -1274,7 +1274,7 @@ GameEvent *EventMapChangeDiveOut_Create(GameSystem *gsys) {
     InitMapChangeEvent(work, gsys);
     work->spawn = *GameData_GetNextZone(work->gameData);
     work->spawn.changeType = ZONE_SPAWN_CHANGE_TYPE_POSITION;
-    work->spawn.warpDir = WARP_DIRECTION_DOWN;
+    work->spawn.warpDirection = WARP_DIRECTION_DOWN;
     work->departureTransitionType = WARP_TRANSITION_NONE;
     return event;
 }
@@ -1290,7 +1290,7 @@ GameEvent *EventMapChangeDiveIn_Create(GameSystem *gsys, u16 zoneId) {
     InitMapChangeEvent(work, gsys);
     LoadZoneSpawnInfoCheckRail(&work->spawn, zoneId);
     work->departureTransitionType = WARP_TRANSITION_NONE;
-    work->spawn.warpDir = WARP_DIRECTION_UP;
+    work->spawn.warpDirection = WARP_DIRECTION_UP;
 
     // Resurface where the dive started
     playerState = GameData_GetPlayerState(work->gameData);
@@ -1430,7 +1430,8 @@ GameEvent *EventMapChange_CreateGridDefault(GameSystem *gsys, Field *field, u16 
     return EventMapChange_CreateGrid(gsys, field, MAP_CHANGE_MODE_NORMAL, zoneId, pos, dir);
 }
 
-GameEvent *EventMapChange_CreateForFly(GameSystem *gsys, Field *field, u32 unused, ZoneSpawnInfo *spawn, u16 warpDir) {
+GameEvent *EventMapChange_CreateForFly(GameSystem *gsys, Field *field, u32 unused, ZoneSpawnInfo *spawn,
+                                       u16 warpDirection) {
     GameData *gameData = GSYS_GetGameData(gsys);
     GameEvent *event;
     EventMapChange *work;
@@ -1440,7 +1441,7 @@ GameEvent *EventMapChange_CreateForFly(GameSystem *gsys, Field *field, u32 unuse
     work = GameEvent_GetData(event);
     InitMapChangeEvent(work, gsys);
     work->spawn = *spawn;
-    work->spawn.warpDir = warpDir;
+    work->spawn.warpDirection = warpDirection;
     work->departureTransitionType = WARP_TRANSITION_NONE;
     work->mode = MAP_CHANGE_MODE_FLY;
     GameData_UpdateEscapeRopeZone(gameData, &work->spawn);
@@ -1535,8 +1536,8 @@ GameEvent *EventMapChangeBlackout_Create(GameSystem *gsys) {
     return event;
 }
 
-u16 ConvWarpDirectionToAngle(s32 warpDir) {
-    switch (warpDir) {
+u16 ConvWarpDirectionToAngle(s32 warpDirection) {
+    switch (warpDirection) {
     default:
     case WARP_DIRECTION_UP:
         return 0;
@@ -1573,7 +1574,7 @@ void FieldMapControl_InitSpawn(GameSystem *gsys, ZoneSpawnInfo *next) {
     }
 
     PlayerState_SetZoneID(playerState, spawn.zoneId);
-    PlayerState_SetRotation(playerState, ConvWarpDirectionToAngle(spawn.warpDir));
+    PlayerState_SetRotation(playerState, ConvWarpDirectionToAngle(spawn.warpDirection));
     if (!GetZoneSpawnInfoIsRail(&spawn)) {
         PlayerState_SetWPosition(playerState, &spawn.pos.vec);
         PlayerState_SetIsRail(playerState, FALSE);

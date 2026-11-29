@@ -7716,7 +7716,7 @@ static const BattleEventHandlerEntry *EventAddEchoedVoice(u32 *priority) {
 }
 
 static void HandlerEchoedVoice(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    BtlMoveRec *moveRecord;
+    BattleMoveRecord *moveRecord;
     u16 move;
     int turn;
     u32 count;
@@ -8420,7 +8420,7 @@ static const BattleEventHandlerEntry *EventAddRound(u32 *priority) {
 }
 
 static void HandlerRound(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    BtlMoveRec *moveRecord;
+    BattleMoveRecord *moveRecord;
     u16 move;
     BattleHandlerInterruptParam *param;
 
@@ -8436,7 +8436,7 @@ static void HandlerRound(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s
 }
 
 static void HandlerRoundPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    BtlMoveRec *moveRecord;
+    BattleMoveRecord *moveRecord;
     u16 move;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
@@ -8764,7 +8764,7 @@ static const BattleEventHandlerEntry *EventAddFusionFlare(u32 *priority) {
 }
 
 static void HandlerFusionFlare(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    BtlMoveRec *moveRecord;
+    BattleMoveRecord *moveRecord;
     u16 partner;
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {

@@ -313,15 +313,15 @@ static void InteractiveSound3DSoundSystem_CalculationUnitPan(ISS3DSoundSys *sys,
 static s32 InteractiveSound3DSoundUnit_CalculationVolume(const InteractiveSound3DSoundUnit *unit,
                                                          const VecFx32 *listenerPosition) {
     VecFx32 diff;
-    fx32 dist;
+    fx32 distance;
     f32 ratio;
 
     VEC_Subtract(&unit->pos, listenerPosition, &diff);
-    dist = VEC_Mag(&diff);
-    if (unit->range < dist) {
+    distance = VEC_Mag(&diff);
+    if (unit->range < distance) {
         return 0;
     }
-    ratio = FX_FX32_TO_F32(FX_Div(unit->range - dist, unit->range));
+    ratio = FX_FX32_TO_F32(FX_Div(unit->range - distance, unit->range));
     return unit->volume * ratio;
 }
 

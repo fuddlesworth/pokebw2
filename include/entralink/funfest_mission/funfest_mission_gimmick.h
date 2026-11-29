@@ -18,7 +18,7 @@ typedef struct {
     u16 count;
     // Whether each person was taken away
     u8 removed[4];
-} FesMissionZone;
+} FunfestMissionZone;
 
 // The work of a type 5 mission, kept by the festival (LinkFestival_GetMissionWork)
 typedef struct {
@@ -36,7 +36,7 @@ typedef struct {
     u16 params[4][3];
     FieldActor *actors[4];
     int zoneCount;
-    FesMissionZone zones[6];
+    FunfestMissionZone zones[6];
     u32 speciesCount;
     u16 species[640];
 } FunfestMissionWork;

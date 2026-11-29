@@ -65,7 +65,7 @@ struct LocalTvtScriptCommand {
 struct LocalTvtScriptMode {
     u16 heapId;
     int faceCount;
-    LocalTvtChara *chara;
+    LocalTvtChara *character;
     GameData *gameData;
     u16 scriptId;
     u8 seq;
@@ -75,7 +75,7 @@ struct LocalTvtScriptMode {
     void *file;
     LocalTvtScriptHeader *header;
     LocalTvtScriptCommand *commands;
-    MsgData *msgData;
+    MsgData *messageData;
     u8 talker;
     u8 command;
     u16 wait;
@@ -108,7 +108,7 @@ static const LocalTvtScriptCommandFuncs sLocalXtransceiverScriptCommands[SCRIPT_
 };
 
 LocalTvtScriptMode *LocalXtransceiverScriptMode_Create(HeapID heapId, GameSystem *gsys, GameData *gameData,
-                                                       u16 scriptId, LocalTvtChara *chara) {
+                                                       u16 scriptId, LocalTvtChara *character) {
     LocalTvtScriptMode *mode =
         GFL_HeapAllocate(heapId, sizeof(LocalTvtScriptMode), TRUE, "local_tvt_scriptmode.c", 137);
     LocalTvtFaceSetup setups[LOCAL_XTRANSCEIVER_FACES];
@@ -119,13 +119,13 @@ LocalTvtScriptMode *LocalXtransceiverScriptMode_Create(HeapID heapId, GameSystem
     mode->scriptId = scriptId;
     mode->gameData = gameData;
     mode->heapId = heapId;
-    mode->chara = chara;
+    mode->character = character;
     LocalXtransceiverScriptMode_InitGraphic(mode);
     mode->arc = GFL_ArcSystemCreateFileHandle(ARCID_LOCAL_TVT_SCRIPT, mode->heapId);
     LocalXtransceiverScriptMode_LoadScript(mode);
     // Each script has a bank of its own
-    mode->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_XTRANSCEIVER_CALL_TALK + scriptId,
-                                              mode->heapId);
+    mode->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE,
+                                                  TEXT_BANK_XTRANSCEIVER_CALL_TALK + scriptId, mode->heapId);
     gender = getTrainerGender(GetGameDataPlayerInfo(gameData));
     callData = LocalXtransceiverCallData_Create(gsys, gameData, heapId);
     MI_CpuFill8(setups, 0, sizeof(setups));
@@ -162,7 +162,7 @@ LocalTvtScriptMode *LocalXtransceiverScriptMode_Create(HeapID heapId, GameSystem
         setups[i].object = LocalXtransceiverCallData_GetZoneObject(callData, zoneId);
     }
     LocalXtransceiverCallData_Free(callData);
-    LocalXtransceiverCharacter_Start(mode->chara, setups, mode->faceCount);
+    LocalXtransceiverCharacter_Start(mode->character, setups, mode->faceCount);
     mode->seq = SCRIPT_SEQUENCE_WAIT_FACES;
     mode->commandStarted = TRUE;
     mode->command = 0;
@@ -171,7 +171,7 @@ LocalTvtScriptMode *LocalXtransceiverScriptMode_Create(HeapID heapId, GameSystem
 }
 
 void LocalXtransceiverScriptMode_Free(LocalTvtScriptMode *mode) {
-    GFL_MessageDataFree(mode->msgData);
+    GFL_MessageDataFree(mode->messageData);
     GFL_ArcToolFree(mode->arc);
     LocalXtransceiverScriptMode_ExitGraphic(mode);
     GFL_HeapFree(mode->file);
@@ -181,8 +181,8 @@ void LocalXtransceiverScriptMode_Free(LocalTvtScriptMode *mode) {
 BOOL LocalXtransceiverScriptMode_Main(LocalTvtScriptMode *mode) {
     switch (mode->seq) {
     case SCRIPT_SEQUENCE_WAIT_FACES:
-        if (LocalXtransceiverCharacter_IsReady(mode->chara)) {
-            LocalXtransceiverCharacter_SetVisible(mode->chara, TRUE);
+        if (LocalXtransceiverCharacter_IsReady(mode->character)) {
+            LocalXtransceiverCharacter_SetVisible(mode->character, TRUE);
             mode->seq = SCRIPT_SEQUENCE_FADE_IN;
         }
         break;
@@ -258,16 +258,16 @@ static void LocalXtransceiverScriptMode_UpdateCommand(LocalTvtScriptMode *mode) 
 static void LocalXtransceiverScriptMode_InitTalk(LocalTvtScriptMode *mode) {
     u8 face = mode->commands[mode->command].face;
     u8 messageId = mode->commands[mode->command].param;
-    LocalTvtFace *talker = LocalXtransceiverCharacter_GetFace(mode->chara, face);
+    LocalTvtFace *talker = LocalXtransceiverCharacter_GetFace(mode->character, face);
 
     mode->talker = face;
-    LocalXtransceiverFace_Talk(talker, mode->msgData, messageId);
+    LocalXtransceiverFace_Talk(talker, mode->messageData, messageId);
 }
 
 static BOOL LocalXtransceiverScriptMode_MainTalk(LocalTvtScriptMode *mode) {
-    LocalTvtFace *talker = LocalXtransceiverCharacter_GetFace(mode->chara, mode->talker);
+    LocalTvtFace *talker = LocalXtransceiverCharacter_GetFace(mode->character, mode->talker);
 
-    return LocalXtransceiverFace_UpdateTalk(talker, mode->chara);
+    return LocalXtransceiverFace_UpdateTalk(talker, mode->character);
 }
 
 static void LocalXtransceiverScriptMode_InitWait(LocalTvtScriptMode *mode) {

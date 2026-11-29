@@ -281,9 +281,9 @@ void SetZoneNPCMdlID(EventData *data, u16 npcId, u16 modelId) {
     }
 }
 
-void SetZoneNPCSCRID(EventData *data, u16 npcId, u16 scrId) {
+void SetZoneNPCSCRID(EventData *data, u16 npcId, u16 scriptId) {
     if (npcId < data->npcCount) {
-        data->npcs[npcId].scrId = scrId;
+        data->npcs[npcId].scriptId = scriptId;
     }
 }
 
@@ -420,7 +420,7 @@ ZoneTrigger *FindTriggerAtPositionRail(EventData *data, EventWork *eventWork, co
 u16 GetTriggerSCRIDAtPositionGrid(EventData *data, EventWork *eventWork, const VecFx32 *position, u32 direction) {
     ZoneTrigger *trigger = FindTriggerAtPositionGrid(data, eventWork, position, direction);
     if (trigger != NULL) {
-        return trigger->scrId;
+        return trigger->scriptId;
     }
     return 0xffff;
 }
@@ -428,7 +428,7 @@ u16 GetTriggerSCRIDAtPositionGrid(EventData *data, EventWork *eventWork, const V
 u16 GetSCRIDOfCollidingTriggerAtLocation(EventData *data, EventWork *eventWork, const VecFx32 *position) {
     ZoneTrigger *trigger = FindCollidingZoneTriggerAtLocation(data, eventWork, position);
     if (trigger != NULL) {
-        return trigger->scrId;
+        return trigger->scriptId;
     }
     return 0xffff;
 }
@@ -436,7 +436,7 @@ u16 GetSCRIDOfCollidingTriggerAtLocation(EventData *data, EventWork *eventWork, 
 u16 GetTriggerSCRIDAtPositionRail(EventData *data, EventWork *eventWork, const RailPosition *position) {
     ZoneTrigger *trigger = FindTriggerAtPositionRail(data, eventWork, position);
     if (trigger != NULL) {
-        return trigger->scrId;
+        return trigger->scriptId;
     }
     return 0xffff;
 }
@@ -467,43 +467,43 @@ u16 CheckProxyEntityEvent(EventData *data, EventWork *eventWork, const void *pos
                 continue;
             }
             if (entity->condition == BG_ENTITY_CONDITION_HIDDEN_ITEM) {
-                flag = GetHiddenItemEventFlagNoBySCRID(entity->scrId);
+                flag = GetHiddenItemEventFlagNoBySCRID(entity->scriptId);
                 if (EventWork_FlagGet(eventWork, flag)) {
                     continue;
                 }
-                return entity->scrId;
+                return entity->scriptId;
             }
             switch (entity->direction) {
             case BG_ENTITY_DIRECTION_DOWN:
                 if (direction == DIR_UP) {
-                    return entity->scrId;
+                    return entity->scriptId;
                 }
                 break;
             case BG_ENTITY_DIRECTION_LEFT:
                 if (direction == DIR_RIGHT) {
-                    return entity->scrId;
+                    return entity->scriptId;
                 }
                 break;
             case BG_ENTITY_DIRECTION_RIGHT:
                 if (direction == DIR_LEFT) {
-                    return entity->scrId;
+                    return entity->scriptId;
                 }
                 break;
             case BG_ENTITY_DIRECTION_UP:
                 if (direction == DIR_DOWN) {
-                    return entity->scrId;
+                    return entity->scriptId;
                 }
                 break;
             case BG_ENTITY_DIRECTION_ANY:
-                return entity->scrId;
+                return entity->scriptId;
             case BG_ENTITY_DIRECTION_LEFT_RIGHT:
                 if (direction == DIR_LEFT || direction == DIR_RIGHT) {
-                    return entity->scrId;
+                    return entity->scriptId;
                 }
                 break;
             case BG_ENTITY_DIRECTION_UP_DOWN:
                 if (direction <= DIR_DOWN) {
-                    return entity->scrId;
+                    return entity->scriptId;
                 }
                 break;
             }

@@ -119,7 +119,7 @@ PokedexNickname *PokedexNickname_Create(HeapID heapId, PartyPkm *pkm, StrBuf *bo
                                         GameData *gameData) {
     PokedexNickname *nickname = GFL_HeapAllocate(heapId, sizeof(PokedexNickname), FALSE, "zukan_nickname.c", 209);
     WordSet *wordSet;
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *template;
     BOOL keyCursor;
 
@@ -141,13 +141,13 @@ PokedexNickname *PokedexNickname_Create(HeapID heapId, PartyPkm *pkm, StrBuf *bo
 
     wordSet = GFL_WordSetSystemCreateDefault(nickname->heapId);
     setPartyPokemonSpeciesNameToStringBuffer(wordSet, 0, nickname->pkm);
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_DETAIL, nickname->heapId);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_DETAIL, nickname->heapId);
     template =
-        GFL_MessageDataLoadStringBufferNew(msgData, PokedexDetail_Text_GiveNicknameCaught + nickname->isNPokemon);
+        GFL_MessageDataLoadStringBufferNew(messageData, PokedexDetail_Text_GiveNicknameCaught + nickname->isNPokemon);
     nickname->message = GFL_StringBufCreate(0x60, nickname->heapId);
     GFL_WordSetFormatStringBuffer(wordSet, nickname->message, template);
     GFL_StringBufFree(template);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     GFL_WordSetSystemFree(wordSet);
 
     nickname->blankWindow = BmpWindow_CreateDynamic(BG_TEXT, 0, 0, 1, 1, PALETTE_FONT, FALSE);
@@ -380,17 +380,17 @@ static void PokedexNickname_UpdateInput(PokedexNickname *nickname) {
         break;
     }
     case INPUT_SHOW: {
-        MsgData *msgData;
+        MsgData *messageData;
         BattleViewInputYesNoParam param;
         nickname->keyCursorFlag = GCTX_HIDIsUsingTouch() ? FALSE : TRUE;
-        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_YES_NO, nickname->heapId);
-        param.strs[0] = GFL_MessageDataLoadStringBufferNew(msgData, YesNo_Text_Yes);
-        param.strs[1] = GFL_MessageDataLoadStringBufferNew(msgData, YesNo_Text_No);
+        messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_YES_NO, nickname->heapId);
+        param.strs[0] = GFL_MessageDataLoadStringBufferNew(messageData, YesNo_Text_Yes);
+        param.strs[1] = GFL_MessageDataLoadStringBufferNew(messageData, YesNo_Text_No);
         param.canCancel = TRUE;
         BattleViewInput_SetScreen(nickname->input, BATTLE_VIEW_INPUT_SCREEN_YES_NUMBER, &param);
         GFL_StringBufFree(param.strs[0]);
         GFL_StringBufFree(param.strs[1]);
-        GFL_MessageDataFree(msgData);
+        GFL_MessageDataFree(messageData);
         nickname->inputStep = INPUT_ASK;
         break;
     }

@@ -59,9 +59,9 @@ enum {
     COUNT_TRAINERS_STATE_BATTLE_BOX,
 };
 
-static void EncounterEffect_FreeWorkArea(EncEff *encEff);
-static void EncounterEffect_LoadSubOvl(EncEff *encEff, u32 overlayId);
-static void EncounterEffect_UnloadAllSubOverlays(EncEff *encEff);
+static void EncounterEffect_FreeWorkArea(EncEff *encounterEffect);
+static void EncounterEffect_LoadSubOvl(EncEff *encounterEffect, u32 overlayId);
+static void EncounterEffect_UnloadAllSubOverlays(EncEff *encounterEffect);
 static GameEventReturnCode CountTrainersEvent_Callback(GameEvent *event, u32 *state, void *data);
 static int CountTrainersEvent_ScanParty(u32 playerId, GameData *gameData, TrainerIdList *ids);
 static int CountTrainersEvent_ScanBox(u32 playerId, GameData *gameData, u32 box, TrainerIdList *ids);
@@ -81,23 +81,23 @@ static const u8 SPECIAL_TRAINER_ENCOUNTER_EFFECT[32] = { 0x0b, 0x0c, 0x0d, 0x0e,
                                                          0x1f, 0x05, 0x05, 0x09, 0x09, 0x00, 0x00, 0x00 };
 
 EncEff *EncounterEffect_Create(HeapID heapId, Field *field) {
-    EncEff *encEff = GFL_HeapAllocate(heapId, sizeof(EncEff), TRUE, "enceff.c", 110);
+    EncEff *encounterEffect = GFL_HeapAllocate(heapId, sizeof(EncEff), TRUE, "enceff.c", 110);
 
-    encEff->field = field;
-    encEff->overlayCount = 0;
-    return encEff;
+    encounterEffect->field = field;
+    encounterEffect->overlayCount = 0;
+    return encounterEffect;
 }
 
-void EncounterEffect_Free(EncEff *encEff) {
-    EncounterEffect_FreeWorkArea(encEff);
-    EncounterEffect_UnloadAllSubOverlays(encEff);
-    GFL_HeapFree(encEff);
+void EncounterEffect_Free(EncEff *encounterEffect) {
+    EncounterEffect_FreeWorkArea(encounterEffect);
+    EncounterEffect_UnloadAllSubOverlays(encounterEffect);
+    GFL_HeapFree(encounterEffect);
 }
 
-void EncounterEffect_StartEvent(EncEff *encEff, GameEvent *event, s32 effect) {
+void EncounterEffect_StartEvent(EncEff *encounterEffect, GameEvent *event, s32 effect) {
     GameEvent *effectEvent;
     GameSystem *gsys;
-    Field *field = encEff->field;
+    Field *field = encounterEffect->field;
 
     gsys = Field_GetGameSystem(field);
 
@@ -108,71 +108,71 @@ void EncounterEffect_StartEvent(EncEff *encEff, GameEvent *event, s32 effect) {
         effect = 7;
     }
     if (ENCOUNTER_EFFECT_CONTROLLERS[effect].overlay != -1) {
-        EncounterEffect_LoadSubOvl(encEff, ENCOUNTER_EFFECT_CONTROLLERS[effect].overlay);
+        EncounterEffect_LoadSubOvl(encounterEffect, ENCOUNTER_EFFECT_CONTROLLERS[effect].overlay);
     }
     effectEvent = ENCOUNTER_EFFECT_CONTROLLERS[effect].create(gsys, field, ENCOUNTER_EFFECT_CONTROLLERS[effect].param);
     GameEvent_ChainNext(event, effectEvent);
-    encEff->eventData = GameEvent_GetData(effectEvent);
-    encEff->render = ENCOUNTER_EFFECT_CONTROLLERS[effect].render;
+    encounterEffect->eventData = GameEvent_GetData(effectEvent);
+    encounterEffect->render = ENCOUNTER_EFFECT_CONTROLLERS[effect].render;
 }
 
-void *EncounterEffect_GetEventData(EncEff *encEff) {
-    return encEff->eventData;
+void *EncounterEffect_GetEventData(EncEff *encounterEffect) {
+    return encounterEffect->eventData;
 }
 
-void EncounterEffect_CallRenderFunction(EncEff *encEff) {
-    if (encEff->render != NULL) {
-        encEff->render(encEff);
+void EncounterEffect_CallRenderFunction(EncEff *encounterEffect) {
+    if (encounterEffect->render != NULL) {
+        encounterEffect->render(encounterEffect);
     }
 }
 
-void *EncounterEffect_AllocWorkArea(EncEff *encEff, u32 size, HeapID heapId) {
-    encEff->workArea = GFL_HeapAllocate(heapId, size, TRUE, "enceff.c", 229);
-    return encEff->workArea;
+void *EncounterEffect_AllocWorkArea(EncEff *encounterEffect, u32 size, HeapID heapId) {
+    encounterEffect->workArea = GFL_HeapAllocate(heapId, size, TRUE, "enceff.c", 229);
+    return encounterEffect->workArea;
 }
 
-static void EncounterEffect_FreeWorkArea(EncEff *encEff) {
-    if (encEff->workArea != NULL) {
-        GFL_HeapFree(encEff->workArea);
-        encEff->workArea = NULL;
+static void EncounterEffect_FreeWorkArea(EncEff *encounterEffect) {
+    if (encounterEffect->workArea != NULL) {
+        GFL_HeapFree(encounterEffect->workArea);
+        encounterEffect->workArea = NULL;
     }
 }
 
-void *EncounterEffect_GetWorkArea(EncEff *encEff) {
-    return encEff->workArea;
+void *EncounterEffect_GetWorkArea(EncEff *encounterEffect) {
+    return encounterEffect->workArea;
 }
 
-static void EncounterEffect_LoadSubOvl(EncEff *encEff, u32 overlayId) {
+static void EncounterEffect_LoadSubOvl(EncEff *encounterEffect, u32 overlayId) {
     GFL_OvlLoad(overlayId);
-    encEff->overlays[encEff->overlayCount++] = overlayId;
+    encounterEffect->overlays[encounterEffect->overlayCount++] = overlayId;
 }
 
-void EncounterEffect_LoadCaptureGridSubOvls(EncEff *encEff) {
-    EncounterEffect_LoadSubOvl(encEff, OVERLAY_ID(148));
-    EncounterEffect_LoadSubOvl(encEff, OVERLAY_ID(150));
+void EncounterEffect_LoadCaptureGridSubOvls(EncEff *encounterEffect) {
+    EncounterEffect_LoadSubOvl(encounterEffect, OVERLAY_ID(148));
+    EncounterEffect_LoadSubOvl(encounterEffect, OVERLAY_ID(150));
 }
 
-void EncounterEffect_LoadCaptureSubOvl(EncEff *encEff) {
-    EncounterEffect_LoadSubOvl(encEff, OVERLAY_ID(148));
+void EncounterEffect_LoadCaptureSubOvl(EncEff *encounterEffect) {
+    EncounterEffect_LoadSubOvl(encounterEffect, OVERLAY_ID(148));
 }
 
-static void EncounterEffect_UnloadAllSubOverlays(EncEff *encEff) {
-    s32 i = encEff->overlayCount;
+static void EncounterEffect_UnloadAllSubOverlays(EncEff *encounterEffect) {
+    s32 i = encounterEffect->overlayCount;
 
     if (i > 0) {
         while (i > 0) {
             s32 idx = i - 1;
 
-            if (encEff->overlays[idx] != 0) {
-                GFL_OvlUnload(encEff->overlays[idx]);
+            if (encounterEffect->overlays[idx] != 0) {
+                GFL_OvlUnload(encounterEffect->overlays[idx]);
             }
-            i = --encEff->overlayCount;
+            i = --encounterEffect->overlayCount;
         }
     }
 }
 
 void EventBattleCall_DecideEnvWild(s32 species, s32 form, s32 encounterMode, BOOL isDouble, Field *field,
-                                   u32 *encEffect, u16 *bgm) {
+                                   u32 *encounterEffect, u16 *bgm) {
     u16 zoneId = Field_GetPlayerStateZoneID(field);
     u16 parentZone = GetZoneParentZone(zoneId);
     u32 tileType;
@@ -183,15 +183,15 @@ void EventBattleCall_DecideEnvWild(s32 species, s32 form, s32 encounterMode, BOO
     switch (species) {
     case SPECIES_ZOROARK:
         *bgm = SEQ_BGM_VS_TSUYOPOKE;
-        *encEffect = 0x24;
+        *encounterEffect = 0x24;
         return;
     case SPECIES_RESHIRAM:
         *bgm = SEQ_BGM_VS_SHIN;
-        *encEffect = 0x21;
+        *encounterEffect = 0x21;
         return;
     case SPECIES_ZEKROM:
         *bgm = SEQ_BGM_VS_MU;
-        *encEffect = 0x21;
+        *encounterEffect = 0x21;
         return;
     case SPECIES_KYUREM:
         if (form == 1) {
@@ -201,58 +201,58 @@ void EventBattleCall_DecideEnvWild(s32 species, s32 form, s32 encounterMode, BOO
         } else {
             *bgm = SEQ_BGM_VS_RAI;
         }
-        *encEffect = 0x21;
+        *encounterEffect = 0x21;
         return;
     case SPECIES_VOLCARONA:
         *bgm = SEQ_BGM_VS_TSUYOPOKE;
-        *encEffect = 0x20;
+        *encounterEffect = 0x20;
         return;
     case SPECIES_VICTINI:
         *bgm = SEQ_BGM_VS_SETPOKE;
-        *encEffect = 0x20;
+        *encounterEffect = 0x20;
         return;
     case SPECIES_COBALION:
     case SPECIES_TERRAKION:
     case SPECIES_VIRIZION:
     case SPECIES_KELDEO:
         *bgm = SEQ_BGM_VS_SETPOKE;
-        *encEffect = 0x23;
+        *encounterEffect = 0x23;
         return;
     case SPECIES_TORNADUS:
     case SPECIES_THUNDURUS:
     case SPECIES_LANDORUS:
         *bgm = SEQ_BGM_VS_MOVEPOKE;
-        *encEffect = 0x22;
+        *encounterEffect = 0x22;
         return;
     case SPECIES_LATIAS:
     case SPECIES_LATIOS:
     case SPECIES_CRESSELIA:
     case SPECIES_HAXORUS:
         *bgm = SEQ_BGM_VS_TSUYOPOKE;
-        *encEffect = 0x20;
+        *encounterEffect = 0x20;
         return;
     case SPECIES_REGIROCK:
     case SPECIES_REGICE:
     case SPECIES_REGISTEEL:
     case SPECIES_REGIGIGAS:
         *bgm = SEQ_BGM_VS_REGI;
-        *encEffect = 0x20;
+        *encounterEffect = 0x20;
         return;
     case SPECIES_UXIE:
     case SPECIES_MESPRIT:
     case SPECIES_AZELF:
         *bgm = SEQ_BGM_VS_UMA;
-        *encEffect = 0x20;
+        *encounterEffect = 0x20;
         return;
     case SPECIES_HEATRAN:
         *bgm = SEQ_BGM_VS_DPLEGEND;
-        *encEffect = 0x20;
+        *encounterEffect = 0x20;
         return;
     }
 
     if (encounterMode == ENCOUNTER_MODE_EFFECT) {
         *bgm = SEQ_BGM_VS_TSUYOPOKE;
-        *encEffect = 0x20;
+        *encounterEffect = 0x20;
         return;
     }
     if (encounterMode == ENCOUNTER_MODE_FISHING) {
@@ -261,7 +261,7 @@ void EventBattleCall_DecideEnvWild(s32 species, s32 form, s32 encounterMode, BOO
         } else {
             *bgm = SEQ_BGM_VS_NORAPOKE;
         }
-        *encEffect = 2;
+        *encounterEffect = 2;
         return;
     }
     tileType = FieldPlayer_GetTileTypeUnder(Field_GetPlayer(field));
@@ -290,7 +290,7 @@ void EventBattleCall_DecideEnvWild(s32 species, s32 form, s32 encounterMode, BOO
         music = SEQ_BGM_VS_NORAPOKE;
         env = 3;
     }
-    *encEffect = env;
+    *encounterEffect = env;
     if (parentZone == ZONE_VICTORY_ROAD_2) {
         *bgm = SEQ_BGM_VS_TSUYOPOKE;
     } else {
@@ -298,7 +298,7 @@ void EventBattleCall_DecideEnvWild(s32 species, s32 form, s32 encounterMode, BOO
     }
 }
 
-void EventBattleCall_DecideEnvTrainer(u32 trainerId, Field *field, u32 *encEffect, u16 *bgm) {
+void EventBattleCall_DecideEnvTrainer(u32 trainerId, Field *field, u32 *encounterEffect, u16 *bgm) {
     u32 trainerClass = TrainerData_GetParam(trainerId, TRAINER_PARAM_CLASS);
     u32 bgmGroup = GetTrainerClassBGMGroupId(trainerClass);
     u8 special = GetTrainerClassSpecialId(trainerClass);
@@ -309,7 +309,7 @@ void EventBattleCall_DecideEnvTrainer(u32 trainerId, Field *field, u32 *encEffec
 
     if (bgmGroup < NELEMS(SPECIAL_TRAINER_BGM)) {
         *bgm = SPECIAL_TRAINER_BGM[bgmGroup];
-        *encEffect = SPECIAL_TRAINER_ENCOUNTER_EFFECT[special];
+        *encounterEffect = SPECIAL_TRAINER_ENCOUNTER_EFFECT[special];
         return;
     }
     tileType = FieldPlayer_GetTileTypeUnder(Field_GetPlayer(field));
@@ -328,7 +328,7 @@ void EventBattleCall_DecideEnvTrainer(u32 trainerId, Field *field, u32 *encEffec
         }
     }
     *bgm = SEQ_BGM_VS_TRAINER;
-    *encEffect = env;
+    *encounterEffect = env;
 }
 
 BOOL ScriptCommand_EncounterEffect_StartCountOtherOtIdsTask(VM *vm, FieldScriptEnv *env) {

@@ -384,7 +384,7 @@ void PokemonTrade2D_CreateBoxWindows(PokemonTradeWork *work) {
             work->boxNameWindows[i] = BmpWindow_CreateDynamic(5, 0, 0, 15, 2, 14, FALSE);
         }
         if (i == work->boxCount) {
-            GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_Party, work->drawString);
+            GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_Party, work->drawString);
         } else {
             loadBoxNameToStringBuffer(work->boxes, i, work->drawString);
         }
@@ -1148,7 +1148,7 @@ void PokemonTrade2D_InitG3DSystem(PokemonTradeWork *work) {
     static const GXRgb sEdgeColors[8] = { 0 };
     // The camera: where it is, what it looks at, and which way is up. Nothing reads the up either: the camera is
     // given the local copy below, whose initializer the original has as well; copying sCameraUp into it loses that
-    static const VecFx32 sCameraPos = { 0, 0, FX32_CONST(200) };
+    static const VecFx32 sCameraPosition = { 0, 0, FX32_CONST(200) };
     static const VecFx32 sCameraTarget = { 0, 0, 0 };
     static const VecFx32 sCameraUp = { 0, FX32_ONE, 0 };
 
@@ -1160,7 +1160,7 @@ void PokemonTrade2D_InitG3DSystem(PokemonTradeWork *work) {
         // A 40 degree field of view
         work->camera = GFL_G3DCameraCreate(G3DCAM_PROJECTION_PERSPECTIVE, FX_SinIdx(DEG_TO_IDX(20)),
                                            FX_CosIdx(DEG_TO_IDX(20)), FX32_CONST(4.0 / 3.0), 0, FX32_ONE,
-                                           FX32_CONST(1024), 0, &sCameraPos, &up, &sCameraTarget, heapId);
+                                           FX32_CONST(1024), 0, &sCameraPosition, &up, &sCameraTarget, heapId);
     }
     GFL_G3DCameraFlush(work->camera);
     G3X_EdgeMarking(FALSE);
@@ -1457,7 +1457,7 @@ void PokemonTrade2D_LoadSubScreenGfx(PokemonTradeWork *work) {
     for (i = 0; i < NELEMS(sInitialWindowPosition); i++) {
         work->initialWindows[i] =
             BmpWindow_CreateDynamic(6, sInitialWindowPosition[i][0], sInitialWindowPosition[i][1], 2, 2, 14, FALSE);
-        GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_A + i, work->drawString);
+        GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_A + i, work->drawString);
         GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(work->initialWindows[i]), 0, 0, work->drawString, work->font);
         BmpWindow_FlushMap(work->initialWindows[i]);
         BmpWindow_FlushChar(work->initialWindows[i]);

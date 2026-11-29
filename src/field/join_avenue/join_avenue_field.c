@@ -116,7 +116,7 @@ typedef struct {
 struct JoinAvenueWalker {
     u32 magic;
     BOOL active;
-    ResortPerson *person;
+    JoinAvenueFieldPerson *person;
     u16 actionCommand;
     u16 dir;
     u16 state;
@@ -198,7 +198,7 @@ typedef struct {
     u32 unk30;
     JoinAvenueBubble bubbles[JOIN_AVENUE_BUBBLES];
     BOOL mode;
-    MsgData *msgData;
+    MsgData *messageData;
 } JoinAvenueBubbles;
 
 // An animation of the scene: started, updated until it returns TRUE, and ended
@@ -253,18 +253,18 @@ static JoinAvenueWalkers *JoinAvenueWalkers_Create(HeapID heapId, MMSys *mmSyste
 static void JoinAvenueWalkers_Free(JoinAvenueWalkers *walkers);
 static void JoinAvenueWalkers_Update(JoinAvenueWalkers *walkers, Field *field);
 static void JoinAvenueWalkers_Place(JoinAvenueWalkers *walkers, u32 mode);
-static void JoinAvenueWalkers_Add(JoinAvenueWalkers *walkers, ResortPerson *person);
-static void JoinAvenueWalkers_Remove(JoinAvenueWalkers *walkers, ResortPerson *person);
-static void JoinAvenueWalkers_MarkObjCodeChanged(JoinAvenueWalkers *walkers, ResortPerson *person);
+static void JoinAvenueWalkers_Add(JoinAvenueWalkers *walkers, JoinAvenueFieldPerson *person);
+static void JoinAvenueWalkers_Remove(JoinAvenueWalkers *walkers, JoinAvenueFieldPerson *person);
+static void JoinAvenueWalkers_MarkObjCodeChanged(JoinAvenueWalkers *walkers, JoinAvenueFieldPerson *person);
 static void JoinAvenueField_SetActorPosition(FieldActor *actor, u16 x, u16 z);
-static JoinAvenueWalker *JoinAvenueWalkers_Find(JoinAvenueWalkers *walkers, ResortPerson *person);
+static JoinAvenueWalker *JoinAvenueWalkers_Find(JoinAvenueWalkers *walkers, JoinAvenueFieldPerson *person);
 static void JoinAvenueWalker_Init(JoinAvenueWalker *walker, HeapID heapId);
 static void JoinAvenueWalker_Release(JoinAvenueWalker *walker);
 static void JoinAvenueWalker_Update(JoinAvenueWalker *walker, MMSys *mmSystem, FieldPlayer *player);
-static void JoinAvenueWalker_Assign(JoinAvenueWalker *walker, ResortPerson *person, ResortShopData *shops,
+static void JoinAvenueWalker_Assign(JoinAvenueWalker *walker, JoinAvenueFieldPerson *person, ResortShopData *shops,
                                     ResortBinary *positionOffsets, JoinAvenueOccupants *occupants);
 static void JoinAvenueWalker_Clear(JoinAvenueWalker *walker);
-static BOOL JoinAvenueWalker_IsPerson(const JoinAvenueWalker *walker, ResortPerson *person);
+static BOOL JoinAvenueWalker_IsPerson(const JoinAvenueWalker *walker, JoinAvenueFieldPerson *person);
 static BOOL JoinAvenueWalker_IsAssigned(const JoinAvenueWalker *walker);
 static void JoinAvenueWalker_Start(JoinAvenueWalker *walker, u16 actionCommand, u16 dir, u16 x);
 static void JoinAvenueWalker_StartAt(JoinAvenueWalker *walker, u16 actionCommand, u16 dir, u16 x, u16 z);
@@ -293,7 +293,7 @@ static void JoinAvenueWalkerGroup_Update(JoinAvenueWalkerGroup *group, FieldPlay
 static void JoinAvenueWalkerGroup_Place(JoinAvenueWalkerGroup *group, u32 mode);
 static void JoinAvenueWalkerGroup_Add(JoinAvenueWalkerGroup *group, u16 slot, JoinAvenueWalker *walker);
 static void JoinAvenueWalkerGroup_Remove(JoinAvenueWalkerGroup *group, u16 slot);
-static BOOL JoinAvenueField_GetWalkerPlace(ResortPerson *person, u16 *group, u16 *slot);
+static BOOL JoinAvenueField_GetWalkerPlace(JoinAvenueFieldPerson *person, u16 *group, u16 *slot);
 static JoinAvenueBubbles *JoinAvenueBubbles_Create(HeapID heapId, FieldMsgBG *messageBGSystem,
                                                    JoinAvenuePersonData **datas, JoinAvenueInfo *info,
                                                    JoinAvenueOccupants *occupants, BOOL enabled);
@@ -310,7 +310,7 @@ static void JoinAvenueBubble_Free(JoinAvenueBubble *bubble);
 static void JoinAvenueBubble_Update(JoinAvenueBubble *bubble, FieldMsgBG *messageBGSystem);
 static BOOL JoinAvenueBubble_Overlaps(u16 a, u16 b, BOOL mode);
 static void JoinAvenueBubble_Show(JoinAvenueBubble *bubble, FieldMsgBG *messageBGSystem, JoinAvenuePersonData *data,
-                                  JoinAvenueInfo *info, JoinAvenueOccupants *occupants, MsgData *msgData, u32 kind,
+                                  JoinAvenueInfo *info, JoinAvenueOccupants *occupants, MsgData *messageData, u32 kind,
                                   BOOL mode);
 static void JoinAvenueBubble_Hide(JoinAvenueBubble *bubble, FieldMsgBG *messageBGSystem);
 static void JoinAvenueBubble_Reset(JoinAvenueBubble *bubble);
@@ -322,7 +322,7 @@ static void JoinAvenueFieldPeople_Free(JoinAvenueFieldPeople *people);
 static void JoinAvenueFieldPeople_Update(JoinAvenueFieldPeople *people, Field *field);
 static void JoinAvenueFieldPeople_UseNormalWatch(JoinAvenueFieldPeople *people);
 static JoinAvenuePeople *JoinAvenueFieldPeople_GetPeople(JoinAvenueFieldPeople *people);
-static void JoinAvenueFieldPeople_RemoveWalker(JoinAvenueFieldPeople *people, ResortPerson *person);
+static void JoinAvenueFieldPeople_RemoveWalker(JoinAvenueFieldPeople *people, JoinAvenueFieldPerson *person);
 static JoinAvenueWalkers *JoinAvenueFieldPeople_GetWalkers(JoinAvenueFieldPeople *people);
 static void JoinAvenueFieldPeople_PlaceAtShops(JoinAvenueFieldPeople *people, JoinAvenueSystem *sys,
                                                JoinAvenueNPC *npc);
@@ -504,7 +504,7 @@ JoinAvenueSystem *JoinAvenueField_GetSystem(Field *field) {
     return work->sys;
 }
 
-void JoinAvenueField_RemoveWalker(Field *field, ResortPerson *person) {
+void JoinAvenueField_RemoveWalker(Field *field, JoinAvenueFieldPerson *person) {
     JoinAvenueFieldWork *work = Field_GetGimmickWorkBlock(field, 1);
     JoinAvenueFieldPeople_RemoveWalker(work->people, person);
 }
@@ -667,7 +667,7 @@ static void JoinAvenueWalkers_Place(JoinAvenueWalkers *walkers, u32 mode) {
     }
 }
 
-static void JoinAvenueWalkers_Add(JoinAvenueWalkers *walkers, ResortPerson *person) {
+static void JoinAvenueWalkers_Add(JoinAvenueWalkers *walkers, JoinAvenueFieldPerson *person) {
     u16 group;
     u16 slot;
     int i;
@@ -684,7 +684,7 @@ static void JoinAvenueWalkers_Add(JoinAvenueWalkers *walkers, ResortPerson *pers
     }
 }
 
-static void JoinAvenueWalkers_Remove(JoinAvenueWalkers *walkers, ResortPerson *person) {
+static void JoinAvenueWalkers_Remove(JoinAvenueWalkers *walkers, JoinAvenueFieldPerson *person) {
     u16 group;
     u16 slot;
 
@@ -697,7 +697,7 @@ static void JoinAvenueWalkers_Remove(JoinAvenueWalkers *walkers, ResortPerson *p
     }
 }
 
-static void JoinAvenueWalkers_MarkObjCodeChanged(JoinAvenueWalkers *walkers, ResortPerson *person) {
+static void JoinAvenueWalkers_MarkObjCodeChanged(JoinAvenueWalkers *walkers, JoinAvenueFieldPerson *person) {
     JoinAvenueWalker *walker = JoinAvenueWalkers_Find(walkers, person);
     if (walker != NULL) {
         JoinAvenueWalker_MarkObjCodeChanged(walker);
@@ -714,7 +714,7 @@ static void JoinAvenueField_SetActorPosition(FieldActor *actor, u16 x, u16 z) {
     SetActorGPositionZ(actor, z);
 }
 
-static JoinAvenueWalker *JoinAvenueWalkers_Find(JoinAvenueWalkers *walkers, ResortPerson *person) {
+static JoinAvenueWalker *JoinAvenueWalkers_Find(JoinAvenueWalkers *walkers, JoinAvenueFieldPerson *person) {
     u16 group;
     u16 slot;
     int i;
@@ -764,7 +764,7 @@ static void JoinAvenueWalker_Update(JoinAvenueWalker *walker, MMSys *mmSystem, F
     }
 }
 
-static void JoinAvenueWalker_Assign(JoinAvenueWalker *walker, ResortPerson *person, ResortShopData *shops,
+static void JoinAvenueWalker_Assign(JoinAvenueWalker *walker, JoinAvenueFieldPerson *person, ResortShopData *shops,
                                     ResortBinary *positionOffsets, JoinAvenueOccupants *occupants) {
     JoinAvenueWalker_Clear(walker);
     walker->person = person;
@@ -785,7 +785,7 @@ static void JoinAvenueWalker_Clear(JoinAvenueWalker *walker) {
     walker->magic = 0x765f573;
 }
 
-static BOOL JoinAvenueWalker_IsPerson(const JoinAvenueWalker *walker, ResortPerson *person) {
+static BOOL JoinAvenueWalker_IsPerson(const JoinAvenueWalker *walker, JoinAvenueFieldPerson *person) {
     if (person == walker->person) {
         return TRUE;
     }
@@ -863,7 +863,7 @@ static void JoinAvenueWalker_StartAt(JoinAvenueWalker *walker, u16 actionCommand
         }
     }
     JoinAvenuePerson_SetVisible(walker->person, TRUE);
-    ResortPerson_SetParam(walker->person, JOIN_AVE_PARAM_NO_EXPIRY, 1);
+    JoinAvenueFieldPerson_SetParam(walker->person, JOIN_AVE_PARAM_NO_EXPIRY, 1);
     if (walker->start != NULL) {
         walker->start(walker);
     }
@@ -934,7 +934,7 @@ static BOOL JoinAvenueWalker_StateCheckSteps(JoinAvenueWalker *walker, MMSys *mm
         walker->state = JOIN_AVENUE_WALKER_CHECK_STEPS;
         JoinAvenuePerson_SetVisible(walker->person, FALSE);
         JoinAvenueField_SetActorPosition(JoinAvenuePerson_GetActor(walker->person), 0, 0);
-        ResortPerson_SetParam(walker->person, JOIN_AVE_PARAM_NO_EXPIRY, 0);
+        JoinAvenueFieldPerson_SetParam(walker->person, JOIN_AVE_PARAM_NO_EXPIRY, 0);
         return FALSE;
     }
     walker->state = JOIN_AVENUE_WALKER_STEP;
@@ -1210,7 +1210,7 @@ static void JoinAvenueWalkerGroup_Remove(JoinAvenueWalkerGroup *group, u16 slot)
     group->walkers[slot] = NULL;
 }
 
-static BOOL JoinAvenueField_GetWalkerPlace(ResortPerson *person, u16 *group, u16 *slot) {
+static BOOL JoinAvenueField_GetWalkerPlace(JoinAvenueFieldPerson *person, u16 *group, u16 *slot) {
     u32 i;
     JoinAvenuePersonData *data = JoinAvenuePerson_GetData(person);
     u32 kind = JoinAvenueData_GetKind(data);
@@ -1237,7 +1237,7 @@ static JoinAvenueBubbles *JoinAvenueBubbles_Create(HeapID heapId, FieldMsgBG *me
     bubbles->info = info;
     bubbles->occupants = occupants;
     bubbles->enabled = enabled;
-    bubbles->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_JOIN_AVENUE, heapId);
+    bubbles->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_JOIN_AVENUE, heapId);
     for (i = 0; i < JOIN_AVENUE_BUBBLES; i++) {
         JoinAvenueBubble_Init(&bubbles->bubbles[i], i, heapId);
     }
@@ -1251,7 +1251,7 @@ static void JoinAvenueBubbles_Free(JoinAvenueBubbles *bubbles) {
         JoinAvenueBubble_Hide(&bubbles->bubbles[i], bubbles->messageBGSystem);
         JoinAvenueBubble_Free(&bubbles->bubbles[i]);
     }
-    GFL_MessageDataFree(bubbles->msgData);
+    GFL_MessageDataFree(bubbles->messageData);
     GFL_HeapFree(bubbles);
 }
 
@@ -1337,7 +1337,7 @@ static void JoinAvenueBubbles_Update(JoinAvenueBubbles *bubbles, Field *field) {
                 bubbles->messageKind = GFL_RandomMTRange(4) + 4;
             }
             JoinAvenueBubble_Show(&bubbles->bubbles[bubble], bubbles->messageBGSystem, data, bubbles->info,
-                                  bubbles->occupants, bubbles->msgData, bubbles->messageKind, bubbles->mode);
+                                  bubbles->occupants, bubbles->messageData, bubbles->messageKind, bubbles->mode);
             if (bubbles->shown++ >= bubbles->count) {
                 bubbles->state = JOIN_AVENUE_BUBBLES_WAIT;
             }
@@ -1511,7 +1511,7 @@ static BOOL JoinAvenueBubble_Overlaps(u16 a, u16 b, BOOL mode) {
 }
 
 static void JoinAvenueBubble_Show(JoinAvenueBubble *bubble, FieldMsgBG *messageBGSystem, JoinAvenuePersonData *data,
-                                  JoinAvenueInfo *info, JoinAvenueOccupants *occupants, MsgData *msgData, u32 kind,
+                                  JoinAvenueInfo *info, JoinAvenueOccupants *occupants, MsgData *messageData, u32 kind,
                                   BOOL mode) {
     u32 style;
     u8 width;
@@ -1566,7 +1566,7 @@ static void JoinAvenueBubble_Show(JoinAvenueBubble *bubble, FieldMsgBG *messageB
         break;
     }
     case JOIN_AVENUE_BUBBLE_FIXED_MESSAGE:
-        GFL_MessageDataLoadStringBuffer(msgData, 29, bubble->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(messageData, 29, bubble->stringBuffer);
         style = 1;
         break;
     }
@@ -1639,7 +1639,7 @@ static void JoinAvenueFieldPeople_CreatePeople(JoinAvenueFieldPeople *people, BO
         JoinAvenuePeople_CreateFromSlots(people->people);
     }
     for (i = 0; i < 64; i++) {
-        ResortPerson *person = JoinAvenuePeople_GetByIndex(people->people, i);
+        JoinAvenueFieldPerson *person = JoinAvenuePeople_GetByIndex(people->people, i);
         if (person != NULL) {
             JoinAvenueWalkers_Add(people->walkers, person);
         }
@@ -1669,7 +1669,7 @@ static JoinAvenuePeople *JoinAvenueFieldPeople_GetPeople(JoinAvenueFieldPeople *
     return people->people;
 }
 
-static void JoinAvenueFieldPeople_RemoveWalker(JoinAvenueFieldPeople *people, ResortPerson *person) {
+static void JoinAvenueFieldPeople_RemoveWalker(JoinAvenueFieldPeople *people, JoinAvenueFieldPerson *person) {
     JoinAvenueWalkers_Remove(people->walkers, person);
 }
 
@@ -1734,7 +1734,7 @@ static BOOL JoinAvenueFieldPeople_WatchCallback(void *context, void *person, u32
     case JOIN_AVE_STATUS_UPDATED:
         return TRUE;
     case JOIN_AVE_STATUS_NEW: {
-        ResortPerson *joinAvenuePerson = JoinAvenuePeople_FindByJoinAvenuePerson(people->people, person);
+        JoinAvenueFieldPerson *joinAvenuePerson = JoinAvenuePeople_FindByJoinAvenuePerson(people->people, person);
         if (joinAvenuePerson != NULL) {
             JoinAvenueFieldPeople_RemoveWalker(people, joinAvenuePerson);
             JoinAvenuePeople_Delete(people->people, joinAvenuePerson);

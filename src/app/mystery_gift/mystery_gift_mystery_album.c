@@ -191,7 +191,7 @@ struct MysteryCardView {
     MysteryCardRes *res;
     MysteryTextLine *pageLine;
     MysteryTextWin *textWindow;
-    MysteryMsgWin *msgWin;
+    MysteryMsgWin *messageWindow;
     MysteryYesNo *yesNumber;
     MysterySeq *seq;
     int page;
@@ -234,7 +234,7 @@ struct MysteryCardRes {
     u32 pokemonChars;
     u32 pokemonCellAnims;
     CellActor *icon;
-    CellActor *poke;
+    CellActor *pokemon;
     MysteryPaletteFade fade;
     BOOL isMain;
     u32 pokemonPaletteNumber;
@@ -266,7 +266,7 @@ struct MysteryAlbum {
     void *charBuf;
     NNSG2dCharacterData *chars;
     void *paletteBuf;
-    NNSG2dPaletteData *pal;
+    NNSG2dPaletteData *palette;
     MysteryTextWinCopy *textCopy;
 };
 
@@ -393,8 +393,8 @@ MysteryCardView *MysteryCardView_Create(const MysteryCardViewSetup *setup, HeapI
         texts = sAlbumEmptyTexts;
         textCount = 2;
     }
-    view->textWindow = MysteryTextWindow_Create(FALSE, texts, textCount, 1, 3, view->setup.queue, view->setup.msgData,
-                                                view->setup.font, heapId);
+    view->textWindow = MysteryTextWindow_Create(FALSE, texts, textCount, 1, 3, view->setup.queue,
+                                                view->setup.messageData, view->setup.font, heapId);
     MI_CpuFill8(&resourceSetup, 0, sizeof(MysteryCardResourceSetup));
     resourceSetup.bg = 6;
     resourceSetup.textBg = 4;
@@ -404,7 +404,7 @@ MysteryCardView *MysteryCardView_Create(const MysteryCardViewSetup *setup, HeapI
     resourceSetup.pokemonPalette = 14;
     resourceSetup.unit = view->setup.unit;
     resourceSetup.giftSave = view->setup.giftSave;
-    resourceSetup.msgData = view->setup.msgData;
+    resourceSetup.messageData = view->setup.messageData;
     resourceSetup.font = view->setup.font;
     resourceSetup.queue = view->setup.queue;
     resourceSetup.wordSet = view->setup.wordSet;
@@ -434,9 +434,9 @@ void MysteryCardView_Delete(MysteryCardView *view) {
         }
     }
     MysteryCardResource_Delete(view->res);
-    if (view->msgWin != NULL) {
-        MysteryMessageWindow_Delete(view->msgWin);
-        view->msgWin = NULL;
+    if (view->messageWindow != NULL) {
+        MysteryMessageWindow_Delete(view->messageWindow);
+        view->messageWindow = NULL;
     }
     GFL_BGSystemMoveBG(3, BG_MOVE_SET_X, 0);
     GFL_BGSystemMoveBG(2, BG_MOVE_SET_X, 0);
@@ -624,7 +624,7 @@ static void MysteryCardView_DrawPage(MysteryCardView *view, BOOL shown, BOOL lef
         MysteryCardView_DrawCard(view, shown, left, page, i, heapId);
     }
     str = GFL_StringBufCreate(128, heapId);
-    fmt = GFL_MessageDataLoadStringBufferNew(view->setup.msgData, 0x47);
+    fmt = GFL_MessageDataLoadStringBufferNew(view->setup.messageData, 0x47);
     WordSetNumber(view->setup.wordSet, 0, page + 1, 1, 1, TRUE);
     WordSetNumber(view->setup.wordSet, 1, MysteryCardView_GetPageCount(view), 1, 1, TRUE);
     GFL_WordSetFormatStringBuffer(view->setup.wordSet, str, fmt);
@@ -930,7 +930,7 @@ static void MysteryCard_Init(MysteryCard *card, const MysteryGift *gift, const M
         card->dateBitmap = GFL_BitmapCreate(10, 2, 32, heapId);
         date = gift->date;
         str = GFL_StringBufCreate(128, heapId);
-        fmt = GFL_MessageDataLoadStringBufferNew(setup->msgData, 0x48);
+        fmt = GFL_MessageDataLoadStringBufferNew(setup->messageData, 0x48);
         WordSetNumber(setup->wordSet, 0, (u16)(date >> 16), 4, 1, TRUE);
         WordSetNumber(setup->wordSet, 1, (u8)(date >> 8), 2, 0, TRUE);
         WordSetNumber(setup->wordSet, 2, (u8)date, 2, 0, TRUE);
@@ -987,21 +987,21 @@ static u32 MysteryCard_GetIconPaletteFile(MysteryCard *card) {
 // The palette of a Pokémon gift's icon
 static u32 MysteryCard_GetPokemonIconPalette(MysteryCard *card) {
     if (MysteryCard_GetKind(card) == MYSTERY_GIFT_KIND_POKEMON) {
-        MysteryGiftPokemon *poke = (MysteryGiftPokemon *)MysteryCard_GetGift(card);
+        MysteryGiftPokemon *pokemon = (MysteryGiftPokemon *)MysteryCard_GetGift(card);
 
-        return PokemonIcon_GetPalette(poke->species, poke->form, poke->gender, poke->isEgg);
+        return PokemonIcon_GetPalette(pokemon->species, pokemon->form, pokemon->gender, pokemon->isEgg);
     }
     return 0;
 }
 
 // The character file of the gift's icon
 static u32 MysteryCard_GetIconCharFile(MysteryCard *card) {
-    MysteryGiftPokemon *poke;
+    MysteryGiftPokemon *pokemon;
 
     switch (MysteryCard_GetKind(card)) {
     case MYSTERY_GIFT_KIND_POKEMON:
-        poke = (MysteryGiftPokemon *)MysteryCard_GetGift(card);
-        return PokemonParty_GetIconIndex(poke->species, poke->form, poke->gender, poke->isEgg);
+        pokemon = (MysteryGiftPokemon *)MysteryCard_GetGift(card);
+        return PokemonParty_GetIconIndex(pokemon->species, pokemon->form, pokemon->gender, pokemon->isEgg);
     case MYSTERY_GIFT_KIND_ITEM:
         return GetItemGraphicsDataID(MysteryCard_GetGift(card)->value, ITEM_FILE_ICON_CHAR);
     default:
@@ -1221,9 +1221,9 @@ static void MysteryCardView_SequenceMain(MysterySeq *seq, u32 *state, void *work
         } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
             GFL_SoundSEPlay(SEQ_SE_CANCEL1);
             if (view->moving) {
-                if (view->msgWin != NULL) {
-                    MysteryMessageWindow_Delete(view->msgWin);
-                    view->msgWin = NULL;
+                if (view->messageWindow != NULL) {
+                    MysteryMessageWindow_Delete(view->messageWindow);
+                    view->messageWindow = NULL;
                 }
                 CellActor_SetVisible(view->moveCursor, FALSE);
                 view->moving = FALSE;
@@ -1294,16 +1294,17 @@ static void MysteryCardView_SequenceMenu(MysterySeq *seq, u32 *state, void *work
 
     switch (*state) {
     case CARD_MENU_STATE_SHOW_PROMPT:
-        if (view->msgWin == NULL) {
-            view->msgWin = MysteryMessageWindow_Create(0, 15, view->setup.queue, view->setup.font, HEAPID_MYSTERY);
-            MysteryMessageWindow_DrawFrame(view->msgWin, 1, 13);
+        if (view->messageWindow == NULL) {
+            view->messageWindow =
+                MysteryMessageWindow_Create(0, 15, view->setup.queue, view->setup.font, HEAPID_MYSTERY);
+            MysteryMessageWindow_DrawFrame(view->messageWindow, 1, 13);
         }
-        MysteryMessageWindow_Print(view->msgWin, view->setup.msgData, 0x25, MYSTERY_PRINT_QUEUE);
+        MysteryMessageWindow_Print(view->messageWindow, view->setup.messageData, 0x25, MYSTERY_PRINT_QUEUE);
         *state = CARD_MENU_STATE_OPEN_MENU;
         break;
     case CARD_MENU_STATE_OPEN_MENU:
         MI_CpuFill8(&setup, 0, sizeof(MysteryYesNoSetup));
-        setup.msgData = view->setup.msgData;
+        setup.messageData = view->setup.messageData;
         setup.font = view->setup.font;
         setup.queue = view->setup.queue;
         setup.messageIds[CARD_ACTION_SWAP] = 0x26;
@@ -1334,16 +1335,16 @@ static void MysteryCardView_SequenceMenu(MysterySeq *seq, u32 *state, void *work
                 MysteryYesNo_Delete(view->yesNumber);
                 view->yesNumber = NULL;
             }
-            if (view->msgWin != NULL) {
-                MysteryMessageWindow_Delete(view->msgWin);
-                view->msgWin = NULL;
+            if (view->messageWindow != NULL) {
+                MysteryMessageWindow_Delete(view->messageWindow);
+                view->messageWindow = NULL;
             }
-            if (view->msgWin == NULL) {
-                view->msgWin =
+            if (view->messageWindow == NULL) {
+                view->messageWindow =
                     MysteryMessageWindow_CreateSmall(0, 15, view->setup.queue, view->setup.font, HEAPID_MYSTERY);
-                MysteryMessageWindow_DrawFrame(view->msgWin, 1, 13);
+                MysteryMessageWindow_DrawFrame(view->messageWindow, 1, 13);
             }
-            MysteryMessageWindow_Print(view->msgWin, view->setup.msgData, 0x2b, MYSTERY_PRINT_QUEUE);
+            MysteryMessageWindow_Print(view->messageWindow, view->setup.messageData, 0x2b, MYSTERY_PRINT_QUEUE);
             *state = CARD_MENU_STATE_START_MOVE;
         } else if (result == CARD_ACTION_TRASH) {
             if (MysteryCard_IsDelivered(&view->cards[view->cursor + view->page * 4])) {
@@ -1360,18 +1361,18 @@ static void MysteryCardView_SequenceMenu(MysterySeq *seq, u32 *state, void *work
             MysteryYesNo_Delete(view->yesNumber);
             view->yesNumber = NULL;
         }
-        MysteryMessageWindow_Print(view->msgWin, view->setup.msgData, 0x29, MYSTERY_PRINT_STREAM);
+        MysteryMessageWindow_Print(view->messageWindow, view->setup.messageData, 0x29, MYSTERY_PRINT_STREAM);
         *state = CARD_MENU_STATE_WAIT_UNDELIVERED;
         break;
     case CARD_MENU_STATE_WAIT_UNDELIVERED:
-        if (MysteryMessageWindow_IsDone(view->msgWin)) {
+        if (MysteryMessageWindow_IsDone(view->messageWindow)) {
             *state = CARD_MENU_STATE_RETURN_MAIN;
         }
         break;
     case CARD_MENU_STATE_RETURN_MAIN:
-        if (view->msgWin != NULL) {
-            MysteryMessageWindow_Delete(view->msgWin);
-            view->msgWin = NULL;
+        if (view->messageWindow != NULL) {
+            MysteryMessageWindow_Delete(view->messageWindow);
+            view->messageWindow = NULL;
         }
         if (view->yesNumber != NULL) {
             MysteryYesNo_Delete(view->yesNumber);
@@ -1388,8 +1389,8 @@ static void MysteryCardView_SequenceMenu(MysterySeq *seq, u32 *state, void *work
         MysterySequence_SetNext(seq, MysteryCardView_SequenceThrowAway);
         break;
     }
-    if (view->msgWin != NULL) {
-        MysteryMessageWindow_Update(view->msgWin);
+    if (view->messageWindow != NULL) {
+        MysteryMessageWindow_Update(view->messageWindow);
     }
 }
 
@@ -1402,13 +1403,13 @@ static void MysteryCardView_SequenceThrowAway(MysterySeq *seq, u32 *state, void 
 
     switch (*state) {
     case CARD_TRASH_STATE_SHOW_PROMPT:
-        MysteryMessageWindow_Print(view->msgWin, view->setup.msgData, 0x2c, MYSTERY_PRINT_STREAM);
+        MysteryMessageWindow_Print(view->messageWindow, view->setup.messageData, 0x2c, MYSTERY_PRINT_STREAM);
         *state = CARD_TRASH_STATE_WAIT_PROMPT;
         break;
     case CARD_TRASH_STATE_WAIT_PROMPT:
-        if (MysteryMessageWindow_IsDone(view->msgWin)) {
+        if (MysteryMessageWindow_IsDone(view->messageWindow)) {
             MI_CpuFill8(&setup, 0, sizeof(MysteryYesNoSetup));
-            setup.msgData = view->setup.msgData;
+            setup.messageData = view->setup.messageData;
             setup.font = view->setup.font;
             setup.queue = view->setup.queue;
             setup.messageIds[MYSTERY_CONFIRM_YES] = 0x2d;
@@ -1433,9 +1434,9 @@ static void MysteryCardView_SequenceThrowAway(MysterySeq *seq, u32 *state, void 
         if (result == MYSTERY_CONFIRM_YES) {
             *state = CARD_TRASH_STATE_SET_WINDOW;
         } else {
-            if (view->msgWin != NULL) {
-                MysteryMessageWindow_Delete(view->msgWin);
-                view->msgWin = NULL;
+            if (view->messageWindow != NULL) {
+                MysteryMessageWindow_Delete(view->messageWindow);
+                view->messageWindow = NULL;
             }
             MysterySequence_SetNext(seq, MysteryCardView_SequenceMain);
         }
@@ -1484,24 +1485,24 @@ static void MysteryCardView_SequenceThrowAway(MysterySeq *seq, u32 *state, void 
         *state = CARD_TRASH_STATE_SHOW_REMOVED;
         break;
     case CARD_TRASH_STATE_SHOW_REMOVED:
-        MysteryMessageWindow_Print(view->msgWin, view->setup.msgData, 0x2a, MYSTERY_PRINT_STREAM);
+        MysteryMessageWindow_Print(view->messageWindow, view->setup.messageData, 0x2a, MYSTERY_PRINT_STREAM);
         *state = CARD_TRASH_STATE_WAIT_REMOVED;
         break;
     case CARD_TRASH_STATE_WAIT_REMOVED:
-        if (MysteryMessageWindow_IsDone(view->msgWin)) {
+        if (MysteryMessageWindow_IsDone(view->messageWindow)) {
             *state = CARD_TRASH_STATE_RETURN_MAIN;
         }
         break;
     case CARD_TRASH_STATE_RETURN_MAIN:
-        if (view->msgWin != NULL) {
-            MysteryMessageWindow_Delete(view->msgWin);
-            view->msgWin = NULL;
+        if (view->messageWindow != NULL) {
+            MysteryMessageWindow_Delete(view->messageWindow);
+            view->messageWindow = NULL;
         }
         MysterySequence_SetNext(seq, MysteryCardView_SequenceMain);
         break;
     }
-    if (view->msgWin != NULL) {
-        MysteryMessageWindow_Update(view->msgWin);
+    if (view->messageWindow != NULL) {
+        MysteryMessageWindow_Update(view->messageWindow);
     }
 }
 
@@ -1512,9 +1513,9 @@ static void MysteryCardView_SequenceMove(MysterySeq *seq, u32 *state, void *work
 
     switch (*state) {
     case CARD_MOVE_STATE_START:
-        if (view->msgWin != NULL) {
-            MysteryMessageWindow_Delete(view->msgWin);
-            view->msgWin = NULL;
+        if (view->messageWindow != NULL) {
+            MysteryMessageWindow_Delete(view->messageWindow);
+            view->messageWindow = NULL;
         }
         view->moving = FALSE;
         if (slot == view->moveSlot) {
@@ -1600,9 +1601,9 @@ static void MysteryCardView_SequenceMove(MysterySeq *seq, u32 *state, void *work
     case CARD_MOVE_STATE_END:
         view->moving = FALSE;
         CellActor_SetVisible(view->moveCursor, FALSE);
-        if (view->msgWin != NULL) {
-            MysteryMessageWindow_Delete(view->msgWin);
-            view->msgWin = NULL;
+        if (view->messageWindow != NULL) {
+            MysteryMessageWindow_Delete(view->messageWindow);
+            view->messageWindow = NULL;
         }
         MysterySequence_SetNext(seq, MysteryCardView_SequenceMain);
         break;
@@ -1630,17 +1631,18 @@ static void MysteryCardView_SequenceExit(MysterySeq *seq, u32 *state, void *work
         }
         break;
     case CARD_EXIT_STATE_SHOW_FULL_PROMPT:
-        if (view->msgWin == NULL) {
-            view->msgWin = MysteryMessageWindow_Create(0, 15, view->setup.queue, view->setup.font, HEAPID_MYSTERY);
-            MysteryMessageWindow_DrawFrame(view->msgWin, 1, 13);
+        if (view->messageWindow == NULL) {
+            view->messageWindow =
+                MysteryMessageWindow_Create(0, 15, view->setup.queue, view->setup.font, HEAPID_MYSTERY);
+            MysteryMessageWindow_DrawFrame(view->messageWindow, 1, 13);
         }
-        MysteryMessageWindow_Print(view->msgWin, view->setup.msgData, 0xe, MYSTERY_PRINT_STREAM);
+        MysteryMessageWindow_Print(view->messageWindow, view->setup.messageData, 0xe, MYSTERY_PRINT_STREAM);
         *state = CARD_EXIT_STATE_WAIT_PROMPT;
         break;
     case CARD_EXIT_STATE_WAIT_PROMPT:
-        if (MysteryMessageWindow_IsDone(view->msgWin)) {
+        if (MysteryMessageWindow_IsDone(view->messageWindow)) {
             MI_CpuFill8(&setup, 0, sizeof(MysteryYesNoSetup));
-            setup.msgData = view->setup.msgData;
+            setup.messageData = view->setup.messageData;
             setup.font = view->setup.font;
             setup.queue = view->setup.queue;
             setup.messageIds[MYSTERY_CONFIRM_YES] = 0x2d;
@@ -1665,9 +1667,9 @@ static void MysteryCardView_SequenceExit(MysterySeq *seq, u32 *state, void *work
         if (result == MYSTERY_CONFIRM_YES) {
             *state = CARD_EXIT_STATE_CHECK_CHANGED;
         } else {
-            if (view->msgWin != NULL) {
-                MysteryMessageWindow_Delete(view->msgWin);
-                view->msgWin = NULL;
+            if (view->messageWindow != NULL) {
+                MysteryMessageWindow_Delete(view->messageWindow);
+                view->messageWindow = NULL;
             }
             MysterySequence_SetNext(seq, MysteryCardView_SequenceMain);
         }
@@ -1680,15 +1682,16 @@ static void MysteryCardView_SequenceExit(MysterySeq *seq, u32 *state, void *work
         }
         break;
     case CARD_EXIT_STATE_SHOW_SAVING:
-        if (view->msgWin == NULL) {
-            view->msgWin = MysteryMessageWindow_Create(0, 15, view->setup.queue, view->setup.font, HEAPID_MYSTERY);
-            MysteryMessageWindow_DrawFrame(view->msgWin, 1, 13);
+        if (view->messageWindow == NULL) {
+            view->messageWindow =
+                MysteryMessageWindow_Create(0, 15, view->setup.queue, view->setup.font, HEAPID_MYSTERY);
+            MysteryMessageWindow_DrawFrame(view->messageWindow, 1, 13);
         }
-        MysteryMessageWindow_Print(view->msgWin, view->setup.msgData, 0x24, MYSTERY_PRINT_WAIT_ICON);
+        MysteryMessageWindow_Print(view->messageWindow, view->setup.messageData, 0x24, MYSTERY_PRINT_WAIT_ICON);
         *state = CARD_EXIT_STATE_WAIT_SAVING_MESSAGE;
         break;
     case CARD_EXIT_STATE_WAIT_SAVING_MESSAGE:
-        if (MysteryMessageWindow_IsDone(view->msgWin)) {
+        if (MysteryMessageWindow_IsDone(view->messageWindow)) {
             *state = CARD_EXIT_STATE_WAIT_OPEN_EFFECT;
         }
         break;
@@ -1708,15 +1711,15 @@ static void MysteryCardView_SequenceExit(MysterySeq *seq, u32 *state, void *work
         }
         break;
     case CARD_EXIT_STATE_END:
-        if (view->msgWin != NULL) {
-            MysteryMessageWindow_Delete(view->msgWin);
-            view->msgWin = NULL;
+        if (view->messageWindow != NULL) {
+            MysteryMessageWindow_Delete(view->messageWindow);
+            view->messageWindow = NULL;
         }
         MysterySequence_End(seq);
         break;
     }
-    if (view->msgWin != NULL) {
-        MysteryMessageWindow_Update(view->msgWin);
+    if (view->messageWindow != NULL) {
+        MysteryMessageWindow_Update(view->messageWindow);
     }
 }
 
@@ -1726,39 +1729,40 @@ static void MysteryCardView_SequenceFull(MysterySeq *seq, u32 *state, void *work
 
     switch (*state) {
     case CARD_FULL_STATE_SHOW_MESSAGE:
-        if (view->msgWin == NULL) {
-            view->msgWin = MysteryMessageWindow_Create(0, 15, view->setup.queue, view->setup.font, HEAPID_MYSTERY);
+        if (view->messageWindow == NULL) {
+            view->messageWindow =
+                MysteryMessageWindow_Create(0, 15, view->setup.queue, view->setup.font, HEAPID_MYSTERY);
         }
-        MysteryMessageWindow_DrawFrame(view->msgWin, 1, 13);
-        MysteryMessageWindow_Print(view->msgWin, view->setup.msgData, 0xd, MYSTERY_PRINT_STREAM);
+        MysteryMessageWindow_DrawFrame(view->messageWindow, 1, 13);
+        MysteryMessageWindow_Print(view->messageWindow, view->setup.messageData, 0xd, MYSTERY_PRINT_STREAM);
         *state = CARD_FULL_STATE_WAIT_MESSAGE;
         break;
     case CARD_FULL_STATE_WAIT_MESSAGE:
-        if (MysteryMessageWindow_IsDone(view->msgWin)) {
+        if (MysteryMessageWindow_IsDone(view->messageWindow)) {
             *state = CARD_FULL_STATE_RETURN_MAIN;
         }
         break;
     case CARD_FULL_STATE_RETURN_MAIN:
-        if (view->msgWin != NULL) {
-            MysteryMessageWindow_Delete(view->msgWin);
-            view->msgWin = NULL;
+        if (view->messageWindow != NULL) {
+            MysteryMessageWindow_Delete(view->messageWindow);
+            view->messageWindow = NULL;
         }
         MysterySequence_SetNext(seq, MysteryCardView_SequenceMain);
         break;
     }
-    if (view->msgWin != NULL) {
-        MysteryMessageWindow_Update(view->msgWin);
+    if (view->messageWindow != NULL) {
+        MysteryMessageWindow_Update(view->messageWindow);
     }
 }
 
 static void MysteryPaletteFade_Init(MysteryPaletteFade *fade, ArcTool *arc, u32 fileId, u8 to, u8 from, HeapID heapId) {
-    NNSG2dPaletteData *pal;
+    NNSG2dPaletteData *palette;
     void *buf;
     u8 *data;
 
     MI_CpuFill8(fade, 0, sizeof(MysteryPaletteFade));
-    buf = GFL_G2DIOReadNCLRArc(arc, fileId, &pal, heapId);
-    data = pal->pRawData;
+    buf = GFL_G2DIOReadNCLRArc(arc, fileId, &palette, heapId);
+    data = palette->pRawData;
     MI_CpuCopy8(data + to * 32, fade->to, sizeof(fade->to));
     MI_CpuCopy8(data + from * 32, fade->from, sizeof(fade->from));
     GFL_HeapFree(buf);
@@ -1798,7 +1802,7 @@ MysteryCardRes *MysteryCardResource_Create(const MysteryCardResourceSetup *setup
         };
 
         res->textWindow = MysteryTextWindow_Create(TRUE, entries, 5, res->setup.textBg, res->setup.textPalette,
-                                                   res->setup.queue, res->setup.msgData, res->setup.font, heapId);
+                                                   res->setup.queue, res->setup.messageData, res->setup.font, heapId);
     }
     arc = GFL_ArcSystemCreateFileHandle(ARCID_MYSTERY, heapId);
     res->palette = CellActorSystem_LoadPltt(arc, 3, res->vramType, setup->iconPalette * 32, heapId);
@@ -1824,16 +1828,16 @@ MysteryCardRes *MysteryCardResource_Create(const MysteryCardResourceSetup *setup
     pokemonSetup.y = 112;
     res->bgPriority = pokemonSetup.bgPriority = setup->bg & 3;
     res->textBgPriority = setup->textBg & 3;
-    res->poke = CellActor_Create(setup->unit, res->pokemonChars, res->pokemonPalette, res->pokemonCellAnims,
-                                 &pokemonSetup, res->vramType, heapId);
-    CellActor_SetAffineMode(res->poke, 2);
-    CellActor_SetObjMode(res->poke, 1);
-    CellActor_SetVisible(res->poke, FALSE);
+    res->pokemon = CellActor_Create(setup->unit, res->pokemonChars, res->pokemonPalette, res->pokemonCellAnims,
+                                    &pokemonSetup, res->vramType, heapId);
+    CellActor_SetAffineMode(res->pokemon, 2);
+    CellActor_SetObjMode(res->pokemon, 1);
+    CellActor_SetVisible(res->pokemon, FALSE);
     return res;
 }
 
 void MysteryCardResource_Delete(MysteryCardRes *res) {
-    CellActor_Delete(res->poke);
+    CellActor_Delete(res->pokemon);
     CellActorSystem_FreeChars(res->pokemonChars);
     CellActorSystem_FreeCellAnims(res->pokemonCellAnims);
     CellActorSystem_FreePltt(res->pokemonPalette);
@@ -1865,7 +1869,7 @@ MysteryAlbum *MysteryAlbum_CreateReceived(MysteryGift *gift, MysteryCardRes *res
     setup.font = res->setup.font;
     setup.queue = res->setup.queue;
     setup.wordSet = res->setup.wordSet;
-    setup.msgData = res->setup.msgData;
+    setup.messageData = res->setup.messageData;
     setup.gameData = gameData;
     MysteryCard_Init(&album->card, gift, &setup, heapId);
     {
@@ -1874,21 +1878,21 @@ MysteryAlbum *MysteryAlbum_CreateReceived(MysteryGift *gift, MysteryCardRes *res
             { TRUE, 0, NULL, 0, 1, 0, PRINT_COLOR(1, 2, 0) },     { TRUE, 0x4a, NULL, 0, 1, 0, PRINT_COLOR(15, 2, 0) },
             { TRUE, 0, NULL, 0, 0, 0, PRINT_COLOR(15, 2, 0) },
         };
-        u16 msgId;
+        u16 messageId;
         StrBuf *fmt;
         s32 date;
 
         updates[1].str = GFL_StringBufCreate(37, HEAPID_TAIL(heapId));
         GFL_StringBufLoadFixedString(updates[1].str, album->gift->title, 36);
         if (album->gift->delivered) {
-            msgId = album->gift->msgIndex + 0x14e;
+            messageId = album->gift->msgIndex + 0x14e;
         } else {
-            msgId = album->gift->msgIndex + 0x4e;
+            messageId = album->gift->msgIndex + 0x4e;
         }
-        updates[2].str = GFL_MessageDataLoadStringBufferNew(res->setup.msgData, msgId);
+        updates[2].str = GFL_MessageDataLoadStringBufferNew(res->setup.messageData, messageId);
         updates[4].str = GFL_StringBufCreate(128, heapId);
         date = album->gift->date;
-        fmt = GFL_MessageDataLoadStringBufferNew(res->setup.msgData, 0x4b);
+        fmt = GFL_MessageDataLoadStringBufferNew(res->setup.messageData, 0x4b);
         WordSetNumber(res->setup.wordSet, 0, (u16)(date >> 16), 4, 1, TRUE);
         WordSetNumber(res->setup.wordSet, 1, (u8)(date >> 8), 2, 0, TRUE);
         WordSetNumber(res->setup.wordSet, 2, (u8)date, 2, 0, TRUE);
@@ -1901,19 +1905,19 @@ MysteryAlbum *MysteryAlbum_CreateReceived(MysteryGift *gift, MysteryCardRes *res
         GFL_StringBufFree(fmt);
     }
     if (MysteryCard_GetKind(&album->card) == MYSTERY_GIFT_KIND_POKEMON) {
-        MysteryGiftPokemon *poke = (MysteryGiftPokemon *)album->gift;
-        u16 palFile;
+        MysteryGiftPokemon *pokemon = (MysteryGiftPokemon *)album->gift;
+        u16 paletteFile;
         PartyPkm *pkm = Mystery_CreateGiftPokemon(album->gift, HEAPID_TAIL(heapId), album->gameData);
         ArcTool *arc = MakePokemonGraphicArcHandle(HEAPID_TAIL(heapId));
 
-        album->species = poke->species;
-        album->form = poke->form;
-        album->isEgg = poke->isEgg;
-        palFile = GetPokemonPaletteDataNumber(
+        album->species = pokemon->species;
+        album->form = pokemon->form;
+        album->isEgg = pokemon->isEgg;
+        paletteFile = GetPokemonPaletteDataNumber(
             GetPokemonGraphicsARCID(), PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL),
             PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL), PokemonParty_GetParam(pkm, PKM_PARAM_SEX, NULL),
             PokemonParty_IsRare(pkm), 0, PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL));
-        album->paletteBuf = GFL_G2DIOReadNCLRArc(arc, palFile, &album->pal, album->heapId);
+        album->paletteBuf = GFL_G2DIOReadNCLRArc(arc, paletteFile, &album->palette, album->heapId);
         album->charBuf = LoadSingleCellSpindaGraphicsByBoxData(&album->chars, PokemonParty_ToBoxPkm(pkm),
                                                                POKEMON_GRAPHIC_DIRECTION_FRONT, album->heapId);
         GFL_HeapFree(pkm);
@@ -1960,7 +1964,7 @@ void MysteryAlbum_Main(MysteryAlbum *album) {
     case ALBUM_OPEN_STATE_IDLE:
         break;
     case ALBUM_OPEN_STATE_FRONT_PRIORITY:
-        CellActor_SetBgPriority(res->poke, (u8)res->textBgPriority);
+        CellActor_SetBgPriority(res->pokemon, (u8)res->textBgPriority);
         album->state = ALBUM_OPEN_STATE_FADE_IN;
         break;
     case ALBUM_OPEN_STATE_FADE_IN:
@@ -1979,8 +1983,8 @@ void MysteryAlbum_Main(MysteryAlbum *album) {
         if (!album->isEgg) {
             album->voice = PokemonVoice_Play(album->species, album->form, 64, 0, 0, 0, 0, NULL);
         }
-        CellActor_GetSurfacePosition(res->poke, &actorPosition, res->vramType);
-        MysteryAlbumShake_Init(&album->shake, CellActor_GetRotation(res->poke), actorPosition.x, actorPosition.y);
+        CellActor_GetSurfacePosition(res->pokemon, &actorPosition, res->vramType);
+        MysteryAlbumShake_Init(&album->shake, CellActor_GetRotation(res->pokemon), actorPosition.x, actorPosition.y);
         album->state = ALBUM_OPEN_STATE_WAIT_SHAKE;
         break;
     case ALBUM_OPEN_STATE_WAIT_SHAKE:
@@ -1989,7 +1993,7 @@ void MysteryAlbum_Main(MysteryAlbum *album) {
         done &= MysteryAlbumShake_Update(&album->shake, &rotation, &shakePosition);
         pos.x = shakePosition.x;
         pos.y = shakePosition.y;
-        CellActor_SetSurfacePosition(res->poke, &pos, res->vramType);
+        CellActor_SetSurfacePosition(res->pokemon, &pos, res->vramType);
         if (!album->isEgg) {
             if (PokemonVoice_IsPlaying(album->voice)) {
                 voiceDone = FALSE;
@@ -2013,7 +2017,7 @@ void MysteryAlbum_Main(MysteryAlbum *album) {
         album->state = ALBUM_OPEN_STATE_RESTORE_PRIORITY;
         break;
     case ALBUM_OPEN_STATE_RESTORE_PRIORITY:
-        CellActor_SetBgPriority(res->poke, (u8)res->bgPriority);
+        CellActor_SetBgPriority(res->pokemon, (u8)res->bgPriority);
         album->state = ALBUM_OPEN_STATE_IDLE;
         break;
     }
@@ -2076,21 +2080,21 @@ static void MysteryCardResource_LoadBgPalette(const MysteryCardResourceSetup *se
 static void MysteryAlbum_LoadIcon(MysteryAlbum *album, MysteryCardRes *res, HeapID heapId) {
     ArcTool *arc = MysteryCard_OpenIconArc(&album->card, heapId);
     void *buf;
-    NNSG2dPaletteData *pal;
+    NNSG2dPaletteData *palette;
     NNSG2dCharacterData *chars;
     CellActorPosition pos;
     u16 *pltt;
     u32 dst;
     int i;
 
-    buf = GFL_G2DIOReadNCLRArc(arc, MysteryCard_GetIconPaletteFile(&album->card), &pal, album->heapId);
+    buf = GFL_G2DIOReadNCLRArc(arc, MysteryCard_GetIconPaletteFile(&album->card), &palette, album->heapId);
     dst = res->setup.iconPalette * 32;
     if (res->vramType == 0) {
         dst += HW_OBJ_PLTT;
     } else {
         dst += HW_DB_OBJ_PLTT;
     }
-    MI_CpuCopy8(pal->pRawData, (void *)dst, 0x60);
+    MI_CpuCopy8(palette->pRawData, (void *)dst, 0x60);
     GFL_HeapFree(buf);
     buf = GFL_G2DIOReadOBJNCGRArc(arc, MysteryCard_GetIconCharFile(&album->card), FALSE, &chars, album->heapId);
     CellActorSystem_WriteCharData(res->chars, chars->pRawData, 0x200, 0, res->vramType);
@@ -2109,15 +2113,15 @@ static void MysteryAlbum_LoadIcon(MysteryAlbum *album, MysteryCardRes *res, Heap
         // BUG: this passes the palette's colors where the palette data goes, so it uploads 32 bytes from wherever its
         // seventh and eighth colors point, read as the data's pointer. The colors written to the palette below hide it
 #ifdef BUGFIX
-        CellActorSystem_ReplacePlttData(res->pokemonPalette, album->pal, 1);
+        CellActorSystem_ReplacePlttData(res->pokemonPalette, album->palette, 1);
 #else
-        CellActorSystem_ReplacePlttData(res->pokemonPalette, album->pal->pRawData, 1);
+        CellActorSystem_ReplacePlttData(res->pokemonPalette, album->palette->pRawData, 1);
 #endif
-        MI_CpuCopy8(album->pal->pRawData, res->fade.to, sizeof(res->fade.to));
+        MI_CpuCopy8(album->palette->pRawData, res->fade.to, sizeof(res->fade.to));
         MIi_CpuClear16(0, res->fade.from, sizeof(res->fade.from));
         CellActorSystem_WriteCharData(res->pokemonChars, album->chars->pRawData, 0x1200, 0, res->vramType);
-        CellActor_SetRotation(res->poke, 0);
-        CellActor_SetVisible(res->poke, TRUE);
+        CellActor_SetRotation(res->pokemon, 0);
+        CellActor_SetVisible(res->pokemon, TRUE);
         if (res->setup.bg < 4) {
             pltt = (u16 *)(CellActorSystem_GetPlttVramAddr(res->pokemonPalette, res->vramType) + HW_OBJ_PLTT);
         } else {
@@ -2133,7 +2137,7 @@ static void MysteryAlbum_LoadIcon(MysteryAlbum *album, MysteryCardRes *res, Heap
                                (1 << (u8)(res->setup.bg - 4)) | (1 << (u8)(res->setup.textBg - 4)), 2, 12);
         }
     } else {
-        CellActor_SetVisible(res->poke, FALSE);
+        CellActor_SetVisible(res->pokemon, FALSE);
     }
 }
 
@@ -2152,7 +2156,7 @@ static void MysteryAlbum_Close(MysteryAlbum *album) {
     if (MysteryCard_GetKind(&album->card) == MYSTERY_GIFT_KIND_POKEMON) {
         album->state = ALBUM_OPEN_STATE_IDLE;
         album->frame = 0;
-        CellActor_SetBgPriority(album->res->poke, (u8)album->res->bgPriority);
+        CellActor_SetBgPriority(album->res->pokemon, (u8)album->res->bgPriority);
         if (album->res->isMain) {
             pltt = (u16 *)(CellActorSystem_GetPlttVramAddr(album->res->pokemonPalette, album->res->vramType) +
                            HW_OBJ_PLTT);
@@ -2214,8 +2218,8 @@ static void MysteryCardResource_Clear(MysteryCardRes *res) {
     CellActor_SetVisible(res->icon, FALSE);
     pos.x = 184;
     pos.y = 112;
-    CellActor_SetSurfacePosition(res->poke, &pos, res->vramType);
-    CellActor_SetVisible(res->poke, FALSE);
+    CellActor_SetSurfacePosition(res->pokemon, &pos, res->vramType);
+    CellActor_SetVisible(res->pokemon, FALSE);
     GFL_BGSystemSetBGEnabled(6, FALSE);
 }
 

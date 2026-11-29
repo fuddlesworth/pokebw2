@@ -4847,7 +4847,7 @@ sDoubleTrainerSteps kind:data(any) addr:0x021da9a8
 sTripleCommSteps kind:data(any) addr:0x021da9b4
 sSingleCommSteps kind:data(any) addr:0x021da9cc
 sDoubleCommSteps kind:data(any) addr:0x021da9e4
-sMsgBGSetup kind:data(any) addr:0x021da9fc
+sMessageBGSetup kind:data(any) addr:0x021da9fc
 sAbilityBG2Setup kind:data(any) addr:0x021daa1c
 sAbilityBG3Setup kind:data(any) addr:0x021daa3c
 sMessageFiles kind:data(any) addr:0x021daa5c

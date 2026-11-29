@@ -62,9 +62,9 @@ typedef struct {
     FieldMsgBG *messageBGSystem;
     MoneyWin *listWindow;
     MMSys *actorSystem;
-    FieldMsgWin *msgWindow;
+    FieldMsgWin *messageWindow;
     u32 unk24;
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     PassPowerData *passPowerData;
     StrBuf *stringBuffer;
@@ -149,7 +149,7 @@ static void PassPowerList_Init(PassPowerListWork *work, GameSystem *gsys, Field 
     work->messageBGSystem = Field_GetMessageBGSystem(work->field);
     work->actorSystem = Field_GetActorSystem(work->field);
     work->passPowerData = PassPowerData_Create(work->heapId);
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10435, work->heapId);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10435, work->heapId);
     work->wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
     work->stringBuffer = GFL_StringBufCreate(129, work->heapId);
     work->formatted = GFL_StringBufCreate(129, work->heapId);
@@ -160,7 +160,7 @@ static void PassPowerList_Exit(PassPowerListWork *work) {
     GFL_StringBufFree(work->formatted);
     GFL_StringBufFree(work->stringBuffer);
     GFL_WordSetSystemFree(work->wordSet);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     PassPowerData_Free(work->passPowerData);
     EnableAllActorsMovement(work->actorSystem);
 }
@@ -211,18 +211,19 @@ static GameEventReturnCode EventPassPowerList_Callback(GameEvent *event, u32 *st
 
     switch (*state) {
     case LIST_STEP_OPEN_MESSAGE:
-        work->msgWindow = MessageBGPrinter_CreateInfoSystemWindow(work->messageBGSystem, work->msgData, 19);
-        MessageBGPrinter_InfoSystemWindowPrintMessage(work->msgWindow, 0, 0, 3);
+        work->messageWindow = MessageBGPrinter_CreateInfoSystemWindow(work->messageBGSystem, work->messageData, 19);
+        MessageBGPrinter_InfoSystemWindowPrintMessage(work->messageWindow, 0, 0, 3);
         (*state)++;
         break;
     case LIST_STEP_WAIT_MESSAGE:
-        if (MessageBGPrinter_InfoSystemWindowMain(work->msgWindow)) {
-            MessageBGPrinter_DeleteInfoSystemWindow(work->msgWindow);
+        if (MessageBGPrinter_InfoSystemWindowMain(work->messageWindow)) {
+            MessageBGPrinter_DeleteInfoSystemWindow(work->messageWindow);
             (*state)++;
         }
         break;
     case LIST_STEP_SHOW_LIST:
-        work->listWindow = MessageBGPrinter_CreateInfoMessageWindow(work->messageBGSystem, work->msgData, 4, 1, 24, 22);
+        work->listWindow =
+            MessageBGPrinter_CreateInfoMessageWindow(work->messageBGSystem, work->messageData, 4, 1, 24, 22);
         MessageBGPrinter_ClearInfoMessageWindow(work->listWindow);
         PassPowerList_Print(work);
         (*state)++;
@@ -263,9 +264,9 @@ static void PassPowerList_Print(PassPowerListWork *work) {
 
     // The High Link save is fetched and not used
     getHighLinkBlockAddress(GameData_GetSaveControl(work->gameData));
-    GFL_MessageDataLoadStringBuffer(work->msgData, Global10435_Text_ActivePassPower, work->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(work->messageData, Global10435_Text_ActivePassPower, work->stringBuffer);
     MessageBGPrinter_InfoMessageWindowPrintString(work->listWindow, 0, 0, work->stringBuffer);
-    GFL_MessageDataLoadStringBuffer(work->msgData, Global10435_Text_Empty_3, work->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(work->messageData, Global10435_Text_Empty_3, work->stringBuffer);
 
     for (effect = 0, count = 0; effect < PASS_POWER_EFFECT_COUNT; effect++) {
         order[effect] = effect;

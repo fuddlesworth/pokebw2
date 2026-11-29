@@ -21,7 +21,7 @@ void WorldTournamentDownloadUtil_FreeTaskMenu(TDownloadWork *work);
 int WorldTournamentDownloadUtil_UpdateTaskMenu(TDownloadWork *work);
 BOOL WorldTournamentDownloadUtil_UpdateMessage(TDownloadWork *work);
 void WorldTournamentDownloadUtil_ClearMessage(TDownloadWork *work, BOOL clear);
-void WorldTournamentDownloadUtil_PrintMessage(TDownloadWork *work, int window, u32 msgId, BOOL stream);
+void WorldTournamentDownloadUtil_PrintMessage(TDownloadWork *work, int window, u32 messageId, BOOL stream);
 void WorldTournamentDownloadUtil_PressButton(TDownloadWork *work, int button, int state);
 void WorldTournamentDownloadUtil_ScrollBG(TDownloadWork *work);
 void WorldTournamentDownloadUtil_PrintSlotInfo(TDownloadWork *work, int type, int index);

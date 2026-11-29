@@ -64,10 +64,10 @@ typedef struct {
     BrBallEffect *ballEffect[2];
     u32 padding14;
     BrMsgWin *text;
-    BrBtn *btn[BUTTON_MAX];
+    BrBtn *button[BUTTON_MAX];
     u32 padding24;
     BrMsgWin *title[BATTLE_RECORDER_RECORD_TITLE_MAX];
-    BrMsgWin *msgWin[MSGWIN_MAX];
+    BrMsgWin *messageWindow[MSGWIN_MAX];
     BrProfile *profileWindow;
     u32 iconPlt;
     u32 iconCell;
@@ -337,8 +337,8 @@ static BOOL BattleRecorderRecord_ProcMain(GameProc *proc, u32 *state, void *para
         }
     }
     for (i = 0; i < MSGWIN_MAX; i++) {
-        if (p_work->msgWin[i] != NULL) {
-            BattleRecorderMessageWindow_Main(p_work->msgWin[i]);
+        if (p_work->messageWindow[i] != NULL) {
+            BattleRecorderMessageWindow_Main(p_work->messageWindow[i]);
         }
     }
     if (p_work->profileWindow != NULL) {
@@ -436,7 +436,7 @@ static void BattleRecorderRecord_SequenceMain(BrSeq *p_seqwk, u32 *p_sequence, v
             p_work->isProfile ^= 1;
             BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderRecord_SequenceChangePage);
         }
-        if (BattleRecorderButton_GetTrg(p_work->btn[BUTTON_RETURN], x, y)) {
+        if (BattleRecorderButton_GetTrg(p_work->button[BUTTON_RETURN], x, y)) {
             BattleRecorderPoint pos;
 
             pos.x = x;
@@ -447,7 +447,7 @@ static void BattleRecorderRecord_SequenceMain(BrSeq *p_seqwk, u32 *p_sequence, v
             BattleRecorderProcSystem_Pop(p_work->p_param->procSystem);
             BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderRecord_SequenceFadeOut);
         }
-        if (p_work->btn[BUTTON_SAVE] != NULL && BattleRecorderButton_GetTrg(p_work->btn[BUTTON_SAVE], x, y)) {
+        if (p_work->button[BUTTON_SAVE] != NULL && BattleRecorderButton_GetTrg(p_work->button[BUTTON_SAVE], x, y)) {
             BattleRecorderPoint pos;
 
             pos.x = x;
@@ -1044,7 +1044,7 @@ static void BattleRecorderRecord_CreateInfo(BattleRecorderRecordWork *p_work, Ba
     for (i = 0; i < MSGWIN_MAX; i++) {
         const BattleRecorderRecordMessageWinData *data = &sBattleRecorderRecordInfoWins[i];
 
-        p_work->msgWin[i] =
+        p_work->messageWindow[i] =
             BattleRecorderMessageWindow_Init(1, data->x, data->y, data->w, data->h, 14, p_work->que, p_work->heapId);
         switch (i) {
         case MSGWIN_NAME: {
@@ -1058,7 +1058,8 @@ static void BattleRecorderRecord_CreateInfo(BattleRecorderRecordWork *p_work, Ba
             GFL_WordSetFormatStringBuffer(wordSet, str, src);
             GFL_StringBufFree(name);
             GFL_StringBufFree(src);
-            BattleRecorderMessageWindow_SetPosition(p_work->msgWin[i], 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+            BattleRecorderMessageWindow_SetPosition(p_work->messageWindow[i], 0, 1,
+                                                    BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
             isPrint = TRUE;
             break;
         }
@@ -1066,7 +1067,8 @@ static void BattleRecorderRecord_CreateInfo(BattleRecorderRecordWork *p_work, Ba
             u32 mode = BattleRecord_GetHeaderValue(p_work->header, BATTLE_RECORD_HEADER_MODE, 0);
 
             str = GFL_MessageDataLoadStringBufferNew(msg, mode + data->messageID);
-            BattleRecorderMessageWindow_SetPosition(p_work->msgWin[i], 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+            BattleRecorderMessageWindow_SetPosition(p_work->messageWindow[i], 0, 1,
+                                                    BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
             isPrint = TRUE;
             break;
         }
@@ -1098,7 +1100,8 @@ static void BattleRecorderRecord_CreateInfo(BattleRecorderRecordWork *p_work, Ba
             WordSetNumber(wordSet, 1, middle, 5, 2, TRUE);
             WordSetNumber(wordSet, 0, high, 2, 2, TRUE);
             GFL_WordSetFormatStringBuffer(wordSet, str, src);
-            BattleRecorderMessageWindow_SetPosition(p_work->msgWin[i], 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+            BattleRecorderMessageWindow_SetPosition(p_work->messageWindow[i], 0, 1,
+                                                    BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
             GFL_StringBufFree(src);
             isPrint = TRUE;
             break;
@@ -1113,7 +1116,7 @@ static void BattleRecorderRecord_CreateInfo(BattleRecorderRecordWork *p_work, Ba
                 WordSetNumber(wordSet, 0, counter, 4, 0, TRUE);
                 GFL_WordSetFormatStringBuffer(wordSet, str, src);
                 GFL_StringBufFree(src);
-                BattleRecorderMessageWindow_SetPosition(p_work->msgWin[i], 0, 1,
+                BattleRecorderMessageWindow_SetPosition(p_work->messageWindow[i], 0, 1,
                                                         BATTLE_RECORDER_MSGWIN_POSITION_WH_CENTER);
                 isPrint = TRUE;
             } else {
@@ -1123,7 +1126,7 @@ static void BattleRecorderRecord_CreateInfo(BattleRecorderRecordWork *p_work, Ba
         case MSGWIN_COUNTER_UNIT:
             if (BattleRecorderRecord_IsCounterMode(p_work->header)) {
                 str = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
-                BattleRecorderMessageWindow_SetPosition(p_work->msgWin[i], 0, 1,
+                BattleRecorderMessageWindow_SetPosition(p_work->messageWindow[i], 0, 1,
                                                         BATTLE_RECORDER_MSGWIN_POSITION_WH_CENTER);
                 isPrint = TRUE;
             } else {
@@ -1132,7 +1135,8 @@ static void BattleRecorderRecord_CreateInfo(BattleRecorderRecordWork *p_work, Ba
             break;
         }
         if (isPrint) {
-            BattleRecorderMessageWindow_PrintBuf(p_work->msgWin[i], str, font, BATTLE_RECORDER_RECORD_PRINT_COLOR);
+            BattleRecorderMessageWindow_PrintBuf(p_work->messageWindow[i], str, font,
+                                                 BATTLE_RECORDER_RECORD_PRINT_COLOR);
             GFL_StringBufFree(str);
         }
     }
@@ -1272,9 +1276,9 @@ static void BattleRecorderRecord_DeleteInfo(BattleRecorderRecordWork *p_work, Ba
             p_work->iconCell = -1;
         }
         for (i = 0; i < MSGWIN_MAX; i++) {
-            if (p_work->msgWin[i] != NULL) {
-                BattleRecorderMessageWindow_Exit(p_work->msgWin[i]);
-                p_work->msgWin[i] = NULL;
+            if (p_work->messageWindow[i] != NULL) {
+                BattleRecorderMessageWindow_Exit(p_work->messageWindow[i]);
+                p_work->messageWindow[i] = NULL;
             }
         }
         BattleRecorderResource_UnloadBG(p_param->res, BATTLE_RECORDER_RESOURCE_BG_RECORD_INFO);
@@ -1309,12 +1313,12 @@ static void BattleRecorderRecord_CreateButtons(BattleRecorderRecordWork *p_work,
         setup.sequence = 0;
         setup.priority = 1;
         BattleRecorderResource_GetObjData(p_param->res, BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S, &obj);
-        p_work->btn[BUTTON_RETURN] = BattleRecorderButton_InitEx(&setup, 4, 96, CELL_ACTOR_SURFACE_SUB, p_param->unit,
-                                                                 p_work->bmpoam, font, msg, &obj, p_work->heapId);
+        p_work->button[BUTTON_RETURN] = BattleRecorderButton_InitEx(
+            &setup, 4, 96, CELL_ACTOR_SURFACE_SUB, p_param->unit, p_work->bmpoam, font, msg, &obj, p_work->heapId);
         setup.x = 136;
         setup.sequence = 3;
-        p_work->btn[BUTTON_SAVE] = BattleRecorderButton_InitEx(&setup, 0x54, 96, CELL_ACTOR_SURFACE_SUB, p_param->unit,
-                                                               p_work->bmpoam, font, msg, &obj, p_work->heapId);
+        p_work->button[BUTTON_SAVE] = BattleRecorderButton_InitEx(
+            &setup, 0x54, 96, CELL_ACTOR_SURFACE_SUB, p_param->unit, p_work->bmpoam, font, msg, &obj, p_work->heapId);
     } else {
         CellActorSetup setup;
         BattleRecorderResourceObjData obj;
@@ -1325,8 +1329,8 @@ static void BattleRecorderRecord_CreateButtons(BattleRecorderRecordWork *p_work,
         setup.sequence = 0;
         setup.priority = 1;
         BattleRecorderResource_GetObjData(p_param->res, BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S, &obj);
-        p_work->btn[BUTTON_RETURN] = BattleRecorderButton_InitEx(&setup, 4, 96, CELL_ACTOR_SURFACE_SUB, p_param->unit,
-                                                                 p_work->bmpoam, font, msg, &obj, p_work->heapId);
+        p_work->button[BUTTON_RETURN] = BattleRecorderButton_InitEx(
+            &setup, 4, 96, CELL_ACTOR_SURFACE_SUB, p_param->unit, p_work->bmpoam, font, msg, &obj, p_work->heapId);
     }
 
     p_work->title[0] = BattleRecorderMessageWindow_Init(4, 8, 3, 16, 2, 14, p_work->que, p_work->heapId);
@@ -1347,9 +1351,9 @@ static void BattleRecorderRecord_DeleteButtons(BattleRecorderRecordWork *p_work,
             p_work->title[0] = NULL;
         }
         for (i = 0; i < BUTTON_MAX; i++) {
-            if (p_work->btn[i] != NULL) {
-                BattleRecorderButton_Exit(p_work->btn[i]);
-                p_work->btn[i] = NULL;
+            if (p_work->button[i] != NULL) {
+                BattleRecorderButton_Exit(p_work->button[i]);
+                p_work->button[i] = NULL;
             }
         }
         GFL_BGSystemLoadScript(4);

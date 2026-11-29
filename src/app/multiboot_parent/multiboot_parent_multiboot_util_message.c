@@ -54,7 +54,7 @@ struct MBUtilMsg {
     BmpWin *subWindow;
     Font *font;
     PrintStream *stream;
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *stringBuffer;
     WordSet *wordSet;
     AppPrintSystemCommon printCommon;
@@ -86,7 +86,7 @@ MBUtilMsg *MBUtilMsg_Create(HeapID heapId, u8 messageBg, u8 menuBg, u32 fileId, 
     msg->useKeys = keyCursorUseKeys;
     msg->window = NULL;
     msg->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, msg->heapId);
-    msg->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, fileId, msg->heapId);
+    msg->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, fileId, msg->heapId);
     LoadSystemMessageBox(messageBg, 1, 13, 0, msg->heapId);
     if (messageBg < 4) {
         GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1c0, 0x20, msg->heapId);
@@ -152,7 +152,7 @@ void MBUtilMsg_Delete(MBUtilMsg *msg) {
     if (msg->wordSet != NULL) {
         MBUtilMsg_FreeWordSet(msg);
     }
-    GFL_MessageDataFree(msg->msgData);
+    GFL_MessageDataFree(msg->messageData);
     if (msg->window != NULL) {
         BmpWindow_Free(msg->window);
     }
@@ -235,7 +235,7 @@ void MBUtilMsg_SetWindow(MBUtilMsg *msg, u32 type) {
     GFL_BGSystemLoadScript(msg->messageBg);
 }
 
-void MBUtilMsg_Print(MBUtilMsg *msg, u32 msgId, s32 wait) {
+void MBUtilMsg_Print(MBUtilMsg *msg, u32 messageId, s32 wait) {
     if (msg->stream != NULL) {
         PrintStream_Delete(msg->stream);
         msg->stream = NULL;
@@ -251,7 +251,7 @@ void MBUtilMsg_Print(MBUtilMsg *msg, u32 msgId, s32 wait) {
         msg->stringBuffer = NULL;
     }
     GFL_BitmapFill(BmpWindow_GetBitmap(msg->window), 15);
-    msg->stringBuffer = GFL_MessageDataLoadStringBufferNew(msg->msgData, msgId);
+    msg->stringBuffer = GFL_MessageDataLoadStringBufferNew(msg->messageData, messageId);
     if (msg->wordSet != NULL) {
         StrBuf *stringBuffer = GFL_StringBufCreate(379, msg->heapId);
 
@@ -273,7 +273,7 @@ void MBUtilMsg_Print(MBUtilMsg *msg, u32 msgId, s32 wait) {
     }
 }
 
-void MBUtilMsg_PrintAtOnce(MBUtilMsg *msg, u32 msgId) {
+void MBUtilMsg_PrintAtOnce(MBUtilMsg *msg, u32 messageId) {
     if (msg->stream != NULL) {
         PrintStream_Delete(msg->stream);
         msg->stream = NULL;
@@ -287,7 +287,7 @@ void MBUtilMsg_PrintAtOnce(MBUtilMsg *msg, u32 msgId) {
         msg->stringBuffer = NULL;
     }
     GFL_BitmapFill(BmpWindow_GetBitmap(msg->window), 15);
-    msg->stringBuffer = GFL_MessageDataLoadStringBufferNew(msg->msgData, msgId);
+    msg->stringBuffer = GFL_MessageDataLoadStringBufferNew(msg->messageData, messageId);
     if (msg->wordSet != NULL) {
         StrBuf *stringBuffer = GFL_StringBufCreate(379, msg->heapId);
 
@@ -344,8 +344,8 @@ void MBUtilMsg_CreateYesNoMenu(MBUtilMsg *msg, u32 pos) {
     AppTaskMenuItem items[2];
     AppTaskMenuInit init;
 
-    items[0].str = GFL_MessageDataLoadStringBufferNew(msg->msgData, 0x12);
-    items[1].str = GFL_MessageDataLoadStringBufferNew(msg->msgData, 0x13);
+    items[0].str = GFL_MessageDataLoadStringBufferNew(msg->messageData, 0x12);
+    items[1].str = GFL_MessageDataLoadStringBufferNew(msg->messageData, 0x13);
     items[0].color = 0x39e3;
     items[1].color = 0x39e3;
     items[0].type = 0;
@@ -415,7 +415,8 @@ int MBUtilMsg_UpdateConfirm(MBUtilMsg *msg) {
 }
 
 void MBUtilMsg_PrintNoWireless(MBUtilMsg *msg, s32 wait) {
-    MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520, msg->heapId);
+    MsgData *messageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520, msg->heapId);
 
     if (msg->stream != NULL) {
         PrintStream_Delete(msg->stream);
@@ -428,11 +429,12 @@ void MBUtilMsg_PrintNoWireless(MBUtilMsg *msg, s32 wait) {
         msg->stringBuffer = NULL;
     }
     GFL_BitmapFill(BmpWindow_GetBitmap(msg->window), 15);
-    msg->stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, Global10520_Text_WirelessCommunicationsTurnedOff);
+    msg->stringBuffer =
+        GFL_MessageDataLoadStringBufferNew(messageData, Global10520_Text_WirelessCommunicationsTurnedOff);
     msg->stream =
         PrintStream_Create(msg->window, 0, 0, msg->stringBuffer, msg->font, wait, msg->tcbManager, 2, msg->heapId, 15);
     BmpWindow_DrawFrame(msg->window, TRUE, 1, 13);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     if (msg->useKeys == TRUE) {
         AppPrintSystemCommon_Init(&msg->printCommon, APP_PRINT_SYSTEM_COMMON_KEYS | APP_PRINT_SYSTEM_COMMON_TOUCH);
     } else {
@@ -441,7 +443,7 @@ void MBUtilMsg_PrintNoWireless(MBUtilMsg *msg, s32 wait) {
 }
 
 MsgData *MBUtilMsg_GetMsgData(MBUtilMsg *msg) {
-    return msg->msgData;
+    return msg->messageData;
 }
 
 WordSet *MBUtilMsg_GetWordSet(MBUtilMsg *msg) {

@@ -305,7 +305,7 @@ static void BeaconDetail_InitSystems(BeaconDetailWork *work) {
     work->printQueue = PrintQueue_Create(0x800, work->heapId);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
     work->wordSet = GFL_WordSetSystemCreate(8, 64, work->heapId);
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BEACON_DETAIL, work->heapId);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BEACON_DETAIL, work->heapId);
     work->countryMessageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_COUNTRY_NAMES, work->heapId);
     work->formatBuf = GFL_StringBufCreate(145, work->heapId);
@@ -318,7 +318,7 @@ static void BeaconDetail_FreeSystems(BeaconDetailWork *work) {
     GFL_StringBufFree(work->textBuf);
     GFL_StringBufFree(work->formatBuf);
     GFL_MessageDataFree(work->countryMessageData);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_WordSetSystemFree(work->wordSet);
     GFL_FontFree(work->font);
     PrintQueue_Clear(work->printQueue);

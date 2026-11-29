@@ -92,7 +92,7 @@ static int Enter_LogoutCallback(void *messageWork, void *data);
 static int Enter_End(WorldTradeWork *work);
 static int Enter_ServerErrorPrint(WorldTradeWork *work, WifiLoginMessage *messageWork);
 static int Enter_ServerErrorWait(WorldTradeWork *work, WifiLoginMessage *messageWork);
-static void Enter_MessagePrintCore(WorldTradeWork *work, MsgData *messageManager, int messageNumber, int wait, u16 dat,
+static void Enter_MessagePrintCore(WorldTradeWork *work, MsgData *messageManager, int messageNumber, int wait, u16 data,
                                    int stream);
 static int Enter_PrintCommonFunction(BmpWin *win, StrBuf *str, int x, int flag, u16 color, int font,
                                      WorldTradePrint *print);
@@ -576,27 +576,27 @@ static int Enter_ServerErrorWait(WorldTradeWork *work, WifiLoginMessage *message
     return FALSE;
 }
 
-void Enter_MessagePrint(WorldTradeWork *work, MsgData *messageManager, int messageNumber, int wait, u16 dat) {
-    Enter_MessagePrintCore(work, messageManager, messageNumber, wait, dat, TRUE);
+void Enter_MessagePrint(WorldTradeWork *work, MsgData *messageManager, int messageNumber, int wait, u16 data) {
+    Enter_MessagePrintCore(work, messageManager, messageNumber, wait, data, TRUE);
 }
 
-void Enter_MessagePrintNoStream(WorldTradeWork *work, MsgData *messageManager, int messageNumber, int wait, u16 dat) {
-    Enter_MessagePrintCore(work, messageManager, messageNumber, wait, dat, FALSE);
+void Enter_MessagePrintNoStream(WorldTradeWork *work, MsgData *messageManager, int messageNumber, int wait, u16 data) {
+    Enter_MessagePrintCore(work, messageManager, messageNumber, wait, data, FALSE);
 }
 
-static void Enter_MessagePrintCore(WorldTradeWork *work, MsgData *messageManager, int messageNumber, int wait, u16 dat,
+static void Enter_MessagePrintCore(WorldTradeWork *work, MsgData *messageManager, int messageNumber, int wait, u16 data,
                                    int stream) {
     StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageManager, messageNumber);
 
     GFL_WordSetFormatStringBuffer(work->wordSet, work->talkString, str);
     GFL_StringBufFree(str);
-    GFL_BitmapFill(BmpWindow_GetBitmap(work->msgWin), 15);
-    BmpWindow_FlushChar(work->msgWin);
-    BmpWindow_DrawFrame(work->msgWin, 0, 1, 14);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 15);
+    BmpWindow_FlushChar(work->messageWindow);
+    BmpWindow_DrawFrame(work->messageWindow, 0, 1, 14);
     if (stream) {
-        WorldTrade_StreamPrint(work->msgWin, 0, work->talkString, 0, 0, &work->print);
+        WorldTrade_StreamPrint(work->messageWindow, 0, work->talkString, 0, 0, &work->print);
     } else {
-        WorldTrade_Print(work->msgWin, 0, work->talkString, 0, 0, &work->print);
+        WorldTrade_Print(work->messageWindow, 0, work->talkString, 0, 0, &work->print);
     }
     work->wait = 0;
 }

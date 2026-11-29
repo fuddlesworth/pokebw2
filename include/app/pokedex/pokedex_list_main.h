@@ -86,7 +86,7 @@ typedef struct {
     int fadeNextSequence;
     PrintWindow windows[POKEDEX_LIST_WIN_COUNT];
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     StrBuf *stringBuffer;
     PrintQueue *printQueue;
@@ -95,7 +95,7 @@ typedef struct {
     CellActorUnit *actorUnit;
     CellActor *actors[POKEDEX_LIST_OBJ_COUNT];
     u32 charResource[POKEDEX_LIST_CHAR_RESOURCE_COUNT];
-    u32 paletteRes[POKEDEX_LIST_PALETTE_RESOURCE_COUNT];
+    u32 paletteResource[POKEDEX_LIST_PALETTE_RESOURCE_COUNT];
     u32 cellResource[POKEDEX_LIST_CELL_RESOURCE_COUNT];
     // Which of the two pictures the next species loads into
     u16 monIndex : 1;

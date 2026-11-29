@@ -62,7 +62,7 @@ struct PMSIVEdit {
     CellActor *cursor[2];
     // The actors that show number words, for each word place on each screen
     CellActor *numberActor[2][2];
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *str;
     BmpCursor *bmpCursor;
     CellActorPosition wordPosition[2];
@@ -114,8 +114,8 @@ PMSIVEdit *EasyChatInputViewEdit_Create(PMSInputView *vwk, const PMSInputWork *m
     work->cursor[1] = NULL;
     work->hblankTask = NULL;
     work->str = GFL_StringBufCreate(128, HEAPID_EASY_CHAT_INPUT);
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, EASY_CHAT_INPUT_VIEW_EDIT_MESSAGE_FILE,
-                                              HEAPID_EASY_CHAT_INPUT);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, EASY_CHAT_INPUT_VIEW_EDIT_MESSAGE_FILE,
+                                                  HEAPID_EASY_CHAT_INPUT);
     work->bmpCursor = BmpCursor_Create(HEAPID_EASY_CHAT_INPUT);
     work->frameY = 0;
     work->scrollY = 0;
@@ -143,8 +143,8 @@ void EasyChatInputViewEdit_Delete(PMSIVEdit *work) {
     if (work->cursor[1]) {
         CellActor_Delete(work->cursor[1]);
     }
-    if (work->msgData) {
-        GFL_MessageDataFree(work->msgData);
+    if (work->messageData) {
+        GFL_MessageDataFree(work->messageData);
     }
     if (work->str) {
         GFL_StringBufFree(work->str);

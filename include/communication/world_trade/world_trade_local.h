@@ -138,7 +138,7 @@ enum {
 
 // A window whose text worldtrade_adapter.c prints through the print queue
 typedef struct {
-    PrintWindow printWin;
+    PrintWindow printWindow;
     BOOL active;
 } WorldTradePrintEntry;
 
@@ -245,7 +245,7 @@ typedef struct WorldTradeNumberFont WorldTradeNumberFont;
 
 // What worldtrade_input.c's input draws with
 typedef struct {
-    BmpWin **menuWin;
+    BmpWin **menuWindow;
     BmpWin **backWindow;
     CellActor *cursorActor;
     CellActor *arrowActor[2];
@@ -350,12 +350,12 @@ struct WorldTradeWork {
     CellActor *promptDsActor;
     // How far the screens slide, between the search and partner screens
     int drawOffset;
-    BmpWin *msgWin;
+    BmpWin *messageWindow;
     u8 paddingD44[0x4];
     // The title of the screen, on the main screen's top
     BmpWin *titleWindow;
     BmpWin *subWindow;
-    BmpWin *menuWin[16];
+    BmpWin *menuWindow[16];
     BmpWin *infoWindow[16];
     BmpWin *talkWindow;
     // "Back"
@@ -457,14 +457,14 @@ void WorldTrade_SelectBoxInit(WorldTradeWork *work, u8 frame, int count, int y);
 int WorldTrade_SelectBoxMain(WorldTradeWork *work);
 void WorldTrade_SelectBoxEnd(WorldTradeWork *work);
 void WorldTrade_SetNextSequence(WorldTradeWork *work, int toSequence, int nextSequence);
-void WorldTrade_ActorPosition(CellActor *act, int x, int y);
+void WorldTrade_ActorPosition(CellActor *actor, int x, int y);
 void WorldTrade_SubProcessChange(WorldTradeWork *work, int subProcess, int mode);
 void WorldTrade_SubProcessUpdate(WorldTradeWork *work);
 int WorldTrade_GetTalkSpeed(WorldTradeWork *work);
 void WorldTrade_BoxPokemonNumberGetStart(WorldTradeWork *work);
 void WorldTrade_TimeIconAdd(WorldTradeWork *work);
 void WorldTrade_TimeIconDel(WorldTradeWork *work);
-void WorldTrade_CellActor_PositionChange(CellActor *act, int x, int y);
+void WorldTrade_CellActor_PositionChange(CellActor *actor, int x, int y);
 void WorldTrade_SetPassiveKeepBG2(BOOL main);
 void WorldTrade_ClearPassive(void);
 void WorldTrade_InitGraphics(WorldTradeWork *work);
@@ -515,15 +515,15 @@ u16 *WorldTrade_PokedexSortDataGet(int heapId, int idx, int *num);
 void WorldTrade_HeadwordRangeGet(int select, int *start, int *end);
 u8 *WorldTrade_SinnohPokedexDataGet(int heapId);
 void WorldTrade_PostPokemonBaseDataMake(Dpw_Tr_Data *dtd, WorldTradeWork *work);
-BmpMenuList *WorldTrade_PokemonNameListMake(WorldTradeWork *work, ListMenuOption **menulist, BmpWin *win,
+BmpMenuList *WorldTrade_PokemonNameListMake(WorldTradeWork *work, ListMenuOption **menuList, BmpWin *win,
                                             MsgData *messageManager, MsgData *monsNameManager,
                                             WorldTradeDepositWork *dw, PokeDexSave *dex);
-int WorldTrade_LevelListAdd(ListMenuOption **menulist, MsgData *messageManager, int tableSelect);
+int WorldTrade_LevelListAdd(ListMenuOption **menuList, MsgData *messageManager, int tableSelect);
 void WorldTrade_LevelMinMaxSet(Dpw_Tr_PokemonSearchData *dtps, int index, int tableSelect);
 int WorldTrade_LevelTermGet(int min, int max, int tableSelect);
 void WorldTrade_CountryCodeSet(WorldTradeWork *work, int countryCode);
 int WorldTrade_NationSortListNumberGet(int start, int *number);
-int WorldTrade_NationSortListMake(ListMenuOption **menulist, MsgData *countryNameManager, int start);
+int WorldTrade_NationSortListMake(ListMenuOption **menuList, MsgData *countryNameManager, int start);
 void WorldTrade_SelectListPositionInit(WorldTradeSelectListPosition *slp);
 void WorldTrade_SelectNameListBackup(WorldTradeSelectListPosition *slp, int head, int list, int pos);
 // The number of countries in the list
@@ -534,8 +534,8 @@ extern const u32 WorldTrade_SexStringTable[];
 int WorldTrade_Enter_Init(WorldTradeWork *work, int seq);
 int WorldTrade_Enter_Main(WorldTradeWork *work, int seq);
 int WorldTrade_Enter_End(WorldTradeWork *work, int seq);
-void Enter_MessagePrint(WorldTradeWork *work, MsgData *messageManager, int messageNumber, int wait, u16 dat);
-void Enter_MessagePrintNoStream(WorldTradeWork *work, MsgData *messageManager, int messageNumber, int wait, u16 dat);
+void Enter_MessagePrint(WorldTradeWork *work, MsgData *messageManager, int messageNumber, int wait, u16 data);
+void Enter_MessagePrintNoStream(WorldTradeWork *work, MsgData *messageManager, int messageNumber, int wait, u16 data);
 // Print a string at x, or centered for flag 1 or right-aligned for flag 2
 void WorldTrade_SystemPrint(BmpWin *win, StrBuf *str, int x, int y, int flag, u16 color, WorldTradePrint *print);
 void WorldTrade_TouchPrint(BmpWin *win, StrBuf *str, int x, int y, int flag, u16 color, WorldTradePrint *print);
@@ -619,7 +619,7 @@ void WorldTrade_CopyPartyPkm(PartyPkm *src, PartyPkm *dest);
 // Clears a window from the screen, now or at the next VBlank
 void WorldTrade_ClearWindow(BmpWin *win, int mode);
 // A message with the word set's words put in
-StrBuf *WorldTrade_ExpandMessage(WordSet *wordSet, MsgData *msgData, u32 messageNumber, HeapID heapId);
+StrBuf *WorldTrade_ExpandMessage(WordSet *wordSet, MsgData *messageData, u32 messageNumber, HeapID heapId);
 void WorldTrade_BoxPkmToPartyPkm(BoxPkm *pkm, PartyPkm *dest);
 BoxPkm *WorldTrade_GetBoxPkm(PartyPkm *pkm);
 // The width of a string in the print's font

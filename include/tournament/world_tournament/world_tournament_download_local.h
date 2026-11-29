@@ -203,7 +203,7 @@ struct TDownloadWork {
     WorldTournamentOv326Param2 *param;
     Font *font;
     PrintQueue *printQueue;
-    MsgData *msgData[2];
+    MsgData *messageData[2];
     PrintWindow windows[WORLD_TOURNAMENT_DOWNLOAD_WINDOW_COUNT];
     PrintStream *stream;
     TCBExManager *tcbEx;

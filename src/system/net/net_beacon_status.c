@@ -19,19 +19,19 @@
 
 BeaconStatus *BeaconStatus_Create(HeapID heapId, HeapID messageHeapId) {
     BeaconStatus *status = GFL_HeapAllocate(heapId, sizeof(BeaconStatus), TRUE, "beacon_status.c", 33);
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *greeting;
     u16 buf[BEACON_STATUS_GREETING_SIZE];
 
     status->greeting = GFL_StringBufCreate(BEACON_STATUS_GREETING_SIZE, heapId);
     status->givenName = GFL_StringBufCreate(0x10, heapId);
     status->givenPassPower = PASS_POWER_NONE;
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_GAME_BEACON, messageHeapId);
-    greeting = GFL_MessageDataLoadStringBufferNew(msgData, MESSAGE_GAME_BEACON_DEFAULT_GREETING);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_GAME_BEACON, messageHeapId);
+    greeting = GFL_MessageDataLoadStringBufferNew(messageData, MESSAGE_GAME_BEACON_DEFAULT_GREETING);
     GFL_StringBufStoreString(greeting, buf, BEACON_STATUS_GREETING_SIZE);
     GFL_StringBufLoadString(status->greeting, buf);
     GFL_StringBufFree(greeting);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     return status;
 }
 

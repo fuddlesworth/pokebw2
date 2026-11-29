@@ -169,7 +169,7 @@ static void ItemMenu_StateUseRepel(ItemMenuWork *work);
 static void ItemMenu_StateWaitMessage(ItemMenuWork *work);
 static void ItemMenu_StateUseLightStone(ItemMenuWork *work);
 static void ItemMenu_StateShowMessage(ItemMenuWork *work);
-static void ItemMenu_ShowItemMessage(ItemMenuWork *work, u32 msgId);
+static void ItemMenu_ShowItemMessage(ItemMenuWork *work, u32 messageId);
 static BOOL ItemMenu_UseInField(ItemMenuWork *work, u32 action, u32 result, BOOL consume);
 static BOOL ItemMenu_UseBicycle(ItemMenuWork *work);
 static BOOL ItemMenu_UseTownMap(ItemMenuWork *work);
@@ -698,14 +698,15 @@ static void ItemMenu_StateUseRepel(ItemMenuWork *work) {
             EncounterSave_SetRepelSteps(encounter, steps);
             EncounterSave_SetUsedRepelItemID(encounter, work->item);
             ItemMenu_SubItem(work, 1);
-            GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_Used, work->stringBuffer);
+            GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_Used, work->stringBuffer);
             copyVarForText(work->wordSet, 0, work->playerInfo);
             ItemMenu_SetItemName(work, 1, work->item);
             GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
             ItemMenuDisplay_ShowMessage(work, TRUE);
             GFL_SoundSEPlay(SEQ_SE_SYS_92);
         } else {
-            GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_SinceRepelsEffectsStill, work->stringBuffer);
+            GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_SinceRepelsEffectsStill,
+                                            work->stringBuffer);
             GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
             ItemMenuDisplay_ShowMessage(work, TRUE);
         }
@@ -730,7 +731,7 @@ static void ItemMenu_StateWaitMessage(ItemMenuWork *work) {
 
 static void ItemMenu_StateUseLightStone(ItemMenuWork *work) {
     if (work->item == ITEM_LIGHT_STONE || work->item == ITEM_DARK_STONE) {
-        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_JunipersWordsEchoedTheres, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_JunipersWordsEchoedTheres, work->stringBuffer);
         copyVarForText(work->wordSet, 0, work->playerInfo);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
         ItemMenuDisplay_ShowMessage(work, TRUE);
@@ -744,8 +745,8 @@ static void ItemMenu_StateShowMessage(ItemMenuWork *work) {
 }
 
 // Shows a message about the item
-static void ItemMenu_ShowItemMessage(ItemMenuWork *work, u32 msgId) {
-    GFL_MessageDataLoadStringBuffer(work->msgData, msgId, work->stringBuffer);
+static void ItemMenu_ShowItemMessage(ItemMenuWork *work, u32 messageId) {
+    GFL_MessageDataLoadStringBuffer(work->messageData, messageId, work->stringBuffer);
     copyVarForText(work->wordSet, 0, work->playerInfo);
     loadItemNameToStringBuffer(work->wordSet, 1, work->item);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
@@ -909,7 +910,8 @@ static void ItemMenu_StateItemMenu(ItemMenuWork *work) {
                 work->result = BAG_RESULT_DISMOUNT_BICYCLE;
                 ItemMenu_SetState(work, NULL);
             } else {
-                GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_CantDismountBikeHere, work->stringBuffer);
+                GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_CantDismountBikeHere,
+                                                work->stringBuffer);
                 copyVarForText(work->wordSet, 0, work->playerInfo);
                 GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
                 ItemMenu_SetState(work, ItemMenu_StateShowMessage);
@@ -990,7 +992,7 @@ static void ItemMenu_StateSelectItem(ItemMenuWork *work) {
             ItemMenu_SetState(work, NULL);
             return;
         }
-        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_CantHeld, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_CantHeld, work->stringBuffer);
         ItemMenu_SetItemName(work, 0, work->item);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
         ItemMenuDisplay_ShowMessageNow(work);
@@ -1183,7 +1185,7 @@ static void ItemMenu_StateTMAskBootUp(ItemMenuWork *work) {
 static void ItemMenu_StateTMShowMove(ItemMenuWork *work) {
     if (GFL_SoundPlayerIsActiveAny() != TRUE &&
         ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed())) {
-        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_ContainedTeachPokemon, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_ContainedTeachPokemon, work->stringBuffer);
         loadMoveNameToStringBuffer(work->wordSet, 0, PML_ItemGetTMMoveID(work->item));
         GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
         ItemMenuDisplay_ShowMessage(work, TRUE);
@@ -1201,9 +1203,9 @@ static void ItemMenu_StateTMBootUpSound(ItemMenuWork *work) {
 // Boots up a TM or HM
 static void ItemMenu_StateUseTM(ItemMenuWork *work) {
     if (PML_ItemGetHMID(work->item) == ITEM_TM_HM_NONE) {
-        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_BootedUpTm, work->expandBuf);
+        GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_BootedUpTm, work->expandBuf);
     } else {
-        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_BootedUpHm, work->expandBuf);
+        GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_BootedUpHm, work->expandBuf);
     }
     ItemMenuDisplay_ShowMessage(work, TRUE);
     ItemMenu_SetState(work, ItemMenu_StateTMBootUpSound);
@@ -1240,7 +1242,7 @@ static void ItemMenu_StateTossConfirm(ItemMenuWork *work) {
         if (pos == ITEM_MENU_CONFIRM_YES) {
             GFL_SoundSEPlay(SEQ_SE_SYS_08);
             ItemMenu_SubItem(work, work->quantity);
-            GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_ThrewAway, work->stringBuffer);
+            GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_ThrewAway, work->stringBuffer);
             ItemMenu_SetItemText(work, 0, work->item, work->quantity > 1, FALSE);
             WordSetNumber(work->wordSet, 1, work->quantity, 3, 0, TRUE);
             GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
@@ -1266,7 +1268,7 @@ static void ItemMenu_StateTossAsk(ItemMenuWork *work) {
 static void ItemMenu_StateToss(ItemMenuWork *work) {
     work->quantity = 1;
     ItemMenu_ShowQuantity(work, ITEM_MENU_QUANTITY_TOSS);
-    GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_ThrowAwayHowMany, work->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_ThrowAwayHowMany, work->stringBuffer);
     ItemMenu_SetItemText(work, 0, work->item, TRUE, FALSE);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
     ItemMenuDisplay_ShowMessageNow(work);
@@ -1291,7 +1293,7 @@ static void ItemMenu_StateTossQuantity(ItemMenuWork *work) {
         if (result == ITEM_MENU_QUANTITY_CONFIRM) {
             GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             ItemMenu_HideQuantity(work);
-            GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_OkThrowAway, work->stringBuffer);
+            GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_OkThrowAway, work->stringBuffer);
             ItemMenu_SetItemText(work, 0, work->item, work->quantity > 1, FALSE);
             WordSetNumber(work->wordSet, 1, work->quantity, 3, 0, TRUE);
             GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
@@ -1314,7 +1316,7 @@ static void ItemMenu_StateSell(ItemMenuWork *work) {
     important = GetItemParam(work->item, ITEM_PARAM_IMPORTANT, work->heapId);
     if (price == 0 || important != 0) {
         ItemMenuDisplay_SetButtonsActive(work, FALSE);
-        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_OhNoCantBuy, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_OhNoCantBuy, work->stringBuffer);
         ItemMenu_SetItemName(work, 0, work->item);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
         ItemMenuDisplay_ShowMessageNow(work);
@@ -1330,7 +1332,7 @@ static void ItemMenu_StateSell(ItemMenuWork *work) {
         return;
     }
     ItemMenu_ShowQuantity(work, ITEM_MENU_QUANTITY_SELL);
-    GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_HowManyWillSell, work->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_HowManyWillSell, work->stringBuffer);
     ItemMenu_SetItemName(work, 0, work->item);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
     ItemMenuDisplay_ShowMessageNow(work);
@@ -1369,7 +1371,7 @@ static void ItemMenu_StateSellAsk(ItemMenuWork *work) {
 
     ItemMenuDisplay_OpenYesNoMenu(work);
     price = ItemMenu_GetSellPrice(work->item, work->quantity, work->heapId);
-    GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_CanPayWouldOk, work->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_CanPayWouldOk, work->stringBuffer);
     WordSetNumber(work->wordSet, 0, price, 7, 0, TRUE);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
     ItemMenuDisplay_ShowMessageNow(work);
@@ -1391,7 +1393,7 @@ static void ItemMenu_StateSellConfirm(ItemMenuWork *work) {
             addCashToTotal(getTrainerCardDataBlkAddress(work->gameData), price);
             GFL_SoundSEPlay(SEQ_SE_SYS_22);
             ItemMenuDisplay_DrawMoney(work);
-            GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_TurnedOverReceived, work->stringBuffer);
+            GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_TurnedOverReceived, work->stringBuffer);
             ItemMenu_SetItemText(work, 0, work->item, work->quantity > 1, FALSE);
             WordSetNumber(work->wordSet, 1, price, 7, 0, TRUE);
             GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
@@ -1588,12 +1590,12 @@ static void ItemMenu_StateMoveFreeSpace(ItemMenuWork *work) {
     BOOL plural = ItemMenu_GetSlot(work, ItemMenu_GetCursorIndex(work))->count == 1 ? FALSE : TRUE;
 
     if (inFreeSpace == FALSE) {
-        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_Moved, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_Moved, work->stringBuffer);
         ItemMenu_SetItemText(work, 1, work->item, plural, FALSE);
         ItemMenu_SetPocketName(work, 0, BAG_POCKET_FREE_SPACE);
         BagItemList_Add(&work->itemList, work->item, pocket);
     } else {
-        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_Returned, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_Returned, work->stringBuffer);
         ItemMenu_SetItemText(work, 1, work->item, plural, FALSE);
         ItemMenu_SetPocketName(work, 0, pocket);
         BagItemList_Remove(&work->itemList, ItemMenu_GetCursorIndex(work), TRUE);
@@ -2292,7 +2294,7 @@ static BOOL ItemMenuProc_Init(GameProc *proc, u32 *state, void *param, void *dat
         }
         BagCursor_SetPocketPosition(work->cursor, pocket, row, scroll);
     }
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BAG_MENU, work->heapId);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BAG_MENU, work->heapId);
     work->stringBuffer = GFL_StringBufCreate(200, work->heapId);
     work->expandBuf = GFL_StringBufCreate(200, work->heapId);
     work->tempBuf = GFL_StringBufCreate(64, work->heapId);
@@ -2361,15 +2363,15 @@ static BOOL ItemMenuProc_Exit(GameProc *proc, u32 *state, void *param, void *dat
     ItemMenuDisplay_Exit(work);
     ItemMenuDisplay_FreeBGChars(work);
     GFL_TCBExManagerFree(work->tcbManager);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_StringBufFree(work->stringBuffer);
     GFL_StringBufFree(work->expandBuf);
     GFL_StringBufFree(work->tempBuf);
     GFL_WordSetSystemFree(work->wordSet);
     ItemMenuDisplay_FreePocketWindows(work);
-    if (work->msgWindow.window != NULL) {
+    if (work->messageWindow.window != NULL) {
         GFL_BGSystemFreeCharMemory(3, CHAR_POSITION(work->cursorImageChars), CHAR_SIZE(work->cursorImageChars));
-        BmpWindow_Free(work->msgWindow.window);
+        BmpWindow_Free(work->messageWindow.window);
     }
     GFL_BGSystemFreeFilledChar(3, 1, 0);
     GFL_FontFree(work->font);
@@ -2564,7 +2566,7 @@ static void ItemMenu_StateOpenSortMenu(ItemMenuWork *work) {
     if (CellActor_IsAnimActive(work->sortButton) == FALSE) {
         CellActor_SetSequence(work->sortButton, ITEM_MENU_SORT_ANIM_READY);
         CellActor_SetAutoAnim(work->scrollBar, FALSE);
-        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_HowWantSortItems, work->expandBuf);
+        GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_HowWantSortItems, work->expandBuf);
         ItemMenuDisplay_ShowMessage(work, FALSE);
         ItemMenuDisplay_SetButtonsActive(work, FALSE);
         ItemMenu_OpenSortMenu(work);
@@ -2672,22 +2674,22 @@ static void ItemMenu_StateSortMenu(ItemMenuWork *work) {
 static void ItemMenu_StateSortDone(ItemMenuWork *work) {
     switch (work->sortType) {
     case ITEM_MENU_SORT_TYPE:
-        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_SortedItemsByType, work->expandBuf);
+        GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_SortedItemsByType, work->expandBuf);
         break;
     case ITEM_MENU_SORT_NUMBER:
-        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_SortedItemsByNumber, work->expandBuf);
+        GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_SortedItemsByNumber, work->expandBuf);
         break;
     case ITEM_MENU_SORT_NAME:
-        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_SortedItemsByName, work->expandBuf);
+        GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_SortedItemsByName, work->expandBuf);
         break;
     case ITEM_MENU_SORT_MOST_HELD:
-        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_SortedItemsFromMost, work->expandBuf);
+        GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_SortedItemsFromMost, work->expandBuf);
         break;
     case ITEM_MENU_SORT_FEWEST_HELD:
-        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_SortedItemsFromFewest, work->expandBuf);
+        GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_SortedItemsFromFewest, work->expandBuf);
         break;
     default:
-        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_HowWantSortItems, work->expandBuf);
+        GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_HowWantSortItems, work->expandBuf);
         break;
     }
     ItemMenuDisplay_ShowMessage(work, FALSE);
@@ -2698,42 +2700,42 @@ static void ItemMenu_StateSortDone(ItemMenuWork *work) {
 static void ItemMenu_StateFilterDone(ItemMenuWork *work) {
     switch (work->freeSpaceFilter) {
     case BAG_ITEM_FILTER_ALL:
-        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_NumberItemTypesFound_2, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_NumberItemTypesFound_2, work->stringBuffer);
         WordSetNumber(work->wordSet, 1, ItemMenu_GetItemCount(work), 3, 0, TRUE);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
         break;
     case BAG_ITEM_FILTER_ITEMS:
-        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_NumberItemTypesFound, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_NumberItemTypesFound, work->stringBuffer);
         WordSetNumber(work->wordSet, 1, ItemMenu_GetItemCount(work), 3, 0, TRUE);
         ItemMenu_SetPocketName(work, 0, BAG_POCKET_ITEMS);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
         break;
     case BAG_ITEM_FILTER_MEDICINE:
-        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_NumberItemTypesFound, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_NumberItemTypesFound, work->stringBuffer);
         WordSetNumber(work->wordSet, 1, ItemMenu_GetItemCount(work), 3, 0, TRUE);
         ItemMenu_SetPocketName(work, 0, BAG_POCKET_MEDICINE);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
         break;
     case BAG_ITEM_FILTER_TMS_HMS:
-        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_NumberItemTypesFound, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_NumberItemTypesFound, work->stringBuffer);
         WordSetNumber(work->wordSet, 1, ItemMenu_GetItemCount(work), 3, 0, TRUE);
         ItemMenu_SetPocketName(work, 0, BAG_POCKET_TMS_HMS);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
         break;
     case BAG_ITEM_FILTER_BERRIES:
-        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_NumberItemTypesFound, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_NumberItemTypesFound, work->stringBuffer);
         WordSetNumber(work->wordSet, 1, ItemMenu_GetItemCount(work), 3, 0, TRUE);
         ItemMenu_SetPocketName(work, 0, BAG_POCKET_BERRIES);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
         break;
     case BAG_ITEM_FILTER_KEY_ITEMS:
-        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_NumberItemTypesFound, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_NumberItemTypesFound, work->stringBuffer);
         WordSetNumber(work->wordSet, 1, ItemMenu_GetItemCount(work), 3, 0, TRUE);
         ItemMenu_SetPocketName(work, 0, BAG_POCKET_KEY_ITEMS);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, work->stringBuffer);
         break;
     default:
-        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_HowWantSortItems, work->expandBuf);
+        GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_HowWantSortItems, work->expandBuf);
         break;
     }
     ItemMenuDisplay_ShowMessage(work, FALSE);
@@ -2745,7 +2747,7 @@ static void ItemMenu_StateOpenFilterMenu(ItemMenuWork *work) {
     if (CellActor_IsAnimActive(work->filterButton) == FALSE) {
         CellActor_SetSequence(work->filterButton, ITEM_MENU_FILTER_ANIM_DISABLED);
         CellActor_SetAutoAnim(work->scrollBar, FALSE);
-        GFL_MessageDataLoadStringBuffer(work->msgData, BagMenu_Text_SelectTypeItemWant, work->expandBuf);
+        GFL_MessageDataLoadStringBuffer(work->messageData, BagMenu_Text_SelectTypeItemWant, work->expandBuf);
         ItemMenuDisplay_ShowMessage(work, FALSE);
         ItemMenuDisplay_SetButtonsActive(work, FALSE);
         ItemMenu_OpenFilterMenu(work);

@@ -236,7 +236,7 @@ static BOOL KeySystem_ProcMain(GameProc *proc, u32 *state, void *param, void *da
             }
             KeySystemScene_Abort(work->scene);
             KeySystemBG_StartFade(work->bg, KEY_SYSTEM_BG_FADE_0, 1);
-            if (work->msgWin != NULL) {
+            if (work->messageWindow != NULL) {
                 KeySystem_FreeMessageWindow(work);
             }
             KeySystemTags_Clear(work->tags);
@@ -262,8 +262,8 @@ static BOOL KeySystem_ProcMain(GameProc *proc, u32 *state, void *param, void *da
     if (work->titleWindow != NULL) {
         KeySystemMessageWindow_Update(work->titleWindow);
     }
-    if (work->msgWin != NULL) {
-        KeySystemMessageWindow_Update(work->msgWin);
+    if (work->messageWindow != NULL) {
+        KeySystemMessageWindow_Update(work->messageWindow);
     }
     if (work->infoWindow != NULL) {
         KeySystemMessageWindow_Update(work->infoWindow);
@@ -375,22 +375,23 @@ void KeySystem_SequenceEndScene(KeySystemSequence *seq, int *state, void *data) 
 
 void KeySystem_SequenceWirelessOff(KeySystemSequence *seq, int *state, void *data) {
     KeySystemWork *work = data;
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *str;
 
     switch (*state) {
     case UNOVA_WIRELESS_OFF_STEP_PRINT:
         KeySystem_CreateMessageWindow(work, HEAPID_KEY_SYSTEM);
-        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520, HEAPID_KEY_SYSTEM);
-        str = GFL_MessageDataLoadStringBufferNew(msgData, Global10520_Text_WirelessCommunicationsTurnedOff);
-        KeySystemMessageWindow_PrintString(work->msgWin, str, KEY_SYSTEM_MESSAGE_STREAM);
+        messageData =
+            GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520, HEAPID_KEY_SYSTEM);
+        str = GFL_MessageDataLoadStringBufferNew(messageData, Global10520_Text_WirelessCommunicationsTurnedOff);
+        KeySystemMessageWindow_PrintString(work->messageWindow, str, KEY_SYSTEM_MESSAGE_STREAM);
         GFL_StringBufFree(str);
-        GFL_MessageDataFree(msgData);
+        GFL_MessageDataFree(messageData);
         GFL_BGSystemQueueScriptLoad(0);
         *state = UNOVA_WIRELESS_OFF_STEP_WAIT_MESSAGE;
         break;
     case UNOVA_WIRELESS_OFF_STEP_WAIT_MESSAGE:
-        if (KeySystemMessageWindow_IsDone(work->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
             KeySystem_FreeMessageWindow(work);
             GFL_BGSystemQueueScriptLoad(0);
             *state = UNOVA_WIRELESS_OFF_STEP_END;
@@ -804,7 +805,7 @@ void KeySystem_Setup(KeySystemWork *work, HeapID heapId) {
     work->graphic = KeySystemGraphic_Create(1, heapId);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, heapId);
     work->printQueue = PrintQueue_CreateDefault(heapId);
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_KEY_SYSTEM, heapId);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_KEY_SYSTEM, heapId);
     work->wordSet = GFL_WordSetSystemCreateDefault(heapId);
     work->stringBuf = GFL_StringBufCreate(128, heapId);
     work->bg = KeySystemBG_Create(heapId);
@@ -838,9 +839,9 @@ void KeySystem_Teardown(KeySystemWork *work, BOOL keepSounds) {
         KeySystemMessageWindow_Free(work->infoWindow);
         work->infoWindow = NULL;
     }
-    if (work->msgWin != NULL) {
-        KeySystemMessageWindow_Free(work->msgWin);
-        work->msgWin = NULL;
+    if (work->messageWindow != NULL) {
+        KeySystemMessageWindow_Free(work->messageWindow);
+        work->messageWindow = NULL;
     }
     KeySystemScene_Free(work->scene);
     work->scene = NULL;
@@ -855,8 +856,8 @@ void KeySystem_Teardown(KeySystemWork *work, BOOL keepSounds) {
     work->stringBuf = NULL;
     GFL_WordSetSystemFree(work->wordSet);
     work->wordSet = NULL;
-    GFL_MessageDataFree(work->msgData);
-    work->msgData = NULL;
+    GFL_MessageDataFree(work->messageData);
+    work->messageData = NULL;
     PrintQueue_Free(work->printQueue);
     work->printQueue = NULL;
     GFL_FontFree(work->font);
@@ -874,15 +875,15 @@ void KeySystem_FreeMessageWindow(KeySystemWork *work) {
 }
 
 void KeySystem_CreateMessageWindowOn(KeySystemWork *work, u8 bg, HeapID heapId) {
-    work->msgWin = KeySystemMessageWindow_Create(bg, 1, 19, 30, 4, 14, work->font, heapId);
-    KeySystemMessageWindow_SetColor(work->msgWin, PRINT_COLOR(1, 2, 15));
-    KeySystemMessageWindow_Clear(work->msgWin);
-    KeySystemMessageWindow_DrawFrame(work->msgWin, 1, 15);
+    work->messageWindow = KeySystemMessageWindow_Create(bg, 1, 19, 30, 4, 14, work->font, heapId);
+    KeySystemMessageWindow_SetColor(work->messageWindow, PRINT_COLOR(1, 2, 15));
+    KeySystemMessageWindow_Clear(work->messageWindow);
+    KeySystemMessageWindow_DrawFrame(work->messageWindow, 1, 15);
 }
 
 void KeySystem_FreeMessageWindowOn(KeySystemWork *work, u32 bg) {
-    KeySystemMessageWindow_Free(work->msgWin);
-    work->msgWin = NULL;
+    KeySystemMessageWindow_Free(work->messageWindow);
+    work->messageWindow = NULL;
     GFL_BGSystemQueueScriptLoad(bg);
 }
 
@@ -919,7 +920,7 @@ void KeySystem_CreateYesNoMenu(KeySystemWork *work, HeapID heapId) {
     KeySystemMenuSetup setup;
 
     MI_CpuFill8(&setup, 0, sizeof(KeySystemMenuSetup));
-    setup.msgData = work->msgData;
+    setup.messageData = work->messageData;
     setup.font = work->font;
     setup.printQueue = work->printQueue;
     setup.bg = 0;
@@ -981,12 +982,12 @@ static void KeySystem_SequenceSaveCorrupted(KeySystemSequence *seq, int *state, 
         (*state)++;
         break;
     case UNOVA_CORRUPT_SAVE_STEP_PRINT:
-        KeySystemMessageWindow_PrintMessage(work->msgWin, work->msgData, KeySystem_Text_SavedGameDataCorrupted,
-                                            KEY_SYSTEM_MESSAGE_STREAM);
+        KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData,
+                                            KeySystem_Text_SavedGameDataCorrupted, KEY_SYSTEM_MESSAGE_STREAM);
         (*state)++;
         break;
     case UNOVA_CORRUPT_SAVE_STEP_WAIT_MESSAGE:
-        if (KeySystemMessageWindow_IsDone(work->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
             (*state)++;
         }
         break;
@@ -1015,7 +1016,7 @@ static void KeySystem_SequenceTopMenu(KeySystemSequence *seq, int *state, void *
     case UNOVA_TOP_MENU_STEP_INPUT:
         KeySystemList_Update(work->list);
         if (KeySystemList_IsChanged(work->list) && KeySystemMessageWindow_IsDone(work->infoWindow)) {
-            KeySystemMessageWindow_PrintMessage(work->infoWindow, work->msgData,
+            KeySystemMessageWindow_PrintMessage(work->infoWindow, work->messageData,
                                                 KeySystemList_GetCursor(work->list) +
                                                     KeySystem_Text_CommunicatePokemonBlackVersion,
                                                 KEY_SYSTEM_MESSAGE_PRINT);
@@ -1108,7 +1109,7 @@ static void KeySystemTopScene_Init(void *data, HeapID heapId) {
     setup.unk04 = 14;
     setup.frameChar = 10;
     setup.palette = 1;
-    setup.msgData = work->msgData;
+    setup.messageData = work->messageData;
     setup.font = work->font;
     setup.count = 4;
     if (KeySystemTags_Has(work->tags, "MAN")) {
@@ -1123,16 +1124,16 @@ static void KeySystemTopScene_Init(void *data, HeapID heapId) {
         setup.items[i].x = 3;
         setup.items[i].y = (setup.items[i].height + 3) * i + 5;
     }
-    setup.items[0].msgId = KeySystem_Text_KeySystem_2;
-    setup.items[1].msgId = KeySystem_Text_MemoryLink;
-    setup.items[2].msgId = KeySystem_Text_Nintendo3dsLink;
-    setup.items[3].msgId = KeySystem_Text_Back_2;
+    setup.items[0].messageId = KeySystem_Text_KeySystem_2;
+    setup.items[1].messageId = KeySystem_Text_MemoryLink;
+    setup.items[2].messageId = KeySystem_Text_Nintendo3dsLink;
+    setup.items[3].messageId = KeySystem_Text_Back_2;
     work->list = KeySystemList_Create(&setup, heapId);
-    KeySystemMessageWindow_PrintMessage(work->titleWindow, work->msgData, KeySystem_Text_MainMenu,
+    KeySystemMessageWindow_PrintMessage(work->titleWindow, work->messageData, KeySystem_Text_MainMenu,
                                         KEY_SYSTEM_MESSAGE_PRINT);
     KeySystem_CreateInfoWindow(work, heapId);
     KeySystemMessageWindow_PrintMessage(
-        work->infoWindow, work->msgData,
+        work->infoWindow, work->messageData,
         KeySystemList_GetCursor(work->list) + KeySystem_Text_CommunicatePokemonBlackVersion, KEY_SYSTEM_MESSAGE_PRINT);
     KeySystemBG_LoadScreen(work->bg, 2, KEY_SYSTEM_SCREEN_COMMON);
 }
@@ -1167,8 +1168,9 @@ static void KeySystemMessageScene_Init(void *data, HeapID heapId) {
     KeySystemWork *work = data;
 
     KeySystem_CreateMessageWindow(work, heapId);
-    KeySystemMessageWindow_PrintMessage(work->msgWin, work->msgData, KeySystem_Text_Empty, KEY_SYSTEM_MESSAGE_PRINT);
-    KeySystemMessageWindow_PrintMessage(work->titleWindow, work->msgData, KeySystem_Text_MainMenu,
+    KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData, KeySystem_Text_Empty,
+                                        KEY_SYSTEM_MESSAGE_PRINT);
+    KeySystemMessageWindow_PrintMessage(work->titleWindow, work->messageData, KeySystem_Text_MainMenu,
                                         KEY_SYSTEM_MESSAGE_PRINT);
     KeySystemBG_LoadScreen(work->bg, 2, KEY_SYSTEM_SCREEN_COMMON);
 }
@@ -1177,7 +1179,7 @@ static BOOL KeySystemMessageScene_Main(void *data) {
     KeySystemWork *work = data;
     BOOL titleDone = KeySystemMessageWindow_IsDone(work->titleWindow);
 
-    if (KeySystemMessageWindow_IsDone(work->msgWin) && titleDone) {
+    if (KeySystemMessageWindow_IsDone(work->messageWindow) && titleDone) {
         GFL_BGSystemQueueScriptLoad(2);
         GFL_BGSystemQueueScriptLoad(0);
         return TRUE;

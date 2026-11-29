@@ -28,17 +28,17 @@ struct LocalTvtCharaSetup {
 };
 
 LocalTvtChara *LocalXtransceiverCharacter_Create(const LocalTvtCharaSetup *setup, HeapID heapId);
-void LocalXtransceiverCharacter_Free(LocalTvtChara *chara);
-void LocalXtransceiverCharacter_Update(LocalTvtChara *chara);
+void LocalXtransceiverCharacter_Free(LocalTvtChara *character);
+void LocalXtransceiverCharacter_Update(LocalTvtChara *character);
 // Starts loading the faces of a call, one step a frame, until LocalXtransceiverCharacter_IsReady
-void LocalXtransceiverCharacter_Start(LocalTvtChara *chara, const LocalTvtFaceSetup *setups, int count);
-BOOL LocalXtransceiverCharacter_IsReady(LocalTvtChara *chara);
-void LocalXtransceiverCharacter_SetVisible(LocalTvtChara *chara, BOOL visible);
-LocalTvtFace *LocalXtransceiverCharacter_GetFace(LocalTvtChara *chara, int index);
+void LocalXtransceiverCharacter_Start(LocalTvtChara *character, const LocalTvtFaceSetup *setups, int count);
+BOOL LocalXtransceiverCharacter_IsReady(LocalTvtChara *character);
+void LocalXtransceiverCharacter_SetVisible(LocalTvtChara *character, BOOL visible);
+LocalTvtFace *LocalXtransceiverCharacter_GetFace(LocalTvtChara *character, int index);
 // The face says a message, and LocalXtransceiverFace_UpdateTalk returns TRUE once it is over. With a key wait the last
 // page stays until the player presses a key
-void LocalXtransceiverFace_Talk(LocalTvtFace *face, MsgData *msgData, u16 messageId);
-void LocalXtransceiverFace_TalkKeyWait(LocalTvtFace *face, MsgData *msgData, u16 messageId);
-BOOL LocalXtransceiverFace_UpdateTalk(LocalTvtFace *face, LocalTvtChara *chara);
+void LocalXtransceiverFace_Talk(LocalTvtFace *face, MsgData *messageData, u16 messageId);
+void LocalXtransceiverFace_TalkKeyWait(LocalTvtFace *face, MsgData *messageData, u16 messageId);
+BOOL LocalXtransceiverFace_UpdateTalk(LocalTvtFace *face, LocalTvtChara *character);
 
 #endif // POKEBW2_COMMUNICATION_XTRANSCEIVER_LOCAL_LOCAL_CHARACTER_H

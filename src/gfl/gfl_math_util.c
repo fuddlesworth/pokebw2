@@ -37,10 +37,10 @@ u16 GFL_MathDegToAngleIdx(u16 degrees) {
 }
 
 int GFL_MathArcAngle(int x1, int y1, int x2, int y2, int x3, int y3, int radius) {
-    int dist = GFL_MathSignedPointLineDistance(x1, y1, x2, y2, x3, y3);
+    int distance = GFL_MathSignedPointLineDistance(x1, y1, x2, y2, x3, y3);
     int circumference = FX_MulFunc((radius * 2) << FX32_SHIFT, FX32_CONST(3.14)) >> FX32_SHIFT;
 
-    return (dist << 16) / circumference;
+    return (distance << 16) / circumference;
 }
 
 static int GFL_MathSignedPointLineDistance(int x1, int y1, int x2, int y2, int x3, int y3) {
@@ -50,7 +50,7 @@ static int GFL_MathSignedPointLineDistance(int x1, int y1, int x2, int y2, int x
     VecFx32 cross;
     VecFx32 origin;
     fx32 side;
-    int dist;
+    int distance;
 
     a.x = x1 << FX32_SHIFT;
     a.y = y1 << FX32_SHIFT;
@@ -72,12 +72,12 @@ static int GFL_MathSignedPointLineDistance(int x1, int y1, int x2, int y2, int x
     dir.z = 0;
     VEC_Normalize(&dir, &dir);
     VEC_Subtract(&b, &a, &cross);
-    dist = VEC_DotProduct(&dir, &cross) >> FX32_SHIFT;
-    if (dist < 0) {
-        dist = -dist;
+    distance = VEC_DotProduct(&dir, &cross) >> FX32_SHIFT;
+    if (distance < 0) {
+        distance = -distance;
     }
     if (side <= 0) {
-        dist *= -1;
+        distance *= -1;
     }
-    return dist;
+    return distance;
 }

@@ -78,7 +78,7 @@ enum {
 // The palette animations: the cursor's button, a cursor move, a button pressed, and the list's disabled button
 enum {
     ANIM_CURSOR,
-    ANIME_MOVE,
+    ANIM_MOVE,
     ANIM_DECIDE,
     ANIM_DISABLED_1,
     ANIM_DISABLED_2,
@@ -96,7 +96,7 @@ struct ResearchTop {
     ResearchCommon *common;
     HeapID heapId;
     Font *font;
-    MsgData *msgData[MESSAGE_DATA_COUNT];
+    MsgData *messageData[MESSAGE_DATA_COUNT];
     Queue *queue;
     u32 seq;
     u32 sequenceState;
@@ -676,7 +676,7 @@ static void ResearchTop_CursorUp(ResearchTop *work) {
     ResearchTop_MoveCursor(work, -1);
     ResearchTop_HighlightButton(work->cursor);
     GFL_SoundSEPlay(SEQ_SE_SELECT1);
-    ResearchTop_StartPaletteAnim(work, ANIME_MOVE);
+    ResearchTop_StartPaletteAnim(work, ANIM_MOVE);
 }
 
 static void ResearchTop_CursorDown(ResearchTop *work) {
@@ -684,7 +684,7 @@ static void ResearchTop_CursorDown(ResearchTop *work) {
     ResearchTop_MoveCursor(work, 1);
     ResearchTop_HighlightButton(work->cursor);
     GFL_SoundSEPlay(SEQ_SE_SELECT1);
-    ResearchTop_StartPaletteAnim(work, ANIME_MOVE);
+    ResearchTop_StartPaletteAnim(work, ANIM_MOVE);
 }
 
 static void ResearchTop_MoveCursorTo(ResearchTop *work, int pos) {
@@ -692,7 +692,7 @@ static void ResearchTop_MoveCursorTo(ResearchTop *work, int pos) {
     ResearchTop_SetCursor(work, pos);
     ResearchTop_HighlightButton(work->cursor);
     GFL_SoundSEPlay(SEQ_SE_SELECT1);
-    ResearchTop_StartPaletteAnim(work, ANIME_MOVE);
+    ResearchTop_StartPaletteAnim(work, ANIM_MOVE);
 }
 
 static void ResearchTop_HighlightButton(int button) {
@@ -965,7 +965,7 @@ static void ResearchTop_ClearMessageData(ResearchTop *work) {
     int i;
 
     for (i = 0; i < MESSAGE_DATA_COUNT; i++) {
-        work->msgData[i] = NULL;
+        work->messageData[i] = NULL;
     }
 }
 
@@ -973,7 +973,8 @@ static void ResearchTop_LoadMessageData(ResearchTop *work) {
     int i;
 
     for (i = 0; i < MESSAGE_DATA_COUNT; i++) {
-        work->msgData[i] = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sTopMessageFiles[i], work->heapId);
+        work->messageData[i] =
+            GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sTopMessageFiles[i], work->heapId);
     }
 }
 
@@ -981,7 +982,7 @@ static void ResearchTop_FreeMessageData(ResearchTop *work) {
     int i;
 
     for (i = 0; i < MESSAGE_DATA_COUNT; i++) {
-        GFL_MessageDataFree(work->msgData[i]);
+        GFL_MessageDataFree(work->messageData[i]);
     }
 }
 
@@ -1109,7 +1110,7 @@ static void ResearchTop_CreateBGFonts(ResearchTop *work) {
         setup.window.backColor = sTopBGFonts[i].window.backColor;
         setup.centered = sTopBGFonts[i].centered;
         work->bgFonts[i] =
-            BGFont_Create(&setup, work->font, work->msgData[sTopBGFonts[i].messageDataIndex], work->heapId);
+            BGFont_Create(&setup, work->font, work->messageData[sTopBGFonts[i].messageDataIndex], work->heapId);
         BGFont_PrintMessage(work->bgFonts[i], sTopBGFonts[i].stringId);
     }
 }

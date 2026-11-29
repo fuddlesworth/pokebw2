@@ -177,7 +177,7 @@ struct BtlServerFlow {
     u32 result;
     // Whether it is a link battle's (BattleMain_IsCommCompetitor)
     u32 commCompetitor;
-    BtlMoveRec moveRecord;
+    BattleMoveRecord moveRecord;
     BattleFaintRecord faintRecord;
     ArcTool *evolutionData;
     BattleMoveEffectState *moveEffect;

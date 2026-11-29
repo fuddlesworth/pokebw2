@@ -30,7 +30,7 @@ typedef struct {
     PokemonStatusParam *summaryParam;
     u16 *picked;
     u16 *index;
-} PokeSelectWork;
+} EventPokemonSelectWork;
 
 // The move-forgetting summary screen's work
 typedef struct {
@@ -49,8 +49,8 @@ GameEvent *EventPokemonSelect_Create(GameSystem *gsys, void *args) {
     GameData *gameData = GSYS_GetGameData(gsys);
     PokemonListParam *listParam =
         PokemonListParam_Create(gameData, selectArgs->mode, GameData_GetParty(gameData), HEAPID_GAMEEVENT);
-    GameEvent *event = GameEvent_Create(gsys, NULL, EventPokemonSelect_Callback, sizeof(PokeSelectWork));
-    PokeSelectWork *work = GameEvent_GetData(event);
+    GameEvent *event = GameEvent_Create(gsys, NULL, EventPokemonSelect_Callback, sizeof(EventPokemonSelectWork));
+    EventPokemonSelectWork *work = GameEvent_GetData(event);
 
     work->gsys = gsys;
     work->field = GSYS_GetField(gsys);
@@ -67,11 +67,11 @@ GameEvent *EventMoveTutorPokemonSelect_Create(GameSystem *gsys, void *args) {
     PokemonListParam *listParam =
         PokemonListParam_Create(gameData, 0x18, GameData_GetParty(gameData), HEAPID_GAMEEVENT);
     GameEvent *event;
-    PokeSelectWork *work;
+    EventPokemonSelectWork *work;
 
     listParam->learnable = selectArgs->learnable;
     listParam->move = selectArgs->move;
-    event = GameEvent_Create(gsys, NULL, EventPokemonSelect_Callback, sizeof(PokeSelectWork));
+    event = GameEvent_Create(gsys, NULL, EventPokemonSelect_Callback, sizeof(EventPokemonSelectWork));
     work = GameEvent_GetData(event);
     work->gsys = gsys;
     work->field = GSYS_GetField(gsys);
@@ -91,7 +91,7 @@ GameEvent *EventMusicalPokemonSelect_Create(GameSystem *gsys, void *args) {
     PokemonStatusParam *summaryParam =
         GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(PokemonStatusParam), TRUE, "event_poke_status.c", 138);
     GameEvent *event;
-    PokeSelectWork *work;
+    EventPokemonSelectWork *work;
 
     summaryParam->party = party;
     summaryParam->gameData = gameData;
@@ -101,7 +101,7 @@ GameEvent *EventMusicalPokemonSelect_Create(GameSystem *gsys, void *args) {
     summaryParam->page = PSTATUS_PAGE_INFO;
     summaryParam->isNationalDex = PokemonDex_IsNationalObtained(pokedex);
     summaryParam->fromFieldMenu = FALSE;
-    event = GameEvent_Create(gsys, NULL, EventPokemonSelect_Callback, sizeof(PokeSelectWork));
+    event = GameEvent_Create(gsys, NULL, EventPokemonSelect_Callback, sizeof(EventPokemonSelectWork));
     work = GameEvent_GetData(event);
     work->gsys = gsys;
     work->field = GSYS_GetField(gsys);
@@ -113,7 +113,7 @@ GameEvent *EventMusicalPokemonSelect_Create(GameSystem *gsys, void *args) {
 }
 
 static GameEventReturnCode EventPokemonSelect_Callback(GameEvent *event, u32 *state, void *data) {
-    PokeSelectWork *work = data;
+    EventPokemonSelectWork *work = data;
     GameSystem *gsys = work->gsys;
 
     switch (*state) {

@@ -32,10 +32,10 @@ static BOOL LocalXtransceiverRival_Chat(LocalTvtPerson *person, const LocalTvtPe
 static BOOL LocalXtransceiverRival_Extra(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
 static BOOL LocalXtransceiverRival_Bye(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
 
-void LocalXtransceiverRival_Setup(LocalTvtPersonFuncs *funcs, MsgData *msgData, GameData *gameData, HeapID heapId) {
+void LocalXtransceiverRival_Setup(LocalTvtPersonFuncs *funcs, MsgData *messageData, GameData *gameData, HeapID heapId) {
     MI_CpuFill8(funcs, 0, sizeof(LocalTvtPersonFuncs));
     funcs->work = LocalXtransceiverRival_Create(gameData, heapId);
-    funcs->msgData = msgData;
+    funcs->messageData = messageData;
     funcs->free = LocalXtransceiverRival_Free;
     funcs->greet = LocalXtransceiverRival_Greet;
     funcs->topics[0] = LocalXtransceiverRival_Chat;
@@ -62,19 +62,19 @@ static void LocalXtransceiverRival_Free(LocalTvtPerson *person, const LocalTvtPe
 
 static BOOL LocalXtransceiverRival_Greet(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
     LocalTvtRival *rival = work;
-    MsgData *msgData = NULL;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->chara, 0);
+    MsgData *messageData = NULL;
+    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (rival->step) {
     case LOCAL_XTRANSCEIVER_RIVAL_TALK_START:
-        msgData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
         LocalXtransceiverFace_Talk(
-            face, msgData,
+            face, messageData,
             LocalXtransceiverCallData_GetGreetingMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_RIVAL));
         rival->step++;
         break;
     case LOCAL_XTRANSCEIVER_RIVAL_TALK_WAIT:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             rival->step++;
         }
         break;
@@ -87,18 +87,19 @@ static BOOL LocalXtransceiverRival_Greet(LocalTvtPerson *person, const LocalTvtP
 
 static BOOL LocalXtransceiverRival_Chat(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
     LocalTvtRival *rival = work;
-    MsgData *msgData = NULL;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->chara, 0);
+    MsgData *messageData = NULL;
+    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (rival->step) {
     case LOCAL_XTRANSCEIVER_RIVAL_TALK_START:
-        msgData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
         LocalXtransceiverFace_Talk(
-            face, msgData, LocalXtransceiverCallData_GetChatMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_RIVAL));
+            face, messageData,
+            LocalXtransceiverCallData_GetChatMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_RIVAL));
         rival->step++;
         break;
     case LOCAL_XTRANSCEIVER_RIVAL_TALK_WAIT:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             rival->step++;
         }
         break;
@@ -111,18 +112,19 @@ static BOOL LocalXtransceiverRival_Chat(LocalTvtPerson *person, const LocalTvtPe
 
 static BOOL LocalXtransceiverRival_Extra(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
     LocalTvtRival *rival = work;
-    MsgData *msgData = NULL;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->chara, 0);
+    MsgData *messageData = NULL;
+    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (rival->step) {
     case LOCAL_XTRANSCEIVER_RIVAL_TALK_START:
-        msgData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
         LocalXtransceiverFace_Talk(
-            face, msgData, LocalXtransceiverCallData_GetExtraMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_RIVAL));
+            face, messageData,
+            LocalXtransceiverCallData_GetExtraMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_RIVAL));
         rival->step++;
         break;
     case LOCAL_XTRANSCEIVER_RIVAL_TALK_WAIT:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             rival->step++;
         }
         break;
@@ -135,19 +137,19 @@ static BOOL LocalXtransceiverRival_Extra(LocalTvtPerson *person, const LocalTvtP
 
 static BOOL LocalXtransceiverRival_Bye(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
     LocalTvtRival *rival = work;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->chara, 0);
+    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (rival->step) {
     case LOCAL_XTRANSCEIVER_RIVAL_TALK_START: {
-        MsgData *msgData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        MsgData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
 
         LocalXtransceiverFace_Talk(
-            face, msgData, LocalXtransceiverCallData_GetByeMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_RIVAL));
+            face, messageData, LocalXtransceiverCallData_GetByeMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_RIVAL));
         rival->step++;
         break;
     }
     case LOCAL_XTRANSCEIVER_RIVAL_TALK_WAIT:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             rival->step++;
         }
         break;

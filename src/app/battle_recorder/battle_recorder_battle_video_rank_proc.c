@@ -61,7 +61,7 @@ typedef struct {
     u16 plt;
     u16 cel;
     // The icons' graphics, a ring of rows that starts at characterTop
-    u16 chr[BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_ROW_MAX][BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_COL_MAX];
+    u16 character[BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_ROW_MAX][BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_COL_MAX];
     int characterTop;
     CellActor *icon[BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_ROW_MAX][BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_COL_MAX];
     BattleRecorderOutlineData *p_outline;
@@ -69,7 +69,7 @@ typedef struct {
 
 typedef struct {
     BmpOamSys *bmpoam;
-    BrBtn *btn;
+    BrBtn *button;
     BrMsgWin *captionWindow;
     BrMsgWin *titleWindow;
     BrSeq *seq;
@@ -108,7 +108,7 @@ static void BattleRecorderBattleVideoRankList_DeleteIcons(BattleRecorderBattleVi
 static void BattleRecorderBattleVideoRankList_ScrollIcons(BattleRecorderBattleVideoRankList *p_work, u32 list, s8 slide,
                                                           HeapID heapId);
 static void BattleRecorderBattleVideoRank_GetPokemonData(BattleRecorderOutline *outline,
-                                                         BattleRecorderBattleVideoRankPokemonData *poke);
+                                                         BattleRecorderBattleVideoRankPokemonData *pokemon);
 static BOOL BattleRecorderBattleVideoRank_GetTrgList(u32 x, u32 y);
 
 const GameProcFunctions BATTLE_RECORDER_BATTLE_VIDEO_RANK_PROC_FUNCTIONS = {
@@ -166,9 +166,9 @@ static BOOL BattleRecorderBattleVideoRank_ProcExit(GameProc *proc, u32 *state, v
         BattleRecorderMessageWindow_Exit(p_work->captionWindow);
         p_work->captionWindow = NULL;
     }
-    if (p_work->btn != NULL) {
-        BattleRecorderButton_Exit(p_work->btn);
-        p_work->btn = NULL;
+    if (p_work->button != NULL) {
+        BattleRecorderButton_Exit(p_work->button);
+        p_work->button = NULL;
     }
     if (p_work->isResourceLoaded) {
         BattleRecorderResource_UnloadOBJ(p_work->p_param->res, BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S);
@@ -245,8 +245,8 @@ static void BattleRecorderBattleVideoRank_SequenceCreate(BrSeq *p_seqwk, u32 *p_
     setup.priority = 1;
     ret = BattleRecorderResource_GetObjData(p_work->p_param->res, BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S, &obj);
     GFL_ASSERT(ret);
-    p_work->btn = BattleRecorderButton_InitEx(&setup, 4, 96, CELL_ACTOR_SURFACE_SUB, p_work->p_param->unit,
-                                              p_work->bmpoam, font, msg, &obj, p_work->heapId);
+    p_work->button = BattleRecorderButton_InitEx(&setup, 4, 96, CELL_ACTOR_SURFACE_SUB, p_work->p_param->unit,
+                                                 p_work->bmpoam, font, msg, &obj, p_work->heapId);
 
     p_work->captionWindow = BattleRecorderMessageWindow_Init(4, 11, 6, 10, 4, 14, p_work->que, p_work->heapId);
     BattleRecorderMessageWindow_Print(p_work->captionWindow, msg, 0x55, font,
@@ -279,8 +279,8 @@ static void BattleRecorderBattleVideoRank_SequenceDelete(BrSeq *p_seqwk, u32 *p_
     GFL_BGSystemLoadScript(4);
     GFL_BGSystemLoadScript(1);
 
-    BattleRecorderButton_Exit(p_work->btn);
-    p_work->btn = NULL;
+    BattleRecorderButton_Exit(p_work->button);
+    p_work->button = NULL;
     BattleRecorderResource_UnloadOBJ(p_work->p_param->res, BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S);
     BattleRecorderResource_UnloadBG(p_work->p_param->res, BATTLE_RECORDER_RESOURCE_BG_BATTLE_VIDEO_LIST);
     p_work->isResourceLoaded = FALSE;
@@ -346,7 +346,7 @@ static void BattleRecorderBattleVideoRank_SequenceMain(BrSeq *p_seqwk, u32 *p_se
     BattleRecorderBattleVideoRankList_Main(&p_work->list, p_work->heapId);
 
     if (GFL_HIDGetTouchPressedPoint(&x, &y)) {
-        if (BattleRecorderButton_GetTrg(p_work->btn, x, y)) {
+        if (BattleRecorderButton_GetTrg(p_work->button, x, y)) {
             BattleRecorderPoint pos;
 
             pos.x = x;
@@ -702,28 +702,28 @@ static void BattleRecorderBattleVideoRankList_CreateIcons(BattleRecorderBattleVi
     setup.bgPriority = 0;
 
     for (i = 0; i < num; i++) {
-        BattleRecorderBattleVideoRankPokemonData poke;
+        BattleRecorderBattleVideoRankPokemonData pokemon;
 
-        BattleRecorderBattleVideoRank_GetPokemonData(&p_work->p_outline->data[i], &poke);
+        BattleRecorderBattleVideoRank_GetPokemonData(&p_work->p_outline->data[i], &pokemon);
         for (j = 0; j < BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_COL_MAX; j++) {
-            u32 species = poke.species[j];
+            u32 species = pokemon.species[j];
 
             // An empty slot gets a hidden icon
             if (species == 0) {
                 species = 1;
             }
-            p_work->chr[i][j] = CellActorSystem_LoadChars(
-                handle, PokemonParty_GetIconIndex(species, poke.form[j], poke.gender[j], FALSE), FALSE,
+            p_work->character[i][j] = CellActorSystem_LoadChars(
+                handle, PokemonParty_GetIconIndex(species, pokemon.form[j], pokemon.gender[j], FALSE), FALSE,
                 CELL_ACTOR_VRAM_MAIN, heapId);
             setup.x = j * 24 + 110;
             setup.y = i * 24 + 72;
             setup.priority = BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_COL_MAX - j;
-            p_work->icon[i][j] = CellActor_Create(unit, p_work->chr[i][j], p_work->plt, p_work->cel, &setup,
+            p_work->icon[i][j] = CellActor_Create(unit, p_work->character[i][j], p_work->plt, p_work->cel, &setup,
                                                   CELL_ACTOR_SURFACE_MAIN, heapId);
             CellActor_SetPalette(p_work->icon[i][j],
-                                 PokemonIcon_GetPalette(species, poke.form[j], poke.gender[j], FALSE), 0);
+                                 PokemonIcon_GetPalette(species, pokemon.form[j], pokemon.gender[j], FALSE), 0);
             CellActor_SetObjMode(p_work->icon[i][j], 1);
-            if (poke.species[j] == 0) {
+            if (pokemon.species[j] == 0) {
                 CellActor_SetVisible(p_work->icon[i][j], FALSE);
             } else {
                 CellActor_SetVisible(p_work->icon[i][j], TRUE);
@@ -743,7 +743,7 @@ static void BattleRecorderBattleVideoRankList_DeleteIcons(BattleRecorderBattleVi
     for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_ROW_MAX; i++) {
         for (j = 0; j < BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_COL_MAX; j++) {
             if (p_work->icon[i][j] != NULL) {
-                CellActorSystem_FreeChars(p_work->chr[i][j]);
+                CellActorSystem_FreeChars(p_work->character[i][j]);
                 CellActor_Delete(p_work->icon[i][j]);
                 p_work->icon[i][j] = NULL;
             }
@@ -807,27 +807,28 @@ static void BattleRecorderBattleVideoRankList_ScrollIcons(BattleRecorderBattleVi
     }
 
     for (col = 0; col < BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_COL_MAX; col++) {
-        BattleRecorderBattleVideoRankPokemonData poke;
+        BattleRecorderBattleVideoRankPokemonData pokemon;
 
         if (slide == 1) {
             row = BATTLE_RECORDER_BATTLE_VIDEO_RANK_ICON_ROW_MAX - 1;
         } else if (slide == -1) {
             row = 0;
         }
-        BattleRecorderBattleVideoRank_GetPokemonData(&p_work->p_outline->data[row + list], &poke);
-        if (poke.species[col] != 0) {
-            NNSG2dCharacterData *chr;
+        BattleRecorderBattleVideoRank_GetPokemonData(&p_work->p_outline->data[row + list], &pokemon);
+        if (pokemon.species[col] != 0) {
+            NNSG2dCharacterData *character;
             NNSG2dImageProxy proxy;
             void *buf;
 
             buf = GFL_G2DIOReadOBJNCGRArc(
-                handle, PokemonParty_GetIconIndex(poke.species[col], poke.form[col], poke.gender[col], FALSE), FALSE,
-                &chr, HEAPID_TAIL(heapId));
-            CellActorSystem_ReplaceCharData(p_work->chr[p_work->characterTop][col], chr);
-            CellActorSystem_GetCharProxy(p_work->chr[p_work->characterTop][col], &proxy);
+                handle, PokemonParty_GetIconIndex(pokemon.species[col], pokemon.form[col], pokemon.gender[col], FALSE),
+                FALSE, &character, HEAPID_TAIL(heapId));
+            CellActorSystem_ReplaceCharData(p_work->character[p_work->characterTop][col], character);
+            CellActorSystem_GetCharProxy(p_work->character[p_work->characterTop][col], &proxy);
             CellActor_SetImageProxy(p_work->icon[row][col], &proxy);
-            CellActor_SetPalette(p_work->icon[row][col],
-                                 PokemonIcon_GetPalette(poke.species[col], poke.form[col], poke.gender[col], FALSE), 0);
+            CellActor_SetPalette(
+                p_work->icon[row][col],
+                PokemonIcon_GetPalette(pokemon.species[col], pokemon.form[col], pokemon.gender[col], FALSE), 0);
             GFL_HeapFree(buf);
             CellActor_SetVisible(p_work->icon[row][col], TRUE);
         } else {
@@ -847,7 +848,7 @@ static void BattleRecorderBattleVideoRankList_ScrollIcons(BattleRecorderBattleVi
 
 // The Pokémon shown for a video; multi modes use the first and third groups of three slots.
 static void BattleRecorderBattleVideoRank_GetPokemonData(BattleRecorderOutline *outline,
-                                                         BattleRecorderBattleVideoRankPokemonData *poke) {
+                                                         BattleRecorderBattleVideoRankPokemonData *pokemon) {
     BattleRecHeader *header;
     u32 form;
     BOOL isMultiMode;
@@ -856,7 +857,7 @@ static void BattleRecorderBattleVideoRank_GetPokemonData(BattleRecorderOutline *
     int idx = 0;
     int i;
 
-    MI_CpuFill8(poke, 0, sizeof(BattleRecorderBattleVideoRankPokemonData));
+    MI_CpuFill8(pokemon, 0, sizeof(BattleRecorderBattleVideoRankPokemonData));
     header = &outline->header;
     modeIndex = BattleRecord_GetHeaderValue(header, BATTLE_RECORD_HEADER_MODE, 0);
     switch (modeIndex) {
@@ -888,9 +889,9 @@ static void BattleRecorderBattleVideoRank_GetPokemonData(BattleRecorderOutline *
             species = 0;
         }
         if (species != 0) {
-            poke->species[idx] = species;
-            poke->form[idx] = form;
-            poke->gender[idx] = gender;
+            pokemon->species[idx] = species;
+            pokemon->form[idx] = form;
+            pokemon->gender[idx] = gender;
             idx++;
         }
     }

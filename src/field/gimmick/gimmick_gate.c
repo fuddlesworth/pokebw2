@@ -765,7 +765,7 @@ void GimmickGate_AddWeatherMessage(GimmickGateWork *work) {
 void GimmickGate_AddSwarmMessage(GimmickGateWork *work) {
     u16 zone;
     WordSet *wordSet;
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *zoneName;
     ElboardMessageArg arg;
 
@@ -775,11 +775,11 @@ void GimmickGate_AddSwarmMessage(GimmickGateWork *work) {
         return;
     }
     wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-    msgData = GFL_MessageSystemLoadData(0, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PLACE_NAMES, work->heapId);
-    zoneName = GFL_MessageDataLoadStringBufferNew(msgData, ZoneData_GetPlaceNameID(zone));
+    messageData = GFL_MessageSystemLoadData(0, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PLACE_NAMES, work->heapId);
+    zoneName = GFL_MessageDataLoadStringBufferNew(messageData, ZoneData_GetPlaceNameID(zone));
     GFL_WordSetSetStringBuffer(wordSet, 0, zoneName, 0, 1, 0);
     GFL_StringBufFree(zoneName);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     arg.animation = sMessageAnimations[GIMMICK_GATE_SLOT_SWARM];
     arg.name = sBoardNames[GIMMICK_GATE_SLOT_SWARM];
     arg.plName = sBoardPlNames[GIMMICK_GATE_SLOT_SWARM];

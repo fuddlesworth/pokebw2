@@ -183,7 +183,7 @@ static void LocalXtransceiverCallMode_GetSelectSetup(LocalTvtCallMode *mode, Loc
     setup->rival = getHollow_RivalData(GameData_GetSaveControl(mode->setup.gameData));
     setup->message = mode->setup.message;
     setup->unit = mode->setup.unit;
-    setup->msgData = LocalXtransceiverMessage_GetMenuMessageData(mode->setup.message);
+    setup->messageData = LocalXtransceiverMessage_GetMenuMessageData(mode->setup.message);
     // Nobody can be called from the Plasma Frigate
     if (GetZoneParentZone(PlayerState_GetZoneID(GameData_GetPlayerState(mode->setup.gameData))) ==
         ZONE_PLASMA_FRIGATE) {
@@ -289,7 +289,7 @@ static void LocalXtransceiverCallMode_StartPerson(LocalTvtCallMode *mode, LocalT
                                        mode->setup.gameData, mode->heapId);
         break;
     }
-    LocalXtransceiverCharacter_Start(mode->setup.chara, setups, 2);
+    LocalXtransceiverCharacter_Start(mode->setup.character, setups, 2);
 }
 
 static void LocalXtransceiverCallMode_SequenceFadeInSelect(LocalTvtSeq *seq, int *step, void *work) {
@@ -328,7 +328,7 @@ static void LocalXtransceiverCallMode_SequenceFadeInCall(LocalTvtSeq *seq, int *
         LocalXtransceiverCallMode_StartPerson(mode, &funcs);
         MI_CpuFill8(&setup, 0, sizeof(setup));
         setup.message = mode->setup.message;
-        setup.chara = mode->setup.chara;
+        setup.character = mode->setup.character;
         setup.unit = mode->setup.unit;
         setup.callData = mode->callData;
         mode->person = LocalXtransceiverPerson_Create(&funcs, &setup, mode->heapId);
@@ -336,8 +336,8 @@ static void LocalXtransceiverCallMode_SequenceFadeInCall(LocalTvtSeq *seq, int *
         break;
     }
     case LOCAL_XTRANSCEIVER_CALL_FADE_IN_CALL_WAIT_FACES:
-        if (LocalXtransceiverCharacter_IsReady(mode->setup.chara)) {
-            LocalXtransceiverCharacter_SetVisible(mode->setup.chara, TRUE);
+        if (LocalXtransceiverCharacter_IsReady(mode->setup.character)) {
+            LocalXtransceiverCharacter_SetVisible(mode->setup.character, TRUE);
             (*step)++;
         }
         break;
@@ -428,7 +428,7 @@ static void LocalXtransceiverCallMode_SequenceCall(LocalTvtSeq *seq, int *step, 
             LocalXtransceiverCallMode_StartPerson(mode, &funcs);
             MI_CpuFill8(&setup, 0, sizeof(setup));
             setup.message = mode->setup.message;
-            setup.chara = mode->setup.chara;
+            setup.character = mode->setup.character;
             setup.unit = mode->setup.unit;
             setup.callData = mode->callData;
             mode->person = LocalXtransceiverPerson_Create(&funcs, &setup, mode->heapId);
@@ -438,8 +438,8 @@ static void LocalXtransceiverCallMode_SequenceCall(LocalTvtSeq *seq, int *step, 
         }
         break;
     case LOCAL_XTRANSCEIVER_CALL_CALL_WAIT_FACES:
-        if (LocalXtransceiverCharacter_IsReady(mode->setup.chara)) {
-            LocalXtransceiverCharacter_SetVisible(mode->setup.chara, TRUE);
+        if (LocalXtransceiverCharacter_IsReady(mode->setup.character)) {
+            LocalXtransceiverCharacter_SetVisible(mode->setup.character, TRUE);
             GFL_SoundSEPlay(SEQ_SE_SYS_72);
             (*step)++;
         }
@@ -460,7 +460,7 @@ static void LocalXtransceiverCallMode_SequenceCall(LocalTvtSeq *seq, int *step, 
         if (mode->timer++ > 30) {
             GFL_SoundSEPlay(SEQ_SE_SYS_72);
             if (mode->setup.mode == LOCAL_XTRANSCEIVER_CALL_MODE_SELECT) {
-                LocalXtransceiverCharacter_SetVisible(mode->setup.chara, FALSE);
+                LocalXtransceiverCharacter_SetVisible(mode->setup.character, FALSE);
                 LocalXtransceiverSequence_SetNext(seq, LocalXtransceiverCallMode_SequenceSelect);
             } else {
                 LocalXtransceiverSequence_SetNext(seq, LocalXtransceiverCallMode_SequenceFadeOut);

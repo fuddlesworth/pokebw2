@@ -169,7 +169,7 @@ enum {
 
 // An entry of the list, file 1 of the end archive
 typedef struct {
-    u32 msgId;
+    u32 messageId;
     // The frames to wait after it, or the y of a title
     u16 wait;
     u8 command;
@@ -220,7 +220,7 @@ typedef struct {
     ArcTool *arc;
     TCB *vblankTask;
     Font *fonts[2];
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *stringBuffer;
     StaffRollLineBitmap lineBitmaps[LINE_BITMAP_MAX];
     u16 lineBitmapCount;
@@ -778,7 +778,7 @@ static void StaffRoll_FreeVBlank(StaffRollWork *data) {
 }
 
 static void StaffRoll_InitMessage(StaffRollWork *data) {
-    data->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_STAFF_ROLL, HEAPID_STAFF_ROLL);
+    data->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_STAFF_ROLL, HEAPID_STAFF_ROLL);
     data->stringBuffer = GFL_StringBufCreate(128, HEAPID_STAFF_ROLL);
     data->fonts[0] = GFL_FontCreate(ARCID_FONT, 0, 1, FALSE, HEAPID_STAFF_ROLL);
     data->fonts[1] = GFL_FontCreate(ARCID_FONT, 2, 1, FALSE, HEAPID_STAFF_ROLL);
@@ -788,7 +788,7 @@ static void StaffRoll_FreeMessage(StaffRollWork *data) {
     GFL_FontFree(data->fonts[1]);
     GFL_FontFree(data->fonts[0]);
     GFL_StringBufFree(data->stringBuffer);
-    GFL_MessageDataFree(data->msgData);
+    GFL_MessageDataFree(data->messageData);
 }
 
 // Creates a bitmap for each pair of lines that scroll together, a name line followed by one that waits for nothing
@@ -802,9 +802,9 @@ static void StaffRoll_CreateLineBitmaps(StaffRollWork *data) {
         if (line->command == COMMAND_END) {
             return;
         }
-        if (line->command == COMMAND_LINE && line->msgId != LINE_NO_MESSAGE) {
+        if (line->command == COMMAND_LINE && line->messageId != LINE_NO_MESSAGE) {
             next = &data->lines[i + 1];
-            if (next->wait == 0 && next->command == COMMAND_LINE && next->msgId != LINE_NO_MESSAGE) {
+            if (next->wait == 0 && next->command == COMMAND_LINE && next->messageId != LINE_NO_MESSAGE) {
                 data->lineBitmaps[data->lineBitmapCount].bitmap = GFL_BitmapCreate(32, 2, 0x20, HEAPID_STAFF_ROLL);
                 data->lineBitmaps[data->lineBitmapCount].line = i;
                 data->lineBitmapCount++;
@@ -974,7 +974,7 @@ static void StaffRoll_Scroll(StaffRollWork *data) {
 static void StaffRoll_DrawLine(StaffRollWork *data, StaffRollLine *line, GFLBitmap *bitmap, int y) {
     int x;
 
-    GFL_MessageDataLoadStringBuffer(data->msgData, line->msgId, data->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(data->messageData, line->messageId, data->stringBuffer);
     if (line->align == ALIGN_LEFT) {
         x = line->x + line->offset;
     } else if (line->align == ALIGN_RIGHT) {
@@ -1375,7 +1375,7 @@ static u32 StaffRollPicture_GetFileID(StaffRollPicture *picture, u32 kind, u32 g
 
 // A line that scrolls alone, or the end of a block when its message is 0xffff
 static BOOL StaffRollCommand_Line(StaffRollWork *data, StaffRollLine *line) {
-    if (line->msgId == LINE_NO_MESSAGE) {
+    if (line->messageId == LINE_NO_MESSAGE) {
         data->waitFrames = line->wait;
         data->state = ROLL_WAIT;
         return TRUE;

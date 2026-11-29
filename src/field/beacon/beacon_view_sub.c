@@ -403,7 +403,7 @@ int BeaconView_HitTestButton(BeaconViewWork *work, BeaconViewTouch *touch) {
 }
 
 static void BeaconView_ExpandMessage(BeaconViewWork *work, u8 messageId) {
-    GFL_MessageDataLoadStringBuffer(work->msgData, messageId, work->stringTemplate);
+    GFL_MessageDataLoadStringBuffer(work->messageData, messageId, work->stringTemplate);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->stringExpand, work->stringTemplate);
 }
 

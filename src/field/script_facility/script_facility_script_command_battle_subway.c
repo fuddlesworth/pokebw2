@@ -390,27 +390,27 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
         ZoneSpawnInfo spawn;
         FieldPlayer *player = Field_GetPlayer(field);
         u32 dir = FieldPlayer_GetFaceDirection(player);
-        int warpDir;
+        int warpDirection;
 
         FieldPlayer_GetWPosition(player, &pos);
         switch (dir) {
         case DIR_UP:
-            warpDir = WARP_DIRECTION_UP;
+            warpDirection = WARP_DIRECTION_UP;
             break;
         case DIR_DOWN:
-            warpDir = WARP_DIRECTION_DOWN;
+            warpDirection = WARP_DIRECTION_DOWN;
             break;
         case DIR_LEFT:
-            warpDir = WARP_DIRECTION_LEFT;
+            warpDirection = WARP_DIRECTION_LEFT;
             break;
         case DIR_RIGHT:
-            warpDir = WARP_DIRECTION_RIGHT;
+            warpDirection = WARP_DIRECTION_RIGHT;
             break;
         default:
-            warpDir = 0;
+            warpDirection = 0;
             break;
         }
-        CreateZoneChangeData(&spawn, Field_GetPlayerStateZoneID(field), warpDir, pos.x, pos.y, pos.z);
+        CreateZoneChangeData(&spawn, Field_GetPlayerStateZoneID(field), warpDirection, pos.x, pos.y, pos.z);
         GameData_SetNextZone(gameData, &spawn);
         EventWork_FlagSet(eventWork, FLAG_BATTLE_SUBWAY_ON_TRAIN);
         break;

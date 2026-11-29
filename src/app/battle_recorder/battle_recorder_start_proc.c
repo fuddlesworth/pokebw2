@@ -21,7 +21,7 @@
 typedef struct {
     BrSeq *seq;
     HeapID heapId;
-    BrMsgWin *msgWin;
+    BrMsgWin *messageWindow;
     PrintQueue *que;
     u32 cnt;
     // For the main and the sub screen
@@ -153,10 +153,10 @@ static void BattleRecorderStart_SequenceOpen(BrSeq *p_seqwk, u32 *p_sequence, vo
         Font *font;
         MsgData *msg;
 
-        work->msgWin = BattleRecorderMessageWindow_Init(4, 8, 16, 16, 2, 14, work->que, work->heapId);
+        work->messageWindow = BattleRecorderMessageWindow_Init(4, 8, 16, 16, 2, 14, work->que, work->heapId);
         font = BattleRecorderResource_GetFont(work->param->res);
         msg = BattleRecorderResource_GetMessageData(work->param->res);
-        BattleRecorderMessageWindow_Print(work->msgWin, msg, 0xe4, font, 0x440);
+        BattleRecorderMessageWindow_Print(work->messageWindow, msg, 0xe4, font, 0x440);
         BattleRecorderFade_StartFadeEx(work->param->fade, BATTLE_RECORDER_FADE_TYPE_PLTT,
                                        BATTLE_RECORDER_FADE_PLTT_SUB_BG12_13_WHITE, BATTLE_RECORDER_FADE_DIRECTION_OUT,
                                        4);
@@ -182,8 +182,8 @@ static void BattleRecorderStart_SequenceOpen(BrSeq *p_seqwk, u32 *p_sequence, vo
     case SEQUENCE_TOUCH_WAIT:
         if (GFL_HIDIsTouchPressed()) {
             GFL_SoundSEPlay(SEQ_SE_BREC_02);
-            BattleRecorderMessageWindow_Exit(work->msgWin);
-            work->msgWin = NULL;
+            BattleRecorderMessageWindow_Exit(work->messageWindow);
+            work->messageWindow = NULL;
             GFL_BGSystemLoadScript(4);
             *p_sequence = SEQUENCE_OPEN_START;
         }
@@ -223,8 +223,8 @@ static void BattleRecorderStart_SequenceOpen(BrSeq *p_seqwk, u32 *p_sequence, vo
         break;
     }
 
-    if (work->msgWin != NULL) {
-        BattleRecorderMessageWindow_Main(work->msgWin);
+    if (work->messageWindow != NULL) {
+        BattleRecorderMessageWindow_Main(work->messageWindow);
     }
 }
 

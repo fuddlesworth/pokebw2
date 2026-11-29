@@ -18,14 +18,14 @@ void GameSyncMessage_Free(GSyncMessage *msg);
 // Prints the loaded string, at once or a character at a time
 void GameSyncMessage_PrintLoaded(GSyncMessage *msg, BOOL now);
 // Prints a message: GameSyncMessage_PrintStream a character at a time, GameSyncMessage_Print at once
-void GameSyncMessage_PrintStream(GSyncMessage *msg, u32 msgId);
-void GameSyncMessage_Print(GSyncMessage *msg, u32 msgId);
+void GameSyncMessage_PrintStream(GSyncMessage *msg, u32 messageId);
+void GameSyncMessage_Print(GSyncMessage *msg, u32 messageId);
 // Loads a message with a Pokémon's nickname as word 0 and a number as word 1, to print
-void GameSyncMessage_FormatPokemonNumber(GSyncMessage *msg, u32 msgId, s32 number, PartyPkm *pkm);
+void GameSyncMessage_FormatPokemonNumber(GSyncMessage *msg, u32 messageId, s32 number, PartyPkm *pkm);
 BOOL GameSyncMessage_IsPrintFinished(GSyncMessage *msg);
 void GameSyncMessage_ClearMessage(GSyncMessage *msg);
 AppTaskMenu *GameSyncMessage_CreateYesNumber(GSyncMessage *msg, int pos);
-void GameSyncMessage_LoadString(GSyncMessage *msg, u32 msgId);
+void GameSyncMessage_LoadString(GSyncMessage *msg, u32 messageId);
 // The info window, with the loaded string, at a row and height of its own or the default ones
 void GameSyncMessage_PrintInfoAt(GSyncMessage *msg, int y, int height);
 void GameSyncMessage_PrintInfo(GSyncMessage *msg);

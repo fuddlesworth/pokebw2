@@ -104,11 +104,11 @@ typedef struct {
     CellActorUnit *actorUnit;
     CellActor *actors[POKEDEX_SEARCH_OBJ_COUNT];
     u32 charResource[POKEDEX_SEARCH_CHAR_RESOURCE_COUNT];
-    u32 paletteRes[POKEDEX_SEARCH_PALETTE_RESOURCE_COUNT];
+    u32 paletteResource[POKEDEX_SEARCH_PALETTE_RESOURCE_COUNT];
     u32 cellResource[POKEDEX_SEARCH_CELL_RESOURCE_COUNT];
     PrintWindow windows[POKEDEX_SEARCH_WIN_COUNT];
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     StrBuf *stringBuffer;
     PrintQueue *printQueue;

@@ -85,7 +85,7 @@ typedef struct {
     Font *font;
     PrintQueue *printQueue;
     TCB *vblankTask;
-    MsgData *msgData;
+    MsgData *messageData;
     BmpWin *windows[WINDOW_COUNT];
     BOOL printed[WINDOW_COUNT];
     u8 slideWait;
@@ -312,7 +312,7 @@ static void RegionalPokedexAward_InitText(RegionalPokedexAwardWork *work) {
     StrBuf *stringBuffer;
     u8 i;
 
-    work->msgData = NULL;
+    work->messageData = NULL;
     for (i = 0; i < WINDOW_COUNT; i++) {
         work->windows[i] = NULL;
         work->printed[i] = FALSE;
@@ -320,7 +320,7 @@ static void RegionalPokedexAward_InitText(RegionalPokedexAwardWork *work) {
     work->printed[0] = TRUE;
     work->printed[1] = TRUE;
     GFL_G2DIOLoadNCLR(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0, 0x1e0, 0x20, work->heapId);
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_TITLE, work->heapId);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_TITLE, work->heapId);
     for (i = 0; i < WINDOW_COUNT; i++) {
         const RegionalPokedexAwardWindowSetup *setup = &sRegionalPokedexAwardWindowSetups[i];
 
@@ -331,7 +331,7 @@ static void RegionalPokedexAward_InitText(RegionalPokedexAwardWork *work) {
     }
 
     wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-    format = GFL_MessageDataLoadStringBufferNew(work->msgData, ScriptTitle_Text_Player);
+    format = GFL_MessageDataLoadStringBufferNew(work->messageData, ScriptTitle_Text_Player);
     stringBuffer = GFL_StringBufCreate(32, work->heapId);
     copyVarForText(wordSet, 0, playerInfo);
     GFL_WordSetFormatStringBuffer(wordSet, stringBuffer, format);
@@ -341,12 +341,12 @@ static void RegionalPokedexAward_InitText(RegionalPokedexAwardWork *work) {
     GFL_StringBufFree(format);
     GFL_WordSetSystemFree(wordSet);
 
-    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData, ScriptTitle_Text_DocumentCertifiesHaveMade);
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, ScriptTitle_Text_DocumentCertifiesHaveMade);
     PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(work->windows[WINDOW_CERTIFIES]), 0, 0, stringBuffer,
                           work->font, PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(stringBuffer);
 
-    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData, ScriptTitle_Text_GameFreakAllStaff);
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, ScriptTitle_Text_GameFreakAllStaff);
     PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(work->windows[WINDOW_STAFF]), 0, 0, stringBuffer,
                           work->font, PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(stringBuffer);
@@ -365,8 +365,8 @@ static void RegionalPokedexAward_FreeText(RegionalPokedexAwardWork *work) {
             BmpWindow_Free(work->windows[i]);
         }
     }
-    if (work->msgData != NULL) {
-        GFL_MessageDataFree(work->msgData);
+    if (work->messageData != NULL) {
+        GFL_MessageDataFree(work->messageData);
     }
 }
 

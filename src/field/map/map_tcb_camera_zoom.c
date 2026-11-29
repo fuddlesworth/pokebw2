@@ -27,7 +27,7 @@ static void FieldCameraZoomTCB_Calculation(FieldCameraZoomTCB *zoom);
 void FieldCameraZoomTCB_CreateLinear(Field *field, u32 frameCount, fx32 zoomDelta) {
     HeapID heapId = Field_GetHeapID(field);
     FieldCamera *camera = Field_GetCameraSystem(field);
-    TCBManager *tcbMgr = Field_GetTCBManager(field);
+    TCBManager *tcbManager = Field_GetTCBManager(field);
     FieldCameraZoomTCB *zoom =
         GFL_HeapAllocate(HEAPID_TAIL(heapId), sizeof(FieldCameraZoomTCB), FALSE, "fieldmap_tcb_camera_zoom.c", 68);
 
@@ -36,13 +36,13 @@ void FieldCameraZoomTCB_CreateLinear(Field *field, u32 frameCount, fx32 zoomDelt
     zoom->startZoom = FieldCamera_CoordsGetZoom(camera);
     zoom->endZoom = zoomDelta + FieldCamera_CoordsGetZoom(camera);
     zoom->field = field;
-    GFL_TCBManagerAddTask(tcbMgr, FieldCameraZoomTCB_LinearCallback, zoom, 0);
+    GFL_TCBManagerAddTask(tcbManager, FieldCameraZoomTCB_LinearCallback, zoom, 0);
 }
 
 void FieldCameraZoomTCB_Create(Field *field, u32 frameCount, fx32 zoomDelta) {
     HeapID heapId = Field_GetHeapID(field);
     FieldCamera *camera = Field_GetCameraSystem(field);
-    TCBManager *tcbMgr = Field_GetTCBManager(field);
+    TCBManager *tcbManager = Field_GetTCBManager(field);
     FieldCameraZoomTCB *zoom =
         GFL_HeapAllocate(HEAPID_TAIL(heapId), sizeof(FieldCameraZoomTCB), FALSE, "fieldmap_tcb_camera_zoom.c", 95);
 
@@ -51,7 +51,7 @@ void FieldCameraZoomTCB_Create(Field *field, u32 frameCount, fx32 zoomDelta) {
     zoom->startZoom = FieldCamera_CoordsGetZoom(camera);
     zoom->endZoom = zoomDelta + FieldCamera_CoordsGetZoom(camera);
     zoom->field = field;
-    GFL_TCBManagerAddTask(tcbMgr, FieldCameraZoomTCB_Callback, zoom, 0);
+    GFL_TCBManagerAddTask(tcbManager, FieldCameraZoomTCB_Callback, zoom, 0);
 }
 
 static void FieldCameraZoomTCB_LinearCallback(TCB *tcb, void *data) {

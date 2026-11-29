@@ -362,7 +362,7 @@ static void BeaconDetailSub_SetActorPosition(CellActor *actor, s16 x, s16 y, u16
 
 // Loads a message into the text buffer, with the words set
 static void BeaconDetailSub_FormatMessage(BeaconDetailWork *work, u8 messageId) {
-    GFL_MessageDataLoadStringBuffer(work->msgData, messageId, work->formatBuf);
+    GFL_MessageDataLoadStringBuffer(work->messageData, messageId, work->formatBuf);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->textBuf, work->formatBuf);
 }
 
@@ -380,7 +380,7 @@ static void BeaconDetailSub_DrawLabels(BeaconDetailWork *work) {
     int j;
 
     for (i = 0; i < 4; i++) {
-        GFL_MessageDataLoadStringBuffer(work->msgData, BeaconDetail_Text_Name + i, work->formatBuf);
+        GFL_MessageDataLoadStringBuffer(work->messageData, BeaconDetail_Text_Name + i, work->formatBuf);
         for (j = 0; j < BEACON_DETAIL_PANEL_COUNT; j++) {
             BeaconDetailPanel *panel = &work->panels[j];
 
@@ -389,7 +389,7 @@ static void BeaconDetailSub_DrawLabels(BeaconDetailWork *work) {
             BmpWindow_TransferNow(panel->windows[i].window);
         }
     }
-    GFL_MessageDataLoadStringBuffer(work->msgData, BeaconDetail_Text_From, work->formatBuf);
+    GFL_MessageDataLoadStringBuffer(work->messageData, BeaconDetail_Text_From, work->formatBuf);
     for (i = 0; i < BEACON_DETAIL_PANEL_COUNT; i++) {
         BeaconDetailPanel *panel = &work->panels[i];
 
@@ -398,7 +398,7 @@ static void BeaconDetailSub_DrawLabels(BeaconDetailWork *work) {
                               PRINT_COLOR(15, 14, 3));
         BmpWindow_TransferNow(panel->windows[BEACON_DETAIL_WINDOW_FROM].window);
     }
-    GFL_MessageDataLoadStringBuffer(work->msgData, BeaconDetail_Text_NumberTimesThankedNumber, work->formatBuf);
+    GFL_MessageDataLoadStringBuffer(work->messageData, BeaconDetail_Text_NumberTimesThankedNumber, work->formatBuf);
     for (i = 0; i < BEACON_DETAIL_PANEL_COUNT; i++) {
         BeaconDetailPanel *panel = &work->panels[i];
 

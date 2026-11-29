@@ -119,7 +119,7 @@ typedef struct {
     WorldTournamentOv326Param *param;
     Font *font;
     PrintQueue *printQueue;
-    MsgData *msgData[2];
+    MsgData *messageData[2];
     PrintWindow windows[WIN_RECORD_WINDOW_COUNT];
     WordSet *wordSet;
     int seq;
@@ -228,7 +228,7 @@ static void WinRecord_InitWindows(WinRecordWork *work);
 static void WinRecord_Print(WinRecordWork *work, int window, int x, int y, const StrBuf *stringBuffer, u32 align,
                             u16 color);
 static void WinRecord_ExitWindows(WinRecordWork *work);
-static void WinRecord_PrintMessage(WinRecordWork *work, int window, u32 msgId, int x, int y, u32 align);
+static void WinRecord_PrintMessage(WinRecordWork *work, int window, u32 messageId, int x, int y, u32 align);
 static void WinRecord_PrintTotal(WinRecordWork *work);
 static void WinRecord_InitTouch(WinRecordWork *work);
 static void WinRecord_InitWins(WinRecordWork *work);
@@ -246,11 +246,11 @@ static void WinRecord_FreeList(WinRecordWork *work);
 static void WinRecord_ListPrint(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG);
 static void WinRecord_ListSelect(void *work, u32 index, BOOL moved);
 static void WinRecord_ListScroll(void *work, s16 delta);
-static void WinRecord_PrintItem(WinRecordWork *work, u32 index, PrintWindow *window, MsgData *msgData);
-static void WinRecord_PrintItemAt(WinRecordWork *work, PrintWindow *window, PrintQueue *queue, MsgData *msgData,
-                                  u32 msgId, u16 color, int y, u32 index);
-static void WinRecord_PrintItemLine(WinRecordWork *work, PrintWindow *window, PrintQueue *queue, MsgData *msgData,
-                                    u32 msgId, u32 index);
+static void WinRecord_PrintItem(WinRecordWork *work, u32 index, PrintWindow *window, MsgData *messageData);
+static void WinRecord_PrintItemAt(WinRecordWork *work, PrintWindow *window, PrintQueue *queue, MsgData *messageData,
+                                  u32 messageId, u16 color, int y, u32 index);
+static void WinRecord_PrintItemLine(WinRecordWork *work, PrintWindow *window, PrintQueue *queue, MsgData *messageData,
+                                    u32 messageId, u32 index);
 static void WinRecord_UpdateScrollBar(WinRecordWork *work);
 static void WinRecord_ScrollBG(WinRecordWork *work);
 static void WinRecord_ListInput(WinRecordWork *work, BOOL updated);
@@ -408,8 +408,8 @@ static BOOL WinRecord_Init(GameProc *proc, u32 *state, void *param, void *data) 
     work->param = param;
     work->graphic = WinRecordGraphic_Create(0, work->heapId);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
-    work->msgData[0] = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIN_RECORD, work->heapId);
-    work->msgData[1] = NULL;
+    work->messageData[0] = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIN_RECORD, work->heapId);
+    work->messageData[1] = NULL;
     work->printQueue = PrintQueue_CreateDefault(work->heapId);
     work->wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
     WinRecord_InitWork(work);
@@ -429,15 +429,15 @@ static BOOL WinRecord_Exit(GameProc *proc, u32 *state, void *param, void *data) 
     }
     WinRecord_ExitWork(work);
     for (i = 0; i < 2; i++) {
-        if (work->msgData[i] != NULL) {
+        if (work->messageData[i] != NULL) {
             // BUG: Frees the first message data for each of them. It is latent and harmless, as only the first is ever
             // loaded
 #ifdef BUGFIX
-            GFL_MessageDataFree(work->msgData[i]);
+            GFL_MessageDataFree(work->messageData[i]);
 #else
-            GFL_MessageDataFree(work->msgData[0]);
+            GFL_MessageDataFree(work->messageData[0]);
 #endif
-            work->msgData[i] = NULL;
+            work->messageData[i] = NULL;
         }
     }
     GFL_WordSetSystemFree(work->wordSet);
@@ -857,8 +857,8 @@ static void WinRecord_ExitWindows(WinRecordWork *work) {
     }
 }
 
-static void WinRecord_PrintMessage(WinRecordWork *work, int window, u32 msgId, int x, int y, u32 align) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], msgId);
+static void WinRecord_PrintMessage(WinRecordWork *work, int window, u32 messageId, int x, int y, u32 align) {
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData[0], messageId);
 
     WinRecord_Print(work, window, x, y, stringBuffer, align, 0x3c40);
     GFL_StringBufFree(stringBuffer);
@@ -873,7 +873,7 @@ static void WinRecord_PrintTotal(WinRecordWork *work) {
     StrBuf *format;
     StrBuf *number;
 
-    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], WinRecord_Text_Name);
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData[0], WinRecord_Text_Name);
     WinRecord_Print(work, 1, 0, 0, stringBuffer, 0, 0x39e0);
     GFL_StringBufFree(stringBuffer);
 
@@ -881,14 +881,14 @@ static void WinRecord_PrintTotal(WinRecordWork *work) {
     textCopy(work->param->playerInfo->name, name);
     GFL_WordSetSetStringBuffer(work->wordSet, 0, name, 0, 1, 2);
     stringBuffer = GFL_StringBufCreate(64, work->heapId);
-    format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], WinRecord_Text_Empty_3);
+    format = GFL_MessageDataLoadStringBufferNew(work->messageData[0], WinRecord_Text_Empty_3);
     GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, format);
     WinRecord_Print(work, 2, 0, 0, stringBuffer, 0, 0x39e0);
     GFL_StringBufFree(format);
     GFL_StringBufFree(name);
     GFL_StringBufFree(stringBuffer);
 
-    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], WinRecord_Text_TotalWins);
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData[0], WinRecord_Text_TotalWins);
     WinRecord_Print(work, 3, 0, 0, stringBuffer, 0, 0x39e0);
     GFL_StringBufFree(stringBuffer);
 
@@ -896,7 +896,7 @@ static void WinRecord_PrintTotal(WinRecordWork *work) {
     GFL_WordSetFormatNumber(number, work->totalWins, 4, 1, TRUE);
     GFL_WordSetSetStringBuffer(work->wordSet, 0, number, 0, 1, 2);
     stringBuffer = GFL_StringBufCreate(64, work->heapId);
-    format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], WinRecord_Text_Empty_2);
+    format = GFL_MessageDataLoadStringBufferNew(work->messageData[0], WinRecord_Text_Empty_2);
     GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, format);
     WinRecord_Print(work, 4, 0, 0, stringBuffer, 0, 0x39e0);
     GFL_StringBufFree(format);
@@ -1191,7 +1191,7 @@ static void WinRecord_FreeList(WinRecordWork *work) {
 static void WinRecord_ListPrint(void *data, u32 index, PrintWindow *window, s16 y, BOOL firstBG) {
     WinRecordWork *work = data;
 
-    WinRecord_PrintItem(work, index, window, work->msgData[0]);
+    WinRecord_PrintItem(work, index, window, work->messageData[0]);
 }
 
 static void WinRecord_ListSelect(void *data, u32 index, BOOL moved) {
@@ -1200,28 +1200,28 @@ static void WinRecord_ListSelect(void *data, u32 index, BOOL moved) {
 static void WinRecord_ListScroll(void *data, s16 delta) {
 }
 
-static void WinRecord_PrintItem(WinRecordWork *work, u32 index, PrintWindow *window, MsgData *msgData) {
+static void WinRecord_PrintItem(WinRecordWork *work, u32 index, PrintWindow *window, MsgData *messageData) {
     PrintQueue *queue = FrameList_GetPrintQueue(work->list);
 
-    WinRecord_PrintItemLine(work, window, queue, msgData, FrameList_GetValue(work->list, index), index);
+    WinRecord_PrintItemLine(work, window, queue, messageData, FrameList_GetValue(work->list, index), index);
 }
 
-static void WinRecord_PrintItemAt(WinRecordWork *work, PrintWindow *window, PrintQueue *queue, MsgData *msgData,
-                                  u32 msgId, u16 color, int y, u32 index) {
+static void WinRecord_PrintItemAt(WinRecordWork *work, PrintWindow *window, PrintQueue *queue, MsgData *messageData,
+                                  u32 messageId, u16 color, int y, u32 index) {
     // The x of the tournament's name and of its wins
     static const u16 columns[] = { 0, 144 };
     StrBuf *stringBuffer;
     StrBuf *number;
     StrBuf *format;
 
-    stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
     PrintWindow_Print(window, queue, columns[0], y, stringBuffer, work->font, color);
     GFL_StringBufFree(stringBuffer);
     number = GFL_StringBufCreate(64, work->heapId);
     GFL_WordSetFormatNumber(number, work->wins[work->items[index]], 4, 1, TRUE);
     GFL_WordSetSetStringBuffer(work->wordSet, 0, number, 0, 1, 2);
     stringBuffer = GFL_StringBufCreate(64, work->heapId);
-    format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], WinRecord_Text_Empty_2);
+    format = GFL_MessageDataLoadStringBufferNew(work->messageData[0], WinRecord_Text_Empty_2);
     GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, format);
     PrintWindow_Print(window, queue, columns[1], y, stringBuffer, work->font, color);
     GFL_StringBufFree(number);
@@ -1229,9 +1229,9 @@ static void WinRecord_PrintItemAt(WinRecordWork *work, PrintWindow *window, Prin
     GFL_StringBufFree(stringBuffer);
 }
 
-static void WinRecord_PrintItemLine(WinRecordWork *work, PrintWindow *window, PrintQueue *queue, MsgData *msgData,
-                                    u32 msgId, u32 index) {
-    WinRecord_PrintItemAt(work, window, queue, msgData, msgId, 0x39e0, 4, index);
+static void WinRecord_PrintItemLine(WinRecordWork *work, PrintWindow *window, PrintQueue *queue, MsgData *messageData,
+                                    u32 messageId, u32 index) {
+    WinRecord_PrintItemAt(work, window, queue, messageData, messageId, 0x39e0, 4, index);
 }
 
 static void WinRecord_UpdateScrollBar(WinRecordWork *work) {

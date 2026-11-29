@@ -105,7 +105,7 @@ static void RailSlipdown_Task(TCB *tcb, void *data) {
         RailPosition railPosition;
         fx32 height;
         fx32 len;
-        fx32 dist;
+        fx32 distance;
         s32 maxSide;
         BOOL found;
         u16 count;
@@ -158,14 +158,14 @@ static void RailSlipdown_Task(TCB *tcb, void *data) {
 
         FieldRailSystem_GetLocationPosition(rail, &work->railPosition, &work->end);
         VEC_Subtract(&work->end, &work->start, &diff);
-        dist = VEC_Mag(&diff);
+        distance = VEC_Mag(&diff);
         VEC_Normalize(&diff, &diff);
         VEC_Fx16Set(&work->dir, diff.x, diff.y, diff.z);
-        dist = FX_Div(dist, SLIPDOWN_SPEED);
-        if (FX_Modf(dist, &dist) == 0) {
-            work->frames = FX_Whole(dist);
+        distance = FX_Div(distance, SLIPDOWN_SPEED);
+        if (FX_Modf(distance, &distance) == 0) {
+            work->frames = FX_Whole(distance);
         } else {
-            work->frames = FX_Whole(dist) + 1;
+            work->frames = FX_Whole(distance) + 1;
         }
         work->frame = 0;
         if (work->player != NULL) {
@@ -210,15 +210,15 @@ static void RailSlipdown_Task(TCB *tcb, void *data) {
         VecFx32 pos;
         VecFx32 eye;
         VecFx32 target;
-        fx32 dist;
+        fx32 distance;
 
         if (++work->frame >= work->frames) {
             VEC_Set(&pos, work->end.x, work->end.y, work->end.z);
             work->state = SLIPDOWN_STATE_END;
         } else {
-            dist = FX_Mul(FX32_CONST(work->frame), SLIPDOWN_SPEED);
-            VEC_Set(&pos, work->start.x + FX_Mul(work->dir.x, dist), work->start.y + FX_Mul(work->dir.y, dist),
-                    work->start.z + FX_Mul(work->dir.z, dist));
+            distance = FX_Mul(FX32_CONST(work->frame), SLIPDOWN_SPEED);
+            VEC_Set(&pos, work->start.x + FX_Mul(work->dir.x, distance), work->start.y + FX_Mul(work->dir.y, distance),
+                    work->start.z + FX_Mul(work->dir.z, distance));
             // Dust every other frame
             if (work->frame % 2 == 0) {
                 FieldEffectDust_Start(work->actor, work->effects);

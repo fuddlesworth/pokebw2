@@ -150,22 +150,22 @@ void TrainerCardBmp_DrawFront(TrainerCardWork *work, BmpWin **win, const Trainer
 
 // The name of the union room appearance's trainer class
 void TrainerCardBmp_DrawUnionView(TrainerCardWork *work, u32 view, BOOL flush) {
-    MsgData *msgData =
+    MsgData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TRAINER_CLASS_NAMES, work->heapId);
     StrBuf *stringBuffer;
     u32 width;
 
     if (TimeSigSave_IsUnionViewChanged(getTimeSigSaveBlock(work->param->gameData))) {
-        stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, UnionView_GetClassNameId(view));
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, UnionView_GetClassNameId(view));
     } else {
-        stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, 0);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, 0);
     }
     width = GFL_FontGetBlockWidth(stringBuffer, work->font, 0);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->win[TRAINER_CARD_WINDOW_UNION]), 0);
     GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(work->win[TRAINER_CARD_WINDOW_UNION]), 128 - width, 0,
                                  stringBuffer, work->font);
     GFL_StringBufFree(stringBuffer);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     if (flush) {
         BmpWindow_FlushMap(work->win[TRAINER_CARD_WINDOW_UNION]);
         BmpWindow_FlushChar(work->win[TRAINER_CARD_WINDOW_UNION]);
@@ -174,7 +174,7 @@ void TrainerCardBmp_DrawUnionView(TrainerCardWork *work, u32 view, BOOL flush) {
 }
 
 void TrainerCardBmp_DrawPersonality(TrainerCardWork *work, u32 personality, BOOL flush) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData, personality + 35);
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, personality + 35);
     u32 width = GFL_FontGetBlockWidth(stringBuffer, work->font, 0);
 
     GFL_BitmapFill(BmpWindow_GetBitmap(work->win[TRAINER_CARD_WINDOW_PERSONALITY]), 0);

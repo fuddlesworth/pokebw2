@@ -99,6 +99,6 @@ GameEvent *EncounterEffectColumns_CreateGridEvent(GameSystem *gsys);
 void EncounterEffectColumns_Update(EncEffGrid *grid);
 BOOL EncounterEffectColumns_UpdateCell(EncEffCell *cell);
 EncEff *EncounterEffect_Create(HeapID heapId, Field *field);
-void EncounterEffect_Free(EncEff *encEff);
+void EncounterEffect_Free(EncEff *encounterEffect);
 
 #endif // POKEBW2_FIELD_EFFECT_EFFECT_ENCOUNTER_EFFECT_H

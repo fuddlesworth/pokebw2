@@ -219,7 +219,7 @@ typedef struct {
 
 typedef struct {
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     PrintQueue *queue;
     WordSet *wordSet;
 } IrcSyncCheckText;
@@ -323,12 +323,13 @@ static void IrcSyncCheckWindow_InitWithColor(IrcSyncCheckWindow *win, u8 bg, u8 
                                              u8 palette, u16 color, u8 fromEnd, HeapID heapId);
 static void IrcSyncCheckWindow_Free(IrcSyncCheckWindow *win);
 static BOOL IrcSyncCheckWindow_Flush(IrcSyncCheckWindow *win, IrcSyncCheckText *text);
-static void IrcSyncCheckWindow_PrintMessage(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 msgId, int x, s16 y);
-static void IrcSyncCheckWindow_PrintMessageCentered(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 msgId);
-static void IrcSyncCheckWindow_PrintMessagePlayer(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 msgId,
+static void IrcSyncCheckWindow_PrintMessage(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 messageId, int x,
+                                            s16 y);
+static void IrcSyncCheckWindow_PrintMessageCentered(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 messageId);
+static void IrcSyncCheckWindow_PrintMessagePlayer(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 messageId,
                                                   CompatibleIrcProfile *other, s16 x, s16 y, HeapID heapId);
 static void IrcSyncCheckWindow_Clear(IrcSyncCheckWindow *win);
-static void IrcSyncCheck_PrintMessageNamed(IrcSyncCheckWindow *win, IrcSyncCheckWork *work, u32 msgId);
+static void IrcSyncCheck_PrintMessageNamed(IrcSyncCheckWindow *win, IrcSyncCheckWork *work, u32 messageId);
 static void IrcSyncCheck_SetStep(IrcSyncCheckWork *work, IrcSyncCheckStepFunction step);
 static void IrcSyncCheck_SetStepAt(IrcSyncCheckWork *work, IrcSyncCheckStepFunction step, u16 state);
 static void IrcSyncCheck_SetStepDone(IrcSyncCheckWork *work);
@@ -844,13 +845,13 @@ static void IrcSyncCheckText_Init(IrcSyncCheckText *text, BOOL keepFont, HeapID 
         text->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, heapId);
     }
     text->queue = PrintQueue_CreateDefault(heapId);
-    text->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_SYNC_CHECK, heapId);
+    text->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_SYNC_CHECK, heapId);
     text->wordSet = GFL_WordSetSystemCreateDefault(heapId);
 }
 
 static void IrcSyncCheckText_Free(IrcSyncCheckText *text) {
     GFL_WordSetSystemFree(text->wordSet);
-    GFL_MessageDataFree(text->msgData);
+    GFL_MessageDataFree(text->messageData);
     PrintQueue_Free(text->queue);
     GFL_FontFree(text->font);
     MI_CpuFill8(text, 0, sizeof(IrcSyncCheckText));
@@ -869,7 +870,7 @@ static PrintQueue *IrcSyncCheckText_GetQueue(IrcSyncCheckText *text) {
 }
 
 static MsgData *IrcSyncCheckText_GetMessageData(IrcSyncCheckText *text) {
-    return text->msgData;
+    return text->messageData;
 }
 
 static WordSet *IrcSyncCheckText_GetWordSet(IrcSyncCheckText *text) {
@@ -909,26 +910,27 @@ static BOOL IrcSyncCheckWindow_Flush(IrcSyncCheckWindow *win, IrcSyncCheckText *
     return PrintWindow_IsPrinted(&win->printWindow);
 }
 
-static void IrcSyncCheckWindow_PrintMessage(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 msgId, int x, s16 y) {
-    MsgData *msgData = IrcSyncCheckText_GetMessageData(text);
+static void IrcSyncCheckWindow_PrintMessage(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 messageId, int x,
+                                            s16 y) {
+    MsgData *messageData = IrcSyncCheckText_GetMessageData(text);
     PrintQueue *queue = IrcSyncCheckText_GetQueue(text);
     Font *font = IrcSyncCheckText_GetFont(text);
 
     GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
-    GFL_MessageDataLoadStringBuffer(msgData, msgId, win->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(messageData, messageId, win->stringBuffer);
     PrintQueue_Clear(queue);
     PrintWindow_PrintNoColor(&win->printWindow, queue, x, y, win->stringBuffer, font);
 }
 
-static void IrcSyncCheckWindow_PrintMessageCentered(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 msgId) {
-    MsgData *msgData = IrcSyncCheckText_GetMessageData(text);
+static void IrcSyncCheckWindow_PrintMessageCentered(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 messageId) {
+    MsgData *messageData = IrcSyncCheckText_GetMessageData(text);
     PrintQueue *queue = IrcSyncCheckText_GetQueue(text);
     Font *font = IrcSyncCheckText_GetFont(text);
     u16 x;
     u16 y;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
-    GFL_MessageDataLoadStringBuffer(msgData, msgId, win->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(messageData, messageId, win->stringBuffer);
     x = BmpWindow_GetSizeX(win->window) * 4;
     y = BmpWindow_GetSizeY(win->window) * 4;
     x -= (u16)(GFL_FontGetBlockWidth(win->stringBuffer, font, 0) / 2);
@@ -937,19 +939,19 @@ static void IrcSyncCheckWindow_PrintMessageCentered(IrcSyncCheckWindow *win, Irc
     PrintWindow_Print(&win->printWindow, queue, x, y, win->stringBuffer, font, PRINT_COLOR(15, 14, 4));
 }
 
-static void IrcSyncCheckWindow_PrintMessagePlayer(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 msgId,
+static void IrcSyncCheckWindow_PrintMessagePlayer(IrcSyncCheckWindow *win, IrcSyncCheckText *text, u32 messageId,
                                                   CompatibleIrcProfile *other, s16 x, s16 y, HeapID heapId) {
     WordSet *wordSet;
     PrintQueue *queue;
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *format;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
     wordSet = IrcSyncCheckText_GetWordSet(text);
-    msgData = IrcSyncCheckText_GetMessageData(text);
+    messageData = IrcSyncCheckText_GetMessageData(text);
     copyVarForText(wordSet, 0, &other->trainer);
-    format = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
+    format = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
     GFL_WordSetFormatStringBuffer(wordSet, win->stringBuffer, format);
     GFL_StringBufFree(format);
     queue = IrcSyncCheckText_GetQueue(text);
@@ -959,11 +961,11 @@ static void IrcSyncCheckWindow_PrintMessagePlayer(IrcSyncCheckWindow *win, IrcSy
 }
 
 // Prints a message with the other player's name in it, if there is a link
-static void IrcSyncCheck_PrintMessageNamed(IrcSyncCheckWindow *win, IrcSyncCheckWork *work, u32 msgId) {
+static void IrcSyncCheck_PrintMessageNamed(IrcSyncCheckWindow *win, IrcSyncCheckWork *work, u32 messageId) {
     if (work->param->gsys != NULL) {
-        IrcSyncCheckWindow_PrintMessagePlayer(win, &work->text, msgId, work->param->profile, 0, 0, HEAP_ID);
+        IrcSyncCheckWindow_PrintMessagePlayer(win, &work->text, messageId, work->param->profile, 0, 0, HEAP_ID);
     } else {
-        IrcSyncCheckWindow_PrintMessage(win, &work->text, msgId, 0, 0);
+        IrcSyncCheckWindow_PrintMessage(win, &work->text, messageId, 0, 0);
     }
 }
 

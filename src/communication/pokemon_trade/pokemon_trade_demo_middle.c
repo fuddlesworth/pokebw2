@@ -319,13 +319,15 @@ static void PokemonTradeDemoMiddle_StateMoves(PokemonTradeWork *work) {
 static void PokemonTradeDemoMiddle_ShowMessage(PokemonTradeWork *work) {
     GFL_NetSetIconScreen(FALSE, work->heapId);
     if (work->type == TRADE_TYPE_GTS_DEPOSIT) {
-        GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_WillOffered, work->stringBufferTemplate);
+        GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_WillOffered, work->stringBufferTemplate);
     } else if (work->type == TRADE_TYPE_GTS_TRADE) {
-        GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_WillSent, work->stringBufferTemplate);
+        GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_WillSent, work->stringBufferTemplate);
     } else if (work->sentPkmReturns != 0) {
-        GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_ReturningGoodBye, work->stringBufferTemplate);
+        GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_ReturningGoodBye,
+                                        work->stringBufferTemplate);
     } else {
-        GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_SendingGoodBye, work->stringBufferTemplate);
+        GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_SendingGoodBye,
+                                        work->stringBufferTemplate);
     }
     loadPokemonNicknameToStringBuffer(work->wordSet, 0,
                                       PokemonTrade_GetPkm(work, PokemonTrade_IsNegotiationType(work)));

@@ -121,7 +121,7 @@ typedef struct {
     BmpWin *window;
     BmpWin *blankWindow;
     u32 frameChars;
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *message;
     // Enables BG 1 at the next VBlank
     BOOL showBG1;
@@ -620,7 +620,7 @@ static void EggDemo_InitMessage(EggDemoParam *param, EggDemoWork *work) {
     GFL_BitmapFill(BmpWindow_GetBitmap(work->window), 15);
     BmpWindow_FlushChar(work->window);
     work->frameChars = LoadCursorImageEndOfHeap(1, 2, 0, work->heapId);
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_2250, work->heapId);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_2250, work->heapId);
     work->tcbManager = GFL_TCBExManagerCreate(work->heapId, work->heapId, 1, 0);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
     GFL_BGSystemQueueScriptLoad(1);
@@ -638,7 +638,7 @@ static void EggDemo_FreeMessage(EggDemoParam *param, EggDemoWork *work) {
         GFL_StringBufFree(work->message);
     }
     GFL_TCBExManagerFree(work->tcbManager);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_BGSystemFreeCharMemory(1, CHAR_POSITION(work->frameChars), CHAR_SIZE(work->frameChars));
     BmpWindow_Free(work->window);
     BmpWindow_Free(work->blankWindow);
@@ -670,7 +670,7 @@ static void EggDemo_Print(EggDemoParam *param, EggDemoWork *work, u32 messageId)
     if (work->message != NULL) {
         GFL_StringBufFree(work->message);
     }
-    format = GFL_MessageDataLoadStringBufferNew(work->msgData, messageId);
+    format = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
     wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
     setPartyPokemonSpeciesNameToStringBuffer(wordSet, 0, param->pkm);
     work->message = GFL_StringBufCreate(256, work->heapId);

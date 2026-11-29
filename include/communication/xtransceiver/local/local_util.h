@@ -52,7 +52,7 @@ PartyPkm *LocalXtransceiverPokemonSelect_GetPkm(LocalTvtPokeSelect *select);
 struct LocalTvtMenuSetup {
     LocalTvtMessage *message;
     CellActorUnit *unit;
-    MsgData *msgData;
+    MsgData *messageData;
     u32 items[LOCAL_XTRANSCEIVER_TOPIC_MAX];
     u32 count;
     u32 cursor;

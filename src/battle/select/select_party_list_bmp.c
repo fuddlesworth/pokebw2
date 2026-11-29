@@ -52,11 +52,11 @@ static void BattlePartyListBmp_PrintHP(BPlistWork *work, u32 windowIdx, u8 pos, 
 static void BattlePartyListBmp_DrawHPBar(BPlistWork *work, u32 windowIdx, u8 pos, u8 x, u8 y);
 static void BattlePartyListBmp_PrintAbility(BPlistWork *work, u32 windowIdx, u8 pos);
 static void BattlePartyListBmp_PrintItem(BPlistWork *work, u32 windowIdx, u8 pos);
-static void BattlePartyListBmp_PrintMoveName(BPlistWork *work, u32 move, u32 windowIdx, u32 msgId, u16 x, s16 y,
+static void BattlePartyListBmp_PrintMoveName(BPlistWork *work, u32 move, u32 windowIdx, u32 messageId, u16 x, s16 y,
                                              u32 color);
 static void BattlePartyListBmp_PrintTypeLabel(BPlistWork *work, u32 windowIdx, u8 x, u8 y);
-static void BattlePartyListBmp_PrintInfo(BPlistWork *work, u32 msgId);
-static void BattlePartyListBmp_PrintButtonLabel(BPlistWork *work, u32 windowIdx, u32 msgId);
+static void BattlePartyListBmp_PrintInfo(BPlistWork *work, u32 messageId);
+static void BattlePartyListBmp_PrintButtonLabel(BPlistWork *work, u32 windowIdx, u32 messageId);
 static void BattlePartyListBmp_PrintLevelExp(BPlistWork *work, u8 pos);
 static void BattlePartyListBmp_PrintAttack(BPlistWork *work, u8 pos);
 static void BattlePartyListBmp_PrintDefense(BPlistWork *work, u8 pos);
@@ -69,7 +69,7 @@ static void BattlePartyListBmp_PrintAccuracyLabel(BPlistWork *work, u32 windowId
 static void BattlePartyListBmp_PrintAccuracy(BPlistWork *work, u32 windowIdx, u32 value);
 static void BattlePartyListBmp_PrintPowerLabel(BPlistWork *work, u32 windowIdx);
 static void BattlePartyListBmp_PrintPower(BPlistWork *work, u32 windowIdx, u32 value);
-static void BattlePartyListBmp_PrintMoveInfo(BPlistWork *work, u32 windowIdx, u32 msgId);
+static void BattlePartyListBmp_PrintMoveInfo(BPlistWork *work, u32 windowIdx, u32 messageId);
 static void BattlePartyListBmp_PrintCategoryLabel(BPlistWork *work, u32 windowIdx);
 static void BattlePartyListBmp_PrintCategory(BPlistWork *work, u32 windowIdx, u32 category);
 static void BattlePartyListBmp_PrintMovePP(BPlistWork *work, u32 windowIdx, u32 pp, u32 maxPp);
@@ -308,7 +308,7 @@ static void BattlePartyListBmp_PrintName(BPlistWork *work, u32 windowIdx, u16 po
     palette = BmpWindow_GetPalette(win);
     pokemon = &work->pokemon[BattlePartyListMain_GetPartySlot(work, pos)];
     str = GFL_StringBufCreate(12, work->param->heapId);
-    tmpl = GFL_MessageDataLoadStringBufferNew(work->msgData, sBattlePartyListPokemonNameMessageIDs[pos]);
+    tmpl = GFL_MessageDataLoadStringBufferNew(work->messageData, sBattlePartyListPokemonNameMessageIDs[pos]);
     loadPokemonNicknameToStringBuffer(work->wordSet, 0, pokemon->pkm);
     GFL_WordSetFormatStringBuffer(work->wordSet, str, tmpl);
     if (palette == 9) {
@@ -325,7 +325,7 @@ static void BattlePartyListBmp_PrintName(BPlistWork *work, u32 windowIdx, u16 po
         return;
     }
     if (pokemon->sex == GENDER_MALE) {
-        tmpl = GFL_MessageDataLoadStringBufferNew(work->msgData, 22);
+        tmpl = GFL_MessageDataLoadStringBufferNew(work->messageData, 22);
         sexX = BmpWindow_GetSizeX(win) * 8 - GFL_FontGetBlockWidth(tmpl, work->param->font, 0);
         if (palette == 9) {
             PrintWindow_Print(&work->windows[windowIdx], work->printQueue, sexX, y, tmpl, work->param->font,
@@ -336,7 +336,7 @@ static void BattlePartyListBmp_PrintName(BPlistWork *work, u32 windowIdx, u16 po
         }
         GFL_StringBufFree(tmpl);
     } else if (pokemon->sex == GENDER_FEMALE) {
-        tmpl = GFL_MessageDataLoadStringBufferNew(work->msgData, 23);
+        tmpl = GFL_MessageDataLoadStringBufferNew(work->messageData, 23);
         sexX = BmpWindow_GetSizeX(win) * 8 - GFL_FontGetBlockWidth(tmpl, work->param->font, 0);
         if (palette == 9) {
             PrintWindow_Print(&work->windows[windowIdx], work->printQueue, sexX, y, tmpl, work->param->font,
@@ -351,7 +351,7 @@ static void BattlePartyListBmp_PrintName(BPlistWork *work, u32 windowIdx, u16 po
 
 static void BattlePartyListBmp_PrintLevel(BPlistWork *work, u32 windowIdx, u8 pos, u8 x, u8 y) {
     BPlistPokemon *pokemon = &work->pokemon[BattlePartyListMain_GetPartySlot(work, pos)];
-    StrBuf *tmpl = GFL_MessageDataLoadStringBufferNew(work->msgData, 11);
+    StrBuf *tmpl = GFL_MessageDataLoadStringBufferNew(work->messageData, 11);
 
     WordSetNumber(work->wordSet, 0, pokemon->level, 3, NUMBER_PAD_NONE, TRUE);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBuf, tmpl);
@@ -362,7 +362,7 @@ static void BattlePartyListBmp_PrintLevel(BPlistWork *work, u32 windowIdx, u8 po
 
 static void BattlePartyListBmp_PrintHP(BPlistWork *work, u32 windowIdx, u8 pos, u8 x, u8 y) {
     BPlistPokemon *pokemon = &work->pokemon[BattlePartyListMain_GetPartySlot(work, pos)];
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData, 12);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, 12);
     u8 slashWidth = GFL_FontGetBlockWidth(str, work->smallFont, 0);
 
     x = x - slashWidth / 2;
@@ -370,7 +370,7 @@ static void BattlePartyListBmp_PrintHP(BPlistWork *work, u32 windowIdx, u8 pos, 
                       BATTLE_PARTY_LIST_COLOR_WHITE);
     GFL_StringBufFree(str);
 
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, 13);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, 13);
     WordSetNumber(work->wordSet, 0, pokemon->hp, 3, NUMBER_PAD_NONE, TRUE);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBuf, str);
     PrintWindow_Print(&work->windows[windowIdx], work->printQueue,
@@ -378,7 +378,7 @@ static void BattlePartyListBmp_PrintHP(BPlistWork *work, u32 windowIdx, u8 pos, 
                       work->smallFont, BATTLE_PARTY_LIST_COLOR_WHITE);
     GFL_StringBufFree(str);
 
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, 13);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, 13);
     WordSetNumber(work->wordSet, 0, pokemon->maxHp, 3, NUMBER_PAD_NONE, TRUE);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBuf, str);
     PrintWindow_Print(&work->windows[windowIdx], work->printQueue, x + slashWidth, y, work->stringBuf, work->smallFont,
@@ -411,7 +411,7 @@ static void BattlePartyListBmp_DrawHPBar(BPlistWork *work, u32 windowIdx, u8 pos
 static void BattlePartyListBmp_PrintAbility(BPlistWork *work, u32 windowIdx, u8 pos) {
     BPlistPokemon *pokemon = &work->pokemon[BattlePartyListMain_GetPartySlot(work, pos)];
     StrBuf *str = GFL_StringBufCreate(16, work->param->heapId);
-    StrBuf *tmpl = GFL_MessageDataLoadStringBufferNew(work->msgData, 14);
+    StrBuf *tmpl = GFL_MessageDataLoadStringBufferNew(work->messageData, 14);
 
     loadAbilityNameToStringBuffer(work->wordSet, 0, pokemon->ability);
     GFL_WordSetFormatStringBuffer(work->wordSet, str, tmpl);
@@ -426,12 +426,12 @@ static void BattlePartyListBmp_PrintItem(BPlistWork *work, u32 windowIdx, u8 pos
     StrBuf *str;
 
     if (pokemon->item == 0) {
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData, 30);
+        str = GFL_MessageDataLoadStringBufferNew(work->messageData, 30);
     } else {
         StrBuf *tmpl;
 
         str = GFL_StringBufCreate(18, work->param->heapId);
-        tmpl = GFL_MessageDataLoadStringBufferNew(work->msgData, 15);
+        tmpl = GFL_MessageDataLoadStringBufferNew(work->messageData, 15);
         loadItemNameToStringBuffer(work->wordSet, 0, pokemon->item);
         GFL_WordSetFormatStringBuffer(work->wordSet, str, tmpl);
         GFL_StringBufFree(tmpl);
@@ -441,11 +441,11 @@ static void BattlePartyListBmp_PrintItem(BPlistWork *work, u32 windowIdx, u8 pos
     GFL_StringBufFree(str);
 }
 
-static void BattlePartyListBmp_PrintMoveName(BPlistWork *work, u32 move, u32 windowIdx, u32 msgId, u16 x, s16 y,
+static void BattlePartyListBmp_PrintMoveName(BPlistWork *work, u32 move, u32 windowIdx, u32 messageId, u16 x, s16 y,
                                              u32 color) {
     BmpWin *win = work->windows[windowIdx].window;
     StrBuf *str = GFL_StringBufCreate(16, work->param->heapId);
-    StrBuf *tmpl = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
+    StrBuf *tmpl = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     loadMoveNameToStringBuffer(work->wordSet, 0, move);
     GFL_WordSetFormatStringBuffer(work->wordSet, str, tmpl);
@@ -458,18 +458,18 @@ static void BattlePartyListBmp_PrintMoveName(BPlistWork *work, u32 move, u32 win
 }
 
 static void BattlePartyListBmp_PrintTypeLabel(BPlistWork *work, u32 windowIdx, u8 x, u8 y) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData, 20);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, 20);
 
     PrintWindow_Print(&work->windows[windowIdx], work->printQueue, x, y, str, work->param->font,
                       BATTLE_PARTY_LIST_COLOR_WHITE);
     GFL_StringBufFree(str);
 }
 
-static void BattlePartyListBmp_PrintInfo(BPlistWork *work, u32 msgId) {
+static void BattlePartyListBmp_PrintInfo(BPlistWork *work, u32 messageId) {
     StrBuf *str;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWins[0].window), 15);
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
     PrintWindow_Print(&work->messageWins[0], work->printQueue, 0, 0, str, work->param->font,
                       BATTLE_PARTY_LIST_COLOR_BLACK);
     GFL_StringBufFree(str);
@@ -484,9 +484,9 @@ void BattlePartyListBmp_PrintChooseSwitchPositionPrompt(BPlistWork *work) {
     BattlePartyListBmp_PrintInfo(work, 10);
 }
 
-static void BattlePartyListBmp_PrintButtonLabel(BPlistWork *work, u32 windowIdx, u32 msgId) {
+static void BattlePartyListBmp_PrintButtonLabel(BPlistWork *work, u32 windowIdx, u32 messageId) {
     BmpWin *win = work->windows[windowIdx].window;
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
     u32 width = GFL_FontGetBlockWidth(str, work->param->font, 0);
 
     PrintWindow_Print(&work->windows[windowIdx], work->printQueue, (BmpWindow_GetSizeX(win) * 8 - width) / 2, 5, str,
@@ -500,12 +500,12 @@ static void BattlePartyListBmp_PrintLevelExp(BPlistWork *work, u8 pos) {
     StrBuf *tmpl;
     u16 x;
 
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, 33);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, 33);
     PrintWindow_Print(&work->windows[19], work->printQueue, 0, 0, str, work->param->font,
                       BATTLE_PARTY_LIST_COLOR_WHITE);
     GFL_StringBufFree(str);
 
-    tmpl = GFL_MessageDataLoadStringBufferNew(work->msgData, 34);
+    tmpl = GFL_MessageDataLoadStringBufferNew(work->messageData, 34);
     str = GFL_StringBufCreate(8, work->param->heapId);
     WordSetNumber(work->wordSet, 0, pokemon->level, 3, NUMBER_PAD_NONE, TRUE);
     GFL_WordSetFormatStringBuffer(work->wordSet, str, tmpl);
@@ -514,12 +514,12 @@ static void BattlePartyListBmp_PrintLevelExp(BPlistWork *work, u8 pos) {
     GFL_StringBufFree(tmpl);
     GFL_StringBufFree(str);
 
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, 35);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, 35);
     PrintWindow_Print(&work->windows[20], work->printQueue, 0, 0, str, work->param->font,
                       BATTLE_PARTY_LIST_COLOR_WHITE);
     GFL_StringBufFree(str);
 
-    tmpl = GFL_MessageDataLoadStringBufferNew(work->msgData, 36);
+    tmpl = GFL_MessageDataLoadStringBufferNew(work->messageData, 36);
     str = GFL_StringBufCreate(14, work->param->heapId);
     if (pokemon->level < 100) {
         WordSetNumber(work->wordSet, 0, pokemon->nextLevelExp - pokemon->exp, 6, NUMBER_PAD_SPACE, TRUE);
@@ -540,12 +540,12 @@ static void BattlePartyListBmp_PrintAttack(BPlistWork *work, u8 pos) {
     u8 width;
     u8 x;
 
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, 42);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, 42);
     PrintWindow_Print(&work->windows[14], work->printQueue, 0, 0, str, work->param->font,
                       BATTLE_PARTY_LIST_COLOR_WHITE);
     GFL_StringBufFree(str);
 
-    tmpl = GFL_MessageDataLoadStringBufferNew(work->msgData, 43);
+    tmpl = GFL_MessageDataLoadStringBufferNew(work->messageData, 43);
     str = GFL_StringBufCreate(8, work->param->heapId);
     WordSetNumber(work->wordSet, 0, pokemon->attack, 3, NUMBER_PAD_NONE, TRUE);
     GFL_WordSetFormatStringBuffer(work->wordSet, str, tmpl);
@@ -563,12 +563,12 @@ static void BattlePartyListBmp_PrintDefense(BPlistWork *work, u8 pos) {
     u8 width;
     u8 x;
 
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, 44);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, 44);
     PrintWindow_Print(&work->windows[15], work->printQueue, 0, 0, str, work->param->font,
                       BATTLE_PARTY_LIST_COLOR_WHITE);
     GFL_StringBufFree(str);
 
-    tmpl = GFL_MessageDataLoadStringBufferNew(work->msgData, 45);
+    tmpl = GFL_MessageDataLoadStringBufferNew(work->messageData, 45);
     str = GFL_StringBufCreate(8, work->param->heapId);
     WordSetNumber(work->wordSet, 0, pokemon->defense, 3, NUMBER_PAD_NONE, TRUE);
     GFL_WordSetFormatStringBuffer(work->wordSet, str, tmpl);
@@ -585,12 +585,12 @@ static void BattlePartyListBmp_PrintSpeed(BPlistWork *work, u8 pos) {
     u8 width;
     u8 x;
 
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, 50);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, 50);
     PrintWindow_Print(&work->windows[16], work->printQueue, 0, 0, str, work->param->font,
                       BATTLE_PARTY_LIST_COLOR_WHITE);
     GFL_StringBufFree(str);
 
-    tmpl = GFL_MessageDataLoadStringBufferNew(work->msgData, 51);
+    tmpl = GFL_MessageDataLoadStringBufferNew(work->messageData, 51);
     str = GFL_StringBufCreate(8, work->param->heapId);
     WordSetNumber(work->wordSet, 0, pokemon->speed, 3, NUMBER_PAD_NONE, TRUE);
     GFL_WordSetFormatStringBuffer(work->wordSet, str, tmpl);
@@ -607,12 +607,12 @@ static void BattlePartyListBmp_PrintSpecialAttack(BPlistWork *work, u8 pos) {
     u8 width;
     u8 x;
 
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, 46);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, 46);
     PrintWindow_Print(&work->windows[17], work->printQueue, 0, 0, str, work->param->font,
                       BATTLE_PARTY_LIST_COLOR_WHITE);
     GFL_StringBufFree(str);
 
-    tmpl = GFL_MessageDataLoadStringBufferNew(work->msgData, 47);
+    tmpl = GFL_MessageDataLoadStringBufferNew(work->messageData, 47);
     str = GFL_StringBufCreate(8, work->param->heapId);
     WordSetNumber(work->wordSet, 0, pokemon->specialAttack, 3, NUMBER_PAD_NONE, TRUE);
     GFL_WordSetFormatStringBuffer(work->wordSet, str, tmpl);
@@ -629,12 +629,12 @@ static void BattlePartyListBmp_PrintSpecialDefense(BPlistWork *work, u8 pos) {
     u8 width;
     u8 x;
 
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, 48);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, 48);
     PrintWindow_Print(&work->windows[18], work->printQueue, 0, 0, str, work->param->font,
                       BATTLE_PARTY_LIST_COLOR_WHITE);
     GFL_StringBufFree(str);
 
-    tmpl = GFL_MessageDataLoadStringBufferNew(work->msgData, 49);
+    tmpl = GFL_MessageDataLoadStringBufferNew(work->messageData, 49);
     str = GFL_StringBufCreate(8, work->param->heapId);
     WordSetNumber(work->wordSet, 0, pokemon->specialDefense, 3, NUMBER_PAD_NONE, TRUE);
     GFL_WordSetFormatStringBuffer(work->wordSet, str, tmpl);
@@ -652,18 +652,18 @@ static void BattlePartyListBmp_PrintStatusHP(BPlistWork *work, u8 pos) {
     u32 width;
     u16 x;
 
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, 38);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, 38);
     PrintWindow_Print(&work->windows[13], work->printQueue, 0, 0, str, work->param->font,
                       BATTLE_PARTY_LIST_COLOR_WHITE);
     GFL_StringBufFree(str);
 
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, 41);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, 41);
     slashWidth = GFL_FontGetBlockWidth(str, work->param->font, 0);
     x = (BmpWindow_GetSizeX(work->windows[4].window) * 8 - slashWidth) / 2;
     PrintWindow_Print(&work->windows[4], work->printQueue, x, 0, str, work->param->font, BATTLE_PARTY_LIST_COLOR_STAT);
     GFL_StringBufFree(str);
 
-    tmpl = GFL_MessageDataLoadStringBufferNew(work->msgData, 39);
+    tmpl = GFL_MessageDataLoadStringBufferNew(work->messageData, 39);
     str = GFL_StringBufCreate(8, work->param->heapId);
     WordSetNumber(work->wordSet, 0, pokemon->hp, 3, NUMBER_PAD_NONE, TRUE);
     GFL_WordSetFormatStringBuffer(work->wordSet, str, tmpl);
@@ -673,7 +673,7 @@ static void BattlePartyListBmp_PrintStatusHP(BPlistWork *work, u8 pos) {
     GFL_StringBufFree(tmpl);
     GFL_StringBufFree(str);
 
-    tmpl = GFL_MessageDataLoadStringBufferNew(work->msgData, 40);
+    tmpl = GFL_MessageDataLoadStringBufferNew(work->messageData, 40);
     str = GFL_StringBufCreate(8, work->param->heapId);
     WordSetNumber(work->wordSet, 0, pokemon->maxHp, 3, NUMBER_PAD_NONE, TRUE);
     GFL_WordSetFormatStringBuffer(work->wordSet, str, tmpl);
@@ -685,17 +685,17 @@ static void BattlePartyListBmp_PrintStatusHP(BPlistWork *work, u8 pos) {
 
 static void BattlePartyListBmp_PrintAbilityInfo(BPlistWork *work, u8 pos) {
     BPlistPokemon *pokemon = &work->pokemon[BattlePartyListMain_GetPartySlot(work, pos)];
-    MsgData *msgData =
+    MsgData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_ABILITY_DESCRIPTIONS, work->param->heapId);
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(msgData, pokemon->ability);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageData, pokemon->ability);
 
     PrintWindow_Print(&work->windows[2], work->printQueue, 0, 0, str, work->param->font, BATTLE_PARTY_LIST_COLOR_STAT);
     GFL_StringBufFree(str);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
 }
 
 static void BattlePartyListBmp_PrintAccuracyLabel(BPlistWork *work, u32 windowIdx) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData, 61);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, 61);
 
     PrintWindow_Print(&work->windows[windowIdx], work->printQueue, 0, 0, str, work->param->font,
                       BATTLE_PARTY_LIST_COLOR_WHITE);
@@ -710,14 +710,14 @@ static void BattlePartyListBmp_PrintAccuracy(BPlistWork *work, u32 windowIdx, u3
     u16 x;
 
     if (value == 0) {
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData, 60);
+        str = GFL_MessageDataLoadStringBufferNew(work->messageData, 60);
         width = GFL_FontGetBlockWidth(str, work->param->font, 0);
         x = BmpWindow_GetSizeX(win) * 8 - width;
         PrintWindow_Print(&work->windows[windowIdx], work->printQueue, x, 0, str, work->param->font,
                           BATTLE_PARTY_LIST_COLOR_STAT);
         GFL_StringBufFree(str);
     } else {
-        tmpl = GFL_MessageDataLoadStringBufferNew(work->msgData, 62);
+        tmpl = GFL_MessageDataLoadStringBufferNew(work->messageData, 62);
         str = GFL_StringBufCreate(8, work->param->heapId);
         WordSetNumber(work->wordSet, 0, value, 3, NUMBER_PAD_NONE, TRUE);
         GFL_WordSetFormatStringBuffer(work->wordSet, str, tmpl);
@@ -731,7 +731,7 @@ static void BattlePartyListBmp_PrintAccuracy(BPlistWork *work, u32 windowIdx, u3
 }
 
 static void BattlePartyListBmp_PrintPowerLabel(BPlistWork *work, u32 windowIdx) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData, 58);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, 58);
 
     PrintWindow_Print(&work->windows[windowIdx], work->printQueue, 0, 0, str, work->param->font,
                       BATTLE_PARTY_LIST_COLOR_WHITE);
@@ -746,14 +746,14 @@ static void BattlePartyListBmp_PrintPower(BPlistWork *work, u32 windowIdx, u32 v
     u16 x;
 
     if (value <= 1) {
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData, 60);
+        str = GFL_MessageDataLoadStringBufferNew(work->messageData, 60);
         width = GFL_FontGetBlockWidth(str, work->param->font, 0);
         x = BmpWindow_GetSizeX(win) * 8 - width;
         PrintWindow_Print(&work->windows[windowIdx], work->printQueue, x, 0, str, work->param->font,
                           BATTLE_PARTY_LIST_COLOR_STAT);
         GFL_StringBufFree(str);
     } else {
-        tmpl = GFL_MessageDataLoadStringBufferNew(work->msgData, 59);
+        tmpl = GFL_MessageDataLoadStringBufferNew(work->messageData, 59);
         str = GFL_StringBufCreate(8, work->param->heapId);
         WordSetNumber(work->wordSet, 0, value, 3, NUMBER_PAD_NONE, TRUE);
         GFL_WordSetFormatStringBuffer(work->wordSet, str, tmpl);
@@ -766,19 +766,19 @@ static void BattlePartyListBmp_PrintPower(BPlistWork *work, u32 windowIdx, u32 v
     }
 }
 
-static void BattlePartyListBmp_PrintMoveInfo(BPlistWork *work, u32 windowIdx, u32 msgId) {
-    MsgData *msgData =
+static void BattlePartyListBmp_PrintMoveInfo(BPlistWork *work, u32 windowIdx, u32 messageId) {
+    MsgData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MOVE_DESCRIPTIONS, work->param->heapId);
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
 
     PrintWindow_Print(&work->windows[windowIdx], work->printQueue, 0, 0, str, work->param->font,
                       BATTLE_PARTY_LIST_COLOR_WHITE);
     GFL_StringBufFree(str);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
 }
 
 static void BattlePartyListBmp_PrintCategoryLabel(BPlistWork *work, u32 windowIdx) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData, 63);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, 63);
 
     GFL_FontGetBlockWidth(str, work->param->font, 0);
     PrintWindow_Print(&work->windows[windowIdx], work->printQueue, 0, 0, str, work->param->font,
@@ -791,13 +791,13 @@ static void BattlePartyListBmp_PrintCategory(BPlistWork *work, u32 windowIdx, u3
 
     switch (category) {
     case MOVE_CATEGORY_STATUS:
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData, 65);
+        str = GFL_MessageDataLoadStringBufferNew(work->messageData, 65);
         break;
     case MOVE_CATEGORY_PHYSICAL:
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData, 64);
+        str = GFL_MessageDataLoadStringBufferNew(work->messageData, 64);
         break;
     case MOVE_CATEGORY_SPECIAL:
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData, 66);
+        str = GFL_MessageDataLoadStringBufferNew(work->messageData, 66);
         break;
     }
     PrintWindow_Print(&work->windows[windowIdx], work->printQueue, 0, 0, str, work->param->font,
@@ -813,14 +813,14 @@ static void BattlePartyListBmp_PrintMovePP(BPlistWork *work, u32 windowIdx, u32 
     u32 width;
     u32 x;
 
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, 56);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, 56);
     slashWidth = GFL_FontGetBlockWidth(str, work->param->font, 0);
     x = (BmpWindow_GetSizeX(win) * 8 - slashWidth) / 2;
     PrintWindow_Print(&work->windows[windowIdx], work->printQueue, x, 0, str, work->param->font,
                       BATTLE_PARTY_LIST_COLOR_WHITE);
     GFL_StringBufFree(str);
 
-    tmpl = GFL_MessageDataLoadStringBufferNew(work->msgData, 54);
+    tmpl = GFL_MessageDataLoadStringBufferNew(work->messageData, 54);
     str = GFL_StringBufCreate(6, work->param->heapId);
     WordSetNumber(work->wordSet, 0, pp, 3, NUMBER_PAD_NONE, TRUE);
     GFL_WordSetFormatStringBuffer(work->wordSet, str, tmpl);
@@ -830,7 +830,7 @@ static void BattlePartyListBmp_PrintMovePP(BPlistWork *work, u32 windowIdx, u32 
     GFL_StringBufFree(tmpl);
     GFL_StringBufFree(str);
 
-    tmpl = GFL_MessageDataLoadStringBufferNew(work->msgData, 55);
+    tmpl = GFL_MessageDataLoadStringBufferNew(work->messageData, 55);
     str = GFL_StringBufCreate(6, work->param->heapId);
     WordSetNumber(work->wordSet, 0, maxPp, 3, NUMBER_PAD_NONE, TRUE);
     GFL_WordSetFormatStringBuffer(work->wordSet, str, tmpl);
@@ -845,9 +845,9 @@ static void BattlePartyListBmp_PrintForgetButton(BPlistWork *work, u32 windowIdx
     u32 width;
 
     if (work->param->slot == BATTLE_PARTY_LIST_MOVE_SLOT_NONE) {
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData, 69);
+        str = GFL_MessageDataLoadStringBufferNew(work->messageData, 69);
     } else {
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData, 68);
+        str = GFL_MessageDataLoadStringBufferNew(work->messageData, 68);
     }
     width = GFL_FontGetBlockWidth(str, work->param->font, 0);
     PrintWindow_Print(&work->windows[windowIdx], work->printQueue, (96 - width) / 2, 5, str, work->param->font,
@@ -856,7 +856,7 @@ static void BattlePartyListBmp_PrintForgetButton(BPlistWork *work, u32 windowIdx
 }
 
 void BattlePartyListBmp_PrintMessage(BPlistWork *work) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData, 70);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, 70);
 
     GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBuf, str);
     GFL_StringBufFree(str);
@@ -869,18 +869,18 @@ static void BattlePartyListBmp_PrintPlatePP(BPlistWork *work, BPlistMove *move, 
     u32 slashWidth;
     u32 width;
 
-    tmpl = GFL_MessageDataLoadStringBufferNew(work->msgData, 53);
+    tmpl = GFL_MessageDataLoadStringBufferNew(work->messageData, 53);
     PrintWindow_Print(&work->windows[windowIdx], work->printQueue, 40, 24, tmpl, work->param->font,
                       BATTLE_PARTY_LIST_COLOR_WHITE);
     GFL_StringBufFree(tmpl);
 
-    tmpl = GFL_MessageDataLoadStringBufferNew(work->msgData, 56);
+    tmpl = GFL_MessageDataLoadStringBufferNew(work->messageData, 56);
     slashWidth = GFL_FontGetBlockWidth(tmpl, work->param->font, 0);
     PrintWindow_Print(&work->windows[windowIdx], work->printQueue, 80, 24, tmpl, work->param->font,
                       BATTLE_PARTY_LIST_COLOR_WHITE);
     GFL_StringBufFree(tmpl);
 
-    tmpl = GFL_MessageDataLoadStringBufferNew(work->msgData, 55);
+    tmpl = GFL_MessageDataLoadStringBufferNew(work->messageData, 55);
     WordSetNumber(work->wordSet, 0, move->maxPp, 2, NUMBER_PAD_NONE, TRUE);
     GFL_WordSetFormatStringBuffer(work->wordSet, str, tmpl);
     slashWidth += 80;
@@ -888,7 +888,7 @@ static void BattlePartyListBmp_PrintPlatePP(BPlistWork *work, BPlistMove *move, 
                       BATTLE_PARTY_LIST_COLOR_WHITE);
     GFL_StringBufFree(tmpl);
 
-    tmpl = GFL_MessageDataLoadStringBufferNew(work->msgData, 54);
+    tmpl = GFL_MessageDataLoadStringBufferNew(work->messageData, 54);
     WordSetNumber(work->wordSet, 0, move->pp, 2, NUMBER_PAD_NONE, TRUE);
     GFL_WordSetFormatStringBuffer(work->wordSet, str, tmpl);
     width = GFL_FontGetBlockWidth(str, work->param->font, 0);
@@ -936,24 +936,24 @@ static void BattlePartyListBmp_PrintPlateLevel(BPlistWork *work, u8 pos) {
 
 static void BattlePartyListBmp_DrawSelectPage(BPlistWork *work) {
     int result;
-    u32 msgId;
+    u32 messageId;
 
     work->flushList = sBattlePartyListSelectedPageFlushOrder;
     BattlePartyListBmp_ClearPageWindows(work);
     BattlePartyListBmp_PrintCenteredName(work, work->param->partyIndex);
     result = BattlePartyListMain_GetSwitchError(work);
     if (result == BATTLE_PARTY_LIST_SWITCH_FAINTED) {
-        msgId = 26;
+        messageId = 26;
     } else if (result == BATTLE_PARTY_LIST_SWITCH_IN_BATTLE) {
-        msgId = 27;
+        messageId = 27;
     } else if (result == BATTLE_PARTY_LIST_SWITCH_CHOSEN) {
-        msgId = 28;
+        messageId = 28;
     } else if (result == BATTLE_PARTY_LIST_SWITCH_PARTNER) {
-        msgId = 29;
+        messageId = 29;
     } else {
-        msgId = 21;
+        messageId = 21;
     }
-    BattlePartyListBmp_PrintButtonLabel(work, 1, msgId);
+    BattlePartyListBmp_PrintButtonLabel(work, 1, messageId);
     if (!work->pokemon[BattlePartyListMain_GetPartySlot(work, work->param->partyIndex)].isEgg) {
         BattlePartyListBmp_PrintButtonLabel(work, 2, 24);
         BattlePartyListBmp_PrintButtonLabel(work, 3, 25);
@@ -967,7 +967,7 @@ static void BattlePartyListBmp_PrintCenteredName(BPlistWork *work, u8 pos) {
     BmpWin *win = work->windows[0].window;
     BPlistPokemon *pokemon = &work->pokemon[BattlePartyListMain_GetPartySlot(work, pos)];
     StrBuf *str = GFL_StringBufCreate(12, work->param->heapId);
-    StrBuf *tmpl = GFL_MessageDataLoadStringBufferNew(work->msgData, sBattlePartyListPokemonNameMessageIDs[pos]);
+    StrBuf *tmpl = GFL_MessageDataLoadStringBufferNew(work->messageData, sBattlePartyListPokemonNameMessageIDs[pos]);
     StrBuf *sexString = NULL;
     u8 nameWidth;
     u8 sexWidth;
@@ -980,9 +980,9 @@ static void BattlePartyListBmp_PrintCenteredName(BPlistWork *work, u8 pos) {
 
     if (!pokemon->hideSex && !pokemon->isEgg) {
         if (pokemon->sex == GENDER_MALE) {
-            sexString = GFL_MessageDataLoadStringBufferNew(work->msgData, 22);
+            sexString = GFL_MessageDataLoadStringBufferNew(work->messageData, 22);
         } else if (pokemon->sex == GENDER_FEMALE) {
-            sexString = GFL_MessageDataLoadStringBufferNew(work->msgData, 23);
+            sexString = GFL_MessageDataLoadStringBufferNew(work->messageData, 23);
         }
     }
 
@@ -1172,7 +1172,7 @@ static void BattlePartyListBmp_StartMessageStream(BPlistWork *work) {
 
 void BattlePartyListBmp_SetEmbargoMessage(BPlistWork *work) {
     BPlistPokemon *pokemon = &work->pokemon[BattlePartyListMain_GetPartySlot(work, work->param->partyIndex)];
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData, 105);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, 105);
 
     loadPokemonNicknameToStringBuffer(work->wordSet, 0, pokemon->pkm);
     loadMoveNameToStringBuffer(work->wordSet, 1, MOVE_EMBARGO);

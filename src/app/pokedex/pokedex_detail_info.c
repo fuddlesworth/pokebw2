@@ -98,7 +98,7 @@ typedef struct {
     int glowPhase;
     BOOL glowStart;
     Font *font;
-    MsgData *msgData[3];
+    MsgData *messageData[3];
 } PokedexDetailInfoWork;
 
 static BOOL PokedexDetailInfo_Init(PokedexDetailProcSystem *sys, int *seq, void *param, void *work,
@@ -190,9 +190,9 @@ static BOOL PokedexDetailInfo_Exit(PokedexDetailProcSystem *sys, int *seq, void 
     PokedexInfo_Free(work->infoMain);
     PokedexDetailInfo_FreeButtons(param, work, common);
     GFL_FontFree(work->font);
-    GFL_MessageDataFree(work->msgData[2]);
-    GFL_MessageDataFree(work->msgData[1]);
-    GFL_MessageDataFree(work->msgData[0]);
+    GFL_MessageDataFree(work->messageData[2]);
+    GFL_MessageDataFree(work->messageData[1]);
+    GFL_MessageDataFree(work->messageData[0]);
     PokedexDetailBlend_Free(work->blendSub);
     PokedexDetailBlend_Free(work->blendMain);
     GFL_TCBRemove(work->vblankTcb);
@@ -225,11 +225,11 @@ static BOOL PokedexDetailInfo_Main(PokedexDetailProcSystem *sys, int *seq, void 
 
         *seq = INFO_SEQUENCE_FADE_IN;
         work->font = GFL_FontCreate(ARCID_FONT, 0, 1, FALSE, param->heapId);
-        work->msgData[0] =
+        work->messageData[0] =
             GFL_MessageSystemLoadData(TRUE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SPECIES_CATEGORIES, param->heapId);
-        work->msgData[1] =
+        work->messageData[1] =
             GFL_MessageSystemLoadData(TRUE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_HEIGHTS, param->heapId);
-        work->msgData[2] =
+        work->messageData[2] =
             GFL_MessageSystemLoadData(TRUE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_WEIGHTS, param->heapId);
         for (bg = 0; bg <= 7; bg++) {
             if (bg != 1 && bg != 5) {
@@ -272,10 +272,10 @@ static BOOL PokedexDetailInfo_Main(PokedexDetailProcSystem *sys, int *seq, void 
                                      languages);
         work->infoMain = PokedexInfo_Create(param->heapId, species, form, sex, rare, personality, national, caught, 2,
                                             0, 1, unit, work->font, PokedexDetailCommon_GetPrintQueue(common),
-                                            work->msgData[0], work->msgData[1], work->msgData[2]);
+                                            work->messageData[0], work->messageData[1], work->messageData[2]);
         work->infoSub = PokedexInfo_Create(param->heapId, species, form, sex, rare, personality, national, caught, 2, 1,
                                            1, unit, work->font, PokedexDetailCommon_GetPrintQueue(common),
-                                           work->msgData[0], work->msgData[1], work->msgData[2]);
+                                           work->messageData[0], work->messageData[1], work->messageData[2]);
         PokedexInfo_Hide(work->infoSub);
         PokedexDetailInfo_ResetButtons(param, work, common, languages);
         PokedexDetailInfo_InitGlow(param, work, common);

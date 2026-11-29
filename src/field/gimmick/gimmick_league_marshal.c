@@ -100,7 +100,7 @@ static void MarshalRoom_ShowSavedState(MarshalRoomWork *work);
 static void MarshalRoom_LoadScene(MarshalRoomWork *work);
 static void MarshalRoom_FreeScene(MarshalRoomWork *work);
 static void MarshalRoom_StepAnims(MarshalRoomWork *work);
-static void MarshalRoom_InitModel(FieldExpObjSystem *expObj, u16 model, int anmCount);
+static void MarshalRoom_InitModel(FieldExpObjSystem *expObj, u16 model, int animCount);
 static void MarshalRoom_PlayAnim(FieldExpObjSystem *expObj, u16 model, u16 anm, BOOL looped);
 static void MarshalRoom_StopAnim(FieldExpObjSystem *expObj, u16 model, u16 anm);
 static void MarshalRoom_ShowModel0End(MarshalRoomWork *work);
@@ -241,7 +241,7 @@ static void MarshalRoom_StepAnims(MarshalRoomWork *work) {
 }
 
 // Places the model, hidden, with its animations set and paused
-static void MarshalRoom_InitModel(FieldExpObjSystem *expObj, u16 model, int anmCount) {
+static void MarshalRoom_InitModel(FieldExpObjSystem *expObj, u16 model, int animCount) {
     SRTMatrix *matrix;
     FieldExpObjAnm *anm;
     int i;
@@ -252,7 +252,7 @@ static void MarshalRoom_InitModel(FieldExpObjSystem *expObj, u16 model, int anmC
     matrix->translation.z = FX32_CONST(256);
     FieldExpObj_SetActorCulling(expObj, 0, model, 1);
     FieldExpObj_SetActorHidden(expObj, 0, model, TRUE);
-    for (i = 0; i < anmCount; i++) {
+    for (i = 0; i < animCount; i++) {
         anm = FieldExpObj_GetAnimInfo(expObj, 0, model, i);
         FieldExpObjAnim_SetLooped(anm, FALSE);
         FieldExpObjAnim_SetPaused(anm, TRUE);

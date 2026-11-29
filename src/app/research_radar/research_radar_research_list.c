@@ -115,7 +115,7 @@ enum {
 // buttons
 enum {
     ANIM_CURSOR,
-    ANIME_MOVE,
+    ANIM_MOVE,
     ANIM_DECIDE,
     ANIM_BUTTON_CURSOR,
     ANIM_BUTTON_MOVE,
@@ -177,7 +177,7 @@ struct ResearchList {
     ResearchListRecovery *recovery;
     HeapID heapId;
     Font *font;
-    MsgData *msgData[MESSAGE_DATA_COUNT];
+    MsgData *messageData[MESSAGE_DATA_COUNT];
     Queue *queue;
     u32 seq;
     u32 sequenceState;
@@ -216,7 +216,7 @@ struct ResearchList {
     BmpOamSys *bmpOamSystem;
     BmpOamActor *bmpOamActors[BMP_COUNT];
     GFLBitmap *bitmaps[BMP_COUNT];
-    TCBManager *tcbMgr;
+    TCBManager *tcbManager;
     TCB *vblankTask;
     BOOL sequenceDone;
     // Whether the rest of the screen is darkened, behind the question
@@ -255,7 +255,7 @@ typedef struct {
     s16 x;
     s16 y;
     u32 palette;
-    u32 palOffset;
+    u32 paletteOffset;
     u8 priority;
     u8 bgPriority;
     u16 surface;
@@ -1396,7 +1396,7 @@ static void ResearchList_MoveCursorTo(ResearchList *work, u8 pos) {
     ResearchList_SetCursor(work, pos);
     ResearchList_ShowCursor(work);
     GFL_SoundSEPlay(SEQ_SE_SELECT1);
-    ResearchList_StartPaletteAnim(work, ANIME_MOVE);
+    ResearchList_StartPaletteAnim(work, ANIM_MOVE);
 }
 
 static void ResearchList_StartReturnAnim(ResearchList *work) {
@@ -1984,31 +1984,31 @@ static BOOL ResearchList_IsFadeDone(void) {
 static void ResearchList_Darken(ResearchList *work) {
     u16 objMask;
 
-    PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_MAIN_BG, 0xbbff, 2, 0, 10, 0, work->tcbMgr);
+    PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_MAIN_BG, 0xbbff, 2, 0, 10, 0, work->tcbManager);
     if (ResearchList_GetCurrentSurvey(work) == ResearchList_GetSelected(work)) {
         objMask = 0xcf;
     } else {
         objMask = 0x4cf;
     }
-    PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_MAIN_OBJ, objMask, 2, 0, 10, 0, work->tcbMgr);
+    PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_MAIN_OBJ, objMask, 2, 0, 10, 0, work->tcbManager);
     work->darkened = TRUE;
 }
 
 static void ResearchList_Brighten(ResearchList *work) {
     u16 objMask;
 
-    PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_MAIN_BG, 0xbbff, 2, 10, 0, 0, work->tcbMgr);
+    PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_MAIN_BG, 0xbbff, 2, 10, 0, 0, work->tcbManager);
     if (ResearchList_GetCurrentSurvey(work) == ResearchList_GetSelected(work)) {
         objMask = 0xcf;
     } else {
         objMask = 0x4cf;
     }
-    PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_MAIN_OBJ, objMask, 2, 10, 0, 0, work->tcbMgr);
+    PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_MAIN_OBJ, objMask, 2, 10, 0, 0, work->tcbManager);
     work->darkened = FALSE;
 }
 
 static void ResearchList_BrightenCurrentIcon(ResearchList *work) {
-    PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_MAIN_OBJ, 0x400, 0, 10, 0, 0, work->tcbMgr);
+    PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_MAIN_OBJ, 0x400, 0, 10, 0, 0, work->tcbManager);
 }
 
 static BOOL ResearchList_IsPaletteFadeDone(ResearchList *work) {
@@ -2200,7 +2200,7 @@ static void ResearchList_InitWork(ResearchList *work) {
     work->surveyCount = 0;
     work->buttonCursor = BUTTON_YES;
     work->selected = SURVEY_NONE;
-    work->tcbMgr = GFL_VBlankGetTCBManager();
+    work->tcbManager = GFL_VBlankGetTCBManager();
     work->scrollY = 0;
     work->previousScrollY = 0;
     work->scrollFrom = 0;
@@ -2278,7 +2278,8 @@ static void ResearchList_LoadMessageData(ResearchList *work) {
     int i;
 
     for (i = 0; i < MESSAGE_DATA_COUNT; i++) {
-        work->msgData[i] = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sListMessageFiles[i], work->heapId);
+        work->messageData[i] =
+            GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sListMessageFiles[i], work->heapId);
     }
 }
 
@@ -2286,7 +2287,7 @@ static void ResearchList_ClearMessageData(ResearchList *work) {
     int i;
 
     for (i = 0; i < MESSAGE_DATA_COUNT; i++) {
-        work->msgData[i] = NULL;
+        work->messageData[i] = NULL;
     }
 }
 
@@ -2294,7 +2295,7 @@ static void ResearchList_FreeMessageData(ResearchList *work) {
     int i;
 
     for (i = 0; i < MESSAGE_DATA_COUNT; i++) {
-        GFL_MessageDataFree(work->msgData[i]);
+        GFL_MessageDataFree(work->messageData[i]);
     }
 }
 
@@ -2446,7 +2447,7 @@ static void ResearchList_CreateBGFonts(ResearchList *work) {
         setup.window.backColor = sListBGFonts[i].window.backColor;
         setup.centered = sListBGFonts[i].centered;
         work->bgFonts[i] =
-            BGFont_Create(&setup, work->font, work->msgData[sListBGFonts[i].messageDataIndex], work->heapId);
+            BGFont_Create(&setup, work->font, work->messageData[sListBGFonts[i].messageDataIndex], work->heapId);
         BGFont_PrintMessage(work->bgFonts[i], sListBGFonts[i].stringId);
     }
 
@@ -2466,7 +2467,7 @@ static void ResearchList_CreateBGFonts(ResearchList *work) {
         setup.window.backColor = sListItemFonts[i].window.backColor;
         setup.centered = sListItemFonts[i].centered;
         work->itemFonts[i] =
-            BGFont_Create(&setup, work->font, work->msgData[sListItemFonts[i].messageDataIndex], work->heapId);
+            BGFont_Create(&setup, work->font, work->messageData[sListItemFonts[i].messageDataIndex], work->heapId);
         BGFont_PrintMessage(work->itemFonts[i], sListItemFonts[i].stringId);
     }
 }
@@ -2646,7 +2647,7 @@ static void ResearchList_DrawBitmaps(ResearchList *work) {
             GFL_BitmapCopyArea(base, work->bitmaps[i], 0, 0, 0, 0, entry->width * 8, entry->height * 8,
                                entry->backColor);
             color = PRINT_COLOR(entry->letterColor, entry->shadowColor, entry->backColor);
-            str = GFL_MessageDataLoadStringBufferNew(work->msgData[entry->messageDataIndex], entry->stringId);
+            str = GFL_MessageDataLoadStringBufferNew(work->messageData[entry->messageDataIndex], entry->stringId);
             GFL_TextRendererDrawToBitmapEx(work->bitmaps[i], entry->textX, entry->textY, str, work->font, color);
             GFL_HeapFree(str);
             GFL_BitmapFree(base);
@@ -2677,7 +2678,7 @@ static void ResearchList_DrawYesButton(ResearchList *work) {
     GFL_BitmapFree(base);
 
     color = PRINT_COLOR(entry->letterColor, entry->shadowColor, entry->backColor);
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData[entry->messageDataIndex], entry->stringId);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData[entry->messageDataIndex], entry->stringId);
     GFL_TextRendererDrawToBitmapEx(work->bitmaps[BMP_YES], entry->textX, entry->textY, str, work->font, color);
     GFL_HeapFree(str);
 }
@@ -2704,7 +2705,7 @@ static void ResearchList_DrawNoButton(ResearchList *work) {
     GFL_BitmapFree(base);
 
     color = PRINT_COLOR(entry->letterColor, entry->shadowColor, entry->backColor);
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData[entry->messageDataIndex], entry->stringId);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData[entry->messageDataIndex], entry->stringId);
     GFL_TextRendererDrawToBitmapEx(work->bitmaps[BMP_NUMBER], entry->textX, entry->textY, str, work->font, color);
     GFL_HeapFree(str);
 }
@@ -2735,7 +2736,7 @@ static void ResearchList_CreateBmpOamActors(ResearchList *work) {
         setup.x = sListBmpOams[i].x;
         setup.y = sListBmpOams[i].y;
         setup.palette = ResearchList_GetObjResource(work, sListBmpOams[i].palette);
-        setup.paletteOffset = sListBmpOams[i].palOffset;
+        setup.paletteOffset = sListBmpOams[i].paletteOffset;
         setup.priority = sListBmpOams[i].priority;
         setup.bgPriority = sListBmpOams[i].bgPriority;
         setup.surface = sListBmpOams[i].surface;

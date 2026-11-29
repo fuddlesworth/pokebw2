@@ -184,21 +184,21 @@ static void PdwAcc_StateErrorWait(PdwAccWork *work) {
 }
 
 static void PdwAcc_StateError(PdwAccWork *work) {
-    u32 msgId = work->error + 11;
+    u32 messageId = work->error + 11;
 
     if (work->http != NULL) {
         NHttpRap_EndRequest(work->http);
     }
     if (work->error == GAME_SYNC_ERROR_SERVICE_UNAVAILABLE) {
-        msgId = Bank0107_Text_ServerExperiencingHighTraffic;
+        messageId = Bank0107_Text_ServerExperiencingHighTraffic;
     } else if (work->error == GAME_SYNC_ERROR_BAD_GATEWAY) {
-        msgId = Bank0107_Text_ServerUndergoingMaintenanceDetails;
+        messageId = Bank0107_Text_ServerUndergoingMaintenanceDetails;
     } else if (work->error == GAME_SYNC_ERROR_HTTP) {
-        msgId = Bank0107_Text_CommunicationErrorOccurredPlease_4;
+        messageId = Bank0107_Text_CommunicationErrorOccurredPlease_4;
     } else if (work->error >= 11) {
-        msgId = Bank0107_Text_CommunicationErrorOccurredPlease_4;
+        messageId = Bank0107_Text_CommunicationErrorOccurredPlease_4;
     }
-    PdwAccMessage_PrintInfo(work->msg, msgId);
+    PdwAccMessage_PrintInfo(work->msg, messageId);
     PdwAcc_ChangeState(work, PdwAcc_StateErrorWait, 359);
 }
 

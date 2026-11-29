@@ -37,11 +37,11 @@ void loadBGScreenToVramByNarcNoReserveNegAlign(u32 arcId, u32 fileId, u8 bg, u32
 void loadBGScreenToVramByFileNoReserveNegAlign(ArcTool *arc, u32 fileId, u32 bg, u32 offset, u32 size, BOOL compressed,
                                                HeapID heapId);
 // The same, adding a palette offset to each entry of the screen. The asynchronous load waits for the next VBlank
-void loadBGScreenToVramByNarcNoReserve(u32 arcId, u32 fileId, u8 bg, u32 offset, u32 palOffset, u32 size,
+void loadBGScreenToVramByNarcNoReserve(u32 arcId, u32 fileId, u8 bg, u32 offset, u32 paletteOffset, u32 size,
                                        BOOL compressed, HeapID heapId);
-void GFL_G2DIOLoadNSCRSync(ArcTool *arc, u32 fileId, u8 bg, u32 offset, u32 palOffset, u32 size, BOOL compressed,
+void GFL_G2DIOLoadNSCRSync(ArcTool *arc, u32 fileId, u8 bg, u32 offset, u32 paletteOffset, u32 size, BOOL compressed,
                            HeapID heapId);
-void GFL_G2DIOLoadNSCRAsync(ArcTool *arc, u32 fileId, u8 bg, u32 offset, u32 palOffset, u32 size, BOOL compressed,
+void GFL_G2DIOLoadNSCRAsync(ArcTool *arc, u32 fileId, u8 bg, u32 offset, u32 paletteOffset, u32 size, BOOL compressed,
                             HeapID heapId);
 // Load a palette file to an offset in palette memory of a PALTYPE_*
 void GFL_BGSystemLoadNCLRDefault(u32 arcId, u32 fileId, u32 type, u32 offset, u32 size, HeapID heapId);

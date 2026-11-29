@@ -923,7 +923,7 @@ static BOOL FieldCameraBoundary_RestrictCircle(const FieldCameraBoundary *bound,
     VecFx32 center;
     VecFx32 offset;
     VecFx32 cross;
-    fx32 dist;
+    fx32 distance;
     u16 angle;
     BOOL moved = FALSE;
     out->x = in->x;
@@ -934,9 +934,9 @@ static BOOL FieldCameraBoundary_RestrictCircle(const FieldCameraBoundary *bound,
     center.z = circle->centerZ;
     pos.y = 0;
     VEC_Subtract(&pos, &center, &offset);
-    dist = VEC_Mag(&offset);
-    if (FX_Modf(dist, &dist) > 0) {
-        dist += FX32_ONE;
+    distance = VEC_Mag(&offset);
+    if (FX_Modf(distance, &distance) > 0) {
+        distance += FX32_ONE;
     }
     VEC_Normalize(&offset, &offset);
     VEC_CrossProduct(&axis, &offset, &cross);
@@ -944,8 +944,8 @@ static BOOL FieldCameraBoundary_RestrictCircle(const FieldCameraBoundary *bound,
     if (cross.y < 0) {
         angle = 0x10000 - angle;
     }
-    if (dist > circle->radius) {
-        dist = circle->radius;
+    if (distance > circle->radius) {
+        distance = circle->radius;
         moved = TRUE;
     }
     if (circle->angleA != circle->angleB) {
@@ -968,8 +968,8 @@ static BOOL FieldCameraBoundary_RestrictCircle(const FieldCameraBoundary *bound,
         }
     }
     if (moved) {
-        out->x = center.x + FX_Mul(FX_SinIdx(angle), dist);
-        out->z = center.z + FX_Mul(FX_CosIdx(angle), dist);
+        out->x = center.x + FX_Mul(FX_SinIdx(angle), distance);
+        out->z = center.z + FX_Mul(FX_CosIdx(angle), distance);
         out->y = orig.y;
     }
     return moved;
@@ -1033,7 +1033,7 @@ static BOOL FieldCameraBoundary_RepealRect(const FieldCameraBoundary *bound, con
 }
 
 void FieldCamera_BackupCoords(FieldCamera *camera, FieldEvCameraAnimationCoords *coords) {
-    coords->cameraPos = camera->eye;
+    coords->cameraPosition = camera->eye;
     coords->targetPosition = camera->target;
     coords->pitch = camera->pitch;
     coords->yaw = camera->yaw;
@@ -1043,7 +1043,7 @@ void FieldCamera_BackupCoords(FieldCamera *camera, FieldEvCameraAnimationCoords 
 }
 
 void FieldCamera_BackupCoordsRealTime(FieldCamera *camera, FieldEvCameraAnimationCoords *coords) {
-    coords->cameraPos = camera->eye;
+    coords->cameraPosition = camera->eye;
     FieldCamera_GetTarget(camera, &coords->targetPosition);
     coords->pitch = camera->pitch;
     coords->yaw = camera->yaw;

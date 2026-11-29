@@ -29,7 +29,7 @@ enum {
 // The graphics resources of a cell actor, as they are loaded
 typedef struct {
     u32 cell;
-    u32 chr;
+    u32 character;
     u32 plt;
 } BattleRecorderResourceObjData;
 

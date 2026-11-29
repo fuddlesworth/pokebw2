@@ -13,7 +13,7 @@
 
 struct LocalTvtPersonSetup {
     LocalTvtMessage *message;
-    LocalTvtChara *chara;
+    LocalTvtChara *character;
     CellActorUnit *unit;
     LocalTvtCallData *callData;
 };
@@ -32,7 +32,7 @@ struct LocalTvtPersonFuncs {
     u32 topicCount;
     // The person's question before the menu
     u32 menuMessage;
-    MsgData *msgData;
+    MsgData *messageData;
 };
 
 LocalTvtPerson *LocalXtransceiverPerson_Create(const LocalTvtPersonFuncs *funcs, const LocalTvtPersonSetup *setup,

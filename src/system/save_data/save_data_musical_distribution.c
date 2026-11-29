@@ -79,18 +79,18 @@ BOOL MusicalDistribution_WriteStep(MusicalDistWork *work) {
             MusicalSave *musical = getAddressOfMusicalDataInfo(GameData_GetSaveControl(work->gameData));
             ArcTool *arc;
             void *file;
-            MsgData *msgData;
+            MsgData *messageData;
             StrBuf *title;
             u32 size;
 
             MusicalSave_SetHasDistanceProgram(musical, 1);
             arc = GFL_ArcSystemCreateMemoryHandle(work->data, work->header.size, HEAPID_TAIL(work->heapId));
             file = GFL_ArcToolReadHeapNewLZGetLen(arc, 1, FALSE, HEAPID_TAIL(work->heapId), &size);
-            msgData = GFL_MessageDataCreateFromHandle(file, HEAPID_TAIL(work->heapId));
-            title = GFL_MessageDataLoadStringBufferNew(msgData, 0);
+            messageData = GFL_MessageDataCreateFromHandle(file, HEAPID_TAIL(work->heapId));
+            title = GFL_MessageDataLoadStringBufferNew(messageData, 0);
             GFL_StringBufStoreString(title, (u16 *)MusicalSave_GetName(musical), 0x25);
             GFL_StringBufFree(title);
-            GFL_MessageDataFree(msgData);
+            GFL_MessageDataFree(messageData);
             GFL_HeapFree(file);
             GFL_ArcToolFree(arc);
             GameData_StartSaveBlock(work->gameData, SAVE_EXTRA_BLOCK_MUSICAL_DISTRIBUTION);

@@ -292,7 +292,7 @@ typedef struct Keyboard {
 
 // The message at the bottom of the screen
 typedef struct NameEntryMessage {
-    MsgData *msgData;
+    MsgData *messageData;
     Font *font;
     BmpWin *printWindow;
     u8 printing;
@@ -358,7 +358,7 @@ struct NameEntryWork {
     NameEntryTask task;
     Font *font;
     PrintQueue *queue;
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     BmpOamSys *bmpOam;
     NameEntryParam *param;
@@ -445,7 +445,7 @@ static BOOL Keyboard_HandleKeysSlide(Keyboard *kb, KeyInput *input);
 static BOOL Keyboard_HandleButtonsSlide(Keyboard *kb, KeyInput *input);
 static BOOL Keyboard_HandleTouchSlide(Keyboard *kb, KeyInput *input);
 static void Keyboard_SelectSlide(Keyboard *kb, KeyInput *input);
-static void NameEntryMessage_Init(NameEntryMessage *message, Font *font, MsgData *msgData, PrintQueue *queue,
+static void NameEntryMessage_Init(NameEntryMessage *message, Font *font, MsgData *messageData, PrintQueue *queue,
                                   WordSet *wordSet, HeapID heapId);
 static void NameEntryMessage_Free(NameEntryMessage *message);
 static void NameEntryMessage_Print(NameEntryMessage *message, u32 messageId);
@@ -457,7 +457,7 @@ static void NameEntryTalk_Init(NameEntryTalk *talk, HeapID heapId);
 static void NameEntryTalk_Free(NameEntryTalk *talk);
 static void NameEntryTalk_Start(NameEntryTalk *talk, NameEntryMessage *message, NameEntryParam *param, HeapID heapId);
 static void NameEntryIcon_Init(NameEntryIcon *icon, u32 type, u32 species, u32 form, CellActorUnit *unit, Font *font,
-                               PrintQueue *queue, MsgData *msgData, BmpOamSys *bmpOam, HeapID heapId);
+                               PrintQueue *queue, MsgData *messageData, BmpOamSys *bmpOam, HeapID heapId);
 static void NameEntryIcon_Free(NameEntryIcon *icon);
 static void NameEntryIcon_Update(NameEntryIcon *icon);
 static void NameEntryIcon_UpdateLabel(NameEntryIcon *icon);
@@ -547,7 +547,7 @@ BOOL NameEntry_ProcInit(GameProc *proc, u32 *state, void *arg, void *unused) {
 
     work->font = GFL_FontCreate(ARCID_FONT, 0, 1, FALSE, HEAPID_NAME_INPUT);
     work->queue = PrintQueue_Create(0x1000, HEAPID_NAME_INPUT);
-    work->msgData = GFL_MessageSystemLoadData(TRUE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, HEAPID_NAME_INPUT);
+    work->messageData = GFL_MessageSystemLoadData(TRUE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, HEAPID_NAME_INPUT);
     work->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_NAME_INPUT);
     work->graphic = NameInputGraphic_Create(GX_DISP_SELECT_SUB_MAIN, HEAPID_NAME_INPUT);
     work->bmpOam = BmpOam_Init(HEAPID_NAME_INPUT, NameInputGraphic_GetCellActorUnit(work->graphic));
@@ -556,7 +556,7 @@ BOOL NameEntry_ProcInit(GameProc *proc, u32 *state, void *arg, void *unused) {
     NameEntryObjs_Init(&work->objs, unit, HEAPID_NAME_INPUT);
     species = param->gender;
     NameEntryIcon_Init(&work->icon, NameEntry_GetIconType(param->mode, species), species, param->sexAndForm, unit,
-                       work->font, work->queue, work->msgData, work->bmpOam, HEAPID_NAME_INPUT);
+                       work->font, work->queue, work->messageData, work->bmpOam, HEAPID_NAME_INPUT);
     work->keyboards = NameInputData_LoadKeyboards(HEAPID_NAME_INPUT);
     work->name = GFL_StringBufClone(param->name, HEAPID_NAME_INPUT);
     if (GFL_StringBufGetCharCount(work->name) != 0) {
@@ -572,7 +572,7 @@ BOOL NameEntry_ProcInit(GameProc *proc, u32 *state, void *arg, void *unused) {
     if (param->mode == NAME_ENTRY_GAME_SYNC_ID) {
         Keyboard_SetLocked(&work->keyboard, TRUE);
     }
-    NameEntryMessage_Init(&work->message, work->font, work->msgData, work->queue, work->wordSet, HEAPID_NAME_INPUT);
+    NameEntryMessage_Init(&work->message, work->font, work->messageData, work->queue, work->wordSet, HEAPID_NAME_INPUT);
     NameEntryTalk_Init(&work->talk, HEAPID_NAME_INPUT);
     work->profWord = ProfWord_LoadLists(HEAPID_NAME_INPUT);
     NameEntryObjs_ShowSelectors(&work->objs, work->usesPresetNames);
@@ -612,7 +612,7 @@ BOOL NameEntry_ProcExit(GameProc *proc, u32 *state, void *param, void *arg) {
     BmpOam_Exit(work->bmpOam);
     NameInputGraphic_Delete(work->graphic);
     GFL_WordSetSystemFree(work->wordSet);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     PrintQueue_Clear(work->queue);
     PrintQueue_Free(work->queue);
     GFL_FontFree(work->font);
@@ -2661,7 +2661,7 @@ static void Keyboard_SelectSlide(Keyboard *kb, KeyInput *input) {
     }
 }
 
-static void NameEntryMessage_Init(NameEntryMessage *message, Font *font, MsgData *msgData, PrintQueue *queue,
+static void NameEntryMessage_Init(NameEntryMessage *message, Font *font, MsgData *messageData, PrintQueue *queue,
                                   WordSet *wordSet, HeapID heapId) {
     BmpWin *window;
 
@@ -2669,7 +2669,7 @@ static void NameEntryMessage_Init(NameEntryMessage *message, Font *font, MsgData
     message->fillColor = 15;
     message->font = font;
     message->wordSet = wordSet;
-    message->msgData = msgData;
+    message->messageData = messageData;
     message->queue = queue;
     message->buf = GFL_StringBufCreate(255, heapId);
     message->window = BmpWindow_CreateDynamic(4, 1, 19, 30, 4, 15, TRUE);
@@ -2696,7 +2696,7 @@ static void NameEntryMessage_Print(NameEntryMessage *message, u32 messageId) {
         PrintQueue_Main(message->queue);
     }
     GFL_BitmapFill(BmpWindow_GetBitmap(message->window), message->fillColor);
-    GFL_MessageDataLoadStringBuffer(message->msgData, messageId, message->buf);
+    GFL_MessageDataLoadStringBuffer(message->messageData, messageId, message->buf);
     queue = message->queue;
     PrintQueue_Print(queue, BmpWindow_GetBitmap(message->printWindow), 0, 0, message->buf, message->font);
     message->printing = TRUE;
@@ -2717,7 +2717,7 @@ static void NameEntryMessage_PrintPokemon(NameEntryMessage *message, u32 message
 
     setPartyPokemonSpeciesNameToStringBuffer(message->wordSet, 0, pkm);
     GFL_BitmapFill(BmpWindow_GetBitmap(message->window), message->fillColor);
-    format = GFL_MessageDataLoadStringBufferNew(message->msgData, messageId);
+    format = GFL_MessageDataLoadStringBufferNew(message->messageData, messageId);
     GFL_WordSetFormatStringBuffer(message->wordSet, message->buf, format);
     queue = message->queue;
     PrintQueue_Print(queue, BmpWindow_GetBitmap(message->printWindow), 0, 0, message->buf, message->font);
@@ -2782,7 +2782,7 @@ static void NameEntryTalk_Start(NameEntryTalk *talk, NameEntryMessage *message, 
 }
 
 static void NameEntryIcon_Init(NameEntryIcon *icon, u32 type, u32 species, u32 form, CellActorUnit *unit, Font *font,
-                               PrintQueue *queue, MsgData *msgData, BmpOamSys *bmpOam, HeapID heapId) {
+                               PrintQueue *queue, MsgData *messageData, BmpOamSys *bmpOam, HeapID heapId) {
     BmpOamActorSetup labelSetup;
     CellActorSetup setup;
     BOOL hasLabel = FALSE;
@@ -2931,7 +2931,7 @@ static void NameEntryIcon_Init(NameEntryIcon *icon, u32 type, u32 species, u32 f
             messageId = NameInput_Text_Empty_5;
             color = 83 << 6;
         }
-        icon->label = GFL_MessageDataLoadStringBufferNew(msgData, messageId);
+        icon->label = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
         GFL_BitmapFill(icon->labelBitmap, 0);
         PrintQueue_PrintColor(queue, icon->labelBitmap, 0, 0, icon->label, font, color);
         icon->labelQueue = queue;

@@ -213,7 +213,7 @@ static u16 FunfestMissionGimmick_RandomNotInList(u16 max, const u16 *list, int c
 }
 
 static BOOL FunfestMissionGimmick_DeleteBlockedPeople(FesGimmick *gimmick, FunfestMissionWork *work) {
-    FesMissionZone *zone = FunfestMissionPeople_GetZone(work, work->zoneId);
+    FunfestMissionZone *zone = FunfestMissionPeople_GetZone(work, work->zoneId);
     int i;
 
     for (i = 0; i < work->actorCount; i++) {

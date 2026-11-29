@@ -240,7 +240,7 @@ u32 GetMrMedalActorUID(GameData *gameData) {
         return -1;
     }
     for (i = 0; i < count; i++) {
-        if (npcs[i].scrId == SCRID_MR_MEDAL) {
+        if (npcs[i].scriptId == SCRID_MR_MEDAL) {
             return npcs[i].uid;
         }
     }

@@ -181,7 +181,7 @@ struct MailBoxView {
     PrintQueue *printQueue;
     PrintStream *stream;
     TCBExManager *tcbManager;
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     StrBuf *stringBuffer;
     u8 padding1DC;

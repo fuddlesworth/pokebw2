@@ -95,7 +95,7 @@ struct CGearPowerOnOff {
     u32 unk_2c;
     KeyCursor *keyCursor;
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     PrintQueue *printQueue;
     AppTaskMenuRes *menuResource;
     AppTaskMenu *yesNoMenu;
@@ -116,8 +116,8 @@ static void CGearPowerOnOff_CreateMenuResource(CGearPowerOnOff *work, HeapID hea
 static void CGearPowerOnOff_FreeMenuResource(CGearPowerOnOff *work);
 static void CGearPowerOnOff_CreateWindows(CGearPowerOnOff *work, HeapID heapId);
 static void CGearPowerOnOff_FreeWindows(CGearPowerOnOff *work);
-static void CGearPowerOnOff_PrintMessage(CGearPowerOnOff *work, BmpWin *window, u32 msgId);
-static void CGearPowerOnOff_PrintMessageResized(CGearPowerOnOff *work, BmpWin *window, u32 msgId, u32 height);
+static void CGearPowerOnOff_PrintMessage(CGearPowerOnOff *work, BmpWin *window, u32 messageId);
+static void CGearPowerOnOff_PrintMessageResized(CGearPowerOnOff *work, BmpWin *window, u32 messageId, u32 height);
 static void CGearPowerOnOff_CreateYesNumber(CGearPowerOnOff *work, HeapID heapId);
 static void CGearPowerOnOff_FreeYesNumber(CGearPowerOnOff *work);
 static void CGearPowerOnOff_UpdateYesNumber(CGearPowerOnOff *work);
@@ -231,7 +231,7 @@ void CGearPowerOnOff_Update(CGearPowerOnOff *work, BOOL active) {
 static void CGearPowerOnOff_Init(CGearPowerOnOff *work, HeapID heapId) {
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, heapId);
     GFL_TextRndResetColorIndexLUT();
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_C_GEAR_POWER_WARNING, heapId);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_C_GEAR_POWER_WARNING, heapId);
     work->printQueue = PrintQueue_CreateDefault(heapId);
     CGearPowerOnOff_InitBG(work, heapId);
     CGearPowerOnOff_CreateMenuResource(work, heapId);
@@ -247,7 +247,7 @@ static void CGearPowerOnOff_Exit(CGearPowerOnOff *work) {
     CGearPowerOnOff_ExitBG(work);
     PrintQueue_Clear(work->printQueue);
     PrintQueue_Free(work->printQueue);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_FontFree(work->font);
 }
 
@@ -335,8 +335,8 @@ static void CGearPowerOnOff_FreeWindows(CGearPowerOnOff *work) {
     FreeCursorImageEndOfHeap(5, work->frameChars);
 }
 
-static void CGearPowerOnOff_PrintMessage(CGearPowerOnOff *work, BmpWin *window, u32 msgId) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
+static void CGearPowerOnOff_PrintMessage(CGearPowerOnOff *work, BmpWin *window, u32 messageId) {
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 0, 0, str, work->font);
     BmpWindow_DrawFrameEndOfHeap(window, FALSE, work->frameChars, 2);
@@ -345,8 +345,8 @@ static void CGearPowerOnOff_PrintMessage(CGearPowerOnOff *work, BmpWin *window, 
 }
 
 // Prints the message in the window at a new height, clearing its old frame first
-static void CGearPowerOnOff_PrintMessageResized(CGearPowerOnOff *work, BmpWin *window, u32 msgId, u32 height) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
+static void CGearPowerOnOff_PrintMessageResized(CGearPowerOnOff *work, BmpWin *window, u32 messageId, u32 height) {
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     BmpWindow_SetHeight2(window, height);
     GFL_BitmapFill(BmpWindow_GetBitmap(window), WINDOW_BG_COLOR);
@@ -360,8 +360,8 @@ static void CGearPowerOnOff_PrintMessageResized(CGearPowerOnOff *work, BmpWin *w
 
 static void CGearPowerOnOff_CreateYesNumber(CGearPowerOnOff *work, HeapID heapId) {
     sYesNoInit.heapId = heapId;
-    sYesNoItems[0].str = GFL_MessageDataLoadStringBufferNew(work->msgData, CGearPowerWarning_Text_Yes);
-    sYesNoItems[1].str = GFL_MessageDataLoadStringBufferNew(work->msgData, CGearPowerWarning_Text_No);
+    sYesNoItems[0].str = GFL_MessageDataLoadStringBufferNew(work->messageData, CGearPowerWarning_Text_Yes);
+    sYesNoItems[1].str = GFL_MessageDataLoadStringBufferNew(work->messageData, CGearPowerWarning_Text_No);
     work->yesNoMenu = AppTaskMenu_CreateFastFlash(&sYesNoInit, work->menuResource);
     AppTaskMenu_SetLocked(work->yesNoMenu, TRUE);
     GFL_StringBufFree(sYesNoItems[0].str);

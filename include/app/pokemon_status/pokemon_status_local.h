@@ -128,7 +128,7 @@ struct PStatusWork {
     G3DCamera *camera;
     u32 unk74;
     MultiCellSpriteSystem *multiCellSpriteSystem;
-    MsgData *msgData;
+    MsgData *messageData;
     Font *font;
     PrintQueue *printQueue;
     PStaSubWork *sub;
@@ -164,17 +164,17 @@ void PokemonStatus_EnableInput(PStatusWork *work, BOOL enable);
 BoxPkm *PokemonStatus_GetBoxPkm(PStatusWork *work);
 PartyPkm *PokemonStatus_GetPartyPkm(PStatusWork *work);
 void PokemonStatus_SetDecrypted(PStatusWork *work, BOOL decrypt);
-void PokemonStatus_Print(PStatusWork *work, GFLBitmap *bitmap, u32 msgId, u16 x, u16 y, u16 color);
-void PokemonStatus_PrintToWindow(PStatusWork *work, BmpWin *window, u32 msgId, u16 x, u16 y, u16 color);
-void PokemonStatus_PrintCentered(PStatusWork *work, GFLBitmap *bitmap, u32 msgId, u16 x, u16 y, u16 color);
-void PokemonStatus_PrintFormatted(PStatusWork *work, GFLBitmap *bitmap, WordSet *wordSet, u32 msgId, u16 x, u16 y,
+void PokemonStatus_Print(PStatusWork *work, GFLBitmap *bitmap, u32 messageId, u16 x, u16 y, u16 color);
+void PokemonStatus_PrintToWindow(PStatusWork *work, BmpWin *window, u32 messageId, u16 x, u16 y, u16 color);
+void PokemonStatus_PrintCentered(PStatusWork *work, GFLBitmap *bitmap, u32 messageId, u16 x, u16 y, u16 color);
+void PokemonStatus_PrintFormatted(PStatusWork *work, GFLBitmap *bitmap, WordSet *wordSet, u32 messageId, u16 x, u16 y,
                                   u16 color);
-void PokemonStatus_PrintFormattedToWindow(PStatusWork *work, BmpWin *window, WordSet *wordSet, u32 msgId, u16 x, u16 y,
-                                          u16 color);
-void PokemonStatus_PrintFormattedRight(PStatusWork *work, GFLBitmap *bitmap, WordSet *wordSet, u32 msgId, u16 x, u16 y,
-                                       u16 color);
-void PokemonStatus_PrintFormattedRightToWindow(PStatusWork *work, BmpWin *window, WordSet *wordSet, u32 msgId, u16 x,
-                                               u16 y, u16 color);
+void PokemonStatus_PrintFormattedToWindow(PStatusWork *work, BmpWin *window, WordSet *wordSet, u32 messageId, u16 x,
+                                          u16 y, u16 color);
+void PokemonStatus_PrintFormattedRight(PStatusWork *work, GFLBitmap *bitmap, WordSet *wordSet, u32 messageId, u16 x,
+                                       u16 y, u16 color);
+void PokemonStatus_PrintFormattedRightToWindow(PStatusWork *work, BmpWin *window, WordSet *wordSet, u32 messageId,
+                                               u16 x, u16 y, u16 color);
 
 // p_sta_sub.c
 PStaSubWork *PokemonStatusSub_Create(PStatusWork *work);

@@ -96,15 +96,15 @@ static void LocalXtransceiverPerson_SequenceGreet(LocalTvtSeq *seq, int *step, v
 static void LocalXtransceiverPerson_SequenceMenu(LocalTvtSeq *seq, int *step, void *work) {
     LocalTvtPerson *person = work;
     u32 i = 0;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(person->setup.chara, 0);
+    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(person->setup.character, 0);
 
     switch (*step) {
     case LOCAL_XTRANSCEIVER_PERSON_MENU_PROMPT:
-        LocalXtransceiverFace_Talk(face, person->funcs.msgData, person->funcs.menuMessage);
+        LocalXtransceiverFace_Talk(face, person->funcs.messageData, person->funcs.menuMessage);
         (*step)++;
         break;
     case LOCAL_XTRANSCEIVER_PERSON_MENU_WAIT_PROMPT:
-        if (LocalXtransceiverFace_UpdateTalk(face, person->setup.chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, person->setup.character)) {
             person->timer = 0;
             (*step)++;
         }
@@ -120,7 +120,7 @@ static void LocalXtransceiverPerson_SequenceMenu(LocalTvtSeq *seq, int *step, vo
         MI_CpuFill8(&setup, 0, sizeof(setup));
         setup.message = person->setup.message;
         setup.unit = person->setup.unit;
-        setup.msgData = person->funcs.msgData;
+        setup.messageData = person->funcs.messageData;
         setup.count = person->funcs.topicCount;
         setup.cursor = person->selected;
         for (; i < person->funcs.topicCount; i++) {

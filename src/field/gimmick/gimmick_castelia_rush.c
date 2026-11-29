@@ -90,7 +90,7 @@ typedef struct {
     u8 type;
     u8 dir;
     u16 steps;
-    u16 scrId;
+    u16 scriptId;
     u16 id;
     // The walking animation command of the passer-by's speed, for direction 0
     u16 walkActionCommand;
@@ -113,7 +113,7 @@ typedef struct {
     s16 timer;
     s16 interval;
     u32 next;
-    MsgData *msgData;
+    MsgData *messageData;
     FieldMsgBG *messageBGSystem;
     CasteliaRushBalloon balloons[BALLOON_COUNT];
 } CasteliaRushBalloons;
@@ -166,7 +166,7 @@ static void CasteliaRushBalloons_Free(CasteliaRushBalloons *balloons);
 static void CasteliaRushBalloons_Clear(CasteliaRushBalloons *balloons);
 static void CasteliaRushBalloons_Update(CasteliaRushBalloons *balloons, const CasteliaRushConfig *config, Field *field);
 static void CasteliaRushBalloon_Init(CasteliaRushBalloon *balloon, u16 index);
-static void CasteliaRushBalloon_Show(CasteliaRushBalloon *balloon, FieldMsgBG *messageBGSystem, MsgData *msgData,
+static void CasteliaRushBalloon_Show(CasteliaRushBalloon *balloon, FieldMsgBG *messageBGSystem, MsgData *messageData,
                                      u32 messageBase, u32 msgCount);
 static void CasteliaRushBalloon_Update(CasteliaRushBalloon *balloon, FieldMsgBG *messageBGSystem);
 static void CasteliaRushBalloon_Reset(CasteliaRushBalloon *balloon);
@@ -322,7 +322,7 @@ static void Passerby_Init(CasteliaRushPasserby *passerby, MMSys *actorSystem, u1
     passerby->id = index + PASSERBY_FIRST_ID;
     for (i = 0; i < config->scriptCount; i++) {
         if (objCode == config->scripts[i].objCode) {
-            passerby->scrId = config->scripts[i].scripts[rand % NELEMS(config->scripts[i].scripts)];
+            passerby->scriptId = config->scripts[i].scripts[rand % NELEMS(config->scripts[i].scripts)];
             break;
         }
     }
@@ -611,7 +611,7 @@ static void Passerby_UpdateTalker(CasteliaRushPasserby *passerby, MMSys *actorSy
             return;
         }
         if (Passerby_IsActorAhead(passerby, FieldPlayer_GetActor(player), 1, 1)) {
-            SetActorSCRID(passerby->actor, passerby->scrId);
+            SetActorSCRID(passerby->actor, passerby->scriptId);
             return;
         }
         if (Passerby_FindActorAhead(passerby, actorSystem, &obstacle, 1, 0)) {
@@ -698,7 +698,7 @@ static void CasteliaRushBalloons_Init(CasteliaRushBalloons *balloons, FieldMsgBG
 
     balloons->timer = 0;
     balloons->interval = rand % config->intervals[dayPeriod] + BALLOON_FRAMES;
-    balloons->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10350, heapId);
+    balloons->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10350, heapId);
     balloons->messageBGSystem = messageBGSystem;
     balloons->next = rand % BALLOON_COUNT;
     for (i = 0; i < BALLOON_COUNT; i++) {
@@ -713,8 +713,8 @@ static void CasteliaRushBalloons_Free(CasteliaRushBalloons *balloons) {
         CasteliaRushBalloon_Hide(&balloons->balloons[i], balloons->messageBGSystem);
     }
     balloons->messageBGSystem = NULL;
-    GFL_MessageDataFree(balloons->msgData);
-    balloons->msgData = NULL;
+    GFL_MessageDataFree(balloons->messageData);
+    balloons->messageData = NULL;
 }
 
 static void CasteliaRushBalloons_Clear(CasteliaRushBalloons *balloons) {
@@ -734,8 +734,8 @@ static void CasteliaRushBalloons_Update(CasteliaRushBalloons *balloons, const Ca
     if (!Field_IsEventRunning(field)) {
         balloons->timer++;
         if (balloons->timer >= balloons->interval) {
-            CasteliaRushBalloon_Show(&balloons->balloons[balloons->next], balloons->messageBGSystem, balloons->msgData,
-                                     config->messageBase, config->msgCount);
+            CasteliaRushBalloon_Show(&balloons->balloons[balloons->next], balloons->messageBGSystem,
+                                     balloons->messageData, config->messageBase, config->msgCount);
             balloons->timer = 0;
             balloons->next = (balloons->next + 1) % BALLOON_COUNT;
             balloons->interval = rand % config->intervals[dayPeriod] + BALLOON_FRAMES;
@@ -758,14 +758,14 @@ static void CasteliaRushBalloon_Init(CasteliaRushBalloon *balloon, u16 index) {
     balloon->timer = 0;
 }
 
-static void CasteliaRushBalloon_Show(CasteliaRushBalloon *balloon, FieldMsgBG *messageBGSystem, MsgData *msgData,
+static void CasteliaRushBalloon_Show(CasteliaRushBalloon *balloon, FieldMsgBG *messageBGSystem, MsgData *messageData,
                                      u32 messageBase, u32 msgCount) {
     u32 rand = GFL_RandomLC(0);
 
     balloon->active = TRUE;
     balloon->timer = 0;
-    MessageBGPrinter_AddSubMessageWindowMessage(messageBGSystem, msgData, messageBase + rand % msgCount, balloon->index,
-                                                balloon->x, balloon->y, 8, 2);
+    MessageBGPrinter_AddSubMessageWindowMessage(messageBGSystem, messageData, messageBase + rand % msgCount,
+                                                balloon->index, balloon->x, balloon->y, 8, 2);
 }
 
 static void CasteliaRushBalloon_Update(CasteliaRushBalloon *balloon, FieldMsgBG *messageBGSystem) {

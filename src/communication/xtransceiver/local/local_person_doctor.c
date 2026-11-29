@@ -133,10 +133,11 @@ static const LocalTvtEvolutionMsg sLocalXtransceiverSpeciesMsgs[] = {
     { SPECIES_SNORUNT, 62 }, { SPECIES_CLAMPERL, 63 },  { SPECIES_BURMY, 64 },
 };
 
-void LocalXtransceiverDoctor_Setup(LocalTvtPersonFuncs *funcs, MsgData *msgData, GameData *gameData, HeapID heapId) {
+void LocalXtransceiverDoctor_Setup(LocalTvtPersonFuncs *funcs, MsgData *messageData, GameData *gameData,
+                                   HeapID heapId) {
     MI_CpuFill8(funcs, 0, sizeof(LocalTvtPersonFuncs));
     funcs->work = LocalXtransceiverDoctor_Create(gameData, heapId);
-    funcs->msgData = msgData;
+    funcs->messageData = messageData;
     funcs->free = LocalXtransceiverDoctor_Free;
     funcs->greet = LocalXtransceiverDoctor_Greet;
     funcs->topics[0] = LocalXtransceiverDoctor_Chat;
@@ -175,20 +176,20 @@ static void LocalXtransceiverDoctor_Free(LocalTvtPerson *person, const LocalTvtP
 
 static BOOL LocalXtransceiverDoctor_Greet(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
     LocalTvtDoctor *doctor = work;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->chara, 0);
+    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (doctor->step) {
     case LOCAL_XTRANSCEIVER_DOCTOR_TALK_START: {
-        MsgData *msgData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        MsgData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
 
         LocalXtransceiverFace_Talk(
-            face, msgData,
+            face, messageData,
             LocalXtransceiverCallData_GetGreetingMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_DOCTOR));
         doctor->step++;
         break;
     }
     case LOCAL_XTRANSCEIVER_DOCTOR_TALK_WAIT:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             doctor->step++;
         }
         break;
@@ -201,19 +202,20 @@ static BOOL LocalXtransceiverDoctor_Greet(LocalTvtPerson *person, const LocalTvt
 
 static BOOL LocalXtransceiverDoctor_Chat(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
     LocalTvtDoctor *doctor = work;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->chara, 0);
+    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (doctor->step) {
     case LOCAL_XTRANSCEIVER_DOCTOR_TALK_START: {
-        MsgData *msgData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        MsgData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
 
         LocalXtransceiverFace_Talk(
-            face, msgData, LocalXtransceiverCallData_GetChatMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_DOCTOR));
+            face, messageData,
+            LocalXtransceiverCallData_GetChatMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_DOCTOR));
         doctor->step++;
         break;
     }
     case LOCAL_XTRANSCEIVER_DOCTOR_TALK_WAIT:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             doctor->step++;
         }
         break;
@@ -227,7 +229,7 @@ static BOOL LocalXtransceiverDoctor_Chat(LocalTvtPerson *person, const LocalTvtP
 static BOOL LocalXtransceiverDoctor_Evolution(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
     LocalTvtDoctor *doctor = work;
     u16 messageId = 0;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->chara, 0);
+    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (doctor->step) {
     case LOCAL_XTRANSCEIVER_DOCTOR_EXPLAIN_PROMPT:
@@ -235,7 +237,7 @@ static BOOL LocalXtransceiverDoctor_Evolution(LocalTvtPerson *person, const Loca
         doctor->step++;
         break;
     case LOCAL_XTRANSCEIVER_DOCTOR_EXPLAIN_WAIT_PROMPT:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             doctor->timer = 0;
             doctor->step++;
         }
@@ -289,7 +291,7 @@ static BOOL LocalXtransceiverDoctor_Evolution(LocalTvtPerson *person, const Loca
         break;
     }
     case LOCAL_XTRANSCEIVER_DOCTOR_EXPLAIN_WAIT_EXPLANATION:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             doctor->step = LOCAL_XTRANSCEIVER_DOCTOR_EXPLAIN_PROMPT;
         }
         break;
@@ -299,7 +301,7 @@ static BOOL LocalXtransceiverDoctor_Evolution(LocalTvtPerson *person, const Loca
 
 static BOOL LocalXtransceiverDoctor_Pokedex(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
     LocalTvtDoctor *doctor = work;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->chara, 0);
+    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (doctor->step) {
     case LOCAL_XTRANSCEIVER_DOCTOR_POKEDEX_COUNT: {
@@ -316,7 +318,7 @@ static BOOL LocalXtransceiverDoctor_Pokedex(LocalTvtPerson *person, const LocalT
         break;
     }
     case LOCAL_XTRANSCEIVER_DOCTOR_POKEDEX_WAIT_COUNT:
-        LocalXtransceiverFace_UpdateTalk(face, setup->chara);
+        LocalXtransceiverFace_UpdateTalk(face, setup->character);
         if (LocalXtransceiverMessage_IsTalkDone(setup->message)) {
             doctor->step++;
         }
@@ -334,7 +336,7 @@ static BOOL LocalXtransceiverDoctor_Pokedex(LocalTvtPerson *person, const LocalT
         }
         break;
     case LOCAL_XTRANSCEIVER_DOCTOR_POKEDEX_FINISH_COUNT:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             doctor->step++;
         }
         break;
@@ -343,7 +345,7 @@ static BOOL LocalXtransceiverDoctor_Pokedex(LocalTvtPerson *person, const LocalT
         doctor->step++;
         break;
     case LOCAL_XTRANSCEIVER_DOCTOR_POKEDEX_WAIT_EVALUATION:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             if (doctor->award) {
                 doctor->step++;
             } else {
@@ -359,7 +361,7 @@ static BOOL LocalXtransceiverDoctor_Pokedex(LocalTvtPerson *person, const LocalT
         if (LocalXtransceiverMessage_IsTalkDone(setup->message)) {
             LocalXtransceiverMessage_AllowTalkEnd(setup->message);
         }
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             doctor->step++;
         }
         break;
@@ -372,19 +374,20 @@ static BOOL LocalXtransceiverDoctor_Pokedex(LocalTvtPerson *person, const LocalT
 
 static BOOL LocalXtransceiverDoctor_Bye(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
     LocalTvtDoctor *doctor = work;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->chara, 0);
+    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (doctor->step) {
     case LOCAL_XTRANSCEIVER_DOCTOR_TALK_START: {
-        MsgData *msgData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        MsgData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
 
         LocalXtransceiverFace_Talk(
-            face, msgData, LocalXtransceiverCallData_GetByeMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_DOCTOR));
+            face, messageData,
+            LocalXtransceiverCallData_GetByeMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_DOCTOR));
         doctor->step++;
         break;
     }
     case LOCAL_XTRANSCEIVER_DOCTOR_TALK_WAIT:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             doctor->step++;
         }
         break;

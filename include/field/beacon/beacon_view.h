@@ -303,7 +303,7 @@ typedef struct BeaconViewWork {
     KeyCursor *keyCursor;
     BeaconViewMenu *menu;
     WordSet *wordSet;
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *stringTemplate;
     StrBuf *stringExpand;
     StrBuf *stringMessage;

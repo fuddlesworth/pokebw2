@@ -118,7 +118,7 @@ struct PMSInputWork {
     int keyMode;
     EasyChatInputKTChangeFunction ktChangeFunction;
     void *tcbMem;
-    TCBManager *tcbMgr;
+    TCBManager *tcbManager;
 };
 
 static void EasyChatInput_ButtonCallback(u32 button, u32 event, void *work);
@@ -234,7 +234,7 @@ BOOL EasyChatInput_Init(GameProc *proc, u32 *state, void *param, void *data) {
         }
         break;
     }
-    GFL_TCBManagerUpdate(work->tcbMgr);
+    GFL_TCBManagerUpdate(work->tcbManager);
     return FALSE;
 }
 
@@ -252,7 +252,7 @@ BOOL EasyChatInput_Main(GameProc *proc, u32 *state, void *param, void *data) {
     } else {
         ret = work->mainProc(work, &work->mainSequence);
     }
-    GFL_TCBManagerUpdate(work->tcbMgr);
+    GFL_TCBManagerUpdate(work->tcbManager);
     return ret;
 }
 
@@ -306,7 +306,7 @@ static PMSInputWork *EasyChatInput_ConstructWork(GameProc *proc, PMSIParam *para
     }
     work->tcbMem = GFL_HeapAllocate(HEAPID_EASY_CHAT_INPUT_SYSTEM, GFL_TCBManagerCalculationAllocSize(5), FALSE,
                                     "pms_input.c", 595);
-    work->tcbMgr = GFL_TCBManagerCreate(5, work->tcbMem);
+    work->tcbManager = GFL_TCBManagerCreate(5, work->tcbMem);
     work->dwk = EasyChatInputData_Create(HEAPID_EASY_CHAT_INPUT_SYSTEM, work->param);
     work->vwk = EasyChatInputView_Create(work, work->dwk);
     work->bmn = GFL_BMN_Create(sEasyChatInputModeButtonRects, EasyChatInput_ButtonCallback, work,
@@ -365,7 +365,7 @@ static void EasyChatInput_DestructWork(PMSInputWork *work, GameProc *proc) {
     EasyChatInputParam_SetUsingTouch(work->param, work->keyMode);
     GFL_BMN_Delete(work->bmn);
     EasyChatInputView_Delete(work->vwk);
-    GFL_TCBManagerDelete(work->tcbMgr);
+    GFL_TCBManagerDelete(work->tcbManager);
     GFL_HeapFree(work->tcbMem);
     EasyChatInputData_Delete(work->dwk);
     EasyChatInputSearch_Delete(work->search);
@@ -2335,7 +2335,7 @@ BOOL EasyChatInput_HasStartSentence(const PMSInputWork *work) {
 }
 
 TCBManager *EasyChatInput_GetTCBManager(const PMSInputWork *work) {
-    return work->tcbMgr;
+    return work->tcbManager;
 }
 
 void EasyChatInput_GetSearchInputString(const PMSInputWork *work, StrBuf *buf) {

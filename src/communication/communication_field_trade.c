@@ -62,12 +62,12 @@ u32 FieldTradeInput_GetWantedSex(FieldTradeInput *input) {
 }
 
 StrBuf *FieldTradeInput_LoadName(u32 heapId, u32 messageId) {
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *name;
 
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TRADE_NAMES, heapId);
-    name = GFL_MessageDataLoadStringBufferNew(msgData, messageId);
-    GFL_MessageDataFree(msgData);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TRADE_NAMES, heapId);
+    name = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
+    GFL_MessageDataFree(messageData);
     return name;
 }
 

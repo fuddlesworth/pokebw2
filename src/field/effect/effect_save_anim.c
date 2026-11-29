@@ -37,13 +37,13 @@ typedef struct {
     u16 duration;
 } SaveAnimStep;
 
-static void FieldSaveanime_LoadResource(FieldSaveAnime *anime, HeapID heapId);
-static void FieldSaveanime_DeleteResource(FieldSaveAnime *anime);
-static void FieldSaveanime_CreateWindow(FieldSaveAnime *anime);
-static void FieldSaveanime_DeleteWindow(FieldSaveAnime *anime);
-static void FieldSaveanime_ShowWindow(FieldSaveAnime *anime);
-static void FieldSaveanime_HideWindow(FieldSaveAnime *anime);
-static void FieldSaveanime_DrawFrame(FieldSaveAnime *anime, int frame);
+static void FieldSaveanime_LoadResource(FieldSaveAnime *anim, HeapID heapId);
+static void FieldSaveanime_DeleteResource(FieldSaveAnime *anim);
+static void FieldSaveanime_CreateWindow(FieldSaveAnime *anim);
+static void FieldSaveanime_DeleteWindow(FieldSaveAnime *anim);
+static void FieldSaveanime_ShowWindow(FieldSaveAnime *anim);
+static void FieldSaveanime_HideWindow(FieldSaveAnime *anim);
+static void FieldSaveanime_DrawFrame(FieldSaveAnime *anim, int frame);
 static void FieldSaveanime_AnimTask(TCB *tcb, void *data);
 
 static const u32 SAVE_ANIM_PALETTE_OFFSETS[2] = { 0, 1 };
@@ -53,51 +53,51 @@ static const VecFx32 SAVE_ANIM_UP = { 0, FX32_ONE, 0 };
 static const SaveAnimStep SAVE_ANIM_STEPS[4] = { { 0, 20 }, { 1, 40 }, { 0, 60 }, { 2, 80 } };
 
 FieldSaveAnime *FieldSaveanime_Create(HeapID heapId, Field *field) {
-    FieldSaveAnime *anime = GFL_HeapAllocate(heapId, sizeof(FieldSaveAnime), TRUE, "field_saveanime.c", 143);
+    FieldSaveAnime *anim = GFL_HeapAllocate(heapId, sizeof(FieldSaveAnime), TRUE, "field_saveanime.c", 143);
 
-    anime->field = field;
-    FieldSaveanime_LoadResource(anime, heapId);
-    FieldSaveanime_CreateWindow(anime);
-    return anime;
+    anim->field = field;
+    FieldSaveanime_LoadResource(anim, heapId);
+    FieldSaveanime_CreateWindow(anim);
+    return anim;
 }
 
-void FieldSaveanime_Delete(FieldSaveAnime *anime) {
-    FieldSaveanime_Stop(anime);
-    FieldSaveanime_DeleteWindow(anime);
-    FieldSaveanime_DeleteResource(anime);
-    GFL_HeapFree(anime);
+void FieldSaveanime_Delete(FieldSaveAnime *anim) {
+    FieldSaveanime_Stop(anim);
+    FieldSaveanime_DeleteWindow(anim);
+    FieldSaveanime_DeleteResource(anim);
+    GFL_HeapFree(anim);
 }
 
-void FieldSaveanime_Start(FieldSaveAnime *anime) {
+void FieldSaveanime_Start(FieldSaveAnime *anim) {
     GFL_BGSystemClearBG(3);
-    anime->timer = 0;
-    FieldSaveanime_ShowWindow(anime);
-    anime->tcb = GFL_VBlankTCBAdd(FieldSaveanime_AnimTask, anime, 128);
+    anim->timer = 0;
+    FieldSaveanime_ShowWindow(anim);
+    anim->tcb = GFL_VBlankTCBAdd(FieldSaveanime_AnimTask, anim, 128);
 }
 
-void FieldSaveanime_Stop(FieldSaveAnime *anime) {
-    if (anime->tcb != NULL) {
-        GFL_TCBRemove(anime->tcb);
-        anime->tcb = NULL;
-        FieldSaveanime_HideWindow(anime);
+void FieldSaveanime_Stop(FieldSaveAnime *anim) {
+    if (anim->tcb != NULL) {
+        GFL_TCBRemove(anim->tcb);
+        anim->tcb = NULL;
+        FieldSaveanime_HideWindow(anim);
     }
 }
 
-static void FieldSaveanime_LoadResource(FieldSaveAnime *anime, HeapID heapId) {
+static void FieldSaveanime_LoadResource(FieldSaveAnime *anim, HeapID heapId) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_FIELD_SAVEANIME, heapId);
-    u32 gender = getTrainerGender(GetGameDataPlayerInfo(GSYS_GetGameData(Field_GetGameSystem(anime->field))));
+    u32 gender = getTrainerGender(GetGameDataPlayerInfo(GSYS_GetGameData(Field_GetGameSystem(anim->field))));
 
-    anime->bitmap = GFL_G2DIOLoadBitmap(ARCID_FIELD_SAVEANIME, 0, FALSE, heapId);
+    anim->bitmap = GFL_G2DIOLoadBitmap(ARCID_FIELD_SAVEANIME, 0, FALSE, heapId);
     GFL_G2DIOLoadArcNCLR(arc, 1, 0, SAVE_ANIM_PALETTE_OFFSETS[gender] << 5, 0x120, 0x20, heapId);
     GFL_ArcToolFree(arc);
 }
 
-static void FieldSaveanime_DeleteResource(FieldSaveAnime *anime) {
-    GFL_BitmapFree(anime->bitmap);
-    anime->bitmap = NULL;
+static void FieldSaveanime_DeleteResource(FieldSaveAnime *anim) {
+    GFL_BitmapFree(anim->bitmap);
+    anim->bitmap = NULL;
 }
 
-static void FieldSaveanime_CreateWindow(FieldSaveAnime *anime) {
+static void FieldSaveanime_CreateWindow(FieldSaveAnime *anim) {
     VecFx32 pos;
     VecFx32 diff;
     VecFx32 flat;
@@ -107,8 +107,8 @@ static void FieldSaveanime_CreateWindow(FieldSaveAnime *anime) {
     VecFx32 target;
     int x;
     int y;
-    FieldPlayer *player = Field_GetPlayer(anime->field);
-    G3DCamera *camera = FieldCamera_GetG3DCamera(Field_GetCameraSystem(anime->field));
+    FieldPlayer *player = Field_GetPlayer(anim->field);
+    G3DCamera *camera = FieldCamera_GetG3DCamera(Field_GetCameraSystem(anim->field));
 
     GFL_G3DCameraFlush(camera);
     GFL_G3DCameraGetLookatTarget(camera, &target);
@@ -127,8 +127,8 @@ static void FieldSaveanime_CreateWindow(FieldSaveAnime *anime) {
     NNS_G3dWorldPosToScrPos(&pos, &x, &y);
     x -= 16;
     y -= 24;
-    anime->offsetX = x % 8;
-    anime->offsetY = y % 8;
+    anim->offsetX = x % 8;
+    anim->offsetY = y % 8;
     x /= 8;
     y /= 8;
     if (x < 0) {
@@ -143,47 +143,47 @@ static void FieldSaveanime_CreateWindow(FieldSaveAnime *anime) {
     if (y > 24) {
         y = 24;
     }
-    anime->window = BmpWindow_CreateDynamic(3, x, y, 5, 5, 9, 1);
-    GFL_BitmapFill(BmpWindow_GetBitmap(anime->window), 0);
-    BmpWindow_FlushChar(anime->window);
-    FieldSaveanime_DrawFrame(anime, 0);
+    anim->window = BmpWindow_CreateDynamic(3, x, y, 5, 5, 9, 1);
+    GFL_BitmapFill(BmpWindow_GetBitmap(anim->window), 0);
+    BmpWindow_FlushChar(anim->window);
+    FieldSaveanime_DrawFrame(anim, 0);
 }
 
-static void FieldSaveanime_DeleteWindow(FieldSaveAnime *anime) {
-    BmpWindow_Free(anime->window);
-    anime->window = NULL;
+static void FieldSaveanime_DeleteWindow(FieldSaveAnime *anim) {
+    BmpWindow_Free(anim->window);
+    anim->window = NULL;
 }
 
-static void FieldSaveanime_ShowWindow(FieldSaveAnime *anime) {
-    BmpWindow_FlushMap(anime->window);
+static void FieldSaveanime_ShowWindow(FieldSaveAnime *anim) {
+    BmpWindow_FlushMap(anim->window);
     GFL_BGSystemQueueScriptLoad(3);
     GFL_BGSystemSetBGEnabled(3, TRUE);
 }
 
-static void FieldSaveanime_HideWindow(FieldSaveAnime *anime) {
-    BmpWindow_ClearScreen(anime->window);
+static void FieldSaveanime_HideWindow(FieldSaveAnime *anim) {
+    BmpWindow_ClearScreen(anim->window);
     GFL_BGSystemQueueScriptLoad(3);
     GFL_BGSystemSetBGEnabled(3, FALSE);
 }
 
-static void FieldSaveanime_DrawFrame(FieldSaveAnime *anime, int frame) {
-    u32 charPosition = BmpWindow_GetCharPosition(anime->window);
-    GFLBitmap *bitmap = BmpWindow_GetBitmap(anime->window);
+static void FieldSaveanime_DrawFrame(FieldSaveAnime *anim, int frame) {
+    u32 charPosition = BmpWindow_GetCharPosition(anim->window);
+    GFLBitmap *bitmap = BmpWindow_GetBitmap(anim->window);
 
-    GFL_BitmapCopyArea(anime->bitmap, bitmap, 0, frame << 5, anime->offsetX, anime->offsetY, 32, 32, 0xffff);
+    GFL_BitmapCopyArea(anim->bitmap, bitmap, 0, frame << 5, anim->offsetX, anim->offsetY, 32, 32, 0xffff);
     GFL_BGSystemLoadChar(3, GFL_BitmapGetPixelData(bitmap), GFL_BitmapCalculationPixelDataSize(bitmap), charPosition);
 }
 
 static void FieldSaveanime_AnimTask(TCB *tcb, void *data) {
-    FieldSaveAnime *anime = data;
+    FieldSaveAnime *anim = data;
 
-    anime->timer++;
-    if (SAVE_ANIM_STEPS[anime->frame].duration <= anime->timer) {
-        anime->frame++;
-        if (anime->frame >= 4) {
-            anime->frame = 0;
-            anime->timer = 0;
+    anim->timer++;
+    if (SAVE_ANIM_STEPS[anim->frame].duration <= anim->timer) {
+        anim->frame++;
+        if (anim->frame >= 4) {
+            anim->frame = 0;
+            anim->timer = 0;
         }
-        FieldSaveanime_DrawFrame(anime, SAVE_ANIM_STEPS[anime->frame].nextBitmapFrame);
+        FieldSaveanime_DrawFrame(anim, SAVE_ANIM_STEPS[anim->frame].nextBitmapFrame);
     }
 }

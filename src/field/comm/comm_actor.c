@@ -179,18 +179,18 @@ void FieldCommActor_Move(FieldActor *actor) {
             if (objCode == OBJ_CODE_HERO || objCode == OBJ_CODE_HEROINE) {
                 s32 dx;
                 s32 dz;
-                s32 dist = 0;
+                s32 distance = 0;
 
                 dx = pos.x - link->pos->x;
                 if (dx < 0) {
                     dx = -dx;
                 }
-                dist += dx;
+                distance += dx;
                 dz = pos.z - link->pos->z;
                 if (dz < 0) {
                     dz = -dz;
                 }
-                if (dist + dz >= FX32_CONST(4)) {
+                if (distance + dz >= FX32_CONST(4)) {
                     state = DRAW_STATUS_ANIM_10;
                 }
             }

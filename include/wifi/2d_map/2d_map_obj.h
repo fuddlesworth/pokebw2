@@ -40,7 +40,7 @@ typedef struct WIFI_2D_MAP_OBJWK WIFI_2D_MAP_OBJWK;
 
 WIFI_2D_MAP_OBJSYS *Wifi2DMap_OBJSystemInit(u32 objNumber, u32 heapId);
 void Wifi2DMap_OBJSystemExit(WIFI_2D_MAP_OBJSYS *sys);
-void Wifi2DMap_OBJSystemCommandSet(WIFI_2D_MAP_OBJSYS *sys, const WIFI_2D_MAP_ACTCMD *act);
+void Wifi2DMap_OBJSystemCommandSet(WIFI_2D_MAP_OBJSYS *sys, const WIFI_2D_MAP_ACTCMD *actor);
 void Wifi2DMap_OBJSystemMain(WIFI_2D_MAP_OBJSYS *sys);
 u32 Wifi2DMap_OBJSystemObjNumberGet(const WIFI_2D_MAP_OBJSYS *sys);
 WIFI_2D_MAP_OBJWK *Wifi2DMap_OBJWorkNew(WIFI_2D_MAP_OBJSYS *sys, const WIFI_2D_MAP_OBJDATA *data);

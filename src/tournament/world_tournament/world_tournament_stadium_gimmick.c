@@ -85,7 +85,7 @@ enum {
 static void WorldTournamentStadiumGimmick_LoadMainScene(GimmickWork *work);
 static void WorldTournamentStadiumGimmick_FreeScenes(GimmickWork *work);
 static void WorldTournamentStadiumGimmick_UpdateAnimations(GimmickWork *work);
-static void WorldTournamentStadiumGimmick_SetupActor(FieldExpObjSystem *expObj, u16 actor, s32 anmCount, VecFx32 pos);
+static void WorldTournamentStadiumGimmick_SetupActor(FieldExpObjSystem *expObj, u16 actor, s32 animCount, VecFx32 pos);
 static void WorldTournamentStadiumGimmick_StartAnim(FieldExpObjSystem *expObj, u16 actor, u16 anm, BOOL looped);
 static void WorldTournamentStadiumGimmick_StartAnmsActor11(GimmickWork *work);
 static void WorldTournamentStadiumGimmick_StartAnmsActor12(GimmickWork *work);
@@ -396,7 +396,7 @@ static void WorldTournamentStadiumGimmick_UpdateAnimations(GimmickWork *work) {
 }
 
 // Puts the actor at pos, hidden, with its animations stopped
-static void WorldTournamentStadiumGimmick_SetupActor(FieldExpObjSystem *expObj, u16 actor, s32 anmCount, VecFx32 pos) {
+static void WorldTournamentStadiumGimmick_SetupActor(FieldExpObjSystem *expObj, u16 actor, s32 animCount, VecFx32 pos) {
     s32 i;
     fx32 z = pos.z;
     fx32 y = pos.y;
@@ -407,7 +407,7 @@ static void WorldTournamentStadiumGimmick_SetupActor(FieldExpObjSystem *expObj, 
     matrix->translation.z = z;
     FieldExpObj_SetActorCulling(expObj, 0, actor, TRUE);
     FieldExpObj_SetActorHidden(expObj, 0, actor, TRUE);
-    for (i = 0; i < anmCount; i++) {
+    for (i = 0; i < animCount; i++) {
         FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(expObj, 0, actor, i);
 
         FieldExpObjAnim_SetLooped(anm, FALSE);

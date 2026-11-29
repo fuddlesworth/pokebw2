@@ -45,7 +45,7 @@ typedef struct {
 
 struct StaActScriptSys {
     HeapID heapId;
-    TCBManager *tcbMgr;
+    TCBManager *tcbManager;
     void *tcbWork;
     StageScript *scripts[STAGE_SCRIPT_MAX];
     StaActing *stage;

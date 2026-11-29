@@ -181,7 +181,7 @@ typedef struct {
     CellActorUnit *unit;
     Font *font;
     PokedexDetailBackground *background;
-    MsgData *msgData[2];
+    MsgData *messageData[2];
     BmpWin *windows[WINDOW_COUNT];
     BOOL transferPending[WINDOW_COUNT];
     PrintQueue *printQueues[WINDOW_COUNT];
@@ -1149,8 +1149,9 @@ static void PokedexDetailMap_CreateWindows(PokedexDetailMapParam *param, Pokedex
         GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[i]), 0);
         BmpWindow_FlushChar(work->windows[i]);
     }
-    work->msgData[0] = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_DETAIL, param->heapId);
-    work->msgData[1] = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PLACE_NAMES, param->heapId);
+    work->messageData[0] =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_DETAIL, param->heapId);
+    work->messageData[1] = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PLACE_NAMES, param->heapId);
 }
 
 static void PokedexDetailMap_FreeWindows(PokedexDetailMapParam *param, PokedexDetailMapWork *work,
@@ -1158,7 +1159,7 @@ static void PokedexDetailMap_FreeWindows(PokedexDetailMapParam *param, PokedexDe
     u8 i;
 
     for (i = 0; i < 2; i++) {
-        GFL_MessageDataFree(work->msgData[i]);
+        GFL_MessageDataFree(work->messageData[i]);
     }
     for (i = 0; i < WINDOW_COUNT; i++) {
         work->transferPending[i] = FALSE;
@@ -1420,10 +1421,10 @@ static u8 PokedexDetailMap_FindTouchedPlace(PokedexDetailMapParam *param, Pokede
                                    FX32_CONST(TownMapData_GetParam(work->townmap, i, TOWNMAP_PARAM_HIT_RADIUS)));
             if (CalculationCapsule_HitSphere(&capsule, &sphere, &result)) {
                 if (place == NO_PLACE) {
-                    minDistance = result.dist;
+                    minDistance = result.distance;
                     place = i;
-                } else if (minDistance > result.dist) {
-                    minDistance = result.dist;
+                } else if (minDistance > result.distance) {
+                    minDistance = result.distance;
                     place = i;
                 }
             }
@@ -1437,17 +1438,17 @@ static BOOL PokedexDetailMap_IsNearPlace(PokedexDetailMapParam *param, PokedexDe
                                          PokedexDetailCommon *common, u8 place, u8 x, u8 y, u32 *distanceSq) {
     u16 placeX;
     u16 placeY;
-    u32 dist;
+    u32 distance;
 
     if (work->places[place].state == PLACE_HIDDEN) {
         return FALSE;
     }
     placeX = TownMapData_GetParam(work->townmap, place, TOWNMAP_PARAM_CURSOR_X);
     placeY = TownMapData_GetParam(work->townmap, place, TOWNMAP_PARAM_CURSOR_Y);
-    dist = (placeX - x) * (placeX - x) + (placeY - y) * (placeY - y);
-    if (dist < 12 * 12) {
+    distance = (placeX - x) * (placeX - x) + (placeY - y) * (placeY - y);
+    if (distance < 12 * 12) {
         if (distanceSq != NULL) {
-            *distanceSq = dist;
+            *distanceSq = distance;
         }
         return TRUE;
     }
@@ -1458,17 +1459,17 @@ static u8 PokedexDetailMap_FindNearestPlace(PokedexDetailMapParam *param, Pokede
                                             PokedexDetailCommon *common, u8 x, u8 y) {
     u8 place = NO_PLACE;
     u32 minDistance;
-    u32 dist;
+    u32 distance;
     u8 i;
 
     for (i = 0; i < TOWNMAP_PLACE_COUNT; i++) {
-        if (PokedexDetailMap_IsNearPlace(param, work, common, i, x, y, &dist)) {
+        if (PokedexDetailMap_IsNearPlace(param, work, common, i, x, y, &distance)) {
             if (place == NO_PLACE) {
                 place = i;
-                minDistance = dist;
-            } else if (minDistance > dist) {
+                minDistance = distance;
+            } else if (minDistance > distance) {
                 place = i;
-                minDistance = dist;
+                minDistance = distance;
             }
         }
     }
@@ -2029,7 +2030,7 @@ static void PokedexDetailMap_LoadPokemon(PokedexDetailMapParam *param, PokedexDe
     PrintQueue_Clear(work->printQueues[WINDOW_NAME]);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[WINDOW_NAME]), 0);
     wordSet = GFL_WordSetSystemCreateDefault(param->heapId);
-    format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], PokedexDetail_Text_SArea);
+    format = GFL_MessageDataLoadStringBufferNew(work->messageData[0], PokedexDetail_Text_SArea);
     name = GFL_StringBufCreate(64, param->heapId);
     WordSet_LoadSpeciesName(wordSet, 0, species);
     GFL_WordSetFormatStringBuffer(wordSet, name, format);
@@ -2080,7 +2081,7 @@ static void PokedexDetailMap_PrintPlace(PokedexDetailMapParam *param, PokedexDet
     GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[WINDOW_PLACE]), 0);
     if (work->place != NO_PLACE) {
         StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(
-            work->msgData[1],
+            work->messageData[1],
             ZoneData_GetPlaceNameID(TownMapData_GetParam(work->townmap, work->place, TOWNMAP_PARAM_ZONE)));
         CellActorPosition pos;
 
@@ -2153,7 +2154,7 @@ static void PokedexDetailMap_FreeHabitat(PokedexHabitat *habitat) {
 static void PokedexDetailMap_PrintSeason(PokedexDetailMapParam *param, PokedexDetailMapWork *work,
                                          PokedexDetailCommon *common) {
     StrBuf *stringBuffer =
-        GFL_MessageDataLoadStringBufferNew(work->msgData[0], PokedexDetail_Text_Spring + work->season);
+        GFL_MessageDataLoadStringBufferNew(work->messageData[0], PokedexDetail_Text_Spring + work->season);
     u16 width = GFL_FontGetBlockWidth(stringBuffer, work->font, 0);
     int windowWidth = GFL_BitmapGetWidth(BmpWindow_GetBitmap(work->windows[WINDOW_SEASON]));
     u16 x = (windowWidth - width) / 2;
@@ -2218,7 +2219,8 @@ static void PokedexDetailMap_ShowAreas(PokedexDetailMapParam *param, PokedexDeta
 
     if (work->found == FALSE) {
         if (!unknownShown) {
-            StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], PokedexDetail_Text_AreaUnknown);
+            StrBuf *stringBuffer =
+                GFL_MessageDataLoadStringBufferNew(work->messageData[0], PokedexDetail_Text_AreaUnknown);
             u16 width = GFL_FontGetBlockWidth(stringBuffer, work->font, 0);
             int windowWidth = GFL_BitmapGetWidth(BmpWindow_GetBitmap(work->windows[WINDOW_UNKNOWN]));
             u16 x = (windowWidth - width) / 2;
@@ -2248,7 +2250,7 @@ static void PokedexDetailMap_ShowAreas(PokedexDetailMapParam *param, PokedexDeta
 
 static void PokedexDetailMap_PrintButton(PokedexDetailMapParam *param, PokedexDetailMapWork *work,
                                          PokedexDetailCommon *common, BOOL active) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], PokedexDetail_Text_ViewDetails);
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData[0], PokedexDetail_Text_ViewDetails);
 
     if (active == TRUE) {
         PrintQueue_PrintColor(work->printQueues[WINDOW_BUTTON], BmpWindow_GetBitmap(work->windows[WINDOW_BUTTON]), 0, 5,

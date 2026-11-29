@@ -51,9 +51,9 @@ static u8 BmpMenuList_Scroll(BmpMenuList *list, BOOL movingDown);
 static void BmpMenuList_ScrollOptions(BmpMenuList *list, u8 count, BOOL movingDown);
 static BOOL BmpMenuList_CycleCursor(BmpMenuList *list, u8 redraw, u8 count, u8 movingDown);
 static void BmpMenuList_CallCursorCallback(BmpMenuList *list, u8 init);
-static void Bitmap_Scroll16(GFLBitmap *bitmap, u8 dir, u8 dist, u8 fill, u16 size);
-static void Bitmap_Scroll256(GFLBitmap *bitmap, u8 dir, u8 dist, u8 fill, u16 size);
-static void BmpWindow_ScrollChars(BmpWin *window, u8 dir, u8 dist, u8 fill, u16 tiles);
+static void Bitmap_Scroll16(GFLBitmap *bitmap, u8 dir, u8 distance, u8 fill, u16 size);
+static void Bitmap_Scroll256(GFLBitmap *bitmap, u8 dir, u8 distance, u8 fill, u16 size);
+static void BmpWindow_ScrollChars(BmpWin *window, u8 dir, u8 distance, u8 fill, u16 tiles);
 
 // The y of a row of the window
 static inline u16 RowY(BmpMenuList *list, u16 row) {
@@ -521,7 +521,7 @@ static void BmpMenuList_CallCursorCallback(BmpMenuList *list, u8 init) {
 
 // Scrolls a 16-color bitmap's pixels dist rows in dir, filling the rows that come into view. size is in bytes, or 0
 // for all of the bitmap
-static void Bitmap_Scroll16(GFLBitmap *bitmap, u8 dir, u8 dist, u8 fill, u16 size) {
+static void Bitmap_Scroll16(GFLBitmap *bitmap, u8 dir, u8 distance, u8 fill, u16 size) {
     u8 *pixels;
     u32 widthTiles;
     u32 fill32;
@@ -540,7 +540,7 @@ static void Bitmap_Scroll16(GFLBitmap *bitmap, u8 dir, u8 dist, u8 fill, u16 siz
     switch (dir) {
     case SCROLL_UP:
         for (i = 0; i < end; i += 0x20) {
-            y = dist;
+            y = distance;
             for (j = 0; j < 8; j++) {
                 dst = i + j * 4;
                 src = i + (((y & 7) | widthTiles * (y & ~7)) << 2);
@@ -556,7 +556,7 @@ static void Bitmap_Scroll16(GFLBitmap *bitmap, u8 dir, u8 dist, u8 fill, u16 siz
     case SCROLL_DOWN:
         pixels += end - 4;
         for (i = 0; i < end; i += 0x20) {
-            y = dist;
+            y = distance;
             for (j = 0; j < 8; j++) {
                 dst = i + j * 4;
                 src = i + (((y & 7) | widthTiles * (y & ~7)) << 2);
@@ -576,7 +576,7 @@ static void Bitmap_Scroll16(GFLBitmap *bitmap, u8 dir, u8 dist, u8 fill, u16 siz
 }
 
 // Bitmap_Scroll16 for a 256-color bitmap
-static void Bitmap_Scroll256(GFLBitmap *bitmap, u8 dir, u8 dist, u8 fill, u16 size) {
+static void Bitmap_Scroll256(GFLBitmap *bitmap, u8 dir, u8 distance, u8 fill, u16 size) {
     u8 *pixels;
     u32 widthTiles;
     u32 fill32;
@@ -598,7 +598,7 @@ static void Bitmap_Scroll256(GFLBitmap *bitmap, u8 dir, u8 dist, u8 fill, u16 si
     switch (dir) {
     case SCROLL_UP:
         for (i = 0; i < end; i += 0x40) {
-            y = dist;
+            y = distance;
             for (j = 0; j < 8; j++) {
                 dst = i + j * 8;
                 src = i + (((y & 7) | widthTiles * (y & ~7)) << 3);
@@ -619,7 +619,7 @@ static void Bitmap_Scroll256(GFLBitmap *bitmap, u8 dir, u8 dist, u8 fill, u16 si
     case SCROLL_DOWN:
         pixels += end - 8;
         for (i = 0; i < end; i += 0x40) {
-            y = dist;
+            y = distance;
             for (j = 0; j < 8; j++) {
                 dst = i + j * 8;
                 src = i + (((y & 7) | widthTiles * (y & ~7)) << 3);
@@ -644,14 +644,14 @@ static void Bitmap_Scroll256(GFLBitmap *bitmap, u8 dir, u8 dist, u8 fill, u16 si
 }
 
 // Scrolls the window's characters, tiles of them or all for 0
-static void BmpWindow_ScrollChars(BmpWin *window, u8 dir, u8 dist, u8 fill, u16 tiles) {
+static void BmpWindow_ScrollChars(BmpWin *window, u8 dir, u8 distance, u8 fill, u16 tiles) {
     u8 bg = BmpWindow_GetBGIndex(window);
     GFLBitmap *bitmap = BmpWindow_GetBitmap(window);
 
     if (GFL_BGSystemGetBGColorPaletteMode(bg) == GX_BG_COLORMODE_16) {
-        Bitmap_Scroll16(bitmap, dir, dist, fill, tiles * 0x20);
+        Bitmap_Scroll16(bitmap, dir, distance, fill, tiles * 0x20);
     } else {
-        Bitmap_Scroll256(bitmap, dir, dist, fill, tiles * 0x40);
+        Bitmap_Scroll256(bitmap, dir, distance, fill, tiles * 0x40);
     }
 }
 

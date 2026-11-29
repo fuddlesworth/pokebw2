@@ -126,11 +126,12 @@ const WorldTournamentTournamentInfo *GetPWTTournamentInfo(s32 tournament) {
 
 void LoadPWTTournamentTypeText(HeapID heapId, u32 tournament, StrBuf *stringBuffer) {
     u16 name = GetPWTTournamentInfo(tournament)->name;
-    MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_PARTY, heapId);
+    MsgData *messageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_PARTY, heapId);
 
-    if (msgData != NULL) {
-        GFL_MessageDataLoadStringBuffer(msgData, name, stringBuffer);
-        GFL_MessageDataFree(msgData);
+    if (messageData != NULL) {
+        GFL_MessageDataLoadStringBuffer(messageData, name, stringBuffer);
+        GFL_MessageDataFree(messageData);
     }
 }
 

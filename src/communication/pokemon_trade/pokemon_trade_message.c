@@ -136,7 +136,7 @@ void PokemonTradeSave_OpenMessageWindow(PokemonTradeWork *work, BOOL instant, u3
     PokemonTradeSave_CloseMessageWindow(work);
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 0x1c0, 0x20, work->heapId);
     window = BmpWindow_CreateDynamic(6, x, y, width, height, 14, 0);
-    work->msgWindow = window;
+    work->messageWindow = window;
     GFL_BitmapFill(BmpWindow_GetBitmap(window), 15);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
     if (!instant) {
@@ -171,7 +171,7 @@ void PokemonTradeSave_ShowTimeIcon(PokemonTradeWork *work) {
         WaitIcon_Free(work->waitIcon);
         work->waitIcon = NULL;
     }
-    work->waitIcon = WaitIcon_CreateTCBEx(work->tcbEx, work->msgWindow, 15, 16, work->heapId);
+    work->waitIcon = WaitIcon_CreateTCBEx(work->tcbEx, work->messageWindow, 15, 16, work->heapId);
 }
 
 void PokemonTradeSave_CloseMessageWindow(PokemonTradeWork *work) {
@@ -179,9 +179,9 @@ void PokemonTradeSave_CloseMessageWindow(PokemonTradeWork *work) {
         WaitIcon_Free(work->waitIcon);
         work->waitIcon = NULL;
     }
-    if (work->msgWindow != NULL) {
-        BmpWindow_Free(work->msgWindow);
-        work->msgWindow = NULL;
+    if (work->messageWindow != NULL) {
+        BmpWindow_Free(work->messageWindow);
+        work->messageWindow = NULL;
     }
 }
 
@@ -191,18 +191,18 @@ void PokemonTradeSave_CloseMessageWindowClear(PokemonTradeWork *work) {
         WaitIcon_Free(work->waitIcon);
         work->waitIcon = NULL;
     }
-    if (work->msgWindow != NULL) {
-        BmpWindow_ClearScreen(work->msgWindow);
+    if (work->messageWindow != NULL) {
+        BmpWindow_ClearScreen(work->messageWindow);
         GFL_BGSystemQueueScriptLoad(6);
-        BmpWindow_ClearFrame(work->msgWindow, 2);
-        BmpWindow_Free(work->msgWindow);
-        work->msgWindow = NULL;
+        BmpWindow_ClearFrame(work->messageWindow, 2);
+        BmpWindow_Free(work->messageWindow);
+        work->messageWindow = NULL;
     }
 }
 
 void PokemonTradeSave_CreateMessageResources(PokemonTradeWork *work) {
     work->wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEMON_TRADE, work->heapId);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEMON_TRADE, work->heapId);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
     work->drawString = GFL_StringBufCreate(128, work->heapId);
     work->drawTemplate = GFL_StringBufCreate(128, work->heapId);
@@ -226,9 +226,9 @@ void PokemonTradeSave_DeleteMessageResources(PokemonTradeWork *work) {
             PrintStream_Delete(work->printStream);
             work->printStream = NULL;
         }
-        if (work->menuWin != NULL) {
-            AppTaskMenuWindow_Free(work->menuWin);
-            work->menuWin = NULL;
+        if (work->menuWindow != NULL) {
+            AppTaskMenuWindow_Free(work->menuWindow);
+            work->menuWindow = NULL;
         }
         if (work->taskMenuResource != NULL) {
             AppTaskMenuResource_Free(work->taskMenuResource);
@@ -245,7 +245,7 @@ void PokemonTradeSave_DeleteMessageResources(PokemonTradeWork *work) {
             }
         }
         GFL_WordSetSystemFree(work->wordSet);
-        GFL_MessageDataFree(work->msgData);
+        GFL_MessageDataFree(work->messageData);
         GFL_FontFree(work->font);
         GFL_StringBufFree(work->drawString);
         GFL_StringBufFree(work->drawTemplate);
@@ -262,8 +262,8 @@ void PokemonTradeSave_DeleteMessageResources(PokemonTradeWork *work) {
 BOOL PokemonTradeSave_IsMessagePrintDone(PokemonTradeWork *work) {
     BOOL done = TRUE;
     if (work->printStream != NULL) {
-        if (work->msgWindow != NULL) {
-            KeyCursor_Update(work->keyCursor, work->printStream, work->msgWindow);
+        if (work->messageWindow != NULL) {
+            KeyCursor_Update(work->keyCursor, work->printStream, work->messageWindow);
         }
         done = AppPrintSystemCommon_Update(&work->printWait, work->printStream);
         if (done && work->printStream != NULL) {
@@ -296,7 +296,7 @@ void PokemonTradeSave_OpenTaskMenuAt(PokemonTradeWork *work, const u32 *items, i
     setup.height = 3;
     for (i = 0; i < count; i++) {
         work->menuItems[i].str = GFL_StringBufCreate(100, work->heapId);
-        GFL_MessageDataLoadStringBuffer(work->msgData, items[i], work->menuItems[i].str);
+        GFL_MessageDataLoadStringBuffer(work->messageData, items[i], work->menuItems[i].str);
         work->menuItems[i].color = PRINT_COLOR(14, 15, 3);
         if (items[i] == PokemonTrade_Text_Cancel) {
             work->menuItems[i].type = APP_TASKMENU_ITEM_RETURN;
@@ -323,15 +323,15 @@ static void PokemonTradeSave_PrintNickname(PartyPkm *pkm, GFLBitmap *bitmap, int
                                            PokemonTradeWork *work) {
     if (!isEgg) {
         if (speciesName) {
-            GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_Empty_16, work->drawTemplate);
+            GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_Empty_16, work->drawTemplate);
             setPartyPokemonSpeciesNameToStringBuffer(work->wordSet, 0, pkm);
         } else {
-            GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_Empty_17, work->drawTemplate);
+            GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_Empty_17, work->drawTemplate);
             loadPokemonNicknameToStringBuffer(work->wordSet, 0, pkm);
         }
         GFL_WordSetFormatStringBuffer(work->wordSet, work->drawString, work->drawTemplate);
     } else {
-        GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_Egg, work->drawString);
+        GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_Egg, work->drawString);
     }
     GFL_TextRendererDrawToBitmap(bitmap, x, y, work->drawString, work->font);
 }
@@ -347,10 +347,10 @@ static void PokemonTradeSave_PrintDexNumber(PartyPkm *pkm, GFLBitmap *bitmap, in
             GFL_HeapFree(table);
         }
         if (number == 999) {
-            GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_Empty_52, work->drawString);
+            GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_Empty_52, work->drawString);
         } else {
             WordSetNumber(work->wordSet, 1, number, 3, 1, TRUE);
-            GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_No_2, work->drawTemplate);
+            GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_No_2, work->drawTemplate);
             GFL_WordSetFormatStringBuffer(work->wordSet, work->drawString, work->drawTemplate);
         }
         GFL_TextRendererDrawToBitmap(bitmap, x, y, work->drawString, work->font);
@@ -361,7 +361,7 @@ static void PokemonTradeSave_PrintDexNumber(PartyPkm *pkm, GFLBitmap *bitmap, in
 static void PokemonTradeSave_PrintSpeciesName(PartyPkm *pkm, GFLBitmap *bitmap, int x, int y, BOOL isEgg,
                                               PokemonTradeWork *work) {
     if (!isEgg) {
-        GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_Empty_16, work->drawTemplate);
+        GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_Empty_16, work->drawTemplate);
         setPartyPokemonSpeciesNameToStringBuffer(work->wordSet, 0, pkm);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->drawString, work->drawTemplate);
         GFL_TextRendererDrawToBitmap(bitmap, x, y, work->drawString, work->font);
@@ -372,7 +372,7 @@ static void PokemonTradeSave_PrintSpeciesName(PartyPkm *pkm, GFLBitmap *bitmap, 
 static void PokemonTradeSave_PrintLevel(PartyPkm *pkm, GFLBitmap *bitmap, int x, int y, PokemonTradeWork *work) {
     // The species is read and left unused
     PokemonParty_GetParam(pkm, PKM_PARAM_LEGAL_SPECIES, NULL);
-    GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_Lv, work->drawTemplate);
+    GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_Lv, work->drawTemplate);
     WordSetNumber(work->wordSet, 0, PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL), 3, 1, TRUE);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->drawString, work->drawTemplate);
     GFL_TextRendererDrawToBitmap(bitmap, x, y, work->drawString, work->font);
@@ -408,7 +408,7 @@ static void PokemonTradeSave_PrintGender(PartyPkm *pkm, GFLBitmap *bitmap, int x
             color = PRINT_COLOR(5, 6, 0);
         }
     }
-    GFL_MessageDataLoadStringBuffer(work->msgData, sex + 46, work->drawString);
+    GFL_MessageDataLoadStringBuffer(work->messageData, sex + 46, work->drawString);
     GFL_TextRendererDrawToBitmapEx(bitmap, x, y, work->drawString, work->font, color);
 }
 
@@ -416,7 +416,7 @@ static void PokemonTradeSave_PrintGender(PartyPkm *pkm, GFLBitmap *bitmap, int x
 static void PokemonTradeSave_PrintStatLabels(PartyPkm *pkm, BmpWin *window, int x, int y, PokemonTradeWork *work) {
     int i;
     for (i = 0; i < 6; i++) {
-        GFL_MessageDataLoadStringBuffer(work->msgData, i + 30, work->drawString);
+        GFL_MessageDataLoadStringBuffer(work->messageData, i + 30, work->drawString);
         GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), x, y + i * 16, work->drawString, work->font);
     }
 }
@@ -424,7 +424,7 @@ static void PokemonTradeSave_PrintStatLabels(PartyPkm *pkm, BmpWin *window, int 
 // The held item
 static void PokemonTradeSave_PrintHeldItem(PartyPkm *pkm, BmpWin *window, int x, int y, PokemonTradeWork *work) {
     u32 item;
-    GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_Empty_23, work->drawTemplate);
+    GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_Empty_23, work->drawTemplate);
     item = PokemonParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
     if (item != 0) {
         loadItemNameToStringBuffer(work->wordSet, 0, item);
@@ -436,7 +436,7 @@ static void PokemonTradeSave_PrintHeldItem(PartyPkm *pkm, BmpWin *window, int x,
 // The HP and the maximum
 static void PokemonTradeSave_PrintHpValues(PartyPkm *pkm, BmpWin *window, int x, int y, PokemonTradeWork *work) {
     u32 hp, maxHp;
-    GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_Empty_19, work->drawTemplate);
+    GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_Empty_19, work->drawTemplate);
     hp = PokemonParty_GetParam(pkm, PKM_PARAM_HP, NULL);
     maxHp = PokemonParty_GetParam(pkm, PKM_PARAM_MAX_HP, NULL);
     WordSetNumber(work->wordSet, 0, hp, 3, 1, TRUE);
@@ -450,7 +450,7 @@ static void PokemonTradeSave_PrintStatValues(PartyPkm *pkm, BmpWin *window, int 
     int i = 0;
     u32 params[] = { PKM_PARAM_ATTACK, PKM_PARAM_DEFENSE, PKM_PARAM_SP_ATTACK, PKM_PARAM_SP_DEFENSE, PKM_PARAM_SPEED };
     for (; i < 5; i++) {
-        GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_Empty_20, work->drawTemplate);
+        GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_Empty_20, work->drawTemplate);
         WordSetNumber(work->wordSet, 0, PokemonParty_GetParam(pkm, params[i], NULL), 3, 1, TRUE);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->drawString, work->drawTemplate);
         GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), x, y + i * 16, work->drawString, work->font);
@@ -459,7 +459,7 @@ static void PokemonTradeSave_PrintStatValues(PartyPkm *pkm, BmpWin *window, int 
 
 // The label of the moves
 static void PokemonTradeSave_PrintAbilityLabel(PartyPkm *pkm, BmpWin *window, int x, int y, PokemonTradeWork *work) {
-    GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_MovesLearned, work->drawString);
+    GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_MovesLearned, work->drawString);
     GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), x, y, work->drawString, work->font);
 }
 
@@ -469,7 +469,7 @@ static void PokemonTradeSave_PrintMoveNames(PartyPkm *pkm, BmpWin *window, int x
     for (i = 0; i < 4; i++) {
         u32 move = PokemonParty_GetParam(pkm, PKM_PARAM_MOVE1 + i, NULL);
         if (move != 0) {
-            GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_Empty_24, work->drawTemplate);
+            GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_Empty_24, work->drawTemplate);
             loadMoveNameToStringBuffer(work->wordSet, 0, move);
             GFL_WordSetFormatStringBuffer(work->wordSet, work->drawString, work->drawTemplate);
             GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), x, y + i * 16, work->drawString, work->font);
@@ -479,15 +479,15 @@ static void PokemonTradeSave_PrintMoveNames(PartyPkm *pkm, BmpWin *window, int x
 
 // The nature
 static void PokemonTradeSave_PrintNatureName(PartyPkm *pkm, BmpWin *window, int x, int y, PokemonTradeWork *work) {
-    MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NATURES, work->heapId);
-    GFL_MessageDataLoadStringBuffer(msgData, PokemonParty_GetNature(pkm), work->drawString);
+    MsgData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NATURES, work->heapId);
+    GFL_MessageDataLoadStringBuffer(messageData, PokemonParty_GetNature(pkm), work->drawString);
     GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), x, y, work->drawString, work->font);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
 }
 
 // The ability
 static void PokemonTradeSave_PrintExperience(PartyPkm *pkm, BmpWin *window, int x, int y, PokemonTradeWork *work) {
-    GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_Empty_22, work->drawTemplate);
+    GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_Empty_22, work->drawTemplate);
     loadAbilityNameToStringBuffer(work->wordSet, 0, PokemonParty_GetParam(pkm, PKM_PARAM_ABILITY, NULL));
     GFL_WordSetFormatStringBuffer(work->wordSet, work->drawString, work->drawTemplate);
     GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), x, y, work->drawString, work->font);
@@ -621,10 +621,10 @@ void PokemonTradeSave_DrawSummaryPage(PokemonTradeWork *work, int page, PartyPkm
         if (!isEgg) {
             PokemonTradeSave_PrintAbilityLabel(pkm, work->summaryWindow, 8, 0, work);
             PokemonTradeSave_PrintMoveNames(pkm, work->summaryWindow, 16, 16, work);
-            GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_Nature, work->drawString);
+            GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_Nature, work->drawString);
             GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(work->summaryWindow), 8, 80, work->drawString, work->font);
             PokemonTradeSave_PrintNatureName(pkm, work->summaryWindow, 16, 96, work);
-            GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_Ability, work->drawString);
+            GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_Ability, work->drawString);
             GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(work->summaryWindow), 8, 112, work->drawString,
                                          work->font);
             PokemonTradeSave_PrintExperience(pkm, work->summaryWindow, 16, 128, work);
@@ -704,7 +704,7 @@ void PokemonTradeSave_ShowSummaryMon(PokemonTradeWork *work, PartyPkm *pkm, int 
         PokemonTradeSave_PrintGender(pkm, BmpWindow_GetBitmap(work->summaryWindow), 80, 0, work, FALSE, FALSE);
         PokemonTradeSave_PrintStatLabels(pkm, work->summaryWindow, 0, 32, work);
         for (i = 0; i < 2; i++) {
-            GFL_MessageDataLoadStringBuffer(work->msgData, i + 36, work->drawString);
+            GFL_MessageDataLoadStringBuffer(work->messageData, i + 36, work->drawString);
             GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(work->summaryWindow), 0, i * 16 + 136, work->drawString,
                                          work->font);
         }
@@ -771,7 +771,7 @@ void PokemonTradeSave_DrawOfferListWindows(PokemonTradeWork *work, u32 unused) {
     infos[1] = work->myInfo;
     GFL_TextRndUpdateColorIndexLUT(15, 2, 0);
     for (i = 0; i < 2; i++) {
-        GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_Empty_51, work->drawTemplate);
+        GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_Empty_51, work->drawTemplate);
         copyVarForText(work->wordSet, 0, infos[i]);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->drawString, work->drawTemplate);
         GFL_TextRendererDrawToBitmap(work->negotiationBitmaps[i * 4], 0, 0, work->drawString, work->font);
@@ -871,15 +871,15 @@ void PokemonTradeSave_DeletePartnerOfferCard(PokemonTradeWork *work, int side) {
 // A button of the message msg at the bottom of the lower screen, in place of the touch bar's
 AppTaskMenuWin *PokemonTradeSave_OpenTaskMenuWindow(PokemonTradeWork *work, u32 msg) {
     work->menuItems[0].str = GFL_StringBufCreate(100, work->heapId);
-    GFL_MessageDataLoadStringBuffer(work->msgData, msg, work->menuItems[0].str);
+    GFL_MessageDataLoadStringBuffer(work->messageData, msg, work->menuItems[0].str);
     work->menuItems[0].color = PRINT_COLOR(14, 15, 3);
     work->menuItems[0].type = 0;
-    work->menuWin =
+    work->menuWindow =
         AppTaskMenuWindow_CreateEx(work->taskMenuResource, &work->menuItems[0], 8, 21, 16, 3, 0, 1, work->heapId);
     GFL_StringBufFree(work->menuItems[0].str);
     CellActor_SetVisible(work->actors[2], FALSE);
     TouchBar_SetIconVisible(work->touchBar, TOUCHBAR_ICON_CUSTOM + 1, FALSE);
-    return work->menuWin;
+    return work->menuWindow;
 }
 
 // Closes the button, showing the touch bar's again
@@ -893,9 +893,9 @@ void PokemonTradeSave_CloseTaskMenuWindow(PokemonTradeWork *work, BOOL showActor
     if (showButton) {
         TouchBar_SetIconVisible(work->touchBar, TOUCHBAR_ICON_CUSTOM + 1, PokemonTradeNegotiation_HasOffer(work));
     }
-    if (work->menuWin != NULL) {
-        AppTaskMenuWindow_Free(work->menuWin);
-        work->menuWin = NULL;
+    if (work->menuWindow != NULL) {
+        AppTaskMenuWindow_Free(work->menuWindow);
+        work->menuWindow = NULL;
         GFL_BGSystemQueueScriptLoad(6);
     }
 }

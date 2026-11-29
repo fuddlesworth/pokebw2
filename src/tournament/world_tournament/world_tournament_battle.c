@@ -42,7 +42,7 @@ struct WbtPartyList {
     WbtSystem *sys;
     MoneyWin *window;
     FieldMsgBG *messageBGSystem;
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     StrBuf *mainStringBuf;
     StrBuf *altStringBuf;
@@ -163,7 +163,7 @@ WbtPartyList *WorldTournamentBattle_CreatePartyList(FieldScriptEnv *env, WbtSyst
     list->env = env;
     list->sys = sys;
     list->messageBGSystem = FieldScriptEnv_GetMessageBGSystem(env);
-    list->msgData = GetFieldScriptMessageData(env);
+    list->messageData = GetFieldScriptMessageData(env);
     list->wordSet = ScriptWork_GetWordSet(scriptWork);
     list->mainStringBuf = ScriptWork_GetMainStringBuf(scriptWork);
     list->altStringBuf = ScriptWork_GetAltStringBuf(scriptWork);
@@ -179,7 +179,7 @@ void WorldTournamentBattle_ShowPartyList(WbtPartyList *list) {
     int i;
 
     list->window =
-        FieldMessageBG_CreateMoneyWindow(list->messageBGSystem, list->msgData, 1, 7, 11, ((size + 7) & ~7) / 8);
+        FieldMessageBG_CreateMoneyWindow(list->messageBGSystem, list->messageData, 1, 7, 11, ((size + 7) & ~7) / 8);
     count = WorldTournamentSystem_GetEntryCount(list->sys);
     picked1 = WorldTournamentBattle_GetPick(list->sys, WORLD_TOURNAMENT_PICK_PLAYER_FIRST);
     picked2 = WorldTournamentBattle_GetPick(list->sys, WORLD_TOURNAMENT_PICK_PLAYER_SECOND);
@@ -190,7 +190,7 @@ void WorldTournamentBattle_ShowPartyList(WbtPartyList *list) {
         if (i == picked1 || i == picked2) {
             message = 55;
         }
-        GFL_MessageDataLoadStringBuffer(list->msgData, message, list->altStringBuf);
+        GFL_MessageDataLoadStringBuffer(list->messageData, message, list->altStringBuf);
         setPartyPokemonSpeciesNameToStringBuffer(list->wordSet, 0, pkm);
         GFL_WordSetFormatStringBuffer(list->wordSet, list->mainStringBuf, list->altStringBuf);
         MessageBGPrinter_MessageWindowPrintString(list->window, 0, 14 * i, list->mainStringBuf);
@@ -610,7 +610,7 @@ static void WorldTournamentBattle_LoadTrainerLine(StrBuf *stringBuffer, HeapID h
                                                   WorldTournamentEntrant *entrant, u32 index) {
     u32 trainer;
     u32 version = 0;
-    MsgData *msgData;
+    MsgData *messageData;
     u16 message;
 
     if (tournament - WORLD_TOURNAMENT_TOURNAMENT_RENTAL <= 1) {
@@ -620,11 +620,11 @@ static void WorldTournamentBattle_LoadTrainerLine(StrBuf *stringBuffer, HeapID h
     if (trainer >= 78) {
         trainer = 0;
     }
-    msgData =
+    messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_TRAINER_MESSAGES, heapId);
     message = sTrainerLines[trainer][version] + index;
-    GFL_MessageDataLoadStringBuffer(msgData, message, stringBuffer);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataLoadStringBuffer(messageData, message, stringBuffer);
+    GFL_MessageDataFree(messageData);
 }
 
 // A line of a downloaded tournament's Trainer, and which set of messages it is of unless it is written out
@@ -701,12 +701,12 @@ void WorldTournamentBattle_LoadOpponentLine(WbtSystem *sys, int index, StrBuf *s
         if (set == 0) {
             GFL_StringBufLoadFixedString(stringBuffer, line, 0x4a);
         } else {
-            MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE,
-                                                         TEXT_BANK_WORLD_TOURNAMENT_TRAINER_MESSAGES_2, heapId);
+            MsgData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE,
+                                                             TEXT_BANK_WORLD_TOURNAMENT_TRAINER_MESSAGES_2, heapId);
 
-            GFL_MessageDataLoadStringBuffer(msgData, (u16)((set - 1) * WORLD_TOURNAMENT_TRAINER_LINE_COUNT + index),
+            GFL_MessageDataLoadStringBuffer(messageData, (u16)((set - 1) * WORLD_TOURNAMENT_TRAINER_LINE_COUNT + index),
                                             stringBuffer);
-            GFL_MessageDataFree(msgData);
+            GFL_MessageDataFree(messageData);
         }
         return;
     }

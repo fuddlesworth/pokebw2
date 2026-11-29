@@ -93,7 +93,7 @@ typedef struct BattleViewUpperScreenAbilityWindow {
 } BattleViewUpperScreenAbilityWindow; // size 0x24
 
 struct BtlvScu {
-    BmpWin *msgWin;              // 0x000 BG1
+    BmpWin *messageWindow;       // 0x000 BG1
     GFLBitmap *messageBitmap;    // 0x004
     BmpWin *statWindow;          // 0x008 the level-up stats window, BG3
     GFLBitmap *statBitmap;       // 0x00C
@@ -375,7 +375,7 @@ static const BattleViewUpperScreenEncounterStep sDoubleCommSteps[][2] = {
 
 // The BG setups, declared in the only order found that lays them out as the game does: BG1, BG2, BG3
 // BG1, the message window
-static const BGSetup sMsgBGSetup = { 0, 0, 0x800, 0, 1, 0, 9, 4, 0x8000, 0, 0, 0, 0 };
+static const BGSetup sMessageBGSetup = { 0, 0, 0x800, 0, 1, 0, 9, 4, 0x8000, 0, 0, 0, 0 };
 // BG2, the ability pop-up of side 0
 static const BGSetup sAbilityBG2Setup = { 0x90, 0, 0x1000, 0, 3, 0, 10, 2, 0x8000, 0, 0, 0, 0 };
 // BG3, the ability pop-up of side 1 and the level-up stats
@@ -427,7 +427,7 @@ BtlvScu *BattleViewUpperScreen_Create(BtlvCore *core, BtlMainModule *mainModule,
     upperScreen->unk14E = 0;
     upperScreen->abilityCharFile = NULL;
     upperScreen->printQueue = PrintQueue_CreateDefault(upperScreen->heapId);
-    PrintWindow_Init(&upperScreen->printWindow, upperScreen->msgWin);
+    PrintWindow_Init(&upperScreen->printWindow, upperScreen->messageWindow);
     return upperScreen;
 }
 
@@ -435,7 +435,7 @@ void BattleViewUpperScreen_Setup(BtlvScu *upperScreen) {
     u32 frameChar;
     u16 black;
 
-    GFL_BGSystemCreateBG(1, &sMsgBGSetup, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(1, &sMessageBGSetup, BGMODE_TEXT);
     GFL_BGSystemCreateBG(2, &sAbilityBG2Setup, BGMODE_TEXT);
     GFL_BGSystemCreateBG(3, &sAbilityBG3Setup, BGMODE_TEXT);
     PaletteFade_LoadNCLREx(BattleViewEffect_GetPaletteFade(), 11, 0x165, upperScreen->heapId, 0, 0x20, 0, 0);
@@ -448,18 +448,18 @@ void BattleViewUpperScreen_Setup(BtlvScu *upperScreen) {
     upperScreen->abilityCharOffset = BattleViewUpperScreen_LoadArcCharsDynamic(upperScreen, 11, 0x1e3, 3);
     loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_BTLV, 0x1e5, 2, 0, 0, FALSE, upperScreen->heapId);
     loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_BTLV, 0x1e6, 3, 0, 0, FALSE, upperScreen->heapId);
-    upperScreen->msgWin = BmpWindow_CreateDynamic(1, 1, 19, 30, 4, 0, 0);
-    upperScreen->messageBitmap = BmpWindow_GetBitmap(upperScreen->msgWin);
-    BmpWindow_FlushMap(upperScreen->msgWin);
+    upperScreen->messageWindow = BmpWindow_CreateDynamic(1, 1, 19, 30, 4, 0, 0);
+    upperScreen->messageBitmap = BmpWindow_GetBitmap(upperScreen->messageWindow);
+    BmpWindow_FlushMap(upperScreen->messageWindow);
     if (GetStudioMode(upperScreen->mainModule) != BTL_STUDIO_MODE_PLAYBACK) {
-        BmpWindow_MakeFrameScreen(upperScreen->msgWin, frameChar, 0);
+        BmpWindow_MakeFrameScreen(upperScreen->messageWindow, frameChar, 0);
     }
     GFL_BitmapFill(upperScreen->messageBitmap, BattleViewUpperScreen_GetClearColor(upperScreen, 12));
-    BmpWindow_FlushChar(upperScreen->msgWin);
+    BmpWindow_FlushChar(upperScreen->messageWindow);
     upperScreen->statFrameCharOffset = BattleViewUpperScreen_LoadArcCharsDynamic(upperScreen, 11, 0x1eb, 3);
     upperScreen->statWindow = BmpWindow_CreateDynamic(3, 21, 37, 10, 12, 3, 0);
     upperScreen->statBitmap = BmpWindow_GetBitmap(upperScreen->statWindow);
-    BattleViewUpperScreenWindowFade_Init(&upperScreen->messageFade, upperScreen->msgWin);
+    BattleViewUpperScreenWindowFade_Init(&upperScreen->messageFade, upperScreen->messageWindow);
     BattleViewUpperScreen_InitGauges(upperScreen);
     BattleViewUpperScreen_InitAbilityWins(upperScreen, upperScreen->abilityCharOffset);
     GFL_BGSystemLoadScript(1);
@@ -499,9 +499,9 @@ void BattleViewUpperScreen_Delete(BtlvScu *upperScreen) {
         BmpWindow_Free(upperScreen->statWindow);
         upperScreen->statWindow = NULL;
     }
-    if (upperScreen->msgWin != NULL) {
-        BmpWindow_Free(upperScreen->msgWin);
-        upperScreen->msgWin = NULL;
+    if (upperScreen->messageWindow != NULL) {
+        BmpWindow_Free(upperScreen->messageWindow);
+        upperScreen->messageWindow = NULL;
     }
     GFL_BGSystemReleaseBG(1);
     GFL_BGSystemReleaseBG(2);
@@ -2016,7 +2016,7 @@ void BattleViewUpperScreen_PrintMessageAtOnce(BtlvScu *upperScreen, const StrBuf
     GFL_BitmapFill(upperScreen->messageBitmap, color);
     GFL_TextRndUpdateColorIndexLUT(1, 9, color);
     GFL_TextRendererDrawToBitmap(upperScreen->messageBitmap, 0, 0, stringBuffer, upperScreen->font);
-    BmpWindow_FlushChar(upperScreen->msgWin);
+    BmpWindow_FlushChar(upperScreen->messageWindow);
     upperScreen->messageSequence = 0;
     upperScreen->waitTimer = 0;
     upperScreen->pageWait = 0;
@@ -2033,7 +2033,7 @@ void BattleViewUpperScreen_StartMessage(BtlvScu *upperScreen, const StrBuf *stri
     GFL_BitmapFill(upperScreen->messageBitmap, color);
     GFL_TextRndUpdateColorIndexLUT(1, 9, color);
     upperScreen->printStream = PrintStream_CreateWithCallback(
-        upperScreen->msgWin, 0, 0, stringBuffer, upperScreen->font, GetTextWait(upperScreen->mainModule),
+        upperScreen->messageWindow, 0, 0, stringBuffer, upperScreen->font, GetTextWait(upperScreen->mainModule),
         upperScreen->tcbManager, 0, upperScreen->heapId, color, callback);
     PrintStream_Pause(upperScreen->printStream);
     upperScreen->messageSequence = 0;
@@ -3149,7 +3149,7 @@ void BattleViewUpperScreen_StartFadeOut(BtlvScu *upperScreen) {
 
 void BattleViewUpperScreen_StartFadeIn(BtlvScu *upperScreen) {
     GFL_BitmapFill(upperScreen->messageBitmap, 12);
-    BmpWindow_FlushChar(upperScreen->msgWin);
+    BmpWindow_FlushChar(upperScreen->messageWindow);
     GFL_FadeSet(FADE_ENGINE_A_BLACK, 16, 0, -3);
 }
 
@@ -3311,5 +3311,5 @@ static u16 BattleViewUpperScreen_GetClearColor(BtlvScu *upperScreen, u16 color) 
 
 static void BattleViewUpperScreen_ClearMessageWindow(BtlvScu *upperScreen) {
     GFL_BitmapFill(upperScreen->messageBitmap, BattleViewUpperScreen_GetClearColor(upperScreen, 0xC));
-    BmpWindow_FlushChar(upperScreen->msgWin);
+    BmpWindow_FlushChar(upperScreen->messageWindow);
 }

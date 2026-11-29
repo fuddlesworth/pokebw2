@@ -462,7 +462,7 @@ struct PokeListWork {
     // The stats before a level up
     u16 previousStats[6];
     BmpWin *statsWindow;
-    MsgData *msgData;
+    MsgData *messageData;
     Font *font;
     Font *smallFont;
     PrintQueue *printQueue;
@@ -530,20 +530,21 @@ void PokemonList_CreateBG0(PokeListWork *work);
 void PokemonList_Init3D(PokeListWork *work);
 void PokemonList_ReleaseBG0(PokeListWork *work);
 void PokemonList_Exit3D(PokeListWork *work);
-void PokemonList_ShowMessage(PokeListWork *work, u32 msgId, BOOL waitInput, void (*doneFunction)(PokeListWork *work));
+void PokemonList_ShowMessage(PokeListWork *work, u32 messageId, BOOL waitInput,
+                             void (*doneFunction)(PokeListWork *work));
 u32 PokemonList_GetHMResult(PartyPkm *pkm, u8 slot);
 BOOL PokemonList_IsBattle(PokeListWork *work);
 u32 PokemonList_CheckLearnMove(PokeListWork *work, PartyPkm *pkm, u8 pos);
 BOOL PokemonList_CanEvolveWithItem(PokeListWork *work, PartyPkm *pkm, u16 item);
-void PokemonList_PrintString(PokeListWork *work, BmpWin *window, u16 msgId, u16 x, s16 y, u16 color);
-void PokemonList_PrintStringSmall(PokeListWork *work, BmpWin *window, u32 msgId, int x, s16 y, u16 color);
-void PokemonList_DrawStringSmall(PokeListWork *work, BmpWin *window, u32 msgId, int x, s16 y, u16 color);
-void PokemonList_PrintWordSetString(PokeListWork *work, BmpWin *window, WordSet *wordSet, u32 msgId, s16 x, s16 y,
+void PokemonList_PrintString(PokeListWork *work, BmpWin *window, u16 messageId, u16 x, s16 y, u16 color);
+void PokemonList_PrintStringSmall(PokeListWork *work, BmpWin *window, u32 messageId, int x, s16 y, u16 color);
+void PokemonList_DrawStringSmall(PokeListWork *work, BmpWin *window, u32 messageId, int x, s16 y, u16 color);
+void PokemonList_PrintWordSetString(PokeListWork *work, BmpWin *window, WordSet *wordSet, u32 messageId, s16 x, s16 y,
                                     u16 color);
-void PokemonList_PrintWordSetStringSmall(PokeListWork *work, BmpWin *window, WordSet *wordSet, u32 msgId, s16 x, s16 y,
-                                         u16 color);
-void PokemonList_DrawWordSetStringSmall(PokeListWork *work, BmpWin *window, WordSet *wordSet, u32 msgId, s16 x, s16 y,
-                                        u16 color);
+void PokemonList_PrintWordSetStringSmall(PokeListWork *work, BmpWin *window, WordSet *wordSet, u32 messageId, s16 x,
+                                         s16 y, u16 color);
+void PokemonList_DrawWordSetStringSmall(PokeListWork *work, BmpWin *window, WordSet *wordSet, u32 messageId, s16 x,
+                                        s16 y, u16 color);
 void PokemonList_MessageDoneSelect(PokeListWork *work);
 void PokemonList_MessageDoneExit(PokeListWork *work);
 void PokemonList_MessageDoneItem(PokeListWork *work);
@@ -581,8 +582,8 @@ void PokemonListMessage_Update(PokeListWork *work, PokeListMessage *msg);
 void PokemonListMessage_Open(PokeListWork *work, PokeListMessage *msg, u32 windowType);
 void PokemonListMessage_Close(PokeListWork *work, PokeListMessage *msg);
 BOOL PokemonListMessage_IsOpen(PokeListWork *work, PokeListMessage *msg);
-void PokemonListMessage_Print(PokeListWork *work, PokeListMessage *msg, u32 msgId);
-void PokemonListMessage_PrintStream(PokeListWork *work, PokeListMessage *msg, u32 msgId, BOOL waitInput);
+void PokemonListMessage_Print(PokeListWork *work, PokeListMessage *msg, u32 messageId);
+void PokemonListMessage_PrintStream(PokeListWork *work, PokeListMessage *msg, u32 messageId, BOOL waitInput);
 BOOL PokemonListMessage_IsDone(PokeListWork *work, PokeListMessage *msg);
 // The word set that the messages printed are expanded with, and its words
 void PokemonListMessage_CreateWordSet(PokeListWork *work, PokeListMessage *msg);
@@ -606,7 +607,7 @@ void PokemonListMenu_OpenYesNumber(PokeListWork *work, PokeListMenu *menu);
 void PokemonListMenu_Close(PokeListWork *work, PokeListMenu *menu);
 void PokemonListMenu_Update(PokeListWork *work, PokeListMenu *menu);
 u32 PokemonListMenu_GetPicked(PokeListWork *work, PokeListMenu *menu);
-AppTaskMenuWin *PokemonListMenu_CreateButton(PokeListWork *work, PokeListMenu *menu, u32 msgId, u8 x, u8 y,
+AppTaskMenuWin *PokemonListMenu_CreateButton(PokeListWork *work, PokeListMenu *menu, u32 messageId, u8 x, u8 y,
                                              BOOL isBack);
 void PokemonListMenu_FreeButton(AppTaskMenuWin *button);
 void PokemonListMenu_UpdateButton(AppTaskMenuWin *button);

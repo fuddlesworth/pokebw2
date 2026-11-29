@@ -137,7 +137,7 @@ typedef struct {
     u16 label;
     u16 window;
     u16 dark;
-    u16 msgData;
+    u16 messageData;
 } BattleScenarioLabel;
 
 typedef void (*BattleScenarioPageFunction)(BattleScenarioWork *work);
@@ -367,9 +367,9 @@ static BOOL BattleScenarioMain_Finish(TCB *tcb, BattleScenarioWork *work) {
     BattleScenarioMain_FreeBG(work);
     GFL_TCBExManagerFree(work->tcbManager);
     for (i = 0; i < 2; i++) {
-        if (work->msgData[i] != NULL) {
-            GFL_MessageDataFree(work->msgData[i]);
-            work->msgData[i] = NULL;
+        if (work->messageData[i] != NULL) {
+            GFL_MessageDataFree(work->messageData[i]);
+            work->messageData[i] = NULL;
         }
     }
     GFL_HeapFree(work->positions);
@@ -419,11 +419,11 @@ static void BattleScenarioMain_Init(BattleScenarioWork *work) {
     work->printQueue = PrintQueue_Create(0x800, work->param->heapId);
     work->wordSet = GFL_WordSetSystemCreateDefault(work->param->heapId);
     work->positions = GFL_ArcSystemReadHeapNew(ARCID_PKWD, FILE_POSITIONS, work->param->heapId);
-    work->msgData[0] =
+    work->messageData[0] =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_LINES, work->param->heapId);
     // The films' scripts are the 41 message files from 314
-    work->msgData[1] = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE,
-                                                 TEXT_BANK_B_SCENARIO_MOVIE_00 + work->scenario, work->param->heapId);
+    work->messageData[1] = GFL_MessageSystemLoadData(
+        FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_B_SCENARIO_MOVIE_00 + work->scenario, work->param->heapId);
     BattleScenarioMain_InitBG(work);
     BattleScenarioMain_LoadBG(work);
     BattleScenarioMain_CountScriptLines(work);
@@ -759,7 +759,7 @@ static void BattleScenarioMain_PrintSummary(BattleScenarioWork *work, BOOL updat
             align = PRINT_ALIGN_CENTER;
             x = TEXT_X_CENTER;
         }
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData[0], scenario + sBattleScenarioSummaryMessages[i]);
+        str = GFL_MessageDataLoadStringBufferNew(work->messageData[0], scenario + sBattleScenarioSummaryMessages[i]);
         BattleScenarioGraphic_Print(work, i + 3, x, 0, str, align, TEXT_COLOR, FALSE, FALSE);
         GFL_StringBufFree(str);
     }
@@ -1021,28 +1021,30 @@ static void BattleScenarioMain_PrintScript(BattleScenarioWork *work, BOOL update
 
     if (!update) {
         BattleScenarioMain_PrintLabels(work, PAGE_SCRIPT);
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sBattleScenarioCastMessages[CAST_MESSAGE_SLASH]);
+        str = GFL_MessageDataLoadStringBufferNew(work->messageData[0], sBattleScenarioCastMessages[CAST_MESSAGE_SLASH]);
         BattleScenarioGraphic_Print(work, sBattleScenarioScriptWindowIndices[SCRIPT_WINDOW_SLASH], 0, 0, str,
                                     PRINT_ALIGN_LEFT, TEXT_COLOR, TRUE, FALSE);
         GFL_StringBufFree(str);
         work->flags |= BATTLE_SCENARIO_FLAG_PAGE;
     }
-    str = GFL_MessageDataLoadStringBufferNew(
-        work->msgData[1], work->scriptPage * SCRIPT_PAGE_LINES + sBattleScenarioScriptMessages[SCRIPT_MESSAGE_SCENES]);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData[1],
+                                             work->scriptPage * SCRIPT_PAGE_LINES +
+                                                 sBattleScenarioScriptMessages[SCRIPT_MESSAGE_SCENES]);
     BattleScenarioGraphic_Print(work, 1, 0, 0, str, PRINT_ALIGN_LEFT, TEXT_COLOR, FALSE, FALSE);
     GFL_StringBufFree(str);
-    str = GFL_MessageDataLoadStringBufferNew(
-        work->msgData[1], work->scriptPage * SCRIPT_PAGE_LINES + sBattleScenarioScriptMessages[SCRIPT_MESSAGE_ORDERS]);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData[1],
+                                             work->scriptPage * SCRIPT_PAGE_LINES +
+                                                 sBattleScenarioScriptMessages[SCRIPT_MESSAGE_ORDERS]);
     BattleScenarioGraphic_Print(work, sBattleScenarioScriptWindowIndices[SCRIPT_WINDOW_ORDERS], 0, 0, str,
                                 PRINT_ALIGN_LEFT, TEXT_COLOR, FALSE, FALSE);
     GFL_StringBufFree(str);
     if (work->scriptPage * SCRIPT_PAGE_LINES + 1 < work->scriptLines) {
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData[1],
+        str = GFL_MessageDataLoadStringBufferNew(work->messageData[1],
                                                  work->scriptPage * SCRIPT_PAGE_LINES +
                                                      sBattleScenarioScriptMessages[SCRIPT_MESSAGE_SCENES] + 1);
         BattleScenarioGraphic_Print(work, 2, 0, 0, str, PRINT_ALIGN_LEFT, TEXT_COLOR, FALSE, FALSE);
         GFL_StringBufFree(str);
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData[1],
+        str = GFL_MessageDataLoadStringBufferNew(work->messageData[1],
                                                  work->scriptPage * SCRIPT_PAGE_LINES +
                                                      sBattleScenarioScriptMessages[SCRIPT_MESSAGE_ORDERS] + 1);
         BattleScenarioGraphic_Print(work, sBattleScenarioScriptWindowIndices[SCRIPT_WINDOW_ORDERS] + 1, 0, 0, str,
@@ -1291,7 +1293,7 @@ static void BattleScenarioMain_PrintCast(BattleScenarioWork *work, BOOL update) 
 
     int species = work->mons[work->castIndex].species;
     StrBuf *speciesString =
-        GFL_MessageDataLoadStringBufferNew(work->msgData[0], sBattleScenarioCastMessages[CAST_MESSAGE_SPECIES]);
+        GFL_MessageDataLoadStringBufferNew(work->messageData[0], sBattleScenarioCastMessages[CAST_MESSAGE_SPECIES]);
     WordSet_LoadSpeciesName(work->wordSet, 0, (u16)species);
     GFL_WordSetFormatStringBuffer(work->wordSet, buffer, speciesString);
     BattleScenarioGraphic_Print(work, 1, 0, 0, buffer, PRINT_ALIGN_LEFT, TEXT_COLOR, FALSE, FALSE);
@@ -1306,7 +1308,7 @@ static void BattleScenarioMain_PrintCast(BattleScenarioWork *work, BOOL update) 
     }
     if (sex != GENDER_UNKNOWN) {
         StrBuf *sexString =
-            GFL_MessageDataLoadStringBufferNew(work->msgData[0], sBattleScenarioCastMessages[sexMessage]);
+            GFL_MessageDataLoadStringBufferNew(work->messageData[0], sBattleScenarioCastMessages[sexMessage]);
 
         BattleScenarioGraphic_Print(work, 1, 0x3e, 0, sexString, PRINT_ALIGN_LEFT, color, FALSE, TRUE);
         GFL_StringBufFree(sexString);
@@ -1314,7 +1316,7 @@ static void BattleScenarioMain_PrintCast(BattleScenarioWork *work, BOOL update) 
 
     int level = work->mons[work->castIndex].level;
     StrBuf *levelString =
-        GFL_MessageDataLoadStringBufferNew(work->msgData[0], sBattleScenarioCastMessages[CAST_MESSAGE_LEVEL]);
+        GFL_MessageDataLoadStringBufferNew(work->messageData[0], sBattleScenarioCastMessages[CAST_MESSAGE_LEVEL]);
     WordSetNumber(work->wordSet, 0, level, 3, 0, TRUE);
     GFL_WordSetFormatStringBuffer(work->wordSet, buffer, levelString);
     BattleScenarioGraphic_Print(work, 2, 0, 0, buffer, PRINT_ALIGN_LEFT, TEXT_COLOR, FALSE, FALSE);
@@ -1322,7 +1324,7 @@ static void BattleScenarioMain_PrintCast(BattleScenarioWork *work, BOOL update) 
 
     int item = work->mons[work->castIndex].item;
     StrBuf *itemString =
-        GFL_MessageDataLoadStringBufferNew(work->msgData[0], sBattleScenarioCastMessages[CAST_MESSAGE_ITEM]);
+        GFL_MessageDataLoadStringBufferNew(work->messageData[0], sBattleScenarioCastMessages[CAST_MESSAGE_ITEM]);
     loadItemNameToStringBuffer(work->wordSet, 0, item);
     GFL_WordSetFormatStringBuffer(work->wordSet, buffer, itemString);
     BattleScenarioGraphic_Print(work, 4, 0, 0, buffer, PRINT_ALIGN_LEFT, TEXT_COLOR, FALSE, FALSE);
@@ -1333,7 +1335,7 @@ static void BattleScenarioMain_PrintCast(BattleScenarioWork *work, BOOL update) 
 
         if (move != 0) {
             StrBuf *moveString = GFL_MessageDataLoadStringBufferNew(
-                work->msgData[0], sBattleScenarioCastMessages[CAST_MESSAGE_MOVES + i]);
+                work->messageData[0], sBattleScenarioCastMessages[CAST_MESSAGE_MOVES + i]);
 
             loadMoveNameToStringBuffer(work->wordSet, 0, move);
             GFL_WordSetFormatStringBuffer(work->wordSet, buffer, moveString);
@@ -1346,7 +1348,7 @@ static void BattleScenarioMain_PrintCast(BattleScenarioWork *work, BOOL update) 
 
     int ability = work->mons[work->castIndex].ability;
     StrBuf *abilityString =
-        GFL_MessageDataLoadStringBufferNew(work->msgData[0], sBattleScenarioCastMessages[CAST_MESSAGE_ABILITY]);
+        GFL_MessageDataLoadStringBufferNew(work->messageData[0], sBattleScenarioCastMessages[CAST_MESSAGE_ABILITY]);
     loadAbilityNameToStringBuffer(work->wordSet, 0, ability);
     GFL_WordSetFormatStringBuffer(work->wordSet, buffer, abilityString);
     BattleScenarioGraphic_Print(work, 10, 0, 0, buffer, PRINT_ALIGN_LEFT, TEXT_COLOR, FALSE, FALSE);
@@ -1474,7 +1476,7 @@ static void BattleScenarioMain_PrintLabels(BattleScenarioWork *work, int page) {
         u16 label = labels[i].label;
         int x;
         u16 window;
-        u16 msgData;
+        u16 messageData;
         u16 color;
         u32 align;
         StrBuf *str;
@@ -1484,7 +1486,7 @@ static void BattleScenarioMain_PrintLabels(BattleScenarioWork *work, int page) {
         }
         window = labels[i].window;
         color = TEXT_COLOR_LABEL;
-        msgData = labels[i].msgData;
+        messageData = labels[i].messageData;
         if (labels[i].dark == TRUE) {
             color = TEXT_COLOR;
         }
@@ -1494,7 +1496,7 @@ static void BattleScenarioMain_PrintLabels(BattleScenarioWork *work, int page) {
             align = PRINT_ALIGN_CENTER;
             x = TEXT_X_CENTER;
         }
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData[msgData], sBattleScenarioLabelMessages[label]);
+        str = GFL_MessageDataLoadStringBufferNew(work->messageData[messageData], sBattleScenarioLabelMessages[label]);
         BattleScenarioGraphic_Print(work, window, x, 0, str, align, color, FALSE, FALSE);
         GFL_StringBufFree(str);
     }
@@ -1502,12 +1504,12 @@ static void BattleScenarioMain_PrintLabels(BattleScenarioWork *work, int page) {
 
 // Counts the script's scenes, which end at the first that asks for nothing
 static void BattleScenarioMain_CountScriptLines(BattleScenarioWork *work) {
-    StrBuf *end = GFL_MessageDataLoadStringBufferNew(work->msgData[1], SCRIPT_MESSAGE_END);
+    StrBuf *end = GFL_MessageDataLoadStringBufferNew(work->messageData[1], SCRIPT_MESSAGE_END);
     int i;
     int count = 0;
 
     for (i = 0; i < SCRIPT_LINE_MAX; i++, count++) {
-        StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData[1],
+        StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData[1],
                                                          i + sBattleScenarioScriptMessages[SCRIPT_MESSAGE_ORDERS]);
 
         if (GFL_StringBufCmp(end, str) == TRUE) {

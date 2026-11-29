@@ -250,7 +250,7 @@ static PokedexAreaListWork *PokedexAreaList_CreateWork(GameProc *proc, PokedexHa
 
     MI_CpuFill8(work, 0, sizeof(PokedexAreaListWork));
     work->param = param;
-    work->msgData =
+    work->messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_HABITAT, HEAPID_POKEDEX_AREA_LIST);
     work->habitatSave = SaveControl_GetPokedexHabitatSave(GameData_GetSaveControl(param->gameData));
     work->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_POKEDEX_AREA_LIST);
@@ -259,7 +259,7 @@ static PokedexAreaListWork *PokedexAreaList_CreateWork(GameProc *proc, PokedexHa
 
 static void PokedexAreaList_FreeWork(GameProc *proc, PokedexAreaListWork *work) {
     GFL_WordSetSystemFree(work->wordSet);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_ProcReleaseSubsystem(proc);
 }
 
@@ -646,7 +646,7 @@ static void PokedexAreaList_SetListResult(PokedexAreaListWork *work, s32 result)
 }
 
 static void PokedexAreaList_PrintHeading(PokedexAreaListWork *work) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData, PokedexHabitat_Text_HabitatList);
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, PokedexHabitat_Text_HabitatList);
 
     PokedexAreaListView_Print(POKEDEX_AREA_LIST_WINDOW_SUB, stringBuffer, &work->view, 8, 4, 256, 16,
                               PRINT_COLOR(14, 15, 0));
@@ -655,22 +655,22 @@ static void PokedexAreaList_PrintHeading(PokedexAreaListWork *work) {
 
 // Prints the names of the buttons at the left: the habitats' at the bottom, and above it the Pokédex's lists
 static void PokedexAreaList_PrintModes(PokedexAreaListWork *work) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData, PokedexHabitat_Text_Habitat);
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, PokedexHabitat_Text_Habitat);
 
     PokedexAreaListView_Print(POKEDEX_AREA_LIST_WINDOW_MAIN, stringBuffer, &work->view, 2, 149, 40, 16,
                               PRINT_COLOR(15, 2, 1));
     GFL_StringBufFree(stringBuffer);
     if (work->nationalObtained == TRUE) {
-        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData, PokedexHabitat_Text_Unova);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, PokedexHabitat_Text_Unova);
         PokedexAreaListView_Print(POKEDEX_AREA_LIST_WINDOW_MAIN, stringBuffer, &work->view, 2, 103, 40, 16,
                                   PRINT_COLOR(15, 2, 1));
         GFL_StringBufFree(stringBuffer);
-        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData, PokedexHabitat_Text_National);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, PokedexHabitat_Text_National);
         PokedexAreaListView_Print(POKEDEX_AREA_LIST_WINDOW_MAIN, stringBuffer, &work->view, 2, 126, 40, 16,
                                   PRINT_COLOR(15, 2, 1));
         GFL_StringBufFree(stringBuffer);
     } else {
-        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData, PokedexHabitat_Text_Unova);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, PokedexHabitat_Text_Unova);
         PokedexAreaListView_Print(POKEDEX_AREA_LIST_WINDOW_MAIN, stringBuffer, &work->view, 2, 126, 40, 16,
                                   PRINT_COLOR(15, 2, 1));
         GFL_StringBufFree(stringBuffer);

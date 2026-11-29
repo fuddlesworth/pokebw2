@@ -168,8 +168,8 @@ void *FieldParticle_LoadResource(FieldParticle *particle, u32 arcId, u32 fileId)
     return Particle_ReadResource(arcId, fileId, particle->heapId);
 }
 
-void FieldParticle_SetResource(FieldParticle *particle, void *resource, BOOL immediate, TCBManager *tcbMgr) {
-    Particle_SetResource(particle->system, resource, immediate, tcbMgr);
+void FieldParticle_SetResource(FieldParticle *particle, void *resource, BOOL immediate, TCBManager *tcbManager) {
+    Particle_SetResource(particle->system, resource, immediate, tcbManager);
 }
 
 BOOL FieldParticle_IsFinished(FieldParticle *particle) {

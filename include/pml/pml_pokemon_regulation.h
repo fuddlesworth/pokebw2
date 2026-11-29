@@ -151,7 +151,7 @@ typedef struct {
 // The rules of a regulation as text (PokemonRegulation_CreatePrintMessage): the message data and, for each of the six
 // rules, its name and its value. The Union Room's system keeps one in alloc.rpm
 struct RegulationPrintMsg {
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *rule[6];
     StrBuf *value[6];
     // Whether the Wonder Launcher is on
@@ -179,7 +179,7 @@ Regulation *PokemonRegulation_LoadNew(u32 fileId, HeapID heapId);
 void PokemonRegulation_Load(u32 fileId, Regulation *regulation);
 // The regulation's rules as text (a RegulationPrintMsg). launcher is used when the regulation leaves the Wonder
 // Launcher to the players
-RegulationPrintMsg *PokemonRegulation_CreatePrintMessage(Regulation *regulation, WordSet *wordset, HeapID heapId,
+RegulationPrintMsg *PokemonRegulation_CreatePrintMessage(Regulation *regulation, WordSet *wordSet, HeapID heapId,
                                                          BOOL launcher);
 void PokemonRegulation_FreePrintMessage(RegulationPrintMsg *printMessage);
 // Picks Pokémon of a party that the regulation allows, by their slots from 1, and returns whether it found a team

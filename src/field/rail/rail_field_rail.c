@@ -240,12 +240,12 @@ BOOL CalculateRailCurves(FieldRailSystem *rail, const VecFx32 *start, const VecF
             bestDistance = VEC_Distance(&startPosition, hit);
             found = TRUE;
         } else {
-            fx32 dist = VEC_Distance(&startPosition, hit);
+            fx32 distance = VEC_Distance(&startPosition, hit);
 
-            if (dist < bestDistance) {
+            if (distance < bestDistance) {
                 bestRailPosition = *railPosition;
                 bestHit = *hit;
-                bestDistance = dist;
+                bestDistance = distance;
             }
         }
     }
@@ -296,12 +296,12 @@ BOOL FieldRailSystem_StepLocation(FieldRailSystem *rail, const RailPosition *pos
     return RailUnit_IsRailPositionInBounds(rail->playerUnit, &rail->playerUnit->railPosition);
 }
 
-BOOL FieldRailSystem_TryStepLocation(FieldRailSystem *rail, const RailPosition *railPosition, u32 railDir,
+BOOL FieldRailSystem_TryStepLocation(FieldRailSystem *rail, const RailPosition *railPosition, u32 railDirection,
                                      RailPosition *next) {
     RailPosition start = *railPosition;
 
     RailUnit_SetRailPosition(rail->playerUnit, railPosition);
-    RailUnit_RequestMove(rail->playerUnit, RAIL_SPEED_16, railDir);
+    RailUnit_RequestMove(rail->playerUnit, RAIL_SPEED_16, railDirection);
     RailUnit_UpdateMove(rail->playerUnit);
     RailUnit_GetRailPosition(rail->playerUnit, next);
     if (GFL_STD_MemCmp(&start, next, sizeof(RailPosition)) == 0) {
@@ -707,7 +707,7 @@ s32 FieldRailSystem_RoundToGrid(s32 value) {
     return value / 16;
 }
 
-BOOL FieldRailSystem_IsPositionNear(const VecFx32 *a, const VecFx32 *b, fx32 dist) {
+BOOL FieldRailSystem_IsPositionNear(const VecFx32 *a, const VecFx32 *b, fx32 distance) {
     s32 dx = (a->x >> 12) - (b->x >> 12);
     s32 dz = (a->z >> 12) - (b->z >> 12);
     s32 distanceSq = dx * dx + dz * dz;
@@ -715,7 +715,7 @@ BOOL FieldRailSystem_IsPositionNear(const VecFx32 *a, const VecFx32 *b, fx32 dis
     s32 radius;
     s32 radiusSq;
 
-    radius = (dist >> 12) * 2;
+    radius = (distance >> 12) * 2;
     radiusSq = radius * radius;
     if (dy < 0x8000 && distanceSq < radiusSq) {
         return TRUE;

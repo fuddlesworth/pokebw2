@@ -42,10 +42,10 @@ enum {
 typedef struct {
     u16 heapId;
     MarineTubeBoardGraphic *graphic;
-    MarineTubeBoardMessageWindow msgWin;
+    MarineTubeBoardMessageWindow messageWindow;
     MarineTubeBoardPrinter printer;
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     PrintQueue *printQueue;
     WordSet *wordSet;
 } MarineTubeBoardWork;
@@ -73,7 +73,8 @@ static BOOL MarineTubeBoard_Init(GameProc *proc, u32 *state, void *param, void *
     work->heapId = HEAPID_MARINE_TUBE_BOARD;
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, work->heapId);
     work->printQueue = PrintQueue_CreateDefault(work->heapId);
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MARINE_TUBE_BOARD, work->heapId);
+    work->messageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MARINE_TUBE_BOARD, work->heapId);
     work->wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
     work->graphic = MarineTubeBoardGraphic_Create(1, work->heapId);
     gender = GetGameDataPlayerInfo(gameData)->gender;
@@ -88,8 +89,8 @@ static BOOL MarineTubeBoard_Init(GameProc *proc, u32 *state, void *param, void *
     GFL_ArcToolFree(arc);
     GFL_BGSystemLoadScript(BG_SUB_BACKGROUND);
     MarineTubeBoard_LoadGraphics(boardParam->board, work->heapId);
-    MarineTubeBoardMessageWindow_Init(&work->msgWin, work->font, work->msgData, work->printQueue, work->wordSet,
-                                      work->heapId);
+    MarineTubeBoardMessageWindow_Init(&work->messageWindow, work->font, work->messageData, work->printQueue,
+                                      work->wordSet, work->heapId);
     MarineTubeBoardPrinter_Init(&work->printer, work->heapId);
     GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 16, 0);
     GFL_NetSetIconScreen(FALSE, work->heapId);
@@ -101,9 +102,9 @@ static BOOL MarineTubeBoard_Exit(GameProc *proc, u32 *state, void *param, void *
     HeapID heapId;
 
     MarineTubeBoardPrinter_Free(&work->printer);
-    MarineTubeBoardMessageWindow_Free(&work->msgWin);
+    MarineTubeBoardMessageWindow_Free(&work->messageWindow);
     GFL_WordSetSystemFree(work->wordSet);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     PrintQueue_Clear(work->printQueue);
     PrintQueue_Free(work->printQueue);
     GFL_FontFree(work->font);
@@ -136,12 +137,12 @@ static BOOL MarineTubeBoard_Main(GameProc *proc, u32 *state, void *param, void *
         break;
     case STEP_WAIT_FADE_IN:
         if (!GFL_FadeIsRunning()) {
-            MarineTubeBoardPrinter_Print(&work->printer, &work->msgWin, boardParam->board, work->heapId);
+            MarineTubeBoardPrinter_Print(&work->printer, &work->messageWindow, boardParam->board, work->heapId);
             *state = STEP_PRINT;
         }
         break;
     case STEP_PRINT:
-        if (MarineTubeBoardPrinter_Update(&work->printer, &work->msgWin) == TRUE) {
+        if (MarineTubeBoardPrinter_Update(&work->printer, &work->messageWindow) == TRUE) {
             *state = STEP_WAIT_INPUT;
         }
         break;

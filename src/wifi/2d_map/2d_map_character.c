@@ -15,9 +15,9 @@
 
 // The files of ARCID_WIFI_2DCHAR: for each of the two player characters a cell and an animation, then a palette and
 // characters, then the shadow's
-#define WIFI_2DC_ARC_ANIM(chara) (((chara) - WIFI_2DC_CHARACTER_HERO) * 2)
-#define WIFI_2DC_ARC_PLTT(chara) (((chara) - WIFI_2DC_CHARACTER_HERO) * 2 + 4)
-#define WIFI_2DC_ARC_CHAR(chara) (((chara) - WIFI_2DC_CHARACTER_HERO) * 2 + 5)
+#define WIFI_2DC_ARC_ANIM(character) (((character) - WIFI_2DC_CHARACTER_HERO) * 2)
+#define WIFI_2DC_ARC_PLTT(character) (((character) - WIFI_2DC_CHARACTER_HERO) * 2 + 4)
+#define WIFI_2DC_ARC_CHAR(character) (((character) - WIFI_2DC_CHARACTER_HERO) * 2 + 5)
 #define WIFI_2DC_ARC_SHADOW_ANIM 8
 #define WIFI_2DC_ARC_SHADOW_CELL 9
 #define WIFI_2DC_ARC_SHADOW_PLTT 10
@@ -26,9 +26,9 @@
 // The files of ARCID_WIFI_UNIONCHAR: the palettes all its characters share, their characters, then a cell and an
 // animation for each
 #define WIFI_2DC_ARC_UNIONPLTT 0
-#define WIFI_2DC_ARC_UNIONCHAR(chara) ((chara) + 1)
-#define WIFI_2DC_ARC_UNIONCELL(chara) ((chara) * 2 + 17)
-#define WIFI_2DC_ARC_UNIONANM(chara) ((chara) * 2 + 18)
+#define WIFI_2DC_ARC_UNIONCHAR(character) ((character) + 1)
+#define WIFI_2DC_ARC_UNIONCELL(character) ((character) * 2 + 17)
+#define WIFI_2DC_ARC_UNIONANM(character) ((character) * 2 + 18)
 
 #define WIFI_2DC_UNIONPLTT_NUMBER 8
 
@@ -64,7 +64,7 @@ struct WIFI_2DCWK {
     const WIFI_2DCRES *res;
     CellActor *actor;
     CellActor *shadow;
-    u32 anmType;
+    u32 animType;
     u32 way;
     s16 frame;
 };
@@ -264,7 +264,7 @@ WIFI_2DCWK *Wifi_2DC_WorkAdd(WIFI_2DCSYS *sys, const WIFI_2DC_WKDATA *data, u32 
         CellActor_SetAnimFrame(work->actor, 1);
     }
 
-    work->anmType = WIFI_2DC_ANMNONE;
+    work->animType = WIFI_2DC_ANMNONE;
     work->frame = 0;
     work->way = 1;
     work->res = &sys->res[charNo];
@@ -335,7 +335,7 @@ u32 Wifi_2DC_WorkMoveTypeGet(const WIFI_2DCWK *work) {
 }
 
 u32 Wifi_2DC_WorkAnimTypeGet(const WIFI_2DCWK *work) {
-    return work->anmType;
+    return work->animType;
 }
 
 void Wifi_2DC_WorkAnimFrameSet(WIFI_2DCWK *work, u16 frame) {
@@ -356,20 +356,20 @@ void Wifi_2DC_WorkShadowMatrixSet(WIFI_2DCWK *work, s16 x, s16 y) {
     }
 }
 
-void Wifi_2DC_WorkPatAnimStart(WIFI_2DCWK *work, u32 anmType, u32 way) {
+void Wifi_2DC_WorkPatAnimStart(WIFI_2DCWK *work, u32 animType, u32 way) {
     work->frame = 0;
-    work->anmType = anmType;
-    if (sWifi_2DC_AnimInitFuncs[anmType] != NULL) {
-        sWifi_2DC_AnimInitFuncs[anmType](work, way);
+    work->animType = animType;
+    if (sWifi_2DC_AnimInitFuncs[animType] != NULL) {
+        sWifi_2DC_AnimInitFuncs[animType](work, way);
     }
 }
 
 void Wifi_2DC_WorkPatAnimMain(WIFI_2DCWK *work) {
     BOOL update = FALSE;
 
-    if (sWifi_2DC_AnimFrames[work->anmType] == WIFI_2DC_ANMFRAME_LOOP) {
+    if (sWifi_2DC_AnimFrames[work->animType] == WIFI_2DC_ANMFRAME_LOOP) {
         update = TRUE;
-    } else if (sWifi_2DC_AnimFrames[work->anmType] >= work->frame + 1) {
+    } else if (sWifi_2DC_AnimFrames[work->animType] >= work->frame + 1) {
         update = TRUE;
     }
 
@@ -533,8 +533,8 @@ static WIFI_2DCWK *Wifi_2DC_WorkCleanGet(WIFI_2DCSYS *sys) {
 }
 
 static void Wifi_2DC_WorkPatAnimUpdate(WIFI_2DCWK *work) {
-    if (sWifi_2DC_AnimMainFuncs[work->anmType] != NULL) {
-        sWifi_2DC_AnimMainFuncs[work->anmType](work);
+    if (sWifi_2DC_AnimMainFuncs[work->animType] != NULL) {
+        sWifi_2DC_AnimMainFuncs[work->animType](work);
     }
 }
 

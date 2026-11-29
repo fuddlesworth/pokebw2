@@ -101,7 +101,7 @@ typedef struct {
 
 typedef struct {
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     PrintQueue *queue;
     WordSet *wordSet;
 } IrcCompatibilityText;
@@ -206,17 +206,17 @@ static void IrcCompatibilityWindow_InitWithColor(IrcCompatibilityWindow *win, u8
                                                  u8 palette, u16 color, u8 fromEnd, HeapID heapId);
 static void IrcCompatibilityWindow_Free(IrcCompatibilityWindow *win);
 static BOOL IrcCompatibilityWindow_Flush(IrcCompatibilityWindow *win, IrcCompatibilityText *text);
-static void IrcCompatibilityWindow_PrintMessage(IrcCompatibilityWindow *win, IrcCompatibilityText *text, u32 msgId,
+static void IrcCompatibilityWindow_PrintMessage(IrcCompatibilityWindow *win, IrcCompatibilityText *text, u32 messageId,
                                                 int x, s16 y);
 static void IrcCompatibilityWindow_PrintMessageCentered(IrcCompatibilityWindow *win, IrcCompatibilityText *text,
-                                                        u32 msgId);
-static void IrcCompatibilityWindow_PrintMessageNumber(IrcCompatibilityWindow *win, IrcCompatibilityText *text, u8 msgId,
-                                                      u8 number, u16 index);
+                                                        u32 messageId);
+static void IrcCompatibilityWindow_PrintMessageNumber(IrcCompatibilityWindow *win, IrcCompatibilityText *text,
+                                                      u8 messageId, u8 number, u16 index);
 static void IrcCompatibilityWindow_PrintMessagePlayers(IrcCompatibilityWindow *win, IrcCompatibilityText *text,
-                                                       u32 msgId, const CompatibleIrcProfile *own,
+                                                       u32 messageId, const CompatibleIrcProfile *own,
                                                        const CompatibleIrcProfile *other, HeapID heapId);
 static void IrcCompatibilityWindow_PrintMessageReward(IrcCompatibilityWindow *win, IrcCompatibilityText *text,
-                                                      const CompatibleIrcProfile *own, u32 count, u32 msgId);
+                                                      const CompatibleIrcProfile *own, u32 count, u32 messageId);
 static void IrcCompatibilityResult_SetStep(IrcCompatibilityResultWork *work, IrcCompatibilityStepFunction step);
 static void IrcCompatibilityResult_SetStepDone(IrcCompatibilityResultWork *work);
 static void IrcCompatibilityResult_StartStep(IrcCompatibilityResultWork *work, u16 *state);
@@ -559,13 +559,13 @@ static void IrcCompatibilityText_Init(IrcCompatibilityText *text, BOOL keepFont,
         text->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, heapId);
     }
     text->queue = PrintQueue_CreateDefault(heapId);
-    text->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_COMPAT_RESULT, heapId);
+    text->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_COMPAT_RESULT, heapId);
     text->wordSet = GFL_WordSetSystemCreateDefault(heapId);
 }
 
 static void IrcCompatibilityText_Free(IrcCompatibilityText *text) {
     GFL_WordSetSystemFree(text->wordSet);
-    GFL_MessageDataFree(text->msgData);
+    GFL_MessageDataFree(text->messageData);
     PrintQueue_Free(text->queue);
     GFL_FontFree(text->font);
     MI_CpuFill8(text, 0, sizeof(IrcCompatibilityText));
@@ -584,7 +584,7 @@ static PrintQueue *IrcCompatibilityText_GetQueue(IrcCompatibilityText *text) {
 }
 
 static MsgData *IrcCompatibilityText_GetMessageData(IrcCompatibilityText *text) {
-    return text->msgData;
+    return text->messageData;
 }
 
 static WordSet *IrcCompatibilityText_GetWordSet(IrcCompatibilityText *text) {
@@ -624,27 +624,27 @@ static BOOL IrcCompatibilityWindow_Flush(IrcCompatibilityWindow *win, IrcCompati
     return PrintWindow_IsPrinted(&win->printWindow);
 }
 
-static void IrcCompatibilityWindow_PrintMessage(IrcCompatibilityWindow *win, IrcCompatibilityText *text, u32 msgId,
+static void IrcCompatibilityWindow_PrintMessage(IrcCompatibilityWindow *win, IrcCompatibilityText *text, u32 messageId,
                                                 int x, s16 y) {
-    MsgData *msgData = IrcCompatibilityText_GetMessageData(text);
+    MsgData *messageData = IrcCompatibilityText_GetMessageData(text);
     PrintQueue *queue = IrcCompatibilityText_GetQueue(text);
     Font *font = IrcCompatibilityText_GetFont(text);
 
     GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
-    GFL_MessageDataLoadStringBuffer(msgData, msgId, win->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(messageData, messageId, win->stringBuffer);
     PrintWindow_PrintNoColor(&win->printWindow, queue, x, y, win->stringBuffer, font);
 }
 
 static void IrcCompatibilityWindow_PrintMessageCentered(IrcCompatibilityWindow *win, IrcCompatibilityText *text,
-                                                        u32 msgId) {
-    MsgData *msgData = IrcCompatibilityText_GetMessageData(text);
+                                                        u32 messageId) {
+    MsgData *messageData = IrcCompatibilityText_GetMessageData(text);
     PrintQueue *queue = IrcCompatibilityText_GetQueue(text);
     Font *font = IrcCompatibilityText_GetFont(text);
     u16 x;
     u16 y;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
-    GFL_MessageDataLoadStringBuffer(msgData, msgId, win->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(messageData, messageId, win->stringBuffer);
     x = BmpWindow_GetSizeX(win->window) * 4;
     y = BmpWindow_GetSizeY(win->window) * 4;
     x -= (u16)(GFL_FontGetBlockWidth(win->stringBuffer, font, 0) / 2);
@@ -652,19 +652,19 @@ static void IrcCompatibilityWindow_PrintMessageCentered(IrcCompatibilityWindow *
     PrintWindow_Print(&win->printWindow, queue, x, y, win->stringBuffer, font, PRINT_COLOR(15, 14, 4));
 }
 
-static void IrcCompatibilityWindow_PrintMessageNumber(IrcCompatibilityWindow *win, IrcCompatibilityText *text, u8 msgId,
-                                                      u8 number, u16 index) {
+static void IrcCompatibilityWindow_PrintMessageNumber(IrcCompatibilityWindow *win, IrcCompatibilityText *text,
+                                                      u8 messageId, u8 number, u16 index) {
     WordSet *wordSet;
     PrintQueue *queue;
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *format;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
     wordSet = IrcCompatibilityText_GetWordSet(text);
-    msgData = IrcCompatibilityText_GetMessageData(text);
+    messageData = IrcCompatibilityText_GetMessageData(text);
     WordSetNumber(wordSet, index, number, 3, 0, TRUE);
-    format = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
+    format = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
     GFL_WordSetFormatStringBuffer(wordSet, win->stringBuffer, format);
     GFL_StringBufFree(format);
     queue = IrcCompatibilityText_GetQueue(text);
@@ -673,20 +673,20 @@ static void IrcCompatibilityWindow_PrintMessageNumber(IrcCompatibilityWindow *wi
 }
 
 static void IrcCompatibilityWindow_PrintMessagePlayers(IrcCompatibilityWindow *win, IrcCompatibilityText *text,
-                                                       u32 msgId, const CompatibleIrcProfile *own,
+                                                       u32 messageId, const CompatibleIrcProfile *own,
                                                        const CompatibleIrcProfile *other, HeapID heapId) {
     WordSet *wordSet;
     PrintQueue *queue;
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *format;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
     wordSet = IrcCompatibilityText_GetWordSet(text);
-    msgData = IrcCompatibilityText_GetMessageData(text);
+    messageData = IrcCompatibilityText_GetMessageData(text);
     copyVarForText(wordSet, 0, (PlayerInfo *)&other->trainer);
     copyVarForText(wordSet, 1, (PlayerInfo *)&own->trainer);
-    format = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
+    format = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
     GFL_WordSetFormatStringBuffer(wordSet, win->stringBuffer, format);
     GFL_StringBufFree(format);
     queue = IrcCompatibilityText_GetQueue(text);
@@ -695,17 +695,17 @@ static void IrcCompatibilityWindow_PrintMessagePlayers(IrcCompatibilityWindow *w
 }
 
 static void IrcCompatibilityWindow_PrintMessageReward(IrcCompatibilityWindow *win, IrcCompatibilityText *text,
-                                                      const CompatibleIrcProfile *own, u32 count, u32 msgId) {
+                                                      const CompatibleIrcProfile *own, u32 count, u32 messageId) {
     WordSet *wordSet;
     PrintQueue *queue;
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *format;
     BOOL plural;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
     wordSet = IrcCompatibilityText_GetWordSet(text);
-    msgData = IrcCompatibilityText_GetMessageData(text);
+    messageData = IrcCompatibilityText_GetMessageData(text);
     copyVarForText(wordSet, 0, (PlayerInfo *)&own->trainer);
     plural = FALSE;
     if (count > 1) {
@@ -713,7 +713,7 @@ static void IrcCompatibilityWindow_PrintMessageReward(IrcCompatibilityWindow *wi
     }
     loadItemText(wordSet, 1, ITEM_SWEET_HEART, plural, FALSE);
     WordSetNumber(wordSet, 2, count, 1, 0, TRUE);
-    format = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
+    format = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
     GFL_WordSetFormatStringBuffer(wordSet, win->stringBuffer, format);
     GFL_StringBufFree(format);
     queue = IrcCompatibilityText_GetQueue(text);
@@ -773,14 +773,14 @@ static void IrcCompatibilityResult_ShowStep(IrcCompatibilityResultWork *work, u1
         break;
     case STEP_PRINT_SCORE: {
         u8 score = work->param->result;
-        u16 msgId = (u8)(score / 10 + 2);
+        u16 messageId = (u8)(score / 10 + 2);
 
-        if (msgId > 12) {
-            msgId = 12;
-        } else if (msgId < 2) {
-            msgId = 2;
+        if (messageId > 12) {
+            messageId = 12;
+        } else if (messageId < 2) {
+            messageId = 2;
         }
-        IrcCompatibilityWindow_PrintMessageNumber(&work->windowA, &work->text, msgId, score, 2);
+        IrcCompatibilityWindow_PrintMessageNumber(&work->windowA, &work->text, messageId, score, 2);
         *state = STEP_JINGLE;
         break;
     }

@@ -550,7 +550,7 @@ static void PokemonStatus_InitText(PStatusWork *work) {
     GXRgb *pltt;
 
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEMON_SUMMARY, work->heapId);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEMON_SUMMARY, work->heapId);
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1c0, 0x20, work->heapId);
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 0x1c0, 0x20, work->heapId);
     pltt = (GXRgb *)(HW_DB_BG_PLTT + 0x1c0);
@@ -562,7 +562,7 @@ static void PokemonStatus_InitText(PStatusWork *work) {
 static void PokemonStatus_ExitText(PStatusWork *work) {
     PrintQueue_Clear(work->printQueue);
     PrintQueue_Free(work->printQueue);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_FontFree(work->font);
 }
 
@@ -1197,29 +1197,29 @@ void PokemonStatus_SetDecrypted(PStatusWork *work, BOOL decrypt) {
     }
 }
 
-void PokemonStatus_Print(PStatusWork *work, GFLBitmap *bitmap, u32 msgId, u16 x, u16 y, u16 color) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
+void PokemonStatus_Print(PStatusWork *work, GFLBitmap *bitmap, u32 messageId, u16 x, u16 y, u16 color) {
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     PrintQueue_PrintColor(work->printQueue, bitmap, x, y, str, work->font, color);
     GFL_StringBufFree(str);
 }
 
-void PokemonStatus_PrintToWindow(PStatusWork *work, BmpWin *window, u32 msgId, u16 x, u16 y, u16 color) {
-    PokemonStatus_Print(work, BmpWindow_GetBitmap(window), msgId, x, y, color);
+void PokemonStatus_PrintToWindow(PStatusWork *work, BmpWin *window, u32 messageId, u16 x, u16 y, u16 color) {
+    PokemonStatus_Print(work, BmpWindow_GetBitmap(window), messageId, x, y, color);
 }
 
-void PokemonStatus_PrintCentered(PStatusWork *work, GFLBitmap *bitmap, u32 msgId, u16 x, u16 y, u16 color) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
+void PokemonStatus_PrintCentered(PStatusWork *work, GFLBitmap *bitmap, u32 messageId, u16 x, u16 y, u16 color) {
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
     u32 width = GFL_FontGetBlockWidth(str, work->font, 0);
 
     PrintQueue_PrintColor(work->printQueue, bitmap, x - width / 2, y, str, work->font, color);
     GFL_StringBufFree(str);
 }
 
-void PokemonStatus_PrintFormatted(PStatusWork *work, GFLBitmap *bitmap, WordSet *wordSet, u32 msgId, u16 x, u16 y,
+void PokemonStatus_PrintFormatted(PStatusWork *work, GFLBitmap *bitmap, WordSet *wordSet, u32 messageId, u16 x, u16 y,
                                   u16 color) {
     StrBuf *str = GFL_StringBufCreate(16, work->heapId);
-    StrBuf *format = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
+    StrBuf *format = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     GFL_WordSetFormatStringBuffer(wordSet, str, format);
     PrintQueue_PrintColor(work->printQueue, bitmap, x, y, str, work->font, color);
@@ -1227,15 +1227,15 @@ void PokemonStatus_PrintFormatted(PStatusWork *work, GFLBitmap *bitmap, WordSet 
     GFL_StringBufFree(str);
 }
 
-void PokemonStatus_PrintFormattedToWindow(PStatusWork *work, BmpWin *window, WordSet *wordSet, u32 msgId, u16 x, u16 y,
-                                          u16 color) {
-    PokemonStatus_PrintFormatted(work, BmpWindow_GetBitmap(window), wordSet, msgId, x, y, color);
+void PokemonStatus_PrintFormattedToWindow(PStatusWork *work, BmpWin *window, WordSet *wordSet, u32 messageId, u16 x,
+                                          u16 y, u16 color) {
+    PokemonStatus_PrintFormatted(work, BmpWindow_GetBitmap(window), wordSet, messageId, x, y, color);
 }
 
-void PokemonStatus_PrintFormattedRight(PStatusWork *work, GFLBitmap *bitmap, WordSet *wordSet, u32 msgId, u16 x, u16 y,
-                                       u16 color) {
+void PokemonStatus_PrintFormattedRight(PStatusWork *work, GFLBitmap *bitmap, WordSet *wordSet, u32 messageId, u16 x,
+                                       u16 y, u16 color) {
     StrBuf *str = GFL_StringBufCreate(16, work->heapId);
-    StrBuf *format = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
+    StrBuf *format = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
     u32 width;
 
     GFL_WordSetFormatStringBuffer(wordSet, str, format);
@@ -1245,9 +1245,9 @@ void PokemonStatus_PrintFormattedRight(PStatusWork *work, GFLBitmap *bitmap, Wor
     GFL_StringBufFree(str);
 }
 
-void PokemonStatus_PrintFormattedRightToWindow(PStatusWork *work, BmpWin *window, WordSet *wordSet, u32 msgId, u16 x,
-                                               u16 y, u16 color) {
-    PokemonStatus_PrintFormattedRight(work, BmpWindow_GetBitmap(window), wordSet, msgId, x, y, color);
+void PokemonStatus_PrintFormattedRightToWindow(PStatusWork *work, BmpWin *window, WordSet *wordSet, u32 messageId,
+                                               u16 x, u16 y, u16 color) {
+    PokemonStatus_PrintFormattedRight(work, BmpWindow_GetBitmap(window), wordSet, messageId, x, y, color);
 }
 
 static BOOL PokemonStatus_IsFromFieldMenu(PStatusWork *work) {

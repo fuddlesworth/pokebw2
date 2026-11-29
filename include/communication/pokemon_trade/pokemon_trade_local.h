@@ -253,7 +253,7 @@ struct PokemonTradeWork {
     u8 padding640[0x4];
     // The message cursor's place in the BG's characters
     u32 cursorImage;
-    AppTaskMenuWin *menuWin;
+    AppTaskMenuWin *menuWindow;
     AppTaskMenu *menu;
     // The items of the menu, built for each menu
     AppTaskMenuItem menuItems[8];
@@ -262,8 +262,8 @@ struct PokemonTradeWork {
     BmpWin *summaryWindow;
     // The windows of the boxes' names over the strip, and the party's
     BmpWin *boxNameWindows[25];
-    BmpWin *msgWindow;
-    MsgData *msgData;
+    BmpWin *messageWindow;
+    MsgData *messageData;
     WordSet *wordSet;
     Font *font;
     PrintStream *printStream;

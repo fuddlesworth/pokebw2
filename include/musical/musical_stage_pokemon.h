@@ -14,7 +14,7 @@
 #include "nitro/fx.h"
 #include "struct_decls.h"
 
-typedef void (*StagePokemonItemFunction)(StaActPokeSys *sys, StaActPoke *poke);
+typedef void (*StagePokemonItemFunction)(StaActPokeSys *sys, StaActPoke *pokemon);
 
 // The effect of the prop being used
 typedef struct {
@@ -81,21 +81,21 @@ void StagePokemon_UpdateSystem_Item(StaActPokeSys *sys);
 void StagePokemon_DrawSystem(StaActPokeSys *sys);
 void StagePokemon_SetScrollOffset(StaActPokeSys *sys, u16 scroll);
 StaActPoke *StagePokemon_CreatePokemon(StaActPokeSys *sys, MusicalPoke *musicalPokemon);
-void StagePokemon_DeletePokemon(StaActPokeSys *sys, StaActPoke *poke);
+void StagePokemon_DeletePokemon(StaActPokeSys *sys, StaActPoke *pokemon);
 // Starts the effect of the prop at an equip position
-void StagePokemon_StartItemEffect(StaActPokeSys *sys, StaActPoke *poke, u32 pos);
-BOOL StagePokemon_IsItemEffect(StaActPokeSys *sys, StaActPoke *poke);
-void StagePokemon_GetPosition(StaActPokeSys *sys, StaActPoke *poke, VecFx32 *pos);
-void StagePokemon_SetPosition(StaActPokeSys *sys, StaActPoke *poke, VecFx32 *pos);
-void StagePokemon_SetRotate(StaActPokeSys *sys, StaActPoke *poke, u16 rotation);
-void StagePokemon_SetPositionOffset(StaActPokeSys *sys, StaActPoke *poke, VecFx32 *offset);
-void StagePokemon_StartAnim(StaActPokeSys *sys, StaActPoke *poke);
-void StagePokemon_StopAnim(StaActPokeSys *sys, StaActPoke *poke);
-void StagePokemon_ChangeAnim(StaActPokeSys *sys, StaActPoke *poke, u8 anime);
-void StagePokemon_SetShowFlag(StaActPokeSys *sys, StaActPoke *poke, BOOL show);
-BOOL StagePokemon_GetShowFlag(StaActPokeSys *sys, StaActPoke *poke);
-void StagePokemon_SetFlip(StaActPokeSys *sys, StaActPoke *poke, BOOL flip);
-void StagePokemon_SetFront(StaActPokeSys *sys, StaActPoke *poke, BOOL front);
-void StagePokemon_SetShowItem(StaActPokeSys *sys, StaActPoke *poke, BOOL show);
+void StagePokemon_StartItemEffect(StaActPokeSys *sys, StaActPoke *pokemon, u32 pos);
+BOOL StagePokemon_IsItemEffect(StaActPokeSys *sys, StaActPoke *pokemon);
+void StagePokemon_GetPosition(StaActPokeSys *sys, StaActPoke *pokemon, VecFx32 *pos);
+void StagePokemon_SetPosition(StaActPokeSys *sys, StaActPoke *pokemon, VecFx32 *pos);
+void StagePokemon_SetRotate(StaActPokeSys *sys, StaActPoke *pokemon, u16 rotation);
+void StagePokemon_SetPositionOffset(StaActPokeSys *sys, StaActPoke *pokemon, VecFx32 *offset);
+void StagePokemon_StartAnim(StaActPokeSys *sys, StaActPoke *pokemon);
+void StagePokemon_StopAnim(StaActPokeSys *sys, StaActPoke *pokemon);
+void StagePokemon_ChangeAnim(StaActPokeSys *sys, StaActPoke *pokemon, u8 anim);
+void StagePokemon_SetShowFlag(StaActPokeSys *sys, StaActPoke *pokemon, BOOL show);
+BOOL StagePokemon_GetShowFlag(StaActPokeSys *sys, StaActPoke *pokemon);
+void StagePokemon_SetFlip(StaActPokeSys *sys, StaActPoke *pokemon, BOOL flip);
+void StagePokemon_SetFront(StaActPokeSys *sys, StaActPoke *pokemon, BOOL front);
+void StagePokemon_SetShowItem(StaActPokeSys *sys, StaActPoke *pokemon, BOOL show);
 
 #endif // POKEBW2_MUSICAL_MUSICAL_STAGE_POKEMON_H

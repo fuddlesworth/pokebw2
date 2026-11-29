@@ -138,7 +138,7 @@ typedef struct {
     TouchBar *touchBar;
     Font *font;
     PrintQueue *printQueue;
-    MsgData *msgData;
+    MsgData *messageData;
     MsgData *countryMessageData;
     WordSet *wordSet;
     StrBuf *formatBuf;

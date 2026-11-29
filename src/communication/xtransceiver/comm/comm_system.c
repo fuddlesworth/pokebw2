@@ -91,7 +91,7 @@ struct CommTvtWork {
     u8 namesPending;
     BmpWin *nameWindows[COMM_XTRANSCEIVER_MEMBERS];
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     PrintQueue *printQueue;
     AppTaskMenuRes *taskMenuResource;
     TCBExManager *tcbEx;
@@ -631,7 +631,7 @@ static void CommXtransceiver_FreeResources(CommTvtWork *sys) {
 
 static void CommXtransceiver_InitMessages(CommTvtWork *sys) {
     sys->font = GFL_FontCreate(23, 0, 0, FALSE, sys->heapId);
-    sys->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_VIDEO_CHAT, sys->heapId);
+    sys->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_VIDEO_CHAT, sys->heapId);
     sys->printQueue = PrintQueue_Create(0x800, sys->heapId);
     GFL_BGSystemLoadNCLRDefault(23, 5, 0, 0x140, 0x20, sys->heapId);
     GFL_BGSystemLoadNCLRDefault(23, 5, 4, 0x140, 0x20, sys->heapId);
@@ -651,7 +651,7 @@ static void CommXtransceiver_FreeMessages(CommTvtWork *sys) {
     GFL_TCBExManagerFree(sys->tcbEx);
     PrintQueue_Clear(sys->printQueue);
     PrintQueue_Free(sys->printQueue);
-    GFL_MessageDataFree(sys->msgData);
+    GFL_MessageDataFree(sys->messageData);
     GFL_FontFree(sys->font);
 }
 
@@ -837,7 +837,7 @@ Font *CommXtransceiver_GetFont(CommTvtWork *sys) {
 }
 
 MsgData *CommXtransceiver_GetMessageData(CommTvtWork *sys) {
-    return sys->msgData;
+    return sys->messageData;
 }
 
 PrintQueue *CommXtransceiver_GetPrintQueue(CommTvtWork *sys) {
@@ -975,8 +975,8 @@ AppTaskMenu *CommXtransceiver_OpenConfirmMenu(CommTvtWork *sys) {
     AppTaskMenuItem items[2] = { 0 };
     AppTaskMenu *menu;
 
-    items[0].str = GFL_MessageDataLoadStringBufferNew(sys->msgData, VideoChat_Text_Yes);
-    items[1].str = GFL_MessageDataLoadStringBufferNew(sys->msgData, VideoChat_Text_No);
+    items[0].str = GFL_MessageDataLoadStringBufferNew(sys->messageData, VideoChat_Text_Yes);
+    items[1].str = GFL_MessageDataLoadStringBufferNew(sys->messageData, VideoChat_Text_No);
     items[0].color = 0x39e3;
     items[1].color = 0x39e3;
     items[0].type = 0;
@@ -1000,8 +1000,8 @@ AppTaskMenu *CommXtransceiver_OpenConfirmMenuAt(CommTvtWork *sys, u8 right, u8 b
     AppTaskMenuItem items[2] = { 0 };
     AppTaskMenu *menu;
 
-    items[0].str = GFL_MessageDataLoadStringBufferNew(sys->msgData, VideoChat_Text_Yes);
-    items[1].str = GFL_MessageDataLoadStringBufferNew(sys->msgData, VideoChat_Text_No);
+    items[0].str = GFL_MessageDataLoadStringBufferNew(sys->messageData, VideoChat_Text_Yes);
+    items[1].str = GFL_MessageDataLoadStringBufferNew(sys->messageData, VideoChat_Text_No);
     items[0].color = 0x39e3;
     items[1].color = 0x39e3;
     items[0].type = 0;
@@ -1025,7 +1025,7 @@ AppTaskMenu *CommXtransceiver_OpenCancelMenu(CommTvtWork *sys, u8 right, u8 bott
     AppTaskMenuItem item = { 0 };
     AppTaskMenu *menu;
 
-    item.str = GFL_MessageDataLoadStringBufferNew(sys->msgData, VideoChat_Text_Cancel);
+    item.str = GFL_MessageDataLoadStringBufferNew(sys->messageData, VideoChat_Text_Cancel);
     item.color = 0x39e3;
     item.type = 0;
     init.heapId = sys->heapId;

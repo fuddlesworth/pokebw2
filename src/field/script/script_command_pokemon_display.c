@@ -183,7 +183,7 @@ BOOL ScriptCommand_PokemonDisplay_CGearControlWarning(VM *vm, FieldScriptEnv *en
     FieldMsgBG *messageBGSystem = Field_GetMessageBGSystem(fieldWork->field);
 
     if (VM_Read16(vm)) {
-        MsgData *msgData =
+        MsgData *messageData =
             GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_C_GEAR_POWER_WARNING, heapId);
         BmpWin *window = BmpWindow_CreateStatic(2, 1, 1, 30, 10, 14, 0x40);
         StrBuf *stringBuffer;
@@ -193,13 +193,13 @@ BOOL ScriptCommand_PokemonDisplay_CGearControlWarning(VM *vm, FieldScriptEnv *en
         BmpWindow_FlushMap(window);
         BmpWindow_DrawFrame(window, 0, 1, 13);
         stringBuffer = GFL_StringBufCreate(180, heapId);
-        GFL_MessageDataLoadStringBuffer(msgData, CGearPowerWarning_Text_WarningPleaseTurnC, stringBuffer);
+        GFL_MessageDataLoadStringBuffer(messageData, CGearPowerWarning_Text_WarningPleaseTurnC, stringBuffer);
         GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 0, 0, stringBuffer,
                                      MessageBGPrinter_GetFont(messageBGSystem));
         BmpWindow_FlushChar(window);
         GFL_BGSystemQueueScriptLoad(2);
         GFL_StringBufFree(stringBuffer);
-        GFL_MessageDataFree(msgData);
+        GFL_MessageDataFree(messageData);
         BmpWindow_Free(window);
     } else {
         GFL_BGSystemFillScriptArea(2, 0, 0, 0, 32, 12, 0x11);

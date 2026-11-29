@@ -64,9 +64,9 @@ struct BattleRecorderBattleVideoSaveWork {
     BrSeq *seq;
     // The slot button chosen. Its slot is one more, since the first slot is for the player's own video
     u32 select;
-    BrBtn *btn[BUTTON_MAX];
+    BrBtn *button[BUTTON_MAX];
     u32 padding24;
-    BrMsgWin *msgWin[MSGWIN_MAX];
+    BrMsgWin *messageWindow[MSGWIN_MAX];
     // For the main and the sub screen
     BrBallEffect *ballEffect[2];
     u16 heapId;
@@ -187,8 +187,8 @@ static BOOL BattleRecorderBattleVideoSave_ProcMain(GameProc *proc, u32 *state, v
         BattleRecorderText_Main(p_work->text);
     }
     for (i = 0; i < MSGWIN_MAX; i++) {
-        if (p_work->msgWin[i] != NULL) {
-            BattleRecorderMessageWindow_Main(p_work->msgWin[i]);
+        if (p_work->messageWindow[i] != NULL) {
+            BattleRecorderMessageWindow_Main(p_work->messageWindow[i]);
         }
     }
     return FALSE;
@@ -375,7 +375,7 @@ static void BattleRecorderBattleVideoSave_SequenceSelect(BrSeq *p_seqwk, u32 *p_
             int i;
 
             for (i = BUTTON_SLOT1; i <= BUTTON_SLOT3; i++) {
-                if (BattleRecorderButton_GetTrg(p_work->btn[i], x, y)) {
+                if (BattleRecorderButton_GetTrg(p_work->button[i], x, y)) {
                     BattleRecorderPoint pos;
 
                     pos.x = x;
@@ -391,7 +391,7 @@ static void BattleRecorderBattleVideoSave_SequenceSelect(BrSeq *p_seqwk, u32 *p_
                     }
                 }
             }
-            if (BattleRecorderButton_GetTrg(p_work->btn[BUTTON_RETURN], x, y)) {
+            if (BattleRecorderButton_GetTrg(p_work->button[BUTTON_RETURN], x, y)) {
                 BattleRecorderPoint pos;
 
                 pos.x = x;
@@ -699,9 +699,9 @@ static void BattleRecorderBattleVideoSave_CreateConfirm(BattleRecorderBattleVide
     for (i = 0; i < MSGWIN_MAX; i++) {
         const BattleRecorderBattleVideoSaveMessageWindowData *data = &sBattleRecorderBattleVideoSaveConfirmWins[i];
 
-        p_work->msgWin[i] =
+        p_work->messageWindow[i] =
             BattleRecorderMessageWindow_Init(4, data->x, data->y, data->w, data->h, 14, p_work->que, p_work->heapId);
-        BattleRecorderMessageWindow_Print(p_work->msgWin[i], msg, data->messageID, font,
+        BattleRecorderMessageWindow_Print(p_work->messageWindow[i], msg, data->messageID, font,
                                           BATTLE_RECORDER_BATTLE_VIDEO_SAVE_PRINT_COLOR);
     }
 }
@@ -711,9 +711,9 @@ static void BattleRecorderBattleVideoSave_DeleteConfirm(BattleRecorderBattleVide
     int i;
 
     for (i = 0; i < MSGWIN_MAX; i++) {
-        if (p_work->msgWin[i] != NULL) {
-            BattleRecorderMessageWindow_Exit(p_work->msgWin[i]);
-            p_work->msgWin[i] = NULL;
+        if (p_work->messageWindow[i] != NULL) {
+            BattleRecorderMessageWindow_Exit(p_work->messageWindow[i]);
+            p_work->messageWindow[i] = NULL;
         }
     }
     GFL_BGSystemLoadScript(4);
@@ -802,13 +802,13 @@ static void BattleRecorderBattleVideoSave_CreateSelect(BattleRecorderBattleVideo
         } else {
             GFL_MessageDataLoadStringBuffer(msg, 9, str);
         }
-        p_work->btn[i] = BattleRecorderButton_Init(&setup, str, 160, CELL_ACTOR_SURFACE_SUB, p_param->unit,
-                                                   p_work->bmpoam, font, &obj, p_work->heapId);
+        p_work->button[i] = BattleRecorderButton_Init(&setup, str, 160, CELL_ACTOR_SURFACE_SUB, p_param->unit,
+                                                      p_work->bmpoam, font, &obj, p_work->heapId);
         setup.y += 40;
     }
     setup.sequence = 1;
-    p_work->btn[BUTTON_RETURN] = BattleRecorderButton_InitEx(&setup, 4, 160, CELL_ACTOR_SURFACE_SUB, p_param->unit,
-                                                             p_work->bmpoam, font, msg, &obj, p_work->heapId);
+    p_work->button[BUTTON_RETURN] = BattleRecorderButton_InitEx(&setup, 4, 160, CELL_ACTOR_SURFACE_SUB, p_param->unit,
+                                                                p_work->bmpoam, font, msg, &obj, p_work->heapId);
 
     // The text asks where to save the video of its player
     profile = getVSPlayerAllocation();
@@ -834,9 +834,9 @@ static void BattleRecorderBattleVideoSave_DeleteSelect(BattleRecorderBattleVideo
         p_work->text = NULL;
     }
     for (i = 0; i < BUTTON_MAX; i++) {
-        if (p_work->btn[i] != NULL) {
-            BattleRecorderButton_Exit(p_work->btn[i]);
-            p_work->btn[i] = NULL;
+        if (p_work->button[i] != NULL) {
+            BattleRecorderButton_Exit(p_work->button[i]);
+            p_work->button[i] = NULL;
         }
     }
     BattleRecorderResource_UnloadOBJ(p_param->res, BATTLE_RECORDER_RESOURCE_OBJ_BROWSE_BUTTON_S);

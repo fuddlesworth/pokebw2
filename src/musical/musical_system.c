@@ -39,46 +39,46 @@ BOOL MusicalSystem_CanJoin(PartyPkm *pkm) {
 
 MusicalPoke *MusicalSystem_InitPokemonFromPkm(PartyPkm *pkm, HeapID heapId) {
     int i;
-    MusicalPoke *poke = GFL_HeapAllocate(heapId, sizeof(MusicalPoke), TRUE, "musical_system.c", 147);
+    MusicalPoke *pokemon = GFL_HeapAllocate(heapId, sizeof(MusicalPoke), TRUE, "musical_system.c", 147);
 
-    poke->owner = MUSICAL_POKEMON_OWNER_NONE;
-    poke->pkm = pkm;
-    poke->points = 0;
+    pokemon->owner = MUSICAL_POKEMON_OWNER_NONE;
+    pokemon->pkm = pkm;
+    pokemon->points = 0;
     for (i = 0; i < 9; i++) {
-        poke->equips[i].itemId = MUSICAL_ITEM_NONE;
-        poke->equips[i].rotation = 0;
-        poke->likedEquips[i] = FALSE;
+        pokemon->equips[i].itemId = MUSICAL_ITEM_NONE;
+        pokemon->equips[i].rotation = 0;
+        pokemon->likedEquips[i] = FALSE;
     }
-    poke->species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    poke->sex = PokemonParty_GetParam(pkm, PKM_PARAM_SEX, NULL);
-    poke->form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
-    poke->rare = PokemonParty_IsRare(pkm);
-    poke->personality = PokemonParty_GetParam(pkm, PKM_PARAM_PID, NULL);
-    return poke;
+    pokemon->species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
+    pokemon->sex = PokemonParty_GetParam(pkm, PKM_PARAM_SEX, NULL);
+    pokemon->form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
+    pokemon->rare = PokemonParty_IsRare(pkm);
+    pokemon->personality = PokemonParty_GetParam(pkm, PKM_PARAM_PID, NULL);
+    return pokemon;
 }
 
 MusicalPoke *MusicalSystem_InitPokemon(u16 species, u8 sex, u8 form, u8 rare, u32 personality, HeapID heapId) {
     int i;
-    MusicalPoke *poke = GFL_HeapAllocate(heapId, sizeof(MusicalPoke), TRUE, "musical_system.c", 171);
+    MusicalPoke *pokemon = GFL_HeapAllocate(heapId, sizeof(MusicalPoke), TRUE, "musical_system.c", 171);
 
-    poke->owner = MUSICAL_POKEMON_OWNER_NONE;
-    poke->pkm = NULL;
-    poke->points = 0;
+    pokemon->owner = MUSICAL_POKEMON_OWNER_NONE;
+    pokemon->pkm = NULL;
+    pokemon->points = 0;
     for (i = 0; i < 9; i++) {
-        poke->equips[i].itemId = MUSICAL_ITEM_NONE;
-        poke->equips[i].rotation = 0;
-        poke->likedEquips[i] = FALSE;
+        pokemon->equips[i].itemId = MUSICAL_ITEM_NONE;
+        pokemon->equips[i].rotation = 0;
+        pokemon->likedEquips[i] = FALSE;
     }
     for (i = 0; i < 4; i++) {
-        poke->kindPoints[i] = 0;
+        pokemon->kindPoints[i] = 0;
     }
-    poke->handPropUse = 0;
-    poke->species = species;
-    poke->sex = sex;
-    poke->form = form;
-    poke->rare = rare;
-    poke->personality = personality;
-    return poke;
+    pokemon->handPropUse = 0;
+    pokemon->species = species;
+    pokemon->sex = sex;
+    pokemon->form = form;
+    pokemon->rare = rare;
+    pokemon->personality = personality;
+    return pokemon;
 }
 
 Ov210Work *MusicalSystem_InitProgramData(HeapID heapId) {

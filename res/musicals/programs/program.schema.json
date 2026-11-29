@@ -39,7 +39,7 @@
                         "items": {
                             "type": "array", "minItems": 2, "maxItems": 2,
                             "prefixItems": [
-                                { "type": "integer", "minimum": 0, "maximum": 509, "description": "The prop, a musical item by number (MusItemData)" },
+                                { "type": "integer", "minimum": 0, "maximum": 509, "description": "The prop, a musical item by number (MusicalItemTable)" },
                                 { "$ref": "#/$defs/u8", "description": "Where the Pokémon wears it, a MusicalPoke equip slot, 0 to 8" }
                             ]
                         }

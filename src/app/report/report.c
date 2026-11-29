@@ -315,7 +315,7 @@ static const ReportWindowSetup sWindowSetups[REPORT_WINDOW_MAX] = {
 };
 
 static void Report_PrintWindows(ReportScreen *work) {
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     StrBuf *stringBuffer;
     StrBuf *fmt;
@@ -332,13 +332,13 @@ static void Report_PrintWindows(ReportScreen *work) {
     }
 
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_REPORT, work->heapId);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_REPORT, work->heapId);
     wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
     stringBuffer = GFL_StringBufCreate(0x100, work->heapId);
     gameData = GSYS_GetGameData(work->gsys);
     save = GameData_GetSaveControl(gameData);
 
-    fmt = GFL_MessageDataLoadStringBufferNew(msgData, REPORT_WINDOW_NAME);
+    fmt = GFL_MessageDataLoadStringBufferNew(messageData, REPORT_WINDOW_NAME);
     copyVarForText(wordSet, 0, GetGameDataPlayerInfo(gameData));
     GFL_WordSetFormatStringBuffer(wordSet, stringBuffer, fmt);
     PrintWindow_Print(&work->windows[REPORT_WINDOW_NAME], work->printQueue, 0, 4, stringBuffer, work->font,
@@ -348,7 +348,7 @@ static void Report_PrintWindows(ReportScreen *work) {
     {
         RTCDate date;
 
-        fmt = GFL_MessageDataLoadStringBufferNew(msgData, REPORT_WINDOW_DATE);
+        fmt = GFL_MessageDataLoadStringBufferNew(messageData, REPORT_WINDOW_DATE);
         RTC_GetDate(&date);
         WordSetNumber(wordSet, 0, date.year, 2, NUMBER_PAD_ZERO, TRUE);
         WordSetNumber(wordSet, 1, date.month, 2, NUMBER_PAD_NONE, TRUE);
@@ -362,7 +362,7 @@ static void Report_PrintWindows(ReportScreen *work) {
     {
         RTCTime time;
 
-        fmt = GFL_MessageDataLoadStringBufferNew(msgData, REPORT_WINDOW_TIME);
+        fmt = GFL_MessageDataLoadStringBufferNew(messageData, REPORT_WINDOW_TIME);
         RTC_GetTime(&time);
         WordSetNumber(wordSet, 0, time.hour, 2, NUMBER_PAD_NONE, TRUE);
         WordSetNumber(wordSet, 1, time.minute, 2, NUMBER_PAD_ZERO, TRUE);
@@ -375,7 +375,7 @@ static void Report_PrintWindows(ReportScreen *work) {
     {
         u16 zoneId;
 
-        fmt = GFL_MessageDataLoadStringBufferNew(msgData, REPORT_WINDOW_LOCATION);
+        fmt = GFL_MessageDataLoadStringBufferNew(messageData, REPORT_WINDOW_LOCATION);
         zoneId = PlayerState_GetZoneID(GSYS_GetPlayerState(work->gsys));
         // The Join Avenue is shown by the name the player gave it
         if (IsZoneJoinAvenue(zoneId) || IsZoneJoinAvenueSubZone(zoneId)) {
@@ -395,7 +395,7 @@ static void Report_PrintWindows(ReportScreen *work) {
         GFL_StringBufFree(fmt);
     }
 
-    fmt = GFL_MessageDataLoadStringBufferNew(msgData, REPORT_WINDOW_BADGES);
+    fmt = GFL_MessageDataLoadStringBufferNew(messageData, REPORT_WINDOW_BADGES);
     WordSetNumber(wordSet, 0, getBadgeCount(getTrainerCardDataBlkAddress(gameData)), 2, NUMBER_PAD_NONE, TRUE);
     GFL_WordSetFormatStringBuffer(wordSet, stringBuffer, fmt);
     PrintWindow_Print(&work->windows[REPORT_WINDOW_BADGES], work->printQueue, 0, 0, stringBuffer, work->font,
@@ -404,7 +404,7 @@ static void Report_PrintWindows(ReportScreen *work) {
 
     // The Pokédex after flag 0x962 is set
     if (EventWork_FlagGet(GameData_GetEventWork(GSYS_GetGameData(work->gsys)), 0x962) == TRUE) {
-        fmt = GFL_MessageDataLoadStringBufferNew(msgData, REPORT_WINDOW_POKEDEX);
+        fmt = GFL_MessageDataLoadStringBufferNew(messageData, REPORT_WINDOW_POKEDEX);
         WordSetNumber(wordSet, 0, countSeenDexPokes(GameData_GetPokedex(gameData), work->heapId), 3, NUMBER_PAD_NONE,
                       TRUE);
         GFL_WordSetFormatStringBuffer(wordSet, stringBuffer, fmt);
@@ -416,7 +416,7 @@ static void Report_PrintWindows(ReportScreen *work) {
     {
         PlayTime *playTime;
 
-        fmt = GFL_MessageDataLoadStringBufferNew(msgData, REPORT_WINDOW_PLAY_TIME);
+        fmt = GFL_MessageDataLoadStringBufferNew(messageData, REPORT_WINDOW_PLAY_TIME);
         playTime = GameData_GetPlayTime(gameData);
         WordSetNumber(wordSet, 0, PlayTime_GetHours(playTime), 3, NUMBER_PAD_NONE, TRUE);
         WordSetNumber(wordSet, 1, PlayTime_GetMinutes(playTime), 2, NUMBER_PAD_ZERO, TRUE);
@@ -430,7 +430,7 @@ static void Report_PrintWindows(ReportScreen *work) {
     if (!SaveControl_IsNewGameOverSave(save) && SaveControl_IsDataAlreadyPresent(save) == TRUE) {
         PlayTime *saveTime = SaveControl_GetPlayTime(save);
 
-        fmt = GFL_MessageDataLoadStringBufferNew(msgData, REPORT_WINDOW_LAST_SAVE);
+        fmt = GFL_MessageDataLoadStringBufferNew(messageData, REPORT_WINDOW_LAST_SAVE);
         WordSetNumber(wordSet, 0, PlayTime_GetLastSavedYear(saveTime), 2, NUMBER_PAD_ZERO, TRUE);
         WordSetNumber(wordSet, 1, PlayTime_GetLastSavedMonth(saveTime), 2, NUMBER_PAD_NONE, TRUE);
         WordSetNumber(wordSet, 2, PlayTime_GetLastSavedDay(saveTime), 2, NUMBER_PAD_NONE, TRUE);
@@ -446,7 +446,7 @@ static void Report_PrintWindows(ReportScreen *work) {
 
     GFL_StringBufFree(stringBuffer);
     GFL_WordSetSystemFree(wordSet);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
 }
 
 static void Report_FreeWindows(ReportScreen *work) {

@@ -68,7 +68,7 @@ typedef struct {
     PrintWindow win[HALL_OF_FAME_PC_BMP_WIN_MAX];
     Font *font;
     Font *smallFont;
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     StrBuf *expandBuf;
     PrintQueue *printQueue;

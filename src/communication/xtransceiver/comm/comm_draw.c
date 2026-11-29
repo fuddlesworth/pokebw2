@@ -136,7 +136,7 @@ static void XtransceiverCommDraw_UpdateSlide(CommTvtWork *sys, CtvtDraw *draw);
 static void XtransceiverCommDraw_RefreshButtons(CommTvtWork *sys, CtvtDraw *draw);
 static void XtransceiverCommDraw_PrintMenu(CommTvtWork *sys, CtvtDraw *draw, BOOL expanded);
 static BOOL XtransceiverCommDraw_CheckDisconnect(CommTvtWork *sys, CtvtDraw *draw);
-static void XtransceiverCommDraw_PrintMessage(CommTvtWork *sys, CtvtDraw *draw, u32 msgId);
+static void XtransceiverCommDraw_PrintMessage(CommTvtWork *sys, CtvtDraw *draw, u32 messageId);
 static void XtransceiverCommDraw_CloseMenus(CommTvtWork *sys, CtvtDraw *draw);
 static void XtransceiverCommDraw_UpdateCancel(CommTvtWork *sys, CtvtDraw *draw);
 
@@ -170,7 +170,7 @@ void XtransceiverCommDraw_Enter(CommTvtWork *sys, CtvtDraw *draw) {
     ArcTool *arc = CommXtransceiver_GetArc(sys);
     CellActorSetup setup;
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     PrintQueue *queue;
     StrBuf *str;
     u8 i;
@@ -261,11 +261,11 @@ void XtransceiverCommDraw_Enter(CommTvtWork *sys, CtvtDraw *draw) {
     draw->messageWindow = NULL;
 
     font = CommXtransceiver_GetFont(sys);
-    msgData = CommXtransceiver_GetMessageData(sys);
+    messageData = CommXtransceiver_GetMessageData(sys);
     queue = CommXtransceiver_GetPrintQueue(sys);
     draw->titleWindow = BmpWindow_CreateDynamic(4, 3, 1, 28, 2, 10, TRUE);
     GFL_BitmapFill(BmpWindow_GetBitmap(draw->titleWindow), 0);
-    str = GFL_MessageDataLoadStringBufferNew(msgData, 11);
+    str = GFL_MessageDataLoadStringBufferNew(messageData, 11);
     PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(draw->titleWindow), 1, 0, str, font, 0x440);
     GFL_StringBufFree(str);
     draw->titleWindowPending = TRUE;
@@ -917,9 +917,9 @@ static void XtransceiverCommDraw_RefreshButtons(CommTvtWork *sys, CtvtDraw *draw
     }
 }
 
-static inline void XtransceiverCommDraw_PrintMenuItem(PrintQueue *queue, CtvtDraw *draw, MsgData *msgData, u32 msgId,
-                                                      int x, int y, Font *font) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
+static inline void XtransceiverCommDraw_PrintMenuItem(PrintQueue *queue, CtvtDraw *draw, MsgData *messageData,
+                                                      u32 messageId, int x, int y, Font *font) {
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
 
     PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(draw->menuWindow), x, y, str, font, 0x440);
     GFL_StringBufFree(str);
@@ -927,7 +927,7 @@ static inline void XtransceiverCommDraw_PrintMenuItem(PrintQueue *queue, CtvtDra
 
 static void XtransceiverCommDraw_PrintMenu(CommTvtWork *sys, CtvtDraw *draw, BOOL expanded) {
     Font *font = CommXtransceiver_GetFont(sys);
-    MsgData *msgData = CommXtransceiver_GetMessageData(sys);
+    MsgData *messageData = CommXtransceiver_GetMessageData(sys);
     PrintQueue *queue = CommXtransceiver_GetPrintQueue(sys);
     BmpWin *oldWindow = draw->menuWindow;
 
@@ -941,21 +941,21 @@ static void XtransceiverCommDraw_PrintMenu(CommTvtWork *sys, CtvtDraw *draw, BOO
         draw->menuWindow = BmpWindow_CreateDynamic(4, 2, 8, 28, 13, 10, TRUE);
         GFL_BitmapFill(BmpWindow_GetBitmap(draw->menuWindow), 15);
         BmpWindow_FlushChar(draw->menuWindow);
-        XtransceiverCommDraw_PrintMenuItem(queue, draw, msgData, 6, 64, 4, font);
-        XtransceiverCommDraw_PrintMenuItem(queue, draw, msgData, 7, 64, 24, font);
-        XtransceiverCommDraw_PrintMenuItem(queue, draw, msgData, 8, 64, 44, font);
-        XtransceiverCommDraw_PrintMenuItem(queue, draw, msgData, 10, 64, 64, font);
-        XtransceiverCommDraw_PrintMenuItem(queue, draw, msgData, 9, 64, 84, font);
+        XtransceiverCommDraw_PrintMenuItem(queue, draw, messageData, 6, 64, 4, font);
+        XtransceiverCommDraw_PrintMenuItem(queue, draw, messageData, 7, 64, 24, font);
+        XtransceiverCommDraw_PrintMenuItem(queue, draw, messageData, 8, 64, 44, font);
+        XtransceiverCommDraw_PrintMenuItem(queue, draw, messageData, 10, 64, 64, font);
+        XtransceiverCommDraw_PrintMenuItem(queue, draw, messageData, 9, 64, 84, font);
     } else {
         draw->menuWindow = BmpWindow_CreateDynamic(4, 2, 16, 28, 6, 10, TRUE);
         GFL_BitmapFill(BmpWindow_GetBitmap(draw->menuWindow), 15);
         BmpWindow_FlushChar(draw->menuWindow);
-        XtransceiverCommDraw_PrintMenuItem(queue, draw, msgData, 0, 8, 0, font);
-        XtransceiverCommDraw_PrintMenuItem(queue, draw, msgData, 1, 8, 16, font);
-        XtransceiverCommDraw_PrintMenuItem(queue, draw, msgData, 2, 8, 32, font);
-        XtransceiverCommDraw_PrintMenuItem(queue, draw, msgData, 3, 80, 0, font);
-        XtransceiverCommDraw_PrintMenuItem(queue, draw, msgData, 4, 80, 16, font);
-        XtransceiverCommDraw_PrintMenuItem(queue, draw, msgData, 5, 80, 32, font);
+        XtransceiverCommDraw_PrintMenuItem(queue, draw, messageData, 0, 8, 0, font);
+        XtransceiverCommDraw_PrintMenuItem(queue, draw, messageData, 1, 8, 16, font);
+        XtransceiverCommDraw_PrintMenuItem(queue, draw, messageData, 2, 8, 32, font);
+        XtransceiverCommDraw_PrintMenuItem(queue, draw, messageData, 3, 80, 0, font);
+        XtransceiverCommDraw_PrintMenuItem(queue, draw, messageData, 4, 80, 16, font);
+        XtransceiverCommDraw_PrintMenuItem(queue, draw, messageData, 5, 80, 32, font);
     }
     draw->menuWindowPending = TRUE;
     if (oldWindow != NULL) {
@@ -980,9 +980,9 @@ static BOOL XtransceiverCommDraw_CheckDisconnect(CommTvtWork *sys, CtvtDraw *dra
     return FALSE;
 }
 
-static void XtransceiverCommDraw_PrintMessage(CommTvtWork *sys, CtvtDraw *draw, u32 msgId) {
+static void XtransceiverCommDraw_PrintMessage(CommTvtWork *sys, CtvtDraw *draw, u32 messageId) {
     Font *font = CommXtransceiver_GetFont(sys);
-    MsgData *msgData = CommXtransceiver_GetMessageData(sys);
+    MsgData *messageData = CommXtransceiver_GetMessageData(sys);
     PrintQueue *queue = CommXtransceiver_GetPrintQueue(sys);
     StrBuf *str;
     u8 y;
@@ -997,7 +997,7 @@ static void XtransceiverCommDraw_PrintMessage(CommTvtWork *sys, CtvtDraw *draw, 
     draw->messageWindow = BmpWindow_CreateDynamic(0, 1, y, 30, 4, 10, TRUE);
     PrintQueue_Clear(queue);
     GFL_BitmapFill(BmpWindow_GetBitmap(draw->messageWindow), 15);
-    str = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
+    str = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
     PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(draw->messageWindow), 0, 0, str, font, 0x440);
     GFL_StringBufFree(str);
     BmpWindow_FlushChar(draw->messageWindow);

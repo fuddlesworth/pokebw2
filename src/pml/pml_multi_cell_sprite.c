@@ -58,7 +58,7 @@ struct MultiCellSpriteSystem {
     ArcTool *arc;
     u32 arcId;
     // Runs the sprites' loads when set, and the V-blank's tasks otherwise
-    TCBManager *tcbMgr;
+    TCBManager *tcbManager;
     // The load of the shadows' palette
     TCB *shadowTcb;
     int count;
@@ -270,8 +270,8 @@ void MultiCellSpriteSystem_CloseArc(MultiCellSpriteSystem *system) {
     }
 }
 
-void MultiCellSpriteSystem_SetTCBManager(MultiCellSpriteSystem *system, TCBManager *tcbMgr) {
-    system->tcbMgr = tcbMgr;
+void MultiCellSpriteSystem_SetTCBManager(MultiCellSpriteSystem *system, TCBManager *tcbManager) {
+    system->tcbManager = tcbManager;
 }
 
 void MultiCellSpriteSystem_SetLoadCallback(MultiCellSpriteSystem *system, MultiCellSpriteLoadCallback callback,
@@ -944,7 +944,7 @@ void MultiCellSprite_BlendPalette(MultiCellSpriteSystem *system, MULTI_CELL_SPRI
                                                  sizeof(MultiCellSpriteLoad), TRUE, "mcss.c", 1891);
 
     load->system = system;
-    load->inTcbManager = system->tcbMgr != NULL;
+    load->inTcbManager = system->tcbManager != NULL;
     load->multiCellSprite = multiCellSprite;
     load->plttProxy = &multiCellSprite->plttProxy;
     load->plttAddr = system->plttBase + multiCellSprite->index * MULTI_CELL_SPRITE_PLTT_SIZE;
@@ -962,8 +962,8 @@ void MultiCellSprite_BlendPalette(MultiCellSpriteSystem *system, MULTI_CELL_SPRI
         multiCellSprite->blendTcb = NULL;
     }
     if (multiCellSprite->fading == FALSE) {
-        if (system->tcbMgr != NULL) {
-            multiCellSprite->blendTcb = GFL_TCBManagerAddTask(system->tcbMgr, MultiCellSprite_PaletteTask, load, 0);
+        if (system->tcbManager != NULL) {
+            multiCellSprite->blendTcb = GFL_TCBManagerAddTask(system->tcbManager, MultiCellSprite_PaletteTask, load, 0);
         } else {
             multiCellSprite->blendTcb = GFL_VBlankTCBAdd(MultiCellSprite_PaletteTask, load, 0);
         }
@@ -981,7 +981,7 @@ void MultiCellSprite_ResetPalette(MultiCellSpriteSystem *system, MULTI_CELL_SPRI
                                                  sizeof(MultiCellSpriteLoad), TRUE, "mcss.c", 1944);
 
     load->system = system;
-    load->inTcbManager = system->tcbMgr != NULL;
+    load->inTcbManager = system->tcbManager != NULL;
     load->multiCellSprite = multiCellSprite;
     load->plttProxy = &multiCellSprite->plttProxy;
     load->plttAddr = system->plttBase + multiCellSprite->index * MULTI_CELL_SPRITE_PLTT_SIZE;
@@ -997,8 +997,8 @@ void MultiCellSprite_ResetPalette(MultiCellSpriteSystem *system, MULTI_CELL_SPRI
         MultiCellSprite_RemovePaletteTask(multiCellSprite->blendTcb);
         multiCellSprite->blendTcb = NULL;
     }
-    if (system->tcbMgr != NULL) {
-        multiCellSprite->blendTcb = GFL_TCBManagerAddTask(system->tcbMgr, MultiCellSprite_PaletteTask, load, 0);
+    if (system->tcbManager != NULL) {
+        multiCellSprite->blendTcb = GFL_TCBManagerAddTask(system->tcbManager, MultiCellSprite_PaletteTask, load, 0);
     } else {
         multiCellSprite->blendTcb = GFL_VBlankTCBAdd(MultiCellSprite_PaletteTask, load, 0);
     }
@@ -1042,7 +1042,7 @@ static void LoadMultiCellSpriteGraphicsData(MultiCellSpriteSystem *system, int i
     NNS_G2dInitImagePaletteProxy(&multiCellSprite->plttProxy);
     multiCellSprite->cellFile = GFL_G2DIOReadNCER(info->arcId, info->cells, FALSE, &multiCellSprite->cellBank, heapId);
     multiCellSprite->animFile =
-        GFL_G2DIOReadNANR(info->arcId, info->cellAnime, TRUE, &multiCellSprite->animBank, heapId);
+        GFL_G2DIOReadNANR(info->arcId, info->cellAnim, TRUE, &multiCellSprite->animBank, heapId);
     multiCellSprite->mcFile = GFL_G2DIOReadNMCR(info->arcId, info->multiCells, FALSE, &multiCellSprite->mcBank, heapId);
     multiCellSprite->mcAnimFile =
         GFL_G2DIOReadNMAR(info->arcId, info->multiCellAnim, FALSE, &multiCellSprite->mcAnimBank, heapId);
@@ -1056,7 +1056,7 @@ static void LoadMultiCellSpriteGraphicsData(MultiCellSpriteSystem *system, int i
     load = GFL_HeapAllocate(HEAPID_TAIL((HeapID)multiCellSprite->heapId), sizeof(MultiCellSpriteLoad), TRUE, "mcss.c",
                             2114);
     load->system = system;
-    load->inTcbManager = system->tcbMgr != NULL;
+    load->inTcbManager = system->tcbManager != NULL;
     load->imageProxy = &multiCellSprite->imageProxy;
     load->plttProxy = &multiCellSprite->plttProxy;
     load->charAddr = system->texBase + index * MULTI_CELL_SPRITE_TEX_SIZE;
@@ -1079,8 +1079,8 @@ static void LoadMultiCellSpriteGraphicsData(MultiCellSpriteSystem *system, int i
     if (multiCellSprite->mosaic != 0) {
         MultiCellSprite_MakeMosaic(multiCellSprite, load);
     }
-    if (system->tcbMgr != NULL) {
-        multiCellSprite->loadTcb = GFL_TCBManagerAddTask(system->tcbMgr, MultiCellSprite_LoadTask, load, 0);
+    if (system->tcbManager != NULL) {
+        multiCellSprite->loadTcb = GFL_TCBManagerAddTask(system->tcbManager, MultiCellSprite_LoadTask, load, 0);
     } else {
         multiCellSprite->loadTcb = GFL_VBlankTCBAdd(MultiCellSprite_LoadTask, load, 0);
     }
@@ -1099,7 +1099,7 @@ static void LoadMultiCellSpriteGraphicsDataArc(MultiCellSpriteSystem *system, in
     multiCellSprite->cellFile =
         GFL_G2DIOReadNCERArc(arc, info->cells, FALSE, &multiCellSprite->cellBank, multiCellSprite->heapId);
     multiCellSprite->animFile =
-        GFL_G2DIOReadNANRArc(arc, info->cellAnime, TRUE, &multiCellSprite->animBank, multiCellSprite->heapId);
+        GFL_G2DIOReadNANRArc(arc, info->cellAnim, TRUE, &multiCellSprite->animBank, multiCellSprite->heapId);
     multiCellSprite->mcFile =
         GFL_G2DIOReadNMCRArc(arc, info->multiCells, FALSE, &multiCellSprite->mcBank, multiCellSprite->heapId);
     multiCellSprite->mcAnimFile =
@@ -1114,7 +1114,7 @@ static void LoadMultiCellSpriteGraphicsDataArc(MultiCellSpriteSystem *system, in
     load = GFL_HeapAllocate(HEAPID_TAIL((HeapID)multiCellSprite->heapId), sizeof(MultiCellSpriteLoad), TRUE, "mcss.c",
                             2221);
     load->system = system;
-    load->inTcbManager = system->tcbMgr != NULL;
+    load->inTcbManager = system->tcbManager != NULL;
     load->imageProxy = &multiCellSprite->imageProxy;
     load->plttProxy = &multiCellSprite->plttProxy;
     load->charAddr = system->texBase + index * MULTI_CELL_SPRITE_TEX_SIZE;
@@ -1137,8 +1137,8 @@ static void LoadMultiCellSpriteGraphicsDataArc(MultiCellSpriteSystem *system, in
     if (multiCellSprite->mosaic != 0) {
         MultiCellSprite_MakeMosaic(multiCellSprite, load);
     }
-    if (system->tcbMgr != NULL) {
-        multiCellSprite->loadTcb = GFL_TCBManagerAddTask(system->tcbMgr, MultiCellSprite_LoadTask, load, 0);
+    if (system->tcbManager != NULL) {
+        multiCellSprite->loadTcb = GFL_TCBManagerAddTask(system->tcbManager, MultiCellSprite_LoadTask, load, 0);
     } else {
         multiCellSprite->loadTcb = GFL_VBlankTCBAdd(MultiCellSprite_LoadTask, load, 0);
     }
@@ -1227,7 +1227,7 @@ static void MultiCellSprite_UpdatePaletteFade(MultiCellSpriteSystem *system, MUL
                                                      sizeof(MultiCellSpriteLoad), TRUE, "mcss.c", 2467);
 
         load->system = system;
-        load->inTcbManager = system->tcbMgr != NULL;
+        load->inTcbManager = system->tcbManager != NULL;
         load->multiCellSprite = multiCellSprite;
         load->plttProxy = &multiCellSprite->plttProxy;
         load->plttAddr = system->plttBase + multiCellSprite->index * MULTI_CELL_SPRITE_PLTT_SIZE;
@@ -1249,8 +1249,8 @@ static void MultiCellSprite_UpdatePaletteFade(MultiCellSpriteSystem *system, MUL
             MultiCellSprite_RemovePaletteTask(multiCellSprite->fadeTcb);
             multiCellSprite->fadeTcb = NULL;
         }
-        if (system->tcbMgr != NULL) {
-            multiCellSprite->fadeTcb = GFL_TCBManagerAddTask(system->tcbMgr, MultiCellSprite_PaletteTask, load, 0);
+        if (system->tcbManager != NULL) {
+            multiCellSprite->fadeTcb = GFL_TCBManagerAddTask(system->tcbManager, MultiCellSprite_PaletteTask, load, 0);
         } else {
             multiCellSprite->fadeTcb = GFL_VBlankTCBAdd(MultiCellSprite_PaletteTask, load, 0);
         }

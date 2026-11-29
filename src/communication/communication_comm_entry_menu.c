@@ -306,11 +306,11 @@ typedef struct {
 struct CommEntryMenu {
     Field *field;
     WordSet *wordSet;
-    MsgData *msgData;
+    MsgData *messageData;
     // The members' names and the title above them
     MoneyWin *membersWindow;
     MoneyWin *titleWindow;
-    FieldMsgWin *msgWin;
+    FieldMsgWin *messageWindow;
     StrBuf *messageBuf;
     StrBuf *memberFmt;
     StrBuf *memberBuf;
@@ -450,7 +450,7 @@ static void CommEntryMenu_ClearMember(CommEntryMenu *menu, CommEntryMember *memb
 static void CommEntryMenu_PrintMember(CommEntryMenu *menu, PlayerInfo *info, u8 row);
 static void CommEntryMenu_ClearRow(CommEntryMenu *menu, int row);
 static void CommEntryMenu_DrawMemberList(CommEntryMenu *menu);
-static void CommEntryMenu_PrintMessage(CommEntryMenu *menu, int msgId);
+static void CommEntryMenu_PrintMessage(CommEntryMenu *menu, int messageId);
 static void CommEntryMenu_SaveStates(CommEntryMenu *menu);
 static BOOL CommEntryMenu_StatesUnchanged(CommEntryMenu *menu);
 static void CommEntryMenu_ClearAnswer(CommEntryMenu *menu, u8 netId);
@@ -520,15 +520,16 @@ CommEntryMenu *CommEntryMenu_Create(const PlayerInfo *info, Field *field, u32 mi
     CommEntryMenu *menu = GFL_HeapAllocate(heapId, sizeof(CommEntryMenu), TRUE, "comm_entry_menu.c", 377);
 
     menu->wordSet = GFL_WordSetSystemCreateDefault(heapId);
-    menu->msgData = MessageBGPrinter_CreateMessageData(messageBGSystem, TEXT_BANK_COMMUNICATION_ENTRY_MENU);
-    menu->msgWin = MessageBGPrinter_CreateBottomSystemWindow(messageBGSystem, menu->msgData);
+    menu->messageData = MessageBGPrinter_CreateMessageData(messageBGSystem, TEXT_BANK_COMMUNICATION_ENTRY_MENU);
+    menu->messageWindow = MessageBGPrinter_CreateBottomSystemWindow(messageBGSystem, menu->messageData);
     menu->messageBuf = GFL_StringBufCreate(100, heapId);
-    menu->memberFmt = GFL_MessageDataLoadStringBufferNew(menu->msgData, CommunicationEntryMenu_Text_Id);
+    menu->memberFmt = GFL_MessageDataLoadStringBufferNew(menu->messageData, CommunicationEntryMenu_Text_Id);
     menu->memberBuf = GFL_StringBufCreate(64, heapId);
     if (mode == COMM_ENTRY_MENU_MUSICAL) {
-        menu->countFmt = GFL_MessageDataLoadStringBufferNew(menu->msgData, CommunicationEntryMenu_Text_UpMoreAllowed);
+        menu->countFmt =
+            GFL_MessageDataLoadStringBufferNew(menu->messageData, CommunicationEntryMenu_Text_UpMoreAllowed);
     } else {
-        menu->countFmt = GFL_MessageDataLoadStringBufferNew(menu->msgData, CommunicationEntryMenu_Text_MoreNeeded);
+        menu->countFmt = GFL_MessageDataLoadStringBufferNew(menu->messageData, CommunicationEntryMenu_Text_MoreNeeded);
     }
     menu->countBuf = GFL_StringBufCreate(32, heapId);
     menu->minCount = minCount;
@@ -565,8 +566,8 @@ u32 CommEntryMenu_Free(CommEntryMenu *menu) {
     GFL_StringBufFree(menu->memberBuf);
     GFL_StringBufFree(menu->memberFmt);
     GFL_StringBufFree(menu->messageBuf);
-    MessageBGPrinter_DeleteSystemWindow(menu->msgWin);
-    MessageBGPrinter_DeleteMessageData(menu->msgData);
+    MessageBGPrinter_DeleteSystemWindow(menu->messageWindow);
+    MessageBGPrinter_DeleteMessageData(menu->messageData);
     GFL_WordSetSystemFree(menu->wordSet);
     if (GFL_NetIsInitialized() == TRUE) {
         CommEntryMenu_RemoveCommands();
@@ -793,7 +794,7 @@ static BOOL CommEntryMenu_UpdateLeader(CommEntryMenu *menu) {
         menu->seq = COMM_ENTRY_LEADER_SEQUENCE_WAIT_ERROR;
         break;
     case COMM_ENTRY_LEADER_SEQUENCE_WAIT_ERROR:
-        if (MessageBGPrinter_SystemWindowMain(menu->msgWin) == TRUE) {
+        if (MessageBGPrinter_SystemWindowMain(menu->messageWindow) == TRUE) {
             menu->seq = COMM_ENTRY_LEADER_SEQUENCE_WAIT_DISCONNECT;
         }
         break;
@@ -808,7 +809,7 @@ static BOOL CommEntryMenu_UpdateLeader(CommEntryMenu *menu) {
         menu->seq = COMM_ENTRY_LEADER_SEQUENCE_WAIT_NO_MEMBERS;
         break;
     case COMM_ENTRY_LEADER_SEQUENCE_WAIT_NO_MEMBERS:
-        if (MessageBGPrinter_SystemWindowMain(menu->msgWin) == TRUE) {
+        if (MessageBGPrinter_SystemWindowMain(menu->messageWindow) == TRUE) {
             menu->result = COMM_ENTRY_MENU_CANCELLED;
             menu->seq = COMM_ENTRY_LEADER_SEQUENCE_END;
         }
@@ -832,7 +833,7 @@ static BOOL CommEntryMenu_UpdateSelectLeader(CommEntryMenu *menu) {
         menu->seq++;
         break;
     case COMM_ENTRY_SELECT_SEQUENCE_WAIT_CHOOSE:
-        if (MessageBGPrinter_SystemWindowMain(menu->msgWin) == TRUE) {
+        if (MessageBGPrinter_SystemWindowMain(menu->messageWindow) == TRUE) {
             menu->seq++;
         }
         break;
@@ -869,7 +870,7 @@ static BOOL CommEntryMenu_UpdateSelectLeader(CommEntryMenu *menu) {
         }
         break;
     case COMM_ENTRY_SELECT_SEQUENCE_WAIT_REPLIED:
-        if (MessageBGPrinter_SystemWindowMain(menu->msgWin) == TRUE) {
+        if (MessageBGPrinter_SystemWindowMain(menu->messageWindow) == TRUE) {
             CommEntryMenu_PrintMessage(menu, CommunicationEntryMenu_Text_PleaseWaitBButton_2);
             CommEntryMenu_CreateWindows(menu);
             menu->seq++;
@@ -904,7 +905,8 @@ static BOOL CommEntryMenu_UpdateSelectLeader(CommEntryMenu *menu) {
         NetHandle_SendTimingPair(NetHandle_GetOwn(), COMM_ENTRY_SYNC_START, COMM_ENTRY_SYNC_CLASS);
         break;
     case COMM_ENTRY_SELECT_SEQUENCE_WAIT_SYNC:
-        if (menu->mode == COMM_ENTRY_MENU_MULTI_BATTLE && MessageBGPrinter_SystemWindowMain(menu->msgWin) != TRUE) {
+        if (menu->mode == COMM_ENTRY_MENU_MULTI_BATTLE &&
+            MessageBGPrinter_SystemWindowMain(menu->messageWindow) != TRUE) {
             break;
         }
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), COMM_ENTRY_SYNC_START, COMM_ENTRY_SYNC_CLASS) == TRUE) {
@@ -919,7 +921,7 @@ static BOOL CommEntryMenu_UpdateSelectLeader(CommEntryMenu *menu) {
         menu->seq = COMM_ENTRY_SELECT_SEQUENCE_WAIT_ERROR;
         break;
     case COMM_ENTRY_SELECT_SEQUENCE_WAIT_ERROR:
-        if (MessageBGPrinter_SystemWindowMain(menu->msgWin) == TRUE) {
+        if (MessageBGPrinter_SystemWindowMain(menu->messageWindow) == TRUE) {
             menu->seq = COMM_ENTRY_SELECT_SEQUENCE_CANCEL;
         }
         break;
@@ -934,7 +936,7 @@ static BOOL CommEntryMenu_UpdateSelectLeader(CommEntryMenu *menu) {
         menu->seq = COMM_ENTRY_SELECT_SEQUENCE_WAIT_NET_EXIT;
         break;
     case COMM_ENTRY_SELECT_SEQUENCE_WAIT_NET_EXIT:
-        if (GFL_NetIsEnded() == TRUE && MessageBGPrinter_SystemWindowMain(menu->msgWin) == TRUE) {
+        if (GFL_NetIsEnded() == TRUE && MessageBGPrinter_SystemWindowMain(menu->messageWindow) == TRUE) {
             menu->seq = COMM_ENTRY_SELECT_SEQUENCE_NET_INIT;
         }
         break;
@@ -1011,7 +1013,8 @@ static BOOL CommEntryMenu_UpdateJoin(CommEntryMenu *menu) {
         NetHandle_SendTimingPair(NetHandle_GetOwn(), COMM_ENTRY_SYNC_START, COMM_ENTRY_SYNC_CLASS);
         break;
     case COMM_ENTRY_JOIN_SEQUENCE_WAIT_SYNC:
-        if (menu->mode == COMM_ENTRY_MENU_MULTI_BATTLE && MessageBGPrinter_SystemWindowMain(menu->msgWin) != TRUE) {
+        if (menu->mode == COMM_ENTRY_MENU_MULTI_BATTLE &&
+            MessageBGPrinter_SystemWindowMain(menu->messageWindow) != TRUE) {
             break;
         }
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), COMM_ENTRY_SYNC_START, COMM_ENTRY_SYNC_CLASS) == TRUE) {
@@ -1026,7 +1029,7 @@ static BOOL CommEntryMenu_UpdateJoin(CommEntryMenu *menu) {
         menu->seq = COMM_ENTRY_JOIN_SEQUENCE_WAIT_ERROR;
         break;
     case COMM_ENTRY_JOIN_SEQUENCE_WAIT_ERROR:
-        if (MessageBGPrinter_SystemWindowMain(menu->msgWin) == TRUE) {
+        if (MessageBGPrinter_SystemWindowMain(menu->messageWindow) == TRUE) {
             menu->result = COMM_ENTRY_MENU_CANCELLED;
             menu->seq = COMM_ENTRY_JOIN_SEQUENCE_END;
         }
@@ -1040,7 +1043,7 @@ static BOOL CommEntryMenu_UpdateJoin(CommEntryMenu *menu) {
         menu->seq = COMM_ENTRY_JOIN_SEQUENCE_WAIT_REFUSED;
         break;
     case COMM_ENTRY_JOIN_SEQUENCE_WAIT_REFUSED:
-        if (GFL_NetIsEnded() == TRUE && MessageBGPrinter_SystemWindowMain(menu->msgWin) == TRUE) {
+        if (GFL_NetIsEnded() == TRUE && MessageBGPrinter_SystemWindowMain(menu->messageWindow) == TRUE) {
             menu->result = COMM_ENTRY_MENU_REFUSED;
             menu->seq = COMM_ENTRY_JOIN_SEQUENCE_END;
         }
@@ -1129,7 +1132,8 @@ static BOOL CommEntryMenu_UpdateAskToJoin(CommEntryMenu *menu) {
         NetHandle_SendTimingPair(NetHandle_GetOwn(), COMM_ENTRY_SYNC_START, COMM_ENTRY_SYNC_CLASS);
         break;
     case COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_WAIT_SYNC:
-        if (menu->mode == COMM_ENTRY_MENU_MULTI_BATTLE && MessageBGPrinter_SystemWindowMain(menu->msgWin) != TRUE) {
+        if (menu->mode == COMM_ENTRY_MENU_MULTI_BATTLE &&
+            MessageBGPrinter_SystemWindowMain(menu->messageWindow) != TRUE) {
             break;
         }
         if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), COMM_ENTRY_SYNC_START, COMM_ENTRY_SYNC_CLASS) == TRUE) {
@@ -1144,7 +1148,7 @@ static BOOL CommEntryMenu_UpdateAskToJoin(CommEntryMenu *menu) {
         menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_WAIT_ERROR;
         break;
     case COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_WAIT_ERROR:
-        if (MessageBGPrinter_SystemWindowMain(menu->msgWin) == TRUE) {
+        if (MessageBGPrinter_SystemWindowMain(menu->messageWindow) == TRUE) {
             menu->result = COMM_ENTRY_MENU_CANCELLED;
             menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_END;
         }
@@ -1156,7 +1160,7 @@ static BOOL CommEntryMenu_UpdateAskToJoin(CommEntryMenu *menu) {
         menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_WAIT_REFUSED;
         break;
     case COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_WAIT_REFUSED:
-        if (GFL_NetIsEnded() == TRUE && MessageBGPrinter_SystemWindowMain(menu->msgWin) == TRUE) {
+        if (GFL_NetIsEnded() == TRUE && MessageBGPrinter_SystemWindowMain(menu->messageWindow) == TRUE) {
             menu->result = COMM_ENTRY_MENU_REFUSED;
             menu->seq = COMM_ENTRY_ASK_TO_JOIN_SEQUENCE_END;
         }
@@ -1309,7 +1313,7 @@ static void CommEntryMenu_UpdateAsk(CommEntryMenu *menu) {
     CommEntryYesNumber *yesNumber = &menu->yesNumber;
     u8 i;
 
-    if (menu->asking != FALSE && MessageBGPrinter_SystemWindowMain(menu->msgWin) != FALSE) {
+    if (menu->asking != FALSE && MessageBGPrinter_SystemWindowMain(menu->messageWindow) != FALSE) {
         switch (yesNumber->seq) {
         case COMM_ENTRY_ASK_SEQUENCE_PRINT:
             copyVarForText(menu->wordSet, 0, &asked->info);
@@ -1368,7 +1372,7 @@ static u32 CommEntryMenu_AskGroupOk(CommEntryMenu *menu) {
     CommEntryYesNumber *yesNumber = &menu->yesNumber;
     u32 answer;
 
-    if (MessageBGPrinter_SystemWindowMain(menu->msgWin) == FALSE) {
+    if (MessageBGPrinter_SystemWindowMain(menu->messageWindow) == FALSE) {
         return COMM_ENTRY_ASK_PENDING;
     }
     switch (yesNumber->seq) {
@@ -1406,7 +1410,7 @@ static u32 CommEntryMenu_AskCancel(CommEntryMenu *menu) {
     CommEntryYesNumber *yesNumber = &menu->yesNumber;
     u32 answer;
 
-    if (MessageBGPrinter_SystemWindowMain(menu->msgWin) == FALSE) {
+    if (MessageBGPrinter_SystemWindowMain(menu->messageWindow) == FALSE) {
         return COMM_ENTRY_ASK_PENDING;
     }
     switch (yesNumber->seq) {
@@ -1525,7 +1529,7 @@ static u32 CommEntryMenu_GetAcceptedMask(CommEntryMenu *menu) {
 
 // Whether the leader is asked about nothing and the message has been printed
 static BOOL CommEntryMenu_IsIdle(CommEntryMenu *menu) {
-    if (menu->asking == FALSE && MessageBGPrinter_SystemWindowMain(menu->msgWin) == TRUE) {
+    if (menu->asking == FALSE && MessageBGPrinter_SystemWindowMain(menu->messageWindow) == TRUE) {
         return TRUE;
     }
     return FALSE;
@@ -1538,8 +1542,8 @@ static void CommEntryMenu_CreateWindows(CommEntryMenu *menu) {
     if (menu->kind != COMM_ENTRY_MENU_LEADER) {
         bottom = 14;
     }
-    menu->membersWindow = FieldMessageBG_CreateMoneyWindow(messageBGSystem, menu->msgData, 2, 6, 18, bottom - 6);
-    menu->titleWindow = FieldMessageBG_CreateMoneyWindow(messageBGSystem, menu->msgData, 2, 1, 28, 2);
+    menu->membersWindow = FieldMessageBG_CreateMoneyWindow(messageBGSystem, menu->messageData, 2, 6, 18, bottom - 6);
+    menu->titleWindow = FieldMessageBG_CreateMoneyWindow(messageBGSystem, menu->messageData, 2, 1, 28, 2);
     MessageBGPrinter_MessageWindowPrintMessage(menu->titleWindow, 0, 0, sCommEntryMessages[menu->mode].title);
 }
 
@@ -1616,17 +1620,17 @@ static void CommEntryMenu_DrawMemberList(CommEntryMenu *menu) {
     }
 }
 
-static void CommEntryMenu_PrintMessage(CommEntryMenu *menu, int msgId) {
-    if (msgId != CommunicationEntryMenu_Text_AwaitingParticipatingMembersB ||
+static void CommEntryMenu_PrintMessage(CommEntryMenu *menu, int messageId) {
+    if (messageId != CommunicationEntryMenu_Text_AwaitingParticipatingMembersB ||
         menu->lastMessage != CommunicationEntryMenu_Text_AwaitingParticipatingMembersB) {
         StrBuf *str;
 
-        menu->lastMessage = msgId;
-        str = GFL_MessageDataLoadStringBufferNew(menu->msgData, msgId);
+        menu->lastMessage = messageId;
+        str = GFL_MessageDataLoadStringBufferNew(menu->messageData, messageId);
         GFL_WordSetFormatStringBuffer(menu->wordSet, menu->messageBuf, str);
         GFL_StringBufFree(str);
-        MessageBGPrinter_ClearSystemWindow(menu->msgWin);
-        MessageBGPrinter_SystemWindowPrintString(menu->msgWin, 0, 0, menu->messageBuf);
+        MessageBGPrinter_ClearSystemWindow(menu->messageWindow);
+        MessageBGPrinter_SystemWindowPrintString(menu->messageWindow, 0, 0, menu->messageBuf);
     }
 }
 
@@ -1806,7 +1810,7 @@ static u32 CommEntryMenu_UpdateLeaderList(CommEntryMenu *menu) {
         break;
     }
     case COMM_ENTRY_LIST_SEQUENCE_WAIT_PROBLEM:
-        if (MessageBGPrinter_SystemWindowMain(menu->msgWin) != TRUE) {
+        if (MessageBGPrinter_SystemWindowMain(menu->messageWindow) != TRUE) {
             break;
         }
         list->result = COMM_ENTRY_LEADER_LIST_LEFT;
@@ -1908,8 +1912,8 @@ static void CommEntryMenu_BuildLeaderOptions(CommEntryMenu *menu) {
     leaderFmt = GFL_StringBufCreate(64, menu->heapId);
     line = GFL_StringBufCreate(64, menu->heapId);
     empty = GFL_StringBufCreate(4, menu->heapId);
-    GFL_MessageDataLoadStringBuffer(menu->msgData, CommunicationEntryMenu_Text_Empty_5, emptyFmt);
-    GFL_MessageDataLoadStringBuffer(menu->msgData, CommunicationEntryMenu_Text_Id_2, leaderFmt);
+    GFL_MessageDataLoadStringBuffer(menu->messageData, CommunicationEntryMenu_Text_Empty_5, emptyFmt);
+    GFL_MessageDataLoadStringBuffer(menu->messageData, CommunicationEntryMenu_Text_Id_2, leaderFmt);
     for (i = 0; i < COMM_ENTRY_LEADER_MAX; i++) {
         WordSetNumber(menu->wordSet, 0, i + 1, 2, 2, TRUE);
         if (menu->list.leaders[i].valid == TRUE) {

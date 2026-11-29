@@ -463,7 +463,7 @@ BOOL TrainerCard_Exit(GameProc *proc, u32 *state, void *param, void *data) {
     TrainerCardObj_Exit(&work->obj);
     GFL_HeapFree(work->charResource);
     GFL_HeapFree(work->scriptResource);
-    GFL_HeapFree(work->palRes);
+    GFL_HeapFree(work->paletteResource);
     TrainerCardBmp_Exit(work);
     TrainerCard_ReleaseBG();
     GFL_TCBRemove(work->vblankTask);
@@ -478,25 +478,25 @@ static void TrainerCard_LoadMessages(TrainerCardWork *work) {
     int i;
 
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TRAINER_CARD, work->heapId);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TRAINER_CARD, work->heapId);
     work->numberBuf = GFL_StringBufCreate(4, work->heapId);
     work->nameBuf = GFL_StringBufCreate(32, work->heapId);
     work->tmpBuf = GFL_StringBufCreate(33, work->heapId);
     work->colonBuf = GFL_StringBufCreate(32, work->heapId);
     work->noClearBuf = GFL_StringBufCreate(64, work->heapId);
-    GFL_MessageDataLoadStringBuffer(work->msgData, 27, work->colonBuf);
-    GFL_MessageDataLoadStringBuffer(work->msgData, 28, work->noClearBuf);
+    GFL_MessageDataLoadStringBuffer(work->messageData, 27, work->colonBuf);
+    GFL_MessageDataLoadStringBuffer(work->messageData, 28, work->noClearBuf);
     for (i = 0; i < 3; i++) {
-        work->headerText[i] = GFL_MessageDataLoadStringBufferNew(work->msgData, i + 30);
+        work->headerText[i] = GFL_MessageDataLoadStringBufferNew(work->messageData, i + 30);
     }
     for (i = 0; i < 2; i++) {
-        work->footerText[i] = GFL_MessageDataLoadStringBufferNew(work->msgData, i + 33);
+        work->footerText[i] = GFL_MessageDataLoadStringBufferNew(work->messageData, i + 33);
     }
     for (i = 0; i < 27; i++) {
-        work->labels[i] = GFL_MessageDataLoadStringBufferNew(work->msgData, i);
+        work->labels[i] = GFL_MessageDataLoadStringBufferNew(work->messageData, i);
     }
     for (i = 0; i < 5; i++) {
-        work->formats[i] = GFL_MessageDataLoadStringBufferNew(work->msgData, i + 60);
+        work->formats[i] = GFL_MessageDataLoadStringBufferNew(work->messageData, i + 60);
     }
     work->wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
 }
@@ -521,7 +521,7 @@ static void TrainerCard_FreeMessages(TrainerCardWork *work) {
     GFL_StringBufFree(work->tmpBuf);
     GFL_StringBufFree(work->nameBuf);
     GFL_StringBufFree(work->numberBuf);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_FontFree(work->font);
 }
 
@@ -538,7 +538,7 @@ static void TrainerCard_LoadCardPalette(TrainerCardWork *work, int stars, u32 ha
     }
     file = sTrainerCardPalettes[stars][color];
     GFL_BGSystemLoadNCLRDefault(ARCID_TRAINER_CARD_GRA, file, 4, 0, 0x200, work->heapId);
-    work->palRes = GFL_G2DIOReadNCLR(ARCID_TRAINER_CARD_GRA, file, &work->paletteData, work->heapId);
+    work->paletteResource = GFL_G2DIOReadNCLR(ARCID_TRAINER_CARD_GRA, file, &work->paletteData, work->heapId);
 }
 
 static void TrainerCard_LoadUnionPalette(TrainerCardWork *work, u32 view) {
@@ -1947,7 +1947,7 @@ static void TrainerCard_SetActorVisible(TrainerCardWork *work, int actor, BOOL v
 // Shows the actors of the front (0), of the back (1) or of neither while the card moves (2)
 static void TrainerCard_SetSideActors(TrainerCardWork *work, int mode, BOOL canEdit) {
     int i;
-    BOOL anime = FALSE;
+    BOOL anim = FALSE;
 
     if (mode == TRAINER_CARD_SIDE_FRONT) {
         for (i = 0; i < 5; i++) {
@@ -1956,19 +1956,19 @@ static void TrainerCard_SetSideActors(TrainerCardWork *work, int mode, BOOL canE
         if (work->rankFlags & TRAINER_CARD_RANK_FLAG_VISIBLE) {
             TrainerCard_SetActorVisible(work, TRAINER_CARD_ACTOR_RANK, TRUE);
         }
-        anime = TRUE;
+        anim = TRUE;
     } else if (mode == TRAINER_CARD_SIDE_BACK) {
         for (i = 0; i < 6; i++) {
             TrainerCard_SetActorVisible(work, TRAINER_CARD_ACTOR_SIDE + i, sTrainerCardSideActors[canEdit][mode][i]);
         }
         TrainerCard_SetScrollArrows(work, TRAINER_CARD_SCROLL_ARROWS_IDLE);
-        anime = TRUE;
+        anim = TRUE;
     } else {
         for (i = 0; i < 6; i++) {
             TrainerCard_SetActorVisible(work, TRAINER_CARD_ACTOR_SIDE + i, sTrainerCardSideActors[canEdit][mode][i]);
         }
     }
-    TrainerCard_SetRankAnim(work, anime);
+    TrainerCard_SetRankAnim(work, anim);
 }
 
 // The rank that the medals earned, which a card of the other versions shows one higher at the top
@@ -2048,7 +2048,7 @@ static void TrainerCard_SetRankAnim(TrainerCardWork *work, int on) {
 // scroll further is greyed out
 static void TrainerCard_SetScrollArrows(TrainerCardWork *work, int mode) {
     int end = TRAINER_CARD_SCROLL_LIMIT_NONE;
-    int anime;
+    int anim;
 
     if (work->scroll <= -(work->rowCount - 4) * TRAINER_CARD_ROW_HEIGHT) {
         end = TRAINER_CARD_SCROLL_LIMIT_BOTTOM;
@@ -2056,35 +2056,35 @@ static void TrainerCard_SetScrollArrows(TrainerCardWork *work, int mode) {
         end = TRAINER_CARD_SCROLL_LIMIT_TOP;
     }
     if (mode == TRAINER_CARD_SCROLL_ARROWS_UP_HELD) {
-        anime = 2;
+        anim = 2;
         if (end != TRAINER_CARD_SCROLL_LIMIT_TOP) {
-            anime = 1;
+            anim = 1;
         }
         TrainerCardObj_SetAnimPalette(&work->obj, TRAINER_CARD_ACTOR_SCROLL_UP,
-                                      sTrainerCardArrowAnimes[0][anime].sequence, TRUE,
-                                      sTrainerCardArrowAnimes[0][anime].palette);
+                                      sTrainerCardArrowAnimes[0][anim].sequence, TRUE,
+                                      sTrainerCardArrowAnimes[0][anim].palette);
     } else if (mode == TRAINER_CARD_SCROLL_ARROWS_DOWN_HELD) {
-        anime = 2;
+        anim = 2;
         if (end != TRAINER_CARD_SCROLL_LIMIT_BOTTOM) {
-            anime = 1;
+            anim = 1;
         }
         TrainerCardObj_SetAnimPalette(&work->obj, TRAINER_CARD_ACTOR_SCROLL_DOWN,
-                                      sTrainerCardArrowAnimes[1][anime].sequence, TRUE,
-                                      sTrainerCardArrowAnimes[1][anime].palette);
+                                      sTrainerCardArrowAnimes[1][anim].sequence, TRUE,
+                                      sTrainerCardArrowAnimes[1][anim].palette);
     } else if (mode == TRAINER_CARD_SCROLL_ARROWS_RELEASED || mode == TRAINER_CARD_SCROLL_ARROWS_IDLE) {
-        anime = 2;
+        anim = 2;
         if (end != TRAINER_CARD_SCROLL_LIMIT_TOP) {
-            anime = 0;
+            anim = 0;
         }
         TrainerCardObj_SetAnimPalette(&work->obj, TRAINER_CARD_ACTOR_SCROLL_UP,
-                                      sTrainerCardArrowAnimes[0][anime].sequence, TRUE,
-                                      sTrainerCardArrowAnimes[0][anime].palette);
-        anime = 2;
+                                      sTrainerCardArrowAnimes[0][anim].sequence, TRUE,
+                                      sTrainerCardArrowAnimes[0][anim].palette);
+        anim = 2;
         if (end != TRAINER_CARD_SCROLL_LIMIT_BOTTOM) {
-            anime = 0;
+            anim = 0;
         }
         TrainerCardObj_SetAnimPalette(&work->obj, TRAINER_CARD_ACTOR_SCROLL_DOWN,
-                                      sTrainerCardArrowAnimes[1][anime].sequence, TRUE,
-                                      sTrainerCardArrowAnimes[1][anime].palette);
+                                      sTrainerCardArrowAnimes[1][anim].sequence, TRUE,
+                                      sTrainerCardArrowAnimes[1][anim].palette);
     }
 }

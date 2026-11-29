@@ -214,14 +214,14 @@ void FieldActorSystem_AttachField(MMSys *system, HeapID heapId, GameData *gameDa
     system->field = field;
     system->tcbManagerHeap =
         GFL_HeapAllocate(heapId, GFL_TCBManagerCalculationAllocSize(system->actorCapacity), FALSE, "fldmmdl.c", 274);
-    system->tcbMgr = GFL_TCBManagerCreate(system->actorCapacity, system->tcbManagerHeap);
+    system->tcbManager = GFL_TCBManagerCreate(system->actorCapacity, system->tcbManagerHeap);
     system->dataArc = GFL_ArcSystemCreateFileHandle(0x30, heapId);
     system->noGridMapper = noGridMapper;
     FieldActorSystem_SetFlag(system, 0x10);
 }
 
 static void FieldActorSystem_FreeFieldResources(MMSys *system) {
-    GFL_TCBManagerDelete(system->tcbMgr);
+    GFL_TCBManagerDelete(system->tcbManager);
     GFL_HeapFree(system->tcbManagerHeap);
     GFL_ArcToolFree(system->dataArc);
     ClearMMSystemFlag(system, 0x10);
@@ -234,7 +234,7 @@ void FieldActorSystem_DetachField(MMSys *system) {
 }
 
 void FieldActorSystem_Update(MMSys *system) {
-    GFL_TCBManagerUpdate(system->tcbMgr);
+    GFL_TCBManagerUpdate(system->tcbManager);
     FieldActorSystem_UpdateResourceLoader(system);
 }
 
@@ -374,7 +374,7 @@ static void LoadZoneNPCParamsToActor(FieldActor *actor, const ZoneNPC *npc) {
     SetActorMoveCode(actor, npc->moveCode);
     SetActorEvType(actor, npc->evType);
     SetActorSpawnFlag(actor, npc->spawnFlag);
-    SetActorSCRID(actor, npc->scrId);
+    SetActorSCRID(actor, npc->scriptId);
     actor->defaultDirection = npc->direction;
     actor->motionDirection = npc->direction;
     SetActorUserParam(actor, npc->userParam0, 0);
@@ -649,7 +649,7 @@ static void FieldActorSystem_DecrementActorCount(MMSys *system) {
 }
 
 TCBManager *GetMMSystemTCBManager(MMSys *system) {
-    return system->tcbMgr;
+    return system->tcbManager;
 }
 
 ArcTool *GetMMSystemDataArcHandle(MMSys *system) {
@@ -776,11 +776,11 @@ u16 GetActorSpawnFlag(FieldActor *actor) {
 }
 
 void SetActorSCRID(FieldActor *actor, u16 scriptId) {
-    actor->scrId = scriptId;
+    actor->scriptId = scriptId;
 }
 
 u16 FieldActor_GetSCRID(FieldActor *actor) {
-    return actor->scrId;
+    return actor->scriptId;
 }
 
 static BOOL GetActorSCRIDIsMinusOne(FieldActor *actor) {
@@ -1903,7 +1903,7 @@ static const FieldActorSceneNodeVTable *FieldActor_GetMainVTableAddr(u8 sceneNod
 }
 
 static BOOL IsNPCSCRID0xFFFF(const ZoneNPC *npc) {
-    if (npc->scrId == 0xffff) {
+    if (npc->scriptId == 0xffff) {
         return TRUE;
     }
     return FALSE;

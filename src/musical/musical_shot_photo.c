@@ -313,7 +313,7 @@ static fx32 MusicalShotPhoto_GetPokemonX(MusShotPhoto *photo, u8 pos, u16 specie
 static void MusicalShotPhoto_InitText(MusShotPhoto *photo) {
     StrBuf *str;
     WordSet *wordSet;
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *format;
     StrBuf *title;
 
@@ -327,8 +327,8 @@ static void MusicalShotPhoto_InitText(MusShotPhoto *photo) {
 
     str = GFL_StringBufCreate(128, photo->heapId);
     wordSet = GFL_WordSetSystemCreateDefault(photo->heapId);
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_PHOTO, photo->heapId);
-    format = GFL_MessageDataLoadStringBufferNew(msgData, MusicalPhoto_Text_Empty);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_PHOTO, photo->heapId);
+    format = GFL_MessageDataLoadStringBufferNew(messageData, MusicalPhoto_Text_Empty);
     WordSetNumber(wordSet, 0, photo->shot->year, 2, 2, TRUE);
     WordSetNumber(wordSet, 1, photo->shot->month, 2, 2, TRUE);
     WordSetNumber(wordSet, 2, photo->shot->day, 2, 2, TRUE);
@@ -338,7 +338,7 @@ static void MusicalShotPhoto_InitText(MusShotPhoto *photo) {
     GFL_StringBufFree(str);
     GFL_StringBufFree(format);
     GFL_WordSetSystemFree(wordSet);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
 
     title = GFL_StringBufCreate(0x25, photo->heapId);
     GFL_StringBufLoadString(title, photo->shot->title);

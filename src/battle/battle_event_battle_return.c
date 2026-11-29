@@ -161,7 +161,7 @@ static BOOL EventBattleReturn_Main(GameProc *proc, u32 *state, void *param, void
     PokeDexSave *pokedex;
     BoxSaveAccessor *boxes;
     s32 money;
-    MsgData *msgData;
+    MsgData *messageData;
     PlayerState *playerState;
     u32 metKind;
     BOOL nationalDex;
@@ -214,13 +214,13 @@ static BOOL EventBattleReturn_Main(GameProc *proc, u32 *state, void *param, void
                 slot = 0;
                 BoxSaveAccessor_GetNextFreeBoxSlot(boxes, &box, &slot);
                 work->box = box;
-                msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_DETAIL,
-                                                    HEAPID_BATTLE_RETURN);
+                messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_DETAIL,
+                                                        HEAPID_BATTLE_RETURN);
                 work->boxMessage = GFL_MessageDataLoadStringBufferNew(
-                    msgData, EventWork_FlagGet(GameData_GetEventWork(prm->gameData), FLAG_BATTLE_RETURN_BOX_MESSAGE)
-                                 ? 0xb2
-                                 : 0xb1);
-                GFL_MessageDataFree(msgData);
+                    messageData, EventWork_FlagGet(GameData_GetEventWork(prm->gameData), FLAG_BATTLE_RETURN_BOX_MESSAGE)
+                                     ? 0xb2
+                                     : 0xb1);
+                GFL_MessageDataFree(messageData);
             }
             playerState = GameData_GetPlayerState(prm->gameData);
             metKind = 0;

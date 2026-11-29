@@ -279,8 +279,8 @@ void KeySystemMessageWindow_Update(KeySystemMessageWindow *win) {
     GFL_TCBExManagerUpdate(win->tcbManager);
 }
 
-void KeySystemMessageWindow_PrintMessage(KeySystemMessageWindow *win, MsgData *msgData, u32 msgId, u32 mode) {
-    GFL_MessageDataLoadStringBuffer(msgData, msgId, win->str);
+void KeySystemMessageWindow_PrintMessage(KeySystemMessageWindow *win, MsgData *messageData, u32 messageId, u32 mode) {
+    GFL_MessageDataLoadStringBuffer(messageData, messageId, win->str);
     KeySystemMessageWindow_Print(win, mode);
 }
 
@@ -461,7 +461,7 @@ static void KeySystem_CalculationTextPosition(u32 align, const KeySystemPosition
 
 KeySystemMessageWindowGroup *KeySystemMessageWindowGroup_Create(const KeySystemMessageWindowTemplate *templates,
                                                                 u16 count, u16 bg, u16 palette, Font *font,
-                                                                MsgData *msgData, HeapID heapId) {
+                                                                MsgData *messageData, HeapID heapId) {
     KeySystemMessageWindowGroup *group = GFL_HeapAllocate(
         heapId, sizeof(KeySystemMessageWindow *) * count + sizeof(u32), TRUE, "key_system_util.c", 605);
     u32 i;
@@ -473,7 +473,7 @@ KeySystemMessageWindowGroup *KeySystemMessageWindowGroup_Create(const KeySystemM
         group->wins[i] = KeySystemMessageWindow_Create(bg, template->x, template->y, template->width, template->height,
                                                        palette, font, heapId);
         KeySystemMessageWindow_SetColor(group->wins[i], PRINT_COLOR(1, 2, 0));
-        KeySystemMessageWindow_PrintMessage(group->wins[i], msgData, template->msgId, KEY_SYSTEM_MESSAGE_PRINT);
+        KeySystemMessageWindow_PrintMessage(group->wins[i], messageData, template->messageId, KEY_SYSTEM_MESSAGE_PRINT);
     }
     return group;
 }
@@ -532,13 +532,13 @@ KeySystemMenu *KeySystemMenu_CreateAt(const KeySystemMenuSetup *setup, u8 x, u8 
     menu->printWindow.flushPending = FALSE;
     menu->options = ListMenuCore_CreateOptionList(setup->count, heapId);
     for (i = 0; i < setup->count; i++) {
-        ListMenuCore_AppendMessageOption(menu->options, setup->msgData, setup->messageIds[i], i, heapId);
+        ListMenuCore_AppendMessageOption(menu->options, setup->messageData, setup->messageIds[i], i, heapId);
     }
     header = sMenuListHeader;
     header.options = menu->options;
     header.count = setup->count;
     header.maxShown = setup->count;
-    header.msgData = setup->msgData;
+    header.messageData = setup->messageData;
     header.printWindow = &menu->printWindow;
     header.queue = setup->printQueue;
     header.font = setup->font;
@@ -602,7 +602,7 @@ KeySystemList *KeySystemList_Create(const KeySystemListSetup *setup, HeapID heap
         KeySystemMessageWindow_SetColor(list->wins[i], PRINT_COLOR(14, 15, 1));
         KeySystemMessageWindow_Clear(list->wins[i]);
         KeySystemMessageWindow_DrawFrame(list->wins[i], setup->frameChar, setup->palette);
-        KeySystemMessageWindow_PrintMessage(list->wins[i], setup->msgData, setup->items[i].msgId,
+        KeySystemMessageWindow_PrintMessage(list->wins[i], setup->messageData, setup->items[i].messageId,
                                             KEY_SYSTEM_MESSAGE_PRINT);
     }
     KeySystemMessageWindow_SetPaletteNumber(list->wins[list->cursor], setup->palette + 1);
@@ -944,11 +944,11 @@ void KeySystemOamText_Free(KeySystemOamText *text) {
     GFL_HeapFree(text);
 }
 
-void KeySystemOamText_Print(KeySystemOamText *text, MsgData *msgData, u32 msgId, Font *font) {
+void KeySystemOamText_Print(KeySystemOamText *text, MsgData *messageData, u32 messageId, Font *font) {
     KeySystemPosition pos;
 
     GFL_BitmapFill(text->bitmap, COLOR_BACKGROUND(text->color));
-    GFL_MessageDataLoadStringBuffer(msgData, msgId, text->str);
+    GFL_MessageDataLoadStringBuffer(messageData, messageId, text->str);
     KeySystem_CalculationTextPosition(text->align, &text->pos, text->bitmap, text->str, font, &pos);
     PrintQueue_PrintColor(text->printQueue, text->bitmap, pos.x, pos.y, text->str, font, text->color);
     text->printing = TRUE;
@@ -1010,16 +1010,16 @@ void KeySystemTween_GetPosition(const KeySystemTween *tween, CellActorPosition *
 
 void KeySystemAccelMove_Init(KeySystemAccelMove *move, const KeySystemPosition *start, const KeySystemPosition *end,
                              fx32 speed, int frames) {
-    fx32 dist;
+    fx32 distance;
     fx32 accel;
 
     VEC_Set(&move->pos, FX32_CONST(start->x), FX32_CONST(start->y), 0);
     VEC_Set(&move->start, FX32_CONST(start->x), FX32_CONST(start->y), 0);
     VEC_Set(&move->end, FX32_CONST(end->x), FX32_CONST(end->y), 0);
-    dist = VEC_Distance(&move->end, &move->start);
+    distance = VEC_Distance(&move->end, &move->start);
     VEC_Subtract(&move->end, &move->start, &move->dir);
     VEC_Normalize(&move->dir, &move->dir);
-    accel = FX_Div((dist - speed * frames) * 2, frames * frames * FX32_ONE);
+    accel = FX_Div((distance - speed * frames) * 2, frames * frames * FX32_ONE);
     move->speed = speed;
     move->accel = accel;
     move->frame = 0;
@@ -1027,13 +1027,13 @@ void KeySystemAccelMove_Init(KeySystemAccelMove *move, const KeySystemPosition *
 }
 
 BOOL KeySystemAccelMove_Update(KeySystemAccelMove *move) {
-    fx32 dist;
+    fx32 distance;
 
     if (move->frame < move->frames - 1) {
         move->frame++;
-        dist =
+        distance =
             FX_MUL(move->speed, move->frame * FX32_ONE) + FX_MUL(move->accel, move->frame * move->frame * FX32_ONE) / 2;
-        VEC_MultAdd(dist, &move->dir, &move->start, &move->pos);
+        VEC_MultAdd(distance, &move->dir, &move->start, &move->pos);
         return FALSE;
     }
     move->pos = move->end;
@@ -1126,7 +1126,7 @@ static void KeySystemScrollList_PrintItem(void *data, u32 index, PrintWindow *pr
     PrintQueue *queue = FrameList_GetPrintQueue(list->list);
     CellActorPosition pos;
 
-    GFL_MessageDataLoadStringBuffer(list->setup.msgData, list->setup.messageIds[index], list->str);
+    GFL_MessageDataLoadStringBuffer(list->setup.messageData, list->setup.messageIds[index], list->str);
     PrintWindow_Print(printWindow, queue, 0, 0, list->str, list->setup.font, PRINT_COLOR(14, 15, 1));
     if (list->setup.icons[index] != NULL) {
         pos.x = 224;
@@ -1242,8 +1242,8 @@ void KeySystem_BlendPalette(u32 type, u16 *dest, u16 angle, u32 palette, const u
     NNS_GfdRegisterNewVramTransferTask(type, palette * 32, dest, 32);
 }
 
-StrBuf *KeySystem_LoadFormattedString(WordSet *wordSet, MsgData *msgData, u32 msgId, HeapID heapId) {
-    StrBuf *src = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
+StrBuf *KeySystem_LoadFormattedString(WordSet *wordSet, MsgData *messageData, u32 messageId, HeapID heapId) {
+    StrBuf *src = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
     StrBuf *dest = GFL_StringBufCreate(GFL_StringBufGetCharCount(src) * 2, heapId);
 
     GFL_WordSetFormatStringBuffer(wordSet, dest, src);

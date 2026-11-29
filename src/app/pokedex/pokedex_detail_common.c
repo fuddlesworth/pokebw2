@@ -214,7 +214,7 @@ PokedexDetailPaletteFade *PokedexDetailPaletteFade_CreateEx(HeapID heapId, u16 b
         GFL_HeapAllocate(heapId, sizeof(PokedexDetailPaletteFade), TRUE, "zukan_detail_common.c", 485);
     fade->tcbBuffer =
         GFL_HeapAllocate(heapId, GFL_TCBManagerCalculationAllocSize(2), TRUE, "zukan_detail_common.c", 488);
-    fade->tcbMgr = GFL_TCBManagerCreate(2, fade->tcbBuffer);
+    fade->tcbManager = GFL_TCBManagerCreate(2, fade->tcbBuffer);
     fade->palette = PaletteFade_Create(heapId);
     PaletteFade_SetTransferAll(fade->palette, 1);
     fade->buffers = buffers;
@@ -254,13 +254,13 @@ void PokedexDetailPaletteFade_Free(PokedexDetailPaletteFade *fade) {
         PaletteFade_FreeBuffer(fade->palette, 0);
     }
     PaletteFade_Free(fade->palette);
-    GFL_TCBManagerDelete(fade->tcbMgr);
+    GFL_TCBManagerDelete(fade->tcbManager);
     GFL_HeapFree(fade->tcbBuffer);
     GFL_HeapFree(fade);
 }
 
 void PokedexDetailPaletteFade_Update(PokedexDetailPaletteFade *fade) {
-    GFL_TCBManagerUpdate(fade->tcbMgr);
+    GFL_TCBManagerUpdate(fade->tcbManager);
     switch (fade->state) {
     case POKEDEX_DETAIL_PALFADE_SHOWN:
     case POKEDEX_DETAIL_PALFADE_HIDDEN:
@@ -332,16 +332,20 @@ void PokedexDetailPaletteFade_ReadPalettes(PokedexDetailPaletteFade *fade) {
 
 static void PokedexDetailPaletteFade_Start(PokedexDetailPaletteFade *fade, s8 wait, u8 start, u8 end) {
     if (fade->buffers & POKEDEX_DETAIL_PALFADE_MAIN_BG) {
-        PaletteFade_StartFade(fade->palette, POKEDEX_DETAIL_PALFADE_MAIN_BG, 0x1fff, wait, start, end, 0, fade->tcbMgr);
+        PaletteFade_StartFade(fade->palette, POKEDEX_DETAIL_PALFADE_MAIN_BG, 0x1fff, wait, start, end, 0,
+                              fade->tcbManager);
     }
     if (fade->buffers & POKEDEX_DETAIL_PALFADE_MAIN_OBJ) {
-        PaletteFade_StartFade(fade->palette, POKEDEX_DETAIL_PALFADE_MAIN_OBJ, 0xff, wait, start, end, 0, fade->tcbMgr);
+        PaletteFade_StartFade(fade->palette, POKEDEX_DETAIL_PALFADE_MAIN_OBJ, 0xff, wait, start, end, 0,
+                              fade->tcbManager);
     }
     if (fade->buffers & POKEDEX_DETAIL_PALFADE_SUB_BG) {
-        PaletteFade_StartFade(fade->palette, POKEDEX_DETAIL_PALFADE_SUB_BG, 0x1fff, wait, start, end, 0, fade->tcbMgr);
+        PaletteFade_StartFade(fade->palette, POKEDEX_DETAIL_PALFADE_SUB_BG, 0x1fff, wait, start, end, 0,
+                              fade->tcbManager);
     }
     if (fade->buffers & POKEDEX_DETAIL_PALFADE_SUB_OBJ) {
-        PaletteFade_StartFade(fade->palette, POKEDEX_DETAIL_PALFADE_SUB_OBJ, 0x3fff, wait, start, end, 0, fade->tcbMgr);
+        PaletteFade_StartFade(fade->palette, POKEDEX_DETAIL_PALFADE_SUB_OBJ, 0x3fff, wait, start, end, 0,
+                              fade->tcbManager);
     }
 }
 

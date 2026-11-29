@@ -352,7 +352,7 @@ u32 BattleInst_MakeRomPokemon(BSubwayPokemon *pkm, u32 arcId, u16 file, u32 id, 
     int ev;
     u8 happiness;
     u32 ability;
-    MsgData *msgData;
+    MsgData *messageData;
 
     MI_CpuFill8(pkm, 0, sizeof(BSubwayPokemon));
     BattleInst_ReadPokemonData(arcId, &data, file);
@@ -413,9 +413,9 @@ u32 BattleInst_MakeRomPokemon(BSubwayPokemon *pkm, u32 arcId, u16 file, u32 id, 
         pkm->ability = PML_PersonalGetParamSingle(pkm->species, 0, PERSONAL_ABILITY_1);
     }
     pkm->happiness = happiness;
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SPECIES_NAMES, heapId);
-    GFL_MessageDataLoadRawString(msgData, pkm->species, pkm->nickname, NELEMS(pkm->nickname));
-    GFL_MessageDataFree(msgData);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SPECIES_NAMES, heapId);
+    GFL_MessageDataLoadRawString(messageData, pkm->species, pkm->nickname, NELEMS(pkm->nickname));
+    GFL_MessageDataFree(messageData);
     return personality;
 }
 
@@ -512,7 +512,7 @@ BOOL BattleInst_MakeRomTrainerAndTeam(BSubwayTrainer *trainer, u16 trainerId, u3
 }
 
 void *BattleInst_MakeRomTrainer(BSubwayTrainer *trainer, u32 arcId, u16 trainerId, u16 messageFile, HeapID heapId) {
-    MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, messageFile, heapId);
+    MsgData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, messageFile, heapId);
     u16 *trainerData;
     StrBuf *name;
 
@@ -522,7 +522,7 @@ void *BattleInst_MakeRomTrainer(BSubwayTrainer *trainer, u32 arcId, u16 trainerI
     trainer->message.type = 0xffff;
     trainer->message.id = trainerId * 3;
     trainer->trainerId = trainerData[0];
-    name = GFL_MessageDataLoadStringBufferNew(msgData, trainerId);
+    name = GFL_MessageDataLoadStringBufferNew(messageData, trainerId);
     // BUG: the size is in bytes, but GFL_StringBufStoreString counts characters
 #ifdef BUGFIX
     GFL_StringBufStoreString(name, trainer->name, NELEMS(trainer->name));
@@ -530,7 +530,7 @@ void *BattleInst_MakeRomTrainer(BSubwayTrainer *trainer, u32 arcId, u16 trainerI
     GFL_StringBufStoreString(name, trainer->name, sizeof(trainer->name));
 #endif
     GFL_StringBufFree(name);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     return trainerData;
 }
 

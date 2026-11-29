@@ -63,7 +63,7 @@ typedef struct {
     u16 *result;
     WordSet *wordSet;
     BOOL ownsMessageData;
-    MsgData *msgData;
+    MsgData *messageData;
     ListMenuOption *options;
     ListMenuUI *ui;
     // What the description window shows for each option
@@ -113,7 +113,7 @@ struct FieldScriptEnv {
     HeapID heapId;
     u16 pad02;
     FieldScriptEnvArgs args;
-    MsgData *msgData;
+    MsgData *messageData;
     u16 messageFileNumber;
     u8 vmIndex;
     u8 pad1B;
@@ -153,7 +153,7 @@ enum {
 // A list menu item without a description: the scripts pass 0xffff as ListMenuAdd's description
 #define LIST_MENU_DESCRIPTION_NONE 0xffff
 void InitListMenu(FieldScriptEnv *env, u16 x, u16 y, u16 cursor, u16 flags, u32 align, u16 *result, WordSet *wordSet,
-                  MsgData *msgData);
+                  MsgData *messageData);
 void AddItemToListMenu(FieldScriptEnv *env, u32 messageId, u32 descriptionId, u32 value, StrBuf *expanded,
                        StrBuf *temp);
 void FieldScriptEnv_ShowListMenu(FieldScriptEnv *env);

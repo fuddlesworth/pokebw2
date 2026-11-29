@@ -101,14 +101,14 @@ enum {
 typedef struct {
     HeapID heapId;
     TCBExManager *tcbManager;
-    MsgData *msgData;
+    MsgData *messageData;
     Font *font;
     PrintQueue *printQueue;
     WordSet *wordSet;
     StrBuf *stringBuffer;
     StrBuf *expanded;
     PrintStream *stream;
-    BmpWin *msgWindow;
+    BmpWin *messageWindow;
     BmpWin *titleWindow;
     StrBuf *names[UNITY_TOWER_FLOOR_SELECT_FLOOR_COUNT];
 } UnityTowerFloorSelectMessage;
@@ -156,7 +156,7 @@ static void UnityTowerFloorSelect_LoadBG(UnityTowerFloorSelectWork *work, HeapID
 static TouchBar *UnityTowerFloorSelect_CreateTouchBar(CellActorUnit *unit, HeapID heapId);
 static void UnityTowerFloorSelect_FreeTouchBar(TouchBar *touchBar);
 static void UnityTowerFloorSelect_UpdateTouchBar(TouchBar *touchBar);
-static AppTaskMenu *UnityTowerFloorSelect_CreateYesNumber(AppTaskMenuRes *res, MsgData *msgData, HeapID heapId);
+static AppTaskMenu *UnityTowerFloorSelect_CreateYesNumber(AppTaskMenuRes *res, MsgData *messageData, HeapID heapId);
 static void UnityTowerFloorSelect_FreeMenu(AppTaskMenu *menu);
 static void UnityTowerFloorSelect_UpdateMenu(AppTaskMenu *menu);
 static void UnityTowerFloorSelect_StartDim(void);
@@ -166,7 +166,7 @@ static void UnityTowerFloorSelectMessage_Free(UnityTowerFloorSelectMessage *msg)
 static void UnityTowerFloorSelectMessage_Update(UnityTowerFloorSelectMessage *msg);
 static void UnityTowerFloorSelectMessage_PrintItem(UnityTowerFloorSelectMessage *msg, PrintWindow *window,
                                                    PrintQueue *queue, Font *font, u32 index);
-static void UnityTowerFloorSelectMessage_Print(UnityTowerFloorSelectMessage *msg, u32 msgId);
+static void UnityTowerFloorSelectMessage_Print(UnityTowerFloorSelectMessage *msg, u32 messageId);
 static BOOL UnityTowerFloorSelectMessage_Wait(UnityTowerFloorSelectMessage *msg);
 static void UnityTowerFloorSelectMessage_ClearFrame(UnityTowerFloorSelectMessage *msg);
 static Font *UnityTowerFloorSelectMessage_GetFont(UnityTowerFloorSelectMessage *msg);
@@ -428,14 +428,14 @@ static void UnityTowerFloorSelect_UpdateTouchBar(TouchBar *touchBar) {
     TouchBar_Main(touchBar);
 }
 
-static AppTaskMenu *UnityTowerFloorSelect_CreateYesNumber(AppTaskMenuRes *res, MsgData *msgData, HeapID heapId) {
+static AppTaskMenu *UnityTowerFloorSelect_CreateYesNumber(AppTaskMenuRes *res, MsgData *messageData, HeapID heapId) {
     AppTaskMenuInit init;
     AppTaskMenuItem items[2];
     AppTaskMenu *menu;
     u32 i;
 
     for (i = 0; i < 2; i++) {
-        items[i].str = GFL_MessageDataLoadStringBufferNew(msgData, UnityTowerFloorSelect_Text_Yes + i);
+        items[i].str = GFL_MessageDataLoadStringBufferNew(messageData, UnityTowerFloorSelect_Text_Yes + i);
         items[i].color = PRINT_COLOR(14, 15, 3);
         items[i].type = 0;
     }
@@ -485,17 +485,18 @@ static UnityTowerFloorSelectMessage *UnityTowerFloorSelectMessage_Create(HeapID 
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 14 * 0x20, 0x20, heapId);
     LoadSystemMessageBox(0, 1, 15, 0, heapId);
     msg->wordSet = GFL_WordSetSystemCreateDefault(heapId);
-    msg->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_UNITY_TOWER_FLOOR_SELECT, heapId);
+    msg->messageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_UNITY_TOWER_FLOOR_SELECT, heapId);
     msg->printQueue = PrintQueue_CreateDefault(heapId);
     msg->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, heapId);
     msg->stringBuffer = GFL_StringBufCreate(1600, heapId);
     msg->expanded = GFL_StringBufCreate(1600, heapId);
     msg->tcbManager = GFL_TCBExManagerCreate(heapId, heapId, 1, 0);
-    msg->msgWindow = BmpWindow_CreateDynamic(0, 1, 19, 30, 4, 14, TRUE);
+    msg->messageWindow = BmpWindow_CreateDynamic(0, 1, 19, 30, 4, 14, TRUE);
     window = msg->titleWindow = BmpWindow_CreateDynamic(4, 1, 1, 30, 2, 6, TRUE);
     GFL_BitmapFill(BmpWindow_GetBitmap(window), backColor);
     GFL_TextRndUpdateColorIndexLUT(1, 2, backColor);
-    GFL_MessageDataLoadStringBuffer(msg->msgData, UnityTowerFloorSelect_Text_PleaseSelectFloor, msg->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(msg->messageData, UnityTowerFloorSelect_Text_PleaseSelectFloor, msg->stringBuffer);
     GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 4, 0, msg->stringBuffer, msg->font);
     BmpWindow_Transfer(window);
     return msg;
@@ -507,10 +508,10 @@ static void UnityTowerFloorSelectMessage_Free(UnityTowerFloorSelectMessage *msg)
         msg->stream = NULL;
     }
     BmpWindow_Free(msg->titleWindow);
-    BmpWindow_Free(msg->msgWindow);
+    BmpWindow_Free(msg->messageWindow);
     GFL_StringBufFree(msg->stringBuffer);
     GFL_StringBufFree(msg->expanded);
-    GFL_MessageDataFree(msg->msgData);
+    GFL_MessageDataFree(msg->messageData);
     PrintQueue_Free(msg->printQueue);
     GFL_FontFree(msg->font);
     GFL_TCBExManagerFree(msg->tcbManager);
@@ -530,8 +531,9 @@ static void UnityTowerFloorSelectMessage_PrintItem(UnityTowerFloorSelectMessage 
     u32 y = 12;
     u32 floor = UNITY_TOWER_FLOOR_SELECT_FLOOR(pos);
 
-    GFL_MessageDataLoadStringBuffer(
-        msg->msgData, floor == 2 ? UnityTowerFloorSelect_Text_F_2 : UnityTowerFloorSelect_Text_F, msg->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(msg->messageData,
+                                    floor == 2 ? UnityTowerFloorSelect_Text_F_2 : UnityTowerFloorSelect_Text_F,
+                                    msg->stringBuffer);
     WordSetNumber(msg->wordSet, 2, floor, 3, 0, TRUE);
     GFL_WordSetFormatStringBuffer(msg->wordSet, msg->expanded, msg->stringBuffer);
     PrintStringAligned(window, queue, 0, 12, msg->expanded, font, PRINT_COLOR(14, 15, 0), PRINT_ALIGN_LEFT);
@@ -541,18 +543,18 @@ static void UnityTowerFloorSelectMessage_PrintItem(UnityTowerFloorSelectMessage 
     PrintStringAligned(window, queue, 30, y, msg->names[pos], font, PRINT_COLOR(14, 15, 0), PRINT_ALIGN_LEFT);
 }
 
-static void UnityTowerFloorSelectMessage_Print(UnityTowerFloorSelectMessage *msg, u32 msgId) {
+static void UnityTowerFloorSelectMessage_Print(UnityTowerFloorSelectMessage *msg, u32 messageId) {
     static const u8 backColor = 15;
     s32 wait = TextSpeed_GetCurrentWait();
-    BmpWin *window = msg->msgWindow;
+    BmpWin *window = msg->messageWindow;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(window), backColor);
     GFL_TextRndUpdateColorIndexLUT(1, 2, backColor);
-    GFL_MessageDataLoadStringBuffer(msg->msgData, msgId, msg->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(msg->messageData, messageId, msg->stringBuffer);
     GFL_WordSetFormatStringBuffer(msg->wordSet, msg->expanded, msg->stringBuffer);
     msg->stream =
         PrintStream_Create(window, 4, 0, msg->expanded, msg->font, wait, msg->tcbManager, 0xffff, msg->heapId, 15);
-    BmpWindow_DrawFrame(msg->msgWindow, 2, 1, 15);
+    BmpWindow_DrawFrame(msg->messageWindow, 2, 1, 15);
     BmpWindow_Transfer(window);
 }
 
@@ -583,7 +585,7 @@ static BOOL UnityTowerFloorSelectMessage_Wait(UnityTowerFloorSelectMessage *msg)
 }
 
 static void UnityTowerFloorSelectMessage_ClearFrame(UnityTowerFloorSelectMessage *msg) {
-    BmpWindow_ClearFrame(msg->msgWindow, TRUE);
+    BmpWindow_ClearFrame(msg->messageWindow, TRUE);
 }
 
 static Font *UnityTowerFloorSelectMessage_GetFont(UnityTowerFloorSelectMessage *msg) {
@@ -595,7 +597,7 @@ static PrintQueue *UnityTowerFloorSelectMessage_GetPrintQueue(UnityTowerFloorSel
 }
 
 static MsgData *UnityTowerFloorSelectMessage_GetMessageData(UnityTowerFloorSelectMessage *msg) {
-    return msg->msgData;
+    return msg->messageData;
 }
 
 static void UnityTowerFloorSelect_PrintItem(void *data, u32 index, PrintWindow *window, s16 y, BOOL firstBG) {
@@ -638,7 +640,7 @@ static void UnityTowerFloorSelect_CreateList(UnityTowerFloorSelectWork *work) {
     int i;
     int floor;
     ArcTool *arc;
-    MsgData *msgData;
+    MsgData *messageData;
 
     sUnityTowerFloorSelectListSetup.work = work;
     floor = work->param->floor;
@@ -662,7 +664,8 @@ static void UnityTowerFloorSelect_CreateList(UnityTowerFloorSelectWork *work) {
     FrameList_LoadScreen(work->list, arc, 4, FALSE, 1);
     FrameList_LoadCursorPalette(work->list, arc, 1, 2, 3);
     GFL_ArcToolFree(arc);
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_UNITY_TOWER_FLOOR_SELECT, work->heapId);
+    messageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_UNITY_TOWER_FLOOR_SELECT, work->heapId);
     for (i = 0; i < UNITY_TOWER_FLOOR_SELECT_FLOOR_COUNT; i++) {
         u32 type = 1;
 
@@ -671,12 +674,12 @@ static void UnityTowerFloorSelect_CreateList(UnityTowerFloorSelectWork *work) {
         }
         FrameList_AddItem(work->list, type, i);
         if (type == 0) {
-            work->msg->names[i] = GFL_MessageDataLoadStringBufferNew(msgData, sUnityTowerFloorSelectCountries[i]);
+            work->msg->names[i] = GFL_MessageDataLoadStringBufferNew(messageData, sUnityTowerFloorSelectCountries[i]);
         } else {
-            work->msg->names[i] = GFL_MessageDataLoadStringBufferNew(msgData, UnityTowerFloorSelect_Text_Empty_2);
+            work->msg->names[i] = GFL_MessageDataLoadStringBufferNew(messageData, UnityTowerFloorSelect_Text_Empty_2);
         }
     }
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
 }
 
 static void UnityTowerFloorSelect_FreeList(UnityTowerFloorSelectWork *work) {

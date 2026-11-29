@@ -116,7 +116,7 @@ typedef struct {
     CodeInputObj code[CODE_INPUT_CODE_MAX];
     CodeInputObj bar[CODE_INPUT_BAR_COUNT];
     CodeInputObj cur[CODE_INPUT_CURSOR_COUNT];
-    CodeInputObj btn[CODE_INPUT_BUTTON_COUNT];
+    CodeInputObj button[CODE_INPUT_BUTTON_COUNT];
     // Where the code starts for each focus, none and the three groups
     s16 focusX[CODE_INPUT_BLOCK_COUNT + 1];
     CodeInputRange range[CODE_INPUT_BLOCK_COUNT];

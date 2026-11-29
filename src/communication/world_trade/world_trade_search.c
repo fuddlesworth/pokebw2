@@ -143,7 +143,7 @@ static int Search_SubSequenceExchangeMain(WorldTradeWork *work);
 static int Search_SubSequenceCursorDecideWait(WorldTradeWork *work);
 static int Search_SubSequenceCursorQuitWait(WorldTradeWork *work);
 static int Search_SubSequenceCursorViewWait(WorldTradeWork *work);
-static void Search_SubSequenceMessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 dat);
+static void Search_SubSequenceMessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 data);
 static void Search_WantLabelPrint(BmpWin **win, BmpWin **countryWindow, MsgData *messageManager,
                                   WorldTradePrint *print);
 static void Search_FriendViewButtonPrint(BmpWin *win, MsgData *messageManager, int flag, WorldTradePrint *print);
@@ -213,7 +213,7 @@ int WorldTrade_Search_Init(WorldTradeWork *work, int seq) {
     work->subLcdBgKeep = 0;
 
     // The header's config is left unset
-    header.menuWin = work->menuWin;
+    header.menuWindow = work->menuWindow;
     header.backWindow = &work->backWindow;
     header.cursorActor = work->subCursorActor;
     header.arrowActor[0] = work->boxArrowActor[0];
@@ -469,9 +469,9 @@ static void Search_BmpWindowInit(WorldTradeWork *work) {
     BmpWin *win;
     int i;
 
-    work->msgWin = BmpWindow_CreateDynamic(0, 2, 21, 27, 2, 13, TRUE);
-    GFL_BitmapFill(BmpWindow_GetBitmap(work->msgWin), 0);
-    win = work->msgWin;
+    work->messageWindow = BmpWindow_CreateDynamic(0, 2, 21, 27, 2, 13, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 0);
+    win = work->messageWindow;
     BmpWindow_FlushChar(win);
     BmpWindow_FlushMap(win);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
@@ -511,7 +511,7 @@ static void Search_BmpWindowDelete(WorldTradeWork *work) {
 
     WorldTrade_PrintClear(&work->print);
     BmpWindow_Free(work->explainWindow);
-    BmpWindow_Free(work->msgWin);
+    BmpWindow_Free(work->messageWindow);
     for (i = 0; i < 9; i++) {
         BmpWindow_Free(work->infoWindow[i]);
     }
@@ -1068,8 +1068,8 @@ static int Search_SubSequenceSexSelectWait(WorldTradeWork *work) {
     switch (ret) {
     case BMPMENULIST_CANCEL:
         Search_BgBlendSet(0);
-        BmpWindow_ClearFrame(work->msgWin, 0);
-        win = work->msgWin;
+        BmpWindow_ClearFrame(work->messageWindow, 0);
+        win = work->messageWindow;
         BmpWindow_FlushChar(win);
         BmpWindow_FlushMap(win);
         GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
@@ -1147,8 +1147,8 @@ static int Search_SubSequenceCountrySelectWait(WorldTradeWork *work) {
     if (ret != BMPMENULIST_NULL) {
         if (ret == BMPMENULIST_CANCEL || ret == WorldTrade_CountryListNumber + 1) {
             Search_BgBlendSet(0);
-            BmpWindow_ClearFrame(work->msgWin, 0);
-            win = work->msgWin;
+            BmpWindow_ClearFrame(work->messageWindow, 0);
+            win = work->messageWindow;
             BmpWindow_FlushChar(win);
             BmpWindow_FlushMap(win);
             GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
@@ -1308,14 +1308,14 @@ static int Search_SubSequenceCursorViewWait(WorldTradeWork *work) {
     return WT_SEQUENCE_MAIN;
 }
 
-static void Search_SubSequenceMessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 dat) {
+static void Search_SubSequenceMessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 data) {
     BmpWin *win;
 
     GFL_MessageDataLoadStringBuffer(work->messageManager, messageNumber, work->talkString);
-    GFL_BitmapFill(BmpWindow_GetBitmap(work->msgWin), 15);
-    BmpWindow_DrawFrame(work->msgWin, 0, 1, 14);
-    WorldTrade_Print(work->msgWin, 0, work->talkString, 0, 0, &work->print);
-    win = work->msgWin;
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 15);
+    BmpWindow_DrawFrame(work->messageWindow, 0, 1, 14);
+    WorldTrade_Print(work->messageWindow, 0, work->talkString, 0, 0, &work->print);
+    win = work->messageWindow;
     BmpWindow_FlushChar(win);
     BmpWindow_FlushMap(win);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));

@@ -44,7 +44,7 @@ typedef struct {
 typedef struct {
     HeapID heapId;
     AppTaskMenuRes *res;
-    MsgData *msgData;
+    MsgData *messageData;
     u8 type;
     u8 buttonCount;
     StrBuf *strs[BEACON_VIEW_MENU_STRING_MAX];

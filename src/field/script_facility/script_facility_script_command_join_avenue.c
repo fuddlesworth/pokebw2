@@ -69,22 +69,23 @@ static int JoinAvenueCommand_ApplyEffortChange(int value, int others, int change
 
 BOOL ScriptCommand_JoinAvenue_StartTalk(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
-    ResortPerson *person = JoinAvenueSystem_GetScriptPerson(env, JoinAvenueCommand_GetPeople(GSYS_GetField(gsys)));
+    JoinAvenueFieldPerson *person =
+        JoinAvenueSystem_GetScriptPerson(env, JoinAvenueCommand_GetPeople(GSYS_GetField(gsys)));
 
-    ResortPerson_SetParam(person, JOIN_AVE_PARAM_TALKING, 1);
+    JoinAvenueFieldPerson_SetParam(person, JOIN_AVE_PARAM_TALKING, 1);
     JoinAvenuePerson_SetTalking(person, 1);
     if (checkForMidnight(GSYS_GetGameData(gsys)) && JoinAvenuePerson_GetAttribute(person, 0) == 0) {
-        JoinAvenueShop_SetField(ResortPerson_GetShop(person), 3, -1);
+        JoinAvenueShop_SetField(JoinAvenueFieldPerson_GetShop(person), 3, -1);
     }
     return FALSE;
 }
 
 BOOL ScriptCommand_JoinAvenue_EndTalk(VM *vm, FieldScriptEnv *env) {
-    ResortPerson *person = JoinAvenueSystem_GetScriptPerson(
+    JoinAvenueFieldPerson *person = JoinAvenueSystem_GetScriptPerson(
         env, JoinAvenueCommand_GetPeople(GSYS_GetField(FieldScriptEnv_GetGameSystem(env))));
 
     if (person != NULL) {
-        ResortPerson_SetParam(person, JOIN_AVE_PARAM_TALKING, 0);
+        JoinAvenueFieldPerson_SetParam(person, JOIN_AVE_PARAM_TALKING, 0);
         JoinAvenuePerson_SetTalking(person, 0);
     }
     return FALSE;
@@ -102,7 +103,7 @@ BOOL ScriptCommand_JoinAvenue_GetValue(VM *vm, FieldScriptEnv *env) {
     JoinAvenuePeople *people = JoinAvenueCommand_GetPeople(field);
     void *shops = JoinAvenueSystem_GetShopData(sys);
     void *table = JoinAvenueSystem_GetRanks(sys);
-    ResortPerson *person = JoinAvenueSystem_GetScriptPerson(env, people);
+    JoinAvenueFieldPerson *person = JoinAvenueSystem_GetScriptPerson(env, people);
     JoinAvenuePersonData *data = NULL;
     GameData *gameData = GSYS_GetGameData(gsys);
     void *texts;
@@ -131,7 +132,7 @@ BOOL ScriptCommand_JoinAvenue_GetValue(VM *vm, FieldScriptEnv *env) {
         u16 c = JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_VERSION, NULL);
         u16 d = JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_KEEP_SHOP_LEVEL, NULL);
         u16 id1 = JoinAvenue_ChooseShop(a, b, c, d, info, shops);
-        u16 id2 = JoinAvenueShop_GetField(ResortPerson_GetShop(person), 0);
+        u16 id2 = JoinAvenueShop_GetField(JoinAvenueFieldPerson_GetShop(person), 0);
         const u16 *row1 = JoinAvenueShopData_GetShop(shops, id1);
         const u16 *row2 = JoinAvenueShopData_GetShop(shops, id2);
         u16 kind1 = JoinAvenueShopData_GetShopParam(row1, 0);
@@ -149,7 +150,7 @@ BOOL ScriptCommand_JoinAvenue_GetValue(VM *vm, FieldScriptEnv *env) {
         if (JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_RAFFLED, NULL) == 0) {
             *var = JoinAvenueData_RaffleShopItem(data, JoinAvenueSystem_GetRaffles(sys), JoinAvenueSystem_GetRanks(sys),
                                                  info);
-            ResortPerson_SetParam(person, JOIN_AVE_PARAM_RAFFLED, 1);
+            JoinAvenueFieldPerson_SetParam(person, JOIN_AVE_PARAM_RAFFLED, 1);
         } else {
             *var = 0;
         }
@@ -170,7 +171,7 @@ BOOL ScriptCommand_JoinAvenue_GetValue(VM *vm, FieldScriptEnv *env) {
         *var = JoinAvenueOccupants_CountPeople(occupants) == 8 ? TRUE : FALSE;
         break;
     case JOIN_AVENUE_VALUE_CURRENT_SHOP_KIND: {
-        u16 id = JoinAvenueShop_GetField(ResortPerson_GetShop(person), 0);
+        u16 id = JoinAvenueShop_GetField(JoinAvenueFieldPerson_GetShop(person), 0);
 
         *var = JoinAvenueShopData_GetShopParam(JoinAvenueShopData_GetShop(shops, id), 0);
         break;
@@ -375,7 +376,7 @@ BOOL ScriptCommand_JoinAvenue_GetScriptValue(VM *vm, FieldScriptEnv *env) {
     JoinAvenueSystem *sys = JoinAvenueSystem_Get(field);
     JoinAvenuePersonData *data = NULL;
     GameData *gameData = GSYS_GetGameData(gsys);
-    ResortPerson *person = JoinAvenueSystem_GetScriptPerson(env, people);
+    JoinAvenueFieldPerson *person = JoinAvenueSystem_GetScriptPerson(env, people);
 
     if (person != NULL) {
         data = JoinAvenuePerson_GetData(person);
@@ -389,7 +390,7 @@ BOOL ScriptCommand_JoinAvenue_MakeData(VM *vm, FieldScriptEnv *env) {
     u16 mode = VM_Read16(vm);
     u16 *var = ScriptReadVar(vm, env);
     JoinAvenueSystem *sys = JoinAvenueSystem_Get(field);
-    ResortPerson *person;
+    JoinAvenueFieldPerson *person;
     JoinAvenuePersonData *data;
 
     JoinAvenueSystem_GetSlots(sys);
@@ -422,7 +423,7 @@ BOOL ScriptCommand_JoinAvenue_MakeData(VM *vm, FieldScriptEnv *env) {
         *var = JoinAvenueSystem_MakeData(sys, data, JOIN_AVENUE_PERSON_RECORD);
         break;
     }
-    ResortPerson_SetParam(person, JOIN_AVE_PARAM_SHOP_CHANGE_BLOCKED, 1);
+    JoinAvenueFieldPerson_SetParam(person, JOIN_AVE_PARAM_SHOP_CHANGE_BLOCKED, 1);
     return FALSE;
 }
 
@@ -437,7 +438,7 @@ BOOL ScriptCommand_JoinAvenue_SetWord(VM *vm, FieldScriptEnv *env) {
     u16 index = ScriptReadAny(vm, env);
     u16 wordIndex = VM_Read16(vm);
     JoinAvenueSystem *sys = JoinAvenueSystem_Get(field);
-    ResortPerson *person = JoinAvenueSystem_GetScriptPerson(env, JoinAvenueCommand_GetPeople(field));
+    JoinAvenueFieldPerson *person = JoinAvenueSystem_GetScriptPerson(env, JoinAvenueCommand_GetPeople(field));
 
     JoinAvenueSystem_SetScriptWord(type, who, index, wordIndex, sys, person, wordSet, GSYS_GetGameData(gsys), heapId);
     return FALSE;
@@ -452,7 +453,7 @@ BOOL ScriptCommand_JoinAvenue_RemovePerson(VM *vm, FieldScriptEnv *env) {
     u16 mode;
     int which;
     u16 index;
-    ResortPerson *person;
+    JoinAvenueFieldPerson *person;
     JoinAvenuePersonData *data;
 
     FieldScriptEnv_GetScriptWork(env);
@@ -499,14 +500,14 @@ BOOL ScriptCommand_JoinAvenue_RemovePerson(VM *vm, FieldScriptEnv *env) {
 }
 
 BOOL ScriptCommand_JoinAvenue_SaveShopId(VM *vm, FieldScriptEnv *env) {
-    ResortPerson *person;
+    JoinAvenueFieldPerson *person;
     u16 value;
 
     FieldScriptEnv_GetScriptWork(env);
     person = JoinAvenueSystem_GetScriptPerson(
         env, JoinAvenueCommand_GetPeople(GSYS_GetField(FieldScriptEnv_GetGameSystem(env))));
-    value = JoinAvenueShop_GetField(ResortPerson_GetShop(person), 0);
-    ResortPerson_SetParam(person, JOIN_AVE_PARAM_SHOP_ID, value);
+    value = JoinAvenueShop_GetField(JoinAvenueFieldPerson_GetShop(person), 0);
+    JoinAvenueFieldPerson_SetParam(person, JOIN_AVE_PARAM_SHOP_ID, value);
     return FALSE;
 }
 
@@ -518,7 +519,7 @@ BOOL ScriptCommand_JoinAvenue_RaffleShopItem(VM *vm, FieldScriptEnv *env) {
     u16 index;
     u16 *prizeValueOut;
     u16 *prizeNumberOut;
-    ResortPerson *person;
+    JoinAvenueFieldPerson *person;
     JoinAvenuePersonData *data;
     const u16 *row;
     u16 id;
@@ -658,7 +659,7 @@ BOOL ScriptCommand_JoinAvenue_ShortenEggSteps(VM *vm, FieldScriptEnv *env) {
     u16 index;
     u16 slot;
     u16 *var;
-    ResortPerson *person;
+    JoinAvenueFieldPerson *person;
     JoinAvenuePersonData *data;
     u32 rate;
     void *shops;
@@ -730,7 +731,7 @@ BOOL ScriptCommand_JoinAvenue_PayAndSetShopFlag(VM *vm, FieldScriptEnv *env) {
     GameData *gameData = FieldScriptEnv_GetGameData(env);
     Field *field = GSYS_GetField(gsys);
     JoinAvenuePeople *people = JoinAvenueCommand_GetPeople(field);
-    ResortPerson *person = JoinAvenueSystem_GetScriptPerson(env, people);
+    JoinAvenueFieldPerson *person = JoinAvenueSystem_GetScriptPerson(env, people);
     WordSet *wordSet = ScriptWork_GetWordSet(data);
     u16 amount = ScriptReadAny(vm, env);
     u16 bit = ScriptReadAny(vm, env);
@@ -751,7 +752,7 @@ BOOL ScriptCommand_JoinAvenue_PayAndSetShopFlag(VM *vm, FieldScriptEnv *env) {
 BOOL ScriptCommand_JoinAvenue_GetPersonVisit(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
     Field *field;
-    ResortPerson *person;
+    JoinAvenueFieldPerson *person;
     JoinAvenueSystem *sys;
     JoinAvenueOccupants *occupants;
     u16 index;
@@ -838,7 +839,7 @@ BOOL ScriptCommand_JoinAvenue_HideActors(VM *vm, FieldScriptEnv *env) {
     Field *field;
     JoinAvenuePeople *people;
     void *npc;
-    ResortPerson *person;
+    JoinAvenueFieldPerson *person;
 
     FieldScriptEnv_GetScriptWork(env);
     field = GSYS_GetField(FieldScriptEnv_GetGameSystem(env));
@@ -1019,8 +1020,9 @@ BOOL ScriptCommand_JoinAvenue_MarkRaffled(VM *vm, FieldScriptEnv *env) {
     FieldScriptEnv_GetScriptWork(env);
     gsys = FieldScriptEnv_GetGameSystem(env);
     FieldScriptEnv_GetGameData(env);
-    ResortPerson_SetParam(JoinAvenueSystem_GetScriptPerson(env, JoinAvenueCommand_GetPeople(GSYS_GetField(gsys))),
-                          JOIN_AVE_PARAM_RAFFLED, 1);
+    JoinAvenueFieldPerson_SetParam(
+        JoinAvenueSystem_GetScriptPerson(env, JoinAvenueCommand_GetPeople(GSYS_GetField(gsys))), JOIN_AVE_PARAM_RAFFLED,
+        1);
     return FALSE;
 }
 
@@ -1183,7 +1185,7 @@ BOOL ScriptCommand_JoinAvenue_SetNPCWord(VM *vm, FieldScriptEnv *env) {
     WordSet *wordSet;
     HeapID heapId;
     void *npc;
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *stringBuffer;
 
     FieldScriptEnv_GetGameData(env);
@@ -1194,11 +1196,11 @@ BOOL ScriptCommand_JoinAvenue_SetNPCWord(VM *vm, FieldScriptEnv *env) {
     wordSet = ScriptWork_GetWordSet(data);
     heapId = Field_GetHeapID(field);
     npc = JoinAvenueCommand_GetNPC(field);
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
-    stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, JoinAvenueNPC_GetTextEntry(npc, id, column + 7));
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, JoinAvenueNPC_GetTextEntry(npc, id, column + 7));
     GFL_WordSetSetStringBuffer(wordSet, index, stringBuffer, 2, 1, 2);
     GFL_StringBufFree(stringBuffer);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     return FALSE;
 }
 
@@ -1238,7 +1240,7 @@ BOOL ScriptCommand_JoinAvenue_DescribeOccupant(VM *vm, FieldScriptEnv *env) {
         JOIN_AVENUE_DESCRIBE_NTH_SHOP_COUNT_6 = 19,
         JOIN_AVENUE_DESCRIBE_NTH_SHOP_COUNT_7 = 20,
     } mode;
-    MsgData *msgData;
+    MsgData *messageData;
     BOOL any;
     u16 *var;
     JoinAvenuePerson *person;
@@ -1408,21 +1410,22 @@ BOOL ScriptCommand_JoinAvenue_DescribeOccupant(VM *vm, FieldScriptEnv *env) {
     case JOIN_AVENUE_DESCRIBE_NTH_SHOP_COUNT_6:
     case JOIN_AVENUE_DESCRIBE_NTH_SHOP_COUNT_7:
         mode -= JOIN_AVENUE_DESCRIBE_NTH_SHOP_COUNT_0;
-        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
+        messageData =
+            GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
         n = 0;
         for (i = 0; i < 8; i++) {
             u32 target = joinAveTextHandler(person, i + JOIN_AVE_PARAM_SHOP_COUNT, NULL);
             int wanted = mode + 1;
 
             if (target != 0 && wanted == ++n) {
-                stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, i + 280);
+                stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, i + 280);
                 GFL_WordSetSetStringBuffer(wordSet, 1, stringBuffer, 2, 1, 2);
                 WordSetNumber(wordSet, 2, target, 1, 0, 1);
                 GFL_StringBufFree(stringBuffer);
                 break;
             }
         }
-        GFL_MessageDataFree(msgData);
+        GFL_MessageDataFree(messageData);
         if (mode + 1 < n) {
             *var = 1747;
         } else {
@@ -1437,7 +1440,7 @@ BOOL ScriptCommand_JoinAvenue_GetGoodsValue(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys;
     Field *field;
     void *shops;
-    ResortPerson *person;
+    JoinAvenueFieldPerson *person;
     const u16 *row;
     u16 index;
     u16 mode;
@@ -1825,7 +1828,7 @@ BOOL ScriptCommand_JoinAvenue_RecreatePeople(VM *vm, FieldScriptEnv *env) {
         u32 i;
 
         for (i = 0; i < JoinAvenuePeople_GetCount(people); i++) {
-            ResortPerson *person = JoinAvenuePeople_GetByIndex(people, i);
+            JoinAvenueFieldPerson *person = JoinAvenuePeople_GetByIndex(people, i);
 
             if (person != NULL &&
                 JoinAvenuePerson_GetAttribute(person, JOIN_AVENUE_PERSON_ATTRIBUTE_TYPE) == JOIN_AVENUE_PERSON_RECORD) {

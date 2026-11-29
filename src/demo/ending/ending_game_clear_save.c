@@ -68,7 +68,7 @@ typedef struct {
     PlayerInfo *playerInfo;
     StrBuf *stringBuf;
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     BmpWin *window;
     PrintStream *stream;
@@ -291,7 +291,7 @@ static void GameClearSave_Setup(GameClearSave *save, GameClearSaveParam *param) 
     GameClearSave_InitBGs(save->heapId);
     save->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, save->heapId);
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1a0, 0x20, save->heapId);
-    save->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, save->messageBank, save->heapId);
+    save->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, save->messageBank, save->heapId);
     save->wordSet = GFL_WordSetSystemCreateDefault(save->heapId);
     LoadSystemMessageBox(0, 1, 12, 0, save->heapId);
     save->window = BmpWindow_CreateDynamic(0, 2, 18, 27, 4, 13, 1);
@@ -307,7 +307,7 @@ static void GameClearSave_Free(GameClearSave *save) {
     BmpWindow_Free(save->window);
     GFL_StringBufFree(save->stringBuf);
     GFL_WordSetSystemFree(save->wordSet);
-    GFL_MessageDataFree(save->msgData);
+    GFL_MessageDataFree(save->messageData);
     GFL_BGSystemReleaseBG(0);
     GFL_FontFree(save->font);
     GameClearSave_FreeBGs();
@@ -358,7 +358,7 @@ static void GameClearSave_PrintMessage(GameClearSave *save, u32 messageId, s16 x
     StrBuf *message = GFL_StringBufCreate(0x400, save->heapId);
 
     GFL_BitmapFill(BmpWindow_GetBitmap(save->window), 15);
-    GFL_MessageDataLoadStringBuffer(save->msgData, messageId, message);
+    GFL_MessageDataLoadStringBuffer(save->messageData, messageId, message);
     copyVarForText(save->wordSet, 0, save->playerInfo);
     GFL_WordSetFormatStringBuffer(save->wordSet, save->stringBuf, message);
     save->stream = PrintStream_Create(save->window, x, y, save->stringBuf, save->font, TextSpeed_GetCurrentWait(),

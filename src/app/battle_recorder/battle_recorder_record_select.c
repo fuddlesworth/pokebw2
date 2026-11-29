@@ -168,7 +168,7 @@ typedef struct {
     BOOL hasVsRecorder;
     // Set when there is nothing to show: no Vs. Recorder and no other player to wait for
     BOOL skip;
-    MsgData *msgData;
+    MsgData *messageData;
     PrintStream *stream;
     // Whether the message waits for a button once it is printed
     BOOL waitKey;
@@ -375,7 +375,7 @@ static BOOL BattleRecordSelectProc_Init(GameProc *proc, u32 *state, void *param,
     work->hasVsRecorder = BagSave_CheckAmount(GameData_GetBag(prm->gameData), ITEM_VS_RECORDER, 1, work->heapId);
     work->skip = FALSE;
     work->vblankTask = GFL_VBlankTCBAdd(BattleRecordSelect_VBlank, work, 1);
-    work->msgData =
+    work->messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_RECORDER_SELECT, work->heapId);
     BattleRecordSelect_LoadBG(prm, work);
     BattleRecordSelect_ClearBG(prm, work);
@@ -434,7 +434,7 @@ static BOOL BattleRecordSelectProc_Exit(GameProc *proc, u32 *state, void *param,
     BattleRecordSelect_FreeMessage(prm, work);
     BattleRecordSelect_FreeSubBG(prm, work);
     BattleRecordSelect_FreeBG(prm, work);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_TCBRemove(work->vblankTask);
     PrintQueue_Clear(work->timeQueue);
     PrintQueue_Free(work->timeQueue);
@@ -894,7 +894,7 @@ static void BattleRecordSelect_StartStream(BattleRecordSelectParam *param, Battl
     if (data->messageString != NULL) {
         GFL_StringBufFree(data->messageString);
     }
-    data->messageString = GFL_MessageDataLoadStringBufferNew(data->msgData, message);
+    data->messageString = GFL_MessageDataLoadStringBufferNew(data->messageData, message);
     data->stream = PrintStream_Create(data->messageWindow, 0, 0, data->messageString, data->font,
                                       TextSpeed_GetCurrentWait(), data->tcbExManager, 2, data->heapId, 15);
     data->waitKey = waitKey;
@@ -968,7 +968,7 @@ static void BattleRecordSelect_PrintMessage(BattleRecordSelectParam *param, Batt
     if (data->messageString != NULL) {
         GFL_StringBufFree(data->messageString);
     }
-    data->messageString = GFL_MessageDataLoadStringBufferNew(data->msgData, message);
+    data->messageString = GFL_MessageDataLoadStringBufferNew(data->messageData, message);
     data->messagePrinted = FALSE;
     PrintQueue_Print(data->messageQueue, BmpWindow_GetBitmap(data->messageWindow), 0, 0, data->messageString,
                      data->font);
@@ -1093,13 +1093,13 @@ static void BattleRecordSelect_FlushTextWindows(BattleRecordSelectParam *param, 
 
 // Prints "PREVIOUS RECORD" and the saved video's battle mode
 static void BattleRecordSelect_PrintPrevious(BattleRecordSelectParam *param, BattleRecordSelectWork *data) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(data->msgData, BattleRecorderSelect_Text_PreviousRecord);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(data->messageData, BattleRecorderSelect_Text_PreviousRecord);
 
     PrintQueue_PrintColor(data->titleQueue, BmpWindow_GetBitmap(data->textWindows[TEXT_WINDOW_TITLE]), 4, 1, str,
                           data->font, COLOR_TEXT);
     GFL_StringBufFree(str);
     data->textPrinted[TEXT_WINDOW_TITLE] = FALSE;
-    str = GFL_MessageDataLoadStringBufferNew(data->msgData, data->modeMessage);
+    str = GFL_MessageDataLoadStringBufferNew(data->messageData, data->modeMessage);
     PrintQueue_PrintColor(data->titleQueue, BmpWindow_GetBitmap(data->textWindows[TEXT_WINDOW_MODE]), 4, 1, str,
                           data->font, COLOR_TEXT);
     GFL_StringBufFree(str);
@@ -1178,7 +1178,7 @@ static void BattleRecordSelect_PrintTimer(BattleRecordSelectParam *param, Battle
         StrBuf *str;
 
         PrintQueue_Clear(data->timeLabelQueue);
-        str = GFL_MessageDataLoadStringBufferNew(data->msgData, BattleRecorderSelect_Text_TimeLimit);
+        str = GFL_MessageDataLoadStringBufferNew(data->messageData, BattleRecorderSelect_Text_TimeLimit);
         PrintQueue_PrintColor(data->timeLabelQueue, BmpWindow_GetBitmap(data->textWindows[TEXT_WINDOW_TIME_LABEL]), 4,
                               1, str, data->font, color);
         data->textPrinted[TEXT_WINDOW_TIME_LABEL] = FALSE;
@@ -1186,7 +1186,7 @@ static void BattleRecordSelect_PrintTimer(BattleRecordSelectParam *param, Battle
     }
     if (colorType != data->timeColor || seconds != data->timeSeconds) {
         WordSet *wordSet = GFL_WordSetSystemCreateDefault(data->heapId);
-        StrBuf *format = GFL_MessageDataLoadStringBufferNew(data->msgData, BattleRecorderSelect_Text_Empty_8);
+        StrBuf *format = GFL_MessageDataLoadStringBufferNew(data->messageData, BattleRecorderSelect_Text_Empty_8);
         StrBuf *str = GFL_StringBufCreate(8, data->heapId);
 
         PrintQueue_Clear(data->timeQueue);

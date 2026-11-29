@@ -212,10 +212,10 @@ fx32 FieldRailSystem_GetUnitScale(FieldRailSystem *rail);
 void FieldRailSystem_NormalizePosition(FieldRailSystem *rail, RailDataHandle *data, u16 componentId, u16 front,
                                        u16 side, RailPosition *pos);
 // The world position a step from the rail position in a direction, and whether that step stays on the rails
-BOOL FieldRailSystem_StepLocation(FieldRailSystem *rail, const RailPosition *pos, u32 railDir,
+BOOL FieldRailSystem_StepLocation(FieldRailSystem *rail, const RailPosition *pos, u32 railDirection,
                                   VecFx32 *calculationPosition);
 // The rail position a step from railPosition in a direction, and whether that step stays on the rails
-BOOL FieldRailSystem_TryStepLocation(FieldRailSystem *rail, const RailPosition *railPosition, u32 railDir,
+BOOL FieldRailSystem_TryStepLocation(FieldRailSystem *rail, const RailPosition *railPosition, u32 railDirection,
                                      RailPosition *next);
 // The world position of the rail position
 void FieldRailSystem_GetLocationPosition(FieldRailSystem *rail, const RailPosition *railPosition, VecFx32 *pos);
@@ -267,7 +267,7 @@ RailCurve *RailUnit_GetCurve(RailUnit *unit);
 RailCamera *GetRailCameraByPoint(RailUnit *unit, RailPoint *point);
 s32 FieldRailSystem_RoundToGrid(s32 value);
 // Whether two positions are within dist of each other across and half a tile up or down
-BOOL FieldRailSystem_IsPositionNear(const VecFx32 *a, const VecFx32 *b, fx32 dist);
+BOOL FieldRailSystem_IsPositionNear(const VecFx32 *a, const VecFx32 *b, fx32 distance);
 // Writes the unit's rail position to three script variables, or sets it from three values: the line, the steps along
 // it and the steps across it from its edge
 void SetWorkToActorRailPosition(const RailUnit *unit, u16 *lineIndex, u16 *front, u16 *side);

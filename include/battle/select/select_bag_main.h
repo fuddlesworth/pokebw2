@@ -152,13 +152,13 @@ struct BBagWork {
     BattleBagParam *param;                      // 0x000
     TCBExManager *tcbExManager;                 // 0x004
     PaletteFade *paletteFade;                   // 0x008
-    MsgData *msgData;                           // 0x00c
+    MsgData *messageData;                       // 0x00c
     WordSet *wordSet;                           // 0x010
     StrBuf *stringBuf;                          // 0x014
     PrintQueue *printQueue;                     // 0x018
     PrintStream *printStream;                   // 0x01c
     BOOL streamAdvanced;                        // 0x020
-    BmpWin *msgWin;                             // 0x024
+    BmpWin *messageWindow;                      // 0x024
     PrintWindow windows[BATTLE_BAG_WINDOW_MAX]; // 0x028
     u8 padding140;                              // 0x140  never accessed
     u8 listBuf;                                 // 0x141  0: list windows 5-16, 1: 17-28; flipped per draw

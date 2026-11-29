@@ -134,8 +134,8 @@ void MusicalStageParam_Free(MusicalStageParam *param) {
     GFL_HeapFree(param);
 }
 
-void MusicalStageParam_SetPlayerPokemon(MusicalStageParam *param, u8 pos, MusicalPoke *poke) {
-    param->pokes[pos] = poke;
+void MusicalStageParam_SetPlayerPokemon(MusicalStageParam *param, u8 pos, MusicalPoke *pokemon) {
+    param->pokes[pos] = pokemon;
     param->pokes[pos]->owner = MUSICAL_POKEMON_OWNER_EVENT;
 }
 
@@ -146,15 +146,15 @@ void MusicalStageParam_CreateNpcPokemon(MusicalStageParam *param, u8 pos, u16 sp
     param->pokes[pos]->handPropUse = handPropUse;
 }
 
-void MusicalStageParam_SetCommPokemon(MusicalStageParam *param, u8 pos, MusicalPoke *poke) {
-    param->pokes[pos] = poke;
+void MusicalStageParam_SetCommPokemon(MusicalStageParam *param, u8 pos, MusicalPoke *pokemon) {
+    param->pokes[pos] = pokemon;
     param->pokes[pos]->owner = MUSICAL_POKEMON_OWNER_COMM;
 }
 
 void MusicalStageParam_SetEquip(MusicalStageParam *param, u8 pos, u8 slot, u16 itemId, s16 rotation, u8 order) {
-    MusicalPoke *poke = param->pokes[pos];
+    MusicalPoke *pokemon = param->pokes[pos];
 
-    poke->equips[slot].itemId = itemId;
-    poke->equips[slot].rotation = rotation;
-    poke->equips[slot].slot = order;
+    pokemon->equips[slot].itemId = itemId;
+    pokemon->equips[slot].rotation = rotation;
+    pokemon->equips[slot].slot = order;
 }

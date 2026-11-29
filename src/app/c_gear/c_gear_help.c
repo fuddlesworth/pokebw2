@@ -75,7 +75,7 @@ typedef struct {
     BmpWin *textWindow;
     BmpWin *titleWindow;
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     PrintQueue *printQueue;
     AppTaskMenuRes *taskMenuResource;
     AppTaskMenuWin *previousButton;
@@ -385,7 +385,7 @@ static void CGHelp_InitText(CGHelp *help) {
 
     help->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, help->heapId);
     GFL_TextRndUpdateColorIndexLUT(15, 2, 0);
-    help->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_C_GEAR_HELP, help->heapId);
+    help->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_C_GEAR_HELP, help->heapId);
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 15 * 32, 0x20, help->heapId);
     LoadSystemMessageBox(BG_MESSAGE, 1, 13, 0, help->heapId);
     GFL_BGSystemLoadNCLRDefault(ARCID_WINFRAME, GetSystemMessageBoxPaletteDataID(0), 4, 13 * 32, 0x40, help->heapId);
@@ -404,15 +404,15 @@ static void CGHelp_InitText(CGHelp *help) {
     GFL_BGSystemLoadScript(BG_MESSAGE);
     GFL_BGSystemLoadScript(BG_TEXT);
     help->printing = FALSE;
-    item.str = GFL_MessageDataLoadStringBufferNew(help->msgData, CGearHelp_Text_Next);
+    item.str = GFL_MessageDataLoadStringBufferNew(help->messageData, CGearHelp_Text_Next);
     item.color = 0x39e3;
     item.type = 0;
     help->nextButton = AppTaskMenuWindow_Create(help->taskMenuResource, &item, 11, 21, 11, help->heapId);
     GFL_StringBufFree(item.str);
-    item.str = GFL_MessageDataLoadStringBufferNew(help->msgData, CGearHelp_Text_Previous);
+    item.str = GFL_MessageDataLoadStringBufferNew(help->messageData, CGearHelp_Text_Previous);
     help->previousButton = AppTaskMenuWindow_Create(help->taskMenuResource, &item, 0, 21, 11, help->heapId);
     GFL_StringBufFree(item.str);
-    item.str = GFL_MessageDataLoadStringBufferNew(help->msgData, CGearHelp_Text_Quit);
+    item.str = GFL_MessageDataLoadStringBufferNew(help->messageData, CGearHelp_Text_Quit);
     item.type = APP_TASKMENU_ITEM_RETURN;
     help->quitButton = AppTaskMenuWindow_Create(help->taskMenuResource, &item, 22, 21, 10, help->heapId);
     GFL_StringBufFree(item.str);
@@ -432,7 +432,7 @@ static void CGHelp_FreeText(CGHelp *help) {
     PrintQueue_Free(help->printQueue);
     BmpWindow_Free(help->textWindow);
     BmpWindow_Free(help->titleWindow);
-    GFL_MessageDataFree(help->msgData);
+    GFL_MessageDataFree(help->messageData);
     GFL_FontFree(help->font);
     GFL_TextRndResetColorIndexLUT();
 }
@@ -480,11 +480,11 @@ static void CGHelp_DrawPage(CGHelp *help, u8 page) {
 
     GFL_BitmapFill(BmpWindow_GetBitmap(help->titleWindow), 1);
     GFL_BitmapFill(BmpWindow_GetBitmap(help->textWindow), 0);
-    title = GFL_MessageDataLoadStringBufferNew(help->msgData, TITLE_MESSAGE(page));
+    title = GFL_MessageDataLoadStringBufferNew(help->messageData, TITLE_MESSAGE(page));
     PrintQueue_PrintColor(help->printQueue, BmpWindow_GetBitmap(help->titleWindow), 40, 8, title, help->font,
                           PRINT_COLOR(15, 2, 0));
     GFL_StringBufFree(title);
-    text = GFL_MessageDataLoadStringBufferNew(help->msgData, TEXT_MESSAGE(page));
+    text = GFL_MessageDataLoadStringBufferNew(help->messageData, TEXT_MESSAGE(page));
     PrintQueue_PrintColor(help->printQueue, BmpWindow_GetBitmap(help->textWindow), 0, 0, text, help->font,
                           PRINT_COLOR(15, 2, 0));
     GFL_StringBufFree(text);

@@ -242,7 +242,7 @@ void KeySystemSaveInfo_Init(KeySystemSaveInfo *info, GameData *gameData) {
 }
 
 void KeySystemKeySelect_Init(KeySystemKeySelect *keySelect, u32 mode, KeySystemCellActor *cellActor,
-                             KeySystemList **list, MsgData *msgData, Font *font, KeyInfoSave *keyInfo,
+                             KeySystemList **list, MsgData *messageData, Font *font, KeyInfoSave *keyInfo,
                              GameData *gameData, HeapID heapId) {
     KeySystemListSetup setup;
     CellActorPosition pos;
@@ -275,7 +275,7 @@ void KeySystemKeySelect_Init(KeySystemKeySelect *keySelect, u32 mode, KeySystemC
     setup.unk04 = 14;
     setup.frameChar = 10;
     setup.palette = 1;
-    setup.msgData = msgData;
+    setup.messageData = messageData;
     setup.font = font;
     setup.cursor = 0;
     setup.arg = keySelect;
@@ -371,10 +371,10 @@ static void KeySystemKeySelect_SetupDifficulty(KeySystemKeySelect *keySelect, Ke
     CellActor *cursor;
 
     setup->count = 4;
-    setup->items[GAME_DIFFICULTY_EASY].msgId = KeySystem_Text_EasyMode;
-    setup->items[GAME_DIFFICULTY_NORMAL].msgId = KeySystem_Text_NormalMode;
-    setup->items[GAME_DIFFICULTY_CHALLENGE].msgId = KeySystem_Text_ChallengeMode;
-    setup->items[KEY_DIFFICULTY_MENU_BACK].msgId = KeySystem_Text_Back;
+    setup->items[GAME_DIFFICULTY_EASY].messageId = KeySystem_Text_EasyMode;
+    setup->items[GAME_DIFFICULTY_NORMAL].messageId = KeySystem_Text_NormalMode;
+    setup->items[GAME_DIFFICULTY_CHALLENGE].messageId = KeySystem_Text_ChallengeMode;
+    setup->items[KEY_DIFFICULTY_MENU_BACK].messageId = KeySystem_Text_Back;
     keySelect->select = KeySystemKeySelect_SelectDifficulty;
     if (!keyEnabler(keySelect->keyInfo, KEY_SYSTEM_KEY_EASY)) {
         CellActor_SetVisible(KeySystemCellActor_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_FIRST), TRUE);
@@ -418,13 +418,13 @@ static void KeySystemKeySelect_SetupCity(KeySystemKeySelect *keySelect, KeySyste
 
     setup->count = KEY_CITY_MENU_COUNT;
 #ifdef BLACK2
-    setup->items[KEY_CITY_MENU_DEFAULT].msgId = KeySystem_Text_BlackCity;
-    setup->items[KEY_CITY_MENU_OTHER].msgId = KeySystem_Text_WhiteForest;
+    setup->items[KEY_CITY_MENU_DEFAULT].messageId = KeySystem_Text_BlackCity;
+    setup->items[KEY_CITY_MENU_OTHER].messageId = KeySystem_Text_WhiteForest;
 #else
-    setup->items[KEY_CITY_MENU_DEFAULT].msgId = KeySystem_Text_WhiteForest;
-    setup->items[KEY_CITY_MENU_OTHER].msgId = KeySystem_Text_BlackCity;
+    setup->items[KEY_CITY_MENU_DEFAULT].messageId = KeySystem_Text_WhiteForest;
+    setup->items[KEY_CITY_MENU_OTHER].messageId = KeySystem_Text_BlackCity;
 #endif
-    setup->items[KEY_CITY_MENU_BACK].msgId = KeySystem_Text_Back;
+    setup->items[KEY_CITY_MENU_BACK].messageId = KeySystem_Text_Back;
     keySelect->select = KeySystemKeySelect_SelectCity;
     if (!keyEnabler(keySelect->keyInfo, KEY_SYSTEM_KEY_CITY)) {
         CellActor_SetVisible(KeySystemCellActor_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_SECOND), TRUE);
@@ -472,10 +472,10 @@ static void KeySystemKeySelect_SetupChamber(KeySystemKeySelect *keySelect, KeySy
     CellActor *cursor;
 
     setup->count = 4;
-    setup->items[KEY_INFO_CHAMBER_ROCK_PEAK].msgId = KeySystem_Text_RockPeakChamber;
-    setup->items[KEY_INFO_CHAMBER_IRON].msgId = KeySystem_Text_IronChamber;
-    setup->items[KEY_INFO_CHAMBER_ICEBERG].msgId = KeySystem_Text_IcebergChamber;
-    setup->items[KEY_CHAMBER_MENU_BACK].msgId = KeySystem_Text_Back;
+    setup->items[KEY_INFO_CHAMBER_ROCK_PEAK].messageId = KeySystem_Text_RockPeakChamber;
+    setup->items[KEY_INFO_CHAMBER_IRON].messageId = KeySystem_Text_IronChamber;
+    setup->items[KEY_INFO_CHAMBER_ICEBERG].messageId = KeySystem_Text_IcebergChamber;
+    setup->items[KEY_CHAMBER_MENU_BACK].messageId = KeySystem_Text_Back;
     keySelect->select = KeySystemKeySelect_SelectChamber;
     if (!keyEnabler(keySelect->keyInfo, KEY_SYSTEM_KEY_IRON)) {
         CellActor_SetVisible(KeySystemCellActor_GetActor(keySelect->cellActor, KEY_SYSTEM_ACTOR_LOCK_SECOND), TRUE);
@@ -547,7 +547,7 @@ u16 KeySystemFlow_GetSettingsMessage(KeyInfoSave *keyInfo, u16 item) {
 // Formats into wk->stringBuf what receiving or sending a key says, and returns whether the key goes
 BOOL KeySystemFlow_FormatKeyMessage(KeySystemWork *work, int key, BOOL receive) {
     BOOL exchange;
-    u16 msgId;
+    u16 messageId;
     StrBuf *str;
 
     if (receive) {
@@ -567,9 +567,9 @@ BOOL KeySystemFlow_FormatKeyMessage(KeySystemWork *work, int key, BOOL receive) 
     if (exchange) {
         // With the other player's name or without it
         if (work->partnerSaveInfo.hasSave) {
-            msgId = receive ? KeySystem_Text_EasyModeUnlockedBy : KeySystem_Text_SentEasyKey;
+            messageId = receive ? KeySystem_Text_EasyModeUnlockedBy : KeySystem_Text_SentEasyKey;
         } else {
-            msgId = receive ? KeySystem_Text_EasyModeUnlockedBy_2 : KeySystem_Text_SentEasyKey_2;
+            messageId = receive ? KeySystem_Text_EasyModeUnlockedBy_2 : KeySystem_Text_SentEasyKey_2;
         }
         // The city key has a message for each city
         if (key == KEY_SYSTEM_KEY_CITY) {
@@ -581,8 +581,8 @@ BOOL KeySystemFlow_FormatKeyMessage(KeySystemWork *work, int key, BOOL receive) 
         } else if (key > KEY_SYSTEM_KEY_CITY) {
             key++;
         }
-        msgId += (u16)key;
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
+        messageId += (u16)key;
+        str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
         if (work->partnerSaveInfo.hasSave) {
             copyVarForText(work->wordSet, 0, &work->partnerSaveInfo.player);
         }
@@ -593,11 +593,11 @@ BOOL KeySystemFlow_FormatKeyMessage(KeySystemWork *work, int key, BOOL receive) 
     return FALSE;
 }
 
-void KeySystemKeyAnim_Init(KeySystemKeyAnim *anim, KeySystemCellActor *cellActor, KeySystemMessageWindow *msgWin,
+void KeySystemKeyAnim_Init(KeySystemKeyAnim *anim, KeySystemCellActor *cellActor, KeySystemMessageWindow *messageWindow,
                            Font *font, HeapID heapId) {
     MI_CpuFill8(anim, 0, sizeof(KeySystemKeyAnim));
     anim->cellActor = cellActor;
-    anim->msgWin = msgWin;
+    anim->messageWindow = messageWindow;
     anim->font = font;
     anim->oamSystem = BmpOam_Init(heapId, KeySystemCellActor_GetUnit(cellActor));
     anim->str = GFL_StringBufCreate(281, heapId);
@@ -625,16 +625,17 @@ void KeySystemKeyAnim_Free(KeySystemKeyAnim *anim) {
     BmpOam_Exit(anim->oamSystem);
 }
 
-void KeySystemKeyAnim_Start(KeySystemKeyAnim *anim, u32 key, MsgData *msgData, u16 msgId, StrBuf *str, BOOL enabled) {
+void KeySystemKeyAnim_Start(KeySystemKeyAnim *anim, u32 key, MsgData *messageData, u16 messageId, StrBuf *str,
+                            BOOL enabled) {
     u32 palette;
 
     anim->frame = 0;
     anim->state = 0;
     anim->timer = 0;
     anim->key = key;
-    anim->msgId = msgId;
+    anim->messageId = messageId;
     anim->active = TRUE;
-    anim->msgData = msgData;
+    anim->messageData = messageData;
     GFL_StringBufCopy(anim->str, str);
     palette = sKeyPalettes[key];
     if (key == KEY_SYSTEM_KEY_CITY) {
@@ -671,7 +672,7 @@ static BOOL KeySystemKeyAnim_Unlock(KeySystemKeyAnim *anim) {
     switch (anim->state) {
     case KEY_UNLOCK_STEP_PRINT_NAME:
         KeySystemOamText_SetColor(anim->text, PRINT_COLOR(1, 2, 0));
-        KeySystemOamText_Print(anim->text, anim->msgData, anim->msgId, anim->font);
+        KeySystemOamText_Print(anim->text, anim->messageData, anim->messageId, anim->font);
         anim->state++;
     case KEY_UNLOCK_STEP_WAIT_NAME:
         KeySystemOamText_Update(anim->text);
@@ -785,12 +786,12 @@ static BOOL KeySystemKeyAnim_Unlock(KeySystemKeyAnim *anim) {
         }
         break;
     case KEY_UNLOCK_STEP_PRINT_RESULT:
-        KeySystemMessageWindow_PrintString(anim->msgWin, anim->str, KEY_SYSTEM_MESSAGE_STREAM_FAST);
+        KeySystemMessageWindow_PrintString(anim->messageWindow, anim->str, KEY_SYSTEM_MESSAGE_STREAM_FAST);
         GFL_BGSystemQueueScriptLoad(0);
         anim->state++;
         break;
     case KEY_UNLOCK_STEP_WAIT_RESULT:
-        if (KeySystemMessageWindow_IsDone(anim->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(anim->messageWindow)) {
             anim->state++;
         }
         break;
@@ -859,12 +860,12 @@ static BOOL KeySystemKeyAnim_Show(KeySystemKeyAnim *anim) {
         }
         break;
     case KEY_SHOW_STEP_PRINT_RESULT:
-        KeySystemMessageWindow_PrintString(anim->msgWin, anim->str, KEY_SYSTEM_MESSAGE_STREAM_FAST);
+        KeySystemMessageWindow_PrintString(anim->messageWindow, anim->str, KEY_SYSTEM_MESSAGE_STREAM_FAST);
         GFL_BGSystemQueueScriptLoad(0);
         anim->state++;
         break;
     case KEY_SHOW_STEP_WAIT_RESULT:
-        if (KeySystemMessageWindow_IsDone(anim->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(anim->messageWindow)) {
             anim->state++;
         }
         break;

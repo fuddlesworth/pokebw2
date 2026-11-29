@@ -111,7 +111,7 @@ ParticleSystem *Particle_CreateSystemEx(void *work, u32 size, BOOL camera, u32 f
     }
     system = GFL_HeapAllocate(heapId, sizeof(ParticleSystem), FALSE, "particle.c", 285);
     MI_CpuFill8(system, 0, sizeof(ParticleSystem));
-    system->cameraPos = sDefaultCameraPosition;
+    system->cameraPosition = sDefaultCameraPosition;
     system->cameraUp = sDefaultCameraUp;
     system->cameraTarget = sDefaultCameraTarget;
     system->extResource = FALSE;
@@ -269,7 +269,7 @@ void *Particle_ReadResource(u32 arcId, u32 fileId, u32 heapId) {
     return GFL_ArcSystemReadHeapNew(arcId, fileId, heapId);
 }
 
-void Particle_SetResource(ParticleSystem *system, void *resource, BOOL immediate, TCBManager *tcbMgr) {
+void Particle_SetResource(ParticleSystem *system, void *resource, BOOL immediate, TCBManager *tcbManager) {
     int release;
     int i;
 
@@ -300,13 +300,13 @@ void Particle_SetResource(ParticleSystem *system, void *resource, BOOL immediate
     SPLManager_LoadResources(system->manager, resource);
     if (immediate == TRUE) {
         Particle_UploadResource(system);
-    } else if (tcbMgr != NULL) {
-        GFL_TCBManagerAddTask(tcbMgr, Particle_UploadResourceTask, system, 0);
+    } else if (tcbManager != NULL) {
+        GFL_TCBManagerAddTask(tcbManager, Particle_UploadResourceTask, system, 0);
     }
 }
 
-void Particle_SetExternalResource(ParticleSystem *system, void *resource, BOOL immediate, TCBManager *tcbMgr) {
-    Particle_SetResource(system, resource, immediate, tcbMgr);
+void Particle_SetExternalResource(ParticleSystem *system, void *resource, BOOL immediate, TCBManager *tcbManager) {
+    Particle_SetResource(system, resource, immediate, tcbManager);
     system->extResource = TRUE;
 }
 
@@ -488,11 +488,11 @@ G3DCamera *Particle_GetCamera(ParticleSystem *system) {
 }
 
 void Particle_GetCameraPosition(ParticleSystem *system, VecFx32 *pos) {
-    *pos = system->cameraPos;
+    *pos = system->cameraPosition;
 }
 
 void Particle_SetCameraPosition(ParticleSystem *system, const VecFx32 *pos) {
-    system->cameraPos = *pos;
+    system->cameraPosition = *pos;
 }
 
 void ParticleEmitter_GetAxis(SPLEmitter *emitter, VecFx16 *axis) {

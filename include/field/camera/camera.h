@@ -12,7 +12,7 @@
 // An event camera animation's target and what it animates. Names and layouts from swan
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 typedef struct {
-    VecFx32 cameraPos;
+    VecFx32 cameraPosition;
     VecFx32 targetPosition;
     VecFx32 extraTranslation;
     u16 pitch;

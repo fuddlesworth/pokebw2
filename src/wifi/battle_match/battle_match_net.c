@@ -1846,11 +1846,11 @@ static void WifiBattleMatchNet_OnPersonReceived(int netId, int size, const void 
 
         JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_ARRIVAL_METHOD, JOIN_AVE_ARRIVAL_RANDOM_MATCHUP);
         if (p_work->opponentNameRejected != 0) {
-            MsgData *msgData =
+            MsgData *messageData =
                 GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, p_work->messageHeapId);
-            StrBuf *name = GFL_MessageDataLoadStringBufferNew(msgData, WBM_DEFAULT_NAME);
+            StrBuf *name = GFL_MessageDataLoadStringBufferNew(messageData, WBM_DEFAULT_NAME);
 
-            GFL_MessageDataFree(msgData);
+            GFL_MessageDataFree(messageData);
             JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_NAME, (u32)GFL_StringBufGetStringPtr(name));
             GFL_StringBufFree(name);
         }
@@ -2952,11 +2952,11 @@ BOOL WifiBattleMatchNet_NameCheckMain(WifiBattleMatchNet *p_work, u32 *out) {
         *out = p_work->nameCheck.badWordCount > 0;
     }
     if (done == 1 && *out == 1) {
-        MsgData *msgData =
+        MsgData *messageData =
             GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, p_work->messageHeapId);
-        StrBuf *name = GFL_MessageDataLoadStringBufferNew(msgData, WBM_DEFAULT_NAME);
+        StrBuf *name = GFL_MessageDataLoadStringBufferNew(messageData, WBM_DEFAULT_NAME);
 
-        GFL_MessageDataFree(msgData);
+        GFL_MessageDataFree(messageData);
         copyTrainerNameFromStringBuffer(p_work->namePlayerInfo, name);
         GFL_StringBufFree(name);
     }

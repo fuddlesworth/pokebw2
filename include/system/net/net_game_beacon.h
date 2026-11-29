@@ -8,8 +8,8 @@
 #include "system/system_funfest_mission.h"
 
 // Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except the GameBeaconSys_*, GameBeacon_* and
-// GameBeaconSendSlot_* names and the types' names, which are ours. The global GameBeaconSys is named after the ROM's
-// assertion "GameBeaconSys == NULL"; swan calls it g_GameBeaconSys
+// GameBeaconSendSlot_* names and the types' names, which are ours. The global gGameBeaconSystem is named after the
+// ROM's assertion "gGameBeaconSystem == NULL"; swan calls it g_GameBeaconSys
 
 // The game's beacons (game_beacon.c): the beacon this game sends, which tells other games what the player is doing,
 // and a log of the beacons received from them
@@ -321,7 +321,7 @@ struct GameBeaconSystem {
     JoinAvenueVisitor *avenueWork;
 };
 
-extern GameBeaconSystem *GameBeaconSys;
+extern GameBeaconSystem *gGameBeaconSystem;
 
 void GameBeaconSystem_Create(HeapID heapId);
 void GameBeaconSystem_SetGameSystem(GameSystem *gsys);
@@ -427,11 +427,11 @@ typedef struct {
     u8 icon;
 } GameBeaconTypeFormat;
 
-// Moves GameBeaconSys's beacons not yet shown into the list, until it is full, and returns how many
+// Moves gGameBeaconSystem's beacons not yet shown into the list, until it is full, and returns how many
 int GameBeaconInfoTable_TakeNew(GameBeaconInfoTable *table);
 // Takes the list's first beacon; FALSE when the list is empty
 BOOL GameBeaconInfoTable_PopFront(GameBeaconInfoTable *table, GameBeacon *dest, u16 *time);
-// Marks the list's beacons as not yet shown in GameBeaconSys again
+// Marks the list's beacons as not yet shown in gGameBeaconSystem again
 void GameBeaconInfoTable_MarkAllNew(GameBeaconInfoTable *table);
 // The ring's entry at offset from the newest
 int GameBeaconInfoTable_RingIndex(GameBeaconInfoTable *table, int offset);

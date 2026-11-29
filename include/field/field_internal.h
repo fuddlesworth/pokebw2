@@ -83,7 +83,7 @@ struct Field {
     FieldG3DObjSystem *g3DObjSystem;
     FieldTaskManager *taskManager;
     BOOL fadeFlag;
-    EncEff *encEff;
+    EncEff *encounterEffect;
     BOOL effectRunningFlag;
     BOOL seasonBannerOverdrawFlag;
     // The face-up of the scenes with N (fld_faceup.c)

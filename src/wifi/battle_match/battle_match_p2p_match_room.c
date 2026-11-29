@@ -77,7 +77,7 @@ static void WifiMcr_FriendSeatPositionGet(const WIFI_MATCHROOM *work, WIFI_2D_MA
 static void WifiMcr_ExitPositionGet(const WIFI_MATCHROOM *work, WIFI_2D_MAP_POSITION *pos);
 static MCR_MOVEOBJ *WifiMcr_FreeObjGet(WIFI_MATCHROOM *work);
 static void WifiMcr_ObjDrawNew(WIFI_MATCHROOM *work, MCR_MOVEOBJ *obj, BOOL hero);
-static void WifiMcr_ObjNew(WIFI_MATCHROOM *work, MCR_MOVEOBJ *obj, const WIFI_2D_MAP_POSITION *pos, u32 friendNo,
+static void WifiMcr_ObjNew(WIFI_MATCHROOM *work, MCR_MOVEOBJ *obj, const WIFI_2D_MAP_POSITION *pos, u32 friendNumber,
                            u16 view, u8 way, u32 status);
 static BOOL WifiMcr_ObjAccessCheck(const MCR_MOVEOBJ *obj);
 static void WifiMcr_PlayerMoveInit(WIFI_MATCHROOM *work, MCR_MOVEOBJ *obj);
@@ -116,15 +116,15 @@ static const MCR_PCANM_STEP sWifiMcrPcAnimSteps[WIFI_MCR_PCANM_STEP_NUMBER] = {
     { FALSE, 0, FALSE, 1 }, { TRUE, 2, TRUE, 1 }, { TRUE, 4, TRUE, 0 }, { TRUE, 3, TRUE, 1 },
 };
 
-void WIFI_MCR_Init(WIFI_MATCHROOM *work, u32 heapId, ArcTool *arc, u32 heroView, u32 friendNum, u32 arcId,
+void WIFI_MCR_Init(WIFI_MATCHROOM *work, u32 heapId, ArcTool *arc, u32 heroView, u32 friendNumber, u32 arcId,
                    CellActorUnit *unit, CellActorRenderer *renderer) {
     u32 mapNumber = 0;
     WIFI_MCR_MAPSIZE size;
 
     MI_CpuFill8(work, 0, sizeof(WIFI_MATCHROOM));
 
-    if (friendNum != 0) {
-        mapNumber = (friendNum - 1) / WIFI_MCR_BLOCK_FRIEND_NUMBER;
+    if (friendNumber != 0) {
+        mapNumber = (friendNumber - 1) / WIFI_MCR_BLOCK_FRIEND_NUMBER;
     }
 
     work->heapId = heapId;
@@ -207,18 +207,18 @@ static BOOL WifiMcr_PlayerKeyCheck(WIFI_MATCHROOM *work, MCR_MOVEOBJ *obj) {
 
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_A) {
         MCR_MOVEOBJ *hitObj = WifiMcr_HitObjGet(work, obj, way);
-        u32 friendNo;
+        u32 friendNumber;
 
         if (hitObj != NULL) {
             if (WifiMcr_ObjAccessCheck(hitObj) == TRUE) {
-                friendNo = Wifi2DMap_OBJWorkDataGet(hitObj->obj, WIFI_2D_MAP_OBJPM_PLID);
+                friendNumber = Wifi2DMap_OBJWorkDataGet(hitObj->obj, WIFI_2D_MAP_OBJPM_PLID);
             } else {
-                friendNo = 0;
+                friendNumber = 0;
             }
         } else {
-            friendNo = 0;
+            friendNumber = 0;
         }
-        obj->accessFriend = friendNo;
+        obj->accessFriend = friendNumber;
     }
 
     return TRUE;
@@ -297,13 +297,13 @@ MCR_MOVEOBJ *WIFI_MCR_SetPlayer(WIFI_MATCHROOM *work, u32 view) {
     return obj;
 }
 
-MCR_MOVEOBJ *WIFI_MCR_SetNpc(WIFI_MATCHROOM *work, u32 view, u32 friendNo) {
+MCR_MOVEOBJ *WIFI_MCR_SetNpc(WIFI_MATCHROOM *work, u32 view, u32 friendNumber) {
     MCR_MOVEOBJ *obj;
     WIFI_2D_MAP_POSITION pos;
     WIFI_2D_MAP_POSITION playerPosition;
 
     obj = WifiMcr_FreeObjGet(work);
-    WifiMcr_FriendSeatPositionGet(work, &pos, friendNo - 1);
+    WifiMcr_FriendSeatPositionGet(work, &pos, friendNumber - 1);
 
     if (work->player != NULL) {
         playerPosition = Wifi2DMap_OBJWorkMatrixGet(work->player->obj);
@@ -312,7 +312,7 @@ MCR_MOVEOBJ *WIFI_MCR_SetNpc(WIFI_MATCHROOM *work, u32 view, u32 friendNo) {
         }
     }
 
-    WifiMcr_ObjNew(work, obj, &pos, friendNo, view, WIFI_2D_MAP_WAY_DOWN, WIFI_2D_MAP_OBJST_BUSY);
+    WifiMcr_ObjNew(work, obj, &pos, friendNumber, view, WIFI_2D_MAP_WAY_DOWN, WIFI_2D_MAP_OBJST_BUSY);
     WifiMcr_NpcInMoveInit(work, obj);
     WifiMcr_ObjDrawNew(work, obj, FALSE);
 
@@ -442,11 +442,11 @@ static BOOL WifiMcr_PlayerFrontPcCheck(const WIFI_MATCHROOM *work) {
 
 static void WifiMcr_RequestCommandMain(WIFI_MATCHROOM *work) {
     WIFI_2D_MAP_REQCMD req;
-    WIFI_2D_MAP_ACTCMD act;
+    WIFI_2D_MAP_ACTCMD actor;
 
     while (Wifi2DMap_REQCMDQSystemCommandPop(work->commandQueue, &req) == TRUE) {
-        if (Wifi2DMap_JUDGESystemCommandJudge(work->mapSystem, work->objSystem, &req, &act) == TRUE) {
-            Wifi2DMap_OBJSystemCommandSet(work->objSystem, &act);
+        if (Wifi2DMap_JUDGESystemCommandJudge(work->mapSystem, work->objSystem, &req, &actor) == TRUE) {
+            Wifi2DMap_OBJSystemCommandSet(work->objSystem, &actor);
         }
     }
 }
@@ -708,13 +708,13 @@ static void WifiMcr_ObjDrawNew(WIFI_MATCHROOM *work, MCR_MOVEOBJ *obj, BOOL hero
     }
 }
 
-static void WifiMcr_ObjNew(WIFI_MATCHROOM *work, MCR_MOVEOBJ *obj, const WIFI_2D_MAP_POSITION *pos, u32 friendNo,
+static void WifiMcr_ObjNew(WIFI_MATCHROOM *work, MCR_MOVEOBJ *obj, const WIFI_2D_MAP_POSITION *pos, u32 friendNumber,
                            u16 view, u8 way, u32 status) {
     WIFI_2D_MAP_OBJDATA data;
 
     data.x = pos->x;
     data.y = pos->y;
-    data.playId = friendNo;
+    data.playId = friendNumber;
     data.status = status;
     data.way = way;
     data.characterId = view;
@@ -862,14 +862,14 @@ static BOOL WifiMcr_NpcInMove(WIFI_MATCHROOM *work, MCR_MOVEOBJ *obj) {
     obj->moveCount--;
     if (obj->moveCount <= 0) {
         u32 playerId;
-        u32 friendNo;
+        u32 friendNumber;
 
         Wifi2DMap_OBJDrawWorkSpinAnimEnd(obj->draw);
         Wifi2DMap_OBJDrawWorkUpdataFlagSet(obj->draw, TRUE);
 
         playerId = Wifi2DMap_OBJWorkDataGet(work->player->obj, WIFI_2D_MAP_OBJPM_PLID);
-        friendNo = Wifi2DMap_OBJWorkDataGet(obj->obj, WIFI_2D_MAP_OBJPM_PLID);
-        if (friendNo == playerId) {
+        friendNumber = Wifi2DMap_OBJWorkDataGet(obj->obj, WIFI_2D_MAP_OBJPM_PLID);
+        if (friendNumber == playerId) {
             WifiMcr_PlayerMoveInit(work, obj);
         } else {
             WifiMcr_NpcMoveInit(work, obj, obj->moveId);

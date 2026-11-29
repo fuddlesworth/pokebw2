@@ -62,7 +62,7 @@ typedef struct {
     void *work;
     u16 fontSizeX;
     u16 fontSizeY;
-    MsgData *msgData;
+    MsgData *messageData;
     PrintWindow *printWindow;
     PrintQueue *queue;
     Font *font;

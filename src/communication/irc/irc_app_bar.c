@@ -32,7 +32,7 @@ struct IrcAppBar {
     AppTaskMenuRes *res;
     CellActor *actors[ACTOR_COUNT];
     u8 unk24[0xc];
-    u32 palRes;
+    u32 paletteResource;
     u32 charResource;
     u32 cellResource;
     u32 bg;
@@ -56,7 +56,7 @@ static void IrcAppBar_FreeActors(IrcAppBar *bar);
 IrcAppBar *IrcAppBar_Create(u32 unused0, CellActorUnit *unit, u8 bg, u8 palette, u8 objPalette, u32 unused5, Font *font,
                             PrintQueue *queue, HeapID heapId) {
     IrcAppBar *bar = GFL_HeapAllocate(heapId, sizeof(IrcAppBar), FALSE, "irc_appbar.c", 125);
-    MsgData *msgData;
+    MsgData *messageData;
     AppTaskMenuItem item;
     BOOL isSub = FALSE;
     u32 vramType;
@@ -80,14 +80,14 @@ IrcAppBar *IrcAppBar_Create(u32 unused0, CellActorUnit *unit, u8 bg, u8 palette,
     IrcAppBar_LoadObjResource(bar, vramType, surface, unused5, palette, objPalette, heapId);
     bar->res = AppTaskMenuResource_Create(bg, palette, font, queue, heapId);
     IrcAppBar_CreateActor(bar, unit, unused0, isSub, GFL_BGSystemGetBGPriority(bg), heapId);
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_COMPAT_MENU, heapId);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_COMPAT_MENU, heapId);
     MI_CpuFill8(&item, 0, sizeof(AppTaskMenuItem));
     item.color = 0x39e3;
-    item.str = GFL_MessageDataLoadStringBufferNew(msgData, IrCompatMenu_Text_Cancel);
+    item.str = GFL_MessageDataLoadStringBufferNew(messageData, IrCompatMenu_Text_Cancel);
     item.type = APP_TASKMENU_ITEM_RETURN;
     bar->win = AppTaskMenuWindow_Create(bar->res, &item, 19, 21, 13, heapId);
     GFL_StringBufFree(item.str);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     return bar;
 }
 
@@ -161,18 +161,18 @@ void IrcAppBar_SetActive(IrcAppBar *bar, BOOL active) {
 
 void IrcAppBar_SetLabel(IrcAppBar *bar, int label) {
     if (label != bar->label) {
-        MsgData *msgData;
+        MsgData *messageData;
         AppTaskMenuItem item;
 
         AppTaskMenuWindow_Free(bar->win);
-        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_COMPAT_MENU, bar->heapId);
+        messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_COMPAT_MENU, bar->heapId);
         MI_CpuFill8(&item, 0, sizeof(AppTaskMenuItem));
         item.color = 0x39e3;
-        item.str = GFL_MessageDataLoadStringBufferNew(msgData, IrCompatMenu_Text_Cancel + label);
+        item.str = GFL_MessageDataLoadStringBufferNew(messageData, IrCompatMenu_Text_Cancel + label);
         item.type = APP_TASKMENU_ITEM_RETURN;
         bar->win = AppTaskMenuWindow_Create(bar->res, &item, 19, 21, 13, bar->heapId);
         GFL_StringBufFree(item.str);
-        GFL_MessageDataFree(msgData);
+        GFL_MessageDataFree(messageData);
         bar->label = label;
         bar->state = STATE_WAIT_TOUCH;
         bar->result = -1;
@@ -183,7 +183,7 @@ static void IrcAppBar_LoadObjResource(IrcAppBar *bar, u32 vramType, u32 unused2,
                                       u8 objPalette, HeapID heapId) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(93, heapId);
 
-    bar->palRes = CellActorSystem_LoadPlttRange(arc, 41, vramType, (u16)(objPalette << 5), 0, 1, heapId);
+    bar->paletteResource = CellActorSystem_LoadPlttRange(arc, 41, vramType, (u16)(objPalette << 5), 0, 1, heapId);
     bar->charResource = CellActorSystem_LoadChars(arc, 40, FALSE, vramType, heapId);
     bar->cellResource = CellActorSystem_LoadCellAnims(arc, 39, 38, heapId);
     GFL_ArcToolFree(arc);
@@ -192,7 +192,7 @@ static void IrcAppBar_LoadObjResource(IrcAppBar *bar, u32 vramType, u32 unused2,
 static void IrcAppBar_FreeObjResource(IrcAppBar *bar) {
     CellActorSystem_FreeCellAnims(bar->cellResource);
     CellActorSystem_FreeChars(bar->charResource);
-    CellActorSystem_FreePltt(bar->palRes);
+    CellActorSystem_FreePltt(bar->paletteResource);
 }
 
 static void IrcAppBar_CreateActor(IrcAppBar *bar, CellActorUnit *unit, u32 unused2, u32 surface, u8 priority,
@@ -204,7 +204,8 @@ static void IrcAppBar_CreateActor(IrcAppBar *bar, CellActorUnit *unit, u32 unuse
     setup.y = 96;
     setup.sequence = 0;
     setup.bgPriority = priority + 1;
-    bar->actors[0] = CellActor_Create(unit, bar->charResource, bar->palRes, bar->cellResource, &setup, surface, heapId);
+    bar->actors[0] =
+        CellActor_Create(unit, bar->charResource, bar->paletteResource, bar->cellResource, &setup, surface, heapId);
 }
 
 static void IrcAppBar_FreeActors(IrcAppBar *bar) {

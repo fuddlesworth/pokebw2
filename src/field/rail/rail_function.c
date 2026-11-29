@@ -24,7 +24,7 @@ static inline fx32 RailLineProgress_GetRatio(const RailLineProgress *progress) {
 
 static void RailMath_SlerpDirections(VecFx32 *out, const VecFx32 *a, const VecFx32 *b, fx32 t);
 static void InterpolateRailPointsGlobal(VecFx32 *out, const VecFx32 *a, const VecFx32 *b, fx32 t);
-static void FieldRailCamera_SetOrbit(FieldRailSystem *rail, u16 angle, s32 dist, VecFx32 *target);
+static void FieldRailCamera_SetOrbit(FieldRailSystem *rail, u16 angle, s32 distance, VecFx32 *target);
 static BOOL RailMath_TryProjectWorldPointToSegment(RailPoint *p0, RailPoint *p1, const VecFx32 *pos, VecFx32 *out,
                                                    fx32 *along, VecFx32 *cross);
 static void FieldRailCamera_ApplyPoint(FieldRailSystem *rail, RailUnit *unit, RailPoint *point);
@@ -539,7 +539,7 @@ void FieldRailCamera_BlendOrbit(FieldRailSystem *rail) {
     s32 pitchStep;
     s32 distanceStep;
     u16 angle;
-    s32 dist;
+    s32 distance;
     VecFx32 target;
 
     FieldRailSystem_GetFieldCamera(rail);
@@ -560,23 +560,23 @@ void FieldRailCamera_BlendOrbit(FieldRailSystem *rail) {
     pitchStep = positionV * (c1->params[0] - c0->params[0]) / length;
     angle = c0->params[0] + pitchStep;
     distanceStep = FX_Div(FX_Mul(c1->params[1] - c0->params[1], positionV << 12), length << 12);
-    dist = c0->params[1] + distanceStep;
+    distance = c0->params[1] + distanceStep;
     target.x = c0->params[2];
     target.y = c0->params[3];
     target.z = c0->params[4];
-    FieldRailCamera_SetOrbit(rail, angle, dist, &target);
+    FieldRailCamera_SetOrbit(rail, angle, distance, &target);
 }
 
 void FieldRailCamera_Orbit(FieldRailSystem *rail) {
     RailCamera *cam = GetRailCameraByCameraHandler(FieldRailSystem_GetCameraParentUnit(rail));
     u16 angle = cam->params[0];
-    s32 dist = cam->params[1];
+    s32 distance = cam->params[1];
     VecFx32 target = { cam->params[2], cam->params[3], cam->params[4] };
 
-    FieldRailCamera_SetOrbit(rail, angle, dist, &target);
+    FieldRailCamera_SetOrbit(rail, angle, distance, &target);
 }
 
-static void FieldRailCamera_SetOrbit(FieldRailSystem *rail, u16 angle, s32 dist, VecFx32 *target) {
+static void FieldRailCamera_SetOrbit(FieldRailSystem *rail, u16 angle, s32 distance, VecFx32 *target) {
     FieldCamera *camera = FieldRailSystem_GetFieldCamera(rail);
     VecFx32 diff;
     VecFx32 base;
@@ -594,8 +594,8 @@ static void FieldRailCamera_SetOrbit(FieldRailSystem *rail, u16 angle, s32 dist,
     diff.y = 0;
     VEC_Subtract(&diff, &base, &diff);
     VEC_Normalize(&diff, &dir);
-    eye.y = FX_Mul(FX_SinIdx(angle), dist);
-    horiz = FX_Mul(FX_CosIdx(angle), dist);
+    eye.y = FX_Mul(FX_SinIdx(angle), distance);
+    horiz = FX_Mul(FX_CosIdx(angle), distance);
     eye.x = FX_Mul(dir.x, horiz);
     eye.z = FX_Mul(dir.z, horiz);
     eye.x += base.x;
@@ -611,7 +611,7 @@ void FieldRailCamera_OrbitMovingPoint(FieldRailSystem *rail) {
     s32 length;
     s32 positionV;
     u16 angle;
-    s32 dist;
+    s32 distance;
     VecFx32 target;
 
     RailUnit_IsOnLine(unit);
@@ -619,11 +619,11 @@ void FieldRailCamera_OrbitMovingPoint(FieldRailSystem *rail) {
     positionV = GetCurrentLinePositionV(unit);
     cam = GetRailCameraByCameraHandler(unit);
     angle = cam->params[0];
-    dist = cam->params[1];
+    distance = cam->params[1];
     target.x = cam->params[2] + FX_Div(FX_Mul(cam->params[5] - cam->params[2], positionV * 0x1000), length * 0x1000);
     target.y = cam->params[3] + FX_Div(FX_Mul(cam->params[6] - cam->params[3], positionV * 0x1000), length * 0x1000);
     target.z = cam->params[4] + FX_Div(FX_Mul(cam->params[7] - cam->params[4], positionV * 0x1000), length * 0x1000);
-    FieldRailCamera_SetOrbit(rail, angle, dist, &target);
+    FieldRailCamera_SetOrbit(rail, angle, distance, &target);
 }
 
 void FieldRailCamera_YawFromPoint(FieldRailSystem *rail) {

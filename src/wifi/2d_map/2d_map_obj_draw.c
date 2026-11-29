@@ -44,7 +44,7 @@ static BOOL Wifi2DMap_OBJDrawWorkCleanCheck(const WIFI_2D_MAP_OBJDRAWWK *work);
 static WIFI_2D_MAP_OBJDRAWWK *Wifi2DMap_OBJDrawSystemCleanWorkGet(WIFI_2D_MAP_OBJDRAWSYS *sys);
 static u32 Wifi2DMap_OBJDrawWorkAnimTypeGet(const WIFI_2DCWK *drawWork, u32 status);
 static void Wifi2DMap_OBJDrawWorkFrameMatrixGet(const WIFI_2D_MAP_OBJDRAWWK *work, s16 *x, s16 *y);
-static void Wifi2DMap_OBJDrawWorkAnimSet(WIFI_2D_MAP_OBJDRAWWK *work, u32 anmType, u32 way);
+static void Wifi2DMap_OBJDrawWorkAnimSet(WIFI_2D_MAP_OBJDRAWWK *work, u32 animType, u32 way);
 
 // Whether an animation goes on from the frame it was left at when it starts again
 static const u8 sWifi2DMap_OBJDrawAnimKeepFrame[WIFI_2DC_ANMNUM] = {
@@ -251,17 +251,17 @@ static void Wifi2DMap_OBJDrawWorkFrameMatrixGet(const WIFI_2D_MAP_OBJDRAWWK *wor
     *y = pos.y;
 }
 
-static void Wifi2DMap_OBJDrawWorkAnimSet(WIFI_2D_MAP_OBJDRAWWK *work, u32 anmType, u32 way) {
+static void Wifi2DMap_OBJDrawWorkAnimSet(WIFI_2D_MAP_OBJDRAWWK *work, u32 animType, u32 way) {
     u16 frame;
     u16 lastAnim;
 
     frame = Wifi_2DC_WorkAnimFrameGet(work->drawWork);
     lastAnim = Wifi_2DC_WorkAnimTypeGet(work->drawWork);
-    Wifi_2DC_WorkPatAnimStart(work->drawWork, anmType, way);
+    Wifi_2DC_WorkPatAnimStart(work->drawWork, animType, way);
 
-    if (lastAnim != anmType) {
-        if (sWifi2DMap_OBJDrawAnimKeepFrame[anmType] == TRUE) {
-            if (work->lastAnim == anmType) {
+    if (lastAnim != animType) {
+        if (sWifi2DMap_OBJDrawAnimKeepFrame[animType] == TRUE) {
+            if (work->lastAnim == animType) {
                 Wifi_2DC_WorkAnimFrameSet(work->drawWork, work->lastAnimFrame);
             }
         }

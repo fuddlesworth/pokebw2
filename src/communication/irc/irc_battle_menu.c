@@ -78,7 +78,7 @@ struct IrcMenuWork {
     u16 heapId;
     BmpWin *buttonWins[IRC_MENU_BUTTON_WIN_MAX];
     ButtonMan *buttonManager;
-    MsgData *msgData;
+    MsgData *messageData;
     Font *font;
     GameData *gameData;
     u32 unk34;
@@ -100,14 +100,14 @@ struct IrcMenuWork {
     KeyCursor *keyCursor;
     // The scroll of the sub screen's background
     s32 bgScroll;
-    BmpWin *msgWin;
+    BmpWin *messageWindow;
     PrintStream *printStream;
-    TCBExManager *tcbMgr;
+    TCBExManager *tcbManager;
     PrintQueue *printQueue;
     AppTaskMenu *yesNoMenu;
     AppTaskMenuItem yesNoItems[2];
     AppTaskMenuRes *menuResource;
-    AppTaskMenuWin *menuWin;
+    AppTaskMenuWin *menuWindow;
     EventIRCWork *param;
     WaitIcon *waitIcon;
     // The sub screen's palettes kept while they are dimmed
@@ -408,7 +408,7 @@ static void IrcMenu_CreateWaitIcon(IrcMenuWork *work) {
         WaitIcon_Free(work->waitIcon);
         work->waitIcon = NULL;
     }
-    work->waitIcon = WaitIcon_CreateTCBEx(work->tcbMgr, work->msgWin, 15, 16, work->heapId);
+    work->waitIcon = WaitIcon_CreateTCBEx(work->tcbManager, work->messageWindow, 15, 16, work->heapId);
 }
 
 static void IrcMenu_ClearMessageWindow(IrcMenuWork *work) {
@@ -416,15 +416,15 @@ static void IrcMenu_ClearMessageWindow(IrcMenuWork *work) {
         WaitIcon_Free(work->waitIcon);
         work->waitIcon = NULL;
     }
-    BmpWindow_ClearFrame(work->msgWin, 2);
-    BmpWindow_ClearScreen(work->msgWin);
+    BmpWindow_ClearFrame(work->messageWindow, 2);
+    BmpWindow_ClearScreen(work->messageWindow);
     GFL_BGSystemQueueScriptLoad(5);
 }
 
 static void IrcMenu_FreeMessageWindow(IrcMenuWork *work) {
     IrcMenu_ClearMessageWindow(work);
-    BmpWindow_Free(work->msgWin);
-    work->msgWin = NULL;
+    BmpWindow_Free(work->messageWindow);
+    work->messageWindow = NULL;
 }
 
 // Creates the buttons' windows, with their messages centered on centerX and centerY where they are given
@@ -451,7 +451,7 @@ static void IrcMenu_CreateButtonWindows(int count, const u32 *messageIds, IrcMen
         work->buttonWins[i] =
             BmpWindow_CreateDynamic(7, rects[i].x, rects[i].y, rects[i].width, rects[i].height, 8, FALSE);
         GFL_BitmapFill(BmpWindow_GetBitmap(work->buttonWins[i]), 0);
-        GFL_MessageDataLoadStringBuffer(work->msgData, messageIds[i], work->stringBuf);
+        GFL_MessageDataLoadStringBuffer(work->messageData, messageIds[i], work->stringBuf);
         if (centerX != NULL) {
             x = centerX[i] - GFL_FontGetBlockWidth(work->stringBuf, work->font, 0) / 2;
         } else {
@@ -547,7 +547,7 @@ static void IrcMenu_LoadGraphics(IrcMenuWork *work) {
     work->saved = 0;
     work->stringBuf = GFL_StringBufCreate(300, work->heapId);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_BATTLE_MENU, work->heapId);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_BATTLE_MENU, work->heapId);
 
     arc = GFL_ArcSystemCreateFileHandle(ARCID_IRCBATTLE, work->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 1, PALTYPE_MAIN_BG, 0, 0, work->heapId);
@@ -599,7 +599,7 @@ static void IrcMenu_FreeGraphics(IrcMenuWork *work) {
     GFL_BGSystemFreeCharMemory(5, CHAR_POSITION(work->frameChars), CHAR_SIZE(work->frameChars));
     GFL_BGSystemReleaseBG(5);
     GFL_BGSystemReleaseBG(4);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_FontFree(work->font);
     GFL_StringBufFree(work->stringBuf);
     GFL_BGSystemSetBGEnabled(5, FALSE);
@@ -696,7 +696,7 @@ static BOOL IrcMenu_MainTouch(u32 button, IrcMenuWork *work) {
     case IRC_MENU_MAIN_TRADE:
     case IRC_MENU_MAIN_TRADE_2:
         if (howManyPartyPokesAreNotEggs(GameData_GetParty(work->gameData)) < 2) {
-            GFL_MessageDataLoadStringBuffer(work->msgData, IrBattleMenu_Text_NeedLeastTwoPokemon, work->stringBuf);
+            GFL_MessageDataLoadStringBuffer(work->messageData, IrBattleMenu_Text_NeedLeastTwoPokemon, work->stringBuf);
             IrcMenu_PrintMessage(work, FALSE);
             IrcMenu_SetStateAtLine(work, IrcMenu_WaitMessageTouch, 1011);
         } else {
@@ -1149,10 +1149,10 @@ static void IrcMenu_CreateYesNoMenu(IrcMenuWork *work) {
     init.width = 13;
     init.height = 3;
     work->yesNoItems[0].str = GFL_StringBufCreate(100, work->heapId);
-    GFL_MessageDataLoadStringBuffer(work->msgData, IrBattleMenu_Text_Yes, work->yesNoItems[0].str);
+    GFL_MessageDataLoadStringBuffer(work->messageData, IrBattleMenu_Text_Yes, work->yesNoItems[0].str);
     work->yesNoItems[0].color = PRINT_COLOR(14, 15, 3);
     work->yesNoItems[1].str = GFL_StringBufCreate(100, work->heapId);
-    GFL_MessageDataLoadStringBuffer(work->msgData, IrBattleMenu_Text_No, work->yesNoItems[1].str);
+    GFL_MessageDataLoadStringBuffer(work->messageData, IrBattleMenu_Text_No, work->yesNoItems[1].str);
     work->yesNoItems[1].color = PRINT_COLOR(14, 15, 3);
     work->yesNoItems[0].type = 0;
     work->yesNoItems[1].type = 0;
@@ -1164,8 +1164,8 @@ static void IrcMenu_CreateYesNoMenu(IrcMenuWork *work) {
 
 static BOOL IrcMenu_UpdateMessage(IrcMenuWork *work) {
     if (work->printStream != NULL) {
-        if (work->msgWin != NULL) {
-            KeyCursor_Update(work->keyCursor, work->printStream, work->msgWin);
+        if (work->messageWindow != NULL) {
+            KeyCursor_Update(work->keyCursor, work->printStream, work->messageWindow);
         }
         switch (PrintStream_GetState(work->printStream)) {
         case PRINT_STREAM_DONE:
@@ -1193,15 +1193,15 @@ static BOOL IrcMenu_UpdateMessage(IrcMenuWork *work) {
 static void IrcMenu_PrintMessage(IrcMenuWork *work, BOOL instant) {
     BmpWin *win;
 
-    if (work->msgWin == NULL) {
-        work->msgWin = BmpWindow_CreateDynamic(5, 1, 3, 30, 4, 11, TRUE);
+    if (work->messageWindow == NULL) {
+        work->messageWindow = BmpWindow_CreateDynamic(5, 1, 3, 30, 4, 11, TRUE);
     }
-    win = work->msgWin;
+    win = work->messageWindow;
     GFL_BitmapFill(BmpWindow_GetBitmap(win), 15);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
     if (!instant) {
         work->printStream = PrintStream_Create(win, 0, 0, work->stringBuf, work->font, TextSpeed_GetCurrentWait(),
-                                               work->tcbMgr, 2, work->heapId, 15);
+                                               work->tcbManager, 2, work->heapId, 15);
     } else {
         GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(win), 0, 0, work->stringBuf, work->font);
         work->printStream = NULL;
@@ -1215,7 +1215,7 @@ static void IrcMenu_PrintMessage(IrcMenuWork *work, BOOL instant) {
 static void IrcMenu_AskSave(IrcMenuWork *work) {
     IrcMenu_SetDimmed(work, TRUE);
     GFL_BGSystemFillScriptAsync(5, 0);
-    GFL_MessageDataLoadStringBuffer(work->msgData, IrBattleMenu_Text_WouldLikeSaveGame, work->stringBuf);
+    GFL_MessageDataLoadStringBuffer(work->messageData, IrBattleMenu_Text_WouldLikeSaveGame, work->stringBuf);
     IrcMenu_PrintMessage(work, FALSE);
     IrcMenu_SetStateAtLine(work, IrcMenu_WaitSaveQuestion, 0x76a);
 }
@@ -1223,8 +1223,8 @@ static void IrcMenu_AskSave(IrcMenuWork *work) {
 static void IrcMenu_WaitSave(IrcMenuWork *work) {
     if (GameData_UpdateSave(work->gameData) == 2) {
         IrcMenu_SetDimmed(work, FALSE);
-        BmpWindow_ClearFrame(work->msgWin, 2);
-        BmpWindow_ClearScreen(work->msgWin);
+        BmpWindow_ClearFrame(work->messageWindow, 2);
+        BmpWindow_ClearScreen(work->messageWindow);
         GFL_BGSystemQueueScriptLoad(5);
         if (work->mode == IRCBATTLEMATCH_MODE_SINGLE) {
             IrcMenu_SetStateAtLine(work, IrcMenu_ShowPlayerCountMenu, 0x77f);
@@ -1256,12 +1256,13 @@ static void IrcMenu_HandleSaveAnswer(IrcMenuWork *work) {
     if (AppTaskMenu_IsFlashFinished(work->yesNoMenu)) {
         if (AppTaskMenu_GetCursorPosition(work->yesNoMenu) == 0) {
             if (SaveControl_IsNewGameOverSave(GameData_GetSaveControl(work->gameData))) {
-                GFL_MessageDataLoadStringBuffer(work->msgData, IrBattleMenu_Text_ThereAlreadySavedGame,
+                GFL_MessageDataLoadStringBuffer(work->messageData, IrBattleMenu_Text_ThereAlreadySavedGame,
                                                 work->stringBuf);
                 IrcMenu_PrintMessage(work, FALSE);
                 IrcMenu_SetStateAtLine(work, IrcMenu_WaitSaveErrorDismiss, 0x7c2);
             } else {
-                GFL_MessageDataLoadStringBuffer(work->msgData, IrBattleMenu_Text_SavingDontTurnOff, work->stringBuf);
+                GFL_MessageDataLoadStringBuffer(work->messageData, IrBattleMenu_Text_SavingDontTurnOff,
+                                                work->stringBuf);
                 IrcMenu_PrintMessage(work, TRUE);
                 IrcMenu_CreateWaitIcon(work);
                 IrcMenu_SetStateAtLine(work, IrcMenu_StartSave, 0x7c8);
@@ -1319,7 +1320,7 @@ static BOOL IrcMenu_Init(GameProc *proc, u32 *state, void *param, void *data) {
     IrcMenu_LoadGraphics(work);
     work->objPalettes = GFL_HeapAllocate(work->heapId, 0x200, FALSE, "ircbattlemenu.c", 0x832);
     work->bgPalettes = GFL_HeapAllocate(work->heapId, 0x200, FALSE, "ircbattlemenu.c", 0x833);
-    work->tcbMgr = GFL_TCBExManagerCreate(work->heapId, work->heapId, 2, 0);
+    work->tcbManager = GFL_TCBExManagerCreate(work->heapId, work->heapId, 2, 0);
     work->keyCursor = KeyCursor_Create(15, FALSE, TRUE, work->heapId);
     work->printQueue = PrintQueue_CreateDefault(work->heapId);
     work->menuResource = AppTaskMenuResource_Create(5, 9, work->font, work->printQueue, work->heapId);
@@ -1351,12 +1352,12 @@ static BOOL IrcMenu_Main(GameProc *proc, u32 *state, void *param, void *data) {
     if (work->yesNoMenu != NULL) {
         AppTaskMenu_Update(work->yesNoMenu);
     }
-    if (work->menuWin != NULL) {
-        AppTaskMenuWindow_Update(work->menuWin);
+    if (work->menuWindow != NULL) {
+        AppTaskMenuWindow_Update(work->menuWindow);
     }
     GFL_BGSystemMoveBG(4, BG_MOVE_SET_Y, work->bgScroll);
     work->bgScroll--;
-    GFL_TCBExManagerUpdate(work->tcbMgr);
+    GFL_TCBExManagerUpdate(work->tcbManager);
     PrintQueue_Main(work->printQueue);
     CellActorSystem_Draw();
     if (!work->ending) {
@@ -1392,19 +1393,19 @@ static BOOL IrcMenu_End(GameProc *proc, u32 *state, void *param, void *data) {
         PrintStream_Delete(work->printStream);
     }
     KeyCursor_Free(work->keyCursor);
-    GFL_TCBExManagerFree(work->tcbMgr);
+    GFL_TCBExManagerFree(work->tcbManager);
     GFL_BGSystemReleaseBG(7);
     PrintQueue_Clear(work->printQueue);
     PrintQueue_Free(work->printQueue);
-    if (work->msgWin != NULL) {
-        BmpWindow_Free(work->msgWin);
+    if (work->messageWindow != NULL) {
+        BmpWindow_Free(work->messageWindow);
     }
     if (work->yesNoMenu != NULL) {
         AppTaskMenu_Free(work->yesNoMenu);
         work->yesNoMenu = NULL;
     }
-    if (work->menuWin != NULL) {
-        AppTaskMenuWindow_Free(work->menuWin);
+    if (work->menuWindow != NULL) {
+        AppTaskMenuWindow_Free(work->menuWindow);
     }
     AppTaskMenuResource_Free(work->menuResource);
     GFL_TCBRemove(work->vblankTask);

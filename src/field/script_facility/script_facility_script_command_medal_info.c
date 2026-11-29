@@ -15,7 +15,7 @@
 // The Join Avenue's command that shows a visitor's medals
 
 static void JoinAvenueCommand_FreeMedalInfo(void *arg);
-static ResortPerson *JoinAvenueCommand_GetMedalPerson(Field *field, FieldScriptEnv *env);
+static JoinAvenueFieldPerson *JoinAvenueCommand_GetMedalPerson(Field *field, FieldScriptEnv *env);
 
 BOOL ScriptCommand_Medalinfo_ShowMedalInfo(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
@@ -23,7 +23,7 @@ BOOL ScriptCommand_Medalinfo_ShowMedalInfo(VM *vm, FieldScriptEnv *env) {
     Field *field = GSYS_GetField(gsys);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     MedalInfoParam *param = GFL_HeapAllocate(HEAPID_GAMEEVENT, sizeof(MedalInfoParam), TRUE, "scrcmd_medalinfo.c", 88);
-    ResortPerson *person = JoinAvenueCommand_GetMedalPerson(field, env);
+    JoinAvenueFieldPerson *person = JoinAvenueCommand_GetMedalPerson(field, env);
     u16 date = JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_MEDAL_DATE, NULL);
     u16 name[8];
     u16 medal;
@@ -60,7 +60,7 @@ static void JoinAvenueCommand_FreeMedalInfo(void *arg) {
     GFL_HeapFree(param);
 }
 
-static ResortPerson *JoinAvenueCommand_GetMedalPerson(Field *field, FieldScriptEnv *env) {
+static JoinAvenueFieldPerson *JoinAvenueCommand_GetMedalPerson(Field *field, FieldScriptEnv *env) {
     JoinAvenuePeople *people = NULL;
 
     if (Field_CheckGimmickWorkPassword(field, 0)) {

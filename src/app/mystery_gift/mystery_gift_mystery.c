@@ -370,7 +370,7 @@ typedef struct {
     MysteryOamMessage oamMessage;
     MysteryList *list;
     u32 listCursors[4];
-    MysteryMsgWin *msgWin;
+    MysteryMsgWin *messageWindow;
     MysteryTextWin *unk288;
     MysteryTextWin *cardWindow;
     MysterySeq *seq;
@@ -380,7 +380,7 @@ typedef struct {
     Font *font;
     PrintQueue *queue;
     MsgData *scriptMessageData;
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     u32 receiveMode;
     MysteryNet *net;
@@ -449,7 +449,7 @@ static void MysteryBgScroll_SetEnabled(MysteryBgScroll *scroll, BOOL enabled);
 static void MysteryBgScroll_Slow(MysteryBgScroll *scroll);
 static void MysteryBgScroll_Fast(MysteryBgScroll *scroll);
 static void MysteryOamMessage_Init(MysteryOamMessage *msg, const MysteryActors *actors, CellActorUnit *unit,
-                                   PrintQueue *queue, MsgData *msgData, u32 msgId, Font *font, HeapID heapId);
+                                   PrintQueue *queue, MsgData *messageData, u32 messageId, Font *font, HeapID heapId);
 static void MysteryOamMessage_Exit(MysteryOamMessage *msg);
 static BOOL MysteryOamMessage_Update(MysteryOamMessage *msg);
 static u32 Mystery_GetSpriteBottom(BoxPkm *pkm, HeapID heapId);
@@ -482,13 +482,13 @@ static BOOL MysteryProc_Init(GameProc *proc, u32 *state, void *param, void *data
     MysteryActors_Init(&work->actors, MysteryGraphic_GetCellActorUnit(work->graphic), HEAPID_MYSTERY);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_MYSTERY);
     work->queue = PrintQueue_CreateDefault(HEAPID_MYSTERY);
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MYSTERY_GIFT, HEAPID_MYSTERY);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MYSTERY_GIFT, HEAPID_MYSTERY);
     work->scriptMessageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520, HEAPID_MYSTERY);
     work->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_MYSTERY);
     work->seq = MysterySequence_Create(work, MysterySequence_Start, HEAPID_MYSTERY);
-    work->msgWin = MysteryMessageWindow_Create(1, 15, work->queue, work->font, HEAPID_MYSTERY);
-    MysteryMessageWindow_DrawFrame(work->msgWin, 10, 14);
+    work->messageWindow = MysteryMessageWindow_Create(1, 15, work->queue, work->font, HEAPID_MYSTERY);
+    MysteryMessageWindow_DrawFrame(work->messageWindow, 10, 14);
     work->net = MysteryNet_Create(GameData_GetSaveControl(work->gameData), HEAPID_MYSTERY);
     MysteryBgScroll_Init(&work->scroll, &work->actors, HEAPID_MYSTERY);
     MysteryBgScroll_SetSpeed(&work->scroll, MYSTERY_SCROLL_SLOW);
@@ -502,13 +502,13 @@ static BOOL MysteryProc_Exit(GameProc *proc, u32 *state, void *param, void *data
 
     MysteryBgScroll_Exit(&work->scroll);
     MysteryNet_Delete(work->net);
-    if (work->msgWin != NULL) {
-        MysteryMessageWindow_Delete(work->msgWin);
+    if (work->messageWindow != NULL) {
+        MysteryMessageWindow_Delete(work->messageWindow);
     }
     MysterySequence_Delete(work->seq);
     GFL_WordSetSystemFree(work->wordSet);
     GFL_MessageDataFree(work->scriptMessageData);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     PrintQueue_Free(work->queue);
     GFL_FontFree(work->font);
     MysteryActors_Exit(&work->actors);
@@ -536,8 +536,8 @@ static BOOL MysteryProc_Main(GameProc *proc, u32 *state, void *param, void *data
     }
     MysteryBgScroll_Main(&work->scroll);
     PrintQueue_Main(work->queue);
-    if (work->msgWin != NULL) {
-        MysteryMessageWindow_Update(work->msgWin);
+    if (work->messageWindow != NULL) {
+        MysteryMessageWindow_Update(work->messageWindow);
     }
     if (work->cardWindow != NULL) {
         MysteryTextWindow_Update(work->cardWindow);
@@ -716,7 +716,7 @@ static BOOL MysteryParticle_IsActive(MysteryParticle *particle) {
 static void MysterySequence_Start(MysterySeq *seq, u32 *state, void *data) {
     MysteryWork *work = data;
 
-    MysteryMessageWindow_Print(work->msgWin, work->msgData, 0, MYSTERY_PRINT_QUEUE);
+    MysteryMessageWindow_Print(work->messageWindow, work->messageData, 0, MYSTERY_PRINT_QUEUE);
     Mystery_CreateList(work, LIST_TOP, HEAPID_MYSTERY);
     MysterySequence_SetNext(seq, MysterySequence_FadeIn);
 }
@@ -767,7 +767,7 @@ static void MysterySequence_Top(MysterySeq *seq, u32 *state, void *data) {
             *state = TOP_STATE_SHOW_RECEIVE_PROMPT;
             break;
         }
-        MysteryMessageWindow_Print(work->msgWin, work->msgData, 0, MYSTERY_PRINT_QUEUE);
+        MysteryMessageWindow_Print(work->messageWindow, work->messageData, 0, MYSTERY_PRINT_QUEUE);
         if (work->list == NULL) {
             Mystery_CreateList(work, LIST_TOP, HEAPID_MYSTERY);
         }
@@ -795,7 +795,7 @@ static void MysterySequence_Top(MysterySeq *seq, u32 *state, void *data) {
             }
             if (full) {
                 if (noneDelivered) {
-                    MysteryMessageWindow_Print(work->msgWin, work->msgData,
+                    MysteryMessageWindow_Print(work->messageWindow, work->messageData,
                                                MysteryGiftSave_GetKind(work->giftSave) == MG_DATA_OUTSIDE ? 0x43 : 0x3a,
                                                MYSTERY_PRINT_STREAM);
                     MysterySequence_SetReturn(seq, TOP_STATE_SHOW_MENU);
@@ -819,7 +819,7 @@ static void MysterySequence_Top(MysterySeq *seq, u32 *state, void *data) {
         }
         break;
     case TOP_STATE_SHOW_RECEIVE_PROMPT:
-        MysteryMessageWindow_Print(work->msgWin, work->msgData, 4, MYSTERY_PRINT_STREAM);
+        MysteryMessageWindow_Print(work->messageWindow, work->messageData, 4, MYSTERY_PRINT_STREAM);
         MysterySequence_SetReturn(seq, TOP_STATE_OPEN_RECEIVE_CONFIRM);
         *state = TOP_STATE_WAIT_MESSAGE;
         break;
@@ -851,7 +851,7 @@ static void MysterySequence_Top(MysterySeq *seq, u32 *state, void *data) {
     case TOP_STATE_SHOW_METHOD_MENU:
         Mystery_DeleteList(work);
         Mystery_CreateList(work, LIST_RECEIVE, HEAPID_MYSTERY);
-        MysteryMessageWindow_Print(work->msgWin, work->msgData, 7, MYSTERY_PRINT_QUEUE);
+        MysteryMessageWindow_Print(work->messageWindow, work->messageData, 7, MYSTERY_PRINT_QUEUE);
         *state = TOP_STATE_WAIT_METHOD_MENU;
         break;
     case TOP_STATE_WAIT_METHOD_MENU:
@@ -886,14 +886,14 @@ static void MysterySequence_Top(MysterySeq *seq, u32 *state, void *data) {
     case TOP_STATE_SHOW_METHOD_PROMPT:
         switch (work->receiveMode) {
         case RECEIVE_WIRELESS:
-            MysteryMessageWindow_Print(work->msgWin, work->msgData, 0x11, MYSTERY_PRINT_STREAM);
+            MysteryMessageWindow_Print(work->messageWindow, work->messageData, 0x11, MYSTERY_PRINT_STREAM);
             MysterySequence_SetReturn(seq, TOP_STATE_OPEN_METHOD_CONFIRM);
             *state = TOP_STATE_WAIT_MESSAGE;
             break;
         case RECEIVE_WIFI:
             break;
         case RECEIVE_INFRARED:
-            MysteryMessageWindow_Print(work->msgWin, work->msgData, 0x17, MYSTERY_PRINT_STREAM);
+            MysteryMessageWindow_Print(work->messageWindow, work->messageData, 0x17, MYSTERY_PRINT_STREAM);
             MysterySequence_SetReturn(seq, TOP_STATE_OPEN_METHOD_CONFIRM);
             *state = TOP_STATE_WAIT_MESSAGE;
             break;
@@ -944,7 +944,7 @@ static void MysterySequence_Top(MysterySeq *seq, u32 *state, void *data) {
         }
         break;
     case TOP_STATE_SHOW_FULL_PROMPT:
-        MysteryMessageWindow_Print(work->msgWin, work->msgData, 0x3e, MYSTERY_PRINT_STREAM);
+        MysteryMessageWindow_Print(work->messageWindow, work->messageData, 0x3e, MYSTERY_PRINT_STREAM);
         MysterySequence_SetReturn(seq, TOP_STATE_OPEN_FULL_CONFIRM);
         *state = TOP_STATE_WAIT_MESSAGE;
         break;
@@ -965,7 +965,7 @@ static void MysterySequence_Top(MysterySeq *seq, u32 *state, void *data) {
         }
         break;
     case TOP_STATE_WAIT_MESSAGE:
-        if (MysteryMessageWindow_IsDone(work->msgWin)) {
+        if (MysteryMessageWindow_IsDone(work->messageWindow)) {
             MysterySequence_Return(seq);
         }
         break;
@@ -978,7 +978,7 @@ static void MysterySequence_About(MysterySeq *seq, u32 *state, void *data) {
 
     switch (*state) {
     case ABOUT_STATE_SHOW_MENU:
-        MysteryMessageWindow_Print(work->msgWin, work->msgData, 0x2f, MYSTERY_PRINT_QUEUE);
+        MysteryMessageWindow_Print(work->messageWindow, work->messageData, 0x2f, MYSTERY_PRINT_QUEUE);
         Mystery_CreateList(work, LIST_ABOUT, HEAPID_MYSTERY);
         *state = ABOUT_STATE_WAIT_MENU;
         break;
@@ -989,15 +989,15 @@ static void MysterySequence_About(MysterySeq *seq, u32 *state, void *data) {
         }
         Mystery_DeleteList(work);
         if (ret == ABOUT_CHOICE_GIFT) {
-            MysteryMessageWindow_Print(work->msgWin, work->msgData, 0x35, MYSTERY_PRINT_STREAM);
+            MysteryMessageWindow_Print(work->messageWindow, work->messageData, 0x35, MYSTERY_PRINT_STREAM);
             MysterySequence_SetReturn(seq, ABOUT_STATE_SHOW_MENU);
             *state = ABOUT_STATE_WAIT_MESSAGE;
         } else if (ret == ABOUT_CHOICE_ALBUM) {
-            MysteryMessageWindow_Print(work->msgWin, work->msgData, 0x36, MYSTERY_PRINT_STREAM);
+            MysteryMessageWindow_Print(work->messageWindow, work->messageData, 0x36, MYSTERY_PRINT_STREAM);
             MysterySequence_SetReturn(seq, ABOUT_STATE_SHOW_MENU);
             *state = ABOUT_STATE_WAIT_MESSAGE;
         } else if (ret == ABOUT_CHOICE_FULL_ALBUM) {
-            MysteryMessageWindow_Print(work->msgWin, work->msgData, 0x37, MYSTERY_PRINT_STREAM);
+            MysteryMessageWindow_Print(work->messageWindow, work->messageData, 0x37, MYSTERY_PRINT_STREAM);
             MysterySequence_SetReturn(seq, ABOUT_STATE_SHOW_MENU);
             *state = ABOUT_STATE_WAIT_MESSAGE;
         } else if (ret == ABOUT_CHOICE_BACK) {
@@ -1005,7 +1005,7 @@ static void MysterySequence_About(MysterySeq *seq, u32 *state, void *data) {
         }
         break;
     case ABOUT_STATE_WAIT_MESSAGE:
-        if (MysteryMessageWindow_IsDone(work->msgWin)) {
+        if (MysteryMessageWindow_IsDone(work->messageWindow)) {
             MysterySequence_Return(seq);
         }
         break;
@@ -1031,7 +1031,7 @@ static void MysterySequence_Receive(MysterySeq *seq, u32 *state, void *data) {
             MysteryNet_ChangeState(work->net, MYSTERY_NET_STATE_IRC_START);
             break;
         }
-        MysteryMessageWindow_Print(work->msgWin, work->msgData, 0x1a, MYSTERY_PRINT_QUEUE);
+        MysteryMessageWindow_Print(work->messageWindow, work->messageData, 0x1a, MYSTERY_PRINT_QUEUE);
         work->wait = 0;
         *state = RECEIVE_STATE_WAIT_DATA;
         break;
@@ -1085,7 +1085,7 @@ static void MysterySequence_Receive(MysterySeq *seq, u32 *state, void *data) {
         }
         break;
     case RECEIVE_STATE_SHOW_STOPPING:
-        MysteryMessageWindow_Print(work->msgWin, work->msgData, 0x39, MYSTERY_PRINT_WAIT_ICON);
+        MysteryMessageWindow_Print(work->messageWindow, work->messageData, 0x39, MYSTERY_PRINT_WAIT_ICON);
         MysterySequence_SetReturn(seq, RECEIVE_STATE_WAIT_STOPPING);
         *state = RECEIVE_STATE_WAIT_MESSAGE;
         break;
@@ -1093,7 +1093,7 @@ static void MysterySequence_Receive(MysterySeq *seq, u32 *state, void *data) {
         work->wait++;
         if (MysteryNet_GetState(work->net) == MYSTERY_NET_STATE_IDLE && work->wait > 30) {
             work->wait = 0;
-            MysteryMessageWindow_Print(work->msgWin, work->msgData, 0x3c, MYSTERY_PRINT_STREAM);
+            MysteryMessageWindow_Print(work->messageWindow, work->messageData, 0x3c, MYSTERY_PRINT_STREAM);
             MysterySequence_SetReturn(seq, RECEIVE_STATE_RETURN_TOP);
             *state = RECEIVE_STATE_WAIT_MESSAGE;
         }
@@ -1104,7 +1104,7 @@ static void MysterySequence_Receive(MysterySeq *seq, u32 *state, void *data) {
     case RECEIVE_STATE_SHOW_CARD:
         Mystery_CreateList(work, LIST_RECEIVED, HEAPID_MYSTERY);
         Mystery_CreateCardWindow(work, HEAPID_MYSTERY);
-        MysteryMessageWindow_Print(work->msgWin, work->msgData, 0x1b, MYSTERY_PRINT_QUEUE);
+        MysteryMessageWindow_Print(work->messageWindow, work->messageData, 0x1b, MYSTERY_PRINT_QUEUE);
         *state = RECEIVE_STATE_WAIT_CARD;
         break;
     case RECEIVE_STATE_WAIT_CARD:
@@ -1112,7 +1112,7 @@ static void MysterySequence_Receive(MysterySeq *seq, u32 *state, void *data) {
         ret = Mystery_UpdateList(work);
         if (ret != MYSTERY_MENU_NONE) {
             if (ret == RECEIVED_CHOICE_CARD) {
-                MysteryMessageWindow_Print(work->msgWin, work->msgData, 0x1f, MYSTERY_PRINT_STREAM);
+                MysteryMessageWindow_Print(work->messageWindow, work->messageData, 0x1f, MYSTERY_PRINT_STREAM);
                 MysterySequence_SetReturn(seq, RECEIVE_STATE_OPEN_ACCEPT_CONFIRM);
                 *state = RECEIVE_STATE_WAIT_MESSAGE;
             } else if (ret == MYSTERY_MENU_CANCEL) {
@@ -1122,7 +1122,7 @@ static void MysterySequence_Receive(MysterySeq *seq, u32 *state, void *data) {
             cancel = TRUE;
         }
         if (cancel) {
-            MysteryMessageWindow_Print(work->msgWin, work->msgData, 0x1c, MYSTERY_PRINT_STREAM);
+            MysteryMessageWindow_Print(work->messageWindow, work->messageData, 0x1c, MYSTERY_PRINT_STREAM);
             MysterySequence_SetReturn(seq, RECEIVE_STATE_OPEN_CANCEL_CONFIRM);
             *state = RECEIVE_STATE_WAIT_MESSAGE;
         }
@@ -1171,12 +1171,12 @@ static void MysterySequence_Receive(MysterySeq *seq, u32 *state, void *data) {
         }
         break;
     case RECEIVE_STATE_SHOW_ALREADY_RECEIVED:
-        MysteryMessageWindow_Print(work->msgWin, work->msgData, 0x3b, MYSTERY_PRINT_STREAM);
+        MysteryMessageWindow_Print(work->messageWindow, work->messageData, 0x3b, MYSTERY_PRINT_STREAM);
         MysterySequence_SetReturn(seq, RECEIVE_STATE_CLEANUP);
         *state = RECEIVE_STATE_WAIT_MESSAGE;
         break;
     case RECEIVE_STATE_SHOW_INVALID:
-        MysteryMessageWindow_Print(work->msgWin, work->msgData, 0x41, MYSTERY_PRINT_STREAM);
+        MysteryMessageWindow_Print(work->messageWindow, work->messageData, 0x41, MYSTERY_PRINT_STREAM);
         MysterySequence_SetReturn(seq, RECEIVE_STATE_CLEANUP);
         *state = RECEIVE_STATE_WAIT_MESSAGE;
         break;
@@ -1186,7 +1186,7 @@ static void MysterySequence_Receive(MysterySeq *seq, u32 *state, void *data) {
         MysterySequence_SetNext(seq, MysterySequence_Top);
         break;
     case RECEIVE_STATE_WAIT_MESSAGE:
-        if (MysteryMessageWindow_IsDone(work->msgWin)) {
+        if (MysteryMessageWindow_IsDone(work->messageWindow)) {
             MysterySequence_Return(seq);
         }
         break;
@@ -1204,7 +1204,7 @@ static void MysterySequence_Received(MysterySeq *seq, u32 *state, void *data) {
         MysteryEffect_Init(&work->effect, MysteryGraphic_GetCellActorUnit(work->graphic), &work->recv, work->gameData,
                            &work->actors, &work->bg, &work->scroll, HEAPID_MYSTERY);
         MysteryEffect_Start(&work->effect, MYSTERY_EFFECT_FALL);
-        MysteryMessageWindow_Print(work->msgWin, work->msgData, 0x22, MYSTERY_PRINT_WAIT_ICON);
+        MysteryMessageWindow_Print(work->messageWindow, work->messageData, 0x22, MYSTERY_PRINT_WAIT_ICON);
         *state = RECEIVED_STATE_ENABLE_EFFECT_BG;
         break;
     case RECEIVED_STATE_ENABLE_EFFECT_BG:
@@ -1212,7 +1212,7 @@ static void MysterySequence_Received(MysterySeq *seq, u32 *state, void *data) {
         *state = RECEIVED_STATE_WAIT_MESSAGE;
         break;
     case RECEIVED_STATE_WAIT_MESSAGE:
-        if (MysteryMessageWindow_IsDone(work->msgWin)) {
+        if (MysteryMessageWindow_IsDone(work->messageWindow)) {
             *state = RECEIVED_STATE_RUN_EFFECT;
         }
         break;
@@ -1242,18 +1242,18 @@ static void MysterySequence_Received(MysterySeq *seq, u32 *state, void *data) {
         }
         break;
     case RECEIVED_STATE_SHOW_SAVED:
-        MysteryMessageWindow_Print(work->msgWin, work->msgData, 0x23, MYSTERY_PRINT_STREAM);
+        MysteryMessageWindow_Print(work->messageWindow, work->messageData, 0x23, MYSTERY_PRINT_STREAM);
         *state = RECEIVED_STATE_WAIT_SAVED;
         break;
     case RECEIVED_STATE_WAIT_SAVED:
-        if (MysteryMessageWindow_IsDone(work->msgWin)) {
+        if (MysteryMessageWindow_IsDone(work->messageWindow)) {
             *state = RECEIVED_STATE_CLEANUP_EFFECT;
         }
         break;
     case RECEIVED_STATE_CLEANUP_EFFECT:
         MysteryEffect_Exit(&work->effect);
-        MysteryMessageWindow_Delete(work->msgWin);
-        work->msgWin = NULL;
+        MysteryMessageWindow_Delete(work->messageWindow);
+        work->messageWindow = NULL;
         Mystery_DeleteList(work);
         G2_BlendNone();
         MysteryGraphic_End3D(work->graphic);
@@ -1278,7 +1278,7 @@ static void MysterySequence_Received(MysterySeq *seq, u32 *state, void *data) {
         setup.pokemonPalette = 13;
         setup.unit = MysteryGraphic_GetCellActorUnit(work->graphic);
         setup.giftSave = work->giftSave;
-        setup.msgData = work->msgData;
+        setup.messageData = work->messageData;
         setup.font = work->font;
         setup.queue = work->queue;
         setup.wordSet = work->wordSet;
@@ -1312,7 +1312,7 @@ static void MysterySequence_Received(MysterySeq *seq, u32 *state, void *data) {
         break;
     case RECEIVED_STATE_CREATE_KEY_HINT:
         MysteryOamMessage_Init(&work->oamMessage, &work->actors, MysteryGraphic_GetCellActorUnit(work->graphic),
-                               work->queue, work->msgData, 0x4c, work->font, HEAPID_MYSTERY);
+                               work->queue, work->messageData, 0x4c, work->font, HEAPID_MYSTERY);
         MysteryOamMessage_Update(&work->oamMessage);
         *state = RECEIVED_STATE_WAIT_KEY_HINT;
         break;
@@ -1343,8 +1343,8 @@ static void MysterySequence_Album(MysterySeq *seq, u32 *state, void *data) {
     case ALBUM_SEQUENCE_STATE_CREATE_VIEW:
         MysteryBgScroll_SetEnabled(&work->scroll, FALSE);
         Mystery_DeleteList(work);
-        MysteryMessageWindow_Delete(work->msgWin);
-        work->msgWin = NULL;
+        MysteryMessageWindow_Delete(work->messageWindow);
+        work->messageWindow = NULL;
         MI_CpuFill8(&setup, 0, sizeof(setup));
         setup.mode = MYSTERY_CARD_VIEW_MODE_ALBUM;
         setup.unit = MysteryGraphic_GetCellActorUnit(work->graphic);
@@ -1352,7 +1352,7 @@ static void MysterySequence_Album(MysterySeq *seq, u32 *state, void *data) {
         setup.font = work->font;
         setup.queue = work->queue;
         setup.wordSet = work->wordSet;
-        setup.msgData = work->msgData;
+        setup.messageData = work->messageData;
         setup.gameData = work->gameData;
         work->cardView = MysteryCardView_Create(&setup, HEAPID_MYSTERY);
         *state = ALBUM_SEQUENCE_STATE_FADE_IN;
@@ -1379,8 +1379,8 @@ static void MysterySequence_Album(MysterySeq *seq, u32 *state, void *data) {
         work->cardView = NULL;
         MysteryBg_Load(&work->bg, MYSTERY_BG_MENU);
         MysteryActors_LoadPalette(&work->actors, HEAPID_MYSTERY);
-        work->msgWin = MysteryMessageWindow_Create(1, 15, work->queue, work->font, HEAPID_MYSTERY);
-        MysteryMessageWindow_DrawFrame(work->msgWin, 10, 14);
+        work->messageWindow = MysteryMessageWindow_Create(1, 15, work->queue, work->font, HEAPID_MYSTERY);
+        MysteryMessageWindow_DrawFrame(work->messageWindow, 10, 14);
         Mystery_CreateList(work, LIST_TOP, HEAPID_MYSTERY);
         G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 4, 0x18, 15, 3);
         *state = ALBUM_SEQUENCE_STATE_FADE_IN_MENU;
@@ -1417,8 +1417,8 @@ static void MysterySequence_AlbumFull(MysterySeq *seq, u32 *state, void *data) {
     case FULL_ALBUM_SEQUENCE_STATE_CREATE_VIEW:
         MysteryBgScroll_SetEnabled(&work->scroll, FALSE);
         Mystery_DeleteList(work);
-        MysteryMessageWindow_Delete(work->msgWin);
-        work->msgWin = NULL;
+        MysteryMessageWindow_Delete(work->messageWindow);
+        work->messageWindow = NULL;
         MI_CpuFill8(&setup, 0, sizeof(setup));
         setup.mode = MYSTERY_CARD_VIEW_MODE_MAKE_ROOM;
         setup.unit = MysteryGraphic_GetCellActorUnit(work->graphic);
@@ -1426,7 +1426,7 @@ static void MysterySequence_AlbumFull(MysterySeq *seq, u32 *state, void *data) {
         setup.font = work->font;
         setup.queue = work->queue;
         setup.wordSet = work->wordSet;
-        setup.msgData = work->msgData;
+        setup.messageData = work->messageData;
         setup.gameData = work->gameData;
         work->cardView = MysteryCardView_Create(&setup, HEAPID_MYSTERY);
         *state = FULL_ALBUM_SEQUENCE_STATE_FADE_IN;
@@ -1453,8 +1453,8 @@ static void MysterySequence_AlbumFull(MysterySeq *seq, u32 *state, void *data) {
         work->cardView = NULL;
         MysteryBg_Load(&work->bg, MYSTERY_BG_MENU);
         MysteryActors_LoadPalette(&work->actors, HEAPID_MYSTERY);
-        work->msgWin = MysteryMessageWindow_Create(1, 15, work->queue, work->font, HEAPID_MYSTERY);
-        MysteryMessageWindow_DrawFrame(work->msgWin, 10, 14);
+        work->messageWindow = MysteryMessageWindow_Create(1, 15, work->queue, work->font, HEAPID_MYSTERY);
+        MysteryMessageWindow_DrawFrame(work->messageWindow, 10, 14);
         G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 4, 0x18, 15, 3);
         *state = FULL_ALBUM_SEQUENCE_STATE_FADE_IN_MENU;
         break;
@@ -1500,9 +1500,9 @@ static void MysterySequence_WifiLogin(MysterySeq *seq, u32 *state, void *data) {
         }
         break;
     case WIFI_LOGIN_STATE_FREE_GRAPHICS:
-        if (work->msgWin != NULL) {
-            MysteryMessageWindow_Delete(work->msgWin);
-            work->msgWin = NULL;
+        if (work->messageWindow != NULL) {
+            MysteryMessageWindow_Delete(work->messageWindow);
+            work->messageWindow = NULL;
         }
         MysteryActors_Exit(&work->actors);
         MysteryBg_Exit(&work->bg);
@@ -1531,8 +1531,8 @@ static void MysterySequence_WifiLogin(MysterySeq *seq, u32 *state, void *data) {
         work->graphic = MysteryGraphic_Create(1, HEAPID_MYSTERY);
         MysteryBg_Init(&work->bg, HEAPID_MYSTERY);
         MysteryActors_Init(&work->actors, MysteryGraphic_GetCellActorUnit(work->graphic), HEAPID_MYSTERY);
-        work->msgWin = MysteryMessageWindow_Create(1, 15, work->queue, work->font, HEAPID_MYSTERY);
-        MysteryMessageWindow_DrawFrame(work->msgWin, 10, 14);
+        work->messageWindow = MysteryMessageWindow_Create(1, 15, work->queue, work->font, HEAPID_MYSTERY);
+        MysteryMessageWindow_DrawFrame(work->messageWindow, 10, 14);
         G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 4, 0x18, 15, 3);
         GFL_NetSetIconScreen(TRUE, HEAPID_MYSTERY);
         GFL_SoundBGMPlay(SEQ_BGM_WIFI_PRESENT, 0xffff);
@@ -1580,11 +1580,11 @@ static void MysterySequence_WirelessOff(MysterySeq *seq, u32 *state, void *data)
 
     switch (*state) {
     case WIRELESS_OFF_STATE_SHOW_MESSAGE:
-        MysteryMessageWindow_Print(work->msgWin, work->scriptMessageData, 0x16, MYSTERY_PRINT_STREAM);
+        MysteryMessageWindow_Print(work->messageWindow, work->scriptMessageData, 0x16, MYSTERY_PRINT_STREAM);
         *state = WIRELESS_OFF_STATE_WAIT_MESSAGE;
         break;
     case WIRELESS_OFF_STATE_WAIT_MESSAGE:
-        if (MysteryMessageWindow_IsDone(work->msgWin)) {
+        if (MysteryMessageWindow_IsDone(work->messageWindow)) {
             MysterySequence_SetNext(seq, MysterySequence_Top);
         }
         break;
@@ -1596,7 +1596,7 @@ static void Mystery_CreateYesNumber(MysteryWork *work, u32 unused, HeapID heapId
 
     if (work->yesNumber == NULL) {
         MI_CpuFill8(&setup, 0, sizeof(setup));
-        setup.msgData = work->msgData;
+        setup.messageData = work->messageData;
         setup.font = work->font;
         setup.queue = work->queue;
         setup.messageIds[MYSTERY_CONFIRM_YES] = 5;
@@ -1639,7 +1639,7 @@ static void Mystery_CreateList(MysteryWork *work, u32 type, HeapID heapId) {
         setup.cursorPos = &work->listCursors[type];
         switch (type) {
         case LIST_TOP:
-            setup.msgData = work->msgData;
+            setup.messageData = work->messageData;
             setup.items[TOP_CHOICE_RECEIVE] = 1;
             setup.items[TOP_CHOICE_ALBUM] = 2;
             setup.items[TOP_CHOICE_INFO] = 0x34;
@@ -1647,7 +1647,7 @@ static void Mystery_CreateList(MysteryWork *work, u32 type, HeapID heapId) {
             setup.count = TOP_CHOICE_MAX;
             break;
         case LIST_RECEIVE:
-            setup.msgData = work->msgData;
+            setup.messageData = work->messageData;
             setup.items[RECEIVE_CHOICE_WIRELESS] = 8;
             setup.items[RECEIVE_CHOICE_WIFI] = 9;
             setup.items[RECEIVE_CHOICE_INFRARED] = 10;
@@ -1655,7 +1655,7 @@ static void Mystery_CreateList(MysteryWork *work, u32 type, HeapID heapId) {
             setup.count = RECEIVE_CHOICE_MAX;
             break;
         case LIST_RECEIVED:
-            setup.msgData = NULL;
+            setup.messageData = NULL;
             setup.items[RECEIVED_CHOICE_CARD] = (u32)GFL_StringBufCreate(37, heapId);
             GFL_StringBufLoadFixedString((StrBuf *)setup.items[RECEIVED_CHOICE_CARD], work->recv.gift.title, 37);
             setup.count = RECEIVED_CHOICE_MAX;
@@ -1664,7 +1664,7 @@ static void Mystery_CreateList(MysteryWork *work, u32 type, HeapID heapId) {
             setup.cursorSequence = 10;
             break;
         case LIST_ABOUT:
-            setup.msgData = work->msgData;
+            setup.messageData = work->messageData;
             setup.items[ABOUT_CHOICE_GIFT] = 0x30;
             setup.items[ABOUT_CHOICE_ALBUM] = 0x31;
             setup.items[ABOUT_CHOICE_FULL_ALBUM] = 0x32;
@@ -1685,7 +1685,7 @@ static void Mystery_CreateList(MysteryWork *work, u32 type, HeapID heapId) {
         GFL_BGSystemLoadScript(2);
         GFL_BGSystemSetBGEnabled(2, TRUE);
         work->list = MysteryList_Create(&setup, heapId);
-        if (setup.msgData == NULL) {
+        if (setup.messageData == NULL) {
             for (i = 0; i < 4; i++) {
                 if (setup.items[i] != 0) {
                     GFL_StringBufFree((StrBuf *)setup.items[i]);
@@ -1732,7 +1732,7 @@ static void Mystery_CreateCardWindow(MysteryWork *work, HeapID heapId) {
         entries[1].str = GFL_StringBufCreate(253, heapId);
         GFL_StringBufLoadFixedString(entries[1].str, work->recv.text, 253);
         work->cardWindow =
-            MysteryTextWindow_Create(0, entries, 2, 4, 15, work->queue, work->msgData, work->font, heapId);
+            MysteryTextWindow_Create(0, entries, 2, 4, 15, work->queue, work->messageData, work->font, heapId);
         GFL_StringBufFree(entries[0].str);
         GFL_StringBufFree(entries[1].str);
         MysteryBg_Load(&work->bg, MYSTERY_BG_CARD_TEXT);
@@ -2180,7 +2180,7 @@ static void MysteryBgScroll_Fast(MysteryBgScroll *scroll) {
 }
 
 static void MysteryOamMessage_Init(MysteryOamMessage *msg, const MysteryActors *actors, CellActorUnit *unit,
-                                   PrintQueue *queue, MsgData *msgData, u32 msgId, Font *font, HeapID heapId) {
+                                   PrintQueue *queue, MsgData *messageData, u32 messageId, Font *font, HeapID heapId) {
     CellActorSetup setup;
 
     MI_CpuFill8(msg, 0, sizeof(MysteryOamMessage));
@@ -2194,7 +2194,7 @@ static void MysteryOamMessage_Init(MysteryOamMessage *msg, const MysteryActors *
     msg->text = MysteryOamText_Create(&setup, 8, 2, actors->palette, 3, 0, msg->bmpOam, queue, heapId);
     MysteryOamText_SetColor(msg->text, PRINT_COLOR(1, 3, 0));
     MysteryOamText_SetAlign(msg->text, 0, 0, 1);
-    MysteryOamText_Print(msg->text, msgData, msgId, font);
+    MysteryOamText_Print(msg->text, messageData, messageId, font);
     CellActor_SetVisible(MysteryActors_GetActor(actors, ACTOR_HINT), TRUE);
 }
 

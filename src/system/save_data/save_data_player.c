@@ -99,7 +99,7 @@ void PlayerSave_SaveFollowWork(PlayerSave *playerSave, const FieldFollowWk *work
     playerSave->followIsPersistent = work->isPersistent;
     playerSave->followOriginActorId = work->originActorId;
     playerSave->followObjCode = work->objCode;
-    playerSave->followScriptId = work->scrId;
+    playerSave->followScriptId = work->scriptId;
     playerSave->followTrainerId = work->trainerId;
 }
 
@@ -108,7 +108,7 @@ void PlayerSave_LoadFollowWork(PlayerSave *playerSave, FieldFollowWk *work) {
     work->isPersistent = playerSave->followIsPersistent;
     work->originActorId = playerSave->followOriginActorId;
     work->objCode = playerSave->followObjCode;
-    work->scrId = playerSave->followScriptId;
+    work->scriptId = playerSave->followScriptId;
     work->trainerId = playerSave->followTrainerId;
 }
 

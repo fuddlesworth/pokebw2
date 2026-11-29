@@ -19,7 +19,7 @@ struct ChatotEventWork {
     Field *field;
     FieldPlayer *player;
     PartyPkm *pkm;
-    MsgData *msgData;
+    MsgData *messageData;
     FieldMsgBG *messageBGSystem;
     FieldMsgWin *talkWindow;
     ListMenuUI *yesNumber;

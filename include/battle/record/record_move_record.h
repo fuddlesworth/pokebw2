@@ -10,30 +10,30 @@
 
 #define BATTLE_MOVE_RECORD_MAX 120
 
-typedef struct BtlMoveRecord {
+typedef struct BattleMoveRecordEntry {
     u32 turn;
     u16 move;
     u8 monId;
     u8 succeeded; // set when the move took effect (BattleMoveRecord_MarkLastSucceeded)
-} BtlMoveRecord;
+} BattleMoveRecordEntry;
 
 // The newest record is the one before head; head wraps around over the oldest
-typedef struct BtlMoveRec {
+typedef struct BattleMoveRecord {
     u32 head;
-    BtlMoveRecord records[BATTLE_MOVE_RECORD_MAX];
-} BtlMoveRec;
+    BattleMoveRecordEntry records[BATTLE_MOVE_RECORD_MAX];
+} BattleMoveRecord;
 
 // Empties the ring
-void BattleMoveRecord_Init(BtlMoveRec *rec);
+void BattleMoveRecord_Init(BattleMoveRecord *record);
 // Records a use of a move by a mon in a turn
-void BattleMoveRecord_Add(BtlMoveRec *rec, u16 move, u32 turn, u8 monId);
+void BattleMoveRecord_Add(BattleMoveRecord *record, u16 move, u32 turn, u8 monId);
 // Marks the newest record as a move that took effect
-void BattleMoveRecord_MarkLastSucceeded(BtlMoveRec *rec);
+void BattleMoveRecord_MarkLastSucceeded(BattleMoveRecord *record);
 // Whether a move was used in a turn
-BOOL BattleMoveRecord_IsUsed(BtlMoveRec *rec, u16 move, u32 turn);
+BOOL BattleMoveRecord_IsUsed(BattleMoveRecord *record, u16 move, u32 turn);
 // How many times a move was used in a turn
-u32 GetUsedMoveCount(BtlMoveRec *rec, u16 move, u32 turn);
+u32 GetUsedMoveCount(BattleMoveRecord *record, u16 move, u32 turn);
 // The newest move of a turn that took effect, or MOVE_NONE
-u16 BattleMoveRecord_GetSucceededMove(BtlMoveRec *rec, u32 turn);
+u16 BattleMoveRecord_GetSucceededMove(BattleMoveRecord *record, u32 turn);
 
 #endif // POKEBW2_BATTLE_RECORD_RECORD_MOVE_RECORD_H

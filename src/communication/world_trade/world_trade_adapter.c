@@ -38,7 +38,7 @@ struct WorldTradeNumberFont {
     Font *font;
     PrintQueue *printQueue;
     WordSet *wordSet;
-    MsgData *msgData;
+    MsgData *messageData;
     PrintWindow printWins[NUMBER_FONT_ENTRY_COUNT];
     BOOL active[NUMBER_FONT_ENTRY_COUNT];
     HeapID heapId;
@@ -71,8 +71,8 @@ void WorldTrade_ClearWindow(BmpWin *win, int mode) {
     }
 }
 
-StrBuf *WorldTrade_ExpandMessage(WordSet *wordSet, MsgData *msgData, u32 messageNumber, HeapID heapId) {
-    StrBuf *src = GFL_MessageDataLoadStringBufferNew(msgData, messageNumber);
+StrBuf *WorldTrade_ExpandMessage(WordSet *wordSet, MsgData *messageData, u32 messageNumber, HeapID heapId) {
+    StrBuf *src = GFL_MessageDataLoadStringBufferNew(messageData, messageNumber);
     StrBuf *dest = GFL_StringBufCreate(0x200, heapId);
 
     GFL_WordSetFormatStringBuffer(wordSet, dest, src);
@@ -107,7 +107,7 @@ void WorldTrade_PrintInit(WorldTradePrint *print, TrainerDataSave *config) {
     for (i = 0; i < PRINT_ENTRY_COUNT; i++) {
         WorldTradePrintEntry *entry = &print->entries[i];
 
-        MI_CpuFill8(&entry->printWin, 0, sizeof(PrintWindow));
+        MI_CpuFill8(&entry->printWindow, 0, sizeof(PrintWindow));
         entry->active = FALSE;
     }
 }
@@ -127,8 +127,8 @@ void WorldTrade_PrintMain(WorldTradePrint *print) {
         WorldTradePrintEntry *entry = &print->entries[i];
 
         if (entry->active) {
-            PrintWindow_Flush(&entry->printWin, print->printQueue);
-            if (!entry->printWin.flushPending) {
+            PrintWindow_Flush(&entry->printWindow, print->printQueue);
+            if (!entry->printWindow.flushPending) {
                 entry->active = FALSE;
             }
         }
@@ -196,9 +196,9 @@ void WorldTrade_PrintColor(BmpWin *win, u8 font, StrBuf *str, int x, int y, int 
     }
     GFL_ASSERT(p_one != NULL);
 
-    p_one->printWin.window = win;
-    p_one->printWin.flushPending = FALSE;
-    PrintWindow_Print(&p_one->printWin, print->printQueue, x, y, str, print->font, color);
+    p_one->printWindow.window = win;
+    p_one->printWindow.flushPending = FALSE;
+    PrintWindow_Print(&p_one->printWindow, print->printQueue, x, y, str, print->font, color);
     p_one->active = TRUE;
 }
 
@@ -227,14 +227,14 @@ WorldTradeNumberFont *WorldTrade_NumberFontCreate(u32 unused0, u32 unused1, u32 
     numberFont->heapId = heapId;
     numberFont->font = GFL_FontCreate(ARCID_FONT, 3, 0, FALSE, heapId);
     numberFont->printQueue = PrintQueue_CreateDefault(heapId);
-    numberFont->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLDTRADE, heapId);
+    numberFont->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLDTRADE, heapId);
     numberFont->wordSet = GFL_WordSetSystemCreateDefault(heapId);
     return numberFont;
 }
 
 void WorldTrade_NumberFontDelete(WorldTradeNumberFont *numberFont) {
     GFL_WordSetSystemFree(numberFont->wordSet);
-    GFL_MessageDataFree(numberFont->msgData);
+    GFL_MessageDataFree(numberFont->messageData);
     PrintQueue_Free(numberFont->printQueue);
     GFL_FontFree(numberFont->font);
     GFL_HeapFree(numberFont);
@@ -260,7 +260,7 @@ void WorldTrade_NumberFontPrintNumber(WorldTradeNumberFont *numberFont, int num,
     StrBuf *format = GFL_StringBufCreate(32, numberFont->heapId);
     int i;
 
-    GFL_MessageDataLoadStringBuffer(numberFont->msgData, Worldtrade_Text_Empty_90, format);
+    GFL_MessageDataLoadStringBuffer(numberFont->messageData, Worldtrade_Text_Empty_90, format);
     WordSetNumber(numberFont->wordSet, 0, num, digits, displayType, TRUE);
     GFL_WordSetFormatStringBuffer(numberFont->wordSet, str, format);
 
@@ -280,7 +280,7 @@ void WorldTrade_NumberFontPrintNumber(WorldTradeNumberFont *numberFont, int num,
 }
 
 void WorldTrade_NumberFontPrintSlash(WorldTradeNumberFont *numberFont, int unused, BmpWin *win, int x, int y) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(numberFont->msgData, Worldtrade_Text_Empty_91);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(numberFont->messageData, Worldtrade_Text_Empty_91);
     int i;
 
     for (i = 0; i < NUMBER_FONT_ENTRY_COUNT; i++) {

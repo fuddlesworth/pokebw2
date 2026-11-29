@@ -364,20 +364,20 @@ static BOOL JoinAvenueProfile_IsSame(const JoinAvenueProfile *profile, const Joi
 }
 
 static void JoinAvenueProfile_GetGreeting(const JoinAvenueProfile *profile, u16 *dest) {
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *str;
 
     if (profile->greeting[0] != GFL_StringBufGetTerminator()) {
         MI_CpuCopy8(profile->greeting, dest, sizeof(profile->greeting));
         dest[NELEMS(profile->greeting)] = GFL_StringBufGetTerminator();
     } else {
-        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, MESSAGE_JOIN_AVENUE_DEFAULTS,
-                                            HEAPID_TAIL(HEAPID_GAMEEVENT));
-        str =
-            GFL_MessageDataLoadStringBufferNew(msgData, profile->trainerId % 64 + MESSAGE_JOIN_AVENUE_DEFAULT_GREETING);
+        messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, MESSAGE_JOIN_AVENUE_DEFAULTS,
+                                                HEAPID_TAIL(HEAPID_GAMEEVENT));
+        str = GFL_MessageDataLoadStringBufferNew(messageData,
+                                                 profile->trainerId % 64 + MESSAGE_JOIN_AVENUE_DEFAULT_GREETING);
         GFL_StringBufStoreString(str, dest, 9);
         GFL_StringBufFree(str);
-        GFL_MessageDataFree(msgData);
+        GFL_MessageDataFree(messageData);
     }
 }
 
@@ -616,19 +616,19 @@ static BOOL JoinAvenueData_CheckMessage1(JoinAvenueData *data) {
 }
 
 static void getSpecialJoinAveTextToBuf(const JoinAvenueMessage *message, u16 *dest, int trainerId) {
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *str;
 
     if (message->str[0] != GFL_StringBufGetTerminator()) {
         MI_CpuCopy8(message, dest, sizeof(JoinAvenueMessage));
         dest[NELEMS(message->str)] = GFL_StringBufGetTerminator();
     } else {
-        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, MESSAGE_JOIN_AVENUE_DEFAULTS,
-                                            HEAPID_TAIL(HEAPID_GAMEEVENT));
-        str = GFL_MessageDataLoadStringBufferNew(msgData, trainerId % 64 + MESSAGE_JOIN_AVENUE_DEFAULT_MESSAGE1);
+        messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, MESSAGE_JOIN_AVENUE_DEFAULTS,
+                                                HEAPID_TAIL(HEAPID_GAMEEVENT));
+        str = GFL_MessageDataLoadStringBufferNew(messageData, trainerId % 64 + MESSAGE_JOIN_AVENUE_DEFAULT_MESSAGE1);
         GFL_StringBufStoreString(str, dest, 9);
         GFL_StringBufFree(str);
-        GFL_MessageDataFree(msgData);
+        GFL_MessageDataFree(messageData);
     }
 }
 
@@ -645,19 +645,19 @@ static BOOL JoinAvenueData_CheckMessage2(JoinAvenueData *data) {
 }
 
 static void JoinAvenue_GetMessage2(const JoinAvenueMessage *message, u16 *dest, int trainerId) {
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *str;
 
     if (message->str[0] != GFL_StringBufGetTerminator()) {
         MI_CpuCopy8(message, dest, sizeof(JoinAvenueMessage));
         dest[NELEMS(message->str)] = GFL_StringBufGetTerminator();
     } else {
-        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, MESSAGE_JOIN_AVENUE_DEFAULTS,
-                                            HEAPID_TAIL(HEAPID_GAMEEVENT));
-        str = GFL_MessageDataLoadStringBufferNew(msgData, trainerId % 64 + MESSAGE_JOIN_AVENUE_DEFAULT_MESSAGE2);
+        messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, MESSAGE_JOIN_AVENUE_DEFAULTS,
+                                                HEAPID_TAIL(HEAPID_GAMEEVENT));
+        str = GFL_MessageDataLoadStringBufferNew(messageData, trainerId % 64 + MESSAGE_JOIN_AVENUE_DEFAULT_MESSAGE2);
         GFL_StringBufStoreString(str, dest, 9);
         GFL_StringBufFree(str);
-        GFL_MessageDataFree(msgData);
+        GFL_MessageDataFree(messageData);
     }
 }
 
@@ -2379,7 +2379,7 @@ void JoinAvenue_RecordActivity(u32 id) {
 }
 
 void JoinAvenueInfo_Init(JoinAvenueInfo *info) {
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *str;
 
     MI_CpuFill8(info, 0, sizeof(JoinAvenueInfo));
@@ -2390,19 +2390,19 @@ void JoinAvenueInfo_Init(JoinAvenueInfo *info) {
     info->unopened = TRUE;
     MIi_CpuClear32(JOIN_AVE_VISITOR_ID_NONE, info->visitorIds, sizeof(info->visitorIds));
 
-    msgData =
+    messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_JOIN_AVENUE_NAMES, HEAPID_TAIL(HEAPID_SAVEDATA));
-    str = GFL_MessageDataLoadStringBufferNew(msgData, MESSAGE_JOIN_AVENUE_DEFAULT_NAME);
+    str = GFL_MessageDataLoadStringBufferNew(messageData, MESSAGE_JOIN_AVENUE_DEFAULT_NAME);
     GFL_StringBufStoreString(str, info->name, NELEMS(info->name));
     GFL_StringBufFree(str);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
 
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, MESSAGE_JOIN_AVENUE_DEFAULTS,
-                                        HEAPID_TAIL(HEAPID_SAVEDATA));
-    str = GFL_MessageDataLoadStringBufferNew(msgData, MESSAGE_JOIN_AVENUE_DEFAULT_TITLE);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, MESSAGE_JOIN_AVENUE_DEFAULTS,
+                                            HEAPID_TAIL(HEAPID_SAVEDATA));
+    str = GFL_MessageDataLoadStringBufferNew(messageData, MESSAGE_JOIN_AVENUE_DEFAULT_TITLE);
     GFL_StringBufStoreString(str, info->title, NELEMS(info->title));
     GFL_StringBufFree(str);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
 }
 
 u32 JoinAvenue_GetParam(JoinAvenueInfo *info, u32 param, void *buffer) {

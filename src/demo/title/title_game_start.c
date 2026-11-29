@@ -264,7 +264,7 @@ static BOOL NewGame_Init(GameProc *proc, u32 *state, void *param, void *data) {
 static BOOL NewGame_Main(GameProc *proc, u32 *state, void *param, void *data) {
     GameStartWork *work = data;
     BOOL procResult;
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *name;
 
     SaveControlInterrupt_Update(work->saveTask);
@@ -313,11 +313,11 @@ static BOOL NewGame_Main(GameProc *proc, u32 *state, void *param, void *data) {
         break;
     case NEW_GAME_RIVAL_NAME_ENTRY:
         // Hugh
-        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_GAME_START, HEAPID_USER);
-        name = GFL_MessageDataLoadStringBufferNew(msgData, 25);
+        messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_GAME_START, HEAPID_USER);
+        name = GFL_MessageDataLoadStringBufferNew(messageData, 25);
         GFL_StringBufCopy(work->nameEntryParam->name, name);
         GFL_StringBufFree(name);
-        GFL_MessageDataFree(msgData);
+        GFL_MessageDataFree(messageData);
         work->nameEntryParam->mode = NAME_ENTRY_RIVAL;
         QueueGameProc(work->procManager, OVERLAY_ID(280), &NAME_ENTRY_PROC_FUNCTIONS, work->nameEntryParam);
         *state = NEW_GAME_WAIT_RIVAL_NAME_ENTRY;
@@ -606,7 +606,7 @@ static void DebugGameStart_CreateBG(const BGSetup *setup, u8 bg) {
 // The question on the sub screen, and the two answers on the main screen. The messages are those of system message
 // file 363: the questions from 0, and their answers from 5, two to a question
 static void DebugGameStart_CreateWindows(DebugGameStartWork *work) {
-    MsgData *msgData =
+    MsgData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_GAME_START_DEBUG, HEAPID_DEBUG_GENDER_SELECT);
     StrBuf *stringBuffer;
     u8 i;
@@ -615,7 +615,7 @@ static void DebugGameStart_CreateWindows(DebugGameStartWork *work) {
     work->questionWindow = BmpWindow_CreateDynamic(5, 1, 19, 29, 4, 0, 1);
     BmpWindow_FlushMap(work->questionWindow);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->questionWindow), 15);
-    stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, work->question);
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, work->question);
     BmpWindow_DrawFrame(work->questionWindow, WINFRAME_TRANSFER_NOW, 1, 1);
     GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(work->questionWindow), 2, 2, stringBuffer, work->font);
     GFL_StringBufFree(stringBuffer);
@@ -624,12 +624,12 @@ static void DebugGameStart_CreateWindows(DebugGameStartWork *work) {
         work->answerWindows[i] = BmpWindow_CreateDynamic(1, 6, 12 + i * 4, 20, 2, 0, 1);
         BmpWindow_FlushMap(work->answerWindows[i]);
         GFL_BitmapFill(BmpWindow_GetBitmap(work->answerWindows[i]), 15);
-        stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, 5 + i + work->question * 2);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, 5 + i + work->question * 2);
         GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(work->answerWindows[i]), 2, 2, stringBuffer, work->font);
         GFL_StringBufFree(stringBuffer);
         BmpWindow_FlushChar(work->answerWindows[i]);
     }
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     DebugGameStart_DrawCursor(work);
 }
 

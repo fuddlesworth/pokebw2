@@ -47,8 +47,8 @@ void FreeFieldScriptEnv(FieldScriptEnv *env) {
     if (env->ownedHeap != NULL) {
         GFL_HeapFree(env->ownedHeap);
     }
-    if (env->msgData != NULL) {
-        GFL_MessageDataFree(env->msgData);
+    if (env->messageData != NULL) {
+        GFL_MessageDataFree(env->messageData);
     }
     FieldScriptEnv_RemoveActionCommandTasks(env);
     GFL_HeapFree(env);
@@ -91,7 +91,7 @@ FieldMsgBG *FieldScriptEnv_GetMessageBGSystem(FieldScriptEnv *env) {
 }
 
 MsgData *GetFieldScriptMessageData(FieldScriptEnv *env) {
-    return env->msgData;
+    return env->messageData;
 }
 
 u16 GetFieldScriptMessageFileNumber(FieldScriptEnv *env) {
@@ -211,7 +211,7 @@ void FieldScriptEnv_RemoveActionCommandTasks(FieldScriptEnv *env) {
 }
 
 void SetFieldScriptEnvMessageData(FieldScriptEnv *env, u32 arcId, u32 fileNo) {
-    env->msgData = GFL_MessageSystemLoadData(FALSE, (u16)arcId, (u16)fileNo, env->heapId);
+    env->messageData = GFL_MessageSystemLoadData(FALSE, (u16)arcId, (u16)fileNo, env->heapId);
     env->messageFileNumber = (u16)fileNo;
 }
 
@@ -221,7 +221,7 @@ static const ListMenuRequest sListMenuRequest = {
 };
 
 void InitListMenu(FieldScriptEnv *env, u16 x, u16 y, u16 cursor, u16 flags, u32 align, u16 *result, WordSet *wordSet,
-                  MsgData *msgData) {
+                  MsgData *messageData) {
     ScriptSubwork *subwork = env->subwork;
     ScriptListMenu *menu = &subwork->listMenu;
 
@@ -233,11 +233,12 @@ void InitListMenu(FieldScriptEnv *env, u16 x, u16 y, u16 cursor, u16 flags, u32 
     menu->align = align;
     menu->result = result;
     menu->wordSet = wordSet;
-    menu->msgData = msgData;
+    menu->messageData = messageData;
     MIi_CpuClear32(0, menu->descriptions, sizeof(menu->descriptions));
-    if (menu->msgData == NULL) {
+    if (menu->messageData == NULL) {
         menu->ownsMessageData = TRUE;
-        menu->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_SCRCMD_WORK, env->heapId);
+        menu->messageData =
+            GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_SCRCMD_WORK, env->heapId);
     }
     menu->options = InitListMenuOptionHeap(32, env->heapId);
 }
@@ -252,11 +253,11 @@ void AddItemToListMenu(FieldScriptEnv *env, u32 messageId, u32 descriptionId, u3
         if (index >= 32) {
             return;
         }
-        GFL_MessageDataLoadStringBuffer(menu->msgData, descriptionId, temp);
+        GFL_MessageDataLoadStringBuffer(menu->messageData, descriptionId, temp);
         GFL_WordSetFormatStringBuffer(menu->wordSet, expanded, temp);
         menu->descriptions[index] = GFL_StringBufClone(expanded, env->heapId);
     }
-    GFL_MessageDataLoadStringBuffer(menu->msgData, messageId, temp);
+    GFL_MessageDataLoadStringBuffer(menu->messageData, messageId, temp);
     GFL_WordSetFormatStringBuffer(menu->wordSet, expanded, temp);
     AppendListMenuOption(menu->options, expanded, value, env->heapId);
 }
@@ -293,7 +294,7 @@ void FreeListMenuWork(ScriptListMenu *menu) {
 
     MessageBGPrinter_DeleteMenuFunction(menu->ui);
     if (menu->ownsMessageData == TRUE) {
-        GFL_MessageDataFree(menu->msgData);
+        GFL_MessageDataFree(menu->messageData);
     }
     for (i = 0; i < 32; i++) {
         if (menu->descriptions[i] != NULL) {

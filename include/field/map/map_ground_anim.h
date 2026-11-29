@@ -17,7 +17,7 @@ typedef struct FieldTerrainSRTAnimatorChunkState FieldTerrainSRTAnimatorChunkSta
 
 // The animation files of an area, FIELD_TERRAIN_ANIM_NONE for none
 typedef struct {
-    u32 srtAnimeId;
+    u32 srtAnimId;
     u32 patAnimId;
 } FieldTerrainAnimInfo;
 

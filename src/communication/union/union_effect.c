@@ -131,51 +131,51 @@ BOOL UnionEffect_IsFriendBeacon(WifiList *wifiList, const UnionBeacon *beacon) {
 }
 
 UnionEffect *UnionEffect_Create(HeapID heapId) {
-    UnionEffect *eff = GFL_HeapAllocate(heapId, sizeof(UnionEffect), TRUE, "union_eff.c", 142);
+    UnionEffect *effect = GFL_HeapAllocate(heapId, sizeof(UnionEffect), TRUE, "union_eff.c", 142);
 
-    UnionEffect_LoadFocus(&eff->focus, heapId);
-    UnionEffect_LoadMarks(&eff->mark, heapId);
-    return eff;
+    UnionEffect_LoadFocus(&effect->focus, heapId);
+    UnionEffect_LoadMarks(&effect->mark, heapId);
+    return effect;
 }
 
-void UnionEffect_Free(UnionEffect *eff) {
-    if (eff != NULL) {
-        UnionEffect_ExitMarks(&eff->mark);
-        UnionEffect_UnloadMarks(&eff->mark);
-        UnionEffect_ExitFocus(&eff->focus);
-        UnionEffect_UnloadFocus(&eff->focus);
-        GFL_HeapFree(eff);
+void UnionEffect_Free(UnionEffect *effect) {
+    if (effect != NULL) {
+        UnionEffect_ExitMarks(&effect->mark);
+        UnionEffect_UnloadMarks(&effect->mark);
+        UnionEffect_ExitFocus(&effect->focus);
+        UnionEffect_UnloadFocus(&effect->focus);
+        GFL_HeapFree(effect);
     }
 }
 
-void UnionEffect_Update(UnionEffect *eff) {
-    if (eff != NULL) {
-        UnionEffect_UpdateMarks(&eff->mark);
-        UnionEffect_UpdateFocus(&eff->focus);
+void UnionEffect_Update(UnionEffect *effect) {
+    if (effect != NULL) {
+        UnionEffect_UpdateMarks(&effect->mark);
+        UnionEffect_UpdateFocus(&effect->focus);
     }
 }
 
-void UnionEffect_Draw(UnionEffect *eff) {
-    if (eff != NULL) {
-        UnionEffect_DrawMarks(&eff->mark);
-        UnionEffect_DrawFocus(&eff->focus);
+void UnionEffect_Draw(UnionEffect *effect) {
+    if (effect != NULL) {
+        UnionEffect_DrawMarks(&effect->mark);
+        UnionEffect_DrawFocus(&effect->focus);
     }
 }
 
-void UnionEffect_AddFocus(UnionEffect *eff, FieldActor *actor) {
-    if (eff != NULL) {
-        UnionEffect_StartFocus(&eff->focus, actor);
+void UnionEffect_AddFocus(UnionEffect *effect, FieldActor *actor) {
+    if (effect != NULL) {
+        UnionEffect_StartFocus(&effect->focus, actor);
     }
 }
 
-void UnionEffect_AddMark(UnionEffect *eff, FieldActor *actor, BOOL played) {
-    if (eff != NULL) {
-        UnionEffect_StartMark(&eff->mark, actor, played);
+void UnionEffect_AddMark(UnionEffect *effect, FieldActor *actor, BOOL played) {
+    if (effect != NULL) {
+        UnionEffect_StartMark(&effect->mark, actor, played);
     }
 }
 
-void UnionEffect_RemoveMark(UnionEffect *eff, FieldActor *actor) {
-    MarkMan *mark_man = &eff->mark;
+void UnionEffect_RemoveMark(UnionEffect *effect, FieldActor *actor) {
+    MarkMan *mark_man = &effect->mark;
     int i;
 
     for (i = 0; i < MARK_SLOT_MAX; i++) {

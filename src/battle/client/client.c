@@ -586,7 +586,7 @@ static void BattleClient_ShowSelectMessage(BtlClient *client, const BtlvStringPa
 static BOOL BattleClient_ActionForceQuit(BtlClient *client, s32 *seq);
 static BOOL BattleClient_ActionSelectRoot(BtlClient *client, s32 *seq);
 static BOOL BattleClient_ActionTrainerHint(BtlClient *client, s32 *seq);
-static BOOL CheckTrainerHintMessage(BtlClient *client, u16 *msgId);
+static BOOL CheckTrainerHintMessage(BtlClient *client, u16 *messageId);
 static BOOL BattleClient_ActionSelectFight(BtlClient *client, s32 *seq);
 static void SetupRotationSelectParam(BtlClient *client, BtlvSelectTargetParam *param);
 static BOOL BattleClient_ActionViewMoveInfo(BtlClient *client, s32 *seq);
@@ -1511,26 +1511,26 @@ static u32 Studio_GetTurnMessageId(BtlClient *client) {
     BtlSetup *setup = GetBattleSetupParam(client->mainModule);
     const BattleScriptedRules *rules = GetStudioRules(client->mainModule);
     u8 group = sGradeMessageGroups[setup->studioGrade];
-    u32 msgId;
+    u32 messageId;
 
     switch (client->studio.score.lastChoiceResult) {
     case STUDIO_CHOICE_RESULT_GOOD:
     case STUDIO_CHOICE_RESULT_NEUTRAL:
     case STUDIO_CHOICE_RESULT_BAD:
-        msgId = client->studio.score.lastChoiceResult + 5 + group * 15;
+        messageId = client->studio.score.lastChoiceResult + 5 + group * 15;
         client->studio.score.lastChoiceResult = STUDIO_CHOICE_RESULT_NONE;
         break;
     default:
         if (client->turnCount > rules->targetTurnCount) {
-            msgId = group * 15 + 9;
+            messageId = group * 15 + 9;
         } else if (client->turnCount == 0) {
-            msgId = group * 15 + (GFL_RandomLC(2) + 13);
+            messageId = group * 15 + (GFL_RandomLC(2) + 13);
         } else {
-            msgId = group * 15 + GFL_RandomLC(6);
+            messageId = group * 15 + GFL_RandomLC(6);
         }
         break;
     }
-    return msgId;
+    return messageId;
 }
 
 static void Studio_SetLastChoiceResult(BtlClient *client, u32 value) {
@@ -1641,7 +1641,7 @@ static void Studio_SetSequence(BattleClientStudioWork *studio, u8 seq, u8 nextSe
 
 static BOOL Studio_PlayTurnMessages(BtlClient *client) {
     const BattleScriptedRules *rules = GetStudioRules(client->mainModule);
-    s16 msgId;
+    s16 messageId;
 
     switch (client->studio.seq) {
     case STUDIO_TURN_SEQUENCE_INIT:
@@ -1665,9 +1665,9 @@ static BOOL Studio_PlayTurnMessages(BtlClient *client) {
         Studio_SetSequence(&client->studio, STUDIO_TURN_SEQUENCE_WAIT_EFFECT, STUDIO_TURN_SEQUENCE_MESSAGE_1);
         break;
     case STUDIO_TURN_SEQUENCE_MESSAGE_1:
-        msgId = rules->turnMessageIds1[client->turnCount - 1];
-        if (msgId != -1) {
-            BattleView_StringParam_Setup(&client->stringParam, BATTLE_VIEW_STRING_MOVIE_SCRIPT, msgId);
+        messageId = rules->turnMessageIds1[client->turnCount - 1];
+        if (messageId != -1) {
+            BattleView_StringParam_Setup(&client->stringParam, BATTLE_VIEW_STRING_MOVIE_SCRIPT, messageId);
             BattleViewCore_StartMessage(client->viewCore, &client->stringParam);
             client->studio.seq++;
         } else {
@@ -1680,9 +1680,9 @@ static BOOL Studio_PlayTurnMessages(BtlClient *client) {
         }
         break;
     case STUDIO_TURN_SEQUENCE_MESSAGE_2:
-        msgId = rules->turnMessageIds2[client->turnCount - 1];
-        if (msgId != -1) {
-            BattleView_StringParam_Setup(&client->stringParam, BATTLE_VIEW_STRING_MOVIE_SCRIPT, msgId);
+        messageId = rules->turnMessageIds2[client->turnCount - 1];
+        if (messageId != -1) {
+            BattleView_StringParam_Setup(&client->stringParam, BATTLE_VIEW_STRING_MOVIE_SCRIPT, messageId);
             BattleViewCore_StartMessage(client->viewCore, &client->stringParam);
             client->studio.seq++;
         } else {
@@ -1762,7 +1762,7 @@ static BOOL Studio_HasChoiceScene(const BattleScriptedRules *rules, BattleClient
     if (scene < 0) {
         return result;
     }
-    if (rules->scenes[scene].choices[0].msgId != -1) {
+    if (rules->scenes[scene].choices[0].messageId != -1) {
         result = TRUE;
     }
     return result;
@@ -1847,14 +1847,14 @@ static void Studio_StartChoiceSelect(BtlClient *client, const BattleScriptedRule
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        if (rules->scenes[studio->scene].choices[i].msgId != -1) {
+        if (rules->scenes[studio->scene].choices[i].messageId != -1) {
             count++;
         }
     }
     BattleViewCore_SetupChoice(client->viewCore, count, &studio->choice);
     for (i = 0; i < count; i++) {
         studio->stringBufs[i] = GFL_StringBufCreate(0x28, client->heapId);
-        BattleString_FormatMovieScriptMessage(studio->stringBufs[i], rules->scenes[studio->scene].choices[i].msgId);
+        BattleString_FormatMovieScriptMessage(studio->stringBufs[i], rules->scenes[studio->scene].choices[i].messageId);
         BattleViewCore_SetChoiceString(client->viewCore, i, studio->stringBufs[i]);
     }
     BattleClient_SetSelectActorProc(client, BattleClient_ActionSelectStudioChoice);
@@ -1875,7 +1875,7 @@ static BOOL Studio_PlayScene(BtlClient *client) {
     const BattleScriptedRules *rules = GetStudioRules(client->mainModule);
     BattleStudioWork *result = GetStudioWork(client->mainModule);
     PokewoodCutin *cutin = GetPokestarCutin(client->mainModule);
-    s16 msgId;
+    s16 messageId;
 
     switch (client->studio.seq) {
     case STUDIO_SCENE_SEQUENCE_INIT:
@@ -1921,9 +1921,9 @@ static BOOL Studio_PlayScene(BtlClient *client) {
         }
         break;
     case STUDIO_SCENE_SEQUENCE_MESSAGE_1:
-        msgId = rules->scenes[client->studio.scene].messages[0][client->studio.messageStep];
-        if (msgId != -1) {
-            BattleView_StringParam_Setup(&client->stringParam, BATTLE_VIEW_STRING_MOVIE_SCRIPT, msgId);
+        messageId = rules->scenes[client->studio.scene].messages[0][client->studio.messageStep];
+        if (messageId != -1) {
+            BattleView_StringParam_Setup(&client->stringParam, BATTLE_VIEW_STRING_MOVIE_SCRIPT, messageId);
             BattleViewCore_StartMessage(client->viewCore, &client->stringParam);
             Studio_SetSequence(&client->studio, STUDIO_SCENE_SEQUENCE_WAIT_MESSAGE, STUDIO_SCENE_SEQUENCE_MESSAGE_2);
         } else {
@@ -1931,9 +1931,9 @@ static BOOL Studio_PlayScene(BtlClient *client) {
         }
         break;
     case STUDIO_SCENE_SEQUENCE_MESSAGE_2:
-        msgId = rules->scenes[client->studio.scene].messages[1][client->studio.messageStep];
-        if (msgId != -1) {
-            BattleView_StringParam_Setup(&client->stringParam, BATTLE_VIEW_STRING_MOVIE_SCRIPT, msgId);
+        messageId = rules->scenes[client->studio.scene].messages[1][client->studio.messageStep];
+        if (messageId != -1) {
+            BattleView_StringParam_Setup(&client->stringParam, BATTLE_VIEW_STRING_MOVIE_SCRIPT, messageId);
             BattleViewCore_StartMessage(client->viewCore, &client->stringParam);
             Studio_SetSequence(&client->studio, STUDIO_SCENE_SEQUENCE_WAIT_MESSAGE, STUDIO_SCENE_SEQUENCE_CHECK_STATE);
         } else {
@@ -1951,7 +1951,7 @@ static BOOL Studio_PlayScene(BtlClient *client) {
         client->studio.stagingState = 0;
         break;
     case STUDIO_SCENE_SEQUENCE_CHOICE:
-        if (rules->scenes[client->studio.scene].choices[0].msgId != -1) {
+        if (rules->scenes[client->studio.scene].choices[0].messageId != -1) {
             if (GetStudioMode(client->mainModule) == BTL_STUDIO_MODE_FILM) {
                 client->studio.seq = STUDIO_SCENE_SEQUENCE_SELECT_CHOICE;
                 Studio_StartChoiceSelect(client, rules, &client->studio);
@@ -1983,7 +1983,7 @@ static BOOL Studio_PlayScene(BtlClient *client) {
         break;
     case STUDIO_SCENE_SEQUENCE_CHOICE_MESSAGE_1:
         BattleView_StringParam_Setup(&client->stringParam, BATTLE_VIEW_STRING_MOVIE_SCRIPT,
-                                     rules->scenes[client->studio.scene].choices[client->studio.choice].msgId);
+                                     rules->scenes[client->studio.scene].choices[client->studio.choice].messageId);
         BattleViewCore_StartMessage(client->viewCore, &client->stringParam);
         Studio_SetSequence(&client->studio, STUDIO_SCENE_SEQUENCE_WAIT_MESSAGE, STUDIO_SCENE_SEQUENCE_CHOICE_MESSAGE_2);
         break;
@@ -2256,20 +2256,20 @@ static BOOL Studio_ChangeField(BtlClient *client) {
 }
 
 static u32 Studio_GetResultMessageId(BtlClient *client, const BattleScriptedRules *rules, BtlSetup *setup) {
-    u32 msgId;
+    u32 messageId;
     s32 scene =
         Studio_FindScene(rules, &client->studio, client->turnCount, GetScriptedRulesOutcome(client->mainModule));
     s16 value = rules->scenes[scene].points;
     u8 rank = sGradeMessageGroups[setup->studioGrade];
 
     if (value > 60) {
-        msgId = rank * 15 + 12;
+        messageId = rank * 15 + 12;
     } else if (value >= 0) {
-        msgId = rank * 15 + 10;
+        messageId = rank * 15 + 10;
     } else if (value < 0) {
-        msgId = rank * 15 + 11;
+        messageId = rank * 15 + 11;
     }
-    return msgId;
+    return messageId;
 }
 
 static BOOL Studio_ShowResult(BtlClient *client) {
@@ -2701,7 +2701,7 @@ static BOOL BattleClient_ActionTrainerHint(BtlClient *client, s32 *seq) {
     return FALSE;
 }
 
-static BOOL CheckTrainerHintMessage(BtlClient *client, u16 *msgId) {
+static BOOL CheckTrainerHintMessage(BtlClient *client, u16 *messageId) {
     static const u16 sTrainerHintMsgs[4] = { 0x12, 0x11, 0x13, 0x14 };
     u32 i;
     u8 clientId;
@@ -2769,7 +2769,7 @@ static BOOL CheckTrainerHintMessage(BtlClient *client, u16 *msgId) {
                 }
             }
             if (found >= 0) {
-                *msgId = sTrainerHintMsgs[found];
+                *messageId = sTrainerHintMsgs[found];
                 return TRUE;
             }
         }

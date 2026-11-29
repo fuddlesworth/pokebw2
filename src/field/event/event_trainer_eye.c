@@ -192,7 +192,7 @@ GameEvent *EventTrainerEye_CheckAll(Field *field) {
 int EventTrainerEyeSub_GetPlayerDistance(FieldActor *actor, u16 dir, int range, EncountSystem *encounter) {
     GridPosition pos;
     GridPosition playerPosition;
-    int dist;
+    int distance;
     FieldActor *player = FindFieldActor(GetActorMModelSystem(actor), ACTOR_UID_PLAYER);
 
     if (player == NULL) {
@@ -200,11 +200,11 @@ int EventTrainerEyeSub_GetPlayerDistance(FieldActor *actor, u16 dir, int range, 
     }
     FieldActor_GetGPosition(player, &playerPosition);
     FieldActor_GetGPosition(actor, &pos);
-    dist = EventTrainerEye_CalculationLineOfSight(dir, range, &pos, &playerPosition);
-    if (dist != -1 && EventTrainerEye_CheckPathObstacle(actor, dir, dist, encounter) == TRUE) {
-        dist = -1;
+    distance = EventTrainerEye_CalculationLineOfSight(dir, range, &pos, &playerPosition);
+    if (distance != -1 && EventTrainerEye_CheckPathObstacle(actor, dir, distance, encounter) == TRUE) {
+        distance = -1;
     }
-    return dist;
+    return distance;
 }
 
 // The first actor other than exclude that sees the player and is a Trainer still to battle
@@ -212,7 +212,7 @@ static BOOL EventTrainerEye_FindClashActor(Field *field, FieldActor *exclude, Tr
     FieldActor *actor;
     u32 index;
     u16 dir;
-    int dist;
+    int distance;
     EncountSystem *encounter = Field_GetEncounterSystem(field);
     FieldActor *player = FieldPlayer_GetActor(Field_GetPlayer(field));
     MMSys *actorSystem = Field_GetActorSystem(field);
@@ -223,9 +223,9 @@ static BOOL EventTrainerEye_FindClashActor(Field *field, FieldActor *exclude, Tr
         if (actor == player || (exclude != NULL && exclude == actor)) {
             continue;
         }
-        dist = EventTrainerEye_CheckActorClash(encounter, actor, player, &dir);
-        if (dist != -1 && !CheckTrainerAlreadyDefeated(field, actor)) {
-            InitFieldScriptTrainerSetup(data, actor, dist, dir);
+        distance = EventTrainerEye_CheckActorClash(encounter, actor, player, &dir);
+        if (distance != -1 && !CheckTrainerAlreadyDefeated(field, actor)) {
+            InitFieldScriptTrainerSetup(data, actor, distance, dir);
             return TRUE;
         }
     }
@@ -238,7 +238,7 @@ static int EventTrainerEye_CheckActorClash(EncountSystem *encounter, FieldActor 
     GridPosition pos;
     GridPosition playerPosition;
     u16 faceDirection;
-    int dist;
+    int distance;
     s16 range;
     u16 dir;
     u16 eyeType = EventTrainerEye_GetSightType(actor);
@@ -250,17 +250,17 @@ static int EventTrainerEye_CheckActorClash(EncountSystem *encounter, FieldActor 
         FieldActor_GetGPosition(player, &playerPosition);
         if (eyeType == TRAINER_SIGHT_FACING) {
             faceDirection = GetActorFaceDirection(actor);
-            dist = EventTrainerEye_CalculationLineOfSight(faceDirection, range, &pos, &playerPosition);
-            if (dist != -1 && !EventTrainerEye_CheckPathObstacle(actor, faceDirection, dist, encounter)) {
+            distance = EventTrainerEye_CalculationLineOfSight(faceDirection, range, &pos, &playerPosition);
+            if (distance != -1 && !EventTrainerEye_CheckPathObstacle(actor, faceDirection, distance, encounter)) {
                 *directionOut = faceDirection;
-                return dist;
+                return distance;
             }
         } else {
             do {
-                dist = EventTrainerEye_CalculationLineOfSight(dir, range, &pos, &playerPosition);
-                if (dist != -1 && !EventTrainerEye_CheckPathObstacle(actor, dir, dist, encounter)) {
+                distance = EventTrainerEye_CalculationLineOfSight(dir, range, &pos, &playerPosition);
+                if (distance != -1 && !EventTrainerEye_CheckPathObstacle(actor, dir, distance, encounter)) {
                     *directionOut = dir;
-                    return dist;
+                    return distance;
                 }
                 dir++;
             } while (dir < 4);
@@ -595,7 +595,7 @@ static BOOL CheckTrainerAlreadyDefeated(Field *field, FieldActor *actor) {
 static void InitFieldScriptTrainerSetup(TrainerClashData *data, FieldActor *actor, int range, u16 dir) {
     data->range = range;
     data->dir = dir;
-    data->scrId = FieldActor_GetSCRID(actor);
+    data->scriptId = FieldActor_GetSCRID(actor);
     data->trainerId = GetNPCTrainerID(actor);
     data->actor = actor;
 }

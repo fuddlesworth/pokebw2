@@ -93,7 +93,7 @@ void CodeInputDisplay_Free(CodeInputWork *work) {
     }
     for (i = 0; i < CODE_INPUT_BAR_COUNT; i++) {
         CellActor_Delete(work->bar[i].actor);
-        CellActor_Delete(work->btn[i].actor);
+        CellActor_Delete(work->button[i].actor);
     }
     for (i = 0; i < CODE_INPUT_CURSOR_COUNT; i++) {
         CellActor_Delete(work->cur[i].actor);
@@ -198,20 +198,20 @@ void CodeInputDisplay_AddButtonActors(CodeInputWork *work) {
     setup.sequence = 0;
     setup.priority = CODE_PRIORITY;
     setup.bgPriority = 0;
-    work->btn[0].actor = CellActor_Create(
+    work->button[0].actor = CellActor_Create(
         unit, work->charResource[CODE_INPUT_RESOURCE_BUTTON], work->plttResource[CODE_INPUT_RESOURCE_BUTTON],
         work->cellAnimResource[CODE_INPUT_RESOURCE_BUTTON], &setup, 0, HEAPID_CODE_INPUT);
-    work->btn[1].actor = CellActor_Create(
+    work->button[1].actor = CellActor_Create(
         unit, work->charResource[CODE_INPUT_RESOURCE_BUTTON], work->plttResource[CODE_INPUT_RESOURCE_BUTTON],
         work->cellAnimResource[CODE_INPUT_RESOURCE_BUTTON], &setup, 0, HEAPID_CODE_INPUT);
     pos.x = (work->rects[CODE_INPUT_RECT_BACK].left + work->rects[CODE_INPUT_RECT_BACK].right) / 2;
     pos.y = (work->rects[CODE_INPUT_RECT_BACK].top + work->rects[CODE_INPUT_RECT_BACK].bottom) / 2;
-    CellActor_SetSurfacePosition(work->btn[0].actor, &pos, 0);
-    CellActor_SetSequence(work->btn[0].actor, 0);
+    CellActor_SetSurfacePosition(work->button[0].actor, &pos, 0);
+    CellActor_SetSequence(work->button[0].actor, 0);
     pos.x = (work->rects[CODE_INPUT_RECT_OK].left + work->rects[CODE_INPUT_RECT_OK].right) / 2;
     pos.y = (work->rects[CODE_INPUT_RECT_OK].top + work->rects[CODE_INPUT_RECT_OK].bottom) / 2;
-    CellActor_SetSurfacePosition(work->btn[1].actor, &pos, 0);
-    CellActor_SetSequence(work->btn[1].actor, 0);
+    CellActor_SetSurfacePosition(work->button[1].actor, &pos, 0);
+    CellActor_SetSequence(work->button[1].actor, 0);
 }
 
 void CodeInputDisplay_SetCursorVisible(CodeInputWork *work, int cursor, BOOL visible) {
@@ -297,28 +297,28 @@ void CodeInputDisplay_UpdateButtons(CodeInputWork *work) {
 
         y -= 7;
 
-        switch (work->btn[i].state) {
+        switch (work->button[i].state) {
         case CODE_INPUT_BUTTON_IDLE:
-            work->btn[i].move.wait = 0;
+            work->button[i].move.wait = 0;
             break;
         case CODE_INPUT_BUTTON_PRESSED:
-            work->btn[i].move.wait++;
-            if (work->btn[i].move.wait == 1) {
-                CellActor_SetSequence(work->btn[i].actor, 1);
+            work->button[i].move.wait++;
+            if (work->button[i].move.wait == 1) {
+                CellActor_SetSequence(work->button[i].actor, 1);
                 CodeInputDisplay_SetButtonTextPosition(work->buttonText[i], x, y);
-            } else if (work->btn[i].move.wait == 2) {
-                CellActor_SetSequence(work->btn[i].actor, 2);
+            } else if (work->button[i].move.wait == 2) {
+                CellActor_SetSequence(work->button[i].actor, 2);
                 CodeInputDisplay_SetButtonTextPosition(work->buttonText[i], x, y);
-            } else if (work->btn[i].move.wait == BUTTON_FRAMES) {
-                CellActor_SetSequence(work->btn[i].actor, 0);
+            } else if (work->button[i].move.wait == BUTTON_FRAMES) {
+                CellActor_SetSequence(work->button[i].actor, 0);
                 CodeInputDisplay_SetButtonTextPosition(work->buttonText[i], x, y);
-                work->btn[i].state++;
+                work->button[i].state++;
             }
             break;
         default:
-            CellActor_SetSequence(work->btn[i].actor, 0);
+            CellActor_SetSequence(work->button[i].actor, 0);
             CodeInputDisplay_SetButtonTextPosition(work->buttonText[i], x, y);
-            work->btn[i].state = CODE_INPUT_BUTTON_IDLE;
+            work->button[i].state = CODE_INPUT_BUTTON_IDLE;
             break;
         }
     }
@@ -449,8 +449,9 @@ void CodeInputDisplay_AddButtonTexts(CodeInputWork *work) {
 // CodeInputDisplay_LoadButtonTextPltt loaded is not used, and neither is the position given
 static void CodeInputDisplay_AddButtonText(CodeInputWork *work, int button, int x, int y, int unused) {
     BmpOamActorSetup setup;
-    MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_CODE_INPUT, HEAPID_CODE_INPUT);
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(msgData, CodeInput_Text_Back + button);
+    MsgData *messageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_CODE_INPUT, HEAPID_CODE_INPUT);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageData, CodeInput_Text_Back + button);
     GFLBitmap *bitmap = GFL_BitmapCreate(10, 2, 0x20, HEAPID_CODE_INPUT);
     int width = GFL_FontGetBlockWidth(str, work->font, 0);
     s16 textX;
@@ -472,7 +473,7 @@ static void CodeInputDisplay_AddButtonText(CodeInputWork *work, int button, int 
     BmpOam_ActorBmpTrans(work->buttonText[button]);
     GFL_BitmapFree(bitmap);
     GFL_StringBufFree(str);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
 }
 
 void CodeInputDisplay_CreateMessageWindow(BmpWin **window, u32 messageId, int bg, int x, int y, int width, int height,
@@ -486,8 +487,9 @@ void CodeInputDisplay_CreateMessageWindow(BmpWin **window, u32 messageId, int bg
 // Draws a message of the screen's text bank, with a number for its "{0}"
 void CodeInputDisplay_DrawMessage(BmpWin *window, u32 messageId, Font *font, int number) {
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(HEAPID_CODE_INPUT);
-    MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_CODE_INPUT, HEAPID_CODE_INPUT);
-    StrBuf *format = GFL_MessageDataLoadStringBufferNew(msgData, messageId);
+    MsgData *messageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_CODE_INPUT, HEAPID_CODE_INPUT);
+    StrBuf *format = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
     StrBuf *str = GFL_StringBufCreate(88, HEAPID_CODE_INPUT);
 
     WordSetNumber(wordSet, 0, number, 2, NUMBER_PAD_ZERO, TRUE);
@@ -496,7 +498,7 @@ void CodeInputDisplay_DrawMessage(BmpWin *window, u32 messageId, Font *font, int
     GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 0, 0, str, font);
     GFL_StringBufFree(str);
     GFL_StringBufFree(format);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     GFL_WordSetSystemFree(wordSet);
     BmpWindow_FlushChar(window);
     GFL_BGSystemLoadScript(MESSAGE_BG);

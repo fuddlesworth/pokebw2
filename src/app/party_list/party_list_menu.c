@@ -262,18 +262,18 @@ static StrBuf *PokemonListMenu_GetItemName(PokeListWork *work, PokeListMenu *men
         str = GFL_MessageDataLoadStringBufferNew(moveNames, move);
         GFL_MessageDataFree(moveNames);
     } else {
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData, sItemNames[item]);
+        str = GFL_MessageDataLoadStringBufferNew(work->messageData, sItemNames[item]);
     }
     return str;
 }
 
 // A button of a battle's selection, at a tile of the bottom bar
-AppTaskMenuWin *PokemonListMenu_CreateButton(PokeListWork *work, PokeListMenu *menu, u32 msgId, u8 x, u8 y,
+AppTaskMenuWin *PokemonListMenu_CreateButton(PokeListWork *work, PokeListMenu *menu, u32 messageId, u8 x, u8 y,
                                              BOOL isBack) {
     AppTaskMenuItem item;
     AppTaskMenuWin *button;
 
-    item.str = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
+    item.str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
     item.color = 0x39e3;
     if (isBack == FALSE) {
         item.type = 0;

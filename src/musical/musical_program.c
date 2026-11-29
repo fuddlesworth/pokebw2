@@ -134,12 +134,12 @@ void MusicalProgram_CalculationPoints(HeapID heapId, MusicalProgram *program, Mu
         totals[j] = 0;
     }
     for (i = 0; i < 4; i++) {
-        MusicalPoke *poke = stage->pokes[i];
+        MusicalPoke *pokemon = stage->pokes[i];
         u8 slot;
 
         for (slot = 0; slot < 9; slot++) {
-            if (poke->equips[slot].itemId != MUSICAL_ITEM_NONE) {
-                u8 kind = MusicalItemData_GetKind(items, poke->equips[slot].itemId);
+            if (pokemon->equips[slot].itemId != MUSICAL_ITEM_NONE) {
+                u8 kind = MusicalItemData_GetKind(items, pokemon->equips[slot].itemId);
 
                 counts[i][kind]++;
                 totals[kind]++;
@@ -150,13 +150,13 @@ void MusicalProgram_CalculationPoints(HeapID heapId, MusicalProgram *program, Mu
         program->propPoints[i] = program->points[i] / totals[i];
     }
     for (i = 0; i < 4; i++) {
-        MusicalPoke *poke = stage->pokes[i];
+        MusicalPoke *pokemon = stage->pokes[i];
 
         for (j = 0; j < 4; j++) {
             u8 value = program->propPoints[j] * counts[i][j];
 
-            poke->points += value;
-            poke->kindPoints[j] = value;
+            pokemon->points += value;
+            pokemon->kindPoints[j] = value;
         }
     }
     MusicalItemData_Free(items);

@@ -84,7 +84,7 @@ typedef struct {
 } TrialHouseAwardWindowSetup;
 
 typedef struct {
-    u32 msgId;
+    u32 messageId;
     u8 iconCount;
     u8 unk5;
     u16 rank;
@@ -107,7 +107,7 @@ typedef struct {
     u8 iconCount;
     TrialHouseAwardIconResource icons[ICON_COUNT];
     CellActor *iconActors[ICON_COUNT];
-    MsgData *msgData;
+    MsgData *messageData;
     BmpWin *windows[WINDOW_COUNT];
     BOOL printed[WINDOW_COUNT];
     BOOL transferred;
@@ -490,7 +490,7 @@ static void TrialHouseAward_InitText(TrialHouseAwardWork *work) {
     u16 labelX;
     u8 i;
 
-    work->msgData = NULL;
+    work->messageData = NULL;
     for (i = 0; i < WINDOW_COUNT; i++) {
         work->windows[i] = NULL;
         work->printed[i] = FALSE;
@@ -507,7 +507,7 @@ static void TrialHouseAward_InitText(TrialHouseAwardWork *work) {
         return;
     }
     GFL_G2DIOLoadNCLR(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0, 0x40, 0x20, work->heapId);
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10440, work->heapId);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10440, work->heapId);
     for (i = 0; i < WINDOW_COUNT; i++) {
         work->windows[i] = BmpWindow_CreateDynamic(
             sTrialHouseAwardWindowSetups[i].bg, sTrialHouseAwardWindowSetups[i].x, sTrialHouseAwardWindowSetups[i].y,
@@ -527,9 +527,9 @@ static void TrialHouseAward_InitText(TrialHouseAwardWork *work) {
         if (record->isDouble != 0) {
             messageId = Global10440_Text_DoubleBattle;
         }
-        kind = GFL_MessageDataLoadStringBufferNew(work->msgData, messageId);
+        kind = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
     }
-    label = GFL_MessageDataLoadStringBufferNew(work->msgData, Global10440_Text_TestResult);
+    label = GFL_MessageDataLoadStringBufferNew(work->messageData, Global10440_Text_TestResult);
     x = 0;
     kindWidth = GFL_FontGetBlockWidth(kind, work->font, 0);
     labelWidth = GFL_FontGetBlockWidth(label, work->font, 0);
@@ -552,12 +552,12 @@ static void TrialHouseAward_InitText(TrialHouseAwardWork *work) {
         points = 9999;
     }
     wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-    format = GFL_MessageDataLoadStringBufferNew(work->msgData, Global10440_Text_Empty);
+    format = GFL_MessageDataLoadStringBufferNew(work->messageData, Global10440_Text_Empty);
     pointsText = GFL_StringBufCreate(5, work->heapId);
     x = 0;
     WordSetNumber(wordSet, 0, (u16)points, 4, 0, 1);
     GFL_WordSetFormatStringBuffer(wordSet, pointsText, format);
-    pointsLabel = GFL_MessageDataLoadStringBufferNew(work->msgData, Global10440_Text_Points);
+    pointsLabel = GFL_MessageDataLoadStringBufferNew(work->messageData, Global10440_Text_Points);
     pointsWidth = GFL_FontGetBlockWidth(pointsText, work->font, 0);
     labelWidth = GFL_FontGetBlockWidth(pointsLabel, work->font, 0);
     totalWidth = pointsWidth + 8 + labelWidth;
@@ -577,7 +577,7 @@ static void TrialHouseAward_InitText(TrialHouseAwardWork *work) {
 
     // The rank, centered
     rank = GFL_MessageDataLoadStringBufferNew(
-        work->msgData, sTrialHouseAwardRankInfos[TrialHouseAward_GetRankIdx(record->points)].msgId);
+        work->messageData, sTrialHouseAwardRankInfos[TrialHouseAward_GetRankIdx(record->points)].messageId);
     totalWidth = GFL_FontGetBlockWidth(rank, work->font, 0);
     windowWidth = GFL_BitmapGetWidth(BmpWindow_GetBitmap(work->windows[WINDOW_RANK]));
     x = (windowWidth - totalWidth) / 2;
@@ -599,8 +599,8 @@ static void TrialHouseAward_FreeText(TrialHouseAwardWork *work) {
             BmpWindow_Free(work->windows[i]);
         }
     }
-    if (work->msgData != NULL) {
-        GFL_MessageDataFree(work->msgData);
+    if (work->messageData != NULL) {
+        GFL_MessageDataFree(work->messageData);
     }
 }
 

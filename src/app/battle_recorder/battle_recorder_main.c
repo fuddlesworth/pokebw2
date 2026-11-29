@@ -55,7 +55,7 @@ typedef struct {
 
 // Runs one proc at a time, the next one being the one that the last freeParam asked for
 typedef struct {
-    GameProcManager *procMgr;
+    GameProcManager *procManager;
     u32 seq;
     void *p_proc_param;
     u32 unk0c;
@@ -153,7 +153,7 @@ static BOOL BattleRecorderMain_ProcMain(GameProc *proc, u32 *state, void *param,
 static void BattleRecorderMainProcSystem_Init(BattleRecorderMainProcSystem *p_work,
                                               const BattleRecorderMainProcData *tbl, void *data, HeapID heapId) {
     MI_CpuFill8(p_work, 0, sizeof(BattleRecorderMainProcSystem));
-    p_work->procMgr = CreateGameProcManager(heapId);
+    p_work->procManager = CreateGameProcManager(heapId);
     p_work->work = data;
     p_work->tbl = tbl;
     p_work->heapId = heapId;
@@ -173,12 +173,12 @@ static BOOL BattleRecorderMainProcSystem_Main(BattleRecorderMainProcSystem *p_wo
         } else {
             p_work->p_proc_param = NULL;
         }
-        QueueGameProc(p_work->procMgr, p_work->tbl[p_work->procID].overlayId, p_work->tbl[p_work->procID].procFuncs,
+        QueueGameProc(p_work->procManager, p_work->tbl[p_work->procID].overlayId, p_work->tbl[p_work->procID].procFuncs,
                       p_work->p_proc_param);
         p_work->seq = BATTLE_RECORDER_MAIN_SEQUENCE_WAIT;
         break;
     case BATTLE_RECORDER_MAIN_SEQUENCE_WAIT:
-        if (!GFL_ProcManagerUpdate(p_work->procMgr)) {
+        if (!GFL_ProcManagerUpdate(p_work->procManager)) {
             p_work->seq = BATTLE_RECORDER_MAIN_SEQUENCE_FREE;
         }
         break;
@@ -204,7 +204,7 @@ static void BattleRecorderMainProcSystem_Exit(BattleRecorderMainProcSystem *p_wo
     if (!(p_work->p_proc_param == NULL)) {
         GFL_DebugAssertFail("", 0, "p_wk->p_proc_param == NULL");
     }
-    FreeGameProcManager(p_work->procMgr);
+    FreeGameProcManager(p_work->procManager);
     MI_CpuFill8(p_work, 0, sizeof(BattleRecorderMainProcSystem));
 }
 

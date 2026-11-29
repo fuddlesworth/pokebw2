@@ -3,58 +3,58 @@
 #include "constants/moves.h"
 #include "gfl/gfl_gf_standard.h"
 
-void BattleMoveRecord_Init(BtlMoveRec *rec) {
+void BattleMoveRecord_Init(BattleMoveRecord *record) {
     u32 i;
 
-    MI_CpuFill8(rec, 0, sizeof(BtlMoveRec));
-    rec->head = 0;
+    MI_CpuFill8(record, 0, sizeof(BattleMoveRecord));
+    record->head = 0;
     for (i = 0; i < BATTLE_MOVE_RECORD_MAX; i++) {
-        rec->records[i].move = MOVE_NONE;
+        record->records[i].move = MOVE_NONE;
     }
 }
 
-void BattleMoveRecord_Add(BtlMoveRec *rec, u16 move, u32 turn, u8 monId) {
-    rec->records[rec->head].move = move;
-    rec->records[rec->head].turn = turn;
-    rec->records[rec->head].monId = monId;
-    rec->records[rec->head].succeeded = FALSE;
-    rec->head++;
-    if (rec->head >= BATTLE_MOVE_RECORD_MAX) {
-        rec->head = 0;
+void BattleMoveRecord_Add(BattleMoveRecord *record, u16 move, u32 turn, u8 monId) {
+    record->records[record->head].move = move;
+    record->records[record->head].turn = turn;
+    record->records[record->head].monId = monId;
+    record->records[record->head].succeeded = FALSE;
+    record->head++;
+    if (record->head >= BATTLE_MOVE_RECORD_MAX) {
+        record->head = 0;
     }
 }
 
-void BattleMoveRecord_MarkLastSucceeded(BtlMoveRec *rec) {
-    int last = rec->head - 1;
+void BattleMoveRecord_MarkLastSucceeded(BattleMoveRecord *record) {
+    int last = record->head - 1;
 
     if (last < 0) {
         last = BATTLE_MOVE_RECORD_MAX - 1;
     }
-    rec->records[last].succeeded = TRUE;
+    record->records[last].succeeded = TRUE;
 }
 
-BOOL BattleMoveRecord_IsUsed(BtlMoveRec *rec, u16 move, u32 turn) {
-    int i = rec->head;
-    int end = rec->head;
+BOOL BattleMoveRecord_IsUsed(BattleMoveRecord *record, u16 move, u32 turn) {
+    int i = record->head;
+    int end = record->head;
 
     while (TRUE) {
         i--;
         if (i < 0) {
             i = BATTLE_MOVE_RECORD_MAX - 1;
         }
-        if (i == end || rec->records[i].move == MOVE_NONE) {
+        if (i == end || record->records[i].move == MOVE_NONE) {
             break;
         }
-        if (rec->records[i].move == move && rec->records[i].turn == turn) {
+        if (record->records[i].move == move && record->records[i].turn == turn) {
             return TRUE;
         }
     }
     return FALSE;
 }
 
-u32 GetUsedMoveCount(BtlMoveRec *rec, u16 move, u32 turn) {
-    int i = rec->head;
-    int end = rec->head;
+u32 GetUsedMoveCount(BattleMoveRecord *record, u16 move, u32 turn) {
+    int i = record->head;
+    int end = record->head;
     u32 count = 0;
 
     while (TRUE) {
@@ -62,30 +62,30 @@ u32 GetUsedMoveCount(BtlMoveRec *rec, u16 move, u32 turn) {
         if (i < 0) {
             i = BATTLE_MOVE_RECORD_MAX - 1;
         }
-        if (i == end || rec->records[i].move == MOVE_NONE) {
+        if (i == end || record->records[i].move == MOVE_NONE) {
             break;
         }
-        if (rec->records[i].move == move && rec->records[i].turn == turn) {
+        if (record->records[i].move == move && record->records[i].turn == turn) {
             count++;
         }
     }
     return count;
 }
 
-u16 BattleMoveRecord_GetSucceededMove(BtlMoveRec *rec, u32 turn) {
-    int i = rec->head;
-    int end = rec->head;
+u16 BattleMoveRecord_GetSucceededMove(BattleMoveRecord *record, u32 turn) {
+    int i = record->head;
+    int end = record->head;
 
     while (TRUE) {
         i--;
         if (i < 0) {
             i = BATTLE_MOVE_RECORD_MAX - 1;
         }
-        if (i == end || rec->records[i].move == MOVE_NONE) {
+        if (i == end || record->records[i].move == MOVE_NONE) {
             break;
         }
-        if (rec->records[i].succeeded && rec->records[i].turn == turn) {
-            return rec->records[i].move;
+        if (record->records[i].succeeded && record->records[i].turn == turn) {
+            return record->records[i].move;
         }
     }
     return MOVE_NONE;

@@ -83,7 +83,7 @@ typedef struct {
     WifiList *wifiList;
     Font *font;
     PrintQueue *printQueue;
-    MsgData *msgData[2];
+    MsgData *messageData[2];
     PrintWindow windows[FUNFEST_MISSION_APP_WINDOW_COUNT];
     WordSet *wordSet;
     // The result's message, its stream and what they need

@@ -30,6 +30,6 @@ void FunfestMissionPeople_LoadSpecies(FesGimmick *gimmick, FunfestMissionWork *w
 // Overlay 25's mission functions: the object code of the people, whether the items are on sale, and a zone's entry
 u8 FunfestMissionPeople_IsOnSale(FestMissionConfig *mission);
 u16 FunfestMissionPeople_GetObjCode(FunfestMissionWork *work, FestMissionConfig *mission);
-FesMissionZone *FunfestMissionPeople_GetZone(FunfestMissionWork *work, u16 zoneId);
+FunfestMissionZone *FunfestMissionPeople_GetZone(FunfestMissionWork *work, u16 zoneId);
 
 #endif // POKEBW2_ENTRALINK_FUNFEST_MISSION_FUNFEST_MISSION_PEOPLE_H

@@ -242,7 +242,7 @@ typedef struct {
     u32 palettes[OBJ_RESOURCE_COUNT];
     u32 cellAnims[OBJ_RESOURCE_COUNT];
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     StrBuf *stringBuffer;
     PrintQueue *printQueue;
@@ -1128,7 +1128,7 @@ static void StartMenu_FreeSelectionPaletteAnim(StartMenuWork *work) {
 }
 
 static void StartMenu_InitMessage(StartMenuWork *work) {
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_START_MENU, HEAPID_STARTMENU);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_START_MENU, HEAPID_STARTMENU);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, HEAPID_STARTMENU);
     work->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_STARTMENU);
     work->printQueue = PrintQueue_CreateDefault(HEAPID_STARTMENU);
@@ -1144,7 +1144,7 @@ static void StartMenu_FreeMessage(StartMenuWork *work) {
     PrintQueue_Free(work->printQueue);
     GFL_WordSetSystemFree(work->wordSet);
     GFL_FontFree(work->font);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
 }
 
 static void StartMenu_InitWindows(StartMenuWork *work) {
@@ -1168,15 +1168,15 @@ static void StartMenu_InitWindows(StartMenuWork *work) {
                                     sWindowLayouts[i].width, sWindowLayouts[i].height, sWindowLayouts[i].palette, 1);
     }
 
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, StartMenu_Text_Continue);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, StartMenu_Text_Continue);
     PrintWindow_Print(&work->windows[ITEM_CONTINUE], work->printQueue, 0, 4, str, work->font, PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(str);
 
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, StartMenu_Text_SavedGame);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, StartMenu_Text_SavedGame);
     PrintWindow_Print(&work->windows[WINDOW_SAVED_GAME], work->printQueue, 0, 4, str, work->font, PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(str);
 
-    fmt = GFL_MessageDataLoadStringBufferNew(work->msgData, StartMenu_Text_Empty_3);
+    fmt = GFL_MessageDataLoadStringBufferNew(work->messageData, StartMenu_Text_Empty_3);
     copyVarForText(work->wordSet, 0, work->playerInfo);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBuffer, fmt);
     if (getTrainerGender(work->playerInfo) == GENDER_MALE) {
@@ -1189,7 +1189,7 @@ static void StartMenu_InitWindows(StartMenuWork *work) {
     GFL_StringBufFree(fmt);
 
     // Where the player saved, or where the player goes next after flag 0x965 is set
-    fmt = GFL_MessageDataLoadStringBufferNew(work->msgData, StartMenu_Text_Empty_7);
+    fmt = GFL_MessageDataLoadStringBufferNew(work->messageData, StartMenu_Text_Empty_7);
     joinAvenue = FALSE;
     InitZoneDataSystem(HEAPID_TAIL(HEAPID_STARTMENU));
     if (EventWork_FlagGet(work->eventWork, 0x965) == TRUE) {
@@ -1221,7 +1221,7 @@ static void StartMenu_InitWindows(StartMenuWork *work) {
                       PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(fmt);
 
-    fmt = GFL_MessageDataLoadStringBufferNew(work->msgData, StartMenu_Text_Time);
+    fmt = GFL_MessageDataLoadStringBufferNew(work->messageData, StartMenu_Text_Time);
     time = SaveControl_GetPlayTime(work->save);
     WordSetNumber(work->wordSet, 0, PlayTime_GetHours(time), 3, NUMBER_PAD_NONE, 1);
     WordSetNumber(work->wordSet, 1, PlayTime_GetMinutes(time), 2, NUMBER_PAD_ZERO, 1);
@@ -1232,7 +1232,7 @@ static void StartMenu_InitWindows(StartMenuWork *work) {
 
     // The Pokédex after flag 0x962 is set
     if (EventWork_FlagGet(work->eventWork, 0x962) == TRUE) {
-        fmt = GFL_MessageDataLoadStringBufferNew(work->msgData, StartMenu_Text_Pokedex);
+        fmt = GFL_MessageDataLoadStringBufferNew(work->messageData, StartMenu_Text_Pokedex);
         WordSetNumber(work->wordSet, 0, countSeenDexPokes(getPokedexSaveAddress(work->save), HEAPID_STARTMENU), 3,
                       NUMBER_PAD_NONE, 1);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBuffer, fmt);
@@ -1241,14 +1241,14 @@ static void StartMenu_InitWindows(StartMenuWork *work) {
         GFL_StringBufFree(fmt);
     }
 
-    fmt = GFL_MessageDataLoadStringBufferNew(work->msgData, StartMenu_Text_Badges);
+    fmt = GFL_MessageDataLoadStringBufferNew(work->messageData, StartMenu_Text_Badges);
     WordSetNumber(work->wordSet, 0, getBadgeCount(getTrainerGameInfoAddress(work->save)), 2, NUMBER_PAD_NONE, 1);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBuffer, fmt);
     PrintWindow_Print(&work->windows[WINDOW_BADGES], work->printQueue, 0, 0, work->stringBuffer, work->font,
                       PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(fmt);
 
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, StartMenu_Text_KeySystemSettings);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, StartMenu_Text_KeySystemSettings);
     PrintWindow_Print(&work->windows[WINDOW_KEY_SYSTEM], work->printQueue, 0, 4, str, work->font, PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(str);
 
@@ -1262,7 +1262,7 @@ static void StartMenu_InitWindows(StartMenuWork *work) {
         msg = 21;
     }
     if (msg != 0) {
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData, msg);
+        str = GFL_MessageDataLoadStringBufferNew(work->messageData, msg);
         PrintWindow_Print(&work->windows[WINDOW_KEYS], work->printQueue, 1, 0, str, work->font, PRINT_COLOR(1, 2, 0));
         GFL_StringBufFree(str);
         row++;
@@ -1279,7 +1279,7 @@ static void StartMenu_InitWindows(StartMenuWork *work) {
 #endif
         }
         if (cityMessage != 0) {
-            str = GFL_MessageDataLoadStringBufferNew(work->msgData, cityMessage);
+            str = GFL_MessageDataLoadStringBufferNew(work->messageData, cityMessage);
             PrintWindow_Print(&work->windows[row], work->printQueue, 1, 0, str, work->font, PRINT_COLOR(1, 2, 0));
             GFL_StringBufFree(str);
             row++;
@@ -1295,37 +1295,37 @@ static void StartMenu_InitWindows(StartMenuWork *work) {
             chamberMessage = 26;
         }
         if (chamberMessage != 0) {
-            str = GFL_MessageDataLoadStringBufferNew(work->msgData, chamberMessage);
+            str = GFL_MessageDataLoadStringBufferNew(work->messageData, chamberMessage);
             PrintWindow_Print(&work->windows[row], work->printQueue, 1, 0, str, work->font, PRINT_COLOR(1, 2, 0));
             GFL_StringBufFree(str);
         }
     }
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, StartMenu_Text_NewGame);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, StartMenu_Text_NewGame);
     PrintWindow_Print(&work->windows[ITEM_NEW_GAME], work->printQueue, 0, 4, str, work->font, PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(str);
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, StartMenu_Text_MysteryGift);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, StartMenu_Text_MysteryGift);
     PrintWindow_Print(&work->windows[ITEM_MYSTERY_GIFT], work->printQueue, 0, 4, str, work->font, PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(str);
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, StartMenu_Text_BattleCompetition);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, StartMenu_Text_BattleCompetition);
     PrintWindow_Print(&work->windows[ITEM_BATTLE_COMPETITION], work->printQueue, 0, 4, str, work->font,
                       PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(str);
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, StartMenu_Text_GameSyncSettings);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, StartMenu_Text_GameSyncSettings);
     PrintWindow_Print(&work->windows[ITEM_GAME_SYNC_SETTINGS], work->printQueue, 0, 4, str, work->font,
                       PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(str);
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, StartMenu_Text_NintendoWfcSettings);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, StartMenu_Text_NintendoWfcSettings);
     PrintWindow_Print(&work->windows[ITEM_WFC_SETTINGS], work->printQueue, 0, 4, str, work->font, PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(str);
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, StartMenu_Text_MicTest);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, StartMenu_Text_MicTest);
     PrintWindow_Print(&work->windows[ITEM_MICROPHONE_TEST], work->printQueue, 0, 4, str, work->font,
                       PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(str);
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, StartMenu_Text_Empty);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, StartMenu_Text_Empty);
     PrintWindow_Print(&work->windows[ITEM_MULTIBOOT_PARENT], work->printQueue, 0, 4, str, work->font,
                       PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(str);
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, StartMenu_Text_UnovaLink);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, StartMenu_Text_UnovaLink);
     PrintWindow_Print(&work->windows[ITEM_UNOVA_LINK], work->printQueue, 0, 4, str, work->font, PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(str);
 }
@@ -1745,16 +1745,16 @@ static void StartMenu_OpenNewGameWarning(StartMenuWork *work) {
     StrBuf *str;
 
     work->notice.window = BmpWindow_CreateDynamic(0, 2, 2, 30, 20, 5, 1);
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, StartMenu_Text_Warning_2);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, StartMenu_Text_Warning_2);
     PrintWindow_Print(&work->notice, work->printQueue, 0, 0, str, work->font, PRINT_COLOR(5, 6, 0));
     GFL_StringBufFree(str);
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, StartMenu_Text_TheresAlreadySavedGame);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, StartMenu_Text_TheresAlreadySavedGame);
     PrintWindow_Print(&work->notice, work->printQueue, 0, 24, str, work->font, PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(str);
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, StartMenu_Text_ButtonBeginAdventure);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, StartMenu_Text_ButtonBeginAdventure);
     PrintWindow_Print(&work->notice, work->printQueue, 0, 128, str, work->font, PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(str);
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, StartMenu_Text_BButtonReturnMenu);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, StartMenu_Text_BButtonReturnMenu);
     PrintWindow_Print(&work->notice, work->printQueue, 0, 144, str, work->font, PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(str);
     BmpWindow_FlushMap(work->notice.window);
@@ -1789,10 +1789,10 @@ static void StartMenu_OpenCGearWarning(StartMenuWork *work) {
     StrBuf *str;
 
     work->notice.window = BmpWindow_CreateDynamic(4, 2, 3, 30, 19, 5, 1);
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, StartMenu_Text_Warning);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, StartMenu_Text_Warning);
     PrintWindow_Print(&work->notice, work->printQueue, 0, 0, str, work->font, PRINT_COLOR(5, 6, 0));
     GFL_StringBufFree(str);
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, StartMenu_Text_CanEnjoyGameIts);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, StartMenu_Text_CanEnjoyGameIts);
     PrintWindow_Print(&work->notice, work->printQueue, 0, 24, str, work->font, PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(str);
     BmpWindow_FlushMap(work->notice.window);
@@ -1805,15 +1805,15 @@ static void StartMenu_CloseCGearWarning(StartMenuWork *work) {
 }
 
 static void StartMenu_OpenDSiNotice(StartMenuWork *work) {
-    MsgData *msgData =
+    MsgData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_ERROR, HEAPID_TAIL(HEAPID_STARTMENU));
     StrBuf *str;
 
     work->notice.window = BmpWindow_CreateDynamic(0, 2, 2, 30, 20, 5, 1);
-    str = GFL_MessageDataLoadStringBufferNew(msgData, WifiError_Text_PleaseConfigureConnectionSettings);
+    str = GFL_MessageDataLoadStringBufferNew(messageData, WifiError_Text_PleaseConfigureConnectionSettings);
     PrintWindow_Print(&work->notice, work->printQueue, 0, 0, str, work->font, PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(str);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     BmpWindow_FlushMap(work->notice.window);
     GFL_BGSystemQueueScriptLoad(0);
     StartMenu_DrawFrame(32, 1, 32, 22, 2);
@@ -1827,7 +1827,7 @@ static void StartMenu_OpenDSiNotice(StartMenuWork *work) {
 static void StartMenu_Print(StartMenuWork *work, u32 messageId) {
     BmpWin *window;
 
-    GFL_MessageDataLoadStringBuffer(work->msgData, messageId, work->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(work->messageData, messageId, work->stringBuffer);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[WINDOW_MESSAGE].window), 15);
     BmpWindow_DrawFrame(work->windows[WINDOW_MESSAGE].window, WINFRAME_TRANSFER_NONE, 1, 14);
     work->printStream = PrintStream_Create(work->windows[WINDOW_MESSAGE].window, 0, 0, work->stringBuffer, work->font,

@@ -29,7 +29,7 @@ enum {
 
 // What WifiBattleMatchMenu is made from: a list of messages of msgData, with the cursor and its window
 typedef struct {
-    MsgData *msgData;
+    MsgData *messageData;
     Font *font;
     PrintQueue *printQueue;
     u32 messageIds[4];
@@ -66,7 +66,7 @@ WifiBattleMatchMessageBox *WifiBattleMatchMessageBox_Create(u32 bg, u32 palette,
 void WifiBattleMatchMessageBox_Free(WifiBattleMatchMessageBox *box);
 void WifiBattleMatchMessageBox_Update(WifiBattleMatchMessageBox *box);
 // Prints a message of msgData, or a string, with a WIFIBATTLEMATCH_MSG_* way of printing it
-void WifiBattleMatchMessageBox_Print(WifiBattleMatchMessageBox *box, MsgData *msgData, u32 msgId, u32 mode);
+void WifiBattleMatchMessageBox_Print(WifiBattleMatchMessageBox *box, MsgData *messageData, u32 messageId, u32 mode);
 void WifiBattleMatchMessageBox_PrintString(WifiBattleMatchMessageBox *box, StrBuf *text, u32 mode);
 // Gives the box a key cursor, if it has none
 void WifiBattleMatchMessageBox_EnableKeyCursor(WifiBattleMatchMessageBox *box);

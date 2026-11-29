@@ -294,7 +294,7 @@ struct BPlistWork {
     u8 animMode : 3;
     u8 animActive : 1;
     Font *smallFont;          // 0x1e9c
-    MsgData *msgData;         // 0x1ea0
+    MsgData *messageData;     // 0x1ea0
     WordSet *wordSet;         // 0x1ea4
     StrBuf *stringBuf;        // 0x1ea8
     PrintQueue *printQueue;   // 0x1eac

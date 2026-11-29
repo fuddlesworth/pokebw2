@@ -109,7 +109,7 @@ typedef struct {
 
 // The message window
 typedef struct {
-    MsgData *msgData;
+    MsgData *messageData;
     Font *font;
     BmpWin *printWindow;
     u8 printing;
@@ -139,11 +139,11 @@ struct CtvtGameCamTask {
     XtransceiverCommGameCameraCamera camera;
     XtransceiverCommGameCameraRoulette roulette;
     XtransceiverCommGameCameraExchange exchange;
-    XtransceiverCommGameCameraMessageWindow msgWin;
+    XtransceiverCommGameCameraMessageWindow messageWindow;
     XtransceiverCommGameCameraMessage msg;
     Font *font;
     PrintQueue *printQueue;
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     CtvtGameCam *cam;
 };
@@ -155,7 +155,7 @@ static void XtransceiverCommGameCameraActors_Init(XtransceiverCommGameCameraActo
 static void XtransceiverCommGameCameraActors_Free(XtransceiverCommGameCameraActors *cellActor);
 static CellActor *XtransceiverCommGameCameraActors_GetActor(XtransceiverCommGameCameraActors *cellActor, u8 index);
 static void XtransceiverCommGameCameraMessageWindow_Init(XtransceiverCommGameCameraMessageWindow *win, Font *font,
-                                                         MsgData *msgData, PrintQueue *printQueue, WordSet *wordSet,
+                                                         MsgData *messageData, PrintQueue *printQueue, WordSet *wordSet,
                                                          HeapID heapId);
 static void XtransceiverCommGameCameraMessageWindow_Free(XtransceiverCommGameCameraMessageWindow *win);
 static BOOL XtransceiverCommGameCameraMessageWindow_Update(XtransceiverCommGameCameraMessageWindow *win);
@@ -163,12 +163,12 @@ static void XtransceiverCommGameCameraMessage_Init(XtransceiverCommGameCameraMes
 static void XtransceiverCommGameCameraMessage_Free(XtransceiverCommGameCameraMessage *msg);
 static void XtransceiverCommGameCameraMessage_Print(XtransceiverCommGameCameraMessage *msg,
                                                     XtransceiverCommGameCameraMessageWindow *win,
-                                                    XtransceiverCommGameCameraSequenceFunction next, u32 msgId,
+                                                    XtransceiverCommGameCameraSequenceFunction next, u32 messageId,
                                                     HeapID heapId);
 static void XtransceiverCommGameCameraMessage_PrintNumber(XtransceiverCommGameCameraMessage *msg,
                                                           XtransceiverCommGameCameraMessageWindow *win,
                                                           XtransceiverCommGameCameraSequenceFunction next, u8 number,
-                                                          u32 msgId, HeapID heapId);
+                                                          u32 messageId, HeapID heapId);
 static void XtransceiverCommGameCamera_LoadMainPicture(u16 x, u16 y, u16 width, u16 height, const u16 *src);
 static void XtransceiverCommGameCameraCamera_Init(XtransceiverCommGameCameraCamera *camera, CameraSystem *cameraSystem,
                                                   HeapID heapId);
@@ -263,14 +263,14 @@ CtvtGameCamTask *XtransceiverCommGameCamera_StartTask(CtvtGameCam *cam, HeapID h
     task->heapId = heapId;
     task->font = GFL_FontCreate(23, 0, 0, FALSE, heapId);
     task->printQueue = PrintQueue_Create(0x800, heapId);
-    task->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_VIDEO_CHAT, heapId);
+    task->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_VIDEO_CHAT, heapId);
     task->wordSet = GFL_WordSetSystemCreateDefault(heapId);
     task->graphic = XtransceiverCommGameCameraGraphic_Create(1, heapId);
     XtransceiverCommGameCamera_LoadBG(heapId);
     XtransceiverCommGameCameraActors_Init(&task->cellActor,
                                           XtransceiverCommGameCameraGraphic_GetCellActorUnit(task->graphic), heapId);
     XtransceiverCommGameCameraSequence_Init(&task->seq, task, XtransceiverCommGameCamera_SequenceStart);
-    XtransceiverCommGameCameraMessageWindow_Init(&task->msgWin, task->font, task->msgData, task->printQueue,
+    XtransceiverCommGameCameraMessageWindow_Init(&task->messageWindow, task->font, task->messageData, task->printQueue,
                                                  task->wordSet, heapId);
     XtransceiverCommGameCameraMessage_Init(&task->msg, heapId);
     XtransceiverCommGameCameraExchange_Init(&task->exchange, cam->cameraEnabled, heapId);
@@ -312,13 +312,13 @@ void XtransceiverCommGameCamera_EndTask(CtvtGameCamTask *task) {
     }
     XtransceiverCommGameCameraExchange_Free(&task->exchange, task->cam->cameraEnabled);
     XtransceiverCommGameCameraMessage_Free(&task->msg);
-    XtransceiverCommGameCameraMessageWindow_Free(&task->msgWin);
+    XtransceiverCommGameCameraMessageWindow_Free(&task->messageWindow);
     XtransceiverCommGameCameraSequence_Free(&task->seq);
     XtransceiverCommGameCameraActors_Free(&task->cellActor);
     XtransceiverCommGameCamera_FreeBG();
     XtransceiverCommGameCameraGraphic_Free(task->graphic);
     GFL_WordSetSystemFree(task->wordSet);
-    GFL_MessageDataFree(task->msgData);
+    GFL_MessageDataFree(task->messageData);
     PrintQueue_Clear(task->printQueue);
     PrintQueue_Free(task->printQueue);
     GFL_FontFree(task->font);
@@ -469,7 +469,7 @@ static CellActor *XtransceiverCommGameCameraActors_GetActor(XtransceiverCommGame
 }
 
 static void XtransceiverCommGameCameraMessageWindow_Init(XtransceiverCommGameCameraMessageWindow *win, Font *font,
-                                                         MsgData *msgData, PrintQueue *printQueue, WordSet *wordSet,
+                                                         MsgData *messageData, PrintQueue *printQueue, WordSet *wordSet,
                                                          HeapID heapId) {
     BmpWin *window;
 
@@ -477,7 +477,7 @@ static void XtransceiverCommGameCameraMessageWindow_Init(XtransceiverCommGameCam
     win->color = 15;
     win->font = font;
     win->wordSet = wordSet;
-    win->msgData = msgData;
+    win->messageData = messageData;
     win->printQueue = printQueue;
     win->stringBuffer = GFL_StringBufCreate(109, heapId);
     win->expanded = GFL_StringBufCreate(109, heapId);
@@ -526,9 +526,9 @@ static void XtransceiverCommGameCameraMessage_Free(XtransceiverCommGameCameraMes
 
 static void XtransceiverCommGameCameraMessage_Print(XtransceiverCommGameCameraMessage *msg,
                                                     XtransceiverCommGameCameraMessageWindow *win,
-                                                    XtransceiverCommGameCameraSequenceFunction next, u32 msgId,
+                                                    XtransceiverCommGameCameraSequenceFunction next, u32 messageId,
                                                     HeapID heapId) {
-    GFL_MessageDataLoadStringBuffer(win->msgData, msgId, win->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(win->messageData, messageId, win->stringBuffer);
     if (msg->stream != NULL) {
         PrintStream_Delete(msg->stream);
     }
@@ -547,8 +547,8 @@ static void XtransceiverCommGameCameraMessage_Print(XtransceiverCommGameCameraMe
 static void XtransceiverCommGameCameraMessage_PrintNumber(XtransceiverCommGameCameraMessage *msg,
                                                           XtransceiverCommGameCameraMessageWindow *win,
                                                           XtransceiverCommGameCameraSequenceFunction next, u8 number,
-                                                          u32 msgId, HeapID heapId) {
-    GFL_MessageDataLoadStringBuffer(win->msgData, msgId, win->stringBuffer);
+                                                          u32 messageId, HeapID heapId) {
+    GFL_MessageDataLoadStringBuffer(win->messageData, messageId, win->stringBuffer);
     WordSetNumber(win->wordSet, 0, number, 1, 1, TRUE);
     GFL_WordSetFormatStringBuffer(win->wordSet, win->expanded, win->stringBuffer);
     if (msg->stream != NULL) {
@@ -996,14 +996,14 @@ static void XtransceiverCommGameCamera_SequenceWaitMessage(XtransceiverCommGameC
 static void XtransceiverCommGameCamera_SequenceCameraIntro(XtransceiverCommGameCameraSequence *seq, int *state,
                                                            CtvtGameCamTask *task) {
     CellActor_SetVisible(XtransceiverCommGameCameraActors_GetActor(&task->cellActor, 1), TRUE);
-    XtransceiverCommGameCameraMessage_Print(&task->msg, &task->msgWin, XtransceiverCommGameCamera_SequencePictureNumber,
-                                            49, task->heapId);
+    XtransceiverCommGameCameraMessage_Print(&task->msg, &task->messageWindow,
+                                            XtransceiverCommGameCamera_SequencePictureNumber, 49, task->heapId);
     XtransceiverCommGameCameraSequence_Set(seq, XtransceiverCommGameCamera_SequenceWaitMessage);
 }
 
 static void XtransceiverCommGameCamera_SequencePictureNumber(XtransceiverCommGameCameraSequence *seq, int *state,
                                                              CtvtGameCamTask *task) {
-    XtransceiverCommGameCameraMessage_PrintNumber(&task->msg, &task->msgWin,
+    XtransceiverCommGameCameraMessage_PrintNumber(&task->msg, &task->messageWindow,
                                                   XtransceiverCommGameCamera_SequencePicturePrompt,
                                                   task->camera.picture + 1, 50, task->heapId);
     XtransceiverCommGameCameraSequence_Set(seq, XtransceiverCommGameCamera_SequenceWaitMessage);
@@ -1012,7 +1012,7 @@ static void XtransceiverCommGameCamera_SequencePictureNumber(XtransceiverCommGam
 static void XtransceiverCommGameCamera_SequencePicturePrompt(XtransceiverCommGameCameraSequence *seq, int *state,
                                                              CtvtGameCamTask *task) {
     XtransceiverCommGameCameraMessage_Print(
-        &task->msg, &task->msgWin, XtransceiverCommGameCamera_SequenceTakePicture,
+        &task->msg, &task->messageWindow, XtransceiverCommGameCamera_SequenceTakePicture,
         sXtransceiverCommGameCameraPromptMessages[task->cam->type][task->camera.picture], task->heapId);
     XtransceiverCommGameCameraSequence_Set(seq, XtransceiverCommGameCamera_SequenceWaitMessage);
 }
@@ -1077,14 +1077,14 @@ static void XtransceiverCommGameCamera_SequenceTakePicture(XtransceiverCommGameC
         }
         break;
     case 7:
-        XtransceiverCommGameCameraMessage_Print(&task->msg, &task->msgWin,
+        XtransceiverCommGameCameraMessage_Print(&task->msg, &task->messageWindow,
                                                 XtransceiverCommGameCamera_SequenceCameraDone, 58, task->heapId);
         XtransceiverCommGameCameraSequence_Set(seq, XtransceiverCommGameCamera_SequenceWaitMessage);
         break;
     case 5:
         break;
     }
-    XtransceiverCommGameCameraMessageWindow_Update(&task->msgWin);
+    XtransceiverCommGameCameraMessageWindow_Update(&task->messageWindow);
     CameraSystem_UpdateSound(task->cam->cameraSystem);
 }
 
@@ -1144,7 +1144,7 @@ static void XtransceiverCommGameCamera_SequenceDrawCharacters(XtransceiverCommGa
         break;
     case 4:
         task->roulette.cursor = 0;
-        XtransceiverCommGameCameraMessage_Print(&task->msg, &task->msgWin,
+        XtransceiverCommGameCameraMessage_Print(&task->msg, &task->messageWindow,
                                                 XtransceiverCommGameCamera_SequenceRoulettePrompt, 55, task->heapId);
         XtransceiverCommGameCameraSequence_Set(seq, XtransceiverCommGameCamera_SequenceWaitMessage);
         return;
@@ -1154,8 +1154,8 @@ static void XtransceiverCommGameCamera_SequenceDrawCharacters(XtransceiverCommGa
 
 static void XtransceiverCommGameCamera_SequenceRoulettePrompt(XtransceiverCommGameCameraSequence *seq, int *state,
                                                               CtvtGameCamTask *task) {
-    XtransceiverCommGameCameraMessage_Print(&task->msg, &task->msgWin, XtransceiverCommGameCamera_SequenceRoulette, 56,
-                                            task->heapId);
+    XtransceiverCommGameCameraMessage_Print(&task->msg, &task->messageWindow,
+                                            XtransceiverCommGameCamera_SequenceRoulette, 56, task->heapId);
     XtransceiverCommGameCameraSequence_Set(seq, XtransceiverCommGameCamera_SequenceWaitMessage);
 }
 
@@ -1222,13 +1222,13 @@ static void XtransceiverCommGameCamera_SequenceRoulette(XtransceiverCommGameCame
             XtransceiverCommGameCamera_LoadMainPicture(i * 72 + 24, 20, 64, 64, picture);
             GFL_HeapFree(picture);
         }
-        XtransceiverCommGameCameraMessage_Print(&task->msg, &task->msgWin,
+        XtransceiverCommGameCameraMessage_Print(&task->msg, &task->messageWindow,
                                                 XtransceiverCommGameCamera_SequenceRouletteDone, 57, task->heapId);
         XtransceiverCommGameCameraSequence_Set(seq, XtransceiverCommGameCamera_SequenceWaitMessage);
         break;
     }
     }
-    XtransceiverCommGameCameraMessageWindow_Update(&task->msgWin);
+    XtransceiverCommGameCameraMessageWindow_Update(&task->messageWindow);
     XtransceiverCommGameCameraRoulette_Update(&task->roulette, &task->cellActor);
     task->exchange.waiting = FALSE;
 }

@@ -34,7 +34,7 @@ typedef struct EncounterModelWork {
     // Whether the effect added bank D to the texture banks
     BOOL addedTexBank;
     u32 renderMode;
-    G3DResource *modelRes;
+    G3DResource *modelResource;
     G3DResource *screenTex;
     G3DResource *animResource;
     G3DModel *model;
@@ -149,10 +149,10 @@ GameEventReturnCode EncounterEffectModel_EventCallback(GameEvent *event, u32 *st
             work->texBanks |= GX_VRAM_D;
             GX_SetBankForTex(work->texBanks);
         }
-        work->modelRes = GFL_G3DSystemReadArcSystemResource(ARCID_ENCOUNT_EFFECT_MODEL, work->modelId);
+        work->modelResource = GFL_G3DSystemReadArcSystemResource(ARCID_ENCOUNT_EFFECT_MODEL, work->modelId);
         work->animResource = GFL_G3DSystemReadArcSystemResource(ARCID_ENCOUNT_EFFECT_MODEL, work->animId);
         work->screenTex = GFL_G3DScreenTexCreate(Field_GetHeapID(work->field), SCREENTEX_BANK_D);
-        work->model = GFL_G3DMdlCreate(work->modelRes, 0, work->screenTex);
+        work->model = GFL_G3DMdlCreate(work->modelResource, 0, work->screenTex);
         work->anim = GFL_G3DAnimCreate(work->model, work->animResource, 0);
         work->actor = GFL_G3DActorCreate(work->model, &work->anim, 1);
         GFL_G3DActorBindAnim(work->actor, 0);
@@ -187,7 +187,7 @@ GameEventReturnCode EncounterEffectModel_EventCallback(GameEvent *event, u32 *st
         GFL_G3DMdlFree(work->model);
         GFL_G3DResourceFree(work->animResource);
         GFL_G3DResourceFree(work->screenTex);
-        GFL_G3DResourceFree(work->modelRes);
+        GFL_G3DResourceFree(work->modelResource);
         Field_SetRenderMode(work->field, work->renderMode);
         return GAMEEVENT_DONE;
     }

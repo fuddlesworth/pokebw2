@@ -62,10 +62,10 @@ struct MusShotInfo {
     MusicalShot *shot;
     MusicalSave *save;
     TCBExManager *tcbManager;
-    BmpWin *msgWin;
+    BmpWin *messageWindow;
     Font *font;
     PrintStream *stream;
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *messageString;
     // Whether a message is in the print queue, to show the wait icon once it is printed
     BOOL printing;
@@ -86,8 +86,8 @@ static void MusicalShotInfo_InitGraphics(MusShotInfo *info);
 static void MusicalShotInfo_InitBG(const BGSetup *setup, u8 bg, u8 mode);
 static void MusicalShotInfo_InitMessage(MusShotInfo *info);
 static void MusicalShotInfo_ExitMessage(MusShotInfo *info);
-static void MusicalShotInfo_PrintMessage(MusShotInfo *info, u32 msgId);
-static void MusicalShotInfo_PrintMessageNow(MusShotInfo *info, u32 msgId);
+static void MusicalShotInfo_PrintMessage(MusShotInfo *info, u32 messageId);
+static void MusicalShotInfo_PrintMessageNow(MusShotInfo *info, u32 messageId);
 static void MusicalShotInfo_CreateMenu(MusShotInfo *info);
 
 static const TouchRect MUSICAL_SHOT_INFO_RETURN_RECT[] = {
@@ -259,8 +259,8 @@ void MusicalShotInfo_Main(MusShotInfo *info) {
     PrintQueue_Main(info->printQueue);
     if (info->printing == TRUE && PrintQueue_IsEmpty(info->printQueue) == TRUE) {
         info->printing = FALSE;
-        info->waitIcon = WaitIcon_CreateTCBEx(info->tcbManager, info->msgWin, 15, 16, info->heapId);
-        BmpWindow_FlushChar(info->msgWin);
+        info->waitIcon = WaitIcon_CreateTCBEx(info->tcbManager, info->messageWindow, 15, 16, info->heapId);
+        BmpWindow_FlushChar(info->messageWindow);
     }
     GFL_TCBExManagerUpdate(info->tcbManager);
     info->scrollTimer++;
@@ -329,12 +329,12 @@ static void MusicalShotInfo_InitBG(const BGSetup *setup, u8 bg, u8 mode) {
 }
 
 static void MusicalShotInfo_InitMessage(MusShotInfo *info) {
-    info->msgWin = BmpWindow_CreateDynamic(4, 1, 1, 30, 4, 10, TRUE);
-    BmpWindow_FlushChar(info->msgWin);
-    BmpWindow_FlushMap(info->msgWin);
+    info->messageWindow = BmpWindow_CreateDynamic(4, 1, 1, 30, 4, 10, TRUE);
+    BmpWindow_FlushChar(info->messageWindow);
+    BmpWindow_FlushMap(info->messageWindow);
     GFL_BGSystemLoadScript(4);
     info->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, info->heapId);
-    info->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_PHOTO, info->heapId);
+    info->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MUSICAL_PHOTO, info->heapId);
     LoadSystemMessageBox(4, 1, 11, 0, info->heapId);
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 0x140, 0x20, info->heapId);
     GFL_TextRndResetColorIndexLUT();
@@ -359,13 +359,13 @@ static void MusicalShotInfo_ExitMessage(MusShotInfo *info) {
     if (info->messageString != NULL) {
         GFL_StringBufFree(info->messageString);
     }
-    GFL_MessageDataFree(info->msgData);
-    BmpWindow_Free(info->msgWin);
+    GFL_MessageDataFree(info->messageData);
+    BmpWindow_Free(info->messageWindow);
     GFL_FontFree(info->font);
     GFL_TCBExManagerFree(info->tcbManager);
 }
 
-static void MusicalShotInfo_PrintMessage(MusShotInfo *info, u32 msgId) {
+static void MusicalShotInfo_PrintMessage(MusShotInfo *info, u32 messageId) {
     if (info->stream != NULL) {
         PrintStream_Delete(info->stream);
         info->stream = NULL;
@@ -374,31 +374,31 @@ static void MusicalShotInfo_PrintMessage(MusShotInfo *info, u32 msgId) {
         GFL_StringBufFree(info->messageString);
         info->messageString = NULL;
     }
-    GFL_BitmapFill(BmpWindow_GetBitmap(info->msgWin), 15);
-    info->messageString = GFL_MessageDataLoadStringBufferNew(info->msgData, msgId);
-    info->stream = PrintStream_Create(info->msgWin, 0, 0, info->messageString, info->font, TextSpeed_GetCurrentWait(),
-                                      info->tcbManager, 2, info->heapId, 0);
-    BmpWindow_DrawFrame(info->msgWin, TRUE, 1, 11);
+    GFL_BitmapFill(BmpWindow_GetBitmap(info->messageWindow), 15);
+    info->messageString = GFL_MessageDataLoadStringBufferNew(info->messageData, messageId);
+    info->stream = PrintStream_Create(info->messageWindow, 0, 0, info->messageString, info->font,
+                                      TextSpeed_GetCurrentWait(), info->tcbManager, 2, info->heapId, 0);
+    BmpWindow_DrawFrame(info->messageWindow, TRUE, 1, 11);
 }
 
-static void MusicalShotInfo_PrintMessageNow(MusShotInfo *info, u32 msgId) {
+static void MusicalShotInfo_PrintMessageNow(MusShotInfo *info, u32 messageId) {
     if (info->messageString != NULL) {
         GFL_StringBufFree(info->messageString);
         info->messageString = NULL;
     }
-    GFL_BitmapFill(BmpWindow_GetBitmap(info->msgWin), 15);
-    info->messageString = GFL_MessageDataLoadStringBufferNew(info->msgData, msgId);
-    PrintQueue_Print(info->printQueue, BmpWindow_GetBitmap(info->msgWin), 0, 0, info->messageString, info->font);
+    GFL_BitmapFill(BmpWindow_GetBitmap(info->messageWindow), 15);
+    info->messageString = GFL_MessageDataLoadStringBufferNew(info->messageData, messageId);
+    PrintQueue_Print(info->printQueue, BmpWindow_GetBitmap(info->messageWindow), 0, 0, info->messageString, info->font);
     info->printing = TRUE;
-    BmpWindow_DrawFrame(info->msgWin, TRUE, 1, 11);
+    BmpWindow_DrawFrame(info->messageWindow, TRUE, 1, 11);
 }
 
 static void MusicalShotInfo_CreateMenu(MusShotInfo *info) {
     AppTaskMenuItem items[2];
     AppTaskMenuInit init;
 
-    items[0].str = GFL_MessageDataLoadStringBufferNew(info->msgData, MusicalPhoto_Text_Yes);
-    items[1].str = GFL_MessageDataLoadStringBufferNew(info->msgData, MusicalPhoto_Text_No);
+    items[0].str = GFL_MessageDataLoadStringBufferNew(info->messageData, MusicalPhoto_Text_Yes);
+    items[1].str = GFL_MessageDataLoadStringBufferNew(info->messageData, MusicalPhoto_Text_No);
     items[0].color = PRINT_COLOR(14, 15, 0);
     items[1].color = PRINT_COLOR(14, 15, 0);
     items[0].type = 0;

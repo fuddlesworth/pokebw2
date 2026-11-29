@@ -285,7 +285,7 @@ static void LiveBattleMatchFlow_StepQuit(WifiBattleMatchTask *task, u32 *seq, vo
 static void LiveBattleMatchFlow_MenuStart(LiveBattleMatchFlow *work, u32 kind);
 static void LiveBattleMatchFlow_MenuFree(LiveBattleMatchFlow *work);
 static s32 LiveBattleMatchFlow_MenuGetSelection(LiveBattleMatchFlow *work);
-static void LiveBattleMatchFlow_PrintMessage(LiveBattleMatchFlow *work, u32 msgId, u32 type);
+static void LiveBattleMatchFlow_PrintMessage(LiveBattleMatchFlow *work, u32 messageId, u32 type);
 static BOOL LiveBattleMatchFlow_IsMessageDone(LiveBattleMatchFlow *work);
 static void LiveBattleMatchFlow_Exit(LiveBattleMatchFlow *work, u32 result);
 static void LiveBattleMatchFlow_PlayerCardCreate(LiveBattleMatchFlow *work);
@@ -309,8 +309,8 @@ static void LiveBattleMatchFlow_PrintResult(LiveBattleMatchFlow *work);
 
 // Prints a message, and goes to the step that waits for it, after which the task goes to the step next
 static inline void LiveBattleMatchFlow_PrintAndWait(LiveBattleMatchFlow *work, WifiBattleMatchTask *task, u32 *seq,
-                                                    u32 msgId, u32 type, u32 waitSequence, u32 next) {
-    LiveBattleMatchFlow_PrintMessage(work, msgId, type);
+                                                    u32 messageId, u32 type, u32 waitSequence, u32 next) {
+    LiveBattleMatchFlow_PrintMessage(work, messageId, type);
     *seq = waitSequence;
     WifiBattleMatchTask_SetReturnSequence(task, next);
 }
@@ -1501,7 +1501,7 @@ static void LiveBattleMatchFlow_MenuStart(LiveBattleMatchFlow *work, u32 kind) {
     u8 width;
 
     MI_CpuFill8(&param, 0, sizeof(WifiBattleMatchMenuParam));
-    param.msgData = work->messageMain;
+    param.messageData = work->messageMain;
     param.font = work->param.font;
     param.printQueue = work->param.printQueue;
     switch (kind) {
@@ -1574,8 +1574,8 @@ static s32 LiveBattleMatchFlow_MenuGetSelection(LiveBattleMatchFlow *work) {
     return WifiBattleMatchMenu_Update(work->menu);
 }
 
-static void LiveBattleMatchFlow_PrintMessage(LiveBattleMatchFlow *work, u32 msgId, u32 type) {
-    WifiBattleMatchMessageBox_Print(work->param.messageBox, work->messageMain, msgId, type);
+static void LiveBattleMatchFlow_PrintMessage(LiveBattleMatchFlow *work, u32 messageId, u32 type) {
+    WifiBattleMatchMessageBox_Print(work->param.messageBox, work->messageMain, messageId, type);
 }
 
 static BOOL LiveBattleMatchFlow_IsMessageDone(LiveBattleMatchFlow *work) {

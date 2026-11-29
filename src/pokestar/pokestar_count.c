@@ -151,7 +151,7 @@ typedef struct {
     Font *font;
     PrintQueue *printQueue;
     PokestarCountWindow windows[WINDOW_COUNT];
-    MsgData *msgData[2];
+    MsgData *messageData[2];
     s32 step;
     s32 scene;
     u32 flags;
@@ -399,8 +399,9 @@ static void PokestarCount_InitScreen(PokestarCountWork *work) {
         work->timers[i] = 0;
     }
     work->positions = GFL_ArcSystemReadHeapNew(ARCID_PKWD_COUNT, 34, work->heapId);
-    work->msgData[0] = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_LINES, work->heapId);
-    work->msgData[1] = NULL;
+    work->messageData[0] =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_LINES, work->heapId);
+    work->messageData[1] = NULL;
     PokestarCount_LoadGraphics(work);
     PokestarCount_LoadTitleGraphics(work, PokestarCount_GetTitleGraphicIdx(work), FALSE);
     PokestarCount_InitWindows(work);
@@ -420,9 +421,9 @@ static void PokestarCount_FreeScreen(PokestarCountWork *work) {
     GFL_HeapFree(work->positions);
     PokestarCount_FreeWindows(work);
     for (i = 0; i < 2; i++) {
-        if (work->msgData[i] != NULL) {
-            GFL_MessageDataFree(work->msgData[i]);
-            work->msgData[i] = NULL;
+        if (work->messageData[i] != NULL) {
+            GFL_MessageDataFree(work->messageData[i]);
+            work->messageData[i] = NULL;
         }
     }
     PokestarCount_FreeActors(work);
@@ -934,8 +935,8 @@ static u16 PokestarCount_GetAlignOffset(const StrBuf *stringBuffer, Font *font, 
 static void PokestarCount_PrintTitle(PokestarCountWork *work) {
     s32 lineId;
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-    StrBuf *title =
-        GFL_MessageDataLoadStringBufferNew(work->msgData[0], sPokestarCountTitleMessageBase[0] + work->param->movie);
+    StrBuf *title = GFL_MessageDataLoadStringBufferNew(work->messageData[0],
+                                                       sPokestarCountTitleMessageBase[0] + work->param->movie);
     StrBuf *tagline;
     StrBuf *buf;
 
@@ -945,12 +946,12 @@ static void PokestarCount_PrintTitle(PokestarCountWork *work) {
     if (work->param->title != NULL) {
         buf = GFL_StringBufCreate(0x100, work->heapId);
         GFL_WordSetSetStringBuffer(wordSet, 0, work->param->title, 0, 1, 2);
-        tagline = GFL_MessageDataLoadStringBufferNew(work->msgData[0], lineId);
+        tagline = GFL_MessageDataLoadStringBufferNew(work->messageData[0], lineId);
         GFL_WordSetFormatStringBuffer(wordSet, buf, tagline);
         PokestarCount_PrintText(work, 1, 0x68, 0, buf, PRINT_ALIGN_CENTER, PRINT_COLOR(1, 2, 0));
         GFL_StringBufFree(tagline);
     } else {
-        buf = GFL_MessageDataLoadStringBufferNew(work->msgData[0], lineId);
+        buf = GFL_MessageDataLoadStringBufferNew(work->messageData[0], lineId);
         PokestarCount_PrintText(work, 1, 0x68, 0, buf, PRINT_ALIGN_CENTER, PRINT_COLOR(1, 2, 0));
     }
     GFL_StringBufFree(buf);

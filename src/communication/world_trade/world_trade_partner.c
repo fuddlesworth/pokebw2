@@ -72,7 +72,7 @@ static int Partner_SubSequencePageChange(WorldTradeWork *work);
 static int Partner_SubSequenceReturnScreen1(WorldTradeWork *work);
 static int Partner_SubSequenceExchangeScreen2(WorldTradeWork *work);
 static int Partner_SubSequenceMessageWait(WorldTradeWork *work);
-static void Partner_SubSequenceMessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 dat);
+static void Partner_SubSequenceMessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 data);
 static void Partner_PokemonLabelPrint(MsgData *messageManager, BmpWin **win, int msg, WorldTradePrint *print,
                                       u16 color);
 static void Partner_TouchPrint(MsgData *messageManager, BmpWin **win, int msg, WorldTradePrint *print);
@@ -111,8 +111,8 @@ int WorldTrade_Partner_Init(WorldTradeWork *work, int seq) {
     Partner_PokemonLabelPrint(work->messageManager, &work->infoWindow[14], 0x53, &work->print, 0x440);
     Partner_PokemonLabelPrint(work->messageManager, &work->infoWindow[9], 0x57, &work->print, 0x3c40);
     if (work->partnerChange == 0) {
-        Partner_TouchPrint(work->messageManager, &work->menuWin[0], 0x5e, &work->print);
-        Partner_TouchPrint(work->messageManager, &work->menuWin[1], 0x73, &work->print);
+        Partner_TouchPrint(work->messageManager, &work->menuWindow[0], 0x5e, &work->print);
+        Partner_TouchPrint(work->messageManager, &work->menuWindow[1], 0x73, &work->print);
     }
     Partner_ChangePage(work);
     WorldTrade_SetPartnerCursorPosition(work, work->touchTrainerPosition, -work->drawOffset);
@@ -270,10 +270,10 @@ static const PartnerWindowPosition sPartnerInfoWindowPosition[PARTNER_INFOWIN_NU
 static void Partner_BmpWindowInit(WorldTradeWork *work) {
     int i;
 
-    work->msgWin = BmpWindow_CreateDynamic(4, 2, 19, 27, 4, 1, TRUE);
+    work->messageWindow = BmpWindow_CreateDynamic(4, 2, 19, 27, 4, 1, TRUE);
     if (work->partnerChange == 0) {
-        work->menuWin[0] = BmpWindow_CreateDynamic(4, 1, 21, 13, 2, 1, TRUE);
-        work->menuWin[1] = BmpWindow_CreateDynamic(4, 17, 21, 13, 2, 1, TRUE);
+        work->menuWindow[0] = BmpWindow_CreateDynamic(4, 1, 21, 13, 2, 1, TRUE);
+        work->menuWindow[1] = BmpWindow_CreateDynamic(4, 17, 21, 13, 2, 1, TRUE);
     }
 
     for (i = 0; i < PARTNER_INFOWIN_NUMBER; i++) {
@@ -295,16 +295,16 @@ static void Partner_BmpWindowDelete(WorldTradeWork *work) {
     int i;
 
     WorldTrade_PrintClear(&work->print);
-    BmpWindow_Free(work->msgWin);
+    BmpWindow_Free(work->messageWindow);
     if (work->partnerChange == 0) {
-        win = work->menuWin[1];
+        win = work->menuWindow[1];
         BmpWindow_ClearScreen(win);
         GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
-        win = work->menuWin[0];
+        win = work->menuWindow[0];
         BmpWindow_ClearScreen(win);
         GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
-        BmpWindow_Free(work->menuWin[1]);
-        BmpWindow_Free(work->menuWin[0]);
+        BmpWindow_Free(work->menuWindow[1]);
+        BmpWindow_Free(work->menuWindow[0]);
     }
     for (i = 0; i < PARTNER_INFOWIN_NUMBER; i++) {
         win = work->infoWindow[i];
@@ -444,10 +444,10 @@ static int Partner_SubSequenceYesNoSelect(WorldTradeWork *work) {
         Partner_ChangePage(work);
     } else if (ret == WT_YESNO_NUMBER) {
         WorldTrade_TouchWindowYesNoDel(work);
-        BmpWindow_ClearFrame(work->msgWin, 0);
+        BmpWindow_ClearFrame(work->messageWindow, 0);
         work->subprocessSequence = PARTNER_SEQUENCE_MAIN;
-        Partner_TouchPrint(work->messageManager, &work->menuWin[0], 0x5e, &work->print);
-        Partner_TouchPrint(work->messageManager, &work->menuWin[1], 0x73, &work->print);
+        Partner_TouchPrint(work->messageManager, &work->menuWindow[0], 0x5e, &work->print);
+        Partner_TouchPrint(work->messageManager, &work->menuWindow[1], 0x73, &work->print);
     }
     return WT_SEQUENCE_MAIN;
 }
@@ -495,14 +495,14 @@ static int Partner_SubSequenceMessageWait(WorldTradeWork *work) {
     return WT_SEQUENCE_MAIN;
 }
 
-static void Partner_SubSequenceMessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 dat) {
+static void Partner_SubSequenceMessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 data) {
     BmpWin *win;
 
     GFL_MessageDataLoadStringBuffer(work->messageManager, messageNumber, work->talkString);
-    GFL_BitmapFill(BmpWindow_GetBitmap(work->msgWin), 15);
-    BmpWindow_DrawFrame(work->msgWin, 0, 1, 2);
-    WorldTrade_Print(work->msgWin, 0, work->talkString, 0, 0, &work->print);
-    win = work->msgWin;
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 15);
+    BmpWindow_DrawFrame(work->messageWindow, 0, 1, 2);
+    WorldTrade_Print(work->messageWindow, 0, work->talkString, 0, 0, &work->print);
+    win = work->messageWindow;
     BmpWindow_FlushChar(win);
     BmpWindow_FlushMap(win);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));

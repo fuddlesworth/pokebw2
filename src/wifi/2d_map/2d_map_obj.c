@@ -31,7 +31,7 @@ typedef struct {
 } WIFI_2D_MAP_OBJWAYPOS;
 
 static WIFI_2D_MAP_OBJWK *Wifi2DMap_OBJSystemCleanWorkGet(WIFI_2D_MAP_OBJSYS *sys);
-static void Wifi2DMap_OBJWorkCommandSet(WIFI_2D_MAP_OBJWK *work, const WIFI_2D_MAP_ACTCMD *act);
+static void Wifi2DMap_OBJWorkCommandSet(WIFI_2D_MAP_OBJWK *work, const WIFI_2D_MAP_ACTCMD *actor);
 static void Wifi2DMap_OBJWorkMain(WIFI_2D_MAP_OBJWK *work);
 static void Wifi2DMap_OBJWorkStInit_None(WIFI_2D_MAP_OBJWK *work, WIFI_2D_MAP_POSITION pos, u32 way);
 static void Wifi2DMap_OBJWorkStInit_Turn(WIFI_2D_MAP_OBJWK *work, WIFI_2D_MAP_POSITION pos, u32 way);
@@ -100,11 +100,11 @@ void Wifi2DMap_OBJSystemExit(WIFI_2D_MAP_OBJSYS *sys) {
     GFL_HeapFree(sys);
 }
 
-void Wifi2DMap_OBJSystemCommandSet(WIFI_2D_MAP_OBJSYS *sys, const WIFI_2D_MAP_ACTCMD *act) {
+void Wifi2DMap_OBJSystemCommandSet(WIFI_2D_MAP_OBJSYS *sys, const WIFI_2D_MAP_ACTCMD *actor) {
     WIFI_2D_MAP_OBJWK *work;
 
-    work = Wifi2DMap_OBJWorkGet(sys, act->playId);
-    Wifi2DMap_OBJWorkCommandSet(work, act);
+    work = Wifi2DMap_OBJWorkGet(sys, actor->playId);
+    Wifi2DMap_OBJWorkCommandSet(work, actor);
 }
 
 void Wifi2DMap_OBJSystemMain(WIFI_2D_MAP_OBJSYS *sys) {
@@ -348,8 +348,8 @@ const WIFI_2D_MAP_OBJWK *Wifi2DMap_OBJSystemHitCheck(const WIFI_2D_MAP_OBJWK *wo
     return NULL;
 }
 
-static void Wifi2DMap_OBJWorkCommandSet(WIFI_2D_MAP_OBJWK *work, const WIFI_2D_MAP_ACTCMD *act) {
-    sWifi2DMap_OBJStInitFuncs[act->cmd](work, act->pos, act->way);
+static void Wifi2DMap_OBJWorkCommandSet(WIFI_2D_MAP_OBJWK *work, const WIFI_2D_MAP_ACTCMD *actor) {
+    sWifi2DMap_OBJStInitFuncs[actor->cmd](work, actor->pos, actor->way);
     work->statusFrame = 0;
 }
 

@@ -41,8 +41,8 @@ static inline const BmpOamActorSetup *MonolithTool_GetUnusedTextSetup(void) {
     return &MonolithTool_UnusedTextSetup;
 }
 
-void MonolithTool_CreateText(MonolithWork *work, MonolithTextActor *text, int sub, int width, int x, int y, u32 msgId,
-                             WordSet *wordSet) {
+void MonolithTool_CreateText(MonolithWork *work, MonolithTextActor *text, int sub, int width, int x, int y,
+                             u32 messageId, WordSet *wordSet) {
     CellActorSetup frameSetup = sMonolithTextFrameSetup;
     BmpOamActorSetup textSetup = sMonolithTextSetup;
     int tiles;
@@ -80,7 +80,7 @@ void MonolithTool_CreateText(MonolithWork *work, MonolithTextActor *text, int su
         CellActor_Create(work->cellActorUnit, work->actorResource[sub].chars, work->actorResource[sub].palette,
                          work->actorResource[sub].cellAnims, &frameSetup, vramType, HEAPID_MONOLITH);
     text->text = BmpOam_ActorAdd(work->bmpOam, &textSetup);
-    str = GFL_MessageDataLoadStringBufferNew(work->messageMonolith, msgId);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageMonolith, messageId);
     if (wordSet != NULL) {
         StrBuf *expanded = GFL_StringBufCreate(128, HEAPID_MONOLITH);
 
@@ -95,7 +95,7 @@ void MonolithTool_CreateText(MonolithWork *work, MonolithTextActor *text, int su
 }
 
 void MonolithTool_CreateTextCentered(MonolithWork *work, MonolithTextActor *text, int sub, int width, int x, int y,
-                                     u32 msgId, WordSet *wordSet, u16 color) {
+                                     u32 messageId, WordSet *wordSet, u16 color) {
     CellActorSetup frameSetup = sMonolithTextFrameSetup;
     BmpOamActorSetup textSetup = sMonolithTextSetup;
     int tiles;
@@ -135,7 +135,7 @@ void MonolithTool_CreateTextCentered(MonolithWork *work, MonolithTextActor *text
         CellActor_Create(work->cellActorUnit, work->actorResource[sub].chars, work->actorResource[sub].palette,
                          work->actorResource[sub].cellAnims, &frameSetup, vramType, HEAPID_MONOLITH);
     text->text = BmpOam_ActorAdd(work->bmpOam, &textSetup);
-    str = GFL_MessageDataLoadStringBufferNew(work->messageMonolith, msgId);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageMonolith, messageId);
     halfWidth = GFL_FontGetBlockWidth(str, work->font, 0) / 2;
     textX = tiles * 8 / 2 - halfWidth;
     if (wordSet != NULL) {

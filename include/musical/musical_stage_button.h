@@ -16,7 +16,7 @@
 struct StaActButton {
     HeapID heapId;
     StaActing *stage;
-    MusicalPoke *poke;
+    MusicalPoke *pokemon;
     // Whether the buttons can be touched
     BOOL active;
     // Whether a prop was touched and its use not yet started
@@ -35,7 +35,7 @@ struct StaActButton {
     CellActor *effect;
 };
 
-StaActButton *StageButton_InitSystem(HeapID heapId, StaActing *stage, MusicalPoke *poke);
+StaActButton *StageButton_InitSystem(HeapID heapId, StaActing *stage, MusicalPoke *pokemon);
 void StageButton_TermSystem(StaActButton *sys);
 void StageButton_UpdateSystem(StaActButton *sys);
 void StageButton_SetShowFlag(StaActButton *sys, BOOL show);

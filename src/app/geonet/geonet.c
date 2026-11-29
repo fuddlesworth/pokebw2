@@ -232,7 +232,7 @@ typedef struct {
     AppTaskMenuWin *buttons[BUTTON_COUNT];
     StrBuf *buttonText[BUTTON_COUNT];
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     PrintStream *stream;
     PrintWindow listPrint;
     PrintQueue *queue;
@@ -527,7 +527,7 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
     case SEQUENCE_INIT: {
         ArcTool *arc;
 
-        work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_GEONET, work->heapId);
+        work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_GEONET, work->heapId);
         arc = GFL_ArcSystemCreateFileHandle(ARCID_GEONET, work->heapId);
         Geonet_Load3D(work, arc);
         Geonet_LoadBG(work, arc);
@@ -809,7 +809,7 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
             result = TRUE;
             Geonet_FreeBG(work);
             Geonet_Free3D(work);
-            GFL_MessageDataFree(work->msgData);
+            GFL_MessageDataFree(work->messageData);
             *state = SEQUENCE_INIT;
         }
         break;
@@ -1095,8 +1095,8 @@ static void Geonet_LoadBG(GeonetWork *work, ArcTool *arc) {
 }
 
 static void Geonet_InitButtons(GeonetWork *work) {
-    work->buttonText[BUTTON_VIEW] = GFL_MessageDataLoadStringBufferNew(work->msgData, Geonet_Text_View);
-    work->buttonText[BUTTON_QUIT] = GFL_MessageDataLoadStringBufferNew(work->msgData, Geonet_Text_Quit);
+    work->buttonText[BUTTON_VIEW] = GFL_MessageDataLoadStringBufferNew(work->messageData, Geonet_Text_View);
+    work->buttonText[BUTTON_QUIT] = GFL_MessageDataLoadStringBufferNew(work->messageData, Geonet_Text_Quit);
     work->buttonResource = AppTaskMenuResource_Create(2, 9, work->font, work->queue, work->heapId);
     work->buttonItems[BUTTON_VIEW].str = work->buttonText[BUTTON_VIEW];
     work->buttonItems[BUTTON_VIEW].color = PRINT_COLOR(14, 15, 3);
@@ -1152,7 +1152,7 @@ static BOOL Geonet_PrintMessage(GeonetWork *work, u32 message, BOOL close) {
     case MESSAGE_STATE_START:
         GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[WINDOW_INFO].window), 15);
         work->message = GFL_StringBufCreate(0x400, work->heapId);
-        GFL_MessageDataLoadStringBuffer(work->msgData, message, work->message);
+        GFL_MessageDataLoadStringBuffer(work->messageData, message, work->message);
         work->stream = PrintStream_Create(work->windows[WINDOW_INFO].window, 0, 0, work->message, work->font,
                                           TextSpeed_GetCurrentWait(), work->tcbManager, 0, work->heapId, 15);
         work->messageState = MESSAGE_STATE_PRINT;
@@ -1205,7 +1205,8 @@ static void Geonet_CreateMenu(GeonetWork *work, const GeonetWindowSetup *setup, 
     work->listWindow = Geonet_CreateWindow(setup, TRUE);
     work->options = ListMenuCore_CreateOptionList(header->count, work->heapId);
     for (i = 0; i < header->count; i++) {
-        ListMenuCore_AppendMessageOption(work->options, work->msgData, items[i].message, items[i].value, work->heapId);
+        ListMenuCore_AppendMessageOption(work->options, work->messageData, items[i].message, items[i].value,
+                                         work->heapId);
     }
     PrintWindow_Init(&work->listPrint, work->listWindow);
     listHeader = *header;
@@ -1213,7 +1214,7 @@ static void Geonet_CreateMenu(GeonetWork *work, const GeonetWindowSetup *setup, 
     listHeader.cursorCallback = Geonet_ListCursorCallback;
     listHeader.fontSizeX = 12;
     listHeader.fontSizeY = GFL_FontGetCharHeight(work->font);
-    listHeader.msgData = work->msgData;
+    listHeader.messageData = work->messageData;
     listHeader.printWindow = &work->listPrint;
     listHeader.queue = work->queue;
     listHeader.font = work->font;
@@ -1245,34 +1246,34 @@ static void Geonet_CreateList(GeonetWork *work, const BmpMenuListHeader *header,
 
 static void Geonet_CreateCountryList(GeonetWork *work, const GeonetWindowSetup *setup, const BmpMenuListHeader *header,
                                      u32 textBank) {
-    MsgData *msgData;
+    MsgData *messageData;
     int count;
     int i;
 
     work->listWindow = Geonet_CreateWindow(setup, TRUE);
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, textBank, work->heapId);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, textBank, work->heapId);
     count = gSelectableCountryCount;
     work->options = ListMenuCore_CreateOptionList(count, work->heapId);
     for (i = 0; i < count; i++) {
-        ListMenuCore_AppendMessageOption(work->options, msgData, gSelectableCountries[i], gSelectableCountries[i],
+        ListMenuCore_AppendMessageOption(work->options, messageData, gSelectableCountries[i], gSelectableCountries[i],
                                          work->heapId);
     }
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     Geonet_CreateList(work, header, count);
 }
 
 static void Geonet_CreateRegionList(GeonetWork *work, const GeonetWindowSetup *setup, const BmpMenuListHeader *header,
                                     u32 textBank, const u8 *order, u32 count) {
-    MsgData *msgData;
+    MsgData *messageData;
     u32 i;
 
     work->listWindow = Geonet_CreateWindow(setup, TRUE);
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, textBank, work->heapId);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, textBank, work->heapId);
     work->options = ListMenuCore_CreateOptionList(gSelectableCountryCount, work->heapId);
     for (i = 0; i < count; i++) {
-        ListMenuCore_AppendMessageOption(work->options, msgData, order[i], order[i], work->heapId);
+        ListMenuCore_AppendMessageOption(work->options, messageData, order[i], order[i], work->heapId);
     }
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     Geonet_CreateList(work, header, count);
 }
 
@@ -1290,7 +1291,7 @@ static void Geonet_ShowRegisteredPlace(GeonetWork *work) {
     work->windows[WINDOW_PLACE].window = Geonet_CreateWindow(&sGeonetPlaceWindow, TRUE);
     loadCountryToStringBuffer(work->wordSet, 0, work->myCountry);
     loadCountryAreaToStringBuffer(work->wordSet, 1, work->myCountry, work->myRegion);
-    GFL_MessageDataLoadStringBuffer(work->msgData, Geonet_Text_RegisteredLocation, format);
+    GFL_MessageDataLoadStringBuffer(work->messageData, Geonet_Text_RegisteredLocation, format);
     GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, format);
     Geonet_Print(work, &work->windows[WINDOW_PLACE].print, work->windows[WINDOW_PLACE].window, stringBuffer, 0, 0);
     GFL_StringBufFree(format);
@@ -1390,7 +1391,7 @@ static void Geonet_UpdateInfo(GeonetWork *work) {
         StrBuf *stringBuffer = GFL_StringBufCreate(0x400, work->heapId);
 
         GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[WINDOW_INFO].window), 15);
-        GFL_MessageDataLoadStringBuffer(work->msgData, Geonet_Text_DisplayRegisteredLocationsLine, stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->messageData, Geonet_Text_DisplayRegisteredLocationsLine, stringBuffer);
         Geonet_Print(work, &work->windows[WINDOW_INFO].print, work->windows[WINDOW_INFO].window, stringBuffer, 0, 0);
         GFL_StringBufFree(stringBuffer);
     } else if (Geonet_FindNearestPlace(work, &index)) {
@@ -1699,21 +1700,21 @@ static void Geonet_Draw(GeonetWork *work) {
 static BOOL Geonet_LoadPlaceNames(u32 country, u32 region, StrBuf *countryName, StrBuf *regionName, int heapId) {
     u32 subdivided = Geonet_GetSubdividedIndex(country);
     BOOL hasRegions = FALSE;
-    MsgData *msgData;
+    MsgData *messageData;
 
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_COUNTRY_NAMES, heapId);
-    GFL_MessageDataLoadStringBuffer(msgData, country, countryName);
-    GFL_MessageDataFree(msgData);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_COUNTRY_NAMES, heapId);
+    GFL_MessageDataLoadStringBuffer(messageData, country, countryName);
+    GFL_MessageDataFree(messageData);
     if (subdivided == 0) {
         subdivided = 1;
         region = 0;
     } else {
         hasRegions = TRUE;
     }
-    msgData =
+    messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, getFileNumberForSubdividedRegion(subdivided), heapId);
-    GFL_MessageDataLoadStringBuffer(msgData, region, regionName);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataLoadStringBuffer(messageData, region, regionName);
+    GFL_MessageDataFree(messageData);
     return hasRegions;
 }
 

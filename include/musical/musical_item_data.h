@@ -76,11 +76,11 @@ typedef struct MusicalItemData {
 typedef struct {
     void *data;
     MusicalItemData *items;
-} MusItemData;
+} MusicalItemTable;
 
-MusItemData *MusicalItemData_Init(HeapID heapId);
-void MusicalItemData_Free(MusItemData *items);
-MusicalItemData *MusicalItemData_GetItem(MusItemData *items, u16 itemId);
+MusicalItemTable *MusicalItemData_Init(HeapID heapId);
+void MusicalItemData_Free(MusicalItemTable *items);
+MusicalItemData *MusicalItemData_GetItem(MusicalItemTable *items, u16 itemId);
 // The prop's offset from where it is worn, x then y
 void MusicalItemData_GetOffset(MusicalItemData *item, s32 *offset);
 // The BillboardActor size of its texture
@@ -94,9 +94,9 @@ BOOL MusicalItemData_IsCategoryOfGroup(MusicalItemData *item, s32 group);
 BOOL MusicalItemData_UsesLowerDrawDepth(MusicalItemData *item);
 BOOL MusicalItemData_UsesMarkerFlip(MusicalItemData *item);
 s32 MusicalItemData_GetPositionGroup(s32 pos);
-u32 MusicalItemData_GetKind(MusItemData *items, u16 itemId);
+u32 MusicalItemData_GetKind(MusicalItemTable *items, u16 itemId);
 // The kind of a prop's effect when it is used
-u8 MusicalItemData_GetEffect(MusItemData *items, u16 itemId);
-u8 MusicalItemData_GetCategory(MusItemData *items, u16 itemId);
+u8 MusicalItemData_GetEffect(MusicalItemTable *items, u16 itemId);
+u8 MusicalItemData_GetCategory(MusicalItemTable *items, u16 itemId);
 
 #endif // POKEBW2_MUSICAL_MUSICAL_ITEM_DATA_H

@@ -577,11 +577,11 @@ static void GtsNegotiation_StateWaitNameCheck(GtsNegotiationWork *work) {
     }
     if (done) {
         if (bad) {
-            MsgData *msgData =
+            MsgData *messageData =
                 GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, HEAPID_GTS_NEGOTIATION);
-            StrBuf *name = GFL_MessageDataLoadStringBufferNew(msgData, GTS_NEGOTIATION_DEFAULT_NAME_MESSAGE);
+            StrBuf *name = GFL_MessageDataLoadStringBufferNew(messageData, GTS_NEGOTIATION_DEFAULT_NAME_MESSAGE);
 
-            GFL_MessageDataFree(msgData);
+            GFL_MessageDataFree(messageData);
             copyTrainerNameFromStringBuffer(partner, name);
             GFL_StringBufFree(name);
         }

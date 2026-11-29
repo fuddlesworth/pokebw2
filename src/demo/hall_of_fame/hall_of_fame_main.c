@@ -218,7 +218,7 @@ void HallOfFameDemoMain_SetBlendAlpha(void) {
 }
 
 void HallOfFameDemoMain_InitMessage(HallOfFameDemoWork *work) {
-    work->msgData =
+    work->messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_HALL_OF_FAME_DEMO, HEAPID_HALL_OF_FAME_DEMO);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_HALL_OF_FAME_DEMO);
     work->fontSmall = GFL_FontCreate(ARCID_FONT, 3, 0, FALSE, HEAPID_HALL_OF_FAME_DEMO);
@@ -231,7 +231,7 @@ void HallOfFameDemoMain_ExitMessage(HallOfFameDemoWork *work) {
     GFL_WordSetSystemFree(work->wordSet);
     GFL_FontFree(work->fontSmall);
     GFL_FontFree(work->font);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
 }
 
 void HallOfFameDemoMain_InitSound(HallOfFameDemoWork *work) {

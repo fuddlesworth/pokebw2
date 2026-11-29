@@ -40,7 +40,7 @@ struct BtlvStringParam {
 enum {
     BATTLE_VIEW_COMMAND_BATTLE_START,
     BATTLE_VIEW_COMMAND_CAPTURE_DEMO,
-    BTLV_CMD_NONE = 4,
+    BATTLE_VIEW_COMMAND_IDLE = 4,
 };
 
 // The battle's display: the BG, 2D and 3D systems, and the battle view and AI overlays
@@ -170,7 +170,7 @@ void BattleViewCore_StartCommandSelect(BtlvCore *core, BattleMon *mon, u32 later
 void BattleViewCore_StopCommandSelect(BtlvCore *core);
 // What the player picked on the command screen, BTLV_COMMAND_* (NONE while it waits)
 enum {
-    BTLV_COMMAND_NONE,
+    BATTLE_VIEW_COMMAND_NONE,
     BATTLE_VIEW_COMMAND_FIGHT,
     BATTLE_VIEW_COMMAND_BAG,
     BATTLE_VIEW_COMMAND_POKEMON,
@@ -260,7 +260,7 @@ void BattleViewCore_StartMessageCallback(BtlvCore *core, const BtlvStringParam *
 void BattleViewCore_PrintMessage(BtlvCore *core, const BtlvStringParam *param);
 void BattleViewCore_StartMessageStd(BtlvCore *core, u16 message, const u32 *args);
 void BattleViewCore_StartMessageSet(BtlvCore *core, u16 message, const u32 *args);
-BOOL BattleViewCore_StartMessageTrainer(BtlvCore *core, u32 trainerId, u32 msgId);
+BOOL BattleViewCore_StartMessageTrainer(BtlvCore *core, u32 trainerId, u32 messageId);
 void BattleViewCore_StartMessageMove(BtlvCore *core, u8 monId, u16 move);
 BOOL BattleViewCore_WaitMessage(BtlvCore *core);
 BOOL BattleViewCore_IsMessageJustDone(BtlvCore *core);

@@ -67,7 +67,7 @@ typedef struct {
     u32 seq;                           // 0x28  the position's move counter when the task started
 } BattleViewMultiCellSpriteShake;
 
-BtlvMcss *BattleViewMultiCellSprite_Create(u32 battleStyle, TCBManager *tcbMgr, HeapID heapId);
+BtlvMcss *BattleViewMultiCellSprite_Create(u32 battleStyle, TCBManager *tcbManager, HeapID heapId);
 void BattleViewMultiCellSprite_Delete(BtlvMcss *work);
 void BattleViewMultiCellSprite_Main(BtlvMcss *work);
 void BattleViewMultiCellSprite_Draw(BtlvMcss *work);

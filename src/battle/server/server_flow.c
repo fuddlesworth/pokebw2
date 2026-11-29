@@ -7628,7 +7628,7 @@ u8 *BattleServerFlow_GetHandlerWork(BtlServerFlow *flow, u32 size) {
     return flow->handlerWork;
 }
 
-BtlMoveRec *BattleServerFlow_GetMoveRecord(BtlServerFlow *flow) {
+BattleMoveRecord *BattleServerFlow_GetMoveRecord(BtlServerFlow *flow) {
     return &flow->moveRecord;
 }
 

@@ -181,7 +181,7 @@ void PokedexSearchList_InitOrder(PokedexSearchWork *work) {
     GFL_ArcToolFree(arc);
     for (i = 0; i < ORDER_COUNT; i++) {
         FrameList_AddItem(work->frameList, 0, i);
-        work->itemNames[i] = GFL_MessageDataLoadStringBufferNew(work->msgData, PokedexSearchMain_Text_Number + i);
+        work->itemNames[i] = GFL_MessageDataLoadStringBufferNew(work->messageData, PokedexSearchMain_Text_Number + i);
     }
 }
 
@@ -200,7 +200,7 @@ void PokedexSearchList_InitInitial(PokedexSearchWork *work) {
     GFL_ArcToolFree(arc);
     for (i = 0; i < INITIAL_COUNT; i++) {
         FrameList_AddItem(work->frameList, 0, i);
-        work->itemNames[i] = GFL_MessageDataLoadStringBufferNew(work->msgData, PokedexSearchMain_Text_A + i);
+        work->itemNames[i] = GFL_MessageDataLoadStringBufferNew(work->messageData, PokedexSearchMain_Text_A + i);
     }
 }
 
@@ -219,8 +219,8 @@ void PokedexSearchList_InitType(PokedexSearchWork *work) {
     GFL_ArcToolFree(arc);
     for (i = 0; i <= POKEDEX_SEARCH_TYPE_COUNT - 1; i++) {
         FrameList_AddItem(work->frameList, 0, i);
-        work->itemNames[i] =
-            GFL_MessageDataLoadStringBufferNew(work->msgData, PokedexSearchMain_GetListPositionTypeMessage(work, i));
+        work->itemNames[i] = GFL_MessageDataLoadStringBufferNew(work->messageData,
+                                                                PokedexSearchMain_GetListPositionTypeMessage(work, i));
     }
 }
 
@@ -239,7 +239,7 @@ void PokedexSearchList_InitColor(PokedexSearchWork *work) {
     GFL_ArcToolFree(arc);
     for (i = PokedexSearchMain_Text_Red; i <= PokedexSearchMain_Text_Pink; i++) {
         FrameList_AddItem(work->frameList, 0, i - PokedexSearchMain_Text_Red);
-        work->itemNames[i - PokedexSearchMain_Text_Red] = GFL_MessageDataLoadStringBufferNew(work->msgData, i);
+        work->itemNames[i - PokedexSearchMain_Text_Red] = GFL_MessageDataLoadStringBufferNew(work->messageData, i);
     }
 }
 

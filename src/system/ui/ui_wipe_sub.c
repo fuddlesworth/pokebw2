@@ -2034,7 +2034,7 @@ static void WipeHourglassWork_Compute(WipeHourglassWork *work) {
     s32 height;
     s32 slope;
     s32 offsets[192];
-    s32 dist;
+    s32 distance;
     s32 waist;
     s32 half;
     s32 x1, x2;
@@ -2046,10 +2046,10 @@ static void WipeHourglassWork_Compute(WipeHourglassWork *work) {
     height = WipeSub_GetTanHeight(slope, 256) >> FX32_SHIFT;
     WipeSub_GetTanOffsets(slope, offsets, height, 0);
     for (y = 0; y < 96; y++) {
-        dist = height - (y + 1);
+        distance = height - (y + 1);
         half = waist;
-        if (dist > 0 && offsets[dist] > half) {
-            half = offsets[dist];
+        if (distance > 0 && offsets[distance] > half) {
+            half = offsets[distance];
         }
         x1 = WipeSub_ClampX(128, -half);
         x2 = WipeSub_ClampX(128, half);

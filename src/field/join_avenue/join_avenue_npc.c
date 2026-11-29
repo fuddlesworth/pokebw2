@@ -122,10 +122,10 @@ static void JoinAvenueNPC_CreateActors(JoinAvenueNPC *npc) {
             zoneNpc.direction = DIR_DOWN;
             switch (JoinAvenueBinary_Get(npc->table, i, JOIN_AVENUE_NPC_COL_SCRIPT)) {
             case 1:
-                zoneNpc.scrId = 10695;
+                zoneNpc.scriptId = 10695;
                 break;
             case 0:
-                zoneNpc.scrId = 10694;
+                zoneNpc.scriptId = 10694;
                 break;
             }
             zoneNpc.areaW = JoinAvenueBinary_Get(npc->table, i, JOIN_AVENUE_NPC_COL_AREA_W);

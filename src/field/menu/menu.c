@@ -598,7 +598,8 @@ static int FieldMenu_CountItems(u8 menuType) {
 
 static void LoadFieldMenuTexts(FieldMenu *menu, ArcTool *arc, u8 menuType) {
     FieldMenuItemSetup setup;
-    MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_FIELD_MENU, menu->tmpHeapId);
+    MsgData *messageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_FIELD_MENU, menu->tmpHeapId);
     const u32 *items;
     u8 i;
 
@@ -620,7 +621,7 @@ static void LoadFieldMenuTexts(FieldMenu *menu, ArcTool *arc, u8 menuType) {
                 GFL_StringBufLoadString(setup.name, name);
             }
         } else {
-            setup.name = GFL_MessageDataLoadStringBufferNew(msgData, FIELD_MENU_NAME_MESSAGES[itemId]);
+            setup.name = GFL_MessageDataLoadStringBufferNew(messageData, FIELD_MENU_NAME_MESSAGES[itemId]);
         }
         setup.itemId = itemId;
         if (i != FIELD_MENU_SLOT_BOTTOM) {
@@ -662,7 +663,7 @@ static void LoadFieldMenuTexts(FieldMenu *menu, ArcTool *arc, u8 menuType) {
         FieldMenu_CreateItem(menu, &menu->items[i], &setup);
         GFL_StringBufFree(setup.name);
     }
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
 }
 
 // Pulses the cursor's colors

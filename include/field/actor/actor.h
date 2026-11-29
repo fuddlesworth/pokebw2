@@ -91,7 +91,7 @@ struct ZoneNPC {
     u16 moveCode;
     u16 evType;
     u16 spawnFlag;
-    u16 scrId;
+    u16 scriptId;
     u16 direction;
     // The actor's user parameters 0 to 2
     u16 userParam0;

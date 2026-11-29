@@ -33,8 +33,8 @@
 // An actor to create: where, its resources and its surface
 typedef struct {
     CellActorSetup setup;
-    u32 chr;
-    u32 pal;
+    u32 character;
+    u32 paletteResource;
     u32 cell;
     // A palette set once the actor is created, by the code that uses it
     u16 palette;
@@ -113,10 +113,10 @@ static void LoadBoxResources(Box2AppWork *app);
 static void LoadUiResources(Box2AppWork *app);
 static void LoadPokemonIconResources(Box2AppWork *app);
 static void CreatePokemonIconActors(Box2AppWork *app);
-static void *ReadPokemonIconChar(Box2AppWork *app, BoxPkm *pkm, NNSG2dCharacterData **chr);
+static void *ReadPokemonIconChar(Box2AppWork *app, BoxPkm *pkm, NNSG2dCharacterData **character);
 static BOOL MatchesSearch(Box2SearchParam *search, BoxPkm *pkm);
 static u32 GetPokemonIconPalette(Box2SysWork *syswk, BoxPkm *pkm);
-static void TransferIconChar(Box2AppWork *app, void *chr, u32 id, u32 palette);
+static void TransferIconChar(Box2AppWork *app, void *character, u32 id, u32 palette);
 static void SetPokemonIcon(Box2SysWork *syswk, BoxPkm *pkm, u32 id);
 static void SetIconsBlend(Box2SysWork *syswk, BOOL blend, u32 start, u32 end, BOOL check);
 static void SetIconBlendChecked(Box2SysWork *syswk, u32 pos);
@@ -130,8 +130,8 @@ static void CreateTrayIconActors(Box2AppWork *app);
 static void PlaceTrayIcons(Box2SysWork *syswk);
 static void SetTrayIconChar(Box2SysWork *syswk, u32 tray, u32 id);
 static void RefreshTrayIconRow(Box2SysWork *syswk, u32 tray, u32 row);
-static void ReplaceTrayIconColor(Box2SysWork *syswk, u8 *chr, u32 wallpaper, u32 color, u32 size);
-static void DrawTrayIconPokes(Box2SysWork *syswk, u32 tray, u8 *chr);
+static void ReplaceTrayIconColor(Box2SysWork *syswk, u8 *character, u32 wallpaper, u32 color, u32 size);
+static void DrawTrayIconPokes(Box2SysWork *syswk, u32 tray, u8 *character);
 static void PutBoxNameFrame(Box2SysWork *syswk, u32 index);
 static void CreateFontOams(Box2AppWork *app);
 static void DeleteFontOams(Box2AppWork *app);
@@ -284,9 +284,9 @@ static void FreeResources(Box2AppWork *app) {
             CellActorSystem_FreeChars(app->characterResource[i]);
         }
     }
-    for (i = 0; i < NELEMS(app->palRes); i++) {
-        if (app->palRes[i] != BOX2_RESOURCE_NONE) {
-            CellActorSystem_FreePltt(app->palRes[i]);
+    for (i = 0; i < NELEMS(app->paletteResource); i++) {
+        if (app->paletteResource[i] != BOX2_RESOURCE_NONE) {
+            CellActorSystem_FreePltt(app->paletteResource[i]);
         }
     }
     for (i = 0; i < NELEMS(app->cellResource); i++) {
@@ -305,8 +305,9 @@ static void CreateActors(Box2SysWork *syswk) {
 }
 
 static CellActor *CreateActor(Box2AppWork *app, const Box2ActorData *data) {
-    CellActor *actor = CellActor_Create(app->clunit, app->characterResource[data->chr], app->palRes[data->pal],
-                                        app->cellResource[data->cell], &data->setup, data->surface, HEAPID_BOX2_APP);
+    CellActor *actor = CellActor_Create(app->clunit, app->characterResource[data->character],
+                                        app->paletteResource[data->paletteResource], app->cellResource[data->cell],
+                                        &data->setup, data->surface, HEAPID_BOX2_APP);
     CellActor_SetDrawAnim(actor, FALSE);
     return actor;
 }
@@ -408,14 +409,16 @@ static void LoadBoxResources(Box2AppWork *app) {
         app->characterResource[BOX2_CHAR_TRAY_ICON_FIRST + i] =
             CellActorSystem_LoadChars(arc, 71, TRUE, CELL_ACTOR_VRAM_MAIN, HEAPID_BOX2_APP);
     }
-    app->palRes[BOX2_PALETTE_TRAY_ICON] = CellActorSystem_LoadPltt(arc, 72, CELL_ACTOR_VRAM_MAIN, 0, HEAPID_BOX2_APP);
+    app->paletteResource[BOX2_PALETTE_TRAY_ICON] =
+        CellActorSystem_LoadPltt(arc, 72, CELL_ACTOR_VRAM_MAIN, 0, HEAPID_BOX2_APP);
     app->cellResource[BOX2_CELL_TRAY_ICON] = CellActorSystem_LoadCellAnims(arc, 73, 74, HEAPID_BOX2_APP);
     for (j = 0; j < 96; j++) {
         app->characterResource[j] = CellActorSystem_LoadChars(arc, 75, TRUE, CELL_ACTOR_VRAM_MAIN, HEAPID_BOX2_APP);
     }
     app->characterResource[BOX2_CHAR_BOX_UI] =
         CellActorSystem_LoadChars(arc, 67, TRUE, CELL_ACTOR_VRAM_MAIN, HEAPID_BOX2_APP);
-    app->palRes[BOX2_PALETTE_BOX_UI] = CellActorSystem_LoadPltt(arc, 70, CELL_ACTOR_VRAM_MAIN, 0xe0, HEAPID_BOX2_APP);
+    app->paletteResource[BOX2_PALETTE_BOX_UI] =
+        CellActorSystem_LoadPltt(arc, 70, CELL_ACTOR_VRAM_MAIN, 0xe0, HEAPID_BOX2_APP);
     app->cellResource[BOX2_CELL_BOX_UI] = CellActorSystem_LoadCellAnims(arc, 68, 69, HEAPID_BOX2_APP);
     app->characterResource[BOX2_CHAR_SUMMARY_BUTTON] =
         CellActorSystem_LoadChars(arc, 64, TRUE, CELL_ACTOR_VRAM_MAIN, HEAPID_BOX2_APP);
@@ -431,8 +434,8 @@ static void LoadUiResources(Box2AppWork *app) {
 
     app->characterResource[BOX2_CHAR_TOUCH_BAR] = CellActorSystem_LoadChars(
         arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, CELL_ACTOR_VRAM_MAIN, HEAPID_BOX2_APP);
-    app->palRes[BOX2_PALETTE_TOUCH_BAR] = CellActorSystem_LoadPltt(arc, AppMenuCommon_GetTouchBarPaletteFile(),
-                                                                   CELL_ACTOR_VRAM_MAIN, 0x120, HEAPID_BOX2_APP);
+    app->paletteResource[BOX2_PALETTE_TOUCH_BAR] = CellActorSystem_LoadPltt(
+        arc, AppMenuCommon_GetTouchBarPaletteFile(), CELL_ACTOR_VRAM_MAIN, 0x120, HEAPID_BOX2_APP);
     app->cellResource[BOX2_CELL_TOUCH_BAR] =
         CellActorSystem_LoadCellAnims(arc, AppMenuCommon_GetTouchBarCellFile(BOX2_OBJ_MAPPING_128K),
                                       AppMenuCommon_GetTouchBarAnimFile(BOX2_OBJ_MAPPING_128K), HEAPID_BOX2_APP);
@@ -442,7 +445,7 @@ static void LoadUiResources(Box2AppWork *app) {
 static void LoadPokemonIconResources(Box2AppWork *app) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEICON, HEAPID_BOX2_APP);
 
-    app->palRes[BOX2_PALETTE_POKEMON_ICON] =
+    app->paletteResource[BOX2_PALETTE_POKEMON_ICON] =
         CellActorSystem_LoadPlttEx(arc, PokemonIcon_GetAltPaletteFile(), CELL_ACTOR_VRAM_MAIN, 0x60, HEAPID_BOX2_APP);
     app->cellResource[BOX2_CELL_POKEMON_ICON] = CellActorSystem_LoadCellAnims(
         arc, PokemonIcon_GetCellFile_Main(), getOBJTileMapping_MainEng(), HEAPID_BOX2_APP);
@@ -460,21 +463,22 @@ static void CreatePokemonIconActors(Box2AppWork *app) {
         data.setup.x += (s16)(i % 6 * 24);
         data.setup.y += (s16)(i / 6 * 24);
         data.setup.priority = 146 - i * 2;
-        data.chr = i;
+        data.character = i;
         app->actors[BOX2_ACTOR_POKEICON + i] = CreateActor(app, &data);
         app->pokemonIconId[i] = BOX2_ACTOR_POKEICON + i;
         Box2Obj_SetVisible(app, BOX2_ACTOR_POKEICON + i, FALSE);
     }
 }
 
-static void *ReadPokemonIconChar(Box2AppWork *app, BoxPkm *pkm, NNSG2dCharacterData **chr) {
-    return GFL_G2DIOReadOBJNCGRArc(app->pokemonIconArc, PokemonIcon_GetFileOfPkm(pkm), FALSE, chr, HEAPID_BOX2_APP);
+static void *ReadPokemonIconChar(Box2AppWork *app, BoxPkm *pkm, NNSG2dCharacterData **character) {
+    return GFL_G2DIOReadOBJNCGRArc(app->pokemonIconArc, PokemonIcon_GetFileOfPkm(pkm), FALSE, character,
+                                   HEAPID_BOX2_APP);
 }
 
 void Box2Obj_LoadTrayPokemonIcons(Box2SysWork *syswk, u32 tray) {
     BoxPkm *pkm;
     void *buf;
-    NNSG2dCharacterData *chr;
+    NNSG2dCharacterData *character;
     u32 i;
 
     for (i = 0; i < BOX2_TRAY_POKEMON_MAX; i++) {
@@ -485,8 +489,8 @@ void Box2Obj_LoadTrayPokemonIcons(Box2SysWork *syswk, u32 tray) {
             syswk->app->pokemonIconExist[i] = FALSE;
         } else {
             pkm = Box2Main_GetBoxPkm(syswk, tray, i);
-            buf = ReadPokemonIconChar(syswk->app, pkm, &chr);
-            MIi_CpuCopy32(chr->pRawData, syswk->app->pokemonIconChar[i], 0x200);
+            buf = ReadPokemonIconChar(syswk->app, pkm, &character);
+            MIi_CpuCopy32(character->pRawData, syswk->app->pokemonIconChar[i], 0x200);
             GFL_HeapFree(buf);
             syswk->app->pokemonIconPalette[i] = GetPokemonIconPalette(syswk, pkm);
             syswk->app->pokemonIconExist[i] = TRUE;
@@ -550,16 +554,16 @@ static u32 GetPokemonIconPalette(Box2SysWork *syswk, BoxPkm *pkm) {
     return 3;
 }
 
-static void TransferIconChar(Box2AppWork *app, void *chr, u32 id, u32 palette) {
-    CellActorSystem_WriteCharData(CellActor_GetCharIdx(app->actors[id]), chr, 0x200, 0, CELL_ACTOR_VRAM_MAIN);
+static void TransferIconChar(Box2AppWork *app, void *character, u32 id, u32 palette) {
+    CellActorSystem_WriteCharData(CellActor_GetCharIdx(app->actors[id]), character, 0x200, 0, CELL_ACTOR_VRAM_MAIN);
     CellActor_SetPalette(app->actors[id], (u8)palette, 1);
 }
 
 static void SetPokemonIcon(Box2SysWork *syswk, BoxPkm *pkm, u32 id) {
-    NNSG2dCharacterData *chr;
-    void *buf = ReadPokemonIconChar(syswk->app, pkm, &chr);
+    NNSG2dCharacterData *character;
+    void *buf = ReadPokemonIconChar(syswk->app, pkm, &character);
 
-    TransferIconChar(syswk->app, chr->pRawData, id, GetPokemonIconPalette(syswk, pkm));
+    TransferIconChar(syswk->app, character->pRawData, id, GetPokemonIconPalette(syswk, pkm));
     GFL_HeapFree(buf);
 }
 
@@ -994,48 +998,48 @@ void Box2Obj_UpdatePokemonIconPalette(Box2SysWork *syswk, u32 tray, u32 pos) {
 
 static void ClearPokemonGraphicResources(Box2AppWork *app) {
     app->characterResource[BOX2_CHAR_POKEMON_GRAPHIC_FIRST] = BOX2_RESOURCE_NONE;
-    app->palRes[BOX2_PALETTE_POKEMON_GRAPHIC_FIRST] = BOX2_RESOURCE_NONE;
+    app->paletteResource[BOX2_PALETTE_POKEMON_GRAPHIC_FIRST] = BOX2_RESOURCE_NONE;
     app->cellResource[BOX2_CELL_POKEMON_GRAPHIC_FIRST] = BOX2_RESOURCE_NONE;
     app->characterResource[BOX2_CHAR_POKEMON_GRAPHIC_SECOND] = BOX2_RESOURCE_NONE;
-    app->palRes[BOX2_PALETTE_POKEMON_GRAPHIC_SECOND] = BOX2_RESOURCE_NONE;
+    app->paletteResource[BOX2_PALETTE_POKEMON_GRAPHIC_SECOND] = BOX2_RESOURCE_NONE;
     app->cellResource[BOX2_CELL_POKEMON_GRAPHIC_SECOND] = BOX2_RESOURCE_NONE;
 }
 
 void Box2Obj_ShowPokemonGraphic(Box2SysWork *syswk, Box2PokemonInfo *info, u32 id) {
-    u32 *chr;
-    u32 *pal;
+    u32 *character;
+    u32 *palette;
     u32 *cell;
     u32 other;
-    u16 palOffset;
+    u16 paletteOffset;
     ArcTool *arc;
     BOOL encrypted;
 
     if (syswk->app->pokemonGraphicSwap == 0) {
-        chr = &syswk->app->characterResource[BOX2_CHAR_POKEMON_GRAPHIC_FIRST];
-        pal = &syswk->app->palRes[BOX2_PALETTE_POKEMON_GRAPHIC_FIRST];
+        character = &syswk->app->characterResource[BOX2_CHAR_POKEMON_GRAPHIC_FIRST];
+        palette = &syswk->app->paletteResource[BOX2_PALETTE_POKEMON_GRAPHIC_FIRST];
         cell = &syswk->app->cellResource[BOX2_CELL_POKEMON_GRAPHIC_FIRST];
-        palOffset = 0x60;
+        paletteOffset = 0x60;
         other = id + 1;
     } else {
-        chr = &syswk->app->characterResource[BOX2_CHAR_POKEMON_GRAPHIC_SECOND];
-        pal = &syswk->app->palRes[BOX2_PALETTE_POKEMON_GRAPHIC_SECOND];
+        character = &syswk->app->characterResource[BOX2_CHAR_POKEMON_GRAPHIC_SECOND];
+        palette = &syswk->app->paletteResource[BOX2_PALETTE_POKEMON_GRAPHIC_SECOND];
         cell = &syswk->app->cellResource[BOX2_CELL_POKEMON_GRAPHIC_SECOND];
-        palOffset = 0x80;
+        paletteOffset = 0x80;
         other = id;
         id++;
     }
     if (syswk->app->actors[id] != NULL) {
         CellActor_Delete(syswk->app->actors[id]);
-        CellActorSystem_FreeChars(*chr);
-        CellActorSystem_FreePltt(*pal);
+        CellActorSystem_FreeChars(*character);
+        CellActorSystem_FreePltt(*palette);
         CellActorSystem_FreeCellAnims(*cell);
     }
     arc = MakePokemonGraphicArcHandle(HEAPID_BOX2_APP);
     encrypted = PML_PkmDecrypt(info->pkm);
-    *chr = PokemonGraphic_LoadCellActorCharsByBoxData(arc, info->pkm, POKEMON_GRAPHIC_DIRECTION_FRONT,
-                                                      CELL_ACTOR_VRAM_SUB, HEAPID_BOX2_APP);
-    *pal = PokemonGraphic_LoadCellActorPaletteByBoxData(arc, info->pkm, POKEMON_GRAPHIC_DIRECTION_FRONT,
-                                                        CELL_ACTOR_VRAM_SUB, palOffset, HEAPID_BOX2_APP);
+    *character = PokemonGraphic_LoadCellActorCharsByBoxData(arc, info->pkm, POKEMON_GRAPHIC_DIRECTION_FRONT,
+                                                            CELL_ACTOR_VRAM_SUB, HEAPID_BOX2_APP);
+    *palette = PokemonGraphic_LoadCellActorPaletteByBoxData(arc, info->pkm, POKEMON_GRAPHIC_DIRECTION_FRONT,
+                                                            CELL_ACTOR_VRAM_SUB, paletteOffset, HEAPID_BOX2_APP);
     *cell = PokemonGraphic_LoadCellActorCellAnimsByBoxData(info->pkm, POKEMON_GRAPHIC_DIRECTION_FRONT, 2,
                                                            CELL_ACTOR_VRAM_SUB, HEAPID_BOX2_APP);
     PML_PkmReEncrypt(info->pkm, encrypted);
@@ -1059,29 +1063,29 @@ static void LoadInfoResources(Box2AppWork *app) {
     app->cellResource[BOX2_CELL_TYPE_ICON] =
         CellActorSystem_LoadCellAnims(arc, AppMenuCommon_GetTypeIconCellFile(BOX2_OBJ_MAPPING_128K),
                                       AppMenuCommon_GetTypeIconAnimFile(BOX2_OBJ_MAPPING_128K), HEAPID_BOX2_APP);
-    app->palRes[BOX2_PALETTE_TYPE_ICON] =
+    app->paletteResource[BOX2_PALETTE_TYPE_ICON] =
         CellActorSystem_LoadPltt(arc, AppMenuCommon_GetTypeIconPaletteFile(), CELL_ACTOR_VRAM_SUB, 0, HEAPID_BOX2_APP);
     app->characterResource[BOX2_CHAR_MARK_SUB] = CellActorSystem_LoadChars(
         arc, AppMenuCommon_GetMarkingIconCharFile(BOX2_OBJ_MAPPING_128K), FALSE, CELL_ACTOR_VRAM_SUB, HEAPID_BOX2_APP);
     app->cellResource[BOX2_CELL_MARK_SUB] =
         CellActorSystem_LoadCellAnims(arc, AppMenuCommon_GetMarkingIconCellFile(BOX2_OBJ_MAPPING_128K),
                                       AppMenuCommon_GetMarkingIconAnimFile(BOX2_OBJ_MAPPING_128K), HEAPID_BOX2_APP);
-    app->palRes[BOX2_PALETTE_MARK_SUB] = CellActorSystem_LoadPltt(arc, AppMenuCommon_GetMarkingIconPaletteFile(),
-                                                                  CELL_ACTOR_VRAM_SUB, 0xa0, HEAPID_BOX2_APP);
+    app->paletteResource[BOX2_PALETTE_MARK_SUB] = CellActorSystem_LoadPltt(
+        arc, AppMenuCommon_GetMarkingIconPaletteFile(), CELL_ACTOR_VRAM_SUB, 0xa0, HEAPID_BOX2_APP);
     app->characterResource[BOX2_CHAR_POKERUS] = CellActorSystem_LoadChars(
         arc, AppMenuCommon_GetPokerusIconCharFile(BOX2_OBJ_MAPPING_128K), FALSE, CELL_ACTOR_VRAM_SUB, HEAPID_BOX2_APP);
     app->cellResource[BOX2_CELL_POKERUS] =
         CellActorSystem_LoadCellAnims(arc, AppMenuCommon_GetPokerusIconCellFile(BOX2_OBJ_MAPPING_128K),
                                       AppMenuCommon_GetPokerusIconAnimFile(BOX2_OBJ_MAPPING_128K), HEAPID_BOX2_APP);
-    app->palRes[BOX2_PALETTE_POKERUS] = CellActorSystem_LoadPltt(arc, AppMenuCommon_GetPokerusIconPaletteFile(),
-                                                                 CELL_ACTOR_VRAM_SUB, 0xc0, HEAPID_BOX2_APP);
+    app->paletteResource[BOX2_PALETTE_POKERUS] = CellActorSystem_LoadPltt(
+        arc, AppMenuCommon_GetPokerusIconPaletteFile(), CELL_ACTOR_VRAM_SUB, 0xc0, HEAPID_BOX2_APP);
     app->characterResource[BOX2_CHAR_MARK_MAIN] = CellActorSystem_LoadChars(
         arc, AppMenuCommon_GetMarkingIconCharFile(BOX2_OBJ_MAPPING_128K), FALSE, CELL_ACTOR_VRAM_MAIN, HEAPID_BOX2_APP);
     app->cellResource[BOX2_CELL_MARK_MAIN] =
         CellActorSystem_LoadCellAnims(arc, AppMenuCommon_GetMarkingIconCellFile(BOX2_OBJ_MAPPING_128K),
                                       AppMenuCommon_GetMarkingIconAnimFile(BOX2_OBJ_MAPPING_128K), HEAPID_BOX2_APP);
-    app->palRes[BOX2_PALETTE_MARK_MAIN] = CellActorSystem_LoadPltt(arc, AppMenuCommon_GetMarkingIconPaletteFile(),
-                                                                   CELL_ACTOR_VRAM_MAIN, 0x1c0, HEAPID_BOX2_APP);
+    app->paletteResource[BOX2_PALETTE_MARK_MAIN] = CellActorSystem_LoadPltt(
+        arc, AppMenuCommon_GetMarkingIconPaletteFile(), CELL_ACTOR_VRAM_MAIN, 0x1c0, HEAPID_BOX2_APP);
     app->characterResource[BOX2_CHAR_SEARCH_BUTTON] =
         CellActorSystem_LoadChars(arc, 175, FALSE, CELL_ACTOR_VRAM_MAIN, HEAPID_BOX2_APP);
     app->cellResource[BOX2_CELL_SEARCH_BUTTON] = CellActorSystem_LoadCellAnims(arc, 174, 173, HEAPID_BOX2_APP);
@@ -1093,7 +1097,7 @@ static void CreateTypeIconActors(Box2AppWork *app) {
     u32 i;
 
     for (i = 0; i < 17; i++) {
-        data.chr = BOX2_CHAR_TYPE_ICON_FIRST + i;
+        data.character = BOX2_CHAR_TYPE_ICON_FIRST + i;
         app->actors[BOX2_ACTOR_TYPE_ICON + i] = CreateActor(app, &data);
         CellActor_SetPalette(app->actors[BOX2_ACTOR_TYPE_ICON + i], AppMenuCommon_GetTypeIconPaletteIndex(i), 1);
         Box2Obj_SetVisible(app, 32 + i, FALSE);
@@ -1126,23 +1130,23 @@ void Box2Obj_PutTypeIcons(Box2AppWork *app, Box2PokemonInfo *info) {
 static void LoadItemIconPalette(Box2AppWork *app) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_ITEMGRA, HEAPID_BOX2_APP);
 
-    app->palRes[BOX2_PALETTE_ITEM_ICON] = CellActorSystem_LoadPltt(arc, GetItemGraphicsDataID(0, ITEM_FILE_ICON_PLTT),
-                                                                   CELL_ACTOR_VRAM_MAIN, 0x1a0, HEAPID_BOX2_APP);
+    app->paletteResource[BOX2_PALETTE_ITEM_ICON] = CellActorSystem_LoadPltt(
+        arc, GetItemGraphicsDataID(0, ITEM_FILE_ICON_PLTT), CELL_ACTOR_VRAM_MAIN, 0x1a0, HEAPID_BOX2_APP);
     GFL_ArcToolFree(arc);
 }
 
 void Box2Obj_SetItemIcon(Box2AppWork *app, u16 item) {
-    NNSG2dCharacterData *chr;
-    NNSG2dPaletteData *pal;
+    NNSG2dCharacterData *character;
+    NNSG2dPaletteData *palette;
     void *buf;
 
-    buf = GFL_G2DIOReadOBJNCGR(PML_ItemGetIconArcID(), GetItemGraphicsDataID(item, ITEM_FILE_ICON_CHAR), FALSE, &chr,
-                               HEAPID_BOX2_APP);
-    CellActorSystem_ReplaceCharData(CellActor_GetCharIdx(app->actors[BOX2_ACTOR_ITEM_ICON]), chr);
+    buf = GFL_G2DIOReadOBJNCGR(PML_ItemGetIconArcID(), GetItemGraphicsDataID(item, ITEM_FILE_ICON_CHAR), FALSE,
+                               &character, HEAPID_BOX2_APP);
+    CellActorSystem_ReplaceCharData(CellActor_GetCharIdx(app->actors[BOX2_ACTOR_ITEM_ICON]), character);
     GFL_HeapFree(buf);
-    buf = GFL_G2DIOReadNCLR(PML_ItemGetIconArcID(), GetItemGraphicsDataID(item, ITEM_FILE_ICON_PLTT), &pal,
+    buf = GFL_G2DIOReadNCLR(PML_ItemGetIconArcID(), GetItemGraphicsDataID(item, ITEM_FILE_ICON_PLTT), &palette,
                             HEAPID_BOX2_APP);
-    CellActorSystem_ReplacePlttData(CellActor_GetPlttIdx(app->actors[BOX2_ACTOR_ITEM_ICON]), pal, 1);
+    CellActorSystem_ReplacePlttData(CellActor_GetPlttIdx(app->actors[BOX2_ACTOR_ITEM_ICON]), palette, 1);
     GFL_HeapFree(buf);
 }
 
@@ -1194,8 +1198,8 @@ void Box2Obj_InitItemOutline(Box2AppWork *app) {
             data = sActorData[BOX2_ACTOR_ITEM_ICON];
             data.setup.priority = CellActor_GetPriority(app->actors[BOX2_ACTOR_ITEM_ICON]) + 1;
             data.setup.bgPriority = CellActor_GetBgPriority(app->actors[BOX2_ACTOR_ITEM_ICON]);
-            data.chr = BOX2_CHAR_ITEM_ICON;
-            data.pal = BOX2_PALETTE_BOX_UI;
+            data.character = BOX2_CHAR_ITEM_ICON;
+            data.paletteResource = BOX2_PALETTE_BOX_UI;
             data.palette = 1;
             for (i = 0; i < 8; i++) {
                 data.setup.x = x + sItemOutlineX[i];
@@ -1339,8 +1343,8 @@ void Box2Obj_PutPokemonOutlineAt(Box2SysWork *syswk, u32 pos) {
             data = sPokemonIconData;
             data.setup.priority = CellActor_GetPriority(app->actors[id]) + 1;
             data.setup.bgPriority = CellActor_GetBgPriority(app->actors[id]);
-            data.chr = id - BOX2_ACTOR_POKEICON;
-            data.pal = BOX2_PALETTE_BOX_UI;
+            data.character = id - BOX2_ACTOR_POKEICON;
+            data.paletteResource = BOX2_PALETTE_BOX_UI;
             data.palette = 1;
             for (i = 0; i < 8; i++) {
                 data.setup.x = x + sItemOutlineX[i];
@@ -1420,7 +1424,7 @@ static void CreateTrayIconActors(Box2AppWork *app) {
     for (i = 0; i < BOX2_BOX_LIST_DRAW_ROWS; i++) {
         data = base;
         data.setup.y += (s16)(i * 34);
-        data.chr = BOX2_CHAR_TRAY_ICON_FIRST + i;
+        data.character = BOX2_CHAR_TRAY_ICON_FIRST + i;
         app->actors[BOX2_ACTOR_TRAY_ICON + i] = CreateActor(app, &data);
     }
 }
@@ -1501,10 +1505,10 @@ void Box2Obj_GetTrayIconPosition(Box2AppWork *app, u32 row, s16 *x, s16 *y) {
 }
 
 void Box2Obj_MakeTrayIconChar(Box2SysWork *syswk, u32 tray) {
-    NNSG2dCharacterData *chr;
-    void *buf = GFL_G2DIOReadOBJNCGR(ARCID_BOX2, 71, TRUE, &chr, HEAPID_BOX2_APP);
+    NNSG2dCharacterData *character;
+    void *buf = GFL_G2DIOReadOBJNCGR(ARCID_BOX2, 71, TRUE, &character, HEAPID_BOX2_APP);
 
-    MI_CpuCopy8(chr->pRawData, syswk->app->trayIconChar[tray], 0x400);
+    MI_CpuCopy8(character->pRawData, syswk->app->trayIconChar[tray], 0x400);
     GFL_HeapFree(buf);
     ReplaceTrayIconColor(syswk, syswk->app->trayIconChar[tray], Box2Main_GetWallPaperNumber(syswk, tray), 8, 0x400);
     DrawTrayIconPokes(syswk, tray, syswk->app->trayIconChar[tray]);
@@ -1554,17 +1558,17 @@ static void RefreshTrayIconRow(Box2SysWork *syswk, u32 tray, u32 row) {
     }
 }
 
-static void ReplaceTrayIconColor(Box2SysWork *syswk, u8 *chr, u32 wallpaper, u32 color, u32 size) {
+static void ReplaceTrayIconColor(Box2SysWork *syswk, u8 *character, u32 wallpaper, u32 color, u32 size) {
     u32 i;
 
     for (i = 0; i < size; i++) {
-        if (chr[i] == color) {
-            chr[i] = sTrayIconColors[wallpaper];
+        if (character[i] == color) {
+            character[i] = sTrayIconColors[wallpaper];
         }
     }
 }
 
-static void DrawTrayIconPokes(Box2SysWork *syswk, u32 tray, u8 *chr) {
+static void DrawTrayIconPokes(Box2SysWork *syswk, u32 tray, u8 *character) {
     BoxPkm *pkm;
     BOOL encrypted;
     u8 j;
@@ -1598,7 +1602,8 @@ static void DrawTrayIconPokes(Box2SysWork *syswk, u32 tray, u8 *chr) {
                 color += 16;
                 color = (color << 8) | color;
                 for (y = py; y < py + 2; y++) {
-                    MIi_CpuClear16(color, &chr[((y & 7) << 3) + ((((y >> 3) << 2) + (px >> 3)) << 6) + (px & 7)], 2);
+                    MIi_CpuClear16(color, &character[((y & 7) << 3) + ((((y >> 3) << 2) + (px >> 3)) << 6) + (px & 7)],
+                                   2);
                 }
             }
             PML_PkmReEncrypt(pkm, encrypted);
@@ -1762,7 +1767,7 @@ static void CreateFontOams(Box2AppWork *app) {
     setup.bitmap = app->fontOam[BOX2_FONT_OAM_BOX_NAME].bitmap;
     setup.x = 0;
     setup.y = 0;
-    setup.palette = app->palRes[BOX2_PALETTE_BOX_UI];
+    setup.palette = app->paletteResource[BOX2_PALETTE_BOX_UI];
     setup.paletteOffset = 0;
     setup.priority = 30;
     setup.bgPriority = 0;
@@ -1871,9 +1876,9 @@ void Box2Obj_UpdateRangeDots(Box2SysWork *syswk) {
         }
     }
     rs->previousAnim = rs->anm;
-    rs->anmCnt++;
-    if (rs->anmCnt >= rs->animMax) {
-        rs->anmCnt = 0;
+    rs->animCount++;
+    if (rs->animCount >= rs->animMax) {
+        rs->animCount = 0;
     }
     width = rs->right - rs->left;
     height = rs->bottom - rs->top;
@@ -1892,7 +1897,7 @@ void Box2Obj_UpdateRangeDots(Box2SysWork *syswk) {
         bottom = top + height;
     }
     for (i = 0; i < 16; i++) {
-        pos = (rs->anmCnt + i * 24) * length / rs->animMax % length;
+        pos = (rs->animCount + i * 24) * length / rs->animMax % length;
         if (pos < half) {
             if (pos < width) {
                 px = left + pos;

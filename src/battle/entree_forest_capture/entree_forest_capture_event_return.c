@@ -110,7 +110,7 @@ static BOOL EventPdcReturn_Main(GameProc *proc, u32 *state, void *param, void *d
     BoxSaveAccessor *boxes;
     GameRecords *records;
     BOOL nationalDex;
-    MsgData *msgData;
+    MsgData *messageData;
     BOOL firstCatch;
     int box;
     int slot;
@@ -139,12 +139,12 @@ static BOOL EventPdcReturn_Main(GameProc *proc, u32 *state, void *param, void *d
                 slot = 0;
                 BoxSaveAccessor_GetNextFreeBoxSlot(boxes, &box, &slot);
                 work->box = box;
-                msgData =
+                messageData =
                     GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_DETAIL, HEAPID_PDC_RETURN);
                 work->boxMessage = GFL_MessageDataLoadStringBufferNew(
-                    msgData,
+                    messageData,
                     EventWork_FlagGet(GameData_GetEventWork(prm->gameData), FLAG_PDC_RETURN_BOX_MESSAGE) ? 0xb2 : 0xb1);
-                GFL_MessageDataFree(msgData);
+                GFL_MessageDataFree(messageData);
             }
             PokemonParty_SetupMetData(
                 prm->pkm, 0, playerInfo,

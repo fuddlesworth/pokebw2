@@ -13,8 +13,8 @@
 #include "system/system_sine_wave_table.h"
 
 struct BtlvBg {
-    TCBManager *tcbMgr; // 0x0
-    u32 moving : 1;     // 0x4
+    TCBManager *tcbManager; // 0x0
+    u32 moving : 1;         // 0x4
     u32 waving : 1;
     HeapID heapId; // 0x8
 };
@@ -59,9 +59,9 @@ static void BattleViewBg_WaveTaskEnd(TCB *tcb);
 static void BattleViewBg_WaveVBlank(TCB *tcb, void *data);
 static void BattleViewBg_WaveHBlank(TCB *tcb, void *data);
 
-BtlvBg *BattleViewBg_Create(TCBManager *tcbMgr, HeapID heapId) {
+BtlvBg *BattleViewBg_Create(TCBManager *tcbManager, HeapID heapId) {
     BtlvBg *work = GFL_HeapAllocate(heapId, sizeof(BtlvBg), TRUE, "btlv_bg.c", 0x6f);
-    work->tcbMgr = tcbMgr;
+    work->tcbManager = tcbManager;
     work->heapId = heapId;
     return work;
 }
@@ -129,7 +129,7 @@ void BattleViewBg_StartWave(BtlvBg *work, u32 mode, fx32 amplitude, s32 step, s3
     }
     wave->shift = 0;
     SineWaveTable_Make(wave->table, wave->lines, 0xffff * step / 360, amplitude);
-    BattleViewEffect_AddTask(GFL_TCBManagerAddTask(work->tcbMgr, BattleViewBg_WaveTask, wave, 0),
+    BattleViewEffect_AddTask(GFL_TCBManagerAddTask(work->tcbManager, BattleViewBg_WaveTask, wave, 0),
                              BattleViewBg_WaveTaskEnd, BATTLE_VIEW_EFFECT_TASK_PERSISTENT);
     wave->hblankTcb = GFL_HBlankTCBAdd(BattleViewBg_WaveHBlank, wave, 0);
     wave->vblankTcb = GFL_VBlankTCBAdd(BattleViewBg_WaveVBlank, wave, 10);
@@ -177,7 +177,7 @@ static void BattleViewBg_AddMoveTask(BtlvBg *work, u32 mode, VecFx32 *start, con
         move->move.step.z = FX_Div(end->z, FX32_CONST(frames));
         break;
     }
-    BattleViewEffect_AddTask(GFL_TCBManagerAddTask(work->tcbMgr, func, move, 0), BattleViewBg_MoveTaskEnd,
+    BattleViewEffect_AddTask(GFL_TCBManagerAddTask(work->tcbManager, func, move, 0), BattleViewBg_MoveTaskEnd,
                              BATTLE_VIEW_EFFECT_TASK_PERSISTENT);
 }
 

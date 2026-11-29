@@ -82,7 +82,7 @@ struct BtlvCore {
 
 // The work of the capture demo's procedure
 typedef struct BattleViewCaptureDemoWork {
-    MsgData *msgData;
+    MsgData *messageData;
     s32 wait;
     u8 savedKeys;
 } BattleViewCaptureDemoWork;
@@ -231,7 +231,7 @@ BtlvCore *BattleViewCore_Create(BtlMainModule *mainModule, BtlClient *client, Bt
     core->client = client;
     core->pokemonCon = pokemonCon;
     core->clientId = BattleClient_GetClientId(client);
-    core->cmd = BTLV_CMD_NONE;
+    core->cmd = BATTLE_VIEW_COMMAND_IDLE;
     core->heapId = heapId;
     core->stringBuffer = GFL_StringBufCreate(0x300, heapId);
     core->font = GFL_FontCreate(0x17, 0, 0, 0, heapId);
@@ -278,9 +278,9 @@ void BattleViewCore_StartCommand(BtlvCore *core, u32 cmd) {
 }
 
 BOOL BattleViewCore_WaitCommand(BtlvCore *core) {
-    if (core->cmd != BTLV_CMD_NONE) {
+    if (core->cmd != BATTLE_VIEW_COMMAND_IDLE) {
         if (core->mainProc(core, &core->seq, core->work)) {
-            core->cmd = BTLV_CMD_NONE;
+            core->cmd = BATTLE_VIEW_COMMAND_IDLE;
             core->mainProc = NULL;
             return TRUE;
         }
@@ -377,7 +377,7 @@ BOOL BattleViewCore_CommandCaptureDemo(BtlvCore *core, s32 *seq, void *arg) {
         *keys = 0;
         BattleViewUpperScreen_Setup(core->upperScreen);
         BattleViewLowerScreen_CreateInput(core->lowerScreen);
-        work->msgData =
+        work->messageData =
             GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_VIEW_CORE, core->heapId);
         work->wait = 0;
         (*seq)++;
@@ -471,7 +471,7 @@ BOOL BattleViewCore_CommandCaptureDemo(BtlvCore *core, s32 *seq, void *arg) {
         break;
     case BATTLE_VIEW_CORE_CAPTURE_DEMO_SEQUENCE_MESSAGE_BALL_HINT:
         if (BattleViewCore_WaitMessage(core)) {
-            GFL_MessageDataLoadStringBuffer(work->msgData, BattleViewCore_Text_JustHaveUsePoke, core->stringBuffer);
+            GFL_MessageDataLoadStringBuffer(work->messageData, BattleViewCore_Text_JustHaveUsePoke, core->stringBuffer);
             BattleViewCore_StartMessageString(core, core->stringBuffer, 0, NULL);
             work->wait = 60;
             (*seq)++;
@@ -491,7 +491,8 @@ BOOL BattleViewCore_CommandCaptureDemo(BtlvCore *core, s32 *seq, void *arg) {
         break;
     case BATTLE_VIEW_CORE_CAPTURE_DEMO_SEQUENCE_MESSAGE_BIANCA_BALL:
         if (BattleViewCore_WaitItemSelect(core)) {
-            GFL_MessageDataLoadStringBuffer(work->msgData, BattleViewCore_Text_BiancaUsedPokeBall, core->stringBuffer);
+            GFL_MessageDataLoadStringBuffer(work->messageData, BattleViewCore_Text_BiancaUsedPokeBall,
+                                            core->stringBuffer);
             BattleViewCore_StartMessageString(core, core->stringBuffer, 0, NULL);
             BattleViewLowerScreen_ResetScreen(core->lowerScreen);
             (*seq)++;
@@ -525,7 +526,7 @@ BOOL BattleViewCore_CommandCaptureDemo(BtlvCore *core, s32 *seq, void *arg) {
     case BATTLE_VIEW_CORE_CAPTURE_DEMO_SEQUENCE_WAIT_BGM_END:
         if (!GFL_SoundBGMIsPlaying()) {
             BattleViewEffect_Resume();
-            GFL_MessageDataFree(work->msgData);
+            GFL_MessageDataFree(work->messageData);
             (*seq)++;
         }
         break;
@@ -1518,9 +1519,9 @@ void BattleViewCore_StartMessageSet(BtlvCore *core, u16 message, const u32 *args
     BattleViewCore_StartMessageString(core, core->stringBuffer, 0x50, NULL);
 }
 
-BOOL BattleViewCore_StartMessageTrainer(BtlvCore *core, u32 trainerId, u32 msgId) {
-    if (TrainerMessage_CheckExists(trainerId, msgId, core->heapId)) {
-        TrainerMessage_Load(trainerId, msgId, core->stringBuffer, core->heapId);
+BOOL BattleViewCore_StartMessageTrainer(BtlvCore *core, u32 trainerId, u32 messageId) {
+    if (TrainerMessage_CheckExists(trainerId, messageId, core->heapId)) {
+        TrainerMessage_Load(trainerId, messageId, core->stringBuffer, core->heapId);
         BattleViewCore_StartMessageString(core, core->stringBuffer, 0x50, NULL);
     } else {
         return FALSE;

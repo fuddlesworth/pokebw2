@@ -72,7 +72,7 @@ typedef struct {
 
 struct ReportWork {
     TCBExManager *tcbManager;
-    MsgData *msgData;
+    MsgData *messageData;
     ReportWindow window;
     PrintStream *stream;
     PrintQueue *printQueue;
@@ -121,7 +121,7 @@ u32 EventSave_Update(EventSaveWork *work, u32 *state) {
         if (FieldSubscreen_IsReady(Field_GetSubscreen(work->field)) == TRUE &&
             FieldSubscreen_Report_IsReady(Field_GetSubscreen(work->field)) == TRUE) {
             work->report = GFL_HeapAllocate(work->heapId, sizeof(ReportWork), FALSE, "report_event.c", 159);
-            work->report->msgData =
+            work->report->messageData =
                 GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520, work->heapId);
             work->report->stringBuffer = GFL_StringBufCreate(0x200, work->heapId);
             work->report->tcbManager = GFL_TCBExManagerCreate(work->heapId, work->heapId, 1, 4);
@@ -214,7 +214,7 @@ u32 EventSave_Update(EventSaveWork *work, u32 *state) {
             Report_EndSaveIcon(work);
             Report_EndPlayerSaveSequence(work);
             wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-            str = GFL_MessageDataLoadStringBufferNew(work->report->msgData, Global10520_Text_SavedGame);
+            str = GFL_MessageDataLoadStringBufferNew(work->report->messageData, Global10520_Text_SavedGame);
             copyVarForText(wordSet, 0, GetGameDataPlayerInfo(GSYS_GetGameData(work->gameSystem)));
             GFL_WordSetFormatStringBuffer(wordSet, work->report->stringBuffer, str);
             GFL_StringBufFree(str);
@@ -292,7 +292,7 @@ static void Report_Exit(EventSaveWork *work) {
     KeyCursor_Free(work->report->cursor);
     GFL_TCBExManagerFree(work->report->tcbManager);
     GFL_StringBufFree(work->report->stringBuffer);
-    GFL_MessageDataFree(work->report->msgData);
+    GFL_MessageDataFree(work->report->messageData);
     GFL_HeapFree(work->report);
 }
 
@@ -307,7 +307,7 @@ static void Report_FreeWindow(EventSaveWork *work) {
 }
 
 static void Report_PrintMessage(EventSaveWork *work, u32 messageId) {
-    GFL_MessageDataLoadStringBuffer(work->report->msgData, messageId, work->report->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(work->report->messageData, messageId, work->report->stringBuffer);
     Report_StartStream(work);
 }
 
@@ -371,7 +371,7 @@ static void Report_PrintMessageInstant(EventSaveWork *work, u32 messageId) {
 
     GFL_BitmapFill(BmpWindow_GetBitmap(work->report->window.window), 15);
     BmpWindow_DrawFrame(work->report->window.window, 2, 1, 13);
-    str = GFL_MessageDataLoadStringBufferNew(work->report->msgData, messageId);
+    str = GFL_MessageDataLoadStringBufferNew(work->report->messageData, messageId);
     font = MessageBGPrinter_GetFont(work->messageBgSystem);
     reportWindow = &work->report->window;
     queue = work->report->printQueue;
@@ -397,15 +397,15 @@ static BOOL Report_UpdatePrintQueue(EventSaveWork *work) {
 }
 
 static void Report_CreateYesNoResource(EventSaveWork *work) {
-    MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_REPORT, work->heapId);
+    MsgData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_REPORT, work->heapId);
 
-    work->report->items[0].str = GFL_MessageDataLoadStringBufferNew(msgData, Report_Text_Yes);
+    work->report->items[0].str = GFL_MessageDataLoadStringBufferNew(messageData, Report_Text_Yes);
     work->report->items[0].color = 0x39e3;
     work->report->items[0].type = 0;
-    work->report->items[1].str = GFL_MessageDataLoadStringBufferNew(msgData, Report_Text_No);
+    work->report->items[1].str = GFL_MessageDataLoadStringBufferNew(messageData, Report_Text_No);
     work->report->items[1].color = 0x39e3;
     work->report->items[1].type = 0;
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     work->report->menuResource =
         AppTaskMenuResource_Create(6, 14, MessageBGPrinter_GetFont(work->messageBgSystem),
                                    MessageBGPrinter_GetPrintQue(work->messageBgSystem), work->heapId);

@@ -269,7 +269,7 @@ data_ov199_021b9648 kind:data(any) addr:0x021b9648
 data_ov199_021b9668 kind:data(any) addr:0x021b9668
 data_ov199_021b9688 kind:data(any) addr:0x021b9688
 data_ov199_021b96a8 kind:data(any) addr:0x021b96a8
-sGSyncIdChars kind:data(any) addr:0x021b96ac
+sGameSyncIdChars kind:data(any) addr:0x021b96ac
 data_ov199_021b96ec kind:data(any) addr:0x021b96ec
 data_ov199_021b96f0 kind:data(any) addr:0x021b96f0
 data_ov199_021b96f4 kind:data(any) addr:0x021b96f4

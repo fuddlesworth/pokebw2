@@ -250,7 +250,7 @@ struct FunfestMissionView {
     KeyCursor *keyCursor;
     BeaconViewMenu *menu;
     WordSet *wordSet;
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *tmpString;
     StrBuf *message;
     StrBuf *messageCopy;

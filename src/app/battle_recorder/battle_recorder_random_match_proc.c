@@ -86,9 +86,9 @@ typedef struct {
     BmpOamSys *bmpoam;
     PrintQueue *que;
     BrMsgWin *text;
-    BrBtn *btn;
-    BrMsgWin *menuWin[BATTLE_RECORDER_RANDOM_MATCH_MENU_MAX];
-    BrMsgWin *msgWin[BATTLE_RECORDER_RANDOM_MATCH_MSGWIN_MAX];
+    BrBtn *button;
+    BrMsgWin *menuWindow[BATTLE_RECORDER_RANDOM_MATCH_MENU_MAX];
+    BrMsgWin *messageWindow[BATTLE_RECORDER_RANDOM_MATCH_MSGWIN_MAX];
     BrBallEffect *ballEffect;
     u32 select;
     HeapID heapId;
@@ -237,7 +237,7 @@ static BOOL BattleRecorderRndMatch_ProcMain(GameProc *proc, u32 *state, void *pa
             if (work->select != BATTLE_RECORDER_RANDOM_MATCH_PAGE_TOP) {
                 *state = SEQUENCE_CHANGE_FADEOUT_START;
             }
-            if (BattleRecorderButton_GetTrg(work->btn, x, y)) {
+            if (BattleRecorderButton_GetTrg(work->button, x, y)) {
                 BattleRecorderPoint pos;
 
                 pos.x = x;
@@ -296,13 +296,13 @@ static BOOL BattleRecorderRndMatch_ProcMain(GameProc *proc, u32 *state, void *pa
     }
 
     for (i = 0; i < BATTLE_RECORDER_RANDOM_MATCH_MENU_MAX; i++) {
-        if (work->menuWin[i] != NULL) {
-            BattleRecorderMessageWindow_Main(work->menuWin[i]);
+        if (work->menuWindow[i] != NULL) {
+            BattleRecorderMessageWindow_Main(work->menuWindow[i]);
         }
     }
     for (i = 0; i < BATTLE_RECORDER_RANDOM_MATCH_MSGWIN_MAX; i++) {
-        if (work->msgWin[i] != NULL) {
-            BattleRecorderMessageWindow_Main(work->msgWin[i]);
+        if (work->messageWindow[i] != NULL) {
+            BattleRecorderMessageWindow_Main(work->messageWindow[i]);
         }
     }
     PrintQueue_Main(work->que);
@@ -336,9 +336,9 @@ static void BattleRecorderRndMatch_CreateRating(BattleRecorderRndMatchWork *work
         BOOL isFormat = TRUE;
         const BattleRecorderRndMatchMessageWindowData *data = &sBattleRecorderRndMatchRatingWins[i];
 
-        work->msgWin[i] =
+        work->messageWindow[i] =
             BattleRecorderMessageWindow_Init(1, data->x, data->y, data->w, data->h, 14, work->que, work->heapId);
-        BattleRecorderMessageWindow_SetPosition(work->msgWin[i], 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+        BattleRecorderMessageWindow_SetPosition(work->messageWindow[i], 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
         switch (i) {
         case BATTLE_RECORDER_RANDOM_MATCH_RATING_ROW_TITLE:
             copyVarForText(wordSet, 0, GetGameDataPlayerInfo(p->gameData));
@@ -380,7 +380,8 @@ static void BattleRecorderRndMatch_CreateRating(BattleRecorderRndMatchWork *work
             GFL_WordSetFormatStringBuffer(wordSet, str, src);
             GFL_StringBufFree(src);
         }
-        BattleRecorderMessageWindow_PrintBuf(work->msgWin[i], str, font, BATTLE_RECORDER_RANDOM_MATCH_PRINT_COLOR);
+        BattleRecorderMessageWindow_PrintBuf(work->messageWindow[i], str, font,
+                                             BATTLE_RECORDER_RANDOM_MATCH_PRINT_COLOR);
         GFL_StringBufFree(str);
     }
 }
@@ -403,9 +404,9 @@ static void BattleRecorderRndMatch_CreateRate(BattleRecorderRndMatchWork *work, 
     for (i = 0; i < BATTLE_RECORDER_RANDOM_MATCH_MSGWIN_MAX; i++) {
         const BattleRecorderRndMatchMessageWindowData *data = &sBattleRecorderRndMatchRateWins[i];
 
-        work->msgWin[i] =
+        work->messageWindow[i] =
             BattleRecorderMessageWindow_Init(1, data->x, data->y, data->w, data->h, 14, work->que, work->heapId);
-        BattleRecorderMessageWindow_SetPosition(work->msgWin[i], 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+        BattleRecorderMessageWindow_SetPosition(work->messageWindow[i], 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
         if (BATTLE_RECORDER_RANDOM_MATCH_RECORD_ROW_SINGLE_WINS <= i &&
             i <= BATTLE_RECORDER_RANDOM_MATCH_RECORD_ROW_LAUNCHER_WINS) {
             value = RndMatchData_GetParam(
@@ -430,7 +431,8 @@ static void BattleRecorderRndMatch_CreateRate(BattleRecorderRndMatchWork *work, 
             GFL_WordSetFormatStringBuffer(wordSet, str, src);
             GFL_StringBufFree(src);
         }
-        BattleRecorderMessageWindow_PrintBuf(work->msgWin[i], str, font, BATTLE_RECORDER_RANDOM_MATCH_PRINT_COLOR);
+        BattleRecorderMessageWindow_PrintBuf(work->messageWindow[i], str, font,
+                                             BATTLE_RECORDER_RANDOM_MATCH_PRINT_COLOR);
         GFL_StringBufFree(str);
     }
 }
@@ -453,9 +455,9 @@ static void BattleRecorderRndMatch_CreateFree(BattleRecorderRndMatchWork *work, 
     for (i = 0; i < BATTLE_RECORDER_RANDOM_MATCH_MSGWIN_MAX; i++) {
         const BattleRecorderRndMatchMessageWindowData *data = &sBattleRecorderRndMatchFreeWins[i];
 
-        work->msgWin[i] =
+        work->messageWindow[i] =
             BattleRecorderMessageWindow_Init(1, data->x, data->y, data->w, data->h, 14, work->que, work->heapId);
-        BattleRecorderMessageWindow_SetPosition(work->msgWin[i], 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+        BattleRecorderMessageWindow_SetPosition(work->messageWindow[i], 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
         if (BATTLE_RECORDER_RANDOM_MATCH_RECORD_ROW_SINGLE_WINS <= i &&
             i <= BATTLE_RECORDER_RANDOM_MATCH_RECORD_ROW_LAUNCHER_WINS) {
             value = RndMatchData_GetParam(p->record, i - BATTLE_RECORDER_RANDOM_MATCH_RECORD_ROW_SINGLE_WINS,
@@ -478,7 +480,8 @@ static void BattleRecorderRndMatch_CreateFree(BattleRecorderRndMatchWork *work, 
             GFL_WordSetFormatStringBuffer(wordSet, str, src);
             GFL_StringBufFree(src);
         }
-        BattleRecorderMessageWindow_PrintBuf(work->msgWin[i], str, font, BATTLE_RECORDER_RANDOM_MATCH_PRINT_COLOR);
+        BattleRecorderMessageWindow_PrintBuf(work->messageWindow[i], str, font,
+                                             BATTLE_RECORDER_RANDOM_MATCH_PRINT_COLOR);
         GFL_StringBufFree(str);
     }
 }
@@ -487,9 +490,9 @@ static void BattleRecorderRndMatch_DeletePage(BattleRecorderRndMatchWork *work, 
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_RANDOM_MATCH_MSGWIN_MAX; i++) {
-        if (work->msgWin[i] != NULL) {
-            BattleRecorderMessageWindow_Exit(work->msgWin[i]);
-            work->msgWin[i] = NULL;
+        if (work->messageWindow[i] != NULL) {
+            BattleRecorderMessageWindow_Exit(work->messageWindow[i]);
+            work->messageWindow[i] = NULL;
         }
     }
     BattleRecorderResource_UnloadBG(p->res, BATTLE_RECORDER_RESOURCE_BG_RANDOM_MATCH_RECORDS);
@@ -523,8 +526,8 @@ static void BattleRecorderRndMatch_CreateMenu(BattleRecorderRndMatchWork *work, 
     setup.sequence = 0;
     setup.priority = 1;
     BattleRecorderResource_GetObjData(p->res, BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S, &obj);
-    work->btn = BattleRecorderButton_InitEx(&setup, 4, 96, CELL_ACTOR_SURFACE_SUB, p->unit, work->bmpoam, font, msg,
-                                            &obj, work->heapId);
+    work->button = BattleRecorderButton_InitEx(&setup, 4, 96, CELL_ACTOR_SURFACE_SUB, p->unit, work->bmpoam, font, msg,
+                                               &obj, work->heapId);
 
     src = GFL_StringBufCreate(0x80, work->heapId);
     str = GFL_StringBufCreate(0x80, work->heapId);
@@ -533,7 +536,7 @@ static void BattleRecorderRndMatch_CreateMenu(BattleRecorderRndMatchWork *work, 
     for (i = 0; i < BATTLE_RECORDER_RANDOM_MATCH_MENU_MAX; i++) {
         const BattleRecorderRndMatchMessageWindowData *data = &sBattleRecorderRndMatchMenuWins[i];
 
-        work->menuWin[i] =
+        work->menuWindow[i] =
             BattleRecorderMessageWindow_Init(4, data->x, data->y, data->w, data->h, 14, work->que, work->heapId);
         if (i == BATTLE_RECORDER_RANDOM_MATCH_MENU_ROW_RATING) {
             // The player's name
@@ -543,7 +546,7 @@ static void BattleRecorderRndMatch_CreateMenu(BattleRecorderRndMatchWork *work, 
         } else {
             GFL_MessageDataLoadStringBuffer(msg, data->messageID, str);
         }
-        BattleRecorderMessageWindow_PrintBuf(work->menuWin[i], str, font, BATTLE_RECORDER_RANDOM_MATCH_PRINT_COLOR);
+        BattleRecorderMessageWindow_PrintBuf(work->menuWindow[i], str, font, BATTLE_RECORDER_RANDOM_MATCH_PRINT_COLOR);
     }
 
     GFL_StringBufFree(src);
@@ -554,14 +557,14 @@ static void BattleRecorderRndMatch_DeleteMenu(BattleRecorderRndMatchWork *work, 
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_RANDOM_MATCH_MENU_MAX; i++) {
-        if (work->menuWin[i] != NULL) {
-            BattleRecorderMessageWindow_Exit(work->menuWin[i]);
-            work->menuWin[i] = NULL;
+        if (work->menuWindow[i] != NULL) {
+            BattleRecorderMessageWindow_Exit(work->menuWindow[i]);
+            work->menuWindow[i] = NULL;
         }
     }
-    if (work->btn != NULL) {
-        BattleRecorderButton_Exit(work->btn);
-        work->btn = NULL;
+    if (work->button != NULL) {
+        BattleRecorderButton_Exit(work->button);
+        work->button = NULL;
     }
     BattleRecorderResource_UnloadOBJ(p->res, BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S);
     BattleRecorderResource_UnloadBG(p->res, BATTLE_RECORDER_RESOURCE_BG_RANDOM_MATCH_MENU);

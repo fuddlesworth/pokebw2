@@ -42,9 +42,9 @@ typedef struct {
     u16 idx;
     BrProfile *profile;
     MusShotPhoto *photo;
-    BrBtn *btn;
+    BrBtn *button;
     // The sub screen's text, which says whether the button shows the photo or the profile
-    BrMsgWin *msgWin;
+    BrMsgWin *messageWindow;
     // TRUE while the photo is shown, FALSE while its sender's profile is
     BOOL isPhoto;
     BrSeq *seq;
@@ -175,8 +175,8 @@ static BOOL BattleRecorderMusicalLook_ProcMain(GameProc *proc, u32 *state, void 
         BattleRecorderBallEffect_Main(work->ballEffect[i]);
     }
     PrintQueue_Main(work->que);
-    if (work->msgWin != NULL) {
-        BattleRecorderMessageWindow_Main(work->msgWin);
+    if (work->messageWindow != NULL) {
+        BattleRecorderMessageWindow_Main(work->messageWindow);
     }
     if (work->profile != NULL) {
         BattleRecorderProfile_Main(work->profile);
@@ -273,7 +273,7 @@ static void BattleRecorderMusicalLook_SequenceTouch(BrSeq *p_seqwk, u32 *p_seque
     u32 y;
 
     if (GFL_HIDGetTouchPressedPoint(&x, &y)) {
-        if (BattleRecorderButton_GetTrg(work->btn, x, y)) {
+        if (BattleRecorderButton_GetTrg(work->button, x, y)) {
             BattleRecorderPoint pos;
 
             pos.x = x;
@@ -674,7 +674,7 @@ static void BattleRecorderMusicalLook_SequenceChangeView(BrSeq *p_seqwk, u32 *p_
             work->isPhoto = TRUE;
             messageID = 0x71;
         }
-        BattleRecorderMessageWindow_Print(work->msgWin, msg, messageID, font, 0x3da0);
+        BattleRecorderMessageWindow_Print(work->messageWindow, msg, messageID, font, 0x3da0);
         *p_sequence = SEQUENCE_FADEIN_START;
         break;
     }
@@ -728,7 +728,7 @@ static void BattleRecorderMusicalLook_CreateButton(BattleRecorderMusicalLookWork
     CellActorSetup setup;
     BattleRecorderResourceObjData obj;
 
-    if (work->msgWin == NULL) {
+    if (work->messageWindow == NULL) {
         font = BattleRecorderResource_GetFont(param->res);
         msg = BattleRecorderResource_GetMessageData(param->res);
         unit = BattleRecorderGraphic_GetClunit(param->graphic);
@@ -741,23 +741,23 @@ static void BattleRecorderMusicalLook_CreateButton(BattleRecorderMusicalLookWork
         unit = BattleRecorderGraphic_GetClunit(param->graphic);
         ret = BattleRecorderResource_GetObjData(param->res, BATTLE_RECORDER_RESOURCE_OBJ_MUSICAL_LOOK_BUTTON, &obj);
         GFL_ASSERT(ret);
-        work->btn = BattleRecorderButton_InitEx(&setup, 4, 96, CELL_ACTOR_SURFACE_SUB, unit, work->bmpoam, font, msg,
-                                                &obj, work->heapId);
+        work->button = BattleRecorderButton_InitEx(&setup, 4, 96, CELL_ACTOR_SURFACE_SUB, unit, work->bmpoam, font, msg,
+                                                   &obj, work->heapId);
 
-        work->msgWin = BattleRecorderMessageWindow_Init(4, 8, 3, 16, 2, 14, work->que, work->heapId);
-        BattleRecorderMessageWindow_Print(work->msgWin, msg, 0x71, font, 0x3da0);
+        work->messageWindow = BattleRecorderMessageWindow_Init(4, 8, 3, 16, 2, 14, work->que, work->heapId);
+        BattleRecorderMessageWindow_Print(work->messageWindow, msg, 0x71, font, 0x3da0);
         BattleRecorderResource_LoadBG(param->res, BATTLE_RECORDER_RESOURCE_BG_MUSICAL_LOOK, work->heapId);
     }
 }
 
 static void BattleRecorderMusicalLook_DeleteButton(BattleRecorderMusicalLookWork *work,
                                                    BattleRecorderMusicalLookProcParam *param) {
-    if (work->msgWin != NULL) {
+    if (work->messageWindow != NULL) {
         BattleRecorderResource_UnloadBG(param->res, BATTLE_RECORDER_RESOURCE_BG_MUSICAL_LOOK);
-        BattleRecorderButton_Exit(work->btn);
-        work->btn = NULL;
-        BattleRecorderMessageWindow_Exit(work->msgWin);
-        work->msgWin = NULL;
+        BattleRecorderButton_Exit(work->button);
+        work->button = NULL;
+        BattleRecorderMessageWindow_Exit(work->messageWindow);
+        work->messageWindow = NULL;
         // The BG is unloaded a second time
         BattleRecorderResource_UnloadBG(param->res, BATTLE_RECORDER_RESOURCE_BG_MUSICAL_LOOK);
     }
@@ -775,7 +775,7 @@ static void BattleRecorderMusicalLook_CreateProfile(BattleRecorderMusicalLookWor
         work->profile = BattleRecorderProfile_Init((GdsProfile *)work->recv[work->idx]->profile, param->res,
                                                    BattleRecorderGraphic_GetClunit(param->graphic), work->que,
                                                    BATTLE_RECORDER_PROFILE_TYPE_UNION, work->heapId);
-        BattleRecorderMessageWindow_Print(work->msgWin, msg, 0x72, font, 0x3da0);
+        BattleRecorderMessageWindow_Print(work->messageWindow, msg, 0x72, font, 0x3da0);
     }
 }
 

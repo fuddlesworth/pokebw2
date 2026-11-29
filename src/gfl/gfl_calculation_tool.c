@@ -32,20 +32,20 @@ BOOL CalculationCapsule_HitSphere(const CalcCapsule *capsule, const CalcSphere *
         // The nearest point is inside the segment
         vecfx_mul(&segment, t, &segment);
         VEC_Subtract(&segment, &toCenter, &diff);
-        hit.dist = VEC_Mag(&diff);
-        if (hit.dist <= sphere->radius + capsule->radius) {
+        hit.distance = VEC_Mag(&diff);
+        if (hit.distance <= sphere->radius + capsule->radius) {
             hit.hit = TRUE;
         }
     } else {
         // The nearest point is an end
         VEC_Subtract(&sphere->center, &capsule->end, &diff);
-        hit.dist = VEC_Mag(&diff);
-        if (hit.dist <= sphere->radius) {
+        hit.distance = VEC_Mag(&diff);
+        if (hit.distance <= sphere->radius) {
             hit.hit = TRUE;
         } else {
             diff = toCenter;
-            hit.dist = VEC_Mag(&diff);
-            if (hit.dist <= sphere->radius) {
+            hit.distance = VEC_Mag(&diff);
+            if (hit.distance <= sphere->radius) {
                 hit.hit = TRUE;
             }
         }

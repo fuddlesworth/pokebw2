@@ -254,7 +254,7 @@ static void PokedexSearchObj_LoadResources(PokedexSearchWork *work) {
         work->charResource[i] = RESOURCE_NONE;
     }
     for (i = 0; i < POKEDEX_SEARCH_PALETTE_RESOURCE_COUNT; i++) {
-        work->paletteRes[i] = RESOURCE_NONE;
+        work->paletteResource[i] = RESOURCE_NONE;
     }
     for (i = 0; i < POKEDEX_SEARCH_CELL_RESOURCE_COUNT; i++) {
         work->cellResource[i] = RESOURCE_NONE;
@@ -263,33 +263,33 @@ static void PokedexSearchObj_LoadResources(PokedexSearchWork *work) {
     arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_SEARCH | HEAPID_TAIL_BIT);
     work->charResource[CHAR_RESOURCE_LIST] =
         CellActorSystem_LoadChars(arc, 80, FALSE, CELL_ACTOR_VRAM_MAIN, HEAPID_POKEDEX_SEARCH);
-    work->paletteRes[CHAR_RESOURCE_LIST] =
+    work->paletteResource[CHAR_RESOURCE_LIST] =
         CellActorSystem_LoadPltt(arc, 77, CELL_ACTOR_VRAM_MAIN, 0 * 0x20, HEAPID_POKEDEX_SEARCH);
     work->cellResource[CELL_RESOURCE_LIST] = CellActorSystem_LoadCellAnims(arc, 86, 102, HEAPID_POKEDEX_SEARCH);
     work->charResource[CHAR_RESOURCE_LIST_SUB] =
         CellActorSystem_LoadChars(arc, 80, FALSE, CELL_ACTOR_VRAM_SUB, HEAPID_POKEDEX_SEARCH);
-    work->paletteRes[CHAR_RESOURCE_LIST_SUB] =
+    work->paletteResource[CHAR_RESOURCE_LIST_SUB] =
         CellActorSystem_LoadPltt(arc, 77, CELL_ACTOR_VRAM_SUB, 0 * 0x20, HEAPID_POKEDEX_SEARCH);
     work->charResource[CHAR_RESOURCE_LOADING] =
         CellActorSystem_LoadChars(arc, 79, FALSE, CELL_ACTOR_VRAM_MAIN, HEAPID_POKEDEX_SEARCH);
-    work->paletteRes[CHAR_RESOURCE_LOADING] =
+    work->paletteResource[CHAR_RESOURCE_LOADING] =
         CellActorSystem_LoadPltt(arc, 74, CELL_ACTOR_VRAM_MAIN, 3 * 0x20, HEAPID_POKEDEX_SEARCH);
     work->cellResource[CELL_RESOURCE_LOADING] = CellActorSystem_LoadCellAnims(arc, 85, 101, HEAPID_POKEDEX_SEARCH);
     work->charResource[CHAR_RESOURCE_SHAPE] =
         CellActorSystem_LoadChars(arc, 84, FALSE, CELL_ACTOR_VRAM_MAIN, HEAPID_POKEDEX_SEARCH);
-    work->paletteRes[CHAR_RESOURCE_SHAPE] =
+    work->paletteResource[CHAR_RESOURCE_SHAPE] =
         CellActorSystem_LoadPltt(arc, 78, CELL_ACTOR_VRAM_MAIN, 4 * 0x20, HEAPID_POKEDEX_SEARCH);
     work->cellResource[CELL_RESOURCE_SHAPE] = CellActorSystem_LoadCellAnims(arc, 87, 103, HEAPID_POKEDEX_SEARCH);
     work->charResource[CHAR_RESOURCE_SHAPE_SUB] =
         CellActorSystem_LoadChars(arc, 84, FALSE, CELL_ACTOR_VRAM_SUB, HEAPID_POKEDEX_SEARCH);
-    work->paletteRes[CHAR_RESOURCE_SHAPE_SUB] =
+    work->paletteResource[CHAR_RESOURCE_SHAPE_SUB] =
         CellActorSystem_LoadPltt(arc, 78, CELL_ACTOR_VRAM_SUB, 3 * 0x20, HEAPID_POKEDEX_SEARCH);
     GFL_ArcToolFree(arc);
 
     arc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), HEAPID_POKEDEX_SEARCH | HEAPID_TAIL_BIT);
     work->charResource[CHAR_RESOURCE_TOUCHBAR] = CellActorSystem_LoadChars(
         arc, AppMenuCommon_GetTouchBarCharFile(), FALSE, CELL_ACTOR_VRAM_MAIN, HEAPID_POKEDEX_SEARCH);
-    work->paletteRes[CHAR_RESOURCE_TOUCHBAR] = CellActorSystem_LoadPltt(
+    work->paletteResource[CHAR_RESOURCE_TOUCHBAR] = CellActorSystem_LoadPltt(
         arc, AppMenuCommon_GetTouchBarPaletteFile(), CELL_ACTOR_VRAM_MAIN, 5 * 0x20, HEAPID_POKEDEX_SEARCH);
     work->cellResource[CELL_RESOURCE_TOUCHBAR] = CellActorSystem_LoadCellAnims(
         arc, AppMenuCommon_GetTouchBarCellFile(2), AppMenuCommon_GetTouchBarAnimFile(2), HEAPID_POKEDEX_SEARCH);
@@ -305,8 +305,8 @@ static void PokedexSearchObj_FreeResources(PokedexSearchWork *work) {
         }
     }
     for (i = 0; i < POKEDEX_SEARCH_PALETTE_RESOURCE_COUNT; i++) {
-        if (work->paletteRes[i] != RESOURCE_NONE) {
-            CellActorSystem_FreePltt(work->paletteRes[i]);
+        if (work->paletteResource[i] != RESOURCE_NONE) {
+            CellActorSystem_FreePltt(work->paletteResource[i]);
         }
     }
     for (i = 0; i < POKEDEX_SEARCH_CELL_RESOURCE_COUNT; i++) {
@@ -327,7 +327,7 @@ static void PokedexSearchObj_CreateActors(PokedexSearchWork *work) {
         PokedexActorTemplate template = sPokedexSearchActorTemplates[i];
 
         template.chars = work->charResource[template.chars];
-        template.palette = work->paletteRes[template.palette];
+        template.palette = work->paletteResource[template.palette];
         template.cells = work->cellResource[template.cells];
         work->actors[i] = PokedexCommon_CreateActor(work->actorUnit, &template, HEAPID_POKEDEX_SEARCH);
     }
@@ -364,7 +364,7 @@ static void PokedexSearchObj_CreateActors(PokedexSearchWork *work) {
         for (i = 0; i < POKEDEX_SEARCH_SHAPE_COUNT; i++) {
             template = shape;
             template.chars = work->charResource[template.chars];
-            template.palette = work->paletteRes[template.palette];
+            template.palette = work->paletteResource[template.palette];
             template.cells = work->cellResource[template.cells];
             template.setup.sequence = i;
             work->actors[POKEDEX_SEARCH_OBJ_SHAPE_ICON + i] =
@@ -373,7 +373,7 @@ static void PokedexSearchObj_CreateActors(PokedexSearchWork *work) {
 
             template = shapeSub;
             template.chars = work->charResource[template.chars];
-            template.palette = work->paletteRes[template.palette];
+            template.palette = work->paletteResource[template.palette];
             template.cells = work->cellResource[template.cells];
             template.setup.sequence = i;
             work->actors[POKEDEX_SEARCH_OBJ_SHAPE_ICON_SUB + i] =

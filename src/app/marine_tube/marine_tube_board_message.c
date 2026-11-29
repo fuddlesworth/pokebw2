@@ -21,7 +21,7 @@
 #define FRAME_PALETTE MARINE_TUBE_BOARD_FRAME_PALETTE
 #define BACKGROUND_COLOR 15
 
-void MarineTubeBoardMessageWindow_Init(MarineTubeBoardMessageWindow *win, Font *font, MsgData *msgData,
+void MarineTubeBoardMessageWindow_Init(MarineTubeBoardMessageWindow *win, Font *font, MsgData *messageData,
                                        PrintQueue *printQueue, WordSet *wordSet, HeapID heapId) {
     BmpWin *window;
 
@@ -29,7 +29,7 @@ void MarineTubeBoardMessageWindow_Init(MarineTubeBoardMessageWindow *win, Font *
     win->color = BACKGROUND_COLOR;
     win->font = font;
     win->wordSet = wordSet;
-    win->msgData = msgData;
+    win->messageData = messageData;
     win->printQueue = printQueue;
     win->stringBuf = GFL_StringBufCreate(512, heapId);
     win->window = BmpWindow_CreateDynamic(BG_MESSAGE, 1, 1, 30, 6, BACKGROUND_COLOR, TRUE);
@@ -51,7 +51,7 @@ void MarineTubeBoardMessageWindow_Free(MarineTubeBoardMessageWindow *win) {
 
 void MarineTubeBoardPrinter_Init(MarineTubeBoardPrinter *printer, HeapID heapId) {
     MI_CpuFill8(printer, 0, sizeof(MarineTubeBoardPrinter));
-    printer->tcbMgr = GFL_TCBExManagerCreate(heapId, heapId, 2, 0);
+    printer->tcbManager = GFL_TCBExManagerCreate(heapId, heapId, 2, 0);
     printer->keyCursor = KeyCursor_Create(BACKGROUND_COLOR, TRUE, TRUE, heapId);
 }
 
@@ -60,20 +60,20 @@ void MarineTubeBoardPrinter_Free(MarineTubeBoardPrinter *printer) {
         PrintStream_Delete(printer->stream);
     }
     KeyCursor_Free(printer->keyCursor);
-    GFL_TCBExManagerFree(printer->tcbMgr);
+    GFL_TCBExManagerFree(printer->tcbManager);
     MI_CpuFill8(printer, 0, sizeof(MarineTubeBoardPrinter));
 }
 
 void MarineTubeBoardPrinter_Print(MarineTubeBoardPrinter *printer, MarineTubeBoardMessageWindow *win, u32 messageId,
                                   HeapID heapId) {
-    GFL_MessageDataLoadStringBuffer(win->msgData, messageId, win->stringBuf);
+    GFL_MessageDataLoadStringBuffer(win->messageData, messageId, win->stringBuf);
     if (printer->stream != NULL) {
         PrintStream_Delete(printer->stream);
     }
     GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
     BmpWindow_FlushChar(win->window);
     printer->stream = PrintStream_Create(win->window, 0, 0, win->stringBuf, win->font, TextSpeed_GetCurrentWait(),
-                                         printer->tcbMgr, 2, heapId, win->color);
+                                         printer->tcbManager, 2, heapId, win->color);
     BmpWindow_FlushMap(win->window);
     GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(win->window));
     AppPrintSystemCommon_Init(&printer->printCommon, APP_PRINT_SYSTEM_COMMON_KEYS | APP_PRINT_SYSTEM_COMMON_TOUCH);
@@ -83,7 +83,7 @@ void MarineTubeBoardPrinter_Print(MarineTubeBoardPrinter *printer, MarineTubeBoa
 }
 
 BOOL MarineTubeBoardPrinter_Update(MarineTubeBoardPrinter *printer, MarineTubeBoardMessageWindow *win) {
-    GFL_TCBExManagerUpdate(printer->tcbMgr);
+    GFL_TCBExManagerUpdate(printer->tcbManager);
     if (printer->stream != NULL && win->window != NULL) {
         KeyCursor_Update(printer->keyCursor, printer->stream, win->window);
         if (AppPrintSystemCommon_Update(&printer->printCommon, printer->stream) == TRUE) {

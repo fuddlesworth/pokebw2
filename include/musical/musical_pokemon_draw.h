@@ -62,23 +62,23 @@ void MusicalPokemonDraw_UpdateSystem(MusPokeDrawSys *sys);
 void MusicalPokemonDraw_DrawSystem(MusPokeDrawSys *sys);
 // Adds a Pokémon, and its back as well when withBack is set
 MusicalPokemonDraw *MusicalPokemonDraw_AddPokemon(MusPokeDrawSys *sys, MusicalPoke *musicalPokemon, BOOL withBack);
-void MusicalPokemonDraw_DelPokemon(MusPokeDrawSys *sys, MusicalPokemonDraw *poke);
-void MusicalPokemonDraw_SetPosition(MusicalPokemonDraw *poke, VecFx32 *pos);
-void MusicalPokemonDraw_SetScale(MusicalPokemonDraw *poke, VecFx32 *scale);
-void MusicalPokemonDraw_SetRotation(MusicalPokemonDraw *poke, u16 rotation);
-void MusicalPokemonDraw_SetVisible(MusicalPokemonDraw *poke, BOOL visible);
-BOOL MusicalPokemonDraw_IsVisible(MusicalPokemonDraw *poke);
-void MusicalPokemonDraw_StartAnim(MusicalPokemonDraw *poke);
-void MusicalPokemonDraw_StopAnim(MusicalPokemonDraw *poke);
-void MusicalPokemonDraw_ChangeAnim(MusicalPokemonDraw *poke, u16 anime);
+void MusicalPokemonDraw_DelPokemon(MusPokeDrawSys *sys, MusicalPokemonDraw *pokemon);
+void MusicalPokemonDraw_SetPosition(MusicalPokemonDraw *pokemon, VecFx32 *pos);
+void MusicalPokemonDraw_SetScale(MusicalPokemonDraw *pokemon, VecFx32 *scale);
+void MusicalPokemonDraw_SetRotation(MusicalPokemonDraw *pokemon, u16 rotation);
+void MusicalPokemonDraw_SetVisible(MusicalPokemonDraw *pokemon, BOOL visible);
+BOOL MusicalPokemonDraw_IsVisible(MusicalPokemonDraw *pokemon);
+void MusicalPokemonDraw_StartAnim(MusicalPokemonDraw *pokemon);
+void MusicalPokemonDraw_StopAnim(MusicalPokemonDraw *pokemon);
+void MusicalPokemonDraw_ChangeAnim(MusicalPokemonDraw *pokemon, u16 anim);
 // Turns the Pokémon around, to its back or its front
-void MusicalPokemonDraw_TurnAround(MusicalPokemonDraw *poke);
-void MusicalPokemonDraw_SetFront(MusicalPokemonDraw *poke, BOOL front);
-void MusicalPokemonDraw_SetFlip(MusicalPokemonDraw *poke, BOOL flip);
+void MusicalPokemonDraw_TurnAround(MusicalPokemonDraw *pokemon);
+void MusicalPokemonDraw_SetFront(MusicalPokemonDraw *pokemon, BOOL front);
+void MusicalPokemonDraw_SetFlip(MusicalPokemonDraw *pokemon, BOOL flip);
 void MusicalPokemonDraw_SetTexBase(MusPokeDrawSys *sys, u32 base);
 void MusicalPokemonDraw_SetPlttBase(MusPokeDrawSys *sys, u32 base);
-MusicalPokemonDrawEquipPosition *MusicalPokemonDraw_GetEquipPosition(MusicalPokemonDraw *poke, int pos);
-VecFx32 *MusicalPokemonDraw_GetMarkPosition4(MusicalPokemonDraw *poke);
-VecFx32 *MusicalPokemonDraw_GetMarkPosition5(MusicalPokemonDraw *poke);
+MusicalPokemonDrawEquipPosition *MusicalPokemonDraw_GetEquipPosition(MusicalPokemonDraw *pokemon, int pos);
+VecFx32 *MusicalPokemonDraw_GetMarkPosition4(MusicalPokemonDraw *pokemon);
+VecFx32 *MusicalPokemonDraw_GetMarkPosition5(MusicalPokemonDraw *pokemon);
 
 #endif // POKEBW2_MUSICAL_MUSICAL_POKEMON_DRAW_H

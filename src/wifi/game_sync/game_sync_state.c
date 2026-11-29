@@ -156,7 +156,7 @@ struct GameSyncWork {
     void *cgearSkin;
     void *auxBuffer;
     int boxTray;
-    int boxPos;
+    int boxPosition;
     GameSyncStateFunction state;
     u8 padding54[0xc];
     int timer;
@@ -409,27 +409,27 @@ static void GameSync_StateErrorWait(GameSyncWork *work) {
 }
 
 static void GameSync_StateError(GameSyncWork *work) {
-    int msgId = work->error + 29;
+    int messageId = work->error + 29;
 
     if (work->http != NULL) {
         NHttpRap_EndRequest(work->http);
     }
     if (work->error == GAME_SYNC_ERROR_DOWNLOAD) {
-        msgId = GameSyncMenu_Text_ErrorOccurredServerPlease_5;
+        messageId = GameSyncMenu_Text_ErrorOccurredServerPlease_5;
     } else if (work->error == GAME_SYNC_ERROR_SERVICE_UNAVAILABLE) {
-        msgId = GameSyncMenu_Text_ServerExperiencingHighTraffic;
+        messageId = GameSyncMenu_Text_ServerExperiencingHighTraffic;
     } else if (work->error == GAME_SYNC_ERROR_BAD_GATEWAY) {
-        msgId = GameSyncMenu_Text_ServerUndergoingMaintenanceCan;
+        messageId = GameSyncMenu_Text_ServerUndergoingMaintenanceCan;
     } else if (work->error == GAME_SYNC_ERROR_HTTP) {
-        msgId = GameSyncMenu_Text_CommunicationErrorOccurredPlease_4;
+        messageId = GameSyncMenu_Text_CommunicationErrorOccurredPlease_4;
     } else if (work->error == 10) {
-        msgId = GameSyncMenu_Text_CommunicationErrorOccurredPlease_4;
+        messageId = GameSyncMenu_Text_CommunicationErrorOccurredPlease_4;
     } else if (work->error <= 0 || work->error >= 11) {
-        msgId = GameSyncMenu_Text_CommunicationErrorOccurredPlease_4;
+        messageId = GameSyncMenu_Text_CommunicationErrorOccurredPlease_4;
     }
     GameSyncMessage_ClearMessage(work->msg);
     GameSyncDisplay_DeleteActor(work->disp, 13);
-    GameSyncMessage_LoadString(work->msg, msgId);
+    GameSyncMessage_LoadString(work->msg, messageId);
     GameSyncMessage_PrintInfoAt(work->msg, 1, 16);
     GameSync_ChangeState(work, GameSync_StateErrorWait, 457);
 }
@@ -517,7 +517,7 @@ static void GameSync_ReceivePokemon(GameSyncWork *work) {
         GFL_HeapFree(work->pkm);
         work->pkm = NULL;
     }
-    if (BoxSaveAccessor_GetNextFreeBoxSlot(work->boxes, &work->boxTray, &work->boxPos)) {
+    if (BoxSaveAccessor_GetNextFreeBoxSlot(work->boxes, &work->boxTray, &work->boxPosition)) {
         PartyPkm *pkm = GFL_HeapAllocate(work->heapId, PokemonParty_GetPkmRawSize(), TRUE, "gsync_state.c", 597);
         u32 size = PokemonParty_GetPkmRawSize();
 
@@ -1189,7 +1189,7 @@ static void GameSync_StateWakeAnswer(GameSyncWork *work) {
     work->seTimer++;
     if (AppTaskMenu_IsFlashFinished(work->yesNumber)) {
         if (AppTaskMenu_GetCursorPosition(work->yesNumber) == 0) {
-            if (!BoxSaveAccessor_GetNextFreeBoxSlot(work->boxes, &work->boxTray, &work->boxPos)) {
+            if (!BoxSaveAccessor_GetNextFreeBoxSlot(work->boxes, &work->boxTray, &work->boxPosition)) {
                 GameSync_ChangeState(work, GameSync_StateNoRoom, 1599);
             } else {
                 GameSync_ChangeState(work, GameSync_StateWake, 1602);
@@ -1681,13 +1681,13 @@ static void GameSync_StateSend(GameSyncWork *work) {
         GFL_HeapFree(work->pkm);
         work->pkm = NULL;
     }
-    boxPkm = BoxSaveAccessor_GetPkm(work->boxes, work->boxTray, work->boxPos);
+    boxPkm = BoxSaveAccessor_GetPkm(work->boxes, work->boxTray, work->boxPosition);
     if (boxPkm != NULL) {
         PartyPkm *pkm = boxPkmRegenToPartyPkm(boxPkm, work->heapId);
 
         DreamWorldSave_SetPkm(dreamWorld, pkm);
         work->pkm = pkm;
-        BoxSaveAccessor_ClearPkm(work->boxes, work->boxTray, work->boxPos);
+        BoxSaveAccessor_ClearPkm(work->boxes, work->boxTray, work->boxPosition);
         DreamWorldSave_SetPokemonAsleep(dreamWorld, TRUE);
         work->pkmTaken = TRUE;
     }
@@ -1718,7 +1718,7 @@ static void GameSync_RestoreDreamWorld(GameSyncWork *work) {
     if (work->pkmTaken) {
         PartyPkm *pkm = DreamWorldSave_GetPkm(dreamWorld);
 
-        BoxSaveAccessor_SetPkm(work->boxes, work->boxTray, work->boxPos, PokemonParty_ToBoxPkm(pkm));
+        BoxSaveAccessor_SetPkm(work->boxes, work->boxTray, work->boxPosition, PokemonParty_ToBoxPkm(pkm));
         PokemonParty_ClearPkm(pkm);
         DreamWorldSave_SetPokemonAsleep(dreamWorld, FALSE);
         work->pkmTaken = FALSE;
@@ -1790,7 +1790,7 @@ static BOOL GameSync_ProcInit(GameProc *proc, u32 *state, void *param, void *dat
         profileID = PlayerInfo_GetProfileId(GetGameDataPlayerInfo(pParent->gameData));
         work->boxes = GameData_GetBoxSaveAccessor(pParent->gameData);
         work->boxTray = pParent->boxTray;
-        work->boxPos = pParent->boxPosition;
+        work->boxPosition = pParent->boxPosition;
         work->idShownSaved = DreamWorldSave_GetIDShown(getDreamWorldStuffAddress(work->save));
         work->idShown = work->idShownSaved;
         getDreamWorldStuffAddress(work->save);

@@ -31,7 +31,7 @@ enum {
 // The models and animations of one kind of phenomenon. A kind can have variants, such as one per season, whose files
 // follow the first at variantStep apart
 typedef struct {
-    u8 anmCount;
+    u8 animCount;
     u8 variantCount : 3;
     u8 variantStep : 3;
     u8 bySeason : 1;
@@ -178,11 +178,11 @@ static void EncounterEffectObj_Create(EncounterEffectObj *obj, FieldEffectEncoun
     int i;
 
     obj->mdl = GFL_G3DMdlCreate(effect->mdlResource[variant], 0, effect->mdlResource[variant]);
-    for (i = 0; i < effect->spec.anmCount; i++) {
-        obj->anms[i] = GFL_G3DAnimCreate(obj->mdl, effect->animResource[variant * effect->spec.anmCount + i], 0);
+    for (i = 0; i < effect->spec.animCount; i++) {
+        obj->anms[i] = GFL_G3DAnimCreate(obj->mdl, effect->animResource[variant * effect->spec.animCount + i], 0);
     }
-    obj->actor = GFL_G3DActorCreate(obj->mdl, obj->anms, effect->spec.anmCount);
-    for (i = 0; i < effect->spec.anmCount; i++) {
+    obj->actor = GFL_G3DActorCreate(obj->mdl, obj->anms, effect->spec.animCount);
+    for (i = 0; i < effect->spec.animCount; i++) {
         GFL_G3DActorBindAnim(obj->actor, i);
     }
 }
@@ -190,7 +190,7 @@ static void EncounterEffectObj_Create(EncounterEffectObj *obj, FieldEffectEncoun
 static void EncounterEffectObj_Free(EncounterEffectObj *obj, FieldEffectEncounter *effect) {
     int i;
 
-    for (i = 0; i < effect->spec.anmCount; i++) {
+    for (i = 0; i < effect->spec.animCount; i++) {
         GFL_G3DAnimFree(obj->anms[i]);
     }
     GFL_G3DActorFree(obj->actor);
@@ -231,8 +231,8 @@ static void EncounterTask_LoadModels(FieldEffectEncounter *effect, EncounterEffe
         fileOffset = offset + i * spec->variantStep;
         effect->mdlResource[i] = GFL_G3DSystemReadArcToolResource(arc, spec->mdlId + fileOffset);
         GFL_G3DResourceUploadTexData(effect->mdlResource[i]);
-        for (j = 0; j < spec->anmCount; j++) {
-            effect->animResource[i * spec->anmCount + j] =
+        for (j = 0; j < spec->animCount; j++) {
+            effect->animResource[i * spec->animCount + j] =
                 GFL_G3DSystemReadArcToolResource(arc, fileOffset + spec->animIds[j]);
         }
         EncounterEffectObj_Create(&effect->objs[i], effect, i);
@@ -245,7 +245,7 @@ static void EncounterEffect_FreeResources(FieldEffectEncounter *effect) {
     for (i = 0; i < effect->spec.variantCount; i++) {
         EncounterEffectObj_Free(&effect->objs[i], effect);
     }
-    for (i = 0; i < effect->spec.anmCount * effect->spec.variantCount; i++) {
+    for (i = 0; i < effect->spec.animCount * effect->spec.variantCount; i++) {
         GFL_G3DResourceFree(effect->animResource[i]);
     }
     for (i = 0; i < effect->spec.variantCount; i++) {
@@ -327,7 +327,7 @@ static void EncounterTask_Update(FieldEffectTask *task, void *work) {
 
     if (Field_CheckMapLoadFinished(FieldEffects_GetField(effect->effects)) && !encounterTask->paused) {
         EncounterTask_PlaySound(encounterTask, effect);
-        for (i = 0; i < effect->spec.anmCount; i++) {
+        for (i = 0; i < effect->spec.animCount; i++) {
             GFL_G3DActorStepAnimFrameLoop(effect->objs[encounterTask->params.variant].actor, i, FX32_ONE);
         }
     }

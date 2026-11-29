@@ -61,10 +61,11 @@ static BOOL LocalXtransceiverCheren_Ability(LocalTvtPerson *person, const LocalT
 static BOOL LocalXtransceiverCheren_Bye(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
 static u16 LocalXtransceiverCheren_GetTypesMessage(u16 type1, u16 type2);
 
-void LocalXtransceiverCheren_Setup(LocalTvtPersonFuncs *funcs, MsgData *msgData, GameData *gameData, HeapID heapId) {
+void LocalXtransceiverCheren_Setup(LocalTvtPersonFuncs *funcs, MsgData *messageData, GameData *gameData,
+                                   HeapID heapId) {
     MI_CpuFill8(funcs, 0, sizeof(LocalTvtPersonFuncs));
     funcs->work = LocalXtransceiverCheren_Create(gameData, heapId);
-    funcs->msgData = msgData;
+    funcs->messageData = messageData;
     funcs->free = LocalXtransceiverCheren_Free;
     funcs->greet = LocalXtransceiverCheren_Greet;
     funcs->topics[0] = LocalXtransceiverCheren_Chat;
@@ -101,19 +102,19 @@ static void LocalXtransceiverCheren_Free(LocalTvtPerson *person, const LocalTvtP
 
 static BOOL LocalXtransceiverCheren_Greet(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
     LocalTvtChelen *cheren = work;
-    MsgData *msgData = NULL;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->chara, 0);
+    MsgData *messageData = NULL;
+    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (cheren->step) {
     case LOCAL_XTRANSCEIVER_CHEREN_TALK_START:
-        msgData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
         LocalXtransceiverFace_Talk(
-            face, msgData,
+            face, messageData,
             LocalXtransceiverCallData_GetGreetingMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_CHEREN));
         cheren->step++;
         break;
     case LOCAL_XTRANSCEIVER_CHEREN_TALK_WAIT:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             cheren->step++;
         }
         break;
@@ -126,18 +127,19 @@ static BOOL LocalXtransceiverCheren_Greet(LocalTvtPerson *person, const LocalTvt
 
 static BOOL LocalXtransceiverCheren_Chat(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
     LocalTvtChelen *cheren = work;
-    MsgData *msgData = NULL;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->chara, 0);
+    MsgData *messageData = NULL;
+    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (cheren->step) {
     case LOCAL_XTRANSCEIVER_CHEREN_TALK_START:
-        msgData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
         LocalXtransceiverFace_Talk(
-            face, msgData, LocalXtransceiverCallData_GetChatMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_CHEREN));
+            face, messageData,
+            LocalXtransceiverCallData_GetChatMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_CHEREN));
         cheren->step++;
         break;
     case LOCAL_XTRANSCEIVER_CHEREN_TALK_WAIT:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             cheren->step++;
         }
         break;
@@ -150,7 +152,7 @@ static BOOL LocalXtransceiverCheren_Chat(LocalTvtPerson *person, const LocalTvtP
 
 static BOOL LocalXtransceiverCheren_Types(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
     LocalTvtChelen *cheren = work;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->chara, 0);
+    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (cheren->step) {
     case LOCAL_XTRANSCEIVER_CHEREN_EXPLAIN_PROMPT:
@@ -158,7 +160,7 @@ static BOOL LocalXtransceiverCheren_Types(LocalTvtPerson *person, const LocalTvt
         cheren->step++;
         break;
     case LOCAL_XTRANSCEIVER_CHEREN_EXPLAIN_WAIT_PROMPT:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             cheren->timer = 0;
             cheren->step++;
         }
@@ -213,7 +215,7 @@ static BOOL LocalXtransceiverCheren_Types(LocalTvtPerson *person, const LocalTvt
         break;
     }
     case LOCAL_XTRANSCEIVER_CHEREN_EXPLAIN_WAIT_EXPLANATION:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             cheren->step = LOCAL_XTRANSCEIVER_CHEREN_EXPLAIN_PROMPT;
         }
         break;
@@ -224,7 +226,7 @@ static BOOL LocalXtransceiverCheren_Types(LocalTvtPerson *person, const LocalTvt
 static BOOL LocalXtransceiverCheren_Ability(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
     LocalTvtChelen *cheren = work;
     u16 messageId = 0;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->chara, 0);
+    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (cheren->step) {
     case LOCAL_XTRANSCEIVER_CHEREN_EXPLAIN_PROMPT:
@@ -232,7 +234,7 @@ static BOOL LocalXtransceiverCheren_Ability(LocalTvtPerson *person, const LocalT
         cheren->step++;
         break;
     case LOCAL_XTRANSCEIVER_CHEREN_EXPLAIN_WAIT_PROMPT:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             cheren->timer = 0;
             cheren->step++;
         }
@@ -285,7 +287,7 @@ static BOOL LocalXtransceiverCheren_Ability(LocalTvtPerson *person, const LocalT
         break;
     }
     case LOCAL_XTRANSCEIVER_CHEREN_EXPLAIN_WAIT_EXPLANATION:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             cheren->step = LOCAL_XTRANSCEIVER_CHEREN_EXPLAIN_PROMPT;
         }
         break;
@@ -295,19 +297,20 @@ static BOOL LocalXtransceiverCheren_Ability(LocalTvtPerson *person, const LocalT
 
 static BOOL LocalXtransceiverCheren_Bye(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
     LocalTvtChelen *cheren = work;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->chara, 0);
+    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (cheren->step) {
     case LOCAL_XTRANSCEIVER_CHEREN_TALK_START: {
-        MsgData *msgData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        MsgData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
 
         LocalXtransceiverFace_Talk(
-            face, msgData, LocalXtransceiverCallData_GetByeMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_CHEREN));
+            face, messageData,
+            LocalXtransceiverCallData_GetByeMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_CHEREN));
         cheren->step++;
         break;
     }
     case LOCAL_XTRANSCEIVER_CHEREN_TALK_WAIT:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             cheren->step++;
         }
         break;

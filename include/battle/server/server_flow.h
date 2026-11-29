@@ -103,7 +103,7 @@ u8 BattleServerFlow_MonIDToPosition(BtlServerFlow *serverFlow, u8 monId);
 BOOL BattleServerFlow_GetPendingAction(BtlServerFlow *flow, u8 monId, BattleAction *action);
 BOOL BattleServerFlow_IsLastToActor(BtlServerFlow *flow, u8 monId);
 u16 BattleServerFlow_GetLastUsedMove(BtlServerFlow *flow);
-BtlMoveRec *BattleServerFlow_GetMoveRecord(BtlServerFlow *flow);
+BattleMoveRecord *BattleServerFlow_GetMoveRecord(BtlServerFlow *flow);
 BattleFaintRecord *BattleServerFlow_GetFaintRecord(BtlServerFlow *flow);
 BOOL BattleServerFlow_IsMonInBattle(BtlServerFlow *flow, u8 monId);
 u32 BattleServerFlow_GetBattleType(BtlServerFlow *flow);

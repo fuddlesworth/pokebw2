@@ -400,7 +400,7 @@ BrList *BattleRecorderList_Init(const BattleRecorderListParam *cp_param, HeapID 
             }
             setup.sequence = i;
             p_work->cellActorWork[i] =
-                CellActor_Create(cp_param->unit, obj.chr, obj.plt, obj.cell, &setup, display, heapId);
+                CellActor_Create(cp_param->unit, obj.character, obj.plt, obj.cell, &setup, display, heapId);
             CellActor_SetAutoAnim(p_work->cellActorWork[i], TRUE);
             CellActor_SetObjMode(p_work->cellActorWork[i], TRUE);
         }
@@ -419,7 +419,7 @@ BrList *BattleRecorderList_Init(const BattleRecorderListParam *cp_param, HeapID 
         GFL_ASSERT(ret);
         for (i = 2; i < 4; i++) {
             setup.x = i == 2 ? 24 : 232;
-            p_work->cellActorWork[i] = CellActor_Create(p_work->param.unit, obj.chr, obj.plt, obj.cell, &setup,
+            p_work->cellActorWork[i] = CellActor_Create(p_work->param.unit, obj.character, obj.plt, obj.cell, &setup,
                                                         CELL_ACTOR_SURFACE_SUB, heapId);
             CellActor_SetObjMode(p_work->cellActorWork[i], TRUE);
         }
@@ -574,10 +574,10 @@ static s32 BattleRecorderList_GetSlide(BrList *p_work) {
             p_work->is_hold = TRUE;
             p_work->hold_y = y;
         } else {
-            s32 dist = y - p_work->hold_y;
+            s32 distance = y - p_work->hold_y;
 
-            if (MATH_ABS(dist) > 8) {
-                if (dist < 0) {
+            if (MATH_ABS(distance) > 8) {
+                if (distance < 0) {
                     ret = -1;
                 } else {
                     ret = 1;
@@ -717,7 +717,7 @@ BrProfile *BattleRecorderProfile_Init(GdsProfile *cp_profile, BrRes *res, CellAc
     Font *font;
     int i;
     MsgData *msg;
-    WordSet *wordset;
+    WordSet *wordSet;
 
     p_work = GFL_HeapAllocate(heapId, sizeof(BrProfile), FALSE, "br_util.c", 1345);
     MI_CpuFill8(p_work, 0, sizeof(BrProfile));
@@ -727,7 +727,7 @@ BrProfile *BattleRecorderProfile_Init(GdsProfile *cp_profile, BrRes *res, CellAc
     EasyChatDraw_SetObjMode(p_work->easyChat, 0, TRUE);
     BattleRecorderResource_LoadBG(p_work->res, BATTLE_RECORDER_RESOURCE_BG_PROFILE, heapId);
     msg = BattleRecorderResource_GetMessageData(res);
-    wordset = BattleRecorderResource_GetWordSet(res);
+    wordSet = BattleRecorderResource_GetWordSet(res);
 
     for (i = 0; i < BATTLE_RECORDER_PROFILE_MSGWIN_MAX; i++) {
         const BattleRecorderProfileMessageWindowData *cp_data = &sc_profile_msgwin[i];
@@ -747,8 +747,8 @@ BrProfile *BattleRecorderProfile_Init(GdsProfile *cp_profile, BrRes *res, CellAc
             str = GFL_StringBufCreate(128, heapId);
             name = GdsProfile_CreateNameStringBuf(cp_profile, heapId);
             src = GFL_MessageDataLoadStringBufferNew(msg, cp_data->messageID);
-            GFL_WordSetSetStringBuffer(wordset, 0, name, GdsProfile_GetSex(cp_profile), TRUE, 2);
-            GFL_WordSetFormatStringBuffer(wordset, str, src);
+            GFL_WordSetSetStringBuffer(wordSet, 0, name, GdsProfile_GetSex(cp_profile), TRUE, 2);
+            GFL_WordSetFormatStringBuffer(wordSet, str, src);
             GFL_StringBufFree(name);
             GFL_StringBufFree(src);
             break;
@@ -758,8 +758,8 @@ BrProfile *BattleRecorderProfile_Init(GdsProfile *cp_profile, BrRes *res, CellAc
 
             str = GFL_StringBufCreate(128, heapId);
             src = GFL_MessageDataLoadStringBufferNew(msg, cp_data->messageID);
-            loadMonthToStringBuffer(wordset, 0, month);
-            GFL_WordSetFormatStringBuffer(wordset, str, src);
+            loadMonthToStringBuffer(wordSet, 0, month);
+            GFL_WordSetFormatStringBuffer(wordSet, str, src);
             GFL_StringBufFree(src);
             break;
         }
@@ -768,8 +768,8 @@ BrProfile *BattleRecorderProfile_Init(GdsProfile *cp_profile, BrRes *res, CellAc
 
             str = GFL_StringBufCreate(128, heapId);
             src = GFL_MessageDataLoadStringBufferNew(msg, cp_data->messageID);
-            loadCountryToStringBuffer(wordset, 0, country);
-            GFL_WordSetFormatStringBuffer(wordset, str, src);
+            loadCountryToStringBuffer(wordSet, 0, country);
+            GFL_WordSetFormatStringBuffer(wordSet, str, src);
             GFL_StringBufFree(src);
             BattleRecorderMessageWindow_SetPosition(p_work->msgwin[i], 8, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
             break;
@@ -780,8 +780,8 @@ BrProfile *BattleRecorderProfile_Init(GdsProfile *cp_profile, BrRes *res, CellAc
 
             str = GFL_StringBufCreate(128, heapId);
             src = GFL_MessageDataLoadStringBufferNew(msg, cp_data->messageID);
-            loadCountryAreaToStringBuffer(wordset, 0, country, area);
-            GFL_WordSetFormatStringBuffer(wordset, str, src);
+            loadCountryAreaToStringBuffer(wordSet, 0, country, area);
+            GFL_WordSetFormatStringBuffer(wordSet, str, src);
             GFL_StringBufFree(src);
             BattleRecorderMessageWindow_SetPosition(p_work->msgwin[i], 8, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
             break;
@@ -848,16 +848,16 @@ BrProfile *BattleRecorderProfile_Init(GdsProfile *cp_profile, BrRes *res, CellAc
 
     switch (type) {
     case BATTLE_RECORDER_PROFILE_TYPE_TRAINER: {
-        u32 cel, chr, plt, anm;
+        u32 cel, character, plt, anm;
         ArcTool *handle;
 
         if (GdsProfile_GetSex(cp_profile) == GENDER_MALE) {
-            chr = 20;
+            character = 20;
             plt = 4;
             cel = 18;
             anm = 19;
         } else {
-            chr = 23;
+            character = 23;
             plt = 6;
             cel = 21;
             anm = 22;
@@ -865,7 +865,7 @@ BrProfile *BattleRecorderProfile_Init(GdsProfile *cp_profile, BrRes *res, CellAc
         handle = GFL_ArcSystemCreateFileHandle(ARCID_WIFI_2DCHAR, HEAPID_TAIL(heapId));
         p_work->trainerPlt = CellActorSystem_LoadPlttRange(handle, plt, CELL_ACTOR_VRAM_MAIN, 0x1a0, 0, 1, heapId);
         p_work->trainerCel = CellActorSystem_LoadCellAnims(handle, cel, anm, heapId);
-        p_work->trainerCharacter = CellActorSystem_LoadChars(handle, chr, FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
+        p_work->trainerCharacter = CellActorSystem_LoadChars(handle, character, FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
         GFL_ArcToolFree(handle);
         break;
     }
@@ -990,7 +990,8 @@ BrBallEffect *BattleRecorderBallEffect_Init(CellActorUnit *unit, BrRes *res, u32
         ret = BattleRecorderResource_GetObjData(p_work->res, display + BATTLE_RECORDER_RESOURCE_OBJ_BALL_M, &obj);
         GFL_ASSERT(ret);
         for (i = 0; i < BATTLE_RECORDER_BALL_NUMBER; i++) {
-            p_work->cellActorWork[i] = CellActor_Create(unit, obj.chr, obj.plt, obj.cell, &setup, display, heapId);
+            p_work->cellActorWork[i] =
+                CellActor_Create(unit, obj.character, obj.plt, obj.cell, &setup, display, heapId);
             CellActor_SetVisible(p_work->cellActorWork[i], FALSE);
             CellActor_SetObjMode(p_work->cellActorWork[i], TRUE);
         }
@@ -1534,23 +1535,23 @@ static void BattleRecorderBallFollow_Init(BattleRecorderBallFollow *p_work, cons
 
 // Moves toward the target at the speed, and onto it once it is closer than a step. TRUE once it is on it
 static BOOL BattleRecorderBallFollow_Main(BattleRecorderBallFollow *p_work, BattleRecorderPoint *p_now) {
-    VecFx32 dist;
+    VecFx32 distance;
     fx32 len;
 
-    dist.x = FX32_CONST(p_work->target->x) - p_work->x;
-    dist.y = FX32_CONST(p_work->target->y) - p_work->y;
-    dist.z = 0;
-    len = VEC_Mag(&dist);
+    distance.x = FX32_CONST(p_work->target->x) - p_work->x;
+    distance.y = FX32_CONST(p_work->target->y) - p_work->y;
+    distance.z = 0;
+    len = VEC_Mag(&distance);
     if (len != 0) {
-        fx32 dx = FX_Div(FX_Mul(dist.x, p_work->speed), len);
-        fx32 dy = FX_Div(FX_Mul(dist.y, p_work->speed), len);
+        fx32 dx = FX_Div(FX_Mul(distance.x, p_work->speed), len);
+        fx32 dy = FX_Div(FX_Mul(distance.y, p_work->speed), len);
 
-        if (MATH_ABS(dist.x) > MATH_ABS(dx)) {
+        if (MATH_ABS(distance.x) > MATH_ABS(dx)) {
             p_work->x += dx;
         } else {
             p_work->x = FX32_CONST(p_work->target->x);
         }
-        if (MATH_ABS(dist.y) > MATH_ABS(dy)) {
+        if (MATH_ABS(distance.y) > MATH_ABS(dy)) {
             p_work->y += dy;
         } else {
             p_work->y = FX32_CONST(p_work->target->y);

@@ -59,7 +59,7 @@ static void ActorSave_SaveActor(FieldActor *actor, FieldActorSaveEntry *entry) {
     entry->moveCode = actor->moveCode;
     entry->evType = actor->evType;
     entry->spawnFlag = actor->spawnFlag;
-    entry->scrId = actor->scrId;
+    entry->scriptId = actor->scriptId;
     entry->defaultDirection = actor->defaultDirection;
     entry->faceDirection = actor->faceDirection;
     entry->motionDirection = actor->motionDirection;
@@ -105,7 +105,7 @@ static void ActorSave_LoadActor(FieldActor *actor, const FieldActorSaveEntry *en
     actor->moveCode = entry->moveCode;
     actor->evType = entry->evType;
     actor->spawnFlag = entry->spawnFlag;
-    actor->scrId = entry->scrId;
+    actor->scriptId = entry->scriptId;
     actor->defaultDirection = entry->defaultDirection;
     actor->faceDirection = entry->faceDirection;
     actor->motionDirection = entry->motionDirection;

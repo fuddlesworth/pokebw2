@@ -46,7 +46,7 @@ BOOL MusicalComm_AreAllInfoReceived(MusCommWork *comm);
 BOOL MusicalComm_AreAllPokesReceived(MusCommWork *comm);
 void MusicalComm_BeginDataTiming(MusCommWork *comm, u32 programPoints, u32 programNpcs);
 void MusicalComm_BeginProgramTiming(MusCommWork *comm);
-void MusicalComm_BeginSendPokemon(MusCommWork *comm, MusicalPoke *poke);
+void MusicalComm_BeginSendPokemon(MusCommWork *comm, MusicalPoke *pokemon);
 u32 MusicalComm_GetProgramPoints(MusCommWork *comm);
 u32 MusicalComm_GetProgramNpcs(MusCommWork *comm);
 u8 MusicalComm_GetPlayerEquip(MusCommWork *comm, u8 index, u8 equip);

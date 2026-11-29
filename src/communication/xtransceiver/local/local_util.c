@@ -416,7 +416,7 @@ LocalTvtMenu *LocalXtransceiverMenu_Create(const LocalTvtMenuSetup *setup, HeapI
         menu->windows[i] = BmpWindow_CreateDynamic(BG_SUB_WINDOW, 5, i * 5 + 3, 21, 2, PALETTE_NORMAL, TRUE);
         LocalXtransceiverMessage_SetColor(menu->setup.message, MENU_COLOR);
         LocalXtransceiverMessage_SetPosition(menu->setup.message, 0, 0, LOCAL_XTRANSCEIVER_ALIGN_CENTER);
-        LocalXtransceiverMessage_PrintMessage(menu->setup.message, menu->windows[i], menu->setup.msgData,
+        LocalXtransceiverMessage_PrintMessage(menu->setup.message, menu->windows[i], menu->setup.messageData,
                                               (u16)menu->setup.items[i]);
         BmpWindow_Transfer(menu->windows[i]);
         BmpWindow_DrawFrame(menu->windows[i], TRUE, 1, PALETTE_NORMAL);

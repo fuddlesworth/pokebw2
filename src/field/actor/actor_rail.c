@@ -131,7 +131,7 @@ static const DirectionListEntry DIRECTION_LISTS[] = {
 static const u8 TURN_DIRS[5][4] = { { 0, 0, 0, 0 }, { 0, 1, 2, 3 }, { 2, 3, 1, 0 }, { 1, 0, 3, 2 }, { 3, 2, 0, 1 } };
 
 // The angle of each direction
-static const u16 DIR_ANGLES[4] = { 0, 0x8000, 0x4000, 0xc000 };
+static const u16 RAIL_DIRECTION_ANGLES[4] = { 0, 0x8000, 0x4000, 0xc000 };
 
 // Whether the actor lacks a flag, such as 0x2000, SetRailActorFlag's flag of the actors on the rails
 static inline BOOL IsActorFlagClear(FieldActor *actor, u32 flag) {
@@ -179,9 +179,9 @@ void RailActor_UpdateRailWork(FieldActor *actor) {
 
 void RailActor_SetMoveRequest(FieldActor *actor, u16 dir, u32 speed) {
     ActorRailWork *rail = RAIL_WORK(actor);
-    u32 railDir = RailActor_ConvertDirection(dir);
+    u32 railDirection = RailActor_ConvertDirection(dir);
 
-    RailUnit_RequestMove(rail->unit, RailActor_GetSpeedIndex(speed), railDir);
+    RailUnit_RequestMove(rail->unit, RailActor_GetSpeedIndex(speed), railDirection);
 }
 
 static u32 RailActor_CheckCollision(FieldActor *actor, const RailPosition *from, const RailPosition *to, u32 *tile) {
@@ -369,7 +369,7 @@ void RailActor_GetDrawOffsetByDirection(FieldActor *actor, u32 dir, VecFx16 *des
     VecFx32 vec;
 
     RailUnit_GetStepVector(unit, dest);
-    angle = DIR_ANGLES[TURN_DIRS[RailUnit_GetLineDirection(unit)][dir]];
+    angle = RAIL_DIRECTION_ANGLES[TURN_DIRS[RailUnit_GetLineDirection(unit)][dir]];
     cos = FX_CosIdx(angle);
     dest->y = FX_MUL(cos, dest->y);
     VEC_Set(&vec, dest->x, dest->y, dest->z);

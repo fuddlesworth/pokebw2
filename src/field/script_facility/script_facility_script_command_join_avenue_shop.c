@@ -175,7 +175,7 @@ struct ResortShopWork {
     BmpWin *windows[7];
     ListMenuOption *options;
     BmpMenu *confirmDialog;
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     StrBuf *priceFormat;
     StrBuf *message;
@@ -202,7 +202,7 @@ struct ResortShopWork {
     JoinAvenueShop *flags;
     JoinAvenueOccupants *occupants;
     JoinAvenuePersonData **datas;
-    ResortPerson *person;
+    JoinAvenueFieldPerson *person;
     JoinAvenueInfo *info;
     u16 *vars[5];
     u16 cameraMode;
@@ -415,12 +415,12 @@ static void JoinAvenueShop_CreateList(ResortShopWork *work, BmpMenuListCursorCal
 static void JoinAvenueShop_PrintPrice(BmpMenuList *list, s32 value, u8 y);
 static void JoinAvenueShop_FreeList(ResortShopWork *work);
 static BOOL JoinAvenueShop_PrintStreamCallback(u32 event);
-static void JoinAvenueShop_PrintItemMessage(ResortShopWork *work, u32 msgId, u16 item, u16 count);
-static void JoinAvenueShop_PrintMessage(ResortShopWork *work, u32 msgId);
-static void JoinAvenueShop_PrintMessageNoWait(ResortShopWork *work, u32 msgId);
+static void JoinAvenueShop_PrintItemMessage(ResortShopWork *work, u32 messageId, u16 item, u16 count);
+static void JoinAvenueShop_PrintMessage(ResortShopWork *work, u32 messageId);
+static void JoinAvenueShop_PrintMessageNoWait(ResortShopWork *work, u32 messageId);
 static void JoinAvenueShop_DrawMessageFrame(BmpWin *window);
-static void JoinAvenueShop_PrintMessageInFrame(ResortShopWork *work, u32 msgId);
-static void JoinAvenueShop_PrintEntryMessage(ResortShopWork *work, u32 msgId, JoinAvenueShopEntry *entry);
+static void JoinAvenueShop_PrintMessageInFrame(ResortShopWork *work, u32 messageId);
+static void JoinAvenueShop_PrintEntryMessage(ResortShopWork *work, u32 messageId, JoinAvenueShopEntry *entry);
 static void JoinAvenueShop_ClearListScreen(u32 which);
 static JoinAvenuePeople *JoinAvenueShop_GetPeople(Field *field);
 static JoinAvenueNPC *JoinAvenueShop_GetNPC(Field *field);
@@ -617,7 +617,7 @@ static BOOL JoinAvenueShop_Run(VM *vm, void *env) {
     return FALSE;
 }
 
-static void ResortShop_Init(GameSystem *gsys, ResortShopWork *work, u8 mode, u8 subMode) {
+static void JoinAvenueShopCommand_Init(GameSystem *gsys, ResortShopWork *work, u8 mode, u8 subMode) {
     GetGameDataPlayerInfo(GSYS_GetGameData(gsys));
     JoinAvenueShop_InitMessages(work, mode);
     JoinAvenueShop_LoadPriceStrings(work);
@@ -626,8 +626,8 @@ static void ResortShop_Init(GameSystem *gsys, ResortShopWork *work, u8 mode, u8 
 }
 
 static void JoinAvenueShop_LoadPriceStrings(ResortShopWork *work) {
-    work->priceFormat = GFL_MessageDataLoadStringBufferNew(work->msgData, ScrcmdResortShop_Text_Empty);
-    work->boughtLabel = GFL_MessageDataLoadStringBufferNew(work->msgData, ScrcmdResortShop_Text_Empty_2);
+    work->priceFormat = GFL_MessageDataLoadStringBufferNew(work->messageData, ScrcmdResortShop_Text_Empty);
+    work->boughtLabel = GFL_MessageDataLoadStringBufferNew(work->messageData, ScrcmdResortShop_Text_Empty_2);
 }
 
 static u32 JoinAvenueShop_GetCash(ResortShopWork *work) {
@@ -778,7 +778,7 @@ static void JoinAvenueShop_Pay(ResortShopWork *work, u32 price) {
 static void JoinAvenueShop_Create(ResortShop *shop) {
     ResortShopWork *work = &shop->work;
 
-    ResortShop_Init(shop->gsys, work, shop->mode, shop->subMode);
+    JoinAvenueShopCommand_Init(shop->gsys, work, shop->mode, shop->subMode);
     JoinAvenueShop_LoadBG(work, shop->mode);
     if (shop->mode == JOIN_AVENUE_SHOP_MODE_BUY) {
         JoinAvenueShop_PrintMoneyLabel(work);
@@ -1143,7 +1143,7 @@ static void JoinAvenueShop_MakeItemEntries(ResortShopWork *work, u8 mode, u8 sub
         n++;
     }
     work->entryCount = n;
-    ListMenuCore_AppendMessageOption(&work->options[n], work->msgData, 12, BMPMENULIST_CANCEL, work->heapId);
+    ListMenuCore_AppendMessageOption(&work->options[n], work->messageData, 12, BMPMENULIST_CANCEL, work->heapId);
     GFL_MessageDataFree(itemDescriptions);
     GFL_MessageDataFree(scriptMessageData);
     GFL_MessageDataFree(itemNames);
@@ -1185,8 +1185,8 @@ static void JoinAvenueShop_MakeRecordEntries(ResortShopWork *work, u8 mode, u8 s
         year = JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_YEAR, NULL);
         month = JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_MONTH, NULL);
         day = JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_DAY, NULL);
-        labelFormat = GFL_MessageDataLoadStringBufferNew(work->msgData, ScrcmdResortShop_Text_Empty_10);
-        descriptionFormat = GFL_MessageDataLoadStringBufferNew(work->msgData, n + 37);
+        labelFormat = GFL_MessageDataLoadStringBufferNew(work->messageData, ScrcmdResortShop_Text_Empty_10);
+        descriptionFormat = GFL_MessageDataLoadStringBufferNew(work->messageData, n + 37);
         gender = JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_GENDER, NULL);
         JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_NAME, name);
         nameBuf = GFL_StringBufCreate(8, work->heapId);
@@ -1210,7 +1210,7 @@ static void JoinAvenueShop_MakeRecordEntries(ResortShopWork *work, u8 mode, u8 s
         n++;
     }
     work->entryCount = count;
-    ListMenuCore_AppendMessageOption(&work->options[n], work->msgData, 12, BMPMENULIST_CANCEL, work->heapId);
+    ListMenuCore_AppendMessageOption(&work->options[n], work->messageData, 12, BMPMENULIST_CANCEL, work->heapId);
 }
 
 // The avenue's people, from the last
@@ -1242,7 +1242,7 @@ static void JoinAvenueShop_MakePersonEntries(ResortShopWork *work, u8 mode, u8 s
         n++;
     }
     work->entryCount = count;
-    ListMenuCore_AppendMessageOption(&work->options[n], work->msgData, 12, BMPMENULIST_CANCEL, work->heapId);
+    ListMenuCore_AppendMessageOption(&work->options[n], work->messageData, 12, BMPMENULIST_CANCEL, work->heapId);
 }
 
 // Swaps the moved record with the one it was put on, and remakes the list
@@ -1259,8 +1259,8 @@ static void JoinAvenueShop_SwapRecordEntries(ResortShopWork *work, u8 mode, u8 s
     work->options = ListMenuCore_CreateOptionList(work->entryCount + 1, work->heapId);
     for (i = 0; i < work->entryCount; i++) {
         void *record = work->entries[i].person;
-        StrBuf *labelFormat = GFL_MessageDataLoadStringBufferNew(work->msgData, ScrcmdResortShop_Text_Empty_10);
-        StrBuf *descriptionFormat = GFL_MessageDataLoadStringBufferNew(work->msgData, i + 37);
+        StrBuf *labelFormat = GFL_MessageDataLoadStringBufferNew(work->messageData, ScrcmdResortShop_Text_Empty_10);
+        StrBuf *descriptionFormat = GFL_MessageDataLoadStringBufferNew(work->messageData, i + 37);
         u8 gender = JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_GENDER, NULL);
         u16 year = JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_YEAR, NULL);
         u16 month = JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_MONTH, NULL);
@@ -1284,7 +1284,7 @@ static void JoinAvenueShop_SwapRecordEntries(ResortShopWork *work, u8 mode, u8 s
         GFL_StringBufFree(labelFormat);
         ListMenuCore_AppendStringBufOption(&work->options[i], work->entries[i].label, i, work->heapId);
     }
-    ListMenuCore_AppendMessageOption(&work->options[i], work->msgData, 12, BMPMENULIST_CANCEL, work->heapId);
+    ListMenuCore_AppendMessageOption(&work->options[i], work->messageData, 12, BMPMENULIST_CANCEL, work->heapId);
 }
 
 // The same for the people
@@ -1303,7 +1303,7 @@ static void JoinAvenueShop_SwapPersonEntries(ResortShopWork *work, u8 mode, u8 s
                                        &work->entries[i]);
         ListMenuCore_AppendStringBufOption(&work->options[i], work->entries[i].label, i, work->heapId);
     }
-    ListMenuCore_AppendMessageOption(&work->options[i], work->msgData, 12, BMPMENULIST_CANCEL, work->heapId);
+    ListMenuCore_AppendMessageOption(&work->options[i], work->messageData, 12, BMPMENULIST_CANCEL, work->heapId);
 }
 
 static void JoinAvenueShop_FreeEntries(ResortShopWork *work) {
@@ -1327,7 +1327,7 @@ static void JoinAvenueShop_FreeEntries(ResortShopWork *work) {
 }
 
 static u8 JoinAvenueShop_InitMessages(ResortShopWork *work, u8 mode) {
-    work->msgData =
+    work->messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_SCRCMD_RESORT_SHOP, work->heapId);
     work->wordSet = GFL_WordSetSystemCreate(8, 64, work->heapId);
     work->message = GFL_StringBufCreate(200, work->heapId);
@@ -1345,7 +1345,7 @@ static void JoinAvenueShop_FreeMessages(ResortShopWork *work) {
     GFL_StringBufFree(work->message);
     GFL_StringBufFree(work->boughtLabel);
     GFL_StringBufFree(work->priceFormat);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
 }
 
 static void JoinAvenueShop_LoadBG(ResortShopWork *work, u32 mode) {
@@ -1501,7 +1501,7 @@ static void JoinAvenueShop_CreateWindows(ResortShopWork *work) {
 }
 
 static void JoinAvenueShop_PrintMoneyLabel(ResortShopWork *work) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData, ScrcmdResortShop_Text_Money);
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, ScrcmdResortShop_Text_Money);
 
     GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(work->windows[JOIN_AVENUE_SHOP_WINDOW_MONEY_LABEL]), 0, 0,
                                    stringBuffer, work->font, PRINT_COLOR(15, 2, 15));
@@ -1521,7 +1521,7 @@ static void JoinAvenueShop_FreeWindows(ResortShopWork *work) {
 
 // The player's money
 static void JoinAvenueShop_PrintMoney(ResortShopWork *work) {
-    StrBuf *format = GFL_MessageDataLoadStringBufferNew(work->msgData, ScrcmdResortShop_Text_Empty_6);
+    StrBuf *format = GFL_MessageDataLoadStringBufferNew(work->messageData, ScrcmdResortShop_Text_Empty_6);
     StrBuf *stringBuffer = GFL_StringBufCreate(10, work->heapId);
     GFLBitmap *bitmap;
 
@@ -1537,7 +1537,7 @@ static void JoinAvenueShop_PrintMoney(ResortShopWork *work) {
 
 // How many of the item the bag holds
 static void JoinAvenueShop_PrintBagCount(ResortShopWork *work, u16 item) {
-    StrBuf *format = GFL_MessageDataLoadStringBufferNew(work->msgData, ScrcmdResortShop_Text_Bag);
+    StrBuf *format = GFL_MessageDataLoadStringBufferNew(work->messageData, ScrcmdResortShop_Text_Bag);
     StrBuf *stringBuffer = GFL_StringBufCreate(20, work->heapId);
     GFLBitmap *bitmap;
 
@@ -1587,7 +1587,7 @@ static void JoinAvenueShop_CreateList(ResortShopWork *work, BmpMenuListCursorCal
     header.work = work;
     header.fontSizeX = 12;
     header.fontSizeY = 16;
-    header.msgData = NULL;
+    header.messageData = NULL;
     header.printWindow = &work->printWindow;
     header.queue = work->printQueue;
     header.font = work->font;
@@ -1641,22 +1641,22 @@ static BOOL JoinAvenueShop_PrintStreamCallback(u32 event) {
 }
 
 // Puts an item's name and pocket in the word set, and prints a message
-static void JoinAvenueShop_PrintItemMessage(ResortShopWork *work, u32 msgId, u16 item, u16 count) {
+static void JoinAvenueShop_PrintItemMessage(ResortShopWork *work, u32 messageId, u16 item, u16 count) {
     u32 pocket = BagSave_GetActualItemPocket(work->bag, item);
 
     loadItemText(work->wordSet, 0, item, count != 1, FALSE);
     loadBagPocketNameToStringBuffer(work->wordSet, 1, pocket);
-    JoinAvenueShop_PrintMessage(work, msgId);
+    JoinAvenueShop_PrintMessage(work, messageId);
 }
 
 // Prints a message in a new frame, waiting for a button at its end
-static void JoinAvenueShop_PrintMessage(ResortShopWork *work, u32 msgId) {
+static void JoinAvenueShop_PrintMessage(ResortShopWork *work, u32 messageId) {
     StrBuf *stringBuffer;
     BmpWin *window;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE]), 15);
     BmpWindow_DrawFrame(work->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE], WINFRAME_TRANSFER_NOW, 228, 9);
-    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->message, stringBuffer);
     GFL_StringBufFree(stringBuffer);
     work->printStream = PrintStream_CreateWithCallback(
@@ -1671,12 +1671,12 @@ static void JoinAvenueShop_PrintMessage(ResortShopWork *work, u32 msgId) {
 }
 
 // The same without waiting for a button
-static void JoinAvenueShop_PrintMessageNoWait(ResortShopWork *work, u32 msgId) {
+static void JoinAvenueShop_PrintMessageNoWait(ResortShopWork *work, u32 messageId) {
     StrBuf *stringBuffer;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE]), 15);
     BmpWindow_DrawFrame(work->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE], WINFRAME_TRANSFER_NOW, 228, 9);
-    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->message, stringBuffer);
     GFL_StringBufFree(stringBuffer);
     work->printStream = PrintStream_CreateWithCallback(
@@ -1691,8 +1691,8 @@ static void JoinAvenueShop_DrawMessageFrame(BmpWin *window) {
 }
 
 // JoinAvenueShop_PrintMessage in the frame that is there already
-static void JoinAvenueShop_PrintMessageInFrame(ResortShopWork *work, u32 msgId) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
+static void JoinAvenueShop_PrintMessageInFrame(ResortShopWork *work, u32 messageId) {
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     GFL_WordSetFormatStringBuffer(work->wordSet, work->message, stringBuffer);
     GFL_StringBufFree(stringBuffer);
@@ -1708,7 +1708,7 @@ static void JoinAvenueShop_PrintMessageInFrame(ResortShopWork *work, u32 msgId) 
 }
 
 // A message about an entry, with its name, count and price in the word set
-static void JoinAvenueShop_PrintEntryMessage(ResortShopWork *work, u32 msgId, JoinAvenueShopEntry *entry) {
+static void JoinAvenueShop_PrintEntryMessage(ResortShopWork *work, u32 messageId, JoinAvenueShopEntry *entry) {
     JoinAvenueShop_DrawMessageFrame(work->windows[JOIN_AVENUE_SHOP_WINDOW_MESSAGE]);
     if (entry->kind == JOIN_AVENUE_SHOP_GOODS_ITEM && work->mode == JOIN_AVENUE_SHOP_MODE_BUY) {
         loadItemNameToStringBuffer(work->wordSet, 0, entry->item);
@@ -1717,7 +1717,7 @@ static void JoinAvenueShop_PrintEntryMessage(ResortShopWork *work, u32 msgId, Jo
     }
     WordSetNumber(work->wordSet, 1, entry->count, 2, NUMBER_PAD_NONE, 1);
     WordSetNumber(work->wordSet, 2, entry->price, 7, NUMBER_PAD_NONE, 1);
-    JoinAvenueShop_PrintMessageInFrame(work, msgId);
+    JoinAvenueShop_PrintMessageInFrame(work, messageId);
 }
 
 static void JoinAvenueShop_ClearListScreen(u32 which) {
@@ -1803,14 +1803,14 @@ static StrBuf *JoinAvenueShop_MakePersonDescription(ResortShopWork *work, JoinAv
     void *flags = JoinAvenuePerson_GetShop(person);
     StrBuf *stringBuffer = GFL_StringBufCreate(128, work->heapId);
     u16 shop = JoinAvenueShopData_GetShopParam(JoinAvenueShopData_GetPersonShop(work->shops, person), 0);
-    MsgData *msgData =
+    MsgData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(work->heapId));
-    StrBuf *format = GFL_MessageDataLoadStringBufferNew(work->msgData, shop + 42);
+    StrBuf *format = GFL_MessageDataLoadStringBufferNew(work->messageData, shop + 42);
     u16 year = joinAveTextHandler(person, JOIN_AVE_PARAM_YEAR, NULL);
     u16 month = joinAveTextHandler(person, JOIN_AVE_PARAM_MONTH, NULL);
     u16 day = joinAveTextHandler(person, JOIN_AVE_PARAM_DAY, NULL);
     u32 level = JoinAvenueShop_GetField(flags, 1);
-    StrBuf *shopName = GFL_MessageDataLoadStringBufferNew(msgData, shop + 280);
+    StrBuf *shopName = GFL_MessageDataLoadStringBufferNew(messageData, shop + 280);
 
     GFL_WordSetSetStringBuffer(work->wordSet, 1, shopName, 2, 1, 2);
     WordSetNumber(work->wordSet, 2, level + 1, 2, NUMBER_PAD_NONE, 1);
@@ -1821,7 +1821,7 @@ static StrBuf *JoinAvenueShop_MakePersonDescription(ResortShopWork *work, JoinAv
     GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, format);
     GFL_StringBufFree(shopName);
     GFL_StringBufFree(format);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     return stringBuffer;
 }
 
@@ -1833,7 +1833,7 @@ static void JoinAvenueShop_MakePersonEntry(ResortShopWork *work, JoinAvenuePerso
     StrBuf *label = GFL_StringBufCreate(64, work->heapId);
     StrBuf *name = JoinAvenueSystem_FormatShopText(work->shops, data, flag, work->heapId);
     StrBuf *description = JoinAvenueShop_MakePersonDescription(work, person);
-    StrBuf *format = GFL_MessageDataLoadStringBufferNew(work->msgData, ScrcmdResortShop_Text_Empty_11);
+    StrBuf *format = GFL_MessageDataLoadStringBufferNew(work->messageData, ScrcmdResortShop_Text_Empty_11);
     u8 gender = joinAveTextHandler(person, JOIN_AVE_PARAM_GENDER, NULL);
 
     WordSetNumber(work->wordSet, 1, index + 1, 1, NUMBER_PAD_NONE, 1);

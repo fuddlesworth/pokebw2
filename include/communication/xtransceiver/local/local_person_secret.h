@@ -6,7 +6,7 @@
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
-void LocalXtransceiverSecret_Setup(LocalTvtPersonFuncs *funcs, MsgData *msgData, GameData *gameData,
+void LocalXtransceiverSecret_Setup(LocalTvtPersonFuncs *funcs, MsgData *messageData, GameData *gameData,
                                    LocalTvtCallData *callData, BOOL unk, HeapID heapId);
 // The face of the person, which depends on the player's gender
 u16 LocalXtransceiverSecret_GetFacePerson(LocalTvtCallData *data);

@@ -26,7 +26,7 @@ typedef struct {
     WifiBattleMatchMessageBox *messageBox;
     Font *font;
     // The Entree Forest's messages
-    MsgData *msgData;
+    MsgData *messageData;
     PrintQueue *printQueue;
     WifiBattleMatchResource *seq;
     WifiBattleMatchGraphic *net;

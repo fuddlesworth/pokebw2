@@ -42,7 +42,7 @@
 
 // The statue models' animations: 4 plays while the statues move, 5 holds the pose of the state
 enum {
-    ANM_MOVE = 4,
+    ANIM_MOVE = 4,
     ANIM_STATE,
 };
 
@@ -453,7 +453,7 @@ static void GymOpelucid_InitObjects(OpelucidGymWork *work) {
 static void GymOpelucid_StartMoveAnimations(OpelucidGymWork *work) {
     OpelucidGymObject *obj = &work->objects[0];
 
-    FieldExpObj_SetAnim(obj->expObj, 0, obj->actor, ANM_MOVE, TRUE);
+    FieldExpObj_SetAnim(obj->expObj, 0, obj->actor, ANIM_MOVE, TRUE);
     FieldExpObj_SetAnim(obj->expObj, 0, obj->actor, ANIM_STATE, FALSE);
 }
 
@@ -464,7 +464,7 @@ static void GymOpelucid_ShowState(OpelucidGymWork *work) {
     OpelucidGymColumn column;
     int stage;
 
-    FieldExpObj_SetAnim(obj->expObj, 0, obj->actor, ANM_MOVE, FALSE);
+    FieldExpObj_SetAnim(obj->expObj, 0, obj->actor, ANIM_MOVE, FALSE);
     FieldExpObj_SetAnim(obj->expObj, 0, obj->actor, ANIM_STATE, TRUE);
     tier = work->state->tier;
     column = work->state->column;
@@ -1012,7 +1012,7 @@ static GameEventReturnCode GymOpelucid_ButtonEventCallback(GameEvent *event, u32
 
         ev->frame = 0;
         GFL_SoundSEPlay(SEQ_SE_SW_DRGGYM_07);
-        FieldExpObj_SetAnim(obj->expObj, 0, obj->actor, ANM_MOVE, FALSE);
+        FieldExpObj_SetAnim(obj->expObj, 0, obj->actor, ANIM_MOVE, FALSE);
         FieldExpObj_SetAnim(obj->expObj, 0, obj->actor, ANIM_STATE, TRUE);
         frame = FX32_CONST(9);
         if (ev->button != 0) {

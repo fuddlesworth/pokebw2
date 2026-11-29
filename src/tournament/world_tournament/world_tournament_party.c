@@ -350,17 +350,17 @@ static void WorldTournamentParty_MakeParty(WbtSystem *sys, PokeParty *party, u32
 void WorldTournamentParty_MakeRentalParty(WbtSystem *sys, u32 rentalMode, PlayerInfo *playerInfo, u16 placeName) {
     HeapID heapId;
     StrBuf *name;
-    MsgData *msgData;
+    MsgData *messageData;
     PartyPkm *pkm;
     int i;
 
     WorldTournamentParty_MakeParty(sys, sys->initialParty, 41122, 20, 6, NULL);
     heapId = HEAPID_TAIL(sys->heapId);
     name = GFL_StringBufCreate(14, heapId);
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_PARTY, heapId);
-    if (msgData != NULL) {
-        GFL_MessageDataLoadStringBuffer(msgData, WorldTournamentParty_Text_Empty, name);
-        GFL_MessageDataFree(msgData);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_PARTY, heapId);
+    if (messageData != NULL) {
+        GFL_MessageDataLoadStringBuffer(messageData, WorldTournamentParty_Text_Empty, name);
+        GFL_MessageDataFree(messageData);
     }
     for (i = 0; i < 6; i++) {
         pkm = PokemonParty_GetPkm(sys->initialParty, i);

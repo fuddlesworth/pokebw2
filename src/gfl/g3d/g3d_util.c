@@ -341,10 +341,10 @@ static void GFL_G3DManagerFreeSceneActors(G3DManager *manager, u16 scene) {
     for (i = 0; i < count; i++) {
         G3DActor *actor = manager->actors[firstActor + i];
         G3DModel *model = GFL_G3DActorGetMdl(actor);
-        int anmCount = GFL_G3DActorGetAnimCount(actor);
+        int animCount = GFL_G3DActorGetAnimCount(actor);
         int j;
 
-        for (j = 0; j < anmCount; j++) {
+        for (j = 0; j < animCount; j++) {
             GFL_G3DAnimFree(GFL_G3DActorGetAnim(actor, j));
         }
         // BUG: each test is for every flag but its own, so an actor with its own copy of only a model resource frees

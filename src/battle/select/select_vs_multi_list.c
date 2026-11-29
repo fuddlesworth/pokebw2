@@ -64,7 +64,7 @@ enum {
 typedef struct {
     CellActorSetup setup;
     u32 charIndex;
-    u32 palIndex;
+    u32 paletteIndex;
     u32 cellIndex;
 } VsMultiListActor;
 
@@ -74,14 +74,14 @@ typedef struct {
     BGWinFrame *frames;
     Font *font;
     Font *smallFont;
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     PrintQueue *printQueue;
     PrintWindow printWindows[POKEMON_COUNT];
     CellActorUnit *cellUnit;
     CellActor *actors[ACTOR_COUNT];
     u32 charResource[CHAR_RESOURCE_COUNT];
-    u32 palRes[PLTT_RESOURCE_COUNT];
+    u32 paletteResource[PLTT_RESOURCE_COUNT];
     u32 cellResource[CELL_RESOURCE_COUNT];
     PartyPkm *pkm[POKEMON_COUNT];
     int slideStep;
@@ -397,7 +397,7 @@ static void VsMultiList_LoadBG(VsMultiListWork *work) {
 }
 
 static void VsMultiList_InitText(VsMultiListWork *work) {
-    work->msgData =
+    work->messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_PARTY_LIST, HEAPID_VS_MULTI_LIST);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_VS_MULTI_LIST);
     work->smallFont = GFL_FontCreate(ARCID_FONT, 3, 0, FALSE, HEAPID_VS_MULTI_LIST);
@@ -406,7 +406,7 @@ static void VsMultiList_InitText(VsMultiListWork *work) {
 }
 
 static void VsMultiList_FreeText(VsMultiListWork *work) {
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_FontFree(work->font);
     GFL_FontFree(work->smallFont);
     GFL_WordSetSystemFree(work->wordSet);
@@ -496,7 +496,7 @@ static void VsMultiList_FlushText(VsMultiListWork *work) {
 static void VsMultiList_DrawName(VsMultiListWork *work, u32 index) {
     BmpWin *window = work->printWindows[index].window;
     StrBuf *name = GFL_StringBufCreate(12, BG_HEAP);
-    StrBuf *template = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_Empty);
+    StrBuf *template = GFL_MessageDataLoadStringBufferNew(work->messageData, BattlePartyList_Text_Empty);
 
     loadPokemonNicknameToStringBuffer(work->wordSet, 0, work->pkm[index]);
     GFL_WordSetFormatStringBuffer(work->wordSet, name, template);
@@ -508,14 +508,14 @@ static void VsMultiList_DrawName(VsMultiListWork *work, u32 index) {
         u32 sex = PokemonParty_GetSex(work->pkm[index]);
 
         if (sex == GENDER_MALE) {
-            StrBuf *symbol = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_Empty_16);
+            StrBuf *symbol = GFL_MessageDataLoadStringBufferNew(work->messageData, BattlePartyList_Text_Empty_16);
 
             PrintWindow_Print(&work->printWindows[index], work->printQueue,
                               BmpWindow_GetSizeX(window) * 8 - GFL_FontGetBlockWidth(symbol, work->font, 0), 7, symbol,
                               work->font, PRINT_COLOR(10, 11, 0));
             GFL_StringBufFree(symbol);
         } else if (sex == GENDER_FEMALE) {
-            StrBuf *symbol = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_Empty_17);
+            StrBuf *symbol = GFL_MessageDataLoadStringBufferNew(work->messageData, BattlePartyList_Text_Empty_17);
 
             PrintWindow_Print(&work->printWindows[index], work->printQueue,
                               BmpWindow_GetSizeX(window) * 8 - GFL_FontGetBlockWidth(symbol, work->font, 0), 7, symbol,
@@ -527,7 +527,7 @@ static void VsMultiList_DrawName(VsMultiListWork *work, u32 index) {
 
 static void VsMultiList_DrawLevel(VsMultiListWork *work, u32 index) {
     StrBuf *text = GFL_StringBufCreate(32, BG_HEAP);
-    StrBuf *template = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_L);
+    StrBuf *template = GFL_MessageDataLoadStringBufferNew(work->messageData, BattlePartyList_Text_L);
 
     WordSetNumber(work->wordSet, 0, PokemonParty_GetParam(work->pkm[index], PKM_PARAM_LEVEL, NULL), 3, 0, TRUE);
     GFL_WordSetFormatStringBuffer(work->wordSet, text, template);
@@ -540,7 +540,7 @@ static void VsMultiList_DrawLevel(VsMultiListWork *work, u32 index) {
 // Prints the Pokémon's HP, a slash and its maximum HP, around the middle of the window
 static void VsMultiList_DrawHP(VsMultiListWork *work, u32 index) {
     StrBuf *text = GFL_StringBufCreate(32, BG_HEAP);
-    StrBuf *slash = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_Empty_8);
+    StrBuf *slash = GFL_MessageDataLoadStringBufferNew(work->messageData, BattlePartyList_Text_Empty_8);
     u8 slashWidth = GFL_FontGetBlockWidth(slash, work->smallFont, 0);
     u8 x = 92 - slashWidth / 2;
     StrBuf *number;
@@ -548,13 +548,13 @@ static void VsMultiList_DrawHP(VsMultiListWork *work, u32 index) {
     PrintWindow_Print(&work->printWindows[index], work->printQueue, x, 32, slash, work->smallFont,
                       PRINT_COLOR(15, 14, 0));
     GFL_StringBufFree(slash);
-    number = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_Empty_9);
+    number = GFL_MessageDataLoadStringBufferNew(work->messageData, BattlePartyList_Text_Empty_9);
     WordSetNumber(work->wordSet, 0, PokemonParty_GetParam(work->pkm[index], PKM_PARAM_HP, NULL), 3, 0, TRUE);
     GFL_WordSetFormatStringBuffer(work->wordSet, text, number);
     PrintWindow_Print(&work->printWindows[index], work->printQueue, x - GFL_FontGetBlockWidth(text, work->smallFont, 0),
                       32, text, work->smallFont, PRINT_COLOR(15, 14, 0));
     GFL_StringBufFree(number);
-    number = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_Empty_9);
+    number = GFL_MessageDataLoadStringBufferNew(work->messageData, BattlePartyList_Text_Empty_9);
     WordSetNumber(work->wordSet, 0, PokemonParty_GetParam(work->pkm[index], PKM_PARAM_MAX_HP, NULL), 3, 0, TRUE);
     GFL_WordSetFormatStringBuffer(work->wordSet, text, number);
     PrintWindow_Print(&work->printWindows[index], work->printQueue, x + slashWidth, 32, text, work->smallFont,
@@ -607,22 +607,22 @@ static void VsMultiList_LoadObjResource(VsMultiListWork *work) {
         }
         charResource[i] = CellActorSystem_LoadChars(arc, icon, FALSE, CELL_ACTOR_VRAM_MAIN, HEAPID_VS_MULTI_LIST);
     }
-    work->palRes[0] =
+    work->paletteResource[0] =
         CellActorSystem_LoadPlttEx(arc, PokemonIcon_GetPaletteFile(), CELL_ACTOR_VRAM_MAIN, 0, HEAPID_VS_MULTI_LIST);
     work->cellResource[0] = CellActorSystem_LoadCellAnims(arc, PokemonIcon_GetCellFile_Sub(),
                                                           getOBJTileMapping_SubEng(), HEAPID_VS_MULTI_LIST);
     GFL_ArcToolFree(arc);
     uiArc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), BG_HEAP);
     work->charResource[7] = CellActorSystem_LoadChars(uiArc, 12, FALSE, CELL_ACTOR_VRAM_MAIN, HEAPID_VS_MULTI_LIST);
-    work->palRes[2] = CellActorSystem_LoadPltt(uiArc, 11, CELL_ACTOR_VRAM_MAIN, 96, HEAPID_VS_MULTI_LIST);
+    work->paletteResource[2] = CellActorSystem_LoadPltt(uiArc, 11, CELL_ACTOR_VRAM_MAIN, 96, HEAPID_VS_MULTI_LIST);
     work->cellResource[2] = CellActorSystem_LoadCellAnims(uiArc, 15, 18, HEAPID_VS_MULTI_LIST);
     work->charResource[6] = CellActorSystem_LoadChars(uiArc, 65, FALSE, CELL_ACTOR_VRAM_MAIN, HEAPID_VS_MULTI_LIST);
-    work->palRes[1] = CellActorSystem_LoadPltt(uiArc, 66, CELL_ACTOR_VRAM_MAIN, 128, HEAPID_VS_MULTI_LIST);
+    work->paletteResource[1] = CellActorSystem_LoadPltt(uiArc, 66, CELL_ACTOR_VRAM_MAIN, 128, HEAPID_VS_MULTI_LIST);
     work->cellResource[1] = CellActorSystem_LoadCellAnims(uiArc, 69, 72, HEAPID_VS_MULTI_LIST);
     work->charResource[8] = CellActorSystem_LoadChars(uiArc, AppMenuCommon_GetHpBarCharFile(2), FALSE,
                                                       CELL_ACTOR_VRAM_MAIN, HEAPID_VS_MULTI_LIST);
-    work->palRes[3] = CellActorSystem_LoadPltt(uiArc, AppMenuCommon_GetHpBarPaletteFile(), CELL_ACTOR_VRAM_MAIN, 160,
-                                               HEAPID_VS_MULTI_LIST);
+    work->paletteResource[3] = CellActorSystem_LoadPltt(uiArc, AppMenuCommon_GetHpBarPaletteFile(),
+                                                        CELL_ACTOR_VRAM_MAIN, 160, HEAPID_VS_MULTI_LIST);
     work->cellResource[3] = CellActorSystem_LoadCellAnims(uiArc, AppMenuCommon_GetHpBarCellFile(2),
                                                           AppMenuCommon_GetHpBarAnimFile(2), HEAPID_VS_MULTI_LIST);
     GFL_ArcToolFree(uiArc);
@@ -635,7 +635,7 @@ static void VsMultiList_FreeObjResource(VsMultiListWork *work) {
         CellActorSystem_FreeChars(work->charResource[i]);
     }
     for (i = 0; i < PLTT_RESOURCE_COUNT; i++) {
-        CellActorSystem_FreePltt(work->palRes[i]);
+        CellActorSystem_FreePltt(work->paletteResource[i]);
     }
     for (i = 0; i < CELL_RESOURCE_COUNT; i++) {
         CellActorSystem_FreeCellAnims(work->cellResource[i]);
@@ -649,9 +649,9 @@ static void VsMultiList_CreateActors(VsMultiListWork *work) {
     for (i = 0; i < ACTOR_COUNT; i++) {
         const VsMultiListActor *def = &sVsMultiListActors[i];
 
-        work->actors[i] =
-            CellActor_Create(work->cellUnit, work->charResource[def->charIndex], work->palRes[def->palIndex],
-                             work->cellResource[def->cellIndex], &def->setup, 0, HEAPID_VS_MULTI_LIST);
+        work->actors[i] = CellActor_Create(work->cellUnit, work->charResource[def->charIndex],
+                                           work->paletteResource[def->paletteIndex], work->cellResource[def->cellIndex],
+                                           &def->setup, 0, HEAPID_VS_MULTI_LIST);
     }
     for (i = 0; i < POKEMON_COUNT; i++) {
         if (work->pkm[i] == NULL) {

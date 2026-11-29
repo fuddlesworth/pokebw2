@@ -28,17 +28,17 @@
 static void StageButton_InitGraphic(StaActButton *sys);
 static void StageButton_LoadItemTexture(StaActButton *sys, u8 index, u16 itemId, u32 size);
 
-StaActButton *StageButton_InitSystem(HeapID heapId, StaActing *stage, MusicalPoke *poke) {
+StaActButton *StageButton_InitSystem(HeapID heapId, StaActing *stage, MusicalPoke *pokemon) {
     StaActButton *sys = GFL_HeapAllocate(heapId, sizeof(StaActButton), FALSE, "sta_act_button.c", 87);
 
     sys->heapId = heapId;
     sys->stage = stage;
-    sys->poke = poke;
+    sys->pokemon = pokemon;
     sys->active = FALSE;
     sys->pressed = FALSE;
     sys->selected = STAGE_BUTTON_NONE;
-    sys->itemIds[0] = poke->equips[STAGE_BUTTON_EQUIP_LEFT].itemId;
-    sys->itemIds[1] = sys->poke->equips[STAGE_BUTTON_EQUIP_RIGHT].itemId;
+    sys->itemIds[0] = pokemon->equips[STAGE_BUTTON_EQUIP_LEFT].itemId;
+    sys->itemIds[1] = sys->pokemon->equips[STAGE_BUTTON_EQUIP_RIGHT].itemId;
     sys->used[0] = FALSE;
     sys->used[1] = FALSE;
     StageButton_InitGraphic(sys);
@@ -121,7 +121,7 @@ void StageButton_UpdateSystem(StaActButton *sys) {
 
 static void StageButton_InitGraphic(StaActButton *sys) {
     u8 i;
-    MusItemData *itemData = StageActing_GetItemData(sys->stage);
+    MusicalItemTable *itemData = StageActing_GetItemData(sys->stage);
     ArcTool *arc;
     CellActorSetup setup;
     CellActorSetup effectSetup;

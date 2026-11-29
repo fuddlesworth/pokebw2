@@ -2552,7 +2552,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
 - A struct is copied by its type's alignment: one of `u8` fields bytewise, a union with a `u16` by `ldrh`/`strh`
   while its fields stay byte-accessed (game_beacon.c's `GameBeaconTime`).
 - One load of a global serving a store and a following address comes from taking the address into a local before the
-  store (`GameBeacon *beacon = &GameBeaconSys->mine.beacon;` in `GameBeaconSystem_SetGameData`).
+  store (`GameBeacon *beacon = &gGameBeaconSystem->mine.beacon;` in `GameBeaconSystem_SetGameData`).
 - `x == n` compiled as `sub; bne` is `x - n == 0`; `return (*p)++` and an increment followed by `return *p - 1`
   differ (`GameBeaconSystem_GetRecentEntry`, `GameBeaconSystem_GetNextNew`).
 - A `u16` parameter is spilled at entry before the other parameters are moved, a `u32` one after them. A caller's

@@ -466,7 +466,7 @@ static void BeaconView_InitSystems(BeaconViewWork *work) {
     work->font = MessageBGPrinter_GetFont(Field_GetMessageBGSystem(work->field));
     GFL_TextRndResetColorIndexLUT();
     work->wordSet = GFL_WordSetSystemCreate(8, 64, work->heapId);
-    work->msgData = GFL_MessageSystemLoadData(TRUE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_GAME_BEACON, work->heapId);
+    work->messageData = GFL_MessageSystemLoadData(TRUE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_GAME_BEACON, work->heapId);
     work->stringTemplate = GFL_StringBufCreate(217, work->heapId);
     work->stringExpand = GFL_StringBufCreate(217, work->heapId);
     work->stringMessage = GFL_StringBufCreate(217, work->heapId);
@@ -476,7 +476,7 @@ static void BeaconView_FreeSystems(BeaconViewWork *work) {
     GFL_StringBufFree(work->stringMessage);
     GFL_StringBufFree(work->stringExpand);
     GFL_StringBufFree(work->stringTemplate);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_WordSetSystemFree(work->wordSet);
     PrintQueue_Clear(work->printQueue);
     PrintQueue_Free(work->printQueue);

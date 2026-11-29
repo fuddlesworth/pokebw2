@@ -47,17 +47,17 @@ void BattleRecorderCodeInputDisplay_GetResources(BattleRecorderCodeInputWork *wo
     ret = BattleRecorderResource_GetObjData(work->param.res, BATTLE_RECORDER_RESOURCE_OBJ_CODE_INPUT_CODE, &data);
     GFL_ASSERT(ret);
     work->plttResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CODE] = data.plt;
-    work->charResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CODE] = data.chr;
+    work->charResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CODE] = data.character;
     work->cellAnimResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CODE] = data.cell;
     ret = BattleRecorderResource_GetObjData(work->param.res, BATTLE_RECORDER_RESOURCE_OBJ_CODE_INPUT_CURSOR, &data);
     GFL_ASSERT(ret);
     work->plttResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CURSOR] = data.plt;
-    work->charResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CURSOR] = data.chr;
+    work->charResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CURSOR] = data.character;
     work->cellAnimResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_CURSOR] = data.cell;
     ret = BattleRecorderResource_GetObjData(work->param.res, BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S, &data);
     GFL_ASSERT(ret);
     work->plttResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON] = data.plt;
-    work->charResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON] = data.chr;
+    work->charResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON] = data.character;
     work->cellAnimResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON] = data.cell;
 }
 
@@ -69,7 +69,7 @@ void BattleRecorderCodeInputDisplay_Free(BattleRecorderCodeInputWork *work) {
     }
     for (i = 0; i < BATTLE_RECORDER_CODE_INPUT_BAR_COUNT; i++) {
         CellActor_Delete(work->bar[i].actor);
-        CellActor_Delete(work->btn[i].actor);
+        CellActor_Delete(work->button[i].actor);
     }
     for (i = 0; i < BATTLE_RECORDER_CODE_INPUT_CURSOR_COUNT; i++) {
         CellActor_Delete(work->cur[i].actor);
@@ -178,27 +178,29 @@ void BattleRecorderCodeInputDisplay_AddButtonActors(BattleRecorderCodeInputWork 
     setup.sequence = 0;
     setup.priority = CODE_PRIORITY;
     setup.bgPriority = 0;
-    work->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_BACK].actor =
+    work->button[BATTLE_RECORDER_CODE_INPUT_BUTTON_BACK].actor =
         CellActor_Create(unit, work->charResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON],
                          work->plttResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON],
                          work->cellAnimResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON], &setup,
                          CELL_ACTOR_SURFACE_SUB, work->heapId);
-    CellActor_SetObjMode(work->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_BACK].actor, GX_OAM_MODE_XLU);
+    CellActor_SetObjMode(work->button[BATTLE_RECORDER_CODE_INPUT_BUTTON_BACK].actor, GX_OAM_MODE_XLU);
     setup.sequence = 1;
-    work->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_OK].actor =
+    work->button[BATTLE_RECORDER_CODE_INPUT_BUTTON_OK].actor =
         CellActor_Create(unit, work->charResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON],
                          work->plttResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON],
                          work->cellAnimResource[BATTLE_RECORDER_CODE_INPUT_RESOURCE_BUTTON], &setup,
                          CELL_ACTOR_SURFACE_SUB, work->heapId);
-    CellActor_SetObjMode(work->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_OK].actor, GX_OAM_MODE_XLU);
+    CellActor_SetObjMode(work->button[BATTLE_RECORDER_CODE_INPUT_BUTTON_OK].actor, GX_OAM_MODE_XLU);
     pos.x = work->rects[BATTLE_RECORDER_CODE_INPUT_RECT_BACK].left;
     pos.y = work->rects[BATTLE_RECORDER_CODE_INPUT_RECT_BACK].top + 16;
-    CellActor_SetSurfacePosition(work->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_BACK].actor, &pos, CELL_ACTOR_SURFACE_SUB);
-    CellActor_SetSequence(work->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_BACK].actor, 0);
+    CellActor_SetSurfacePosition(work->button[BATTLE_RECORDER_CODE_INPUT_BUTTON_BACK].actor, &pos,
+                                 CELL_ACTOR_SURFACE_SUB);
+    CellActor_SetSequence(work->button[BATTLE_RECORDER_CODE_INPUT_BUTTON_BACK].actor, 0);
     pos.x = work->rects[BATTLE_RECORDER_CODE_INPUT_RECT_OK].left;
     pos.y = work->rects[BATTLE_RECORDER_CODE_INPUT_RECT_OK].top + 16;
-    CellActor_SetSurfacePosition(work->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_OK].actor, &pos, CELL_ACTOR_SURFACE_SUB);
-    CellActor_SetSequence(work->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_OK].actor, 1);
+    CellActor_SetSurfacePosition(work->button[BATTLE_RECORDER_CODE_INPUT_BUTTON_OK].actor, &pos,
+                                 CELL_ACTOR_SURFACE_SUB);
+    CellActor_SetSequence(work->button[BATTLE_RECORDER_CODE_INPUT_BUTTON_OK].actor, 1);
 }
 
 void BattleRecorderCodeInputDisplay_SetCursorVisible(BattleRecorderCodeInputWork *work, int cursor, BOOL visible) {
@@ -388,8 +390,8 @@ void BattleRecorderCodeInputDisplay_AddButtonTexts(BattleRecorderCodeInputWork *
 static void BattleRecorderCodeInputDisplay_AddButtonText(BattleRecorderCodeInputWork *work, int button, int x, int y,
                                                          int unused) {
     BmpOamActorSetup setup;
-    MsgData *msgData = BattleRecorderResource_GetMessageData(work->param.res);
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(msgData, sBattleRecorderCodeInputButtonMessages[button]);
+    MsgData *messageData = BattleRecorderResource_GetMessageData(work->param.res);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageData, sBattleRecorderCodeInputButtonMessages[button]);
     GFLBitmap *bitmap = GFL_BitmapCreate(10, 2, 0x20, work->heapId);
     int left;
     int top;

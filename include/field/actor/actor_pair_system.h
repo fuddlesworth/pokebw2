@@ -21,7 +21,7 @@ struct FieldFollowWk {
     u16 objCode : 15;
     // Whether the follower stays after a map change
     u16 isPersistent : 1;
-    u16 scrId;
+    u16 scriptId;
     // The trainer who battles alongside the player
     u16 trainerId;
 };

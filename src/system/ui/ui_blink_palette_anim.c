@@ -31,7 +31,7 @@ struct BlinkPalAnm {
     u16 offset;
     u16 count;
     // The point of the fade's cycle, or the frames since the blinking started
-    u16 animeCount;
+    u16 animCount;
     u16 mode;
     u32 transferDest;
     HeapID heapId;
@@ -43,7 +43,7 @@ BlinkPalAnm *BlinkPaletteAnim_Create(u16 offset, u16 count, u16 palette, HeapID 
     anm->colors = GFL_HeapAllocate(heapId, count * sizeof(u16), FALSE, "blink_palanm.c", 63);
     anm->offset = offset;
     anm->count = count;
-    anm->animeCount = 0;
+    anm->animCount = 0;
     anm->mode = BLINK_PALANM_MODE_FADE;
     anm->heapId = heapId;
     if (palette == BLINK_PALANM_OBJ_MAIN) {
@@ -102,13 +102,13 @@ void BlinkPaletteAnim_Main(BlinkPalAnm *anm) {
 
     switch (anm->mode) {
     case BLINK_PALANM_MODE_FADE:
-        if (anm->animeCount + FADE_SPEED >= 0x10000) {
-            anm->animeCount = anm->animeCount + FADE_SPEED - 0x10000;
+        if (anm->animCount + FADE_SPEED >= 0x10000) {
+            anm->animCount = anm->animCount + FADE_SPEED - 0x10000;
         } else {
-            anm->animeCount += FADE_SPEED;
+            anm->animCount += FADE_SPEED;
         }
         // From the end colors to the start colors and back
-        ratio = (FX_CosIdx(anm->animeCount) + FX32_ONE) / 2;
+        ratio = (FX_CosIdx(anm->animCount) + FX32_ONE) / 2;
         for (i = 0; i < anm->count; i++) {
             u16 start = anm->startColors[i];
             u16 end = anm->endColors[i];
@@ -120,10 +120,10 @@ void BlinkPaletteAnim_Main(BlinkPalAnm *anm) {
         }
         break;
     case BLINK_PALANM_MODE_BLINK:
-        MI_CpuCopy8(blinkStart[anm->animeCount / BLINK_STEP_FRAMES] ? anm->startColors : anm->endColors, anm->colors,
+        MI_CpuCopy8(blinkStart[anm->animCount / BLINK_STEP_FRAMES] ? anm->startColors : anm->endColors, anm->colors,
                     anm->count * sizeof(u16));
-        if (anm->animeCount < BLINK_FRAMES) {
-            anm->animeCount++;
+        if (anm->animCount < BLINK_FRAMES) {
+            anm->animCount++;
         }
         break;
     }
@@ -132,22 +132,22 @@ void BlinkPaletteAnim_Main(BlinkPalAnm *anm) {
 }
 
 void BlinkPaletteAnim_InitAnim(BlinkPalAnm *anm) {
-    anm->animeCount = 0;
+    anm->animCount = 0;
     anm->mode = BLINK_PALANM_MODE_FADE;
 }
 
 void BlinkPaletteAnim_SetAnimCount(BlinkPalAnm *anm, u16 count) {
-    anm->animeCount = count;
+    anm->animCount = count;
     anm->mode = BLINK_PALANM_MODE_FADE;
 }
 
 void BlinkPaletteAnim_StartBlink(BlinkPalAnm *anm) {
-    anm->animeCount = 0;
+    anm->animCount = 0;
     anm->mode = BLINK_PALANM_MODE_BLINK;
 }
 
 BOOL BlinkPaletteAnim_IsBlinkEnd(BlinkPalAnm *anm) {
-    if (anm->mode >= BLINK_PALANM_MODE_BLINK && anm->animeCount == BLINK_FRAMES) {
+    if (anm->mode >= BLINK_PALANM_MODE_BLINK && anm->animCount == BLINK_FRAMES) {
         return TRUE;
     }
     return FALSE;

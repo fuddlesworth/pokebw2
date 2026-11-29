@@ -37,7 +37,7 @@ enum {
 
 typedef struct {
     MusShotPhoto *photo;
-    BrBtn *btn[BUTTON_MAX];
+    BrBtn *button[BUTTON_MAX];
     BrSeq *seq;
     BrMsgWin *text;
     // For the main and the sub screen
@@ -213,7 +213,7 @@ static void BattleRecorderMusicalSend_SequenceTouch(BrSeq *p_seqwk, u32 *p_seque
     u32 y;
 
     if (GFL_HIDGetTouchPressedPoint(&x, &y)) {
-        if (BattleRecorderButton_GetTrg(work->btn[BUTTON_RETURN], x, y)) {
+        if (BattleRecorderButton_GetTrg(work->button[BUTTON_RETURN], x, y)) {
             BattleRecorderPoint pos;
 
             pos.x = x;
@@ -223,7 +223,7 @@ static void BattleRecorderMusicalSend_SequenceTouch(BrSeq *p_seqwk, u32 *p_seque
             work->param->isSend = FALSE;
             BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderMusicalSend_SequenceReturn);
         }
-        if (BattleRecorderButton_GetTrg(work->btn[BUTTON_SEND], x, y)) {
+        if (BattleRecorderButton_GetTrg(work->button[BUTTON_SEND], x, y)) {
             BattleRecorderPoint pos;
 
             pos.x = x;
@@ -385,7 +385,7 @@ static void BattleRecorderMusicalSend_CreateButtons(BattleRecorderMusicalSendWor
     CellActorSetup setup;
     BattleRecorderResourceObjData obj;
 
-    if (work->btn[0] == NULL) {
+    if (work->button[0] == NULL) {
         BattleRecorderResource_LoadBG(param->res, BATTLE_RECORDER_RESOURCE_BG_MUSICAL_SEND, work->heapId);
         BattleRecorderResource_LoadOBJ(param->res, BATTLE_RECORDER_RESOURCE_OBJ_MUSICAL_SEND_BUTTON, work->heapId);
         font = BattleRecorderResource_GetFont(param->res);
@@ -407,8 +407,8 @@ static void BattleRecorderMusicalSend_CreateButtons(BattleRecorderMusicalSendWor
                 setup.x = 128;
                 setup.sequence = 4;
             }
-            work->btn[i] = BattleRecorderButton_InitEx(&setup, messageID, 96, CELL_ACTOR_SURFACE_SUB, unit,
-                                                       work->bmpoam, font, msg, &obj, work->heapId);
+            work->button[i] = BattleRecorderButton_InitEx(&setup, messageID, 96, CELL_ACTOR_SURFACE_SUB, unit,
+                                                          work->bmpoam, font, msg, &obj, work->heapId);
         }
     }
 }
@@ -417,12 +417,12 @@ static void BattleRecorderMusicalSend_DeleteButtons(BattleRecorderMusicalSendWor
                                                     BattleRecorderMusicalSendProcParam *param) {
     int i;
 
-    if (work->btn[0] != NULL) {
+    if (work->button[0] != NULL) {
         BattleRecorderResource_UnloadOBJ(param->res, BATTLE_RECORDER_RESOURCE_OBJ_MUSICAL_SEND_BUTTON);
         BattleRecorderResource_UnloadBG(param->res, BATTLE_RECORDER_RESOURCE_BG_MUSICAL_SEND);
         for (i = 0; i < BUTTON_MAX; i++) {
-            BattleRecorderButton_Exit(work->btn[i]);
-            work->btn[i] = NULL;
+            BattleRecorderButton_Exit(work->button[i]);
+            work->button[i] = NULL;
         }
     }
 }

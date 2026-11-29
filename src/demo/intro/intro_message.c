@@ -37,7 +37,7 @@ struct IntroMessage {
     HeapID heapId;
     PrintQueue *printQueue;
     WordSet *wordSet;
-    MsgData *msgData;
+    MsgData *messageData;
     Font *font;
     PrintStream *printStream;
     TCBExManager *tcbManager;
@@ -101,18 +101,18 @@ void IntroMessage_Free(IntroMessage *msg) {
     }
     GFL_TCBExManagerFree(msg->tcbManager);
     PrintQueue_Free(msg->printQueue);
-    if (msg->msgData != NULL) {
-        GFL_MessageDataFree(msg->msgData);
+    if (msg->messageData != NULL) {
+        GFL_MessageDataFree(msg->messageData);
     }
     GFL_WordSetSystemFree(msg->wordSet);
     GFL_HeapFree(msg);
 }
 
 void IntroMessage_LoadMessages(IntroMessage *msg, BOOL preload, u16 fileId) {
-    if (msg->msgData != NULL) {
-        GFL_MessageDataFree(msg->msgData);
+    if (msg->messageData != NULL) {
+        GFL_MessageDataFree(msg->messageData);
     }
-    msg->msgData = GFL_MessageSystemLoadData(preload, ARCID_SYSTEM_MESSAGE, fileId, msg->heapId);
+    msg->messageData = GFL_MessageSystemLoadData(preload, ARCID_SYSTEM_MESSAGE, fileId, msg->heapId);
 }
 
 void IntroMessage_Update(IntroMessage *msg) {
@@ -126,7 +126,7 @@ void IntroMessage_Print(IntroMessage *msg, u32 messageId, BOOL frame) {
 
     GFL_BitmapFill(BmpWindow_GetBitmap(window), 15);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
-    GFL_MessageDataLoadStringBuffer(msg->msgData, messageId, msg->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(msg->messageData, messageId, msg->stringBuffer);
     GFL_WordSetFormatStringBuffer(msg->wordSet, msg->expanded, msg->stringBuffer);
     msg->printStream =
         PrintStream_Create(window, 4, 0, msg->expanded, msg->font, wait, msg->tcbManager, 0xffff, msg->heapId, 15);
@@ -199,7 +199,7 @@ void IntroMessage_OpenMenu(IntroMessage *msg, const IntroMenuItem *items, u32 co
     menu->options = ListMenuCore_CreateOptionList(count, heapId);
     for (i = 0; i < count; i++) {
         item = &items[i];
-        GFL_MessageDataLoadStringBuffer(msg->msgData, item->message, msg->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(msg->messageData, item->message, msg->stringBuffer);
         ListMenuCore_AppendStringBufOption(&menu->options[i], msg->stringBuffer, item->value, heapId);
     }
     MI_CpuFill8(&header, 0, sizeof(BmpMenuListHeader));
@@ -221,7 +221,7 @@ void IntroMessage_OpenMenu(IntroMessage *msg, const IntroMenuItem *items, u32 co
     header.work = NULL;
     header.fontSizeX = 16;
     header.fontSizeY = 16;
-    header.msgData = NULL;
+    header.messageData = NULL;
     header.printWindow = IntroMessage_InitMenuPrint(msg, window);
     header.queue = msg->printQueue;
     header.font = msg->font;

@@ -6661,7 +6661,7 @@
 . 0x021417bc sSubBrightness
 . 0x021417dc sMainBrightness
 . 0x021417fc sInfoWindow
-. 0x02141800 GameBeaconSys
+. 0x02141800 gGameBeaconSystem
 . 0x02141804 sRingtoneSystem
 . 0x02141808 sCDemoParam
 . 0x0214180c sBootScreensParam
@@ -15658,7 +15658,7 @@ overlays/ov036 0x021cf5d0 RAIL_ACTION_COMMAND_STAY_WALK_DOWN_32F_TABLE
 overlays/ov036 0x021cf5dc RAIL_JUMP_HEIGHTS_HIGH
 overlays/ov036 0x021cf61c RAIL_JUMP_HEIGHTS_LOW
 overlays/ov036 0x021cf65c RAIL_JUMP_HEIGHTS_MID
-overlays/ov036 0x021cf69c DIR_ANGLES
+overlays/ov036 0x021cf69c RAIL_DIRECTION_ANGLES
 overlays/ov036 0x021cf6a4 DIRS_UP_LEFT
 overlays/ov036 0x021cf6b0 DIRS_UP_RIGHT
 overlays/ov036 0x021cf6bc DIRS_UP_DOWN
@@ -16261,7 +16261,7 @@ overlays/ov059 0x021e7d7c JoinAvenueCommand_GetMedalPerson
 overlays/ov059 0x021e7db4 sPlayerShopIdsByVersion
 overlays/ov060 0x021e58c0 ScriptCommand_JoinAvenueShop_Open
 overlays/ov060 0x021e5c8c JoinAvenueShop_Run
-overlays/ov060 0x021e5d34 ResortShop_Init
+overlays/ov060 0x021e5d34 JoinAvenueShopCommand_Init
 overlays/ov060 0x021e5d60 JoinAvenueShop_LoadPriceStrings
 overlays/ov060 0x021e5d84 JoinAvenueShop_GetCash
 overlays/ov060 0x021e5d90 JoinAvenueShop_TryBuy
@@ -19227,21 +19227,21 @@ overlays/ov137 0x021f0e50 JoinAvenueField0_Update
 overlays/ov137 0x021f0e74 JoinAvenueField0_GetPeople
 overlays/ov137 0x021f0e80 JoinAvenueField0_GetSystem
 overlays/ov137 0x021f0e8c JoinAvenueField0_GetNPC
-overlays/ov137 0x021f0e98 ResortPerson_Create
-overlays/ov137 0x021f0f3c ResortPerson_Free
+overlays/ov137 0x021f0e98 JoinAvenueFieldPerson_Create
+overlays/ov137 0x021f0f3c JoinAvenueFieldPerson_Free
 overlays/ov137 0x021f0f44 JoinAvenuePerson_HasActor
 overlays/ov137 0x021f0f58 JoinAvenuePerson_GetJoinAvenuePerson
 overlays/ov137 0x021f0f64 JoinAvenuePerson_UpdateObjCode
 overlays/ov137 0x021f0f84 JoinAvenuePerson_SetTalking
 overlays/ov137 0x021f0f88 JoinAvenuePerson_Recreate
-overlays/ov137 0x021f0fa8 ResortPerson_GetShop
+overlays/ov137 0x021f0fa8 JoinAvenueFieldPerson_GetShop
 overlays/ov137 0x021f0fb8 JoinAvenuePerson_MoveToHome
 overlays/ov137 0x021f1020 JoinAvenuePerson_GetFacingPosition
 overlays/ov137 0x021f1048 JoinAvenuePerson_IsJoinAvenuePerson
 overlays/ov137 0x021f1060 JoinAvenuePerson_HasData
 overlays/ov137 0x021f1070 JoinAvenuePerson_SetVisible
 overlays/ov137 0x021f1098 JoinAvenuePerson_ApplyVisibility
-overlays/ov137 0x021f10dc ResortPerson_SetParam
+overlays/ov137 0x021f10dc JoinAvenueFieldPerson_SetParam
 overlays/ov137 0x021f10e8 JoinAvenuePerson_GetParam
 overlays/ov137 0x021f10f4 JoinAvenuePerson_GetAttribute
 overlays/ov137 0x021f110c JoinAvenuePerson_GetActor
@@ -21007,7 +21007,7 @@ overlays/ov165 0x021a4918 DSProt_DecryptCodeWithKey
 overlays/ov165 0x021a4990 DSProt_DecryptCipher
 overlays/ov165 0x021a49de sUpFromButtonsTwo
 overlays/ov165 0x021a49e4 sUpFromButtons
-overlays/ov165 0x021a49ec sCameraPos
+overlays/ov165 0x021a49ec sCameraPosition
 overlays/ov165 0x021a49f8 sCameraUp
 overlays/ov165 0x021a4a04 sCameraTarget
 overlays/ov165 0x021a4a10 sLCDConfig
@@ -23260,7 +23260,7 @@ overlays/ov167 0x021da968 sDoubleTrainerSteps
 overlays/ov167 0x021da974 sTripleCommSteps
 overlays/ov167 0x021da98c sSingleCommSteps
 overlays/ov167 0x021da9a4 sDoubleCommSteps
-overlays/ov167 0x021da9bc sMsgBGSetup
+overlays/ov167 0x021da9bc sMessageBGSetup
 overlays/ov167 0x021da9dc sAbilityBG2Setup
 overlays/ov167 0x021da9fc sAbilityBG3Setup
 overlays/ov167 0x021daa1c sMessageFiles
@@ -24516,7 +24516,7 @@ overlays/ov172 0x0219a578 sLCDConfig
 overlays/ov172 0x0219a588 sKeyStops
 overlays/ov172 0x0219a5a0 sCellActorSystemSetup
 overlays/ov172 0x0219a5bc sVRAMConfig
-overlays/ov172 0x0219a5ec sMsgBGSetup
+overlays/ov172 0x0219a5ec sMessageBGSetup
 overlays/ov173 0x0219ce80 WIFI_MCR_Init
 overlays/ov173 0x0219cf50 WIFI_MCR_Dest
 overlays/ov173 0x0219cfac WIFI_MCR_GetInitFlag
@@ -29323,7 +29323,7 @@ overlays/ov194 0x021c6e44 sBoxListRects
 overlays/ov194 0x021c6ec4 sNegotiationPkmRects
 overlays/ov194 0x021c6f44 sCubeParams
 overlays/ov194 0x021c6f50 sCameraTarget
-overlays/ov194 0x021c6f5c sCameraPos
+overlays/ov194 0x021c6f5c sCameraPosition
 overlays/ov194 0x021c6f68 sCubeTexCoords
 overlays/ov194 0x021c6f78 sCubeNormals
 overlays/ov194 0x021c6f90 sCubeVertices
@@ -30122,7 +30122,7 @@ overlays/ov199 0x021b95bc sButtonTextY
 overlays/ov199 0x021b95c0 sTouchRects
 overlays/ov199 0x021b95d0 sGameSyncMenuCellActorSetup
 overlays/ov199 0x021b95ec GAME_SYNC_MENU_PROC_FUNCTIONS
-overlays/ov199 0x021b96ac sGSyncIdChars
+overlays/ov199 0x021b96ac sGameSyncIdChars
 overlays/ov199 0x021b97f4 GAME_SYNC_PROC_FUNCTIONS
 overlays/ov199 0x021b9824 sPdwAccIdChars
 overlays/ov199 0x021b9964 PDW_ACCOUNT_PROC_FUNCTIONS
@@ -31535,7 +31535,7 @@ overlays/ov214 0x021d3cfc WorldTrade_WifiLinkLevel
 overlays/ov214 0x021d3d08 WorldTrade_SubProcessChange
 overlays/ov214 0x021d3d10 WorldTrade_SubProcessUpdate
 overlays/ov214 0x021d3d1c WorldTrade_GetTalkSpeed
-overlays/ov214 0x021d3d24 WorldTrade_InitCLACT
+overlays/ov214 0x021d3d24 WorldTrade_SetupCellActors
 overlays/ov214 0x021d3d44 WorldTrade_FreeCellActor
 overlays/ov214 0x021d3dcc WorldTrade_ServerWaitTimeFunction
 overlays/ov214 0x021d3dd8 WorldTrade_BoxPokemonNumberGetStart
@@ -31727,7 +31727,7 @@ overlays/ov214 0x021d96a4 Input_NationSelectMain
 overlays/ov214 0x021d9818 Input_HeadWord1Init
 overlays/ov214 0x021d9924 Input_SexSelectInit
 overlays/ov214 0x021d99c0 Input_LevelSelectInit
-overlays/ov214 0x021d9aa0 Input_SysPrint
+overlays/ov214 0x021d9aa0 Input_PrintString
 overlays/ov214 0x021d9ad4 Input_SequenceNone
 overlays/ov214 0x021d9adc Input_SequenceWindowIn
 overlays/ov214 0x021d9b58 Input_SequenceWindowWait
@@ -33519,7 +33519,7 @@ overlays/ov255 0x021d71f0 sArrangeMenu
 overlays/ov255 0x021d7208 sSubProcs
 overlays/ov255 0x021d7238 sYesNoFuncs
 overlays/ov255 0x021d7268 sMainSequence
-overlays/ov255 0x021d743c sWinData
+overlays/ov255 0x021d743c sWindowData
 overlays/ov255 0x021d74e4 sItemOutlineX
 overlays/ov255 0x021d74ec sItemOutlineY
 overlays/ov255 0x021d74f4 sBoxNameY
@@ -33596,8 +33596,8 @@ overlays/ov255 0x021d8e88 sWindowSpecies
 overlays/ov255 0x021d8e94 sWindowNatureButton
 overlays/ov255 0x021d8ea0 sAbilityListCallbacks
 overlays/ov255 0x021d8eac sMarkingListCallbacks
-overlays/ov255 0x021d8eb8 sWinInfo
-overlays/ov255 0x021d8ec4 sWinTitle
+overlays/ov255 0x021d8eb8 sWindowInfo
+overlays/ov255 0x021d8ec4 sWindowTitle
 overlays/ov255 0x021d8ed0 sNatureListCallbacks
 overlays/ov255 0x021d8edc sWindowNameButton
 overlays/ov255 0x021d8ee8 sListTitleStrings

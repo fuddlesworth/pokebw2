@@ -15,7 +15,7 @@ typedef struct {
     IntroParam *param;
     IntroGraphic *graphic;
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     IntroCommand *cmd;
     IntroMultiCellSprite *multiCellSprite;
     IntroG3d *g3d;
@@ -45,7 +45,7 @@ BOOL IntroProc_Init(GameProc *proc, u32 *state, void *param, void *data) {
     work->param = param;
     work->graphic = IntroGraphic_Create(GX_DISP_SELECT_MAIN_SUB, work->param->mode, work->heapId);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, work->heapId);
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MIC_TEST, work->heapId);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MIC_TEST, work->heapId);
     work->multiCellSprite = IntroMultiCellSprite_Create(work->heapId, work->param->mode);
     work->g3d = IntroG3d_Create(work->graphic, work->param->mode, work->heapId);
     work->particle = IntroParticle_Create(work->graphic, work->heapId);
@@ -61,7 +61,7 @@ BOOL IntroProc_Exit(GameProc *proc, u32 *state, void *param, void *data) {
     IntroParticle_Free(work->particle);
     IntroMultiCellSprite_Free(work->multiCellSprite);
     IntroG3d_Free(work->g3d);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_FontFree(work->font);
     IntroCommand_Free(work->cmd);
     IntroGraphic_Free(work->graphic);

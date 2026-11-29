@@ -394,9 +394,9 @@ static void Upload_BgGraphicSet(WorldTradeWork *work) {
 static void Upload_BmpWindowInit(WorldTradeWork *work) {
     BmpWin *win;
 
-    work->msgWin = BmpWindow_CreateDynamic(0, 2, 19, 27, 4, 13, TRUE);
-    GFL_BitmapFill(BmpWindow_GetBitmap(work->msgWin), 0);
-    win = work->msgWin;
+    work->messageWindow = BmpWindow_CreateDynamic(0, 2, 19, 27, 4, 13, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 0);
+    win = work->messageWindow;
     BmpWindow_FlushChar(win);
     BmpWindow_FlushMap(win);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
@@ -404,7 +404,7 @@ static void Upload_BmpWindowInit(WorldTradeWork *work) {
 
 static void Upload_BmpWindowDelete(WorldTradeWork *work) {
     WorldTrade_PrintClear(&work->print);
-    BmpWindow_Free(work->msgWin);
+    BmpWindow_Free(work->messageWindow);
 }
 
 static void Upload_InitWork(WorldTradeWork *work) {
@@ -598,13 +598,13 @@ static int Upload_SubSequenceNameCheckWait(WorldTradeWork *work) {
         if (bad) {
             // A bad name is replaced with the version's default
             u16 *dest = work->uploadPokemonData.name;
-            MsgData *msgData =
+            MsgData *messageData =
                 GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, HEAPID_WORLDTRADE);
-            StrBuf *str = GFL_MessageDataLoadStringBufferNew(msgData, DEFAULT_NAME_MESSAGE);
+            StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageData, DEFAULT_NAME_MESSAGE);
             const u16 *src;
             int i;
 
-            GFL_MessageDataFree(msgData);
+            GFL_MessageDataFree(messageData);
             src = GFL_StringBufGetStringPtr(str);
             for (i = 0; i < 7 && i < GFL_StringBufGetCharCount(str); i++) {
                 dest[i] = src[i];
@@ -1635,11 +1635,11 @@ static BOOL Upload_DuplicateCheck(WorldTradeWork *work) {
 // Replaces the original trainer's name, on the Pokémon and its mail, with the version's default, and resets the
 // nickname
 static void Upload_ReplaceBadName(PartyPkm *pkm, HeapID heapId) {
-    MsgData *msgData =
+    MsgData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, HEAPID_TAIL(heapId));
-    StrBuf *name = GFL_MessageDataLoadStringBufferNew(msgData, DEFAULT_NAME_MESSAGE);
+    StrBuf *name = GFL_MessageDataLoadStringBufferNew(messageData, DEFAULT_NAME_MESSAGE);
 
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     setNicknameToNick(pkm);
     PokemonParty_SetParam(pkm, PKM_PARAM_OT_NAME_RAW, (u32)GFL_StringBufGetStringPtr(name));
     if (PML_ItemIsMail(PokemonParty_GetParam(pkm, PKM_PARAM_ITEM, NULL))) {

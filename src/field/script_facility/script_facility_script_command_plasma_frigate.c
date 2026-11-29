@@ -170,7 +170,7 @@ static GameEventReturnCode PlasmaFrigate_PasswordEvent(GameEvent *event, u32 *st
 
 static void PlasmaFrigate_CheckPassword(PlasmaFrigatePassword *work, NameEntryParam *nameEntry) {
     StrBuf *password;
-    MsgData *msgData;
+    MsgData *messageData;
 
     if (work->result == NULL) {
         return;
@@ -179,15 +179,15 @@ static void PlasmaFrigate_CheckPassword(PlasmaFrigatePassword *work, NameEntryPa
         *work->result = FALSE;
         return;
     }
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PLASMA_FRIGATE, work->heapId);
-    password = GFL_MessageDataLoadStringBufferNew(msgData, PlasmaFrigate_GetPasswordIndex(work->playerInfo));
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PLASMA_FRIGATE, work->heapId);
+    password = GFL_MessageDataLoadStringBufferNew(messageData, PlasmaFrigate_GetPasswordIndex(work->playerInfo));
     if (GFL_StringBufCmpIgnoreAccents(nameEntry->name, password) == TRUE) {
         *work->result = TRUE;
     } else {
         *work->result = FALSE;
     }
     GFL_StringBufFree(password);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
 }
 
 static u8 PlasmaFrigate_GetPasswordIndex(PlayerInfo *playerInfo) {

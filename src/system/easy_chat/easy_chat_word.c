@@ -21,7 +21,7 @@
 
 struct PMSWordBank {
     u32 heapId;
-    MsgData *msgData[EASY_CHAT_WORD_CATEGORY_COUNT];
+    MsgData *messageData[EASY_CHAT_WORD_CATEGORY_COUNT];
 };
 
 struct PMSWordSave {
@@ -94,7 +94,7 @@ PMSWordBank *EasyChatWordBank_Create(u32 heapId) {
 
     for (i = 0; i < EASY_CHAT_WORD_CATEGORY_COUNT; i++) {
         bank->heapId = heapId;
-        bank->msgData[i] = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sCategoryMessageFiles[i], heapId);
+        bank->messageData[i] = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sCategoryMessageFiles[i], heapId);
     }
     return bank;
 }
@@ -103,7 +103,7 @@ void EasyChatWordBank_Free(PMSWordBank *bank) {
     int i;
 
     for (i = 0; i < EASY_CHAT_WORD_CATEGORY_COUNT; i++) {
-        GFL_MessageDataFree(bank->msgData[i]);
+        GFL_MessageDataFree(bank->messageData[i]);
     }
     GFL_HeapFree(bank);
 }
@@ -113,21 +113,21 @@ void EasyChatWordBank_LoadWord(PMSWordBank *bank, u16 word, StrBuf *stringBuffer
     u32 index;
 
     EasyChatWord_GetMessage(word, &category, &index);
-    GFL_MessageDataLoadStringBuffer(bank->msgData[category], index, stringBuffer);
+    GFL_MessageDataLoadStringBuffer(bank->messageData[category], index, stringBuffer);
 }
 
 void loadSayingToString(u16 saying, StrBuf *stringBuffer, HeapID heapId) {
     u32 fileId;
     u32 index;
-    MsgData *msgData;
+    MsgData *messageData;
 
     if (saying != EASY_CHAT_WORD_NULL) {
         EasyChatWord_GetMessage(saying, &fileId, &index);
         // The category becomes its message file in place: a separate variable doesn't match
         fileId = sCategoryMessageFiles[fileId];
-        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, fileId, heapId);
-        GFL_MessageDataLoadStringBuffer(msgData, index, stringBuffer);
-        GFL_MessageDataFree(msgData);
+        messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, fileId, heapId);
+        GFL_MessageDataLoadStringBuffer(messageData, index, stringBuffer);
+        GFL_MessageDataFree(messageData);
     } else {
         GFL_StringBufClear(stringBuffer);
     }

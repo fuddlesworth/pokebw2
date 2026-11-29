@@ -25,7 +25,7 @@ typedef struct {
     Font *font;
     PrintQueue *queue;
     WordSet *wordSet;
-    MsgData *msgData;
+    MsgData *messageData;
     GameData *gameData;
 } MysteryCardViewSetup;
 
@@ -41,7 +41,7 @@ typedef struct {
     u32 pokemonPalette;
     CellActorUnit *unit;
     MysteryGiftSave *giftSave;
-    MsgData *msgData;
+    MsgData *messageData;
     Font *font;
     PrintQueue *queue;
     WordSet *wordSet;

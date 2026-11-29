@@ -63,7 +63,7 @@ struct InfDungeonRetire {
     u32 cursorImage;
     BmpWin *window;
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     PrintQueue *printQueue;
     AppTaskMenuRes *menuResource;
     AppTaskMenu *menu;
@@ -203,7 +203,8 @@ void InfDungeonRetire_Free(InfDungeonRetire *work) {
 static void InfDungeonRetire_Init(InfDungeonRetire *work, HeapID heapId) {
     work->font = GFL_FontCreate(0x17, 0, 0, FALSE, heapId);
     GFL_TextRndResetColorIndexLUT();
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_INFINITY_DUNGEON_RETIRE, heapId);
+    work->messageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_INFINITY_DUNGEON_RETIRE, heapId);
     work->printQueue = PrintQueue_CreateDefault(heapId);
     InfDungeonRetire_InitBGs(work, heapId);
     InfDungeonRetire_InitMenuResource(work, heapId);
@@ -301,7 +302,7 @@ static void InfDungeonRetire_InitMenuResource(InfDungeonRetire *work, HeapID hea
 }
 
 static void InfDungeonRetire_PrintMessage(InfDungeonRetire *work, BmpWin *window, u32 messageId) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData, messageId);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(window), 0, 0, str, work->font);
     BmpWindow_DrawFrameEndOfHeap(window, 0, work->cursorImage, 2);
@@ -311,8 +312,8 @@ static void InfDungeonRetire_PrintMessage(InfDungeonRetire *work, BmpWin *window
 
 static void InfDungeonRetire_CreateMenu(InfDungeonRetire *work, u32 heapId) {
     sMenuInit.heapId = heapId;
-    sMenuItems[RETIRE_CHOICE_YES].str = GFL_MessageDataLoadStringBufferNew(work->msgData, 1);
-    sMenuItems[RETIRE_CHOICE_NUMBER].str = GFL_MessageDataLoadStringBufferNew(work->msgData, 2);
+    sMenuItems[RETIRE_CHOICE_YES].str = GFL_MessageDataLoadStringBufferNew(work->messageData, 1);
+    sMenuItems[RETIRE_CHOICE_NUMBER].str = GFL_MessageDataLoadStringBufferNew(work->messageData, 2);
     work->menu = AppTaskMenu_CreateFastFlash(&sMenuInit, work->menuResource);
     AppTaskMenu_SetLocked(work->menu, FALSE);
     GFL_StringBufFree(sMenuItems[RETIRE_CHOICE_YES].str);
@@ -342,7 +343,7 @@ static void InfDungeonRetire_Exit(InfDungeonRetire *work) {
     InfDungeonRetire_FreeBGs(work);
     PrintQueue_Clear(work->printQueue);
     PrintQueue_Free(work->printQueue);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_FontFree(work->font);
 }
 

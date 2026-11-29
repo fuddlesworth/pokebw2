@@ -68,7 +68,7 @@ typedef struct {
     u32 mode;
     CellActor *actors[ACTORS];
     HeapID heapId;
-    MsgData *msgData;
+    MsgData *messageData;
     Font *font;
     u32 scrollDirection;
     u32 cursorMoved;
@@ -137,8 +137,8 @@ static void RedrawHighlight(BmpMenuList *list, u8 unused1, u8 unused2);
 static void OnCursorUp(ShortcutMenuList *menu, u16 value, u32 count, u32 *handled);
 static void OnCursorDown(ShortcutMenuList *menu, u16 value, u32 count, u32 *handled);
 static void ReadInput(ShortcutMenuList *menu);
-static void SetupMenu(ShortcutMenuList *menu, const ShortcutMenuPosition *listPosition, MsgData *msgData, Font *font,
-                      PrintQueue *queue, ShortcutSave *shortcut, CellActor **actors, HeapID heapId);
+static void SetupMenu(ShortcutMenuList *menu, const ShortcutMenuPosition *listPosition, MsgData *messageData,
+                      Font *font, PrintQueue *queue, ShortcutSave *shortcut, CellActor **actors, HeapID heapId);
 static void FreeMenu(ShortcutMenuList *menu, ShortcutMenuPosition *listPosition);
 static GameEventReturnCode ReturnToField_Callback(GameEvent *event, u32 *state, void *data);
 
@@ -319,8 +319,8 @@ u32 ShortcutMenu_GetResult(ShortcutMenuApp *work, u32 *item) {
     return work->code;
 }
 
-static void SetupMenu(ShortcutMenuList *menu, const ShortcutMenuPosition *listPosition, MsgData *msgData, Font *font,
-                      PrintQueue *queue, ShortcutSave *shortcut, CellActor **actors, HeapID heapId) {
+static void SetupMenu(ShortcutMenuList *menu, const ShortcutMenuPosition *listPosition, MsgData *messageData,
+                      Font *font, PrintQueue *queue, ShortcutSave *shortcut, CellActor **actors, HeapID heapId) {
     int i;
     BmpWin *window;
 
@@ -328,7 +328,7 @@ static void SetupMenu(ShortcutMenuList *menu, const ShortcutMenuPosition *listPo
     menu->queue = queue;
     menu->shortcut = shortcut;
     menu->heapId = heapId;
-    menu->msgData = msgData;
+    menu->messageData = messageData;
     menu->font = font;
     for (i = 0; i < ACTORS; i++) {
         menu->actors[i] = actors[i];
@@ -571,7 +571,7 @@ static void CreateList(ShortcutMenuList *menu, u16 listTop, u16 cursorRow, HeapI
     for (i = 0; i < count; i++) {
         u32 value = ShortcutSave_GetRegistItem(menu->shortcut, (u8)i);
 
-        ListMenuCore_AppendMessageOption(menu->options, menu->msgData, value, value, heapId);
+        ListMenuCore_AppendMessageOption(menu->options, menu->messageData, value, value, heapId);
     }
     {
         u16 row = cursorRow;
@@ -595,7 +595,7 @@ static void CreateList(ShortcutMenuList *menu, u16 listTop, u16 cursorRow, HeapI
     header.work = menu;
     header.cursorCallback = OnListCursor;
     header.printCallback = NULL;
-    header.msgData = menu->msgData;
+    header.messageData = menu->messageData;
     header.printWindow = &menu->printWindow;
     header.queue = menu->queue;
     header.font = menu->font;

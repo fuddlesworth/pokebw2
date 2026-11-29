@@ -1,6 +1,6 @@
 ScriptCommand_JoinAvenueShop_Open kind:function(thumb,size=0x3cc) addr:0x021e5900
 JoinAvenueShop_Run kind:function(thumb,size=0xa6) addr:0x021e5ccc
-ResortShop_Init kind:function(thumb,size=0x2a) addr:0x021e5d74
+JoinAvenueShopCommand_Init kind:function(thumb,size=0x2a) addr:0x021e5d74
 JoinAvenueShop_LoadPriceStrings kind:function(thumb,size=0x24) addr:0x021e5da0
 JoinAvenueShop_GetCash kind:function(thumb,size=0xc) addr:0x021e5dc4
 JoinAvenueShop_TryBuy kind:function(thumb,size=0xc4) addr:0x021e5dd0

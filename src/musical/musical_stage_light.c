@@ -93,7 +93,7 @@ static void StageLight_UpdateFollowLight(StaActLightSys *sys) {
     }
     if (sys->followActive == TRUE) {
         StaActPokeSys *pokemonSystem;
-        StaActPoke *poke;
+        StaActPoke *pokemon;
         u16 scroll;
         VecFx32 pokemonPosition;
         CellActorPosition pos;
@@ -104,9 +104,9 @@ static void StageLight_UpdateFollowLight(StaActLightSys *sys) {
             return;
         }
         pokemonSystem = StageActing_GetPokemonSystem(sys->stage);
-        poke = StageActing_GetPokemon(sys->stage, StageActing_GetLightUpPokemon(sys->stage));
+        pokemon = StageActing_GetPokemon(sys->stage, StageActing_GetLightUpPokemon(sys->stage));
         scroll = StageActing_GetScrollOffset(sys->stage);
-        StagePokemon_GetPosition(pokemonSystem, poke, &pokemonPosition);
+        StagePokemon_GetPosition(pokemonSystem, pokemon, &pokemonPosition);
         pos.x = FX_FX32_TO_F32(pokemonPosition.x) - scroll;
         pos.y = FX_FX32_TO_F32(pokemonPosition.y) - 32.0f;
         CellActor_SetSurfacePosition(sys->followActor, &pos, CELL_ACTOR_SURFACE_MAIN);

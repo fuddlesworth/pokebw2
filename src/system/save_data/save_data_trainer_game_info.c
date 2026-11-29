@@ -24,22 +24,22 @@ u32 TrainerGameInfo_GetSize(void) {
 }
 
 void TrainerGameInfo_Init(TrainerGameInfoSave *info) {
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *str;
 
     MI_CpuFill8(info, 0, sizeof(TrainerGameInfoSave));
     TrainerGameInfo_ClearKeyboardTypes(info);
     info->paletteParkHighScore = 0;
 
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_CASTELIA_CITY_13,
-                                        HEAPID_TAIL(HEAPID_SAVEDATA));
-    str = GFL_MessageDataLoadStringBufferNew(msgData, CasteliaCity13_Text_Hello);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_CASTELIA_CITY_13,
+                                            HEAPID_TAIL(HEAPID_SAVEDATA));
+    str = GFL_MessageDataLoadStringBufferNew(messageData, CasteliaCity13_Text_Hello);
     GFL_StringBufStoreString(str, info->greeting, TRAINER_GAME_INFO_MESSAGE_LENGTH);
     GFL_StringBufFree(str);
-    str = GFL_MessageDataLoadStringBufferNew(msgData, CasteliaCity13_Text_Thanks);
+    str = GFL_MessageDataLoadStringBufferNew(messageData, CasteliaCity13_Text_Thanks);
     GFL_StringBufStoreString(str, info->thanks, TRAINER_GAME_INFO_MESSAGE_LENGTH);
     GFL_StringBufFree(str);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
 
     info->surveyRank = 0;
     info->surveyQuestion = 0;

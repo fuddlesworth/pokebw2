@@ -513,8 +513,8 @@ static void CodeInput_Confirm(CodeInputWork *work) {
     int i;
     StrBuf *digit = GFL_StringBufCreate(100, HEAPID_CODE_INPUT);
 
-    work->btn[1].state = CODE_INPUT_BUTTON_PRESSED;
-    work->btn[1].move.wait = 0;
+    work->button[1].state = CODE_INPUT_BUTTON_PRESSED;
+    work->button[1].move.wait = 0;
     for (i = 0; i < work->codeMax; i++) {
         if (work->code[i].state == 0) {
             work->code[i].state = 1;
@@ -534,8 +534,8 @@ static void CodeInput_Backspace(CodeInputWork *work) {
     int group;
     int previousGroup;
 
-    work->btn[0].state = CODE_INPUT_BUTTON_PRESSED;
-    work->btn[0].move.wait = 0;
+    work->button[0].state = CODE_INPUT_BUTTON_PRESSED;
+    work->button[0].move.wait = 0;
     if (work->focus == 0) {
         work->cur[CODE_INPUT_CURSOR_CODE].state = work->codeMax - 1;
         group = work->code[work->cur[CODE_INPUT_CURSOR_CODE].state].group;

@@ -31,13 +31,13 @@ void ListMenuCore_FreeOptionList(ListMenuOption *options) {
     GFL_HeapFree(options);
 }
 
-void ListMenuCore_AppendMessageOption(ListMenuOption *options, MsgData *msgData, u32 messageId, s32 value,
+void ListMenuCore_AppendMessageOption(ListMenuOption *options, MsgData *messageData, u32 messageId, s32 value,
                                       HeapID heapId) {
     u32 listHeapId;
     ListMenuOption *option = ListMenuCore_GetNextOptionPtr(options, &listHeapId);
 
     if (option != NULL) {
-        option->text = GFL_MessageDataLoadStringBufferNew(msgData, messageId);
+        option->text = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
         option->value = value;
     }
 }

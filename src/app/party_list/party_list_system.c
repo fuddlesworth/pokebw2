@@ -97,7 +97,7 @@ static void PokemonList_ConfirmBattleTeam(PokeListWork *work);
 static void PokemonList_MoveHeldItem(PokeListWork *work, PartyPkm *from, PartyPkm *to, u16 item);
 static void PokemonList_SwapHeldItems(PokeListWork *work, PartyPkm *pkmA, PartyPkm *pkmB, u16 itemA, u16 itemB);
 static void PokemonList_UpdateSwappedItemForms(PartyPkm *pkmA, PartyPkm *pkmB);
-static void PokemonList_ShowItemSwapError(PokeListWork *work, u32 msgId);
+static void PokemonList_ShowItemSwapError(PokeListWork *work, u32 messageId);
 static void PokemonList_HandleItemSwapSelection(PokeListWork *work);
 static void PokemonList_ReadSelectionInput(PokeListWork *work);
 static void PokemonList_HandleConfirmKey(PokeListWork *work);
@@ -540,7 +540,7 @@ void PokemonList_CreateBG0(PokeListWork *work) {
 }
 
 void PokemonList_Init3D(PokeListWork *work) {
-    static const VecFx32 sCameraPos = { 0, 0, FX32_CONST(128) };
+    static const VecFx32 sCameraPosition = { 0, 0, FX32_CONST(128) };
     static const VecFx32 sCameraUp = { 0, FX32_ONE, 0 };
     static const VecFx32 sCameraTarget = { 0, 0, 0 };
     // Nothing reads it, but the original's .rodata has these 16 zero bytes after the LCD config. Its type and name are
@@ -554,7 +554,7 @@ void PokemonList_Init3D(PokeListWork *work) {
     G3X_AntiAlias(TRUE);
     G3X_AlphaBlend(TRUE);
     work->camera = GFL_G3DCameraCreate(G3DCAM_PROJECTION_ORTHO, 0, 0x50d7, 0, 0x6bca, FX32_ONE, FX32_CONST(128), 0,
-                                       &sCameraPos, &sCameraUp, &sCameraTarget, work->heapId);
+                                       &sCameraPosition, &sCameraUp, &sCameraTarget, work->heapId);
     GFL_G3DCameraFlush(work->camera);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG2,
                        GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ, 16, 10);
@@ -652,7 +652,7 @@ static void PokemonList_FreeActors(PokeListWork *work) {
 static void PokemonList_InitText(PokeListWork *work) {
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
     work->smallFont = GFL_FontCreate(ARCID_FONT, 3, 0, FALSE, work->heapId);
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PARTY_LIST, work->heapId);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PARTY_LIST, work->heapId);
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1c0, 0x20, work->heapId);
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 0x1c0, 0x20, work->heapId);
     work->printQueue = PrintQueue_Create(0x1800, work->heapId);
@@ -662,7 +662,7 @@ static void PokemonList_InitText(PokeListWork *work) {
 static void PokemonList_ExitText(PokeListWork *work) {
     PrintQueue_Clear(work->printQueue);
     PrintQueue_Free(work->printQueue);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_FontFree(work->smallFont);
     GFL_FontFree(work->font);
 }
@@ -1715,13 +1715,13 @@ static void PokemonList_UpdateSwappedItemForms(PartyPkm *pkmA, PartyPkm *pkmB) {
     }
 }
 
-static void PokemonList_ShowItemSwapError(PokeListWork *work, u32 msgId) {
+static void PokemonList_ShowItemSwapError(PokeListWork *work, u32 messageId) {
     GFL_SoundSEPlay(SEQ_SE_BEEP);
     PokemonList_ShowCursor(work, work->cursorPos);
     PokemonListPlate_SetSelected(work, work->plates[work->selectPosition], FALSE);
     PokemonListPlate_SetSelected(work, work->plates[work->cursorPos], FALSE);
     CellActor_SetVisible(work->subCursor, FALSE);
-    PokemonList_ShowMessage(work, msgId, TRUE, PokemonList_MessageDoneSelect);
+    PokemonList_ShowMessage(work, messageId, TRUE, PokemonList_MessageDoneSelect);
 }
 
 // Gives the item of the Pokémon picked first to the one picked now, swapping their items
@@ -2451,12 +2451,13 @@ static void PokemonList_WaitMessage(PokeListWork *work) {
     }
 }
 
-void PokemonList_ShowMessage(PokeListWork *work, u32 msgId, BOOL waitInput, void (*doneFunction)(PokeListWork *work)) {
+void PokemonList_ShowMessage(PokeListWork *work, u32 messageId, BOOL waitInput,
+                             void (*doneFunction)(PokeListWork *work)) {
     work->state = PARTY_LIST_STATE_MESSAGE;
     work->messageWaitInput = waitInput;
     work->messageDoneFunction = doneFunction;
     PokemonListMessage_Open(work, work->message, PARTY_LIST_MESSAGE_WINDOW_WIDE);
-    PokemonListMessage_PrintStream(work, work->message, msgId, waitInput);
+    PokemonListMessage_PrintStream(work, work->message, messageId, waitInput);
     CellActor_SetVisible(work->backButton, FALSE);
     CellActor_SetVisible(work->closeButton, FALSE);
     CellActor_SetVisible(work->shortcutMark, FALSE);
@@ -2662,32 +2663,32 @@ BOOL PokemonList_CanEvolveWithItem(PokeListWork *work, PartyPkm *pkm, u16 item) 
     return CheckEvolveSpecies(work->param->party, pkm, EVO_CHECK_ITEM, item, work->param->season, NULL, work->heapId);
 }
 
-void PokemonList_PrintString(PokeListWork *work, BmpWin *window, u16 msgId, u16 x, s16 y, u16 color) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
+void PokemonList_PrintString(PokeListWork *work, BmpWin *window, u16 messageId, u16 x, s16 y, u16 color) {
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(window), x, y, str, work->font, color);
     GFL_StringBufFree(str);
 }
 
-void PokemonList_PrintStringSmall(PokeListWork *work, BmpWin *window, u32 msgId, int x, s16 y, u16 color) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
+void PokemonList_PrintStringSmall(PokeListWork *work, BmpWin *window, u32 messageId, int x, s16 y, u16 color) {
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(window), x, y, str, work->smallFont, color);
     GFL_StringBufFree(str);
 }
 
 // Draws a string at once, without the print queue
-void PokemonList_DrawStringSmall(PokeListWork *work, BmpWin *window, u32 msgId, int x, s16 y, u16 color) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
+void PokemonList_DrawStringSmall(PokeListWork *work, BmpWin *window, u32 messageId, int x, s16 y, u16 color) {
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(window), x, y, str, work->smallFont, color);
     GFL_StringBufFree(str);
 }
 
-void PokemonList_PrintWordSetString(PokeListWork *work, BmpWin *window, WordSet *wordSet, u32 msgId, s16 x, s16 y,
+void PokemonList_PrintWordSetString(PokeListWork *work, BmpWin *window, WordSet *wordSet, u32 messageId, s16 x, s16 y,
                                     u16 color) {
     StrBuf *buf = GFL_StringBufCreate(16, work->heapId);
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     GFL_WordSetFormatStringBuffer(wordSet, buf, str);
     PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(window), x, y, buf, work->font, color);
@@ -2695,10 +2696,10 @@ void PokemonList_PrintWordSetString(PokeListWork *work, BmpWin *window, WordSet 
     GFL_StringBufFree(buf);
 }
 
-void PokemonList_PrintWordSetStringSmall(PokeListWork *work, BmpWin *window, WordSet *wordSet, u32 msgId, s16 x, s16 y,
-                                         u16 color) {
+void PokemonList_PrintWordSetStringSmall(PokeListWork *work, BmpWin *window, WordSet *wordSet, u32 messageId, s16 x,
+                                         s16 y, u16 color) {
     StrBuf *buf = GFL_StringBufCreate(16, work->heapId);
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     GFL_WordSetFormatStringBuffer(wordSet, buf, str);
     PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(window), x, y, buf, work->smallFont, color);
@@ -2706,10 +2707,10 @@ void PokemonList_PrintWordSetStringSmall(PokeListWork *work, BmpWin *window, Wor
     GFL_StringBufFree(buf);
 }
 
-void PokemonList_DrawWordSetStringSmall(PokeListWork *work, BmpWin *window, WordSet *wordSet, u32 msgId, s16 x, s16 y,
-                                        u16 color) {
+void PokemonList_DrawWordSetStringSmall(PokeListWork *work, BmpWin *window, WordSet *wordSet, u32 messageId, s16 x,
+                                        s16 y, u16 color) {
     StrBuf *buf = GFL_StringBufCreate(16, work->heapId);
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     GFL_WordSetFormatStringBuffer(wordSet, buf, str);
     GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(window), x, y, buf, work->smallFont, color);

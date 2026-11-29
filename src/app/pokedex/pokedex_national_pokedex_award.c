@@ -94,7 +94,7 @@ typedef struct {
     Font *font;
     PrintQueue *printQueue;
     TCB *vblankTask;
-    MsgData *msgData;
+    MsgData *messageData;
     BmpWin *windows[WINDOW_COUNT];
     BOOL printed[WINDOW_COUNT];
     u8 slideWait;
@@ -332,7 +332,7 @@ static void NationalPokedexAward_InitText(NationalPokedexAwardWork *work) {
     s16 x;
     u8 i;
 
-    work->msgData = NULL;
+    work->messageData = NULL;
     for (i = 0; i < WINDOW_COUNT; i++) {
         work->windows[i] = NULL;
         work->printed[i] = FALSE;
@@ -340,7 +340,7 @@ static void NationalPokedexAward_InitText(NationalPokedexAwardWork *work) {
     work->printed[0] = TRUE;
     work->printed[1] = TRUE;
     GFL_G2DIOLoadNCLR(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0, 0x1e0, 0x20, work->heapId);
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_TITLE, work->heapId);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_TITLE, work->heapId);
     for (i = 0; i < WINDOW_COUNT; i++) {
         const NationalPokedexAwardWindowSetup *setup = &sNationalPokedexAwardWindowSetups[i];
 
@@ -357,7 +357,7 @@ static void NationalPokedexAward_InitText(NationalPokedexAwardWork *work) {
     }
 
     wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-    format = GFL_MessageDataLoadStringBufferNew(work->msgData, ScriptTitle_Text_Player_2);
+    format = GFL_MessageDataLoadStringBufferNew(work->messageData, ScriptTitle_Text_Player_2);
     stringBuffer = GFL_StringBufCreate(32, work->heapId);
     x = 0;
     copyVarForText(wordSet, 0, playerInfo);
@@ -370,7 +370,8 @@ static void NationalPokedexAward_InitText(NationalPokedexAwardWork *work) {
     GFL_StringBufFree(format);
     GFL_WordSetSystemFree(wordSet);
 
-    certifies = GFL_MessageDataLoadStringBufferNew(work->msgData, ScriptTitle_Text_DocumentCertifiesHaveSuccessfully);
+    certifies =
+        GFL_MessageDataLoadStringBufferNew(work->messageData, ScriptTitle_Text_DocumentCertifiesHaveSuccessfully);
     textWidth = GFL_FontGetBlockWidth(certifies, work->font, 0);
     windowWidth = GFL_BitmapGetWidth(BmpWindow_GetBitmap(work->windows[WINDOW_CERTIFIES]));
     if (windowWidth >= textWidth && kanji == 1) {
@@ -380,7 +381,7 @@ static void NationalPokedexAward_InitText(NationalPokedexAwardWork *work) {
                           work->font, PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(certifies);
 
-    staff = GFL_MessageDataLoadStringBufferNew(work->msgData, ScriptTitle_Text_GameFreakAllStaff_2);
+    staff = GFL_MessageDataLoadStringBufferNew(work->messageData, ScriptTitle_Text_GameFreakAllStaff_2);
     GFL_FontGetBlockWidth(staff, work->font, 0);
     GFL_BitmapGetWidth(BmpWindow_GetBitmap(work->windows[WINDOW_STAFF]));
     PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(work->windows[WINDOW_STAFF]), 0, 0, staff, work->font,
@@ -401,8 +402,8 @@ static void NationalPokedexAward_FreeText(NationalPokedexAwardWork *work) {
             BmpWindow_Free(work->windows[i]);
         }
     }
-    if (work->msgData != NULL) {
-        GFL_MessageDataFree(work->msgData);
+    if (work->messageData != NULL) {
+        GFL_MessageDataFree(work->messageData);
     }
 }
 

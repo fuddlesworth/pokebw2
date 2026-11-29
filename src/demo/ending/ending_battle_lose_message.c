@@ -37,7 +37,7 @@ typedef struct {
     // Whether the Trainer went to a Pokémon Center and not home
     BOOL returnNonLeague;
     PlayerInfo *playerInfo;
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     BmpWin *window;
     Font *font;
@@ -81,7 +81,7 @@ static BOOL BattleLoseMessage_Main(GameProc *proc, u32 *state, void *param, void
         GX_DisableBankForLCDC();
         BattleLoseMessage_InitBGs(msg->heapId);
         msg->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, msg->heapId);
-        msg->msgData =
+        msg->messageData =
             GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_LOSE_MESSAGE, msg->heapId);
         msg->wordSet = GFL_WordSetSystemCreateDefault(msg->heapId);
         msg->window = BmpWindow_CreateDynamic(0, 2, 7, 27, 15, 13, 1);
@@ -124,7 +124,7 @@ static BOOL BattleLoseMessage_Main(GameProc *proc, u32 *state, void *param, void
         BmpWindow_ClearFrame(msg->window, WINFRAME_TRANSFER_NOW);
         BmpWindow_Free(msg->window);
         GFL_WordSetSystemFree(msg->wordSet);
-        GFL_MessageDataFree(msg->msgData);
+        GFL_MessageDataFree(msg->messageData);
         GFL_BGSystemReleaseBG(0);
         GFL_FontFree(msg->font);
         BattleLoseMessage_FreeBGs();
@@ -182,7 +182,7 @@ static void BattleLoseMessage_PrintMessage(BattleLoseMessage *msg, u32 messageId
 
     GFL_BitmapFill(BmpWindow_GetBitmap(msg->window), 0);
     GFL_BitmapFill(BmpWindow_GetBitmap(msg->window), 15);
-    GFL_MessageDataLoadStringBuffer(msg->msgData, messageId, message);
+    GFL_MessageDataLoadStringBuffer(msg->messageData, messageId, message);
     copyVarForText(msg->wordSet, 1, msg->playerInfo);
     GFL_WordSetFormatStringBuffer(msg->wordSet, formatted, message);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);

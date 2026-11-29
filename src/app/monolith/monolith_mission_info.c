@@ -81,7 +81,7 @@ typedef struct {
 
 // A line of text that is drawn once, at a height; a height of -1 is drawn with the mission instead
 typedef struct {
-    s16 msgId;
+    s16 messageId;
     s16 y;
     // The message when the time limit is whole minutes
     s16 wholeMinutesMessageId;
@@ -291,7 +291,8 @@ static void MonolithMissionInfo_DrawAll(MonolithScreenParam *screen, MonolithWor
 
     for (i = 0; i < MONOLITH_MISSION_INFO_WINDOW_COUNT; i++) {
         if (i != MONOLITH_MISSION_INFO_WINDOW_TITLE && sMonolithMissionInfoTexts[i].y != -1) {
-            StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageMonolith, sMonolithMissionInfoTexts[i].msgId);
+            StrBuf *str =
+                GFL_MessageDataLoadStringBufferNew(work->messageMonolith, sMonolithMissionInfoTexts[i].messageId);
 
             PrintWindow_PrintNoColor(&miw->prints[i], work->printQueue, 0, sMonolithMissionInfoTexts[i].y, str,
                                      work->font);
@@ -359,7 +360,8 @@ static void MonolithMissionInfo_DrawValue(MonolithWork *work, MonolithMissionInf
         WordSetNumber(work->wordSet, 1, seconds, 2, 0, TRUE);
         str = GFL_StringBufCreate(64, HEAPID_MONOLITH);
         if (seconds != 0) {
-            format = GFL_MessageDataLoadStringBufferNew(work->messageMonolith, sMonolithMissionInfoTexts[window].msgId);
+            format =
+                GFL_MessageDataLoadStringBufferNew(work->messageMonolith, sMonolithMissionInfoTexts[window].messageId);
         } else {
             format = GFL_MessageDataLoadStringBufferNew(work->messageMonolith,
                                                         sMonolithMissionInfoTexts[window].wholeMinutesMessageId);
@@ -389,7 +391,7 @@ static void MonolithMissionInfo_DrawRecords(MonolithScreenParam *screen, Monolit
     StrBuf *str;
     StrBuf *format;
     u32 width;
-    s16 msgId;
+    s16 messageId;
 
     FestivalText_LoadMission(miw->funfestText, mission, 0, &data);
     record.best = FunfestRecords_GetMissionBest(records, mission);
@@ -407,8 +409,8 @@ static void MonolithMissionInfo_DrawRecords(MonolithScreenParam *screen, Monolit
                                  str, screen->work->font);
         GFL_StringBufFree(str);
         WordSetNumber(screen->work->wordSet, 0, record.count, 4, 0, TRUE);
-        msgId = sMonolithMissionInfoTargetMsgs[miw->missions[miw->mission].params.targetKind];
-        format = GFL_MessageDataLoadStringBufferNew(screen->work->messageMonolith, msgId);
+        messageId = sMonolithMissionInfoTargetMsgs[miw->missions[miw->mission].params.targetKind];
+        format = GFL_MessageDataLoadStringBufferNew(screen->work->messageMonolith, messageId);
         str = GFL_StringBufCreate(64, HEAPID_MONOLITH);
         GFL_WordSetFormatStringBuffer(screen->work->wordSet, str, format);
         GFL_StringBufFree(format);
@@ -421,7 +423,7 @@ static void MonolithMissionInfo_DrawRecords(MonolithScreenParam *screen, Monolit
                                  0, 0, str, screen->work->font);
         GFL_StringBufFree(str);
         WordSetNumber(screen->work->wordSet, 0, record.best, 4, 0, TRUE);
-        format = GFL_MessageDataLoadStringBufferNew(screen->work->messageMonolith, msgId);
+        format = GFL_MessageDataLoadStringBufferNew(screen->work->messageMonolith, messageId);
         str = GFL_StringBufCreate(64, HEAPID_MONOLITH);
         GFL_WordSetFormatStringBuffer(screen->work->wordSet, str, format);
         GFL_StringBufFree(format);

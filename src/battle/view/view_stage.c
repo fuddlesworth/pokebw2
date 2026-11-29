@@ -41,7 +41,7 @@ typedef struct {
 // The stage's work, 0xc4 bytes
 struct BtlvStage {
     G3DResource *models[2];         // 0x00  the grounds' model resources, with their textures
-    u16 anmCount;                   // 0x08
+    u16 animCount;                  // 0x08
     u16 animResourceCount;          // 0x0a  how many of animResources were allocated
     BattleViewStageAnim *anms[2];   // 0x0c
     G3DResource **animResources[2]; // 0x14  3 each
@@ -114,13 +114,13 @@ BtlvStage *BattleViewStage_Create(u32 battleStyle, u32 stageId, u8 variant, Heap
         variant = 0;
     }
     GFL_G3DResourceUploadTexData(stage->models[0]);
-    stage->anmCount = BattleViewStage_CountAnimations(data, stageId, variant);
+    stage->animCount = BattleViewStage_CountAnimations(data, stageId, variant);
     stage->mdls[0] = GFL_G3DMdlCreate(stage->models[0], 0, stage->models[0]);
     stage->mdls[1] = GFL_G3DMdlCreate(stage->models[1], 0, stage->models[1]);
     anm = 0;
 
     if (battleStyle == BTL_STYLE_ROTATION) {
-        stage->anmCount = 1;
+        stage->animCount = 1;
         stage->animResourceCount = 1;
         stage->animResources[0] =
             GFL_HeapAllocate(stage->heapId, 3 * sizeof(G3DResource *), TRUE, "btlv_stage.c", 0xd6);
@@ -131,10 +131,10 @@ BtlvStage *BattleViewStage_Create(u32 battleStyle, u32 stageId, u8 variant, Heap
             stage->anms[i] = GFL_HeapAllocate(stage->heapId, sizeof(BattleViewStageAnim), TRUE, "btlv_stage.c", 0xdc);
             stage->animObjs[i][0] = GFL_G3DAnimCreate(stage->mdls[i], stage->animResources[0][0], 0);
             stage->anms[i][0].mode = STAGE_ANIM_ON_START;
-            stage->actors[i] = GFL_G3DActorCreate(stage->mdls[i], stage->animObjs[i], stage->anmCount);
+            stage->actors[i] = GFL_G3DActorCreate(stage->mdls[i], stage->animObjs[i], stage->animCount);
             GFL_G3DActorBindAnim(stage->actors[i], 0);
         }
-    } else if (stage->anmCount != 0) {
+    } else if (stage->animCount != 0) {
         stage->animResourceCount = 2;
         for (i = 0; i < 2; i++) {
             stage->animResources[i] =
@@ -158,8 +158,8 @@ BtlvStage *BattleViewStage_Create(u32 battleStyle, u32 stageId, u8 variant, Heap
             }
         }
         for (i = 0; i < 2; i++) {
-            stage->actors[i] = GFL_G3DActorCreate(stage->mdls[i], stage->animObjs[i], stage->anmCount);
-            for (j = 0; j < stage->anmCount; j++) {
+            stage->actors[i] = GFL_G3DActorCreate(stage->mdls[i], stage->animObjs[i], stage->animCount);
+            for (j = 0; j < stage->animCount; j++) {
                 GFL_G3DActorBindAnim(stage->actors[i], j);
             }
         }
@@ -198,7 +198,7 @@ BtlvStage *BattleViewStage_Create(u32 battleStyle, u32 stageId, u8 variant, Heap
 void BattleViewStage_Delete(BtlvStage *stage) {
     int i, j;
 
-    if (stage->anmCount != 0) {
+    if (stage->animCount != 0) {
         for (i = 0; i < 3; i++) {
             for (j = 0; j < 2; j++) {
                 if (stage->animObjs[j][i] != NULL) {
@@ -235,8 +235,8 @@ void BattleViewStage_Main(BtlvStage *stage) {
     int i, j;
     fx32 speed;
 
-    if (stage->anmCount != 0) {
-        for (i = 0; i < stage->anmCount; i++) {
+    if (stage->animCount != 0) {
+        for (i = 0; i < stage->animCount; i++) {
             for (j = 0; j < 2; j++) {
                 speed = 0;
                 switch (stage->anms[j][i].mode) {
@@ -313,7 +313,7 @@ void BattleViewStage_StartAnimation(BtlvStage *stage, u32 side, u32 anm, fx32 sp
 BOOL BattleViewStage_IsAnimating(BtlvStage *stage) {
     int i;
 
-    for (i = 0; i < stage->anmCount; i++) {
+    for (i = 0; i < stage->animCount; i++) {
         if (stage->anms[0][i].active == TRUE || stage->anms[1][i].active == TRUE) {
             return TRUE;
         }

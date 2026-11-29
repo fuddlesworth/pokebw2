@@ -292,7 +292,7 @@ typedef struct {
     u32 messageFrameChars;
     u32 yesNoFrameChars;
     WaitIcon *waitIcon;
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     Font *font;
     StrBuf *message;
@@ -801,10 +801,10 @@ static u32 WifiBSubwayUpload_WaitCheckName(WifiBSubwayUpload *upload, HeapID hea
         return NAME_CHECK_WAIT;
     }
     if (done == TRUE && bad == TRUE) {
-        MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, heapId);
-        StrBuf *name = GFL_MessageDataLoadStringBufferNew(msgData, DEFAULT_NAME_MESSAGE);
+        MsgData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT, heapId);
+        StrBuf *name = GFL_MessageDataLoadStringBufferNew(messageData, DEFAULT_NAME_MESSAGE);
 
-        GFL_MessageDataFree(msgData);
+        GFL_MessageDataFree(messageData);
         copyTrainerNameFromStringBuffer(upload->playerInfo, name);
         GFL_StringBufFree(name);
         return NAME_CHECK_REPLACED;
@@ -1647,7 +1647,7 @@ static void WifiBSubwayView_Init(WifiBSubwayView *view, HeapID heapId) {
     BmpWindow_FlushMap(view->window);
     BmpWindow_FlushChar(view->window);
     GFL_BGSystemQueueScriptLoad(MESSAGE_BG);
-    view->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_BATTLE_SUBWAY, heapId);
+    view->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_BATTLE_SUBWAY, heapId);
     view->wordSet = GFL_WordSetSystemCreateDefault(heapId);
     view->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, heapId);
     view->message = GFL_StringBufCreate(0x80, heapId);
@@ -1665,7 +1665,7 @@ static void WifiBSubwayView_Free(WifiBSubwayView *view) {
             PrintStream_Delete(view->stream);
         }
         GFL_TCBExManagerFree(view->tcbManager);
-        GFL_MessageDataFree(view->msgData);
+        GFL_MessageDataFree(view->messageData);
         GFL_WordSetSystemFree(view->wordSet);
         GFL_FontFree(view->font);
         GFL_StringBufFree(view->message);
@@ -1794,7 +1794,7 @@ static void WifiBSubwayView_Print(WifiBSubwayView *view, u32 message) {
         PrintStream_Delete(view->stream);
         view->stream = NULL;
     }
-    GFL_MessageDataLoadStringBuffer(view->msgData, message, view->message);
+    GFL_MessageDataLoadStringBuffer(view->messageData, message, view->message);
     GFL_WordSetFormatStringBuffer(view->wordSet, view->expanded, view->message);
     GFL_BitmapFill(BmpWindow_GetBitmap(view->window), 15);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);

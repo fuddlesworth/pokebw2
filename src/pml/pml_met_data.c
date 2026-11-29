@@ -109,20 +109,20 @@ void setDreamRadarPokemonMetInfo(BoxPkm *pkm) {
 }
 
 static void PML_UtilSetNPokemonMetData(BoxPkm *pkm, u32 placeName, HeapID heapId) {
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *name;
 
     PML_PkmClearMetParams(pkm, FALSE);
     PML_PkmSetMetParams(pkm, placeName, TRUE);
     PML_PkmSyncMetLevel(pkm);
     PML_PkmSyncOriginGame(pkm);
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_FILE_MEMO, heapId);
-    name = GFL_MessageDataLoadStringBufferNew(msgData, MEMO_N_NAME);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_FILE_MEMO, heapId);
+    name = GFL_MessageDataLoadStringBufferNew(messageData, MEMO_N_NAME);
     PML_PkmSetParam(pkm, PKM_PARAM_OT_NAME, (u32)name);
     PML_PkmSetParam(pkm, PKM_PARAM_OT_GENDER, GENDER_MALE);
     PML_PkmSetParam(pkm, PKM_PARAM_ID, N_TRAINER_ID);
     GFL_StringBufFree(name);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
 }
 
 static void PML_PkmClearMetParams(BoxPkm *pkm, BOOL isMet) {

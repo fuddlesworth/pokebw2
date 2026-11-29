@@ -136,13 +136,15 @@ static void PokemonTradeSave_StepEventMessage1(PokemonTradeWork *work) {
         GFL_SoundBGMPlay(SEQ_ME_POKEGET, 0xffff);
         GFL_SoundBGMFadeIn(6);
         if (work->type == TRADE_TYPE_GTS_WITHDRAW) {
-            GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_TakenOut, work->stringBufferTemplate);
+            GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_TakenOut, work->stringBufferTemplate);
         } else if (work->type == TRADE_TYPE_GTS_TRADE) {
-            GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_SentOver_2, work->stringBufferTemplate);
+            GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_SentOver_2,
+                                            work->stringBufferTemplate);
         } else if (work->recvPkmReturns != 0) {
-            GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_CameBackFrom, work->stringBufferTemplate);
+            GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_CameBackFrom,
+                                            work->stringBufferTemplate);
         } else {
-            GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_SentOver, work->stringBufferTemplate);
+            GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_SentOver, work->stringBufferTemplate);
         }
         if (PokemonTrade_IsNegotiationType(work)) {
             pkm = PokemonTrade_GetPkm(work, 0);
@@ -173,12 +175,12 @@ static void PokemonTradeSave_StepEventMessage2(PokemonTradeWork *work) {
         copyVarForText(work->wordSet, 0, work->partnerInfo);
         if (work->type != TRADE_TYPE_GTS_WITHDRAW && work->type != TRADE_TYPE_GTS_TRADE) {
             if (work->recvPkmReturns != 0) {
-                GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_WelcomeBack,
+                GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_WelcomeBack,
                                                 work->stringBufferTemplate);
                 GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBuffer, work->stringBufferTemplate);
                 PokemonTradeSave_OpenMessageWindowAtPosition(work, TRUE, 0);
             } else {
-                GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_TakeGoodCare,
+                GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_TakeGoodCare,
                                                 work->stringBufferTemplate);
                 GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBuffer, work->stringBufferTemplate);
                 PokemonTradeSave_OpenMessageWindowAtPosition(work, TRUE, 0);
@@ -587,7 +589,7 @@ static void PokemonTradeSave_StepRegisterReceived(PokemonTradeWork *work) {
     addPkmToDex(GameData_GetPokedex(work->gameData), pkm);
     if (work->param->box != BoxSaveAccessor_GetAvailableBoxCount(work->boxes) &&
         PML_ItemIsMail(PokemonParty_GetParam(PokemonParty_GetPkm(work->param->party, 0), PKM_PARAM_ITEM, NULL))) {
-        GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_MailHeldByPokemon, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_MailHeldByPokemon, work->stringBuffer);
         PokemonTradeSave_OpenMessageWindowTop(work);
         PokemonTrade_SetState(work, PokemonTradeSave_StepWaitEvolutionMessage);
         work->timer = 0;
@@ -624,7 +626,7 @@ static void PokemonTradeSave_StepCheckEvolution(PokemonTradeWork *work) {
                 return;
             }
         }
-        GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_StoppingCommunicationsPleaseWait,
+        GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_StoppingCommunicationsPleaseWait,
                                         work->stringBuffer);
         PokemonTradeSave_OpenMessageWindowTop(work);
         PokemonTradeSave_ShowTimeIcon(work);
@@ -635,7 +637,7 @@ static void PokemonTradeSave_StepCheckEvolution(PokemonTradeWork *work) {
 
 void PokemonTradeSave_StepSaveCancelNotice(PokemonTradeWork *work) {
     PokemonTradeSave_CreateMessageResources(work);
-    GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_StoppingCommunicationsPleaseWait,
+    GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_StoppingCommunicationsPleaseWait,
                                     work->stringBuffer);
     work->cursorImage = LoadCursorImageEndOfHeap(6, 15, 0, work->heapId);
     PokemonTradeSave_OpenMessageWindowTop(work);

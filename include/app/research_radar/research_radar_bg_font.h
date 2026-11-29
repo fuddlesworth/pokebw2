@@ -33,7 +33,7 @@ typedef struct {
     BOOL centered;
 } BGFontSetup;
 
-BGFont *BGFont_Create(const BGFontSetup *setup, Font *font, MsgData *msgData, HeapID heapId);
+BGFont *BGFont_Create(const BGFontSetup *setup, Font *font, MsgData *messageData, HeapID heapId);
 void BGFont_Delete(BGFont *bgFont);
 void BGFont_PrintMessage(BGFont *bgFont, u32 stringId);
 void BGFont_PrintString(BGFont *bgFont, const StrBuf *str);

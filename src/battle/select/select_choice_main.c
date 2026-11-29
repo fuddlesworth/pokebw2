@@ -865,18 +865,18 @@ static void BattleChoiceMain_UpdateCursor(BattleChoiceWork *work, BOOL show, int
 }
 
 static void BattleChoiceMain_SetChoicePalette(BattleChoiceWork *work, int layout, int choice, int palette) {
-    s16 pal;
+    s16 choicePalette;
     const BattleChoiceRect *rects = sBattleChoiceChoiceRectTables[layout];
     s16 x = rects[choice].x;
     s16 y = rects[choice].y;
     s16 width = rects[choice].width;
     s16 height = rects[choice].height;
 
-    pal = palette;
-    if (pal == PALETTE_DEFAULT) {
-        pal = sBattleChoiceChoicePalettes[choice];
+    choicePalette = palette;
+    if (choicePalette == PALETTE_DEFAULT) {
+        choicePalette = sBattleChoiceChoicePalettes[choice];
     }
-    GFL_BGSystemSetScriptPaletteNumber(BG_FLASH, x, y, width, height, pal);
+    GFL_BGSystemSetScriptPaletteNumber(BG_FLASH, x, y, width, height, choicePalette);
     GFL_BGSystemLoadScript(BG_FLASH);
 }
 

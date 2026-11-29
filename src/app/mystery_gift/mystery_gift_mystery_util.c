@@ -59,7 +59,7 @@ struct MysteryTextWin {
     const MysteryTextWindowEntry *entries;
     u32 count;
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     MysteryTextLine *lines[0];
 };
 
@@ -142,7 +142,7 @@ struct MysteryOamText {
 };
 
 static void MysteryTextLine_ClearScreen(MysteryTextLine *line);
-static void MysteryTextLine_PrintMessage(MysteryTextLine *line, MsgData *msgData, u32 msgId, Font *font);
+static void MysteryTextLine_PrintMessage(MysteryTextLine *line, MsgData *messageData, u32 messageId, Font *font);
 static void MysteryTextLine_Flush(MysteryTextLine *line);
 static void MysteryTextLine_GetPosition(const MysteryTextLine *line, Font *font, MysteryPosition *pos);
 static void Mystery_AlignText(u32 align, const MysteryPosition *pos, GFLBitmap *bitmap, const StrBuf *str, Font *font,
@@ -202,11 +202,11 @@ static void MysteryTextLine_ClearScreen(MysteryTextLine *line) {
     BmpWindow_ClearScreen(line->window);
 }
 
-static void MysteryTextLine_PrintMessage(MysteryTextLine *line, MsgData *msgData, u32 msgId, Font *font) {
+static void MysteryTextLine_PrintMessage(MysteryTextLine *line, MsgData *messageData, u32 messageId, Font *font) {
     MysteryPosition pos;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(line->window), line->color & 0x1f);
-    GFL_MessageDataLoadStringBuffer(msgData, msgId, line->str);
+    GFL_MessageDataLoadStringBuffer(messageData, messageId, line->str);
     MysteryTextLine_GetPosition(line, font, &pos);
     PrintWindow_Print(&line->printWindow, line->queue, pos.x, pos.y, line->str, font, line->color);
 }
@@ -389,8 +389,8 @@ void MysteryMessageWindow_Update(MysteryMsgWin *win) {
     GFL_TCBExManagerUpdate(win->tcbManager);
 }
 
-void MysteryMessageWindow_Print(MysteryMsgWin *win, MsgData *msgData, u32 msgId, u32 mode) {
-    GFL_MessageDataLoadStringBuffer(msgData, msgId, win->str);
+void MysteryMessageWindow_Print(MysteryMsgWin *win, MsgData *messageData, u32 messageId, u32 mode) {
+    GFL_MessageDataLoadStringBuffer(messageData, messageId, win->str);
     MysteryMessageWindow_PrintString(win, mode);
 }
 
@@ -466,13 +466,13 @@ MysteryYesNo *MysteryYesNo_Create(const MysteryYesNoSetup *setup, HeapID heapId)
     PrintWindow_Init(&menu->printWindow, menu->window);
     menu->options = ListMenuCore_CreateOptionList(setup->count, heapId);
     for (i = 0; i < setup->count; i++) {
-        ListMenuCore_AppendMessageOption(menu->options, setup->msgData, setup->messageIds[i], i, heapId);
+        ListMenuCore_AppendMessageOption(menu->options, setup->messageData, setup->messageIds[i], i, heapId);
     }
     header = sYesNoHeader;
     header.options = menu->options;
     header.count = setup->count;
     header.maxShown = setup->count;
-    header.msgData = setup->msgData;
+    header.messageData = setup->messageData;
     header.printWindow = &menu->printWindow;
     header.queue = setup->queue;
     header.font = setup->font;
@@ -503,7 +503,8 @@ u32 MysteryYesNo_Update(MysteryYesNo *menu) {
 }
 
 MysteryTextWin *MysteryTextWindow_Create(BOOL deferFlush, const MysteryTextWindowEntry *entries, u32 count, u16 bg,
-                                         u8 palette, PrintQueue *queue, MsgData *msgData, Font *font, HeapID heapId) {
+                                         u8 palette, PrintQueue *queue, MsgData *messageData, Font *font,
+                                         HeapID heapId) {
     u32 i = 0;
     MysteryTextWin *win = GFL_HeapAllocate(heapId, sizeof(MysteryTextWin) + count * sizeof(MysteryTextLine *), FALSE,
                                            "mystery_util.c", 894);
@@ -512,7 +513,7 @@ MysteryTextWin *MysteryTextWindow_Create(BOOL deferFlush, const MysteryTextWindo
     win->entries = entries;
     win->count = count;
     win->font = font;
-    win->msgData = msgData;
+    win->messageData = messageData;
     for (i = 0; i < win->count; i++) {
         const MysteryTextWindowEntry *entry = &entries[i];
 
@@ -523,7 +524,7 @@ MysteryTextWin *MysteryTextWindow_Create(BOOL deferFlush, const MysteryTextWindo
         if (entry->str != NULL) {
             MysteryTextLine_PrintString(win->lines[i], entry->str, win->font);
         } else {
-            MysteryTextLine_PrintMessage(win->lines[i], msgData, entry->msgId, win->font);
+            MysteryTextLine_PrintMessage(win->lines[i], messageData, entry->messageId, win->font);
         }
     }
     return win;
@@ -615,7 +616,7 @@ void MysteryTextWindowCopy_Print(MysteryTextWinCopy *copy, const MysteryTextWind
             if (update->str != NULL) {
                 GFL_StringBufCopy(str, update->str);
             } else {
-                GFL_MessageDataLoadStringBuffer(copy->textWindow->msgData, update->msgId, str);
+                GFL_MessageDataLoadStringBuffer(copy->textWindow->messageData, update->messageId, str);
             }
             PrintQueue_PrintColor(queue, copy->bitmaps[i], pos.x, pos.y, str, copy->textWindow->font, update->color);
         }
@@ -671,14 +672,14 @@ MysteryList *MysteryList_Create(const MysteryListSetup *setup, HeapID heapId) {
 
             entry->y += setup->offsetY;
             entries[i].x += setup->offsetX;
-            if (setup->msgData != NULL) {
-                entry->str = GFL_MessageDataLoadStringBufferNew(setup->msgData, setup->items[i]);
+            if (setup->messageData != NULL) {
+                entry->str = GFL_MessageDataLoadStringBufferNew(setup->messageData, setup->items[i]);
             } else {
                 entry->str = GFL_StringBufClone((StrBuf *)setup->items[i], HEAPID_TAIL(heapId));
             }
         }
         list->textWindow = MysteryTextWindow_Create(FALSE, entries, list->count, setup->bg, setup->palette,
-                                                    setup->queue, setup->msgData, setup->font, heapId);
+                                                    setup->queue, setup->messageData, setup->font, heapId);
         for (i = 0; i < list->count; i++) {
             if (entries[i].str != NULL) {
                 GFL_StringBufFree(entries[i].str);
@@ -856,11 +857,11 @@ void MysteryOamText_Clear(MysteryOamText *oamText) {
     BmpOam_ActorBmpTrans(oamText->actor);
 }
 
-void MysteryOamText_Print(MysteryOamText *oamText, MsgData *msgData, u32 msgId, Font *font) {
+void MysteryOamText_Print(MysteryOamText *oamText, MsgData *messageData, u32 messageId, Font *font) {
     MysteryPosition pos;
 
     GFL_BitmapFill(oamText->bitmap, oamText->color & 0x1f);
-    GFL_MessageDataLoadStringBuffer(msgData, msgId, oamText->str);
+    GFL_MessageDataLoadStringBuffer(messageData, messageId, oamText->str);
     MysteryOamText_GetPosition(oamText, font, &pos);
     PrintQueue_PrintColor(oamText->queue, oamText->bitmap, pos.x, pos.y, oamText->str, font, oamText->color);
     oamText->printing = TRUE;

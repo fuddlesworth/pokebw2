@@ -9,7 +9,7 @@ typedef struct {
     FieldActor *actor;
     int range;
     u32 dir;
-    u32 scrId;
+    u32 scriptId;
     u32 trainerId;
     u32 kind;
 } TrainerClashData;

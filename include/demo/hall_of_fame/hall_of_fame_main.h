@@ -135,13 +135,13 @@ typedef struct {
     u8 ptcWork[HALL_OF_FAME_DEMO_PTC_COUNT][HALL_OF_FAME_DEMO_PTC_WORK_SIZE];
     Font *font;
     Font *fontSmall;
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     StrBuf *stringBuffer;
     CellActorUnit *cellUnit;
     CellActor *cellActor[HALL_OF_FAME_DEMO_OBJ_COUNT];
     u32 characterResource[HALL_OF_FAME_DEMO_CHARACTER_COUNT];
-    u32 palRes[HALL_OF_FAME_DEMO_PALETTE_COUNT];
+    u32 paletteResource[HALL_OF_FAME_DEMO_PALETTE_COUNT];
     u32 celResource[HALL_OF_FAME_DEMO_CEL_COUNT];
     CellActorRenderer *renderer;
     BmpOamSys *bmpOam;

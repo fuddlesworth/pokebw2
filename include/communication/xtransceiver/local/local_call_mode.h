@@ -19,7 +19,7 @@ enum {
 struct LocalTvtCallModeSetup {
     GameSystem *gsys;
     GameData *gameData;
-    LocalTvtChara *chara;
+    LocalTvtChara *character;
     LocalTvtMessage *message;
     CellActorUnit *unit;
     // LOCAL_TVT_CALL_MODE_*

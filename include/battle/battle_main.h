@@ -83,7 +83,7 @@ typedef struct {
 // A choice the player is offered in a Pokestar Studios scene
 typedef struct {
     // -1 for none
-    s16 msgId;
+    s16 messageId;
     s16 messageId2;
     // The move index the foe's AI uses once the choice is made (BattleStudioWork)
     s16 aiMoveIndex;

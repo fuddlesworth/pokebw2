@@ -3480,7 +3480,7 @@ static void BattleViewEffectVM_InitEmitter(SPLEmitter *emitter) {
     VecFx32 vec;
     VecFx32 flat;
     VecFx32 rotAxis;
-    VecFx32 cameraPos;
+    VecFx32 cameraPosition;
     u16 spinAxis;
     VecFx16 emitterAxis;
     u16 angle;
@@ -3747,11 +3747,11 @@ static void BattleViewEffectVM_InitEmitter(SPLEmitter *emitter) {
         if (param->cameraScale != 0) {
             // Particle_GetCameraPosition and Particle_SetCameraPosition take the emitter here, though
             // gfl/g3d/g3d_particle.h types them for a system
-            Particle_GetCameraPosition((ParticleSystem *)emitter, &cameraPos);
-            cameraPos.x = FX_MUL(cameraPos.x, param->cameraScale);
-            cameraPos.y = FX_MUL(cameraPos.y, param->cameraScale);
-            cameraPos.z = FX_MUL(cameraPos.z, param->cameraScale);
-            Particle_SetCameraPosition((ParticleSystem *)emitter, &cameraPos);
+            Particle_GetCameraPosition((ParticleSystem *)emitter, &cameraPosition);
+            cameraPosition.x = FX_MUL(cameraPosition.x, param->cameraScale);
+            cameraPosition.y = FX_MUL(cameraPosition.y, param->cameraScale);
+            cameraPosition.z = FX_MUL(cameraPosition.z, param->cameraScale);
+            Particle_SetCameraPosition((ParticleSystem *)emitter, &cameraPosition);
             amplifier = ParticleEmitter_GetInitVelPositionAmplifier(emitter);
             ParticleEmitter_SetInitVelPositionAmplifier(emitter, (fx16)FX_MUL(amplifier, param->cameraScale));
             amplifier = ParticleEmitter_GetInitVelAxisAmplifier(emitter);

@@ -130,7 +130,7 @@ typedef struct {
     s8 shakeFrame;
     u8 shakeWait;
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     PrintQueue *queue;
     BmpWin *nameWindow;
     BmpWin *scoreWindow;
@@ -288,7 +288,7 @@ static void XtransceiverCommGame_FreeTargetResources(CtvtGame *game);
 static void XtransceiverCommGame_LoadBalloonResources(CtvtGame *game, HeapID heapId, ArcTool *arc);
 static void XtransceiverCommGame_FreeBalloonResources(CtvtGame *game);
 static void XtransceiverCommGame_LoadResultScenes(CtvtGame *game, HeapID heapId);
-static void XtransceiverCommGame_PrintMessage(CommTvtWork *sys, CtvtGame *game, u32 msgId);
+static void XtransceiverCommGame_PrintMessage(CommTvtWork *sys, CtvtGame *game, u32 messageId);
 static void XtransceiverCommGame_DrawTimeBar(CtvtGame *game);
 static BOOL XtransceiverCommGame_CheckQuit(CommTvtWork *sys, CtvtGame *game);
 static AppTaskMenu *XtransceiverCommGame_CreateReplayMenu(CommTvtWork *sys, CtvtGame *game);
@@ -1597,7 +1597,7 @@ static void XtransceiverCommGame_InitTargets(CommTvtWork *sys, CtvtGame *game) {
     u8 memberCount = CommXtransceiver_GetMemberCount(sys);
     u8 i;
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     PrintQueue *queue;
     StrBuf *str;
     StrBuf *format;
@@ -1667,9 +1667,9 @@ static void XtransceiverCommGame_InitTargets(CommTvtWork *sys, CtvtGame *game) {
         XtransceiverCommGameTarget_Init(&game->targets[i]);
     }
     font = CommXtransceiver_GetFont(sys);
-    msgData = CommXtransceiver_GetMessageData(sys);
+    messageData = CommXtransceiver_GetMessageData(sys);
     queue = CommXtransceiver_GetPrintQueue(sys);
-    str = GFL_MessageDataLoadStringBufferNew(msgData, 64);
+    str = GFL_MessageDataLoadStringBufferNew(messageData, 64);
     width = GFL_FontGetBlockWidth(str, font, 0);
     PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(game->titleWindow), 64 - width / 2, 12, str, font, 0x440);
     GFL_StringBufFree(str);
@@ -1679,8 +1679,8 @@ static void XtransceiverCommGame_InitTargets(CommTvtWork *sys, CtvtGame *game) {
     wordSet = GFL_WordSetSystemCreateDefault(game->heapId);
     str = GFL_StringBufCreate(128, game->heapId);
     GFL_BitmapFill(BmpWindow_GetBitmap(game->infoWindow), 15);
-    format = GFL_MessageDataLoadStringBufferNew(msgData, 59);
-    name = GFL_MessageDataLoadStringBufferNew(msgData, 67 + selfNetId);
+    format = GFL_MessageDataLoadStringBufferNew(messageData, 59);
+    name = GFL_MessageDataLoadStringBufferNew(messageData, 67 + selfNetId);
     GFL_WordSetSetStringBuffer(wordSet, 0, name, 0, 1, 2);
     GFL_StringBufFree(name);
     GFL_WordSetFormatStringBuffer(wordSet, str, format);
@@ -1707,7 +1707,7 @@ static void XtransceiverCommGame_InitBalloons(CommTvtWork *sys, CtvtGame *game) 
     u8 i;
     u8 pos;
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     PrintQueue *queue;
     StrBuf *str;
     u8 width;
@@ -1815,9 +1815,9 @@ static void XtransceiverCommGame_InitBalloons(CommTvtWork *sys, CtvtGame *game) 
             GFL_TCBManagerAddTask(game->tcbManager, XtransceiverCommGame_BalloonTask, game->balloons[i], 1);
     }
     font = CommXtransceiver_GetFont(sys);
-    msgData = CommXtransceiver_GetMessageData(sys);
+    messageData = CommXtransceiver_GetMessageData(sys);
     queue = CommXtransceiver_GetPrintQueue(sys);
-    str = GFL_MessageDataLoadStringBufferNew(msgData, 64);
+    str = GFL_MessageDataLoadStringBufferNew(messageData, 64);
     width = GFL_FontGetBlockWidth(str, font, 0);
     PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(game->titleWindow), 64 - width / 2, 12, str, font, 0x440);
     GFL_StringBufFree(str);
@@ -1825,7 +1825,7 @@ static void XtransceiverCommGame_InitBalloons(CommTvtWork *sys, CtvtGame *game) 
     BmpWindow_FlushMap(game->titleWindow);
     game->titlePending = TRUE;
     GFL_BitmapFill(BmpWindow_GetBitmap(game->infoWindow), 15);
-    str = GFL_MessageDataLoadStringBufferNew(msgData, 60);
+    str = GFL_MessageDataLoadStringBufferNew(messageData, 60);
     PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(game->infoWindow), 0, 0, str, font, 0x440);
     GFL_StringBufFree(str);
     BmpWindow_FlushChar(game->infoWindow);
@@ -2922,10 +2922,10 @@ static void XtransceiverCommGame_LoadResultScenes(CtvtGame *game, HeapID heapId)
     GFL_G3DActorBindAnim(actor, 0);
 }
 
-static void XtransceiverCommGame_PrintMessage(CommTvtWork *sys, CtvtGame *game, u32 msgId) {
+static void XtransceiverCommGame_PrintMessage(CommTvtWork *sys, CtvtGame *game, u32 messageId) {
     HeapID heapId = CommXtransceiver_GetHeapId(sys);
     Font *font = CommXtransceiver_GetFont(sys);
-    MsgData *msgData = CommXtransceiver_GetMessageData(sys);
+    MsgData *messageData = CommXtransceiver_GetMessageData(sys);
     PrintQueue *queue = CommXtransceiver_GetPrintQueue(sys);
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(heapId);
     StrBuf *str = GFL_StringBufCreate(128, heapId);
@@ -2934,8 +2934,8 @@ static void XtransceiverCommGame_PrintMessage(CommTvtWork *sys, CtvtGame *game, 
 
     PrintQueue_Clear(queue);
     GFL_BitmapFill(BmpWindow_GetBitmap(game->messageWindow), 15);
-    format = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
-    name = GFL_MessageDataLoadStringBufferNew(msgData, XtransceiverCommGame_GetType(game) + 62);
+    format = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
+    name = GFL_MessageDataLoadStringBufferNew(messageData, XtransceiverCommGame_GetType(game) + 62);
     GFL_WordSetSetStringBuffer(wordSet, 0, name, 0, 1, 2);
     GFL_StringBufFree(name);
     GFL_WordSetFormatStringBuffer(wordSet, str, format);
@@ -3001,11 +3001,11 @@ static BOOL XtransceiverCommGame_CheckQuit(CommTvtWork *sys, CtvtGame *game) {
 static AppTaskMenu *XtransceiverCommGame_CreateReplayMenu(CommTvtWork *sys, CtvtGame *game) {
     AppTaskMenuInit init = { 0 };
     AppTaskMenuItem items[2] = { 0 };
-    MsgData *msgData = CommXtransceiver_GetMessageData(sys);
+    MsgData *messageData = CommXtransceiver_GetMessageData(sys);
     AppTaskMenu *menu;
 
-    items[0].str = GFL_MessageDataLoadStringBufferNew(msgData, 34);
-    items[1].str = GFL_MessageDataLoadStringBufferNew(msgData, 35);
+    items[0].str = GFL_MessageDataLoadStringBufferNew(messageData, 34);
+    items[1].str = GFL_MessageDataLoadStringBufferNew(messageData, 35);
     items[0].color = 0x39e3;
     items[1].color = 0x39e3;
     items[0].type = 0;
@@ -3205,16 +3205,16 @@ static void XtransceiverCommGame_SeparateTargets(CtvtGame *game) {
 static void XtransceiverCommGame_Separate(fx32 *x0, fx32 *y0, fx32 *x1, fx32 *y1, fx32 minDistance, u8 mode) {
     VecFx32 a;
     VecFx32 b;
-    fx32 dist;
+    fx32 distance;
     fx32 overlap;
     fx32 *right;
     fx32 *left;
 
     VEC_Set(&a, *x0, *y0, 0);
     VEC_Set(&b, *x1, *y1, 0);
-    dist = VEC_Distance(&a, &b);
-    if (dist < minDistance) {
-        overlap = minDistance - dist;
+    distance = VEC_Distance(&a, &b);
+    if (distance < minDistance) {
+        overlap = minDistance - distance;
         if (*x0 < *x1) {
             left = x0;
             right = x1;
@@ -3315,7 +3315,7 @@ static XtransceiverCommGamePlayer *XtransceiverCommGamePlayer_Create(CommTvtWork
     player->scoreWindow = BmpWindow_CreateDynamic(5, tileX + 4, tileY, 6, 4, 15, TRUE);
     GFL_BitmapFill(BmpWindow_GetBitmap(player->scoreWindow), 0);
     player->font = CommXtransceiver_GetFont(sys);
-    player->msgData = CommXtransceiver_GetMessageData(sys);
+    player->messageData = CommXtransceiver_GetMessageData(sys);
     player->queue = CommXtransceiver_GetPrintQueue(sys);
     player->scoreFormat = GFL_StringBufCreate(11, game->heapId);
     player->scoreString = GFL_StringBufCreate(11, game->heapId);
@@ -3394,7 +3394,7 @@ static void XtransceiverCommGame_UpdatePlayers(CtvtGame *game) {
 
 static void XtransceiverCommGamePlayer_Show(CommTvtWork *sys, XtransceiverCommGamePlayer *player) {
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     PrintQueue *queue;
     u8 y;
     WordSet *wordSet;
@@ -3404,7 +3404,7 @@ static void XtransceiverCommGamePlayer_Show(CommTvtWork *sys, XtransceiverCommGa
     }
     CellActor_SetVisible(player->icon, TRUE);
     CellActor_SetVisible(player->frame, TRUE);
-    msgData = player->msgData;
+    messageData = player->messageData;
     font = player->font;
     queue = player->queue;
     y = (player->pos + 1) * 2 + 8;
@@ -3416,7 +3416,7 @@ static void XtransceiverCommGamePlayer_Show(CommTvtWork *sys, XtransceiverCommGa
     BmpWindow_FlushMap(player->nameWindow);
     player->namePending = TRUE;
     wordSet = GFL_WordSetSystemCreateDefault(player->heapId);
-    GFL_MessageDataLoadStringBuffer(msgData, 66, player->scoreFormat);
+    GFL_MessageDataLoadStringBuffer(messageData, 66, player->scoreFormat);
     WordSetNumber(wordSet, 0, player->score, 3, 2, TRUE);
     GFL_WordSetFormatStringBuffer(wordSet, player->scoreString, player->scoreFormat);
     PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(player->scoreWindow), 0, y, player->scoreString, font, 0x440);
@@ -3438,7 +3438,7 @@ static void XtransceiverCommGame_SetScore(CtvtGame *game, u8 netId, u8 score) {
     u8 i;
     PrintQueue *queue;
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     u8 y;
     WordSet *wordSet;
 
@@ -3454,11 +3454,11 @@ static void XtransceiverCommGame_SetScore(CtvtGame *game, u8 netId, u8 score) {
     }
     queue = player->queue;
     font = player->font;
-    msgData = player->msgData;
+    messageData = player->messageData;
     y = player->rank * 2 + 8;
     GFL_BitmapFill(BmpWindow_GetBitmap(player->scoreWindow), 0);
     wordSet = GFL_WordSetSystemCreateDefault(player->heapId);
-    GFL_MessageDataLoadStringBuffer(msgData, 66, player->scoreFormat);
+    GFL_MessageDataLoadStringBuffer(messageData, 66, player->scoreFormat);
     WordSetNumber(wordSet, 0, score, 3, 2, TRUE);
     GFL_WordSetFormatStringBuffer(wordSet, player->scoreString, player->scoreFormat);
     PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(player->scoreWindow), 0, y, player->scoreString, font, 0x440);
@@ -3563,7 +3563,7 @@ static void XtransceiverCommGamePlayer_PlaceAtRank(XtransceiverCommGamePlayer *p
     CellActorPosition pos;
     s16 x;
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     PrintQueue *queue;
     u8 y;
     WordSet *wordSet;
@@ -3578,7 +3578,7 @@ static void XtransceiverCommGamePlayer_PlaceAtRank(XtransceiverCommGamePlayer *p
     BmpWindow_SetPositionY(player->nameWindow, pos.y / 8 - 2);
     BmpWindow_SetPositionX(player->scoreWindow, x / 8 + 4);
     BmpWindow_SetPositionY(player->scoreWindow, pos.y / 8 - 2);
-    msgData = player->msgData;
+    messageData = player->messageData;
     font = player->font;
     queue = player->queue;
     y = player->rank * 2 + 8;
@@ -3588,7 +3588,7 @@ static void XtransceiverCommGamePlayer_PlaceAtRank(XtransceiverCommGamePlayer *p
     BmpWindow_FlushMap(player->nameWindow);
     player->namePending = TRUE;
     wordSet = GFL_WordSetSystemCreateDefault(player->heapId);
-    GFL_MessageDataLoadStringBuffer(msgData, 66, player->scoreFormat);
+    GFL_MessageDataLoadStringBuffer(messageData, 66, player->scoreFormat);
     WordSetNumber(wordSet, 0, player->score, 3, 2, TRUE);
     GFL_WordSetFormatStringBuffer(wordSet, player->scoreString, player->scoreFormat);
     GFL_BitmapFill(BmpWindow_GetBitmap(player->scoreWindow), 0);

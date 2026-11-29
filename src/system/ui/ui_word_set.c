@@ -130,12 +130,12 @@ static void GFL_WordSetCopyStringBuffer(WordSet *wordSet, u32 index, const StrBu
 }
 
 static void GFL_WordSetLoadMessage(WordSet *wordSet, u32 index, u32 fileId, u32 messageId) {
-    MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, (u16)fileId, wordSet->heapId);
+    MsgData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, (u16)fileId, wordSet->heapId);
 
-    if (msgData != NULL) {
-        GFL_MessageDataLoadStringBuffer(msgData, messageId, wordSet->tmp);
+    if (messageData != NULL) {
+        GFL_MessageDataLoadStringBuffer(messageData, messageId, wordSet->tmp);
         GFL_WordSetCopyStringBuffer(wordSet, index, wordSet->tmp, NULL);
-        GFL_MessageDataFree(msgData);
+        GFL_MessageDataFree(messageData);
     }
 }
 
@@ -251,16 +251,17 @@ void GFL_WordSetLoadString(WordSet *wordSet, u32 index, const u16 *str) {
 }
 
 void loadCountryToStringBuffer(WordSet *wordSet, u32 index, u32 country) {
-    MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_COUNTRY_NAMES, wordSet->heapId);
+    MsgData *messageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_COUNTRY_NAMES, wordSet->heapId);
 
-    if (msgData != NULL) {
-        if (country < GFL_MessageDataGetLineCount(msgData)) {
-            GFL_MessageDataLoadStringBuffer(msgData, country, wordSet->tmp);
+    if (messageData != NULL) {
+        if (country < GFL_MessageDataGetLineCount(messageData)) {
+            GFL_MessageDataLoadStringBuffer(messageData, country, wordSet->tmp);
             GFL_WordSetCopyStringBuffer(wordSet, index, wordSet->tmp, NULL);
         } else {
             GFL_WordSetClearBuf(wordSet, index);
         }
-        GFL_MessageDataFree(msgData);
+        GFL_MessageDataFree(messageData);
     }
 }
 
@@ -268,16 +269,16 @@ void loadCountryAreaToStringBuffer(WordSet *wordSet, u32 index, u32 country, u32
     u32 fileId = fetchFileNumberOfDividedCountry(country);
 
     if (fileId != 0 && area != 0) {
-        MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, (u16)fileId, wordSet->heapId);
+        MsgData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, (u16)fileId, wordSet->heapId);
 
-        if (msgData != NULL) {
-            if (area < GFL_MessageDataGetLineCount(msgData)) {
-                GFL_MessageDataLoadStringBuffer(msgData, area, wordSet->tmp);
+        if (messageData != NULL) {
+            if (area < GFL_MessageDataGetLineCount(messageData)) {
+                GFL_MessageDataLoadStringBuffer(messageData, area, wordSet->tmp);
                 GFL_WordSetCopyStringBuffer(wordSet, index, wordSet->tmp, NULL);
-                GFL_MessageDataFree(msgData);
+                GFL_MessageDataFree(messageData);
                 return;
             }
-            GFL_MessageDataFree(msgData);
+            GFL_MessageDataFree(messageData);
         }
     }
     GFL_WordSetClearBuf(wordSet, index);
@@ -348,19 +349,19 @@ void loadJobAnswerToStringBuffer(WordSet *wordSet, u32 index, u8 job) {
 }
 
 void loadBattleInstituteMessageForDisplay(WordSet *wordSet, u32 index, u32 rank) {
-    MsgData *msgData =
+    MsgData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10440, wordSet->heapId);
 
     GFL_WordSetClearBuf(wordSet, index);
     // BUG: the message data is not freed when the rank is out of range
-    if (rank <= 6 && msgData != NULL) {
-        GFL_MessageDataLoadStringBuffer(msgData, rank + 0x2b, wordSet->tmp);
+    if (rank <= 6 && messageData != NULL) {
+        GFL_MessageDataLoadStringBuffer(messageData, rank + 0x2b, wordSet->tmp);
         GFL_WordSetCopyStringBuffer(wordSet, index, wordSet->tmp, NULL);
-        GFL_MessageDataFree(msgData);
+        GFL_MessageDataFree(messageData);
     }
 #ifdef BUGFIX
-    else if (msgData != NULL) {
-        GFL_MessageDataFree(msgData);
+    else if (messageData != NULL) {
+        GFL_MessageDataFree(messageData);
     }
 #endif
 }

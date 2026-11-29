@@ -95,9 +95,9 @@ BeaconViewMenu *BeaconViewMenu_Create(u8 bg, u8 palette, Font *font, PrintQueue 
 
     menu->heapId = heapId;
     menu->res = AppTaskMenuResource_Create(bg, palette, font, queue, heapId);
-    menu->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BEACON_VIEW_COMMON, heapId);
+    menu->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BEACON_VIEW_COMMON, heapId);
     for (i = 0; i < BEACON_VIEW_MENU_STRING_MAX; i++) {
-        menu->strs[i] = GFL_MessageDataLoadStringBufferNew(menu->msgData, i);
+        menu->strs[i] = GFL_MessageDataLoadStringBufferNew(menu->messageData, i);
     }
     for (i = 0; i < BEACON_VIEW_MENU_BUTTON_MAX; i++) {
         menu->buttons[i].item.str = NULL;
@@ -119,7 +119,7 @@ void BeaconViewMenu_Free(BeaconViewMenu *menu) {
     for (i = 0; i < BEACON_VIEW_MENU_STRING_MAX; i++) {
         GFL_StringBufFree(menu->strs[i]);
     }
-    GFL_MessageDataFree(menu->msgData);
+    GFL_MessageDataFree(menu->messageData);
     AppTaskMenuResource_Free(menu->res);
     GFL_HeapFree(menu);
 }

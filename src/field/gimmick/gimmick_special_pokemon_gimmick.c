@@ -500,20 +500,20 @@ void SpecialPokemonGimmick_HideActor2(GameSystem *gsys) {
 
 static void SpecialPokemonGimmick_InitScene(SpecialPokemonGimmickWork *work) {
     s32 anm;
-    s32 anmCount;
+    s32 animCount;
     u16 actor;
     SRTMatrix *matrix;
 
     FieldExpObj_AddScene(work->system, &sSceneD, 0);
     for (actor = 0; actor < 6; actor++) {
-        anmCount = sActorAnimCounts[actor];
+        animCount = sActorAnimCounts[actor];
         matrix = FieldExpObj_GetActorMatrixPtr(work->system, 0, actor);
         matrix->translation.x = sActorPositions[actor].x;
         matrix->translation.y = sActorPositions[actor].y;
         matrix->translation.z = sActorPositions[actor].z;
         FieldExpObj_SetActorCulling(work->system, 0, actor, 1);
         FieldExpObj_SetActorHidden(work->system, 0, actor, TRUE);
-        for (anm = 0; anm < anmCount; anm++) {
+        for (anm = 0; anm < animCount; anm++) {
             FieldExpObjAnm *info = FieldExpObj_GetAnimInfo(work->system, 0, actor, anm);
 
             FieldExpObjAnim_SetLooped(info, FALSE);

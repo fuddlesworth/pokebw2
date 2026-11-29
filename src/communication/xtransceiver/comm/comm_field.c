@@ -128,7 +128,7 @@ struct CommXtransceiverFieldWork {
     BmpWin *windows[WINDOW_COUNT];
     BmpWin *nameWindow;
     ButtonMan *buttonManager;
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     Font *font;
     StrBuf *formatBuffer;
@@ -207,7 +207,7 @@ static void CommXtransceiverField_QueueStartExit(CommXtransceiverFieldWork *work
 static void CommXtransceiverField_Idle(CommXtransceiverFieldWork *work);
 static void CommXtransceiverField_StartPress(CommXtransceiverFieldWork *work);
 static BOOL CommXtransceiverField_OnButton(u32 button, CommXtransceiverFieldWork *work);
-static void CommXtransceiverField_DrawWindowText(u32 index, u32 msgId, BOOL redraw, BOOL format,
+static void CommXtransceiverField_DrawWindowText(u32 index, u32 messageId, BOOL redraw, BOOL format,
                                                  CommXtransceiverFieldWork *work);
 static void CommXtransceiverField_UpdateStatus(CommXtransceiverFieldWork *work);
 static void CommXtransceiverField_Run(CommXtransceiverFieldWork *work);
@@ -384,7 +384,7 @@ static void CommXtransceiverField_CreateWindows(int count, const u32 *messageIds
         work->windows[j] =
             BmpWindow_CreateDynamic(7, params[j].x, params[j].y, params[j].width, params[j].height, 13, FALSE);
         GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[j]), 0);
-        GFL_MessageDataLoadStringBuffer(work->msgData, messageIds[j], work->textBuffer);
+        GFL_MessageDataLoadStringBuffer(work->messageData, messageIds[j], work->textBuffer);
         if (centersX != NULL) {
             x = centersX[j] - GFL_FontGetBlockWidth(work->textBuffer, work->font, 0) / 2;
         } else {
@@ -577,7 +577,7 @@ static void CommXtransceiverField_InitGraphics(CommXtransceiverFieldWork *work) 
     work->formatBuffer = GFL_StringBufCreate(200, work->heapId);
     work->nameWindow = BmpWindow_CreateDynamic(5, 16, 10, 10, 2, 13, FALSE);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, 26, work->heapId);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, 26, work->heapId);
     arc = GFL_ArcSystemCreateFileHandle(ARCID_GSYNC_MENU, work->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 0, PALTYPE_MAIN_BG, 0, 0, work->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 1, PALTYPE_SUB_BG, 0, 0, work->heapId);
@@ -623,7 +623,7 @@ static void CommXtransceiverField_FreeGraphics(CommXtransceiverFieldWork *work) 
     GFL_BGSystemFreeCharMemory(5, (u16)work->frameChars, (u16)(work->frameChars >> 16));
     GFL_BGSystemReleaseBG(5);
     GFL_BGSystemReleaseBG(4);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_FontFree(work->font);
     GFL_StringBufFree(work->textBuffer);
     GFL_StringBufFree(work->formatBuffer);
@@ -707,7 +707,7 @@ static BOOL CommXtransceiverField_OnButton(u32 button, CommXtransceiverFieldWork
     return TRUE;
 }
 
-static void CommXtransceiverField_DrawWindowText(u32 index, u32 msgId, BOOL redraw, BOOL format,
+static void CommXtransceiverField_DrawWindowText(u32 index, u32 messageId, BOOL redraw, BOOL format,
                                                  CommXtransceiverFieldWork *work) {
     if (work->windows[index] != NULL && redraw == 0) {
         return;
@@ -719,10 +719,10 @@ static void CommXtransceiverField_DrawWindowText(u32 index, u32 msgId, BOOL redr
     }
     GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[index]), 0);
     if (format != 0) {
-        GFL_MessageDataLoadStringBuffer(work->msgData, msgId, work->formatBuffer);
+        GFL_MessageDataLoadStringBuffer(work->messageData, messageId, work->formatBuffer);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->textBuffer, work->formatBuffer);
     } else {
-        GFL_MessageDataLoadStringBuffer(work->msgData, msgId, work->textBuffer);
+        GFL_MessageDataLoadStringBuffer(work->messageData, messageId, work->textBuffer);
     }
     GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(work->windows[index]), 0, 0, work->textBuffer, work->font,
                                    TEXT_COLOR);
@@ -787,14 +787,14 @@ static void CommXtransceiverField_UpdateStatus(CommXtransceiverFieldWork *work) 
         case 0:
             CellActor_SetVisible(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_LEGACY_NOTICE], FALSE);
             CommXtransceiverField_FreeWindow7(COMM_XTRANSCEIVER_FIELD_WINDOW_LEGACY_NOTICE, work);
-            GFL_MessageDataLoadStringBuffer(work->msgData, Bank0026_Text_Entralink, work->textBuffer);
+            GFL_MessageDataLoadStringBuffer(work->messageData, Bank0026_Text_Entralink, work->textBuffer);
             CommXtransceiverField_CreateWindow(COMM_XTRANSCEIVER_FIELD_WINDOW_ENTRALINK, work, &sMessageWindow,
                                                sTitleCenterX, sTitleCenterY);
             break;
         case 1:
             CellActor_SetVisible(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_LEGACY_NOTICE], FALSE);
             CommXtransceiverField_FreeWindow7(COMM_XTRANSCEIVER_FIELD_WINDOW_LEGACY_NOTICE, work);
-            GFL_MessageDataLoadStringBuffer(work->msgData, Bank0026_Text_Empty_8, work->textBuffer);
+            GFL_MessageDataLoadStringBuffer(work->messageData, Bank0026_Text_Empty_8, work->textBuffer);
             CommXtransceiverField_CreateWindow(COMM_XTRANSCEIVER_FIELD_WINDOW_ENTRALINK, work, &sCallWindow,
                                                sTitleCenterX, sTitleCenterY);
             break;
@@ -805,14 +805,14 @@ static void CommXtransceiverField_UpdateStatus(CommXtransceiverFieldWork *work) 
             CellActor_SetVisible(work->actors[COMM_XTRANSCEIVER_FIELD_ACTOR_LEGACY_NOTICE], FALSE);
             CommXtransceiverField_FreeWindow7(COMM_XTRANSCEIVER_FIELD_WINDOW_LEGACY_NOTICE, work);
             WordSetNumber(work->wordSet, 0, caller, 1, 0, TRUE);
-            GFL_MessageDataLoadStringBuffer(work->msgData, Bank0026_Text_Empty_9, work->formatBuffer);
+            GFL_MessageDataLoadStringBuffer(work->messageData, Bank0026_Text_Empty_9, work->formatBuffer);
             GFL_WordSetFormatStringBuffer(work->wordSet, work->textBuffer, work->formatBuffer);
             CommXtransceiverField_CreateWindow(COMM_XTRANSCEIVER_FIELD_WINDOW_ENTRALINK, work, &sCallWindow,
                                                sTitleCenterX, sTitleCenterY);
             break;
         }
         case 3:
-            GFL_MessageDataLoadStringBuffer(work->msgData, Bank0026_Text_Empty_10, work->textBuffer);
+            GFL_MessageDataLoadStringBuffer(work->messageData, Bank0026_Text_Empty_10, work->textBuffer);
             CommXtransceiverField_CreateWindow(COMM_XTRANSCEIVER_FIELD_WINDOW_ENTRALINK, work, &sCallWindow,
                                                sTitleCenterX, sTitleCenterY);
             if (Intrude_GetRequesterStatus(comm, work->textBuffer)) {
@@ -837,7 +837,7 @@ static void CommXtransceiverField_Run(CommXtransceiverFieldWork *work) {
 
 static void CommXtransceiverField_InitMessage(CommXtransceiverFieldWork *work) {
     work->unusedMessage = GFL_StringBufCreate(100, work->heapId);
-    GFL_MessageDataLoadStringBuffer(work->msgData, Bank0026_Text_Empty_3, work->unusedMessage);
+    GFL_MessageDataLoadStringBuffer(work->messageData, Bank0026_Text_Empty_3, work->unusedMessage);
     work->statusColor = TEXT_COLOR;
     work->statusFlags = 1;
     GFL_StringBufFree(work->unusedMessage);

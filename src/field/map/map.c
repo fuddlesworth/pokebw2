@@ -416,7 +416,7 @@ u32 FieldRoutine_MapLoad(GameSystem *gsys, Field *field) {
         field->asyncProcManager = FieldAsyncProcManager_Create(field, field->heapId, 0x20);
         field->particleSystem = FieldParticle_Create(HEAPID_FIELD_PARTICLE);
         field->g3dCutin = Field3DCutin_Create(HEAPID_FIELD_PARTICLE, field->particleSystem);
-        field->encEff = EncounterEffect_Create(field->heapId, field);
+        field->encounterEffect = EncounterEffect_Create(field->heapId, field);
         FunfestGimmick_BindPlayer(field->funfestGimmick, field->fieldEffects, field->player);
         field->dayCare =
             DayCare_Create(field->heapId, field, getDaycareBlockAddress(GameData_GetSaveControl(field->gameData)));
@@ -580,7 +580,7 @@ u32 FieldRoutine_MapUnload(GameSystem *gsys, Field *field) {
     GameData *gameData;
 
     FunfestGimmick_DeleteSparkles(field->funfestGimmick);
-    EncounterEffect_Free(field->encEff);
+    EncounterEffect_Free(field->encounterEffect);
     Field3DCutin_Free(field->g3dCutin);
     FieldParticle_Free(field->particleSystem);
     GSYS_SetEventProvider(gsys, NULL, NULL);
@@ -1406,7 +1406,7 @@ void FieldRenderPhase2_FieldEffect(Field *field) {
 
 void FieldRenderPhase2_EncounterEffect(Field *field) {
     G3X_SetClearColor(0x4210, 31, 0x7fff, 0, FALSE);
-    EncounterEffect_CallRenderFunction(field->encEff);
+    EncounterEffect_CallRenderFunction(field->encounterEffect);
 }
 
 u32 Field_GetRenderMode(Field *field) {
@@ -1422,7 +1422,7 @@ Fld3DCi *Field_Get3DCi(Field *field) {
 }
 
 EncEff *Field_GetEncounterEffect(Field *field) {
-    return field->encEff;
+    return field->encounterEffect;
 }
 
 FieldSkillMapEff *Field_GetSkillMapEffect(Field *field) {
@@ -1573,7 +1573,7 @@ void SetupLoadZoneMapTypeData(u16 zoneId, AreaData *area, FieldG3DMapperConfig *
     config->isSharedTexResource = TRUE;
     config->textures.arcId = ARCID_AREA_MAP_TEX;
     config->textures.fileId = AreaData_GetTexSetID(area);
-    config->terrainAnimInfo.srtAnimeId = AreaData_GetSRTAnimID(area);
+    config->terrainAnimInfo.srtAnimId = AreaData_GetSRTAnimID(area);
     config->terrainAnimInfo.patAnimId = AreaData_GetPatAnimID(area);
 }
 

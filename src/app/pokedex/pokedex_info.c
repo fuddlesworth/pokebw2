@@ -202,7 +202,7 @@ static void PokedexInfo_InitWindows(PokedexInfo *info);
 static void PokedexInfo_FreeWindows(PokedexInfo *info);
 static void PokedexInfo_PrintStringBuffer(HeapID heapId, BmpWin *window, PrintQueue *printQueue, Font *font,
                                           StrBuf *stringBuffer, u16 x, u16 y, u16 color, u32 align, WordSet *wordSet);
-static void PokedexInfo_PrintMessage(HeapID heapId, BmpWin *window, MsgData *msgData, PrintQueue *printQueue,
+static void PokedexInfo_PrintMessage(HeapID heapId, BmpWin *window, MsgData *messageData, PrintQueue *printQueue,
                                      Font *font, u32 messageId, u16 x, u16 y, u16 color, u32 align, WordSet *wordSet);
 static void PokedexInfo_PrintEntry(PokedexInfo *info);
 static void PokedexInfo_PrintEntryInLanguage(PokedexInfo *info, unsigned int language);
@@ -876,9 +876,9 @@ static void PokedexInfo_PrintStringBuffer(HeapID heapId, BmpWin *window, PrintQu
     }
 }
 
-static void PokedexInfo_PrintMessage(HeapID heapId, BmpWin *window, MsgData *msgData, PrintQueue *printQueue,
+static void PokedexInfo_PrintMessage(HeapID heapId, BmpWin *window, MsgData *messageData, PrintQueue *printQueue,
                                      Font *font, u32 messageId, u16 x, u16 y, u16 color, u32 align, WordSet *wordSet) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, messageId);
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
 
     PokedexInfo_PrintStringBuffer(heapId, window, printQueue, font, stringBuffer, x, y, color, align, wordSet);
     GFL_StringBufFree(stringBuffer);

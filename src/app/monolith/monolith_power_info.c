@@ -289,7 +289,7 @@ static void MonolithPowerInfo_DrawDescription(MonolithScreenParam *screen, Monol
     StrBuf *format;
     StrBuf *str;
     PassPowerLevel *levels;
-    u32 msgId;
+    u32 messageId;
     u32 level;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(piw->windows[MONOLITH_POWER_INFO_WINDOW_DESCRIPTION]), 0);
@@ -317,15 +317,15 @@ static void MonolithPowerInfo_DrawDescription(MonolithScreenParam *screen, Monol
             levels = MonolithTool_GetLevels(screen);
             if (work->passPowerData[passPower].level1 > levels->level1) {
                 level = work->passPowerData[passPower].level1;
-                msgId = 42;
+                messageId = 42;
             } else {
                 level = work->passPowerData[passPower].level2;
-                msgId = 43;
+                messageId = 43;
             }
             WordSetNumber(work->wordSet, 0, level, 3, 0, TRUE);
             WordSetNumber(work->wordSet, 1, levels->level1, 3, 0, TRUE);
             WordSetNumber(work->wordSet, 2, levels->level2, 3, 0, TRUE);
-            format = GFL_MessageDataLoadStringBufferNew(work->messageMonolith, msgId);
+            format = GFL_MessageDataLoadStringBufferNew(work->messageMonolith, messageId);
             str = GFL_StringBufCreate(128, HEAPID_MONOLITH);
             GFL_WordSetFormatStringBuffer(work->wordSet, str, format);
             PrintWindow_PrintNoColor(&piw->prints[MONOLITH_POWER_INFO_WINDOW_DESCRIPTION], work->printQueue, 0, 4, str,

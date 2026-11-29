@@ -82,7 +82,7 @@ typedef struct {
     u32 paddingC;
     MailEdit *edit;
     PMSData sentence;
-    GameProcManager *procMgr;
+    GameProcManager *procManager;
 } MailProcWork;
 
 typedef BOOL (*MailSystemPhaseFunction)(MailSystemWork *work);
@@ -191,7 +191,7 @@ BOOL MailSystem_ProcInit(GameProc *proc, u32 *state, void *param, void *unused) 
         work->edit->design = 0;
     }
     work->edit->mode = mailParam->mode;
-    work->procMgr = CreateGameProcManager(HEAPID_MAIL);
+    work->procManager = CreateGameProcManager(HEAPID_MAIL);
     return TRUE;
 }
 
@@ -206,12 +206,12 @@ enum {
 BOOL MailSystem_ProcMain(GameProc *proc, u32 *state, void *param, void *workPtr) {
     MailParam *mailParam = param;
     MailProcWork *work = workPtr;
-    BOOL running = GFL_ProcManagerUpdate(work->procMgr);
+    BOOL running = GFL_ProcManagerUpdate(work->procManager);
 
     switch (*state) {
     case STEP_START_EDIT:
         work->edit->mode = mailParam->mode;
-        QueueGameProc(work->procMgr, OVERLAY_NONE, &sMailSystemEditProc, work->edit);
+        QueueGameProc(work->procManager, OVERLAY_NONE, &sMailSystemEditProc, work->edit);
         *state = STEP_WAIT_EDIT;
         break;
     case STEP_WAIT_EDIT:
@@ -244,7 +244,7 @@ BOOL MailSystem_ProcMain(GameProc *proc, u32 *state, void *param, void *workPtr)
     case STEP_START_EASY_CHAT_INPUT:
         GFL_OvlLoad(OVERLAY_ID(185));
         MailSystem_StartEasyChatInput(work, mailParam);
-        QueueGameProc(work->procMgr, OVERLAY_NONE, &sMailSystemEasyChatInputProc, work->easyChatInputParam);
+        QueueGameProc(work->procManager, OVERLAY_NONE, &sMailSystemEasyChatInputProc, work->easyChatInputParam);
         *state = STEP_WAIT_EASY_CHAT_INPUT;
         break;
     case STEP_WAIT_EASY_CHAT_INPUT:
@@ -270,7 +270,7 @@ BOOL MailSystem_ProcExit(GameProc *proc, u32 *state, void *param, void *workPtr)
     MailProcWork *work = workPtr;
     HeapID heapId;
 
-    FreeGameProcManager(work->procMgr);
+    FreeGameProcManager(work->procManager);
     MailSystem_FreeEdit(work->edit);
     heapId = work->heapId;
     GFL_ProcReleaseSubsystem(proc);
@@ -460,8 +460,8 @@ static BOOL MailSystem_Update(MailSystemWork *work) {
     if (work->cellUnit != NULL) {
         CellActorSystem_Draw();
     }
-    if (work->tcbMgr != NULL) {
-        GFL_TCBManagerUpdate(work->tcbMgr);
+    if (work->tcbManager != NULL) {
+        GFL_TCBManagerUpdate(work->tcbManager);
     }
     if (work->tcbEx != NULL) {
         GFL_TCBExManagerUpdate(work->tcbEx);
@@ -670,7 +670,7 @@ static BOOL MailSystem_PhaseWrite(MailSystemWork *work) {
 static void MailSystem_ShowMessage(MailSystemWork *work, u32 messageId) {
     BmpWindow_DrawFrame(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE], WINFRAME_TRANSFER_NONE, 0xd, 4);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE]), 0xff);
-    GFL_MessageDataLoadStringBuffer(work->msgData, messageId, work->messageBuf);
+    GFL_MessageDataLoadStringBuffer(work->messageData, messageId, work->messageBuf);
     work->printStream = PrintStream_Create(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE], 0, 0, work->messageBuf,
                                            work->font, work->textSpeed, work->tcbEx, 4, work->heapId, 15);
     BmpWindow_TransferNow(work->windows[MAIL_SYSTEM_WINDOW_MESSAGE]);
@@ -721,10 +721,10 @@ static BOOL MailSystem_PhaseNotice(MailSystemWork *work) {
 static void MailSystem_OpenConfirmMenu(MailSystemWork *work) {
     AppTaskMenuInit init;
 
-    work->menuItems[MAIL_ANSWER_YES].str = GFL_MessageDataLoadStringBufferNew(work->msgData, MailView_Text_Yes);
+    work->menuItems[MAIL_ANSWER_YES].str = GFL_MessageDataLoadStringBufferNew(work->messageData, MailView_Text_Yes);
     work->menuItems[MAIL_ANSWER_YES].color = PRINT_COLOR(14, 15, 3);
     work->menuItems[MAIL_ANSWER_YES].type = 0;
-    work->menuItems[MAIL_ANSWER_NUMBER].str = GFL_MessageDataLoadStringBufferNew(work->msgData, MailView_Text_No);
+    work->menuItems[MAIL_ANSWER_NUMBER].str = GFL_MessageDataLoadStringBufferNew(work->messageData, MailView_Text_No);
     work->menuItems[MAIL_ANSWER_NUMBER].color = PRINT_COLOR(14, 15, 3);
     work->menuItems[MAIL_ANSWER_NUMBER].type = 0;
     init.heapId = work->heapId;

@@ -15,7 +15,7 @@
 
 void BeginContinuePlaceNameDisplay(PlaceName *placeName, s32 zoneId);
 void BeginForcePlaceNameDisplay(PlaceName *placeName, s32 zoneId);
-void EncounterEffect_StartEvent(EncEff *encEff, GameEvent *event, s32 effect);
+void EncounterEffect_StartEvent(EncEff *encounterEffect, GameEvent *event, s32 effect);
 void FieldG2D_Prepare3DSurface(Field *field);
 void FieldG2D_SetLCDConfig(void);
 FieldActor *FieldPlayer_GetActor(FieldPlayer *player);

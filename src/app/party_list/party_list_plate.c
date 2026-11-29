@@ -348,45 +348,45 @@ static void PokemonListPlate_DrawInfo(PokeListWork *work, PokeListPlate *plate, 
         }
     }
     if (plate->entry != PARTY_LIST_ENTRY_EMPTY) {
-        u32 msgId;
+        u32 messageId;
 
         if (plate->entry == PARTY_LIST_ENTRY_ABLE) {
-            msgId = PartyList_Text_NotEntered;
+            messageId = PartyList_Text_NotEntered;
         } else if (plate->entry == PARTY_LIST_ENTRY_UNABLE) {
-            msgId = PartyList_Text_Banned;
+            messageId = PartyList_Text_Banned;
         } else {
-            msgId = plate->entry + PartyList_Text_First;
+            messageId = plate->entry + PartyList_Text_First;
         }
-        PokemonList_PrintString(work, plate->window, msgId, 46, 31, 0x440);
+        PokemonList_PrintString(work, plate->window, messageId, 46, 31, 0x440);
         CellActor_SetVisible(plate->hpBar, FALSE);
     } else if (showLearn == TRUE) {
-        u32 msgId;
+        u32 messageId;
 
         switch (PokemonList_CheckLearnMove(work, plate->pkm, plate->index)) {
         case PARTY_LIST_LEARN_EMPTY_SLOT:
         case PARTY_LIST_LEARN_REPLACE_MOVE:
-            msgId = PartyList_Text_Able;
+            messageId = PartyList_Text_Able;
             break;
         case PARTY_LIST_LEARN_UNABLE:
-            msgId = PartyList_Text_Unable;
+            messageId = PartyList_Text_Unable;
             break;
         case PARTY_LIST_LEARN_KNOWN:
-            msgId = PartyList_Text_Learned_2;
+            messageId = PartyList_Text_Learned_2;
             break;
         }
-        PokemonList_PrintString(work, plate->window, msgId, 29, 31, 0x440);
+        PokemonList_PrintString(work, plate->window, messageId, 29, 31, 0x440);
         CellActor_SetVisible(plate->hpBar, FALSE);
     } else if (work->param->mode == PARTY_LIST_MODE_EVOLUTION_ITEM) {
-        u32 msgId = PokemonList_CanEvolveWithItem(work, plate->pkm, work->param->item) == FALSE
-                        ? PartyList_Text_Unable_2
-                        : PartyList_Text_Able_2;
+        u32 messageId = PokemonList_CanEvolveWithItem(work, plate->pkm, work->param->item) == FALSE
+                            ? PartyList_Text_Unable_2
+                            : PartyList_Text_Able_2;
 
-        PokemonList_PrintString(work, plate->window, msgId, 46, 31, 0x440);
+        PokemonList_PrintString(work, plate->window, messageId, 46, 31, 0x440);
         CellActor_SetVisible(plate->hpBar, FALSE);
     } else if (work->wasMusicalMode == TRUE) {
-        u32 msgId = MusicalSystem_CanJoin(plate->pkm) == TRUE ? PartyList_Text_Able_3 : PartyList_Text_Banned_2;
+        u32 messageId = MusicalSystem_CanJoin(plate->pkm) == TRUE ? PartyList_Text_Able_3 : PartyList_Text_Banned_2;
 
-        PokemonList_PrintString(work, plate->window, msgId, 46, 31, 0x440);
+        PokemonList_PrintString(work, plate->window, messageId, 46, 31, 0x440);
     } else {
         WordSet *wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
 

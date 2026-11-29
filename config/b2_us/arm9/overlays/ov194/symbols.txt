@@ -627,7 +627,7 @@ data_ov194_021c6f1c kind:data(any) addr:0x021c6f1c
 data_ov194_021c6f30 kind:data(any) addr:0x021c6f30
 sCubeParams kind:data(any) addr:0x021c6f44
 sCameraTarget kind:data(any) addr:0x021c6f50
-sCameraPos kind:data(any) addr:0x021c6f5c
+sCameraPosition kind:data(any) addr:0x021c6f5c
 sCubeTexCoords kind:data(any) addr:0x021c6f68
 sCubeNormals kind:data(any) addr:0x021c6f78
 sCubeVertices kind:data(any) addr:0x021c6f90

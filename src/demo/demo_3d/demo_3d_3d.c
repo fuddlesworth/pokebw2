@@ -45,7 +45,7 @@ typedef struct {
     u32 state;
     Demo3DGraphic *graphic;
     PrintQueue *printQueue;
-    MsgData *msgData;
+    MsgData *messageData;
     Demo3DEngine *engine;
     Demo3DExp *exp;
     u32 lastVBlank;
@@ -92,7 +92,7 @@ static BOOL Demo3D_Init(GameProc *proc, u32 *state, void *param, void *work) {
     demo->heapId = HEAPID_DEMO3D;
     demo->param = demoParam;
     demo->graphic = Demo3DGraphic_Create(1, demoParam->demoId, demo->heapId);
-    demo->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MIC_TEST, demo->heapId);
+    demo->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MIC_TEST, demo->heapId);
     demo->printQueue = PrintQueue_CreateDefault(demo->heapId);
     GFL_BGSystemSetBGEnabled(6, FALSE);
     GFL_BGSystemSetBGEnabled(4, FALSE);
@@ -122,7 +122,7 @@ static BOOL Demo3D_Exit(GameProc *proc, u32 *state, void *param, void *work) {
     GFL_SoundPlayerStop(4);
     Demo3D_FreeSoundGroups(demo->param->demoId);
     Demo3DExp_Free(demo->exp);
-    GFL_MessageDataFree(demo->msgData);
+    GFL_MessageDataFree(demo->messageData);
     PrintQueue_Free(demo->printQueue);
     Demo3DEngine_Free(demo->engine);
     Demo3DGraphic_Free(demo->graphic);

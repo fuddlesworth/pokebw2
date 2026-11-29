@@ -35,7 +35,7 @@ typedef struct {
 
 static void MailBox_PrintString(BmpWin *window, StrBuf *str, MailBoxPrintState *state, PrintQueue *queue, int x, int y,
                                 Font *font, u16 color, u32 align);
-static void MailBox_PrintMessageId(MailBoxView *view, MsgData *msgData, u32 index, u32 messageId, int x, int y,
+static void MailBox_PrintMessageId(MailBoxView *view, MsgData *messageData, u32 index, u32 messageId, int x, int y,
                                    Font *font, u16 color, u32 align);
 static void MailBox_RegisterAuthorName(MailBoxWork *work, int unused);
 static void MailBox_PrintMessage(MailBoxWork *work);
@@ -110,9 +110,9 @@ static void MailBox_PrintString(BmpWin *window, StrBuf *str, MailBoxPrintState *
     state->printing = TRUE;
 }
 
-static void MailBox_PrintMessageId(MailBoxView *view, MsgData *msgData, u32 index, u32 messageId, int x, int y,
+static void MailBox_PrintMessageId(MailBoxView *view, MsgData *messageData, u32 index, u32 messageId, int x, int y,
                                    Font *font, u16 color, u32 align) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(msgData, messageId);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
 
     MailBox_PrintString(view->windows[index], str, &view->printStates[index], view->printQueue, x, y, font, color,
                         align);
@@ -156,7 +156,7 @@ void MailBox_PrintTitle(MailBoxWork *work) {
     BmpWin *window;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(work->view->windows[MAILBOX_WINDOW_TITLE]), 0);
-    MailBox_PrintMessageId(work->view, work->view->msgData, MAILBOX_WINDOW_TITLE, Mailbox_Text_Mailbox, 52, 0,
+    MailBox_PrintMessageId(work->view, work->view->messageData, MAILBOX_WINDOW_TITLE, Mailbox_Text_Mailbox, 52, 0,
                            work->font, PRINT_COLOR(1, 2, 0), PRINT_ALIGN_CENTER);
     window = work->view->windows[MAILBOX_WINDOW_TITLE];
     BmpWindow_Transfer(window);
@@ -192,7 +192,7 @@ void MailBox_PrintWhatWouldYouLike(MailBoxWork *work) {
     StrBuf *str;
 
     MailBox_RegisterAuthorName(work, 0);
-    str = GFL_MessageDataLoadStringBufferNew(work->view->msgData, Mailbox_Text_WhatWouldLikeS);
+    str = GFL_MessageDataLoadStringBufferNew(work->view->messageData, Mailbox_Text_WhatWouldLikeS);
     GFL_WordSetFormatStringBuffer(work->view->wordSet, work->view->stringBuffer, str);
     GFL_StringBufFree(str);
     MailBox_PrintMessage(work);
@@ -214,20 +214,22 @@ void MailBox_HideMessageWindow(MailBoxWork *work) {
 void MailBox_SetMessage(MailBoxWork *work, u32 message) {
     switch (message) {
     case MAILBOX_MESSAGE_ERASE:
-        GFL_MessageDataLoadStringBuffer(work->view->msgData, Mailbox_Text_MessageWillLostOk, work->view->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->view->messageData, Mailbox_Text_MessageWillLostOk,
+                                        work->view->stringBuffer);
         break;
     case MAILBOX_MESSAGE_ERASED:
-        GFL_MessageDataLoadStringBuffer(work->view->msgData, Mailbox_Text_MessageErased, work->view->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->view->messageData, Mailbox_Text_MessageErased, work->view->stringBuffer);
         break;
     case MAILBOX_MESSAGE_ASK_HOLD:
-        GFL_MessageDataLoadStringBuffer(work->view->msgData, Mailbox_Text_LetPokemonHoldMail, work->view->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->view->messageData, Mailbox_Text_LetPokemonHoldMail,
+                                        work->view->stringBuffer);
         break;
     case MAILBOX_MESSAGE_HOLD_DONE:
-        GFL_MessageDataLoadStringBuffer(work->view->msgData, Mailbox_Text_MailsMessageErasedPut,
+        GFL_MessageDataLoadStringBuffer(work->view->messageData, Mailbox_Text_MailsMessageErasedPut,
                                         work->view->stringBuffer);
         break;
     case MAILBOX_MESSAGE_BAG_FULL:
-        GFL_MessageDataLoadStringBuffer(work->view->msgData, Mailbox_Text_BagFullMailDiscarded,
+        GFL_MessageDataLoadStringBuffer(work->view->messageData, Mailbox_Text_BagFullMailDiscarded,
                                         work->view->stringBuffer);
         break;
     }

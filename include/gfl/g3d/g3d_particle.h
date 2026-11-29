@@ -39,7 +39,7 @@ typedef struct {
     u16 cameraFov;
     // Whether the resource is someone else's, which freeing the system leaves
     u16 extResource : 1;
-    VecFx32 cameraPos;
+    VecFx32 cameraPosition;
     VecFx32 cameraUp;
     VecFx32 cameraTarget;
     union {
@@ -72,9 +72,9 @@ ParticleSystem *Particle_CreateSystemEx(void *work, u32 size, BOOL camera, u32 f
 void Particle_DeleteSystem(ParticleSystem *system);
 void *Particle_ReadResource(u32 arcId, u32 fileId, u32 heapId);
 // Gives the system a resource file, which it uploads now or, through tcbMgr, at the next vertical blank
-void Particle_SetResource(ParticleSystem *system, void *resource, BOOL immediate, TCBManager *tcbMgr);
+void Particle_SetResource(ParticleSystem *system, void *resource, BOOL immediate, TCBManager *tcbManager);
 // The same, with a resource the system does not own
-void Particle_SetExternalResource(ParticleSystem *system, void *resource, BOOL immediate, TCBManager *tcbMgr);
+void Particle_SetExternalResource(ParticleSystem *system, void *resource, BOOL immediate, TCBManager *tcbManager);
 void Particle_SetResourceNoUpload(ParticleSystem *system, void *resource);
 void Particle_UploadResource(ParticleSystem *system);
 void Particle_DrawSystem(ParticleSystem *system);

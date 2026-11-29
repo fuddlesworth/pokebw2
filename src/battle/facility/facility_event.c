@@ -38,7 +38,7 @@ typedef struct {
 typedef struct {
     GameSystem *gsys;
     VecFx32 pos;
-    ActorMsgWin *msgWin;
+    ActorMsgWin *messageWindow;
     StrBuf *stringBuffer;
     u32 unk18;
 } BattleInstTrainerMessageWork;
@@ -142,18 +142,18 @@ GameEvent *EventBattleInstTrainerMessage_Create(GameSystem *gsys, BSubwayTrainer
     work = GameEvent_GetData(event);
     work->gsys = gsys;
     if (trainers->message.type == 0xffff) {
-        MsgData *msgData;
+        MsgData *messageData;
 
         work->stringBuffer = GFL_StringBufCreate(0x5c, HEAPID_GAMEEVENT);
-        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_SUBWAY_TRAINER_MESSAGES,
-                                            HEAPID_GAMEEVENT);
-        GFL_MessageDataLoadStringBuffer(msgData, trainers->message.id, work->stringBuffer);
-        GFL_MessageDataFree(msgData);
+        messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_SUBWAY_TRAINER_MESSAGES,
+                                                HEAPID_GAMEEVENT);
+        GFL_MessageDataLoadStringBuffer(messageData, trainers->message.id, work->stringBuffer);
+        GFL_MessageDataFree(messageData);
     } else {
         work->stringBuffer = EasyChatData_ToString(&trainers[index].message, HEAPID_GAMEEVENT);
     }
     CopyActorWPosition(FindFieldActor(GameData_GetMMSystem(gameData), actorId), &work->pos);
-    work->msgWin = ActorMessageWindow_CheckAndCreate(messageBGSystem, 1, &work->pos, work->stringBuffer, 0, 0);
+    work->messageWindow = ActorMessageWindow_CheckAndCreate(messageBGSystem, 1, &work->pos, work->stringBuffer, 0, 0);
     return event;
 }
 
@@ -162,18 +162,18 @@ static GameEventReturnCode EventBattleInstTrainerMessage_Callback(GameEvent *eve
 
     switch (*state) {
     case 0:
-        if (MessageBGPrinter_TalkWindowMain(work->msgWin) == TRUE) {
+        if (MessageBGPrinter_TalkWindowMain(work->messageWindow) == TRUE) {
             (*state)++;
         }
         break;
     case 1:
         if (GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) {
-            MessageBGPrinter_DeleteTalkWindow(work->msgWin);
+            MessageBGPrinter_DeleteTalkWindow(work->messageWindow);
             (*state)++;
         }
         break;
     case 2:
-        if (MessageBGPrinter_WaitTalkWindowClose(work->msgWin) == TRUE) {
+        if (MessageBGPrinter_WaitTalkWindowClose(work->messageWindow) == TRUE) {
             GFL_StringBufFree(work->stringBuffer);
             return GAMEEVENT_DONE;
         }

@@ -463,38 +463,38 @@ static int BattleBagMain_CheckUse(BBagWork *work) {
     BattleBagParam *param = work->param;
 
     if (param->mode == BATTLE_BAG_MODE_SHOOTER && param->shooterEnergy < BattleBagItem_GetShooterCost(param->item)) {
-        GFL_MessageDataLoadStringBuffer(work->msgData, BattleBag_Text_ItsNotChargedEnough, work->stringBuf);
+        GFL_MessageDataLoadStringBuffer(work->messageData, BattleBag_Text_ItsNotChargedEnough, work->stringBuf);
         BattleBagBmp_OpenMessage(work);
         work->nextSequence = BATTLE_BAG_STATE_CLOSE_MESSAGE;
         return BATTLE_BAG_STATE_PRINT_MESSAGE;
     }
     if (work->pocket == BATTLE_BAG_POCKET_BALLS) {
         if (param->ballError == BATTLE_BAG_BALL_BOXES_FULL) {
-            GFL_MessageDataLoadStringBuffer(work->msgData, BattleBag_Text_ThereNoRoomLeft, work->stringBuf);
+            GFL_MessageDataLoadStringBuffer(work->messageData, BattleBag_Text_ThereNoRoomLeft, work->stringBuf);
             BattleBagBmp_OpenMessage(work);
             work->nextSequence = BATTLE_BAG_STATE_CLOSE_MESSAGE;
             return BATTLE_BAG_STATE_PRINT_MESSAGE;
         }
         if (param->ballError == BATTLE_BAG_BALL_TWO_TARGETS) {
-            GFL_MessageDataLoadStringBuffer(work->msgData, BattleBag_Text_ItsNoGoodIts, work->stringBuf);
+            GFL_MessageDataLoadStringBuffer(work->messageData, BattleBag_Text_ItsNoGoodIts, work->stringBuf);
             BattleBagBmp_OpenMessage(work);
             work->nextSequence = BATTLE_BAG_STATE_CLOSE_MESSAGE;
             return BATTLE_BAG_STATE_PRINT_MESSAGE;
         }
         if (param->ballError == BATTLE_BAG_BALL_NOT_FOCUSED) {
-            GFL_MessageDataLoadStringBuffer(work->msgData, BattleBag_Text_ItsImpossibleAimWithout, work->stringBuf);
+            GFL_MessageDataLoadStringBuffer(work->messageData, BattleBag_Text_ItsImpossibleAimWithout, work->stringBuf);
             BattleBagBmp_OpenMessage(work);
             work->nextSequence = BATTLE_BAG_STATE_CLOSE_MESSAGE;
             return BATTLE_BAG_STATE_PRINT_MESSAGE;
         }
         if (param->ballError == BATTLE_BAG_BALL_HIDDEN) {
-            GFL_MessageDataLoadStringBuffer(work->msgData, BattleBag_Text_ItsNoGoodIts_2, work->stringBuf);
+            GFL_MessageDataLoadStringBuffer(work->messageData, BattleBag_Text_ItsNoGoodIts_2, work->stringBuf);
             BattleBagBmp_OpenMessage(work);
             work->nextSequence = BATTLE_BAG_STATE_CLOSE_MESSAGE;
             return BATTLE_BAG_STATE_PRINT_MESSAGE;
         }
         if (param->ballError == BATTLE_BAG_BALL_BLOCKED) {
-            GFL_MessageDataLoadStringBuffer(work->msgData, BattleBag_Text_ItsImpossibleUsePoke, work->stringBuf);
+            GFL_MessageDataLoadStringBuffer(work->messageData, BattleBag_Text_ItsImpossibleUsePoke, work->stringBuf);
             BattleBagBmp_OpenMessage(work);
             work->nextSequence = BATTLE_BAG_STATE_CLOSE_MESSAGE;
             return BATTLE_BAG_STATE_PRINT_MESSAGE;
@@ -502,7 +502,7 @@ static int BattleBagMain_CheckUse(BBagWork *work) {
     }
     if (param->isWild == FALSE &&
         GetItemParam(param->item, ITEM_PARAM_BATTLE_FUNCTION, param->heapId) == ITEM_BATTLE_FUNCTION_ESCAPE) {
-        GFL_MessageDataLoadStringBuffer(work->msgData, BattleBag_Text_JunipersWordsEchoedTheres, work->stringBuf);
+        GFL_MessageDataLoadStringBuffer(work->messageData, BattleBag_Text_JunipersWordsEchoedTheres, work->stringBuf);
         BattleBagBmp_OpenMessage(work);
         work->nextSequence = BATTLE_BAG_STATE_CLOSE_MESSAGE;
         return BATTLE_BAG_STATE_PRINT_MESSAGE;
@@ -540,7 +540,7 @@ static int BattleBagMain_StateWaitPagePrint(BBagWork *work) {
 }
 
 static int BattleBagMain_StateCloseMessage(BBagWork *work) {
-    BmpWindow_ClearFrame(work->msgWin, 0);
+    BmpWindow_ClearFrame(work->messageWindow, 0);
     return BATTLE_BAG_STATE_USE_PAGE;
 }
 
@@ -812,14 +812,15 @@ static void BattleBagMain_LoadGraphics(BBagWork *work) {
 }
 
 static void BattleBagMain_InitText(BBagWork *work) {
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_BAG, work->param->heapId);
+    work->messageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_BAG, work->param->heapId);
     work->wordSet = GFL_WordSetSystemCreateDefault(work->param->heapId);
     work->printQueue = PrintQueue_CreateDefault(work->param->heapId);
     work->stringBuf = GFL_StringBufCreate(0x200, work->param->heapId);
 }
 
 static void BattleBagMain_ExitText(BBagWork *work) {
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_WordSetSystemFree(work->wordSet);
     PrintQueue_Free(work->printQueue);
     GFL_StringBufFree(work->stringBuf);

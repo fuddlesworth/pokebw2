@@ -15,8 +15,8 @@ void MBUtilMsg_Update(MBUtilMsg *msg);
 // Shows the message window in a shape, MB_UTIL_MSG_WINDOW_* of mb_util_msg.c, and clears it
 void MBUtilMsg_SetWindow(MBUtilMsg *msg, u32 type);
 // Prints a message of the message data, formatted by the word set if there is one
-void MBUtilMsg_Print(MBUtilMsg *msg, u32 msgId, s32 wait);
-void MBUtilMsg_PrintAtOnce(MBUtilMsg *msg, u32 msgId);
+void MBUtilMsg_Print(MBUtilMsg *msg, u32 messageId, s32 wait);
+void MBUtilMsg_PrintAtOnce(MBUtilMsg *msg, u32 messageId);
 void MBUtilMsg_ClearWindow(MBUtilMsg *msg);
 void MBUtilMsg_CreateWordSet(MBUtilMsg *msg);
 void MBUtilMsg_FreeWordSet(MBUtilMsg *msg);

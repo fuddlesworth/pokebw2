@@ -178,8 +178,8 @@ static void MonolithPower_FreeBarChar(MonolithPowerWork *mpw);
 static void MonolithPower_CreateWindows(MonolithPowerWork *mpw, MonolithWork *work);
 static void MonolithPower_FreeWindows(MonolithPowerWork *mpw);
 static void MonolithPower_DrawTitle(MonolithScreenParam *screen, MonolithPowerWork *mpw);
-static void MonolithPower_ShowMessage(MonolithPowerWork *mpw, MonolithWork *work, u32 msgId);
-static void MonolithPower_ShowMessageExpanded(MonolithPowerWork *mpw, MonolithWork *work, u32 msgId);
+static void MonolithPower_ShowMessage(MonolithPowerWork *mpw, MonolithWork *work, u32 messageId);
+static void MonolithPower_ShowMessageExpanded(MonolithPowerWork *mpw, MonolithWork *work, u32 messageId);
 static BOOL MonolithPower_UpdateMessage(MonolithWork *work, MonolithPowerWork *mpw);
 static void MonolithPower_ClearMessage(MonolithPowerWork *mpw);
 static void MonolithPower_ClearUnusedRows(MonolithPowerWork *mpw);
@@ -661,29 +661,29 @@ static void MonolithPower_DrawTitle(MonolithScreenParam *screen, MonolithPowerWo
     GFL_StringBufFree(str);
 }
 
-static void MonolithPower_ShowMessage(MonolithPowerWork *mpw, MonolithWork *work, u32 msgId) {
+static void MonolithPower_ShowMessage(MonolithPowerWork *mpw, MonolithWork *work, u32 messageId) {
     GFL_ASSERT(mpw->print_stream == NULL);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
-    mpw->messageString = GFL_MessageDataLoadStringBufferNew(work->messageMonolith, msgId);
+    mpw->messageString = GFL_MessageDataLoadStringBufferNew(work->messageMonolith, messageId);
     mpw->print_stream =
         PrintStream_Create(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE], 0, 0, mpw->messageString, work->font,
-                           TextSpeed_GetCurrentWait(), work->tcbMgr, 10, HEAPID_MONOLITH, 15);
+                           TextSpeed_GetCurrentWait(), work->tcbManager, 10, HEAPID_MONOLITH, 15);
     BmpWindow_FlushMap(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE]);
     BmpWindow_DrawFrame(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE], TRUE, 1, 11);
 }
 
-static void MonolithPower_ShowMessageExpanded(MonolithPowerWork *mpw, MonolithWork *work, u32 msgId) {
+static void MonolithPower_ShowMessageExpanded(MonolithPowerWork *mpw, MonolithWork *work, u32 messageId) {
     StrBuf *str;
 
     GFL_ASSERT(mpw->print_stream == NULL);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
-    str = GFL_MessageDataLoadStringBufferNew(work->messageMonolith, msgId);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageMonolith, messageId);
     mpw->messageString = GFL_StringBufCreate(256, HEAPID_MONOLITH);
     GFL_WordSetFormatStringBuffer(work->wordSet, mpw->messageString, str);
     GFL_StringBufFree(str);
     mpw->print_stream =
         PrintStream_Create(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE], 0, 0, mpw->messageString, work->font,
-                           TextSpeed_GetCurrentWait(), work->tcbMgr, 10, HEAPID_MONOLITH, 15);
+                           TextSpeed_GetCurrentWait(), work->tcbManager, 10, HEAPID_MONOLITH, 15);
     BmpWindow_FlushMap(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE]);
     BmpWindow_DrawFrame(mpw->windows[MONOLITH_POWER_WINDOW_MESSAGE], TRUE, 1, 11);
 }

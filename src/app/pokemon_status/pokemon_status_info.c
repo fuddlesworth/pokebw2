@@ -51,7 +51,7 @@ struct PStaInfoWork {
     u16 *regionalDex;
     BmpWin *windows[INFO_WINDOW_COUNT];
     BmpWin *memoWindow;
-    MsgData *msgData[INFO_MESSAGE_COUNT];
+    MsgData *messageData[INFO_MESSAGE_COUNT];
     PokemonStatusScreen screens[4];
 };
 
@@ -86,15 +86,15 @@ void PokemonStatusInfo_LoadResources(PStatusWork *work, PStaInfoWork *info, ArcT
     info->screens[1].file = GFL_G2DIOReadNSCRArc(arc, 74, FALSE, &info->screens[1].screen, work->heapId);
     info->screens[2].file = GFL_G2DIOReadNSCRArc(arc, 66, FALSE, &info->screens[2].screen, work->heapId);
     info->screens[3].file = GFL_G2DIOReadNSCRArc(arc, 67, FALSE, &info->screens[3].screen, work->heapId);
-    info->msgData[INFO_MESSAGE_MEMO] =
+    info->messageData[INFO_MESSAGE_MEMO] =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MEMO, work->heapId);
-    info->msgData[INFO_MESSAGE_PLACES_UNOVA] =
+    info->messageData[INFO_MESSAGE_PLACES_UNOVA] =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, PLACE_FILE_UNOVA, work->heapId);
-    info->msgData[INFO_MESSAGE_PLACES_SPECIAL] =
+    info->messageData[INFO_MESSAGE_PLACES_SPECIAL] =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, PLACE_FILE_SPECIAL, work->heapId);
-    info->msgData[INFO_MESSAGE_PLACES_EVENT] =
+    info->messageData[INFO_MESSAGE_PLACES_EVENT] =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, PLACE_FILE_EVENT, work->heapId);
-    info->msgData[INFO_MESSAGE_PLACES_EXTERNAL] =
+    info->messageData[INFO_MESSAGE_PLACES_EXTERNAL] =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, PLACE_FILE_EXTERNAL, work->heapId);
 }
 
@@ -102,11 +102,11 @@ void PokemonStatusInfo_FreeResources(PStatusWork *work, PStaInfoWork *info) {
     if (info->isShown == TRUE) {
         PokemonStatusInfo_Unload(work, info);
     }
-    GFL_MessageDataFree(info->msgData[INFO_MESSAGE_MEMO]);
-    GFL_MessageDataFree(info->msgData[INFO_MESSAGE_PLACES_UNOVA]);
-    GFL_MessageDataFree(info->msgData[INFO_MESSAGE_PLACES_SPECIAL]);
-    GFL_MessageDataFree(info->msgData[INFO_MESSAGE_PLACES_EVENT]);
-    GFL_MessageDataFree(info->msgData[INFO_MESSAGE_PLACES_EXTERNAL]);
+    GFL_MessageDataFree(info->messageData[INFO_MESSAGE_MEMO]);
+    GFL_MessageDataFree(info->messageData[INFO_MESSAGE_PLACES_UNOVA]);
+    GFL_MessageDataFree(info->messageData[INFO_MESSAGE_PLACES_SPECIAL]);
+    GFL_MessageDataFree(info->messageData[INFO_MESSAGE_PLACES_EVENT]);
+    GFL_MessageDataFree(info->messageData[INFO_MESSAGE_PLACES_EXTERNAL]);
     GFL_HeapFree(info->screens[0].file);
     GFL_HeapFree(info->screens[1].file);
     GFL_HeapFree(info->screens[2].file);
@@ -362,7 +362,7 @@ static void PokemonStatusInfo_PrintMemo(PStatusWork *work, PStaInfoWork *info, B
 
     foreignOT = PML_UtilCheckForeignOT(pkm, playerInfo);
     if (isEgg == FALSE) {
-        str = GFL_MessageDataLoadStringBufferNew(info->msgData[INFO_MESSAGE_MEMO], nature);
+        str = GFL_MessageDataLoadStringBufferNew(info->messageData[INFO_MESSAGE_MEMO], nature);
         PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(info->memoWindow), 1, 1, str, work->font,
                               PRINT_COLOR(1, 2, 0));
         GFL_StringBufFree(str);
@@ -478,7 +478,7 @@ static void PokemonStatusInfo_PrintMemo(PStatusWork *work, PStaInfoWork *info, B
         WordSetNumber(wordSet, 6, eggMonth, 2, 0, 1);
         WordSetNumber(wordSet, 7, eggDay, 2, 0, 1);
         GFL_WordSetSetStringBuffer(wordSet, 8, eggPlace, 0, 1, 2);
-        str = GFL_MessageDataLoadStringBufferNew(info->msgData[INFO_MESSAGE_MEMO], msg);
+        str = GFL_MessageDataLoadStringBufferNew(info->messageData[INFO_MESSAGE_MEMO], msg);
         GFL_WordSetFormatStringBuffer(wordSet, buf, str);
         PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(info->memoWindow), 1, y + 1, buf, work->font,
                               PRINT_COLOR(1, 2, 0));
@@ -510,7 +510,8 @@ static void PokemonStatusInfo_PrintMemo(PStatusWork *work, PStaInfoWork *info, B
                     best = orders[row][i];
                 }
             }
-            str = GFL_MessageDataLoadStringBufferNew(info->msgData[INFO_MESSAGE_MEMO], maxIV % 5 + (0x36 + best * 5));
+            str =
+                GFL_MessageDataLoadStringBufferNew(info->messageData[INFO_MESSAGE_MEMO], maxIV % 5 + (0x36 + best * 5));
             PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(info->memoWindow), 1, y + 1, str, work->font,
                                   PRINT_COLOR(1, 2, 0));
             GFL_StringBufFree(str);
@@ -526,7 +527,7 @@ static void PokemonStatusInfo_PrintMemo(PStatusWork *work, PStaInfoWork *info, B
             } else {
                 hatchMessage = 0x5b;
             }
-            str = GFL_MessageDataLoadStringBufferNew(info->msgData[INFO_MESSAGE_MEMO], hatchMessage);
+            str = GFL_MessageDataLoadStringBufferNew(info->messageData[INFO_MESSAGE_MEMO], hatchMessage);
             PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(info->memoWindow), 1, y + 1, str, work->font,
                                   PRINT_COLOR(1, 2, 0));
             GFL_StringBufFree(str);
@@ -540,13 +541,13 @@ static StrBuf *PokemonStatusInfo_GetPlaceName(PStatusWork *work, PStaInfoWork *i
 
     switch (file) {
     case PLACE_FILE_UNOVA:
-        return GFL_MessageDataLoadStringBufferNew(info->msgData[INFO_MESSAGE_PLACES_UNOVA], index);
+        return GFL_MessageDataLoadStringBufferNew(info->messageData[INFO_MESSAGE_PLACES_UNOVA], index);
     case PLACE_FILE_SPECIAL:
-        return GFL_MessageDataLoadStringBufferNew(info->msgData[INFO_MESSAGE_PLACES_SPECIAL], index);
+        return GFL_MessageDataLoadStringBufferNew(info->messageData[INFO_MESSAGE_PLACES_SPECIAL], index);
     case PLACE_FILE_EVENT:
-        return GFL_MessageDataLoadStringBufferNew(info->msgData[INFO_MESSAGE_PLACES_EVENT], index);
+        return GFL_MessageDataLoadStringBufferNew(info->messageData[INFO_MESSAGE_PLACES_EVENT], index);
     case PLACE_FILE_EXTERNAL:
-        return GFL_MessageDataLoadStringBufferNew(info->msgData[INFO_MESSAGE_PLACES_EXTERNAL], index);
+        return GFL_MessageDataLoadStringBufferNew(info->messageData[INFO_MESSAGE_PLACES_EXTERNAL], index);
     }
-    return GFL_MessageDataLoadStringBufferNew(info->msgData[INFO_MESSAGE_PLACES_UNOVA], 0);
+    return GFL_MessageDataLoadStringBufferNew(info->messageData[INFO_MESSAGE_PLACES_UNOVA], 0);
 }

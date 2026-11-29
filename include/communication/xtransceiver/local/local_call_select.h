@@ -22,7 +22,7 @@ struct LocalTvtCallSelectSetup {
     RivalDataSave *rival;
     LocalTvtMessage *message;
     CellActorUnit *unit;
-    MsgData *msgData;
+    MsgData *messageData;
     // The messages of the names
     u32 names[LOCAL_XTRANSCEIVER_SELECT_MAX];
     BOOL enabled[LOCAL_XTRANSCEIVER_SELECT_MAX];

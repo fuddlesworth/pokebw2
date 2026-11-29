@@ -229,9 +229,9 @@ static BOOL WorldTournamentDownload_Init(GameProc *proc, u32 *state, void *param
     work->graphic = WorldTournamentDownloadGraphic_Create(0, work->heapId);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
     work->wordSet = GFL_WordSetSystemCreate(8, 40, work->heapId);
-    work->msgData[0] =
+    work->messageData[0] =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_DOWNLOAD, work->heapId);
-    work->msgData[1] = NULL;
+    work->messageData[1] = NULL;
     work->printQueue = PrintQueue_CreateDefault(work->heapId);
     work->tcbEx = GFL_TCBExManagerCreate(work->heapId, work->heapId, 32, 32);
     work->stream = NULL;
@@ -252,9 +252,9 @@ static BOOL WorldTournamentDownload_Exit(GameProc *proc, u32 *state, void *param
     KeyCursor_Free(work->keyCursor);
     AppTaskMenuResource_Free(work->taskMenuResource);
     for (i = 0; i < 2; i++) {
-        if (work->msgData[i] != NULL) {
-            GFL_MessageDataFree(work->msgData[i]);
-            work->msgData[i] = NULL;
+        if (work->messageData[i] != NULL) {
+            GFL_MessageDataFree(work->messageData[i]);
+            work->messageData[i] = NULL;
         }
     }
     WorldTournamentDownloadSave_FreeWaitIcon(work);

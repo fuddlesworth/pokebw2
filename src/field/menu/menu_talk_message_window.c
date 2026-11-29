@@ -97,7 +97,7 @@ typedef struct {
 struct TalkMsgWinSys {
     TalkMessageWindowSetup setup;
     TalkMessageWindow windows[TALKMSG_WIN_COUNT];
-    TCBExManager *tcbMgr;
+    TCBExManager *tcbManager;
     u16 frameChars;
     VecFx32 camPos;
     VecFx32 camUp;
@@ -179,7 +179,7 @@ TalkMsgWinSys *TalkMessageWindowSystem_Create(const TalkMessageWindowSetup *setu
     int i;
 
     sys->setup = *setup;
-    sys->tcbMgr = GFL_TCBExManagerCreate(setup->heapId, setup->heapId, TALKMSG_WIN_COUNT, 32);
+    sys->tcbManager = GFL_TCBExManagerCreate(setup->heapId, setup->heapId, TALKMSG_WIN_COUNT, 32);
     for (i = 0; i < TALKMSG_WIN_COUNT; i++) {
         TalkMessageWindow_Reset(&sys->windows[i]);
     }
@@ -196,7 +196,7 @@ void loadTexture_wrapper(TalkMsgWinSys *sys) {
 void TalkMessageWindowSystem_Update(TalkMsgWinSys *sys) {
     int i;
 
-    GFL_TCBExManagerUpdate(sys->tcbMgr);
+    GFL_TCBExManagerUpdate(sys->tcbManager);
     TalkMessageWindowSystem_BackupCamera(sys);
     TalkMessageWindow_SetupCamera(sys, FALSE);
     for (i = 0; i < TALKMSG_WIN_COUNT; i++) {
@@ -232,7 +232,7 @@ void TalkMessageWindowSystem_Free(TalkMsgWinSys *sys) {
     }
     NNS_GfdFreePlttVram(sys->plttKey);
     NNS_GfdFreeTexVram(sys->texKey);
-    GFL_TCBExManagerFree(sys->tcbMgr);
+    GFL_TCBExManagerFree(sys->tcbManager);
     GFL_HeapFree(sys);
 }
 
@@ -346,7 +346,7 @@ void TalkMessageWindow_Reprint(TalkMsgWinSys *sys, u32 index, StrBuf *stringBuff
         win->wait = wait;
         win->stringBuffer = stringBuffer;
         win->stream = PrintStream_Create(win->bmpWindow, win->textX, win->textY, win->stringBuffer, sys->setup.font,
-                                         wait, sys->tcbMgr, 0, sys->setup.heapId, 15);
+                                         wait, sys->tcbManager, 0, sys->setup.heapId, 15);
         win->state = TALKMSG_WINDOW_STATE_SHOWN;
     }
 }
@@ -471,7 +471,7 @@ static void TalkMessageWindow_UpdateAnimated(TalkMsgWinSys *sys, TalkMessageWind
             wait = win->wait;
             TalkMessageWindow_DrawFrameWithTail(sys, win);
             win->stream = PrintStream_Create(win->bmpWindow, win->textX, win->textY, win->stringBuffer, sys->setup.font,
-                                             wait, sys->tcbMgr, 0, sys->setup.heapId, 15);
+                                             wait, sys->tcbManager, 0, sys->setup.heapId, 15);
         }
         break;
     case TALKMSG_WINDOW_STATE_SHOWN:
@@ -504,7 +504,7 @@ static void TalkMessageWindow_UpdateImmediate(TalkMsgWinSys *sys, TalkMessageWin
         wait = win->wait;
         TalkMessageWindow_DrawFrameWithoutTail(sys, win);
         win->stream = PrintStream_Create(win->bmpWindow, win->textX, win->textY, win->stringBuffer, sys->setup.font,
-                                         wait, sys->tcbMgr, 0, sys->setup.heapId, 15);
+                                         wait, sys->tcbManager, 0, sys->setup.heapId, 15);
         break;
     }
     case TALKMSG_WINDOW_STATE_CLOSING:
@@ -913,7 +913,7 @@ static void TalkMessageWindow_DrawNormalFrame(TalkMsgWinSys *sys, BmpWin *bmpWin
     int atLeft = 0;
     int atRight = 0;
     u8 bg = sys->setup.bg;
-    u32 pal = (sys->setup.framePalette & 0xf) << 12;
+    u32 palette = (sys->setup.framePalette & 0xf) << 12;
     u16 base = sys->setup.frameChar;
     u16 tileTail;
     int above;
@@ -937,30 +937,30 @@ static void TalkMessageWindow_DrawNormalFrame(TalkMsgWinSys *sys, BmpWin *bmpWin
     BmpWindow_FlushMap(bmpWindow);
     if (atTop == 0) {
         if (atLeft == 0) {
-            GFL_BGSystemFillScriptArea(bg, (base + 1) | pal, x - 1, y - 1, 1, 1, BGSYS_FILL_TILE_PALETTE);
+            GFL_BGSystemFillScriptArea(bg, (base + 1) | palette, x - 1, y - 1, 1, 1, BGSYS_FILL_TILE_PALETTE);
         }
         above = y - 1;
-        GFL_BGSystemFillScriptArea(bg, (base + 3) | pal, x, above, width, 1, BGSYS_FILL_TILE_PALETTE);
+        GFL_BGSystemFillScriptArea(bg, (base + 3) | palette, x, above, width, 1, BGSYS_FILL_TILE_PALETTE);
         if (atRight == 0) {
-            GFL_BGSystemFillScriptArea(bg, (base + 0x401) | pal, right, above, 1, 1, BGSYS_FILL_TILE_PALETTE);
+            GFL_BGSystemFillScriptArea(bg, (base + 0x401) | palette, right, above, 1, 1, BGSYS_FILL_TILE_PALETTE);
         }
     }
     if (atLeft == 0) {
-        GFL_BGSystemFillScriptArea(bg, (base + 4) | pal, x - 1, y, 1, height, BGSYS_FILL_TILE_PALETTE);
+        GFL_BGSystemFillScriptArea(bg, (base + 4) | palette, x - 1, y, 1, height, BGSYS_FILL_TILE_PALETTE);
     }
     if (atRight == 0) {
-        GFL_BGSystemFillScriptArea(bg, (base + 0x404) | pal, right, y, 1, height, BGSYS_FILL_TILE_PALETTE);
+        GFL_BGSystemFillScriptArea(bg, (base + 0x404) | palette, right, y, 1, height, BGSYS_FILL_TILE_PALETTE);
     }
     if (atBottom == 0) {
         if (atLeft == 0) {
-            GFL_BGSystemFillScriptArea(bg, (base + 0x801) | pal, x - 1, bottom, 1, 1, BGSYS_FILL_TILE_PALETTE);
+            GFL_BGSystemFillScriptArea(bg, (base + 0x801) | palette, x - 1, bottom, 1, 1, BGSYS_FILL_TILE_PALETTE);
         }
-        GFL_BGSystemFillScriptArea(bg, (base + 0x803) | pal, x, bottom, width, 1, BGSYS_FILL_TILE_PALETTE);
+        GFL_BGSystemFillScriptArea(bg, (base + 0x803) | palette, x, bottom, width, 1, BGSYS_FILL_TILE_PALETTE);
         if (atRight == 0) {
-            GFL_BGSystemFillScriptArea(bg, (base + 0xc01) | pal, right, bottom, 1, 1, BGSYS_FILL_TILE_PALETTE);
+            GFL_BGSystemFillScriptArea(bg, (base + 0xc01) | palette, right, bottom, 1, 1, BGSYS_FILL_TILE_PALETTE);
         }
     }
-    tileTail = (base + 2) | pal;
+    tileTail = (base + 2) | palette;
     switch (tail) {
     case TALKMSG_WINDOW_TAIL_NONE:
         break;
@@ -976,12 +976,14 @@ static void TalkMessageWindow_DrawNormalFrame(TalkMsgWinSys *sys, BmpWin *bmpWin
         break;
     case TALKMSG_WINDOW_TAIL_LEFT:
         if (atLeft == 0) {
-            GFL_BGSystemFillScriptArea(bg, (base + 5) | pal, x - 1, y + height / 2 - 1, 1, 2, BGSYS_FILL_TILE_PALETTE);
+            GFL_BGSystemFillScriptArea(bg, (base + 5) | palette, x - 1, y + height / 2 - 1, 1, 2,
+                                       BGSYS_FILL_TILE_PALETTE);
         }
         break;
     case TALKMSG_WINDOW_TAIL_RIGHT:
         if (atRight == 0) {
-            GFL_BGSystemFillScriptArea(bg, (base + 5) | pal, right, y + height / 2 - 1, 1, 2, BGSYS_FILL_TILE_PALETTE);
+            GFL_BGSystemFillScriptArea(bg, (base + 5) | palette, right, y + height / 2 - 1, 1, 2,
+                                       BGSYS_FILL_TILE_PALETTE);
         }
         break;
     case TALKMSG_WINDOW_TAIL_TOP_LEFT:
@@ -1045,7 +1047,7 @@ static void TalkMessageWindow_DrawSpikyFrame(TalkMsgWinSys *sys, BmpWin *bmpWind
     u32 width;
     u32 height;
     int y;
-    u32 pal;
+    u32 palette;
     u16 base;
     int topRightX;
     int bottomLeftY;
@@ -1062,7 +1064,7 @@ static void TalkMessageWindow_DrawSpikyFrame(TalkMsgWinSys *sys, BmpWin *bmpWind
     atLeft = 0;
     atRight = 0;
     bg = sys->setup.bg;
-    pal = (sys->setup.framePalette & 0xf) << 12;
+    palette = (sys->setup.framePalette & 0xf) << 12;
     base = sys->setup.frameChar;
 
     if (x == 0) {
@@ -1084,58 +1086,60 @@ static void TalkMessageWindow_DrawSpikyFrame(TalkMsgWinSys *sys, BmpWin *bmpWind
         if (atLeft == 0) {
             topLeftX = x - 1;
             topLeftY = y - 1;
-            GFL_BGSystemFillScriptArea(bg, (base + 9) | pal, topLeftX, topLeftY, 1, 1, BGSYS_FILL_TILE_PALETTE);
-            GFL_BGSystemFillScriptArea(bg, (base + 0xa) | pal, x, topLeftY, 1, 1, BGSYS_FILL_TILE_PALETTE);
-            GFL_BGSystemFillScriptArea(bg, (base + 0xb) | pal, topLeftX, y, 1, 1, BGSYS_FILL_TILE_PALETTE);
+            GFL_BGSystemFillScriptArea(bg, (base + 9) | palette, topLeftX, topLeftY, 1, 1, BGSYS_FILL_TILE_PALETTE);
+            GFL_BGSystemFillScriptArea(bg, (base + 0xa) | palette, x, topLeftY, 1, 1, BGSYS_FILL_TILE_PALETTE);
+            GFL_BGSystemFillScriptArea(bg, (base + 0xb) | palette, topLeftX, y, 1, 1, BGSYS_FILL_TILE_PALETTE);
         }
-        GFL_BGSystemFillScriptArea(bg, (base + 6) | pal, x + 1, y - 1, width - 1, 1, BGSYS_FILL_TILE_PALETTE);
+        GFL_BGSystemFillScriptArea(bg, (base + 6) | palette, x + 1, y - 1, width - 1, 1, BGSYS_FILL_TILE_PALETTE);
         if (atRight == 0) {
             topRightY = y - 1;
             topRightX = x + width;
-            GFL_BGSystemFillScriptArea(bg, (base + 0x409) | pal, topRightX, topRightY, 1, 1, BGSYS_FILL_TILE_PALETTE);
-            GFL_BGSystemFillScriptArea(bg, (base + 0x40a) | pal, topRightX - 1, topRightY, 1, 1,
+            GFL_BGSystemFillScriptArea(bg, (base + 0x409) | palette, topRightX, topRightY, 1, 1,
                                        BGSYS_FILL_TILE_PALETTE);
-            GFL_BGSystemFillScriptArea(bg, (base + 0x40b) | pal, topRightX, y, 1, 1, BGSYS_FILL_TILE_PALETTE);
+            GFL_BGSystemFillScriptArea(bg, (base + 0x40a) | palette, topRightX - 1, topRightY, 1, 1,
+                                       BGSYS_FILL_TILE_PALETTE);
+            GFL_BGSystemFillScriptArea(bg, (base + 0x40b) | palette, topRightX, y, 1, 1, BGSYS_FILL_TILE_PALETTE);
         }
     }
     if (atLeft == 0) {
         if (atTop == 0) {
-            GFL_BGSystemFillScriptArea(bg, (base + 7) | pal, x - 1, y + 1, 1, height - 1, BGSYS_FILL_TILE_PALETTE);
+            GFL_BGSystemFillScriptArea(bg, (base + 7) | palette, x - 1, y + 1, 1, height - 1, BGSYS_FILL_TILE_PALETTE);
         } else {
-            GFL_BGSystemFillScriptArea(bg, (base + 7) | pal, x - 1, y, 1, height, BGSYS_FILL_TILE_PALETTE);
+            GFL_BGSystemFillScriptArea(bg, (base + 7) | palette, x - 1, y, 1, height, BGSYS_FILL_TILE_PALETTE);
         }
     }
     if (atRight == 0) {
         if (atTop == 0) {
-            GFL_BGSystemFillScriptArea(bg, (base + 0x407) | pal, rightEdge, y + 1, 1, height - 1,
+            GFL_BGSystemFillScriptArea(bg, (base + 0x407) | palette, rightEdge, y + 1, 1, height - 1,
                                        BGSYS_FILL_TILE_PALETTE);
         } else {
-            GFL_BGSystemFillScriptArea(bg, (base + 0x407) | pal, rightEdge, y, 1, height, BGSYS_FILL_TILE_PALETTE);
+            GFL_BGSystemFillScriptArea(bg, (base + 0x407) | palette, rightEdge, y, 1, height, BGSYS_FILL_TILE_PALETTE);
         }
     }
     if (atBottom == 0) {
         if (atLeft == 0) {
             bottomLeftY = y + height;
             bottomLeftX = x - 1;
-            GFL_BGSystemFillScriptArea(bg, (base + 0x809) | pal, bottomLeftX, bottomLeftY, 1, 1,
+            GFL_BGSystemFillScriptArea(bg, (base + 0x809) | palette, bottomLeftX, bottomLeftY, 1, 1,
                                        BGSYS_FILL_TILE_PALETTE);
-            GFL_BGSystemFillScriptArea(bg, (base + 0x80a) | pal, x, bottomLeftY, 1, 1, BGSYS_FILL_TILE_PALETTE);
-            GFL_BGSystemFillScriptArea(bg, (base + 0x80b) | pal, bottomLeftX, bottomLeftY - 1, 1, 1,
+            GFL_BGSystemFillScriptArea(bg, (base + 0x80a) | palette, x, bottomLeftY, 1, 1, BGSYS_FILL_TILE_PALETTE);
+            GFL_BGSystemFillScriptArea(bg, (base + 0x80b) | palette, bottomLeftX, bottomLeftY - 1, 1, 1,
                                        BGSYS_FILL_TILE_PALETTE);
         }
-        GFL_BGSystemFillScriptArea(bg, (base + 0x806) | pal, x + 1, bottomEdge, width - 1, 1, BGSYS_FILL_TILE_PALETTE);
+        GFL_BGSystemFillScriptArea(bg, (base + 0x806) | palette, x + 1, bottomEdge, width - 1, 1,
+                                   BGSYS_FILL_TILE_PALETTE);
         if (atRight == 0) {
             bottomRightY = y + height;
             bottomRightX = x + width;
-            GFL_BGSystemFillScriptArea(bg, (base + 0xc09) | pal, bottomRightX, bottomRightY, 1, 1,
+            GFL_BGSystemFillScriptArea(bg, (base + 0xc09) | palette, bottomRightX, bottomRightY, 1, 1,
                                        BGSYS_FILL_TILE_PALETTE);
-            GFL_BGSystemFillScriptArea(bg, (base + 0xc0a) | pal, bottomRightX - 1, bottomRightY, 1, 1,
+            GFL_BGSystemFillScriptArea(bg, (base + 0xc0a) | palette, bottomRightX - 1, bottomRightY, 1, 1,
                                        BGSYS_FILL_TILE_PALETTE);
-            GFL_BGSystemFillScriptArea(bg, (base + 0xc0b) | pal, bottomRightX, bottomRightY - 1, 1, 1,
+            GFL_BGSystemFillScriptArea(bg, (base + 0xc0b) | palette, bottomRightX, bottomRightY - 1, 1, 1,
                                        BGSYS_FILL_TILE_PALETTE);
         }
     }
-    tileTail = (base + 8) | pal;
+    tileTail = (base + 8) | palette;
     switch (tail) {
     case TALKMSG_WINDOW_TAIL_NONE:
         break;
@@ -1152,12 +1156,13 @@ static void TalkMessageWindow_DrawSpikyFrame(TalkMsgWinSys *sys, BmpWin *bmpWind
         break;
     case TALKMSG_WINDOW_TAIL_LEFT:
         if (atLeft == 0) {
-            GFL_BGSystemFillScriptArea(bg, (base + 5) | pal, x - 1, y + height / 2 - 1, 1, 2, BGSYS_FILL_TILE_PALETTE);
+            GFL_BGSystemFillScriptArea(bg, (base + 5) | palette, x - 1, y + height / 2 - 1, 1, 2,
+                                       BGSYS_FILL_TILE_PALETTE);
         }
         break;
     case TALKMSG_WINDOW_TAIL_RIGHT:
         if (atRight == 0) {
-            GFL_BGSystemFillScriptArea(bg, (base + 5) | pal, rightEdge, y + height / 2 - 1, 1, 2,
+            GFL_BGSystemFillScriptArea(bg, (base + 5) | palette, rightEdge, y + height / 2 - 1, 1, 2,
                                        BGSYS_FILL_TILE_PALETTE);
         }
         break;
@@ -1222,7 +1227,7 @@ static void TalkMessageWindow_DrawBumpyFrame(TalkMsgWinSys *sys, BmpWin *bmpWind
     u32 width;
     u32 height;
     int y;
-    u32 pal;
+    u32 palette;
     u16 base;
     int topRightX;
     int bottomLeftY;
@@ -1239,7 +1244,7 @@ static void TalkMessageWindow_DrawBumpyFrame(TalkMsgWinSys *sys, BmpWin *bmpWind
     atLeft = 0;
     atRight = 0;
     bg = sys->setup.bg;
-    pal = (sys->setup.framePalette & 0xf) << 12;
+    palette = (sys->setup.framePalette & 0xf) << 12;
     base = sys->setup.frameChar;
 
     if (x == 0) {
@@ -1261,58 +1266,61 @@ static void TalkMessageWindow_DrawBumpyFrame(TalkMsgWinSys *sys, BmpWin *bmpWind
         if (atLeft == 0) {
             topLeftX = x - 1;
             topLeftY = y - 1;
-            GFL_BGSystemFillScriptArea(bg, (base + 0xc) | pal, topLeftX, topLeftY, 1, 1, BGSYS_FILL_TILE_PALETTE);
-            GFL_BGSystemFillScriptArea(bg, (base + 0x11) | pal, x, topLeftY, 1, 1, BGSYS_FILL_TILE_PALETTE);
-            GFL_BGSystemFillScriptArea(bg, (base + 0x12) | pal, topLeftX, y, 1, 1, BGSYS_FILL_TILE_PALETTE);
+            GFL_BGSystemFillScriptArea(bg, (base + 0xc) | palette, topLeftX, topLeftY, 1, 1, BGSYS_FILL_TILE_PALETTE);
+            GFL_BGSystemFillScriptArea(bg, (base + 0x11) | palette, x, topLeftY, 1, 1, BGSYS_FILL_TILE_PALETTE);
+            GFL_BGSystemFillScriptArea(bg, (base + 0x12) | palette, topLeftX, y, 1, 1, BGSYS_FILL_TILE_PALETTE);
         }
-        GFL_BGSystemFillScriptArea(bg, (base + 0xe) | pal, x + 1, y - 1, width - 1, 1, BGSYS_FILL_TILE_PALETTE);
+        GFL_BGSystemFillScriptArea(bg, (base + 0xe) | palette, x + 1, y - 1, width - 1, 1, BGSYS_FILL_TILE_PALETTE);
         if (atRight == 0) {
             topRightY = y - 1;
             topRightX = x + width;
-            GFL_BGSystemFillScriptArea(bg, (base + 0x40c) | pal, topRightX, topRightY, 1, 1, BGSYS_FILL_TILE_PALETTE);
-            GFL_BGSystemFillScriptArea(bg, (base + 0x11) | pal, topRightX - 1, topRightY, 1, 1,
+            GFL_BGSystemFillScriptArea(bg, (base + 0x40c) | palette, topRightX, topRightY, 1, 1,
                                        BGSYS_FILL_TILE_PALETTE);
-            GFL_BGSystemFillScriptArea(bg, (base + 0x412) | pal, topRightX, y, 1, 1, BGSYS_FILL_TILE_PALETTE);
+            GFL_BGSystemFillScriptArea(bg, (base + 0x11) | palette, topRightX - 1, topRightY, 1, 1,
+                                       BGSYS_FILL_TILE_PALETTE);
+            GFL_BGSystemFillScriptArea(bg, (base + 0x412) | palette, topRightX, y, 1, 1, BGSYS_FILL_TILE_PALETTE);
         }
     }
     if (atLeft == 0) {
         if (atTop == 0) {
-            GFL_BGSystemFillScriptArea(bg, (base + 0xf) | pal, x - 1, y + 1, 1, height - 1, BGSYS_FILL_TILE_PALETTE);
+            GFL_BGSystemFillScriptArea(bg, (base + 0xf) | palette, x - 1, y + 1, 1, height - 1,
+                                       BGSYS_FILL_TILE_PALETTE);
         } else {
-            GFL_BGSystemFillScriptArea(bg, (base + 0xf) | pal, x - 1, y, 1, height, BGSYS_FILL_TILE_PALETTE);
+            GFL_BGSystemFillScriptArea(bg, (base + 0xf) | palette, x - 1, y, 1, height, BGSYS_FILL_TILE_PALETTE);
         }
     }
     if (atRight == 0) {
         if (atTop == 0) {
-            GFL_BGSystemFillScriptArea(bg, (base + 0x40f) | pal, rightEdge, y + 1, 1, height - 1,
+            GFL_BGSystemFillScriptArea(bg, (base + 0x40f) | palette, rightEdge, y + 1, 1, height - 1,
                                        BGSYS_FILL_TILE_PALETTE);
         } else {
-            GFL_BGSystemFillScriptArea(bg, (base + 0x40f) | pal, rightEdge, y, 1, height, BGSYS_FILL_TILE_PALETTE);
+            GFL_BGSystemFillScriptArea(bg, (base + 0x40f) | palette, rightEdge, y, 1, height, BGSYS_FILL_TILE_PALETTE);
         }
     }
     if (atBottom == 0) {
         if (atLeft == 0) {
             bottomLeftY = y + height;
             bottomLeftX = x - 1;
-            GFL_BGSystemFillScriptArea(bg, (base + 0x80c) | pal, bottomLeftX, bottomLeftY, 1, 1,
+            GFL_BGSystemFillScriptArea(bg, (base + 0x80c) | palette, bottomLeftX, bottomLeftY, 1, 1,
                                        BGSYS_FILL_TILE_PALETTE);
-            GFL_BGSystemFillScriptArea(bg, (base + 0x811) | pal, x, bottomLeftY, 1, 1, BGSYS_FILL_TILE_PALETTE);
-            GFL_BGSystemFillScriptArea(bg, (base + 0x12) | pal, bottomLeftX, bottomLeftY - 1, 1, 1,
+            GFL_BGSystemFillScriptArea(bg, (base + 0x811) | palette, x, bottomLeftY, 1, 1, BGSYS_FILL_TILE_PALETTE);
+            GFL_BGSystemFillScriptArea(bg, (base + 0x12) | palette, bottomLeftX, bottomLeftY - 1, 1, 1,
                                        BGSYS_FILL_TILE_PALETTE);
         }
-        GFL_BGSystemFillScriptArea(bg, (base + 0x80e) | pal, x + 1, bottomEdge, width - 1, 1, BGSYS_FILL_TILE_PALETTE);
+        GFL_BGSystemFillScriptArea(bg, (base + 0x80e) | palette, x + 1, bottomEdge, width - 1, 1,
+                                   BGSYS_FILL_TILE_PALETTE);
         if (atRight == 0) {
             bottomRightY = y + height;
             bottomRightX = x + width;
-            GFL_BGSystemFillScriptArea(bg, (base + 0xc0c) | pal, bottomRightX, bottomRightY, 1, 1,
+            GFL_BGSystemFillScriptArea(bg, (base + 0xc0c) | palette, bottomRightX, bottomRightY, 1, 1,
                                        BGSYS_FILL_TILE_PALETTE);
-            GFL_BGSystemFillScriptArea(bg, (base + 0x811) | pal, bottomRightX - 1, bottomRightY, 1, 1,
+            GFL_BGSystemFillScriptArea(bg, (base + 0x811) | palette, bottomRightX - 1, bottomRightY, 1, 1,
                                        BGSYS_FILL_TILE_PALETTE);
-            GFL_BGSystemFillScriptArea(bg, (base + 0x412) | pal, bottomRightX, bottomRightY - 1, 1, 1,
+            GFL_BGSystemFillScriptArea(bg, (base + 0x412) | palette, bottomRightX, bottomRightY - 1, 1, 1,
                                        BGSYS_FILL_TILE_PALETTE);
         }
     }
-    tileTail = (base + 0xd) | pal;
+    tileTail = (base + 0xd) | palette;
     switch (tail) {
     case TALKMSG_WINDOW_TAIL_NONE:
         break;
@@ -1330,13 +1338,13 @@ static void TalkMessageWindow_DrawBumpyFrame(TalkMsgWinSys *sys, BmpWin *bmpWind
     case TALKMSG_WINDOW_TAIL_LEFT:
         // The order of the operands here and on the right sets the registers
         if (atLeft == 0) {
-            GFL_BGSystemFillScriptArea(bg, pal | (base + 0x10), x - 1, y + height / 2 - 1, 1, 2,
+            GFL_BGSystemFillScriptArea(bg, palette | (base + 0x10), x - 1, y + height / 2 - 1, 1, 2,
                                        BGSYS_FILL_TILE_PALETTE);
         }
         break;
     case TALKMSG_WINDOW_TAIL_RIGHT:
         if (atRight == 0) {
-            GFL_BGSystemFillScriptArea(bg, pal | (base + 0x10), rightEdge, y + height / 2 - 1, 1, 2,
+            GFL_BGSystemFillScriptArea(bg, palette | (base + 0x10), rightEdge, y + height / 2 - 1, 1, 2,
                                        BGSYS_FILL_TILE_PALETTE);
         }
         break;

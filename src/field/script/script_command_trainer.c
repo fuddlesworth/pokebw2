@@ -86,10 +86,10 @@ BOOL ScriptCommand_Trainer_TrainerGetActorID(VM *vm, FieldScriptEnv *env) {
 BOOL ScriptCommand_Trainer_ActorGetTrainerID(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     ScriptWork_GetFieldWork(work);
-    u16 scrId = ScriptWork_GetSCRID(work);
+    u16 scriptId = ScriptWork_GetSCRID(work);
     u16 *result = ScriptReadVar(vm, env);
 
-    *result = GetNPCTrainerIDFromSCRID(scrId);
+    *result = GetNPCTrainerIDFromSCRID(scriptId);
     return FALSE;
 }
 
@@ -135,17 +135,17 @@ BOOL ScriptCommand_Trainer_TrainerGetMessageTypes(VM *vm, FieldScriptEnv *env) {
     u16 beforeMessage;
     u16 defeatMessage;
     u16 afterMessage;
-    u16 scrId = ScriptWork_GetSCRID(FieldScriptEnv_GetScriptWork(env));
+    u16 scriptId = ScriptWork_GetSCRID(FieldScriptEnv_GetScriptWork(env));
     u16 *before = ScriptReadVar(vm, env);
     u16 *defeat = ScriptReadVar(vm, env);
     u16 *after = ScriptReadVar(vm, env);
 
     // The original narrows both results to u16 before testing them
-    if ((u16)isDoubleBattle(GetNPCTrainerIDFromSCRID(scrId)) == FALSE) {
+    if ((u16)isDoubleBattle(GetNPCTrainerIDFromSCRID(scriptId)) == FALSE) {
         beforeMessage = 0;
         defeatMessage = 2;
         afterMessage = 24;
-    } else if ((u16)isTrainerScriptIdDoublePair2(scrId) == FALSE) {
+    } else if ((u16)isTrainerScriptIdDoublePair2(scriptId) == FALSE) {
         beforeMessage = 3;
         defeatMessage = 5;
         afterMessage = 6;

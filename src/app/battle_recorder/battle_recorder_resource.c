@@ -285,91 +285,91 @@ void BattleRecorderResource_LoadOBJ(BrRes *p_work, u32 objID, HeapID heapId) {
     case BATTLE_RECORDER_RESOURCE_OBJ_SIDEBAR_M:
         handle = GFL_ArcSystemCreateFileHandle(ARCID_BR_RES, heapId);
         p_data->plt = p_work->common_obj_plt[CELL_ACTOR_VRAM_MAIN];
-        p_data->chr = CellActorSystem_LoadChars(handle, 36, FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
+        p_data->character = CellActorSystem_LoadChars(handle, 36, FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
         p_data->cell = CellActorSystem_LoadCellAnims(handle, 21, 20, heapId);
         GFL_ArcToolFree(handle);
         break;
     case BATTLE_RECORDER_RESOURCE_OBJ_SIDEBAR_S:
         handle = GFL_ArcSystemCreateFileHandle(ARCID_BR_RES, heapId);
         p_data->plt = p_work->common_obj_plt[CELL_ACTOR_VRAM_SUB];
-        p_data->chr = CellActorSystem_LoadChars(handle, 36, FALSE, CELL_ACTOR_VRAM_SUB, heapId);
+        p_data->character = CellActorSystem_LoadChars(handle, 36, FALSE, CELL_ACTOR_VRAM_SUB, heapId);
         p_data->cell = CellActorSystem_LoadCellAnims(handle, 21, 20, heapId);
         GFL_ArcToolFree(handle);
         break;
     case BATTLE_RECORDER_RESOURCE_OBJ_BROWSE_BUTTON_M:
         handle = GFL_ArcSystemCreateFileHandle(ARCID_BR_RES, heapId);
         p_data->plt = p_work->common_obj_plt[CELL_ACTOR_VRAM_MAIN];
-        p_data->chr = CellActorSystem_LoadChars(handle, 34, FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
+        p_data->character = CellActorSystem_LoadChars(handle, 34, FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
         p_data->cell = CellActorSystem_LoadCellAnims(handle, 9, 10, heapId);
         GFL_ArcToolFree(handle);
         break;
     case BATTLE_RECORDER_RESOURCE_OBJ_BROWSE_BUTTON_S:
         handle = GFL_ArcSystemCreateFileHandle(ARCID_BR_RES, heapId);
         p_data->plt = p_work->common_obj_plt[CELL_ACTOR_VRAM_SUB];
-        p_data->chr = CellActorSystem_LoadChars(handle, 34, FALSE, CELL_ACTOR_VRAM_SUB, heapId);
+        p_data->character = CellActorSystem_LoadChars(handle, 34, FALSE, CELL_ACTOR_VRAM_SUB, heapId);
         p_data->cell = CellActorSystem_LoadCellAnims(handle, 9, 10, heapId);
         GFL_ArcToolFree(handle);
         break;
     case BATTLE_RECORDER_RESOURCE_OBJ_MUSICAL_BUTTON_M:
         handle = GFL_ArcSystemCreateFileHandle(ARCID_BR_RES, heapId);
         p_data->plt = p_work->common_obj_plt[CELL_ACTOR_VRAM_MAIN];
-        p_data->chr = CellActorSystem_LoadChars(handle, 63, FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
+        p_data->character = CellActorSystem_LoadChars(handle, 63, FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
         p_data->cell = CellActorSystem_LoadCellAnims(handle, 61, 62, heapId);
         GFL_ArcToolFree(handle);
         break;
     case BATTLE_RECORDER_RESOURCE_OBJ_MUSICAL_BUTTON_S:
         handle = GFL_ArcSystemCreateFileHandle(ARCID_BR_RES, heapId);
         p_data->plt = p_work->common_obj_plt[CELL_ACTOR_VRAM_SUB];
-        p_data->chr = CellActorSystem_LoadChars(handle, 63, FALSE, CELL_ACTOR_VRAM_SUB, heapId);
+        p_data->character = CellActorSystem_LoadChars(handle, 63, FALSE, CELL_ACTOR_VRAM_SUB, heapId);
         p_data->cell = CellActorSystem_LoadCellAnims(handle, 61, 62, heapId);
         GFL_ArcToolFree(handle);
         break;
     case BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S:
         handle = GFL_ArcSystemCreateFileHandle(ARCID_BR_RES, heapId);
         p_data->plt = p_work->common_obj_plt[CELL_ACTOR_VRAM_SUB];
-        p_data->chr = CellActorSystem_LoadChars(handle, 35, FALSE, CELL_ACTOR_VRAM_SUB, heapId);
+        p_data->character = CellActorSystem_LoadChars(handle, 35, FALSE, CELL_ACTOR_VRAM_SUB, heapId);
         p_data->cell = CellActorSystem_LoadCellAnims(handle, 7, 8, heapId);
         GFL_ArcToolFree(handle);
         break;
     case BATTLE_RECORDER_RESOURCE_OBJ_SCROLL_ARROW_S:
         handle = GFL_ArcSystemCreateFileHandle(ARCID_BR_RES, heapId);
         p_data->plt = p_work->common_obj_plt[CELL_ACTOR_VRAM_SUB];
-        p_data->chr = CellActorSystem_LoadChars(handle, 86, FALSE, CELL_ACTOR_VRAM_SUB, heapId);
+        p_data->character = CellActorSystem_LoadChars(handle, 86, FALSE, CELL_ACTOR_VRAM_SUB, heapId);
         p_data->cell = CellActorSystem_LoadCellAnims(handle, 85, 84, heapId);
         GFL_ArcToolFree(handle);
         break;
     case BATTLE_RECORDER_RESOURCE_OBJ_SCROLL_ARROW_M:
         handle = GFL_ArcSystemCreateFileHandle(ARCID_BR_RES, heapId);
         p_data->plt = p_work->common_obj_plt[CELL_ACTOR_VRAM_MAIN];
-        p_data->chr = CellActorSystem_LoadChars(handle, 86, FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
+        p_data->character = CellActorSystem_LoadChars(handle, 86, FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
         p_data->cell = CellActorSystem_LoadCellAnims(handle, 85, 84, heapId);
         GFL_ArcToolFree(handle);
         break;
     case BATTLE_RECORDER_RESOURCE_OBJ_CODE_INPUT_CODE:
         handle = GFL_ArcSystemCreateFileHandle(ARCID_BR_RES, heapId);
         p_data->plt = CellActorSystem_LoadPlttRange(handle, 19, CELL_ACTOR_VRAM_SUB, 0x80, 0, 1, heapId);
-        p_data->chr = CellActorSystem_LoadChars(handle, 15, FALSE, CELL_ACTOR_VRAM_SUB, heapId);
+        p_data->character = CellActorSystem_LoadChars(handle, 15, FALSE, CELL_ACTOR_VRAM_SUB, heapId);
         p_data->cell = CellActorSystem_LoadCellAnims(handle, 16, 17, heapId);
         GFL_ArcToolFree(handle);
         break;
     case BATTLE_RECORDER_RESOURCE_OBJ_CODE_INPUT_CURSOR:
         handle = GFL_ArcSystemCreateFileHandle(ARCID_BR_RES, heapId);
         p_data->plt = CellActorSystem_LoadPlttRange(handle, 51, CELL_ACTOR_VRAM_SUB, 0xa0, 0, 1, heapId);
-        p_data->chr = CellActorSystem_LoadChars(handle, 50, FALSE, CELL_ACTOR_VRAM_SUB, heapId);
+        p_data->character = CellActorSystem_LoadChars(handle, 50, FALSE, CELL_ACTOR_VRAM_SUB, heapId);
         p_data->cell = CellActorSystem_LoadCellAnims(handle, 48, 49, heapId);
         GFL_ArcToolFree(handle);
         break;
     case BATTLE_RECORDER_RESOURCE_OBJ_BALL_M:
         handle = GFL_ArcSystemCreateFileHandle(ARCID_BR_RES, heapId);
         p_data->plt = p_work->common_obj_plt[CELL_ACTOR_VRAM_MAIN];
-        p_data->chr = CellActorSystem_LoadChars(handle, 54, FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
+        p_data->character = CellActorSystem_LoadChars(handle, 54, FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
         p_data->cell = CellActorSystem_LoadCellAnims(handle, 52, 53, heapId);
         GFL_ArcToolFree(handle);
         break;
     case BATTLE_RECORDER_RESOURCE_OBJ_BALL_S:
         handle = GFL_ArcSystemCreateFileHandle(ARCID_BR_RES, heapId);
         p_data->plt = p_work->common_obj_plt[CELL_ACTOR_VRAM_SUB];
-        p_data->chr = CellActorSystem_LoadChars(handle, 54, FALSE, CELL_ACTOR_VRAM_SUB, heapId);
+        p_data->character = CellActorSystem_LoadChars(handle, 54, FALSE, CELL_ACTOR_VRAM_SUB, heapId);
         p_data->cell = CellActorSystem_LoadCellAnims(handle, 52, 53, heapId);
         GFL_ArcToolFree(handle);
         break;
@@ -377,7 +377,7 @@ void BattleRecorderResource_LoadOBJ(BrRes *p_work, u32 objID, HeapID heapId) {
         handle = GFL_ArcSystemCreateFileHandle(ARCID_BR_RES, heapId);
         p_data->plt = p_work->common_obj_plt[CELL_ACTOR_VRAM_MAIN];
         p_data->cell = CellActorSystem_LoadCellAnims(handle, 41, 42, heapId);
-        p_data->chr = CellActorSystem_LoadChars(handle, 37, FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
+        p_data->character = CellActorSystem_LoadChars(handle, 37, FALSE, CELL_ACTOR_VRAM_MAIN, heapId);
         GFL_ArcToolFree(handle);
         break;
     }
@@ -392,7 +392,7 @@ void BattleRecorderResource_UnloadOBJ(BrRes *p_work, u32 objID) {
     case BATTLE_RECORDER_RESOURCE_OBJ_CODE_INPUT_CODE:
     case BATTLE_RECORDER_RESOURCE_OBJ_CODE_INPUT_CURSOR:
         CellActorSystem_FreePltt(p_data->plt);
-        CellActorSystem_FreeChars(p_data->chr);
+        CellActorSystem_FreeChars(p_data->character);
         CellActorSystem_FreeCellAnims(p_data->cell);
         break;
     case BATTLE_RECORDER_RESOURCE_OBJ_BROWSE_BUTTON_M:
@@ -405,7 +405,7 @@ void BattleRecorderResource_UnloadOBJ(BrRes *p_work, u32 objID) {
     case BATTLE_RECORDER_RESOURCE_OBJ_BALL_M:
     case BATTLE_RECORDER_RESOURCE_OBJ_BALL_S:
     case BATTLE_RECORDER_RESOURCE_OBJ_BTLSUBWAY_BP:
-        CellActorSystem_FreeChars(p_data->chr);
+        CellActorSystem_FreeChars(p_data->character);
         CellActorSystem_FreeCellAnims(p_data->cell);
         break;
     }

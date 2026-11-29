@@ -250,7 +250,7 @@ void HallOfFamePCMain_SetBlend(void) {
 }
 
 void HallOfFamePCMain_InitMessage(HallOfFamePCWork *work) {
-    work->msgData =
+    work->messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_HALL_OF_FAME_PC, HEAPID_HALL_OF_FAME_PC);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_HALL_OF_FAME_PC);
     work->smallFont = GFL_FontCreate(ARCID_FONT, 3, 0, FALSE, HEAPID_HALL_OF_FAME_PC);
@@ -265,7 +265,7 @@ void HallOfFamePCMain_ExitMessage(HallOfFamePCWork *work) {
     GFL_WordSetSystemFree(work->wordSet);
     GFL_FontFree(work->smallFont);
     GFL_FontFree(work->font);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
 }
 
 // The buffers that the save's functions copy the Pokémon's names into

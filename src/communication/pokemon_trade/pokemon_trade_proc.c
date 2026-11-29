@@ -914,7 +914,8 @@ static void PokemonTrade_BuildPartyPacket(PokemonTradeWork *work) {
 }
 
 static void PokemonTrade_ShowIntroMessage(PokemonTradeWork *work) {
-    GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_CommunicatingPleaseStandBy, work->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_CommunicatingPleaseStandBy,
+                                    work->stringBuffer);
     PokemonTradeSave_OpenMessageWindowTop(work);
     PokemonTradeSave_ShowTimeIcon(work);
     PokemonTrade_SetState(work, PokemonTrade_BuildPartyPacket);
@@ -1041,7 +1042,7 @@ static void PokemonTrade_StepMainMenuChoice(PokemonTradeWork *work) {
 
 static void PokemonTrade_StepShowTradeSummary(PokemonTradeWork *work) {
     int i;
-    GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_TradeReturn, work->stringBufferTemplate);
+    GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_TradeReturn, work->stringBufferTemplate);
     for (i = 0; i < 2; i++) {
         loadPokemonNicknameToStringBuffer(work->wordSet, i, PokemonTrade_GetPkm(work, i));
     }
@@ -1100,7 +1101,7 @@ static void PokemonTrade_StepIntro(PokemonTradeWork *work) {
     }
     if (work->command[myId] == TRADE_SELECT_END && work->command[otherId] == TRADE_SELECT_END) {
         work->param->next = 3;
-        GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_TradeHasEnded, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_TradeHasEnded, work->stringBuffer);
         PokemonTradeSave_OpenMessageWindowTop(work);
         PokemonTradeSave_ShowTimeIcon(work);
         work->timer = 0;
@@ -1112,7 +1113,7 @@ static void PokemonTrade_StepIntro(PokemonTradeWork *work) {
     } else if (work->command[myId] == TRADE_SELECT_END) {
         msg = PokemonTrade_Text_OtherTrainerApparentlyWants;
     }
-    GFL_MessageDataLoadStringBuffer(work->msgData, msg, work->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(work->messageData, msg, work->stringBuffer);
     PokemonTradeSave_OpenMessageWindowTop(work);
     work->command[0] = TRADE_SELECT_NONE;
     work->command[1] = TRADE_SELECT_NONE;
@@ -1139,7 +1140,7 @@ static void PokemonTrade_StepMenuChoice(PokemonTradeWork *work) {
         PokemonTradeSave_CloseTaskMenu(work);
         work->menu = NULL;
         if (choice == 0) {
-            GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_CommunicatingPleaseStandBy,
+            GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_CommunicatingPleaseStandBy,
                                             work->stringBuffer);
             PokemonTradeSave_OpenMessageWindowTop(work);
             PokemonTradeSave_ShowTimeIcon(work);
@@ -1224,7 +1225,7 @@ static int PokemonTrade_PollGridIconTouch(PokemonTradeWork *work, BOOL setTarget
             PokemonTrade_ShowDragIcon(work);
             if (pkm != NULL && PML_PkmGetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL)) {
                 if (PokemonTrade_CanTradeMon(work, pkm)) {
-                    GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_CannotChoosePokemon,
+                    GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_CannotChoosePokemon,
                                                     work->stringBuffer);
                     PokemonTradeSave_OpenMessageWindowAtPosition(work, 1, 0);
                     PokemonTrade_SetState(work, PokemonTrade_StepWaitKeyAfterMessage);
@@ -1257,7 +1258,7 @@ static void PokemonTrade_StepWaitKeyAfterMessage(PokemonTradeWork *work) {
 
 // Shows why the Pokémon can't be offered, until a key or the screen is pressed
 static void PokemonTrade_ShowRefusalMessage(PokemonTradeWork *work, u32 msg, BOOL instant) {
-    GFL_MessageDataLoadStringBuffer(work->msgData, msg, work->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(work->messageData, msg, work->stringBuffer);
     PokemonTradeSave_OpenMessageWindowAtPosition(work, instant, 0);
     work->firstColumn = -1;
     PokemonTrade2D_UpdateVisibleColumns(work->boxes, work, 0);
@@ -1549,7 +1550,7 @@ static void PokemonTrade_StepResolveCursorResult(PokemonTradeWork *work) {
     } else if (mine == TRADE_SELECT_CANCEL) {
         msg = PokemonTrade_Text_OtherTrainerApparentlyWants;
     }
-    GFL_MessageDataLoadStringBuffer(work->msgData, msg, work->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(work->messageData, msg, work->stringBuffer);
     PokemonTradeSave_OpenMessageWindowTop(work);
     work->command[0] = TRADE_SELECT_NONE;
     work->command[1] = TRADE_SELECT_NONE;
@@ -1579,7 +1580,7 @@ static void PokemonTrade_StepRestoreBrowseScene(PokemonTradeWork *work) {
             if (work->type == TRADE_TYPE_WIFICLUB) {
                 DWCRap_SetMic(FALSE);
             }
-            GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_PleaseChoosePokemonOffer_2,
+            GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_PleaseChoosePokemonOffer_2,
                                             work->stringBuffer);
             PokemonTradeSave_OpenMessageWindowTop(work);
             PokemonTradeNegotiation_RegisterIconResources(work, 0);
@@ -1701,7 +1702,8 @@ static void PokemonTrade_StepRestartNetSession(PokemonTradeWork *work) {
     if (work->type == TRADE_TYPE_WIFICLUB) {
         DWCRap_SetMic(TRUE);
     }
-    GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_CommunicatingPleaseStandBy, work->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_CommunicatingPleaseStandBy,
+                                    work->stringBuffer);
     PokemonTradeSave_OpenMessageWindowAtPosition(work, TRUE, 0);
     PokemonTradeSave_ShowTimeIcon(work);
     GFL_BGSystemSetEnabledBGsA(0x10);
@@ -1745,14 +1747,14 @@ static void PokemonTrade_StepWaitMessageThenResolve(PokemonTradeWork *work) {
 static void PokemonTrade_StepSendNewRound(PokemonTradeWork *work) {
     u8 command = TRADE_SELECT_CANCEL;
     if (!PokemonTrade_IsNetwork(work)) {
-        GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_TradeHasBeenCanceled, work->stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_TradeHasBeenCanceled, work->stringBuffer);
         PokemonTradeSave_OpenMessageWindowTop(work);
         PokemonTrade_SetState(work, PokemonTrade_StepShowWaitMessageA);
         return;
     }
     if (GFL_NetSendCommand(NetHandle_GetOwn(), TRADE_NET_COMMAND_SELECT, 1, &command)) {
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 0x1b, 8);
-        GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_CommunicatingPleaseStandBy,
+        GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_CommunicatingPleaseStandBy,
                                         work->stringBuffer);
         PokemonTradeSave_OpenMessageWindowTop(work);
         PokemonTradeSave_ShowTimeIcon(work);
@@ -1792,7 +1794,7 @@ void PokemonTrade_StepShowWaitMessageA(PokemonTradeWork *work) {
     if (PokemonTradeSave_IsMessagePrintDone(work) && (PokemonTrade_GetPressedKeys() || PokemonTrade_GetTouched())) {
         PokemonTradeSave_CloseMessageWindowClear(work);
         if (PokemonTrade_IsNetwork(work)) {
-            GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_StoppingCommunicationsPleaseWait,
+            GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_StoppingCommunicationsPleaseWait,
                                             work->stringBuffer);
             PokemonTradeSave_OpenMessageWindowTop(work);
             PokemonTradeSave_ShowTimeIcon(work);
@@ -1820,7 +1822,7 @@ static void PokemonTrade_StepSendContinue(PokemonTradeWork *work) {
 static void PokemonTrade_StepSendStartRound(PokemonTradeWork *work) {
     if (PokemonTrade_IsNetwork(work)) {
         if (PokemonTrade_SendSelect(TRADE_SELECT_END)) {
-            GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_AwaitingFriendsDecisionPlease,
+            GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_AwaitingFriendsDecisionPlease,
                                             work->stringBuffer);
             PokemonTradeSave_OpenMessageWindowTop(work);
             PokemonTradeSave_ShowTimeIcon(work);
@@ -1893,7 +1895,7 @@ static void PokemonTrade_StepOpenSummaryMenu(PokemonTradeWork *work) {
 }
 
 static void PokemonTrade_StepShowSummaryMessage(PokemonTradeWork *work) {
-    GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_TradeWillEndedOk, work->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_TradeWillEndedOk, work->stringBuffer);
     PokemonTradeSave_OpenMessageWindowTop(work);
     work->unk1074 = 1;
     PokemonTrade_SetState(work, PokemonTrade_StepOpenSummaryMenu);
@@ -1968,7 +1970,7 @@ static void PokemonTrade_StepSubScreenList(PokemonTradeWork *work) {
                 PokemonTrade_SetState(work, PokemonTrade_StepWaitCursorFade);
                 return;
             }
-            GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_NoPokemonSelectedLetter,
+            GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_NoPokemonSelectedLetter,
                                             work->stringBuffer);
             PokemonTradeSave_OpenMessageWindow(work, 1, 1, 1, 29, 4);
             GFL_SoundSEPlay(SEQ_SE_BEEP);
@@ -1992,7 +1994,7 @@ static void PokemonTrade_StepSubScreenList(PokemonTradeWork *work) {
 
 static void PokemonTrade_StepOpenSubScreen(PokemonTradeWork *work) {
     PokemonTrade2D_LoadSubScreenGfx(work);
-    GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_SelectFirstLetterName, work->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_SelectFirstLetterName, work->stringBuffer);
     PokemonTradeSave_OpenMessageWindow(work, 1, 1, 1, 29, 4);
     PokemonTrade_SetState(work, PokemonTrade_StepSubScreenList);
 }
@@ -2461,7 +2463,7 @@ static void PokemonTrade_StepBrowseGrid(PokemonTradeWork *work) {
                                      work);
         if (pkm != NULL && PML_PkmGetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL)) {
             if (PokemonTrade_CanTradeMon(work, pkm)) {
-                GFL_MessageDataLoadStringBuffer(work->msgData, PokemonTrade_Text_CannotChoosePokemon,
+                GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_CannotChoosePokemon,
                                                 work->stringBuffer);
                 PokemonTradeSave_OpenMessageWindowAtPosition(work, 1, 0);
                 PokemonTrade_SetState(work, PokemonTrade_StepWaitKeyAfterMessage);
@@ -2998,8 +3000,8 @@ static BOOL PokemonTrade_ProcMain(GameProc *proc, u32 *state, void *param, void 
     if (work->menu != NULL) {
         AppTaskMenu_Update(work->menu);
     }
-    if (work->menuWin != NULL) {
-        AppTaskMenuWindow_Update(work->menuWin);
+    if (work->menuWindow != NULL) {
+        AppTaskMenuWindow_Update(work->menuWindow);
     }
     if (work->monAckPending) {
         if (GFL_NetSendCommand(NetHandle_GetOwn(), TRADE_NET_COMMAND_MON_ACK, 0, NULL)) {

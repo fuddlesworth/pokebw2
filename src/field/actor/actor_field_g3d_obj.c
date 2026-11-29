@@ -354,8 +354,8 @@ void FieldG3DObjResourceGroup_LoadResources(FieldG3DObjResourceGroup *group, u16
             group->state = G3DOBJ_STATE_PENDING;
         }
     }
-    if (request->anmCount != 0) {
-        group->animationCount = request->anmCount;
+    if (request->animCount != 0) {
+        group->animationCount = request->animCount;
         MIi_CpuClear32(0, group->animations, sizeof(group->animations));
         for (i = 0; i < group->animationCount; i++) {
             group->animations[i] = GFL_G3DSystemReadArcToolResource(request->animArc, request->animDataIDs[i]);
@@ -461,6 +461,6 @@ void FieldG3DObjResourceRequest_SetAnimArc(FieldG3DObjResourceRequest *request, 
 }
 
 void FieldG3DObjResourceRequest_AddAnim(FieldG3DObjResourceRequest *request, u16 file) {
-    request->animDataIDs[request->anmCount] = file;
-    request->anmCount++;
+    request->animDataIDs[request->animCount] = file;
+    request->animCount++;
 }

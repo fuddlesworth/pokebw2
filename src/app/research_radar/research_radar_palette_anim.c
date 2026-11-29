@@ -36,266 +36,266 @@ struct PaletteAnime {
     u32 frames;
 };
 
-static void PaletteAnim_StartCore(PaletteAnime *anime, u32 mode, u16 color);
-static void PaletteAnim_StopCore(PaletteAnime *anime);
-static void PaletteAnim_UpdateCore(PaletteAnime *anime);
-static void PaletteAnim_Pulse60(PaletteAnime *anime);
-static void PaletteAnim_Pulse30(PaletteAnime *anime);
-static void PaletteAnim_Pulse90(PaletteAnime *anime);
-static void PaletteAnim_Flash20(PaletteAnime *anime);
-static void PaletteAnim_Flash10(PaletteAnime *anime);
-static void PaletteAnim_Flash30(PaletteAnime *anime);
-static void PaletteAnim_FlashStrong20(PaletteAnime *anime);
-static void PaletteAnim_FadeIn(PaletteAnime *anime);
-static void PaletteAnim_FadeOut(PaletteAnime *anime);
-static void PaletteAnim_Hold(PaletteAnime *anime);
-static void PaletteAnim_RestoreCore(PaletteAnime *anime);
-static BOOL PaletteAnim_IsActiveCore(PaletteAnime *anime);
+static void PaletteAnim_StartCore(PaletteAnime *anim, u32 mode, u16 color);
+static void PaletteAnim_StopCore(PaletteAnime *anim);
+static void PaletteAnim_UpdateCore(PaletteAnime *anim);
+static void PaletteAnim_Pulse60(PaletteAnime *anim);
+static void PaletteAnim_Pulse30(PaletteAnime *anim);
+static void PaletteAnim_Pulse90(PaletteAnime *anim);
+static void PaletteAnim_Flash20(PaletteAnime *anim);
+static void PaletteAnim_Flash10(PaletteAnime *anim);
+static void PaletteAnim_Flash30(PaletteAnime *anim);
+static void PaletteAnim_FlashStrong20(PaletteAnime *anim);
+static void PaletteAnim_FadeIn(PaletteAnime *anim);
+static void PaletteAnim_FadeOut(PaletteAnime *anim);
+static void PaletteAnim_Hold(PaletteAnime *anim);
+static void PaletteAnim_RestoreCore(PaletteAnime *anim);
+static BOOL PaletteAnim_IsActiveCore(PaletteAnime *anim);
 static PaletteAnime *PaletteAnim_Alloc(HeapID heapId);
-static void PaletteAnim_Free(PaletteAnime *anime);
-static void PaletteAnim_InitWork(PaletteAnime *anime);
-static void PaletteAnim_SetupCore(PaletteAnime *anime, u16 *dst, const u16 *src, u8 count);
-static void PaletteAnim_Release(PaletteAnime *anime);
+static void PaletteAnim_Free(PaletteAnime *anim);
+static void PaletteAnim_InitWork(PaletteAnime *anim);
+static void PaletteAnim_SetupCore(PaletteAnime *anim, u16 *dst, const u16 *src, u8 count);
+static void PaletteAnim_Release(PaletteAnime *anim);
 
 PaletteAnime *PaletteAnim_Create(HeapID heapId) {
-    PaletteAnime *anime = PaletteAnim_Alloc(heapId);
+    PaletteAnime *anim = PaletteAnim_Alloc(heapId);
 
-    PaletteAnim_InitWork(anime);
-    return anime;
+    PaletteAnim_InitWork(anim);
+    return anim;
 }
 
-void PaletteAnim_Delete(PaletteAnime *anime) {
-    PaletteAnim_Release(anime);
-    PaletteAnim_Free(anime);
+void PaletteAnim_Delete(PaletteAnime *anim) {
+    PaletteAnim_Release(anim);
+    PaletteAnim_Free(anim);
 }
 
-void PaletteAnim_Setup(PaletteAnime *anime, u16 *dst, const u16 *src, u8 count) {
-    PaletteAnim_SetupCore(anime, dst, src, count);
+void PaletteAnim_Setup(PaletteAnime *anim, u16 *dst, const u16 *src, u8 count) {
+    PaletteAnim_SetupCore(anim, dst, src, count);
 }
 
-void PaletteAnim_Update(PaletteAnime *anime) {
-    PaletteAnim_UpdateCore(anime);
+void PaletteAnim_Update(PaletteAnime *anim) {
+    PaletteAnim_UpdateCore(anim);
 }
 
-void PaletteAnim_Start(PaletteAnime *anime, u32 mode, u16 color) {
-    PaletteAnim_StartCore(anime, mode, color);
+void PaletteAnim_Start(PaletteAnime *anim, u32 mode, u16 color) {
+    PaletteAnim_StartCore(anim, mode, color);
 }
 
-void PaletteAnim_Stop(PaletteAnime *anime) {
-    PaletteAnim_StopCore(anime);
+void PaletteAnim_Stop(PaletteAnime *anim) {
+    PaletteAnim_StopCore(anim);
 }
 
-void PaletteAnim_Restore(PaletteAnime *anime) {
-    PaletteAnim_RestoreCore(anime);
+void PaletteAnim_Restore(PaletteAnime *anim) {
+    PaletteAnim_RestoreCore(anim);
 }
 
-BOOL PaletteAnim_IsActive(PaletteAnime *anime) {
-    return PaletteAnim_IsActiveCore(anime);
+BOOL PaletteAnim_IsActive(PaletteAnime *anim) {
+    return PaletteAnim_IsActiveCore(anim);
 }
 
-static void PaletteAnim_StartCore(PaletteAnime *anime, u32 mode, u16 color) {
-    anime->active = TRUE;
-    anime->mode = mode;
-    anime->frames = 0;
-    anime->color = color;
+static void PaletteAnim_StartCore(PaletteAnime *anim, u32 mode, u16 color) {
+    anim->active = TRUE;
+    anim->mode = mode;
+    anim->frames = 0;
+    anim->color = color;
 }
 
-static void PaletteAnim_StopCore(PaletteAnime *anime) {
-    anime->active = FALSE;
+static void PaletteAnim_StopCore(PaletteAnime *anim) {
+    anim->active = FALSE;
 }
 
-static void PaletteAnim_UpdateCore(PaletteAnime *anime) {
-    if (!anime->setUp || !anime->active) {
+static void PaletteAnim_UpdateCore(PaletteAnime *anim) {
+    if (!anim->setUp || !anim->active) {
         return;
     }
 
-    switch (anime->mode) {
+    switch (anim->mode) {
     case MODE_PULSE_60_10:
-        PaletteAnim_Pulse60(anime);
+        PaletteAnim_Pulse60(anim);
         break;
     case MODE_PULSE_30_3:
-        PaletteAnim_Pulse30(anime);
+        PaletteAnim_Pulse30(anim);
         break;
     case MODE_PULSE_90_3:
-        PaletteAnim_Pulse90(anime);
+        PaletteAnim_Pulse90(anim);
         break;
     case MODE_FLASH_20_6:
-        PaletteAnim_Flash20(anime);
+        PaletteAnim_Flash20(anim);
         break;
     case MODE_FLASH_10_6:
-        PaletteAnim_Flash10(anime);
+        PaletteAnim_Flash10(anim);
         break;
     case MODE_FLASH_30_6:
-        PaletteAnim_Flash30(anime);
+        PaletteAnim_Flash30(anim);
         break;
     case MODE_FLASH_20_9:
-        PaletteAnim_FlashStrong20(anime);
+        PaletteAnim_FlashStrong20(anim);
         break;
     case MODE_FADE_IN:
-        PaletteAnim_FadeIn(anime);
+        PaletteAnim_FadeIn(anim);
         break;
     case MODE_FADE_OUT:
-        PaletteAnim_FadeOut(anime);
+        PaletteAnim_FadeOut(anim);
         break;
     case MODE_HOLD:
-        PaletteAnim_Hold(anime);
+        PaletteAnim_Hold(anim);
         break;
     }
 }
 
-static void PaletteAnim_Pulse60(PaletteAnime *anime) {
-    u8 evy = (int)(16.0f + 16.0f * FX_FX32_TO_F32(FX_SinIdx((u16)((anime->frames << 16) / 60))));
+static void PaletteAnim_Pulse60(PaletteAnime *anim) {
+    u8 evy = (int)(16.0f + 16.0f * FX_FX32_TO_F32(FX_SinIdx((u16)((anim->frames << 16) / 60))));
 
     evy = evy * 10 / 32;
-    BlendColors(anime->backup, anime->dst, anime->count, evy, anime->color);
-    anime->frames++;
+    BlendColors(anim->backup, anim->dst, anim->count, evy, anim->color);
+    anim->frames++;
 }
 
-static void PaletteAnim_Pulse30(PaletteAnime *anime) {
-    u8 evy = (int)(16.0f + 16.0f * FX_FX32_TO_F32(FX_SinIdx((u16)((anime->frames << 16) / 30))));
+static void PaletteAnim_Pulse30(PaletteAnime *anim) {
+    u8 evy = (int)(16.0f + 16.0f * FX_FX32_TO_F32(FX_SinIdx((u16)((anim->frames << 16) / 30))));
 
     evy = evy * 3 / 32;
-    BlendColors(anime->backup, anime->dst, anime->count, evy, anime->color);
-    anime->frames++;
+    BlendColors(anim->backup, anim->dst, anim->count, evy, anim->color);
+    anim->frames++;
 }
 
-static void PaletteAnim_Pulse90(PaletteAnime *anime) {
-    u8 evy = (int)(16.0f + 16.0f * FX_FX32_TO_F32(FX_SinIdx((u16)((anime->frames << 16) / 90))));
+static void PaletteAnim_Pulse90(PaletteAnime *anim) {
+    u8 evy = (int)(16.0f + 16.0f * FX_FX32_TO_F32(FX_SinIdx((u16)((anim->frames << 16) / 90))));
 
     evy = evy * 3 / 32;
-    BlendColors(anime->backup, anime->dst, anime->count, evy, anime->color);
-    anime->frames++;
+    BlendColors(anim->backup, anim->dst, anim->count, evy, anim->color);
+    anim->frames++;
 }
 
-static void PaletteAnim_Flash20(PaletteAnime *anime) {
+static void PaletteAnim_Flash20(PaletteAnime *anim) {
     u8 evy;
 
-    if (((anime->frames >> 2) & 1) == 0) {
+    if (((anim->frames >> 2) & 1) == 0) {
         evy = 0;
     } else {
         evy = 6;
     }
-    BlendColors(anime->backup, anime->dst, anime->count, evy, anime->color);
-    anime->frames++;
-    if (anime->frames > 20) {
-        PaletteAnim_StopCore(anime);
-        PaletteAnim_RestoreCore(anime);
+    BlendColors(anim->backup, anim->dst, anim->count, evy, anim->color);
+    anim->frames++;
+    if (anim->frames > 20) {
+        PaletteAnim_StopCore(anim);
+        PaletteAnim_RestoreCore(anim);
     }
 }
 
-static void PaletteAnim_Flash10(PaletteAnime *anime) {
+static void PaletteAnim_Flash10(PaletteAnime *anim) {
     u8 evy;
 
-    if (((anime->frames >> 2) & 1) == 0) {
+    if (((anim->frames >> 2) & 1) == 0) {
         evy = 0;
     } else {
         evy = 6;
     }
-    BlendColors(anime->backup, anime->dst, anime->count, evy, anime->color);
-    anime->frames++;
-    if (anime->frames > 10) {
-        PaletteAnim_StopCore(anime);
-        PaletteAnim_RestoreCore(anime);
+    BlendColors(anim->backup, anim->dst, anim->count, evy, anim->color);
+    anim->frames++;
+    if (anim->frames > 10) {
+        PaletteAnim_StopCore(anim);
+        PaletteAnim_RestoreCore(anim);
     }
 }
 
-static void PaletteAnim_Flash30(PaletteAnime *anime) {
+static void PaletteAnim_Flash30(PaletteAnime *anim) {
     u8 evy;
 
-    if (((anime->frames >> 2) & 1) == 0) {
+    if (((anim->frames >> 2) & 1) == 0) {
         evy = 0;
     } else {
         evy = 6;
     }
-    BlendColors(anime->backup, anime->dst, anime->count, evy, anime->color);
-    anime->frames++;
-    if (anime->frames > 30) {
-        PaletteAnim_StopCore(anime);
-        PaletteAnim_RestoreCore(anime);
+    BlendColors(anim->backup, anim->dst, anim->count, evy, anim->color);
+    anim->frames++;
+    if (anim->frames > 30) {
+        PaletteAnim_StopCore(anim);
+        PaletteAnim_RestoreCore(anim);
     }
 }
 
-static void PaletteAnim_FlashStrong20(PaletteAnime *anime) {
+static void PaletteAnim_FlashStrong20(PaletteAnime *anim) {
     u8 evy;
 
-    if (((anime->frames >> 2) & 1) == 0) {
+    if (((anim->frames >> 2) & 1) == 0) {
         evy = 0;
     } else {
         evy = 9;
     }
-    BlendColors(anime->backup, anime->dst, anime->count, evy, anime->color);
-    anime->frames++;
-    if (anime->frames > 20) {
-        PaletteAnim_StopCore(anime);
-        PaletteAnim_RestoreCore(anime);
+    BlendColors(anim->backup, anim->dst, anim->count, evy, anim->color);
+    anim->frames++;
+    if (anim->frames > 20) {
+        PaletteAnim_StopCore(anim);
+        PaletteAnim_RestoreCore(anim);
     }
 }
 
-static void PaletteAnim_FadeIn(PaletteAnime *anime) {
+static void PaletteAnim_FadeIn(PaletteAnime *anim) {
     u8 evy;
 
-    if (anime->frames < 20) {
-        evy = anime->frames * 7 / 20;
+    if (anim->frames < 20) {
+        evy = anim->frames * 7 / 20;
     } else {
         evy = 7;
     }
-    BlendColors(anime->backup, anime->dst, anime->count, evy, anime->color);
-    anime->frames++;
+    BlendColors(anim->backup, anim->dst, anim->count, evy, anim->color);
+    anim->frames++;
 }
 
-static void PaletteAnim_FadeOut(PaletteAnime *anime) {
-    BlendColors(anime->backup, anime->dst, anime->count, 7 - anime->frames * 7 / 30, anime->color);
-    anime->frames++;
-    if (anime->frames > 30) {
-        PaletteAnim_StopCore(anime);
-        PaletteAnim_RestoreCore(anime);
+static void PaletteAnim_FadeOut(PaletteAnime *anim) {
+    BlendColors(anim->backup, anim->dst, anim->count, 7 - anim->frames * 7 / 30, anim->color);
+    anim->frames++;
+    if (anim->frames > 30) {
+        PaletteAnim_StopCore(anim);
+        PaletteAnim_RestoreCore(anim);
     }
 }
 
-static void PaletteAnim_Hold(PaletteAnime *anime) {
-    BlendColors(anime->backup, anime->dst, anime->count, 7, anime->color);
-    anime->frames++;
+static void PaletteAnim_Hold(PaletteAnime *anim) {
+    BlendColors(anim->backup, anim->dst, anim->count, 7, anim->color);
+    anim->frames++;
 }
 
-static void PaletteAnim_RestoreCore(PaletteAnime *anime) {
-    MI_CpuCopy8(anime->backup, anime->dst, anime->count * sizeof(u16));
+static void PaletteAnim_RestoreCore(PaletteAnime *anim) {
+    MI_CpuCopy8(anim->backup, anim->dst, anim->count * sizeof(u16));
 }
 
-static BOOL PaletteAnim_IsActiveCore(PaletteAnime *anime) {
-    return anime->active;
+static BOOL PaletteAnim_IsActiveCore(PaletteAnime *anim) {
+    return anim->active;
 }
 
 static PaletteAnime *PaletteAnim_Alloc(HeapID heapId) {
-    PaletteAnime *anime = GFL_HeapAllocate(heapId, sizeof(PaletteAnime), FALSE, "palette_anime.c", 667);
+    PaletteAnime *anim = GFL_HeapAllocate(heapId, sizeof(PaletteAnime), FALSE, "palette_anime.c", 667);
 
-    anime->heapId = heapId;
-    return anime;
+    anim->heapId = heapId;
+    return anim;
 }
 
-static void PaletteAnim_Free(PaletteAnime *anime) {
-    GFL_HeapFree(anime);
+static void PaletteAnim_Free(PaletteAnime *anim) {
+    GFL_HeapFree(anim);
 }
 
-static void PaletteAnim_InitWork(PaletteAnime *anime) {
-    HeapID heapId = anime->heapId;
+static void PaletteAnim_InitWork(PaletteAnime *anim) {
+    HeapID heapId = anim->heapId;
 
-    MI_CpuFill8(anime, 0, sizeof(PaletteAnime));
-    anime->heapId = heapId;
+    MI_CpuFill8(anim, 0, sizeof(PaletteAnime));
+    anim->heapId = heapId;
 }
 
-static void PaletteAnim_SetupCore(PaletteAnime *anime, u16 *dst, const u16 *src, u8 count) {
+static void PaletteAnim_SetupCore(PaletteAnime *anim, u16 *dst, const u16 *src, u8 count) {
     int i;
 
-    anime->setUp = TRUE;
-    anime->dst = dst;
-    anime->count = count;
-    anime->backup = GFL_HeapAllocate(anime->heapId, count * sizeof(u16), FALSE, "palette_anime.c", 728);
+    anim->setUp = TRUE;
+    anim->dst = dst;
+    anim->count = count;
+    anim->backup = GFL_HeapAllocate(anim->heapId, count * sizeof(u16), FALSE, "palette_anime.c", 728);
     for (i = 0; i < count; i++) {
-        anime->backup[i] = src[i];
+        anim->backup[i] = src[i];
     }
 }
 
-static void PaletteAnim_Release(PaletteAnime *anime) {
-    GFL_HeapFree(anime->backup);
-    anime->setUp = FALSE;
+static void PaletteAnim_Release(PaletteAnime *anim) {
+    GFL_HeapFree(anim->backup);
+    anim->setUp = FALSE;
 }

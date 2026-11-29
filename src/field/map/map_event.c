@@ -158,7 +158,7 @@ typedef struct FieldInteractWork {
 typedef struct {
     BOOL (*check)(u32 tileClass);
     u16 dir;
-    u16 scrId;
+    u16 scriptId;
 } SpecialTileScript;
 
 // The work of the event that jumps the player off the water
@@ -324,7 +324,7 @@ static GameEvent *FieldEventProvider_Grid_CheckForEvent(GameSystem *gsys, Field 
         VecFx32 pos;
         FieldActor *actor;
         u16 diveZoneId;
-        u16 scrId;
+        u16 scriptId;
 
         FieldPlayer_GetWPosition(work.player, &pos);
         ExpandVecInGridDirection(faceDirection, &pos, GRID_SIZE);
@@ -340,21 +340,21 @@ static GameEvent *FieldEventProvider_Grid_CheckForEvent(GameSystem *gsys, Field 
                 return CreatePlayerXActorScriptCall(gsys, field, actorScriptId, playerActor, actor, work.heapId);
             }
         }
-        scrId = CheckProxyEntityEventGrid(work.eventData, GameData_GetEventWork(work.gameData), &pos, faceDirection);
-        if (scrId != SCRID_NONE) {
-            return EventScriptCall_Create(gsys, scrId, NULL, work.heapId);
+        scriptId = CheckProxyEntityEventGrid(work.eventData, GameData_GetEventWork(work.gameData), &pos, faceDirection);
+        if (scriptId != SCRID_NONE) {
+            return EventScriptCall_Create(gsys, scriptId, NULL, work.heapId);
         }
-        scrId = CheckFieldEnvInteraction(&work, field);
-        if (scrId != SCRID_NONE) {
-            return EventScriptCall_Create(gsys, scrId, NULL, work.heapId);
+        scriptId = CheckFieldEnvInteraction(&work, field);
+        if (scriptId != SCRID_NONE) {
+            return EventScriptCall_Create(gsys, scriptId, NULL, work.heapId);
         }
         if (GetAbyssalRuinsDiveZoneID(field, &diveZoneId) == TRUE) {
             return EventScriptCall_Create(gsys, SCRID_DIVE, NULL, work.heapId);
         }
         if (IsZoneAbyssalRuinsInside(work.zoneId)) {
-            scrId = GetSCRIDOfCollidingTriggerAtLocation(work.eventData, GameData_GetEventWork(work.gameData), &pos);
-            if (scrId != SCRID_NONE) {
-                return EventScriptCall_Create(gsys, scrId, NULL, work.heapId);
+            scriptId = GetSCRIDOfCollidingTriggerAtLocation(work.eventData, GameData_GetEventWork(work.gameData), &pos);
+            if (scriptId != SCRID_NONE) {
+                return EventScriptCall_Create(gsys, scriptId, NULL, work.heapId);
             }
         }
     }
@@ -487,14 +487,14 @@ GameEvent *FieldEventProvider_UnionRoom(GameSystem *gsys, void *data) {
         FieldActor *actor = FindActorForInteraction(&work, field);
 
         if (actor != NULL) {
-            u32 scrId = FieldActor_GetSCRID(actor);
+            u32 scriptId = FieldActor_GetSCRID(actor);
 
-            if (FieldScript_CheckSCRID(scrId) == TRUE) {
+            if (FieldScript_CheckSCRID(scriptId) == TRUE) {
                 FieldActor *playerActor = FieldPlayer_GetActor(work.player);
 
                 if (!UnionActor_IsId(GetActorUID(actor))) {
                     FieldPlayer_ForceBrake(work.player);
-                    return CreatePlayerXActorScriptCall(gsys, field, scrId, playerActor, actor, work.heapId);
+                    return CreatePlayerXActorScriptCall(gsys, field, scriptId, playerActor, actor, work.heapId);
                 }
             }
         }
@@ -549,12 +549,12 @@ static GameEvent *FieldEventProvider_NoGrid_CheckForEvent(GameSystem *gsys, Fiel
     if (work.stepped) {
         FieldActor *stepActor = FieldPlayer_GetActor(work.player);
         EventWork *eventWork = GameData_GetEventWork(work.gameData);
-        u16 scrId;
+        u16 scriptId;
 
         GetActorRailPosition(stepActor, &stepPosition);
-        scrId = GetTriggerSCRIDAtPositionRail(work.eventData, eventWork, &stepPosition);
-        if (scrId != SCRID_NONE) {
-            return EventScriptCall_Create(gsys, scrId, NULL, work.heapId);
+        scriptId = GetTriggerSCRIDAtPositionRail(work.eventData, eventWork, &stepPosition);
+        if (scriptId != SCRID_NONE) {
+            return EventScriptCall_Create(gsys, scriptId, NULL, work.heapId);
         }
         event = CheckRailWarpMapChangeEvent(&work, gsys, field);
         if (event != NULL) {
@@ -573,7 +573,7 @@ static GameEvent *FieldEventProvider_NoGrid_CheckForEvent(GameSystem *gsys, Fiel
         FieldActor *found = FindActorForInteractionRail(&work, field);
         EventWork *eventWork;
         u16 faceDirection;
-        u16 scrId;
+        u16 scriptId;
 
         if (found != NULL) {
             u32 foundScriptId = FieldActor_GetSCRID(found);
@@ -588,9 +588,9 @@ static GameEvent *FieldEventProvider_NoGrid_CheckForEvent(GameSystem *gsys, Fiel
         eventWork = GameData_GetEventWork(work.gameData);
         faceDirection = GetActorFaceDirection(actor);
         proxyPosition = frontPosition;
-        scrId = CheckProxyEntityEventRail(work.eventData, eventWork, &proxyPosition, faceDirection);
-        if (scrId != SCRID_NONE) {
-            return EventScriptCall_Create(gsys, scrId, NULL, work.heapId);
+        scriptId = CheckProxyEntityEventRail(work.eventData, eventWork, &proxyPosition, faceDirection);
+        if (scriptId != SCRID_NONE) {
+            return EventScriptCall_Create(gsys, scriptId, NULL, work.heapId);
         }
     }
     if (work.directionHeld) {
@@ -769,15 +769,15 @@ static GameEvent *CheckTriggerScriptEvent(FieldInteractWork *work, u16 dir) {
     VecFx32 pos;
     Field *field = GSYS_GetField(work->gsys);
     EventWork *eventWork = GameData_GetEventWork(work->gameData);
-    u16 scrId;
+    u16 scriptId;
 
     FieldPlayer_GetWPosition(work->player, &pos);
     if (MapTile_IsQuicksand(GetTileClass(GetTileTypeAtPosition(Field_GetG3DMapper(field), &pos))) == TRUE) {
         return NULL;
     }
-    scrId = GetTriggerSCRIDAtPositionGrid(work->eventData, eventWork, &pos, dir);
-    if (scrId != SCRID_NONE) {
-        return EventScriptCall_Create(work->gsys, scrId, NULL, work->heapId);
+    scriptId = GetTriggerSCRIDAtPositionGrid(work->eventData, eventWork, &pos, dir);
+    if (scriptId != SCRID_NONE) {
+        return EventScriptCall_Create(work->gsys, scriptId, NULL, work->heapId);
     }
     return NULL;
 }
@@ -850,7 +850,7 @@ static GameEvent *CheckQuicksandEvent(FieldInteractWork *work) {
     centerZ = grid->z + grid->height / 2;
     centerX = grid->x + grid->width / 2;
     if (centerX == (pos.x >> FX32_SHIFT) / GRID_UNITS && centerZ == (pos.z >> FX32_SHIFT) / GRID_UNITS) {
-        return EventScriptCall_Create(work->gsys, trigger->scrId, NULL, work->heapId);
+        return EventScriptCall_Create(work->gsys, trigger->scriptId, NULL, work->heapId);
     }
     exState = FieldPlayer_GetExState(player);
     actionCommand = FieldActor_GetActionCommand(FieldPlayer_GetActor(player));
@@ -860,7 +860,7 @@ static GameEvent *CheckQuicksandEvent(FieldInteractWork *work) {
         actionCommand == ACTION_COMMAND_DASH_UPHILL + DIR_DOWN ||
         actionCommand == ACTION_COMMAND_DASH_UPHILL + DIR_LEFT ||
         actionCommand == ACTION_COMMAND_DASH_UPHILL + DIR_RIGHT) {
-        return EventScriptCall_Create(work->gsys, trigger->scrId, NULL, work->heapId);
+        return EventScriptCall_Create(work->gsys, trigger->scriptId, NULL, work->heapId);
     }
     return NULL;
 }
@@ -1508,7 +1508,7 @@ static u16 CheckFieldEnvInteraction(FieldInteractWork *work, Field *field) {
         if (work->faceDirection == SPECIAL_TILE_SCRIPTS[i].dir ||
             SPECIAL_TILE_SCRIPTS[i].dir == PLAYER_DIRECTION_NONE) {
             if (SPECIAL_TILE_SCRIPTS[i].check(tileClass)) {
-                return SPECIAL_TILE_SCRIPTS[i].scrId;
+                return SPECIAL_TILE_SCRIPTS[i].scriptId;
             }
         }
     }

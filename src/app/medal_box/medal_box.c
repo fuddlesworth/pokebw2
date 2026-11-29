@@ -212,7 +212,7 @@ typedef struct {
     BmpWin *windows[WINDOW_COUNT];
     BmpWin *messageWindow;
     Font *font;
-    MsgData *msgData[MESSAGE_COUNT];
+    MsgData *messageData[MESSAGE_COUNT];
     u8 subSequence;
     int view;
     int seq;
@@ -535,12 +535,12 @@ static void MedalBoxApp_InitData(MedalBoxApp *work) {
 
     work->medalBox = SaveControl_GetMedalBox(GameData_GetSaveControl(work->param->gameData));
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, heapId);
-    work->msgData[MESSAGE_UI] = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MEDAL_BOX, heapId);
-    work->msgData[MESSAGE_MEDAL_NAMES] =
+    work->messageData[MESSAGE_UI] = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MEDAL_BOX, heapId);
+    work->messageData[MESSAGE_MEDAL_NAMES] =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MEDAL_NAMES, heapId);
-    work->msgData[MESSAGE_MEDAL_DESCRIPTIONS] =
+    work->messageData[MESSAGE_MEDAL_DESCRIPTIONS] =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MEDAL_DESCRIPTIONS, heapId);
-    work->msgData[MESSAGE_MEDAL_HINTS] =
+    work->messageData[MESSAGE_MEDAL_HINTS] =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MEDAL_HINTS, heapId);
     MedalBoxDataSystem_Init(&work->data, work->param->gameData, work->heapId);
     MedalBoxDataSystem_Sort(&work->data, MEDALBOX_SORT_OLDEST);
@@ -551,10 +551,10 @@ static void MedalBoxApp_InitData(MedalBoxApp *work) {
 
 static void MedalBoxApp_FreeData(MedalBoxApp *work) {
     MedalBoxDataSystem_Free(&work->data);
-    GFL_MessageDataFree(work->msgData[MESSAGE_UI]);
-    GFL_MessageDataFree(work->msgData[MESSAGE_MEDAL_HINTS]);
-    GFL_MessageDataFree(work->msgData[MESSAGE_MEDAL_DESCRIPTIONS]);
-    GFL_MessageDataFree(work->msgData[MESSAGE_MEDAL_NAMES]);
+    GFL_MessageDataFree(work->messageData[MESSAGE_UI]);
+    GFL_MessageDataFree(work->messageData[MESSAGE_MEDAL_HINTS]);
+    GFL_MessageDataFree(work->messageData[MESSAGE_MEDAL_DESCRIPTIONS]);
+    GFL_MessageDataFree(work->messageData[MESSAGE_MEDAL_NAMES]);
     GFL_FontFree(work->font);
 }
 
@@ -1480,7 +1480,7 @@ static void MedalBoxApp_PrintName(MedalBoxApp *work, u32 medal, u8 slot) {
     u16 color = MedalBoxApp_GetNameColor();
 
     if (work->view == VIEW_NAMES) {
-        StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_MEDAL_NAMES], medal);
+        StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_MEDAL_NAMES], medal);
 
         PrintWindow_Print(&work->printWindows[WINDOW_NAMES], work->printQueue, sMedalBoxNamePosition[slot].x,
                           sMedalBoxNamePosition[slot].y, str, work->font, color);
@@ -1521,16 +1521,17 @@ static void MedalBoxApp_DrawInfo(MedalBoxApp *work, MedalBoxEntry *medal, BOOL s
     }
     GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[WINDOW_INFO]), color & 0x1f);
     if (show == FALSE && rank != MEDAL_RANK_MAX) {
-        StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], MedalBox_Text_MedalCollectionGoal);
+        StrBuf *str =
+            GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_UI], MedalBox_Text_MedalCollectionGoal);
 
         PrintWindow_Print(&work->printWindows[WINDOW_INFO], work->printQueue, 8, 8, str, work->font, color);
         GFL_StringBufFree(str);
     }
     if (show == TRUE) {
         if (medal->status == MEDAL_STATUS_OBTAINED) {
-            str = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], MedalBox_Text_MedalsCollected);
+            str = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_UI], MedalBox_Text_MedalsCollected);
         } else {
-            str = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], MedalBox_Text_HintMedals);
+            str = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_UI], MedalBox_Text_HintMedals);
         }
         PrintWindow_Print(&work->printWindows[WINDOW_INFO], work->printQueue, 8, 8, str, work->font, color);
         GFL_StringBufFree(str);
@@ -1540,7 +1541,7 @@ static void MedalBoxApp_DrawInfo(MedalBoxApp *work, MedalBoxEntry *medal, BOOL s
     goal = MedalBox_GetNextRankRequirement(work->medalBox) + 1;
     if (show == TRUE) {
         buf = GFL_StringBufCreate(20, work->heapId);
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], MedalBox_Text_Empty_2);
+        str = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_UI], MedalBox_Text_Empty_2);
         if (medal->status == MEDAL_STATUS_OBTAINED) {
             WordSetNumber(wordSet, 0, obtained, 3, 1, TRUE);
             WordSetNumber(wordSet, 1, total, 3, 1, TRUE);
@@ -1555,7 +1556,7 @@ static void MedalBoxApp_DrawInfo(MedalBoxApp *work, MedalBoxEntry *medal, BOOL s
     }
     if (show == FALSE && rank != MEDAL_RANK_MAX) {
         StrBuf *buf = GFL_StringBufCreate(20, work->heapId);
-        StrBuf *format = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], MedalBox_Text_Empty);
+        StrBuf *format = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_UI], MedalBox_Text_Empty);
 
         WordSetNumber(wordSet, 0, goal, 3, 1, TRUE);
         GFL_WordSetFormatStringBuffer(wordSet, buf, format);
@@ -1567,9 +1568,9 @@ static void MedalBoxApp_DrawInfo(MedalBoxApp *work, MedalBoxEntry *medal, BOOL s
         u32 width;
 
         if (medal->status == MEDAL_STATUS_OBTAINED) {
-            str = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_MEDAL_NAMES], medal->id);
+            str = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_MEDAL_NAMES], medal->id);
         } else {
-            str = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_MEDAL_NAMES], MEDAL_NAME_NONE);
+            str = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_MEDAL_NAMES], MEDAL_NAME_NONE);
         }
         width = GFL_FontGetBlockWidth(str, work->font, 0);
         PrintWindow_Print(&work->printWindows[WINDOW_INFO], work->printQueue, 232 - width, 48, str, work->font, color);
@@ -1583,13 +1584,13 @@ static void MedalBoxApp_DrawInfo(MedalBoxApp *work, MedalBoxEntry *medal, BOOL s
         WordSetNumber(wordSet, 1, medal->month, 3, 0, TRUE);
         WordSetNumber(wordSet, 2, medal->day, 3, 0, TRUE);
         if (medal->status == MEDAL_STATUS_OBTAINED) {
-            str = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], MedalBox_Text_DateObtained);
+            str = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_UI], MedalBox_Text_DateObtained);
         } else {
-            str = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], MedalBox_Text_DateReceived);
+            str = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_UI], MedalBox_Text_DateReceived);
         }
         PrintWindow_Print(&work->printWindows[WINDOW_INFO], work->printQueue, 232, 80, str, work->font, color);
         GFL_StringBufFree(str);
-        format = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], MedalBox_Text_20);
+        format = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_UI], MedalBox_Text_20);
         GFL_WordSetFormatStringBuffer(wordSet, buf, format);
         PrintWindow_Print(&work->printWindows[WINDOW_INFO], work->printQueue, 232, 96, buf, work->font, color);
         GFL_StringBufFree(format);
@@ -1597,9 +1598,9 @@ static void MedalBoxApp_DrawInfo(MedalBoxApp *work, MedalBoxEntry *medal, BOOL s
     }
     if (show == TRUE) {
         if (medal->status == MEDAL_STATUS_OBTAINED) {
-            str = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_MEDAL_DESCRIPTIONS], medal->id);
+            str = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_MEDAL_DESCRIPTIONS], medal->id);
         } else {
-            str = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_MEDAL_HINTS], medal->id);
+            str = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_MEDAL_HINTS], medal->id);
         }
         PrintWindow_Print(&work->printWindows[WINDOW_INFO], work->printQueue, 20, 128, str, work->font, color);
         GFL_StringBufFree(str);
@@ -2222,14 +2223,14 @@ static void MedalBoxApp_OpenMenu(MedalBoxApp *work) {
             if (i == 0) {
                 if (work->view == VIEW_NAMES) {
                     work->menuItems[work->menuItemCount].str =
-                        GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], MedalBox_Text_Browser);
+                        GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_UI], MedalBox_Text_Browser);
                 } else {
                     work->menuItems[work->menuItemCount].str =
-                        GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], MedalBox_Text_Columns);
+                        GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_UI], MedalBox_Text_Columns);
                 }
             } else {
                 work->menuItems[work->menuItemCount].str =
-                    GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], sMedalBoxMenuItems[sort][i]);
+                    GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_UI], sMedalBoxMenuItems[sort][i]);
             }
             work->menuItems[work->menuItemCount].color = COLOR_MENU;
             work->menuItems[work->menuItemCount].type = 0;
@@ -2252,7 +2253,7 @@ static void MedalBoxApp_OpenMenu(MedalBoxApp *work) {
     BmpWindow_FlushMap(work->messageWindow);
     LoadSystemMessageBox(MedalBoxApp_GetBG(BG_MAIN_MESSAGE), 1, 12, 0, work->heapId);
     BmpWindow_DrawFrame(work->messageWindow, 1, 1, 12);
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], MedalBox_Text_HowShouldMedalsDisplayed);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_UI], MedalBox_Text_HowShouldMedalsDisplayed);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 15);
     BmpWindow_FlushChar(work->messageWindow);
     GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(work->messageWindow), 0, 0, str, work->font);
@@ -2400,15 +2401,15 @@ static BOOL MedalBoxApp_SequenceFavorite(MedalBoxApp *work) {
         }
         switch (work->favoriteResult) {
         case FAVORITE_SET:
-            str = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI],
+            str = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_UI],
                                                      MedalBox_Text_RegisteringFavoriteMedalWill);
             break;
         case FAVORITE_REMOVED:
-            str = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], MedalBox_Text_Removed);
+            str = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_UI], MedalBox_Text_Removed);
             break;
         case FAVORITE_HINT:
-            str =
-                GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], MedalBox_Text_HintMedalCannotRegistered);
+            str = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_UI],
+                                                     MedalBox_Text_HintMedalCannotRegistered);
             break;
         }
         MedalBoxApp_ShowMessage(work, str);
@@ -2574,7 +2575,7 @@ static BOOL MedalBoxApp_SequenceManual(MedalBoxApp *work) {
         break;
     case MANUAL_STEP_SHOW: {
         StrBuf *str =
-            GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_UI], MedalBox_Text_ManualWedgedInsideMedal);
+            GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_UI], MedalBox_Text_ManualWedgedInsideMedal);
 
         MedalBoxApp_ShowMessage(work, str);
         GFL_StringBufFree(str);

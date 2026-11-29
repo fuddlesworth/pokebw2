@@ -275,8 +275,8 @@ static void BattleRecorderCodeInput_Confirm(BattleRecorderCodeInputWork *work) {
     int blockCount = 0;
     StrBuf *digit = GFL_StringBufCreate(100, work->heapId);
 
-    work->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_OK].state = 1;
-    work->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_OK].move.wait = 0;
+    work->button[BATTLE_RECORDER_CODE_INPUT_BUTTON_OK].state = 1;
+    work->button[BATTLE_RECORDER_CODE_INPUT_BUTTON_OK].move.wait = 0;
     work->blockNumber[0] = 0;
     work->blockNumber[1] = 0;
     work->blockNumber[2] = 0;
@@ -314,8 +314,8 @@ static void BattleRecorderCodeInput_Backspace(BattleRecorderCodeInputWork *work)
     int group;
     int previousGroup;
 
-    work->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_BACK].state = 1;
-    work->btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_BACK].move.wait = 0;
+    work->button[BATTLE_RECORDER_CODE_INPUT_BUTTON_BACK].state = 1;
+    work->button[BATTLE_RECORDER_CODE_INPUT_BUTTON_BACK].move.wait = 0;
     if (work->focus == 0) {
         work->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_CODE].state = work->codeMax - 1;
         group = work->code[work->cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_CODE].state].group;

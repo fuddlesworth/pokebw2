@@ -237,16 +237,16 @@ static void BmpMenu_GetCursorXY(BmpMenu *menu, u8 *x, u8 *y, u8 pos) {
 BmpMenu *ShopUI_CreateConfirmDialog(const ConfirmDialogSetup *setup, u16 frameChar, u8 framePalette, u8 cursorPos,
                                     HeapID heapId) {
     BmpMenuHeader header;
-    MsgData *msgData;
+    MsgData *messageData;
     ListMenuOption *options;
     BmpWin *window;
     BmpMenu *menu;
 
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_YESNO, heapId);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_YESNO, heapId);
     options = ListMenuCore_CreateOptionList(2, heapId);
-    ListMenuCore_AppendMessageOption(options, msgData, MESSAGE_YESNO_YES, CONFIRM_DIALOG_RESULT_YES, heapId);
-    ListMenuCore_AppendMessageOption(options, msgData, MESSAGE_YESNO_NUMBER, BMPMENU_CANCEL, heapId);
-    GFL_MessageDataFree(msgData);
+    ListMenuCore_AppendMessageOption(options, messageData, MESSAGE_YESNO_YES, CONFIRM_DIALOG_RESULT_YES, heapId);
+    ListMenuCore_AppendMessageOption(options, messageData, MESSAGE_YESNO_NUMBER, BMPMENU_CANCEL, heapId);
+    GFL_MessageDataFree(messageData);
 
     MI_CpuFill8(&header, 0, sizeof(header));
     header.options = options;

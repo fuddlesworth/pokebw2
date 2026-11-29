@@ -125,14 +125,14 @@ struct ItemMenuWork {
     // A copy of the pocket, while its items are moved around
     BagItem items[310];
     ItemMenuState state;
-    PrintWindow msgWindow;
+    PrintWindow messageWindow;
     PrintWindow pocketNameWindow;
     PrintQueue *printQueue;
     PrintStream *printStream;
     // Whether the message was resumed after a pause
     BOOL streamResumed;
     KeyCursor *keyCursor;
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     StrBuf *stringBuffer;
     StrBuf *expandBuf;

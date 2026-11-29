@@ -141,7 +141,7 @@ enum {
 // it, the button disabled and enabled, and the frame
 enum {
     ANIM_CURSOR,
-    ANIME_MOVE,
+    ANIM_MOVE,
     ANIM_DECIDE,
     ANIM_BUTTON_CURSOR,
     ANIM_BUTTON_MOVE,
@@ -216,7 +216,7 @@ struct ResearchGraph {
     ResearchCommon *common;
     HeapID heapId;
     Font *font;
-    MsgData *msgData[MESSAGE_DATA_COUNT];
+    MsgData *messageData[MESSAGE_DATA_COUNT];
     WordSet *wordSet;
     Queue *queue;
     u32 seq;
@@ -249,7 +249,7 @@ struct ResearchGraph {
     BmpOamActor *bmpOamActors[BMP_COUNT];
     GFLBitmap *bitmaps[BMP_COUNT];
     PaletteFade *paletteFade;
-    TCBManager *tcbMgr;
+    TCBManager *tcbManager;
     TCB *vblankTask;
     // Whether the graphs are drawn and animated, while the screen is set up
     BOOL active;
@@ -296,7 +296,7 @@ typedef struct {
     s16 x;
     s16 y;
     u32 palette;
-    u32 palOffset;
+    u32 paletteOffset;
     u8 priority;
     u8 bgPriority;
     u16 surface;
@@ -1491,7 +1491,7 @@ static void ResearchGraph_CursorUp(ResearchGraph *work) {
     ResearchGraph_HighlightCursor(work);
     ResearchGraph_UpdateArrows(work);
     ResearchGraph_UpdateMarker(work);
-    ResearchGraph_StartPaletteAnim(work, ANIME_MOVE);
+    ResearchGraph_StartPaletteAnim(work, ANIM_MOVE);
     if (work->cursor == CURSOR_BUTTON) {
         ResearchGraph_MoveToButton(work);
     }
@@ -1524,7 +1524,7 @@ static void ResearchGraph_CursorDown(ResearchGraph *work) {
     ResearchGraph_HighlightCursor(work);
     ResearchGraph_UpdateArrows(work);
     ResearchGraph_UpdateMarker(work);
-    ResearchGraph_StartPaletteAnim(work, ANIME_MOVE);
+    ResearchGraph_StartPaletteAnim(work, ANIM_MOVE);
     if (work->cursor == CURSOR_BUTTON) {
         ResearchGraph_MoveToButton(work);
     }
@@ -1534,7 +1534,7 @@ static void ResearchGraph_CursorDown(ResearchGraph *work) {
 
 static void ResearchGraph_SelectCursor(ResearchGraph *work, int pos) {
     ResearchGraph_MoveCursorTo(work, pos);
-    ResearchGraph_StartPaletteAnim(work, ANIME_MOVE);
+    ResearchGraph_StartPaletteAnim(work, ANIM_MOVE);
     GFL_SoundSEPlay(SEQ_SE_SELECT1);
 }
 
@@ -1782,9 +1782,9 @@ static void ResearchGraph_PressButton(ResearchGraph *work) {
 // Darkens the objects' first palette while the graph grows, and brings it back
 static void ResearchGraph_FadeButtons(ResearchGraph *work, BOOL restore) {
     if (restore) {
-        PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_MAIN_OBJ, 1, 0, 0, 0, 0, work->tcbMgr);
+        PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_MAIN_OBJ, 1, 0, 0, 0, 0, work->tcbManager);
     } else {
-        PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_MAIN_OBJ, 1, 0, 0, 10, 0, work->tcbMgr);
+        PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_MAIN_OBJ, 1, 0, 0, 10, 0, work->tcbManager);
     }
 }
 
@@ -2080,8 +2080,8 @@ static void ResearchGraph_PrintAnswer(ResearchGraph *work) {
     index = CircleGraph_GetItemIndex(graph, answerId);
     total = ResearchGraph_GetAnswerTotal(work);
     percent = CircleGraph_GetPercentById(graph, answerId);
-    format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], 13);
-    name = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_DATA_ANSWERS], answerId);
+    format = GFL_MessageDataLoadStringBufferNew(work->messageData[0], 13);
+    name = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_DATA_ANSWERS], answerId);
     str = GFL_StringBufCreate(0x80, work->heapId);
     WordSetNumber(work->wordSet, 0, index + 1, 2, 1, 1);
     GFL_WordSetSetStringBuffer(work->wordSet, 1, name, 0, 1, 2);
@@ -2107,8 +2107,8 @@ static void ResearchGraph_PrintPlayerAnswer(ResearchGraph *work) {
     }
 
     answerId = ResearchGraph_GetPlayerAnswer(work);
-    format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], 14);
-    name = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_DATA_ANSWERS], answerId);
+    format = GFL_MessageDataLoadStringBufferNew(work->messageData[0], 14);
+    name = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_DATA_ANSWERS], answerId);
     str = GFL_StringBufCreate(0x80, work->heapId);
     GFL_WordSetSetStringBuffer(work->wordSet, 0, name, 0, 1, 2);
     GFL_WordSetFormatStringBuffer(work->wordSet, str, format);
@@ -2149,7 +2149,7 @@ static void ResearchGraph_PrintTotal(ResearchGraph *work) {
 
     total = ResearchGraph_GetQuestionTotal(work);
     wordSet = work->wordSet;
-    format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], stringId);
+    format = GFL_MessageDataLoadStringBufferNew(work->messageData[0], stringId);
     str = GFL_StringBufCreate(0x80, work->heapId);
     WordSetNumber(wordSet, 0, total, 6, 1, 1);
     GFL_WordSetFormatStringBuffer(wordSet, str, format);
@@ -2292,13 +2292,13 @@ static void ResearchGraph_UpdateCommonPaletteAnim(ResearchGraph *work) {
 }
 
 static void ResearchGraph_FlashIn(ResearchGraph *work) {
-    PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_MAIN_BG, 0xffff, 3, 0, 7, 0xffff, work->tcbMgr);
-    PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_MAIN_OBJ, 0xffff, 3, 0, 7, 0xffff, work->tcbMgr);
+    PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_MAIN_BG, 0xffff, 3, 0, 7, 0xffff, work->tcbManager);
+    PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_MAIN_OBJ, 0xffff, 3, 0, 7, 0xffff, work->tcbManager);
 }
 
 static void ResearchGraph_FlashOut(ResearchGraph *work) {
-    PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_MAIN_BG, 0xffff, 3, 7, 0, 0xffff, work->tcbMgr);
-    PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_MAIN_OBJ, 0xffff, 3, 7, 0, 0xffff, work->tcbMgr);
+    PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_MAIN_BG, 0xffff, 3, 7, 0, 0xffff, work->tcbManager);
+    PaletteFade_StartFade(work->paletteFade, 1 << PALFADE_BUFFER_MAIN_OBJ, 0xffff, 3, 7, 0, 0xffff, work->tcbManager);
 }
 
 static BOOL ResearchGraph_IsPaletteFadeDone(ResearchGraph *work) {
@@ -2548,7 +2548,7 @@ static void ResearchGraph_InitWork(ResearchGraph *work) {
     work->question = 0;
     work->answer = 0;
     work->mode = MODE_TODAY;
-    work->tcbMgr = GFL_VBlankGetTCBManager();
+    work->tcbManager = GFL_VBlankGetTCBManager();
     work->percentageCount = 0;
     work->percentagesShown = 0;
     work->next = RESEARCH_GRAPH_NEXT_TOP;
@@ -2604,7 +2604,7 @@ static void ResearchGraph_ClearMessageData(ResearchGraph *work) {
     int i;
 
     for (i = 0; i < MESSAGE_DATA_COUNT; i++) {
-        work->msgData[i] = NULL;
+        work->messageData[i] = NULL;
     }
 }
 
@@ -2612,7 +2612,8 @@ static void ResearchGraph_LoadMessageData(ResearchGraph *work) {
     int i;
 
     for (i = 0; i < MESSAGE_DATA_COUNT; i++) {
-        work->msgData[i] = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sGraphMessageFiles[i], work->heapId);
+        work->messageData[i] =
+            GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sGraphMessageFiles[i], work->heapId);
     }
 }
 
@@ -2620,7 +2621,7 @@ static void ResearchGraph_FreeMessageData(ResearchGraph *work) {
     int i;
 
     for (i = 0; i < MESSAGE_DATA_COUNT; i++) {
-        GFL_MessageDataFree(work->msgData[i]);
+        GFL_MessageDataFree(work->messageData[i]);
     }
 }
 
@@ -2915,7 +2916,7 @@ static void ResearchGraph_CreateBGFonts(ResearchGraph *work) {
         setup.window.backColor = sGraphBGFonts[i].window.backColor;
         setup.centered = sGraphBGFonts[i].centered;
         work->bgFonts[i] =
-            BGFont_Create(&setup, work->font, work->msgData[sGraphBGFonts[i].messageDataIndex], work->heapId);
+            BGFont_Create(&setup, work->font, work->messageData[sGraphBGFonts[i].messageDataIndex], work->heapId);
         BGFont_PrintMessage(work->bgFonts[i], sGraphBGFonts[i].stringId);
     }
 }
@@ -3072,7 +3073,7 @@ static void ResearchGraph_DrawBitmaps(ResearchGraph *work) {
             GFL_BitmapCopyArea(base, work->bitmaps[i], 0, 0, 0, 0, entry->width * 8, entry->height * 8,
                                entry->backColor);
             color = PRINT_COLOR(entry->letterColor, entry->shadowColor, entry->backColor);
-            str = GFL_MessageDataLoadStringBufferNew(work->msgData[entry->messageDataIndex], entry->stringId);
+            str = GFL_MessageDataLoadStringBufferNew(work->messageData[entry->messageDataIndex], entry->stringId);
             GFL_TextRendererDrawToBitmapEx(work->bitmaps[i], entry->textX, entry->textY, str, work->font, color);
             GFL_HeapFree(str);
             GFL_BitmapFree(base);
@@ -3103,7 +3104,7 @@ static void ResearchGraph_DrawButton(ResearchGraph *work) {
     GFL_BitmapFree(base);
 
     color = PRINT_COLOR(entry->letterColor, entry->shadowColor, entry->backColor);
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData[entry->messageDataIndex], entry->stringId);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData[entry->messageDataIndex], entry->stringId);
     GFL_TextRendererDrawToBitmapEx(work->bitmaps[BMP_BUTTON], entry->textX, entry->textY, str, work->font, color);
     GFL_HeapFree(str);
 }
@@ -3134,7 +3135,7 @@ static void ResearchGraph_CreateBmpOamActors(ResearchGraph *work) {
         setup.x = sGraphBmpOams[i].x;
         setup.y = sGraphBmpOams[i].y;
         setup.palette = ResearchGraph_GetObjResource(work, sGraphBmpOams[i].palette);
-        setup.paletteOffset = sGraphBmpOams[i].palOffset;
+        setup.paletteOffset = sGraphBmpOams[i].paletteOffset;
         setup.priority = sGraphBmpOams[i].priority;
         setup.bgPriority = sGraphBmpOams[i].bgPriority;
         setup.surface = sGraphBmpOams[i].surface;

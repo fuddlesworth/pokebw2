@@ -711,14 +711,14 @@ static int Box2Sequence_TrgWait(Box2SysWork *syswk) {
 }
 
 static int Box2Sequence_YesNumber(Box2SysWork *syswk) {
-    u32 sel;
+    u32 select;
 
     AppTaskMenu_Update(syswk->app->yesNoMenu);
     if (AppTaskMenu_IsFlashFinished(syswk->app->yesNoMenu) == TRUE) {
-        sel = AppTaskMenu_GetCursorPosition(syswk->app->yesNoMenu);
+        select = AppTaskMenu_GetCursorPosition(syswk->app->yesNoMenu);
         AppTaskMenu_Free(syswk->app->yesNoMenu);
         setKeypressFramecounts(6, 6);
-        if (sel == 0) {
+        if (select == 0) {
             return sYesNoFuncs[syswk->app->ynID].yes(syswk);
         }
         return sYesNoFuncs[syswk->app->ynID].no(syswk);

@@ -66,7 +66,7 @@ void StageActing_StartAppealScript(StaActing *stage, u8 file, u8 pos);
 // Runs the script of a file for the Pokémon of a mask
 void StageActing_StartPokemonScript(StaActing *stage, u8 file, u8 pokemonMask);
 // Prints a message of the stage's text, at once when wait is 0xff
-void StageActing_PrintMessage(StaActing *stage, u16 msgId, u32 wait);
+void StageActing_PrintMessage(StaActing *stage, u16 messageId, u32 wait);
 void StageActing_ClearMessage(StaActing *stage);
 // The program's sound: names guessed from the flags the stage keeps for them
 void StageActing_PlayStream(StaActing *stage, u16 seq);
@@ -76,7 +76,7 @@ void StageActing_PlayWave(StaActing *stage, u16 waveArc, u16 index, u16 srcIndex
 void StageActing_PlayBgm(StaActing *stage, u32 bgm);
 void StageActing_StopBgm(StaActing *stage);
 // Overlay 210's table of the props, which the item draw system holds
-MusItemData *StageActing_GetItemData(StaActing *stage);
+MusicalItemTable *StageActing_GetItemData(StaActing *stage);
 // Asks to use the prop at an equip position of the player's Pokémon
 void StageActing_UseItem(StaActing *stage, u32 equipPosition);
 // Whether a prop of the player's Pokémon is being used

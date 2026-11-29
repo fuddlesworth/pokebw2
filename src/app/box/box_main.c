@@ -602,7 +602,7 @@ void Box2Main_SetBlendAlpha(BOOL enabled) {
 }
 
 void Box2Main_InitMessage(Box2SysWork *syswk) {
-    syswk->app->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BOX, HEAPID_BOX2_APP);
+    syswk->app->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BOX, HEAPID_BOX2_APP);
     syswk->app->font = GFL_FontCreate(ARCID_FONT, 0, 1, FALSE, HEAPID_BOX2_APP);
     syswk->app->smallFont = GFL_FontCreate(ARCID_FONT, 3, 0, FALSE, HEAPID_BOX2_APP);
     syswk->app->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_BOX2_APP);
@@ -616,14 +616,14 @@ void Box2Main_ExitMessage(Box2SysWork *syswk) {
     GFL_WordSetSystemFree(syswk->app->wordSet);
     GFL_FontFree(syswk->app->smallFont);
     GFL_FontFree(syswk->app->font);
-    GFL_MessageDataFree(syswk->app->msgData);
+    GFL_MessageDataFree(syswk->app->messageData);
 }
 
 void Box2Main_InitYesNumber(Box2SysWork *syswk) {
-    syswk->app->yesNoItems[0].str = GFL_MessageDataLoadStringBufferNew(syswk->app->msgData, Box_Text_Yes);
+    syswk->app->yesNoItems[0].str = GFL_MessageDataLoadStringBufferNew(syswk->app->messageData, Box_Text_Yes);
     syswk->app->yesNoItems[0].color = 0x39e3;
     syswk->app->yesNoItems[0].type = 0;
-    syswk->app->yesNoItems[1].str = GFL_MessageDataLoadStringBufferNew(syswk->app->msgData, Box_Text_No_2);
+    syswk->app->yesNoItems[1].str = GFL_MessageDataLoadStringBufferNew(syswk->app->messageData, Box_Text_No_2);
     syswk->app->yesNoItems[1].color = 0x39e3;
     syswk->app->yesNoItems[1].type = 0;
     syswk->app->yesNoResource =
@@ -2518,10 +2518,10 @@ u8 Box2Main_GetTrayScroll(Box2SysWork *syswk, s8 mv) {
 }
 
 static void WallCharLoad(Box2SysWork *syswk, u32 wallpaper, u32 offset) {
-    NNSG2dCharacterData *chr;
-    void *buf = GFL_G2DIOReadBGNCGR(ARCID_BOX2, wallpaper + 14, TRUE, &chr, HEAPID_BOX2_APP);
+    NNSG2dCharacterData *character;
+    void *buf = GFL_G2DIOReadBGNCGR(ARCID_BOX2, wallpaper + 14, TRUE, &character, HEAPID_BOX2_APP);
 
-    GFL_BGSystemLoadChar(3, chr->pRawData, chr->szByte, offset);
+    GFL_BGSystemLoadChar(3, character->pRawData, character->szByte, offset);
     GFL_HeapFree(buf);
 }
 

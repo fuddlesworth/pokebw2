@@ -49,7 +49,7 @@ u32 BoxMainSave_GetBlockSize(void) {
 static void BoxMainSave_Init(BoxMainSave *main) {
     u32 i;
     u32 wallpaper;
-    MsgData *msgData;
+    MsgData *messageData;
 
     for (i = 0, wallpaper = 0; i < BOX_MAX_TRAY; i++) {
         main->wallpapers[i] = wallpaper;
@@ -59,12 +59,12 @@ static void BoxMainSave_Init(BoxMainSave *main) {
         }
     }
     main->flags = 0;
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BOX, HEAPID_USER);
-    if (msgData != NULL) {
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BOX, HEAPID_USER);
+    if (messageData != NULL) {
         for (i = 0; i < BOX_MAX_TRAY; i++) {
-            GFL_MessageDataLoadRawString(msgData, Box_Text_Box1 + i, main->names[i], BOX_NAME_LENGTH);
+            GFL_MessageDataLoadRawString(messageData, Box_Text_Box1 + i, main->names[i], BOX_NAME_LENGTH);
         }
-        GFL_MessageDataFree(msgData);
+        GFL_MessageDataFree(messageData);
     }
     main->currentTray = 0;
     main->trayCount = BOX_START_TRAY;

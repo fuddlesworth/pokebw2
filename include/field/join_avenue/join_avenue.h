@@ -200,7 +200,7 @@ enum {
     JOIN_AVENUE_PERSON_ATTRIBUTE_FROM_SLOTS = 1,
 };
 
-// The four function tables of ResortPerson and JoinAvenuePersonData
+// The four function tables of JoinAvenueFieldPerson and JoinAvenuePersonData
 enum {
     JOIN_AVENUE_PERSON_OCCUPANT = 0,
     JOIN_AVENUE_PERSON_ENTRY = 1,
@@ -225,7 +225,7 @@ enum {
 
 typedef struct JoinAvenueSystem JoinAvenueSystem;
 typedef struct JoinAvenuePeople JoinAvenuePeople;
-typedef struct ResortPerson ResortPerson;
+typedef struct JoinAvenueFieldPerson JoinAvenueFieldPerson;
 typedef struct JoinAvenuePersonData JoinAvenuePersonData;
 typedef struct JoinAvenueNPC JoinAvenueNPC;
 typedef struct JoinAvenueSlots JoinAvenueSlots;
@@ -285,7 +285,7 @@ void JoinAvenueField_Update(Field *field);
 JoinAvenuePeople *JoinAvenueField_GetPeople(Field *field);
 JoinAvenueNPC *JoinAvenueField_GetNPC(Field *field);
 JoinAvenueSystem *JoinAvenueField_GetSystem(Field *field);
-void JoinAvenueField_RemoveWalker(Field *field, ResortPerson *person);
+void JoinAvenueField_RemoveWalker(Field *field, JoinAvenueFieldPerson *person);
 // Starts, checks the end of and ends an animation of the scene, 0 or 1
 void JoinAvenueField_StartSceneAnim(Field *field, u32 index);
 BOOL JoinAvenueField_IsSceneAnimDone(Field *field, u32 index);
@@ -304,21 +304,21 @@ JoinAvenueSystem *JoinAvenueField0_GetSystem(Field *field);
 JoinAvenueNPC *JoinAvenueField0_GetNPC(Field *field);
 
 // resort_people.c
-JoinAvenuePerson *JoinAvenuePerson_GetJoinAvenuePerson(ResortPerson *person);
-void JoinAvenuePerson_UpdateObjCode(ResortPerson *person);
-void JoinAvenuePerson_SetTalking(ResortPerson *person, u32 value);
-JoinAvenueShop *ResortPerson_GetShop(ResortPerson *person);
+JoinAvenuePerson *JoinAvenuePerson_GetJoinAvenuePerson(JoinAvenueFieldPerson *person);
+void JoinAvenuePerson_UpdateObjCode(JoinAvenueFieldPerson *person);
+void JoinAvenuePerson_SetTalking(JoinAvenueFieldPerson *person, u32 value);
+JoinAvenueShop *JoinAvenueFieldPerson_GetShop(JoinAvenueFieldPerson *person);
 // Moves the person's actor to where its type puts it
-void JoinAvenuePerson_MoveToHome(ResortPerson *person);
-void JoinAvenuePerson_GetFacingPosition(ResortPerson *person, u16 *x, u16 *z, u16 *dir);
-void JoinAvenuePerson_SetVisible(ResortPerson *person, BOOL visible);
+void JoinAvenuePerson_MoveToHome(JoinAvenueFieldPerson *person);
+void JoinAvenuePerson_GetFacingPosition(JoinAvenueFieldPerson *person, u16 *x, u16 *z, u16 *dir);
+void JoinAvenuePerson_SetVisible(JoinAvenueFieldPerson *person, BOOL visible);
 // 0 shows the person's actor, 1 hides it, and 2 shows it if the person is visible
-void JoinAvenuePerson_ApplyVisibility(ResortPerson *person, u32 mode);
-void ResortPerson_SetParam(ResortPerson *person, JoinAvenuePersonParam param, u32 value);
-u32 JoinAvenuePerson_GetParam(ResortPerson *person, JoinAvenuePersonParam param, void *buffer);
-u32 JoinAvenuePerson_GetAttribute(ResortPerson *person, u32 which);
-FieldActor *JoinAvenuePerson_GetActor(ResortPerson *person);
-JoinAvenuePersonData *JoinAvenuePerson_GetData(ResortPerson *person);
+void JoinAvenuePerson_ApplyVisibility(JoinAvenueFieldPerson *person, u32 mode);
+void JoinAvenueFieldPerson_SetParam(JoinAvenueFieldPerson *person, JoinAvenuePersonParam param, u32 value);
+u32 JoinAvenuePerson_GetParam(JoinAvenueFieldPerson *person, JoinAvenuePersonParam param, void *buffer);
+u32 JoinAvenuePerson_GetAttribute(JoinAvenueFieldPerson *person, u32 which);
+FieldActor *JoinAvenuePerson_GetActor(JoinAvenueFieldPerson *person);
+JoinAvenuePersonData *JoinAvenuePerson_GetData(JoinAvenueFieldPerson *person);
 JoinAvenuePeople *JoinAvenuePeople_Create(const JoinAvenuePeopleSetup *setup, HeapID heapId);
 void JoinAvenuePeople_Free(JoinAvenuePeople *people);
 void JoinAvenuePeople_Update(JoinAvenuePeople *people, FieldPlayer *player);
@@ -327,14 +327,14 @@ u32 JoinAvenuePeople_GetCount(JoinAvenuePeople *people);
 void JoinAvenuePeople_CreateFromSlots(JoinAvenuePeople *people);
 void JoinAvenuePeople_CreateFromDatas(JoinAvenuePeople *people);
 // Creates a person at the first empty slot of the source's zone, or returns NULL
-ResortPerson *JoinAvenuePeople_AddAtEmptySlot(JoinAvenuePeople *people, const JoinAvenuePersonSource *source);
+JoinAvenueFieldPerson *JoinAvenuePeople_AddAtEmptySlot(JoinAvenuePeople *people, const JoinAvenuePersonSource *source);
 void JoinAvenuePeople_ApplyVisibility(JoinAvenuePeople *people);
-void JoinAvenuePeople_Recreate(JoinAvenuePeople *people, ResortPerson *person);
-void JoinAvenuePeople_Delete(JoinAvenuePeople *people, ResortPerson *person);
-ResortPerson *JoinAvenuePeople_FindByActor(JoinAvenuePeople *people, FieldActor *actor);
-ResortPerson *JoinAvenuePeople_FindByJoinAvenuePerson(JoinAvenuePeople *people, JoinAvenuePerson *person);
-ResortPerson *JoinAvenuePeople_GetByIndex(JoinAvenuePeople *people, u32 index);
-ResortPerson *JoinAvenuePeople_FindByData(JoinAvenuePeople *people, JoinAvenuePersonData *data);
+void JoinAvenuePeople_Recreate(JoinAvenuePeople *people, JoinAvenueFieldPerson *person);
+void JoinAvenuePeople_Delete(JoinAvenuePeople *people, JoinAvenueFieldPerson *person);
+JoinAvenueFieldPerson *JoinAvenuePeople_FindByActor(JoinAvenuePeople *people, FieldActor *actor);
+JoinAvenueFieldPerson *JoinAvenuePeople_FindByJoinAvenuePerson(JoinAvenuePeople *people, JoinAvenuePerson *person);
+JoinAvenueFieldPerson *JoinAvenuePeople_GetByIndex(JoinAvenuePeople *people, u32 index);
+JoinAvenueFieldPerson *JoinAvenuePeople_FindByData(JoinAvenuePeople *people, JoinAvenuePersonData *data);
 
 // resort_data_manager.c. The data of the avenue's people and records, 40 of them, for kinds 0 to 4: the eight
 // occupants, the four records, the eight of each list and the twelve entries. Each calls the functions of its type
@@ -430,7 +430,7 @@ u32 JoinAvenueSystem_GetMaxLevelWeek(JoinAvenueSystem *sys);
 // Whether the occupants' shops are all at the highest level
 BOOL JoinAvenueSystem_AreAllShopsMaxLevel(JoinAvenueSystem *sys);
 void JoinAvenueSystem_SetScriptWord(u32 type, u32 who, u16 index, u32 wordIndex, JoinAvenueSystem *sys,
-                                    ResortPerson *person, WordSet *wordSet, GameData *gameData, HeapID heapId);
+                                    JoinAvenueFieldPerson *person, WordSet *wordSet, GameData *gameData, HeapID heapId);
 MoneyWin *JoinAvenueRecords_CreateWindow(FieldMsgBG *messageBGSystem, HeapID heapId);
 void JoinAvenueRecords_PrintPage(MoneyWin *window, JoinAvenueOccupants *occupants, FieldMsgBG *messageBGSystem,
                                  WordSet *wordSet, GameData *gameData, u32 page, HeapID heapId);
@@ -438,10 +438,10 @@ u32 JoinAvenueSystem_GetUnlock(JoinAvenueSystem *sys, GameData *gameData);
 u32 JoinAvenueSystem_GetUnlockForRank(JoinAvenueSystem *sys, GameData *gameData, u32 rank);
 u32 JoinAvenueSystem_GetTrainerTypeText(ResortBinary *texts, JoinAvenuePersonData *data, u32 column);
 void JoinAvenueSystem_HideOverlappingActors(JoinAvenuePeople *people, JoinAvenueNPC *npc, Field *field,
-                                            ResortPerson *person, u32 mode);
+                                            JoinAvenueFieldPerson *person, u32 mode);
 JoinAvenueSystem *JoinAvenueSystem_Get(Field *field);
 // The person of the script's actor
-ResortPerson *JoinAvenueSystem_GetScriptPerson(FieldScriptEnv *env, JoinAvenuePeople *people);
+JoinAvenueFieldPerson *JoinAvenueSystem_GetScriptPerson(FieldScriptEnv *env, JoinAvenuePeople *people);
 u32 JoinAvenueSystem_MakeData(JoinAvenueSystem *sys, JoinAvenuePersonData *data, u32 kind);
 StrBuf *JoinAvenueSystem_FormatShopText(ResortShopData *shops, JoinAvenuePersonData *data, u16 shopId, HeapID heapId);
 void JoinAvenueSystem_MakeShopEntry(JoinAvenueSystem *sys, GameData *gameData, JoinAvenueEntry *entry, u32 shopKind,

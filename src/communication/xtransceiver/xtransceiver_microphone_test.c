@@ -103,7 +103,7 @@ struct MicrophoneTestSequence {
 
 typedef struct {
     BmpWin *windows[WINDOW_COUNT];
-    MsgData *msgData;
+    MsgData *messageData;
     Font *font;
 } MicrophoneTestBG;
 
@@ -598,7 +598,7 @@ static void MicrophoneTest_VBlankBG(MicrophoneTestBG *bg) {
 static void MicrophoneTest_CreateWindows(MicrophoneTestBG *bg, u32 heapId) {
     int i;
 
-    bg->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MIC_TEST, heapId);
+    bg->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MIC_TEST, heapId);
     for (i = 0; i < WINDOW_COUNT; i++) {
         const MicrophoneTestWindowSetup *setup = &sMicrophoneTestWindowSetups[i];
         GFLBitmap *bitmap;
@@ -610,7 +610,7 @@ static void MicrophoneTest_CreateWindows(MicrophoneTestBG *bg, u32 heapId) {
         bitmap = BmpWindow_GetBitmap(bg->windows[i]);
         GFL_BitmapFill(bitmap, 0);
         BmpWindow_ClearScreen(bg->windows[i]);
-        str = GFL_MessageDataLoadStringBufferNew(bg->msgData, i);
+        str = GFL_MessageDataLoadStringBufferNew(bg->messageData, i);
         GFL_TextRendererDrawToBitmapEx(bitmap, setup->textX, 0, str, bg->font, sMicrophoneTestWindowColors[i]);
         GFL_StringBufFree(str);
         window = bg->windows[i];
@@ -628,7 +628,7 @@ static void MicrophoneTest_FreeWindows(MicrophoneTestBG *bg) {
         BmpWindow_ClearScreen(bg->windows[i]);
         BmpWindow_Free(bg->windows[i]);
     }
-    GFL_MessageDataFree(bg->msgData);
+    GFL_MessageDataFree(bg->messageData);
     GFL_FontFree(bg->font);
 }
 

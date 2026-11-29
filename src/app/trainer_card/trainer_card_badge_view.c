@@ -166,10 +166,10 @@ typedef struct {
     ArcTool *arc;
     Font *font;
     BmpWin *win;
-    PrintWindow printWin;
+    PrintWindow printWindow;
     PrintQueue *queue;
     u8 padding18[8];
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     StrBuf *expandBuf;
     StrBuf *strs[7];
@@ -205,7 +205,7 @@ typedef struct {
     s16 messagePage;
     int timers[2];
     BadgeViewValue values[4];
-    void *palRes;
+    void *paletteResource;
     NNSG2dPaletteData *paletteData;
     void *buffer;
     SRTMatrix srt;
@@ -230,7 +230,7 @@ typedef struct {
     int y;
     int sequence;
     int charResource;
-    int paletteRes;
+    int paletteResource;
     int cellResource;
     int bgPriority;
     int surface;
@@ -449,10 +449,10 @@ static void BadgeView_InitWork(BadgeViewWork *work, TrainerCardParam *param) {
     work->param = param;
     work->result = 0;
     work->arc = GFL_ArcSystemCreateFileHandle(ARCID_TRAINER_CARD_GRA, HEAPID_TRAINER_CARD_SCREEN);
-    work->msgData =
+    work->messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TRAINER_CARD, HEAPID_TRAINER_CARD_SCREEN);
     for (i = 0; i < 7; i++) {
-        work->strs[i] = GFL_MessageDataLoadStringBufferNew(work->msgData, i);
+        work->strs[i] = GFL_MessageDataLoadStringBufferNew(work->messageData, i);
         GFL_StringBufGetStringPtr(work->strs[i]);
     }
     work->expandBuf = GFL_StringBufCreate(104, HEAPID_TRAINER_CARD_SCREEN);
@@ -473,7 +473,7 @@ static void BadgeView_InitWork(BadgeViewWork *work, TrainerCardParam *param) {
     work->scrollY = 0;
     work->unk1E2 = 0;
     work->messagePage = 0;
-    work->palRes = NULL;
+    work->paletteResource = NULL;
     work->paletteData = NULL;
     work->paletteAngle = 0;
     for (i = 0; i < 2; i++) {
@@ -502,7 +502,7 @@ static void BadgeView_FreeWork(BadgeViewWork *work) {
     }
     GFL_StringBufFree(work->expandBuf);
     GFL_WordSetSystemFree(work->wordSet);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_TCBRemove(work->vblankTask);
     GFL_ArcToolFree(work->arc);
     GFL_HeapFree(work->buffer);
@@ -586,7 +586,7 @@ static void BadgeView_LoadBG(BadgeViewWork *work) {
     GFL_G2DIOLoadArcNCLRDefault(arc, 7, 4, 0x1a0, 0x40, HEAPID_TRAINER_CARD_SCREEN);
     GFL_BGSystemSetScriptPaletteNumber(7, 0, 0, 32, 12, 13);
     GFL_BGSystemLoadScript(7);
-    work->palRes = GFL_G2DIOReadNCLRArc(arc, 0, &work->paletteData, HEAPID_TRAINER_CARD_SCREEN);
+    work->paletteResource = GFL_G2DIOReadNCLRArc(arc, 0, &work->paletteData, HEAPID_TRAINER_CARD_SCREEN);
     file = GFL_G2DIOReadNCLR(ARCID_TRAINER_CARD_GRA, 7, &palette, HEAPID_TRAINER_CARD_SCREEN);
     colors = palette->pRawData;
     MI_CpuCopy8(colors, work->palette[0], 0x20);
@@ -595,7 +595,7 @@ static void BadgeView_LoadBG(BadgeViewWork *work) {
 }
 
 static void BadgeView_FreePalette(BadgeViewWork *work) {
-    GFL_HeapFree(work->palRes);
+    GFL_HeapFree(work->paletteResource);
 }
 
 static void BadgeView_InitObj(BadgeViewWork *work) {
@@ -633,7 +633,7 @@ static void BadgeView_AddActors(BadgeViewWork *work) {
         setup.bgPriority = def->bgPriority;
         setup.priority = BADGE_ACTOR_COUNT - i;
         work->actors[i] =
-            CellActor_Create(work->unit, work->res[def->charResource], work->res[def->paletteRes],
+            CellActor_Create(work->unit, work->res[def->charResource], work->res[def->paletteResource],
                              work->res[def->cellResource], &setup, def->surface, HEAPID_TRAINER_CARD_SCREEN);
         CellActor_SetAutoAnim(work->actors[i], TRUE);
     }
@@ -870,7 +870,7 @@ static void BadgeView_FlushWindow(BadgeViewWork *work) {
 static void BadgeView_InitPrint(BadgeViewWork *work) {
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_TRAINER_CARD_SCREEN);
     work->queue = PrintQueue_CreateDefault(HEAPID_TRAINER_CARD_SCREEN);
-    PrintWindow_Init(&work->printWin, work->win);
+    PrintWindow_Init(&work->printWindow, work->win);
 }
 
 static void BadgeView_ExitPrint(BadgeViewWork *work) {
@@ -880,7 +880,7 @@ static void BadgeView_ExitPrint(BadgeViewWork *work) {
 
 static void BadgeView_UpdatePrint(BadgeViewWork *work) {
     PrintQueue_Main(work->queue);
-    PrintWindow_Flush(&work->printWin, work->queue);
+    PrintWindow_Flush(&work->printWindow, work->queue);
 }
 
 static BOOL BadgeView_RunSequence(BadgeViewWork *work) {
@@ -949,8 +949,8 @@ static BOOL BadgeView_SequenceFadeOut(BadgeViewWork *work) {
 }
 
 static void BadgeView_PrintLeaderLine(BadgeViewWork *work, int message, int line, int badge, StrBuf *stringBuffer) {
-    GFL_MessageDataLoadStringBuffer(work->msgData, message + sBadgeViewLeaderMessages[badge], stringBuffer);
-    PrintWindow_Print(&work->printWin, work->queue, 0, line * 40, stringBuffer, work->font, BADGE_PRINT_COLOR);
+    GFL_MessageDataLoadStringBuffer(work->messageData, message + sBadgeViewLeaderMessages[badge], stringBuffer);
+    PrintWindow_Print(&work->printWindow, work->queue, 0, line * 40, stringBuffer, work->font, BADGE_PRINT_COLOR);
 }
 
 // A badge's message, with the date it was obtained on, or a Gym Leader's: the name and one of two lines
@@ -966,12 +966,12 @@ static void BadgeView_DrawMessage(BadgeViewWork *work, int kind, int badge, int 
         WordSetNumber(work->wordSet, 0, date.year + 2000, 4, 0, TRUE);
         WordSetNumber(work->wordSet, 1, date.month, 2, 0, TRUE);
         WordSetNumber(work->wordSet, 2, date.day, 2, 0, TRUE);
-        GFL_MessageDataLoadStringBuffer(work->msgData, badge * 3 + 89, stringBuffer);
+        GFL_MessageDataLoadStringBuffer(work->messageData, badge * 3 + 89, stringBuffer);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, stringBuffer);
-        PrintWindow_Print(&work->printWin, work->queue, 0, 0, work->expandBuf, work->font, BADGE_PRINT_COLOR);
+        PrintWindow_Print(&work->printWindow, work->queue, 0, 0, work->expandBuf, work->font, BADGE_PRINT_COLOR);
         for (i = 1; i < 3; i++) {
-            GFL_MessageDataLoadStringBuffer(work->msgData, badge * 3 + 89 + i, stringBuffer);
-            PrintWindow_Print(&work->printWin, work->queue, 0, i * 40, stringBuffer, work->font, BADGE_PRINT_COLOR);
+            GFL_MessageDataLoadStringBuffer(work->messageData, badge * 3 + 89 + i, stringBuffer);
+            PrintWindow_Print(&work->printWindow, work->queue, 0, i * 40, stringBuffer, work->font, BADGE_PRINT_COLOR);
         }
         break;
     }

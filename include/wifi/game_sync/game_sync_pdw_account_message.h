@@ -17,12 +17,12 @@ PdwAccMessage *PdwAccMessage_Create(HeapID heapId, u32 messageFile);
 void PdwAccMessage_Main(PdwAccMessage *msg);
 void PdwAccMessage_Free(PdwAccMessage *msg);
 // Prints a message a character at a time
-void PdwAccMessage_PrintStream(PdwAccMessage *msg, u32 msgId);
+void PdwAccMessage_PrintStream(PdwAccMessage *msg, u32 messageId);
 void PdwAccMessage_StartWaitIcon(PdwAccMessage *msg);
 BOOL PdwAccMessage_IsPrintFinished(PdwAccMessage *msg);
 void PdwAccMessage_ClearMessage(PdwAccMessage *msg);
 AppTaskMenu *PdwAccMessage_CreateYesNumber(PdwAccMessage *msg, int pos);
-void PdwAccMessage_PrintInfo(PdwAccMessage *msg, u32 msgId);
+void PdwAccMessage_PrintInfo(PdwAccMessage *msg, u32 messageId);
 void PdwAccMessage_ClearInfo(PdwAccMessage *msg);
 // Shows a Game Sync ID as its 10 characters, under its label. Both callers pass the ID again as the third argument,
 // which is unused

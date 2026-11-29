@@ -32,7 +32,7 @@ typedef struct MarineTubeBoardGraphic MarineTubeBoardGraphic;
 
 // A window that prints a message
 typedef struct {
-    MsgData *msgData;
+    MsgData *messageData;
     Font *font;
     BmpWin *window2;
     u8 paddingC;
@@ -47,7 +47,7 @@ typedef struct {
 // What prints a message a character at a time
 typedef struct {
     PrintStream *stream;
-    TCBExManager *tcbMgr;
+    TCBExManager *tcbManager;
     u32 unk08;
     u16 unk0C;
     u16 unk0E;
@@ -58,7 +58,7 @@ typedef struct {
 extern const GameProcFunctions MARINE_TUBE_BOARD_PROC_FUNCTIONS;
 
 // marine_tube_board_message.c
-void MarineTubeBoardMessageWindow_Init(MarineTubeBoardMessageWindow *win, Font *font, MsgData *msgData,
+void MarineTubeBoardMessageWindow_Init(MarineTubeBoardMessageWindow *win, Font *font, MsgData *messageData,
                                        PrintQueue *printQueue, WordSet *wordSet, HeapID heapId);
 void MarineTubeBoardMessageWindow_Free(MarineTubeBoardMessageWindow *win);
 void MarineTubeBoardPrinter_Init(MarineTubeBoardPrinter *printer, HeapID heapId);

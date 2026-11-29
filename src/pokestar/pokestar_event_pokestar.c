@@ -333,7 +333,7 @@ static void EventPokestar_SetupMovieTrainer(u32 movie, u32 kind, BtlSetupTrainer
                                             HeapID heapId) {
     PokestarMovieFile *file = GFL_ArcSystemReadHeapNew(ARCID_POKEWOOD_MOVIE, movie, HEAPID_TAIL(heapId));
     unsigned int gender = getTrainerGender(playerInfo);
-    MsgData *msgData;
+    MsgData *messageData;
     u32 messageBase;
 
     trainer->trainerId = 0;
@@ -343,10 +343,10 @@ static void EventPokestar_SetupMovieTrainer(u32 movie, u32 kind, BtlSetupTrainer
     } else if (kind == POKESTAR_KIND_WATCH) {
         trainer->trainerClass = file->trainerClass[gender * 2 + 1];
     }
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_CAST_NAMES, heapId);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_CAST_NAMES, heapId);
     messageBase = EventPokestar_GetTitleMessageBase(kind, gender);
-    GFL_MessageDataLoadStringBuffer(msgData, messageBase + movie, trainer->name);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataLoadStringBuffer(messageData, messageBase + movie, trainer->name);
+    GFL_MessageDataFree(messageData);
     EasyChatData_Clear(&trainer->windowWords);
     EasyChatData_Clear(&trainer->loseWords);
     GFL_HeapFree(file);
@@ -461,20 +461,20 @@ static void EventPokestar_LoadIntroText(PokestarMovieParam *param, BtlSetup *set
                                         HeapID heapId) {
     u32 gender = getTrainerGender(setup->playerInfo[0]);
     u32 isMale = TRUE;
-    MsgData *msgData;
+    MsgData *messageData;
 
     if (gender != GENDER_MALE) {
         isMale = FALSE;
     }
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE,
-                                        TEXT_BANK_POKEWOOD_BOOK_MOVIE_00_GIRL + movie * 2 + (u8)isMale, heapId);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE,
+                                            TEXT_BANK_POKEWOOD_BOOK_MOVIE_00_GIRL + movie * 2 + (u8)isMale, heapId);
     if (kind == POKESTAR_KIND_FILM) {
-        param->introText = GFL_MessageDataLoadStringBufferNew(msgData, 0);
+        param->introText = GFL_MessageDataLoadStringBufferNew(messageData, 0);
     } else if (kind == POKESTAR_KIND_WATCH) {
-        param->introText = GFL_MessageDataLoadStringBufferNew(msgData, 1);
+        param->introText = GFL_MessageDataLoadStringBufferNew(messageData, 1);
     }
     setup->trainerNames[1] = param->introText;
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
 }
 
 // Sets up the battle of the movie that the event runs
@@ -534,15 +534,15 @@ static void EventPokestar_InitTitleParam(PokestarTitleParam *title, BtlSetup *se
     StrBuf *name = GFL_StringBufCreate(16, HEAPID_GAMEEVENT);
     PartyPkm *pkm = GFL_HeapAllocate(HEAPID_GAMEEVENT, PokemonParty_GetPkmRawSize(), FALSE, "event_pokewood.c", 694);
     u32 species;
-    MsgData *msgData;
+    MsgData *messageData;
 
     BattleRecord_LoadToolOverlay();
     Pokestar_GetLoadedMovieField(POKESTAR_BLOCK_FIELD_PKM_0, pkm);
     species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-    msgData =
+    messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SPECIES_NAMES, HEAPID_TAIL(HEAPID_GAMEEVENT));
-    GFL_MessageDataLoadStringBuffer(msgData, species, name);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataLoadStringBuffer(messageData, species, name);
+    GFL_MessageDataFree(messageData);
     title->title = name;
     BattleRecord_UnloadToolOverlay();
     GFL_HeapFree(pkm);
@@ -1131,7 +1131,7 @@ static void EventPokestar_SetupRecordedOpponent(BtlSetup *setup, HeapID heapId) 
 
 // Shows the cast that has Pokéstar-only species under their names
 static void EventPokestar_ShowCastNames(BtlSetup *setup, HeapID heapId) {
-    MsgData *msgData =
+    MsgData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_CAST_NAMES, HEAPID_TAIL(heapId));
     PokestarCastFile *file = GFL_ArcSystemReadHeapNew(ARCID_POKEWOOD_CAST, setup->studioMovie, HEAPID_TAIL(heapId));
     PokeParty *party = setup->party[1];
@@ -1148,8 +1148,8 @@ static void EventPokestar_ShowCastNames(BtlSetup *setup, HeapID heapId) {
                 PokemonParty_RecalcStats(pkm);
                 if (member->shownSpecies >= POKESTAR_CAST_SPECIES_FIRST &&
                     member->shownSpecies <= POKESTAR_CAST_SPECIES_LAST) {
-                    StrBuf *name = GFL_MessageDataLoadStringBufferNew(msgData, member->shownSpecies -
-                                                                                   POKESTAR_CAST_MESSAGE_OFFSET);
+                    StrBuf *name = GFL_MessageDataLoadStringBufferNew(messageData, member->shownSpecies -
+                                                                                       POKESTAR_CAST_MESSAGE_OFFSET);
 
                     PokemonParty_SetParam(pkm, PKM_PARAM_NICKNAME, (u32)name);
                     GFL_StringBufFree(name);
@@ -1158,5 +1158,5 @@ static void EventPokestar_ShowCastNames(BtlSetup *setup, HeapID heapId) {
         }
     }
     GFL_HeapFree(file);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
 }

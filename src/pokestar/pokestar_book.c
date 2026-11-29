@@ -342,7 +342,7 @@ typedef struct {
     u16 message;
     u16 window;
     u16 dark;
-    u16 msgData;
+    u16 messageData;
 } PokestarBookLabel;
 
 // A movie's data in arc 269, of which only the trainer classes matter here: those of the side that films and of the
@@ -414,7 +414,7 @@ struct PokestarBookWork {
     // The windows of the lower screen, then those of the upper screen
     PrintWindow subWindows[WINDOW_COUNT];
     PrintWindow mainWindows[WINDOW_COUNT];
-    MsgData *msgData[MESSAGE_DATA_COUNT];
+    MsgData *messageData[MESSAGE_DATA_COUNT];
     WordSet *wordSet;
     BmpOamSys *bmpOam;
     GFLBitmap *textBitmaps[TEXT_ACTOR_COUNT];
@@ -551,11 +551,11 @@ static void PokestarBook_SaveListPosition(PokestarBookWork *work);
 static void PokestarBookList_Print(void *work, u32 index, PrintWindow *window, s16 y, BOOL firstBG);
 static void PokestarBookList_Select(void *work, u32 index, BOOL moved);
 static void PokestarBookList_Scroll(void *work, s16 delta);
-static void PokestarBook_PrintListItem(PokestarBookWork *work, u32 index, PrintWindow *window, MsgData *msgData);
-static void PokestarBook_PrintCentered(PokestarBookWork *work, PrintWindow *window, PrintQueue *queue, MsgData *msgData,
-                                       u32 messageId, u16 color, s32 y);
+static void PokestarBook_PrintListItem(PokestarBookWork *work, u32 index, PrintWindow *window, MsgData *messageData);
+static void PokestarBook_PrintCentered(PokestarBookWork *work, PrintWindow *window, PrintQueue *queue,
+                                       MsgData *messageData, u32 messageId, u16 color, s32 y);
 static void PokestarBook_PrintItemTitle(PokestarBookWork *work, PrintWindow *window, PrintQueue *queue,
-                                        MsgData *msgData, u32 messageId);
+                                        MsgData *messageData, u32 messageId);
 static void PokestarBook_PrintQuestion(PokestarBookWork *work);
 static void PokestarBook_ClearQuestion(PokestarBookWork *work);
 static void PokestarBook_CreateMenu(PokestarBookWork *work);
@@ -1060,12 +1060,12 @@ static void PokestarBook_InitScreen(PokestarBookWork *work) {
         work->textPaletteFiles[i] = NULL;
     }
     work->positions = GFL_ArcSystemReadHeapNew(ARCID_PKWD, 42, work->heapId);
-    work->msgData[MESSAGE_LINES] =
+    work->messageData[MESSAGE_LINES] =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_LINES, work->heapId);
-    work->msgData[MESSAGE_SCRIPT] = NULL;
-    work->msgData[MESSAGE_TRAINER_CLASSES] =
+    work->messageData[MESSAGE_SCRIPT] = NULL;
+    work->messageData[MESSAGE_TRAINER_CLASSES] =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TRAINER_CLASS_NAMES, work->heapId);
-    work->msgData[MESSAGE_COSTARS] =
+    work->messageData[MESSAGE_COSTARS] =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEWOOD_CAST_NAMES, work->heapId);
     PokestarBook_LoadRoleNames(work);
     PokestarBook_Unused2(work);
@@ -1116,9 +1116,9 @@ static void PokestarBook_FreeScreen(PokestarBookWork *work) {
     PokestarBook_FreeWindows(work, FALSE);
     PokestarBook_FreeWindows(work, TRUE);
     for (i = 0; i < MESSAGE_DATA_COUNT; i++) {
-        if (work->msgData[i] != NULL) {
-            GFL_MessageDataFree(work->msgData[i]);
-            work->msgData[i] = NULL;
+        if (work->messageData[i] != NULL) {
+            GFL_MessageDataFree(work->messageData[i]);
+            work->messageData[i] = NULL;
         }
     }
     PokestarBook_FreeList(work);
@@ -1810,7 +1810,7 @@ static void PokestarBook_PrintLabels(PokestarBookWork *work, BOOL isSub, u32 pag
         u16 message = labels[i].message;
         u32 align;
         u16 window;
-        u16 msgData;
+        u16 messageData;
         s32 x;
         StrBuf *stringBuffer;
 
@@ -1818,7 +1818,7 @@ static void PokestarBook_PrintLabels(PokestarBookWork *work, BOOL isSub, u32 pag
             break;
         }
         window = labels[i].window;
-        msgData = labels[i].msgData;
+        messageData = labels[i].messageData;
         align = PRINT_ALIGN_LEFT;
         x = 0;
         color = PRINT_COLOR(15, 2, 0);
@@ -1835,7 +1835,8 @@ static void PokestarBook_PrintLabels(PokestarBookWork *work, BOOL isSub, u32 pag
         if (message == LABEL_ROLE) {
             x = 1;
         }
-        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[msgData], sPokestarBookLabelMessages[message]);
+        stringBuffer =
+            GFL_MessageDataLoadStringBufferNew(work->messageData[messageData], sPokestarBookLabelMessages[message]);
         PokestarBook_PrintText(work, isSub, window, x, 0, stringBuffer, align, color, FALSE);
         GFL_StringBufFree(stringBuffer);
     }
@@ -2086,7 +2087,7 @@ static void PokestarBook_PrintMovie(PokestarBookWork *work, BOOL keepLabels) {
     }
     for (i = 0; i < 3; i++) {
         StrBuf *stringBuffer =
-            GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_LINES], movie + sPokestarBookMovieMessages[i]);
+            GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_LINES], movie + sPokestarBookMovieMessages[i]);
         u32 align;
         s32 x;
         u16 color;
@@ -2234,10 +2235,10 @@ static void PokestarBook_PrintCast(PokestarBookWork *work, BOOL keepLabels) {
         PokestarBook_PrintText(work, TRUE, 2, 1, 0, work->roleNames[movie], PRINT_ALIGN_LEFT, PRINT_COLOR(1, 2, 0),
                                FALSE);
         if (gender == GENDER_MALE) {
-            costar = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_COSTARS],
+            costar = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_COSTARS],
                                                         movie + PokewoodCastNames_Text_BrycenMan);
         } else {
-            costar = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_COSTARS],
+            costar = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_COSTARS],
                                                         movie + PokewoodCastNames_Text_BrycenMan_5);
         }
         buf = GFL_StringBufCreate(16, work->heapId);
@@ -2389,7 +2390,7 @@ static void PokestarBook_PrintPokemon(PokestarBookWork *work, BOOL keepLabels) {
     PokemonParty_GetPkm(work->party, work->castIdx);
     buf = GFL_StringBufCreate(0x80, work->heapId);
     value = work->cast[work->castIdx].species;
-    nameFormat = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_LINES],
+    nameFormat = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_LINES],
                                                     sPokestarBookPokemonMessages[POKEMON_TEXT_NAME]);
     WordSet_LoadSpeciesName(work->wordSet, 0, (u16)value);
     GFL_WordSetFormatStringBuffer(work->wordSet, buf, nameFormat);
@@ -2402,21 +2403,21 @@ static void PokestarBook_PrintPokemon(PokestarBookWork *work, BOOL keepLabels) {
         color = PRINT_COLOR(4, 3, 0);
     }
     if (work->cast[work->castIdx].sex != GENDER_UNKNOWN) {
-        StrBuf *mark =
-            GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_LINES], sPokestarBookPokemonMessages[sexMessage]);
+        StrBuf *mark = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_LINES],
+                                                          sPokestarBookPokemonMessages[sexMessage]);
 
         PokestarBook_PrintText(work, TRUE, 1, 62, 0, mark, PRINT_ALIGN_LEFT, (u16)color, TRUE);
         GFL_StringBufFree(mark);
     }
     value = work->cast[work->castIdx].level;
-    levelFormat = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_LINES],
+    levelFormat = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_LINES],
                                                      sPokestarBookPokemonMessages[POKEMON_TEXT_LEVEL]);
     WordSetNumber(work->wordSet, 0, value, 3, 0, TRUE);
     GFL_WordSetFormatStringBuffer(work->wordSet, buf, levelFormat);
     PokestarBook_PrintText(work, TRUE, 2, 0, 0, buf, PRINT_ALIGN_LEFT, PRINT_COLOR(1, 2, 0), FALSE);
     GFL_StringBufFree(levelFormat);
     value = work->cast[work->castIdx].item;
-    itemFormat = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_LINES],
+    itemFormat = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_LINES],
                                                     sPokestarBookPokemonMessages[POKEMON_TEXT_ITEM]);
     loadItemNameToStringBuffer(work->wordSet, 0, value);
     GFL_WordSetFormatStringBuffer(work->wordSet, buf, itemFormat);
@@ -2427,7 +2428,7 @@ static void PokestarBook_PrintPokemon(PokestarBookWork *work, BOOL keepLabels) {
 
         if (move != MOVE_NONE) {
             StrBuf *moveFormat = GFL_MessageDataLoadStringBufferNew(
-                work->msgData[MESSAGE_LINES], sPokestarBookPokemonMessages[POKEMON_TEXT_MOVE_1 + i]);
+                work->messageData[MESSAGE_LINES], sPokestarBookPokemonMessages[POKEMON_TEXT_MOVE_1 + i]);
 
             loadMoveNameToStringBuffer(work->wordSet, 0, move);
             GFL_WordSetFormatStringBuffer(work->wordSet, buf, moveFormat);
@@ -2438,7 +2439,7 @@ static void PokestarBook_PrintPokemon(PokestarBookWork *work, BOOL keepLabels) {
         }
     }
     value = work->cast[work->castIdx].ability;
-    abilityFormat = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_LINES],
+    abilityFormat = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_LINES],
                                                        sPokestarBookPokemonMessages[POKEMON_TEXT_ABILITY]);
     loadAbilityNameToStringBuffer(work->wordSet, 0, value);
     GFL_WordSetFormatStringBuffer(work->wordSet, buf, abilityFormat);
@@ -2553,7 +2554,7 @@ static void PokestarBook_PrintPageNumber(PokestarBookWork *work) {
     GFL_WordSetFormatNumber(buf, work->castCount + 1, 1, 2, TRUE);
     PokestarBook_PrintTextActor(work, 2, buf, 0, 0);
     GFL_StringBufFree(buf);
-    slash = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_LINES],
+    slash = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_LINES],
                                                sPokestarBookPokemonMessages[POKEMON_TEXT_PAGE_SLASH]);
     PokestarBook_PrintTextActor(work, 1, slash, 0, 0);
     GFL_StringBufFree(slash);
@@ -2851,7 +2852,7 @@ static void PokestarBook_SaveListPosition(PokestarBookWork *work) {
 static void PokestarBookList_Print(void *data, u32 index, PrintWindow *window, s16 y, BOOL firstBG) {
     PokestarBookWork *work = data;
 
-    PokestarBook_PrintListItem(work, index, window, work->msgData[MESSAGE_LINES]);
+    PokestarBook_PrintListItem(work, index, window, work->messageData[MESSAGE_LINES]);
 }
 
 static void PokestarBookList_Select(void *data, u32 index, BOOL moved) {
@@ -2865,16 +2866,16 @@ static void PokestarBookList_Scroll(void *data, s16 delta) {
 }
 
 // Prints an item of the list, whose value is the message of its movie's title
-static void PokestarBook_PrintListItem(PokestarBookWork *work, u32 index, PrintWindow *window, MsgData *msgData) {
+static void PokestarBook_PrintListItem(PokestarBookWork *work, u32 index, PrintWindow *window, MsgData *messageData) {
     PrintQueue *queue = FrameList_GetPrintQueue(work->list);
 
-    PokestarBook_PrintItemTitle(work, window, queue, msgData, FrameList_GetValue(work->list, index));
+    PokestarBook_PrintItemTitle(work, window, queue, messageData, FrameList_GetValue(work->list, index));
 }
 
 // Prints a message in the middle of a window
-static void PokestarBook_PrintCentered(PokestarBookWork *work, PrintWindow *window, PrintQueue *queue, MsgData *msgData,
-                                       u32 messageId, u16 color, s32 y) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, messageId);
+static void PokestarBook_PrintCentered(PokestarBookWork *work, PrintWindow *window, PrintQueue *queue,
+                                       MsgData *messageData, u32 messageId, u16 color, s32 y) {
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
     s32 width = GFL_FontGetBlockWidth(stringBuffer, work->font, 0);
     s32 windowWidth = BmpWindow_GetSizeX(window->window) * 8;
 
@@ -2883,8 +2884,8 @@ static void PokestarBook_PrintCentered(PokestarBookWork *work, PrintWindow *wind
 }
 
 static void PokestarBook_PrintItemTitle(PokestarBookWork *work, PrintWindow *window, PrintQueue *queue,
-                                        MsgData *msgData, u32 messageId) {
-    PokestarBook_PrintCentered(work, window, queue, msgData, messageId, PRINT_COLOR(15, 14, 0), 4);
+                                        MsgData *messageData, u32 messageId) {
+    PokestarBook_PrintCentered(work, window, queue, messageData, messageId, PRINT_COLOR(15, 14, 0), 4);
 }
 
 // Asks what to do with the movie that was picked, in a message box on the lower screen
@@ -2903,7 +2904,7 @@ static void PokestarBook_PrintQuestion(PokestarBookWork *work) {
     movie = PokestarBook_GetMovie(work, work->selected);
     buf = GFL_StringBufCreate(0x80, work->heapId);
     loadPokestarLineToStringBuffer(work->wordSet, 0, movie);
-    format = GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_LINES], sPokestarBookMenuMessages[0]);
+    format = GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_LINES], sPokestarBookMenuMessages[0]);
     GFL_WordSetFormatStringBuffer(work->wordSet, buf, format);
     PrintWindow_Print(&work->subWindows[0], work->printQueue, 0, 0, buf, work->font, PRINT_COLOR(1, 2, 15));
     GFL_StringBufFree(format);
@@ -2929,7 +2930,7 @@ static void PokestarBook_CreateMenu(PokestarBookWork *work) {
     init.height = 3;
     for (i = 0; i < MENU_ITEM_COUNT; i++) {
         work->menuItems[i].str = GFL_StringBufCreate(100, work->heapId);
-        GFL_MessageDataLoadStringBuffer(work->msgData[MESSAGE_LINES], sPokestarBookMenuMessages[1 + i],
+        GFL_MessageDataLoadStringBuffer(work->messageData[MESSAGE_LINES], sPokestarBookMenuMessages[1 + i],
                                         work->menuItems[i].str);
         work->menuItems[i].color = PRINT_COLOR(14, 15, 0);
         if (i == MENU_QUIT) {
@@ -3074,13 +3075,13 @@ static void PokestarBook_LoadRoleNames(PokestarBookWork *work) {
         gender = GENDER_FEMALE;
     }
     for (i = 0; i < LIST_MOVIE_COUNT; i++) {
-        work->msgData[MESSAGE_SCRIPT] = GFL_MessageSystemLoadData(
+        work->messageData[MESSAGE_SCRIPT] = GFL_MessageSystemLoadData(
             FALSE, ARCID_SYSTEM_MESSAGE, sPokestarBookScriptBanks[i * 2 + gender], work->heapId);
         work->roleNames[i] =
-            GFL_MessageDataLoadStringBufferNew(work->msgData[MESSAGE_SCRIPT], sPokestarBookRoleNameMessage[0]);
-        GFL_MessageDataFree(work->msgData[MESSAGE_SCRIPT]);
+            GFL_MessageDataLoadStringBufferNew(work->messageData[MESSAGE_SCRIPT], sPokestarBookRoleNameMessage[0]);
+        GFL_MessageDataFree(work->messageData[MESSAGE_SCRIPT]);
     }
-    work->msgData[MESSAGE_SCRIPT] = NULL;
+    work->messageData[MESSAGE_SCRIPT] = NULL;
 }
 
 static void PokestarBook_FreeRoleNames(PokestarBookWork *work) {

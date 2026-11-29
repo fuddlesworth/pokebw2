@@ -29,15 +29,15 @@ static const u32 sRibbonParams[15] = {
 // The Pokémon of a Pokémon gift, as overlay 12's CreateMysteryGiftPokemon makes it. NULL when the gift's Pokémon is not
 // valid
 static inline PartyPkm *Mystery_CreateGiftPokemon(const MysteryGift *gift, HeapID heapId, GameData *gameData) {
-    const MysteryGiftPokemon *poke = (const MysteryGiftPokemon *)gift;
+    const MysteryGiftPokemon *pokemon = (const MysteryGiftPokemon *)gift;
     // The heap ID is copied, so that a computed one such as a tail heap gets a slot of its own
     HeapID heap = heapId;
-    u16 level = poke->level;
-    u32 trainerId = poke->trainerId;
-    u32 species = poke->species;
+    u16 level = pokemon->level;
+    u32 trainerId = pokemon->trainerId;
+    u32 species = pokemon->species;
     u64 pid;
-    u8 gender = poke->gender;
-    u32 abilityType = poke->abilityType;
+    u8 gender = pokemon->gender;
+    u32 abilityType = pokemon->abilityType;
     u32 ability;
     u32 ivs;
     u8 stats[6];
@@ -53,16 +53,16 @@ static inline PartyPkm *Mystery_CreateGiftPokemon(const MysteryGift *gift, HeapI
     u32 month;
     u32 day;
 
-    stats[0] = poke->ivs[0];
-    stats[1] = poke->ivs[1];
-    stats[2] = poke->ivs[2];
-    stats[3] = poke->ivs[4];
-    stats[4] = poke->ivs[5];
-    stats[5] = poke->ivs[3];
-    moves[0] = poke->moves[0];
-    moves[1] = poke->moves[1];
-    moves[2] = poke->moves[2];
-    moves[3] = poke->moves[3];
+    stats[0] = pokemon->ivs[0];
+    stats[1] = pokemon->ivs[1];
+    stats[2] = pokemon->ivs[2];
+    stats[3] = pokemon->ivs[4];
+    stats[4] = pokemon->ivs[5];
+    stats[5] = pokemon->ivs[3];
+    moves[0] = pokemon->moves[0];
+    moves[1] = pokemon->moves[1];
+    moves[2] = pokemon->moves[2];
+    moves[3] = pokemon->moves[3];
     if (gift->kind != 1) {
         return NULL;
     }
@@ -75,13 +75,13 @@ static inline PartyPkm *Mystery_CreateGiftPokemon(const MysteryGift *gift, HeapI
     if (level > 100) {
         return NULL;
     }
-    if (poke->heldItem > 638) {
+    if (pokemon->heldItem > 638) {
         return NULL;
     }
     if (level == 0) {
         level = GFL_RandomLC(100) + 1;
     }
-    if (poke->trainerId == 0) {
+    if (pokemon->trainerId == 0) {
         trainerId = getIDAsUInt(GetGameDataPlayerInfo(gameData));
     }
     if (gender == 0xff) {
@@ -114,17 +114,17 @@ static inline PartyPkm *Mystery_CreateGiftPokemon(const MysteryGift *gift, HeapI
     default:
         return NULL;
     }
-    if (poke->personality != 0) {
-        pid = poke->personality;
-    } else if (poke->shininess == 0) {
-        pid = PML_GenPID(trainerId, species, poke->form, gender, ability, 0);
-    } else if (poke->shininess == 1) {
-        pid = PML_GenPID(trainerId, species, poke->form, gender, ability, 2);
-    } else if (poke->shininess == 2) {
-        pid = PML_GenPID(trainerId, species, poke->form, gender, ability, 1);
+    if (pokemon->personality != 0) {
+        pid = pokemon->personality;
+    } else if (pokemon->shininess == 0) {
+        pid = PML_GenPID(trainerId, species, pokemon->form, gender, ability, 0);
+    } else if (pokemon->shininess == 1) {
+        pid = PML_GenPID(trainerId, species, pokemon->form, gender, ability, 2);
+    } else if (pokemon->shininess == 2) {
+        pid = PML_GenPID(trainerId, species, pokemon->form, gender, ability, 1);
     }
-    PokemonParty_CreatePkm(pkm, poke->species, level, trainerId, ivs, pid);
-    PokemonParty_SetParam(pkm, PKM_PARAM_ITEM, poke->heldItem);
+    PokemonParty_CreatePkm(pkm, pokemon->species, level, trainerId, ivs, pid);
+    PokemonParty_SetParam(pkm, PKM_PARAM_ITEM, pokemon->heldItem);
     PokemonParty_SetDefaultMoves(pkm);
     for (i = 0; i < 4; i++) {
         move = moves[i];
@@ -134,86 +134,86 @@ static inline PartyPkm *Mystery_CreateGiftPokemon(const MysteryGift *gift, HeapI
             }
         }
     }
-    if (poke->personality == 0 && abilityType == 2) {
-        PokemonParty_SetHiddenAbil(pkm, species, poke->form);
+    if (pokemon->personality == 0 && abilityType == 2) {
+        PokemonParty_SetHiddenAbil(pkm, species, pokemon->form);
     }
-    PokemonParty_SetParam(pkm, PKM_PARAM_FORM, poke->form);
-    if (poke->ball != 0 && poke->ball <= 25) {
-        PokemonParty_SetParam(pkm, PKM_PARAM_POKEBALL, poke->ball);
+    PokemonParty_SetParam(pkm, PKM_PARAM_FORM, pokemon->form);
+    if (pokemon->ball != 0 && pokemon->ball <= 25) {
+        PokemonParty_SetParam(pkm, PKM_PARAM_POKEBALL, pokemon->ball);
     } else {
         PokemonParty_SetParam(pkm, PKM_PARAM_POKEBALL, 4);
     }
-    if (poke->metLevel != 0) {
-        PokemonParty_SetParam(pkm, PKM_PARAM_MET_LEVEL, poke->metLevel);
+    if (pokemon->metLevel != 0) {
+        PokemonParty_SetParam(pkm, PKM_PARAM_MET_LEVEL, pokemon->metLevel);
     }
-    PokemonParty_SetParam(pkm, PKM_PARAM_CONTEST_COOL, poke->contest[0]);
-    PokemonParty_SetParam(pkm, PKM_PARAM_CONTEST_BEAUTY, poke->contest[1]);
-    PokemonParty_SetParam(pkm, PKM_PARAM_CONTEST_CUTE, poke->contest[2]);
-    PokemonParty_SetParam(pkm, PKM_PARAM_CONTEST_SMART, poke->contest[3]);
-    PokemonParty_SetParam(pkm, PKM_PARAM_CONTEST_TOUGH, poke->contest[4]);
+    PokemonParty_SetParam(pkm, PKM_PARAM_CONTEST_COOL, pokemon->contest[0]);
+    PokemonParty_SetParam(pkm, PKM_PARAM_CONTEST_BEAUTY, pokemon->contest[1]);
+    PokemonParty_SetParam(pkm, PKM_PARAM_CONTEST_CUTE, pokemon->contest[2]);
+    PokemonParty_SetParam(pkm, PKM_PARAM_CONTEST_SMART, pokemon->contest[3]);
+    PokemonParty_SetParam(pkm, PKM_PARAM_CONTEST_TOUGH, pokemon->contest[4]);
 #ifdef BUGFIX
-    PokemonParty_SetParam(pkm, PKM_PARAM_CONTEST_SHEEN, poke->contest[5]);
+    PokemonParty_SetParam(pkm, PKM_PARAM_CONTEST_SHEEN, pokemon->contest[5]);
 #else
     // BUG: The sheen is set to the toughness, and the gift's sheen is never used
-    PokemonParty_SetParam(pkm, PKM_PARAM_CONTEST_SHEEN, poke->contest[4]);
+    PokemonParty_SetParam(pkm, PKM_PARAM_CONTEST_SHEEN, pokemon->contest[4]);
 #endif
     for (bit = 0; bit < 15; bit++) {
-        if (poke->ribbons & (1 << bit)) {
+        if (pokemon->ribbons & (1 << bit)) {
             PokemonParty_SetParam(pkm, sRibbonParams[bit], TRUE);
         }
     }
-    if (poke->version == 0) {
+    if (pokemon->version == 0) {
         PokemonParty_SetParam(pkm, PKM_PARAM_ORIGIN_GAME, game_version);
     } else {
-        PokemonParty_SetParam(pkm, PKM_PARAM_ORIGIN_GAME, poke->version);
+        PokemonParty_SetParam(pkm, PKM_PARAM_ORIGIN_GAME, pokemon->version);
     }
-    if (poke->language == 0) {
+    if (pokemon->language == 0) {
         PokemonParty_SetParam(pkm, PKM_PARAM_REGION, region);
     } else {
-        PokemonParty_SetParam(pkm, PKM_PARAM_REGION, poke->language);
+        PokemonParty_SetParam(pkm, PKM_PARAM_REGION, pokemon->language);
     }
-    if (poke->nickname[0] == 0) {
+    if (pokemon->nickname[0] == 0) {
         GFL_HeapFree(pkm);
         return NULL;
     }
-    if (poke->nickname[0] != GFL_StringBufGetTerminator()) {
-        PokemonParty_SetParam(pkm, PKM_PARAM_NICKNAME_RAW, (u32)poke->nickname);
+    if (pokemon->nickname[0] != GFL_StringBufGetTerminator()) {
+        PokemonParty_SetParam(pkm, PKM_PARAM_NICKNAME_RAW, (u32)pokemon->nickname);
     }
-    value = poke->nature;
+    value = pokemon->nature;
     if (value == 0xff) {
         value = GFL_RandomLC(25);
     }
     PokemonParty_SetParam(pkm, PKM_PARAM_NATURE, value);
-    PokemonParty_SetParam(pkm, PKM_PARAM_EGG_LOCATION, poke->eggLocation);
-    PokemonParty_SetParam(pkm, PKM_PARAM_MET_LOCATION, poke->metLocation);
-    if (poke->otName[0] == 0) {
+    PokemonParty_SetParam(pkm, PKM_PARAM_EGG_LOCATION, pokemon->eggLocation);
+    PokemonParty_SetParam(pkm, PKM_PARAM_MET_LOCATION, pokemon->metLocation);
+    if (pokemon->otName[0] == 0) {
         GFL_HeapFree(pkm);
         return NULL;
     }
-    if (poke->otName[0] == GFL_StringBufGetTerminator()) {
+    if (pokemon->otName[0] == GFL_StringBufGetTerminator()) {
         PokemonParty_SetParam(pkm, PKM_PARAM_OT_NAME_RAW, (u32)GetPlayerName(GetGameDataPlayerInfo(gameData)));
     } else {
-        PokemonParty_SetParam(pkm, PKM_PARAM_OT_NAME_RAW, (u32)poke->otName);
+        PokemonParty_SetParam(pkm, PKM_PARAM_OT_NAME_RAW, (u32)pokemon->otName);
     }
-    if (poke->otGender <= 2) {
-        PokemonParty_SetParam(pkm, PKM_PARAM_OT_GENDER, poke->otGender);
+    if (pokemon->otGender <= 2) {
+        PokemonParty_SetParam(pkm, PKM_PARAM_OT_GENDER, pokemon->otGender);
     } else {
         PokemonParty_SetParam(pkm, PKM_PARAM_OT_GENDER, getTrainerGender(GetGameDataPlayerInfo(gameData)));
     }
-    if (poke->isEgg) {
+    if (pokemon->isEgg) {
         PokemonParty_SetParam(pkm, PKM_PARAM_IS_EGG, TRUE);
         name = GFL_MessageDataLoadStringBufferNew(g_PMLSpeciesNamesResident, SPECIES_EGG);
         PokemonParty_SetParam(pkm, PKM_PARAM_NICKNAME, (u32)name);
         GFL_StringBufFree(name);
         PokemonParty_SetParam(pkm, PKM_PARAM_HAPPINESS, 10);
     }
-    year = (poke->date >> 16) & 0xffff;
-    month = (poke->date >> 8) & 0xff;
-    day = poke->date & 0xff;
-    if (poke->isEgg) {
-        location = poke->eggLocation;
+    year = (pokemon->date >> 16) & 0xffff;
+    month = (pokemon->date >> 8) & 0xff;
+    day = pokemon->date & 0xff;
+    if (pokemon->isEgg) {
+        location = pokemon->eggLocation;
     } else {
-        location = poke->metLocation;
+        location = pokemon->metLocation;
     }
     setFatefulEncounterPkmData(PokemonParty_GetBoxPkm(pkm), location, year - 2000, month, day);
     PokemonParty_RecalcStats(pkm);

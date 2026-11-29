@@ -276,7 +276,7 @@ static void HallOfFamePCObj_DeleteActors(HallOfFamePCWork *work) {
 void HallOfFamePCObj_LoadPokemon(HallOfFamePCWork *work) {
     ArcTool *arc;
     HallOfFamePCTeam *team;
-    HallOfFamePokemon *poke;
+    HallOfFamePokemon *pokemon;
     HallOfFamePCObjSetup setup;
     CellActor **actor;
     BOOL rare;
@@ -292,8 +292,8 @@ void HallOfFamePCObj_LoadPokemon(HallOfFamePCWork *work) {
 
     for (i = 0; i < team->count; i++) {
         setup = sHallOfFamePCObjPokemonSetups[i];
-        poke = &team->pokemon[i];
-        rare = PML_UtilPIDIsRare(poke->trainerId, poke->personality);
+        pokemon = &team->pokemon[i];
+        rare = PML_UtilPIDIsRare(pokemon->trainerId, pokemon->personality);
 
         if (work->objSwap == 1) {
             setup.chars += HALL_OF_FAME_TEAM_SIZE;
@@ -307,13 +307,13 @@ void HallOfFamePCObj_LoadPokemon(HallOfFamePCWork *work) {
         }
 
         work->chars[setup.chars] =
-            PokemonGraphic_LoadCellActorChars(arc, poke->species, poke->form, poke->sex, rare, 0, FALSE,
-                                              poke->personality, CELL_ACTOR_VRAM_MAIN, HEAPID_HALL_OF_FAME_PC);
+            PokemonGraphic_LoadCellActorChars(arc, pokemon->species, pokemon->form, pokemon->sex, rare, 0, FALSE,
+                                              pokemon->personality, CELL_ACTOR_VRAM_MAIN, HEAPID_HALL_OF_FAME_PC);
         work->palettes[setup.palette] =
-            PokemonGraphic_LoadCellActorPalette(arc, poke->species, poke->form, poke->sex, rare, 0, FALSE,
+            PokemonGraphic_LoadCellActorPalette(arc, pokemon->species, pokemon->form, pokemon->sex, rare, 0, FALSE,
                                                 CELL_ACTOR_VRAM_MAIN, id * 0x20, HEAPID_HALL_OF_FAME_PC);
         work->cellAnims[setup.cellAnims] = PokemonGraphic_LoadCellActorCellAnims(
-            poke->species, poke->form, poke->sex, rare, 0, FALSE, HALL_OF_FAME_PC_OBJ_MAPPING_128K,
+            pokemon->species, pokemon->form, pokemon->sex, rare, 0, FALSE, HALL_OF_FAME_PC_OBJ_MAPPING_128K,
             CELL_ACTOR_VRAM_MAIN, HEAPID_HALL_OF_FAME_PC);
         *actor = HallOfFamePCObj_AddActor(work, &setup);
 

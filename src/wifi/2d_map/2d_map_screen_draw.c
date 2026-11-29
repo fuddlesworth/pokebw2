@@ -110,13 +110,13 @@ static void Wifi2DMap_ScreenDrawSystemBGInit(void *unused, u32 bg, const WIFI_2D
 static void Wifi2DMap_ScreenDrawSystemBGScroll(WIFI_2D_MAP_SCRDRAW *sys, s16 x, s16 y) {
     s16 scrnX;
     s16 scrnY;
-    s16 ofsX;
-    s16 ofsY;
+    s16 offsetX;
+    s16 offsetY;
 
     scrnX = x / 8;
     scrnY = y / 8;
-    ofsX = x % 8;
-    ofsY = y % 8;
+    offsetX = x % 8;
+    offsetY = y % 8;
 
     if (scrnX != sys->scrnX || scrnY != sys->scrnY) {
         sys->scrnX = scrnX;
@@ -125,8 +125,8 @@ static void Wifi2DMap_ScreenDrawSystemBGScroll(WIFI_2D_MAP_SCRDRAW *sys, s16 x, 
         GFL_BGSystemQueueScriptLoad(sys->bg);
     }
 
-    GFL_BGSystemMoveBGRequest(sys->bg, BG_MOVE_SET_X, ofsX);
-    GFL_BGSystemMoveBGRequest(sys->bg, BG_MOVE_SET_Y, ofsY);
+    GFL_BGSystemMoveBGRequest(sys->bg, BG_MOVE_SET_X, offsetX);
+    GFL_BGSystemMoveBGRequest(sys->bg, BG_MOVE_SET_Y, offsetY);
 }
 
 // Writes the map with its top left corner at character (x, y) of the BG, which is negative when the map is scrolled
@@ -184,8 +184,8 @@ static void Wifi2DMap_ScreenDrawSystemScrnAreaWrite(void *unused, u8 bg, u8 x, u
     s8 blockY;
     s8 readX;
     s8 writeX;
-    s32 ofsX;
-    s32 ofsY;
+    s32 offsetX;
+    s32 offsetY;
     const void *blockBuff;
     WIFI_2D_MAP_SCRDRAWSIZE size;
 
@@ -197,12 +197,12 @@ static void Wifi2DMap_ScreenDrawSystemScrnAreaWrite(void *unused, u8 bg, u8 x, u
 
     restHeight = height;
     while (restHeight > 0) {
-        ofsY = srcY % WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE;
-        if (ofsY + restHeight <= WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE) {
+        offsetY = srcY % WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE;
+        if (offsetY + restHeight <= WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE) {
             writeHeight = restHeight;
             restHeight = 0;
         } else {
-            writeHeight = WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE - ofsY;
+            writeHeight = WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE - offsetY;
             restHeight -= writeHeight;
         }
         blockY = srcY / WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE;
@@ -211,18 +211,18 @@ static void Wifi2DMap_ScreenDrawSystemScrnAreaWrite(void *unused, u8 bg, u8 x, u
         readX = srcX;
         writeX = x;
         while (restWidth > 0) {
-            ofsX = readX % WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE;
-            if (ofsX + restWidth <= WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE) {
+            offsetX = readX % WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE;
+            if (offsetX + restWidth <= WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE) {
                 writeWidth = restWidth;
                 restWidth = 0;
             } else {
-                writeWidth = WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE - ofsX;
+                writeWidth = WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE - offsetX;
                 restWidth -= writeWidth;
             }
             blockX = readX / WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE;
 
             blockBuff = Wifi2DMap_ScreenDrawSystemBlockBuffGet(buff, blockX, blockY, type, srcWidth, srcHeight, &size);
-            GFL_BGSystemLoadScriptArea(bg, writeX, y, writeWidth, writeHeight, blockBuff, ofsX, ofsY, size.width,
+            GFL_BGSystemLoadScriptArea(bg, writeX, y, writeWidth, writeHeight, blockBuff, offsetX, offsetY, size.width,
                                        size.height);
 
             readX += writeWidth;

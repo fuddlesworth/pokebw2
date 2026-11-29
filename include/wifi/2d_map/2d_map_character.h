@@ -74,7 +74,7 @@ void Wifi_2DC_WorkAnimFrameSet(WIFI_2DCWK *work, u16 frame);
 u16 Wifi_2DC_WorkAnimFrameGet(const WIFI_2DCWK *work);
 // x and y are the character's: the shadow goes under its feet
 void Wifi_2DC_WorkShadowMatrixSet(WIFI_2DCWK *work, s16 x, s16 y);
-void Wifi_2DC_WorkPatAnimStart(WIFI_2DCWK *work, u32 anmType, u32 way);
+void Wifi_2DC_WorkPatAnimStart(WIFI_2DCWK *work, u32 animType, u32 way);
 void Wifi_2DC_WorkPatAnimMain(WIFI_2DCWK *work);
 
 #endif // POKEBW2_WIFI_2D_MAP_2D_MAP_CHARACTER_H

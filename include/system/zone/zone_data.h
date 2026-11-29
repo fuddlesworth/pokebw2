@@ -28,7 +28,7 @@ struct ZoneSpawnInfo {
     u32 changeType;
     s16 zoneId;
     s16 warpId;
-    s16 warpDir;
+    s16 warpDirection;
     u16 positionWeightBits;
     BOOL isRail;
     FieldPosition pos;
@@ -107,7 +107,7 @@ enum {
 // Field names from swan's ZoneFurniture. The struct is halfword-aligned (the festival missions copy it as a loop
 // of 10 halfwords), so a grid entity's s32 x, y and z are read through a cast of its position.
 struct ZoneBGEntity {
-    u16 scrId;
+    u16 scriptId;
     u16 condition;
     u16 direction;
     u16 isRail;
@@ -134,7 +134,7 @@ struct ZoneTriggerGridPosition {
 
 // Field names from swan.
 struct ZoneTrigger {
-    u16 scrId;
+    u16 scriptId;
     u16 workValue;
     u16 workId;
     u16 type;
@@ -284,8 +284,8 @@ u32 ZoneWarp_GetDirection(const ZoneWarp *warp);
 void GetGridWarpOutPosition(ZoneWarp *warp, u32 direction, VecFx32 *position);
 void GetRailWarpOutPosition(const ZoneWarp *warp, u32 direction, RailPosition *position);
 u16 CalculationWarpTransferAddend(u32 positionWeightBits, u32 warpDirection, BOOL isRail, u32 railParam, u16 span);
-void CreateZoneChangeData(ZoneSpawnInfo *spawn, u32 zoneId, s16 warpDir, s32 x, s32 y, s32 z);
-void CreateZoneChangeDataRail(ZoneSpawnInfo *spawn, u16 zoneId, s16 warpDir, u16 componentId, u16 positionFront,
+void CreateZoneChangeData(ZoneSpawnInfo *spawn, u32 zoneId, s16 warpDirection, s32 x, s32 y, s32 z);
+void CreateZoneChangeDataRail(ZoneSpawnInfo *spawn, u16 zoneId, s16 warpDirection, u16 componentId, u16 positionFront,
                               s16 positionSide);
 void SetupZoneSpawnInfoWarp(ZoneSpawnInfo *spawn, u16 zoneId, u16 warpId, u32 positionWeightBits);
 void SetupWarpParamByWarp(ZoneWarp *warp, ZoneSpawnInfo *spawn, u32 direction);
@@ -351,9 +351,9 @@ u16 GetZoneEntitiesID(u16 zoneId);
 u16 GetZoneEncounterID(u16 zoneId);
 u32 GetZoneBattleBGID(u16 zoneId);
 void InitZoneSpawnInfo(ZoneSpawnInfo *spawn);
-void SetupZoneWarpArrivalGrid(ZoneSpawnInfo *spawn, u16 zoneId, s16 warpId, s16 warpDir, u16 positionWeightBits, s32 x,
-                              s32 y, s32 z);
-void SetupZoneWarpArrivalRail(ZoneSpawnInfo *spawn, u16 zoneId, s16 warpId, s16 warpDir, u16 positionWeightBits,
+void SetupZoneWarpArrivalGrid(ZoneSpawnInfo *spawn, u16 zoneId, s16 warpId, s16 warpDirection, u16 positionWeightBits,
+                              s32 x, s32 y, s32 z);
+void SetupZoneWarpArrivalRail(ZoneSpawnInfo *spawn, u16 zoneId, s16 warpId, s16 warpDirection, u16 positionWeightBits,
                               u16 componentId, u16 positionFront, s16 positionSide);
 u16 ZoneData_GetScriptDataID(u16 zoneId);
 u16 ZoneData_GetTextDataID(u16 zoneId);

@@ -26,7 +26,7 @@ struct LocalTvtSys {
     LocalTvtCallMode *callMode;
     LocalTvtParam *param;
     LocalTvtGraphic *graphic;
-    LocalTvtChara *chara;
+    LocalTvtChara *character;
     LocalTvtMessage *message;
     LocalTvtBG *bg;
     void (*initMode)(LocalTvtSys *sys);
@@ -82,7 +82,7 @@ static BOOL LocalXtransceiver_ProcInit(GameProc *proc, u32 *state, void *param, 
     characterSetup.rival = getHollow_RivalData(GameData_GetSaveControl(xtransceiverParam->gameData));
     characterSetup.message = sys->message;
     characterSetup.timeOfDay = LocalXtransceiverUtil_GetTime(xtransceiverParam->gameData);
-    sys->chara = LocalXtransceiverCharacter_Create(&characterSetup, sys->heapId);
+    sys->character = LocalXtransceiverCharacter_Create(&characterSetup, sys->heapId);
     sys->bg = LocalXtransceiverBG_Create(xtransceiverParam->gameData, sys->heapId, sys->param->swapPalette);
     sys->initMode(sys);
     GFL_NetSetIconScreen(FALSE, sys->heapId);
@@ -94,7 +94,7 @@ static BOOL LocalXtransceiver_ProcExit(GameProc *proc, u32 *state, void *param, 
 
     sys->exitMode(sys);
     LocalXtransceiverBG_Free(sys->bg);
-    LocalXtransceiverCharacter_Free(sys->chara);
+    LocalXtransceiverCharacter_Free(sys->character);
     LocalXtransceiverMessage_Free(sys->message);
     LocalXtransceiverGraphic_Free(sys->graphic);
     if (param == NULL) {
@@ -112,7 +112,7 @@ static BOOL LocalXtransceiver_ProcMain(GameProc *proc, u32 *state, void *param, 
     BOOL finished = sys->mainMode(sys);
 
     LocalXtransceiverMessage_Update(sys->message);
-    LocalXtransceiverCharacter_Update(sys->chara);
+    LocalXtransceiverCharacter_Update(sys->character);
     LocalXtransceiverGraphic_Update(sys->graphic);
     return finished == TRUE ? TRUE : FALSE;
 }
@@ -139,7 +139,7 @@ static void LocalXtransceiverSystem_SetMode(LocalTvtSys *sys, u32 mode) {
 
 static void LocalXtransceiverSystem_InitScriptMode(LocalTvtSys *sys) {
     sys->scriptMode = LocalXtransceiverScriptMode_Create(sys->heapId, sys->param->gsys, sys->param->gameData,
-                                                         sys->param->scriptId, sys->chara);
+                                                         sys->param->scriptId, sys->character);
 }
 
 static BOOL LocalXtransceiverSystem_MainScriptMode(LocalTvtSys *sys) {
@@ -155,7 +155,7 @@ static void LocalXtransceiverSystem_InitCallMode(LocalTvtSys *sys) {
 
     MI_CpuFill8(&setup, 0, sizeof(setup));
     setup.gameData = sys->param->gameData;
-    setup.chara = sys->chara;
+    setup.character = sys->character;
     setup.message = sys->message;
     setup.unit = LocalXtransceiverGraphic_GetCellActorUnit(sys->graphic);
     setup.mode = LOCAL_XTRANSCEIVER_CALL_MODE_SELECT;
@@ -168,7 +168,7 @@ static void LocalXtransceiverSystem_InitCallSecretMode(LocalTvtSys *sys) {
 
     MI_CpuFill8(&setup, 0, sizeof(setup));
     setup.gameData = sys->param->gameData;
-    setup.chara = sys->chara;
+    setup.character = sys->character;
     setup.message = sys->message;
     setup.unit = LocalXtransceiverGraphic_GetCellActorUnit(sys->graphic);
     setup.mode = LOCAL_XTRANSCEIVER_CALL_MODE_SECRET;

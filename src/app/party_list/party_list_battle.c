@@ -397,7 +397,7 @@ static void PokemonListBattle_CreateTimer(PokeListWork *work) {
 
     work->timerWindows[0] = BmpWindow_CreateDynamic(4, 7, 21, 11, 3, 14, TRUE);
     work->timerWindows[1] = BmpWindow_CreateDynamic(4, 20, 21, 5, 3, 14, TRUE);
-    label = GFL_MessageDataLoadStringBufferNew(work->msgData, PartyList_Text_TimeLimit);
+    label = GFL_MessageDataLoadStringBufferNew(work->messageData, PartyList_Text_TimeLimit);
     PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(work->timerWindows[0]), 0, 4, label, work->font,
                           0x3c40);
     GFL_StringBufFree(label);
@@ -422,10 +422,10 @@ static void PokemonListBattle_UpdateTimer(PokeListWork *work) {
         s32 width;
 
         if (minutes == 0) {
-            format = GFL_MessageDataLoadStringBufferNew(work->msgData, PartyList_Text_Empty_55);
+            format = GFL_MessageDataLoadStringBufferNew(work->messageData, PartyList_Text_Empty_55);
             WordSetNumber(wordSet, 1, seconds, 2, 1, TRUE);
         } else {
-            format = GFL_MessageDataLoadStringBufferNew(work->msgData, PartyList_Text_Empty_54);
+            format = GFL_MessageDataLoadStringBufferNew(work->messageData, PartyList_Text_Empty_54);
             WordSetNumber(wordSet, 0, minutes, 2, 1, TRUE);
             WordSetNumber(wordSet, 1, seconds, 2, 2, TRUE);
         }

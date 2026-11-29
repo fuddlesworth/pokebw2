@@ -1165,7 +1165,7 @@ BOOL BattleMain_CommExchangeTrainers(BtlMainModule *mainModule, s32 *state) {
     BtlSetup *setup = mainModule->setup;
     u32 i;
     PlayerInfo *info;
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *stringBuf;
     const u16 *str;
     s32 j;
@@ -1199,10 +1199,10 @@ BOOL BattleMain_CommExchangeTrainers(BtlMainModule *mainModule, s32 *state) {
                     TrainerData_SetFromPlayer(&mainModule->trainers[i], mainModule->heapId, info);
                     if (i != mainModule->playerClientId && setup->hideOpponentNames) {
                         j = 0;
-                        msgData = GFL_MessageSystemLoadData(0, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT,
-                                                            mainModule->heapId);
-                        stringBuf = GFL_MessageDataLoadStringBufferNew(msgData, TEXT_HIDDEN_TRAINER_NAME);
-                        GFL_MessageDataFree(msgData);
+                        messageData = GFL_MessageSystemLoadData(0, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT,
+                                                                mainModule->heapId);
+                        stringBuf = GFL_MessageDataLoadStringBufferNew(messageData, TEXT_HIDDEN_TRAINER_NAME);
+                        GFL_MessageDataFree(messageData);
                         str = GFL_StringBufGetStringPtr(stringBuf);
                         for (; j < 15 && j < GFL_StringBufGetCharCount(stringBuf); j++) {
                             name[j] = str[j];
@@ -1211,10 +1211,10 @@ BOOL BattleMain_CommExchangeTrainers(BtlMainModule *mainModule, s32 *state) {
                         GFL_StringBufFree(stringBuf);
                         copyTrainerName(mainModule->trainers[i].playerInfo, name);
                         GFL_StringBufFree(mainModule->trainers[i].name);
-                        msgData = GFL_MessageSystemLoadData(0, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT,
-                                                            mainModule->heapId);
-                        stringBuf = GFL_MessageDataLoadStringBufferNew(msgData, TEXT_HIDDEN_TRAINER_NAME);
-                        GFL_MessageDataFree(msgData);
+                        messageData = GFL_MessageSystemLoadData(0, ARCID_SYSTEM_MESSAGE, TEXT_BANK_NAME_INPUT,
+                                                                mainModule->heapId);
+                        stringBuf = GFL_MessageDataLoadStringBufferNew(messageData, TEXT_HIDDEN_TRAINER_NAME);
+                        GFL_MessageDataFree(messageData);
                         mainModule->trainers[i].name = stringBuf;
                     }
                     SetSetupPlayerInfo(mainModule, i, mainModule->trainers[i].playerInfo);

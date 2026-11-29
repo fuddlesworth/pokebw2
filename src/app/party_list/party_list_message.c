@@ -24,7 +24,7 @@ struct PokeListMessage {
     // POKELIST_MESSAGE_WINDOW_*, or PARTY_LIST_MESSAGE_WINDOW_NONE
     u32 windowType;
     BmpWin *window;
-    TCBExManager *tcbMgr;
+    TCBExManager *tcbManager;
     PrintStream *stream;
     StrBuf *str;
     KeyCursor *keyCursor;
@@ -45,7 +45,7 @@ PokeListMessage *PokemonListMessage_Create(PokeListWork *work) {
     PokeListMessage *msg = GFL_HeapAllocate(work->heapId, sizeof(PokeListMessage), FALSE, "plist_message.c", 100);
 
     LoadSystemMessageBox(0, 1, 12, 0, work->heapId);
-    msg->tcbMgr = GFL_TCBExManagerCreate(work->heapId, work->heapId, 1, 0);
+    msg->tcbManager = GFL_TCBExManagerCreate(work->heapId, work->heapId, 1, 0);
     msg->stream = NULL;
     msg->windowType = PARTY_LIST_MESSAGE_WINDOW_NONE;
     msg->dirty = FALSE;
@@ -72,12 +72,12 @@ void PokemonListMessage_Free(PokeListWork *work, PokeListMessage *msg) {
     PrintQueue_Clear(msg->printQueue);
     PrintQueue_Free(msg->printQueue);
     KeyCursor_Free(msg->keyCursor);
-    GFL_TCBExManagerFree(msg->tcbMgr);
+    GFL_TCBExManagerFree(msg->tcbManager);
     GFL_HeapFree(msg);
 }
 
 void PokemonListMessage_Update(PokeListWork *work, PokeListMessage *msg) {
-    GFL_TCBExManagerUpdate(msg->tcbMgr);
+    GFL_TCBExManagerUpdate(msg->tcbManager);
     if (msg->stream != NULL) {
         KeyCursor_Update(msg->keyCursor, msg->stream, msg->window);
         if (AppPrintSystemCommon_Update(&msg->printWait, msg->stream) == TRUE) {
@@ -100,7 +100,7 @@ void PokemonListMessage_Update(PokeListWork *work, PokeListMessage *msg) {
         BmpWindow_Transfer(msg->window);
         if (msg->wantWaitIcon == TRUE) {
             msg->wantWaitIcon = FALSE;
-            msg->waitIcon = WaitIcon_CreateTCBEx(msg->tcbMgr, msg->window, 15, 16, work->heapId);
+            msg->waitIcon = WaitIcon_CreateTCBEx(msg->tcbManager, msg->window, 15, 16, work->heapId);
         }
     }
     PrintQueue_Main(msg->printQueue);
@@ -147,8 +147,8 @@ BOOL PokemonListMessage_IsOpen(PokeListWork *work, PokeListMessage *msg) {
 }
 
 // Prints a message at once, expanded with the word set if there is one
-void PokemonListMessage_Print(PokeListWork *work, PokeListMessage *msg, u32 msgId) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
+void PokemonListMessage_Print(PokeListWork *work, PokeListMessage *msg, u32 messageId) {
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     if (msg->wordSet != NULL) {
         StrBuf *expanded = GFL_StringBufCreate(256, work->heapId);
@@ -165,8 +165,8 @@ void PokemonListMessage_Print(PokeListWork *work, PokeListMessage *msg, u32 msgI
 }
 
 // Prints a message a character at a time, and waits for A, B or a touch at its end if waitInput is set
-void PokemonListMessage_PrintStream(PokeListWork *work, PokeListMessage *msg, u32 msgId, BOOL waitInput) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData, msgId);
+void PokemonListMessage_PrintStream(PokeListWork *work, PokeListMessage *msg, u32 messageId, BOOL waitInput) {
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
 
     if (msg->wordSet != NULL) {
         StrBuf *expanded = GFL_StringBufCreate(256, work->heapId);
@@ -184,8 +184,9 @@ void PokemonListMessage_PrintStream(PokeListWork *work, PokeListMessage *msg, u3
     msg->waitInput = waitInput;
     msg->str = str;
     AppPrintSystemCommon_Init(&msg->printWait, APP_PRINT_SYSTEM_COMMON_KEYS | APP_PRINT_SYSTEM_COMMON_TOUCH);
-    msg->stream = PrintStream_CreateWithCallback(msg->window, 0, 0, msg->str, work->font, TextSpeed_GetCurrentWait(),
-                                                 msg->tcbMgr, 0, work->heapId, 15, PokemonListMessage_StreamCallback);
+    msg->stream =
+        PrintStream_CreateWithCallback(msg->window, 0, 0, msg->str, work->font, TextSpeed_GetCurrentWait(),
+                                       msg->tcbManager, 0, work->heapId, 15, PokemonListMessage_StreamCallback);
 }
 
 BOOL PokemonListMessage_IsDone(PokeListWork *work, PokeListMessage *msg) {

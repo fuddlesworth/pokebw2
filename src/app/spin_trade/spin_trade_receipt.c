@@ -123,7 +123,7 @@ struct SpinTradeReceiptWork {
     ArcTool *trainerArc;
     Font *font;
     WordSet *wordSet;
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *names[SPIN_TRADE_MEMBER_MAX];
     u8 padding58[4];
     StrBuf *messageBuf;
@@ -135,7 +135,7 @@ struct SpinTradeReceiptWork {
     CellActor *actors[SPIN_TRADE_MEMBER_MAX];
     u8 paddingB0[0x20];
     BmpWin *nameWindow;
-    BmpWin *msgWindow;
+    BmpWin *messageWindow;
     BmpWin *subWindow;
     BmpWin *titleWindow;
     u8 paddingE0[8];
@@ -298,7 +298,7 @@ BOOL SpinTradeReceipt_Init(GameProc *proc, u32 *state, void *param, void *data) 
         work->g2c = g2p->g2c;
         GFL_BGSystemCreate(HEAPID_SPIN_TRADE);
         work->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_SPIN_TRADE);
-        work->msgData =
+        work->messageData =
             GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_SPIN_TRADE_RECEIPT, HEAPID_SPIN_TRADE);
         work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_SPIN_TRADE);
         SpinTradeReceipt_SetVRAMBanks();
@@ -411,7 +411,7 @@ BOOL SpinTradeReceipt_Exit(GameProc *proc, u32 *state, void *param, void *data) 
     SpinTradeReceipt_ExitActorSystem(work);
     SpinTradeReceipt_FreeWindows(work);
     SpinTradeReceipt_ExitBG();
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_WordSetSystemFree(work->wordSet);
     GFL_FontFree(work->font);
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
@@ -596,7 +596,7 @@ static void SpinTradeReceipt_InitWork(SpinTradeReceiptWork *work, ArcTool *arc) 
     work->messageBuf = GFL_StringBufCreate(180, HEAPID_SPIN_TRADE);
     work->titleBuf = GFL_StringBufCreate(40, HEAPID_SPIN_TRADE);
     work->seq = SPIN_TRADE_RECEIPT_SEQUENCE_INIT;
-    GFL_MessageDataLoadStringBuffer(work->msgData, SpinTradeReceipt_Text_SeekingSpinTrade, work->titleBuf);
+    GFL_MessageDataLoadStringBuffer(work->messageData, SpinTradeReceipt_Text_SeekingSpinTrade, work->titleBuf);
     SpinTradeReceipt_LoadTrainerPalette(work, arc);
     work->paletteAnim.active = FALSE;
     work->paletteAnim.counter = 0;
@@ -731,8 +731,8 @@ static void SpinTradeReceipt_CreateWindows(SpinTradeReceiptWork *work) {
     BmpWindow_InitAllocator(HEAPID_SPIN_TRADE);
     work->subWindow = BmpWindow_CreateDynamic(5, 26, 20, 6, 2, 13, TRUE);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->subWindow), 0);
-    work->msgWindow = BmpWindow_CreateDynamic(0, 2, 19, 27, 4, 13, TRUE);
-    GFL_BitmapFill(BmpWindow_GetBitmap(work->msgWindow), 15);
+    work->messageWindow = BmpWindow_CreateDynamic(0, 2, 19, 27, 4, 13, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 15);
     work->titleWindow = BmpWindow_CreateDynamic(0, 3, 1, 26, 2, 15, TRUE);
     SpinTradeReceipt_DrawTitle(work->titleWindow, work->titleBuf, work->font);
     work->nameWindow = BmpWindow_CreateDynamic(0, 2, 6, 16, 11, 15, TRUE);
@@ -758,7 +758,7 @@ static void SpinTradeReceipt_FreeWindows(SpinTradeReceiptWork *work) {
     BmpWindow_Free(work->nameWindow);
     BmpWindow_Free(work->titleWindow);
     BmpWindow_Free(work->subWindow);
-    BmpWindow_Free(work->msgWindow);
+    BmpWindow_Free(work->messageWindow);
     BmpWindow_FreeAllocator();
 }
 
@@ -1283,7 +1283,7 @@ static BOOL SpinTradeReceipt_DrawNames(BmpWin *window, int unused, u16 color, Sp
 
             textCopy(work->members[i].member->info.name, work->names[i]);
             WordSetNumber(work->wordSet, 0, id, 5, 2, TRUE);
-            format = GFL_MessageDataLoadStringBufferNew(work->msgData, SpinTradeReceipt_Text_Id);
+            format = GFL_MessageDataLoadStringBufferNew(work->messageData, SpinTradeReceipt_Text_Id);
             GFL_WordSetFormatStringBuffer(work->wordSet, idBuf, format);
             if (self == i) {
                 nameColor = SPIN_TRADE_RECEIPT_COLOR_SELF;
@@ -1359,17 +1359,17 @@ static BOOL SpinTradeReceipt_UpdateMembers(SpinTradeReceiptWork *work) {
 static void SpinTradeReceipt_PrintMessage(SpinTradeReceiptWork *work, u32 messageId, int unused) {
     StrBuf *format = GFL_StringBufCreate(180, HEAPID_SPIN_TRADE);
 
-    GFL_MessageDataLoadStringBuffer(work->msgData, messageId, format);
+    GFL_MessageDataLoadStringBuffer(work->messageData, messageId, format);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->messageBuf, format);
     GFL_StringBufFree(format);
-    GFL_BitmapFill(BmpWindow_GetBitmap(work->msgWindow), 15);
-    BmpWindow_DrawFrame(work->msgWindow, FALSE, 1, 10);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 15);
+    BmpWindow_DrawFrame(work->messageWindow, FALSE, 1, 10);
     if (work->stream != NULL) {
         PrintStream_Delete(work->stream);
     }
-    work->stream = PrintStream_Create(work->msgWindow, 0, 0, work->messageBuf, work->font, 0, work->tcbManager, 0,
+    work->stream = PrintStream_Create(work->messageWindow, 0, 0, work->messageBuf, work->font, 0, work->tcbManager, 0,
                                       HEAPID_SPIN_TRADE, 15);
-    BmpWindow_TransferNow(work->msgWindow);
+    BmpWindow_TransferNow(work->messageWindow);
 }
 
 static BOOL SpinTradeReceipt_IsMessageDone(SpinTradeReceiptWork *work) {
@@ -1396,7 +1396,7 @@ static BOOL SpinTradeReceipt_IsMessageDone(SpinTradeReceiptWork *work) {
 }
 
 static void SpinTradeReceipt_ClearMessage(SpinTradeReceiptWork *work) {
-    BmpWindow_ClearFrame(work->msgWindow, FALSE);
+    BmpWindow_ClearFrame(work->messageWindow, FALSE);
 }
 
 static void SpinTradeReceipt_UpdateActors(SpinTradeReceiptWork *work) {

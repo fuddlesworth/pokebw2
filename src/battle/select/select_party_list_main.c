@@ -363,7 +363,7 @@ static int BattlePartyListMain_SelectItemTarget(BPlistWork *work) {
     BattlePartyListParam *param = work->param;
 
     if (work->pokemon[BattlePartyListMain_GetPartySlot(work, param->partyIndex)].isEgg) {
-        GFL_MessageDataLoadStringBuffer(work->msgData, BattlePartyList_Text_WontHaveAnyEffect, work->stringBuf);
+        GFL_MessageDataLoadStringBuffer(work->messageData, BattlePartyList_Text_WontHaveAnyEffect, work->stringBuf);
         BattlePartyListBmp_OpenMessage(work);
         work->param->partyIndex = BATTLE_PARTY_LIST_PARTY_CANCEL;
         work->nextSequence = BATTLE_PARTY_LIST_STATE_START_EXIT;
@@ -1116,7 +1116,7 @@ static void BattlePartyListMain_LoadGraphics(BPlistWork *work) {
 }
 
 static void BattlePartyListMain_InitText(BPlistWork *work) {
-    work->msgData =
+    work->messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_PARTY_LIST, work->param->heapId);
     work->smallFont = GFL_FontCreate(ARCID_FONT, 3, 0, FALSE, work->param->heapId);
     work->wordSet = GFL_WordSetSystemCreateDefault(work->param->heapId);
@@ -1125,7 +1125,7 @@ static void BattlePartyListMain_InitText(BPlistWork *work) {
 }
 
 static void BattlePartyListMain_ExitText(BPlistWork *work) {
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_FontFree(work->smallFont);
     GFL_WordSetSystemFree(work->wordSet);
     PrintQueue_Free(work->printQueue);
@@ -1430,26 +1430,26 @@ static BOOL BattlePartyListMain_CanSwitch(BPlistWork *work) {
 
     switch (BattlePartyListMain_GetSwitchError(work)) {
     case BATTLE_PARTY_LIST_SWITCH_PARTNER:
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_CannotDecidePartner);
+        str = GFL_MessageDataLoadStringBufferNew(work->messageData, BattlePartyList_Text_CannotDecidePartner);
         break;
     case BATTLE_PARTY_LIST_SWITCH_FAINTED:
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_HasNoEnergyLeft);
+        str = GFL_MessageDataLoadStringBufferNew(work->messageData, BattlePartyList_Text_HasNoEnergyLeft);
         loadPokemonNicknameToStringBuffer(work->wordSet, 0, row->pkm);
         break;
     case BATTLE_PARTY_LIST_SWITCH_IN_BATTLE:
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_AlreadyBattle);
+        str = GFL_MessageDataLoadStringBufferNew(work->messageData, BattlePartyList_Text_AlreadyBattle);
         loadPokemonNicknameToStringBuffer(work->wordSet, 0, row->pkm);
         break;
     case BATTLE_PARTY_LIST_SWITCH_CHOSEN:
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_HasAlreadyBeenSelected);
+        str = GFL_MessageDataLoadStringBufferNew(work->messageData, BattlePartyList_Text_HasAlreadyBeenSelected);
         loadPokemonNicknameToStringBuffer(work->wordSet, 0, row->pkm);
         break;
     case BATTLE_PARTY_LIST_SWITCH_EGG:
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_EggCantBattle);
+        str = GFL_MessageDataLoadStringBufferNew(work->messageData, BattlePartyList_Text_EggCantBattle);
         break;
     case BATTLE_PARTY_LIST_SWITCH_TRAPPED:
         row = &work->pokemon[work->param->switchOutPosition];
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_CantSwitchedOut);
+        str = GFL_MessageDataLoadStringBufferNew(work->messageData, BattlePartyList_Text_CantSwitchedOut);
         loadPokemonNicknameToStringBuffer(work->wordSet, 0, row->pkm);
         break;
     case BATTLE_PARTY_LIST_SWITCH_OK:
@@ -1641,16 +1641,16 @@ static BOOL BattlePartyListMain_CanPlace(BPlistWork *work) {
     BPlistPokemon *row = &work->pokemon[slot];
 
     if (BattlePartyListMain_IsPartnerSlot(work, slot) == TRUE) {
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_CannotDecidePartner);
+        str = GFL_MessageDataLoadStringBufferNew(work->messageData, BattlePartyList_Text_CannotDecidePartner);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBuf, str);
         GFL_StringBufFree(str);
         return FALSE;
     }
     if (BattlePartyListMain_IsBattlePosition(work, work->param->partyIndex) == FALSE) {
         if (BattlePartyListMain_IsBattlePosition(work, slot) == TRUE) {
-            str = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_AlreadySwitchedOut);
+            str = GFL_MessageDataLoadStringBufferNew(work->messageData, BattlePartyList_Text_AlreadySwitchedOut);
         } else {
-            str = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_CantSwitchedOut_2);
+            str = GFL_MessageDataLoadStringBufferNew(work->messageData, BattlePartyList_Text_CantSwitchedOut_2);
         }
         loadPokemonNicknameToStringBuffer(work->wordSet, 0, row->pkm);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBuf, str);
@@ -1658,14 +1658,14 @@ static BOOL BattlePartyListMain_CanPlace(BPlistWork *work) {
         return FALSE;
     }
     if (BattlePartyListMain_IsChosen(work, work->param->partyIndex) == TRUE) {
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_AlreadyBattle);
+        str = GFL_MessageDataLoadStringBufferNew(work->messageData, BattlePartyList_Text_AlreadyBattle);
         loadPokemonNicknameToStringBuffer(work->wordSet, 0, row->pkm);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBuf, str);
         GFL_StringBufFree(str);
         return FALSE;
     }
     if (row->hp != 0) {
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData, BattlePartyList_Text_AlreadyBattle);
+        str = GFL_MessageDataLoadStringBufferNew(work->messageData, BattlePartyList_Text_AlreadyBattle);
         loadPokemonNicknameToStringBuffer(work->wordSet, 0, row->pkm);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBuf, str);
         GFL_StringBufFree(str);

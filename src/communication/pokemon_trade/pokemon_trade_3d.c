@@ -180,7 +180,7 @@ static const TradeSpriteOffset sSpriteOffsets[4] = {
     { SPECIES_KADABRA, 0, TRADE_SPRITE_SEX_ANY, TRADE_SPRITE_DIRECTION_FRONT, 3.3000002f, -0.1f, 0.0f },
 };
 
-static VecFx32 sCameraPos = { 0, 0x100, 0x3000 };
+static VecFx32 sCameraPosition = { 0, 0x100, 0x3000 };
 
 static VecFx32 sCameraTarget = { 0, 0xaa0, 0 };
 
@@ -813,7 +813,7 @@ static void PokemonTrade3D_DrawRotatingCube(PokemonTradeWork *work) {
     int pos;
 
     G3X_Reset();
-    G3i_LookAt_(&sCameraPos, &sCameraUp, &sCameraTarget, TRUE, NULL);
+    G3i_LookAt_(&sCameraPosition, &sCameraUp, &sCameraTarget, TRUE, NULL);
     G3_LightVector(GX_LIGHTID_0, FX16_CONST(0.577), -FX16_CONST(0.577), -FX16_CONST(0.577));
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
     boxCount = PokemonTrade_GetStoredBoxIndex(work);

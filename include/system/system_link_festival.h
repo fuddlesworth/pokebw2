@@ -28,7 +28,7 @@ typedef union {
         u16 zoneId;
         u32 score;
     } member;
-} FestMissionRecord;
+} LinkFestivalRecord;
 
 #define LINK_FESTIVAL_RECORD_COUNT 99
 
@@ -87,9 +87,9 @@ struct LinkFestival {
     FunfestMissionInfo *info;
     // config's FunfestMissionHeader
     FunfestMissionHeader *missionHeader;
-    FestMissionRecord records[LINK_FESTIVAL_RECORD_COUNT];
+    LinkFestivalRecord records[LINK_FESTIVAL_RECORD_COUNT];
     // The current mission
-    FestMissionRecord current;
+    LinkFestivalRecord current;
     LinkFestivalBest *best;
     // The log that the mission viewer lists, which it moves the entries of log into
     FunfestMissionLog viewLog;
@@ -103,7 +103,7 @@ struct LinkFestival {
 struct FestMissionEntry {
     FestMissionConfig config;
     // The sender, as a member
-    FestMissionRecord record;
+    LinkFestivalRecord record;
 };
 
 FesGimmick *Field_GetFunfestGimmick(Field *field);

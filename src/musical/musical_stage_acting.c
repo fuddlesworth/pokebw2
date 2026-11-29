@@ -126,10 +126,10 @@ struct StaActing {
     // Removed fields, never read
     u32 paddingC0[3];
     TCBExManager *tcbExManager;
-    BmpWin *msgWin;
+    BmpWin *messageWindow;
     Font *font;
     PrintStream *printStream;
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *messageString;
     // Whether a message waits in the print queue
     BOOL printing;
@@ -420,8 +420,8 @@ void StageActing_Term(StaActing *stage) {
     }
     PrintQueue_Clear(stage->printQueue);
     PrintQueue_Free(stage->printQueue);
-    GFL_MessageDataFree(stage->msgData);
-    BmpWindow_Free(stage->msgWin);
+    GFL_MessageDataFree(stage->messageData);
+    BmpWindow_Free(stage->messageWindow);
     GFL_FontFree(stage->font);
     GFL_TCBExManagerFree(stage->tcbExManager);
     StageButton_TermSystem(stage->button);
@@ -821,12 +821,12 @@ static void StageActing_UpdatePalette(StaActing *stage) {
 }
 
 static void StageActing_InitMessage(StaActing *stage) {
-    stage->msgWin = BmpWindow_CreateDynamic(1, 4, 20, 24, 4, 15, 1);
-    BmpWindow_FlushChar(stage->msgWin);
-    BmpWindow_FlushMap(stage->msgWin);
+    stage->messageWindow = BmpWindow_CreateDynamic(1, 4, 20, 24, 4, 15, 1);
+    BmpWindow_FlushChar(stage->messageWindow);
+    BmpWindow_FlushMap(stage->messageWindow);
     GFL_BGSystemLoadScript(1);
     stage->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, stage->heapId);
-    stage->msgData = GFL_MessageDataCreateFromHandle(stage->param->ov210->messageArc, stage->heapId);
+    stage->messageData = GFL_MessageDataCreateFromHandle(stage->param->ov210->messageArc, stage->heapId);
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 15 * 0x20, 0x20, stage->heapId);
     stage->tcbExManager = GFL_TCBExManagerCreate(stage->heapId, stage->heapId, 3, 0x100);
     stage->printStream = NULL;
@@ -844,13 +844,13 @@ static void StageActing_UpdateMessage(StaActing *stage) {
     if (stage->printing == TRUE) {
         PrintQueue_Main(stage->printQueue);
         if (PrintQueue_IsEmpty(stage->printQueue) == TRUE) {
-            BmpWindow_FlushChar(stage->msgWin);
+            BmpWindow_FlushChar(stage->messageWindow);
             stage->printing = FALSE;
         }
     }
 }
 
-void StageActing_PrintMessage(StaActing *stage, u16 msgId, u32 wait) {
+void StageActing_PrintMessage(StaActing *stage, u16 messageId, u32 wait) {
     if (stage->printStream != NULL) {
         PrintStream_Delete(stage->printStream);
         stage->printStream = NULL;
@@ -859,13 +859,13 @@ void StageActing_PrintMessage(StaActing *stage, u16 msgId, u32 wait) {
         GFL_StringBufFree(stage->messageString);
         stage->messageString = NULL;
     }
-    GFL_BitmapFill(BmpWindow_GetBitmap(stage->msgWin), 0);
-    stage->messageString = GFL_MessageDataLoadStringBufferNew(stage->msgData, msgId);
+    GFL_BitmapFill(BmpWindow_GetBitmap(stage->messageWindow), 0);
+    stage->messageString = GFL_MessageDataLoadStringBufferNew(stage->messageData, messageId);
     if (wait != STAGE_ACTING_PRINT_NOW) {
-        stage->printStream = PrintStream_Create(stage->msgWin, 0, 0, stage->messageString, stage->font, wait,
+        stage->printStream = PrintStream_Create(stage->messageWindow, 0, 0, stage->messageString, stage->font, wait,
                                                 stage->tcbExManager, 2, stage->heapId, 0);
     } else {
-        PrintQueue_Print(stage->printQueue, BmpWindow_GetBitmap(stage->msgWin), 0, 0, stage->messageString,
+        PrintQueue_Print(stage->printQueue, BmpWindow_GetBitmap(stage->messageWindow), 0, 0, stage->messageString,
                          stage->font);
         stage->printing = TRUE;
         GFL_StringBufFree(stage->messageString);
@@ -882,8 +882,8 @@ void StageActing_ClearMessage(StaActing *stage) {
         GFL_StringBufFree(stage->messageString);
         stage->messageString = NULL;
     }
-    GFL_BitmapFill(BmpWindow_GetBitmap(stage->msgWin), 0);
-    BmpWindow_FlushChar(stage->msgWin);
+    GFL_BitmapFill(BmpWindow_GetBitmap(stage->messageWindow), 0);
+    BmpWindow_FlushChar(stage->messageWindow);
 }
 
 // The audience cheers the Pokémon in the limelight or in focus, or looks at the only light, or cheers the leaders
@@ -1170,15 +1170,15 @@ void StageActing_SetNpcItemTiming(StaActing *stage, u32 timing, u8 pos) {
     if (stage->param->comm == NULL || GFL_NetIsParent() == TRUE) {
         for (i = 0; i < 4; i++) {
             BOOL hand[2] = { FALSE, FALSE };
-            MusicalPoke *poke = stage->param->pokes[i];
+            MusicalPoke *pokemon = stage->param->pokes[i];
 
-            if (poke->owner == MUSICAL_POKEMON_OWNER_STAGE && StageActing_IsPokemonUsingItem(stage, i) != TRUE &&
+            if (pokemon->owner == MUSICAL_POKEMON_OWNER_STAGE && StageActing_IsPokemonUsingItem(stage, i) != TRUE &&
                 stage->npcUseWait[i] == 0) {
-                if (poke->equips[MUSICAL_POKEMON_DRAW_EQUIP_HAND_R].itemId != MUSICAL_ITEM_NONE &&
+                if (pokemon->equips[MUSICAL_POKEMON_DRAW_EQUIP_HAND_R].itemId != MUSICAL_ITEM_NONE &&
                     stage->handPropUsed[i][0] == FALSE) {
                     hand[0] = TRUE;
                 }
-                if (poke->equips[MUSICAL_POKEMON_DRAW_EQUIP_HAND_L].itemId != MUSICAL_ITEM_NONE &&
+                if (pokemon->equips[MUSICAL_POKEMON_DRAW_EQUIP_HAND_L].itemId != MUSICAL_ITEM_NONE &&
                     stage->handPropUsed[i][1] == FALSE) {
                     hand[1] = TRUE;
                 }
@@ -1194,25 +1194,25 @@ void StageActing_SetNpcItemTiming(StaActing *stage, u32 timing, u8 pos) {
                     }
                     switch (timing) {
                     case STAGE_ACTING_NPC_TIMING_ON_APPEAL:
-                        if (poke->handPropUse == STAGE_ACTING_USE_ON_APPEAL && i == pos) {
+                        if (pokemon->handPropUse == STAGE_ACTING_USE_ON_APPEAL && i == pos) {
                             stage->npcUseWait[i] = 30 + GFL_RandomMTRange(30);
                             stage->npcUseEquip[i] = equip;
                         }
                         break;
                     case STAGE_ACTING_NPC_TIMING_ON_ITEM_USE:
-                        if (poke->handPropUse == STAGE_ACTING_USE_OFTEN && GFL_RandomMTRange(100) < 50) {
+                        if (pokemon->handPropUse == STAGE_ACTING_USE_OFTEN && GFL_RandomMTRange(100) < 50) {
                             stage->npcUseWait[i] = 60 + GFL_RandomMTRange(60);
                             stage->npcUseEquip[i] = equip;
                         }
-                        if (poke->handPropUse == STAGE_ACTING_USE_SOMETIMES && GFL_RandomMTRange(100) < 25) {
+                        if (pokemon->handPropUse == STAGE_ACTING_USE_SOMETIMES && GFL_RandomMTRange(100) < 25) {
                             stage->npcUseWait[i] = 60 + GFL_RandomMTRange(60);
                             stage->npcUseEquip[i] = equip;
                         }
                         break;
                     case STAGE_ACTING_NPC_TIMING_PROGRAMMED_DELAY:
-                        if (poke->handPropUse != 0 && poke->handPropUse < STAGE_ACTING_USE_ON_APPEAL) {
+                        if (pokemon->handPropUse != 0 && pokemon->handPropUse < STAGE_ACTING_USE_ON_APPEAL) {
                             s8 jitter = GFL_RandomMTRange(121) - 60;
-                            int wait = poke->handPropUse + jitter;
+                            int wait = pokemon->handPropUse + jitter;
 
                             if (wait < 0) {
                                 stage->npcUseWait[i] = 0;
@@ -1323,7 +1323,7 @@ void StageActing_SetScrollTarget(StaActing *stage, u16 target) {
     stage->scrollTarget = target;
 }
 
-MusItemData *StageActing_GetItemData(StaActing *stage) {
+MusicalItemTable *StageActing_GetItemData(StaActing *stage) {
     return MusicalItemDraw_GetItemData(stage->itemDraw);
 }
 

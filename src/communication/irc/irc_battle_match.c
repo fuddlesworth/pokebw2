@@ -119,7 +119,7 @@ typedef void (*IrcBattleMatchState)(IrcBattleMatch *work);
 
 // A message of the bank, which is passed by address
 typedef struct {
-    u32 msgId;
+    u32 messageId;
 } IrcBattleMatchMessage;
 
 struct IrcBattleMatch {
@@ -138,7 +138,7 @@ struct IrcBattleMatch {
     BmpWin *messageWindow;
     BmpWin *countWindow;
     u32 padding284;
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     Font *font;
     StrBuf *stringBuffer;
@@ -244,8 +244,8 @@ static void IrcBattleMatch_VBlank(TCB *tcb, void *data);
 static void IrcBattleMatch_CreateYesNoMenu(IrcBattleMatch *work);
 static void IrcBattleMatch_CreateBackMenu(IrcBattleMatch *work, BOOL withConfirm);
 static void IrcBattleMatch_ShowMessage(IrcBattleMatchMessage *msg, IrcBattleMatch *work);
-static void IrcBattleMatch_ShowFriendCount(u32 msgId, IrcBattleMatch *work);
-static void IrcBattleMatch_ShowMemberCount(u32 msgId, IrcBattleMatch *work);
+static void IrcBattleMatch_ShowFriendCount(u32 messageId, IrcBattleMatch *work);
+static void IrcBattleMatch_ShowMemberCount(u32 messageId, IrcBattleMatch *work);
 static void IrcBattleMatch_FreeWindows(IrcBattleMatch *work);
 static void IrcBattleMatch_InitGraphics(IrcBattleMatch *work);
 static void IrcBattleMatch_FreeGraphics(IrcBattleMatch *work);
@@ -785,7 +785,7 @@ static void IrcBattleMatch_StateReshowMessage(IrcBattleMatch *work) {
     IrcBattleMatchMessage msg;
 
     IrcBattleMatch_FreeWindows(work);
-    msg.msgId = work->currentMessageId;
+    msg.messageId = work->currentMessageId;
     IrcBattleMatch_ShowMessage(&msg, work);
     IrcBattleMatch_CreateBackMenu(work, FALSE);
     IrcBattleMatch_SetState(work, IrcBattleMatch_StateWaitStart);
@@ -975,10 +975,10 @@ static void IrcBattleMatch_CreateYesNoMenu(IrcBattleMatch *work) {
     init.width = 13;
     init.height = 3;
     work->menuItems[0].str = GFL_StringBufCreate(100, work->heapId);
-    GFL_MessageDataLoadStringBuffer(work->msgData, IRCMATCH_MESSAGE_YES, work->menuItems[0].str);
+    GFL_MessageDataLoadStringBuffer(work->messageData, IRCMATCH_MESSAGE_YES, work->menuItems[0].str);
     work->menuItems[0].color = 0x39e3;
     work->menuItems[1].str = GFL_StringBufCreate(100, work->heapId);
-    GFL_MessageDataLoadStringBuffer(work->msgData, IRCMATCH_MESSAGE_NUMBER, work->menuItems[1].str);
+    GFL_MessageDataLoadStringBuffer(work->messageData, IRCMATCH_MESSAGE_NUMBER, work->menuItems[1].str);
     work->menuItems[1].color = 0x39e3;
     work->menuItems[0].type = 0;
     work->menuItems[1].type = 0;
@@ -1006,11 +1006,11 @@ static void IrcBattleMatch_CreateBackMenu(IrcBattleMatch *work, BOOL withConfirm
         init.itemCount = 2;
         init.items = work->menuItems;
         work->menuItems[0].str = GFL_StringBufCreate(100, work->heapId);
-        GFL_MessageDataLoadStringBuffer(work->msgData, IRCMATCH_MESSAGE_CONFIRM, work->menuItems[0].str);
+        GFL_MessageDataLoadStringBuffer(work->messageData, IRCMATCH_MESSAGE_CONFIRM, work->menuItems[0].str);
         work->menuItems[0].color = 0x39e3;
         work->menuItems[0].type = 0;
         work->menuItems[1].str = GFL_StringBufCreate(100, work->heapId);
-        GFL_MessageDataLoadStringBuffer(work->msgData, IRCMATCH_MESSAGE_BACK, work->menuItems[1].str);
+        GFL_MessageDataLoadStringBuffer(work->messageData, IRCMATCH_MESSAGE_BACK, work->menuItems[1].str);
         work->menuItems[1].color = 0x39e3;
         work->menuItems[1].type = APP_TASKMENU_ITEM_RETURN;
         work->menu = AppTaskMenu_Create(&init, work->menuResource);
@@ -1021,7 +1021,7 @@ static void IrcBattleMatch_CreateBackMenu(IrcBattleMatch *work, BOOL withConfirm
         init.itemCount = 1;
         init.items = work->menuItems;
         work->menuItems[0].str = GFL_StringBufCreate(100, work->heapId);
-        GFL_MessageDataLoadStringBuffer(work->msgData, IRCMATCH_MESSAGE_BACK, work->menuItems[0].str);
+        GFL_MessageDataLoadStringBuffer(work->messageData, IRCMATCH_MESSAGE_BACK, work->menuItems[0].str);
         work->menuItems[0].color = 0x39e3;
         work->menuItems[0].type = APP_TASKMENU_ITEM_RETURN;
         work->menu = AppTaskMenu_Create(&init, work->menuResource);
@@ -1043,15 +1043,15 @@ static void IrcBattleMatch_ShowMessage(IrcBattleMatchMessage *msg, IrcBattleMatc
         BmpWindow_DrawFrame(work->messageWindow, 0, CHAR_POSITION(work->windowFrameChars), 14);
     }
     GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 0xff);
-    work->currentMessageId = msg->msgId;
-    GFL_MessageDataLoadStringBuffer(work->msgData, msg->msgId, work->stringBufferFormatted);
+    work->currentMessageId = msg->messageId;
+    GFL_MessageDataLoadStringBuffer(work->messageData, msg->messageId, work->stringBufferFormatted);
     GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(work->messageWindow), 4, 4, work->stringBufferFormatted,
                                  work->font);
     BmpWindow_FlushChar(work->messageWindow);
 }
 
 // Shows how many friends the Friend Roster holds in the window below the message
-static void IrcBattleMatch_ShowFriendCount(u32 msgId, IrcBattleMatch *work) {
+static void IrcBattleMatch_ShowFriendCount(u32 messageId, IrcBattleMatch *work) {
     int count;
 
     if (work->countWindow == NULL) {
@@ -1060,7 +1060,7 @@ static void IrcBattleMatch_ShowFriendCount(u32 msgId, IrcBattleMatch *work) {
         BmpWindow_DrawFrame(work->countWindow, 0, CHAR_POSITION(work->windowFrameChars), 14);
     }
     GFL_BitmapFill(BmpWindow_GetBitmap(work->countWindow), 0xff);
-    GFL_MessageDataLoadStringBuffer(work->msgData, msgId, work->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(work->messageData, messageId, work->stringBuffer);
     count = WifiList_CountFriends(GameData_GetWifiList(work->param->gameData));
     WordSetNumber(work->wordSet, 0, count, 2, 1, TRUE);
     WordSetNumber(work->wordSet, 1, 32, 2, 1, TRUE);
@@ -1070,7 +1070,7 @@ static void IrcBattleMatch_ShowFriendCount(u32 msgId, IrcBattleMatch *work) {
 }
 
 // Shows how many players have joined
-static void IrcBattleMatch_ShowMemberCount(u32 msgId, IrcBattleMatch *work) {
+static void IrcBattleMatch_ShowMemberCount(u32 messageId, IrcBattleMatch *work) {
     if (work->countWindow == NULL) {
         work->countWindow = BmpWindow_CreateDynamic(5, 1, 8, 23, 4, 13, 0);
     }
@@ -1078,7 +1078,7 @@ static void IrcBattleMatch_ShowMemberCount(u32 msgId, IrcBattleMatch *work) {
     BmpWindow_FlushMap(work->countWindow);
     BmpWindow_FlushChar(work->countWindow);
     BmpWindow_DrawFrame(work->countWindow, 0, CHAR_POSITION(work->windowFrameChars), 14);
-    GFL_MessageDataLoadStringBuffer(work->msgData, msgId, work->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(work->messageData, messageId, work->stringBuffer);
     WordSetNumber(work->wordSet, 0, GFL_NetIwGetLinkedCount(), 1, 0, TRUE);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBufferFormatted, work->stringBuffer);
     GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(work->countWindow), 0, 2, work->stringBufferFormatted, work->font);
@@ -1172,7 +1172,7 @@ static void IrcBattleMatch_InitScreen(IrcBattleMatch *work) {
     work->stringBufferFormatted = GFL_StringBufCreate(200, work->heapId);
     work->stringBuffer = GFL_StringBufCreate(200, work->heapId);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_BATTLE_MENU, work->heapId);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_BATTLE_MENU, work->heapId);
     arc = GFL_ArcSystemCreateFileHandle(ARCID_IRCBATTLE, work->heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, 1, 0, 0, 0, work->heapId);
     work->bgChars = GFL_BGSystemLoadArcNCGRDynamic(arc, 6, 0, 0, FALSE, work->heapId);
@@ -1322,7 +1322,7 @@ static void IrcBattleMatch_FreeScreen(IrcBattleMatch *work) {
     GFL_BGSystemFreeFilledChar(5, 1, 0);
     GFL_BGSystemFreeCharMemory(5, CHAR_POSITION(work->windowFrameChars), CHAR_SIZE(work->windowFrameChars));
     GFL_BGSystemReleaseBG(5);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_FontFree(work->font);
     GFL_StringBufFree(work->stringBuffer);
     GFL_StringBufFree(work->stringBufferFormatted);
@@ -1350,7 +1350,7 @@ static void IrcBattleMatch_StateRestoreConnect(IrcBattleMatch *work) {
     IrcBattleMatchMessage msg;
 
     IrcBattleMatch_FreeWindows(work);
-    msg.msgId = work->currentMessageId;
+    msg.messageId = work->currentMessageId;
     IrcBattleMatch_ShowMessage(&msg, work);
     if (work->mode == IRCBATTLEMATCH_MODE_MUSICAL_ARG0 && work->shownCount > 0) {
         IrcBattleMatch_CreateBackMenu(work, TRUE);
@@ -1487,7 +1487,7 @@ static void IrcBattleMatch_StateShowWaitMessage(IrcBattleMatch *work) {
     IrcBattleMatchMessage msg;
 
     IrcBattleMatch_FreeWindows(work);
-    msg.msgId = IRCMATCH_MESSAGE_WAIT;
+    msg.messageId = IRCMATCH_MESSAGE_WAIT;
     IrcBattleMatch_ShowMessage(&msg, work);
     IrcBattleMatch_CreateBackMenu(work, FALSE);
     IrcBattleMatch_SetState(work, IrcBattleMatch_StateWaitBackWaiting);

@@ -236,7 +236,7 @@ typedef struct {
 
 // A text of the screen: its message and its window, in tiles. The width is set from the text
 typedef struct {
-    u32 msgId;
+    u32 messageId;
     u8 x;
     u8 y;
     u8 width;
@@ -245,7 +245,7 @@ typedef struct {
 
 // An option: its explanation and its values
 typedef struct {
-    u16 msgId;
+    u16 messageId;
     u16 count;
     u8 items[4];
 } ConfigPanelOption;
@@ -315,7 +315,7 @@ typedef struct {
 } ConfigPanelUi;
 
 typedef struct {
-    MsgData *msgData;
+    MsgData *messageData;
     Font *font;
     PrintStream *stream;
     TCBExManager *tcbManager;
@@ -337,7 +337,7 @@ typedef struct {
     s32 button;
     BOOL decided;
     AppTaskMenuRes *res;
-    MsgData *msgData;
+    MsgData *messageData;
     AppTaskMenuItem items[2];
     AppTaskMenuWin *wins[2];
     GameData *gameData;
@@ -381,7 +381,7 @@ typedef struct {
     ConfigPanelOptions saved;
     Font *font;
     PrintQueue *queue;
-    MsgData *msgData;
+    MsgData *messageData;
     AppTaskMenuRes *buttonResource;
     AppTaskMenuRes *confirmResource;
     TCBExManager *tcbManager;
@@ -421,14 +421,15 @@ static void ConfigPanelUi_Exit(ConfigPanelUi *ui);
 static void ConfigPanelUi_Main(ConfigPanelUi *ui);
 static u32 ConfigPanelUi_GetInput(ConfigPanelUi *ui);
 static void ConfigPanelUi_GetPoint(ConfigPanelUi *ui, u32 kind, ConfigPanelPoint *point);
-static void ConfigPanelMessage_Init(ConfigPanelMessage *msg, BmpWin *window, Font *font, MsgData *msgData,
+static void ConfigPanelMessage_Init(ConfigPanelMessage *msg, BmpWin *window, Font *font, MsgData *messageData,
                                     TCBExManager *tcbManager, PrintQueue *queue, u16 heapId);
 static void ConfigPanelMessage_Exit(ConfigPanelMessage *msg);
-static void ConfigPanelMessage_Print(ConfigPanelMessage *msg, u32 msgId, s32 wait, BOOL stream);
-static void ConfigPanelMessage_PrintFrom(ConfigPanelMessage *msg, MsgData *msgData, u32 msgId, s32 wait, BOOL stream);
+static void ConfigPanelMessage_Print(ConfigPanelMessage *msg, u32 messageId, s32 wait, BOOL stream);
+static void ConfigPanelMessage_PrintFrom(ConfigPanelMessage *msg, MsgData *messageData, u32 messageId, s32 wait,
+                                         BOOL stream);
 static BOOL ConfigPanelMessage_IsDone(ConfigPanelMessage *msg);
 static void ConfigPanelAppBar_Init(ConfigPanelAppBar *appBar, CellActorUnit *unit, Font *font, PrintQueue *queue,
-                                   MsgData *msgData, AppTaskMenuRes *res, GameData *gameData, u16 heapId);
+                                   MsgData *messageData, AppTaskMenuRes *res, GameData *gameData, u16 heapId);
 static void ConfigPanelAppBar_Exit(ConfigPanelAppBar *appBar);
 static void ConfigPanelAppBar_Main(ConfigPanelAppBar *appBar, ConfigPanelUi *ui, ConfigPanelScroll *scroll);
 static void ConfigPanelAppBar_UpdateButtons(ConfigPanelAppBar *appBar);
@@ -454,14 +455,14 @@ static void ConfigPanelScroll_ApplySound(ConfigPanelScroll *scroll, s8 sound, BO
 static void ConfigPanelScroll_Step(ConfigPanelScroll *scroll, int dir);
 static s32 ConfigPanelScroll_GetTouchedRow(ConfigPanelScroll *scroll, const ConfigPanelPoint *point);
 static void ConfigPanelScroll_Tick(ConfigPanelScroll *scroll);
-static void ConfigPanelConfirm_Init(ConfigPanelConfirm *confirm, BmpWin *window, Font *font, MsgData *msgData,
+static void ConfigPanelConfirm_Init(ConfigPanelConfirm *confirm, BmpWin *window, Font *font, MsgData *messageData,
                                     TCBExManager *tcbManager, AppTaskMenuRes *res, PrintQueue *queue, u16 heapId);
 static void ConfigPanelConfirm_Exit(ConfigPanelConfirm *confirm);
 static void ConfigPanelConfirm_Main(ConfigPanelConfirm *confirm);
 static void ConfigPanelConfirm_Start(ConfigPanelConfirm *confirm, s32 wait);
 static u32 ConfigPanelConfirm_GetResult(ConfigPanelConfirm *confirm);
-static void ConfigPanelConfirm_PrintScriptMessage(ConfigPanelConfirm *confirm, u32 msgId, s32 wait);
-static void ConfigPanelConfirm_PrintMessage(ConfigPanelConfirm *confirm, u32 msgId, s32 wait);
+static void ConfigPanelConfirm_PrintScriptMessage(ConfigPanelConfirm *confirm, u32 messageId, s32 wait);
+static void ConfigPanelConfirm_PrintMessage(ConfigPanelConfirm *confirm, u32 messageId, s32 wait);
 static BOOL ConfigPanelConfirm_IsMessageDone(ConfigPanelConfirm *confirm);
 static void ConfigPanelOptions_Init(ConfigPanelOptions *options, Config *config);
 static void ConfigPanelOptions_Exit(ConfigPanelOptions *options);
@@ -579,20 +580,22 @@ static BOOL ConfigPanel_Init(GameProc *proc, u32 *state, void *param, void *data
     work->queue = PrintQueue_CreateDefault(HEAPID_CONFIG_PANEL);
     work->buttonResource = AppTaskMenuResource_Create(BG_BAR, 13, work->font, work->queue, HEAPID_CONFIG_PANEL);
     work->confirmResource = AppTaskMenuResource_Create(BG_CONFIRM, 9, work->font, work->queue, HEAPID_CONFIG_PANEL);
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_CONFIG_PANEL, HEAPID_CONFIG_PANEL);
+    work->messageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_CONFIG_PANEL, HEAPID_CONFIG_PANEL);
     work->tcbManager = GFL_TCBExManagerCreate(HEAPID_CONFIG_PANEL, HEAPID_CONFIG_PANEL, 32, 32);
     ConfigPanelOptions_Init(
         &work->saved, (Config *)getTrainerDataBlkAddress(GameData_GetSaveControl(GSYS_GetGameData(work->param->gsys))));
     ConfigPanelSequence_Init(&work->seq, work, ConfigPanelSequence_FadeIn);
     gameData = GSYS_GetGameData(work->param->gsys);
     ConfigPanelAppBar_Init(&work->appBar, ConfigPanelGraphic_GetUnit(&work->graphic), work->font, work->queue,
-                           work->msgData, work->buttonResource, gameData, HEAPID_CONFIG_PANEL);
+                           work->messageData, work->buttonResource, gameData, HEAPID_CONFIG_PANEL);
     ConfigPanelScroll_Init(&work->scroll, BG_TEXT, BG_ROWS, &work->graphic, &work->saved, HEAPID_CONFIG_PANEL);
     ConfigPanelUi_Init(&work->ui, HEAPID_CONFIG_PANEL);
     ConfigPanelMessage_Init(&work->msg, ConfigPanelGraphic_GetWindow(&work->graphic, WINDOW_MESSAGE), work->font,
-                            work->msgData, work->tcbManager, work->queue, HEAPID_CONFIG_PANEL);
+                            work->messageData, work->tcbManager, work->queue, HEAPID_CONFIG_PANEL);
     ConfigPanelConfirm_Init(&work->confirm, ConfigPanelGraphic_GetWindow(&work->graphic, WINDOW_CONFIRM), work->font,
-                            work->msgData, work->tcbManager, work->confirmResource, work->queue, HEAPID_CONFIG_PANEL);
+                            work->messageData, work->tcbManager, work->confirmResource, work->queue,
+                            HEAPID_CONFIG_PANEL);
     return TRUE;
 }
 
@@ -607,7 +610,7 @@ static BOOL ConfigPanel_Exit(GameProc *proc, u32 *state, void *param, void *data
     ConfigPanelSequence_Exit(&work->seq);
     ConfigPanelOptions_Exit(&work->saved);
     GFL_TCBExManagerFree(work->tcbManager);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     AppTaskMenuResource_Free(work->confirmResource);
     AppTaskMenuResource_Free(work->buttonResource);
     PrintQueue_Free(work->queue);
@@ -771,7 +774,7 @@ static BmpWin *ConfigPanelBg_GetWindow(ConfigPanelBg *bg, u32 index) {
 static void ConfigPanelBg_PrintLabels(ConfigPanelBg *bg) {
     int i;
     Font *font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_CONFIG_PANEL);
-    MsgData *msgData =
+    MsgData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_CONFIG_PANEL, HEAPID_CONFIG_PANEL);
     StrBuf *str;
     int x;
@@ -794,7 +797,7 @@ static void ConfigPanelBg_PrintLabels(ConfigPanelBg *bg) {
             break;
         }
         label = &sConfigPanelLabels[i];
-        str = GFL_MessageDataLoadStringBufferNew(msgData, sConfigPanelLabels[i].msgId);
+        str = GFL_MessageDataLoadStringBufferNew(messageData, sConfigPanelLabels[i].messageId);
         width = (x + GFL_FontGetBlockWidth(str, font, 0) + 7) / 8;
         label->width = width;
         bg->windows[i] =
@@ -808,14 +811,14 @@ static void ConfigPanelBg_PrintLabels(ConfigPanelBg *bg) {
     // The title's window starts as the bar's graphic of it
     chars = bg->titleChars->pRawData;
     MIi_CpuCopy32(chars, GFL_BitmapGetPixelData(BmpWindow_GetBitmap(bg->windows[WINDOW_TITLE])), 16 * 3 * 0x20);
-    str = GFL_MessageDataLoadStringBufferNew(msgData, ConfigPanel_Text_Options);
+    str = GFL_MessageDataLoadStringBufferNew(messageData, ConfigPanel_Text_Options);
     x = BmpWindow_GetSizeX(bg->windows[WINDOW_TITLE]) * 4;
     x -= GFL_FontGetBlockWidth(str, font, 0) / 2;
     GFL_TextRendererDrawToBitmapEx(BmpWindow_GetBitmap(bg->windows[WINDOW_TITLE]), x, 4, str, font,
                                    PRINT_COLOR(15, 14, 1));
     BmpWindow_Transfer(bg->windows[WINDOW_TITLE]);
     GFL_StringBufFree(str);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     GFL_FontFree(font);
 }
 
@@ -1027,14 +1030,14 @@ static void ConfigPanelUi_GetPoint(ConfigPanelUi *ui, u32 kind, ConfigPanelPoint
     }
 }
 
-static void ConfigPanelMessage_Init(ConfigPanelMessage *msg, BmpWin *window, Font *font, MsgData *msgData,
+static void ConfigPanelMessage_Init(ConfigPanelMessage *msg, BmpWin *window, Font *font, MsgData *messageData,
                                     TCBExManager *tcbManager, PrintQueue *queue, u16 heapId) {
     MI_CpuFill8(msg, 0, sizeof(ConfigPanelMessage));
     msg->clearColor = 4;
     msg->window = window;
     msg->heapId = heapId;
     msg->font = font;
-    msg->msgData = msgData;
+    msg->messageData = messageData;
     msg->stringBuffer = GFL_StringBufCreate(255, heapId);
     msg->tcbManager = tcbManager;
     msg->stream = NULL;
@@ -1057,14 +1060,15 @@ static void ConfigPanelMessage_Exit(ConfigPanelMessage *msg) {
     MI_CpuFill8(msg, 0, sizeof(ConfigPanelMessage));
 }
 
-static void ConfigPanelMessage_Print(ConfigPanelMessage *msg, u32 msgId, s32 wait, BOOL stream) {
-    ConfigPanelMessage_PrintFrom(msg, msg->msgData, msgId, wait, stream);
+static void ConfigPanelMessage_Print(ConfigPanelMessage *msg, u32 messageId, s32 wait, BOOL stream) {
+    ConfigPanelMessage_PrintFrom(msg, msg->messageData, messageId, wait, stream);
 }
 
 // Prints a message at once, or a character at a time with the wait
-static void ConfigPanelMessage_PrintFrom(ConfigPanelMessage *msg, MsgData *msgData, u32 msgId, s32 wait, BOOL stream) {
+static void ConfigPanelMessage_PrintFrom(ConfigPanelMessage *msg, MsgData *messageData, u32 messageId, s32 wait,
+                                         BOOL stream) {
     GFL_BitmapFill(BmpWindow_GetBitmap(msg->window), msg->clearColor);
-    GFL_MessageDataLoadStringBuffer(msgData, msgId, msg->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(messageData, messageId, msg->stringBuffer);
     if (msg->stream != NULL) {
         PrintStream_Delete(msg->stream);
         msg->stream = NULL;
@@ -1093,12 +1097,12 @@ static BOOL ConfigPanelMessage_IsDone(ConfigPanelMessage *msg) {
 }
 
 static void ConfigPanelAppBar_Init(ConfigPanelAppBar *appBar, CellActorUnit *unit, Font *font, PrintQueue *queue,
-                                   MsgData *msgData, AppTaskMenuRes *res, GameData *gameData, u16 heapId) {
+                                   MsgData *messageData, AppTaskMenuRes *res, GameData *gameData, u16 heapId) {
     MI_CpuFill8(appBar, 0, sizeof(ConfigPanelAppBar));
     appBar->button = BUTTON_NONE;
     appBar->font = font;
     appBar->res = res;
-    appBar->msgData = msgData;
+    appBar->messageData = messageData;
     appBar->queue = queue;
     appBar->gameData = gameData;
 
@@ -1314,7 +1318,7 @@ static void ConfigPanelAppBar_CreateButtons(ConfigPanelAppBar *appBar, u16 heapI
         if (appBar->items[i].str != NULL) {
             GFL_StringBufFree(appBar->items[i].str);
         }
-        appBar->items[i].str = GFL_MessageDataLoadStringBufferNew(appBar->msgData, ConfigPanel_Text_Confirm + i);
+        appBar->items[i].str = GFL_MessageDataLoadStringBufferNew(appBar->messageData, ConfigPanel_Text_Confirm + i);
         appBar->items[i].color = PRINT_COLOR(14, 15, 3);
         appBar->items[i].type = i;
         if (appBar->wins[i] != NULL) {
@@ -1474,7 +1478,7 @@ static void ConfigPanelScroll_Main(ConfigPanelScroll *scroll, ConfigPanelUi *ui,
                 wait = 0;
             }
             GFL_BGSystemSetBGEnabled(BG_MESSAGE, TRUE);
-            ConfigPanelMessage_Print(msg, sConfigPanelOptions[scroll->cursor].msgId, wait, stream);
+            ConfigPanelMessage_Print(msg, sConfigPanelOptions[scroll->cursor].messageId, wait, stream);
         } else {
             GFL_BGSystemSetBGEnabled(BG_MESSAGE, FALSE);
         }
@@ -1654,16 +1658,16 @@ static void ConfigPanelScroll_Tick(ConfigPanelScroll *scroll) {
     scroll->unk3C *= 2;
 }
 
-static void ConfigPanelConfirm_Init(ConfigPanelConfirm *confirm, BmpWin *window, Font *font, MsgData *msgData,
+static void ConfigPanelConfirm_Init(ConfigPanelConfirm *confirm, BmpWin *window, Font *font, MsgData *messageData,
                                     TCBExManager *tcbManager, AppTaskMenuRes *res, PrintQueue *queue, u16 heapId) {
     int i;
 
     MI_CpuFill8(confirm, 0, sizeof(ConfigPanelConfirm));
     confirm->result = CONFIRM_NONE;
     confirm->res = res;
-    ConfigPanelMessage_Init(&confirm->msg, window, font, msgData, tcbManager, queue, heapId);
+    ConfigPanelMessage_Init(&confirm->msg, window, font, messageData, tcbManager, queue, heapId);
     for (i = 0; i < 2; i++) {
-        confirm->items[i].str = GFL_MessageDataLoadStringBufferNew(msgData, ConfigPanel_Text_Yes + i);
+        confirm->items[i].str = GFL_MessageDataLoadStringBufferNew(messageData, ConfigPanel_Text_Yes + i);
         confirm->items[i].color = PRINT_COLOR(14, 15, 3);
         confirm->items[i].type = 0;
     }
@@ -1723,25 +1727,25 @@ static u32 ConfigPanelConfirm_GetResult(ConfigPanelConfirm *confirm) {
 }
 
 // Prints a message of the script's text over the faded screen
-static void ConfigPanelConfirm_PrintScriptMessage(ConfigPanelConfirm *confirm, u32 msgId, s32 wait) {
-    MsgData *msgData;
+static void ConfigPanelConfirm_PrintScriptMessage(ConfigPanelConfirm *confirm, u32 messageId, s32 wait) {
+    MsgData *messageData;
 
     G2x_SetBlendBrightness_(
         REG_BLDCNT_ADDR,
         GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_OBJ, 8);
     GFL_BGSystemSetBGEnabled(BG_CONFIRM, TRUE);
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520,
-                                        HEAPID_CONFIG_PANEL | HEAPID_TAIL_BIT);
-    ConfigPanelMessage_PrintFrom(&confirm->msg, msgData, msgId, wait, TRUE);
-    GFL_MessageDataFree(msgData);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520,
+                                            HEAPID_CONFIG_PANEL | HEAPID_TAIL_BIT);
+    ConfigPanelMessage_PrintFrom(&confirm->msg, messageData, messageId, wait, TRUE);
+    GFL_MessageDataFree(messageData);
 }
 
-static void ConfigPanelConfirm_PrintMessage(ConfigPanelConfirm *confirm, u32 msgId, s32 wait) {
+static void ConfigPanelConfirm_PrintMessage(ConfigPanelConfirm *confirm, u32 messageId, s32 wait) {
     G2x_SetBlendBrightness_(
         REG_BLDCNT_ADDR,
         GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_OBJ, 8);
     GFL_BGSystemSetBGEnabled(BG_CONFIRM, TRUE);
-    ConfigPanelMessage_Print(&confirm->msg, msgId, wait, TRUE);
+    ConfigPanelMessage_Print(&confirm->msg, messageId, wait, TRUE);
 }
 
 static BOOL ConfigPanelConfirm_IsMessageDone(ConfigPanelConfirm *confirm) {

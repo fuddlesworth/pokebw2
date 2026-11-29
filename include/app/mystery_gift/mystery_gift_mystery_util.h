@@ -27,7 +27,7 @@ enum {
 #define MYSTERY_MENU_CANCEL ((u32) - 2)
 
 typedef struct {
-    MsgData *msgData;
+    MsgData *messageData;
     Font *font;
     PrintQueue *queue;
     u32 messageIds[3];
@@ -44,7 +44,7 @@ typedef struct {
     u8 y;
     u8 width;
     u8 height;
-    u32 msgId;
+    u32 messageId;
     // Printed instead of the message when not NULL
     StrBuf *str;
     u32 align;
@@ -56,7 +56,7 @@ typedef struct {
 // A change of a MysteryTextWin's window, which MysteryTextWindowCopy_Print makes when update is set
 typedef struct {
     BOOL update;
-    u32 msgId;
+    u32 messageId;
     StrBuf *str;
     u32 align;
     s16 textX;
@@ -66,7 +66,7 @@ typedef struct {
 
 // The list menu of MysteryList: items are messages, or strings when msgData is NULL
 typedef struct {
-    MsgData *msgData;
+    MsgData *messageData;
     Font *font;
     PrintQueue *queue;
     CellActor *cursor;
@@ -102,7 +102,7 @@ MysteryMsgWin *MysteryMessageWindow_CreateSmall(u16 bg, u8 palette, PrintQueue *
 void MysteryMessageWindow_Delete(MysteryMsgWin *win);
 void MysteryMessageWindow_Update(MysteryMsgWin *win);
 // mode is a MYSTERY_PRINT_*
-void MysteryMessageWindow_Print(MysteryMsgWin *win, MsgData *msgData, u32 msgId, u32 mode);
+void MysteryMessageWindow_Print(MysteryMsgWin *win, MsgData *messageData, u32 messageId, u32 mode);
 BOOL MysteryMessageWindow_IsDone(MysteryMsgWin *win);
 void MysteryMessageWindow_DrawFrame(MysteryMsgWin *win, u16 frameChar, u8 framePalette);
 
@@ -120,7 +120,8 @@ void MysteryTextLine_SetPosition(MysteryTextLine *line, s32 x, s32 y, u32 align)
 BOOL MysteryTextLine_Update(MysteryTextLine *line);
 
 MysteryTextWin *MysteryTextWindow_Create(BOOL deferFlush, const MysteryTextWindowEntry *entries, u32 count, u16 bg,
-                                         u8 palette, PrintQueue *queue, MsgData *msgData, Font *font, HeapID heapId);
+                                         u8 palette, PrintQueue *queue, MsgData *messageData, Font *font,
+                                         HeapID heapId);
 void MysteryTextWindow_Delete(MysteryTextWin *win);
 void MysteryTextWindow_Clear(MysteryTextWin *win);
 BOOL MysteryTextWindow_Update(MysteryTextWin *win);
@@ -151,7 +152,7 @@ MysteryOamText *MysteryOamText_Create(const CellActorSetup *setup, u16 width, u1
                                       u32 surface, BmpOamSys *bmpOam, PrintQueue *queue, HeapID heapId);
 void MysteryOamText_Delete(MysteryOamText *oamText);
 void MysteryOamText_Clear(MysteryOamText *oamText);
-void MysteryOamText_Print(MysteryOamText *oamText, MsgData *msgData, u32 msgId, Font *font);
+void MysteryOamText_Print(MysteryOamText *oamText, MsgData *messageData, u32 messageId, Font *font);
 void MysteryOamText_SetColor(MysteryOamText *oamText, u16 color);
 void MysteryOamText_SetAlign(MysteryOamText *oamText, s32 x, s32 y, u32 align);
 BOOL MysteryOamText_Update(MysteryOamText *oamText);

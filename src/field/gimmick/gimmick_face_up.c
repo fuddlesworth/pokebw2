@@ -197,7 +197,7 @@ static void FaceUp_LoadGraphics(FaceUpWork *work, Field *field) {
     BGSetup setup;
     u32 charFile;
     u32 scriptFile;
-    u32 palFile;
+    u32 paletteFile;
     void *file;
     NNSG2dCharacterData *character;
     NNSG2dScreenData *screen;
@@ -225,15 +225,15 @@ static void FaceUp_LoadGraphics(FaceUpWork *work, Field *field) {
     if (work->type == 0) {
         charFile = 4;
         scriptFile = 8;
-        palFile = 0;
+        paletteFile = 0;
     } else if (work->type == 1) {
         charFile = 5;
         scriptFile = 9;
-        palFile = 1;
+        paletteFile = 1;
     } else {
         charFile = 6;
         scriptFile = 10;
-        palFile = 2;
+        paletteFile = 2;
     }
 
     file = GFL_ArcSystemReadHeapNew(ARCID_FLD_FACEUP, charFile, HEAPID_TAIL(HEAPID_FIELD_MAP));
@@ -246,7 +246,7 @@ static void FaceUp_LoadGraphics(FaceUpWork *work, Field *field) {
     GFL_BGSystemLoadScriptCore(FACEUP_BG_FACE, screen->rawData, screen->szByte, 0);
     GFL_HeapFree(file);
 
-    file = GFL_ArcSystemReadHeapNew(ARCID_FLD_FACEUP, palFile, HEAPID_TAIL(HEAPID_FIELD_MAP));
+    file = GFL_ArcSystemReadHeapNew(ARCID_FLD_FACEUP, paletteFile, HEAPID_TAIL(HEAPID_FIELD_MAP));
     NNS_G2dGetUnpackedPaletteData(file, &palette);
     GFL_BGSystemUploadStdPalette(FACEUP_BG_FACE, palette->pRawData, 0x140, 0);
     GFL_HeapFree(file);

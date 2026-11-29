@@ -150,7 +150,7 @@ struct WIFI_MATCHROOM {
 
 // heroView is the player's character (a WF_2DC_CHARA_*), friendNum the number of friends in the friend list, which
 // picks the map, and arcId the archive of arc
-void WIFI_MCR_Init(WIFI_MATCHROOM *work, u32 heapId, ArcTool *arc, u32 heroView, u32 friendNum, u32 arcId,
+void WIFI_MCR_Init(WIFI_MATCHROOM *work, u32 heapId, ArcTool *arc, u32 heroView, u32 friendNumber, u32 arcId,
                    CellActorUnit *unit, CellActorRenderer *renderer);
 void WIFI_MCR_Dest(WIFI_MATCHROOM *work);
 BOOL WIFI_MCR_GetInitFlag(const WIFI_MATCHROOM *work);
@@ -169,7 +169,7 @@ void WIFI_MCR_PlayerMovePause(WIFI_MATCHROOM *work, BOOL pause);
 BOOL WIFI_MCR_PlayerMovePauseGet(const WIFI_MATCHROOM *work);
 MCR_MOVEOBJ *WIFI_MCR_SetPlayer(WIFI_MATCHROOM *work, u32 view);
 // friendNo is the friend's index in the friend list, plus 1. Returns NULL when the player stands on the friend's seat
-MCR_MOVEOBJ *WIFI_MCR_SetNpc(WIFI_MATCHROOM *work, u32 view, u32 friendNo);
+MCR_MOVEOBJ *WIFI_MCR_SetNpc(WIFI_MATCHROOM *work, u32 view, u32 friendNumber);
 // Makes the character spin away, after which it is deleted
 void WIFI_MCR_DelPeopleRequest(WIFI_MATCHROOM *work, MCR_MOVEOBJ *obj);
 void WIFI_MCR_DelPeople(MCR_MOVEOBJ *obj);

@@ -40,7 +40,7 @@ struct PokedexDetailHeadbar {
     GFLBitmap *bitmap;
     u32 charPosition;
     u32 charSize;
-    MsgData *msgData;
+    MsgData *messageData;
     TCB *vblankTcb;
     PrintQueue *printQueue;
     BOOL transferPending;
@@ -155,12 +155,12 @@ static void PokedexDetailHeadbar_InitBG(PokedexDetailHeadbar *headbar) {
     loadBGScreenToVramByNarcNoReserve(ARCID_POKEDEX_GRA, 38, HEADBAR_BG, 0, headbar->charPosition, 0xc0, FALSE,
                                       headbar->heapId);
     GFL_BGSystemSetScriptPaletteNumber(HEADBAR_BG, 0, 0, 32, 24, 13);
-    headbar->msgData =
+    headbar->messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_DETAIL, headbar->heapId);
 }
 
 static void PokedexDetailHeadbar_FreeBG(PokedexDetailHeadbar *headbar) {
-    GFL_MessageDataFree(headbar->msgData);
+    GFL_MessageDataFree(headbar->messageData);
     GFL_BGSystemFreeCharMemory(HEADBAR_BG, headbar->charPosition, headbar->charSize);
     GFL_BitmapFree(headbar->bitmap);
     BmpWindow_Free(headbar->window);
@@ -179,7 +179,8 @@ static void PokedexDetailHeadbar_PrintTitle(PokedexDetailHeadbar *headbar) {
         bitmap = GFL_G2DIOLoadBitmap(ARCID_POKEDEX_GRA, 14, FALSE, headbar->heapId);
         GFL_BitmapCopy(bitmap, headbar->bitmap);
         GFL_BitmapFree(bitmap);
-        stringBuffer = GFL_MessageDataLoadStringBufferNew(headbar->msgData, PokedexDetail_Text_Info + headbar->title);
+        stringBuffer =
+            GFL_MessageDataLoadStringBufferNew(headbar->messageData, PokedexDetail_Text_Info + headbar->title);
         PrintQueue_PrintColor(headbar->printQueue, headbar->bitmap, 24, 5, stringBuffer, headbar->font,
                               PRINT_COLOR(15, 14, 0));
         GFL_StringBufFree(stringBuffer);

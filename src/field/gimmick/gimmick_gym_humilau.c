@@ -87,7 +87,7 @@ typedef struct {
     BOOL active;
     FieldExpObjSystem *expObj;
     u16 actor;
-    u8 anmCount;
+    u8 animCount;
 } HumilauGymEffect;
 
 typedef struct {
@@ -172,7 +172,7 @@ static int GymHumilau_GetStanding(HumilauGymWork *work, int x, int z);
 static void GymHumilau_ClearAreas(HumilauGymWork *work);
 static void GymHumilau_AddRideAreas(HumilauGymWork *work, u8 ride);
 static void GymHumilau_AddPlatformAreas(HumilauGymWork *work, u16 platform);
-static void GymHumilau_StartEffect(HumilauGymWork *work, u16 actor, u8 anmCount);
+static void GymHumilau_StartEffect(HumilauGymWork *work, u16 actor, u8 animCount);
 static void GymHumilau_EffectTask(TCB *tcb, void *data);
 static void GymHumilauState_SetPlatformPosition(HumilauGymState *state, fx32 x, fx32 z, u16 platform);
 static void GymHumilauState_GetPlatformPosition(HumilauGymState *state, fx32 *x, fx32 *z, u16 platform);
@@ -1214,8 +1214,8 @@ static void GymHumilau_AddPlatformAreas(HumilauGymWork *work, u16 platform) {
     HeightEx_SetArea(work->areaCount++, x - 1, z, 3, 1, PLATFORM_Y, 0x800000, areas);
 }
 
-static void GymHumilau_StartEffect(HumilauGymWork *work, u16 actor, u8 anmCount) {
-    TCBManager *tcbMgr = Field_GetTCBManager(work->field);
+static void GymHumilau_StartEffect(HumilauGymWork *work, u16 actor, u8 animCount) {
+    TCBManager *tcbManager = Field_GetTCBManager(work->field);
     int i;
 
     for (i = 0; i < EFFECT_COUNT; i++) {
@@ -1229,8 +1229,8 @@ static void GymHumilau_StartEffect(HumilauGymWork *work, u16 actor, u8 anmCount)
             effect->active = TRUE;
             effect->expObj = work->expObj;
             effect->actor = actor;
-            effect->anmCount = anmCount;
-            GFL_TCBManagerAddTask(tcbMgr, GymHumilau_EffectTask, effect, 0);
+            effect->animCount = animCount;
+            GFL_TCBManagerAddTask(tcbManager, GymHumilau_EffectTask, effect, 0);
             return;
         }
     }
@@ -1242,7 +1242,7 @@ static void GymHumilau_EffectTask(TCB *tcb, void *data) {
 
     if (FieldExpObjAnim_IsPlaybackFinished(FieldExpObj_GetAnimInfo(effect->expObj, 0, effect->actor, 0))) {
         FieldExpObj_SetActorHidden(effect->expObj, 0, effect->actor, TRUE);
-        for (; i < effect->anmCount; i++) {
+        for (; i < effect->animCount; i++) {
             FieldExpObjAnm *anm = FieldExpObj_GetAnimInfo(effect->expObj, 0, effect->actor, i);
 
             FieldExpObj_SetAnim(effect->expObj, 0, effect->actor, i, FALSE);

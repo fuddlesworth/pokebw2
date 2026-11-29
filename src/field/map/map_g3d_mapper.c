@@ -787,11 +787,11 @@ ResortMapCreateWork *FieldG3DMapper_GetJoinAvenueMap(FieldG3DMapper *mapper) {
 FieldTerrainAnimator *FieldG3DMapper_CreateTerrainAnimator(u16 chunkCapacity, G3DResource *mapTextures,
                                                            const FieldTerrainAnimInfo *animInfo, u32 heapId) {
     GND_ANIM_WORK.chunkCapacity = chunkCapacity;
-    if (animInfo->srtAnimeId == FIELD_TERRAIN_ANIM_NONE) {
+    if (animInfo->srtAnimId == FIELD_TERRAIN_ANIM_NONE) {
         GND_ANIM_WORK.hasSRT = FALSE;
     } else {
         GND_ANIM_WORK.hasSRT = TRUE;
-        GND_ANIM_WORK.idSRT = animInfo->srtAnimeId;
+        GND_ANIM_WORK.idSRT = animInfo->srtAnimId;
     }
     if (animInfo->patAnimId == FIELD_TERRAIN_ANIM_NONE) {
         GND_ANIM_WORK.hasPat = FALSE;

@@ -62,7 +62,7 @@ enum {
 typedef struct {
     TCB *vblankTask;
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     u8 langId;
     StrBuf *stringBuffer;
     PrintStream *printStream;
@@ -299,7 +299,7 @@ static void DeleteSave_FreeBG(void) {
 static void DeleteSave_InitMessage(DeleteSaveWork *work) {
     work->langId = GFL_MessageDataGetDefaultLangID();
     GFL_MessageDataSetDefaultLangID(0);
-    work->msgData =
+    work->messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_DELETE_SAVE, HEAPID_SAVEDATA_DELETE);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, HEAPID_SAVEDATA_DELETE);
     work->stringBuffer = GFL_StringBufCreate(1024, HEAPID_SAVEDATA_DELETE);
@@ -312,7 +312,7 @@ static void DeleteSave_FreeMessage(DeleteSaveWork *work) {
     GFL_TCBExManagerFree(work->tcbManager);
     GFL_StringBufFree(work->stringBuffer);
     GFL_FontFree(work->font);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_MessageDataSetDefaultLangID(work->langId);
 }
 
@@ -342,7 +342,7 @@ static void DeleteSave_RemoveVBlankTask(DeleteSaveWork *work) {
 }
 
 static void DeleteSave_Print(DeleteSaveWork *work, u32 messageId) {
-    GFL_MessageDataLoadStringBuffer(work->msgData, messageId, work->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(work->messageData, messageId, work->stringBuffer);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->window), 15);
     BmpWindow_DrawFrame(work->window, WINFRAME_TRANSFER_NONE, 1, 14);
     work->printStream = PrintStream_Create(work->window, 0, 0, work->stringBuffer, work->font, TextSpeed_GetWait(0),

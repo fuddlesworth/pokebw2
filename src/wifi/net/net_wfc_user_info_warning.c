@@ -140,7 +140,7 @@ static void WFCUserInfoWarning_PrintMessage(u32 message) {
     u16 tile;
     GFLBitmap *bitmap;
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *str;
 
     screen = G2_GetBG1ScrPtr();
@@ -156,11 +156,11 @@ static void WFCUserInfoWarning_PrintMessage(u32 message) {
     bitmap = GFL_BitmapWrapVRAM((u8 *)G2_GetBG1CharPtr() + FIRST_TEXT_TILE * TILE_SIZE, TEXT_WIDTH, TEXT_HEIGHT,
                                 TILE_SIZE, HEAPID_USER);
     font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_USER);
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_FILE_WIFI_ERROR, HEAPID_USER);
-    str = GFL_MessageDataLoadStringBufferNew(msgData, message);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_FILE_WIFI_ERROR, HEAPID_USER);
+    str = GFL_MessageDataLoadStringBufferNew(messageData, message);
     GFL_TextRendererDrawToBitmapEx(bitmap, 0, 0, str, font, PRINT_COLOR(4, 11, TEXT_BACKGROUND));
     GFL_StringBufFree(str);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     GFL_FontFree(font);
     GFL_BitmapFree(bitmap);
 }

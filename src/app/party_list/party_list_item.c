@@ -39,8 +39,8 @@ static void PokemonList_ShowItemMessage(PokeListWork *work, u32 offset, void (*d
 static void PokemonList_ItemHealDone(PokeListWork *work);
 static void PokemonList_ItemReviveDone(PokeListWork *work);
 static void PokemonList_ItemReviveNext(PokeListWork *work);
-static void PokemonList_ShowPkmMessage(PokeListWork *work, u32 msgId);
-static void PokemonList_ShowStatMessage(PokeListWork *work, u32 msgId, u16 stat);
+static void PokemonList_ShowPkmMessage(PokeListWork *work, u32 messageId);
+static void PokemonList_ShowStatMessage(PokeListWork *work, u32 messageId, u16 stat);
 static void PokemonList_LevelUpMessageDone(PokeListWork *work);
 
 // The stats in the order the level up shows them
@@ -462,11 +462,11 @@ void PokemonList_UpdateLevelUp(PokeListWork *work) {
             if (gain >= 10) {
                 bigGain = TRUE;
             }
-            name = GFL_MessageDataLoadStringBufferNew(work->msgData, PartyList_Text_MaxHp + i);
+            name = GFL_MessageDataLoadStringBufferNew(work->messageData, PartyList_Text_MaxHp + i);
             PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(work->statsWindow), 0, i * 16, name, work->font,
                                   0x440);
             GFL_StringBufFree(name);
-            format = GFL_MessageDataLoadStringBufferNew(work->msgData, PartyList_Text_Empty_52);
+            format = GFL_MessageDataLoadStringBufferNew(work->messageData, PartyList_Text_Empty_52);
             str = GFL_StringBufCreate(32, work->heapId);
             wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
             WordSetNumber(wordSet, 0, gain, 3, 0, TRUE);
@@ -480,7 +480,7 @@ void PokemonList_UpdateLevelUp(PokeListWork *work) {
         }
         for (row = 0; row < 6; row++) {
             u8 x = bigGain == TRUE ? 72 : 80;
-            StrBuf *plus = GFL_MessageDataLoadStringBufferNew(work->msgData, PartyList_Text_Empty_51);
+            StrBuf *plus = GFL_MessageDataLoadStringBufferNew(work->messageData, PartyList_Text_Empty_51);
 
             PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(work->statsWindow), x, row * 16, plus,
                                   work->font, 0x440);
@@ -508,7 +508,7 @@ void PokemonList_UpdateLevelUp(PokeListWork *work) {
         GFL_BitmapFillArea(BmpWindow_GetBitmap(work->statsWindow), 80, 0, 32, 96, 15);
         for (i = 0; i < 6; i++) {
             u32 stat = PokemonParty_GetParam(work->pkm, sStatParams[i], NULL);
-            StrBuf *format = GFL_MessageDataLoadStringBufferNew(work->msgData, PartyList_Text_Empty_52);
+            StrBuf *format = GFL_MessageDataLoadStringBufferNew(work->messageData, PartyList_Text_Empty_52);
             StrBuf *str = GFL_StringBufCreate(32, work->heapId);
             WordSet *wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
             u16 width;
@@ -595,19 +595,19 @@ static BOOL PokemonList_HasEffort(PartyPkm *pkm, u32 param, u16 item) {
     return result;
 }
 
-static void PokemonList_ShowPkmMessage(PokeListWork *work, u32 msgId) {
+static void PokemonList_ShowPkmMessage(PokeListWork *work, u32 messageId) {
     work->param->result = PARTY_LIST_RESULT_ITEM_DONE;
     PokemonListMessage_CreateWordSet(work, work->message);
     PokemonListMessage_SetPkmName(work, work->message, 0, work->pkm);
-    PokemonList_ShowMessage(work, msgId, TRUE, PokemonList_MessageDoneItem);
+    PokemonList_ShowMessage(work, messageId, TRUE, PokemonList_MessageDoneItem);
     PokemonListMessage_FreeWordSet(work, work->message);
 }
 
-static void PokemonList_ShowStatMessage(PokeListWork *work, u32 msgId, u16 stat) {
+static void PokemonList_ShowStatMessage(PokeListWork *work, u32 messageId, u16 stat) {
     work->param->result = PARTY_LIST_RESULT_ITEM_DONE;
     PokemonListMessage_CreateWordSet(work, work->message);
     PokemonListMessage_SetPkmName(work, work->message, 0, work->pkm);
     PokemonListMessage_SetStatName(work, work->message, 1, stat);
-    PokemonList_ShowMessage(work, msgId, TRUE, PokemonList_MessageDoneItem);
+    PokemonList_ShowMessage(work, messageId, TRUE, PokemonList_MessageDoneItem);
     PokemonListMessage_FreeWordSet(work, work->message);
 }

@@ -427,7 +427,7 @@ u32 TrainerData_GetParam(int trainerId, TrainerDataParam param) {
     return value;
 }
 
-BOOL TrainerMessage_CheckExists(int trainerId, u32 msgId, HeapID heapId) {
+BOOL TrainerMessage_CheckExists(int trainerId, u32 messageId, HeapID heapId) {
     ArcTool *handle;
     u32 size;
     u16 offset;
@@ -440,7 +440,7 @@ BOOL TrainerMessage_CheckExists(int trainerId, u32 msgId, HeapID heapId) {
         handle = GFL_ArcSystemCreateFileHandle(ARCID_TRTBL, heapId);
         while (offset != size) {
             GFL_ArcToolReadRange(handle, 0, offset, sizeof(pair), pair);
-            if (pair[0] == trainerId && pair[1] == msgId) {
+            if (pair[0] == trainerId && pair[1] == messageId) {
                 exists = TRUE;
                 break;
             }
@@ -450,15 +450,15 @@ BOOL TrainerMessage_CheckExists(int trainerId, u32 msgId, HeapID heapId) {
             offset += sizeof(pair);
         }
         GFL_ArcToolFree(handle);
-    } else if (msgId == TRMSG_LOSE || msgId == TRMSG_WIN) {
+    } else if (messageId == TRMSG_LOSE || messageId == TRMSG_WIN) {
         exists = TRUE;
     }
     return exists;
 }
 
-void TrainerMessage_Load(int trainerId, u32 msgId, StrBuf *stringBuffer, HeapID heapId) {
+void TrainerMessage_Load(int trainerId, u32 messageId, StrBuf *stringBuffer, HeapID heapId) {
     ArcTool *handle;
-    MsgData *msgData;
+    MsgData *messageData;
     u32 size;
     int offsetsSize;
     u16 offset;
@@ -466,42 +466,42 @@ void TrainerMessage_Load(int trainerId, u32 msgId, StrBuf *stringBuffer, HeapID 
     u8 battleInst = TrainerUtil_IsIDBattleInst(trainerId);
 
     if (battleInst == FALSE) {
-        msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TRMSG_FILE, heapId);
+        messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TRMSG_FILE, heapId);
         size = GFL_ArcSystemGetDataLength(ARCID_TRTBL, 0);
         offsetsSize = GFL_ArcSystemGetDataLength(ARCID_TRTBLOFS, 0);
         if (offsetsSize < trainerId * 2) {
             GFL_StringBufClear(stringBuffer);
-            GFL_MessageDataFree(msgData);
+            GFL_MessageDataFree(messageData);
             return;
         }
         GFL_ArcSystemReadRange(&offset, ARCID_TRTBLOFS, 0, trainerId * 2, sizeof(offset));
         handle = GFL_ArcSystemCreateFileHandle(ARCID_TRTBL, heapId);
         while (offset != size) {
             GFL_ArcToolReadRange(handle, 0, offset, sizeof(pair), pair);
-            if (pair[0] == trainerId && pair[1] == msgId) {
-                GFL_MessageDataLoadStringBuffer(msgData, offset / sizeof(pair), stringBuffer);
+            if (pair[0] == trainerId && pair[1] == messageId) {
+                GFL_MessageDataLoadStringBuffer(messageData, offset / sizeof(pair), stringBuffer);
                 break;
             }
             offset += sizeof(pair);
         }
         GFL_ArcToolFree(handle);
-        GFL_MessageDataFree(msgData);
+        GFL_MessageDataFree(messageData);
         if (offset == size) {
             GFL_StringBufClear(stringBuffer);
         }
     } else if (battleInst == TRUE) {
-        msgData = NULL;
-        switch (msgId) {
+        messageData = NULL;
+        switch (messageId) {
         case TRMSG_START:
-            msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TRMSG_BATTLE_INST_START_FILE, heapId);
+            messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TRMSG_BATTLE_INST_START_FILE, heapId);
             break;
         case TRMSG_LOSE:
-            msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TRMSG_BATTLE_INST_LOSE_FILE, heapId);
+            messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TRMSG_BATTLE_INST_LOSE_FILE, heapId);
             break;
         }
-        if (msgData != NULL) {
-            GFL_MessageDataLoadStringBuffer(msgData, trainerId - TRAINER_ID_BATTLE_INST_START, stringBuffer);
-            GFL_MessageDataFree(msgData);
+        if (messageData != NULL) {
+            GFL_MessageDataLoadStringBuffer(messageData, trainerId - TRAINER_ID_BATTLE_INST_START, stringBuffer);
+            GFL_MessageDataFree(messageData);
         }
     }
 }
@@ -603,10 +603,10 @@ void TrainerUtil_LoadTrainer(GameData *gameData, int trainerId, BtlSetupTrainer 
         GFL_StringBufLoadString(trainer->name,
                                 getPtrToRivalName(getHollow_RivalData(GameData_GetSaveControl(gameData))));
     } else {
-        MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TRNAME_FILE, heapId);
+        MsgData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TRNAME_FILE, heapId);
 
-        GFL_MessageDataLoadStringBuffer(msgData, trainerId, trainer->name);
-        GFL_MessageDataFree(msgData);
+        GFL_MessageDataLoadStringBuffer(messageData, trainerId, trainer->name);
+        GFL_MessageDataFree(messageData);
     }
     MIi_CpuCopy16(data->items, trainer->items, sizeof(trainer->items));
     EasyChatData_Clear(&trainer->windowWords);
@@ -644,100 +644,101 @@ void TrainerUtil_LoadParty(int trainerId, PokeParty *party, HeapID heapId) {
 
     switch (data->partyKind) {
     case 0: {
-        TrainerPokemon *poke = pokes;
+        TrainerPokemon *pokemon = pokes;
 
         for (i = 0; i < data->pokemonCount; i++) {
 #ifdef BUGFIX
             pidBase = trainerPidBase;
 #endif
-            TrainerUtil_CalculationBasePID(poke[i].species, poke[i].form, poke[i].genderAbility, &pidBase, heapId);
-            rnd = poke[i].difficulty + poke[i].level + poke[i].species + trainerId;
+            TrainerUtil_CalculationBasePID(pokemon[i].species, pokemon[i].form, pokemon[i].genderAbility, &pidBase,
+                                           heapId);
+            rnd = pokemon[i].difficulty + pokemon[i].level + pokemon[i].species + trainerId;
             MATH_InitRand32(&rand, rnd);
             for (j = 0; j < data->trainerClass; j++) {
                 rnd = MATH_Rand32(&rand, 0x10000);
             }
             rnd = (rnd << 8) + pidBase;
-            iv = poke[i].difficulty * 31 / 255;
-            PokemonParty_CreatePkm(pkm, poke[i].species, poke[i].level, PKM_ID_NOT_SHINY,
+            iv = pokemon[i].difficulty * 31 / 255;
+            PokemonParty_CreatePkm(pkm, pokemon[i].species, pokemon[i].level, PKM_ID_NOT_SHINY,
                                    PACK_IVS(iv, iv, iv, iv, iv, iv), rnd);
-            TrainerUtil_SetupPkm(trainerId, pkm, poke[i].form, poke[i].genderAbility);
+            TrainerUtil_SetupPkm(trainerId, pkm, pokemon[i].form, pokemon[i].genderAbility);
             PokemonParty_AddPkm(party, pkm);
         }
         break;
     }
     case PARTY_MOVES: {
-        TrainerPokemonMoves *poke = pokes;
+        TrainerPokemonMoves *pokemon = pokes;
 
         for (i = 0; i < data->pokemonCount; i++) {
 #ifdef BUGFIX
             pidBase = trainerPidBase;
 #endif
-            TrainerUtil_CalculationBasePID(poke[i].base.species, poke[i].base.form, poke[i].base.genderAbility,
+            TrainerUtil_CalculationBasePID(pokemon[i].base.species, pokemon[i].base.form, pokemon[i].base.genderAbility,
                                            &pidBase, heapId);
-            rnd = poke[i].base.difficulty + poke[i].base.level + poke[i].base.species + trainerId;
+            rnd = pokemon[i].base.difficulty + pokemon[i].base.level + pokemon[i].base.species + trainerId;
             MATH_InitRand32(&rand, rnd);
             for (j = 0; j < data->trainerClass; j++) {
                 rnd = MATH_Rand32(&rand, 0x10000);
             }
             rnd = (rnd << 8) + pidBase;
-            iv = poke[i].base.difficulty * 31 / 255;
-            PokemonParty_CreatePkm(pkm, poke[i].base.species, poke[i].base.level, PKM_ID_NOT_SHINY,
+            iv = pokemon[i].base.difficulty * 31 / 255;
+            PokemonParty_CreatePkm(pkm, pokemon[i].base.species, pokemon[i].base.level, PKM_ID_NOT_SHINY,
                                    PACK_IVS(iv, iv, iv, iv, iv, iv), rnd);
             for (j = 0; j < 4; j++) {
-                PokemonParty_SetMove(pkm, poke[i].moves[j], j);
+                PokemonParty_SetMove(pkm, pokemon[i].moves[j], j);
             }
-            TrainerUtil_SetupPkm(trainerId, pkm, poke[i].base.form, poke[i].base.genderAbility);
+            TrainerUtil_SetupPkm(trainerId, pkm, pokemon[i].base.form, pokemon[i].base.genderAbility);
             PokemonParty_AddPkm(party, pkm);
         }
         break;
     }
     case PARTY_ITEMS: {
-        TrainerPokemonItem *poke = pokes;
+        TrainerPokemonItem *pokemon = pokes;
 
         for (i = 0; i < data->pokemonCount; i++) {
 #ifdef BUGFIX
             pidBase = trainerPidBase;
 #endif
-            TrainerUtil_CalculationBasePID(poke[i].base.species, poke[i].base.form, poke[i].base.genderAbility,
+            TrainerUtil_CalculationBasePID(pokemon[i].base.species, pokemon[i].base.form, pokemon[i].base.genderAbility,
                                            &pidBase, heapId);
-            rnd = poke[i].base.difficulty + poke[i].base.level + poke[i].base.species + trainerId;
+            rnd = pokemon[i].base.difficulty + pokemon[i].base.level + pokemon[i].base.species + trainerId;
             MATH_InitRand32(&rand, rnd);
             for (j = 0; j < data->trainerClass; j++) {
                 rnd = MATH_Rand32(&rand, 0x10000);
             }
             rnd = (rnd << 8) + pidBase;
-            iv = poke[i].base.difficulty * 31 / 255;
-            PokemonParty_CreatePkm(pkm, poke[i].base.species, poke[i].base.level, PKM_ID_NOT_SHINY,
+            iv = pokemon[i].base.difficulty * 31 / 255;
+            PokemonParty_CreatePkm(pkm, pokemon[i].base.species, pokemon[i].base.level, PKM_ID_NOT_SHINY,
                                    PACK_IVS(iv, iv, iv, iv, iv, iv), rnd);
-            PokemonParty_SetParam(pkm, PKM_PARAM_ITEM, poke[i].item);
-            TrainerUtil_SetupPkm(trainerId, pkm, poke[i].base.form, poke[i].base.genderAbility);
+            PokemonParty_SetParam(pkm, PKM_PARAM_ITEM, pokemon[i].item);
+            TrainerUtil_SetupPkm(trainerId, pkm, pokemon[i].base.form, pokemon[i].base.genderAbility);
             PokemonParty_AddPkm(party, pkm);
         }
         break;
     }
     case PARTY_MOVES | PARTY_ITEMS: {
-        TrainerPokemonItemMoves *poke = pokes;
+        TrainerPokemonItemMoves *pokemon = pokes;
 
         for (i = 0; i < data->pokemonCount; i++) {
 #ifdef BUGFIX
             pidBase = trainerPidBase;
 #endif
-            TrainerUtil_CalculationBasePID(poke[i].base.species, poke[i].base.form, poke[i].base.genderAbility,
+            TrainerUtil_CalculationBasePID(pokemon[i].base.species, pokemon[i].base.form, pokemon[i].base.genderAbility,
                                            &pidBase, heapId);
-            rnd = poke[i].base.difficulty + poke[i].base.level + poke[i].base.species + trainerId;
+            rnd = pokemon[i].base.difficulty + pokemon[i].base.level + pokemon[i].base.species + trainerId;
             MATH_InitRand32(&rand, rnd);
             for (j = 0; j < data->trainerClass; j++) {
                 rnd = MATH_Rand32(&rand, 0x10000);
             }
             rnd = (rnd << 8) + pidBase;
-            iv = poke[i].base.difficulty * 31 / 255;
-            PokemonParty_CreatePkm(pkm, poke[i].base.species, poke[i].base.level, PKM_ID_NOT_SHINY,
+            iv = pokemon[i].base.difficulty * 31 / 255;
+            PokemonParty_CreatePkm(pkm, pokemon[i].base.species, pokemon[i].base.level, PKM_ID_NOT_SHINY,
                                    PACK_IVS(iv, iv, iv, iv, iv, iv), rnd);
-            PokemonParty_SetParam(pkm, PKM_PARAM_ITEM, poke[i].item);
+            PokemonParty_SetParam(pkm, PKM_PARAM_ITEM, pokemon[i].item);
             for (j = 0; j < 4; j++) {
-                PokemonParty_SetMove(pkm, poke[i].moves[j], j);
+                PokemonParty_SetMove(pkm, pokemon[i].moves[j], j);
             }
-            TrainerUtil_SetupPkm(trainerId, pkm, poke[i].base.form, poke[i].base.genderAbility);
+            TrainerUtil_SetupPkm(trainerId, pkm, pokemon[i].base.form, pokemon[i].base.genderAbility);
             PokemonParty_AddPkm(party, pkm);
         }
         break;

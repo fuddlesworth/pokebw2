@@ -21,10 +21,10 @@ void PrintStringAligned(PrintWindow *window, PrintQueue *queue, u16 x, u16 y, co
 // Prints "number1/number2" with the slash centered at x
 void PrintFraction(PrintWindow *window, PrintQueue *queue, Font *font, u16 x, u16 y, u16 color, s32 number1,
                    s32 number2, HeapID heapId) {
-    MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_FRACTION, heapId);
+    MsgData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_FRACTION, heapId);
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(heapId);
     StrBuf *buf = GFL_StringBufCreate(10, heapId);
-    StrBuf *label = GFL_MessageDataLoadStringBufferNew(msgData, Fraction_Text_Slash);
+    StrBuf *label = GFL_MessageDataLoadStringBufferNew(messageData, Fraction_Text_Slash);
     u16 width = GFL_FontGetBlockWidth(label, font, 0);
     StrBuf *numberFormat;
 
@@ -32,13 +32,13 @@ void PrintFraction(PrintWindow *window, PrintQueue *queue, Font *font, u16 x, u1
     x -= GetStringWidthForAlign(label, font, PRINT_ALIGN_CENTER);
     GFL_StringBufFree(label);
 
-    numberFormat = GFL_MessageDataLoadStringBufferNew(msgData, Fraction_Text_Numerator);
+    numberFormat = GFL_MessageDataLoadStringBufferNew(messageData, Fraction_Text_Numerator);
     WordSetNumber(wordSet, 0, number1, 8, 0, TRUE);
     GFL_WordSetFormatStringBuffer(wordSet, buf, numberFormat);
     PrintStringAligned(window, queue, x, y, buf, font, color, PRINT_ALIGN_RIGHT);
     GFL_StringBufFree(numberFormat);
 
-    numberFormat = GFL_MessageDataLoadStringBufferNew(msgData, Fraction_Text_Denominator);
+    numberFormat = GFL_MessageDataLoadStringBufferNew(messageData, Fraction_Text_Denominator);
     WordSetNumber(wordSet, 0, number2, 8, 0, TRUE);
     GFL_WordSetFormatStringBuffer(wordSet, buf, numberFormat);
     PrintStringAligned(window, queue, x + width, y, buf, font, color, PRINT_ALIGN_LEFT);
@@ -46,7 +46,7 @@ void PrintFraction(PrintWindow *window, PrintQueue *queue, Font *font, u16 x, u1
 
     GFL_StringBufFree(buf);
     GFL_WordSetSystemFree(wordSet);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
 }
 
 // The offset to subtract from x: the whole width to align right, half of it to center

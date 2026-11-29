@@ -312,6 +312,6 @@ void MusicalItemDraw_GetItemOffset(MusicalItemDraw *item, s32 *offset) {
     MusicalItemData_GetOffset(item->data, offset);
 }
 
-MusItemData *MusicalItemDraw_GetItemData(MusItemDrawSys *sys) {
+MusicalItemTable *MusicalItemDraw_GetItemData(MusItemDrawSys *sys) {
     return sys->itemData;
 }

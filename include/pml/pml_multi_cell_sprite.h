@@ -20,7 +20,7 @@ typedef struct {
     u32 character;
     u32 palette;
     u32 cells;
-    u32 cellAnime;
+    u32 cellAnim;
     u32 multiCells;
     u32 multiCellAnim;
     u32 bin;
@@ -66,7 +66,7 @@ void MultiCellSpriteSystem_DisableOrtho(MultiCellSpriteSystem *system);
 // closes, and the task manager that runs the sprites' fades, which an app clears while it adds sprites
 void MultiCellSpriteSystem_OpenArc(MultiCellSpriteSystem *system, u32 arcId);
 void MultiCellSpriteSystem_CloseArc(MultiCellSpriteSystem *system);
-void MultiCellSpriteSystem_SetTCBManager(MultiCellSpriteSystem *system, TCBManager *tcbMgr);
+void MultiCellSpriteSystem_SetTCBManager(MultiCellSpriteSystem *system, TCBManager *tcbManager);
 void MultiCellSpriteSystem_SetLoadCallback(MultiCellSpriteSystem *system, MultiCellSpriteLoadCallback callback,
                                            u32 work);
 void MultiCellSprite_Reload(MultiCellSpriteSystem *system, MULTI_CELL_SPRITE *multiCellSprite,

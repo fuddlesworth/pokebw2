@@ -14,7 +14,7 @@ typedef void (*VramLoadFunction)(const void *src, u32 offset, u32 size);
 static u32 GFL_BGSystemLoadNCGRStaticCore(void *file, u32 bg, u32 offset, u32 size, BOOL compressed);
 static u32 GFL_BGSystemLoadNCGRDynamicCore(void *file, u32 bg, u32 size);
 static u32 unpackAndLoadOBJChar(void *file, u32 engine, u32 offset, u32 size);
-static void GFL_BGSystemLoadNSCR(void *file, u32 bg, u32 offset, u32 palOffset, u32 size, BOOL async);
+static void GFL_BGSystemLoadNSCR(void *file, u32 bg, u32 offset, u32 paletteOffset, u32 size, BOOL async);
 static void GFL_BGSystemLoadNCLR(void *file, u32 type, u32 srcOffset, u32 offset, u32 size);
 
 // The unused image-loader table belongs here by adjacency to the related OBJ and palette dispatch tables.
@@ -134,49 +134,49 @@ void loadBGScreenToVramByFileNoReserveNegAlign(ArcTool *arc, u32 fileId, u32 bg,
     GFL_BGSystemLoadNSCR(file, bg, offset, 0, size, FALSE);
 }
 
-void loadBGScreenToVramByNarcNoReserve(u32 arcId, u32 fileId, u8 bg, u32 offset, u32 palOffset, u32 size,
+void loadBGScreenToVramByNarcNoReserve(u32 arcId, u32 fileId, u8 bg, u32 offset, u32 paletteOffset, u32 size,
                                        BOOL compressed, HeapID heapId) {
     void *file = GFL_ArcSystemReadHeapNewLZ(arcId, fileId, compressed, heapId);
 
-    GFL_BGSystemLoadNSCR(file, bg, offset, palOffset, size, FALSE);
+    GFL_BGSystemLoadNSCR(file, bg, offset, paletteOffset, size, FALSE);
 }
 
-void GFL_G2DIOLoadNSCRSync(ArcTool *arc, u32 fileId, u8 bg, u32 offset, u32 palOffset, u32 size, BOOL compressed,
+void GFL_G2DIOLoadNSCRSync(ArcTool *arc, u32 fileId, u8 bg, u32 offset, u32 paletteOffset, u32 size, BOOL compressed,
                            HeapID heapId) {
     void *file = GFL_ArcToolReadHeapNewLZ(arc, fileId, compressed, heapId);
 
-    GFL_BGSystemLoadNSCR(file, bg, offset, palOffset, size, FALSE);
+    GFL_BGSystemLoadNSCR(file, bg, offset, paletteOffset, size, FALSE);
 }
 
-void GFL_G2DIOLoadNSCRAsync(ArcTool *arc, u32 fileId, u8 bg, u32 offset, u32 palOffset, u32 size, BOOL compressed,
+void GFL_G2DIOLoadNSCRAsync(ArcTool *arc, u32 fileId, u8 bg, u32 offset, u32 paletteOffset, u32 size, BOOL compressed,
                             HeapID heapId) {
     void *file = GFL_ArcToolReadHeapNewLZ(arc, fileId, compressed, heapId);
 
-    GFL_BGSystemLoadNSCR(file, bg, offset, palOffset, size, TRUE);
+    GFL_BGSystemLoadNSCR(file, bg, offset, paletteOffset, size, TRUE);
 }
 
 // Loads a screen file to a BG's screen, through its screen buffer if it has one, adding palOffset to each entry
-static void GFL_BGSystemLoadNSCR(void *file, u32 bg, u32 offset, u32 palOffset, u32 size, BOOL async) {
+static void GFL_BGSystemLoadNSCR(void *file, u32 bg, u32 offset, u32 paletteOffset, u32 size, BOOL async) {
     NNSG2dScreenData *screen;
 
     if (NNS_G2dGetUnpackedScreenData(file, &screen)) {
         if (size == 0) {
             size = screen->szByte;
         }
-        if (palOffset != 0) {
+        if (paletteOffset != 0) {
             if (GFL_BGSystemGetBGColorPaletteMode(bg) == GX_BG_COLORMODE_16) {
                 u32 i;
                 u16 *entries = (u16 *)screen->rawData;
 
                 for (i = 0; i < size / 2; i++) {
-                    entries[i] += (u16)palOffset;
+                    entries[i] += (u16)paletteOffset;
                 }
             } else {
                 u32 i;
                 u8 *entries = (u8 *)screen->rawData;
 
                 for (i = 0; i < size; i++) {
-                    entries[i] += (u8)palOffset;
+                    entries[i] += (u8)paletteOffset;
                 }
             }
         }

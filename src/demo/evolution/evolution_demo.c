@@ -186,7 +186,7 @@ typedef struct {
     BmpWin *window;
     BmpWin *blankWindow;
     u32 frameChars;
-    MsgData *msgData;
+    MsgData *messageData;
     MsgData *moveMessageData;
     StrBuf *message;
     KeyCursor *keyCursor;
@@ -244,8 +244,8 @@ static void EvolutionDemo_InitMessage(EvolutionDemoParam *param, EvolutionDemoWo
 static void EvolutionDemo_FreeMessage(EvolutionDemoParam *param, EvolutionDemoWork *work);
 static void EvolutionDemo_UpdateMessage(EvolutionDemoParam *param, EvolutionDemoWork *work);
 static BOOL EvolutionDemo_OnPrintEvent(u32 event);
-static void EvolutionDemo_Print(EvolutionDemoWork *work, MsgData *msgData, u32 messageId, PrintStreamCallback callback,
-                                u32 type0, void *word0, u32 type1, void *word1);
+static void EvolutionDemo_Print(EvolutionDemoWork *work, MsgData *messageData, u32 messageId,
+                                PrintStreamCallback callback, u32 type0, void *word0, u32 type1, void *word1);
 static BOOL EvolutionDemo_IsPrintDone(EvolutionDemoWork *work);
 static BOOL EvolutionDemo_WaitButton(EvolutionDemoWork *work);
 static void EvolutionDemo_ClearWindow(EvolutionDemoWork *work, u8 color);
@@ -255,7 +255,7 @@ static void EvolutionDemo_FreeMenu(EvolutionDemoParam *param, EvolutionDemoWork 
 static void EvolutionDemo_SetMenuChoices(EvolutionDemoWork *work, MsgData *messageData0, u32 messageId0, u32 type00,
                                          void *word00, u32 type10, void *word10, MsgData *messageData1, u32 messageId1,
                                          u32 type01, void *word01, u32 type11, void *word11);
-static StrBuf *EvolutionDemo_FormatMessage(HeapID heapId, MsgData *msgData, u32 messageId, u32 type0, void *word0,
+static StrBuf *EvolutionDemo_FormatMessage(HeapID heapId, MsgData *messageData, u32 messageId, u32 type0, void *word0,
                                            u32 type1, void *word1);
 static void EvolutionDemo_MakeShedinja(EvolutionDemoParam *param, EvolutionDemoWork *work);
 static void EvolutionDemo_RemoveHeldItem(EvolutionDemoParam *param, EvolutionDemoWork *work);
@@ -361,7 +361,7 @@ static BOOL EvolutionDemo_Main(GameProc *proc, u32 *state, void *param, void *da
         work->state = EVOLUTION_DEMO_PRINT_EVOLVING;
         break;
     case EVOLUTION_DEMO_PRINT_EVOLVING:
-        EvolutionDemo_Print(work, work->msgData, EvolutionDemo_Text_WhatEvolving, NULL, WORD_NICKNAME, work->pkm,
+        EvolutionDemo_Print(work, work->messageData, EvolutionDemo_Text_WhatEvolving, NULL, WORD_NICKNAME, work->pkm,
                             WORD_NONE, NULL);
         work->state = EVOLUTION_DEMO_WAIT_EVOLVING;
         break;
@@ -465,7 +465,7 @@ static BOOL EvolutionDemo_Main(GameProc *proc, u32 *state, void *param, void *da
         work->state = EVOLUTION_DEMO_PRINT_EVOLVED;
         break;
     case EVOLUTION_DEMO_PRINT_EVOLVED:
-        EvolutionDemo_Print(work, work->msgData, EvolutionDemo_Text_CongratulationsEvolvedInto, NULL,
+        EvolutionDemo_Print(work, work->messageData, EvolutionDemo_Text_CongratulationsEvolvedInto, NULL,
                             WORD_STRING_BUFFER, work->nickname, WORD_SPECIES, work->pkm);
         work->state = EVOLUTION_DEMO_WAIT_EVOLVED;
         break;
@@ -496,8 +496,8 @@ static BOOL EvolutionDemo_Main(GameProc *proc, u32 *state, void *param, void *da
         work->state = EVOLUTION_DEMO_PRINT_CANCELLED;
         break;
     case EVOLUTION_DEMO_PRINT_CANCELLED:
-        EvolutionDemo_Print(work, work->msgData, EvolutionDemo_Text_HuhStoppedEvolving, NULL, WORD_NICKNAME, work->pkm,
-                            WORD_NONE, NULL);
+        EvolutionDemo_Print(work, work->messageData, EvolutionDemo_Text_HuhStoppedEvolving, NULL, WORD_NICKNAME,
+                            work->pkm, WORD_NONE, NULL);
         work->state = EVOLUTION_DEMO_WAIT_CANCELLED;
         break;
     case EVOLUTION_DEMO_WAIT_CANCELLED:
@@ -1141,7 +1141,7 @@ static void EvolutionDemo_InitMessage(EvolutionDemoParam *param, EvolutionDemoWo
     BmpWindow_FlushMap(window);
     GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
     work->frameChars = LoadCursorImageEndOfHeap(1, 2, 0, work->graphicHeapId);
-    work->msgData =
+    work->messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_EVOLUTION_DEMO, work->graphicHeapId);
     work->moveMessageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MOVE_LEARNING, work->graphicHeapId);
@@ -1164,7 +1164,7 @@ static void EvolutionDemo_FreeMessage(EvolutionDemoParam *param, EvolutionDemoWo
     if (work->message != NULL) {
         GFL_StringBufFree(work->message);
     }
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_MessageDataFree(work->moveMessageData);
     GFL_BGSystemFreeCharMemory(1, CHAR_POSITION(work->frameChars), CHAR_SIZE(work->frameChars));
     BmpWindow_Free(work->window);
@@ -1188,10 +1188,11 @@ static BOOL EvolutionDemo_OnPrintEvent(u32 event) {
 }
 
 // Prints a message with up to two words, WORD_*
-static void EvolutionDemo_Print(EvolutionDemoWork *work, MsgData *msgData, u32 messageId, PrintStreamCallback callback,
-                                u32 type0, void *word0, u32 type1, void *word1) {
+static void EvolutionDemo_Print(EvolutionDemoWork *work, MsgData *messageData, u32 messageId,
+                                PrintStreamCallback callback, u32 type0, void *word0, u32 type1, void *word1) {
     EvolutionDemo_ClearWindow(work, 15);
-    work->message = EvolutionDemo_FormatMessage(work->graphicHeapId, msgData, messageId, type0, word0, type1, word1);
+    work->message =
+        EvolutionDemo_FormatMessage(work->graphicHeapId, messageData, messageId, type0, word0, type1, word1);
     work->printStream =
         PrintStream_CreateWithCallback(work->window, 0, 0, work->message, work->font, TextSpeed_GetCurrentWait(),
                                        work->tcbExManager, 2, work->graphicHeapId, 15, callback);
@@ -1313,7 +1314,7 @@ static void EvolutionDemo_SetMenuChoices(EvolutionDemoWork *work, MsgData *messa
         EvolutionDemo_FormatMessage(work->graphicHeapId, messageData1, messageId1, type01, word01, type11, word11);
 }
 
-static StrBuf *EvolutionDemo_FormatMessage(HeapID heapId, MsgData *msgData, u32 messageId, u32 type0, void *word0,
+static StrBuf *EvolutionDemo_FormatMessage(HeapID heapId, MsgData *messageData, u32 messageId, u32 type0, void *word0,
                                            u32 type1, void *word1) {
     StrBuf *message;
     StrBuf *format;
@@ -1322,9 +1323,9 @@ static StrBuf *EvolutionDemo_FormatMessage(HeapID heapId, MsgData *msgData, u32 
     u32 i;
 
     if (type0 == WORD_NONE && type1 == WORD_NONE) {
-        message = GFL_MessageDataLoadStringBufferNew(msgData, messageId);
+        message = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
     } else {
-        format = GFL_MessageDataLoadStringBufferNew(msgData, messageId);
+        format = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
         wordSet = GFL_WordSetSystemCreateDefault(heapId);
         words[0].type = type0;
         words[0].value = word0;

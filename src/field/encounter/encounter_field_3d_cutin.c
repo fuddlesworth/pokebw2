@@ -140,8 +140,8 @@ typedef struct {
     char paletteName[0x14];
     u8 resource;
     u8 charFile;
-    u8 palFile;
-    u8 palOffset;
+    u8 paletteFile;
+    u8 paletteOffset;
     u8 width;
     u8 height;
     u8 srcStride;
@@ -323,8 +323,8 @@ static void Field3DCiFadeState_Set(Field3DCiFade *fade, u32 flags, int from, int
 static void Field3DCiFade_Free(Field3DCiFade *fade);
 static BOOL Field3DCiFade_IsRunning(Field3DCiFade *fade);
 static void Field3DCutin_ConvG2DToG3D(Fld3DCi *ci, const char *texName, const char *paletteName, u32 charFile,
-                                      u32 palFile, u8 width, u8 height, u8 srcStride, u8 srcOffset, u8 resource,
-                                      u8 palOffset);
+                                      u32 paletteFile, u8 width, u8 height, u8 srcStride, u8 srcOffset, u8 resource,
+                                      u8 paletteOffset);
 static BOOL EventFieldEffectCutinSub_ControlEffect(GameEvent *event, Fld3DCi *ci);
 static GameEventReturnCode EventFieldEffectCutinSub_Callback(GameEvent *event, u32 *state, void *work);
 static GameEventReturnCode EventField3DCiBitmapConv_Callback(GameEvent *event, u32 *state, void *work);
@@ -1080,7 +1080,7 @@ static void EventFieldEffectPokemonSpriteSub_ConvertSprite(Fld3DCi *ci) {
     u32 texAddr;
     u32 palAddr;
     u32 charFile;
-    u32 palFile;
+    u32 paletteFile;
     int tile;
     NNSGfdTexKey texKey;
     NNSGfdPlttKey paletteKey;
@@ -1094,13 +1094,13 @@ static void EventFieldEffectPokemonSpriteSub_ConvertSprite(Fld3DCi *ci) {
     param = &ci->param.pokemonSprite;
     charFile = GetPokemonSingleCellCharacterDataNumber(GetPokemonGraphicsARCID(), param->species, param->form,
                                                        param->sex, param->rare, 0, param->egg);
-    palFile = GetPokemonPaletteDataNumber(GetPokemonGraphicsARCID(), param->species, param->form, param->sex,
-                                          param->rare, 0, param->egg);
+    paletteFile = GetPokemonPaletteDataNumber(GetPokemonGraphicsARCID(), param->species, param->form, param->sex,
+                                              param->rare, 0, param->egg);
     tile = 0;
     ci->character = NULL;
     ci->palette = NULL;
     ci->charData = GFL_G2DIOReadOBJNCGR(GetPokemonGraphicsARCID(), charFile, TRUE, &ci->character, heapId);
-    ci->paletteData = GFL_G2DIOReadNCLR(GetPokemonGraphicsARCID(), palFile, &ci->palette, heapId);
+    ci->paletteData = GFL_G2DIOReadNCLR(GetPokemonGraphicsARCID(), paletteFile, &ci->palette, heapId);
     charRaw = ci->character->pRawData;
     pixels = GFL_BitmapGetPixelData(ci->bitmap);
     MIi_CpuClear32(0, pixels, 0x2000);
@@ -1203,8 +1203,8 @@ static BOOL Field3DCutin_IsNoFadeOutEffect(u16 effectId) {
 }
 
 static void Field3DCutin_ConvG2DToG3D(Fld3DCi *ci, const char *texName, const char *paletteName, u32 charFile,
-                                      u32 palFile, u8 width, u8 height, u8 srcStride, u8 srcOffset, u8 resource,
-                                      u8 palOffset) {
+                                      u32 paletteFile, u8 width, u8 height, u8 srcStride, u8 srcOffset, u8 resource,
+                                      u8 paletteOffset) {
     G3DResource *res;
     NNSG3dResTex *tex;
     u32 texAddr;
@@ -1224,7 +1224,7 @@ static void Field3DCutin_ConvG2DToG3D(Fld3DCi *ci, const char *texName, const ch
     ci->character = NULL;
     ci->palette = NULL;
     ci->charData = GFL_G2DIOReadBGNCGR(ARCID_FLD3D_CI, charFile, TRUE, &ci->character, heapId);
-    ci->paletteData = GFL_G2DIOReadNCLR(ARCID_FLD3D_CI, palFile, &ci->palette, heapId);
+    ci->paletteData = GFL_G2DIOReadNCLR(ARCID_FLD3D_CI, paletteFile, &ci->palette, heapId);
     charRaw = ci->character->pRawData;
     pixels = GFL_BitmapGetPixelData(ci->bitmap);
     MIi_CpuClear32(0, pixels, width * height * 32);
@@ -1236,8 +1236,8 @@ static void Field3DCutin_ConvG2DToG3D(Fld3DCi *ci, const char *texName, const ch
     GFL_BitmapMakeLinear(ci->bitmap, FALSE, heapId);
     NNS_GfdRegisterNewVramTransferTask(NNS_GFD_DST_3D_TEX_VRAM, texAddr, GFL_BitmapGetPixelData(ci->bitmap),
                                        width * height * 32);
-    NNS_GfdRegisterNewVramTransferTask(NNS_GFD_DST_3D_TEX_PLTT, palAddr, (u8 *)ci->palette->pRawData + palOffset * 32,
-                                       32);
+    NNS_GfdRegisterNewVramTransferTask(NNS_GFD_DST_3D_TEX_PLTT, palAddr,
+                                       (u8 *)ci->palette->pRawData + paletteOffset * 32, 32);
     GFL_HeapGetFreeSize(ci->heapId);
 }
 
@@ -1289,7 +1289,7 @@ static GameEventReturnCode EventFieldEffectCutinSub_Callback(GameEvent *event, u
     Fld3DCi *ci = data->ci;
     CutinParam *param;
     u32 charFile;
-    u32 palFile;
+    u32 paletteFile;
 
     GSYS_GetField(gsys);
     param = &ci->param.cutin;
@@ -1308,23 +1308,23 @@ static GameEventReturnCode EventFieldEffectCutinSub_Callback(GameEvent *event, u
         if (param->flag == 1) {
             if (getTrainerGender(info) == GENDER_MALE) {
                 charFile = 0x2f;
-                palFile = 0x48;
+                paletteFile = 0x48;
             } else {
                 charFile = 0x32;
-                palFile = 0x4a;
+                paletteFile = 0x4a;
             }
             *state = CUTIN_STATE_NAME_DOWN;
         } else {
             if (getTrainerGender(info) == GENDER_MALE) {
                 charFile = 0x30;
-                palFile = 0x49;
+                paletteFile = 0x49;
             } else {
                 charFile = 0x33;
-                palFile = 0x4b;
+                paletteFile = 0x4b;
             }
             (*state)++;
         }
-        Field3DCutin_ConvG2DToG3D(ci, "trsw_hero01", "trsw_hero01_pl", charFile, palFile, 16, 16, 16, 0, 0, 0);
+        Field3DCutin_ConvG2DToG3D(ci, "trsw_hero01", "trsw_hero01_pl", charFile, paletteFile, 16, 16, 16, 0, 0, 0);
         break;
     case CUTIN_STATE_HERO_2:
         GFL_BitmapFree(ci->bitmap);
@@ -1333,12 +1333,12 @@ static GameEventReturnCode EventFieldEffectCutinSub_Callback(GameEvent *event, u
         ci->bitmap = GFL_BitmapCreate(16, 16, 32, ci->heapId);
         if (getTrainerGender(info) == GENDER_MALE) {
             charFile = 0x31;
-            palFile = 0x49;
+            paletteFile = 0x49;
         } else {
             charFile = 0x34;
-            palFile = 0x4b;
+            paletteFile = 0x4b;
         }
-        Field3DCutin_ConvG2DToG3D(ci, "trsw_hero02", "trsw_hero02_pl", charFile, palFile, 16, 16, 16, 0, 0, 1);
+        Field3DCutin_ConvG2DToG3D(ci, "trsw_hero02", "trsw_hero02_pl", charFile, paletteFile, 16, 16, 16, 0, 0, 1);
         (*state)++;
         break;
     case CUTIN_STATE_NAME_DOWN:
@@ -1397,8 +1397,8 @@ static GameEventReturnCode EventField3DCiBitmapConv_Callback(GameEvent *event, u
         }
         ci->bitmap = GFL_BitmapCreate(width, height, 32, ci->heapId);
         entry = (Field3DCiBitmapEntry *)((u8 *)param->entries + offset);
-        Field3DCutin_ConvG2DToG3D(ci, entry->texName, entry->paletteName, entry->charFile, entry->palFile, width,
-                                  height, srcStride, srcOffset, entry->resource, entry->palOffset);
+        Field3DCutin_ConvG2DToG3D(ci, entry->texName, entry->paletteName, entry->charFile, entry->paletteFile, width,
+                                  height, srcStride, srcOffset, entry->resource, entry->paletteOffset);
         GFL_HeapFree(ci->charData);
         GFL_HeapFree(ci->paletteData);
         GFL_BitmapFree(ci->bitmap);
@@ -1462,7 +1462,7 @@ static void NNS_G3DNormalizeName(NNSG3dResName *dest, const char *name) {
 static void EventFieldEffectCutinSub_DrawStringToTexture(PlayerInfo *info, RivalDataSave *rival, Fld3DCi *ci,
                                                          const char *texName, const char *paletteName, u32 messageId,
                                                          u16 color, u16 color2, BOOL measure) {
-    MsgData *msgData;
+    MsgData *messageData;
     G3DResource *res = GFL_G3DManagerGetResource(ci->mgr, 0);
     HeapID heapId = ci->heapId;
     u16 *raw;
@@ -1472,11 +1472,11 @@ static void EventFieldEffectCutinSub_DrawStringToTexture(PlayerInfo *info, Rival
     u32 width;
     G3DTextDrawResource resource;
 
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_0368, heapId);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_0368, heapId);
     if (messageId == Bank0368_Text_Empty) {
         wordSet = GFL_WordSetSystemCreateDefault(HEAPID_TAIL(heapId));
         str = GFL_StringBufCreate(8, HEAPID_TAIL(heapId));
-        name = GFL_MessageDataLoadStringBufferNew(msgData, messageId);
+        name = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
         copyVarForText(wordSet, 0, info);
         GFL_WordSetFormatStringBuffer(wordSet, str, name);
         GFL_StringBufFree(name);
@@ -1484,13 +1484,13 @@ static void EventFieldEffectCutinSub_DrawStringToTexture(PlayerInfo *info, Rival
     } else if (messageId == Bank0368_Text_Empty_2) {
         wordSet = GFL_WordSetSystemCreateDefault(HEAPID_TAIL(heapId));
         str = GFL_StringBufCreate(8, HEAPID_TAIL(heapId));
-        name = GFL_MessageDataLoadStringBufferNew(msgData, messageId);
+        name = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
         GFL_WordSetLoadString(wordSet, 0, getPtrToRivalName(rival));
         GFL_WordSetFormatStringBuffer(wordSet, str, name);
         GFL_StringBufFree(name);
         GFL_WordSetSystemFree(wordSet);
     } else {
-        name = GFL_MessageDataLoadStringBufferNew(msgData, messageId);
+        name = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
         str = GFL_StringBufCreate(16, HEAPID_TAIL(heapId));
         GFL_StringBufUncompress(str, name);
         GFL_StringBufFree(name);
@@ -1513,7 +1513,7 @@ static void EventFieldEffectCutinSub_DrawStringToTexture(PlayerInfo *info, Rival
     G3DTextDraw_CreateResource(res, texName, (u32)raw, paletteName, str, (u16)width, 0, 0x440, heapId, &resource);
     GFL_HeapFree(ci->paletteData);
     GFL_HeapFree(str);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
 }
 
 GameEvent *EventFieldEffect_CreateAlderFly(GameSystem *gsys, Fld3DCi *ci, u32 actorId) {

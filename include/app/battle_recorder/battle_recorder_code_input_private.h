@@ -106,7 +106,7 @@ struct BattleRecorderCodeInputWork {
     BattleRecorderCodeInputObj code[BATTLE_RECORDER_CODE_INPUT_CODE_MAX];
     BattleRecorderCodeInputObj bar[BATTLE_RECORDER_CODE_INPUT_BAR_COUNT];
     BattleRecorderCodeInputObj cur[BATTLE_RECORDER_CODE_INPUT_CURSOR_COUNT];
-    BattleRecorderCodeInputObj btn[BATTLE_RECORDER_CODE_INPUT_BUTTON_COUNT];
+    BattleRecorderCodeInputObj button[BATTLE_RECORDER_CODE_INPUT_BUTTON_COUNT];
     // Where the code starts for each focus, none and the three groups
     s16 focusX[BATTLE_RECORDER_CODE_INPUT_BLOCK_COUNT + 1];
     BattleRecorderCodeInputRange range[BATTLE_RECORDER_CODE_INPUT_BLOCK_COUNT];

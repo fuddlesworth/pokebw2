@@ -101,7 +101,7 @@ typedef struct {
     u32 isTrialHouse;
     // Whether the caller frees the setup
     u32 callerFreesSetup;
-    u32 encEffect;
+    u32 encounterEffect;
     u32 flags;
 } EventBattleCallWork;
 
@@ -194,7 +194,7 @@ static GameEventReturnCode EventWildBattleCall_Callback(GameEvent *event, u32 *s
         form = PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL);
         field = GSYS_GetField(gsys);
         EventBattleCall_DecideEnvWild(species, form, work->encounterMode, work->setup->battleStyle == BTL_STYLE_DOUBLE,
-                                      field, &battleWork->encEffect, &battleWork->setup->fieldSituation.bgm);
+                                      field, &battleWork->encounterEffect, &battleWork->setup->fieldSituation.bgm);
         GameEvent_ChainNext(event, battle);
         (*state)++;
         break;
@@ -308,7 +308,7 @@ GameEvent *EventTrainerBattleCall_Create(GameSystem *gsys, Field *field, u32 sty
             setup->noPokedexRegistration = TRUE;
         }
     }
-    EventBattleCall_DecideEnvTrainer(trainerId, field, &data->encEffect, &data->setup->fieldSituation.bgm);
+    EventBattleCall_DecideEnvTrainer(trainerId, field, &data->encounterEffect, &data->setup->fieldSituation.bgm);
     EffectEncounter_ConsumeSpot(Field_GetEncounterSystem(field));
     return event;
 }
@@ -321,7 +321,7 @@ GameEvent *EventBSubwayBattleCall_Create(GameSystem *gsys, Field *field, BtlSetu
     data->callerReturns = FALSE;
     data->noBlackout = TRUE;
     data->callerFreesSetup = TRUE;
-    data->encEffect = 9;
+    data->encounterEffect = 9;
     EffectEncounter_ConsumeSpot(Field_GetEncounterSystem(field));
     return event;
 }
@@ -334,7 +334,7 @@ GameEvent *CreateTrialHouseBattleEvent(GameSystem *gsys, Field *field, BtlSetup 
     data->callerReturns = FALSE;
     data->isTrialHouse = TRUE;
     data->noBlackout = TRUE;
-    data->encEffect = 9;
+    data->encounterEffect = 9;
     data->setup->fieldSituation.bgm = SEQ_BGM_VS_SUBWAY_TRAINER;
     EffectEncounter_ConsumeSpot(Field_GetEncounterSystem(field));
     return event;
@@ -351,7 +351,7 @@ GameEvent *EventInfinityDungeonBattleCall_Create(GameSystem *gsys, Field *field,
     data->callerReturns = TRUE;
     data->noBlackout = FALSE;
     data->callerFreesSetup = FALSE;
-    data->encEffect = 9;
+    data->encounterEffect = 9;
     data->setup->fieldSituation.bgm = SEQ_BGM_VS_TRAINER;
     data->setup->fieldSituation.windowBgm = SEQ_BGM_WIN2;
     EffectEncounter_ConsumeSpot(Field_GetEncounterSystem(field));
@@ -366,7 +366,7 @@ GameEvent *EventWorldTournamentBattleCall_Create(GameSystem *gsys, Field *field,
     data->callerReturns = TRUE;
     data->noBlackout = TRUE;
     data->callerFreesSetup = TRUE;
-    data->encEffect = 0x1c;
+    data->encounterEffect = 0x1c;
     EffectEncounter_ConsumeSpot(Field_GetEncounterSystem(field));
     return event;
 }
@@ -405,9 +405,9 @@ GameEvent *EventCaptureDemo_Create(GameSystem *gsys, Field *field, HeapID heapId
     data = GameEvent_GetData(event);
     EventBattleCall_Setup(data, gsys, setup);
     data->callerReturns = TRUE;
-    EventBattleCall_DecideEnvWild(SPECIES_PURRLOIN, 0, 5, FALSE, field, &data->encEffect,
+    EventBattleCall_DecideEnvWild(SPECIES_PURRLOIN, 0, 5, FALSE, field, &data->encounterEffect,
                                   &data->setup->fieldSituation.bgm);
-    data->encEffect = 0;
+    data->encounterEffect = 0;
     return event;
 }
 
@@ -448,7 +448,7 @@ static GameEventReturnCode EventBattleCall_Callback(GameEvent *event, u32 *state
         (*state)++;
         break;
     case BATTLE_CALL_STEP_ENCOUNTER_EFFECT:
-        EncounterEffect_StartEvent(Field_GetEncounterEffect(field), event, work->encEffect);
+        EncounterEffect_StartEvent(Field_GetEncounterEffect(field), event, work->encounterEffect);
         (*state)++;
         break;
     case BATTLE_CALL_STEP_CLOSE_FIELD:

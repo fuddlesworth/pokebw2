@@ -37,22 +37,22 @@ static void WorldTournamentTournament_LoadWindowCounts(GameData *gameData, u16 *
 static BOOL WorldTournamentTournament_IsOpenByCounts(GameData *gameData, u32 tournament, u16 *counts);
 
 void WorldTournamentTool_LoadTrainerName(HeapID heapId, u32 message, StrBuf *stringBuffer) {
-    MsgData *msgData =
+    MsgData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_TRAINER_NAMES, heapId);
 
-    if (msgData != NULL) {
-        GFL_MessageDataLoadStringBuffer(msgData, message, stringBuffer);
-        GFL_MessageDataFree(msgData);
+    if (messageData != NULL) {
+        GFL_MessageDataLoadStringBuffer(messageData, message, stringBuffer);
+        GFL_MessageDataFree(messageData);
     }
 }
 
 void WorldTournamentTool_LoadTrainerClassName(HeapID heapId, u32 message, StrBuf *stringBuffer) {
-    MsgData *msgData =
+    MsgData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_TRAINER_CLASS_NAMES, heapId);
 
-    if (msgData != NULL) {
-        GFL_MessageDataLoadStringBuffer(msgData, message, stringBuffer);
-        GFL_MessageDataFree(msgData);
+    if (messageData != NULL) {
+        GFL_MessageDataLoadStringBuffer(messageData, message, stringBuffer);
+        GFL_MessageDataFree(messageData);
     }
 }
 
@@ -100,12 +100,12 @@ static int WorldTournamentStyle_GetIndex(int style) {
 
 void WorldTournamentStyle_LoadName(int style, StrBuf *stringBuffer) {
     u16 message = sBattleStyles[WorldTournamentStyle_GetIndex(style)].name;
-    MsgData *msgData =
+    MsgData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_PARTY, HEAPID_FIELD_MAP);
 
-    if (msgData != NULL) {
-        GFL_MessageDataLoadStringBuffer(msgData, message, stringBuffer);
-        GFL_MessageDataFree(msgData);
+    if (messageData != NULL) {
+        GFL_MessageDataLoadStringBuffer(messageData, message, stringBuffer);
+        GFL_MessageDataFree(messageData);
     }
 }
 

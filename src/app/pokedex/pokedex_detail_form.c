@@ -271,7 +271,7 @@ struct PokedexDetailFormWork {
     MultiCellSpriteSystem *multiCellSpriteSystem;
     Sprite sprites[SPRITE_COUNT];
     void *tcbBuffer;
-    TCBManager *tcbMgr;
+    TCBManager *tcbManager;
     // Whether the front sprites are shown, or the back ones
     BOOL front;
     // The icon of the entry in front, two to switch between
@@ -292,7 +292,7 @@ struct PokedexDetailFormWork {
     BmpWin *windows[WINDOW_COUNT];
     BOOL flushPending[WINDOW_COUNT];
     PrintQueue *printQueues[WINDOW_COUNT];
-    MsgData *msgData;
+    MsgData *messageData;
     u16 *formNameTable;
     MsgData *formMessageData;
     StrBuf *strbufs[STRING_BUFFER_COUNT];
@@ -939,7 +939,7 @@ static BOOL PokedexDetailForm_Main(PokedexDetailProcSystem *sys, int *seq, void 
     if (work->multiCellSpriteSystem != NULL) {
         u8 i;
 
-        GFL_TCBManagerUpdate(work->tcbMgr);
+        GFL_TCBManagerUpdate(work->tcbManager);
         MultiCellSpriteSystem_Update(work->multiCellSpriteSystem);
         for (i = 0; i < SPRITE_COUNT; i++) {
             PokedexDetailForm_UpdateSprite(&work->sprites[i]);
@@ -1284,17 +1284,17 @@ static void PokedexDetailForm_CreateText(PokedexDetailFormParam *param, PokedexD
         GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[i]), 0);
         BmpWindow_FlushChar(work->windows[i]);
     }
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_DETAIL, param->heapId);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_DETAIL, param->heapId);
     work->formMessageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_DETAIL_FORM, param->heapId);
     work->formNameTable = GFL_ArcSystemReadHeapNewLZGetLen(ARCID_POKEDEX_DATA, 0, FALSE, param->heapId, &size);
 
     bitmap = BmpWindow_GetBitmap(work->windows[WINDOW_LABELS]);
-    stringBuffer1 = GFL_MessageDataLoadStringBufferNew(work->msgData, PokedexDetail_Text_FormsSeen);
+    stringBuffer1 = GFL_MessageDataLoadStringBufferNew(work->messageData, PokedexDetail_Text_FormsSeen);
     PrintQueue_PrintColor(work->printQueues[WINDOW_LABELS], bitmap, 0, 1, stringBuffer1, work->font,
                           PRINT_COLOR(15, 2, 0));
     GFL_StringBufFree(stringBuffer1);
-    stringBuffer2 = GFL_MessageDataLoadStringBufferNew(work->msgData, PokedexDetail_Text_ShinySeen);
+    stringBuffer2 = GFL_MessageDataLoadStringBufferNew(work->messageData, PokedexDetail_Text_ShinySeen);
     PrintQueue_PrintColor(work->printQueues[WINDOW_LABELS], bitmap, 0, 17, stringBuffer2, work->font,
                           PRINT_COLOR(15, 2, 0));
     GFL_StringBufFree(stringBuffer2);
@@ -1303,7 +1303,7 @@ static void PokedexDetailForm_CreateText(PokedexDetailFormParam *param, PokedexD
 
     for (i = 0; i < STRING_BUFFER_COUNT; i++) {
         work->strbufs[i] =
-            GFL_MessageDataLoadStringBufferNew(work->msgData, POKEDEX_DETAIL_FORM_STRING_BUFFER_MESSAGES[i]);
+            GFL_MessageDataLoadStringBufferNew(work->messageData, POKEDEX_DETAIL_FORM_STRING_BUFFER_MESSAGES[i]);
     }
 }
 
@@ -1319,7 +1319,7 @@ static void PokedexDetailForm_FreeText(PokedexDetailFormParam *param, PokedexDet
     for (i = 0; i < STRING_BUFFER_COUNT; i++) {
         GFL_StringBufFree(work->strbufs[i]);
     }
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_MessageDataFree(work->formMessageData);
     GFL_HeapFree(work->formNameTable);
 }
@@ -1514,15 +1514,15 @@ static void PokedexDetailForm_CreateMultiCellSprite(PokedexDetailFormParam *para
     MultiCellSpriteSystem_OpenArc(work->multiCellSpriteSystem, GetPokemonGraphicsARCID());
     work->tcbBuffer = GFL_HeapAllocate(param->heapId, GFL_TCBManagerCalculationAllocSize(SPRITE_COUNT), FALSE,
                                        "zukan_detail_form.c", 2643);
-    work->tcbMgr = GFL_TCBManagerCreate(SPRITE_COUNT, work->tcbBuffer);
-    MultiCellSpriteSystem_SetTCBManager(work->multiCellSpriteSystem, work->tcbMgr);
+    work->tcbManager = GFL_TCBManagerCreate(SPRITE_COUNT, work->tcbBuffer);
+    MultiCellSpriteSystem_SetTCBManager(work->multiCellSpriteSystem, work->tcbManager);
 }
 
 static void PokedexDetailForm_FreeMultiCellSprite(PokedexDetailFormParam *param, PokedexDetailFormWork *work,
                                                   PokedexDetailCommon *common) {
     MultiCellSpriteSystem_CloseArc(work->multiCellSpriteSystem);
     MultiCellSpriteSystem_Free(work->multiCellSpriteSystem);
-    GFL_TCBManagerDelete(work->tcbMgr);
+    GFL_TCBManagerDelete(work->tcbManager);
     GFL_HeapFree(work->tcbBuffer);
 }
 
@@ -1984,7 +1984,7 @@ static void PokedexDetailForm_LoadTurnedSprites(PokedexDetailFormParam *param, P
             MultiCellSprite_SetPosition(work->sprites[SPRITE_NEXT_BACK].multiCellSprite, &pos);
         }
     }
-    MultiCellSpriteSystem_SetTCBManager(work->multiCellSpriteSystem, work->tcbMgr);
+    MultiCellSpriteSystem_SetTCBManager(work->multiCellSpriteSystem, work->tcbManager);
     if (work->mode == FORM_MODE_SINGLE) {
         work->slideFromRight = TRUE;
         PokedexDetailForm_PlaceNext(param, work, common);
@@ -2045,7 +2045,7 @@ static void PokedexDetailForm_LoadAllSprites(PokedexDetailFormParam *param, Poke
         PokedexDetailForm_GetPlacePosition(&work->sprites[SPRITE_NEXT_BACK], PLACE_RIGHT, &pos);
         MultiCellSprite_SetPosition(work->sprites[SPRITE_NEXT_BACK].multiCellSprite, &pos);
     }
-    MultiCellSpriteSystem_SetTCBManager(work->multiCellSpriteSystem, work->tcbMgr);
+    MultiCellSpriteSystem_SetTCBManager(work->multiCellSpriteSystem, work->tcbManager);
     if (work->mode == FORM_MODE_SINGLE) {
         work->slideFromRight = TRUE;
         PokedexDetailForm_PlaceNext(param, work, common);
@@ -3300,7 +3300,7 @@ static void PokedexDetailForm_LoadNext(PokedexDetailFormParam *param, PokedexDet
         if (backSprite != SPRITE_NONE) {
             PokedexDetailForm_InitSpriteAnim(work->sprites[SPRITE_NEXT_BACK].anim, SPRITE_NEXT_BACK, work);
         }
-        MultiCellSpriteSystem_SetTCBManager(work->multiCellSpriteSystem, work->tcbMgr);
+        MultiCellSpriteSystem_SetTCBManager(work->multiCellSpriteSystem, work->tcbManager);
     }
 }
 

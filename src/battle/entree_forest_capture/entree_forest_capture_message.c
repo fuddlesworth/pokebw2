@@ -62,7 +62,7 @@ struct PdcMessage {
     PrintStream *stream;
     PdcMessageFade fade;
     BmpWin *win;
-    MsgData *msgData;
+    MsgData *messageData;
     Font *font;
     TCBExManager *tcbManager;
     StrBuf *stringBuffer;
@@ -83,7 +83,7 @@ static void PdcMessageFade_StartOut(PdcMessageFade *fade);
 static void PdcMessageFade_StartIn(PdcMessageFade *fade, u8 instant);
 static BOOL PdcMessageFade_Update(PdcMessageFade *fade);
 
-static const BGSetup sMsgBGSetup = {
+static const BGSetup sMessageBGSetup = {
     0,
     0,
     0x800,
@@ -103,10 +103,11 @@ PdcMessage *PdcMessage_Create(Font *font, const Config *config, TCBExManager *tc
     PdcMessage *msg = GFL_HeapAllocate(heapId, sizeof(PdcMessage), TRUE, "pdc_msg.c", 130);
     u32 frameChar;
 
-    GFL_BGSystemCreateBG(PDC_MESSAGE_BG, &sMsgBGSetup, BGMODE_TEXT);
+    GFL_BGSystemCreateBG(PDC_MESSAGE_BG, &sMessageBGSetup, BGMODE_TEXT);
     msg->heapId = heapId;
     msg->tcbManager = tcbManager;
-    msg->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_ENTREE_FOREST_CAPTURE, msg->heapId);
+    msg->messageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_ENTREE_FOREST_CAPTURE, msg->heapId);
     msg->font = font;
     msg->printWait = TextSpeed_GetWait(Config_GetTextSpeed(config));
     msg->stringBuffer = GFL_StringBufCreate(256, heapId);
@@ -131,13 +132,14 @@ void PdcMessage_Free(PdcMessage *msg) {
         PrintStream_Delete(msg->stream);
     }
     GFL_BGSystemReleaseBG(PDC_MESSAGE_BG);
-    GFL_MessageDataFree(msg->msgData);
+    GFL_MessageDataFree(msg->messageData);
     BmpWindow_Free(msg->win);
     GFL_HeapFree(msg);
 }
 
 void PdcMessage_StartSawDream(PdcMessage *msg, PdcWork *pdc) {
-    StrBuf *src = GFL_MessageDataLoadStringBufferNew(msg->msgData, EntreeForestCapture_Text_PokemonSawDreamAppeared);
+    StrBuf *src =
+        GFL_MessageDataLoadStringBufferNew(msg->messageData, EntreeForestCapture_Text_PokemonSawDreamAppeared);
 
     loadPokemonNicknameToStringBuffer(msg->wordSet, 0, PdcWork_GetPkm(pdc));
     GFL_WordSetFormatStringBuffer(msg->wordSet, msg->stringBuffer, src);
@@ -146,7 +148,7 @@ void PdcMessage_StartSawDream(PdcMessage *msg, PdcWork *pdc) {
 }
 
 void PdcMessage_StartWhatWill(PdcMessage *msg, PdcWork *pdc) {
-    StrBuf *src = GFL_MessageDataLoadStringBufferNew(msg->msgData, EntreeForestCapture_Text_WhatWill);
+    StrBuf *src = GFL_MessageDataLoadStringBufferNew(msg->messageData, EntreeForestCapture_Text_WhatWill);
 
     copyVarForText(msg->wordSet, 0, PdcWork_GetPlayerInfo(pdc));
     GFL_WordSetFormatStringBuffer(msg->wordSet, msg->stringBuffer, src);
@@ -155,7 +157,7 @@ void PdcMessage_StartWhatWill(PdcMessage *msg, PdcWork *pdc) {
 }
 
 void PdcMessage_StartComeHere(PdcMessage *msg, PdcWork *pdc) {
-    StrBuf *src = GFL_MessageDataLoadStringBufferNew(msg->msgData, EntreeForestCapture_Text_ComeHere);
+    StrBuf *src = GFL_MessageDataLoadStringBufferNew(msg->messageData, EntreeForestCapture_Text_ComeHere);
 
     loadPokemonNicknameToStringBuffer(msg->wordSet, 0, PdcWork_GetPkm(pdc));
     GFL_WordSetFormatStringBuffer(msg->wordSet, msg->stringBuffer, src);
@@ -164,7 +166,7 @@ void PdcMessage_StartComeHere(PdcMessage *msg, PdcWork *pdc) {
 }
 
 void PdcMessage_StartJoinedParty(PdcMessage *msg, PdcWork *pdc) {
-    StrBuf *src = GFL_MessageDataLoadStringBufferNew(msg->msgData, EntreeForestCapture_Text_YesHasJoinedParty);
+    StrBuf *src = GFL_MessageDataLoadStringBufferNew(msg->messageData, EntreeForestCapture_Text_YesHasJoinedParty);
 
     loadPokemonNicknameToStringBuffer(msg->wordSet, 0, PdcWork_GetPkm(pdc));
     GFL_WordSetFormatStringBuffer(msg->wordSet, msg->stringBuffer, src);
@@ -173,7 +175,7 @@ void PdcMessage_StartJoinedParty(PdcMessage *msg, PdcWork *pdc) {
 }
 
 void PdcMessage_StartLeft(PdcMessage *msg, PdcWork *pdc) {
-    StrBuf *src = GFL_MessageDataLoadStringBufferNew(msg->msgData, EntreeForestCapture_Text_Left);
+    StrBuf *src = GFL_MessageDataLoadStringBufferNew(msg->messageData, EntreeForestCapture_Text_Left);
 
     copyVarForText(msg->wordSet, 0, PdcWork_GetPlayerInfo(pdc));
     GFL_WordSetFormatStringBuffer(msg->wordSet, msg->stringBuffer, src);

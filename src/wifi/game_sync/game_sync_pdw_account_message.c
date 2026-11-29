@@ -38,7 +38,7 @@ struct PdwAccMessage {
     u32 frameChars;
     u8 unkC[0x10];
     ButtonMan *buttonManager;
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     Font *font;
     StrBuf *stringBuf;
@@ -46,12 +46,12 @@ struct PdwAccMessage {
     u8 unk34[0xc];
     BmpWin *idWindow;
     BmpWin *idLabelWindow;
-    BmpWin *msgWin;
+    BmpWin *messageWindow;
     BmpWin *infoWindow;
     BmpWin *wins[PDW_ACCOUNT_MESSAGE_WIN_MAX];
     PrintStream *printStream;
     u32 unk84;
-    TCBExManager *tcbMgr;
+    TCBExManager *tcbManager;
     PrintQueue *printQueue;
     WaitIcon *waitIcon;
     AppTaskMenuItem yesNoItems[2];
@@ -80,12 +80,12 @@ PdwAccMessage *PdwAccMessage_Create(HeapID heapId, u32 messageFile) {
     msg->heapId = heapId;
     BmpWindow_InitAllocator(msg->heapId);
     GFL_TextRndInitColorIndexLUT();
-    msg->tcbMgr = GFL_TCBExManagerCreate(msg->heapId, msg->heapId, 2, 0);
+    msg->tcbManager = GFL_TCBExManagerCreate(msg->heapId, msg->heapId, 2, 0);
     msg->printQueue = PrintQueue_CreateDefault(msg->heapId);
     msg->stringBuf = GFL_StringBufCreate(400, msg->heapId);
     msg->tmpBuf = GFL_StringBufCreate(400, msg->heapId);
     msg->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, msg->heapId);
-    msg->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, messageFile, msg->heapId);
+    msg->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, messageFile, msg->heapId);
     msg->wordSet = GFL_WordSetSystemCreateDefault(msg->heapId);
     msg->menuResource = AppTaskMenuResource_Create(5, 9, msg->font, msg->printQueue, msg->heapId);
     msg->idFrameChars = LoadCursorImageEndOfHeap(1, 12, 0, msg->heapId);
@@ -97,7 +97,7 @@ PdwAccMessage *PdwAccMessage_Create(HeapID heapId, u32 messageFile) {
 }
 
 void PdwAccMessage_Main(PdwAccMessage *msg) {
-    GFL_TCBExManagerUpdate(msg->tcbMgr);
+    GFL_TCBExManagerUpdate(msg->tcbManager);
     PrintQueue_Main(msg->printQueue);
 }
 
@@ -109,7 +109,7 @@ void PdwAccMessage_Free(PdwAccMessage *msg) {
     GFL_BGSystemFreeCharMemory(6, CHAR_POSITION(msg->infoFrameChars), CHAR_SIZE(msg->infoFrameChars));
     PdwAccMessage_DeleteButtons(msg);
     GFL_TextRndResetColorIndexLUT();
-    GFL_MessageDataFree(msg->msgData);
+    GFL_MessageDataFree(msg->messageData);
     GFL_FontFree(msg->font);
     GFL_StringBufFree(msg->stringBuf);
     GFL_StringBufFree(msg->tmpBuf);
@@ -130,8 +130,8 @@ void PdwAccMessage_Free(PdwAccMessage *msg) {
     if (msg->idLabelWindow != NULL) {
         BmpWindow_Free(msg->idLabelWindow);
     }
-    if (msg->msgWin != NULL) {
-        BmpWindow_Free(msg->msgWin);
+    if (msg->messageWindow != NULL) {
+        BmpWindow_Free(msg->messageWindow);
     }
     if (msg->infoWindow != NULL) {
         BmpWindow_Free(msg->infoWindow);
@@ -141,23 +141,23 @@ void PdwAccMessage_Free(PdwAccMessage *msg) {
             BmpWindow_Free(msg->wins[i]);
         }
     }
-    GFL_TCBExManagerFree(msg->tcbMgr);
+    GFL_TCBExManagerFree(msg->tcbManager);
     BmpWindow_FreeAllocator();
     GFL_HeapFree(msg);
 }
 
-void PdwAccMessage_PrintStream(PdwAccMessage *msg, u32 msgId) {
+void PdwAccMessage_PrintStream(PdwAccMessage *msg, u32 messageId) {
     BmpWin *win;
 
-    GFL_MessageDataLoadStringBuffer(msg->msgData, msgId, msg->stringBuf);
-    if (msg->msgWin == NULL) {
-        msg->msgWin = BmpWindow_CreateDynamic(5, 1, 3, 30, 4, 11, TRUE);
+    GFL_MessageDataLoadStringBuffer(msg->messageData, messageId, msg->stringBuf);
+    if (msg->messageWindow == NULL) {
+        msg->messageWindow = BmpWindow_CreateDynamic(5, 1, 3, 30, 4, 11, TRUE);
     }
-    win = msg->msgWin;
+    win = msg->messageWindow;
     GFL_BitmapFill(BmpWindow_GetBitmap(win), 15);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
-    msg->printStream = PrintStream_Create(win, 0, 0, msg->stringBuf, msg->font, TextSpeed_GetCurrentWait(), msg->tcbMgr,
-                                          2, msg->heapId, 15);
+    msg->printStream = PrintStream_Create(win, 0, 0, msg->stringBuf, msg->font, TextSpeed_GetCurrentWait(),
+                                          msg->tcbManager, 2, msg->heapId, 15);
     BmpWindow_DrawFrame(win, TRUE, msg->frameChars, 12);
     BmpWindow_FlushChar(win);
     BmpWindow_FlushMap(win);
@@ -169,7 +169,7 @@ void PdwAccMessage_StartWaitIcon(PdwAccMessage *msg) {
         WaitIcon_Free(msg->waitIcon);
         msg->waitIcon = NULL;
     }
-    msg->waitIcon = WaitIcon_CreateTCBEx(msg->tcbMgr, msg->msgWin, 15, 16, msg->heapId);
+    msg->waitIcon = WaitIcon_CreateTCBEx(msg->tcbManager, msg->messageWindow, 15, 16, msg->heapId);
 }
 
 // The message goes on only with A
@@ -196,12 +196,12 @@ void PdwAccMessage_ClearMessage(PdwAccMessage *msg) {
         WaitIcon_Free(msg->waitIcon);
         msg->waitIcon = NULL;
     }
-    if (msg->msgWin != NULL) {
-        BmpWindow_ClearFrame(msg->msgWin, 2);
-        BmpWindow_ClearScreen(msg->msgWin);
+    if (msg->messageWindow != NULL) {
+        BmpWindow_ClearFrame(msg->messageWindow, 2);
+        BmpWindow_ClearScreen(msg->messageWindow);
         GFL_BGSystemQueueScriptLoad(5);
-        BmpWindow_Free(msg->msgWin);
-        msg->msgWin = NULL;
+        BmpWindow_Free(msg->messageWindow);
+        msg->messageWindow = NULL;
     }
 }
 
@@ -227,10 +227,10 @@ AppTaskMenu *PdwAccMessage_CreateYesNumber(PdwAccMessage *msg, int pos) {
     init.width = 13;
     init.height = 3;
     msg->yesNoItems[0].str = GFL_StringBufCreate(100, msg->heapId);
-    GFL_MessageDataLoadStringBuffer(msg->msgData, Bank0107_Text_Yes, msg->yesNoItems[0].str);
+    GFL_MessageDataLoadStringBuffer(msg->messageData, Bank0107_Text_Yes, msg->yesNoItems[0].str);
     msg->yesNoItems[0].color = PRINT_COLOR(14, 15, 0);
     msg->yesNoItems[1].str = GFL_StringBufCreate(100, msg->heapId);
-    GFL_MessageDataLoadStringBuffer(msg->msgData, Bank0107_Text_No, msg->yesNoItems[1].str);
+    GFL_MessageDataLoadStringBuffer(msg->messageData, Bank0107_Text_No, msg->yesNoItems[1].str);
     msg->yesNoItems[1].color = PRINT_COLOR(14, 15, 0);
     menu = AppTaskMenu_Create(&init, msg->menuResource);
     GFL_StringBufFree(msg->yesNoItems[0].str);
@@ -239,10 +239,10 @@ AppTaskMenu *PdwAccMessage_CreateYesNumber(PdwAccMessage *msg, int pos) {
     return menu;
 }
 
-void PdwAccMessage_PrintInfo(PdwAccMessage *msg, u32 msgId) {
+void PdwAccMessage_PrintInfo(PdwAccMessage *msg, u32 messageId) {
     BmpWin *win;
 
-    GFL_MessageDataLoadStringBuffer(msg->msgData, msgId, msg->stringBuf);
+    GFL_MessageDataLoadStringBuffer(msg->messageData, messageId, msg->stringBuf);
     if (msg->infoWindow == NULL) {
         msg->infoWindow = BmpWindow_CreateDynamic(6, 1, 3, 30, 16, 11, TRUE);
     }
@@ -297,7 +297,7 @@ void PdwAccMessage_ShowGameSyncId(PdwAccMessage *msg, u32 id, u32 unused) {
     }
     win = msg->idLabelWindow;
     GFL_TextRndUpdateColorIndexLUT(1, 2, 0);
-    GFL_MessageDataLoadStringBuffer(msg->msgData, Bank0107_Text_GameSyncId, msg->stringBuf);
+    GFL_MessageDataLoadStringBuffer(msg->messageData, Bank0107_Text_GameSyncId, msg->stringBuf);
     GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(win), 0, 0, msg->stringBuf, msg->font);
     BmpWindow_FlushChar(win);
     BmpWindow_FlushMap(win);

@@ -31,7 +31,7 @@ FieldParticle *FieldParticle_Create(HeapID heapId);
 ParticleSystem *FieldParticle_CreateSystem(FieldParticle *particle);
 void FieldParticle_DeleteSystem(FieldParticle *particle);
 void *FieldParticle_LoadResource(FieldParticle *particle, u32 arcId, u32 fileId);
-void FieldParticle_SetResource(FieldParticle *particle, void *resource, BOOL immediate, TCBManager *tcbMgr);
+void FieldParticle_SetResource(FieldParticle *particle, void *resource, BOOL immediate, TCBManager *tcbManager);
 // Whether the particle system has no emitter left
 BOOL FieldParticle_IsFinished(FieldParticle *particle);
 void FieldParticle_Free(FieldParticle *particle);

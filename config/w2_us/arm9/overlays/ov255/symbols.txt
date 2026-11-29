@@ -820,7 +820,7 @@ data_ov255_021d7210 kind:data(any) addr:0x021d7250
 sYesNoFuncs kind:data(any) addr:0x021d7278
 data_ov255_021d723c kind:data(any) addr:0x021d727c
 sMainSequence kind:data(any) addr:0x021d72a8
-sWinData kind:data(any) addr:0x021d747c
+sWindowData kind:data(any) addr:0x021d747c
 data_ov255_021d7448 kind:data(any) addr:0x021d7488 ambiguous
 sItemOutlineX kind:data(any) addr:0x021d7524
 sItemOutlineY kind:data(any) addr:0x021d752c
@@ -923,8 +923,8 @@ sWindowSpecies kind:data(any) addr:0x021d8ec8
 sWindowNatureButton kind:data(any) addr:0x021d8ed4
 sAbilityListCallbacks kind:data(any) addr:0x021d8ee0
 sMarkingListCallbacks kind:data(any) addr:0x021d8eec
-sWinInfo kind:data(any) addr:0x021d8ef8
-sWinTitle kind:data(any) addr:0x021d8f04
+sWindowInfo kind:data(any) addr:0x021d8ef8
+sWindowTitle kind:data(any) addr:0x021d8f04
 sNatureListCallbacks kind:data(any) addr:0x021d8f10
 sWindowNameButton kind:data(any) addr:0x021d8f1c
 sListTitleStrings kind:data(any) addr:0x021d8f28

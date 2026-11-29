@@ -193,7 +193,7 @@ typedef struct {
     WifiBattleMatchMessageBox *messageBox;
     Font *font;
     // The Entree Forest's messages
-    MsgData *msgData;
+    MsgData *messageData;
     PrintQueue *printQueue;
     u32 unk18;
     u32 unk1C;
@@ -211,7 +211,7 @@ typedef struct {
     u32 mode;
     WifiBattleMatchMessageBox *messageBox;
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     PrintQueue *printQueue;
     WifiBattleMatchResource *seq;
     WifiBattleMatchGraphic *net;
@@ -270,8 +270,8 @@ static void BattleChampionshipFlow_MenuTaskReward(WifiBattleMatchTask *task, u32
 static void BattleChampionshipFlow_MenuOpenList(BattleChampionshipMenu *menu, u32 kind);
 static void BattleChampionshipFlow_MenuCloseList(BattleChampionshipMenu *menu);
 static s32 BattleChampionshipFlow_MenuGetListChoice(BattleChampionshipMenu *menu);
-static void BattleChampionshipFlow_MenuPrint(BattleChampionshipMenu *menu, u32 msgId);
-static void BattleChampionshipFlow_MenuPrintScript(BattleChampionshipMenu *menu, u32 msgId);
+static void BattleChampionshipFlow_MenuPrint(BattleChampionshipMenu *menu, u32 messageId);
+static void BattleChampionshipFlow_MenuPrintScript(BattleChampionshipMenu *menu, u32 messageId);
 static BOOL BattleChampionshipFlow_MenuIsPrinted(BattleChampionshipMenu *menu);
 static void BattleChampionshipFlow_MenuFinish(BattleChampionshipMenu *menu, u32 result);
 
@@ -351,7 +351,7 @@ static void BattleChampionshipFlow_DeleteSequence(BattleChampionshipFlow *work) 
 
 static void BattleChampionshipFlow_CreateUI(BattleChampionshipFlow *work) {
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
-    work->msgData =
+    work->messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_CHAMPIONSHIP_FLOW, work->heapId);
     work->printQueue = PrintQueue_CreateDefault(work->heapId);
     work->messageBox = WifiBattleMatchMessageBox_Create(0, 15, 14, 10, work->printQueue, work->font, work->heapId);
@@ -360,7 +360,7 @@ static void BattleChampionshipFlow_CreateUI(BattleChampionshipFlow *work) {
 static void BattleChampionshipFlow_DeleteUI(BattleChampionshipFlow *work) {
     WifiBattleMatchMessageBox_Free(work->messageBox);
     PrintQueue_Free(work->printQueue);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_FontFree(work->font);
 }
 
@@ -449,7 +449,7 @@ static void BattleChampionshipFlow_TaskMenu(WifiBattleMatchTask *task, u32 *seq,
         MI_CpuFill8(&param, 0, sizeof(BattleChampionshipMenuParam));
         param.messageBox = work->messageBox;
         param.font = work->font;
-        param.msgData = work->msgData;
+        param.messageData = work->messageData;
         param.printQueue = work->printQueue;
         param.seq = work->seq;
         param.net = work->net;
@@ -748,7 +748,7 @@ static void BattleChampionshipFlow_MenuTaskWifiCard(WifiBattleMatchTask *task, u
         param.mode = DIGITAL_CARD_CHECK_WIFI;
         param.messageBox = menu->param.messageBox;
         param.font = menu->param.font;
-        param.msgData = menu->param.msgData;
+        param.messageData = menu->param.messageData;
         param.printQueue = menu->param.printQueue;
         param.seq = menu->param.seq;
         param.net = menu->param.net;
@@ -779,7 +779,7 @@ static void BattleChampionshipFlow_MenuTaskLiveCard(WifiBattleMatchTask *task, u
         param.mode = DIGITAL_CARD_CHECK_LIVE;
         param.messageBox = menu->param.messageBox;
         param.font = menu->param.font;
-        param.msgData = menu->param.msgData;
+        param.messageData = menu->param.messageData;
         param.printQueue = menu->param.printQueue;
         param.seq = menu->param.seq;
         param.net = menu->param.net;
@@ -926,7 +926,7 @@ static void BattleChampionshipFlow_MenuTaskWifiEntry(WifiBattleMatchTask *task, 
         }
         break;
     case CHAMP_WIFI_ENTRY_SHOW_SAVING:
-        WifiBattleMatchMessageBox_Print(menu->param.messageBox, menu->param.msgData,
+        WifiBattleMatchMessageBox_Print(menu->param.messageBox, menu->param.messageData,
                                         BattleChampionshipFlow_Text_SavingDontTurnOff,
                                         WIFIBATTLEMATCH_MESSAGE_QUEUE_WAIT_ICON);
         *seq = CHAMP_WIFI_ENTRY_START_SAVE;
@@ -971,7 +971,7 @@ static void BattleChampionshipFlow_MenuTaskReward(WifiBattleMatchTask *task, u32
         }
         break;
     case CHAMP_REWARD_SHOW_INTRO:
-        WifiBattleMatchMessageBox_Print(menu->param.messageBox, menu->param.msgData,
+        WifiBattleMatchMessageBox_Print(menu->param.messageBox, menu->param.messageData,
                                         BattleChampionshipFlow_Text_RecognizeAchievementBattlePresent,
                                         WIFIBATTLEMATCH_MESSAGE_STREAM_KEY);
         *seq = CHAMP_REWARD_WAIT_INTRO;
@@ -984,7 +984,7 @@ static void BattleChampionshipFlow_MenuTaskReward(WifiBattleMatchTask *task, u32
     case CHAMP_REWARD_SHOW_POINTS:
         GFL_SoundBGMPush();
         GFL_SoundBGMPlay(SEQ_ME_BPGET, SND_CHANNEL_MASK_ALL);
-        text = GFL_MessageDataLoadStringBufferNew(menu->param.msgData, BattleChampionshipFlow_Text_ReceivedBp);
+        text = GFL_MessageDataLoadStringBufferNew(menu->param.messageData, BattleChampionshipFlow_Text_ReceivedBp);
         copyVarForText(menu->wordSet, 0, GetGameDataPlayerInfo(menu->param.gameData));
         WordSetNumber(menu->wordSet, 1, GameData_GetCounter(menu->param.gameData), 2, 0, 1);
         GFL_WordSetFormatStringBuffer(menu->wordSet, menu->stringBuf, text);
@@ -1012,7 +1012,7 @@ static void BattleChampionshipFlow_MenuTaskReward(WifiBattleMatchTask *task, u32
         }
         break;
     case CHAMP_REWARD_SHOW_SAVING:
-        WifiBattleMatchMessageBox_Print(menu->param.messageBox, menu->param.msgData,
+        WifiBattleMatchMessageBox_Print(menu->param.messageBox, menu->param.messageData,
                                         BattleChampionshipFlow_Text_SavingDontTurnOff,
                                         WIFIBATTLEMATCH_MESSAGE_QUEUE_WAIT_ICON);
         *seq = CHAMP_REWARD_START_SAVE;
@@ -1044,7 +1044,7 @@ static void BattleChampionshipFlow_MenuOpenList(BattleChampionshipMenu *menu, u3
     u8 x, y, width, height;
 
     MI_CpuFill8(&param, 0, sizeof(WifiBattleMatchMenuParam));
-    param.msgData = menu->param.msgData;
+    param.messageData = menu->param.messageData;
     param.font = menu->param.font;
     param.printQueue = menu->param.printQueue;
     switch (kind) {
@@ -1127,13 +1127,13 @@ static s32 BattleChampionshipFlow_MenuGetListChoice(BattleChampionshipMenu *menu
     return WifiBattleMatchMenu_Update(menu->list);
 }
 
-static void BattleChampionshipFlow_MenuPrint(BattleChampionshipMenu *menu, u32 msgId) {
-    WifiBattleMatchMessageBox_Print(menu->param.messageBox, menu->param.msgData, msgId,
+static void BattleChampionshipFlow_MenuPrint(BattleChampionshipMenu *menu, u32 messageId) {
+    WifiBattleMatchMessageBox_Print(menu->param.messageBox, menu->param.messageData, messageId,
                                     WIFIBATTLEMATCH_MESSAGE_STREAM_KEY);
 }
 
-static void BattleChampionshipFlow_MenuPrintScript(BattleChampionshipMenu *menu, u32 msgId) {
-    WifiBattleMatchMessageBox_Print(menu->param.messageBox, menu->scriptMessageData, msgId,
+static void BattleChampionshipFlow_MenuPrintScript(BattleChampionshipMenu *menu, u32 messageId) {
+    WifiBattleMatchMessageBox_Print(menu->param.messageBox, menu->scriptMessageData, messageId,
                                     WIFIBATTLEMATCH_MESSAGE_STREAM_KEY);
 }
 

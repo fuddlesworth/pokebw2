@@ -380,7 +380,7 @@ StrBuf *BattleRecorderButtonData_CreateString(const BrBtnDataSys *cp_work, const
                                               MsgData *msg, HeapID heapId) {
     StrBuf *str;
     StrBuf *src;
-    WordSet *wordset;
+    WordSet *wordSet;
     int validType = BattleRecorderButtonData_GetParam(cp_data, BATTLE_RECORDER_BUTTON_DATA_PARAM_VALID_TYPE);
     BOOL isName = FALSE;
     u32 id;
@@ -392,14 +392,14 @@ StrBuf *BattleRecorderButtonData_CreateString(const BrBtnDataSys *cp_work, const
 
     if (isName) {
         if (cp_work->setup.recordInfo->isValid[id]) {
-            wordset = GFL_WordSetSystemCreateDefault(HEAPID_TAIL(heapId));
-            GFL_WordSetSetStringBuffer(wordset, 0, cp_work->setup.recordInfo->name[id],
+            wordSet = GFL_WordSetSystemCreateDefault(HEAPID_TAIL(heapId));
+            GFL_WordSetSetStringBuffer(wordSet, 0, cp_work->setup.recordInfo->name[id],
                                        cp_work->setup.recordInfo->sex[id], TRUE, 2);
             src = GFL_MessageDataLoadStringBufferNew(
                 msg, BattleRecorderButtonData_GetParam(cp_data, BATTLE_RECORDER_BUTTON_DATA_PARAM_MSGID));
             str = GFL_StringBufCreate(GFL_StringBufGetCharCount(src) + 7, heapId);
-            GFL_WordSetFormatStringBuffer(wordset, str, src);
-            GFL_WordSetSystemFree(wordset);
+            GFL_WordSetFormatStringBuffer(wordSet, str, src);
+            GFL_WordSetSystemFree(wordSet);
             GFL_StringBufFree(src);
         } else {
             str = GFL_MessageDataLoadStringBufferNew(

@@ -302,7 +302,7 @@ static void LocalXtransceiverCallList_Init(LocalTvtCallList *list, const LocalTv
     wordSet = GFL_WordSetSystemCreateDefault(heapId);
     GFL_WordSetLoadString(wordSet, 1, getPtrToRivalName(select->setup.rival));
     for (i = 0; i < list->count; i++) {
-        StrBuf *format = GFL_MessageDataLoadStringBufferNew(select->setup.msgData, select->setup.names[i]);
+        StrBuf *format = GFL_MessageDataLoadStringBufferNew(select->setup.messageData, select->setup.names[i]);
         StrBuf *name = GFL_StringBufCreate(64, heapId);
         BOOL disabled;
 
@@ -788,7 +788,7 @@ static void LocalXtransceiverCallScrollBar_SetTarget(LocalTvtCallScrollBar *bar,
 
 static void LocalXtransceiverCallButton_Init(LocalTvtCallButton *button, const LocalTvtCallSelect *select,
                                              HeapID heapId) {
-    MsgData *msgData;
+    MsgData *messageData;
 
     MI_CpuFill8(button, 0, sizeof(LocalTvtCallButton));
     button->message = select->setup.message;
@@ -796,9 +796,9 @@ static void LocalXtransceiverCallButton_Init(LocalTvtCallButton *button, const L
     button->res = AppTaskMenuResource_Create(4, 7, LocalXtransceiverMessage_GetFont(button->message),
                                              LocalXtransceiverMessage_GetPrintQueue(button->message), heapId);
     button->window = BmpWindow_CreateDynamic(4, 1, 21, 21, 2, 15, 1);
-    msgData = LocalXtransceiverMessage_GetTalkMessageData(button->message);
-    button->callString = GFL_MessageDataLoadStringBufferNew(msgData, 1);
-    button->promptString = GFL_MessageDataLoadStringBufferNew(msgData, 0);
+    messageData = LocalXtransceiverMessage_GetTalkMessageData(button->message);
+    button->callString = GFL_MessageDataLoadStringBufferNew(messageData, 1);
+    button->promptString = GFL_MessageDataLoadStringBufferNew(messageData, 0);
     LocalXtransceiverMessage_SetColor(button->message, 0x44f);
     LocalXtransceiverMessage_Print(button->message, button->window, button->promptString);
     BmpWindow_Transfer(button->window);

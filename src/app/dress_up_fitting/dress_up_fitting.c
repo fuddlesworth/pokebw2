@@ -175,7 +175,7 @@ struct DressUpFittingWork {
     // The palettes, characters and cells of the actors
     u32 cellActorResource[9];
     MusPokeDrawSys *pokemonSystem;
-    MusicalPokemonDraw *poke;
+    MusicalPokemonDraw *pokemon;
     MusItemDrawSys *itemSystem;
     G3DCamera *camera;
     BillboardActorScene *billboardActor;
@@ -356,7 +356,7 @@ void DressUpFitting_Free(DressUpFittingWork *work) {
     CellActorUnit_Delete(work->cellActorUnit);
     CellActorSystem_Delete();
     DressUpFitting_FreeItems(work);
-    MusicalPokemonDraw_DelPokemon(work->pokemonSystem, work->poke);
+    MusicalPokemonDraw_DelPokemon(work->pokemonSystem, work->pokemon);
     MusicalPokemonDraw_TermSystem(work->pokemonSystem);
     GFL_TCBRemove(work->vblankTcb);
     BillboardActorScene_Delete(work->billboardActor);
@@ -587,7 +587,7 @@ static void DressUpFitting_VBlank(TCB *tcb, void *data) {
         DressUpFittingItemEntry *entry = DressUpFittingItemNode_GetEntry(work->heldNode);
 
         if (work->shadowItemId != entry->itemId) {
-            MusItemData *items = MusicalItemDraw_GetItemData(work->itemSystem);
+            MusicalItemTable *items = MusicalItemDraw_GetItemData(work->itemSystem);
             NNSGfdPlttKey plttKey;
             NNSGfdTexKey texKey;
             u16 width;
@@ -868,19 +868,19 @@ static void DressUpFitting_InitPokemon(DressUpFittingWork *work) {
     work->pokemonSystem = MusicalPokemonDraw_InitSystem(work->heapId);
     MusicalPokemonDraw_SetTexBase(work->pokemonSystem, 0x50000);
     MusicalPokemonDraw_SetPlttBase(work->pokemonSystem, 0x3fe0);
-    work->poke = MusicalPokemonDraw_AddPokemon(work->pokemonSystem, work->param->poke, FALSE);
+    work->pokemon = MusicalPokemonDraw_AddPokemon(work->pokemonSystem, work->param->pokemon, FALSE);
     MusicalPokemonDraw_UpdateSystem(work->pokemonSystem);
     MusicalPokemonDraw_DrawSystem(work->pokemonSystem);
-    mark = MusicalPokemonDraw_GetMarkPosition4(work->poke);
+    mark = MusicalPokemonDraw_GetMarkPosition4(work->pokemon);
     pos.x = (0x80000 - mark->x) / 16;
     pos.y = (0xc0000 - (0x70000 - mark->y)) / 16;
     pos.z = 0x50000 / 2;
-    MusicalPokemonDraw_SetPosition(work->poke, &pos);
+    MusicalPokemonDraw_SetPosition(work->pokemon, &pos);
 }
 
 static void DressUpFitting_InitItems(DressUpFittingWork *work) {
     static const BOOL hidden = FALSE;
-    MusItemData *items;
+    MusicalItemTable *items;
     u8 i;
     int k;
     int n;
@@ -1452,7 +1452,8 @@ static void DressUpFitting_UpdateHeldItem(DressUpFittingWork *work, BOOL playSou
     touch.y = work->touchY - 112;
     work->hoverPosition = DressUpFitting_FindNearestEquipPosition(work, draw, &touch.x, &distance);
     if (work->hoverPosition != DRESS_UP_FITTING_EQUIP_NONE) {
-        MusicalPokemonDrawEquipPosition *equip = MusicalPokemonDraw_GetEquipPosition(work->poke, work->hoverPosition);
+        MusicalPokemonDrawEquipPosition *equip =
+            MusicalPokemonDraw_GetEquipPosition(work->pokemon, work->hoverPosition);
 
         target.x = (s32)FX_FX32_TO_F32(equip->info.pos.x + equip->info.offset.x) + 128;
         target.y = (s32)FX_FX32_TO_F32(equip->info.pos.y + equip->info.offset.y) + 96;
@@ -1693,7 +1694,7 @@ static void DressUpFitting_ReleaseHeld(DressUpFittingWork *work) {
         VecFx32 vec;
         MusicalItemDraw *draw = DressUpFittingItemNode_GetDraw(work->heldNode);
         s32 pos = DressUpFittingItemNode_GetEquipPosition(work->heldNode);
-        MusicalPokemonDrawEquipPosition *equip = MusicalPokemonDraw_GetEquipPosition(work->poke, pos);
+        MusicalPokemonDrawEquipPosition *equip = MusicalPokemonDraw_GetEquipPosition(work->pokemon, pos);
         DressUpFittingPoint touch;
         DressUpFittingPoint target;
         u16 rotation;
@@ -1861,7 +1862,7 @@ static s32 DressUpFitting_FindNearestEquipPosition(DressUpFittingWork *work, Mus
         } else {
             canEquip = MusicalItemDraw_CanEquipPosition(draw, i);
         }
-        equip = MusicalPokemonDraw_GetEquipPosition(work->poke, i);
+        equip = MusicalPokemonDraw_GetEquipPosition(work->pokemon, i);
         if (equip->valid == TRUE && canEquip == TRUE) {
             // The position's screen coordinates (+128, +96), relative to the touch origin the callers subtract
             // (128, 112). The folded +0 is the original's `adds r0, r0, #0`
@@ -2066,15 +2067,15 @@ static void DressUpFitting_UpdateTransition(DressUpFittingWork *work) {
         MusicalItemDraw *draw = DressUpFittingItemNode_GetDraw(node);
         s16 dx = nodePosition->x - 128;
         s16 dy = nodePosition->y - 80;
-        fx32 dist = FX_Sqrt(FX32_CONST(dx * dx + dy * dy));
+        fx32 distance = FX_Sqrt(FX32_CONST(dx * dx + dy * dy));
         u16 angle = FX_Atan2Idx(FX32_CONST(dy), FX32_CONST(dx));
         VecFx32 vec;
         fx32 radius;
 
         MusicalItemDraw_GetPosition(work->itemSystem, draw, &vec);
-        radius = dist + FX32_CONST(work->transition);
+        radius = distance + FX32_CONST(work->transition);
         vec.x = FX_Mul(FX_CosIdx(angle), radius) + 128 * FX32_ONE;
-        radius = dist + FX32_CONST(work->transition * (2.0f / 3.0f));
+        radius = distance + FX32_CONST(work->transition * (2.0f / 3.0f));
         vec.y = FX_Mul(FX_SinIdx(angle), radius) + 80 * FX32_ONE;
         MusicalItemDraw_SetPosition(work->itemSystem, draw, &vec);
     }
@@ -2119,7 +2120,7 @@ static u32 DressUpFitting_UpdateConfirm(DressUpFittingWork *work) {
         GFL_SoundSEPlay(SEQ_SE_MSCL_21);
         DressUpFitting_ResetRotations(work);
         wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-        loadPokemonNicknameToStringBuffer(wordSet, 0, work->param->poke->pkm);
+        loadPokemonNicknameToStringBuffer(wordSet, 0, work->param->pokemon->pkm);
         DressUpFitting_PrintMessage(work, MusicalDressingRoom_Text_LetsDressUpProps, wordSet);
         GFL_WordSetSystemFree(wordSet);
         DressUpFitting_ShowTouchEffect(work);
@@ -2138,12 +2139,12 @@ static void DressUpFitting_ResetRotations(DressUpFittingWork *work) {
     u8 i;
 
     for (i = 0; i < 9; i++) {
-        work->param->poke->equips[i].rotation = 0;
+        work->param->pokemon->equips[i].rotation = 0;
     }
     for (node = DressUpFittingItemList_GetHead(work->wornList); node != NULL;
          node = DressUpFittingItemNode_GetNext(node)) {
         u16 pos = DressUpFittingItemNode_GetEquipPosition(node);
-        MusicalPokemonDrawEquipPosition *equip = MusicalPokemonDraw_GetEquipPosition(work->poke, pos);
+        MusicalPokemonDrawEquipPosition *equip = MusicalPokemonDraw_GetEquipPosition(work->pokemon, pos);
 
         MusicalItemDraw_SetRotation(work->itemSystem, DressUpFittingItemNode_GetDraw(node), equip->info.cellRotation);
     }
@@ -2183,7 +2184,7 @@ static void DressUpFitting_UpdateConfirmTouch(DressUpFittingWork *work) {
 
 static void DressUpFitting_RotateHeld(DressUpFittingWork *work) {
     u16 pos = DressUpFittingItemNode_GetEquipPosition(work->heldNode);
-    MusicalPokemonDrawEquipPosition *equip = MusicalPokemonDraw_GetEquipPosition(work->poke, pos);
+    MusicalPokemonDrawEquipPosition *equip = MusicalPokemonDraw_GetEquipPosition(work->pokemon, pos);
     DressUpFittingPoint *nodePosition;
     u16 angle;
     s32 x;
@@ -2199,7 +2200,7 @@ static void DressUpFitting_RotateHeld(DressUpFittingWork *work) {
     fy = FX32_CONST((s32)(work->touchY - y));
     angle = FX_Atan2Idx(fx, fy);
     if (work->dragging == TRUE) {
-        s16 oldRotation = work->param->poke->equips[pos].rotation;
+        s16 oldRotation = work->param->pokemon->equips[pos].rotation;
         s16 rotation = oldRotation + (s16)(work->previousAngle - angle);
 
         if (rotation < -0xaaa) {
@@ -2215,7 +2216,7 @@ static void DressUpFitting_RotateHeld(DressUpFittingWork *work) {
         }
         MusicalItemDraw_SetRotation(work->itemSystem, DressUpFittingItemNode_GetDraw(work->heldNode),
                                     equip->info.cellRotation + rotation);
-        work->param->poke->equips[pos].rotation = rotation;
+        work->param->pokemon->equips[pos].rotation = rotation;
     }
     work->previousAngle = angle;
     work->dragging = TRUE;
@@ -2231,12 +2232,12 @@ static void DressUpFitting_SaveWornItems(DressUpFittingWork *work) {
          node = DressUpFittingItemNode_GetNext(node), i++) {
         u16 pos = DressUpFittingItemNode_GetEquipPosition(node);
 
-        MusicalPokemonDraw_GetEquipPosition(work->poke, pos);
+        MusicalPokemonDraw_GetEquipPosition(work->pokemon, pos);
         saved[i].pos = pos;
         saved[i].itemId = DressUpFittingItemNode_GetEntry(node)->itemId;
-        saved[i].rotation = work->param->poke->equips[pos].rotation;
-        work->param->poke->equips[pos].itemId = DressUpFittingItemNode_GetEntry(node)->itemId;
-        work->param->poke->equips[pos].slot = i;
+        saved[i].rotation = work->param->pokemon->equips[pos].rotation;
+        work->param->pokemon->equips[pos].itemId = DressUpFittingItemNode_GetEntry(node)->itemId;
+        work->param->pokemon->equips[pos].slot = i;
     }
 }
 
@@ -2445,13 +2446,13 @@ static void DressUpFitting_PrintMessage(DressUpFittingWork *work, u32 messageId,
 static void DressUpFitting_PrintPokemonName(DressUpFittingWork *work) {
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
 
-    loadPokemonNicknameToStringBuffer(wordSet, 0, work->param->poke->pkm);
+    loadPokemonNicknameToStringBuffer(wordSet, 0, work->param->pokemon->pkm);
     DressUpFitting_PrintMessage(work, MusicalDressingRoom_Text_LetsDressUpProps, wordSet);
     GFL_WordSetSystemFree(wordSet);
 }
 
 static void DressUpFitting_PrintItemName(DressUpFittingWork *work, DressUpFittingItemNode *node) {
-    MusItemData *items = MusicalItemDraw_GetItemData(work->itemSystem);
+    MusicalItemTable *items = MusicalItemDraw_GetItemData(work->itemSystem);
     DressUpFittingItemEntry *entry = DressUpFittingItemNode_GetEntry(node);
     s32 category = MusicalItemData_GetCategory(items, entry->itemId);
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(work->heapId);

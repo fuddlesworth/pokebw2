@@ -199,15 +199,15 @@ static void WifiBattleMatchView_PrintCounts(PrintWindow *printWindow, PrintQueue
                                             u32 count2, HeapID heapId);
 static void WifiBattleMatchView_RankCardWindows(WifiBattleMatchCard *card, u32 titleMessage,
                                                 const WifiBattleMatchRankInfo *info, PlayerInfo *playerInfo, Font *font,
-                                                PrintQueue *printQueue, MsgData *msgData, WordSet *wordSet,
+                                                PrintQueue *printQueue, MsgData *messageData, WordSet *wordSet,
                                                 u32 colorKind, HeapID heapId);
 static void WifiBattleMatchView_WifiCardWindows(WifiBattleMatchCard *card, u32 ratio,
                                                 const WifiBattleMatchWifiCardInfo *info, PlayerInfo *playerInfo,
-                                                Font *font, PrintQueue *printQueue, MsgData *msgData, WordSet *wordSet,
-                                                HeapID heapId);
+                                                Font *font, PrintQueue *printQueue, MsgData *messageData,
+                                                WordSet *wordSet, HeapID heapId);
 static void WifiBattleMatchView_LiveCardWindows(WifiBattleMatchCard *card, const WifiBattleMatchLiveCardInfo *info,
                                                 PlayerInfo *playerInfo, Font *font, PrintQueue *printQueue,
-                                                MsgData *msgData, WordSet *wordSet, HeapID heapId);
+                                                MsgData *messageData, WordSet *wordSet, HeapID heapId);
 static BOOL WifiBattleMatchView_CardFlush(WifiBattleMatchCard *card, PrintQueue *printQueue);
 static void WifiBattleMatchView_CardFreeWindows(WifiBattleMatchCard *card);
 static void WifiBattleMatchView_CardLoadIcons(WifiBattleMatchCard *card, CellActorUnit *unit, TournamentTeam *records,
@@ -222,8 +222,8 @@ static void WifiBattleMatchView_CardLoadStars(WifiBattleMatchCard *card, const W
                                               CellActorUnit *unit, WifiBattleMatchResource *res, HeapID heapId);
 static void WifiBattleMatchView_CardFreeStars(WifiBattleMatchCard *card);
 static void WifiBattleMatchView_PartnerWindows(WifiBattleMatchPartnerCard *card, const WifiBattleMatchPlayer *data,
-                                               Font *font, PrintQueue *printQueue, MsgData *msgData, WordSet *wordSet,
-                                               u32 colorKind, HeapID heapId);
+                                               Font *font, PrintQueue *printQueue, MsgData *messageData,
+                                               WordSet *wordSet, u32 colorKind, HeapID heapId);
 static BOOL WifiBattleMatchView_PartnerFlush(WifiBattleMatchPartnerCard *card, PrintQueue *printQueue);
 static void WifiBattleMatchView_PartnerFreeWindows(WifiBattleMatchPartnerCard *card);
 static void WifiBattleMatchView_PartnerLoadBadge(WifiBattleMatchPartnerCard *card, u32 look, CellActorUnit *unit,
@@ -384,7 +384,7 @@ static void WifiBattleMatchView_BlendColor(NNS_GFD_DST_TYPE type, u16 *dst, cons
 // Prints two numbers with a message between them, ending at the right of the window
 static void WifiBattleMatchView_PrintCounts(PrintWindow *printWindow, PrintQueue *queue, Font *font, u32 count1,
                                             u32 count2, HeapID heapId) {
-    MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_FRACTION, heapId);
+    MsgData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_FRACTION, heapId);
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(heapId);
     StrBuf *text = GFL_StringBufCreate(0x20, heapId);
     u16 right = BmpWindow_GetSizeX(printWindow->window) * 8;
@@ -394,7 +394,7 @@ static void WifiBattleMatchView_PrintCounts(PrintWindow *printWindow, PrintQueue
     u16 width;
     StrBuf *format;
 
-    format = GFL_MessageDataLoadStringBufferNew(msgData, 2);
+    format = GFL_MessageDataLoadStringBufferNew(messageData, 2);
     WordSetNumber(wordSet, 0, count2, 8, 0, TRUE);
     GFL_WordSetFormatStringBuffer(wordSet, text, format);
     width = GFL_FontGetBlockWidth(text, font, 0);
@@ -402,13 +402,13 @@ static void WifiBattleMatchView_PrintCounts(PrintWindow *printWindow, PrintQueue
     PrintWindow_PrintNoColor(printWindow, queue, count2X, 0, text, font);
     GFL_StringBufFree(format);
 
-    format = GFL_MessageDataLoadStringBufferNew(msgData, 0);
+    format = GFL_MessageDataLoadStringBufferNew(messageData, 0);
     width = GFL_FontGetBlockWidth(format, font, 0);
     middleX = count2X - width;
     PrintWindow_PrintNoColor(printWindow, queue, middleX, 0, format, font);
     GFL_StringBufFree(format);
 
-    format = GFL_MessageDataLoadStringBufferNew(msgData, 1);
+    format = GFL_MessageDataLoadStringBufferNew(messageData, 1);
     WordSetNumber(wordSet, 0, count1, 8, 0, TRUE);
     GFL_WordSetFormatStringBuffer(wordSet, text, format);
     width = GFL_FontGetBlockWidth(text, font, 0);
@@ -416,13 +416,13 @@ static void WifiBattleMatchView_PrintCounts(PrintWindow *printWindow, PrintQueue
     GFL_StringBufFree(format);
     GFL_StringBufFree(text);
     GFL_WordSetSystemFree(wordSet);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
 }
 
 WifiBattleMatchCard *WifiBattleMatchRankCard_Create(const WifiBattleMatchRankInfo *info, u32 titleMessage,
                                                     PlayerInfo *playerInfo, CellActorUnit *unit,
                                                     WifiBattleMatchResource *res, Font *font, PrintQueue *printQueue,
-                                                    MsgData *msgData, WordSet *wordSet, HeapID heapId) {
+                                                    MsgData *messageData, WordSet *wordSet, HeapID heapId) {
     WifiBattleMatchCard *card =
         GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchCard), FALSE, "wifibattlematch_view.c", 553);
     CellActorPosition pos;
@@ -441,7 +441,7 @@ WifiBattleMatchCard *WifiBattleMatchRankCard_Create(const WifiBattleMatchRankInf
     if (stars != CARD_STAR_MAX) {
         colorKind = 0;
     }
-    WifiBattleMatchView_RankCardWindows(card, titleMessage, info, playerInfo, font, printQueue, msgData, wordSet,
+    WifiBattleMatchView_RankCardWindows(card, titleMessage, info, playerInfo, font, printQueue, messageData, wordSet,
                                         colorKind, heapId);
     WifiBattleMatchView_CardLoadBadge(card, info->look, unit, heapId);
     pos.x = 0x120;
@@ -466,7 +466,7 @@ void WifiBattleMatchRankCard_Free(WifiBattleMatchCard *card) {
 WifiBattleMatchCard *WifiBattleMatchWifiCard_Create(const WifiBattleMatchWifiCardInfo *info, u32 ratio,
                                                     PlayerInfo *playerInfo, CellActorUnit *unit,
                                                     WifiBattleMatchResource *res, Font *font, PrintQueue *printQueue,
-                                                    MsgData *msgData, WordSet *wordSet, TournamentTeam *records,
+                                                    MsgData *messageData, WordSet *wordSet, TournamentTeam *records,
                                                     BOOL main, HeapID heapId) {
     WifiBattleMatchCard *card =
         GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchCard), FALSE, "wifibattlematch_view.c", 639);
@@ -506,7 +506,7 @@ WifiBattleMatchCard *WifiBattleMatchWifiCard_Create(const WifiBattleMatchWifiCar
         GFL_BGSystemLoadScript(frameBG);
         break;
     }
-    WifiBattleMatchView_WifiCardWindows(card, ratio, info, playerInfo, font, printQueue, msgData, wordSet, heapId);
+    WifiBattleMatchView_WifiCardWindows(card, ratio, info, playerInfo, font, printQueue, messageData, wordSet, heapId);
     WifiBattleMatchView_CardLoadIcons(card, unit, records, heapId);
     WifiBattleMatchView_CardLoadBadge(card, info->look, unit, heapId);
     pos.x = 0x120;
@@ -525,7 +525,7 @@ void WifiBattleMatchWifiCard_Free(WifiBattleMatchCard *card) {
     GFL_HeapFree(card);
 }
 
-void WifiBattleMatchWifiCard_ShowPage(WifiBattleMatchCard *card, u32 page, MsgData *msgData, PrintQueue *printQueue,
+void WifiBattleMatchWifiCard_ShowPage(WifiBattleMatchCard *card, u32 page, MsgData *messageData, PrintQueue *printQueue,
                                       Font *font, HeapID heapId) {
 #ifdef BUGFIX
     StrBuf *text = NULL;
@@ -563,7 +563,7 @@ void WifiBattleMatchWifiCard_ShowPage(WifiBattleMatchCard *card, u32 page, MsgDa
             }
         }
         CellActor_SetVisible(card->actors[CARD_ACTOR_MARK], TRUE);
-        text = GFL_MessageDataLoadStringBufferNew(msgData, 17);
+        text = GFL_MessageDataLoadStringBufferNew(messageData, 17);
         PrintWindow_Print(&card->printWindows[WIFI_CARD_WINDOW_TEAM_LABEL], printQueue, 0, 0, text, font,
                           PRINT_COLOR(15, 2, 0));
         break;
@@ -577,7 +577,7 @@ void WifiBattleMatchWifiCard_ShowPage(WifiBattleMatchCard *card, u32 page, MsgDa
             }
         }
         CellActor_SetVisible(card->actors[CARD_ACTOR_MARK], FALSE);
-        text = GFL_MessageDataLoadStringBufferNew(msgData, 18);
+        text = GFL_MessageDataLoadStringBufferNew(messageData, 18);
         PrintWindow_Print(&card->printWindows[WIFI_CARD_WINDOW_TEAM_LABEL], printQueue, 0, 0, text, font,
                           PRINT_COLOR(15, 2, 0));
         break;
@@ -591,7 +591,7 @@ void WifiBattleMatchWifiCard_ShowPage(WifiBattleMatchCard *card, u32 page, MsgDa
             }
         }
         CellActor_SetVisible(card->actors[CARD_ACTOR_MARK], FALSE);
-        text = GFL_MessageDataLoadStringBufferNew(msgData, 19);
+        text = GFL_MessageDataLoadStringBufferNew(messageData, 19);
         PrintWindow_Print(&card->printWindows[WIFI_CARD_WINDOW_TEAM_LABEL], printQueue, 0, 0, text, font,
                           PRINT_COLOR(15, 2, 0));
         break;
@@ -608,7 +608,7 @@ void WifiBattleMatchWifiCard_ShowPage(WifiBattleMatchCard *card, u32 page, MsgDa
 
 WifiBattleMatchCard *WifiBattleMatchLiveCard_Create(const WifiBattleMatchLiveCardInfo *info, PlayerInfo *playerInfo,
                                                     CellActorUnit *unit, WifiBattleMatchResource *res, Font *font,
-                                                    PrintQueue *printQueue, MsgData *msgData, WordSet *wordSet,
+                                                    PrintQueue *printQueue, MsgData *messageData, WordSet *wordSet,
                                                     TournamentTeam *records, BOOL main, HeapID heapId) {
     WifiBattleMatchCard *card =
         GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchCard), FALSE, "wifibattlematch_view.c", 852);
@@ -648,7 +648,7 @@ WifiBattleMatchCard *WifiBattleMatchLiveCard_Create(const WifiBattleMatchLiveCar
         GFL_BGSystemLoadScript(frameBG);
         break;
     }
-    WifiBattleMatchView_LiveCardWindows(card, info, playerInfo, font, printQueue, msgData, wordSet, heapId);
+    WifiBattleMatchView_LiveCardWindows(card, info, playerInfo, font, printQueue, messageData, wordSet, heapId);
     WifiBattleMatchView_CardLoadIcons(card, unit, records, heapId);
     WifiBattleMatchView_CardLoadBadge(card, info->look, unit, heapId);
     pos.x = 0x120;
@@ -667,7 +667,7 @@ void WifiBattleMatchLiveCard_Free(WifiBattleMatchCard *card) {
     GFL_HeapFree(card);
 }
 
-void WifiBattleMatchLiveCard_ShowPage(WifiBattleMatchCard *card, u32 page, MsgData *msgData, PrintQueue *printQueue,
+void WifiBattleMatchLiveCard_ShowPage(WifiBattleMatchCard *card, u32 page, MsgData *messageData, PrintQueue *printQueue,
                                       Font *font, HeapID heapId) {
 #ifdef BUGFIX
     StrBuf *text = NULL;
@@ -705,7 +705,7 @@ void WifiBattleMatchLiveCard_ShowPage(WifiBattleMatchCard *card, u32 page, MsgDa
             }
         }
         CellActor_SetVisible(card->actors[CARD_ACTOR_MARK], TRUE);
-        text = GFL_MessageDataLoadStringBufferNew(msgData, 17);
+        text = GFL_MessageDataLoadStringBufferNew(messageData, 17);
         PrintWindow_Print(&card->printWindows[LIVE_CARD_WINDOW_TEAM_LABEL], printQueue, 0, 0, text, font,
                           PRINT_COLOR(15, 2, 0));
         break;
@@ -719,7 +719,7 @@ void WifiBattleMatchLiveCard_ShowPage(WifiBattleMatchCard *card, u32 page, MsgDa
             }
         }
         CellActor_SetVisible(card->actors[CARD_ACTOR_MARK], FALSE);
-        text = GFL_MessageDataLoadStringBufferNew(msgData, 18);
+        text = GFL_MessageDataLoadStringBufferNew(messageData, 18);
         PrintWindow_Print(&card->printWindows[LIVE_CARD_WINDOW_TEAM_LABEL], printQueue, 0, 0, text, font,
                           PRINT_COLOR(15, 2, 0));
         break;
@@ -733,7 +733,7 @@ void WifiBattleMatchLiveCard_ShowPage(WifiBattleMatchCard *card, u32 page, MsgDa
             }
         }
         CellActor_SetVisible(card->actors[CARD_ACTOR_MARK], FALSE);
-        text = GFL_MessageDataLoadStringBufferNew(msgData, 19);
+        text = GFL_MessageDataLoadStringBufferNew(messageData, 19);
         PrintWindow_Print(&card->printWindows[LIVE_CARD_WINDOW_TEAM_LABEL], printQueue, 0, 0, text, font,
                           PRINT_COLOR(15, 2, 0));
         break;
@@ -826,7 +826,7 @@ BOOL WifiBattleMatchCard_SlideOut(WifiBattleMatchCard *card) {
 
 static void WifiBattleMatchView_RankCardWindows(WifiBattleMatchCard *card, u32 titleMessage,
                                                 const WifiBattleMatchRankInfo *info, PlayerInfo *playerInfo, Font *font,
-                                                PrintQueue *printQueue, MsgData *msgData, WordSet *wordSet,
+                                                PrintQueue *printQueue, MsgData *messageData, WordSet *wordSet,
                                                 u32 colorKind, HeapID heapId) {
     StrBuf *format;
     StrBuf *text;
@@ -857,29 +857,29 @@ static void WifiBattleMatchView_RankCardWindows(WifiBattleMatchCard *card, u32 t
 
         switch (j) {
         case RANK_WINDOW_MODE_TITLE:
-            GFL_MessageDataLoadStringBuffer(msgData, titleMessage, text);
+            GFL_MessageDataLoadStringBuffer(messageData, titleMessage, text);
             color = PRINT_COLOR(15, 2, 0);
             break;
         case RANK_WINDOW_BATTLE_STYLE:
-            GFL_MessageDataLoadStringBuffer(msgData, info->titleMessage + 2, text);
+            GFL_MessageDataLoadStringBuffer(messageData, info->titleMessage + 2, text);
             color = PRINT_COLOR(15, 2, 0);
             break;
         case RANK_WINDOW_PLAYER_NAME:
-            GFL_MessageDataLoadStringBuffer(msgData, 7, format);
+            GFL_MessageDataLoadStringBuffer(messageData, 7, format);
             copyVarForText(wordSet, 0, playerInfo);
             GFL_WordSetFormatStringBuffer(wordSet, text, format);
             color = PRINT_COLOR(15, 2, 0);
             break;
         case RANK_WINDOW_RATING_LABEL:
             if (titleMessage != 0) {
-                GFL_MessageDataLoadStringBuffer(msgData, 8, text);
+                GFL_MessageDataLoadStringBuffer(messageData, 8, text);
             } else {
                 draw = FALSE;
             }
             break;
         case RANK_WINDOW_RATING:
             if (titleMessage != 0) {
-                GFL_MessageDataLoadStringBuffer(msgData, 9, format);
+                GFL_MessageDataLoadStringBuffer(messageData, 9, format);
                 WordSetNumber(wordSet, 0, info->rating, 4, 1, TRUE);
                 GFL_WordSetFormatStringBuffer(wordSet, text, format);
             } else {
@@ -887,26 +887,26 @@ static void WifiBattleMatchView_RankCardWindows(WifiBattleMatchCard *card, u32 t
             }
             break;
         case RANK_WINDOW_MATCH_COUNT_LABEL:
-            GFL_MessageDataLoadStringBuffer(msgData, 10, text);
+            GFL_MessageDataLoadStringBuffer(messageData, 10, text);
             break;
         case RANK_WINDOW_MATCH_COUNT:
-            GFL_MessageDataLoadStringBuffer(msgData, 11, format);
+            GFL_MessageDataLoadStringBuffer(messageData, 11, format);
             WordSetNumber(wordSet, 0, info->matchCount, 6, 1, TRUE);
             GFL_WordSetFormatStringBuffer(wordSet, text, format);
             break;
         case RANK_WINDOW_WINS_LABEL:
-            GFL_MessageDataLoadStringBuffer(msgData, 12, text);
+            GFL_MessageDataLoadStringBuffer(messageData, 12, text);
             break;
         case RANK_WINDOW_WINS:
-            GFL_MessageDataLoadStringBuffer(msgData, 13, format);
+            GFL_MessageDataLoadStringBuffer(messageData, 13, format);
             WordSetNumber(wordSet, 0, info->wins, 5, 1, TRUE);
             GFL_WordSetFormatStringBuffer(wordSet, text, format);
             break;
         case RANK_WINDOW_LOSSES_LABEL:
-            GFL_MessageDataLoadStringBuffer(msgData, 14, text);
+            GFL_MessageDataLoadStringBuffer(messageData, 14, text);
             break;
         case RANK_WINDOW_LOSSES:
-            GFL_MessageDataLoadStringBuffer(msgData, 15, format);
+            GFL_MessageDataLoadStringBuffer(messageData, 15, format);
             WordSetNumber(wordSet, 0, info->losses, 5, 1, TRUE);
             GFL_WordSetFormatStringBuffer(wordSet, text, format);
             break;
@@ -921,8 +921,8 @@ static void WifiBattleMatchView_RankCardWindows(WifiBattleMatchCard *card, u32 t
 
 static void WifiBattleMatchView_WifiCardWindows(WifiBattleMatchCard *card, u32 ratio,
                                                 const WifiBattleMatchWifiCardInfo *info, PlayerInfo *playerInfo,
-                                                Font *font, PrintQueue *printQueue, MsgData *msgData, WordSet *wordSet,
-                                                HeapID heapId) {
+                                                Font *font, PrintQueue *printQueue, MsgData *messageData,
+                                                WordSet *wordSet, HeapID heapId) {
     StrBuf *format;
     StrBuf *text;
     u32 i;
@@ -959,7 +959,7 @@ static void WifiBattleMatchView_WifiCardWindows(WifiBattleMatchCard *card, u32 r
             u32 start = info->startDate;
             u32 end = info->endDate;
 
-            GFL_MessageDataLoadStringBuffer(msgData, 16, format);
+            GFL_MessageDataLoadStringBuffer(messageData, 16, format);
             WordSetNumber(wordSet, 0, (u16)(2000 + (u8)(start >> 24)), 4, 0, TRUE);
             loadMonthToStringBuffer(wordSet, 1, (u8)(start >> 16));
             WordSetNumber(wordSet, 2, (u8)(start >> 8), 2, 0, TRUE);
@@ -975,15 +975,15 @@ static void WifiBattleMatchView_WifiCardWindows(WifiBattleMatchCard *card, u32 r
             color = PRINT_COLOR(15, 2, 0);
             break;
         case WIFI_CARD_WINDOW_RATING_LABEL:
-            GFL_MessageDataLoadStringBuffer(msgData, 8, text);
+            GFL_MessageDataLoadStringBuffer(messageData, 8, text);
             break;
         case WIFI_CARD_WINDOW_RATING:
-            GFL_MessageDataLoadStringBuffer(msgData, 9, format);
+            GFL_MessageDataLoadStringBuffer(messageData, 9, format);
             WordSetNumber(wordSet, 0, info->rating, 4, 1, TRUE);
             GFL_WordSetFormatStringBuffer(wordSet, text, format);
             break;
         case WIFI_CARD_WINDOW_MATCH_COUNT_LABEL:
-            GFL_MessageDataLoadStringBuffer(msgData, 10, text);
+            GFL_MessageDataLoadStringBuffer(messageData, 10, text);
             break;
         case WIFI_CARD_WINDOW_MATCH_COUNT:
             if (ratio != 0) {
@@ -991,13 +991,13 @@ static void WifiBattleMatchView_WifiCardWindows(WifiBattleMatchCard *card, u32 r
                                                 info->maxBattles, heapId);
                 draw = FALSE;
             } else {
-                GFL_MessageDataLoadStringBuffer(msgData, 11, format);
+                GFL_MessageDataLoadStringBuffer(messageData, 11, format);
                 WordSetNumber(wordSet, 0, info->matchCount, 6, 1, TRUE);
                 GFL_WordSetFormatStringBuffer(wordSet, text, format);
             }
             break;
         case WIFI_CARD_WINDOW_TEAM_LABEL:
-            GFL_MessageDataLoadStringBuffer(msgData, 17, text);
+            GFL_MessageDataLoadStringBuffer(messageData, 17, text);
             color = PRINT_COLOR(15, 2, 0);
             break;
         }
@@ -1011,7 +1011,7 @@ static void WifiBattleMatchView_WifiCardWindows(WifiBattleMatchCard *card, u32 r
 
 static void WifiBattleMatchView_LiveCardWindows(WifiBattleMatchCard *card, const WifiBattleMatchLiveCardInfo *info,
                                                 PlayerInfo *playerInfo, Font *font, PrintQueue *printQueue,
-                                                MsgData *msgData, WordSet *wordSet, HeapID heapId) {
+                                                MsgData *messageData, WordSet *wordSet, HeapID heapId) {
     StrBuf *format;
     StrBuf *text;
     u32 i;
@@ -1048,7 +1048,7 @@ static void WifiBattleMatchView_LiveCardWindows(WifiBattleMatchCard *card, const
             u32 start = info->startDate;
             u32 end = info->endDate;
 
-            GFL_MessageDataLoadStringBuffer(msgData, 16, format);
+            GFL_MessageDataLoadStringBuffer(messageData, 16, format);
             WordSetNumber(wordSet, 0, (u16)(2000 + (u8)(start >> 24)), 4, 0, TRUE);
             loadMonthToStringBuffer(wordSet, 1, (u8)(start >> 16));
             WordSetNumber(wordSet, 2, (u8)(start >> 8), 2, 0, TRUE);
@@ -1064,23 +1064,23 @@ static void WifiBattleMatchView_LiveCardWindows(WifiBattleMatchCard *card, const
             color = PRINT_COLOR(15, 2, 0);
             break;
         case LIVE_CARD_WINDOW_WINS_LABEL:
-            GFL_MessageDataLoadStringBuffer(msgData, 12, text);
+            GFL_MessageDataLoadStringBuffer(messageData, 12, text);
             break;
         case LIVE_CARD_WINDOW_WINS:
-            GFL_MessageDataLoadStringBuffer(msgData, 13, format);
+            GFL_MessageDataLoadStringBuffer(messageData, 13, format);
             WordSetNumber(wordSet, 0, info->wins, 5, 1, TRUE);
             GFL_WordSetFormatStringBuffer(wordSet, text, format);
             break;
         case LIVE_CARD_WINDOW_LOSSES_LABEL:
-            GFL_MessageDataLoadStringBuffer(msgData, 14, text);
+            GFL_MessageDataLoadStringBuffer(messageData, 14, text);
             break;
         case LIVE_CARD_WINDOW_LOSSES:
-            GFL_MessageDataLoadStringBuffer(msgData, 15, format);
+            GFL_MessageDataLoadStringBuffer(messageData, 15, format);
             WordSetNumber(wordSet, 0, info->losses, 5, 1, TRUE);
             GFL_WordSetFormatStringBuffer(wordSet, text, format);
             break;
         case LIVE_CARD_WINDOW_MATCH_COUNT_LABEL:
-            GFL_MessageDataLoadStringBuffer(msgData, 10, text);
+            GFL_MessageDataLoadStringBuffer(messageData, 10, text);
             break;
         case LIVE_CARD_WINDOW_MATCH_COUNT:
             WifiBattleMatchView_PrintCounts(&card->printWindows[j], printQueue, font, info->matchCount,
@@ -1088,7 +1088,7 @@ static void WifiBattleMatchView_LiveCardWindows(WifiBattleMatchCard *card, const
             draw = FALSE;
             break;
         case LIVE_CARD_WINDOW_TEAM_LABEL:
-            GFL_MessageDataLoadStringBuffer(msgData, 17, text);
+            GFL_MessageDataLoadStringBuffer(messageData, 17, text);
             color = PRINT_COLOR(15, 2, 0);
             break;
         }
@@ -1291,7 +1291,7 @@ static void WifiBattleMatchView_CardFreeStars(WifiBattleMatchCard *card) {
 
 WifiBattleMatchPartnerCard *WifiBattleMatchPartnerCard_Create(const WifiBattleMatchPlayer *data, CellActorUnit *unit,
                                                               WifiBattleMatchResource *res, Font *font,
-                                                              PrintQueue *printQueue, MsgData *msgData,
+                                                              PrintQueue *printQueue, MsgData *messageData,
                                                               WordSet *wordSet, u32 kind, u32 shown, u32 variant,
                                                               HeapID heapId) {
     WifiBattleMatchPartnerCard *card =
@@ -1309,7 +1309,7 @@ WifiBattleMatchPartnerCard *WifiBattleMatchPartnerCard_Create(const WifiBattleMa
     if (kind == WIFIBATTLEMATCH_PARTNER_CARD_RATING || kind == WIFIBATTLEMATCH_PARTNER_CARD_FREE) {
         colorKind = stars == CARD_STAR_MAX;
     }
-    WifiBattleMatchView_PartnerWindows(card, data, font, printQueue, msgData, wordSet, colorKind, heapId);
+    WifiBattleMatchView_PartnerWindows(card, data, font, printQueue, messageData, wordSet, colorKind, heapId);
     WifiBattleMatchView_PartnerLoadBadge(card, PlayerInfo_GetUnionView((PlayerInfo *)&data->info), unit, heapId);
     loadBGScreenToVramByNarcNoReserveNegAlign(ARCID_WIFIBATTLEMATCH, 9, 2, 0, 0, FALSE, HEAPID_TAIL(heapId));
     switch (kind) {
@@ -1414,8 +1414,8 @@ BOOL WifiBattleMatchPartnerCard_SlideIn(WifiBattleMatchPartnerCard *card) {
 }
 
 static void WifiBattleMatchView_PartnerWindows(WifiBattleMatchPartnerCard *card, const WifiBattleMatchPlayer *data,
-                                               Font *font, PrintQueue *printQueue, MsgData *msgData, WordSet *wordSet,
-                                               u32 colorKind, HeapID heapId) {
+                                               Font *font, PrintQueue *printQueue, MsgData *messageData,
+                                               WordSet *wordSet, u32 colorKind, HeapID heapId) {
     StrBuf *format;
     StrBuf *text;
     int i;
@@ -1449,10 +1449,10 @@ static void WifiBattleMatchView_PartnerWindows(WifiBattleMatchPartnerCard *card,
             break;
         case PARTNER_WINDOW_RECORD_LABEL:
             if (card->kind == WIFIBATTLEMATCH_PARTNER_CARD_FREE) {
-                GFL_MessageDataLoadStringBuffer(msgData, 12, text);
+                GFL_MessageDataLoadStringBuffer(messageData, 12, text);
                 color = PRINT_COLOR(15, 2, 0);
             } else if (card->shown != 0) {
-                GFL_MessageDataLoadStringBuffer(msgData, 8, text);
+                GFL_MessageDataLoadStringBuffer(messageData, 8, text);
                 color = PRINT_COLOR(15, 2, 0);
             } else {
                 draw = FALSE;
@@ -1460,12 +1460,12 @@ static void WifiBattleMatchView_PartnerWindows(WifiBattleMatchPartnerCard *card,
             break;
         case PARTNER_WINDOW_RECORD:
             if (card->kind == WIFIBATTLEMATCH_PARTNER_CARD_FREE) {
-                GFL_MessageDataLoadStringBuffer(msgData, 13, format);
+                GFL_MessageDataLoadStringBuffer(messageData, 13, format);
                 WordSetNumber(wordSet, 0, data->record1, 5, 1, TRUE);
                 GFL_WordSetFormatStringBuffer(wordSet, text, format);
                 color = PRINT_COLOR(15, 2, 0);
             } else if (card->shown != 0) {
-                GFL_MessageDataLoadStringBuffer(msgData, 9, format);
+                GFL_MessageDataLoadStringBuffer(messageData, 9, format);
                 WordSetNumber(wordSet, 0, data->rating, 4, 1, TRUE);
                 GFL_WordSetFormatStringBuffer(wordSet, text, format);
                 color = PRINT_COLOR(15, 2, 0);
@@ -1474,18 +1474,18 @@ static void WifiBattleMatchView_PartnerWindows(WifiBattleMatchPartnerCard *card,
             }
             break;
         case PARTNER_WINDOW_LOCATION_LABEL:
-            GFL_MessageDataLoadStringBuffer(msgData, 20, text);
+            GFL_MessageDataLoadStringBuffer(messageData, 20, text);
             color = PRINT_COLOR(15, 2, 0);
             break;
         case PARTNER_WINDOW_COUNTRY:
-            GFL_MessageDataLoadStringBuffer(msgData, 22, format);
+            GFL_MessageDataLoadStringBuffer(messageData, 22, format);
             loadCountryToStringBuffer(wordSet, 0, UnityTowerVisitor_GetCountry((PlayerInfo *)&data->info));
             GFL_WordSetFormatStringBuffer(wordSet, text, format);
             break;
         case PARTNER_WINDOW_PROVINCE: {
             u32 country;
 
-            GFL_MessageDataLoadStringBuffer(msgData, 23, format);
+            GFL_MessageDataLoadStringBuffer(messageData, 23, format);
             country = UnityTowerVisitor_GetCountry((PlayerInfo *)&data->info);
             loadCountryAreaToStringBuffer(wordSet, 0, country,
                                           UnityTowerVisitor_GetProvince((PlayerInfo *)&data->info));
@@ -1493,7 +1493,7 @@ static void WifiBattleMatchView_PartnerWindows(WifiBattleMatchPartnerCard *card,
             break;
         }
         case PARTNER_WINDOW_GREETING_LABEL:
-            GFL_MessageDataLoadStringBuffer(msgData, 21, text);
+            GFL_MessageDataLoadStringBuffer(messageData, 21, text);
             color = PRINT_COLOR(15, 2, 0);
             break;
         case PARTNER_WINDOW_GREETING:
@@ -1665,7 +1665,7 @@ void WifiBattleMatchLinkIcon_SetShown(WifiBattleMatchLinkIcon *icon, BOOL shown)
 
 WifiBattleMatchTeamList *WifiBattleMatchTeamList_Create(BattleBoxSave *battleBox, CellActorUnit *unit,
                                                         WifiBattleMatchResource *res, Font *font,
-                                                        PrintQueue *printQueue, MsgData *msgData, HeapID heapId) {
+                                                        PrintQueue *printQueue, MsgData *messageData, HeapID heapId) {
     WifiBattleMatchTeamList *list =
         GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchTeamList), FALSE, "wifibattlematch_view.c", 3210);
     PokeParty *party;
@@ -1734,9 +1734,9 @@ WifiBattleMatchTeamList *WifiBattleMatchTeamList_Create(BattleBoxSave *battleBox
     }
     wordSet = GFL_WordSetSystemCreateDefault(HEAPID_TAIL(heapId));
     text = GFL_StringBufCreate(128, HEAPID_TAIL(heapId));
-    levelFormat = GFL_MessageDataLoadStringBufferNew(msgData, 99);
-    maleText = GFL_MessageDataLoadStringBufferNew(msgData, 100);
-    femaleText = GFL_MessageDataLoadStringBufferNew(msgData, 101);
+    levelFormat = GFL_MessageDataLoadStringBufferNew(messageData, 99);
+    maleText = GFL_MessageDataLoadStringBufferNew(messageData, 100);
+    femaleText = GFL_MessageDataLoadStringBufferNew(messageData, 101);
     for (i = 0; i < PokemonParty_GetPkmCount(party); i++) {
         pkm = PokemonParty_GetPkm(party, i);
         if (PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES_VALID, NULL)) {

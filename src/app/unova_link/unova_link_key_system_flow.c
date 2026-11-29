@@ -272,7 +272,7 @@ void KeySystemFlow_SequenceGameClear(KeySystemSequence *seq, int *state, void *d
     KeySystemWork *work = data;
     StrBuf *str;
     BOOL enabled;
-    u16 msgId;
+    u16 messageId;
 
     switch (*state) {
     case KEY_GAME_CLEAR_STEP_START_SCENE:
@@ -286,16 +286,16 @@ void KeySystemFlow_SequenceGameClear(KeySystemSequence *seq, int *state, void *d
         break;
     case KEY_GAME_CLEAR_STEP_START_ANIMATION:
         enabled = FALSE;
-        msgId = sKeyNameMsgs[VERSION_INDEX][work->param->key];
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData, sKeyUnlockedMsgs[VERSION_INDEX][work->param->key]);
+        messageId = sKeyNameMsgs[VERSION_INDEX][work->param->key];
+        str = GFL_MessageDataLoadStringBufferNew(work->messageData, sKeyUnlockedMsgs[VERSION_INDEX][work->param->key]);
         if (work->param->key == KEY_SYSTEM_KEY_CITY) {
             enabled = TRUE;
         } else if (keyEnabler(work->keyInfo, work->param->key)) {
             enabled = TRUE;
             GFL_StringBufFree(str);
-            str = GFL_MessageDataLoadStringBufferNew(work->msgData, sKeyEnabledMsgs[work->param->key]);
+            str = GFL_MessageDataLoadStringBufferNew(work->messageData, sKeyEnabledMsgs[work->param->key]);
         }
-        KeySystemKeyAnim_Start(&work->keyAnim, work->param->key, work->msgData, msgId, str, enabled);
+        KeySystemKeyAnim_Start(&work->keyAnim, work->param->key, work->messageData, messageId, str, enabled);
         GFL_StringBufFree(str);
         (*state)++;
         break;
@@ -337,7 +337,7 @@ void KeySystemFlow_SequenceMenu(KeySystemSequence *seq, int *state, void *data) 
     case KEY_MENU_STEP_INPUT:
         KeySystemList_Update(work->list);
         if (KeySystemList_IsChanged(work->list) && KeySystemMessageWindow_IsDone(work->infoWindow)) {
-            KeySystemMessageWindow_PrintMessage(work->infoWindow, work->msgData,
+            KeySystemMessageWindow_PrintMessage(work->infoWindow, work->messageData,
                                                 KeySystemList_GetCursor(work->list) + 18, KEY_SYSTEM_MESSAGE_PRINT);
         }
         if (KeySystemList_IsDecided(work->list)) {
@@ -389,12 +389,12 @@ static void KeySystemFlow_SequenceExchange(KeySystemSequence *seq, int *state, v
         (*state)++;
         break;
     case KEY_EXCHANGE_STEP_PRINT_PROMPT:
-        KeySystemMessageWindow_PrintMessage(work->msgWin, work->msgData, KeySystem_Text_WouldLikeLaunchInfrared,
-                                            KEY_SYSTEM_MESSAGE_STREAM);
+        KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData,
+                                            KeySystem_Text_WouldLikeLaunchInfrared, KEY_SYSTEM_MESSAGE_STREAM);
         (*state)++;
         break;
     case KEY_EXCHANGE_STEP_WAIT_PROMPT:
-        if (KeySystemMessageWindow_IsDone(work->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
             KeySystem_CreateYesNoMenu(work, HEAPID_KEY_SYSTEM);
             (*state)++;
         }
@@ -432,7 +432,7 @@ static void KeySystemFlow_SequenceExchange(KeySystemSequence *seq, int *state, v
         (*state)++;
         break;
     case KEY_EXCHANGE_STEP_PRINT_RETRY:
-        KeySystemMessageWindow_PrintMessage(work->msgWin, work->msgData, KeySystem_Text_UnableFindNintendoDs,
+        KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData, KeySystem_Text_UnableFindNintendoDs,
                                             KEY_SYSTEM_MESSAGE_STREAM);
         *state = KEY_EXCHANGE_STEP_WAIT_PROMPT;
         break;
@@ -467,7 +467,8 @@ static void KeySystemFlow_SequenceExchange(KeySystemSequence *seq, int *state, v
             CellActor_SetVisible(actor1, FALSE);
             CellActor_SetSequence(actor2, KEY_SYSTEM_ANIM_CONSOLE_LOWER_WIRELESS);
             CellActor_SetSequence(actor3, KEY_SYSTEM_ANIM_CONSOLE_UPPER_WIRELESS);
-            KeySystemMessageWindow_PrintMessage(work->msgWin, work->msgData, KeySystem_Text_CommunicatingPleaseStandBy,
+            KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData,
+                                                KeySystem_Text_CommunicatingPleaseStandBy,
                                                 KEY_SYSTEM_MESSAGE_PRINT_WAIT_ICON);
             GFL_SoundStop();
             GFL_SoundSEPlay(SEQ_SE_SYS_12);
@@ -571,12 +572,12 @@ static void KeySystemFlow_SequenceExchange(KeySystemSequence *seq, int *state, v
         *state = KEY_EXCHANGE_STEP_PRINT_DONE;
         break;
     case KEY_EXCHANGE_STEP_PRINT_DONE:
-        KeySystemMessageWindow_PrintMessage(work->msgWin, work->msgData, KeySystem_Text_SendingReceivingKeysHas,
-                                            KEY_SYSTEM_MESSAGE_STREAM_FAST);
+        KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData,
+                                            KeySystem_Text_SendingReceivingKeysHas, KEY_SYSTEM_MESSAGE_STREAM_FAST);
         (*state)++;
         break;
     case KEY_EXCHANGE_STEP_WAIT_DONE:
-        if (KeySystemMessageWindow_IsDone(work->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
             (*state)++;
         }
         break;
@@ -601,7 +602,7 @@ static void KeySystemFlow_SequenceSettings(KeySystemSequence *seq, int *state, v
         KeySystemList_Update(work->list);
         if (KeySystemList_IsChanged(work->list) && KeySystemMessageWindow_IsDone(work->infoWindow)) {
             KeySystemMessageWindow_PrintMessage(
-                work->infoWindow, work->msgData,
+                work->infoWindow, work->messageData,
                 KeySystemFlow_GetSettingsMessage(work->keyInfo, KeySystemList_GetCursor(work->list)),
                 KEY_SYSTEM_MESSAGE_PRINT);
         }
@@ -668,24 +669,24 @@ static void KeySystemFlow_SequenceDifficulty(KeySystemSequence *seq, int *state,
         (*state)++;
         break;
     case KEY_DIFFICULTY_STEP_PRINT_INFO:
-        KeySystemMessageWindow_PrintMessage(work->infoWindow, work->msgData,
+        KeySystemMessageWindow_PrintMessage(work->infoWindow, work->messageData,
                                             KeySystemFlow_GetDifficultyMessage(work->keyInfo),
                                             KEY_SYSTEM_MESSAGE_PRINT);
         (*state)++;
         break;
     case KEY_DIFFICULTY_STEP_WAIT_SAVE_MESSAGE:
-        if (KeySystemMessageWindow_IsDone(work->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
             (*state)++;
         }
         break;
     case KEY_DIFFICULTY_STEP_PRINT_CHANGED:
-        KeySystemMessageWindow_PrintMessage(work->msgWin, work->msgData,
+        KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData,
                                             GetGameDifficulty(work->keyInfo) + KeySystem_Text_DifficultySetEasyMode,
                                             KEY_SYSTEM_MESSAGE_STREAM);
         (*state)++;
         break;
     case KEY_DIFFICULTY_STEP_WAIT_CHANGED:
-        if (KeySystemMessageWindow_IsDone(work->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
             *state = KEY_DIFFICULTY_STEP_RESET_INPUT;
         }
         break;
@@ -699,18 +700,18 @@ static void KeySystemFlow_SequenceDifficulty(KeySystemSequence *seq, int *state,
         KeySystem_CreateMessageWindow(work, HEAPID_KEY_SYSTEM);
         switch (KeySystemKeySelect_GetIndex(&work->keySelect)) {
         case GAME_DIFFICULTY_EASY:
-            KeySystemMessageWindow_PrintMessage(work->msgWin, work->msgData, KeySystem_Text_CannotSelectItemUntil,
-                                                KEY_SYSTEM_MESSAGE_PRINT);
+            KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData,
+                                                KeySystem_Text_CannotSelectItemUntil, KEY_SYSTEM_MESSAGE_PRINT);
             break;
         case GAME_DIFFICULTY_CHALLENGE:
-            KeySystemMessageWindow_PrintMessage(work->msgWin, work->msgData, KeySystem_Text_CannotSelectItemUntil_2,
-                                                KEY_SYSTEM_MESSAGE_PRINT);
+            KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData,
+                                                KeySystem_Text_CannotSelectItemUntil_2, KEY_SYSTEM_MESSAGE_PRINT);
             break;
         }
         (*state)++;
         break;
     case KEY_DIFFICULTY_STEP_WAIT_BLOCKED:
-        if (KeySystemMessageWindow_IsDone(work->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
             GFL_BGSystemQueueScriptLoad(0);
             if (GCTX_HIDGetPressedKeys()) {
                 *state = KEY_DIFFICULTY_STEP_RESET_INPUT;
@@ -754,22 +755,22 @@ static void KeySystemFlow_SequenceCity(KeySystemSequence *seq, int *state, void 
         (*state)++;
         break;
     case KEY_CITY_STEP_PRINT_INFO:
-        KeySystemMessageWindow_PrintMessage(work->infoWindow, work->msgData,
+        KeySystemMessageWindow_PrintMessage(work->infoWindow, work->messageData,
                                             KeySystemFlow_GetCityMessage(work->keyInfo), KEY_SYSTEM_MESSAGE_PRINT);
         (*state)++;
         break;
     case KEY_CITY_STEP_WAIT_SAVE_MESSAGE:
-        if (KeySystemMessageWindow_IsDone(work->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
             (*state)++;
         }
         break;
     case KEY_CITY_STEP_PRINT_CHANGED:
 #ifdef BLACK2
-        KeySystemMessageWindow_PrintMessage(work->msgWin, work->msgData,
+        KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData,
                                             KeyInfo_GetCityKey(work->keyInfo) + KeySystem_Text_ChangedAreaBlackCity,
                                             KEY_SYSTEM_MESSAGE_STREAM);
 #else
-        KeySystemMessageWindow_PrintMessage(work->msgWin, work->msgData,
+        KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData,
                                             (KeyInfo_GetCityKey(work->keyInfo) == KEY_CITY_MENU_DEFAULT ? 1 : 0) +
                                                 KeySystem_Text_ChangedAreaBlackCity,
                                             KEY_SYSTEM_MESSAGE_STREAM);
@@ -777,7 +778,7 @@ static void KeySystemFlow_SequenceCity(KeySystemSequence *seq, int *state, void 
         (*state)++;
         break;
     case KEY_CITY_STEP_WAIT_CHANGED:
-        if (KeySystemMessageWindow_IsDone(work->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
             *state = KEY_CITY_STEP_RESET_INPUT;
         }
         break;
@@ -790,21 +791,21 @@ static void KeySystemFlow_SequenceCity(KeySystemSequence *seq, int *state, void 
     case KEY_CITY_STEP_PRINT_BLOCKED:
         KeySystem_CreateMessageWindow(work, HEAPID_KEY_SYSTEM);
         if (KeySystemKeySelect_GetResult(&work->keySelect) == KEY_SELECT_IN_AREA) {
-            KeySystemMessageWindow_PrintMessage(work->msgWin, work->msgData, KeySystem_Text_CurrentlyAreaSettingsCannot,
-                                                KEY_SYSTEM_MESSAGE_PRINT);
+            KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData,
+                                                KeySystem_Text_CurrentlyAreaSettingsCannot, KEY_SYSTEM_MESSAGE_PRINT);
         } else if (KeySystemKeySelect_GetIndex(&work->keySelect) == KEY_CITY_MENU_OTHER) {
 #ifdef BLACK2
-            KeySystemMessageWindow_PrintMessage(work->msgWin, work->msgData, KeySystem_Text_CannotSelectItemUntil_3,
-                                                KEY_SYSTEM_MESSAGE_PRINT);
+            KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData,
+                                                KeySystem_Text_CannotSelectItemUntil_3, KEY_SYSTEM_MESSAGE_PRINT);
 #else
-            KeySystemMessageWindow_PrintMessage(work->msgWin, work->msgData, KeySystem_Text_CannotSelectItemUntil_4,
-                                                KEY_SYSTEM_MESSAGE_PRINT);
+            KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData,
+                                                KeySystem_Text_CannotSelectItemUntil_4, KEY_SYSTEM_MESSAGE_PRINT);
 #endif
         }
         (*state)++;
         break;
     case KEY_CITY_STEP_WAIT_BLOCKED:
-        if (KeySystemMessageWindow_IsDone(work->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
             GFL_BGSystemQueueScriptLoad(0);
             if (GCTX_HIDGetPressedKeys()) {
                 *state = KEY_CITY_STEP_RESET_INPUT;
@@ -847,23 +848,23 @@ static void KeySystemFlow_SequenceChamber(KeySystemSequence *seq, int *state, vo
         (*state)++;
         break;
     case KEY_CHAMBER_STEP_PRINT_INFO:
-        KeySystemMessageWindow_PrintMessage(work->infoWindow, work->msgData,
+        KeySystemMessageWindow_PrintMessage(work->infoWindow, work->messageData,
                                             KeySystemFlow_GetChamberMessage(work->keyInfo), KEY_SYSTEM_MESSAGE_PRINT);
         (*state)++;
         break;
     case KEY_CHAMBER_STEP_WAIT_SAVE_MESSAGE:
-        if (KeySystemMessageWindow_IsDone(work->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
             (*state)++;
         }
         break;
     case KEY_CHAMBER_STEP_PRINT_CHANGED:
-        KeySystemMessageWindow_PrintMessage(work->msgWin, work->msgData,
+        KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData,
                                             KeyInfo_GetChamberKey(work->keyInfo) + KeySystem_Text_MysteryDoorNowLeads,
                                             KEY_SYSTEM_MESSAGE_STREAM);
         (*state)++;
         break;
     case KEY_CHAMBER_STEP_WAIT_CHANGED:
-        if (KeySystemMessageWindow_IsDone(work->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
             *state = KEY_CHAMBER_STEP_RESET_INPUT;
         }
         break;
@@ -877,18 +878,18 @@ static void KeySystemFlow_SequenceChamber(KeySystemSequence *seq, int *state, vo
         KeySystem_CreateMessageWindow(work, HEAPID_KEY_SYSTEM);
         switch (KeySystemKeySelect_GetIndex(&work->keySelect)) {
         case KEY_INFO_CHAMBER_IRON:
-            KeySystemMessageWindow_PrintMessage(work->msgWin, work->msgData, KeySystem_Text_CannotSelectItemUntil_5,
-                                                KEY_SYSTEM_MESSAGE_PRINT);
+            KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData,
+                                                KeySystem_Text_CannotSelectItemUntil_5, KEY_SYSTEM_MESSAGE_PRINT);
             break;
         case KEY_INFO_CHAMBER_ICEBERG:
-            KeySystemMessageWindow_PrintMessage(work->msgWin, work->msgData, KeySystem_Text_CannotSelectItemUntil_6,
-                                                KEY_SYSTEM_MESSAGE_PRINT);
+            KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData,
+                                                KeySystem_Text_CannotSelectItemUntil_6, KEY_SYSTEM_MESSAGE_PRINT);
             break;
         }
         (*state)++;
         break;
     case KEY_CHAMBER_STEP_WAIT_BLOCKED:
-        if (KeySystemMessageWindow_IsDone(work->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
             GFL_BGSystemQueueScriptLoad(0);
             if (GCTX_HIDGetPressedKeys()) {
                 *state = KEY_CHAMBER_STEP_RESET_INPUT;
@@ -917,12 +918,12 @@ static void KeySystemFlow_SequenceReceive(KeySystemSequence *seq, int *state, vo
         }
         break;
     case KEY_RECEIVE_STEP_PRINT_NONE:
-        KeySystemMessageWindow_PrintMessage(work->msgWin, work->msgData, KeySystem_Text_ThereNoKeysCan_2,
+        KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData, KeySystem_Text_ThereNoKeysCan_2,
                                             KEY_SYSTEM_MESSAGE_STREAM_FAST);
         (*state)++;
         break;
     case KEY_RECEIVE_STEP_WAIT_NONE:
-        if (KeySystemMessageWindow_IsDone(work->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
             *state = KEY_RECEIVE_STEP_END;
         }
         break;
@@ -949,10 +950,10 @@ static void KeySystemFlow_SequenceReceive(KeySystemSequence *seq, int *state, vo
                 return;
             }
             if (KeySystemFlow_FormatKeyMessage(work, work->choice, TRUE)) {
-                KeySystemKeyAnim_Start(&work->keyAnim, work->choice, work->msgData,
+                KeySystemKeyAnim_Start(&work->keyAnim, work->choice, work->messageData,
                                        sReceivedKeyNameMsgs[VERSION_INDEX][work->choice], work->stringBuf, FALSE);
-                KeySystemMessageWindow_PrintMessage(work->msgWin, work->msgData, KeySystem_Text_ReceivingKeyS,
-                                                    KEY_SYSTEM_MESSAGE_STREAM_FAST);
+                KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData,
+                                                    KeySystem_Text_ReceivingKeyS, KEY_SYSTEM_MESSAGE_STREAM_FAST);
                 (*state)++;
                 return;
             }
@@ -987,12 +988,12 @@ static void KeySystemFlow_SequenceSend(KeySystemSequence *seq, int *state, void 
         }
         break;
     case KEY_SEND_STEP_PRINT_NONE:
-        KeySystemMessageWindow_PrintMessage(work->msgWin, work->msgData, KeySystem_Text_ThereNoKeysCan,
+        KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData, KeySystem_Text_ThereNoKeysCan,
                                             KEY_SYSTEM_MESSAGE_STREAM_FAST);
         (*state)++;
         break;
     case KEY_SEND_STEP_WAIT_NONE:
-        if (KeySystemMessageWindow_IsDone(work->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
             *state = KEY_SEND_STEP_END;
         }
         break;
@@ -1003,7 +1004,7 @@ static void KeySystemFlow_SequenceSend(KeySystemSequence *seq, int *state, void 
         (*state)++;
         break;
     case KEY_SEND_STEP_WAIT_PRINT:
-        if (KeySystemMessageWindow_IsDone(work->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
             work->timer = 0;
             (*state)++;
         }
@@ -1024,14 +1025,15 @@ static void KeySystemFlow_SequenceSend(KeySystemSequence *seq, int *state, void 
                 return;
             }
             if (KeySystemFlow_FormatKeyMessage(work, work->choice, FALSE)) {
-                KeySystemMessageWindow_PrintString(work->msgWin, work->stringBuf, KEY_SYSTEM_MESSAGE_STREAM_FAST);
+                KeySystemMessageWindow_PrintString(work->messageWindow, work->stringBuf,
+                                                   KEY_SYSTEM_MESSAGE_STREAM_FAST);
                 (*state)++;
                 return;
             }
             work->choice++;
         }
     case KEY_SEND_STEP_WAIT_KEY_MESSAGE:
-        if (KeySystemMessageWindow_IsDone(work->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
             work->timer = 0;
             work->choice++;
             *state = KEY_SEND_STEP_SYNC;
@@ -1053,12 +1055,12 @@ static void KeySystemFlow_SequenceSave(KeySystemSequence *seq, int *state, void 
 
     switch (*state) {
     case KEY_SAVE_STEP_PRINT_WAIT:
-        KeySystemMessageWindow_PrintMessage(work->msgWin, work->msgData, KeySystem_Text_SavingDontTurnOff,
+        KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData, KeySystem_Text_SavingDontTurnOff,
                                             KEY_SYSTEM_MESSAGE_PRINT_WAIT_ICON);
         (*state)++;
         break;
     case KEY_SAVE_STEP_WAIT_PRINT:
-        if (KeySystemMessageWindow_IsDone(work->msgWin)) {
+        if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
             GFL_BGSystemQueueScriptLoad(0);
             if (SaveControl_IsDataAlreadyPresent(GameData_GetSaveControl(work->param->gameData))) {
                 GameData_StartSave(work->param->gameData);
@@ -1093,12 +1095,13 @@ static void KeySystemFlow_SequenceSave(KeySystemSequence *seq, int *state, void 
                 mode = KEY_SYSTEM_MESSAGE_STREAM_FAST;
             }
             work->timer = 0;
-            KeySystemMessageWindow_PrintMessage(work->msgWin, work->msgData, KeySystem_Text_WritingSavedGameFile, mode);
+            KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData,
+                                                KeySystem_Text_WritingSavedGameFile, mode);
             (*state)++;
         }
         break;
     case KEY_SAVE_STEP_WAIT_DONE:
-        if (KeySystemMessageWindow_IsDone(work->msgWin) && !GFL_SoundPlayerIsActiveAny()) {
+        if (KeySystemMessageWindow_IsDone(work->messageWindow) && !GFL_SoundPlayerIsActiveAny()) {
             (*state)++;
         }
         break;
@@ -1284,14 +1287,14 @@ void KeySystemFlow_MenuSceneInit(void *data, HeapID heapId) {
     KeySystemListSetup setup;
     u32 i;
 
-    KeySystemMessageWindow_PrintMessage(work->titleWindow, work->msgData, KeySystem_Text_KeySystem,
+    KeySystemMessageWindow_PrintMessage(work->titleWindow, work->messageData, KeySystem_Text_KeySystem,
                                         KEY_SYSTEM_MESSAGE_PRINT);
     MI_CpuFill8(&setup, 0, sizeof(KeySystemListSetup));
     setup.bg = 1;
     setup.unk04 = 14;
     setup.frameChar = 10;
     setup.palette = 1;
-    setup.msgData = work->msgData;
+    setup.messageData = work->messageData;
     setup.font = work->font;
     setup.count = 3;
     if (KeySystemTags_Has(work->tags, "KEM")) {
@@ -1306,12 +1309,13 @@ void KeySystemFlow_MenuSceneInit(void *data, HeapID heapId) {
         setup.items[i].x = 3;
         setup.items[i].y = (setup.items[i].height + 3) * i + 5;
     }
-    setup.items[0].msgId = KeySystem_Text_SendReceiveKeys;
-    setup.items[1].msgId = KeySystem_Text_KeySystemSettings;
-    setup.items[2].msgId = KeySystem_Text_Back;
+    setup.items[0].messageId = KeySystem_Text_SendReceiveKeys;
+    setup.items[1].messageId = KeySystem_Text_KeySystemSettings;
+    setup.items[2].messageId = KeySystem_Text_Back;
     work->list = KeySystemList_Create(&setup, heapId);
     KeySystem_CreateInfoWindow(work, heapId);
-    KeySystemMessageWindow_PrintMessage(work->infoWindow, work->msgData, setup.cursor + 18, KEY_SYSTEM_MESSAGE_PRINT);
+    KeySystemMessageWindow_PrintMessage(work->infoWindow, work->messageData, setup.cursor + 18,
+                                        KEY_SYSTEM_MESSAGE_PRINT);
 }
 
 BOOL KeySystemFlow_MenuSceneMain(void *data) {
@@ -1342,7 +1346,8 @@ void KeySystemFlow_MenuSceneExit(void *data) {
 void KeySystemFlow_ConnectSceneInit(void *data, HeapID heapId) {
     KeySystemWork *work = data;
 
-    KeySystemMessageWindow_PrintMessage(work->msgWin, work->msgData, KeySystem_Text_LaunchingInfraredCommunicationsDs,
+    KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData,
+                                        KeySystem_Text_LaunchingInfraredCommunicationsDs,
                                         KEY_SYSTEM_MESSAGE_PRINT_WAIT_ICON);
     KeySystemCellActor_Create(&work->cellActor, KEY_SYSTEM_ACTOR_IR_SIGNAL_LOWER, heapId);
     KeySystemCellActor_Create(&work->cellActor, KEY_SYSTEM_ACTOR_IR_SIGNAL_UPPER, heapId);
@@ -1359,7 +1364,7 @@ void KeySystemFlow_ConnectSceneInit(void *data, HeapID heapId) {
 BOOL KeySystemFlow_ConnectSceneMain(void *data) {
     KeySystemWork *work = data;
 
-    if (KeySystemMessageWindow_IsDone(work->msgWin)) {
+    if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
         GFL_BGSystemQueueScriptLoad(0);
         return TRUE;
     }
@@ -1380,7 +1385,7 @@ void KeySystemFlow_ConnectSceneExit(void *data) {
     KeySystemCellActor_Delete(&work->cellActor, KEY_SYSTEM_ACTOR_CONSOLE_LOWER);
     KeySystemCellActor_Delete(&work->cellActor, KEY_SYSTEM_ACTOR_IR_SIGNAL_UPPER);
     KeySystemCellActor_Delete(&work->cellActor, KEY_SYSTEM_ACTOR_IR_SIGNAL_LOWER);
-    KeySystemMessageWindow_StopWaitIcon(work->msgWin);
+    KeySystemMessageWindow_StopWaitIcon(work->messageWindow);
     GFL_BGSystemQueueScriptLoad(4);
     GFL_BGSystemQueueScriptLoad(6);
 }
@@ -1395,7 +1400,7 @@ void KeySystemFlow_SettingsSceneInit(void *data, HeapID heapId) {
     setup.unk04 = 14;
     setup.frameChar = 10;
     setup.palette = 1;
-    setup.msgData = work->msgData;
+    setup.messageData = work->messageData;
     setup.font = work->font;
     setup.count = 4;
     if (KeySystemTags_Has(work->tags, "KLL")) {
@@ -1410,13 +1415,13 @@ void KeySystemFlow_SettingsSceneInit(void *data, HeapID heapId) {
         setup.items[i].x = 3;
         setup.items[i].y = (setup.items[i].height + 3) * i + 5;
     }
-    setup.items[0].msgId = KeySystem_Text_SetDifficulty;
-    setup.items[1].msgId = KeySystem_Text_ChangeCity;
-    setup.items[2].msgId = KeySystem_Text_MysteryDoor;
-    setup.items[3].msgId = KeySystem_Text_Back;
+    setup.items[0].messageId = KeySystem_Text_SetDifficulty;
+    setup.items[1].messageId = KeySystem_Text_ChangeCity;
+    setup.items[2].messageId = KeySystem_Text_MysteryDoor;
+    setup.items[3].messageId = KeySystem_Text_Back;
     work->list = KeySystemList_Create(&setup, heapId);
     KeySystem_CreateInfoWindow(work, heapId);
-    KeySystemMessageWindow_PrintMessage(work->infoWindow, work->msgData,
+    KeySystemMessageWindow_PrintMessage(work->infoWindow, work->messageData,
                                         KeySystemFlow_GetSettingsMessage(work->keyInfo, setup.cursor),
                                         KEY_SYSTEM_MESSAGE_PRINT);
 }
@@ -1449,9 +1454,9 @@ void KeySystemFlow_DifficultySceneInit(void *data, HeapID heapId) {
     KeySystemWork *work = data;
 
     KeySystem_CreateInfoWindow(work, heapId);
-    KeySystemMessageWindow_PrintMessage(work->infoWindow, work->msgData,
+    KeySystemMessageWindow_PrintMessage(work->infoWindow, work->messageData,
                                         KeySystemFlow_GetDifficultyMessage(work->keyInfo), KEY_SYSTEM_MESSAGE_PRINT);
-    KeySystemKeySelect_Init(&work->keySelect, KEY_LIST_DIFFICULTY, &work->cellActor, &work->list, work->msgData,
+    KeySystemKeySelect_Init(&work->keySelect, KEY_LIST_DIFFICULTY, &work->cellActor, &work->list, work->messageData,
                             work->font, work->keyInfo, work->param->gameData, heapId);
 }
 
@@ -1481,10 +1486,10 @@ void KeySystemFlow_CitySceneInit(void *data, HeapID heapId) {
     KeySystemWork *work = data;
 
     KeySystem_CreateInfoWindow(work, heapId);
-    KeySystemMessageWindow_PrintMessage(work->infoWindow, work->msgData, KeySystemFlow_GetCityMessage(work->keyInfo),
-                                        KEY_SYSTEM_MESSAGE_PRINT);
-    KeySystemKeySelect_Init(&work->keySelect, KEY_LIST_CITY, &work->cellActor, &work->list, work->msgData, work->font,
-                            work->keyInfo, work->param->gameData, heapId);
+    KeySystemMessageWindow_PrintMessage(work->infoWindow, work->messageData,
+                                        KeySystemFlow_GetCityMessage(work->keyInfo), KEY_SYSTEM_MESSAGE_PRINT);
+    KeySystemKeySelect_Init(&work->keySelect, KEY_LIST_CITY, &work->cellActor, &work->list, work->messageData,
+                            work->font, work->keyInfo, work->param->gameData, heapId);
 }
 
 BOOL KeySystemFlow_CitySceneMain(void *data) {
@@ -1512,7 +1517,7 @@ void KeySystemFlow_CitySceneExit(void *data) {
 void KeySystemFlow_KeyAnimSceneInit(void *data, HeapID heapId) {
     KeySystemWork *work = data;
 
-    KeySystemKeyAnim_Init(&work->keyAnim, &work->cellActor, work->msgWin, work->font, heapId);
+    KeySystemKeyAnim_Init(&work->keyAnim, &work->cellActor, work->messageWindow, work->font, heapId);
 }
 
 BOOL KeySystemFlow_KeyAnimSceneMain(void *data) {
@@ -1533,16 +1538,16 @@ void KeySystemFlow_SendSceneInit(void *data, HeapID heapId) {
     for (i = 0; i < KEY_SYSTEM_KEY_COUNT; i++) {
         if (work->keys.unlocked[i]) {
             // BUG: The fifth key's name goes past the table, into sKeysHeldTemplates' title
-            sSendTemplates[1 + count++].msgId = sSendKeyNameMsgs[VERSION_INDEX][i];
+            sSendTemplates[1 + count++].messageId = sSendKeyNameMsgs[VERSION_INDEX][i];
         }
     }
     if (count + 1 > NELEMS(sSendTemplates)) {
         count = NELEMS(sSendTemplates) - 1;
     }
     work->messageWindowGroup =
-        KeySystemMessageWindowGroup_Create(sSendTemplates, count + 1, 0, 14, work->font, work->msgData, heapId);
+        KeySystemMessageWindowGroup_Create(sSendTemplates, count + 1, 0, 14, work->font, work->messageData, heapId);
     KeySystemBG_LoadScreen(work->bg, 2, KEY_SYSTEM_SCREEN_KEYS_SENT);
-    KeySystemMessageWindow_PrintMessage(work->msgWin, work->msgData, KeySystem_Text_SendingKeyS,
+    KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData, KeySystem_Text_SendingKeyS,
                                         KEY_SYSTEM_MESSAGE_STREAM_FAST);
 }
 
@@ -1562,9 +1567,9 @@ void KeySystemFlow_SendSceneExit(void *data) {
 
     KeySystemMessageWindowGroup_Free(work->messageWindowGroup);
     work->messageWindowGroup = NULL;
-    if (work->msgWin != NULL) {
-        KeySystemMessageWindow_DrawFrame(work->msgWin, 1, 15);
-        KeySystemMessageWindow_StopWaitIcon(work->msgWin);
+    if (work->messageWindow != NULL) {
+        KeySystemMessageWindow_DrawFrame(work->messageWindow, 1, 15);
+        KeySystemMessageWindow_StopWaitIcon(work->messageWindow);
     }
     KeySystemBG_LoadScreen(work->bg, 2, KEY_SYSTEM_SCREEN_COMMON);
     GFL_BGSystemQueueScriptLoad(0);
@@ -1576,15 +1581,16 @@ void KeySystemFlow_KeysHeldSceneInit(void *data, HeapID heapId) {
     u32 count = 0;
     int i;
 
-    KeySystemMessageWindow_PrintMessage(work->msgWin, work->msgData, KeySystem_Text_Empty, KEY_SYSTEM_MESSAGE_PRINT);
+    KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData, KeySystem_Text_Empty,
+                                        KEY_SYSTEM_MESSAGE_PRINT);
     if (work->messageWindowGroup == NULL) {
         for (i = 0; i < KEY_SYSTEM_KEY_COUNT; i++) {
             if (work->keys.unlocked[i]) {
-                sKeysHeldTemplates[1 + count++].msgId = sHeldKeyNameMsgs[VERSION_INDEX][i];
+                sKeysHeldTemplates[1 + count++].messageId = sHeldKeyNameMsgs[VERSION_INDEX][i];
             }
         }
-        work->messageWindowGroup =
-            KeySystemMessageWindowGroup_Create(sKeysHeldTemplates, count + 1, 4, 14, work->font, work->msgData, heapId);
+        work->messageWindowGroup = KeySystemMessageWindowGroup_Create(sKeysHeldTemplates, count + 1, 4, 14, work->font,
+                                                                      work->messageData, heapId);
     }
     KeySystemBG_LoadScreen(work->bg, 6, KEY_SYSTEM_SCREEN_KEYS_HELD);
 }
@@ -1592,7 +1598,7 @@ void KeySystemFlow_KeysHeldSceneInit(void *data, HeapID heapId) {
 BOOL KeySystemFlow_KeysHeldSceneMain(void *data) {
     KeySystemWork *work = data;
     BOOL groupDone = KeySystemMessageWindowGroup_IsDone(work->messageWindowGroup);
-    BOOL messageDone = KeySystemMessageWindow_IsDone(work->msgWin);
+    BOOL messageDone = KeySystemMessageWindow_IsDone(work->messageWindow);
 
     if (groupDone && messageDone) {
         GFL_BGSystemQueueScriptLoad(0);
@@ -1611,9 +1617,9 @@ void KeySystemFlow_ChamberSceneInit(void *data, HeapID heapId) {
     KeySystemWork *work = data;
 
     KeySystem_CreateInfoWindow(work, heapId);
-    KeySystemMessageWindow_PrintMessage(work->infoWindow, work->msgData, KeySystemFlow_GetChamberMessage(work->keyInfo),
-                                        KEY_SYSTEM_MESSAGE_PRINT);
-    KeySystemKeySelect_Init(&work->keySelect, KEY_LIST_CHAMBER, &work->cellActor, &work->list, work->msgData,
+    KeySystemMessageWindow_PrintMessage(work->infoWindow, work->messageData,
+                                        KeySystemFlow_GetChamberMessage(work->keyInfo), KEY_SYSTEM_MESSAGE_PRINT);
+    KeySystemKeySelect_Init(&work->keySelect, KEY_LIST_CHAMBER, &work->cellActor, &work->list, work->messageData,
                             work->font, work->keyInfo, work->param->gameData, heapId);
 }
 

@@ -142,12 +142,12 @@ void EasyChatInputViewCategory_SetupGraphicDatas(PMSIVCategory *work, ArcTool *a
 static u32 EasyChatInputViewCategory_SetupGroupWindow(PMSIVCategory *work, u32 charPosition) {
     int i;
     int x, y;
-    MsgData *msgData;
+    MsgData *messageData;
     Font *font;
 
     font = EasyChatInputView_GetFont(work->vwk);
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, EASY_CHAT_INPUT_VIEW_CATEGORY_MESSAGE_FILE,
-                                        HEAPID_EASY_CHAT_INPUT);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, EASY_CHAT_INPUT_VIEW_CATEGORY_MESSAGE_FILE,
+                                            HEAPID_EASY_CHAT_INPUT);
     x = 1;
     y = 9;
 
@@ -161,10 +161,10 @@ static u32 EasyChatInputViewCategory_SetupGroupWindow(PMSIVCategory *work, u32 c
             y += 3;
         }
         if (EasyChatInputData_GetCategoryWordCount(work->dwk, i)) {
-            str = GFL_MessageDataLoadStringBufferNew(msgData, sEasyChatInputViewCategoryGroupMsgs[i]);
+            str = GFL_MessageDataLoadStringBufferNew(messageData, sEasyChatInputViewCategoryGroupMsgs[i]);
             GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
         } else {
-            str = GFL_MessageDataLoadStringBufferNew(msgData, EASY_CHAT_INPUT_VIEW_CATEGORY_MESSAGE_EMPTY);
+            str = GFL_MessageDataLoadStringBufferNew(messageData, EASY_CHAT_INPUT_VIEW_CATEGORY_MESSAGE_EMPTY);
             GFL_TextRndUpdateColorIndexLUT(3, 4, 15);
         }
         win = BmpWindow_CreateDynamic(1, x, y, 9, 2, 12, TRUE);
@@ -178,7 +178,7 @@ static u32 EasyChatInputViewCategory_SetupGroupWindow(PMSIVCategory *work, u32 c
         charPosition += 9 * 2;
         x += 10;
     }
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     return charPosition;
 }
 

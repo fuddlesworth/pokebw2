@@ -702,7 +702,7 @@ static int FunfestMissionView_GetTouchedButton(FunfestMissionView *view, Funfest
 
 // Loads a message with the word set's words into view->message
 static void FunfestMissionView_LoadMessage(FunfestMissionView *view, u8 messageId) {
-    GFL_MessageDataLoadStringBuffer(view->msgData, messageId, view->tmpString);
+    GFL_MessageDataLoadStringBuffer(view->messageData, messageId, view->tmpString);
     GFL_WordSetFormatStringBuffer(view->wordSet, view->message, view->tmpString);
 }
 
@@ -878,10 +878,10 @@ static void FunfestMissionView_PrintPanel(FunfestMissionView *view, FunfestMissi
     panel->look = FunfestMissionLogEntryFV_GetLook(entry);
     FunfestMissionLogEntry_GetName(entry, panel->strs[FUNFEST_MISSION_VIEW_PANEL_LINE_NAME]);
     WordSetNumber(view->wordSet, 0, FunfestMissionLogEntryFV_GetScore(entry), 4, 1, TRUE);
-    GFL_MessageDataLoadStringBuffer(view->msgData, FunfestMissionView_Text_Score, view->tmpString);
+    GFL_MessageDataLoadStringBuffer(view->messageData, FunfestMissionView_Text_Score, view->tmpString);
     GFL_WordSetFormatStringBuffer(view->wordSet, panel->strs[FUNFEST_MISSION_VIEW_PANEL_LINE_SCORE], view->tmpString);
     FunfestMissionLogEntryFV_SetWords(entry, view->wordSet, view->heapId);
-    GFL_MessageDataLoadStringBuffer(view->msgData, kind + FunfestMissionView_Text_Score, view->tmpString);
+    GFL_MessageDataLoadStringBuffer(view->messageData, kind + FunfestMissionView_Text_Score, view->tmpString);
     GFL_WordSetFormatStringBuffer(view->wordSet, panel->strs[FUNFEST_MISSION_VIEW_PANEL_LINE_MESSAGE], view->tmpString);
     {
         u16 colors[2] = { PRINT_COLOR(15, 3, 0), PRINT_COLOR(6, 5, 0) };

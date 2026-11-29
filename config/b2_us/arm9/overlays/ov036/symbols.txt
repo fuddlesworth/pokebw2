@@ -5186,7 +5186,7 @@ RAIL_ACTION_COMMAND_STAY_WALK_DOWN_32F_TABLE kind:data(any) addr:0x021cf5d0
 RAIL_JUMP_HEIGHTS_HIGH kind:data(any) addr:0x021cf5dc
 RAIL_JUMP_HEIGHTS_LOW kind:data(any) addr:0x021cf61c
 RAIL_JUMP_HEIGHTS_MID kind:data(any) addr:0x021cf65c
-DIR_ANGLES kind:data(any) addr:0x021cf69c
+RAIL_DIRECTION_ANGLES kind:data(any) addr:0x021cf69c
 DIRS_UP_LEFT kind:data(any) addr:0x021cf6a4
 DIRS_UP_RIGHT kind:data(any) addr:0x021cf6b0
 DIRS_UP_DOWN kind:data(any) addr:0x021cf6bc

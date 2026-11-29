@@ -31,7 +31,7 @@ typedef struct {
     u32 step;
     PokedexHabitatSummaryParam *param;
     PokedexAreaListView view;
-    MsgData *msgData;
+    MsgData *messageData;
     TCB *vblankTask;
     TCB *hblankTask;
     BOOL nationalObtained;

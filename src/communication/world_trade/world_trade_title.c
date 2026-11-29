@@ -85,9 +85,9 @@ static int Title_SubSequenceCursorAnimWait(WorldTradeWork *work);
 static int Title_SubSequenceMessageWait(WorldTradeWork *work);
 static int Title_SubSequenceMessage1MinWait(WorldTradeWork *work);
 static void Title_MenuPrint(WorldTradeWork *work);
-static void Title_MessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 dat);
-static void Title_TalkPrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 dat);
-static void Title_BmpWindowPrint(BmpWin *win, MsgData *messageManager, int font, int messageNumber, u16 dat,
+static void Title_MessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 data);
+static void Title_TalkPrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 data);
+static void Title_BmpWindowPrint(BmpWin *win, MsgData *messageManager, int font, int messageNumber, u16 data,
                                  WorldTradePrint *print, u16 color);
 
 static int (*sTitleSubSequenceTable[])(WorldTradeWork *work) = {
@@ -403,13 +403,13 @@ static void Title_BmpWindowInit(WorldTradeWork *work) {
     WorldTrade_PrintColor(work->titleWindow, 0, work->titleString, 0, 2, 0, 0x35ca, &work->print);
 
     for (i = 0; i < 3; i++) {
-        work->menuWin[i] = BmpWindow_CreateDynamic(1, 9, i * 5 + 6, 15, 2, 1, TRUE);
-        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWin[i]), 1);
-        BmpWindow_TransferNow(work->menuWin[i]);
+        work->menuWindow[i] = BmpWindow_CreateDynamic(1, 9, i * 5 + 6, 15, 2, 1, TRUE);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWindow[i]), 1);
+        BmpWindow_TransferNow(work->menuWindow[i]);
     }
 
-    work->msgWin = BmpWindow_CreateDynamic(0, 2, 21, 27, 2, 13, TRUE);
-    GFL_BitmapFill(BmpWindow_GetBitmap(work->msgWin), 15);
+    work->messageWindow = BmpWindow_CreateDynamic(0, 2, 21, 27, 2, 13, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 15);
     work->talkWindow = BmpWindow_CreateDynamic(0, 2, 19, 27, 4, 13, TRUE);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->talkWindow), 15);
 }
@@ -420,9 +420,9 @@ static void Title_BmpWindowDelete(WorldTradeWork *work) {
     WorldTrade_PrintClear(&work->print);
     BmpWindow_Free(work->explainWindow);
     BmpWindow_Free(work->talkWindow);
-    BmpWindow_Free(work->msgWin);
+    BmpWindow_Free(work->messageWindow);
     for (i = 0; i < 3; i++) {
-        BmpWindow_Free(work->menuWin[i]);
+        BmpWindow_Free(work->menuWindow[i]);
     }
     BmpWindow_Free(work->titleWindow);
 }
@@ -689,20 +689,20 @@ static void Title_MenuPrint(WorldTradeWork *work) {
     int i;
 
     for (i = 0; i < 3; i++) {
-        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWin[i]), 1);
-        Title_BmpWindowPrint(work->menuWin[i], work->messageManager, 0, msgs[i], 0, &work->print, 0x3dc1);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWindow[i]), 1);
+        Title_BmpWindowPrint(work->menuWindow[i], work->messageManager, 0, msgs[i], 0, &work->print, 0x3dc1);
     }
 }
 
-static void Title_MessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 dat) {
+static void Title_MessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 data) {
     GFL_MessageDataLoadStringBuffer(work->messageManager, messageNumber, work->talkString);
-    GFL_BitmapFill(BmpWindow_GetBitmap(work->msgWin), 15);
-    BmpWindow_TransferNow(work->msgWin);
-    BmpWindow_DrawFrame(work->msgWin, 0, 1, 14);
-    WorldTrade_Print(work->msgWin, 0, work->talkString, 0, 0, &work->print);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 15);
+    BmpWindow_TransferNow(work->messageWindow);
+    BmpWindow_DrawFrame(work->messageWindow, 0, 1, 14);
+    WorldTrade_Print(work->messageWindow, 0, work->talkString, 0, 0, &work->print);
 }
 
-static void Title_TalkPrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 dat) {
+static void Title_TalkPrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 data) {
     GFL_MessageDataLoadStringBuffer(work->messageManager, messageNumber, work->talkString);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->talkWindow), 15);
     BmpWindow_DrawFrame(work->talkWindow, 0, 1, 14);
@@ -710,7 +710,7 @@ static void Title_TalkPrint(WorldTradeWork *work, int messageNumber, int wait, i
     BmpWindow_TransferNow(work->talkWindow);
 }
 
-static void Title_BmpWindowPrint(BmpWin *win, MsgData *messageManager, int font, int messageNumber, u16 dat,
+static void Title_BmpWindowPrint(BmpWin *win, MsgData *messageManager, int font, int messageNumber, u16 data,
                                  WorldTradePrint *print, u16 color) {
     StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageManager, messageNumber);
 

@@ -204,7 +204,7 @@ typedef struct DrawingWork {
     TCB *vblankTcb;
     Font *font;
     WordSet *wordSet;
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *nameBufs[DRAWING_MEMBER_MAX];
     StrBuf *endBuf;
     StrBuf *messageBuf;
@@ -221,7 +221,7 @@ typedef struct DrawingWork {
     CellActor *endButton;
     BmpWin *nameWindows[DRAWING_MEMBER_MAX];
     BmpWin *drawWindow;
-    BmpWin *msgWindow;
+    BmpWin *messageWindow;
     u8 padding120[0xc];
     PrintWindow namePrint[DRAWING_MEMBER_MAX];
     u8 padding154[8];

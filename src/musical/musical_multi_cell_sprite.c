@@ -552,8 +552,8 @@ void MusicalMultiCellSprite_StartAnim(MusicalMcss *multiCellSprite) {
     multiCellSprite->stopAnim = FALSE;
 }
 
-void MusicalMultiCellSprite_ChangeAnim(MusicalMcss *multiCellSprite, u16 anime) {
-    const NNSG2dAnimSequence *seq = NNS_G2dGetAnimSequenceByIdx(multiCellSprite->mcAnimBank, anime);
+void MusicalMultiCellSprite_ChangeAnim(MusicalMcss *multiCellSprite, u16 anim) {
+    const NNSG2dAnimSequence *seq = NNS_G2dGetAnimSequenceByIdx(multiCellSprite->mcAnimBank, anim);
 
     // BUG: The work of the old animation is never freed
 #ifdef BUGFIX
@@ -598,7 +598,7 @@ static void MusicalMultiCellSprite_Load(MusicalMcssSys *sys, int index, MultiCel
     multiCellSprite->cellFile =
         GFL_G2DIOReadNCER(info->arcId, info->cells, FALSE, &multiCellSprite->cellBank, multiCellSprite->heapId);
     multiCellSprite->animFile =
-        GFL_G2DIOReadNANR(info->arcId, info->cellAnime, TRUE, &multiCellSprite->animBank, multiCellSprite->heapId);
+        GFL_G2DIOReadNANR(info->arcId, info->cellAnim, TRUE, &multiCellSprite->animBank, multiCellSprite->heapId);
     multiCellSprite->mcFile =
         GFL_G2DIOReadNMCR(info->arcId, info->multiCells, FALSE, &multiCellSprite->mcBank, multiCellSprite->heapId);
     multiCellSprite->mcAnimFile = GFL_G2DIOReadNMAR(info->arcId, info->multiCellAnim, FALSE,

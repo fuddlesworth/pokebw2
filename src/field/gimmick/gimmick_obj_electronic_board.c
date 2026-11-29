@@ -179,7 +179,7 @@ void ElectronicBoard_SetTime(Elboard *state, fx32 time) {
 ElboardMessage *ElectronicBoardMessage_Create(Elboard *state, const ElboardMessageArg *arg, u32 index) {
     ElboardMessage *message =
         GFL_HeapAllocate(state->heapId, sizeof(ElboardMessage), FALSE, "gimmick_obj_elboard.c", 0x17f);
-    MsgData *msgData = GFL_MessageSystemLoadData(FALSE, arg->messageArc, arg->messageFile, state->heapId);
+    MsgData *messageData = GFL_MessageSystemLoadData(FALSE, arg->messageArc, arg->messageFile, state->heapId);
     StrBuf *text;
     StrBuf *format;
     s32 width;
@@ -191,18 +191,18 @@ ElboardMessage *ElectronicBoardMessage_Create(Elboard *state, const ElboardMessa
 
     if (arg->wordSet != NULL) {
         text = GFL_StringBufCreate(0xc0, state->heapId);
-        format = GFL_MessageDataLoadStringBufferNew(msgData, arg->messageId);
+        format = GFL_MessageDataLoadStringBufferNew(messageData, arg->messageId);
         GFL_WordSetFormatStringBuffer(arg->wordSet, text, format);
         GFL_HeapFree(format);
     } else {
-        text = GFL_MessageDataLoadStringBufferNew(msgData, arg->messageId);
+        text = GFL_MessageDataLoadStringBufferNew(messageData, arg->messageId);
     }
     width = GFL_FontGetBlockWidth(text, state->font, 1);
     message->scoreboard =
         ElectronicScoreboard_Create(GFL_G3DMdlGetTexResource(GFL_G3DActorGetMdl(state->actor)), arg->name, arg->plName,
                                     text, (u16)(state->textOffset * 14), 1, state->heapId);
     GFL_HeapFree(text);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     frameCount = NNS_G3dAnmObjGetNumFrame(GFL_G3DAnimGetRenderObj(GFL_G3DActorGetAnim(state->actor, arg->animation)));
     start = state->textOffset * 13;
     end = start + width;

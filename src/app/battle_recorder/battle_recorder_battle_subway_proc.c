@@ -104,9 +104,9 @@ typedef struct {
     PrintQueue *que;
     BattleRecorderBattleSubwayBp bp;
     BrMsgWin *text;
-    BrBtn *btn;
-    BrMsgWin *menuWin[BATTLE_RECORDER_BTLSUBWAY_MENU_MAX];
-    BrMsgWin *msgWin[BATTLE_RECORDER_BTLSUBWAY_MSGWIN_MAX];
+    BrBtn *button;
+    BrMsgWin *menuWindow[BATTLE_RECORDER_BTLSUBWAY_MENU_MAX];
+    BrMsgWin *messageWindow[BATTLE_RECORDER_BTLSUBWAY_MSGWIN_MAX];
     BrBallEffect *ballEffect;
     u32 select;
     HeapID heapId;
@@ -320,7 +320,7 @@ static BOOL BattleRecorderBattleSubway_ProcMain(GameProc *proc, u32 *state, void
             if (work->select != BATTLE_RECORDER_BTLSUBWAY_PAGE_TOP) {
                 *state = SEQUENCE_CHANGE_FADEOUT_START;
             }
-            if (BattleRecorderButton_GetTrg(work->btn, x, y)) {
+            if (BattleRecorderButton_GetTrg(work->button, x, y)) {
                 BattleRecorderPoint pos;
 
                 pos.x = x;
@@ -382,13 +382,13 @@ static BOOL BattleRecorderBattleSubway_ProcMain(GameProc *proc, u32 *state, void
     }
 
     for (i = 0; i < BATTLE_RECORDER_BTLSUBWAY_MENU_MAX; i++) {
-        if (work->menuWin[i] != NULL) {
-            BattleRecorderMessageWindow_Main(work->menuWin[i]);
+        if (work->menuWindow[i] != NULL) {
+            BattleRecorderMessageWindow_Main(work->menuWindow[i]);
         }
     }
     for (i = 0; i < BATTLE_RECORDER_BTLSUBWAY_MSGWIN_MAX; i++) {
-        if (work->msgWin[i] != NULL) {
-            BattleRecorderMessageWindow_Main(work->msgWin[i]);
+        if (work->messageWindow[i] != NULL) {
+            BattleRecorderMessageWindow_Main(work->messageWindow[i]);
         }
     }
     PrintQueue_Main(work->que);
@@ -415,10 +415,10 @@ static void BattleRecorderBattleSubway_CreateTop(BattleRecorderBattleSubwayWork 
     for (i = 0; i < 1; i++) {
         const BattleRecorderBattleSubwayMessageWindowData *data = &sBattleRecorderBattleSubwayTopWins[i];
 
-        work->msgWin[i] =
+        work->messageWindow[i] =
             BattleRecorderMessageWindow_Init(1, data->x, data->y, data->w, data->h, 14, work->que, work->heapId);
-        BattleRecorderMessageWindow_SetPosition(work->msgWin[i], 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
-        BattleRecorderMessageWindow_Print(work->msgWin[i], msg, data->messageID, font,
+        BattleRecorderMessageWindow_SetPosition(work->messageWindow[i], 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+        BattleRecorderMessageWindow_Print(work->messageWindow[i], msg, data->messageID, font,
                                           BATTLE_RECORDER_BTLSUBWAY_PRINT_COLOR);
     }
 
@@ -461,9 +461,9 @@ static void BattleRecorderBattleSubway_CreateSingle(BattleRecorderBattleSubwayWo
     for (i = 0; i < 8; i++) {
         const BattleRecorderBattleSubwayMessageWindowData *data = &sBattleRecorderBattleSubwaySingleWins[i];
 
-        work->msgWin[i] =
+        work->messageWindow[i] =
             BattleRecorderMessageWindow_Init(1, data->x, data->y, data->w, data->h, 14, work->que, work->heapId);
-        BattleRecorderMessageWindow_SetPosition(work->msgWin[i], 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+        BattleRecorderMessageWindow_SetPosition(work->messageWindow[i], 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
         switch (i) {
         case BATTLE_RECORDER_BTLSUBWAY_WINS_ROW_TRAIN_NAME:
             // The line's name
@@ -499,7 +499,7 @@ static void BattleRecorderBattleSubway_CreateSingle(BattleRecorderBattleSubwayWo
             str = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
             break;
         }
-        BattleRecorderMessageWindow_PrintBuf(work->msgWin[i], str, font, BATTLE_RECORDER_BTLSUBWAY_PRINT_COLOR);
+        BattleRecorderMessageWindow_PrintBuf(work->messageWindow[i], str, font, BATTLE_RECORDER_BTLSUBWAY_PRINT_COLOR);
         GFL_StringBufFree(str);
     }
 
@@ -534,9 +534,9 @@ static void BattleRecorderBattleSubway_CreateDouble(BattleRecorderBattleSubwayWo
     for (i = 0; i < 8; i++) {
         const BattleRecorderBattleSubwayMessageWindowData *data = &sBattleRecorderBattleSubwayDoubleWins[i];
 
-        work->msgWin[i] =
+        work->messageWindow[i] =
             BattleRecorderMessageWindow_Init(1, data->x, data->y, data->w, data->h, 14, work->que, work->heapId);
-        BattleRecorderMessageWindow_SetPosition(work->msgWin[i], 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+        BattleRecorderMessageWindow_SetPosition(work->messageWindow[i], 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
         switch (i) {
         case BATTLE_RECORDER_BTLSUBWAY_WINS_ROW_TRAIN_NAME:
             // The line's name
@@ -572,7 +572,7 @@ static void BattleRecorderBattleSubway_CreateDouble(BattleRecorderBattleSubwayWo
             str = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
             break;
         }
-        BattleRecorderMessageWindow_PrintBuf(work->msgWin[i], str, font, BATTLE_RECORDER_BTLSUBWAY_PRINT_COLOR);
+        BattleRecorderMessageWindow_PrintBuf(work->messageWindow[i], str, font, BATTLE_RECORDER_BTLSUBWAY_PRINT_COLOR);
         GFL_StringBufFree(str);
     }
 
@@ -610,9 +610,9 @@ static void BattleRecorderBattleSubway_CreateMulti(BattleRecorderBattleSubwayWor
     for (i = 0; i < BATTLE_RECORDER_BTLSUBWAY_MSGWIN_MAX; i++) {
         const BattleRecorderBattleSubwayMessageWindowData *data = &sBattleRecorderBattleSubwayMultiWins[i];
 
-        work->msgWin[i] =
+        work->messageWindow[i] =
             BattleRecorderMessageWindow_Init(1, data->x, data->y, data->w, data->h, 14, work->que, work->heapId);
-        BattleRecorderMessageWindow_SetPosition(work->msgWin[i], 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+        BattleRecorderMessageWindow_SetPosition(work->messageWindow[i], 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
         switch (i) {
         case BATTLE_RECORDER_BTLSUBWAY_MULTI_ROW_TRAIN_NAME:
             // The line's name
@@ -675,7 +675,7 @@ static void BattleRecorderBattleSubway_CreateMulti(BattleRecorderBattleSubwayWor
             str = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
             break;
         }
-        BattleRecorderMessageWindow_PrintBuf(work->msgWin[i], str, font, BATTLE_RECORDER_BTLSUBWAY_PRINT_COLOR);
+        BattleRecorderMessageWindow_PrintBuf(work->messageWindow[i], str, font, BATTLE_RECORDER_BTLSUBWAY_PRINT_COLOR);
         GFL_StringBufFree(str);
     }
 
@@ -703,7 +703,7 @@ static void BattleRecorderBattleSubway_CreateWifi(BattleRecorderBattleSubwayWork
     for (i = 0; i < 5; i++) {
         const BattleRecorderBattleSubwayMessageWindowData *data = &sBattleRecorderBattleSubwayWifiWins[i];
 
-        work->msgWin[i] =
+        work->messageWindow[i] =
             BattleRecorderMessageWindow_Init(1, data->x, data->y, data->w, data->h, 14, work->que, work->heapId);
         if (i == BATTLE_RECORDER_BTLSUBWAY_WIFI_ROW_RANK_VALUE) {
             u32 rank = BSubwayScoreData_GetWifiRank(p->score);
@@ -716,7 +716,7 @@ static void BattleRecorderBattleSubway_CreateWifi(BattleRecorderBattleSubwayWork
         } else {
             str = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
         }
-        BattleRecorderMessageWindow_PrintBuf(work->msgWin[i], str, font, BATTLE_RECORDER_BTLSUBWAY_PRINT_COLOR);
+        BattleRecorderMessageWindow_PrintBuf(work->messageWindow[i], str, font, BATTLE_RECORDER_BTLSUBWAY_PRINT_COLOR);
         GFL_StringBufFree(str);
     }
 
@@ -731,9 +731,9 @@ static void BattleRecorderBattleSubway_DeletePage(BattleRecorderBattleSubwayWork
 
     BattleRecorderBattleSubwayBp_Exit(&work->bp);
     for (i = 0; i < BATTLE_RECORDER_BTLSUBWAY_MSGWIN_MAX; i++) {
-        if (work->msgWin[i] != NULL) {
-            BattleRecorderMessageWindow_Exit(work->msgWin[i]);
-            work->msgWin[i] = NULL;
+        if (work->messageWindow[i] != NULL) {
+            BattleRecorderMessageWindow_Exit(work->messageWindow[i]);
+            work->messageWindow[i] = NULL;
         }
     }
     BattleRecorderResource_UnloadBG(p->res, BATTLE_RECORDER_RESOURCE_BG_BTLSUBWAY_SINGLE);
@@ -764,13 +764,13 @@ static void BattleRecorderBattleSubway_CreateMenu(BattleRecorderBattleSubwayWork
     setup.sequence = 0;
     setup.priority = 1;
     BattleRecorderResource_GetObjData(p->res, BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S, &obj);
-    work->btn = BattleRecorderButton_InitEx(&setup, 4, 96, CELL_ACTOR_SURFACE_SUB, p->unit, work->bmpoam, font, msg,
-                                            &obj, work->heapId);
+    work->button = BattleRecorderButton_InitEx(&setup, 4, 96, CELL_ACTOR_SURFACE_SUB, p->unit, work->bmpoam, font, msg,
+                                               &obj, work->heapId);
 
     for (i = 0; i < BATTLE_RECORDER_BTLSUBWAY_MENU_MAX; i++) {
         const BattleRecorderBattleSubwayMessageWindowData *data = &sBattleRecorderBattleSubwayMenuWins[i];
 
-        work->menuWin[i] =
+        work->menuWindow[i] =
             BattleRecorderMessageWindow_Init(4, data->x, data->y, data->w, data->h, 14, work->que, work->heapId);
         switch (i) {
         case BATTLE_RECORDER_BTLSUBWAY_MENU_ROW_SINGLE:
@@ -798,7 +798,7 @@ static void BattleRecorderBattleSubway_CreateMenu(BattleRecorderBattleSubwayWork
             messageID = 0x81;
             break;
         }
-        BattleRecorderMessageWindow_Print(work->menuWin[i], msg, messageID, font,
+        BattleRecorderMessageWindow_Print(work->menuWindow[i], msg, messageID, font,
                                           BATTLE_RECORDER_BTLSUBWAY_PRINT_COLOR);
     }
 }
@@ -808,14 +808,14 @@ static void BattleRecorderBattleSubway_DeleteMenu(BattleRecorderBattleSubwayWork
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_BTLSUBWAY_MENU_MAX; i++) {
-        if (work->menuWin[i] != NULL) {
-            BattleRecorderMessageWindow_Exit(work->menuWin[i]);
-            work->menuWin[i] = NULL;
+        if (work->menuWindow[i] != NULL) {
+            BattleRecorderMessageWindow_Exit(work->menuWindow[i]);
+            work->menuWindow[i] = NULL;
         }
     }
-    if (work->btn != NULL) {
-        BattleRecorderButton_Exit(work->btn);
-        work->btn = NULL;
+    if (work->button != NULL) {
+        BattleRecorderButton_Exit(work->button);
+        work->button = NULL;
     }
     BattleRecorderResource_UnloadOBJ(p->res, BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S);
     BattleRecorderResource_UnloadBG(p->res, BATTLE_RECORDER_RESOURCE_BG_BTLSUBWAY_MENU);
@@ -888,14 +888,14 @@ static void BattleRecorderBattleSubwayBp_Init(BattleRecorderBattleSubwayBp *bp, 
     setup.x = x;
     setup.y = y;
     setup.sequence = 10;
-    bp->icon = CellActor_Create(unit, obj->chr, obj->plt, obj->cell, &setup, 0, heapId);
+    bp->icon = CellActor_Create(unit, obj->character, obj->plt, obj->cell, &setup, 0, heapId);
     CellActor_SetObjMode(bp->icon, 1);
 
     setup.sequence = 0;
     for (i = 0; i < BATTLE_RECORDER_BTLSUBWAY_BP_DIGITS; i++) {
         setup.x = x + 20 + i * 16;
         setup.y = y;
-        bp->digit[i] = CellActor_Create(unit, obj->chr, obj->plt, obj->cell, &setup, 0, heapId);
+        bp->digit[i] = CellActor_Create(unit, obj->character, obj->plt, obj->cell, &setup, 0, heapId);
         CellActor_SetObjMode(bp->digit[i], 1);
     }
     BattleRecorderBattleSubwayBp_SetValue(bp, value);

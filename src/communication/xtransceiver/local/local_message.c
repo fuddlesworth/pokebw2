@@ -191,8 +191,9 @@ void LocalXtransceiverMessage_SetPosition(LocalTvtMessage *message, s16 x, s16 y
     message->align = align;
 }
 
-void LocalXtransceiverMessage_PrintMessage(LocalTvtMessage *message, BmpWin *window, MsgData *msgData, u32 messageId) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, messageId);
+void LocalXtransceiverMessage_PrintMessage(LocalTvtMessage *message, BmpWin *window, MsgData *messageData,
+                                           u32 messageId) {
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
 
     LocalXtransceiverMessage_Print(message, window, stringBuffer);
     GFL_StringBufFree(stringBuffer);
@@ -290,8 +291,8 @@ void LocalXtransceiverMessage_SetPokemonNickname(LocalTvtMessage *message, Party
     loadPokemonNicknameToStringBuffer(message->wordSet, index, pkm);
 }
 
-void LocalXtransceiverMessage_SetWord(LocalTvtMessage *message, MsgData *msgData, u16 messageId, u16 index) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, messageId);
+void LocalXtransceiverMessage_SetWord(LocalTvtMessage *message, MsgData *messageData, u16 messageId, u16 index) {
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
 
     GFL_WordSetSetStringBuffer(message->wordSet, index, stringBuffer, 2, 1, 1);
     GFL_StringBufFree(stringBuffer);
@@ -322,15 +323,15 @@ void LocalXtransceiverMessage_OpenTalkWindow(LocalTvtMessage *message, u32 posit
     AppPrintSystemCommon_Init(&message->printCommon, 6);
 }
 
-void LocalXtransceiverMessage_StartTalk(LocalTvtMessage *message, MsgData *msgData, u32 messageId, u32 keyWait) {
+void LocalXtransceiverMessage_StartTalk(LocalTvtMessage *message, MsgData *messageData, u32 messageId, u32 keyWait) {
     if (message->stream != NULL) {
         PrintStream_Delete(message->stream);
         message->stream = NULL;
     }
     GFL_BitmapFill(BmpWindow_GetBitmap(message->talkWindow), 15);
-    GFL_MessageDataLoadStringBuffer(msgData, messageId, message->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(messageData, messageId, message->stringBuffer);
     if (message->wordSet != NULL) {
-        StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, messageId);
+        StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
 
         GFL_WordSetFormatStringBuffer(message->wordSet, message->stringBuffer, stringBuffer);
         GFL_StringBufFree(stringBuffer);

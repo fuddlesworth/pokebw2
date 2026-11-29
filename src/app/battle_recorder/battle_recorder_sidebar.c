@@ -202,7 +202,8 @@ static void BattleRecorderSidebarWork_Init(BattleRecorderSidebarWork *p_work, Ce
     p_work->x = FX32_CONST(setup.x);
     p_work->y = FX32_CONST(setup.y);
     p_work->scale = cp_data->scale;
-    p_work->cellActorWork = CellActor_Create(unit, obj.chr, obj.plt, obj.cell, &setup, p_work->data.display, heapId);
+    p_work->cellActorWork =
+        CellActor_Create(unit, obj.character, obj.plt, obj.cell, &setup, p_work->data.display, heapId);
     CellActor_SetAffineMode(p_work->cellActorWork, 2);
     CellActor_SetScaleAxis(p_work->cellActorWork, p_work->scale, 0);
     CellActor_SetObjMode(p_work->cellActorWork, 0);

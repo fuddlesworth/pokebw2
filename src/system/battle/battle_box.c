@@ -21,16 +21,16 @@ u32 BattleBoxSave_GetSize(void) {
 
 void BattleBoxSave_Init(BattleBoxSave *battleBox) {
     u32 i;
-    MsgData *msgData;
+    MsgData *messageData;
 
     MI_CpuFill8(battleBox, 0, sizeof(BattleBoxSave));
     for (i = 0; i < BATTLE_BOX_SLOTS; i++) {
         PML_PkmInit(&battleBox->pkm[0][i]);
     }
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BOX, HEAPID_USER);
-    if (msgData != NULL) {
-        GFL_MessageDataLoadRawString(msgData, Box_Text_Box1, battleBox->name, BATTLE_BOX_NAME_LENGTH);
-        GFL_MessageDataFree(msgData);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BOX, HEAPID_USER);
+    if (messageData != NULL) {
+        GFL_MessageDataLoadRawString(messageData, Box_Text_Box1, battleBox->name, BATTLE_BOX_NAME_LENGTH);
+        GFL_MessageDataFree(messageData);
     }
 }
 

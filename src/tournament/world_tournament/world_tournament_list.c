@@ -172,7 +172,7 @@ typedef struct {
     WorldTournamentListGraphic *graphic;
     Font *font;
     PrintQueue *queue;
-    MsgData *msgData;
+    MsgData *messageData;
     MsgData *unk7C;
     u8 trainerActorCount;
     UIObjResource trainerResource;
@@ -453,7 +453,7 @@ static BOOL WorldTournamentListProc_Init(GameProc *proc, u32 *state, void *param
     list->setup = param;
     list->graphic = WorldTournamentListGraphic_Create(1, list->heapId);
     list->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, list->heapId);
-    list->msgData =
+    list->messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WORLD_TOURNAMENT_LIST, list->heapId);
     list->unk7C = NULL;
     list->queue = PrintQueue_CreateDefault(list->heapId);
@@ -472,8 +472,8 @@ static BOOL WorldTournamentListProc_Exit(GameProc *proc, u32 *state, void *param
 
     WorldTournamentList_FreeView(list);
     WorldTournamentList_FreeTrainerActors(list);
-    if (list->msgData != NULL) {
-        GFL_MessageDataFree(list->msgData);
+    if (list->messageData != NULL) {
+        GFL_MessageDataFree(list->messageData);
     }
     if (list->unk7C != NULL) {
         GFL_MessageDataFree(list->unk7C);
@@ -1225,7 +1225,7 @@ static void WorldTournamentList_PrintMessage(WorldTournamentList *work, u32 mess
         GFL_StringBufFree(work->stringBuffer);
         work->stringBuffer = GFL_StringBufCreate(200, work->heapId);
     }
-    src = GFL_MessageDataLoadStringBufferNew(work->msgData, messageId);
+    src = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
     GFL_WordSetFormatStringBuffer(wordSet, work->stringBuffer, src);
     work->stream = PrintStream_Create(work->windows[WINDOW_MESSAGE].window, 0, 0, work->stringBuffer, work->font,
                                       TextSpeed_GetCurrentWait(), work->tcbManager, 4, work->heapId, 15);

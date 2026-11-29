@@ -71,7 +71,7 @@ struct PStaRibbonWork {
     PokemonStatusScreen screens[4];
     NNSG2dCharacterData *rowChars;
     void *rowCharsFile;
-    MsgData *msgData;
+    MsgData *messageData;
     CellActor *cursor;
     u8 cursorRow;
     u8 cursorEntry;
@@ -107,12 +107,12 @@ PStaRibbonWork *PokemonStatusRibbon_Create(PStatusWork *work) {
 
     ribbon->isShown = FALSE;
     ribbon->seWait = 0;
-    ribbon->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_RIBBON_NAMES, work->heapId);
+    ribbon->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_RIBBON_NAMES, work->heapId);
     return ribbon;
 }
 
 void PokemonStatusRibbon_Free(PStatusWork *work, PStaRibbonWork *ribbon) {
-    GFL_MessageDataFree(ribbon->msgData);
+    GFL_MessageDataFree(ribbon->messageData);
     GFL_HeapFree(ribbon);
 }
 
@@ -558,7 +558,7 @@ static void PokemonStatusRibbon_DrawRow(PStatusWork *work, PStaRibbonWork *ribbo
             src += ROW_CHAR_SIZE;
         }
         MI_CpuCopy8(src, dst, ROW_CHAR_SIZE);
-        format = GFL_MessageDataLoadStringBufferNew(ribbon->msgData, MESSAGE_CATEGORY_FIRST + entry->category);
+        format = GFL_MessageDataLoadStringBufferNew(ribbon->messageData, MESSAGE_CATEGORY_FIRST + entry->category);
         str = GFL_StringBufCreate(32, work->heapId);
         wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
         WordSetNumber(wordSet, 0, entry->number, 2, 2, 1);
@@ -660,11 +660,11 @@ static void PokemonStatusRibbon_PrintDetail(PStatusWork *work, PStaRibbonWork *r
     ribbon->nameWindow = BmpWindow_CreateDynamic(4, 5, 7, 22, 2, 14, 1);
     ribbon->descWindow = BmpWindow_CreateDynamic(4, 1, 16, 30, 4, 14, 1);
     id = ribbon->entries[ribbon->cursorEntry].ribbon;
-    str = GFL_MessageDataLoadStringBufferNew(ribbon->msgData, Ribbon_GetData(id, RIBBON_DATA_NAME));
+    str = GFL_MessageDataLoadStringBufferNew(ribbon->messageData, Ribbon_GetData(id, RIBBON_DATA_NAME));
     PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(ribbon->nameWindow), 1, 1, str, work->font,
                           PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(str);
-    str = GFL_MessageDataLoadStringBufferNew(ribbon->msgData, Ribbon_GetDescription(id));
+    str = GFL_MessageDataLoadStringBufferNew(ribbon->messageData, Ribbon_GetDescription(id));
     PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(ribbon->descWindow), 1, 1, str, work->font,
                           PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(str);

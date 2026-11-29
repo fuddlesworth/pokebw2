@@ -198,7 +198,7 @@ typedef struct {
 
 typedef struct {
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     PrintQueue *queue;
     WordSet *wordSet;
 } IrcRhythmText;
@@ -313,10 +313,11 @@ static void IrcRhythmWindow_InitWithColor(IrcRhythmWindow *win, u8 bg, u8 x, u8 
                                           u16 color, u8 fromEnd, HeapID heapId);
 static void IrcRhythmWindow_Free(IrcRhythmWindow *win);
 static BOOL IrcRhythmWindow_Flush(IrcRhythmWindow *win, IrcRhythmText *text);
-static void IrcRhythmWindow_PrintMessage(IrcRhythmWindow *win, IrcRhythmText *text, u32 msgId, int x, s16 y);
-static void IrcRhythmWindow_PrintMessageCentered(IrcRhythmWindow *win, IrcRhythmText *text, u32 msgId);
-static void IrcRhythmWindow_PrintMessageCenteredColor(IrcRhythmWindow *win, IrcRhythmText *text, u32 msgId, u16 color);
-static void IrcRhythmWindow_PrintMessagePlayer(IrcRhythmWindow *win, IrcRhythmText *text, u32 msgId,
+static void IrcRhythmWindow_PrintMessage(IrcRhythmWindow *win, IrcRhythmText *text, u32 messageId, int x, s16 y);
+static void IrcRhythmWindow_PrintMessageCentered(IrcRhythmWindow *win, IrcRhythmText *text, u32 messageId);
+static void IrcRhythmWindow_PrintMessageCenteredColor(IrcRhythmWindow *win, IrcRhythmText *text, u32 messageId,
+                                                      u16 color);
+static void IrcRhythmWindow_PrintMessagePlayer(IrcRhythmWindow *win, IrcRhythmText *text, u32 messageId,
                                                CompatibleIrcProfile *other, s16 x, s16 y, HeapID heapId);
 static void IrcRhythmWindow_Clear(IrcRhythmWindow *win);
 static void IrcRhythmCountdown_Init(IrcRhythmCountdown *countdown, IrcRhythmGraphic *graphic, HeapID heapId);
@@ -697,7 +698,7 @@ static void IrcRhythmText_Init(IrcRhythmText *text, int fontType, HeapID heapId)
         break;
     }
     text->queue = PrintQueue_CreateDefault(heapId);
-    text->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_RHYTHM_CHECK, heapId);
+    text->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_RHYTHM_CHECK, heapId);
     text->wordSet = GFL_WordSetSystemCreateDefault(heapId);
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 0x1c0, 0x20, heapId);
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0x1c0, 0x20, heapId);
@@ -705,7 +706,7 @@ static void IrcRhythmText_Init(IrcRhythmText *text, int fontType, HeapID heapId)
 
 static void IrcRhythmText_Free(IrcRhythmText *text) {
     GFL_WordSetSystemFree(text->wordSet);
-    GFL_MessageDataFree(text->msgData);
+    GFL_MessageDataFree(text->messageData);
     PrintQueue_Free(text->queue);
     GFL_FontFree(text->font);
     MI_CpuFill8(text, 0, sizeof(IrcRhythmText));
@@ -724,7 +725,7 @@ static PrintQueue *IrcRhythmText_GetQueue(IrcRhythmText *text) {
 }
 
 static MsgData *IrcRhythmText_GetMessageData(IrcRhythmText *text) {
-    return text->msgData;
+    return text->messageData;
 }
 
 static WordSet *IrcRhythmText_GetWordSet(IrcRhythmText *text) {
@@ -764,29 +765,30 @@ static BOOL IrcRhythmWindow_Flush(IrcRhythmWindow *win, IrcRhythmText *text) {
     return PrintWindow_IsPrinted(&win->printWindow);
 }
 
-static void IrcRhythmWindow_PrintMessage(IrcRhythmWindow *win, IrcRhythmText *text, u32 msgId, int x, s16 y) {
-    MsgData *msgData = IrcRhythmText_GetMessageData(text);
+static void IrcRhythmWindow_PrintMessage(IrcRhythmWindow *win, IrcRhythmText *text, u32 messageId, int x, s16 y) {
+    MsgData *messageData = IrcRhythmText_GetMessageData(text);
     PrintQueue *queue = IrcRhythmText_GetQueue(text);
     Font *font = IrcRhythmText_GetFont(text);
 
     GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
-    GFL_MessageDataLoadStringBuffer(msgData, msgId, win->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(messageData, messageId, win->stringBuffer);
     PrintWindow_PrintNoColor(&win->printWindow, queue, x, y, win->stringBuffer, font);
 }
 
-static void IrcRhythmWindow_PrintMessageCentered(IrcRhythmWindow *win, IrcRhythmText *text, u32 msgId) {
-    IrcRhythmWindow_PrintMessageCenteredColor(win, text, msgId, PRINT_COLOR(15, 14, 4));
+static void IrcRhythmWindow_PrintMessageCentered(IrcRhythmWindow *win, IrcRhythmText *text, u32 messageId) {
+    IrcRhythmWindow_PrintMessageCenteredColor(win, text, messageId, PRINT_COLOR(15, 14, 4));
 }
 
-static void IrcRhythmWindow_PrintMessageCenteredColor(IrcRhythmWindow *win, IrcRhythmText *text, u32 msgId, u16 color) {
-    MsgData *msgData = IrcRhythmText_GetMessageData(text);
+static void IrcRhythmWindow_PrintMessageCenteredColor(IrcRhythmWindow *win, IrcRhythmText *text, u32 messageId,
+                                                      u16 color) {
+    MsgData *messageData = IrcRhythmText_GetMessageData(text);
     PrintQueue *queue = IrcRhythmText_GetQueue(text);
     Font *font = IrcRhythmText_GetFont(text);
     u16 x;
     u16 y;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
-    GFL_MessageDataLoadStringBuffer(msgData, msgId, win->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(messageData, messageId, win->stringBuffer);
     x = BmpWindow_GetSizeX(win->window) * 4;
     y = BmpWindow_GetSizeY(win->window) * 4;
     x -= (u16)(GFL_FontGetBlockWidth(win->stringBuffer, font, 0) / 2);
@@ -794,19 +796,19 @@ static void IrcRhythmWindow_PrintMessageCenteredColor(IrcRhythmWindow *win, IrcR
     PrintWindow_Print(&win->printWindow, queue, x, y, win->stringBuffer, font, color);
 }
 
-static void IrcRhythmWindow_PrintMessagePlayer(IrcRhythmWindow *win, IrcRhythmText *text, u32 msgId,
+static void IrcRhythmWindow_PrintMessagePlayer(IrcRhythmWindow *win, IrcRhythmText *text, u32 messageId,
                                                CompatibleIrcProfile *other, s16 x, s16 y, HeapID heapId) {
     WordSet *wordSet;
     PrintQueue *queue;
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *format;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(win->window), win->color);
     wordSet = IrcRhythmText_GetWordSet(text);
-    msgData = IrcRhythmText_GetMessageData(text);
+    messageData = IrcRhythmText_GetMessageData(text);
     copyVarForText(wordSet, 0, &other->trainer);
-    format = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
+    format = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
     GFL_WordSetFormatStringBuffer(wordSet, win->stringBuffer, format);
     GFL_StringBufFree(format);
     queue = IrcRhythmText_GetQueue(text);

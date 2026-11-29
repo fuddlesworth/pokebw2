@@ -86,7 +86,7 @@ struct LocalTvtFace {
     u16 talkTimer;
     u16 blinkTimer;
     BOOL talking;
-    LocalTvtChara *chara;
+    LocalTvtChara *character;
     u16 heapId;
     CellActor *objectActor;
     u32 objectPalette;
@@ -143,29 +143,29 @@ struct LocalTvtNamePos {
     u8 y;
 };
 
-static void LocalXtransceiverFace_TalkCore(LocalTvtFace *face, MsgData *msgData, u16 messageId, u32 keyWait);
-static LocalTvtFace *LocalXtransceiverFace_Create(LocalTvtChara *chara, const LocalTvtFaceSetup *setup, u32 index,
+static void LocalXtransceiverFace_TalkCore(LocalTvtFace *face, MsgData *messageData, u16 messageId, u32 keyWait);
+static LocalTvtFace *LocalXtransceiverFace_Create(LocalTvtChara *character, const LocalTvtFaceSetup *setup, u32 index,
                                                   HeapID heapId);
-static void LocalXtransceiverFace_Free(LocalTvtChara *chara, LocalTvtFace *face);
+static void LocalXtransceiverFace_Free(LocalTvtChara *character, LocalTvtFace *face);
 static void LocalXtransceiverFace_Update(LocalTvtFace *face);
 static void LocalXtransceiverFace_StartLoad(LocalTvtFace *face, u8 half);
 static BOOL LocalXtransceiverFace_IsLoaded(LocalTvtFace *face);
-static void LocalXtransceiverFace_LoadPalettes(LocalTvtFace *face, LocalTvtChara *chara, HeapID heapId);
-static void LocalXtransceiverFace_LoadGraphics(LocalTvtFace *face, LocalTvtChara *chara, HeapID heapId);
+static void LocalXtransceiverFace_LoadPalettes(LocalTvtFace *face, LocalTvtChara *character, HeapID heapId);
+static void LocalXtransceiverFace_LoadGraphics(LocalTvtFace *face, LocalTvtChara *character, HeapID heapId);
 static void LocalXtransceiverFace_ReadChars(LocalTvtFace *face, ArcTool *arc, u32 fileId, HeapID heapId);
 static void LocalXtransceiverFace_CopyChars(LocalTvtFace *face, u32 srcOffset, u32 destOffset, u32 size);
-static void LocalXtransceiverFace_CreateName(LocalTvtFace *face, LocalTvtChara *chara, HeapID heapId);
+static void LocalXtransceiverFace_CreateName(LocalTvtFace *face, LocalTvtChara *character, HeapID heapId);
 static u8 LocalXtransceiverFace_GetNameWidth(LocalTvtFace *face);
 static void LocalXtransceiverFace_SetTalking(LocalTvtFace *face, BOOL talking);
 static void LocalXtransceiverFace_StopTalking(LocalTvtFace *face);
-static void LocalXtransceiverFace_CreateObject(LocalTvtFace *face, LocalTvtChara *chara, u16 object, int count,
+static void LocalXtransceiverFace_CreateObject(LocalTvtFace *face, LocalTvtChara *character, u16 object, int count,
                                                HeapID heapId);
 static void LocalXtransceiverFace_FreeObject(LocalTvtFace *face);
 static void LocalXtransceiverFace_SetVisible(LocalTvtFace *face, BOOL visible);
-static void LocalXtransceiverCharacter_CreateCursor(LocalTvtChara *chara);
-static void LocalXtransceiverCharacter_FreeCursor(LocalTvtChara *chara);
-static void LocalXtransceiverCharacter_ShowCursor(LocalTvtChara *chara, u32 index);
-static void LocalXtransceiverCharacter_HideCursor(LocalTvtChara *chara);
+static void LocalXtransceiverCharacter_CreateCursor(LocalTvtChara *character);
+static void LocalXtransceiverCharacter_FreeCursor(LocalTvtChara *character);
+static void LocalXtransceiverCharacter_ShowCursor(LocalTvtChara *character, u32 index);
+static void LocalXtransceiverCharacter_HideCursor(LocalTvtChara *character);
 static void LocalXtransceiverCharacter_VBlank(TCB *tcb, void *data);
 
 // Where the names of the faces are, in tiles
@@ -204,51 +204,51 @@ static const LocalTvtBackgroundFiles
     };
 
 LocalTvtChara *LocalXtransceiverCharacter_Create(const LocalTvtCharaSetup *setup, HeapID heapId) {
-    LocalTvtChara *chara = GFL_HeapAllocate(heapId, sizeof(LocalTvtChara), TRUE, "local_tvt_chara.c", 309);
+    LocalTvtChara *character = GFL_HeapAllocate(heapId, sizeof(LocalTvtChara), TRUE, "local_tvt_chara.c", 309);
 
-    chara->setup = *setup;
-    chara->timer = 0;
-    chara->half = 1;
-    chara->seq = CHARACTER_SEQUENCE_IDLE;
-    chara->heapId = heapId;
-    chara->arc = GFL_ArcSystemCreateFileHandle(ARCID_LOCAL_TVT, chara->heapId);
-    chara->nameMessageData =
-        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_XTRANSCEIVER_CALL_NAMES, chara->heapId);
-    LocalXtransceiverCharacter_CreateCursor(chara);
+    character->setup = *setup;
+    character->timer = 0;
+    character->half = 1;
+    character->seq = CHARACTER_SEQUENCE_IDLE;
+    character->heapId = heapId;
+    character->arc = GFL_ArcSystemCreateFileHandle(ARCID_LOCAL_TVT, character->heapId);
+    character->nameMessageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_XTRANSCEIVER_CALL_NAMES, character->heapId);
+    LocalXtransceiverCharacter_CreateCursor(character);
     GFL_BGSystemSetBGEnabled(0, FALSE);
     GFL_BGSystemSetBGEnabled(3, FALSE);
     GFL_BGSystemSetBGEnabled(2, FALSE);
-    chara->vblankTask = GFL_VBlankTCBAdd(LocalXtransceiverCharacter_VBlank, chara, 0);
-    return chara;
+    character->vblankTask = GFL_VBlankTCBAdd(LocalXtransceiverCharacter_VBlank, character, 0);
+    return character;
 }
 
-void LocalXtransceiverCharacter_Free(LocalTvtChara *chara) {
+void LocalXtransceiverCharacter_Free(LocalTvtChara *character) {
     int i;
 
-    GFL_TCBRemove(chara->vblankTask);
-    LocalXtransceiverCharacter_FreeCursor(chara);
-    GFL_MessageDataFree(chara->nameMessageData);
-    GFL_ArcToolFree(chara->arc);
-    for (i = 0; i < chara->count; i++) {
-        if (chara->faces[i] != NULL) {
-            LocalXtransceiverFace_Free(chara, chara->faces[i]);
-            chara->faces[i] = NULL;
+    GFL_TCBRemove(character->vblankTask);
+    LocalXtransceiverCharacter_FreeCursor(character);
+    GFL_MessageDataFree(character->nameMessageData);
+    GFL_ArcToolFree(character->arc);
+    for (i = 0; i < character->count; i++) {
+        if (character->faces[i] != NULL) {
+            LocalXtransceiverFace_Free(character, character->faces[i]);
+            character->faces[i] = NULL;
         }
     }
-    GFL_HeapFree(chara);
+    GFL_HeapFree(character);
 }
 
-void LocalXtransceiverCharacter_Update(LocalTvtChara *chara) {
+void LocalXtransceiverCharacter_Update(LocalTvtChara *character) {
     int i;
 
-    if (chara->timer < 20) {
-        chara->timer++;
+    if (character->timer < 20) {
+        character->timer++;
     }
-    if (chara->loading == NULL && chara->seq == CHARACTER_SEQUENCE_SWITCH) {
+    if (character->loading == NULL && character->seq == CHARACTER_SEQUENCE_SWITCH) {
         u32 personCharBase;
         u32 backgroundCharBase;
 
-        if (chara->half == 0) {
+        if (character->half == 0) {
             personCharBase = GX_BG_CHARBASE(PERSON_CHAR_OFFSET);
             backgroundCharBase = GX_BG_CHARBASE(BACKGROUND_CHAR_OFFSET);
         } else {
@@ -259,141 +259,141 @@ void LocalXtransceiverCharacter_Update(LocalTvtChara *chara) {
                                    personCharBase);
         G2_SetBG3Control256x16Pltt(GX_BG_SCRSIZE_256x16PLTT_256x256, GX_BG_AREAOVER_REPEAT, GX_BG_SCRBASE(0x7000),
                                    backgroundCharBase);
-        if (chara->half == 0) {
-            chara->half = 1;
+        if (character->half == 0) {
+            character->half = 1;
         } else {
-            chara->half = 0;
+            character->half = 0;
         }
-        chara->seq = CHARACTER_SEQUENCE_LOAD;
-        chara->timer = 0;
+        character->seq = CHARACTER_SEQUENCE_LOAD;
+        character->timer = 0;
     }
-    if (chara->loading != NULL) {
-        if (LocalXtransceiverFace_IsLoaded(chara->loading) == TRUE) {
-            chara->loading = NULL;
-            if (chara->seq >= CHARACTER_SEQUENCE_SWITCH - 1) {
-                chara->ready = TRUE;
+    if (character->loading != NULL) {
+        if (LocalXtransceiverFace_IsLoaded(character->loading) == TRUE) {
+            character->loading = NULL;
+            if (character->seq >= CHARACTER_SEQUENCE_SWITCH - 1) {
+                character->ready = TRUE;
             }
         }
     }
-    if (chara->loading == NULL) {
-        switch (chara->seq) {
+    if (character->loading == NULL) {
+        switch (character->seq) {
         case CHARACTER_SEQUENCE_CREATE:
         case CHARACTER_SEQUENCE_CREATE + 1:
         case CHARACTER_SEQUENCE_CREATE + 2:
         case CHARACTER_SEQUENCE_CREATE + 3: {
-            u8 index = chara->seq - CHARACTER_SEQUENCE_CREATE;
+            u8 index = character->seq - CHARACTER_SEQUENCE_CREATE;
 
-            if (chara->faceSetups[index].person != LOCAL_XTRANSCEIVER_PERSON_NONE) {
-                chara->faces[index] =
-                    LocalXtransceiverFace_Create(chara, &chara->faceSetups[index], index, chara->heapId);
+            if (character->faceSetups[index].person != LOCAL_XTRANSCEIVER_PERSON_NONE) {
+                character->faces[index] =
+                    LocalXtransceiverFace_Create(character, &character->faceSetups[index], index, character->heapId);
             }
-            chara->seq++;
+            character->seq++;
             break;
         }
         case CHARACTER_SEQUENCE_LOAD:
         case CHARACTER_SEQUENCE_LOAD + 1:
         case CHARACTER_SEQUENCE_LOAD + 2:
         case CHARACTER_SEQUENCE_LOAD + 3: {
-            u8 index = chara->seq - CHARACTER_SEQUENCE_LOAD;
+            u8 index = character->seq - CHARACTER_SEQUENCE_LOAD;
 
-            if (chara->faces[index] != NULL) {
-                LocalXtransceiverFace_StartLoad(chara->faces[index], chara->half);
-                chara->loading = chara->faces[index];
+            if (character->faces[index] != NULL) {
+                LocalXtransceiverFace_StartLoad(character->faces[index], character->half);
+                character->loading = character->faces[index];
                 // A call of two has no more faces to load
-                if (chara->count == 2 && chara->seq == CHARACTER_SEQUENCE_LOAD + 1) {
-                    chara->seq = CHARACTER_SEQUENCE_SWITCH;
+                if (character->count == 2 && character->seq == CHARACTER_SEQUENCE_LOAD + 1) {
+                    character->seq = CHARACTER_SEQUENCE_SWITCH;
                 } else {
-                    chara->seq++;
+                    character->seq++;
                 }
             } else {
-                chara->seq++;
+                character->seq++;
             }
             break;
         }
         }
     }
-    for (i = 0; i < chara->count; i++) {
-        if (chara->faces[i] != NULL) {
-            LocalXtransceiverFace_Update(chara->faces[i]);
+    for (i = 0; i < character->count; i++) {
+        if (character->faces[i] != NULL) {
+            LocalXtransceiverFace_Update(character->faces[i]);
         }
     }
 }
 
-void LocalXtransceiverCharacter_Start(LocalTvtChara *chara, const LocalTvtFaceSetup *setups, int count) {
+void LocalXtransceiverCharacter_Start(LocalTvtChara *character, const LocalTvtFaceSetup *setups, int count) {
     BOOL freed;
     int i;
     u32 screenFile;
 
-    chara->ready = FALSE;
-    chara->count = count;
-    chara->timer = 0;
-    chara->half = 1;
-    chara->seq = CHARACTER_SEQUENCE_CREATE;
-    chara->loading = NULL;
+    character->ready = FALSE;
+    character->count = count;
+    character->timer = 0;
+    character->half = 1;
+    character->seq = CHARACTER_SEQUENCE_CREATE;
+    character->loading = NULL;
     screenFile = count == 2 ? 42 : 43;
     freed = FALSE;
-    loadBGScreenToVramByFileNoReserveNegAlign(chara->arc, screenFile, 2, 0, 0, FALSE, chara->heapId);
-    loadBGScreenToVramByFileNoReserveNegAlign(chara->arc, screenFile, 3, 0, 0, FALSE, chara->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(character->arc, screenFile, 2, 0, 0, FALSE, character->heapId);
+    loadBGScreenToVramByFileNoReserveNegAlign(character->arc, screenFile, 3, 0, 0, FALSE, character->heapId);
     for (i = 0; i < LOCAL_XTRANSCEIVER_FACES; i++) {
-        if (chara->faces[i] != NULL) {
-            LocalXtransceiverFace_Free(chara, chara->faces[i]);
-            chara->faces[i] = NULL;
+        if (character->faces[i] != NULL) {
+            LocalXtransceiverFace_Free(character, character->faces[i]);
+            character->faces[i] = NULL;
             freed = TRUE;
         }
     }
     if (freed) {
         GFL_BGSystemLoadScript(0);
     }
-    MI_CpuCopy8(setups, chara->faceSetups, sizeof(chara->faceSetups));
+    MI_CpuCopy8(setups, character->faceSetups, sizeof(character->faceSetups));
 }
 
-BOOL LocalXtransceiverCharacter_IsReady(LocalTvtChara *chara) {
-    return chara->ready;
+BOOL LocalXtransceiverCharacter_IsReady(LocalTvtChara *character) {
+    return character->ready;
 }
 
-void LocalXtransceiverCharacter_SetVisible(LocalTvtChara *chara, BOOL visible) {
+void LocalXtransceiverCharacter_SetVisible(LocalTvtChara *character, BOOL visible) {
     int i;
 
-    chara->visibleChanged = TRUE;
-    chara->visible = visible;
-    for (i = 0; i < chara->count; i++) {
-        if (chara->faces[i] != NULL) {
-            LocalXtransceiverFace_SetVisible(chara->faces[i], chara->visible);
+    character->visibleChanged = TRUE;
+    character->visible = visible;
+    for (i = 0; i < character->count; i++) {
+        if (character->faces[i] != NULL) {
+            LocalXtransceiverFace_SetVisible(character->faces[i], character->visible);
         }
     }
-    if (!chara->visible) {
-        LocalXtransceiverCharacter_HideCursor(chara);
+    if (!character->visible) {
+        LocalXtransceiverCharacter_HideCursor(character);
     }
 }
 
-LocalTvtFace *LocalXtransceiverCharacter_GetFace(LocalTvtChara *chara, int index) {
-    return chara->faces[index];
+LocalTvtFace *LocalXtransceiverCharacter_GetFace(LocalTvtChara *character, int index) {
+    return character->faces[index];
 }
 
-static void LocalXtransceiverFace_TalkCore(LocalTvtFace *face, MsgData *msgData, u16 messageId, u32 keyWait) {
+static void LocalXtransceiverFace_TalkCore(LocalTvtFace *face, MsgData *messageData, u16 messageId, u32 keyWait) {
     // The window is on the other half of the screen than the face
-    LocalXtransceiverMessage_OpenTalkWindow(face->chara->setup.message, face->index < 2 ? LOCAL_XTRANSCEIVER_TALK_BOTTOM
-                                                                                        : LOCAL_XTRANSCEIVER_TALK_TOP);
-    LocalXtransceiverCharacter_ShowCursor(face->chara, face->index);
-    LocalXtransceiverMessage_StartTalk(face->chara->setup.message, msgData, messageId, keyWait);
+    LocalXtransceiverMessage_OpenTalkWindow(
+        face->character->setup.message, face->index < 2 ? LOCAL_XTRANSCEIVER_TALK_BOTTOM : LOCAL_XTRANSCEIVER_TALK_TOP);
+    LocalXtransceiverCharacter_ShowCursor(face->character, face->index);
+    LocalXtransceiverMessage_StartTalk(face->character->setup.message, messageData, messageId, keyWait);
 }
 
-void LocalXtransceiverFace_Talk(LocalTvtFace *face, MsgData *msgData, u16 messageId) {
-    LocalXtransceiverFace_TalkCore(face, msgData, messageId, FALSE);
+void LocalXtransceiverFace_Talk(LocalTvtFace *face, MsgData *messageData, u16 messageId) {
+    LocalXtransceiverFace_TalkCore(face, messageData, messageId, FALSE);
 }
 
-void LocalXtransceiverFace_TalkKeyWait(LocalTvtFace *face, MsgData *msgData, u16 messageId) {
-    LocalXtransceiverFace_TalkCore(face, msgData, messageId, TRUE);
+void LocalXtransceiverFace_TalkKeyWait(LocalTvtFace *face, MsgData *messageData, u16 messageId) {
+    LocalXtransceiverFace_TalkCore(face, messageData, messageId, TRUE);
 }
 
-BOOL LocalXtransceiverFace_UpdateTalk(LocalTvtFace *face, LocalTvtChara *chara) {
-    if (LocalXtransceiverMessage_IsTalkFinished(face->chara->setup.message)) {
-        LocalXtransceiverCharacter_HideCursor(face->chara);
+BOOL LocalXtransceiverFace_UpdateTalk(LocalTvtFace *face, LocalTvtChara *character) {
+    if (LocalXtransceiverMessage_IsTalkFinished(face->character->setup.message)) {
+        LocalXtransceiverCharacter_HideCursor(face->character);
         LocalXtransceiverFace_StopTalking(face);
         return TRUE;
     }
     // The mouth moves while characters are printed
-    if (LocalXtransceiverMessage_IsTalkPaused(face->chara->setup.message)) {
+    if (LocalXtransceiverMessage_IsTalkPaused(face->character->setup.message)) {
         LocalXtransceiverFace_SetTalking(face, FALSE);
     } else {
         LocalXtransceiverFace_SetTalking(face, TRUE);
@@ -401,11 +401,11 @@ BOOL LocalXtransceiverFace_UpdateTalk(LocalTvtFace *face, LocalTvtChara *chara) 
     return FALSE;
 }
 
-static LocalTvtFace *LocalXtransceiverFace_Create(LocalTvtChara *chara, const LocalTvtFaceSetup *setup, u32 index,
+static LocalTvtFace *LocalXtransceiverFace_Create(LocalTvtChara *character, const LocalTvtFaceSetup *setup, u32 index,
                                                   HeapID heapId) {
     LocalTvtFace *face = GFL_HeapAllocate(heapId, sizeof(LocalTvtFace), TRUE, "local_tvt_chara.c", 794);
 
-    face->chara = chara;
+    face->character = character;
     face->heapId = heapId;
     face->index = index;
     face->person = setup->person;
@@ -420,13 +420,13 @@ static LocalTvtFace *LocalXtransceiverFace_Create(LocalTvtChara *chara, const Lo
     face->objectPalette = FACE_RESOURCE_NONE;
     face->objectChars = FACE_RESOURCE_NONE;
     face->objectCellAnims = FACE_RESOURCE_NONE;
-    if (face->person == LOCAL_XTRANSCEIVER_PERSON_PLAYER && getTrainerGender(chara->setup.playerInfo) == 1) {
+    if (face->person == LOCAL_XTRANSCEIVER_PERSON_PLAYER && getTrainerGender(character->setup.playerInfo) == 1) {
         face->person = LOCAL_XTRANSCEIVER_PERSON_PLAYER_FEMALE;
     }
-    LocalXtransceiverFace_LoadGraphics(face, chara, heapId);
-    LocalXtransceiverFace_LoadPalettes(face, chara, heapId);
-    LocalXtransceiverFace_CreateName(face, chara, heapId);
-    LocalXtransceiverFace_CreateObject(face, chara, setup->object, chara->count, heapId);
+    LocalXtransceiverFace_LoadGraphics(face, character, heapId);
+    LocalXtransceiverFace_LoadPalettes(face, character, heapId);
+    LocalXtransceiverFace_CreateName(face, character, heapId);
+    LocalXtransceiverFace_CreateObject(face, character, setup->object, character->count, heapId);
     face->state = FACE_STATE_IDLE;
     face->charFile = NULL;
     face->frameTimer = GFL_RandomLCAlt(40);
@@ -434,7 +434,7 @@ static LocalTvtFace *LocalXtransceiverFace_Create(LocalTvtChara *chara, const Lo
     return face;
 }
 
-static void LocalXtransceiverFace_Free(LocalTvtChara *chara, LocalTvtFace *face) {
+static void LocalXtransceiverFace_Free(LocalTvtChara *character, LocalTvtFace *face) {
     LocalXtransceiverFace_FreeObject(face);
     CellActor_Delete(face->eyes);
     CellActor_Delete(face->mouth);
@@ -450,15 +450,15 @@ static void LocalXtransceiverFace_Free(LocalTvtChara *chara, LocalTvtFace *face)
 }
 
 static void LocalXtransceiverFace_Update(LocalTvtFace *face) {
-    u32 size = face->chara->count == 2 ? FACE_CHAR_SIZE_LARGE : FACE_CHAR_SIZE;
-    u32 half = face->chara->half == 0 ? 0 : FACE_CHAR_HALF;
-    u32 srcOffset = face->chara->count == 2 ? 0 : 0x1c00;
+    u32 size = face->character->count == 2 ? FACE_CHAR_SIZE_LARGE : FACE_CHAR_SIZE;
+    u32 half = face->character->half == 0 ? 0 : FACE_CHAR_HALF;
+    u32 srcOffset = face->character->count == 2 ? 0 : 0x1c00;
 
     // Load the other frame of the person and the background again into the half that isn't shown
     switch (face->state) {
     case FACE_STATE_READ_PERSON:
         face->step = 0;
-        LocalXtransceiverFace_ReadChars(face, face->chara->arc,
+        LocalXtransceiverFace_ReadChars(face, face->character->arc,
                                         face->frame + sLocalXtransceiverPersonFiles[face->person].chars, face->heapId);
         face->state = FACE_STATE_COPY_PERSON;
         break;
@@ -476,8 +476,8 @@ static void LocalXtransceiverFace_Update(LocalTvtFace *face) {
     case FACE_STATE_READ_BACKGROUND:
         face->step = 0;
         LocalXtransceiverFace_ReadChars(
-            face, face->chara->arc,
-            sLocalXtransceiverBackgroundFiles[face->background][face->chara->setup.timeOfDay].chars, face->heapId);
+            face, face->character->arc,
+            sLocalXtransceiverBackgroundFiles[face->background][face->character->setup.timeOfDay].chars, face->heapId);
         face->state = FACE_STATE_COPY_BACKGROUND;
         break;
     case FACE_STATE_COPY_BACKGROUND:
@@ -504,7 +504,7 @@ static void LocalXtransceiverFace_Update(LocalTvtFace *face) {
         }
     }
     {
-        PrintQueue *queue = LocalXtransceiverMessage_GetPrintQueue(face->chara->setup.message);
+        PrintQueue *queue = LocalXtransceiverMessage_GetPrintQueue(face->character->setup.message);
 
         if (face->namePending == TRUE && PrintQueue_IsEmpty(queue) == TRUE) {
             BmpWindow_FlushChar(face->nameWindow);
@@ -545,63 +545,66 @@ static BOOL LocalXtransceiverFace_IsLoaded(LocalTvtFace *face) {
     return FALSE;
 }
 
-static void LocalXtransceiverFace_LoadPalettes(LocalTvtFace *face, LocalTvtChara *chara, HeapID heapId) {
+static void LocalXtransceiverFace_LoadPalettes(LocalTvtFace *face, LocalTvtChara *character, HeapID heapId) {
     u8 height = 24;
 
-    if (chara->count != 2) {
+    if (character->count != 2) {
         height = 12;
     }
 
-    GFL_G2DIOLoadArcNCLR(chara->arc, sLocalXtransceiverPersonFiles[face->person].palette, 2, 0,
+    GFL_G2DIOLoadArcNCLR(character->arc, sLocalXtransceiverPersonFiles[face->person].palette, 2, 0,
                          face->index * 0x200 + 0x4000, 0x200, heapId);
-    GFL_G2DIOLoadArcNCLR(chara->arc,
-                         sLocalXtransceiverBackgroundFiles[face->background][face->chara->setup.timeOfDay].palette, 2,
-                         0, face->index * 0x200 + 0x6000, 0x200, heapId);
+    GFL_G2DIOLoadArcNCLR(character->arc,
+                         sLocalXtransceiverBackgroundFiles[face->background][face->character->setup.timeOfDay].palette,
+                         2, 0, face->index * 0x200 + 0x6000, 0x200, heapId);
     GFL_BGSystemSetScriptPaletteNumber(2, (face->index % 2) * 16, (face->index / 2) * height, 16, height, face->index);
     GFL_BGSystemSetScriptPaletteNumber(3, (face->index % 2) * 16, (face->index / 2) * height, 16, height, face->index);
     GFL_BGSystemQueueScriptLoad(3);
     GFL_BGSystemQueueScriptLoad(2);
 }
 
-static void LocalXtransceiverFace_LoadGraphics(LocalTvtFace *face, LocalTvtChara *chara, HeapID heapId) {
+static void LocalXtransceiverFace_LoadGraphics(LocalTvtFace *face, LocalTvtChara *character, HeapID heapId) {
     u32 size;
     u32 srcOffset;
     CellActorSetup setup;
 
-    if (chara->count == 2) {
+    if (character->count == 2) {
         size = FACE_CHAR_SIZE_LARGE;
         srcOffset = 0;
     } else {
         size = FACE_CHAR_SIZE;
         srcOffset = 0x1c00;
     }
-    LocalXtransceiverFace_ReadChars(face, chara->arc, sLocalXtransceiverPersonFiles[face->person].chars, heapId);
+    LocalXtransceiverFace_ReadChars(face, character->arc, sLocalXtransceiverPersonFiles[face->person].chars, heapId);
     LocalXtransceiverFace_CopyChars(face, srcOffset, size * face->index + PERSON_CHAR_OFFSET, size);
     GFL_HeapFree(face->charFile);
     LocalXtransceiverFace_ReadChars(
-        face, chara->arc, sLocalXtransceiverBackgroundFiles[face->background][chara->setup.timeOfDay].chars, heapId);
+        face, character->arc, sLocalXtransceiverBackgroundFiles[face->background][character->setup.timeOfDay].chars,
+        heapId);
     LocalXtransceiverFace_CopyChars(face, srcOffset, size * face->index + BACKGROUND_CHAR_OFFSET, size);
     GFL_HeapFree(face->charFile);
-    face->palette = CellActorSystem_LoadPlttEx(chara->arc, sLocalXtransceiverPersonFiles[face->person].obj, 0,
+    face->palette = CellActorSystem_LoadPlttEx(character->arc, sLocalXtransceiverPersonFiles[face->person].obj, 0,
                                                (face->index * 2 + 3) * 0x20, heapId);
-    face->chars =
-        CellActorSystem_LoadChars(chara->arc, sLocalXtransceiverPersonFiles[face->person].obj + 1, FALSE, 0, heapId);
-    face->cellAnims = CellActorSystem_LoadCellAnims(chara->arc, sLocalXtransceiverPersonFiles[face->person].obj + 2,
+    face->chars = CellActorSystem_LoadChars(character->arc, sLocalXtransceiverPersonFiles[face->person].obj + 1, FALSE,
+                                            0, heapId);
+    face->cellAnims = CellActorSystem_LoadCellAnims(character->arc, sLocalXtransceiverPersonFiles[face->person].obj + 2,
                                                     sLocalXtransceiverPersonFiles[face->person].obj + 3, heapId);
     setup.priority = 10;
     setup.bgPriority = 1;
     setup.x = (face->index % 2) * 128 + 64;
     setup.y = (face->index / 2) * 96 + 48;
-    if (chara->count == 2) {
+    if (character->count == 2) {
         setup.y += 56;
     }
     setup.sequence = 0;
-    face->eyes = CellActor_Create(chara->setup.unit, face->chars, face->palette, face->cellAnims, &setup, 0, heapId);
+    face->eyes =
+        CellActor_Create(character->setup.unit, face->chars, face->palette, face->cellAnims, &setup, 0, heapId);
     CellActor_SetVisible(face->eyes, FALSE);
     CellActor_SetAutoAnim(face->eyes, TRUE);
     CellActor_StopAnim(face->eyes);
     setup.sequence = 1;
-    face->mouth = CellActor_Create(chara->setup.unit, face->chars, face->palette, face->cellAnims, &setup, 0, heapId);
+    face->mouth =
+        CellActor_Create(character->setup.unit, face->chars, face->palette, face->cellAnims, &setup, 0, heapId);
     CellActor_SetVisible(face->mouth, FALSE);
     CellActor_SetAutoAnim(face->mouth, TRUE);
     CellActor_StopAnim(face->mouth);
@@ -615,7 +618,7 @@ static void LocalXtransceiverFace_CopyChars(LocalTvtFace *face, u32 srcOffset, u
     MIi_CpuCopy32((u8 *)face->charData->pRawData + srcOffset, (void *)(HW_BG_VRAM + destOffset), size);
 }
 
-static void LocalXtransceiverFace_CreateName(LocalTvtFace *face, LocalTvtChara *chara, HeapID heapId) {
+static void LocalXtransceiverFace_CreateName(LocalTvtFace *face, LocalTvtChara *character, HeapID heapId) {
     u32 messageId;
     Font *font;
     PrintQueue *queue;
@@ -628,18 +631,18 @@ static void LocalXtransceiverFace_CreateName(LocalTvtFace *face, LocalTvtChara *
     BmpWindow_FlushMap(face->nameWindow);
     GFL_BGSystemLoadScript(0);
     messageId = face->person;
-    font = LocalXtransceiverMessage_GetFont(chara->setup.message);
-    queue = LocalXtransceiverMessage_GetPrintQueue(chara->setup.message);
+    font = LocalXtransceiverMessage_GetFont(character->setup.message);
+    queue = LocalXtransceiverMessage_GetPrintQueue(character->setup.message);
     if (face->nameMessage != LOCAL_XTRANSCEIVER_NAME_DEFAULT) {
         messageId = face->nameMessage;
     }
-    name = GFL_MessageDataLoadStringBufferNew(chara->nameMessageData, messageId);
+    name = GFL_MessageDataLoadStringBufferNew(character->nameMessageData, messageId);
     // The names of the player and the rival are words of their messages
     if (messageId == LOCAL_XTRANSCEIVER_PERSON_PLAYER || messageId == LOCAL_XTRANSCEIVER_PERSON_PLAYER_FEMALE ||
         messageId == LOCAL_XTRANSCEIVER_PERSON_RIVAL) {
         StrBuf *formatted = GFL_StringBufCreate(0x80, heapId);
-        PlayerInfo *playerInfo = chara->setup.playerInfo;
-        RivalDataSave *rival = chara->setup.rival;
+        PlayerInfo *playerInfo = character->setup.playerInfo;
+        RivalDataSave *rival = character->setup.rival;
         WordSet *wordSet = GFL_WordSetSystemCreateDefault(heapId);
 
         copyVarForText(wordSet, 0, playerInfo);
@@ -681,7 +684,7 @@ static void LocalXtransceiverFace_StopTalking(LocalTvtFace *face) {
     face->talking = FALSE;
 }
 
-static void LocalXtransceiverFace_CreateObject(LocalTvtFace *face, LocalTvtChara *chara, u16 object, int count,
+static void LocalXtransceiverFace_CreateObject(LocalTvtFace *face, LocalTvtChara *character, u16 object, int count,
                                                HeapID heapId) {
     u32 paletteFile;
     u32 charFile;
@@ -703,9 +706,9 @@ static void LocalXtransceiverFace_CreateObject(LocalTvtFace *face, LocalTvtChara
         cellFile = sLocalXtransceiverObjectFiles[object][1].cells;
         animFile = sLocalXtransceiverObjectFiles[object][1].anims;
     }
-    face->objectPalette = CellActorSystem_LoadPlttEx(chara->arc, paletteFile, 0, (face->index + 12) * 0x20, heapId);
-    face->objectChars = CellActorSystem_LoadChars(chara->arc, charFile, FALSE, 0, heapId);
-    face->objectCellAnims = CellActorSystem_LoadCellAnims(chara->arc, cellFile, animFile, heapId);
+    face->objectPalette = CellActorSystem_LoadPlttEx(character->arc, paletteFile, 0, (face->index + 12) * 0x20, heapId);
+    face->objectChars = CellActorSystem_LoadChars(character->arc, charFile, FALSE, 0, heapId);
+    face->objectCellAnims = CellActorSystem_LoadCellAnims(character->arc, cellFile, animFile, heapId);
     setup.priority = 10;
     setup.bgPriority = 2;
     setup.x = 0;
@@ -713,7 +716,7 @@ static void LocalXtransceiverFace_CreateObject(LocalTvtFace *face, LocalTvtChara
     setup.sequence = 0;
     setup.x = sLocalXtransceiverObjectPositions[face->index].x;
     setup.y = sLocalXtransceiverObjectPositions[face->index].y;
-    face->objectActor = CellActor_Create(chara->setup.unit, face->objectChars, face->objectPalette,
+    face->objectActor = CellActor_Create(character->setup.unit, face->objectChars, face->objectPalette,
                                          face->objectCellAnims, &setup, 0, heapId);
     CellActor_SetVisible(face->objectActor, FALSE);
     CellActor_SetAutoAnim(face->objectActor, TRUE);
@@ -748,54 +751,54 @@ static void LocalXtransceiverFace_SetVisible(LocalTvtFace *face, BOOL visible) {
 }
 
 // The cursor that points at the name of the face that talks
-static void LocalXtransceiverCharacter_CreateCursor(LocalTvtChara *chara) {
-    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_TVT, chara->heapId);
+static void LocalXtransceiverCharacter_CreateCursor(LocalTvtChara *character) {
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_TVT, character->heapId);
     CellActorSetup setup;
 
-    chara->cursorPalette = CellActorSystem_LoadPlttEx(arc, 3, 0, 0, chara->heapId);
-    chara->cursorChars = CellActorSystem_LoadChars(arc, 27, FALSE, 0, chara->heapId);
-    chara->cursorCellAnims = CellActorSystem_LoadCellAnims(arc, 21, 24, chara->heapId);
+    character->cursorPalette = CellActorSystem_LoadPlttEx(arc, 3, 0, 0, character->heapId);
+    character->cursorChars = CellActorSystem_LoadChars(arc, 27, FALSE, 0, character->heapId);
+    character->cursorCellAnims = CellActorSystem_LoadCellAnims(arc, 21, 24, character->heapId);
     GFL_ArcToolFree(arc);
     setup.priority = 10;
     setup.bgPriority = 1;
     setup.x = 0;
     setup.y = 0;
     setup.sequence = 0;
-    chara->cursor = CellActor_Create(chara->setup.unit, chara->cursorChars, chara->cursorPalette,
-                                     chara->cursorCellAnims, &setup, 0, chara->heapId);
-    CellActor_SetVisible(chara->cursor, FALSE);
-    CellActor_SetAutoAnim(chara->cursor, TRUE);
+    character->cursor = CellActor_Create(character->setup.unit, character->cursorChars, character->cursorPalette,
+                                         character->cursorCellAnims, &setup, 0, character->heapId);
+    CellActor_SetVisible(character->cursor, FALSE);
+    CellActor_SetAutoAnim(character->cursor, TRUE);
 }
 
-static void LocalXtransceiverCharacter_FreeCursor(LocalTvtChara *chara) {
-    CellActor_Delete(chara->cursor);
-    CellActorSystem_FreePltt(chara->cursorPalette);
-    CellActorSystem_FreeChars(chara->cursorChars);
-    CellActorSystem_FreeCellAnims(chara->cursorCellAnims);
+static void LocalXtransceiverCharacter_FreeCursor(LocalTvtChara *character) {
+    CellActor_Delete(character->cursor);
+    CellActorSystem_FreePltt(character->cursorPalette);
+    CellActorSystem_FreeChars(character->cursorChars);
+    CellActorSystem_FreeCellAnims(character->cursorCellAnims);
 }
 
-static void LocalXtransceiverCharacter_ShowCursor(LocalTvtChara *chara, u32 index) {
+static void LocalXtransceiverCharacter_ShowCursor(LocalTvtChara *character, u32 index) {
     CellActorPosition pos;
-    u8 nameWidth = LocalXtransceiverFace_GetNameWidth(LocalXtransceiverCharacter_GetFace(chara, index));
+    u8 nameWidth = LocalXtransceiverFace_GetNameWidth(LocalXtransceiverCharacter_GetFace(character, index));
 
     pos.x = nameWidth / 2 + (sLocalXtransceiverNamePositions[index].x * 8 + 80);
     pos.y = sLocalXtransceiverNamePositions[index].y * 8 + 16;
-    CellActor_SetSurfacePosition(chara->cursor, &pos, 0);
-    CellActor_SetVisible(chara->cursor, TRUE);
-    CellActor_RestartAnim(chara->cursor);
+    CellActor_SetSurfacePosition(character->cursor, &pos, 0);
+    CellActor_SetVisible(character->cursor, TRUE);
+    CellActor_RestartAnim(character->cursor);
 }
 
-static void LocalXtransceiverCharacter_HideCursor(LocalTvtChara *chara) {
-    CellActor_SetVisible(chara->cursor, FALSE);
+static void LocalXtransceiverCharacter_HideCursor(LocalTvtChara *character) {
+    CellActor_SetVisible(character->cursor, FALSE);
 }
 
 static void LocalXtransceiverCharacter_VBlank(TCB *tcb, void *data) {
-    LocalTvtChara *chara = data;
+    LocalTvtChara *character = data;
 
-    if (chara->visibleChanged) {
-        chara->visibleChanged = FALSE;
-        GFL_BGSystemSetBGEnabled(0, chara->visible);
-        GFL_BGSystemSetBGEnabled(3, chara->visible);
-        GFL_BGSystemSetBGEnabled(2, chara->visible);
+    if (character->visibleChanged) {
+        character->visibleChanged = FALSE;
+        GFL_BGSystemSetBGEnabled(0, character->visible);
+        GFL_BGSystemSetBGEnabled(3, character->visible);
+        GFL_BGSystemSetBGEnabled(2, character->visible);
     }
 }

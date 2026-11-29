@@ -38,10 +38,11 @@ Regulation *TournamentEntry_GetRegulation(TournamentEntry *entry) {
 }
 
 static void loadBattleTypeTextToStringBuffer(Regulation *regulation, StrBuf *stringBuffer) {
-    MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_TYPE_NAMES, HEAPID_USER);
+    MsgData *messageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_TYPE_NAMES, HEAPID_USER);
 
-    GFL_MessageDataLoadStringBuffer(msgData, regulation->name, stringBuffer);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataLoadStringBuffer(messageData, regulation->name, stringBuffer);
+    GFL_MessageDataFree(messageData);
 }
 
 StrBuf *makeStringBufferLoadBattleTypeText(Regulation *regulation, HeapID heapId) {

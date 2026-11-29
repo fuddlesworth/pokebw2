@@ -43,10 +43,10 @@ typedef struct {
     u8 lit;
 } MonolithReturnButton;
 
-void MonolithTool_CreateText(MonolithWork *work, MonolithTextActor *text, int sub, int width, int x, int y, u32 msgId,
-                             WordSet *wordSet);
+void MonolithTool_CreateText(MonolithWork *work, MonolithTextActor *text, int sub, int width, int x, int y,
+                             u32 messageId, WordSet *wordSet);
 void MonolithTool_CreateTextCentered(MonolithWork *work, MonolithTextActor *text, int sub, int width, int x, int y,
-                                     u32 msgId, WordSet *wordSet, u16 color);
+                                     u32 messageId, WordSet *wordSet, u16 color);
 void MonolithTool_DeleteText(MonolithTextActor *text);
 void MonolithTool_SetTextVisible(MonolithTextActor *text, BOOL visible);
 // Uploads the text once it is printed; returns whether it did now

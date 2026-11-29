@@ -28,7 +28,7 @@ struct Demo3DCommandSystem {
     u8 bgmPushed;
     u8 droppedFrame;
     Demo3DEngine *engine;
-    TCBExManager *tcbMgr;
+    TCBExManager *tcbManager;
     Font *font;
     ArcTool *arc;
     Demo3DCapture *capture;

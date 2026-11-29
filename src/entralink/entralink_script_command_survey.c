@@ -223,7 +223,7 @@ BOOL ScriptCommand_Survey_SurveyGetPopularOptionMessageID(VM *vm, FieldScriptEnv
     u16 question;
     u16 *out;
     int best;
-    u16 msgId;
+    u16 messageId;
     SaveControl *save;
     SurveySave *survey;
     int count;
@@ -241,10 +241,10 @@ BOOL ScriptCommand_Survey_SurveyGetPopularOptionMessageID(VM *vm, FieldScriptEnv
         total += SurveySave_GetTodayAnswerCount(survey, question, i + 1);
         if (best < total) {
             best = total;
-            msgId = GetSurveyAnswerMessageID(question, i);
+            messageId = GetSurveyAnswerMessageID(question, i);
         }
     }
-    *out = msgId;
+    *out = messageId;
     return FALSE;
 }
 
@@ -461,7 +461,7 @@ void SurveyTextWork_PrintRankMessage(SurveyTextWork *work) {
     u32 rank;
     u32 passerbyCount;
     u32 thankedCount;
-    u32 msgId;
+    u32 messageId;
     PlayerInfo *player;
     BmpWin *window;
 
@@ -470,12 +470,12 @@ void SurveyTextWork_PrintRankMessage(SurveyTextWork *work) {
     rank = SurveyTextWork_GetRank(work);
     passerbyCount = SurveyTextWork_GetPasserbyCount(work);
     thankedCount = SurveyTextWork_GetThankedCount(work);
-    msgId = Survey_GetRankMessageID(rank);
+    messageId = Survey_GetRankMessageID(rank);
     player = GetGameDataPlayerInfo(work->gameData);
     copyVarForText(work->wordSet, 0, player);
     WordSetNumber(work->wordSet, 1, passerbyCount, 5, 1, 1);
     WordSetNumber(work->wordSet, 2, thankedCount, 5, 1, 1);
-    GFL_MessageDataLoadStringBuffer(work->message, msgId, source);
+    GFL_MessageDataLoadStringBuffer(work->message, messageId, source);
     GFL_WordSetFormatStringBuffer(work->wordSet, formatted, source);
     GFL_WordSetClearAll(work->wordSet);
     MessageBGPrinter_MessageWindowPrintString(work->window, 8, 0, formatted);

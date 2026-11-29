@@ -36,7 +36,8 @@ void EventEntralinkWarp_CreateReturnLocation(ZoneSpawnInfo *spawn, Field *field)
 GameEvent *EventMapChangeWarp_CreateFromEntity(GameSystem *gsys, Field *field, ZoneWarp *warp, u32 direction);
 GameEvent *EventMapChange_CreateGrid(GameSystem *gsys, Field *field, u8 mode, u16 zoneId, VecFx32 *pos, u16 dir);
 GameEvent *EventMapChange_CreateGridDefault(GameSystem *gsys, Field *field, u16 zoneId, VecFx32 *pos, u16 dir);
-GameEvent *EventMapChange_CreateForFly(GameSystem *gsys, Field *field, u32 unused, ZoneSpawnInfo *spawn, u16 warpDir);
+GameEvent *EventMapChange_CreateForFly(GameSystem *gsys, Field *field, u32 unused, ZoneSpawnInfo *spawn,
+                                       u16 warpDirection);
 GameEvent *EventMapChangeFakeWarp_Create(GameSystem *gsys, Field *field, u16 zoneId, const VecFx32 *pos, u16 dir);
 GameEvent *EventMapChangeEnding_Create(GameSystem *gsys, Field *field, u16 zoneId, const VecFx32 *pos, u16 dir);
 GameEvent *EventMapChangeBlackout_Create(GameSystem *gsys);
@@ -44,7 +45,7 @@ void FieldMapControl_LoadBlackoutZone(GameSystem *gsys);
 void FieldMapControl_LoadZone(GameSystem *gsys, u16 zoneId);
 void FieldMapControl_InitSpawn(GameSystem *gsys, ZoneSpawnInfo *next);
 void FieldMapControl_DeleteAllActors(GameSystem *gsys);
-u16 ConvWarpDirectionToAngle(s32 warpDir);
+u16 ConvWarpDirectionToAngle(s32 warpDirection);
 void SetupZoneChangeSpawn(EventData *eventData, ZoneSpawnInfo *next, ZoneSpawnInfo *spawn);
 void CallSpawnAllZoneNPCs(GameData *gameData, const ZoneSpawnInfo *spawn);
 void Field_SetPlayerHidden(Field *field, BOOL hidden);

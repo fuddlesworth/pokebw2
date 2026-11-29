@@ -63,7 +63,7 @@ static void MailView_DeleteCellActor(MailSystemWork *work);
 BOOL MailView_Load(MailSystemWork *work) {
     switch (work->subSequence) {
     case MAIL_LOAD_MESSAGES:
-        work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MAIL_VIEW, work->heapId);
+        work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MAIL_VIEW, work->heapId);
         work->messageBuf = GFL_StringBufCreate(128, work->heapId);
         MailView_InitBGs(work);
         break;
@@ -94,15 +94,15 @@ static void MailView_InitFade(MailSystemWork *work) {
     work->blinkLevel = 0;
     work->blinkFalling = 0;
     work->tcbBuffer = GFL_HeapAllocate(work->heapId, GFL_TCBManagerCalculationAllocSize(3), FALSE, "mailview.c", 0x4fd);
-    work->tcbMgr = GFL_TCBManagerCreate(3, work->tcbBuffer);
-    work->blinkTask = GFL_TCBManagerAddTask(work->tcbMgr, MailSystem_UpdateBlink, work, 0);
+    work->tcbManager = GFL_TCBManagerCreate(3, work->tcbBuffer);
+    work->blinkTask = GFL_TCBManagerAddTask(work->tcbManager, MailSystem_UpdateBlink, work, 0);
 }
 
 BOOL MailView_Unload(MailSystemWork *work) {
     MailView_DeleteEasyChatDraw(work);
     MailView_DeleteCellActor(work);
     if (work->unk28) {
-        GFL_MessageDataFree(work->msgData);
+        GFL_MessageDataFree(work->messageData);
     }
     GFL_StringBufFree(work->messageBuf);
     AppTaskMenuResource_Free(work->menuResource);
@@ -221,7 +221,7 @@ static void MailView_ExitFade(MailSystemWork *work) {
     PaletteFade_Free(work->paletteFade);
     work->paletteFade = NULL;
     GFL_TCBRemove(work->blinkTask);
-    GFL_TCBManagerDelete(work->tcbMgr);
+    GFL_TCBManagerDelete(work->tcbManager);
     GFL_HeapFree(work->tcbBuffer);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 0, 0, 31, 0);
 }
@@ -252,10 +252,10 @@ static void MailView_CreateWindows(MailSystemWork *work) {
 
 static void MailView_CreateButtons(MailSystemWork *work) {
     if (work->phase == MAIL_PHASE_WRITE) {
-        work->buttonItems[0].str = GFL_MessageDataLoadStringBufferNew(work->msgData, MailView_Text_Confirm);
+        work->buttonItems[0].str = GFL_MessageDataLoadStringBufferNew(work->messageData, MailView_Text_Confirm);
         work->buttonItems[0].color = PRINT_COLOR(14, 15, 3);
         work->buttonItems[0].type = 0;
-        work->buttonItems[1].str = GFL_MessageDataLoadStringBufferNew(work->msgData, MailView_Text_Cancel);
+        work->buttonItems[1].str = GFL_MessageDataLoadStringBufferNew(work->messageData, MailView_Text_Cancel);
         work->buttonItems[1].color = PRINT_COLOR(14, 15, 3);
         work->buttonItems[1].type = APP_TASKMENU_ITEM_RETURN;
         work->confirmButton =

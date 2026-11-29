@@ -201,19 +201,19 @@ typedef struct {
     Font *font;
     WordSet *wordSet;
     MsgData *placeNames;
-    MsgData *msgData;
+    MsgData *messageData;
 } TownMapInfo;
 
 typedef struct {
     BmpWin *window;
     StrBuf *stringBuffer;
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
 } TownMapMessageWindow;
 
 typedef struct {
     GameData *gameData;
-    TownMapMessageWindow msgWin;
+    TownMapMessageWindow messageWindow;
     CellActor *plate;
     TownMapPlace *place;
     // Waiting for the plate's animation before the name is drawn
@@ -240,12 +240,12 @@ typedef struct {
     TownMapPlaces places;
     TownMapMap map;
     TownMapInfo info;
-    TownMapMessageWindow msgWin;
+    TownMapMessageWindow messageWindow;
     TownMapPlaceName placeName;
     TownMapTouch touch;
     Font *font;
     MsgData *placeNames;
-    MsgData *msgData;
+    MsgData *messageData;
     TownMapParam *param;
     TownMapPlace *selected;
     BOOL zoomed;
@@ -322,17 +322,18 @@ static BOOL TownMapMap_IsMoving(const TownMapMap *map);
 static void TownMapMap_SetPosition(TownMapMap *map, const TownMapPoint *pos);
 static void TownMapMap_GetPosition(const TownMapMap *map, TownMapPoint *pos);
 static void TownMapMap_AddPosition(TownMapMap *map, const TownMapPoint *move);
-static void TownMapInfo_Init(TownMapInfo *info, u8 bg, Font *font, MsgData *placeNames, MsgData *msgData,
+static void TownMapInfo_Init(TownMapInfo *info, u8 bg, Font *font, MsgData *placeNames, MsgData *messageData,
                              GameData *gameData, HeapID heapId);
 static void TownMapInfo_Free(TownMapInfo *info);
 static void TownMapInfo_Draw(TownMapInfo *info, TownMapPlace *place);
 static void TownMapInfo_Clear(TownMapInfo *info);
-static void TownMapMessageWindow_Init(TownMapMessageWindow *msgWin, u8 bg, Font *font, MsgData *msgData, u8 x, u8 y,
-                                      u8 width, u8 height, HeapID heapId);
-static void TownMapMessageWindow_Free(TownMapMessageWindow *msgWin);
-static void TownMapMessageWindow_Print(TownMapMessageWindow *msgWin, u32 messageId, u16 x, u16 y);
-static void TownMapMessageWindow_PrintStringBuf(TownMapMessageWindow *msgWin, const StrBuf *stringBuffer, u16 x, u16 y);
-static void TownMapMessageWindow_Clear(TownMapMessageWindow *msgWin);
+static void TownMapMessageWindow_Init(TownMapMessageWindow *messageWindow, u8 bg, Font *font, MsgData *messageData,
+                                      u8 x, u8 y, u8 width, u8 height, HeapID heapId);
+static void TownMapMessageWindow_Free(TownMapMessageWindow *messageWindow);
+static void TownMapMessageWindow_Print(TownMapMessageWindow *messageWindow, u32 messageId, u16 x, u16 y);
+static void TownMapMessageWindow_PrintStringBuf(TownMapMessageWindow *messageWindow, const StrBuf *stringBuffer, u16 x,
+                                                u16 y);
+static void TownMapMessageWindow_Clear(TownMapMessageWindow *messageWindow);
 static void TownMapPlaceName_Init(TownMapPlaceName *placeName, u8 bg, Font *font, MsgData *placeNames, CellActor *plate,
                                   GameData *gameData, HeapID heapId);
 static void TownMapPlaceName_Free(TownMapPlaceName *placeName);
@@ -368,15 +369,15 @@ static BOOL TownMap_ProcInit(GameProc *proc, u32 *state, void *paramPtr, void *w
     }
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_TOWNMAP);
     work->placeNames = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PLACE_NAMES, HEAPID_TOWNMAP);
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TOWN_MAP, HEAPID_TOWNMAP);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TOWN_MAP, HEAPID_TOWNMAP);
     work->graphic = TownMapGraphic_Create(HEAPID_TOWNMAP);
     work->data = TownMapData_Load(HEAPID_TOWNMAP);
     TownMapSequence_Init(&work->seq, work, TownMap_SequenceFadeIn);
     if (work->param->mode != TOWNMAP_MODE_VIEW) {
-        TownMapMessageWindow_Init(&work->msgWin, TownMapGraphic_GetBG(work->graphic, TOWNMAP_BG_TEXT), work->font,
-                                  work->msgData, 0, 21, 24, 3, HEAPID_TOWNMAP);
+        TownMapMessageWindow_Init(&work->messageWindow, TownMapGraphic_GetBG(work->graphic, TOWNMAP_BG_TEXT),
+                                  work->font, work->messageData, 0, 21, 24, 3, HEAPID_TOWNMAP);
         GFL_TextRndUpdateColorIndexLUT(15, 1, 0);
-        TownMapMessageWindow_Print(&work->msgWin, TownMap_Text_FlyWhere, 16, 0);
+        TownMapMessageWindow_Print(&work->messageWindow, TownMap_Text_FlyWhere, 16, 0);
         GFL_TextRndResetColorIndexLUT();
     }
     TownMapAppBar_Init(&work->appBar, work->param->mode, TownMapGraphic_GetUnit(work->graphic, TOWNMAP_UNIT_MAIN),
@@ -405,7 +406,7 @@ static BOOL TownMap_ProcInit(GameProc *proc, u32 *state, void *paramPtr, void *w
     TownMapMap_Init(&work->map, TownMapGraphic_GetBG(work->graphic, TOWNMAP_BG_MAP_BACK),
                     TownMapGraphic_GetBG(work->graphic, TOWNMAP_BG_MAP_FRONT), HEAPID_TOWNMAP);
     TownMapInfo_Init(&work->info, TownMapGraphic_GetBG(work->graphic, TOWNMAP_BG_INFO), work->font, work->placeNames,
-                     work->msgData, gameData, HEAPID_TOWNMAP);
+                     work->messageData, gameData, HEAPID_TOWNMAP);
     TownMapTouch_Init(&work->touch, HEAPID_TOWNMAP);
     place = TownMapPlaces_GetHit(&work->places, &work->cursor);
     if (place != NULL) {
@@ -436,13 +437,13 @@ static BOOL TownMap_ProcExit(GameProc *proc, u32 *state, void *paramPtr, void *w
     TownMapCursor_Free(&work->cursor);
     TownMapPlaceName_Free(&work->placeName);
     if (work->param->mode != TOWNMAP_MODE_VIEW) {
-        TownMapMessageWindow_Free(&work->msgWin);
+        TownMapMessageWindow_Free(&work->messageWindow);
     }
     TownMapAppBar_Free(&work->appBar);
     TownMapSequence_Free(&work->seq);
     TownMapData_Free(work->data);
     TownMapGraphic_Free(work->graphic);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_MessageDataFree(work->placeNames);
     GFL_FontFree(work->font);
     GFL_ProcReleaseSubsystem(proc);
@@ -1573,11 +1574,11 @@ static void TownMapMap_AddPosition(TownMapMap *map, const TownMapPoint *move) {
     TownMapMap_SetPosition(map, &map->pos);
 }
 
-static void TownMapInfo_Init(TownMapInfo *info, u8 bg, Font *font, MsgData *placeNames, MsgData *msgData,
+static void TownMapInfo_Init(TownMapInfo *info, u8 bg, Font *font, MsgData *placeNames, MsgData *messageData,
                              GameData *gameData, HeapID heapId) {
     MI_CpuFill8(info, 0, sizeof(TownMapInfo));
     info->font = font;
-    info->msgData = msgData;
+    info->messageData = messageData;
     info->placeNames = placeNames;
     info->gameData = gameData;
     info->wordSet = GFL_WordSetSystemCreateDefault(heapId);
@@ -1637,23 +1638,23 @@ static void TownMapInfo_Draw(TownMapInfo *info, TownMapPlace *place) {
         }
         messageId = TownMapPlace_GetParam(place, TOWNMAP_PARAM_DESCRIPTION);
         if (messageId != TOWNMAP_NO_MESSAGE) {
-            GFL_MessageDataLoadStringBuffer(info->msgData, messageId, info->stringBuffer);
+            GFL_MessageDataLoadStringBuffer(info->messageData, messageId, info->stringBuffer);
             GFL_TextRendererDrawToBitmap(bitmap, 28, 80, info->stringBuffer, info->font);
         }
         if (TownMapPlace_IsDescribed(place) && landmarks) {
             messageId = TownMapPlace_GetParam(place, TOWNMAP_PARAM_LANDMARK_FIRST);
             if (messageId != TOWNMAP_NO_MESSAGE) {
-                GFL_MessageDataLoadStringBuffer(info->msgData, messageId, info->stringBuffer);
+                GFL_MessageDataLoadStringBuffer(info->messageData, messageId, info->stringBuffer);
                 GFL_TextRendererDrawToBitmap(bitmap, 16, 128, info->stringBuffer, info->font);
             }
             messageId = TownMapPlace_GetParam(place, TOWNMAP_PARAM_LANDMARK_FIRST + 1);
             if (messageId != TOWNMAP_NO_MESSAGE) {
-                GFL_MessageDataLoadStringBuffer(info->msgData, messageId, info->stringBuffer);
+                GFL_MessageDataLoadStringBuffer(info->messageData, messageId, info->stringBuffer);
                 GFL_TextRendererDrawToBitmap(bitmap, 16, 144, info->stringBuffer, info->font);
             }
             messageId = TownMapPlace_GetParam(place, TOWNMAP_PARAM_LANDMARK_FIRST + 2);
             if (messageId != TOWNMAP_NO_MESSAGE) {
-                GFL_MessageDataLoadStringBuffer(info->msgData, messageId, info->stringBuffer);
+                GFL_MessageDataLoadStringBuffer(info->messageData, messageId, info->stringBuffer);
                 GFL_TextRendererDrawToBitmap(bitmap, 16, 160, info->stringBuffer, info->font);
             }
             if (IsZoneJoinAvenue(zoneId)) {
@@ -1674,7 +1675,7 @@ static void TownMapInfo_Draw(TownMapInfo *info, TownMapPlace *place) {
                 if (messageId != TOWNMAP_NO_MESSAGE) {
                     u32 x;
 
-                    GFL_MessageDataLoadStringBuffer(info->msgData, messageId, format);
+                    GFL_MessageDataLoadStringBuffer(info->messageData, messageId, format);
                     WordSetNumber(info->wordSet, 0, rank, 3, 1, TRUE);
                     GFL_WordSetFormatStringBuffer(info->wordSet, info->stringBuffer, format);
                     x = GFL_BitmapGetWidth(bitmap) - GFL_FontGetBlockWidth(info->stringBuffer, info->font, 0) - 30;
@@ -1684,7 +1685,7 @@ static void TownMapInfo_Draw(TownMapInfo *info, TownMapPlace *place) {
                 if (messageId != TOWNMAP_NO_MESSAGE) {
                     u32 x;
 
-                    GFL_MessageDataLoadStringBuffer(info->msgData, messageId, format);
+                    GFL_MessageDataLoadStringBuffer(info->messageData, messageId, format);
                     WordSetNumber(info->wordSet, 0, record7F + record80, 7, 1, TRUE);
                     GFL_WordSetFormatStringBuffer(info->wordSet, info->stringBuffer, format);
                     x = GFL_BitmapGetWidth(bitmap) - GFL_FontGetBlockWidth(info->stringBuffer, info->font, 0) - 30;
@@ -1694,7 +1695,7 @@ static void TownMapInfo_Draw(TownMapInfo *info, TownMapPlace *place) {
                 if (messageId != TOWNMAP_NO_MESSAGE) {
                     u32 x;
 
-                    GFL_MessageDataLoadStringBuffer(info->msgData, messageId, format);
+                    GFL_MessageDataLoadStringBuffer(info->messageData, messageId, format);
                     WordSetNumber(info->wordSet, 0, people, 2, 1, TRUE);
                     GFL_WordSetFormatStringBuffer(info->wordSet, info->stringBuffer, format);
                     x = GFL_BitmapGetWidth(bitmap) - GFL_FontGetBlockWidth(info->stringBuffer, info->font, 0) - 30;
@@ -1704,17 +1705,17 @@ static void TownMapInfo_Draw(TownMapInfo *info, TownMapPlace *place) {
             } else {
                 messageId = TownMapPlace_GetParam(place, TOWNMAP_PARAM_LANDMARK_FIRST + 3);
                 if (messageId != TOWNMAP_NO_MESSAGE) {
-                    GFL_MessageDataLoadStringBuffer(info->msgData, messageId, info->stringBuffer);
+                    GFL_MessageDataLoadStringBuffer(info->messageData, messageId, info->stringBuffer);
                     GFL_TextRendererDrawToBitmap(bitmap, 136, 128, info->stringBuffer, info->font);
                 }
                 messageId = TownMapPlace_GetParam(place, TOWNMAP_PARAM_LANDMARK_FIRST + 4);
                 if (messageId != TOWNMAP_NO_MESSAGE) {
-                    GFL_MessageDataLoadStringBuffer(info->msgData, messageId, info->stringBuffer);
+                    GFL_MessageDataLoadStringBuffer(info->messageData, messageId, info->stringBuffer);
                     GFL_TextRendererDrawToBitmap(bitmap, 136, 144, info->stringBuffer, info->font);
                 }
                 messageId = TownMapPlace_GetParam(place, TOWNMAP_PARAM_LANDMARK_LAST);
                 if (messageId != TOWNMAP_NO_MESSAGE) {
-                    GFL_MessageDataLoadStringBuffer(info->msgData, messageId, info->stringBuffer);
+                    GFL_MessageDataLoadStringBuffer(info->messageData, messageId, info->stringBuffer);
                     GFL_TextRendererDrawToBitmap(bitmap, 136, 160, info->stringBuffer, info->font);
                 }
             }
@@ -1730,38 +1731,40 @@ static void TownMapInfo_Clear(TownMapInfo *info) {
     GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
 }
 
-static void TownMapMessageWindow_Init(TownMapMessageWindow *msgWin, u8 bg, Font *font, MsgData *msgData, u8 x, u8 y,
-                                      u8 width, u8 height, HeapID heapId) {
-    MI_CpuFill8(msgWin, 0, sizeof(TownMapMessageWindow));
-    msgWin->font = font;
-    msgWin->msgData = msgData;
-    msgWin->window = BmpWindow_CreateDynamic(bg, x, y, width, height, 14, 0);
-    msgWin->stringBuffer = GFL_StringBufCreate(255, heapId);
+static void TownMapMessageWindow_Init(TownMapMessageWindow *messageWindow, u8 bg, Font *font, MsgData *messageData,
+                                      u8 x, u8 y, u8 width, u8 height, HeapID heapId) {
+    MI_CpuFill8(messageWindow, 0, sizeof(TownMapMessageWindow));
+    messageWindow->font = font;
+    messageWindow->messageData = messageData;
+    messageWindow->window = BmpWindow_CreateDynamic(bg, x, y, width, height, 14, 0);
+    messageWindow->stringBuffer = GFL_StringBufCreate(255, heapId);
 }
 
-static void TownMapMessageWindow_Free(TownMapMessageWindow *msgWin) {
-    GFL_StringBufFree(msgWin->stringBuffer);
-    BmpWindow_Free(msgWin->window);
-    MI_CpuFill8(msgWin, 0, sizeof(TownMapMessageWindow));
+static void TownMapMessageWindow_Free(TownMapMessageWindow *messageWindow) {
+    GFL_StringBufFree(messageWindow->stringBuffer);
+    BmpWindow_Free(messageWindow->window);
+    MI_CpuFill8(messageWindow, 0, sizeof(TownMapMessageWindow));
 }
 
-static void TownMapMessageWindow_Print(TownMapMessageWindow *msgWin, u32 messageId, u16 x, u16 y) {
-    GFL_BitmapFill(BmpWindow_GetBitmap(msgWin->window), 0);
-    GFL_MessageDataLoadStringBuffer(msgWin->msgData, messageId, msgWin->stringBuffer);
-    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(msgWin->window), x, y, msgWin->stringBuffer, msgWin->font);
-    BmpWindow_Transfer(msgWin->window);
+static void TownMapMessageWindow_Print(TownMapMessageWindow *messageWindow, u32 messageId, u16 x, u16 y) {
+    GFL_BitmapFill(BmpWindow_GetBitmap(messageWindow->window), 0);
+    GFL_MessageDataLoadStringBuffer(messageWindow->messageData, messageId, messageWindow->stringBuffer);
+    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(messageWindow->window), x, y, messageWindow->stringBuffer,
+                                 messageWindow->font);
+    BmpWindow_Transfer(messageWindow->window);
 }
 
-static void TownMapMessageWindow_PrintStringBuf(TownMapMessageWindow *msgWin, const StrBuf *stringBuffer, u16 x,
+static void TownMapMessageWindow_PrintStringBuf(TownMapMessageWindow *messageWindow, const StrBuf *stringBuffer, u16 x,
                                                 u16 y) {
-    GFL_BitmapFill(BmpWindow_GetBitmap(msgWin->window), 0);
-    GFL_StringBufCopy(msgWin->stringBuffer, stringBuffer);
-    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(msgWin->window), x, y, msgWin->stringBuffer, msgWin->font);
-    BmpWindow_Transfer(msgWin->window);
+    GFL_BitmapFill(BmpWindow_GetBitmap(messageWindow->window), 0);
+    GFL_StringBufCopy(messageWindow->stringBuffer, stringBuffer);
+    GFL_TextRendererDrawToBitmap(BmpWindow_GetBitmap(messageWindow->window), x, y, messageWindow->stringBuffer,
+                                 messageWindow->font);
+    BmpWindow_Transfer(messageWindow->window);
 }
 
-static void TownMapMessageWindow_Clear(TownMapMessageWindow *msgWin) {
-    BmpWin *window = msgWin->window;
+static void TownMapMessageWindow_Clear(TownMapMessageWindow *messageWindow) {
+    BmpWin *window = messageWindow->window;
 
     BmpWindow_ClearScreen(window);
     GFL_BGSystemQueueScriptLoad(BmpWindow_GetBGIndex(window));
@@ -1775,7 +1778,7 @@ static void TownMapPlaceName_Init(TownMapPlaceName *placeName, u8 bg, Font *font
     MI_CpuFill8(placeName, 0, sizeof(TownMapPlaceName));
     placeName->plate = plate;
     placeName->gameData = gameData;
-    TownMapMessageWindow_Init(&placeName->msgWin, bg, font, placeNames, 0, 0, 24, 3, heapId);
+    TownMapMessageWindow_Init(&placeName->messageWindow, bg, font, placeNames, 0, 0, 24, 3, heapId);
     pos.x = TOWNMAP_CENTER_X;
     pos.y = TOWNMAP_CENTER_Y;
     CellActor_SetSurfacePosition(placeName->plate, &pos, CELL_ACTOR_SURFACE_MAIN);
@@ -1788,7 +1791,7 @@ static void TownMapPlaceName_Init(TownMapPlaceName *placeName, u8 bg, Font *font
 }
 
 static void TownMapPlaceName_Free(TownMapPlaceName *placeName) {
-    TownMapMessageWindow_Free(&placeName->msgWin);
+    TownMapMessageWindow_Free(&placeName->messageWindow);
     MI_CpuFill8(placeName, 0, sizeof(TownMapPlaceName));
 }
 
@@ -1798,7 +1801,7 @@ static void TownMapPlaceName_Main(TownMapPlaceName *placeName) {
         CellActor_SetSequence(placeName->plate, TOWNMAP_ANIM_NAME_PLATE);
         CellActor_StartAnim(placeName->plate);
         CellActor_SetVisible(placeName->plate, TRUE);
-        TownMapMessageWindow_Clear(&placeName->msgWin);
+        TownMapMessageWindow_Clear(&placeName->messageWindow);
         placeName->opening = TRUE;
     }
     if (placeName->opening && !CellActor_IsAnimActive(placeName->plate)) {
@@ -1810,10 +1813,10 @@ static void TownMapPlaceName_Main(TownMapPlaceName *placeName) {
             StrBuf *name = GFL_StringBufCreate(128, HEAPID_TOWNMAP);
 
             GFL_StringBufLoadString(name, (const u16 *)JoinAvenue_GetParam(avenueInfo, JOIN_AVE_INFO_NAME, NULL));
-            TownMapMessageWindow_PrintStringBuf(&placeName->msgWin, name, 16, 2);
+            TownMapMessageWindow_PrintStringBuf(&placeName->messageWindow, name, 16, 2);
             GFL_StringBufFree(name);
         } else {
-            TownMapMessageWindow_Print(&placeName->msgWin, ZoneData_GetPlaceNameID(zoneId), 16, 2);
+            TownMapMessageWindow_Print(&placeName->messageWindow, ZoneData_GetPlaceNameID(zoneId), 16, 2);
         }
         CellActor_StopAnim(placeName->plate);
         placeName->opening = FALSE;
@@ -1830,7 +1833,7 @@ static void TownMapPlaceName_SetVisible(TownMapPlaceName *placeName, BOOL visibl
     if (!visible) {
         placeName->requested = FALSE;
         placeName->opening = FALSE;
-        TownMapMessageWindow_Clear(&placeName->msgWin);
+        TownMapMessageWindow_Clear(&placeName->messageWindow);
     }
 }
 

@@ -10,7 +10,7 @@
 #include "nitro/fx.h"
 #include "struct_decls.h"
 
-BtlvBg *BattleViewBg_Create(TCBManager *tcbMgr, HeapID heapId);
+BtlvBg *BattleViewBg_Create(TCBManager *tcbManager, HeapID heapId);
 void BattleViewBg_Delete(BtlvBg *work);
 void BattleViewBg_SetOffsetRequest(BtlvBg *work, s32 x, s32 y);
 // Moves BG 3 to x, y in the effect's movement mode, BTLV_EFFTOOL_MOVE_*: BATTLE_VIEW_EFFTOOL_MOVE_STEP relative to the

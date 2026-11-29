@@ -142,7 +142,7 @@ enum {
     BOX2_FRAME_BOX_LIST_BUTTON = 11,
 };
 
-// Window indices in sWinData; message variants differ in size.
+// Window indices in sWindowData; message variants differ in size.
 enum {
     BOX2_WINDOW_TITLE = 0,
     BOX2_WINDOW_SPECIES = 1,
@@ -378,7 +378,7 @@ typedef struct {
 
 // An item of a menu: its message, and 1 for the item that closes the menu
 typedef struct {
-    u16 msgId;
+    u16 messageId;
     u16 type;
 } Box2MenuItem;
 
@@ -465,7 +465,7 @@ typedef struct {
     s32 right;
     s32 bottom;
     u16 animMax;
-    u16 anmCnt;
+    u16 animCount;
     u8 anm;
     u8 previousAnim;
     u8 startPosition;
@@ -485,7 +485,7 @@ struct Box2AppWork {
     BGWinFrame *bgWindowFrame;
     Font *font;
     Font *smallFont;
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     StrBuf *expandBuf;
     PrintQueue *printQueue;
@@ -510,7 +510,7 @@ struct Box2AppWork {
     CellActor *actors[BOX2_ACTOR_MAX];
     u32 characterResource[BOX2_CHAR_RESOURCE_MAX];
     u8 unkA2E0[0x204];
-    u32 palRes[BOX2_PALETTE_RESOURCE_MAX];
+    u32 paletteResource[BOX2_PALETTE_RESOURCE_MAX];
     u32 cellResource[BOX2_CELL_RESOURCE_MAX];
     u16 pokemonGraphicSwap;
     u16 paddingA546;

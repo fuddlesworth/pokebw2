@@ -15,9 +15,9 @@
 typedef struct {
     u16 zoneId;
     u16 missionZoneId;
-} FestMissionZone;
+} FunfestMissionZoneMapping;
 
-static const FestMissionZone FUNFEST_MISSION_ZONES[10] = {
+static const FunfestMissionZoneMapping FUNFEST_MISSION_ZONES[10] = {
     { ZONE_ROUTE_4, ZONE_ROUTE_4_16 },
     { ZONE_REVERSAL_MOUNTAIN_2, ZONE_REVERSAL_MOUNTAIN_8 },
     { ZONE_REVERSAL_MOUNTAIN_3, ZONE_REVERSAL_MOUNTAIN_9 },

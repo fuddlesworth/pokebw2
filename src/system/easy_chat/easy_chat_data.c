@@ -93,7 +93,7 @@ StrBuf *EasyChatData_ToString(const PMSData *data, u32 heapId) {
 StrBuf *EasyChatData_ToStringWithWords(const PMSData *data, u32 heapId, int wordCount) {
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(heapId);
     int i;
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *stringBuffer;
     StrBuf *sentence;
 
@@ -108,22 +108,22 @@ StrBuf *EasyChatData_ToStringWithWords(const PMSData *data, u32 heapId, int word
             WordSet_SetSlotMarkerFlag(wordSet, i, 1);
         }
     }
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sSentenceMessageFiles[data->type], heapId);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sSentenceMessageFiles[data->type], heapId);
     stringBuffer = GFL_StringBufCreate(0x100, heapId);
-    sentence = GFL_MessageDataLoadStringBufferNew(msgData, data->id);
+    sentence = GFL_MessageDataLoadStringBufferNew(messageData, data->id);
     GFL_WordSetFormatStringBuffer(wordSet, stringBuffer, sentence);
     GFL_StringBufFree(sentence);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     GFL_WordSetSystemFree(wordSet);
     return stringBuffer;
 }
 
 StrBuf *EasyChatData_GetSentenceString(const PMSData *data, u32 heapId) {
-    MsgData *msgData =
+    MsgData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sSentenceMessageFiles[data->type], heapId);
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, data->id);
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, data->id);
 
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     return stringBuffer;
 }
 
@@ -144,11 +144,11 @@ BOOL EasyChatData_IsComplete(const PMSData *data, HeapID heapId) {
 }
 
 static u32 GetSentenceWordCount(u16 type, u16 id, HeapID heapId) {
-    MsgData *msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sSentenceMessageFiles[type], heapId);
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(msgData, id);
+    MsgData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, sSentenceMessageFiles[type], heapId);
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, id);
     u32 count;
 
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     count = GFL_StringCommandGetWordSetCommandCount(stringBuffer);
     GFL_StringBufFree(stringBuffer);
     return count;

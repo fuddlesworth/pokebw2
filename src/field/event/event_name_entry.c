@@ -235,13 +235,14 @@ static GameEventReturnCode JoinAvenueNameEntry_Callback(GameEvent *event, u32 *s
         } else if (work->target == JOIN_AVENUE_ENTRY_NAME) {
             JoinAvenueSave *save = SaveControl_GetJoinAvenue(GameData_GetSaveControl(GSYS_GetGameData(work->gsys)));
             JoinAvenueInfo *info;
-            MsgData *msgData;
+            MsgData *messageData;
 
             getAddressOfBeginningOfOccupants(save);
             info = JoinAvenue_GetInfo(save);
-            msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PLACE_NAMES, HEAPID_GAMEEVENT);
-            GFL_MessageDataLoadRawString(msgData, 0x79, name, 0x15);
-            GFL_MessageDataFree(msgData);
+            messageData =
+                GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PLACE_NAMES, HEAPID_GAMEEVENT);
+            GFL_MessageDataLoadRawString(messageData, 0x79, name, 0x15);
+            GFL_MessageDataFree(messageData);
             JoinAvenueInfo_SetParam(info, JOIN_AVE_INFO_NAME, (u32)name);
         }
         if (work->result != NULL) {

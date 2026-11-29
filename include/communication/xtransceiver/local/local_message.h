@@ -31,7 +31,8 @@ MsgData *LocalXtransceiverMessage_GetTalkMessageData(LocalTvtMessage *message);
 // The color and position of the next LocalXtransceiverMessage_Print, which resets them
 void LocalXtransceiverMessage_SetColor(LocalTvtMessage *message, u16 color);
 void LocalXtransceiverMessage_SetPosition(LocalTvtMessage *message, s16 x, s16 y, u32 align);
-void LocalXtransceiverMessage_PrintMessage(LocalTvtMessage *message, BmpWin *window, MsgData *msgData, u32 messageId);
+void LocalXtransceiverMessage_PrintMessage(LocalTvtMessage *message, BmpWin *window, MsgData *messageData,
+                                           u32 messageId);
 void LocalXtransceiverMessage_Print(LocalTvtMessage *message, BmpWin *window, const StrBuf *stringBuffer);
 // The nickname, level and gender of a party Pokémon
 void LocalXtransceiverMessage_PrintPokemon(LocalTvtMessage *message, BmpWin *window, PartyPkm *pkm);
@@ -41,13 +42,13 @@ void LocalXtransceiverMessage_ClearFrame(LocalTvtMessage *message, BmpWin *windo
 void LocalXtransceiverMessage_SetPlayerName(LocalTvtMessage *message, GameData *gameData);
 void LocalXtransceiverMessage_SetSurveyAnswer(LocalTvtMessage *message, u32 index, u16 answer);
 void LocalXtransceiverMessage_SetPokemonNickname(LocalTvtMessage *message, PartyPkm *pkm, u32 index);
-void LocalXtransceiverMessage_SetWord(LocalTvtMessage *message, MsgData *msgData, u16 messageId, u16 index);
+void LocalXtransceiverMessage_SetWord(LocalTvtMessage *message, MsgData *messageData, u16 messageId, u16 index);
 void LocalXtransceiverMessage_SetPlaceName(LocalTvtMessage *message, GameData *gameData, u32 index);
 void LocalXtransceiverMessage_SetNumber(LocalTvtMessage *message, s32 number, u32 digits, u32 index);
 // The talk of a face: its window at the top or bottom, and the message printed a character at a time
 void LocalXtransceiverMessage_OpenTalkWindow(LocalTvtMessage *message, u32 position);
 // With keyWait == TRUE, retain the completed stream until ending is allowed and A/B or touch is pressed.
-void LocalXtransceiverMessage_StartTalk(LocalTvtMessage *message, MsgData *msgData, u32 messageId, u32 keyWait);
+void LocalXtransceiverMessage_StartTalk(LocalTvtMessage *message, MsgData *messageData, u32 messageId, u32 keyWait);
 // True when no talk stream exists, including before the first talk.
 BOOL LocalXtransceiverMessage_IsTalkFinished(LocalTvtMessage *message);
 // Requires an existing talk stream. True for any state other than RUNNING, including retained DONE.

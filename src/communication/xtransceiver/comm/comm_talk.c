@@ -192,9 +192,9 @@ static void XtransceiverCommTalk_UpdateSpeed(CommTvtWork *sys, CtvtTalk *talk);
 static void XtransceiverCommTalk_DrawWaveLine(CommTvtWork *sys, CtvtTalk *talk, u8 *pixels, u8 x0, u8 y0, u8 x1, u8 y1,
                                               u8 color);
 static void XtransceiverCommTalk_PutWavePixel(u8 *pixels, u8 x, u8 y, u8 color);
-static void XtransceiverCommTalk_PrintMessage(CommTvtWork *sys, CtvtTalk *talk, u32 msgId);
-static void XtransceiverCommTalk_PrintCountdown(CommTvtWork *sys, CtvtTalk *talk, u32 msgId, int count);
-static void XtransceiverCommTalk_PrintGameMessage(CommTvtWork *sys, CtvtTalk *talk, u32 msgId, StrBuf *name,
+static void XtransceiverCommTalk_PrintMessage(CommTvtWork *sys, CtvtTalk *talk, u32 messageId);
+static void XtransceiverCommTalk_PrintCountdown(CommTvtWork *sys, CtvtTalk *talk, u32 messageId, int count);
+static void XtransceiverCommTalk_PrintGameMessage(CommTvtWork *sys, CtvtTalk *talk, u32 messageId, StrBuf *name,
                                                   u16 frames);
 static void XtransceiverCommTalk_AskExit(CommTvtWork *sys, CtvtTalk *talk);
 static void XtransceiverCommTalk_UpdateExitMenu(CommTvtWork *sys, CtvtTalk *talk);
@@ -1226,15 +1226,15 @@ static void XtransceiverCommTalk_PutWavePixel(u8 *pixels, u8 x, u8 y, u8 color) 
     }
 }
 
-static void XtransceiverCommTalk_PrintMessage(CommTvtWork *sys, CtvtTalk *talk, u32 msgId) {
+static void XtransceiverCommTalk_PrintMessage(CommTvtWork *sys, CtvtTalk *talk, u32 messageId) {
     Font *font = CommXtransceiver_GetFont(sys);
-    MsgData *msgData = CommXtransceiver_GetMessageData(sys);
+    MsgData *messageData = CommXtransceiver_GetMessageData(sys);
     PrintQueue *queue = CommXtransceiver_GetPrintQueue(sys);
     StrBuf *str;
 
     PrintQueue_Clear(queue);
     GFL_BitmapFill(BmpWindow_GetBitmap(talk->messageWindow), 15);
-    str = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
+    str = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
     PrintQueue_PrintColor(queue, BmpWindow_GetBitmap(talk->messageWindow), 0, 0, str, font, 0x440);
     GFL_StringBufFree(str);
     BmpWindow_FlushChar(talk->messageWindow);
@@ -1243,20 +1243,20 @@ static void XtransceiverCommTalk_PrintMessage(CommTvtWork *sys, CtvtTalk *talk, 
     talk->messagePending = TRUE;
 }
 
-static void XtransceiverCommTalk_PrintCountdown(CommTvtWork *sys, CtvtTalk *talk, u32 msgId, int count) {
+static void XtransceiverCommTalk_PrintCountdown(CommTvtWork *sys, CtvtTalk *talk, u32 messageId, int count) {
     HeapID heapId = CommXtransceiver_GetHeapId(sys);
     CtvtGame *game = CommXtransceiver_GetGame(sys);
     Font *font = CommXtransceiver_GetFont(sys);
-    MsgData *msgData = CommXtransceiver_GetMessageData(sys);
+    MsgData *messageData = CommXtransceiver_GetMessageData(sys);
     PrintQueue *queue = CommXtransceiver_GetPrintQueue(sys);
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(heapId);
     StrBuf *gameName;
     u32 nameId;
 
     GFL_BitmapFill(BmpWindow_GetBitmap(talk->gameWindow), 15);
-    GFL_MessageDataLoadStringBuffer(msgData, msgId, talk->message);
+    GFL_MessageDataLoadStringBuffer(messageData, messageId, talk->message);
     nameId = XtransceiverCommGame_GetType(game) + 62;
-    gameName = GFL_MessageDataLoadStringBufferNew(msgData, nameId);
+    gameName = GFL_MessageDataLoadStringBufferNew(messageData, nameId);
     GFL_WordSetSetStringBuffer(wordSet, 0, gameName, 0, 1, 2);
     WordSetNumber(wordSet, 1, count, 2, 2, TRUE);
     GFL_WordSetFormatStringBuffer(wordSet, talk->expanded, talk->message);
@@ -1266,12 +1266,12 @@ static void XtransceiverCommTalk_PrintCountdown(CommTvtWork *sys, CtvtTalk *talk
     talk->gameWindowPending = TRUE;
 }
 
-static void XtransceiverCommTalk_PrintGameMessage(CommTvtWork *sys, CtvtTalk *talk, u32 msgId, StrBuf *name,
+static void XtransceiverCommTalk_PrintGameMessage(CommTvtWork *sys, CtvtTalk *talk, u32 messageId, StrBuf *name,
                                                   u16 frames) {
     HeapID heapId = CommXtransceiver_GetHeapId(sys);
     CtvtGame *game = CommXtransceiver_GetGame(sys);
     Font *font = CommXtransceiver_GetFont(sys);
-    MsgData *msgData = CommXtransceiver_GetMessageData(sys);
+    MsgData *messageData = CommXtransceiver_GetMessageData(sys);
     PrintQueue *queue = CommXtransceiver_GetPrintQueue(sys);
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(heapId);
     u32 index = 0;
@@ -1280,12 +1280,12 @@ static void XtransceiverCommTalk_PrintGameMessage(CommTvtWork *sys, CtvtTalk *ta
 
     PrintQueue_Clear(queue);
     GFL_BitmapFill(BmpWindow_GetBitmap(talk->gameWindowSub), 15);
-    message = GFL_MessageDataLoadStringBufferNew(msgData, msgId);
+    message = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
     if (name != NULL) {
         GFL_WordSetSetStringBuffer(wordSet, index, name, index, 1, 2);
         index++;
     }
-    gameName = GFL_MessageDataLoadStringBufferNew(msgData, XtransceiverCommGame_GetType(game) + 62);
+    gameName = GFL_MessageDataLoadStringBufferNew(messageData, XtransceiverCommGame_GetType(game) + 62);
     GFL_WordSetSetStringBuffer(wordSet, index, gameName, 0, 1, 2);
     GFL_StringBufFree(gameName);
     GFL_WordSetFormatStringBuffer(wordSet, talk->expanded, message);
@@ -1439,9 +1439,9 @@ static BOOL XtransceiverCommTalk_IsTalkButtonTouched(CommTvtWork *sys, CtvtTalk 
     if (y >= 104) {
         int dx = 128 - x;
         int dy = 104 - y;
-        int dist = dx * dx + dy * dy;
+        int distance = dx * dx + dy * dy;
 
-        if (dist > 0x100 && dist < 0x1440) {
+        if (distance > 0x100 && distance < 0x1440) {
             return TRUE;
         }
     }

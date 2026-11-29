@@ -20,9 +20,9 @@ enum {
     POKESTAR_RECORD_SLOT_TRAINER = 1,
 };
 
-static void BattleRecordTool_StorePkm(PartyPkm *pkm, BattleRecordPkm *rec);
-static void BattleRecordTool_StoreParty(PokeParty *party, BattleRecordParty *rec);
-static void BattleRecordTool_LoadParty(BattleRecordParty *rec, PokeParty *party, HeapID heapId);
+static void BattleRecordTool_StorePkm(PartyPkm *pkm, BattleRecordPkm *record);
+static void BattleRecordTool_StoreParty(PokeParty *party, BattleRecordParty *record);
+static void BattleRecordTool_LoadParty(BattleRecordParty *record, PokeParty *party, HeapID heapId);
 static void BattleRecordTool_StoreParties(const BtlSetup *setup, BattleRecordBody *body);
 static void BattleRecordTool_LoadParties(BtlSetup *setup, BattleRecordBody *body, HeapID heapId);
 static void BattleRecordTool_StoreClients(const BtlSetup *setup, BattleRecordClient *clients, u32 count);
@@ -31,18 +31,18 @@ static void BattleRecordTool_StorePokestarClients(const BtlSetup *setup, BattleR
 static void BattleRecordTool_LoadClients(BtlSetup *setup, BattleRecordClient *clients, u32 count);
 static void BattleRecordTool_LoadPokestarClients(BtlSetup *setup, const BattleRecordClient *clients, u32 count,
                                                  u16 trainerClass);
-static void BattleRecordTool_StoreTrainer(const BtlSetupTrainer *trainer, BattleRecordTrainer *rec);
-static void BattleRecordTool_LoadTrainer(BtlSetupTrainer *trainer, const BattleRecordTrainer *rec);
+static void BattleRecordTool_StoreTrainer(const BtlSetupTrainer *trainer, BattleRecordTrainer *record);
+static void BattleRecordTool_LoadTrainer(BtlSetupTrainer *trainer, const BattleRecordTrainer *record);
 static BOOL BattleRecordTool_StoreRecordData(const BtlSetup *setup, BattleRecordBody *body);
 static BOOL BattleRecordTool_LoadRecordData(BtlSetup *setup, const BattleRecordBody *body);
-static BOOL BattleRecordTool_StoreSetupParams(const BtlSetup *setup, BattleRecordSetup *rec);
-static BOOL BattleRecordTool_LoadSetupParams(BtlSetup *setup, const BattleRecordSetup *rec);
+static BOOL BattleRecordTool_StoreSetupParams(const BtlSetup *setup, BattleRecordSetup *record);
+static BOOL BattleRecordTool_LoadSetupParams(BtlSetup *setup, const BattleRecordSetup *record);
 static void BattleRecordTool_StorePokestarParty(const BtlSetup *setup, PokestarBlock *block);
 static void BattleRecordTool_LoadPokestarParty(BtlSetup *setup, PokestarBlock *block, HeapID heapId);
 static BOOL BattleRecordTool_StorePokestarRecordData(const BtlSetup *setup, PokestarBlock *block);
 static BOOL BattleRecordTool_LoadPokestarRecordData(BtlSetup *setup, const PokestarBlock *block);
-static void BattleRecordTool_StorePokestarPartyCore(PokeParty *party, BattleRecordParty *rec);
-static void BattleRecordTool_LoadPokestarPartyCore(BattleRecordParty *rec, PokeParty *party, HeapID heapId);
+static void BattleRecordTool_StorePokestarPartyCore(PokeParty *party, BattleRecordParty *record);
+static void BattleRecordTool_LoadPokestarPartyCore(BattleRecordParty *record, PokeParty *party, HeapID heapId);
 static void BattleRecordTool_StorePokestarInfo(const BtlSetup *setup, PokestarBattleInfo *info);
 static void BattleRecordTool_LoadPokestarInfo(BtlSetup *setup, const PokestarBattleInfo *info);
 static void BattleRecordTool_StorePokestarExtra(const BtlSetup *setup, PokestarBlock *block);
@@ -53,14 +53,14 @@ static inline int BattleRecordTool_Min(int a, int b) {
     return a <= b ? a : b;
 }
 
-static void BattleRecordTool_StorePkm(PartyPkm *pkm, BattleRecordPkm *rec) {
+static void BattleRecordTool_StorePkm(PartyPkm *pkm, BattleRecordPkm *record) {
     PkmBlockA *blockA;
     PkmBlockB *blockB;
     PkmBlockC *blockC;
     PkmBlockD *blockD;
     int i;
 
-    MI_CpuFill8(rec, 0, sizeof(BattleRecordPkm));
+    MI_CpuFill8(record, 0, sizeof(BattleRecordPkm));
     if (!pkm->base.partyDecrypted) {
         PML_CryptoRun(&pkm->statusCond, sizeof(PartyPkm) - sizeof(BoxPkm), pkm->base.pid);
         PML_CryptoRun(&pkm->base.contentBuffer, sizeof(PkmBuffer), pkm->base.checksum);
@@ -70,63 +70,63 @@ static void BattleRecordTool_StorePkm(PartyPkm *pkm, BattleRecordPkm *rec) {
     blockC = PML_PkmGetParamBlockCore(&pkm->base, pkm->base.pid, PKM_DATA_BLOCK_C);
     blockD = PML_PkmGetParamBlockCore(&pkm->base, pkm->base.pid, PKM_DATA_BLOCK_D);
 
-    rec->pid = pkm->base.pid;
-    rec->partyDecrypted = FALSE;
-    rec->boxDecrypted = FALSE;
-    rec->badEgg = pkm->base.badEgg;
-    rec->nature = blockB->nature;
-    rec->nPokemon = blockB->nPokemon;
+    record->pid = pkm->base.pid;
+    record->partyDecrypted = FALSE;
+    record->boxDecrypted = FALSE;
+    record->badEgg = pkm->base.badEgg;
+    record->nature = blockB->nature;
+    record->nPokemon = blockB->nPokemon;
 
-    rec->species = blockA->species;
-    rec->item = blockA->item;
-    rec->id = blockA->id;
-    rec->exp = blockA->exp;
-    rec->friendship = blockA->friendship;
-    rec->ability = blockA->ability;
-    rec->hpEV = blockA->hpEV;
-    rec->atkEV = blockA->atkEV;
-    rec->defEV = blockA->defEV;
-    rec->speEV = blockA->speEV;
-    rec->spaEV = blockA->spaEV;
-    rec->spdEV = blockA->spdEV;
-    rec->language = blockA->language;
+    record->species = blockA->species;
+    record->item = blockA->item;
+    record->id = blockA->id;
+    record->exp = blockA->exp;
+    record->friendship = blockA->friendship;
+    record->ability = blockA->ability;
+    record->hpEV = blockA->hpEV;
+    record->atkEV = blockA->atkEV;
+    record->defEV = blockA->defEV;
+    record->speEV = blockA->speEV;
+    record->spaEV = blockA->spaEV;
+    record->spdEV = blockA->spdEV;
+    record->language = blockA->language;
 
     for (i = 0; i < 4; i++) {
-        rec->moves[i] = blockB->moves[i];
-        rec->pp[i] = blockB->pp[i];
-        rec->ppUps[i] = blockB->ppUps[i];
+        record->moves[i] = blockB->moves[i];
+        record->pp[i] = blockB->pp[i];
+        record->ppUps[i] = blockB->ppUps[i];
     }
-    rec->hpIV = blockB->hpIV;
-    rec->atkIV = blockB->atkIV;
-    rec->defIV = blockB->defIV;
-    rec->speIV = blockB->speIV;
-    rec->spaIV = blockB->spaIV;
-    rec->spdIV = blockB->spdIV;
-    rec->isEgg = blockB->isEgg;
-    rec->isNicknamed = blockB->isNicknamed;
-    rec->fatefulEncounter = blockB->fatefulEncounter;
-    rec->gender = blockB->gender;
-    rec->form = blockB->form;
+    record->hpIV = blockB->hpIV;
+    record->atkIV = blockB->atkIV;
+    record->defIV = blockB->defIV;
+    record->speIV = blockB->speIV;
+    record->spaIV = blockB->spaIV;
+    record->spdIV = blockB->spdIV;
+    record->isEgg = blockB->isEgg;
+    record->isNicknamed = blockB->isNicknamed;
+    record->fatefulEncounter = blockB->fatefulEncounter;
+    record->gender = blockB->gender;
+    record->form = blockB->form;
 
     for (i = 0; i < 11; i++) {
-        rec->nickname[i] = blockC->nickname[i];
+        record->nickname[i] = blockC->nickname[i];
     }
 
     for (i = 0; i < 8; i++) {
-        rec->otName[i] = blockD->otName[i];
+        record->otName[i] = blockD->otName[i];
     }
-    rec->ball = blockD->ball;
-    rec->pokestarFame = blockD->pokestarFame;
+    record->ball = blockD->ball;
+    record->pokestarFame = blockD->pokestarFame;
 
-    rec->statusCond = pkm->statusCond;
-    rec->level = pkm->level;
-    rec->nowHP = pkm->nowHP;
-    rec->maxHP = pkm->maxHP;
-    rec->atk = pkm->atk;
-    rec->def = pkm->def;
-    rec->spe = pkm->spe;
-    rec->spa = pkm->spa;
-    rec->spd = pkm->spd;
+    record->statusCond = pkm->statusCond;
+    record->level = pkm->level;
+    record->nowHP = pkm->nowHP;
+    record->maxHP = pkm->maxHP;
+    record->atk = pkm->atk;
+    record->def = pkm->def;
+    record->spe = pkm->spe;
+    record->spa = pkm->spa;
+    record->spd = pkm->spd;
 
     if (!pkm->base.partyDecrypted) {
         PML_CryptoRun(&pkm->statusCond, sizeof(PartyPkm) - sizeof(BoxPkm), pkm->base.pid);
@@ -134,7 +134,7 @@ static void BattleRecordTool_StorePkm(PartyPkm *pkm, BattleRecordPkm *rec) {
     }
 }
 
-void BattleRecordTool_LoadPkm(BattleRecordPkm *rec, PartyPkm *pkm) {
+void BattleRecordTool_LoadPkm(BattleRecordPkm *record, PartyPkm *pkm) {
     PkmBlockA *blockA;
     PkmBlockB *blockB;
     PkmBlockC *blockC;
@@ -142,68 +142,68 @@ void BattleRecordTool_LoadPkm(BattleRecordPkm *rec, PartyPkm *pkm) {
     int i;
 
     MI_CpuFill8(pkm, 0, sizeof(PartyPkm));
-    blockA = PML_PkmGetParamBlockCore(&pkm->base, rec->pid, PKM_DATA_BLOCK_A);
-    blockB = PML_PkmGetParamBlockCore(&pkm->base, rec->pid, PKM_DATA_BLOCK_B);
-    blockC = PML_PkmGetParamBlockCore(&pkm->base, rec->pid, PKM_DATA_BLOCK_C);
-    blockD = PML_PkmGetParamBlockCore(&pkm->base, rec->pid, PKM_DATA_BLOCK_D);
+    blockA = PML_PkmGetParamBlockCore(&pkm->base, record->pid, PKM_DATA_BLOCK_A);
+    blockB = PML_PkmGetParamBlockCore(&pkm->base, record->pid, PKM_DATA_BLOCK_B);
+    blockC = PML_PkmGetParamBlockCore(&pkm->base, record->pid, PKM_DATA_BLOCK_C);
+    blockD = PML_PkmGetParamBlockCore(&pkm->base, record->pid, PKM_DATA_BLOCK_D);
 
-    pkm->base.pid = rec->pid;
+    pkm->base.pid = record->pid;
     pkm->base.partyDecrypted = FALSE;
     pkm->base.boxDecrypted = FALSE;
-    pkm->base.badEgg = rec->badEgg;
+    pkm->base.badEgg = record->badEgg;
 
-    blockA->species = rec->species;
-    blockA->item = rec->item;
-    blockA->id = rec->id;
-    blockA->exp = rec->exp;
-    blockA->friendship = rec->friendship;
-    blockA->ability = rec->ability;
-    blockA->hpEV = rec->hpEV;
-    blockA->atkEV = rec->atkEV;
-    blockA->defEV = rec->defEV;
-    blockA->speEV = rec->speEV;
-    blockA->spaEV = rec->spaEV;
-    blockA->spdEV = rec->spdEV;
-    blockA->language = rec->language;
+    blockA->species = record->species;
+    blockA->item = record->item;
+    blockA->id = record->id;
+    blockA->exp = record->exp;
+    blockA->friendship = record->friendship;
+    blockA->ability = record->ability;
+    blockA->hpEV = record->hpEV;
+    blockA->atkEV = record->atkEV;
+    blockA->defEV = record->defEV;
+    blockA->speEV = record->speEV;
+    blockA->spaEV = record->spaEV;
+    blockA->spdEV = record->spdEV;
+    blockA->language = record->language;
 
     for (i = 0; i < 4; i++) {
-        blockB->moves[i] = rec->moves[i];
-        blockB->pp[i] = rec->pp[i];
-        blockB->ppUps[i] = rec->ppUps[i];
+        blockB->moves[i] = record->moves[i];
+        blockB->pp[i] = record->pp[i];
+        blockB->ppUps[i] = record->ppUps[i];
     }
-    blockB->hpIV = rec->hpIV;
-    blockB->atkIV = rec->atkIV;
-    blockB->defIV = rec->defIV;
-    blockB->speIV = rec->speIV;
-    blockB->spaIV = rec->spaIV;
-    blockB->spdIV = rec->spdIV;
-    blockB->isEgg = rec->isEgg;
-    blockB->isNicknamed = rec->isNicknamed;
-    blockB->fatefulEncounter = rec->fatefulEncounter;
-    blockB->gender = rec->gender;
-    blockB->form = rec->form;
-    blockB->nature = rec->nature;
-    blockB->nPokemon = rec->nPokemon;
+    blockB->hpIV = record->hpIV;
+    blockB->atkIV = record->atkIV;
+    blockB->defIV = record->defIV;
+    blockB->speIV = record->speIV;
+    blockB->spaIV = record->spaIV;
+    blockB->spdIV = record->spdIV;
+    blockB->isEgg = record->isEgg;
+    blockB->isNicknamed = record->isNicknamed;
+    blockB->fatefulEncounter = record->fatefulEncounter;
+    blockB->gender = record->gender;
+    blockB->form = record->form;
+    blockB->nature = record->nature;
+    blockB->nPokemon = record->nPokemon;
 
     for (i = 0; i < 11; i++) {
-        blockC->nickname[i] = rec->nickname[i];
+        blockC->nickname[i] = record->nickname[i];
     }
 
     for (i = 0; i < 8; i++) {
-        blockD->otName[i] = rec->otName[i];
+        blockD->otName[i] = record->otName[i];
     }
-    blockD->ball = rec->ball;
-    blockD->pokestarFame = rec->pokestarFame;
+    blockD->ball = record->ball;
+    blockD->pokestarFame = record->pokestarFame;
 
-    pkm->statusCond = rec->statusCond;
-    pkm->level = rec->level;
-    pkm->nowHP = rec->nowHP;
-    pkm->maxHP = rec->maxHP;
-    pkm->atk = rec->atk;
-    pkm->def = rec->def;
-    pkm->spe = rec->spe;
-    pkm->spa = rec->spa;
-    pkm->spd = rec->spd;
+    pkm->statusCond = record->statusCond;
+    pkm->level = record->level;
+    pkm->nowHP = record->nowHP;
+    pkm->maxHP = record->maxHP;
+    pkm->atk = record->atk;
+    pkm->def = record->def;
+    pkm->spe = record->spe;
+    pkm->spa = record->spa;
+    pkm->spd = record->spd;
 
     PML_CryptoRun(&pkm->statusCond, sizeof(PartyPkm) - sizeof(BoxPkm), pkm->base.pid);
     pkm->base.checksum = PML_CryptoGenKey(&pkm->base.contentBuffer, sizeof(PkmBuffer));
@@ -262,26 +262,26 @@ void BattleRecordTool_LoadSetup(BtlSetup *setup, u32 source, HeapID heapId) {
     }
 }
 
-static void BattleRecordTool_StoreParty(PokeParty *party, BattleRecordParty *rec) {
+static void BattleRecordTool_StoreParty(PokeParty *party, BattleRecordParty *record) {
     int i;
 
-    MI_CpuFill8(rec, 0, sizeof(BattleRecordParty));
+    MI_CpuFill8(record, 0, sizeof(BattleRecordParty));
     if (PokemonParty_GetPkmCount(party) != 0) {
-        rec->capacity = PokemonParty_GetCapacity(party);
-        rec->count = PokemonParty_GetPkmCount(party);
-        for (i = 0; i < rec->count; i++) {
-            BattleRecordTool_StorePkm(PokemonParty_GetPkm(party, i), &rec->pkm[i]);
+        record->capacity = PokemonParty_GetCapacity(party);
+        record->count = PokemonParty_GetPkmCount(party);
+        for (i = 0; i < record->count; i++) {
+            BattleRecordTool_StorePkm(PokemonParty_GetPkm(party, i), &record->pkm[i]);
         }
     }
 }
 
-static void BattleRecordTool_LoadParty(BattleRecordParty *rec, PokeParty *party, HeapID heapId) {
+static void BattleRecordTool_LoadParty(BattleRecordParty *record, PokeParty *party, HeapID heapId) {
     int i;
     PartyPkm *pkm = GFL_HeapAllocate(HEAPID_TAIL(heapId), PokemonParty_GetPkmRawSize(), TRUE, "battle_rec_tool.c", 266);
 
-    PokemonParty_InitCore(party, rec->capacity);
-    for (i = 0; i < rec->count; i++) {
-        BattleRecordTool_LoadPkm(&rec->pkm[i], pkm);
+    PokemonParty_InitCore(party, record->capacity);
+    for (i = 0; i < record->count; i++) {
+        BattleRecordTool_LoadPkm(&record->pkm[i], pkm);
         PokemonParty_SetParam(pkm, 0x9f, 0);
         PokemonParty_AddPkm(party, pkm);
     }
@@ -390,33 +390,33 @@ static void BattleRecordTool_LoadPokestarClients(BtlSetup *setup, const BattleRe
     }
 }
 
-static void BattleRecordTool_StoreTrainer(const BtlSetupTrainer *trainer, BattleRecordTrainer *rec) {
+static void BattleRecordTool_StoreTrainer(const BtlSetupTrainer *trainer, BattleRecordTrainer *record) {
     u32 i;
 
-    rec->trainerId = trainer->trainerId;
-    rec->trainerClass = trainer->trainerClass;
-    rec->aiFlags = trainer->aiFlags;
-    rec->windowWords = trainer->windowWords;
-    rec->loseWords = trainer->loseWords;
+    record->trainerId = trainer->trainerId;
+    record->trainerClass = trainer->trainerClass;
+    record->aiFlags = trainer->aiFlags;
+    record->windowWords = trainer->windowWords;
+    record->loseWords = trainer->loseWords;
     for (i = 0; i < 4; i++) {
-        rec->items[i] = trainer->items[i];
+        record->items[i] = trainer->items[i];
     }
-    GFL_StringBufStoreString(trainer->name, rec->name, 16);
+    GFL_StringBufStoreString(trainer->name, record->name, 16);
 }
 
-static void BattleRecordTool_LoadTrainer(BtlSetupTrainer *trainer, const BattleRecordTrainer *rec) {
+static void BattleRecordTool_LoadTrainer(BtlSetupTrainer *trainer, const BattleRecordTrainer *record) {
     u32 i;
     const u16 *str;
 
-    trainer->trainerId = rec->trainerId;
-    trainer->trainerClass = rec->trainerClass;
-    trainer->aiFlags = rec->aiFlags;
-    trainer->windowWords = rec->windowWords;
-    trainer->loseWords = rec->loseWords;
+    trainer->trainerId = record->trainerId;
+    trainer->trainerClass = record->trainerClass;
+    trainer->aiFlags = record->aiFlags;
+    trainer->windowWords = record->windowWords;
+    trainer->loseWords = record->loseWords;
     for (i = 0; i < 4; i++) {
-        trainer->items[i] = rec->items[i];
+        trainer->items[i] = record->items[i];
     }
-    GFL_StringBufLoadString(trainer->name, rec->name);
+    GFL_StringBufLoadString(trainer->name, record->name);
     str = GFL_StringBufGetStringPtr(trainer->name);
     while (*str != GFL_StringBufGetTerminator()) {
         str++;
@@ -444,32 +444,32 @@ static BOOL BattleRecordTool_LoadRecordData(BtlSetup *setup, const BattleRecordB
     return TRUE;
 }
 
-static BOOL BattleRecordTool_StoreSetupParams(const BtlSetup *setup, BattleRecordSetup *rec) {
-    rec->env = setup->fieldSituation.env;
-    rec->rand = setup->rand;
-    rec->bgm = setup->fieldSituation.bgm;
-    rec->windowBgm = setup->fieldSituation.windowBgm;
-    rec->battleType = setup->battleType;
-    rec->battleStyle = setup->battleStyle;
-    rec->multiMode = setup->fieldSituation.multiMode;
-    rec->unk30 = setup->resultCount;
-    rec->playerClientId = setup->fieldSituation.playerClientId;
-    rec->launcherEnabled = setup->shooterSettings.launcher ? TRUE : FALSE;
-    initConfig(setup->config, (Config *)rec->config);
+static BOOL BattleRecordTool_StoreSetupParams(const BtlSetup *setup, BattleRecordSetup *record) {
+    record->env = setup->fieldSituation.env;
+    record->rand = setup->rand;
+    record->bgm = setup->fieldSituation.bgm;
+    record->windowBgm = setup->fieldSituation.windowBgm;
+    record->battleType = setup->battleType;
+    record->battleStyle = setup->battleStyle;
+    record->multiMode = setup->fieldSituation.multiMode;
+    record->unk30 = setup->resultCount;
+    record->playerClientId = setup->fieldSituation.playerClientId;
+    record->launcherEnabled = setup->shooterSettings.launcher ? TRUE : FALSE;
+    initConfig(setup->config, (Config *)record->config);
     return TRUE;
 }
 
-static BOOL BattleRecordTool_LoadSetupParams(BtlSetup *setup, const BattleRecordSetup *rec) {
-    setup->fieldSituation.env = rec->env;
-    setup->rand = rec->rand;
-    setup->fieldSituation.bgm = rec->bgm;
-    setup->fieldSituation.windowBgm = rec->windowBgm;
-    setup->battleType = rec->battleType;
-    setup->battleStyle = rec->battleStyle;
-    setup->fieldSituation.multiMode = rec->multiMode;
-    setup->resultCount = rec->unk30;
-    setup->fieldSituation.playerClientId = rec->playerClientId;
-    setup->shooterSettings.launcher = rec->launcherEnabled;
+static BOOL BattleRecordTool_LoadSetupParams(BtlSetup *setup, const BattleRecordSetup *record) {
+    setup->fieldSituation.env = record->env;
+    setup->rand = record->rand;
+    setup->fieldSituation.bgm = record->bgm;
+    setup->fieldSituation.windowBgm = record->windowBgm;
+    setup->battleType = record->battleType;
+    setup->battleStyle = record->battleStyle;
+    setup->fieldSituation.multiMode = record->multiMode;
+    setup->resultCount = record->unk30;
+    setup->fieldSituation.playerClientId = record->playerClientId;
+    setup->shooterSettings.launcher = record->launcherEnabled;
     return TRUE;
 }
 
@@ -507,26 +507,26 @@ static BOOL BattleRecordTool_LoadPokestarRecordData(BtlSetup *setup, const Pokes
     return TRUE;
 }
 
-static void BattleRecordTool_StorePokestarPartyCore(PokeParty *party, BattleRecordParty *rec) {
+static void BattleRecordTool_StorePokestarPartyCore(PokeParty *party, BattleRecordParty *record) {
     int i;
 
-    MI_CpuFill8(rec, 0, sizeof(BattleRecordParty));
+    MI_CpuFill8(record, 0, sizeof(BattleRecordParty));
     if (PokemonParty_GetPkmCount(party) != 0) {
-        rec->capacity = BattleRecordTool_Min(PARTY_SIZE, PokemonParty_GetCapacity(party));
-        rec->count = BattleRecordTool_Min(PokemonParty_GetPkmCount(party), rec->capacity);
-        for (i = 0; i < rec->count; i++) {
-            BattleRecordTool_StorePkm(PokemonParty_GetPkm(party, i), &rec->pkm[i]);
+        record->capacity = BattleRecordTool_Min(PARTY_SIZE, PokemonParty_GetCapacity(party));
+        record->count = BattleRecordTool_Min(PokemonParty_GetPkmCount(party), record->capacity);
+        for (i = 0; i < record->count; i++) {
+            BattleRecordTool_StorePkm(PokemonParty_GetPkm(party, i), &record->pkm[i]);
         }
     }
 }
 
-static void BattleRecordTool_LoadPokestarPartyCore(BattleRecordParty *rec, PokeParty *party, HeapID heapId) {
+static void BattleRecordTool_LoadPokestarPartyCore(BattleRecordParty *record, PokeParty *party, HeapID heapId) {
     int i;
     PartyPkm *pkm = GFL_HeapAllocate(HEAPID_TAIL(heapId), PokemonParty_GetPkmRawSize(), TRUE, "battle_rec_tool.c", 742);
 
     PokemonParty_InitCore(party, PARTY_SIZE);
-    for (i = 0; i < rec->count; i++) {
-        BattleRecordTool_LoadPkm(&rec->pkm[i], pkm);
+    for (i = 0; i < record->count; i++) {
+        BattleRecordTool_LoadPkm(&record->pkm[i], pkm);
         PokemonParty_SetParam(pkm, 0x9f, 0);
         PokemonParty_AddPkm(party, pkm);
     }

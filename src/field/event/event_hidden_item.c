@@ -227,15 +227,15 @@ static const HiddenItem HIDDEN_ITEMS[HIDDEN_ITEM_COUNT] = {
 
 // clang-format on
 
-u16 GetHiddenItemNoBySCRID(u16 scrId) {
-    if (scrId < HIDDEN_ITEM_SCRIPT_START || scrId > HIDDEN_ITEM_SCRIPT_END) {
+u16 GetHiddenItemNoBySCRID(u16 scriptId) {
+    if (scriptId < HIDDEN_ITEM_SCRIPT_START || scriptId > HIDDEN_ITEM_SCRIPT_END) {
         return 0;
     }
-    return scrId - HIDDEN_ITEM_SCRIPT_START;
+    return scriptId - HIDDEN_ITEM_SCRIPT_START;
 }
 
-u16 GetHiddenItemEventFlagNoBySCRID(u16 scrId) {
-    return HIDDEN_ITEMS[GetHiddenItemNoBySCRID(scrId)].index + HIDDEN_ITEM_FLAG_START;
+u16 GetHiddenItemEventFlagNoBySCRID(u16 scriptId) {
+    return HIDDEN_ITEMS[GetHiddenItemNoBySCRID(scriptId)].index + HIDDEN_ITEM_FLAG_START;
 }
 
 // Brings back a fifth of the hidden items that come back, once a day

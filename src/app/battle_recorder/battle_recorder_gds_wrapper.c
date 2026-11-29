@@ -105,7 +105,7 @@ BOOL GdsWrapper_Init(GdsWrapperWork *gdsrap, const GdsWrapperInit *init) {
                                         FALSE, "gds_rap.c", 132);
     MI_CpuFill8(gdsrap->response, 0, POKE_NET_GDS_GetResponseMaxSize(POKE_NET_GDS_REQCODE_ADMIN));
 
-    gdsrap->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_ERROR, init->heapId);
+    gdsrap->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_WIFI_ERROR, init->heapId);
     gdsrap->wordSet = GFL_WordSetSystemCreateDefault(init->heapId);
     gdsrap->stringBuf = GFL_StringBufCreate(0x100, init->heapId);
 
@@ -128,7 +128,7 @@ void GdsWrapper_Exit(GdsWrapperWork *gdsrap) {
     gdsrap->isActive = FALSE;
     GFL_StringBufFree(gdsrap->stringBuf);
     GFL_WordSetSystemFree(gdsrap->wordSet);
-    GFL_MessageDataFree(gdsrap->msgData);
+    GFL_MessageDataFree(gdsrap->messageData);
     GFL_HeapFree(gdsrap->response);
     GFL_OvlUnload(OVERLAY_ID(189));
 }

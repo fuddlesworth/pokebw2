@@ -60,7 +60,8 @@ static BOOL LocalXtransceiverSupport_Happiness(LocalTvtPerson *person, const Loc
 static BOOL LocalXtransceiverSupport_EffortValues(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
 static BOOL LocalXtransceiverSupport_Bye(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work);
 
-void LocalXtransceiverSupport_Setup(LocalTvtPersonFuncs *funcs, MsgData *msgData, GameData *gameData, HeapID heapId) {
+void LocalXtransceiverSupport_Setup(LocalTvtPersonFuncs *funcs, MsgData *messageData, GameData *gameData,
+                                    HeapID heapId) {
     MI_CpuFill8(funcs, 0, sizeof(LocalTvtPersonFuncs));
     funcs->work = LocalXtransceiverSupport_Create(gameData, heapId);
     funcs->free = LocalXtransceiverSupport_Free;
@@ -81,7 +82,7 @@ void LocalXtransceiverSupport_Setup(LocalTvtPersonFuncs *funcs, MsgData *msgData
         funcs->topicCount = 3;
     }
     funcs->menuMessage = 51;
-    funcs->msgData = msgData;
+    funcs->messageData = messageData;
 }
 
 static LocalTvtSupport *LocalXtransceiverSupport_Create(GameData *gameData, HeapID heapId) {
@@ -99,19 +100,19 @@ static void LocalXtransceiverSupport_Free(LocalTvtPerson *person, const LocalTvt
 
 static BOOL LocalXtransceiverSupport_Greet(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
     LocalTvtSupport *support = work;
-    MsgData *msgData = NULL;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->chara, 0);
+    MsgData *messageData = NULL;
+    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (support->step) {
     case LOCAL_XTRANSCEIVER_SUPPORT_TALK_START:
-        msgData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
         LocalXtransceiverFace_Talk(
-            face, msgData,
+            face, messageData,
             LocalXtransceiverCallData_GetGreetingMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_SUPPORT));
         support->step++;
         break;
     case LOCAL_XTRANSCEIVER_SUPPORT_TALK_WAIT:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             support->step++;
         }
         break;
@@ -124,18 +125,19 @@ static BOOL LocalXtransceiverSupport_Greet(LocalTvtPerson *person, const LocalTv
 
 static BOOL LocalXtransceiverSupport_Chat(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
     LocalTvtSupport *support = work;
-    MsgData *msgData = NULL;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->chara, 0);
+    MsgData *messageData = NULL;
+    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (support->step) {
     case LOCAL_XTRANSCEIVER_SUPPORT_TALK_START:
-        msgData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
         LocalXtransceiverFace_Talk(
-            face, msgData, LocalXtransceiverCallData_GetChatMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_SUPPORT));
+            face, messageData,
+            LocalXtransceiverCallData_GetChatMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_SUPPORT));
         support->step++;
         break;
     case LOCAL_XTRANSCEIVER_SUPPORT_TALK_WAIT:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             support->step++;
         }
         break;
@@ -149,7 +151,7 @@ static BOOL LocalXtransceiverSupport_Chat(LocalTvtPerson *person, const LocalTvt
 static BOOL LocalXtransceiverSupport_Happiness(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
     LocalTvtSupport *support = work;
     u16 messageId = 0;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->chara, 0);
+    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (support->step) {
     case LOCAL_XTRANSCEIVER_SUPPORT_EXPLAIN_PROMPT:
@@ -157,7 +159,7 @@ static BOOL LocalXtransceiverSupport_Happiness(LocalTvtPerson *person, const Loc
         support->step++;
         break;
     case LOCAL_XTRANSCEIVER_SUPPORT_EXPLAIN_WAIT_PROMPT:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             support->timer = 0;
             support->step++;
         }
@@ -200,7 +202,7 @@ static BOOL LocalXtransceiverSupport_Happiness(LocalTvtPerson *person, const Loc
         support->step = LOCAL_XTRANSCEIVER_SUPPORT_EXPLAIN_PROMPT;
         return TRUE;
     case LOCAL_XTRANSCEIVER_SUPPORT_EXPLAIN_EXPLAIN: {
-        MsgData *msgData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        MsgData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
         PartyPkm *pkm = LocalXtransceiverPokemonSelect_GetPkm(support->select);
         u32 happiness = PokemonParty_GetParam(pkm, PKM_PARAM_HAPPINESS, NULL);
 
@@ -221,12 +223,12 @@ static BOOL LocalXtransceiverSupport_Happiness(LocalTvtPerson *person, const Loc
         }
         LocalXtransceiverMessage_SetPlayerName(setup->message, support->gameData);
         LocalXtransceiverMessage_SetPokemonNickname(setup->message, pkm, 1);
-        LocalXtransceiverFace_Talk(face, msgData, messageId);
+        LocalXtransceiverFace_Talk(face, messageData, messageId);
         support->step++;
         break;
     }
     case LOCAL_XTRANSCEIVER_SUPPORT_EXPLAIN_WAIT_EXPLANATION:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             support->step = LOCAL_XTRANSCEIVER_SUPPORT_EXPLAIN_PROMPT;
         }
         break;
@@ -238,7 +240,7 @@ static BOOL LocalXtransceiverSupport_EffortValues(LocalTvtPerson *person, const 
                                                   void *work) {
     LocalTvtSupport *support = work;
     int count = 0;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->chara, 0);
+    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
     int i;
 
     switch (support->step) {
@@ -247,7 +249,7 @@ static BOOL LocalXtransceiverSupport_EffortValues(LocalTvtPerson *person, const 
         support->step++;
         break;
     case LOCAL_XTRANSCEIVER_SUPPORT_EXPLAIN_WAIT_PROMPT:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             support->timer = 0;
             support->step++;
         }
@@ -290,7 +292,7 @@ static BOOL LocalXtransceiverSupport_EffortValues(LocalTvtPerson *person, const 
         support->step = LOCAL_XTRANSCEIVER_SUPPORT_EXPLAIN_PROMPT;
         return TRUE;
     case LOCAL_XTRANSCEIVER_SUPPORT_EXPLAIN_EXPLAIN: {
-        MsgData *msgData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        MsgData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
         PartyPkm *pkm = LocalXtransceiverPokemonSelect_GetPkm(support->select);
 
         // Whether it can still get effort values
@@ -304,17 +306,17 @@ static BOOL LocalXtransceiverSupport_EffortValues(LocalTvtPerson *person, const 
         }
         LocalXtransceiverMessage_SetPlayerName(setup->message, support->gameData);
         LocalXtransceiverMessage_SetPokemonNickname(setup->message, pkm, 1);
-        LocalXtransceiverFace_Talk(face, msgData, count);
+        LocalXtransceiverFace_Talk(face, messageData, count);
         support->step++;
         break;
     }
     case LOCAL_XTRANSCEIVER_SUPPORT_EXPLAIN_WAIT_EXPLANATION:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             support->step = LOCAL_XTRANSCEIVER_SUPPORT_EXPLAIN_EXPLAIN_FULL_STATS;
         }
         break;
     case LOCAL_XTRANSCEIVER_SUPPORT_EXPLAIN_EXPLAIN_FULL_STATS: {
-        MsgData *msgData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        MsgData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
         PartyPkm *pkm = LocalXtransceiverPokemonSelect_GetPkm(support->select);
         int total = 0;
         u32 messageId;
@@ -326,7 +328,7 @@ static BOOL LocalXtransceiverSupport_EffortValues(LocalTvtPerson *person, const 
 
             total += value;
             if (value >= EV_STAT_MAX) {
-                LocalXtransceiverMessage_SetWord(setup->message, msgData, statMessage, count);
+                LocalXtransceiverMessage_SetWord(setup->message, messageData, statMessage, count);
                 count++;
             }
         }
@@ -346,12 +348,12 @@ static BOOL LocalXtransceiverSupport_EffortValues(LocalTvtPerson *person, const 
             support->step = LOCAL_XTRANSCEIVER_SUPPORT_EXPLAIN_PROMPT;
             break;
         }
-        LocalXtransceiverFace_Talk(face, msgData, messageId);
+        LocalXtransceiverFace_Talk(face, messageData, messageId);
         support->step++;
         break;
     }
     case LOCAL_XTRANSCEIVER_SUPPORT_EXPLAIN_WAIT_FULL_STATS:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             support->step = LOCAL_XTRANSCEIVER_SUPPORT_EXPLAIN_PROMPT;
         }
         break;
@@ -361,19 +363,20 @@ static BOOL LocalXtransceiverSupport_EffortValues(LocalTvtPerson *person, const 
 
 static BOOL LocalXtransceiverSupport_Bye(LocalTvtPerson *person, const LocalTvtPersonSetup *setup, void *work) {
     LocalTvtSupport *support = work;
-    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->chara, 0);
+    LocalTvtFace *face = LocalXtransceiverCharacter_GetFace(setup->character, 0);
 
     switch (support->step) {
     case LOCAL_XTRANSCEIVER_SUPPORT_TALK_START: {
-        MsgData *msgData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
+        MsgData *messageData = LocalXtransceiverMessage_GetTalkMessageData(setup->message);
 
         LocalXtransceiverFace_Talk(
-            face, msgData, LocalXtransceiverCallData_GetByeMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_SUPPORT));
+            face, messageData,
+            LocalXtransceiverCallData_GetByeMessage(setup->callData, LOCAL_XTRANSCEIVER_CALL_SUPPORT));
         support->step++;
         break;
     }
     case LOCAL_XTRANSCEIVER_SUPPORT_TALK_WAIT:
-        if (LocalXtransceiverFace_UpdateTalk(face, setup->chara)) {
+        if (LocalXtransceiverFace_UpdateTalk(face, setup->character)) {
             support->step++;
         }
         break;

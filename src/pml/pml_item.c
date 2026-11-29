@@ -863,25 +863,25 @@ void *PML_ItemReadDataFile(u16 item, u32 type, HeapID heapId) {
 }
 
 void setItemNameToStringBuffer(StrBuf *stringBuffer, u16 item, HeapID heapId) {
-    MsgData *msgData;
+    MsgData *messageData;
 
     if (item > ITEM_LAST) {
         item = ITEM_NONE;
     }
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_ITEM_NAMES, heapId);
-    GFL_MessageDataLoadStringBuffer(msgData, item, stringBuffer);
-    GFL_MessageDataFree(msgData);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_ITEM_NAMES, heapId);
+    GFL_MessageDataLoadStringBuffer(messageData, item, stringBuffer);
+    GFL_MessageDataFree(messageData);
 }
 
 void setItemDescriptionTextToStringBuffer(StrBuf *stringBuffer, u16 item, HeapID heapId) {
-    MsgData *msgData;
+    MsgData *messageData;
 
     if (item > ITEM_LAST) {
         item = ITEM_NONE;
     }
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_ITEM_DESCRIPTIONS, heapId);
-    GFL_MessageDataLoadStringBuffer(msgData, item, stringBuffer);
-    GFL_MessageDataFree(msgData);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_ITEM_DESCRIPTIONS, heapId);
+    GFL_MessageDataLoadStringBuffer(messageData, item, stringBuffer);
+    GFL_MessageDataFree(messageData);
 }
 
 s32 GetItemParam(u16 item, u32 param, HeapID heapId) {

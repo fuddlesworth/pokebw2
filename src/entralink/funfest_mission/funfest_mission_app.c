@@ -209,9 +209,9 @@ static BOOL FunfestMissionApp_Init(GameProc *proc, u32 *state, void *param, void
     work->graphic = FunfestMissionAppGraphic_Create(0, work->heapId);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, work->heapId);
     work->wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-    work->msgData[0] =
+    work->messageData[0] =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_FUNFEST_MISSION_APP, work->heapId);
-    work->msgData[1] = NULL;
+    work->messageData[1] = NULL;
     work->printQueue = PrintQueue_CreateDefault(work->heapId);
     work->tcbManager = GFL_TCBExManagerCreate(work->heapId, work->heapId, 32, 32);
     work->stream = NULL;
@@ -243,9 +243,9 @@ static BOOL FunfestMissionApp_Exit(GameProc *proc, u32 *state, void *param, void
     FunfestMissionApp_FreeWork(work);
     GFL_HeapFree(work->positions);
     for (i = 0; i < 2; i++) {
-        if (work->msgData[i] != NULL) {
-            GFL_MessageDataFree(work->msgData[i]);
-            work->msgData[i] = NULL;
+        if (work->messageData[i] != NULL) {
+            GFL_MessageDataFree(work->messageData[i]);
+            work->messageData[i] = NULL;
         }
     }
     GFL_WordSetSystemFree(work->wordSet);
@@ -461,15 +461,15 @@ static void FunfestMissionApp_DrawRanking(FunfestMissionApp *work) {
     }
     FunfestMissionApp_ClearRanking(work);
     if (!(work->flags & FLAG_ALONE)) {
-        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_Score);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData[0], FunfestMissionApp_Text_Score);
         FunfestMissionAppDraw_Print(work, 8, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
         GFL_StringBufFree(stringBuffer);
         FunfestMissionApp_PrintText(work, TEXT_SCORE, 13, 64, 0, PRINT_ALIGN_RIGHT);
-        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_Rank);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData[0], FunfestMissionApp_Text_Rank);
         FunfestMissionAppDraw_Print(work, 9, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
         GFL_StringBufFree(stringBuffer);
         FunfestMissionApp_PrintText(work, TEXT_RANK, 14, 152, 0, PRINT_ALIGN_RIGHT);
-        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_TopScore);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData[0], FunfestMissionApp_Text_TopScore);
         FunfestMissionAppDraw_Print(work, 10, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
         GFL_StringBufFree(stringBuffer);
         FunfestMissionApp_PrintText(work, TEXT_BEST_NAME, 11, 0, 0, PRINT_ALIGN_LEFT);
@@ -717,18 +717,18 @@ static void FunfestMissionApp_DrawResult(FunfestMissionApp *work) {
     if (work->flags & FLAG_STEP_TITLE) {
         FunfestMissionApp_PrintText(work, TEXT_MISSION, 0, 0, 4, PRINT_ALIGN_LEFT);
         FunfestMissionAppDraw_SetLevelIcon(work, 1);
-        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_NumberPlayers);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData[0], FunfestMissionApp_Text_NumberPlayers);
         FunfestMissionAppDraw_Print(work, 1, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
         GFL_StringBufFree(stringBuffer);
         FunfestMissionAppDraw_SetActorVisible(work, FUNFEST_MISSION_APP_ACTOR_UPPER, 0, TRUE);
-        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_Objective);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData[0], FunfestMissionApp_Text_Objective);
         FunfestMissionAppDraw_Print(work, 2, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
         GFL_StringBufFree(stringBuffer);
-        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_TotalScore);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData[0], FunfestMissionApp_Text_TotalScore);
         FunfestMissionAppDraw_Print(work, 3, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
         GFL_StringBufFree(stringBuffer);
         if (work->flags & FLAG_TIMED) {
-            stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_TimeLeft_2);
+            stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData[0], FunfestMissionApp_Text_TimeLeft_2);
             FunfestMissionAppDraw_Print(work, 4, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
             GFL_StringBufFree(stringBuffer);
         }
@@ -744,7 +744,7 @@ static void FunfestMissionApp_DrawResult(FunfestMissionApp *work) {
     if (work->flags & FLAG_STEP_TOTAL) {
         FunfestMissionApp_DrawTotal(work, TRUE);
         stringBuffer = GFL_MessageDataLoadStringBufferNew(
-            work->msgData[0],
+            work->messageData[0],
             sFunfestMissionAppUnitTexts[work->missions[work->param->missionConfig->info.index].params.targetKind].unit);
         FunfestMissionAppDraw_Print(work, 7, 48, 0, stringBuffer, PRINT_ALIGN_RIGHT, FUNFEST_MISSION_APP_COLOR_TEXT);
         GFL_StringBufFree(stringBuffer);
@@ -772,38 +772,38 @@ static void FunfestMissionApp_DrawResultRanking(FunfestMissionApp *work) {
     if (!(work->flags & FLAG_STEP_RANKING)) {
         return;
     }
-    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_Score);
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData[0], FunfestMissionApp_Text_Score);
     FunfestMissionAppDraw_Print(work, 8, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
     GFL_StringBufFree(stringBuffer);
     FunfestMissionApp_PrintText(work, TEXT_SCORE, 15, 64, 0, PRINT_ALIGN_RIGHT);
     if (work->flags & FLAG_NEW_BEST) {
         FunfestMissionAppDraw_SetActorVisible(work, FUNFEST_MISSION_APP_ACTOR_RECORD, 0, TRUE);
     }
-    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_Rank);
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData[0], FunfestMissionApp_Text_Rank);
     FunfestMissionAppDraw_Print(work, 9, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
     GFL_StringBufFree(stringBuffer);
     FunfestMissionApp_PrintText(work, TEXT_RANK, 16, 152, 0, PRINT_ALIGN_RIGHT);
     if (!(work->flags & FLAG_ALONE)) {
-        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_TopScore);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData[0], FunfestMissionApp_Text_TopScore);
         FunfestMissionAppDraw_Print(work, 10, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
         GFL_StringBufFree(stringBuffer);
         FunfestMissionApp_PrintText(work, TEXT_BEST_NAME, 11, 0, 0, PRINT_ALIGN_LEFT);
         FunfestMissionApp_PrintText(work, TEXT_BEST_SCORE, 17, 64, 0, PRINT_ALIGN_RIGHT);
     }
     if (work->flags & FLAG_CLEARED) {
-        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_Reward);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData[0], FunfestMissionApp_Text_Reward);
         FunfestMissionAppDraw_Print(work, 12, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
         GFL_StringBufFree(stringBuffer);
         FunfestMissionApp_PrintText(work, TEXT_ITEM, 18, 128, 0, PRINT_ALIGN_RIGHT);
     }
     if (work->flags & FLAG_BONUS) {
-        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_BonusScore);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData[0], FunfestMissionApp_Text_BonusScore);
         FunfestMissionAppDraw_Print(work, 13, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
         GFL_StringBufFree(stringBuffer);
         FunfestMissionApp_PrintText(work, TEXT_BONUS, 19, 48, 0, PRINT_ALIGN_RIGHT);
     }
     if (work->flags & FLAG_ITEM2) {
-        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_DoubleScore);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData[0], FunfestMissionApp_Text_DoubleScore);
         FunfestMissionAppDraw_Print(work, 14, 0, 0, stringBuffer, PRINT_ALIGN_LEFT, FUNFEST_MISSION_APP_COLOR_TEXT);
         GFL_StringBufFree(stringBuffer);
         FunfestMissionApp_PrintText(work, TEXT_ITEM2, 20, 128, 0, PRINT_ALIGN_RIGHT);
@@ -830,13 +830,13 @@ static void FunfestMissionApp_PrintText(FunfestMissionApp *work, int text, int w
 
         WordSetNumber(work->wordSet, 0, work->missions[index].params.levels[level].count, 4, 0, TRUE);
         stringBuffer = GFL_StringBufCreate(64, work->heapId);
-        format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sFunfestMissionAppUnitTexts[unit].unit);
+        format = GFL_MessageDataLoadStringBufferNew(work->messageData[0], sFunfestMissionAppUnitTexts[unit].unit);
         GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, format);
         GFL_StringBufFree(format);
     } else if (text == TEXT_PLAYERS) {
         WordSetNumber(work->wordSet, 0, work->ranking.count, 3, 0, TRUE);
         stringBuffer = GFL_StringBufCreate(128, work->heapId);
-        format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_Empty_66);
+        format = GFL_MessageDataLoadStringBufferNew(work->messageData[0], FunfestMissionApp_Text_Empty_66);
         GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, format);
         GFL_StringBufFree(format);
     } else if (text == TEXT_RANK) {
@@ -845,7 +845,7 @@ static void FunfestMissionApp_PrintText(FunfestMissionApp *work, int text, int w
         WordSetNumber(work->wordSet, 0, work->ranking.count, 3, 0, TRUE);
         WordSetNumber(work->wordSet, 1, rank, 3, 0, TRUE);
         stringBuffer = GFL_StringBufCreate(128, work->heapId);
-        format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_Of);
+        format = GFL_MessageDataLoadStringBufferNew(work->messageData[0], FunfestMissionApp_Text_Of);
         GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, format);
         GFL_StringBufFree(format);
     } else if (text == TEXT_SCORE) {
@@ -853,7 +853,7 @@ static void FunfestMissionApp_PrintText(FunfestMissionApp *work, int text, int w
 
         WordSetNumber(work->wordSet, 0, work->ranking.score, 4, 0, TRUE);
         stringBuffer = GFL_StringBufCreate(128, work->heapId);
-        format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sFunfestMissionAppUnitTexts[unit].unit);
+        format = GFL_MessageDataLoadStringBufferNew(work->messageData[0], sFunfestMissionAppUnitTexts[unit].unit);
         GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, format);
         GFL_StringBufFree(format);
     } else if (text == TEXT_BEST_SCORE) {
@@ -866,7 +866,7 @@ static void FunfestMissionApp_PrintText(FunfestMissionApp *work, int text, int w
         unit = work->missions[index].params.targetKind;
         WordSetNumber(work->wordSet, 0, work->best->score, 4, 0, TRUE);
         stringBuffer = GFL_StringBufCreate(128, work->heapId);
-        format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sFunfestMissionAppUnitTexts[unit].unit);
+        format = GFL_MessageDataLoadStringBufferNew(work->messageData[0], sFunfestMissionAppUnitTexts[unit].unit);
         GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, format);
         GFL_StringBufFree(format);
     } else if (text == TEXT_BEST_NAME) {
@@ -878,7 +878,7 @@ static void FunfestMissionApp_PrintText(FunfestMissionApp *work, int text, int w
         return;
     } else if (text == TEXT_UNIT) {
         stringBuffer = GFL_MessageDataLoadStringBufferNew(
-            work->msgData[0], sFunfestMissionAppUnitTexts[work->missions[index].params.targetKind].unit);
+            work->messageData[0], sFunfestMissionAppUnitTexts[work->missions[index].params.targetKind].unit);
     } else if (text == TEXT_ITEM) {
         u32 count = work->result.itemCount;
         BOOL plural = TRUE;
@@ -889,13 +889,13 @@ static void FunfestMissionApp_PrintText(FunfestMissionApp *work, int text, int w
         loadItemText(work->wordSet, 0, work->result.item, plural, FALSE);
         WordSetNumber(work->wordSet, 1, count, 2, 0, TRUE);
         stringBuffer = GFL_StringBufCreate(128, work->heapId);
-        format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_Empty_70);
+        format = GFL_MessageDataLoadStringBufferNew(work->messageData[0], FunfestMissionApp_Text_Empty_70);
         GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, format);
         GFL_StringBufFree(format);
     } else if (text == TEXT_BONUS) {
         WordSetNumber(work->wordSet, 0, work->result.bonusCount, 2, 0, TRUE);
         stringBuffer = GFL_StringBufCreate(128, work->heapId);
-        format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_Empty_71);
+        format = GFL_MessageDataLoadStringBufferNew(work->messageData[0], FunfestMissionApp_Text_Empty_71);
         GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, format);
         GFL_StringBufFree(format);
     } else if (text == TEXT_ITEM2) {
@@ -908,7 +908,7 @@ static void FunfestMissionApp_PrintText(FunfestMissionApp *work, int text, int w
         loadItemText(work->wordSet, 0, work->result.item2, plural, FALSE);
         WordSetNumber(work->wordSet, 1, count, 2, 0, TRUE);
         stringBuffer = GFL_StringBufCreate(128, work->heapId);
-        format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], FunfestMissionApp_Text_Empty_70);
+        format = GFL_MessageDataLoadStringBufferNew(work->messageData[0], FunfestMissionApp_Text_Empty_70);
         GFL_WordSetFormatStringBuffer(work->wordSet, stringBuffer, format);
         GFL_StringBufFree(format);
     }
@@ -919,7 +919,7 @@ static void FunfestMissionApp_PrintText(FunfestMissionApp *work, int text, int w
 // Shows the total with digit actors, left of where its unit's text starts
 static void FunfestMissionApp_DrawTotal(FunfestMissionApp *work, BOOL result) {
     StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(
-        work->msgData[0],
+        work->messageData[0],
         sFunfestMissionAppUnitTexts[work->missions[work->param->missionConfig->info.index].params.targetKind].unit);
     int offset = 24 - (u16)GFL_FontGetBlockWidth(stringBuffer, work->font, 0);
     int x;
@@ -972,7 +972,7 @@ static void FunfestMissionApp_PrintLog(FunfestMissionApp *work, int window) {
         work->shownScore = work->logEntries[next].score;
         work->shownTrainerId = work->logEntries[next].trainerId;
     }
-    format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sFunfestMissionAppUnitTexts[unit].log);
+    format = GFL_MessageDataLoadStringBufferNew(work->messageData[0], sFunfestMissionAppUnitTexts[unit].log);
     GFL_WordSetSetStringBuffer(work->wordSet, 0, work->shownName, 0, 1, 2);
     WordSetNumber(work->wordSet, 1, work->shownScore, 4, 0, TRUE);
     stringBuffer = GFL_StringBufCreate(64, work->heapId);
@@ -1088,7 +1088,7 @@ static void FunfestMissionApp_PrintLabels(FunfestMissionApp *work, u32 unused) {
         if (sFunfestMissionAppLabels[i].message == -1) {
             break;
         }
-        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sFunfestMissionAppLabels[i].message);
+        stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData[0], sFunfestMissionAppLabels[i].message);
         FunfestMissionAppDraw_Print(work, sFunfestMissionAppLabels[i].window, 0, 0, stringBuffer, PRINT_ALIGN_LEFT,
                                     FUNFEST_MISSION_APP_COLOR_TEXT);
         GFL_StringBufFree(stringBuffer);

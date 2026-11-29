@@ -25,7 +25,7 @@ struct CalcHitResult {
     BOOL hit;
     // From the nearest point of the segment to the sphere's center, normalized
     VecFx32 dir;
-    fx32 dist;
+    fx32 distance;
 };
 
 // A 2D affine matrix that rotates by a 16-bit angle and scales by the inverse of a scale on each axis, as a BG's

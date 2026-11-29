@@ -11,19 +11,19 @@
 struct BGFont {
     BGFontSetup setup;
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     BmpWin *window;
     BOOL visible;
 };
 
 static int BGFont_GetCenteredX(BGFont *bgFont, const StrBuf *str);
 
-BGFont *BGFont_Create(const BGFontSetup *setup, Font *font, MsgData *msgData, HeapID heapId) {
+BGFont *BGFont_Create(const BGFontSetup *setup, Font *font, MsgData *messageData, HeapID heapId) {
     BGFont *bgFont = GFL_HeapAllocate(heapId, sizeof(BGFont), FALSE, "bg_font.c", 55);
 
     bgFont->setup = *setup;
     bgFont->font = font;
-    bgFont->msgData = msgData;
+    bgFont->messageData = messageData;
     bgFont->window = BmpWindow_CreateDynamic(setup->window.bg, setup->window.x, setup->window.y, setup->window.width,
                                              setup->window.height, setup->window.palette, FALSE);
     bgFont->visible = TRUE;
@@ -36,7 +36,7 @@ void BGFont_Delete(BGFont *bgFont) {
 }
 
 void BGFont_PrintMessage(BGFont *bgFont, u32 stringId) {
-    StrBuf *str = GFL_MessageDataLoadStringBufferNew(bgFont->msgData, stringId);
+    StrBuf *str = GFL_MessageDataLoadStringBufferNew(bgFont->messageData, stringId);
 
     BGFont_PrintString(bgFont, str);
     GFL_HeapFree(str);

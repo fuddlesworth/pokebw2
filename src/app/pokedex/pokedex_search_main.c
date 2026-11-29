@@ -431,7 +431,7 @@ void PokedexSearchMain_ExitWindow(void) {
 }
 
 void PokedexSearchMain_InitMessage(PokedexSearchWork *work) {
-    work->msgData =
+    work->messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEDEX_SEARCH_MAIN, HEAPID_POKEDEX_SEARCH);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_POKEDEX_SEARCH);
     work->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_POKEDEX_SEARCH);
@@ -444,7 +444,7 @@ void PokedexSearchMain_ExitMessage(PokedexSearchWork *work) {
     PrintQueue_Free(work->printQueue);
     GFL_WordSetSystemFree(work->wordSet);
     GFL_FontFree(work->font);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
 }
 
 void PokedexSearchMain_InitBlinkAnim(PokedexSearchWork *work) {

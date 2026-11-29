@@ -73,12 +73,12 @@ enum {
 #define BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_PRINT_COLOR 0x3da0
 
 typedef struct {
-    BrMsgWin *menuWin[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_MAX];
-    BrBtn *btn[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_MAX];
+    BrMsgWin *menuWindow[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_MAX];
+    BrBtn *button[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_MAX];
     ListMenuOption *p_list_data;
     BrList *p_list;
     BrPokeSearch *p_search;
-    BrMsgWin *msgWin[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MSGWIN_MAX];
+    BrMsgWin *messageWindow[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MSGWIN_MAX];
     BrMsgWin *text;
     BrBallEffect *ballEffect[2];
     BmpOamSys *bmpoam;
@@ -357,13 +357,13 @@ static BOOL BattleRecorderBattleVideoSearch_ProcMain(GameProc *proc, u32 *state,
     }
 
     for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_MAX; i++) {
-        if (p_work->menuWin[i] != NULL) {
-            BattleRecorderMessageWindow_Main(p_work->menuWin[i]);
+        if (p_work->menuWindow[i] != NULL) {
+            BattleRecorderMessageWindow_Main(p_work->menuWindow[i]);
         }
     }
     for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MSGWIN_MAX; i++) {
-        if (p_work->msgWin[i] != NULL) {
-            BattleRecorderMessageWindow_Main(p_work->msgWin[i]);
+        if (p_work->messageWindow[i] != NULL) {
+            BattleRecorderMessageWindow_Main(p_work->messageWindow[i]);
         }
     }
     if (p_work->text != NULL) {
@@ -396,17 +396,17 @@ static BOOL BattleRecorderBattleVideoSearch_MenuInit(BattleRecorderBattleVideoSe
         setup.y = sBattleRecorderBattleVideoSearchMenuBtns[i].y;
         setup.sequence = sBattleRecorderBattleVideoSearchMenuBtns[i].animSequence;
         setup.priority = 1;
-        p_work->btn[i] = BattleRecorderButton_InitEx(&setup, sBattleRecorderBattleVideoSearchMenuBtns[i].messageID, 96,
-                                                     CELL_ACTOR_SURFACE_SUB, p_param->unit, p_work->bmpoam, font, msg,
-                                                     &obj, p_work->heapId);
+        p_work->button[i] = BattleRecorderButton_InitEx(&setup, sBattleRecorderBattleVideoSearchMenuBtns[i].messageID,
+                                                        96, CELL_ACTOR_SURFACE_SUB, p_param->unit, p_work->bmpoam, font,
+                                                        msg, &obj, p_work->heapId);
     }
 
     for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_MAX; i++) {
         const BattleRecorderBattleVideoSearchMessageWindowData *data = &sBattleRecorderBattleVideoSearchMenuWins[i];
 
-        p_work->menuWin[i] =
+        p_work->menuWindow[i] =
             BattleRecorderMessageWindow_Init(4, data->x, data->y, data->w, data->h, 14, p_work->que, p_work->heapId);
-        BattleRecorderMessageWindow_Print(p_work->menuWin[i], msg, data->messageID, font,
+        BattleRecorderMessageWindow_Print(p_work->menuWindow[i], msg, data->messageID, font,
                                           BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_PRINT_COLOR);
     }
 
@@ -419,15 +419,15 @@ static BOOL BattleRecorderBattleVideoSearch_MenuExit(BattleRecorderBattleVideoSe
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_MAX; i++) {
-        if (p_work->menuWin[i] != NULL) {
-            BattleRecorderMessageWindow_Exit(p_work->menuWin[i]);
-            p_work->menuWin[i] = NULL;
+        if (p_work->menuWindow[i] != NULL) {
+            BattleRecorderMessageWindow_Exit(p_work->menuWindow[i]);
+            p_work->menuWindow[i] = NULL;
         }
     }
     for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_MAX; i++) {
-        if (p_work->btn[i] != NULL) {
-            BattleRecorderButton_Exit(p_work->btn[i]);
-            p_work->btn[i] = NULL;
+        if (p_work->button[i] != NULL) {
+            BattleRecorderButton_Exit(p_work->button[i]);
+            p_work->button[i] = NULL;
         }
     }
     GFL_BGSystemLoadScript(4);
@@ -520,7 +520,7 @@ static BOOL BattleRecorderBattleVideoSearch_MenuMain(BattleRecorderBattleVideoSe
         u32 y;
 
         if (GFL_HIDGetTouchPressedPoint(&x, &y)) {
-            if (BattleRecorderButton_GetTrg(p_work->btn[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_RETURN], x, y)) {
+            if (BattleRecorderButton_GetTrg(p_work->button[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_RETURN], x, y)) {
                 BattleRecorderPoint pos;
 
                 pos.x = x;
@@ -531,7 +531,7 @@ static BOOL BattleRecorderBattleVideoSearch_MenuMain(BattleRecorderBattleVideoSe
                 BattleRecorderProcSystem_Pop(p_param->procSystem);
                 return TRUE;
             }
-            if (BattleRecorderButton_GetHit(p_work->btn[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_SEARCH], x, y)) {
+            if (BattleRecorderButton_GetHit(p_work->button[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_SEARCH], x, y)) {
                 if (p_param->search.monsno != BATTLE_RECORDER_NET_VIDEO_SEARCH_MONSNO_NONE ||
                     p_param->search.area != BATTLE_RECORDER_NET_VIDEO_SEARCH_AREA_NONE ||
                     p_param->search.mode != BATTLE_RECORDER_NET_VIDEO_SEARCH_MODE_NONE) {
@@ -589,18 +589,18 @@ static BOOL BattleRecorderBattleVideoSearch_ModeInit(BattleRecorderBattleVideoSe
         setup.y = sBattleRecorderBattleVideoSearchModeBtns[i].y;
         setup.sequence = sBattleRecorderBattleVideoSearchModeBtns[i].animSequence;
         setup.priority = 1;
-        p_work->btn[i] = BattleRecorderButton_InitEx(&setup, sBattleRecorderBattleVideoSearchModeBtns[i].messageID, 96,
-                                                     CELL_ACTOR_SURFACE_SUB, p_param->unit, p_work->bmpoam, font, msg,
-                                                     &obj, p_work->heapId);
+        p_work->button[i] = BattleRecorderButton_InitEx(&setup, sBattleRecorderBattleVideoSearchModeBtns[i].messageID,
+                                                        96, CELL_ACTOR_SURFACE_SUB, p_param->unit, p_work->bmpoam, font,
+                                                        msg, &obj, p_work->heapId);
     }
     return TRUE;
 }
 
 static BOOL BattleRecorderBattleVideoSearch_ModeExit(BattleRecorderBattleVideoSearchWork *p_work,
                                                      BattleRecorderBattleVideoSearchProcParam *p_param) {
-    if (p_work->btn[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_RETURN] != NULL) {
-        BattleRecorderButton_Exit(p_work->btn[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_RETURN]);
-        p_work->btn[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_RETURN] = NULL;
+    if (p_work->button[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_RETURN] != NULL) {
+        BattleRecorderButton_Exit(p_work->button[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_RETURN]);
+        p_work->button[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_RETURN] = NULL;
     }
     BattleRecorderList_Exit(p_work->p_list);
     p_work->p_list = NULL;
@@ -621,7 +621,7 @@ static BOOL BattleRecorderBattleVideoSearch_ModeMain(BattleRecorderBattleVideoSe
     BattleRecorderList_Main(p_work->p_list);
     select = BattleRecorderList_GetSelect(p_work->p_list);
     isReturn = GFL_HIDGetTouchPressedPoint(&x, &y);
-    isReturn &= BattleRecorderButton_GetTrg(p_work->btn[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_RETURN], x, y);
+    isReturn &= BattleRecorderButton_GetTrg(p_work->button[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_RETURN], x, y);
 
     if (select != BATTLE_RECORDER_LIST_SELECT_NONE) {
         u32 x;
@@ -745,18 +745,18 @@ static BOOL BattleRecorderBattleVideoSearch_AreaInit(BattleRecorderBattleVideoSe
         setup.y = sBattleRecorderBattleVideoSearchAreaBtns[i].y;
         setup.sequence = sBattleRecorderBattleVideoSearchAreaBtns[i].animSequence;
         setup.priority = 1;
-        p_work->btn[i] = BattleRecorderButton_InitEx(&setup, sBattleRecorderBattleVideoSearchAreaBtns[i].messageID, 96,
-                                                     CELL_ACTOR_SURFACE_SUB, p_param->unit, p_work->bmpoam, font, msg,
-                                                     &obj, p_work->heapId);
+        p_work->button[i] = BattleRecorderButton_InitEx(&setup, sBattleRecorderBattleVideoSearchAreaBtns[i].messageID,
+                                                        96, CELL_ACTOR_SURFACE_SUB, p_param->unit, p_work->bmpoam, font,
+                                                        msg, &obj, p_work->heapId);
     }
     return TRUE;
 }
 
 static BOOL BattleRecorderBattleVideoSearch_AreaExit(BattleRecorderBattleVideoSearchWork *p_work,
                                                      BattleRecorderBattleVideoSearchProcParam *p_param) {
-    if (p_work->btn[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_RETURN] != NULL) {
-        BattleRecorderButton_Exit(p_work->btn[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_RETURN]);
-        p_work->btn[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_RETURN] = NULL;
+    if (p_work->button[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_RETURN] != NULL) {
+        BattleRecorderButton_Exit(p_work->button[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_RETURN]);
+        p_work->button[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_RETURN] = NULL;
     }
     BattleRecorderList_Exit(p_work->p_list);
     p_work->p_list = NULL;
@@ -777,7 +777,7 @@ static BOOL BattleRecorderBattleVideoSearch_AreaMain(BattleRecorderBattleVideoSe
     BattleRecorderList_Main(p_work->p_list);
     select = BattleRecorderList_GetSelect(p_work->p_list);
     isReturn = GFL_HIDGetTouchPressedPoint(&x, &y);
-    isReturn &= BattleRecorderButton_GetTrg(p_work->btn[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_RETURN], x, y);
+    isReturn &= BattleRecorderButton_GetTrg(p_work->button[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_RETURN], x, y);
 
     if (select != BATTLE_RECORDER_LIST_SELECT_NONE) {
         u32 x;
@@ -829,10 +829,11 @@ static void BattleRecorderBattleVideoSearch_CreateMainDisplay(BattleRecorderBatt
     for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MSGWIN_MAX; i++) {
         const BattleRecorderBattleVideoSearchMessageWindowData *data = &sBattleRecorderBattleVideoSearchMessageWins[i];
 
-        p_work->msgWin[i] =
+        p_work->messageWindow[i] =
             BattleRecorderMessageWindow_Init(1, data->x, data->y, data->w, data->h, 14, p_work->que, p_work->heapId);
-        BattleRecorderMessageWindow_SetPosition(p_work->msgWin[i], 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
-        BattleRecorderMessageWindow_Print(p_work->msgWin[i], msg, data->messageID, font,
+        BattleRecorderMessageWindow_SetPosition(p_work->messageWindow[i], 0, 1,
+                                                BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+        BattleRecorderMessageWindow_Print(p_work->messageWindow[i], msg, data->messageID, font,
                                           BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_PRINT_COLOR);
     }
 }
@@ -842,9 +843,9 @@ static void BattleRecorderBattleVideoSearch_DeleteMainDisplay(BattleRecorderBatt
     int i;
 
     for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MSGWIN_MAX; i++) {
-        if (p_work->msgWin[i] != NULL) {
-            BattleRecorderMessageWindow_Exit(p_work->msgWin[i]);
-            p_work->msgWin[i] = NULL;
+        if (p_work->messageWindow[i] != NULL) {
+            BattleRecorderMessageWindow_Exit(p_work->messageWindow[i]);
+            p_work->messageWindow[i] = NULL;
         }
     }
     BattleRecorderResource_UnloadBG(p_param->res, BATTLE_RECORDER_RESOURCE_BG_BATTLE_VIDEO_SEARCH_MAIN);
@@ -864,29 +865,33 @@ static void BattleRecorderBattleVideoSearch_PrintMainDisplay(BattleRecorderBattl
     switch (menu) {
     case BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_MODE:
         if (p_param->search.mode != BATTLE_RECORDER_NET_VIDEO_SEARCH_MODE_NONE) {
-            BattleRecorderMessageWindow_Print(p_work->msgWin[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_WINDOW_MODE_CHOICE],
-                                              msg, 0xcd + p_param->search.mode, font,
-                                              BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_PRINT_COLOR);
+            BattleRecorderMessageWindow_Print(
+                p_work->messageWindow[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_WINDOW_MODE_CHOICE], msg,
+                0xcd + p_param->search.mode, font, BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_PRINT_COLOR);
         } else {
-            BattleRecorderMessageWindow_Print(p_work->msgWin[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_WINDOW_MODE_CHOICE],
-                                              msg, 0x75, font, BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_PRINT_COLOR);
+            BattleRecorderMessageWindow_Print(
+                p_work->messageWindow[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_WINDOW_MODE_CHOICE], msg, 0x75, font,
+                BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_PRINT_COLOR);
         }
         break;
     case BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_POKEMON:
         if (p_param->search.monsno != BATTLE_RECORDER_NET_VIDEO_SEARCH_MONSNO_NONE) {
-            BattleRecorderMessageWindow_Print(p_work->msgWin[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_WINDOW_POKEMON_CHOICE],
-                                              g_PMLSpeciesNamesResident, p_param->search.monsno, font,
-                                              BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_PRINT_COLOR);
+            BattleRecorderMessageWindow_Print(
+                p_work->messageWindow[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_WINDOW_POKEMON_CHOICE],
+                g_PMLSpeciesNamesResident, p_param->search.monsno, font,
+                BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_PRINT_COLOR);
         } else {
-            BattleRecorderMessageWindow_Print(p_work->msgWin[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_WINDOW_POKEMON_CHOICE],
-                                              msg, 0x75, font, BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_PRINT_COLOR);
+            BattleRecorderMessageWindow_Print(
+                p_work->messageWindow[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_WINDOW_POKEMON_CHOICE], msg, 0x75, font,
+                BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_PRINT_COLOR);
         }
         break;
     case BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_AREA:
         if (p_param->search.country == BATTLE_RECORDER_NET_VIDEO_SEARCH_AREA_NONE &&
             p_param->search.area == BATTLE_RECORDER_NET_VIDEO_SEARCH_AREA_NONE) {
-            BattleRecorderMessageWindow_Print(p_work->msgWin[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_WINDOW_AREA_CHOICE],
-                                              msg, 0x75, font, BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_PRINT_COLOR);
+            BattleRecorderMessageWindow_Print(
+                p_work->messageWindow[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_WINDOW_AREA_CHOICE], msg, 0x75, font,
+                BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_PRINT_COLOR);
         } else {
             WordSet *wordSet = BattleRecorderResource_GetWordSet(p_param->res);
             StrBuf *src = GFL_MessageDataLoadStringBufferNew(msg, 0x18);
@@ -898,8 +903,9 @@ static void BattleRecorderBattleVideoSearch_PrintMainDisplay(BattleRecorderBattl
                 loadCountryAreaToStringBuffer(wordSet, 0, p_param->search.country, p_param->search.area);
             }
             GFL_WordSetFormatStringBuffer(wordSet, str, src);
-            BattleRecorderMessageWindow_PrintBuf(p_work->msgWin[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_WINDOW_AREA_CHOICE],
-                                                 str, font, BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_PRINT_COLOR);
+            BattleRecorderMessageWindow_PrintBuf(
+                p_work->messageWindow[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_WINDOW_AREA_CHOICE], str, font,
+                BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_PRINT_COLOR);
             GFL_StringBufFree(src);
             GFL_StringBufFree(str);
         }

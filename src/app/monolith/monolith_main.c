@@ -252,7 +252,7 @@ static BOOL Monolith_Main(GameProc *proc, u32 *state, void *param, void *data) {
     case MONOLITH_SEQUENCE_END:
         return TRUE;
     }
-    GFL_TCBExManagerUpdate(work->tcbMgr);
+    GFL_TCBExManagerUpdate(work->tcbManager);
     PrintQueue_Main(work->printQueue);
     CellActorSystem_Draw();
     return FALSE;
@@ -371,7 +371,7 @@ static void Monolith_FreeBarChar(MonolithWork *work) {
 
 static void Monolith_CreateText(MonolithWork *work) {
     GFL_TextRndUpdateColorIndexLUT(15, 2, 0);
-    work->tcbMgr = GFL_TCBExManagerCreate(HEAPID_MONOLITH, HEAPID_MONOLITH, 4, 0x20);
+    work->tcbManager = GFL_TCBExManagerCreate(HEAPID_MONOLITH, HEAPID_MONOLITH, 4, 0x20);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 1, FALSE, HEAPID_MONOLITH);
     work->printQueue = PrintQueue_CreateDefault(HEAPID_MONOLITH);
     work->wordSet = GFL_WordSetSystemCreate(4, 64, HEAPID_MONOLITH);
@@ -394,7 +394,7 @@ static void Monolith_FreeText(MonolithWork *work) {
     PrintQueue_Clear(work->printQueue);
     PrintQueue_Free(work->printQueue);
     GFL_FontFree(work->font);
-    GFL_TCBExManagerFree(work->tcbMgr);
+    GFL_TCBExManagerFree(work->tcbManager);
 }
 
 static void Monolith_CreateActors(MonolithWork *work) {

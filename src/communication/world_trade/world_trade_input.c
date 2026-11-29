@@ -103,7 +103,7 @@ enum {
 #define INPUT_FRAME_BG 2
 
 struct WorldTradeInputWork {
-    BmpWin **menuWin;
+    BmpWin **menuWindow;
     BmpWin **backWindow;
     CellActor *cursorActor;
     CellActor *arrowActor[2];
@@ -121,7 +121,7 @@ struct WorldTradeInputWork {
     // The initial's group and the initial chosen, and the results
     s16 head1;
     s16 head2;
-    s16 poke;
+    s16 pokemon;
     s16 nation;
     s8 sex;
     s8 level;
@@ -167,7 +167,7 @@ static u32 Input_NationSelectMain(WorldTradeInputWork *work);
 static void Input_HeadWord1Init(WorldTradeInputWork *work, int type, int x);
 static void Input_SexSelectInit(WorldTradeInputWork *work);
 static void Input_LevelSelectInit(WorldTradeInputWork *work);
-static void Input_SysPrint(BGWinFrame *frm, BmpWin *win, StrBuf *str, int x, u16 color, WorldTradePrint *print);
+static void Input_PrintString(BGWinFrame *frm, BmpWin *win, StrBuf *str, int x, u16 color, WorldTradePrint *print);
 static u32 Input_SequenceNone(WorldTradeInputWork *work);
 static u32 Input_SequenceWindowIn(WorldTradeInputWork *work);
 static u32 Input_SequenceWindowWait(WorldTradeInputWork *work);
@@ -183,7 +183,7 @@ static u32 Input_SequenceHead2Main(WorldTradeInputWork *work);
 static u32 Input_SequenceHead2Exit(WorldTradeInputWork *work);
 static u32 Input_SequenceHead2Return(WorldTradeInputWork *work);
 static int Input_PokemonNameCountSeen(u8 *sinnoh, PokeDexSave *dex, int num, u16 *sortList, int start, int end);
-static int Input_PokemonNameListMake(ListMenuOption **menulist, MsgData *monsNameManager, MsgData *messageManager,
+static int Input_PokemonNameListMake(ListMenuOption **menuList, MsgData *monsNameManager, MsgData *messageManager,
                                      u8 *sinnoh, int head, PokeDexSave *dex);
 static void Input_PokemonNameListPrint(WorldTradeInputWork *work, int page, int max);
 static void Input_NationListPrint(WorldTradeInputWork *work, int page, int max);
@@ -364,77 +364,77 @@ static void Input_SelectBmpWindowAdd(WorldTradeInputWork *work, int mode) {
     GFL_BGSystemFillChar(work->bgFrame, 0, 1, 0);
     switch (mode) {
     case INPUT_MODE_HEADWORD_1:
-        work->menuWin[14] = BmpWindow_CreateDynamic(work->bgFrame, 9, 17, 6, 2, 1, 1);
-        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWin[14]), 10);
+        work->menuWindow[14] = BmpWindow_CreateDynamic(work->bgFrame, 9, 17, 6, 2, 1, 1);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWindow[14]), 10);
         for (i = 0; i < 9; i++) {
-            work->menuWin[i] = BmpWindow_CreateDynamic(work->bgFrame, sHead1WindowPosition[i][0],
-                                                       sHead1WindowPosition[i][1], 3, 2, 1, 1);
-            GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWin[i]), 10);
+            work->menuWindow[i] = BmpWindow_CreateDynamic(work->bgFrame, sHead1WindowPosition[i][0],
+                                                          sHead1WindowPosition[i][1], 3, 2, 1, 1);
+            GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWindow[i]), 10);
         }
         break;
     case INPUT_MODE_HEADWORD_2:
-        work->menuWin[14] = BmpWindow_CreateDynamic(work->bgFrame, 9, 17, 6, 2, 1, 1);
-        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWin[14]), 10);
-        work->menuWin[0] = BmpWindow_CreateDynamic(work->bgFrame, 2, 2, 3, 2, 1, 1);
-        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWin[0]), 7);
+        work->menuWindow[14] = BmpWindow_CreateDynamic(work->bgFrame, 9, 17, 6, 2, 1, 1);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWindow[14]), 10);
+        work->menuWindow[0] = BmpWindow_CreateDynamic(work->bgFrame, 2, 2, 3, 2, 1, 1);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWindow[0]), 7);
         for (i = 1; i < 4; i++) {
-            work->menuWin[i] = BmpWindow_CreateDynamic(work->bgFrame, sHead1WindowPosition[i - 1][0],
-                                                       sHead1WindowPosition[i - 1][1], 2, 2, 1, 1);
-            GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWin[i]), 10);
+            work->menuWindow[i] = BmpWindow_CreateDynamic(work->bgFrame, sHead1WindowPosition[i - 1][0],
+                                                          sHead1WindowPosition[i - 1][1], 2, 2, 1, 1);
+            GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWindow[i]), 10);
         }
         break;
     case INPUT_MODE_POKEMON_NAME:
-        work->menuWin[14] = BmpWindow_CreateDynamic(work->bgFrame, 9, 17, 6, 2, 1, 1);
-        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWin[14]), 10);
+        work->menuWindow[14] = BmpWindow_CreateDynamic(work->bgFrame, 9, 17, 6, 2, 1, 1);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWindow[14]), 10);
         for (i = 0; i < 4; i++) {
-            work->menuWin[i] = BmpWindow_CreateDynamic(work->bgFrame, sNameWindowPosition[i][0],
-                                                       sNameWindowPosition[i][1], 8, 2, 1, 1);
-            GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWin[i]), 10);
+            work->menuWindow[i] = BmpWindow_CreateDynamic(work->bgFrame, sNameWindowPosition[i][0],
+                                                          sNameWindowPosition[i][1], 8, 2, 1, 1);
+            GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWindow[i]), 10);
         }
-        work->menuWin[4] = BmpWindow_CreateDynamic(work->bgFrame, 5, 14, 5, 1, 1, 1);
-        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWin[4]), 8);
+        work->menuWindow[4] = BmpWindow_CreateDynamic(work->bgFrame, 5, 14, 5, 1, 1, 1);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWindow[4]), 8);
         break;
     case INPUT_MODE_NATION_HEAD1:
-        work->menuWin[14] = BmpWindow_CreateDynamic(work->bgFrame, 9, 17, 6, 2, 1, 1);
-        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWin[14]), 10);
+        work->menuWindow[14] = BmpWindow_CreateDynamic(work->bgFrame, 9, 17, 6, 2, 1, 1);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWindow[14]), 10);
         for (i = 0; i < 9; i++) {
-            work->menuWin[i] = BmpWindow_CreateDynamic(work->bgFrame, sHead1WindowPosition[i][0],
-                                                       sHead1WindowPosition[i][1], 3, 2, 1, 1);
-            GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWin[i]), 10);
+            work->menuWindow[i] = BmpWindow_CreateDynamic(work->bgFrame, sHead1WindowPosition[i][0],
+                                                          sHead1WindowPosition[i][1], 3, 2, 1, 1);
+            GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWindow[i]), 10);
         }
-        work->menuWin[15] = BmpWindow_CreateDynamic(work->bgFrame, 1, 2, 9, 2, 1, 1);
-        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWin[15]), 10);
+        work->menuWindow[15] = BmpWindow_CreateDynamic(work->bgFrame, 1, 2, 9, 2, 1, 1);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWindow[15]), 10);
         break;
     case INPUT_MODE_NATION:
-        work->menuWin[14] = BmpWindow_CreateDynamic(work->bgFrame, 24, 17, 6, 2, 1, 1);
-        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWin[14]), 10);
+        work->menuWindow[14] = BmpWindow_CreateDynamic(work->bgFrame, 24, 17, 6, 2, 1, 1);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWindow[14]), 10);
         for (i = 0; i < 5; i++) {
-            work->menuWin[i] = BmpWindow_CreateDynamic(work->bgFrame, sNationWindowPosition[i][0],
-                                                       sNationWindowPosition[i][1], 23, 2, 1, 1);
-            GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWin[i]), 10);
+            work->menuWindow[i] = BmpWindow_CreateDynamic(work->bgFrame, sNationWindowPosition[i][0],
+                                                          sNationWindowPosition[i][1], 23, 2, 1, 1);
+            GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWindow[i]), 10);
         }
-        work->menuWin[5] = BmpWindow_CreateDynamic(work->bgFrame, 13, 16, 5, 1, 1, 1);
-        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWin[5]), 10);
+        work->menuWindow[5] = BmpWindow_CreateDynamic(work->bgFrame, 13, 16, 5, 1, 1, 1);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWindow[5]), 10);
         break;
     case INPUT_MODE_SEX:
-        work->menuWin[14] = BmpWindow_CreateDynamic(work->bgFrame, 9, 17, 6, 2, 1, 1);
-        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWin[14]), 10);
+        work->menuWindow[14] = BmpWindow_CreateDynamic(work->bgFrame, 9, 17, 6, 2, 1, 1);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWindow[14]), 10);
         for (i = 0; i < 3; i++) {
-            work->menuWin[i] =
+            work->menuWindow[i] =
                 BmpWindow_CreateDynamic(work->bgFrame, sSexWindowPosition[i][0], sSexWindowPosition[i][1], 9, 2, 1, 1);
-            GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWin[i]), 10);
+            GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWindow[i]), 10);
         }
         break;
     case INPUT_MODE_LEVEL:
-        work->menuWin[14] = BmpWindow_CreateDynamic(work->bgFrame, 9, 17, 6, 2, 1, 1);
-        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWin[14]), 10);
+        work->menuWindow[14] = BmpWindow_CreateDynamic(work->bgFrame, 9, 17, 6, 2, 1, 1);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWindow[14]), 10);
         for (i = 0; i < 4; i++) {
-            work->menuWin[i] = BmpWindow_CreateDynamic(work->bgFrame, sLevelWindowPosition[i][0],
-                                                       sLevelWindowPosition[i][1], 11, 2, 1, 1);
-            GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWin[i]), 10);
+            work->menuWindow[i] = BmpWindow_CreateDynamic(work->bgFrame, sLevelWindowPosition[i][0],
+                                                          sLevelWindowPosition[i][1], 11, 2, 1, 1);
+            GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWindow[i]), 10);
         }
-        work->menuWin[4] = BmpWindow_CreateDynamic(work->bgFrame, 5, 14, 5, 1, 1, 1);
-        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWin[4]), 8);
+        work->menuWindow[4] = BmpWindow_CreateDynamic(work->bgFrame, 5, 14, 5, 1, 1, 1);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWindow[4]), 8);
         break;
     }
 }
@@ -449,9 +449,9 @@ static inline void Input_ClearFrameEdge(s8 x) {
 }
 
 static inline void Input_ClearMenuWindow(WorldTradeInputWork *work, int i) {
-    GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWin[i]), 10);
-    BmpWindow_FlushChar(work->menuWin[i]);
-    BmpWindow_Free(work->menuWin[i]);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWindow[i]), 10);
+    BmpWindow_FlushChar(work->menuWindow[i]);
+    BmpWindow_Free(work->menuWindow[i]);
 }
 
 static void Input_SelectBmpWindowDel(WorldTradeInputWork *work, int mode) {
@@ -466,47 +466,47 @@ static void Input_SelectBmpWindowDel(WorldTradeInputWork *work, int mode) {
             Input_ClearMenuWindow(work, i);
         }
         Input_ClearFrameEdge(x);
-        BmpWindow_Free(work->menuWin[14]);
+        BmpWindow_Free(work->menuWindow[14]);
         break;
     case INPUT_MODE_HEADWORD_2:
         for (i = 0; i < 4; i++) {
             Input_ClearMenuWindow(work, i);
         }
         Input_ClearFrameEdge(x);
-        BmpWindow_Free(work->menuWin[14]);
+        BmpWindow_Free(work->menuWindow[14]);
         break;
     case INPUT_MODE_POKEMON_NAME:
         for (i = 0; i < 5; i++) {
             Input_ClearMenuWindow(work, i);
         }
         Input_ClearFrameEdge(x);
-        BmpWindow_Free(work->menuWin[14]);
+        BmpWindow_Free(work->menuWindow[14]);
         break;
     case INPUT_MODE_NATION_HEAD1:
         for (i = 0; i < 9; i++) {
             Input_ClearMenuWindow(work, i);
         }
         Input_ClearFrameEdge(x);
-        BmpWindow_Free(work->menuWin[14]);
-        BmpWindow_Free(work->menuWin[15]);
+        BmpWindow_Free(work->menuWindow[14]);
+        BmpWindow_Free(work->menuWindow[15]);
         break;
     case INPUT_MODE_NATION:
         for (i = 0; i < 6; i++) {
             Input_ClearMenuWindow(work, i);
         }
-        BmpWindow_Free(work->menuWin[14]);
+        BmpWindow_Free(work->menuWindow[14]);
         break;
     case INPUT_MODE_SEX:
         for (i = 0; i < 3; i++) {
-            BmpWindow_Free(work->menuWin[i]);
+            BmpWindow_Free(work->menuWindow[i]);
         }
-        BmpWindow_Free(work->menuWin[14]);
+        BmpWindow_Free(work->menuWindow[14]);
         break;
     case INPUT_MODE_LEVEL:
         for (i = 0; i < 5; i++) {
-            BmpWindow_Free(work->menuWin[i]);
+            BmpWindow_Free(work->menuWindow[i]);
         }
-        BmpWindow_Free(work->menuWin[14]);
+        BmpWindow_Free(work->menuWindow[14]);
         break;
     }
     GFL_BGSystemFreeFilledChar(work->bgFrame, 1, 0);
@@ -516,7 +516,7 @@ WorldTradeInputWork *WorldTrade_Input_Init(WorldTradeInputHeader *header, int fr
     WorldTradeInputWork *work =
         GFL_HeapAllocate(HEAPID_WORLDTRADE, sizeof(WorldTradeInputWork), FALSE, "worldtrade_input.c", 914);
 
-    work->menuWin = header->menuWin;
+    work->menuWindow = header->menuWindow;
     work->backWindow = header->backWindow;
     work->cursorActor = header->cursorActor;
     work->arrowActor[0] = header->arrowActor[0];
@@ -531,7 +531,7 @@ WorldTradeInputWork *WorldTrade_Input_Init(WorldTradeInputHeader *header, int fr
     work->situation = situation;
     work->head1 = 0;
     work->head2 = 0;
-    work->poke = 0;
+    work->pokemon = 0;
     work->nation = 0;
     work->sex = WT_INPUT_SEX_MALE;
     work->level = 0;
@@ -864,7 +864,7 @@ static void Input_NamePageRefresh(WorldTradeInputWork *work, int move) {
         }
     }
     Input_PokemonNameListPrint(work, work->page, work->listMax);
-    Input_PagePrint(work->bgWindowFrm, work->numberFont, work->menuWin[4], work->page,
+    Input_PagePrint(work->bgWindowFrm, work->numberFont, work->menuWindow[4], work->page,
                     Input_ListPageNumber(work->listMax, 4));
 }
 
@@ -1033,7 +1033,7 @@ static void Input_LevelPageRefresh(WorldTradeInputWork *work, int move) {
         }
     }
     Input_PokemonNameListPrint(work, work->page, work->listMax);
-    Input_PagePrint(work->bgWindowFrm, work->numberFont, work->menuWin[4], work->page,
+    Input_PagePrint(work->bgWindowFrm, work->numberFont, work->menuWindow[4], work->page,
                     Input_ListPageNumber(work->listMax, 4));
 }
 
@@ -1292,7 +1292,7 @@ static void Input_NationPageRefresh(WorldTradeInputWork *work, int move) {
         }
     }
     Input_NationListPrint(work, work->page, work->listMax);
-    Input_PagePrint(work->bgWindowFrm, work->numberFont, work->menuWin[5], work->page,
+    Input_PagePrint(work->bgWindowFrm, work->numberFont, work->menuWindow[5], work->page,
                     Input_ListPageNumber(work->listMax, 5));
 }
 
@@ -1377,7 +1377,7 @@ static void Input_HeadWord1Init(WorldTradeInputWork *work, int type, int x) {
                              TRUE);
     BGWindowFrame_GetScreen(work->bgWindowFrm, 0);
     Input_SelectBmpWindowAdd(work, type);
-    Input_TouchPrint(work->bgWindowFrm, work->messageManager, work->menuWin[14], 0x4a, &work->print);
+    Input_TouchPrint(work->bgWindowFrm, work->messageManager, work->menuWindow[14], 0x4a, &work->print);
     MI_CpuFill8(work->seeCheck, 1, sizeof(work->seeCheck));
     for (i = 0; i < 9; i++) {
         str = GFL_MessageDataLoadStringBufferNew(work->messageManager, i + 0x74);
@@ -1398,12 +1398,12 @@ static void Input_HeadWord1Init(WorldTradeInputWork *work, int type, int x) {
                 work->seeCheck[i] = 0;
             }
         }
-        Input_SysPrint(work->bgWindowFrm, work->menuWin[i], str, 2, color, &work->print);
+        Input_PrintString(work->bgWindowFrm, work->menuWindow[i], str, 2, color, &work->print);
         GFL_StringBufFree(str);
     }
     if (type == INPUT_MODE_NATION_HEAD1) {
         str = GFL_MessageDataLoadStringBufferNew(work->messageManager, 0xbc);
-        Input_SysPrint(work->bgWindowFrm, work->menuWin[15], str, 2, INPUT_COLOR_NORMAL, &work->print);
+        Input_PrintString(work->bgWindowFrm, work->menuWindow[15], str, 2, INPUT_COLOR_NORMAL, &work->print);
         GFL_StringBufFree(str);
     }
     BGWindowFrame_Put(work->bgWindowFrm, 0, x, 0);
@@ -1419,10 +1419,10 @@ static void Input_SexSelectInit(WorldTradeInputWork *work) {
     Input_SelectBmpWindowAdd(work, INPUT_MODE_SEX);
     for (i = 0; i < 3; i++) {
         str = GFL_MessageDataLoadStringBufferNew(work->messageManager, i + 0x82);
-        Input_SysPrint(work->bgWindowFrm, work->menuWin[i], str, 2, INPUT_COLOR_NORMAL, &work->print);
+        Input_PrintString(work->bgWindowFrm, work->menuWindow[i], str, 2, INPUT_COLOR_NORMAL, &work->print);
         GFL_StringBufFree(str);
     }
-    Input_TouchPrint(work->bgWindowFrm, work->messageManager, work->menuWin[14], 0x4a, &work->print);
+    Input_TouchPrint(work->bgWindowFrm, work->messageManager, work->menuWindow[14], 0x4a, &work->print);
     BGWindowFrame_Put(work->bgWindowFrm, 0, 32, 0);
     BGWindowFrame_Show(work->bgWindowFrm, 0);
     BGWindowFrame_StartMove(work->bgWindowFrm, 0, -4, 0, 4);
@@ -1439,9 +1439,9 @@ static void Input_LevelSelectInit(WorldTradeInputWork *work) {
     }
     Input_PokemonNameListPrint(work, 0, work->listMax);
     work->page = 0;
-    Input_PagePrint(work->bgWindowFrm, work->numberFont, work->menuWin[4], work->page,
+    Input_PagePrint(work->bgWindowFrm, work->numberFont, work->menuWindow[4], work->page,
                     Input_ListPageNumber(work->listMax, 4));
-    Input_TouchPrint(work->bgWindowFrm, work->messageManager, work->menuWin[14], 0x4a, &work->print);
+    Input_TouchPrint(work->bgWindowFrm, work->messageManager, work->menuWindow[14], 0x4a, &work->print);
     BGWindowFrame_Put(work->bgWindowFrm, 0, 32, 0);
     CellActor_SetSequence(work->cursorActor, 6);
     work->listposBackupX = 0;
@@ -1453,7 +1453,7 @@ static void Input_LevelSelectInit(WorldTradeInputWork *work) {
     work->seq = WI_SEQUENCE_LEVEL_MAIN;
 }
 
-static void Input_SysPrint(BGWinFrame *frm, BmpWin *win, StrBuf *str, int x, u16 color, WorldTradePrint *print) {
+static void Input_PrintString(BGWinFrame *frm, BmpWin *win, StrBuf *str, int x, u16 color, WorldTradePrint *print) {
     WorldTrade_PrintColor(win, 0, str, x, 0, 0, color, print);
     BmpWindow_FlushChar(win);
     BGWindowFrame_WriteBmpWindow(frm, 0, win);
@@ -1586,7 +1586,7 @@ static u32 Input_SequenceHead1Return(WorldTradeInputWork *work) {
     BGWindowFrame_LoadScreen(work->bgWindowFrm, 0, ARCID_WORLDTRADE, 0x1c, TRUE);
     BGWindowFrame_GetScreen(work->bgWindowFrm, 0);
     Input_SelectBmpWindowAdd(work, INPUT_MODE_HEADWORD_1);
-    Input_TouchPrint(work->bgWindowFrm, work->messageManager, work->menuWin[14], 0x4a, &work->print);
+    Input_TouchPrint(work->bgWindowFrm, work->messageManager, work->menuWindow[14], 0x4a, &work->print);
     MI_CpuFill8(work->seeCheck, 1, sizeof(work->seeCheck));
     for (i = 0; i < 9; i++) {
         str = GFL_MessageDataLoadStringBufferNew(work->messageManager, i + 0x74);
@@ -1597,7 +1597,7 @@ static u32 Input_SequenceHead1Return(WorldTradeInputWork *work) {
             color = INPUT_COLOR_GRAY;
             work->seeCheck[i] = 0;
         }
-        Input_SysPrint(work->bgWindowFrm, work->menuWin[i], str, 2, color, &work->print);
+        Input_PrintString(work->bgWindowFrm, work->menuWindow[i], str, 2, color, &work->print);
         GFL_StringBufFree(str);
     }
     BGWindowFrame_Put(work->bgWindowFrm, 0, 16, 0);
@@ -1624,7 +1624,7 @@ static u32 Input_SequenceHead2Init(WorldTradeInputWork *work) {
     BGWindowFrame_GetScreen(work->bgWindowFrm, 0);
     Input_SelectBmpWindowAdd(work, INPUT_MODE_HEADWORD_2);
     MI_CpuFill8(work->seeCheck, 1, sizeof(work->seeCheck));
-    Input_SystemPrint(work->bgWindowFrm, work->messageManager, work->menuWin[0], work->head1 + 0x74, 2,
+    Input_SystemPrint(work->bgWindowFrm, work->messageManager, work->menuWindow[0], work->head1 + 0x74, 2,
                       INPUT_COLOR_NORMAL, &work->print);
     for (i = 1; i <= sHeadwordRange[work->head1].count; i++) {
         if (Input_PokemonSeeCountInitial(work, sHeadOffset[work->head1] + i - 1) > 0) {
@@ -1634,10 +1634,10 @@ static u32 Input_SequenceHead2Init(WorldTradeInputWork *work) {
             color = INPUT_COLOR_GRAY;
             work->seeCheck[sHeadOffset[work->head1] + i - 1] = 0;
         }
-        Input_SystemPrint(work->bgWindowFrm, work->messageManager, work->menuWin[i],
+        Input_SystemPrint(work->bgWindowFrm, work->messageManager, work->menuWindow[i],
                           sHeadwordMessage[sHeadwordRange[work->head1].start + i - 1], 5, color, &work->print);
     }
-    Input_TouchPrint(work->bgWindowFrm, work->messageManager, work->menuWin[14], 0x4a, &work->print);
+    Input_TouchPrint(work->bgWindowFrm, work->messageManager, work->menuWindow[14], 0x4a, &work->print);
     BGWindowFrame_Put(work->bgWindowFrm, 0, 16, 0);
     CellActor_SetSequence(work->cursorActor, 4);
     if (work->head2 < 0) {
@@ -1716,7 +1716,7 @@ static int Input_PokemonNameCountSeen(u8 *sinnoh, PokeDexSave *dex, int num, u16
     return count;
 }
 
-static int Input_PokemonNameListMake(ListMenuOption **menulist, MsgData *monsNameManager, MsgData *messageManager,
+static int Input_PokemonNameListMake(ListMenuOption **menuList, MsgData *monsNameManager, MsgData *messageManager,
                                      u8 *sinnoh, int head, PokeDexSave *dex) {
     int i;
     int num;
@@ -1728,10 +1728,10 @@ static int Input_PokemonNameListMake(ListMenuOption **menulist, MsgData *monsNam
     WorldTrade_HeadwordRangeGet(head, &start, &end);
     num = end - start;
     count = Input_PokemonNameCountSeen(sinnoh, dex, num, sortList, start, end);
-    *menulist = ListMenuCore_CreateOptionList(count + 1, HEAPID_WORLDTRADE);
+    *menuList = ListMenuCore_CreateOptionList(count + 1, HEAPID_WORLDTRADE);
     for (i = start; i < end; i++) {
         if (PokemonDex_IsSeen(dex, sortList[i])) {
-            ListMenuCore_AppendMessageOption(*menulist, monsNameManager, sortList[i], sortList[i], HEAPID_WORLDTRADE);
+            ListMenuCore_AppendMessageOption(*menuList, monsNameManager, sortList[i], sortList[i], HEAPID_WORLDTRADE);
         }
     }
     GFL_HeapFree(sortList);
@@ -1742,13 +1742,13 @@ static void Input_PokemonNameListPrint(WorldTradeInputWork *work, int page, int 
     int i;
 
     for (i = 0; i < 4; i++) {
-        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWin[i]), 10);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWindow[i]), 10);
         if (i + page * 4 < max) {
-            Input_SysPrint(work->bgWindowFrm, work->menuWin[i], work->nameList[i + page * 4].text, 0,
-                           INPUT_COLOR_NORMAL, &work->print);
+            Input_PrintString(work->bgWindowFrm, work->menuWindow[i], work->nameList[i + page * 4].text, 0,
+                              INPUT_COLOR_NORMAL, &work->print);
         } else {
-            BmpWindow_FlushChar(work->menuWin[i]);
-            BGWindowFrame_WriteBmpWindow(work->bgWindowFrm, 0, work->menuWin[i]);
+            BmpWindow_FlushChar(work->menuWindow[i]);
+            BGWindowFrame_WriteBmpWindow(work->bgWindowFrm, 0, work->menuWindow[i]);
         }
     }
 }
@@ -1757,13 +1757,13 @@ static void Input_NationListPrint(WorldTradeInputWork *work, int page, int max) 
     int i;
 
     for (i = 0; i < 5; i++) {
-        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWin[i]), 10);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->menuWindow[i]), 10);
         if (i + page * 5 < max) {
-            Input_SysPrint(work->bgWindowFrm, work->menuWin[i], work->nameList[i + page * 5].text, 0,
-                           INPUT_COLOR_NORMAL, &work->print);
+            Input_PrintString(work->bgWindowFrm, work->menuWindow[i], work->nameList[i + page * 5].text, 0,
+                              INPUT_COLOR_NORMAL, &work->print);
         } else {
-            BmpWindow_FlushChar(work->menuWin[i]);
-            BGWindowFrame_WriteBmpWindow(work->bgWindowFrm, 0, work->menuWin[i]);
+            BmpWindow_FlushChar(work->menuWindow[i]);
+            BGWindowFrame_WriteBmpWindow(work->bgWindowFrm, 0, work->menuWindow[i]);
         }
     }
 }
@@ -1779,8 +1779,8 @@ static u32 Input_SequencePokemonNameInit(WorldTradeInputWork *work) {
     work->page = 0;
     Input_PokemonNameListPrint(work, 0, work->listMax);
     pageMax = Input_ListPageNumber(work->listMax, 4);
-    Input_PagePrint(work->bgWindowFrm, work->numberFont, work->menuWin[4], work->page, pageMax);
-    Input_TouchPrint(work->bgWindowFrm, work->messageManager, work->menuWin[14], 0x4a, &work->print);
+    Input_PagePrint(work->bgWindowFrm, work->numberFont, work->menuWindow[4], work->page, pageMax);
+    Input_TouchPrint(work->bgWindowFrm, work->messageManager, work->menuWindow[14], 0x4a, &work->print);
     BGWindowFrame_Put(work->bgWindowFrm, 0, 16, 0);
     CellActor_SetSequence(work->cursorActor, 6);
     work->listpos = 0;
@@ -1817,7 +1817,7 @@ static u32 Input_SequencePokemonNameMain(WorldTradeInputWork *work) {
         CellActor_SetVisible(work->cursorActor, TRUE);
         CellActor_SetSequence(work->cursorActor, CellActor_GetSequence(work->cursorActor) + 9);
         work->seq = WI_SEQUENCE_POKENAME_CANCEL_EXIT;
-        work->poke = -1;
+        work->pokemon = -1;
         break;
     case INPUT_NULL:
         break;
@@ -1826,7 +1826,7 @@ static u32 Input_SequencePokemonNameMain(WorldTradeInputWork *work) {
         CellActor_SetSequence(work->cursorActor, CellActor_GetSequence(work->cursorActor) + 9);
         work->seq = WI_SEQUENCE_WINOUT;
         work->next = WI_SEQUENCE_POKENAME_EXIT;
-        work->poke = ret;
+        work->pokemon = ret;
         break;
     }
     return INPUT_NULL;
@@ -1856,7 +1856,7 @@ static u32 Input_SequencePokemonNameExit(WorldTradeInputWork *work) {
     CellActor_SetVisible(work->cursorActor, FALSE);
     Input_SelectBmpWindowDel(work, INPUT_MODE_POKEMON_NAME);
     ListMenuCore_FreeOptionList(work->nameList);
-    return work->poke;
+    return work->pokemon;
 }
 
 static u32 Input_SequenceNationHead1Init(WorldTradeInputWork *work) {
@@ -1958,7 +1958,7 @@ static u32 Input_SequenceNationHead2Init(WorldTradeInputWork *work) {
     BGWindowFrame_GetScreen(work->bgWindowFrm, 0);
     Input_SelectBmpWindowAdd(work, INPUT_MODE_HEADWORD_2);
     MI_CpuFill8(work->seeCheck, 1, sizeof(work->seeCheck));
-    Input_SystemPrint(work->bgWindowFrm, work->messageManager, work->menuWin[0], work->head1 + 0x74, 2,
+    Input_SystemPrint(work->bgWindowFrm, work->messageManager, work->menuWindow[0], work->head1 + 0x74, 2,
                       INPUT_COLOR_NORMAL, &work->print);
     for (i = 1; i < 4; i++) {
         if (Input_NationCountInitial(work, sHeadOffset[work->head1] + i - 1) > 0) {
@@ -1968,10 +1968,10 @@ static u32 Input_SequenceNationHead2Init(WorldTradeInputWork *work) {
             color = INPUT_COLOR_GRAY;
             work->seeCheck[sHeadOffset[work->head1] + i - 1] = 0;
         }
-        Input_SystemPrint(work->bgWindowFrm, work->messageManager, work->menuWin[i],
+        Input_SystemPrint(work->bgWindowFrm, work->messageManager, work->menuWindow[i],
                           sHeadwordMessage[sHeadwordRange[work->head1].start + i - 1], 5, color, &work->print);
     }
-    Input_TouchPrint(work->bgWindowFrm, work->messageManager, work->menuWin[14], 0x4a, &work->print);
+    Input_TouchPrint(work->bgWindowFrm, work->messageManager, work->menuWindow[14], 0x4a, &work->print);
     BGWindowFrame_Put(work->bgWindowFrm, 0, 16, 0);
     CellActor_SetSequence(work->cursorActor, 4);
     if (work->head2 < 0) {
@@ -2059,8 +2059,8 @@ static u32 Input_SequenceNationInit(WorldTradeInputWork *work) {
     Input_NationListPrint(work, 0, work->listMax);
     work->page = 0;
     pageMax = Input_ListPageNumber(work->listMax, 5);
-    Input_PagePrint(work->bgWindowFrm, work->numberFont, work->menuWin[5], work->page, pageMax);
-    Input_TouchPrint(work->bgWindowFrm, work->messageManager, work->menuWin[14], 0x4a, &work->print);
+    Input_PagePrint(work->bgWindowFrm, work->numberFont, work->menuWindow[5], work->page, pageMax);
+    Input_TouchPrint(work->bgWindowFrm, work->messageManager, work->menuWindow[14], 0x4a, &work->print);
     BGWindowFrame_Put(work->bgWindowFrm, 0, 1, 0);
     work->listpos = 0;
     WorldTrade_CellActor_PositionChange(work->cursorActor, sNationCursorPosition[work->listpos][0],
@@ -2233,7 +2233,7 @@ static void Input_SystemPrint(BGWinFrame *frm, MsgData *messageManager, BmpWin *
                               u16 color, WorldTradePrint *print) {
     StrBuf *str = GFL_MessageDataLoadStringBufferNew(messageManager, messageNumber);
 
-    Input_SysPrint(frm, win, str, x, color, print);
+    Input_PrintString(frm, win, str, x, color, print);
     GFL_StringBufFree(str);
 }
 

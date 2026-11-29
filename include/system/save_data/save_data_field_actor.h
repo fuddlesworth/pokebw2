@@ -28,7 +28,7 @@ typedef struct {
     u16 modelId;
     u16 evType;
     u16 spawnFlag;
-    u16 scrId;
+    u16 scriptId;
     u16 userParam0;
     u16 userParam1;
     u16 userParam2;

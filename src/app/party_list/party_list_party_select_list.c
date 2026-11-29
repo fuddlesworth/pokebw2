@@ -50,7 +50,7 @@ struct PartySelectList {
     u16 itemChars;
     WordSet *wordSet;
     FieldMsgBG *messageBGSystem;
-    MsgData *msgData;
+    MsgData *messageData;
     ListMenuUI *list;
     FieldMsgWin *infoWindow;
     MoneyWin *moneyWindow;
@@ -464,19 +464,19 @@ static void PartySelectList_ShowItemIcons(PartySelectList *psl, u32 mode) {
 static void PartySelectList_CreateMessages(PartySelectList *psl) {
     FieldMsgBG *messageBGSystem = Field_GetMessageBGSystem(psl->field);
 
-    psl->msgData = MessageBGPrinter_CreateMessageData(messageBGSystem, TEXT_BANK_0104);
+    psl->messageData = MessageBGPrinter_CreateMessageData(messageBGSystem, TEXT_BANK_0104);
     psl->messageBGSystem = messageBGSystem;
     psl->wordSet = GFL_WordSetSystemCreateDefault(psl->heapId);
 }
 
 static void PartySelectList_FreeMessages(PartySelectList *psl) {
     GFL_WordSetSystemFree(psl->wordSet);
-    MessageBGPrinter_DeleteMessageData(psl->msgData);
+    MessageBGPrinter_DeleteMessageData(psl->messageData);
 }
 
 static void PartySelectList_CreateMenu(PartySelectList *psl) {
     ListMenuOption *options = MessageBGPrinter_CreateMenuItemsFromTable(sPartySelectRows, NELEMS(sPartySelectRows),
-                                                                        psl->msgData, psl->heapId);
+                                                                        psl->messageData, psl->heapId);
 
     psl->list = MessageBGPrinter_CreateMenuFunctionCallback(psl->messageBGSystem, &sPartySelectRequest, options, 0, 0,
                                                             PartySelectList_CursorCallback,
@@ -517,7 +517,7 @@ static void PartySelectList_RowColorCallback(BmpMenuList *list, s32 value, u8 y)
 }
 
 static void PartySelectList_CreateMessageWindow(PartySelectList *psl) {
-    psl->infoWindow = MessageBGPrinter_CreateBottomSystemWindow(psl->messageBGSystem, psl->msgData);
+    psl->infoWindow = MessageBGPrinter_CreateBottomSystemWindow(psl->messageBGSystem, psl->messageData);
 }
 
 static void PartySelectList_FreeMessageWindow(PartySelectList *psl) {
@@ -534,7 +534,7 @@ static BOOL PartySelectList_IsMessageDone(PartySelectList *psl) {
 
 static void PartySelectList_CreatePreviewWindow(PartySelectList *psl) {
     if (psl->moneyWindow == NULL) {
-        psl->moneyWindow = FieldMessageBG_CreateMoneyWindow(psl->messageBGSystem, psl->msgData, 1, 2, 30, 6);
+        psl->moneyWindow = FieldMessageBG_CreateMoneyWindow(psl->messageBGSystem, psl->messageData, 1, 2, 30, 6);
     }
 }
 
@@ -569,7 +569,7 @@ static void PartySelectList_DrawPartyDetails(PartySelectList *psl, PokeParty *pa
             showSex = PokemonParty_GetParam(pkm, PKM_PARAM_SHOW_SEX, NULL);
             level = PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
             sex = PokemonParty_GetParam(pkm, PKM_PARAM_SEX, NULL);
-            GFL_MessageDataLoadStringBuffer(psl->msgData, Bank0104_Text_L, format);
+            GFL_MessageDataLoadStringBuffer(psl->messageData, Bank0104_Text_L, format);
             WordSetNumber(psl->wordSet, 0, level, 3, NUMBER_PAD_NONE, TRUE);
             GFL_WordSetFormatStringBuffer(psl->wordSet, text, format);
             offset = i * 40;

@@ -67,7 +67,7 @@ typedef struct {
     u32 mode;
     MonolithReturnButton returnButton;
     // A message window, which nothing in the ROM prints into: MONOLITH_TOP_SEQUENCE_MESSAGE is never reached
-    BmpWin *msgWindow;
+    BmpWin *messageWindow;
     PrintStream *print_stream;
     StrBuf *messageString;
 } MonolithTopWork;
@@ -77,7 +77,7 @@ typedef struct {
     s16 width;
     s16 x;
     s16 y;
-    s16 msgId;
+    s16 messageId;
 } MonolithTopItem;
 
 static BOOL MonolithTop_Init(GameProc *proc, u32 *state, void *param, void *work);
@@ -242,7 +242,7 @@ static void MonolithTop_CreateTexts(MonolithScreenParam *screen, MonolithTopWork
             break;
         }
         MonolithTool_CreateTextCentered(
-            screen->work, &mtw->texts[i], 1, item->width, item->x, item->y, item->msgId, NULL,
+            screen->work, &mtw->texts[i], 1, item->width, item->x, item->y, item->messageId, NULL,
             sMonolithTopTextColors[sMonolithTopEnabled[mtw->mode * MONOLITH_TOP_ENABLED_ROW + i]]);
     }
     if (GCTX_HIDIsUsingTouch() == FALSE) {
@@ -297,14 +297,14 @@ static void MonolithTop_CreateMessageWindow(MonolithTopWork *mtw, MonolithWork *
     LoadSystemMessageBoxBGChar(MONOLITH_TOP_BG, 1, 0, HEAPID_MONOLITH);
     PaletteFade_LoadNCLREx(work->fade, ARCID_WINFRAME, GetSystemMessageBoxPaletteDataID(0), HEAPID_MONOLITH,
                            PALFADE_BUFFER_SUB_BG, 0x20, 11 * 0x10, 0);
-    mtw->msgWindow = BmpWindow_CreateDynamic(MONOLITH_TOP_BG, 1, 19, 30, 4, 13, TRUE);
-    GFL_BitmapFill(BmpWindow_GetBitmap(mtw->msgWindow), 0xff);
-    BmpWindow_FlushMap(mtw->msgWindow);
-    BmpWindow_DrawFrame(mtw->msgWindow, FALSE, 1, 11);
+    mtw->messageWindow = BmpWindow_CreateDynamic(MONOLITH_TOP_BG, 1, 19, 30, 4, 13, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(mtw->messageWindow), 0xff);
+    BmpWindow_FlushMap(mtw->messageWindow);
+    BmpWindow_DrawFrame(mtw->messageWindow, FALSE, 1, 11);
 }
 
 static void MonolithTop_FreeMessageWindow(MonolithTopWork *mtw) {
-    BmpWindow_Free(mtw->msgWindow);
+    BmpWindow_Free(mtw->messageWindow);
 }
 
 static BOOL MonolithTop_UpdateMessage(MonolithWork *work, MonolithTopWork *mtw) {
@@ -312,7 +312,7 @@ static BOOL MonolithTop_UpdateMessage(MonolithWork *work, MonolithTopWork *mtw) 
 }
 
 static void MonolithTop_ClearMessage(MonolithTopWork *mtw) {
-    GFLBitmap *bitmap = BmpWindow_GetBitmap(mtw->msgWindow);
+    GFLBitmap *bitmap = BmpWindow_GetBitmap(mtw->messageWindow);
 
     GFL_ASSERT(mtw->print_stream != NULL);
     PrintStream_Delete(mtw->print_stream);
@@ -321,7 +321,7 @@ static void MonolithTop_ClearMessage(MonolithTopWork *mtw) {
     mtw->messageString = NULL;
     GFL_BGSystemSetBGEnabled(MONOLITH_TOP_BG, FALSE);
     GFL_BitmapFill(bitmap, 0xff);
-    BmpWindow_FlushChar(mtw->msgWindow);
+    BmpWindow_FlushChar(mtw->messageWindow);
     GFL_TextRndUpdateColorIndexLUT(15, 2, 0);
 }
 

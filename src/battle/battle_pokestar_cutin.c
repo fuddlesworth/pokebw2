@@ -160,7 +160,7 @@ static void Cutin_AccelInitDistance(PokewoodCutin *cutin, CellActor *actor, cons
 static BOOL Cutin_AccelUpdate(PokewoodCutin *cutin);
 static void Cutin_AccelGetPosition(PokewoodCutin *cutin, CellActorPosition *pos);
 static void Cutin_GetCenterMove(u16 dir, CellActor *actor, CutinPoint *start, CutinPoint *end);
-static void Cutin_GetDistanceMove(u16 dir, u16 dist, CellActor *actor, CutinPoint *start, CutinPoint *end);
+static void Cutin_GetDistanceMove(u16 dir, u16 distance, CellActor *actor, CutinPoint *start, CutinPoint *end);
 static void Cutin_NudgeUpInit(PokewoodCutin *cutin, CutinNudge *nudge, CellActor *actor);
 static void Cutin_NudgeDownInit(PokewoodCutin *cutin, CutinNudge *nudge, CellActor *actor);
 static void Cutin_NudgeLeftInit(PokewoodCutin *cutin, CutinNudge *nudge, CellActor *actor);
@@ -524,21 +524,21 @@ static BOOL Cutin_CommandWait(PokewoodCutin *cutin, u16 *seq, const u16 *args) {
 // Prints a message of the scene: of its step args[0] from one of its arrays, or of the choice made from 10 on
 static BOOL Cutin_CommandPrintMessage(PokewoodCutin *cutin, u16 *seq, const u16 *args) {
     const BattleStudioScene *scene;
-    s16 msgId;
+    s16 messageId;
 
     switch (*seq) {
     case 0:
         scene = &cutin->rules->scenes[cutin->scene];
         if (args[0] >= 10) {
             if (args[1] == 0) {
-                msgId = scene->choices[cutin->choice].msgId;
+                messageId = scene->choices[cutin->choice].messageId;
             } else {
-                msgId = scene->choices[cutin->choice].messageId2;
+                messageId = scene->choices[cutin->choice].messageId2;
             }
         } else {
-            msgId = scene->messages[args[1]][args[0]];
+            messageId = scene->messages[args[1]][args[0]];
         }
-        BattleView_StringParam_Setup(&cutin->stringParam, BATTLE_VIEW_STRING_MOVIE_SCRIPT, msgId);
+        BattleView_StringParam_Setup(&cutin->stringParam, BATTLE_VIEW_STRING_MOVIE_SCRIPT, messageId);
         BattleViewCore_StartMessage(cutin->viewCore, &cutin->stringParam);
         (*seq)++;
         break;
@@ -683,30 +683,30 @@ static void Cutin_GetCenterMove(u16 dir, CellActor *actor, CutinPoint *start, Cu
 }
 
 // A move from the actor's position by a distance in a direction, as Cutin_GetCenterMove's
-static void Cutin_GetDistanceMove(u16 dir, u16 dist, CellActor *actor, CutinPoint *start, CutinPoint *end) {
+static void Cutin_GetDistanceMove(u16 dir, u16 distance, CellActor *actor, CutinPoint *start, CutinPoint *end) {
     CellActorPosition pos;
     CutinPoint offset = { 0, 0 };
     // The distance along each axis of a diagonal move
     // BUG: sqrt(2) is 1.4142, so diagonal moves go about 1.24 times as far as the script says
 #ifdef BUGFIX
-    s32 diagonal = FX_Div(dist * FX32_ONE, FX32_CONST(1.4142)) >> FX32_SHIFT;
+    s32 diagonal = FX_Div(distance * FX32_ONE, FX32_CONST(1.4142)) >> FX32_SHIFT;
 #else
-    s32 diagonal = FX_Div(dist * FX32_ONE, FX32_CONST(1.1414)) >> FX32_SHIFT;
+    s32 diagonal = FX_Div(distance * FX32_ONE, FX32_CONST(1.1414)) >> FX32_SHIFT;
 #endif
 
     CellActor_GetSurfacePosition(actor, &pos, 0);
     switch (dir) {
     case CUTIN_DIRECTION_DOWN:
-        offset.y = dist;
+        offset.y = distance;
         break;
     case CUTIN_DIRECTION_UP:
-        offset.y = -dist;
+        offset.y = -distance;
         break;
     case CUTIN_DIRECTION_LEFT:
-        offset.x = -dist;
+        offset.x = -distance;
         break;
     case CUTIN_DIRECTION_RIGHT:
-        offset.x = dist;
+        offset.x = distance;
         break;
     case CUTIN_DIRECTION_UP_LEFT:
         offset.x = -diagonal;
@@ -831,17 +831,17 @@ static void LinearMotion_GetPosition(const CutinLinearMotion *motion, CellActorP
 
 static void AccelMotion_Init(CutinAccelMotion *motion, const CutinPoint *start, const CutinPoint *end, fx32 speed,
                              s32 frames) {
-    fx32 dist;
+    fx32 distance;
     fx32 accel;
 
     VEC_Set(&motion->pos, FX32_CONST(start->x), FX32_CONST(start->y), 0);
     VEC_Set(&motion->start, FX32_CONST(start->x), FX32_CONST(start->y), 0);
     VEC_Set(&motion->end, FX32_CONST(end->x), FX32_CONST(end->y), 0);
-    dist = VEC_Distance(&motion->end, &motion->start);
+    distance = VEC_Distance(&motion->end, &motion->start);
     VEC_Subtract(&motion->end, &motion->start, &motion->dir);
     VEC_Normalize(&motion->dir, &motion->dir);
     // From dist = speed * frames + accel * frames * frames / 2
-    accel = FX_Div((dist - speed * frames) * 2, frames * frames * FX32_ONE);
+    accel = FX_Div((distance - speed * frames) * 2, frames * frames * FX32_ONE);
     motion->speed = speed;
     motion->accel = accel;
     motion->frame = 0;

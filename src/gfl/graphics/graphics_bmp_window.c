@@ -156,29 +156,29 @@ void BmpWindow_FlushMap(BmpWin *window) {
 }
 
 void BmpWindow_MakeFrameScreen(BmpWin *window, u16 frameChar, u8 palette) {
-    u16 pal;
+    u16 paletteBits;
 
     if (GFL_BGSystemGetBGMode(window->bg) != BGMODE_AFFINE) {
-        pal = palette << 12;
+        paletteBits = palette << 12;
     } else {
-        pal = 0;
+        paletteBits = 0;
     }
-    GFL_BGSystemFillScriptArea(window->bg, pal | frameChar, window->x - 1, window->y - 1, 1, 1,
+    GFL_BGSystemFillScriptArea(window->bg, paletteBits | frameChar, window->x - 1, window->y - 1, 1, 1,
                                BGSYS_FILL_TILE_PALETTE);
-    GFL_BGSystemFillScriptArea(window->bg, pal | (frameChar + 1), window->x, window->y - 1, window->width, 1,
+    GFL_BGSystemFillScriptArea(window->bg, paletteBits | (frameChar + 1), window->x, window->y - 1, window->width, 1,
                                BGSYS_FILL_TILE_PALETTE);
-    GFL_BGSystemFillScriptArea(window->bg, pal | (frameChar + 2), window->x + window->width, window->y - 1, 1, 1,
-                               BGSYS_FILL_TILE_PALETTE);
-    GFL_BGSystemFillScriptArea(window->bg, pal | (frameChar + 3), window->x - 1, window->y, 1, window->height,
-                               BGSYS_FILL_TILE_PALETTE);
-    GFL_BGSystemFillScriptArea(window->bg, pal | (frameChar + 4), window->x + window->width, window->y, 1,
-                               window->height, BGSYS_FILL_TILE_PALETTE);
-    GFL_BGSystemFillScriptArea(window->bg, pal | (frameChar + 5), window->x - 1, window->y + window->height, 1, 1,
-                               BGSYS_FILL_TILE_PALETTE);
-    GFL_BGSystemFillScriptArea(window->bg, pal | (frameChar + 6), window->x, window->y + window->height, window->width,
+    GFL_BGSystemFillScriptArea(window->bg, paletteBits | (frameChar + 2), window->x + window->width, window->y - 1, 1,
                                1, BGSYS_FILL_TILE_PALETTE);
-    GFL_BGSystemFillScriptArea(window->bg, pal | (frameChar + 7), window->x + window->width, window->y + window->height,
-                               1, 1, BGSYS_FILL_TILE_PALETTE);
+    GFL_BGSystemFillScriptArea(window->bg, paletteBits | (frameChar + 3), window->x - 1, window->y, 1, window->height,
+                               BGSYS_FILL_TILE_PALETTE);
+    GFL_BGSystemFillScriptArea(window->bg, paletteBits | (frameChar + 4), window->x + window->width, window->y, 1,
+                               window->height, BGSYS_FILL_TILE_PALETTE);
+    GFL_BGSystemFillScriptArea(window->bg, paletteBits | (frameChar + 5), window->x - 1, window->y + window->height, 1,
+                               1, BGSYS_FILL_TILE_PALETTE);
+    GFL_BGSystemFillScriptArea(window->bg, paletteBits | (frameChar + 6), window->x, window->y + window->height,
+                               window->width, 1, BGSYS_FILL_TILE_PALETTE);
+    GFL_BGSystemFillScriptArea(window->bg, paletteBits | (frameChar + 7), window->x + window->width,
+                               window->y + window->height, 1, 1, BGSYS_FILL_TILE_PALETTE);
 }
 
 void BmpWindow_ClearScreen(BmpWin *window) {

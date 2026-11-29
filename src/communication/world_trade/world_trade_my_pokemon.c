@@ -80,7 +80,7 @@ static int MyPokemon_SubSequenceSelectList(WorldTradeWork *work);
 static int MyPokemon_SubSequenceSelectWait(WorldTradeWork *work);
 static int MyPokemon_SubSequenceMessageWait(WorldTradeWork *work);
 static int MyPokemon_SubSequenceMessage1MinWait(WorldTradeWork *work);
-static void MyPokemon_SubSequenceMessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 dat,
+static void MyPokemon_SubSequenceMessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 data,
                                               PartyPkm *pkm);
 static u16 MyPokemon_SexMarkColor(int sex);
 static void MyPokemon_WantPokemonPrintReWrite(WorldTradeWork *work);
@@ -266,15 +266,15 @@ static void MyPokemon_BmpWindowInit(WorldTradeWork *work) {
     BmpWin *win;
     int i;
 
-    work->msgWin = BmpWindow_CreateDynamic(2, 2, 21, 27, 2, 13, TRUE);
-    GFL_BitmapFill(BmpWindow_GetBitmap(work->msgWin), 0);
-    win = work->msgWin;
+    work->messageWindow = BmpWindow_CreateDynamic(2, 2, 21, 27, 2, 13, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 0);
+    win = work->messageWindow;
     BmpWindow_FlushChar(win);
     BmpWindow_FlushMap(win);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
 
-    work->menuWin[0] = BmpWindow_CreateDynamic(2, 21, 15, 10, 4, 13, TRUE);
-    win = work->menuWin[0];
+    work->menuWindow[0] = BmpWindow_CreateDynamic(2, 21, 15, 10, 4, 13, TRUE);
+    win = work->menuWindow[0];
     BmpWindow_FlushChar(win);
     BmpWindow_FlushMap(win);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
@@ -298,8 +298,8 @@ static void MyPokemon_BmpWindowDelete(WorldTradeWork *work) {
 
     WorldTrade_PrintClear(&work->print);
     BmpWindow_Free(work->explainWindow);
-    BmpWindow_Free(work->msgWin);
-    BmpWindow_Free(work->menuWin[0]);
+    BmpWindow_Free(work->messageWindow);
+    BmpWindow_Free(work->menuWindow[0]);
     for (i = 0; i < MY_POKEMON_INFOWIN_NUMBER; i++) {
         BmpWindow_Free(work->infoWindow[i]);
     }
@@ -371,7 +371,7 @@ static int MyPokemon_SubSequenceYesNoSelect(WorldTradeWork *work) {
     } else if (ret == WT_YESNO_NUMBER) {
         WorldTrade_TouchWindowYesNoDel(work);
         work->subprocessSequence = MY_POKEMON_SEQUENCE_START;
-        BmpWindow_ClearFrame(work->msgWin, 0);
+        BmpWindow_ClearFrame(work->messageWindow, 0);
         MyPokemon_WantPokemonPrintReWrite(work);
     }
     return WT_SEQUENCE_MAIN;
@@ -434,7 +434,7 @@ static int MyPokemon_SubSequenceMessage1MinWait(WorldTradeWork *work) {
     return WT_SEQUENCE_MAIN;
 }
 
-static void MyPokemon_SubSequenceMessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 dat,
+static void MyPokemon_SubSequenceMessagePrint(WorldTradeWork *work, int messageNumber, int wait, int flag, u16 data,
                                               PartyPkm *pkm) {
     StrBuf *str;
     BmpWin *win;
@@ -442,13 +442,13 @@ static void MyPokemon_SubSequenceMessagePrint(WorldTradeWork *work, int messageN
     setPartyPokemonSpeciesNameToStringBuffer(work->wordSet, 0, pkm);
     str = GFL_MessageDataLoadStringBufferNew(work->messageManager, messageNumber);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->talkString, str);
-    GFL_BitmapFill(BmpWindow_GetBitmap(work->msgWin), 15);
-    BmpWindow_DrawFrame(work->msgWin, 0, 1, 14);
-    win = work->msgWin;
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 15);
+    BmpWindow_DrawFrame(work->messageWindow, 0, 1, 14);
+    win = work->messageWindow;
     BmpWindow_FlushChar(win);
     BmpWindow_FlushMap(win);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(win));
-    WorldTrade_Print(work->msgWin, 0, work->talkString, 0, 0, &work->print);
+    WorldTrade_Print(work->messageWindow, 0, work->talkString, 0, 0, &work->print);
     GFL_StringBufFree(str);
 }
 

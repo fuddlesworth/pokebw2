@@ -108,11 +108,11 @@ static void WorldTournamentDownloadUtil_ListPrint(void *work, u32 index, PrintWi
 static void WorldTournamentDownloadUtil_ListSelect(void *work, u32 index, BOOL moved);
 static void WorldTournamentDownloadUtil_ListScroll(void *work, s16 delta);
 static void WorldTournamentDownloadUtil_PrintItem(TDownloadWork *work, u32 index, PrintWindow *window,
-                                                  MsgData *msgData);
+                                                  MsgData *messageData);
 static void WorldTournamentDownloadUtil_PrintItemAt(TDownloadWork *work, PrintWindow *window, PrintQueue *queue,
-                                                    MsgData *msgData, u32 msgId, u16 color, int y, u32 index);
+                                                    MsgData *messageData, u32 messageId, u16 color, int y, u32 index);
 static void WorldTournamentDownloadUtil_PrintItemLine(TDownloadWork *work, PrintWindow *window, PrintQueue *queue,
-                                                      MsgData *msgData, u32 msgId, u32 index);
+                                                      MsgData *messageData, u32 messageId, u32 index);
 static void WorldTournamentDownloadUtil_LoadPalettes(TDownloadWork *work);
 static void WorldTournamentDownloadUtil_ShowCursorBGs(TDownloadWork *work, BOOL show);
 static void WorldTournamentDownloadUtil_LoadTextPalette(TDownloadWork *work);
@@ -732,7 +732,7 @@ void WorldTournamentDownloadUtil_InitTaskMenu(TDownloadWork *work, int type) {
     init.height = 3;
     for (i = 0; i < count; i++) {
         work->menuItems[i].str = GFL_StringBufCreate(100, work->heapId);
-        GFL_MessageDataLoadStringBuffer(work->msgData[0], msgs[i], work->menuItems[i].str);
+        GFL_MessageDataLoadStringBuffer(work->messageData[0], msgs[i], work->menuItems[i].str);
         work->menuItems[i].color = 0x39e0;
         if (i == WORLD_TOURNAMENT_DOWNLOAD_MENU_RETURN_ITEM) {
             work->menuItems[i].type = APP_TASKMENU_ITEM_RETURN;
@@ -774,7 +774,7 @@ static void WorldTournamentDownloadUtil_PrintStream(TDownloadWork *work, int win
         work->streamString = NULL;
     }
     work->streamString =
-        GFL_MessageDataLoadStringBufferNew(work->msgData[0], sWorldTournamentDownloadMessages[message]);
+        GFL_MessageDataLoadStringBufferNew(work->messageData[0], sWorldTournamentDownloadMessages[message]);
     work->stream = PrintStream_Create(work->windows[window].window, 0, 0, work->streamString, work->font,
                                       TextSpeed_GetCurrentWait(), work->tcbEx, 4, work->heapId, 15);
 }
@@ -822,13 +822,13 @@ void WorldTournamentDownloadUtil_PrintMessage(TDownloadWork *work, int window, u
         }
         if (formatted == FALSE) {
             stringBuffer =
-                GFL_MessageDataLoadStringBufferNew(work->msgData[0], sWorldTournamentDownloadMessages[message]);
+                GFL_MessageDataLoadStringBufferNew(work->messageData[0], sWorldTournamentDownloadMessages[message]);
             WorldTournamentDownloadUtil_Print(work, window, 0, 0, stringBuffer, 0, 0x440);
             GFL_StringBufFree(stringBuffer);
             return;
         }
         record = work->record;
-        format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sWorldTournamentDownloadMessages[message]);
+        format = GFL_MessageDataLoadStringBufferNew(work->messageData[0], sWorldTournamentDownloadMessages[message]);
         name = GFL_StringBufCreate(128, work->heapId);
         stringBuffer = GFL_StringBufCreate(128, work->heapId);
         WorldTournamentDownloadSave_LoadString(work, record, WORLD_TOURNAMENT_DOWNLOAD_STRING_NAME, name);
@@ -887,18 +887,18 @@ void WorldTournamentDownloadUtil_PrintSlotInfo(TDownloadWork *work, int type, in
     buf = GFL_StringBufCreate(128, work->heapId);
     WorldTournamentDownloadSave_LoadString(work, data, WORLD_TOURNAMENT_DOWNLOAD_STRING_NAME, name);
     GFL_WordSetSetStringBuffer(work->wordSet, 0, name, 0, 1, 2);
-    format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], messages[0]);
+    format = GFL_MessageDataLoadStringBufferNew(work->messageData[0], messages[0]);
     GFL_WordSetFormatStringBuffer(work->wordSet, buf, format);
     WorldTournamentDownloadUtil_Print(work, 0, 112, 0, buf, 2, 0x31a0);
     GFL_StringBufFree(name);
     GFL_StringBufFree(format);
     GFL_StringBufFree(buf);
 
-    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], messages[1]);
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData[0], messages[1]);
     WorldTournamentDownloadUtil_Print(work, 1, 0, 0, stringBuffer, 0, 0x39e0);
     GFL_StringBufFree(stringBuffer);
 
-    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0],
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData[0],
                                                       sWorldTournamentDownloadRulesMsgs[data->rules.battleType & 3]);
     WorldTournamentDownloadUtil_Print(work, 2, 0, 0, stringBuffer, 0, 0x39e0);
     GFL_StringBufFree(stringBuffer);
@@ -908,7 +908,7 @@ void WorldTournamentDownloadUtil_PrintSlotInfo(TDownloadWork *work, int type, in
     WorldTournamentDownloadUtil_Print(work, 3, 0, 0, stringBuffer, 0, 0x39e0);
     GFL_StringBufFree(stringBuffer);
 
-    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], messages[2]);
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData[0], messages[2]);
     WorldTournamentDownloadUtil_Print(work, 4, 0, 0, stringBuffer, 0, 0x39e0);
     GFL_StringBufFree(stringBuffer);
 
@@ -1024,7 +1024,7 @@ static void WorldTournamentDownloadUtil_SaveListState(TDownloadWork *work) {
 static void WorldTournamentDownloadUtil_ListPrint(void *data, u32 index, PrintWindow *window, s16 y, BOOL firstBG) {
     TDownloadWork *work = data;
 
-    WorldTournamentDownloadUtil_PrintItem(work, index, window, work->msgData[0]);
+    WorldTournamentDownloadUtil_PrintItem(work, index, window, work->messageData[0]);
 }
 
 static void WorldTournamentDownloadUtil_ListSelect(void *data, u32 index, BOOL moved) {
@@ -1038,15 +1038,15 @@ static void WorldTournamentDownloadUtil_ListScroll(void *data, s16 delta) {
 }
 
 static void WorldTournamentDownloadUtil_PrintItem(TDownloadWork *work, u32 index, PrintWindow *window,
-                                                  MsgData *msgData) {
+                                                  MsgData *messageData) {
     PrintQueue *queue = FrameList_GetPrintQueue(work->list);
 
-    WorldTournamentDownloadUtil_PrintItemLine(work, window, queue, msgData, FrameList_GetValue(work->list, index),
+    WorldTournamentDownloadUtil_PrintItemLine(work, window, queue, messageData, FrameList_GetValue(work->list, index),
                                               index);
 }
 
 static void WorldTournamentDownloadUtil_PrintItemAt(TDownloadWork *work, PrintWindow *window, PrintQueue *queue,
-                                                    MsgData *msgData, u32 msgId, u16 color, int y, u32 index) {
+                                                    MsgData *messageData, u32 messageId, u16 color, int y, u32 index) {
     StrBuf *name;
     StrBuf *buf;
     StrBuf *format;
@@ -1056,7 +1056,7 @@ static void WorldTournamentDownloadUtil_PrintItemAt(TDownloadWork *work, PrintWi
     buf = GFL_StringBufCreate(128, work->heapId);
     WorldTournamentDownloadSave_LoadString(work, data, WORLD_TOURNAMENT_DOWNLOAD_STRING_NAME, name);
     GFL_WordSetSetStringBuffer(work->wordSet, 0, name, 0, 1, 2);
-    format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], 1);
+    format = GFL_MessageDataLoadStringBufferNew(work->messageData[0], 1);
     GFL_WordSetFormatStringBuffer(work->wordSet, buf, format);
     PrintWindow_Print(window, queue, 0, y, buf, work->font, color);
     GFL_StringBufFree(name);
@@ -1065,8 +1065,8 @@ static void WorldTournamentDownloadUtil_PrintItemAt(TDownloadWork *work, PrintWi
 }
 
 static void WorldTournamentDownloadUtil_PrintItemLine(TDownloadWork *work, PrintWindow *window, PrintQueue *queue,
-                                                      MsgData *msgData, u32 msgId, u32 index) {
-    WorldTournamentDownloadUtil_PrintItemAt(work, window, queue, msgData, msgId, 0x39e0, 4, index);
+                                                      MsgData *messageData, u32 messageId, u32 index) {
+    WorldTournamentDownloadUtil_PrintItemAt(work, window, queue, messageData, messageId, 0x39e0, 4, index);
 }
 
 void WorldTournamentDownloadUtil_MoveCursor(TDownloadWork *work, int type, int pos) {
@@ -1227,13 +1227,13 @@ void WorldTournamentDownloadUtil_PrintDetails(TDownloadWork *work, int type, int
     row = 0;
     do {
         if (none == TRUE) {
-            format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], 0xc);
+            format = GFL_MessageDataLoadStringBufferNew(work->messageData[0], 0xc);
             WorldTournamentDownloadUtil_Print(work, WORLD_TOURNAMENT_DOWNLOAD_WINDOW_DETAIL + row, 0, 0, format, 0,
                                               0x39e0);
             GFL_StringBufFree(format);
             break;
         }
-        format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sWorldTournamentDownloadDetailMsgs[tab]);
+        format = GFL_MessageDataLoadStringBufferNew(work->messageData[0], sWorldTournamentDownloadDetailMsgs[tab]);
         if (tab == WORLD_TOURNAMENT_DOWNLOAD_TAB_BANNED_POKEMON) {
             id = WorldTournamentDownloadSave_GetEntry(work, data, WORLD_TOURNAMENT_DOWNLOAD_ENTRY_SPECIES,
                                                       offset + 1 + i);
@@ -1252,7 +1252,7 @@ void WorldTournamentDownloadUtil_PrintDetails(TDownloadWork *work, int type, int
         if (i + 1 >= perPage) {
             break;
         }
-        format2 = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sWorldTournamentDownloadDetailMsgs[tab]);
+        format2 = GFL_MessageDataLoadStringBufferNew(work->messageData[0], sWorldTournamentDownloadDetailMsgs[tab]);
         if (tab == WORLD_TOURNAMENT_DOWNLOAD_TAB_BANNED_POKEMON) {
             id = WorldTournamentDownloadSave_GetEntry(work, data, WORLD_TOURNAMENT_DOWNLOAD_ENTRY_SPECIES,
                                                       (i + 2) + offset);
@@ -1362,7 +1362,7 @@ void WorldTournamentDownloadUtil_PrintTitle(TDownloadWork *work, int mode, int t
     } else if (mode == WORLD_TOURNAMENT_DOWNLOAD_MODE_DETAIL) {
         index = tab + 2;
     }
-    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData[0], sWorldTournamentDownloadTitleMsgs[index]);
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData[0], sWorldTournamentDownloadTitleMsgs[index]);
     WorldTournamentDownloadUtil_Print(work, WORLD_TOURNAMENT_DOWNLOAD_WINDOW_TITLE, 0, 4, stringBuffer, 0, 0x3c40);
     GFL_StringBufFree(stringBuffer);
 }
@@ -1432,7 +1432,7 @@ void WorldTournamentDownloadUtil_PrintSlotName(TDownloadWork *work, int type, in
     buf = GFL_StringBufCreate(128, work->heapId);
     WorldTournamentDownloadSave_LoadString(work, data, WORLD_TOURNAMENT_DOWNLOAD_STRING_NAME, name);
     GFL_WordSetSetStringBuffer(work->wordSet, 0, name, 0, 1, 2);
-    format = GFL_MessageDataLoadStringBufferNew(work->msgData[0], 1);
+    format = GFL_MessageDataLoadStringBufferNew(work->messageData[0], 1);
     GFL_WordSetFormatStringBuffer(work->wordSet, buf, format);
     WorldTournamentDownloadUtil_Print(work, WORLD_TOURNAMENT_DOWNLOAD_WINDOW_SLOT + slot, 0, 4, buf, 0, 0x39e2);
     GFL_StringBufFree(name);

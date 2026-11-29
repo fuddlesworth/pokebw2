@@ -23,8 +23,8 @@ typedef struct {
 // The event flag of the first hidden item, which HiddenItem.index is added to
 #define HIDDEN_ITEM_FLAG_START 0xb04
 
-u16 GetHiddenItemNoBySCRID(u16 scrId);
-u16 GetHiddenItemEventFlagNoBySCRID(u16 scrId);
+u16 GetHiddenItemNoBySCRID(u16 scriptId);
+u16 GetHiddenItemEventFlagNoBySCRID(u16 scriptId);
 void TryClearRepeatableHiddenItemFlags(EventWork *eventWork);
 // The table, for overlay 86
 const HiddenItem *GetHiddenItems(u16 *count);

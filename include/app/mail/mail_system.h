@@ -102,7 +102,7 @@ struct MailSystemWork {
     u8 blinkTarget;
     u8 blinkCurrent;
     MailEdit *edit;
-    MsgData *msgData;
+    MsgData *messageData;
     Font *font;
     u32 unk28[3];
     StrBuf *messageBuf;
@@ -117,7 +117,7 @@ struct MailSystemWork {
     CellActorUnit *cellUnit;
     u8 paddinga4[0x50];
     void *tcbBuffer;
-    TCBManager *tcbMgr;
+    TCBManager *tcbManager;
     TCB *blinkTask;
     TCBExManager *tcbEx;
     TCB *vblankTask;

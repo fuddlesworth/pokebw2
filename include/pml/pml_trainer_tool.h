@@ -84,10 +84,10 @@ typedef struct {
 
 // A field of a trainer's record (TRAINER_PARAM_*)
 u32 TrainerData_GetParam(int trainerId, TrainerDataParam param);
-BOOL TrainerMessage_CheckExists(int trainerId, u32 msgId, HeapID heapId);
+BOOL TrainerMessage_CheckExists(int trainerId, u32 messageId, HeapID heapId);
 // Loads the trainer's message of the type, or clears strbuf if it has none. Battle institution trainers only have types
 // 0 and 1, and any other type leaves strbuf as it was
-void TrainerMessage_Load(int trainerId, u32 msgId, StrBuf *stringBuffer, HeapID heapId);
+void TrainerMessage_Load(int trainerId, u32 messageId, StrBuf *stringBuffer, HeapID heapId);
 // 0 for a male class, 1 for a female one
 u8 TrainerClass_GetSex(u32 trainerClass);
 // The class's sprite in ARCID_TRSPRITE_FRONT, or with TRAINER_SPRITE_BACK in flags in ARCID_TRSPRITE_BACK

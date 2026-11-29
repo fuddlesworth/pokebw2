@@ -139,8 +139,8 @@ void BattleSetup_SetTrainerLocal(EncountSystem *encounterSystem, BtlSetup *setup
                                  u32 trainerId, u32 trainerId2, HeapID heapId);
 // The battle's encounter effect and music, against the wild species or the trainer
 void EventBattleCall_DecideEnvWild(s32 species, s32 form, s32 encounterMode, BOOL isDouble, Field *field,
-                                   u32 *encEffect, u16 *bgm);
-void EventBattleCall_DecideEnvTrainer(u32 trainerId, Field *field, u32 *encEffect, u16 *bgm);
+                                   u32 *encounterEffect, u16 *bgm);
+void EventBattleCall_DecideEnvTrainer(u32 trainerId, Field *field, u32 *encounterEffect, u16 *bgm);
 
 void EncounterSystem_CancelPhenomenon(EncountSystem *encounterSystem);
 BOOL EncounterState_CheckSpecialEncounterPosition(EncountSystem *encounter, const s16 *gridPosition);

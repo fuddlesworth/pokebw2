@@ -290,7 +290,8 @@ void MailBox_FreeFrames(MailBoxWork *work) {
 }
 
 void MailBox_LoadMessages(MailBoxView *view) {
-    view->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MAILBOX_MESSAGE_FILE, HEAPID_MAILBOX_VIEW);
+    view->messageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MAILBOX_MESSAGE_FILE, HEAPID_MAILBOX_VIEW);
     view->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_MAILBOX_VIEW);
     view->stringBuffer = GFL_StringBufCreate(0x400, HEAPID_MAILBOX_VIEW);
 }
@@ -298,7 +299,7 @@ void MailBox_LoadMessages(MailBoxView *view) {
 void MailBox_FreeMessages(MailBoxView *view) {
     GFL_StringBufFree(view->stringBuffer);
     GFL_WordSetSystemFree(view->wordSet);
-    GFL_MessageDataFree(view->msgData);
+    GFL_MessageDataFree(view->messageData);
 }
 
 void MailBox_CreateYesNoMenu(MailBoxWork *work) {
@@ -332,13 +333,13 @@ void MailBox_CreateMenuResources(MailBoxWork *work) {
         AppTaskMenuResource_Create(0, 5, work->font, work->view->printQueue, HEAPID_MAILBOX_VIEW);
     for (i = 0; i < 4; i++) {
         work->view->menuItems[i].str =
-            GFL_MessageDataLoadStringBufferNew(work->view->msgData, sMailBoxMainMenuItems[i].messageId);
+            GFL_MessageDataLoadStringBufferNew(work->view->messageData, sMailBoxMainMenuItems[i].messageId);
         work->view->menuItems[i].color = PRINT_COLOR(14, 15, 3);
         work->view->menuItems[i].type = sMailBoxMainMenuItems[i].type;
     }
     for (i = 0; i < 2; i++) {
         work->view->yesNoItems[i].str =
-            GFL_MessageDataLoadStringBufferNew(work->view->msgData, sMailBoxYesNoItems[i].messageId);
+            GFL_MessageDataLoadStringBufferNew(work->view->messageData, sMailBoxYesNoItems[i].messageId);
         work->view->yesNoItems[i].color = PRINT_COLOR(14, 15, 3);
         work->view->yesNoItems[i].type = sMailBoxYesNoItems[i].type;
     }

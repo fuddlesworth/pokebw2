@@ -222,7 +222,8 @@ static BOOL Drawing_Init(GameProc *proc, u32 *state, void *param, void *data) {
         MI_CpuFill8(work, 0, sizeof(DrawingWork));
         GFL_BGSystemCreate(HEAPID_DRAWING);
         work->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_DRAWING);
-        work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_DRAWING_BOARD, HEAPID_DRAWING);
+        work->messageData =
+            GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_DRAWING_BOARD, HEAPID_DRAWING);
         work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_DRAWING);
         Drawing_SetVRAMBanks();
         Drawing_InitBG();
@@ -339,7 +340,7 @@ static BOOL Drawing_Exit(GameProc *proc, u32 *state, void *param, void *data) {
         }
         Drawing_FreeWindows(work);
         Drawing_FreeBG();
-        GFL_MessageDataFree(work->msgData);
+        GFL_MessageDataFree(work->messageData);
         GFL_WordSetSystemFree(work->wordSet);
         GFL_FontFree(work->font);
         (*state)++;
@@ -528,7 +529,7 @@ static void Drawing_InitWork(DrawingWork *work) {
     work->menu = NULL;
     NetSystem_GetNetId();
     Drawing_SetNextSequence(work, DRAWING_SEQUENCE_MAIN);
-    GFL_MessageDataLoadStringBuffer(work->msgData, DrawingBoard_Text_Empty, work->endBuf);
+    GFL_MessageDataLoadStringBuffer(work->messageData, DrawingBoard_Text_Empty, work->endBuf);
     work->buffer = GFL_HeapAllocate(HEAPID_DRAWING, 0x3c00, FALSE, "oekaki.c", 0x31d);
     work->memberCount = 0;
 }
@@ -655,9 +656,9 @@ static void Drawing_CreateWindows(DrawingWork *work, GameProc *proc) {
     int i;
 
     BmpWindow_InitAllocator(HEAPID_DRAWING);
-    work->msgWindow = BmpWindow_CreateDynamic(0, 2, 1, 27, 4, 13, TRUE);
-    GFL_BitmapFill(BmpWindow_GetBitmap(work->msgWindow), 15);
-    PrintWindow_Init(&work->messagePrint, work->msgWindow);
+    work->messageWindow = BmpWindow_CreateDynamic(0, 2, 1, 27, 4, 13, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 15);
+    PrintWindow_Init(&work->messagePrint, work->messageWindow);
     work->drawWindow = BmpWindow_CreateDynamic(1, 1, 2, 30, 15, 0, TRUE);
     GFL_BitmapFill(BmpWindow_GetBitmap(work->drawWindow), 2);
     work->tcbManager = GFL_TCBExManagerCreate(HEAPID_DRAWING, HEAPID_DRAWING, 32, 32);
@@ -685,7 +686,7 @@ static void Drawing_FreeWindows(DrawingWork *work) {
         BmpWindow_Free(work->nameWindows[i]);
     }
     BmpWindow_Free(work->drawWindow);
-    BmpWindow_Free(work->msgWindow);
+    BmpWindow_Free(work->messageWindow);
     BmpWindow_FreeAllocator();
 }
 
@@ -947,14 +948,14 @@ static int Drawing_SequenceEndSelect(DrawingWork *work, int seq) {
             Drawing_PrintMessage(work, DrawingBoard_Text_IfLeaderDropsOut, TRUE);
         } else {
             Drawing_SetNextSequence(work, DRAWING_SEQUENCE_END_REQUEST);
-            BmpWindow_ClearFrame(work->msgWindow, 2);
+            BmpWindow_ClearFrame(work->messageWindow, 2);
         }
         BmpWindow_TransferNow(work->drawWindow);
         break;
     case DRAWING_MENU_NUMBER:
         Drawing_SetNextSequence(work, DRAWING_SEQUENCE_MAIN);
         Drawing_SetEndButton(work->endButton, FALSE);
-        BmpWindow_ClearFrame(work->msgWindow, 2);
+        BmpWindow_ClearFrame(work->messageWindow, 2);
         BmpWindow_TransferNow(work->drawWindow);
         if (NetSystem_GetNetId() == 0) {
             DrawingComm_LimitEntry(work, 1);
@@ -1072,7 +1073,7 @@ static int Drawing_SequenceParentEndSelect(DrawingWork *work, int seq) {
     case DRAWING_MENU_NUMBER:
         Drawing_SetNextSequence(work, DRAWING_SEQUENCE_MAIN);
         Drawing_SetEndButton(work->endButton, FALSE);
-        BmpWindow_ClearFrame(work->msgWindow, 2);
+        BmpWindow_ClearFrame(work->messageWindow, 2);
         if (NetSystem_GetNetId() == 0) {
             DrawingComm_LimitEntry(work, 1);
             work->banFlag = DRAWING_BAN_NONE;
@@ -1594,11 +1595,11 @@ static BOOL Drawing_UpdateMembers(DrawingWork *work) {
 static void Drawing_PrintMessage(DrawingWork *work, int messageId, BOOL stream) {
     StrBuf *format = GFL_StringBufCreate(80, HEAPID_DRAWING);
 
-    GFL_MessageDataLoadStringBuffer(work->msgData, messageId, format);
+    GFL_MessageDataLoadStringBuffer(work->messageData, messageId, format);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->messageBuf, format);
     GFL_StringBufFree(format);
-    GFL_BitmapFill(BmpWindow_GetBitmap(work->msgWindow), 15);
-    BmpWindow_DrawFrame(work->msgWindow, FALSE, 1, 10);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->messageWindow), 15);
+    BmpWindow_DrawFrame(work->messageWindow, FALSE, 1, 10);
     if (work->stream != NULL) {
         PrintStream_Delete(work->stream);
         work->stream = NULL;
@@ -1607,10 +1608,10 @@ static void Drawing_PrintMessage(DrawingWork *work, int messageId, BOOL stream) 
         PrintWindow_Print(&work->messagePrint, work->printQueue, 0, 0, work->messageBuf, work->font,
                           DRAWING_COLOR_TEXT);
     } else {
-        work->stream = PrintStream_Create(work->msgWindow, 0, 0, work->messageBuf, work->font,
+        work->stream = PrintStream_Create(work->messageWindow, 0, 0, work->messageBuf, work->font,
                                           TextSpeed_GetCurrentWait(), work->tcbManager, 1, HEAPID_DRAWING, 0xf0f);
     }
-    BmpWindow_TransferNow(work->msgWindow);
+    BmpWindow_TransferNow(work->messageWindow);
 }
 
 static BOOL Drawing_IsMessageDone(DrawingWork *work) {
@@ -1634,7 +1635,7 @@ static BOOL Drawing_IsMessageDone(DrawingWork *work) {
 }
 
 static void Drawing_ClearMessage(DrawingWork *work) {
-    BmpWindow_ClearFrame(work->msgWindow, 0);
+    BmpWindow_ClearFrame(work->messageWindow, 0);
 }
 
 // The parent's: lets up to `limit` more players enter
@@ -1797,7 +1798,7 @@ static AppTaskMenu *Drawing_CreateMenu(DrawingWork *work) {
 
     work->menuResource = AppTaskMenuResource_Create(0, 2, work->font, work->printQueue, HEAPID_DRAWING);
     for (i = 0; i < 2; i++) {
-        work->menuItems[i].str = GFL_MessageDataLoadStringBufferNew(work->msgData, sDrawingMenuItems[i].messageId);
+        work->menuItems[i].str = GFL_MessageDataLoadStringBufferNew(work->messageData, sDrawingMenuItems[i].messageId);
         work->menuItems[i].color = PRINT_COLOR(14, 15, 3);
         work->menuItems[i].type = sDrawingMenuItems[i].type;
     }

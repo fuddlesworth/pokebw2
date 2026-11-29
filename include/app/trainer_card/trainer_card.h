@@ -142,13 +142,13 @@ typedef struct {
     void *scriptResource;
     NNSG2dScreenData *screenData;
     u8 padding31FC[8];
-    void *palRes;
+    void *paletteResource;
     NNSG2dPaletteData *paletteData;
     int paletteFrame;
     TCB *vblankTask;
     TCBExManager *tcbList;
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     StrBuf *numberBuf;
     StrBuf *colonBuf;

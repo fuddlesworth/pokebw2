@@ -41,20 +41,20 @@ u32 MessageSearch_Find(MessageSearch *search, u32 file, u32 unused, StrBuf *pref
     u32 line;
     u32 stored;
     u32 lineCount;
-    MsgData *msgData;
+    MsgData *messageData;
     u32 length = GFL_StringBufGetCharCount(prefix);
 
     MIi_CpuClear32(0xffffffff, results, max * sizeof(MessageSearchResult));
     if (length != 0) {
         lineCount = GFL_MessageDataGetLineCount(search->files[file]);
-        msgData = search->files[file];
+        messageData = search->files[file];
         line = 0;
         stored = 0;
         for (;;) {
             if (line >= lineCount || stored >= max) {
                 break;
             }
-            GFL_MessageDataLoadStringBuffer(msgData, line, search->line);
+            GFL_MessageDataLoadStringBuffer(messageData, line, search->line);
             if (StartsWith(prefix, search->line, GFL_StringBufGetCharCount(prefix))) {
                 if (stored < max) {
                     results[stored].file = file;

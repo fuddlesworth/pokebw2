@@ -156,7 +156,7 @@ typedef struct {
     s16 offsetB;
     BmpWin *windows[2];
     Font *font;
-    MsgData *msgData;
+    MsgData *messageData;
     u8 reserved[16];
     WordSet *wordSet;
     TCB *vblankTask;
@@ -233,7 +233,7 @@ struct IrcRankingWork {
     IrcAppBar *button;
     Font *font;
     PrintQueue *queue;
-    MsgData *msgData;
+    MsgData *messageData;
     BmpOamSys *bmpOam;
     GameData *gameData;
     IrcRankingLabel *labels[LABEL_COUNT];
@@ -279,7 +279,7 @@ static IrcRankingBG *IrcRankingGraphic_GetBG(IrcRankingGraphic *graphic);
 static CellActorUnit *IrcRankingGraphic_GetUnit(IrcRankingGraphic *graphic);
 static void IrcRankingGraphic_VBlank(TCB *tcb, void *data);
 static void IrcRankingList_Init(IrcRankingList *list, u8 bg1, u8 bg2, u8 bg5, u8 bg6, IrcRankingBG *bg,
-                                CellActorUnit *unit, MsgData *msgData, IrcRankingData *ranking, HeapID heapId);
+                                CellActorUnit *unit, MsgData *messageData, IrcRankingData *ranking, HeapID heapId);
 static void IrcRankingList_Free(IrcRankingList *list);
 static void IrcRankingList_Settle(IrcRankingList *list);
 static void IrcRankingList_Move(IrcRankingList *list, s16 delta);
@@ -290,7 +290,7 @@ static void IrcRankingList_Redraw(IrcRankingList *list);
 static void IrcRankingList_Transfer(IrcRankingList *list);
 static void IrcRankingList_VBlank(TCB *tcb, void *data);
 static void IrcRankingRow_Init(IrcRankingRow *row, const IrcRankingEntry *entry, CellActorUnit *unit, u32 mainPalette,
-                               u32 subPalette, MsgData *msgData, Font *font, WordSet *wordSet,
+                               u32 subPalette, MsgData *messageData, Font *font, WordSet *wordSet,
                                const IrcRankingScreens *screens, s16 mainY, s16 subY, HeapID heapId);
 static void IrcRankingRow_Free(IrcRankingRow *row);
 static void IrcRankingRow_Draw(IrcRankingRow *row, BmpWin *window, u8 bg, u16 tileY);
@@ -323,7 +323,7 @@ static IrcRankingLabel *IrcRankingLabel_Create(const CellActorSetup *setup, u8 w
                                                u8 paletteOffset, u32 surface, BmpOamSys *oam, PrintQueue *queue,
                                                HeapID heapId);
 static void IrcRankingLabel_Free(IrcRankingLabel *label);
-static void IrcRankingLabel_PrintMessage(IrcRankingLabel *label, MsgData *msgData, u32 msgId, Font *font);
+static void IrcRankingLabel_PrintMessage(IrcRankingLabel *label, MsgData *messageData, u32 messageId, Font *font);
 static void IrcRankingLabel_SetColor(IrcRankingLabel *label, u16 color);
 static void IrcRankingLabel_SetPosition(IrcRankingLabel *label, int x, int y, int align);
 static BOOL IrcRankingLabel_Update(IrcRankingLabel *label);
@@ -408,7 +408,7 @@ static BOOL IrcRanking_Init(GameProc *proc, u32 *state, void *param, void *data)
     }
     work->queue = PrintQueue_CreateDefault(HEAP_ID);
     work->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAP_ID);
-    work->msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_RANKING, HEAP_ID);
+    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_RANKING, HEAP_ID);
     work->ranking = IrcRankingData_Create(work->gameData, HEAP_ID);
     IrcRankingGraphic_Create(&work->graphic, work->gameData, HEAP_ID);
     work->bmpOam = BmpOam_Init(HEAP_ID, IrcRankingGraphic_GetUnit(&work->graphic));
@@ -416,7 +416,7 @@ static BOOL IrcRanking_Init(GameProc *proc, u32 *state, void *param, void *data)
     IrcRankingTouch_Init(&work->touch, HEAP_ID);
     IrcRankingFling_Init(&work->fling);
     IrcRankingList_Init(&work->list, 1, 2, 5, 6, IrcRankingGraphic_GetBG(&work->graphic),
-                        IrcRankingGraphic_GetUnit(&work->graphic), work->msgData, work->ranking, HEAP_ID);
+                        IrcRankingGraphic_GetUnit(&work->graphic), work->messageData, work->ranking, HEAP_ID);
     work->button =
         IrcAppBar_Create(2, IrcRankingGraphic_GetUnit(&work->graphic), 4, 13, 0, 2, work->font, work->queue, HEAP_ID);
     arc = GFL_ArcSystemCreateFileHandle(ARCID_FONT, HEAP_ID);
@@ -434,7 +434,7 @@ static BOOL IrcRanking_Init(GameProc *proc, u32 *state, void *param, void *data)
                                                  work->palette, 0, 0, work->bmpOam, work->queue, HEAP_ID);
         IrcRankingLabel_SetColor(work->labels[i], LABEL_COLOR);
         IrcRankingLabel_SetPosition(work->labels[i], 0, 0, LABEL_ALIGN_CENTER);
-        IrcRankingLabel_PrintMessage(work->labels[i], work->msgData, i + 1, work->font);
+        IrcRankingLabel_PrintMessage(work->labels[i], work->messageData, i + 1, work->font);
     }
     return TRUE;
 }
@@ -456,7 +456,7 @@ static BOOL IrcRanking_Exit(GameProc *proc, u32 *state, void *param, void *data)
     BmpOam_Exit(work->bmpOam);
     IrcRankingGraphic_Free(&work->graphic);
     IrcRankingData_Free(work->ranking);
-    GFL_MessageDataFree(work->msgData);
+    GFL_MessageDataFree(work->messageData);
     GFL_FontFree(work->font);
     PrintQueue_Free(work->queue);
     if (rankingParam->gsys == NULL) {
@@ -640,7 +640,7 @@ static void IrcRanking_StepScrollToLatest(IrcRankingStepMan *mgr, int *state, Ir
 }
 
 static void IrcRankingBG_Init(IrcRankingBG *bg, GameData *gameData, HeapID heapId) {
-    MsgData *msgData;
+    MsgData *messageData;
     Font *font;
     StrBuf *format;
     int i;
@@ -670,15 +670,15 @@ static void IrcRankingBG_Init(IrcRankingBG *bg, GameData *gameData, HeapID heapI
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0x1c0, 0x20, heapId);
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_SUB_BG, 0x1c0, 0x20, heapId);
     GFL_ArcToolFree(bg->arc);
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_RANKING, heapId);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_IR_RANKING, heapId);
     font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, heapId);
     bg->titleWindow = BmpWindow_CreateDynamic(0, 3, 1, 26, 2, 14, TRUE);
     GFL_BitmapFill(BmpWindow_GetBitmap(bg->titleWindow), 15);
-    format = GFL_MessageDataLoadStringBufferNew(msgData, IrRanking_Text_SFeelingRanking);
+    format = GFL_MessageDataLoadStringBufferNew(messageData, IrRanking_Text_SFeelingRanking);
     IrcRanking_PrintCentered(bg->titleWindow, format, GetGameDataPlayerInfo(gameData), font);
     GFL_StringBufFree(format);
     GFL_FontFree(font);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
     BmpWindow_FlushChar(bg->titleWindow);
     BmpWindow_FlushMap(bg->titleWindow);
     GFL_BGSystemLoadScript(0);
@@ -783,7 +783,7 @@ static void IrcRankingGraphic_VBlank(TCB *tcb, void *data) {
 }
 
 static void IrcRankingList_Init(IrcRankingList *list, u8 bg1, u8 bg2, u8 bg5, u8 bg6, IrcRankingBG *bg,
-                                CellActorUnit *unit, MsgData *msgData, IrcRankingData *ranking, HeapID heapId) {
+                                CellActorUnit *unit, MsgData *messageData, IrcRankingData *ranking, HeapID heapId) {
     ArcTool *arc;
     u32 i;
 
@@ -796,7 +796,7 @@ static void IrcRankingList_Init(IrcRankingList *list, u8 bg1, u8 bg2, u8 bg5, u8
     list->ranking = ranking;
     list->count = IrcRankingData_GetCount(ranking);
     list->font = GFL_FontCreate(ARCID_FONT, 0, 0, TRUE, heapId);
-    list->msgData = msgData;
+    list->messageData = messageData;
     list->wordSet = GFL_WordSetSystemCreateDefault(heapId);
     IrcRankingScreens_Init(&list->screens, bg, heapId);
     arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEICON, heapId);
@@ -807,7 +807,7 @@ static void IrcRankingList_Init(IrcRankingList *list, u8 bg1, u8 bg2, u8 bg5, u8
     GFL_ArcToolFree(arc);
     for (i = 0; i < IrcRankingData_GetCount(ranking); i++) {
         IrcRankingRow_Init(&list->rows[i], &ranking->entries[i], unit, list->iconPalettes[0], list->iconPalettes[1],
-                           list->msgData, list->font, list->wordSet, &list->screens, i * ROW_HEIGHT + 82,
+                           list->messageData, list->font, list->wordSet, &list->screens, i * ROW_HEIGHT + 82,
                            i * ROW_HEIGHT - 112, heapId);
     }
     list->windows[0] = BmpWindow_CreateDynamic(bg2, 0, 0, 32, 32, 14, TRUE);
@@ -1013,7 +1013,7 @@ static void IrcRankingList_VBlank(TCB *tcb, void *data) {
 }
 
 static void IrcRankingRow_Init(IrcRankingRow *row, const IrcRankingEntry *entry, CellActorUnit *unit, u32 mainPalette,
-                               u32 subPalette, MsgData *msgData, Font *font, WordSet *wordSet,
+                               u32 subPalette, MsgData *messageData, Font *font, WordSet *wordSet,
                                const IrcRankingScreens *screens, s16 mainY, s16 subY, HeapID heapId) {
     StrBuf *rankFormat;
     StrBuf *valueFormat;
@@ -1036,9 +1036,9 @@ static void IrcRankingRow_Init(IrcRankingRow *row, const IrcRankingEntry *entry,
     valueFormat = GFL_StringBufCreate(32, heapId);
     countFormat = GFL_StringBufCreate(32, heapId);
     text = GFL_StringBufCreate(32, heapId);
-    GFL_MessageDataLoadStringBuffer(msgData, 5, rankFormat);
-    GFL_MessageDataLoadStringBuffer(msgData, 7, valueFormat);
-    GFL_MessageDataLoadStringBuffer(msgData, 8, countFormat);
+    GFL_MessageDataLoadStringBuffer(messageData, 5, rankFormat);
+    GFL_MessageDataLoadStringBuffer(messageData, 7, valueFormat);
+    GFL_MessageDataLoadStringBuffer(messageData, 8, countFormat);
     WordSetNumber(wordSet, 0, entry->rank, 2, 0, TRUE);
     WordSetNumber(wordSet, 2, entry->value, 3, 0, TRUE);
     WordSetNumber(wordSet, 3, entry->count, 3, 0, TRUE);
@@ -1479,11 +1479,11 @@ static void IrcRankingLabel_Free(IrcRankingLabel *label) {
     GFL_HeapFree(label);
 }
 
-static void IrcRankingLabel_PrintMessage(IrcRankingLabel *label, MsgData *msgData, u32 msgId, Font *font) {
+static void IrcRankingLabel_PrintMessage(IrcRankingLabel *label, MsgData *messageData, u32 messageId, Font *font) {
     IrcRankingPoint pos;
 
     GFL_BitmapFill(label->bitmap, label->color & 0x1f);
-    GFL_MessageDataLoadStringBuffer(msgData, msgId, label->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(messageData, messageId, label->stringBuffer);
     IrcRankingLabel_GetPosition(label, font, &pos);
     PrintQueue_PrintColor(label->queue, label->bitmap, pos.x, pos.y, label->stringBuffer, font, label->color);
     label->busy = TRUE;

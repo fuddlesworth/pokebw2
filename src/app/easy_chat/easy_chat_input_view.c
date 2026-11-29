@@ -55,7 +55,7 @@ struct PMSInputView {
     PMSIVMenu *menu;
     // The two colors of the edit area's text
     GXRgb colors[2];
-    BmpWin *msgWin;
+    BmpWin *messageWindow;
     BOOL messagePrinting;
     // 1 while the cursor is on the buttons
     u8 status;
@@ -351,8 +351,8 @@ static void EasyChatInputView_CommandInit(TCB *tcb, void *data) {
     GFL_BGSystemLoadArcNCGRStatic(arc, 18, 7, 0, 0, FALSE, HEAPID_EASY_CHAT_INPUT);
     loadBGScreenToVramByFileNoReserveNegAlign(arc, 24, 7, 0, 0, FALSE, HEAPID_EASY_CHAT_INPUT);
     GFL_BGSystemSetScriptPaletteNumber(7, 0, 0, 32, 32, 5);
-    cwk->vwk->msgWin = BmpWindow_CreateDynamic(7, 3, 5, 26, 7, 5, TRUE);
-    GFL_BitmapFill(BmpWindow_GetBitmap(cwk->vwk->msgWin), 7);
+    cwk->vwk->messageWindow = BmpWindow_CreateDynamic(7, 3, 5, 26, 7, 5, TRUE);
+    GFL_BitmapFill(BmpWindow_GetBitmap(cwk->vwk->messageWindow), 7);
     cwk->vwk->messagePrinting = FALSE;
     if (EasyChatInput_HasStartSentence(cwk->mwk) ||
         EasyChatInput_GetInputMode(cwk->mwk) != EASY_CHAT_INPUT_MODE_SENTENCE) {
@@ -405,7 +405,7 @@ static void EasyChatInputView_CommandQuit(TCB *tcb, void *data) {
         break;
     case EASY_CHAT_INPUT_VIEW_QUIT_STEP_WAIT_FADE:
         if (GFL_WipeIsFinished()) {
-            BmpWindow_Free(cwk->vwk->msgWin);
+            BmpWindow_Free(cwk->vwk->messageWindow);
             EasyChatInputViewEdit_Delete(cwk->vwk->edit);
             EasyChatInputViewCategory_Delete(cwk->vwk->category);
             EasyChatInputViewWordWindow_Delete(cwk->vwk->wordWindow);
@@ -1394,40 +1394,40 @@ u32 EasyChatInputView_GetWordWindowScrollBarPosition(PMSInputView *vwk, u32 coun
 }
 
 void EasyChatInputView_SetLowerScreen(PMSInputView *vwk, BOOL categories) {
-    u32 fileId, palOffset;
+    u32 fileId, paletteOffset;
 
     if (categories) {
         fileId = 29;
-        palOffset = 0x60;
+        paletteOffset = 0x60;
     } else {
         fileId = 28;
-        palOffset = 0;
+        paletteOffset = 0;
     }
-    GFL_G2DIOLoadNSCRAsync(vwk->arc, fileId, 3, 0, palOffset, 0, FALSE, HEAPID_EASY_CHAT_INPUT);
+    GFL_G2DIOLoadNSCRAsync(vwk->arc, fileId, 3, 0, paletteOffset, 0, FALSE, HEAPID_EASY_CHAT_INPUT);
     vwk->lowerScreenChanged = TRUE;
     vwk->lowerScreenCategories = categories;
 }
 
 static void EasyChatInputView_PrintMessage(EasyChatInputViewCommandWork *cwk, u32 msg) {
     u32 messageIds[] = { 22, 23, 27, 24, 25, 26 };
-    MsgData *msgData;
+    MsgData *messageData;
     StrBuf *str;
 
-    GFL_BitmapFill(BmpWindow_GetBitmap(cwk->vwk->msgWin), 7);
-    msgData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, EASY_CHAT_INPUT_VIEW_MESSAGE_FILE,
-                                        HEAPID_EASY_CHAT_INPUT);
-    str = GFL_MessageDataLoadStringBufferNew(msgData, messageIds[msg]);
-    PrintQueue_PrintColor(cwk->vwk->printQueue, BmpWindow_GetBitmap(cwk->vwk->msgWin), 2, 4, str, cwk->vwk->font,
+    GFL_BitmapFill(BmpWindow_GetBitmap(cwk->vwk->messageWindow), 7);
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, EASY_CHAT_INPUT_VIEW_MESSAGE_FILE,
+                                            HEAPID_EASY_CHAT_INPUT);
+    str = GFL_MessageDataLoadStringBufferNew(messageData, messageIds[msg]);
+    PrintQueue_PrintColor(cwk->vwk->printQueue, BmpWindow_GetBitmap(cwk->vwk->messageWindow), 2, 4, str, cwk->vwk->font,
                           PRINT_COLOR(14, 15, 7));
     cwk->vwk->messagePrinting = TRUE;
     GFL_StringBufFree(str);
-    GFL_MessageDataFree(msgData);
+    GFL_MessageDataFree(messageData);
 }
 
 static void EasyChatInputView_FlushMessage(PMSInputView *vwk) {
     if (vwk->messagePrinting) {
-        if (!PrintQueue_IsBitmapPending(vwk->printQueue, BmpWindow_GetBitmap(vwk->msgWin))) {
-            BmpWindow_Transfer(vwk->msgWin);
+        if (!PrintQueue_IsBitmapPending(vwk->printQueue, BmpWindow_GetBitmap(vwk->messageWindow))) {
+            BmpWindow_Transfer(vwk->messageWindow);
             vwk->messagePrinting = FALSE;
         }
     }

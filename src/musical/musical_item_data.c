@@ -11,20 +11,20 @@
 // The file of ARCID_MUSICAL_ITEM that holds the table, after the props' textures
 #define MUSICAL_ITEM_DATA_FILE 101
 
-MusItemData *MusicalItemData_Init(HeapID heapId) {
-    MusItemData *items = GFL_HeapAllocate(heapId, sizeof(MusItemData), FALSE, "mus_item_data.c", 71);
+MusicalItemTable *MusicalItemData_Init(HeapID heapId) {
+    MusicalItemTable *items = GFL_HeapAllocate(heapId, sizeof(MusicalItemTable), FALSE, "mus_item_data.c", 71);
 
     items->data = GFL_ArcSystemReadHeapNewLZ(ARCID_MUSICAL_ITEM, MUSICAL_ITEM_DATA_FILE, FALSE, heapId);
     items->items = items->data;
     return items;
 }
 
-void MusicalItemData_Free(MusItemData *items) {
+void MusicalItemData_Free(MusicalItemTable *items) {
     GFL_HeapFree(items->data);
     GFL_HeapFree(items);
 }
 
-MusicalItemData *MusicalItemData_GetItem(MusItemData *items, u16 itemId) {
+MusicalItemData *MusicalItemData_GetItem(MusicalItemTable *items, u16 itemId) {
     return &items->items[itemId];
 }
 
@@ -201,14 +201,14 @@ s32 MusicalItemData_GetPositionGroup(s32 pos) {
     return 9;
 }
 
-u32 MusicalItemData_GetKind(MusItemData *items, u16 itemId) {
+u32 MusicalItemData_GetKind(MusicalItemTable *items, u16 itemId) {
     return MusicalItemData_GetItem(items, itemId)->kind;
 }
 
-u8 MusicalItemData_GetEffect(MusItemData *items, u16 itemId) {
+u8 MusicalItemData_GetEffect(MusicalItemTable *items, u16 itemId) {
     return MusicalItemData_GetItem(items, itemId)->effect;
 }
 
-u8 MusicalItemData_GetCategory(MusItemData *items, u16 itemId) {
+u8 MusicalItemData_GetCategory(MusicalItemTable *items, u16 itemId) {
     return MusicalItemData_GetItem(items, itemId)->category;
 }

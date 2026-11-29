@@ -42,7 +42,7 @@ typedef struct {
     Font *font;
     PokeDexSave *pokedex;
     PrintQueue *printQueue;
-    MsgData *msgData;
+    MsgData *messageData;
     MsgData *speciesNames;
     MsgData *abilityNames;
     MsgData *abilityInfo;

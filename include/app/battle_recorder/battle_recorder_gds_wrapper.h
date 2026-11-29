@@ -118,7 +118,7 @@ struct GdsWrapperWork {
     int recv_wait_request;
     // The kind of the search, POKE_NET_GDS_BATTLEDATA_SEARCHTYPE_*
     u32 searchType;
-    MsgData *msgData;
+    MsgData *messageData;
     WordSet *wordSet;
     StrBuf *stringBuf;
     GdsWrapperSubProc sub;

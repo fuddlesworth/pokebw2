@@ -80,7 +80,7 @@ void PokedexListBmp_Update(PokedexListWork *work) {
 }
 
 static void PokedexListBmp_Print(PokedexListWork *work, u32 window, u32 msg, u32 x, u32 y, u16 color, u32 align) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData, msg);
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, msg);
 
     PrintStringAligned(&work->windows[window], work->printQueue, x, y, stringBuffer, work->font, color, align);
     GFL_StringBufFree(stringBuffer);
@@ -88,7 +88,7 @@ static void PokedexListBmp_Print(PokedexListWork *work, u32 window, u32 msg, u32
 
 // Prints a message with the word set's words
 static void PokedexListBmp_PrintFormat(PokedexListWork *work, u32 window, u32 msg, u32 x, u32 y, u16 color, u32 align) {
-    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData, msg);
+    StrBuf *stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, msg);
 
     GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBuffer, stringBuffer);
     PrintStringAligned(&work->windows[window], work->printQueue, x, y, work->stringBuffer, work->font, color, align);
@@ -221,7 +221,7 @@ void PokedexListBmp_PrintItem(PokedexListWork *work, PrintWindow *window, StrBuf
     if (PokemonDex_GetMode(work->param->pokedex) != DEX_NATIONAL) {
         number = work->regionalNumbers[number];
     }
-    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->msgData, PokedexList_Text_Empty_4);
+    stringBuffer = GFL_MessageDataLoadStringBufferNew(work->messageData, PokedexList_Text_Empty_4);
     WordSetNumber(work->wordSet, 0, number, 3, 2, TRUE);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->stringBuffer, stringBuffer);
     GFL_StringBufFree(stringBuffer);

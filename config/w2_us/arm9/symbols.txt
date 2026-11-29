@@ -9053,7 +9053,7 @@ sWipe kind:bss addr:0x021416a4
 sSubBrightness kind:bss addr:0x021417fc
 sMainBrightness kind:bss addr:0x0214181c
 sInfoWindow kind:bss addr:0x0214183c
-GameBeaconSys kind:bss addr:0x02141840
+gGameBeaconSystem kind:bss addr:0x02141840
 sRingtoneSystem kind:bss addr:0x02141844
 sCDemoParam kind:bss addr:0x02141848
 sBootScreensParam kind:bss addr:0x0214184c

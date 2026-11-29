@@ -202,7 +202,7 @@ typedef struct {
     u8 count;
     u32 paletteMask;
     PaletteFade *fade;
-    TCBManager *tcbMgr;
+    TCBManager *tcbManager;
 } CGearSwFlash;
 
 typedef void (*CGearSwStateFunction)(CGearSw *work);
@@ -230,7 +230,7 @@ struct CGearSw {
     CGearSwCallback callback;
     void *callbackWork;
     TCBExManager *tcbExManager;
-    TCBManager *tcbMgr;
+    TCBManager *tcbManager;
     TCB *vblankTcb;
     TCBEx *noticeTask;
     void *tcbManagerBuffer;
@@ -2148,8 +2148,8 @@ static void CGearSw_SleepCallback(void *data) {
     CGearSw_SetNotice(work, NOTICE_NONE);
     GFL_TCBExManagerFreeTasks(work->tcbExManager);
     CGearSw_StopFade(work);
-    if (work->tcbMgr != NULL) {
-        GFL_TCBManagerUpdate(work->tcbMgr);
+    if (work->tcbManager != NULL) {
+        GFL_TCBManagerUpdate(work->tcbManager);
     }
     CGearSw_HidePanels(work);
     work->sleep = SLEEP_ASLEEP;
@@ -2188,7 +2188,7 @@ static void CGearSw_Init(CGearSw *work, CGearSettings *settings, FieldSubscreen 
     work->tcbExManager = GFL_TCBExManagerCreate(work->heapId, work->heapId, 16, 0x80);
     work->tcbManagerBuffer =
         GFL_HeapAllocate(work->heapId, GFL_TCBManagerCalculationAllocSize(4), TRUE, "c_gear_sw.c", 4088);
-    work->tcbMgr = GFL_TCBManagerCreate(4, work->tcbManagerBuffer);
+    work->tcbManager = GFL_TCBManagerCreate(4, work->tcbManagerBuffer);
     if (startup) {
         CGearSw_SetStateDebug(work, CGearSw_StateFlash, 4092);
     } else {
@@ -2244,7 +2244,7 @@ static void CGearSw_Exit(CGearSw *work) {
     GFL_NetResetIconPosition();
     GFL_NetSetIconScreen(FALSE, work->heapId);
     GFL_TCBRemove(work->vblankTcb);
-    GFL_TCBManagerDelete(work->tcbMgr);
+    GFL_TCBManagerDelete(work->tcbManager);
     GFL_HeapFree(work->tcbManagerBuffer);
     GFL_TCBExManagerFreeTasks(work->tcbExManager);
     GFL_TCBExManagerFree(work->tcbExManager);
@@ -2315,8 +2315,8 @@ void CGearSw_Update(CGearSw *work, BOOL active) {
     if (work->tcbExManager != NULL) {
         GFL_TCBExManagerUpdate(work->tcbExManager);
     }
-    if (work->tcbMgr != NULL) {
-        GFL_TCBManagerUpdate(work->tcbMgr);
+    if (work->tcbManager != NULL) {
+        GFL_TCBManagerUpdate(work->tcbManager);
     }
 }
 
@@ -2536,7 +2536,7 @@ static void CGearSw_UpdateAlert(CGearSw *work) {
 
 static void CGearSwFlash_Init(CGearSw *work, CGearSwFlash *flash) {
     flash->fade = work->fade;
-    flash->tcbMgr = work->tcbMgr;
+    flash->tcbManager = work->tcbManager;
 }
 
 static void CGearSwFlash_Exit(CGearSwFlash *flash) {

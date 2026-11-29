@@ -55,13 +55,13 @@ void HallOfFamePCBmp_PutTitle(HallOfFamePCWork *work) {
     GFL_BitmapFill(BmpWindow_GetBitmap(work->win[HALL_OF_FAME_PC_BMP_WINDOW_TITLE].window), 0);
 
     if (work->param->mode == HALL_OF_FAME_PC_MODE_FIRST_CLEAR) {
-        StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData, HallOfFamePc_Text_CompletedFirstAdventure);
+        StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, HallOfFamePc_Text_CompletedFirstAdventure);
 
         PrintStringAligned(&work->win[HALL_OF_FAME_PC_BMP_WINDOW_TITLE], work->printQueue, 0, 0, str, work->font,
                            HALL_OF_FAME_PC_BMP_COLOR_BLACK, PRINT_ALIGN_LEFT);
         GFL_StringBufFree(str);
     } else {
-        StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData, HallOfFamePc_Text_HallFameNo);
+        StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, HallOfFamePc_Text_HallFameNo);
 
         WordSetNumber(work->wordSet, 0, team->number, 4, 0, TRUE);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, str);
@@ -71,7 +71,7 @@ void HallOfFamePCBmp_PutTitle(HallOfFamePCWork *work) {
     }
 
     {
-        StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->msgData, HallOfFamePc_Text_20);
+        StrBuf *str = GFL_MessageDataLoadStringBufferNew(work->messageData, HallOfFamePc_Text_20);
 
         WordSetNumber(work->wordSet, 0, team->date.year, 2, 2, TRUE);
         WordSetNumber(work->wordSet, 1, team->date.month, 2, 2, TRUE);
@@ -98,13 +98,13 @@ void HallOfFamePCBmp_PutPage(HallOfFamePCWork *work) {
     GFL_BitmapFill(work->pageBitmap, 0);
 
     // The slash in the middle, the page before it and the number of pages after it
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, HallOfFamePc_Text_Empty);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, HallOfFamePc_Text_Empty);
     slashWidth = GFL_FontGetBlockWidth(str, work->font, 0);
     x = (40 - slashWidth) / 2;
     GFL_TextRendererDrawToBitmapEx(work->pageBitmap, x, 4, str, work->font, HALL_OF_FAME_PC_BMP_COLOR_PAGE);
     GFL_StringBufFree(str);
 
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, HallOfFamePc_Text_Empty_2);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, HallOfFamePc_Text_Empty_2);
     WordSetNumber(work->wordSet, 0, work->page + 1, 2, 0, TRUE);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, str);
     GFL_TextRendererDrawToBitmapEx(work->pageBitmap, x - GFL_FontGetBlockWidth(work->expandBuf, work->font, 0), 4,
@@ -119,7 +119,7 @@ void HallOfFamePCBmp_PutPage(HallOfFamePCWork *work) {
 }
 
 void HallOfFamePCBmp_PutPokemonInfo(HallOfFamePCWork *work) {
-    HallOfFamePokemon *poke = &work->teams[work->page].pokemon[work->pokemonPosition];
+    HallOfFamePokemon *pokemon = &work->teams[work->page].pokemon[work->pokemonPosition];
     StrBuf *str;
     u32 i;
     u32 width;
@@ -127,23 +127,23 @@ void HallOfFamePCBmp_PutPokemonInfo(HallOfFamePCWork *work) {
     GFL_BitmapFill(BmpWindow_GetBitmap(work->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO].window), 0);
 
     // The species and its sex, which the names of both Nidoran have
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, HallOfFamePc_Text_Empty_3);
-    WordSet_LoadSpeciesName(work->wordSet, 0, poke->species);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, HallOfFamePc_Text_Empty_3);
+    WordSet_LoadSpeciesName(work->wordSet, 0, pokemon->species);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, str);
     PrintStringAligned(&work->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO], work->printQueue, 0, 0, work->expandBuf, work->font,
                        HALL_OF_FAME_PC_BMP_COLOR_BLACK, PRINT_ALIGN_LEFT);
     GFL_StringBufFree(str);
 
-    if (poke->sex == 0) {
-        if (poke->species != SPECIES_NIDORAN_M) {
-            str = GFL_MessageDataLoadStringBufferNew(work->msgData, HallOfFamePc_Text_Empty_4);
+    if (pokemon->sex == 0) {
+        if (pokemon->species != SPECIES_NIDORAN_M) {
+            str = GFL_MessageDataLoadStringBufferNew(work->messageData, HallOfFamePc_Text_Empty_4);
             PrintStringAligned(&work->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO], work->printQueue, 64, 0, str, work->font,
                                HALL_OF_FAME_PC_BMP_COLOR_BLUE, PRINT_ALIGN_LEFT);
             GFL_StringBufFree(str);
         }
-    } else if (poke->sex == 1) {
-        if (poke->species != SPECIES_NIDORAN_F) {
-            str = GFL_MessageDataLoadStringBufferNew(work->msgData, HallOfFamePc_Text_Empty_5);
+    } else if (pokemon->sex == 1) {
+        if (pokemon->species != SPECIES_NIDORAN_F) {
+            str = GFL_MessageDataLoadStringBufferNew(work->messageData, HallOfFamePc_Text_Empty_5);
             PrintStringAligned(&work->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO], work->printQueue, 64, 0, str, work->font,
                                HALL_OF_FAME_PC_BMP_COLOR_RED, PRINT_ALIGN_LEFT);
             GFL_StringBufFree(str);
@@ -151,29 +151,29 @@ void HallOfFamePCBmp_PutPokemonInfo(HallOfFamePCWork *work) {
     }
 
     // The level
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, HallOfFamePc_Text_L);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, HallOfFamePc_Text_L);
     width = GFL_FontGetBlockWidth(str, work->smallFont, 0);
     PrintStringAligned(&work->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO], work->printQueue, 80, 4, str, work->smallFont,
                        HALL_OF_FAME_PC_BMP_COLOR_BLACK, PRINT_ALIGN_LEFT);
     GFL_StringBufFree(str);
 
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, HallOfFamePc_Text_Empty_6);
-    WordSetNumber(work->wordSet, 0, poke->level, 3, 0, TRUE);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, HallOfFamePc_Text_Empty_6);
+    WordSetNumber(work->wordSet, 0, pokemon->level, 3, 0, TRUE);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, str);
     PrintStringAligned(&work->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO], work->printQueue, 80 + width, 0, work->expandBuf,
                        work->font, HALL_OF_FAME_PC_BMP_COLOR_BLACK, PRINT_ALIGN_LEFT);
     GFL_StringBufFree(str);
 
     // The nickname and the trainer's name
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, HallOfFamePc_Text_Name);
-    GFL_WordSetSetStringBuffer(work->wordSet, 0, poke->nickname, 0, 1, 2);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, HallOfFamePc_Text_Name);
+    GFL_WordSetSetStringBuffer(work->wordSet, 0, pokemon->nickname, 0, 1, 2);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, str);
     PrintStringAligned(&work->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO], work->printQueue, 0, 24, work->expandBuf,
                        work->font, HALL_OF_FAME_PC_BMP_COLOR_BLACK, PRINT_ALIGN_LEFT);
     GFL_StringBufFree(str);
 
-    str = GFL_MessageDataLoadStringBufferNew(work->msgData, HallOfFamePc_Text_Ot);
-    GFL_WordSetSetStringBuffer(work->wordSet, 0, poke->trainerName, 0, 1, 2);
+    str = GFL_MessageDataLoadStringBufferNew(work->messageData, HallOfFamePc_Text_Ot);
+    GFL_WordSetSetStringBuffer(work->wordSet, 0, pokemon->trainerName, 0, 1, 2);
     GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, str);
     PrintStringAligned(&work->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO], work->printQueue, 0, 48, work->expandBuf,
                        work->font, HALL_OF_FAME_PC_BMP_COLOR_BLACK, PRINT_ALIGN_LEFT);
@@ -181,8 +181,8 @@ void HallOfFamePCBmp_PutPokemonInfo(HallOfFamePCWork *work) {
 
     // The moves, in two columns
     for (i = 0; i < 4; i++) {
-        str = GFL_MessageDataLoadStringBufferNew(work->msgData, HallOfFamePc_Text_Empty_7 + i);
-        loadMoveNameToStringBuffer(work->wordSet, 0, poke->moves[i]);
+        str = GFL_MessageDataLoadStringBufferNew(work->messageData, HallOfFamePc_Text_Empty_7 + i);
+        loadMoveNameToStringBuffer(work->wordSet, 0, pokemon->moves[i]);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->expandBuf, str);
         PrintStringAligned(&work->win[HALL_OF_FAME_PC_BMP_WINDOW_INFO], work->printQueue, (i & 1) * 96,
                            88 + (i >> 1) * 16, work->expandBuf, work->font, HALL_OF_FAME_PC_BMP_COLOR_BLACK,
