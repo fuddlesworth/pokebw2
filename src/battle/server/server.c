@@ -25,81 +25,81 @@
 // The steps of BattleServer_ProcStart: send the setup, run the battle's start, then send its first commands and wait
 // for the clients to take them
 enum {
-    BTL_SERVER_START_SEQ_SETUP_VIEW,
-    BTL_SERVER_START_SEQ_WAIT_SETUP_VIEW,
-    BTL_SERVER_START_SEQ_WAIT_RECORD_START,
-    BTL_SERVER_START_SEQ_SEND_COMMANDS,
-    BTL_SERVER_START_SEQ_WAIT_COMMANDS,
+    BATTLE_SERVER_START_SEQUENCE_SETUP_VIEW,
+    BATTLE_SERVER_START_SEQUENCE_WAIT_SETUP_VIEW,
+    BATTLE_SERVER_START_SEQUENCE_WAIT_RECORD_START,
+    BATTLE_SERVER_START_SEQUENCE_SEND_COMMANDS,
+    BATTLE_SERVER_START_SEQUENCE_WAIT_COMMANDS,
 };
 
 // The steps of BattleServer_ProcSelectAction: the bag's mode setup, the clients' actions, and the turn they make
 enum {
-    BTL_SERVER_ACTION_SEQ_RUN_BAG,
-    BTL_SERVER_ACTION_SEQ_WAIT_BAG,
-    BTL_SERVER_ACTION_SEQ_SELECT_ACTION,
-    BTL_SERVER_ACTION_SEQ_WAIT_SELECT,
-    BTL_SERVER_ACTION_SEQ_WAIT_RECORD,
-    BTL_SERVER_ACTION_SEQ_PREPARE_TURN,
-    BTL_SERVER_ACTION_SEQ_RUN_TURN,
-    BTL_SERVER_ACTION_SEQ_WAIT_TURN,
+    BATTLE_SERVER_ACTION_SEQUENCE_RUN_BAG,
+    BATTLE_SERVER_ACTION_SEQUENCE_WAIT_BAG,
+    BATTLE_SERVER_ACTION_SEQUENCE_SELECT_ACTION,
+    BATTLE_SERVER_ACTION_SEQUENCE_WAIT_SELECT,
+    BATTLE_SERVER_ACTION_SEQUENCE_WAIT_RECORD,
+    BATTLE_SERVER_ACTION_SEQUENCE_PREPARE_TURN,
+    BATTLE_SERVER_ACTION_SEQUENCE_RUN_TURN,
+    BATTLE_SERVER_ACTION_SEQUENCE_WAIT_TURN,
 };
 
 // The steps of BattleServer_ProcAskEscape: ask whether the player goes on, then try to escape
 enum {
-    BTL_SERVER_ESCAPE_SEQ_CONFIRM,
-    BTL_SERVER_ESCAPE_SEQ_WAIT_CONFIRM,
-    BTL_SERVER_ESCAPE_SEQ_WAIT_ESCAPE,
+    BATTLE_SERVER_ESCAPE_SEQUENCE_CONFIRM,
+    BATTLE_SERVER_ESCAPE_SEQUENCE_WAIT_CONFIRM,
+    BATTLE_SERVER_ESCAPE_SEQUENCE_WAIT_ESCAPE,
 };
 
 // The steps of BattleServer_ProcChangePokemonEndTurn: the switch after a faint, and the turn it takes
 enum {
-    BTL_SERVER_FAINT_SEQ_SELECT_CHANGE,
-    BTL_SERVER_FAINT_SEQ_WAIT_SELECT,
-    BTL_SERVER_FAINT_SEQ_WAIT_CONFIRM,
-    BTL_SERVER_FAINT_SEQ_WAIT_RECORD,
-    BTL_SERVER_FAINT_SEQ_PREPARE,
-    BTL_SERVER_FAINT_SEQ_RUN,
-    BTL_SERVER_FAINT_SEQ_WAIT_RUN,
+    BATTLE_SERVER_FAINT_SEQUENCE_SELECT_CHANGE,
+    BATTLE_SERVER_FAINT_SEQUENCE_WAIT_SELECT,
+    BATTLE_SERVER_FAINT_SEQUENCE_WAIT_CONFIRM,
+    BATTLE_SERVER_FAINT_SEQUENCE_WAIT_RECORD,
+    BATTLE_SERVER_FAINT_SEQUENCE_PREPARE,
+    BATTLE_SERVER_FAINT_SEQUENCE_RUN,
+    BATTLE_SERVER_FAINT_SEQUENCE_WAIT_RUN,
 };
 
 // The steps of BattleServer_ProcChangePokemonMidTurn: the switch a move makes in the middle of a turn, and the turn it
 // takes
 enum {
-    BTL_SERVER_MID_TURN_SEQ_SELECT_CHANGE,
-    BTL_SERVER_MID_TURN_SEQ_WAIT_SELECT,
-    BTL_SERVER_MID_TURN_SEQ_WAIT_RECORD,
-    BTL_SERVER_MID_TURN_SEQ_PREPARE,
-    BTL_SERVER_MID_TURN_SEQ_RUN,
-    BTL_SERVER_MID_TURN_SEQ_WAIT_RUN,
+    BATTLE_SERVER_MID_TURN_SEQUENCE_SELECT_CHANGE,
+    BATTLE_SERVER_MID_TURN_SEQUENCE_WAIT_SELECT,
+    BATTLE_SERVER_MID_TURN_SEQUENCE_WAIT_RECORD,
+    BATTLE_SERVER_MID_TURN_SEQUENCE_PREPARE,
+    BATTLE_SERVER_MID_TURN_SEQUENCE_RUN,
+    BATTLE_SERVER_MID_TURN_SEQUENCE_WAIT_RUN,
 };
 
 // The steps of BattleServer_ProcTimeUp: record the timeout, then tell the clients that time is up
 enum {
-    BTL_SERVER_TIME_UP_SEQ_SEND_TIMEOUT,
-    BTL_SERVER_TIME_UP_SEQ_WAIT_TIMEOUT,
-    BTL_SERVER_TIME_UP_SEQ_WAIT_TIME_UP,
+    BATTLE_SERVER_TIME_UP_SEQUENCE_SEND_TIMEOUT,
+    BATTLE_SERVER_TIME_UP_SEQUENCE_WAIT_TIMEOUT,
+    BATTLE_SERVER_TIME_UP_SEQUENCE_WAIT_TIME_UP,
 };
 
 // The steps of BattleServer_ProcWaitExit: wait for the player to press a key or touch the screen
 enum {
-    BTL_SERVER_WAIT_EXIT_SEQ_WAIT_INPUT,
-    BTL_SERVER_WAIT_EXIT_SEQ_END,
+    BATTLE_SERVER_WAIT_EXIT_SEQUENCE_WAIT_INPUT,
+    BATTLE_SERVER_WAIT_EXIT_SEQUENCE_END,
 };
 
 // The steps of the procs that end a battle: send the exit command, wait for the replies, then end
 enum {
-    BTL_SERVER_EXIT_SEQ_SEND_EXIT,
-    BTL_SERVER_EXIT_SEQ_WAIT_EXIT,
-    BTL_SERVER_EXIT_SEQ_END,
+    BATTLE_SERVER_EXIT_SEQUENCE_SEND_EXIT,
+    BATTLE_SERVER_EXIT_SEQUENCE_WAIT_EXIT,
+    BATTLE_SERVER_EXIT_SEQUENCE_END,
 };
 
-BtlServer *BattleServer_Create(BtlMainModule *mainModule, const MATHRandContext32 *rand, BtlPokeCon *pokeCon,
+BtlServer *BattleServer_Create(BtlMainModule *mainModule, const MATHRandContext32 *rand, BtlPokeCon *pokemonCon,
                                u32 commCompetitor, HeapID heapId) {
     BtlServer *server = GFL_HeapAllocate(heapId, sizeof(BtlServer), TRUE, "btl_server.c", 0xae);
     int i;
 
     server->mainModule = mainModule;
-    server->pokeCon = pokeCon;
+    server->pokemonCon = pokemonCon;
     server->heapId = heapId;
     server->queuePtr = &server->queue;
     server->state = 0;
@@ -109,54 +109,55 @@ BtlServer *BattleServer_Create(BtlMainModule *mainModule, const MATHRandContext3
     server->commCompetitor = commCompetitor;
     server->rand = *rand;
     server->strBuf = GFL_StrBufCreate(0x20, heapId);
-    BtlCalc_ResetRand(rand);
+    BattleCalculation_ResetRand(rand);
     for (i = 0; i < 4; i++) {
         ServerClient_Clear(&server->clients[i]);
     }
-    server->flow = BtlServerFlow_Create(server, server->mainModule, server->pokeCon, &server->queue,
-                                        server->commCompetitor, server->heapId);
-    server->clientIdList = BtlServerFlow_GetClientIDList(server->flow);
+    server->flow = BattleServerFlow_Create(server, server->mainModule, server->pokemonCon, &server->queue,
+                                           server->commCompetitor, server->heapId);
+    server->clientIdList = BattleServerFlow_GetClientIDList(server->flow);
     BattleServer_SetProc(server, BattleServer_ProcStart);
     return server;
 }
 
-void BattleServer_AttachClient(BtlServer *server, BtlAdapter *adapter, u8 clientId, u8 numCoverPos) {
-    BattleParty *party = GetPartyData(server->pokeCon, clientId);
+void BattleServer_AttachClient(BtlServer *server, BtlAdapter *adapter, u8 clientId, u8 numberCoverPosition) {
+    BattleParty *party = GetPartyData(server->pokemonCon, clientId);
 
     ServerClient_Attach(&server->clients[clientId], clientId, adapter, TRUE);
-    ServerClient_SetParty(&server->clients[clientId], party, numCoverPos);
+    ServerClient_SetParty(&server->clients[clientId], party, numberCoverPosition);
 }
 
-void BattleServer_AttachNetClient(BtlServer *server, u32 mode, NetHandle *netHandle, u8 clientId, u8 numCoverPos) {
-    BattleParty *party = GetPartyData(server->pokeCon, clientId);
-    BtlAdapter *adapter = BtlAdapter_Create(netHandle, clientId, TRUE, server->heapId);
+void BattleServer_AttachNetClient(BtlServer *server, u32 mode, NetHandle *netHandle, u8 clientId,
+                                  u8 numberCoverPosition) {
+    BattleParty *party = GetPartyData(server->pokemonCon, clientId);
+    BtlAdapter *adapter = BattleAdapter_Create(netHandle, clientId, TRUE, server->heapId);
 
     ServerClient_Attach(&server->clients[clientId], clientId, adapter, FALSE);
-    ServerClient_SetParty(&server->clients[clientId], party, numCoverPos);
+    ServerClient_SetParty(&server->clients[clientId], party, numberCoverPosition);
 }
 
-void BattleServer_AttachCmdCheckClient(BtlServer *server, u8 clientId, u8 numCoverPos) {
-    BattleParty *party = GetPartyData(server->pokeCon, clientId);
+void BattleServer_AttachCommandCheckClient(BtlServer *server, u8 clientId, u8 numberCoverPosition) {
+    BattleParty *party = GetPartyData(server->pokemonCon, clientId);
 
     ServerClient_Attach(&server->clients[clientId], clientId, NULL, FALSE);
-    ServerClient_SetParty(&server->clients[clientId], party, numCoverPos);
+    ServerClient_SetParty(&server->clients[clientId], party, numberCoverPosition);
 }
 
 void BattleServer_Start(BtlServer *server) {
     BattleServer_SetProc(server, BattleServer_ProcStart);
     BattleServer_ResetAdapters(server);
-    BtlServerFlow_ResetSystem(server->flow);
+    BattleServerFlow_ResetSystem(server->flow);
 }
 
 void BattleServer_Delete(BtlServer *server) {
     int i;
 
     GFL_StrBufFree(server->strBuf);
-    BtlServerFlow_Delete(server->flow);
+    BattleServerFlow_Delete(server->flow);
     for (i = 0; i < 4; i++) {
-        if (server->clients[i].clientId != BTL_SERVER_CLIENT_NONE && server->clients[i].adapter != NULL &&
+        if (server->clients[i].clientId != BATTLE_SERVER_CLIENT_NONE && server->clients[i].adapter != NULL &&
             !server->clients[i].isAttached) {
-            BtlAdapter_Delete(server->clients[i].adapter);
+            BattleAdapter_Delete(server->clients[i].adapter);
         }
     }
     GFL_HeapFree(server);
@@ -165,7 +166,8 @@ void BattleServer_Delete(BtlServer *server) {
 BOOL BattleServer_Main(BtlServer *server) {
     if (server->state != 2) {
         if (server->proc(server, &server->seq)) {
-            BattleServer_BroadcastCmdData(server, BTL_ACMD_QUIT, server->clientIdList, sizeof(BtlClientIDList));
+            BattleServer_BroadcastCommandData(server, BATTLE_ACTION_COMMAND_QUIT, server->clientIdList,
+                                              sizeof(BattleClientIDList));
             server->state = 2;
         }
     } else if (BattleServer_AllClientsReplied(server)) {
@@ -174,11 +176,11 @@ BOOL BattleServer_Main(BtlServer *server) {
     return FALSE;
 }
 
-void BattleServer_GetClientIDList(BtlServer *server, BtlClientIDList *out) {
+void BattleServer_GetClientIDList(BtlServer *server, BattleClientIDList *out) {
     *out = *server->clientIdList;
 }
 
-void BattleServer_SetProc(BtlServer *server, BtlServerProc proc) {
+void BattleServer_SetProc(BtlServer *server, BattleServerProc proc) {
     server->proc = proc;
     server->seq = 0;
 }
@@ -189,34 +191,34 @@ void BattleServer_SetSelectActionProc(BtlServer *server) {
 
 BOOL BattleServer_ProcStart(BtlServer *server, int *seq) {
     switch (*seq) {
-    case BTL_SERVER_START_SEQ_SETUP_VIEW:
-        BattleServer_BroadcastCmd(server, BTL_ACMD_SETUP_VIEW);
+    case BATTLE_SERVER_START_SEQUENCE_SETUP_VIEW:
+        BattleServer_BroadcastCommand(server, BATTLE_ACTION_COMMAND_SETUP_VIEW);
         (*seq)++;
-    case BTL_SERVER_START_SEQ_WAIT_SETUP_VIEW:
+    case BATTLE_SERVER_START_SEQUENCE_WAIT_SETUP_VIEW:
         if (BattleServer_AllClientsReplied(server)) {
-            BattleServer_FinishCmd(server);
+            BattleServer_FinishCommand(server);
             if (BtlSetup_GetBattleType(server->mainModule) != BTL_TYPE_CAPTURE_DEMO) {
-                BattleServer_SendRecStartChunk(server, BtlServerFlow_StartBattle(server->flow));
+                BattleServer_SendRecordStartChunk(server, BattleServerFlow_StartBattle(server->flow));
                 (*seq)++;
             } else {
                 BattleServer_SetProc(server, BattleServer_ProcBattleEnd);
             }
         }
         break;
-    case BTL_SERVER_START_SEQ_WAIT_RECORD_START:
+    case BATTLE_SERVER_START_SEQUENCE_WAIT_RECORD_START:
         if (BattleServer_AllClientsReplied(server)) {
-            BattleServer_FinishCmd(server);
+            BattleServer_FinishCommand(server);
             (*seq)++;
         }
         break;
-    case BTL_SERVER_START_SEQ_SEND_COMMANDS:
-        BattleServer_BroadcastCmdData(server, BTL_ACMD_SERVER_CMD, server->queuePtr->buffer,
-                                      server->queuePtr->writePtr);
+    case BATTLE_SERVER_START_SEQUENCE_SEND_COMMANDS:
+        BattleServer_BroadcastCommandData(server, BATTLE_ACTION_COMMAND_SERVER_COMMAND, server->queuePtr->buffer,
+                                          server->queuePtr->writePtr);
         (*seq)++;
         break;
-    case BTL_SERVER_START_SEQ_WAIT_COMMANDS:
+    case BATTLE_SERVER_START_SEQUENCE_WAIT_COMMANDS:
         if (BattleServer_AllClientsReplied(server)) {
-            BattleServer_FinishCmd(server);
+            BattleServer_FinishCommand(server);
             BattleServer_SetSelectActionProc(server);
         }
         break;
@@ -226,36 +228,36 @@ BOOL BattleServer_ProcStart(BtlServer *server, int *seq) {
 
 BOOL BattleServer_ProcSelectAction(BtlServer *server, int *seq) {
     switch (*seq) {
-    case BTL_SERVER_ACTION_SEQ_RUN_BAG:
+    case BATTLE_SERVER_ACTION_SEQUENCE_RUN_BAG:
         if (ServerControl_RunBagModeSetup(server->flow)) {
-            BattleServer_BroadcastCmdData(server, BTL_ACMD_SERVER_CMD, server->queuePtr->buffer,
-                                          server->queuePtr->writePtr);
+            BattleServer_BroadcastCommandData(server, BATTLE_ACTION_COMMAND_SERVER_COMMAND, server->queuePtr->buffer,
+                                              server->queuePtr->writePtr);
             (*seq)++;
         } else {
             *seq += 2;
         }
         break;
-    case BTL_SERVER_ACTION_SEQ_WAIT_BAG:
+    case BATTLE_SERVER_ACTION_SEQUENCE_WAIT_BAG:
         if (BattleServer_AllClientsReplied(server)) {
-            BattleServer_FinishCmd(server);
+            BattleServer_FinishCommand(server);
             (*seq)++;
         }
         break;
-    case BTL_SERVER_ACTION_SEQ_SELECT_ACTION:
-        BattleServer_BroadcastCmd(server, BTL_ACMD_SELECT_ACTION);
+    case BATTLE_SERVER_ACTION_SEQUENCE_SELECT_ACTION:
+        BattleServer_BroadcastCommand(server, BATTLE_ACTION_COMMAND_SELECT_ACTION);
         (*seq)++;
         break;
-    case BTL_SERVER_ACTION_SEQ_WAIT_SELECT:
+    case BATTLE_SERVER_ACTION_SEQUENCE_WAIT_SELECT:
         if (BattleServer_AllClientsReplied(server)) {
-            BattleServer_FinishCmd(server);
+            BattleServer_FinishCommand(server);
             if (IsGameTimeUp(server->mainModule)) {
                 BattleServer_SetProc(server, BattleServer_ProcTimeUp);
-            } else if (BtlMain_CheckOwnWindowDone(server->mainModule)) {
+            } else if (BattleMain_CheckOwnWindowDone(server->mainModule)) {
                 BattleServer_SetProc(server, BattleServer_ProcBattleEnd);
             } else {
                 BattleServer_StoreClientActions(server);
-                if (BattleServer_SendRecActionsChunk(server, BTL_REC_CHECK_TURN,
-                                                     BattleServer_IsActionChapter(server))) {
+                if (BattleServer_SendRecordActionsChunk(server, BATTLE_RECORD_CHECK_TURN,
+                                                        BattleServer_IsActionChapter(server))) {
                     (*seq)++;
                 } else {
                     *seq += 2;
@@ -263,36 +265,36 @@ BOOL BattleServer_ProcSelectAction(BtlServer *server, int *seq) {
             }
         }
         break;
-    case BTL_SERVER_ACTION_SEQ_WAIT_RECORD:
+    case BATTLE_SERVER_ACTION_SEQUENCE_WAIT_RECORD:
         if (BattleServer_AllClientsReplied(server)) {
-            BattleServer_FinishCmd(server);
+            BattleServer_FinishCommand(server);
             (*seq)++;
         }
         break;
-    case BTL_SERVER_ACTION_SEQ_PREPARE_TURN:
-        BtlServerFlow_PrepareTurn(server->flow);
-        BattleServer_FinishCmd(server);
+    case BATTLE_SERVER_ACTION_SEQUENCE_PREPARE_TURN:
+        BattleServerFlow_PrepareTurn(server->flow);
+        BattleServer_FinishCommand(server);
         (*seq)++;
-    case BTL_SERVER_ACTION_SEQ_RUN_TURN:
-        server->flowResult = BtlServerFlow_RunTurn(server->flow, &server->clientActions);
+    case BATTLE_SERVER_ACTION_SEQUENCE_RUN_TURN:
+        server->flowResult = BattleServerFlow_RunTurn(server->flow, &server->clientActions);
         if (GetCommMode(server->mainModule)) {
             BattleServer_NoOp(&server->clientActions);
         }
-        BattleServer_BroadcastCmdData(server, BTL_ACMD_SERVER_CMD, server->queuePtr->buffer,
-                                      server->queuePtr->writePtr);
+        BattleServer_BroadcastCommandData(server, BATTLE_ACTION_COMMAND_SERVER_COMMAND, server->queuePtr->buffer,
+                                          server->queuePtr->writePtr);
         (*seq)++;
         break;
-    case BTL_SERVER_ACTION_SEQ_WAIT_TURN:
+    case BATTLE_SERVER_ACTION_SEQUENCE_WAIT_TURN:
         if (BattleServer_AllClientsReplied(server)) {
-            BattleServer_FinishCmd(server);
+            BattleServer_FinishCommand(server);
             switch (server->flowResult) {
-            case BTL_FLOW_RESULT_NONE:
+            case BATTLE_FLOW_RESULT_NONE:
                 BattleServer_SetSelectActionProc(server);
                 break;
-            case BTL_FLOW_RESULT_CONTINUE:
-                *seq = BTL_SERVER_ACTION_SEQ_RUN_TURN;
+            case BATTLE_FLOW_RESULT_CONTINUE:
+                *seq = BATTLE_SERVER_ACTION_SEQUENCE_RUN_TURN;
                 break;
-            case BTL_FLOW_RESULT_FAINT_SWITCH: {
+            case BATTLE_FLOW_RESULT_FAINT_SWITCH: {
                 u32 battleType = BtlSetup_GetBattleType(server->mainModule);
                 u32 battleStyle = BtlSetup_GetBattleStyle(server->mainModule);
 
@@ -303,18 +305,18 @@ BOOL BattleServer_ProcSelectAction(BtlServer *server, int *seq) {
                 }
                 break;
             }
-            case BTL_FLOW_RESULT_MID_TURN_SWITCH:
+            case BATTLE_FLOW_RESULT_MID_TURN_SWITCH:
                 BattleServer_SetProc(server, BattleServer_ProcChangePokemonMidTurn);
                 break;
-            case BTL_FLOW_RESULT_CAPTURE:
-                BtlMain_StoreSlotNthResult(server->mainModule, ServerControl_GetChosenSlot(server->flow));
+            case BATTLE_FLOW_RESULT_CAPTURE:
+                BattleMain_StoreSlotNthResult(server->mainModule, ServerControl_GetChosenSlot(server->flow));
                 BattleServer_SetProc(server, BattleServer_ProcBattleEnd);
                 return FALSE;
-            case BTL_FLOW_RESULT_BATTLE_END:
-                SetBattleResult(server->mainModule, BtlServerFlow_GetBattleResult(server->flow));
+            case BATTLE_FLOW_RESULT_BATTLE_END:
+                SetBattleResult(server->mainModule, BattleServerFlow_GetBattleResult(server->flow));
                 BattleServer_SetProc(server, BattleServer_ProcBattleEnd);
                 return FALSE;
-            case BTL_FLOW_RESULT_ESCAPE:
+            case BATTLE_FLOW_RESULT_ESCAPE:
             default:
                 return TRUE;
             }
@@ -330,30 +332,30 @@ BOOL BattleServer_IsActionChapter(BtlServer *server) {
 
 BOOL BattleServer_ProcAskEscape(BtlServer *server, int *seq) {
     switch (*seq) {
-    case BTL_SERVER_ESCAPE_SEQ_CONFIRM:
-        BattleServer_BroadcastCmd(server, BTL_ACMD_CONFIRM_NEXT_POKE);
+    case BATTLE_SERVER_ESCAPE_SEQUENCE_CONFIRM:
+        BattleServer_BroadcastCommand(server, BATTLE_ACTION_COMMAND_CONFIRM_NEXT_POKEMON);
         (*seq)++;
         break;
-    case BTL_SERVER_ESCAPE_SEQ_WAIT_CONFIRM:
+    case BATTLE_SERVER_ESCAPE_SEQUENCE_WAIT_CONFIRM:
         if (BattleServer_AllClientsReplied(server)) {
             u8 clientId = GetPlayerClientID(server->mainModule);
             u8 *reply;
 
-            BattleServer_FinishCmd(server);
-            reply = BtlAdapter_GetReturnData(server->clients[clientId].adapter, NULL);
+            BattleServer_FinishCommand(server);
+            reply = BattleAdapter_GetReturnData(server->clients[clientId].adapter, NULL);
             if (*reply == 0) {
                 BattleServer_SetProc(server, BattleServer_ProcChangePokemonEndTurn);
                 break;
             }
-            server->flowResult = BtlServerFlow_TryEscape(server->flow);
-            BattleServer_BroadcastCmdData(server, BTL_ACMD_SERVER_CMD, server->queuePtr->buffer,
-                                          server->queuePtr->writePtr);
+            server->flowResult = BattleServerFlow_TryEscape(server->flow);
+            BattleServer_BroadcastCommandData(server, BATTLE_ACTION_COMMAND_SERVER_COMMAND, server->queuePtr->buffer,
+                                              server->queuePtr->writePtr);
             (*seq)++;
         }
         break;
-    case BTL_SERVER_ESCAPE_SEQ_WAIT_ESCAPE:
+    case BATTLE_SERVER_ESCAPE_SEQUENCE_WAIT_ESCAPE:
         if (BattleServer_AllClientsReplied(server)) {
-            BattleServer_FinishCmd(server);
+            BattleServer_FinishCommand(server);
             if (server->flowResult) {
                 return TRUE;
             }
@@ -366,27 +368,29 @@ BOOL BattleServer_ProcAskEscape(BtlServer *server, int *seq) {
 
 BOOL BattleServer_ProcChangePokemonEndTurn(BtlServer *server, int *seq) {
     switch (*seq) {
-    case BTL_SERVER_FAINT_SEQ_SELECT_CHANGE:
-        BattleServer_BroadcastCmdData(server, BTL_ACMD_SELECT_CHANGE_FAINTED, server->posList, server->count);
+    case BATTLE_SERVER_FAINT_SEQUENCE_SELECT_CHANGE:
+        BattleServer_BroadcastCommandData(server, BATTLE_ACTION_COMMAND_SELECT_CHANGE_FAINTED, server->positionList,
+                                          server->count);
         (*seq)++;
         break;
-    case BTL_SERVER_FAINT_SEQ_WAIT_SELECT:
+    case BATTLE_SERVER_FAINT_SEQUENCE_WAIT_SELECT:
         if (BattleServer_AllClientsReplied(server)) {
             if (DoesSwitchModeNeedConfirming(server)) {
                 server->switchModeMonId = GetNextEnemyForSwitchMode(server);
-                BattleServer_SendCmdToClient(server, BTL_ACMD_CONFIRM_SHIFT_SWITCH, 0, &server->switchModeMonId, 1);
+                BattleServer_SendCommandToClient(server, BATTLE_ACTION_COMMAND_CONFIRM_SHIFT_SWITCH, 0,
+                                                 &server->switchModeMonId, 1);
             }
             (*seq)++;
         }
         break;
-    case BTL_SERVER_FAINT_SEQ_WAIT_CONFIRM:
+    case BATTLE_SERVER_FAINT_SEQUENCE_WAIT_CONFIRM:
         if (BattleServer_AllClientsReplied(server)) {
-            BattleServer_FinishCmd(server);
-            if (BtlMain_CheckOwnWindowDone(server->mainModule)) {
+            BattleServer_FinishCommand(server);
+            if (BattleMain_CheckOwnWindowDone(server->mainModule)) {
                 BattleServer_SetProc(server, BattleServer_ProcBattleEnd);
             } else {
                 BattleServer_StoreClientActions(server);
-                if (BattleServer_SendRecActionsChunk(server, BTL_REC_CHECK_FAINT_SWITCH, FALSE)) {
+                if (BattleServer_SendRecordActionsChunk(server, BATTLE_RECORD_CHECK_FAINT_SWITCH, FALSE)) {
                     (*seq)++;
                 } else {
                     *seq += 2;
@@ -394,37 +398,37 @@ BOOL BattleServer_ProcChangePokemonEndTurn(BtlServer *server, int *seq) {
             }
         }
         break;
-    case BTL_SERVER_FAINT_SEQ_WAIT_RECORD:
+    case BATTLE_SERVER_FAINT_SEQUENCE_WAIT_RECORD:
         if (BattleServer_AllClientsReplied(server)) {
-            BattleServer_FinishCmd(server);
+            BattleServer_FinishCommand(server);
             (*seq)++;
         }
         break;
-    case BTL_SERVER_FAINT_SEQ_PREPARE:
-        BattleServer_FinishCmd(server);
-        BtlServerFlow_PrepareFaintSwitch(server->flow);
+    case BATTLE_SERVER_FAINT_SEQUENCE_PREPARE:
+        BattleServer_FinishCommand(server);
+        BattleServerFlow_PrepareFaintSwitch(server->flow);
         (*seq)++;
-    case BTL_SERVER_FAINT_SEQ_RUN:
-        server->flowResult = BtlServerFlow_RunFaintSwitch(server->flow, &server->clientActions);
-        BattleServer_BroadcastCmdData(server, BTL_ACMD_SERVER_CMD, server->queuePtr->buffer,
-                                      server->queuePtr->writePtr);
+    case BATTLE_SERVER_FAINT_SEQUENCE_RUN:
+        server->flowResult = BattleServerFlow_RunFaintSwitch(server->flow, &server->clientActions);
+        BattleServer_BroadcastCommandData(server, BATTLE_ACTION_COMMAND_SERVER_COMMAND, server->queuePtr->buffer,
+                                          server->queuePtr->writePtr);
         (*seq)++;
         break;
-    case BTL_SERVER_FAINT_SEQ_WAIT_RUN:
+    case BATTLE_SERVER_FAINT_SEQUENCE_WAIT_RUN:
         if (BattleServer_AllClientsReplied(server)) {
-            BattleServer_FinishCmd(server);
+            BattleServer_FinishCommand(server);
             switch (server->flowResult) {
-            case BTL_FLOW_RESULT_FAINT_SWITCH:
-                *seq = BTL_SERVER_FAINT_SEQ_SELECT_CHANGE;
+            case BATTLE_FLOW_RESULT_FAINT_SWITCH:
+                *seq = BATTLE_SERVER_FAINT_SEQUENCE_SELECT_CHANGE;
                 break;
-            case BTL_FLOW_RESULT_CONTINUE:
-                *seq = BTL_SERVER_FAINT_SEQ_RUN;
+            case BATTLE_FLOW_RESULT_CONTINUE:
+                *seq = BATTLE_SERVER_FAINT_SEQUENCE_RUN;
                 break;
-            case BTL_FLOW_RESULT_BATTLE_END:
-                SetBattleResult(server->mainModule, BtlServerFlow_GetBattleResult(server->flow));
+            case BATTLE_FLOW_RESULT_BATTLE_END:
+                SetBattleResult(server->mainModule, BattleServerFlow_GetBattleResult(server->flow));
                 BattleServer_SetProc(server, BattleServer_ProcBattleEnd);
                 break;
-            case BTL_FLOW_RESULT_ESCAPE:
+            case BATTLE_FLOW_RESULT_ESCAPE:
                 return TRUE;
             default:
                 BattleServer_SetSelectActionProc(server);
@@ -443,11 +447,11 @@ BOOL DoesSwitchModeNeedConfirming(BtlServer *server) {
 
     if (IsSwitchMode(server->mainModule) && server->count != 0) {
         for (i = 0; i < server->count; i++) {
-            if (GetClientIDFromPos(server->mainModule, server->posList[i]) == 0) {
+            if (GetClientIDFromPosition(server->mainModule, server->positionList[i]) == 0) {
                 return FALSE;
             }
         }
-        party = GetPartyData(server->pokeCon, GetPlayerClientID(server->mainModule));
+        party = GetPartyData(server->pokemonCon, GetPlayerClientID(server->mainModule));
         if (GetAlivePartyCount(party) < 2) {
             return FALSE;
         }
@@ -457,35 +461,36 @@ BOOL DoesSwitchModeNeedConfirming(BtlServer *server) {
 }
 
 u8 GetNextEnemyForSwitchMode(BtlServer *server) {
-    BtlServerClient *client;
+    BattleServerClient *client;
     BattleAction *action;
     u8 slot;
 
     client = &server->clients[1];
     if (IsSwitchModeEnabled(client)) {
-        action = BtlAdapter_GetReturnData(client->adapter, NULL);
+        action = BattleAdapter_GetReturnData(client->adapter, NULL);
         if (BattleAction_GetAction(action) == BATTLE_ACTION_CHANGE) {
             slot = action->change.slot;
-            return GetMonID(GetClientMonData(server->pokeCon, 1, slot));
+            return GetMonID(GetClientMonData(server->pokemonCon, 1, slot));
         }
     }
-    return BTL_MONID_NONE;
+    return BATTLE_MONID_NONE;
 }
 
 BOOL BattleServer_ProcChangePokemonMidTurn(BtlServer *server, int *seq) {
     switch (*seq) {
-    case BTL_SERVER_MID_TURN_SEQ_SELECT_CHANGE:
-        BattleServer_BroadcastCmdData(server, BTL_ACMD_SELECT_CHANGE_MID_TURN, server->posList, server->count);
+    case BATTLE_SERVER_MID_TURN_SEQUENCE_SELECT_CHANGE:
+        BattleServer_BroadcastCommandData(server, BATTLE_ACTION_COMMAND_SELECT_CHANGE_MID_TURN, server->positionList,
+                                          server->count);
         (*seq)++;
         break;
-    case BTL_SERVER_MID_TURN_SEQ_WAIT_SELECT:
+    case BATTLE_SERVER_MID_TURN_SEQUENCE_WAIT_SELECT:
         if (BattleServer_AllClientsReplied(server)) {
-            BattleServer_FinishCmd(server);
-            if (BtlMain_CheckOwnWindowDone(server->mainModule)) {
+            BattleServer_FinishCommand(server);
+            if (BattleMain_CheckOwnWindowDone(server->mainModule)) {
                 BattleServer_SetProc(server, BattleServer_ProcBattleEnd);
             } else {
                 BattleServer_StoreClientActions(server);
-                if (BattleServer_SendRecActionsChunk(server, BTL_REC_CHECK_MID_TURN_SWITCH, FALSE)) {
+                if (BattleServer_SendRecordActionsChunk(server, BATTLE_RECORD_CHECK_MID_TURN_SWITCH, FALSE)) {
                     (*seq)++;
                 } else {
                     *seq += 2;
@@ -493,41 +498,41 @@ BOOL BattleServer_ProcChangePokemonMidTurn(BtlServer *server, int *seq) {
             }
         }
         break;
-    case BTL_SERVER_MID_TURN_SEQ_WAIT_RECORD:
+    case BATTLE_SERVER_MID_TURN_SEQUENCE_WAIT_RECORD:
         if (BattleServer_AllClientsReplied(server)) {
-            BattleServer_FinishCmd(server);
+            BattleServer_FinishCommand(server);
             (*seq)++;
         }
         break;
-    case BTL_SERVER_MID_TURN_SEQ_PREPARE:
-        BattleServer_FinishCmd(server);
-        BtlServerFlow_PrepareMidTurnSwitch(server->flow);
+    case BATTLE_SERVER_MID_TURN_SEQUENCE_PREPARE:
+        BattleServer_FinishCommand(server);
+        BattleServerFlow_PrepareMidTurnSwitch(server->flow);
         (*seq)++;
-    case BTL_SERVER_MID_TURN_SEQ_RUN:
-        BtlServerCmdQueue_Init(server->queuePtr);
-        server->flowResult = BtlServerFlow_RunMidTurnSwitch(server->flow, &server->clientActions);
-        BattleServer_BroadcastCmdData(server, BTL_ACMD_SERVER_CMD, server->queuePtr->buffer,
-                                      server->queuePtr->writePtr);
+    case BATTLE_SERVER_MID_TURN_SEQUENCE_RUN:
+        BattleServerCommandQueue_Init(server->queuePtr);
+        server->flowResult = BattleServerFlow_RunMidTurnSwitch(server->flow, &server->clientActions);
+        BattleServer_BroadcastCommandData(server, BATTLE_ACTION_COMMAND_SERVER_COMMAND, server->queuePtr->buffer,
+                                          server->queuePtr->writePtr);
         (*seq)++;
         break;
-    case BTL_SERVER_MID_TURN_SEQ_WAIT_RUN:
+    case BATTLE_SERVER_MID_TURN_SEQUENCE_WAIT_RUN:
         if (BattleServer_AllClientsReplied(server)) {
-            BattleServer_FinishCmd(server);
+            BattleServer_FinishCommand(server);
             switch (server->flowResult) {
-            case BTL_FLOW_RESULT_MID_TURN_SWITCH:
-                *seq = BTL_SERVER_MID_TURN_SEQ_SELECT_CHANGE;
+            case BATTLE_FLOW_RESULT_MID_TURN_SWITCH:
+                *seq = BATTLE_SERVER_MID_TURN_SEQUENCE_SELECT_CHANGE;
                 break;
-            case BTL_FLOW_RESULT_CONTINUE:
-                *seq = BTL_SERVER_MID_TURN_SEQ_RUN;
+            case BATTLE_FLOW_RESULT_CONTINUE:
+                *seq = BATTLE_SERVER_MID_TURN_SEQUENCE_RUN;
                 break;
-            case BTL_FLOW_RESULT_FAINT_SWITCH:
+            case BATTLE_FLOW_RESULT_FAINT_SWITCH:
                 BattleServer_SetProc(server, BattleServer_ProcChangePokemonEndTurn);
                 break;
-            case BTL_FLOW_RESULT_BATTLE_END:
-                SetBattleResult(server->mainModule, BtlServerFlow_GetBattleResult(server->flow));
+            case BATTLE_FLOW_RESULT_BATTLE_END:
+                SetBattleResult(server->mainModule, BattleServerFlow_GetBattleResult(server->flow));
                 BattleServer_SetProc(server, BattleServer_ProcBattleEnd);
                 break;
-            case BTL_FLOW_RESULT_ESCAPE:
+            case BATTLE_FLOW_RESULT_ESCAPE:
                 return TRUE;
             default:
                 BattleServer_SetSelectActionProc(server);
@@ -541,25 +546,25 @@ BOOL BattleServer_ProcChangePokemonMidTurn(BtlServer *server, int *seq) {
 
 BOOL BattleServer_ProcTimeUp(BtlServer *server, int *seq) {
     switch (*seq) {
-    case BTL_SERVER_TIME_UP_SEQ_SEND_TIMEOUT: {
+    case BATTLE_SERVER_TIME_UP_SEQUENCE_SEND_TIMEOUT: {
         u32 size;
-        void *data = BtlRecTool_MakeTimeoutChunk(&server->recTool, &size);
+        void *data = BattleRecordTool_MakeTimeoutChunk(&server->recordTool, &size);
 
-        BattleServer_BroadcastCmdData(server, BTL_ACMD_STORE_RECORD, data, size);
+        BattleServer_BroadcastCommandData(server, BATTLE_ACTION_COMMAND_STORE_RECORD, data, size);
         (*seq)++;
         break;
     }
-    case BTL_SERVER_TIME_UP_SEQ_WAIT_TIMEOUT:
+    case BATTLE_SERVER_TIME_UP_SEQUENCE_WAIT_TIMEOUT:
         if (BattleServer_AllClientsReplied(server)) {
-            BattleServer_FinishCmd(server);
-            BattleServer_BroadcastCmd(server, BTL_ACMD_TIME_UP);
+            BattleServer_FinishCommand(server);
+            BattleServer_BroadcastCommand(server, BATTLE_ACTION_COMMAND_TIME_UP);
             (*seq)++;
         }
         break;
-    case BTL_SERVER_TIME_UP_SEQ_WAIT_TIME_UP:
+    case BATTLE_SERVER_TIME_UP_SEQUENCE_WAIT_TIME_UP:
         if (BattleServer_AllClientsReplied(server)) {
-            BattleServer_FinishCmd(server);
-            SetBattleResult(server->mainModule, BtlServerFlow_GetBattleResult(server->flow));
+            BattleServer_FinishCommand(server);
+            SetBattleResult(server->mainModule, BattleServerFlow_GetBattleResult(server->flow));
             BattleServer_SetProc(server, BattleServer_ProcBattleEnd);
         }
         break;
@@ -584,7 +589,7 @@ BOOL BattleServer_ProcBattleEnd(BtlServer *server, int *seq) {
         break;
     case BTL_TYPE_WILD:
         if (result == BTL_RESULT_VICTORY) {
-            BattleServer_SetProc(server, BattleServer_ProcWildWin);
+            BattleServer_SetProc(server, BattleServer_ProcWildWindow);
         } else if (result == BTL_RESULT_DEFEAT || result == BTL_RESULT_DRAW) {
             BattleServer_SetProc(server, BattleServer_ProcWildLose);
         } else {
@@ -593,7 +598,7 @@ BOOL BattleServer_ProcBattleEnd(BtlServer *server, int *seq) {
         break;
     default:
         if (result == BTL_RESULT_VICTORY) {
-            GFL_SndBGMPlay(GetWinBGM(server->mainModule), 0xffff);
+            GFL_SndBGMPlay(GetWindowBGM(server->mainModule), 0xffff);
         }
         BattleServer_SetProc(server, BattleServer_ProcWaitExit);
         break;
@@ -603,10 +608,10 @@ BOOL BattleServer_ProcBattleEnd(BtlServer *server, int *seq) {
 
 BOOL BattleServer_ProcWaitExit(BtlServer *server, int *seq) {
     switch (*seq) {
-    case BTL_SERVER_WAIT_EXIT_SEQ_WAIT_INPUT: {
+    case BATTLE_SERVER_WAIT_EXIT_SEQUENCE_WAIT_INPUT: {
         BOOL done = FALSE;
 
-        if (!IsRecPlayMode(server->mainModule)) {
+        if (!IsRecordPlayMode(server->mainModule)) {
             if ((GCTX_HIDGetPressedKeys() & 3) || GFL_HIDIsTouchPressed()) {
                 done = TRUE;
             }
@@ -619,25 +624,26 @@ BOOL BattleServer_ProcWaitExit(BtlServer *server, int *seq) {
         }
         break;
     }
-    case BTL_SERVER_WAIT_EXIT_SEQ_END:
+    case BATTLE_SERVER_WAIT_EXIT_SEQUENCE_END:
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL BattleServer_ProcWildWin(BtlServer *server, int *seq) {
+BOOL BattleServer_ProcWildWindow(BtlServer *server, int *seq) {
     switch (*seq) {
-    case BTL_SERVER_EXIT_SEQ_SEND_EXIT:
-        BattleServer_BroadcastCmdData(server, BTL_ACMD_EXIT_WILD_WIN, &server->exitData, sizeof(server->exitData));
+    case BATTLE_SERVER_EXIT_SEQUENCE_SEND_EXIT:
+        BattleServer_BroadcastCommandData(server, BATTLE_ACTION_COMMAND_EXIT_WILD_WINDOW, &server->exitData,
+                                          sizeof(server->exitData));
         (*seq)++;
         break;
-    case BTL_SERVER_EXIT_SEQ_WAIT_EXIT:
+    case BATTLE_SERVER_EXIT_SEQUENCE_WAIT_EXIT:
         if (BattleServer_AllClientsReplied(server)) {
-            BattleServer_FinishCmd(server);
+            BattleServer_FinishCommand(server);
             (*seq)++;
         }
         break;
-    case BTL_SERVER_EXIT_SEQ_END:
+    case BATTLE_SERVER_EXIT_SEQUENCE_END:
         BattleServer_SetProc(server, BattleServer_ProcWaitExit);
         break;
     }
@@ -646,17 +652,18 @@ BOOL BattleServer_ProcWildWin(BtlServer *server, int *seq) {
 
 BOOL BattleServer_ProcWildLose(BtlServer *server, int *seq) {
     switch (*seq) {
-    case BTL_SERVER_EXIT_SEQ_SEND_EXIT:
-        BattleServer_BroadcastCmdData(server, BTL_ACMD_EXIT_WILD_LOSE, &server->exitData, sizeof(server->exitData));
+    case BATTLE_SERVER_EXIT_SEQUENCE_SEND_EXIT:
+        BattleServer_BroadcastCommandData(server, BATTLE_ACTION_COMMAND_EXIT_WILD_LOSE, &server->exitData,
+                                          sizeof(server->exitData));
         (*seq)++;
         break;
-    case BTL_SERVER_EXIT_SEQ_WAIT_EXIT:
+    case BATTLE_SERVER_EXIT_SEQUENCE_WAIT_EXIT:
         if (BattleServer_AllClientsReplied(server)) {
-            BattleServer_FinishCmd(server);
+            BattleServer_FinishCommand(server);
             (*seq)++;
         }
         break;
-    case BTL_SERVER_EXIT_SEQ_END:
+    case BATTLE_SERVER_EXIT_SEQUENCE_END:
         BattleServer_SetProc(server, BattleServer_ProcWaitExit);
         break;
     }
@@ -665,17 +672,18 @@ BOOL BattleServer_ProcWildLose(BtlServer *server, int *seq) {
 
 BOOL BattleServer_ProcCommEnd(BtlServer *server, int *seq) {
     switch (*seq) {
-    case BTL_SERVER_EXIT_SEQ_SEND_EXIT:
-        BattleServer_BroadcastCmdData(server, BTL_ACMD_EXIT_COMM, &server->exitData, sizeof(server->exitData));
+    case BATTLE_SERVER_EXIT_SEQUENCE_SEND_EXIT:
+        BattleServer_BroadcastCommandData(server, BATTLE_ACTION_COMMAND_EXIT_COMM, &server->exitData,
+                                          sizeof(server->exitData));
         (*seq)++;
         break;
-    case BTL_SERVER_EXIT_SEQ_WAIT_EXIT:
+    case BATTLE_SERVER_EXIT_SEQUENCE_WAIT_EXIT:
         if (BattleServer_AllClientsReplied(server)) {
-            BattleServer_FinishCmd(server);
+            BattleServer_FinishCommand(server);
             (*seq)++;
         }
         break;
-    case BTL_SERVER_EXIT_SEQ_END:
+    case BATTLE_SERVER_EXIT_SEQUENCE_END:
         return TRUE;
     }
     return FALSE;
@@ -683,17 +691,18 @@ BOOL BattleServer_ProcCommEnd(BtlServer *server, int *seq) {
 
 BOOL BattleServer_ProcTrainerEnd(BtlServer *server, int *seq) {
     switch (*seq) {
-    case BTL_SERVER_EXIT_SEQ_SEND_EXIT:
-        BattleServer_BroadcastCmdData(server, BTL_ACMD_EXIT_TRAINER, &server->exitData, sizeof(server->exitData));
+    case BATTLE_SERVER_EXIT_SEQUENCE_SEND_EXIT:
+        BattleServer_BroadcastCommandData(server, BATTLE_ACTION_COMMAND_EXIT_TRAINER, &server->exitData,
+                                          sizeof(server->exitData));
         (*seq)++;
         break;
-    case BTL_SERVER_EXIT_SEQ_WAIT_EXIT:
+    case BATTLE_SERVER_EXIT_SEQUENCE_WAIT_EXIT:
         if (BattleServer_AllClientsReplied(server)) {
-            BattleServer_FinishCmd(server);
+            BattleServer_FinishCommand(server);
             (*seq)++;
         }
         break;
-    case BTL_SERVER_EXIT_SEQ_END:
+    case BATTLE_SERVER_EXIT_SEQUENCE_END:
         BattleServer_SetProc(server, BattleServer_ProcWaitExit);
         break;
     }
@@ -702,17 +711,18 @@ BOOL BattleServer_ProcTrainerEnd(BtlServer *server, int *seq) {
 
 BOOL BattleServer_ProcFacilityEnd(BtlServer *server, int *seq) {
     switch (*seq) {
-    case BTL_SERVER_EXIT_SEQ_SEND_EXIT:
-        BattleServer_BroadcastCmdData(server, BTL_ACMD_EXIT_FACILITY, &server->exitData, sizeof(server->exitData));
+    case BATTLE_SERVER_EXIT_SEQUENCE_SEND_EXIT:
+        BattleServer_BroadcastCommandData(server, BATTLE_ACTION_COMMAND_EXIT_FACILITY, &server->exitData,
+                                          sizeof(server->exitData));
         (*seq)++;
         break;
-    case BTL_SERVER_EXIT_SEQ_WAIT_EXIT:
+    case BATTLE_SERVER_EXIT_SEQUENCE_WAIT_EXIT:
         if (BattleServer_AllClientsReplied(server)) {
-            BattleServer_FinishCmd(server);
+            BattleServer_FinishCommand(server);
             (*seq)++;
         }
         break;
-    case BTL_SERVER_EXIT_SEQ_END:
+    case BATTLE_SERVER_EXIT_SEQUENCE_END:
         if (!GetCommMode(server->mainModule)) {
             BattleServer_SetProc(server, BattleServer_ProcWaitExit);
             break;
@@ -723,7 +733,7 @@ BOOL BattleServer_ProcFacilityEnd(BtlServer *server, int *seq) {
 }
 
 // Reads the actions of a recorded turn
-void BattleServer_ReadRecActions(BtlServer *server, const void *data, u32 size) {
+void BattleServer_ReadRecordActions(BtlServer *server, const void *data, u32 size) {
     BattleAction actions[3];
     u32 pos;
     u8 clientId;
@@ -734,8 +744,8 @@ void BattleServer_ReadRecActions(BtlServer *server, const void *data, u32 size) 
     for (i = 0; i < 4; i++) {
         server->clientActions.count[i] = 0;
     }
-    BtlRecTool_SetData(&server->recTool, data, size);
-    while (BtlRecTool_ReadClientActions(&server->recTool, &pos, &clientId, &count, actions)) {
+    BattleRecordTool_SetData(&server->recordTool, data, size);
+    while (BattleRecordTool_ReadClientActions(&server->recordTool, &pos, &clientId, &count, actions)) {
         for (i = 0; i < count; i++) {
             server->clientActions.actions[clientId][i] = actions[i];
         }
@@ -743,27 +753,27 @@ void BattleServer_ReadRecActions(BtlServer *server, const void *data, u32 size) 
     }
 }
 
-void BattleServer_NoOp(BtlClientActions *clientActions) {
+void BattleServer_NoOp(BattleClientActions *clientActions) {
 }
 
 // Whether running the step mode writes commands different from data
-BOOL BattleServer_CheckCmdMismatch(BtlServer *server, u32 mode, const void *data, u32 size) {
-    BtlServerCmdQueue_Init(server->queuePtr);
+BOOL BattleServer_CheckCommandMismatch(BtlServer *server, u32 mode, const void *data, u32 size) {
+    BattleServerCommandQueue_Init(server->queuePtr);
     switch (mode) {
-    case BTL_REC_CHECK_START:
-        BtlServerFlow_StartBattle(server->flow);
+    case BATTLE_RECORD_CHECK_START:
+        BattleServerFlow_StartBattle(server->flow);
         break;
-    case BTL_REC_CHECK_TURN:
-        BtlServerFlow_PrepareTurn(server->flow);
-        BtlServerFlow_RunTurn(server->flow, &server->clientActions);
+    case BATTLE_RECORD_CHECK_TURN:
+        BattleServerFlow_PrepareTurn(server->flow);
+        BattleServerFlow_RunTurn(server->flow, &server->clientActions);
         break;
-    case BTL_REC_CHECK_FAINT_SWITCH:
-        BtlServerFlow_PrepareFaintSwitch(server->flow);
-        BtlServerFlow_RunFaintSwitch(server->flow, &server->clientActions);
+    case BATTLE_RECORD_CHECK_FAINT_SWITCH:
+        BattleServerFlow_PrepareFaintSwitch(server->flow);
+        BattleServerFlow_RunFaintSwitch(server->flow, &server->clientActions);
         break;
-    case BTL_REC_CHECK_MID_TURN_SWITCH:
-        BtlServerFlow_PrepareMidTurnSwitch(server->flow);
-        BtlServerFlow_RunMidTurnSwitch(server->flow, &server->clientActions);
+    case BATTLE_RECORD_CHECK_MID_TURN_SWITCH:
+        BattleServerFlow_PrepareMidTurnSwitch(server->flow);
+        BattleServerFlow_RunMidTurnSwitch(server->flow, &server->clientActions);
         break;
     }
     if (server->queuePtr->writePtr == size && GFL_STD_MemCmp(server->queuePtr->buffer, data, size) == 0) {
@@ -772,52 +782,52 @@ BOOL BattleServer_CheckCmdMismatch(BtlServer *server, u32 mode, const void *data
     return TRUE;
 }
 
-BOOL BattleServer_SendRecStartChunk(BtlServer *server, BOOL value) {
+BOOL BattleServer_SendRecordStartChunk(BtlServer *server, BOOL value) {
     u32 size;
     void *data;
 
-    BtlRecTool_Init(&server->recTool, TRUE);
-    data = BtlRecTool_MakeTurnChunk(&server->recTool, &size, value);
-    BattleServer_BroadcastCmdData(server, BTL_ACMD_STORE_RECORD, data, size);
+    BattleRecordTool_Init(&server->recordTool, TRUE);
+    data = BattleRecordTool_MakeTurnChunk(&server->recordTool, &size, value);
+    BattleServer_BroadcastCommandData(server, BATTLE_ACTION_COMMAND_STORE_RECORD, data, size);
     return TRUE;
 }
 
-BOOL BattleServer_SendRecActionsChunk(BtlServer *server, u8 value, BOOL flag) {
+BOOL BattleServer_SendRecordActionsChunk(BtlServer *server, u8 value, BOOL flag) {
     u32 size;
-    void *data = BattleServer_MakeRecActionsChunk(server, value, flag, &size);
+    void *data = BattleServer_MakeRecordActionsChunk(server, value, flag, &size);
 
     if (data != NULL) {
-        BattleServer_BroadcastCmdData(server, BTL_ACMD_STORE_RECORD, data, size);
+        BattleServer_BroadcastCommandData(server, BATTLE_ACTION_COMMAND_STORE_RECORD, data, size);
         return TRUE;
     }
     return FALSE;
 }
 
-void *BattleServer_MakeRecActionsChunk(BtlServer *server, u8 value, BOOL flag, u32 *size) {
+void *BattleServer_MakeRecordActionsChunk(BtlServer *server, u8 value, BOOL flag, u32 *size) {
     u32 i;
 
-    BtlRecTool_Init(&server->recTool, flag);
+    BattleRecordTool_Init(&server->recordTool, flag);
     for (i = 0; i < 4; i++) {
-        if (server->clients[i].clientId != BTL_SERVER_CLIENT_NONE) {
+        if (server->clients[i].clientId != BATTLE_SERVER_CLIENT_NONE) {
             u32 actionSize;
-            void *actions = BtlAdapter_GetReturnData(server->clients[i].adapter, &actionSize);
+            void *actions = BattleAdapter_GetReturnData(server->clients[i].adapter, &actionSize);
 
-            BtlRecTool_AddClientActions(&server->recTool, i, actions, actionSize / sizeof(BattleAction));
+            BattleRecordTool_AddClientActions(&server->recordTool, i, actions, actionSize / sizeof(BattleAction));
         }
     }
-    return BtlRecTool_FinishChunk(&server->recTool, value, size);
+    return BattleRecordTool_FinishChunk(&server->recordTool, value, size);
 }
 
 void BattleServer_StoreClientActions(BtlServer *server) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
-        BtlServerClient *client = &server->clients[i];
+        BattleServerClient *client = &server->clients[i];
 
         server->clientActions.count[i] = 0;
         if (IsSwitchModeEnabled(client)) {
             u32 size;
-            BattleAction *actions = BtlAdapter_GetReturnData(client->adapter, &size);
+            BattleAction *actions = BattleAdapter_GetReturnData(client->adapter, &size);
             u32 j;
             u32 count = size / sizeof(BattleAction);
 
@@ -829,28 +839,28 @@ void BattleServer_StoreClientActions(BtlServer *server) {
     }
 }
 
-void BattleServer_BroadcastCmd(BtlServer *server, u32 cmd) {
-    BattleServer_BroadcastCmdData(server, cmd, NULL, 0);
+void BattleServer_BroadcastCommand(BtlServer *server, u32 cmd) {
+    BattleServer_BroadcastCommandData(server, cmd, NULL, 0);
 }
 
-void BattleServer_BroadcastCmdData(BtlServer *server, u32 cmd, const void *data, u32 size) {
+void BattleServer_BroadcastCommandData(BtlServer *server, u32 cmd, const void *data, u32 size) {
     int i;
 
-    BtlAdapter_ClearNetReplies();
+    BattleAdapter_ClearNetReplies();
     for (i = 0; i < 4; i++) {
         if (IsSwitchModeEnabled(&server->clients[i])) {
-            BtlAdapter_SetCmd(server->clients[i].adapter, cmd, data, size);
+            BattleAdapter_SetCommand(server->clients[i].adapter, cmd, data, size);
         }
     }
-    BtlAdapter_Idle();
+    BattleAdapter_Idle();
 }
 
-void BattleServer_SendCmdToClient(BtlServer *server, u32 cmd, u8 clientId, const void *data, u32 size) {
-    BtlServerClient *client = &server->clients[clientId];
+void BattleServer_SendCommandToClient(BtlServer *server, u32 cmd, u8 clientId, const void *data, u32 size) {
+    BattleServerClient *client = &server->clients[clientId];
 
     if (IsSwitchModeEnabled(client)) {
-        BtlAdapter_SetIdle(client->adapter);
-        BtlAdapter_SetCmd(client->adapter, cmd, data, size);
+        BattleAdapter_SetIdle(client->adapter);
+        BattleAdapter_SetCommand(client->adapter, cmd, data, size);
     }
 }
 
@@ -859,19 +869,19 @@ BOOL BattleServer_AllClientsReplied(BtlServer *server) {
     int i;
 
     for (i = 0; i < 4; i++) {
-        if (IsSwitchModeEnabled(&server->clients[i]) && !BtlAdapter_WaitCmd(server->clients[i].adapter)) {
+        if (IsSwitchModeEnabled(&server->clients[i]) && !BattleAdapter_WaitCommand(server->clients[i].adapter)) {
             done = FALSE;
         }
     }
     return done;
 }
 
-void BattleServer_FinishCmd(BtlServer *server) {
+void BattleServer_FinishCommand(BtlServer *server) {
     int i;
 
     for (i = 0; i < 4; i++) {
         if (IsSwitchModeEnabled(&server->clients[i])) {
-            BtlAdapter_SetIdle(server->clients[i].adapter);
+            BattleAdapter_SetIdle(server->clients[i].adapter);
         }
     }
 }
@@ -881,44 +891,44 @@ void BattleServer_ResetAdapters(BtlServer *server) {
 
     for (i = 0; i < 4; i++) {
         if (IsSwitchModeEnabled(&server->clients[i])) {
-            BtlAdapter_ResetState(server->clients[i].adapter);
+            BattleAdapter_ResetState(server->clients[i].adapter);
         }
     }
 }
 
-void ServerClient_Clear(BtlServerClient *client) {
-    client->clientId = BTL_SERVER_CLIENT_NONE;
+void ServerClient_Clear(BattleServerClient *client) {
+    client->clientId = BATTLE_SERVER_CLIENT_NONE;
 }
 
 // Function name from swan.
-BOOL IsSwitchModeEnabled(BtlServerClient *client) {
-    if (client->clientId != BTL_SERVER_CLIENT_NONE) {
+BOOL IsSwitchModeEnabled(BattleServerClient *client) {
+    if (client->clientId != BATTLE_SERVER_CLIENT_NONE) {
         return TRUE;
     }
     return FALSE;
 }
 
-void ServerClient_Attach(BtlServerClient *client, u8 clientId, BtlAdapter *adapter, u8 isAttached) {
+void ServerClient_Attach(BattleServerClient *client, u8 clientId, BtlAdapter *adapter, u8 isAttached) {
     client->clientId = clientId;
     client->adapter = adapter;
     client->isAttached = isAttached;
 }
 
-void ServerClient_SetParty(BtlServerClient *client, BattleParty *party, u8 numCoverPos) {
+void ServerClient_SetParty(BattleServerClient *client, BattleParty *party, u8 numberCoverPosition) {
     client->party = party;
-    client->numMons = GetNumMonsInParty(party);
-    client->numCoverPos = numCoverPos;
+    client->numberMons = GetNumberMonsInParty(party);
+    client->numberCoverPosition = numberCoverPosition;
 }
 
-BtlServerClient *BattleServer_GetClient(BtlServer *server, u8 clientId) {
-    if (clientId < 4 && server->clients[clientId].clientId != BTL_SERVER_CLIENT_NONE) {
+BattleServerClient *BattleServer_GetClient(BtlServer *server, u8 clientId) {
+    if (clientId < 4 && server->clients[clientId].clientId != BATTLE_SERVER_CLIENT_NONE) {
         return &server->clients[clientId];
     }
     return NULL;
 }
 
-BtlServerClient *BattleServer_GetClientNoCheck(BtlServer *server, u8 clientId) {
-    if (server->clients[clientId].clientId != BTL_SERVER_CLIENT_NONE) {
+BattleServerClient *BattleServer_GetClientNoCheck(BtlServer *server, u8 clientId) {
+    if (server->clients[clientId].clientId != BATTLE_SERVER_CLIENT_NONE) {
         return &server->clients[clientId];
     }
     return NULL;
@@ -931,11 +941,11 @@ BOOL BattleServer_IsClientActive(BtlServer *server, u8 clientId) {
     return FALSE;
 }
 
-u8 ClientActions_GetCount(const BtlClientActions *clientActions, u8 clientId) {
+u8 ClientActions_GetCount(const BattleClientActions *clientActions, u8 clientId) {
     return clientActions->count[clientId];
 }
 
-BattleAction ClientActions_GetAction(const BtlClientActions *clientActions, u8 clientId, u8 index) {
+BattleAction ClientActions_GetAction(const BattleClientActions *clientActions, u8 clientId, u8 index) {
     return clientActions->actions[clientId][index];
 }
 
@@ -973,11 +983,11 @@ void RequestChangePokemon(BtlServer *server, u8 pos) {
     u32 i;
 
     for (i = 0; i < server->count; i++) {
-        if (pos == server->posList[i]) {
+        if (pos == server->positionList[i]) {
             return;
         }
     }
-    server->posList[server->count++] = pos;
+    server->positionList[server->count++] = pos;
 }
 
 BtlServerFlow *BattleServer_GetFlow(BtlServer *server) {

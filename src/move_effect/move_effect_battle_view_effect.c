@@ -51,7 +51,7 @@ struct BtlvEffectSetup {
     BtlFieldEnv fieldEnv;      // 0x08
     u16 trainerTypes[4];       // 0x18
     BOOL multi;                // 0x20
-    BtlvScu *scu;              // 0x24
+    BtlvScu *upperScreen;      // 0x24
     BtlMainModule *mainModule; // 0x28
     u16 studioMode;            // 0x2c  BTL_STUDIO_MODE_*, GetStudioMode's value
     u16 studioField;           // 0x2e  the scripted rules' unk24, read when studioMode != 0: a playback's field
@@ -228,7 +228,8 @@ static u32 BattleViewEffect_GetAlternateFieldVariant(BtlMainModule *mainModule) 
 }
 
 BtlvEffectSetup *BtlvEffect_Create(u32 battleStyle, u32 battleType, const BtlFieldEnv *fieldEnv, BOOL multi,
-                                   const u16 *trainerTypes, BtlMainModule *mainModule, BtlvScu *scu, HeapID heapId) {
+                                   const u16 *trainerTypes, BtlMainModule *mainModule, BtlvScu *upperScreen,
+                                   HeapID heapId) {
     BtlvEffectSetup *setup =
         GFL_HeapAllocate(HEAPID_TAIL(heapId), sizeof(BtlvEffectSetup), FALSE, "btlv_effect.c", 0x107);
     int i;
@@ -237,7 +238,7 @@ BtlvEffectSetup *BtlvEffect_Create(u32 battleStyle, u32 battleType, const BtlFie
     setup->battleType = battleType;
     setup->fieldEnv = *fieldEnv;
     setup->multi = multi;
-    setup->scu = scu;
+    setup->upperScreen = upperScreen;
     setup->mainModule = mainModule;
     setup->alternateFieldVariant = BattleViewEffect_GetAlternateFieldVariant(mainModule);
     setup->studioMode = BattleViewEffect_GetStudioMode(mainModule);
@@ -250,7 +251,7 @@ BtlvEffectSetup *BtlvEffect_Create(u32 battleStyle, u32 battleType, const BtlFie
     return setup;
 }
 
-BtlvEffectSetup *BtlvEffect_CreateSetup(BtlMainModule *mainModule, BtlvScu *scu, HeapID heapId) {
+BtlvEffectSetup *BtlvEffect_CreateSetup(BtlMainModule *mainModule, BtlvScu *upperScreen, HeapID heapId) {
     u16 trainerTypes[4];
     u32 i;
 
@@ -276,7 +277,7 @@ BtlvEffectSetup *BtlvEffect_CreateSetup(BtlMainModule *mainModule, BtlvScu *scu,
     }
     return BtlvEffect_Create(BtlSetup_GetBattleStyle(mainModule), BtlSetup_GetBattleType(mainModule),
                              &GetFieldEffectData(mainModule)->env, IsMultiMode(mainModule), trainerTypes, mainModule,
-                             scu, heapId);
+                             upperScreen, heapId);
 }
 
 // `setup` isn't `const`: with it, the loads from `setup` move above the stack-argument stores of BtlvStage_Create
@@ -610,7 +611,7 @@ BOOL BtlvEffect_CheckExist(int pos) {
     return sBattleViewEffect->trainers[pos - 8] != -1;
 }
 
-void BtlvEffect_SetTrainer(s32 trainerType, BtlvMcssPos pos, fx32 x, fx32 y, fx32 z) {
+void BtlvEffect_SetTrainer(s32 trainerType, BattleViewMultiCellSpritePosition pos, fx32 x, fx32 y, fx32 z) {
     switch (sBattleViewEffect->setup.studioMode) {
     case BTL_STUDIO_MODE_FILM:
         if (trainerType == TRAINER_CLASS_PKMN_TRAINER_NATE || trainerType == TRAINER_CLASS_PKMN_TRAINER_ROSA) {
@@ -676,7 +677,7 @@ void BtlvEffect_SetTrainer(s32 trainerType, BtlvMcssPos pos, fx32 x, fx32 y, fx3
     sBattleViewEffect->trainers[pos - 8] = pos;
 }
 
-void BattleViewEffect_DelTrainer(BtlvMcssPos pos) {
+void BattleViewEffect_DelTrainer(BattleViewMultiCellSpritePosition pos) {
     if (sBattleViewEffect->trainers[pos - 8] != -1) {
         BtlvMcss_Remove(sBattleViewEffect->mcss, pos);
         sBattleViewEffect->trainers[pos - 8] = -1;
@@ -864,7 +865,7 @@ void BtlvEffect_SwapPokemon(u8 pos1, u8 pos2) {
     BtlvMcss_SwapPositions(sBattleViewEffect->mcss, pos1, pos2);
 }
 
-s32 BattleViewEffect_GetTrainerIndex(BtlvMcssPos pos) {
+s32 BattleViewEffect_GetTrainerIndex(BattleViewMultiCellSpritePosition pos) {
     return sBattleViewEffect->trainers[pos - 8];
 }
 
@@ -995,7 +996,7 @@ BtlMainModule *BtlvEffect_GetMainModule(void) {
 }
 
 BtlvScu *BattleViewEffect_GetUpperScreen(void) {
-    return sBattleViewEffect->setup.scu;
+    return sBattleViewEffect->setup.upperScreen;
 }
 
 BOOL BtlvEffect_IsPinchBgm(void) {
@@ -1075,7 +1076,7 @@ BOOL BtlvEffect_IsBagEnabled(void) {
 }
 
 void BattleViewEffect_SetPokemonReverse(u32 byPos) {
-    BtlvMcssPos pos;
+    BattleViewMultiCellSpritePosition pos;
 
     for (pos = BTLV_MCSS_POS_FIRST; pos < BTLV_MCSS_POS_TRAINER; pos++) {
         if (BtlvMcss_Exists(sBattleViewEffect->mcss, pos)) {

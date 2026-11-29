@@ -13,7 +13,7 @@
 #define FIELD_EFFECT_COUNT 8
 // Effect 3 is Imprison, whose user is the first of its depending Pokemon
 #define FIELD_EFFECT_IMPRISON 3
-#define FIELD_DEPEND_POKE_MAX 6
+#define FIELD_DEPEND_POKEMON_MAX 6
 #define WEATHER_TURNS_PERMANENT 0xff
 
 struct BtlField {
@@ -24,8 +24,8 @@ struct BtlField {
     BattleCondition conditions[FIELD_EFFECT_COUNT];
     u32 turnCounts[FIELD_EFFECT_COUNT];
     // The Pokemon the effect lasts for
-    u32 dependPokes[FIELD_EFFECT_COUNT][FIELD_DEPEND_POKE_MAX];
-    u32 dependPokeCounts[FIELD_EFFECT_COUNT];
+    u32 dependPokes[FIELD_EFFECT_COUNT][FIELD_DEPEND_POKEMON_MAX];
+    u32 dependPokemonCounts[FIELD_EFFECT_COUNT];
     u32 active[FIELD_EFFECT_COUNT];
 };
 
@@ -42,10 +42,10 @@ static void clearEffect(BtlField *field, u32 effect) {
     field->events[effect] = NULL;
     field->conditions[effect] = ZeroConditionTurns();
     field->turnCounts[effect] = 0;
-    field->dependPokeCounts[effect] = 0;
+    field->dependPokemonCounts[effect] = 0;
     field->active[effect] = 0;
-    for (i = 0; i < FIELD_DEPEND_POKE_MAX; i++) {
-        field->dependPokes[effect][i] = BTL_MONID_NONE;
+    for (i = 0; i < FIELD_DEPEND_POKEMON_MAX; i++) {
+        field->dependPokes[effect][i] = BATTLE_MONID_NONE;
     }
 }
 
@@ -55,7 +55,7 @@ void FieldStatusInit(u32 weather) {
 
 // Function name from swan.
 u8 GetFieldWeather(void) {
-    return BtlField_GetWeather(&sField);
+    return BattleField_GetWeather(&sField);
 }
 
 u32 FieldStatusGetWeatherTurns(void) {
@@ -64,7 +64,7 @@ u32 FieldStatusGetWeatherTurns(void) {
 
 // Function name from swan.
 void FieldStatusSetWeather(u8 weather, u8 duration) {
-    BtlField_SetWeather(&sField, weather, duration);
+    BattleField_SetWeather(&sField, weather, duration);
 }
 
 u8 FieldStatusDecWeatherTurns(void) {
@@ -78,24 +78,24 @@ BOOL FieldStatusAddEffect(u32 effect, BattleCondition value) {
 
 // Function name from swan.
 BOOL FieldStatusRemoveEffect(u32 effect) {
-    return BtlField_RemoveEffect(&sField, effect);
+    return BattleField_RemoveEffect(&sField, effect);
 }
 
 // Function name from swan.
-BOOL FieldStatusAddDependPoke(u32 effect, u8 monId) {
-    return BtlField_AddDependPoke(&sField, effect, monId);
+BOOL FieldStatusAddDependPokemon(u32 effect, u8 monId) {
+    return BattleField_AddDependPokemon(&sField, effect, monId);
 }
 
-void FieldStatusRemoveDependPoke(u8 monId) {
-    BtlField_RemoveDependPoke(&sField, monId);
+void FieldStatusRemoveDependPokemon(u8 monId) {
+    BattleField_RemoveDependPokemon(&sField, monId);
 }
 
-BOOL FieldStatusCheckImprison(BtlPokeCon *pokeCon, BattleMon *mon, u16 move) {
-    return CheckImprison(&sField, pokeCon, mon, move);
+BOOL FieldStatusCheckImprison(BtlPokeCon *pokemonCon, BattleMon *mon, u16 move) {
+    return CheckImprison(&sField, pokemonCon, mon, move);
 }
 
 void FieldStatusTurnCheck(void (*callback)(u32 effect, BtlServerFlow *flow), BtlServerFlow *flow) {
-    BtlField_TurnCheck(&sField, callback, flow);
+    BattleField_TurnCheck(&sField, callback, flow);
 }
 
 // Function name from swan.
@@ -103,14 +103,14 @@ u32 IsFieldEffectActive(u32 fieldEffect) {
     return CheckFieldEffect(&sField, fieldEffect);
 }
 
-BtlField *BtlField_Create(HeapID heapId) {
+BtlField *BattleField_Create(HeapID heapId) {
     BtlField *field = GFL_HeapAllocate(heapId, sizeof(BtlField), TRUE, "btl_field.c", 0x10c);
 
     initField(field, 0);
     return field;
 }
 
-void BtlField_Delete(BtlField *field) {
+void BattleField_Delete(BtlField *field) {
     GFL_HeapFree(field);
 }
 
@@ -124,7 +124,7 @@ static void initField(BtlField *field, u32 weather) {
     field->weatherTurns = WEATHER_TURNS_PERMANENT;
 }
 
-u8 BtlField_GetWeather(BtlField *field) {
+u8 BattleField_GetWeather(BtlField *field) {
     return field->weather;
 }
 
@@ -135,12 +135,12 @@ static u32 getWeatherTurns(BtlField *field) {
     return 0;
 }
 
-void BtlField_SetWeather(BtlField *field, u8 weather, u16 turns) {
+void BattleField_SetWeather(BtlField *field, u8 weather, u16 turns) {
     field->weather = weather;
     field->weatherTurns = turns;
 }
 
-void BtlField_ClearWeather(BtlField *field) {
+void BattleField_ClearWeather(BtlField *field) {
     field->weather = 0;
     field->weatherTurns = 0;
 }
@@ -173,20 +173,20 @@ BOOL FieldStatusaddEffectCore(BtlField *field, unsigned int effect, BattleCondit
         field->active[effect] = 1;
         field->conditions[effect] = value;
         field->turnCounts[effect] = 0;
-        field->dependPokeCounts[effect] = 0;
-        for (i = 0; i < FIELD_DEPEND_POKE_MAX; i++) {
-            field->dependPokes[effect][i] = BTL_MONID_NONE;
+        field->dependPokemonCounts[effect] = 0;
+        for (i = 0; i < FIELD_DEPEND_POKEMON_MAX; i++) {
+            field->dependPokes[effect][i] = BATTLE_MONID_NONE;
         }
         monId = Condition_GetMonID(value);
-        if (monId != BTL_MONID_NONE) {
-            BtlField_AddDependPoke(field, effect, monId);
+        if (monId != BATTLE_MONID_NONE) {
+            BattleField_AddDependPokemon(field, effect, monId);
         }
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL BtlField_RemoveEffect(BtlField *field, u32 effect) {
+BOOL BattleField_RemoveEffect(BtlField *field, u32 effect) {
     if (CheckFieldEffect(field, effect)) {
         if (field->events[effect] != NULL) {
             FieldEffectEventRemove(field->events[effect]);
@@ -198,20 +198,20 @@ BOOL BtlField_RemoveEffect(BtlField *field, u32 effect) {
     return FALSE;
 }
 
-BOOL BtlField_AddDependPoke(BtlField *field, u32 effect, u8 monId) {
+BOOL BattleField_AddDependPokemon(BtlField *field, u32 effect, u8 monId) {
     u32 count;
     u32 i;
 
     if (CheckFieldEffect(field, effect)) {
-        count = field->dependPokeCounts[effect];
-        if (count < FIELD_DEPEND_POKE_MAX) {
+        count = field->dependPokemonCounts[effect];
+        if (count < FIELD_DEPEND_POKEMON_MAX) {
             for (i = 0; i < count; i++) {
                 if (field->dependPokes[effect][i] == monId) {
                     return FALSE;
                 }
             }
             field->dependPokes[effect][count] = monId;
-            field->dependPokeCounts[effect] = count + 1;
+            field->dependPokemonCounts[effect] = count + 1;
             return TRUE;
         }
     }
@@ -219,26 +219,26 @@ BOOL BtlField_AddDependPoke(BtlField *field, u32 effect, u8 monId) {
 }
 
 // Removes a Pokemon from every effect that depends on it, ending the effects that no other Pokemon keeps up
-void BtlField_RemoveDependPoke(BtlField *field, u8 monId) {
+void BattleField_RemoveDependPokemon(BtlField *field, u8 monId) {
     u32 effect;
     u32 i;
     BOOL found;
 
     for (effect = 0; effect < FIELD_EFFECT_COUNT; effect++) {
-        if (CheckFieldEffect(field, effect) && field->dependPokeCounts[effect] != 0) {
+        if (CheckFieldEffect(field, effect) && field->dependPokemonCounts[effect] != 0) {
             found = FALSE;
-            for (i = 0; i < field->dependPokeCounts[effect]; i++) {
+            for (i = 0; i < field->dependPokemonCounts[effect]; i++) {
                 if (field->dependPokes[effect][i] == monId) {
                     found = TRUE;
                     break;
                 }
             }
             if (found) {
-                for (; i < FIELD_DEPEND_POKE_MAX - 1; i++) {
+                for (; i < FIELD_DEPEND_POKEMON_MAX - 1; i++) {
                     field->dependPokes[effect][i] = field->dependPokes[effect][i + 1];
                 }
-                field->dependPokes[effect][i] = BTL_MONID_NONE;
-                if (--field->dependPokeCounts[effect] == 0) {
+                field->dependPokes[effect][i] = BATTLE_MONID_NONE;
+                if (--field->dependPokemonCounts[effect] == 0) {
                     if (field->events[effect] != NULL) {
                         FieldEffectEventRemove(field->events[effect]);
                         field->events[effect] = NULL;
@@ -253,15 +253,15 @@ void BtlField_RemoveDependPoke(BtlField *field, u8 monId) {
 }
 
 // Function name from swan.
-BOOL CheckImprison(BtlField *field, BtlPokeCon *pokeCon, BattleMon *mon, u16 move) {
+BOOL CheckImprison(BtlField *field, BtlPokeCon *pokemonCon, BattleMon *mon, u16 move) {
     u8 attackerId = GetMonID(mon);
     u8 monId;
-    u32 count = field->dependPokeCounts[FIELD_EFFECT_IMPRISON];
+    u32 count = field->dependPokemonCounts[FIELD_EFFECT_IMPRISON];
     u32 i;
 
     for (i = 0; i < count; i++) {
         monId = field->dependPokes[FIELD_EFFECT_IMPRISON][i];
-        if (!IsAllyMonID(attackerId, monId) && MoveIsUsable(GetPokeParamConst(pokeCon, monId), move)) {
+        if (!IsAllyMonID(attackerId, monId) && MoveIsUsable(GetPokemonParamConst(pokemonCon, monId), move)) {
             return TRUE;
         }
     }
@@ -269,7 +269,7 @@ BOOL CheckImprison(BtlField *field, BtlPokeCon *pokeCon, BattleMon *mon, u16 mov
 }
 
 // Counts the turns of the timed effects, ending those whose turns ran out
-void BtlField_TurnCheck(BtlField *field, void (*callback)(u32 effect, BtlServerFlow *flow), BtlServerFlow *flow) {
+void BattleField_TurnCheck(BtlField *field, void (*callback)(u32 effect, BtlServerFlow *flow), BtlServerFlow *flow) {
     u32 effect;
     u8 turns;
 

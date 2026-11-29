@@ -6,22 +6,22 @@
 #include "battle/server/server_flow.h"
 #include "gfl/gfl_gf_standard.h"
 
-void BtlMonSet_Clear(BtlMonSet *set) {
-    MI_CpuFill8(set, 0, sizeof(BtlMonSet));
+void BattleMonSet_Clear(BattleMonSet *set) {
+    MI_CpuFill8(set, 0, sizeof(BattleMonSet));
 }
 
-void BtlMonSet_Add(BtlMonSet *set, BattleMon *mon) {
+void BattleMonSet_Add(BattleMonSet *set, BattleMon *mon) {
     u32 i;
     u8 count = set->count;
 
-    if (count < BTL_MONSET_MAX) {
+    if (count < BATTLE_MONSET_MAX) {
         for (i = 0; i < count; i++) {
             if (set->mons[i] == mon) {
                 return;
             }
         }
         set->mons[set->count] = mon;
-        set->damageKind[set->count] = BTL_MONSET_NO_DAMAGE;
+        set->damageKind[set->count] = BATTLE_MONSET_NO_DAMAGE;
         set->damage[set->count] = 0;
         set->substituteDamage[set->count] = 0;
         set->count++;
@@ -31,24 +31,24 @@ void BtlMonSet_Add(BtlMonSet *set, BattleMon *mon) {
     }
 }
 
-void BtlMonSet_AddDamage(BtlMonSet *set, BattleMon *mon, u16 damage, BOOL substitute) {
+void BattleMonSet_AddDamage(BattleMonSet *set, BattleMon *mon, u16 damage, BOOL substitute) {
     u32 i;
 
-    BtlMonSet_Add(set, mon);
+    BattleMonSet_Add(set, mon);
     for (i = 0; i < set->count; i++) {
         if (set->mons[i] == mon) {
             if (substitute) {
                 set->substituteDamage[i] += damage;
-                set->damageKind[i] = BTL_MONSET_SUBSTITUTE_DAMAGE;
+                set->damageKind[i] = BATTLE_MONSET_SUBSTITUTE_DAMAGE;
             } else {
                 set->damage[i] += damage;
-                set->damageKind[i] = BTL_MONSET_HP_DAMAGE;
+                set->damageKind[i] = BATTLE_MONSET_HP_DAMAGE;
             }
         }
     }
 }
 
-void BtlMonSet_Remove(BtlMonSet *set, BattleMon *mon) {
+void BattleMonSet_Remove(BattleMonSet *set, BattleMon *mon) {
     u32 count = set->count;
     u32 i;
     u32 j;
@@ -65,18 +65,18 @@ void BtlMonSet_Remove(BtlMonSet *set, BattleMon *mon) {
     }
 }
 
-BattleMon *BtlMonSet_Get(BtlMonSet *set, u32 index) {
+BattleMon *BattleMonSet_Get(BattleMonSet *set, u32 index) {
     if (index < set->count) {
         return set->mons[index];
     }
     return NULL;
 }
 
-void BtlMonSet_ResetIndex(BtlMonSet *set) {
+void BattleMonSet_ResetIndex(BattleMonSet *set) {
     set->getIndex = 0;
 }
 
-BattleMon *BtlMonSet_GetNext(BtlMonSet *set) {
+BattleMon *BattleMonSet_GetNext(BattleMonSet *set) {
     u8 index = set->getIndex;
 
     if (index < set->count) {
@@ -86,11 +86,11 @@ BattleMon *BtlMonSet_GetNext(BtlMonSet *set) {
     return NULL;
 }
 
-BOOL BtlMonSet_GetTotalDamage(const BtlMonSet *set, BattleMon *mon, u32 *damage) {
+BOOL BattleMonSet_GetTotalDamage(const BattleMonSet *set, BattleMon *mon, u32 *damage) {
     u32 i;
 
     for (i = 0; i < set->count; i++) {
-        if (set->mons[i] == mon && set->damageKind[i] != BTL_MONSET_NO_DAMAGE) {
+        if (set->mons[i] == mon && set->damageKind[i] != BATTLE_MONSET_NO_DAMAGE) {
             *damage = set->damage[i] + set->substituteDamage[i];
             return TRUE;
         }
@@ -98,11 +98,11 @@ BOOL BtlMonSet_GetTotalDamage(const BtlMonSet *set, BattleMon *mon, u32 *damage)
     return FALSE;
 }
 
-BOOL BtlMonSet_GetHpDamage(const BtlMonSet *set, BattleMon *mon, u32 *damage) {
+BOOL BattleMonSet_GetHpDamage(const BattleMonSet *set, BattleMon *mon, u32 *damage) {
     u32 i;
 
     for (i = 0; i < set->count; i++) {
-        if (set->mons[i] == mon && set->damageKind[i] == BTL_MONSET_HP_DAMAGE) {
+        if (set->mons[i] == mon && set->damageKind[i] == BATTLE_MONSET_HP_DAMAGE) {
             *damage = set->damage[i];
             return TRUE;
         }
@@ -110,20 +110,20 @@ BOOL BtlMonSet_GetHpDamage(const BtlMonSet *set, BattleMon *mon, u32 *damage) {
     return FALSE;
 }
 
-u32 BtlMonSet_GetCount(BtlMonSet *set) {
+u32 BattleMonSet_GetCount(BattleMonSet *set) {
     return set->count;
 }
 
-u32 BtlMonSet_GetCountMax(BtlMonSet *set) {
+u32 BattleMonSet_GetCountMax(BattleMonSet *set) {
     return set->countMax;
 }
 
-void BtlMonSet_SetNumTargets(BtlMonSet *set, u8 numTargets) {
-    set->numTargets = numTargets;
+void BattleMonSet_SetNumberTargets(BattleMonSet *set, u8 numberTargets) {
+    set->numberTargets = numberTargets;
 }
 
-BOOL BtlMonSet_IsEmptyAfterTargeting(BtlMonSet *set) {
-    if (set->countMax != 0 || set->numTargets != 0) {
+BOOL BattleMonSet_IsEmptyAfterTargeting(BattleMonSet *set) {
+    if (set->countMax != 0 || set->numberTargets != 0) {
         if (set->count == 0) {
             return TRUE;
         }
@@ -132,76 +132,76 @@ BOOL BtlMonSet_IsEmptyAfterTargeting(BtlMonSet *set) {
     return FALSE;
 }
 
-u32 BtlMonSet_CopyNotFainted(BtlMonSet *set, BtlMonSet *dest) {
+u32 BattleMonSet_CopyNotFainted(BattleMonSet *set, BattleMonSet *dest) {
     u32 count;
     u32 i;
     BattleMon *mon;
 
-    BtlMonSet_Clear(dest);
-    count = BtlMonSet_GetCount(set);
+    BattleMonSet_Clear(dest);
+    count = BattleMonSet_GetCount(set);
     for (i = 0; i < count; i++) {
-        mon = BtlMonSet_Get(set, i);
+        mon = BattleMonSet_Get(set, i);
         if (!IsFainted(mon)) {
-            BtlMonSet_Add(dest, mon);
+            BattleMonSet_Add(dest, mon);
         }
     }
-    return BtlMonSet_GetCount(dest);
+    return BattleMonSet_GetCount(dest);
 }
 
-u32 BtlMonSet_CopyAllies(BtlMonSet *set, BattleMon *mon, BtlMonSet *out) {
+u32 BattleMonSet_CopyAllies(BattleMonSet *set, BattleMon *mon, BattleMonSet *out) {
     u32 count;
     u32 i;
     BattleMon *other;
     u8 monId;
 
-    BtlMonSet_Clear(out);
+    BattleMonSet_Clear(out);
     monId = GetMonID(mon);
-    count = BtlMonSet_GetCount(set);
+    count = BattleMonSet_GetCount(set);
     for (i = 0; i < count; i++) {
-        other = BtlMonSet_Get(set, i);
+        other = BattleMonSet_Get(set, i);
         if (IsAllyMonID(monId, GetMonID(other))) {
-            BtlMonSet_Add(out, other);
+            BattleMonSet_Add(out, other);
         }
     }
-    return BtlMonSet_GetCount(out);
+    return BattleMonSet_GetCount(out);
 }
 
-u32 BtlMonSet_CopyOpponents(BtlMonSet *set, BattleMon *mon, BtlMonSet *out) {
+u32 BattleMonSet_CopyOpponents(BattleMonSet *set, BattleMon *mon, BattleMonSet *out) {
     u32 count;
     u32 i;
     BattleMon *other;
     u8 monId;
 
-    BtlMonSet_Clear(out);
+    BattleMonSet_Clear(out);
     monId = GetMonID(mon);
-    count = BtlMonSet_GetCount(set);
+    count = BattleMonSet_GetCount(set);
     for (i = 0; i < count; i++) {
-        other = BtlMonSet_Get(set, i);
+        other = BattleMonSet_Get(set, i);
         if (!IsAllyMonID(monId, GetMonID(other))) {
-            BtlMonSet_Add(out, other);
+            BattleMonSet_Add(out, other);
         }
     }
-    return BtlMonSet_GetCount(out);
+    return BattleMonSet_GetCount(out);
 }
 
-void BtlMonSet_RemoveFainted(BtlMonSet *set) {
+void BattleMonSet_RemoveFainted(BattleMonSet *set) {
     BattleMon *mon;
 
-    BtlMonSet_ResetIndex(set);
-    while ((mon = BtlMonSet_GetNext(set)) != NULL) {
+    BattleMonSet_ResetIndex(set);
+    while ((mon = BattleMonSet_GetNext(set)) != NULL) {
         if (IsFainted(mon)) {
-            BtlMonSet_Remove(set, mon);
+            BattleMonSet_Remove(set, mon);
         }
     }
 }
 
-void SortBySpeed(BtlMonSet *set, BtlServerFlow *flow) {
+void SortBySpeed(BattleMonSet *set, BtlServerFlow *flow) {
     u32 i;
     u32 j;
 
     if (set->count > 1) {
         for (i = 0; i < set->count; i++) {
-            set->speed[i] = BtlServerFlow_CalcSpeed(flow, set->mons[i], TRUE);
+            set->speed[i] = BattleServerFlow_CalculationSpeed(flow, set->mons[i], TRUE);
         }
         for (i = 0; i < set->count; i++) {
             for (j = i + 1; j < set->count; j++) {

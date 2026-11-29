@@ -31,7 +31,7 @@ RESOURCES = ["palette", "characters", "cells", "animations"]  # Cutin_LoadResour
 SEXES = ["male", "female"]  # by the player's gender, 0 for male
 
 MOTIONS = ["linear", "accelerating"]  # sMoveFuncs
-# Cutin_GetCenterMove's and Cutin_GetDistMove's directions, and sNudgeFuncs's
+# Cutin_GetCenterMove's and Cutin_GetDistanceMove's directions, and sNudgeFuncs's
 DIRECTIONS = ["down", "up", "left", "right", "up_left", "up_right", "down_left", "down_right"]
 NUDGES = ["up", "down", "left", "right"]
 

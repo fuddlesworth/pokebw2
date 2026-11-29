@@ -23,10 +23,10 @@ BOOL BtlvStage_IsPaletteFading(BtlvStage *stage);
 
 // side 0 or 1, or BTLV_STAGE_SIDE_BOTH
 void BtlvStage_SetVanish(BtlvStage *stage, u32 side, BOOL hide);
-void BtlvStage_StartAnimation(BtlvStage *stage, u32 side, u32 anm, fx32 speed, s32 frames);
+void BattleViewStage_StartAnimation(BtlvStage *stage, u32 side, u32 anm, fx32 speed, s32 frames);
 BOOL BtlvStage_IsAnimating(BtlvStage *stage);
 
 // An absent model or animation in the stage resource table.
-#define BTLV_STAGE_RES_NONE 0xffff
+#define BATTLE_VIEW_STAGE_RESOURCE_NONE 0xffff
 
 #endif // POKEBW2_BATTLE_VIEW_VIEW_STAGE_H

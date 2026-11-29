@@ -52,7 +52,7 @@ void BattleEvent_DebugPrintFactorList(void) {
 }
 
 BattleEventItem *BattleEvent_AddItem(u32 factorType, u16 subId, u32 priority, u32 subPriority, u8 monId,
-                                     const BattleEventHandlerEntry *handlers, u16 numHandlers) {
+                                     const BattleEventHandlerEntry *handlers, u16 numberHandlers) {
     BattleEventItem *item = BattleEvent_AllocItem();
     BOOL usesMon;
     BattleEventItem *prev;
@@ -64,7 +64,7 @@ BattleEventItem *BattleEvent_AddItem(u32 factorType, u16 subId, u32 priority, u3
         item->prev = NULL;
         item->next = NULL;
         item->handlers = handlers;
-        item->numHandlers = numHandlers;
+        item->numberHandlers = numberHandlers;
         item->subId = subId;
         item->running = FALSE;
         item->paused = FALSE;
@@ -77,14 +77,14 @@ BattleEventItem *BattleEvent_AddItem(u32 factorType, u16 subId, u32 priority, u3
         item->callDepth = g_BattleEventList.depth;
         item->active = TRUE;
         usesMon = FALSE;
-        if (factorType == BTL_EVENT_FACTOR_MOVE || factorType == BTL_EVENT_FACTOR_ABILITY ||
-            factorType == BTL_EVENT_FACTOR_ITEM) {
+        if (factorType == BATTLE_EVENT_FACTOR_MOVE || factorType == BATTLE_EVENT_FACTOR_ABILITY ||
+            factorType == BATTLE_EVENT_FACTOR_ITEM) {
             usesMon = TRUE;
         }
         if (usesMon) {
             item->dependMonId = monId;
         } else {
-            item->dependMonId = BTL_POSPOKE_NO_MON;
+            item->dependMonId = BATTLE_POSITION_POKEMON_NO_MON;
         }
         MI_CpuFill8(item->work, 0, sizeof(item->work));
         if (g_BattleEventList.first == NULL) {
@@ -123,7 +123,7 @@ void BattleEvent_RemoveIsolatedItems(void) {
 
     while (item != NULL) {
         next = item->next;
-        if (item->factorType == BTL_EVENT_FACTOR_ISOLATED) {
+        if (item->factorType == BATTLE_EVENT_FACTOR_ISOLATED) {
             BattleEventItem_Remove(item);
         }
         item = next;
@@ -151,11 +151,11 @@ void BattleEventItem_Remove(BattleEventItem *item) {
 }
 
 void BattleEventItem_ConvertToIsolated(BattleEventItem *item) {
-    item->factorType = BTL_EVENT_FACTOR_ISOLATED;
+    item->factorType = BATTLE_EVENT_FACTOR_ISOLATED;
 }
 
 BOOL BattleEventItem_IsIsolated(BattleEventItem *item) {
-    if (item->factorType == BTL_EVENT_FACTOR_ISOLATED) {
+    if (item->factorType == BATTLE_EVENT_FACTOR_ISOLATED) {
         return TRUE;
     }
     return FALSE;
@@ -188,11 +188,11 @@ void BattleEventItem_SetWorkValue(BattleEventItem *item, u8 index, u32 value) {
 }
 
 void BattleEvent_ForceCallHandlers(BtlServerFlow *flow, u32 event) {
-    BattleEvent_CallHandlersCore(flow, event, BTL_EVENT_FACTOR_ALL, FALSE);
+    BattleEvent_CallHandlersCore(flow, event, BATTLE_EVENT_FACTOR_ALL, FALSE);
 }
 
 void BattleEvent_CallHandlers(BtlServerFlow *flow, u32 event) {
-    BattleEvent_CallHandlersCore(flow, event, BTL_EVENT_FACTOR_ALL, TRUE);
+    BattleEvent_CallHandlersCore(flow, event, BATTLE_EVENT_FACTOR_ALL, TRUE);
 }
 
 void BattleEvent_CallFactorHandlers(BtlServerFlow *flow, u32 event, u32 factorType) {
@@ -225,11 +225,11 @@ void BattleEvent_CallHandlersSub(BtlServerFlow *flow, u32 event, u32 factorType,
     while (item != NULL) {
         next = item->next;
         if ((!item->running || item->recallEnable) && !item->paused && !item->sleeping &&
-            (factorType == BTL_EVENT_FACTOR_ALL || item->factorType == factorType) &&
+            (factorType == BATTLE_EVENT_FACTOR_ALL || item->factorType == factorType) &&
             (item->callDepth == 0 || item->callDepth < g_BattleEventList.depth) && item->active &&
-            (event != BTL_EVENT_USE_TEMP_ITEM || item->tempItem)) {
+            (event != BATTLE_EVENT_USE_TEMP_ITEM || item->tempItem)) {
             handlers = item->handlers;
-            for (i = 0; i < item->numHandlers; i++) {
+            for (i = 0; i < item->numberHandlers; i++) {
                 const BattleEventHandlerEntry *entry = &handlers[i];
                 if (event == entry->event) {
                     if (!checkSkip || !BattleEvent_CheckSkip(flow, item, event)) {
@@ -269,13 +269,13 @@ BOOL BattleEvent_CheckSkip(BtlServerFlow *flow, BattleEventItem *item, u32 event
     BattleEventItem *other;
     BattleMon *otherMon;
 
-    if (item->dependMonId != BTL_POSPOKE_NO_MON) {
+    if (item->dependMonId != BATTLE_POSITION_POKEMON_NO_MON) {
         mon = GetBattleMon(flow, item->dependMonId);
     }
-    if (item->factorType == BTL_EVENT_FACTOR_ABILITY && mon != NULL && CheckCondition(mon, CONDITION_GASTRO_ACID)) {
+    if (item->factorType == BATTLE_EVENT_FACTOR_ABILITY && mon != NULL && CheckCondition(mon, CONDITION_GASTRO_ACID)) {
         return TRUE;
     }
-    if (item->factorType == BTL_EVENT_FACTOR_ITEM) {
+    if (item->factorType == BATTLE_EVENT_FACTOR_ITEM) {
         if (IsFieldEffectActive(FIELD_CONDITION_MAGIC_ROOM)) {
             return TRUE;
         }
@@ -290,7 +290,7 @@ BOOL BattleEvent_CheckSkip(BtlServerFlow *flow, BattleEventItem *item, u32 event
         if (other->skipCheck == NULL) {
             continue;
         }
-        if (other->factorType == BTL_EVENT_FACTOR_ABILITY) {
+        if (other->factorType == BATTLE_EVENT_FACTOR_ABILITY) {
             otherMon = GetBattleMon(flow, other->dependMonId);
             if (otherMon != NULL && CheckCondition(otherMon, CONDITION_GASTRO_ACID)) {
                 continue;
@@ -345,7 +345,7 @@ void BattleEvent_PausePersistentMoveItems(u8 monId) {
     BattleEventItem *item;
 
     for (item = g_BattleEventList.first; item != NULL; item = item->next) {
-        if (item->factorType == BTL_EVENT_FACTOR_MOVE && item->dependMonId == monId &&
+        if (item->factorType == BATTLE_EVENT_FACTOR_MOVE && item->dependMonId == monId &&
             MoveEventItem_IsPersistent(item, item->work)) {
             item->paused = TRUE;
         }
@@ -356,7 +356,7 @@ void BattleEvent_ResumeMoveItems(u8 monId) {
     BattleEventItem *item;
 
     for (item = g_BattleEventList.first; item != NULL; item = item->next) {
-        if (item->factorType == BTL_EVENT_FACTOR_MOVE && item->dependMonId == monId) {
+        if (item->factorType == BATTLE_EVENT_FACTOR_MOVE && item->dependMonId == monId) {
             item->paused = FALSE;
         }
     }
@@ -409,7 +409,7 @@ void BattleEventVar_Init(void) {
 
     vars->sp = 0;
     for (i = 0; i < BATTLE_EVENT_VAR_MAX; i++) {
-        vars->keys[i] = BTL_EVAR_NONE;
+        vars->keys[i] = BATTLE_EVAR_NONE;
     }
 }
 
@@ -422,12 +422,12 @@ void BattleEventVar_CheckReset(void) {
 void BattleEventVar_Push(u32 line) {
     BattleEventVarStack *vars = &g_BattleEventVars;
     for (; vars->sp < BATTLE_EVENT_VAR_MAX; vars->sp++) {
-        if (vars->keys[vars->sp] == BTL_EVAR_NONE) {
+        if (vars->keys[vars->sp] == BATTLE_EVAR_NONE) {
             break;
         }
     }
     if (vars->sp < BATTLE_EVENT_VAR_MAX - 1) {
-        vars->keys[vars->sp++] = BTL_EVAR_FRAME_START;
+        vars->keys[vars->sp++] = BATTLE_EVAR_FRAME_START;
     } else {
         GFL_ASSERT(0);
     }
@@ -438,15 +438,15 @@ void BattleEventVar_Pop(u32 line) {
     u16 i;
 
     if (vars->sp != 0) {
-        for (i = vars->sp; i < BATTLE_EVENT_VAR_MAX && vars->keys[i] != BTL_EVAR_NONE;) {
-            vars->keys[i++] = BTL_EVAR_NONE;
+        for (i = vars->sp; i < BATTLE_EVENT_VAR_MAX && vars->keys[i] != BATTLE_EVAR_NONE;) {
+            vars->keys[i++] = BATTLE_EVAR_NONE;
         }
         vars->sp--;
-        vars->keys[vars->sp] = BTL_EVAR_NONE;
+        vars->keys[vars->sp] = BATTLE_EVAR_NONE;
         if (vars->sp != 0) {
             while (vars->sp != 0) {
                 vars->sp--;
-                if (vars->keys[vars->sp] == BTL_EVAR_FRAME_START) {
+                if (vars->keys[vars->sp] == BATTLE_EVAR_FRAME_START) {
                     vars->sp++;
                     break;
                 }
@@ -527,7 +527,7 @@ u32 BattleEventVar_GetValue(u32 key) {
         if (key == vars->keys[i]) {
             return vars->values[i];
         }
-        if (vars->keys[i] == BTL_EVAR_NONE) {
+        if (vars->keys[i] == BATTLE_EVAR_NONE) {
             break;
         }
     }
@@ -543,7 +543,7 @@ BOOL BattleEventVar_GetValueIfExist(u16 key, s32 *value) {
             *value = vars->values[i];
             return TRUE;
         }
-        if (vars->keys[i] == BTL_EVAR_NONE) {
+        if (vars->keys[i] == BATTLE_EVAR_NONE) {
             break;
         }
     }
@@ -555,7 +555,7 @@ u32 BattleEventVar_FindSetIndex(BattleEventVarStack *vars, u32 key) {
     u32 i;
 
     for (i = vars->sp; i < BATTLE_EVENT_VAR_MAX; i++) {
-        if (vars->keys[i] == BTL_EVAR_NONE || key == vars->keys[i]) {
+        if (vars->keys[i] == BATTLE_EVAR_NONE || key == vars->keys[i]) {
             break;
         }
     }
@@ -568,7 +568,7 @@ u32 BattleEventVar_FindSetIndex(BattleEventVarStack *vars, u32 key) {
 s32 BattleEventVar_FindIndex(BattleEventVarStack *vars, u16 key) {
     u32 i;
 
-    for (i = vars->sp; i < BATTLE_EVENT_VAR_MAX && vars->keys[i] != BTL_EVAR_NONE; i++) {
+    for (i = vars->sp; i < BATTLE_EVENT_VAR_MAX && vars->keys[i] != BATTLE_EVAR_NONE; i++) {
         if (key == vars->keys[i]) {
             return i;
         }

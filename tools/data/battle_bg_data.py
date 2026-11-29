@@ -10,9 +10,9 @@ does.
   battle_bg): whether the zone's light lights the battle, whether the season picks the variant, and by the battle's
   terrain, the field (the backdrop) and the stage (the ground the Pokémon stand on) it shows. The stage is also the
   terrain that Burmy changes its form for (EventBattleReturn_GetBurmyTerrain).
-- fields.json (file 1, BtlvFieldResIds in btlv_field.c) is each field: its model and its three animations, files of
+- fields.json (file 1, BattleViewFieldResourceIds in btlv_field.c) is each field: its model and its three animations, files of
   ARCID_BTLV (a/0/1/1), each for the eight variants, null for none.
-- stages.json (file 2, BtlvStageData in btlv_stage.c) is each stage: its edge color and its models and three
+- stages.json (file 2, BattleViewStageData in btlv_stage.c) is each stage: its edge color and its models and three
   animations, files of ARCID_BTLV, two to a variant, the two sides' grounds, for four variants.
 
 Both versions have the same archive. backgrounds.schema.json describes the fields.

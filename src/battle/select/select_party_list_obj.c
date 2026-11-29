@@ -21,77 +21,77 @@
 // type and category icons of the summary pages, and overlay 285's cursor. The file name is our guess, after the
 // ROM's b_plist_main.c and b_plist_anm.c and the b_plist_* files of the earlier games.
 
-// How BPlistObj_CreateActor creates each of the list's actors, by index into the work's resources
+// How BattlePartyListObj_CreateActor creates each of the list's actors, by index into the work's resources
 typedef struct {
     u32 chars;
     u32 palette;
     u32 cellAnims;
     u32 bgPriority;
     u32 priority;
-} BPlistActorSetup;
+} BattlePartyListActorSetup;
 
-static void BPlistObj_ClearResources(BPlistWork *wk);
-static void BPlistObj_LoadPokeIconRes(BPlistWork *wk);
-static void BPlistObj_LoadStatusIconRes(BPlistWork *wk);
-static void BPlistObj_LoadTypeIconRes(BPlistWork *wk);
-static void BPlistObj_LoadItemIconRes(BPlistWork *wk);
-static void BPlistObj_LoadCursorRes(BPlistWork *wk);
-static void BPlistObj_LoadHpBarRes(BPlistWork *wk);
-static CellActor *BPlistObj_CreateActor(BPlistWork *wk, const BPlistActorSetup *data);
-static void BPlistObj_CreateActors(BPlistWork *wk);
-static void BPlistObj_ShowAt(CellActor *actor, const ClActorPos *pos);
-static void BPlistObj_SetPokeIconPalettes(BPlistWork *wk);
-static void BPlistObj_LoadTypeIcon(BPlistWork *wk, CellActor *actor, u32 chars, u32 type);
-static void BPlistObj_LoadCategoryIcon(BPlistWork *wk, u32 actor, u32 chars, u32 category);
-static void BPlistObj_ShowStatusIcon(u8 status, CellActor *actor, const ClActorPos *pos);
-static void BPlistObj_ShowPokeTypes(BPlistWork *wk, BPlistPokemon *pkm, const ClActorPos *pos);
-static void BPlistObj_ShowItemIcon(u16 item, CellActor *actor, const ClActorPos *pos);
-static void BPlistObj_ShowList(BPlistWork *wk);
-static void BPlistObj_ShowSelectedPage(BPlistWork *wk);
-static void BPlistObj_ShowSummaryPage(BPlistWork *wk);
-static void BPlistObj_ShowMovesPage(BPlistWork *wk);
-static void BPlistObj_ShowMoveInfoPage(BPlistWork *wk);
-static void BPlistObj_ShowForgetMovePage(BPlistWork *wk);
-static void BPlistObj_ShowConfirmForgetPage(BPlistWork *wk);
-static void BPlistObj_ShowPPRestorePage(BPlistWork *wk);
-static void BPlistObj_ChangeAnim(CellActor *actor, u16 sequence);
-static u16 BPlistObj_GetPokeIconAnim(BPlistPokemon *pkm);
-static void BPlistObj_InitCursor(BPlistWork *wk);
+static void BattlePartyListObj_ClearResources(BPlistWork *wk);
+static void BattlePartyListObj_LoadPokemonIconResource(BPlistWork *wk);
+static void BattlePartyListObj_LoadStatusIconResource(BPlistWork *wk);
+static void BattlePartyListObj_LoadTypeIconResource(BPlistWork *wk);
+static void BattlePartyListObj_LoadItemIconResource(BPlistWork *wk);
+static void BattlePartyListObj_LoadCursorResource(BPlistWork *wk);
+static void BattlePartyListObj_LoadHpBarResource(BPlistWork *wk);
+static CellActor *BattlePartyListObj_CreateActor(BPlistWork *wk, const BattlePartyListActorSetup *data);
+static void BattlePartyListObj_CreateActors(BPlistWork *wk);
+static void BattlePartyListObj_ShowAt(CellActor *actor, const ClActorPos *pos);
+static void BattlePartyListObj_SetPokemonIconPalettes(BPlistWork *wk);
+static void BattlePartyListObj_LoadTypeIcon(BPlistWork *wk, CellActor *actor, u32 chars, u32 type);
+static void BattlePartyListObj_LoadCategoryIcon(BPlistWork *wk, u32 actor, u32 chars, u32 category);
+static void BattlePartyListObj_ShowStatusIcon(u8 status, CellActor *actor, const ClActorPos *pos);
+static void BattlePartyListObj_ShowPokemonTypes(BPlistWork *wk, BPlistPokemon *pkm, const ClActorPos *pos);
+static void BattlePartyListObj_ShowItemIcon(u16 item, CellActor *actor, const ClActorPos *pos);
+static void BattlePartyListObj_ShowList(BPlistWork *wk);
+static void BattlePartyListObj_ShowSelectedPage(BPlistWork *wk);
+static void BattlePartyListObj_ShowSummaryPage(BPlistWork *wk);
+static void BattlePartyListObj_ShowMovesPage(BPlistWork *wk);
+static void BattlePartyListObj_ShowMoveInfoPage(BPlistWork *wk);
+static void BattlePartyListObj_ShowForgetMovePage(BPlistWork *wk);
+static void BattlePartyListObj_ShowConfirmForgetPage(BPlistWork *wk);
+static void BattlePartyListObj_ShowPPRestorePage(BPlistWork *wk);
+static void BattlePartyListObj_ChangeAnim(CellActor *actor, u16 sequence);
+static u16 BattlePartyListObj_GetPokemonIconAnim(BPlistPokemon *pkm);
+static void BattlePartyListObj_InitCursor(BPlistWork *wk);
 
 // Declared in the order that MWCC's sort by size lays out in address order (rodata_order.py)
-static const ClActorPos sBPlistForgetAndPPRestoreStatusPos = { 0xc6, 0x14 };
-static const ClActorPos sBPlistConfirmForgetPokemonPos = { 0x18, 0x0c };
-static const ClActorPos sBPlistSummaryPokemonPos = { 0x18, 0x0c };
-static const ClActorPos sBPlistForgetAndPPRestorePokemonPos = { 0x18, 0x0c };
-static const ClActorPos sBPlistConfirmForgetStatusPos = { 0xc6, 0x14 };
-static const ClActorPos sBPlistConfirmForgetMoveTypePos = { 0x88, 0x28 };
-static const ClActorPos sBPlistSelectedPokemonPos = { 0x80, 0x48 };
-static const ClActorPos sBPlistMoveInfoCategoryPos = { 0x18, 0x50 };
-static const ClActorPos sBPlistSummaryHeldItemPos = { 0x14, 0x84 };
-static const ClActorPos sBPlistSummaryHpBarPos = { 0xdf, 0x34 };
-static const ClActorPos sBPlistMovesPokemonPos = { 0x18, 0x0c };
-static const ClActorPos sBPlistMovesStatusPos = { 0xc6, 0x14 };
-static const ClActorPos sBPlistSummaryStatusPos = { 0xc6, 0x14 };
-static const ClActorPos sBPlistMoveInfoPokemonPos = { 0x18, 0x0c };
-static const ClActorPos sBPlistMoveInfoStatusPos = { 0xc6, 0x14 };
-static const ClActorPos sBPlistConfirmForgetCategoryPos = { 0x18, 0x50 };
-static const ClActorPos sBPlistMoveInfoMoveTypePos = { 0x88, 0x28 };
-static const ClActorPos sBPlistMoveInfoPokemonTypePositions[2] = { { 0x82, 0x10 }, { 0xa4, 0x10 } };
-static const ClActorPos sBPlistConfirmForgetPokemonTypePositions[2] = { { 0x82, 0x10 }, { 0xa4, 0x10 } };
-static const ClActorPos sBPlistSummaryPokemonTypePositions[2] = { { 0x82, 0x10 }, { 0xa4, 0x10 } };
-static const ClActorPos sBPlistMovesPokemonTypePositions[2] = { { 0x82, 0x10 }, { 0xa4, 0x10 } };
-static const ClActorPos sBPlistForgetAndPPRestorePokemonTypePositions[2] = { { 0x82, 0x10 }, { 0xa4, 0x10 } };
-static const ClActorPos sBPlistMoveListTypePositions[5] = {
+static const ClActorPos sBattlePartyListForgetAndPPRestoreStatusPosition = { 0xc6, 0x14 };
+static const ClActorPos sBattlePartyListConfirmForgetPokemonPosition = { 0x18, 0x0c };
+static const ClActorPos sBattlePartyListSummaryPokemonPosition = { 0x18, 0x0c };
+static const ClActorPos sBattlePartyListForgetAndPPRestorePokemonPosition = { 0x18, 0x0c };
+static const ClActorPos sBattlePartyListConfirmForgetStatusPosition = { 0xc6, 0x14 };
+static const ClActorPos sBattlePartyListConfirmForgetMoveTypePosition = { 0x88, 0x28 };
+static const ClActorPos sBattlePartyListSelectedPokemonPosition = { 0x80, 0x48 };
+static const ClActorPos sBattlePartyListMoveInfoCategoryPosition = { 0x18, 0x50 };
+static const ClActorPos sBattlePartyListSummaryHeldItemPosition = { 0x14, 0x84 };
+static const ClActorPos sBattlePartyListSummaryHpBarPosition = { 0xdf, 0x34 };
+static const ClActorPos sBattlePartyListMovesPokemonPosition = { 0x18, 0x0c };
+static const ClActorPos sBattlePartyListMovesStatusPosition = { 0xc6, 0x14 };
+static const ClActorPos sBattlePartyListSummaryStatusPosition = { 0xc6, 0x14 };
+static const ClActorPos sBattlePartyListMoveInfoPokemonPosition = { 0x18, 0x0c };
+static const ClActorPos sBattlePartyListMoveInfoStatusPosition = { 0xc6, 0x14 };
+static const ClActorPos sBattlePartyListConfirmForgetCategoryPosition = { 0x18, 0x50 };
+static const ClActorPos sBattlePartyListMoveInfoMoveTypePosition = { 0x88, 0x28 };
+static const ClActorPos sBattlePartyListMoveInfoPokemonTypePositions[2] = { { 0x82, 0x10 }, { 0xa4, 0x10 } };
+static const ClActorPos sBattlePartyListConfirmForgetPokemonTypePositions[2] = { { 0x82, 0x10 }, { 0xa4, 0x10 } };
+static const ClActorPos sBattlePartyListSummaryPokemonTypePositions[2] = { { 0x82, 0x10 }, { 0xa4, 0x10 } };
+static const ClActorPos sBattlePartyListMovesPokemonTypePositions[2] = { { 0x82, 0x10 }, { 0xa4, 0x10 } };
+static const ClActorPos sBattlePartyListForgetAndPPRestorePokemonTypePositions[2] = { { 0x82, 0x10 }, { 0xa4, 0x10 } };
+static const ClActorPos sBattlePartyListMoveListTypePositions[5] = {
     { 0x1e, 0x50 }, { 0x9e, 0x50 }, { 0x1e, 0x80 }, { 0x9e, 0x80 }, { 0x5e, 0xb0 }
 };
-static const ClActorPos sBPlistPartyStatusPositions[6] = { { 0x1c, 0x28 }, { 0x9c, 0x30 }, { 0x1c, 0x58 },
-                                                           { 0x9c, 0x60 }, { 0x1c, 0x88 }, { 0x9c, 0x90 } };
-static const ClActorPos sBPlistPartyPokemonPositions[6] = { { 0x10, 0x10 }, { 0x90, 0x18 }, { 0x10, 0x40 },
-                                                            { 0x90, 0x48 }, { 0x10, 0x70 }, { 0x90, 0x78 } };
-static const ClActorPos sBPlistPartyHpBarPositions[6] = { { 0x57, 0x1c }, { 0xd7, 0x24 }, { 0x57, 0x4c },
-                                                          { 0xd7, 0x54 }, { 0x57, 0x7c }, { 0xd7, 0x84 } };
+static const ClActorPos sBattlePartyListPartyStatusPositions[6] = { { 0x1c, 0x28 }, { 0x9c, 0x30 }, { 0x1c, 0x58 },
+                                                                    { 0x9c, 0x60 }, { 0x1c, 0x88 }, { 0x9c, 0x90 } };
+static const ClActorPos sBattlePartyListPartyPokemonPositions[6] = { { 0x10, 0x10 }, { 0x90, 0x18 }, { 0x10, 0x40 },
+                                                                     { 0x90, 0x48 }, { 0x10, 0x70 }, { 0x90, 0x78 } };
+static const ClActorPos sBattlePartyListPartyHpBarPositions[6] = { { 0x57, 0x1c }, { 0xd7, 0x24 }, { 0x57, 0x4c },
+                                                                   { 0xd7, 0x54 }, { 0x57, 0x7c }, { 0xd7, 0x84 } };
 
-static const BPlistActorSetup sBPlistActorSetups[41] = {
+static const BattlePartyListActorSetup sBattlePartyListActorSetups[41] = {
     { 7, 2, 2, 1, 0 },  { 7, 2, 2, 1, 0 },  { 7, 2, 2, 1, 0 },  { 7, 2, 2, 1, 0 },  { 7, 2, 2, 1, 0 },
     { 7, 2, 2, 1, 0 },  { 7, 2, 2, 1, 0 },  { 0, 0, 0, 1, 1 },  { 1, 0, 0, 1, 1 },  { 2, 0, 0, 1, 1 },
     { 3, 0, 0, 1, 1 },  { 4, 0, 0, 1, 1 },  { 5, 0, 0, 1, 1 },  { 6, 1, 1, 1, 1 },  { 6, 1, 1, 1, 1 },
@@ -103,20 +103,20 @@ static const BPlistActorSetup sBPlistActorSetups[41] = {
     { 23, 3, 3, 1, 0 },
 };
 
-void BPlistObj_Init(BPlistWork *wk) {
-    BPlistObj_ClearResources(wk);
-    BPlistObj_LoadPokeIconRes(wk);
-    BPlistObj_LoadStatusIconRes(wk);
-    BPlistObj_LoadItemIconRes(wk);
-    BPlistObj_LoadTypeIconRes(wk);
-    BPlistObj_LoadCursorRes(wk);
-    BPlistObj_LoadHpBarRes(wk);
-    BPlistObj_CreateActors(wk);
-    BPlistObj_InitCursor(wk);
+void BattlePartyListObj_Init(BPlistWork *wk) {
+    BattlePartyListObj_ClearResources(wk);
+    BattlePartyListObj_LoadPokemonIconResource(wk);
+    BattlePartyListObj_LoadStatusIconResource(wk);
+    BattlePartyListObj_LoadItemIconResource(wk);
+    BattlePartyListObj_LoadTypeIconResource(wk);
+    BattlePartyListObj_LoadCursorResource(wk);
+    BattlePartyListObj_LoadHpBarResource(wk);
+    BattlePartyListObj_CreateActors(wk);
+    BattlePartyListObj_InitCursor(wk);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void BPlistObj_ClearResources(BPlistWork *wk) {
+static void BattlePartyListObj_ClearResources(BPlistWork *wk) {
     u32 i;
 
     for (i = 0; i < NELEMS(wk->charRes); i++) {
@@ -130,7 +130,7 @@ static void BPlistObj_ClearResources(BPlistWork *wk) {
     }
 }
 
-static void BPlistObj_LoadPokeIconRes(BPlistWork *wk) {
+static void BattlePartyListObj_LoadPokemonIconResource(BPlistWork *wk) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, HEAPID_TAIL(wk->param->heapId));
     u32 *res = wk->charRes;
     u16 i;
@@ -150,7 +150,7 @@ static void BPlistObj_LoadPokeIconRes(BPlistWork *wk) {
     GFL_ArcToolFree(arc);
 }
 
-static void BPlistObj_LoadStatusIconRes(BPlistWork *wk) {
+static void BattlePartyListObj_LoadStatusIconResource(BPlistWork *wk) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_APP_MENU_COMMON, HEAPID_TAIL(wk->param->heapId));
 
     wk->charRes[6] = ClActSys_LoadChars(arc, 12, FALSE, CLACT_VRAM_SUB, wk->param->heapId);
@@ -159,7 +159,7 @@ static void BPlistObj_LoadStatusIconRes(BPlistWork *wk) {
     GFL_ArcToolFree(arc);
 }
 
-static void BPlistObj_LoadTypeIconRes(BPlistWork *wk) {
+static void BattlePartyListObj_LoadTypeIconResource(BPlistWork *wk) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_APP_MENU_COMMON, HEAPID_TAIL(wk->param->heapId));
     u32 i;
 
@@ -176,7 +176,7 @@ static void BPlistObj_LoadTypeIconRes(BPlistWork *wk) {
     GFL_ArcToolFree(arc);
 }
 
-static void BPlistObj_LoadItemIconRes(BPlistWork *wk) {
+static void BattlePartyListObj_LoadItemIconResource(BPlistWork *wk) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_APP_MENU_COMMON, HEAPID_TAIL(wk->param->heapId));
 
     wk->charRes[7] = ClActSys_LoadChars(arc, 65, FALSE, CLACT_VRAM_SUB, wk->param->heapId);
@@ -185,7 +185,7 @@ static void BPlistObj_LoadItemIconRes(BPlistWork *wk) {
     GFL_ArcToolFree(arc);
 }
 
-static void BPlistObj_LoadCursorRes(BPlistWork *wk) {
+static void BattlePartyListObj_LoadCursorResource(BPlistWork *wk) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_BTLV, HEAPID_TAIL(wk->param->heapId));
 
     wk->charRes[24] = ClActSys_LoadChars(arc, 424, FALSE, CLACT_VRAM_SUB, wk->param->heapId);
@@ -194,7 +194,7 @@ static void BPlistObj_LoadCursorRes(BPlistWork *wk) {
     GFL_ArcToolFree(arc);
 }
 
-static void BPlistObj_LoadHpBarRes(BPlistWork *wk) {
+static void BattlePartyListObj_LoadHpBarResource(BPlistWork *wk) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), HEAPID_TAIL(wk->param->heapId));
 
     wk->charRes[25] =
@@ -206,7 +206,7 @@ static void BPlistObj_LoadHpBarRes(BPlistWork *wk) {
     GFL_ArcToolFree(arc);
 }
 
-static CellActor *BPlistObj_CreateActor(BPlistWork *wk, const BPlistActorSetup *data) {
+static CellActor *BattlePartyListObj_CreateActor(BPlistWork *wk, const BattlePartyListActorSetup *data) {
     ClActorSetup setup;
 
     setup.x = 0;
@@ -218,25 +218,25 @@ static CellActor *BPlistObj_CreateActor(BPlistWork *wk, const BPlistActorSetup *
                           wk->cellRes[data->cellAnims], &setup, CLACT_SURFACE_SUB, wk->param->heapId);
 }
 
-static void BPlistObj_CreateActors(BPlistWork *wk) {
+static void BattlePartyListObj_CreateActors(BPlistWork *wk) {
     u32 i;
 
     wk->actorUnit = ClActUnit_Create(45, 0, HEAPID_TAIL(wk->param->heapId));
     for (i = 0; i < NELEMS(wk->actors); i++) {
-        wk->actors[i] = BPlistObj_CreateActor(wk, &sBPlistActorSetups[i]);
+        wk->actors[i] = BattlePartyListObj_CreateActor(wk, &sBattlePartyListActorSetups[i]);
     }
     GFL_NetSetIconScreen(FALSE, wk->param->heapId);
     PaletteFade_LoadFromVRAM(wk->paletteFade, PALFADE_VRAM_SUB_OBJ, 0, 0x1e0);
-    BPlistObj_SetPokeIconPalettes(wk);
+    BattlePartyListObj_SetPokemonIconPalettes(wk);
 }
 
-void BPlistObj_Exit(BPlistWork *wk) {
+void BattlePartyListObj_Exit(BPlistWork *wk) {
     u32 i;
 
     for (i = 0; i < NELEMS(wk->actors); i++) {
         ClActor_Delete(wk->actors[i]);
     }
-    BAppCursor_DeleteActors(wk->cursor);
+    BattleAppCursor_DeleteActors(wk->cursor);
     for (i = 0; i < NELEMS(wk->charRes); i++) {
         ClActSys_FreeChars(wk->charRes[i]);
     }
@@ -249,12 +249,12 @@ void BPlistObj_Exit(BPlistWork *wk) {
     ClActUnit_Delete(wk->actorUnit);
 }
 
-static void BPlistObj_ShowAt(CellActor *actor, const ClActorPos *pos) {
+static void BattlePartyListObj_ShowAt(CellActor *actor, const ClActorPos *pos) {
     ClActor_SetVisible(actor, TRUE);
     ClActor_SetSurfacePos(actor, pos, CLACT_SURFACE_SUB);
 }
 
-static void BPlistObj_SetPokeIconPalettes(BPlistWork *wk) {
+static void BattlePartyListObj_SetPokemonIconPalettes(BPlistWork *wk) {
     s16 i;
 
     for (i = 0; i < 6; i++) {
@@ -267,7 +267,7 @@ static void BPlistObj_SetPokeIconPalettes(BPlistWork *wk) {
     }
 }
 
-static void BPlistObj_LoadTypeIcon(BPlistWork *wk, CellActor *actor, u32 chars, u32 type) {
+static void BattlePartyListObj_LoadTypeIcon(BPlistWork *wk, CellActor *actor, u32 chars, u32 type) {
     NNSG2dCharacterData *charData;
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_APP_MENU_COMMON, HEAPID_TAIL(wk->param->heapId));
     void *file = GFL_G2DIOReadOBJNCGRArc(arc, AppMenuCommon_GetTypeIconCharFile(type), FALSE, &charData,
@@ -279,7 +279,7 @@ static void BPlistObj_LoadTypeIcon(BPlistWork *wk, CellActor *actor, u32 chars, 
     ClActor_SetPalette(actor, AppMenuCommon_GetTypeIconPaletteIndex(type), 1);
 }
 
-static void BPlistObj_LoadCategoryIcon(BPlistWork *wk, u32 actor, u32 chars, u32 category) {
+static void BattlePartyListObj_LoadCategoryIcon(BPlistWork *wk, u32 actor, u32 chars, u32 category) {
     NNSG2dCharacterData *charData;
     ArcTool *arc;
     void *file;
@@ -296,36 +296,36 @@ static void BPlistObj_LoadCategoryIcon(BPlistWork *wk, u32 actor, u32 chars, u32
     wk->categoryIconBuf ^= 1;
 }
 
-static void BPlistObj_ShowStatusIcon(u8 status, CellActor *actor, const ClActorPos *pos) {
+static void BattlePartyListObj_ShowStatusIcon(u8 status, CellActor *actor, const ClActorPos *pos) {
     if (status == APP_STATUS_ICON_NONE) {
         ClActor_SetSurfacePos(actor, pos, CLACT_SURFACE_SUB);
         return;
     }
     ClActor_SetSequence(actor, status);
-    BPlistObj_ShowAt(actor, pos);
+    BattlePartyListObj_ShowAt(actor, pos);
 }
 
-static void BPlistObj_ShowPokeTypes(BPlistWork *wk, BPlistPokemon *pkm, const ClActorPos *pos) {
+static void BattlePartyListObj_ShowPokemonTypes(BPlistWork *wk, BPlistPokemon *pkm, const ClActorPos *pos) {
     unsigned int actor;
     u32 chars;
 
-    if (wk->pokeTypeIconBuf == 0) {
-        actor = BPLIST_ACTOR_POKE_TYPE;
+    if (wk->pokemonTypeIconBuf == 0) {
+        actor = BATTLE_PARTY_LIST_ACTOR_POKEMON_TYPE;
         chars = 8;
     } else {
-        actor = BPLIST_ACTOR_POKE_TYPE + 2;
+        actor = BATTLE_PARTY_LIST_ACTOR_POKEMON_TYPE + 2;
         chars = 10;
     }
-    BPlistObj_LoadTypeIcon(wk, wk->actors[actor], chars, pkm->type1);
-    BPlistObj_ShowAt(wk->actors[actor], &pos[0]);
+    BattlePartyListObj_LoadTypeIcon(wk, wk->actors[actor], chars, pkm->type1);
+    BattlePartyListObj_ShowAt(wk->actors[actor], &pos[0]);
     if (pkm->type1 != pkm->type2) {
-        BPlistObj_LoadTypeIcon(wk, wk->actors[actor + 1], chars + 1, pkm->type2);
-        BPlistObj_ShowAt(wk->actors[actor + 1], &pos[1]);
+        BattlePartyListObj_LoadTypeIcon(wk, wk->actors[actor + 1], chars + 1, pkm->type2);
+        BattlePartyListObj_ShowAt(wk->actors[actor + 1], &pos[1]);
     }
-    wk->pokeTypeIconBuf ^= 1;
+    wk->pokemonTypeIconBuf ^= 1;
 }
 
-static void BPlistObj_ShowItemIcon(u16 item, CellActor *actor, const ClActorPos *pos) {
+static void BattlePartyListObj_ShowItemIcon(u16 item, CellActor *actor, const ClActorPos *pos) {
     if (item == 0) {
         ClActor_SetSurfacePos(actor, pos, CLACT_SURFACE_SUB);
         return;
@@ -335,221 +335,232 @@ static void BPlistObj_ShowItemIcon(u16 item, CellActor *actor, const ClActorPos 
     } else {
         ClActor_SetSequence(actor, 0);
     }
-    BPlistObj_ShowAt(actor, pos);
+    BattlePartyListObj_ShowAt(actor, pos);
 }
 
-void BPlistObj_SetPage(BPlistWork *wk, u8 page) {
+void BattlePartyListObj_SetPage(BPlistWork *wk, u8 page) {
     u32 i;
 
     for (i = 0; i < NELEMS(wk->actors); i++) {
         ClActor_SetVisible(wk->actors[i], FALSE);
     }
     switch (page) {
-    case BPLIST_PAGE_PARTY:
-    case BPLIST_PAGE_SWITCH_POSITION:
-        BPlistObj_ShowList(wk);
+    case BATTLE_PARTY_LIST_PAGE_PARTY:
+    case BATTLE_PARTY_LIST_PAGE_SWITCH_POSITION:
+        BattlePartyListObj_ShowList(wk);
         break;
-    case BPLIST_PAGE_SELECTED:
-        BPlistObj_ShowSelectedPage(wk);
+    case BATTLE_PARTY_LIST_PAGE_SELECTED:
+        BattlePartyListObj_ShowSelectedPage(wk);
         break;
-    case BPLIST_PAGE_SUMMARY:
-        BPlistObj_ShowSummaryPage(wk);
+    case BATTLE_PARTY_LIST_PAGE_SUMMARY:
+        BattlePartyListObj_ShowSummaryPage(wk);
         break;
-    case BPLIST_PAGE_MOVES:
-        BPlistObj_ShowMovesPage(wk);
+    case BATTLE_PARTY_LIST_PAGE_MOVES:
+        BattlePartyListObj_ShowMovesPage(wk);
         break;
-    case BPLIST_PAGE_MOVE_INFO:
-        BPlistObj_ShowMoveInfoPage(wk);
+    case BATTLE_PARTY_LIST_PAGE_MOVE_INFO:
+        BattlePartyListObj_ShowMoveInfoPage(wk);
         break;
-    case BPLIST_PAGE_PP_RESTORE:
-        BPlistObj_ShowPPRestorePage(wk);
+    case BATTLE_PARTY_LIST_PAGE_PP_RESTORE:
+        BattlePartyListObj_ShowPPRestorePage(wk);
         break;
-    case BPLIST_PAGE_FORGET_MOVE:
-        BPlistObj_ShowForgetMovePage(wk);
+    case BATTLE_PARTY_LIST_PAGE_FORGET_MOVE:
+        BattlePartyListObj_ShowForgetMovePage(wk);
         break;
-    case BPLIST_PAGE_CONFIRM_FORGET:
-        BPlistObj_ShowConfirmForgetPage(wk);
+    case BATTLE_PARTY_LIST_PAGE_CONFIRM_FORGET:
+        BattlePartyListObj_ShowConfirmForgetPage(wk);
         break;
     }
 }
 
-static void BPlistObj_ShowList(BPlistWork *wk) {
+static void BattlePartyListObj_ShowList(BPlistWork *wk) {
     s16 i;
 
     for (i = 0; i < 6; i++) {
-        u8 slot = BPlistMain_GetPartySlot(wk, i);
+        u8 slot = BattlePartyListMain_GetPartySlot(wk, i);
         if (wk->pokemon[slot].species != 0) {
             ClActorPos pos;
-            BPlistObj_ShowAt(wk->actors[BPLIST_ACTOR_POKE + slot], &sBPlistPartyPokemonPositions[i]);
-            BPlistObj_ShowStatusIcon(wk->pokemon[slot].status, wk->actors[BPLIST_ACTOR_STATUS + slot],
-                                     &sBPlistPartyStatusPositions[i]);
+            BattlePartyListObj_ShowAt(wk->actors[BATTLE_PARTY_LIST_ACTOR_POKEMON + slot],
+                                      &sBattlePartyListPartyPokemonPositions[i]);
+            BattlePartyListObj_ShowStatusIcon(wk->pokemon[slot].status,
+                                              wk->actors[BATTLE_PARTY_LIST_ACTOR_STATUS + slot],
+                                              &sBattlePartyListPartyStatusPositions[i]);
             if (!wk->pokemon[slot].isEgg) {
-                BPlistObj_ShowAt(wk->actors[BPLIST_ACTOR_HP_BAR + slot], &sBPlistPartyHpBarPositions[i]);
+                BattlePartyListObj_ShowAt(wk->actors[BATTLE_PARTY_LIST_ACTOR_HP_BAR + slot],
+                                          &sBattlePartyListPartyHpBarPositions[i]);
             }
-            pos = sBPlistPartyPokemonPositions[i];
+            pos = sBattlePartyListPartyPokemonPositions[i];
             pos.x += 8;
             pos.y += 8;
-            BPlistObj_ShowItemIcon(wk->pokemon[slot].item, wk->actors[BPLIST_ACTOR_ITEM + slot], &pos);
+            BattlePartyListObj_ShowItemIcon(wk->pokemon[slot].item, wk->actors[BATTLE_PARTY_LIST_ACTOR_ITEM + slot],
+                                            &pos);
         }
     }
 }
 
-static void BPlistObj_ShowSelectedPage(BPlistWork *wk) {
-    u8 slot = BPlistMain_GetPartySlot(wk, wk->param->partyIndex);
-    ClActorPos pos = sBPlistSelectedPokemonPos;
+static void BattlePartyListObj_ShowSelectedPage(BPlistWork *wk) {
+    u8 slot = BattlePartyListMain_GetPartySlot(wk, wk->param->partyIndex);
+    ClActorPos pos = sBattlePartyListSelectedPokemonPosition;
 
-    BPlistObj_ShowAt(wk->pokeIcons[slot], &pos);
+    BattlePartyListObj_ShowAt(wk->pokeIcons[slot], &pos);
     pos.x += 8;
     pos.y += 8;
-    BPlistObj_ShowItemIcon(wk->pokemon[slot].item, wk->itemIcons[slot], &pos);
+    BattlePartyListObj_ShowItemIcon(wk->pokemon[slot].item, wk->itemIcons[slot], &pos);
 }
 
-static void BPlistObj_ShowSummaryPage(BPlistWork *wk) {
-    u8 slot = BPlistMain_GetPartySlot(wk, wk->param->partyIndex);
+static void BattlePartyListObj_ShowSummaryPage(BPlistWork *wk) {
+    u8 slot = BattlePartyListMain_GetPartySlot(wk, wk->param->partyIndex);
     BPlistPokemon *pkm = &wk->pokemon[slot];
-    ClActorPos pos = sBPlistSummaryPokemonPos;
+    ClActorPos pos = sBattlePartyListSummaryPokemonPosition;
 
-    BPlistObj_ShowAt(wk->pokeIcons[slot], &pos);
-    BPlistObj_ShowStatusIcon(pkm->status, wk->statusIcons[slot], &sBPlistSummaryStatusPos);
-    BPlistObj_ShowPokeTypes(wk, pkm, sBPlistSummaryPokemonTypePositions);
+    BattlePartyListObj_ShowAt(wk->pokeIcons[slot], &pos);
+    BattlePartyListObj_ShowStatusIcon(pkm->status, wk->statusIcons[slot], &sBattlePartyListSummaryStatusPosition);
+    BattlePartyListObj_ShowPokemonTypes(wk, pkm, sBattlePartyListSummaryPokemonTypePositions);
     pos.x += 8;
     pos.y += 8;
-    BPlistObj_ShowItemIcon(pkm->item, wk->itemIcons[slot], &pos);
-    BPlistObj_ShowItemIcon(pkm->item, wk->itemIcons[6], &sBPlistSummaryHeldItemPos);
-    BPlistObj_ShowAt(wk->hpBarActors[0], &sBPlistSummaryHpBarPos);
+    BattlePartyListObj_ShowItemIcon(pkm->item, wk->itemIcons[slot], &pos);
+    BattlePartyListObj_ShowItemIcon(pkm->item, wk->itemIcons[6], &sBattlePartyListSummaryHeldItemPosition);
+    BattlePartyListObj_ShowAt(wk->hpBarActors[0], &sBattlePartyListSummaryHpBarPosition);
 }
 
-static void BPlistObj_ShowMovesPage(BPlistWork *wk) {
-    u8 slot = BPlistMain_GetPartySlot(wk, wk->param->partyIndex);
+static void BattlePartyListObj_ShowMovesPage(BPlistWork *wk) {
+    u8 slot = BattlePartyListMain_GetPartySlot(wk, wk->param->partyIndex);
     BPlistPokemon *pkm = &wk->pokemon[slot];
-    ClActorPos pos = sBPlistMovesPokemonPos;
+    ClActorPos pos = sBattlePartyListMovesPokemonPosition;
 
-    BPlistObj_ShowAt(wk->pokeIcons[slot], &pos);
-    BPlistObj_ShowStatusIcon(pkm->status, wk->statusIcons[slot], &sBPlistMovesStatusPos);
-    BPlistObj_ShowPokeTypes(wk, pkm, sBPlistMovesPokemonTypePositions);
+    BattlePartyListObj_ShowAt(wk->pokeIcons[slot], &pos);
+    BattlePartyListObj_ShowStatusIcon(pkm->status, wk->statusIcons[slot], &sBattlePartyListMovesStatusPosition);
+    BattlePartyListObj_ShowPokemonTypes(wk, pkm, sBattlePartyListMovesPokemonTypePositions);
     pos.x += 8;
     pos.y += 8;
-    BPlistObj_ShowItemIcon(pkm->item, wk->itemIcons[slot], &pos);
-    BPlistObj_ShowMoveTypes(wk);
+    BattlePartyListObj_ShowItemIcon(pkm->item, wk->itemIcons[slot], &pos);
+    BattlePartyListObj_ShowMoveTypes(wk);
 }
 
-static void BPlistObj_ShowMoveInfoPage(BPlistWork *wk) {
-    u8 slot = BPlistMain_GetPartySlot(wk, wk->param->partyIndex);
+static void BattlePartyListObj_ShowMoveInfoPage(BPlistWork *wk) {
+    u8 slot = BattlePartyListMain_GetPartySlot(wk, wk->param->partyIndex);
     BPlistPokemon *pkm = &wk->pokemon[slot];
-    ClActorPos pos = sBPlistMoveInfoPokemonPos;
+    ClActorPos pos = sBattlePartyListMoveInfoPokemonPosition;
 
-    BPlistObj_ShowAt(wk->pokeIcons[slot], &pos);
-    BPlistObj_ShowStatusIcon(pkm->status, wk->statusIcons[slot], &sBPlistMoveInfoStatusPos);
-    BPlistObj_ShowPokeTypes(wk, pkm, sBPlistMoveInfoPokemonTypePositions);
+    BattlePartyListObj_ShowAt(wk->pokeIcons[slot], &pos);
+    BattlePartyListObj_ShowStatusIcon(pkm->status, wk->statusIcons[slot], &sBattlePartyListMoveInfoStatusPosition);
+    BattlePartyListObj_ShowPokemonTypes(wk, pkm, sBattlePartyListMoveInfoPokemonTypePositions);
     pos.x += 8;
     pos.y += 8;
-    BPlistObj_ShowItemIcon(pkm->item, wk->itemIcons[slot], &pos);
+    BattlePartyListObj_ShowItemIcon(pkm->item, wk->itemIcons[slot], &pos);
     if (wk->typeIconBuf == 0) {
-        BPlistObj_ShowAt(wk->actors[BPLIST_ACTOR_MOVE_TYPE + 5 + wk->param->slot], &sBPlistMoveInfoMoveTypePos);
+        BattlePartyListObj_ShowAt(wk->actors[BATTLE_PARTY_LIST_ACTOR_MOVE_TYPE + 5 + wk->param->slot],
+                                  &sBattlePartyListMoveInfoMoveTypePosition);
     } else {
-        BPlistObj_ShowAt(wk->actors[BPLIST_ACTOR_MOVE_TYPE + wk->param->slot], &sBPlistMoveInfoMoveTypePos);
+        BattlePartyListObj_ShowAt(wk->actors[BATTLE_PARTY_LIST_ACTOR_MOVE_TYPE + wk->param->slot],
+                                  &sBattlePartyListMoveInfoMoveTypePosition);
     }
     if (wk->categoryIconBuf == 0) {
-        BPlistObj_ShowAt(wk->categoryIcons[0], &sBPlistMoveInfoCategoryPos);
+        BattlePartyListObj_ShowAt(wk->categoryIcons[0], &sBattlePartyListMoveInfoCategoryPosition);
     } else {
-        BPlistObj_ShowAt(wk->categoryIcons[1], &sBPlistMoveInfoCategoryPos);
+        BattlePartyListObj_ShowAt(wk->categoryIcons[1], &sBattlePartyListMoveInfoCategoryPosition);
     }
-    BPlistObj_LoadCategoryIcon(wk, BPLIST_ACTOR_CATEGORY, 22, pkm->moves[wk->param->slot].category);
+    BattlePartyListObj_LoadCategoryIcon(wk, BATTLE_PARTY_LIST_ACTOR_CATEGORY, 22, pkm->moves[wk->param->slot].category);
 }
 
-static void BPlistObj_ShowForgetMovePage(BPlistWork *wk) {
-    u8 slot = BPlistMain_GetPartySlot(wk, wk->param->partyIndex);
+static void BattlePartyListObj_ShowForgetMovePage(BPlistWork *wk) {
+    u8 slot = BattlePartyListMain_GetPartySlot(wk, wk->param->partyIndex);
     BPlistPokemon *pkm = &wk->pokemon[slot];
-    ClActorPos pos = sBPlistForgetAndPPRestorePokemonPos;
+    ClActorPos pos = sBattlePartyListForgetAndPPRestorePokemonPosition;
 
-    BPlistObj_ShowAt(wk->pokeIcons[slot], &pos);
-    BPlistObj_ShowStatusIcon(pkm->status, wk->statusIcons[slot], &sBPlistForgetAndPPRestoreStatusPos);
-    BPlistObj_ShowPokeTypes(wk, pkm, sBPlistForgetAndPPRestorePokemonTypePositions);
+    BattlePartyListObj_ShowAt(wk->pokeIcons[slot], &pos);
+    BattlePartyListObj_ShowStatusIcon(pkm->status, wk->statusIcons[slot],
+                                      &sBattlePartyListForgetAndPPRestoreStatusPosition);
+    BattlePartyListObj_ShowPokemonTypes(wk, pkm, sBattlePartyListForgetAndPPRestorePokemonTypePositions);
     pos.x += 8;
     pos.y += 8;
-    BPlistObj_ShowItemIcon(pkm->item, wk->itemIcons[slot], &pos);
-    BPlistObj_ShowMoveTypes(wk);
+    BattlePartyListObj_ShowItemIcon(pkm->item, wk->itemIcons[slot], &pos);
+    BattlePartyListObj_ShowMoveTypes(wk);
 }
 
-static void BPlistObj_ShowConfirmForgetPage(BPlistWork *wk) {
-    u8 slot = BPlistMain_GetPartySlot(wk, wk->param->partyIndex);
+static void BattlePartyListObj_ShowConfirmForgetPage(BPlistWork *wk) {
+    u8 slot = BattlePartyListMain_GetPartySlot(wk, wk->param->partyIndex);
     BPlistPokemon *pkm = &wk->pokemon[slot];
-    ClActorPos pos = sBPlistConfirmForgetPokemonPos;
+    ClActorPos pos = sBattlePartyListConfirmForgetPokemonPosition;
 
-    BPlistObj_ShowAt(wk->pokeIcons[slot], &pos);
-    BPlistObj_ShowStatusIcon(pkm->status, wk->statusIcons[slot], &sBPlistConfirmForgetStatusPos);
-    BPlistObj_ShowPokeTypes(wk, pkm, sBPlistConfirmForgetPokemonTypePositions);
+    BattlePartyListObj_ShowAt(wk->pokeIcons[slot], &pos);
+    BattlePartyListObj_ShowStatusIcon(pkm->status, wk->statusIcons[slot], &sBattlePartyListConfirmForgetStatusPosition);
+    BattlePartyListObj_ShowPokemonTypes(wk, pkm, sBattlePartyListConfirmForgetPokemonTypePositions);
     pos.x += 8;
     pos.y += 8;
-    BPlistObj_ShowItemIcon(pkm->item, wk->itemIcons[slot], &pos);
+    BattlePartyListObj_ShowItemIcon(pkm->item, wk->itemIcons[slot], &pos);
     if (wk->typeIconBuf == 0) {
-        BPlistObj_ShowAt(wk->actors[BPLIST_ACTOR_MOVE_TYPE + 5 + wk->param->slot], &sBPlistConfirmForgetMoveTypePos);
+        BattlePartyListObj_ShowAt(wk->actors[BATTLE_PARTY_LIST_ACTOR_MOVE_TYPE + 5 + wk->param->slot],
+                                  &sBattlePartyListConfirmForgetMoveTypePosition);
     } else {
-        BPlistObj_ShowAt(wk->actors[BPLIST_ACTOR_MOVE_TYPE + wk->param->slot], &sBPlistConfirmForgetMoveTypePos);
+        BattlePartyListObj_ShowAt(wk->actors[BATTLE_PARTY_LIST_ACTOR_MOVE_TYPE + wk->param->slot],
+                                  &sBattlePartyListConfirmForgetMoveTypePosition);
     }
     if (wk->categoryIconBuf == 0) {
-        BPlistObj_ShowAt(wk->categoryIcons[0], &sBPlistConfirmForgetCategoryPos);
+        BattlePartyListObj_ShowAt(wk->categoryIcons[0], &sBattlePartyListConfirmForgetCategoryPosition);
     } else {
-        BPlistObj_ShowAt(wk->categoryIcons[1], &sBPlistConfirmForgetCategoryPos);
+        BattlePartyListObj_ShowAt(wk->categoryIcons[1], &sBattlePartyListConfirmForgetCategoryPosition);
     }
     if (wk->param->slot < 4) {
-        BPlistObj_LoadCategoryIcon(wk, BPLIST_ACTOR_CATEGORY, 22, pkm->moves[wk->param->slot].category);
+        BattlePartyListObj_LoadCategoryIcon(wk, BATTLE_PARTY_LIST_ACTOR_CATEGORY, 22,
+                                            pkm->moves[wk->param->slot].category);
     } else {
-        BPlistObj_LoadCategoryIcon(wk, BPLIST_ACTOR_CATEGORY, 22,
-                                   PML_MoveGetParam(wk->param->move, MOVE_PARAM_CATEGORY));
+        BattlePartyListObj_LoadCategoryIcon(wk, BATTLE_PARTY_LIST_ACTOR_CATEGORY, 22,
+                                            PML_MoveGetParam(wk->param->move, MOVE_PARAM_CATEGORY));
     }
 }
 
-static void BPlistObj_ShowPPRestorePage(BPlistWork *wk) {
-    u8 slot = BPlistMain_GetPartySlot(wk, wk->param->partyIndex);
+static void BattlePartyListObj_ShowPPRestorePage(BPlistWork *wk) {
+    u8 slot = BattlePartyListMain_GetPartySlot(wk, wk->param->partyIndex);
     BPlistPokemon *pkm = &wk->pokemon[slot];
-    ClActorPos pos = sBPlistForgetAndPPRestorePokemonPos;
+    ClActorPos pos = sBattlePartyListForgetAndPPRestorePokemonPosition;
 
-    BPlistObj_ShowAt(wk->pokeIcons[slot], &pos);
-    BPlistObj_ShowStatusIcon(pkm->status, wk->statusIcons[slot], &sBPlistForgetAndPPRestoreStatusPos);
-    BPlistObj_ShowPokeTypes(wk, pkm, sBPlistForgetAndPPRestorePokemonTypePositions);
+    BattlePartyListObj_ShowAt(wk->pokeIcons[slot], &pos);
+    BattlePartyListObj_ShowStatusIcon(pkm->status, wk->statusIcons[slot],
+                                      &sBattlePartyListForgetAndPPRestoreStatusPosition);
+    BattlePartyListObj_ShowPokemonTypes(wk, pkm, sBattlePartyListForgetAndPPRestorePokemonTypePositions);
     pos.x += 8;
     pos.y += 8;
-    BPlistObj_ShowItemIcon(pkm->item, wk->itemIcons[slot], &pos);
-    BPlistObj_ShowMoveTypes(wk);
+    BattlePartyListObj_ShowItemIcon(pkm->item, wk->itemIcons[slot], &pos);
+    BattlePartyListObj_ShowMoveTypes(wk);
 }
 
-void BPlistObj_ShowMoveTypes(BPlistWork *wk) {
+void BattlePartyListObj_ShowMoveTypes(BPlistWork *wk) {
     BPlistPokemon *pkm;
     u8 chars;
     u8 actor;
     u32 i;
 
-    pkm = &wk->pokemon[BPlistMain_GetPartySlot(wk, wk->param->partyIndex)];
+    pkm = &wk->pokemon[BattlePartyListMain_GetPartySlot(wk, wk->param->partyIndex)];
     if (wk->typeIconBuf == 0) {
-        actor = BPLIST_ACTOR_MOVE_TYPE;
+        actor = BATTLE_PARTY_LIST_ACTOR_MOVE_TYPE;
         chars = 12;
     } else {
-        actor = BPLIST_ACTOR_MOVE_TYPE + 5;
+        actor = BATTLE_PARTY_LIST_ACTOR_MOVE_TYPE + 5;
         chars = 17;
     }
     for (i = 0; i < 4; i++) {
         if (pkm->moves[i].move != 0) {
-            BPlistObj_LoadTypeIcon(wk, wk->actors[actor + i], chars + i, pkm->moves[i].type);
-            BPlistObj_ShowAt(wk->actors[actor + i], &sBPlistMoveListTypePositions[i]);
+            BattlePartyListObj_LoadTypeIcon(wk, wk->actors[actor + i], chars + i, pkm->moves[i].type);
+            BattlePartyListObj_ShowAt(wk->actors[actor + i], &sBattlePartyListMoveListTypePositions[i]);
         }
     }
     if (wk->param->move != 0 && wk->param->mode == BPLIST_MODE_FORGET_MOVE) {
-        BPlistObj_LoadTypeIcon(wk, wk->actors[actor + i], chars + i,
-                               PML_MoveGetParam(wk->param->move, MOVE_PARAM_TYPE));
-        BPlistObj_ShowAt(wk->actors[actor + i], &sBPlistMoveListTypePositions[i]);
+        BattlePartyListObj_LoadTypeIcon(wk, wk->actors[actor + i], chars + i,
+                                        PML_MoveGetParam(wk->param->move, MOVE_PARAM_TYPE));
+        BattlePartyListObj_ShowAt(wk->actors[actor + i], &sBattlePartyListMoveListTypePositions[i]);
     }
     wk->typeIconBuf ^= 1;
 }
 
-static void BPlistObj_ChangeAnim(CellActor *actor, u16 sequence) {
+static void BattlePartyListObj_ChangeAnim(CellActor *actor, u16 sequence) {
     if (sequence != ClActor_GetSequence(actor)) {
         ClActor_SetAnimTime(actor, 0);
         ClActor_SetSequence(actor, sequence);
     }
 }
 
-static u16 BPlistObj_GetPokeIconAnim(BPlistPokemon *pkm) {
+static u16 BattlePartyListObj_GetPokemonIconAnim(BPlistPokemon *pkm) {
     if (pkm->hp == 0) {
         return 0;
     }
@@ -570,26 +581,26 @@ static u16 BPlistObj_GetPokeIconAnim(BPlistPokemon *pkm) {
     return 0;
 }
 
-void BPlistObj_UpdatePokeIconAnims(BPlistWork *wk) {
+void BattlePartyListObj_UpdatePokemonIconAnims(BPlistWork *wk) {
     u16 i;
 
     for (i = 0; i < 6; i++) {
-        u8 slot = BPlistMain_GetPartySlot(wk, i);
+        u8 slot = BattlePartyListMain_GetPartySlot(wk, i);
         if (wk->pokemon[slot].species != 0) {
-            u16 seq = BPlistObj_GetPokeIconAnim(&wk->pokemon[slot]);
-            BPlistObj_ChangeAnim(wk->pokeIcons[slot], seq);
+            u16 seq = BattlePartyListObj_GetPokemonIconAnim(&wk->pokemon[slot]);
+            BattlePartyListObj_ChangeAnim(wk->pokeIcons[slot], seq);
             ClActor_SetAnimSpeed(wk->pokeIcons[slot], FX32_ONE);
         }
     }
 }
 
-static void BPlistObj_InitCursor(BPlistWork *wk) {
-    BAppCursor_CreateActors(wk->cursor, wk->actorUnit, wk->charRes[24], wk->plttRes[4], wk->cellRes[4]);
-    BAppCursor_SetVisible(wk->cursor, FALSE);
+static void BattlePartyListObj_InitCursor(BPlistWork *wk) {
+    BattleAppCursor_CreateActors(wk->cursor, wk->actorUnit, wk->charRes[24], wk->plttRes[4], wk->cellRes[4]);
+    BattleAppCursor_SetVisible(wk->cursor, FALSE);
 }
 
-void BPlistObj_MovePlate(BPlistWork *wk, int pos, s16 dx) {
-    u8 slot = BPlistMain_GetPartySlot(wk, pos);
+void BattlePartyListObj_MovePlate(BPlistWork *wk, int pos, s16 dx) {
+    u8 slot = BattlePartyListMain_GetPartySlot(wk, pos);
     ClActorPos p;
 
     ClActor_GetSurfacePos(wk->itemIcons[slot], &p, CLACT_SURFACE_SUB);
@@ -606,9 +617,9 @@ void BPlistObj_MovePlate(BPlistWork *wk, int pos, s16 dx) {
     ClActor_SetSurfacePos(wk->hpBarActors[slot], &p, CLACT_SURFACE_SUB);
 }
 
-void BPlistObj_SwapPlates(BPlistWork *wk, int posA, int posB) {
-    u8 slotA = BPlistMain_GetPartySlot(wk, posA);
-    u8 slotB = BPlistMain_GetPartySlot(wk, posB);
+void BattlePartyListObj_SwapPlates(BPlistWork *wk, int posA, int posB) {
+    u8 slotA = BattlePartyListMain_GetPartySlot(wk, posA);
+    u8 slotB = BattlePartyListMain_GetPartySlot(wk, posB);
     ClActorPos a;
     ClActorPos b;
 

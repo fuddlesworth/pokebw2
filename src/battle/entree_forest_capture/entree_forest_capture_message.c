@@ -28,24 +28,24 @@
 #include "text/system/entree_forest_capture.h"
 
 // The BG of the message window
-#define PDC_MSG_BG 1
+#define PDC_MESSAGE_BG 1
 // The window's fade, in 1/4096ths of a blend coefficient per frame
 enum {
-    PDC_MSG_FADE_SHOWN,
-    PDC_MSG_FADE_OUT,
-    PDC_MSG_FADE_HIDDEN,
-    PDC_MSG_FADE_IN,
-    PDC_MSG_FADE_IN_START,
+    PDC_MESSAGE_FADE_SHOWN,
+    PDC_MESSAGE_FADE_OUT,
+    PDC_MESSAGE_FADE_HIDDEN,
+    PDC_MESSAGE_FADE_IN,
+    PDC_MESSAGE_FADE_IN_START,
 };
-// The steps of PdcMsg_Step
+// The steps of PdcMessage_Step
 enum {
-    PDC_MSG_STEP_FADE_IN_START,
-    PDC_MSG_STEP_FADE_IN,
-    PDC_MSG_STEP_PRINT,
-    PDC_MSG_STEP_WAIT_KEY,
-    PDC_MSG_STEP_WAIT,
-    PDC_MSG_STEP_NEXT_PAGE,
-    PDC_MSG_STEP_DONE,
+    PDC_MESSAGE_STEP_FADE_IN_START,
+    PDC_MESSAGE_STEP_FADE_IN,
+    PDC_MESSAGE_STEP_PRINT,
+    PDC_MESSAGE_STEP_WAIT_KEY,
+    PDC_MESSAGE_STEP_WAIT,
+    PDC_MESSAGE_STEP_NEXT_PAGE,
+    PDC_MESSAGE_STEP_DONE,
 };
 
 typedef struct {
@@ -56,11 +56,11 @@ typedef struct {
     s32 evBDelta;
     u8 state;
     u8 frames;
-} PdcMsgFade;
+} PdcMessageFade;
 
-struct PdcMsg {
+struct PdcMessage {
     PrintStream *stream;
-    PdcMsgFade fade;
+    PdcMessageFade fade;
     BmpWin *win;
     MsgData *msgData;
     Font *font;
@@ -70,18 +70,18 @@ struct PdcMsg {
     s32 printWait;
     u8 instant; // printed at once, not a character at a time
     u8 step;
-    u8 finished; // set once when the stream is done, for PdcMsg_ConsumeFinished
+    u8 finished; // set once when the stream is done, for PdcMessage_ConsumeFinished
     u32 streamState;
     u16 timer;
     u16 timerReset;
     HeapID heapId;
 };
 
-static void PdcMsg_Print(PdcMsg *msg, int waitFrames);
-static void PdcMsgFade_Init(PdcMsgFade *fade, BmpWin *win);
-static void PdcMsgFade_StartOut(PdcMsgFade *fade);
-static void PdcMsgFade_StartIn(PdcMsgFade *fade, u8 instant);
-static BOOL PdcMsgFade_Update(PdcMsgFade *fade);
+static void PdcMessage_Print(PdcMessage *msg, int waitFrames);
+static void PdcMessageFade_Init(PdcMessageFade *fade, BmpWin *win);
+static void PdcMessageFade_StartOut(PdcMessageFade *fade);
+static void PdcMessageFade_StartIn(PdcMessageFade *fade, u8 instant);
+static BOOL PdcMessageFade_Update(PdcMessageFade *fade);
 
 static const BGSetup sMsgBGSetup = {
     0,
@@ -99,11 +99,11 @@ static const BGSetup sMsgBGSetup = {
     0,
 };
 
-PdcMsg *PdcMsg_Create(Font *font, const Config *config, TCBExManager *tcbManager, HeapID heapId) {
-    PdcMsg *msg = GFL_HeapAllocate(heapId, sizeof(PdcMsg), TRUE, "pdc_msg.c", 130);
+PdcMessage *PdcMessage_Create(Font *font, const Config *config, TCBExManager *tcbManager, HeapID heapId) {
+    PdcMessage *msg = GFL_HeapAllocate(heapId, sizeof(PdcMessage), TRUE, "pdc_msg.c", 130);
     u32 frameChar;
 
-    GFL_BGSysCreateBG(PDC_MSG_BG, &sMsgBGSetup, BGMODE_TEXT);
+    GFL_BGSysCreateBG(PDC_MESSAGE_BG, &sMsgBGSetup, BGMODE_TEXT);
     msg->heapId = heapId;
     msg->tcbManager = tcbManager;
     msg->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_ENTREE_FOREST_CAPTURE, msg->heapId);
@@ -111,88 +111,88 @@ PdcMsg *PdcMsg_Create(Font *font, const Config *config, TCBExManager *tcbManager
     msg->printWait = TextSpeed_GetWait(Config_GetTextSpeed(config));
     msg->stringBuffer = GFL_StrBufCreate(256, heapId);
     msg->wordSet = GFL_WordSetSystemCreateDefault(heapId);
-    GFL_BGSysFillScrArea(PDC_MSG_BG, 0, 0, 0, 32, 32, 17);
-    GFL_BGSysFillChar(PDC_MSG_BG, 0, 1, 0);
-    frameChar = GFL_BGSysLoadNCGRDynamic(ARCID_BTLV, 0x164, PDC_MSG_BG, 0, FALSE, msg->heapId);
+    GFL_BGSysFillScrArea(PDC_MESSAGE_BG, 0, 0, 0, 32, 32, 17);
+    GFL_BGSysFillChar(PDC_MESSAGE_BG, 0, 1, 0);
+    frameChar = GFL_BGSysLoadNCGRDynamic(ARCID_BTLV, 0x164, PDC_MESSAGE_BG, 0, FALSE, msg->heapId);
     PaletteFade_LoadNCLREx(BtlvEffect_GetPaletteFade(), 11, 0x165, msg->heapId, 0, 0x20, 0, 0);
-    msg->win = BmpWin_CreateDynamic(PDC_MSG_BG, 1, 19, 30, 4, 0, 0);
+    msg->win = BmpWin_CreateDynamic(PDC_MESSAGE_BG, 1, 19, 30, 4, 0, 0);
     BmpWin_FlushMap(msg->win);
     BmpWin_MakeFrameScreen(msg->win, frameChar, 0);
-    GFL_BGSysLoadScr(PDC_MSG_BG);
-    GFL_BGSysSetBGEnabled(PDC_MSG_BG, FALSE);
-    PdcMsgFade_Init(&msg->fade, msg->win);
+    GFL_BGSysLoadScr(PDC_MESSAGE_BG);
+    GFL_BGSysSetBGEnabled(PDC_MESSAGE_BG, FALSE);
+    PdcMessageFade_Init(&msg->fade, msg->win);
     return msg;
 }
 
-void PdcMsg_Free(PdcMsg *msg) {
+void PdcMessage_Free(PdcMessage *msg) {
     GFL_StrBufFree(msg->stringBuffer);
     GFL_WordSetSystemFree(msg->wordSet);
     if (msg->stream != NULL) {
         PrintStream_Delete(msg->stream);
     }
-    GFL_BGSysReleaseBG(PDC_MSG_BG);
+    GFL_BGSysReleaseBG(PDC_MESSAGE_BG);
     GFL_MsgDataFree(msg->msgData);
     BmpWin_Free(msg->win);
     GFL_HeapFree(msg);
 }
 
-void PdcMsg_StartSawDream(PdcMsg *msg, PdcWork *pdc) {
+void PdcMessage_StartSawDream(PdcMessage *msg, PdcWork *pdc) {
     StrBuf *src = GFL_MsgDataLoadStrbufNew(msg->msgData, EntreeForestCapture_Text_PokemonSawDreamAppeared);
 
     loadPokemonNicknameToStrbuf(msg->wordSet, 0, PdcWork_GetPkm(pdc));
     GFL_WordSetFormatStrbuf(msg->wordSet, msg->stringBuffer, src);
-    PdcMsg_Print(msg, 80);
+    PdcMessage_Print(msg, 80);
     GFL_StrBufFree(src);
 }
 
-void PdcMsg_StartWhatWill(PdcMsg *msg, PdcWork *pdc) {
+void PdcMessage_StartWhatWill(PdcMessage *msg, PdcWork *pdc) {
     StrBuf *src = GFL_MsgDataLoadStrbufNew(msg->msgData, EntreeForestCapture_Text_WhatWill);
 
     copyVarForText(msg->wordSet, 0, PdcWork_GetPlayerInfo(pdc));
     GFL_WordSetFormatStrbuf(msg->wordSet, msg->stringBuffer, src);
-    PdcMsg_Print(msg, 0);
+    PdcMessage_Print(msg, 0);
     GFL_StrBufFree(src);
 }
 
-void PdcMsg_StartComeHere(PdcMsg *msg, PdcWork *pdc) {
+void PdcMessage_StartComeHere(PdcMessage *msg, PdcWork *pdc) {
     StrBuf *src = GFL_MsgDataLoadStrbufNew(msg->msgData, EntreeForestCapture_Text_ComeHere);
 
     loadPokemonNicknameToStrbuf(msg->wordSet, 0, PdcWork_GetPkm(pdc));
     GFL_WordSetFormatStrbuf(msg->wordSet, msg->stringBuffer, src);
-    PdcMsg_Print(msg, 80);
+    PdcMessage_Print(msg, 80);
     GFL_StrBufFree(src);
 }
 
-void PdcMsg_StartJoinedParty(PdcMsg *msg, PdcWork *pdc) {
+void PdcMessage_StartJoinedParty(PdcMessage *msg, PdcWork *pdc) {
     StrBuf *src = GFL_MsgDataLoadStrbufNew(msg->msgData, EntreeForestCapture_Text_YesHasJoinedParty);
 
     loadPokemonNicknameToStrbuf(msg->wordSet, 0, PdcWork_GetPkm(pdc));
     GFL_WordSetFormatStrbuf(msg->wordSet, msg->stringBuffer, src);
-    PdcMsg_Print(msg, 80);
+    PdcMessage_Print(msg, 80);
     GFL_StrBufFree(src);
 }
 
-void PdcMsg_StartLeft(PdcMsg *msg, PdcWork *pdc) {
+void PdcMessage_StartLeft(PdcMessage *msg, PdcWork *pdc) {
     StrBuf *src = GFL_MsgDataLoadStrbufNew(msg->msgData, EntreeForestCapture_Text_Left);
 
     copyVarForText(msg->wordSet, 0, PdcWork_GetPlayerInfo(pdc));
     GFL_WordSetFormatStrbuf(msg->wordSet, msg->stringBuffer, src);
-    PdcMsg_Print(msg, 80);
+    PdcMessage_Print(msg, 80);
     GFL_StrBufFree(src);
 }
 
-BOOL PdcMsg_Step(PdcMsg *msg) {
+BOOL PdcMessage_Step(PdcMessage *msg) {
     switch (msg->step) {
-    case PDC_MSG_STEP_FADE_IN_START:
-        PdcMsgFade_StartIn(&msg->fade, msg->instant);
+    case PDC_MESSAGE_STEP_FADE_IN_START:
+        PdcMessageFade_StartIn(&msg->fade, msg->instant);
         msg->step++;
         // fallthrough
-    case PDC_MSG_STEP_FADE_IN:
-        if (!PdcMsgFade_Update(&msg->fade)) {
+    case PDC_MESSAGE_STEP_FADE_IN:
+        if (!PdcMessageFade_Update(&msg->fade)) {
             break;
         }
         if (msg->instant) {
-            msg->step = PDC_MSG_STEP_DONE;
+            msg->step = PDC_MESSAGE_STEP_DONE;
             break;
         }
         if (msg->stream != NULL) {
@@ -200,11 +200,11 @@ BOOL PdcMsg_Step(PdcMsg *msg) {
         }
         msg->step++;
         // fallthrough
-    case PDC_MSG_STEP_PRINT:
+    case PDC_MESSAGE_STEP_PRINT:
         if (msg->stream != NULL) {
             msg->streamState = PrintStream_GetState(msg->stream);
             if (msg->streamState != PRINT_STREAM_RUNNING) {
-                msg->step = PDC_MSG_STEP_WAIT_KEY;
+                msg->step = PDC_MESSAGE_STEP_WAIT_KEY;
                 if (msg->streamState == PRINT_STREAM_DONE) {
                     msg->finished = TRUE;
                 }
@@ -212,50 +212,50 @@ BOOL PdcMsg_Step(PdcMsg *msg) {
             break;
         }
         return TRUE;
-    case PDC_MSG_STEP_WAIT_KEY:
+    case PDC_MESSAGE_STEP_WAIT_KEY:
         if ((GCTX_HIDGetPressedKeys() & 3) || GFL_HIDIsTouchPressed()) {
             msg->timer = 0;
         }
         if (msg->timer != 0) {
             msg->timer--;
         } else {
-            msg->step = PDC_MSG_STEP_NEXT_PAGE;
+            msg->step = PDC_MESSAGE_STEP_NEXT_PAGE;
         }
         break;
-    case PDC_MSG_STEP_WAIT:
+    case PDC_MESSAGE_STEP_WAIT:
         if (msg->timer != 0) {
             msg->timer--;
         } else {
-            msg->step = PDC_MSG_STEP_NEXT_PAGE;
+            msg->step = PDC_MESSAGE_STEP_NEXT_PAGE;
         }
         break;
-    case PDC_MSG_STEP_NEXT_PAGE:
+    case PDC_MESSAGE_STEP_NEXT_PAGE:
         if (msg->streamState == PRINT_STREAM_DONE) {
             GFL_TextRndResetColorIndexLUT();
             PrintStream_Delete(msg->stream);
             msg->stream = NULL;
-            msg->step = PDC_MSG_STEP_DONE;
+            msg->step = PDC_MESSAGE_STEP_DONE;
             return TRUE;
         }
         PrintStream_Continue(msg->stream);
-        msg->step = PDC_MSG_STEP_PRINT;
+        msg->step = PDC_MESSAGE_STEP_PRINT;
         msg->timer = msg->timerReset;
         break;
-    case PDC_MSG_STEP_DONE:
+    case PDC_MESSAGE_STEP_DONE:
         return TRUE;
     }
     return FALSE;
 }
 
-void PdcMsg_StartHide(PdcMsg *msg) {
-    PdcMsgFade_StartOut(&msg->fade);
+void PdcMessage_StartHide(PdcMessage *msg) {
+    PdcMessageFade_StartOut(&msg->fade);
 }
 
-BOOL PdcMsg_IsHideDone(PdcMsg *msg) {
-    return PdcMsgFade_Update(&msg->fade);
+BOOL PdcMessage_IsHideDone(PdcMessage *msg) {
+    return PdcMessageFade_Update(&msg->fade);
 }
 
-BOOL PdcMsg_ConsumeFinished(PdcMsg *msg) {
+BOOL PdcMessage_ConsumeFinished(PdcMessage *msg) {
     if (msg->finished) {
         msg->finished = FALSE;
         return TRUE;
@@ -263,10 +263,10 @@ BOOL PdcMsg_ConsumeFinished(PdcMsg *msg) {
     return FALSE;
 }
 
-static void PdcMsg_Print(PdcMsg *msg, int waitFrames) {
+static void PdcMessage_Print(PdcMessage *msg, int waitFrames) {
     GFL_BitmapFill(BmpWin_GetBitmap(msg->win), 12);
     GFL_TextRndUpdateColorIndexLUT(1, 9, 12);
-    GFL_BGSysSetBGEnabled(PDC_MSG_BG, TRUE);
+    GFL_BGSysSetBGEnabled(PDC_MESSAGE_BG, TRUE);
     if (waitFrames != 0) {
         msg->stream = PrintStream_Create(msg->win, 0, 0, msg->stringBuffer, msg->font, msg->printWait, msg->tcbManager,
                                          0, msg->heapId, 12);
@@ -275,19 +275,19 @@ static void PdcMsg_Print(PdcMsg *msg, int waitFrames) {
     } else {
         GFL_TextRendererDrawToBitmap(BmpWin_GetBitmap(msg->win), 0, 0, msg->stringBuffer, msg->font);
         BmpWin_FlushMap(msg->win);
-        GFL_BGSysLoadScr(PDC_MSG_BG);
+        GFL_BGSysLoadScr(PDC_MESSAGE_BG);
         BmpWin_FlushChar(msg->win);
         msg->instant = TRUE;
     }
-    msg->step = PDC_MSG_STEP_FADE_IN_START;
+    msg->step = PDC_MESSAGE_STEP_FADE_IN_START;
     msg->timer = waitFrames;
     msg->timerReset = waitFrames;
     msg->finished = FALSE;
 }
 
-static void PdcMsgFade_Init(PdcMsgFade *fade, BmpWin *win) {
+static void PdcMessageFade_Init(PdcMessageFade *fade, BmpWin *win) {
     fade->win = win;
-    fade->state = PDC_MSG_FADE_SHOWN;
+    fade->state = PDC_MESSAGE_FADE_SHOWN;
     fade->evA = 31 << 12;
     fade->evB = 7 << 12;
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG1,
@@ -297,20 +297,20 @@ static void PdcMsgFade_Init(PdcMsgFade *fade, BmpWin *win) {
 }
 
 // Fades the window out
-static void PdcMsgFade_StartOut(PdcMsgFade *fade) {
-    if (fade->state == PDC_MSG_FADE_SHOWN || fade->state == PDC_MSG_FADE_IN) {
+static void PdcMessageFade_StartOut(PdcMessageFade *fade) {
+    if (fade->state == PDC_MESSAGE_FADE_SHOWN || fade->state == PDC_MESSAGE_FADE_IN) {
         fade->evA = 31 << 12;
         fade->evB = 7 << 12;
         fade->evADelta = -0x52aa;
         fade->evBDelta = 6 << 10;
         fade->frames = 6;
-        fade->state = PDC_MSG_FADE_OUT;
+        fade->state = PDC_MESSAGE_FADE_OUT;
     }
 }
 
 // Fades the window in, after clearing it when the message is printed a character at a time
-static void PdcMsgFade_StartIn(PdcMsgFade *fade, u8 instant) {
-    if (fade->state == PDC_MSG_FADE_OUT || fade->state == PDC_MSG_FADE_HIDDEN) {
+static void PdcMessageFade_StartIn(PdcMessageFade *fade, u8 instant) {
+    if (fade->state == PDC_MESSAGE_FADE_OUT || fade->state == PDC_MESSAGE_FADE_HIDDEN) {
         if (!instant) {
             GFL_BitmapFill(BmpWin_GetBitmap(fade->win), 12);
             BmpWin_FlushChar(fade->win);
@@ -320,21 +320,21 @@ static void PdcMsgFade_StartIn(PdcMsgFade *fade, u8 instant) {
         fade->evADelta = 0x52aa;
         fade->evBDelta = -0x1800;
         fade->frames = 6;
-        fade->state = PDC_MSG_FADE_IN_START;
+        fade->state = PDC_MESSAGE_FADE_IN_START;
     }
 }
 
 // Steps the fade a frame, which returns whether it is at rest
-static BOOL PdcMsgFade_Update(PdcMsgFade *fade) {
+static BOOL PdcMessageFade_Update(PdcMessageFade *fade) {
     switch (fade->state) {
-    case PDC_MSG_FADE_HIDDEN:
+    case PDC_MESSAGE_FADE_HIDDEN:
         return TRUE;
-    case PDC_MSG_FADE_SHOWN:
+    case PDC_MESSAGE_FADE_SHOWN:
         return TRUE;
-    case PDC_MSG_FADE_IN_START:
-        fade->state = PDC_MSG_FADE_IN;
+    case PDC_MESSAGE_FADE_IN_START:
+        fade->state = PDC_MESSAGE_FADE_IN;
         return FALSE;
-    case PDC_MSG_FADE_IN:
+    case PDC_MESSAGE_FADE_IN:
         if (fade->frames != 0) {
             fade->evA += fade->evADelta;
             fade->evB += fade->evBDelta;
@@ -342,10 +342,10 @@ static BOOL PdcMsgFade_Update(PdcMsgFade *fade) {
         } else {
             fade->evA = 31 << 12;
             fade->evB = 7 << 12;
-            fade->state = PDC_MSG_FADE_SHOWN;
+            fade->state = PDC_MESSAGE_FADE_SHOWN;
         }
         break;
-    case PDC_MSG_FADE_OUT:
+    case PDC_MESSAGE_FADE_OUT:
         if (fade->frames != 0) {
             fade->evA += fade->evADelta;
             fade->evB += fade->evBDelta;
@@ -353,7 +353,7 @@ static BOOL PdcMsgFade_Update(PdcMsgFade *fade) {
         } else {
             fade->evA = 0;
             fade->evB = 1 << 16;
-            fade->state = PDC_MSG_FADE_HIDDEN;
+            fade->state = PDC_MESSAGE_FADE_HIDDEN;
         }
         break;
     }

@@ -31,11 +31,11 @@
 
 // The steps of EventPdcReturn_Main: register the Pokémon, offer it a nickname, take the name, then store it
 enum {
-    PDC_RETURN_SEQ_REGISTER,
-    PDC_RETURN_SEQ_NICKNAME,
-    PDC_RETURN_SEQ_NAME_ENTRY,
-    PDC_RETURN_SEQ_STORE,
-    PDC_RETURN_SEQ_END,
+    PDC_RETURN_SEQUENCE_REGISTER,
+    PDC_RETURN_SEQUENCE_NICKNAME,
+    PDC_RETURN_SEQUENCE_NAME_ENTRY,
+    PDC_RETURN_SEQUENCE_STORE,
+    PDC_RETURN_SEQUENCE_END,
 };
 
 typedef struct {
@@ -122,7 +122,7 @@ static BOOL EventPdcReturn_Main(GameProc *proc, u32 *state, void *param, void *w
         return FALSE;
     }
     switch (*state) {
-    case PDC_RETURN_SEQ_REGISTER:
+    case PDC_RETURN_SEQUENCE_REGISTER:
         party = GameData_GetParty(prm->gameData);
         playerInfo = GetGameDataPlayerInfo(prm->gameData);
         pokedex = GameData_GetPokedex(prm->gameData);
@@ -172,10 +172,10 @@ static BOOL EventPdcReturn_Main(GameProc *proc, u32 *state, void *param, void *w
             if (prm->result == PDC_RESULT_SEEN) {
                 PokeDex_RegistPkm(pokedex, prm->pkm);
             }
-            *state = PDC_RETURN_SEQ_END;
+            *state = PDC_RETURN_SEQUENCE_END;
         }
         break;
-    case PDC_RETURN_SEQ_NICKNAME:
+    case PDC_RETURN_SEQUENCE_NICKNAME:
         // Already tested above, so always true
         if (procRunning != TRUE) {
             boxes = GameData_GetBoxSaveAccessor(prm->gameData);
@@ -189,13 +189,13 @@ static BOOL EventPdcReturn_Main(GameProc *proc, u32 *state, void *param, void *w
                 QueueGameProc(wk->procManager, OVERLAY_ID(280), &NAME_ENTRY_PROC_FUNCTIONS, wk->nameEntry);
                 (*state)++;
             } else {
-                *state = PDC_RETURN_SEQ_STORE;
+                *state = PDC_RETURN_SEQUENCE_STORE;
             }
         } else {
             return FALSE;
         }
         break;
-    case PDC_RETURN_SEQ_NAME_ENTRY:
+    case PDC_RETURN_SEQUENCE_NAME_ENTRY:
         if (procRunning != TRUE) {
             if (NameEntryParam_IsCanceled(wk->nameEntry) == FALSE) {
                 oldName = GFL_StrBufCreate(32, wk->heapId);
@@ -214,7 +214,7 @@ static BOOL EventPdcReturn_Main(GameProc *proc, u32 *state, void *param, void *w
             return FALSE;
         }
         break;
-    case PDC_RETURN_SEQ_STORE:
+    case PDC_RETURN_SEQUENCE_STORE:
         party = GameData_GetParty(prm->gameData);
         if (wk->boxMessage == NULL) {
             PokeParty_AddPkm(party, prm->pkm);
@@ -223,7 +223,7 @@ static BOOL EventPdcReturn_Main(GameProc *proc, u32 *state, void *param, void *w
         }
         (*state)++;
         break;
-    case PDC_RETURN_SEQ_END:
+    case PDC_RETURN_SEQUENCE_END:
     default:
         return TRUE;
     }

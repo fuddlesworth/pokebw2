@@ -18,8 +18,8 @@
 
 // How a ground's animation runs
 enum {
-    STAGE_ANM_LOOP,     // every frame, at normal speed
-    STAGE_ANM_ON_START, // when BtlvStage_StartAnimation starts it, for its frames
+    STAGE_ANIM_LOOP,     // every frame, at normal speed
+    STAGE_ANIM_ON_START, // when BattleViewStage_StartAnimation starts it, for its frames
 };
 
 // A ground's animation, 16 bytes
@@ -28,7 +28,7 @@ typedef struct {
     BOOL active; // 0x4
     fx32 speed;  // 0x8
     s32 frames;  // 0xc  left to run
-} BtlvStageAnm;
+} BattleViewStageAnim;
 
 // A stage of file 2 of archive 151, 0x42 bytes
 typedef struct {
@@ -36,26 +36,26 @@ typedef struct {
     // The resources of archive 11 by row (0 the models, 1-3 the animations), then by variant and ground, two to a
     // variant; 0xffff for none
     u16 resources[4][8];
-} BtlvStageData;
+} BattleViewStageData;
 
 // The stage's work, 0xc4 bytes
 struct BtlvStage {
-    G3DResource *models[2];        // 0x00  the grounds' model resources, with their textures
-    u16 anmCount;                  // 0x08
-    u16 anmResCount;               // 0x0a  how many of anmResources were allocated
-    BtlvStageAnm *anms[2];         // 0x0c
-    G3DResource **anmResources[2]; // 0x14  3 each
-    G3DAnimation **anmObjs[2];     // 0x1c  3 each
-    G3DModel *mdls[2];             // 0x24
-    G3DActor *actors[2];           // 0x2c
-    SRTMatrix srt[2];              // 0x34
-    BtlvTexPaletteFade fade;       // 0xac
-    u32 hidden : 2;                // 0xbc  a bit by ground
-    HeapID heapId;                 // 0xc0
+    G3DResource *models[2];         // 0x00  the grounds' model resources, with their textures
+    u16 anmCount;                   // 0x08
+    u16 animResourceCount;          // 0x0a  how many of animResources were allocated
+    BattleViewStageAnim *anms[2];   // 0x0c
+    G3DResource **animResources[2]; // 0x14  3 each
+    G3DAnimation **animObjs[2];     // 0x1c  3 each
+    G3DModel *mdls[2];              // 0x24
+    G3DActor *actors[2];            // 0x2c
+    SRTMatrix srt[2];               // 0x34
+    BtlvTexPaletteFade fade;        // 0xac
+    u32 hidden : 2;                 // 0xbc  a bit by ground
+    HeapID heapId;                  // 0xc0
 };
 
-static u32 BtlvStage_CountAnimations(const BtlvStageData *data, u32 stageId, u32 variant);
-static void BtlvStage_InitSRT(BtlvStage *stage, u32 side, fx32 scale);
+static u32 BattleViewStage_CountAnimations(const BattleViewStageData *data, u32 stageId, u32 variant);
+static void BattleViewStage_InitSRT(BtlvStage *stage, u32 side, fx32 scale);
 
 // Where each ground stands
 static const VecFx32 GROUND_POSITIONS[2] = {
@@ -63,19 +63,19 @@ static const VecFx32 GROUND_POSITIONS[2] = {
     { 0, 0, -0xcb7d },
 };
 
-static u32 BtlvStage_CountAnimations(const BtlvStageData *data, u32 stageId, u32 variant) {
+static u32 BattleViewStage_CountAnimations(const BattleViewStageData *data, u32 stageId, u32 variant) {
     u32 count = 0;
     int i;
 
     for (i = 1; i < 4; i++) {
-        if (data[stageId].resources[i][variant * 2] != BTLV_STAGE_RES_NONE) {
+        if (data[stageId].resources[i][variant * 2] != BATTLE_VIEW_STAGE_RESOURCE_NONE) {
             count++;
         }
     }
     return count;
 }
 
-static void BtlvStage_InitSRT(BtlvStage *stage, u32 side, fx32 scale) {
+static void BattleViewStage_InitSRT(BtlvStage *stage, u32 side, fx32 scale) {
     stage->srt[side].translation.x = GROUND_POSITIONS[side].x;
     stage->srt[side].translation.y = GROUND_POSITIONS[side].y;
     stage->srt[side].translation.z = GROUND_POSITIONS[side].z;
@@ -87,7 +87,7 @@ static void BtlvStage_InitSRT(BtlvStage *stage, u32 side, fx32 scale) {
 
 BtlvStage *BtlvStage_Create(u32 battleStyle, u32 stageId, u8 variant, HeapID heapId, u32 studioMode) {
     BtlvStage *stage;
-    BtlvStageData *data;
+    BattleViewStageData *data;
     int anm;
     int i, j;
     u32 size;
@@ -105,7 +105,7 @@ BtlvStage *BtlvStage_Create(u32 battleStyle, u32 stageId, u8 variant, HeapID hea
     if (battleStyle == BTL_STYLE_ROTATION) {
         stage->models[0] = GFL_G3DSysReadArcSysResource(ARCID_BTLV, 0x161);
         stage->models[1] = GFL_G3DSysReadArcSysResource(ARCID_BTLV, 0x161);
-    } else if (data[stageId].resources[0][variant * 2] != BTLV_STAGE_RES_NONE) {
+    } else if (data[stageId].resources[0][variant * 2] != BATTLE_VIEW_STAGE_RESOURCE_NONE) {
         stage->models[0] = GFL_G3DSysReadArcSysResource(ARCID_BTLV, data[stageId].resources[0][variant * 2]);
         stage->models[1] = GFL_G3DSysReadArcSysResource(ARCID_BTLV, data[stageId].resources[0][variant * 2 + 1]);
     } else {
@@ -114,47 +114,51 @@ BtlvStage *BtlvStage_Create(u32 battleStyle, u32 stageId, u8 variant, HeapID hea
         variant = 0;
     }
     GFL_G3DResUploadTexData(stage->models[0]);
-    stage->anmCount = BtlvStage_CountAnimations(data, stageId, variant);
+    stage->anmCount = BattleViewStage_CountAnimations(data, stageId, variant);
     stage->mdls[0] = GFL_G3DMdlCreate(stage->models[0], 0, stage->models[0]);
     stage->mdls[1] = GFL_G3DMdlCreate(stage->models[1], 0, stage->models[1]);
     anm = 0;
 
     if (battleStyle == BTL_STYLE_ROTATION) {
         stage->anmCount = 1;
-        stage->anmResCount = 1;
-        stage->anmResources[0] = GFL_HeapAllocate(stage->heapId, 3 * sizeof(G3DResource *), TRUE, "btlv_stage.c", 0xd6);
-        stage->anmResources[0][0] = GFL_G3DSysReadArcSysResource(ARCID_BTLV, 0x162);
+        stage->animResourceCount = 1;
+        stage->animResources[0] =
+            GFL_HeapAllocate(stage->heapId, 3 * sizeof(G3DResource *), TRUE, "btlv_stage.c", 0xd6);
+        stage->animResources[0][0] = GFL_G3DSysReadArcSysResource(ARCID_BTLV, 0x162);
         for (i = 0; i < 2; i++) {
-            stage->anmObjs[i] = GFL_HeapAllocate(stage->heapId, 3 * sizeof(G3DAnimation *), TRUE, "btlv_stage.c", 0xdb);
-            stage->anms[i] = GFL_HeapAllocate(stage->heapId, sizeof(BtlvStageAnm), TRUE, "btlv_stage.c", 0xdc);
-            stage->anmObjs[i][0] = GFL_G3DAnmCreate(stage->mdls[i], stage->anmResources[0][0], 0);
-            stage->anms[i][0].mode = STAGE_ANM_ON_START;
-            stage->actors[i] = GFL_G3DActorCreate(stage->mdls[i], stage->anmObjs[i], stage->anmCount);
+            stage->animObjs[i] =
+                GFL_HeapAllocate(stage->heapId, 3 * sizeof(G3DAnimation *), TRUE, "btlv_stage.c", 0xdb);
+            stage->anms[i] = GFL_HeapAllocate(stage->heapId, sizeof(BattleViewStageAnim), TRUE, "btlv_stage.c", 0xdc);
+            stage->animObjs[i][0] = GFL_G3DAnmCreate(stage->mdls[i], stage->animResources[0][0], 0);
+            stage->anms[i][0].mode = STAGE_ANIM_ON_START;
+            stage->actors[i] = GFL_G3DActorCreate(stage->mdls[i], stage->animObjs[i], stage->anmCount);
             GFL_G3DActorBindAnm(stage->actors[i], 0);
         }
     } else if (stage->anmCount != 0) {
-        stage->anmResCount = 2;
+        stage->animResourceCount = 2;
         for (i = 0; i < 2; i++) {
-            stage->anmResources[i] =
+            stage->animResources[i] =
                 GFL_HeapAllocate(stage->heapId, 3 * sizeof(G3DResource *), TRUE, "btlv_stage.c", 0xed);
         }
         for (i = 0; i < 2; i++) {
-            stage->anmObjs[i] = GFL_HeapAllocate(stage->heapId, 3 * sizeof(G3DAnimation *), TRUE, "btlv_stage.c", 0xf3);
-            stage->anms[i] = GFL_HeapAllocate(stage->heapId, 3 * sizeof(BtlvStageAnm), TRUE, "btlv_stage.c", 0xf4);
+            stage->animObjs[i] =
+                GFL_HeapAllocate(stage->heapId, 3 * sizeof(G3DAnimation *), TRUE, "btlv_stage.c", 0xf3);
+            stage->anms[i] =
+                GFL_HeapAllocate(stage->heapId, 3 * sizeof(BattleViewStageAnim), TRUE, "btlv_stage.c", 0xf4);
         }
         for (i = 1; i <= 3; i++) {
-            if (data[stageId].resources[i][variant * 2] != BTLV_STAGE_RES_NONE) {
+            if (data[stageId].resources[i][variant * 2] != BATTLE_VIEW_STAGE_RESOURCE_NONE) {
                 for (j = 0; j < 2; j++) {
-                    stage->anmResources[j][anm] =
+                    stage->animResources[j][anm] =
                         GFL_G3DSysReadArcSysResource(ARCID_BTLV, data[stageId].resources[i][variant * 2 + j]);
-                    stage->anmObjs[j][anm] = GFL_G3DAnmCreate(stage->mdls[j], stage->anmResources[j][anm], 0);
-                    stage->anms[j][anm].mode = STAGE_ANM_LOOP;
+                    stage->animObjs[j][anm] = GFL_G3DAnmCreate(stage->mdls[j], stage->animResources[j][anm], 0);
+                    stage->anms[j][anm].mode = STAGE_ANIM_LOOP;
                 }
                 anm++;
             }
         }
         for (i = 0; i < 2; i++) {
-            stage->actors[i] = GFL_G3DActorCreate(stage->mdls[i], stage->anmObjs[i], stage->anmCount);
+            stage->actors[i] = GFL_G3DActorCreate(stage->mdls[i], stage->animObjs[i], stage->anmCount);
             for (j = 0; j < stage->anmCount; j++) {
                 GFL_G3DActorBindAnm(stage->actors[i], j);
             }
@@ -179,8 +183,8 @@ BtlvStage *BtlvStage_Create(u32 battleStyle, u32 stageId, u8 variant, HeapID hea
     } else if (battleStyle == BTL_STYLE_DOUBLE) {
         scale = FX32_CONST(1.2);
     }
-    BtlvStage_InitSRT(stage, 0, scale);
-    BtlvStage_InitSRT(stage, 1, scale);
+    BattleViewStage_InitSRT(stage, 0, scale);
+    BattleViewStage_InitSRT(stage, 1, scale);
     if (battleStyle == BTL_STYLE_ROTATION) {
         stage->srt[0].translation.z = FX32_CONST(10);
         stage->srt[1].translation.z = FX32_CONST(-15);
@@ -197,22 +201,22 @@ void BtlvStage_Delete(BtlvStage *stage) {
     if (stage->anmCount != 0) {
         for (i = 0; i < 3; i++) {
             for (j = 0; j < 2; j++) {
-                if (stage->anmObjs[j][i] != NULL) {
-                    GFL_G3DAnmFree(stage->anmObjs[j][i]);
+                if (stage->animObjs[j][i] != NULL) {
+                    GFL_G3DAnmFree(stage->animObjs[j][i]);
                 }
             }
-            for (j = 0; j < stage->anmResCount; j++) {
-                if (stage->anmResources[j][i] != NULL) {
-                    GFL_G3DResFree(stage->anmResources[j][i]);
+            for (j = 0; j < stage->animResourceCount; j++) {
+                if (stage->animResources[j][i] != NULL) {
+                    GFL_G3DResFree(stage->animResources[j][i]);
                 }
             }
         }
         for (j = 0; j < 2; j++) {
-            GFL_HeapFree(stage->anmObjs[j]);
+            GFL_HeapFree(stage->animObjs[j]);
             GFL_HeapFree(stage->anms[j]);
         }
-        for (j = 0; j < stage->anmResCount; j++) {
-            GFL_HeapFree(stage->anmResources[j]);
+        for (j = 0; j < stage->animResourceCount; j++) {
+            GFL_HeapFree(stage->animResources[j]);
         }
     }
     for (i = 0; i < 2; i++) {
@@ -236,10 +240,10 @@ void BtlvStage_Main(BtlvStage *stage) {
             for (j = 0; j < 2; j++) {
                 speed = 0;
                 switch (stage->anms[j][i].mode) {
-                case STAGE_ANM_LOOP:
+                case STAGE_ANIM_LOOP:
                     speed = FX32_ONE;
                     break;
-                case STAGE_ANM_ON_START:
+                case STAGE_ANIM_ON_START:
                     if (stage->anms[j][i].active == TRUE) {
                         speed = stage->anms[j][i].speed;
                         stage->anms[j][i].frames--;
@@ -298,8 +302,8 @@ void BtlvStage_SetVanish(BtlvStage *stage, u32 side, BOOL hide) {
     }
 }
 
-void BtlvStage_StartAnimation(BtlvStage *stage, u32 side, u32 anm, fx32 speed, s32 frames) {
-    if (stage->anms[side][anm].mode == STAGE_ANM_ON_START) {
+void BattleViewStage_StartAnimation(BtlvStage *stage, u32 side, u32 anm, fx32 speed, s32 frames) {
+    if (stage->anms[side][anm].mode == STAGE_ANIM_ON_START) {
         stage->anms[side][anm].active = TRUE;
         stage->anms[side][anm].speed = speed;
         stage->anms[side][anm].frames = frames;

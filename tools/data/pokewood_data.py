@@ -5,7 +5,7 @@ from the ROM once, and pack builds the archives from them, which the build does.
     pokewood_data.py dump extract/b2_us/files res/pokewood/movies
     pokewood_data.py pack res/pokewood/movies CAST MOVIES
 
-- movie.json (ARCID_POKEWOOD_MOVIE, a/2/6/9, BtlScriptedRules in btl_main.h, which event_pokewood.c, btl_main.c,
+- movie.json (ARCID_POKEWOOD_MOVIE, a/2/6/9, BattleScriptedRules in btl_main.h, which event_pokewood.c, btl_main.c,
   pokewood_system.c, scrcmd_pokewood.c, pkwd_book.c and pkwd_briefing.c read parts of) is the movie's script: its
   rules, trainers, music, the messages by turn and its twelve scenes, each with its messages and the choices it offers.
   The archive's file after the movies' is res/pokewood/default_record.bin, a recorded movie (PokewoodBlock in
@@ -59,12 +59,12 @@ def member_bytes(member: dict, where: str) -> bytes:
                        *(member[kind][stat] for stat in STATS for kind in ("ivs", "evs")))
 
 
-# BtlScriptedRules: the rules, the trainers, the music, the turn events, the unread records, a reserved run of -1, the
+# BattleScriptedRules: the rules, the trainers, the music, the turn events, the unread records, a reserved run of -1, the
 # messages by turn, then the scenes
 HEADER = struct.Struct("<12h4h8h6h24h30h20h20h")
 assert HEADER.size == 0xF8
 RESERVED = 30
-# BtlStudioScene, with BtlStudioChoice
+# BattleStudioScene, with BattleStudioChoice
 SCENE = struct.Struct("<6h20h10h24h")
 assert SCENE.size == 0x78
 SCENES, CHOICES, STEPS = 12, 4, 10

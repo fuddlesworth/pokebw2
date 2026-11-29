@@ -20,8 +20,8 @@ BOOL BtlvTimer_IsTimeUp(BtlvTimer *timer, int which);
 
 // The battle countdown and command-selection countdown, respectively.
 enum {
-    BTLV_TIMER_BATTLE = 0,
-    BTLV_TIMER_COMMAND = 1,
+    BATTLE_VIEW_TIMER_BATTLE = 0,
+    BATTLE_VIEW_TIMER_COMMAND = 1,
 };
 
 #endif // POKEBW2_BATTLE_VIEW_VIEW_TIMER_H

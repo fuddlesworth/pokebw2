@@ -1,17 +1,17 @@
 #ifndef POKEBW2_BATTLE_SERVER_SERVER_COMMAND_H
 #define POKEBW2_BATTLE_SERVER_SERVER_COMMAND_H
 
-// Overlay 167's btl_server_cmd.c, named after the BTL_SERVER_CMD_QUE_SIZE of its asserts: the queue of the commands
-// the server sends its clients, which writes each command's arguments packed as the command's format says. Function
-// names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0) where it has them
+// Overlay 167's btl_server_cmd.c, named after the BATTLE_SERVER_COMMAND_QUE_SIZE of its asserts: the queue of the
+// commands the server sends its clients, which writes each command's arguments packed as the command's format says.
+// Function names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0) where it has them
 
 #include "types.h"
 #include "gfl/gfl_gf_standard.h"
 #include "struct_decls.h"
 
-#define BTL_SERVER_CMD_QUE_SIZE 3000
+#define BATTLE_SERVER_COMMAND_QUE_SIZE 3000
 
-// The server's commands, each named after the client's handler that plays it (btl_client.c's sServerCmdTable)
+// The server's commands, each named after the client's handler that plays it (btl_client.c's sServerCommandTable)
 typedef enum {
     SC_NULL,
     SC_OP_SUBTRACT_HP,
@@ -72,7 +72,7 @@ typedef enum {
     SC_STAT_DOWN_EFFECT,
     SC_FAINT,
     SC_SHOW_MON,
-    SC_RECALL_MSG,
+    SC_RECALL_MESSAGE,
     SC_RECALL,
     SC_SEND_OUT,
     SC_ADD_EVS,
@@ -81,7 +81,7 @@ typedef enum {
     SC_UPDATE_HP_GAUGE,
     SC_USE_HELD_ITEM,
     SC_FAINT_HP_GAUGE,
-    SC_SWAP_POS,
+    SC_SWAP_POSITION,
     SC_EXP_GAIN,
     SC_BALL_THROW,
     SC_BALL_THROW_TRAINER,
@@ -90,8 +90,8 @@ typedef enum {
     SC_SWAP_ABILITY,
     SC_ILLUSION_BREAK,
     SC_EFFECT,
-    SC_EFFECT_BY_POS,
-    SC_EFFECT_BETWEEN_POS,
+    SC_EFFECT_BY_POSITION,
+    SC_EFFECT_BETWEEN_POSITION,
     SC_CHANGE_FORM,
     SC_MOVE_TO_CENTER,
     SC_SUBSTITUTE_CREATE,
@@ -99,68 +99,68 @@ typedef enum {
     SC_TRANSFORM,
     SC_DAMAGE_EFFECT,
     SC_PLAY_BGM,
-    SC_HIDE_MSG_WINDOW,
+    SC_HIDE_MESSAGE_WINDOW,
     SC_ABILITY_POPUP_IN,
     SC_ABILITY_POPUP_OUT,
-    SC_MOVE_MSG,
-    // The message commands, which BtlServerCmdQueue_PutMsg writes: a message and its arguments, the _SE ones with a
-    // sound effect
-    SC_MSG_STD,
-    SC_MSG_SET,
-    SC_MSG_STD_SE,
-    SC_MSG_SET_SE,
-    // What BtlServerCmdQueue_Read returns when no command is left
+    SC_MOVE_MESSAGE,
+    // The message commands, which BattleServerCommandQueue_PutMessage writes: a message and its arguments, the _SE ones
+    // with a sound effect
+    SC_MESSAGE_STD,
+    SC_MESSAGE_SET,
+    SC_MESSAGE_STD_SE,
+    SC_MESSAGE_SET_SE,
+    // What BattleServerCommandQueue_Read returns when no command is left
     SC_NONE,
-    // The room SCQUE_RESERVE_Pos keeps for a command, with its size, which BtlServerCmdQueue_Read skips
+    // The room SCQUE_RESERVE_Position keeps for a command, with its size, which BattleServerCommandQueue_Read skips
     SC_RESERVE,
     SC_MAX,
-} BtlServerCmd;
+} BattleServerCommand;
 
 // What ends a message command's arguments
-#define SC_MSG_ARG_END 0xffff0000
+#define SC_MESSAGE_ARG_END 0xffff0000
 
 // The commands that the turn's flow writes, which the server then sends
 struct BtlServerCmdQueue {
     u32 writePtr;
     u32 readPtr;
-    u8 buffer[BTL_SERVER_CMD_QUE_SIZE];
+    u8 buffer[BATTLE_SERVER_COMMAND_QUE_SIZE];
 };
 
-static inline void BtlServerCmdQueue_Init(BtlServerCmdQueue *queue) {
+static inline void BattleServerCommandQueue_Init(BtlServerCmdQueue *queue) {
     queue->writePtr = 0;
     queue->readPtr = 0;
 }
 
 // Fills the queue with a block of commands the server sent
-static inline void BtlServerCmdQueue_Setup(BtlServerCmdQueue *queue, const void *data, u16 size) {
+static inline void BattleServerCommandQueue_Setup(BtlServerCmdQueue *queue, const void *data, u16 size) {
     MIi_CpuCopy32(data, queue->buffer, size);
     queue->writePtr = size;
     queue->readPtr = 0;
 }
 
 // Whether every command has been read
-static inline BOOL BtlServerCmdQueue_IsEmpty(const BtlServerCmdQueue *queue) {
+static inline BOOL BattleServerCommandQueue_IsEmpty(const BtlServerCmdQueue *queue) {
     return queue->readPtr == queue->writePtr;
 }
 
-void BtlServerCmdQueue_Put(BtlServerCmdQueue *que, BtlServerCmd event, ...);
-u16 SCQUE_RESERVE_Pos(BtlServerCmdQueue *que, BtlServerCmd event);
-void BtlServerCmdQueue_PutReserved(BtlServerCmdQueue *que, u32 reserve, BtlServerCmd event, ...);
-u16 BtlServerCmdQueue_Read(BtlServerCmdQueue *que, u32 *args);
-void BtlServerCmdQueue_PutByte(BtlServerCmdQueue *que, u8 value);
-u8 BtlServerCmdQueue_ReadByte(BtlServerCmdQueue *que);
-void BtlServerCmdQueue_PutMsg(BtlServerCmdQueue *que, u8 event, ...);
-void BtlServerCmd_Init(void);
+void BattleServerCommandQueue_Put(BtlServerCmdQueue *que, BattleServerCommand event, ...);
+u16 SCQUE_RESERVE_Position(BtlServerCmdQueue *que, BattleServerCommand event);
+void BattleServerCommandQueue_PutReserved(BtlServerCmdQueue *que, u32 reserve, BattleServerCommand event, ...);
+u16 BattleServerCommandQueue_Read(BtlServerCmdQueue *que, u32 *args);
+void BattleServerCommandQueue_PutByte(BtlServerCmdQueue *que, u8 value);
+u8 BattleServerCommandQueue_ReadByte(BtlServerCmdQueue *que);
+void BattleServerCommandQueue_PutMessage(BtlServerCmdQueue *que, u8 event, ...);
+void BattleServerCommand_Init(void);
 
 // SC_OP_UPDATE_USED_MOVE, with its arguments' types
-static inline void BtlServerCmd_Put18(BtlServerCmdQueue *queue, u8 monId, u8 target, u8 result, u8 type, u16 move,
-                                      u16 selectedMove) {
-    BtlServerCmdQueue_Put(queue, SC_OP_UPDATE_USED_MOVE, monId, target, result, type, move, selectedMove);
+static inline void BattleServerCommand_Put18(BtlServerCmdQueue *queue, u8 monId, u8 target, u8 result, u8 type,
+                                             u16 move, u16 selectedMove) {
+    BattleServerCommandQueue_Put(queue, SC_OP_UPDATE_USED_MOVE, monId, target, result, type, move, selectedMove);
 }
 
 // SC_DAMAGE_EFFECT, with its arguments' types
-static inline void BtlServerCmd_Put54(BtlServerCmdQueue *queue, u8 monId, u8 effectiveness, u16 move) {
-    BtlServerCmdQueue_Put(queue, SC_DAMAGE_EFFECT, monId, effectiveness, move);
+static inline void BattleServerCommand_Put54(BtlServerCmdQueue *queue, u8 monId, u8 effectiveness, u16 move) {
+    BattleServerCommandQueue_Put(queue, SC_DAMAGE_EFFECT, monId, effectiveness, move);
 }
 
 #endif // POKEBW2_BATTLE_SERVER_SERVER_COMMAND_H

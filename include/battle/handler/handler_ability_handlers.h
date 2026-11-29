@@ -5,10 +5,10 @@
 #include "battle/battle_event.h"
 #include "struct_decls.h"
 
-u32 numHandlersWithHandlerPri(u32 priority, u32 count);
-u32 devideNumHandersAndPri(u32 *packed);
-u16 calcAbilHandlerSubPriority(BattleMon *mon);
-BOOL BtlServerFlow_CheckDebugFlag(BtlServerFlow *flow, u32 value);
+u32 numberHandlersWithHandlerPri(u32 priority, u32 count);
+u32 devideNumberHandersAndPri(u32 *packed);
+u16 calculationAbilHandlerSubPriority(BattleMon *mon);
+BOOL BattleServerFlow_CheckDebugFlag(BtlServerFlow *flow, u32 value);
 BOOL AbilityEvent_RollEffectChance(BtlServerFlow *flow, u32 chance);
 void AbilityEvent_ItemRotationSleep(BattleMon *mon);
 void AbilityEvent_ItemRotationWake(BattleMon *mon);
@@ -267,7 +267,7 @@ void HandlerDrySkinWeather(BattleEventItem *item, BtlServerFlow *flow, u8 monId,
 void HandlerForecastAbilityOff(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
 const BattleEventHandlerEntry *EventAddForecast(u32 *priority);
 BOOL CommonMoveTargetChangeToMe(BtlServerFlow *flow, u8 monId, s32 *work, u32 type);
-BOOL BtlServerFlow_IsTargetOutOfRange(BtlServerFlow *flow, u8 attackerId, u8 defenderId, u16 move);
+BOOL BattleServerFlow_IsTargetOutOfRange(BtlServerFlow *flow, u8 attackerId, u8 defenderId, u16 move);
 BOOL func_ov167_021c0d78(u16 move);
 const BattleEventHandlerEntry *EventAddStormDrain(u32 *priority);
 void HandlerStormDrain(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
@@ -286,7 +286,7 @@ typedef struct AbilityEventAddEntry {
     const BattleEventHandlerEntry *(*eventAdd)(u32 *priority);
 } AbilityEventAddEntry;
 
-void HandlerSlowStartCalcSpeed(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+void HandlerSlowStartCalculationSpeed(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
 void HandlerSlowStartAttackPower(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
 void HandlerSlowStartMemberIn(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
 void HandlerSlowStartAfterRotation(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
@@ -327,7 +327,7 @@ void HandlerLiquidOoze(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32
 void HandlerLiquidOozeFainted(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
 const BattleEventHandlerEntry *EventAddLiquidOoze(u32 *priority);
 BOOL HandlerKlutzSkipCheck(BattleEventItem *item, BtlServerFlow *flow, u32 factorType, u32 event, u16 subId, u8 monId);
-void HandlerKlutzMemberInPrev(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+void HandlerKlutzMemberInPrevious(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
 void HandlerKlutzGetAbility(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
 void HandlerKlutzPreChange(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
 void HandlerKlutzGastroAcid(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);

@@ -18,51 +18,51 @@
 #include "system/ui/ui_print_system.h"
 #include "system/ui/ui_word_set.h"
 
-typedef void (*BtlStringFunc)(StrBuf *stringBuffer, u16 message, const u32 *args);
+typedef void (*BattleStringFunction)(StrBuf *stringBuffer, u16 message, const u32 *args);
 
 // A standard message that has its own way to pick its variant
-typedef struct BtlStringHandler {
+typedef struct BattleStringHandler {
     u16 message;
-    BtlStringFunc func;
-} BtlStringHandler;
+    BattleStringFunction func;
+} BattleStringHandler;
 
-typedef struct BtlStringWork {
+typedef struct BattleStringWork {
     BtlMainModule *mainModule;
-    const BtlPokeCon *pokeCon;
+    const BtlPokeCon *pokemonCon;
     WordSet *wordSet;
     StrBuf *stringBuffer;
     MsgData *msgData[11];
-    // The arguments of BtlString_FormatStdMsg
+    // The arguments of BattleString_FormatStdMessage
     u32 args[9];
     HeapID heapId;
     u32 clientId;
     // BTL_SETUP_FLAG_200: names the foes' Pokémon as the player's, without "wild" or "foe"
     u16 noFoeVariants;
-    // Set while FormatLearnMsgCore formats, which names the Pokémon behind an Illusion
+    // Set while FormatLearnMessageCore formats, which names the Pokémon behind an Illusion
     u16 trueNames;
-} BtlStringWork;
+} BattleStringWork;
 
 static void SetMonNickname(u8 monId, u32 index);
 static void SetMonTrueNickname(u8 monId, u32 index);
 static void SetMonSpeciesName(u8 monId, u8 index);
 static void SetTrainerClassName(WordSet *wordSet, u8 index, u8 clientId);
 static void SetTrainerName(WordSet *wordSet, u8 index, u8 clientId);
-static void FormatStdMsgCore(StrBuf *stringBuffer, u16 message, const u32 *args);
+static void FormatStdMessageCore(StrBuf *stringBuffer, u16 message, const u32 *args);
 static const u16 *FindNextWordSetCommand(const u16 *str, u32 *category, u16 *index, u8 *param);
 static u8 CountMonNames(const StrBuf *stringBuffer);
 static void RegisterArgWords(StrBuf *stringBuffer, const u32 *args, WordSet *wordSet);
-static void FormatSetMsgDefault(StrBuf *stringBuffer, u16 message, const u32 *args);
-static void FormatSetMsgOneMon(StrBuf *stringBuffer, u16 message, const u32 *args);
-static void FormatSetMsgTwoMons(StrBuf *stringBuffer, u16 message, const u32 *args);
+static void FormatSetMessageDefault(StrBuf *stringBuffer, u16 message, const u32 *args);
+static void FormatSetMessageOneMon(StrBuf *stringBuffer, u16 message, const u32 *args);
+static void FormatSetMessageTwoMons(StrBuf *stringBuffer, u16 message, const u32 *args);
 static void FormatItemStatRise(StrBuf *stringBuffer, u16 message, const u32 *args);
 static void FormatStatChange(StrBuf *stringBuffer, u16 message, const u32 *args);
 static void FormatStatLimit(StrBuf *stringBuffer, u16 message, const u32 *args);
-static void FormatClientSideMsg(StrBuf *stringBuffer, u16 message, const u32 *args);
-static void FormatLearnMsgCore(StrBuf *stringBuffer, u16 message, const u32 *args);
-static void FormatYesNoMsgCore(StrBuf *stringBuffer, u16 message, const u32 *args);
+static void FormatClientSideMessage(StrBuf *stringBuffer, u16 message, const u32 *args);
+static void FormatLearnMessageCore(StrBuf *stringBuffer, u16 message, const u32 *args);
+static void FormatYesNoMessageCore(StrBuf *stringBuffer, u16 message, const u32 *args);
 
-// The message files, in the order of BtlStringWork's msgData
-static const u16 sMsgFiles[] = {
+// The message files, in the order of BattleStringWork's msgData
+static const u16 sMessageFiles[] = {
     TEXT_BANK_0019,
     TEXT_BANK_0018,
     TEXT_BANK_0016,
@@ -75,7 +75,8 @@ static const u16 sMsgFiles[] = {
 };
 
 // The message files of the studio's movies
-static const u32 sMovieMsgFiles[] = { TEXT_BANK_0311, TEXT_BANK_0312, TEXT_BANK_0310, TEXT_BANK_0309, TEXT_BANK_0308 };
+static const u32 sMovieMessageFiles[] = { TEXT_BANK_0311, TEXT_BANK_0312, TEXT_BANK_0310, TEXT_BANK_0309,
+                                          TEXT_BANK_0308 };
 
 // The standard messages that have a variant for the other side, at the next ID
 static const u16 sSideMessages[] = {
@@ -84,26 +85,26 @@ static const u16 sSideMessages[] = {
 };
 
 // clang-format off
-static const BtlStringHandler sHandlers[] = {
+static const BattleStringHandler sHandlers[] = {
     { 0x1b, FormatStatChange },
     { 0x5a, FormatStatChange },
     { 0x99, FormatStatLimit },
     { 0xae, FormatStatLimit },
     { 0x3aa, FormatItemStatRise },
-    { 0x21, FormatClientSideMsg },
-    { 0x414, FormatSetMsgOneMon },
-    { 0x417, FormatSetMsgOneMon },
-    { 0x14d, FormatSetMsgOneMon },
-    { 0x471, FormatSetMsgOneMon },
-    { 0x9, FormatSetMsgOneMon },
-    { 0xc, FormatSetMsgOneMon },
-    { 0x12, FormatSetMsgOneMon },
-    { 0x15, FormatSetMsgOneMon },
+    { 0x21, FormatClientSideMessage },
+    { 0x414, FormatSetMessageOneMon },
+    { 0x417, FormatSetMessageOneMon },
+    { 0x14d, FormatSetMessageOneMon },
+    { 0x471, FormatSetMessageOneMon },
+    { 0x9, FormatSetMessageOneMon },
+    { 0xc, FormatSetMessageOneMon },
+    { 0x12, FormatSetMessageOneMon },
+    { 0x15, FormatSetMessageOneMon },
 };
 
 // clang-format on
 
-static BtlStringWork sWork;
+static BattleStringWork sWork;
 
 // Which variant of a message names a Pokémon: 0 for the player's side, 1 for a wild Pokémon, 2 for a foe's
 static inline int GetMonVariant(u8 monId) {
@@ -119,35 +120,35 @@ static inline int GetMonVariant(u8 monId) {
 }
 
 // The message file of a studio movie's script, one for each of the player's sexes
-static inline u16 GetMovieScriptMsgFile(u8 movie, u8 male) {
+static inline u16 GetMovieScriptMessageFile(u8 movie, u8 male) {
     return TEXT_BANK_POKEWOOD_BOOK_MOVIE_00_GIRL + movie * 2 + male;
 }
 
 // The message files of a Pokéstar Studios movie: its script's, filmed or played back, and its own while it is filmed
-static inline void LoadMovieMsgData(BtlMainModule *mainModule, u32 mode, HeapID heapId) {
+static inline void LoadMovieMessageData(BtlMainModule *mainModule, u32 mode, HeapID heapId) {
     int male = FALSE;
 
     if (mode != BTL_STUDIO_MODE_NONE) {
-        BtlScriptedRules *rules = GetStudioRules(mainModule);
+        BattleScriptedRules *rules = GetStudioRules(mainModule);
         if (getTrainerGender(GetPlayerInfo(mainModule)) == 0) {
             male = TRUE;
         }
         sWork.msgData[9] =
-            GFL_MsgSysLoadData(FALSE, 2, GetMovieScriptMsgFile(GetStudioMovieId(mainModule), male), heapId);
+            GFL_MsgSysLoadData(FALSE, 2, GetMovieScriptMessageFile(GetStudioMovieId(mainModule), male), heapId);
         if (mode == BTL_STUDIO_MODE_FILM) {
-            sWork.msgData[10] = GFL_MsgSysLoadData(FALSE, 2, sMovieMsgFiles[rules->msgFile], heapId);
+            sWork.msgData[10] = GFL_MsgSysLoadData(FALSE, 2, sMovieMessageFiles[rules->msgFile], heapId);
         }
     }
 }
 
-void BtlString_Init(BtlMainModule *mainModule, u8 clientId, const BtlPokeCon *pokeCon, HeapID heapId) {
+void BattleString_Init(BtlMainModule *mainModule, u8 clientId, const BtlPokeCon *pokemonCon, HeapID heapId) {
     u32 mode;
     int i;
     u32 fileId;
 
     mode = GetStudioMode(mainModule);
     sWork.mainModule = mainModule;
-    sWork.pokeCon = pokeCon;
+    sWork.pokemonCon = pokemonCon;
     sWork.heapId = heapId;
     sWork.clientId = clientId;
     sWork.noFoeVariants = BtlSetup_IsBattleType(mainModule, BTL_SETUP_FLAG_200);
@@ -155,16 +156,16 @@ void BtlString_Init(BtlMainModule *mainModule, u8 clientId, const BtlPokeCon *po
     sWork.wordSet = GFL_WordSetSystemCreateDefault(heapId);
     sWork.stringBuffer = GFL_StrBufCreate(0x2f4, heapId);
     for (i = 0; i < 9; i++) {
-        fileId = sMsgFiles[i];
+        fileId = sMessageFiles[i];
         if (mode == BTL_STUDIO_MODE_FILM && fileId == TEXT_BANK_0019) {
             fileId = TEXT_BANK_0017;
         }
         sWork.msgData[i] = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, fileId, heapId);
     }
-    LoadMovieMsgData(mainModule, mode, heapId);
+    LoadMovieMessageData(mainModule, mode, heapId);
 }
 
-void BtlString_Exit(void) {
+void BattleString_Exit(void) {
     int i;
 
     GFL_WordSetSystemFree(sWork.wordSet);
@@ -179,17 +180,17 @@ void BtlString_Exit(void) {
 // A Pokémon's nickname as the battle shows it, the Illusion's when it has one
 static void SetMonNickname(u8 monId, u32 index) {
     loadPokemonNicknameToStrbuf(sWork.wordSet, index,
-                                BattleMon_GetViewSrcData(GetPokeParamConst(sWork.pokeCon, monId)));
+                                BattleMon_GetViewSrcData(GetPokemonParamConst(sWork.pokemonCon, monId)));
 }
 
 // A Pokémon's own nickname
 static void SetMonTrueNickname(u8 monId, u32 index) {
-    loadPokemonNicknameToStrbuf(sWork.wordSet, index, GetSrcData(GetPokeParamConst(sWork.pokeCon, monId)));
+    loadPokemonNicknameToStrbuf(sWork.wordSet, index, GetSrcData(GetPokemonParamConst(sWork.pokemonCon, monId)));
 }
 
 static void SetMonSpeciesName(u8 monId, u8 index) {
     setPartyPokemonSpeciesNameToStrbuf(sWork.wordSet, index,
-                                       BattleMon_GetViewSrcData(GetPokeParamConst(sWork.pokeCon, monId)));
+                                       BattleMon_GetViewSrcData(GetPokemonParamConst(sWork.pokemonCon, monId)));
 }
 
 // A client's trainer class
@@ -220,7 +221,7 @@ static void SetTrainerName(WordSet *wordSet, u8 index, u8 clientId) {
     }
 }
 
-void BtlString_FormatStdMsg(StrBuf *stringBuffer, u16 message, u32 count, ...) {
+void BattleString_FormatStdMessage(StrBuf *stringBuffer, u16 message, u32 count, ...) {
     va_list list;
     u32 i;
 
@@ -232,10 +233,10 @@ void BtlString_FormatStdMsg(StrBuf *stringBuffer, u16 message, u32 count, ...) {
         sWork.args[i++] = 0;
     }
     va_end(list);
-    BtlString_FormatStdMsgArgs(stringBuffer, message, sWork.args);
+    BattleString_FormatStdMessageArgs(stringBuffer, message, sWork.args);
 }
 
-void BtlString_FormatStdMsgArgs(StrBuf *stringBuffer, u16 message, const u32 *args) {
+void BattleString_FormatStdMessageArgs(StrBuf *stringBuffer, u16 message, const u32 *args) {
     u32 i;
 
     for (i = 0; i < NELEMS(sSideMessages); i++) {
@@ -246,16 +247,16 @@ void BtlString_FormatStdMsgArgs(StrBuf *stringBuffer, u16 message, const u32 *ar
             break;
         }
     }
-    FormatStdMsgCore(stringBuffer, message, args);
+    FormatStdMessageCore(stringBuffer, message, args);
 }
 
-static void FormatStdMsgCore(StrBuf *stringBuffer, u16 message, const u32 *args) {
+static void FormatStdMessageCore(StrBuf *stringBuffer, u16 message, const u32 *args) {
     GFL_MsgDataLoadStrbuf(sWork.msgData[0], message, sWork.stringBuffer);
     RegisterArgWords(sWork.stringBuffer, args, sWork.wordSet);
     GFL_WordSetFormatStrbuf(sWork.wordSet, stringBuffer, sWork.stringBuffer);
 }
 
-void BtlString_FormatSetMsg(StrBuf *stringBuffer, u16 message, const u32 *args) {
+void BattleString_FormatSetMessage(StrBuf *stringBuffer, u16 message, const u32 *args) {
     u32 i;
 
     for (i = 0; i < NELEMS(sHandlers); i++) {
@@ -264,7 +265,7 @@ void BtlString_FormatSetMsg(StrBuf *stringBuffer, u16 message, const u32 *args) 
             return;
         }
     }
-    FormatSetMsgDefault(stringBuffer, message, args);
+    FormatSetMessageDefault(stringBuffer, message, args);
 }
 
 // Finds the next word set command in a string, and returns the string after it, or NULL at its end
@@ -410,17 +411,17 @@ static void RegisterArgWords(StrBuf *stringBuffer, const u32 *args, WordSet *wor
     }
 }
 
-static void FormatSetMsgDefault(StrBuf *stringBuffer, u16 message, const u32 *args) {
+static void FormatSetMessageDefault(StrBuf *stringBuffer, u16 message, const u32 *args) {
     GFL_MsgDataLoadStrbuf(sWork.msgData[1], message, sWork.stringBuffer);
     if (CountMonNames(sWork.stringBuffer) == 2) {
-        FormatSetMsgTwoMons(stringBuffer, message, args);
+        FormatSetMessageTwoMons(stringBuffer, message, args);
     } else {
-        FormatSetMsgOneMon(stringBuffer, message, args);
+        FormatSetMessageOneMon(stringBuffer, message, args);
     }
 }
 
 // A message about one Pokémon, args[0]
-static void FormatSetMsgOneMon(StrBuf *stringBuffer, u16 message, const u32 *args) {
+static void FormatSetMessageOneMon(StrBuf *stringBuffer, u16 message, const u32 *args) {
     GFL_MsgDataLoadStrbuf(sWork.msgData[1], (u16)(message + GetMonVariant(args[0])), sWork.stringBuffer);
     RegisterArgWords(sWork.stringBuffer, args, sWork.wordSet);
     GFL_WordSetFormatStrbuf(sWork.wordSet, stringBuffer, sWork.stringBuffer);
@@ -428,7 +429,7 @@ static void FormatSetMsgOneMon(StrBuf *stringBuffer, u16 message, const u32 *arg
 
 // A message about two Pokémon, args[0] and args[1], in seven variants: three for the player's Pokémon by the other's
 // variant, and two each for a wild or a foe's Pokémon, by whether the other is of the same kind
-static void FormatSetMsgTwoMons(StrBuf *stringBuffer, u16 message, const u32 *args) {
+static void FormatSetMessageTwoMons(StrBuf *stringBuffer, u16 message, const u32 *args) {
     u8 target = args[1];
     int variant = GetMonVariant(args[0]);
 
@@ -503,7 +504,7 @@ static void FormatStatLimit(StrBuf *stringBuffer, u16 message, const u32 *args) 
 }
 
 // Picks one of three messages by whose client args[0] is
-static void FormatClientSideMsg(StrBuf *stringBuffer, u16 message, const u32 *args) {
+static void FormatClientSideMessage(StrBuf *stringBuffer, u16 message, const u32 *args) {
     u8 clientId = args[0];
 
     if (clientId != GetPlayerClientID(sWork.mainModule)) {
@@ -520,7 +521,7 @@ static void FormatClientSideMsg(StrBuf *stringBuffer, u16 message, const u32 *ar
     GFL_WordSetFormatStrbuf(sWork.wordSet, stringBuffer, sWork.stringBuffer);
 }
 
-void BtlString_FormatMoveMsg(StrBuf *stringBuffer, u8 monId, u16 move) {
+void BattleString_FormatMoveMessage(StrBuf *stringBuffer, u8 monId, u16 move) {
     int variant = GetMonVariant(monId);
 
     SetMonNickname(monId, 0);
@@ -529,7 +530,7 @@ void BtlString_FormatMoveMsg(StrBuf *stringBuffer, u8 monId, u16 move) {
     GFL_WordSetFormatStrbuf(sWork.wordSet, stringBuffer, sWork.stringBuffer);
 }
 
-void BtlString_LoadTrainerWinLoseMsg(StrBuf *stringBuffer, u16 trainerId, u32 result) {
+void BattleString_LoadTrainerWinLoseMessage(StrBuf *stringBuffer, u16 trainerId, u32 result) {
     if (trainerId >= 0x800) {
         BtlSetup *setup = GetBattleSetupParam(sWork.mainModule);
         if (result == BTL_RESULT_DEFEAT) {
@@ -548,15 +549,15 @@ void BtlString_LoadTrainerWinLoseMsg(StrBuf *stringBuffer, u16 trainerId, u32 re
     }
 }
 
-void BtlString_LoadUIMsg(StrBuf *stringBuffer, u16 message) {
+void BattleString_LoadUIMessage(StrBuf *stringBuffer, u16 message) {
     GFL_MsgDataLoadStrbuf(sWork.msgData[3], message, stringBuffer);
 }
 
-void BtlString_FormatLearnMsg(StrBuf *stringBuffer, u16 message, const u32 *args) {
-    FormatLearnMsgCore(stringBuffer, message, args);
+void BattleString_FormatLearnMessage(StrBuf *stringBuffer, u16 message, const u32 *args) {
+    FormatLearnMessageCore(stringBuffer, message, args);
 }
 
-static void FormatLearnMsgCore(StrBuf *stringBuffer, u16 message, const u32 *args) {
+static void FormatLearnMessageCore(StrBuf *stringBuffer, u16 message, const u32 *args) {
     GFL_MsgDataLoadStrbuf(sWork.msgData[5], message, sWork.stringBuffer);
     sWork.trueNames = TRUE;
     RegisterArgWords(sWork.stringBuffer, args, sWork.wordSet);
@@ -564,18 +565,18 @@ static void FormatLearnMsgCore(StrBuf *stringBuffer, u16 message, const u32 *arg
     GFL_WordSetFormatStrbuf(sWork.wordSet, stringBuffer, sWork.stringBuffer);
 }
 
-void BtlString_FormatYesNoMsg(StrBuf *stringBuffer, u16 message, const u32 *args) {
-    FormatYesNoMsgCore(stringBuffer, message, args);
+void BattleString_FormatYesNoMessage(StrBuf *stringBuffer, u16 message, const u32 *args) {
+    FormatYesNoMessageCore(stringBuffer, message, args);
 }
 
-static void FormatYesNoMsgCore(StrBuf *stringBuffer, u16 message, const u32 *args) {
+static void FormatYesNoMessageCore(StrBuf *stringBuffer, u16 message, const u32 *args) {
     GFL_MsgDataLoadStrbuf(sWork.msgData[6], message, sWork.stringBuffer);
     RegisterArgWords(sWork.stringBuffer, args, sWork.wordSet);
     GFL_WordSetFormatStrbuf(sWork.wordSet, stringBuffer, sWork.stringBuffer);
 }
 
-void BtlString_FormatLevelUpGains(StrBuf *stringBuffer, int hp, int attack, int defense, int spAttack, int spDefense,
-                                  int speed) {
+void BattleString_FormatLevelUpGains(StrBuf *stringBuffer, int hp, int attack, int defense, int spAttack, int spDefense,
+                                     int speed) {
     GFL_MsgDataLoadStrbuf(sWork.msgData[3], 0x10, sWork.stringBuffer);
     WordSetNumber(sWork.wordSet, 0, hp, 2, 0, 1);
     WordSetNumber(sWork.wordSet, 1, attack, 2, 0, 1);
@@ -586,8 +587,8 @@ void BtlString_FormatLevelUpGains(StrBuf *stringBuffer, int hp, int attack, int 
     GFL_WordSetFormatStrbuf(sWork.wordSet, stringBuffer, sWork.stringBuffer);
 }
 
-void BtlString_FormatLevelUpStats(StrBuf *stringBuffer, int hp, int attack, int defense, int spAttack, int spDefense,
-                                  int speed) {
+void BattleString_FormatLevelUpStats(StrBuf *stringBuffer, int hp, int attack, int defense, int spAttack, int spDefense,
+                                     int speed) {
     GFL_MsgDataLoadStrbuf(sWork.msgData[3], 0x11, sWork.stringBuffer);
     WordSetNumber(sWork.wordSet, 0, hp, 3, 0, 1);
     WordSetNumber(sWork.wordSet, 1, attack, 3, 0, 1);
@@ -598,17 +599,17 @@ void BtlString_FormatLevelUpStats(StrBuf *stringBuffer, int hp, int attack, int 
     GFL_WordSetFormatStrbuf(sWork.wordSet, stringBuffer, sWork.stringBuffer);
 }
 
-void BtlString_FormatMovieScriptMsg(StrBuf *stringBuffer, u32 message) {
+void BattleString_FormatMovieScriptMessage(StrBuf *stringBuffer, u32 message) {
     GFL_MsgDataLoadStrbuf(sWork.msgData[9], message, sWork.stringBuffer);
     GFL_WordSetFormatStrbuf(sWork.wordSet, stringBuffer, sWork.stringBuffer);
 }
 
-void BtlString_FormatMovieMsg(StrBuf *stringBuffer, u16 message) {
+void BattleString_FormatMovieMessage(StrBuf *stringBuffer, u16 message) {
     GFL_MsgDataLoadStrbuf(sWork.msgData[10], message, sWork.stringBuffer);
     GFL_WordSetFormatStrbuf(sWork.wordSet, stringBuffer, sWork.stringBuffer);
 }
 
-void BtlString_SetStudioWords(void) {
+void BattleString_SetStudioWords(void) {
     PlayerInfo *player = GetPlayerInfo(sWork.mainModule);
 
     SetMonSpeciesName(0, 0);

@@ -8,17 +8,17 @@
 
 // A recorded chunk's type, in bits 4 to 6 of its header byte
 typedef enum {
-    BTL_REC_CHUNK_NONE,
+    BATTLE_RECORD_CHUNK_NONE,
     // The clients' actions
-    BTL_REC_CHUNK_ACTIONS,
+    BATTLE_RECORD_CHUNK_ACTIONS,
     // A turn without actions
-    BTL_REC_CHUNK_TURN,
+    BATTLE_RECORD_CHUNK_TURN,
     // A timeout
-    BTL_REC_CHUNK_TIMEOUT,
-} BtlRecChunkType;
+    BATTLE_RECORD_CHUNK_TIMEOUT,
+} BattleRecordChunkType;
 
 // A recorded chunk's header byte
-static inline u8 MakeHeader(u8 num, BtlRecChunkType type, u8 chapter) {
+static inline u8 MakeHeader(u8 num, BattleRecordChunkType type, u8 chapter) {
     return (num & 0xf) | (((chapter & 1) << 7) | ((type & 7) << 4));
 }
 
@@ -32,7 +32,7 @@ struct BtlRecorder {
     u32 capacity;
 };
 
-BtlRecorder *BtlRecorder_Create(HeapID heapId, u32 studioMode) {
+BtlRecorder *BattleRecorder_Create(HeapID heapId, u32 studioMode) {
     BtlRecorder *recorder = GFL_HeapAllocate(heapId, sizeof(BtlRecorder), TRUE, "btl_rec.c", 0x67);
     // A Pokéstar Studios movie records less
     if (studioMode == BTL_STUDIO_MODE_NONE) {
@@ -43,11 +43,11 @@ BtlRecorder *BtlRecorder_Create(HeapID heapId, u32 studioMode) {
     return recorder;
 }
 
-void BtlRecorder_Delete(BtlRecorder *recorder) {
+void BattleRecorder_Delete(BtlRecorder *recorder) {
     GFL_HeapFree(recorder);
 }
 
-void BtlRecorder_AddData(BtlRecorder *recorder, const void *data, u32 size) {
+void BattleRecorder_AddData(BtlRecorder *recorder, const void *data, u32 size) {
     if (!recorder->overflow) {
         u32 end = recorder->size + (size - 1);
         if (end <= recorder->capacity) {
@@ -59,16 +59,16 @@ void BtlRecorder_AddData(BtlRecorder *recorder, const void *data, u32 size) {
     }
 }
 
-u8 BtlRec_GetCmdCheckReq(const void *data) {
+u8 BattleRecord_GetCommandCheckRequest(const void *data) {
     return *(const u8 *)data;
 }
 
-void *BtlRecorder_GetData(BtlRecorder *recorder, u32 *size) {
+void *BattleRecorder_GetData(BtlRecorder *recorder, u32 *size) {
     *size = recorder->size;
     return recorder->data;
 }
 
-void BtlRecReader_Init(BtlRecReader *reader, const void *data, u32 size) {
+void BattleRecordReader_Init(BattleRecordReader *reader, const void *data, u32 size) {
     u32 i;
 
     reader->data = data;
@@ -79,7 +79,7 @@ void BtlRecReader_Init(BtlRecReader *reader, const void *data, u32 size) {
     }
 }
 
-void BtlRecReader_Reset(BtlRecReader *reader) {
+void BattleRecordReader_Reset(BattleRecordReader *reader) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
@@ -87,25 +87,25 @@ void BtlRecReader_Reset(BtlRecReader *reader) {
     }
 }
 
-BOOL BtlRecReader_SkipTurnChunk(BtlRecReader *reader, u8 clientId) {
+BOOL BattleRecordReader_SkipTurnChunk(BattleRecordReader *reader, u8 clientId) {
     u8 header = reader->data[reader->pos[clientId]];
-    BtlRecChunkType type = (header >> 4) & 7;
+    BattleRecordChunkType type = (header >> 4) & 7;
     u8 chapter = (header >> 7) & 1;
 
-    if (type == BTL_REC_CHUNK_TURN) {
+    if (type == BATTLE_RECORD_CHUNK_TURN) {
         reader->pos[clientId]++;
         return chapter;
     }
     return FALSE;
 }
 
-BattleAction *BtlRecReader_ReadActions(BtlRecReader *reader, u8 clientId, u8 *count, u8 *chapter) {
+BattleAction *BattleRecordReader_ReadActions(BattleRecordReader *reader, u8 clientId, u8 *count, u8 *chapter) {
     u32 *pos;
     BattleAction *actions;
 
     if (reader->error) {
         actions = reader->actions[clientId];
-        BattleAction_SetRecError(actions);
+        BattleAction_SetRecordError(actions);
         *count = 1;
         *chapter = 0;
         return actions;
@@ -115,13 +115,13 @@ BattleAction *BtlRecReader_ReadActions(BtlRecReader *reader, u8 clientId, u8 *co
     while (*pos < reader->size) {
         u8 header = reader->data[*pos];
         u8 num = header & 0xf;
-        BtlRecChunkType type = (header >> 4) & 7;
+        BattleRecordChunkType type = (header >> 4) & 7;
         *chapter = (header >> 7) & 1;
         (*pos)++;
         if (*pos > reader->size) {
             break;
         }
-        if (type == BTL_REC_CHUNK_ACTIONS) {
+        if (type == BATTLE_RECORD_CHUNK_ACTIONS) {
             BattleAction *result = NULL;
             u32 i;
             if (num == 0 || num > 4) {
@@ -146,13 +146,13 @@ BattleAction *BtlRecReader_ReadActions(BtlRecReader *reader, u8 clientId, u8 *co
             if (result != NULL) {
                 return result;
             }
-        } else if (type == BTL_REC_CHUNK_TIMEOUT) {
+        } else if (type == BATTLE_RECORD_CHUNK_TIMEOUT) {
             actions = reader->actions[clientId];
-            BattleAction_SetRecTimeout(actions);
+            BattleAction_SetRecordTimeout(actions);
             *count = 1;
             *chapter = 0;
             return actions;
-        } else if (type != BTL_REC_CHUNK_TURN) {
+        } else if (type != BATTLE_RECORD_CHUNK_TURN) {
             break;
         }
         if (*pos >= reader->size) {
@@ -162,13 +162,13 @@ BattleAction *BtlRecReader_ReadActions(BtlRecReader *reader, u8 clientId, u8 *co
 
     reader->error = TRUE;
     actions = reader->actions[clientId];
-    BattleAction_SetRecError(actions);
+    BattleAction_SetRecordError(actions);
     *count = 1;
     *chapter = 0;
     return actions;
 }
 
-u32 BtlRecReader_CountChapters(BtlRecReader *reader) {
+u32 BattleRecordReader_CountChapters(BattleRecordReader *reader) {
     u32 pos, chapters;
 
     pos = 0;
@@ -176,7 +176,7 @@ u32 BtlRecReader_CountChapters(BtlRecReader *reader) {
     while (pos < reader->size) {
         u8 header = reader->data[pos++];
         u8 num = header & 0xf;
-        BtlRecChunkType type = (header >> 4) & 7;
+        BattleRecordChunkType type = (header >> 4) & 7;
         u8 chapter = (header >> 7) & 1;
         if (chapter) {
             chapters++;
@@ -184,7 +184,7 @@ u32 BtlRecReader_CountChapters(BtlRecReader *reader) {
         if (pos >= reader->size) {
             break;
         }
-        if (type != BTL_REC_CHUNK_ACTIONS) {
+        if (type != BATTLE_RECORD_CHUNK_ACTIONS) {
             pos += num;
         } else {
             u32 i;
@@ -200,7 +200,7 @@ u32 BtlRecReader_CountChapters(BtlRecReader *reader) {
     return chapters;
 }
 
-BOOL BtlRecReader_IsReadComplete(BtlRecReader *reader, u8 clientId) {
+BOOL BattleRecordReader_IsReadComplete(BattleRecordReader *reader, u8 clientId) {
     if (!reader->error) {
         u32 pos = reader->pos[clientId];
         if (pos == reader->size) {
@@ -211,19 +211,19 @@ BOOL BtlRecReader_IsReadComplete(BtlRecReader *reader, u8 clientId) {
     return TRUE;
 }
 
-void BtlRecTool_Init(BtlRecTool *tool, BOOL chapter) {
-    MI_CpuFill8(tool, 0, sizeof(BtlRecTool));
+void BattleRecordTool_Init(BattleRecordTool *tool, BOOL chapter) {
+    MI_CpuFill8(tool, 0, sizeof(BattleRecordTool));
     tool->chapter = chapter;
 }
 
-void *BtlRecTool_MakeTurnChunk(BtlRecTool *tool, u32 *size, BOOL chapter) {
-    tool->data[0] = BTL_REC_CHECK_START;
-    tool->data[1] = MakeHeader(0, BTL_REC_CHUNK_TURN, chapter);
+void *BattleRecordTool_MakeTurnChunk(BattleRecordTool *tool, u32 *size, BOOL chapter) {
+    tool->data[0] = BATTLE_RECORD_CHECK_START;
+    tool->data[1] = MakeHeader(0, BATTLE_RECORD_CHUNK_TURN, chapter);
     *size = 2;
     return tool->data;
 }
 
-void BtlRecTool_AddClientActions(BtlRecTool *tool, u8 clientId, const BattleAction *actions, u8 count) {
+void BattleRecordTool_AddClientActions(BattleRecordTool *tool, u8 clientId, const BattleAction *actions, u8 count) {
     if (tool->size == 0) {
         tool->type = 1;
         tool->size = 2;
@@ -233,7 +233,7 @@ void BtlRecTool_AddClientActions(BtlRecTool *tool, u8 clientId, const BattleActi
         u32 end = tool->size + (bytes + 1);
         if (end <= sizeof(tool->data)) {
             tool->clientFlags |= (1 << clientId);
-            tool->numClients++;
+            tool->numberClients++;
             tool->data[tool->size] = (clientId << 5) | count;
             MI_CpuCopy8(actions, &tool->data[tool->size + 1], bytes);
             tool->size = end;
@@ -243,34 +243,35 @@ void BtlRecTool_AddClientActions(BtlRecTool *tool, u8 clientId, const BattleActi
     }
 }
 
-void *BtlRecTool_FinishChunk(BtlRecTool *tool, u8 value, u32 *size) {
+void *BattleRecordTool_FinishChunk(BattleRecordTool *tool, u8 value, u32 *size) {
     if (!tool->overflow) {
         tool->data[0] = value;
-        tool->data[1] = MakeHeader(tool->numClients, tool->type, tool->chapter);
+        tool->data[1] = MakeHeader(tool->numberClients, tool->type, tool->chapter);
         *size = tool->size;
         return tool->data;
     }
     return NULL;
 }
 
-void *BtlRecTool_MakeTimeoutChunk(BtlRecTool *tool, u32 *size) {
-    tool->data[0] = BTL_REC_CHECK_NONE;
-    tool->data[1] = MakeHeader(0, BTL_REC_CHUNK_TIMEOUT, FALSE);
+void *BattleRecordTool_MakeTimeoutChunk(BattleRecordTool *tool, u32 *size) {
+    tool->data[0] = BATTLE_RECORD_CHECK_NONE;
+    tool->data[1] = MakeHeader(0, BATTLE_RECORD_CHUNK_TIMEOUT, FALSE);
     *size = 2;
     return tool->data;
 }
 
-void BtlRecTool_SetData(BtlRecTool *tool, const void *data, u32 size) {
+void BattleRecordTool_SetData(BattleRecordTool *tool, const void *data, u32 size) {
     MI_CpuCopy8(data, tool->data, size);
     tool->size = size;
     tool->clientFlags = 0;
-    tool->numClients = 0;
+    tool->numberClients = 0;
     tool->type = 0;
     tool->chapter = 0;
     tool->overflow = 0;
 }
 
-BOOL BtlRecTool_ReadClientActions(BtlRecTool *tool, u32 *pos, u8 *clientId, u8 *count, BattleAction *actions) {
+BOOL BattleRecordTool_ReadClientActions(BattleRecordTool *tool, u32 *pos, u8 *clientId, u8 *count,
+                                        BattleAction *actions) {
     if (*pos == 0) {
         *pos = 2;
     }

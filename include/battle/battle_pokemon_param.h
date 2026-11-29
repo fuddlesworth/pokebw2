@@ -9,20 +9,21 @@
 
 // How long a BattleCondition lasts, its common.type, after battle_condition.c's swan-named makers: not at all (no
 // condition), for good (MakeConditionPermanent), for its turns (SetConditionTurns), while the mon whose ID it holds in
-// its turns stays (MakeConditionDependPoke), and while that mon stays, for its turns (MakeConditionDependPokeTurns)
+// its turns stays (MakeConditionDependPokemon), and while that mon stays, for its turns
+// (MakeConditionDependPokemonTurns)
 enum {
-    BTL_CONDITION_TYPE_NONE,
-    BTL_CONDITION_TYPE_PERMANENT,
-    BTL_CONDITION_TYPE_TURNS,
-    BTL_CONDITION_TYPE_DEPEND_MON,
-    BTL_CONDITION_TYPE_DEPEND_MON_TURNS,
+    BATTLE_CONDITION_TYPE_NONE,
+    BATTLE_CONDITION_TYPE_PERMANENT,
+    BATTLE_CONDITION_TYPE_TURNS,
+    BATTLE_CONDITION_TYPE_DEPEND_MON,
+    BATTLE_CONDITION_TYPE_DEPEND_MON_TURNS,
 };
 
 // The turns of a permanent poison that make it bad poisoning (MakeConditionBadlyPoisoned)
-#define BTL_CONDITION_BADLY_POISONED_TURNS 15
+#define BATTLE_CONDITION_BADLY_POISONED_TURNS 15
 
 // No mon, in place of a mon ID (GetMonID's IDs go up to 23)
-#define BTL_MONID_NONE 0x1f
+#define BATTLE_MONID_NONE 0x1f
 
 struct BattleCondition {
     union {
@@ -171,17 +172,17 @@ struct BattleMon {
     // How many of its moves it has used
     u8 usedMoveKindCount;
     // The type of the last move it used, TYPE_NULL for none
-    u8 prevMoveType;
+    u8 previousMoveType;
     u8 padding145;
     // The turns since it came out, up to 9999
     u16 turnsOnField;
     // The turn it came out on, 10000 before it has
     u16 appearTurn;
-    u16 prevMoveUsed;
-    u16 prevMoveId;
+    u16 previousMoveUsed;
+    u16 previousMoveId;
     u16 consecutiveMoveCount;
     u8 padding150[2];
-    u8 prevTargetPos;
+    u8 previousTargetPosition;
     u8 turnFlags[2];
     u8 conditionFlags[2];
     u8 counters[5];
@@ -213,21 +214,21 @@ typedef struct {
 typedef BattleCondition BattleConditionCont;
 
 // Two types, the first in bits 8 to 15 and the second in bits 0 to 7
-typedef u16 PokeTypePair;
+typedef u16 PokemonTypePair;
 
-PokeTypePair PokeTypePair_Make(u32 type1, u32 type2);
-PokeTypePair PokeTypePair_MakeMonotype(u32 type);
-BOOL PokeTypePair_IsMonotype(PokeTypePair pair);
+PokemonTypePair PokemonTypePair_Make(u32 type1, u32 type2);
+PokemonTypePair PokemonTypePair_MakeMonotype(u32 type);
+BOOL PokemonTypePair_IsMonotype(PokemonTypePair pair);
 
 void IncrementTurn(BattleCondition *condition, u32 amount);
 void SetTurns(BattleCondition *condition, u32 turns);
 BattleCondition SetConditionTurns(u8 turns);
 BattleCondition AddTurnCondition(u32 turns, u16 param);
-BattleCondition MakeConditionDependPoke(u32 monId);
+BattleCondition MakeConditionDependPokemon(u32 monId);
 BattleCondition MakeConditionPermanent(void);
 BattleCondition MakeConditionParamPermanent(u16 param);
 BattleCondition MakeConditionPermanentTurnsParam(u8 turns, u16 param);
-BattleCondition MakeConditionDependPokeTurns(u32 monId, u8 turns);
+BattleCondition MakeConditionDependPokemonTurns(u32 monId, u8 turns);
 BattleCondition MakeConditionBadlyPoisoned(void);
 void Condition_SetMonID(BattleCondition *condition, u32 value);
 u8 Condition_GetTurns(BattleCondition condition);
@@ -257,13 +258,13 @@ u32 GetConsecutiveMoveCount(BattleMon *mon);
 fx32 GetHPRatio(BattleMon *mon);
 u8 GetMonID(BattleMon *mon);
 u16 GetMovePP(BattleMon *mon, u8 index);
-PokeTypePair GetPokeType(BattleMon *mon);
+PokemonTypePair GetPokemonType(BattleMon *mon);
 u16 GetPreviousMoveID(BattleMon *mon);
-u8 BattleMon_GetPrevMoveType(BattleMon *mon);
+u8 BattleMon_GetPreviousMoveType(BattleMon *mon);
 BOOL IsFainted(const BattleMon *mon);
 BOOL TransformCheck(BattleMon *mon);
 void ChangeForm(BattleMon *mon, u8 form);
-void ChangePokeType(BattleMon *mon, u16 type);
+void ChangePokemonType(BattleMon *mon, u16 type);
 void ChangeAbility(BattleMon *mon, u32 ability);
 BOOL func_ov167_021ad6e8(u16 ability);
 void SetWeight(BattleMon *mon, u16 weight);
@@ -279,7 +280,7 @@ void BattleMon_ClearConditionFlag(BattleMon *mon, u32 flag);
 void BattleMon_ClearTurnFlag(BattleMon *mon, u32 flag);
 BOOL IsSubstituteActive(BattleMon *mon);
 void BattleMon_SetSubstituteHP(BattleMon *mon, u16 value);
-void ResetSpActPriority(BattleMon *mon);
+void ResetSpecialActorPriority(BattleMon *mon);
 void ComboMove_ClearParam(BattleMon *mon);
 BOOL IsIllusionEnabled(BattleMon *mon);
 void IllusionBreak(BattleMon *mon);
@@ -291,17 +292,17 @@ BattleEventItem *AbilityEvent_AddItem(BattleMon *mon);
 void ClearConsumedItem(BattleMon *mon);
 void ConsumeItem(BattleMon *mon, u16 item);
 u16 MoveGetID(BattleMon *mon, u8 index);
-u8 PokeTypePair_GetType1(PokeTypePair pair);
-u32 PokeTypePair_GetType2(PokeTypePair pair);
-void PokeTypePair_Split(PokeTypePair pair, u8 *type1, u8 *type2);
-BOOL PokeTypePair_IsMatch(PokeTypePair pair, u32 type);
-BOOL PokeTypePair_IsMatchEither(PokeTypePair first, PokeTypePair second);
+u8 PokemonTypePair_GetType1(PokemonTypePair pair);
+u32 PokemonTypePair_GetType2(PokemonTypePair pair);
+void PokemonTypePair_Split(PokemonTypePair pair, u8 *type1, u8 *type2);
+BOOL PokemonTypePair_IsMatch(PokemonTypePair pair, u32 type);
+BOOL PokemonTypePair_IsMatchEither(PokemonTypePair first, PokemonTypePair second);
 u8 CountUsedMoves(const BattleMon *mon);
 u8 GetMovePPUsed(BattleMon *mon, u8 index);
 u16 BattleMon_GetTurnsOnField(BattleMon *mon);
 u16 GetConsumedItem(BattleMon *mon);
 u16 GetPreviousMoveUsed(BattleMon *mon);
-u8 GetPrevTargetPos(BattleMon *mon);
+u8 GetPreviousTargetPosition(BattleMon *mon);
 void MoveWork_UpdateNumber(BattleMoveWork *work, u16 move, u8 maxPP, BOOL updateCurrent);
 void MoveCore_UpdateNumber(BattleMoveCore *core, u16 move, u8 maxPP);
 void MoveWork_ClearUsedFlags(BattleMoveWork *move);
@@ -341,7 +342,7 @@ void CureMoveCondition(BattleMon *mon, u32 condition);
 void BattleMon_CureConditionsFromMon(BattleMon *mon, u32 monId);
 
 BattleMon *BattleMon_Create(PartyPkm *src, u8 monId, HeapID heapId);
-u32 GetNumMoves(BattleMon *mon, PartyPkm *src, BOOL reset);
+u32 GetNumberMoves(BattleMon *mon, PartyPkm *src, BOOL reset);
 void SetMovesAndPP(BattleMon *mon);
 void BattleMon_ReloadMoves(BattleMon *mon);
 BOOL MoveCore_LoadFromSrc(BattleMoveCore *core, PartyPkm *src, u8 index);
@@ -377,7 +378,8 @@ void BattleMon_EndTurn(BattleMon *mon);
 void Clear_ForFainted(BattleMon *mon);
 void Clear_ForSwitch(BattleMon *mon);
 void BattleMon_ClearForSwitchIn(BattleMon *mon);
-void BattleMon_SetPrevMove(BattleMon *mon, u8 targetPos, BOOL success, u8 prevMoveType, u16 moveId, u16 moveUsed);
+void BattleMon_SetPreviousMove(BattleMon *mon, u8 targetPos, BOOL success, u8 previousMoveType, u16 moveId,
+                               u16 moveUsed);
 BOOL BattleMon_HasAppeared(BattleMon *mon);
 void BattleMon_ClearDamageRecords(BattleMon *mon);
 void BattleMon_AdvanceDamageRecordTurn(BattleMon *mon);

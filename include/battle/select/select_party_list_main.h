@@ -21,165 +21,165 @@
 // What the list is opened for (BPlistParam.mode, BtlvPokeListCmd.mode)
 enum {
     // A Pokémon to switch in, from the action menu
-    BPLIST_MODE_SELECT,
+    BATTLE_PARTY_LIST_MODE_SELECT,
     // One to switch in during a turn, which can't be cancelled
-    BPLIST_MODE_MID_TURN,
+    BATTLE_PARTY_LIST_MODE_MID_TURN,
     // One to replace a fainted Pokémon
-    BPLIST_MODE_FAINTED,
+    BATTLE_PARTY_LIST_MODE_FAINTED,
     // The Pokémon to use an item on
-    BPLIST_MODE_ITEM,
+    BATTLE_PARTY_LIST_MODE_ITEM,
     // The move to forget for a new one
     BPLIST_MODE_FORGET_MOVE,
     // A Pokémon's moves
-    BPLIST_MODE_MOVE_INFO,
+    BATTLE_PARTY_LIST_MODE_MOVE_INFO,
 };
 
 // No party slot, in BPlistParam's chosen
-#define BPLIST_NONE 0xff
+#define BATTLE_PARTY_LIST_NONE 0xff
 
 // Pages shared by the task, tilemaps, text, sprites and cursor layouts.
 enum {
-    BPLIST_PAGE_PARTY = 0,
-    BPLIST_PAGE_SELECTED = 1,
-    BPLIST_PAGE_SUMMARY = 2,
-    BPLIST_PAGE_MOVES = 3,
-    BPLIST_PAGE_MOVE_INFO = 4,
-    BPLIST_PAGE_PP_RESTORE = 5,
-    BPLIST_PAGE_FORGET_MOVE = 6,
-    BPLIST_PAGE_CONFIRM_FORGET = 7,
-    BPLIST_PAGE_SWITCH_POSITION = 8,
+    BATTLE_PARTY_LIST_PAGE_PARTY = 0,
+    BATTLE_PARTY_LIST_PAGE_SELECTED = 1,
+    BATTLE_PARTY_LIST_PAGE_SUMMARY = 2,
+    BATTLE_PARTY_LIST_PAGE_MOVES = 3,
+    BATTLE_PARTY_LIST_PAGE_MOVE_INFO = 4,
+    BATTLE_PARTY_LIST_PAGE_PP_RESTORE = 5,
+    BATTLE_PARTY_LIST_PAGE_FORGET_MOVE = 6,
+    BATTLE_PARTY_LIST_PAGE_CONFIRM_FORGET = 7,
+    BATTLE_PARTY_LIST_PAGE_SWITCH_POSITION = 8,
 };
 
 // A button ID is distinct from the cursor index on any particular page.
 enum {
-    BPLIST_BUTTON_PARTY_0 = 0,
-    BPLIST_BUTTON_PARTY_1 = 1,
-    BPLIST_BUTTON_PARTY_2 = 2,
-    BPLIST_BUTTON_PARTY_3 = 3,
-    BPLIST_BUTTON_PARTY_4 = 4,
-    BPLIST_BUTTON_PARTY_5 = 5,
-    BPLIST_BUTTON_BACK = 6,
-    BPLIST_BUTTON_SWITCH = 7,
-    BPLIST_BUTTON_SELECTED_SUMMARY = 8,
-    BPLIST_BUTTON_MOVES_SUMMARY = 9,
-    BPLIST_BUTTON_SELECTED_MOVES = 10,
-    BPLIST_BUTTON_SUMMARY_MOVES = 11,
-    BPLIST_BUTTON_PREV_POKEMON = 12,
-    BPLIST_BUTTON_NEXT_POKEMON = 13,
-    BPLIST_BUTTON_MOVE_INFO_0 = 14,
-    BPLIST_BUTTON_MOVE_INFO_1 = 15,
-    BPLIST_BUTTON_MOVE_INFO_2 = 16,
-    BPLIST_BUTTON_MOVE_INFO_3 = 17,
-    BPLIST_BUTTON_PP_RESTORE_0 = 18,
-    BPLIST_BUTTON_PP_RESTORE_1 = 19,
-    BPLIST_BUTTON_PP_RESTORE_2 = 20,
-    BPLIST_BUTTON_PP_RESTORE_3 = 21,
-    BPLIST_BUTTON_FORGET_0 = 22,
-    BPLIST_BUTTON_FORGET_1 = 23,
-    BPLIST_BUTTON_FORGET_2 = 24,
-    BPLIST_BUTTON_FORGET_3 = 25,
-    BPLIST_BUTTON_FORGET_NEW_MOVE = 26,
-    BPLIST_BUTTON_CONFIRM_FORGET = 27,
-    BPLIST_BUTTON_MOVE_TAB_0 = 28,
-    BPLIST_BUTTON_MOVE_TAB_1 = 29,
-    BPLIST_BUTTON_MOVE_TAB_2 = 30,
-    BPLIST_BUTTON_MOVE_TAB_3 = 31,
+    BATTLE_PARTY_LIST_BUTTON_PARTY_0 = 0,
+    BATTLE_PARTY_LIST_BUTTON_PARTY_1 = 1,
+    BATTLE_PARTY_LIST_BUTTON_PARTY_2 = 2,
+    BATTLE_PARTY_LIST_BUTTON_PARTY_3 = 3,
+    BATTLE_PARTY_LIST_BUTTON_PARTY_4 = 4,
+    BATTLE_PARTY_LIST_BUTTON_PARTY_5 = 5,
+    BATTLE_PARTY_LIST_BUTTON_BACK = 6,
+    BATTLE_PARTY_LIST_BUTTON_SWITCH = 7,
+    BATTLE_PARTY_LIST_BUTTON_SELECTED_SUMMARY = 8,
+    BATTLE_PARTY_LIST_BUTTON_MOVES_SUMMARY = 9,
+    BATTLE_PARTY_LIST_BUTTON_SELECTED_MOVES = 10,
+    BATTLE_PARTY_LIST_BUTTON_SUMMARY_MOVES = 11,
+    BATTLE_PARTY_LIST_BUTTON_PREVIOUS_POKEMON = 12,
+    BATTLE_PARTY_LIST_BUTTON_NEXT_POKEMON = 13,
+    BATTLE_PARTY_LIST_BUTTON_MOVE_INFO_0 = 14,
+    BATTLE_PARTY_LIST_BUTTON_MOVE_INFO_1 = 15,
+    BATTLE_PARTY_LIST_BUTTON_MOVE_INFO_2 = 16,
+    BATTLE_PARTY_LIST_BUTTON_MOVE_INFO_3 = 17,
+    BATTLE_PARTY_LIST_BUTTON_PP_RESTORE_0 = 18,
+    BATTLE_PARTY_LIST_BUTTON_PP_RESTORE_1 = 19,
+    BATTLE_PARTY_LIST_BUTTON_PP_RESTORE_2 = 20,
+    BATTLE_PARTY_LIST_BUTTON_PP_RESTORE_3 = 21,
+    BATTLE_PARTY_LIST_BUTTON_FORGET_0 = 22,
+    BATTLE_PARTY_LIST_BUTTON_FORGET_1 = 23,
+    BATTLE_PARTY_LIST_BUTTON_FORGET_2 = 24,
+    BATTLE_PARTY_LIST_BUTTON_FORGET_3 = 25,
+    BATTLE_PARTY_LIST_BUTTON_FORGET_NEW_MOVE = 26,
+    BATTLE_PARTY_LIST_BUTTON_CONFIRM_FORGET = 27,
+    BATTLE_PARTY_LIST_BUTTON_MOVE_TAB_0 = 28,
+    BATTLE_PARTY_LIST_BUTTON_MOVE_TAB_1 = 29,
+    BATTLE_PARTY_LIST_BUTTON_MOVE_TAB_2 = 30,
+    BATTLE_PARTY_LIST_BUTTON_MOVE_TAB_3 = 31,
 };
 
 enum {
-    BPLIST_BUTTON_NORMAL = 0,
-    BPLIST_BUTTON_PRESSED = 1,
-    BPLIST_BUTTON_SELECTED = 2,
-    BPLIST_BUTTON_DISABLED = 3,
+    BATTLE_PARTY_LIST_BUTTON_NORMAL = 0,
+    BATTLE_PARTY_LIST_BUTTON_PRESSED = 1,
+    BATTLE_PARTY_LIST_BUTTON_SELECTED = 2,
+    BATTLE_PARTY_LIST_BUTTON_DISABLED = 3,
 };
 
 enum {
-    BPLIST_PLATE_IN_BATTLE = 0,
-    BPLIST_PLATE_RESERVE = 1,
+    BATTLE_PARTY_LIST_PLATE_IN_BATTLE = 0,
+    BATTLE_PARTY_LIST_PLATE_RESERVE = 1,
 };
 
 // Cursor entries before the CURSOR_MOVE_* control results.
 enum {
-    BPLIST_PARTY_CURSOR_0 = 0,
-    BPLIST_PARTY_CURSOR_1 = 1,
-    BPLIST_PARTY_CURSOR_2 = 2,
-    BPLIST_PARTY_CURSOR_3 = 3,
-    BPLIST_PARTY_CURSOR_4 = 4,
-    BPLIST_PARTY_CURSOR_5 = 5,
-    BPLIST_PARTY_CURSOR_BACK = 6,
+    BATTLE_PARTY_LIST_PARTY_CURSOR_0 = 0,
+    BATTLE_PARTY_LIST_PARTY_CURSOR_1 = 1,
+    BATTLE_PARTY_LIST_PARTY_CURSOR_2 = 2,
+    BATTLE_PARTY_LIST_PARTY_CURSOR_3 = 3,
+    BATTLE_PARTY_LIST_PARTY_CURSOR_4 = 4,
+    BATTLE_PARTY_LIST_PARTY_CURSOR_5 = 5,
+    BATTLE_PARTY_LIST_PARTY_CURSOR_BACK = 6,
 };
 
 enum {
-    BPLIST_SELECTED_CURSOR_SWITCH = 0,
-    BPLIST_SELECTED_CURSOR_SUMMARY = 1,
-    BPLIST_SELECTED_CURSOR_MOVES = 2,
-    BPLIST_SELECTED_CURSOR_BACK = 3,
+    BATTLE_PARTY_LIST_SELECTED_CURSOR_SWITCH = 0,
+    BATTLE_PARTY_LIST_SELECTED_CURSOR_SUMMARY = 1,
+    BATTLE_PARTY_LIST_SELECTED_CURSOR_MOVES = 2,
+    BATTLE_PARTY_LIST_SELECTED_CURSOR_BACK = 3,
 };
 
 enum {
-    BPLIST_SUMMARY_CURSOR_PREV = 0,
-    BPLIST_SUMMARY_CURSOR_NEXT = 1,
-    BPLIST_SUMMARY_CURSOR_MOVES = 2,
-    BPLIST_SUMMARY_CURSOR_BACK = 3,
+    BATTLE_PARTY_LIST_SUMMARY_CURSOR_PREVIOUS = 0,
+    BATTLE_PARTY_LIST_SUMMARY_CURSOR_NEXT = 1,
+    BATTLE_PARTY_LIST_SUMMARY_CURSOR_MOVES = 2,
+    BATTLE_PARTY_LIST_SUMMARY_CURSOR_BACK = 3,
 };
 
 enum {
-    BPLIST_MOVES_CURSOR_MOVE_0 = 0,
-    BPLIST_MOVES_CURSOR_MOVE_1 = 1,
-    BPLIST_MOVES_CURSOR_MOVE_2 = 2,
-    BPLIST_MOVES_CURSOR_MOVE_3 = 3,
-    BPLIST_MOVES_CURSOR_PREV = 4,
-    BPLIST_MOVES_CURSOR_NEXT = 5,
-    BPLIST_MOVES_CURSOR_SUMMARY = 6,
-    BPLIST_MOVES_CURSOR_BACK = 7,
+    BATTLE_PARTY_LIST_MOVES_CURSOR_MOVE_0 = 0,
+    BATTLE_PARTY_LIST_MOVES_CURSOR_MOVE_1 = 1,
+    BATTLE_PARTY_LIST_MOVES_CURSOR_MOVE_2 = 2,
+    BATTLE_PARTY_LIST_MOVES_CURSOR_MOVE_3 = 3,
+    BATTLE_PARTY_LIST_MOVES_CURSOR_PREVIOUS = 4,
+    BATTLE_PARTY_LIST_MOVES_CURSOR_NEXT = 5,
+    BATTLE_PARTY_LIST_MOVES_CURSOR_SUMMARY = 6,
+    BATTLE_PARTY_LIST_MOVES_CURSOR_BACK = 7,
 };
 
 enum {
-    BPLIST_MOVE_CURSOR_0 = 0,
-    BPLIST_MOVE_CURSOR_1 = 1,
-    BPLIST_MOVE_CURSOR_2 = 2,
-    BPLIST_MOVE_CURSOR_3 = 3,
-    BPLIST_MOVE_CURSOR_BACK = 4,
+    BATTLE_PARTY_LIST_MOVE_CURSOR_0 = 0,
+    BATTLE_PARTY_LIST_MOVE_CURSOR_1 = 1,
+    BATTLE_PARTY_LIST_MOVE_CURSOR_2 = 2,
+    BATTLE_PARTY_LIST_MOVE_CURSOR_3 = 3,
+    BATTLE_PARTY_LIST_MOVE_CURSOR_BACK = 4,
 };
 
 enum {
-    BPLIST_FORGET_CURSOR_MOVE_0 = 0,
-    BPLIST_FORGET_CURSOR_MOVE_1 = 1,
-    BPLIST_FORGET_CURSOR_MOVE_2 = 2,
-    BPLIST_FORGET_CURSOR_MOVE_3 = 3,
-    BPLIST_FORGET_CURSOR_NEW_MOVE = 4,
-    BPLIST_FORGET_CURSOR_BACK = 5,
+    BATTLE_PARTY_LIST_FORGET_CURSOR_MOVE_0 = 0,
+    BATTLE_PARTY_LIST_FORGET_CURSOR_MOVE_1 = 1,
+    BATTLE_PARTY_LIST_FORGET_CURSOR_MOVE_2 = 2,
+    BATTLE_PARTY_LIST_FORGET_CURSOR_MOVE_3 = 3,
+    BATTLE_PARTY_LIST_FORGET_CURSOR_NEW_MOVE = 4,
+    BATTLE_PARTY_LIST_FORGET_CURSOR_BACK = 5,
 };
 
 enum {
-    BPLIST_CONFIRM_CURSOR_CONFIRM = 0,
-    BPLIST_CONFIRM_CURSOR_BACK = 1,
+    BATTLE_PARTY_LIST_CONFIRM_CURSOR_CONFIRM = 0,
+    BATTLE_PARTY_LIST_CONFIRM_CURSOR_BACK = 1,
 };
 
 // The party position and switch checks return these value sets.
 enum {
-    BPLIST_POS_EMPTY = 0,
-    BPLIST_POS_IN_BATTLE = 1,
-    BPLIST_POS_RESERVE = 2,
+    BATTLE_PARTY_LIST_POSITION_EMPTY = 0,
+    BATTLE_PARTY_LIST_POSITION_IN_BATTLE = 1,
+    BATTLE_PARTY_LIST_POSITION_RESERVE = 2,
 };
 
 enum {
-    BPLIST_SWITCH_OK = 0,
-    BPLIST_SWITCH_PARTNER = 1,
-    BPLIST_SWITCH_FAINTED = 2,
-    BPLIST_SWITCH_IN_BATTLE = 3,
-    BPLIST_SWITCH_CHOSEN = 4,
-    BPLIST_SWITCH_EGG = 5,
-    BPLIST_SWITCH_TRAPPED = 6,
+    BATTLE_PARTY_LIST_SWITCH_OK = 0,
+    BATTLE_PARTY_LIST_SWITCH_PARTNER = 1,
+    BATTLE_PARTY_LIST_SWITCH_FAINTED = 2,
+    BATTLE_PARTY_LIST_SWITCH_IN_BATTLE = 3,
+    BATTLE_PARTY_LIST_SWITCH_CHOSEN = 4,
+    BATTLE_PARTY_LIST_SWITCH_EGG = 5,
+    BATTLE_PARTY_LIST_SWITCH_TRAPPED = 6,
 };
 
-#define BPLIST_PARTY_CANCEL 6
-#define BPLIST_MOVE_SLOT_NONE 4
+#define BATTLE_PARTY_LIST_PARTY_CANCEL 6
+#define BATTLE_PARTY_LIST_MOVE_SLOT_NONE 4
 
 typedef struct {
     GameData *gameData;
     PokeParty *party;
-    // The ally's party in a multi battle (GetAllyPokeParty), else NULL
+    // The ally's party in a multi battle (GetAllyPokemonParty), else NULL
     PokeParty *allyParty;
     Font *font;
     HeapID heapId;
@@ -193,16 +193,16 @@ typedef struct {
     u8 mode;
     u8 partyIndex;
     // The position whose Pokémon is switched out, where the choice goes in chosen
-    u8 switchOutPos;
+    u8 switchOutPosition;
     // How many positions are in battle (GetClientBattlerCount, 3 in a rotation battle)
-    u8 battlePosCount;
+    u8 battlePositionCount;
     u8 padding23;
     u16 item;
     // The new move in forget mode; a nonzero switch-block flag in the battle party menu.
     u16 move;
     TCBManager *tcbManager;
     PaletteFade *paletteFade;
-    // 1 leaves, choosing nothing (BattleClientCmd_QuitPokeSelect)
+    // 1 leaves, choosing nothing (BattleClientCommand_QuitPokemonSelect)
     u32 quit;
     // 1 leaves at once
     u32 abort;
@@ -212,7 +212,7 @@ typedef struct {
     // 1 plays the sound effects
     u32 playSound;
     u8 *usingKeys;
-    // Out: the party slot chosen for each position, BPLIST_NONE for none
+    // Out: the party slot chosen for each position, BATTLE_PARTY_LIST_NONE for none
     u8 chosen[3];
     // The slot of the move to forget, or 4 for none
     u8 slot;
@@ -259,14 +259,14 @@ struct BPlistPokemon {
 
 // The first of each kind of actor in BPlistWork's actors, which overlays its arrays of them
 enum {
-    BPLIST_ACTOR_ITEM = 0,
-    BPLIST_ACTOR_POKE = 7,
-    BPLIST_ACTOR_STATUS = 13,
-    BPLIST_ACTOR_HP_BAR = 19,
-    BPLIST_ACTOR_POKE_TYPE = 25,
-    BPLIST_ACTOR_MOVE_TYPE = 29,
-    BPLIST_ACTOR_CATEGORY = 39,
-    BPLIST_ACTOR_MAX = 41,
+    BATTLE_PARTY_LIST_ACTOR_ITEM = 0,
+    BATTLE_PARTY_LIST_ACTOR_POKEMON = 7,
+    BATTLE_PARTY_LIST_ACTOR_STATUS = 13,
+    BATTLE_PARTY_LIST_ACTOR_HP_BAR = 19,
+    BATTLE_PARTY_LIST_ACTOR_POKEMON_TYPE = 25,
+    BATTLE_PARTY_LIST_ACTOR_MOVE_TYPE = 29,
+    BATTLE_PARTY_LIST_ACTOR_CATEGORY = 39,
+    BATTLE_PARTY_LIST_ACTOR_MAX = 41,
 };
 
 // The list's work, 0x2544 bytes, shared by the overlay's files
@@ -302,42 +302,42 @@ struct BPlistWork {
     BOOL streamAdvanced;      // 0x1eb4
     CellActorUnit *actorUnit; // 0x1eb8
     union {
-        CellActor *actors[BPLIST_ACTOR_MAX]; // 0x1ebc  all of them, created, hidden and freed as one
+        CellActor *actors[BATTLE_PARTY_LIST_ACTOR_MAX]; // 0x1ebc  all of them, created, hidden and freed as one
         struct {
-            CellActor *itemIcons[7];      // 0x1ebc  by party slot, then one more for page 2
-            CellActor *pokeIcons[6];      // 0x1ed8
-            CellActor *statusIcons[6];    // 0x1ef0
-            CellActor *hpBarActors[6];    // 0x1f08  the common HP-bar actors, one per party member
-            CellActor *pokeTypeIcons[4];  // 0x1f20  two pairs, by pokeTypeIconBuf
-            CellActor *moveTypeIcons[10]; // 0x1f30  two sets of five, by typeIconBuf
-            CellActor *categoryIcons[2];  // 0x1f58  by categoryIconBuf
+            CellActor *itemIcons[7];        // 0x1ebc  by party slot, then one more for page 2
+            CellActor *pokeIcons[6];        // 0x1ed8
+            CellActor *statusIcons[6];      // 0x1ef0
+            CellActor *hpBarActors[6];      // 0x1f08  the common HP-bar actors, one per party member
+            CellActor *pokemonTypeIcons[4]; // 0x1f20  two pairs, by pokemonTypeIconBuf
+            CellActor *moveTypeIcons[10];   // 0x1f30  two sets of five, by typeIconBuf
+            CellActor *categoryIcons[2];    // 0x1f58  by categoryIconBuf
         };
     };
-    PrintWindow msgWins[2];  // 0x1f60  the info line and the message window
-    PrintWindow windows[64]; // 0x1f70  at most 22 used
-    BmpWin *dummyWin;        // 0x2170
-    u8 windowCount;          // 0x2174
-    u8 windowSwap : 5;       // 0x2175
-    u8 pokeTypeIconBuf : 1;  // which pair of Pokémon type icons
-    u8 typeIconBuf : 1;      // which set of move type icons
-    u8 categoryIconBuf : 1;  // which category icon
-    u8 startPos;             // 0x2176  the party index at entry
-    u8 pageChangeSeq : 4;    // 0x2177
-    u8 infoWinFramePending : 4;
+    PrintWindow messageWins[2]; // 0x1f60  the info line and the message window
+    PrintWindow windows[64];    // 0x1f70  at most 22 used
+    BmpWin *dummyWindow;        // 0x2170
+    u8 windowCount;             // 0x2174
+    u8 windowSwap : 5;          // 0x2175
+    u8 pokemonTypeIconBuf : 1;  // which pair of Pokémon type icons
+    u8 typeIconBuf : 1;         // which set of move type icons
+    u8 categoryIconBuf : 1;     // which category icon
+    u8 startPos;                // 0x2176  the party index at entry
+    u8 pageChangeSequence : 4;  // 0x2177
+    u8 infoWindowFramePending : 4;
     int seq;                 // 0x2178  the state, 0x21 ends
     int nextSeq;             // 0x217c  taken once the button animation ends
     u8 page;                 // 0x2180
     CursorMove *cursorMove;  // 0x2184
-    BAppCursor *cursor;      // 0x2188
+    BattleAppCursor *cursor; // 0x2188
     BOOL cursorVisible;      // 0x218c
-    u8 page1Pos;             // 0x2190
-    u8 page6Pos;             // 0x2191
-    u8 page7Pos;             // 0x2192
-    u8 msgWinOpen;           // 0x2193
+    u8 page1Position;        // 0x2190
+    u8 page6Position;        // 0x2191
+    u8 page7Position;        // 0x2192
+    u8 messageWindowOpen;    // 0x2193
     BGWinFrame *plateFrames; // 0x2194
     u8 padding2198[0x300];   // 0x2198  never accessed
-    u8 swapPos;              // 0x2498
-    u8 swapAnimPos[2];       // 0x2499
+    u8 swapPosition;         // 0x2498
+    u8 swapAnimPosition[2];  // 0x2499
     u16 swaps[2][2];         // 0x249c  swapped position pairs, 0xff when empty
     u32 charRes[26];         // 0x24a4
     u32 plttRes[6];          // 0x250c
@@ -348,10 +348,10 @@ struct BPlistWork {
 
 void BPlistMain_Start(BPlistParam *param);
 
-int BPlistMain_CheckPos(BPlistWork *work, int pos);
-int BPlistMain_GetSwitchError(BPlistWork *work);
-BOOL BPlistMain_IsPartnerSlot(BPlistWork *work, u32 idx);
-u8 BPlistMain_GetPartySlot(BPlistWork *work, int pos); // the party slot at a list position
-BOOL BPlistMain_PopSwap(BPlistWork *work, u8 *pos1, u8 *pos2, BOOL clear);
+int BattlePartyListMain_CheckPosition(BPlistWork *work, int pos);
+int BattlePartyListMain_GetSwitchError(BPlistWork *work);
+BOOL BattlePartyListMain_IsPartnerSlot(BPlistWork *work, u32 idx);
+u8 BattlePartyListMain_GetPartySlot(BPlistWork *work, int pos); // the party slot at a list position
+BOOL BattlePartyListMain_PopSwap(BPlistWork *work, u8 *pos1, u8 *pos2, BOOL clear);
 
 #endif // POKEBW2_BATTLE_SELECT_SELECT_PARTY_LIST_MAIN_H

@@ -15,8 +15,8 @@ enum {
     BATTLE_ACTION_SHIFT,
     BATTLE_ACTION_ROTATION,
     BATTLE_ACTION_SKIP,
-    BATTLE_ACTION_REC_TIMEOUT,
-    BATTLE_ACTION_REC_ERROR,
+    BATTLE_ACTION_RECORD_TIMEOUT,
+    BATTLE_ACTION_RECORD_ERROR,
 };
 
 union BattleAction {
@@ -59,7 +59,7 @@ static inline u16 BattleAction_GetMove(const BattleAction *action) {
 }
 
 void BattleAction_SetFightParam(BattleAction *action, u16 move, u8 target);
-void BattleAction_ChangeFightTargetPos(BattleAction *action, u8 target);
+void BattleAction_ChangeFightTargetPosition(BattleAction *action, u8 target);
 void BattleAction_SetMoveInfoFlag(BattleAction *action);
 BOOL BattleAction_GetMoveInfoFlag(const BattleAction *action);
 u16 BattleAction_GetFightMove(const BattleAction *action);
@@ -73,7 +73,7 @@ void BattleAction_SetShift(BattleAction *action);
 void BattleAction_SetNull(BattleAction *action);
 void BattleAction_SetSkip(BattleAction *action);
 u32 BattleAction_GetAction(const BattleAction *action);
-void BattleAction_SetRecTimeout(BattleAction *action);
-void BattleAction_SetRecError(BattleAction *action);
+void BattleAction_SetRecordTimeout(BattleAction *action);
+void BattleAction_SetRecordError(BattleAction *action);
 
 #endif // POKEBW2_BATTLE_BATTLE_ACTION_H

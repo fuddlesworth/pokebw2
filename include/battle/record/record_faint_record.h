@@ -8,35 +8,35 @@
 #include "types.h"
 #include "struct_decls.h"
 
-#define BTL_FAINTREC_TURNS 4
-#define BTL_FAINTREC_MAX_MONS 24
-#define BTL_FAINTREC_NO_MON 0x1f
+#define BATTLE_FAINT_RECORD_TURNS 4
+#define BATTLE_FAINT_RECORD_MAX_MONS 24
+#define BATTLE_FAINT_RECORD_NO_MON 0x1f
 
 // The mons that fainted in one turn, in the order they did
-typedef struct BtlFaintRecTurn {
+typedef struct BattleFaintRecordTurn {
     u8 count;
-    u8 handled[BTL_FAINTREC_MAX_MONS]; // set once the server flow has dealt with the faint
-    u8 monIds[BTL_FAINTREC_MAX_MONS];
-} BtlFaintRecTurn;
+    u8 handled[BATTLE_FAINT_RECORD_MAX_MONS]; // set once the server flow has dealt with the faint
+    u8 monIds[BATTLE_FAINT_RECORD_MAX_MONS];
+} BattleFaintRecordTurn;
 
 // Turn 0 is the current turn, 1 the one before it, and so on
-typedef struct BtlFaintRec {
-    BtlFaintRecTurn turns[BTL_FAINTREC_TURNS];
-} BtlFaintRec;
+typedef struct BattleFaintRecord {
+    BattleFaintRecordTurn turns[BATTLE_FAINT_RECORD_TURNS];
+} BattleFaintRecord;
 
 // Empties the record of all turns
-void BtlFaintRec_Init(BtlFaintRec *rec);
+void BattleFaintRecord_Init(BattleFaintRecord *rec);
 // Moves every turn one back, and starts an empty current turn
-void BtlFaintRec_NextTurn(BtlFaintRec *rec);
+void BattleFaintRecord_NextTurn(BattleFaintRecord *rec);
 // Records a mon that fainted in the current turn
-void BtlFaintRec_Add(BtlFaintRec *rec, u8 monId);
+void BattleFaintRecord_Add(BattleFaintRecord *rec, u8 monId);
 // How many mons fainted in a turn
-u32 BtlFaintRec_GetCount(BtlFaintRec *rec, u32 turn);
-// The mon that fainted in a turn at an index, or BTL_FAINTREC_NO_MON
-u8 BtlFaintRec_GetMonId(BtlFaintRec *rec, u32 turn, u8 index);
-BOOL BtlFaintRec_IsHandled(BtlFaintRec *rec, u32 turn, u8 index);
-void BtlFaintRec_SetHandled(BtlFaintRec *rec, u32 turn, u8 index);
-// The mon that fainted last, in the newest turn where one did, or BTL_FAINTREC_NO_MON
-u8 BtlFaintRec_GetLastFainted(BtlFaintRec *rec);
+u32 BattleFaintRecord_GetCount(BattleFaintRecord *rec, u32 turn);
+// The mon that fainted in a turn at an index, or BATTLE_FAINT_RECORD_NO_MON
+u8 BattleFaintRecord_GetMonId(BattleFaintRecord *rec, u32 turn, u8 index);
+BOOL BattleFaintRecord_IsHandled(BattleFaintRecord *rec, u32 turn, u8 index);
+void BattleFaintRecord_SetHandled(BattleFaintRecord *rec, u32 turn, u8 index);
+// The mon that fainted last, in the newest turn where one did, or BATTLE_FAINT_RECORD_NO_MON
+u8 BattleFaintRecord_GetLastFainted(BattleFaintRecord *rec);
 
 #endif // POKEBW2_BATTLE_RECORD_RECORD_FAINT_RECORD_H

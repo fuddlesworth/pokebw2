@@ -56,9 +56,9 @@ enum {
 #define BOARD_POKEMON_COUNT 3
 #define FRAME_COUNT 12
 #define ACTOR_COUNT 24
-#define CHAR_RES_COUNT 9
-#define PLTT_RES_COUNT 4
-#define CELL_RES_COUNT 4
+#define CHAR_RESOURCE_COUNT 9
+#define PLTT_RESOURCE_COUNT 4
+#define CELL_RESOURCE_COUNT 4
 #define BG_HEAP HEAPID_TAIL(HEAPID_VS_MULTI_LIST)
 
 typedef struct {
@@ -80,9 +80,9 @@ typedef struct {
     PrintWindow printWindows[POKEMON_COUNT];
     CellActorUnit *clUnit;
     CellActor *actors[ACTOR_COUNT];
-    u32 charRes[CHAR_RES_COUNT];
-    u32 palRes[PLTT_RES_COUNT];
-    u32 cellRes[CELL_RES_COUNT];
+    u32 charRes[CHAR_RESOURCE_COUNT];
+    u32 palRes[PLTT_RESOURCE_COUNT];
+    u32 cellRes[CELL_RESOURCE_COUNT];
     PartyPkm *pkm[POKEMON_COUNT];
     int slideStep;
     int waitNext;
@@ -120,10 +120,10 @@ static void VsMultiList_DrawHP(VsMultiListWork *wk, u32 index);
 static void VsMultiList_DrawHPBar(VsMultiListWork *wk, u32 index);
 static void VsMultiList_CreateObjs(VsMultiListWork *wk);
 static void VsMultiList_FreeObjs(VsMultiListWork *wk);
-static void VsMultiList_InitClActSys(VsMultiListWork *wk);
-static void VsMultiList_FreeClActSys(void);
-static void VsMultiList_LoadObjRes(VsMultiListWork *wk);
-static void VsMultiList_FreeObjRes(VsMultiListWork *wk);
+static void VsMultiList_InitCellActorSystem(VsMultiListWork *wk);
+static void VsMultiList_FreeCellActorSystem(void);
+static void VsMultiList_LoadObjResource(VsMultiListWork *wk);
+static void VsMultiList_FreeObjResource(VsMultiListWork *wk);
 static void VsMultiList_CreateActors(VsMultiListWork *wk);
 static void VsMultiList_FreeActors(VsMultiListWork *wk);
 static void VsMultiList_MoveActor(VsMultiListWork *wk, u32 index, s16 dx);
@@ -567,28 +567,28 @@ static void VsMultiList_DrawHPBar(VsMultiListWork *wk, u32 index) {
 }
 
 static void VsMultiList_CreateObjs(VsMultiListWork *wk) {
-    VsMultiList_InitClActSys(wk);
-    VsMultiList_LoadObjRes(wk);
+    VsMultiList_InitCellActorSystem(wk);
+    VsMultiList_LoadObjResource(wk);
     VsMultiList_CreateActors(wk);
 }
 
 static void VsMultiList_FreeObjs(VsMultiListWork *wk) {
     VsMultiList_FreeActors(wk);
-    VsMultiList_FreeObjRes(wk);
-    VsMultiList_FreeClActSys();
+    VsMultiList_FreeObjResource(wk);
+    VsMultiList_FreeCellActorSystem();
 }
 
-static void VsMultiList_InitClActSys(VsMultiListWork *wk) {
+static void VsMultiList_InitCellActorSystem(VsMultiListWork *wk) {
     ClActSysSetup setup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 9, 4, 4, 0, 16, 16 };
 
     ClActSys_Create(&setup, &sVsMultiListVRAMConfig, HEAPID_VS_MULTI_LIST);
 }
 
-static void VsMultiList_FreeClActSys(void) {
+static void VsMultiList_FreeCellActorSystem(void) {
     ClActSys_Delete();
 }
 
-static void VsMultiList_LoadObjRes(VsMultiListWork *wk) {
+static void VsMultiList_LoadObjResource(VsMultiListWork *wk) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, BG_HEAP);
     ArcTool *uiArc;
     u32 *charRes = wk->charRes;
@@ -624,16 +624,16 @@ static void VsMultiList_LoadObjRes(VsMultiListWork *wk) {
     GFL_ArcToolFree(uiArc);
 }
 
-static void VsMultiList_FreeObjRes(VsMultiListWork *wk) {
+static void VsMultiList_FreeObjResource(VsMultiListWork *wk) {
     u32 i;
 
-    for (i = 0; i < CHAR_RES_COUNT; i++) {
+    for (i = 0; i < CHAR_RESOURCE_COUNT; i++) {
         ClActSys_FreeChars(wk->charRes[i]);
     }
-    for (i = 0; i < PLTT_RES_COUNT; i++) {
+    for (i = 0; i < PLTT_RESOURCE_COUNT; i++) {
         ClActSys_FreePltt(wk->palRes[i]);
     }
-    for (i = 0; i < CELL_RES_COUNT; i++) {
+    for (i = 0; i < CELL_RESOURCE_COUNT; i++) {
         ClActSys_FreeCellAnims(wk->cellRes[i]);
     }
 }

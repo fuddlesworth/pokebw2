@@ -20,16 +20,16 @@ BOOL BtlvBg_IsMoving(BtlvBg *work);
 
 // The waves of BtlvBg_StartWave: the lines shift horizontally (192 lines) or vertically (256)
 enum {
-    BTLV_BG_WAVE_HORIZONTAL,
-    BTLV_BG_WAVE_VERTICAL,
+    BATTLE_VIEW_BG_WAVE_HORIZONTAL,
+    BATTLE_VIEW_BG_WAVE_VERTICAL,
 };
 
 // How a wave's amplitude fades over fadeFrames
 enum {
-    BTLV_BG_WAVE_FADE_NONE,
-    BTLV_BG_WAVE_FADE_IN,
-    BTLV_BG_WAVE_FADE_OUT,
-    BTLV_BG_WAVE_FADE_IN_OUT,
+    BATTLE_VIEW_BG_WAVE_FADE_NONE,
+    BATTLE_VIEW_BG_WAVE_FADE_IN,
+    BATTLE_VIEW_BG_WAVE_FADE_OUT,
+    BATTLE_VIEW_BG_WAVE_FADE_IN_OUT,
 };
 
 void BtlvBg_StartWave(BtlvBg *work, u32 mode, fx32 amplitude, s32 step, s32 frames, u32 fadeMode, s32 fadeFrames);

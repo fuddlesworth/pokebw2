@@ -66,7 +66,7 @@ enum {
     STEP_END = 10000,
 };
 
-// BChoiceWork's flags
+// BattleChoiceWork's flags
 #define FLAG_REFRESH 0x1
 // The keys are used, so the cursor shows
 #define FLAG_KEYS 0x2
@@ -77,7 +77,7 @@ enum {
 // Ends the lists of graphics to load, of windows and of actors
 #define LIST_END 0xff
 
-// What BChoiceMain_ReadInput read. A touch shares a value with up; its own flag tells them apart
+// What BattleChoiceMain_ReadInput read. A touch shares a value with up; its own flag tells them apart
 enum {
     INPUT_NONE,
     INPUT_UP,
@@ -89,15 +89,15 @@ enum {
 typedef struct {
     BmpWin *window;
     u8 dirty;
-} BChoiceWindow;
+} BattleChoiceWindow;
 
 // The work of the choice screen, 0xc8 bytes
 typedef struct {
-    BChoiceParam *param;
+    BattleChoiceParam *param;
     TCBExManager *tcbManager;
     PaletteFade *paletteFade;
     PrintQueue *printQueue;
-    BChoiceWindow windows[WINDOW_MAX];
+    BattleChoiceWindow windows[WINDOW_MAX];
     u32 unk80;
     CellActorUnit *unit;
     CellActor *actors[ACTOR_COUNT];
@@ -115,21 +115,21 @@ typedef struct {
     s16 flashFrame[2];
     s16 *positions;
     u16 blend;
-} BChoiceWork;
+} BattleChoiceWork;
 
 typedef struct {
     u8 type;
     u8 fileId;
     u8 offset;
     u8 count;
-} BChoicePaletteLoad;
+} BattleChoicePaletteLoad;
 
 typedef struct {
     u8 bg;
     u8 fileId;
     u8 offset;
     u8 unused;
-} BChoiceBGLoad;
+} BattleChoiceBGLoad;
 
 typedef struct {
     u8 bg;
@@ -138,19 +138,19 @@ typedef struct {
     u8 width;
     u8 height;
     u8 palette;
-} BChoiceWindowSetup;
+} BattleChoiceWindowSetup;
 
 typedef struct {
     s16 frame;
     s16 palette;
-} BChoiceFlashStep;
+} BattleChoiceFlashStep;
 
 typedef struct {
     s16 x;
     s16 y;
     s16 width;
     s16 height;
-} BChoiceRect;
+} BattleChoiceRect;
 
 typedef struct {
     u8 sequence;
@@ -161,168 +161,173 @@ typedef struct {
     u8 flags;
     u8 position;
     u8 unused7;
-} BChoiceActorSetup;
+} BattleChoiceActorSetup;
 
-static void BChoiceMain_Task(TCB *tcb, void *data);
-static BOOL BChoiceMain_Finish(TCB *tcb, BChoiceWork *work);
-static void BChoiceMain_Step(BChoiceWork *work);
-static void BChoiceMain_Init(BChoiceWork *work);
-static void BChoiceMain_StartWipe(BChoiceWork *work);
-static BOOL BChoiceMain_IsWiping(void);
-static void BChoiceMain_StartFadeOut(BChoiceWork *work);
-static BOOL BChoiceMain_IsFading(BChoiceWork *work);
-static void BChoiceMain_InitBG(BChoiceWork *work);
-static void BChoiceMain_FreeBG(BChoiceWork *work);
-static void BChoiceMain_InitPalettes(BChoiceWork *work);
-static BOOL BChoiceMain_UpdateInput(BChoiceWork *work);
-static BOOL BChoiceMain_ReadInput(BChoiceWork *work);
-static void BChoiceMain_LoadGraphics(BChoiceWork *work, int layout);
-static void BChoiceMain_CreateWindows(BChoiceWork *work, int layout);
-static void BChoiceMain_FreeWindows(BChoiceWork *work);
-static void BChoiceMain_PrintText(BChoiceWork *work, u32 window, int x, int y, StrBuf *str, u32 align, u16 color);
-static u16 BChoiceMain_GetAlignOffset(StrBuf *str, Font *font, u32 align);
-static void BChoiceMain_UpdatePrint(BChoiceWork *work);
-static s32 BChoiceMain_GetTouched(BChoiceWork *work, int layout);
-static void BChoiceMain_PrintChoices(BChoiceWork *work);
-static void BChoiceMain_InitActors(BChoiceWork *work);
-static void BChoiceMain_FreeActors(BChoiceWork *work);
-static void BChoiceMain_LoadActorResources(BChoiceWork *work);
-static void BChoiceMain_CreateActors(BChoiceWork *work, u32 surface, const BChoiceActorSetup *setups,
-                                     const s16 *resources);
-static s16 BChoiceMain_GetPosition(BChoiceWork *work, u32 index);
-static void BChoiceMain_SetCursorVisible(BChoiceWork *work, u32 unused, int index, BOOL visible);
-static void BChoiceMain_UpdateCursor(BChoiceWork *work, BOOL show, int layout, int choice);
-static void BChoiceMain_SetChoicePalette(BChoiceWork *work, int layout, int choice, int palette);
-static void BChoiceMain_StartFlash(BChoiceWork *work);
-static void BChoiceMain_UpdateFlash(BChoiceWork *work);
-static BOOL BChoiceMain_IsFlashing(BChoiceWork *work);
+static void BattleChoiceMain_Task(TCB *tcb, void *data);
+static BOOL BattleChoiceMain_Finish(TCB *tcb, BattleChoiceWork *work);
+static void BattleChoiceMain_Step(BattleChoiceWork *work);
+static void BattleChoiceMain_Init(BattleChoiceWork *work);
+static void BattleChoiceMain_StartWipe(BattleChoiceWork *work);
+static BOOL BattleChoiceMain_IsWiping(void);
+static void BattleChoiceMain_StartFadeOut(BattleChoiceWork *work);
+static BOOL BattleChoiceMain_IsFading(BattleChoiceWork *work);
+static void BattleChoiceMain_InitBG(BattleChoiceWork *work);
+static void BattleChoiceMain_FreeBG(BattleChoiceWork *work);
+static void BattleChoiceMain_InitPalettes(BattleChoiceWork *work);
+static BOOL BattleChoiceMain_UpdateInput(BattleChoiceWork *work);
+static BOOL BattleChoiceMain_ReadInput(BattleChoiceWork *work);
+static void BattleChoiceMain_LoadGraphics(BattleChoiceWork *work, int layout);
+static void BattleChoiceMain_CreateWindows(BattleChoiceWork *work, int layout);
+static void BattleChoiceMain_FreeWindows(BattleChoiceWork *work);
+static void BattleChoiceMain_PrintText(BattleChoiceWork *work, u32 window, int x, int y, StrBuf *str, u32 align,
+                                       u16 color);
+static u16 BattleChoiceMain_GetAlignOffset(StrBuf *str, Font *font, u32 align);
+static void BattleChoiceMain_UpdatePrint(BattleChoiceWork *work);
+static s32 BattleChoiceMain_GetTouched(BattleChoiceWork *work, int layout);
+static void BattleChoiceMain_PrintChoices(BattleChoiceWork *work);
+static void BattleChoiceMain_InitActors(BattleChoiceWork *work);
+static void BattleChoiceMain_FreeActors(BattleChoiceWork *work);
+static void BattleChoiceMain_LoadActorResources(BattleChoiceWork *work);
+static void BattleChoiceMain_CreateActors(BattleChoiceWork *work, u32 surface, const BattleChoiceActorSetup *setups,
+                                          const s16 *resources);
+static s16 BattleChoiceMain_GetPosition(BattleChoiceWork *work, u32 index);
+static void BattleChoiceMain_SetCursorVisible(BattleChoiceWork *work, u32 unused, int index, BOOL visible);
+static void BattleChoiceMain_UpdateCursor(BattleChoiceWork *work, BOOL show, int layout, int choice);
+static void BattleChoiceMain_SetChoicePalette(BattleChoiceWork *work, int layout, int choice, int palette);
+static void BattleChoiceMain_StartFlash(BattleChoiceWork *work);
+static void BattleChoiceMain_UpdateFlash(BattleChoiceWork *work);
+static BOOL BattleChoiceMain_IsFlashing(BattleChoiceWork *work);
 
-static const BChoiceRect sBChoiceChoiceRects2[2] = {
+static const BattleChoiceRect sBattleChoiceChoiceRects2[2] = {
     { 0, 5, 32, 4 },
     { 0, 12, 32, 4 },
 };
 
-static const BChoiceRect sBChoiceChoiceRects3[3] = {
+static const BattleChoiceRect sBattleChoiceChoiceRects3[3] = {
     { 0, 2, 32, 4 },
     { 0, 8, 32, 4 },
     { 0, 14, 32, 4 },
 };
 
-static const BChoiceRect sBChoiceChoiceRects4[4] = {
+static const BattleChoiceRect sBattleChoiceChoiceRects4[4] = {
     { 0, 1, 32, 4 },
     { 0, 6, 32, 4 },
     { 0, 11, 32, 4 },
     { 0, 16, 32, 4 },
 };
 
-static const BChoiceRect *sBChoiceChoiceRectTables[3] = { sBChoiceChoiceRects2, sBChoiceChoiceRects3,
-                                                          sBChoiceChoiceRects4 };
+static const BattleChoiceRect *sBattleChoiceChoiceRectTables[3] = { sBattleChoiceChoiceRects2,
+                                                                    sBattleChoiceChoiceRects3,
+                                                                    sBattleChoiceChoiceRects4 };
 
-static const s16 sBChoiceChoicePalettes[4] = { 0, 2, 3, 4 };
+static const s16 sBattleChoiceChoicePalettes[4] = { 0, 2, 3, 4 };
 
 // The frames of the flash of the choice made, and its palette
-static const BChoiceFlashStep sBChoiceFlashSteps[4] = {
+static const BattleChoiceFlashStep sBattleChoiceFlashSteps[4] = {
     { 1, 5 },
     { 5, PALETTE_DEFAULT },
     { 20, PALETTE_KEEP },
     { -1, -1 },
 };
 
-static const TouchRect sBChoiceTouchRects2[3] = {
+static const TouchRect sBattleChoiceTouchRects2[3] = {
     { 40, 72, 8, 248 },
     { 96, 128, 8, 248 },
     { TOUCH_RECT_END, 0, 0, 0 },
 };
 
-static const TouchRect sBChoiceTouchRects3[4] = {
+static const TouchRect sBattleChoiceTouchRects3[4] = {
     { 16, 48, 8, 248 },
     { 64, 96, 8, 248 },
     { 112, 144, 8, 248 },
     { TOUCH_RECT_END, 0, 0, 0 },
 };
 
-static const TouchRect sBChoiceTouchRects4[5] = {
+static const TouchRect sBattleChoiceTouchRects4[5] = {
     { 8, 40, 8, 248 }, { 48, 80, 8, 248 }, { 88, 120, 8, 248 }, { 128, 160, 8, 248 }, { TOUCH_RECT_END, 0, 0, 0 },
 };
 
-static const TouchRect *sBChoiceTouchRectTables[3] = { sBChoiceTouchRects2, sBChoiceTouchRects3, sBChoiceTouchRects4 };
+static const TouchRect *sBattleChoiceTouchRectTables[3] = { sBattleChoiceTouchRects2, sBattleChoiceTouchRects3,
+                                                            sBattleChoiceTouchRects4 };
 
-static const BChoiceBGLoad sBChoiceScreenLoads2[3] = {
+static const BattleChoiceBGLoad sBattleChoiceScreenLoads2[3] = {
     { 7, 3, 0, 0 },
     { 6, 4, 0, 0 },
     { LIST_END, 0, 0, 0 },
 };
 
-static const BChoiceBGLoad sBChoiceScreenLoads4[3] = {
+static const BattleChoiceBGLoad sBattleChoiceScreenLoads4[3] = {
     { 7, 3, 0, 0 },
     { 6, 6, 0, 0 },
     { LIST_END, 0, 0, 0 },
 };
 
-static const BChoiceBGLoad sBChoiceCharLoads[3] = {
+static const BattleChoiceBGLoad sBattleChoiceCharLoads[3] = {
     { 7, 2, 0, 0 },
     { 6, 2, 0, 0 },
     { LIST_END, 0, 0, 0 },
 };
 
-static const BChoiceBGLoad sBChoiceScreenLoads3[3] = {
+static const BattleChoiceBGLoad sBattleChoiceScreenLoads3[3] = {
     { 7, 3, 0, 0 },
     { 6, 5, 0, 0 },
     { LIST_END, 0, 0, 0 },
 };
 
 // The palettes of the choices' buttons without the flash, by choice
-static const BChoicePaletteLoad sBChoicePaletteLoads[2] = {
+static const BattleChoicePaletteLoad sBattleChoicePaletteLoads[2] = {
     { 4, 0, 0, 7 },
     { LIST_END, 0, 0, 0 },
 };
 
-static const BChoiceBGLoad *sBChoiceScreenLoadTables[3] = { sBChoiceScreenLoads2, sBChoiceScreenLoads3,
-                                                            sBChoiceScreenLoads4 };
+static const BattleChoiceBGLoad *sBattleChoiceScreenLoadTables[3] = { sBattleChoiceScreenLoads2,
+                                                                      sBattleChoiceScreenLoads3,
+                                                                      sBattleChoiceScreenLoads4 };
 
-static const BChoiceWindowSetup sBChoiceWindowSetups3[4] = {
+static const BattleChoiceWindowSetup sBattleChoiceWindowSetups3[4] = {
     { 5, 2, 3, 28, 2, 8 },
     { 5, 2, 9, 28, 2, 8 },
     { 5, 2, 15, 28, 2, 8 },
     { LIST_END, 0, 0, 0, 0, 0 },
 };
 
-static const BChoiceWindowSetup sBChoiceWindowSetups2[3] = {
+static const BattleChoiceWindowSetup sBattleChoiceWindowSetups2[3] = {
     { 5, 2, 6, 28, 2, 8 },
     { 5, 2, 13, 28, 2, 8 },
     { LIST_END, 0, 0, 0, 0, 0 },
 };
 
-static const BChoiceWindowSetup sBChoiceWindowSetups4[5] = {
+static const BattleChoiceWindowSetup sBattleChoiceWindowSetups4[5] = {
     { 5, 2, 2, 28, 2, 8 },  { 5, 2, 7, 28, 2, 8 },       { 5, 2, 12, 28, 2, 8 },
     { 5, 2, 17, 28, 2, 8 }, { LIST_END, 0, 0, 0, 0, 0 },
 };
 
-static const BChoiceWindowSetup *sBChoiceWindowSetupTables[3] = { sBChoiceWindowSetups2, sBChoiceWindowSetups3,
-                                                                  sBChoiceWindowSetups4 };
+static const BattleChoiceWindowSetup *sBattleChoiceWindowSetupTables[3] = { sBattleChoiceWindowSetups2,
+                                                                            sBattleChoiceWindowSetups3,
+                                                                            sBattleChoiceWindowSetups4 };
 
-static const BChoiceActorSetup sBChoiceActorSetups[5] = {
+static const BattleChoiceActorSetup sBattleChoiceActorSetups[5] = {
     { 0, 48, 1, 0, 0, 1, 0, 0 }, { 1, 48, 1, 0, 0, 1, 0, 0 },       { 2, 48, 1, 0, 0, 1, 0, 0 },
     { 3, 48, 1, 0, 0, 1, 0, 0 }, { LIST_END, 0, 0, 0, 0, 0, 0, 0 },
 };
 
-// The cursor's palette, characters and cells in BChoiceWork's resources, and the number of its actors
-static const s16 sBChoiceActorResources[5] = { 0, 1, 2, 4, 0 };
+// The cursor's palette, characters and cells in BattleChoiceWork's resources, and the number of its actors
+static const s16 sBattleChoiceActorResources[5] = { 0, 1, 2, 4, 0 };
 
-static const s16 sBChoiceCursorPositions4[16] = { 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35 };
+static const s16 sBattleChoiceCursorPositions4[16] = { 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35 };
 
-static const s16 sBChoiceCursorPositions3[12] = { 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19 };
+static const s16 sBattleChoiceCursorPositions3[12] = { 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19 };
 
-static const s16 sBChoiceCursorPositions2[8] = { 0, 1, 2, 3, 4, 5, 6, 7 };
+static const s16 sBattleChoiceCursorPositions2[8] = { 0, 1, 2, 3, 4, 5, 6, 7 };
 
-static const s16 *sBChoiceCursorPositionTables[3] = { sBChoiceCursorPositions2, sBChoiceCursorPositions3,
-                                                      sBChoiceCursorPositions4 };
+static const s16 *sBattleChoiceCursorPositionTables[3] = { sBattleChoiceCursorPositions2, sBattleChoiceCursorPositions3,
+                                                           sBattleChoiceCursorPositions4 };
 
-void BChoiceMain_Start(BChoiceParam *param) {
-    BChoiceWork *work = GFL_HeapAllocate(param->heapId, sizeof(BChoiceWork), TRUE, "b_choice_main.c", 430);
+void BattleChoiceMain_Start(BattleChoiceParam *param) {
+    BattleChoiceWork *work = GFL_HeapAllocate(param->heapId, sizeof(BattleChoiceWork), TRUE, "b_choice_main.c", 430);
     int i;
 
-    GFL_TCBMgrAddTask(BtlvEffect_GetTCBManager(), BChoiceMain_Task, work, 100);
+    GFL_TCBMgrAddTask(BtlvEffect_GetTCBManager(), BattleChoiceMain_Task, work, 100);
     work->param = param;
     work->paletteFade = BtlvEffect_GetPaletteFade();
     work->unk80 = 0;
@@ -337,27 +342,27 @@ void BChoiceMain_Start(BChoiceParam *param) {
     for (i = 0; i < WINDOW_MAX; i++) {
         work->windows[i].window = NULL;
     }
-    BChoiceMain_Step(work);
+    BattleChoiceMain_Step(work);
 }
 
-static void BChoiceMain_Task(TCB *tcb, void *data) {
-    BChoiceWork *work = data;
+static void BattleChoiceMain_Task(TCB *tcb, void *data) {
+    BattleChoiceWork *work = data;
 
     if (work->param->skip == 1) {
         work->choice = 0;
         work->step = STEP_END;
     }
-    BChoiceMain_Step(work);
+    BattleChoiceMain_Step(work);
     if (work->step == STEP_END) {
-        if (BChoiceMain_Finish(tcb, work) == TRUE) {
+        if (BattleChoiceMain_Finish(tcb, work) == TRUE) {
             return;
         }
     }
     GFL_TCBExMgrUpdate(work->tcbManager);
-    BChoiceMain_UpdatePrint(work);
+    BattleChoiceMain_UpdatePrint(work);
 }
 
-static BOOL BChoiceMain_Finish(TCB *tcb, BChoiceWork *work) {
+static BOOL BattleChoiceMain_Finish(TCB *tcb, BattleChoiceWork *work) {
     if (!PrintQueue_IsEmpty(work->printQueue)) {
         if (work->param->skip == 1) {
             PrintQueue_Clear(work->printQueue);
@@ -372,11 +377,11 @@ static BOOL BChoiceMain_Finish(TCB *tcb, BChoiceWork *work) {
             return FALSE;
         }
     }
-    BChoiceMain_FreeActors(work);
-    BChoiceMain_FreeBG(work);
+    BattleChoiceMain_FreeActors(work);
+    BattleChoiceMain_FreeBG(work);
     GFL_TCBExMgrFree(work->tcbManager);
     GFL_HeapFree(work->positions);
-    BChoiceMain_FreeWindows(work);
+    BattleChoiceMain_FreeWindows(work);
     PrintQueue_Free(work->printQueue);
     work->param->done = TRUE;
     GCTX_HIDSetUsingTouch(!(work->flags & FLAG_KEY_CHOICE));
@@ -388,32 +393,32 @@ static BOOL BChoiceMain_Finish(TCB *tcb, BChoiceWork *work) {
     return TRUE;
 }
 
-static void BChoiceMain_Step(BChoiceWork *work) {
+static void BattleChoiceMain_Step(BattleChoiceWork *work) {
     switch (work->step) {
     case STEP_INIT:
-        BChoiceMain_Init(work);
+        BattleChoiceMain_Init(work);
         work->step = STEP_WAIT_WIPE;
         break;
     case STEP_WAIT_WIPE:
-        if (!BChoiceMain_IsWiping()) {
+        if (!BattleChoiceMain_IsWiping()) {
             work->step = STEP_CHOOSE;
         }
         break;
     case STEP_CHOOSE:
-        if (!BChoiceMain_UpdateInput(work)) {
-            BChoiceMain_StartFlash(work);
+        if (!BattleChoiceMain_UpdateInput(work)) {
+            BattleChoiceMain_StartFlash(work);
             work->step = STEP_FLASH;
         }
         break;
     case STEP_FLASH:
-        BChoiceMain_UpdateFlash(work);
-        if (!BChoiceMain_IsFlashing(work)) {
+        BattleChoiceMain_UpdateFlash(work);
+        if (!BattleChoiceMain_IsFlashing(work)) {
             work->step = STEP_FADE_OUT;
-            BChoiceMain_StartFadeOut(work);
+            BattleChoiceMain_StartFadeOut(work);
         }
         break;
     case STEP_FADE_OUT:
-        if (!BChoiceMain_IsFading(work)) {
+        if (!BattleChoiceMain_IsFading(work)) {
             work->step = STEP_END;
             G2S_BlendNone();
             GXS_SetVisibleWnd(GX_WNDMASK_NONE);
@@ -424,19 +429,19 @@ static void BChoiceMain_Step(BChoiceWork *work) {
     }
 }
 
-static void BChoiceMain_Init(BChoiceWork *work) {
+static void BattleChoiceMain_Init(BattleChoiceWork *work) {
     G2S_BlendNone();
     GXS_SetMasterBrightness(-16);
     work->tcbManager = GFL_TCBExMgrCreate(work->param->heapId, work->param->heapId, 1, 4);
     work->printQueue = PrintQueue_CreateDefault(work->param->heapId);
     work->positions = GFL_ArcSysReadHeapNew(ARCID_B_CHOICE, FILE_POSITIONS, work->param->heapId);
-    BChoiceMain_InitBG(work);
-    BChoiceMain_LoadGraphics(work, work->layout);
-    BChoiceMain_CreateWindows(work, work->layout);
-    BChoiceMain_PrintChoices(work);
-    BChoiceMain_InitActors(work);
-    BChoiceMain_StartWipe(work);
-    BChoiceMain_InitPalettes(work);
+    BattleChoiceMain_InitBG(work);
+    BattleChoiceMain_LoadGraphics(work, work->layout);
+    BattleChoiceMain_CreateWindows(work, work->layout);
+    BattleChoiceMain_PrintChoices(work);
+    BattleChoiceMain_InitActors(work);
+    BattleChoiceMain_StartWipe(work);
+    BattleChoiceMain_InitPalettes(work);
     work->unk80 = 1;
     if (!GCTX_HIDIsUsingTouch()) {
         work->flags |= FLAG_KEYS;
@@ -444,11 +449,11 @@ static void BChoiceMain_Init(BChoiceWork *work) {
     }
 }
 
-static void BChoiceMain_StartWipe(BChoiceWork *work) {
+static void BattleChoiceMain_StartWipe(BattleChoiceWork *work) {
     GFL_WipeSet(WIPE_MODE_SUB, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, 0, 6, 1, work->param->heapId);
 }
 
-static BOOL BChoiceMain_IsWiping(void) {
+static BOOL BattleChoiceMain_IsWiping(void) {
     BOOL wiping = TRUE;
 
     if (GFL_WipeIsFinished() == TRUE) {
@@ -457,11 +462,11 @@ static BOOL BChoiceMain_IsWiping(void) {
     return wiping;
 }
 
-static void BChoiceMain_StartFadeOut(BChoiceWork *work) {
+static void BattleChoiceMain_StartFadeOut(BattleChoiceWork *work) {
     PaletteFade_StartFade(work->paletteFade, 10, 0xffff, 0, 0, 16, 0, BtlvEffect_GetTCBManager());
 }
 
-static BOOL BChoiceMain_IsFading(BChoiceWork *work) {
+static BOOL BattleChoiceMain_IsFading(BattleChoiceWork *work) {
     BOOL fading = TRUE;
 
     if (PaletteFade_GetActiveMask(work->paletteFade) == 0) {
@@ -470,7 +475,7 @@ static BOOL BChoiceMain_IsFading(BChoiceWork *work) {
     return fading;
 }
 
-static void BChoiceMain_InitBG(BChoiceWork *work) {
+static void BattleChoiceMain_InitBG(BattleChoiceWork *work) {
     BGSysLCDConfig lcdConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
 
     GFL_BGSysSetLCDConfigForEngine(&lcdConfig, BGSYS_ENGINE_SUB);
@@ -539,7 +544,7 @@ static void BChoiceMain_InitBG(BChoiceWork *work) {
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_ALL, TRUE);
 }
 
-static void BChoiceMain_FreeBG(BChoiceWork *work) {
+static void BattleChoiceMain_FreeBG(BattleChoiceWork *work) {
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_ALL, FALSE);
     GFL_BGSysReleaseBG(BG_FRAME);
     GFL_BGSysReleaseBG(BG_BUTTONS);
@@ -547,7 +552,7 @@ static void BChoiceMain_FreeBG(BChoiceWork *work) {
     GFL_BGSysReleaseBG(BG_TEXT);
 }
 
-static void BChoiceMain_InitPalettes(BChoiceWork *work) {
+static void BattleChoiceMain_InitPalettes(BattleChoiceWork *work) {
     PaletteFade_LoadFromVRAM(work->paletteFade, 1, 0, 0xe0);
     PaletteFade_LoadNCLR(work->paletteFade, ARCID_FONT, 6, work->param->heapId, 1, 0x20, 0x80);
     GFL_NetSetIconScreen(FALSE, work->param->heapId);
@@ -556,12 +561,12 @@ static void BChoiceMain_InitPalettes(BChoiceWork *work) {
     PaletteFade_StartFade(work->paletteFade, 10, 0xffff, 0, 16, 0, 0, BtlvEffect_GetTCBManager());
 }
 
-static BOOL BChoiceMain_UpdateInput(BChoiceWork *work) {
-    return BChoiceMain_ReadInput(work);
+static BOOL BattleChoiceMain_UpdateInput(BattleChoiceWork *work) {
+    return BattleChoiceMain_ReadInput(work);
 }
 
 // Returns whether the player is still choosing
-static BOOL BChoiceMain_ReadInput(BChoiceWork *work) {
+static BOOL BattleChoiceMain_ReadInput(BattleChoiceWork *work) {
     s32 touchIndex = 0;
     BOOL touched = FALSE;
     BOOL choosing = TRUE;
@@ -573,7 +578,7 @@ static BOOL BChoiceMain_ReadInput(BChoiceWork *work) {
         work->flags &= ~FLAG_REFRESH;
     }
     if (!refresh) {
-        touchIndex = BChoiceMain_GetTouched(work, work->layout);
+        touchIndex = BattleChoiceMain_GetTouched(work, work->layout);
         if (touchIndex >= 0 && touchIndex < work->layout + 2) {
             input = INPUT_TOUCH;
             touched = TRUE;
@@ -628,16 +633,16 @@ static BOOL BChoiceMain_ReadInput(BChoiceWork *work) {
         }
     }
     if (refresh == TRUE) {
-        BChoiceMain_UpdateCursor(work, choosing, work->layout, work->cursor);
+        BattleChoiceMain_UpdateCursor(work, choosing, work->layout, work->cursor);
     }
     return choosing;
 }
 
-static void BChoiceMain_LoadGraphics(BChoiceWork *work, int layout) {
+static void BattleChoiceMain_LoadGraphics(BattleChoiceWork *work, int layout) {
     int i;
-    const BChoicePaletteLoad *paletteLoad = sBChoicePaletteLoads;
-    const BChoiceBGLoad *charLoad = sBChoiceCharLoads;
-    const BChoiceBGLoad *screenLoad = sBChoiceScreenLoadTables[layout];
+    const BattleChoicePaletteLoad *paletteLoad = sBattleChoicePaletteLoads;
+    const BattleChoiceBGLoad *charLoad = sBattleChoiceCharLoads;
+    const BattleChoiceBGLoad *screenLoad = sBattleChoiceScreenLoadTables[layout];
     u32 heapId = work->param->heapId;
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_B_CHOICE, HEAPID_TAIL(heapId));
 
@@ -667,9 +672,9 @@ static void BChoiceMain_LoadGraphics(BChoiceWork *work, int layout) {
     GFL_ArcToolFree(arc);
 }
 
-static void BChoiceMain_CreateWindows(BChoiceWork *work, int layout) {
+static void BattleChoiceMain_CreateWindows(BattleChoiceWork *work, int layout) {
     int i;
-    const BChoiceWindowSetup *setup = sBChoiceWindowSetupTables[layout];
+    const BattleChoiceWindowSetup *setup = sBattleChoiceWindowSetupTables[layout];
 
     for (i = 0; i < WINDOW_MAX; i++) {
         if (setup->bg == LIST_END) {
@@ -683,7 +688,7 @@ static void BChoiceMain_CreateWindows(BChoiceWork *work, int layout) {
     }
 }
 
-static void BChoiceMain_FreeWindows(BChoiceWork *work) {
+static void BattleChoiceMain_FreeWindows(BattleChoiceWork *work) {
     int i;
 
     for (i = 0; i < WINDOW_MAX; i++) {
@@ -694,8 +699,9 @@ static void BChoiceMain_FreeWindows(BChoiceWork *work) {
     }
 }
 
-static void BChoiceMain_PrintText(BChoiceWork *work, u32 window, int x, int y, StrBuf *str, u32 align, u16 color) {
-    u16 offset = BChoiceMain_GetAlignOffset(str, work->param->font, align);
+static void BattleChoiceMain_PrintText(BattleChoiceWork *work, u32 window, int x, int y, StrBuf *str, u32 align,
+                                       u16 color) {
+    u16 offset = BattleChoiceMain_GetAlignOffset(str, work->param->font, align);
     PrintQueue *printQueue = work->printQueue;
 
     PrintQueue_PrintColor(printQueue, BmpWin_GetBitmap(work->windows[window].window), x - offset, y, str,
@@ -703,7 +709,7 @@ static void BChoiceMain_PrintText(BChoiceWork *work, u32 window, int x, int y, S
     work->windows[window].dirty = TRUE;
 }
 
-static u16 BChoiceMain_GetAlignOffset(StrBuf *str, Font *font, u32 align) {
+static u16 BattleChoiceMain_GetAlignOffset(StrBuf *str, Font *font, u32 align) {
     if (align == PRINT_ALIGN_RIGHT) {
         return GFL_FontGetBlockWidth(str, font, 0);
     }
@@ -713,7 +719,7 @@ static u16 BChoiceMain_GetAlignOffset(StrBuf *str, Font *font, u32 align) {
     return 0;
 }
 
-static void BChoiceMain_UpdatePrint(BChoiceWork *work) {
+static void BattleChoiceMain_UpdatePrint(BattleChoiceWork *work) {
     int i;
 
     PrintQueue_Main(work->printQueue);
@@ -729,32 +735,32 @@ static void BChoiceMain_UpdatePrint(BChoiceWork *work) {
     }
 }
 
-static s32 BChoiceMain_GetTouched(BChoiceWork *work, int layout) {
-    return GFL_HIDGetTouchPressedRect(sBChoiceTouchRectTables[layout]);
+static s32 BattleChoiceMain_GetTouched(BattleChoiceWork *work, int layout) {
+    return GFL_HIDGetTouchPressedRect(sBattleChoiceTouchRectTables[layout]);
 }
 
-static void BChoiceMain_PrintChoices(BChoiceWork *work) {
+static void BattleChoiceMain_PrintChoices(BattleChoiceWork *work) {
     int i;
 
     for (i = 0; i < work->param->count; i++) {
         if (work->param->strs[i] != NULL) {
-            BChoiceMain_PrintText(work, i, TEXT_X, 0, work->param->strs[i], PRINT_ALIGN_CENTER, TEXT_COLOR);
+            BattleChoiceMain_PrintText(work, i, TEXT_X, 0, work->param->strs[i], PRINT_ALIGN_CENTER, TEXT_COLOR);
         }
     }
 }
 
-static void BChoiceMain_InitActors(BChoiceWork *work) {
+static void BattleChoiceMain_InitActors(BattleChoiceWork *work) {
     int i;
 
     work->unit = ClActUnit_Create(ACTOR_COUNT, 0, HEAPID_TAIL(work->param->heapId));
-    BChoiceMain_LoadActorResources(work);
-    BChoiceMain_CreateActors(work, CLACT_SURFACE_SUB, sBChoiceActorSetups, sBChoiceActorResources);
+    BattleChoiceMain_LoadActorResources(work);
+    BattleChoiceMain_CreateActors(work, CLACT_SURFACE_SUB, sBattleChoiceActorSetups, sBattleChoiceActorResources);
     for (i = 0; i < ACTOR_COUNT; i++) {
         ClActor_SetPalette(work->actors[i], 0, TRUE);
     }
 }
 
-static void BChoiceMain_FreeActors(BChoiceWork *work) {
+static void BattleChoiceMain_FreeActors(BattleChoiceWork *work) {
     int i;
 
     for (i = 0; i < ACTOR_COUNT; i++) {
@@ -766,7 +772,7 @@ static void BChoiceMain_FreeActors(BChoiceWork *work) {
     ClActUnit_Delete(work->unit);
 }
 
-static void BChoiceMain_LoadActorResources(BChoiceWork *work) {
+static void BattleChoiceMain_LoadActorResources(BattleChoiceWork *work) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_BTLV, HEAPID_TAIL(work->param->heapId));
 
     work->resources[0] = ClActSys_LoadPlttRange(arc, FILE_CURSOR_PALETTE, 1, 0, 4, 1, work->param->heapId);
@@ -775,8 +781,8 @@ static void BChoiceMain_LoadActorResources(BChoiceWork *work) {
     GFL_ArcToolFree(arc);
 }
 
-static void BChoiceMain_CreateActors(BChoiceWork *work, u32 surface, const BChoiceActorSetup *setups,
-                                     const s16 *resources) {
+static void BattleChoiceMain_CreateActors(BattleChoiceWork *work, u32 surface, const BattleChoiceActorSetup *setups,
+                                          const s16 *resources) {
     int i;
     CellActorUnit *unit = work->unit;
     ClActorSetup setup;
@@ -792,8 +798,8 @@ static void BChoiceMain_CreateActors(BChoiceWork *work, u32 surface, const BChoi
             break;
         }
         u32 position = setups->position * 2;
-        s16 x = BChoiceMain_GetPosition(work, position);
-        s16 y = BChoiceMain_GetPosition(work, position + 1);
+        s16 x = BattleChoiceMain_GetPosition(work, position);
+        s16 y = BattleChoiceMain_GetPosition(work, position + 1);
         BOOL visible;
         BOOL animated;
 
@@ -824,26 +830,26 @@ static void BChoiceMain_CreateActors(BChoiceWork *work, u32 surface, const BChoi
     }
 }
 
-static s16 BChoiceMain_GetPosition(BChoiceWork *work, u32 index) {
+static s16 BattleChoiceMain_GetPosition(BattleChoiceWork *work, u32 index) {
     if (index >= POSITION_COUNT) {
         return 0;
     }
     return work->positions[index];
 }
 
-static void BChoiceMain_SetCursorVisible(BChoiceWork *work, u32 unused, int index, BOOL visible) {
+static void BattleChoiceMain_SetCursorVisible(BattleChoiceWork *work, u32 unused, int index, BOOL visible) {
     if (index < ACTOR_COUNT) {
         ClActor_SetVisible(work->actors[index], visible);
     }
 }
 
-static void BChoiceMain_UpdateCursor(BChoiceWork *work, BOOL show, int layout, int choice) {
-    const s16 *positions = sBChoiceCursorPositionTables[layout];
+static void BattleChoiceMain_UpdateCursor(BattleChoiceWork *work, BOOL show, int layout, int choice) {
+    const s16 *positions = sBattleChoiceCursorPositionTables[layout];
     ClActorPos pos;
     int i;
 
     for (i = 0; i < ACTOR_COUNT; i++) {
-        BChoiceMain_SetCursorVisible(work, 0, i, show);
+        BattleChoiceMain_SetCursorVisible(work, 0, i, show);
     }
     if (show == TRUE) {
         const s16 *indices = positions + choice * 4;
@@ -851,16 +857,16 @@ static void BChoiceMain_UpdateCursor(BChoiceWork *work, BOOL show, int layout, i
         for (i = 0; i < ACTOR_COUNT; i++) {
             s16 index = indices[i];
 
-            pos.x = BChoiceMain_GetPosition(work, (u32)index * 2);
-            pos.y = BChoiceMain_GetPosition(work, index * 2 + 1);
+            pos.x = BattleChoiceMain_GetPosition(work, (u32)index * 2);
+            pos.y = BattleChoiceMain_GetPosition(work, index * 2 + 1);
             ClActor_SetSurfacePos(work->actors[i], &pos, CLACT_SURFACE_SUB);
         }
     }
 }
 
-static void BChoiceMain_SetChoicePalette(BChoiceWork *work, int layout, int choice, int palette) {
+static void BattleChoiceMain_SetChoicePalette(BattleChoiceWork *work, int layout, int choice, int palette) {
     s16 pal;
-    const BChoiceRect *rects = sBChoiceChoiceRectTables[layout];
+    const BattleChoiceRect *rects = sBattleChoiceChoiceRectTables[layout];
     s16 x = rects[choice].x;
     s16 y = rects[choice].y;
     s16 width = rects[choice].width;
@@ -868,13 +874,13 @@ static void BChoiceMain_SetChoicePalette(BChoiceWork *work, int layout, int choi
 
     pal = palette;
     if (pal == PALETTE_DEFAULT) {
-        pal = sBChoiceChoicePalettes[choice];
+        pal = sBattleChoiceChoicePalettes[choice];
     }
     GFL_BGSysSetScrPaletteNo(BG_FLASH, x, y, width, height, pal);
     GFL_BGSysLoadScr(BG_FLASH);
 }
 
-static void BChoiceMain_StartFlash(BChoiceWork *work) {
+static void BattleChoiceMain_StartFlash(BattleChoiceWork *work) {
     int i = 0;
 
     work->flags |= FLAG_FLASHING;
@@ -883,15 +889,15 @@ static void BChoiceMain_StartFlash(BChoiceWork *work) {
     if (work->layout + 2 > 0) {
         do {
             if (i != work->choice) {
-                BChoiceMain_SetChoicePalette(work, work->layout, i, PALETTE_FLASH);
+                BattleChoiceMain_SetChoicePalette(work, work->layout, i, PALETTE_FLASH);
             }
             i++;
         } while (i < work->layout + 2);
     }
-    BChoiceMain_UpdateFlash(work);
+    BattleChoiceMain_UpdateFlash(work);
 }
 
-static void BChoiceMain_UpdateFlash(BChoiceWork *work) {
+static void BattleChoiceMain_UpdateFlash(BattleChoiceWork *work) {
     const TouchRect *rects;
     u16 blend;
 
@@ -899,17 +905,18 @@ static void BChoiceMain_UpdateFlash(BChoiceWork *work) {
         return;
     }
     work->flashFrame[0]++;
-    if (work->flashFrame[0] == sBChoiceFlashSteps[work->flashStep].frame) {
-        if (sBChoiceFlashSteps[work->flashStep].palette != PALETTE_KEEP) {
-            BChoiceMain_SetChoicePalette(work, work->layout, work->choice, sBChoiceFlashSteps[work->flashStep].palette);
+    if (work->flashFrame[0] == sBattleChoiceFlashSteps[work->flashStep].frame) {
+        if (sBattleChoiceFlashSteps[work->flashStep].palette != PALETTE_KEEP) {
+            BattleChoiceMain_SetChoicePalette(work, work->layout, work->choice,
+                                              sBattleChoiceFlashSteps[work->flashStep].palette);
         }
         work->flashStep++;
-        if (sBChoiceFlashSteps[work->flashStep].frame == -1) {
+        if (sBattleChoiceFlashSteps[work->flashStep].frame == -1) {
             work->flags &= ~FLAG_FLASHING;
             work->flashFrame[0] = 0;
         }
     }
-    rects = sBChoiceTouchRectTables[work->layout];
+    rects = sBattleChoiceTouchRectTables[work->layout];
     if (work->blend < 16) {
         work->blend++;
     }
@@ -925,7 +932,7 @@ static void BChoiceMain_UpdateFlash(BChoiceWork *work) {
     G2S_SetWnd0Position(0, rects[work->choice].top, 255, rects[work->choice].bottom);
 }
 
-static BOOL BChoiceMain_IsFlashing(BChoiceWork *work) {
+static BOOL BattleChoiceMain_IsFlashing(BattleChoiceWork *work) {
     BOOL flashing = FALSE;
 
     if (work->flags & FLAG_FLASHING) {

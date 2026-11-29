@@ -3,177 +3,186 @@
 #include "battle/battle_main.h"
 #include "battle/battle_pokemon_param.h"
 
-static void BtlPosPoke_SetupPos(BtlPosPoke *posPoke, BtlMainModule *mainModule, BtlPokeCon *pokeCon, u8 pos);
-static void BtlPosPoke_RecordOpponents(BtlPosPoke *posPoke, u8 pos, BtlPokeCon *pokeCon);
-static void BtlPosPoke_UpdatePosOfMon(BtlPosPoke *posPoke, u8 pos);
+static void BattlePositionPokemon_SetupPosition(BattlePositionPokemon *positionPokemon, BtlMainModule *mainModule,
+                                                BtlPokeCon *pokemonCon, u8 pos);
+static void BattlePositionPokemon_RecordOpponents(BattlePositionPokemon *positionPokemon, u8 pos,
+                                                  BtlPokeCon *pokemonCon);
+static void BattlePositionPokemon_UpdatePositionOfMon(BattlePositionPokemon *positionPokemon, u8 pos);
 
-void BtlPosPoke_Init(BtlPosPoke *posPoke, BtlMainModule *mainModule, BtlPokeCon *pokeCon, u32 battleStyle) {
+void BattlePositionPokemon_Init(BattlePositionPokemon *positionPokemon, BtlMainModule *mainModule,
+                                BtlPokeCon *pokemonCon, u32 battleStyle) {
     u32 i;
-    u32 numPos;
+    u32 numberPosition;
     u32 pos;
 
-    for (i = 0; i < BTL_POSPOKE_NUM_POS; i++) {
-        posPoke->entries[i].exists = FALSE;
-        posPoke->entries[i].monId = BTL_POSPOKE_NO_MON;
+    for (i = 0; i < BATTLE_POSITION_POKEMON_NUMBER_POSITION; i++) {
+        positionPokemon->entries[i].exists = FALSE;
+        positionPokemon->entries[i].monId = BATTLE_POSITION_POKEMON_NO_MON;
     }
-    for (i = 0; i < BTL_POSPOKE_NUM_POS; i++) {
-        posPoke->posOfMon[i] = BTL_POS_NONE;
+    for (i = 0; i < BATTLE_POSITION_POKEMON_NUMBER_POSITION; i++) {
+        positionPokemon->positionOfMon[i] = BATTLE_POSITION_NONE;
     }
-    numPos = GetValidPosMax(mainModule);
-    for (pos = 0; pos <= numPos; pos++) {
-        BtlPosPoke_SetupPos(posPoke, mainModule, pokeCon, pos);
+    numberPosition = GetValidPositionMax(mainModule);
+    for (pos = 0; pos <= numberPosition; pos++) {
+        BattlePositionPokemon_SetupPosition(positionPokemon, mainModule, pokemonCon, pos);
     }
 }
 
-static void BtlPosPoke_SetupPos(BtlPosPoke *posPoke, BtlMainModule *mainModule, BtlPokeCon *pokeCon, u8 pos) {
+static void BattlePositionPokemon_SetupPosition(BattlePositionPokemon *positionPokemon, BtlMainModule *mainModule,
+                                                BtlPokeCon *pokemonCon, u8 pos) {
     u8 clientId;
     u8 index;
     BattleMon *mon;
 
-    GetPosClientAndIndex(mainModule, pos, &clientId, &index);
-    mon = GetClientMonData(pokeCon, clientId, index);
+    GetPositionClientAndIndex(mainModule, pos, &clientId, &index);
+    mon = GetClientMonData(pokemonCon, clientId, index);
     if (mon != NULL && !IsFainted(mon)) {
         u8 monId = GetMonID(mon);
 
-        posPoke->entries[pos].monId = monId;
-        posPoke->posOfMon[monId] = pos;
+        positionPokemon->entries[pos].monId = monId;
+        positionPokemon->positionOfMon[monId] = pos;
     } else {
-        posPoke->entries[pos].monId = BTL_POSPOKE_NO_MON;
+        positionPokemon->entries[pos].monId = BATTLE_POSITION_POKEMON_NO_MON;
     }
-    posPoke->entries[pos].clientId = clientId;
-    posPoke->entries[pos].exists = TRUE;
+    positionPokemon->entries[pos].clientId = clientId;
+    positionPokemon->entries[pos].exists = TRUE;
 }
 
-void BtlPosPoke_RemoveMon(BtlPosPoke *posPoke, u8 monId) {
+void BattlePositionPokemon_RemoveMon(BattlePositionPokemon *positionPokemon, u8 monId) {
     u32 i;
 
-    for (i = 0; i < BTL_POSPOKE_NUM_POS; i++) {
-        if (posPoke->entries[i].exists && posPoke->entries[i].monId == monId) {
-            posPoke->entries[i].monId = BTL_POSPOKE_NO_MON;
+    for (i = 0; i < BATTLE_POSITION_POKEMON_NUMBER_POSITION; i++) {
+        if (positionPokemon->entries[i].exists && positionPokemon->entries[i].monId == monId) {
+            positionPokemon->entries[i].monId = BATTLE_POSITION_POKEMON_NO_MON;
             return;
         }
     }
 }
 
-void BtlPosPoke_SetMon(BtlPosPoke *posPoke, u8 pos, u8 monId, BtlPokeCon *pokeCon) {
-    posPoke->entries[pos].monId = monId;
-    posPoke->posOfMon[monId] = pos;
-    BtlPosPoke_RecordOpponents(posPoke, pos, pokeCon);
+void BattlePositionPokemon_SetMon(BattlePositionPokemon *positionPokemon, u8 pos, u8 monId, BtlPokeCon *pokemonCon) {
+    positionPokemon->entries[pos].monId = monId;
+    positionPokemon->positionOfMon[monId] = pos;
+    BattlePositionPokemon_RecordOpponents(positionPokemon, pos, pokemonCon);
 }
 
-void BtlPosPoke_Rotate(BtlPosPoke *posPoke, u8 slot, u8 clientId, BattleMon *mon, BtlPokeCon *pokeCon) {
+void BattlePositionPokemon_Rotate(BattlePositionPokemon *positionPokemon, u8 slot, u8 clientId, BattleMon *mon,
+                                  BtlPokeCon *pokemonCon) {
     u8 positions[5];
     u32 i;
     u32 count;
     u32 from;
     u32 to;
-    BtlPosPokeEntry first;
+    BattlePositionPokemonEntry first;
 
     if (slot > 1) {
         count = 0;
-        for (i = 0; i < BTL_POSPOKE_NUM_POS; i++) {
-            if (posPoke->entries[i].clientId == clientId) {
+        for (i = 0; i < BATTLE_POSITION_POKEMON_NUMBER_POSITION; i++) {
+            if (positionPokemon->entries[i].clientId == clientId) {
                 positions[count++] = i;
             }
         }
         from = GetRotationInSlot(slot);
         to = GetRotationOutSlot(slot);
-        first = posPoke->entries[positions[0]];
-        posPoke->entries[positions[from]] = posPoke->entries[positions[to]];
-        posPoke->entries[positions[to]] = first;
+        first = positionPokemon->entries[positions[0]];
+        positionPokemon->entries[positions[from]] = positionPokemon->entries[positions[to]];
+        positionPokemon->entries[positions[to]] = first;
         if (!IsFainted(mon)) {
-            BtlPosPoke_SetMon(posPoke, positions[0], GetMonID(mon), pokeCon);
+            BattlePositionPokemon_SetMon(positionPokemon, positions[0], GetMonID(mon), pokemonCon);
         } else {
-            // BUG: i is BTL_POSPOKE_NUM_POS here, so this writes past the entries, over posOfMon
+            // BUG: i is BATTLE_POSITION_POKEMON_NUMBER_POSITION here, so this writes past the entries, over
+            // positionOfMon
 #ifdef BUGFIX
-            posPoke->entries[positions[0]].monId = BTL_POSPOKE_NO_MON;
+            positionPokemon->entries[positions[0]].monId = BATTLE_POSITION_POKEMON_NO_MON;
 #else
-            posPoke->entries[i].monId = BTL_POSPOKE_NO_MON;
+            positionPokemon->entries[i].monId = BATTLE_POSITION_POKEMON_NO_MON;
 #endif
         }
         for (i = 0; i < count; i++) {
-            BtlPosPoke_UpdatePosOfMon(posPoke, positions[i]);
+            BattlePositionPokemon_UpdatePositionOfMon(positionPokemon, positions[i]);
         }
     }
 }
 
-static void BtlPosPoke_RecordOpponents(BtlPosPoke *posPoke, u8 pos, BtlPokeCon *pokeCon) {
+static void BattlePositionPokemon_RecordOpponents(BattlePositionPokemon *positionPokemon, u8 pos,
+                                                  BtlPokeCon *pokemonCon) {
     u32 i;
-    u8 monId = posPoke->entries[pos].monId;
+    u8 monId = positionPokemon->entries[pos].monId;
 
-    if (monId != BTL_POSPOKE_NO_MON) {
-        for (i = 0; i < BTL_POSPOKE_NUM_POS; i++) {
-            BtlPosPokeEntry *other = &posPoke->entries[i];
+    if (monId != BATTLE_POSITION_POKEMON_NO_MON) {
+        for (i = 0; i < BATTLE_POSITION_POKEMON_NUMBER_POSITION; i++) {
+            BattlePositionPokemonEntry *other = &positionPokemon->entries[i];
 
-            if (other->monId != BTL_POSPOKE_NO_MON && monId != other->monId && !IsAllyMonID(other->monId, monId)) {
-                BattleMon_AddConfrontedMon(GetPokeParam(pokeCon, other->monId), monId);
-                BattleMon_AddConfrontedMon(GetPokeParam(pokeCon, monId), other->monId);
+            if (other->monId != BATTLE_POSITION_POKEMON_NO_MON && monId != other->monId &&
+                !IsAllyMonID(other->monId, monId)) {
+                BattleMon_AddConfrontedMon(GetPokemonParam(pokemonCon, other->monId), monId);
+                BattleMon_AddConfrontedMon(GetPokemonParam(pokemonCon, monId), other->monId);
             }
         }
     }
 }
 
-void BtlPosPoke_Swap(BtlPosPoke *posPoke, u8 firstPos, u8 secondPos) {
-    BtlPosPokeEntry tmp = posPoke->entries[firstPos];
+void BattlePositionPokemon_Swap(BattlePositionPokemon *positionPokemon, u8 firstPosition, u8 secondPosition) {
+    BattlePositionPokemonEntry tmp = positionPokemon->entries[firstPosition];
 
-    posPoke->entries[firstPos] = posPoke->entries[secondPos];
-    posPoke->entries[secondPos] = tmp;
-    BtlPosPoke_UpdatePosOfMon(posPoke, firstPos);
-    BtlPosPoke_UpdatePosOfMon(posPoke, secondPos);
+    positionPokemon->entries[firstPosition] = positionPokemon->entries[secondPosition];
+    positionPokemon->entries[secondPosition] = tmp;
+    BattlePositionPokemon_UpdatePositionOfMon(positionPokemon, firstPosition);
+    BattlePositionPokemon_UpdatePositionOfMon(positionPokemon, secondPosition);
 }
 
-static void BtlPosPoke_UpdatePosOfMon(BtlPosPoke *posPoke, u8 pos) {
-    u8 monId = posPoke->entries[pos].monId;
+static void BattlePositionPokemon_UpdatePositionOfMon(BattlePositionPokemon *positionPokemon, u8 pos) {
+    u8 monId = positionPokemon->entries[pos].monId;
 
-    if (monId != BTL_POSPOKE_NO_MON) {
-        posPoke->posOfMon[monId] = pos;
+    if (monId != BATTLE_POSITION_POKEMON_NO_MON) {
+        positionPokemon->positionOfMon[monId] = pos;
     }
 }
 
-u8 BtlPosPoke_GetEmptyPositions(BtlPosPoke *posPoke, u8 clientId, u8 *positions) {
+u8 BattlePositionPokemon_GetEmptyPositions(BattlePositionPokemon *positionPokemon, u8 clientId, u8 *positions) {
     u32 count = 0;
     u32 i;
 
-    for (i = 0; i < BTL_POSPOKE_NUM_POS; i++) {
-        if (posPoke->entries[i].exists && posPoke->entries[i].clientId == clientId &&
-            posPoke->entries[i].monId == BTL_POSPOKE_NO_MON) {
+    for (i = 0; i < BATTLE_POSITION_POKEMON_NUMBER_POSITION; i++) {
+        if (positionPokemon->entries[i].exists && positionPokemon->entries[i].clientId == clientId &&
+            positionPokemon->entries[i].monId == BATTLE_POSITION_POKEMON_NO_MON) {
             positions[count++] = i;
         }
     }
     return count;
 }
 
-BOOL DoesBattleMonExist(BtlPosPoke *posPoke, u8 monId) {
-    if (GetBattlePos(posPoke, monId) != BTL_POS_NONE) {
+BOOL DoesBattleMonExist(BattlePositionPokemon *positionPokemon, u8 monId) {
+    if (GetBattlePosition(positionPokemon, monId) != BATTLE_POSITION_NONE) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL BtlPosPoke_IsMonAtActivePos(BtlPosPoke *posPoke, BtlMainModule *mainModule, u8 monId) {
-    u8 pos = GetBattlePos(posPoke, monId);
+BOOL BattlePositionPokemon_IsMonAtActivePosition(BattlePositionPokemon *positionPokemon, BtlMainModule *mainModule,
+                                                 u8 monId) {
+    u8 pos = GetBattlePosition(positionPokemon, monId);
 
-    if (pos != BTL_POS_NONE) {
-        return IsActivePos(mainModule, pos);
+    if (pos != BATTLE_POSITION_NONE) {
+        return IsActivePosition(mainModule, pos);
     }
     return FALSE;
 }
 
-u8 GetBattlePos(BtlPosPoke *posPoke, u8 monId) {
+u8 GetBattlePosition(BattlePositionPokemon *positionPokemon, u8 monId) {
     u32 i;
 
-    for (i = 0; i < BTL_POSPOKE_NUM_POS; i++) {
-        if (posPoke->entries[i].exists && posPoke->entries[i].monId == monId) {
+    for (i = 0; i < BATTLE_POSITION_POKEMON_NUMBER_POSITION; i++) {
+        if (positionPokemon->entries[i].exists && positionPokemon->entries[i].monId == monId) {
             return i;
         }
     }
-    return BTL_POS_NONE;
+    return BATTLE_POSITION_NONE;
 }
 
-u8 BtlPosPoke_GetPosOfMon(BtlPosPoke *posPoke, u8 monId) {
-    return posPoke->posOfMon[monId];
+u8 BattlePositionPokemon_GetPositionOfMon(BattlePositionPokemon *positionPokemon, u8 monId) {
+    return positionPokemon->positionOfMon[monId];
 }
 
-u8 GetExistPokeID(BtlPosPoke *posPoke, u8 pos) {
-    return posPoke->entries[pos].monId;
+u8 GetExistPokemonID(BattlePositionPokemon *positionPokemon, u8 pos) {
+    return positionPokemon->entries[pos].monId;
 }

@@ -19,9 +19,9 @@ typedef struct {
     StrBuf *strs[4]; // 0x0c  the text of each choice, or NULL
     u32 *result;     // 0x1c  out, the choice made, or NULL
     BOOL skip;       // 0x20  1 chooses the first at once
-} BChoiceParam;
+} BattleChoiceParam;
 
 // Starts the choice screen, which runs as a task
-void BChoiceMain_Start(BChoiceParam *param);
+void BattleChoiceMain_Start(BattleChoiceParam *param);
 
 #endif // POKEBW2_BATTLE_SELECT_SELECT_CHOICE_MAIN_H

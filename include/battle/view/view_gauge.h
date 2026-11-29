@@ -14,17 +14,17 @@
 // in triple and rotation battles, the player's even. An enum, which MWCC doesn't propagate constants into, so some
 // loops over the gauges test their bound before the first pass
 typedef enum {
-    BTLV_GAUGE_POS_MAX = 8,
-} BtlvGaugePos;
+    BATTLE_VIEW_GAUGE_POSITION_MAX = 8,
+} BattleViewGaugePosition;
 
 // The status icon's sequences, which BtlvGauge_SetStatus picks by condition (CONDITION_*) and BtlvGauge_GetStatus
 // returns; sequence 7 is condition 6's
-#define BTLV_GAUGE_STATUS_PARALYSIS 1
-#define BTLV_GAUGE_STATUS_FREEZE 2
-#define BTLV_GAUGE_STATUS_SLEEP 3
-#define BTLV_GAUGE_STATUS_POISON 4
-#define BTLV_GAUGE_STATUS_BURN 5
-#define BTLV_GAUGE_STATUS_NONE 8
+#define BATTLE_VIEW_GAUGE_STATUS_PARALYSIS 1
+#define BATTLE_VIEW_GAUGE_STATUS_FREEZE 2
+#define BATTLE_VIEW_GAUGE_STATUS_SLEEP 3
+#define BATTLE_VIEW_GAUGE_STATUS_POISON 4
+#define BATTLE_VIEW_GAUGE_STATUS_BURN 5
+#define BATTLE_VIEW_GAUGE_STATUS_NONE 8
 
 // studioMode is BTL_STUDIO_MODE_*: a movie's playback shows no gauges and only keeps the statuses
 BtlvGauge *BtlvGauge_Create(Font *font, u32 studioMode, HeapID heapId);
@@ -33,7 +33,7 @@ void BtlvGauge_Update(BtlvGauge *gauge);
 // type is the battle's style, BTL_STYLE_*; index the gauge, by view position, even for the player's side
 void BtlvGauge_SetBattleMon(BtlvGauge *gauge, BtlMainModule *mainModule, BattleMon *mon, u32 type, int index);
 void BtlvGauge_SetPartyPkm(BtlvGauge *gauge, PokeDexSave *pokedex, PartyPkm *pkm, u32 type, int index);
-u32 BtlvGauge_PaletteFile(void);
+u32 BattleViewGauge_PaletteFile(void);
 void BtlvGauge_Hide(BtlvGauge *gauge, int index);
 void BtlvGauge_SetPos(BtlvGauge *gauge, int index, const ClActorPos *offset);
 void BtlvGauge_StartHpChange(BtlvGauge *gauge, int index, s32 hp);
@@ -45,7 +45,7 @@ BOOL BtlvGauge_IsBusy(BtlvGauge *gauge);
 void BtlvGauge_SetSideVisible(BtlvGauge *gauge, BOOL visible, u32 side);
 void BtlvGauge_SetVisible(BtlvGauge *gauge, BOOL visible, int index);
 BOOL BtlvGauge_IsShown(BtlvGauge *gauge, int index);
-BOOL BtlvGauge_CheckChanged(BtlvGauge *gauge, int index);
+BOOL BattleViewGauge_CheckChanged(BtlvGauge *gauge, int index);
 void BtlvGauge_SetStatus(BtlvGauge *gauge, u32 status, int index);
 // index 8 stops every gauge's shake without starting one
 void BtlvGauge_StartShake(BtlvGauge *gauge, int index);
@@ -56,15 +56,15 @@ void BtlvGauge_SetBgmReplayed(BtlvGauge *gauge, BOOL replayed);
 void BtlvGauge_SetNoPinchBgm(BtlvGauge *gauge, BOOL noPinchBgm);
 BOOL BtlvGauge_GetStatus(BtlvGauge *gauge, int index, u32 *color, u32 *status);
 void BtlvGauge_RequestNumberToggle(BtlvGauge *gauge);
-void BtlvGauge_HideStatus(BtlvGauge *gauge, int index);
+void BattleViewGauge_HideStatus(BtlvGauge *gauge, int index);
 
 // The separate icon used for badly poisoned Pokemon (condition code6).
-#define BTLV_GAUGE_STATUS_BAD_POISON 7
+#define BATTLE_VIEW_GAUGE_STATUS_BAD_POISON 7
 
 // SetSideVisible applies to both sides for this value.
 #define BTLV_GAUGE_SIDE_BOTH 2
 
 // StartShake stops the previous gauge shake without selecting a new gauge.
-#define BTLV_GAUGE_SHAKE_STOP 8
+#define BATTLE_VIEW_GAUGE_SHAKE_STOP 8
 
 #endif // POKEBW2_BATTLE_VIEW_VIEW_GAUGE_H

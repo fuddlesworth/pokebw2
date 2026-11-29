@@ -10,14 +10,14 @@ typedef struct {
     u16 cmd;
     u16 size;
     u8 data[0xbbc];
-} BtlAdapterCmd;
+} BattleAdapterCommand;
 
 // Where an adapter's last command is in its exchange: idle, to be sent, sent and waiting for the reply, replied
 enum {
-    BTL_ADAPTER_STATE_IDLE,
-    BTL_ADAPTER_STATE_SEND,
-    BTL_ADAPTER_STATE_WAIT_REPLY = 3,
-    BTL_ADAPTER_STATE_REPLIED,
+    BATTLE_ADAPTER_STATE_IDLE,
+    BATTLE_ADAPTER_STATE_SEND,
+    BATTLE_ADAPTER_STATE_WAIT_REPLY = 3,
+    BATTLE_ADAPTER_STATE_REPLIED,
 };
 
 struct BtlAdapter {
@@ -33,10 +33,10 @@ struct BtlAdapter {
     // A BTL_ADAPTER_STATE_*
     u8 state;
     u8 cmd;
-    BtlAdapterCmd sendCmd;
+    BattleAdapterCommand sendCmd;
 };
 
-static BOOL SendCmd(BtlAdapter *adapter);
+static BOOL SendCommand(BtlAdapter *adapter);
 static BOOL IsReplyReceived(BtlAdapter *adapter);
 
 // The battle's communication mode (BtlFieldSituation.unk18): while it is 0, the server and the client share one adapter
@@ -44,7 +44,7 @@ static BOOL IsReplyReceived(BtlAdapter *adapter);
 static u32 sCommMode;
 static BtlAdapter *sAdapters[4];
 
-void BtlAdapter_InitSystem(u8 commMode) {
+void BattleAdapter_InitSystem(u8 commMode) {
     int i;
 
     for (i = 0; i < 4; i++) {
@@ -53,10 +53,10 @@ void BtlAdapter_InitSystem(u8 commMode) {
     sCommMode = commMode;
 }
 
-void BtlAdapter_QuitSystem(void) {
+void BattleAdapter_QuitSystem(void) {
 }
 
-BtlAdapter *BtlAdapter_Create(NetHandle *netHandle, u8 clientId, BOOL isNet, HeapID heapId) {
+BtlAdapter *BattleAdapter_Create(NetHandle *netHandle, u8 clientId, BOOL isNet, HeapID heapId) {
     BtlAdapter *adapter = NULL;
 
     if (sAdapters[clientId] == NULL) {
@@ -64,7 +64,7 @@ BtlAdapter *BtlAdapter_Create(NetHandle *netHandle, u8 clientId, BOOL isNet, Hea
         adapter->netHandle = netHandle;
         adapter->clientId = clientId;
         adapter->isNet = isNet;
-        adapter->state = BTL_ADAPTER_STATE_IDLE;
+        adapter->state = BATTLE_ADAPTER_STATE_IDLE;
         adapter->cmd = 0;
         adapter->returned = 0;
     }
@@ -78,27 +78,27 @@ BtlAdapter *BtlAdapter_Create(NetHandle *netHandle, u8 clientId, BOOL isNet, Hea
     return adapter;
 }
 
-void BtlAdapter_ResetState(BtlAdapter *adapter) {
-    adapter->state = BTL_ADAPTER_STATE_IDLE;
+void BattleAdapter_ResetState(BtlAdapter *adapter) {
+    adapter->state = BATTLE_ADAPTER_STATE_IDLE;
     adapter->cmd = 0;
     adapter->returned = 0;
 }
 
-void BtlAdapter_Delete(BtlAdapter *adapter) {
+void BattleAdapter_Delete(BtlAdapter *adapter) {
     GFL_HeapFree(adapter);
 }
 
-void BtlAdapter_ClearNetReplies(void) {
+void BattleAdapter_ClearNetReplies(void) {
     if (sCommMode != 0) {
-        BtlNet_ResetReplies();
+        BattleNet_ResetReplies();
     }
 }
 
-void BtlAdapter_Idle(void) {
+void BattleAdapter_Idle(void) {
 }
 
-void BtlAdapter_SetCmd(BtlAdapter *adapter, u32 cmd, const void *data, u32 size) {
-    adapter->state = BTL_ADAPTER_STATE_SEND;
+void BattleAdapter_SetCommand(BtlAdapter *adapter, u32 cmd, const void *data, u32 size) {
+    adapter->state = BATTLE_ADAPTER_STATE_SEND;
     adapter->cmd = cmd;
     adapter->sendCmd.cmd = cmd;
     adapter->sendCmd.size = size;
@@ -108,52 +108,52 @@ void BtlAdapter_SetCmd(BtlAdapter *adapter, u32 cmd, const void *data, u32 size)
     adapter->returned = 0;
 }
 
-BOOL BtlAdapter_WaitCmd(BtlAdapter *adapter) {
+BOOL BattleAdapter_WaitCommand(BtlAdapter *adapter) {
     switch (adapter->state) {
-    case BTL_ADAPTER_STATE_SEND:
-        if (!SendCmd(adapter)) {
+    case BATTLE_ADAPTER_STATE_SEND:
+        if (!SendCommand(adapter)) {
             break;
         }
-        adapter->state = BTL_ADAPTER_STATE_WAIT_REPLY;
+        adapter->state = BATTLE_ADAPTER_STATE_WAIT_REPLY;
         // fallthrough
-    case BTL_ADAPTER_STATE_WAIT_REPLY:
+    case BATTLE_ADAPTER_STATE_WAIT_REPLY:
         if (!IsReplyReceived(adapter)) {
             break;
         }
-        adapter->state = BTL_ADAPTER_STATE_REPLIED;
+        adapter->state = BATTLE_ADAPTER_STATE_REPLIED;
         // fallthrough
-    case BTL_ADAPTER_STATE_REPLIED:
+    case BATTLE_ADAPTER_STATE_REPLIED:
         return TRUE;
     }
     return FALSE;
 }
 
-void *BtlAdapter_GetReturnData(BtlAdapter *adapter, u32 *size) {
+void *BattleAdapter_GetReturnData(BtlAdapter *adapter, u32 *size) {
     if (size != NULL) {
         *size = adapter->returnSize;
     }
     return adapter->returnData;
 }
 
-void BtlAdapter_SetIdle(BtlAdapter *adapter) {
-    adapter->state = BTL_ADAPTER_STATE_IDLE;
+void BattleAdapter_SetIdle(BtlAdapter *adapter) {
+    adapter->state = BATTLE_ADAPTER_STATE_IDLE;
     if (adapter->isNet) {
-        BtlNet_ResetReplies();
+        BattleNet_ResetReplies();
     }
 }
 
-static BOOL SendCmd(BtlAdapter *adapter) {
+static BOOL SendCommand(BtlAdapter *adapter) {
     if (adapter->isNet) {
-        BtlAdapterCmd *cmd = &adapter->sendCmd;
-        return BtlNet_SendServerCmd(adapter->clientId, cmd, cmd->size + 4);
+        BattleAdapterCommand *cmd = &adapter->sendCmd;
+        return BattleNet_SendServerCommand(adapter->clientId, cmd, cmd->size + 4);
     }
     return TRUE;
 }
 
 static BOOL IsReplyReceived(BtlAdapter *adapter) {
     if (adapter->isNet) {
-        if (BtlNet_AreRepliesReceived()) {
-            adapter->returnSize = BtlNet_GetReply(adapter->clientId, &adapter->returnData);
+        if (BattleNet_AreRepliesReceived()) {
+            adapter->returnSize = BattleNet_GetReply(adapter->clientId, &adapter->returnData);
             adapter->returned = 1;
             return TRUE;
         }
@@ -162,17 +162,17 @@ static BOOL IsReplyReceived(BtlAdapter *adapter) {
     return adapter->returned;
 }
 
-void BtlAdapter_ClearSendCmd(BtlAdapter *adapter) {
+void BattleAdapter_ClearSendCommand(BtlAdapter *adapter) {
     adapter->sendCmd.cmd = 0;
     adapter->sendCmd.size = 4;
 }
 
-u8 BtlAdapter_GetRecvCmd(BtlAdapter *adapter) {
+u8 BattleAdapter_GetRecvCommand(BtlAdapter *adapter) {
     if (adapter->isNet) {
-        if (BtlNet_IsServerCmdReceived()) {
+        if (BattleNet_IsServerCommandReceived()) {
             void *buf;
-            BtlAdapterCmd *recv;
-            BtlNet_GetServerCmd(&buf);
+            BattleAdapterCommand *recv;
+            BattleNet_GetServerCommand(&buf);
             recv = buf;
             return recv->cmd;
         }
@@ -184,11 +184,11 @@ u8 BtlAdapter_GetRecvCmd(BtlAdapter *adapter) {
     return 0;
 }
 
-u16 BtlAdapter_GetRecvData(BtlAdapter *adapter, const void **data) {
+u16 BattleAdapter_GetRecvData(BtlAdapter *adapter, const void **data) {
     if (adapter->isNet) {
         void *buf;
-        BtlAdapterCmd *recv;
-        BtlNet_GetServerCmd(&buf);
+        BattleAdapterCommand *recv;
+        BattleNet_GetServerCommand(&buf);
         recv = buf;
         *data = recv->data;
         return recv->size;
@@ -197,9 +197,9 @@ u16 BtlAdapter_GetRecvData(BtlAdapter *adapter, const void **data) {
     return adapter->sendCmd.size;
 }
 
-BOOL BtlAdapter_SetReturnData(BtlAdapter *adapter, const void *data, u32 size) {
+BOOL BattleAdapter_SetReturnData(BtlAdapter *adapter, const void *data, u32 size) {
     if (adapter->isNet) {
-        return BtlNet_SendReply(data, size);
+        return BattleNet_SendReply(data, size);
     }
     if (!adapter->returned) {
         adapter->returnData = data;

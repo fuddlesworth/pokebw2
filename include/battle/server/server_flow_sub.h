@@ -10,11 +10,12 @@
 #include "battle/battle_handler.h"
 #include "struct_decls.h"
 
-u8 CollectMoveTargets(BtlServerFlow *flow, BattleMon *mon, u8 target, BtlFlowMoveParam *param, BtlMonSet *targets);
-void AddExpAndEVs(BtlServerFlow *flow, BattleParty *party, BattleMon *defeated, BtlFlowExpEntry *entries);
+u8 CollectMoveTargets(BtlServerFlow *flow, BattleMon *mon, u8 target, BattleFlowMoveParam *param,
+                      BattleMonSet *targets);
+void AddExpAndEVs(BtlServerFlow *flow, BattleParty *party, BattleMon *defeated, BattleFlowExpEntry *entries);
 u8 UseBagItem(BtlServerFlow *flow, BattleMon *mon, u16 item, u8 param, u8 slot);
-s32 CheckScriptedBattleRules(BtlMainModule *mainModule, BtlPokeCon *pokeCon);
-u32 CalcBattleResult(BtlServerFlow *flow);
+s32 CheckScriptedBattleRules(BtlMainModule *mainModule, BtlPokeCon *pokemonCon);
+u32 CalculationBattleResult(BtlServerFlow *flow);
 void EffectivenessTable_Init(u32 *table);
 void EffectivenessTable_Set(u32 *table, u8 monId, u32 value);
 u32 EffectivenessTable_Get(u32 *table, u8 monId);

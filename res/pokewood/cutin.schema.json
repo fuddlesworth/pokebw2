@@ -9,7 +9,7 @@
         "$schema": { "type": "string", "description": "This schema, for editors" },
         "scripts": {
             "type": "array",
-            "description": "Script n is the cut-in of sCutins[n], which PokewoodCutin_HasCutin and Cutin_FindScript look up by the movie and the scene",
+            "description": "Script n is the cut-in of sCutins[n], which PokestarCutin_HasCutin and Cutin_FindScript look up by the movie and the scene",
             "items": {
                 "type": "object", "additionalProperties": false,
                 "required": [ "movie", "scene", "unk04", "male", "female", "steps" ],
@@ -46,7 +46,7 @@
             "properties": {
                 "command": {
                     "enum": [ "move", "move_dist", "set_visible", "nudge", "load_resources", "wait", "print_message", "view_effect", "play_se", "wait_sound", "stop_sound" ],
-                    "description": "Cutin_CmdMove: move an actor between the screen's center and 256 pixels from it, out when it is at the center and in otherwise; Cutin_CmdMoveDist: move it a distance from where it is; Cutin_CmdSetVisible; Cutin_CmdNudge: move it 10 pixels and back; Cutin_CmdLoadResources: replace the resources; Cutin_CmdWait; Cutin_CmdPrintMessage: print a message and wait for it; Cutin_CmdViewEffect: hide the message window and wait; Cutin_CmdPlaySE; Cutin_CmdWaitSound: wait until no sound plays; Cutin_CmdStopSound"
+                    "description": "Cutin_CommandMove: move an actor between the screen's center and 256 pixels from it, out when it is at the center and in otherwise; Cutin_CommandMoveDistance: move it a distance from where it is; Cutin_CommandSetVisible; Cutin_CommandNudge: move it 10 pixels and back; Cutin_CommandLoadResources: replace the resources; Cutin_CommandWait; Cutin_CommandPrintMessage: print a message and wait for it; Cutin_CommandViewEffect: hide the message window and wait; Cutin_CommandPlaySE; Cutin_CommandWaitSound: wait until no sound plays; Cutin_CommandStopSound"
                 },
                 "actor": { "type": "integer", "minimum": 0, "maximum": 3, "description": "For move, move_dist, set_visible and nudge: the actor, whose animation of the same number move, move_dist and nudge play" },
                 "motion": { "enum": [ "linear", "accelerating" ], "description": "For move and move_dist: at a constant speed or speeding up (sMoveFuncs)" },
@@ -55,11 +55,11 @@
                     "description": "For move and move_dist, any of these (Cutin_GetCenterMove); for nudge, up, down, left or right (sNudgeFuncs)"
                 },
                 "frames": { "type": "integer", "minimum": 0, "maximum": 65535, "description": "For move and move_dist: how many frames the move takes; for wait: one less than the frames it waits" },
-                "distance": { "type": "integer", "minimum": 0, "maximum": 65535, "description": "For move_dist: how many pixels, along each axis of a diagonal move about 1.24 times this (a BUG of Cutin_GetDistMove)" },
+                "distance": { "type": "integer", "minimum": 0, "maximum": 65535, "description": "For move_dist: how many pixels, along each axis of a diagonal move about 1.24 times this (a BUG of Cutin_GetDistanceMove)" },
                 "visible": { "type": "boolean", "description": "For set_visible: whether the actor shows" },
                 "male": { "$ref": "#/$defs/resources", "description": "For load_resources: the resources for a male player" },
                 "female": { "$ref": "#/$defs/resources", "description": "For load_resources: and for a female player" },
-                "step": { "type": "integer", "minimum": 0, "maximum": 65535, "description": "For print_message: the step of the scene's messages (BtlStudioScene, the scene's messages in res/pokewood/movies/<n>/movie.json), 0 to 9, or 10 and more for the choice the player made" },
+                "step": { "type": "integer", "minimum": 0, "maximum": 65535, "description": "For print_message: the step of the scene's messages (BattleStudioScene, the scene's messages in res/pokewood/movies/<n>/movie.json), 0 to 9, or 10 and more for the choice the player made" },
                 "kind": { "type": "integer", "minimum": 0, "maximum": 65535, "description": "For print_message: which of the scene's two kinds of messages; for a choice, 0 for its message and any other for its message2" },
                 "se": { "type": "string", "x-constant": "SEQ_", "description": "For play_se: the sound effect" },
                 "arg0": { "type": "integer", "minimum": 0, "maximum": 65535, "description": "An argument the command doesn't read, when it isn't 0" },

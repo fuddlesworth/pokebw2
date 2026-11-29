@@ -2720,10 +2720,10 @@ static BOOL BattleViewEffectVM_CommandEnd(VM *vm, void *env) {
     VM_Halt(vm);
     wk->ret = TRUE;
     if (wk->bgMoved) {
-        BtlvScu *scu = BattleViewEffect_GetUpperScreen();
+        BtlvScu *upperScreen = BattleViewEffect_GetUpperScreen();
 
-        if (scu != NULL) {
-            BtlvScu_RestoreBG3(scu);
+        if (upperScreen != NULL) {
+            BtlvScu_RestoreBG3(upperScreen);
         }
         GFL_BGSysSetBGPriority(3, 0);
         wk->bgMoved = FALSE;
@@ -2800,7 +2800,7 @@ static BOOL BattleViewEffectVM_CommandEnd(VM *vm, void *env) {
 static BOOL BattleViewEffectVM_WaitNative(VM *vm, void *env) {
     BtlvEffvm *wk = env;
     int i;
-    BtlvMcssPos pos;
+    BattleViewMultiCellSpritePosition pos;
 
     if (wk->waitKind <= EFFECT_VM_WAIT_CAMERA) {
         if (BtlvCamera_IsMoving(BattleViewEffect_GetCamera()) == TRUE) {
@@ -2942,7 +2942,7 @@ static int BattleViewEffectVM_GetTargetPositions(BtlvEffvm *wk, int code, int *p
     int count = 1;
     int rule;
     int i;
-    BtlvMcssPos pos;
+    BattleViewMultiCellSpritePosition pos;
     int start;
     int end;
 
@@ -3140,7 +3140,7 @@ static int BattleViewEffectVM_GetDefenderPositions(BtlvEffvm *wk, int unusedCode
     int count = 1;
     int rule;
     int i;
-    BtlvMcssPos pos;
+    BattleViewMultiCellSpritePosition pos;
 
     positions[0] = wk->defender;
     if (positions[0] == BTLV_MCSS_POS_NONE) {
@@ -4242,7 +4242,7 @@ static int BattleViewEffectVM_GetFreeVoiceSlot(BtlvEffvm *wk) {
 }
 
 static void BattleViewEffectVM_ResetMultiCellSpriteAll(BtlvEffvm *wk) {
-    BtlvMcssPos i;
+    BattleViewMultiCellSpritePosition i;
 
     for (i = BTLV_MCSS_POS_FIRST; i < BTLV_MCSS_POS_TRAINER; i++) {
         if (BtlvMcss_Exists(BtlvEffect_GetMcss(), i) == TRUE) {
@@ -4252,7 +4252,7 @@ static void BattleViewEffectVM_ResetMultiCellSpriteAll(BtlvEffvm *wk) {
 }
 
 static void BattleViewEffectVM_ClearMultiCellSpriteFlagAll(BtlvEffvm *wk) {
-    BtlvMcssPos i;
+    BattleViewMultiCellSpritePosition i;
 
     for (i = BTLV_MCSS_POS_FIRST; i < BTLV_MCSS_POS_TRAINER; i++) {
         if (BtlvMcss_Exists(BtlvEffect_GetMcss(), i) == TRUE) {
@@ -4540,7 +4540,7 @@ static void BattleViewEffectVM_PaletteAnimTaskRemove(TCB *tcb) {
 }
 
 static void BattleViewEffectVM_ScaleAllMultiCellSprite(fx32 scaleX, fx32 scaleY, int frames, int wait, s32 count) {
-    BtlvMcssPos i;
+    BattleViewMultiCellSpritePosition i;
     fx32 scale;
     VecFx32 dest;
 

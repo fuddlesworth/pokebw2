@@ -15,7 +15,7 @@
 // The Battle Subway's work while the player is on the subway, which GameData_GetBSubwayScrWork returns. Overlay 33's
 // bsubway_scr.c and overlay 12 keep it, and script plugin 1 (overlay 50) drives it
 
-// A Pokémon of a Battle Subway Trainer, which genSubwayBtlInstitutePoke makes a party Pokémon of. The fields are
+// A Pokémon of a Battle Subway Trainer, which genSubwayBattleInstitutePokemon makes a party Pokémon of. The fields are
 // the PokeParty fields BattleSubwayScript_PackBattleMon copies into it
 struct BSubwayPokemon {
     u16 species : 11;

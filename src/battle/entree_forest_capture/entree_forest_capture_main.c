@@ -48,9 +48,9 @@ struct PdcMain {
     Font *font;
     Font *font2;
     BtlvInput *input;
-    PdcMsg *msg;
+    PdcMessage *msg;
     TCBExManager *tcbManager;
-    BBagParam bag;
+    BattleBagParam bag;
     u32 seq;
     s32 timer;
     PdcMainProc proc;
@@ -148,7 +148,7 @@ PdcMain *PdcMain_Create(PdcWork *pdc, HeapID heapId) {
                                          work->heapId);
     work->tcbManager = GFL_TCBExMgrCreate(heapId, heapId, 0x40, 0x80);
     work->pkm = PdcWork_GetPkm(pdc);
-    work->msg = PdcMsg_Create(work->font, &PdcWork_GetTrainerData(pdc)->config, work->tcbManager, work->heapId);
+    work->msg = PdcMessage_Create(work->font, &PdcWork_GetTrainerData(pdc)->config, work->tcbManager, work->heapId);
     work->bagCursor = BagCursor_Create(work->heapId);
     PdcMain_SetProc(work, PdcMain_ProcIntro);
     return work;
@@ -166,7 +166,7 @@ u32 PdcMain_Update(PdcMain *work) {
 
 void PdcMain_Free(PdcMain *work) {
     GFL_TCBExMgrFree(work->tcbManager);
-    PdcMsg_Free(work->msg);
+    PdcMessage_Free(work->msg);
     BtlvEffect_Exit();
     BtlvInput_Delete(work->input);
     GFL_FontFree(work->font);
@@ -223,11 +223,11 @@ static void PdcMain_ExitGraphics(void) {
 static u32 PdcMain_ProcIntro(PdcMain *work) {
     switch (work->seq) {
     case PDC_INTRO_START:
-        PdcMsg_StartHide(work->msg);
+        PdcMessage_StartHide(work->msg);
         work->seq++;
         break;
     case PDC_INTRO_WAIT_HIDE:
-        if (PdcMsg_IsHideDone(work->msg)) {
+        if (PdcMessage_IsHideDone(work->msg)) {
             BtlvEffect_AddPokemon(work->pkm, 1);
             BtlvEffect_Start(PDC_EFFECT_APPEAR);
             PdcMain_FadeIn(2);
@@ -236,19 +236,19 @@ static u32 PdcMain_ProcIntro(PdcMain *work) {
         break;
     case PDC_INTRO_WAIT_APPEAR:
         if (!BtlvEffect_IsBusy()) {
-            PdcMsg_StartSawDream(work->msg, work->pdc);
+            PdcMessage_StartSawDream(work->msg, work->pdc);
             work->seq++;
         }
         break;
     case PDC_INTRO_WAIT_MESSAGE:
-        if (PdcMsg_Step(work->msg)) {
+        if (PdcMessage_Step(work->msg)) {
             BtlvEffect_AddGaugeByPkm(PdcWork_GetPokedex(work->pdc), PdcWork_GetPkm(work->pdc), 1);
-            PdcMsg_StartHide(work->msg);
+            PdcMessage_StartHide(work->msg);
             work->seq++;
         }
         break;
     case PDC_INTRO_WAIT_HIDE_GAUGE:
-        if (PdcMsg_IsHideDone(work->msg)) {
+        if (PdcMessage_IsHideDone(work->msg)) {
             BtlvEffect_Start(PDC_EFFECT_APPEAR_END);
             work->seq++;
         }
@@ -266,12 +266,12 @@ static u32 PdcMain_ProcIntro(PdcMain *work) {
 static u32 PdcMain_ProcAsk(PdcMain *work) {
     switch (work->seq) {
     case PDC_ASK_START:
-        PdcMsg_StartWhatWill(work->msg, work->pdc);
+        PdcMessage_StartWhatWill(work->msg, work->pdc);
         work->seq++;
         break;
     case PDC_ASK_WAIT_MESSAGE:
-        if (PdcMsg_Step(work->msg)) {
-            BtlvInput_SetScreen(work->input, BTLV_INPUT_SCREEN_RECORDER_BUTTONS, NULL);
+        if (PdcMessage_Step(work->msg)) {
+            BtlvInput_SetScreen(work->input, BATTLE_VIEW_INPUT_SCREEN_RECORDER_BUTTONS, NULL);
             work->seq++;
         }
         break;
@@ -297,7 +297,7 @@ static u32 PdcMain_ProcBag(PdcMain *work) {
     case PDC_BAG_START:
         work->bag.bag = PdcWork_GetBag(work->pdc);
         work->bag.bagCursor = work->bagCursor;
-        work->bag.mode = BBAG_MODE_BALLS;
+        work->bag.mode = BATTLE_BAG_MODE_BALLS;
         work->bag.font = work->font;
         work->bag.heapId = work->heapId;
         work->bag.item = 0;
@@ -307,14 +307,14 @@ static u32 PdcMain_ProcBag(PdcMain *work) {
         work->bag.done = FALSE;
         work->bag.usingKeys = &work->keyCursorFlag;
         work->bag.playSound = TRUE;
-        BtlvInput_StartPaletteFade(work->input, 1);
+        BattleViewInput_StartPaletteFade(work->input, 1);
         GFL_OvlLoad(OVERLAY_ID(285));
         work->seq++;
         break;
     case PDC_BAG_WAIT_FADE_OUT:
-        if (!BtlvInput_IsFading(work->input)) {
+        if (!BattleViewInput_IsFading(work->input)) {
             GFL_OvlLoad(OVERLAY_ID(286));
-            BBagMain_Start(&work->bag);
+            BattleBagMain_Start(&work->bag);
             work->seq++;
         }
         break;
@@ -322,7 +322,7 @@ static u32 PdcMain_ProcBag(PdcMain *work) {
         if (work->bag.done) {
             GFL_OvlUnload(OVERLAY_ID(285));
             GFL_OvlUnload(OVERLAY_ID(286));
-            BtlvInput_StartFadeInWithGraphics(work->input);
+            BattleViewInput_StartFadeInWithGraphics(work->input);
             if (work->bag.item == 0) {
                 work->seq = PDC_BAG_WAIT_FADE_IN_NO_BALL;
             } else {
@@ -332,33 +332,33 @@ static u32 PdcMain_ProcBag(PdcMain *work) {
         }
         break;
     case PDC_BAG_WAIT_FADE_IN_NO_BALL:
-        if (!BtlvInput_IsFading(work->input)) {
+        if (!BattleViewInput_IsFading(work->input)) {
             PdcMain_SetProc(work, PdcMain_ProcAsk);
         }
         break;
     case PDC_BAG_WAIT_FADE_IN_BALL:
-        if (!BtlvInput_IsFading(work->input)) {
-            PdcMsg_StartComeHere(work->msg, work->pdc);
+        if (!BattleViewInput_IsFading(work->input)) {
+            PdcMessage_StartComeHere(work->msg, work->pdc);
             work->seq++;
         }
         break;
     case PDC_BAG_WAIT_CALL:
-        if (PdcMsg_Step(work->msg)) {
+        if (PdcMessage_Step(work->msg)) {
             BtlvEffect_StartBallThrow(1, work->bag.item, 4, 1, 0);
             work->seq++;
         }
         break;
     case PDC_BAG_WAIT_THROW:
         if (!BtlvEffect_IsBusy()) {
-            PdcMsg_StartJoinedParty(work->msg, work->pdc);
+            PdcMessage_StartJoinedParty(work->msg, work->pdc);
             work->seq++;
         }
         break;
     case PDC_BAG_WAIT_JOINED:
-        if (PdcMsg_ConsumeFinished(work->msg)) {
+        if (PdcMessage_ConsumeFinished(work->msg)) {
             GFL_SndBGMPlay(SEQ_ME_POKEGET, 0xffff);
         }
-        if (PdcMsg_Step(work->msg)) {
+        if (PdcMessage_Step(work->msg)) {
             work->seq++;
         }
         break;
@@ -397,11 +397,11 @@ static u32 PdcMain_ProcBag(PdcMain *work) {
 static u32 PdcMain_ProcLeave(PdcMain *work) {
     switch (work->seq) {
     case PDC_LEAVE_START:
-        PdcMsg_StartLeft(work->msg, work->pdc);
+        PdcMessage_StartLeft(work->msg, work->pdc);
         work->seq++;
         break;
     case PDC_LEAVE_WAIT_MESSAGE:
-        if (PdcMsg_Step(work->msg)) {
+        if (PdcMessage_Step(work->msg)) {
             GFL_FadeSet(3, 0, 16, 2);
             GFL_SndBGMFadeOut(8);
             work->seq++;

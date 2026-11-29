@@ -41,19 +41,19 @@ typedef enum {
     CLIENT_ENEMY_2,
 } SetupClient;
 
-static void BtlSetup_SetTrialHouseParty(BtlSetup *setup, BSubwayTrainer *trainer, int client, u32 mode, int count,
-                                        HeapID heapId);
-static void BtlInst_SetSetupTrainer(u32 mode, u32 trainerId, const BSubwayTrainer *trainer, BtlSetupTrainer *dest,
-                                    u32 aiFlags, BOOL clearWords, BOOL copyWords);
-static BtlSetup *BtlSetup_SetTrainerTrialHouse(GameSystem *gsys, u16 mode, BtlFieldStatus *status, BOOL record,
-                                               HeapID heapId);
+static void BattleSetup_SetTrialHouseParty(BtlSetup *setup, BSubwayTrainer *trainer, int client, u32 mode, int count,
+                                           HeapID heapId);
+static void BattleInst_SetSetupTrainer(u32 mode, u32 trainerId, const BSubwayTrainer *trainer, BtlSetupTrainer *dest,
+                                       u32 aiFlags, BOOL clearWords, BOOL copyWords);
+static BtlSetup *BattleSetup_SetTrainerTrialHouse(GameSystem *gsys, u16 mode, BtlFieldStatus *status, BOOL record,
+                                                  HeapID heapId);
 static void RestrictPlayerParty(PokeParty *src, PokeParty *dest, int count, u16 level, HeapID heapId);
 static void LoadTrialHouseParty(BSubwayTrainer *trainer, PokeParty *party, u16 level, int count, HeapID heapId);
-static void genSubwayBtlInstitutePoke(const BSubwayPokemon *src, PartyPkm *pkm, u16 level);
-static void BtlInst_ReadPokemonData(u32 arcId, BSubwayPokemonData *data, u32 file);
-static u16 BtlInst_Random16(MATHRandContext32 *rand);
-static u8 BtlInst_GetTrainerIV(u32 trainerId);
-static BOOL BtlInst_TrainerHasWords(const BSubwayTrainer *trainer);
+static void genSubwayBattleInstitutePokemon(const BSubwayPokemon *src, PartyPkm *pkm, u16 level);
+static void BattleInst_ReadPokemonData(u32 arcId, BSubwayPokemonData *data, u32 file);
+static u16 BattleInst_Random16(MATHRandContext32 *rand);
+static u8 BattleInst_GetTrainerIV(u32 trainerId);
+static BOOL BattleInst_TrainerHasWords(const BSubwayTrainer *trainer);
 
 // The items of the rental Pokémon
 static const u16 sRentalItems[4] = { ITEM_BRIGHT_POWDER, ITEM_LUM_BERRY, ITEM_LEFTOVERS, ITEM_QUICK_CLAW };
@@ -118,8 +118,8 @@ static const struct {
     { TRAINER_CLASS_CLERK_F, OBJ_CODE_CLERK_F },
 };
 
-static void BtlSetup_SetTrialHouseParty(BtlSetup *setup, BSubwayTrainer *trainer, int client, u32 mode, int count,
-                                        HeapID heapId) {
+static void BattleSetup_SetTrialHouseParty(BtlSetup *setup, BSubwayTrainer *trainer, int client, u32 mode, int count,
+                                           HeapID heapId) {
     BtlSetupTrainer *dest = setup->trainers[client];
     BOOL clearWords, copyWords;
 
@@ -137,7 +137,7 @@ static void BtlSetup_SetTrialHouseParty(BtlSetup *setup, BSubwayTrainer *trainer
         copyWords = FALSE;
         break;
     }
-    BtlInst_SetSetupTrainer(mode, trainer->fileNo, trainer, dest, 0x87, clearWords, copyWords);
+    BattleInst_SetSetupTrainer(mode, trainer->fileNo, trainer, dest, 0x87, clearWords, copyWords);
     LoadTrialHouseParty(trainer, setup->party[client], 50, count, heapId);
 }
 
@@ -146,18 +146,18 @@ BtlSetup *SetupTrialHouseBattle(GameSystem *gsys, PokeParty *party, u32 mode, BS
     GameData *gameData = GSYS_GetGameData(gsys);
     u16 type = mode;
     BtlFieldStatus status;
-    BtlSetup *setup = BtlSetup_SetTrainerTrialHouse(gsys, type, &status, TRUE, 4);
+    BtlSetup *setup = BattleSetup_SetTrainerTrialHouse(gsys, type, &status, TRUE, 4);
     SetupClient client = CLIENT_PLAYER;
     PlayerInfo *info = GetGameDataPlayerInfo(gameData);
 
     setup->playerInfo[client] = info;
     RestrictPlayerParty(party, setup->party[client], count, 50, 4);
-    BtlSetup_SetTrialHouseParty(setup, trainers, CLIENT_ENEMY, type, count, 4);
+    BattleSetup_SetTrialHouseParty(setup, trainers, CLIENT_ENEMY, type, count, 4);
     if (setup->fieldSituation.multiMode != BTL_MULTI_MODE_NONE) {
-        BtlSetup_SetTrialHouseParty(setup, &trainers[1], CLIENT_ENEMY_2, type, count, 4);
+        BattleSetup_SetTrialHouseParty(setup, &trainers[1], CLIENT_ENEMY_2, type, count, 4);
     }
     if (setup->fieldSituation.multiMode == BTL_MULTI_MODE_TRAINER_2V2) {
-        BtlSetup_SetTrialHouseParty(setup, partner, CLIENT_PARTNER, type, count, 4);
+        BattleSetup_SetTrialHouseParty(setup, partner, CLIENT_PARTNER, type, count, 4);
     }
     BtlSetup_PostProcessTrialHouse(setup);
     return setup;
@@ -167,8 +167,8 @@ BtlSetup *SetupTrialHouseBattle(GameSystem *gsys, PokeParty *party, u32 mode, BS
 static inline void SetTrialHouseTrainer(BtlSetup *setup, SetupClient client, const BSubwayTrainer *trainer,
                                         u32 trainerIdBase) {
     setup->trainers[client]->trainerId = trainer->fileNo - 1;
-    BtlInst_SetSetupTrainer(0, trainerIdBase + setup->trainers[client]->trainerId, trainer, setup->trainers[client],
-                            0x87, TRUE, FALSE);
+    BattleInst_SetSetupTrainer(0, trainerIdBase + setup->trainers[client]->trainerId, trainer, setup->trainers[client],
+                               0x87, TRUE, FALSE);
 }
 
 // A Trial House battle against one trainer, of levels between minLevel and maxLevel
@@ -184,7 +184,7 @@ BtlSetup *SetupInfinityDungeonBattle(GameSystem *gsys, PokeParty *party, int par
 
     // Only mode 0 makes the setup, so the others use it unset
     if (mode <= 0) {
-        setup = BtlSetup_SetTrainerTrialHouse(gsys, 0, &status, FALSE, 4);
+        setup = BattleSetup_SetTrainerTrialHouse(gsys, 0, &status, FALSE, 4);
     }
     client = CLIENT_PLAYER;
     info = GetGameDataPlayerInfo(gameData);
@@ -192,7 +192,7 @@ BtlSetup *SetupInfinityDungeonBattle(GameSystem *gsys, PokeParty *party, int par
     RestrictPlayerParty(party, setup->party[client], partyCount, 0, 4);
     client = CLIENT_ENEMY;
     SetTrialHouseTrainer(setup, client, trainer, trainerIdBase);
-    level = minLevel + BtlInst_Random16(rand) % (maxLevel - minLevel + 1);
+    level = minLevel + BattleInst_Random16(rand) % (maxLevel - minLevel + 1);
     LoadTrialHouseParty(trainer, setup->party[client], level, count, 4);
     if (version == VERSION_BLACK2) {
         setup->fieldSituation.env.bgType = bgType;
@@ -244,14 +244,14 @@ void BtlInst_MakeParty(PokeParty *party, const BSubwayPokemon *pkms, u16 level, 
     PokeParty_InitCore(party, 6);
     pkm = GFL_HeapAllocate(HEAPID_TAIL(heapId), PokeParty_GetPkmRawSize(), FALSE, "fld_btl_inst_tool.c", 796);
     for (i = 0; i < count; i++) {
-        genSubwayBtlInstitutePoke(&pkms[i], pkm, level);
+        genSubwayBattleInstitutePokemon(&pkms[i], pkm, level);
         PokeParty_AddPkm(party, pkm);
     }
     GFL_HeapFree(pkm);
 }
 
-static BtlSetup *BtlSetup_SetTrainerTrialHouse(GameSystem *gsys, u16 mode, BtlFieldStatus *status, BOOL record,
-                                               HeapID heapId) {
+static BtlSetup *BattleSetup_SetTrainerTrialHouse(GameSystem *gsys, u16 mode, BtlFieldStatus *status, BOOL record,
+                                                  HeapID heapId) {
     GameData *gameData = GSYS_GetGameData(gsys);
     BtlSetup *setup;
     NetHandle *handle;
@@ -308,8 +308,8 @@ static void RestrictPlayerParty(PokeParty *src, PokeParty *dest, int count, u16 
     GFL_HeapFree(pkm);
 }
 
-static void BtlInst_SetSetupTrainer(u32 mode, u32 trainerId, const BSubwayTrainer *trainer, BtlSetupTrainer *dest,
-                                    u32 aiFlags, BOOL clearWords, BOOL copyWords) {
+static void BattleInst_SetSetupTrainer(u32 mode, u32 trainerId, const BSubwayTrainer *trainer, BtlSetupTrainer *dest,
+                                       u32 aiFlags, BOOL clearWords, BOOL copyWords) {
     dest->trainerId = trainerId;
     dest->trainerClass = trainer->trainerId;
     dest->aiFlags = aiFlags;
@@ -319,11 +319,11 @@ static void BtlInst_SetSetupTrainer(u32 mode, u32 trainerId, const BSubwayTraine
         PMSData_Clear(&dest->loseWords);
     }
     if (copyWords == TRUE) {
-        // The trainer keeps its phrases as four words each, which BtlInst_TrainerHasWords checks one by one
+        // The trainer keeps its phrases as four words each, which BattleInst_TrainerHasWords checks one by one
         if (mode == BSUBWAY_MODE_WIFI) {
             dest->winWords = *(const PMSData *)trainer->winWords;
             dest->loseWords = *(const PMSData *)trainer->loseWords;
-        } else if (BtlInst_TrainerHasWords(trainer)) {
+        } else if (BattleInst_TrainerHasWords(trainer)) {
             dest->winWords = *(const PMSData *)trainer->winWords;
             dest->loseWords = *(const PMSData *)trainer->loseWords;
         }
@@ -337,7 +337,7 @@ static void LoadTrialHouseParty(BSubwayTrainer *trainer, PokeParty *party, u16 l
     PokeParty_InitCore(party, 6);
     pkm = GFL_HeapAllocate(HEAPID_TAIL(heapId), PokeParty_GetPkmRawSize(), FALSE, "fld_btl_inst_tool.c", 1020);
     for (i = 0; i < count; i++) {
-        genSubwayBtlInstitutePoke(&trainer->pokemon[i], pkm, level);
+        genSubwayBattleInstitutePokemon(&trainer->pokemon[i], pkm, level);
         PokeParty_AddPkm(party, pkm);
     }
     GFL_HeapFree(pkm);
@@ -355,7 +355,7 @@ u32 BtlInst_MakeRomPokemon(BSubwayPokemon *pkm, u32 arcId, u16 file, u32 id, u32
     MsgData *msgData;
 
     MI_CpuFill8(pkm, 0, sizeof(BSubwayPokemon));
-    BtlInst_ReadPokemonData(arcId, &data, file);
+    BattleInst_ReadPokemonData(arcId, &data, file);
     pkm->species = data.species;
     pkm->form = data.form;
     if (rentalItem) {
@@ -419,7 +419,7 @@ u32 BtlInst_MakeRomPokemon(BSubwayPokemon *pkm, u32 arcId, u16 file, u32 id, u32
     return personality;
 }
 
-static void genSubwayBtlInstitutePoke(const BSubwayPokemon *src, PartyPkm *pkm, u16 level) {
+static void genSubwayBattleInstitutePokemon(const BSubwayPokemon *src, PartyPkm *pkm, u16 level) {
     StrBuf *stringBuffer;
     const u16 *name;
     u16 nickname[11];
@@ -461,7 +461,7 @@ static void genSubwayBtlInstitutePoke(const BSubwayPokemon *src, PartyPkm *pkm, 
     PokeParty_SetParam(pkm, PKM_PARAM_LEVEL, PokeParty_GetLevel(pkm));
 }
 
-static void BtlInst_ReadPokemonData(u32 arcId, BSubwayPokemonData *data, u32 file) {
+static void BattleInst_ReadPokemonData(u32 arcId, BSubwayPokemonData *data, u32 file) {
     GFL_ArcSysRead(data, arcId, file);
 }
 
@@ -469,14 +469,14 @@ void *BtlInst_LoadTrainerData(u32 arcId, u16 file, HeapID heapId) {
     return GFL_ArcSysReadHeapNewLZ(arcId, (u16)(file + 1), FALSE, heapId);
 }
 
-static u16 BtlInst_Random16(MATHRandContext32 *rand) {
+static u16 BattleInst_Random16(MATHRandContext32 *rand) {
     if (rand == NULL) {
         return GFL_RandomLC(0xffffffff) / (0xffffffff / 0x10000);
     }
     return MATH_Rand32(rand, 0xffffffff) / (0xffffffff / 0x10000);
 }
 
-static u8 BtlInst_GetTrainerIV(u32 trainerId) {
+static u8 BattleInst_GetTrainerIV(u32 trainerId) {
     if (trainerId < 50) {
         return 3;
     }
@@ -505,7 +505,7 @@ BOOL BtlInst_MakeRomTrainerAndTeam(BSubwayTrainer *trainer, u16 trainerId, u32 c
                                    const u16 *items, BSubwayTeamConfig *config, HeapID heapId) {
     void *trainerData = BtlInst_MakeRomTrainer(trainer, 0xd4, trainerId, 0xf, heapId);
     BOOL result = BtlInst_MakeRomTeam(trainerData, trainerId, trainer->pokemon, count, 0xd3, species, items, config,
-                                      NULL, BtlInst_GetTrainerIV(trainerId), heapId);
+                                      NULL, BattleInst_GetTrainerIV(trainerId), heapId);
 
     GFL_HeapFree(trainerData);
     return result;
@@ -554,11 +554,11 @@ BOOL BtlInst_MakeRomTeam(const u16 *trainerData, u16 trainerId, BSubwayPokemon *
     retries = 0;
     n = 0;
     while (n != count) {
-        index = BtlInst_Random16(rand) % trainerData[1];
+        index = BattleInst_Random16(rand) % trainerData[1];
         file = trainerData[2 + index];
-        BtlInst_ReadPokemonData(arcId, &data, file);
+        BattleInst_ReadPokemonData(arcId, &data, file);
         for (i = 0; i < n; i++) {
-            BtlInst_ReadPokemonData(arcId, &other, files[i]);
+            BattleInst_ReadPokemonData(arcId, &other, files[i]);
             if (other.species == data.species) {
                 break;
             }
@@ -578,7 +578,7 @@ BOOL BtlInst_MakeRomTeam(const u16 *trainerData, u16 trainerId, BSubwayPokemon *
         }
         if (retries < 50) {
             for (i = 0; i < n; i++) {
-                BtlInst_ReadPokemonData(arcId, &other, files[i]);
+                BattleInst_ReadPokemonData(arcId, &other, files[i]);
                 if (other.item != 0 && other.item == data.item) {
                     break;
                 }
@@ -603,7 +603,7 @@ BOOL BtlInst_MakeRomTeam(const u16 *trainerData, u16 trainerId, BSubwayPokemon *
         natures[n] = data.nature;
         n++;
     }
-    seed = BtlInst_Random16(rand) | (BtlInst_Random16(rand) << 16);
+    seed = BattleInst_Random16(rand) | (BattleInst_Random16(rand) << 16);
     if (retries >= 50) {
         failed = TRUE;
     }
@@ -622,7 +622,7 @@ BOOL BtlInst_MakeRomTeam(const u16 *trainerData, u16 trainerId, BSubwayPokemon *
     return failed;
 }
 
-static BOOL BtlInst_TrainerHasWords(const BSubwayTrainer *trainer) {
+static BOOL BattleInst_TrainerHasWords(const BSubwayTrainer *trainer) {
     int i;
 
     for (i = 0; i < 4; i++) {

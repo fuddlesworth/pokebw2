@@ -22,7 +22,7 @@ typedef struct {
     // The bit the parameters call popup: shows the ability's popup around the command
     u32 popup : 1;
     // Skips the command when the previous one failed
-    u32 checkPrevResult : 1;
+    u32 checkPreviousResult : 1;
     // Skips the command when the mon has fainted
     u32 checkFainted : 1;
     u32 unk26 : 1;
@@ -53,7 +53,7 @@ struct BattleHandlerString {
 typedef struct {
     u16 move;
     u16 originalMove;
-    PokeTypePair userType;
+    PokemonTypePair userType;
     u8 type;
     u8 padding07;
     u32 category;
@@ -67,7 +67,7 @@ typedef struct {
             u32 unk1 : 31;
         };
     } flags;
-} BtlFlowMoveParam;
+} BattleFlowMoveParam;
 
 // One target's result from the damage calculation of a move
 typedef struct {
@@ -79,15 +79,15 @@ typedef struct {
     u16 critical : 1;
     u16 fixedDamage : 1;
     u16 substitute : 1;
-} BtlFlowDamageEntry;
+} BattleFlowDamageEntry;
 
 typedef struct {
     u8 count;
     u8 substituteCount;
     u8 total;
     u8 padding03;
-    BtlFlowDamageEntry entries[6];
-} BtlFlowDamageList;
+    BattleFlowDamageEntry entries[6];
+} BattleFlowDamageList;
 
 // Where the move goes, and its effect
 struct BattleMoveEffectState {
@@ -112,7 +112,7 @@ typedef struct {
     u8 padding04;
     // The effectiveness the message after the hits gives: the first hit's other than normal
     u8 effectiveness;
-} BtlFlowHitWork;
+} BattleFlowHitWork;
 
 // The experience one party mon gets for a faint
 typedef struct {
@@ -127,14 +127,14 @@ typedef struct {
     u8 spAttack;
     u8 spDefense;
     u8 padding0B;
-} BtlFlowExpEntry;
+} BattleFlowExpEntry;
 
 typedef struct {
     // The event work area, not read by the flow (aletheia's EventParamBuf.work)
     u8 work[0x220];
     // Cleared before the side table is initialized (ServerControl_ClearPendingCounter)
     u32 pendingCounter;
-} BtlFlowEventParamBuf;
+} BattleFlowEventParamBuf;
 
 // Mons that react to a move, with their targets
 typedef struct {
@@ -143,68 +143,68 @@ typedef struct {
     // The targets' positions and mon IDs
     u8 targets[6];
     u8 targetIds[6];
-} BtlFlowReactionList;
+} BattleFlowReactionList;
 
 // Client IDs the flow collected, such as those that must switch in
 typedef struct {
     u8 count;
     u8 clientIds[4];
     u8 padding05;
-} BtlFlowClientList;
+} BattleFlowClientList;
 
 // One level of the flow's work, kept for each level of nested handler calls; the flow's pointers point into the
 // current one
 typedef struct {
     // Mon sets in overlay 169's format
-    BtlMonSet monSets[7];
+    BattleMonSet monSets[7];
     BattleMoveEffectState moveEffect;
-    BtlFlowMoveParam moveParams[2];
-    BtlFlowHitWork hitWork;
-    BtlFlowReactionList reactionLists[2];
-    BtlFlowDamageList damageLists[2];
+    BattleFlowMoveParam moveParams[2];
+    BattleFlowHitWork hitWork;
+    BattleFlowReactionList reactionLists[2];
+    BattleFlowDamageList damageLists[2];
     u8 targetPos;
     u8 onceFlag;
     u8 failMessageShown;
-} BtlFlowWorkFrame;
+} BattleFlowWorkFrame;
 
 struct BtlServerFlow {
     BtlServer *server;
     BtlMainModule *mainModule;
-    BtlPokeCon *pokeCon;
+    BtlPokeCon *pokemonCon;
     BtlServerCmdQueue *queue;
     u32 turnCount;
     // What the turn being run ends with, a BTL_FLOW_RESULT_*
     u32 result;
-    // Whether it is a link battle's (BtlMain_IsCommCompetitor)
+    // Whether it is a link battle's (BattleMain_IsCommCompetitor)
     u32 commCompetitor;
-    BtlMoveRec moveRec;
-    BtlFaintRec faintRec;
+    BtlMoveRec moveRecord;
+    BattleFaintRecord faintRecord;
     ArcTool *evolutionData;
     BattleMoveEffectState *moveEffect;
     // The mons that steal the move being used, as with Snatch, and those that reflect it, as with Magic Coat
-    BtlFlowReactionList *stealList;
-    BtlFlowReactionList *reflectList;
-    BtlFlowHitWork *hitWork;
-    BtlClientIDList clientIdList;
+    BattleFlowReactionList *stealList;
+    BattleFlowReactionList *reflectList;
+    BattleFlowHitWork *hitWork;
+    BattleClientIDList clientIdList;
     BattleMonLevelUp levelUp;
-    BtlFlowClientList switchInClients;
+    BattleFlowClientList switchInClients;
     // The action order's scratch, cleared at init (aletheia's actOrderScratch)
     u8 actionOrderScratch[0x2a0];
-    // Above 0 while the AI's damage calculations run the flow (BtlServerFlow_IsSimulating)
+    // Above 0 while the AI's damage calculations run the flow (BattleServerFlow_IsSimulating)
     u32 simulationDepth;
     u32 serial;
     // Set once a turn's or a switch's run has set up, which its next calls go on from
     u8 runStarted;
     u8 unusedFlag;
-    u8 turnCheckSeq;
-    // The position of the move's one target, BTL_POS_NONE when it has several or none
+    u8 turnCheckSequence;
+    // The position of the move's one target, BATTLE_POSITION_NONE when it has several or none
     u8 targetPos;
     HeapID heapId;
     u8 actionOrderCount;
     // The index of the action order's next entry to run
     u8 nextAction;
     // The position of the Pokémon a ball caught
-    u8 capturePos;
+    u8 capturePosition;
     u8 revivedCount;
     // The player's failed escapes, which raise the chance of the next
     u8 escapeAttempts;
@@ -215,7 +215,7 @@ struct BtlServerFlow {
     u8 multiHitTargetId;
     // Set while the moves of the mons that strike a mon switching out run
     u8 monSwitchingOut : 1;
-    u8 winBgmPlayed : 1;
+    u8 windowBgmPlayed : 1;
     u8 escapeMessageShown : 1;
     // ServerControl_TrySetOnceFlag's
     u8 onceFlag : 1;
@@ -235,30 +235,30 @@ struct BtlServerFlow {
     // Where an entry is kept while the order is reshuffled
     ActionOrderEntry tempEntry;
     // Mon sets in overlay 169's format: the move's targets, and the ones that have not fainted
-    BtlMonSet *targets;
-    BtlMonSet *liveTargets;
+    BattleMonSet *targets;
+    BattleMonSet *liveTargets;
     // The targets on the attacker's side and on the other, which are damaged apart
-    BtlMonSet *allyTargets;
-    BtlMonSet *foeTargets;
-    BtlMonSet *damagedMons;
+    BattleMonSet *allyTargets;
+    BattleMonSet *foeTargets;
+    BattleMonSet *damagedMons;
     // The targets of a stolen or reflected move
-    BtlMonSet *reactionTargets;
+    BattleMonSet *reactionTargets;
     // A set for one use at a time: the speed order of a field effect's end, a delayed move's one target
-    BtlMonSet *tempMons;
-    BtlFlowDamageList *allyDamages;
-    BtlFlowDamageList *foeDamages;
-    BtlFlowWorkFrame frames[7];
+    BattleMonSet *tempMons;
+    BattleFlowDamageList *allyDamages;
+    BattleFlowDamageList *foeDamages;
+    BattleFlowWorkFrame frames[7];
     u32 frameDepth;
     // The mons that came in this turn, in overlay 169's format
-    BtlMonSet switchedInMons;
+    BattleMonSet switchedInMons;
     // The parameters of the move being used, and of the move picked when that one calls another
-    BtlFlowMoveParam *moveParam;
-    BtlFlowMoveParam *selectedMoveParam;
-    BtlPosPoke posPoke;
+    BattleFlowMoveParam *moveParam;
+    BattleFlowMoveParam *selectedMoveParam;
+    BattlePositionPokemon positionPokemon;
     u8 padding1AD0[0x14];
     BattleHandlerString message;
-    BtlFlowExpEntry expEntries[6];
-    BtlFlowEventParamBuf eventParamBuf;
+    BattleFlowExpEntry expEntries[6];
+    BattleFlowEventParamBuf eventParamBuf;
     BtlActionState actionState;
     u8 padding1F70[8];
     u16 lastUsedMove;
@@ -404,8 +404,8 @@ struct BattleHandlerSetStatusParam {
     u8 monIndex;
     u8 setAttack : 1;
     u8 setDefense : 1;
-    u8 setSpAttack : 1;
-    u8 setSpDefense : 1;
+    u8 setSpecialAttack : 1;
+    u8 setSpecialDefense : 1;
     u8 setSpeed : 1;
     u8 unk0f_5 : 3;
     BattleHandlerString string;
@@ -501,7 +501,7 @@ struct BattleHandlerCureConditionParam {
     u32 monIndex : 5;
     u32 unk13 : 10;
     u32 popup : 1;
-    u32 checkPrevResult : 1;
+    u32 checkPreviousResult : 1;
     u32 checkFainted : 1;
     u32 unk26 : 6;
     u32 condition;
@@ -517,7 +517,7 @@ struct BattleHandlerRecoverHPParam {
     u32 monIndex : 5;
     u32 unk13 : 10;
     u32 popup : 1;
-    u32 checkPrevResult : 1;
+    u32 checkPreviousResult : 1;
     u32 unk25 : 7;
     u16 amount;
     u8 targetIndex;
@@ -587,7 +587,7 @@ struct BattleHandlerForceUseItemParam {
     u32 unk00 : 8;
     u32 monIndex2 : 5;
     u32 unk13 : 11;
-    u32 checkPrevResult : 1;
+    u32 checkPreviousResult : 1;
     u32 unk25 : 7;
     u8 monIndex;
     u8 padding05;
@@ -630,7 +630,7 @@ struct BattleHandlerMessageParam {
     u32 monIndex : 5;
     u32 unk13 : 10;
     u32 popup : 1;
-    u32 checkPrevResult : 1;
+    u32 checkPreviousResult : 1;
     u32 unk25 : 7;
     BattleHandlerString string;
 };
@@ -766,74 +766,74 @@ struct BattleHandlerUseHeldItemParam {
     u32 unk22 : 30;
 };
 
-void BattleHandler_StrClear(BattleHandlerString *string);
-BOOL BattleHandler_StrIsEnabled(const BattleHandlerString *string);
-void BattleHandler_StrSetup(BattleHandlerString *string, u32 enabled, u16 message);
+void BattleHandler_StringClear(BattleHandlerString *string);
+BOOL BattleHandler_StringIsEnabled(const BattleHandlerString *string);
+void BattleHandler_StringSetup(BattleHandlerString *string, u32 enabled, u16 message);
 void BattleHandler_AddArg(BattleHandlerString *string, u32 arg);
 void BattleHandler_AddSoundEffect(BattleHandlerString *string, u32 soundEffect);
 
 // The commands of the handlers' work (BattleHandler_PushWork), each run by the BattleHandler_* function of its name
 // (BattleHandler_Execute)
 enum {
-    BTL_HANDLER_USE_HELD_ITEM,
-    BTL_HANDLER_USE_ITEM_ANIM,
-    BTL_HANDLER_ABILITY_POPUP_ADD,
-    BTL_HANDLER_ABILITY_POPUP_REMOVE,
-    BTL_HANDLER_MESSAGE,
-    BTL_HANDLER_RECOVER_HP,
-    BTL_HANDLER_DRAIN,
-    BTL_HANDLER_DAMAGE,
-    BTL_HANDLER_CHANGE_HP,
-    BTL_HANDLER_RECOVER_PP,
-    BTL_HANDLER_DECREMENT_PP,
-    BTL_HANDLER_CURE_CONDITION,
-    BTL_HANDLER_ADD_CONDITION,
-    BTL_HANDLER_STAT_CHANGE = 14,
-    BTL_HANDLER_SET_STAT_STAGE,
-    BTL_HANDLER_RESET_STAT_STAGE,
-    BTL_HANDLER_SET_STATUS,
-    BTL_HANDLER_RECOVER_STAT_STAGE,
-    BTL_HANDLER_FAINT,
-    BTL_HANDLER_CHANGE_TYPE,
-    BTL_HANDLER_SET_TURN_FLAG,
-    BTL_HANDLER_RESET_TURN_FLAG,
-    BTL_HANDLER_SET_CONTINUE_FLAG,
-    BTL_HANDLER_RESET_CONTINUE_FLAG,
-    BTL_HANDLER_ADD_SIDE_EFFECT,
-    BTL_HANDLER_REMOVE_SIDE_EFFECT,
-    BTL_HANDLER_ADD_FIELD_EFFECT,
-    BTL_HANDLER_REMOVE_FIELD_EFFECT,
-    BTL_HANDLER_CHANGE_WEATHER,
-    BTL_HANDLER_ADD_POS_EFFECT,
-    BTL_HANDLER_ABILITY_CHANGE,
-    BTL_HANDLER_SET_ITEM,
-    BTL_HANDLER_CHECK_HELD_ITEM,
-    BTL_HANDLER_FORCE_USE_ITEM,
-    BTL_HANDLER_CONSUME_ITEM,
-    BTL_HANDLER_SWAP_ITEM,
-    BTL_HANDLER_UPDATE_MOVE,
-    BTL_HANDLER_SET_COUNTER,
-    BTL_HANDLER_DELAY_MOVE_DAMAGE,
-    BTL_HANDLER_QUIT_BATTLE,
-    BTL_HANDLER_SWITCH,
-    BTL_HANDLER_BATON_PASS,
-    BTL_HANDLER_FLINCH,
-    BTL_HANDLER_REVIVE,
-    BTL_HANDLER_SET_WEIGHT,
-    BTL_HANDLER_FORCE_SWITCH,
-    BTL_HANDLER_INTERRUPT_ACTION,
-    BTL_HANDLER_INTERRUPT_MOVE,
-    BTL_HANDLER_SEND_LAST,
-    BTL_HANDLER_SWAP_POKE,
-    BTL_HANDLER_TRANSFORM,
-    BTL_HANDLER_ILLUSION_BREAK,
-    BTL_HANDLER_GRAVITY_CHECK,
-    BTL_HANDLER_HIDE_TURN_CANCEL,
-    BTL_HANDLER_EFFECT_AT_POS,
-    BTL_HANDLER_REMOVE_MESSAGE_WINDOW,
-    BTL_HANDLER_CHANGE_FORM,
-    BTL_HANDLER_SET_MOVE_EFFECT_INDEX,
-    BTL_HANDLER_SET_MOVE_EFFECT_ENABLE,
+    BATTLE_HANDLER_USE_HELD_ITEM,
+    BATTLE_HANDLER_USE_ITEM_ANIM,
+    BATTLE_HANDLER_ABILITY_POPUP_ADD,
+    BATTLE_HANDLER_ABILITY_POPUP_REMOVE,
+    BATTLE_HANDLER_MESSAGE,
+    BATTLE_HANDLER_RECOVER_HP,
+    BATTLE_HANDLER_DRAIN,
+    BATTLE_HANDLER_DAMAGE,
+    BATTLE_HANDLER_CHANGE_HP,
+    BATTLE_HANDLER_RECOVER_PP,
+    BATTLE_HANDLER_DECREMENT_PP,
+    BATTLE_HANDLER_CURE_CONDITION,
+    BATTLE_HANDLER_ADD_CONDITION,
+    BATTLE_HANDLER_STAT_CHANGE = 14,
+    BATTLE_HANDLER_SET_STAT_STAGE,
+    BATTLE_HANDLER_RESET_STAT_STAGE,
+    BATTLE_HANDLER_SET_STATUS,
+    BATTLE_HANDLER_RECOVER_STAT_STAGE,
+    BATTLE_HANDLER_FAINT,
+    BATTLE_HANDLER_CHANGE_TYPE,
+    BATTLE_HANDLER_SET_TURN_FLAG,
+    BATTLE_HANDLER_RESET_TURN_FLAG,
+    BATTLE_HANDLER_SET_CONTINUE_FLAG,
+    BATTLE_HANDLER_RESET_CONTINUE_FLAG,
+    BATTLE_HANDLER_ADD_SIDE_EFFECT,
+    BATTLE_HANDLER_REMOVE_SIDE_EFFECT,
+    BATTLE_HANDLER_ADD_FIELD_EFFECT,
+    BATTLE_HANDLER_REMOVE_FIELD_EFFECT,
+    BATTLE_HANDLER_CHANGE_WEATHER,
+    BATTLE_HANDLER_ADD_POSITION_EFFECT,
+    BATTLE_HANDLER_ABILITY_CHANGE,
+    BATTLE_HANDLER_SET_ITEM,
+    BATTLE_HANDLER_CHECK_HELD_ITEM,
+    BATTLE_HANDLER_FORCE_USE_ITEM,
+    BATTLE_HANDLER_CONSUME_ITEM,
+    BATTLE_HANDLER_SWAP_ITEM,
+    BATTLE_HANDLER_UPDATE_MOVE,
+    BATTLE_HANDLER_SET_COUNTER,
+    BATTLE_HANDLER_DELAY_MOVE_DAMAGE,
+    BATTLE_HANDLER_QUIT_BATTLE,
+    BATTLE_HANDLER_SWITCH,
+    BATTLE_HANDLER_BATON_PASS,
+    BATTLE_HANDLER_FLINCH,
+    BATTLE_HANDLER_REVIVE,
+    BATTLE_HANDLER_SET_WEIGHT,
+    BATTLE_HANDLER_FORCE_SWITCH,
+    BATTLE_HANDLER_INTERRUPT_ACTION,
+    BATTLE_HANDLER_INTERRUPT_MOVE,
+    BATTLE_HANDLER_SEND_LAST,
+    BATTLE_HANDLER_SWAP_POKEMON,
+    BATTLE_HANDLER_TRANSFORM,
+    BATTLE_HANDLER_ILLUSION_BREAK,
+    BATTLE_HANDLER_GRAVITY_CHECK,
+    BATTLE_HANDLER_HIDE_TURN_CANCEL,
+    BATTLE_HANDLER_EFFECT_AT_POSITION,
+    BATTLE_HANDLER_REMOVE_MESSAGE_WINDOW,
+    BATTLE_HANDLER_CHANGE_FORM,
+    BATTLE_HANDLER_SET_MOVE_EFFECT_INDEX,
+    BATTLE_HANDLER_SET_MOVE_EFFECT_ENABLE,
 };
 
 void *BattleHandler_PushWork(BtlServerFlow *flow, u32 command, u32 monId);
@@ -841,7 +841,7 @@ void BattleHandler_PushRun(BtlServerFlow *flow, u32 command, u32 monId);
 void BattleHandler_PopWork(BtlServerFlow *flow, void *work);
 u32 BattleHandler_Result(BtlServerFlow *handler);
 void BattleHandler_Execute(BtlServerFlow *flow, void *work);
-u32 BtlServerFlow_GetHandlerResult(BtlServerFlow *flow);
+u32 BattleServerFlow_GetHandlerResult(BtlServerFlow *flow);
 u8 BattleHandler_UseItemAnim(BtlServerFlow *handler, BattleHandlerHeader *param);
 u8 BattleHandler_AbilityPopupAdd(BtlServerFlow *handler, BattleHandlerHeader *param);
 u8 BattleHandler_RecoverHP(BtlServerFlow *handler, const BattleHandlerRecoverHPParam *param, u16 itemId);
@@ -854,11 +854,11 @@ u8 BattleHandler_SetStatStage(BtlServerFlow *handler, const BattleHandlerSetStat
 u8 BattleHandler_SetStatus(BtlServerFlow *handler, const BattleHandlerSetStatusParam *param);
 u8 BattleHandler_AddSideEffect(BtlServerFlow *handler, const BattleHandlerAddSideEffectParam *param);
 u8 BattleHandler_RemoveSideEffectCore(BtlServerFlow *handler, const BattleHandlerRemoveSideEffectParam *param);
-u8 BattleHandler_AddPosEffect(BtlServerFlow *handler, const BattleHandlerPosEffectParam *param);
+u8 BattleHandler_AddPositionEffect(BtlServerFlow *handler, const BattleHandlerPosEffectParam *param);
 u8 BattleHandler_UpdateMove(BtlServerFlow *handler, const BattleHandlerUpdateMoveParam *param);
 u8 BattleHandler_DelayMoveDamage(BtlServerFlow *handler, const BattleHandlerDelayMoveDamageParam *param);
 u8 BattleHandler_ForceSwitch(BtlServerFlow *handler, const BattleHandlerForceSwitchParam *param);
-u8 BattleHandler_EffectAtPos(BtlServerFlow *handler, const BattleHandlerEffectAtPosParam *param);
+u8 BattleHandler_EffectAtPosition(BtlServerFlow *handler, const BattleHandlerEffectAtPosParam *param);
 
 u8 BattleHandler_SetTurnFlag(BtlServerFlow *handler, BattleHandlerFlagParam *param);
 u8 BattleHandler_ResetTurnFlag(BtlServerFlow *handler, BattleHandlerFlagParam *param);
@@ -890,7 +890,7 @@ u8 BattleHandler_DecrementPP(BtlServerFlow *handler, BattleHandlerPPParam *param
 u8 BattleHandler_ForceUseItem(BtlServerFlow *handler, BattleHandlerForceUseItemParam *param);
 u8 BattleHandler_BatonPass(BtlServerFlow *handler, BattleHandlerBatonPassParam *param);
 u8 BattleHandler_IllusionBreak(BtlServerFlow *handler, BattleHandlerIllusionBreakParam *param);
-u8 BattleHandler_SwapPoke(BtlServerFlow *handler, BattleHandlerSwapPokeParam *param);
+u8 BattleHandler_SwapPokemon(BtlServerFlow *handler, BattleHandlerSwapPokeParam *param);
 u8 BattleHandler_ChangeWeather(BtlServerFlow *handler, BattleHandlerChangeWeatherParam *param);
 u8 BattleHandler_GravityCheck(BtlServerFlow *handler, BattleHandlerGravityCheckParam *param);
 u8 BattleHandler_Transform(BtlServerFlow *handler, BattleHandlerTransformParam *param);
@@ -904,8 +904,8 @@ u8 BattleHandler_ChangeType(BtlServerFlow *handler, BattleHandlerChangeTypeParam
 u8 BattleHandler_AbilityChange(BtlServerFlow *handler, BattleHandlerAbilityChangeParam *param);
 BOOL func_ov167_021ad204(u16 species);
 u8 HandlerGetAlivePartyCount(BtlServerFlow *handler, u16 code, u8 *monIds);
-u8 BtlServerFlow_GetMonBattlePos(BtlServerFlow *flow, u8 monId);
-u8 *BtlServerFlow_GetHandlerWork(BtlServerFlow *flow, u32 size);
+u8 BattleServerFlow_GetMonBattlePosition(BtlServerFlow *flow, u8 monId);
+u8 *BattleServerFlow_GetHandlerWork(BtlServerFlow *flow, u32 size);
 
 u8 BattleHandler_SetMoveEffectIndex(BtlServerFlow *handler, BattleHandlerMoveEffectParam *param);
 u8 BattleHandler_SetMoveEffectEnable(BtlServerFlow *handler, BattleHandlerHeader *header);

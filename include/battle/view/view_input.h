@@ -13,8 +13,8 @@
 
 // Flags shared by input button sets and their producers.
 enum {
-    BTLV_INPUT_FLAG_CANCEL = 1,
-    BTLV_INPUT_FLAG_LATER_CANCEL = 2,
+    BATTLE_VIEW_INPUT_FLAG_CANCEL = 1,
+    BATTLE_VIEW_INPUT_FLAG_LATER_CANCEL = 2,
 };
 
 // A screen's buttons: their touch rectangles, a flag word per button (bit 0: a cancel, bit 1: a cancel for a later
@@ -47,21 +47,21 @@ typedef struct {
     u16 unk2;
     u32 unk4;
     u32 unk8;
-} BtlvInputPokeEntry;
+} BattleViewInputPokemonEntry;
 
 // Screen 1, the command screen
 typedef struct {
-    BtlvInputPokeEntry entries[2][6]; // 0x00
-    BOOL laterPoke;                   // 0x90  not the first mon to choose this turn
-    BOOL secondRow;                   // 0x94
-    u32 species[3];                   // 0x98  the party icons of the mons on the field
-    u32 forms[3];                     // 0xa4
-    u32 sexes[3];                     // 0xb0
-    s32 pokemonPosition;              // 0xbc  the battle position, halved in place from 2 on into a slot
-    u32 scdState;                     // 0xc0  the creator's scdState, which nothing reads
-    u8 launcherPoints;                // 0xc4  the Wonder Launcher's points
-    u8 ballSlide;                     // 0xc5  the ball count's slide, 0 for none
-} BtlvInputCommandParam;
+    BattleViewInputPokemonEntry entries[2][6]; // 0x00
+    BOOL laterPokemon;                         // 0x90  not the first mon to choose this turn
+    BOOL secondRow;                            // 0x94
+    u32 species[3];                            // 0x98  the party icons of the mons on the field
+    u32 forms[3];                              // 0xa4
+    u32 sexes[3];                              // 0xb0
+    s32 pokemonPosition;                       // 0xbc  the battle position, halved in place from 2 on into a slot
+    u32 lowerScreenState;                      // 0xc0  the creator's lowerScreenState, which nothing reads
+    u8 launcherPoints;                         // 0xc4  the Wonder Launcher's points
+    u8 ballSlide;                              // 0xc5  the ball count's slide, 0 for none
+} BattleViewInputCommandParam;
 
 // Screen 2, the move screen
 typedef struct {
@@ -70,25 +70,25 @@ typedef struct {
     u8 maxPP[4];     // 0x0c
     u32 pos;         // 0x10  the battle position
     BOOL noMoveInfo; // 0x14  a move's information can't be shown with L held
-} BtlvInputMoveParam;
+} BattleViewInputMoveParam;
 
 // A panel of the target screen, 12 bytes
 typedef struct {
-    u8 msgForm : 2; // the name's message, by sex mark
+    u8 messageForm : 2; // the name's message, by sex mark
     u8 selectable : 1;
     u8 iconAnim; // set as the command screen's is (1, 2 fainted, 3 a status condition), but nothing reads it
     u16 unk2;
     s16 hp; // 0: no mon in that position, or it has fainted
     s16 maxHp;
     PartyPkm *pkm;
-} BtlvInputTargetEntry;
+} BattleViewInputTargetEntry;
 
 // Screen 3, the target screen
 typedef struct {
-    BtlvInputTargetEntry mons[6];
+    BattleViewInputTargetEntry mons[6];
     u8 attackerPos; // 0x48
     u8 range;       // 0x49  the move's range
-} BtlvInputTargetParam;
+} BattleViewInputTargetParam;
 
 // Screen 4, yes or no
 typedef struct {
@@ -100,14 +100,15 @@ typedef struct {
 typedef struct {
     BattleMon *mons[3];
     BOOL moveUsable[3][4];
-} BtlvInputRotationParam;
+} BattleViewInputRotationParam;
 
-// The recorder screen's message, BtlvInputRecorderParam's mode: none, or the message 8 after it, with BG 4 scrolled
+// The recorder screen's message, BattleViewInputRecorderParam's mode: none, or the message 8 after it, with BG 4
+// scrolled
 enum {
-    BTLV_RECORDER_MSG_NONE,
-    BTLV_RECORDER_MSG_PAUSED,
-    BTLV_RECORDER_MSG_DATA_CORRUPTED,
-    BTLV_RECORDER_MSG_SKIPPING,
+    BATTLE_VIEW_RECORDER_MESSAGE_NONE,
+    BATTLE_VIEW_RECORDER_MESSAGE_PAUSED,
+    BATTLE_VIEW_RECORDER_MESSAGE_DATA_CORRUPTED,
+    BATTLE_VIEW_RECORDER_MESSAGE_SKIPPING,
 };
 
 // Screen 6, the recorder screen
@@ -118,58 +119,58 @@ typedef struct {
     s32 targetChapter;
     s32 maxChapter;
     u32 mode;
-} BtlvInputRecorderParam;
+} BattleViewInputRecorderParam;
 
 BtlvInput *BtlvInput_CreateSimple(GameData *gameData, u32 rule, PaletteFade *paletteFade, Font *font, u8 *keyCursorFlag,
                                   HeapID heapId);
-BtlvInput *BtlvInput_CreateForBattle(GameData *gameData, u32 rule, u32 battleType, PaletteFade *paletteFade, Font *font,
-                                     u8 *keyCursorFlag, u32 scdState, u8 multiMode, u32 studioMode, u32 typeCount,
-                                     u32 typeMask, BOOL noCancel, HeapID heapId);
+BtlvInput *BattleViewInput_CreateForBattle(GameData *gameData, u32 rule, u32 battleType, PaletteFade *paletteFade,
+                                           Font *font, u8 *keyCursorFlag, u32 lowerScreenState, u8 multiMode,
+                                           u32 studioMode, u32 typeCount, u32 typeMask, BOOL noCancel, HeapID heapId);
 void BtlvInput_Delete(BtlvInput *work);
 void BtlvInput_Update(BtlvInput *work);
-void BtlvInput_StartPaletteFade(BtlvInput *work, u32 mode);
-void BtlvInput_StartFadeInWithGraphics(BtlvInput *work);
-BOOL BtlvInput_IsFading(BtlvInput *work);
+void BattleViewInput_StartPaletteFade(BtlvInput *work, u32 mode);
+void BattleViewInput_StartFadeInWithGraphics(BtlvInput *work);
+BOOL BattleViewInput_IsFading(BtlvInput *work);
 // screen: 0 standby, 1 command, 2 moves, 3 target, 4 yes/no, 5 rotation, 6 recorder, 7 the recorder's buttons; param
 // is that screen's parameter struct
 void BtlvInput_SetScreen(BtlvInput *work, u32 screen, void *param);
 s32 BtlvInput_CheckInput(BtlvInput *work, const BtlvInputButtonSet *set, const BtlvInputKeyStop *stops);
-BOOL BtlvInput_FingerDemoMain(BtlvInput *work);
-BOOL BtlvInput_MoveScreenMain(BtlvInput *work, u8 *outSlot, s32 *outButton);
-BOOL BtlvInput_IsBusy(BtlvInput *work);
-u32 BtlvInput_GetScreen(BtlvInput *work);
-void BtlvInput_SetTypeIconVisible(BtlvInput *work, BOOL visible, int index, int sequence);
-void BtlvInput_StartTypeIconAnim(BtlvInput *work, int index);
-u32 BtlvInput_GetTypeMask(BtlvInput *work);
+BOOL BattleViewInput_FingerDemoMain(BtlvInput *work);
+BOOL BattleViewInput_MoveScreenMain(BtlvInput *work, u8 *outSlot, s32 *outButton);
+BOOL BattleViewInput_IsBusy(BtlvInput *work);
+u32 BattleViewInput_GetScreen(BtlvInput *work);
+void BattleViewInput_SetTypeIconVisible(BtlvInput *work, BOOL visible, int index, int sequence);
+void BattleViewInput_StartTypeIconAnim(BtlvInput *work, int index);
+u32 BattleViewInput_GetTypeMask(BtlvInput *work);
 
 // The screen selected by SetScreen and returned by GetScreen; param is the matching screen parameter struct.
 enum {
     BTLV_INPUT_SCREEN_STANDBY = 0,
-    BTLV_INPUT_SCREEN_COMMAND = 1,
-    BTLV_INPUT_SCREEN_MOVES = 2,
-    BTLV_INPUT_SCREEN_TARGET = 3,
+    BATTLE_VIEW_INPUT_SCREEN_COMMAND = 1,
+    BATTLE_VIEW_INPUT_SCREEN_MOVES = 2,
+    BATTLE_VIEW_INPUT_SCREEN_TARGET = 3,
     BTLV_INPUT_SCREEN_YES_NO = 4,
-    BTLV_INPUT_SCREEN_ROTATION = 5,
-    BTLV_INPUT_SCREEN_RECORDER = 6,
-    BTLV_INPUT_SCREEN_RECORDER_BUTTONS = 7,
+    BATTLE_VIEW_INPUT_SCREEN_ROTATION = 5,
+    BATTLE_VIEW_INPUT_SCREEN_RECORDER = 6,
+    BATTLE_VIEW_INPUT_SCREEN_RECORDER_BUTTONS = 7,
 };
 
 // Fade state maintained by the input fade starters and cleared by their task end.
 enum {
-    BTLV_INPUT_FADE_NONE = 0,
-    BTLV_INPUT_FADE_OUT = 1,
-    BTLV_INPUT_FADE_IN = 2,
+    BATTLE_VIEW_INPUT_FADE_NONE = 0,
+    BATTLE_VIEW_INPUT_FADE_OUT = 1,
+    BATTLE_VIEW_INPUT_FADE_IN = 2,
 };
 
 // MoveScreenMain results beyond the four move slots; the rotation buttons are ordered by their touch rectangles.
 enum {
-    BTLV_INPUT_MOVE_CANCEL = 4,
-    BTLV_INPUT_MOVE_ROTATE_LEFT = 5,
-    BTLV_INPUT_MOVE_ROTATE_RIGHT = 6,
-    BTLV_INPUT_MOVE_STRUGGLE = 7,
+    BATTLE_VIEW_INPUT_MOVE_CANCEL = 4,
+    BATTLE_VIEW_INPUT_MOVE_ROTATE_LEFT = 5,
+    BATTLE_VIEW_INPUT_MOVE_ROTATE_RIGHT = 6,
+    BATTLE_VIEW_INPUT_MOVE_STRUGGLE = 7,
 };
 
 // The selected move is requested with L held.
-#define BTLV_INPUT_MOVE_INFO_FLAG 0x8000
+#define BATTLE_VIEW_INPUT_MOVE_INFO_FLAG 0x8000
 
 #endif // POKEBW2_BATTLE_VIEW_VIEW_INPUT_H

@@ -26,21 +26,21 @@ typedef struct {
     u32 chars;        // 0x4
     u32 palette;      // 0x8
     u32 cellAnims;    // 0xc
-} BtlvClactEntry;
+} BattleViewCellActorEntry;
 
 // 0x1c8 bytes
 struct BtlvClact {
-    TCBManager *tcbManager;    // 0x000
-    CellActorUnit *unit;       // 0x004
-    BtlvClactEntry entries[3]; // 0x008  the effects' actors
+    TCBManager *tcbManager;              // 0x000
+    CellActorUnit *unit;                 // 0x004
+    BattleViewCellActorEntry entries[3]; // 0x008  the effects' actors
     // 0x038  the turn gauge: its left end, which holds the resources of all the gauge's and the popup's actors, a
     // cell per turn and its right end
-    BtlvClactEntry gauge[22];
-    BtlvClactEntry popup[2]; // 0x198  the popup and the message drawn into the gauge's characters
-    u32 moveFlags;           // 0x1b8  bit n: entries[n] moves, bit 31: the popup shows
-    u32 scaleFlags;          // 0x1bc  bit n: entries[n] scales
-    u32 studioMode;          // 0x1c0  BTL_STUDIO_MODE_*: a film has the gauge, a playback no effect actors
-    HeapID heapId;           // 0x1c4
+    BattleViewCellActorEntry gauge[22];
+    BattleViewCellActorEntry popup[2]; // 0x198  the popup and the message drawn into the gauge's characters
+    u32 moveFlags;                     // 0x1b8  bit n: entries[n] moves, bit 31: the popup shows
+    u32 scaleFlags;                    // 0x1bc  bit n: entries[n] scales
+    u32 studioMode;                    // 0x1c0  BTL_STUDIO_MODE_*: a film has the gauge, a playback no effect actors
+    HeapID heapId;                     // 0x1c4
 };
 
 // A move or scaling of an actor, 0x50 bytes. The popup's task uses it too, with the message in index and its state
@@ -50,29 +50,29 @@ typedef struct {
     VecFx32 value;        // 0x04
     int index;            // 0x10
     BtlvEffToolMove move; // 0x14
-} BtlvClactMove;
+} BattleViewCellActorMove;
 
 #define POPUP_SHOWING (1 << 31)
 
 // The popup waits for its animation, hides both actors, then removes its task.
 enum {
-    POPUP_SEQ_WAIT_ANIMATION = 0,
-    POPUP_SEQ_HIDE = 1,
-    POPUP_SEQ_REMOVE = 2,
-    POPUP_SEQ_DONE = 3,
+    POPUP_SEQUENCE_WAIT_ANIMATION = 0,
+    POPUP_SEQUENCE_HIDE = 1,
+    POPUP_SEQUENCE_REMOVE = 2,
+    POPUP_SEQUENCE_DONE = 3,
 };
 
-static void BtlvClact_InitGauge(BtlvClact *wk);
-static void BtlvClact_ExitGauge(BtlvClact *wk);
-static void BtlvClact_AddMoveTask(BtlvClact *wk, int index, int type, VecFx32 *start, VecFx32 *end, int frames,
-                                  int wait, int count, TCBFunc func, void (*endFunc)(TCB *tcb));
-static void BtlvClact_MoveTask(TCB *tcb, void *data);
-static void BtlvClact_MoveTaskEnd(TCB *tcb);
-static void BtlvClact_ScaleTask(TCB *tcb, void *data);
-static void BtlvClact_ScaleTaskEnd(TCB *tcb);
-static void BtlvClact_PopupTask(TCB *tcb, void *data);
-static void BtlvClact_StartPopupTask(BtlvClact *wk, int number);
-static void BtlvClact_PrintPopupMessage(BtlvClact *wk, int number, Font *font);
+static void BattleViewCellActor_InitGauge(BtlvClact *wk);
+static void BattleViewCellActor_ExitGauge(BtlvClact *wk);
+static void BattleViewCellActor_AddMoveTask(BtlvClact *wk, int index, int type, VecFx32 *start, VecFx32 *end,
+                                            int frames, int wait, int count, TCBFunc func, void (*endFunc)(TCB *tcb));
+static void BattleViewCellActor_MoveTask(TCB *tcb, void *data);
+static void BattleViewCellActor_MoveTaskEnd(TCB *tcb);
+static void BattleViewCellActor_ScaleTask(TCB *tcb, void *data);
+static void BattleViewCellActor_ScaleTaskEnd(TCB *tcb);
+static void BattleViewCellActor_PopupTask(TCB *tcb, void *data);
+static void BattleViewCellActor_StartPopupTask(BtlvClact *wk, int number);
+static void BattleViewCellActor_PrintPopupMessage(BtlvClact *wk, int number, Font *font);
 
 static const ClActorSetup GAUGE_ACTOR_SETUP = { 16, 16, 0, 0, 0 };
 static const ClActorSetupEx EFFECT_ACTOR_SETUP = { { 0, 0, 0, 0, 1 }, { 0, 0 }, FX32_ONE, FX32_ONE, 0, 1 };
@@ -85,14 +85,14 @@ BtlvClact *BtlvClact_Create(TCBManager *tcbManager, HeapID heapId, u32 studioMod
     wk->heapId = heapId;
     wk->studioMode = studioMode;
     wk->unit = ClActUnit_Create(25, 0, heapId);
-    BtlvClact_InitGauge(wk);
+    BattleViewCellActor_InitGauge(wk);
     return wk;
 }
 
 void BtlvClact_Delete(BtlvClact *wk) {
     int i;
 
-    BtlvClact_ExitGauge(wk);
+    BattleViewCellActor_ExitGauge(wk);
     for (i = 0; i < 3; i++) {
         if (wk->entries[i].actor != NULL) {
             BtlvClact_DeleteActor(wk, i);
@@ -149,7 +149,7 @@ int BtlvClact_AddActorEx(BtlvClact *wk, u32 arcId, u32 charFileId, u32 plttFileI
     return i;
 }
 
-static void BtlvClact_InitGauge(BtlvClact *wk) {
+static void BattleViewCellActor_InitGauge(BtlvClact *wk) {
     ClActorSetup setup = GAUGE_ACTOR_SETUP;
     ClActorSetupEx setupEx = POPUP_ACTOR_SETUP;
     ArcTool *arc;
@@ -237,7 +237,7 @@ void BtlvClact_DeleteActor(BtlvClact *wk, int index) {
     }
 }
 
-static void BtlvClact_ExitGauge(BtlvClact *wk) {
+static void BattleViewCellActor_ExitGauge(BtlvClact *wk) {
     int i;
 
     if (wk->studioMode == BTL_STUDIO_MODE_FILM) {
@@ -281,8 +281,8 @@ void BtlvClact_StartMove(BtlvClact *wk, int index, int type, ClActorPos *pos, in
             end.y += start.y;
             end.z += start.z;
         }
-        BtlvClact_AddMoveTask(wk, index, type, &start, &end, frames, wait, count, BtlvClact_MoveTask,
-                              BtlvClact_MoveTaskEnd);
+        BattleViewCellActor_AddMoveTask(wk, index, type, &start, &end, frames, wait, count,
+                                        BattleViewCellActor_MoveTask, BattleViewCellActor_MoveTaskEnd);
         wk->moveFlags |= 1 << index;
     }
 }
@@ -294,8 +294,8 @@ void BtlvClact_StartScale(BtlvClact *wk, int index, int type, VecFx32 *scale, in
         start.x = FX32_ONE;
         start.y = FX32_ONE;
         start.z = FX32_ONE;
-        BtlvClact_AddMoveTask(wk, index, type, &start, scale, frames, wait, count, BtlvClact_ScaleTask,
-                              BtlvClact_ScaleTaskEnd);
+        BattleViewCellActor_AddMoveTask(wk, index, type, &start, scale, frames, wait, count,
+                                        BattleViewCellActor_ScaleTask, BattleViewCellActor_ScaleTaskEnd);
         wk->scaleFlags |= 1 << index;
     }
 }
@@ -316,14 +316,14 @@ void BtlvClact_StartPalFade(BtlvClact *wk, int index, u8 start, u8 end, s8 delay
     }
 }
 
-BOOL BtlvClact_IsPopupShowing(BtlvClact *wk) {
+BOOL BattleViewCellActor_IsPopupShowing(BtlvClact *wk) {
     return wk->moveFlags & POPUP_SHOWING;
 }
 
-static void BtlvClact_AddMoveTask(BtlvClact *wk, int index, int type, VecFx32 *start, VecFx32 *end, int frames,
-                                  int wait, int count, TCBFunc func, void (*endFunc)(TCB *tcb)) {
-    BtlvClactMove *task =
-        GFL_HeapAllocate(HEAPID_TAIL(wk->heapId), sizeof(BtlvClactMove), FALSE, "btlv_clact.c", 0x277);
+static void BattleViewCellActor_AddMoveTask(BtlvClact *wk, int index, int type, VecFx32 *start, VecFx32 *end,
+                                            int frames, int wait, int count, TCBFunc func, void (*endFunc)(TCB *tcb)) {
+    BattleViewCellActorMove *task =
+        GFL_HeapAllocate(HEAPID_TAIL(wk->heapId), sizeof(BattleViewCellActorMove), FALSE, "btlv_clact.c", 0x277);
 
     task->wk = wk;
     task->index = index;
@@ -362,8 +362,8 @@ static void BtlvClact_AddMoveTask(BtlvClact *wk, int index, int type, VecFx32 *s
     BtlvEffect_AddTask(GFL_TCBMgrAddTask(wk->tcbManager, func, task, 0), endFunc, BTLV_EFFECT_TASK_PERSISTENT);
 }
 
-static void BtlvClact_MoveTask(TCB *tcb, void *data) {
-    BtlvClactMove *task = data;
+static void BattleViewCellActor_MoveTask(TCB *tcb, void *data) {
+    BattleViewCellActorMove *task = data;
     BtlvClact *wk = task->wk;
     BOOL done = BtlvEffTool_Move(&task->move, &task->value);
     ClActorPos pos;
@@ -376,14 +376,14 @@ static void BtlvClact_MoveTask(TCB *tcb, void *data) {
     }
 }
 
-static void BtlvClact_MoveTaskEnd(TCB *tcb) {
-    BtlvClactMove *task = GFL_TCBGetData(tcb);
+static void BattleViewCellActor_MoveTaskEnd(TCB *tcb) {
+    BattleViewCellActorMove *task = GFL_TCBGetData(tcb);
 
     task->wk->moveFlags &= (1 << task->index) ^ 0xffffffff;
 }
 
-static void BtlvClact_ScaleTask(TCB *tcb, void *data) {
-    BtlvClactMove *task = data;
+static void BattleViewCellActor_ScaleTask(TCB *tcb, void *data) {
+    BattleViewCellActorMove *task = data;
     BtlvClact *wk = task->wk;
     BOOL done = BtlvEffTool_Move(&task->move, &task->value);
     ClActorScale scale;
@@ -397,27 +397,27 @@ static void BtlvClact_ScaleTask(TCB *tcb, void *data) {
     }
 }
 
-static void BtlvClact_ScaleTaskEnd(TCB *tcb) {
-    BtlvClactMove *task = GFL_TCBGetData(tcb);
+static void BattleViewCellActor_ScaleTaskEnd(TCB *tcb) {
+    BattleViewCellActorMove *task = GFL_TCBGetData(tcb);
 
     task->wk->scaleFlags &= (1 << task->index) ^ 0xffffffff;
 }
 
-static void BtlvClact_PopupTask(TCB *tcb, void *data) {
-    BtlvClactMove *task = data;
+static void BattleViewCellActor_PopupTask(TCB *tcb, void *data) {
+    BattleViewCellActorMove *task = data;
 
     switch (task->move.count) {
-    case POPUP_SEQ_WAIT_ANIMATION:
+    case POPUP_SEQUENCE_WAIT_ANIMATION:
         if (ClActor_IsAnimActive(task->wk->popup[0].actor) == FALSE) {
             task->move.count++;
         }
         break;
-    case POPUP_SEQ_HIDE:
+    case POPUP_SEQUENCE_HIDE:
         ClActor_SetVisible(task->wk->popup[0].actor, FALSE);
         ClActor_SetVisible(task->wk->popup[1].actor, FALSE);
         task->move.count++;
         break;
-    case POPUP_SEQ_REMOVE:
+    case POPUP_SEQUENCE_REMOVE:
         // BUG: The task's work is read after it is freed
 #ifdef BUGFIX
         task->wk->moveFlags &= ~POPUP_SHOWING;
@@ -429,39 +429,39 @@ static void BtlvClact_PopupTask(TCB *tcb, void *data) {
         task->wk->moveFlags &= ~POPUP_SHOWING;
 #endif
         break;
-    case POPUP_SEQ_DONE:
+    case POPUP_SEQUENCE_DONE:
         break;
     }
 }
 
-static void BtlvClact_StartPopupTask(BtlvClact *wk, int number) {
-    BtlvClactMove *task =
-        GFL_HeapAllocate(HEAPID_TAIL(wk->heapId), sizeof(BtlvClactMove), FALSE, "btlv_clact.c", 0x2f8);
+static void BattleViewCellActor_StartPopupTask(BtlvClact *wk, int number) {
+    BattleViewCellActorMove *task =
+        GFL_HeapAllocate(HEAPID_TAIL(wk->heapId), sizeof(BattleViewCellActorMove), FALSE, "btlv_clact.c", 0x2f8);
 
     task->wk = wk;
     task->index = number;
     task->move.wait = 0;
-    task->move.count = POPUP_SEQ_WAIT_ANIMATION;
-    GFL_TCBMgrAddTask(wk->tcbManager, BtlvClact_PopupTask, task, 0);
+    task->move.count = POPUP_SEQUENCE_WAIT_ANIMATION;
+    GFL_TCBMgrAddTask(wk->tcbManager, BattleViewCellActor_PopupTask, task, 0);
     wk->moveFlags |= POPUP_SHOWING;
 }
 
-void BtlvClact_ShowPopup(BtlvClact *wk, int number, Font *font) {
+void BattleViewCellActor_ShowPopup(BtlvClact *wk, int number, Font *font) {
     ClActor_SetVisible(wk->popup[0].actor, TRUE);
     ClActor_RestartAnim(wk->popup[0].actor);
     ClActor_SetVisible(wk->popup[1].actor, TRUE);
     ClActor_RestartAnim(wk->popup[1].actor);
-    BtlvClact_PrintPopupMessage(wk, number, font);
-    BtlvClact_StartPopupTask(wk, number);
+    BattleViewCellActor_PrintPopupMessage(wk, number, font);
+    BattleViewCellActor_StartPopupTask(wk, number);
 }
 
 // Draws the message into the gauge's characters, centered on a bitmap 8 by 2 tiles
-static void BtlvClact_PrintPopupMessage(BtlvClact *wk, int number, Font *font) {
+static void BattleViewCellActor_PrintPopupMessage(BtlvClact *wk, int number, Font *font) {
     StrBuf *stringBuffer = GFL_StrBufCreate(10, wk->heapId);
     GFLBitmap *bitmap = GFL_BitmapCreate(8, 2, 0x20, wk->heapId);
     int width;
 
-    BtlString_FormatStdMsg(stringBuffer, number + 0xc9, 0);
+    BattleString_FormatStdMessage(stringBuffer, number + 0xc9, 0);
     width = GFL_FontGetBlockWidth(stringBuffer, font, 0);
     GFL_BitmapFill(bitmap, 0xff);
     GFL_TextRendererDrawToBitmapEx(bitmap, 32 - width / 2, 0, stringBuffer, font, 0x1d0f);

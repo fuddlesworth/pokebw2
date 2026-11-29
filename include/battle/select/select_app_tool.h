@@ -16,24 +16,24 @@ typedef struct {
     CellActor *corners[4];
     u16 heapId;
     BOOL visible;
-} BAppCursor;
+} BattleAppCursor;
 
-// Ends the lists of window indices of BAppTool_QueueWindowScreens
-#define BAPP_TOOL_WINDOW_LIST_END 0xff
+// Ends the lists of window indices of BattleAppTool_QueueWindowScreens
+#define BATTLE_APP_TOOL_WINDOW_LIST_END 0xff
 
-BAppCursor *BAppCursor_Create(HeapID heapId);
-void BAppCursor_Delete(BAppCursor *cursor);
+BattleAppCursor *BattleAppCursor_Create(HeapID heapId);
+void BattleAppCursor_Delete(BattleAppCursor *cursor);
 // The corners use the animation sequences 0 to 3 of the resources
-void BAppCursor_CreateActors(BAppCursor *cursor, CellActorUnit *unit, u32 chars, u32 palette, u32 cellAnims);
-void BAppCursor_DeleteActors(BAppCursor *cursor);
-void BAppCursor_SetVisible(BAppCursor *cursor, BOOL visible);
+void BattleAppCursor_CreateActors(BattleAppCursor *cursor, CellActorUnit *unit, u32 chars, u32 palette, u32 cellAnims);
+void BattleAppCursor_DeleteActors(BattleAppCursor *cursor);
+void BattleAppCursor_SetVisible(BattleAppCursor *cursor, BOOL visible);
 // Puts the corners around the position, x and y being its center
-void BAppCursor_SetPos(BAppCursor *cursor, const CursorMoveData *pos);
+void BattleAppCursor_SetPosition(BattleAppCursor *cursor, const CursorMoveData *pos);
 // Copies a window's screen at the next VBlank
-void BAppTool_QueueWindowScreen(PrintWindow *printWindow);
-// BAppTool_QueueWindowScreen on the windows of a list of indices that ends with BAPP_TOOL_WINDOW_LIST_END
-void BAppTool_QueueWindowScreens(PrintWindow *printWindows, const u8 *list);
+void BattleAppTool_QueueWindowScreen(PrintWindow *printWindow);
+// BattleAppTool_QueueWindowScreen on the windows of a list of indices that ends with BATTLE_APP_TOOL_WINDOW_LIST_END
+void BattleAppTool_QueueWindowScreens(PrintWindow *printWindows, const u8 *list);
 // Runs the print queue and flushes the count windows that it has printed
-void BAppTool_FlushPrintWindows(PrintWindow *printWindows, PrintQueue *queue, u32 count);
+void BattleAppTool_FlushPrintWindows(PrintWindow *printWindows, PrintQueue *queue, u32 count);
 
 #endif // POKEBW2_BATTLE_SELECT_SELECT_APP_TOOL_H

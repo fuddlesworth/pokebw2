@@ -36,320 +36,339 @@
 #include "system/ui/ui_text_speed.h"
 
 // The work of btlv_scu.c, the message and command unit of the battle display, recovered from its accesses in
-// BtlvScu_Create through BtlvScu_ClearMsgWin. BtlvScu_Create allocates it with
-// GFL_HeapAllocate(heapId, 0x180, TRUE, <btlv_scu.c>, 351). Swan has no names for this file; the names are ours, from
-// use.
+// BattleViewUpperScreen_Create through BattleViewUpperScreen_ClearMessageWindow. BattleViewUpperScreen_Create allocates
+// it with GFL_HeapAllocate(heapId, 0x180, TRUE, <btlv_scu.c>, 351). Swan has no names for this file; the names are
+// ours, from use.
 
-// The states of a BtlvScuWinFade
+// The states of a BattleViewUpperScreenWindowFade
 enum {
-    BTLV_SCU_WIN_FADE_SHOWN,
-    BTLV_SCU_WIN_FADE_HIDING,
-    BTLV_SCU_WIN_FADE_HIDDEN,
-    BTLV_SCU_WIN_FADE_SHOWING,
-    BTLV_SCU_WIN_FADE_SHOW_REQUESTED,
+    BATTLE_VIEW_UPPER_SCREEN_WINDOW_FADE_SHOWN,
+    BATTLE_VIEW_UPPER_SCREEN_WINDOW_FADE_HIDING,
+    BATTLE_VIEW_UPPER_SCREEN_WINDOW_FADE_HIDDEN,
+    BATTLE_VIEW_UPPER_SCREEN_WINDOW_FADE_SHOWING,
+    BATTLE_VIEW_UPPER_SCREEN_WINDOW_FADE_SHOW_REQUESTED,
 };
 
-// A window faded in and out by the BG1 alpha blend, its coefficients in fx32 (BtlvScuWinFade_Init, 021d3718,
-// 021d3748, 021d3798)
-typedef struct BtlvScuWinFade {
-    BmpWin *window; // 0x00
-    fx32 ev1;       // 0x04 the coefficient of the window, 31 shown and 0 hidden
-    fx32 ev2;       // 0x08 the coefficient of the background, 7 shown and 16 hidden
-    fx32 ev1Step;   // 0x0C
-    fx32 ev2Step;   // 0x10
-    u8 state;       // 0x14 a BTLV_SCU_WIN_FADE_*
-    u8 frames;      // 0x15 frames left of the fade, 6 at its start
-} BtlvScuWinFade;   // size 0x18
+// A window faded in and out by the BG1 alpha blend, its coefficients in fx32 (BattleViewUpperScreenWindowFade_Init,
+// 021d3718, 021d3748, 021d3798)
+typedef struct BattleViewUpperScreenWindowFade {
+    BmpWin *window;                // 0x00
+    fx32 ev1;                      // 0x04 the coefficient of the window, 31 shown and 0 hidden
+    fx32 ev2;                      // 0x08 the coefficient of the background, 7 shown and 16 hidden
+    fx32 ev1Step;                  // 0x0C
+    fx32 ev2Step;                  // 0x10
+    u8 state;                      // 0x14 a BTLV_SCU_WIN_FADE_*
+    u8 frames;                     // 0x15 frames left of the fade, 6 at its start
+} BattleViewUpperScreenWindowFade; // size 0x18
 
-// The HP gauge of a battle position (BtlvScuGauge_Init, 021d3950, 021d3974, 021d398c)
-typedef struct BtlvScuGauge {
-    BattleMon *mon;  // 0x00
-    BtlvScu *scu;    // 0x04
-    u8 pos;          // 0x08
-    u8 viewPosition; // 0x09 BattlePosToViewPos of pos
-    u8 shown;        // 0x0A set once BtlvEffect_AddGauge shows it, cleared with BtlvEffect_DelGauge
-    u8 active;       // 0x0B the position exists in this battle style
-} BtlvScuGauge;      // size 0x0C
+// The HP gauge of a battle position (BattleViewUpperScreenGauge_Init, 021d3950, 021d3974, 021d398c)
+typedef struct BattleViewUpperScreenGauge {
+    BattleMon *mon;           // 0x00
+    BtlvScu *upperScreen;     // 0x04
+    u8 pos;                   // 0x08
+    u8 viewPosition;          // 0x09 BattlePositionToViewPosition of pos
+    u8 shown;                 // 0x0A set once BtlvEffect_AddGauge shows it, cleared with BtlvEffect_DelGauge
+    u8 active;                // 0x0B the position exists in this battle style
+} BattleViewUpperScreenGauge; // size 0x0C
 
-// An ability pop-up, one for each side, on BG2 or BG3 (BtlvScu_InitAbilityWins, and 021d3bb4 through 021d3f4c)
-typedef struct BtlvScuAbilityWin {
-    BtlvScu *scu;      // 0x00
-    GFLBitmap *bitmap; // 0x04 18x4 characters
-    u16 ability;       // 0x08 GetBattleMonStat(mon, BATTLEMON_ABILITY)
-    u8 side;           // 0x0A the index, 0 or 1, from BtlvScu_GetSide
-    u8 bg;             // 0x0B 2, or 3 for side 1
-    u8 monId;          // 0x0C 0x1F while none
-    u8 seq;            // 0x0D
-    void *chars;       // 0x10 the 0x900 bytes of BtlvScu.abilityChars for this side
-    fx32 scrollX;      // 0x14
-    fx32 scrollStep;   // 0x18
-    u32 charOffset;    // 0x1C abilityCharOffset + side * 0x48
-    u8 timer;          // 0x20
-    u8 count;          // 0x21 the line drawn, then the blend level
-    u8 shown : 1;      // 0x22 bit 0
-    u8 flash : 1;      // 0x22 bit 1, the last argument of BtlvScuAbilityWin_StartShow: go on to the palette flash
-} BtlvScuAbilityWin;   // size 0x24
+// An ability pop-up, one for each side, on BG2 or BG3 (BattleViewUpperScreen_InitAbilityWins, and 021d3bb4 through
+// 021d3f4c)
+typedef struct BattleViewUpperScreenAbilityWindow {
+    BtlvScu *upperScreen; // 0x00
+    GFLBitmap *bitmap;    // 0x04 18x4 characters
+    u16 ability;          // 0x08 GetBattleMonStat(mon, BATTLEMON_ABILITY)
+    u8 side;              // 0x0A the index, 0 or 1, from BattleViewUpperScreen_GetSide
+    u8 bg;                // 0x0B 2, or 3 for side 1
+    u8 monId;             // 0x0C 0x1F while none
+    u8 seq;               // 0x0D
+    void *chars;          // 0x10 the 0x900 bytes of BtlvScu.abilityChars for this side
+    fx32 scrollX;         // 0x14
+    fx32 scrollStep;      // 0x18
+    u32 charOffset;       // 0x1C abilityCharOffset + side * 0x48
+    u8 timer;             // 0x20
+    u8 count;             // 0x21 the line drawn, then the blend level
+    u8 shown : 1;         // 0x22 bit 0
+    u8 flash : 1; // 0x22 bit 1, the last argument of BattleViewUpperScreenAbilityWindow_StartShow: go on to the palette
+                  // flash
+} BattleViewUpperScreenAbilityWindow; // size 0x24
 
 struct BtlvScu {
-    BmpWin *msgWin;                    // 0x000 BG1
-    GFLBitmap *msgBitmap;              // 0x004
-    BmpWin *statWin;                   // 0x008 the level-up stats window, BG3
-    GFLBitmap *statBitmap;             // 0x00C
-    u32 statFrameCharOffset;           // 0x010 the characters of file 0x1EB, the frame of statWin
-    u32 abilityCharOffset;             // 0x014 the characters of file 0x1E3, the ability pop-ups
-    PrintQueue *printQueue;            // 0x018
-    PrintWindow printWindow;           // 0x01C PrintWindow_Init(.., msgWin) runs before msgWin exists: window is NULL
-    Font *font;                        // 0x024
-    Font *smallFont;                   // 0x028 the font of the ability pop-ups
-    TCBExManager *tcbManager;          // 0x02C
-    PrintStream *printStream;          // 0x030
-    StrBuf *stringBuffer;              // 0x034 0x400 characters
-    StrBuf *abilityStrbuf;             // 0x038 0x180 characters
-    StrBuf *lineStrbuf;                // 0x03C 0x180 characters, a line of abilityStrbuf
-    u8 taskCount;                      // 0x040 tasks of BtlvScu_StartChangeMon, 021d35e0, 021d363c, 021d3830
-    u8 gaugeShowTaskCount;             // 0x041 tasks of BtlvScu_StartMemberIn
-    u8 gaugeHideTaskCount;             // 0x042 tasks of BtlvScu_StartMemberOut
-    u8 padding043[5];                  // 0x043 never accessed
-    BtlvScuGauge gauges[6];            // 0x048 by battle position
-    BtlvScuAbilityWin abilityWins[2];  // 0x090 by side
+    BmpWin *msgWin;              // 0x000 BG1
+    GFLBitmap *messageBitmap;    // 0x004
+    BmpWin *statWindow;          // 0x008 the level-up stats window, BG3
+    GFLBitmap *statBitmap;       // 0x00C
+    u32 statFrameCharOffset;     // 0x010 the characters of file 0x1EB, the frame of statWindow
+    u32 abilityCharOffset;       // 0x014 the characters of file 0x1E3, the ability pop-ups
+    PrintQueue *printQueue;      // 0x018
+    PrintWindow printWindow;     // 0x01C PrintWindow_Init(.., msgWin) runs before msgWin exists: window is NULL
+    Font *font;                  // 0x024
+    Font *smallFont;             // 0x028 the font of the ability pop-ups
+    TCBExManager *tcbManager;    // 0x02C
+    PrintStream *printStream;    // 0x030
+    StrBuf *stringBuffer;        // 0x034 0x400 characters
+    StrBuf *abilityStringBuffer; // 0x038 0x180 characters
+    StrBuf *lineStringBuffer;    // 0x03C 0x180 characters, a line of abilityStringBuffer
+    u8 taskCount;                // 0x040 tasks of BattleViewUpperScreen_StartChangeMon, 021d35e0, 021d363c, 021d3830
+    u8 gaugeShowTaskCount;       // 0x041 tasks of BattleViewUpperScreen_StartMemberIn
+    u8 gaugeHideTaskCount;       // 0x042 tasks of BattleViewUpperScreen_StartMemberOut
+    u8 padding043[5];            // 0x043 never accessed
+    BattleViewUpperScreenGauge gauges[6];              // 0x048 by battle position
+    BattleViewUpperScreenAbilityWindow abilityWins[2]; // 0x090 by side
     void *abilityCharFile;             // 0x0D8 the file GFL_G2DIOReadBGNCGR reads, freed with GFL_HeapFree
     NNSG2dCharacterData *abilityChars; // 0x0DC
-    BtlvSubProc subProc;               // 0x0E0
+    BattleViewSubProc subProc;         // 0x0E0
     u8 work[0x40];                     // 0x0F0 the work of the running procedure, one of the types below
     BtlvCore *core;                    // 0x130 only stored
     BtlMainModule *mainModule;         // 0x134
-    BtlPokeCon *pokeCon;               // 0x138
+    BtlPokeCon *pokemonCon;            // 0x138
     HeapID heapId;                     // 0x13C
-    u8 printedAtOnce;                  // 0x13E set by BtlvScu_PrintMsgAtOnce: the window is neither cleared nor
-                                       //       streamed
-    u8 msgSeq;                         // 0x13F the state of BtlvScu_WaitMsg, BTLV_SCU_MSG_SEQ_DONE when done
-    u8 clientId;                       // 0x140 only stored
-    u8 msgFinished;                    // 0x141 set when the stream reports PRINT_STREAM_DONE, read and cleared by
-                                       //       BtlvScu_IsMsgFinished
-    u32 streamState;                   // 0x144 PrintStream_GetState
-    u16 waitTimer;                     // 0x148
-    u16 pageWait;                      // 0x14A the wait after a paused page
-    u16 endWait;                       // 0x14C the wait after the last page
-    u8 unk14E;                         // 0x14E only cleared, in BtlvScu_Create
-    u8 encountStep;                    // 0x14F the step through the tables of the encounter procedures
-    u8 recPlay;               // 0x150 the argument of BtlvScu_StartEncount, a recorded battle: skip the encounter
-    BtlvScuWinFade msgFade;   // 0x154
-    BattleMon *levelUpMon;    // 0x16C
+    u8 printedAtOnce;   // 0x13E set by BattleViewUpperScreen_PrintMessageAtOnce: the window is neither cleared nor
+                        //       streamed
+    u8 messageSequence; // 0x13F the state of BattleViewUpperScreen_WaitMessage,
+                        // BATTLE_VIEW_UPPER_SCREEN_MESSAGE_SEQUENCE_DONE when done
+    u8 clientId;        // 0x140 only stored
+    u8 messageFinished; // 0x141 set when the stream reports PRINT_STREAM_DONE, read and cleared by
+                        //       BattleViewUpperScreen_IsMessageFinished
+    u32 streamState;    // 0x144 PrintStream_GetState
+    u16 waitTimer;      // 0x148
+    u16 pageWait;       // 0x14A the wait after a paused page
+    u16 endWait;        // 0x14C the wait after the last page
+    u8 unk14E;          // 0x14E only cleared, in BattleViewUpperScreen_Create
+    u8 encounterStep;   // 0x14F the step through the tables of the encounter procedures
+    u8 recPlay; // 0x150 the argument of BattleViewUpperScreen_StartEncounter, a recorded battle: skip the encounter
+    BattleViewUpperScreenWindowFade messageFade; // 0x154
+    BattleMon *levelUpMon;                       // 0x16C
     BattleMonLevelUp levelUp; // 0x170 the gains, then the new stats, which BattleMon_GetSrcStats writes over
 }; // size 0x180
 
 // The works of the procedures, which cast scu->work
 
-// One mon: BtlvScu_EncountWildSingle (wild single), 021d15f8 (trainer single), 021d215c, 021d26c4
-typedef struct BtlvScuSingleWork {
+// One mon: BattleViewUpperScreen_EncounterWildSingle (wild single), 021d15f8 (trainer single), 021d215c, 021d26c4
+typedef struct BattleViewUpperScreenSingleWork {
     BattleMon *mon;  // 0x00
-    u8 pos;          // 0x04 ViewPosToBattlePos of viewPosition
+    u8 pos;          // 0x04 ViewPositionToBattlePosition of viewPosition
     u8 viewPosition; // 0x05
     u8 monId;        // 0x06
     u8 clientId;     // 0x07 of the trainer, or of the player
     u8 opponentId;   // 0x08 GetOpponentClientID(mainModule, playerClientId, 0), the trainer of the message
-} BtlvScuSingleWork; // size 0x0C
+} BattleViewUpperScreenSingleWork; // size 0x0C
 
-// Two wild mons: BtlvScu_EncountWildDouble, 021d1d64. The arrays are in another order than in BtlvScuDoubleWork
-typedef struct BtlvScuWildDoubleWork {
-    BattleMon *mons[2];  // 0x00
-    u8 monIds[2];        // 0x08
-    u8 pos[2];           // 0x0A
-    u8 viewPosition[2];  // 0x0C
-    u8 padding0E;        // 0x0E never accessed
-    u8 clientId;         // 0x0F
-} BtlvScuWildDoubleWork; // size 0x10
+// Two wild mons: BattleViewUpperScreen_EncounterWildDouble, 021d1d64. The arrays are in another order than in
+// BattleViewUpperScreenDoubleWork
+typedef struct BattleViewUpperScreenWildDoubleWork {
+    BattleMon *mons[2];                // 0x00
+    u8 monIds[2];                      // 0x08
+    u8 pos[2];                         // 0x0A
+    u8 viewPosition[2];                // 0x0C
+    u8 padding0E;                      // 0x0E never accessed
+    u8 clientId;                       // 0x0F
+} BattleViewUpperScreenWildDoubleWork; // size 0x10
 
-// Two mons sent out together: BtlvScu_StepEnemySendOutDoubleOneTrainer, 021d23d4, 021d2820, 021d29bc
-typedef struct BtlvScuDoubleWork {
-    BattleMon *mons[2]; // 0x00
-    u8 pos[2];          // 0x08
-    u8 viewPosition[2]; // 0x0A
-    u8 monIds[2];       // 0x0C
-    u8 count;           // 0x0E of the mons not fainted
-    u8 clientId;        // 0x0F
-} BtlvScuDoubleWork;    // size 0x10
+// Two mons sent out together: BattleViewUpperScreen_StepEnemySendOutDoubleOneTrainer, 021d23d4, 021d2820, 021d29bc
+typedef struct BattleViewUpperScreenDoubleWork {
+    BattleMon *mons[2];            // 0x00
+    u8 pos[2];                     // 0x08
+    u8 viewPosition[2];            // 0x0A
+    u8 monIds[2];                  // 0x0C
+    u8 count;                      // 0x0E of the mons not fainted
+    u8 clientId;                   // 0x0F
+} BattleViewUpperScreenDoubleWork; // size 0x10
 
-// Three: BtlvScu_StepEnemySendOutTriple, 021d2b88
-typedef struct BtlvScuTripleWork {
-    BattleMon *mons[3]; // 0x00
-    u8 pos[3];          // 0x0C
-    u8 viewPosition[3]; // 0x0F
-    u8 monIds[3];       // 0x12
-    u8 count;           // 0x15
-    u8 clientId;        // 0x16
-} BtlvScuTripleWork;    // size 0x18
+// Three: BattleViewUpperScreen_StepEnemySendOutTriple, 021d2b88
+typedef struct BattleViewUpperScreenTripleWork {
+    BattleMon *mons[3];            // 0x00
+    u8 pos[3];                     // 0x0C
+    u8 viewPosition[3];            // 0x0F
+    u8 monIds[3];                  // 0x12
+    u8 count;                      // 0x15
+    u8 clientId;                   // 0x16
+} BattleViewUpperScreenTripleWork; // size 0x18
 
-// The sprites of the opposing trainers: BtlvScu_StepTwoTrainersAppear uses both, BtlvScu_StepOneTrainerAppear only
-// viewPosition[1]
-typedef struct BtlvScuTrainerWork {
+// The sprites of the opposing trainers: BattleViewUpperScreen_StepTwoTrainersAppear uses both,
+// BattleViewUpperScreen_StepOneTrainerAppear only viewPosition[1]
+typedef struct BattleViewUpperScreenTrainerWork {
     u8 viewPosition[2];
-} BtlvScuTrainerWork;
+} BattleViewUpperScreenTrainerWork;
 
 // The works of the TCBEx tasks, as GFL_TCBExMgrAddTask sizes them
 
-// BtlvScu_StartMemberOut and its task BtlvScu_MemberOutTask: an effect, then the gauge hidden
-typedef struct BtlvScuGaugeHideTask {
-    BtlvScuGauge *gauge; // 0x00
-    u16 seq;             // 0x04
-    u16 pos;             // 0x06
-    u16 effect;          // 0x08 0x26C if BtlvScu_StartMemberOut got 0
-    u8 *count;           // 0x0C &scu->gaugeHideTaskCount
-} BtlvScuGaugeHideTask;  // size 0x10
+// BattleViewUpperScreen_StartMemberOut and its task BattleViewUpperScreen_MemberOutTask: an effect, then the gauge
+// hidden
+typedef struct BattleViewUpperScreenGaugeHideTask {
+    BattleViewUpperScreenGauge *gauge; // 0x00
+    u16 seq;                           // 0x04
+    u16 pos;                           // 0x06
+    u16 effect;                        // 0x08 0x26C if BattleViewUpperScreen_StartMemberOut got 0
+    u8 *count;                         // 0x0C &scu->gaugeHideTaskCount
+} BattleViewUpperScreenGaugeHideTask;  // size 0x10
 
-// BtlvScu_StartMemberIn and BtlvScu_MemberInTask: the gauge shown once the effect ends
-typedef struct BtlvScuGaugeShowTask {
-    BtlvScuGauge *gauge; // 0x00
-    u16 seq;             // 0x04
-    u8 *count;           // 0x08 &scu->gaugeShowTaskCount
-} BtlvScuGaugeShowTask;  // size 0x0C
+// BattleViewUpperScreen_StartMemberIn and BattleViewUpperScreen_MemberInTask: the gauge shown once the effect ends
+typedef struct BattleViewUpperScreenGaugeShowTask {
+    BattleViewUpperScreenGauge *gauge; // 0x00
+    u16 seq;                           // 0x04
+    u8 *count;                         // 0x08 &scu->gaugeShowTaskCount
+} BattleViewUpperScreenGaugeShowTask;  // size 0x0C
 
-// BtlvScu_StartChangeMon and BtlvScu_ChangeMonTask
-typedef struct BtlvScuMonTask {
-    BtlvScu *scu;     // 0x00
-    u8 pos;           // 0x04
-    u32 viewPosition; // 0x08
-    s32 seq;          // 0x0C
-    u32 immediate;    // 0x10 BtlvEffect_ChangeSprite at once rather than BtlvEffect_StartChangeSprite if set
-    u8 *count;        // 0x14 &scu->taskCount
-} BtlvScuMonTask;     // size 0x18
+// BattleViewUpperScreen_StartChangeMon and BattleViewUpperScreen_ChangeMonTask
+typedef struct BattleViewUpperScreenMonTask {
+    BtlvScu *upperScreen;       // 0x00
+    u8 pos;                     // 0x04
+    u32 viewPosition;           // 0x08
+    s32 seq;                    // 0x0C
+    u32 immediate;              // 0x10 BtlvEffect_ChangeSprite at once rather than BtlvEffect_StartChangeSprite if set
+    u8 *count;                  // 0x14 &scu->taskCount
+} BattleViewUpperScreenMonTask; // size 0x18
 
-// BtlvScu_StartTransform, BtlvScu_StartChangeForm and their task BtlvScu_ChangeSpriteTask
-typedef struct BtlvScuPkmTask {
-    BtlvScu *scu;     // 0x00
-    u32 viewPosition; // 0x04 the view position whose sprite changes
-    PartyPkm *pkm;    // 0x08
-    s32 seq;          // 0x0C
-    u8 padding10;     // 0x10 never accessed
-    u8 immediate;     // 0x11 BtlvEffect_ChangeSprite at once rather than BtlvEffect_StartChangeSprite if set
-    u8 *count;        // 0x14 &scu->taskCount
-} BtlvScuPkmTask;     // size 0x18
+// BattleViewUpperScreen_StartTransform, BattleViewUpperScreen_StartChangeForm and their task
+// BattleViewUpperScreen_ChangeSpriteTask
+typedef struct BattleViewUpperScreenPkmTask {
+    BtlvScu *upperScreen;       // 0x00
+    u32 viewPosition;           // 0x04 the view position whose sprite changes
+    PartyPkm *pkm;              // 0x08
+    s32 seq;                    // 0x0C
+    u8 padding10;               // 0x10 never accessed
+    u8 immediate;               // 0x11 BtlvEffect_ChangeSprite at once rather than BtlvEffect_StartChangeSprite if set
+    u8 *count;                  // 0x14 &scu->taskCount
+} BattleViewUpperScreenPkmTask; // size 0x18
 
-// BtlvScu_StartMsgWinHide and BtlvScu_MsgWinHideTask: msgFade hides the message window, which is then cleared
-typedef struct BtlvScuMsgHideTask {
-    BtlvScu *scu;     // 0x00
-    s32 seq;          // 0x04
-    u8 *count;        // 0x08 &scu->taskCount
-} BtlvScuMsgHideTask; // size 0x0C
+// BattleViewUpperScreen_StartMessageWindowHide and BattleViewUpperScreen_MessageWindowHideTask: messageFade hides the
+// message window, which is then cleared
+typedef struct BattleViewUpperScreenMessageHideTask {
+    BtlvScu *upperScreen;               // 0x00
+    s32 seq;                            // 0x04
+    u8 *count;                          // 0x08 &scu->taskCount
+} BattleViewUpperScreenMessageHideTask; // size 0x0C
 
 // A step of an encounter sequence, run until it returns TRUE
-typedef BOOL (*BtlvScuEncountStep)(BtlvScu *scu, s32 *seq);
+typedef BOOL (*BattleViewUpperScreenEncounterStep)(BtlvScu *upperScreen, s32 *seq);
 
-// The index of an ability pop-up, by the side of the battle position, from BtlvScu_GetSide. It returns an enum,
-// as two returns kept in this order show
-typedef enum BtlvScuSide {
-    BTLV_SCU_SIDE_PLAYER,
-    BTLV_SCU_SIDE_ENEMY,
-} BtlvScuSide;
+// The index of an ability pop-up, by the side of the battle position, from BattleViewUpperScreen_GetSide. It returns an
+// enum, as two returns kept in this order show
+typedef enum BattleViewUpperScreenSide {
+    BATTLE_VIEW_UPPER_SCREEN_SIDE_PLAYER,
+    BATTLE_VIEW_UPPER_SCREEN_SIDE_ENEMY,
+} BattleViewUpperScreenSide;
 
-static u16 BtlvScu_LoadArcCharsDynamic(BtlvScu *scu, u32 arcId, u32 fileId, u32 bg);
-static BOOL BtlvScu_CheckFadeDone(BtlvScu *scu);
-static void BtlvScu_EncountFadeIn(s32 wait);
-static BOOL BtlvScu_EncountRecPlay(BtlvScu *scu, s32 *seq, const u8 *viewPosition, u16 count);
-static BOOL BtlvScu_EncountRecPlaySingle(BtlvScu *scu, s32 *seq);
-static BOOL BtlvScu_EncountRecPlayDouble(BtlvScu *scu, s32 *seq);
-static BOOL BtlvScu_EncountRecPlayTriple(BtlvScu *scu, s32 *seq);
-static BOOL BtlvScu_EncountWildSingle(s32 *seq, void *arg);
-static u16 BtlvScu_GetWildEncountMsg(BtlvScu *scu);
-static BOOL BtlvScu_EncountTrainerSingle(s32 *seq, void *arg);
-static BOOL BtlvScu_EncountCommSingle(s32 *seq, void *arg);
-static BOOL BtlvScu_EncountWildDouble(s32 *seq, void *arg);
-static BOOL BtlvScu_EncountWildDoubleMulti(s32 *seq, void *arg);
-static BOOL BtlvScu_EncountTrainerDouble(s32 *seq, void *arg);
-static BOOL BtlvScu_EncountTrainerDoubleMulti(s32 *seq, void *arg);
-static BOOL BtlvScu_EncountCommDouble(s32 *seq, void *arg);
-static BOOL BtlvScu_EncountCommDoubleMulti(s32 *seq, void *arg);
-static BOOL BtlvScu_EncountTriple(s32 *seq, void *arg);
-static BOOL BtlvScu_EncountCommTriple(s32 *seq, void *arg);
-static BOOL BtlvScu_StepWildDoubleAppear(BtlvScu *scu, s32 *seq);
-static BOOL BtlvScu_StepTrainerAppear(BtlvScu *scu, s32 *seq);
-static BOOL BtlvScu_StepTrainersAppear(BtlvScu *scu, s32 *seq);
-static BOOL BtlvScu_StepOneTrainerAppear(BtlvScu *scu, s32 *seq, u8 clientId);
-static BOOL BtlvScu_StepTwoTrainersAppear(BtlvScu *scu, s32 *seq, u8 clientId1, u8 clientId2);
-static BOOL BtlvScu_StepEnemySendOutSingle(BtlvScu *scu, s32 *seq);
-static BOOL BtlvScu_StepEnemySendOutDouble(BtlvScu *scu, s32 *seq);
-static BOOL BtlvScu_StepEnemySendOutDoubleOneTrainer(BtlvScu *scu, s32 *seq, u8 clientId);
-static BOOL BtlvScu_StepEnemySendOutDoubleTwoTrainers(BtlvScu *scu, s32 *seq, u8 clientId1, u8 clientId2);
-static BOOL BtlvScu_StepEnemySendOutTriple(BtlvScu *scu, s32 *seq);
-static BOOL BtlvScu_StepPlayerSendOutSingle(BtlvScu *scu, s32 *seq);
-static BOOL BtlvScu_StepPlayerSendOutDouble(BtlvScu *scu, s32 *seq);
-static BOOL BtlvScu_StepPlayerSendOutDoubleAlone(BtlvScu *scu, s32 *seq, u8 clientId);
-static BOOL BtlvScu_StepPlayerSendOutDoubleWithPartner(BtlvScu *scu, s32 *seq, u8 clientId, u8 partnerId);
-static BOOL BtlvScu_StepPlayerSendOutTriple(BtlvScu *scu, s32 *seq);
-static u16 BtlvScu_GetSendOutMsg(BtlvScu *scu, u8 count);
-static BOOL BtlvScu_MoveEffectProc(s32 *seq, void *arg);
-static void BtlvScu_MemberOutTask(TCBEx *task, void *data);
-static void BtlvScu_MemberInTask(TCBEx *task, void *data);
-static void BtlvScu_ChangeMonTask(TCBEx *task, void *data);
-static void BtlvScu_ChangeSpriteTask(TCBEx *task, void *data);
-static void BtlvScuWinFade_Init(BtlvScuWinFade *fade, BmpWin *window);
-static void BtlvScuWinFade_StartHide(BtlvScuWinFade *fade);
-static void BtlvScuWinFade_StartShow(BtlvScuWinFade *fade, BOOL keepWindow, u32 color);
-static BOOL BtlvScuWinFade_Update(BtlvScuWinFade *fade);
-static void BtlvScu_MsgWinHideTask(TCBEx *task, void *data);
-static void BtlvScu_InitGauges(BtlvScu *scu);
-static void BtlvScu_QuitGauges(BtlvScu *scu);
-static void BtlvScuGauge_Init(BtlvScuGauge *gauge, BtlvScu *scu, u8 pos);
-static void BtlvScuGauge_Quit(BtlvScuGauge *gauge);
-static void BtlvScuGauge_Hide(BtlvScuGauge *gauge);
-static void BtlvScuGauge_Show(BtlvScuGauge *gauge);
-static BtlvScuSide BtlvScu_GetSide(BtlMainModule *mainModule, u8 pos);
-static void BtlvScu_InitAbilityWins(BtlvScu *scu, u32 charOffset);
-static void BtlvScu_FreeAbilityWins(BtlvScu *scu);
-static void BtlvScuAbilityWin_StartShow(BtlvScuAbilityWin *win, u8 pos, BOOL flash);
-static BOOL BtlvScuAbilityWin_RunShow(BtlvScuAbilityWin *win);
-static void BtlvScuAbilityWin_DrawText(BtlvScuAbilityWin *win);
-static void BtlvScuAbilityWin_Hide(BtlvScuAbilityWin *win);
-static BOOL BtlvScuAbilityWin_WaitHide(BtlvScuAbilityWin *win);
-static void BtlvScuAbilityWin_StartChange(BtlvScuAbilityWin *win, u8 pos);
-static BOOL BtlvScuAbilityWin_RunChange(BtlvScuAbilityWin *win);
-static void BtlvScu_SetupBallGauge(BtlvScu *scu, BtlvBGaugeParam *status, u8 clientId1, u8 clientId2, s32 side);
-static BOOL BtlvScu_LevelUpWinOpenProc(s32 *seq, void *arg);
-static BOOL BtlvScu_LevelUpWinStatsProc(s32 *seq, void *arg);
-static BOOL BtlvScu_LevelUpWinCloseProc(s32 *seq, void *arg);
-static u16 BtlvScu_GetClearColor(BtlvScu *scu, u16 color);
-static void BtlvScu_ClearMsgWin(BtlvScu *scu);
+static u16 BattleViewUpperScreen_LoadArcCharsDynamic(BtlvScu *upperScreen, u32 arcId, u32 fileId, u32 bg);
+static BOOL BattleViewUpperScreen_CheckFadeDone(BtlvScu *upperScreen);
+static void BattleViewUpperScreen_EncounterFadeIn(s32 wait);
+static BOOL BattleViewUpperScreen_EncounterRecordPlay(BtlvScu *upperScreen, s32 *seq, const u8 *viewPosition,
+                                                      u16 count);
+static BOOL BattleViewUpperScreen_EncounterRecordPlaySingle(BtlvScu *upperScreen, s32 *seq);
+static BOOL BattleViewUpperScreen_EncounterRecordPlayDouble(BtlvScu *upperScreen, s32 *seq);
+static BOOL BattleViewUpperScreen_EncounterRecordPlayTriple(BtlvScu *upperScreen, s32 *seq);
+static BOOL BattleViewUpperScreen_EncounterWildSingle(s32 *seq, void *arg);
+static u16 BattleViewUpperScreen_GetWildEncounterMessage(BtlvScu *upperScreen);
+static BOOL BattleViewUpperScreen_EncounterTrainerSingle(s32 *seq, void *arg);
+static BOOL BattleViewUpperScreen_EncounterCommSingle(s32 *seq, void *arg);
+static BOOL BattleViewUpperScreen_EncounterWildDouble(s32 *seq, void *arg);
+static BOOL BattleViewUpperScreen_EncounterWildDoubleMulti(s32 *seq, void *arg);
+static BOOL BattleViewUpperScreen_EncounterTrainerDouble(s32 *seq, void *arg);
+static BOOL BattleViewUpperScreen_EncounterTrainerDoubleMulti(s32 *seq, void *arg);
+static BOOL BattleViewUpperScreen_EncounterCommDouble(s32 *seq, void *arg);
+static BOOL BattleViewUpperScreen_EncounterCommDoubleMulti(s32 *seq, void *arg);
+static BOOL BattleViewUpperScreen_EncounterTriple(s32 *seq, void *arg);
+static BOOL BattleViewUpperScreen_EncounterCommTriple(s32 *seq, void *arg);
+static BOOL BattleViewUpperScreen_StepWildDoubleAppear(BtlvScu *upperScreen, s32 *seq);
+static BOOL BattleViewUpperScreen_StepTrainerAppear(BtlvScu *upperScreen, s32 *seq);
+static BOOL BattleViewUpperScreen_StepTrainersAppear(BtlvScu *upperScreen, s32 *seq);
+static BOOL BattleViewUpperScreen_StepOneTrainerAppear(BtlvScu *upperScreen, s32 *seq, u8 clientId);
+static BOOL BattleViewUpperScreen_StepTwoTrainersAppear(BtlvScu *upperScreen, s32 *seq, u8 clientId1, u8 clientId2);
+static BOOL BattleViewUpperScreen_StepEnemySendOutSingle(BtlvScu *upperScreen, s32 *seq);
+static BOOL BattleViewUpperScreen_StepEnemySendOutDouble(BtlvScu *upperScreen, s32 *seq);
+static BOOL BattleViewUpperScreen_StepEnemySendOutDoubleOneTrainer(BtlvScu *upperScreen, s32 *seq, u8 clientId);
+static BOOL BattleViewUpperScreen_StepEnemySendOutDoubleTwoTrainers(BtlvScu *upperScreen, s32 *seq, u8 clientId1,
+                                                                    u8 clientId2);
+static BOOL BattleViewUpperScreen_StepEnemySendOutTriple(BtlvScu *upperScreen, s32 *seq);
+static BOOL BattleViewUpperScreen_StepPlayerSendOutSingle(BtlvScu *upperScreen, s32 *seq);
+static BOOL BattleViewUpperScreen_StepPlayerSendOutDouble(BtlvScu *upperScreen, s32 *seq);
+static BOOL BattleViewUpperScreen_StepPlayerSendOutDoubleAlone(BtlvScu *upperScreen, s32 *seq, u8 clientId);
+static BOOL BattleViewUpperScreen_StepPlayerSendOutDoubleWithPartner(BtlvScu *upperScreen, s32 *seq, u8 clientId,
+                                                                     u8 partnerId);
+static BOOL BattleViewUpperScreen_StepPlayerSendOutTriple(BtlvScu *upperScreen, s32 *seq);
+static u16 BattleViewUpperScreen_GetSendOutMessage(BtlvScu *upperScreen, u8 count);
+static BOOL BattleViewUpperScreen_MoveEffectProc(s32 *seq, void *arg);
+static void BattleViewUpperScreen_MemberOutTask(TCBEx *task, void *data);
+static void BattleViewUpperScreen_MemberInTask(TCBEx *task, void *data);
+static void BattleViewUpperScreen_ChangeMonTask(TCBEx *task, void *data);
+static void BattleViewUpperScreen_ChangeSpriteTask(TCBEx *task, void *data);
+static void BattleViewUpperScreenWindowFade_Init(BattleViewUpperScreenWindowFade *fade, BmpWin *window);
+static void BattleViewUpperScreenWindowFade_StartHide(BattleViewUpperScreenWindowFade *fade);
+static void BattleViewUpperScreenWindowFade_StartShow(BattleViewUpperScreenWindowFade *fade, BOOL keepWindow,
+                                                      u32 color);
+static BOOL BattleViewUpperScreenWindowFade_Update(BattleViewUpperScreenWindowFade *fade);
+static void BattleViewUpperScreen_MessageWindowHideTask(TCBEx *task, void *data);
+static void BattleViewUpperScreen_InitGauges(BtlvScu *upperScreen);
+static void BattleViewUpperScreen_QuitGauges(BtlvScu *upperScreen);
+static void BattleViewUpperScreenGauge_Init(BattleViewUpperScreenGauge *gauge, BtlvScu *upperScreen, u8 pos);
+static void BattleViewUpperScreenGauge_Quit(BattleViewUpperScreenGauge *gauge);
+static void BattleViewUpperScreenGauge_Hide(BattleViewUpperScreenGauge *gauge);
+static void BattleViewUpperScreenGauge_Show(BattleViewUpperScreenGauge *gauge);
+static BattleViewUpperScreenSide BattleViewUpperScreen_GetSide(BtlMainModule *mainModule, u8 pos);
+static void BattleViewUpperScreen_InitAbilityWins(BtlvScu *upperScreen, u32 charOffset);
+static void BattleViewUpperScreen_FreeAbilityWins(BtlvScu *upperScreen);
+static void BattleViewUpperScreenAbilityWindow_StartShow(BattleViewUpperScreenAbilityWindow *win, u8 pos, BOOL flash);
+static BOOL BattleViewUpperScreenAbilityWindow_RunShow(BattleViewUpperScreenAbilityWindow *win);
+static void BattleViewUpperScreenAbilityWindow_DrawText(BattleViewUpperScreenAbilityWindow *win);
+static void BattleViewUpperScreenAbilityWindow_Hide(BattleViewUpperScreenAbilityWindow *win);
+static BOOL BattleViewUpperScreenAbilityWindow_WaitHide(BattleViewUpperScreenAbilityWindow *win);
+static void BattleViewUpperScreenAbilityWindow_StartChange(BattleViewUpperScreenAbilityWindow *win, u8 pos);
+static BOOL BattleViewUpperScreenAbilityWindow_RunChange(BattleViewUpperScreenAbilityWindow *win);
+static void BattleViewUpperScreen_SetupBallGauge(BtlvScu *upperScreen, BtlvBGaugeParam *status, u8 clientId1,
+                                                 u8 clientId2, s32 side);
+static BOOL BattleViewUpperScreen_LevelUpWindowOpenProc(s32 *seq, void *arg);
+static BOOL BattleViewUpperScreen_LevelUpWindowStatsProc(s32 *seq, void *arg);
+static BOOL BattleViewUpperScreen_LevelUpWindowCloseProc(s32 *seq, void *arg);
+static u16 BattleViewUpperScreen_GetClearColor(BtlvScu *upperScreen, u16 color);
+static void BattleViewUpperScreen_ClearMessageWindow(BtlvScu *upperScreen);
 
 // The view positions whose mons a recorded battle shows at once, by style
-static const u8 sSingleViewPos[] = { 1, 0 };
-static const u8 sDoubleViewPos[] = { 2, 3, 4, 5 };
-static const u8 sTripleViewPos[] = { 2, 3, 4, 5, 6, 7 };
+static const u8 sSingleViewPosition[] = { 1, 0 };
+static const u8 sDoubleViewPosition[] = { 2, 3, 4, 5 };
+static const u8 sTripleViewPosition[] = { 2, 3, 4, 5, 6, 7 };
 
-// The steps of the encounter sequences, by BtlvScu_StartEncount's choice. The two-dimensional ones go by step, then by
-// the player's client ID. The 12-byte tables are declared in an order that MWCC's size sort lays out as the game
-// does
-static const BtlvScuEncountStep sDoubleWildMultiSteps[] = { BtlvScu_StepWildDoubleAppear,
-                                                            BtlvScu_StepPlayerSendOutDouble };
-static const BtlvScuEncountStep sDoubleTrainerMultiSteps[] = { BtlvScu_StepTrainersAppear,
-                                                               BtlvScu_StepEnemySendOutDouble,
-                                                               BtlvScu_StepPlayerSendOutDouble };
-static const BtlvScuEncountStep sTripleSteps[] = { BtlvScu_StepTrainerAppear, BtlvScu_StepEnemySendOutTriple,
-                                                   BtlvScu_StepPlayerSendOutTriple };
-static const BtlvScuEncountStep sDoubleTrainerSteps[] = { BtlvScu_StepTrainerAppear, BtlvScu_StepEnemySendOutDouble,
-                                                          BtlvScu_StepPlayerSendOutDouble };
-static const BtlvScuEncountStep sDoubleCommMultiSteps[] = { BtlvScu_StepTrainersAppear, BtlvScu_StepEnemySendOutDouble,
-                                                            BtlvScu_StepPlayerSendOutDouble };
+// The steps of the encounter sequences, by BattleViewUpperScreen_StartEncounter's choice. The two-dimensional ones go
+// by step, then by the player's client ID. The 12-byte tables are declared in an order that MWCC's size sort lays out
+// as the game does
+static const BattleViewUpperScreenEncounterStep sDoubleWildMultiSteps[] = {
+    BattleViewUpperScreen_StepWildDoubleAppear, BattleViewUpperScreen_StepPlayerSendOutDouble
+};
+static const BattleViewUpperScreenEncounterStep sDoubleTrainerMultiSteps[] = {
+    BattleViewUpperScreen_StepTrainersAppear, BattleViewUpperScreen_StepEnemySendOutDouble,
+    BattleViewUpperScreen_StepPlayerSendOutDouble
+};
+static const BattleViewUpperScreenEncounterStep sTripleSteps[] = { BattleViewUpperScreen_StepTrainerAppear,
+                                                                   BattleViewUpperScreen_StepEnemySendOutTriple,
+                                                                   BattleViewUpperScreen_StepPlayerSendOutTriple };
+static const BattleViewUpperScreenEncounterStep sDoubleTrainerSteps[] = {
+    BattleViewUpperScreen_StepTrainerAppear, BattleViewUpperScreen_StepEnemySendOutDouble,
+    BattleViewUpperScreen_StepPlayerSendOutDouble
+};
+static const BattleViewUpperScreenEncounterStep sDoubleCommMultiSteps[] = {
+    BattleViewUpperScreen_StepTrainersAppear, BattleViewUpperScreen_StepEnemySendOutDouble,
+    BattleViewUpperScreen_StepPlayerSendOutDouble
+};
 // clang-format off
-static const BtlvScuEncountStep sTripleCommSteps[][2] = {
-    {BtlvScu_StepTrainerAppear, BtlvScu_StepTrainerAppear},
-    {BtlvScu_StepEnemySendOutTriple, BtlvScu_StepPlayerSendOutTriple},
-    {BtlvScu_StepPlayerSendOutTriple, BtlvScu_StepEnemySendOutTriple},
+static const BattleViewUpperScreenEncounterStep sTripleCommSteps[][2] = {
+    {BattleViewUpperScreen_StepTrainerAppear, BattleViewUpperScreen_StepTrainerAppear},
+    {BattleViewUpperScreen_StepEnemySendOutTriple, BattleViewUpperScreen_StepPlayerSendOutTriple},
+    {BattleViewUpperScreen_StepPlayerSendOutTriple, BattleViewUpperScreen_StepEnemySendOutTriple},
 };
 
 // clang-format on
 // clang-format off
-static const BtlvScuEncountStep sSingleCommSteps[][2] = {
-    {BtlvScu_StepTrainerAppear, BtlvScu_StepTrainerAppear},
-    {BtlvScu_StepEnemySendOutSingle, BtlvScu_StepPlayerSendOutSingle},
-    {BtlvScu_StepPlayerSendOutSingle, BtlvScu_StepEnemySendOutSingle},
+static const BattleViewUpperScreenEncounterStep sSingleCommSteps[][2] = {
+    {BattleViewUpperScreen_StepTrainerAppear, BattleViewUpperScreen_StepTrainerAppear},
+    {BattleViewUpperScreen_StepEnemySendOutSingle, BattleViewUpperScreen_StepPlayerSendOutSingle},
+    {BattleViewUpperScreen_StepPlayerSendOutSingle, BattleViewUpperScreen_StepEnemySendOutSingle},
 };
 
 // clang-format on
 // clang-format off
-static const BtlvScuEncountStep sDoubleCommSteps[][2] = {
-    {BtlvScu_StepTrainerAppear, BtlvScu_StepTrainerAppear},
-    {BtlvScu_StepEnemySendOutDouble, BtlvScu_StepPlayerSendOutDouble},
-    {BtlvScu_StepPlayerSendOutDouble, BtlvScu_StepEnemySendOutDouble},
+static const BattleViewUpperScreenEncounterStep sDoubleCommSteps[][2] = {
+    {BattleViewUpperScreen_StepTrainerAppear, BattleViewUpperScreen_StepTrainerAppear},
+    {BattleViewUpperScreen_StepEnemySendOutDouble, BattleViewUpperScreen_StepPlayerSendOutDouble},
+    {BattleViewUpperScreen_StepPlayerSendOutDouble, BattleViewUpperScreen_StepEnemySendOutDouble},
 };
 
 // clang-format on
@@ -362,24 +381,24 @@ static const BGSetup sAbilityBG2Setup = { 0x90, 0, 0x1000, 0, 3, 0, 10, 2, 0x800
 // BG3, the ability pop-up of side 1 and the level-up stats
 static const BGSetup sAbilityBG3Setup = { -0x90, 0, 0x2000, 0, 4, 0, 12, 2, 0x8000, 0, 0, 0, 0 };
 
-static inline void BtlvScu_SetSubProc(BtlvScu *scu, BtlvSubProcFn main) {
-    scu->subProc.init = NULL;
-    scu->subProc.main = main;
-    scu->subProc.arg = scu;
-    scu->subProc.seq = 0;
+static inline void BattleViewUpperScreen_SetSubProc(BtlvScu *upperScreen, BattleViewSubProcFn main) {
+    upperScreen->subProc.init = NULL;
+    upperScreen->subProc.main = main;
+    upperScreen->subProc.arg = upperScreen;
+    upperScreen->subProc.seq = 0;
 }
 
-static inline BOOL BtlvScu_RunSubProc(BtlvScu *scu) {
-    if (scu->subProc.init != NULL) {
-        if (scu->subProc.init(&scu->subProc.seq, scu->subProc.arg)) {
-            scu->subProc.init = NULL;
-            scu->subProc.seq = 0;
+static inline BOOL BattleViewUpperScreen_RunSubProc(BtlvScu *upperScreen) {
+    if (upperScreen->subProc.init != NULL) {
+        if (upperScreen->subProc.init(&upperScreen->subProc.seq, upperScreen->subProc.arg)) {
+            upperScreen->subProc.init = NULL;
+            upperScreen->subProc.seq = 0;
         }
         return FALSE;
     }
-    if (scu->subProc.main != NULL) {
-        if (scu->subProc.main(&scu->subProc.seq, scu->subProc.arg)) {
-            scu->subProc.main = NULL;
+    if (upperScreen->subProc.main != NULL) {
+        if (upperScreen->subProc.main(&upperScreen->subProc.seq, upperScreen->subProc.arg)) {
+            upperScreen->subProc.main = NULL;
             return TRUE;
         }
         return FALSE;
@@ -387,61 +406,62 @@ static inline BOOL BtlvScu_RunSubProc(BtlvScu *scu) {
     return TRUE;
 }
 
-BtlvScu *BtlvScu_Create(BtlvCore *core, BtlMainModule *mainModule, BtlPokeCon *pokeCon, TCBExManager *tcbManager,
-                        Font *font, Font *smallFont, u8 clientId, HeapID heapId) {
-    BtlvScu *scu = GFL_HeapAllocate(heapId, sizeof(BtlvScu), TRUE, "btlv_scu.c", 351);
+BtlvScu *BattleViewUpperScreen_Create(BtlvCore *core, BtlMainModule *mainModule, BtlPokeCon *pokemonCon,
+                                      TCBExManager *tcbManager, Font *font, Font *smallFont, u8 clientId,
+                                      HeapID heapId) {
+    BtlvScu *upperScreen = GFL_HeapAllocate(heapId, sizeof(BtlvScu), TRUE, "btlv_scu.c", 351);
 
-    scu->core = core;
-    scu->mainModule = mainModule;
-    scu->pokeCon = pokeCon;
-    scu->heapId = heapId;
-    scu->clientId = clientId;
-    scu->font = font;
-    scu->smallFont = smallFont;
-    scu->recPlay = FALSE;
-    scu->printStream = NULL;
-    scu->tcbManager = tcbManager;
-    scu->stringBuffer = GFL_StrBufCreate(0x400, heapId);
-    scu->abilityStrbuf = GFL_StrBufCreate(0x180, heapId);
-    scu->lineStrbuf = GFL_StrBufCreate(0x180, heapId);
-    scu->unk14E = 0;
-    scu->abilityCharFile = NULL;
-    scu->printQueue = PrintQueue_CreateDefault(scu->heapId);
-    PrintWindow_Init(&scu->printWindow, scu->msgWin);
-    return scu;
+    upperScreen->core = core;
+    upperScreen->mainModule = mainModule;
+    upperScreen->pokemonCon = pokemonCon;
+    upperScreen->heapId = heapId;
+    upperScreen->clientId = clientId;
+    upperScreen->font = font;
+    upperScreen->smallFont = smallFont;
+    upperScreen->recPlay = FALSE;
+    upperScreen->printStream = NULL;
+    upperScreen->tcbManager = tcbManager;
+    upperScreen->stringBuffer = GFL_StrBufCreate(0x400, heapId);
+    upperScreen->abilityStringBuffer = GFL_StrBufCreate(0x180, heapId);
+    upperScreen->lineStringBuffer = GFL_StrBufCreate(0x180, heapId);
+    upperScreen->unk14E = 0;
+    upperScreen->abilityCharFile = NULL;
+    upperScreen->printQueue = PrintQueue_CreateDefault(upperScreen->heapId);
+    PrintWindow_Init(&upperScreen->printWindow, upperScreen->msgWin);
+    return upperScreen;
 }
 
-void BtlvScu_Setup(BtlvScu *scu) {
+void BattleViewUpperScreen_Setup(BtlvScu *upperScreen) {
     u32 frameChar;
     u16 black;
 
     GFL_BGSysCreateBG(1, &sMsgBGSetup, BGMODE_TEXT);
     GFL_BGSysCreateBG(2, &sAbilityBG2Setup, BGMODE_TEXT);
     GFL_BGSysCreateBG(3, &sAbilityBG3Setup, BGMODE_TEXT);
-    PaletteFade_LoadNCLREx(BtlvEffect_GetPaletteFade(), 11, 0x165, scu->heapId, 0, 0x20, 0, 0);
-    PaletteFade_LoadNCLREx(BtlvEffect_GetPaletteFade(), 11, 0x1e4, scu->heapId, 0, 0x60, 0x10, 0x10);
+    PaletteFade_LoadNCLREx(BtlvEffect_GetPaletteFade(), 11, 0x165, upperScreen->heapId, 0, 0x20, 0, 0);
+    PaletteFade_LoadNCLREx(BtlvEffect_GetPaletteFade(), 11, 0x1e4, upperScreen->heapId, 0, 0x60, 0x10, 0x10);
     black = 0;
     PaletteFade_LoadData(BtlvEffect_GetPaletteFade(), &black, 0, 0, sizeof(black));
     GFL_BGSysFillScrArea(1, 0, 0, 0, 32, 32, 0x11);
     GFL_BGSysFillChar(1, 0, 1, 0);
-    frameChar = BtlvScu_LoadArcCharsDynamic(scu, 11, 0x164, 1);
-    scu->abilityCharOffset = BtlvScu_LoadArcCharsDynamic(scu, 11, 0x1e3, 3);
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_BTLV, 0x1e5, 2, 0, 0, FALSE, scu->heapId);
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_BTLV, 0x1e6, 3, 0, 0, FALSE, scu->heapId);
-    scu->msgWin = BmpWin_CreateDynamic(1, 1, 19, 30, 4, 0, 0);
-    scu->msgBitmap = BmpWin_GetBitmap(scu->msgWin);
-    BmpWin_FlushMap(scu->msgWin);
-    if (GetStudioMode(scu->mainModule) != BTL_STUDIO_MODE_PLAYBACK) {
-        BmpWin_MakeFrameScreen(scu->msgWin, frameChar, 0);
+    frameChar = BattleViewUpperScreen_LoadArcCharsDynamic(upperScreen, 11, 0x164, 1);
+    upperScreen->abilityCharOffset = BattleViewUpperScreen_LoadArcCharsDynamic(upperScreen, 11, 0x1e3, 3);
+    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_BTLV, 0x1e5, 2, 0, 0, FALSE, upperScreen->heapId);
+    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_BTLV, 0x1e6, 3, 0, 0, FALSE, upperScreen->heapId);
+    upperScreen->msgWin = BmpWin_CreateDynamic(1, 1, 19, 30, 4, 0, 0);
+    upperScreen->messageBitmap = BmpWin_GetBitmap(upperScreen->msgWin);
+    BmpWin_FlushMap(upperScreen->msgWin);
+    if (GetStudioMode(upperScreen->mainModule) != BTL_STUDIO_MODE_PLAYBACK) {
+        BmpWin_MakeFrameScreen(upperScreen->msgWin, frameChar, 0);
     }
-    GFL_BitmapFill(scu->msgBitmap, BtlvScu_GetClearColor(scu, 12));
-    BmpWin_FlushChar(scu->msgWin);
-    scu->statFrameCharOffset = BtlvScu_LoadArcCharsDynamic(scu, 11, 0x1eb, 3);
-    scu->statWin = BmpWin_CreateDynamic(3, 21, 37, 10, 12, 3, 0);
-    scu->statBitmap = BmpWin_GetBitmap(scu->statWin);
-    BtlvScuWinFade_Init(&scu->msgFade, scu->msgWin);
-    BtlvScu_InitGauges(scu);
-    BtlvScu_InitAbilityWins(scu, scu->abilityCharOffset);
+    GFL_BitmapFill(upperScreen->messageBitmap, BattleViewUpperScreen_GetClearColor(upperScreen, 12));
+    BmpWin_FlushChar(upperScreen->msgWin);
+    upperScreen->statFrameCharOffset = BattleViewUpperScreen_LoadArcCharsDynamic(upperScreen, 11, 0x1eb, 3);
+    upperScreen->statWindow = BmpWin_CreateDynamic(3, 21, 37, 10, 12, 3, 0);
+    upperScreen->statBitmap = BmpWin_GetBitmap(upperScreen->statWindow);
+    BattleViewUpperScreenWindowFade_Init(&upperScreen->messageFade, upperScreen->msgWin);
+    BattleViewUpperScreen_InitGauges(upperScreen);
+    BattleViewUpperScreen_InitAbilityWins(upperScreen, upperScreen->abilityCharOffset);
     GFL_BGSysLoadScr(1);
     GFL_BGSysLoadScr(2);
     GFL_BGSysLoadScr(3);
@@ -449,7 +469,7 @@ void BtlvScu_Setup(BtlvScu *scu) {
     GFL_BGSysSetBGEnabled(1, TRUE);
     GFL_BGSysSetBGEnabled(2, TRUE);
     GFL_BGSysSetBGEnabled(3, TRUE);
-    if (GetStudioMode(scu->mainModule) != BTL_STUDIO_MODE_PLAYBACK) {
+    if (GetStudioMode(upperScreen->mainModule) != BTL_STUDIO_MODE_PLAYBACK) {
         GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
         GX_SetVisibleWnd(GX_WNDMASK_NONE);
     } else {
@@ -464,131 +484,131 @@ void BtlvScu_Setup(BtlvScu *scu) {
     }
 }
 
-static u16 BtlvScu_LoadArcCharsDynamic(BtlvScu *scu, u32 arcId, u32 fileId, u32 bg) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(arcId, HEAPID_TAIL(scu->heapId));
-    u32 offset = GFL_BGSysLoadArcNCGRDynamic(arc, fileId, bg, 0, FALSE, HEAPID_TAIL(scu->heapId));
+static u16 BattleViewUpperScreen_LoadArcCharsDynamic(BtlvScu *upperScreen, u32 arcId, u32 fileId, u32 bg) {
+    ArcTool *arc = GFL_ArcSysCreateFileHandle(arcId, HEAPID_TAIL(upperScreen->heapId));
+    u32 offset = GFL_BGSysLoadArcNCGRDynamic(arc, fileId, bg, 0, FALSE, HEAPID_TAIL(upperScreen->heapId));
 
     GFL_ArcToolFree(arc);
     return offset;
 }
 
-void BtlvScu_Delete(BtlvScu *scu) {
-    BtlvScu_FreeAbilityWins(scu);
-    BtlvScu_QuitGauges(scu);
-    if (scu->statWin != NULL) {
-        BmpWin_Free(scu->statWin);
-        scu->statWin = NULL;
+void BattleViewUpperScreen_Delete(BtlvScu *upperScreen) {
+    BattleViewUpperScreen_FreeAbilityWins(upperScreen);
+    BattleViewUpperScreen_QuitGauges(upperScreen);
+    if (upperScreen->statWindow != NULL) {
+        BmpWin_Free(upperScreen->statWindow);
+        upperScreen->statWindow = NULL;
     }
-    if (scu->msgWin != NULL) {
-        BmpWin_Free(scu->msgWin);
-        scu->msgWin = NULL;
+    if (upperScreen->msgWin != NULL) {
+        BmpWin_Free(upperScreen->msgWin);
+        upperScreen->msgWin = NULL;
     }
     GFL_BGSysReleaseBG(1);
     GFL_BGSysReleaseBG(2);
     GFL_BGSysReleaseBG(3);
-    if (scu->printQueue != NULL) {
-        PrintQueue_Free(scu->printQueue);
-        scu->printQueue = NULL;
+    if (upperScreen->printQueue != NULL) {
+        PrintQueue_Free(upperScreen->printQueue);
+        upperScreen->printQueue = NULL;
     }
-    if (scu->lineStrbuf != NULL) {
-        GFL_StrBufFree(scu->lineStrbuf);
-        scu->lineStrbuf = NULL;
+    if (upperScreen->lineStringBuffer != NULL) {
+        GFL_StrBufFree(upperScreen->lineStringBuffer);
+        upperScreen->lineStringBuffer = NULL;
     }
-    if (scu->abilityStrbuf != NULL) {
-        GFL_StrBufFree(scu->abilityStrbuf);
-        scu->abilityStrbuf = NULL;
+    if (upperScreen->abilityStringBuffer != NULL) {
+        GFL_StrBufFree(upperScreen->abilityStringBuffer);
+        upperScreen->abilityStringBuffer = NULL;
     }
-    GFL_StrBufFree(scu->stringBuffer);
-    GFL_HeapFree(scu);
+    GFL_StrBufFree(upperScreen->stringBuffer);
+    GFL_HeapFree(upperScreen);
 }
 
-void BtlvScu_RestoreBG3(const BtlvScu *scu) {
-    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_BTLV, HEAPID_TAIL(scu->heapId));
+void BtlvScu_RestoreBG3(const BtlvScu *upperScreen) {
+    ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_BTLV, HEAPID_TAIL(upperScreen->heapId));
 
-    GFL_BGSysLoadArcNCGRStatic(arc, 0x1e3, 3, scu->abilityCharOffset, 0, FALSE, scu->heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, 0x1eb, 3, scu->statFrameCharOffset, 0, FALSE, scu->heapId);
+    GFL_BGSysLoadArcNCGRStatic(arc, 0x1e3, 3, upperScreen->abilityCharOffset, 0, FALSE, upperScreen->heapId);
+    GFL_BGSysLoadArcNCGRStatic(arc, 0x1eb, 3, upperScreen->statFrameCharOffset, 0, FALSE, upperScreen->heapId);
     GFL_ArcToolFree(arc);
     GFL_BGSysClearScr(3);
-    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_BTLV, 0x1e6, 3, 0, 0, FALSE, scu->heapId);
+    loadBGScrToVramByNarcNoReserveNegAlign(ARCID_BTLV, 0x1e6, 3, 0, 0, FALSE, upperScreen->heapId);
 }
 
-static BOOL BtlvScu_CheckFadeDone(BtlvScu *scu) {
+static BOOL BattleViewUpperScreen_CheckFadeDone(BtlvScu *upperScreen) {
     if (!GFL_FadeIsRunning()) {
         return TRUE;
     }
     return FALSE;
 }
 
-void BtlvScu_StartEncount(BtlvScu *scu, BOOL recPlay) {
-    u32 type = BtlSetup_GetBattleType(scu->mainModule);
+void BattleViewUpperScreen_StartEncounter(BtlvScu *upperScreen, BOOL recPlay) {
+    u32 type = BtlSetup_GetBattleType(upperScreen->mainModule);
 
-    scu->encountStep = 0;
-    scu->recPlay = recPlay;
-    switch (BtlSetup_GetBattleStyle(scu->mainModule)) {
+    upperScreen->encounterStep = 0;
+    upperScreen->recPlay = recPlay;
+    switch (BtlSetup_GetBattleStyle(upperScreen->mainModule)) {
     case BTL_STYLE_SINGLE:
         switch (type) {
         case BTL_TYPE_WILD:
         case BTL_TYPE_CAPTURE_DEMO:
         default:
-            BtlvScu_SetSubProc(scu, BtlvScu_EncountWildSingle);
+            BattleViewUpperScreen_SetSubProc(upperScreen, BattleViewUpperScreen_EncounterWildSingle);
             break;
         case BTL_TYPE_TRAINER:
         case BTL_TYPE_FACILITY:
-            BtlvScu_SetSubProc(scu, BtlvScu_EncountTrainerSingle);
+            BattleViewUpperScreen_SetSubProc(upperScreen, BattleViewUpperScreen_EncounterTrainerSingle);
             break;
         case BTL_TYPE_COMM:
-            BtlvScu_SetSubProc(scu, BtlvScu_EncountCommSingle);
+            BattleViewUpperScreen_SetSubProc(upperScreen, BattleViewUpperScreen_EncounterCommSingle);
             break;
         }
         break;
     case BTL_STYLE_DOUBLE:
         switch (type) {
         case BTL_TYPE_WILD:
-            if (!IsMultiMode(scu->mainModule)) {
-                BtlvScu_SetSubProc(scu, BtlvScu_EncountWildDouble);
+            if (!IsMultiMode(upperScreen->mainModule)) {
+                BattleViewUpperScreen_SetSubProc(upperScreen, BattleViewUpperScreen_EncounterWildDouble);
             } else {
-                BtlvScu_SetSubProc(scu, BtlvScu_EncountWildDoubleMulti);
+                BattleViewUpperScreen_SetSubProc(upperScreen, BattleViewUpperScreen_EncounterWildDoubleMulti);
             }
             break;
         case BTL_TYPE_COMM:
-            if (!IsMultiMode(scu->mainModule)) {
-                BtlvScu_SetSubProc(scu, BtlvScu_EncountCommDouble);
+            if (!IsMultiMode(upperScreen->mainModule)) {
+                BattleViewUpperScreen_SetSubProc(upperScreen, BattleViewUpperScreen_EncounterCommDouble);
             } else {
-                BtlvScu_SetSubProc(scu, BtlvScu_EncountCommDoubleMulti);
+                BattleViewUpperScreen_SetSubProc(upperScreen, BattleViewUpperScreen_EncounterCommDoubleMulti);
             }
             break;
         case BTL_TYPE_TRAINER:
         case BTL_TYPE_FACILITY:
-            if (!IsMultiMode(scu->mainModule)) {
-                BtlvScu_SetSubProc(scu, BtlvScu_EncountTrainerDouble);
+            if (!IsMultiMode(upperScreen->mainModule)) {
+                BattleViewUpperScreen_SetSubProc(upperScreen, BattleViewUpperScreen_EncounterTrainerDouble);
             } else {
-                BtlvScu_SetSubProc(scu, BtlvScu_EncountTrainerDoubleMulti);
+                BattleViewUpperScreen_SetSubProc(upperScreen, BattleViewUpperScreen_EncounterTrainerDoubleMulti);
             }
             break;
         }
         break;
     case BTL_STYLE_TRIPLE:
         if (type != BTL_TYPE_COMM) {
-            BtlvScu_SetSubProc(scu, BtlvScu_EncountTriple);
+            BattleViewUpperScreen_SetSubProc(upperScreen, BattleViewUpperScreen_EncounterTriple);
         } else {
-            BtlvScu_SetSubProc(scu, BtlvScu_EncountCommTriple);
+            BattleViewUpperScreen_SetSubProc(upperScreen, BattleViewUpperScreen_EncounterCommTriple);
         }
         break;
     case BTL_STYLE_ROTATION:
         if (type != BTL_TYPE_COMM) {
-            BtlvScu_SetSubProc(scu, BtlvScu_EncountTriple);
+            BattleViewUpperScreen_SetSubProc(upperScreen, BattleViewUpperScreen_EncounterTriple);
         } else {
-            BtlvScu_SetSubProc(scu, BtlvScu_EncountCommTriple);
+            BattleViewUpperScreen_SetSubProc(upperScreen, BattleViewUpperScreen_EncounterCommTriple);
         }
         break;
     }
 }
 
-BOOL BtlvScu_WaitEncount(BtlvScu *scu) {
-    return BtlvScu_RunSubProc(scu);
+BOOL BattleViewUpperScreen_WaitEncounter(BtlvScu *upperScreen) {
+    return BattleViewUpperScreen_RunSubProc(upperScreen);
 }
 
-static void BtlvScu_EncountFadeIn(s32 wait) {
+static void BattleViewUpperScreen_EncounterFadeIn(s32 wait) {
     if (GX_GetMasterBrightness() <= 0) {
         GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, wait);
     } else {
@@ -599,35 +619,37 @@ static void BtlvScu_EncountFadeIn(s32 wait) {
 // The steps of a recorded battle's encounter: show every mon and its gauge at once, then end. Every caller is a
 // chapter-skip playback, so the sequence ends at this step; the fade and wait after it are retained dead code.
 enum {
-    BTLV_SCU_REC_PLAY_SEQ_SHOW_MONS,
-    BTLV_SCU_REC_PLAY_SEQ_FADE_IN_OR_DONE,
-    BTLV_SCU_REC_PLAY_SEQ_WAIT_EFFECT,
+    BATTLE_VIEW_UPPER_SCREEN_RECORD_PLAY_SEQUENCE_SHOW_MONS,
+    BATTLE_VIEW_UPPER_SCREEN_RECORD_PLAY_SEQUENCE_FADE_IN_OR_DONE,
+    BATTLE_VIEW_UPPER_SCREEN_RECORD_PLAY_SEQUENCE_WAIT_EFFECT,
 };
 
 // A recorded battle shows the mons and their gauges at once
-static BOOL BtlvScu_EncountRecPlay(BtlvScu *scu, s32 *seq, const u8 *viewPosition, u16 count) {
+static BOOL BattleViewUpperScreen_EncounterRecordPlay(BtlvScu *upperScreen, s32 *seq, const u8 *viewPosition,
+                                                      u16 count) {
     u8 view;
     u8 pos;
     u32 i;
 
     switch (*seq) {
-    case BTLV_SCU_REC_PLAY_SEQ_SHOW_MONS:
+    case BATTLE_VIEW_UPPER_SCREEN_RECORD_PLAY_SEQUENCE_SHOW_MONS:
         for (i = 0; i < count; i++) {
             view = viewPosition[i];
-            pos = ViewPosToBattlePos(scu->mainModule, view);
-            BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(PokeCon_GetPosMonInner(scu->pokeCon, pos)), view);
-            BtlvScuGauge_Show(&scu->gauges[pos]);
+            pos = ViewPositionToBattlePosition(upperScreen->mainModule, view);
+            BtlvEffect_AddPokemon(
+                BattleMon_GetViewSrcData(PokemonCon_GetPositionMonInner(upperScreen->pokemonCon, pos)), view);
+            BattleViewUpperScreenGauge_Show(&upperScreen->gauges[pos]);
         }
         (*seq)++;
         break;
-    case BTLV_SCU_REC_PLAY_SEQ_FADE_IN_OR_DONE:
-        if (scu->recPlay) {
+    case BATTLE_VIEW_UPPER_SCREEN_RECORD_PLAY_SEQUENCE_FADE_IN_OR_DONE:
+        if (upperScreen->recPlay) {
             return TRUE;
         }
-        BtlvScu_EncountFadeIn(-3);
+        BattleViewUpperScreen_EncounterFadeIn(-3);
         (*seq)++;
         break;
-    case BTLV_SCU_REC_PLAY_SEQ_WAIT_EFFECT:
+    case BATTLE_VIEW_UPPER_SCREEN_RECORD_PLAY_SEQUENCE_WAIT_EFFECT:
         if (!BtlvEffect_IsBusy()) {
             return TRUE;
         }
@@ -636,108 +658,112 @@ static BOOL BtlvScu_EncountRecPlay(BtlvScu *scu, s32 *seq, const u8 *viewPositio
     return FALSE;
 }
 
-static BOOL BtlvScu_EncountRecPlaySingle(BtlvScu *scu, s32 *seq) {
-    return BtlvScu_EncountRecPlay(scu, seq, sSingleViewPos, NELEMS(sSingleViewPos));
+static BOOL BattleViewUpperScreen_EncounterRecordPlaySingle(BtlvScu *upperScreen, s32 *seq) {
+    return BattleViewUpperScreen_EncounterRecordPlay(upperScreen, seq, sSingleViewPosition,
+                                                     NELEMS(sSingleViewPosition));
 }
 
-static BOOL BtlvScu_EncountRecPlayDouble(BtlvScu *scu, s32 *seq) {
-    return BtlvScu_EncountRecPlay(scu, seq, sDoubleViewPos, NELEMS(sDoubleViewPos));
+static BOOL BattleViewUpperScreen_EncounterRecordPlayDouble(BtlvScu *upperScreen, s32 *seq) {
+    return BattleViewUpperScreen_EncounterRecordPlay(upperScreen, seq, sDoubleViewPosition,
+                                                     NELEMS(sDoubleViewPosition));
 }
 
-static BOOL BtlvScu_EncountRecPlayTriple(BtlvScu *scu, s32 *seq) {
-    return BtlvScu_EncountRecPlay(scu, seq, sTripleViewPos, NELEMS(sTripleViewPos));
+static BOOL BattleViewUpperScreen_EncounterRecordPlayTriple(BtlvScu *upperScreen, s32 *seq) {
+    return BattleViewUpperScreen_EncounterRecordPlay(upperScreen, seq, sTripleViewPosition,
+                                                     NELEMS(sTripleViewPosition));
 }
 
 // The steps of a wild single encounter: hide the message window and show the wild mon, its message and effect, then
 // the player's send-out and the gauge
 enum {
-    BTLV_SCU_WILD_SINGLE_SEQ_HIDE_MSG_WIN,
-    BTLV_SCU_WILD_SINGLE_SEQ_SHOW_ENEMY,
-    BTLV_SCU_WILD_SINGLE_SEQ_ENEMY_APPEAR,
-    BTLV_SCU_WILD_SINGLE_SEQ_ENEMY_MSG,
-    BTLV_SCU_WILD_SINGLE_SEQ_WAIT_ENEMY_MSG,
-    BTLV_SCU_WILD_SINGLE_SEQ_PLAYER_EFFECT,
-    BTLV_SCU_WILD_SINGLE_SEQ_PLAYER_SEND_OUT,
-    BTLV_SCU_WILD_SINGLE_SEQ_WAIT_PLAYER_MSG,
-    BTLV_SCU_WILD_SINGLE_SEQ_WAIT_MSG_WIN_HIDE,
-    BTLV_SCU_WILD_SINGLE_SEQ_SHOW_GAUGE,
+    BATTLE_VIEW_UPPER_SCREEN_WILD_SINGLE_SEQUENCE_HIDE_MESSAGE_WINDOW,
+    BATTLE_VIEW_UPPER_SCREEN_WILD_SINGLE_SEQUENCE_SHOW_ENEMY,
+    BATTLE_VIEW_UPPER_SCREEN_WILD_SINGLE_SEQUENCE_ENEMY_APPEAR,
+    BATTLE_VIEW_UPPER_SCREEN_WILD_SINGLE_SEQUENCE_ENEMY_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_WILD_SINGLE_SEQUENCE_WAIT_ENEMY_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_WILD_SINGLE_SEQUENCE_PLAYER_EFFECT,
+    BATTLE_VIEW_UPPER_SCREEN_WILD_SINGLE_SEQUENCE_PLAYER_SEND_OUT,
+    BATTLE_VIEW_UPPER_SCREEN_WILD_SINGLE_SEQUENCE_WAIT_PLAYER_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_WILD_SINGLE_SEQUENCE_WAIT_MESSAGE_WINDOW_HIDE,
+    BATTLE_VIEW_UPPER_SCREEN_WILD_SINGLE_SEQUENCE_SHOW_GAUGE,
 };
 
 // A wild single battle
-static BOOL BtlvScu_EncountWildSingle(s32 *seq, void *arg) {
-    BtlvScu *scu = arg;
-    BtlvScuSingleWork *work = (BtlvScuSingleWork *)scu->work;
+static BOOL BattleViewUpperScreen_EncounterWildSingle(s32 *seq, void *arg) {
+    BtlvScu *upperScreen = arg;
+    BattleViewUpperScreenSingleWork *work = (BattleViewUpperScreenSingleWork *)upperScreen->work;
 
-    if (scu->recPlay) {
-        return BtlvScu_EncountRecPlaySingle(scu, seq);
+    if (upperScreen->recPlay) {
+        return BattleViewUpperScreen_EncounterRecordPlaySingle(upperScreen, seq);
     }
     switch (*seq) {
-    case BTLV_SCU_WILD_SINGLE_SEQ_HIDE_MSG_WIN:
+    case BATTLE_VIEW_UPPER_SCREEN_WILD_SINGLE_SEQUENCE_HIDE_MESSAGE_WINDOW:
         work->viewPosition = 1;
-        work->pos = ViewPosToBattlePos(scu->mainModule, work->viewPosition);
-        work->mon = PokeCon_GetPosMonInner(scu->pokeCon, work->pos);
+        work->pos = ViewPositionToBattlePosition(upperScreen->mainModule, work->viewPosition);
+        work->mon = PokemonCon_GetPositionMonInner(upperScreen->pokemonCon, work->pos);
         work->monId = GetMonID(work->mon);
-        BtlvScuWinFade_StartHide(&scu->msgFade);
+        BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
         (*seq)++;
         break;
-    case BTLV_SCU_WILD_SINGLE_SEQ_SHOW_ENEMY:
-        if (BtlvScuWinFade_Update(&scu->msgFade)) {
+    case BATTLE_VIEW_UPPER_SCREEN_WILD_SINGLE_SEQUENCE_SHOW_ENEMY:
+        if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade)) {
             BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mon), work->viewPosition);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_WILD_SINGLE_SEQ_ENEMY_APPEAR:
+    case BATTLE_VIEW_UPPER_SCREEN_WILD_SINGLE_SEQUENCE_ENEMY_APPEAR:
         BtlvEffect_StartPos(work->viewPosition, 0x231);
-        BtlvScu_EncountFadeIn(2);
+        BattleViewUpperScreen_EncounterFadeIn(2);
         (*seq)++;
         break;
-    case BTLV_SCU_WILD_SINGLE_SEQ_ENEMY_MSG:
+    case BATTLE_VIEW_UPPER_SCREEN_WILD_SINGLE_SEQUENCE_ENEMY_MESSAGE:
         if (!BtlvEffect_IsBusy()) {
-            BtlString_FormatStdMsg(scu->stringBuffer, BtlvScu_GetWildEncountMsg(scu), 1, work->monId);
-            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
+            BattleString_FormatStdMessage(upperScreen->stringBuffer,
+                                          BattleViewUpperScreen_GetWildEncounterMessage(upperScreen), 1, work->monId);
+            BattleViewUpperScreen_StartMessage(upperScreen, upperScreen->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_WILD_SINGLE_SEQ_WAIT_ENEMY_MSG:
-        if (BtlvScu_WaitMsg(scu)) {
-            BtlvScuGauge_Show(&scu->gauges[work->pos]);
-            BtlvScuWinFade_StartHide(&scu->msgFade);
+    case BATTLE_VIEW_UPPER_SCREEN_WILD_SINGLE_SEQUENCE_WAIT_ENEMY_MESSAGE:
+        if (BattleViewUpperScreen_WaitMessage(upperScreen)) {
+            BattleViewUpperScreenGauge_Show(&upperScreen->gauges[work->pos]);
+            BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_WILD_SINGLE_SEQ_PLAYER_EFFECT:
-        if (BtlvScuWinFade_Update(&scu->msgFade)) {
-            BtlvEffect_Start(BtlSetup_GetBattleType(scu->mainModule) == BTL_TYPE_CAPTURE_DEMO ? 0x23c : 0x232);
+    case BATTLE_VIEW_UPPER_SCREEN_WILD_SINGLE_SEQUENCE_PLAYER_EFFECT:
+        if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade)) {
+            BtlvEffect_Start(BtlSetup_GetBattleType(upperScreen->mainModule) == BTL_TYPE_CAPTURE_DEMO ? 0x23c : 0x232);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_WILD_SINGLE_SEQ_PLAYER_SEND_OUT:
+    case BATTLE_VIEW_UPPER_SCREEN_WILD_SINGLE_SEQUENCE_PLAYER_SEND_OUT:
         if (!BtlvEffect_IsBusy()) {
             work->viewPosition = 0;
-            work->pos = ViewPosToBattlePos(scu->mainModule, work->viewPosition);
-            work->mon = PokeCon_GetPosMonInner(scu->pokeCon, work->pos);
+            work->pos = ViewPositionToBattlePosition(upperScreen->mainModule, work->viewPosition);
+            work->mon = PokemonCon_GetPositionMonInner(upperScreen->pokemonCon, work->pos);
             work->monId = GetMonID(work->mon);
             BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mon), work->viewPosition);
             BtlvEffect_Start(0x234);
-            BtlString_FormatStdMsg(scu->stringBuffer, 11, 1, work->monId);
-            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
+            BattleString_FormatStdMessage(upperScreen->stringBuffer, 11, 1, work->monId);
+            BattleViewUpperScreen_StartMessage(upperScreen, upperScreen->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_WILD_SINGLE_SEQ_WAIT_PLAYER_MSG:
-        if (BtlvScu_WaitMsg(scu)) {
-            BtlvScuWinFade_StartHide(&scu->msgFade);
+    case BATTLE_VIEW_UPPER_SCREEN_WILD_SINGLE_SEQUENCE_WAIT_PLAYER_MESSAGE:
+        if (BattleViewUpperScreen_WaitMessage(upperScreen)) {
+            BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_WILD_SINGLE_SEQ_WAIT_MSG_WIN_HIDE:
-        if (BtlvScuWinFade_Update(&scu->msgFade)) {
+    case BATTLE_VIEW_UPPER_SCREEN_WILD_SINGLE_SEQUENCE_WAIT_MESSAGE_WINDOW_HIDE:
+        if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade)) {
             (*seq)++;
         }
         break;
-    case BTLV_SCU_WILD_SINGLE_SEQ_SHOW_GAUGE:
+    case BATTLE_VIEW_UPPER_SCREEN_WILD_SINGLE_SEQUENCE_SHOW_GAUGE:
         if (!BtlvEffect_IsBusy()) {
-            BtlvScuGauge_Show(&scu->gauges[work->pos]);
+            BattleViewUpperScreenGauge_Show(&upperScreen->gauges[work->pos]);
             return TRUE;
         }
         break;
@@ -746,20 +772,20 @@ static BOOL BtlvScu_EncountWildSingle(s32 *seq, void *arg) {
 }
 
 // The message that a wild mon appeared, by the battle's type
-static u16 BtlvScu_GetWildEncountMsg(BtlvScu *scu) {
-    if (BtlSetup_IsBattleType(scu->mainModule, BTL_SETUP_FLAG_LEGENDARY)) {
+static u16 BattleViewUpperScreen_GetWildEncounterMessage(BtlvScu *upperScreen) {
+    if (BtlSetup_IsBattleType(upperScreen->mainModule, BTL_SETUP_FLAG_LEGENDARY)) {
         return 6;
     }
-    if (BtlSetup_IsBattleType(scu->mainModule, BTL_SETUP_FLAG_ROAMING)) {
+    if (BtlSetup_IsBattleType(upperScreen->mainModule, BTL_SETUP_FLAG_ROAMING)) {
         return 3;
     }
-    if (BtlSetup_IsBattleType(scu->mainModule, BTL_SETUP_FLAG_N_POKEMON)) {
+    if (BtlSetup_IsBattleType(upperScreen->mainModule, BTL_SETUP_FLAG_N_POKEMON)) {
         return 200;
     }
-    if (BtlSetup_IsBattleType(scu->mainModule, BTL_SETUP_FLAG_80)) {
+    if (BtlSetup_IsBattleType(upperScreen->mainModule, BTL_SETUP_FLAG_80)) {
         return 4;
     }
-    if (BtlSetup_IsBattleType(scu->mainModule, BTL_SETUP_FLAG_DREAM)) {
+    if (BtlSetup_IsBattleType(upperScreen->mainModule, BTL_SETUP_FLAG_DREAM)) {
         return 5;
     }
     return 1;
@@ -768,128 +794,128 @@ static u16 BtlvScu_GetWildEncountMsg(BtlvScu *scu) {
 // The steps of a trainer single encounter: the trainer, the enemy's ball gauge and mon, then the player's ball gauge
 // and mon, and the gauge
 enum {
-    BTLV_SCU_TRAINER_SINGLE_SEQ_SETUP_TRAINER,
-    BTLV_SCU_TRAINER_SINGLE_SEQ_TRAINER_APPEAR,
-    BTLV_SCU_TRAINER_SINGLE_SEQ_TRAINER_MSG,
-    BTLV_SCU_TRAINER_SINGLE_SEQ_WAIT_TRAINER_MSG,
-    BTLV_SCU_TRAINER_SINGLE_SEQ_SEND_OUT_MSG,
-    BTLV_SCU_TRAINER_SINGLE_SEQ_SHOW_ENEMY,
-    BTLV_SCU_TRAINER_SINGLE_SEQ_PLAYER_BALL_GAUGE,
-    BTLV_SCU_TRAINER_SINGLE_SEQ_PLAYER_EFFECT,
-    BTLV_SCU_TRAINER_SINGLE_SEQ_PLAYER_SEND_OUT,
-    BTLV_SCU_TRAINER_SINGLE_SEQ_WAIT_PLAYER_MSG,
-    BTLV_SCU_TRAINER_SINGLE_SEQ_CLEAR_MSG_WIN,
-    BTLV_SCU_TRAINER_SINGLE_SEQ_SHOW_GAUGE,
+    BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_SETUP_TRAINER,
+    BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_TRAINER_APPEAR,
+    BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_TRAINER_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_WAIT_TRAINER_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_SEND_OUT_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_SHOW_ENEMY,
+    BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_PLAYER_BALL_GAUGE,
+    BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_PLAYER_EFFECT,
+    BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_PLAYER_SEND_OUT,
+    BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_WAIT_PLAYER_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_CLEAR_MESSAGE_WINDOW,
+    BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_SHOW_GAUGE,
 };
 
 // A trainer single battle
-static BOOL BtlvScu_EncountTrainerSingle(s32 *seq, void *arg) {
-    BtlvScu *scu = arg;
-    BtlvScuSingleWork *work = (BtlvScuSingleWork *)scu->work;
+static BOOL BattleViewUpperScreen_EncounterTrainerSingle(s32 *seq, void *arg) {
+    BtlvScu *upperScreen = arg;
+    BattleViewUpperScreenSingleWork *work = (BattleViewUpperScreenSingleWork *)upperScreen->work;
 
-    if (scu->recPlay) {
-        return BtlvScu_EncountRecPlaySingle(scu, seq);
+    if (upperScreen->recPlay) {
+        return BattleViewUpperScreen_EncounterRecordPlaySingle(upperScreen, seq);
     }
     switch (*seq) {
-    case BTLV_SCU_TRAINER_SINGLE_SEQ_SETUP_TRAINER: {
-        u8 pos = ViewPosToBattlePos(scu->mainModule, 1);
-        u8 clientId = GetClientIDFromPos(scu->mainModule, pos);
+    case BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_SETUP_TRAINER: {
+        u8 pos = ViewPositionToBattlePosition(upperScreen->mainModule, 1);
+        u8 clientId = GetClientIDFromPosition(upperScreen->mainModule, pos);
 
-        BtlvEffect_SetTrainer(GetClientTrainerClass(scu->mainModule, clientId), 9, 0, 0, 0);
+        BtlvEffect_SetTrainer(GetClientTrainerClass(upperScreen->mainModule, clientId), 9, 0, 0, 0);
         BtlvEffect_SetPokeAnimeSpeed(9, 0);
         work->viewPosition = 1;
         work->clientId = clientId;
         work->pos = pos;
-        work->mon = PokeCon_GetPosMonInner(scu->pokeCon, work->pos);
+        work->mon = PokemonCon_GetPositionMonInner(upperScreen->pokemonCon, work->pos);
         work->monId = GetMonID(work->mon);
-        BtlvScuWinFade_StartHide(&scu->msgFade);
+        BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
         (*seq)++;
         break;
     }
-    case BTLV_SCU_TRAINER_SINGLE_SEQ_TRAINER_APPEAR:
-        if (BtlvScuWinFade_Update(&scu->msgFade)) {
+    case BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_TRAINER_APPEAR:
+        if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade)) {
             BtlvEffect_StartPos(work->viewPosition, 0x237);
-            BtlvScu_EncountFadeIn(2);
+            BattleViewUpperScreen_EncounterFadeIn(2);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_TRAINER_SINGLE_SEQ_TRAINER_MSG:
+    case BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_TRAINER_MESSAGE:
         if (!BtlvEffect_IsBusy()) {
             BtlvBGaugeParam balls;
 
-            BtlvScu_SetupBallGauge(scu, &balls, work->clientId, 4, 1);
+            BattleViewUpperScreen_SetupBallGauge(upperScreen, &balls, work->clientId, 4, 1);
             BtlvEffect_AddBallGauge(&balls);
-            BtlString_FormatStdMsg(scu->stringBuffer, 7, 1, work->clientId);
-            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
+            BattleString_FormatStdMessage(upperScreen->stringBuffer, 7, 1, work->clientId);
+            BattleViewUpperScreen_StartMessage(upperScreen, upperScreen->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_TRAINER_SINGLE_SEQ_WAIT_TRAINER_MSG:
-        if (BtlvScu_WaitMsg(scu)) {
+    case BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_WAIT_TRAINER_MESSAGE:
+        if (BattleViewUpperScreen_WaitMessage(upperScreen)) {
             BtlvEffect_StartPos(work->viewPosition, 0x238);
-            BtlvScuWinFade_StartHide(&scu->msgFade);
+            BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_TRAINER_SINGLE_SEQ_SEND_OUT_MSG:
-        if (BtlvScuWinFade_Update(&scu->msgFade) && !BtlvEffect_IsBusy()) {
-            BtlString_FormatStdMsg(scu->stringBuffer, 14, 2, 1, work->monId);
-            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
+    case BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_SEND_OUT_MESSAGE:
+        if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade) && !BtlvEffect_IsBusy()) {
+            BattleString_FormatStdMessage(upperScreen->stringBuffer, 14, 2, 1, work->monId);
+            BattleViewUpperScreen_StartMessage(upperScreen, upperScreen->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_TRAINER_SINGLE_SEQ_SHOW_ENEMY:
-        if (BtlvScu_WaitMsg(scu)) {
+    case BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_SHOW_ENEMY:
+        if (BattleViewUpperScreen_WaitMessage(upperScreen)) {
             BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mon), work->viewPosition);
             BtlvEffect_StartPos(work->viewPosition, 0x239);
             BtlvEffect_DelBallGauge(1);
-            BtlvScuWinFade_StartHide(&scu->msgFade);
+            BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_TRAINER_SINGLE_SEQ_PLAYER_BALL_GAUGE:
-        if (BtlvScuWinFade_Update(&scu->msgFade) && !BtlvEffect_IsBusy()) {
+    case BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_PLAYER_BALL_GAUGE:
+        if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade) && !BtlvEffect_IsBusy()) {
             BtlvBGaugeParam balls;
 
-            BtlvScu_SetupBallGauge(scu, &balls, GetPlayerClientID(scu->mainModule), 4, 0);
+            BattleViewUpperScreen_SetupBallGauge(upperScreen, &balls, GetPlayerClientID(upperScreen->mainModule), 4, 0);
             BtlvEffect_AddBallGauge(&balls);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_TRAINER_SINGLE_SEQ_PLAYER_EFFECT:
-        BtlvScuGauge_Show(&scu->gauges[work->pos]);
+    case BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_PLAYER_EFFECT:
+        BattleViewUpperScreenGauge_Show(&upperScreen->gauges[work->pos]);
         BtlvEffect_Start(0x232);
         (*seq)++;
         break;
-    case BTLV_SCU_TRAINER_SINGLE_SEQ_PLAYER_SEND_OUT:
+    case BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_PLAYER_SEND_OUT:
         if (!BtlvEffect_IsBusy() && !BtlvEffect_IsBallGaugeBusy(0)) {
             work->viewPosition = 0;
-            work->pos = ViewPosToBattlePos(scu->mainModule, work->viewPosition);
-            work->mon = PokeCon_GetPosMonInner(scu->pokeCon, work->pos);
+            work->pos = ViewPositionToBattlePosition(upperScreen->mainModule, work->viewPosition);
+            work->mon = PokemonCon_GetPositionMonInner(upperScreen->pokemonCon, work->pos);
             work->monId = GetMonID(work->mon);
             BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mon), work->viewPosition);
             BtlvEffect_Start(0x234);
-            BtlString_FormatStdMsg(scu->stringBuffer, 11, 1, work->monId);
-            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
+            BattleString_FormatStdMessage(upperScreen->stringBuffer, 11, 1, work->monId);
+            BattleViewUpperScreen_StartMessage(upperScreen, upperScreen->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_TRAINER_SINGLE_SEQ_WAIT_PLAYER_MSG:
-        if (BtlvScu_WaitMsg(scu)) {
+    case BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_WAIT_PLAYER_MESSAGE:
+        if (BattleViewUpperScreen_WaitMessage(upperScreen)) {
             BtlvEffect_DelBallGauge(0);
-            BtlvScuWinFade_StartHide(&scu->msgFade);
+            BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_TRAINER_SINGLE_SEQ_CLEAR_MSG_WIN:
-        if (BtlvScuWinFade_Update(&scu->msgFade)) {
-            BtlvScu_ClearMsgWin(scu);
+    case BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_CLEAR_MESSAGE_WINDOW:
+        if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade)) {
+            BattleViewUpperScreen_ClearMessageWindow(upperScreen);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_TRAINER_SINGLE_SEQ_SHOW_GAUGE:
+    case BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_SHOW_GAUGE:
         if (!BtlvEffect_IsBusy()) {
-            BtlvScuGauge_Show(&scu->gauges[work->pos]);
+            BattleViewUpperScreenGauge_Show(&upperScreen->gauges[work->pos]);
             return TRUE;
         }
         break;
@@ -898,15 +924,16 @@ static BOOL BtlvScu_EncountTrainerSingle(s32 *seq, void *arg) {
 }
 
 // A single battle over communication
-static BOOL BtlvScu_EncountCommSingle(s32 *seq, void *arg) {
-    BtlvScu *scu = arg;
+static BOOL BattleViewUpperScreen_EncounterCommSingle(s32 *seq, void *arg) {
+    BtlvScu *upperScreen = arg;
 
-    if (scu->recPlay) {
-        return BtlvScu_EncountRecPlaySingle(scu, seq);
+    if (upperScreen->recPlay) {
+        return BattleViewUpperScreen_EncounterRecordPlaySingle(upperScreen, seq);
     }
-    if (scu->encountStep < NELEMS(sSingleCommSteps)) {
-        if (sSingleCommSteps[scu->encountStep][GetPlayerClientID(scu->mainModule)](scu, seq)) {
-            scu->encountStep++;
+    if (upperScreen->encounterStep < NELEMS(sSingleCommSteps)) {
+        if (sSingleCommSteps[upperScreen->encounterStep][GetPlayerClientID(upperScreen->mainModule)](upperScreen,
+                                                                                                     seq)) {
+            upperScreen->encounterStep++;
             *seq = 0;
         }
         return FALSE;
@@ -917,85 +944,85 @@ static BOOL BtlvScu_EncountCommSingle(s32 *seq, void *arg) {
 // The steps of a wild double encounter: hide the message window, show both wild mons, their message and effect, then
 // the player's send-out and the gauges
 enum {
-    BTLV_SCU_WILD_DOUBLE_SEQ_SETUP_ENEMIES,
-    BTLV_SCU_WILD_DOUBLE_SEQ_SHOW_ENEMY_FIRST,
-    BTLV_SCU_WILD_DOUBLE_SEQ_SHOW_ENEMY_SECOND,
-    BTLV_SCU_WILD_DOUBLE_SEQ_ENEMY_MSG,
-    BTLV_SCU_WILD_DOUBLE_SEQ_WAIT_ENEMY_MSG,
-    BTLV_SCU_WILD_DOUBLE_SEQ_PLAYER_EFFECT,
-    BTLV_SCU_WILD_DOUBLE_SEQ_PLAYER_SEND_OUT,
-    BTLV_SCU_WILD_DOUBLE_SEQ_WAIT_PLAYER_MSG,
-    BTLV_SCU_WILD_DOUBLE_SEQ_WAIT_MSG_WIN_HIDE,
-    BTLV_SCU_WILD_DOUBLE_SEQ_DONE,
+    BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_SEQUENCE_SETUP_ENEMIES,
+    BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_SEQUENCE_SHOW_ENEMY_FIRST,
+    BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_SEQUENCE_SHOW_ENEMY_SECOND,
+    BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_SEQUENCE_ENEMY_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_SEQUENCE_WAIT_ENEMY_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_SEQUENCE_PLAYER_EFFECT,
+    BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_SEQUENCE_PLAYER_SEND_OUT,
+    BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_SEQUENCE_WAIT_PLAYER_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_SEQUENCE_WAIT_MESSAGE_WINDOW_HIDE,
+    BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_SEQUENCE_DONE,
 };
 
 // A wild double battle
-static BOOL BtlvScu_EncountWildDouble(s32 *seq, void *arg) {
-    BtlvScu *scu = arg;
-    BtlvScuWildDoubleWork *work = (BtlvScuWildDoubleWork *)scu->work;
+static BOOL BattleViewUpperScreen_EncounterWildDouble(s32 *seq, void *arg) {
+    BtlvScu *upperScreen = arg;
+    BattleViewUpperScreenWildDoubleWork *work = (BattleViewUpperScreenWildDoubleWork *)upperScreen->work;
     u8 viewPosition;
     u32 i;
 
-    if (scu->recPlay) {
-        return BtlvScu_EncountRecPlayDouble(scu, seq);
+    if (upperScreen->recPlay) {
+        return BattleViewUpperScreen_EncounterRecordPlayDouble(upperScreen, seq);
     }
     switch (*seq) {
-    case BTLV_SCU_WILD_DOUBLE_SEQ_SETUP_ENEMIES:
-        viewPosition = GetClientBattlePos(scu->mainModule, scu->clientId, 0);
-        work->pos[0] = GetOpposingPos(scu->mainModule, viewPosition, 0);
-        work->mons[0] = PokeCon_GetPosMonInner(scu->pokeCon, work->pos[0]);
+    case BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_SEQUENCE_SETUP_ENEMIES:
+        viewPosition = GetClientBattlePosition(upperScreen->mainModule, upperScreen->clientId, 0);
+        work->pos[0] = GetOpposingPosition(upperScreen->mainModule, viewPosition, 0);
+        work->mons[0] = PokemonCon_GetPositionMonInner(upperScreen->pokemonCon, work->pos[0]);
         work->monIds[0] = GetMonID(work->mons[0]);
-        work->pos[1] = GetOpposingPos(scu->mainModule, viewPosition, 1);
-        work->mons[1] = PokeCon_GetPosMonInner(scu->pokeCon, work->pos[1]);
+        work->pos[1] = GetOpposingPosition(upperScreen->mainModule, viewPosition, 1);
+        work->mons[1] = PokemonCon_GetPositionMonInner(upperScreen->pokemonCon, work->pos[1]);
         work->monIds[1] = GetMonID(work->mons[1]);
-        BtlvScuWinFade_StartHide(&scu->msgFade);
+        BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
         (*seq)++;
         break;
-    case BTLV_SCU_WILD_DOUBLE_SEQ_SHOW_ENEMY_FIRST:
-        if (BtlvScuWinFade_Update(&scu->msgFade)) {
-            viewPosition = BattlePosToViewPos(scu->mainModule, work->pos[0]);
+    case BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_SEQUENCE_SHOW_ENEMY_FIRST:
+        if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade)) {
+            viewPosition = BattlePositionToViewPosition(upperScreen->mainModule, work->pos[0]);
             BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), viewPosition);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_WILD_DOUBLE_SEQ_SHOW_ENEMY_SECOND:
+    case BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_SEQUENCE_SHOW_ENEMY_SECOND:
         if (!BtlvEffect_IsBusy()) {
-            viewPosition = BattlePosToViewPos(scu->mainModule, work->pos[1]);
+            viewPosition = BattlePositionToViewPosition(upperScreen->mainModule, work->pos[1]);
             BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), viewPosition);
             BtlvEffect_StartPos(viewPosition, 0x231);
-            BtlvScu_EncountFadeIn(2);
+            BattleViewUpperScreen_EncounterFadeIn(2);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_WILD_DOUBLE_SEQ_ENEMY_MSG:
+    case BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_SEQUENCE_ENEMY_MESSAGE:
         if (!BtlvEffect_IsBusy()) {
-            BtlString_FormatStdMsg(scu->stringBuffer, 2, 2, work->monIds[0], work->monIds[1]);
-            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
+            BattleString_FormatStdMessage(upperScreen->stringBuffer, 2, 2, work->monIds[0], work->monIds[1]);
+            BattleViewUpperScreen_StartMessage(upperScreen, upperScreen->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_WILD_DOUBLE_SEQ_WAIT_ENEMY_MSG:
-        if (BtlvScu_WaitMsg(scu)) {
-            BtlvScuGauge_Show(&scu->gauges[work->pos[0]]);
-            BtlvScuGauge_Show(&scu->gauges[work->pos[1]]);
-            BtlvScuWinFade_StartHide(&scu->msgFade);
+    case BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_SEQUENCE_WAIT_ENEMY_MESSAGE:
+        if (BattleViewUpperScreen_WaitMessage(upperScreen)) {
+            BattleViewUpperScreenGauge_Show(&upperScreen->gauges[work->pos[0]]);
+            BattleViewUpperScreenGauge_Show(&upperScreen->gauges[work->pos[1]]);
+            BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_WILD_DOUBLE_SEQ_PLAYER_EFFECT:
-        if (BtlvScuWinFade_Update(&scu->msgFade)) {
+    case BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_SEQUENCE_PLAYER_EFFECT:
+        if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade)) {
             BtlvEffect_Start(0x232);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_WILD_DOUBLE_SEQ_PLAYER_SEND_OUT:
+    case BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_SEQUENCE_PLAYER_SEND_OUT:
         if (!BtlvEffect_IsBusy()) {
             work->viewPosition[0] = 2;
             work->viewPosition[1] = 4;
-            work->clientId = GetPlayerClientID(scu->mainModule);
+            work->clientId = GetPlayerClientID(upperScreen->mainModule);
             for (i = 0; i < 2; i++) {
-                work->pos[i] = ViewPosToBattlePos(scu->mainModule, work->viewPosition[i]);
-                work->mons[i] = PokeCon_GetPosMonInner(scu->pokeCon, work->pos[i]);
+                work->pos[i] = ViewPositionToBattlePosition(upperScreen->mainModule, work->viewPosition[i]);
+                work->mons[i] = PokemonCon_GetPositionMonInner(upperScreen->pokemonCon, work->pos[i]);
                 if (work->mons[i] != NULL) {
                     work->monIds[i] = GetMonID(work->mons[i]);
                 }
@@ -1003,25 +1030,25 @@ static BOOL BtlvScu_EncountWildDouble(s32 *seq, void *arg) {
             BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), work->viewPosition[0]);
             BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), work->viewPosition[1]);
             BtlvEffect_Start(0x234);
-            BtlString_FormatStdMsg(scu->stringBuffer, 12, 2, work->monIds[0], work->monIds[1]);
-            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
+            BattleString_FormatStdMessage(upperScreen->stringBuffer, 12, 2, work->monIds[0], work->monIds[1]);
+            BattleViewUpperScreen_StartMessage(upperScreen, upperScreen->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_WILD_DOUBLE_SEQ_WAIT_PLAYER_MSG:
-        if (BtlvScu_WaitMsg(scu)) {
-            BtlvScuWinFade_StartHide(&scu->msgFade);
+    case BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_SEQUENCE_WAIT_PLAYER_MESSAGE:
+        if (BattleViewUpperScreen_WaitMessage(upperScreen)) {
+            BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_WILD_DOUBLE_SEQ_WAIT_MSG_WIN_HIDE:
-        if (BtlvScuWinFade_Update(&scu->msgFade) && !BtlvEffect_IsBusy()) {
-            BtlvScuGauge_Show(&scu->gauges[work->pos[0]]);
-            BtlvScuGauge_Show(&scu->gauges[work->pos[1]]);
+    case BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_SEQUENCE_WAIT_MESSAGE_WINDOW_HIDE:
+        if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade) && !BtlvEffect_IsBusy()) {
+            BattleViewUpperScreenGauge_Show(&upperScreen->gauges[work->pos[0]]);
+            BattleViewUpperScreenGauge_Show(&upperScreen->gauges[work->pos[1]]);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_WILD_DOUBLE_SEQ_DONE:
+    case BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_SEQUENCE_DONE:
         if (!BtlvEffect_IsBusy()) {
             return TRUE;
         }
@@ -1030,15 +1057,15 @@ static BOOL BtlvScu_EncountWildDouble(s32 *seq, void *arg) {
     return FALSE;
 }
 
-static BOOL BtlvScu_EncountWildDoubleMulti(s32 *seq, void *arg) {
-    BtlvScu *scu = arg;
+static BOOL BattleViewUpperScreen_EncounterWildDoubleMulti(s32 *seq, void *arg) {
+    BtlvScu *upperScreen = arg;
 
-    if (scu->recPlay) {
-        return BtlvScu_EncountRecPlayDouble(scu, seq);
+    if (upperScreen->recPlay) {
+        return BattleViewUpperScreen_EncounterRecordPlayDouble(upperScreen, seq);
     }
-    if (scu->encountStep < NELEMS(sDoubleWildMultiSteps)) {
-        if (sDoubleWildMultiSteps[scu->encountStep](scu, seq)) {
-            scu->encountStep++;
+    if (upperScreen->encounterStep < NELEMS(sDoubleWildMultiSteps)) {
+        if (sDoubleWildMultiSteps[upperScreen->encounterStep](upperScreen, seq)) {
+            upperScreen->encounterStep++;
             *seq = 0;
         }
         return FALSE;
@@ -1046,15 +1073,15 @@ static BOOL BtlvScu_EncountWildDoubleMulti(s32 *seq, void *arg) {
     return TRUE;
 }
 
-static BOOL BtlvScu_EncountTrainerDouble(s32 *seq, void *arg) {
-    BtlvScu *scu = arg;
+static BOOL BattleViewUpperScreen_EncounterTrainerDouble(s32 *seq, void *arg) {
+    BtlvScu *upperScreen = arg;
 
-    if (scu->recPlay) {
-        return BtlvScu_EncountRecPlayDouble(scu, seq);
+    if (upperScreen->recPlay) {
+        return BattleViewUpperScreen_EncounterRecordPlayDouble(upperScreen, seq);
     }
-    if (scu->encountStep < NELEMS(sDoubleTrainerSteps)) {
-        if (sDoubleTrainerSteps[scu->encountStep](scu, seq)) {
-            scu->encountStep++;
+    if (upperScreen->encounterStep < NELEMS(sDoubleTrainerSteps)) {
+        if (sDoubleTrainerSteps[upperScreen->encounterStep](upperScreen, seq)) {
+            upperScreen->encounterStep++;
             *seq = 0;
         }
         return FALSE;
@@ -1062,15 +1089,15 @@ static BOOL BtlvScu_EncountTrainerDouble(s32 *seq, void *arg) {
     return TRUE;
 }
 
-static BOOL BtlvScu_EncountTrainerDoubleMulti(s32 *seq, void *arg) {
-    BtlvScu *scu = arg;
+static BOOL BattleViewUpperScreen_EncounterTrainerDoubleMulti(s32 *seq, void *arg) {
+    BtlvScu *upperScreen = arg;
 
-    if (scu->recPlay) {
-        return BtlvScu_EncountRecPlayDouble(scu, seq);
+    if (upperScreen->recPlay) {
+        return BattleViewUpperScreen_EncounterRecordPlayDouble(upperScreen, seq);
     }
-    if (scu->encountStep < NELEMS(sDoubleTrainerMultiSteps)) {
-        if (sDoubleTrainerMultiSteps[scu->encountStep](scu, seq)) {
-            scu->encountStep++;
+    if (upperScreen->encounterStep < NELEMS(sDoubleTrainerMultiSteps)) {
+        if (sDoubleTrainerMultiSteps[upperScreen->encounterStep](upperScreen, seq)) {
+            upperScreen->encounterStep++;
             *seq = 0;
         }
         return FALSE;
@@ -1078,15 +1105,16 @@ static BOOL BtlvScu_EncountTrainerDoubleMulti(s32 *seq, void *arg) {
     return TRUE;
 }
 
-static BOOL BtlvScu_EncountCommDouble(s32 *seq, void *arg) {
-    BtlvScu *scu = arg;
+static BOOL BattleViewUpperScreen_EncounterCommDouble(s32 *seq, void *arg) {
+    BtlvScu *upperScreen = arg;
 
-    if (scu->recPlay) {
-        return BtlvScu_EncountRecPlayDouble(scu, seq);
+    if (upperScreen->recPlay) {
+        return BattleViewUpperScreen_EncounterRecordPlayDouble(upperScreen, seq);
     }
-    if (scu->encountStep < NELEMS(sDoubleCommSteps)) {
-        if (sDoubleCommSteps[scu->encountStep][GetPlayerClientID(scu->mainModule)](scu, seq)) {
-            scu->encountStep++;
+    if (upperScreen->encounterStep < NELEMS(sDoubleCommSteps)) {
+        if (sDoubleCommSteps[upperScreen->encounterStep][GetPlayerClientID(upperScreen->mainModule)](upperScreen,
+                                                                                                     seq)) {
+            upperScreen->encounterStep++;
             *seq = 0;
         }
         return FALSE;
@@ -1094,15 +1122,15 @@ static BOOL BtlvScu_EncountCommDouble(s32 *seq, void *arg) {
     return TRUE;
 }
 
-static BOOL BtlvScu_EncountCommDoubleMulti(s32 *seq, void *arg) {
-    BtlvScu *scu = arg;
+static BOOL BattleViewUpperScreen_EncounterCommDoubleMulti(s32 *seq, void *arg) {
+    BtlvScu *upperScreen = arg;
 
-    if (scu->recPlay) {
-        return BtlvScu_EncountRecPlayDouble(scu, seq);
+    if (upperScreen->recPlay) {
+        return BattleViewUpperScreen_EncounterRecordPlayDouble(upperScreen, seq);
     }
-    if (scu->encountStep < NELEMS(sDoubleCommMultiSteps)) {
-        if (sDoubleCommMultiSteps[scu->encountStep](scu, seq)) {
-            scu->encountStep++;
+    if (upperScreen->encounterStep < NELEMS(sDoubleCommMultiSteps)) {
+        if (sDoubleCommMultiSteps[upperScreen->encounterStep](upperScreen, seq)) {
+            upperScreen->encounterStep++;
             *seq = 0;
         }
         return FALSE;
@@ -1110,15 +1138,15 @@ static BOOL BtlvScu_EncountCommDoubleMulti(s32 *seq, void *arg) {
     return TRUE;
 }
 
-static BOOL BtlvScu_EncountTriple(s32 *seq, void *arg) {
-    BtlvScu *scu = arg;
+static BOOL BattleViewUpperScreen_EncounterTriple(s32 *seq, void *arg) {
+    BtlvScu *upperScreen = arg;
 
-    if (scu->recPlay) {
-        return BtlvScu_EncountRecPlayTriple(scu, seq);
+    if (upperScreen->recPlay) {
+        return BattleViewUpperScreen_EncounterRecordPlayTriple(upperScreen, seq);
     }
-    if (scu->encountStep < NELEMS(sTripleSteps)) {
-        if (sTripleSteps[scu->encountStep](scu, seq)) {
-            scu->encountStep++;
+    if (upperScreen->encounterStep < NELEMS(sTripleSteps)) {
+        if (sTripleSteps[upperScreen->encounterStep](upperScreen, seq)) {
+            upperScreen->encounterStep++;
             *seq = 0;
         }
         return FALSE;
@@ -1126,15 +1154,16 @@ static BOOL BtlvScu_EncountTriple(s32 *seq, void *arg) {
     return TRUE;
 }
 
-static BOOL BtlvScu_EncountCommTriple(s32 *seq, void *arg) {
-    BtlvScu *scu = arg;
+static BOOL BattleViewUpperScreen_EncounterCommTriple(s32 *seq, void *arg) {
+    BtlvScu *upperScreen = arg;
 
-    if (scu->recPlay) {
-        return BtlvScu_EncountRecPlayTriple(scu, seq);
+    if (upperScreen->recPlay) {
+        return BattleViewUpperScreen_EncounterRecordPlayTriple(upperScreen, seq);
     }
-    if (scu->encountStep < NELEMS(sTripleCommSteps)) {
-        if (sTripleCommSteps[scu->encountStep][GetPlayerClientID(scu->mainModule)](scu, seq)) {
-            scu->encountStep++;
+    if (upperScreen->encounterStep < NELEMS(sTripleCommSteps)) {
+        if (sTripleCommSteps[upperScreen->encounterStep][GetPlayerClientID(upperScreen->mainModule)](upperScreen,
+                                                                                                     seq)) {
+            upperScreen->encounterStep++;
             *seq = 0;
         }
         return FALSE;
@@ -1144,64 +1173,64 @@ static BOOL BtlvScu_EncountCommTriple(s32 *seq, void *arg) {
 
 // The steps of the wild double encounter of a multi battle, whose two wild mons appear before the player's side does
 enum {
-    BTLV_SCU_WILD_DOUBLE_APPEAR_SEQ_SETUP_ENEMIES,
-    BTLV_SCU_WILD_DOUBLE_APPEAR_SEQ_SHOW_ENEMY_FIRST,
-    BTLV_SCU_WILD_DOUBLE_APPEAR_SEQ_SHOW_ENEMY_SECOND,
-    BTLV_SCU_WILD_DOUBLE_APPEAR_SEQ_ENEMY_MSG,
-    BTLV_SCU_WILD_DOUBLE_APPEAR_SEQ_WAIT_ENEMY_MSG,
-    BTLV_SCU_WILD_DOUBLE_APPEAR_SEQ_WAIT_MSG_WIN_HIDE,
+    BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_APPEAR_SEQUENCE_SETUP_ENEMIES,
+    BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_APPEAR_SEQUENCE_SHOW_ENEMY_FIRST,
+    BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_APPEAR_SEQUENCE_SHOW_ENEMY_SECOND,
+    BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_APPEAR_SEQUENCE_ENEMY_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_APPEAR_SEQUENCE_WAIT_ENEMY_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_APPEAR_SEQUENCE_WAIT_MESSAGE_WINDOW_HIDE,
 };
 
 // The two wild mons of a multi battle's wild double
-static BOOL BtlvScu_StepWildDoubleAppear(BtlvScu *scu, s32 *seq) {
-    BtlvScuWildDoubleWork *work = (BtlvScuWildDoubleWork *)scu->work;
+static BOOL BattleViewUpperScreen_StepWildDoubleAppear(BtlvScu *upperScreen, s32 *seq) {
+    BattleViewUpperScreenWildDoubleWork *work = (BattleViewUpperScreenWildDoubleWork *)upperScreen->work;
     u8 viewPosition;
 
     switch (*seq) {
-    case BTLV_SCU_WILD_DOUBLE_APPEAR_SEQ_SETUP_ENEMIES:
-        viewPosition = GetClientBattlePos(scu->mainModule, scu->clientId, 0);
-        work->pos[0] = GetOpposingPos(scu->mainModule, viewPosition, 0);
-        work->mons[0] = PokeCon_GetPosMonInner(scu->pokeCon, work->pos[0]);
+    case BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_APPEAR_SEQUENCE_SETUP_ENEMIES:
+        viewPosition = GetClientBattlePosition(upperScreen->mainModule, upperScreen->clientId, 0);
+        work->pos[0] = GetOpposingPosition(upperScreen->mainModule, viewPosition, 0);
+        work->mons[0] = PokemonCon_GetPositionMonInner(upperScreen->pokemonCon, work->pos[0]);
         work->monIds[0] = GetMonID(work->mons[0]);
-        work->pos[1] = GetOpposingPos(scu->mainModule, viewPosition, 1);
-        work->mons[1] = PokeCon_GetPosMonInner(scu->pokeCon, work->pos[1]);
+        work->pos[1] = GetOpposingPosition(upperScreen->mainModule, viewPosition, 1);
+        work->mons[1] = PokemonCon_GetPositionMonInner(upperScreen->pokemonCon, work->pos[1]);
         work->monIds[1] = GetMonID(work->mons[1]);
-        BtlvScuWinFade_StartHide(&scu->msgFade);
+        BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
         (*seq)++;
         break;
-    case BTLV_SCU_WILD_DOUBLE_APPEAR_SEQ_SHOW_ENEMY_FIRST:
-        if (BtlvScuWinFade_Update(&scu->msgFade)) {
-            viewPosition = BattlePosToViewPos(scu->mainModule, work->pos[0]);
+    case BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_APPEAR_SEQUENCE_SHOW_ENEMY_FIRST:
+        if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade)) {
+            viewPosition = BattlePositionToViewPosition(upperScreen->mainModule, work->pos[0]);
             BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), viewPosition);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_WILD_DOUBLE_APPEAR_SEQ_SHOW_ENEMY_SECOND:
+    case BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_APPEAR_SEQUENCE_SHOW_ENEMY_SECOND:
         if (!BtlvEffect_IsBusy()) {
-            viewPosition = BattlePosToViewPos(scu->mainModule, work->pos[1]);
+            viewPosition = BattlePositionToViewPosition(upperScreen->mainModule, work->pos[1]);
             BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), viewPosition);
             BtlvEffect_StartPos(viewPosition, 0x231);
-            BtlvScu_EncountFadeIn(2);
+            BattleViewUpperScreen_EncounterFadeIn(2);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_WILD_DOUBLE_APPEAR_SEQ_ENEMY_MSG:
+    case BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_APPEAR_SEQUENCE_ENEMY_MESSAGE:
         if (!BtlvEffect_IsBusy()) {
-            BtlString_FormatStdMsg(scu->stringBuffer, 2, 2, work->monIds[0], work->monIds[1]);
-            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
+            BattleString_FormatStdMessage(upperScreen->stringBuffer, 2, 2, work->monIds[0], work->monIds[1]);
+            BattleViewUpperScreen_StartMessage(upperScreen, upperScreen->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_WILD_DOUBLE_APPEAR_SEQ_WAIT_ENEMY_MSG:
-        if (BtlvScu_WaitMsg(scu)) {
-            BtlvScuGauge_Show(&scu->gauges[work->pos[0]]);
-            BtlvScuGauge_Show(&scu->gauges[work->pos[1]]);
-            BtlvScuWinFade_StartHide(&scu->msgFade);
+    case BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_APPEAR_SEQUENCE_WAIT_ENEMY_MESSAGE:
+        if (BattleViewUpperScreen_WaitMessage(upperScreen)) {
+            BattleViewUpperScreenGauge_Show(&upperScreen->gauges[work->pos[0]]);
+            BattleViewUpperScreenGauge_Show(&upperScreen->gauges[work->pos[1]]);
+            BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_WILD_DOUBLE_APPEAR_SEQ_WAIT_MSG_WIN_HIDE:
-        if (BtlvScuWinFade_Update(&scu->msgFade)) {
+    case BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_APPEAR_SEQUENCE_WAIT_MESSAGE_WINDOW_HIDE:
+        if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade)) {
             return TRUE;
         }
         break;
@@ -1209,74 +1238,75 @@ static BOOL BtlvScu_StepWildDoubleAppear(BtlvScu *scu, s32 *seq) {
     return FALSE;
 }
 
-static BOOL BtlvScu_StepTrainerAppear(BtlvScu *scu, s32 *seq) {
-    return BtlvScu_StepOneTrainerAppear(scu, seq, GetPlayerOpponentClientID(scu->mainModule, 0));
+static BOOL BattleViewUpperScreen_StepTrainerAppear(BtlvScu *upperScreen, s32 *seq) {
+    return BattleViewUpperScreen_StepOneTrainerAppear(upperScreen, seq,
+                                                      GetPlayerOpponentClientID(upperScreen->mainModule, 0));
 }
 
-static BOOL BtlvScu_StepTrainersAppear(BtlvScu *scu, s32 *seq) {
-    u8 clientId1 = GetPlayerOpponentClientID(scu->mainModule, 0);
-    u8 clientId2 = GetPlayerOpponentClientID(scu->mainModule, 1);
+static BOOL BattleViewUpperScreen_StepTrainersAppear(BtlvScu *upperScreen, s32 *seq) {
+    u8 clientId1 = GetPlayerOpponentClientID(upperScreen->mainModule, 0);
+    u8 clientId2 = GetPlayerOpponentClientID(upperScreen->mainModule, 1);
 
     if (clientId1 != clientId2) {
-        return BtlvScu_StepTwoTrainersAppear(scu, seq, clientId1, clientId2);
+        return BattleViewUpperScreen_StepTwoTrainersAppear(upperScreen, seq, clientId1, clientId2);
     }
-    return BtlvScu_StepOneTrainerAppear(scu, seq, clientId1);
+    return BattleViewUpperScreen_StepOneTrainerAppear(upperScreen, seq, clientId1);
 }
 
 // The steps of one opposing trainer's appearance: the trainer, the ball gauge and the message
 enum {
-    BTLV_SCU_TRAINER_APPEAR_SEQ_SETUP_TRAINER,
-    BTLV_SCU_TRAINER_APPEAR_SEQ_TRAINER_APPEAR,
-    BTLV_SCU_TRAINER_APPEAR_SEQ_TRAINER_MSG,
-    BTLV_SCU_TRAINER_APPEAR_SEQ_WAIT_TRAINER_MSG,
-    BTLV_SCU_TRAINER_APPEAR_SEQ_WAIT_MSG_WIN_HIDE,
+    BATTLE_VIEW_UPPER_SCREEN_TRAINER_APPEAR_SEQUENCE_SETUP_TRAINER,
+    BATTLE_VIEW_UPPER_SCREEN_TRAINER_APPEAR_SEQUENCE_TRAINER_APPEAR,
+    BATTLE_VIEW_UPPER_SCREEN_TRAINER_APPEAR_SEQUENCE_TRAINER_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_TRAINER_APPEAR_SEQUENCE_WAIT_TRAINER_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_TRAINER_APPEAR_SEQUENCE_WAIT_MESSAGE_WINDOW_HIDE,
 };
 
 // One opposing trainer appears: the trainer sprite, the ball gauge and the message
-static BOOL BtlvScu_StepOneTrainerAppear(BtlvScu *scu, s32 *seq, u8 clientId) {
-    BtlvScuTrainerWork *work = (BtlvScuTrainerWork *)scu->work;
+static BOOL BattleViewUpperScreen_StepOneTrainerAppear(BtlvScu *upperScreen, s32 *seq, u8 clientId) {
+    BattleViewUpperScreenTrainerWork *work = (BattleViewUpperScreenTrainerWork *)upperScreen->work;
     BtlvBGaugeParam balls;
 
     switch (*seq) {
-    case BTLV_SCU_TRAINER_APPEAR_SEQ_SETUP_TRAINER:
+    case BATTLE_VIEW_UPPER_SCREEN_TRAINER_APPEAR_SEQUENCE_SETUP_TRAINER:
         work->viewPosition[1] = 9;
-        BtlvEffect_SetTrainer(GetClientTrainerClass(scu->mainModule, clientId), work->viewPosition[1], 0, 0, 0);
+        BtlvEffect_SetTrainer(GetClientTrainerClass(upperScreen->mainModule, clientId), work->viewPosition[1], 0, 0, 0);
         BtlvEffect_SetPokeAnimeSpeed(work->viewPosition[1], 0);
-        BtlvScuWinFade_StartHide(&scu->msgFade);
+        BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
         (*seq)++;
         break;
-    case BTLV_SCU_TRAINER_APPEAR_SEQ_TRAINER_APPEAR:
-        if (BtlvScuWinFade_Update(&scu->msgFade)) {
+    case BATTLE_VIEW_UPPER_SCREEN_TRAINER_APPEAR_SEQUENCE_TRAINER_APPEAR:
+        if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade)) {
             BtlvEffect_StartPos(work->viewPosition[1], 0x237);
-            BtlvScu_EncountFadeIn(2);
+            BattleViewUpperScreen_EncounterFadeIn(2);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_TRAINER_APPEAR_SEQ_TRAINER_MSG:
+    case BATTLE_VIEW_UPPER_SCREEN_TRAINER_APPEAR_SEQUENCE_TRAINER_MESSAGE:
         if (!BtlvEffect_IsBusy()) {
-            u32 battleType = BtlSetup_GetBattleType(scu->mainModule);
+            u32 battleType = BtlSetup_GetBattleType(upperScreen->mainModule);
             u32 message = 7;
 
             if (battleType == BTL_TYPE_COMM) {
                 message = 8;
             }
 
-            BtlvScu_SetupBallGauge(scu, &balls, clientId, 4, 1);
+            BattleViewUpperScreen_SetupBallGauge(upperScreen, &balls, clientId, 4, 1);
             BtlvEffect_AddBallGauge(&balls);
-            BtlString_FormatStdMsg(scu->stringBuffer, message, 1, clientId);
-            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
+            BattleString_FormatStdMessage(upperScreen->stringBuffer, message, 1, clientId);
+            BattleViewUpperScreen_StartMessage(upperScreen, upperScreen->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_TRAINER_APPEAR_SEQ_WAIT_TRAINER_MSG:
-        if (BtlvScu_WaitMsg(scu)) {
+    case BATTLE_VIEW_UPPER_SCREEN_TRAINER_APPEAR_SEQUENCE_WAIT_TRAINER_MESSAGE:
+        if (BattleViewUpperScreen_WaitMessage(upperScreen)) {
             BtlvEffect_StartPos(work->viewPosition[1], 0x238);
-            BtlvScuWinFade_StartHide(&scu->msgFade);
+            BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_TRAINER_APPEAR_SEQ_WAIT_MSG_WIN_HIDE:
-        if (BtlvScuWinFade_Update(&scu->msgFade) && !BtlvEffect_IsBusy()) {
+    case BATTLE_VIEW_UPPER_SCREEN_TRAINER_APPEAR_SEQUENCE_WAIT_MESSAGE_WINDOW_HIDE:
+        if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade) && !BtlvEffect_IsBusy()) {
             return TRUE;
         }
         break;
@@ -1286,61 +1316,63 @@ static BOOL BtlvScu_StepOneTrainerAppear(BtlvScu *scu, s32 *seq, u8 clientId) {
 
 // The steps of two opposing trainers' appearance in a multi battle: the trainers, their ball gauge and message
 enum {
-    BTLV_SCU_TWO_TRAINERS_APPEAR_SEQ_SETUP_TRAINERS,
-    BTLV_SCU_TWO_TRAINERS_APPEAR_SEQ_TRAINERS_APPEAR,
-    BTLV_SCU_TWO_TRAINERS_APPEAR_SEQ_TRAINERS_MSG,
-    BTLV_SCU_TWO_TRAINERS_APPEAR_SEQ_WAIT_TRAINERS_MSG,
-    BTLV_SCU_TWO_TRAINERS_APPEAR_SEQ_WAIT_MSG_WIN_HIDE,
+    BATTLE_VIEW_UPPER_SCREEN_TWO_TRAINERS_APPEAR_SEQUENCE_SETUP_TRAINERS,
+    BATTLE_VIEW_UPPER_SCREEN_TWO_TRAINERS_APPEAR_SEQUENCE_TRAINERS_APPEAR,
+    BATTLE_VIEW_UPPER_SCREEN_TWO_TRAINERS_APPEAR_SEQUENCE_TRAINERS_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_TWO_TRAINERS_APPEAR_SEQUENCE_WAIT_TRAINERS_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_TWO_TRAINERS_APPEAR_SEQUENCE_WAIT_MESSAGE_WINDOW_HIDE,
 };
 
 // Two opposing trainers
-static BOOL BtlvScu_StepTwoTrainersAppear(BtlvScu *scu, s32 *seq, u8 clientId1, u8 clientId2) {
-    BtlvScuTrainerWork *work = (BtlvScuTrainerWork *)scu->work;
+static BOOL BattleViewUpperScreen_StepTwoTrainersAppear(BtlvScu *upperScreen, s32 *seq, u8 clientId1, u8 clientId2) {
+    BattleViewUpperScreenTrainerWork *work = (BattleViewUpperScreenTrainerWork *)upperScreen->work;
     BtlvBGaugeParam balls;
 
     switch (*seq) {
-    case BTLV_SCU_TWO_TRAINERS_APPEAR_SEQ_SETUP_TRAINERS:
+    case BATTLE_VIEW_UPPER_SCREEN_TWO_TRAINERS_APPEAR_SEQUENCE_SETUP_TRAINERS:
         work->viewPosition[0] = 11;
         work->viewPosition[1] = 13;
-        BtlvEffect_SetTrainer(GetClientTrainerClass(scu->mainModule, clientId1), work->viewPosition[0], 0, 0, 0);
+        BtlvEffect_SetTrainer(GetClientTrainerClass(upperScreen->mainModule, clientId1), work->viewPosition[0], 0, 0,
+                              0);
         BtlvEffect_SetPokeAnimeSpeed(work->viewPosition[0], 0);
-        BtlvEffect_SetTrainer(GetClientTrainerClass(scu->mainModule, clientId2), work->viewPosition[1], 0, 0, 0);
+        BtlvEffect_SetTrainer(GetClientTrainerClass(upperScreen->mainModule, clientId2), work->viewPosition[1], 0, 0,
+                              0);
         BtlvEffect_SetPokeAnimeSpeed(work->viewPosition[1], 0);
-        BtlvScuWinFade_StartHide(&scu->msgFade);
+        BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
         (*seq)++;
         break;
-    case BTLV_SCU_TWO_TRAINERS_APPEAR_SEQ_TRAINERS_APPEAR:
-        if (BtlvScuWinFade_Update(&scu->msgFade)) {
+    case BATTLE_VIEW_UPPER_SCREEN_TWO_TRAINERS_APPEAR_SEQUENCE_TRAINERS_APPEAR:
+        if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade)) {
             BtlvEffect_StartPos(work->viewPosition[0], 0x237);
-            BtlvScu_EncountFadeIn(2);
+            BattleViewUpperScreen_EncounterFadeIn(2);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_TWO_TRAINERS_APPEAR_SEQ_TRAINERS_MSG:
+    case BATTLE_VIEW_UPPER_SCREEN_TWO_TRAINERS_APPEAR_SEQUENCE_TRAINERS_MESSAGE:
         if (!BtlvEffect_IsBusy()) {
-            u32 battleType = BtlSetup_GetBattleType(scu->mainModule);
+            u32 battleType = BtlSetup_GetBattleType(upperScreen->mainModule);
             u32 message = 9;
 
             if (battleType == BTL_TYPE_COMM) {
                 message = 10;
             }
 
-            BtlvScu_SetupBallGauge(scu, &balls, clientId1, clientId2, 1);
+            BattleViewUpperScreen_SetupBallGauge(upperScreen, &balls, clientId1, clientId2, 1);
             BtlvEffect_AddBallGauge(&balls);
-            BtlString_FormatStdMsg(scu->stringBuffer, message, 2, clientId1, clientId2);
-            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
+            BattleString_FormatStdMessage(upperScreen->stringBuffer, message, 2, clientId1, clientId2);
+            BattleViewUpperScreen_StartMessage(upperScreen, upperScreen->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_TWO_TRAINERS_APPEAR_SEQ_WAIT_TRAINERS_MSG:
-        if (BtlvScu_WaitMsg(scu)) {
+    case BATTLE_VIEW_UPPER_SCREEN_TWO_TRAINERS_APPEAR_SEQUENCE_WAIT_TRAINERS_MESSAGE:
+        if (BattleViewUpperScreen_WaitMessage(upperScreen)) {
             BtlvEffect_StartPos(work->viewPosition[0], 0x238);
-            BtlvScuWinFade_StartHide(&scu->msgFade);
+            BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_TWO_TRAINERS_APPEAR_SEQ_WAIT_MSG_WIN_HIDE:
-        if (BtlvScuWinFade_Update(&scu->msgFade) && !BtlvEffect_IsBusy()) {
+    case BATTLE_VIEW_UPPER_SCREEN_TWO_TRAINERS_APPEAR_SEQUENCE_WAIT_MESSAGE_WINDOW_HIDE:
+        if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade) && !BtlvEffect_IsBusy()) {
             return TRUE;
         }
         break;
@@ -1350,102 +1382,105 @@ static BOOL BtlvScu_StepTwoTrainersAppear(BtlvScu *scu, s32 *seq, u8 clientId1, 
 
 // The steps of the opponent's send-out in a single battle: its message, then the mon and its gauge
 enum {
-    BTLV_SCU_ENEMY_SINGLE_SEQ_SEND_OUT_MSG,
-    BTLV_SCU_ENEMY_SINGLE_SEQ_WAIT_MSG,
-    BTLV_SCU_ENEMY_SINGLE_SEQ_SHOW_ENEMY,
-    BTLV_SCU_ENEMY_SINGLE_SEQ_WAIT_MSG_WIN_HIDE,
-    BTLV_SCU_ENEMY_SINGLE_SEQ_DONE,
+    BATTLE_VIEW_UPPER_SCREEN_ENEMY_SINGLE_SEQUENCE_SEND_OUT_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_ENEMY_SINGLE_SEQUENCE_WAIT_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_ENEMY_SINGLE_SEQUENCE_SHOW_ENEMY,
+    BATTLE_VIEW_UPPER_SCREEN_ENEMY_SINGLE_SEQUENCE_WAIT_MESSAGE_WINDOW_HIDE,
+    BATTLE_VIEW_UPPER_SCREEN_ENEMY_SINGLE_SEQUENCE_DONE,
 };
 
 // The opponent sends out one mon
-static BOOL BtlvScu_StepEnemySendOutSingle(BtlvScu *scu, s32 *seq) {
-    BtlvScuSingleWork *work = (BtlvScuSingleWork *)scu->work;
+static BOOL BattleViewUpperScreen_StepEnemySendOutSingle(BtlvScu *upperScreen, s32 *seq) {
+    BattleViewUpperScreenSingleWork *work = (BattleViewUpperScreenSingleWork *)upperScreen->work;
 
     switch (*seq) {
-    case BTLV_SCU_ENEMY_SINGLE_SEQ_SEND_OUT_MSG:
+    case BATTLE_VIEW_UPPER_SCREEN_ENEMY_SINGLE_SEQUENCE_SEND_OUT_MESSAGE:
         work->viewPosition = 1;
-        work->opponentId = GetOpponentClientID(scu->mainModule, GetPlayerClientID(scu->mainModule), 0);
-        work->pos = ViewPosToBattlePos(scu->mainModule, work->viewPosition);
-        work->mon = PokeCon_GetPosMonInner(scu->pokeCon, work->pos);
+        work->opponentId = GetOpponentClientID(upperScreen->mainModule, GetPlayerClientID(upperScreen->mainModule), 0);
+        work->pos = ViewPositionToBattlePosition(upperScreen->mainModule, work->viewPosition);
+        work->mon = PokemonCon_GetPositionMonInner(upperScreen->pokemonCon, work->pos);
         work->monId = GetMonID(work->mon);
-        BtlString_FormatStdMsg(scu->stringBuffer, BtlvScu_GetSendOutMsg(scu, 1), 2, work->opponentId, work->monId);
-        BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
+        BattleString_FormatStdMessage(upperScreen->stringBuffer,
+                                      BattleViewUpperScreen_GetSendOutMessage(upperScreen, 1), 2, work->opponentId,
+                                      work->monId);
+        BattleViewUpperScreen_StartMessage(upperScreen, upperScreen->stringBuffer, 80, NULL);
         (*seq)++;
         break;
-    case BTLV_SCU_ENEMY_SINGLE_SEQ_WAIT_MSG:
-        if (BtlvScu_WaitMsg(scu)) {
-            BtlvScuWinFade_StartHide(&scu->msgFade);
+    case BATTLE_VIEW_UPPER_SCREEN_ENEMY_SINGLE_SEQUENCE_WAIT_MESSAGE:
+        if (BattleViewUpperScreen_WaitMessage(upperScreen)) {
+            BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_ENEMY_SINGLE_SEQ_SHOW_ENEMY:
+    case BATTLE_VIEW_UPPER_SCREEN_ENEMY_SINGLE_SEQUENCE_SHOW_ENEMY:
         BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mon), work->viewPosition);
         BtlvEffect_StartPos(work->viewPosition, 0x239);
         BtlvEffect_DelBallGauge(1);
         (*seq)++;
         break;
-    case BTLV_SCU_ENEMY_SINGLE_SEQ_WAIT_MSG_WIN_HIDE:
-        if (BtlvScuWinFade_Update(&scu->msgFade) && !BtlvEffect_IsBusy()) {
-            BtlvScuGauge_Show(&scu->gauges[work->pos]);
+    case BATTLE_VIEW_UPPER_SCREEN_ENEMY_SINGLE_SEQUENCE_WAIT_MESSAGE_WINDOW_HIDE:
+        if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade) && !BtlvEffect_IsBusy()) {
+            BattleViewUpperScreenGauge_Show(&upperScreen->gauges[work->pos]);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_ENEMY_SINGLE_SEQ_DONE:
+    case BATTLE_VIEW_UPPER_SCREEN_ENEMY_SINGLE_SEQUENCE_DONE:
         return TRUE;
     }
     return FALSE;
 }
 
 // The opponents send out two mons, from one trainer or from two
-static BOOL BtlvScu_StepEnemySendOutDouble(BtlvScu *scu, s32 *seq) {
-    u8 clientId1 = GetPlayerOpponentClientID(scu->mainModule, 0);
-    u8 clientId2 = GetPlayerOpponentClientID(scu->mainModule, 1);
+static BOOL BattleViewUpperScreen_StepEnemySendOutDouble(BtlvScu *upperScreen, s32 *seq) {
+    u8 clientId1 = GetPlayerOpponentClientID(upperScreen->mainModule, 0);
+    u8 clientId2 = GetPlayerOpponentClientID(upperScreen->mainModule, 1);
 
     if (clientId1 != clientId2) {
-        return BtlvScu_StepEnemySendOutDoubleTwoTrainers(scu, seq, clientId1, clientId2);
+        return BattleViewUpperScreen_StepEnemySendOutDoubleTwoTrainers(upperScreen, seq, clientId1, clientId2);
     }
-    return BtlvScu_StepEnemySendOutDoubleOneTrainer(scu, seq, clientId1);
+    return BattleViewUpperScreen_StepEnemySendOutDoubleOneTrainer(upperScreen, seq, clientId1);
 }
 
 // The steps of the send-out of two mons by one opponent: one message for the two, then the mons and their gauges
 enum {
-    BTLV_SCU_ENEMY_DOUBLE_SEQ_SEND_OUT_MSG,
-    BTLV_SCU_ENEMY_DOUBLE_SEQ_WAIT_MSG,
-    BTLV_SCU_ENEMY_DOUBLE_SEQ_SHOW_ENEMIES,
-    BTLV_SCU_ENEMY_DOUBLE_SEQ_WAIT_MSG_WIN_HIDE,
-    BTLV_SCU_ENEMY_DOUBLE_SEQ_DONE,
+    BATTLE_VIEW_UPPER_SCREEN_ENEMY_DOUBLE_SEQUENCE_SEND_OUT_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_ENEMY_DOUBLE_SEQUENCE_WAIT_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_ENEMY_DOUBLE_SEQUENCE_SHOW_ENEMIES,
+    BATTLE_VIEW_UPPER_SCREEN_ENEMY_DOUBLE_SEQUENCE_WAIT_MESSAGE_WINDOW_HIDE,
+    BATTLE_VIEW_UPPER_SCREEN_ENEMY_DOUBLE_SEQUENCE_DONE,
 };
 
-static BOOL BtlvScu_StepEnemySendOutDoubleOneTrainer(BtlvScu *scu, s32 *seq, u8 clientId) {
-    BtlvScuDoubleWork *work = (BtlvScuDoubleWork *)scu->work;
+static BOOL BattleViewUpperScreen_StepEnemySendOutDoubleOneTrainer(BtlvScu *upperScreen, s32 *seq, u8 clientId) {
+    BattleViewUpperScreenDoubleWork *work = (BattleViewUpperScreenDoubleWork *)upperScreen->work;
     u32 i;
 
     switch (*seq) {
-    case BTLV_SCU_ENEMY_DOUBLE_SEQ_SEND_OUT_MSG:
+    case BATTLE_VIEW_UPPER_SCREEN_ENEMY_DOUBLE_SEQUENCE_SEND_OUT_MESSAGE:
         work->viewPosition[0] = 3;
         work->viewPosition[1] = 5;
         work->clientId = clientId;
         work->count = 0;
         for (i = 0; i < 2; i++) {
-            work->pos[i] = ViewPosToBattlePos(scu->mainModule, work->viewPosition[i]);
-            work->mons[i] = PokeCon_GetPosMonInner(scu->pokeCon, work->pos[i]);
+            work->pos[i] = ViewPositionToBattlePosition(upperScreen->mainModule, work->viewPosition[i]);
+            work->mons[i] = PokemonCon_GetPositionMonInner(upperScreen->pokemonCon, work->pos[i]);
             work->monIds[i] = GetMonID(work->mons[i]);
             if (!IsFainted(work->mons[i])) {
                 work->count++;
             }
         }
-        BtlString_FormatStdMsg(scu->stringBuffer, BtlvScu_GetSendOutMsg(scu, work->count), 3, work->clientId,
-                               work->monIds[0], work->monIds[1]);
-        BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
+        BattleString_FormatStdMessage(upperScreen->stringBuffer,
+                                      BattleViewUpperScreen_GetSendOutMessage(upperScreen, work->count), 3,
+                                      work->clientId, work->monIds[0], work->monIds[1]);
+        BattleViewUpperScreen_StartMessage(upperScreen, upperScreen->stringBuffer, 80, NULL);
         (*seq)++;
         break;
-    case BTLV_SCU_ENEMY_DOUBLE_SEQ_WAIT_MSG:
-        if (BtlvScu_WaitMsg(scu)) {
-            BtlvScuWinFade_StartHide(&scu->msgFade);
+    case BATTLE_VIEW_UPPER_SCREEN_ENEMY_DOUBLE_SEQUENCE_WAIT_MESSAGE:
+        if (BattleViewUpperScreen_WaitMessage(upperScreen)) {
+            BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_ENEMY_DOUBLE_SEQ_SHOW_ENEMIES:
+    case BATTLE_VIEW_UPPER_SCREEN_ENEMY_DOUBLE_SEQUENCE_SHOW_ENEMIES:
         BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), work->viewPosition[0]);
         if (work->count == 2) {
             BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), work->viewPosition[1]);
@@ -1454,16 +1489,16 @@ static BOOL BtlvScu_StepEnemySendOutDoubleOneTrainer(BtlvScu *scu, s32 *seq, u8 
         BtlvEffect_DelBallGauge(1);
         (*seq)++;
         break;
-    case BTLV_SCU_ENEMY_DOUBLE_SEQ_WAIT_MSG_WIN_HIDE:
-        if (BtlvScuWinFade_Update(&scu->msgFade) && !BtlvEffect_IsBusy()) {
-            BtlvScuGauge_Show(&scu->gauges[work->pos[0]]);
+    case BATTLE_VIEW_UPPER_SCREEN_ENEMY_DOUBLE_SEQUENCE_WAIT_MESSAGE_WINDOW_HIDE:
+        if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade) && !BtlvEffect_IsBusy()) {
+            BattleViewUpperScreenGauge_Show(&upperScreen->gauges[work->pos[0]]);
             if (work->count == 2) {
-                BtlvScuGauge_Show(&scu->gauges[work->pos[1]]);
+                BattleViewUpperScreenGauge_Show(&upperScreen->gauges[work->pos[1]]);
             }
             (*seq)++;
         }
         break;
-    case BTLV_SCU_ENEMY_DOUBLE_SEQ_DONE:
+    case BATTLE_VIEW_UPPER_SCREEN_ENEMY_DOUBLE_SEQUENCE_DONE:
         return TRUE;
     }
     return FALSE;
@@ -1471,62 +1506,67 @@ static BOOL BtlvScu_StepEnemySendOutDoubleOneTrainer(BtlvScu *scu, s32 *seq, u8 
 
 // The steps of the send-out of one mon by each of two opponents: a message for each, then the mons and their gauges
 enum {
-    BTLV_SCU_ENEMY_DOUBLE_TWO_SEQ_SEND_OUT_MSG_FIRST,
-    BTLV_SCU_ENEMY_DOUBLE_TWO_SEQ_WAIT_MSG,
-    BTLV_SCU_ENEMY_DOUBLE_TWO_SEQ_SEND_OUT_MSG_SECOND,
-    BTLV_SCU_ENEMY_DOUBLE_TWO_SEQ_SHOW_ENEMIES,
-    BTLV_SCU_ENEMY_DOUBLE_TWO_SEQ_WAIT_MSG_WIN_HIDE,
-    BTLV_SCU_ENEMY_DOUBLE_TWO_SEQ_DONE,
+    BATTLE_VIEW_UPPER_SCREEN_ENEMY_DOUBLE_TWO_SEQUENCE_SEND_OUT_MESSAGE_FIRST,
+    BATTLE_VIEW_UPPER_SCREEN_ENEMY_DOUBLE_TWO_SEQUENCE_WAIT_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_ENEMY_DOUBLE_TWO_SEQUENCE_SEND_OUT_MESSAGE_SECOND,
+    BATTLE_VIEW_UPPER_SCREEN_ENEMY_DOUBLE_TWO_SEQUENCE_SHOW_ENEMIES,
+    BATTLE_VIEW_UPPER_SCREEN_ENEMY_DOUBLE_TWO_SEQUENCE_WAIT_MESSAGE_WINDOW_HIDE,
+    BATTLE_VIEW_UPPER_SCREEN_ENEMY_DOUBLE_TWO_SEQUENCE_DONE,
 };
 
-static BOOL BtlvScu_StepEnemySendOutDoubleTwoTrainers(BtlvScu *scu, s32 *seq, u8 clientId1, u8 clientId2) {
-    BtlvScuDoubleWork *work = (BtlvScuDoubleWork *)scu->work;
+static BOOL BattleViewUpperScreen_StepEnemySendOutDoubleTwoTrainers(BtlvScu *upperScreen, s32 *seq, u8 clientId1,
+                                                                    u8 clientId2) {
+    BattleViewUpperScreenDoubleWork *work = (BattleViewUpperScreenDoubleWork *)upperScreen->work;
 
     switch (*seq) {
-    case BTLV_SCU_ENEMY_DOUBLE_TWO_SEQ_SEND_OUT_MSG_FIRST:
+    case BATTLE_VIEW_UPPER_SCREEN_ENEMY_DOUBLE_TWO_SEQUENCE_SEND_OUT_MESSAGE_FIRST:
         work->viewPosition[0] = 3;
-        work->pos[0] = ViewPosToBattlePos(scu->mainModule, work->viewPosition[0]);
-        work->mons[0] = PokeCon_GetPosMonInner(scu->pokeCon, work->pos[0]);
+        work->pos[0] = ViewPositionToBattlePosition(upperScreen->mainModule, work->viewPosition[0]);
+        work->mons[0] = PokemonCon_GetPositionMonInner(upperScreen->pokemonCon, work->pos[0]);
         work->monIds[0] = GetMonID(work->mons[0]);
         work->viewPosition[1] = 5;
-        work->pos[1] = ViewPosToBattlePos(scu->mainModule, work->viewPosition[1]);
-        work->mons[1] = PokeCon_GetPosMonInner(scu->pokeCon, work->pos[1]);
+        work->pos[1] = ViewPositionToBattlePosition(upperScreen->mainModule, work->viewPosition[1]);
+        work->mons[1] = PokemonCon_GetPositionMonInner(upperScreen->pokemonCon, work->pos[1]);
         work->monIds[1] = GetMonID(work->mons[1]);
-        BtlString_FormatStdMsg(scu->stringBuffer, BtlvScu_GetSendOutMsg(scu, 1), 2, clientId1, work->monIds[0]);
-        BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
+        BattleString_FormatStdMessage(upperScreen->stringBuffer,
+                                      BattleViewUpperScreen_GetSendOutMessage(upperScreen, 1), 2, clientId1,
+                                      work->monIds[0]);
+        BattleViewUpperScreen_StartMessage(upperScreen, upperScreen->stringBuffer, 80, NULL);
         (*seq)++;
         break;
-    case BTLV_SCU_ENEMY_DOUBLE_TWO_SEQ_WAIT_MSG:
-        if (BtlvScu_WaitMsg(scu)) {
-            BtlvScuWinFade_StartHide(&scu->msgFade);
+    case BATTLE_VIEW_UPPER_SCREEN_ENEMY_DOUBLE_TWO_SEQUENCE_WAIT_MESSAGE:
+        if (BattleViewUpperScreen_WaitMessage(upperScreen)) {
+            BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_ENEMY_DOUBLE_TWO_SEQ_SEND_OUT_MSG_SECOND:
-        if (BtlvScuWinFade_Update(&scu->msgFade)) {
-            BtlString_FormatStdMsg(scu->stringBuffer, BtlvScu_GetSendOutMsg(scu, 1), 2, clientId2, work->monIds[1]);
-            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
+    case BATTLE_VIEW_UPPER_SCREEN_ENEMY_DOUBLE_TWO_SEQUENCE_SEND_OUT_MESSAGE_SECOND:
+        if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade)) {
+            BattleString_FormatStdMessage(upperScreen->stringBuffer,
+                                          BattleViewUpperScreen_GetSendOutMessage(upperScreen, 1), 2, clientId2,
+                                          work->monIds[1]);
+            BattleViewUpperScreen_StartMessage(upperScreen, upperScreen->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_ENEMY_DOUBLE_TWO_SEQ_SHOW_ENEMIES:
-        if (BtlvScu_WaitMsg(scu)) {
+    case BATTLE_VIEW_UPPER_SCREEN_ENEMY_DOUBLE_TWO_SEQUENCE_SHOW_ENEMIES:
+        if (BattleViewUpperScreen_WaitMessage(upperScreen)) {
             BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), work->viewPosition[0]);
             BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), work->viewPosition[1]);
             BtlvEffect_StartPos(work->viewPosition[0], 0x239);
             BtlvEffect_DelBallGauge(1);
-            BtlvScuWinFade_StartHide(&scu->msgFade);
+            BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_ENEMY_DOUBLE_TWO_SEQ_WAIT_MSG_WIN_HIDE:
-        if (BtlvScuWinFade_Update(&scu->msgFade) && !BtlvEffect_IsBusy()) {
-            BtlvScuGauge_Show(&scu->gauges[work->pos[0]]);
-            BtlvScuGauge_Show(&scu->gauges[work->pos[1]]);
+    case BATTLE_VIEW_UPPER_SCREEN_ENEMY_DOUBLE_TWO_SEQUENCE_WAIT_MESSAGE_WINDOW_HIDE:
+        if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade) && !BtlvEffect_IsBusy()) {
+            BattleViewUpperScreenGauge_Show(&upperScreen->gauges[work->pos[0]]);
+            BattleViewUpperScreenGauge_Show(&upperScreen->gauges[work->pos[1]]);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_ENEMY_DOUBLE_TWO_SEQ_DONE:
+    case BATTLE_VIEW_UPPER_SCREEN_ENEMY_DOUBLE_TWO_SEQUENCE_DONE:
         return TRUE;
     }
     return FALSE;
@@ -1535,45 +1575,46 @@ static BOOL BtlvScu_StepEnemySendOutDoubleTwoTrainers(BtlvScu *scu, s32 *seq, u8
 // The steps of the send-out of three mons by the opponents: one message for those not fainted, then the mons and
 // their gauges
 enum {
-    BTLV_SCU_ENEMY_TRIPLE_SEQ_SEND_OUT_MSG,
-    BTLV_SCU_ENEMY_TRIPLE_SEQ_WAIT_MSG,
-    BTLV_SCU_ENEMY_TRIPLE_SEQ_SHOW_ENEMIES,
-    BTLV_SCU_ENEMY_TRIPLE_SEQ_WAIT_MSG_WIN_HIDE,
-    BTLV_SCU_ENEMY_TRIPLE_SEQ_DONE,
+    BATTLE_VIEW_UPPER_SCREEN_ENEMY_TRIPLE_SEQUENCE_SEND_OUT_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_ENEMY_TRIPLE_SEQUENCE_WAIT_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_ENEMY_TRIPLE_SEQUENCE_SHOW_ENEMIES,
+    BATTLE_VIEW_UPPER_SCREEN_ENEMY_TRIPLE_SEQUENCE_WAIT_MESSAGE_WINDOW_HIDE,
+    BATTLE_VIEW_UPPER_SCREEN_ENEMY_TRIPLE_SEQUENCE_DONE,
 };
 
 // The opponents send out three mons
-static BOOL BtlvScu_StepEnemySendOutTriple(BtlvScu *scu, s32 *seq) {
-    BtlvScuTripleWork *work = (BtlvScuTripleWork *)scu->work;
+static BOOL BattleViewUpperScreen_StepEnemySendOutTriple(BtlvScu *upperScreen, s32 *seq) {
+    BattleViewUpperScreenTripleWork *work = (BattleViewUpperScreenTripleWork *)upperScreen->work;
     u32 i;
 
     switch (*seq) {
-    case BTLV_SCU_ENEMY_TRIPLE_SEQ_SEND_OUT_MSG:
+    case BATTLE_VIEW_UPPER_SCREEN_ENEMY_TRIPLE_SEQUENCE_SEND_OUT_MESSAGE:
         work->viewPosition[0] = 3;
         work->viewPosition[1] = 5;
         work->viewPosition[2] = 7;
         work->count = 0;
-        work->clientId = GetOpponentClientID(scu->mainModule, GetPlayerClientID(scu->mainModule), 0);
+        work->clientId = GetOpponentClientID(upperScreen->mainModule, GetPlayerClientID(upperScreen->mainModule), 0);
         for (i = 0; i < 3; i++) {
-            work->pos[i] = ViewPosToBattlePos(scu->mainModule, work->viewPosition[i]);
-            work->mons[i] = PokeCon_GetPosMonInner(scu->pokeCon, work->pos[i]);
+            work->pos[i] = ViewPositionToBattlePosition(upperScreen->mainModule, work->viewPosition[i]);
+            work->mons[i] = PokemonCon_GetPositionMonInner(upperScreen->pokemonCon, work->pos[i]);
             work->monIds[i] = GetMonID(work->mons[i]);
             if (!IsFainted(work->mons[i])) {
                 work->count++;
             }
         }
-        BtlString_FormatStdMsg(scu->stringBuffer, BtlvScu_GetSendOutMsg(scu, work->count), 4, work->clientId,
-                               work->monIds[0], work->monIds[1], work->monIds[2]);
-        BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
+        BattleString_FormatStdMessage(upperScreen->stringBuffer,
+                                      BattleViewUpperScreen_GetSendOutMessage(upperScreen, work->count), 4,
+                                      work->clientId, work->monIds[0], work->monIds[1], work->monIds[2]);
+        BattleViewUpperScreen_StartMessage(upperScreen, upperScreen->stringBuffer, 80, NULL);
         (*seq)++;
         break;
-    case BTLV_SCU_ENEMY_TRIPLE_SEQ_WAIT_MSG:
-        if (BtlvScu_WaitMsg(scu)) {
-            BtlvScuWinFade_StartHide(&scu->msgFade);
+    case BATTLE_VIEW_UPPER_SCREEN_ENEMY_TRIPLE_SEQUENCE_WAIT_MESSAGE:
+        if (BattleViewUpperScreen_WaitMessage(upperScreen)) {
+            BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_ENEMY_TRIPLE_SEQ_SHOW_ENEMIES:
+    case BATTLE_VIEW_UPPER_SCREEN_ENEMY_TRIPLE_SEQUENCE_SHOW_ENEMIES:
         BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), work->viewPosition[0]);
         if (work->count > 1) {
             BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), work->viewPosition[1]);
@@ -1585,19 +1626,19 @@ static BOOL BtlvScu_StepEnemySendOutTriple(BtlvScu *scu, s32 *seq) {
         BtlvEffect_DelBallGauge(1);
         (*seq)++;
         break;
-    case BTLV_SCU_ENEMY_TRIPLE_SEQ_WAIT_MSG_WIN_HIDE:
-        if (BtlvScuWinFade_Update(&scu->msgFade) && !BtlvEffect_IsBusy()) {
-            BtlvScuGauge_Show(&scu->gauges[work->pos[0]]);
+    case BATTLE_VIEW_UPPER_SCREEN_ENEMY_TRIPLE_SEQUENCE_WAIT_MESSAGE_WINDOW_HIDE:
+        if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade) && !BtlvEffect_IsBusy()) {
+            BattleViewUpperScreenGauge_Show(&upperScreen->gauges[work->pos[0]]);
             if (work->count > 1) {
-                BtlvScuGauge_Show(&scu->gauges[work->pos[1]]);
+                BattleViewUpperScreenGauge_Show(&upperScreen->gauges[work->pos[1]]);
             }
             if (work->count > 2) {
-                BtlvScuGauge_Show(&scu->gauges[work->pos[2]]);
+                BattleViewUpperScreenGauge_Show(&upperScreen->gauges[work->pos[2]]);
             }
             (*seq)++;
         }
         break;
-    case BTLV_SCU_ENEMY_TRIPLE_SEQ_DONE:
+    case BATTLE_VIEW_UPPER_SCREEN_ENEMY_TRIPLE_SEQUENCE_DONE:
         return TRUE;
     }
     return FALSE;
@@ -1605,118 +1646,118 @@ static BOOL BtlvScu_StepEnemySendOutTriple(BtlvScu *scu, s32 *seq) {
 
 // The steps of the player's send-out in a single battle: the ball gauge and the effect, the message, then the gauge
 enum {
-    BTLV_SCU_PLAYER_SINGLE_SEQ_BALL_GAUGE,
-    BTLV_SCU_PLAYER_SINGLE_SEQ_START_EFFECT,
-    BTLV_SCU_PLAYER_SINGLE_SEQ_PLAYER_SEND_OUT,
-    BTLV_SCU_PLAYER_SINGLE_SEQ_WAIT_MSG,
-    BTLV_SCU_PLAYER_SINGLE_SEQ_SHOW_GAUGE,
-    BTLV_SCU_PLAYER_SINGLE_SEQ_DONE,
+    BATTLE_VIEW_UPPER_SCREEN_PLAYER_SINGLE_SEQUENCE_BALL_GAUGE,
+    BATTLE_VIEW_UPPER_SCREEN_PLAYER_SINGLE_SEQUENCE_START_EFFECT,
+    BATTLE_VIEW_UPPER_SCREEN_PLAYER_SINGLE_SEQUENCE_PLAYER_SEND_OUT,
+    BATTLE_VIEW_UPPER_SCREEN_PLAYER_SINGLE_SEQUENCE_WAIT_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_PLAYER_SINGLE_SEQUENCE_SHOW_GAUGE,
+    BATTLE_VIEW_UPPER_SCREEN_PLAYER_SINGLE_SEQUENCE_DONE,
 };
 
 // The player sends out one mon
-static BOOL BtlvScu_StepPlayerSendOutSingle(BtlvScu *scu, s32 *seq) {
-    BtlvScuSingleWork *work = (BtlvScuSingleWork *)scu->work;
+static BOOL BattleViewUpperScreen_StepPlayerSendOutSingle(BtlvScu *upperScreen, s32 *seq) {
+    BattleViewUpperScreenSingleWork *work = (BattleViewUpperScreenSingleWork *)upperScreen->work;
     BtlvBGaugeParam balls;
 
     switch (*seq) {
-    case BTLV_SCU_PLAYER_SINGLE_SEQ_BALL_GAUGE:
-        work->clientId = GetPlayerClientID(scu->mainModule);
-        BtlvScu_SetupBallGauge(scu, &balls, work->clientId, 4, 0);
+    case BATTLE_VIEW_UPPER_SCREEN_PLAYER_SINGLE_SEQUENCE_BALL_GAUGE:
+        work->clientId = GetPlayerClientID(upperScreen->mainModule);
+        BattleViewUpperScreen_SetupBallGauge(upperScreen, &balls, work->clientId, 4, 0);
         BtlvEffect_AddBallGauge(&balls);
         (*seq)++;
         break;
-    case BTLV_SCU_PLAYER_SINGLE_SEQ_START_EFFECT:
+    case BATTLE_VIEW_UPPER_SCREEN_PLAYER_SINGLE_SEQUENCE_START_EFFECT:
         if (!BtlvEffect_IsBusy()) {
             BtlvEffect_Start(0x232);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_PLAYER_SINGLE_SEQ_PLAYER_SEND_OUT:
+    case BATTLE_VIEW_UPPER_SCREEN_PLAYER_SINGLE_SEQUENCE_PLAYER_SEND_OUT:
         if (!BtlvEffect_IsBusy() && !BtlvEffect_IsBallGaugeBusy(0)) {
             work->viewPosition = 0;
-            work->clientId = GetPlayerClientID(scu->mainModule);
-            work->pos = ViewPosToBattlePos(scu->mainModule, work->viewPosition);
-            work->mon = PokeCon_GetPosMonInner(scu->pokeCon, work->pos);
+            work->clientId = GetPlayerClientID(upperScreen->mainModule);
+            work->pos = ViewPositionToBattlePosition(upperScreen->mainModule, work->viewPosition);
+            work->mon = PokemonCon_GetPositionMonInner(upperScreen->pokemonCon, work->pos);
             work->monId = GetMonID(work->mon);
             BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mon), work->viewPosition);
             BtlvEffect_Start(0x234);
-            BtlString_FormatStdMsg(scu->stringBuffer, 11, 1, work->monId);
-            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
+            BattleString_FormatStdMessage(upperScreen->stringBuffer, 11, 1, work->monId);
+            BattleViewUpperScreen_StartMessage(upperScreen, upperScreen->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_PLAYER_SINGLE_SEQ_WAIT_MSG:
-        if (BtlvScu_WaitMsg(scu)) {
+    case BATTLE_VIEW_UPPER_SCREEN_PLAYER_SINGLE_SEQUENCE_WAIT_MESSAGE:
+        if (BattleViewUpperScreen_WaitMessage(upperScreen)) {
             BtlvEffect_DelBallGauge(0);
-            BtlvScuWinFade_StartHide(&scu->msgFade);
+            BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_PLAYER_SINGLE_SEQ_SHOW_GAUGE:
-        if (BtlvScuWinFade_Update(&scu->msgFade) && !BtlvEffect_IsBusy()) {
-            BtlvScuGauge_Show(&scu->gauges[work->pos]);
+    case BATTLE_VIEW_UPPER_SCREEN_PLAYER_SINGLE_SEQUENCE_SHOW_GAUGE:
+        if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade) && !BtlvEffect_IsBusy()) {
+            BattleViewUpperScreenGauge_Show(&upperScreen->gauges[work->pos]);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_PLAYER_SINGLE_SEQ_DONE:
+    case BATTLE_VIEW_UPPER_SCREEN_PLAYER_SINGLE_SEQUENCE_DONE:
         return TRUE;
     }
     return FALSE;
 }
 
 // The player sends out two mons, alone or with a partner
-static BOOL BtlvScu_StepPlayerSendOutDouble(BtlvScu *scu, s32 *seq) {
-    u8 clientId = GetPlayerClientID(scu->mainModule);
-    u8 partnerId = GetPlayerAllyClientID(scu->mainModule);
+static BOOL BattleViewUpperScreen_StepPlayerSendOutDouble(BtlvScu *upperScreen, s32 *seq) {
+    u8 clientId = GetPlayerClientID(upperScreen->mainModule);
+    u8 partnerId = GetPlayerAllyClientID(upperScreen->mainModule);
 
     if (partnerId == BTL_CLIENT_NONE) {
-        return BtlvScu_StepPlayerSendOutDoubleAlone(scu, seq, clientId);
+        return BattleViewUpperScreen_StepPlayerSendOutDoubleAlone(upperScreen, seq, clientId);
     }
-    return BtlvScu_StepPlayerSendOutDoubleWithPartner(scu, seq, clientId, partnerId);
+    return BattleViewUpperScreen_StepPlayerSendOutDoubleWithPartner(upperScreen, seq, clientId, partnerId);
 }
 
 // The steps of the player's send-out of two mons alone: the ball gauge and the effect, the message, then the gauges
 enum {
-    BTLV_SCU_PLAYER_DOUBLE_SEQ_BALL_GAUGE,
-    BTLV_SCU_PLAYER_DOUBLE_SEQ_START_EFFECT,
-    BTLV_SCU_PLAYER_DOUBLE_SEQ_PLAYER_SEND_OUT,
-    BTLV_SCU_PLAYER_DOUBLE_SEQ_WAIT_MSG,
-    BTLV_SCU_PLAYER_DOUBLE_SEQ_SHOW_GAUGES,
-    BTLV_SCU_PLAYER_DOUBLE_SEQ_DONE,
+    BATTLE_VIEW_UPPER_SCREEN_PLAYER_DOUBLE_SEQUENCE_BALL_GAUGE,
+    BATTLE_VIEW_UPPER_SCREEN_PLAYER_DOUBLE_SEQUENCE_START_EFFECT,
+    BATTLE_VIEW_UPPER_SCREEN_PLAYER_DOUBLE_SEQUENCE_PLAYER_SEND_OUT,
+    BATTLE_VIEW_UPPER_SCREEN_PLAYER_DOUBLE_SEQUENCE_WAIT_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_PLAYER_DOUBLE_SEQUENCE_SHOW_GAUGES,
+    BATTLE_VIEW_UPPER_SCREEN_PLAYER_DOUBLE_SEQUENCE_DONE,
 };
 
-static BOOL BtlvScu_StepPlayerSendOutDoubleAlone(BtlvScu *scu, s32 *seq, u8 clientId) {
-    BtlvScuDoubleWork *work = (BtlvScuDoubleWork *)scu->work;
+static BOOL BattleViewUpperScreen_StepPlayerSendOutDoubleAlone(BtlvScu *upperScreen, s32 *seq, u8 clientId) {
+    BattleViewUpperScreenDoubleWork *work = (BattleViewUpperScreenDoubleWork *)upperScreen->work;
     u32 i;
     BtlvBGaugeParam balls;
 
     switch (*seq) {
-    case BTLV_SCU_PLAYER_DOUBLE_SEQ_BALL_GAUGE:
+    case BATTLE_VIEW_UPPER_SCREEN_PLAYER_DOUBLE_SEQUENCE_BALL_GAUGE:
         work->clientId = clientId;
-        BtlvScu_SetupBallGauge(scu, &balls, work->clientId, 4, 0);
+        BattleViewUpperScreen_SetupBallGauge(upperScreen, &balls, work->clientId, 4, 0);
         BtlvEffect_AddBallGauge(&balls);
         (*seq)++;
         break;
-    case BTLV_SCU_PLAYER_DOUBLE_SEQ_START_EFFECT:
+    case BATTLE_VIEW_UPPER_SCREEN_PLAYER_DOUBLE_SEQUENCE_START_EFFECT:
         if (!BtlvEffect_IsBusy()) {
             BtlvEffect_Start(0x232);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_PLAYER_DOUBLE_SEQ_PLAYER_SEND_OUT:
+    case BATTLE_VIEW_UPPER_SCREEN_PLAYER_DOUBLE_SEQUENCE_PLAYER_SEND_OUT:
         if (!BtlvEffect_IsBusy() && !BtlvEffect_IsBallGaugeBusy(0)) {
             u16 message;
 
             work->viewPosition[0] = 2;
             work->viewPosition[1] = 4;
             work->count = 0;
-            work->clientId = GetPlayerClientID(scu->mainModule);
+            work->clientId = GetPlayerClientID(upperScreen->mainModule);
             for (i = 0; i < 2; i++) {
                 BattleMon **slot;
 
-                work->pos[i] = ViewPosToBattlePos(scu->mainModule, work->viewPosition[i]);
+                work->pos[i] = ViewPositionToBattlePosition(upperScreen->mainModule, work->viewPosition[i]);
                 slot = &work->mons[i];
-                *slot = PokeCon_GetPosMonInner(scu->pokeCon, work->pos[i]);
+                *slot = PokemonCon_GetPositionMonInner(upperScreen->pokemonCon, work->pos[i]);
                 if (*slot != NULL) {
                     work->monIds[i] = GetMonID(*slot);
                     if (!IsFainted(*slot)) {
@@ -1730,28 +1771,28 @@ static BOOL BtlvScu_StepPlayerSendOutDoubleAlone(BtlvScu *scu, s32 *seq, u8 clie
             }
             BtlvEffect_Start(0x234);
             message = work->count == 2 ? 12 : 11;
-            BtlString_FormatStdMsg(scu->stringBuffer, message, 2, work->monIds[0], work->monIds[1]);
-            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
+            BattleString_FormatStdMessage(upperScreen->stringBuffer, message, 2, work->monIds[0], work->monIds[1]);
+            BattleViewUpperScreen_StartMessage(upperScreen, upperScreen->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_PLAYER_DOUBLE_SEQ_WAIT_MSG:
-        if (BtlvScu_WaitMsg(scu)) {
+    case BATTLE_VIEW_UPPER_SCREEN_PLAYER_DOUBLE_SEQUENCE_WAIT_MESSAGE:
+        if (BattleViewUpperScreen_WaitMessage(upperScreen)) {
             BtlvEffect_DelBallGauge(0);
-            BtlvScuWinFade_StartHide(&scu->msgFade);
+            BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_PLAYER_DOUBLE_SEQ_SHOW_GAUGES:
-        if (BtlvScuWinFade_Update(&scu->msgFade) && !BtlvEffect_IsBusy()) {
-            BtlvScuGauge_Show(&scu->gauges[work->pos[0]]);
+    case BATTLE_VIEW_UPPER_SCREEN_PLAYER_DOUBLE_SEQUENCE_SHOW_GAUGES:
+        if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade) && !BtlvEffect_IsBusy()) {
+            BattleViewUpperScreenGauge_Show(&upperScreen->gauges[work->pos[0]]);
             if (work->count > 1) {
-                BtlvScuGauge_Show(&scu->gauges[work->pos[1]]);
+                BattleViewUpperScreenGauge_Show(&upperScreen->gauges[work->pos[1]]);
             }
             (*seq)++;
         }
         break;
-    case BTLV_SCU_PLAYER_DOUBLE_SEQ_DONE:
+    case BATTLE_VIEW_UPPER_SCREEN_PLAYER_DOUBLE_SEQUENCE_DONE:
         return TRUE;
     }
     return FALSE;
@@ -1760,86 +1801,87 @@ static BOOL BtlvScu_StepPlayerSendOutDoubleAlone(BtlvScu *scu, s32 *seq, u8 clie
 // The steps of the player's and a partner's send-out: the ball gauge and the effect, the partner's message, then the
 // player's and the gauges
 enum {
-    BTLV_SCU_PLAYER_DOUBLE_PARTNER_SEQ_BALL_GAUGE,
-    BTLV_SCU_PLAYER_DOUBLE_PARTNER_SEQ_START_EFFECT,
-    BTLV_SCU_PLAYER_DOUBLE_PARTNER_SEQ_SEND_OUT_MSG,
-    BTLV_SCU_PLAYER_DOUBLE_PARTNER_SEQ_WAIT_MSG,
-    BTLV_SCU_PLAYER_DOUBLE_PARTNER_SEQ_PLAYER_SEND_OUT,
-    BTLV_SCU_PLAYER_DOUBLE_PARTNER_SEQ_WAIT_PLAYER_MSG,
-    BTLV_SCU_PLAYER_DOUBLE_PARTNER_SEQ_SHOW_GAUGES,
+    BATTLE_VIEW_UPPER_SCREEN_PLAYER_DOUBLE_PARTNER_SEQUENCE_BALL_GAUGE,
+    BATTLE_VIEW_UPPER_SCREEN_PLAYER_DOUBLE_PARTNER_SEQUENCE_START_EFFECT,
+    BATTLE_VIEW_UPPER_SCREEN_PLAYER_DOUBLE_PARTNER_SEQUENCE_SEND_OUT_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_PLAYER_DOUBLE_PARTNER_SEQUENCE_WAIT_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_PLAYER_DOUBLE_PARTNER_SEQUENCE_PLAYER_SEND_OUT,
+    BATTLE_VIEW_UPPER_SCREEN_PLAYER_DOUBLE_PARTNER_SEQUENCE_WAIT_PLAYER_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_PLAYER_DOUBLE_PARTNER_SEQUENCE_SHOW_GAUGES,
 };
 
 // The player and a partner each send out a mon
-static BOOL BtlvScu_StepPlayerSendOutDoubleWithPartner(BtlvScu *scu, s32 *seq, u8 clientId, u8 partnerId) {
-    BtlvScuDoubleWork *work = (BtlvScuDoubleWork *)scu->work;
+static BOOL BattleViewUpperScreen_StepPlayerSendOutDoubleWithPartner(BtlvScu *upperScreen, s32 *seq, u8 clientId,
+                                                                     u8 partnerId) {
+    BattleViewUpperScreenDoubleWork *work = (BattleViewUpperScreenDoubleWork *)upperScreen->work;
     u8 partnerIdx;
     BtlvBGaugeParam balls;
     u32 i;
     u8 playerIdx;
 
     switch (*seq) {
-    case BTLV_SCU_PLAYER_DOUBLE_PARTNER_SEQ_BALL_GAUGE:
+    case BATTLE_VIEW_UPPER_SCREEN_PLAYER_DOUBLE_PARTNER_SEQUENCE_BALL_GAUGE:
         if (clientId < partnerId) {
-            BtlvScu_SetupBallGauge(scu, &balls, clientId, partnerId, 0);
+            BattleViewUpperScreen_SetupBallGauge(upperScreen, &balls, clientId, partnerId, 0);
         } else {
-            BtlvScu_SetupBallGauge(scu, &balls, partnerId, clientId, 0);
+            BattleViewUpperScreen_SetupBallGauge(upperScreen, &balls, partnerId, clientId, 0);
         }
         BtlvEffect_AddBallGauge(&balls);
         (*seq)++;
         break;
-    case BTLV_SCU_PLAYER_DOUBLE_PARTNER_SEQ_START_EFFECT:
+    case BATTLE_VIEW_UPPER_SCREEN_PLAYER_DOUBLE_PARTNER_SEQUENCE_START_EFFECT:
         if (!BtlvEffect_IsBusy()) {
             BtlvEffect_Start(0x233);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_PLAYER_DOUBLE_PARTNER_SEQ_SEND_OUT_MSG:
+    case BATTLE_VIEW_UPPER_SCREEN_PLAYER_DOUBLE_PARTNER_SEQUENCE_SEND_OUT_MESSAGE:
         if (!BtlvEffect_IsBusy() && !BtlvEffect_IsBallGaugeBusy(0)) {
             u16 message;
 
             work->viewPosition[0] = 2;
             work->viewPosition[1] = 4;
-            work->clientId = GetPlayerClientID(scu->mainModule);
-            partnerIdx = GetPlayerMultiTrainerIndex(scu->mainModule) ^ 1;
+            work->clientId = GetPlayerClientID(upperScreen->mainModule);
+            partnerIdx = GetPlayerMultiTrainerIndex(upperScreen->mainModule) ^ 1;
             for (i = 0; i < 2; i++) {
-                work->pos[i] = ViewPosToBattlePos(scu->mainModule, work->viewPosition[i]);
-                work->mons[i] = PokeCon_GetPosMonInner(scu->pokeCon, work->pos[i]);
+                work->pos[i] = ViewPositionToBattlePosition(upperScreen->mainModule, work->viewPosition[i]);
+                work->mons[i] = PokemonCon_GetPositionMonInner(upperScreen->pokemonCon, work->pos[i]);
                 work->monIds[i] = GetMonID(work->mons[i]);
             }
-            message = IsClientNPCTrainer(scu->mainModule, partnerId) ? 14 : 17;
-            BtlString_FormatStdMsg(scu->stringBuffer, message, 2, partnerId, work->monIds[partnerIdx]);
-            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
+            message = IsClientNPCTrainer(upperScreen->mainModule, partnerId) ? 14 : 17;
+            BattleString_FormatStdMessage(upperScreen->stringBuffer, message, 2, partnerId, work->monIds[partnerIdx]);
+            BattleViewUpperScreen_StartMessage(upperScreen, upperScreen->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_PLAYER_DOUBLE_PARTNER_SEQ_WAIT_MSG:
-        if (BtlvScu_WaitMsg(scu)) {
+    case BATTLE_VIEW_UPPER_SCREEN_PLAYER_DOUBLE_PARTNER_SEQUENCE_WAIT_MESSAGE:
+        if (BattleViewUpperScreen_WaitMessage(upperScreen)) {
             BtlvEffect_DelBallGauge(0);
-            BtlvScuWinFade_StartHide(&scu->msgFade);
+            BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_PLAYER_DOUBLE_PARTNER_SEQ_PLAYER_SEND_OUT:
-        if (BtlvScuWinFade_Update(&scu->msgFade)) {
-            playerIdx = GetPlayerMultiTrainerIndex(scu->mainModule);
+    case BATTLE_VIEW_UPPER_SCREEN_PLAYER_DOUBLE_PARTNER_SEQUENCE_PLAYER_SEND_OUT:
+        if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade)) {
+            playerIdx = GetPlayerMultiTrainerIndex(upperScreen->mainModule);
             BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), work->viewPosition[0]);
             BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), work->viewPosition[1]);
             BtlvEffect_Start(0x234);
-            BtlString_FormatStdMsg(scu->stringBuffer, 11, 1, work->monIds[playerIdx]);
-            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
+            BattleString_FormatStdMessage(upperScreen->stringBuffer, 11, 1, work->monIds[playerIdx]);
+            BattleViewUpperScreen_StartMessage(upperScreen, upperScreen->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_PLAYER_DOUBLE_PARTNER_SEQ_WAIT_PLAYER_MSG:
-        if (BtlvScu_WaitMsg(scu)) {
-            BtlvScuWinFade_StartHide(&scu->msgFade);
+    case BATTLE_VIEW_UPPER_SCREEN_PLAYER_DOUBLE_PARTNER_SEQUENCE_WAIT_PLAYER_MESSAGE:
+        if (BattleViewUpperScreen_WaitMessage(upperScreen)) {
+            BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_PLAYER_DOUBLE_PARTNER_SEQ_SHOW_GAUGES:
-        if (BtlvScuWinFade_Update(&scu->msgFade) && !BtlvEffect_IsBusy()) {
-            BtlvScuGauge_Show(&scu->gauges[work->pos[0]]);
-            BtlvScuGauge_Show(&scu->gauges[work->pos[1]]);
+    case BATTLE_VIEW_UPPER_SCREEN_PLAYER_DOUBLE_PARTNER_SEQUENCE_SHOW_GAUGES:
+        if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade) && !BtlvEffect_IsBusy()) {
+            BattleViewUpperScreenGauge_Show(&upperScreen->gauges[work->pos[0]]);
+            BattleViewUpperScreenGauge_Show(&upperScreen->gauges[work->pos[1]]);
             return TRUE;
         }
         break;
@@ -1849,34 +1891,34 @@ static BOOL BtlvScu_StepPlayerSendOutDoubleWithPartner(BtlvScu *scu, s32 *seq, u
 
 // The steps of the player's send-out of three mons: the ball gauge and the effect, the message, then the gauges
 enum {
-    BTLV_SCU_PLAYER_TRIPLE_SEQ_BALL_GAUGE,
-    BTLV_SCU_PLAYER_TRIPLE_SEQ_START_EFFECT,
-    BTLV_SCU_PLAYER_TRIPLE_SEQ_PLAYER_SEND_OUT,
-    BTLV_SCU_PLAYER_TRIPLE_SEQ_WAIT_MSG,
-    BTLV_SCU_PLAYER_TRIPLE_SEQ_SHOW_GAUGES,
-    BTLV_SCU_PLAYER_TRIPLE_SEQ_DONE,
+    BATTLE_VIEW_UPPER_SCREEN_PLAYER_TRIPLE_SEQUENCE_BALL_GAUGE,
+    BATTLE_VIEW_UPPER_SCREEN_PLAYER_TRIPLE_SEQUENCE_START_EFFECT,
+    BATTLE_VIEW_UPPER_SCREEN_PLAYER_TRIPLE_SEQUENCE_PLAYER_SEND_OUT,
+    BATTLE_VIEW_UPPER_SCREEN_PLAYER_TRIPLE_SEQUENCE_WAIT_MESSAGE,
+    BATTLE_VIEW_UPPER_SCREEN_PLAYER_TRIPLE_SEQUENCE_SHOW_GAUGES,
+    BATTLE_VIEW_UPPER_SCREEN_PLAYER_TRIPLE_SEQUENCE_DONE,
 };
 
 // The player sends out three mons
-static BOOL BtlvScu_StepPlayerSendOutTriple(BtlvScu *scu, s32 *seq) {
-    BtlvScuTripleWork *work = (BtlvScuTripleWork *)scu->work;
+static BOOL BattleViewUpperScreen_StepPlayerSendOutTriple(BtlvScu *upperScreen, s32 *seq) {
+    BattleViewUpperScreenTripleWork *work = (BattleViewUpperScreenTripleWork *)upperScreen->work;
     u32 i;
     BtlvBGaugeParam balls;
 
     switch (*seq) {
-    case BTLV_SCU_PLAYER_TRIPLE_SEQ_BALL_GAUGE:
-        work->clientId = GetPlayerClientID(scu->mainModule);
-        BtlvScu_SetupBallGauge(scu, &balls, work->clientId, 4, 0);
+    case BATTLE_VIEW_UPPER_SCREEN_PLAYER_TRIPLE_SEQUENCE_BALL_GAUGE:
+        work->clientId = GetPlayerClientID(upperScreen->mainModule);
+        BattleViewUpperScreen_SetupBallGauge(upperScreen, &balls, work->clientId, 4, 0);
         BtlvEffect_AddBallGauge(&balls);
         (*seq)++;
         break;
-    case BTLV_SCU_PLAYER_TRIPLE_SEQ_START_EFFECT:
+    case BATTLE_VIEW_UPPER_SCREEN_PLAYER_TRIPLE_SEQUENCE_START_EFFECT:
         if (!BtlvEffect_IsBusy()) {
             BtlvEffect_Start(0x232);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_PLAYER_TRIPLE_SEQ_PLAYER_SEND_OUT:
+    case BATTLE_VIEW_UPPER_SCREEN_PLAYER_TRIPLE_SEQUENCE_PLAYER_SEND_OUT:
         if (!BtlvEffect_IsBusy() && !BtlvEffect_IsBallGaugeBusy(0)) {
             u16 message;
 
@@ -1884,10 +1926,10 @@ static BOOL BtlvScu_StepPlayerSendOutTriple(BtlvScu *scu, s32 *seq) {
             work->viewPosition[1] = 4;
             work->viewPosition[2] = 6;
             work->count = 0;
-            work->clientId = GetPlayerClientID(scu->mainModule);
+            work->clientId = GetPlayerClientID(upperScreen->mainModule);
             for (i = 0; i < 3; i++) {
-                work->pos[i] = ViewPosToBattlePos(scu->mainModule, work->viewPosition[i]);
-                work->mons[i] = PokeCon_GetPosMonInner(scu->pokeCon, work->pos[i]);
+                work->pos[i] = ViewPositionToBattlePosition(upperScreen->mainModule, work->viewPosition[i]);
+                work->mons[i] = PokemonCon_GetPositionMonInner(upperScreen->pokemonCon, work->pos[i]);
                 work->monIds[i] = GetMonID(work->mons[i]);
                 if (!IsFainted(work->mons[i])) {
                     work->count++;
@@ -1906,41 +1948,42 @@ static BOOL BtlvScu_StepPlayerSendOutTriple(BtlvScu *scu, s32 *seq) {
             } else {
                 message = work->count == 2 ? 12 : 11;
             }
-            BtlString_FormatStdMsg(scu->stringBuffer, message, 3, work->monIds[0], work->monIds[1], work->monIds[2]);
-            BtlvScu_StartMsg(scu, scu->stringBuffer, 80, NULL);
+            BattleString_FormatStdMessage(upperScreen->stringBuffer, message, 3, work->monIds[0], work->monIds[1],
+                                          work->monIds[2]);
+            BattleViewUpperScreen_StartMessage(upperScreen, upperScreen->stringBuffer, 80, NULL);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_PLAYER_TRIPLE_SEQ_WAIT_MSG:
-        if (BtlvScu_WaitMsg(scu)) {
+    case BATTLE_VIEW_UPPER_SCREEN_PLAYER_TRIPLE_SEQUENCE_WAIT_MESSAGE:
+        if (BattleViewUpperScreen_WaitMessage(upperScreen)) {
             BtlvEffect_DelBallGauge(0);
-            BtlvScuWinFade_StartHide(&scu->msgFade);
+            BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_PLAYER_TRIPLE_SEQ_SHOW_GAUGES:
-        if (BtlvScuWinFade_Update(&scu->msgFade) && !BtlvEffect_IsBusy()) {
-            BtlvScuGauge_Show(&scu->gauges[work->pos[0]]);
+    case BATTLE_VIEW_UPPER_SCREEN_PLAYER_TRIPLE_SEQUENCE_SHOW_GAUGES:
+        if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade) && !BtlvEffect_IsBusy()) {
+            BattleViewUpperScreenGauge_Show(&upperScreen->gauges[work->pos[0]]);
             if (work->count > 1) {
-                BtlvScuGauge_Show(&scu->gauges[work->pos[1]]);
+                BattleViewUpperScreenGauge_Show(&upperScreen->gauges[work->pos[1]]);
             }
-            // The third gauge is tested against 1 too, where BtlvScu_StepEnemySendOutTriple tests 2; BtlvScuGauge_Show
-            // skips a fainted mon either way
+            // The third gauge is tested against 1 too, where BattleViewUpperScreen_StepEnemySendOutTriple tests 2;
+            // BattleViewUpperScreenGauge_Show skips a fainted mon either way
             if (work->count > 1) {
-                BtlvScuGauge_Show(&scu->gauges[work->pos[2]]);
+                BattleViewUpperScreenGauge_Show(&upperScreen->gauges[work->pos[2]]);
             }
             (*seq)++;
         }
         break;
-    case BTLV_SCU_PLAYER_TRIPLE_SEQ_DONE:
+    case BATTLE_VIEW_UPPER_SCREEN_PLAYER_TRIPLE_SEQUENCE_DONE:
         return TRUE;
     }
     return FALSE;
 }
 
 // The message of a send-out by the count of mons and the battle type
-static u16 BtlvScu_GetSendOutMsg(BtlvScu *scu, u8 count) {
-    switch (BtlSetup_GetBattleType(scu->mainModule)) {
+static u16 BattleViewUpperScreen_GetSendOutMessage(BtlvScu *upperScreen, u8 count) {
+    switch (BtlSetup_GetBattleType(upperScreen->mainModule)) {
     case BTL_TYPE_WILD:
     default:
         return count == 1 ? 1 : 2;
@@ -1965,148 +2008,150 @@ static u16 BtlvScu_GetSendOutMsg(BtlvScu *scu, u8 count) {
 }
 
 // Prints a message at once
-void BtlvScu_PrintMsgAtOnce(BtlvScu *scu, const StrBuf *stringBuffer) {
-    u16 color = BtlvScu_GetClearColor(scu, 12);
+void BattleViewUpperScreen_PrintMessageAtOnce(BtlvScu *upperScreen, const StrBuf *stringBuffer) {
+    u16 color = BattleViewUpperScreen_GetClearColor(upperScreen, 12);
 
-    GFL_BitmapFill(scu->msgBitmap, color);
+    GFL_BitmapFill(upperScreen->messageBitmap, color);
     GFL_TextRndUpdateColorIndexLUT(1, 9, color);
-    GFL_TextRendererDrawToBitmap(scu->msgBitmap, 0, 0, stringBuffer, scu->font);
-    BmpWin_FlushChar(scu->msgWin);
-    scu->msgSeq = 0;
-    scu->waitTimer = 0;
-    scu->pageWait = 0;
-    scu->endWait = 0;
-    scu->printedAtOnce = TRUE;
-    scu->msgFinished = FALSE;
+    GFL_TextRendererDrawToBitmap(upperScreen->messageBitmap, 0, 0, stringBuffer, upperScreen->font);
+    BmpWin_FlushChar(upperScreen->msgWin);
+    upperScreen->messageSequence = 0;
+    upperScreen->waitTimer = 0;
+    upperScreen->pageWait = 0;
+    upperScreen->endWait = 0;
+    upperScreen->printedAtOnce = TRUE;
+    upperScreen->messageFinished = FALSE;
 }
 
-// Starts streaming a message, which BtlvScu_WaitMsg runs
-void BtlvScu_StartMsg(BtlvScu *scu, const StrBuf *stringBuffer, u16 wait, BtlvMsgCallback callback) {
-    u16 color = BtlvScu_GetClearColor(scu, 12);
+// Starts streaming a message, which BattleViewUpperScreen_WaitMessage runs
+void BattleViewUpperScreen_StartMessage(BtlvScu *upperScreen, const StrBuf *stringBuffer, u16 wait,
+                                        BattleViewMessageCallback callback) {
+    u16 color = BattleViewUpperScreen_GetClearColor(upperScreen, 12);
 
-    GFL_BitmapFill(scu->msgBitmap, color);
+    GFL_BitmapFill(upperScreen->messageBitmap, color);
     GFL_TextRndUpdateColorIndexLUT(1, 9, color);
-    scu->printStream =
-        PrintStream_CreateWithCallback(scu->msgWin, 0, 0, stringBuffer, scu->font, GetTextWait(scu->mainModule),
-                                       scu->tcbManager, 0, scu->heapId, color, callback);
-    PrintStream_Pause(scu->printStream);
-    scu->msgSeq = 0;
-    scu->printedAtOnce = FALSE;
+    upperScreen->printStream = PrintStream_CreateWithCallback(
+        upperScreen->msgWin, 0, 0, stringBuffer, upperScreen->font, GetTextWait(upperScreen->mainModule),
+        upperScreen->tcbManager, 0, upperScreen->heapId, color, callback);
+    PrintStream_Pause(upperScreen->printStream);
+    upperScreen->messageSequence = 0;
+    upperScreen->printedAtOnce = FALSE;
     // 0xff is the wait of a message that ends into a choice: 80 frames after each page and none after the last
     if (wait == 0xff) {
-        scu->waitTimer = 80;
-        scu->endWait = 0;
+        upperScreen->waitTimer = 80;
+        upperScreen->endWait = 0;
     } else {
-        scu->waitTimer = wait;
-        scu->endWait = wait;
+        upperScreen->waitTimer = wait;
+        upperScreen->endWait = wait;
     }
-    scu->pageWait = scu->waitTimer;
-    scu->msgFinished = FALSE;
+    upperScreen->pageWait = upperScreen->waitTimer;
+    upperScreen->messageFinished = FALSE;
 }
 
-BOOL BtlvScu_IsMsgFinished(BtlvScu *scu) {
-    if (scu->msgFinished) {
-        scu->msgFinished = FALSE;
+BOOL BattleViewUpperScreen_IsMessageFinished(BtlvScu *upperScreen) {
+    if (upperScreen->messageFinished) {
+        upperScreen->messageFinished = FALSE;
         return TRUE;
     }
     return FALSE;
 }
 
-// The steps of BtlvScu_WaitMsg: fade the window in, stream the text, wait at a page until the player advances it or
-// its wait ends, and at the end until its sound ends
+// The steps of BattleViewUpperScreen_WaitMessage: fade the window in, stream the text, wait at a page until the player
+// advances it or its wait ends, and at the end until its sound ends
 enum {
-    BTLV_SCU_MSG_SEQ_START_SHOW,
-    BTLV_SCU_MSG_SEQ_WAIT_SHOW,
-    BTLV_SCU_MSG_SEQ_RUN_STREAM,
-    BTLV_SCU_MSG_SEQ_WAIT_PAGE,
-    BTLV_SCU_MSG_SEQ_WAIT_COMM_PAGE,
-    BTLV_SCU_MSG_SEQ_NEXT_PAGE,
-    BTLV_SCU_MSG_SEQ_WAIT_END_SE,
-    BTLV_SCU_MSG_SEQ_DONE,
+    BATTLE_VIEW_UPPER_SCREEN_MESSAGE_SEQUENCE_START_SHOW,
+    BATTLE_VIEW_UPPER_SCREEN_MESSAGE_SEQUENCE_WAIT_SHOW,
+    BATTLE_VIEW_UPPER_SCREEN_MESSAGE_SEQUENCE_RUN_STREAM,
+    BATTLE_VIEW_UPPER_SCREEN_MESSAGE_SEQUENCE_WAIT_PAGE,
+    BATTLE_VIEW_UPPER_SCREEN_MESSAGE_SEQUENCE_WAIT_COMM_PAGE,
+    BATTLE_VIEW_UPPER_SCREEN_MESSAGE_SEQUENCE_NEXT_PAGE,
+    BATTLE_VIEW_UPPER_SCREEN_MESSAGE_SEQUENCE_WAIT_END_SE,
+    BATTLE_VIEW_UPPER_SCREEN_MESSAGE_SEQUENCE_DONE,
 };
 
 // Runs the message: fades the window in, streams the text, waits at the pages and at the end
-BOOL BtlvScu_WaitMsg(BtlvScu *scu) {
-    switch (scu->msgSeq) {
-    case BTLV_SCU_MSG_SEQ_START_SHOW:
-        BtlvScuWinFade_StartShow(&scu->msgFade, scu->printedAtOnce, BtlvScu_GetClearColor(scu, 12));
-        scu->msgSeq++;
-    case BTLV_SCU_MSG_SEQ_WAIT_SHOW:
-        if (!BtlvScuWinFade_Update(&scu->msgFade)) {
+BOOL BattleViewUpperScreen_WaitMessage(BtlvScu *upperScreen) {
+    switch (upperScreen->messageSequence) {
+    case BATTLE_VIEW_UPPER_SCREEN_MESSAGE_SEQUENCE_START_SHOW:
+        BattleViewUpperScreenWindowFade_StartShow(&upperScreen->messageFade, upperScreen->printedAtOnce,
+                                                  BattleViewUpperScreen_GetClearColor(upperScreen, 12));
+        upperScreen->messageSequence++;
+    case BATTLE_VIEW_UPPER_SCREEN_MESSAGE_SEQUENCE_WAIT_SHOW:
+        if (!BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade)) {
             break;
         }
-        if (scu->printedAtOnce) {
-            scu->msgSeq = BTLV_SCU_MSG_SEQ_WAIT_END_SE;
+        if (upperScreen->printedAtOnce) {
+            upperScreen->messageSequence = BATTLE_VIEW_UPPER_SCREEN_MESSAGE_SEQUENCE_WAIT_END_SE;
             break;
         }
-        if (scu->printStream != NULL) {
-            PrintStream_Resume(scu->printStream);
+        if (upperScreen->printStream != NULL) {
+            PrintStream_Resume(upperScreen->printStream);
         }
-        scu->msgSeq++;
-    case BTLV_SCU_MSG_SEQ_RUN_STREAM:
-        if (scu->printStream != NULL) {
-            if (!GetCommMode(scu->mainModule)) {
+        upperScreen->messageSequence++;
+    case BATTLE_VIEW_UPPER_SCREEN_MESSAGE_SEQUENCE_RUN_STREAM:
+        if (upperScreen->printStream != NULL) {
+            if (!GetCommMode(upperScreen->mainModule)) {
                 if ((GCTX_HIDGetHeldKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchHeld()) {
-                    if (!PrintStream_IsFast(scu->printStream)) {
-                        PrintStream_SetFastWait(scu->printStream, TextSpeed_GetWait(2));
+                    if (!PrintStream_IsFast(upperScreen->printStream)) {
+                        PrintStream_SetFastWait(upperScreen->printStream, TextSpeed_GetWait(2));
                     }
-                } else if (PrintStream_IsFast(scu->printStream)) {
-                    PrintStream_ClearFast(scu->printStream);
+                } else if (PrintStream_IsFast(upperScreen->printStream)) {
+                    PrintStream_ClearFast(upperScreen->printStream);
                 }
             }
-            scu->streamState = PrintStream_GetState(scu->printStream);
-            if (scu->streamState != 0) {
-                if (!GetCommMode(scu->mainModule)) {
-                    scu->msgSeq = BTLV_SCU_MSG_SEQ_WAIT_PAGE;
+            upperScreen->streamState = PrintStream_GetState(upperScreen->printStream);
+            if (upperScreen->streamState != 0) {
+                if (!GetCommMode(upperScreen->mainModule)) {
+                    upperScreen->messageSequence = BATTLE_VIEW_UPPER_SCREEN_MESSAGE_SEQUENCE_WAIT_PAGE;
                 } else {
-                    scu->msgSeq = BTLV_SCU_MSG_SEQ_WAIT_COMM_PAGE;
+                    upperScreen->messageSequence = BATTLE_VIEW_UPPER_SCREEN_MESSAGE_SEQUENCE_WAIT_COMM_PAGE;
                 }
-                if (scu->streamState == PRINT_STREAM_DONE) {
-                    scu->waitTimer = scu->endWait;
-                    scu->msgFinished = TRUE;
+                if (upperScreen->streamState == PRINT_STREAM_DONE) {
+                    upperScreen->waitTimer = upperScreen->endWait;
+                    upperScreen->messageFinished = TRUE;
                 }
             }
         } else {
-            scu->msgSeq = BTLV_SCU_MSG_SEQ_WAIT_END_SE;
+            upperScreen->messageSequence = BATTLE_VIEW_UPPER_SCREEN_MESSAGE_SEQUENCE_WAIT_END_SE;
         }
         break;
-    case BTLV_SCU_MSG_SEQ_WAIT_PAGE:
+    case BATTLE_VIEW_UPPER_SCREEN_MESSAGE_SEQUENCE_WAIT_PAGE:
         if ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed()) {
-            scu->waitTimer = 0;
+            upperScreen->waitTimer = 0;
         }
-        if (scu->waitTimer != 0) {
-            scu->waitTimer--;
+        if (upperScreen->waitTimer != 0) {
+            upperScreen->waitTimer--;
         } else {
-            scu->msgSeq = BTLV_SCU_MSG_SEQ_NEXT_PAGE;
+            upperScreen->messageSequence = BATTLE_VIEW_UPPER_SCREEN_MESSAGE_SEQUENCE_NEXT_PAGE;
         }
         break;
-    case BTLV_SCU_MSG_SEQ_WAIT_COMM_PAGE:
-        if (scu->waitTimer != 0) {
-            scu->waitTimer--;
+    case BATTLE_VIEW_UPPER_SCREEN_MESSAGE_SEQUENCE_WAIT_COMM_PAGE:
+        if (upperScreen->waitTimer != 0) {
+            upperScreen->waitTimer--;
         } else {
-            scu->msgSeq = BTLV_SCU_MSG_SEQ_NEXT_PAGE;
+            upperScreen->messageSequence = BATTLE_VIEW_UPPER_SCREEN_MESSAGE_SEQUENCE_NEXT_PAGE;
         }
         break;
-    case BTLV_SCU_MSG_SEQ_NEXT_PAGE:
-        if (scu->streamState == PRINT_STREAM_DONE) {
+    case BATTLE_VIEW_UPPER_SCREEN_MESSAGE_SEQUENCE_NEXT_PAGE:
+        if (upperScreen->streamState == PRINT_STREAM_DONE) {
             GFL_TextRndResetColorIndexLUT();
-            PrintStream_Delete(scu->printStream);
-            scu->printStream = NULL;
-            scu->msgSeq = BTLV_SCU_MSG_SEQ_WAIT_END_SE;
+            PrintStream_Delete(upperScreen->printStream);
+            upperScreen->printStream = NULL;
+            upperScreen->messageSequence = BATTLE_VIEW_UPPER_SCREEN_MESSAGE_SEQUENCE_WAIT_END_SE;
         } else {
-            PrintStream_Continue(scu->printStream);
+            PrintStream_Continue(upperScreen->printStream);
             GFL_SndSEPlay(0x547);
-            scu->msgSeq = BTLV_SCU_MSG_SEQ_RUN_STREAM;
-            scu->waitTimer = scu->pageWait;
+            upperScreen->messageSequence = BATTLE_VIEW_UPPER_SCREEN_MESSAGE_SEQUENCE_RUN_STREAM;
+            upperScreen->waitTimer = upperScreen->pageWait;
         }
         break;
-    case BTLV_SCU_MSG_SEQ_WAIT_END_SE:
+    case BATTLE_VIEW_UPPER_SCREEN_MESSAGE_SEQUENCE_WAIT_END_SE:
         if (!GFL_SndIsPlaying(0x547)) {
-            scu->msgSeq = BTLV_SCU_MSG_SEQ_DONE;
+            upperScreen->messageSequence = BATTLE_VIEW_UPPER_SCREEN_MESSAGE_SEQUENCE_DONE;
             return TRUE;
         }
         break;
-    case BTLV_SCU_MSG_SEQ_DONE:
+    case BATTLE_VIEW_UPPER_SCREEN_MESSAGE_SEQUENCE_DONE:
     default:
         return TRUE;
     }
@@ -2115,9 +2160,9 @@ BOOL BtlvScu_WaitMsg(BtlvScu *scu) {
 
 // Starts the effect of a move. effectParam2 goes to the effect parameter's effectParam2, the effect VM's param2 (its
 // second script parameter); no caller sets it
-void BtlvScu_StartMoveEffect(BtlvScu *scu, u8 attackerPos, u8 targetPos, u16 move, s32 moveTarget, u32 variant,
-                             u8 effectParam2) {
-    BattleViewMoveEffectParam *param = (BattleViewMoveEffectParam *)scu->work;
+void BattleViewUpperScreen_StartMoveEffect(BtlvScu *upperScreen, u8 attackerPos, u8 targetPos, u16 move, s32 moveTarget,
+                                           u32 variant, u8 effectParam2) {
+    BattleViewMoveEffectParam *param = (BattleViewMoveEffectParam *)upperScreen->work;
 
     param->move = move;
     param->attackerPos = attackerPos;
@@ -2125,32 +2170,32 @@ void BtlvScu_StartMoveEffect(BtlvScu *scu, u8 attackerPos, u8 targetPos, u16 mov
     param->variant = variant;
     param->effectParam2 = effectParam2;
     param->target = moveTarget;
-    BtlvScu_SetSubProc(scu, BtlvScu_MoveEffectProc);
+    BattleViewUpperScreen_SetSubProc(upperScreen, BattleViewUpperScreen_MoveEffectProc);
 }
 
-// The steps of BtlvScu_MoveEffectProc: hide the message window, start the move's effect and wait for it
+// The steps of BattleViewUpperScreen_MoveEffectProc: hide the message window, start the move's effect and wait for it
 enum {
-    BTLV_SCU_MOVE_EFFECT_SEQ_HIDE_MSG_WIN,
-    BTLV_SCU_MOVE_EFFECT_SEQ_START_MOVE,
-    BTLV_SCU_MOVE_EFFECT_SEQ_WAIT_EFFECT,
+    BATTLE_VIEW_UPPER_SCREEN_MOVE_EFFECT_SEQUENCE_HIDE_MESSAGE_WINDOW,
+    BATTLE_VIEW_UPPER_SCREEN_MOVE_EFFECT_SEQUENCE_START_MOVE,
+    BATTLE_VIEW_UPPER_SCREEN_MOVE_EFFECT_SEQUENCE_WAIT_EFFECT,
 };
 
-static BOOL BtlvScu_MoveEffectProc(s32 *seq, void *arg) {
-    BtlvScu *scu = arg;
+static BOOL BattleViewUpperScreen_MoveEffectProc(s32 *seq, void *arg) {
+    BtlvScu *upperScreen = arg;
 
     switch (*seq) {
-    case BTLV_SCU_MOVE_EFFECT_SEQ_HIDE_MSG_WIN:
-        BtlvScuWinFade_StartHide(&scu->msgFade);
+    case BATTLE_VIEW_UPPER_SCREEN_MOVE_EFFECT_SEQUENCE_HIDE_MESSAGE_WINDOW:
+        BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
         (*seq)++;
         break;
-    case BTLV_SCU_MOVE_EFFECT_SEQ_START_MOVE:
-        if (BtlvScuWinFade_Update(&scu->msgFade)) {
-            BtlvScu_ClearMsgWin(scu);
-            BtlvEffect_StartMove((BattleViewMoveEffectParam *)scu->work);
+    case BATTLE_VIEW_UPPER_SCREEN_MOVE_EFFECT_SEQUENCE_START_MOVE:
+        if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade)) {
+            BattleViewUpperScreen_ClearMessageWindow(upperScreen);
+            BtlvEffect_StartMove((BattleViewMoveEffectParam *)upperScreen->work);
             (*seq)++;
         }
         break;
-    case BTLV_SCU_MOVE_EFFECT_SEQ_WAIT_EFFECT:
+    case BATTLE_VIEW_UPPER_SCREEN_MOVE_EFFECT_SEQUENCE_WAIT_EFFECT:
         if (!BtlvEffect_IsBusy()) {
             GFL_SndStop();
             (*seq)++;
@@ -2163,13 +2208,13 @@ static BOOL BtlvScu_MoveEffectProc(s32 *seq, void *arg) {
 }
 
 // Runs the procedure: its init until it returns TRUE, then its main
-BOOL BtlvScu_WaitMoveEffect(BtlvScu *scu) {
-    return BtlvScu_RunSubProc(scu);
+BOOL BattleViewUpperScreen_WaitMoveEffect(BtlvScu *upperScreen) {
+    return BattleViewUpperScreen_RunSubProc(upperScreen);
 }
 
-void BtlvScu_StartDamage(BtlvScu *scu, u8 pos, u16 move, BOOL immediate) {
-    u32 hp = GetBattleMonStat(PokeCon_GetPosMonInner(scu->pokeCon, pos), BATTLEMON_HP);
-    u8 viewPosition = BattlePosToViewPos(scu->mainModule, pos);
+void BattleViewUpperScreen_StartDamage(BtlvScu *upperScreen, u8 pos, u16 move, BOOL immediate) {
+    u32 hp = GetBattleMonStat(PokemonCon_GetPositionMonInner(upperScreen->pokemonCon, pos), BATTLEMON_HP);
+    u8 viewPosition = BattlePositionToViewPosition(upperScreen->mainModule, pos);
 
     if (!immediate) {
         BtlvEffect_CalcGaugeHP(viewPosition, hp);
@@ -2179,26 +2224,26 @@ void BtlvScu_StartDamage(BtlvScu *scu, u8 pos, u16 move, BOOL immediate) {
     }
 }
 
-BOOL BtlvScu_WaitDamage(BtlvScu *scu) {
+BOOL BattleViewUpperScreen_WaitDamage(BtlvScu *upperScreen) {
     if ((BtlvEffect_IsBusy() | BtlvEffect_CheckExecuteGauge()) == FALSE) {
         return TRUE;
     }
     return FALSE;
 }
 
-void BtlvScu_StartDamageEffect(BtlvScu *scu, u8 pos, u16 move) {
-    BtlvEffect_StartDamage(BattlePosToViewPos(scu->mainModule, pos), move);
+void BattleViewUpperScreen_StartDamageEffect(BtlvScu *upperScreen, u8 pos, u16 move) {
+    BtlvEffect_StartDamage(BattlePositionToViewPosition(upperScreen->mainModule, pos), move);
 }
 
-BOOL BtlvScu_WaitDamageEffect(BtlvScu *scu) {
+BOOL BattleViewUpperScreen_WaitDamageEffect(BtlvScu *upperScreen) {
     if (!BtlvEffect_IsBusy()) {
         return TRUE;
     }
     return FALSE;
 }
 
-void BtlvScu_StartFaint(BtlvScu *scu, u8 pos, BOOL immediate) {
-    u8 viewPosition = BattlePosToViewPos(scu->mainModule, pos);
+void BattleViewUpperScreen_StartFaint(BtlvScu *upperScreen, u8 pos, BOOL immediate) {
+    u8 viewPosition = BattlePositionToViewPosition(upperScreen->mainModule, pos);
 
     BtlvEffect_DelGauge(viewPosition);
     if (!immediate) {
@@ -2208,7 +2253,7 @@ void BtlvScu_StartFaint(BtlvScu *scu, u8 pos, BOOL immediate) {
     }
 }
 
-BOOL BtlvScu_WaitFaint(BtlvScu *scu) {
+BOOL BattleViewUpperScreen_WaitFaint(BtlvScu *upperScreen) {
     if (!BtlvEffect_IsBusy()) {
         return TRUE;
     }
@@ -2216,32 +2261,33 @@ BOOL BtlvScu_WaitFaint(BtlvScu *scu) {
 }
 
 // Shows a mon and its gauge
-void BtlvScu_ShowMon(BtlvScu *scu, u8 pos) {
-    u8 viewPosition = BattlePosToViewPos(scu->mainModule, pos);
+void BattleViewUpperScreen_ShowMon(BtlvScu *upperScreen, u8 pos) {
+    u8 viewPosition = BattlePositionToViewPosition(upperScreen->mainModule, pos);
 
-    BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(PokeCon_GetPosMonInner(scu->pokeCon, pos)), viewPosition);
-    BtlvScuGauge_Show(&scu->gauges[pos]);
+    BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(PokemonCon_GetPositionMonInner(upperScreen->pokemonCon, pos)),
+                          viewPosition);
+    BattleViewUpperScreenGauge_Show(&upperScreen->gauges[pos]);
 }
 
-BOOL BtlvScu_WaitShowMon(BtlvScu *scu) {
+BOOL BattleViewUpperScreen_WaitShowMon(BtlvScu *upperScreen) {
     if (!BtlvEffect_IsBusy()) {
         return TRUE;
     }
     return FALSE;
 }
 
-void BtlvScu_StartMemberOut(BtlvScu *scu, u8 pos, u16 effect, BOOL immediate) {
-    BtlvScuGaugeHideTask *work;
+void BattleViewUpperScreen_StartMemberOut(BtlvScu *upperScreen, u8 pos, u16 effect, BOOL immediate) {
+    BattleViewUpperScreenGaugeHideTask *work;
 
     if (immediate || effect == 0) {
         BtlvEffect_DelGauge(pos);
         BtlvEffect_DelPokemon(pos);
     } else {
-        work = GFL_TCBExGetData(
-            GFL_TCBExMgrAddTask(scu->tcbManager, BtlvScu_MemberOutTask, sizeof(BtlvScuGaugeHideTask), 1));
+        work = GFL_TCBExGetData(GFL_TCBExMgrAddTask(upperScreen->tcbManager, BattleViewUpperScreen_MemberOutTask,
+                                                    sizeof(BattleViewUpperScreenGaugeHideTask), 1));
         work->pos = pos;
-        work->gauge = &scu->gauges[pos];
-        work->count = &scu->gaugeHideTaskCount;
+        work->gauge = &upperScreen->gauges[pos];
+        work->count = &upperScreen->gaugeHideTaskCount;
         // Never true here, since an effect of 0 hides the gauge at once
         if (effect == 0) {
             effect = 0x26C;
@@ -2252,94 +2298,94 @@ void BtlvScu_StartMemberOut(BtlvScu *scu, u8 pos, u16 effect, BOOL immediate) {
     }
 }
 
-BOOL BtlvScu_WaitMemberOut(BtlvScu *scu) {
-    if (scu->gaugeHideTaskCount == 0) {
+BOOL BattleViewUpperScreen_WaitMemberOut(BtlvScu *upperScreen) {
+    if (upperScreen->gaugeHideTaskCount == 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-// The steps of BtlvScu_MemberOutTask: the effect, then the gauge and the mon hidden
+// The steps of BattleViewUpperScreen_MemberOutTask: the effect, then the gauge and the mon hidden
 enum {
-    BTLV_SCU_MEMBER_OUT_SEQ_START_EFFECT,
-    BTLV_SCU_MEMBER_OUT_SEQ_HIDE,
-    BTLV_SCU_MEMBER_OUT_SEQ_END,
+    BATTLE_VIEW_UPPER_SCREEN_MEMBER_OUT_SEQUENCE_START_EFFECT,
+    BATTLE_VIEW_UPPER_SCREEN_MEMBER_OUT_SEQUENCE_HIDE,
+    BATTLE_VIEW_UPPER_SCREEN_MEMBER_OUT_SEQUENCE_END,
 };
 
-static void BtlvScu_MemberOutTask(TCBEx *task, void *data) {
-    BtlvScuGaugeHideTask *work = data;
+static void BattleViewUpperScreen_MemberOutTask(TCBEx *task, void *data) {
+    BattleViewUpperScreenGaugeHideTask *work = data;
 
     switch (work->seq) {
-    case BTLV_SCU_MEMBER_OUT_SEQ_START_EFFECT:
+    case BATTLE_VIEW_UPPER_SCREEN_MEMBER_OUT_SEQUENCE_START_EFFECT:
         BtlvEffect_StartPos(work->pos, work->effect);
         work->seq++;
         break;
-    case BTLV_SCU_MEMBER_OUT_SEQ_HIDE:
+    case BATTLE_VIEW_UPPER_SCREEN_MEMBER_OUT_SEQUENCE_HIDE:
         if (!BtlvEffect_IsBusy()) {
             BtlvEffect_DelGauge(work->pos);
             BtlvEffect_DelPokemon(work->pos);
             work->seq++;
         }
         break;
-    case BTLV_SCU_MEMBER_OUT_SEQ_END:
+    case BATTLE_VIEW_UPPER_SCREEN_MEMBER_OUT_SEQUENCE_END:
         (*work->count)--;
         GFL_TCBExRequestEnd(task);
         break;
     }
 }
 
-void BtlvScu_StartMemberIn(BtlvScu *scu, u8 pos, u8 clientId, u8 slot, BOOL noEffect) {
-    BtlvScuGaugeShowTask *work;
+void BattleViewUpperScreen_StartMemberIn(BtlvScu *upperScreen, u8 pos, u8 clientId, u8 slot, BOOL noEffect) {
+    BattleViewUpperScreenGaugeShowTask *work;
     BattleMon *mon;
     u8 viewPosition;
 
-    work =
-        GFL_TCBExGetData(GFL_TCBExMgrAddTask(scu->tcbManager, BtlvScu_MemberInTask, sizeof(BtlvScuGaugeShowTask), 1));
-    work->gauge = &scu->gauges[pos];
-    work->count = &scu->gaugeShowTaskCount;
+    work = GFL_TCBExGetData(GFL_TCBExMgrAddTask(upperScreen->tcbManager, BattleViewUpperScreen_MemberInTask,
+                                                sizeof(BattleViewUpperScreenGaugeShowTask), 1));
+    work->gauge = &upperScreen->gauges[pos];
+    work->count = &upperScreen->gaugeShowTaskCount;
     work->seq = 0;
     (*work->count)++;
-    mon = GetClientMonData(scu->pokeCon, clientId, slot);
-    viewPosition = BattlePosToViewPos(scu->mainModule, pos);
+    mon = GetClientMonData(upperScreen->pokemonCon, clientId, slot);
+    viewPosition = BattlePositionToViewPosition(upperScreen->mainModule, pos);
     BtlvEffect_AddPokemon(BattleMon_GetViewSrcData(mon), viewPosition);
     if (!noEffect) {
         BtlvEffect_StartPos(viewPosition, 0x26D);
     }
 }
 
-BOOL BtlvScu_WaitMemberIn(BtlvScu *scu) {
-    if (scu->gaugeShowTaskCount == 0) {
+BOOL BattleViewUpperScreen_WaitMemberIn(BtlvScu *upperScreen) {
+    if (upperScreen->gaugeShowTaskCount == 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-// The steps of BtlvScu_MemberInTask: the gauge shown once the mon's effect ends
+// The steps of BattleViewUpperScreen_MemberInTask: the gauge shown once the mon's effect ends
 enum {
-    BTLV_SCU_MEMBER_IN_SEQ_SHOW_GAUGE,
-    BTLV_SCU_MEMBER_IN_SEQ_END,
+    BATTLE_VIEW_UPPER_SCREEN_MEMBER_IN_SEQUENCE_SHOW_GAUGE,
+    BATTLE_VIEW_UPPER_SCREEN_MEMBER_IN_SEQUENCE_END,
 };
 
-static void BtlvScu_MemberInTask(TCBEx *task, void *data) {
-    BtlvScuGaugeShowTask *work = data;
+static void BattleViewUpperScreen_MemberInTask(TCBEx *task, void *data) {
+    BattleViewUpperScreenGaugeShowTask *work = data;
 
     switch (work->seq) {
-    case BTLV_SCU_MEMBER_IN_SEQ_SHOW_GAUGE:
+    case BATTLE_VIEW_UPPER_SCREEN_MEMBER_IN_SEQUENCE_SHOW_GAUGE:
         if (!BtlvEffect_IsBusy()) {
-            BtlvScuGauge_Show(work->gauge);
+            BattleViewUpperScreenGauge_Show(work->gauge);
             work->seq++;
         }
         break;
-    case BTLV_SCU_MEMBER_IN_SEQ_END:
+    case BATTLE_VIEW_UPPER_SCREEN_MEMBER_IN_SEQUENCE_END:
         (*work->count)--;
         GFL_TCBExRequestEnd(task);
         break;
     }
 }
 
-void BtlvScu_StartGaugeHP(BtlvScu *scu, u8 pos, BOOL immediate) {
-    u32 hp = GetBattleMonStat(PokeCon_GetPosMonInner(scu->pokeCon, pos), BATTLEMON_HP);
-    u8 viewPosition = BattlePosToViewPos(scu->mainModule, pos);
+void BattleViewUpperScreen_StartGaugeHP(BtlvScu *upperScreen, u8 pos, BOOL immediate) {
+    u32 hp = GetBattleMonStat(PokemonCon_GetPositionMonInner(upperScreen->pokemonCon, pos), BATTLEMON_HP);
+    u8 viewPosition = BattlePositionToViewPosition(upperScreen->mainModule, pos);
 
     if (immediate) {
         BtlvEffect_CalcGaugeHPAtOnce(viewPosition, hp);
@@ -2348,84 +2394,85 @@ void BtlvScu_StartGaugeHP(BtlvScu *scu, u8 pos, BOOL immediate) {
     }
 }
 
-BOOL BtlvScu_WaitGaugeHP(BtlvScu *scu) {
+BOOL BattleViewUpperScreen_WaitGaugeHP(BtlvScu *upperScreen) {
     if (!BtlvEffect_CheckExecuteGauge()) {
         return TRUE;
     }
     return FALSE;
 }
 
-void BtlvScu_HideGaugePair(BtlvScu *scu, u8 pos1, u8 pos2) {
-    BtlvScuGauge_Hide(&scu->gauges[pos1]);
-    BtlvScuGauge_Hide(&scu->gauges[pos2]);
+void BattleViewUpperScreen_HideGaugePair(BtlvScu *upperScreen, u8 pos1, u8 pos2) {
+    BattleViewUpperScreenGauge_Hide(&upperScreen->gauges[pos1]);
+    BattleViewUpperScreenGauge_Hide(&upperScreen->gauges[pos2]);
     BtlvEffect_SetNoPinchBgm(1);
 }
 
-BOOL BtlvScu_ShowGaugePair(BtlvScu *scu, u8 pos1, u8 pos2) {
-    BtlvScuGauge_Show(&scu->gauges[pos1]);
-    BtlvScuGauge_Show(&scu->gauges[pos2]);
+BOOL BattleViewUpperScreen_ShowGaugePair(BtlvScu *upperScreen, u8 pos1, u8 pos2) {
+    BattleViewUpperScreenGauge_Show(&upperScreen->gauges[pos1]);
+    BattleViewUpperScreenGauge_Show(&upperScreen->gauges[pos2]);
     BtlvEffect_SetNoPinchBgm(0);
     return TRUE;
 }
 
-void BtlvScu_HideGauge(BtlvScu *scu, u8 pos) {
-    BtlvScuGauge_Hide(&scu->gauges[pos]);
+void BattleViewUpperScreen_HideGauge(BtlvScu *upperScreen, u8 pos) {
+    BattleViewUpperScreenGauge_Hide(&upperScreen->gauges[pos]);
     BtlvEffect_SetNoPinchBgm(1);
 }
 
-BOOL BtlvScu_ShowGauge(BtlvScu *scu, u8 pos) {
-    BtlvScuGauge_Show(&scu->gauges[pos]);
+BOOL BattleViewUpperScreen_ShowGauge(BtlvScu *upperScreen, u8 pos) {
+    BattleViewUpperScreenGauge_Show(&upperScreen->gauges[pos]);
     BtlvEffect_SetNoPinchBgm(0);
     return TRUE;
 }
 
-void BtlvScu_StartPosCueEffect(BtlvScu *scu, u8 viewPosition) {
+void BattleViewUpperScreen_StartPositionCueEffect(BtlvScu *upperScreen, u8 viewPosition) {
     BtlvEffect_StartPos(viewPosition, 0x25F);
 }
 
-BOOL BtlvScu_IsPosCueEffectDone(BtlvScu *scu, u8 viewPosition) {
+BOOL BattleViewUpperScreen_IsPositionCueEffectDone(BtlvScu *upperScreen, u8 viewPosition) {
     if (!BtlvEffect_IsBusy()) {
         return TRUE;
     }
     return FALSE;
 }
 
-void BtlvScu_StartChangeMon(BtlvScu *scu, u8 pos, u32 immediate) {
-    BtlvScuMonTask *work;
+void BattleViewUpperScreen_StartChangeMon(BtlvScu *upperScreen, u8 pos, u32 immediate) {
+    BattleViewUpperScreenMonTask *work;
 
-    // BTL_POS_MAX stands for no position here
-    if (pos != BTL_POS_MAX) {
-        work = GFL_TCBExGetData(GFL_TCBExMgrAddTask(scu->tcbManager, BtlvScu_ChangeMonTask, sizeof(BtlvScuMonTask), 1));
-        work->scu = scu;
+    // BATTLE_POSITION_MAX stands for no position here
+    if (pos != BATTLE_POSITION_MAX) {
+        work = GFL_TCBExGetData(GFL_TCBExMgrAddTask(upperScreen->tcbManager, BattleViewUpperScreen_ChangeMonTask,
+                                                    sizeof(BattleViewUpperScreenMonTask), 1));
+        work->upperScreen = upperScreen;
         work->pos = pos;
         work->immediate = immediate;
-        work->viewPosition = BattlePosToViewPos(scu->mainModule, pos);
-        work->count = &scu->taskCount;
+        work->viewPosition = BattlePositionToViewPosition(upperScreen->mainModule, pos);
+        work->count = &upperScreen->taskCount;
         work->seq = 0;
         (*work->count)++;
     }
 }
 
-BOOL BtlvScu_WaitChangeMon(BtlvScu *scu) {
-    if (scu->taskCount == 0) {
+BOOL BattleViewUpperScreen_WaitChangeMon(BtlvScu *upperScreen) {
+    if (upperScreen->taskCount == 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-// The steps of BtlvScu_ChangeMonTask: the sprite changed, then its gauge added
+// The steps of BattleViewUpperScreen_ChangeMonTask: the sprite changed, then its gauge added
 enum {
-    BTLV_SCU_CHANGE_MON_SEQ_CHANGE_SPRITE,
-    BTLV_SCU_CHANGE_MON_SEQ_ADD_GAUGE,
+    BATTLE_VIEW_UPPER_SCREEN_CHANGE_MON_SEQUENCE_CHANGE_SPRITE,
+    BATTLE_VIEW_UPPER_SCREEN_CHANGE_MON_SEQUENCE_ADD_GAUGE,
 };
 
-static void BtlvScu_ChangeMonTask(TCBEx *task, void *data) {
-    BtlvScuMonTask *work = data;
+static void BattleViewUpperScreen_ChangeMonTask(TCBEx *task, void *data) {
+    BattleViewUpperScreenMonTask *work = data;
     PartyPkm *pkm;
 
     switch (work->seq) {
-    case BTLV_SCU_CHANGE_MON_SEQ_CHANGE_SPRITE:
-        pkm = GetSrcData(PokeCon_GetPosMonInner(work->scu->pokeCon, work->pos));
+    case BATTLE_VIEW_UPPER_SCREEN_CHANGE_MON_SEQUENCE_CHANGE_SPRITE:
+        pkm = GetSrcData(PokemonCon_GetPositionMonInner(work->upperScreen->pokemonCon, work->pos));
         if (!work->immediate) {
             BtlvEffect_StartChangeSprite(pkm, work->viewPosition);
         } else {
@@ -2434,9 +2481,10 @@ static void BtlvScu_ChangeMonTask(TCBEx *task, void *data) {
         BtlvEffect_DelGauge(work->viewPosition);
         work->seq++;
         break;
-    case BTLV_SCU_CHANGE_MON_SEQ_ADD_GAUGE:
+    case BATTLE_VIEW_UPPER_SCREEN_CHANGE_MON_SEQUENCE_ADD_GAUGE:
         if (!BtlvEffect_IsBusy()) {
-            BtlvEffect_AddGauge(work->scu->mainModule, PokeCon_GetPosMonInner(work->scu->pokeCon, work->pos),
+            BtlvEffect_AddGauge(work->upperScreen->mainModule,
+                                PokemonCon_GetPositionMonInner(work->upperScreen->pokemonCon, work->pos),
                                 work->viewPosition);
             (*work->count)--;
             GFL_TCBExRequestEnd(task);
@@ -2445,50 +2493,55 @@ static void BtlvScu_ChangeMonTask(TCBEx *task, void *data) {
     }
 }
 
-void BtlvScu_StartTransform(BtlvScu *scu, u32 viewPosition, u32 targetViewPos, BOOL immediate) {
-    BtlvScuPkmTask *work;
+void BattleViewUpperScreen_StartTransform(BtlvScu *upperScreen, u32 viewPosition, u32 targetViewPosition,
+                                          BOOL immediate) {
+    BattleViewUpperScreenPkmTask *work;
 
-    work = GFL_TCBExGetData(GFL_TCBExMgrAddTask(scu->tcbManager, BtlvScu_ChangeSpriteTask, sizeof(BtlvScuPkmTask), 1));
-    work->pkm = GetSrcData(PokeCon_GetPosMonInner(scu->pokeCon, ViewPosToBattlePos(scu->mainModule, targetViewPos)));
-    work->scu = scu;
+    work = GFL_TCBExGetData(GFL_TCBExMgrAddTask(upperScreen->tcbManager, BattleViewUpperScreen_ChangeSpriteTask,
+                                                sizeof(BattleViewUpperScreenPkmTask), 1));
+    work->pkm = GetSrcData(PokemonCon_GetPositionMonInner(
+        upperScreen->pokemonCon, ViewPositionToBattlePosition(upperScreen->mainModule, targetViewPosition)));
+    work->upperScreen = upperScreen;
     work->viewPosition = viewPosition;
-    work->count = &scu->taskCount;
+    work->count = &upperScreen->taskCount;
     work->immediate = immediate;
     work->seq = 0;
     (*work->count)++;
 }
 
-void BtlvScu_StartChangeForm(BtlvScu *scu, u32 viewPosition, BOOL immediate) {
-    BtlvScuPkmTask *work;
+void BattleViewUpperScreen_StartChangeForm(BtlvScu *upperScreen, u32 viewPosition, BOOL immediate) {
+    BattleViewUpperScreenPkmTask *work;
 
-    work = GFL_TCBExGetData(GFL_TCBExMgrAddTask(scu->tcbManager, BtlvScu_ChangeSpriteTask, sizeof(BtlvScuPkmTask), 1));
-    work->pkm = GetSrcData(PokeCon_GetPosMonInner(scu->pokeCon, ViewPosToBattlePos(scu->mainModule, viewPosition)));
-    work->scu = scu;
+    work = GFL_TCBExGetData(GFL_TCBExMgrAddTask(upperScreen->tcbManager, BattleViewUpperScreen_ChangeSpriteTask,
+                                                sizeof(BattleViewUpperScreenPkmTask), 1));
+    work->pkm = GetSrcData(PokemonCon_GetPositionMonInner(
+        upperScreen->pokemonCon, ViewPositionToBattlePosition(upperScreen->mainModule, viewPosition)));
+    work->upperScreen = upperScreen;
     work->viewPosition = viewPosition;
-    work->count = &scu->taskCount;
+    work->count = &upperScreen->taskCount;
     work->immediate = immediate;
     work->seq = 0;
     (*work->count)++;
 }
 
-BOOL BtlvScu_WaitChangeSprite(BtlvScu *scu) {
-    if (scu->taskCount == 0) {
+BOOL BattleViewUpperScreen_WaitChangeSprite(BtlvScu *upperScreen) {
+    if (upperScreen->taskCount == 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-// The steps of BtlvScu_ChangeSpriteTask: the sprite changed and waited for
+// The steps of BattleViewUpperScreen_ChangeSpriteTask: the sprite changed and waited for
 enum {
-    BTLV_SCU_CHANGE_SPRITE_SEQ_CHANGE,
-    BTLV_SCU_CHANGE_SPRITE_SEQ_END,
+    BATTLE_VIEW_UPPER_SCREEN_CHANGE_SPRITE_SEQUENCE_CHANGE,
+    BATTLE_VIEW_UPPER_SCREEN_CHANGE_SPRITE_SEQUENCE_END,
 };
 
-static void BtlvScu_ChangeSpriteTask(TCBEx *task, void *data) {
-    BtlvScuPkmTask *work = data;
+static void BattleViewUpperScreen_ChangeSpriteTask(TCBEx *task, void *data) {
+    BattleViewUpperScreenPkmTask *work = data;
 
     switch (work->seq) {
-    case BTLV_SCU_CHANGE_SPRITE_SEQ_CHANGE:
+    case BATTLE_VIEW_UPPER_SCREEN_CHANGE_SPRITE_SEQUENCE_CHANGE:
         if (!work->immediate) {
             BtlvEffect_StartChangeSprite(work->pkm, work->viewPosition);
         } else {
@@ -2496,7 +2549,7 @@ static void BtlvScu_ChangeSpriteTask(TCBEx *task, void *data) {
         }
         work->seq++;
         break;
-    case BTLV_SCU_CHANGE_SPRITE_SEQ_END:
+    case BATTLE_VIEW_UPPER_SCREEN_CHANGE_SPRITE_SEQUENCE_END:
         if (!BtlvEffect_IsBusy()) {
             (*work->count)--;
             GFL_TCBExRequestEnd(task);
@@ -2505,31 +2558,34 @@ static void BtlvScu_ChangeSpriteTask(TCBEx *task, void *data) {
     }
 }
 
-#define WIN_FADE_PLANES                                                                                                \
+#define WINDOW_FADE_PLANES                                                                                             \
     (GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ |               \
      GX_BLEND_PLANEMASK_BD)
 
-static void BtlvScuWinFade_Init(BtlvScuWinFade *fade, BmpWin *window) {
+static void BattleViewUpperScreenWindowFade_Init(BattleViewUpperScreenWindowFade *fade, BmpWin *window) {
     fade->window = window;
-    fade->state = BTLV_SCU_WIN_FADE_SHOWN;
+    fade->state = BATTLE_VIEW_UPPER_SCREEN_WINDOW_FADE_SHOWN;
     fade->ev1 = FX32_CONST(31);
     fade->ev2 = FX32_CONST(7);
-    G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG1, WIN_FADE_PLANES, 31, 7);
+    G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG1, WINDOW_FADE_PLANES, 31, 7);
 }
 
-static void BtlvScuWinFade_StartHide(BtlvScuWinFade *fade) {
-    if (fade->state == BTLV_SCU_WIN_FADE_SHOWN || fade->state == BTLV_SCU_WIN_FADE_SHOWING) {
+static void BattleViewUpperScreenWindowFade_StartHide(BattleViewUpperScreenWindowFade *fade) {
+    if (fade->state == BATTLE_VIEW_UPPER_SCREEN_WINDOW_FADE_SHOWN ||
+        fade->state == BATTLE_VIEW_UPPER_SCREEN_WINDOW_FADE_SHOWING) {
         fade->ev1 = FX32_CONST(31);
         fade->ev2 = FX32_CONST(7);
         fade->ev1Step = -FX32_CONST(31) / 6;
         fade->ev2Step = FX32_CONST(9) / 6;
         fade->frames = 6;
-        fade->state = BTLV_SCU_WIN_FADE_HIDING;
+        fade->state = BATTLE_VIEW_UPPER_SCREEN_WINDOW_FADE_HIDING;
     }
 }
 
-static void BtlvScuWinFade_StartShow(BtlvScuWinFade *fade, BOOL keepWindow, u32 color) {
-    if (fade->state == BTLV_SCU_WIN_FADE_HIDING || fade->state == BTLV_SCU_WIN_FADE_HIDDEN) {
+static void BattleViewUpperScreenWindowFade_StartShow(BattleViewUpperScreenWindowFade *fade, BOOL keepWindow,
+                                                      u32 color) {
+    if (fade->state == BATTLE_VIEW_UPPER_SCREEN_WINDOW_FADE_HIDING ||
+        fade->state == BATTLE_VIEW_UPPER_SCREEN_WINDOW_FADE_HIDDEN) {
         if (!keepWindow) {
             GFL_BitmapFill(BmpWin_GetBitmap(fade->window), color);
             BmpWin_FlushChar(fade->window);
@@ -2539,20 +2595,20 @@ static void BtlvScuWinFade_StartShow(BtlvScuWinFade *fade, BOOL keepWindow, u32 
         fade->ev1Step = FX32_CONST(31) / 6;
         fade->ev2Step = -FX32_CONST(9) / 6;
         fade->frames = 6;
-        fade->state = BTLV_SCU_WIN_FADE_SHOW_REQUESTED;
+        fade->state = BATTLE_VIEW_UPPER_SCREEN_WINDOW_FADE_SHOW_REQUESTED;
     }
 }
 
-static BOOL BtlvScuWinFade_Update(BtlvScuWinFade *fade) {
+static BOOL BattleViewUpperScreenWindowFade_Update(BattleViewUpperScreenWindowFade *fade) {
     switch (fade->state) {
-    case BTLV_SCU_WIN_FADE_HIDDEN:
+    case BATTLE_VIEW_UPPER_SCREEN_WINDOW_FADE_HIDDEN:
         return TRUE;
-    case BTLV_SCU_WIN_FADE_SHOWN:
+    case BATTLE_VIEW_UPPER_SCREEN_WINDOW_FADE_SHOWN:
         return TRUE;
-    case BTLV_SCU_WIN_FADE_SHOW_REQUESTED:
-        fade->state = BTLV_SCU_WIN_FADE_SHOWING;
+    case BATTLE_VIEW_UPPER_SCREEN_WINDOW_FADE_SHOW_REQUESTED:
+        fade->state = BATTLE_VIEW_UPPER_SCREEN_WINDOW_FADE_SHOWING;
         return FALSE;
-    case BTLV_SCU_WIN_FADE_SHOWING:
+    case BATTLE_VIEW_UPPER_SCREEN_WINDOW_FADE_SHOWING:
         if (fade->frames != 0) {
             fade->ev1 += fade->ev1Step;
             fade->ev2 += fade->ev2Step;
@@ -2560,10 +2616,10 @@ static BOOL BtlvScuWinFade_Update(BtlvScuWinFade *fade) {
         } else {
             fade->ev1 = FX32_CONST(31);
             fade->ev2 = FX32_CONST(7);
-            fade->state = BTLV_SCU_WIN_FADE_SHOWN;
+            fade->state = BATTLE_VIEW_UPPER_SCREEN_WINDOW_FADE_SHOWN;
         }
         break;
-    case BTLV_SCU_WIN_FADE_HIDING:
+    case BATTLE_VIEW_UPPER_SCREEN_WINDOW_FADE_HIDING:
         if (fade->frames != 0) {
             fade->ev1 += fade->ev1Step;
             fade->ev2 += fade->ev2Step;
@@ -2571,50 +2627,50 @@ static BOOL BtlvScuWinFade_Update(BtlvScuWinFade *fade) {
         } else {
             fade->ev1 = 0;
             fade->ev2 = FX32_CONST(16);
-            fade->state = BTLV_SCU_WIN_FADE_HIDDEN;
+            fade->state = BATTLE_VIEW_UPPER_SCREEN_WINDOW_FADE_HIDDEN;
         }
         break;
     }
-    G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG1, WIN_FADE_PLANES, (u8)FX_Whole(fade->ev1),
+    G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG1, WINDOW_FADE_PLANES, (u8)FX_Whole(fade->ev1),
                        (u8)FX_Whole(fade->ev2));
     return FALSE;
 }
 
-void BtlvScu_StartMsgWinHide(BtlvScu *scu) {
-    BtlvScuMsgHideTask *work;
+void BattleViewUpperScreen_StartMessageWindowHide(BtlvScu *upperScreen) {
+    BattleViewUpperScreenMessageHideTask *work;
 
-    work =
-        GFL_TCBExGetData(GFL_TCBExMgrAddTask(scu->tcbManager, BtlvScu_MsgWinHideTask, sizeof(BtlvScuMsgHideTask), 1));
-    work->scu = scu;
-    work->count = &scu->taskCount;
+    work = GFL_TCBExGetData(GFL_TCBExMgrAddTask(upperScreen->tcbManager, BattleViewUpperScreen_MessageWindowHideTask,
+                                                sizeof(BattleViewUpperScreenMessageHideTask), 1));
+    work->upperScreen = upperScreen;
+    work->count = &upperScreen->taskCount;
     work->seq = 0;
     (*work->count)++;
 }
 
-BOOL BtlvScu_WaitMsgWinHide(BtlvScu *scu) {
-    if (scu->taskCount == 0) {
+BOOL BattleViewUpperScreen_WaitMessageWindowHide(BtlvScu *upperScreen) {
+    if (upperScreen->taskCount == 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-// The steps of BtlvScu_MsgWinHideTask: the message window hidden, then cleared
+// The steps of BattleViewUpperScreen_MessageWindowHideTask: the message window hidden, then cleared
 enum {
-    BTLV_SCU_MSG_WIN_HIDE_SEQ_HIDE,
-    BTLV_SCU_MSG_WIN_HIDE_SEQ_END,
+    BATTLE_VIEW_UPPER_SCREEN_MESSAGE_WINDOW_HIDE_SEQUENCE_HIDE,
+    BATTLE_VIEW_UPPER_SCREEN_MESSAGE_WINDOW_HIDE_SEQUENCE_END,
 };
 
-static void BtlvScu_MsgWinHideTask(TCBEx *task, void *data) {
-    BtlvScuMsgHideTask *work = data;
+static void BattleViewUpperScreen_MessageWindowHideTask(TCBEx *task, void *data) {
+    BattleViewUpperScreenMessageHideTask *work = data;
 
     switch (work->seq) {
-    case BTLV_SCU_MSG_WIN_HIDE_SEQ_HIDE:
-        BtlvScuWinFade_StartHide(&work->scu->msgFade);
+    case BATTLE_VIEW_UPPER_SCREEN_MESSAGE_WINDOW_HIDE_SEQUENCE_HIDE:
+        BattleViewUpperScreenWindowFade_StartHide(&work->upperScreen->messageFade);
         work->seq++;
         break;
-    case BTLV_SCU_MSG_WIN_HIDE_SEQ_END:
-        if (BtlvScuWinFade_Update(&work->scu->msgFade)) {
-            BtlvScu_ClearMsgWin(work->scu);
+    case BATTLE_VIEW_UPPER_SCREEN_MESSAGE_WINDOW_HIDE_SEQUENCE_END:
+        if (BattleViewUpperScreenWindowFade_Update(&work->upperScreen->messageFade)) {
+            BattleViewUpperScreen_ClearMessageWindow(work->upperScreen);
             (*work->count)--;
             GFL_TCBExRequestEnd(task);
         }
@@ -2622,47 +2678,47 @@ static void BtlvScu_MsgWinHideTask(TCBEx *task, void *data) {
     }
 }
 
-static void BtlvScu_InitGauges(BtlvScu *scu) {
+static void BattleViewUpperScreen_InitGauges(BtlvScu *upperScreen) {
     u32 i;
     u32 max;
 
 #ifdef BUGFIX
-    for (i = 0; i < BTL_POS_MAX; i++) {
+    for (i = 0; i < BATTLE_POSITION_MAX; i++) {
 #else
     // BUG: clears one gauge too many, writing over the start of abilityWins[0]
-    for (i = 0; i <= BTL_POS_MAX; i++) {
+    for (i = 0; i <= BATTLE_POSITION_MAX; i++) {
 #endif
-        scu->gauges[i].active = FALSE;
-        scu->gauges[i].mon = NULL;
+        upperScreen->gauges[i].active = FALSE;
+        upperScreen->gauges[i].mon = NULL;
     }
-    if (BtlSetup_GetBattleStyle(scu->mainModule) != BTL_STYLE_ROTATION) {
-        max = GetValidPosMax(scu->mainModule);
+    if (BtlSetup_GetBattleStyle(upperScreen->mainModule) != BTL_STYLE_ROTATION) {
+        max = GetValidPositionMax(upperScreen->mainModule);
     } else {
         max = 5;
     }
     for (i = 0; i <= max; i++) {
-        BtlvScuGauge_Init(&scu->gauges[i], scu, i);
+        BattleViewUpperScreenGauge_Init(&upperScreen->gauges[i], upperScreen, i);
     }
 }
 
-static void BtlvScu_QuitGauges(BtlvScu *scu) {
+static void BattleViewUpperScreen_QuitGauges(BtlvScu *upperScreen) {
     u32 i;
 
-    for (i = 0; i < BTL_POS_MAX; i++) {
-        BtlvScuGauge_Quit(&scu->gauges[i]);
+    for (i = 0; i < BATTLE_POSITION_MAX; i++) {
+        BattleViewUpperScreenGauge_Quit(&upperScreen->gauges[i]);
     }
 }
 
-static void BtlvScuGauge_Init(BtlvScuGauge *gauge, BtlvScu *scu, u8 pos) {
+static void BattleViewUpperScreenGauge_Init(BattleViewUpperScreenGauge *gauge, BtlvScu *upperScreen, u8 pos) {
     gauge->pos = pos;
-    gauge->viewPosition = BattlePosToViewPos(scu->mainModule, pos);
-    gauge->scu = scu;
+    gauge->viewPosition = BattlePositionToViewPosition(upperScreen->mainModule, pos);
+    gauge->upperScreen = upperScreen;
     gauge->shown = FALSE;
     gauge->active = TRUE;
     gauge->mon = NULL;
 }
 
-static void BtlvScuGauge_Quit(BtlvScuGauge *gauge) {
+static void BattleViewUpperScreenGauge_Quit(BattleViewUpperScreenGauge *gauge) {
     if (gauge->active) {
         if (gauge->shown) {
             BtlvEffect_DelGauge(gauge->viewPosition);
@@ -2673,101 +2729,105 @@ static void BtlvScuGauge_Quit(BtlvScuGauge *gauge) {
     }
 }
 
-static void BtlvScuGauge_Hide(BtlvScuGauge *gauge) {
+static void BattleViewUpperScreenGauge_Hide(BattleViewUpperScreenGauge *gauge) {
     if (gauge->shown) {
         BtlvEffect_DelGauge(gauge->viewPosition);
         gauge->shown = FALSE;
     }
 }
 
-static void BtlvScuGauge_Show(BtlvScuGauge *gauge) {
+static void BattleViewUpperScreenGauge_Show(BattleViewUpperScreenGauge *gauge) {
     if (gauge->active) {
-        gauge->mon = PokeCon_GetPosMonInner(gauge->scu->pokeCon, gauge->pos);
+        gauge->mon = PokemonCon_GetPositionMonInner(gauge->upperScreen->pokemonCon, gauge->pos);
         if (!IsFainted(gauge->mon)) {
-            BtlvEffect_AddGauge(gauge->scu->mainModule, gauge->mon, gauge->viewPosition);
+            BtlvEffect_AddGauge(gauge->upperScreen->mainModule, gauge->mon, gauge->viewPosition);
             gauge->shown = TRUE;
         }
     }
 }
 
-static BtlvScuSide BtlvScu_GetSide(BtlMainModule *mainModule, u8 pos) {
-    if (IsPlayerSide(mainModule, GetPosSide(pos))) {
-        return BTLV_SCU_SIDE_PLAYER;
+static BattleViewUpperScreenSide BattleViewUpperScreen_GetSide(BtlMainModule *mainModule, u8 pos) {
+    if (IsPlayerSide(mainModule, GetPositionSide(pos))) {
+        return BATTLE_VIEW_UPPER_SCREEN_SIDE_PLAYER;
     }
-    return BTLV_SCU_SIDE_ENEMY;
+    return BATTLE_VIEW_UPPER_SCREEN_SIDE_ENEMY;
 }
 
-void BtlvScu_StartAbilityWinShow(BtlvScu *scu, u8 pos, BOOL flash) {
-    BtlvScuSide side = BtlvScu_GetSide(scu->mainModule, pos);
+void BattleViewUpperScreen_StartAbilityWindowShow(BtlvScu *upperScreen, u8 pos, BOOL flash) {
+    BattleViewUpperScreenSide side = BattleViewUpperScreen_GetSide(upperScreen->mainModule, pos);
 
-    if (side == BTLV_SCU_SIDE_PLAYER) {
-        BtlvEffect_SetTimerVisible(BTLV_TIMER_BATTLE, 0, 0);
+    if (side == BATTLE_VIEW_UPPER_SCREEN_SIDE_PLAYER) {
+        BtlvEffect_SetTimerVisible(BATTLE_VIEW_TIMER_BATTLE, 0, 0);
     }
     BtlvEffect_ClearVoices();
-    BtlvScuAbilityWin_StartShow(&scu->abilityWins[side], pos, flash);
+    BattleViewUpperScreenAbilityWindow_StartShow(&upperScreen->abilityWins[side], pos, flash);
 }
 
-BOOL BtlvScu_WaitAbilityWinShow(BtlvScu *scu, u8 pos) {
-    return BtlvScuAbilityWin_RunShow(&scu->abilityWins[BtlvScu_GetSide(scu->mainModule, pos)]);
+BOOL BattleViewUpperScreen_WaitAbilityWindowShow(BtlvScu *upperScreen, u8 pos) {
+    return BattleViewUpperScreenAbilityWindow_RunShow(
+        &upperScreen->abilityWins[BattleViewUpperScreen_GetSide(upperScreen->mainModule, pos)]);
 }
 
-void BtlvScu_StartAbilityWinHide(BtlvScu *scu, u8 pos) {
-    u8 side = BtlvScu_GetSide(scu->mainModule, pos);
+void BattleViewUpperScreen_StartAbilityWindowHide(BtlvScu *upperScreen, u8 pos) {
+    u8 side = BattleViewUpperScreen_GetSide(upperScreen->mainModule, pos);
 
-    BtlvScuAbilityWin_Hide(&scu->abilityWins[side]);
-    if (side == BTLV_SCU_SIDE_PLAYER) {
-        BtlvEffect_SetTimerVisible(BTLV_TIMER_BATTLE, 1, 0);
+    BattleViewUpperScreenAbilityWindow_Hide(&upperScreen->abilityWins[side]);
+    if (side == BATTLE_VIEW_UPPER_SCREEN_SIDE_PLAYER) {
+        BtlvEffect_SetTimerVisible(BATTLE_VIEW_TIMER_BATTLE, 1, 0);
     }
 }
 
-BOOL BtlvScu_WaitAbilityWinHide(BtlvScu *scu, u8 pos) {
-    u8 side = BtlvScu_GetSide(scu->mainModule, pos);
+BOOL BattleViewUpperScreen_WaitAbilityWindowHide(BtlvScu *upperScreen, u8 pos) {
+    u8 side = BattleViewUpperScreen_GetSide(upperScreen->mainModule, pos);
 
-    return BtlvScuAbilityWin_WaitHide(&scu->abilityWins[side]);
+    return BattleViewUpperScreenAbilityWindow_WaitHide(&upperScreen->abilityWins[side]);
 }
 
-void BtlvScu_StartAbilityWinChange(BtlvScu *scu, u8 pos) {
-    BtlvScuAbilityWin_StartChange(&scu->abilityWins[BtlvScu_GetSide(scu->mainModule, pos)], pos);
+void BattleViewUpperScreen_StartAbilityWindowChange(BtlvScu *upperScreen, u8 pos) {
+    BattleViewUpperScreenAbilityWindow_StartChange(
+        &upperScreen->abilityWins[BattleViewUpperScreen_GetSide(upperScreen->mainModule, pos)], pos);
 }
 
-BOOL BtlvScu_WaitAbilityWinChange(BtlvScu *scu, u8 pos) {
-    return BtlvScuAbilityWin_RunChange(&scu->abilityWins[BtlvScu_GetSide(scu->mainModule, pos)]);
+BOOL BattleViewUpperScreen_WaitAbilityWindowChange(BtlvScu *upperScreen, u8 pos) {
+    return BattleViewUpperScreenAbilityWindow_RunChange(
+        &upperScreen->abilityWins[BattleViewUpperScreen_GetSide(upperScreen->mainModule, pos)]);
 }
 
-static void BtlvScu_InitAbilityWins(BtlvScu *scu, u32 charOffset) {
+static void BattleViewUpperScreen_InitAbilityWins(BtlvScu *upperScreen, u32 charOffset) {
     u32 i;
 
-    scu->abilityCharFile = GFL_G2DIOReadBGNCGR(ARCID_BTLV, 0x1E3, FALSE, &scu->abilityChars, scu->heapId);
+    upperScreen->abilityCharFile =
+        GFL_G2DIOReadBGNCGR(ARCID_BTLV, 0x1E3, FALSE, &upperScreen->abilityChars, upperScreen->heapId);
     for (i = 0; i < 2; i++) {
-        scu->abilityWins[i].scu = scu;
-        scu->abilityWins[i].side = i;
-        scu->abilityWins[i].bg = i == BTLV_SCU_SIDE_PLAYER ? 2 : 3;
-        scu->abilityWins[i].chars = (u8 *)scu->abilityChars->pRawData + i * 0x900;
-        scu->abilityWins[i].bitmap = GFL_BitmapCreate(18, 4, 0x20, scu->heapId);
-        scu->abilityWins[i].ability = 0;
-        scu->abilityWins[i].monId = 0x1F;
-        scu->abilityWins[i].charOffset = charOffset + i * 0x48;
-        scu->abilityWins[i].shown = FALSE;
+        upperScreen->abilityWins[i].upperScreen = upperScreen;
+        upperScreen->abilityWins[i].side = i;
+        upperScreen->abilityWins[i].bg = i == BATTLE_VIEW_UPPER_SCREEN_SIDE_PLAYER ? 2 : 3;
+        upperScreen->abilityWins[i].chars = (u8 *)upperScreen->abilityChars->pRawData + i * 0x900;
+        upperScreen->abilityWins[i].bitmap = GFL_BitmapCreate(18, 4, 0x20, upperScreen->heapId);
+        upperScreen->abilityWins[i].ability = 0;
+        upperScreen->abilityWins[i].monId = 0x1F;
+        upperScreen->abilityWins[i].charOffset = charOffset + i * 0x48;
+        upperScreen->abilityWins[i].shown = FALSE;
     }
 }
 
-static void BtlvScu_FreeAbilityWins(BtlvScu *scu) {
+static void BattleViewUpperScreen_FreeAbilityWins(BtlvScu *upperScreen) {
     u32 i;
 
     for (i = 0; i < 2; i++) {
-        if (scu->abilityWins[i].bitmap != NULL) {
-            GFL_BitmapFree(scu->abilityWins[i].bitmap);
-            scu->abilityWins[i].bitmap = NULL;
+        if (upperScreen->abilityWins[i].bitmap != NULL) {
+            GFL_BitmapFree(upperScreen->abilityWins[i].bitmap);
+            upperScreen->abilityWins[i].bitmap = NULL;
         }
     }
-    if (scu->abilityCharFile != NULL) {
-        GFL_HeapFree(scu->abilityCharFile);
-        scu->abilityCharFile = NULL;
+    if (upperScreen->abilityCharFile != NULL) {
+        GFL_HeapFree(upperScreen->abilityCharFile);
+        upperScreen->abilityCharFile = NULL;
     }
 }
 
-static void BtlvScuAbilityWin_StartShow(BtlvScuAbilityWin *win, u8 pos, BOOL flash) {
-    BattleMon *mon = PokeCon_GetPosMonInner(win->scu->pokeCon, pos);
+static void BattleViewUpperScreenAbilityWindow_StartShow(BattleViewUpperScreenAbilityWindow *win, u8 pos, BOOL flash) {
+    BattleMon *mon = PokemonCon_GetPositionMonInner(win->upperScreen->pokemonCon, pos);
     u16 ability = GetBattleMonStat(mon, BATTLEMON_ABILITY);
     u8 monId = GetMonID(mon);
 
@@ -2775,30 +2835,31 @@ static void BtlvScuAbilityWin_StartShow(BtlvScuAbilityWin *win, u8 pos, BOOL fla
         if (monId == win->monId) {
             return;
         }
-        BtlvScuAbilityWin_Hide(win);
+        BattleViewUpperScreenAbilityWindow_Hide(win);
     }
     if (ability != win->ability || monId != win->monId) {
         win->ability = ability;
         win->monId = monId;
-        BtlvScuAbilityWin_DrawText(win);
+        BattleViewUpperScreenAbilityWindow_DrawText(win);
     }
     win->flash = flash;
     win->seq = 0;
     BtlvEffect_SetAbility(pos, ability);
 }
 
-// The steps of BtlvScuAbilityWin_RunShow: the pop-up drawn a column at a time, then, if it flashes, its palette
+// The steps of BattleViewUpperScreenAbilityWindow_RunShow: the pop-up drawn a column at a time, then, if it flashes,
+// its palette
 enum {
-    BTLV_SCU_ABILITY_SHOW_SEQ_LOAD_CHARS,
-    BTLV_SCU_ABILITY_SHOW_SEQ_SLIDE_IN,
-    BTLV_SCU_ABILITY_SHOW_SEQ_WAIT_SLIDE,
-    BTLV_SCU_ABILITY_SHOW_SEQ_DRAW_TEXT,
-    BTLV_SCU_ABILITY_SHOW_SEQ_FLASH,
-    BTLV_SCU_ABILITY_SHOW_SEQ_WAIT_FLASH,
-    BTLV_SCU_ABILITY_SHOW_SEQ_WAIT_SE,
+    BATTLE_VIEW_UPPER_SCREEN_ABILITY_SHOW_SEQUENCE_LOAD_CHARS,
+    BATTLE_VIEW_UPPER_SCREEN_ABILITY_SHOW_SEQUENCE_SLIDE_IN,
+    BATTLE_VIEW_UPPER_SCREEN_ABILITY_SHOW_SEQUENCE_WAIT_SLIDE,
+    BATTLE_VIEW_UPPER_SCREEN_ABILITY_SHOW_SEQUENCE_DRAW_TEXT,
+    BATTLE_VIEW_UPPER_SCREEN_ABILITY_SHOW_SEQUENCE_FLASH,
+    BATTLE_VIEW_UPPER_SCREEN_ABILITY_SHOW_SEQUENCE_WAIT_FLASH,
+    BATTLE_VIEW_UPPER_SCREEN_ABILITY_SHOW_SEQUENCE_WAIT_SE,
 };
 
-static BOOL BtlvScuAbilityWin_RunShow(BtlvScuAbilityWin *win) {
+static BOOL BattleViewUpperScreenAbilityWindow_RunShow(BattleViewUpperScreenAbilityWindow *win) {
     PaletteFade *palFade;
     TCBManager *tcbManager;
     u16 palettes;
@@ -2807,13 +2868,13 @@ static BOOL BtlvScuAbilityWin_RunShow(BtlvScuAbilityWin *win) {
     u32 i;
 
     switch (win->seq) {
-    case BTLV_SCU_ABILITY_SHOW_SEQ_LOAD_CHARS:
+    case BATTLE_VIEW_UPPER_SCREEN_ABILITY_SHOW_SEQUENCE_LOAD_CHARS:
         GFL_BGSysLoadChar(win->bg, win->chars, 0x900, win->charOffset);
         win->seq++;
         break;
-    case BTLV_SCU_ABILITY_SHOW_SEQ_SLIDE_IN:
+    case BATTLE_VIEW_UPPER_SCREEN_ABILITY_SHOW_SEQUENCE_SLIDE_IN:
         win->timer = 8;
-        if (win->side == BTLV_SCU_SIDE_PLAYER) {
+        if (win->side == BATTLE_VIEW_UPPER_SCREEN_SIDE_PLAYER) {
             win->scrollX = FX32_CONST(144);
             win->scrollStep = FX32_CONST(-18);
         } else {
@@ -2825,7 +2886,7 @@ static BOOL BtlvScuAbilityWin_RunShow(BtlvScuAbilityWin *win) {
         GFL_SndSEPlay(SEQ_SE_SHOOTER);
         win->seq++;
         break;
-    case BTLV_SCU_ABILITY_SHOW_SEQ_WAIT_SLIDE:
+    case BATTLE_VIEW_UPPER_SCREEN_ABILITY_SHOW_SEQUENCE_WAIT_SLIDE:
         if (win->timer != 0) {
             win->scrollX += win->scrollStep;
             GFL_BGSysMoveBG(win->bg, BG_MOVE_SET_X, FX_Whole(win->scrollX));
@@ -2836,7 +2897,7 @@ static BOOL BtlvScuAbilityWin_RunShow(BtlvScuAbilityWin *win) {
             win->seq++;
         }
         break;
-    case BTLV_SCU_ABILITY_SHOW_SEQ_DRAW_TEXT:
+    case BATTLE_VIEW_UPPER_SCREEN_ABILITY_SHOW_SEQUENCE_DRAW_TEXT:
         // Shows the text a column of characters a frame, in its four rows of 18
         if (win->count < 17) {
             src = GFL_BitmapGetPixelData(win->bitmap);
@@ -2854,7 +2915,7 @@ static BOOL BtlvScuAbilityWin_RunShow(BtlvScuAbilityWin *win) {
             win->seq++;
         }
         break;
-    case BTLV_SCU_ABILITY_SHOW_SEQ_FLASH:
+    case BATTLE_VIEW_UPPER_SCREEN_ABILITY_SHOW_SEQUENCE_FLASH:
         palFade = BtlvEffect_GetPaletteFade();
         tcbManager = BtlvEffect_GetTCBManager();
         palettes = 1 << (win->side + 1);
@@ -2862,12 +2923,12 @@ static BOOL BtlvScuAbilityWin_RunShow(BtlvScuAbilityWin *win) {
         PaletteFade_StartFade(palFade, 1, palettes, 0, 16, 0, 0x7FFF, tcbManager);
         win->seq++;
         break;
-    case BTLV_SCU_ABILITY_SHOW_SEQ_WAIT_FLASH:
+    case BATTLE_VIEW_UPPER_SCREEN_ABILITY_SHOW_SEQUENCE_WAIT_FLASH:
         if (PaletteFade_GetActiveMask(BtlvEffect_GetPaletteFade()) == 0) {
             win->seq++;
         }
         break;
-    case BTLV_SCU_ABILITY_SHOW_SEQ_WAIT_SE:
+    case BATTLE_VIEW_UPPER_SCREEN_ABILITY_SHOW_SEQUENCE_WAIT_SE:
         if (!GFL_SndIsPlaying(SEQ_SE_DECIDE6) && !GFL_SndIsPlaying(SEQ_SE_SHOOTER)) {
             return TRUE;
         }
@@ -2876,8 +2937,8 @@ static BOOL BtlvScuAbilityWin_RunShow(BtlvScuAbilityWin *win) {
     return FALSE;
 }
 
-static void BtlvScuAbilityWin_DrawText(BtlvScuAbilityWin *win) {
-    BtlvScu *scu = win->scu;
+static void BattleViewUpperScreenAbilityWindow_DrawText(BattleViewUpperScreenAbilityWindow *win) {
+    BtlvScu *upperScreen = win->upperScreen;
     u32 size;
     u32 widths[2];
     int end;
@@ -2888,11 +2949,11 @@ static void BtlvScuAbilityWin_DrawText(BtlvScuAbilityWin *win) {
     int half;
 
     size = GFL_BitmapCalcPixelDataSize(win->bitmap);
-    MIi_CpuCopy32((u8 *)win->scu->abilityChars->pRawData + win->side * 0x900, GFL_BitmapGetPixelData(win->bitmap),
-                  size);
+    MIi_CpuCopy32((u8 *)win->upperScreen->abilityChars->pRawData + win->side * 0x900,
+                  GFL_BitmapGetPixelData(win->bitmap), size);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 0);
-    BtlString_FormatStdMsg(scu->abilityStrbuf, 0x67, 2, win->monId, win->ability);
-    if ((u8)GFL_FontGetLineWidths(scu->abilityStrbuf, scu->smallFont, 0, widths, 2) > 1) {
+    BattleString_FormatStdMessage(upperScreen->abilityStringBuffer, 0x67, 2, win->monId, win->ability);
+    if ((u8)GFL_FontGetLineWidths(upperScreen->abilityStringBuffer, upperScreen->smallFont, 0, widths, 2) > 1) {
         // Two lines, the first from the left and the second to the right, at least 12 pixels apart
         end = widths[0] + 8;
         x2 = 0x84 - widths[1];
@@ -2910,21 +2971,21 @@ static void BtlvScuAbilityWin_DrawText(BtlvScuAbilityWin *win) {
         if (x2 < 0) {
             x2 = 0;
         }
-        GFL_FontCopyLine(scu->abilityStrbuf, scu->lineStrbuf, 0);
-        GFL_TextRendererDrawToBitmap(win->bitmap, x1, 7, scu->lineStrbuf, scu->smallFont);
-        GFL_FontCopyLine(scu->abilityStrbuf, scu->lineStrbuf, 1);
-        GFL_TextRendererDrawToBitmap(win->bitmap, x2, 0x12, scu->lineStrbuf, scu->smallFont);
+        GFL_FontCopyLine(upperScreen->abilityStringBuffer, upperScreen->lineStringBuffer, 0);
+        GFL_TextRendererDrawToBitmap(win->bitmap, x1, 7, upperScreen->lineStringBuffer, upperScreen->smallFont);
+        GFL_FontCopyLine(upperScreen->abilityStringBuffer, upperScreen->lineStringBuffer, 1);
+        GFL_TextRendererDrawToBitmap(win->bitmap, x2, 0x12, upperScreen->lineStringBuffer, upperScreen->smallFont);
     } else {
-        x1 = (0x88 - GFL_FontGetBlockWidth(scu->abilityStrbuf, scu->smallFont, 0)) / 2;
+        x1 = (0x88 - GFL_FontGetBlockWidth(upperScreen->abilityStringBuffer, upperScreen->smallFont, 0)) / 2;
         if (x1 < 0) {
             x1 = 0;
         }
-        GFL_TextRendererDrawToBitmap(win->bitmap, x1, 0x12, scu->abilityStrbuf, scu->smallFont);
+        GFL_TextRendererDrawToBitmap(win->bitmap, x1, 0x12, upperScreen->abilityStringBuffer, upperScreen->smallFont);
     }
 }
 
-static void BtlvScuAbilityWin_Hide(BtlvScuAbilityWin *win) {
-    if (win->side == BTLV_SCU_SIDE_PLAYER) {
+static void BattleViewUpperScreenAbilityWindow_Hide(BattleViewUpperScreenAbilityWindow *win) {
+    if (win->side == BATTLE_VIEW_UPPER_SCREEN_SIDE_PLAYER) {
         GFL_BGSysMoveBG(win->bg, BG_MOVE_SET_X, 0x90);
     } else {
         GFL_BGSysMoveBG(win->bg, BG_MOVE_SET_X, -0x90);
@@ -2932,39 +2993,40 @@ static void BtlvScuAbilityWin_Hide(BtlvScuAbilityWin *win) {
     win->shown = FALSE;
 }
 
-static BOOL BtlvScuAbilityWin_WaitHide(BtlvScuAbilityWin *win) {
+static BOOL BattleViewUpperScreenAbilityWindow_WaitHide(BattleViewUpperScreenAbilityWindow *win) {
     return TRUE;
 }
 
-static void BtlvScuAbilityWin_StartChange(BtlvScuAbilityWin *win, u8 pos) {
-    BattleMon *mon = PokeCon_GetPosMonInner(win->scu->pokeCon, pos);
+static void BattleViewUpperScreenAbilityWindow_StartChange(BattleViewUpperScreenAbilityWindow *win, u8 pos) {
+    BattleMon *mon = PokemonCon_GetPositionMonInner(win->upperScreen->pokemonCon, pos);
     u16 ability = GetBattleMonStat(mon, BATTLEMON_ABILITY);
     u8 monId = GetMonID(mon);
 
     if (ability != win->ability || monId != win->monId) {
         win->monId = monId;
         win->ability = ability;
-        BtlvScuAbilityWin_DrawText(win);
+        BattleViewUpperScreenAbilityWindow_DrawText(win);
     }
     win->seq = 0;
     BtlvEffect_SetAbility(pos, ability);
 }
 
-// The steps of BtlvScuAbilityWin_RunChange: the pop-up's mosaic raised, its characters reloaded, the mosaic lowered
+// The steps of BattleViewUpperScreenAbilityWindow_RunChange: the pop-up's mosaic raised, its characters reloaded, the
+// mosaic lowered
 enum {
-    BTLV_SCU_ABILITY_CHANGE_SEQ_MOSAIC_UP,
-    BTLV_SCU_ABILITY_CHANGE_SEQ_WAIT_MOSAIC_UP,
-    BTLV_SCU_ABILITY_CHANGE_SEQ_LOAD_CHARS,
-    BTLV_SCU_ABILITY_CHANGE_SEQ_WAIT_MOSAIC_DOWN,
-    BTLV_SCU_ABILITY_CHANGE_SEQ_MOSAIC_OFF,
-    BTLV_SCU_ABILITY_CHANGE_SEQ_WAIT_SE,
+    BATTLE_VIEW_UPPER_SCREEN_ABILITY_CHANGE_SEQUENCE_MOSAIC_UP,
+    BATTLE_VIEW_UPPER_SCREEN_ABILITY_CHANGE_SEQUENCE_WAIT_MOSAIC_UP,
+    BATTLE_VIEW_UPPER_SCREEN_ABILITY_CHANGE_SEQUENCE_LOAD_CHARS,
+    BATTLE_VIEW_UPPER_SCREEN_ABILITY_CHANGE_SEQUENCE_WAIT_MOSAIC_DOWN,
+    BATTLE_VIEW_UPPER_SCREEN_ABILITY_CHANGE_SEQUENCE_MOSAIC_OFF,
+    BATTLE_VIEW_UPPER_SCREEN_ABILITY_CHANGE_SEQUENCE_WAIT_SE,
 };
 
-static BOOL BtlvScuAbilityWin_RunChange(BtlvScuAbilityWin *win) {
+static BOOL BattleViewUpperScreenAbilityWindow_RunChange(BattleViewUpperScreenAbilityWindow *win) {
     switch (win->seq) {
-    case BTLV_SCU_ABILITY_CHANGE_SEQ_MOSAIC_UP:
+    case BATTLE_VIEW_UPPER_SCREEN_ABILITY_CHANGE_SEQUENCE_MOSAIC_UP:
         G2_SetBGMosaicSize(0, 0);
-        if (win->side == BTLV_SCU_SIDE_PLAYER) {
+        if (win->side == BATTLE_VIEW_UPPER_SCREEN_SIDE_PLAYER) {
             G2_BG2Mosaic(TRUE);
         } else {
             G2_BG3Mosaic(TRUE);
@@ -2974,7 +3036,7 @@ static BOOL BtlvScuAbilityWin_RunChange(BtlvScuAbilityWin *win) {
         GFL_SndSEPlay(SEQ_SE_DECIDE3);
         win->seq++;
         break;
-    case BTLV_SCU_ABILITY_CHANGE_SEQ_WAIT_MOSAIC_UP:
+    case BATTLE_VIEW_UPPER_SCREEN_ABILITY_CHANGE_SEQUENCE_WAIT_MOSAIC_UP:
         win->timer++;
         if (win->timer > 1) {
             win->timer = 0;
@@ -2985,11 +3047,11 @@ static BOOL BtlvScuAbilityWin_RunChange(BtlvScuAbilityWin *win) {
             }
         }
         break;
-    case BTLV_SCU_ABILITY_CHANGE_SEQ_LOAD_CHARS:
+    case BATTLE_VIEW_UPPER_SCREEN_ABILITY_CHANGE_SEQUENCE_LOAD_CHARS:
         GFL_BGSysLoadChar(win->bg, GFL_BitmapGetPixelData(win->bitmap), 0x900, win->charOffset);
         win->seq++;
         break;
-    case BTLV_SCU_ABILITY_CHANGE_SEQ_WAIT_MOSAIC_DOWN:
+    case BATTLE_VIEW_UPPER_SCREEN_ABILITY_CHANGE_SEQUENCE_WAIT_MOSAIC_DOWN:
         win->timer++;
         if (win->timer > 1) {
             win->timer = 0;
@@ -3000,15 +3062,15 @@ static BOOL BtlvScuAbilityWin_RunChange(BtlvScuAbilityWin *win) {
             }
         }
         break;
-    case BTLV_SCU_ABILITY_CHANGE_SEQ_MOSAIC_OFF:
-        if (win->side == BTLV_SCU_SIDE_PLAYER) {
+    case BATTLE_VIEW_UPPER_SCREEN_ABILITY_CHANGE_SEQUENCE_MOSAIC_OFF:
+        if (win->side == BATTLE_VIEW_UPPER_SCREEN_SIDE_PLAYER) {
             G2_BG2Mosaic(FALSE);
         } else {
             G2_BG3Mosaic(FALSE);
         }
         win->seq++;
         break;
-    case BTLV_SCU_ABILITY_CHANGE_SEQ_WAIT_SE:
+    case BATTLE_VIEW_UPPER_SCREEN_ABILITY_CHANGE_SEQUENCE_WAIT_SE:
         if (!GFL_SndIsPlaying(SEQ_SE_DECIDE3)) {
             win->seq++;
         }
@@ -3019,7 +3081,8 @@ static BOOL BtlvScuAbilityWin_RunChange(BtlvScuAbilityWin *win) {
     return FALSE;
 }
 
-static void BtlvScu_SetupBallGauge(BtlvScu *scu, BtlvBGaugeParam *status, u8 clientId1, u8 clientId2, s32 side) {
+static void BattleViewUpperScreen_SetupBallGauge(BtlvScu *upperScreen, BtlvBGaugeParam *status, u8 clientId1,
+                                                 u8 clientId2, s32 side) {
     BattleParty *parties[2] = { NULL, NULL };
     int counts[2] = { 0, 0 };
     BattleMon *mon;
@@ -3028,11 +3091,11 @@ static void BtlvScu_SetupBallGauge(BtlvScu *scu, BtlvBGaugeParam *status, u8 cli
     int i;
 
     MI_CpuFill8(status, 0, sizeof(BtlvBGaugeParam));
-    parties[0] = GetClientParty(scu->pokeCon, clientId1);
-    counts[0] = GetNumMonsInParty(parties[0]);
+    parties[0] = GetClientParty(upperScreen->pokemonCon, clientId1);
+    counts[0] = GetNumberMonsInParty(parties[0]);
     if (clientId2 < 4) {
-        parties[1] = GetClientParty(scu->pokeCon, clientId2);
-        counts[1] = GetNumMonsInParty(parties[1]);
+        parties[1] = GetClientParty(upperScreen->pokemonCon, clientId2);
+        counts[1] = GetNumberMonsInParty(parties[1]);
         if (counts[0] > 3) {
             counts[0] = 3;
         }
@@ -3041,7 +3104,7 @@ static void BtlvScu_SetupBallGauge(BtlvScu *scu, BtlvBGaugeParam *status, u8 cli
         }
     }
     status->side = side;
-    status->studioMode = GetStudioMode(scu->mainModule);
+    status->studioMode = GetStudioMode(upperScreen->mainModule);
     for (i = 0; i < 6; i++) {
         if (i < counts[0] + counts[1]) {
             if (i < counts[0]) {
@@ -3065,143 +3128,147 @@ static void BtlvScu_SetupBallGauge(BtlvScu *scu, BtlvBGaugeParam *status, u8 cli
     }
 }
 
-void BtlvScu_StartWaitMsg(BtlvScu *scu) {
-    BtlString_LoadUIMsg(scu->stringBuffer, 0xF);
-    BtlvScu_StartMsg(scu, scu->stringBuffer, 0, NULL);
+void BattleViewUpperScreen_StartWaitMessage(BtlvScu *upperScreen) {
+    BattleString_LoadUIMessage(upperScreen->stringBuffer, 0xF);
+    BattleViewUpperScreen_StartMessage(upperScreen, upperScreen->stringBuffer, 0, NULL);
 }
 
-BOOL BtlvScu_WaitWaitMsg(BtlvScu *scu) {
-    return BtlvScu_WaitMsg(scu);
+BOOL BattleViewUpperScreen_WaitWaitMessage(BtlvScu *upperScreen) {
+    return BattleViewUpperScreen_WaitMessage(upperScreen);
 }
 
-void BtlvScu_HideWaitMsg(BtlvScu *scu) {
+void BattleViewUpperScreen_HideWaitMessage(BtlvScu *upperScreen) {
 }
 
-void BtlvScu_StartFadeOut(BtlvScu *scu) {
+void BattleViewUpperScreen_StartFadeOut(BtlvScu *upperScreen) {
     GFL_FadeSet(FADE_ENGINE_A_BLACK, 0, 16, -3);
 }
 
-void BtlvScu_StartFadeIn(BtlvScu *scu) {
-    GFL_BitmapFill(scu->msgBitmap, 12);
-    BmpWin_FlushChar(scu->msgWin);
+void BattleViewUpperScreen_StartFadeIn(BtlvScu *upperScreen) {
+    GFL_BitmapFill(upperScreen->messageBitmap, 12);
+    BmpWin_FlushChar(upperScreen->msgWin);
     GFL_FadeSet(FADE_ENGINE_A_BLACK, 16, 0, -3);
 }
 
-BOOL BtlvScu_IsFadeDone(BtlvScu *scu) {
-    return BtlvScu_CheckFadeDone(scu);
+BOOL BattleViewUpperScreen_IsFadeDone(BtlvScu *upperScreen) {
+    return BattleViewUpperScreen_CheckFadeDone(upperScreen);
 }
 
-void BtlvScu_StartLevelUpWinOpen(BtlvScu *scu, BattleMon *mon, const BattleMonLevelUp *levelUp) {
-    scu->levelUpMon = mon;
-    scu->levelUp = *levelUp;
-    BtlvScu_SetSubProc(scu, BtlvScu_LevelUpWinOpenProc);
+void BattleViewUpperScreen_StartLevelUpWindowOpen(BtlvScu *upperScreen, BattleMon *mon,
+                                                  const BattleMonLevelUp *levelUp) {
+    upperScreen->levelUpMon = mon;
+    upperScreen->levelUp = *levelUp;
+    BattleViewUpperScreen_SetSubProc(upperScreen, BattleViewUpperScreen_LevelUpWindowOpenProc);
 }
 
-BOOL BtlvScu_WaitLevelUpWinOpen(BtlvScu *scu) {
-    return BtlvScu_RunSubProc(scu);
+BOOL BattleViewUpperScreen_WaitLevelUpWindowOpen(BtlvScu *upperScreen) {
+    return BattleViewUpperScreen_RunSubProc(upperScreen);
 }
 
-void BtlvScu_StartLevelUpWinStats(BtlvScu *scu) {
-    BtlvScu_SetSubProc(scu, BtlvScu_LevelUpWinStatsProc);
+void BattleViewUpperScreen_StartLevelUpWindowStats(BtlvScu *upperScreen) {
+    BattleViewUpperScreen_SetSubProc(upperScreen, BattleViewUpperScreen_LevelUpWindowStatsProc);
 }
 
-BOOL BtlvScu_WaitLevelUpWinStats(BtlvScu *scu) {
-    return BtlvScu_RunSubProc(scu);
+BOOL BattleViewUpperScreen_WaitLevelUpWindowStats(BtlvScu *upperScreen) {
+    return BattleViewUpperScreen_RunSubProc(upperScreen);
 }
 
-void BtlvScu_StartLevelUpWinClose(BtlvScu *scu) {
-    BtlvScu_SetSubProc(scu, BtlvScu_LevelUpWinCloseProc);
+void BattleViewUpperScreen_StartLevelUpWindowClose(BtlvScu *upperScreen) {
+    BattleViewUpperScreen_SetSubProc(upperScreen, BattleViewUpperScreen_LevelUpWindowCloseProc);
 }
 
-BOOL BtlvScu_WaitLevelUpWinClose(BtlvScu *scu) {
-    return BtlvScu_RunSubProc(scu);
+BOOL BattleViewUpperScreen_WaitLevelUpWindowClose(BtlvScu *upperScreen) {
+    return BattleViewUpperScreen_RunSubProc(upperScreen);
 }
 
-// The steps of BtlvScu_LevelUpWinOpenProc: the window's frame and the gains drawn, then the window slid in
+// The steps of BattleViewUpperScreen_LevelUpWindowOpenProc: the window's frame and the gains drawn, then the window
+// slid in
 enum {
-    BTLV_SCU_LEVEL_UP_OPEN_SEQ_OPEN,
-    BTLV_SCU_LEVEL_UP_OPEN_SEQ_GAINS,
-    BTLV_SCU_LEVEL_UP_OPEN_SEQ_FLUSH,
-    BTLV_SCU_LEVEL_UP_OPEN_SEQ_SLIDE_IN,
-    BTLV_SCU_LEVEL_UP_OPEN_SEQ_DONE,
+    BATTLE_VIEW_UPPER_SCREEN_LEVEL_UP_OPEN_SEQUENCE_OPEN,
+    BATTLE_VIEW_UPPER_SCREEN_LEVEL_UP_OPEN_SEQUENCE_GAINS,
+    BATTLE_VIEW_UPPER_SCREEN_LEVEL_UP_OPEN_SEQUENCE_FLUSH,
+    BATTLE_VIEW_UPPER_SCREEN_LEVEL_UP_OPEN_SEQUENCE_SLIDE_IN,
+    BATTLE_VIEW_UPPER_SCREEN_LEVEL_UP_OPEN_SEQUENCE_DONE,
 };
 
 // Opens the stat window with the gains of the level-up
-static BOOL BtlvScu_LevelUpWinOpenProc(s32 *seq, void *arg) {
-    BtlvScu *scu = arg;
+static BOOL BattleViewUpperScreen_LevelUpWindowOpenProc(s32 *seq, void *arg) {
+    BtlvScu *upperScreen = arg;
 
     switch (*seq) {
-    case BTLV_SCU_LEVEL_UP_OPEN_SEQ_OPEN:
+    case BATTLE_VIEW_UPPER_SCREEN_LEVEL_UP_OPEN_SEQUENCE_OPEN:
         GFL_TextRndUpdateColorIndexLUT(1, 9, 12);
-        BmpWin_FlushMap(scu->statWin);
-        BmpWin_MakeFrameScreen(scu->statWin, scu->statFrameCharOffset, 3);
-        GFL_BitmapFill(scu->statBitmap, 0xC);
-        GFL_BGSysLoadScr(BmpWin_GetBGIndex(scu->statWin));
+        BmpWin_FlushMap(upperScreen->statWindow);
+        BmpWin_MakeFrameScreen(upperScreen->statWindow, upperScreen->statFrameCharOffset, 3);
+        GFL_BitmapFill(upperScreen->statBitmap, 0xC);
+        GFL_BGSysLoadScr(BmpWin_GetBGIndex(upperScreen->statWindow));
         (*seq)++;
         break;
-    case BTLV_SCU_LEVEL_UP_OPEN_SEQ_GAINS:
-        BtlString_FormatLevelUpGains(scu->stringBuffer, scu->levelUp.hp, scu->levelUp.attack, scu->levelUp.defense,
-                                     scu->levelUp.spAttack, scu->levelUp.spDefense, scu->levelUp.speed);
-        GFL_TextRendererDrawToBitmap(scu->statBitmap, 0, 0, scu->stringBuffer, scu->font);
+    case BATTLE_VIEW_UPPER_SCREEN_LEVEL_UP_OPEN_SEQUENCE_GAINS:
+        BattleString_FormatLevelUpGains(upperScreen->stringBuffer, upperScreen->levelUp.hp, upperScreen->levelUp.attack,
+                                        upperScreen->levelUp.defense, upperScreen->levelUp.spAttack,
+                                        upperScreen->levelUp.spDefense, upperScreen->levelUp.speed);
+        GFL_TextRendererDrawToBitmap(upperScreen->statBitmap, 0, 0, upperScreen->stringBuffer, upperScreen->font);
         (*seq)++;
         break;
-    case BTLV_SCU_LEVEL_UP_OPEN_SEQ_FLUSH:
-        BmpWin_FlushChar(scu->statWin);
+    case BATTLE_VIEW_UPPER_SCREEN_LEVEL_UP_OPEN_SEQUENCE_FLUSH:
+        BmpWin_FlushChar(upperScreen->statWindow);
         (*seq)++;
         break;
-    case BTLV_SCU_LEVEL_UP_OPEN_SEQ_SLIDE_IN:
+    case BATTLE_VIEW_UPPER_SCREEN_LEVEL_UP_OPEN_SEQUENCE_SLIDE_IN:
         GFL_BGSysMoveBG(3, BG_MOVE_SET_X, 0);
         GFL_BGSysMoveBG(3, BG_MOVE_SET_Y, 0x100);
         GFL_SndSEPlay(SEQ_SE_MESSAGE);
         (*seq)++;
         break;
-    case BTLV_SCU_LEVEL_UP_OPEN_SEQ_DONE:
+    case BATTLE_VIEW_UPPER_SCREEN_LEVEL_UP_OPEN_SEQUENCE_DONE:
         return TRUE;
     }
     return FALSE;
 }
 
-// The steps of BtlvScu_LevelUpWinStatsProc: the new stats drawn over the gains
+// The steps of BattleViewUpperScreen_LevelUpWindowStatsProc: the new stats drawn over the gains
 enum {
-    BTLV_SCU_LEVEL_UP_STATS_SEQ_STATS,
-    BTLV_SCU_LEVEL_UP_STATS_SEQ_FLUSH,
-    BTLV_SCU_LEVEL_UP_STATS_SEQ_DONE,
+    BATTLE_VIEW_UPPER_SCREEN_LEVEL_UP_STATS_SEQUENCE_STATS,
+    BATTLE_VIEW_UPPER_SCREEN_LEVEL_UP_STATS_SEQUENCE_FLUSH,
+    BATTLE_VIEW_UPPER_SCREEN_LEVEL_UP_STATS_SEQUENCE_DONE,
 };
 
 // Shows the new stats in the stat window
-static BOOL BtlvScu_LevelUpWinStatsProc(s32 *seq, void *arg) {
-    BtlvScu *scu = arg;
+static BOOL BattleViewUpperScreen_LevelUpWindowStatsProc(s32 *seq, void *arg) {
+    BtlvScu *upperScreen = arg;
 
     switch (*seq) {
-    case BTLV_SCU_LEVEL_UP_STATS_SEQ_STATS:
-        BattleMon_GetSrcStats(scu->levelUpMon, &scu->levelUp);
-        BtlString_FormatLevelUpStats(scu->stringBuffer, scu->levelUp.hp, scu->levelUp.attack, scu->levelUp.defense,
-                                     scu->levelUp.spAttack, scu->levelUp.spDefense, scu->levelUp.speed);
-        GFL_BitmapFill(scu->statBitmap, 0xC);
-        GFL_TextRendererDrawToBitmap(scu->statBitmap, 0, 0, scu->stringBuffer, scu->font);
+    case BATTLE_VIEW_UPPER_SCREEN_LEVEL_UP_STATS_SEQUENCE_STATS:
+        BattleMon_GetSrcStats(upperScreen->levelUpMon, &upperScreen->levelUp);
+        BattleString_FormatLevelUpStats(upperScreen->stringBuffer, upperScreen->levelUp.hp, upperScreen->levelUp.attack,
+                                        upperScreen->levelUp.defense, upperScreen->levelUp.spAttack,
+                                        upperScreen->levelUp.spDefense, upperScreen->levelUp.speed);
+        GFL_BitmapFill(upperScreen->statBitmap, 0xC);
+        GFL_TextRendererDrawToBitmap(upperScreen->statBitmap, 0, 0, upperScreen->stringBuffer, upperScreen->font);
         (*seq)++;
         break;
-    case BTLV_SCU_LEVEL_UP_STATS_SEQ_FLUSH:
-        BmpWin_FlushChar(scu->statWin);
+    case BATTLE_VIEW_UPPER_SCREEN_LEVEL_UP_STATS_SEQUENCE_FLUSH:
+        BmpWin_FlushChar(upperScreen->statWindow);
         GFL_SndSEPlay(SEQ_SE_MESSAGE);
         (*seq)++;
         break;
-    case BTLV_SCU_LEVEL_UP_STATS_SEQ_DONE:
+    case BATTLE_VIEW_UPPER_SCREEN_LEVEL_UP_STATS_SEQUENCE_DONE:
         return TRUE;
     }
     return FALSE;
 }
 
-// The steps of BtlvScu_LevelUpWinCloseProc: the window cleared and slid out
+// The steps of BattleViewUpperScreen_LevelUpWindowCloseProc: the window cleared and slid out
 enum {
-    BTLV_SCU_LEVEL_UP_CLOSE_SEQ_CLEAR,
-    BTLV_SCU_LEVEL_UP_CLOSE_SEQ_SLIDE_OUT,
-    BTLV_SCU_LEVEL_UP_CLOSE_SEQ_DONE,
+    BATTLE_VIEW_UPPER_SCREEN_LEVEL_UP_CLOSE_SEQUENCE_CLEAR,
+    BATTLE_VIEW_UPPER_SCREEN_LEVEL_UP_CLOSE_SEQUENCE_SLIDE_OUT,
+    BATTLE_VIEW_UPPER_SCREEN_LEVEL_UP_CLOSE_SEQUENCE_DONE,
 };
 
 // Closes the stat window
-static BOOL BtlvScu_LevelUpWinCloseProc(s32 *seq, void *arg) {
-    BtlvScu *scu = arg;
+static BOOL BattleViewUpperScreen_LevelUpWindowCloseProc(s32 *seq, void *arg) {
+    BtlvScu *upperScreen = arg;
     int x;
     int y;
     int width;
@@ -3209,37 +3276,37 @@ static BOOL BtlvScu_LevelUpWinCloseProc(s32 *seq, void *arg) {
     u8 bg;
 
     switch (*seq) {
-    case BTLV_SCU_LEVEL_UP_CLOSE_SEQ_CLEAR:
-        x = BmpWin_GetPosX(scu->statWin) - 1;
-        y = BmpWin_GetPosY(scu->statWin) - 1;
-        width = BmpWin_GetSizeX(scu->statWin) + 2;
-        height = BmpWin_GetSizeY(scu->statWin) + 2;
-        bg = BmpWin_GetBGIndex(scu->statWin);
+    case BATTLE_VIEW_UPPER_SCREEN_LEVEL_UP_CLOSE_SEQUENCE_CLEAR:
+        x = BmpWin_GetPosX(upperScreen->statWindow) - 1;
+        y = BmpWin_GetPosY(upperScreen->statWindow) - 1;
+        width = BmpWin_GetSizeX(upperScreen->statWindow) + 2;
+        height = BmpWin_GetSizeY(upperScreen->statWindow) + 2;
+        bg = BmpWin_GetBGIndex(upperScreen->statWindow);
         GFL_BGSysFillScrArea(bg, 0, x, y, width, height, 0);
         GFL_BGSysLoadScr(bg);
         GFL_SndSEPlay(SEQ_SE_MESSAGE);
         (*seq)++;
         break;
-    case BTLV_SCU_LEVEL_UP_CLOSE_SEQ_SLIDE_OUT:
+    case BATTLE_VIEW_UPPER_SCREEN_LEVEL_UP_CLOSE_SEQUENCE_SLIDE_OUT:
         GFL_BGSysMoveBG(3, BG_MOVE_SET_X, -0x90);
         GFL_BGSysMoveBG(3, BG_MOVE_SET_Y, 0);
         (*seq)++;
         break;
-    case BTLV_SCU_LEVEL_UP_CLOSE_SEQ_DONE:
+    case BATTLE_VIEW_UPPER_SCREEN_LEVEL_UP_CLOSE_SEQUENCE_DONE:
         return TRUE;
     }
     return FALSE;
 }
 
 // The color the message window is cleared with: none in some mode of the battle
-static u16 BtlvScu_GetClearColor(BtlvScu *scu, u16 color) {
-    if (GetStudioMode(scu->mainModule) == BTL_STUDIO_MODE_PLAYBACK) {
+static u16 BattleViewUpperScreen_GetClearColor(BtlvScu *upperScreen, u16 color) {
+    if (GetStudioMode(upperScreen->mainModule) == BTL_STUDIO_MODE_PLAYBACK) {
         color = 0;
     }
     return color;
 }
 
-static void BtlvScu_ClearMsgWin(BtlvScu *scu) {
-    GFL_BitmapFill(scu->msgBitmap, BtlvScu_GetClearColor(scu, 0xC));
-    BmpWin_FlushChar(scu->msgWin);
+static void BattleViewUpperScreen_ClearMessageWindow(BtlvScu *upperScreen) {
+    GFL_BitmapFill(upperScreen->messageBitmap, BattleViewUpperScreen_GetClearColor(upperScreen, 0xC));
+    BmpWin_FlushChar(upperScreen->msgWin);
 }

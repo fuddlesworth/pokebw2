@@ -80,7 +80,7 @@ BOOL Condition_SetDamageMessage(BattleHandlerString *string, BattleMon *mon, u32
     s32 message = GetConditionDamageMessage(condition);
 
     if (message > 0) {
-        BattleHandler_StrSetup(string, 2, message);
+        BattleHandler_StringSetup(string, 2, message);
         BattleHandler_AddArg(string, GetMonID(mon));
     }
     return FALSE;
@@ -126,28 +126,28 @@ static void ConditionEndTurnLeechSeed(BtlServerFlow *flow, BattleMon *mon, u8 mo
 
     cont = GetConditionContinuationParam(mon, CONDITION_LEECH_SEED);
     pos = Condition_GetParam(cont);
-    sourceId = BtlServerFlow_GetMonIDAtPos(flow, pos);
-    if (sourceId != BTL_MONID_NONE) {
+    sourceId = BattleServerFlow_GetMonIDAtPosition(flow, pos);
+    if (sourceId != BATTLE_MONID_NONE) {
         amount = DivideMaxHPZeroCheck(mon, 8);
         hp = GetBattleMonStat(mon, BATTLEMON_HP);
         if (amount > hp) {
             amount = hp;
         }
-        damage = BattleHandler_PushWork(flow, BTL_HANDLER_DAMAGE, monId);
+        damage = BattleHandler_PushWork(flow, BATTLE_HANDLER_DAMAGE, monId);
         message = 0x262;
         damage->targetIndex = monId;
         damage->amount = amount;
-        BattleHandler_StrSetup(&damage->string, 2, message);
+        BattleHandler_StringSetup(&damage->string, 2, message);
         BattleHandler_AddArg(&damage->string, monId);
         damage->showViewEffect = TRUE;
         message += 0x13;
         damage->effect = message;
         damage->effectArg1 = pos;
-        damage->effectArg2 = BtlServerFlow_MonIDToPos(flow, monId);
+        damage->effectArg2 = BattleServerFlow_MonIDToPosition(flow, monId);
         BattleHandler_PopWork(flow, damage);
-        if (sourceId != BTL_MONID_NONE) {
-            drain = BattleHandler_PushWork(flow, BTL_HANDLER_DRAIN, monId);
-            drain->header.checkPrevResult = TRUE;
+        if (sourceId != BATTLE_MONID_NONE) {
+            drain = BattleHandler_PushWork(flow, BATTLE_HANDLER_DRAIN, monId);
+            drain->header.checkPreviousResult = TRUE;
             drain->monIndex = sourceId;
             drain->sourceIndex = monId;
             drain->amount = amount;
@@ -161,11 +161,11 @@ static void ConditionEndTurnIngrain(BtlServerFlow *flow, BattleMon *mon, u8 monI
     BattleHandlerDrainParam *drain;
 
     if (!IsMonFullHP(mon)) {
-        drain = BattleHandler_PushWork(flow, BTL_HANDLER_DRAIN, monId);
+        drain = BattleHandler_PushWork(flow, BATTLE_HANDLER_DRAIN, monId);
         drain->monIndex = monId;
-        drain->sourceIndex = BTL_MONID_NONE;
+        drain->sourceIndex = BATTLE_MONID_NONE;
         drain->amount = DivideMaxHPZeroCheck(mon, 16);
-        BattleHandler_StrSetup(&drain->string, 2, 0x2e3);
+        BattleHandler_StringSetup(&drain->string, 2, 0x2e3);
         BattleHandler_AddArg(&drain->string, monId);
         BattleHandler_PopWork(flow, drain);
     }
@@ -205,7 +205,7 @@ static void ConditionEndTurnBind(BtlServerFlow *flow, BattleMon *mon, u8 monId) 
             effect = 0x27c;
             break;
         }
-        damage = BattleHandler_PushWork(flow, BTL_HANDLER_DAMAGE, monId);
+        damage = BattleHandler_PushWork(flow, BATTLE_HANDLER_DAMAGE, monId);
         damage->targetIndex = monId;
         if (GetConditionFlag(cont) != 0) {
             damage->amount = DivideMaxHPZeroCheck(mon, 8);
@@ -215,10 +215,10 @@ static void ConditionEndTurnBind(BtlServerFlow *flow, BattleMon *mon, u8 monId) 
         if (effect != -1) {
             damage->showViewEffect = TRUE;
             damage->effect = effect;
-            damage->effectArg1 = BtlServerFlow_MonIDToPos(flow, monId);
+            damage->effectArg1 = BattleServerFlow_MonIDToPosition(flow, monId);
             damage->effectArg2 = 6;
         }
-        BattleHandler_StrSetup(&damage->string, 2, 0x174);
+        BattleHandler_StringSetup(&damage->string, 2, 0x174);
         BattleHandler_AddArg(&damage->string, monId);
         BattleHandler_AddArg(&damage->string, move);
         BattleHandler_PopWork(flow, damage);
@@ -230,11 +230,11 @@ static void ConditionEndTurnAquaRing(BtlServerFlow *flow, BattleMon *mon, u8 mon
     BattleHandlerDrainParam *drain;
 
     if (!IsMonFullHP(mon) && !IsFainted(mon)) {
-        drain = BattleHandler_PushWork(flow, BTL_HANDLER_DRAIN, monId);
+        drain = BattleHandler_PushWork(flow, BATTLE_HANDLER_DRAIN, monId);
         drain->monIndex = monId;
-        drain->sourceIndex = BTL_MONID_NONE;
+        drain->sourceIndex = BATTLE_MONID_NONE;
         drain->amount = DivideMaxHPZeroCheck(mon, 16);
-        BattleHandler_StrSetup(&drain->string, 2, 0x25c);
+        BattleHandler_StringSetup(&drain->string, 2, 0x25c);
         BattleHandler_AddArg(&drain->string, monId);
         BattleHandler_PopWork(flow, drain);
     }
@@ -246,7 +246,7 @@ static void ConditionEndTurnEncore(BtlServerFlow *flow, BattleMon *mon, u8 monId
     u32 condition = CONDITION_ENCORE;
 
     if (!BattleMon_GetPPOfMove(mon, Condition_GetParam(GetConditionContinuationParam(mon, condition)))) {
-        cure = BattleHandler_PushWork(flow, BTL_HANDLER_CURE_CONDITION, monId);
+        cure = BattleHandler_PushWork(flow, BATTLE_HANDLER_CURE_CONDITION, monId);
         cure->condition = condition;
         cure->monIds[0] = monId;
         cure->count = 1;
@@ -259,7 +259,7 @@ static void ConditionCured(BtlServerFlow *flow, BattleMon *mon, u8 monId, u32 co
     BattleHandlerString string;
 
     if (Condition_SetCureMessage(condition, cont, mon, 0, &string)) {
-        message = BattleHandler_PushWork(flow, BTL_HANDLER_MESSAGE, monId);
+        message = BattleHandler_PushWork(flow, BATTLE_HANDLER_MESSAGE, monId);
         message->string = string;
         BattleHandler_PopWork(flow, message);
     }
@@ -285,11 +285,11 @@ static void ConditionCuredYawn(BtlServerFlow *flow, BattleMon *mon) {
     u8 monId;
     s32 turns;
 
-    turns = BtlCalc_RandomRange(2, 4);
+    turns = BattleCalculation_RandomRange(2, 4);
     if (turns > 0) {
         if (GetBattleMonStatus(mon) == 0) {
             monId = GetMonID(mon);
-            add = BattleHandler_PushWork(flow, BTL_HANDLER_ADD_CONDITION, monId);
+            add = BattleHandler_PushWork(flow, BATTLE_HANDLER_ADD_CONDITION, monId);
             add->showFail = TRUE;
             add->condition = CONDITION_SLEEP;
             add->value = SetConditionTurns(turns);
@@ -306,7 +306,7 @@ static void ConditionCuredPerishSong(BtlServerFlow *flow, BattleMon *mon) {
 
     PerishSongMessage(flow, mon, 0);
     monId = GetMonID(mon);
-    faint = BattleHandler_PushWork(flow, BTL_HANDLER_FAINT, monId);
+    faint = BattleHandler_PushWork(flow, BATTLE_HANDLER_FAINT, monId);
     faint->monIndex = monId;
     BattleHandler_PopWork(flow, faint);
 }
@@ -316,8 +316,8 @@ static void PerishSongMessage(BtlServerFlow *flow, BattleMon *mon, u8 turns) {
     u8 monId;
 
     monId = GetMonID(mon);
-    message = BattleHandler_PushWork(flow, BTL_HANDLER_MESSAGE, monId);
-    BattleHandler_StrSetup(&message->string, 2, 0x35c);
+    message = BattleHandler_PushWork(flow, BATTLE_HANDLER_MESSAGE, monId);
+    BattleHandler_StringSetup(&message->string, 2, 0x35c);
     BattleHandler_AddArg(&message->string, monId);
     BattleHandler_AddArg(&message->string, turns);
     BattleHandler_PopWork(flow, message);
@@ -327,7 +327,7 @@ static void PerishSongMessage(BtlServerFlow *flow, BattleMon *mon, u8 turns) {
 static void ConditionCuredEmbargo(BtlServerFlow *flow, BattleMon *mon) {
     BattleHandlerCheckHeldItemParam *check;
 
-    check = BattleHandler_PushWork(flow, BTL_HANDLER_CHECK_HELD_ITEM, GetMonID(mon));
+    check = BattleHandler_PushWork(flow, BATTLE_HANDLER_CHECK_HELD_ITEM, GetMonID(mon));
     check->monIndex = GetMonID(mon);
     check->reaction = 0;
     BattleHandler_PopWork(flow, check);
@@ -337,7 +337,7 @@ static void ConditionCuredEmbargo(BtlServerFlow *flow, BattleMon *mon) {
 static void ConditionCuredHealBlock(BtlServerFlow *flow, BattleMon *mon) {
     BattleHandlerCheckHeldItemParam *check;
 
-    check = BattleHandler_PushWork(flow, BTL_HANDLER_CHECK_HELD_ITEM, GetMonID(mon));
+    check = BattleHandler_PushWork(flow, BATTLE_HANDLER_CHECK_HELD_ITEM, GetMonID(mon));
     check->monIndex = GetMonID(mon);
     check->reaction = 1;
     BattleHandler_PopWork(flow, check);
@@ -410,13 +410,13 @@ void Condition_SetAddMessage(u32 condition, BattleCondition value, BattleMon *mo
     s32 message = GetConditionAddMessage(condition, value);
 
     if (message >= 0) {
-        BattleHandler_StrSetup(string, 2, message);
+        BattleHandler_StringSetup(string, 2, message);
         BattleHandler_AddArg(string, GetMonID(mon));
         if (condition == CONDITION_BIND || condition == CONDITION_DISABLE) {
             BattleHandler_AddArg(string, Condition_GetParam(value));
         }
     } else {
-        BattleHandler_StrClear(string);
+        BattleHandler_StringClear(string);
     }
 }
 
@@ -457,7 +457,7 @@ BOOL Condition_SetCureMessage(u32 condition, BattleCondition cont, BattleMon *mo
     s32 message = GetConditionCureMessage(condition, hasCount);
 
     if (message >= 0) {
-        BattleHandler_StrSetup(string, 2, message);
+        BattleHandler_StringSetup(string, 2, message);
         BattleHandler_AddArg(string, GetMonID(mon));
         if (hasCount) {
             BattleHandler_AddArg(string, count);
@@ -482,37 +482,37 @@ void Condition_CheckTypeImmunity(BtlServerFlow *flow, BattleMon *target) {
     if (CheckCondition(target, CONDITION_FORESIGHT)) {
         cont = GetConditionContinuationParam(target, CONDITION_FORESIGHT);
         pos = Condition_GetParam(cont);
-        if (pos == (u8)BattleEventVar_GetValue(BTL_EVAR_DEFENDER_TYPE)) {
+        if (pos == (u8)BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER_TYPE)) {
             if (GetConditionFlag(cont) == 0) {
                 BattleEventVar_RewriteValue(0x4b, TRUE);
             } else {
-                BattleEventVar_RewriteValue(BTL_EVAR_FORCE_NORMAL_FLAG, TRUE);
+                BattleEventVar_RewriteValue(BATTLE_EVAR_FORCE_NORMAL_FLAG, TRUE);
             }
         }
     }
-    if (CheckCondition(target, CONDITION_INGRAIN) && BattleEventVar_GetValue(BTL_EVAR_MOVE_TYPE) == TYPE_GROUND) {
+    if (CheckCondition(target, CONDITION_INGRAIN) && BattleEventVar_GetValue(BATTLE_EVAR_MOVE_TYPE) == TYPE_GROUND) {
         BattleEventVar_RewriteValue(0x4b, TRUE);
     }
-    if (CheckCondition(target, CONDITION_SMACK_DOWN) && BattleEventVar_GetValue(BTL_EVAR_MOVE_TYPE) == TYPE_GROUND) {
+    if (CheckCondition(target, CONDITION_SMACK_DOWN) && BattleEventVar_GetValue(BATTLE_EVAR_MOVE_TYPE) == TYPE_GROUND) {
         BattleEventVar_RewriteValue(0x4b, TRUE);
     }
 }
 
 void Condition_CheckTrapped(BtlServerFlow *flow, BattleMon *mon) {
     if (CheckCondition(mon, CONDITION_MEAN_LOOK) || CheckCondition(mon, CONDITION_BIND)) {
-        BattleEventVar_RewriteValue(BTL_EVAR_FAIL_FLAG, TRUE);
+        BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_FLAG, TRUE);
     }
 }
 
 void Condition_CheckFloating(BtlServerFlow *flow, BattleMon *mon) {
     if (CheckCondition(mon, CONDITION_INGRAIN)) {
-        BattleEventVar_RewriteValue(BTL_EVAR_FAIL_FLAG, TRUE);
+        BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_FLAG, TRUE);
     }
     if (CheckCondition(mon, CONDITION_SMACK_DOWN)) {
-        BattleEventVar_RewriteValue(BTL_EVAR_FAIL_FLAG, TRUE);
+        BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_FLAG, TRUE);
     }
     if (CheckCondition(mon, CONDITION_TELEKINESIS) || CheckCondition(mon, CONDITION_MAGNET_RISE)) {
-        BattleEventVar_RewriteValue(BTL_EVAR_FLAG, TRUE);
+        BattleEventVar_RewriteValue(BATTLE_EVAR_FLAG, TRUE);
     }
 }
 
@@ -520,10 +520,10 @@ void Condition_CheckIngrainForceSwitch(BtlServerFlow *flow, BattleMon *mon) {
     BattleHandlerMessageParam *message;
     u8 monId;
 
-    if (CheckCondition(mon, CONDITION_INGRAIN) && BattleEventVar_RewriteValue(BTL_EVAR_FAIL_FLAG, TRUE)) {
+    if (CheckCondition(mon, CONDITION_INGRAIN) && BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_FLAG, TRUE)) {
         monId = GetMonID(mon);
-        message = BattleHandler_PushWork(flow, BTL_HANDLER_MESSAGE, monId);
-        BattleHandler_StrSetup(&message->string, 2, 0x2e6);
+        message = BattleHandler_PushWork(flow, BATTLE_HANDLER_MESSAGE, monId);
+        BattleHandler_StringSetup(&message->string, 2, 0x2e6);
         BattleHandler_AddArg(&message->string, monId);
         BattleHandler_PopWork(flow, message);
     }

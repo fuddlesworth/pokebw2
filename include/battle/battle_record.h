@@ -11,15 +11,15 @@
 // What a recorded chunk asks its playback to check: the server step that made it, in the chunk's first byte
 enum {
     // A timeout, which checks no step
-    BTL_REC_CHECK_NONE,
+    BATTLE_RECORD_CHECK_NONE,
     // A turn's actions
-    BTL_REC_CHECK_TURN,
+    BATTLE_RECORD_CHECK_TURN,
     // The switch after a faint
-    BTL_REC_CHECK_FAINT_SWITCH,
+    BATTLE_RECORD_CHECK_FAINT_SWITCH,
     // The switch a move makes in the middle of a turn
-    BTL_REC_CHECK_MID_TURN_SWITCH,
+    BATTLE_RECORD_CHECK_MID_TURN_SWITCH,
     // The battle's start
-    BTL_REC_CHECK_START,
+    BATTLE_RECORD_CHECK_START,
 };
 
 // The actions of a turn, as a chunk of the recording: the check request in data[0], the chunk's header in data[1], then
@@ -27,21 +27,22 @@ enum {
 typedef struct {
     u8 size;
     u8 clientFlags;
-    u8 numClients;
+    u8 numberClients;
     // The chunk's type and whether it starts a chapter, for its header
     u8 type : 6;
     u8 chapter : 1;
     u8 overflow : 1;
     u8 data[0x3c];
-} BtlRecTool;
+} BattleRecordTool;
 
-void BtlRecTool_Init(BtlRecTool *tool, BOOL chapter);
-void *BtlRecTool_MakeTurnChunk(BtlRecTool *tool, u32 *size, BOOL chapter);
-void BtlRecTool_AddClientActions(BtlRecTool *tool, u8 clientId, const BattleAction *actions, u8 count);
-void *BtlRecTool_FinishChunk(BtlRecTool *tool, u8 value, u32 *size);
-void *BtlRecTool_MakeTimeoutChunk(BtlRecTool *tool, u32 *size);
-void BtlRecTool_SetData(BtlRecTool *tool, const void *data, u32 size);
-BOOL BtlRecTool_ReadClientActions(BtlRecTool *tool, u32 *pos, u8 *clientId, u8 *count, BattleAction *actions);
+void BattleRecordTool_Init(BattleRecordTool *tool, BOOL chapter);
+void *BattleRecordTool_MakeTurnChunk(BattleRecordTool *tool, u32 *size, BOOL chapter);
+void BattleRecordTool_AddClientActions(BattleRecordTool *tool, u8 clientId, const BattleAction *actions, u8 count);
+void *BattleRecordTool_FinishChunk(BattleRecordTool *tool, u8 value, u32 *size);
+void *BattleRecordTool_MakeTimeoutChunk(BattleRecordTool *tool, u32 *size);
+void BattleRecordTool_SetData(BattleRecordTool *tool, const void *data, u32 size);
+BOOL BattleRecordTool_ReadClientActions(BattleRecordTool *tool, u32 *pos, u8 *clientId, u8 *count,
+                                        BattleAction *actions);
 
 // A recording is a stream of chunks, each starting with a header byte: the count in bits 0 to 3, the chunk type in bits
 // 4 to 6 (1 for the clients' actions, 2 for a turn without them, 3 for a timeout) and the start of a chapter in bit 7.
@@ -58,18 +59,18 @@ typedef struct {
     u32 pos[4];
     // Each client's actions of the last chunk read
     BattleAction actions[4][16];
-} BtlRecReader;
+} BattleRecordReader;
 
-BtlRecorder *BtlRecorder_Create(HeapID heapId, u32 studioMode);
-void BtlRecorder_Delete(BtlRecorder *recorder);
-void BtlRecorder_AddData(BtlRecorder *recorder, const void *data, u32 size);
-u8 BtlRec_GetCmdCheckReq(const void *data);
-void *BtlRecorder_GetData(BtlRecorder *recorder, u32 *size);
-void BtlRecReader_Init(BtlRecReader *reader, const void *data, u32 size);
-void BtlRecReader_Reset(BtlRecReader *reader);
-BOOL BtlRecReader_SkipTurnChunk(BtlRecReader *reader, u8 clientId);
-BattleAction *BtlRecReader_ReadActions(BtlRecReader *reader, u8 clientId, u8 *count, u8 *chapter);
-u32 BtlRecReader_CountChapters(BtlRecReader *reader);
-BOOL BtlRecReader_IsReadComplete(BtlRecReader *reader, u8 clientId);
+BtlRecorder *BattleRecorder_Create(HeapID heapId, u32 studioMode);
+void BattleRecorder_Delete(BtlRecorder *recorder);
+void BattleRecorder_AddData(BtlRecorder *recorder, const void *data, u32 size);
+u8 BattleRecord_GetCommandCheckRequest(const void *data);
+void *BattleRecorder_GetData(BtlRecorder *recorder, u32 *size);
+void BattleRecordReader_Init(BattleRecordReader *reader, const void *data, u32 size);
+void BattleRecordReader_Reset(BattleRecordReader *reader);
+BOOL BattleRecordReader_SkipTurnChunk(BattleRecordReader *reader, u8 clientId);
+BattleAction *BattleRecordReader_ReadActions(BattleRecordReader *reader, u8 clientId, u8 *count, u8 *chapter);
+u32 BattleRecordReader_CountChapters(BattleRecordReader *reader);
+BOOL BattleRecordReader_IsReadComplete(BattleRecordReader *reader, u8 clientId);
 
 #endif // POKEBW2_BATTLE_BATTLE_RECORD_H

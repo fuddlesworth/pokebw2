@@ -45,24 +45,24 @@ BattleMon *BattleMon_Create(PartyPkm *src, u8 monId, HeapID heapId) {
     mon->core.level = PokeParty_GetParam(src, PKM_PARAM_LEVEL, NULL);
     mon->core.baseAttack = PML_PersonalGetParamSingle(mon->core.species, mon->core.baseForm, PERSONAL_BASE_ATTACK);
     setupBySrcData(mon, src, TRUE, TRUE);
-    mon->moveCount = GetNumMoves(mon, src, TRUE);
+    mon->moveCount = GetNumberMoves(mon, src, TRUE);
     mon->usedMoveKindCount = 0;
     InitStatStages(&mon->statStages);
     ClearMoveStatusWork(mon, 1);
     status = GetStatusCond(src);
     if (status != 0) {
-        mon->core.conditions[status] = BtlCalc_MakeStatusCondition(status);
+        mon->core.conditions[status] = BattleCalculation_MakeStatusCondition(status);
         mon->core.conditionCounters[status] = 0;
     }
     mon->appearTurn = 10000;
     mon->turnsOnField = 0;
     mon->substituteHP = 0;
-    mon->prevMoveUsed = 0;
-    mon->prevMoveId = 0;
-    mon->prevMoveType = TYPE_NULL;
+    mon->previousMoveUsed = 0;
+    mon->previousMoveId = 0;
+    mon->previousMoveType = TYPE_NULL;
     mon->consecutiveMoveCount = 0;
     mon->comboMove = 0;
-    mon->comboMonId = BTL_POSPOKE_NO_MON;
+    mon->comboMonId = BATTLE_POSITION_POKEMON_NO_MON;
     mon->critStage = 0;
     MI_CpuFill8(mon->turnFlags, 0, sizeof(mon->turnFlags));
     MI_CpuFill8(mon->conditionFlags, 0, sizeof(mon->conditionFlags));
@@ -88,7 +88,7 @@ void setupBySrcData(BattleMon *mon, PartyPkm *src, BOOL readHP, BOOL readAbility
     }
 }
 
-u32 GetNumMoves(BattleMon *mon, PartyPkm *src, BOOL reset) {
+u32 GetNumberMoves(BattleMon *mon, PartyPkm *src, BOOL reset) {
     u8 wasEncrypted;
     u32 count;
     u32 i;
@@ -245,9 +245,9 @@ void ClearUsedMoveFlag(BattleMon *mon) {
     for (i = 0; i < 4; i++) {
         MoveWork_ClearUsedFlags(&mon->moves[i]);
     }
-    mon->prevMoveUsed = 0;
-    mon->prevMoveId = 0;
-    mon->prevMoveType = TYPE_NULL;
+    mon->previousMoveUsed = 0;
+    mon->previousMoveId = 0;
+    mon->previousMoveType = TYPE_NULL;
     mon->consecutiveMoveCount = 0;
 }
 
@@ -541,12 +541,12 @@ void splitTypeCore(BattleMon *mon, u8 *type1, u8 *type2) {
     }
 }
 
-PokeTypePair GetPokeType(BattleMon *mon) {
+PokemonTypePair GetPokemonType(BattleMon *mon) {
     u8 type1;
     u8 type2;
 
     splitTypeCore(mon, &type1, &type2);
-    return PokeTypePair_Make(type1, type2);
+    return PokemonTypePair_Make(type1, type2);
 }
 
 BOOL DoesMonHaveType(BattleMon *mon, u32 type) {
@@ -1123,7 +1123,7 @@ BOOL BattleMon_TickCondition(BattleMon *mon, u32 index, BattleCondition *prev, B
     if (index == CONDITION_SLEEP || index == CONDITION_CONFUSION) {
         return FALSE;
     }
-    if (GetConditionPtr(mon, index)->common.type != BTL_CONDITION_TYPE_NONE) {
+    if (GetConditionPtr(mon, index)->common.type != BATTLE_CONDITION_TYPE_NONE) {
         turns = Condition_GetTurns(*GetConditionPtr(mon, index));
         cond = *GetConditionPtr(mon, index);
         if (prev != NULL) {
@@ -1148,7 +1148,7 @@ BOOL BattleMon_TickCondition(BattleMon *mon, u32 index, BattleCondition *prev, B
                     *cured = TRUE;
                 }
             }
-        } else if (GetConditionPtr(mon, index)->common.type == BTL_CONDITION_TYPE_PERMANENT) {
+        } else if (GetConditionPtr(mon, index)->common.type == BATTLE_CONDITION_TYPE_PERMANENT) {
             u32 max = GetConditionPtr(mon, index)->common.turns;
 
             if (max != 0 && mon->core.conditionCounters[index] < max) {
@@ -1176,7 +1176,7 @@ BOOL BattleMon_TickSleep(BattleMon *mon) {
     u8 turns;
     u8 amount;
 
-    if (condition->common.type != BTL_CONDITION_TYPE_NONE) {
+    if (condition->common.type != BATTLE_CONDITION_TYPE_NONE) {
         turns = Condition_GetTurns(*condition);
         if (turns != 0) {
             amount = CheckEffectiveAbility(mon, ABILITY_EARLY_BIRD) ? 2 : 1;
@@ -1194,7 +1194,7 @@ BOOL BattleMon_TickConfusion(BattleMon *mon) {
     BattleCondition *condition = &mon->core.conditions[6];
     u8 turns;
 
-    if (condition->common.type != BTL_CONDITION_TYPE_NONE) {
+    if (condition->common.type != BATTLE_CONDITION_TYPE_NONE) {
         turns = Condition_GetTurns(*condition);
         if (turns != 0) {
             mon->core.conditionCounters[6]++;
@@ -1237,7 +1237,7 @@ void CureMoveCondition(BattleMon *mon, u32 condition) {
 void BattleMon_CureConditionsFromMon(BattleMon *mon, u32 monId) {
     u32 i;
 
-    if (monId != BTL_POSPOKE_NO_MON) {
+    if (monId != BATTLE_POSITION_POKEMON_NO_MON) {
         for (i = 0; i < 0x24; i++) {
             if (!Condition_IsNull(mon->core.conditions[i])) {
                 if (Condition_GetMonID(mon->core.conditions[i]) == monId) {
@@ -1253,7 +1253,7 @@ u32 GetBattleMonStatus(BattleMon *mon) {
     u32 i;
 
     for (i = 1; i < 6; i++) {
-        if (mon->core.conditions[i].common.type != BTL_CONDITION_TYPE_NONE) {
+        if (mon->core.conditions[i].common.type != BATTLE_CONDITION_TYPE_NONE) {
             return i;
         }
     }
@@ -1261,16 +1261,16 @@ u32 GetBattleMonStatus(BattleMon *mon) {
 }
 
 BOOL CheckCondition(const BattleMon *mon, u32 index) {
-    return mon->core.conditions[index].common.type != BTL_CONDITION_TYPE_NONE;
+    return mon->core.conditions[index].common.type != BATTLE_CONDITION_TYPE_NONE;
 }
 
 u16 GetDisabledMove(BattleMon *mon, u32 index) {
     switch (mon->core.conditions[index].common.type) {
-    case BTL_CONDITION_TYPE_TURNS:
+    case BATTLE_CONDITION_TYPE_TURNS:
         return (mon->core.conditions[index].raw << 7) >> 16;
-    case BTL_CONDITION_TYPE_DEPEND_MON:
+    case BATTLE_CONDITION_TYPE_DEPEND_MON:
         return (mon->core.conditions[index].raw << 23) >> 26;
-    case BTL_CONDITION_TYPE_DEPEND_MON_TURNS:
+    case BATTLE_CONDITION_TYPE_DEPEND_MON_TURNS:
         return (mon->core.conditions[index].raw << 17) >> 26;
     default:
         return 0;
@@ -1318,7 +1318,7 @@ void ClearMoveStatusWork(BattleMon *mon, u32 flag) {
     }
     for (; i < 0x24; i++) {
         mon->core.conditions[i].raw = 0;
-        mon->core.conditions[i].common.type = BTL_CONDITION_TYPE_NONE;
+        mon->core.conditions[i].common.type = BATTLE_CONDITION_TYPE_NONE;
     }
     MI_CpuFill8(mon->core.conditionCounters, 0, 0x24);
 }
@@ -1353,7 +1353,7 @@ void Clear_ForFainted(BattleMon *mon) {
     ClearCounter(mon);
     ComboMove_ClearParam(mon);
     IllusionBreak(mon);
-    ResetSpActPriority(mon);
+    ResetSpecialActorPriority(mon);
     ClearMoveStatusWork(mon, 1);
     InitStatStages(&mon->statStages);
     mon->form = mon->core.baseForm;
@@ -1371,7 +1371,7 @@ void Clear_ForSwitch(BattleMon *mon) {
     ComboMove_ClearParam(mon);
     IllusionBreak(mon);
     if (!GetAdditionalConditionFlag(mon, 0xe)) {
-        ResetSpActPriority(mon);
+        ResetSpecialActorPriority(mon);
         ClearMoveStatusWork(mon, 0);
         InitStatStages(&mon->statStages);
         MI_CpuFill8(mon->conditionFlags, 0, sizeof(mon->conditionFlags));
@@ -1386,7 +1386,7 @@ void BattleMon_ClearForSwitchIn(BattleMon *mon) {
     setupBySrcData(mon, mon->core.src, FALSE, TRUE);
     MI_CpuFill8(mon->conditionFlags, 0, sizeof(mon->conditionFlags));
     MI_CpuFill8(mon->turnFlags, 0, sizeof(mon->turnFlags));
-    ResetSpActPriority(mon);
+    ResetSpecialActorPriority(mon);
     ClearUsedMoveFlag(mon);
     ClearMoveStatusWork(mon, 0);
     InitStatStages(&mon->statStages);
@@ -1400,7 +1400,7 @@ void CopyBatonPassParams(BattleMon *target, BattleMon *source) {
     target->statStages = source->statStages;
     target->substituteHP = source->substituteHP;
     for (i = 0; i < 36; i++) {
-        if (GetConditionPtr(source, i)->common.type != BTL_CONDITION_TYPE_NONE && Condition_IsPassedByBatonPass(i)) {
+        if (GetConditionPtr(source, i)->common.type != BATTLE_CONDITION_TYPE_NONE && Condition_IsPassedByBatonPass(i)) {
             *GetConditionPtr(target, i) = *GetConditionPtr(source, i);
             target->core.conditionCounters[i] = source->core.conditionCounters[i];
         }
@@ -1415,15 +1415,15 @@ void CopyBatonPassParams(BattleMon *target, BattleMon *source) {
     if (GetAdditionalConditionFlag(source, 9)) {
         BattleMon_SetConditionFlag(target, 9);
     }
-    ResetSpActPriority(source);
+    ResetSpecialActorPriority(source);
     ClearMoveStatusWork(source, 0);
     InitStatStages(&source->statStages);
     MI_CpuFill8(source->conditionFlags, 0, sizeof(source->conditionFlags));
 }
 
-void ChangePokeType(BattleMon *mon, u16 type) {
-    mon->type1 = PokeTypePair_GetType1(type);
-    mon->type2 = PokeTypePair_GetType2(type);
+void ChangePokemonType(BattleMon *mon, u16 type) {
+    mon->type1 = PokemonTypePair_GetType1(type);
+    mon->type2 = PokemonTypePair_GetType2(type);
 }
 
 void ChangeAbility(BattleMon *mon, u32 ability) {
@@ -1457,14 +1457,15 @@ u16 GetConsumedItem(BattleMon *mon) {
     return mon->core.consumedItem;
 }
 
-void BattleMon_SetPrevMove(BattleMon *mon, u8 targetPos, BOOL success, u8 prevMoveType, u16 moveId, u16 moveUsed) {
-    u16 prevMoveId = mon->prevMoveId;
+void BattleMon_SetPreviousMove(BattleMon *mon, u8 targetPos, BOOL success, u8 previousMoveType, u16 moveId,
+                               u16 moveUsed) {
+    u16 previousMoveId = mon->previousMoveId;
 
-    mon->prevMoveUsed = moveUsed;
-    mon->prevMoveId = moveId;
-    mon->prevTargetPos = targetPos;
-    mon->prevMoveType = prevMoveType;
-    if (prevMoveId == moveId) {
+    mon->previousMoveUsed = moveUsed;
+    mon->previousMoveId = moveId;
+    mon->previousTargetPosition = targetPos;
+    mon->previousMoveType = previousMoveType;
+    if (previousMoveId == moveId) {
         if (success) {
             mon->consecutiveMoveCount++;
         } else {
@@ -1480,19 +1481,19 @@ u32 GetConsecutiveMoveCount(BattleMon *mon) {
 }
 
 u16 GetPreviousMoveID(BattleMon *mon) {
-    return mon->prevMoveId;
+    return mon->previousMoveId;
 }
 
-u8 BattleMon_GetPrevMoveType(BattleMon *mon) {
-    return mon->prevMoveType;
+u8 BattleMon_GetPreviousMoveType(BattleMon *mon) {
+    return mon->previousMoveType;
 }
 
 u16 GetPreviousMoveUsed(BattleMon *mon) {
-    return mon->prevMoveUsed;
+    return mon->previousMoveUsed;
 }
 
-u8 GetPrevTargetPos(BattleMon *mon) {
-    return mon->prevTargetPos;
+u8 GetPreviousTargetPosition(BattleMon *mon) {
+    return mon->previousTargetPosition;
 }
 
 BOOL BattleMon_HasAppeared(BattleMon *mon) {
@@ -1681,7 +1682,7 @@ void BattleMon_ReloadSrcData(BattleMon *mon) {
         setupBySrcData(mon, mon->core.src, TRUE, FALSE);
         BattleMon_ReloadMoves(mon);
     } else {
-        GetNumMoves(mon, mon->core.src, FALSE);
+        GetNumberMoves(mon, mon->core.src, FALSE);
     }
 }
 
@@ -1721,9 +1722,9 @@ BOOL TransformSet(BattleMon *mon, BattleMon *target) {
         MI_CpuFill8(mon->conditionFlags, 0, sizeof(mon->conditionFlags));
         mon->appearTurn = 10000;
         mon->turnsOnField = 0;
-        mon->prevMoveUsed = 0;
-        mon->prevMoveId = 0;
-        mon->prevMoveType = TYPE_NULL;
+        mon->previousMoveUsed = 0;
+        mon->previousMoveId = 0;
+        mon->previousMoveType = TYPE_NULL;
         mon->consecutiveMoveCount = 0;
         mon->core.transformed = 1;
         return TRUE;
@@ -1740,7 +1741,7 @@ void BattleMon_SetSubstituteHP(BattleMon *mon, u16 value) {
     CureMoveCondition(mon, 8);
 }
 
-void ResetSpActPriority(BattleMon *mon) {
+void ResetSpecialActorPriority(BattleMon *mon) {
     mon->substituteHP = 0;
 }
 
@@ -1791,7 +1792,7 @@ u8 BattleMon_GetConfrontedMonID(BattleMon *mon, u8 index) {
     if (index < mon->core.confrontedMonCount) {
         return mon->core.confrontedMons[index];
     }
-    return BTL_POSPOKE_NO_MON;
+    return BATTLE_POSITION_POKEMON_NO_MON;
 }
 
 void BattleMon_SetCaughtBall(BattleMon *mon, u16 item) {
@@ -1809,7 +1810,7 @@ void BattleMon_SetComboMove(BattleMon *mon, u8 monId, u16 move) {
 }
 
 BOOL BattleMon_GetComboMove(BattleMon *mon, u8 *monId, u16 *move) {
-    if (mon->comboMonId != BTL_POSPOKE_NO_MON) {
+    if (mon->comboMonId != BATTLE_POSITION_POKEMON_NO_MON) {
         *monId = mon->comboMonId;
         *move = mon->comboMove;
         return TRUE;
@@ -1818,15 +1819,15 @@ BOOL BattleMon_GetComboMove(BattleMon *mon, u8 *monId, u16 *move) {
 }
 
 BOOL BattleMon_HasComboMove(BattleMon *mon) {
-    if (mon->comboMonId != BTL_POSPOKE_NO_MON) {
+    if (mon->comboMonId != BATTLE_POSITION_POKEMON_NO_MON) {
         return TRUE;
     }
     return FALSE;
 }
 
 void ComboMove_ClearParam(BattleMon *mon) {
-    if (mon->comboMonId != BTL_POSPOKE_NO_MON) {
-        mon->comboMonId = BTL_POSPOKE_NO_MON;
+    if (mon->comboMonId != BATTLE_POSITION_POKEMON_NO_MON) {
+        mon->comboMonId = BATTLE_POSITION_POKEMON_NO_MON;
         mon->comboMove = 0;
     }
 }

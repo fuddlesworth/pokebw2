@@ -11,16 +11,16 @@ static void PutU24(BtlServerCmdQueue *que, u32 value);
 static u32 ReadU24(BtlServerCmdQueue *que);
 static void PutU32(BtlServerCmdQueue *que, u32 value);
 static u32 ReadU32(BtlServerCmdQueue *que);
-static void PutCmdArgs(BtlServerCmdQueue *que, BtlServerCmd event, int format, const u32 *args);
-static void ReadCmdArgs(BtlServerCmdQueue *que, s32 format, u32 *args);
-static void ReadMsgArgs(BtlServerCmdQueue *que, u8 event, u32 *args);
+static void PutCommandArgs(BtlServerCmdQueue *que, BattleServerCommand event, int format, const u32 *args);
+static void ReadCommandArgs(BtlServerCmdQueue *que, s32 format, u32 *args);
+static void ReadMessageArgs(BtlServerCmdQueue *que, u8 event, u32 *args);
 
 // The formats of the commands' arguments: the low nibble is how many there are, and the high one tells formats of as
 // many apart. The names give the widths of the arguments in their order, in bits where several share bytes, which are
 // packed high bits first
 enum {
     SC_ARGS_NONE = 0x00,
-    SC_ARGS_MSG_SE = 0x10,
+    SC_ARGS_MESSAGE_SE = 0x10,
     SC_ARGS_U8 = 0x01,
     SC_ARGS_U16 = 0x11,
     SC_ARGS_U8_U8 = 0x02,
@@ -51,12 +51,15 @@ enum {
 };
 
 // The arguments of the server command being written
-static u32 sCmdArgs[8];
+static u32 sCommandArgs[8];
 
 // The asserts' expressions are spelled as the ROM's strings have them
 // clang-format off
 static void PutU8(BtlServerCmdQueue *que, u8 value) {
-    GFL_ASSERT(que->writePtr < BTL_SERVER_CMD_QUE_SIZE);
+    // GFL_ASSERT written out: the game prints the names this code had before, for BATTLE_SERVER_COMMAND_QUE_SIZE (BTL_SERVER_CMD_QUE_SIZE)
+    if (!(que->writePtr < BATTLE_SERVER_COMMAND_QUE_SIZE)) {
+        GFL_DebugAssertFail("", 0, "que->writePtr < BTL_SERVER_CMD_QUE_SIZE");
+    }
     que->buffer[que->writePtr++] = value;
 }
 
@@ -65,7 +68,10 @@ static u8 ReadU8(BtlServerCmdQueue *que) {
 }
 
 static void PutU16(BtlServerCmdQueue *que, u16 value) {
-    GFL_ASSERT(que->writePtr < (BTL_SERVER_CMD_QUE_SIZE-1));
+    // GFL_ASSERT written out: the game prints the names this code had before, for BATTLE_SERVER_COMMAND_QUE_SIZE (BTL_SERVER_CMD_QUE_SIZE)
+    if (!(que->writePtr < (BATTLE_SERVER_COMMAND_QUE_SIZE-1))) {
+        GFL_DebugAssertFail("", 0, "que->writePtr < (BTL_SERVER_CMD_QUE_SIZE-1)");
+    }
     que->buffer[que->writePtr++] = value >> 8;
     que->buffer[que->writePtr++] = value;
 }
@@ -78,7 +84,10 @@ static u16 ReadU16(BtlServerCmdQueue *que) {
 }
 
 static void PutU24(BtlServerCmdQueue *que, u32 value) {
-    GFL_ASSERT(que->writePtr < (BTL_SERVER_CMD_QUE_SIZE-2));
+    // GFL_ASSERT written out: the game prints the names this code had before, for BATTLE_SERVER_COMMAND_QUE_SIZE (BTL_SERVER_CMD_QUE_SIZE)
+    if (!(que->writePtr < (BATTLE_SERVER_COMMAND_QUE_SIZE-2))) {
+        GFL_DebugAssertFail("", 0, "que->writePtr < (BTL_SERVER_CMD_QUE_SIZE-2)");
+    }
     que->buffer[que->writePtr++] = value >> 16;
     que->buffer[que->writePtr++] = value >> 8;
     que->buffer[que->writePtr++] = value;
@@ -93,7 +102,10 @@ static u32 ReadU24(BtlServerCmdQueue *que) {
 }
 
 static void PutU32(BtlServerCmdQueue *que, u32 value) {
-    GFL_ASSERT(que->writePtr < (BTL_SERVER_CMD_QUE_SIZE-3));
+    // GFL_ASSERT written out: the game prints the names this code had before, for BATTLE_SERVER_COMMAND_QUE_SIZE (BTL_SERVER_CMD_QUE_SIZE)
+    if (!(que->writePtr < (BATTLE_SERVER_COMMAND_QUE_SIZE-3))) {
+        GFL_DebugAssertFail("", 0, "que->writePtr < (BTL_SERVER_CMD_QUE_SIZE-3)");
+    }
     que->buffer[que->writePtr++] = value >> 24;
     que->buffer[que->writePtr++] = value >> 16;
     que->buffer[que->writePtr++] = value >> 8;
@@ -116,7 +128,7 @@ static inline void PutHalfwords(BtlServerCmdQueue *que, u16 first, u16 second) {
 }
 
 // Writes a command and its arguments, packed as its format says
-static void PutCmdArgs(BtlServerCmdQueue *que, BtlServerCmd event, int format, const u32 *args) {
+static void PutCommandArgs(BtlServerCmdQueue *que, BattleServerCommand event, int format, const u32 *args) {
     s32 i;
 
     PutU16(que, event);
@@ -239,7 +251,7 @@ static void PutCmdArgs(BtlServerCmdQueue *que, BtlServerCmd event, int format, c
 }
 
 // Reads a command's arguments, unpacked as its format says
-static void ReadCmdArgs(BtlServerCmdQueue *que, s32 format, u32 *args) {
+static void ReadCommandArgs(BtlServerCmdQueue *que, s32 format, u32 *args) {
     s32 i;
     u32 value;
     u32 value2;
@@ -419,7 +431,7 @@ static void ReadCmdArgs(BtlServerCmdQueue *que, s32 format, u32 *args) {
 }
 
 // Each command's format
-static const u8 sCmdFormats[SC_MAX] = {
+static const u8 sCommandFormats[SC_MAX] = {
     [SC_NULL] = SC_ARGS_NONE,
     [SC_OP_SUBTRACT_HP] = SC_ARGS_U8_U16,
     [SC_OP_ADD_HP] = SC_ARGS_U8_U16,
@@ -479,7 +491,7 @@ static const u8 sCmdFormats[SC_MAX] = {
     [SC_STAT_DOWN_EFFECT] = SC_ARGS_5_5_5,
     [SC_FAINT] = SC_ARGS_U8,
     [SC_SHOW_MON] = SC_ARGS_U8,
-    [SC_RECALL_MSG] = SC_ARGS_U8_U8,
+    [SC_RECALL_MESSAGE] = SC_ARGS_U8_U8,
     [SC_RECALL] = SC_ARGS_U8_U16,
     [SC_SEND_OUT] = SC_ARGS_5_3_5_3,
     [SC_ADD_EVS] = SC_ARGS_U8X7,
@@ -488,7 +500,7 @@ static const u8 sCmdFormats[SC_MAX] = {
     [SC_UPDATE_HP_GAUGE] = SC_ARGS_U8,
     [SC_USE_HELD_ITEM] = SC_ARGS_U8,
     [SC_FAINT_HP_GAUGE] = SC_ARGS_5_3,
-    [SC_SWAP_POS] = SC_ARGS_5_5_5,
+    [SC_SWAP_POSITION] = SC_ARGS_5_5_5,
     [SC_EXP_GAIN] = SC_ARGS_U8_U32,
     [SC_BALL_THROW] = SC_ARGS_3_2_1_1_1_U16,
     [SC_BALL_THROW_TRAINER] = SC_ARGS_U8_U16,
@@ -497,8 +509,8 @@ static const u8 sCmdFormats[SC_MAX] = {
     [SC_SWAP_ABILITY] = SC_ARGS_U8_U8_U16_U16,
     [SC_ILLUSION_BREAK] = SC_ARGS_U8,
     [SC_EFFECT] = SC_ARGS_U16,
-    [SC_EFFECT_BY_POS] = SC_ARGS_U8_U16,
-    [SC_EFFECT_BETWEEN_POS] = SC_ARGS_U8_U8_U16,
+    [SC_EFFECT_BY_POSITION] = SC_ARGS_U8_U16,
+    [SC_EFFECT_BETWEEN_POSITION] = SC_ARGS_U8_U8_U16,
     [SC_CHANGE_FORM] = SC_ARGS_U8_U8,
     [SC_MOVE_TO_CENTER] = SC_ARGS_5_3_5_3,
     [SC_SUBSTITUTE_CREATE] = SC_ARGS_U8,
@@ -506,48 +518,48 @@ static const u8 sCmdFormats[SC_MAX] = {
     [SC_TRANSFORM] = SC_ARGS_U8_U8,
     [SC_DAMAGE_EFFECT] = SC_ARGS_5_3_U16,
     [SC_PLAY_BGM] = SC_ARGS_U16,
-    [SC_HIDE_MSG_WINDOW] = SC_ARGS_U8,
+    [SC_HIDE_MESSAGE_WINDOW] = SC_ARGS_U8,
     [SC_ABILITY_POPUP_IN] = SC_ARGS_U8,
     [SC_ABILITY_POPUP_OUT] = SC_ARGS_U8,
-    [SC_MOVE_MSG] = SC_ARGS_U8_U16,
-    [SC_MSG_STD] = SC_ARGS_NONE,
-    [SC_MSG_SET] = SC_ARGS_NONE,
-    [SC_MSG_STD_SE] = SC_ARGS_MSG_SE,
-    [SC_MSG_SET_SE] = SC_ARGS_MSG_SE,
+    [SC_MOVE_MESSAGE] = SC_ARGS_U8_U16,
+    [SC_MESSAGE_STD] = SC_ARGS_NONE,
+    [SC_MESSAGE_SET] = SC_ARGS_NONE,
+    [SC_MESSAGE_STD_SE] = SC_ARGS_MESSAGE_SE,
+    [SC_MESSAGE_SET_SE] = SC_ARGS_MESSAGE_SE,
     [SC_NONE] = SC_ARGS_NONE,
     [SC_RESERVE] = SC_ARGS_NONE,
 };
 
 // Writes a server command with its arguments, in the widths its format gives them
-void BtlServerCmdQueue_Put(BtlServerCmdQueue *que, BtlServerCmd event, ...) {
+void BattleServerCommandQueue_Put(BtlServerCmdQueue *que, BattleServerCommand event, ...) {
     va_list list;
     u8 format;
     u32 i;
     u32 count;
 
-    format = sCmdFormats[event];
+    format = sCommandFormats[event];
     count = format & 0xf;
     va_start(list, event);
     for (i = 0; i < count; i++) {
-        sCmdArgs[i] = va_arg(list, u32);
+        sCommandArgs[i] = va_arg(list, u32);
     }
     va_end(list);
-    PutCmdArgs(que, event, format, sCmdArgs);
+    PutCommandArgs(que, event, format, sCommandArgs);
 }
 
 // Function name from swan.
-u16 SCQUE_RESERVE_Pos(BtlServerCmdQueue *que, BtlServerCmd event) {
-    u8 format = sCmdFormats[event];
+u16 SCQUE_RESERVE_Position(BtlServerCmdQueue *que, BattleServerCommand event) {
+    u8 format = sCommandFormats[event];
     u8 count = format & 0xf;
     u8 i;
     u16 pos;
     u8 size;
 
     for (i = 0; i < count; i++) {
-        sCmdArgs[i] = 0;
+        sCommandArgs[i] = 0;
     }
     pos = que->writePtr;
-    PutCmdArgs(que, event, format, sCmdArgs);
+    PutCommandArgs(que, event, format, sCommandArgs);
     size = que->writePtr - pos;
     que->writePtr = pos;
     PutU16(que, SC_RESERVE);
@@ -556,19 +568,19 @@ u16 SCQUE_RESERVE_Pos(BtlServerCmdQueue *que, BtlServerCmd event) {
     return pos;
 }
 
-// Fills in a command that SCQUE_RESERVE_Pos reserved room for
-void BtlServerCmdQueue_PutReserved(BtlServerCmdQueue *que, u32 reserve, BtlServerCmd event, ...) {
+// Fills in a command that SCQUE_RESERVE_Position reserved room for
+void BattleServerCommandQueue_PutReserved(BtlServerCmdQueue *que, u32 reserve, BattleServerCommand event, ...) {
     va_list list;
     u8 format;
     u32 i;
     u32 count;
     u16 pos;
 
-    format = sCmdFormats[event];
+    format = sCommandFormats[event];
     count = format & 0xf;
     va_start(list, event);
     for (i = 0; i < count; i++) {
-        sCmdArgs[i] = va_arg(list, u32);
+        sCommandArgs[i] = va_arg(list, u32);
     }
     va_end(list);
     pos = que->readPtr;
@@ -579,13 +591,13 @@ void BtlServerCmdQueue_PutReserved(BtlServerCmdQueue *que, u32 reserve, BtlServe
     if (event != SC_RESERVE) {
         pos = que->writePtr;
         que->writePtr = reserve;
-        PutCmdArgs(que, event, format, sCmdArgs);
+        PutCommandArgs(que, event, format, sCommandArgs);
         que->writePtr = pos;
     }
 }
 
 // Reads the next command and its arguments, skipping reserved room left empty
-u16 BtlServerCmdQueue_Read(BtlServerCmdQueue *que, u32 *args) {
+u16 BattleServerCommandQueue_Read(BtlServerCmdQueue *que, u32 *args) {
     u16 event;
     u8 format;
 
@@ -597,25 +609,25 @@ u16 BtlServerCmdQueue_Read(BtlServerCmdQueue *que, u32 *args) {
         }
         event = ReadU16(que);
     }
-    format = sCmdFormats[event];
-    if (format != SC_ARGS_NONE && format != SC_ARGS_MSG_SE) {
-        ReadCmdArgs(que, format, args);
+    format = sCommandFormats[event];
+    if (format != SC_ARGS_NONE && format != SC_ARGS_MESSAGE_SE) {
+        ReadCommandArgs(que, format, args);
     } else {
-        ReadMsgArgs(que, event, args);
+        ReadMessageArgs(que, event, args);
     }
     return event;
 }
 
-void BtlServerCmdQueue_PutByte(BtlServerCmdQueue *que, u8 value) {
+void BattleServerCommandQueue_PutByte(BtlServerCmdQueue *que, u8 value) {
     PutU8(que, value);
 }
 
-u8 BtlServerCmdQueue_ReadByte(BtlServerCmdQueue *que) {
+u8 BattleServerCommandQueue_ReadByte(BtlServerCmdQueue *que) {
     return ReadU8(que);
 }
 
-// Writes a message command: the message, then its arguments up to SC_MSG_ARG_END
-void BtlServerCmdQueue_PutMsg(BtlServerCmdQueue *que, u8 event, ...) {
+// Writes a message command: the message, then its arguments up to SC_MESSAGE_ARG_END
+void BattleServerCommandQueue_PutMessage(BtlServerCmdQueue *que, u8 event, ...) {
     va_list list;
     u16 message;
     u32 arg;
@@ -624,32 +636,32 @@ void BtlServerCmdQueue_PutMsg(BtlServerCmdQueue *que, u8 event, ...) {
     message = va_arg(list, u32);
     PutU16(que, event);
     PutU16(que, message);
-    if (event == SC_MSG_STD_SE) {
+    if (event == SC_MESSAGE_STD_SE) {
         PutU16(que, va_arg(list, u32));
     }
     do {
         arg = va_arg(list, u32);
         PutU32(que, arg);
-    } while (arg != SC_MSG_ARG_END);
+    } while (arg != SC_MESSAGE_ARG_END);
     va_end(list);
 }
 
 // Reads a message command's arguments
-static void ReadMsgArgs(BtlServerCmdQueue *que, u8 event, u32 *args) {
+static void ReadMessageArgs(BtlServerCmdQueue *que, u8 event, u32 *args) {
     s32 i = 1;
 
     args[0] = ReadU16(que);
-    if (event == SC_MSG_STD_SE) {
+    if (event == SC_MESSAGE_STD_SE) {
         args[1] = ReadU16(que);
         i++;
     }
     for (; i < 16; i++) {
         args[i] = ReadU32(que);
-        if (args[i] == SC_MSG_ARG_END) {
+        if (args[i] == SC_MESSAGE_ARG_END) {
             break;
         }
     }
 }
 
-void BtlServerCmd_Init(void) {
+void BattleServerCommand_Init(void) {
 }

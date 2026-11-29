@@ -14,13 +14,14 @@
 #include "struct_decls.h"
 #include "system/battle/battle_setup.h"
 
-// The move effect BtlvScu_StartMoveEffect starts, which BtlvEffect_StartMove reads
+// The move effect BattleViewUpperScreen_StartMoveEffect starts, which BtlvEffect_StartMove reads
 typedef struct BattleViewMoveEffectParam {
     u16 move;        // 0x00
     u32 attackerPos; // 0x04
     u32 targetPos;   // 0x08
     u8 variant;      // 0x0C which of the script's variants runs, the turn of a two-turn move
-    u8 effectParam2; // 0x0D effectParam2 of BtlvScu_StartMoveEffect, the effect VM's second script parameter
+    u8 effectParam2; // 0x0D effectParam2 of BattleViewUpperScreen_StartMoveEffect, the effect VM's second script
+                     // parameter
     s32 target;      // 0x10 the move's MOVE_TARGET_* (MOVE_PARAM_TARGET); BtlvEffect_StartMove keeps a byte of it
 } BattleViewMoveEffectParam; // size 0x14
 
@@ -68,8 +69,9 @@ typedef struct {
 
 // The setup that the init copies, and the init and end of the view
 BtlvEffectSetup *BtlvEffect_Create(u32 battleStyle, u32 battleType, const BtlFieldEnv *fieldEnv, BOOL multi,
-                                   const u16 *trainerTypes, BtlMainModule *mainModule, BtlvScu *scu, HeapID heapId);
-BtlvEffectSetup *BtlvEffect_CreateSetup(BtlMainModule *mainModule, BtlvScu *scu, HeapID heapId);
+                                   const u16 *trainerTypes, BtlMainModule *mainModule, BtlvScu *upperScreen,
+                                   HeapID heapId);
+BtlvEffectSetup *BtlvEffect_CreateSetup(BtlMainModule *mainModule, BtlvScu *upperScreen, HeapID heapId);
 void BtlvEffect_Init(BtlvEffectSetup *setup, Font *font, HeapID heapId);
 void BtlvEffect_Exit(void);
 void BtlvEffect_Main(void);
@@ -97,8 +99,8 @@ BOOL BtlvEffect_IsBusy(void);
 void BtlvEffect_AddPokemon(PartyPkm *pkm, u32 viewPosition);
 void BtlvEffect_DelPokemon(u32 viewPosition);
 BOOL BtlvEffect_CheckExist(int pos);
-void BtlvEffect_SetTrainer(s32 trainerType, BtlvMcssPos pos, fx32 x, fx32 y, fx32 z);
-void BattleViewEffect_DelTrainer(BtlvMcssPos pos);
+void BtlvEffect_SetTrainer(s32 trainerType, BattleViewMultiCellSpritePosition pos, fx32 x, fx32 y, fx32 z);
+void BattleViewEffect_DelTrainer(BattleViewMultiCellSpritePosition pos);
 void BtlvEffect_SetPokeAnimeSpeed(u8 viewPosition, fx32 speed);
 
 // The gauges and the ball gauges
@@ -146,7 +148,7 @@ void BtlvEffect_SetVanish(u32 target, BOOL hide);
 // Turns a side of a rotation battle; mode 1 does nothing
 void BtlvEffect_StartRotation(u8 mode, u32 side, u32 playSe);
 void BtlvEffect_SwapPokemon(u8 pos1, u8 pos2);
-s32 BattleViewEffect_GetTrainerIndex(BtlvMcssPos pos);
+s32 BattleViewEffect_GetTrainerIndex(BattleViewMultiCellSpritePosition pos);
 
 // The timer
 void BtlvEffect_CreateTimer(u16 gameLimitTime, u16 cmdLimitTime);

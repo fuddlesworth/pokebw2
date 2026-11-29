@@ -1322,7 +1322,7 @@ packs it, the same in both versions, and `pass_powers.schema.json` describes the
 Each of Pokéstar Studios' 41 movies is a directory, `res/pokewood/movies/<n>/`, by its number. Its `cast.json`
 (`a/2/7/2`, `ARCID_POKEWOOD_CAST`) is the Pokémon of the player's side and the opponent's, which the movie's battle makes the
 parties of (`pokestar/pokestar_event_pokestar.c`): each with its species, the species it is shown as, its level, form, sex, nature,
-ability slot, held item, moves, IVs and EVs. Its `movie.json` (`a/2/6/9`, `ARCID_POKEWOOD_MOVIE`, `BtlScriptedRules`
+ability slot, held item, moves, IVs and EVs. Its `movie.json` (`a/2/6/9`, `ARCID_POKEWOOD_MOVIE`, `BattleScriptedRules`
 in `battle/battle_main.h`, which several overlays read parts of) is its script: the score multiplier, how many Pokémon each side
 has, the director, whose message file the movie's messages are of, the turn limit and the turn it should end on, its
 rule and the species the rule targets, each side's trainer class for each sex of the player, the music, the events and

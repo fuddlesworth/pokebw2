@@ -18,14 +18,14 @@
         },
         "fields": {
             "type": "array",
-            "description": "fields.json: each field, the battle's backdrop (BtlvFieldResIds in btlv_field.c)",
+            "description": "fields.json: each field, the battle's backdrop (BattleViewFieldResourceIds in btlv_field.c)",
             "items": {
                 "$ref": "#/$defs/field"
             }
         },
         "stages": {
             "type": "array",
-            "description": "stages.json: each stage, the ground the Pokémon stand on (BtlvStageData in btlv_stage.c)",
+            "description": "stages.json: each stage, the ground the Pokémon stand on (BattleViewStageData in btlv_stage.c)",
             "items": {
                 "$ref": "#/$defs/stage"
             }

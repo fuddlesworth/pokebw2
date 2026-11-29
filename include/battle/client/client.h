@@ -18,20 +18,20 @@ void BattleClient_EndChapterSkip(BtlClient *client);
 u32 BattleClient_GetFirstActionMove(BtlClient *client);
 void BattleClient_AddShooterEnergy(BtlClient *client, u8 value);
 BOOL BattleClient_IsGameTimeUp(BtlClient *client);
-BOOL BattleClient_IsRecPlayCanceled(BtlClient *client);
+BOOL BattleClient_IsRecordPlayCanceled(BtlClient *client);
 
-BtlClient *BattleClient_Create(BtlMainModule *mainModule, BtlPokeCon *pokeCon, u8 commMode, NetHandle *netHandle,
-                               u16 clientId, u16 numCoverPos, u8 isAI, u32 commCompetitor, BOOL recPlay,
+BtlClient *BattleClient_Create(BtlMainModule *mainModule, BtlPokeCon *pokemonCon, u8 commMode, NetHandle *netHandle,
+                               u16 clientId, u16 numberCoverPosition, u8 isAI, u32 commCompetitor, BOOL recPlay,
                                MATHRandContext32 *rand, HeapID heapId);
 void BattleClient_Delete(BtlClient *client);
-void BattleClient_SetRecPlayData(BtlClient *client, BtlRecReader *reader);
-void BattleClient_SetCmdCheckServer(BtlClient *client, BtlServer *server);
+void BattleClient_SetRecordPlayData(BtlClient *client, BattleRecordReader *reader);
+void BattleClient_SetCommandCheckServer(BtlClient *client, BtlServer *server);
 BtlAdapter *BattleClient_GetAdapter(BtlClient *client);
 BOOL BattleClient_Main(BtlClient *client);
-void BattleClient_GetClientIDList(BtlClient *client, BtlClientIDList *list);
+void BattleClient_GetClientIDList(BtlClient *client, BattleClientIDList *list);
 
-BOOL BattleClient_IsRecPlay(BtlClient *client);
-u16 BattleClient_GetRecMaxChapter(BtlClient *client);
+BOOL BattleClient_IsRecordPlay(BtlClient *client);
+u16 BattleClient_GetRecordMaxChapter(BtlClient *client);
 BOOL BattleClient_IsChapterSkipping(BtlClient *client);
 u8 BattleClient_GetClientId(BtlClient *client);
 BattleParty *BattleClient_GetParty(BtlClient *client);

@@ -22,7 +22,7 @@
 #include "system/game/game_data.h"
 #include "system/ui/ui_print_system.h"
 
-#define NUM_PROCS 4
+#define NUMBER_PROCS 4
 
 // The target screen's range for MOVE_TARGET_SELECTED when a move with MOVE_FLAG_DISTANT is used in a triple battle,
 // after the move data's ranges
@@ -30,14 +30,14 @@
 
 // The steps of the command screen: wait for a command, then, after Run, for the screen to close
 enum {
-    COMMAND_SEQ_SELECT,
-    COMMAND_SEQ_WAIT_CLOSE,
+    COMMAND_SEQUENCE_SELECT,
+    COMMAND_SEQUENCE_WAIT_CLOSE,
 };
 
 // The steps of the yes/no screen: wait for the answer, then for the screen to close
 enum {
-    YES_NO_SEQ_SELECT,
-    YES_NO_SEQ_WAIT_CLOSE,
+    YES_NO_SEQUENCE_SELECT,
+    YES_NO_SEQUENCE_WAIT_CLOSE,
 };
 
 // The steps of a forced quit of the input: wait for it to be idle, close the screen, wait for that, and end
@@ -51,11 +51,11 @@ enum {
 // The move screen's buttons after the four moves (the rotation screen's are numbered the same), and the bit the input
 // sets on the button pressed with L held, which marks the action with BattleAction_SetMoveInfoFlag
 enum {
-    MOVE_BUTTON_BACK = BTLV_INPUT_MOVE_CANCEL,
+    MOVE_BUTTON_BACK = BATTLE_VIEW_INPUT_MOVE_CANCEL,
     MOVE_BUTTON_SHIFT,
-    MOVE_BUTTON_STRUGGLE = BTLV_INPUT_MOVE_STRUGGLE,
+    MOVE_BUTTON_STRUGGLE = BATTLE_VIEW_INPUT_MOVE_STRUGGLE,
 };
-#define MOVE_BUTTON_L_HELD BTLV_INPUT_MOVE_INFO_FLAG
+#define MOVE_BUTTON_L_HELD BATTLE_VIEW_INPUT_MOVE_INFO_FLAG
 
 // The target screen's back button, after the panels of a double and of a triple battle
 enum {
@@ -72,53 +72,53 @@ enum {
 
 // The positions a move can aim at, which the target screen shows. When a choice is to be made the count is in
 // selectCount, and the positions are what the choice is among; otherwise count is the number the move hits
-typedef struct BtlvScdTargetList {
+typedef struct BattleViewLowerScreenTargetList {
     u8 selectCount;
     u8 count;
     u8 kind; // TARGETS_GROUP or TARGETS_SIDE, when selectCount is 0
     u8 pos[6];
-} BtlvScdTargetList;
+} BattleViewLowerScreenTargetList;
 
 struct BtlvScd {
     u8 unk00[8];
-    Font *font;                   // 0x08
-    StrBuf *stringBuffer;         // 0x0C 0x80 characters, never used
-    BtlClient *client;            // 0x10
-    PrintQueue *printQueue;       // 0x14
-    u8 unk18[8];                  // 0x18
-    BtlvSubProc procs[NUM_PROCS]; // 0x20 a stack of the procedures that are running; the last one runs
-    u32 numProcs;                 // 0x60
+    Font *font;                            // 0x08
+    StrBuf *stringBuffer;                  // 0x0C 0x80 characters, never used
+    BtlClient *client;                     // 0x10
+    PrintQueue *printQueue;                // 0x14
+    u8 unk18[8];                           // 0x18
+    BattleViewSubProc procs[NUMBER_PROCS]; // 0x20 a stack of the procedures that are running; the last one runs
+    u32 numberProcs;                       // 0x60
     u8 unk64[4];
-    BtlvSubProcFn moveSelectMain; // 0x68 what the move screens run, to go back to them
-    BattleMon *mon;               // 0x6C
-    BattleAction *action;         // 0x70 the choice of the player
-    u32 unk74;                    // 0x74 only cleared
+    BattleViewSubProcFn moveSelectMain; // 0x68 what the move screens run, to go back to them
+    BattleMon *mon;                     // 0x6C
+    BattleAction *action;               // 0x70 the choice of the player
+    u32 unk74;                          // 0x74 only cleared
     u8 unk78[4];
-    BtlvSelectTargetParam *targetParam; // 0x7C the mons of a rotation battle
-    BtlvScdTargetList targets;          // 0x80
-    u8 targetChosen;                    // 0x89
-    u8 moveRange;                       // 0x8A the move's target type
-    u8 slot;                            // 0x8B the number of the mon choosing this turn
-    s8 fadeFrom;                        // 0x8C the fade's brightness, which nothing reads
-    s8 fadeTo;                          // 0x8D
-    s8 fadeStep;                        // 0x8E
-    u8 keyCursorFlag;                   // 0x8F set by the input when the player uses the keys
-    u8 scdState;                        // 0x90
-    u8 shooterEnergy;                   // 0x91 the Wonder Launcher's points
-    u8 step : 7;                        // 0x92 the step of the forced quit
-    u8 forceQuit : 1;                   //      set while it runs
-    u8 yesNoSeq;                        // 0x93
-    u8 typeCount;                       // 0x94
-    u32 typeMask;                       // 0x98
-    u32 answer;                         // 0x9C the answer of the yes/no screen
-    BOOL noCancel;                      // 0xA0
-    u32 result;                         // 0xA4 the command, or the demo's end
-    BtlvCore *core;                     // 0xA8 only stored
-    BtlMainModule *mainModule;          // 0xAC
-    BtlPokeCon *pokeCon;                // 0xB0
-    BattleParty *party;                 // 0xB4 the client's own
-    HeapID heapId;                      // 0xB8
-    BtlvInput *input;                   // 0xBC
+    BtlvSelectTargetParam *targetParam;      // 0x7C the mons of a rotation battle
+    BattleViewLowerScreenTargetList targets; // 0x80
+    u8 targetChosen;                         // 0x89
+    u8 moveRange;                            // 0x8A the move's target type
+    u8 slot;                                 // 0x8B the number of the mon choosing this turn
+    s8 fadeFrom;                             // 0x8C the fade's brightness, which nothing reads
+    s8 fadeTo;                               // 0x8D
+    s8 fadeStep;                             // 0x8E
+    u8 keyCursorFlag;                        // 0x8F set by the input when the player uses the keys
+    u8 lowerScreenState;                     // 0x90
+    u8 shooterEnergy;                        // 0x91 the Wonder Launcher's points
+    u8 step : 7;                             // 0x92 the step of the forced quit
+    u8 forceQuit : 1;                        //      set while it runs
+    u8 yesNoSeq;                             // 0x93
+    u8 typeCount;                            // 0x94
+    u32 typeMask;                            // 0x98
+    u32 answer;                              // 0x9C the answer of the yes/no screen
+    BOOL noCancel;                           // 0xA0
+    u32 result;                              // 0xA4 the command, or the demo's end
+    BtlvCore *core;                          // 0xA8 only stored
+    BtlMainModule *mainModule;               // 0xAC
+    BtlPokeCon *pokemonCon;                  // 0xB0
+    BattleParty *party;                      // 0xB4 the client's own
+    HeapID heapId;                           // 0xB8
+    BtlvInput *input;                        // 0xBC
 }; // size 0xC0
 
 // The screens' buttons (the command screen's, the move screen's, its Shift variant for the side mons of a triple
@@ -248,12 +248,13 @@ static const BtlvInputKeyStop sYesNoStops[2] = {
     { { 0, 0, 0, 0, -1, -1 }, KEY_CURSOR_NONE, 1, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 0, 1 },
     { { 1, 1, 1, 1, -1, -1 }, 0, KEY_CURSOR_NONE, KEY_CURSOR_NONE, KEY_CURSOR_NONE, 1, 1 },
 };
-const u8 BTLV_SCD_TARGET_STOP_COUNTS_DOUBLE[2][15] = {
+const u8 BATTLE_VIEW_LOWER_SCREEN_TARGET_STOP_COUNTS_DOUBLE[2][15] = {
     { 4, 3, 2, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4 },
     { 4, 3, 2, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4 },
 };
-static const u8 sCommandResults[4] = { BTLV_COMMAND_FIGHT, BTLV_COMMAND_BAG, BTLV_COMMAND_POKEMON, BTLV_COMMAND_RUN };
-static const s32 sMoveFlagsShift[6] = { 0, 0, 0, 0, BTLV_INPUT_FLAG_CANCEL, 0 };
+static const u8 sCommandResults[4] = { BATTLE_VIEW_COMMAND_FIGHT, BATTLE_VIEW_COMMAND_BAG, BATTLE_VIEW_COMMAND_POKEMON,
+                                       BATTLE_VIEW_COMMAND_RUN };
+static const s32 sMoveFlagsShift[6] = { 0, 0, 0, 0, BATTLE_VIEW_INPUT_FLAG_CANCEL, 0 };
 static const s32 sTargetFlashRowsTripleFoes[7] = { 0x380, 0x380, 0x380, 0x380, 0x380, 0x380, 0x10 };
 static const s32 sTargetFlashRowsDoubleAll[5] = { 0x780, 0x780, 0x780, 0x780, 0x10 };
 static const s32 sTargetFlashRowsTripleAdjacentFoesRight[7] = { 0x300, 0x300, 0x300, 0x300, 0x300, 0x300, 0x10 };
@@ -387,11 +388,13 @@ static const TouchRect sRecorderRects[4] = {
     { 0x98, 0xc0, 0x58, 0xa8 },
     { TOUCH_RECT_END, 0x00, 0x00, 0x00 },
 };
-static const s32 sCommandFlags[4] = { 0, 0, 0, BTLV_INPUT_FLAG_LATER_CANCEL };
+static const s32 sCommandFlags[4] = { 0, 0, 0, BATTLE_VIEW_INPUT_FLAG_LATER_CANCEL };
 static const s32 sRecorderFlags[3] = { 0, 0, 0 };
 static const s32 sYesNoFlags[2] = { 0, 0 };
-static const s32 sTargetFlagsTriple[7] = { 0, 0, 0, 0, 0, 0, BTLV_INPUT_FLAG_CANCEL | BTLV_INPUT_FLAG_LATER_CANCEL };
-static const s32 sTargetFlagsDouble[5] = { 0, 0, 0, 0, BTLV_INPUT_FLAG_CANCEL };
+static const s32 sTargetFlagsTriple[7] = {
+    0, 0, 0, 0, 0, 0, BATTLE_VIEW_INPUT_FLAG_CANCEL | BATTLE_VIEW_INPUT_FLAG_LATER_CANCEL
+};
+static const s32 sTargetFlagsDouble[5] = { 0, 0, 0, 0, BATTLE_VIEW_INPUT_FLAG_CANCEL };
 static const BtlvInputButtonSet sTargetButtonsDoubleAll = { sTargetRectsDouble, sTargetFlagsDouble,
                                                             sTargetFlashRowsDoubleAll };
 static const BtlvInputButtonSet sTargetButtonsTripleAllAdjacentLeft = { sTargetRectsTriple, sTargetFlagsTriple,
@@ -410,13 +413,13 @@ static const BtlvInputButtonSet sTargetButtonsTripleUserSide = { sTargetRectsTri
                                                                  sTargetFlashRowsTripleUserSide };
 static const BtlvInputButtonSet sTargetButtonsTripleFoes = { sTargetRectsTriple, sTargetFlagsTriple,
                                                              sTargetFlashRowsTripleFoes };
-const u8 BTLV_SCD_TARGET_STOP_COUNTS_TRIPLE[3][15] = {
+const u8 BATTLE_VIEW_LOWER_SCREEN_TARGET_STOP_COUNTS_TRIPLE[3][15] = {
     { 4, 3, 2, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 6 },
     { 6, 4, 3, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 6 },
     { 4, 3, 2, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 6 },
 };
-static const u8 sTargetButtonViewPos[6] = { 2, 3, 4, 5, 6, 7 };
-const BtlvInputKeyStop *BTLV_SCD_TARGET_STOPS_DOUBLE[2][15] = {
+static const u8 sTargetButtonViewPosition[6] = { 2, 3, 4, 5, 6, 7 };
+const BtlvInputKeyStop *BATTLE_VIEW_LOWER_SCREEN_TARGET_STOPS_DOUBLE[2][15] = {
     { sTargetStopsDoubleSelectedLeft, sTargetStopsDoubleUserOrAlly, sTargetStopsDoubleRight, sTargetStopsDoubleFoe,
       sTargetStopsDoubleAllAdjacentLeft, sTargetStopsDoubleFoes, sTargetStopsDoubleUserSide, sTargetStopsDoubleLeft,
       sTargetStopsDoubleAll, sTargetStopsDoubleLeft, sTargetStopsDoubleAll, sTargetStopsDoubleFoes,
@@ -426,7 +429,7 @@ const BtlvInputKeyStop *BTLV_SCD_TARGET_STOPS_DOUBLE[2][15] = {
       sTargetStopsDoubleAll, sTargetStopsDoubleRight, sTargetStopsDoubleAll, sTargetStopsDoubleFoes,
       sTargetStopsDoubleUserSide, sTargetStopsDoubleRight, sTargetStopsDoubleSelectedRight },
 };
-static const s32 sMoveFlags[5] = { 0, 0, 0, 0, BTLV_INPUT_FLAG_CANCEL };
+static const s32 sMoveFlags[5] = { 0, 0, 0, 0, BATTLE_VIEW_INPUT_FLAG_CANCEL };
 static const BtlvInputButtonSet sTargetButtonsDoubleAllAdjacentLeft = { sTargetRectsDouble, sTargetFlagsDouble,
                                                                         sTargetFlashRowsDoubleAllAdjacentLeft };
 static const BtlvInputButtonSet sCommandButtons = { sCommandRects, sCommandFlags, sCommandFlashRows };
@@ -461,7 +464,7 @@ static const BtlvInputButtonSet *sTargetButtonSetsTriple[3][15] = {
       &sTargetButtonsTripleAll, &sTargetButtonsTripleFoes, &sTargetButtonsTripleUserSide, &sTargetButtonsTripleSingle,
       &sTargetButtonsTripleSingle },
 };
-const BtlvInputKeyStop *BTLV_SCD_TARGET_STOPS_TRIPLE[3][15] = {
+const BtlvInputKeyStop *BATTLE_VIEW_LOWER_SCREEN_TARGET_STOPS_TRIPLE[3][15] = {
     { sTargetStopsTripleSelectedLeft, sTargetStopsTripleUserOrAllyLeft, sTargetStopsTripleAllyOuter,
       sTargetStopsTripleFoeLeft, sTargetStopsTripleAllAdjacentLeft, sTargetStopsTripleAdjacentFoesLeft,
       sTargetStopsTripleUserSide, sTargetStopsTripleLeft, sTargetStopsTripleAll, sTargetStopsTripleLeft,
@@ -491,156 +494,163 @@ static const BtlvInputButtonSet *sTargetButtonSetsDouble[2][15] = {
       &sTargetButtonsDoubleSingle },
 };
 
-static void BtlvScd_Nop(BtlvScd *scd);
-static void BtlvScd_ClearProcs(BtlvScd *scd);
-static void BtlvScd_PushProc(BtlvScd *scd, BtlvSubProcFn init, BtlvSubProcFn main);
-static BOOL BtlvScd_RunProcs(BtlvScd *scd);
-static BOOL BtlvScd_CommandInit(s32 *seq, void *arg);
-static BOOL BtlvScd_CommandMain(s32 *seq, void *arg);
-static BOOL BtlvScd_FingerDemoMain(s32 *seq, void *arg);
-static BOOL BtlvScd_MoveInit(s32 *seq, void *arg);
-static BOOL BtlvScd_MoveMain(s32 *seq, void *arg);
-static BOOL BtlvScd_RotationInit(s32 *seq, void *arg);
-static BOOL BtlvScd_RotationMain(s32 *seq, void *arg);
-static void BtlvScd_ClearTargetList(BtlvScdTargetList *list);
-static void BtlvScd_FillSelectTargets(BtlvScdTargetList *list, BtlMainModule *mainModule, u16 posFlags);
-static void BtlvScd_FillGroupTargets(BtlvScdTargetList *list, BtlMainModule *mainModule, u16 posFlags);
-static void BtlvScd_FillSideTargets(BtlvScdTargetList *list, BtlMainModule *mainModule, u16 posFlags);
-static void BtlvScd_AddFarTargets(BtlvScdTargetList *list, BtlMainModule *mainModule, u16 move, u8 pos);
-static BOOL BtlvScd_GetTargetPos(BtlvScdTargetList *list, u32 button, BtlMainModule *mainModule, u8 *outPos);
-static void BtlvScd_SetTargetScreen(const u8 *positions, u8 count, u32 kind, BtlvScd *scd);
-static void BtlvScd_ShowTargetScreen(BtlvScdTargetList *list, BtlvScd *scd);
-static BOOL BtlvScd_TargetInit(s32 *seq, void *arg);
-static BOOL BtlvScd_TargetMain(s32 *seq, void *arg);
-static void BtlvScd_BuildTargetList(BtlvScdTargetList *list, BtlvScd *scd);
+static void BattleViewLowerScreen_Nop(BtlvScd *lowerScreen);
+static void BattleViewLowerScreen_ClearProcs(BtlvScd *lowerScreen);
+static void BattleViewLowerScreen_PushProc(BtlvScd *lowerScreen, BattleViewSubProcFn init, BattleViewSubProcFn main);
+static BOOL BattleViewLowerScreen_RunProcs(BtlvScd *lowerScreen);
+static BOOL BattleViewLowerScreen_CommandInit(s32 *seq, void *arg);
+static BOOL BattleViewLowerScreen_CommandMain(s32 *seq, void *arg);
+static BOOL BattleViewLowerScreen_FingerDemoMain(s32 *seq, void *arg);
+static BOOL BattleViewLowerScreen_MoveInit(s32 *seq, void *arg);
+static BOOL BattleViewLowerScreen_MoveMain(s32 *seq, void *arg);
+static BOOL BattleViewLowerScreen_RotationInit(s32 *seq, void *arg);
+static BOOL BattleViewLowerScreen_RotationMain(s32 *seq, void *arg);
+static void BattleViewLowerScreen_ClearTargetList(BattleViewLowerScreenTargetList *list);
+static void BattleViewLowerScreen_FillSelectTargets(BattleViewLowerScreenTargetList *list, BtlMainModule *mainModule,
+                                                    u16 positionFlags);
+static void BattleViewLowerScreen_FillGroupTargets(BattleViewLowerScreenTargetList *list, BtlMainModule *mainModule,
+                                                   u16 positionFlags);
+static void BattleViewLowerScreen_FillSideTargets(BattleViewLowerScreenTargetList *list, BtlMainModule *mainModule,
+                                                  u16 positionFlags);
+static void BattleViewLowerScreen_AddFarTargets(BattleViewLowerScreenTargetList *list, BtlMainModule *mainModule,
+                                                u16 move, u8 pos);
+static BOOL BattleViewLowerScreen_GetTargetPosition(BattleViewLowerScreenTargetList *list, u32 button,
+                                                    BtlMainModule *mainModule, u8 *outPos);
+static void BattleViewLowerScreen_SetTargetScreen(const u8 *positions, u8 count, u32 kind, BtlvScd *lowerScreen);
+static void BattleViewLowerScreen_ShowTargetScreen(BattleViewLowerScreenTargetList *list, BtlvScd *lowerScreen);
+static BOOL BattleViewLowerScreen_TargetInit(s32 *seq, void *arg);
+static BOOL BattleViewLowerScreen_TargetMain(s32 *seq, void *arg);
+static void BattleViewLowerScreen_BuildTargetList(BattleViewLowerScreenTargetList *list, BtlvScd *lowerScreen);
 
-BtlvScd *BtlvScd_Create(BtlvCore *core, BtlMainModule *mainModule, BtlPokeCon *pokeCon, TCBExManager *tcbManager,
-                        Font *font, BtlClient *client, u32 scdState, HeapID heapId) {
-    BtlvScd *scd = GFL_HeapAllocate(heapId, sizeof(BtlvScd), TRUE, "btlv_scd.c", 204);
+BtlvScd *BattleViewLowerScreen_Create(BtlvCore *core, BtlMainModule *mainModule, BtlPokeCon *pokemonCon,
+                                      TCBExManager *tcbManager, Font *font, BtlClient *client, u32 lowerScreenState,
+                                      HeapID heapId) {
+    BtlvScd *lowerScreen = GFL_HeapAllocate(heapId, sizeof(BtlvScd), TRUE, "btlv_scd.c", 204);
 
-    scd->core = core;
-    scd->mainModule = mainModule;
-    scd->pokeCon = pokeCon;
-    scd->heapId = heapId;
-    scd->font = font;
-    scd->client = client;
-    scd->party = GetClientParty(pokeCon, BattleClient_GetClientId(client));
-    scd->stringBuffer = GFL_StrBufCreate(0x80, heapId);
-    scd->unk74 = 0;
-    scd->scdState = scdState;
-    scd->shooterEnergy = 0;
-    scd->step = FORCE_QUIT_STEP_WAIT_INPUT;
-    scd->forceQuit = FALSE;
-    scd->typeCount = BattleClient_GetAudienceSize(client);
-    scd->typeMask = BattleClient_GetAudienceMask(client);
-    scd->noCancel = IsStudioSkipDisabled(mainModule);
-    scd->keyCursorFlag = GameData_GetBattleKeyCursorFlag(GetGameData(scd->mainModule));
-    scd->printQueue = PrintQueue_CreateDefault(scd->heapId);
-    BtlvScd_ClearProcs(scd);
-    return scd;
+    lowerScreen->core = core;
+    lowerScreen->mainModule = mainModule;
+    lowerScreen->pokemonCon = pokemonCon;
+    lowerScreen->heapId = heapId;
+    lowerScreen->font = font;
+    lowerScreen->client = client;
+    lowerScreen->party = GetClientParty(pokemonCon, BattleClient_GetClientId(client));
+    lowerScreen->stringBuffer = GFL_StrBufCreate(0x80, heapId);
+    lowerScreen->unk74 = 0;
+    lowerScreen->lowerScreenState = lowerScreenState;
+    lowerScreen->shooterEnergy = 0;
+    lowerScreen->step = FORCE_QUIT_STEP_WAIT_INPUT;
+    lowerScreen->forceQuit = FALSE;
+    lowerScreen->typeCount = BattleClient_GetAudienceSize(client);
+    lowerScreen->typeMask = BattleClient_GetAudienceMask(client);
+    lowerScreen->noCancel = IsStudioSkipDisabled(mainModule);
+    lowerScreen->keyCursorFlag = GameData_GetBattleKeyCursorFlag(GetGameData(lowerScreen->mainModule));
+    lowerScreen->printQueue = PrintQueue_CreateDefault(lowerScreen->heapId);
+    BattleViewLowerScreen_ClearProcs(lowerScreen);
+    return lowerScreen;
 }
 
-void BtlvScd_CreateInput(BtlvScd *scd) {
-    GameData *gameData = GetGameData(scd->mainModule);
-    u32 rule = BtlSetup_GetBattleStyle(scd->mainModule);
-    u32 battleType = BtlSetup_GetBattleType(scd->mainModule);
+void BattleViewLowerScreen_CreateInput(BtlvScd *lowerScreen) {
+    GameData *gameData = GetGameData(lowerScreen->mainModule);
+    u32 rule = BtlSetup_GetBattleStyle(lowerScreen->mainModule);
+    u32 battleType = BtlSetup_GetBattleType(lowerScreen->mainModule);
     PaletteFade *paletteFade = BtlvEffect_GetPaletteFade();
-    u8 multiMode = GetMultiMode(scd->mainModule);
-    u32 studioMode = GetStudioMode(scd->mainModule);
+    u8 multiMode = GetMultiMode(lowerScreen->mainModule);
+    u32 studioMode = GetStudioMode(lowerScreen->mainModule);
 
-    scd->input = BtlvInput_CreateForBattle(gameData, rule, battleType, paletteFade, scd->font, &scd->keyCursorFlag,
-                                           scd->scdState, multiMode, studioMode, scd->typeCount, scd->typeMask,
-                                           scd->noCancel, scd->heapId);
+    lowerScreen->input = BattleViewInput_CreateForBattle(
+        gameData, rule, battleType, paletteFade, lowerScreen->font, &lowerScreen->keyCursorFlag,
+        lowerScreen->lowerScreenState, multiMode, studioMode, lowerScreen->typeCount, lowerScreen->typeMask,
+        lowerScreen->noCancel, lowerScreen->heapId);
     GFL_BGSysSetBGEnabledB(0x10, TRUE);
-    BtlvScd_Nop(scd);
+    BattleViewLowerScreen_Nop(lowerScreen);
 }
 
-void BtlvScd_StartFadeOut(BtlvScd *scd, u32 mode) {
-    scd->fadeFrom = 0;
-    scd->fadeTo = -16;
-    scd->fadeStep = -1;
-    BtlvInput_StartPaletteFade(scd->input, mode);
+void BattleViewLowerScreen_StartFadeOut(BtlvScd *lowerScreen, u32 mode) {
+    lowerScreen->fadeFrom = 0;
+    lowerScreen->fadeTo = -16;
+    lowerScreen->fadeStep = -1;
+    BattleViewInput_StartPaletteFade(lowerScreen->input, mode);
 }
 
-void BtlvScd_StartFadeIn(BtlvScd *scd) {
-    scd->fadeFrom = -16;
-    scd->fadeTo = 0;
-    scd->fadeStep = 1;
-    BtlvInput_StartFadeInWithGraphics(scd->input);
+void BattleViewLowerScreen_StartFadeIn(BtlvScd *lowerScreen) {
+    lowerScreen->fadeFrom = -16;
+    lowerScreen->fadeTo = 0;
+    lowerScreen->fadeStep = 1;
+    BattleViewInput_StartFadeInWithGraphics(lowerScreen->input);
 }
 
-BOOL BtlvScd_IsFadeDone(BtlvScd *scd) {
-    if (!BtlvInput_IsFading(scd->input)) {
+BOOL BattleViewLowerScreen_IsFadeDone(BtlvScd *lowerScreen) {
+    if (!BattleViewInput_IsFading(lowerScreen->input)) {
         return TRUE;
     }
     return FALSE;
 }
 
-void BtlvScd_OnFadeOutDone(BtlvScd *scd) {
+void BattleViewLowerScreen_OnFadeOutDone(BtlvScd *lowerScreen) {
 }
 
-void BtlvScd_OnFadeInStart(BtlvScd *scd) {
-    BtlvScd_Nop(scd);
+void BattleViewLowerScreen_OnFadeInStart(BtlvScd *lowerScreen) {
+    BattleViewLowerScreen_Nop(lowerScreen);
 }
 
-static void BtlvScd_Nop(BtlvScd *scd) {
+static void BattleViewLowerScreen_Nop(BtlvScd *lowerScreen) {
 }
 
-void BtlvScd_ResetScreenIfShown(BtlvScd *scd) {
-    if (BtlvInput_GetScreen(scd->input) != BTLV_INPUT_SCREEN_STANDBY) {
-        BtlvScd_ResetScreen(scd);
+void BattleViewLowerScreen_ResetScreenIfShown(BtlvScd *lowerScreen) {
+    if (BattleViewInput_GetScreen(lowerScreen->input) != BTLV_INPUT_SCREEN_STANDBY) {
+        BattleViewLowerScreen_ResetScreen(lowerScreen);
     }
 }
 
-void BtlvScd_ResetScreen(BtlvScd *scd) {
-    BtlvInput_SetScreen(scd->input, BTLV_INPUT_SCREEN_STANDBY, NULL);
+void BattleViewLowerScreen_ResetScreen(BtlvScd *lowerScreen) {
+    BtlvInput_SetScreen(lowerScreen->input, BTLV_INPUT_SCREEN_STANDBY, NULL);
     BtlvEffect_GaugeAction(8);
     BtlvEffect_StopIdleEffect();
 }
 
-BOOL BtlvScd_IsIdle(BtlvScd *scd) {
-    if (!BtlvInput_IsBusy(scd->input)) {
+BOOL BattleViewLowerScreen_IsIdle(BtlvScd *lowerScreen) {
+    if (!BattleViewInput_IsBusy(lowerScreen->input)) {
         return TRUE;
     }
     return FALSE;
 }
 
-void BtlvScd_Delete(BtlvScd *scd) {
-    GameData_SetBattleKeyCursorFlag(GetGameData(scd->mainModule), scd->keyCursorFlag);
-    PrintQueue_Free(scd->printQueue);
-    GFL_StrBufFree(scd->stringBuffer);
-    BtlvInput_Delete(scd->input);
-    GFL_HeapFree(scd);
+void BattleViewLowerScreen_Delete(BtlvScd *lowerScreen) {
+    GameData_SetBattleKeyCursorFlag(GetGameData(lowerScreen->mainModule), lowerScreen->keyCursorFlag);
+    PrintQueue_Free(lowerScreen->printQueue);
+    GFL_StrBufFree(lowerScreen->stringBuffer);
+    BtlvInput_Delete(lowerScreen->input);
+    GFL_HeapFree(lowerScreen);
 }
 
-static void BtlvScd_ClearProcs(BtlvScd *scd) {
+static void BattleViewLowerScreen_ClearProcs(BtlvScd *lowerScreen) {
     int i;
 
-    for (i = 0; i < NUM_PROCS; i++) {
-        scd->procs[i].init = NULL;
-        scd->procs[i].main = NULL;
-        scd->procs[i].arg = NULL;
-        scd->procs[i].seq = 0;
+    for (i = 0; i < NUMBER_PROCS; i++) {
+        lowerScreen->procs[i].init = NULL;
+        lowerScreen->procs[i].main = NULL;
+        lowerScreen->procs[i].arg = NULL;
+        lowerScreen->procs[i].seq = 0;
     }
-    scd->numProcs = 0;
+    lowerScreen->numberProcs = 0;
 }
 
-static void BtlvScd_PushProc(BtlvScd *scd, BtlvSubProcFn init, BtlvSubProcFn main) {
-    BtlvSubProc *proc = &scd->procs[scd->numProcs++];
+static void BattleViewLowerScreen_PushProc(BtlvScd *lowerScreen, BattleViewSubProcFn init, BattleViewSubProcFn main) {
+    BattleViewSubProc *proc = &lowerScreen->procs[lowerScreen->numberProcs++];
 
     proc->init = init;
     proc->main = main;
-    proc->arg = scd;
+    proc->arg = lowerScreen;
     proc->seq = 0;
 }
 
 // Runs the procedure on top of the stack, and returns TRUE only when there is none
-static BOOL BtlvScd_RunProcs(BtlvScd *scd) {
-    BtlvSubProc *proc;
+static BOOL BattleViewLowerScreen_RunProcs(BtlvScd *lowerScreen) {
+    BattleViewSubProc *proc;
     BOOL done;
 
-    if (scd->numProcs != 0) {
-        proc = &scd->procs[scd->numProcs - 1];
+    if (lowerScreen->numberProcs != 0) {
+        proc = &lowerScreen->procs[lowerScreen->numberProcs - 1];
         if (proc->init != NULL) {
             if (proc->init(&proc->seq, proc->arg)) {
                 proc->init = NULL;
@@ -662,89 +672,92 @@ static BOOL BtlvScd_RunProcs(BtlvScd *scd) {
             proc->main = NULL;
             proc->arg = NULL;
             proc->seq = 0;
-            scd->numProcs--;
+            lowerScreen->numberProcs--;
         }
         return FALSE;
     }
     return TRUE;
 }
 
-void BtlvScd_StartCommandSelect(BtlvScd *scd, BattleMon *mon, u8 slot, u8 shooterEnergy, BattleAction *action) {
-    scd->mon = mon;
-    scd->action = action;
-    scd->result = BTLV_COMMAND_NONE;
-    scd->slot = slot;
-    scd->shooterEnergy = shooterEnergy;
-    BtlvScd_PushProc(scd, BtlvScd_CommandInit, BtlvScd_CommandMain);
+void BattleViewLowerScreen_StartCommandSelect(BtlvScd *lowerScreen, BattleMon *mon, u8 slot, u8 shooterEnergy,
+                                              BattleAction *action) {
+    lowerScreen->mon = mon;
+    lowerScreen->action = action;
+    lowerScreen->result = BTLV_COMMAND_NONE;
+    lowerScreen->slot = slot;
+    lowerScreen->shooterEnergy = shooterEnergy;
+    BattleViewLowerScreen_PushProc(lowerScreen, BattleViewLowerScreen_CommandInit, BattleViewLowerScreen_CommandMain);
 }
 
-void BtlvScd_StartCommandDemo(BtlvScd *scd, BattleMon *mon, u8 slot, BattleAction *action) {
-    scd->mon = mon;
-    scd->action = action;
-    scd->result = BTLV_COMMAND_NONE;
-    scd->slot = slot;
-    BtlvScd_PushProc(scd, BtlvScd_CommandInit, BtlvScd_FingerDemoMain);
+void BattleViewLowerScreen_StartCommandDemo(BtlvScd *lowerScreen, BattleMon *mon, u8 slot, BattleAction *action) {
+    lowerScreen->mon = mon;
+    lowerScreen->action = action;
+    lowerScreen->result = BTLV_COMMAND_NONE;
+    lowerScreen->slot = slot;
+    BattleViewLowerScreen_PushProc(lowerScreen, BattleViewLowerScreen_CommandInit,
+                                   BattleViewLowerScreen_FingerDemoMain);
 }
 
-u32 BtlvScd_GetCommandResult(BtlvScd *scd) {
-    if (BtlvScd_RunProcs(scd)) {
-        return scd->result;
+u32 BattleViewLowerScreen_GetCommandResult(BtlvScd *lowerScreen) {
+    if (BattleViewLowerScreen_RunProcs(lowerScreen)) {
+        return lowerScreen->result;
     }
     return BTLV_COMMAND_NONE;
 }
 
-void BtlvScd_StartMoveSelect(BtlvScd *scd, BattleMon *mon, BattleAction *action) {
-    scd->mon = mon;
-    scd->action = action;
-    scd->result = 0;
-    scd->moveSelectMain = BtlvScd_MoveMain;
-    BtlvScd_PushProc(scd, BtlvScd_MoveInit, BtlvScd_MoveMain);
+void BattleViewLowerScreen_StartMoveSelect(BtlvScd *lowerScreen, BattleMon *mon, BattleAction *action) {
+    lowerScreen->mon = mon;
+    lowerScreen->action = action;
+    lowerScreen->result = 0;
+    lowerScreen->moveSelectMain = BattleViewLowerScreen_MoveMain;
+    BattleViewLowerScreen_PushProc(lowerScreen, BattleViewLowerScreen_MoveInit, BattleViewLowerScreen_MoveMain);
 }
 
-void BtlvScd_StartRotationSelect(BtlvScd *scd, BtlvSelectTargetParam *param, BattleAction *action) {
-    scd->result = 0;
-    scd->targetParam = param;
-    scd->action = action;
-    scd->moveSelectMain = BtlvScd_RotationMain;
+void BattleViewLowerScreen_StartRotationSelect(BtlvScd *lowerScreen, BtlvSelectTargetParam *param,
+                                               BattleAction *action) {
+    lowerScreen->result = 0;
+    lowerScreen->targetParam = param;
+    lowerScreen->action = action;
+    lowerScreen->moveSelectMain = BattleViewLowerScreen_RotationMain;
     BattleAction_SetNull(action);
     BattleAction_SetNull(&param->rotateAction);
     BattleAction_SetNull(&param->action);
-    BtlvScd_PushProc(scd, BtlvScd_RotationInit, BtlvScd_RotationMain);
+    BattleViewLowerScreen_PushProc(lowerScreen, BattleViewLowerScreen_RotationInit, BattleViewLowerScreen_RotationMain);
 }
 
-BOOL BtlvScd_IsDone(BtlvScd *scd) {
-    return BtlvScd_RunProcs(scd);
+BOOL BattleViewLowerScreen_IsDone(BtlvScd *lowerScreen) {
+    return BattleViewLowerScreen_RunProcs(lowerScreen);
 }
 
-void BtlvScd_ResumeMoveSelect(BtlvScd *scd) {
-    BtlvScd_PushProc(scd, NULL, scd->moveSelectMain);
+void BattleViewLowerScreen_ResumeMoveSelect(BtlvScd *lowerScreen) {
+    BattleViewLowerScreen_PushProc(lowerScreen, NULL, lowerScreen->moveSelectMain);
 }
 
-void BtlvScd_StartMoveDemo(BtlvScd *scd, BattleMon *mon, BattleAction *action) {
-    scd->mon = mon;
-    scd->action = action;
-    scd->result = 0;
-    BtlvScd_PushProc(scd, BtlvScd_MoveInit, BtlvScd_FingerDemoMain);
+void BattleViewLowerScreen_StartMoveDemo(BtlvScd *lowerScreen, BattleMon *mon, BattleAction *action) {
+    lowerScreen->mon = mon;
+    lowerScreen->action = action;
+    lowerScreen->result = 0;
+    BattleViewLowerScreen_PushProc(lowerScreen, BattleViewLowerScreen_MoveInit, BattleViewLowerScreen_FingerDemoMain);
 }
 
-void BtlvScd_StartTargetSelect(BtlvScd *scd, BattleMon *mon, BattleAction *action) {
-    scd->mon = mon;
-    scd->action = action;
-    BtlvScd_PushProc(scd, BtlvScd_TargetInit, BtlvScd_TargetMain);
+void BattleViewLowerScreen_StartTargetSelect(BtlvScd *lowerScreen, BattleMon *mon, BattleAction *action) {
+    lowerScreen->mon = mon;
+    lowerScreen->action = action;
+    BattleViewLowerScreen_PushProc(lowerScreen, BattleViewLowerScreen_TargetInit, BattleViewLowerScreen_TargetMain);
 }
 
-BOOL BtlvScd_IsTargetSelectDone(BtlvScd *scd) {
-    return BtlvScd_RunProcs(scd);
+BOOL BattleViewLowerScreen_IsTargetSelectDone(BtlvScd *lowerScreen) {
+    return BattleViewLowerScreen_RunProcs(lowerScreen);
 }
 
-void BtlvScd_CancelProcs(BtlvScd *scd) {
-    BtlvScd_ClearProcs(scd);
+void BattleViewLowerScreen_CancelProcs(BtlvScd *lowerScreen) {
+    BattleViewLowerScreen_ClearProcs(lowerScreen);
 }
 
 // Sets up the command screen: which of the mons on the field can battle, and the party icons
-static BOOL BtlvScd_CommandInit(s32 *seq, void *arg) {
-    BtlvScd *scd = arg;
-    BtlvInputCommandParam param;
+static BOOL BattleViewLowerScreen_CommandInit(s32 *seq, void *arg) {
+    BtlvScd *lowerScreen = arg;
+    BattleViewInputCommandParam param;
     BattleParty *parties[2] = { NULL, NULL };
     u16 counts[2] = { 0, 0 };
     BattleMon *mon;
@@ -753,12 +766,13 @@ static BOOL BtlvScd_CommandInit(s32 *seq, void *arg) {
     u32 style;
 
     MI_CpuClear16(&param, sizeof(param));
-    param.scdState = scd->scdState;
-    param.launcherPoints = scd->shooterEnergy;
-    param.pokemonPosition =
-        BattlePosToViewPos(scd->mainModule, MonIDToBattlePos(scd->mainModule, scd->pokeCon, GetMonID(scd->mon)));
+    param.lowerScreenState = lowerScreen->lowerScreenState;
+    param.launcherPoints = lowerScreen->shooterEnergy;
+    param.pokemonPosition = BattlePositionToViewPosition(
+        lowerScreen->mainModule,
+        MonIDToBattlePosition(lowerScreen->mainModule, lowerScreen->pokemonCon, GetMonID(lowerScreen->mon)));
     BtlvEffect_GaugeAction(param.pokemonPosition);
-    style = BtlSetup_GetBattleStyle(scd->mainModule);
+    style = BtlSetup_GetBattleStyle(lowerScreen->mainModule);
     for (; side < 2; side++) {
         u8 playerClient;
         u8 otherClient;
@@ -767,27 +781,28 @@ static BOOL BtlvScd_CommandInit(s32 *seq, void *arg) {
         parties[0] = NULL;
         parties[1] = NULL;
         if (side == 0) {
-            playerClient = GetPlayerClientID(scd->mainModule);
-            otherClient = GetPlayerAllyClientID(scd->mainModule);
+            playerClient = GetPlayerClientID(lowerScreen->mainModule);
+            otherClient = GetPlayerAllyClientID(lowerScreen->mainModule);
             if (style == BTL_STYLE_DOUBLE && otherClient != BTL_CLIENT_NONE) {
                 if (playerClient < otherClient) {
-                    parties[0] = GetClientParty(scd->pokeCon, playerClient);
-                    counts[0] = GetNumMonsInParty(parties[0]);
-                    parties[1] = GetClientParty(scd->pokeCon, otherClient);
-                    counts[1] = GetNumMonsInParty(parties[1]);
+                    parties[0] = GetClientParty(lowerScreen->pokemonCon, playerClient);
+                    counts[0] = GetNumberMonsInParty(parties[0]);
+                    parties[1] = GetClientParty(lowerScreen->pokemonCon, otherClient);
+                    counts[1] = GetNumberMonsInParty(parties[1]);
                 } else {
-                    parties[0] = GetClientParty(scd->pokeCon, otherClient);
-                    counts[0] = GetNumMonsInParty(parties[0]);
-                    parties[1] = GetClientParty(scd->pokeCon, playerClient);
-                    counts[1] = GetNumMonsInParty(parties[1]);
+                    parties[0] = GetClientParty(lowerScreen->pokemonCon, otherClient);
+                    counts[0] = GetNumberMonsInParty(parties[0]);
+                    parties[1] = GetClientParty(lowerScreen->pokemonCon, playerClient);
+                    counts[1] = GetNumberMonsInParty(parties[1]);
                 }
             } else {
-                parties[0] = scd->party;
-                counts[0] = GetNumMonsInParty(parties[0]);
+                parties[0] = lowerScreen->party;
+                counts[0] = GetNumberMonsInParty(parties[0]);
             }
             switch (style) {
             case BTL_STYLE_SINGLE:
-                mon = PokeCon_GetPosMonInner(scd->pokeCon, ViewPosToBattlePos(scd->mainModule, 0));
+                mon = PokemonCon_GetPositionMonInner(lowerScreen->pokemonCon,
+                                                     ViewPositionToBattlePosition(lowerScreen->mainModule, 0));
                 if (!IsFainted(mon)) {
                     param.species[0] = GetBattleMonSpecies(mon);
                     param.forms[0] = PokeParty_GetParam(BattleMon_GetViewSrcData(mon), PKM_PARAM_FORM, NULL);
@@ -795,7 +810,8 @@ static BOOL BtlvScd_CommandInit(s32 *seq, void *arg) {
                 }
                 break;
             case BTL_STYLE_TRIPLE:
-                mon = PokeCon_GetPosMonInner(scd->pokeCon, ViewPosToBattlePos(scd->mainModule, 6));
+                mon = PokemonCon_GetPositionMonInner(lowerScreen->pokemonCon,
+                                                     ViewPositionToBattlePosition(lowerScreen->mainModule, 6));
                 if (!IsFainted(mon)) {
                     param.species[2] = GetBattleMonSpecies(mon);
                     param.forms[2] = PokeParty_GetParam(BattleMon_GetViewSrcData(mon), PKM_PARAM_FORM, NULL);
@@ -804,13 +820,15 @@ static BOOL BtlvScd_CommandInit(s32 *seq, void *arg) {
                 // fall through
             case BTL_STYLE_DOUBLE:
             case BTL_STYLE_ROTATION:
-                mon = PokeCon_GetPosMonInner(scd->pokeCon, ViewPosToBattlePos(scd->mainModule, 2));
+                mon = PokemonCon_GetPositionMonInner(lowerScreen->pokemonCon,
+                                                     ViewPositionToBattlePosition(lowerScreen->mainModule, 2));
                 if (!IsFainted(mon)) {
                     param.species[0] = GetBattleMonSpecies(mon);
                     param.forms[0] = PokeParty_GetParam(BattleMon_GetViewSrcData(mon), PKM_PARAM_FORM, NULL);
                     param.sexes[0] = GetBattleMonStat(mon, BATTLEMON_GENDER);
                 }
-                mon = PokeCon_GetPosMonInner(scd->pokeCon, ViewPosToBattlePos(scd->mainModule, 4));
+                mon = PokemonCon_GetPositionMonInner(lowerScreen->pokemonCon,
+                                                     ViewPositionToBattlePosition(lowerScreen->mainModule, 4));
                 if (!IsFainted(mon)) {
                     param.species[1] = GetBattleMonSpecies(mon);
                     param.forms[1] = PokeParty_GetParam(BattleMon_GetViewSrcData(mon), PKM_PARAM_FORM, NULL);
@@ -822,18 +840,18 @@ static BOOL BtlvScd_CommandInit(s32 *seq, void *arg) {
             u8 firstClient;
             u8 secondClient;
 
-            if (BtlSetup_GetBattleType(scd->mainModule) == BTL_TYPE_WILD ||
-                BtlSetup_GetBattleType(scd->mainModule) == BTL_TYPE_CAPTURE_DEMO) {
+            if (BtlSetup_GetBattleType(lowerScreen->mainModule) == BTL_TYPE_WILD ||
+                BtlSetup_GetBattleType(lowerScreen->mainModule) == BTL_TYPE_CAPTURE_DEMO) {
                 break;
             }
-            firstClient = GetPlayerOpponentClientID(scd->mainModule, 0);
-            secondClient = GetPlayerOpponentClientID(scd->mainModule, 1);
+            firstClient = GetPlayerOpponentClientID(lowerScreen->mainModule, 0);
+            secondClient = GetPlayerOpponentClientID(lowerScreen->mainModule, 1);
             param.secondRow = TRUE;
-            parties[0] = GetClientParty(scd->pokeCon, firstClient);
-            counts[0] = GetNumMonsInParty(parties[0]);
+            parties[0] = GetClientParty(lowerScreen->pokemonCon, firstClient);
+            counts[0] = GetNumberMonsInParty(parties[0]);
             if (style == BTL_STYLE_DOUBLE && firstClient != secondClient) {
-                parties[1] = GetClientParty(scd->pokeCon, secondClient);
-                counts[1] = GetNumMonsInParty(parties[1]);
+                parties[1] = GetClientParty(lowerScreen->pokemonCon, secondClient);
+                counts[1] = GetNumberMonsInParty(parties[1]);
             }
         }
         if (parties[1] == NULL) {
@@ -872,24 +890,24 @@ static BOOL BtlvScd_CommandInit(s32 *seq, void *arg) {
             }
         }
     }
-    param.laterPoke = scd->slot;
-    param.ballSlide = BattleClient_GetWeather(scd->client);
-    BtlvInput_SetScreen(scd->input, BTLV_INPUT_SCREEN_COMMAND, &param);
+    param.laterPokemon = lowerScreen->slot;
+    param.ballSlide = BattleClient_GetWeather(lowerScreen->client);
+    BtlvInput_SetScreen(lowerScreen->input, BATTLE_VIEW_INPUT_SCREEN_COMMAND, &param);
     return TRUE;
 }
 
-static BOOL BtlvScd_CommandMain(s32 *seq, void *arg) {
-    BtlvScd *scd = arg;
+static BOOL BattleViewLowerScreen_CommandMain(s32 *seq, void *arg) {
+    BtlvScd *lowerScreen = arg;
     s32 input;
 
     switch (*seq) {
-    case COMMAND_SEQ_SELECT:
-        input = BtlvInput_CheckInput(scd->input, &sCommandButtons, sCommandStops);
+    case COMMAND_SEQUENCE_SELECT:
+        input = BtlvInput_CheckInput(lowerScreen->input, &sCommandButtons, sCommandStops);
         if (input != TOUCH_RECT_NONE) {
-            scd->result = sCommandResults[input];
-            if (scd->result == BTLV_COMMAND_RUN) {
-                BattleAction_SetEscape(scd->action);
-                BtlvInput_SetScreen(scd->input, BTLV_INPUT_SCREEN_STANDBY, NULL);
+            lowerScreen->result = sCommandResults[input];
+            if (lowerScreen->result == BATTLE_VIEW_COMMAND_RUN) {
+                BattleAction_SetEscape(lowerScreen->action);
+                BtlvInput_SetScreen(lowerScreen->input, BTLV_INPUT_SCREEN_STANDBY, NULL);
                 BtlvEffect_GaugeAction(8);
                 BtlvEffect_StopIdleEffect();
                 (*seq)++;
@@ -898,8 +916,8 @@ static BOOL BtlvScd_CommandMain(s32 *seq, void *arg) {
             }
         }
         break;
-    case COMMAND_SEQ_WAIT_CLOSE:
-        if (!BtlvInput_IsBusy(scd->input)) {
+    case COMMAND_SEQUENCE_WAIT_CLOSE:
+        if (!BattleViewInput_IsBusy(lowerScreen->input)) {
             return TRUE;
         }
         break;
@@ -907,28 +925,28 @@ static BOOL BtlvScd_CommandMain(s32 *seq, void *arg) {
     return FALSE;
 }
 
-static BOOL BtlvScd_FingerDemoMain(s32 *seq, void *arg) {
-    BtlvScd *scd = arg;
-    BOOL done = BtlvInput_FingerDemoMain(scd->input);
+static BOOL BattleViewLowerScreen_FingerDemoMain(s32 *seq, void *arg) {
+    BtlvScd *lowerScreen = arg;
+    BOOL done = BattleViewInput_FingerDemoMain(lowerScreen->input);
 
     if (done == TRUE) {
-        scd->result = 1;
+        lowerScreen->result = 1;
     }
     return done;
 }
 
-static BOOL BtlvScd_MoveInit(s32 *seq, void *arg) {
-    BtlvScd *scd = arg;
-    BtlvInputMoveParam param;
+static BOOL BattleViewLowerScreen_MoveInit(s32 *seq, void *arg) {
+    BtlvScd *lowerScreen = arg;
+    BattleViewInputMoveParam param;
     u16 count;
     u16 i;
     u8 pp;
     u8 maxPP;
 
-    count = GetBattleMonMoveCount(scd->mon);
-    param.noMoveInfo = TransformCheck(scd->mon);
+    count = GetBattleMonMoveCount(lowerScreen->mon);
+    param.noMoveInfo = TransformCheck(lowerScreen->mon);
     for (i = 0; i < count; i++) {
-        param.moves[i] = BattleMon_GetMoveInfo(scd->mon, i, &pp, &maxPP);
+        param.moves[i] = BattleMon_GetMoveInfo(lowerScreen->mon, i, &pp, &maxPP);
         param.pp[i] = pp;
         param.maxPP[i] = maxPP;
     }
@@ -937,79 +955,82 @@ static BOOL BtlvScd_MoveInit(s32 *seq, void *arg) {
         param.pp[i] = 0;
         param.maxPP[i] = 0;
     }
-    param.pos =
-        BattlePosToViewPos(scd->mainModule, MonIDToBattlePos(scd->mainModule, scd->pokeCon, GetMonID(scd->mon)));
-    BtlvInput_SetScreen(scd->input, BTLV_INPUT_SCREEN_MOVES, &param);
+    param.pos = BattlePositionToViewPosition(
+        lowerScreen->mainModule,
+        MonIDToBattlePosition(lowerScreen->mainModule, lowerScreen->pokemonCon, GetMonID(lowerScreen->mon)));
+    BtlvInput_SetScreen(lowerScreen->input, BATTLE_VIEW_INPUT_SCREEN_MOVES, &param);
     return TRUE;
 }
 
-static BOOL BtlvScd_MoveMain(s32 *seq, void *arg) {
-    BtlvScd *scd = arg;
+static BOOL BattleViewLowerScreen_MoveMain(s32 *seq, void *arg) {
+    BtlvScd *lowerScreen = arg;
     const BtlvInputButtonSet *set;
     const BtlvInputKeyStop *stops;
     s32 input;
     u8 pos;
     BOOL flagged;
 
-    pos = BattlePosToViewPos(scd->mainModule, MonIDToBattlePos(scd->mainModule, scd->pokeCon, GetMonID(scd->mon)));
-    if (BtlSetup_GetBattleStyle(scd->mainModule) == BTL_STYLE_TRIPLE && pos != BTLV_MCSS_POS_PLAYER_2) {
+    pos = BattlePositionToViewPosition(
+        lowerScreen->mainModule,
+        MonIDToBattlePosition(lowerScreen->mainModule, lowerScreen->pokemonCon, GetMonID(lowerScreen->mon)));
+    if (BtlSetup_GetBattleStyle(lowerScreen->mainModule) == BTL_STYLE_TRIPLE && pos != BTLV_MCSS_POS_PLAYER_2) {
         set = &sMoveButtonsShift;
     } else {
         set = &sMoveButtons;
     }
-    if (BtlSetup_GetBattleStyle(scd->mainModule) == BTL_STYLE_TRIPLE && pos != BTLV_MCSS_POS_PLAYER_2) {
+    if (BtlSetup_GetBattleStyle(lowerScreen->mainModule) == BTL_STYLE_TRIPLE && pos != BTLV_MCSS_POS_PLAYER_2) {
         stops = sMoveStopsShift;
     } else {
         stops = sMoveStops;
     }
-    input = BtlvInput_CheckInput(scd->input, set, stops);
+    input = BtlvInput_CheckInput(lowerScreen->input, set, stops);
     if (input != TOUCH_RECT_NONE) {
         flagged = (input & MOVE_BUTTON_L_HELD) != 0;
         input &= ~MOVE_BUTTON_L_HELD;
         if (input == MOVE_BUTTON_BACK) {
-            BattleAction_SetNull(scd->action);
+            BattleAction_SetNull(lowerScreen->action);
             return TRUE;
         }
-        if (input < GetBattleMonMoveCount(scd->mon)) {
-            BattleAction_SetFightParam(scd->action, MoveGetID(scd->mon, input), BTL_POS_NONE);
+        if (input < GetBattleMonMoveCount(lowerScreen->mon)) {
+            BattleAction_SetFightParam(lowerScreen->action, MoveGetID(lowerScreen->mon, input), BATTLE_POSITION_NONE);
             if (flagged) {
-                BattleAction_SetMoveInfoFlag(scd->action);
+                BattleAction_SetMoveInfoFlag(lowerScreen->action);
             }
             return TRUE;
         }
-        if (BtlSetup_GetBattleStyle(scd->mainModule) == BTL_STYLE_TRIPLE && input == MOVE_BUTTON_SHIFT) {
-            BattleAction_SetShift(scd->action);
+        if (BtlSetup_GetBattleStyle(lowerScreen->mainModule) == BTL_STYLE_TRIPLE && input == MOVE_BUTTON_SHIFT) {
+            BattleAction_SetShift(lowerScreen->action);
             return TRUE;
         }
     }
     return FALSE;
 }
 
-static BOOL BtlvScd_RotationInit(s32 *seq, void *arg) {
-    BtlvScd *scd = arg;
-    BtlvInputRotationParam param;
+static BOOL BattleViewLowerScreen_RotationInit(s32 *seq, void *arg) {
+    BtlvScd *lowerScreen = arg;
+    BattleViewInputRotationParam param;
     int i;
     int j;
 
     for (i = 0; i < 3; i++) {
-        param.mons[i] = scd->targetParam->mons[i].mon;
+        param.mons[i] = lowerScreen->targetParam->mons[i].mon;
         for (j = 0; j < 4; j++) {
-            param.moveUsable[i][j] = scd->targetParam->mons[i].selectable[j];
+            param.moveUsable[i][j] = lowerScreen->targetParam->mons[i].selectable[j];
         }
     }
-    BtlvInput_SetScreen(scd->input, BTLV_INPUT_SCREEN_ROTATION, &param);
+    BtlvInput_SetScreen(lowerScreen->input, BATTLE_VIEW_INPUT_SCREEN_ROTATION, &param);
     return TRUE;
 }
 
-static BOOL BtlvScd_RotationMain(s32 *seq, void *arg) {
-    BtlvScd *scd = arg;
+static BOOL BattleViewLowerScreen_RotationMain(s32 *seq, void *arg) {
+    BtlvScd *lowerScreen = arg;
     u8 slot;
     s32 button;
     u16 move;
     BOOL flagged;
     BattleMon *mon;
 
-    if (BtlvInput_MoveScreenMain(scd->input, &slot, &button)) {
+    if (BattleViewInput_MoveScreenMain(lowerScreen->input, &slot, &button)) {
         flagged = (button & MOVE_BUTTON_L_HELD) != 0;
         button &= ~MOVE_BUTTON_L_HELD;
         if (button != MOVE_BUTTON_BACK) {
@@ -1017,60 +1038,65 @@ static BOOL BtlvScd_RotationMain(s32 *seq, void *arg) {
                 slot = 1;
             }
             if (button != MOVE_BUTTON_STRUGGLE) {
-                mon = scd->targetParam->mons[GetRotationInSlot(slot)].mon;
+                mon = lowerScreen->targetParam->mons[GetRotationInSlot(slot)].mon;
                 move = MoveGetID(mon, button);
             } else {
                 move = MOVE_STRUGGLE;
             }
-            BattleAction_SetRotationParam(&scd->targetParam->rotateAction, slot);
-            BattleAction_SetFightParam(&scd->targetParam->action, move, BTL_POS_NONE);
-            BattleAction_SetFightParam(scd->action, move, BTL_POS_NONE);
+            BattleAction_SetRotationParam(&lowerScreen->targetParam->rotateAction, slot);
+            BattleAction_SetFightParam(&lowerScreen->targetParam->action, move, BATTLE_POSITION_NONE);
+            BattleAction_SetFightParam(lowerScreen->action, move, BATTLE_POSITION_NONE);
             if (flagged) {
-                BattleAction_SetMoveInfoFlag(scd->action);
+                BattleAction_SetMoveInfoFlag(lowerScreen->action);
             }
         } else if (button == MOVE_BUTTON_BACK) { // tested again, as the original does
-            BattleAction_SetNull(scd->action);
+            BattleAction_SetNull(lowerScreen->action);
         }
         return TRUE;
     }
     return FALSE;
 }
 
-static void BtlvScd_ClearTargetList(BtlvScdTargetList *list) {
+static void BattleViewLowerScreen_ClearTargetList(BattleViewLowerScreenTargetList *list) {
     MI_CpuFill8(list, 0, sizeof(*list));
 }
 
-static void BtlvScd_FillSelectTargets(BtlvScdTargetList *list, BtlMainModule *mainModule, u16 posFlags) {
-    list->selectCount = ExpandPosFlags(mainModule, posFlags, list->pos);
+static void BattleViewLowerScreen_FillSelectTargets(BattleViewLowerScreenTargetList *list, BtlMainModule *mainModule,
+                                                    u16 positionFlags) {
+    list->selectCount = ExpandPositionFlags(mainModule, positionFlags, list->pos);
 }
 
-static void BtlvScd_FillGroupTargets(BtlvScdTargetList *list, BtlMainModule *mainModule, u16 posFlags) {
-    list->count = ExpandPosFlags(mainModule, posFlags, list->pos);
+static void BattleViewLowerScreen_FillGroupTargets(BattleViewLowerScreenTargetList *list, BtlMainModule *mainModule,
+                                                   u16 positionFlags) {
+    list->count = ExpandPositionFlags(mainModule, positionFlags, list->pos);
     list->kind = TARGETS_GROUP;
 }
 
-static void BtlvScd_FillSideTargets(BtlvScdTargetList *list, BtlMainModule *mainModule, u16 posFlags) {
-    list->count = ExpandPosFlags(mainModule, posFlags, list->pos);
+static void BattleViewLowerScreen_FillSideTargets(BattleViewLowerScreenTargetList *list, BtlMainModule *mainModule,
+                                                  u16 positionFlags) {
+    list->count = ExpandPositionFlags(mainModule, positionFlags, list->pos);
     list->kind = TARGETS_SIDE;
 }
 
 // Adds the far positions that a move of a triple battle reaches
-static void BtlvScd_AddFarTargets(BtlvScdTargetList *list, BtlMainModule *mainModule, u16 move, u8 pos) {
+static void BattleViewLowerScreen_AddFarTargets(BattleViewLowerScreenTargetList *list, BtlMainModule *mainModule,
+                                                u16 move, u8 pos) {
     u8 far;
 
     if (BtlSetup_GetBattleStyle(mainModule) == BTL_STYLE_TRIPLE && getMoveFlag(move, 0xb) &&
-        GetNonAdjacentOpponentPos(pos, &far)) {
+        GetNonAdjacentOpponentPosition(pos, &far)) {
         list->pos[list->selectCount++] = far;
-        list->pos[list->selectCount++] = GetFacingPos(BTL_STYLE_TRIPLE, far);
+        list->pos[list->selectCount++] = GetFacingPosition(BTL_STYLE_TRIPLE, far);
     }
 }
 
 // Whether the target screen's button is one of the targets, and its position
-static BOOL BtlvScd_GetTargetPos(BtlvScdTargetList *list, u32 button, BtlMainModule *mainModule, u8 *outPos) {
+static BOOL BattleViewLowerScreen_GetTargetPosition(BattleViewLowerScreenTargetList *list, u32 button,
+                                                    BtlMainModule *mainModule, u8 *outPos) {
     u8 i;
 
     if (list->selectCount != 0) {
-        *outPos = ViewPosToBattlePos(mainModule, sTargetButtonViewPos[button]);
+        *outPos = ViewPositionToBattlePosition(mainModule, sTargetButtonViewPosition[button]);
         for (i = 0; i < list->selectCount; i++) {
             if (*outPos == list->pos[i]) {
                 return TRUE;
@@ -1078,30 +1104,31 @@ static BOOL BtlvScd_GetTargetPos(BtlvScdTargetList *list, u32 button, BtlMainMod
         }
         return FALSE;
     }
-    *outPos = BTL_POS_NONE;
+    *outPos = BATTLE_POSITION_NONE;
     return TRUE;
 }
 
 // The callers pass the list's kind, which the code doesn't read
-static void BtlvScd_SetTargetScreen(const u8 *positions, u8 count, u32 kind, BtlvScd *scd) {
-    BtlvInputTargetParam param;
-    u16 move = scd->action->bits.move;
+static void BattleViewLowerScreen_SetTargetScreen(const u8 *positions, u8 count, u32 kind, BtlvScd *lowerScreen) {
+    BattleViewInputTargetParam param;
+    u16 move = lowerScreen->action->bits.move;
 
     MI_CpuClear16(&param, sizeof(param));
-    param.attackerPos =
-        BattlePosToViewPos(scd->mainModule, MonIDToBattlePos(scd->mainModule, scd->pokeCon, GetMonID(scd->mon)));
+    param.attackerPos = BattlePositionToViewPosition(
+        lowerScreen->mainModule,
+        MonIDToBattlePosition(lowerScreen->mainModule, lowerScreen->pokemonCon, GetMonID(lowerScreen->mon)));
     param.range = PML_MoveGetParam(move, MOVE_PARAM_TARGET);
     if (move == MOVE_CURSE) {
-        param.range = BtlCalc_GetCurseTarget(scd->mon);
+        param.range = BattleCalculation_GetCurseTarget(lowerScreen->mon);
     }
     if (param.range == MOVE_TARGET_SELECTED && getMoveFlag(move, 0xb)) {
         param.range = TARGET_RANGE_DISTANT;
     }
     while (count-- != 0) {
-        BattleMon *mon = PokeCon_GetPosMonInner(scd->pokeCon, *positions);
+        BattleMon *mon = PokemonCon_GetPositionMonInner(lowerScreen->pokemonCon, *positions);
         PartyPkm *pkm = BattleMon_GetViewSrcData(mon);
-        u8 index = BattlePosToViewPos(scd->mainModule, *positions) - 2;
-        BtlvInputTargetEntry *entry = &param.mons[index];
+        u8 index = BattlePositionToViewPosition(lowerScreen->mainModule, *positions) - 2;
+        BattleViewInputTargetEntry *entry = &param.mons[index];
 
         entry->hp = GetBattleMonStat(mon, BATTLEMON_HP);
         entry->selectable = TRUE;
@@ -1110,9 +1137,9 @@ static void BtlvScd_SetTargetScreen(const u8 *positions, u8 count, u32 kind, Btl
             entry->pkm = pkm;
             entry->maxHp = GetBattleMonStat(mon, BATTLEMON_HP + 1);
             if (PokeParty_GetParam(BattleMon_GetViewSrcData(mon), PKM_PARAM_SHOW_SEX, NULL) == 0) {
-                entry->msgForm = 2;
+                entry->messageForm = 2;
             } else {
-                entry->msgForm = PokeParty_GetSex(BattleMon_GetViewSrcData(mon));
+                entry->messageForm = PokeParty_GetSex(BattleMon_GetViewSrcData(mon));
             }
             if (GetBattleMonStatus(mon) != 0) {
                 entry->iconAnim = 3;
@@ -1124,48 +1151,49 @@ static void BtlvScd_SetTargetScreen(const u8 *positions, u8 count, u32 kind, Btl
         }
         positions++;
     }
-    BtlvInput_SetScreen(scd->input, BTLV_INPUT_SCREEN_TARGET, &param);
+    BtlvInput_SetScreen(lowerScreen->input, BATTLE_VIEW_INPUT_SCREEN_TARGET, &param);
 }
 
-static void BtlvScd_ShowTargetScreen(BtlvScdTargetList *list, BtlvScd *scd) {
+static void BattleViewLowerScreen_ShowTargetScreen(BattleViewLowerScreenTargetList *list, BtlvScd *lowerScreen) {
     if (list->selectCount != 0) {
-        BtlvScd_SetTargetScreen(list->pos, list->selectCount, TARGETS_SELECT, scd);
+        BattleViewLowerScreen_SetTargetScreen(list->pos, list->selectCount, TARGETS_SELECT, lowerScreen);
     } else if (list->kind == TARGETS_GROUP) {
-        BtlvScd_SetTargetScreen(list->pos, list->count, TARGETS_GROUP, scd);
+        BattleViewLowerScreen_SetTargetScreen(list->pos, list->count, TARGETS_GROUP, lowerScreen);
     } else {
-        BtlvScd_SetTargetScreen(list->pos, list->count, TARGETS_SIDE, scd);
+        BattleViewLowerScreen_SetTargetScreen(list->pos, list->count, TARGETS_SIDE, lowerScreen);
     }
 }
 
-BOOL BtlvScd_IsTargetChosen(BtlvScd *scd) {
-    return scd->targetChosen;
+BOOL BattleViewLowerScreen_IsTargetChosen(BtlvScd *lowerScreen) {
+    return lowerScreen->targetChosen;
 }
 
-static BOOL BtlvScd_TargetInit(s32 *seq, void *arg) {
-    BtlvScd *scd = arg;
+static BOOL BattleViewLowerScreen_TargetInit(s32 *seq, void *arg) {
+    BtlvScd *lowerScreen = arg;
 
-    BtlvScd_BuildTargetList(&scd->targets, scd);
-    if (BtlSetup_GetBattleStyle(scd->mainModule) == BTL_STYLE_TRIPLE) {
-        u8 target = BTL_POS_NONE;
+    BattleViewLowerScreen_BuildTargetList(&lowerScreen->targets, lowerScreen);
+    if (BtlSetup_GetBattleStyle(lowerScreen->mainModule) == BTL_STYLE_TRIPLE) {
+        u8 target = BATTLE_POSITION_NONE;
 
-        if (scd->targets.selectCount != 0) {
-            target =
-                GetAdjacentOpponentData(MonIDToBattlePos(scd->mainModule, scd->pokeCon, GetMonID(scd->mon)))->list1[0];
+        if (lowerScreen->targets.selectCount != 0) {
+            target = GetAdjacentOpponentData(MonIDToBattlePosition(lowerScreen->mainModule, lowerScreen->pokemonCon,
+                                                                   GetMonID(lowerScreen->mon)))
+                         ->list1[0];
         }
-        BattleAction_SetFightParam(scd->action, scd->action->bits.move, target);
-        scd->targetChosen = TRUE;
+        BattleAction_SetFightParam(lowerScreen->action, lowerScreen->action->bits.move, target);
+        lowerScreen->targetChosen = TRUE;
     }
-    BtlvScd_ShowTargetScreen(&scd->targets, scd);
-    scd->targetChosen = FALSE;
-    scd->moveRange = PML_MoveGetParam(scd->action->bits.move, MOVE_PARAM_TARGET);
-    if (scd->action->bits.move == MOVE_CURSE) {
-        scd->moveRange = BtlCalc_GetCurseTarget(scd->mon);
+    BattleViewLowerScreen_ShowTargetScreen(&lowerScreen->targets, lowerScreen);
+    lowerScreen->targetChosen = FALSE;
+    lowerScreen->moveRange = PML_MoveGetParam(lowerScreen->action->bits.move, MOVE_PARAM_TARGET);
+    if (lowerScreen->action->bits.move == MOVE_CURSE) {
+        lowerScreen->moveRange = BattleCalculation_GetCurseTarget(lowerScreen->mon);
     }
     return TRUE;
 }
 
-static BOOL BtlvScd_TargetMain(s32 *seq, void *arg) {
-    BtlvScd *scd = arg;
+static BOOL BattleViewLowerScreen_TargetMain(s32 *seq, void *arg) {
+    BtlvScd *lowerScreen = arg;
     const BtlvInputButtonSet *set;
     const BtlvInputKeyStop *stops;
     u8 pos;
@@ -1176,31 +1204,34 @@ static BOOL BtlvScd_TargetMain(s32 *seq, void *arg) {
     s32 input;
 
     if (*seq == 0) {
-        pos = BattlePosToViewPos(scd->mainModule, MonIDToBattlePos(scd->mainModule, scd->pokeCon, GetMonID(scd->mon)));
-        range = scd->moveRange;
+        pos = BattlePositionToViewPosition(
+            lowerScreen->mainModule,
+            MonIDToBattlePosition(lowerScreen->mainModule, lowerScreen->pokemonCon, GetMonID(lowerScreen->mon)));
+        range = lowerScreen->moveRange;
         index = (pos - 2) / 2;
-        if (BtlSetup_GetBattleStyle(scd->mainModule) != BTL_STYLE_TRIPLE) {
+        if (BtlSetup_GetBattleStyle(lowerScreen->mainModule) != BTL_STYLE_TRIPLE) {
             set = sTargetButtonSetsDouble[index][range];
-            stops = BTLV_SCD_TARGET_STOPS_DOUBLE[index][range];
+            stops = BATTLE_VIEW_LOWER_SCREEN_TARGET_STOPS_DOUBLE[index][range];
             cancel = TARGET_BUTTON_BACK_DOUBLE;
         } else {
-            if (range == MOVE_TARGET_SELECTED && getMoveFlag(scd->action->bits.move, 0xb)) {
+            if (range == MOVE_TARGET_SELECTED && getMoveFlag(lowerScreen->action->bits.move, 0xb)) {
                 range = TARGET_RANGE_DISTANT;
             }
             set = sTargetButtonSetsTriple[index][range];
-            stops = BTLV_SCD_TARGET_STOPS_TRIPLE[index][range];
+            stops = BATTLE_VIEW_LOWER_SCREEN_TARGET_STOPS_TRIPLE[index][range];
             cancel = TARGET_BUTTON_BACK_TRIPLE;
         }
-        input = BtlvInput_CheckInput(scd->input, set, stops);
+        input = BtlvInput_CheckInput(lowerScreen->input, set, stops);
         if (input != -1) {
             if (input != cancel) {
-                if (BtlvScd_GetTargetPos(&scd->targets, input, scd->mainModule, &target)) {
-                    BattleAction_SetFightParam(scd->action, scd->action->bits.move, target);
-                    scd->targetChosen = TRUE;
+                if (BattleViewLowerScreen_GetTargetPosition(&lowerScreen->targets, input, lowerScreen->mainModule,
+                                                            &target)) {
+                    BattleAction_SetFightParam(lowerScreen->action, lowerScreen->action->bits.move, target);
+                    lowerScreen->targetChosen = TRUE;
                     return TRUE;
                 }
             } else {
-                scd->targetChosen = FALSE;
+                lowerScreen->targetChosen = FALSE;
                 return TRUE;
             }
         }
@@ -1208,63 +1239,73 @@ static BOOL BtlvScd_TargetMain(s32 *seq, void *arg) {
     return FALSE;
 }
 
-static void BtlvScd_BuildTargetList(BtlvScdTargetList *list, BtlvScd *scd) {
-    u16 move = scd->action->bits.move;
+static void BattleViewLowerScreen_BuildTargetList(BattleViewLowerScreenTargetList *list, BtlvScd *lowerScreen) {
+    u16 move = lowerScreen->action->bits.move;
     u32 range = PML_MoveGetParam(move, MOVE_PARAM_TARGET);
-    u8 pos = MonIDToBattlePos(scd->mainModule, scd->pokeCon, GetMonID(scd->mon));
+    u8 pos = MonIDToBattlePosition(lowerScreen->mainModule, lowerScreen->pokemonCon, GetMonID(lowerScreen->mon));
 
-    BtlvScd_ClearTargetList(list);
+    BattleViewLowerScreen_ClearTargetList(list);
     if (move == MOVE_CURSE) {
-        range = BtlCalc_GetCurseTarget(scd->mon);
+        range = BattleCalculation_GetCurseTarget(lowerScreen->mon);
     }
     switch (range) {
     case MOVE_TARGET_SELECTED:
-        BtlvScd_FillSelectTargets(list, scd->mainModule, BTL_EXPOS_FLAGS(BTL_EXPOS_ADJACENT_OTHERS, pos));
-        BtlvScd_AddFarTargets(list, scd->mainModule, move, pos);
+        BattleViewLowerScreen_FillSelectTargets(list, lowerScreen->mainModule,
+                                                BATTLE_EXPOS_FLAGS(BATTLE_EXPOS_ADJACENT_OTHERS, pos));
+        BattleViewLowerScreen_AddFarTargets(list, lowerScreen->mainModule, move, pos);
         break;
     case MOVE_TARGET_FOE:
-        BtlvScd_FillSelectTargets(list, scd->mainModule, BTL_EXPOS_FLAGS(BTL_EXPOS_ADJACENT_FOES, pos));
-        BtlvScd_AddFarTargets(list, scd->mainModule, move, pos);
+        BattleViewLowerScreen_FillSelectTargets(list, lowerScreen->mainModule,
+                                                BATTLE_EXPOS_FLAGS(BATTLE_EXPOS_ADJACENT_FOES, pos));
+        BattleViewLowerScreen_AddFarTargets(list, lowerScreen->mainModule, move, pos);
         break;
     case MOVE_TARGET_USER_OR_ALLY:
-        BtlvScd_FillSelectTargets(list, scd->mainModule, BTL_EXPOS_FLAGS(BTL_EXPOS_ADJACENT_SIDE, pos));
+        BattleViewLowerScreen_FillSelectTargets(list, lowerScreen->mainModule,
+                                                BATTLE_EXPOS_FLAGS(BATTLE_EXPOS_ADJACENT_SIDE, pos));
         break;
     case MOVE_TARGET_ALLY:
-        BtlvScd_FillSelectTargets(list, scd->mainModule, BTL_EXPOS_FLAGS(BTL_EXPOS_ADJACENT_ALLIES, pos));
+        BattleViewLowerScreen_FillSelectTargets(list, lowerScreen->mainModule,
+                                                BATTLE_EXPOS_FLAGS(BATTLE_EXPOS_ADJACENT_ALLIES, pos));
         break;
     case MOVE_TARGET_ADJACENT_FOES:
-        BtlvScd_FillGroupTargets(list, scd->mainModule, BTL_EXPOS_FLAGS(BTL_EXPOS_ADJACENT_FOES, pos));
+        BattleViewLowerScreen_FillGroupTargets(list, lowerScreen->mainModule,
+                                               BATTLE_EXPOS_FLAGS(BATTLE_EXPOS_ADJACENT_FOES, pos));
         break;
     case MOVE_TARGET_ALL_ADJACENT:
-        BtlvScd_FillGroupTargets(list, scd->mainModule, BTL_EXPOS_FLAGS(BTL_EXPOS_ADJACENT_OTHERS, pos));
+        BattleViewLowerScreen_FillGroupTargets(list, lowerScreen->mainModule,
+                                               BATTLE_EXPOS_FLAGS(BATTLE_EXPOS_ADJACENT_OTHERS, pos));
         break;
     case MOVE_TARGET_USER:
     case MOVE_TARGET_RANDOM_FOE:
-        BtlvScd_FillGroupTargets(list, scd->mainModule, BTL_EXPOS_FLAGS(BTL_EXPOS_SELF, pos));
+        BattleViewLowerScreen_FillGroupTargets(list, lowerScreen->mainModule,
+                                               BATTLE_EXPOS_FLAGS(BATTLE_EXPOS_SELF, pos));
         break;
     case MOVE_TARGET_USER_PARTY:
     case MOVE_TARGET_USER_SIDE:
-        BtlvScd_FillSideTargets(list, scd->mainModule, BTL_EXPOS_FLAGS(BTL_EXPOS_ALL_SIDE, pos));
+        BattleViewLowerScreen_FillSideTargets(list, lowerScreen->mainModule,
+                                              BATTLE_EXPOS_FLAGS(BATTLE_EXPOS_ALL_SIDE, pos));
         break;
     case MOVE_TARGET_FOE_SIDE:
-        BtlvScd_FillSideTargets(list, scd->mainModule, BTL_EXPOS_FLAGS(BTL_EXPOS_ALL_FOES, pos));
+        BattleViewLowerScreen_FillSideTargets(list, lowerScreen->mainModule,
+                                              BATTLE_EXPOS_FLAGS(BATTLE_EXPOS_ALL_FOES, pos));
         break;
     case MOVE_TARGET_ALL:
     case MOVE_TARGET_FIELD:
-        BtlvScd_FillSideTargets(list, scd->mainModule, BTL_EXPOS_FLAGS(BTL_EXPOS_ALL, pos));
+        BattleViewLowerScreen_FillSideTargets(list, lowerScreen->mainModule, BATTLE_EXPOS_FLAGS(BATTLE_EXPOS_ALL, pos));
         break;
     case MOVE_TARGET_DEPENDS:
-        BtlvScd_FillGroupTargets(list, scd->mainModule, BTL_EXPOS_FLAGS(BTL_EXPOS_SELF, pos));
+        BattleViewLowerScreen_FillGroupTargets(list, lowerScreen->mainModule,
+                                               BATTLE_EXPOS_FLAGS(BATTLE_EXPOS_SELF, pos));
         break;
     }
 }
 
-void BtlvScd_ShowRotationScreen(BtlvScd *scd, BtlvInputRotationParam *param) {
-    BtlvInput_SetScreen(scd->input, BTLV_INPUT_SCREEN_ROTATION, param);
+void BattleViewLowerScreen_ShowRotationScreen(BtlvScd *lowerScreen, BattleViewInputRotationParam *param) {
+    BtlvInput_SetScreen(lowerScreen->input, BATTLE_VIEW_INPUT_SCREEN_ROTATION, param);
 }
 
-BOOL BtlvScd_PollRotationInput(BtlvScd *scd, u8 *button) {
-    s32 input = BtlvInput_CheckInput(scd->input, NULL, NULL);
+BOOL BattleViewLowerScreen_PollRotationInput(BtlvScd *lowerScreen, u8 *button) {
+    s32 input = BtlvInput_CheckInput(lowerScreen->input, NULL, NULL);
 
     if (input != -1) {
         *button = input;
@@ -1273,32 +1314,32 @@ BOOL BtlvScd_PollRotationInput(BtlvScd *scd, u8 *button) {
     return FALSE;
 }
 
-void BtlvScd_HideRotationScreen(BtlvScd *scd) {
-    BtlvInput_SetScreen(scd->input, BTLV_INPUT_SCREEN_STANDBY, NULL);
+void BattleViewLowerScreen_HideRotationScreen(BtlvScd *lowerScreen) {
+    BtlvInput_SetScreen(lowerScreen->input, BTLV_INPUT_SCREEN_STANDBY, NULL);
     BtlvEffect_GaugeAction(8);
     BtlvEffect_StopIdleEffect();
 }
 
-void BtlvScd_ShowYesNo(BtlvScd *scd, void *param) {
-    BtlvInput_SetScreen(scd->input, BTLV_INPUT_SCREEN_YES_NO, param);
-    scd->yesNoSeq = YES_NO_SEQ_SELECT;
+void BattleViewLowerScreen_ShowYesNumber(BtlvScd *lowerScreen, void *param) {
+    BtlvInput_SetScreen(lowerScreen->input, BTLV_INPUT_SCREEN_YES_NO, param);
+    lowerScreen->yesNoSeq = YES_NO_SEQUENCE_SELECT;
 }
 
-BOOL BtlvScd_PollYesNo(BtlvScd *scd, u32 *answer) {
+BOOL BattleViewLowerScreen_PollYesNumber(BtlvScd *lowerScreen, u32 *answer) {
     s32 input;
 
-    switch (scd->yesNoSeq) {
-    case YES_NO_SEQ_SELECT:
-        input = BtlvInput_CheckInput(scd->input, &sYesNoButtons, sYesNoStops);
+    switch (lowerScreen->yesNoSeq) {
+    case YES_NO_SEQUENCE_SELECT:
+        input = BtlvInput_CheckInput(lowerScreen->input, &sYesNoButtons, sYesNoStops);
         if (input != -1) {
-            scd->answer = input;
-            BtlvInput_SetScreen(scd->input, BTLV_INPUT_SCREEN_STANDBY, NULL);
-            scd->yesNoSeq++;
+            lowerScreen->answer = input;
+            BtlvInput_SetScreen(lowerScreen->input, BTLV_INPUT_SCREEN_STANDBY, NULL);
+            lowerScreen->yesNoSeq++;
         }
         break;
-    case YES_NO_SEQ_WAIT_CLOSE:
-        if (!BtlvInput_IsBusy(scd->input)) {
-            *answer = scd->answer;
+    case YES_NO_SEQUENCE_WAIT_CLOSE:
+        if (!BattleViewInput_IsBusy(lowerScreen->input)) {
+            *answer = lowerScreen->answer;
             return TRUE;
         }
         break;
@@ -1306,58 +1347,58 @@ BOOL BtlvScd_PollYesNo(BtlvScd *scd, u32 *answer) {
     return FALSE;
 }
 
-u8 *BtlvScd_GetKeyCursorFlag(BtlvScd *scd) {
-    return &scd->keyCursorFlag;
+u8 *BattleViewLowerScreen_GetKeyCursorFlag(BtlvScd *lowerScreen) {
+    return &lowerScreen->keyCursorFlag;
 }
 
-void BtlvScd_ForceQuitInput(BtlvScd *scd) {
-    if (!scd->forceQuit) {
-        scd->step = FORCE_QUIT_STEP_WAIT_INPUT;
-        scd->forceQuit = TRUE;
+void BattleViewLowerScreen_ForceQuitInput(BtlvScd *lowerScreen) {
+    if (!lowerScreen->forceQuit) {
+        lowerScreen->step = FORCE_QUIT_STEP_WAIT_INPUT;
+        lowerScreen->forceQuit = TRUE;
     }
 }
 
-BOOL BtlvScd_IsForceQuitInputDone(BtlvScd *scd) {
-    switch (scd->step) {
+BOOL BattleViewLowerScreen_IsForceQuitInputDone(BtlvScd *lowerScreen) {
+    switch (lowerScreen->step) {
     case FORCE_QUIT_STEP_WAIT_INPUT:
-        if (!BtlvInput_IsBusy(scd->input)) {
-            scd->step++;
+        if (!BattleViewInput_IsBusy(lowerScreen->input)) {
+            lowerScreen->step++;
         }
         break;
     case FORCE_QUIT_STEP_CLOSE:
-        BtlvInput_SetScreen(scd->input, BTLV_INPUT_SCREEN_STANDBY, NULL);
+        BtlvInput_SetScreen(lowerScreen->input, BTLV_INPUT_SCREEN_STANDBY, NULL);
         BtlvEffect_GaugeAction(8);
         BtlvEffect_StopIdleEffect();
-        scd->step++;
+        lowerScreen->step++;
         break;
     case FORCE_QUIT_STEP_WAIT_CLOSE:
-        if (!BtlvInput_IsBusy(scd->input)) {
-            scd->step++;
+        if (!BattleViewInput_IsBusy(lowerScreen->input)) {
+            lowerScreen->step++;
         }
         break;
     case FORCE_QUIT_STEP_DONE:
-        scd->forceQuit = FALSE;
+        lowerScreen->forceQuit = FALSE;
         return TRUE;
     }
     return FALSE;
 }
 
-void BtlvScd_ShowRecorderScreen(BtlvScd *scd, void *param) {
-    BtlvInput_SetScreen(scd->input, BTLV_INPUT_SCREEN_RECORDER, param);
+void BattleViewLowerScreen_ShowRecorderScreen(BtlvScd *lowerScreen, void *param) {
+    BtlvInput_SetScreen(lowerScreen->input, BATTLE_VIEW_INPUT_SCREEN_RECORDER, param);
 }
 
-u32 BtlvScd_CheckRecorderInput(BtlvScd *scd) {
-    return BtlvInput_CheckInput(scd->input, &sRecorderButtons, sRecorderStops);
+u32 BattleViewLowerScreen_CheckRecorderInput(BtlvScd *lowerScreen) {
+    return BtlvInput_CheckInput(lowerScreen->input, &sRecorderButtons, sRecorderStops);
 }
 
-void BtlvScd_SetTypeIconVisible(BtlvScd *scd, BOOL visible, int index, int sequence) {
-    BtlvInput_SetTypeIconVisible(scd->input, visible, index, sequence);
+void BattleViewLowerScreen_SetTypeIconVisible(BtlvScd *lowerScreen, BOOL visible, int index, int sequence) {
+    BattleViewInput_SetTypeIconVisible(lowerScreen->input, visible, index, sequence);
 }
 
-u32 BtlvScd_GetTypeMask(BtlvScd *scd) {
-    return BtlvInput_GetTypeMask(scd->input);
+u32 BattleViewLowerScreen_GetTypeMask(BtlvScd *lowerScreen) {
+    return BattleViewInput_GetTypeMask(lowerScreen->input);
 }
 
-void BtlvScd_StartTypeIconAnim(BtlvScd *scd, int index) {
-    BtlvInput_StartTypeIconAnim(scd->input, index);
+void BattleViewLowerScreen_StartTypeIconAnim(BtlvScd *lowerScreen, int index) {
+    BattleViewInput_StartTypeIconAnim(lowerScreen->input, index);
 }

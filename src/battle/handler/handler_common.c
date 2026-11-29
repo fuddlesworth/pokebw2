@@ -14,11 +14,11 @@
 
 // Whether a mon is among the event's targets
 BOOL IsEventTargetMon(u32 monId) {
-    u32 count = BattleEventVar_GetValue(BTL_EVAR_TARGET_COUNT);
+    u32 count = BattleEventVar_GetValue(BATTLE_EVAR_TARGET_COUNT);
     u32 i;
 
     for (i = 0; i < count; i++) {
-        if (monId == BattleEventVar_GetValue(BTL_EVAR_TARGET_1 + i)) {
+        if (monId == BattleEventVar_GetValue(BATTLE_EVAR_TARGET_1 + i)) {
             return TRUE;
         }
     }
@@ -26,7 +26,7 @@ BOOL IsEventTargetMon(u32 monId) {
 }
 
 BOOL IsMonLastInTurnOrder(BtlServerFlow *flow, u8 monId) {
-    if (BtlServerFlow_IsLastToAct(flow, monId)) {
+    if (BattleServerFlow_IsLastToActor(flow, monId)) {
         return TRUE;
     }
     return FALSE;
@@ -68,7 +68,7 @@ BOOL IsItemUnremovable(BtlServerFlow *flow, u8 monId) {
 }
 
 BOOL IsWildOpponent(BtlServerFlow *flow, u8 monId) {
-    if (BtlServerFlow_GetBattleType(flow) == 0) {
+    if (BattleServerFlow_GetBattleType(flow) == 0) {
         u32 client = GetClientIDFromMonID(monId);
 
         // The original tests the client against 1 twice (`beq` to the next instruction, then `bne`), as two
@@ -106,26 +106,27 @@ BOOL IsItemSwapBlocked(BtlServerFlow *flow, u8 monId, u8 otherId) {
 
 // Magic Coat and Magic Bounce: bounce a status move that can be reflected back at its user
 void CommonMagicCoatCheckMoveEffect(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    u8 attacker = BattleEventVar_GetValue(BTL_EVAR_MON);
+    u8 attacker = BattleEventVar_GetValue(BATTLE_EVAR_MON);
 
     if (!IsAllyMonID(attacker, monId)) {
-        u16 move = BattleEventVar_GetValue(BTL_EVAR_MOVE);
+        u16 move = BattleEventVar_GetValue(BATTLE_EVAR_MOVE);
 
         if (PML_MoveGetQuality(move) == MOVE_QUALITY_SIDE && getMoveFlag(move, 4) &&
-            BattleEventVar_RewriteValue(BTL_EVAR_FAIL_CAUSE, 0x19)) {
-            BtlServerFlow_AddMagicCoatReflect(flow, monId, attacker);
+            BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_CAUSE, 0x19)) {
+            BattleServerFlow_AddMagicCoatReflect(flow, monId, attacker);
         }
     }
 }
 
 void CommonMagicCoatWait(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    if (monId == BattleEventVar_GetValue(BTL_EVAR_DEFENDER) && BattleEventVar_GetValue(BTL_EVAR_REFLECTED_FLAG) == 0 &&
-        !IsSemiInvulnMove(GetBattleMon(flow, monId)) && getMoveFlag(BattleEventVar_GetValue(BTL_EVAR_MOVE), 4) &&
-        BattleEventVar_RewriteValue(BTL_EVAR_NO_EFFECT_FLAG, 1)) {
-        u8 attacker = BattleEventVar_GetValue(BTL_EVAR_ATTACKER);
+    if (monId == BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER) &&
+        BattleEventVar_GetValue(BATTLE_EVAR_REFLECTED_FLAG) == 0 && !IsSemiInvulnMove(GetBattleMon(flow, monId)) &&
+        getMoveFlag(BattleEventVar_GetValue(BATTLE_EVAR_MOVE), 4) &&
+        BattleEventVar_RewriteValue(BATTLE_EVAR_NO_EFFECT_FLAG, 1)) {
+        u8 attacker = BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER);
 
-        BtlServerFlow_AddMagicCoatReflect(flow, monId, attacker);
-        BattleEventVar_RewriteValue(BTL_EVAR_FLAG, 1);
+        BattleServerFlow_AddMagicCoatReflect(flow, monId, attacker);
+        BattleEventVar_RewriteValue(BATTLE_EVAR_FLAG, 1);
     }
 }
 
@@ -133,28 +134,29 @@ void CommonMagicCoatWait(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s
 void CommonMoveProtectedMessage(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
     BattleHandlerMessageParam *param;
 
-    if (monId == BattleEventVar_GetValue(BTL_EVAR_MON) && !IsSemiInvulnMove(GetBattleMon(flow, monId))) {
-        param = BattleHandler_PushWork(flow, BTL_HANDLER_MESSAGE, monId);
-        BattleHandler_StrSetup(&param->string, 2, 0x2fc);
+    if (monId == BattleEventVar_GetValue(BATTLE_EVAR_MON) && !IsSemiInvulnMove(GetBattleMon(flow, monId))) {
+        param = BattleHandler_PushWork(flow, BATTLE_HANDLER_MESSAGE, monId);
+        BattleHandler_StringSetup(&param->string, 2, 0x2fc);
         BattleHandler_AddArg(&param->string, monId);
-        BattleHandler_AddArg(&param->string, BattleEventVar_GetValue(BTL_EVAR_MOVE));
+        BattleHandler_AddArg(&param->string, BattleEventVar_GetValue(BATTLE_EVAR_MOVE));
         BattleHandler_PopWork(flow, param);
     }
 }
 
 void MultiplyBasePower(u32 factor) {
-    factor *= BattleEventVar_GetValue(BTL_EVAR_POWER);
-    BattleEventVar_RewriteValue(BTL_EVAR_POWER, factor);
+    factor *= BattleEventVar_GetValue(BATTLE_EVAR_POWER);
+    BattleEventVar_RewriteValue(BATTLE_EVAR_POWER, factor);
 }
 
-void CommonRunCalcSkip(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
-    if (IsAllyMonID(BattleEventVar_GetValue(BTL_EVAR_MON), monId)) {
-        BattleEventVar_RewriteValue(BTL_EVAR_FLAG, 1);
+void CommonRunCalculationSkip(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work) {
+    if (IsAllyMonID(BattleEventVar_GetValue(BATTLE_EVAR_MON), monId)) {
+        BattleEventVar_RewriteValue(BATTLE_EVAR_FLAG, 1);
     }
 }
 
 BOOL CommonCheckRunMessage(BattleEventItem *item, BtlServerFlow *flow, u8 monId) {
-    if (IsAllyMonID(BattleEventVar_GetValue(BTL_EVAR_MON), monId) && BattleEventVar_RewriteValue(BTL_EVAR_FLAG, 1)) {
+    if (IsAllyMonID(BattleEventVar_GetValue(BATTLE_EVAR_MON), monId) &&
+        BattleEventVar_RewriteValue(BATTLE_EVAR_FLAG, 1)) {
         return TRUE;
     }
     return FALSE;

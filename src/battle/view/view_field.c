@@ -15,16 +15,16 @@
 #include "nitro/fx.h"
 #include "nnsys/g3d.h"
 
-#define BTLV_FIELD_RES_NONE 0xffff
+#define BATTLE_VIEW_FIELD_RESOURCE_NONE 0xffff
 
 // A field's resources in file 1 of archive 0x97: the model, then three animations, each by variant, the season or a
-// special form; BTLV_FIELD_RES_NONE for none
-typedef u16 BtlvFieldResIds[4][8];
+// special form; BATTLE_VIEW_FIELD_RESOURCE_NONE for none
+typedef u16 BattleViewFieldResourceIds[4][8];
 
-// How an animation runs; the field's are all FIELD_ANM_LOOP
+// How an animation runs; the field's are all FIELD_ANIM_LOOP
 enum {
-    FIELD_ANM_LOOP,  // every frame, at normal speed
-    FIELD_ANM_STEPS, // by speed while playing, for its frames
+    FIELD_ANIM_LOOP,  // every frame, at normal speed
+    FIELD_ANIM_STEPS, // by speed while playing, for its frames
 };
 
 // An animation's playback, 0x10 bytes
@@ -32,32 +32,32 @@ typedef struct {
     u32 mode;    // 0x0  FIELD_ANM_*
     u32 playing; // 0x4
     fx32 speed;  // 0x8
-    s32 frames;  // 0xc  FIELD_ANM_STEPS: the steps left
-} BtlvFieldAnm;
+    s32 frames;  // 0xc  FIELD_ANIM_STEPS: the steps left
+} BattleViewFieldAnim;
 
 // The field's work, 0x7c bytes
 struct BtlvField {
-    G3DResource *res;           // 0x00  the model and its textures
-    s32 anmCount;               // 0x04
-    BtlvFieldAnm *anmParams;    // 0x08
-    G3DResource **anmRes;       // 0x0c
-    G3DAnimation **anms;        // 0x10
-    G3DModel *mdl;              // 0x14
-    G3DActor *actor;            // 0x18
-    SRTMatrix status;           // 0x1c
-    BtlvTexPaletteFade palFade; // 0x58
+    G3DResource *res;                // 0x00  the model and its textures
+    s32 anmCount;                    // 0x04
+    BattleViewFieldAnim *animParams; // 0x08
+    G3DResource **anmRes;            // 0x0c
+    G3DAnimation **anms;             // 0x10
+    G3DModel *mdl;                   // 0x14
+    G3DActor *actor;                 // 0x18
+    SRTMatrix status;                // 0x1c
+    BtlvTexPaletteFade palFade;      // 0x58
     // 0x68
     u32 hidden : 1;
-    u32 pauseAnm : 1; // skips one animation step
-    u32 fieldId;      // 0x6c
-    HeapID heapId;    // 0x70
-    TCB *uploadTask;  // 0x74
-    u16 fieldParam;   // 0x78  the field in the low byte, the variant in the high one
+    u32 pauseAnim : 1; // skips one animation step
+    u32 fieldId;       // 0x6c
+    HeapID heapId;     // 0x70
+    TCB *uploadTask;   // 0x74
+    u16 fieldParam;    // 0x78  the field in the low byte, the variant in the high one
 };
 
-static void BtlvField_FreeAnms(BtlvField *field);
-static void BtlvField_UploadTexTask(TCB *tcb, void *data);
-static void BtlvField_FreeResources(BtlvField *field);
+static void BattleViewField_FreeAnms(BtlvField *field);
+static void BattleViewField_UploadTexTask(TCB *tcb, void *data);
+static void BattleViewField_FreeResources(BtlvField *field);
 
 // The variant of each value of a field parameter's high byte, as BtlvField_Create makes it: 0 for none, the others 3
 // more
@@ -66,7 +66,7 @@ static const u8 FIELD_PARAM_VARIANTS[] = { 0, 4, 5, 6, 7 };
 BtlvField *BtlvField_Create(BOOL unused, u8 fieldId, u8 variant, HeapID heapId, u32 studioMode, s32 fieldParam,
                             BOOL alternateFieldVariant) {
     BtlvField *field;
-    BtlvFieldResIds *table;
+    BattleViewFieldResourceIds *table;
     u32 palSize;
     int i;
     int j;
@@ -96,7 +96,7 @@ BtlvField *BtlvField_Create(BOOL unused, u8 fieldId, u8 variant, HeapID heapId, 
 
     field->heapId = heapId;
     field->fieldId = fieldId;
-    if (table[fieldId][0][variant] != BTLV_FIELD_RES_NONE) {
+    if (table[fieldId][0][variant] != BATTLE_VIEW_FIELD_RESOURCE_NONE) {
         field->res = GFL_G3DSysReadArcSysResource(ARCID_BTLV, table[fieldId][0][variant]);
     } else {
         field->res = GFL_G3DSysReadArcSysResource(ARCID_BTLV, table[fieldId][0][0]);
@@ -105,7 +105,7 @@ BtlvField *BtlvField_Create(BOOL unused, u8 fieldId, u8 variant, HeapID heapId, 
 
     field->anmCount = 0;
     for (i = 1; i < 4; i++) {
-        if (table[fieldId][i][variant] != BTLV_FIELD_RES_NONE) {
+        if (table[fieldId][i][variant] != BATTLE_VIEW_FIELD_RESOURCE_NONE) {
             field->anmCount++;
         }
     }
@@ -117,13 +117,13 @@ BtlvField *BtlvField_Create(BOOL unused, u8 fieldId, u8 variant, HeapID heapId, 
             GFL_HeapAllocate(field->heapId, field->anmCount * sizeof(G3DResource *), FALSE, "btlv_field.c", 0xc0);
         field->anms =
             GFL_HeapAllocate(field->heapId, field->anmCount * sizeof(G3DAnimation *), FALSE, "btlv_field.c", 0xc1);
-        field->anmParams =
-            GFL_HeapAllocate(field->heapId, field->anmCount * sizeof(BtlvFieldAnm), TRUE, "btlv_field.c", 0xc2);
+        field->animParams =
+            GFL_HeapAllocate(field->heapId, field->anmCount * sizeof(BattleViewFieldAnim), TRUE, "btlv_field.c", 0xc2);
         for (i = 1; i < 4; i++) {
-            if (table[fieldId][i][variant] != BTLV_FIELD_RES_NONE) {
+            if (table[fieldId][i][variant] != BATTLE_VIEW_FIELD_RESOURCE_NONE) {
                 field->anmRes[j] = GFL_G3DSysReadArcSysResource(ARCID_BTLV, table[fieldId][i][variant]);
                 field->anms[j] = GFL_G3DAnmCreate(field->mdl, field->anmRes[j], 0);
-                field->anmParams[j].mode = FIELD_ANM_LOOP;
+                field->animParams[j].mode = FIELD_ANIM_LOOP;
                 j++;
             }
         }
@@ -156,7 +156,7 @@ BtlvField *BtlvField_Create(BOOL unused, u8 fieldId, u8 variant, HeapID heapId, 
     return field;
 }
 
-static void BtlvField_FreeAnms(BtlvField *field) {
+static void BattleViewField_FreeAnms(BtlvField *field) {
     int i;
 
     GFL_G3DActorFree(field->actor);
@@ -165,31 +165,31 @@ static void BtlvField_FreeAnms(BtlvField *field) {
             GFL_G3DAnmFree(field->anms[i]);
             GFL_G3DResFree(field->anmRes[i]);
         }
-        GFL_HeapFree(field->anmParams);
+        GFL_HeapFree(field->animParams);
         GFL_HeapFree(field->anms);
         GFL_HeapFree(field->anmRes);
     }
 }
 
 void BtlvField_Reload(BtlvField *field, s32 fieldParam) {
-    BtlvFieldResIds *table;
+    BattleViewFieldResourceIds *table;
     u8 variant;
     u32 palSize;
     int i;
     int j;
 
-    BtlvField_FreeResources(field);
+    BattleViewField_FreeResources(field);
     table = GFL_ArcSysReadHeapNew(ARCID_BATTLE_BG_DATA, 1, HEAPID_TAIL(field->heapId));
     variant = FIELD_PARAM_VARIANTS[(fieldParam >> 8) & 0xff];
-    if (table[fieldParam & 0xff][0][variant] != BTLV_FIELD_RES_NONE) {
+    if (table[fieldParam & 0xff][0][variant] != BATTLE_VIEW_FIELD_RESOURCE_NONE) {
         field->res = GFL_G3DSysReadArcSysResource(ARCID_BTLV, table[fieldParam & 0xff][0][variant]);
     }
     GFL_G3DResSetupTexData(field->res);
-    field->uploadTask = GFL_VBlankTCBAdd(BtlvField_UploadTexTask, field, 10);
+    field->uploadTask = GFL_VBlankTCBAdd(BattleViewField_UploadTexTask, field, 10);
 
     field->anmCount = 0;
     for (i = 1; i < 4; i++) {
-        if (table[fieldParam & 0xff][i][variant] != BTLV_FIELD_RES_NONE) {
+        if (table[fieldParam & 0xff][i][variant] != BATTLE_VIEW_FIELD_RESOURCE_NONE) {
             field->anmCount++;
         }
     }
@@ -201,13 +201,13 @@ void BtlvField_Reload(BtlvField *field, s32 fieldParam) {
             GFL_HeapAllocate(field->heapId, field->anmCount * sizeof(G3DResource *), FALSE, "btlv_field.c", 0x1ca);
         field->anms =
             GFL_HeapAllocate(field->heapId, field->anmCount * sizeof(G3DAnimation *), FALSE, "btlv_field.c", 0x1cb);
-        field->anmParams =
-            GFL_HeapAllocate(field->heapId, field->anmCount * sizeof(BtlvFieldAnm), TRUE, "btlv_field.c", 0x1cc);
+        field->animParams =
+            GFL_HeapAllocate(field->heapId, field->anmCount * sizeof(BattleViewFieldAnim), TRUE, "btlv_field.c", 0x1cc);
         for (i = 1; i < 4; i++) {
-            if (table[fieldParam & 0xff][i][variant] != BTLV_FIELD_RES_NONE) {
+            if (table[fieldParam & 0xff][i][variant] != BATTLE_VIEW_FIELD_RESOURCE_NONE) {
                 field->anmRes[j] = GFL_G3DSysReadArcSysResource(ARCID_BTLV, table[fieldParam & 0xff][i][variant]);
                 field->anms[j] = GFL_G3DAnmCreate(field->mdl, field->anmRes[j], 0);
-                field->anmParams[j].mode = FIELD_ANM_LOOP;
+                field->animParams[j].mode = FIELD_ANIM_LOOP;
                 j++;
             }
         }
@@ -239,25 +239,25 @@ void BtlvField_Reload(BtlvField *field, s32 fieldParam) {
     field->fieldParam = fieldParam;
 }
 
-static void BtlvField_UploadTexTask(TCB *tcb, void *data) {
+static void BattleViewField_UploadTexTask(TCB *tcb, void *data) {
     BtlvField *field = data;
 
     GFL_G3DResUploadTexDataCore(field->res);
     GFL_TCBRemove(tcb);
 }
 
-static void BtlvField_FreeResources(BtlvField *field) {
+static void BattleViewField_FreeResources(BtlvField *field) {
     GFL_HeapFree(field->palFade.palettes[0]);
     GFL_HeapFree(field->palFade.palettes);
     GFL_HeapFree(field->palFade.resources);
-    BtlvField_FreeAnms(field);
+    BattleViewField_FreeAnms(field);
     GFL_G3DResFreeTexData(field->res);
     GFL_G3DMdlFree(field->mdl);
     GFL_G3DResFree(field->res);
 }
 
 void BtlvField_Delete(BtlvField *field) {
-    BtlvField_FreeAnms(field);
+    BattleViewField_FreeAnms(field);
     GFL_G3DMdlFree(field->mdl);
     GFL_G3DResFree(field->res);
     GFL_HeapFree(field->palFade.palettes[0]);
@@ -270,23 +270,23 @@ void BtlvField_Main(BtlvField *field) {
     int i;
     fx32 step;
 
-    if (field->pauseAnm) {
-        field->pauseAnm = FALSE;
+    if (field->pauseAnim) {
+        field->pauseAnim = FALSE;
         return;
     }
     if (field->anmCount != 0) {
         for (i = 0; i < field->anmCount; i++) {
             step = 0;
-            switch (field->anmParams[i].mode) {
-            case FIELD_ANM_LOOP:
+            switch (field->animParams[i].mode) {
+            case FIELD_ANIM_LOOP:
                 step = FX32_ONE;
                 break;
-            case FIELD_ANM_STEPS:
-                if (field->anmParams[i].playing == TRUE) {
-                    step = field->anmParams[i].speed;
-                    field->anmParams[i].frames--;
-                    if (field->anmParams[i].frames == 0) {
-                        field->anmParams[i].playing = FALSE;
+            case FIELD_ANIM_STEPS:
+                if (field->animParams[i].playing == TRUE) {
+                    step = field->animParams[i].speed;
+                    field->animParams[i].frames--;
+                    if (field->animParams[i].frames == 0) {
+                        field->animParams[i].playing = FALSE;
                     }
                 }
                 break;

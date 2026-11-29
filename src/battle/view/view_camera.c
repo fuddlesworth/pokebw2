@@ -19,9 +19,9 @@ struct BtlvCamera {
     u32 flags;              // 0x14  bit 0: the position moves, bit 1: the target moves, bit 2: a shake runs
     VecFx32 pos;            // 0x18
     VecFx32 target;         // 0x24
-    VecFx32 posGoal;        // 0x30
+    VecFx32 positionGoal;   // 0x30
     VecFx32 targetGoal;     // 0x3c
-    VecFx32 posStep;        // 0x48
+    VecFx32 positionStep;   // 0x48
     VecFx32 targetStep;     // 0x54
     VecFx32 shakeOffset;    // 0x60  added to both the position and the target
     s32 wait;               // 0x6c  frames until the next step
@@ -35,8 +35,8 @@ struct BtlvCamera {
 #define CAMERA_MOVE_TARGET (1 << 1)
 #define CAMERA_SHAKE (1 << 2)
 
-static void BtlvCamera_Update(BtlvCamera *camera);
-static void BtlvCamera_UpdateAngles(BtlvCamera *camera);
+static void BattleViewCamera_Update(BtlvCamera *camera);
+static void BattleViewCamera_UpdateAngles(BtlvCamera *camera);
 
 // The position, target and up vector the camera starts with; the declaration order lays them out as in the ROM
 static const VecFx32 CAMERA_DEFAULT_POS = { FX32_CONST(6.7), FX32_CONST(6.7), FX32_CONST(17.3) };
@@ -52,7 +52,7 @@ BtlvCamera *BtlvCamera_Create(TCBManager *tcbManager, HeapID heapId) {
     camera->camera =
         GFL_G3DCameraCreate(G3DCAM_PROJECTION_PERSPECTIVE, 0x399, 0xf97, FX32_CONST(1.35), 0, FX32_ONE, FX32_CONST(512),
                             0, &CAMERA_DEFAULT_POS, &CAMERA_UP, &CAMERA_DEFAULT_TARGET, heapId);
-    BtlvCamera_UpdateAngles(camera);
+    BattleViewCamera_UpdateAngles(camera);
     GFL_G3DCameraFlush(camera->camera);
     BtlvCamera_GetDefaultPosTarget(&camera->pos, &camera->target);
     return camera;
@@ -64,7 +64,7 @@ void BtlvCamera_Delete(BtlvCamera *camera) {
 }
 
 void BtlvCamera_Main(BtlvCamera *camera) {
-    BtlvCamera_Update(camera);
+    BattleViewCamera_Update(camera);
 }
 
 void BtlvCamera_SetPosTarget(BtlvCamera *camera, const VecFx32 *pos, const VecFx32 *target) {
@@ -81,7 +81,7 @@ void BtlvCamera_SetPosTarget(BtlvCamera *camera, const VecFx32 *pos, const VecFx
         GFL_G3DCameraSetLookatTarget(camera->camera, target);
     }
     GFL_G3DCameraFlush(camera->camera);
-    BtlvCamera_UpdateAngles(camera);
+    BattleViewCamera_UpdateAngles(camera);
 }
 
 void BtlvCamera_Rotate(BtlvCamera *camera, s32 pitch, s32 yaw) {
@@ -96,10 +96,10 @@ void BtlvCamera_MoveTo(BtlvCamera *camera, const VecFx32 *pos, const VecFx32 *ta
     camera->wait = wait;
     camera->waitReset = wait;
     if (pos != NULL) {
-        camera->posGoal.x = pos->x;
-        camera->posGoal.y = pos->y;
-        camera->posGoal.z = pos->z;
-        BtlvEffTool_CalcStepVec(&camera->pos, pos, &camera->posStep, FX32_CONST(frames));
+        camera->positionGoal.x = pos->x;
+        camera->positionGoal.y = pos->y;
+        camera->positionGoal.z = pos->z;
+        BtlvEffTool_CalcStepVec(&camera->pos, pos, &camera->positionStep, FX32_CONST(frames));
         camera->flags |= CAMERA_MOVE_POS;
     }
     if (target != NULL) {
@@ -175,7 +175,7 @@ BOOL BtlvCamera_IsMoving(BtlvCamera *camera) {
     return FALSE;
 }
 
-static void BtlvCamera_Update(BtlvCamera *camera) {
+static void BattleViewCamera_Update(BtlvCamera *camera) {
     BOOL done = TRUE;
     VecFx32 pos;
     VecFx32 target;
@@ -184,14 +184,14 @@ static void BtlvCamera_Update(BtlvCamera *camera) {
         if (camera->wait == 0) {
             camera->wait = camera->waitReset;
             if (camera->brakeFrames != 0 && --camera->brakeFrames == 0) {
-                if (camera->posStep.x >> 1) {
-                    camera->posStep.x >>= 1;
+                if (camera->positionStep.x >> 1) {
+                    camera->positionStep.x >>= 1;
                 }
-                if (camera->posStep.y >> 1) {
-                    camera->posStep.y >>= 1;
+                if (camera->positionStep.y >> 1) {
+                    camera->positionStep.y >>= 1;
                 }
-                if (camera->posStep.z >> 1) {
-                    camera->posStep.z >>= 1;
+                if (camera->positionStep.z >> 1) {
+                    camera->positionStep.z >>= 1;
                 }
                 if (camera->targetStep.x >> 1) {
                     camera->targetStep.x >>= 1;
@@ -204,9 +204,9 @@ static void BtlvCamera_Update(BtlvCamera *camera) {
                 }
             }
             if (camera->flags & CAMERA_MOVE_POS) {
-                BtlvEffTool_Step(&camera->pos.x, &camera->posStep.x, &camera->posGoal.x, &done);
-                BtlvEffTool_Step(&camera->pos.y, &camera->posStep.y, &camera->posGoal.y, &done);
-                BtlvEffTool_Step(&camera->pos.z, &camera->posStep.z, &camera->posGoal.z, &done);
+                BtlvEffTool_Step(&camera->pos.x, &camera->positionStep.x, &camera->positionGoal.x, &done);
+                BtlvEffTool_Step(&camera->pos.y, &camera->positionStep.y, &camera->positionGoal.y, &done);
+                BtlvEffTool_Step(&camera->pos.z, &camera->positionStep.z, &camera->positionGoal.z, &done);
                 if (done == TRUE) {
                     camera->flags &= ~CAMERA_MOVE_POS;
                 }
@@ -234,7 +234,7 @@ static void BtlvCamera_Update(BtlvCamera *camera) {
             GFL_G3DCameraSetLookatPos(camera->camera, &pos);
             GFL_G3DCameraSetLookatTarget(camera->camera, &target);
             GFL_G3DCameraFlush(camera->camera);
-            BtlvCamera_UpdateAngles(camera);
+            BattleViewCamera_UpdateAngles(camera);
         } else {
             camera->wait--;
         }
@@ -242,7 +242,7 @@ static void BtlvCamera_Update(BtlvCamera *camera) {
 }
 
 // Takes the angles and distance of the position from the target from the G3D camera
-static void BtlvCamera_UpdateAngles(BtlvCamera *camera) {
+static void BattleViewCamera_UpdateAngles(BtlvCamera *camera) {
     VecFx32 pos;
     VecFx32 target;
 

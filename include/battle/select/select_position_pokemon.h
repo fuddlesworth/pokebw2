@@ -8,42 +8,46 @@
 #include "types.h"
 #include "struct_decls.h"
 
-#define BTL_POSPOKE_NUM_POS 6
-#define BTL_POS_NONE 6
-#define BTL_POSPOKE_NO_MON 0x1f
+#define BATTLE_POSITION_POKEMON_NUMBER_POSITION 6
+#define BATTLE_POSITION_NONE 6
+#define BATTLE_POSITION_POKEMON_NO_MON 0x1f
 
 // A battle position: whether it exists in this battle style, the client it belongs to, and the mon on it
-typedef struct BtlPosPokeEntry {
+typedef struct BattlePositionPokemonEntry {
     u8 exists;
     u8 clientId;
-    u8 monId; // BTL_POSPOKE_NO_MON when empty
-} BtlPosPokeEntry;
+    u8 monId; // BATTLE_POSITION_POKEMON_NO_MON when empty
+} BattlePositionPokemonEntry;
 
-typedef struct BtlPosPoke {
-    BtlPosPokeEntry entries[BTL_POSPOKE_NUM_POS];
-    u8 posOfMon[BTL_POSPOKE_NUM_POS]; // the position of a mon ID, BTL_POS_NONE if it has none
-} BtlPosPoke;
+typedef struct BattlePositionPokemon {
+    BattlePositionPokemonEntry entries[BATTLE_POSITION_POKEMON_NUMBER_POSITION];
+    u8 positionOfMon[BATTLE_POSITION_POKEMON_NUMBER_POSITION]; // the position of a mon ID, BATTLE_POSITION_NONE if it
+                                                               // has none
+} BattlePositionPokemon;
 
 // Sets up the positions of a battle style and the mons that start on them (battleStyle is not used)
-void BtlPosPoke_Init(BtlPosPoke *posPoke, BtlMainModule *mainModule, BtlPokeCon *pokeCon, u32 battleStyle);
+void BattlePositionPokemon_Init(BattlePositionPokemon *positionPokemon, BtlMainModule *mainModule,
+                                BtlPokeCon *pokemonCon, u32 battleStyle);
 // Forgets the mon with an ID, leaving its position empty
-void BtlPosPoke_RemoveMon(BtlPosPoke *posPoke, u8 monId);
+void BattlePositionPokemon_RemoveMon(BattlePositionPokemon *positionPokemon, u8 monId);
 // Puts a mon on a position, and has it and the opponents on the field record each other (for EXP)
-void BtlPosPoke_SetMon(BtlPosPoke *posPoke, u8 pos, u8 monId, BtlPokeCon *pokeCon);
+void BattlePositionPokemon_SetMon(BattlePositionPokemon *positionPokemon, u8 pos, u8 monId, BtlPokeCon *pokemonCon);
 // Rotates the mons of a client in a rotation battle: the party slot that comes in swaps with the active one
-void BtlPosPoke_Rotate(BtlPosPoke *posPoke, u8 slot, u8 clientId, BattleMon *mon, BtlPokeCon *pokeCon);
+void BattlePositionPokemon_Rotate(BattlePositionPokemon *positionPokemon, u8 slot, u8 clientId, BattleMon *mon,
+                                  BtlPokeCon *pokemonCon);
 // Swaps the mons of two positions
-void BtlPosPoke_Swap(BtlPosPoke *posPoke, u8 firstPos, u8 secondPos);
+void BattlePositionPokemon_Swap(BattlePositionPokemon *positionPokemon, u8 firstPosition, u8 secondPosition);
 // Collects the empty positions of a client into positions and returns how many there are
-u8 BtlPosPoke_GetEmptyPositions(BtlPosPoke *posPoke, u8 clientId, u8 *positions);
-BOOL DoesBattleMonExist(BtlPosPoke *posPoke, u8 monId);
+u8 BattlePositionPokemon_GetEmptyPositions(BattlePositionPokemon *positionPokemon, u8 clientId, u8 *positions);
+BOOL DoesBattleMonExist(BattlePositionPokemon *positionPokemon, u8 monId);
 // Whether a mon has a position that the battle's main module accepts (name guessed)
-BOOL BtlPosPoke_IsMonAtActivePos(BtlPosPoke *posPoke, BtlMainModule *mainModule, u8 monId);
-// The position of a mon, or BTL_POS_NONE
-u8 GetBattlePos(BtlPosPoke *posPoke, u8 monId);
+BOOL BattlePositionPokemon_IsMonAtActivePosition(BattlePositionPokemon *positionPokemon, BtlMainModule *mainModule,
+                                                 u8 monId);
+// The position of a mon, or BATTLE_POSITION_NONE
+u8 GetBattlePosition(BattlePositionPokemon *positionPokemon, u8 monId);
 // The position that a mon ID is recorded to be at, even if it has left the position since
-u8 BtlPosPoke_GetPosOfMon(BtlPosPoke *posPoke, u8 monId);
-// The mon on a position, or BTL_POSPOKE_NO_MON
-u8 GetExistPokeID(BtlPosPoke *posPoke, u8 pos);
+u8 BattlePositionPokemon_GetPositionOfMon(BattlePositionPokemon *positionPokemon, u8 monId);
+// The mon on a position, or BATTLE_POSITION_POKEMON_NO_MON
+u8 GetExistPokemonID(BattlePositionPokemon *positionPokemon, u8 pos);
 
 #endif // POKEBW2_BATTLE_SELECT_SELECT_POSITION_POKEMON_H

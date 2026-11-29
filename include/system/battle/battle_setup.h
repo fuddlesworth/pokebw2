@@ -48,13 +48,13 @@ struct BtlFieldSituation {
     u16 bgm;
     u16 winBgm;
     NetHandle *netHandle;
-    // The adapters' mode (BtlAdapter_InitSystem, GetCommMode), 0 for a battle alone
+    // The adapters' mode (BattleAdapter_InitSystem, GetCommMode), 0 for a battle alone
     u8 commMode;
     // The player's client
     u8 playerClientId;
     // The kind of multi battle, a BTL_MULTI_MODE_*, which GetMultiMode returns
     u8 multiMode;
-    // Whether the battle plays a recording back (BtlSetup_InitForRecord, IsRecPlayMode)
+    // Whether the battle plays a recording back (BtlSetup_InitForRecord, IsRecordPlayMode)
     u8 recPlay;
 };
 
@@ -153,7 +153,7 @@ struct BtlSetup {
     // The trainers' names, by client
     StrBuf *trainerNames[4];
     // The opponent's lines when it loses and when it wins, for a trainer ID from 0x800 (a Pokémon World Tournament
-    // entrant's, wbt_battle.c), which BtlString_LoadTrainerWinLoseMsg shows
+    // entrant's, wbt_battle.c), which BattleString_LoadTrainerWinLoseMessage shows
     StrBuf *trainerLoseMsg;
     StrBuf *trainerWinMsg;
     GameData *gameData;
@@ -174,7 +174,7 @@ struct BtlSetup {
     u8 padding99[3];
     // BtlSetup_SetFlag sets these
     u32 flags;
-    // The clients BtlNet_Init links in a battle over the network (BattleSetup_SetNetImpl sets 0xff)
+    // The clients BattleNet_Init links in a battle over the network (BattleSetup_SetNetImpl sets 0xff)
     u16 netClientMask;
     u16 resultCount;
     // The money the player wins, or negative loses
@@ -190,7 +190,7 @@ struct BtlSetup {
     u32 recSize;
     // The battle's random state, which the main module copies back
     MATHRandContext32 rand;
-    // What the battle stores for the Battle Institute's score (BtlMain_StoreResultStats): the HP left in the
+    // What the battle stores for the Battle Institute's score (BattleMain_StoreResultStats): the HP left in the
     // player's party, the turns, the player's switches, the hits of no effect, super effective and not very
     // effective by the player's Pokémon and by the foes', whether the player won, the foes' and the player's
     // fainted Pokémon, and the kinds of moves the player's Pokémon used
@@ -206,9 +206,9 @@ struct BtlSetup {
     u8 foeFaintedCount;
     u8 playerFaintedCount;
     u8 usedMoveKindCount;
-    // Set when a link battle's check of the commands found an error (SetCmdCheckError)
+    // Set when a link battle's check of the commands found an error (SetCommandCheckError)
     u8 cmdCheckError : 1;
-    // Whether a played recording was read to its end on every client (BtlMain_IsRecReadComplete)
+    // Whether a played recording was read to its end on every client (BattleMain_IsRecordReadComplete)
     u8 recReadComplete : 1;
     // Shows the other players' names as the hidden trainer name
     u8 hideOpponentNames : 1;
@@ -247,7 +247,7 @@ struct BtlSetup {
     u32 audience;
     // The Pokéstar Studios movie's score
     s32 studioScore;
-    // Set when the player quits the playback of a recording (SetRecPlayQuit)
+    // Set when the player quits the playback of a recording (SetRecordPlayQuit)
     u32 recPlayQuit;
     // The music of a Pokéstar Studios movie's flop and strange endings (GetStudioEndingBGM0 and 2)
     u16 studioFlopEndingBgm;
@@ -267,7 +267,7 @@ void BtlSetup_SetWildMulti(BtlSetup *setup, GameData *gameData, PokeParty *party
 void BtlSetup_SetFlag(BtlSetup *setup, u32 flag);
 void BtlSetup_Free(BtlSetup *setup);
 PokeParty *BtlSetup_GetParty(BtlSetup *setup, u32 index);
-// Battles over the network: commMode is the adapters' mode (BtlAdapter_InitSystem, 0 for a battle alone) and
+// Battles over the network: commMode is the adapters' mode (BattleAdapter_InitSystem, 0 for a battle alone) and
 // clientId the player's client, its net ID where it isn't given
 void BtlSetup_SetNet1v1Double(BtlSetup *setup, GameData *gameData, NetHandle *handle, u8 commMode, HeapID heapId);
 void BtlSetup_SetNet1v1Single(BtlSetup *setup, GameData *gameData, NetHandle *handle, u8 commMode, HeapID heapId);

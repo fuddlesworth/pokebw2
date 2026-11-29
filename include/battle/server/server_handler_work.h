@@ -12,11 +12,11 @@ struct BtlActionState {
     union {
         u32 raw;
         struct {
-            u32 useItemNo : 10;
+            u32 useItemNumber : 10;
             // The top of the work stack, and where PushState saved it
-            u32 workPos : 9;
+            u32 workPosition : 9;
             u32 savedPos : 9;
-            u32 prevResult : 1;
+            u32 previousResult : 1;
             u32 result : 1;
             u32 used : 1;
             u32 unk31 : 1;
@@ -30,10 +30,10 @@ void InitState(BtlActionState *state);
 u32 PushState(BtlActionState *state, u32 command);
 u32 PushStateUseItem(BtlActionState *state, u16 item, u32 command);
 void PopState(BtlActionState *state, u32 value, u32 command);
-u16 GetUseItemNo(BtlActionState *state);
+u16 GetUseItemNumber(BtlActionState *state);
 BOOL IsUsed(BtlActionState *state);
 void SetResult(BtlActionState *state, BOOL result);
-BOOL GetPrevResult(BtlActionState *state);
+BOOL GetPreviousResult(BtlActionState *state);
 BOOL GetResult(BtlActionState *state);
 void *PushWork(BtlActionState *state, u32 command, u32 monId);
 void PopWork(BtlActionState *state, void *work);

@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "A Pokéstar Studios movie's script: res/pokewood/movies/<n>/movie.json",
-    "description": "File n of ARCID_POKEWOOD_MOVIE (a/2/6/9; BtlScriptedRules in btl_main.h, of which event_pokewood.c, pokewood_system.c, scrcmd_pokewood.c, pkwd_book.c and pkwd_briefing.c read parts), which tools/data/pokewood_data.py packs. Every value is a halfword, -1 for none; messages are of the director's message file (sMovieMsgFiles in btl_string.c). A field the code doesn't read keeps its C name. The 30 halfwords after unk3c are -1 in every movie, which pack writes.",
+    "description": "File n of ARCID_POKEWOOD_MOVIE (a/2/6/9; BattleScriptedRules in btl_main.h, of which event_pokewood.c, pokewood_system.c, scrcmd_pokewood.c, pkwd_book.c and pkwd_briefing.c read parts), which tools/data/pokewood_data.py packs. Every value is a halfword, -1 for none; messages are of the director's message file (sMovieMessageFiles in btl_string.c). A field the code doesn't read keeps its C name. The 30 halfwords after unk3c are -1 in every movie, which pack writes.",
     "type": "object",
     "additionalProperties": false,
     "required": [
@@ -63,7 +63,7 @@
             "type": "integer",
             "minimum": -32768,
             "maximum": 32767,
-            "description": "The director, 0 to 4: the credits' name (pkwd_briefing.c) and the movie's message file (sMovieMsgFiles)"
+            "description": "The director, 0 to 4: the credits' name (pkwd_briefing.c) and the movie's message file (sMovieMessageFiles)"
         },
         "turn_limit": {
             "type": "integer",
@@ -279,7 +279,7 @@
             "items": {
                 "$ref": "#/$defs/scene"
             },
-            "description": "The movie's scenes (BtlStudioScene)"
+            "description": "The movie's scenes (BattleStudioScene)"
         }
     },
     "$defs": {
@@ -361,7 +361,7 @@
                     "items": {
                         "$ref": "#/$defs/choice"
                     },
-                    "description": "The choices the scene offers the player (BtlStudioChoice)"
+                    "description": "The choices the scene offers the player (BattleStudioChoice)"
                 }
             }
         },
@@ -380,7 +380,7 @@
                     "type": "integer",
                     "minimum": -32768,
                     "maximum": 32767,
-                    "description": "msgId2"
+                    "description": "messageId2"
                 },
                 "unk04": {
                     "type": "integer",

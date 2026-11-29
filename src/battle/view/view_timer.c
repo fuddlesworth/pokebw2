@@ -22,13 +22,13 @@
 
 // The label, colon and digit sequence IDs; warning graphics are one bank after the normal sequences.
 enum {
-    TIMER_SEQ_BATTLE_LABEL = 0,
-    TIMER_SEQ_COMMAND_LABEL = 1,
-    TIMER_SEQ_COLON = 2,
-    TIMER_SEQ_FIRST_DIGIT = 3,
+    TIMER_SEQUENCE_BATTLE_LABEL = 0,
+    TIMER_SEQUENCE_COMMAND_LABEL = 1,
+    TIMER_SEQUENCE_COLON = 2,
+    TIMER_SEQUENCE_FIRST_DIGIT = 3,
 };
 
-#define TIMER_SEQ_WARNING_OFFSET 13
+#define TIMER_SEQUENCE_WARNING_OFFSET 13
 
 // The timer's work, 0x78 bytes
 struct BtlvTimer {
@@ -45,9 +45,9 @@ struct BtlvTimer {
     u16 heapId;              // 0x74
 };
 
-static void BtlvTimer_DeleteActors(BtlvTimer *timer);
-static void BtlvTimer_Draw(BtlvTimer *timer, int which);
-static void BtlvTimer_Task(TCB *tcb, void *data);
+static void BattleViewTimer_DeleteActors(BtlvTimer *timer);
+static void BattleViewTimer_Draw(BtlvTimer *timer, int which);
+static void BattleViewTimer_Task(TCB *tcb, void *data);
 
 BtlvTimer *BtlvTimer_Create(HeapID heapId) {
     BtlvTimer *timer = GFL_HeapAllocate(heapId, sizeof(BtlvTimer), TRUE, "btlv_timer.c", 0x81);
@@ -55,11 +55,11 @@ BtlvTimer *BtlvTimer_Create(HeapID heapId) {
 
     timer->heapId = heapId;
     arc = GFL_ArcSysCreateFileHandle(ARCID_BTLV, HEAPID_TAIL(timer->heapId));
-    timer->units[BTLV_TIMER_BATTLE] = ClActUnit_Create(TIMER_ACTOR_COUNT, 0, timer->heapId);
-    timer->units[BTLV_TIMER_COMMAND] = ClActUnit_Create(TIMER_ACTOR_COUNT, 0, timer->heapId);
+    timer->units[BATTLE_VIEW_TIMER_BATTLE] = ClActUnit_Create(TIMER_ACTOR_COUNT, 0, timer->heapId);
+    timer->units[BATTLE_VIEW_TIMER_COMMAND] = ClActUnit_Create(TIMER_ACTOR_COUNT, 0, timer->heapId);
     timer->chars = ClActSys_LoadChars(arc, 0x1ab, FALSE, CLACT_VRAM_MAIN, timer->heapId);
     timer->cellAnims = ClActSys_LoadCellAnims(arc, 0x1ac, 0x1ad, timer->heapId);
-    timer->palette = ClActSys_LoadPltt(arc, BtlvGauge_PaletteFile(), CLACT_VRAM_MAIN, 0xe0, timer->heapId);
+    timer->palette = ClActSys_LoadPltt(arc, BattleViewGauge_PaletteFile(), CLACT_VRAM_MAIN, 0xe0, timer->heapId);
     PaletteFade_LoadFromVRAM(BtlvEffect_GetPaletteFade(), PALFADE_VRAM_MAIN_OBJ,
                              ClActSys_GetPlttVramAddr(timer->palette, FALSE) / 2, 0x20);
     GFL_ArcToolFree(arc);
@@ -67,12 +67,12 @@ BtlvTimer *BtlvTimer_Create(HeapID heapId) {
 }
 
 void BtlvTimer_Delete(BtlvTimer *timer) {
-    BtlvTimer_DeleteActors(timer);
+    BattleViewTimer_DeleteActors(timer);
     ClActSys_FreeChars(timer->chars);
     ClActSys_FreeCellAnims(timer->cellAnims);
     ClActSys_FreePltt(timer->palette);
-    ClActUnit_Delete(timer->units[BTLV_TIMER_BATTLE]);
-    ClActUnit_Delete(timer->units[BTLV_TIMER_COMMAND]);
+    ClActUnit_Delete(timer->units[BATTLE_VIEW_TIMER_BATTLE]);
+    ClActUnit_Delete(timer->units[BATTLE_VIEW_TIMER_COMMAND]);
     GFL_HeapFree(timer);
 }
 
@@ -81,15 +81,16 @@ void BtlvTimer_Start(BtlvTimer *timer, s32 battleLimit, s32 commandLimit) {
     const s32 xs[TIMER_ACTOR_COUNT] = { 0, 64, 68, 72, 78, 82 };
     const s32 ys[2] = { 128, 136 };
     const s32 sequences[2][TIMER_ACTOR_COUNT] = {
-        { TIMER_SEQ_BATTLE_LABEL, TIMER_SEQ_FIRST_DIGIT, TIMER_SEQ_FIRST_DIGIT, TIMER_SEQ_COLON, TIMER_SEQ_FIRST_DIGIT,
-          TIMER_SEQ_FIRST_DIGIT },
-        { TIMER_SEQ_COMMAND_LABEL, TIMER_SEQ_FIRST_DIGIT, TIMER_SEQ_FIRST_DIGIT, TIMER_SEQ_COLON, TIMER_SEQ_FIRST_DIGIT,
-          TIMER_SEQ_FIRST_DIGIT },
+        { TIMER_SEQUENCE_BATTLE_LABEL, TIMER_SEQUENCE_FIRST_DIGIT, TIMER_SEQUENCE_FIRST_DIGIT, TIMER_SEQUENCE_COLON,
+          TIMER_SEQUENCE_FIRST_DIGIT, TIMER_SEQUENCE_FIRST_DIGIT },
+        { TIMER_SEQUENCE_COMMAND_LABEL, TIMER_SEQUENCE_FIRST_DIGIT, TIMER_SEQUENCE_FIRST_DIGIT, TIMER_SEQUENCE_COLON,
+          TIMER_SEQUENCE_FIRST_DIGIT, TIMER_SEQUENCE_FIRST_DIGIT },
     };
     int i, j;
 
     for (i = 0; i < 2; i++) {
-        if ((i == BTLV_TIMER_BATTLE && battleLimit != 0) || (i == BTLV_TIMER_COMMAND && commandLimit != 0)) {
+        if ((i == BATTLE_VIEW_TIMER_BATTLE && battleLimit != 0) ||
+            (i == BATTLE_VIEW_TIMER_COMMAND && commandLimit != 0)) {
             for (j = 0; j < TIMER_ACTOR_COUNT; j++) {
                 setup.x = xs[j];
                 setup.y = ys[i];
@@ -106,15 +107,15 @@ void BtlvTimer_Start(BtlvTimer *timer, s32 battleLimit, s32 commandLimit) {
     if (commandLimit > TIMER_MAX_SECONDS) {
         commandLimit = TIMER_MAX_SECONDS;
     }
-    timer->limits[BTLV_TIMER_BATTLE] = battleLimit;
-    timer->limits[BTLV_TIMER_COMMAND] = commandLimit;
-    timer->startTicks[BTLV_TIMER_BATTLE] = timer->startTicks[BTLV_TIMER_COMMAND] = OS_GetTick();
-    BtlvTimer_SetVisible(timer, BTLV_TIMER_BATTLE, FALSE, FALSE);
-    BtlvTimer_SetVisible(timer, BTLV_TIMER_COMMAND, FALSE, FALSE);
-    timer->task = GFL_TCBMgrAddTask(BtlvEffect_GetTCBManager(), BtlvTimer_Task, timer, 0);
+    timer->limits[BATTLE_VIEW_TIMER_BATTLE] = battleLimit;
+    timer->limits[BATTLE_VIEW_TIMER_COMMAND] = commandLimit;
+    timer->startTicks[BATTLE_VIEW_TIMER_BATTLE] = timer->startTicks[BATTLE_VIEW_TIMER_COMMAND] = OS_GetTick();
+    BtlvTimer_SetVisible(timer, BATTLE_VIEW_TIMER_BATTLE, FALSE, FALSE);
+    BtlvTimer_SetVisible(timer, BATTLE_VIEW_TIMER_COMMAND, FALSE, FALSE);
+    timer->task = GFL_TCBMgrAddTask(BtlvEffect_GetTCBManager(), BattleViewTimer_Task, timer, 0);
 }
 
-static void BtlvTimer_DeleteActors(BtlvTimer *timer) {
+static void BattleViewTimer_DeleteActors(BtlvTimer *timer) {
     int i, j;
 
     for (i = 0; i < 2; i++) {
@@ -140,7 +141,7 @@ void BtlvTimer_SetVisible(BtlvTimer *timer, int which, BOOL visible, BOOL restar
         if (visible == TRUE && restart == TRUE) {
             timer->startTicks[which] = OS_GetTick();
             timer->seqBase[which] = 0;
-            BtlvTimer_Draw(timer, which);
+            BattleViewTimer_Draw(timer, which);
         }
         ClActUnit_SetActive(timer->units[which], visible);
     }
@@ -153,9 +154,9 @@ BOOL BtlvTimer_IsTimeUp(BtlvTimer *timer, int which) {
 }
 
 // Draws a countdown's time left
-static void BtlvTimer_Draw(BtlvTimer *timer, int which) {
+static void BattleViewTimer_Draw(BtlvTimer *timer, int which) {
     const s32 warnTimes[2] = { 300, 15 };
-    int label = which == BTLV_TIMER_BATTLE ? TIMER_SEQ_BATTLE_LABEL : TIMER_SEQ_COMMAND_LABEL;
+    int label = which == BATTLE_VIEW_TIMER_BATTLE ? TIMER_SEQUENCE_BATTLE_LABEL : TIMER_SEQUENCE_COMMAND_LABEL;
     s32 left = timer->limits[which] - (s32)OS_TicksToSeconds(OS_GetTick() - timer->startTicks[which]);
     int minutes, seconds, minuteTens, minuteOnes, secondTens, secondOnes;
 
@@ -172,14 +173,14 @@ static void BtlvTimer_Draw(BtlvTimer *timer, int which) {
     secondTens = seconds / 10;
     secondOnes = seconds % 10;
     if (left == warnTimes[which]) {
-        timer->seqBase[which] = TIMER_SEQ_WARNING_OFFSET;
+        timer->seqBase[which] = TIMER_SEQUENCE_WARNING_OFFSET;
     }
     ClActor_SetSequence(timer->actors[which][0], label + timer->seqBase[which]);
     if (minuteTens == 0) {
         ClActor_SetVisible(timer->actors[which][1], FALSE);
     } else {
         ClActor_SetVisible(timer->actors[which][1], TRUE);
-        ClActor_SetSequence(timer->actors[which][1], minuteTens + TIMER_SEQ_FIRST_DIGIT + timer->seqBase[which]);
+        ClActor_SetSequence(timer->actors[which][1], minuteTens + TIMER_SEQUENCE_FIRST_DIGIT + timer->seqBase[which]);
     }
     if (minuteTens == 0 && minuteOnes == 0) {
         ClActor_SetVisible(timer->actors[which][2], FALSE);
@@ -187,21 +188,21 @@ static void BtlvTimer_Draw(BtlvTimer *timer, int which) {
     } else {
         ClActor_SetVisible(timer->actors[which][2], TRUE);
         ClActor_SetVisible(timer->actors[which][3], TRUE);
-        ClActor_SetSequence(timer->actors[which][2], minuteOnes + TIMER_SEQ_FIRST_DIGIT + timer->seqBase[which]);
-        ClActor_SetSequence(timer->actors[which][3], timer->seqBase[which] + TIMER_SEQ_COLON);
+        ClActor_SetSequence(timer->actors[which][2], minuteOnes + TIMER_SEQUENCE_FIRST_DIGIT + timer->seqBase[which]);
+        ClActor_SetSequence(timer->actors[which][3], timer->seqBase[which] + TIMER_SEQUENCE_COLON);
     }
     if (minuteTens == 0 && minuteOnes == 0 && secondTens == 0) {
         ClActor_SetVisible(timer->actors[which][4], FALSE);
     } else {
         ClActor_SetVisible(timer->actors[which][4], TRUE);
-        ClActor_SetSequence(timer->actors[which][4], secondTens + TIMER_SEQ_FIRST_DIGIT + timer->seqBase[which]);
+        ClActor_SetSequence(timer->actors[which][4], secondTens + TIMER_SEQUENCE_FIRST_DIGIT + timer->seqBase[which]);
     }
-    ClActor_SetSequence(timer->actors[which][5], secondOnes + TIMER_SEQ_FIRST_DIGIT + timer->seqBase[which]);
+    ClActor_SetSequence(timer->actors[which][5], secondOnes + TIMER_SEQUENCE_FIRST_DIGIT + timer->seqBase[which]);
 }
 
-static void BtlvTimer_Task(TCB *tcb, void *data) {
+static void BattleViewTimer_Task(TCB *tcb, void *data) {
     BtlvTimer *timer = data;
 
-    BtlvTimer_Draw(timer, BTLV_TIMER_BATTLE);
-    BtlvTimer_Draw(timer, BTLV_TIMER_COMMAND);
+    BattleViewTimer_Draw(timer, BATTLE_VIEW_TIMER_BATTLE);
+    BattleViewTimer_Draw(timer, BATTLE_VIEW_TIMER_COMMAND);
 }

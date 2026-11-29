@@ -6,7 +6,7 @@ builds the archive, which the build does, and check compares the original with t
     battle_bag_data.py pack res/items ARCHIVE
 
 The archive's one file is a byte for each item, in the order of the item data, whose bits are the battle pockets
-that BBagItem_MakePocketLists (b_bag_item.c) shows it in: the item's battle_pocket in its data.json, which is also
+that BattleBagItem_MakePocketLists (b_bag_item.c) shows it in: the item's battle_pocket in its data.json, which is also
 the item data's ITEM_PARAM_BATTLE_POCKET, so the items' data is its source. Unlike most, the archive names its file,
 battle_pocket.dat.
 

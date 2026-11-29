@@ -10,8 +10,8 @@ void BattleAction_SetFightParam(BattleAction *action, u16 move, u8 target) {
     action->bits.move = move;
 }
 
-void BattleAction_ChangeFightTargetPos(BattleAction *action, u8 target) {
-    if (action->bits.action == BATTLE_ACTION_FIGHT && target != BTL_POS_NONE) {
+void BattleAction_ChangeFightTargetPosition(BattleAction *action, u8 target) {
+    if (action->bits.action == BATTLE_ACTION_FIGHT && target != BATTLE_POSITION_NONE) {
         action->bits.target = target;
     }
 }
@@ -94,12 +94,12 @@ u32 BattleAction_GetAction(const BattleAction *action) {
     return action->bits.action;
 }
 
-void BattleAction_SetRecTimeout(BattleAction *action) {
-    action->bits.action = BATTLE_ACTION_REC_TIMEOUT;
+void BattleAction_SetRecordTimeout(BattleAction *action) {
+    action->bits.action = BATTLE_ACTION_RECORD_TIMEOUT;
     action->raw &= 0xf;
 }
 
-void BattleAction_SetRecError(BattleAction *action) {
-    action->bits.action = BATTLE_ACTION_REC_ERROR;
+void BattleAction_SetRecordError(BattleAction *action) {
+    action->bits.action = BATTLE_ACTION_RECORD_ERROR;
     action->raw &= 0xf;
 }

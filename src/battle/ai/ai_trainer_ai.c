@@ -35,18 +35,18 @@
 // What ends a list of values in a script
 #define TRAI_LIST_END 0xffffffff
 
-// TrAIContext.status
+// TrainerAIContext.status
 #define TRAI_STATUS_MOVE_DONE 0x1
 #define TRAI_STATUS_FLEE 0x2
 #define TRAI_STATUS_SKIP_MOVES 0x8
 // The AI ran out of time, and continues where it stopped in the next call
 #define TRAI_STATUS_SUSPENDED 0x10
 
-// TrAIContext.seq
+// TrainerAIContext.seq
 enum {
-    TRAI_SEQ_LOAD_SCRIPT,
-    TRAI_SEQ_RUN_SCRIPT,
-    TRAI_SEQ_DONE,
+    TRAI_SEQUENCE_LOAD_SCRIPT,
+    TRAI_SEQUENCE_RUN_SCRIPT,
+    TRAI_SEQUENCE_DONE,
 };
 
 // How AIConditionalJump compares a value with the script's value
@@ -68,8 +68,8 @@ typedef struct {
     s32 scores[TRAI_MOVE_MAX];
     s32 initialScores[TRAI_MOVE_MAX];
     // The best score and move against each position, when choosing a target
-    s16 bestScores[BTL_POS_MAX];
-    s8 bestMoves[BTL_POS_MAX];
+    s16 bestScores[BATTLE_POSITION_MAX];
+    s8 bestMoves[BATTLE_POSITION_MAX];
     // The value that commands load and compare
     s32 result;
     // The AI flags whose scripts are still to run, shifted so that the next one is bit 0
@@ -82,11 +82,11 @@ typedef struct {
     u8 chosenTarget;
     u8 damageRandom[TRAI_MOVE_MAX];
     // The moves that each position was seen to use
-    u16 knownMoves[BTL_POS_MAX][TRAI_MOVE_MAX];
-    u8 knownAbilities[BTL_POS_MAX];
+    u16 knownMoves[BATTLE_POSITION_MAX][TRAI_MOVE_MAX];
+    u8 knownAbilities[BATTLE_POSITION_MAX];
     u8 unk82[0x12];
     u8 attackerPos;
-    u8 defenderPos;
+    u8 defenderPosition;
     u32 battleStyle;
     u32 battleType;
     HeapID heapId;
@@ -95,62 +95,62 @@ typedef struct {
     void *script;
     BtlMainModule *mainModule;
     BtlServerFlow *serverFlow;
-    BtlPokeCon *pokeCon;
+    BtlPokeCon *pokemonCon;
     BattleMon *attacker;
     BattleMon *defender;
     // What every command returns, so VM_Run returns after each command
-    BOOL cmdReturn;
+    BOOL commandReturn;
     u32 unkC8;
     // A random number for the turn
     u32 random;
     u64 startTick;
-} TrAIContext;
+} TrainerAIContext;
 
 typedef struct {
     u8 fileIds[TRAI_SCRIPT_CACHE_SIZE];
     u8 refCounts[TRAI_SCRIPT_CACHE_SIZE];
     void *scripts[TRAI_SCRIPT_CACHE_SIZE];
-} TrAIScriptCache;
+} TrainerAIScriptCache;
 
-BOOL TrAI_ChooseMove(VM *vm, TrAIContext *wk);
-BOOL TrAI_ChooseMoveAndTarget(VM *vm, TrAIContext *wk);
-void TrAI_RunScripts(VM *vm, TrAIContext *wk);
+BOOL TrainerAI_ChooseMove(VM *vm, TrainerAIContext *wk);
+BOOL TrainerAI_ChooseMoveAndTarget(VM *vm, TrainerAIContext *wk);
+void TrainerAI_RunScripts(VM *vm, TrainerAIContext *wk);
 BOOL AIGreaterThanRandom(VM *vm, void *work);
 BOOL AILessThanRandom(VM *vm, void *work);
 BOOL AIEqualToRandom(VM *vm, void *work);
 BOOL AINotEqualToRandom(VM *vm, void *work);
-void CompareToRandom(VM *vm, TrAIContext *wk, u32 op);
+void CompareToRandom(VM *vm, TrainerAIContext *wk, u32 op);
 BOOL AIIncrementScore(VM *vm, void *work);
 BOOL AIIsHPLessThan(VM *vm, void *work);
 BOOL AIIsHPGreaterThan(VM *vm, void *work);
 BOOL AIIsHPEqualTo(VM *vm, void *work);
 BOOL AIIsHPNotEqualTo(VM *vm, void *work);
-void CompareHP(VM *vm, TrAIContext *wk, u32 op);
+void CompareHP(VM *vm, TrainerAIContext *wk, u32 op);
 BOOL AIHasStatus(VM *vm, void *work);
 BOOL AIDoesNotHaveStatus(VM *vm, void *work);
-void CheckStatusCondition(VM *vm, TrAIContext *wk, u32 op);
+void CheckStatusCondition(VM *vm, TrainerAIContext *wk, u32 op);
 BOOL AIHasCondition(VM *vm, void *work);
 BOOL AIDoesNotHaveCondition(VM *vm, void *work);
-void CheckMonCondition(VM *vm, TrAIContext *wk, u32 op);
+void CheckMonCondition(VM *vm, TrainerAIContext *wk, u32 op);
 BOOL AIIsBadlyPoisoned(VM *vm, void *work);
 BOOL AIIsNotBadlyPoisoned(VM *vm, void *work);
-void CheckBadlyPoisoned(VM *vm, TrAIContext *wk, u32 op);
+void CheckBadlyPoisoned(VM *vm, TrainerAIContext *wk, u32 op);
 BOOL AIHasConditionFlag(VM *vm, void *work);
 BOOL AIDoesNotHaveConditionFlag(VM *vm, void *work);
-void CheckConditionFlag(VM *vm, TrAIContext *wk, u32 op);
+void CheckConditionFlag(VM *vm, TrainerAIContext *wk, u32 op);
 BOOL AIIfSideEffect(VM *vm, void *work);
 BOOL AIIfNotSideEffect(VM *vm, void *work);
-void CheckSideEffect(VM *vm, TrAIContext *wk, u32 op);
+void CheckSideEffect(VM *vm, TrainerAIContext *wk, u32 op);
 BOOL AIIfLessThan(VM *vm, void *work);
 BOOL AIIfGreaterThan(VM *vm, void *work);
 BOOL AIIfEqual(VM *vm, void *work);
 BOOL AIIfNotEqual(VM *vm, void *work);
 BOOL AIIfBit(VM *vm, void *work);
 BOOL AIIfNotBit(VM *vm, void *work);
-void CompareResult(VM *vm, TrAIContext *wk, u32 op);
+void CompareResult(VM *vm, TrainerAIContext *wk, u32 op);
 BOOL AIIfMove(VM *vm, void *work);
 BOOL AIIfNotMove(VM *vm, void *work);
-void CheckMove(VM *vm, TrAIContext *wk, u32 op);
+void CheckMove(VM *vm, TrainerAIContext *wk, u32 op);
 BOOL AIIfResultInList(VM *vm, void *work);
 BOOL AIIfResultNotInList(VM *vm, void *work);
 BOOL AIHasDamagingMove(VM *vm, void *work);
@@ -169,25 +169,25 @@ BOOL AINop43(VM *vm, void *work);
 BOOL AIIfTypeEffectiveness(VM *vm, void *work);
 BOOL AIIfStatusInParty(VM *vm, void *work);
 BOOL AIIfStatusNotInParty(VM *vm, void *work);
-void CheckStatusInParty(VM *vm, TrAIContext *wk, u32 op);
+void CheckStatusInParty(VM *vm, TrainerAIContext *wk, u32 op);
 BOOL AIGetWeather(VM *vm, void *work);
 BOOL AIHasMoveID(VM *vm, void *work);
 BOOL AIDoesNotHaveMoveID(VM *vm, void *work);
-void CompareMoveID(VM *vm, TrAIContext *wk, u32 op);
+void CompareMoveID(VM *vm, TrainerAIContext *wk, u32 op);
 BOOL AIStatStageLessThan(VM *vm, void *work);
 BOOL AIStatStageGreaterThan(VM *vm, void *work);
 BOOL AIStatStageEqual(VM *vm, void *work);
 BOOL AIStatStageNotEqual(VM *vm, void *work);
-void CompareStatStage(VM *vm, TrAIContext *wk, u32 op);
+void CompareStatStage(VM *vm, TrainerAIContext *wk, u32 op);
 BOOL AIIfCanFaint(VM *vm, void *work);
 BOOL AIIfCannotFaint(VM *vm, void *work);
-void CheckCanFaint(VM *vm, TrAIContext *wk, u32 op);
+void CheckCanFaint(VM *vm, TrainerAIContext *wk, u32 op);
 BOOL AIIfHasMove(VM *vm, void *work);
 BOOL AIIfDoesNotHaveMove(VM *vm, void *work);
-void CheckHasMove(VM *vm, TrAIContext *wk, u32 op);
+void CheckHasMove(VM *vm, TrainerAIContext *wk, u32 op);
 BOOL AIIfHasMoveWithEffect(VM *vm, void *work);
 BOOL AIIfDoesNotHaveMoveWithEffect(VM *vm, void *work);
-void CheckHasMoveWithEffect(VM *vm, TrAIContext *wk, u32 op);
+void CheckHasMoveWithEffect(VM *vm, TrainerAIContext *wk, u32 op);
 BOOL AINop60(VM *vm, void *work);
 BOOL AIFlee(VM *vm, void *work);
 BOOL AINop62(VM *vm, void *work);
@@ -209,7 +209,7 @@ BOOL AIEnd(VM *vm, void *work);
 BOOL AICompareLevel(VM *vm, void *work);
 BOOL AIIfTaunted(VM *vm, void *work);
 BOOL AIIfNotTaunted(VM *vm, void *work);
-void CheckTauntStatus(VM *vm, TrAIContext *wk, u32 op);
+void CheckTauntStatus(VM *vm, TrainerAIContext *wk, u32 op);
 BOOL AIIfTargetIsAlly(VM *vm, void *work);
 BOOL AIDoesMonHaveType(VM *vm, void *work);
 BOOL AIGuessAbility(VM *vm, void *work);
@@ -221,7 +221,7 @@ BOOL AIIfPartyMemberDamaged(VM *vm, void *work);
 BOOL AIIfPartyMemberUsedPP(VM *vm, void *work);
 BOOL AIGetFlingPower(VM *vm, void *work);
 BOOL AIGetMovePP(VM *vm, void *work);
-BOOL AIIfCanUseLastResort(VM *vm, void *work);
+BOOL AIIfCanUseLastJoinAvenue(VM *vm, void *work);
 BOOL AIGetMoveCategory(VM *vm, void *work);
 BOOL AIGetLastMoveCategory(VM *vm, void *work);
 BOOL AIGetOrderInTurn(VM *vm, void *work);
@@ -237,7 +237,7 @@ BOOL AINop104(VM *vm, void *work);
 BOOL AIGetHighestDamagingMoveWithPartners(VM *vm, void *work);
 BOOL AIIsFainted(VM *vm, void *work);
 BOOL AIIsNotFainted(VM *vm, void *work);
-void CheckIfFainted(VM *vm, TrAIContext *wk, u32 op);
+void CheckIfFainted(VM *vm, TrainerAIContext *wk, u32 op);
 BOOL AIGetAbility(VM *vm, void *work);
 BOOL AIIfSubstitute(VM *vm, void *work);
 BOOL AIGetSpecies(VM *vm, void *work);
@@ -245,30 +245,30 @@ BOOL AIGreaterThanTurnRandom(VM *vm, void *work);
 BOOL AILessThanTurnRandom(VM *vm, void *work);
 BOOL AIEqualToTurnRandom(VM *vm, void *work);
 BOOL AINotEqualToTurnRandom(VM *vm, void *work);
-void CompareToTurnRandom(VM *vm, TrAIContext *wk, u32 op);
+void CompareToTurnRandom(VM *vm, TrainerAIContext *wk, u32 op);
 BOOL AIJumpByMoveEffect(VM *vm, void *work);
 BOOL AIIfFutureSightPending(VM *vm, void *work);
-BOOL AIIsAtkLessThanSpAtk(VM *vm, void *work);
-BOOL AIIsAtkGreaterThanSpAtk(VM *vm, void *work);
-BOOL AIIsAtkEqualToSpAtk(VM *vm, void *work);
-void CompareOffensiveStats(VM *vm, TrAIContext *wk, u32 op);
+BOOL AIIsAtkLessThanSpecialAtk(VM *vm, void *work);
+BOOL AIIsAtkGreaterThanSpecialAtk(VM *vm, void *work);
+BOOL AIIsAtkEqualToSpecialAtk(VM *vm, void *work);
+void CompareOffensiveStats(VM *vm, TrainerAIContext *wk, u32 op);
 BOOL AIConditionalJump(VM *vm, u32 op, s32 value, s32 ref, s32 offset);
-u8 TrAI_GetTargetPos(TrAIContext *wk, u32 side);
-u32 GuessAbility(TrAIContext *wk, u32 side, u8 pos);
-BattleMon *TrAI_GetBattleMon(TrAIContext *wk, u8 pos);
-BattleMon *TrAI_GetPartyMon(BattleParty *party, u8 index);
-void TrAI_ResetScores(TrAIContext *wk);
-void TrAI_RememberDefenderMove(TrAIContext *wk);
-s32 GetMoveData(TrAIContext *wk, u16 move, u32 param);
-BOOL GetMoveFlag(TrAIContext *wk, u16 move, u32 flag);
-u32 TrAI_GetMaxDamage(TrAIContext *wk, BattleMon *attacker, BattleMon *defender, u32 damageRoll);
-s32 GetItemData(TrAIContext *wk, u16 item, u32 param);
-void TrAI_CreateScriptCache(HeapID heapId);
-void TrAI_FreeScriptCache(void);
-void *TrAI_LoadScript(TrAIContext *wk);
-void TrAI_ReleaseScript(TrAIContext *wk);
+u8 TrainerAI_GetTargetPosition(TrainerAIContext *wk, u32 side);
+u32 GuessAbility(TrainerAIContext *wk, u32 side, u8 pos);
+BattleMon *TrainerAI_GetBattleMon(TrainerAIContext *wk, u8 pos);
+BattleMon *TrainerAI_GetPartyMon(BattleParty *party, u8 index);
+void TrainerAI_ResetScores(TrainerAIContext *wk);
+void TrainerAI_RememberDefenderMove(TrainerAIContext *wk);
+s32 GetMoveData(TrainerAIContext *wk, u16 move, u32 param);
+BOOL GetMoveFlag(TrainerAIContext *wk, u16 move, u32 flag);
+u32 TrainerAI_GetMaxDamage(TrainerAIContext *wk, BattleMon *attacker, BattleMon *defender, u32 damageRoll);
+s32 GetItemData(TrainerAIContext *wk, u16 item, u32 param);
+void TrainerAI_CreateScriptCache(HeapID heapId);
+void TrainerAI_FreeScriptCache(void);
+void *TrainerAI_LoadScript(TrainerAIContext *wk);
+void TrainerAI_ReleaseScript(TrainerAIContext *wk);
 
-static const VMCommand sTrAICommands[] = {
+static const VMCommand sTrainerAICommands[] = {
     AIGreaterThanRandom,
     AILessThanRandom,
     AIEqualToRandom,
@@ -361,7 +361,7 @@ static const VMCommand sTrAICommands[] = {
     AIIfPartyMemberUsedPP,
     AIGetFlingPower,
     AIGetMovePP,
-    AIIfCanUseLastResort,
+    AIIfCanUseLastJoinAvenue,
     AIGetMoveCategory,
     AIGetLastMoveCategory,
     AIGetOrderInTurn,
@@ -386,73 +386,73 @@ static const VMCommand sTrAICommands[] = {
     AINotEqualToTurnRandom,
     AIJumpByMoveEffect,
     AIIfFutureSightPending,
-    AIIsAtkLessThanSpAtk,
-    AIIsAtkGreaterThanSpAtk,
-    AIIsAtkEqualToSpAtk,
+    AIIsAtkLessThanSpecialAtk,
+    AIIsAtkGreaterThanSpecialAtk,
+    AIIsAtkEqualToSpecialAtk,
 };
 
-static const VMInitParam sTrAIVMInitParam = {
-    16, 8, sTrAICommands, NELEMS(sTrAICommands), NULL, 0, 0,
+static const VMInitParam sTrainerAIVMInitParam = {
+    16, 8, sTrainerAICommands, NELEMS(sTrainerAICommands), NULL, 0, 0,
 };
 
-static TrAIScriptCache *sScriptCache;
+static TrainerAIScriptCache *sScriptCache;
 
-VM *TrAI_CreateVM(BtlMainModule *mainModule, BtlServerFlow *serverFlow, BtlPokeCon *pokeCon, u32 aiFlags,
-                  HeapID heapId) {
-    TrAIContext *wk = GFL_HeapAllocate(heapId, sizeof(TrAIContext), TRUE, "tr_ai.c", 473);
+VM *TrainerAI_CreateVM(BtlMainModule *mainModule, BtlServerFlow *serverFlow, BtlPokeCon *pokemonCon, u32 aiFlags,
+                       HeapID heapId) {
+    TrainerAIContext *wk = GFL_HeapAllocate(heapId, sizeof(TrainerAIContext), TRUE, "tr_ai.c", 473);
     VM *vm;
 
     wk->heapId = heapId;
-    wk->cmdReturn = TRUE;
+    wk->commandReturn = TRUE;
     wk->aiFlags = aiFlags;
     wk->scriptArc = GFL_ArcSysCreateFileHandle(ARCID_TRAI_SCRIPT, heapId);
     wk->itemArc = PML_ItemArcHandleCreate(heapId);
     wk->mainModule = mainModule;
     wk->serverFlow = serverFlow;
-    wk->pokeCon = pokeCon;
+    wk->pokemonCon = pokemonCon;
     wk->battleStyle = BtlSetup_GetBattleStyle(mainModule);
     wk->battleType = BtlSetup_GetBattleType(mainModule);
-    vm = VM_Create(heapId, &sTrAIVMInitParam);
+    vm = VM_Create(heapId, &sTrainerAIVMInitParam);
     VM_ChangeEnv(vm, wk);
     if (!PML_MoveIsDataCachePresent()) {
         PML_MoveInitDataCache(48, heapId);
     }
-    TrAI_CreateScriptCache(wk->heapId);
+    TrainerAI_CreateScriptCache(wk->heapId);
     return vm;
 }
 
-BOOL TrAI_Think(VM *vm) {
-    TrAIContext *wk = VM_GetEnv(vm);
+BOOL TrainerAI_Think(VM *vm) {
+    TrainerAIContext *wk = VM_GetEnv(vm);
     s32 targets[3];
     s32 count;
     BOOL suspended;
 
     if (wk->battleStyle == BTL_STYLE_SINGLE) {
-        wk->defenderPos = wk->attackerPos ^ 1;
-        return TrAI_ChooseMove(vm, wk);
+        wk->defenderPosition = wk->attackerPos ^ 1;
+        return TrainerAI_ChooseMove(vm, wk);
     }
     if (wk->battleStyle == BTL_STYLE_DOUBLE || wk->battleStyle == BTL_STYLE_TRIPLE) {
-        return TrAI_ChooseMoveAndTarget(vm, wk);
+        return TrainerAI_ChooseMoveAndTarget(vm, wk);
     }
 
     // A rotation battle: think against a random opponent
     count = 0;
-    for (wk->defenderPos = 0; wk->defenderPos < BTL_POS_MAX; wk->defenderPos++) {
-        if (wk->defenderPos != wk->attackerPos && (wk->defenderPos & 1) != (wk->attackerPos & 1) &&
-            IsFainted(TrAI_GetBattleMon(wk, wk->defenderPos)) != TRUE) {
-            targets[count++] = wk->defenderPos;
+    for (wk->defenderPosition = 0; wk->defenderPosition < BATTLE_POSITION_MAX; wk->defenderPosition++) {
+        if (wk->defenderPosition != wk->attackerPos && (wk->defenderPosition & 1) != (wk->attackerPos & 1) &&
+            IsFainted(TrainerAI_GetBattleMon(wk, wk->defenderPosition)) != TRUE) {
+            targets[count++] = wk->defenderPosition;
         }
     }
-    wk->defenderPos = targets[GFL_RandomMTRange(count)];
-    suspended = TrAI_ChooseMove(vm, wk);
+    wk->defenderPosition = targets[GFL_RandomMTRange(count)];
+    suspended = TrainerAI_ChooseMove(vm, wk);
     if (!suspended) {
         wk->chosenTarget = 0;
     }
     return suspended;
 }
 
-void TrAI_DeleteVM(VM *vm) {
-    TrAIContext *wk = VM_GetEnv(vm);
+void TrainerAI_DeleteVM(VM *vm) {
+    TrainerAIContext *wk = VM_GetEnv(vm);
 
     GFL_ArcToolFree(wk->scriptArc);
     GFL_ArcToolFree(wk->itemArc);
@@ -461,14 +461,14 @@ void TrAI_DeleteVM(VM *vm) {
     if (PML_MoveIsDataCachePresent() == TRUE) {
         PML_MoveFreeDataCache();
     }
-    TrAI_FreeScriptCache();
+    TrainerAI_FreeScriptCache();
 }
 
-void TrAI_Setup(VM *vm, const u8 *usableMoves, u8 attackerPos) {
-    TrAIContext *wk = VM_GetEnv(vm);
+void TrainerAI_Setup(VM *vm, const u8 *usableMoves, u8 attackerPos) {
+    TrainerAIContext *wk = VM_GetEnv(vm);
     s32 i;
 
-    wk->seq = TRAI_SEQ_LOAD_SCRIPT;
+    wk->seq = TRAI_SEQUENCE_LOAD_SCRIPT;
     wk->moveId = 0;
     wk->moveIdx = 0;
     wk->result = 0;
@@ -488,39 +488,39 @@ void TrAI_Setup(VM *vm, const u8 *usableMoves, u8 attackerPos) {
     wk->random = GFL_RandomMTRange(256);
 }
 
-u8 TrAI_GetChosenMove(VM *vm) {
-    TrAIContext *wk = VM_GetEnv(vm);
+u8 TrainerAI_GetChosenMove(VM *vm) {
+    TrainerAIContext *wk = VM_GetEnv(vm);
 
     return wk->chosenMove;
 }
 
-u8 TrAI_GetChosenTarget(VM *vm) {
-    TrAIContext *wk = VM_GetEnv(vm);
+u8 TrainerAI_GetChosenTarget(VM *vm) {
+    TrainerAIContext *wk = VM_GetEnv(vm);
 
     return wk->chosenTarget;
 }
 
-BOOL TrAI_ChooseMove(VM *vm, TrAIContext *wk) {
+BOOL TrainerAI_ChooseMove(VM *vm, TrainerAIContext *wk) {
     s32 bestScores[TRAI_MOVE_MAX];
     u8 bestMoves[TRAI_MOVE_MAX];
     s32 count;
     s32 i;
     u8 move;
 
-    wk->attacker = TrAI_GetBattleMon(wk, wk->attackerPos);
-    wk->defender = TrAI_GetBattleMon(wk, wk->defenderPos);
+    wk->attacker = TrainerAI_GetBattleMon(wk, wk->attackerPos);
+    wk->defender = TrainerAI_GetBattleMon(wk, wk->defenderPosition);
     if (!(wk->status & TRAI_STATUS_SUSPENDED)) {
-        TrAI_ResetScores(wk);
-        TrAI_RememberDefenderMove(wk);
+        TrainerAI_ResetScores(wk);
+        TrainerAI_RememberDefenderMove(wk);
     }
     while (wk->flagsRemaining != 0) {
         if (wk->flagsRemaining & 1) {
             if (!(wk->status & TRAI_STATUS_SUSPENDED)) {
-                wk->seq = TRAI_SEQ_LOAD_SCRIPT;
+                wk->seq = TRAI_SEQUENCE_LOAD_SCRIPT;
             }
             wk->status &= (u8)~TRAI_STATUS_SUSPENDED;
             wk->startTick = OS_GetTick();
-            TrAI_RunScripts(vm, wk);
+            TrainerAI_RunScripts(vm, wk);
             if (wk->status & TRAI_STATUS_SUSPENDED) {
                 return TRUE;
             }
@@ -552,15 +552,15 @@ BOOL TrAI_ChooseMove(VM *vm, TrAIContext *wk) {
         move = bestMoves[GFL_RandomMTRange(count)];
     }
     wk->chosenMove = move;
-    wk->chosenTarget = wk->defenderPos;
+    wk->chosenTarget = wk->defenderPosition;
     return FALSE;
 }
 
-BOOL TrAI_ChooseMoveAndTarget(VM *vm, TrAIContext *wk) {
+BOOL TrainerAI_ChooseMoveAndTarget(VM *vm, TrainerAIContext *wk) {
     s32 bestScores[TRAI_MOVE_MAX];
     u8 bestMoves[TRAI_MOVE_MAX];
-    u8 targets[BTL_POS_MAX];
-    s32 posCount;
+    u8 targets[BATTLE_POSITION_MAX];
+    s32 positionCount;
     s32 count;
     s32 i;
     u8 pos;
@@ -568,29 +568,29 @@ BOOL TrAI_ChooseMoveAndTarget(VM *vm, TrAIContext *wk) {
     u16 move;
 
     if (wk->battleStyle == BTL_STYLE_DOUBLE) {
-        posCount = 4;
+        positionCount = 4;
     } else {
-        posCount = 6;
+        positionCount = 6;
     }
     if (!(wk->status & TRAI_STATUS_SUSPENDED)) {
-        wk->defenderPos = 0;
+        wk->defenderPosition = 0;
     }
-    for (; wk->defenderPos < posCount; wk->defenderPos++) {
-        wk->attacker = TrAI_GetBattleMon(wk, wk->attackerPos);
-        wk->defender = TrAI_GetBattleMon(wk, wk->defenderPos);
+    for (; wk->defenderPosition < positionCount; wk->defenderPosition++) {
+        wk->attacker = TrainerAI_GetBattleMon(wk, wk->attackerPos);
+        wk->defender = TrainerAI_GetBattleMon(wk, wk->defenderPosition);
         if (!(wk->status & TRAI_STATUS_SUSPENDED)) {
             if (wk->defender == NULL) {
-                wk->bestMoves[wk->defenderPos] = -1;
-                wk->bestScores[wk->defenderPos] = -1;
+                wk->bestMoves[wk->defenderPosition] = -1;
+                wk->bestScores[wk->defenderPosition] = -1;
                 continue;
             }
-            if (wk->defenderPos == wk->attackerPos || IsFainted(wk->defender) == TRUE) {
-                wk->bestMoves[wk->defenderPos] = -1;
-                wk->bestScores[wk->defenderPos] = -1;
+            if (wk->defenderPosition == wk->attackerPos || IsFainted(wk->defender) == TRUE) {
+                wk->bestMoves[wk->defenderPosition] = -1;
+                wk->bestScores[wk->defenderPosition] = -1;
                 continue;
             }
-            TrAI_ResetScores(wk);
-            TrAI_RememberDefenderMove(wk);
+            TrainerAI_ResetScores(wk);
+            TrainerAI_RememberDefenderMove(wk);
             wk->scriptIndex = 0;
             wk->moveIdx = 0;
             wk->flagsRemaining = wk->aiFlags;
@@ -598,11 +598,11 @@ BOOL TrAI_ChooseMoveAndTarget(VM *vm, TrAIContext *wk) {
         while (wk->flagsRemaining != 0) {
             if (wk->flagsRemaining & 1) {
                 if (!(wk->status & TRAI_STATUS_SUSPENDED)) {
-                    wk->seq = TRAI_SEQ_LOAD_SCRIPT;
+                    wk->seq = TRAI_SEQUENCE_LOAD_SCRIPT;
                 }
                 wk->status &= (u8)~TRAI_STATUS_SUSPENDED;
                 wk->startTick = OS_GetTick();
-                TrAI_RunScripts(vm, wk);
+                TrainerAI_RunScripts(vm, wk);
                 if (wk->status & TRAI_STATUS_SUSPENDED) {
                     return TRUE;
                 }
@@ -632,20 +632,20 @@ BOOL TrAI_ChooseMoveAndTarget(VM *vm, TrAIContext *wk) {
                 }
             }
         }
-        wk->bestMoves[wk->defenderPos] = bestMoves[GFL_RandomMTRange(count)];
-        wk->bestScores[wk->defenderPos] = bestScores[0];
+        wk->bestMoves[wk->defenderPosition] = bestMoves[GFL_RandomMTRange(count)];
+        wk->bestScores[wk->defenderPosition] = bestScores[0];
         // Don't target a partner unless the move scored at least the initial score
-        if (!AreClientsOnOppositeSides(wk->mainModule, GetClientIDFromPos(wk->mainModule, wk->attackerPos),
-                                       GetClientIDFromPos(wk->mainModule, wk->defenderPos)) &&
-            wk->bestScores[wk->defenderPos] < TRAI_SCORE_INITIAL) {
-            wk->bestScores[wk->defenderPos] = -1;
+        if (!AreClientsOnOppositeSides(wk->mainModule, GetClientIDFromPosition(wk->mainModule, wk->attackerPos),
+                                       GetClientIDFromPosition(wk->mainModule, wk->defenderPosition)) &&
+            wk->bestScores[wk->defenderPosition] < TRAI_SCORE_INITIAL) {
+            wk->bestScores[wk->defenderPosition] = -1;
         }
     }
 
     best = wk->bestScores[0];
     targets[0] = 0;
     count = 1;
-    for (pos = 1; pos < posCount; pos++) {
+    for (pos = 1; pos < positionCount; pos++) {
         if (best == wk->bestScores[pos]) {
             targets[count++] = pos;
         }
@@ -668,33 +668,33 @@ BOOL TrAI_ChooseMoveAndTarget(VM *vm, TrAIContext *wk) {
     return FALSE;
 }
 
-void TrAI_RunScripts(VM *vm, TrAIContext *wk) {
-    while (wk->seq != TRAI_SEQ_DONE && !(wk->status & TRAI_STATUS_SUSPENDED)) {
+void TrainerAI_RunScripts(VM *vm, TrainerAIContext *wk) {
+    while (wk->seq != TRAI_SEQUENCE_DONE && !(wk->status & TRAI_STATUS_SUSPENDED)) {
         switch (wk->seq) {
-        case TRAI_SEQ_LOAD_SCRIPT:
+        case TRAI_SEQUENCE_LOAD_SCRIPT:
             if (GetMovePP(wk->attacker, wk->moveIdx) == 0) {
                 wk->moveId = 0;
             } else {
                 wk->moveId = MoveGetID(wk->attacker, wk->moveIdx);
-                wk->script = TrAI_LoadScript(wk);
+                wk->script = TrainerAI_LoadScript(wk);
                 VM_LoadScript(vm, wk->script);
             }
             wk->seq++;
             // fallthrough
-        case TRAI_SEQ_RUN_SCRIPT:
+        case TRAI_SEQUENCE_RUN_SCRIPT:
             // In a triple battle, skip moves that can't reach the defender
             if (wk->battleStyle == BTL_STYLE_TRIPLE && wk->moveId != 0 &&
-                !IsAdjacentOpponent(wk->attackerPos, wk->defenderPos) && !GetMoveFlag(wk, wk->moveId, 11)) {
+                !IsAdjacentOpponent(wk->attackerPos, wk->defenderPosition) && !GetMoveFlag(wk, wk->moveId, 11)) {
                 wk->moveId = 0;
                 VM_Halt(vm);
-                TrAI_ReleaseScript(wk);
+                TrainerAI_ReleaseScript(wk);
                 wk->script = NULL;
             }
             if (wk->moveId != 0) {
                 VM_Run(vm);
                 if (wk->status & TRAI_STATUS_MOVE_DONE) {
                     wk->status &= (u8)~TRAI_STATUS_SUSPENDED;
-                    TrAI_ReleaseScript(wk);
+                    TrainerAI_ReleaseScript(wk);
                     wk->script = NULL;
                 } else if (OS_GetTick() - wk->startTick > TRAI_TIME_LIMIT) {
                     wk->status |= TRAI_STATUS_SUSPENDED;
@@ -707,50 +707,50 @@ void TrAI_RunScripts(VM *vm, TrAIContext *wk) {
             if (wk->status & TRAI_STATUS_MOVE_DONE) {
                 wk->moveIdx++;
                 if (wk->moveIdx < GetBattleMonMoveCount(wk->attacker) && !(wk->status & TRAI_STATUS_SKIP_MOVES)) {
-                    wk->seq = TRAI_SEQ_LOAD_SCRIPT;
+                    wk->seq = TRAI_SEQUENCE_LOAD_SCRIPT;
                 } else {
                     wk->seq++;
                 }
                 wk->status &= (u8)~TRAI_STATUS_MOVE_DONE;
             }
             break;
-        case TRAI_SEQ_DONE:
+        case TRAI_SEQUENCE_DONE:
         default:
-            wk->seq = TRAI_SEQ_DONE;
+            wk->seq = TRAI_SEQUENCE_DONE;
             break;
         }
     }
 }
 
 BOOL AIGreaterThanRandom(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CompareToRandom(vm, wk, AI_CMP_LT);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AILessThanRandom(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CompareToRandom(vm, wk, AI_CMP_GT);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIEqualToRandom(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CompareToRandom(vm, wk, AI_CMP_EQ);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AINotEqualToRandom(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CompareToRandom(vm, wk, AI_CMP_NE);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
-void CompareToRandom(VM *vm, TrAIContext *wk, u32 op) {
+void CompareToRandom(VM *vm, TrainerAIContext *wk, u32 op) {
     s32 value = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
 
@@ -758,113 +758,116 @@ void CompareToRandom(VM *vm, TrAIContext *wk, u32 op) {
 }
 
 BOOL AIIncrementScore(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     wk->scores[wk->moveIdx] += (s32)VM_Read32(vm);
     if (wk->scores[wk->moveIdx] < 0) {
         wk->scores[wk->moveIdx] = 0;
     }
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIIsHPLessThan(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CompareHP(vm, wk, AI_CMP_LT);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIIsHPGreaterThan(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CompareHP(vm, wk, AI_CMP_GT);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIIsHPEqualTo(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CompareHP(vm, wk, AI_CMP_EQ);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIIsHPNotEqualTo(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CompareHP(vm, wk, AI_CMP_NE);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
-void CompareHP(VM *vm, TrAIContext *wk, u32 op) {
+void CompareHP(VM *vm, TrainerAIContext *wk, u32 op) {
     u32 side = VM_Read32(vm);
     s32 value = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
 
-    AIConditionalJump(vm, op, FX_Whole(GetHPRatio(TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, side)))), value, offset);
+    AIConditionalJump(vm, op, FX_Whole(GetHPRatio(TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, side)))),
+                      value, offset);
 }
 
 BOOL AIHasStatus(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CheckStatusCondition(vm, wk, AI_CMP_NE);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIDoesNotHaveStatus(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CheckStatusCondition(vm, wk, AI_CMP_EQ);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
-void CheckStatusCondition(VM *vm, TrAIContext *wk, u32 op) {
+void CheckStatusCondition(VM *vm, TrainerAIContext *wk, u32 op) {
     u32 side = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
 
-    AIConditionalJump(vm, op, GetBattleMonStatus(TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, side))), 0, offset);
+    AIConditionalJump(vm, op, GetBattleMonStatus(TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, side))), 0,
+                      offset);
 }
 
 BOOL AIHasCondition(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CheckMonCondition(vm, wk, AI_CMP_EQ);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIDoesNotHaveCondition(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CheckMonCondition(vm, wk, AI_CMP_NE);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
-void CheckMonCondition(VM *vm, TrAIContext *wk, u32 op) {
+void CheckMonCondition(VM *vm, TrainerAIContext *wk, u32 op) {
     u32 side = VM_Read32(vm);
     u32 condition = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
 
-    AIConditionalJump(vm, op, CheckCondition(TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, side)), condition), TRUE,
-                      offset);
+    AIConditionalJump(vm, op,
+                      CheckCondition(TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, side)), condition),
+                      TRUE, offset);
 }
 
 BOOL AIIsBadlyPoisoned(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CheckBadlyPoisoned(vm, wk, AI_CMP_EQ);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIIsNotBadlyPoisoned(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CheckBadlyPoisoned(vm, wk, AI_CMP_NE);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
-void CheckBadlyPoisoned(VM *vm, TrAIContext *wk, u32 op) {
+void CheckBadlyPoisoned(VM *vm, TrainerAIContext *wk, u32 op) {
     u32 side = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
-    BattleMon *mon = TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, side));
+    BattleMon *mon = TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, side));
     BOOL poisoned = FALSE;
     BattleConditionCont cont;
 
@@ -878,95 +881,97 @@ void CheckBadlyPoisoned(VM *vm, TrAIContext *wk, u32 op) {
 }
 
 BOOL AIHasConditionFlag(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CheckConditionFlag(vm, wk, AI_CMP_EQ);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIDoesNotHaveConditionFlag(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CheckConditionFlag(vm, wk, AI_CMP_NE);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
-void CheckConditionFlag(VM *vm, TrAIContext *wk, u32 op) {
+void CheckConditionFlag(VM *vm, TrainerAIContext *wk, u32 op) {
     u32 side = VM_Read32(vm);
     u32 flag = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
 
-    AIConditionalJump(vm, op, GetAdditionalConditionFlag(TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, side)), flag),
-                      TRUE, offset);
+    AIConditionalJump(
+        vm, op, GetAdditionalConditionFlag(TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, side)), flag),
+        TRUE, offset);
 }
 
 BOOL AIIfSideEffect(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CheckSideEffect(vm, wk, AI_CMP_EQ);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIIfNotSideEffect(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CheckSideEffect(vm, wk, AI_CMP_NE);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
-void CheckSideEffect(VM *vm, TrAIContext *wk, u32 op) {
+void CheckSideEffect(VM *vm, TrainerAIContext *wk, u32 op) {
     u32 side = VM_Read32(vm);
     u32 sideEffect = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
 
-    AIConditionalJump(vm, op,
-                      BtlServerFlow_GetSideEffectLayers(wk->serverFlow, TrAI_GetTargetPos(wk, side), sideEffect) != 0,
-                      TRUE, offset);
+    AIConditionalJump(
+        vm, op,
+        BattleServerFlow_GetSideEffectLayers(wk->serverFlow, TrainerAI_GetTargetPosition(wk, side), sideEffect) != 0,
+        TRUE, offset);
 }
 
 BOOL AIIfLessThan(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CompareResult(vm, wk, AI_CMP_LT);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIIfGreaterThan(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CompareResult(vm, wk, AI_CMP_GT);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIIfEqual(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CompareResult(vm, wk, AI_CMP_EQ);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIIfNotEqual(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CompareResult(vm, wk, AI_CMP_NE);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIIfBit(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CompareResult(vm, wk, AI_CMP_AND);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIIfNotBit(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CompareResult(vm, wk, AI_CMP_NAND);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
-void CompareResult(VM *vm, TrAIContext *wk, u32 op) {
+void CompareResult(VM *vm, TrainerAIContext *wk, u32 op) {
     s32 value = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
 
@@ -974,20 +979,20 @@ void CompareResult(VM *vm, TrAIContext *wk, u32 op) {
 }
 
 BOOL AIIfMove(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CheckMove(vm, wk, AI_CMP_EQ);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIIfNotMove(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CheckMove(vm, wk, AI_CMP_NE);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
-void CheckMove(VM *vm, TrAIContext *wk, u32 op) {
+void CheckMove(VM *vm, TrainerAIContext *wk, u32 op) {
     s32 move = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
 
@@ -996,7 +1001,7 @@ void CheckMove(VM *vm, TrAIContext *wk, u32 op) {
 
 // The list is 32-bit values, stored as 16-bit halves, and ends with 0xffffffff
 BOOL AIIfResultInList(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
     const u16 *list = (const u16 *)(vm->pc + (s32)VM_Read32(vm));
     s32 offset = VM_Read32(vm);
     s32 i = 0;
@@ -1010,11 +1015,11 @@ BOOL AIIfResultInList(VM *vm, void *work) {
         }
         i += 2;
     } while (value != TRAI_LIST_END);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIIfResultNotInList(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
     const u16 *list = (const u16 *)(vm->pc + (s32)VM_Read32(vm));
     s32 offset = VM_Read32(vm);
     s32 i = 0;
@@ -1023,16 +1028,16 @@ BOOL AIIfResultNotInList(VM *vm, void *work) {
     do {
         value = list[i] | (list[i + 1] << 16);
         if (wk->result == value) {
-            return wk->cmdReturn;
+            return wk->commandReturn;
         }
         i += 2;
     } while (value != TRAI_LIST_END);
     VM_Jump(vm, vm->pc + offset);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIHasDamagingMove(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
     s32 offset = VM_Read32(vm);
     s32 i;
 
@@ -1044,11 +1049,11 @@ BOOL AIHasDamagingMove(VM *vm, void *work) {
     if (i < GetBattleMonMoveCount(wk->attacker)) {
         VM_Jump(vm, vm->pc + offset);
     }
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIDoesNotHaveDamagingMove(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
     s32 offset = VM_Read32(vm);
     s32 i;
 
@@ -1060,72 +1065,72 @@ BOOL AIDoesNotHaveDamagingMove(VM *vm, void *work) {
     if (i == GetBattleMonMoveCount(wk->attacker)) {
         VM_Jump(vm, vm->pc + offset);
     }
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIGetTurnCount(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     wk->result = GetTurnCounter(wk->serverFlow);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIGetType(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
     u32 which = VM_Read32(vm);
-    PokeTypePair attackerTypes = GetPokeType(wk->attacker);
-    PokeTypePair defenderTypes = GetPokeType(wk->defender);
+    PokemonTypePair attackerTypes = GetPokemonType(wk->attacker);
+    PokemonTypePair defenderTypes = GetPokemonType(wk->defender);
 
     switch (which) {
     case LOAD_ATTACKER_TYPE_1:
-        wk->result = PokeTypePair_GetType1(attackerTypes);
+        wk->result = PokemonTypePair_GetType1(attackerTypes);
         break;
     case LOAD_DEFENDER_TYPE_1:
-        wk->result = PokeTypePair_GetType1(defenderTypes);
+        wk->result = PokemonTypePair_GetType1(defenderTypes);
         break;
     case LOAD_ATTACKER_TYPE_2:
-        wk->result = PokeTypePair_GetType2(attackerTypes);
+        wk->result = PokemonTypePair_GetType2(attackerTypes);
         break;
     case LOAD_DEFENDER_TYPE_2:
-        wk->result = PokeTypePair_GetType2(defenderTypes);
+        wk->result = PokemonTypePair_GetType2(defenderTypes);
         break;
     case LOAD_MOVE_TYPE:
         wk->result = GetMoveData(wk, wk->moveId, MOVE_PARAM_TYPE);
         break;
     case LOAD_ATTACKER_PARTNER_TYPE_1:
-        wk->result = PokeTypePair_GetType1(
-            GetPokeType(TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, AI_BATTLER_ATTACKER_PARTNER))));
+        wk->result = PokemonTypePair_GetType1(
+            GetPokemonType(TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, AI_BATTLER_ATTACKER_PARTNER))));
         break;
     case LOAD_DEFENDER_PARTNER_TYPE_1:
-        wk->result = PokeTypePair_GetType1(
-            GetPokeType(TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, AI_BATTLER_DEFENDER_PARTNER))));
+        wk->result = PokemonTypePair_GetType1(
+            GetPokemonType(TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, AI_BATTLER_DEFENDER_PARTNER))));
         break;
     case LOAD_ATTACKER_PARTNER_TYPE_2:
-        wk->result = PokeTypePair_GetType2(
-            GetPokeType(TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, AI_BATTLER_ATTACKER_PARTNER))));
+        wk->result = PokemonTypePair_GetType2(
+            GetPokemonType(TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, AI_BATTLER_ATTACKER_PARTNER))));
         break;
     case LOAD_DEFENDER_PARTNER_TYPE_2:
-        wk->result = PokeTypePair_GetType2(
-            GetPokeType(TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, AI_BATTLER_DEFENDER_PARTNER))));
+        wk->result = PokemonTypePair_GetType2(
+            GetPokemonType(TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, AI_BATTLER_DEFENDER_PARTNER))));
         break;
     }
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIGetBasePower(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     wk->result = PML_MoveGetBasePower(wk->moveId);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 // Sets the result to 0 if the move does no damage, 1 if another move does more damage, or 2 otherwise
 BOOL AIGetHighestDamagingMove(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
     u32 damageRoll = VM_Read32(vm);
     u8 attackerId = GetMonID(wk->attacker);
     u8 defenderId = GetMonID(wk->defender);
-    u32 damage = AICalcDamage(wk->serverFlow, attackerId, defenderId, wk->moveId, TRUE, damageRoll);
+    u32 damage = AICalculationDamage(wk->serverFlow, attackerId, defenderId, wk->moveId, TRUE, damageRoll);
     s32 i;
     u16 move;
 
@@ -1136,28 +1141,28 @@ BOOL AIGetHighestDamagingMove(VM *vm, void *work) {
         for (i = 0; i < GetBattleMonMoveCount(wk->attacker); i++) {
             move = MoveGetID(wk->attacker, i);
             if (i != wk->moveIdx &&
-                AICalcDamage(wk->serverFlow, attackerId, defenderId, move, TRUE, damageRoll) > damage) {
+                AICalculationDamage(wk->serverFlow, attackerId, defenderId, move, TRUE, damageRoll) > damage) {
                 wk->result = 1;
                 break;
             }
         }
     }
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIGetPreviousMove(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
-    wk->result = GetPreviousMoveID(TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, VM_Read32(vm))));
-    return wk->cmdReturn;
+    wk->result = GetPreviousMoveID(TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, VM_Read32(vm))));
+    return wk->commandReturn;
 }
 
 BOOL AICompareSpeed(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
     u32 op = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
-    u16 attackerSpeed = BtlServerFlow_CalcSpeed(wk->serverFlow, wk->attacker, TRUE);
-    u16 defenderSpeed = BtlServerFlow_CalcSpeed(wk->serverFlow, wk->defender, TRUE);
+    u16 attackerSpeed = BattleServerFlow_CalculationSpeed(wk->serverFlow, wk->attacker, TRUE);
+    u16 defenderSpeed = BattleServerFlow_CalculationSpeed(wk->serverFlow, wk->defender, TRUE);
 
     switch (op) {
     case COMPARE_SPEED_FASTER:
@@ -1171,88 +1176,88 @@ BOOL AICompareSpeed(VM *vm, void *work) {
         break;
     }
     AIConditionalJump(vm, op, attackerSpeed, defenderSpeed, offset);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AICheckTeamCount(VM *vm, void *work) {
-    TrAIContext *wk = work;
-    u8 clientId = GetClientIDFromPos(wk->mainModule, TrAI_GetTargetPos(wk, VM_Read32(vm)));
-    BattleParty *party = GetClientParty(wk->pokeCon, clientId);
+    TrainerAIContext *wk = work;
+    u8 clientId = GetClientIDFromPosition(wk->mainModule, TrainerAI_GetTargetPosition(wk, VM_Read32(vm)));
+    BattleParty *party = GetClientParty(wk->pokemonCon, clientId);
     s32 i = GetClientBattlerCount(wk->mainModule, clientId);
 
     wk->result = 0;
-    for (; i < GetNumMonsInParty(party); i++) {
-        if (CanPokemonBattle(TrAI_GetPartyMon(party, i))) {
+    for (; i < GetNumberMonsInParty(party); i++) {
+        if (CanPokemonBattle(TrainerAI_GetPartyMon(party, i))) {
             wk->result++;
         }
     }
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AICheckMoveID(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     wk->result = wk->moveId;
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AICheckMoveEffect(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     wk->result = GetMoveData(wk, wk->moveId, MOVE_PARAM_EFFECT);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AICheckAbility(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
     u32 side = VM_Read32(vm);
 
-    wk->result = GuessAbility(wk, side, TrAI_GetTargetPos(wk, side));
-    return wk->cmdReturn;
+    wk->result = GuessAbility(wk, side, TrainerAI_GetTargetPosition(wk, side));
+    return wk->commandReturn;
 }
 
 BOOL AINop43(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIIfTypeEffectiveness(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
     s32 value = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
     u8 attackerId = GetMonID(wk->attacker);
 
     AIConditionalJump(vm, AI_CMP_EQ,
-                      CalcMoveEffectiveness(wk->serverFlow, attackerId, GetMonID(wk->defender), wk->moveId), value,
-                      offset);
-    return wk->cmdReturn;
+                      CalculationMoveEffectiveness(wk->serverFlow, attackerId, GetMonID(wk->defender), wk->moveId),
+                      value, offset);
+    return wk->commandReturn;
 }
 
 BOOL AIIfStatusInParty(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CheckStatusInParty(vm, wk, AI_CMP_EQ);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIIfStatusNotInParty(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CheckStatusInParty(vm, wk, AI_CMP_NE);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
-void CheckStatusInParty(VM *vm, TrAIContext *wk, u32 op) {
+void CheckStatusInParty(VM *vm, TrainerAIContext *wk, u32 op) {
     u32 side = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
-    u8 clientId = GetClientIDFromPos(wk->mainModule, TrAI_GetTargetPos(wk, side));
-    BattleParty *party = GetClientParty(wk->pokeCon, clientId);
+    u8 clientId = GetClientIDFromPosition(wk->mainModule, TrainerAI_GetTargetPosition(wk, side));
+    BattleParty *party = GetClientParty(wk->pokemonCon, clientId);
     s32 i = GetClientBattlerCount(wk->mainModule, clientId);
     BattleMon *mon;
 
-    for (; i < GetNumMonsInParty(party); i++) {
-        mon = TrAI_GetPartyMon(party, i);
+    for (; i < GetNumberMonsInParty(party); i++) {
+        mon = TrainerAI_GetPartyMon(party, i);
         if (!IsFainted(mon) && AIConditionalJump(vm, op, GetBattleMonStatus(mon), 0, offset)) {
             break;
         }
@@ -1260,28 +1265,28 @@ void CheckStatusInParty(VM *vm, TrAIContext *wk, u32 op) {
 }
 
 BOOL AIGetWeather(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     wk->result = GetFieldWeather();
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIHasMoveID(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CompareMoveID(vm, wk, AI_CMP_EQ);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIDoesNotHaveMoveID(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CompareMoveID(vm, wk, AI_CMP_NE);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 // Compares the move's effect, despite swan's name
-void CompareMoveID(VM *vm, TrAIContext *wk, u32 op) {
+void CompareMoveID(VM *vm, TrainerAIContext *wk, u32 op) {
     s32 effect = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
 
@@ -1289,58 +1294,58 @@ void CompareMoveID(VM *vm, TrAIContext *wk, u32 op) {
 }
 
 BOOL AIStatStageLessThan(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CompareStatStage(vm, wk, AI_CMP_LT);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIStatStageGreaterThan(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CompareStatStage(vm, wk, AI_CMP_GT);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIStatStageEqual(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CompareStatStage(vm, wk, AI_CMP_EQ);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIStatStageNotEqual(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CompareStatStage(vm, wk, AI_CMP_NE);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
-void CompareStatStage(VM *vm, TrAIContext *wk, u32 op) {
+void CompareStatStage(VM *vm, TrainerAIContext *wk, u32 op) {
     u32 side = VM_Read32(vm);
     u32 stat = VM_Read32(vm);
     s32 value = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
 
-    AIConditionalJump(vm, op, GetBattleMonStat(TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, side)), stat), value,
-                      offset);
+    AIConditionalJump(vm, op, GetBattleMonStat(TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, side)), stat),
+                      value, offset);
 }
 
 BOOL AIIfCanFaint(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CheckCanFaint(vm, wk, AI_CMP_LE);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIIfCannotFaint(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CheckCanFaint(vm, wk, AI_CMP_GT);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
-void CheckCanFaint(VM *vm, TrAIContext *wk, u32 op) {
+void CheckCanFaint(VM *vm, TrainerAIContext *wk, u32 op) {
     s32 offset;
     u32 hp;
     u8 attackerId;
@@ -1350,29 +1355,30 @@ void CheckCanFaint(VM *vm, TrAIContext *wk, u32 op) {
     hp = GetBattleMonStat(wk->defender, BATTLEMON_HP);
     attackerId = GetMonID(wk->attacker);
     AIConditionalJump(
-        vm, op, hp, AICalcDamage(wk->serverFlow, attackerId, GetMonID(wk->defender), wk->moveId, TRUE, USE_MIN_DAMAGE),
+        vm, op, hp,
+        AICalculationDamage(wk->serverFlow, attackerId, GetMonID(wk->defender), wk->moveId, TRUE, USE_MIN_DAMAGE),
         offset);
 }
 
 BOOL AIIfHasMove(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CheckHasMove(vm, wk, AI_CMP_EQ);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIIfDoesNotHaveMove(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CheckHasMove(vm, wk, AI_CMP_NE);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
-void CheckHasMove(VM *vm, TrAIContext *wk, u32 op) {
+void CheckHasMove(VM *vm, TrainerAIContext *wk, u32 op) {
     u32 side = VM_Read32(vm);
     u16 move = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
-    u8 pos = TrAI_GetTargetPos(wk, side);
+    u8 pos = TrainerAI_GetTargetPosition(wk, side);
     BOOL found = FALSE;
     BattleMon *mon;
     s32 i;
@@ -1389,7 +1395,7 @@ void CheckHasMove(VM *vm, TrAIContext *wk, u32 op) {
         }
         break;
     case AI_BATTLER_ATTACKER_PARTNER:
-        mon = TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, AI_BATTLER_ATTACKER_PARTNER));
+        mon = TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, AI_BATTLER_ATTACKER_PARTNER));
         if (IsFainted(mon)) {
             break;
         }
@@ -1415,24 +1421,24 @@ void CheckHasMove(VM *vm, TrAIContext *wk, u32 op) {
 }
 
 BOOL AIIfHasMoveWithEffect(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CheckHasMoveWithEffect(vm, wk, AI_CMP_EQ);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIIfDoesNotHaveMoveWithEffect(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CheckHasMoveWithEffect(vm, wk, AI_CMP_NE);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
-void CheckHasMoveWithEffect(VM *vm, TrAIContext *wk, u32 op) {
+void CheckHasMoveWithEffect(VM *vm, TrainerAIContext *wk, u32 op) {
     u32 side = VM_Read32(vm);
     s32 effect = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
-    u8 pos = TrAI_GetTargetPos(wk, side);
+    u8 pos = TrainerAI_GetTargetPosition(wk, side);
     BOOL found = FALSE;
     s32 i;
     s32 moveEffect;
@@ -1463,124 +1469,126 @@ void CheckHasMoveWithEffect(VM *vm, TrAIContext *wk, u32 op) {
 }
 
 BOOL AINop60(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIFlee(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     wk->status |= TRAI_STATUS_FLEE;
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AINop62(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AINop63(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIGetHeldItem(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
-    wk->result = GetBattleMonHeldItem(TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, VM_Read32(vm))));
-    return wk->cmdReturn;
+    wk->result = GetBattleMonHeldItem(TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, VM_Read32(vm))));
+    return wk->commandReturn;
 }
 
 BOOL AIGetItemEffect(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
-    wk->result = GetItemData(wk, GetBattleMonHeldItem(TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, VM_Read32(vm)))), 1);
-    return wk->cmdReturn;
+    wk->result = GetItemData(
+        wk, GetBattleMonHeldItem(TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, VM_Read32(vm)))), 1);
+    return wk->commandReturn;
 }
 
 BOOL AIGetGender(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
-    wk->result = GetBattleMonStat(TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, VM_Read32(vm))), BATTLEMON_GENDER);
-    return wk->cmdReturn;
+    wk->result =
+        GetBattleMonStat(TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, VM_Read32(vm))), BATTLEMON_GENDER);
+    return wk->commandReturn;
 }
 
 BOOL AIIsFakeOutActive(VM *vm, void *work) {
-    TrAIContext *wk = work;
-    BattleMon *mon = TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, VM_Read32(vm)));
+    TrainerAIContext *wk = work;
+    BattleMon *mon = TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, VM_Read32(vm)));
     BOOL active = FALSE;
 
     if (GetAdditionalConditionFlag(mon, 0) == 0) {
         active = TRUE;
     }
     wk->result = active;
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIGetStockpileCount(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
-    wk->result = GetConditionCount(TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, VM_Read32(vm))), 0);
-    return wk->cmdReturn;
+    wk->result = GetConditionCount(TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, VM_Read32(vm))), 0);
+    return wk->commandReturn;
 }
 
 BOOL AIGetBattleStyle(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     wk->result = wk->battleStyle;
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIGetBattleType(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     wk->result = wk->battleType;
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIGetConsumedItem(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
-    wk->result = GetConsumedItem(TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, VM_Read32(vm))));
-    return wk->cmdReturn;
+    wk->result = GetConsumedItem(TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, VM_Read32(vm))));
+    return wk->commandReturn;
 }
 
 BOOL AINop72(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 // Replaces the result, a move, with its power
 BOOL AIGetMovePower(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     if (wk->result != 0) {
         wk->result = GetMoveData(wk, wk->result, MOVE_PARAM_POWER);
     } else {
         wk->result = 0;
     }
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 // Replaces the result, a move, with its effect
 BOOL AIGetMoveID(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     if (wk->result != 0) {
         wk->result = GetMoveData(wk, wk->result, MOVE_PARAM_EFFECT);
     } else {
         wk->result = -1;
     }
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIGetProtectCount(VM *vm, void *work) {
-    TrAIContext *wk = work;
-    BattleMon *mon = TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, VM_Read32(vm)));
+    TrainerAIContext *wk = work;
+    BattleMon *mon = TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, VM_Read32(vm)));
 
     if (GetPreviousMoveID(mon) != MOVE_PROTECT && GetPreviousMoveID(mon) != MOVE_DETECT &&
         GetPreviousMoveID(mon) != MOVE_ENDURE) {
@@ -1588,19 +1596,19 @@ BOOL AIGetProtectCount(VM *vm, void *work) {
     } else {
         wk->result = GetConsecutiveMoveCount(mon);
     }
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIJump(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
     s32 offset = VM_Read32(vm);
 
     VM_Jump(vm, vm->pc + offset);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIEnd(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     wk->status |= TRAI_STATUS_MOVE_DONE;
     VM_Halt(vm);
@@ -1608,200 +1616,201 @@ BOOL AIEnd(VM *vm, void *work) {
 }
 
 BOOL AICompareLevel(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
     u32 mode = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
     u32 ops[3] = { AI_CMP_GT, AI_CMP_LT, AI_CMP_EQ };
     u32 attackerLevel = GetBattleMonStat(wk->attacker, BATTLEMON_LEVEL);
 
     AIConditionalJump(vm, ops[mode], attackerLevel, GetBattleMonStat(wk->defender, BATTLEMON_LEVEL), offset);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIIfTaunted(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CheckTauntStatus(vm, wk, AI_CMP_EQ);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIIfNotTaunted(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CheckTauntStatus(vm, wk, AI_CMP_NE);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
-void CheckTauntStatus(VM *vm, TrAIContext *wk, u32 op) {
+void CheckTauntStatus(VM *vm, TrainerAIContext *wk, u32 op) {
     s32 offset = VM_Read32(vm);
 
     AIConditionalJump(vm, op, CheckCondition(wk->defender, CONDITION_TAUNT), TRUE, offset);
 }
 
 BOOL AIIfTargetIsAlly(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
-    AIConditionalJump(vm, AI_CMP_EQ, wk->attackerPos & 1, wk->defenderPos & 1, VM_Read32(vm));
-    return wk->cmdReturn;
+    AIConditionalJump(vm, AI_CMP_EQ, wk->attackerPos & 1, wk->defenderPosition & 1, VM_Read32(vm));
+    return wk->commandReturn;
 }
 
 BOOL AIDoesMonHaveType(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
     u32 side = VM_Read32(vm);
     u8 type = VM_Read32(vm);
-    PokeTypePair types = GetPokeType(TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, side)));
+    PokemonTypePair types = GetPokemonType(TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, side)));
 
-    if (type == PokeTypePair_GetType1(types) || type == PokeTypePair_GetType2(types)) {
+    if (type == PokemonTypePair_GetType1(types) || type == PokemonTypePair_GetType2(types)) {
         wk->result = TRUE;
     } else {
         wk->result = FALSE;
     }
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIGuessAbility(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
     u32 side = VM_Read32(vm);
     u32 ability = VM_Read32(vm);
-    u32 guess = GuessAbility(wk, side, TrAI_GetTargetPos(wk, side));
+    u32 guess = GuessAbility(wk, side, TrainerAI_GetTargetPosition(wk, side));
 
     if (guess == ability) {
         wk->result = TRUE;
     } else {
         wk->result = FALSE;
     }
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIIfFlashFireIsActive(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
     u32 side = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
 
-    if (GetAdditionalConditionFlag(TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, side)), 13)) {
+    if (GetAdditionalConditionFlag(TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, side)), 13)) {
         VM_Jump(vm, vm->pc + offset);
     }
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIIfHasItem(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
     u32 side = VM_Read32(vm);
     u32 item = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
 
-    if (item == GetBattleMonHeldItem(TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, side)))) {
+    if (item == GetBattleMonHeldItem(TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, side)))) {
         VM_Jump(vm, vm->pc + offset);
     }
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIIfFieldEffect(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
     u32 fieldEffect = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
 
     AIConditionalJump(vm, AI_CMP_EQ, IsFieldEffectActive(fieldEffect), TRUE, offset);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIGetSideEffect(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
     u32 side = VM_Read32(vm);
     u32 sideEffect = VM_Read32(vm);
 
-    wk->result = BtlServerFlow_GetSideEffectLayers(wk->serverFlow, TrAI_GetTargetPos(wk, side), sideEffect);
-    return wk->cmdReturn;
+    wk->result =
+        BattleServerFlow_GetSideEffectLayers(wk->serverFlow, TrainerAI_GetTargetPosition(wk, side), sideEffect);
+    return wk->commandReturn;
 }
 
 // Checks the party's Pokemon that aren't in battle. For each one that hasn't fainted, the original checks the HP of
 // the Pokemon at the position instead of the party member's
 BOOL AIIfPartyMemberDamaged(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
     u32 side = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
-    u8 pos = TrAI_GetTargetPos(wk, side);
-    u8 clientId = GetClientIDFromPos(wk->mainModule, pos);
-    BattleParty *party = GetClientParty(wk->pokeCon, clientId);
+    u8 pos = TrainerAI_GetTargetPosition(wk, side);
+    u8 clientId = GetClientIDFromPosition(wk->mainModule, pos);
+    BattleParty *party = GetClientParty(wk->pokemonCon, clientId);
     s32 i = GetClientBattlerCount(wk->mainModule, clientId);
 
-    for (; i < GetNumMonsInParty(party); i++) {
-        if (!IsFainted(TrAI_GetPartyMon(party, i)) &&
-            AIConditionalJump(vm, AI_CMP_LT, GetHPRatio(TrAI_GetBattleMon(wk, pos)), 100, offset)) {
+    for (; i < GetNumberMonsInParty(party); i++) {
+        if (!IsFainted(TrainerAI_GetPartyMon(party, i)) &&
+            AIConditionalJump(vm, AI_CMP_LT, GetHPRatio(TrainerAI_GetBattleMon(wk, pos)), 100, offset)) {
             break;
         }
     }
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 // Checks the party's Pokemon that aren't in battle. For each one that hasn't fainted, the original checks the PP of
 // the Pokemon at the position instead of the party member's
 BOOL AIIfPartyMemberUsedPP(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
     u32 side = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
-    u8 pos = TrAI_GetTargetPos(wk, side);
-    u8 clientId = GetClientIDFromPos(wk->mainModule, pos);
-    BattleParty *party = GetClientParty(wk->pokeCon, clientId);
+    u8 pos = TrainerAI_GetTargetPosition(wk, side);
+    u8 clientId = GetClientIDFromPosition(wk->mainModule, pos);
+    BattleParty *party = GetClientParty(wk->pokemonCon, clientId);
     s32 i = GetClientBattlerCount(wk->mainModule, clientId);
     s32 j;
 
-    for (; i < GetNumMonsInParty(party); i++) {
-        if (IsFainted(TrAI_GetPartyMon(party, i))) {
+    for (; i < GetNumberMonsInParty(party); i++) {
+        if (IsFainted(TrainerAI_GetPartyMon(party, i))) {
             continue;
         }
-        for (j = 0; j < GetBattleMonMoveCount(TrAI_GetBattleMon(wk, pos)); j++) {
-            if (AIConditionalJump(vm, AI_CMP_NE, GetMovePPUsed(TrAI_GetBattleMon(wk, pos), j), 0, offset)) {
+        for (j = 0; j < GetBattleMonMoveCount(TrainerAI_GetBattleMon(wk, pos)); j++) {
+            if (AIConditionalJump(vm, AI_CMP_NE, GetMovePPUsed(TrainerAI_GetBattleMon(wk, pos), j), 0, offset)) {
                 break;
             }
         }
-        if (j != GetBattleMonMoveCount(TrAI_GetBattleMon(wk, pos))) {
+        if (j != GetBattleMonMoveCount(TrainerAI_GetBattleMon(wk, pos))) {
             break;
         }
     }
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIGetFlingPower(VM *vm, void *work) {
-    TrAIContext *wk = work;
-    u8 pos = TrAI_GetTargetPos(wk, VM_Read32(vm));
+    TrainerAIContext *wk = work;
+    u8 pos = TrainerAI_GetTargetPosition(wk, VM_Read32(vm));
 
     wk->result = 0;
-    if (!CheckCondition(TrAI_GetBattleMon(wk, pos), CONDITION_EMBARGO)) {
-        wk->result = GetItemData(wk, GetBattleMonHeldItem(TrAI_GetBattleMon(wk, pos)), ITEM_PARAM_FLING_POWER);
+    if (!CheckCondition(TrainerAI_GetBattleMon(wk, pos), CONDITION_EMBARGO)) {
+        wk->result = GetItemData(wk, GetBattleMonHeldItem(TrainerAI_GetBattleMon(wk, pos)), ITEM_PARAM_FLING_POWER);
     }
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIGetMovePP(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     wk->result = GetMovePP(wk->attacker, wk->moveIdx);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
-BOOL AIIfCanUseLastResort(VM *vm, void *work) {
-    TrAIContext *wk = work;
+BOOL AIIfCanUseLastJoinAvenue(VM *vm, void *work) {
+    TrainerAIContext *wk = work;
     u32 side = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
-    BattleMon *mon = TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, side));
+    BattleMon *mon = TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, side));
     u8 count = CountUsedMoves(mon);
 
     if (count >= GetBattleMonMoveCount(mon) && GetBattleMonMoveCount(mon) > 1) {
         VM_Jump(vm, vm->pc + offset);
     }
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIGetMoveCategory(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     wk->result = GetMoveData(wk, wk->moveId, MOVE_PARAM_CATEGORY);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIGetLastMoveCategory(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
     u16 move = GetPreviousMoveID(wk->defender);
 
     if (move != 0) {
@@ -1809,50 +1818,50 @@ BOOL AIGetLastMoveCategory(VM *vm, void *work) {
     } else {
         wk->result = 0;
     }
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIGetOrderInTurn(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
-    wk->result = BtlServerFlow_CountFasterMons(wk->serverFlow,
-                                               TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, VM_Read32(vm))), TRUE);
-    return wk->cmdReturn;
+    wk->result = BattleServerFlow_CountFasterMons(
+        wk->serverFlow, TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, VM_Read32(vm))), TRUE);
+    return wk->commandReturn;
 }
 
 // Loads the 16-bit value at 0x146 in the Pokemon at the position. Gen 4's AI has its command that loads the turns
 // since the Pokemon switched in at this place in the command table
 BOOL AIGetTurnsOnField(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
-    wk->result = BattleMon_GetTurnsOnField(TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, VM_Read32(vm))));
-    return wk->cmdReturn;
+    wk->result = BattleMon_GetTurnsOnField(TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, VM_Read32(vm))));
+    return wk->commandReturn;
 }
 
 // Jumps if one of the party's Pokemon that aren't in battle can deal more damage to the defender than the attacker
 BOOL AIIfPartyMemberDealsMoreDamage(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
     u32 damageRoll = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
-    u8 clientId = GetClientIDFromPos(wk->mainModule, wk->attackerPos);
-    BattleParty *party = GetClientParty(wk->pokeCon, clientId);
+    u8 clientId = GetClientIDFromPosition(wk->mainModule, wk->attackerPos);
+    BattleParty *party = GetClientParty(wk->pokemonCon, clientId);
     s32 i = GetClientBattlerCount(wk->mainModule, clientId);
-    u32 damage = TrAI_GetMaxDamage(wk, wk->attacker, wk->defender, damageRoll);
+    u32 damage = TrainerAI_GetMaxDamage(wk, wk->attacker, wk->defender, damageRoll);
     BattleMon *mon;
 
-    for (; i < GetNumMonsInParty(party); i++) {
-        mon = TrAI_GetPartyMon(party, i);
+    for (; i < GetNumberMonsInParty(party); i++) {
+        mon = TrainerAI_GetPartyMon(party, i);
         GetMonID(mon);
-        if (!IsFainted(mon) && TrAI_GetMaxDamage(wk, mon, wk->defender, damageRoll) > damage) {
+        if (!IsFainted(mon) && TrainerAI_GetMaxDamage(wk, mon, wk->defender, damageRoll) > damage) {
             VM_Jump(vm, vm->pc + offset);
             break;
         }
     }
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIIfHasSuperEffectiveMove(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
     s32 offset = VM_Read32(vm);
     s32 i;
     u16 move;
@@ -1862,35 +1871,35 @@ BOOL AIIfHasSuperEffectiveMove(VM *vm, void *work) {
     for (i = 0; i < GetBattleMonMoveCount(wk->attacker); i++) {
         move = MoveGetID(wk->attacker, i);
         attackerId = GetMonID(wk->attacker);
-        effectiveness = CalcMoveEffectiveness(wk->serverFlow, attackerId, GetMonID(wk->defender), move);
+        effectiveness = CalculationMoveEffectiveness(wk->serverFlow, attackerId, GetMonID(wk->defender), move);
         if (effectiveness == TYPE_EFFECTIVENESS_DOUBLE || effectiveness == TYPE_EFFECTIVENESS_QUADRUPLE) {
             VM_Jump(vm, vm->pc + offset);
             break;
         }
     }
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 // Jumps if the last move of the Pokemon at the position deals more damage to the defender than the attacker's moves
 BOOL AIIfLastMoveDealsMoreDamage(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
     u32 side = VM_Read32(vm);
     u32 damageRoll = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
-    BattleMon *mon = TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, side));
-    u32 damage = TrAI_GetMaxDamage(wk, wk->attacker, wk->defender, damageRoll);
+    BattleMon *mon = TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, side));
+    u32 damage = TrainerAI_GetMaxDamage(wk, wk->attacker, wk->defender, damageRoll);
     u16 move = GetPreviousMoveID(mon);
     u8 monId = GetMonID(mon);
 
-    if (damage < AICalcDamage(wk->serverFlow, monId, GetMonID(wk->defender), move, TRUE, damageRoll)) {
+    if (damage < AICalculationDamage(wk->serverFlow, monId, GetMonID(wk->defender), move, TRUE, damageRoll)) {
         VM_Jump(vm, vm->pc + offset);
     }
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIGetPositiveStatStageTotal(VM *vm, void *work) {
-    TrAIContext *wk = work;
-    u8 pos = TrAI_GetTargetPos(wk, VM_Read32(vm));
+    TrainerAIContext *wk = work;
+    u8 pos = TrainerAI_GetTargetPosition(wk, VM_Read32(vm));
     u32 stats[7] = { BATTLEMON_ATTACK_STAGE,     BATTLEMON_DEFENSE_STAGE, BATTLEMON_SP_ATTACK_STAGE,
                      BATTLEMON_SP_DEFENSE_STAGE, BATTLEMON_SPEED_STAGE,   BATTLEMON_ACCURACY_STAGE,
                      BATTLEMON_EVASION_STAGE };
@@ -1899,48 +1908,48 @@ BOOL AIGetPositiveStatStageTotal(VM *vm, void *work) {
 
     wk->result = 0;
     for (i = 0; i < 7; i++) {
-        stage = GetBattleMonStat(TrAI_GetBattleMon(wk, pos), stats[i]);
+        stage = GetBattleMonStat(TrainerAI_GetBattleMon(wk, pos), stats[i]);
         if (stage > BATTLEMON_STAT_STAGE_NEUTRAL) {
             wk->result += stage - BATTLEMON_STAT_STAGE_NEUTRAL;
         }
     }
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIGetStatStageDifference(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
     u32 side = VM_Read32(vm);
     u32 stat = VM_Read32(vm);
 
-    wk->result = GetBattleMonStat(TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, side)), stat) -
+    wk->result = GetBattleMonStat(TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, side)), stat) -
                  GetBattleMonStat(wk->attacker, stat);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AINop102(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AINop103(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AINop104(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 // Like AIGetHighestDamagingMove, with the moves of the attacker's side that are in battle
 BOOL AIGetHighestDamagingMoveWithPartners(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
     u32 damageRoll = VM_Read32(vm);
-    u8 clientId = GetClientIDFromPos(wk->mainModule, wk->attackerPos);
-    BattleParty *party = GetClientParty(wk->pokeCon, clientId);
+    u8 clientId = GetClientIDFromPosition(wk->mainModule, wk->attackerPos);
+    BattleParty *party = GetClientParty(wk->pokemonCon, clientId);
     s32 i;
     s32 attackerIndex;
     u8 attackerId;
@@ -1956,105 +1965,106 @@ BOOL AIGetHighestDamagingMoveWithPartners(VM *vm, void *work) {
     attackerIndex = FindPartyMon(party, wk->attacker);
     attackerId = GetMonID(wk->attacker);
     defenderId = GetMonID(wk->defender);
-    damage = AICalcDamage(wk->serverFlow, attackerId, defenderId, wk->moveId, TRUE, damageRoll);
+    damage = AICalculationDamage(wk->serverFlow, attackerId, defenderId, wk->moveId, TRUE, damageRoll);
 
     if (attackerIndex < 0 || damage == 0) {
         wk->result = 0;
-        return wk->cmdReturn;
+        return wk->commandReturn;
     }
     for (i = 0; i < count; i++) {
-        mon = TrAI_GetPartyMon(party, i);
+        mon = TrainerAI_GetPartyMon(party, i);
         monId = GetMonID(mon);
         if (CanPokemonBattle(mon) && i != attackerIndex) {
             wk->result = 2;
             for (j = 0; j < GetBattleMonMoveCount(mon); j++) {
                 move = MoveGetID(mon, j);
                 if (j != wk->moveIdx &&
-                    AICalcDamage(wk->serverFlow, monId, defenderId, move, TRUE, damageRoll) > damage) {
+                    AICalculationDamage(wk->serverFlow, monId, defenderId, move, TRUE, damageRoll) > damage) {
                     wk->result = 1;
                     break;
                 }
             }
         }
     }
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIIsFainted(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CheckIfFainted(vm, wk, AI_CMP_EQ);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIIsNotFainted(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CheckIfFainted(vm, wk, AI_CMP_NE);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
-void CheckIfFainted(VM *vm, TrAIContext *wk, u32 op) {
+void CheckIfFainted(VM *vm, TrainerAIContext *wk, u32 op) {
     u32 side = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
 
-    AIConditionalJump(vm, op, IsFainted(TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, side))), TRUE, offset);
+    AIConditionalJump(vm, op, IsFainted(TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, side))), TRUE,
+                      offset);
 }
 
 BOOL AIGetAbility(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
-    wk->result = GetBattleMonStat(TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, VM_Read32(vm))), 17);
-    return wk->cmdReturn;
+    wk->result = GetBattleMonStat(TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, VM_Read32(vm))), 17);
+    return wk->commandReturn;
 }
 
 BOOL AIIfSubstitute(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
     u32 side = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
 
-    if (IsSubstituteActive(TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, side)))) {
+    if (IsSubstituteActive(TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, side)))) {
         VM_Jump(vm, vm->pc + offset);
     }
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIGetSpecies(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
-    wk->result = GetBattleMonSpecies(TrAI_GetBattleMon(wk, TrAI_GetTargetPos(wk, VM_Read32(vm))));
-    return wk->cmdReturn;
+    wk->result = GetBattleMonSpecies(TrainerAI_GetBattleMon(wk, TrainerAI_GetTargetPosition(wk, VM_Read32(vm))));
+    return wk->commandReturn;
 }
 
 BOOL AIGreaterThanTurnRandom(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CompareToTurnRandom(vm, wk, AI_CMP_LT);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AILessThanTurnRandom(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CompareToTurnRandom(vm, wk, AI_CMP_GT);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AIEqualToTurnRandom(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CompareToTurnRandom(vm, wk, AI_CMP_EQ);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 BOOL AINotEqualToTurnRandom(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
 
     CompareToTurnRandom(vm, wk, AI_CMP_NE);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
-void CompareToTurnRandom(VM *vm, TrAIContext *wk, u32 op) {
+void CompareToTurnRandom(VM *vm, TrainerAIContext *wk, u32 op) {
     s32 value = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
 
@@ -2064,7 +2074,7 @@ void CompareToTurnRandom(VM *vm, TrAIContext *wk, u32 op) {
 // Jumps to the entry for the move's effect in a table of offsets, or ends the script if the table has no entry.
 // Modes other than 0 end the script
 BOOL AIJumpByMoveEffect(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
     u32 mode = VM_Read32(vm);
     s32 max = VM_Read32(vm);
     const u16 *table = (const u16 *)(vm->pc + (s32)VM_Read32(vm));
@@ -2083,50 +2093,50 @@ BOOL AIJumpByMoveEffect(VM *vm, void *work) {
         return AIEnd(vm, wk);
     }
     VM_Jump(vm, (const u8 *)table + (table[index] | (table[index + 1] << 16)));
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 // Jumps if overlay 169's check for position effect 3 at the position returns TRUE
 BOOL AIIfFutureSightPending(VM *vm, void *work) {
-    TrAIContext *wk = work;
+    TrainerAIContext *wk = work;
     u32 side = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
 
-    if (BtlServerFlow_IsPosEffectFree(wk->serverFlow, TrAI_GetTargetPos(wk, side), 3)) {
+    if (BattleServerFlow_IsPositionEffectFree(wk->serverFlow, TrainerAI_GetTargetPosition(wk, side), 3)) {
         VM_Jump(vm, vm->pc + offset);
     }
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
-BOOL AIIsAtkLessThanSpAtk(VM *vm, void *work) {
-    TrAIContext *wk = work;
+BOOL AIIsAtkLessThanSpecialAtk(VM *vm, void *work) {
+    TrainerAIContext *wk = work;
 
     CompareOffensiveStats(vm, wk, AI_CMP_LT);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
-BOOL AIIsAtkGreaterThanSpAtk(VM *vm, void *work) {
-    TrAIContext *wk = work;
+BOOL AIIsAtkGreaterThanSpecialAtk(VM *vm, void *work) {
+    TrainerAIContext *wk = work;
 
     CompareOffensiveStats(vm, wk, AI_CMP_GT);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
-BOOL AIIsAtkEqualToSpAtk(VM *vm, void *work) {
-    TrAIContext *wk = work;
+BOOL AIIsAtkEqualToSpecialAtk(VM *vm, void *work) {
+    TrainerAIContext *wk = work;
 
     CompareOffensiveStats(vm, wk, AI_CMP_EQ);
-    return wk->cmdReturn;
+    return wk->commandReturn;
 }
 
 // The original compares the position with the special attack, and discards the attack
-void CompareOffensiveStats(VM *vm, TrAIContext *wk, u32 op) {
+void CompareOffensiveStats(VM *vm, TrainerAIContext *wk, u32 op) {
     u32 side = VM_Read32(vm);
     s32 offset = VM_Read32(vm);
-    u8 pos = TrAI_GetTargetPos(wk, side);
+    u8 pos = TrainerAI_GetTargetPosition(wk, side);
 
-    GetBattleMonStat(TrAI_GetBattleMon(wk, pos), BATTLEMON_ATTACK);
-    AIConditionalJump(vm, op, pos, GetBattleMonStat(TrAI_GetBattleMon(wk, pos), BATTLEMON_SP_ATTACK), offset);
+    GetBattleMonStat(TrainerAI_GetBattleMon(wk, pos), BATTLEMON_ATTACK);
+    AIConditionalJump(vm, op, pos, GetBattleMonStat(TrainerAI_GetBattleMon(wk, pos), BATTLEMON_SP_ATTACK), offset);
 }
 
 BOOL AIConditionalJump(VM *vm, u32 op, s32 value, s32 ref, s32 offset) {
@@ -2180,7 +2190,7 @@ BOOL AIConditionalJump(VM *vm, u32 op, s32 value, s32 ref, s32 offset) {
     return jump;
 }
 
-u8 TrAI_GetTargetPos(TrAIContext *wk, u32 side) {
+u8 TrainerAI_GetTargetPosition(TrainerAIContext *wk, u32 side) {
     u8 pos;
     u32 slot;
 
@@ -2190,7 +2200,7 @@ u8 TrAI_GetTargetPos(TrAIContext *wk, u32 side) {
         break;
     case AI_BATTLER_DEFENDER:
     default:
-        pos = wk->defenderPos;
+        pos = wk->defenderPosition;
         break;
     case AI_BATTLER_ATTACKER_PARTNER:
         switch (wk->battleStyle) {
@@ -2208,7 +2218,7 @@ u8 TrAI_GetTargetPos(TrAIContext *wk, u32 side) {
             } else {
                 slot = 1;
             }
-            pos = GetPosOnSameSide(wk->attackerPos, slot);
+            pos = GetPositionOnSameSide(wk->attackerPos, slot);
             break;
         }
         break;
@@ -2216,19 +2226,19 @@ u8 TrAI_GetTargetPos(TrAIContext *wk, u32 side) {
         switch (wk->battleStyle) {
         case BTL_STYLE_SINGLE:
         case BTL_STYLE_ROTATION:
-            pos = wk->defenderPos;
+            pos = wk->defenderPosition;
             break;
         case BTL_STYLE_DOUBLE:
-            pos = wk->defenderPos ^ 2;
+            pos = wk->defenderPosition ^ 2;
             break;
         case BTL_STYLE_TRIPLE:
-            slot = wk->defenderPos / 2;
+            slot = wk->defenderPosition / 2;
             if (slot != 2) {
                 slot++;
             } else {
                 slot = 1;
             }
-            pos = GetPosOnSameSide(wk->defenderPos, slot);
+            pos = GetPositionOnSameSide(wk->defenderPosition, slot);
             break;
         }
         break;
@@ -2238,8 +2248,8 @@ u8 TrAI_GetTargetPos(TrAIContext *wk, u32 side) {
 
 // The AI knows the abilities of its own side. For the other side, it knows the abilities that were shown, and the
 // trapping abilities, and otherwise guesses one of the species' abilities
-u32 GuessAbility(TrAIContext *wk, u32 side, u8 pos) {
-    BattleMon *mon = TrAI_GetBattleMon(wk, pos);
+u32 GuessAbility(TrainerAIContext *wk, u32 side, u8 pos) {
+    BattleMon *mon = TrainerAI_GetBattleMon(wk, pos);
     u32 abilities[3];
     s32 count;
     u32 ability;
@@ -2281,15 +2291,15 @@ u32 GuessAbility(TrAIContext *wk, u32 side, u8 pos) {
     return GetBattleMonStat(mon, BATTLEMON_ABILITY);
 }
 
-BattleMon *TrAI_GetBattleMon(TrAIContext *wk, u8 pos) {
-    return PokeCon_GetPosMonInner(wk->pokeCon, pos);
+BattleMon *TrainerAI_GetBattleMon(TrainerAIContext *wk, u8 pos) {
+    return PokemonCon_GetPositionMonInner(wk->pokemonCon, pos);
 }
 
-BattleMon *TrAI_GetPartyMon(BattleParty *party, u8 index) {
+BattleMon *TrainerAI_GetPartyMon(BattleParty *party, u8 index) {
     return GetBattleMonFromParty(party, index);
 }
 
-void TrAI_ResetScores(TrAIContext *wk) {
+void TrainerAI_ResetScores(TrainerAIContext *wk) {
     s32 i;
 
     for (i = 0; i < TRAI_MOVE_MAX; i++) {
@@ -2297,32 +2307,32 @@ void TrAI_ResetScores(TrAIContext *wk) {
     }
 }
 
-void TrAI_RememberDefenderMove(TrAIContext *wk) {
-    BattleMon *defender = TrAI_GetBattleMon(wk, wk->defenderPos);
+void TrainerAI_RememberDefenderMove(TrainerAIContext *wk) {
+    BattleMon *defender = TrainerAI_GetBattleMon(wk, wk->defenderPosition);
     s32 i;
     u16 move;
 
     for (i = 0; i < TRAI_MOVE_MAX; i++) {
-        move = wk->knownMoves[wk->defenderPos][i];
+        move = wk->knownMoves[wk->defenderPosition][i];
         if (move == GetPreviousMoveID(defender)) {
             break;
         }
         if (move == 0) {
-            wk->knownMoves[wk->defenderPos][i] = GetPreviousMoveID(defender);
+            wk->knownMoves[wk->defenderPosition][i] = GetPreviousMoveID(defender);
             break;
         }
     }
 }
 
-s32 GetMoveData(TrAIContext *wk, u16 move, u32 param) {
+s32 GetMoveData(TrainerAIContext *wk, u16 move, u32 param) {
     return PML_MoveGetParam(move, param);
 }
 
-BOOL GetMoveFlag(TrAIContext *wk, u16 move, u32 flag) {
+BOOL GetMoveFlag(TrainerAIContext *wk, u16 move, u32 flag) {
     return getMoveFlag(move, flag);
 }
 
-u32 TrAI_GetMaxDamage(TrAIContext *wk, BattleMon *attacker, BattleMon *defender, u32 damageRoll) {
+u32 TrainerAI_GetMaxDamage(TrainerAIContext *wk, BattleMon *attacker, BattleMon *defender, u32 damageRoll) {
     u32 max = 0;
     u8 attackerId = GetMonID(attacker);
     u8 defenderId = GetMonID(defender);
@@ -2330,7 +2340,7 @@ u32 TrAI_GetMaxDamage(TrAIContext *wk, BattleMon *attacker, BattleMon *defender,
     u32 damage;
 
     for (i = 0; i < GetBattleMonMoveCount(attacker); i++) {
-        damage = AICalcDamage(wk->serverFlow, attackerId, defenderId, MoveGetID(attacker, i), TRUE, damageRoll);
+        damage = AICalculationDamage(wk->serverFlow, attackerId, defenderId, MoveGetID(attacker, i), TRUE, damageRoll);
         if (damage > max) {
             max = damage;
         }
@@ -2338,7 +2348,7 @@ u32 TrAI_GetMaxDamage(TrAIContext *wk, BattleMon *attacker, BattleMon *defender,
     return max;
 }
 
-s32 GetItemData(TrAIContext *wk, u16 item, u32 param) {
+s32 GetItemData(TrainerAIContext *wk, u16 item, u32 param) {
     void *data = PML_ItemArcHandleReadFile(wk->itemArc, item, wk->heapId);
     s32 value = PML_ItemGetParam(data, param);
 
@@ -2346,18 +2356,18 @@ s32 GetItemData(TrAIContext *wk, u16 item, u32 param) {
     return value;
 }
 
-void TrAI_CreateScriptCache(HeapID heapId) {
+void TrainerAI_CreateScriptCache(HeapID heapId) {
     s32 i;
 
     if (sScriptCache == NULL) {
-        sScriptCache = GFL_HeapAllocate(heapId, sizeof(TrAIScriptCache), TRUE, "tr_ai.c", 3999);
+        sScriptCache = GFL_HeapAllocate(heapId, sizeof(TrainerAIScriptCache), TRUE, "tr_ai.c", 3999);
         for (i = 0; i < TRAI_SCRIPT_CACHE_SIZE; i++) {
             sScriptCache->fileIds[i] = TRAI_SCRIPT_NONE;
         }
     }
 }
 
-void TrAI_FreeScriptCache(void) {
+void TrainerAI_FreeScriptCache(void) {
     s32 i;
 
     if (sScriptCache != NULL) {
@@ -2372,7 +2382,7 @@ void TrAI_FreeScriptCache(void) {
     }
 }
 
-void *TrAI_LoadScript(TrAIContext *wk) {
+void *TrainerAI_LoadScript(TrainerAIContext *wk) {
     s32 i;
     u32 heapId;
 
@@ -2398,7 +2408,7 @@ void *TrAI_LoadScript(TrAIContext *wk) {
     return sScriptCache->scripts[i];
 }
 
-void TrAI_ReleaseScript(TrAIContext *wk) {
+void TrainerAI_ReleaseScript(TrainerAIContext *wk) {
     s32 i;
 
     for (i = 0; i < TRAI_SCRIPT_CACHE_SIZE; i++) {

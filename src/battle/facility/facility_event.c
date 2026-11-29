@@ -33,7 +33,7 @@ typedef struct {
     u8 *picked;
     PokeParty *party;
     PokeParty *entered;
-} BtlInstPokeSelectWork;
+} BattleInstPokemonSelectWork;
 
 typedef struct {
     GameSystem *gsys;
@@ -41,16 +41,17 @@ typedef struct {
     ActorMsgWin *msgWin;
     StrBuf *stringBuffer;
     u32 unk18;
-} BtlInstTrainerMsgWork;
+} BattleInstTrainerMessageWork;
 
-static GameEventReturnCode EventBtlInstPokeSelect_Callback(GameEvent *event, u32 *state, void *data);
-static GameEventReturnCode EventBtlInstTrainerMsg_Callback(GameEvent *event, u32 *state, void *data);
+static GameEventReturnCode EventBattleInstPokemonSelect_Callback(GameEvent *event, u32 *state, void *data);
+static GameEventReturnCode EventBattleInstTrainerMessage_Callback(GameEvent *event, u32 *state, void *data);
 
 GameEvent *EventBtlInstPokeSelect_Create(GameSystem *gsys, u32 battleType, u32 mode, u32 regulationId, PokeParty *party,
                                          u8 *picked, u32 *choice, u32 *result, PokeParty *entered) {
     Field *field = GSYS_GetField(gsys);
-    GameEvent *event = GameEvent_Create(gsys, NULL, EventBtlInstPokeSelect_Callback, sizeof(BtlInstPokeSelectWork));
-    BtlInstPokeSelectWork *work = GameEvent_GetData(event);
+    GameEvent *event =
+        GameEvent_Create(gsys, NULL, EventBattleInstPokemonSelect_Callback, sizeof(BattleInstPokemonSelectWork));
+    BattleInstPokemonSelectWork *work = GameEvent_GetData(event);
     PokeListParam *partyParam;
     PStatusParam *summaryParam;
     GameData *gameData;
@@ -82,8 +83,8 @@ GameEvent *EventBtlInstPokeSelect_Create(GameSystem *gsys, u32 battleType, u32 m
     return event;
 }
 
-static GameEventReturnCode EventBtlInstPokeSelect_Callback(GameEvent *event, u32 *state, void *data) {
-    BtlInstPokeSelectWork *work = data;
+static GameEventReturnCode EventBattleInstPokemonSelect_Callback(GameEvent *event, u32 *state, void *data) {
+    BattleInstPokemonSelectWork *work = data;
     GameSystem *gsys = work->gsys;
     int i, count;
 
@@ -134,9 +135,9 @@ GameEvent *EventBtlInstTrainerMsg_Create(GameSystem *gsys, BSubwayTrainer *train
     GameEvent *event;
     GameData *gameData = GSYS_GetGameData(gsys);
     FieldMsgBG *messageBGSystem = Field_GetMsgBGSys(GSYS_GetField(gsys));
-    BtlInstTrainerMsgWork *work;
+    BattleInstTrainerMessageWork *work;
 
-    event = GameEvent_Create(gsys, NULL, EventBtlInstTrainerMsg_Callback, sizeof(BtlInstTrainerMsgWork));
+    event = GameEvent_Create(gsys, NULL, EventBattleInstTrainerMessage_Callback, sizeof(BattleInstTrainerMessageWork));
     work = GameEvent_GetData(event);
     work->gsys = gsys;
     if (trainers->message.type == 0xffff) {
@@ -155,8 +156,8 @@ GameEvent *EventBtlInstTrainerMsg_Create(GameSystem *gsys, BSubwayTrainer *train
     return event;
 }
 
-static GameEventReturnCode EventBtlInstTrainerMsg_Callback(GameEvent *event, u32 *state, void *data) {
-    BtlInstTrainerMsgWork *work = data;
+static GameEventReturnCode EventBattleInstTrainerMessage_Callback(GameEvent *event, u32 *state, void *data) {
+    BattleInstTrainerMessageWork *work = data;
 
     switch (*state) {
     case 0:

@@ -16,19 +16,19 @@
 
 // The link battle's commands, in the order of BTL_NET_COMMANDS
 enum {
-    BTL_NET_CMD_VERSION = 0x100,
-    BTL_NET_CMD_SYNC_DATA,
-    BTL_NET_CMD_PARTY,
-    BTL_NET_CMD_CHATTER,
-    BTL_NET_CMD_PARTY_PACKET,
-    BTL_NET_CMD_PLAYER_INFO,
-    BTL_NET_CMD_TRAINER,
-    BTL_NET_CMD_SERVER_CMD,
-    BTL_NET_CMD_REPLY,
+    BATTLE_NET_COMMAND_VERSION = 0x100,
+    BATTLE_NET_COMMAND_SYNC_DATA,
+    BATTLE_NET_COMMAND_PARTY,
+    BATTLE_NET_COMMAND_CHATTER,
+    BATTLE_NET_COMMAND_PARTY_PACKET,
+    BATTLE_NET_COMMAND_PLAYER_INFO,
+    BATTLE_NET_COMMAND_TRAINER,
+    BATTLE_NET_COMMAND_SERVER_COMMAND,
+    BATTLE_NET_COMMAND_REPLY,
 };
 
 // The net id of no machine: the server's until it is decided, and a client's that no machine plays
-#define BTL_NET_ID_NONE 40
+#define BATTLE_NET_ID_NONE 40
 
 // What a command that arrives whole is received into
 typedef struct {
@@ -36,25 +36,25 @@ typedef struct {
     u16 size;
     // 1 until data arrives
     u16 empty;
-} BtlNetRecvBuffer;
+} BattleNetRecvBuffer;
 
 // Command 0x100: each machine's version, the highest of which becomes the server
 typedef struct {
     u16 version;
     u16 clientId;
-} BtlNetVersionPacket;
+} BattleNetVersionPacket;
 
 typedef struct {
     u8 version;
     u8 received;
-} BtlNetClientVersion;
+} BattleNetClientVersion;
 
 // The versions received, by net id
 typedef struct {
-    BtlNetClientVersion clients[4];
+    BattleNetClientVersion clients[4];
     u8 count;
     u8 max;
-} BtlNetVersions;
+} BattleNetVersions;
 
 // Command 0x104: a party sent for one client, the header then the data
 struct BtlNetPartyPacket {
@@ -68,39 +68,39 @@ typedef struct {
     NetHandle *netHandle;
     HeapID heapId;
     u8 myNetId;
-    // BTL_NET_ID_NONE until decided
+    // BATTLE_NET_ID_NONE until decided
     u8 serverNetId;
     u16 clientMask;
     u8 syncDataReceived;
-    u8 numClients;
+    u8 numberClients;
     u8 padding0C;
-    u8 serverCmdReceived;
+    u8 serverCommandReceived;
     u8 unkE;
-    u8 timingNo;
+    u8 timingNumber;
     u8 timingPending;
     // By net id, 4 for none
     u8 clientIds[4];
     BtlMainSyncData syncData;
-    BtlNetRecvBuffer serverCmd;
+    BattleNetRecvBuffer serverCommand;
     // By net id
-    BtlNetRecvBuffer clientReplies[4];
+    BattleNetRecvBuffer clientReplies[4];
     // By net id, what the machine sent by the exchange: a PokeParty, PerapVoice or PlayerInfo
     void *recvBuffers[4];
     u32 recvSizes[4];
     // By client id
     PokeParty *parties[4];
     // The party packet exchange's BtlNetPartyPacket as it arrives, or the trainer exchange's BtlCommTrainerData, which
-    // BtlNet_GetPlayerInfo also reads as a PlayerInfo
+    // BattleNet_GetPlayerInfo also reads as a PlayerInfo
     void *tempBuffer;
     u32 tempSize;
     union {
-        BtlNetVersionPacket version;
+        BattleNetVersionPacket version;
         u32 noChatter;
     } sendBuf;
-    BtlNetVersions versions;
-} BtlNetWork;
+    BattleNetVersions versions;
+} BattleNetWork;
 
-static BtlNetWork *sWork;
+static BattleNetWork *sWork;
 
 static void RecvVersion(int netId, int size, const void *data, void *work, NetHandle *handle);
 static BOOL HasMachineVersion(int netId);
@@ -122,8 +122,8 @@ static BtlCommTrainerData *CreateCommTrainerData(const BtlSetupTrainer *trainer,
 static void FreeCommTrainerData(BtlCommTrainerData *data);
 static void *GetReplyRecvBuffer(int netId, void *work, int size);
 static void RecvReply(int netId, int size, const void *data, void *work, NetHandle *handle);
-static void RecvServerCmd(int netId, int size, const void *data, void *work, NetHandle *handle);
-static void *GetServerCmdRecvBuffer(int netId, void *work, int size);
+static void RecvServerCommand(int netId, int size, const void *data, void *work, NetHandle *handle);
+static void *GetServerCommandRecvBuffer(int netId, void *work, int size);
 
 // Empties the receive buffers that FreeRecvBuffers frees, and forgets their clients
 static inline void ClearRecvBuffers(void) {
@@ -141,19 +141,19 @@ static inline void ClearRecvBuffers(void) {
     sWork->tempSize = 0;
 }
 
-void BtlNet_Init(NetHandle *netHandle, u16 clientMask, HeapID heapId) {
+void BattleNet_Init(NetHandle *netHandle, u16 clientMask, HeapID heapId) {
     u32 count;
     u32 max;
     u32 i;
 
     if (netHandle != NULL) {
-        sWork = GFL_HeapAllocate(heapId, sizeof(BtlNetWork), TRUE, "btl_net.c", 212);
+        sWork = GFL_HeapAllocate(heapId, sizeof(BattleNetWork), TRUE, "btl_net.c", 212);
         sWork->netHandle = netHandle;
         sWork->clientMask = clientMask;
         sWork->heapId = heapId;
         sWork->myNetId = GFL_NetGetHandleNetId(netHandle);
-        sWork->serverNetId = BTL_NET_ID_NONE;
-        sWork->serverCmdReceived = FALSE;
+        sWork->serverNetId = BATTLE_NET_ID_NONE;
+        sWork->serverCommandReceived = FALSE;
         sWork->unkE = 0;
         for (i = 0, count = 0; i < 4; i++) {
             if ((1 << i) & clientMask) {
@@ -164,32 +164,32 @@ void BtlNet_Init(NetHandle *netHandle, u16 clientMask, HeapID heapId) {
         if (count > max) {
             count = max;
         }
-        sWork->numClients = count;
-        sWork->timingNo = 0;
+        sWork->numberClients = count;
+        sWork->timingNumber = 0;
         sWork->timingPending = FALSE;
         sWork->syncDataReceived = FALSE;
         ClearRecvBuffers();
-        BtlNet_StartTiming(1);
+        BattleNet_StartTiming(1);
     } else {
         sWork = NULL;
     }
 }
 
-BOOL BtlNet_IsInitSynced(void) {
+BOOL BattleNet_IsInitSynced(void) {
     if (sWork != NULL) {
-        return BtlNet_CheckTiming(1) ? TRUE : FALSE;
+        return BattleNet_CheckTiming(1) ? TRUE : FALSE;
     }
     return TRUE;
 }
 
-void BtlNet_Exit(void) {
+void BattleNet_Exit(void) {
     if (sWork != NULL) {
         FreeRecvBuffers();
         GFL_HeapFree(sWork);
     }
 }
 
-BOOL BtlNet_CheckError(void) {
+BOOL BattleNet_CheckError(void) {
     if (sWork != NULL) {
         if (GFL_NetErrCheck()) {
             return TRUE;
@@ -200,18 +200,18 @@ BOOL BtlNet_CheckError(void) {
 }
 
 // Sends this machine's version and client
-BOOL BtlNet_SendVersion(u8 clientId) {
-    BtlNetVersionPacket *packet = &sWork->sendBuf.version;
+BOOL BattleNet_SendVersion(u8 clientId) {
+    BattleNetVersionPacket *packet = &sWork->sendBuf.version;
 
     packet->version = 100;
     packet->clientId = clientId;
-    return GFL_NetSendCommand(sWork->netHandle, BTL_NET_CMD_VERSION, sizeof(BtlNetVersionPacket), packet);
+    return GFL_NetSendCommand(sWork->netHandle, BATTLE_NET_COMMAND_VERSION, sizeof(BattleNetVersionPacket), packet);
 }
 
 // Command 0x100: records a machine's version, and once every machine's is in, makes the highest the server
 static void RecvVersion(int netId, int size, const void *data, void *work, NetHandle *handle) {
-    const BtlNetVersionPacket *packet = data;
-    BtlNetVersions *versions = &sWork->versions;
+    const BattleNetVersionPacket *packet = data;
+    BattleNetVersions *versions = &sWork->versions;
     int i;
 
     if (!versions->clients[netId].received) {
@@ -224,8 +224,8 @@ static void RecvVersion(int netId, int size, const void *data, void *work, NetHa
             versions->max = version;
         }
         versions->count++;
-        if (versions->count >= sWork->numClients) {
-            sWork->serverNetId = BTL_NET_ID_NONE;
+        if (versions->count >= sWork->numberClients) {
+            sWork->serverNetId = BATTLE_NET_ID_NONE;
             for (i = 0; i < 4; i++) {
                 if (versions->clients[i].received && versions->max == versions->clients[i].version) {
                     sWork->serverNetId = i;
@@ -241,15 +241,15 @@ static BOOL HasMachineVersion(int netId) {
 }
 
 // Whether the server is decided
-BOOL BtlNet_IsServerDecided(void) {
-    if (sWork->serverNetId != BTL_NET_ID_NONE) {
+BOOL BattleNet_IsServerDecided(void) {
+    if (sWork->serverNetId != BATTLE_NET_ID_NONE) {
         return TRUE;
     }
     return FALSE;
 }
 
 // Whether this machine is the server
-BOOL BtlNet_IsServer(void) {
+BOOL BattleNet_IsServer(void) {
     if (sWork->serverNetId == sWork->myNetId) {
         return TRUE;
     }
@@ -257,14 +257,14 @@ BOOL BtlNet_IsServer(void) {
 }
 
 // The highest version, which every machine plays by
-u8 BtlNet_GetCommonVersion(void) {
+u8 BattleNet_GetCommonVersion(void) {
     if (sWork != NULL) {
         return sWork->versions.max;
     }
     return 100;
 }
 
-// The net id of a client, or BTL_NET_ID_NONE
+// The net id of a client, or BATTLE_NET_ID_NONE
 static u8 GetClientNetId(u8 clientId) {
     int i;
 
@@ -273,13 +273,13 @@ static u8 GetClientNetId(u8 clientId) {
             return i;
         }
     }
-    return BTL_NET_ID_NONE;
+    return BATTLE_NET_ID_NONE;
 }
 
 // Sends the server's sync data to everyone
-BOOL BtlNet_SendSyncData(BtlMainSyncData *data) {
-    return GFL_NetSendCommandToMachine(sWork->netHandle, 0xff, BTL_NET_CMD_SYNC_DATA, sizeof(BtlMainSyncData), data, 0,
-                                       0, 0);
+BOOL BattleNet_SendSyncData(BtlMainSyncData *data) {
+    return GFL_NetSendCommandToMachine(sWork->netHandle, 0xff, BATTLE_NET_COMMAND_SYNC_DATA, sizeof(BtlMainSyncData),
+                                       data, 0, 0, 0);
 }
 
 // Command 0x101: keeps the first sync data that arrives
@@ -291,7 +291,7 @@ static void RecvSyncData(int netId, int size, const void *data, void *work, NetH
 }
 
 // Copies the sync data once it has arrived
-BOOL BtlNet_GetSyncData(BtlMainSyncData *data) {
+BOOL BattleNet_GetSyncData(BtlMainSyncData *data) {
     if (sWork->syncDataReceived) {
         *data = sWork->syncData;
         return TRUE;
@@ -300,9 +300,9 @@ BOOL BtlNet_GetSyncData(BtlMainSyncData *data) {
 }
 
 // Sends this machine's party to everyone
-u8 BtlNet_SendParty(PokeParty *party) {
-    return GFL_NetSendCommandToMachine(sWork->netHandle, 0xff, BTL_NET_CMD_PARTY, PokeParty_GetSaveDataSize(), party, 0,
-                                       1, 1);
+u8 BattleNet_SendParty(PokeParty *party) {
+    return GFL_NetSendCommandToMachine(sWork->netHandle, 0xff, BATTLE_NET_COMMAND_PARTY, PokeParty_GetSaveDataSize(),
+                                       party, 0, 1, 1);
 }
 
 // Command 0x102's buffer
@@ -317,7 +317,7 @@ static void RecvParty(int netId, int size, const void *data, void *work, NetHand
 }
 
 // Whether every machine's data has arrived
-BOOL BtlNet_ArePartiesReceived(void) {
+BOOL BattleNet_ArePartiesReceived(void) {
     int i;
 
     for (i = 0; i < 4; i++) {
@@ -328,13 +328,13 @@ BOOL BtlNet_ArePartiesReceived(void) {
     return TRUE;
 }
 
-void BtlNet_BeginChatterExchange(void) {
+void BattleNet_BeginChatterExchange(void) {
     ClearReplies();
     FreeRecvBuffers();
 }
 
 // Sends this machine's Chatot cry to everyone, or a word of zero without one
-BOOL BtlNet_SendChatter(void *chatter) {
+BOOL BattleNet_SendChatter(void *chatter) {
     u32 size;
 
     if (doesChatotExist(chatter)) {
@@ -344,7 +344,7 @@ BOOL BtlNet_SendChatter(void *chatter) {
         chatter = &sWork->sendBuf.noChatter;
         sWork->sendBuf.noChatter = 0;
     }
-    return GFL_NetSendCommandToMachine(sWork->netHandle, 0xff, BTL_NET_CMD_CHATTER, size, chatter, 0, 1, 1);
+    return GFL_NetSendCommandToMachine(sWork->netHandle, 0xff, BATTLE_NET_COMMAND_CHATTER, size, chatter, 0, 1, 1);
 }
 
 // Command 0x103's buffer: a word for no cry, which goes in the machine's reply buffer
@@ -359,7 +359,7 @@ static void *GetChatterRecvBuffer(int netId, void *work, int size) {
 // Command 0x103: a Chatot cry has arrived
 static void RecvChatter(int netId, int size, const void *data, void *work, NetHandle *handle) {
     if (size == sizeof(u32)) {
-        BtlNetRecvBuffer *buffer = &sWork->clientReplies[netId];
+        BattleNetRecvBuffer *buffer = &sWork->clientReplies[netId];
 
         buffer->size = size;
         buffer->empty = FALSE;
@@ -369,7 +369,7 @@ static void RecvChatter(int netId, int size, const void *data, void *work, NetHa
 }
 
 // Whether every machine's Chatot cry has arrived
-BOOL BtlNet_AreChattersReceived(void) {
+BOOL BattleNet_AreChattersReceived(void) {
     int i;
 
     for (i = 0; i < 4; i++) {
@@ -381,23 +381,23 @@ BOOL BtlNet_AreChattersReceived(void) {
 }
 
 // A client's Chatot cry, or NULL
-PerapVoice *BtlNet_GetChatter(u8 clientId) {
+PerapVoice *BattleNet_GetChatter(u8 clientId) {
     u8 netId = GetClientNetId(clientId);
 
-    if (netId != BTL_NET_ID_NONE && sWork->recvSizes[netId] != 0) {
+    if (netId != BATTLE_NET_ID_NONE && sWork->recvSizes[netId] != 0) {
         return sWork->recvBuffers[netId];
     }
     return NULL;
 }
 
-void BtlNet_EndChatterExchange(void) {
+void BattleNet_EndChatterExchange(void) {
     ClearReplies();
     FreeRecvBuffers();
 }
 
 // Sends a party for one client to everyone
-BOOL BtlNet_SendPartyPacket(BtlNetPartyPacket *packet) {
-    return GFL_NetSendCommandToMachine(sWork->netHandle, 0xff, BTL_NET_CMD_PARTY_PACKET,
+BOOL BattleNet_SendPartyPacket(BtlNetPartyPacket *packet) {
+    return GFL_NetSendCommandToMachine(sWork->netHandle, 0xff, BATTLE_NET_COMMAND_PARTY_PACKET,
                                        packet->size + sizeof(BtlNetPartyPacket), packet, 0, 1, 1);
 }
 
@@ -423,7 +423,7 @@ static void RecvPartyPacket(int netId, int size, const void *data, void *work, N
 }
 
 // Whether a client's party has arrived
-BOOL BtlNet_IsClientPartyReceived(u8 clientId) {
+BOOL BattleNet_IsClientPartyReceived(u8 clientId) {
     if (sWork->parties[clientId] != NULL) {
         return TRUE;
     }
@@ -431,13 +431,13 @@ BOOL BtlNet_IsClientPartyReceived(u8 clientId) {
 }
 
 // A client's party, from its machine or sent for it
-PokeParty *BtlNet_GetParty(u8 clientId) {
+PokeParty *BattleNet_GetParty(u8 clientId) {
     u8 netId = GetClientNetId(clientId);
     PokeParty *party;
     u32 count;
     u32 i;
 
-    if (netId != BTL_NET_ID_NONE) {
+    if (netId != BATTLE_NET_ID_NONE) {
         return sWork->recvBuffers[netId];
     }
     party = sWork->parties[clientId];
@@ -451,14 +451,14 @@ PokeParty *BtlNet_GetParty(u8 clientId) {
     return NULL;
 }
 
-void BtlNet_EndPartyExchange(void) {
+void BattleNet_EndPartyExchange(void) {
     FreeRecvBuffers();
 }
 
 // Sends this machine's player info to everyone
-BOOL BtlNet_SendPlayerInfo(PlayerInfo *info) {
-    return GFL_NetSendCommandToMachine(sWork->netHandle, 0xff, BTL_NET_CMD_PLAYER_INFO, PlayerInfo_GetSize(), info, 0,
-                                       1, 1);
+BOOL BattleNet_SendPlayerInfo(PlayerInfo *info) {
+    return GFL_NetSendCommandToMachine(sWork->netHandle, 0xff, BATTLE_NET_COMMAND_PLAYER_INFO, PlayerInfo_GetSize(),
+                                       info, 0, 1, 1);
 }
 
 // Command 0x105's buffer
@@ -473,7 +473,7 @@ static void RecvPlayerInfo(int netId, int size, const void *data, void *work, Ne
 }
 
 // Whether every machine's player info has arrived
-BOOL BtlNet_ArePlayerInfosReceived(void) {
+BOOL BattleNet_ArePlayerInfosReceived(void) {
     int i;
 
     for (i = 0; i < 4; i++) {
@@ -485,10 +485,10 @@ BOOL BtlNet_ArePlayerInfosReceived(void) {
 }
 
 // A client's player info, from its machine or sent for it
-PlayerInfo *BtlNet_GetPlayerInfo(u8 clientId) {
+PlayerInfo *BattleNet_GetPlayerInfo(u8 clientId) {
     u8 netId = GetClientNetId(clientId);
 
-    if (netId != BTL_NET_ID_NONE) {
+    if (netId != BATTLE_NET_ID_NONE) {
         return sWork->recvBuffers[netId];
     }
     if (sWork->tempBuffer != NULL && sWork->tempSize != 0) {
@@ -498,10 +498,10 @@ PlayerInfo *BtlNet_GetPlayerInfo(u8 clientId) {
 }
 
 // Sends this machine's trainer to everyone
-BOOL BtlNet_SendTrainer(BtlSetupTrainer *trainer) {
+BOOL BattleNet_SendTrainer(BtlSetupTrainer *trainer) {
     BtlCommTrainerData *data = CreateCommTrainerData(trainer, HEAPID_TAIL(sWork->heapId));
-    BOOL result = GFL_NetSendCommandToMachine(sWork->netHandle, 0xff, BTL_NET_CMD_TRAINER, sizeof(BtlCommTrainerData),
-                                              data, 0, 1, 0);
+    BOOL result = GFL_NetSendCommandToMachine(sWork->netHandle, 0xff, BATTLE_NET_COMMAND_TRAINER,
+                                              sizeof(BtlCommTrainerData), data, 0, 1, 0);
 
     FreeCommTrainerData(data);
     return result;
@@ -519,24 +519,24 @@ static void RecvTrainer(int netId, int size, const void *data, void *work, NetHa
 }
 
 // Whether the trainer has arrived
-BOOL BtlNet_IsTrainerReceived(void) {
+BOOL BattleNet_IsTrainerReceived(void) {
     if (sWork->tempSize != 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-BtlCommTrainerData *BtlNet_GetTrainer(void) {
+BtlCommTrainerData *BattleNet_GetTrainer(void) {
     return sWork->tempBuffer;
 }
 
-void BtlNet_FreeTrainer(void) {
+void BattleNet_FreeTrainer(void) {
     GFL_HeapFree(sWork->tempBuffer);
     sWork->tempBuffer = NULL;
     sWork->tempSize = 0;
 }
 
-void BtlNet_EndTrainerExchange(void) {
+void BattleNet_EndTrainerExchange(void) {
     FreeRecvBuffers();
 }
 
@@ -581,9 +581,9 @@ static void FreeRecvBuffers(void) {
 }
 
 // Starts synchronizing every machine on a timing number
-void BtlNet_StartTiming(u8 id) {
+void BattleNet_StartTiming(u8 id) {
     if (sWork != NULL) {
-        sWork->timingNo = id;
+        sWork->timingNumber = id;
         sWork->timingPending = TRUE;
         NetHandle_SendTimingPairToMachines(sWork->netHandle, id, 1, sWork->clientMask);
     }
@@ -591,13 +591,13 @@ void BtlNet_StartTiming(u8 id) {
 
 // Whether every machine has reached the timing number, starting the wait if it isn't waiting
 // Whether every machine has reached the timing number, starting the wait if it isn't waiting
-BOOL BtlNet_CheckTiming(u8 id) {
+BOOL BattleNet_CheckTiming(u8 id) {
     if (sWork != NULL) {
         if (sWork->timingPending) {
-            BOOL done = NetHandle_IsTimingPairRecv(sWork->netHandle, sWork->timingNo, 1);
+            BOOL done = NetHandle_IsTimingPairRecv(sWork->netHandle, sWork->timingNumber, 1);
 
             if (done) {
-                sWork->timingNo = 0;
+                sWork->timingNumber = 0;
                 sWork->timingPending = FALSE;
                 return done;
             }
@@ -610,17 +610,18 @@ BOOL BtlNet_CheckTiming(u8 id) {
 }
 
 // Sends a server command to a client's machine
-BOOL BtlNet_SendServerCmd(u8 clientId, void *data, u32 size) {
+BOOL BattleNet_SendServerCommand(u8 clientId, void *data, u32 size) {
     u8 netId = GetClientNetId(clientId);
 
-    if (netId != BTL_NET_ID_NONE) {
-        return GFL_NetSendCommandToMachine(sWork->netHandle, netId, BTL_NET_CMD_SERVER_CMD, size, data, 0, 0, 1);
+    if (netId != BATTLE_NET_ID_NONE) {
+        return GFL_NetSendCommandToMachine(sWork->netHandle, netId, BATTLE_NET_COMMAND_SERVER_COMMAND, size, data, 0, 0,
+                                           1);
     }
     return TRUE;
 }
 
 // Whether every machine's reply has arrived
-BOOL BtlNet_AreRepliesReceived(void) {
+BOOL BattleNet_AreRepliesReceived(void) {
     int i;
 
     for (i = 0; i < 4; i++) {
@@ -632,9 +633,9 @@ BOOL BtlNet_AreRepliesReceived(void) {
 }
 
 // A client's reply and its size
-u16 BtlNet_GetReply(u8 clientId, void **data) {
+u16 BattleNet_GetReply(u8 clientId, void **data) {
     u8 netId = GetClientNetId(clientId);
-    BtlNetRecvBuffer *buffer = &sWork->clientReplies[netId];
+    BattleNetRecvBuffer *buffer = &sWork->clientReplies[netId];
 
     *data = buffer;
     return buffer->size;
@@ -647,7 +648,7 @@ static void *GetReplyRecvBuffer(int netId, void *work, int size) {
 
 // Command 0x108: a client's reply has arrived
 static void RecvReply(int netId, int size, const void *data, void *work, NetHandle *handle) {
-    BtlNetRecvBuffer *buffer = &sWork->clientReplies[netId];
+    BattleNetRecvBuffer *buffer = &sWork->clientReplies[netId];
 
     buffer->size = size;
     buffer->empty = FALSE;
@@ -655,55 +656,55 @@ static void RecvReply(int netId, int size, const void *data, void *work, NetHand
     sWork->clientReplies[netId].empty = FALSE;
 }
 
-void BtlNet_ResetReplies(void) {
+void BattleNet_ResetReplies(void) {
     ClearReplies();
 }
 
 // Whether the server's command has arrived
-BOOL BtlNet_IsServerCmdReceived(void) {
-    return sWork->serverCmdReceived;
+BOOL BattleNet_IsServerCommandReceived(void) {
+    return sWork->serverCommandReceived;
 }
 
 // The server's command and its size
-u16 BtlNet_GetServerCmd(void **data) {
-    BtlNetRecvBuffer *buffer = &sWork->serverCmd;
+u16 BattleNet_GetServerCommand(void **data) {
+    BattleNetRecvBuffer *buffer = &sWork->serverCommand;
 
     *data = buffer;
     return buffer->size;
 }
 
 // Sends this machine's reply to the server
-BOOL BtlNet_SendReply(void *data, u32 size) {
-    BOOL result =
-        GFL_NetSendCommandToMachine(sWork->netHandle, sWork->serverNetId, BTL_NET_CMD_REPLY, size, data, 0, 1, 1);
+BOOL BattleNet_SendReply(void *data, u32 size) {
+    BOOL result = GFL_NetSendCommandToMachine(sWork->netHandle, sWork->serverNetId, BATTLE_NET_COMMAND_REPLY, size,
+                                              data, 0, 1, 1);
 
     if (result) {
-        sWork->serverCmdReceived = FALSE;
+        sWork->serverCommandReceived = FALSE;
     }
     return result;
 }
 
 // Command 0x107: the server's command has arrived
-static void RecvServerCmd(int netId, int size, const void *data, void *work, NetHandle *handle) {
-    if (!sWork->serverCmdReceived) {
-        BtlNetRecvBuffer *buffer = &sWork->serverCmd;
+static void RecvServerCommand(int netId, int size, const void *data, void *work, NetHandle *handle) {
+    if (!sWork->serverCommandReceived) {
+        BattleNetRecvBuffer *buffer = &sWork->serverCommand;
 
         buffer->size = size;
         buffer->empty = FALSE;
-        sWork->serverCmdReceived = TRUE;
+        sWork->serverCommandReceived = TRUE;
     }
 }
 
 // Command 0x107's buffer
-static void *GetServerCmdRecvBuffer(int netId, void *work, int size) {
-    return &sWork->serverCmd;
+static void *GetServerCommandRecvBuffer(int netId, void *work, int size) {
+    return &sWork->serverCommand;
 }
 
 static void ClearReplies(void) {
     int i;
 
     for (i = 0; i < 4; i++) {
-        BtlNetRecvBuffer *buffer = &sWork->clientReplies[i];
+        BattleNetRecvBuffer *buffer = &sWork->clientReplies[i];
 
         buffer->size = 0;
         buffer->empty = TRUE;
@@ -711,7 +712,7 @@ static void ClearReplies(void) {
 }
 
 // A party packet of a size, for no client yet
-BtlNetPartyPacket *BtlNet_CreatePartyPacket(u32 size, HeapID heapId) {
+BtlNetPartyPacket *BattleNet_CreatePartyPacket(u32 size, HeapID heapId) {
     BtlNetPartyPacket *packet = GFL_HeapAllocate(heapId, size + sizeof(BtlNetPartyPacket), TRUE, "btl_net.c", 1143);
 
     packet->size = size;
@@ -719,12 +720,12 @@ BtlNetPartyPacket *BtlNet_CreatePartyPacket(u32 size, HeapID heapId) {
     return packet;
 }
 
-void BtlNet_FreePartyPacket(BtlNetPartyPacket *packet) {
+void BattleNet_FreePartyPacket(BtlNetPartyPacket *packet) {
     GFL_HeapFree(packet);
 }
 
 // Puts a client's party in a party packet
-void BtlNet_SetPartyPacket(BtlNetPartyPacket *packet, PokeParty *party, u8 clientId) {
+void BattleNet_SetPartyPacket(BtlNetPartyPacket *packet, PokeParty *party, u8 clientId) {
     packet->clientId = clientId;
     MI_CpuCopy8(party, packet->data, packet->size);
 }
@@ -738,6 +739,6 @@ const NetCommand BTL_NET_COMMANDS[9] = {
     { RecvPartyPacket, GetPartyPacketRecvBuffer },
     { RecvPlayerInfo, GetPlayerInfoRecvBuffer },
     { RecvTrainer, GetTrainerRecvBuffer },
-    { RecvServerCmd, GetServerCmdRecvBuffer },
+    { RecvServerCommand, GetServerCommandRecvBuffer },
     { RecvReply, GetReplyRecvBuffer },
 };

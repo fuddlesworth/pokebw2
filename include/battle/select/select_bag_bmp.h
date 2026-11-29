@@ -6,19 +6,19 @@
 
 // The two template messages for each slot
 enum {
-    BBAG_SLOT_MESSAGE_NAME,
-    BBAG_SLOT_MESSAGE_COUNT,
+    BATTLE_BAG_SLOT_MESSAGE_NAME,
+    BATTLE_BAG_SLOT_MESSAGE_COUNT,
 };
 
-#define BBAG_WINDOW_LIST_END 0xff
+#define BATTLE_BAG_WINDOW_LIST_END 0xff
 
-void BBagBmp_Init(BBagWork *work);
-void BBagBmp_Exit(BBagWork *work);
-void BBagBmp_DrawPage(BBagWork *work, u8 page);
-void BBagBmp_DrawSlots(BBagWork *work);
-void BBagBmp_PrintPageNumber(BBagWork *work);
-void BBagBmp_OpenMessage(BBagWork *work);
-void BBagBmp_FlushWindows(BBagWork *work);
-void BBagBmp_TransferPage(BBagWork *work);
+void BattleBagBmp_Init(BBagWork *work);
+void BattleBagBmp_Exit(BBagWork *work);
+void BattleBagBmp_DrawPage(BBagWork *work, u8 page);
+void BattleBagBmp_DrawSlots(BBagWork *work);
+void BattleBagBmp_PrintPageNumber(BBagWork *work);
+void BattleBagBmp_OpenMessage(BBagWork *work);
+void BattleBagBmp_FlushWindows(BBagWork *work);
+void BattleBagBmp_TransferPage(BBagWork *work);
 
 #endif // POKEBW2_BATTLE_SELECT_SELECT_BAG_BMP_H

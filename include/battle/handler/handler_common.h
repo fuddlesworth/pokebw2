@@ -17,7 +17,7 @@ void CommonMagicCoatCheckMoveEffect(BattleEventItem *item, BtlServerFlow *flow, 
 void CommonMagicCoatWait(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
 void CommonMoveProtectedMessage(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
 void MultiplyBasePower(u32 factor);
-void CommonRunCalcSkip(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
+void CommonRunCalculationSkip(BattleEventItem *item, BtlServerFlow *flow, u8 monId, s32 *work);
 BOOL CommonCheckRunMessage(BattleEventItem *item, BtlServerFlow *flow, u8 monId);
 
 #endif // POKEBW2_BATTLE_HANDLER_HANDLER_COMMON_H

@@ -20,7 +20,7 @@
 #include "wifi/net/net_sync.h"
 
 // The net command that sends the team picked, after the party list's commands
-#define BATTLE_SELECT_NET_CMD_BASE 0x2f00
+#define BATTLE_SELECT_NET_COMMAND_BASE 0x2f00
 
 // The steps of the selection, in wk->state
 enum {
@@ -52,7 +52,7 @@ static void BattleSelect_RecvParty(int netId, int size, const void *data, void *
 static BOOL BattleSelect_Init(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleSelect_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleSelect_Main(GameProc *proc, u32 *state, void *param, void *work);
-static void BattleSelect_SetupPokeList(BattleSelectParam *param, BattleSelectWork *wk, PokeListParam *pokeList);
+static void BattleSelect_SetupPokemonList(BattleSelectParam *param, BattleSelectWork *wk, PokeListParam *pokeList);
 static void BattleSelect_SetupStatus(BattleSelectParam *param, BattleSelectWork *wk, PStatusParam *status);
 
 static const NetCommand sBattleSelectNetCommands[] = {
@@ -85,8 +85,8 @@ static BOOL BattleSelect_Init(GameProc *proc, u32 *state, void *param, void *wor
     wk->param = *(BattleSelectParam *)param;
     wk->heapId = HEAPID_GAMEEVENT;
     wk->procManager = CreateGameProcManager(wk->heapId);
-    NetCommand_AddTable(BATTLE_SELECT_NET_CMD_BASE, sBattleSelectNetCommands, NELEMS(sBattleSelectNetCommands), wk);
-    BattleSelect_SetupPokeList(param, wk, &wk->pokeList);
+    NetCommand_AddTable(BATTLE_SELECT_NET_COMMAND_BASE, sBattleSelectNetCommands, NELEMS(sBattleSelectNetCommands), wk);
+    BattleSelect_SetupPokemonList(param, wk, &wk->pokeList);
     BattleSelect_SetupStatus(param, wk, &wk->status);
     wk->frames = 0;
     wk->lastVBlankCount = OS_GetVBlankCount();
@@ -149,7 +149,7 @@ static BOOL BattleSelect_Main(GameProc *proc, u32 *state, void *param, void *wor
         wk->state = STEP_SEND;
         break;
     case STEP_SEND:
-        if (GFL_NetSendCommandToMachine(NetHandle_GetOwn(), 0xff, BATTLE_SELECT_NET_CMD_BASE,
+        if (GFL_NetSendCommandToMachine(NetHandle_GetOwn(), 0xff, BATTLE_SELECT_NET_COMMAND_BASE,
                                         PokeParty_GetSaveDataSize(), select->pickedParty, 0, FALSE, TRUE)) {
             NetHandle_SendTimingPair(NetHandle_GetOwn(), 20, 0x2f);
             wk->state = STEP_WAIT_SYNC;
@@ -194,7 +194,7 @@ static BOOL BattleSelect_Main(GameProc *proc, u32 *state, void *param, void *wor
     return FALSE;
 }
 
-static void BattleSelect_SetupPokeList(BattleSelectParam *param, BattleSelectWork *wk, PokeListParam *pokeList) {
+static void BattleSelect_SetupPokemonList(BattleSelectParam *param, BattleSelectWork *wk, PokeListParam *pokeList) {
     Regulation *regulation = param->regulation;
     u8 i;
 

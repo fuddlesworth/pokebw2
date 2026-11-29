@@ -31,22 +31,22 @@
 #include "system/player/player_my_status.h"
 #include "system/save_data/save_data_high_link.h"
 
-static u8 CollectTargetsSingle(BtlServerFlow *flow, BattleMon *mon, u8 target, BtlFlowMoveParam *param, u8 redirect,
-                               BtlMonSet *targets);
-static u8 GetCurseTargetPos(BtlServerFlow *flow, BtlFlowMoveParam *param, BattleMon *mon, u8 pos, u8 targetPos);
-static u8 CollectTargetsDouble(BtlServerFlow *flow, BattleMon *mon, u8 target, BtlFlowMoveParam *param, u8 redirect,
-                               BtlMonSet *targets);
-static u8 CollectTargetsTriple(BtlServerFlow *flow, BattleMon *mon, u8 target, BtlFlowMoveParam *param, u8 redirect,
-                               BtlMonSet *targets);
-static BOOL RetargetFromFaintedFoe(BtlServerFlow *flow, u32 style, BattleMon *mon, BtlFlowMoveParam *param, u8 target,
-                                   BtlMonSet *targets);
+static u8 CollectTargetsSingle(BtlServerFlow *flow, BattleMon *mon, u8 target, BattleFlowMoveParam *param, u8 redirect,
+                               BattleMonSet *targets);
+static u8 GetCurseTargetPosition(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon, u8 pos, u8 targetPos);
+static u8 CollectTargetsDouble(BtlServerFlow *flow, BattleMon *mon, u8 target, BattleFlowMoveParam *param, u8 redirect,
+                               BattleMonSet *targets);
+static u8 CollectTargetsTriple(BtlServerFlow *flow, BattleMon *mon, u8 target, BattleFlowMoveParam *param, u8 redirect,
+                               BattleMonSet *targets);
+static BOOL RetargetFromFaintedFoe(BtlServerFlow *flow, u32 style, BattleMon *mon, BattleFlowMoveParam *param,
+                                   u8 target, BattleMonSet *targets);
 static BattleMon *GetOpposingMonAt(BtlServerFlow *flow, u8 pos, u8 index);
 static BattleMon *GetAllyMonAt(BtlServerFlow *flow, u8 pos);
-static u8 RedirectMoveTarget(BtlServerFlow *flow, BattleMon *mon, BtlFlowMoveParam *param, u8 targetId);
-static u8 ServerEvent_DecideMoveTarget(BtlServerFlow *flow, BattleMon *mon, BtlFlowMoveParam *param);
-static u8 ServerEvent_BaitMoveTarget(BtlServerFlow *flow, BattleMon *mon, BtlFlowMoveParam *param, u8 targetId);
+static u8 RedirectMoveTarget(BtlServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param, u8 targetId);
+static u8 ServerEvent_DecideMoveTarget(BtlServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param);
+static u8 ServerEvent_BaitMoveTarget(BtlServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param, u8 targetId);
 static u32 ScaleExpGainedByLevel(BattleMon *mon, u32 exp, u16 level, u16 defeatedLevel);
-static void AddEVs(BattleMon *mon, BattleMon *defeated, BtlFlowExpEntry *entry);
+static void AddEVs(BattleMon *mon, BattleMon *defeated, BattleFlowExpEntry *entry);
 static BOOL ThrowBall(BtlServerFlow *flow, BattleMon *mon, u16 item);
 static BOOL CheckBallCapture(BtlServerFlow *flow, BattleMon *mon, BattleMon *target, u16 item, u8 *shakes,
                              u8 *critical);
@@ -64,8 +64,8 @@ static BOOL BagItemGuardSpec(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 
 static BOOL BagItemRevive(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
 static BOOL BagItemRaiseAttack(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
 static BOOL BagItemRaiseDefense(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
-static BOOL BagItemRaiseSpAttack(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
-static BOOL BagItemRaiseSpDefense(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
+static BOOL BagItemRaiseSpecialAttack(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
+static BOOL BagItemRaiseSpecialDefense(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
 static BOOL BagItemRaiseSpeed(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
 static BOOL BagItemRaiseAccuracy(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
 static BOOL BagItemDireHit(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
@@ -83,25 +83,26 @@ static BOOL HasFaintedMonOfSpecies(BattleParty *party, s16 species);
 static BOOL HasFaintedMonOfOtherSpecies(BattleParty *party, s16 species);
 static s32 CountFaintedMons(BattleParty *party);
 static BOOL IsPartyAllFainted(BattleParty *party);
-static s16 GetRulesTargetSpecies(BtlMainModule *mainModule, const BtlScriptedRules *rules);
+static s16 GetRulesTargetSpecies(BtlMainModule *mainModule, const BattleScriptedRules *rules);
 static s32 GetLastRuleOutcome(const s32 *outcomes);
 static s32 CheckRulesTurnLimit(BtlMainModule *mainModule, BOOL won);
 static u32 JudgeByRemainingMons(BtlServerFlow *flow, const u8 *alive, const u8 *total, u8 side);
 static void GetSideHP(BtlServerFlow *flow, s32 *hp, s32 *percent, u8 side);
 
 // Fills targets with the mons a move hits, from its target type and the battle style
-u8 CollectMoveTargets(BtlServerFlow *flow, BattleMon *mon, u8 target, BtlFlowMoveParam *param, BtlMonSet *targets) {
+u8 CollectMoveTargets(BtlServerFlow *flow, BattleMon *mon, u8 target, BattleFlowMoveParam *param,
+                      BattleMonSet *targets) {
     u32 style;
     u8 redirect;
     u8 count;
     BattleMon *first;
 
     style = BtlSetup_GetBattleStyle(flow->mainModule);
-    redirect = BTL_MONID_NONE;
+    redirect = BATTLE_MONID_NONE;
     if (!param->flags.reflected) {
         redirect = ServerEvent_DecideMoveTarget(flow, mon, param);
     }
-    BtlMonSet_Clear(targets);
+    BattleMonSet_Clear(targets);
     flow->targetPos = 6;
     switch (style) {
     case BTL_STYLE_SINGLE:
@@ -119,9 +120,9 @@ u8 CollectMoveTargets(BtlServerFlow *flow, BattleMon *mon, u8 target, BtlFlowMov
         break;
     }
     if (count == 1) {
-        first = BtlMonSet_Get(targets, 0);
+        first = BattleMonSet_Get(targets, 0);
         if (first != NULL) {
-            flow->targetPos = BtlPosPoke_GetPosOfMon(&flow->posPoke, GetMonID(first));
+            flow->targetPos = BattlePositionPokemon_GetPositionOfMon(&flow->positionPokemon, GetMonID(first));
         }
         if (!RetargetFromFaintedFoe(flow, style, mon, param, target, targets)) {
             count = 0;
@@ -131,35 +132,35 @@ u8 CollectMoveTargets(BtlServerFlow *flow, BattleMon *mon, u8 target, BtlFlowMov
 }
 
 // The targets in a single or rotation battle
-static u8 CollectTargetsSingle(BtlServerFlow *flow, BattleMon *mon, u8 target, BtlFlowMoveParam *param, u8 redirect,
-                               BtlMonSet *targets) {
+static u8 CollectTargetsSingle(BtlServerFlow *flow, BattleMon *mon, u8 target, BattleFlowMoveParam *param, u8 redirect,
+                               BattleMonSet *targets) {
     u8 pos;
 
-    pos = MonIDToBattlePos(flow->mainModule, flow->pokeCon, GetMonID(mon));
+    pos = MonIDToBattlePosition(flow->mainModule, flow->pokemonCon, GetMonID(mon));
     switch (param->targetType) {
     case MOVE_TARGET_SELECTED:
     case MOVE_TARGET_FOE:
     case MOVE_TARGET_ALL_ADJACENT:
     case MOVE_TARGET_ADJACENT_FOES:
     case MOVE_TARGET_RANDOM_FOE:
-        BtlMonSet_Add(targets, redirect == BTL_MONID_NONE ? GetOpposingMonAt(flow, pos, 0)
-                                                          : GetPokeParam(flow->pokeCon, redirect));
+        BattleMonSet_Add(targets, redirect == BATTLE_MONID_NONE ? GetOpposingMonAt(flow, pos, 0)
+                                                                : GetPokemonParam(flow->pokemonCon, redirect));
         return 1;
     case MOVE_TARGET_USER_OR_ALLY:
     case MOVE_TARGET_USER:
-        if (redirect == BTL_MONID_NONE) {
-            BtlMonSet_Add(targets, mon);
+        if (redirect == BATTLE_MONID_NONE) {
+            BattleMonSet_Add(targets, mon);
         } else {
-            BtlMonSet_Add(targets, GetPokeParam(flow->pokeCon, redirect));
+            BattleMonSet_Add(targets, GetPokemonParam(flow->pokemonCon, redirect));
         }
         return 1;
     case MOVE_TARGET_ALL:
-        BtlMonSet_Add(targets, mon);
-        BtlMonSet_Add(targets, GetOpposingMonAt(flow, pos, 0));
+        BattleMonSet_Add(targets, mon);
+        BattleMonSet_Add(targets, GetOpposingMonAt(flow, pos, 0));
         return 2;
     case MOVE_TARGET_DEPENDS:
-        if (redirect != BTL_MONID_NONE) {
-            BtlMonSet_Add(targets, GetPokeParam(flow->pokeCon, redirect));
+        if (redirect != BATTLE_MONID_NONE) {
+            BattleMonSet_Add(targets, GetPokemonParam(flow->pokemonCon, redirect));
             return 1;
         }
         return 0;
@@ -168,13 +169,14 @@ static u8 CollectTargetsSingle(BtlServerFlow *flow, BattleMon *mon, u8 target, B
 }
 
 // Curse picks its own target: the user itself, or a foe for a Ghost type
-static u8 GetCurseTargetPos(BtlServerFlow *flow, BtlFlowMoveParam *param, BattleMon *mon, u8 pos, u8 targetPos) {
+static u8 GetCurseTargetPosition(BtlServerFlow *flow, BattleFlowMoveParam *param, BattleMon *mon, u8 pos,
+                                 u8 targetPos) {
     u16 move = param->move;
 
     if (move == MOVE_CURSE) {
         if (param->targetType == 0) {
-            if (pos == targetPos || targetPos == BTL_POS_NONE) {
-                return DecideMoveTargetAuto(flow->mainModule, flow->pokeCon, mon, MOVE_CURSE);
+            if (pos == targetPos || targetPos == BATTLE_POSITION_NONE) {
+                return DecideMoveTargetAuto(flow->mainModule, flow->pokemonCon, mon, MOVE_CURSE);
             }
         } else if (param->targetType == MOVE_TARGET_USER && pos != targetPos) {
             return pos;
@@ -184,56 +186,56 @@ static u8 GetCurseTargetPos(BtlServerFlow *flow, BtlFlowMoveParam *param, Battle
 }
 
 // The targets in a double battle
-static u8 CollectTargetsDouble(BtlServerFlow *flow, BattleMon *mon, u8 target, BtlFlowMoveParam *param, u8 redirect,
-                               BtlMonSet *targets) {
+static u8 CollectTargetsDouble(BtlServerFlow *flow, BattleMon *mon, u8 target, BattleFlowMoveParam *param, u8 redirect,
+                               BattleMonSet *targets) {
     u8 pos;
     u8 targetPos;
     BattleMon *single;
     u8 newTarget;
 
-    pos = MonIDToBattlePos(flow->mainModule, flow->pokeCon, GetMonID(mon));
-    targetPos = GetCurseTargetPos(flow, param, mon, pos, target);
+    pos = MonIDToBattlePosition(flow->mainModule, flow->pokemonCon, GetMonID(mon));
+    targetPos = GetCurseTargetPosition(flow, param, mon, pos, target);
     switch (param->targetType) {
     case MOVE_TARGET_SELECTED:
-        single = PokeCon_GetPosMon(flow->pokeCon, targetPos);
+        single = PokemonCon_GetPositionMon(flow->pokemonCon, targetPos);
         break;
     case MOVE_TARGET_FOE:
-        single = PokeCon_GetPosMon(flow->pokeCon, targetPos);
+        single = PokemonCon_GetPositionMon(flow->pokemonCon, targetPos);
         break;
     case MOVE_TARGET_RANDOM_FOE:
         single = GetOpposingMonAt(flow, pos, BattleRandom(2));
         break;
     case MOVE_TARGET_ADJACENT_FOES:
-        BtlMonSet_Add(targets, GetOpposingMonAt(flow, pos, 0));
-        BtlMonSet_Add(targets, GetOpposingMonAt(flow, pos, 1));
+        BattleMonSet_Add(targets, GetOpposingMonAt(flow, pos, 0));
+        BattleMonSet_Add(targets, GetOpposingMonAt(flow, pos, 1));
         return 2;
     case MOVE_TARGET_ALL_ADJACENT:
-        BtlMonSet_Add(targets, GetAllyMonAt(flow, pos));
-        BtlMonSet_Add(targets, GetOpposingMonAt(flow, pos, 0));
-        BtlMonSet_Add(targets, GetOpposingMonAt(flow, pos, 1));
+        BattleMonSet_Add(targets, GetAllyMonAt(flow, pos));
+        BattleMonSet_Add(targets, GetOpposingMonAt(flow, pos, 0));
+        BattleMonSet_Add(targets, GetOpposingMonAt(flow, pos, 1));
         return 3;
     case MOVE_TARGET_ALL:
-        BtlMonSet_Add(targets, mon);
-        BtlMonSet_Add(targets, GetAllyMonAt(flow, pos));
-        BtlMonSet_Add(targets, GetOpposingMonAt(flow, pos, 0));
-        BtlMonSet_Add(targets, GetOpposingMonAt(flow, pos, 1));
+        BattleMonSet_Add(targets, mon);
+        BattleMonSet_Add(targets, GetAllyMonAt(flow, pos));
+        BattleMonSet_Add(targets, GetOpposingMonAt(flow, pos, 0));
+        BattleMonSet_Add(targets, GetOpposingMonAt(flow, pos, 1));
         return 3;
     case MOVE_TARGET_USER:
-        if (redirect == BTL_MONID_NONE) {
-            BtlMonSet_Add(targets, mon);
+        if (redirect == BATTLE_MONID_NONE) {
+            BattleMonSet_Add(targets, mon);
         } else {
-            BtlMonSet_Add(targets, GetPokeParam(flow->pokeCon, redirect));
+            BattleMonSet_Add(targets, GetPokemonParam(flow->pokemonCon, redirect));
         }
         return 1;
     case MOVE_TARGET_USER_OR_ALLY:
-        BtlMonSet_Add(targets, PokeCon_GetPosMon(flow->pokeCon, targetPos));
+        BattleMonSet_Add(targets, PokemonCon_GetPositionMon(flow->pokemonCon, targetPos));
         return 1;
     case MOVE_TARGET_ALLY:
-        BtlMonSet_Add(targets, GetAllyMonAt(flow, pos));
+        BattleMonSet_Add(targets, GetAllyMonAt(flow, pos));
         return 1;
     case MOVE_TARGET_DEPENDS:
-        if (redirect != BTL_MONID_NONE) {
-            single = GetPokeParam(flow->pokeCon, redirect);
+        if (redirect != BATTLE_MONID_NONE) {
+            single = GetPokemonParam(flow->pokemonCon, redirect);
             break;
         }
         return 0;
@@ -242,18 +244,18 @@ static u8 CollectTargetsDouble(BtlServerFlow *flow, BattleMon *mon, u8 target, B
     }
     if (single != NULL) {
         newTarget = RedirectMoveTarget(flow, mon, param, GetMonID(single));
-        if (newTarget != BTL_MONID_NONE) {
-            single = GetPokeParam(flow->pokeCon, newTarget);
+        if (newTarget != BATTLE_MONID_NONE) {
+            single = GetPokemonParam(flow->pokemonCon, newTarget);
         }
-        BtlMonSet_Add(targets, single);
+        BattleMonSet_Add(targets, single);
         return 1;
     }
     return 0;
 }
 
 // The targets in a triple battle, where only the mons next to each other reach each other
-static u8 CollectTargetsTriple(BtlServerFlow *flow, BattleMon *mon, u8 target, BtlFlowMoveParam *param, u8 redirect,
-                               BtlMonSet *targets) {
+static u8 CollectTargetsTriple(BtlServerFlow *flow, BattleMon *mon, u8 target, BattleFlowMoveParam *param, u8 redirect,
+                               BattleMonSet *targets) {
     u8 pos;
     const AdjacentOpponentData *adjacent;
     u8 targetPos;
@@ -264,67 +266,67 @@ static u8 CollectTargetsTriple(BtlServerFlow *flow, BattleMon *mon, u8 target, B
     u8 newTarget;
     u8 index;
 
-    pos = MonIDToBattlePos(flow->mainModule, flow->pokeCon, GetMonID(mon));
+    pos = MonIDToBattlePosition(flow->mainModule, flow->pokemonCon, GetMonID(mon));
     adjacent = GetAdjacentOpponentData(pos);
-    targetPos = GetCurseTargetPos(flow, param, mon, pos, target);
+    targetPos = GetCurseTargetPosition(flow, param, mon, pos, target);
     switch (param->targetType) {
     case MOVE_TARGET_SELECTED:
-        single = PokeCon_GetPosMon(flow->pokeCon, targetPos);
+        single = PokemonCon_GetPositionMon(flow->pokemonCon, targetPos);
         break;
     case MOVE_TARGET_FOE:
-        single = PokeCon_GetPosMon(flow->pokeCon, targetPos);
+        single = PokemonCon_GetPositionMon(flow->pokemonCon, targetPos);
         break;
     case MOVE_TARGET_RANDOM_FOE:
         index = BattleRandom(adjacent->count1);
-        single = PokeCon_GetPosMon(flow->pokeCon, adjacent->list1[index]);
+        single = PokemonCon_GetPositionMon(flow->pokemonCon, adjacent->list1[index]);
         break;
     case MOVE_TARGET_ADJACENT_FOES:
         for (i = 0; i < adjacent->count1; i++) {
-            BtlMonSet_Add(targets, PokeCon_GetPosMon(flow->pokeCon, adjacent->list1[i]));
+            BattleMonSet_Add(targets, PokemonCon_GetPositionMon(flow->pokemonCon, adjacent->list1[i]));
         }
         return adjacent->count1;
     case MOVE_TARGET_ALL_ADJACENT:
         count = 0;
         for (i = 0; i < adjacent->count1; i++) {
-            BtlMonSet_Add(targets, PokeCon_GetPosMon(flow->pokeCon, adjacent->list1[i]));
+            BattleMonSet_Add(targets, PokemonCon_GetPositionMon(flow->pokemonCon, adjacent->list1[i]));
             count++;
         }
         for (j = 0; j < adjacent->count2; j++) {
             if (pos != adjacent->list2[j]) {
-                BtlMonSet_Add(targets, PokeCon_GetPosMon(flow->pokeCon, adjacent->list2[j]));
+                BattleMonSet_Add(targets, PokemonCon_GetPositionMon(flow->pokemonCon, adjacent->list2[j]));
                 count++;
             }
         }
         return count;
     case MOVE_TARGET_ALL:
-        BtlMonSet_Add(targets, mon);
+        BattleMonSet_Add(targets, mon);
         for (i = 0; i < 3; i++) {
-            u8 allyPos = GetPosOnSameSide(pos, i);
+            u8 allyPosition = GetPositionOnSameSide(pos, i);
 
-            if (allyPos != pos) {
-                BtlMonSet_Add(targets, PokeCon_GetPosMon(flow->pokeCon, allyPos));
+            if (allyPosition != pos) {
+                BattleMonSet_Add(targets, PokemonCon_GetPositionMon(flow->pokemonCon, allyPosition));
             }
         }
-        BtlMonSet_Add(targets, GetOpposingMonAt(flow, pos, 0));
-        BtlMonSet_Add(targets, GetOpposingMonAt(flow, pos, 1));
-        BtlMonSet_Add(targets, GetOpposingMonAt(flow, pos, 2));
+        BattleMonSet_Add(targets, GetOpposingMonAt(flow, pos, 0));
+        BattleMonSet_Add(targets, GetOpposingMonAt(flow, pos, 1));
+        BattleMonSet_Add(targets, GetOpposingMonAt(flow, pos, 2));
         return 6;
     case MOVE_TARGET_USER:
-        if (redirect == BTL_MONID_NONE) {
-            BtlMonSet_Add(targets, mon);
+        if (redirect == BATTLE_MONID_NONE) {
+            BattleMonSet_Add(targets, mon);
         } else {
-            BtlMonSet_Add(targets, GetPokeParam(flow->pokeCon, redirect));
+            BattleMonSet_Add(targets, GetPokemonParam(flow->pokemonCon, redirect));
         }
         return 1;
     case MOVE_TARGET_USER_OR_ALLY:
-        BtlMonSet_Add(targets, PokeCon_GetPosMon(flow->pokeCon, targetPos));
+        BattleMonSet_Add(targets, PokemonCon_GetPositionMon(flow->pokemonCon, targetPos));
         return 1;
     case MOVE_TARGET_ALLY:
-        BtlMonSet_Add(targets, PokeCon_GetPosMon(flow->pokeCon, targetPos));
+        BattleMonSet_Add(targets, PokemonCon_GetPositionMon(flow->pokemonCon, targetPos));
         return 1;
     case MOVE_TARGET_DEPENDS:
-        if (redirect != BTL_MONID_NONE) {
-            single = GetPokeParam(flow->pokeCon, redirect);
+        if (redirect != BATTLE_MONID_NONE) {
+            single = GetPokemonParam(flow->pokemonCon, redirect);
             break;
         }
         return 0;
@@ -333,10 +335,10 @@ static u8 CollectTargetsTriple(BtlServerFlow *flow, BattleMon *mon, u8 target, B
     }
     if (single != NULL) {
         newTarget = RedirectMoveTarget(flow, mon, param, GetMonID(single));
-        if (newTarget != BTL_MONID_NONE) {
-            single = GetPokeParam(flow->pokeCon, newTarget);
+        if (newTarget != BATTLE_MONID_NONE) {
+            single = GetPokemonParam(flow->pokemonCon, newTarget);
         }
-        BtlMonSet_Add(targets, single);
+        BattleMonSet_Add(targets, single);
         return 1;
     }
     return 0;
@@ -344,36 +346,36 @@ static u8 CollectTargetsTriple(BtlServerFlow *flow, BattleMon *mon, u8 target, B
 
 // When a single target has fainted before the move, the move goes to the nearest foe still standing instead, or the
 // one with more HP, or a random one of two
-static BOOL RetargetFromFaintedFoe(BtlServerFlow *flow, u32 style, BattleMon *mon, BtlFlowMoveParam *param, u8 target,
-                                   BtlMonSet *targets) {
+static BOOL RetargetFromFaintedFoe(BtlServerFlow *flow, u32 style, BattleMon *mon, BattleFlowMoveParam *param,
+                                   u8 target, BattleMonSet *targets) {
     BattleMon *fainted;
     u8 pos;
-    u8 numPositions;
+    u8 numberPositions;
     u8 positions[8];
     BattleMon *mons[3];
     u8 i;
     u8 count;
-    s32 dist0;
-    s32 dist1;
+    s32 distance0;
+    s32 distance1;
     u8 index;
     u16 code;
 
-    if (BtlCalc_GetFrontPosCount(style) > 1 && BtlMonSet_GetCount(targets) == 1) {
-        fainted = BtlMonSet_Get(targets, 0);
+    if (BattleCalculation_GetFrontPositionCount(style) > 1 && BattleMonSet_GetCount(targets) == 1) {
+        fainted = BattleMonSet_Get(targets, 0);
         if (IsFainted(fainted) && !IsAllyMonID(GetMonID(mon), GetMonID(fainted))) {
-            pos = MonIDToBattlePos(flow->mainModule, flow->pokeCon, GetMonID(mon));
-            BtlMonSet_Remove(targets, fainted);
+            pos = MonIDToBattlePosition(flow->mainModule, flow->pokemonCon, GetMonID(mon));
+            BattleMonSet_Remove(targets, fainted);
             if (getMoveFlag(param->move, 0xb)) {
-                code = BTL_EXPOS_FLAGS(BTL_EXPOS_ALL_FOES, pos);
+                code = BATTLE_EXPOS_FLAGS(BATTLE_EXPOS_ALL_FOES, pos);
             } else {
-                code = BTL_EXPOS_FLAGS(BTL_EXPOS_ADJACENT_FOES, pos);
+                code = BATTLE_EXPOS_FLAGS(BATTLE_EXPOS_ADJACENT_FOES, pos);
             }
-            numPositions = ExpandPosFlags(flow->mainModule, code, positions);
+            numberPositions = ExpandPositionFlags(flow->mainModule, code, positions);
             for (i = 0; i < 3; i++) {
                 mons[i] = NULL;
             }
-            for (count = 0, i = 0; i < numPositions; i++) {
-                mons[count] = PokeCon_GetPosMon(flow->pokeCon, positions[i]);
+            for (count = 0, i = 0; i < numberPositions; i++) {
+                mons[count] = PokemonCon_GetPositionMon(flow->pokemonCon, positions[i]);
                 if (!IsFainted(mons[count])) {
                     positions[count] = positions[i];
                     count++;
@@ -385,28 +387,28 @@ static BOOL RetargetFromFaintedFoe(BtlServerFlow *flow, u32 style, BattleMon *mo
             if (count != 2) {
                 index = 0;
             } else {
-                dist0 = positions[0] - target;
-                if (dist0 < 0) {
-                    dist0 *= -1;
+                distance0 = positions[0] - target;
+                if (distance0 < 0) {
+                    distance0 *= -1;
                 }
-                dist1 = positions[1] - target;
-                if (dist1 < 0) {
-                    dist1 *= -1;
+                distance1 = positions[1] - target;
+                if (distance1 < 0) {
+                    distance1 *= -1;
                 }
-                if (dist0 == dist1) {
-                    dist0 = GetBattleMonStat(mons[0], BATTLEMON_HP);
-                    dist1 = GetBattleMonStat(mons[1], BATTLEMON_HP);
+                if (distance0 == distance1) {
+                    distance0 = GetBattleMonStat(mons[0], BATTLEMON_HP);
+                    distance1 = GetBattleMonStat(mons[1], BATTLEMON_HP);
                 }
-                if (dist0 < dist1) {
+                if (distance0 < distance1) {
                     index = 0;
-                } else if (dist1 < dist0) {
+                } else if (distance1 < distance0) {
                     index = 1;
                 } else {
                     index = BattleRandom(2);
                 }
             }
             if (mons[index] != NULL) {
-                BtlMonSet_Add(targets, mons[index]);
+                BattleMonSet_Add(targets, mons[index]);
                 return TRUE;
             }
         }
@@ -419,7 +421,7 @@ static BattleMon *GetOpposingMonAt(BtlServerFlow *flow, u8 pos, u8 index) {
     u8 clientId;
     u8 slot;
 
-    GetPosClientAndIndex(flow->mainModule, GetOpposingPos(flow->mainModule, pos, index), &clientId, &slot);
+    GetPositionClientAndIndex(flow->mainModule, GetOpposingPosition(flow->mainModule, pos, index), &clientId, &slot);
     return BattleParty_GetMon(BattleServer_GetClient(flow->server, clientId)->party, slot);
 }
 
@@ -428,11 +430,11 @@ static BattleMon *GetAllyMonAt(BtlServerFlow *flow, u8 pos) {
     u8 clientId;
     u8 slot;
 
-    GetPosClientAndIndex(flow->mainModule, GetPartnerPos(flow->mainModule, pos), &clientId, &slot);
+    GetPositionClientAndIndex(flow->mainModule, GetPartnerPosition(flow->mainModule, pos), &clientId, &slot);
     return BattleParty_GetMon(BattleServer_GetClient(flow->server, clientId)->party, slot);
 }
 
-static u8 RedirectMoveTarget(BtlServerFlow *flow, BattleMon *mon, BtlFlowMoveParam *param, u8 targetId) {
+static u8 RedirectMoveTarget(BtlServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param, u8 targetId) {
     u32 state;
     u8 result;
 
@@ -442,86 +444,86 @@ static u8 RedirectMoveTarget(BtlServerFlow *flow, BattleMon *mon, BtlFlowMovePar
     return result;
 }
 
-// The mon that draws a move to itself, as Follow Me and Lightning Rod do, or BTL_MONID_NONE
-static u8 ServerEvent_DecideMoveTarget(BtlServerFlow *flow, BattleMon *mon, BtlFlowMoveParam *param) {
+// The mon that draws a move to itself, as Follow Me and Lightning Rod do, or BATTLE_MONID_NONE
+static u8 ServerEvent_DecideMoveTarget(BtlServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param) {
     u8 monId;
 
     BattleEventVar_Push(0x27f);
-    BattleEventVar_SetConstValue(BTL_EVAR_ATTACKER, GetMonID(mon));
-    BattleEventVar_SetConstValue(BTL_EVAR_MOVE_TYPE, param->type);
-    BattleEventVar_SetConstValue(BTL_EVAR_MOVE, param->move);
-    BattleEventVar_SetRewriteOnceValue(BTL_EVAR_DEFENDER, BTL_MONID_NONE);
+    BattleEventVar_SetConstValue(BATTLE_EVAR_ATTACKER, GetMonID(mon));
+    BattleEventVar_SetConstValue(BATTLE_EVAR_MOVE_TYPE, param->type);
+    BattleEventVar_SetConstValue(BATTLE_EVAR_MOVE, param->move);
+    BattleEventVar_SetRewriteOnceValue(BATTLE_EVAR_DEFENDER, BATTLE_MONID_NONE);
     BattleEventVar_SetRewriteOnceValue(0x50, FALSE);
-    BattleEvent_CallHandlers(flow, BTL_EVENT_DECIDE_MOVE_TARGET);
-    monId = BattleEventVar_GetValue(BTL_EVAR_DEFENDER);
+    BattleEvent_CallHandlers(flow, BATTLE_EVENT_DECIDE_MOVE_TARGET);
+    monId = BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER);
     BattleEventVar_Pop(0x287);
     return monId;
 }
 
-// The mon that takes a move over from its target, as with Lightning Rod, or BTL_MONID_NONE
-static u8 ServerEvent_BaitMoveTarget(BtlServerFlow *flow, BattleMon *mon, BtlFlowMoveParam *param, u8 targetId) {
+// The mon that takes a move over from its target, as with Lightning Rod, or BATTLE_MONID_NONE
+static u8 ServerEvent_BaitMoveTarget(BtlServerFlow *flow, BattleMon *mon, BattleFlowMoveParam *param, u8 targetId) {
     u8 newTarget;
 
     BattleEventVar_Push(0x298);
-    BattleEventVar_SetConstValue(BTL_EVAR_ATTACKER, GetMonID(mon));
-    BattleEventVar_SetConstValue(BTL_EVAR_MOVE_TYPE, param->type);
-    BattleEventVar_SetConstValue(BTL_EVAR_MOVE, param->move);
-    BattleEventVar_SetRewriteOnceValue(BTL_EVAR_DEFENDER, targetId);
-    BattleEvent_CallHandlers(flow, BTL_EVENT_BAIT_MOVE_TARGET);
-    newTarget = BattleEventVar_GetValue(BTL_EVAR_DEFENDER);
+    BattleEventVar_SetConstValue(BATTLE_EVAR_ATTACKER, GetMonID(mon));
+    BattleEventVar_SetConstValue(BATTLE_EVAR_MOVE_TYPE, param->type);
+    BattleEventVar_SetConstValue(BATTLE_EVAR_MOVE, param->move);
+    BattleEventVar_SetRewriteOnceValue(BATTLE_EVAR_DEFENDER, targetId);
+    BattleEvent_CallHandlers(flow, BATTLE_EVENT_BAIT_MOVE_TARGET);
+    newTarget = BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER);
     BattleEventVar_Pop(0x29f);
     if (newTarget == targetId) {
-        newTarget = BTL_MONID_NONE;
+        newTarget = BATTLE_MONID_NONE;
     }
     return newTarget;
 }
 
 // Function name from swan.
-void AddExpAndEVs(BtlServerFlow *flow, BattleParty *party, BattleMon *defeated, BtlFlowExpEntry *entries) {
+void AddExpAndEVs(BtlServerFlow *flow, BattleParty *party, BattleMon *defeated, BattleFlowExpEntry *entries) {
     BtlSetup *setup;
     u32 baseExp;
-    u16 numMons;
-    u16 numExpShare;
+    u16 numberMons;
+    u16 numberExpShare;
     u16 i;
     BattleMon *mon;
     u32 shareExp;
-    u8 numFaced;
-    u8 numStanding;
+    u8 numberFaced;
+    u8 numberStanding;
     u32 exp;
     PlayerInfo *player;
     PartyPkm *pkm;
     u16 level;
     u16 defeatedLevel;
-    BtlFlowExpEntry *entry;
+    BattleFlowExpEntry *entry;
     u16 j;
     u8 monId;
     u8 k;
 
     setup = GetBattleSetupParam(flow->mainModule);
-    baseExp = CalcBaseExpGain(defeated, setup->levelDiff);
-    numMons = GetNumMonsInParty(party);
-    numExpShare = 0;
+    baseExp = CalculationBaseExpGain(defeated, setup->levelDiff);
+    numberMons = GetNumberMonsInParty(party);
+    numberExpShare = 0;
     if (BtlSetup_GetBattleType(flow->mainModule) == BTL_TYPE_TRAINER) {
         baseExp = baseExp * 15 / 10;
     }
     for (i = 0; i < 6; i++) {
-        MI_CpuFill8(&entries[i], 0, sizeof(BtlFlowExpEntry));
+        MI_CpuFill8(&entries[i], 0, sizeof(BattleFlowExpEntry));
     }
     // An Exp. Share takes half the experience, split among the mons that hold one
-    for (i = 0; i < numMons; i++) {
+    for (i = 0; i < numberMons; i++) {
         mon = GetBattleMonFromParty(party, i);
         if (!IsFainted(mon) && GetBattleMonHeldItem(mon) == ITEM_EXP_SHARE) {
-            numExpShare++;
+            numberExpShare++;
         }
     }
-    if (numExpShare != 0) {
+    if (numberExpShare != 0) {
         shareExp = baseExp / 2;
         baseExp -= shareExp;
-        shareExp /= numExpShare;
+        shareExp /= numberExpShare;
         if (shareExp == 0) {
             shareExp = 1;
         }
-        for (i = 0; i < numMons; i++) {
+        for (i = 0; i < numberMons; i++) {
             mon = GetBattleMonFromParty(party, i);
             if (!IsFainted(mon) && GetBattleMonHeldItem(mon) == ITEM_EXP_SHARE) {
                 entries[i].exp = shareExp;
@@ -529,29 +531,29 @@ void AddExpAndEVs(BtlServerFlow *flow, BattleParty *party, BattleMon *defeated, 
         }
     }
     // The rest is split among the mons that faced the defeated one and are still standing
-    numFaced = BattleMon_GetConfrontedMonCount(defeated);
-    numStanding = 0;
-    for (i = 0; i < numFaced; i++) {
-        if (!IsFainted(GetPokeParam(flow->pokeCon, BattleMon_GetConfrontedMonID(defeated, i)))) {
-            numStanding++;
+    numberFaced = BattleMon_GetConfrontedMonCount(defeated);
+    numberStanding = 0;
+    for (i = 0; i < numberFaced; i++) {
+        if (!IsFainted(GetPokemonParam(flow->pokemonCon, BattleMon_GetConfrontedMonID(defeated, i)))) {
+            numberStanding++;
         }
     }
-    exp = baseExp / numStanding;
+    exp = baseExp / numberStanding;
     if (exp == 0) {
         exp = 1;
     }
-    for (j = 0; j < numMons; j++) {
+    for (j = 0; j < numberMons; j++) {
         mon = GetBattleMonFromParty(party, j);
         if (!IsFainted(mon)) {
             monId = GetMonID(mon);
-            for (k = 0; k < numFaced; k++) {
+            for (k = 0; k < numberFaced; k++) {
                 if (monId == BattleMon_GetConfrontedMonID(defeated, k)) {
                     entries[j].exp += exp;
                 }
             }
         }
     }
-    for (i = 0; i < numMons; i++) {
+    for (i = 0; i < numberMons; i++) {
         entry = &entries[i];
         if (entries[i].exp != 0) {
             player = GetPlayerInfo(flow->mainModule);
@@ -579,7 +581,7 @@ void AddExpAndEVs(BtlServerFlow *flow, BattleParty *party, BattleMon *defeated, 
             }
         }
     }
-    for (i = 0; i < numMons; i++) {
+    for (i = 0; i < numberMons; i++) {
         if (entries[i].exp != 0) {
             AddEVs(BattleParty_GetMon(party, i), defeated, &entries[i]);
         }
@@ -611,10 +613,10 @@ typedef struct {
     u8 personalParam;
     u16 field;
     u16 powerItem;
-} BtlFlowEVParam;
+} BattleFlowEVParam;
 
 // clang-format off
-static const BtlFlowEVParam sEVParams[6] = {
+static const BattleFlowEVParam sEVParams[6] = {
     { PERSONAL_EV_HP, PKM_PARAM_EV_HP, ITEM_POWER_WEIGHT },
     { PERSONAL_EV_ATTACK, PKM_PARAM_EV_ATTACK, ITEM_POWER_BRACER },
     { PERSONAL_EV_DEFENSE, PKM_PARAM_EV_DEFENSE, ITEM_POWER_BELT },
@@ -625,18 +627,18 @@ static const BtlFlowEVParam sEVParams[6] = {
 
 // clang-format on
 
-// The effort values' order, which BtlFlowExpEntry and sEVParams share
+// The effort values' order, which BattleFlowExpEntry and sEVParams share
 enum {
-    BTL_EV_HP = 0,
-    BTL_EV_ATTACK = 1,
-    BTL_EV_DEFENSE = 2,
-    BTL_EV_SPEED = 3,
-    BTL_EV_SP_ATTACK = 4,
-    BTL_EV_SP_DEFENSE = 5,
+    BATTLE_EV_HP = 0,
+    BATTLE_EV_ATTACK = 1,
+    BATTLE_EV_DEFENSE = 2,
+    BATTLE_EV_SPEED = 3,
+    BATTLE_EV_SPECIAL_ATTACK = 4,
+    BATTLE_EV_SPECIAL_DEFENSE = 5,
 };
 
 // Function name from swan.
-static void AddEVs(BattleMon *mon, BattleMon *defeated, BtlFlowExpEntry *entry) {
+static void AddEVs(BattleMon *mon, BattleMon *defeated, BattleFlowExpEntry *entry) {
     u16 species;
     u16 form;
     u8 evs[6];
@@ -679,22 +681,22 @@ static void AddEVs(BattleMon *mon, BattleMon *defeated, BtlFlowExpEntry *entry) 
             }
             PokeParty_SetParam(pkm, field, total);
             switch (i) {
-            case BTL_EV_HP:
+            case BATTLE_EV_HP:
                 entry->hp = evs[i];
                 break;
-            case BTL_EV_ATTACK:
+            case BATTLE_EV_ATTACK:
                 entry->attack = evs[i];
                 break;
-            case BTL_EV_DEFENSE:
+            case BATTLE_EV_DEFENSE:
                 entry->defense = evs[i];
                 break;
-            case BTL_EV_SPEED:
+            case BATTLE_EV_SPEED:
                 entry->speed = evs[i];
                 break;
-            case BTL_EV_SP_ATTACK:
+            case BATTLE_EV_SPECIAL_ATTACK:
                 entry->spAttack = evs[i];
                 break;
-            case BTL_EV_SP_DEFENSE:
+            case BATTLE_EV_SPECIAL_DEFENSE:
                 entry->spDefense = evs[i];
                 break;
             }
@@ -711,9 +713,9 @@ typedef struct {
     u8 place;
     u8 exact;
     BOOL (*func)(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param);
-} BtlFlowItemEffect;
+} BattleFlowItemEffect;
 
-static const BtlFlowItemEffect sBagItemEffects[23] = {
+static const BattleFlowItemEffect sBagItemEffects[23] = {
     { 0x12, 0, FALSE, BagItemCureSleep },
     { 0x13, 0, FALSE, BagItemCurePoison },
     { 0x14, 0, FALSE, BagItemCureBurn },
@@ -725,8 +727,8 @@ static const BtlFlowItemEffect sBagItemEffects[23] = {
     { 0x1a, 0, FALSE, BagItemRevive },
     { 0x1e, 1, FALSE, BagItemRaiseAttack },
     { 0x1f, 1, FALSE, BagItemRaiseDefense },
-    { 0x20, 1, FALSE, BagItemRaiseSpAttack },
-    { 0x21, 1, FALSE, BagItemRaiseSpDefense },
+    { 0x20, 1, FALSE, BagItemRaiseSpecialAttack },
+    { 0x21, 1, FALSE, BagItemRaiseSpecialDefense },
     { 0x22, 1, FALSE, BagItemRaiseSpeed },
     { 0x23, 1, FALSE, BagItemRaiseAccuracy },
     { 0x24, 1, FALSE, BagItemDireHit },
@@ -751,7 +753,7 @@ enum {
 
 // A trainer uses an item from the bag on a party mon
 u8 UseBagItem(BtlServerFlow *flow, BattleMon *mon, u16 item, u8 param, u8 slot) {
-    u8 numOut;
+    u8 numberOut;
     BattleParty *party;
     u8 clientId;
     u8 targetId;
@@ -764,7 +766,7 @@ u8 UseBagItem(BtlServerFlow *flow, BattleMon *mon, u16 item, u8 param, u8 slot) 
     BOOL usable;
     u32 placed;
     u32 i;
-    const BtlFlowItemEffect *effect;
+    const BattleFlowItemEffect *effect;
     BOOL result;
     s32 value;
     u16 effectId;
@@ -773,12 +775,12 @@ u8 UseBagItem(BtlServerFlow *flow, BattleMon *mon, u16 item, u8 param, u8 slot) 
     target = NULL;
     placed = 0;
     if (slot != BTL_SLOT_NONE) {
-        party = GetPartyData(flow->pokeCon, clientId);
-        numOut = GetClientBattlerCount(flow->mainModule, clientId);
+        party = GetPartyData(flow->pokemonCon, clientId);
+        numberOut = GetClientBattlerCount(flow->mainModule, clientId);
         target = BattleParty_GetMon(party, slot);
         targetId = GetMonID(target);
-        targetPos = GetBattlePos(&flow->posPoke, targetId);
-        if (slot >= numOut) {
+        targetPos = GetBattlePosition(&flow->positionPokemon, targetId);
+        if (slot >= numberOut) {
             placed = BAG_ITEM_PLACEMENT_PARTY;
         }
         placement = placed;
@@ -788,7 +790,7 @@ u8 UseBagItem(BtlServerFlow *flow, BattleMon *mon, u16 item, u8 param, u8 slot) 
         }
     }
     if (flow->commCompetitor != 1) {
-        BtlServerCmdQueue_PutMsg(flow->queue, SC_MSG_STD, 0x21, clientId, item, SC_MSG_ARG_END);
+        BattleServerCommandQueue_PutMessage(flow->queue, SC_MESSAGE_STD, 0x21, clientId, item, SC_MESSAGE_ARG_END);
         if (ItemGetParam(item, ITEM_PARAM_KIND) == ITEM_KIND_BALL) {
             if (ThrowBall(flow, mon, item)) {
                 BattleClient_SubItem(flow->mainModule, clientId, item);
@@ -800,12 +802,13 @@ u8 UseBagItem(BtlServerFlow *flow, BattleMon *mon, u16 item, u8 param, u8 slot) 
             return TRUE;
         }
     } else {
-        BtlServerCmdQueue_PutMsg(flow->queue, SC_MSG_STD, 0x24, clientId, targetId, item, SC_MSG_ARG_END);
+        BattleServerCommandQueue_PutMessage(flow->queue, SC_MESSAGE_STD, 0x24, clientId, targetId, item,
+                                            SC_MESSAGE_ARG_END);
         if (clientId == GetPlayerClientID(flow->mainModule)) {
             IncRecord(flow->mainModule, 0x6f);
         }
     }
-    usable = placement == BAG_ITEM_PLACEMENT_BATTLE && targetPos != BTL_POS_NONE ? TRUE : FALSE;
+    usable = placement == BAG_ITEM_PLACEMENT_BATTLE && targetPos != BATTLE_POSITION_NONE ? TRUE : FALSE;
     if (!usable) {
         for (i = 0; i < 23; i++) {
             effect = &sBagItemEffects[i];
@@ -814,7 +817,7 @@ u8 UseBagItem(BtlServerFlow *flow, BattleMon *mon, u16 item, u8 param, u8 slot) 
                     usable = TRUE;
                     break;
                 }
-                if (effect->place == 1 && placement < BAG_ITEM_PLACEMENT_PARTY && targetPos != BTL_POS_NONE) {
+                if (effect->place == 1 && placement < BAG_ITEM_PLACEMENT_PARTY && targetPos != BATTLE_POSITION_NONE) {
                     usable = TRUE;
                     break;
                 }
@@ -822,36 +825,37 @@ u8 UseBagItem(BtlServerFlow *flow, BattleMon *mon, u16 item, u8 param, u8 slot) 
         }
     }
     if (!usable) {
-        BtlServerCmdQueue_PutMsg(flow->queue, SC_MSG_STD, 0xc4, SC_MSG_ARG_END);
+        BattleServerCommandQueue_PutMessage(flow->queue, SC_MESSAGE_STD, 0xc4, SC_MESSAGE_ARG_END);
         return FALSE;
     }
     if (flow->commCompetitor == 1) {
-        if (targetPos != BTL_POS_NONE) {
-            BtlServerCmdQueue_Put(flow->queue, SC_EFFECT_BY_POS, targetPos, 0x282);
+        if (targetPos != BATTLE_POSITION_NONE) {
+            BattleServerCommandQueue_Put(flow->queue, SC_EFFECT_BY_POSITION, targetPos, 0x282);
         }
         for (i = 0; i < 23; i++) {
             if (sBagItemEffects[i].exact && item == sBagItemEffects[i].param) {
                 result = FALSE;
-                if (!BtlServerFlow_IsSemiInvuln(flow, targetId)) {
-                    u32 reservePos = SCQUE_RESERVE_Pos(flow->queue, SC_EFFECT_BY_POS);
+                if (!BattleServerFlow_IsSemiInvuln(flow, targetId)) {
+                    u32 reservePosition = SCQUE_RESERVE_Position(flow->queue, SC_EFFECT_BY_POSITION);
 
                     result = sBagItemEffects[i].func(flow, target, item, 0, param);
                     if (result == TRUE) {
-                        BtlServerCmdQueue_PutReserved(flow->queue, reservePos, SC_EFFECT_BY_POS, targetPos, 0x25e);
-                        BtlServerCmdQueue_Put(flow->queue, SC_EFFECT, 0x236);
+                        BattleServerCommandQueue_PutReserved(flow->queue, reservePosition, SC_EFFECT_BY_POSITION,
+                                                             targetPos, 0x25e);
+                        BattleServerCommandQueue_Put(flow->queue, SC_EFFECT, 0x236);
                         return FALSE;
                     }
                 }
                 if (result == FALSE) {
-                    BtlServerCmdQueue_PutMsg(flow->queue, SC_MSG_STD, 0x44, SC_MSG_ARG_END);
+                    BattleServerCommandQueue_PutMessage(flow->queue, SC_MESSAGE_STD, 0x44, SC_MESSAGE_ARG_END);
                 }
-                BtlServerCmdQueue_Put(flow->queue, SC_EFFECT, 0x236);
+                BattleServerCommandQueue_Put(flow->queue, SC_EFFECT, 0x236);
                 return FALSE;
             }
         }
     }
     used = FALSE;
-    reserve = SCQUE_RESERVE_Pos(flow->queue, SC_EFFECT_BY_POS);
+    reserve = SCQUE_RESERVE_Position(flow->queue, SC_EFFECT_BY_POSITION);
     state = PushState(&flow->actionState, 0x4d7);
     for (i = 0; i < 23; i++) {
         effect = &sBagItemEffects[i];
@@ -861,17 +865,17 @@ u8 UseBagItem(BtlServerFlow *flow, BattleMon *mon, u16 item, u8 param, u8 slot) 
         }
     }
     if (used) {
-        effectId = targetPos != BTL_POS_NONE ? 0x25e : 0x292;
-        BtlServerCmdQueue_PutReserved(flow->queue, reserve, SC_EFFECT_BY_POS, targetPos, effectId);
+        effectId = targetPos != BATTLE_POSITION_NONE ? 0x25e : 0x292;
+        BattleServerCommandQueue_PutReserved(flow->queue, reserve, SC_EFFECT_BY_POSITION, targetPos, effectId);
         if (flow->commCompetitor != 1) {
             BattleClient_SubItem(flow->mainModule, clientId, item);
             ChangeFriendshipByItem(flow->mainModule, target, item);
         }
     } else {
-        BtlServerCmdQueue_PutMsg(flow->queue, SC_MSG_STD, 0x44, SC_MSG_ARG_END);
+        BattleServerCommandQueue_PutMessage(flow->queue, SC_MESSAGE_STD, 0x44, SC_MESSAGE_ARG_END);
     }
     PopState(&flow->actionState, state, 0x4f4);
-    BtlServerCmdQueue_Put(flow->queue, SC_EFFECT, 0x236);
+    BattleServerCommandQueue_Put(flow->queue, SC_EFFECT, 0x236);
     return FALSE;
 }
 
@@ -882,41 +886,42 @@ static BOOL ThrowBall(BtlServerFlow *flow, BattleMon *mon, u16 item) {
     u8 critical;
     BattleMon *target;
     u8 targetPos;
-    u8 numPositions;
+    u8 numberPositions;
     u8 i;
     u8 caught;
     u8 isNew;
 
     target = NULL;
     targetPos = 6;
-    numPositions = ExpandPosFlags(
+    numberPositions = ExpandPositionFlags(
         flow->mainModule,
-        BTL_EXPOS_FLAGS(BTL_EXPOS_ALL_FOES, MonIDToBattlePos(flow->mainModule, flow->pokeCon, GetMonID(mon))),
+        BATTLE_EXPOS_FLAGS(BATTLE_EXPOS_ALL_FOES,
+                           MonIDToBattlePosition(flow->mainModule, flow->pokemonCon, GetMonID(mon))),
         positions);
-    for (i = 0; i < numPositions; i++) {
-        target = PokeCon_GetPosMon(flow->pokeCon, positions[i]);
+    for (i = 0; i < numberPositions; i++) {
+        target = PokemonCon_GetPositionMon(flow->pokemonCon, positions[i]);
         if (!IsFainted(target)) {
             targetPos = positions[i];
             break;
         }
     }
     if (BtlSetup_GetBattleType(flow->mainModule) == BTL_TYPE_WILD) {
-        if (targetPos != BTL_POS_NONE) {
+        if (targetPos != BATTLE_POSITION_NONE) {
             caught = CheckBallCapture(flow, mon, target, item, &shakes, &critical);
             if (caught) {
-                flow->result = BTL_FLOW_RESULT_CAPTURE;
-                flow->capturePos = targetPos;
+                flow->result = BATTLE_FLOW_RESULT_CAPTURE;
+                flow->capturePosition = targetPos;
                 isNew = !IsMonCaught(flow->mainModule, target) ? TRUE : FALSE;
                 BattleMon_SetCaughtBall(target, item);
             } else {
                 isNew = FALSE;
             }
-            BtlServerCmdQueue_Put(flow->queue, SC_BALL_THROW, targetPos, shakes, caught, isNew, critical, item);
+            BattleServerCommandQueue_Put(flow->queue, SC_BALL_THROW, targetPos, shakes, caught, isNew, critical, item);
         }
         return TRUE;
     }
-    if (targetPos != BTL_POS_NONE) {
-        BtlServerCmdQueue_Put(flow->queue, SC_BALL_THROW_TRAINER, targetPos, item);
+    if (targetPos != BATTLE_POSITION_NONE) {
+        BattleServerCommandQueue_Put(flow->queue, SC_BALL_THROW_TRAINER, targetPos, item);
     }
     return FALSE;
 }
@@ -930,7 +935,7 @@ static BOOL CheckBallCapture(BtlServerFlow *flow, BattleMon *mon, BattleMon *tar
     u16 species;
     u16 form;
     fx32 value;
-    u32 numShakes;
+    u32 numberShakes;
     u32 i;
 
     *critical = FALSE;
@@ -965,10 +970,10 @@ static BOOL CheckBallCapture(BtlServerFlow *flow, BattleMon *mon, BattleMon *tar
         *shakes = *critical ? 1 : 3;
         return TRUE;
     }
-    numShakes = *critical ? 1 : 3;
+    numberShakes = *critical ? 1 : 3;
     value = FX_Div(FX32_CONST(65536), FX_Sqrt(FX_Sqrt(FX_Div(FX32_CONST(255), value)))) >> FX32_SHIFT;
     *shakes = 0;
-    for (i = 0; i < numShakes; i++) {
+    for (i = 0; i < numberShakes; i++) {
         if (BattleRandom(65536) < value) {
             (*shakes)++;
         } else {
@@ -1134,8 +1139,8 @@ static BOOL BagItemGuardSpec(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 
     side = GetSideFromMonID(GetMonID(mon));
     cont = SetConditionTurns(5);
     if (SideEffectEventAdd(side, 3, cont)) {
-        message = BattleHandler_PushWork(flow, BTL_HANDLER_MESSAGE, BTL_MONID_NONE);
-        BattleHandler_StrSetup(&message->string, 1, 0x88);
+        message = BattleHandler_PushWork(flow, BATTLE_HANDLER_MESSAGE, BATTLE_MONID_NONE);
+        BattleHandler_StringSetup(&message->string, 1, 0x88);
         BattleHandler_AddArg(&message->string, side);
         BattleHandler_PopWork(flow, message);
         return TRUE;
@@ -1157,7 +1162,7 @@ static BOOL BagItemRevive(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 val
 
     if (IsFainted(mon)) {
         monId = GetMonID(mon);
-        revive = BattleHandler_PushWork(flow, BTL_HANDLER_REVIVE, monId);
+        revive = BattleHandler_PushWork(flow, BATTLE_HANDLER_REVIVE, monId);
         revive->monIndex = monId;
         switch (ItemGetParam(item, ITEM_PARAM_HP_RESTORE_AMOUNT)) {
         case HP_RESTORE_ALL:
@@ -1173,10 +1178,10 @@ static BOOL BagItemRevive(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 val
             revive->amount = ItemGetParam(item, ITEM_PARAM_HP_RESTORE_AMOUNT);
             break;
         }
-        BattleHandler_StrSetup(&revive->string, 2, 3);
+        BattleHandler_StringSetup(&revive->string, 2, 3);
         BattleHandler_AddArg(&revive->string, monId);
         BattleHandler_PopWork(flow, revive);
-        BtlServerFlow_NotifyRevive(flow, monId);
+        BattleServerFlow_NotifyRevive(flow, monId);
         return TRUE;
     }
     return FALSE;
@@ -1190,11 +1195,11 @@ static BOOL BagItemRaiseDefense(BtlServerFlow *flow, BattleMon *mon, u16 item, s
     return BagItemRaiseStat(flow, mon, item, value, 2);
 }
 
-static BOOL BagItemRaiseSpAttack(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
+static BOOL BagItemRaiseSpecialAttack(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
     return BagItemRaiseStat(flow, mon, item, value, 3);
 }
 
-static BOOL BagItemRaiseSpDefense(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
+static BOOL BagItemRaiseSpecialDefense(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
     return BagItemRaiseStat(flow, mon, item, value, 4);
 }
 
@@ -1212,15 +1217,15 @@ static BOOL BagItemDireHit(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 va
 
     if (!GetAdditionalConditionFlag(mon, 9)) {
         BattleMon_SetConditionFlag(mon, 9);
-        BtlServerCmdQueue_Put(flow->queue, SC_OP_SET_CONDITION_FLAG, GetMonID(mon), 9);
+        BattleServerCommandQueue_Put(flow->queue, SC_OP_SET_CONDITION_FLAG, GetMonID(mon), 9);
         used = TRUE;
     }
     if (value > 1 && BattleMon_AddCritStage(mon, value - 1)) {
-        BtlServerCmdQueue_Put(flow->queue, SC_OP_ADD_CRIT_STAGE, GetMonID(mon), value - 1);
+        BattleServerCommandQueue_Put(flow->queue, SC_OP_ADD_CRIT_STAGE, GetMonID(mon), value - 1);
         used = TRUE;
     }
     if (used) {
-        BtlServerCmdQueue_PutMsg(flow->queue, SC_MSG_SET, 0x411, GetMonID(mon), SC_MSG_ARG_END);
+        BattleServerCommandQueue_PutMessage(flow->queue, SC_MESSAGE_SET, 0x411, GetMonID(mon), SC_MESSAGE_ARG_END);
         return TRUE;
     }
     return FALSE;
@@ -1244,12 +1249,12 @@ static BOOL BagItemRestorePP(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 
             amount = maxAmount;
         }
         if (amount != 0) {
-            pp = BattleHandler_PushWork(flow, BTL_HANDLER_RECOVER_PP, monId);
+            pp = BattleHandler_PushWork(flow, BATTLE_HANDLER_RECOVER_PP, monId);
             pp->amount = amount;
             pp->monIndex = monId;
             pp->moveIndex = slot;
             pp->allowFainted = 1;
-            BattleHandler_StrSetup(&pp->string, 2, 0x186);
+            BattleHandler_StringSetup(&pp->string, 2, 0x186);
             BattleHandler_AddArg(&pp->string, monId);
             BattleHandler_AddArg(&pp->string, BattleMon_GetOrgMoveID(mon, slot));
             BattleHandler_PopWork(flow, pp);
@@ -1262,7 +1267,7 @@ static BOOL BagItemRestorePP(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 
 // An Elixir restores the PP of every move
 static BOOL BagItemRestoreAllPP(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 value, u8 param) {
     u8 monId;
-    u32 numMoves;
+    u32 numberMoves;
     BOOL used;
     u8 maxAmount;
     u8 amount;
@@ -1273,14 +1278,14 @@ static BOOL BagItemRestoreAllPP(BtlServerFlow *flow, BattleMon *mon, u16 item, s
     monId = GetMonID(mon);
     maxAmount = ItemGetParam(item, ITEM_PARAM_PP_RESTORE_AMOUNT);
     used = FALSE;
-    numMoves = BattleMon_GetOrgMoveCount(mon);
-    for (i = 0; i < numMoves; i++) {
+    numberMoves = BattleMon_GetOrgMoveCount(mon);
+    for (i = 0; i < numberMoves; i++) {
         amount = BattleMon_GetOrgMovePPUsed(mon, i);
         if (amount > maxAmount) {
             amount = maxAmount;
         }
         if (amount != 0) {
-            pp = BattleHandler_PushWork(flow, BTL_HANDLER_RECOVER_PP, monId);
+            pp = BattleHandler_PushWork(flow, BATTLE_HANDLER_RECOVER_PP, monId);
             pp->moveIndex = i;
             pp->monIndex = monId;
             pp->amount = amount;
@@ -1290,8 +1295,8 @@ static BOOL BagItemRestoreAllPP(BtlServerFlow *flow, BattleMon *mon, u16 item, s
         }
     }
     if (used) {
-        message = BattleHandler_PushWork(flow, BTL_HANDLER_MESSAGE, monId);
-        BattleHandler_StrSetup(&message->string, 2, 0x189);
+        message = BattleHandler_PushWork(flow, BATTLE_HANDLER_MESSAGE, monId);
+        BattleHandler_StringSetup(&message->string, 2, 0x189);
         BattleHandler_AddArg(&message->string, monId);
         BattleHandler_PopWork(flow, message);
     }
@@ -1306,7 +1311,7 @@ static BOOL BagItemRestoreHP(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 
 
     if (!IsMonFullHP(mon) && !IsFainted(mon)) {
         monId = GetMonID(mon);
-        recover = BattleHandler_PushWork(flow, BTL_HANDLER_RECOVER_HP, monId);
+        recover = BattleHandler_PushWork(flow, BATTLE_HANDLER_RECOVER_HP, monId);
         recover->targetIndex = monId;
         recover->skipCheck = TRUE;
         amount = ItemGetParam(item, ITEM_PARAM_HP_RESTORE_AMOUNT);
@@ -1324,7 +1329,7 @@ static BOOL BagItemRestoreHP(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 
             recover->amount = amount;
             break;
         }
-        BattleHandler_StrSetup(&recover->string, 2, 0x183);
+        BattleHandler_StringSetup(&recover->string, 2, 0x183);
         BattleHandler_AddArg(&recover->string, monId);
         BattleHandler_PopWork(flow, recover);
         return TRUE;
@@ -1339,7 +1344,7 @@ static BOOL BagItemCureCondition(BtlServerFlow *flow, BattleMon *mon, u16 item, 
 
     if (!IsFainted(mon) && CheckCondition(mon, condition)) {
         monId = GetMonID(mon);
-        param = BattleHandler_PushWork(flow, BTL_HANDLER_CURE_CONDITION, monId);
+        param = BattleHandler_PushWork(flow, BATTLE_HANDLER_CURE_CONDITION, monId);
         param->count = 1;
         param->monIds[0] = monId;
         param->condition = condition;
@@ -1357,7 +1362,7 @@ static BOOL BagItemCureMentalConditions(BtlServerFlow *flow, BattleMon *mon, u16
     u8 monId;
     BattleHandlerCureConditionParam *work;
 
-    if (!IsFainted(mon) && !DoesBattleMonExist(&flow->posPoke, GetMonID(mon))) {
+    if (!IsFainted(mon) && !DoesBattleMonExist(&flow->positionPokemon, GetMonID(mon))) {
         cured = FALSE;
         i = 0;
         while (TRUE) {
@@ -1367,7 +1372,7 @@ static BOOL BagItemCureMentalConditions(BtlServerFlow *flow, BattleMon *mon, u16
             }
             if (CheckCondition(mon, condition)) {
                 monId = GetMonID(mon);
-                work = BattleHandler_PushWork(flow, BTL_HANDLER_CURE_CONDITION, monId);
+                work = BattleHandler_PushWork(flow, BATTLE_HANDLER_CURE_CONDITION, monId);
                 work->count = 1;
                 work->monIds[0] = monId;
                 work->condition = condition;
@@ -1386,8 +1391,9 @@ static BOOL BagItemRaiseStat(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 
     BattleHandlerStatChangeParam *param;
 
     monId = GetMonID(mon);
-    if (GetBattlePos(&flow->posPoke, monId) != BTL_POS_NONE && !IsFainted(mon) && IsStatChangeValid(mon, stat, value)) {
-        param = BattleHandler_PushWork(flow, BTL_HANDLER_STAT_CHANGE, monId);
+    if (GetBattlePosition(&flow->positionPokemon, monId) != BATTLE_POSITION_NONE && !IsFainted(mon) &&
+        IsStatChangeValid(mon, stat, value)) {
+        param = BattleHandler_PushWork(flow, BATTLE_HANDLER_STAT_CHANGE, monId);
         param->count = 1;
         param->monIds[0] = monId;
         param->stat = stat;
@@ -1407,7 +1413,7 @@ static BOOL BagItemItemUrge(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 v
 
     if (!IsReactiveHeldItem(GetBattleMonHeldItem(mon))) {
         monId = GetMonID(mon);
-        result = BtlServerFlow_UseHeldItem(flow, mon, &flag);
+        result = BattleServerFlow_UseHeldItem(flow, mon, &flag);
         if (!result) {
             result = flag ? 2 : 0;
             return result;
@@ -1423,8 +1429,8 @@ static BOOL BagItemAbilityUrge(BtlServerFlow *flow, BattleMon *mon, u16 item, s3
 
     if (GetBattleMonStat(mon, BATTLEMON_ABILITY) != ABILITY_IMPOSTER) {
         state = PushState(&flow->actionState, 0x797);
-        BtlServerFlow_TriggerAbility(flow, mon);
-        result = BtlServerFlow_GetHandlerResult(flow);
+        BattleServerFlow_TriggerAbility(flow, mon);
+        result = BattleServerFlow_GetHandlerResult(flow);
         PopState(&flow->actionState, state, 0x79c);
         // 2 is BattleHandler_Result's success
         if (result == 2) {
@@ -1444,10 +1450,10 @@ static BOOL BagItemItemDrop(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 v
     if (!IsItemUnremovable(flow, GetMonID(mon)) && (heldItem = GetBattleMonHeldItem(mon)) != 0) {
         state = PushState(&flow->actionState, 0x7ae);
         monId = GetMonID(mon);
-        setItem = BattleHandler_PushWork(flow, BTL_HANDLER_SET_ITEM, monId);
+        setItem = BattleHandler_PushWork(flow, BATTLE_HANDLER_SET_ITEM, monId);
         setItem->targetIndex = monId;
         setItem->item = 0;
-        BattleHandler_StrSetup(&setItem->string, 2, 0xe1);
+        BattleHandler_StringSetup(&setItem->string, 2, 0xe1);
         BattleHandler_AddArg(&setItem->string, monId);
         BattleHandler_AddArg(&setItem->string, heldItem);
         BattleHandler_PopWork(flow, setItem);
@@ -1466,12 +1472,12 @@ static BOOL BagItemResetUrge(BtlServerFlow *flow, BattleMon *mon, u16 item, s32 
 
     state = PushState(&flow->actionState, 0x7c6);
     monId = GetMonID(mon);
-    reset = BattleHandler_PushWork(flow, BTL_HANDLER_RESET_STAT_STAGE, monId);
+    reset = BattleHandler_PushWork(flow, BATTLE_HANDLER_RESET_STAT_STAGE, monId);
     reset->count = 1;
     reset->monIndices[0] = monId;
     BattleHandler_PopWork(flow, reset);
-    message = BattleHandler_PushWork(flow, BTL_HANDLER_MESSAGE, monId);
-    BattleHandler_StrSetup(&message->string, 2, 0xe4);
+    message = BattleHandler_PushWork(flow, BATTLE_HANDLER_MESSAGE, monId);
+    BattleHandler_StringSetup(&message->string, 2, 0xe4);
     BattleHandler_AddArg(&message->string, monId);
     BattleHandler_PopWork(flow, message);
     PopState(&flow->actionState, state, 0x7d6);
@@ -1483,7 +1489,7 @@ static BOOL HasFaintedMonOfSpecies(BattleParty *party, s16 species) {
     s32 i;
     BattleMon *mon;
 
-    for (i = 0; i < GetNumMonsInParty(party); i++) {
+    for (i = 0; i < GetNumberMonsInParty(party); i++) {
         mon = GetBattleMonFromParty(party, i);
         if (species == GetBattleMonSpecies(mon) && IsFainted(mon)) {
             return TRUE;
@@ -1497,7 +1503,7 @@ static BOOL HasFaintedMonOfOtherSpecies(BattleParty *party, s16 species) {
     s32 i;
     BattleMon *mon;
 
-    for (i = 0; i < GetNumMonsInParty(party); i++) {
+    for (i = 0; i < GetNumberMonsInParty(party); i++) {
         mon = GetBattleMonFromParty(party, i);
         if (species != GetBattleMonSpecies(mon) && IsFainted(mon)) {
             return TRUE;
@@ -1511,7 +1517,7 @@ static s32 CountFaintedMons(BattleParty *party) {
     s32 count = 0;
     s32 i;
 
-    for (i = 0; i < GetNumMonsInParty(party); i++) {
+    for (i = 0; i < GetNumberMonsInParty(party); i++) {
         if (IsFainted(GetBattleMonFromParty(party, i))) {
             count++;
         }
@@ -1521,13 +1527,13 @@ static s32 CountFaintedMons(BattleParty *party) {
 
 // Whether all of a party's mons have fainted
 static BOOL IsPartyAllFainted(BattleParty *party) {
-    if (GetNumMonsInParty(party) == CountFaintedMons(party)) {
+    if (GetNumberMonsInParty(party) == CountFaintedMons(party)) {
         return TRUE;
     }
     return FALSE;
 }
 
-static s16 GetRulesTargetSpecies(BtlMainModule *mainModule, const BtlScriptedRules *rules) {
+static s16 GetRulesTargetSpecies(BtlMainModule *mainModule, const BattleScriptedRules *rules) {
     if (GetStudioMode(mainModule) == 1) {
         return rules->species1;
     }
@@ -1550,7 +1556,7 @@ static s32 GetLastRuleOutcome(const s32 *outcomes) {
 // -2 when the turn limit is up without a win
 static s32 CheckRulesTurnLimit(BtlMainModule *mainModule, BOOL won) {
     BtlServerFlow *flow = GetServerFlow(mainModule);
-    const BtlScriptedRules *rules = GetStudioRules(mainModule);
+    const BattleScriptedRules *rules = GetStudioRules(mainModule);
 
     if (flow->turnCount >= rules->turnLimit && !won) {
         return -2;
@@ -1559,21 +1565,21 @@ static s32 CheckRulesTurnLimit(BtlMainModule *mainModule, BOOL won) {
 }
 
 // Checks a scripted battle's rules at the end of a turn: 1 for a win, the outcome of a broken rule, or 0 to go on
-s32 CheckScriptedBattleRules(BtlMainModule *mainModule, BtlPokeCon *pokeCon) {
+s32 CheckScriptedBattleRules(BtlMainModule *mainModule, BtlPokeCon *pokemonCon) {
     u8 movieId = GetStudioMovieId(mainModule);
     BOOL won = FALSE;
     s32 outcomes[5] = { 0 };
-    const BtlScriptedRules *rules;
+    const BattleScriptedRules *rules;
     BOOL playerDown;
     s32 outcome;
 
     rules = GetStudioRules(mainModule);
-    playerDown = IsPartyAllFainted(GetPartyData(pokeCon, 0));
+    playerDown = IsPartyAllFainted(GetPartyData(pokemonCon, 0));
     // The movie's rule, which picks its win and loss conditions. The rule ID comes from the movie's data, so the
     // cases keep its number
     switch (rules->rule) {
     case 2: {
-        BattleParty *party = GetPartyData(pokeCon, 1);
+        BattleParty *party = GetPartyData(pokemonCon, 1);
         s16 species = GetRulesTargetSpecies(mainModule, rules);
         BOOL otherDown = HasFaintedMonOfOtherSpecies(party, species);
         BOOL targetDown = HasFaintedMonOfSpecies(party, species);
@@ -1596,7 +1602,7 @@ s32 CheckScriptedBattleRules(BtlMainModule *mainModule, BtlPokeCon *pokeCon) {
     }
     case 4: {
         s16 species = GetRulesTargetSpecies(mainModule, rules);
-        BattleParty *party = GetPartyData(pokeCon, 1);
+        BattleParty *party = GetPartyData(pokemonCon, 1);
         BOOL targetDown = HasFaintedMonOfSpecies(party, species);
         BOOL otherDown = HasFaintedMonOfOtherSpecies(party, species);
 
@@ -1613,16 +1619,16 @@ s32 CheckScriptedBattleRules(BtlMainModule *mainModule, BtlPokeCon *pokeCon) {
         break;
     }
     case 0: {
-        BattleParty *party = GetPartyData(pokeCon, 1);
+        BattleParty *party = GetPartyData(pokemonCon, 1);
         s32 turn = GetServerTurnCount(mainModule);
-        s32 numDown = CountFaintedMons(party);
+        s32 numberDown = CountFaintedMons(party);
         BOOL allDown = IsPartyAllFainted(party);
 
-        if (turn > numDown || playerDown) {
+        if (turn > numberDown || playerDown) {
             outcomes[0] = -8;
         }
         if (allDown) {
-            if (numDown >= rules->turnLimit) {
+            if (numberDown >= rules->turnLimit) {
                 won = TRUE;
             } else {
                 outcomes[1] = -8;
@@ -1635,7 +1641,7 @@ s32 CheckScriptedBattleRules(BtlMainModule *mainModule, BtlPokeCon *pokeCon) {
         break;
     }
     case 1: {
-        BOOL allDown = IsPartyAllFainted(GetPartyData(pokeCon, 1));
+        BOOL allDown = IsPartyAllFainted(GetPartyData(pokemonCon, 1));
 
         if (playerDown) {
             outcomes[0] = -3;
@@ -1649,7 +1655,7 @@ s32 CheckScriptedBattleRules(BtlMainModule *mainModule, BtlPokeCon *pokeCon) {
     case 3: {
         s16 species = GetRulesTargetSpecies(mainModule, rules);
 
-        if (HasFaintedMonOfSpecies(GetPartyData(pokeCon, 1), species)) {
+        if (HasFaintedMonOfSpecies(GetPartyData(pokemonCon, 1), species)) {
             won = TRUE;
         }
         if (playerDown) {
@@ -1660,12 +1666,12 @@ s32 CheckScriptedBattleRules(BtlMainModule *mainModule, BtlPokeCon *pokeCon) {
     }
     case 5: {
         s16 species = GetRulesTargetSpecies(mainModule, rules);
-        BattleParty *party = GetPartyData(pokeCon, 1);
+        BattleParty *party = GetPartyData(pokemonCon, 1);
         BOOL targetDown = HasFaintedMonOfSpecies(party, species);
-        s32 numDown = CountFaintedMons(party);
-        u8 numMons = GetNumMonsInParty(party);
+        s32 numberDown = CountFaintedMons(party);
+        u8 numberMons = GetNumberMonsInParty(party);
 
-        if (!targetDown && numDown == numMons - 1) {
+        if (!targetDown && numberDown == numberMons - 1) {
             won = TRUE;
         }
         if (targetDown == TRUE) {
@@ -1678,7 +1684,7 @@ s32 CheckScriptedBattleRules(BtlMainModule *mainModule, BtlPokeCon *pokeCon) {
         break;
     }
     case 6: {
-        BOOL allDown = IsPartyAllFainted(GetPartyData(pokeCon, 1));
+        BOOL allDown = IsPartyAllFainted(GetPartyData(pokemonCon, 1));
 
         if (playerDown) {
             outcomes[0] = -3;
@@ -1690,19 +1696,19 @@ s32 CheckScriptedBattleRules(BtlMainModule *mainModule, BtlPokeCon *pokeCon) {
         break;
     }
     case 7: {
-        s32 numDown = CountFaintedMons(GetPartyData(pokeCon, 1));
+        s32 numberDown = CountFaintedMons(GetPartyData(pokemonCon, 1));
 
         if (playerDown) {
             outcomes[0] = -3;
         }
-        if (numDown) {
+        if (numberDown) {
             outcomes[1] = -4;
         }
         won = CheckRulesTurnLimit(mainModule, FALSE);
         break;
     }
     case 8: {
-        BOOL allDown = IsPartyAllFainted(GetPartyData(pokeCon, 1));
+        BOOL allDown = IsPartyAllFainted(GetPartyData(pokemonCon, 1));
 
         if (playerDown) {
             won = TRUE;
@@ -1727,7 +1733,7 @@ s32 CheckScriptedBattleRules(BtlMainModule *mainModule, BtlPokeCon *pokeCon) {
 }
 
 // The battle's result for the player: BTL_RESULT_DEFEAT, VICTORY or DRAW
-u32 CalcBattleResult(BtlServerFlow *flow) {
+u32 CalculationBattleResult(BtlServerFlow *flow) {
     u8 alive[2];
     u8 total[2];
     u32 i;
@@ -1742,11 +1748,11 @@ u32 CalcBattleResult(BtlServerFlow *flow) {
     total[0] = total[1] = 0;
     for (i = 0; i < 4; i++) {
         if (DoesClientExist(flow->mainModule, i)) {
-            party = GetPartyData(flow->pokeCon, i);
-            if (GetNumMonsInParty(party)) {
+            party = GetPartyData(flow->pokemonCon, i);
+            if (GetNumberMonsInParty(party)) {
                 side = GetClientSide(flow->mainModule, i);
                 alive[side] += GetAlivePartyCount(party);
-                total[side] += GetNumMonsInParty(party);
+                total[side] += GetNumberMonsInParty(party);
             }
         }
     }
@@ -1759,12 +1765,12 @@ u32 CalcBattleResult(BtlServerFlow *flow) {
         if (alive[otherSide] == 0 && alive[side] != 0) {
             return BTL_RESULT_VICTORY;
         }
-        if (!BtlMain_IsCommTrainerBattle(flow->mainModule)) {
+        if (!BattleMain_IsCommTrainerBattle(flow->mainModule)) {
             return BTL_RESULT_DRAW;
         }
         if (alive[0] == 0) {
-            monId = BtlFaintRec_GetLastFainted(&flow->faintRec);
-            if (monId != BTL_MONID_NONE) {
+            monId = BattleFaintRecord_GetLastFainted(&flow->faintRecord);
+            if (monId != BATTLE_MONID_NONE) {
                 monSide = GetSideFromMonID(monId);
                 if (monSide == side) {
                     return BTL_RESULT_VICTORY;
@@ -1775,7 +1781,7 @@ u32 CalcBattleResult(BtlServerFlow *flow) {
         }
         return JudgeByRemainingMons(flow, alive, total, side);
     }
-    outcome = CheckScriptedBattleRules(flow->mainModule, flow->pokeCon);
+    outcome = CheckScriptedBattleRules(flow->mainModule, flow->pokemonCon);
     flow->scriptedRulesOutcome = -outcome;
     if (outcome > 0) {
         return BTL_RESULT_VICTORY;
@@ -1824,7 +1830,7 @@ static void GetSideHP(BtlServerFlow *flow, s32 *hp, s32 *percent, u8 side) {
     u32 maxHP;
     u32 i;
     BattleParty *party;
-    u8 numMons;
+    u8 numberMons;
     u32 j;
     BattleMon *mon;
 
@@ -1833,9 +1839,9 @@ static void GetSideHP(BtlServerFlow *flow, s32 *hp, s32 *percent, u8 side) {
     *percent = 0;
     for (i = 0; i < 4; i++) {
         if (DoesClientExist(flow->mainModule, i) && side == GetClientSide(flow->mainModule, i)) {
-            party = GetPartyData(flow->pokeCon, i);
-            numMons = GetNumMonsInParty(party);
-            for (j = 0; j < numMons; j++) {
+            party = GetPartyData(flow->pokemonCon, i);
+            numberMons = GetNumberMonsInParty(party);
+            for (j = 0; j < numberMons; j++) {
                 mon = GetBattleMonFromParty(party, j);
                 maxHP += GetBattleMonStat(mon, BATTLEMON_MAX_HP);
                 *hp += GetBattleMonStat(mon, BATTLEMON_HP);

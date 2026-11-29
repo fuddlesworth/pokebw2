@@ -24,7 +24,7 @@ void BtlvClact_StartMove(BtlvClact *wk, int index, int type, ClActorPos *pos, in
 void BtlvClact_StartScale(BtlvClact *wk, int index, int type, VecFx32 *scale, int frames, int wait, int count);
 void BtlvClact_SetAnimSeq(BtlvClact *wk, int index, int sequence);
 void BtlvClact_StartPalFade(BtlvClact *wk, int index, u8 start, u8 end, s8 delay, u16 color);
-BOOL BtlvClact_IsPopupShowing(BtlvClact *wk);
-void BtlvClact_ShowPopup(BtlvClact *wk, int number, Font *font);
+BOOL BattleViewCellActor_IsPopupShowing(BtlvClact *wk);
+void BattleViewCellActor_ShowPopup(BtlvClact *wk, int number, Font *font);
 
 #endif // POKEBW2_BATTLE_VIEW_VIEW_CELL_ACTOR_H

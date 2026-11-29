@@ -8,18 +8,18 @@
 #include "system/ui/ui_cursor_move.h"
 #include "system/ui/ui_print_system.h"
 
-BAppCursor *BAppCursor_Create(HeapID heapId) {
-    BAppCursor *cursor = GFL_HeapAllocate(heapId, sizeof(BAppCursor), FALSE, "b_app_tool.c", 43);
+BattleAppCursor *BattleAppCursor_Create(HeapID heapId) {
+    BattleAppCursor *cursor = GFL_HeapAllocate(heapId, sizeof(BattleAppCursor), FALSE, "b_app_tool.c", 43);
     cursor->heapId = heapId;
     cursor->visible = TRUE;
     return cursor;
 }
 
-void BAppCursor_Delete(BAppCursor *cursor) {
+void BattleAppCursor_Delete(BattleAppCursor *cursor) {
     GFL_HeapFree(cursor);
 }
 
-void BAppCursor_CreateActors(BAppCursor *cursor, CellActorUnit *unit, u32 chars, u32 palette, u32 cellAnims) {
+void BattleAppCursor_CreateActors(BattleAppCursor *cursor, CellActorUnit *unit, u32 chars, u32 palette, u32 cellAnims) {
     ClActorSetup setup;
     u32 i;
 
@@ -35,7 +35,7 @@ void BAppCursor_CreateActors(BAppCursor *cursor, CellActorUnit *unit, u32 chars,
     }
 }
 
-void BAppCursor_DeleteActors(BAppCursor *cursor) {
+void BattleAppCursor_DeleteActors(BattleAppCursor *cursor) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
@@ -43,7 +43,7 @@ void BAppCursor_DeleteActors(BAppCursor *cursor) {
     }
 }
 
-void BAppCursor_SetVisible(BAppCursor *cursor, BOOL visible) {
+void BattleAppCursor_SetVisible(BattleAppCursor *cursor, BOOL visible) {
     u32 i;
 
     if (cursor->visible == visible) {
@@ -55,7 +55,7 @@ void BAppCursor_SetVisible(BAppCursor *cursor, BOOL visible) {
     cursor->visible = visible;
 }
 
-void BAppCursor_SetPos(BAppCursor *cursor, const CursorMoveData *pos) {
+void BattleAppCursor_SetPosition(BattleAppCursor *cursor, const CursorMoveData *pos) {
     ClActorPos actorPos;
     u8 halfWidth = pos->width / 2;
     u8 halfHeight = pos->height / 2;
@@ -74,25 +74,25 @@ void BAppCursor_SetPos(BAppCursor *cursor, const CursorMoveData *pos) {
     ClActor_SetSurfacePos(cursor->corners[3], &actorPos, 1);
 }
 
-void BAppTool_QueueWindowScreen(PrintWindow *printWindow) {
+void BattleAppTool_QueueWindowScreen(PrintWindow *printWindow) {
     BmpWin_FlushMap(printWindow->window);
     GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(printWindow->window));
 }
 
-void BAppTool_QueueWindowScreens(PrintWindow *printWindows, const u8 *list) {
+void BattleAppTool_QueueWindowScreens(PrintWindow *printWindows, const u8 *list) {
     u32 i;
 
     i = 0;
     while (TRUE) {
-        if (list[i] == BAPP_TOOL_WINDOW_LIST_END) {
+        if (list[i] == BATTLE_APP_TOOL_WINDOW_LIST_END) {
             break;
         }
-        BAppTool_QueueWindowScreen(&printWindows[list[i]]);
+        BattleAppTool_QueueWindowScreen(&printWindows[list[i]]);
         i++;
     }
 }
 
-void BAppTool_FlushPrintWindows(PrintWindow *printWindows, PrintQueue *queue, u32 count) {
+void BattleAppTool_FlushPrintWindows(PrintWindow *printWindows, PrintQueue *queue, u32 count) {
     u32 i;
 
     PrintQueue_Main(queue);

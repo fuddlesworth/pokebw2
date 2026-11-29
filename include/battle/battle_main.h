@@ -18,7 +18,7 @@ struct AdjacentOpponentData {
 };
 
 // The battle positions, 0 to 5. Even positions are on one side and odd positions on the other
-#define BTL_POS_MAX 6
+#define BATTLE_POSITION_MAX 6
 
 // Layout reconstructed from the party accessors in the game code.
 struct BattleParty {
@@ -38,23 +38,23 @@ struct BtlPokeCon {
     u32 forServer;
 };
 
-// A buffer of the main module that BtlMain_LoadStudioData allocates with the movie's rules
+// A buffer of the main module that BattleMain_LoadStudioData allocates with the movie's rules
 typedef struct {
     u8 unk00[8];
     // The move index that replaces the AI's choice, which a scene's choice sets; -1 for none
     s8 aiMoveIndex;
     u8 unk09[0xb];
-} BtlStudioWork;
+} BattleStudioWork;
 
 // A step of the main module's setup or cleanup, run until it returns TRUE
-typedef BOOL (*BtlMainSeqFunc)(u32 *state, BtlMainModule *mainModule);
+typedef BOOL (*BattleMainSequenceFunction)(u32 *state, BtlMainModule *mainModule);
 
 typedef struct {
-    BtlMainSeqFunc func;
-    BtlMainSeqFunc nextFunc;
+    BattleMainSequenceFunction func;
+    BattleMainSequenceFunction nextFunction;
     BtlMainModule *mainModule;
     u32 state;
-} BtlMainSeq;
+} BattleMainSequence;
 
 // What the clients of a link battle exchange before it starts
 struct BtlMainSyncData {
@@ -78,20 +78,20 @@ typedef struct {
     // The phrases the trainer says on winning and on losing
     PMSData winWords;
     PMSData loseWords;
-} BtlTrainerData;
+} BattleTrainerData;
 
 // A choice the player is offered in a Pokestar Studios scene
 typedef struct {
     // -1 for none
     s16 msgId;
-    s16 msgId2;
-    // The move index the foe's AI uses once the choice is made (BtlStudioWork)
+    s16 messageId2;
+    // The move index the foe's AI uses once the choice is made (BattleStudioWork)
     s16 aiMoveIndex;
     // The field the choice changes to, -1 for none (Studio_SetChoiceField)
     s16 field;
     s16 points;
     s16 unk0A;
-} BtlStudioChoice;
+} BattleStudioChoice;
 
 // One entry of a Pokestar Studios movie's script
 typedef struct {
@@ -111,19 +111,19 @@ typedef struct {
     s16 messages[2][10];
     // The script event each step waits for, -1 for none
     s16 events[10];
-    BtlStudioChoice choices[4];
-} BtlStudioScene;
+    BattleStudioChoice choices[4];
+} BattleStudioScene;
 
 typedef struct {
     s16 turn;
     s16 value;
-} BtlStudioTurnEvent;
+} BattleStudioTurnEvent;
 
 // The rules of a scripted battle, which seem to be the Pokestar Studios movies
 typedef struct {
     s16 movie;
     u8 unk02[2];
-    // What the score's sum is multiplied by (StudioScore_CalcTotal)
+    // What the score's sum is multiplied by (StudioScore_CalculationTotal)
     s16 scoreMultiplier;
     s16 unk06;
     // Which of the studio's message files the movie uses
@@ -142,26 +142,26 @@ typedef struct {
     // The field of the movie, which btlv_effect.c passes to BtlvField_Create
     s16 field;
     u8 unk26[0xa];
-    BtlStudioTurnEvent turnEvents[3];
+    BattleStudioTurnEvent turnEvents[3];
     u8 unk3C[0x6c];
     // The two messages of each turn, -1 for none (Studio_PlayTurnMessages)
-    s16 turnMsgIds1[20];
-    s16 turnMsgIds2[20];
-    BtlStudioScene scenes[];
-} BtlScriptedRules;
+    s16 turnMessageIds1[20];
+    s16 turnMessageIds2[20];
+    BattleStudioScene scenes[];
+} BattleScriptedRules;
 
 struct BtlMainModule {
     BtlSetup *setup;
     BtlvCore *viewCore;
     BtlServer *server;
     // The server a link battle's client runs to check the commands it receives
-    BtlServer *cmdCheckServer;
+    BtlServer *commandCheckServer;
     BtlClient *clients[4];
-    BtlTrainerData trainers[4];
+    BattleTrainerData trainers[4];
     PlayerInfo *playerInfo;
     // Which clients' main functions have returned TRUE, in a link battle the server runs
     u8 clientsDone[4];
-    BtlPokeCon pokeCons[2];
+    BtlPokeCon pokemonCons[2];
     // The parties the clients' and the server's Pokémon come from (GetClientSrcParty)
     PokeParty *clientSrcParties[4];
     PokeParty *serverSrcParties[4];
@@ -170,12 +170,12 @@ struct BtlMainModule {
     // The Pokémon a wild Zoroark disguises itself as
     PartyPkm *wildIllusionPkm;
     BtlNetPartyPacket *partyPacket;
-    BtlRecReader recReader;
+    BattleRecordReader recordReader;
     PerapVoice *chatters[4];
     MATHRandContext32 rand;
     // What the clients of a link battle agree on before it starts
     BtlMainSyncData syncData;
-    u8 posClientIds[6];
+    u8 positionClientIds[6];
     u8 padding42E[2];
     // The prize money, which FixPrizeMoney doubles and finalizes
     u32 prizeMoney;
@@ -185,11 +185,11 @@ struct BtlMainModule {
     u16 gameTimeLimit;
     u16 commandTimeLimit;
     u32 result;
-    BtlClientIDList clientIdList;
-    BtlMainSeq seq;
+    BattleClientIDList clientIdList;
+    BattleMainSequence seq;
     // The sequence of the link battle's setup step being run, and the brightness of the exit's fade
     s32 subSeq;
-    BOOL (*mainFunc)(BtlMainModule *mainModule);
+    BOOL (*mainFunction)(BtlMainModule *mainModule);
     u16 heapId;
     u8 padding46A;
     u8 clientCount;
@@ -213,8 +213,8 @@ struct BtlMainModule {
     u8 moneyDoubled : 1;
     // Set when the module set the sound volume callbacks, which it restores on exit
     u8 volumeCallbacksSet : 1;
-    BtlScriptedRules *studioRules;
-    BtlStudioWork *studioWork;
+    BattleScriptedRules *studioRules;
+    BattleStudioWork *studioWork;
     PokewoodCutin *cutin;
 };
 
@@ -226,79 +226,79 @@ u32 BtlSetup_GetBattleType(BtlMainModule *mainModule);
 u8 GetMultiMode(BtlMainModule *mainModule);
 u8 GetCommMode(BtlMainModule *mainModule);
 BOOL IsMultiMode(BtlMainModule *mainModule);
-u16 GetWinBGM(BtlMainModule *mainModule);
+u16 GetWindowBGM(BtlMainModule *mainModule);
 u16 GetStudioEndingBGM0(BtlMainModule *mainModule);
 u16 GetStudioEndingBGM2(BtlMainModule *mainModule);
 u32 BtlSetup_IsBattleType(BtlMainModule *mainModule, u32 flag);
-u8 IsRecPlayMode(BtlMainModule *mainModule);
-void BtlMain_StoreSlotNthResult(BtlMainModule *mainModule, u8 pos);
+u8 IsRecordPlayMode(BtlMainModule *mainModule);
+void BattleMain_StoreSlotNthResult(BtlMainModule *mainModule, u8 pos);
 void SetBattleResult(BtlMainModule *mainModule, u32 result);
 u32 GetBattleResult(BtlMainModule *mainModule);
 void AddBonusMoney(BtlMainModule *mainModule, u32 money);
 void SetMoneyDoubled(BtlMainModule *mainModule);
 void IncRecord(BtlMainModule *mainModule, u32 record);
 BOOL IsGameTimeUp(BtlMainModule *mainModule);
-BOOL BtlMain_CheckOwnWindowDone(BtlMainModule *mainModule);
+BOOL BattleMain_CheckOwnWindowDone(BtlMainModule *mainModule);
 u32 GetStudioMode(BtlMainModule *mainModule);
 BOOL IsSwitchMode(BtlMainModule *mainModule);
-u32 GetValidPosMax(BtlMainModule *mainModule);
-u32 GetActivePosCount(BtlMainModule *mainModule);
-BOOL IsActivePos(BtlMainModule *mainModule, u32 pos);
+u32 GetValidPositionMax(BtlMainModule *mainModule);
+u32 GetActivePositionCount(BtlMainModule *mainModule);
+BOOL IsActivePosition(BtlMainModule *mainModule, u32 pos);
 // What the player's Run does (GetRunMode), each with its message
 enum {
     // Tries to escape, as from a wild battle
-    BTL_RUN_MODE_ESCAPE,
+    BATTLE_RUN_MODE_ESCAPE,
     // "There's no running from a Trainer battle!"
-    BTL_RUN_MODE_NO_RUNNING,
+    BATTLE_RUN_MODE_NO_RUNNING,
     // Asks to forfeit, in a link battle, a facility's and a Pokéstar Studios movie's
-    BTL_RUN_MODE_FORFEIT,
+    BATTLE_RUN_MODE_FORFEIT,
 };
 
 u32 GetRunMode(BtlMainModule *mainModule);
 BtlFieldSituation *GetFieldEffectData(BtlMainModule *mainModule);
 
 // The position at index on the same side as pos
-u8 GetPosOnSameSide(u8 pos, u8 index);
+u8 GetPositionOnSameSide(u8 pos, u8 index);
 BOOL DoesClientExist(BtlMainModule *mainModule, u8 clientId);
 u8 GetClientSide(BtlMainModule *mainModule, u8 clientId);
 BOOL AreClientsOnOppositeSides(BtlMainModule *mainModule, u8 clientId1, u8 clientId2);
-u8 BattlePosToClientID(BtlMainModule *mainModule, u8 pos);
+u8 BattlePositionToClientID(BtlMainModule *mainModule, u8 pos);
 u8 MonIDToClientID(u8 monId);
-u8 GetClientBattlePos(BtlMainModule *mainModule, u8 clientId, u8 slot);
-s32 PokeCon_FindClientMonIndex(BtlPokeCon *pokeCon, u8 clientId, u8 monId);
-u8 MonIDToBattlePos(BtlMainModule *mainModule, BtlPokeCon *pokeCon, u8 monId);
-// What a position's flags expand to (ExpandPosFlags), in the high byte over the position in the low one: the
+u8 GetClientBattlePosition(BtlMainModule *mainModule, u8 clientId, u8 slot);
+s32 PokemonCon_FindClientMonIndex(BtlPokeCon *pokemonCon, u8 clientId, u8 monId);
+u8 MonIDToBattlePosition(BtlMainModule *mainModule, BtlPokeCon *pokemonCon, u8 monId);
+// What a position's flags expand to (ExpandPositionFlags), in the high byte over the position in the low one: the
 // position itself, or around it the foes, the others, its side, its allies or all of them, the adjacent ones in a
 // triple battle or every one
 enum {
-    BTL_EXPOS_SELF,
-    BTL_EXPOS_ADJACENT_FOES,
-    BTL_EXPOS_ADJACENT_OTHERS,
+    BATTLE_EXPOS_SELF,
+    BATTLE_EXPOS_ADJACENT_FOES,
+    BATTLE_EXPOS_ADJACENT_OTHERS,
     // The position and its adjacent allies
-    BTL_EXPOS_ADJACENT_SIDE,
-    BTL_EXPOS_ADJACENT_ALLIES,
+    BATTLE_EXPOS_ADJACENT_SIDE,
+    BATTLE_EXPOS_ADJACENT_ALLIES,
     // The position and every adjacent one
-    BTL_EXPOS_ADJACENT_ALL,
-    BTL_EXPOS_ALL_FOES,
+    BATTLE_EXPOS_ADJACENT_ALL,
+    BATTLE_EXPOS_ALL_FOES,
     // Every position on its side
-    BTL_EXPOS_ALL_SIDE,
-    BTL_EXPOS_ALL,
-    // Expands as BTL_EXPOS_ADJACENT_ALLIES does
-    BTL_EXPOS_9,
+    BATTLE_EXPOS_ALL_SIDE,
+    BATTLE_EXPOS_ALL,
+    // Expands as BATTLE_EXPOS_ADJACENT_ALLIES does
+    BATTLE_EXPOS_9,
 };
 
 // The flags of the positions of the kind type around pos
-#define BTL_EXPOS_FLAGS(type, pos) (((type) << 8) | (pos))
+#define BATTLE_EXPOS_FLAGS(type, pos) (((type) << 8) | (pos))
 
 // The client ID that means no client: what GetAllyClientID returns when that client does not exist, and what a
 // position or a list holds while it has no client
 #define BTL_CLIENT_NONE 4
 
-u8 ExpandPosFlags(BtlMainModule *mainModule, u16 posFlags, u8 *out);
-u8 GetOpposingPos(BtlMainModule *mainModule, u8 pos, u8 index);
-u8 ExpandPosFlagsToMonIDs(BtlMainModule *mainModule, BtlPokeCon *pokeCon, u16 posFlags, u8 *monIds);
+u8 ExpandPositionFlags(BtlMainModule *mainModule, u16 positionFlags, u8 *out);
+u8 GetOpposingPosition(BtlMainModule *mainModule, u8 pos, u8 index);
+u8 ExpandPositionFlagsToMonIDs(BtlMainModule *mainModule, BtlPokeCon *pokemonCon, u16 positionFlags, u8 *monIds);
 u8 GetClientIDFromMonID(u8 monId);
-u8 GetPosIndexInClient(BtlMainModule *mainModule, u8 pos);
+u8 GetPositionIndexInClient(BtlMainModule *mainModule, u8 pos);
 u8 GetPlayerClientID(BtlMainModule *mainModule);
 u8 GetPlayerAllyClientID(BtlMainModule *mainModule);
 u8 GetAllyClientID(BtlMainModule *mainModule, u8 clientId);
@@ -309,19 +309,19 @@ void BattleClient_SubItem(BtlMainModule *mainModule, u8 clientId, u16 item);
 void BattleClient_AddItem(BtlMainModule *mainModule, u8 clientId, u16 item);
 void ChangeFriendshipWhenFainted(BtlMainModule *mainModule, BattleMon *mon, BOOL reason);
 void ChangeFriendship(BtlMainModule *mainModule, BattleMon *mon, u32 reason);
-u8 GetClientIDFromPos(BtlMainModule *mainModule, u8 pos);
-BattleMon *PokeCon_GetPosMonInner(const BtlPokeCon *pokeCon, u8 pos);
-BattleMon *GetClientMonData(BtlPokeCon *pokeCon, u8 clientId, u8 monId);
-BattleMon *GetPokeParam(BtlPokeCon *pokeCon, u8 monId);
-const BattleMon *GetPokeParamConst(const BtlPokeCon *pokeCon, u8 monId);
+u8 GetClientIDFromPosition(BtlMainModule *mainModule, u8 pos);
+BattleMon *PokemonCon_GetPositionMonInner(const BtlPokeCon *pokemonCon, u8 pos);
+BattleMon *GetClientMonData(BtlPokeCon *pokemonCon, u8 clientId, u8 monId);
+BattleMon *GetPokemonParam(BtlPokeCon *pokemonCon, u8 monId);
+const BattleMon *GetPokemonParamConst(const BtlPokeCon *pokemonCon, u8 monId);
 // Underlying battle-type-dependent count used by GetClientBattlerCount.
-u8 CalcClientBattlerCount(BtlMainModule *mainModule, u8 clientId);
+u8 CalculationClientBattlerCount(BtlMainModule *mainModule, u8 clientId);
 // How many of the client's Pokemon are in battle at once. They come first in the party, so this is also the index of
 // the first Pokemon waiting to switch in
 u8 GetClientBattlerCount(BtlMainModule *mainModule, u8 clientId);
 BOOL IsAllyMonID(u8 monId1, u8 monId2);
 // The side of the battle a mon ID is on: IDs from 12 are the second side's
-typedef enum { BTL_SIDE_1ST, BTL_SIDE_2ND } BtlSide;
+typedef enum { BATTLE_SIDE_1ST, BATTLE_SIDE_2ND } BattleSide;
 u8 GetSideFromMonID(u8 monId);
 u8 GetSideFromOpposingMonID(u8 monId);
 u8 GetOpposingSide(u8 side);
@@ -329,8 +329,8 @@ u8 GetOpposingSide(u8 side);
 const AdjacentOpponentData *GetAdjacentOpponentData(u8 pos);
 // Whether pos2 is an opponent next to pos1 in a triple battle
 BOOL IsAdjacentOpponent(u8 pos1, u8 pos2);
-BattleParty *GetClientParty(BtlPokeCon *pokeCon, u32 clientId);
-BattleParty *GetPartyData(BtlPokeCon *pokeCon, u32 clientId);
+BattleParty *GetClientParty(BtlPokeCon *pokemonCon, u32 clientId);
+BattleParty *GetPartyData(BtlPokeCon *pokemonCon, u32 clientId);
 
 s32 FindPartyMon(const BattleParty *party, BattleMon *mon);
 s32 GetPartyPkmnEligibleForBattle(PokeParty *party);
@@ -347,14 +347,14 @@ BattleMon *BattleParty_GetFirstAlive(const BattleParty *party);
 u8 GetRotationInSlot(u32 pos);
 u32 GetRotationOutSlot(u32 pos);
 BattleMon *GetBattleMonFromParty(const BattleParty *party, u8 index);
-u8 GetNumMonsInParty(const BattleParty *party);
+u8 GetNumberMonsInParty(const BattleParty *party);
 u8 GetAlivePartyCount(BattleParty *party);
 
-u8 BtlMain_IsCommCompetitor(BtlSetup *setup);
-void BtlMain_SetupPlayerAndParties(BtlMainModule *mainModule, BtlSetup *setup);
-void BtlMain_LoadSetupParties(BtlMainModule *mainModule, BtlSetup *setup);
-void BtlMain_ForceQuitClients(BtlMainModule *mainModule);
-BOOL BtlMain_AreAllClientsDone(BtlMainModule *mainModule);
+u8 BattleMain_IsCommCompetitor(BtlSetup *setup);
+void BattleMain_SetupPlayerAndParties(BtlMainModule *mainModule, BtlSetup *setup);
+void BattleMain_LoadSetupParties(BtlMainModule *mainModule, BtlSetup *setup);
+void BattleMain_ForceQuitClients(BtlMainModule *mainModule);
+BOOL BattleMain_AreAllClientsDone(BtlMainModule *mainModule);
 s32 GetTextWait(BtlMainModule *mainModule);
 void SetFastestTextSpeed(BtlMainModule *mainModule);
 BOOL IsExpGainEnabled(BtlMainModule *mainModule);
@@ -364,21 +364,21 @@ BOOL IsMonCaught(BtlMainModule *mainModule, BattleMon *mon);
 u32 GetDexCaughtCount(BtlMainModule *mainModule);
 GameData *GetGameData(BtlMainModule *mainModule);
 void RegisterDexMon(BtlMainModule *mainModule, u8 clientId, BattleMon *mon);
-u8 ExpandPosFlagsSingle(BtlMainModule *mainModule, u8 type, u8 pos, u8 *out);
-u8 ExpandPosFlagsDouble(BtlMainModule *mainModule, u8 type, u8 pos, u8 *out);
-u8 ExpandPosFlagsTriple(BtlMainModule *mainModule, u8 type, u8 pos, u8 *out);
-u32 GetClientPosCount(BtlMainModule *mainModule, u8 clientId);
+u8 ExpandPositionFlagsSingle(BtlMainModule *mainModule, u8 type, u8 pos, u8 *out);
+u8 ExpandPositionFlagsDouble(BtlMainModule *mainModule, u8 type, u8 pos, u8 *out);
+u8 ExpandPositionFlagsTriple(BtlMainModule *mainModule, u8 type, u8 pos, u8 *out);
+u32 GetClientPositionCount(BtlMainModule *mainModule, u8 clientId);
 BOOL IsPlayerSide(BtlMainModule *mainModule, u8 side);
-u8 GetOpposingPosForStyle(u32 battleStyle, u8 pos, u8 index);
-u8 GetFacingPos(u32 battleStyle, u8 pos);
-u8 GetPartnerPos(BtlMainModule *mainModule, u8 pos);
-u8 MonIDToViewPos(BtlMainModule *mainModule, BtlPokeCon *pokeCon, u8 monId);
-void GetPosClientAndIndex(BtlMainModule *mainModule, u8 pos, u8 *clientId, u8 *index);
-u8 BattlePosToViewPos(BtlMainModule *mainModule, u8 pos);
-u8 ViewPosToBattlePos(BtlMainModule *mainModule, u8 index);
-BOOL BtlMain_IsCommMulti(BtlMainModule *mainModule);
-PokeParty *GetClientPokeParty(BtlMainModule *mainModule, u8 clientId);
-PokeParty *GetAllyPokeParty(BtlMainModule *mainModule, u8 clientId);
+u8 GetOpposingPositionForStyle(u32 battleStyle, u8 pos, u8 index);
+u8 GetFacingPosition(u32 battleStyle, u8 pos);
+u8 GetPartnerPosition(BtlMainModule *mainModule, u8 pos);
+u8 MonIDToViewPosition(BtlMainModule *mainModule, BtlPokeCon *pokemonCon, u8 monId);
+void GetPositionClientAndIndex(BtlMainModule *mainModule, u8 pos, u8 *clientId, u8 *index);
+u8 BattlePositionToViewPosition(BtlMainModule *mainModule, u8 pos);
+u8 ViewPositionToBattlePosition(BtlMainModule *mainModule, u8 index);
+BOOL BattleMain_IsCommMulti(BtlMainModule *mainModule);
+PokeParty *GetClientPokemonParty(BtlMainModule *mainModule, u8 clientId);
+PokeParty *GetAllyPokemonParty(BtlMainModule *mainModule, u8 clientId);
 u8 GetMultiTrainerIndex(BtlMainModule *mainModule, u8 clientId);
 u8 GetPlayerMultiTrainerIndex(BtlMainModule *mainModule);
 BagSave *GetBagSave(BtlMainModule *mainModule);
@@ -387,50 +387,50 @@ BOOL IsRecordingEnabled(BtlMainModule *mainModule);
 u32 BtlSetup_GetAlternateFieldVariant(BtlMainModule *mainModule);
 u8 GetStudioMovieId(BtlMainModule *mainModule);
 u32 IsStudioSkipDisabled(BtlMainModule *mainModule);
-void SetRecPlayQuit(BtlMainModule *mainModule);
+void SetRecordPlayQuit(BtlMainModule *mainModule);
 u32 GetScriptedRulesOutcome(BtlMainModule *mainModule);
 u32 ReturnZero(BtlMainModule *mainModule, u32 flag);
-void SetCmdCheckError(BtlMainModule *mainModule);
+void SetCommandCheckError(BtlMainModule *mainModule);
 u32 FixPrizeMoney(BtlMainModule *mainModule);
 u32 GetBonusMoney(BtlMainModule *mainModule);
-u32 CalcLossMoney(BtlMainModule *mainModule);
+u32 CalculationLossMoney(BtlMainModule *mainModule);
 void SkipExitBGMFadeOut(BtlMainModule *mainModule);
 void SyncServerMonMoves(BtlMainModule *mainModule, u8 monId);
-BattleMon *GetIllusionDisguise(BtlMainModule *mainModule, BtlPokeCon *pokeCon, BattleMon *mon);
-void PokeCon_Init(BtlPokeCon *pokeCon, BtlMainModule *mainModule, u32 forServer);
-void PokeCon_Clear(BtlPokeCon *pokeCon);
-void PokeCon_CreateClientParty(BtlPokeCon *pokeCon, BtlMainModule *mainModule, u8 clientId);
-void PokeCon_FreeMons(BtlPokeCon *pokeCon);
-void PokeCon_StoreClientSrcParty(BtlPokeCon *pokeCon, BtlMainModule *mainModule, u8 clientId, BOOL keepBaseForm);
-void PokeCon_StoreClientSrcPartyInOrder(BtlPokeCon *pokeCon, BtlMainModule *mainModule, u8 clientId);
-PokeParty *PokeCon_GetSrcParty(BtlPokeCon *pokeCon, u8 clientId);
-BattleMon *PokeCon_GetPosMon(BtlPokeCon *pokeCon, u8 pos);
-BattleMon *PokeCon_GetClientPartyMon(BtlPokeCon *pokeCon, u8 clientId, u8 index);
-BOOL GetViewPosChatter(BtlMainModule *mainModule, u32 index, PerapVoice **out);
+BattleMon *GetIllusionDisguise(BtlMainModule *mainModule, BtlPokeCon *pokemonCon, BattleMon *mon);
+void PokemonCon_Init(BtlPokeCon *pokemonCon, BtlMainModule *mainModule, u32 forServer);
+void PokemonCon_Clear(BtlPokeCon *pokemonCon);
+void PokemonCon_CreateClientParty(BtlPokeCon *pokemonCon, BtlMainModule *mainModule, u8 clientId);
+void PokemonCon_FreeMons(BtlPokeCon *pokemonCon);
+void PokemonCon_StoreClientSrcParty(BtlPokeCon *pokemonCon, BtlMainModule *mainModule, u8 clientId, BOOL keepBaseForm);
+void PokemonCon_StoreClientSrcPartyInOrder(BtlPokeCon *pokemonCon, BtlMainModule *mainModule, u8 clientId);
+PokeParty *PokemonCon_GetSrcParty(BtlPokeCon *pokemonCon, u8 clientId);
+BattleMon *PokemonCon_GetPositionMon(BtlPokeCon *pokemonCon, u8 pos);
+BattleMon *PokemonCon_GetClientPartyMon(BtlPokeCon *pokemonCon, u8 clientId, u8 index);
+BOOL GetViewPositionChatter(BtlMainModule *mainModule, u32 index, PerapVoice **out);
 u8 GetClientChatterEffect(BtlMainModule *mainModule, u8 clientId);
 u8 GetClientBenchStart(BtlMainModule *mainModule, u8 clientId);
-BOOL IsTripleCenterPos(u8 pos);
-BOOL GetNonAdjacentOpponentPos(u8 pos, u8 *out);
-u8 GetPosSide(u8 pos);
+BOOL IsTripleCenterPosition(u8 pos);
+BOOL GetNonAdjacentOpponentPosition(u8 pos, u8 *out);
+u8 GetPositionSide(u8 pos);
 u32 GetServerTurnCount(BtlMainModule *mainModule);
-u8 PokeCon_GetClientAliveCount(BtlPokeCon *pokeCon, u8 clientId);
+u8 PokemonCon_GetClientAliveCount(BtlPokeCon *pokemonCon, u8 clientId);
 void AddClientShooterEnergy(BtlMainModule *mainModule, u8 clientId, u8 value);
 void UpdatePartyIllusionDisguises(BtlMainModule *mainModule, BattleParty *party, u8 clientId);
-void BtlMain_InitTrainers(BtlMainModule *mainModule);
-void BtlMain_FreeTrainers(BtlMainModule *mainModule);
-void TrainerData_SetFromPlayer(BtlTrainerData *trainer, HeapID heapId, PlayerInfo *src);
+void BattleMain_InitTrainers(BtlMainModule *mainModule);
+void BattleMain_FreeTrainers(BtlMainModule *mainModule);
+void TrainerData_SetFromPlayer(BattleTrainerData *trainer, HeapID heapId, PlayerInfo *src);
 BOOL IsClientNPCTrainer(BtlMainModule *mainModule, u8 clientId);
 u16 GetClientTrainerItem(BtlMainModule *mainModule, u8 clientId, u8 index);
 StrBuf *GetClientTrainerName(BtlMainModule *mainModule, u8 clientId, u32 *trainerClass);
 u32 GetClientAIFlags(BtlMainModule *mainModule, u8 clientId);
 u16 GetClientTrainerID(BtlMainModule *mainModule, u8 clientId);
 u32 GetClientTrainerClass(BtlMainModule *mainModule, u8 clientId);
-PMSData *GetClientTrainerMsg(BtlMainModule *mainModule, u8 clientId, u32 which);
+PMSData *GetClientTrainerMessage(BtlMainModule *mainModule, u8 clientId, u32 which);
 PlayerInfo *GetClientPlayerInfo(BtlMainModule *mainModule, u8 clientId);
 PlayerInfo *GetCommSupporterInfo(BtlMainModule *mainModule);
-BtlField *GetBtlField(BtlMainModule *mainModule);
-void BtlMain_CreateSrcParties(BtlMainModule *mainModule);
-void BtlMain_FreeSrcParties(BtlMainModule *mainModule);
+BtlField *GetBattleField(BtlMainModule *mainModule);
+void BattleMain_CreateSrcParties(BtlMainModule *mainModule);
+void BattleMain_FreeSrcParties(BtlMainModule *mainModule);
 void SetClientSrcParty(BtlMainModule *mainModule, u8 clientId, const PokeParty *party);
 PokeParty *GetClientSrcParty(BtlMainModule *mainModule, u8 clientId, u32 forServer);
 void AddRecord(BtlMainModule *mainModule, u32 record, u32 value);
@@ -440,64 +440,64 @@ BOOL IsBagEnabled(BtlMainModule *mainModule);
 void NotifyMonLevelUp(BtlMainModule *mainModule, BattleMon *mon);
 void ChangeFriendshipByItem(BtlMainModule *mainModule, BattleMon *mon, u16 item);
 void NotifyMonCaught(BtlMainModule *mainModule, BattleMon *mon);
-void BtlMain_StorePartiesToSetup(BtlMainModule *mainModule);
-BOOL BtlMain_IsCommTrainerBattle(BtlMainModule *mainModule);
-u32 BtlMain_DetermineResult(BtlMainModule *mainModule);
+void BattleMain_StorePartiesToSetup(BtlMainModule *mainModule);
+BOOL BattleMain_IsCommTrainerBattle(BtlMainModule *mainModule);
+u32 BattleMain_DetermineResult(BtlMainModule *mainModule);
 u16 GetCommandTimeLimit(BtlMainModule *mainModule);
 u16 GetGameTimeLimit(BtlMainModule *mainModule);
 void SetSetupParty(BtlMainModule *mainModule, u8 clientId, const PokeParty *party);
 void SetSetupPlayerInfo(BtlMainModule *mainModule, u8 clientId, const PlayerInfo *src);
 void SetSetupChatterEffect(BtlMainModule *mainModule, u8 clientId);
-void BtlMain_StoreRecData(BtlMainModule *mainModule);
+void BattleMain_StoreRecordData(BtlMainModule *mainModule);
 u8 ClientIDToSetupIndex(u8 playerClientId, u8 clientId);
-void BtlMain_StartRecSkip(BtlMainModule *mainModule, u32 chapter);
-void BtlMain_EndRecSkip(BtlMainModule *mainModule);
+void BattleMain_StartRecordSkip(BtlMainModule *mainModule, u32 chapter);
+void BattleMain_EndRecordSkip(BtlMainModule *mainModule);
 BtlServerFlow *GetServerFlow(BtlMainModule *mainModule);
-void BtlSetup_ClearResults(BtlSetup *setup);
-void BtlMain_StoreResultStats(BtlMainModule *mainModule);
+void BattleSetup_ClearResults(BtlSetup *setup);
+void BattleMain_StoreResultStats(BtlMainModule *mainModule);
 u32 GetPlayerFirstActionMove(BtlMainModule *mainModule);
 BtlSetup *GetBattleSetup(BtlMainModule *mainModule);
 BtlSetup *GetBattleSetupParam(BtlMainModule *mainModule);
-void BtlMain_LoadStudioData(BtlMainModule *mainModule, u8 movie);
-void BtlMain_FreeStudioData(BtlMainModule *mainModule);
-BtlScriptedRules *GetStudioRules(BtlMainModule *mainModule);
-BtlStudioWork *GetStudioWork(BtlMainModule *mainModule);
-PokewoodCutin *GetPokewoodCutin(BtlMainModule *mainModule);
-void BtlScriptedRules_Init(BtlScriptedRules *data);
+void BattleMain_LoadStudioData(BtlMainModule *mainModule, u8 movie);
+void BattleMain_FreeStudioData(BtlMainModule *mainModule);
+BattleScriptedRules *GetStudioRules(BtlMainModule *mainModule);
+BattleStudioWork *GetStudioWork(BtlMainModule *mainModule);
+PokewoodCutin *GetPokestarCutin(BtlMainModule *mainModule);
+void BattleScriptedRules_Init(BattleScriptedRules *data);
 
-BOOL BtlMain_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
-BOOL BtlMain_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
-BOOL BtlMain_IsRecReadComplete(BtlMainModule *mainModule);
-BOOL BtlMain_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
-void BtlMain_SetSetupSeq(BtlMainSeq *seq, BtlMainModule *mainModule, BtlSetup *setup);
-void BtlMain_SetCleanupSeq(BtlMainSeq *seq, BtlMainModule *mainModule, BtlSetup *setup);
-void BtlMain_SetupClientTrainer(BtlMainModule *mainModule, u8 clientId);
-void BtlMain_SetupTrainers(BtlMainModule *mainModule, BtlSetup *setup);
-void BtlMain_SetupRecReader(BtlMainModule *mainModule, BtlSetup *setup);
-void BtlMain_CreateViewCore(BtlMainModule *mainModule, BtlSetup *setup, u32 commCompetitor);
-BOOL BtlMain_SetupAloneSingle(u32 *state, BtlMainModule *mainModule);
-BOOL BtlMain_Cleanup(u32 *state, BtlMainModule *mainModule);
-BOOL BtlMain_SetupAloneDouble(u32 *state, BtlMainModule *mainModule);
-BOOL BtlMain_SetupAloneMulti(u32 *state, BtlMainModule *mainModule);
-BOOL BtlMain_SetupAloneTriple(u32 *state, BtlMainModule *mainModule);
-BOOL BtlMain_SetupAloneRotation(u32 *state, BtlMainModule *mainModule);
-BOOL BtlMain_SetupCommSingle(u32 *state, BtlMainModule *mainModule);
-BOOL BtlMain_SetupCommDouble(u32 *state, BtlMainModule *mainModule);
-BOOL BtlMain_SetupCommRotation(u32 *state, BtlMainModule *mainModule);
-BOOL BtlMain_SetupCommTriple(u32 *state, BtlMainModule *mainModule);
-BOOL BtlMain_CommExchangeSyncData(BtlMainModule *mainModule, s32 *state);
-BOOL BtlMain_CommExchangeParties(BtlMainModule *mainModule, s32 *state);
-BOOL BtlMain_CommExchangeTrainers(BtlMainModule *mainModule, s32 *state);
-BOOL BtlMain_CommExchangeChatter(BtlMainModule *mainModule, s32 *state);
-BOOL BtlMain_CommCreateSingle(BtlMainModule *mainModule, s32 *state);
-BOOL BtlMain_CommCreateDouble(BtlMainModule *mainModule, s32 *state);
-BOOL BtlMain_CommCreateTriple(BtlMainModule *mainModule, s32 *state);
-BOOL BtlMain_CommCreateRotation(BtlMainModule *mainModule, s32 *state);
-BOOL BtlMain_CommCreateViewCore(BtlMainModule *mainModule, s32 *state);
-BOOL BtlMain_MainLoopAlone(BtlMainModule *mainModule);
-BOOL BtlMain_MainLoopCommServer(BtlMainModule *mainModule);
-BOOL BtlMain_MainLoopCommClient(BtlMainModule *mainModule);
-void TrainerData_SetFromSetup(BtlTrainerData *trainer, const BtlSetupTrainer *src);
-void TrainerData_SetFromComm(BtlTrainerData *trainer, const BtlCommTrainerData *src);
+BOOL BattleMain_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
+BOOL BattleMain_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
+BOOL BattleMain_IsRecordReadComplete(BtlMainModule *mainModule);
+BOOL BattleMain_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
+void BattleMain_SetSetupSequence(BattleMainSequence *seq, BtlMainModule *mainModule, BtlSetup *setup);
+void BattleMain_SetCleanupSequence(BattleMainSequence *seq, BtlMainModule *mainModule, BtlSetup *setup);
+void BattleMain_SetupClientTrainer(BtlMainModule *mainModule, u8 clientId);
+void BattleMain_SetupTrainers(BtlMainModule *mainModule, BtlSetup *setup);
+void BattleMain_SetupRecordReader(BtlMainModule *mainModule, BtlSetup *setup);
+void BattleMain_CreateViewCore(BtlMainModule *mainModule, BtlSetup *setup, u32 commCompetitor);
+BOOL BattleMain_SetupAloneSingle(u32 *state, BtlMainModule *mainModule);
+BOOL BattleMain_Cleanup(u32 *state, BtlMainModule *mainModule);
+BOOL BattleMain_SetupAloneDouble(u32 *state, BtlMainModule *mainModule);
+BOOL BattleMain_SetupAloneMulti(u32 *state, BtlMainModule *mainModule);
+BOOL BattleMain_SetupAloneTriple(u32 *state, BtlMainModule *mainModule);
+BOOL BattleMain_SetupAloneRotation(u32 *state, BtlMainModule *mainModule);
+BOOL BattleMain_SetupCommSingle(u32 *state, BtlMainModule *mainModule);
+BOOL BattleMain_SetupCommDouble(u32 *state, BtlMainModule *mainModule);
+BOOL BattleMain_SetupCommRotation(u32 *state, BtlMainModule *mainModule);
+BOOL BattleMain_SetupCommTriple(u32 *state, BtlMainModule *mainModule);
+BOOL BattleMain_CommExchangeSyncData(BtlMainModule *mainModule, s32 *state);
+BOOL BattleMain_CommExchangeParties(BtlMainModule *mainModule, s32 *state);
+BOOL BattleMain_CommExchangeTrainers(BtlMainModule *mainModule, s32 *state);
+BOOL BattleMain_CommExchangeChatter(BtlMainModule *mainModule, s32 *state);
+BOOL BattleMain_CommCreateSingle(BtlMainModule *mainModule, s32 *state);
+BOOL BattleMain_CommCreateDouble(BtlMainModule *mainModule, s32 *state);
+BOOL BattleMain_CommCreateTriple(BtlMainModule *mainModule, s32 *state);
+BOOL BattleMain_CommCreateRotation(BtlMainModule *mainModule, s32 *state);
+BOOL BattleMain_CommCreateViewCore(BtlMainModule *mainModule, s32 *state);
+BOOL BattleMain_MainLoopAlone(BtlMainModule *mainModule);
+BOOL BattleMain_MainLoopCommServer(BtlMainModule *mainModule);
+BOOL BattleMain_MainLoopCommClient(BtlMainModule *mainModule);
+void TrainerData_SetFromSetup(BattleTrainerData *trainer, const BtlSetupTrainer *src);
+void TrainerData_SetFromComm(BattleTrainerData *trainer, const BtlCommTrainerData *src);
 
 #endif // POKEBW2_BATTLE_BATTLE_MAIN_H

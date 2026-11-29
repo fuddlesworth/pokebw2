@@ -16,24 +16,24 @@ void FieldStatusSetWeather(u8 weather, u8 duration);
 u8 FieldStatusDecWeatherTurns(void);
 BOOL FieldStatusAddEffect(u32 effect, BattleCondition value);
 BOOL FieldStatusRemoveEffect(u32 effect);
-BOOL FieldStatusAddDependPoke(u32 effect, u8 monId);
-void FieldStatusRemoveDependPoke(u8 monId);
-BOOL FieldStatusCheckImprison(BtlPokeCon *pokeCon, BattleMon *mon, u16 move);
+BOOL FieldStatusAddDependPokemon(u32 effect, u8 monId);
+void FieldStatusRemoveDependPokemon(u8 monId);
+BOOL FieldStatusCheckImprison(BtlPokeCon *pokemonCon, BattleMon *mon, u16 move);
 void FieldStatusTurnCheck(void (*callback)(u32 effect, BtlServerFlow *flow), BtlServerFlow *flow);
 u32 IsFieldEffectActive(u32 fieldEffect);
 
 // A field status of the main module's, which the clients keep up to date
-BtlField *BtlField_Create(HeapID heapId);
-void BtlField_Delete(BtlField *field);
-u8 BtlField_GetWeather(BtlField *field);
-void BtlField_SetWeather(BtlField *field, u8 weather, u16 turns);
-void BtlField_ClearWeather(BtlField *field);
+BtlField *BattleField_Create(HeapID heapId);
+void BattleField_Delete(BtlField *field);
+u8 BattleField_GetWeather(BtlField *field);
+void BattleField_SetWeather(BtlField *field, u8 weather, u16 turns);
+void BattleField_ClearWeather(BtlField *field);
 BOOL FieldStatusaddEffectCore(BtlField *field, unsigned int effect, BattleCondition value, BOOL addEvent);
-BOOL BtlField_RemoveEffect(BtlField *field, u32 effect);
-BOOL BtlField_AddDependPoke(BtlField *field, u32 effect, u8 monId);
-void BtlField_RemoveDependPoke(BtlField *field, u8 monId);
-BOOL CheckImprison(BtlField *field, BtlPokeCon *pokeCon, BattleMon *mon, u16 move);
-void BtlField_TurnCheck(BtlField *field, void (*callback)(u32 effect, BtlServerFlow *flow), BtlServerFlow *flow);
+BOOL BattleField_RemoveEffect(BtlField *field, u32 effect);
+BOOL BattleField_AddDependPokemon(BtlField *field, u32 effect, u8 monId);
+void BattleField_RemoveDependPokemon(BtlField *field, u8 monId);
+BOOL CheckImprison(BtlField *field, BtlPokeCon *pokemonCon, BattleMon *mon, u16 move);
+void BattleField_TurnCheck(BtlField *field, void (*callback)(u32 effect, BtlServerFlow *flow), BtlServerFlow *flow);
 BOOL CheckFieldEffect(BtlField *field, u32 effect);
 
 // btl_server_flow.c's

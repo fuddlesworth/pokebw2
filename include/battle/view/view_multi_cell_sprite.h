@@ -19,17 +19,17 @@ typedef enum {
     BTLV_MCSS_POS_SINGLE_PLAYER = 0, // the player's Pokémon of a single battle
     BTLV_MCSS_POS_SINGLE_ENEMY = 1,  // the opponent's
     BTLV_MCSS_POS_TRAINER = 8,
-    BTLV_MCSS_POS_MAX = 14,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_MAX = 14,
     // No position, as an effect's attacker or defender
     BTLV_MCSS_POS_NONE = 0xff,
-} BtlvMcssPos;
+} BattleViewMultiCellSpritePosition;
 
 // What BtlvMcss_GetFlags returns of a sprite
 #define BTLV_MCSS_FLAG_SUBSTITUTE_ACTIVE (1 << 0) // substitute remains active even while its doll sprite is hidden
 #define BTLV_MCSS_FLAG_RARE (1 << 1)              // shiny
-#define BTLV_MCSS_FLAG_SUBSTITUTE (1 << 2)        // the sprite shows the substitute
-#define BTLV_MCSS_FLAG_N_POKEMON (1 << 3)         // one of N's Pokémon
-#define BTLV_MCSS_FLAG_FAMOUS (1 << 4)            // a Pokéstar fame of 4 or more
+#define BATTLE_VIEW_MULTI_CELL_SPRITE_FLAG_SUBSTITUTE (1 << 2) // the sprite shows the substitute
+#define BTLV_MCSS_FLAG_N_POKEMON (1 << 3)                      // one of N's Pokémon
+#define BTLV_MCSS_FLAG_FAMOUS (1 << 4)                         // a Pokéstar fame of 4 or more
 
 // A move of a sprite around a circle, which BtlvMcss_MoveCircle copies from pos on into its task. The alignment of
 // work, here and in BtlvMcssShake, is a guess: it changes no layout, only how MWCC compiles accesses through the
@@ -122,7 +122,7 @@ void BtlvMcss_ResetPosition(BtlvMcss *work, int pos);
 // byPos reverses the cells of the sprites at the positions of a double or triple battle that need it (MCSS_SetReverse),
 // otherwise none
 void BtlvMcss_SetReverse(BtlvMcss *work, int pos, BOOL byPos);
-BOOL BtlvMcss_CheckChanged(BtlvMcss *work, int pos);
+BOOL BattleViewMultiCellSprite_CheckChanged(BtlvMcss *work, int pos);
 void BtlvMcss_SaveVanish(BtlvMcss *work);
 void BtlvMcss_RestoreVanish(BtlvMcss *work);
 
@@ -145,71 +145,71 @@ enum {
 // SetAnimPause resumes, pauses, freezes or unfreezes the sprite animation.
 enum {
     BTLV_MCSS_PAUSE_RESUME = 0,
-    BTLV_MCSS_PAUSE_PAUSE = 1,
-    BTLV_MCSS_PAUSE_FREEZE = 2,
-    BTLV_MCSS_PAUSE_UNFREEZE = 3,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_PAUSE_PAUSE = 1,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_PAUSE_FREEZE = 2,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_PAUSE_UNFREEZE = 3,
 };
 
 // The private flipV-mode helper controls MULTI_CELL_SPRITE's flipV flag and its persistent lock.
 enum {
-    BTLV_MCSS_FLIP_V_CLEAR = 0,
-    BTLV_MCSS_FLIP_V_SET = 1,
-    BTLV_MCSS_FLIP_V_TOGGLE = 2,
-    BTLV_MCSS_FLIP_V_LOCK = 3,
-    BTLV_MCSS_FLIP_V_UNLOCK = 4,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_FLIP_V_CLEAR = 0,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_FLIP_V_SET = 1,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_FLIP_V_TOGGLE = 2,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_FLIP_V_LOCK = 3,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_FLIP_V_UNLOCK = 4,
 };
 
 // SetVanish visibility modes; SAVE_HIDE remembers a previously hidden sprite.
 enum {
     BTLV_MCSS_VANISH_SHOW = 0,
-    BTLV_MCSS_VANISH_HIDE = 1,
-    BTLV_MCSS_VANISH_TOGGLE = 2,
-    BTLV_MCSS_VANISH_SAVE_HIDE = 3,
-    BTLV_MCSS_VANISH_RESTORE = 4,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_VANISH_HIDE = 1,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_VANISH_TOGGLE = 2,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_VANISH_SAVE_HIDE = 3,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_VANISH_RESTORE = 4,
 };
 
 // Blink toggles the flipV flag repeatedly or sets/clears it immediately.
 enum {
-    BTLV_MCSS_BLINK_REPEAT = 2,
-    BTLV_MCSS_BLINK_SET = 3,
-    BTLV_MCSS_BLINK_CLEAR = 4,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_BLINK_REPEAT = 2,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_BLINK_SET = 3,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_BLINK_CLEAR = 4,
 };
 
 // MovePosition extensions: step to the default position or set it immediately.
 enum {
-    BTLV_MCSS_MOVE_RETURN = 5,
-    BTLV_MCSS_MOVE_RESET = 6,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_MOVE_RETURN = 5,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_MOVE_RESET = 6,
 };
 
 // The local ellipse center lies along positive/negative a or b from its initial point; a/b map to the chosen plane.
 enum {
-    BTLV_MCSS_CIRCLE_CENTER_POSITIVE_A = 0,
-    BTLV_MCSS_CIRCLE_CENTER_NEGATIVE_A = 1,
-    BTLV_MCSS_CIRCLE_CENTER_POSITIVE_B = 2,
-    BTLV_MCSS_CIRCLE_CENTER_NEGATIVE_B = 3,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_CIRCLE_CENTER_POSITIVE_A = 0,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_CIRCLE_CENTER_NEGATIVE_A = 1,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_CIRCLE_CENTER_POSITIVE_B = 2,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_CIRCLE_CENTER_NEGATIVE_B = 3,
 };
 
 // The coordinate pair used after extracting the circle plane from mode bits1-2.
 enum {
-    BTLV_MCSS_CIRCLE_PLANE_ZY = 0,
-    BTLV_MCSS_CIRCLE_PLANE_XZ = 1,
-    BTLV_MCSS_CIRCLE_PLANE_XY = 2,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_CIRCLE_PLANE_ZY = 0,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_CIRCLE_PLANE_XZ = 1,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_CIRCLE_PLANE_XY = 2,
 };
 
 // Circle mode combines its coordinate plane with the angle direction in bit0.
 enum {
-    BTLV_MCSS_CIRCLE_ZY_FORWARD = 0,
-    BTLV_MCSS_CIRCLE_ZY_REVERSE = 1,
-    BTLV_MCSS_CIRCLE_XZ_FORWARD = 2,
-    BTLV_MCSS_CIRCLE_XZ_REVERSE = 3,
-    BTLV_MCSS_CIRCLE_XY_FORWARD = 4,
-    BTLV_MCSS_CIRCLE_XY_REVERSE = 5,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_CIRCLE_ZY_FORWARD = 0,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_CIRCLE_ZY_REVERSE = 1,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_CIRCLE_XZ_FORWARD = 2,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_CIRCLE_XZ_REVERSE = 3,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_CIRCLE_XY_FORWARD = 4,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_CIRCLE_XY_REVERSE = 5,
 };
 
 // Rotation direction-table indices; these differ from StartRotation selection modes.
 enum {
-    BTLV_MCSS_ROTATE_THIRD = 0,
-    BTLV_MCSS_ROTATE_SECOND = 1,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_ROTATE_THIRD = 0,
+    BATTLE_VIEW_MULTI_CELL_SPRITE_ROTATE_SECOND = 1,
 };
 
 #endif // POKEBW2_BATTLE_VIEW_VIEW_MULTI_CELL_SPRITE_H

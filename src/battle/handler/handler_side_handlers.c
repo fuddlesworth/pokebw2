@@ -11,13 +11,13 @@
 #include "gfl/gfl_gf_standard.h"
 #include "pml/pml_move_tool.h"
 
-#define NUM_SIDES 2
-#define NUM_SIDE_EFFECTS 14
+#define NUMBER_SIDES 2
+#define NUMBER_SIDE_EFFECTS 14
 
 // One entry of the side effect table: an effect, the function that returns its handlers, and how many layers it takes
 typedef struct SideEffectEventAddEntry {
     u32 effect;
-    const BattleEventHandlerEntry *(*eventAdd)(u32 *numHandlers);
+    const BattleEventHandlerEntry *(*eventAdd)(u32 *numberHandlers);
     u32 maxLayers;
 } SideEffectEventAddEntry;
 
@@ -29,44 +29,44 @@ typedef struct SideEffectSlot {
     u32 layers;
 } SideEffectSlot;
 
-static SideEffectSlot sSideEffects[NUM_SIDES][NUM_SIDE_EFFECTS];
+static SideEffectSlot sSideEffects[NUMBER_SIDES][NUMBER_SIDE_EFFECTS];
 
 static u8 GetSideEffectLayersOfItem(BattleEventItem *item, u32 side);
-static const BattleEventHandlerEntry *EventAddSideReflect(u32 *numHandlers);
+static const BattleEventHandlerEntry *EventAddSideReflect(u32 *numberHandlers);
 static void HandlerSideReflect(BattleEventItem *item, BtlServerFlow *flow, u8 side, s32 *work);
-static const BattleEventHandlerEntry *EventAddSideLightScreen(u32 *numHandlers);
+static const BattleEventHandlerEntry *EventAddSideLightScreen(u32 *numberHandlers);
 static void HandlerSideLightScreen(BattleEventItem *item, BtlServerFlow *flow, u8 side, s32 *work);
 static void CommonScreenEffect(BtlServerFlow *flow, u8 side, u32 screen);
-static const BattleEventHandlerEntry *EventAddSideSafeguard(u32 *numHandlers);
+static const BattleEventHandlerEntry *EventAddSideSafeguard(u32 *numberHandlers);
 static void HandlerSideSafeguardCheckFail(BattleEventItem *item, BtlServerFlow *flow, u8 side, s32 *work);
 static void HandlerSideSafeguardFixFail(BattleEventItem *item, BtlServerFlow *flow, u8 side, s32 *work);
-static const BattleEventHandlerEntry *EventAddSideMist(u32 *numHandlers);
+static const BattleEventHandlerEntry *EventAddSideMist(u32 *numberHandlers);
 static void HandlerSideMistCheckFail(BattleEventItem *item, BtlServerFlow *flow, u8 side, s32 *work);
 static void HandlerSideMistFixFail(BattleEventItem *item, BtlServerFlow *flow, u8 side, s32 *work);
-static const BattleEventHandlerEntry *EventAddSideTailwind(u32 *numHandlers);
+static const BattleEventHandlerEntry *EventAddSideTailwind(u32 *numberHandlers);
 static void HandlerSideTailwind(BattleEventItem *item, BtlServerFlow *flow, u8 side, s32 *work);
-static const BattleEventHandlerEntry *EventAddSideLuckyChant(u32 *numHandlers);
+static const BattleEventHandlerEntry *EventAddSideLuckyChant(u32 *numberHandlers);
 static void HandlerSideLuckyChant(BattleEventItem *item, BtlServerFlow *flow, u8 side, s32 *work);
-static const BattleEventHandlerEntry *EventAddSideStealthRock(u32 *numHandlers);
+static const BattleEventHandlerEntry *EventAddSideStealthRock(u32 *numberHandlers);
 static void HandlerSideStealthRock(BattleEventItem *item, BtlServerFlow *flow, u8 side, s32 *work);
-static const BattleEventHandlerEntry *EventAddSideWideGuard(u32 *numHandlers);
+static const BattleEventHandlerEntry *EventAddSideWideGuard(u32 *numberHandlers);
 static void HandlerSideWideGuard(BattleEventItem *item, BtlServerFlow *flow, u8 side, s32 *work);
-static const BattleEventHandlerEntry *EventAddSideQuickGuard(u32 *numHandlers);
+static const BattleEventHandlerEntry *EventAddSideQuickGuard(u32 *numberHandlers);
 static void HandlerSideQuickGuard(BattleEventItem *item, BtlServerFlow *flow, u8 side, s32 *work);
-static const BattleEventHandlerEntry *EventAddSideSpikes(u32 *numHandlers);
+static const BattleEventHandlerEntry *EventAddSideSpikes(u32 *numberHandlers);
 static void HandlerSideSpikes(BattleEventItem *item, BtlServerFlow *flow, u8 side, s32 *work);
-static const BattleEventHandlerEntry *EventAddSideToxicSpikes(u32 *numHandlers);
+static const BattleEventHandlerEntry *EventAddSideToxicSpikes(u32 *numberHandlers);
 static void HandlerSideToxicSpikes(BattleEventItem *item, BtlServerFlow *flow, u8 side, s32 *work);
-static const BattleEventHandlerEntry *EventAddSideRainbow(u32 *numHandlers);
+static const BattleEventHandlerEntry *EventAddSideRainbow(u32 *numberHandlers);
 static void HandlerSideRainbow(BattleEventItem *item, BtlServerFlow *flow, u8 side, s32 *work);
 static void HandlerSideRainbowShrink(BattleEventItem *item, BtlServerFlow *flow, u8 side, s32 *work);
-static const BattleEventHandlerEntry *EventAddSideSeaOfFire(u32 *numHandlers);
+static const BattleEventHandlerEntry *EventAddSideSeaOfFire(u32 *numberHandlers);
 static void HandlerSideSeaOfFire(BattleEventItem *item, BtlServerFlow *flow, u8 side, s32 *work);
-static const BattleEventHandlerEntry *EventAddSideSwamp(u32 *numHandlers);
+static const BattleEventHandlerEntry *EventAddSideSwamp(u32 *numberHandlers);
 static void HandlerSideSwamp(BattleEventItem *item, BtlServerFlow *flow, u8 side, s32 *work);
 
 // Each side effect and the function that returns its handlers
-static const SideEffectEventAddEntry sSideEffectEventAddTable[NUM_SIDE_EFFECTS] = {
+static const SideEffectEventAddEntry sSideEffectEventAddTable[NUMBER_SIDE_EFFECTS] = {
     { SIDE_CONDITION_REFLECT, EventAddSideReflect, 1 },
     { SIDE_CONDITION_LIGHT_SCREEN, EventAddSideLightScreen, 1 },
     { SIDE_CONDITION_SAFEGUARD, EventAddSideSafeguard, 1 },
@@ -89,16 +89,16 @@ void SideEffectsInit(void) {
 
 BattleEventItem *SideEffectEventAdd(u8 side, u32 effect, BattleCondition cont) {
     u32 i;
-    u32 numHandlers;
+    u32 numberHandlers;
     const BattleEventHandlerEntry *handlers;
     BattleEventItem *item;
     SideEffectSlot *slot = &sSideEffects[side][effect];
 
-    for (i = 0; i < NUM_SIDE_EFFECTS; i++) {
+    for (i = 0; i < NUMBER_SIDE_EFFECTS; i++) {
         if (effect == sSideEffectEventAddTable[i].effect) {
             if (slot->layers == 0) {
-                handlers = sSideEffectEventAddTable[i].eventAdd(&numHandlers);
-                item = BattleEvent_AddItem(BTL_EVENT_FACTOR_SIDE, effect, 2, 0, side, handlers, numHandlers);
+                handlers = sSideEffectEventAddTable[i].eventAdd(&numberHandlers);
+                item = BattleEvent_AddItem(BATTLE_EVENT_FACTOR_SIDE, effect, 2, 0, side, handlers, numberHandlers);
                 BattleEventItem_SetWorkValue(item, 6, cont.raw);
                 slot->layers = 1;
                 slot->turnsElapsed = 0;
@@ -133,7 +133,7 @@ BOOL ServerDisplay_RemoveSideEffect(u8 side, u32 effect) {
         BattleEventItem_Remove(slot->item);
         slot->item = NULL;
         slot->layers = 0;
-        slot->cont.common.type = BTL_CONDITION_TYPE_NONE;
+        slot->cont.common.type = BATTLE_CONDITION_TYPE_NONE;
         return TRUE;
     }
     return FALSE;
@@ -144,14 +144,14 @@ void SideEffectsEndTurn(void (*callback)(u8 side, u32 effect, BtlServerFlow *flo
     u32 effect;
     SideEffectSlot *slot;
 
-    for (side = 0; side < NUM_SIDES; side++) {
-        for (effect = 0; effect < NUM_SIDE_EFFECTS; effect++) {
+    for (side = 0; side < NUMBER_SIDES; side++) {
+        for (effect = 0; effect < NUMBER_SIDE_EFFECTS; effect++) {
             slot = &sSideEffects[side][effect];
-            if (slot->layers != 0 && slot->cont.common.type == BTL_CONDITION_TYPE_TURNS) {
+            if (slot->layers != 0 && slot->cont.common.type == BATTLE_CONDITION_TYPE_TURNS) {
                 slot->turnsElapsed++;
                 if (slot->turnsElapsed >= slot->cont.common.turns) {
                     slot->layers = 0;
-                    slot->cont.common.type = BTL_CONDITION_TYPE_NONE;
+                    slot->cont.common.type = BATTLE_CONDITION_TYPE_NONE;
                     BattleEventItem_Remove(slot->item);
                     slot->item = NULL;
                     callback(side, effect, flow);
@@ -165,18 +165,18 @@ void SideEffectsEndTurn(void (*callback)(u8 side, u32 effect, BtlServerFlow *flo
 static u8 GetSideEffectLayersOfItem(BattleEventItem *item, u32 side) {
     s32 effect = BattleEventItem_GetSubID(item);
 
-    if (effect < NUM_SIDE_EFFECTS && side < NUM_SIDES) {
+    if (effect < NUMBER_SIDE_EFFECTS && side < NUMBER_SIDES) {
         return sSideEffects[side][effect].layers;
     }
     return 0;
 }
 
 static const BattleEventHandlerEntry sHandlersSideReflect[] = {
-    { BTL_EVENT_CALC_DAMAGE, HandlerSideReflect },
+    { BATTLE_EVENT_CALCULATION_DAMAGE, HandlerSideReflect },
 };
 
-static const BattleEventHandlerEntry *EventAddSideReflect(u32 *numHandlers) {
-    *numHandlers = NELEMS(sHandlersSideReflect);
+static const BattleEventHandlerEntry *EventAddSideReflect(u32 *numberHandlers) {
+    *numberHandlers = NELEMS(sHandlersSideReflect);
     return sHandlersSideReflect;
 }
 
@@ -185,11 +185,11 @@ static void HandlerSideReflect(BattleEventItem *item, BtlServerFlow *flow, u8 si
 }
 
 static const BattleEventHandlerEntry sHandlersSideLightScreen[] = {
-    { BTL_EVENT_CALC_DAMAGE, HandlerSideLightScreen },
+    { BATTLE_EVENT_CALCULATION_DAMAGE, HandlerSideLightScreen },
 };
 
-static const BattleEventHandlerEntry *EventAddSideLightScreen(u32 *numHandlers) {
-    *numHandlers = NELEMS(sHandlersSideLightScreen);
+static const BattleEventHandlerEntry *EventAddSideLightScreen(u32 *numberHandlers) {
+    *numberHandlers = NELEMS(sHandlersSideLightScreen);
     return sHandlersSideLightScreen;
 }
 
@@ -202,25 +202,25 @@ static void CommonScreenEffect(BtlServerFlow *flow, u8 side, u32 screen) {
     u32 battleStyle;
     u32 multiplier;
 
-    if (side == GetSideFromMonID(BattleEventVar_GetValue(BTL_EVAR_DEFENDER)) &&
-        screen == BattleEventVar_GetValue(BTL_EVAR_MOVE_CATEGORY) && BattleEventVar_GetValue(0x45) == 0) {
-        battleStyle = BtlServerFlow_GetBattleStyle(flow);
+    if (side == GetSideFromMonID(BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER)) &&
+        screen == BattleEventVar_GetValue(BATTLE_EVAR_MOVE_CATEGORY) && BattleEventVar_GetValue(0x45) == 0) {
+        battleStyle = BattleServerFlow_GetBattleStyle(flow);
         if (battleStyle == BTL_STYLE_SINGLE || battleStyle == BTL_STYLE_ROTATION) {
             multiplier = 0x800;
         } else {
             multiplier = 0xa8f;
         }
-        BattleEventVar_MulValue(BTL_EVAR_RATIO, multiplier);
+        BattleEventVar_MulValue(BATTLE_EVAR_RATIO, multiplier);
     }
 }
 
 static const BattleEventHandlerEntry sHandlersSideSafeguard[] = {
-    { BTL_EVENT_MOVE_CONDITION_CHECK_FAIL, HandlerSideSafeguardCheckFail },
-    { BTL_EVENT_ADD_CONDITION_FAILED, HandlerSideSafeguardFixFail },
+    { BATTLE_EVENT_MOVE_CONDITION_CHECK_FAIL, HandlerSideSafeguardCheckFail },
+    { BATTLE_EVENT_ADD_CONDITION_FAILED, HandlerSideSafeguardFixFail },
 };
 
-static const BattleEventHandlerEntry *EventAddSideSafeguard(u32 *numHandlers) {
-    *numHandlers = NELEMS(sHandlersSideSafeguard);
+static const BattleEventHandlerEntry *EventAddSideSafeguard(u32 *numberHandlers) {
+    *numberHandlers = NELEMS(sHandlersSideSafeguard);
     return sHandlersSideSafeguard;
 }
 
@@ -228,11 +228,11 @@ static void HandlerSideSafeguardCheckFail(BattleEventItem *item, BtlServerFlow *
     u8 attackerId;
     u32 condition;
 
-    attackerId = BattleEventVar_GetValue(BTL_EVAR_DEFENDER);
-    if (side == GetSideFromMonID(attackerId) && attackerId != BattleEventVar_GetValue(BTL_EVAR_ATTACKER)) {
-        condition = BattleEventVar_GetValue(BTL_EVAR_CONDITION);
+    attackerId = BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER);
+    if (side == GetSideFromMonID(attackerId) && attackerId != BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER)) {
+        condition = BattleEventVar_GetValue(BATTLE_EVAR_CONDITION);
         if (IsBasicStatus(condition) || condition == CONDITION_CONFUSION || condition == CONDITION_YAWN) {
-            work[0] = BattleEventVar_RewriteValue(BTL_EVAR_FAIL_FLAG, 1);
+            work[0] = BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_FLAG, 1);
         }
     }
 }
@@ -242,9 +242,9 @@ static void HandlerSideSafeguardFixFail(BattleEventItem *item, BtlServerFlow *fl
     u8 attackerId;
 
     if (work[0] != 0) {
-        attackerId = BattleEventVar_GetValue(BTL_EVAR_DEFENDER);
-        message = BattleHandler_PushWork(flow, BTL_HANDLER_MESSAGE, attackerId);
-        BattleHandler_StrSetup(&message->string, 2, 0x347);
+        attackerId = BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER);
+        message = BattleHandler_PushWork(flow, BATTLE_HANDLER_MESSAGE, attackerId);
+        BattleHandler_StringSetup(&message->string, 2, 0x347);
         BattleHandler_AddArg(&message->string, attackerId);
         BattleHandler_PopWork(flow, message);
         work[0] = 0;
@@ -252,22 +252,22 @@ static void HandlerSideSafeguardFixFail(BattleEventItem *item, BtlServerFlow *fl
 }
 
 static const BattleEventHandlerEntry sHandlersSideMist[] = {
-    { BTL_EVENT_CHECK_STAT_CHANGE, HandlerSideMistCheckFail },
-    { BTL_EVENT_STAT_CHANGE_FAILED, HandlerSideMistFixFail },
+    { BATTLE_EVENT_CHECK_STAT_CHANGE, HandlerSideMistCheckFail },
+    { BATTLE_EVENT_STAT_CHANGE_FAILED, HandlerSideMistFixFail },
 };
 
-static const BattleEventHandlerEntry *EventAddSideMist(u32 *numHandlers) {
-    *numHandlers = NELEMS(sHandlersSideMist);
+static const BattleEventHandlerEntry *EventAddSideMist(u32 *numberHandlers) {
+    *numberHandlers = NELEMS(sHandlersSideMist);
     return sHandlersSideMist;
 }
 
 static void HandlerSideMistCheckFail(BattleEventItem *item, BtlServerFlow *flow, u8 side, s32 *work) {
     u8 targetId;
 
-    targetId = BattleEventVar_GetValue(BTL_EVAR_MON);
-    if (side == GetSideFromMonID(targetId) && (s32)BattleEventVar_GetValue(BTL_EVAR_AMOUNT) < 0 &&
-        targetId != BattleEventVar_GetValue(BTL_EVAR_ATTACKER)) {
-        work[0] = BattleEventVar_RewriteValue(BTL_EVAR_FAIL_FLAG, 1);
+    targetId = BattleEventVar_GetValue(BATTLE_EVAR_MON);
+    if (side == GetSideFromMonID(targetId) && (s32)BattleEventVar_GetValue(BATTLE_EVAR_AMOUNT) < 0 &&
+        targetId != BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER)) {
+        work[0] = BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_FLAG, 1);
     }
 }
 
@@ -277,11 +277,11 @@ static void HandlerSideMistFixFail(BattleEventItem *item, BtlServerFlow *flow, u
     u8 targetId;
 
     if (work[0] != 0) {
-        serial = BattleEventVar_GetValue(BTL_EVAR_STAT_CHANGE_SERIAL);
+        serial = BattleEventVar_GetValue(BATTLE_EVAR_STAT_CHANGE_SERIAL);
         if (serial == 0 || work[1] != serial) {
-            targetId = BattleEventVar_GetValue(BTL_EVAR_MON);
-            message = BattleHandler_PushWork(flow, BTL_HANDLER_MESSAGE, targetId);
-            BattleHandler_StrSetup(&message->string, 2, 0x34a);
+            targetId = BattleEventVar_GetValue(BATTLE_EVAR_MON);
+            message = BattleHandler_PushWork(flow, BATTLE_HANDLER_MESSAGE, targetId);
+            BattleHandler_StringSetup(&message->string, 2, 0x34a);
             BattleHandler_AddArg(&message->string, targetId);
             BattleHandler_PopWork(flow, message);
             work[1] = serial;
@@ -291,41 +291,41 @@ static void HandlerSideMistFixFail(BattleEventItem *item, BtlServerFlow *flow, u
 }
 
 static const BattleEventHandlerEntry sHandlersSideTailwind[] = {
-    { BTL_EVENT_CALC_SPEED, HandlerSideTailwind },
+    { BATTLE_EVENT_CALCULATION_SPEED, HandlerSideTailwind },
 };
 
-static const BattleEventHandlerEntry *EventAddSideTailwind(u32 *numHandlers) {
-    *numHandlers = NELEMS(sHandlersSideTailwind);
+static const BattleEventHandlerEntry *EventAddSideTailwind(u32 *numberHandlers) {
+    *numberHandlers = NELEMS(sHandlersSideTailwind);
     return sHandlersSideTailwind;
 }
 
 static void HandlerSideTailwind(BattleEventItem *item, BtlServerFlow *flow, u8 side, s32 *work) {
-    if (side == GetSideFromMonID(BattleEventVar_GetValue(BTL_EVAR_MON))) {
-        BattleEventVar_MulValue(BTL_EVAR_RATIO, 0x2000);
+    if (side == GetSideFromMonID(BattleEventVar_GetValue(BATTLE_EVAR_MON))) {
+        BattleEventVar_MulValue(BATTLE_EVAR_RATIO, 0x2000);
     }
 }
 
 static const BattleEventHandlerEntry sHandlersSideLuckyChant[] = {
-    { BTL_EVENT_CHECK_CRITICAL, HandlerSideLuckyChant },
+    { BATTLE_EVENT_CHECK_CRITICAL, HandlerSideLuckyChant },
 };
 
-static const BattleEventHandlerEntry *EventAddSideLuckyChant(u32 *numHandlers) {
-    *numHandlers = NELEMS(sHandlersSideLuckyChant);
+static const BattleEventHandlerEntry *EventAddSideLuckyChant(u32 *numberHandlers) {
+    *numberHandlers = NELEMS(sHandlersSideLuckyChant);
     return sHandlersSideLuckyChant;
 }
 
 static void HandlerSideLuckyChant(BattleEventItem *item, BtlServerFlow *flow, u8 side, s32 *work) {
-    if (side == GetSideFromMonID(BattleEventVar_GetValue(BTL_EVAR_DEFENDER))) {
-        BattleEventVar_RewriteValue(BTL_EVAR_FAIL_FLAG, 1);
+    if (side == GetSideFromMonID(BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER))) {
+        BattleEventVar_RewriteValue(BATTLE_EVAR_FAIL_FLAG, 1);
     }
 }
 
 static const BattleEventHandlerEntry sHandlersSideStealthRock[] = {
-    { BTL_EVENT_MEMBER_IN, HandlerSideStealthRock },
+    { BATTLE_EVENT_MEMBER_IN, HandlerSideStealthRock },
 };
 
-static const BattleEventHandlerEntry *EventAddSideStealthRock(u32 *numHandlers) {
-    *numHandlers = NELEMS(sHandlersSideStealthRock);
+static const BattleEventHandlerEntry *EventAddSideStealthRock(u32 *numberHandlers) {
+    *numberHandlers = NELEMS(sHandlersSideStealthRock);
     return sHandlersSideStealthRock;
 }
 
@@ -336,10 +336,10 @@ static void HandlerSideStealthRock(BattleEventItem *item, BtlServerFlow *flow, u
     BattleHandlerDamageParam *damage;
 
     divisor = 2;
-    monId = BattleEventVar_GetValue(BTL_EVAR_MON);
+    monId = BattleEventVar_GetValue(BATTLE_EVAR_MON);
     if (side == GetSideFromMonID(monId)) {
         mon = GetBattleMon(flow, monId);
-        switch (BtlCalc_GetTypePairEffectiveness(TYPE_ROCK, GetPokeType(mon))) {
+        switch (BattleCalculation_GetTypePairEffectiveness(TYPE_ROCK, GetPokemonType(mon))) {
         case TYPE_EFFECTIVENESS_IMMUNE:
         case TYPE_EFFECTIVENESS_QUARTER:
         default:
@@ -357,21 +357,21 @@ static void HandlerSideStealthRock(BattleEventItem *item, BtlServerFlow *flow, u
         case TYPE_EFFECTIVENESS_QUADRUPLE:
             break;
         }
-        damage = BattleHandler_PushWork(flow, BTL_HANDLER_DAMAGE, BTL_MONID_NONE);
+        damage = BattleHandler_PushWork(flow, BATTLE_HANDLER_DAMAGE, BATTLE_MONID_NONE);
         damage->targetIndex = monId;
         damage->amount = DivideMaxHPZeroCheck(mon, divisor);
-        BattleHandler_StrSetup(&damage->string, 2, 0x356);
+        BattleHandler_StringSetup(&damage->string, 2, 0x356);
         BattleHandler_AddArg(&damage->string, monId);
         BattleHandler_PopWork(flow, damage);
     }
 }
 
 static const BattleEventHandlerEntry sHandlersSideWideGuard[] = {
-    { BTL_EVENT_CHECK_NO_EFFECT_2, HandlerSideWideGuard },
+    { BATTLE_EVENT_CHECK_NO_EFFECT_2, HandlerSideWideGuard },
 };
 
-static const BattleEventHandlerEntry *EventAddSideWideGuard(u32 *numHandlers) {
-    *numHandlers = NELEMS(sHandlersSideWideGuard);
+static const BattleEventHandlerEntry *EventAddSideWideGuard(u32 *numberHandlers) {
+    *numberHandlers = NELEMS(sHandlersSideWideGuard);
     return sHandlersSideWideGuard;
 }
 
@@ -381,25 +381,25 @@ static void HandlerSideWideGuard(BattleEventItem *item, BtlServerFlow *flow, u8 
     u32 target;
     BattleHandlerString *string;
 
-    targetId = BattleEventVar_GetValue(BTL_EVAR_DEFENDER);
+    targetId = BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER);
     if (side == GetSideFromMonID(targetId)) {
-        move = BattleEventVar_GetValue(BTL_EVAR_MOVE);
+        move = BattleEventVar_GetValue(BATTLE_EVAR_MOVE);
         target = PML_MoveGetParam(move, MOVE_PARAM_TARGET);
         if (PML_MoveIsDamaging(move) && (target == MOVE_TARGET_ALL_ADJACENT || target == MOVE_TARGET_ADJACENT_FOES) &&
-            BattleEventVar_RewriteValue(BTL_EVAR_NO_EFFECT_FLAG, 1)) {
-            string = (BattleHandlerString *)BattleEventVar_GetValue(BTL_EVAR_STRING);
-            BattleHandler_StrSetup(string, 2, 0x31d);
+            BattleEventVar_RewriteValue(BATTLE_EVAR_NO_EFFECT_FLAG, 1)) {
+            string = (BattleHandlerString *)BattleEventVar_GetValue(BATTLE_EVAR_STRING);
+            BattleHandler_StringSetup(string, 2, 0x31d);
             BattleHandler_AddArg(string, targetId);
         }
     }
 }
 
 static const BattleEventHandlerEntry sHandlersSideQuickGuard[] = {
-    { BTL_EVENT_CHECK_NO_EFFECT_2, HandlerSideQuickGuard },
+    { BATTLE_EVENT_CHECK_NO_EFFECT_2, HandlerSideQuickGuard },
 };
 
-static const BattleEventHandlerEntry *EventAddSideQuickGuard(u32 *numHandlers) {
-    *numHandlers = NELEMS(sHandlersSideQuickGuard);
+static const BattleEventHandlerEntry *EventAddSideQuickGuard(u32 *numberHandlers) {
+    *numberHandlers = NELEMS(sHandlersSideQuickGuard);
     return sHandlersSideQuickGuard;
 }
 
@@ -408,24 +408,24 @@ static void HandlerSideQuickGuard(BattleEventItem *item, BtlServerFlow *flow, u8
     u16 move;
     BattleHandlerString *string;
 
-    attackerId = BattleEventVar_GetValue(BTL_EVAR_DEFENDER);
-    if (side == GetSideFromMonID(attackerId) && attackerId != BattleEventVar_GetValue(BTL_EVAR_ATTACKER)) {
-        move = BattleEventVar_GetValue(BTL_EVAR_MOVE);
+    attackerId = BattleEventVar_GetValue(BATTLE_EVAR_DEFENDER);
+    if (side == GetSideFromMonID(attackerId) && attackerId != BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER)) {
+        move = BattleEventVar_GetValue(BATTLE_EVAR_MOVE);
         if (PML_MoveGetParam(move, MOVE_PARAM_PRIORITY) >= 1 &&
-            BattleEventVar_RewriteValue(BTL_EVAR_NO_EFFECT_FLAG, 1)) {
-            string = (BattleHandlerString *)BattleEventVar_GetValue(BTL_EVAR_STRING);
-            BattleHandler_StrSetup(string, 2, 0x320);
+            BattleEventVar_RewriteValue(BATTLE_EVAR_NO_EFFECT_FLAG, 1)) {
+            string = (BattleHandlerString *)BattleEventVar_GetValue(BATTLE_EVAR_STRING);
+            BattleHandler_StringSetup(string, 2, 0x320);
             BattleHandler_AddArg(string, attackerId);
         }
     }
 }
 
 static const BattleEventHandlerEntry sHandlersSideSpikes[] = {
-    { BTL_EVENT_MEMBER_IN, HandlerSideSpikes },
+    { BATTLE_EVENT_MEMBER_IN, HandlerSideSpikes },
 };
 
-static const BattleEventHandlerEntry *EventAddSideSpikes(u32 *numHandlers) {
-    *numHandlers = NELEMS(sHandlersSideSpikes);
+static const BattleEventHandlerEntry *EventAddSideSpikes(u32 *numberHandlers) {
+    *numberHandlers = NELEMS(sHandlersSideSpikes);
     return sHandlersSideSpikes;
 }
 
@@ -435,8 +435,8 @@ static void HandlerSideSpikes(BattleEventItem *item, BtlServerFlow *flow, u8 sid
     u32 divisor;
     BattleHandlerDamageParam *damage;
 
-    monId = BattleEventVar_GetValue(BTL_EVAR_MON);
-    if (side == GetSideFromMonID(monId) && !BtlServerFlow_IsFloating(flow, monId)) {
+    monId = BattleEventVar_GetValue(BATTLE_EVAR_MON);
+    if (side == GetSideFromMonID(monId) && !BattleServerFlow_IsFloating(flow, monId)) {
         switch (GetSideEffectLayersOfItem(item, side)) {
         case 1:
         default:
@@ -449,22 +449,22 @@ static void HandlerSideSpikes(BattleEventItem *item, BtlServerFlow *flow, u8 sid
             divisor = 4;
             break;
         }
-        damage = BattleHandler_PushWork(flow, BTL_HANDLER_DAMAGE, BTL_MONID_NONE);
+        damage = BattleHandler_PushWork(flow, BATTLE_HANDLER_DAMAGE, BATTLE_MONID_NONE);
         mon = GetBattleMon(flow, monId);
         damage->targetIndex = monId;
         damage->amount = DivideMaxHPZeroCheck(mon, divisor);
-        BattleHandler_StrSetup(&damage->string, 2, 0x353);
+        BattleHandler_StringSetup(&damage->string, 2, 0x353);
         BattleHandler_AddArg(&damage->string, monId);
         BattleHandler_PopWork(flow, damage);
     }
 }
 
 static const BattleEventHandlerEntry sHandlersSideToxicSpikes[] = {
-    { BTL_EVENT_MEMBER_IN, HandlerSideToxicSpikes },
+    { BATTLE_EVENT_MEMBER_IN, HandlerSideToxicSpikes },
 };
 
-static const BattleEventHandlerEntry *EventAddSideToxicSpikes(u32 *numHandlers) {
-    *numHandlers = NELEMS(sHandlersSideToxicSpikes);
+static const BattleEventHandlerEntry *EventAddSideToxicSpikes(u32 *numberHandlers) {
+    *numberHandlers = NELEMS(sHandlersSideToxicSpikes);
     return sHandlersSideToxicSpikes;
 }
 
@@ -474,16 +474,16 @@ static void HandlerSideToxicSpikes(BattleEventItem *item, BtlServerFlow *flow, u
     BattleHandlerRemoveSideEffectParam *remove;
     BattleHandlerAddConditionParam *condition;
 
-    monId = BattleEventVar_GetValue(BTL_EVAR_MON);
-    if (side == GetSideFromMonID(monId) && !BtlServerFlow_IsFloating(flow, monId)) {
+    monId = BattleEventVar_GetValue(BATTLE_EVAR_MON);
+    if (side == GetSideFromMonID(monId) && !BattleServerFlow_IsFloating(flow, monId)) {
         if (DoesMonHaveType(GetBattleMon(flow, monId), TYPE_POISON)) {
-            remove = BattleHandler_PushWork(flow, BTL_HANDLER_REMOVE_SIDE_EFFECT, monId);
+            remove = BattleHandler_PushWork(flow, BATTLE_HANDLER_REMOVE_SIDE_EFFECT, monId);
             remove->side = side;
             BattleHandler_InitFlags(remove->effects, sizeof(remove->effects));
             BattleHandler_SetFlag(remove->effects, SIDE_CONDITION_TOXIC_SPIKES);
             BattleHandler_PopWork(flow, remove);
         } else {
-            condition = BattleHandler_PushWork(flow, BTL_HANDLER_ADD_CONDITION, BTL_MONID_NONE);
+            condition = BattleHandler_PushWork(flow, BATTLE_HANDLER_ADD_CONDITION, BATTLE_MONID_NONE);
             condition->condition = CONDITION_POISON;
             if (GetSideEffectLayersOfItem(item, side) > 1) {
                 condition->value = MakeConditionBadlyPoisoned();
@@ -497,13 +497,13 @@ static void HandlerSideToxicSpikes(BattleEventItem *item, BtlServerFlow *flow, u
 }
 
 static const BattleEventHandlerEntry sHandlersSideRainbow[] = {
-    { BTL_EVENT_CHECK_MOVE_ADD_CONDITION, HandlerSideRainbow },
-    { BTL_EVENT_STAT_CHANGE_CHANCE, HandlerSideRainbow },
-    { BTL_EVENT_GET_FLINCH_CHANCE, HandlerSideRainbowShrink },
+    { BATTLE_EVENT_CHECK_MOVE_ADD_CONDITION, HandlerSideRainbow },
+    { BATTLE_EVENT_STAT_CHANGE_CHANCE, HandlerSideRainbow },
+    { BATTLE_EVENT_GET_FLINCH_CHANCE, HandlerSideRainbowShrink },
 };
 
-static const BattleEventHandlerEntry *EventAddSideRainbow(u32 *numHandlers) {
-    *numHandlers = NELEMS(sHandlersSideRainbow);
+static const BattleEventHandlerEntry *EventAddSideRainbow(u32 *numberHandlers) {
+    *numberHandlers = NELEMS(sHandlersSideRainbow);
     return sHandlersSideRainbow;
 }
 
@@ -511,24 +511,24 @@ static const BattleEventHandlerEntry *EventAddSideRainbow(u32 *numHandlers) {
 static void HandlerSideRainbow(BattleEventItem *item, BtlServerFlow *flow, u8 side, s32 *work) {
     u16 chance;
 
-    if (side == GetSideFromMonID(BattleEventVar_GetValue(BTL_EVAR_ATTACKER))) {
-        chance = BattleEventVar_GetValue(BTL_EVAR_CHANCE) * 2;
-        BattleEventVar_RewriteValue(BTL_EVAR_CHANCE, chance);
+    if (side == GetSideFromMonID(BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER))) {
+        chance = BattleEventVar_GetValue(BATTLE_EVAR_CHANCE) * 2;
+        BattleEventVar_RewriteValue(BATTLE_EVAR_CHANCE, chance);
     }
 }
 
 static void HandlerSideRainbowShrink(BattleEventItem *item, BtlServerFlow *flow, u8 side, s32 *work) {
-    if (side == GetSideFromMonID(BattleEventVar_GetValue(BTL_EVAR_ATTACKER))) {
+    if (side == GetSideFromMonID(BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER))) {
         BattleEventVar_RewriteValue(0x45, 1);
     }
 }
 
 static const BattleEventHandlerEntry sHandlersSideSeaOfFire[] = {
-    { BTL_EVENT_TURN_CHECK_BEGIN, HandlerSideSeaOfFire },
+    { BATTLE_EVENT_TURN_CHECK_BEGIN, HandlerSideSeaOfFire },
 };
 
-static const BattleEventHandlerEntry *EventAddSideSeaOfFire(u32 *numHandlers) {
-    *numHandlers = NELEMS(sHandlersSideSeaOfFire);
+static const BattleEventHandlerEntry *EventAddSideSeaOfFire(u32 *numberHandlers) {
+    *numberHandlers = NELEMS(sHandlersSideSeaOfFire);
     return sHandlersSideSeaOfFire;
 }
 
@@ -538,21 +538,21 @@ static void HandlerSideSeaOfFire(BattleEventItem *item, BtlServerFlow *flow, u8 
     BattleHandlerEffectAtPosParam *effect;
     BattleHandlerDamageParam *damage;
 
-    monId = BattleEventVar_GetValue(BTL_EVAR_MON);
-    if (monId != BTL_MONID_NONE && BtlServerFlow_IsMonInBattle(flow, monId) && !BtlServerFlow_CheckMatchup(flow) &&
-        side == GetSideFromMonID(monId)) {
+    monId = BattleEventVar_GetValue(BATTLE_EVAR_MON);
+    if (monId != BATTLE_MONID_NONE && BattleServerFlow_IsMonInBattle(flow, monId) &&
+        !BattleServerFlow_CheckMatchup(flow) && side == GetSideFromMonID(monId)) {
         mon = GetBattleMon(flow, monId);
         if (!DoesMonHaveType(mon, TYPE_FIRE)) {
-            effect = BattleHandler_PushWork(flow, BTL_HANDLER_EFFECT_AT_POS, monId);
-            effect->pos1 = BtlServerFlow_MonIDToPos(flow, monId);
+            effect = BattleHandler_PushWork(flow, BATTLE_HANDLER_EFFECT_AT_POSITION, monId);
+            effect->pos1 = BattleServerFlow_MonIDToPosition(flow, monId);
             effect->pos2 = 6;
             effect->effect = 0x28e;
             BattleHandler_PopWork(flow, effect);
 
-            damage = BattleHandler_PushWork(flow, BTL_HANDLER_DAMAGE, BTL_MONID_NONE);
+            damage = BattleHandler_PushWork(flow, BATTLE_HANDLER_DAMAGE, BATTLE_MONID_NONE);
             damage->targetIndex = monId;
             damage->amount = DivideMaxHPZeroCheck(mon, 8);
-            BattleHandler_StrSetup(&damage->string, 2, 0x484);
+            BattleHandler_StringSetup(&damage->string, 2, 0x484);
             BattleHandler_AddArg(&damage->string, monId);
             BattleHandler_PopWork(flow, damage);
         }
@@ -560,16 +560,16 @@ static void HandlerSideSeaOfFire(BattleEventItem *item, BtlServerFlow *flow, u8 
 }
 
 static const BattleEventHandlerEntry sHandlersSideSwamp[] = {
-    { BTL_EVENT_CALC_SPEED, HandlerSideSwamp },
+    { BATTLE_EVENT_CALCULATION_SPEED, HandlerSideSwamp },
 };
 
-static const BattleEventHandlerEntry *EventAddSideSwamp(u32 *numHandlers) {
-    *numHandlers = NELEMS(sHandlersSideSwamp);
+static const BattleEventHandlerEntry *EventAddSideSwamp(u32 *numberHandlers) {
+    *numberHandlers = NELEMS(sHandlersSideSwamp);
     return sHandlersSideSwamp;
 }
 
 static void HandlerSideSwamp(BattleEventItem *item, BtlServerFlow *flow, u8 side, s32 *work) {
-    if (side == GetSideFromMonID(BattleEventVar_GetValue(BTL_EVAR_MON))) {
-        BattleEventVar_MulValue(BTL_EVAR_RATIO, 0x400);
+    if (side == GetSideFromMonID(BattleEventVar_GetValue(BATTLE_EVAR_MON))) {
+        BattleEventVar_MulValue(BATTLE_EVAR_RATIO, 0x400);
     }
 }
