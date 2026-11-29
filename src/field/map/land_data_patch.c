@@ -1,9 +1,9 @@
 #include "types.h"
 #include "constants/arc.h"
-#include "field/map/field_prop.h"
-#include "field/map/fieldmap.h"
+#include "field/map/map.h"
+#include "field/map/prop.h"
 #include "gfl/arc_util.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "gfl/std.h"
 
 // Patches of map land data (land_data_patch.c, after the file name that its allocation passes): a file of

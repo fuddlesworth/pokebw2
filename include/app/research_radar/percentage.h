@@ -2,8 +2,8 @@
 #define POKEBW2_APP_RESEARCH_RADAR_PERCENTAGE_H
 
 #include "types.h"
-#include "gfl/clact.h"
-#include "gfl/heap.h"
+#include "gfl/graphics/cell_actor.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
 // A percentage shown with cell actors, a percent sign and up to three digits, which the Research Radar's graph uses

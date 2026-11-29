@@ -2,7 +2,7 @@
 #define POKEBW2_COMMUNICATION_XTRANSCEIVER_DRAW_SYSTEM_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
 // The pens, by their shapes

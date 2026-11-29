@@ -2,7 +2,7 @@
 #define POKEBW2_SAVE_PLAYTIME_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
 #define PLAYTIME_MAX_HOURS 999

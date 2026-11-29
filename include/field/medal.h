@@ -2,7 +2,7 @@
 #define POKEBW2_FIELD_MEDAL_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
 // A medal's entry in archive 0xeb

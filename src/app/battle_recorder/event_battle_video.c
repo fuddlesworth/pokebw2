@@ -4,9 +4,9 @@
 #include "gfl/overlay.h"
 #include "gfl/sound.h"
 #include "system/field_event.h"
-#include "system/game_comm.h"
 #include "system/game_event.h"
 #include "system/game_system.h"
+#include "system/net/game_comm.h"
 
 // The steps of the event
 enum {

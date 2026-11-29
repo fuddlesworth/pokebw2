@@ -1,0 +1,11 @@
+#ifndef POKEBW2_COMMUNICATION_XTRANSCEIVER_LOCAL_PERSON_DOCTOR_H
+#define POKEBW2_COMMUNICATION_XTRANSCEIVER_LOCAL_PERSON_DOCTOR_H
+
+#include "types.h"
+#include "communication/xtransceiver/local/common.h"
+#include "gfl/heap/heap.h"
+#include "struct_decls.h"
+
+void LocalTvtDoctor_Setup(LocalTvtPersonFuncs *funcs, MsgData *msgData, GameData *gameData, HeapID heapId);
+
+#endif // POKEBW2_COMMUNICATION_XTRANSCEIVER_LOCAL_PERSON_DOCTOR_H

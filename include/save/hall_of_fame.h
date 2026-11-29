@@ -2,8 +2,8 @@
 #define POKEBW2_SAVE_HALL_OF_FAME_H
 
 #include "types.h"
-#include "gfl/heap.h"
-#include "gfl/str.h"
+#include "gfl/heap/heap.h"
+#include "gfl/string.h"
 #include "nitro/rtc.h"
 #include "struct_decls.h"
 

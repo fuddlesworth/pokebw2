@@ -2,7 +2,7 @@
 #define POKEBW2_GFL_SOUND_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "nnsys/snd.h"
 #include "struct_decls.h"
 

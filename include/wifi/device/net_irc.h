@@ -2,7 +2,7 @@
 #define POKEBW2_FIELD_NET_IRC_H
 
 #include "types.h"
-#include "gfl/net.h"
+#include "gfl/net/gfl_net.h"
 
 // net_irc.c, in overlay 31: NetIrcSys, the packets of the infrared net device and their turns. Named descriptively
 // after the system its asserts name (see net_devirc.h)

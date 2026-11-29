@@ -251,7 +251,7 @@ are named after their constants, which give their order in the archive: a system
 file's after its first script ID (`global_10885.txt`). A system message file is named after what it holds, which the
 word set function that loads it or its contents show (`move_names.txt`, `natures.txt`), or else after the screen whose
 code loads it, in English with Game Freak's abbreviations spelled out (`delete_save.txt`, `battle_bag.txt` for
-`b_bag_main.c`), with the index the code picks it by where it loads one of a run (`pokewood_briefing_movie_00.txt` for
+`battle/select/bag_main.c`), with the index the code picks it by where it loads one of a run (`pokewood_briefing_movie_00.txt` for
 `TEXT_BANK_POKEWOOD_BRIEFING_MOVIE_00`, `TEXT_BANK_POKEWOOD_BRIEFING_MOVIE_00 + movie`);
 the others keep their number until code that loads them is known (`0009.txt` for `TEXT_BANK_0009`). To rename one, rename its constant with `rename_constant.py`, which renames the file, its message IDs
 and its header with it (`TEXT_BANK_0377` to `TEXT_BANK_TOWN_MAP` made `Bank0377_Text_FlyWhere` `TownMap_Text_FlyWhere`).
@@ -261,7 +261,7 @@ ARCID_SYSTEM_MESSAGE, TEXT_BANK_TRADE_NAMES, heapId)`, from `constants/text_bank
 ### Easy chat words
 
 The easy chat (PMS) words that fill trainers' sentences and the mail are messages of thirteen files, numbered across them
-in order (`pms_word.c`): the species' capitalized names up to the Bad Egg, the moves', the types' and the abilities',
+in order (`system/easy_chat/word.c`): the species' capitalized names up to the Bad Egg, the moves', the types' and the abilities',
 then the words of `pms_words_trainer.txt`, `pms_words_people.txt`, `pms_words_greetings.txt`,
 `pms_words_lifestyle.txt`, `pms_words_feelings.txt`, `pms_words_term.txt`, `pms_words_connection.txt`,
 `pms_words_animated.txt` and `pms_words_voice.txt`, the input screen's categories of the same names
@@ -270,7 +270,7 @@ first word and count (`PMS_WORD_CATEGORY_GREETINGS`, `PMS_WORD_FIRST_GREETINGS`,
 species', move's, type's or ability's word by its constant (`PMS_WORD_SPECIES(SPECIES_PIKACHU)`,
 `PMS_WORD_MOVE(MOVE_THUNDERBOLT)`), and every other word by its category and message ID (`PMS_WORD_GREETINGS_HELLO`
 for `PmsWordsGreetings_Text_Hello`; rename a word by its ID). The input screen's lists of words by category and by
-initial (`pms_input_data.c`) and the code's other words use these names, so a word added to a file renumbers the words
+initial (`app/easy_chat/input_data.c`) and the code's other words use these names, so a word added to a file renumbers the words
 after it everywhere; the input screen's lists are still edited by hand to offer it.
 
 ## Species
@@ -347,7 +347,7 @@ numbers match the game's Unova Pokédex, from #000 for Victini to #300. The TMs 
 so are its tutor moves: the record keeps them as a bit per move of each tutor, and the packer finds each move's bit, the
 type tutor's (the pledges, the starters' ultimate moves and Draco Meteor, in the order `PokeParty_GetTutorMoveID` tests
 them) or its place in the shop table of the tutor of Driftveil City, Lentimas Town, Humilau City or Nacrene City in
-`src/ov036/scrcmd_shop.c`. A mod that changes a tutor's table keeps every species' tutor moves. Three flags are named
+`field/script/command_shop.c`. A mod that changes a tutor's table keeps every species' tutor moves. Three flags are named
 after the species that have them: `underground` (Diglett and Dugtrio, tested by the battle animations), `asymmetric`
 (species that don't look the same mirrored, such as Kingler and Absol) and `palette_forms` (Arceus, whose forms only
 change its palette).
@@ -370,8 +370,8 @@ species up to Arceus, which a Pokémon from a game in that language shows, with 
 sizes, and the Japanese category of every species. Existing species' graphics and cries are built from the files
 beside `data.json`.
 
-Black and White's species data (`a/3/0/2`, `ARCID_PERSONAL_BW1`), which `poke_personal.c` reads beside this game's
-and the musical takes its forms from (`musical_mcss.c`), is `res/pokemon/black_white.json`, the ways its records differ
+Black and White's species data (`a/3/0/2`, `ARCID_PERSONAL_BW1`), which `pml/pokemon_personal.c` reads beside this game's
+and the musical takes its forms from (`musical/multi_cell_sprite.c`), is `res/pokemon/black_white.json`, the ways its records differ
 from this game's: the fields, as `data.json` names them, of the 69 species whose records differ, such as Pikachu's held
 items; the 18 forms that had records of their own then, the first of `forms.json`, with their differences; and Black
 and White's Unova Pokédex, the species in its order. Every other field is the species' `data.json`'s, so the record
@@ -385,12 +385,12 @@ What the Pokédex's search and maps know of a species is its `pokedex.json`, bes
 `SPECIES_EGG`: its `initial`, the letter its name starts with, which the search's initials pick from (null for
 `SPECIES_NONE`, none for the egg); its `shapes`, the body shape of the species and then of each of its other forms, 0 to
 13, the search's shape icons, whose count is the count of forms that the Pokédex knows; and its `area`, where it lives
-on the area map (`pokedex_detail_map.c`): the town map's places by their zones, each with the kinds of habitat it has
+on the area map (`app/pokedex/detail_map.c`): the town map's places by their zones, each with the kinds of habitat it has
 there, the encounter groups (`grass` to `rippling_fishing`), all year or by season. A species without an area, such as
 the Pokéstar species, lives nowhere. `res/pokedex/orders.json` is the lists of the species in the search's orders: by
 national number (which nothing reads), by number for the regional Pokédex, by name, and by height and weight both ways,
 with forms as `[ species, form ]`. `res/pokedex/habitats/<zone>.json` is an area of the habitat list
-(`pokedex_habitat.c`), named after its zone in `sPokedexHabitats` (`pokedex_common.c`), or `16.json` for the file that
+(`pokedex_habitat.c`), named after its zone in `sPokedexHabitats` (`app/pokedex/common.c`), or `16.json` for the file that
 the table gives no zone: the kinds of habitat it has, which of them change by season, what lives on its land, and its
 species, with the seasons when each is in each kind and the form whose icon it shows. `tools/data/pokedex_data.py` packs
 `ARCID_POKEDEX_DATA` (`a/0/9/7`), whose links of the forms it makes from the shapes, `ARCID_POKEDEX_AREA` (`a/1/7/6`)
@@ -411,17 +411,17 @@ colors in the JASC `.pal` file; the PNG palette is for viewing in an image edito
 into sprites using the adjacent `*_cells.ncer` and `*_animations.nanr.lz11` Nitro resources, so a raw PNG sheet can look
 fragmented. Those resources are preserved as separate source files and can be replaced with edited Nitro data, or
 with their JSON: `tools/data/nitro_cells.py edit FILE` replaces a cell, animation, multi-cell or MCSS file
-(`*_info.bin`, `MCSSBin` in `src/system/mcss.c`, whose quads place each part of `front.png`) with JSON that packs back
+(`*_info.bin`, `MCSSBin` in `src/pml/multi_cell_sprite.c`, whose quads place each part of `front.png`) with JSON that packs back
 to it byte for byte, `front_cells.ncer.json`, and the packer packs it from there; an unchanged one keeps the game's
 bytes and compression. The files stay the sources, since their JSON is about thirty times their size.
 [Cells and animations as JSON](cells-and-animations.md) describes the JSON.
 
 `icon.png` is a 32×64 two-frame icon, using a bank in
 `res/pokemon/shared/icon_palettes.pal` (the PC boxes use `icon_palettes_box.pal`); the code in
-`src/system/poke_icon.c` picks the bank, and the icons' cells and animations for each OBJ mapping are
+`src/pml/pokemon_icon.c` picks the bank, and the icons' cells and animations for each OBJ mapping are
 `shared/icon_{cells,animations}_{32k,64k,128k}`. `footprint.png` is a 16×32 character sheet and uses
 `res/pokemon/shared/footprint_palette.pal`, with the cells and animations of `shared/footprint_*_old` for the species
-up to Arceus and `shared/footprint_*` for the rest (`pokedex_info.c`).
+up to Arceus and `shared/footprint_*` for the rest (`app/pokedex/info.c`).
 The older musical sprite archive has its own `musical/` subfolder. Files identical to the regular sprite are omitted
 there; the packer uses the regular file for those entries, so an edit of one shows in both. Sprite forms have
 `form_<n>/` folders under their species, numbered by the forms' `sprite_offset` (`GetPokemonDataIDBase`); the musical
@@ -432,7 +432,7 @@ it has one. `egg/` holds the egg's sprites and icon, which every egg shows, and 
 
 `cry.wav` is mono PCM8 at the game's sample rate; the packer also accepts mono PCM16 edits and different lengths.
 `cry_volume` in each species' `data.json` is the game's 0–127 playback volume; the egg, the bad egg and the
-Pokéstar Studios species have cries and volumes of their own too (`pm_voice.c`). Forms with a separate cry have a `form_<n>/cry.wav` and use their species'
+Pokéstar Studios species have cries and volumes of their own too (`pml/pokemon_voice.c`). Forms with a separate cry have a `form_<n>/cry.wav` and use their species'
 volume.
 A cry's wave archive must fit the game's 0x5c30-byte buffer. The sound archive takes the cries from `cry.wav` (see
 [Sound](#sound)). Extract the graphics again with `.venv/bin/python tools/data/pokemon_graphics.py extract
@@ -483,7 +483,7 @@ tables.
 
 Which of these a BGM uses is `res/sound/interactive/bgm_info.json` (`a/0/8/6`, `ARCID_BGM_INFO`), which
 `tools/data/bgm_info_data.py` packs: a list of BGMs by their `SEQ_*` constants, each with its subsystem of the
-`ISS_SUBSYSTEM_*` enum in `include/system/iss_sys.h`, which `BGMInfo_GetISSSubsystem` (`bgm_info.c`) gives the
+`ISS_SUBSYSTEM_*` enum in `system/sound/interactive_sound/interactive_sound_system.h`, which `BGMInfo_GetISSSubsystem` (`bgm_info.c`) gives the
 interactive sound system for the BGM that plays; a BGM that isn't listed uses none. `bgm_info.schema.json` describes
 the fields, and both versions have the same list.
 
@@ -650,7 +650,7 @@ The 20 unused items, named "???", have constants of their own, as `ITEM_UNUSED_1
 data.
 
 The battle bag also reads each item's battle pockets from an archive of its own, `a/2/2/8` (`ARCID_B_BAG_ITEM`, a
-byte per item, `b_bag_item.c`), which holds the same bits as the items' `battle_pocket`, so
+byte per item, `battle/select/bag_item.c`), which holds the same bits as the items' `battle_pocket`, so
 `tools/data/battle_bag_data.py` packs it from `res/items/` too, and its `check` command compares the original with
 them.
 
@@ -758,7 +758,7 @@ Each trainer sprite is a directory in `res/trainers/sprites/front/` or `res/trai
 constant in `generated/trainer_sprites.txt` or `trainer_back_sprites.txt`, and the archives (`a/0/7/1`,
 `a/0/7/2`) hold the sprites in the lists' order. A sprite's constant is named after the first trainer class that shows
 it, as `TRAINER_SPRITE_YOUNGSTER`; several classes can share one, such as the Battle Subway's bosses' and their
-classes'. `TRAINER_CLASS_RESOURCES` in `src/system/tr_tool.c` gives each class its front sprite. The 32 classes with a
+classes'. `TRAINER_CLASS_RESOURCES` in `src/pml/trainer_tool.c` gives each class its front sprite. The 32 classes with a
 back sprite of their own are in `TRAINER_CLASS_BACK_SPRITES`, which has 31 sprites, since two classes share the
 Champion's; any other class shows one of the player's. `a/0/6/3` is a copy of the back sprites' archive, packed from
 the same directories. A sprite's files:
@@ -775,7 +775,7 @@ the same directories. A sprite's files:
 - `cells.ncer`, `animations.nanr`, `multi_cells.nmcr` and `multi_animations.nmar`, the battle sprite's Nitro cells and
   animations, uncompressed, which Nitro editors open; the packer compresses the animations as the game loads them.
   Each may be replaced by its JSON (`nitro_cells.py edit`, [Cells and animations as JSON](cells-and-animations.md)).
-- `mcss.bin`, the battle sprite system's data (`mcss.c`), which the game reads as it is stored.
+- `mcss.bin`, the battle sprite system's data (`pml/multi_cell_sprite.c`), which the game reads as it is stored.
 
 To add a sprite, add its constant to the end of its list and its directory, as a copy of a sprite to start from, and
 give a class the sprite in `TRAINER_CLASS_RESOURCES`, whose `sprite` field is a byte. The packer builds every file from
@@ -862,7 +862,7 @@ lands. Both versions have the same zone headers.
 
 Each in-game trade is `res/field/trades/<trade>.json`, named after its constant in `generated/trades.txt`, which names
 the trades after the species they offer (`petilil.json` for `TRADE_PETILIL`). It holds the offer that
-`EventFieldTrade_CreatePkm` makes the Pokémon from (`a/1/6/3`, `FieldTradeOfferData` in `include/field/fld_trade.h`)
+`EventFieldTrade_CreatePkm` makes the Pokémon from (`a/1/6/3`, `FieldTradeOfferData` in `communication/field_trade.h`)
 and the Pokémon's nickname and trainer's name, which the text takes (see [Text](#text)).
 `tools/data/trade_data.py pack` builds the archive in the order of the list, numbering each offer and its two
 names' message IDs from its place, and `res/field/trades/trade.schema.json` documents each field: the IVs, nature and sex
@@ -873,7 +873,7 @@ are null for random ones. The field scripts name the trades they start, as `Fiel
 
 The Poké Marts' lists of items are `res/field/shops/shops.json`, which `tools/data/shop_data.py` packs into `a/2/8/2`
 (`ARCID_SHOP_ITEMS`), a list of u16 items per file, and `a/2/8/3` (`ARCID_SHOP_ITEM_COUNTS`), their lengths, a byte
-each; `ShopUI_LoadPokeMartItems` in `scrcmd_shop.c` reads them. Items are their `ITEM_*` constants, in the menu's order,
+each; `ShopUI_LoadPokeMartItems` in `field/script/command_shop.c` reads them. Items are their `ITEM_*` constants, in the menu's order,
 at their price in the item data, and a list whose first item is a TM or HM is shown as TMs with their moves. The file
 has the archive's three parts in order: `badge_marts`, the mart whose stock grows with the badges, the list that
 `BADGE_SHOP_DAT_IDS` gives each number of badges; `marts`, the other marts by the shop ID that the script's shop
@@ -886,24 +886,24 @@ describes the fields, and both versions have the same lists.
 The field's other tables are a JSON file per archive, each with a schema beside it, the same in both versions:
 
 - `res/field/zone_gimmicks/zone_gimmicks.json` (`a/1/0/2`, `ARCID_GIMMICK_TBL`), which `tools/data/zone_gimmick_data.py`
-  packs: the zones that have a gimmick, each with its number in `GIMMICK_OVERLAY_INFO` (`field_gimmick.c`), which gives
+  packs: the zones that have a gimmick, each with its number in `GIMMICK_OVERLAY_INFO` (`field/gimmick/gimmick.c`), which gives
   the gimmick's overlay and functions. `GameData_SetGimmickByZone` takes the first entry of the zone the player enters.
 - `res/field/gate_boards/` (`tools/data/gate_board_data.py`): `gates.json` (`a/1/7/2`,
   `ARCID_FIELD_GIMMICK_GATE_ZONE_DATA`), the news board of each gate, by its zone and version: where it stands, which
   way it faces, its animation, the messages it shows by the date and the day of the week, and the zones whose weather
   it reports when nothing else gives one; and `news.json` (`a/1/6/4`, `ARCID_FIELD_GIMMICK_GATE_BOARD_ENTRIES`), the
-  news that the boards show while an event flag is set (`field_gimmick_gate.c`). Messages are numbers of the system
+  news that the boards show while an event flag is set (`field/gimmick/gate.c`). Messages are numbers of the system
   text bank 0x2b.
 - `res/field/entralink/` (`tools/data/entralink_data.py`): `luminance.json` (`a/2/1/9`, `ARCID_FIELD_PALACE_SYS`), the
   tables of grays that another player's Entralink worlds are drawn in, by the owner's version class and whether the
-  player has been to the world's town (`field_palace_sys.c`); and `forest_levels.json` (`a/2/2/3`,
+  player has been to the world's town (`field/map/palace_system.c`); and `forest_levels.json` (`a/2/2/3`,
   `ARCID_ENTREE_FOREST`), the level of each species in the Entree Forest, by its `SPECIES_*` constant
   (`EntreeForest_CreateSymbolMon`).
 - `res/field/lens_flares/lens_flares.json` (`a/2/4/1`, `ARCID_FIELD_GOOUT_EFFECT_DATA`), which
   `tools/data/lens_flare_data.py` packs: the zone transitions that show a lens flare in sunny weather, each with the
-  effect set of each season and time of day, a row of `LENS_FLARE_IDS` (`field_goout_effect.c` and
-  `field_goout_effect_data.c`).
-- `res/field/cutins/<n>.json` is the field's 3D cut-in effect n (`fld3d_ci.c`, `FLD3DCI_*` in `field_event.h`): the
+  effect set of each season and time of day, a row of `LENS_FLARE_IDS` (`field/effect/go_out_effect.c` and
+  `field/effect/go_out_effect_data.c`).
+- `res/field/cutins/<n>.json` is the field's 3D cut-in effect n (`field/encounter/field_3d_cutin.c`, `FLD3DCI_*` in `field_event.h`): the
   field move's Pokémon sprite, the battle cut-ins and Alder's flight. Each is its scene (`a/1/1/8`,
   `ARCID_FLD3D_CI_FILE`): its particle resource and the delays of its emitters, its two actors' models and animations,
   files of `ARCID_FLD3D_CI_RESOURCES` (`a/1/1/6`, null for none), and its sound and fade lists' slot; and its bitmaps
@@ -920,17 +920,17 @@ Some of the field script's commands read tables of their own, each packed by its
 - `res/field/cameras/event/<n>.json` (`a/1/6/1`, `ARCID_SCRCMD_CAMERA`), which `tools/data/event_camera_data.py`
   packs: the event camera's stored positions, which `Scrcmd_Camera_EvCameraMoveToCommon` names by number and moves
   the camera to: its pitch and yaw in 65536ths of a turn, its distance and target in 4096ths of a unit, and which of
-  them the move animates (`scrcmd_camera.c`).
+  them the move animates (`field/script/command_camera.c`).
 - `res/field/stadium/trainers.json` (`a/2/0/6`, `ARCID_SCRCMD_STADIUM`), which `tools/data/stadium_data.py` packs:
   the stadiums' 0x84 trainers, each with the two keys that the script commands find it by, its model by its
   `OBJ_CODE_*` constant and its trainer by its `TRAINER_*` constant, whose battle script an NPC gets
-  (`scrcmd_stadium.c`).
+  (`field/script/command_stadium.c`).
 - `res/field/hidden_hollows/<n>.json` (`a/2/7/3`, `ARCID_SCRCMD_HIDDEN_HOLLOW`), which
   `tools/data/hidden_hollow_data.py` packs: what Hidden Grotto n holds in each slot and group, its Pokémon in each
-  version, with their levels, gender and form, its items in balls and its hidden items (`scrcmd_hidden_hollow.c`).
+  version, with their levels, gender and form, its items in balls and its hidden items (`field/script/command_hidden_hollow.c`).
 - `res/field/item_collectors/item_collectors.json` (`a/2/0/5`, `ARCID_ITEM_COLLECTOR`), which
   `tools/data/item_collector_data.py` packs: what each group of item collectors pays for each item it buys, by the
-  group that `ITEM_COLLECTOR_FILES` gives each file (`scrcmd_misc.c`).
+  group that `ITEM_COLLECTOR_FILES` gives each file (`field/script/command_misc.c`).
 
 Species and items are their `SPECIES_*` and `ITEM_*` constants, and each directory has its schema.
 
@@ -939,7 +939,7 @@ Species and items are their `SPECIES_*` and `ITEM_*` constants, and each directo
 A battle facility's trainers and the Pokémon sets they pick from are in `res/trainers/facilities/<facility>/`, as
 pokeplatinum's `res/trainers/frontier/`: `trainers/<trainer>.json` has a trainer's class, its sets by name, and its
 name and messages, which the text takes (see [Text](#text)); `pokemon/<set>.json` is a set (`BSubwayPokemonData` in
-`include/field/battle_facility.h`), named after its species and numbered from 1, as `gengar_4.json`; and `order.json`
+`battle/facility.h`), named after its species and numbered from 1, as `gengar_4.json`; and `order.json`
 lists both in archive order. `tools/data/facility_data.py pack` builds the facility's trainers and Pokémon
 archives, and `res/trainers/facilities/facility.schema.json` and `set.schema.json` document the fields.
 
@@ -948,12 +948,12 @@ and `a/2/1/1`, whose trainers' names are system message file 15 and their three 
 House also uses (`BtlInst_MakeRomTrainerAndTeam`); the Black Tower, White Treehollow in White 2 (`a/2/6/2` and `a/2/6/1`, which
 `InfinityDungeon_CreateBattleEvent` reads, with the trainers' names in file 53, stored compressed, and no messages); and the Pokémon
 World Tournament. Its tournaments each pick one of three pools of trainers by `WbtTournamentInfo`'s `unk5`, from the
-base archives 248, 251 and 254 (`wbt_tool.c`): `pwt_regular` (Driftveil, Download, Rental and Mix), `pwt_leaders` (the
+base archives 248, 251 and 254 (`tournament/world_tournament/tool.c`): `pwt_regular` (Driftveil, Download, Rental and Mix), `pwt_leaders` (the
 Unova, Kanto, Johto, Hoenn and Sinnoh Leaders) and `pwt_masters` (Champions, World Leaders, Type Expert, Rental Master
 and Mix Master). A pool's base archive gives each trainer a `single_set`, which `func_ov134_021f0258` uses when the
 entrant's `unk0_7` is set, the next its sets to pick from, and the one after the sets. The pools' trainers have no names
 in the text and their first field isn't a class (2 for all but the first), so it is `unk0` and they are numbered.
-`pwt_rental` is the tournament's rental sets (`a/2/5/7`, `wbt_party.c`), with no trainers. Both versions have the same
+`pwt_rental` is the tournament's rental sets (`a/2/5/7`, `tournament/world_tournament/party.c`), with no trainers. Both versions have the same
 facility data.
 
 Unlike a regular trainer (see [Trainers](#trainers)), a facility trainer has no party of its own: the game picks some of
@@ -961,19 +961,19 @@ its sets at random, and the facility sets the level and IVs. The sets are a pool
 they are files of their own that trainers name.
 
 The tournament's own table of its Trainers is `res/trainers/facilities/pwt_trainers.json` (`a/2/4/7`,
-`ARCID_WBT_TOOL`, `WbtTrainer` in `field/wbt.h`), which `WbtTrainers_Load` reads: for each, the tournaments it takes
+`ARCID_WBT_TOOL`, `WbtTrainer` in `tournament/world_tournament.h`), which `WbtTrainers_Load` reads: for each, the tournaments it takes
 part in, the type the Type Expert Tournament picks it for, its trainer class and the music of its battle and its win,
-by their constants, and the values that `wbt_makematch.c` gives its entrant. `tools/data/pwt_trainer_data.py` packs
+by their constants, and the values that `tournament/world_tournament/make_match.c` gives its entrant. `tools/data/pwt_trainer_data.py` packs
 it, the same in both versions, and `pwt_trainers.schema.json` describes the fields.
 
 ## Battle backgrounds and regulations
 
 The battle backgrounds' tables (`a/1/5/1`, `ARCID_BATTLE_BG_DATA`) are `res/battle/backgrounds/`, a list for each of
 the archive's files, which `tools/data/battle_bg_data.py` packs. `types.json` is the background types, a zone's
-`battle_bg` (`BtlvEffectBgData`, `btlv_effect.c`): whether the zone's light lights the battle, whether the season picks
+`battle_bg` (`BtlvEffectBgData`, `move_effect/battle_view_effect.c`): whether the zone's light lights the battle, whether the season picks
 the variant, and for each of the battle's 20 terrains the field, the backdrop, and the stage, the ground the Pokémon
 stand on, by their places in the other two lists; the stage is also the terrain that Burmy changes its form for.
-`fields.json` (`btlv_field.c`) is each field's model and three animations, and `stages.json` (`btlv_stage.c`) each
+`fields.json` (`battle/view/field.c`) is each field's model and three animations, and `stages.json` (`battle/view/stage.c`) each
 stage's edge color and its models and animations, two to a variant, the two sides' grounds: files of `ARCID_BTLV`
 (`a/0/1/1`), for each variant (the season, or a field's special forms), null for none.
 
@@ -1118,7 +1118,7 @@ The models of the other archives (the demos', the gimmicks' and the effects') ar
 `tools/data/graphics_archive.py` with these converters; see "2D graphics".
 
 The areas' texture pattern animations (`a/0/6/9`, `ARCID_AREA_ANIME_PAT`), the water, flowers, fire and flags whose
-frames `field_ground_anime.c` uploads over the area's textures in VRAM, are `res/field/maps/pattern_animations/<n>/`,
+frames `field/map/ground_anim.c` uploads over the area's textures in VRAM, are `res/field/maps/pattern_animations/<n>/`,
 the pack of the areas whose `pattern_animation` is n. Each of a pack's animations is a Game Freak texture pattern
 animation (GFBTP) and the texture set (BTX0) of its frames, which `animations.json`
 (`pattern_animation.schema.json`) gives: the animation's length in frames, its textures and palettes in the texture
@@ -1142,13 +1142,13 @@ row stays on one line, so the file reads as the grid.
 `res/field/matrices/replacements.json` is the map replacements (`a/0/1/0`, `MapReplaceEntry`), which
 `MapMatrix_Patch` applies to a matrix as the field loads it, and `tools/data/map_replace_data.py` packs, the same in
 both versions. Each names its matrix and picks a value by the season, the version, both, or an event of
-`EVENT_MAP_REPLACE_TABLE` in `map_replace.c` by its condition number, a value for each case by name (`"spring"`,
+`EVENT_MAP_REPLACE_TABLE` in `field/map/replace.c` by its condition number, a value for each case by name (`"spring"`,
 `"white"`, `"set"`): a map model, which replaces every cell of the matrix with the first value's, or a matrix, which
 the field loads instead. `"unused"` keeps the slots of the six that the condition doesn't pick.
 `replacements.schema.json` describes the fields.
 
 The Join Avenue's shops change the avenue's map where they stand: `res/field/land_patches/<n>.json` (`a/1/5/4`) is
-the patch that a shop's column 6 or 7 names (`resort_mapcreate.c`), the tiles it writes over the avenue's terrain, each
+the patch that a shop's column 6 or 7 names (`field/join_avenue/map_create.c`), the tiles it writes over the avenue's terrain, each
 with an RD chunk's two planes and its tile type, and the props it adds there, by their model's ID in the area's props
 (`land_data_patch.c`). `tools/data/land_patch_data.py` packs them, the same in both versions, and
 `land_patch.schema.json` describes the fields.
@@ -1160,7 +1160,7 @@ Each area is `res/field/areas/<area>.json`, named after its constant in `generat
 file numbers. A zone's header names its area by its constant. The field reads the record of the area plus a variant
 (`AreaData_Create`): the season for an area with seasons (records 2 to 0x119, `AreaData_HasSeasons`), whose records
 after the first are named `_SUMMER`, `_AUTUMN` and `_WINTER`, and other state for three other ranges
-(`func_02018f60`, `func_02018f78` and `func_02018f90` in `fieldmap.c`), whose records after the zone's are numbered
+(`func_02018f60`, `func_02018f78` and `func_02018f90` in `field/map/map.c`), whose records after the zone's are numbered
 from `_2`. An area is named after the first zone whose header names it, and the 81 records that nothing names, by
 their number; `make_constants.py --areas` bootstrapped the list. `res/field/areas/area.schema.json` describes one record
 and `tools/data/area_data.py` packs them. Both versions have the same matrices and areas.
@@ -1175,7 +1175,7 @@ packs them, and both versions have the same sets.
 An area also names its edge colors, a table of `res/lighting/edge_colors.json` (`a/0/1/5`), 255 for none: the eight
 colors of the outlines around the models, by the top three bits of their polygon IDs, which `Field_LoadEdgeColorTable`
 sets, replacing the last with gray; and its billboard actors' material colors, a preset of
-`res/lighting/actor_material_colors.json` (`a/1/7/3`, `field_bbd_color.c`): the normal they are lit with and their
+`res/lighting/actor_material_colors.json` (`a/1/7/3`, `field/weather/billboard_color.c`): the normal they are lit with and their
 diffuse, ambient, specular and emission colors. `tools/data/area_color_data.py` packs both, the same in both versions,
 and `edge_colors.schema.json` and `actor_material_colors.schema.json` describe them. The zones where Flash can be used
 are in `res/field/flash/flash.json` (`a/1/4/9`, `ARCID_MAPEFF_SKILL_TBL`), which `GetZoneFlashFlags` looks a zone up
@@ -1189,11 +1189,11 @@ is empty, so its one set goes unused. A zone's fog is in `res/field/fog/fog.json
 `ARCID_ZONE_FOG_TABLE`): the 29 fogs, each the depth where it starts and its slope, how fast it thickens, which
 `FieldFogCtrl` loads and the sunny weather fades in, and the table of the zones that have one (`GetZoneFogIndex`).
 Zones are their `ZONE_*` constants. As the code reads each table from a fixed file, the last (`ZONE_FOG_TABLE_FILE`
-and `ZONE_LIGHT_TABLE_FILE` in `zonedata.c`), the number of fogs and sets is fixed. `tools/data/zone_fog_data.py` and
+and `ZONE_LIGHT_TABLE_FILE` in `system/zone_data.c`), the number of fogs and sets is fixed. `tools/data/zone_fog_data.py` and
 `tools/data/zone_light_data.py` pack them, and both versions have the same.
 
 Twenty-four zones have a weather for each day of the year: `res/field/weather/calendar.json` (`a/0/9/6`,
-`ARCID_CALENDAR`), which `Calendar_GetWeather` (`calender.c`) reads when the season is the real one, and which gives
+`ARCID_CALENDAR`), which `Calendar_GetWeather` (`field/event/calendar.c`) reads when the season is the real one, and which gives
 each zone, by its constant, the weather of each day of each month by its `WEATHER_*` name of `system/zone_weather.h`,
 February with 29 days. A zone it doesn't have keeps its header's weather. The code reads all 24 zones, so the
 calendar has 24. `tools/data/weather_calendar_data.py` packs it, the same in both versions, and
@@ -1216,9 +1216,9 @@ camera moves as the player goes in or comes out (`entrance_camera.c`). Distances
 except the setups' clipping planes and target and the circles, which are in 4096ths; angles are in 65536ths of a turn.
 `setup.schema.json`, `boundary.schema.json` and `entrance.schema.json` describe the fields.
 
-A few zones have camera areas, where the camera changes as the player moves (`fld_scenearea_loader.c`), which
+A few zones have camera areas, where the camera changes as the player moves (`field/camera/scene_area_loader.c`), which
 `tools/data/camera_area_data.py` packs, the same in both versions: `areas/<n>.json` (`a/1/5/6`) are the files that
-`GetCameraIDForZone` gives a zone from `ZONE_CAMERA_ASSIGNMENTS` in `zonedata.c`, and `rail_areas/<n>.json`
+`GetCameraIDForZone` gives a zone from `ZONE_CAMERA_ASSIGNMENTS` in `system/zone_data.c`, and `rail_areas/<n>.json`
 (`a/0/7/9`) the files that a rail map's header names (see below). Each lists its areas (`CameraArea`): a rectangle of
 tiles, across which the camera blends its pitch, yaw and distance, and with some functions the target's offset and the
 field of view, from the setting at its start to the one at its end, or a ring around a point, where the camera looks
@@ -1227,12 +1227,12 @@ enters the area, stays in it and leaves it. `area.schema.json` describes the fie
 
 The maps without a grid, where the player walks on rails, have their data in `res/field/rails/`, which
 `tools/data/rail_data.py` packs, the same in both versions. `GetRailIDForZone` gives such a zone a rail ID from
-`ZONE_RAIL_ASSIGNMENTS` in `zonedata.c`, and `headers.json` (`a/1/1/0`) gives each rail ID its rail file and its
+`ZONE_RAIL_ASSIGNMENTS` in `system/zone_data.c`, and `headers.json` (`a/1/1/0`) gives each rail ID its rail file and its
 camera areas, of `res/field/cameras/rail_areas/` (`NoGridMapperHeader`), null for none. A rail file, `<n>.json`
 (`a/0/7/8`'s file n), is the width of a tile, the points, where up to four lines meet, the lines between them, the
 cameras, which name their function of `RAIL_CAMERA_CURVE_FUNC_SET` and its eight parameters, and the curves that bend
-the lines (`field_rail.h`); points, lines, cameras and curves name each other by their place in their lists. Each line
-also has its tiles, which the archive keeps after all the rail files, in its file n plus their count (`rail_attr.c`):
+the lines (`field/rail/field_rail.h`); points, lines, cameras and curves name each other by their place in their lists. Each line
+also has its tiles, which the archive keeps after all the rail files, in its file n plus their count (`field/rail/rail_attribute.c`):
 a row for each tile along the line, each the tiles across it, a map tile type in hex with its flags in the high 16 bits
 and its class in the low 16, as `GetTileFlags` and `GetTileClass` split it. Positions are in 4096ths of a unit and
 angles in 65536ths of a turn. `rail.schema.json` and `headers.schema.json` describe the fields.
@@ -1240,7 +1240,7 @@ angles in 65536ths of a turn. `rail.schema.json` and `headers.schema.json` descr
 ## Town map
 
 The town map's places, `res/town_map/<zone>.json` (`a/0/8/5`), form the table that the town map, the Pokédex's habitat
-map and a beacon's details read by `TOWNMAP_PARAM_*` (`include/app/townmap/townmap_data.h`). Each file is named after
+map and a beacon's details read by `TOWNMAP_PARAM_*` (`include/app/town_map/data.h`). Each file is named after
 its zone constant, and `res/town_map/order.json` gives the order the code numbers them. Each place has its zone,
 kind, where its marker, cursor and touch area are, whether the player can fly there, the flags that let them and that
 show it (an event flag, or a `TOWNMAP_FLAG_*` that the code works out, from
@@ -1259,14 +1259,14 @@ show it (an event flag, or a `TOWNMAP_FLAG_*` that the code works out, from
 The Medal Rally's medals are `res/medals/medals.json` (`a/2/3/5`, `ARCID_MEDAL_DEF`, a file per medal), in the order of
 their names in `res/text/system/medal_names.txt`, whose message each names, as the packer checks. A medal is earned by
 a record of the save data that reaches its threshold or by one of the special checks of `sMedalChecks` in
-`scrcmd_pokemon_center.c`, by index, which leave it to the scripts where the table has none; its type is its picture,
+`field/script_facility/script_command_pokemon_center.c`, by index, which leave it to the scripts where the table has none; its type is its picture,
 its field effect and its category, and its kind and rank decide when Mr. Medal hints at it and when it is discovered.
 `res/medals/type_species.json` (`a/2/3/9`) lists the Pokémon whose types the type medals count, by their constants.
 `tools/data/medal_data.py` packs both, the same in both versions, and `medals.schema.json` and
 `type_species.schema.json` describe the fields.
 
 The Funfest Missions are `res/funfest/missions.json`, files 0 and 1 of `a/2/8/9` (`ARCID_FMISSION_DATA`), each
-mission's header and parameters (`field/fest_mission_data.h`), which `FestMission_Load` copies into the mission's
+mission's header and parameters (`entralink/funfest_mission/data.h`), which `FestMission_Load` copies into the mission's
 config: its goal's and result's messages of `res/text/system/funfest_missions.txt` by ID, its target,
 a species by its constant where its kind says so, its reward and second item and the event flag it needs by their
 constants, and the time and score of each of its four levels. `res/funfest/species_lists.json` is the archive's other
@@ -1275,12 +1275,12 @@ files, the species that a people mission picks its people's Pokémon from (`FesM
 `species_lists.schema.json` describe the fields.
 
 The words that the name input rejects as a name are `res/name_input/profane_words.json` (`a/2/1/6`,
-`ARCID_PROF_WORD`): seven lists, all of which `ProfWord_Check` (`prof_word.c`) checks, of words written as it folds a
+`ARCID_PROF_WORD`): seven lists, all of which `ProfWord_Check` (`app/name_input/profanity_words.c`) checks, of words written as it folds a
 name, katakana as hiragana and Latin letters as capitals. The archive keeps each list encrypted and each word in 32
 characters with its terminator; the characters after the terminator are the original's leftovers, which the game
 doesn't read, and `padding` keeps them for each word so that the archive matches. `tools/data/profane_word_data.py`
 packs it, the same in both versions, and `profane_words.schema.json` describes the fields. Its other tables are
-`res/name_input/name_input.json` (`a/1/2/0`, `ARCID_NAME_INPUT`, `name_input_data.c`): the five keyboards, grids of
+`res/name_input/name_input.json` (`a/1/2/0`, `ARCID_NAME_INPUT`, `app/name_input/data.c`): the five keyboards, grids of
 the characters that can be entered with a string per row, the three word tables, empty in this version, and the
 conversion table, the rows of characters that a key changes into each other. An ideographic space fills a grid's
 unused places and the rest of a word or row. `tools/data/name_input_data.py` packs it, the same in both versions,
@@ -1295,7 +1295,7 @@ last, and the packer checks the names against the text. `tools/data/geonet_place
 both versions, and `countries.schema.json` and `regions.schema.json` describe the fields.
 
 The Join Avenue's tables are `res/join_avenue/<table>.json`, the 13 files of `a/2/4/4` (`ARCID_RESORT_BINARY`), each
-rows of u16 columns that `ResortBinary_Load` reads (`system/resort_binary.h`), as a list of its rows with each column
+rows of u16 columns that `ResortBinary_Load` reads (`system/join_avenue/binary.h`), as a list of its rows with each column
 by name: the people's scripts, the shops (whose `patch_odd` and `patch_even` name the land patches above) and their
 goods, the occupants' places, the people's types, the avenue's NPCs and their texts, its ranks, the raffles, the
 visitors, the points of a visit by trainer type and by shop kind and day, and the groups of visits. Columns the code
@@ -1304,9 +1304,9 @@ model and its movement are their constants. `tools/data/join_avenue_data.py` pac
 and `join_avenue.schema.json` describes every table and column, some from the code's use more than its names.
 
 The Xtransceiver's calls are in `res/local_tvt/`: `calls.json` (`a/2/4/0`, `ARCID_LOCAL_TVT_CALL_DATA`) is the calls
-the player can make, each a person's after a count of calls with them (`local_tvt_calldata.c`), with the background
+the player can make, each a person's after a count of calls with them (`communication/xtransceiver/local/call_data.c`), with the background
 and zone of their face and what they say, messages of `res/text/system/xtransceiver_call_talk.txt` by ID; `scripts.json`
-(`a/2/3/4`, `ARCID_LOCAL_TVT_SCRIPT`) is the calls the story makes (`local_tvt_scriptmode.c`), each its faces' persons
+(`a/2/3/4`, `ARCID_LOCAL_TVT_SCRIPT`) is the calls the story makes (`communication/xtransceiver/local/script_mode.c`), each its faces' persons
 and zones and its commands, which make a face talk, with a message of the script's own text file, wait or play a
 sound. `tools/data/local_tvt_data.py` packs both, the same in both versions, and `local_tvt.schema.json` describes
 the fields.
@@ -1321,9 +1321,9 @@ packs it, the same in both versions, and `pass_powers.schema.json` describes the
 
 Each of Pokéstar Studios' 41 movies is a directory, `res/pokewood/movies/<n>/`, by its number. Its `cast.json`
 (`a/2/7/2`, `ARCID_POKEWOOD_CAST`) is the Pokémon of the player's side and the opponent's, which the movie's battle makes the
-parties of (`event_pokewood.c`): each with its species, the species it is shown as, its level, form, sex, nature,
+parties of (`pokestar/event_pokestar.c`): each with its species, the species it is shown as, its level, form, sex, nature,
 ability slot, held item, moves, IVs and EVs. Its `movie.json` (`a/2/6/9`, `ARCID_POKEWOOD_MOVIE`, `BtlScriptedRules`
-in `btl_main.h`, which several overlays read parts of) is its script: the score multiplier, how many Pokémon each side
+in `battle/main.h`, which several overlays read parts of) is its script: the score multiplier, how many Pokémon each side
 has, the director, whose message file the movie's messages are of, the turn limit and the turn it should end on, its
 rule and the species the rule targets, each side's trainer class for each sex of the player, the music, the events and
 messages by turn, and its twelve scenes, each with its trigger, its score, its messages by step and the choices it
@@ -1333,7 +1333,7 @@ recording) that `loadPokewoodAndCheck` loads. `tools/data/pokewood_data.py` pack
 versions, and `res/pokewood/cast.schema.json` and `movie.schema.json` describe the fields.
 
 The cut-ins that the movies' battles play after some scenes (`a/2/7/5`, `ARCID_POKEWOOD_CUTIN_SCRIPT`,
-`pokewood_cutin.c`) are `res/pokewood/cutins.json`, a script per cut-in, script n being the cut-in of `sCutins[n]`:
+`battle/pokestar_cutin.c`) are `res/pokewood/cutins.json`, a script per cut-in, script n being the cut-in of `sCutins[n]`:
 its movie and scene, which the code doesn't read, the files of `ARCID_POKEWOOD_CUTIN_GRA`
 (`res/graphics/pokewood_cutin_gra/`) it loads for each sex of the player, and its steps, which run in order without
 jumps. A step is one of the eleven commands, which move, nudge or show the four actors, load other resources, wait,
@@ -1346,11 +1346,11 @@ describes the fields.
 ## Musical programs
 
 The musical's four programs are the archives `ARCID_MUSICAL_PROGRAM` + n (`a/1/1/2` to `a/1/1/5`), which
-`MusicalSystem_LoadProgramData` (`musical_system.c`) loads; a downloaded program is an archive of the same six
+`MusicalSystem_LoadProgramData` (`musical/system.c`) loads; a downloaded program is an archive of the same six
 members. Program n is the directory `res/musicals/programs/<n>/`, a file for each member, which
 `tools/data/musical_program_data.py` packs, the same in both versions:
 
-- `data.json`, the program's `MusicalProgramData` (`musical_program.c`): its number, the points its audience has for
+- `data.json`, the program's `MusicalProgramData` (`musical/program.c`): its number, the points its audience has for
   each of the four kinds of prop and the bonus it adds to them at random, its list of props to give away, and its six
   performers, of which the game picks the other three entrants among those whose `min_shots` the player has reached.
   A performer has its Pokémon's species and form, its look as an `OBJ_CODE_*` (the C's `trainerClass`, which the
@@ -1394,13 +1394,13 @@ Pokémon's table (`a/2/0/8`) gives them. The table has the codes in the list's o
 models and then the sprites, each in the order of the codes that show them, and the packer writes each code's place
 in it into the table. To add an actor, add its constant to the list, with a value of its own, and its directory, as a
 copy of one to start from. Two places in the code still load sprites by their place in the graphics archive, the
-Funfest Missions' player icons (`sFMissionViewPlayerModels`) and an entrant's default sprite in `wbt_setup.c`, so adding a 3D model moves the sprites those name. Only a 3D model has a `model.nsbmd` or a
+Funfest Missions' player icons (`sFMissionViewPlayerModels`) and an entrant's default sprite in `tournament/world_tournament/setup.c`, so adding a 3D model moves the sprites those name. Only a 3D model has a `model.nsbmd` or a
 `"model"`, and the code it names must have a `model.nsbmd` of its own.
 `tools/data/field_actor_data.py` writes the sprites' texture sets as the game's are, so the sources pack both archives
 byte for byte; `.venv/bin/python tools/data/field_actor_data.py dump extract/b2_us/files res/field/actors` writes
 them again.
 
-The walking Pokémon's table (`a/2/0/8`, `ARCID_TPOKE`, `tpoke_data.c`) is each walking Pokémon's `pokemon.json`
+The walking Pokémon's table (`a/2/0/8`, `ARCID_TPOKE`, `pml/walking_pokemon_data.c`) is each walking Pokémon's `pokemon.json`
 beside its `data.json`: the species, the sex (null for either) and the form that the code shows, which
 `GetPokemonFieldOBJCODE` looks up for the Entree Forest, the Hidden Grottoes and Game Sync, the first entry that fits.
 `tools/data/walking_pokemon_data.py` packs the table from the codes that have one, in the list's order, the same in
@@ -1411,7 +1411,7 @@ which the field loads as the player enters the zone (`LoadMModelSystemInfoCache`
 codes from before it reads the model table (`GetNPCMdlInfoForOBJCODE`); a number from 24 on is none. Each cache lists
 its codes, at most 26, and `tools/data/npc_cache_data.py` writes each code's record into it from its `data.json`, as
 the table has it, so a cache follows its actors. Scripts play an actor's animations by number,
-`res/field/actors/animations/<n>.json` (`a/2/0/0`, `field_actor_animation.c`): curves of a scale, a rotation in
+`res/field/actors/animations/<n>.json` (`a/2/0/0`, `field/actor/animation.c`): curves of a scale, a rotation in
 degrees and a translation in units for each frame, which move the actor from where it started and turn it to face as
 the rotation's Y says. `tools/data/field_actor_animation_data.py` packs them, writing each float as the shortest
 decimal that gives it back. Both are the same in both versions; `npc_cache.schema.json` and `animation.schema.json`
@@ -1521,9 +1521,9 @@ The same packer takes archives of other subjects, each in the directory for what
 `res/field/effects/`, `res/particles/`, `res/fonts/` and `res/sound/archives/`; `dump ARCID_X res/demo` writes one
 there. A name, like its `ARCID_*`, is in one of them only. `res/fonts/font/` is `ARCID_FONT` (`a/0/2/3`): the game's
 five fonts, `00/` to `04/`, and three palettes, the same in both versions. `res/particles/btlv_effvm_particles/` is
-`ARCID_BTLV_EFFVM_PARTICLES` (`a/0/0/6`), the particle effects of the battle's moves, which `btlv_effvm.c` loads, and of
-the intro, which `intro_particle.c` does: 739 resources, `000/` to `738/`, the same in both versions.
-`res/graphics/manual_image/` is `ARCID_MANUAL_IMAGE` (`a/2/2/7`), the in-game manual's pages, which `manual_common.c`
+`ARCID_BTLV_EFFVM_PARTICLES` (`a/0/0/6`), the particle effects of the battle's moves, which `move_effect/battle_view_effect_vm.c` loads, and of
+the intro, which `demo/intro/particle.c` does: 739 resources, `000/` to `738/`, the same in both versions.
+`res/graphics/manual_image/` is `ARCID_MANUAL_IMAGE` (`a/2/2/7`), the in-game manual's pages, which `app/manual/common.c`
 shows: 256 by 192 direct color bitmaps, kept as RGBA PNGs as a movie's frames are, since its `archive.json` has
 `"bitmaps": [256, 192]` (`dump ARCID_X --bitmaps 256x192`). `res/sound/archives/camera_sound/` is `ARCID_CAMERA_SOUND`
 (`a/2/0/9`), the DSi camera's shutter sounds, WAV files that `camera_system.c` plays itself.
@@ -1602,7 +1602,7 @@ changed field, an edited pixel, and an emitter added or removed pack and read ba
 both versions. A resource that the converter doesn't read, or wouldn't build again byte for byte, stays its `.spa`
 file, as `dump` says.
 
-A movie is an animated PNG, `movie.png`, as `cdemo_control.c` plays the Game Freak logo (`res/demo/cdemo_gflogo/`) and
+A movie is an animated PNG, `movie.png`, as `demo/scripted_demo/control.c` plays the Game Freak logo (`res/demo/cdemo_gflogo/`) and
 the opening (`res/demo/cdemo_openingsw/`, a movie in each version's directory): its frames are the archive's first
 members, direct color bitmaps, 15-bit color with bit 15 set where the pixel shows, which the PNG keeps as RGBA, each
 color's five bits widened to eight and alpha 255 where the pixel shows, 0 where it doesn't. It plays at the game's 15
@@ -1610,7 +1610,7 @@ frames a second in a browser or an image viewer, and an APNG editor, or `ffmpeg`
 frames as a viewer shows them, keeps each channel's top five bits and shows the pixels whose alpha is 128 or more, so an
 unchanged frame packs as the game's own and an edited one changes only its member. `archive.json`'s `"movie"` gives the
 frames' size (256 by 256, of which the game shows the top 192 rows), how many the archive had and their compression; the
-members after them are numbered files from there (`626.bin`). The game plays as many frames as `cdemo_control.c`'s
+members after them are numbered files from there (`626.bin`). The game plays as many frames as `demo/scripted_demo/control.c`'s
 `CDEMO_MOVIES` says, so a movie with more or fewer needs its count changed there too. `dump ARCID_X res/demo --movie
 256x256` writes such an archive.
 
@@ -1621,7 +1621,7 @@ They are `res/debug/skb/` and `res/debug/soundstatus/`, numbered members as an a
 (indexed PNGs, JASC palettes and `.nscr` screens), which `tools/data/debug_graphics_data.py` packs with
 `graphics_archive.py`'s converters, the same in both versions.
 
-The DS Download Play parent (`mb_parent_sys.c`, `mb_parent_dataconv_sys.c`) gives the children it sends, the programs
+The DS Download Play parent (`app/multiboot_parent/system.c`, `app/multiboot_parent/data_convert_system.c`) gives the children it sends, the programs
 `dl_rom/*.srl`, which stay as they are, an icon to show on their download menus: Black 2's, `dl_rom/icon_b.char` and
 `icon_b.plt`, and White 2's, `icon_w.char` and `icon_w.plt`, each 32 by 32 pixels in 16 colors. They are
 `res/download_play/icon_b.png` and `icon_w.png`, indexed PNGs whose pixels are the palette's indices and whose palette

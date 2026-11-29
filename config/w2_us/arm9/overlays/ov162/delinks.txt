@@ -9,7 +9,7 @@ src/demo/title/title.c:
     .text       start:0x0219cec0 end:0x0219d954
     .rodata     start:0x021a14e0 end:0x021a16ec
 
-src/demo/title/startmenu.c:
+src/demo/title/start_menu.c:
     complete
     .text       start:0x0219d954 end:0x021a0084
     .rodata     start:0x021a16ec end:0x021a198c
@@ -31,7 +31,7 @@ src/demo/title/delete_save.c:
     .rodata     start:0x021a1ae8 end:0x021a1b54
     .bss        start:0x021a1b80 end:0x021a1ba0
 
-src/demo/title/save_control_intr.c:
+src/demo/title/background_save.c:
     complete
     .text       start:0x021a1338 end:0x021a14e0
     .data       start:0x021a1b6c end:0x021a1b80

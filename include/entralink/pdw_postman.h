@@ -5,9 +5,9 @@
 // mystery gifts. Function names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0) where it has them
 
 #include "types.h"
-#include "gfl/heap.h"
-#include "gfl/msg.h"
-#include "gfl/str.h"
+#include "gfl/heap/heap.h"
+#include "gfl/message.h"
+#include "gfl/string.h"
 #include "save/mystery_gift.h"
 #include "struct_decls.h"
 #include "system/game_event.h"

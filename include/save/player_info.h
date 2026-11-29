@@ -2,8 +2,8 @@
 #define POKEBW2_SAVE_PLAYER_INFO_H
 
 #include "types.h"
-#include "gfl/heap.h"
-#include "gfl/str.h"
+#include "gfl/heap/heap.h"
+#include "gfl/string.h"
 #include "struct_decls.h"
 
 #define GENDER_MALE 0

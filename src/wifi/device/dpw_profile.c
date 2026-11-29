@@ -5,7 +5,7 @@
 #include "constants/version.h"
 #include "gfl/std.h"
 #include "save/player_info.h"
-#include "system/str_tool.h"
+#include "system/ui/string_tool.h"
 
 void DpwProfile_Fill(Dpw_Common_Profile *profile, PlayerInfo *playerInfo) {
     MI_CpuFill8(profile, 0, sizeof(Dpw_Common_Profile));

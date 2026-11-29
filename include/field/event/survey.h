@@ -5,9 +5,9 @@
 // and rank-message lookup named from their providers here.
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
-#include "system/savedata/survey_savedata.h"
+#include "system/save_data/survey.h"
 
 struct SurveyProbabilityState {
     u8 selection[6];

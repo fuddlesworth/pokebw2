@@ -4,8 +4,8 @@
 #include "types.h"
 #include "gfl/proc.h"
 #include "struct_decls.h"
-#include "wifi/battle_match/livebattlematch_flow.h"
-#include "wifi/battle_match/wifibattlematch.h"
+#include "wifi/battle_match/battle_match.h"
+#include "wifi/battle_match/live_battle_match_flow.h"
 
 // Overlay 261's battle_championship_flow.c (named by its embedded string): the process that overlay 290's Wi-Fi and
 // live battle competitions (wifibattlematch_sys.c) run for the battle competition menu of Entree Forest, the Battle

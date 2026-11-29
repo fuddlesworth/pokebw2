@@ -1,11 +1,11 @@
 #include "types.h"
 #include "app/bag/bag.h"
-#include "field/player/player_action.h"
-#include "field/player/player_state.h"
-#include "gfl/heap.h"
+#include "field/player/action.h"
+#include "field/player/state.h"
+#include "gfl/heap/heap.h"
 #include "gfl/std.h"
 #include "system/game_data.h"
-#include "system/savedata/save_control.h"
+#include "system/save_data/save_control.h"
 
 // The bag's parameters. Our names
 

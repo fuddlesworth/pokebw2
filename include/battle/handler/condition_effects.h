@@ -7,7 +7,7 @@
 // Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0) where it has them
 
 #include "types.h"
-#include "battle/btl_pokeparam.h"
+#include "battle/pokemon_param.h"
 #include "struct_decls.h"
 
 // What a condition does at the end of a turn, or when it is cured: the damage or recovery, the countdown and the

@@ -2,7 +2,7 @@
 #define POKEBW2_GFL_ARC_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
 // Archives (arc_tool.c): NARC files, from the file system by the path of each archive ID, or from memory. An ArcTool

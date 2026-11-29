@@ -2,10 +2,10 @@
 #include "constants/arc.h"
 #include "constants/pokemon.h"
 #include "gfl/arc.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "gfl/std.h"
 #include "pml/move.h"
-#include "pml/poke_party.h"
+#include "pml/pokemon_party.h"
 #include "save/high_link.h"
 
 // The pass powers in effect: one for each effect, with the time it has left, and what each does to the game's

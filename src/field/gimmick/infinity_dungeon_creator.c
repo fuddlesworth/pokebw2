@@ -6,7 +6,7 @@
 #include "constants/version.h"
 #include "field/gimmick/infinity_dungeon.h"
 #include "field/gimmick/infinity_dungeon_rooms.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "gfl/std.h"
 
 // The dungeon's own trainers, apart from the game's trainer table

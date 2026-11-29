@@ -359,8 +359,8 @@ OSProcMode OS_GetProcMode(void); // swan's CPU_GetMode
 OSIrqMask OS_EnableIrqMask(OSIrqMask mask); // swan's CPU_EnableInterrupts
 // NitroSDK's OS_Sleep: waits for some milliseconds, letting other threads run
 void OS_Sleep(u32 msec);
-// MSL's exit, which gfl/heap.c calls. Not from <stdlib.h>: MWCC takes the exit that a header named stdlib.h declares
-// for a function that doesn't return, and drops the code after GFL_HeapDumpOnFailure's first call of it
+// MSL's exit, which gfl/heap/heap.c calls. Not from <stdlib.h>: MWCC takes the exit that a header named stdlib.h
+// declares for a function that doesn't return, and drops the code after GFL_HeapDumpOnFailure's first call of it
 void exit(int status);
 
 // Fills 32 bytes with values that differ from run to run

@@ -1,0 +1,16 @@
+#ifndef POKEBW2_WIFI_2D_MAP_JUDGE_H
+#define POKEBW2_WIFI_2D_MAP_JUDGE_H
+
+// Decides whether an object of the Wi-Fi Club's 2D map (overlay 203) can do what its player asks. The ROM has no name
+// for this file: it is named after the older games' wf2dmap_judge.c, whose place in the library it has
+
+#include "types.h"
+#include "wifi/2d_map/common.h"
+#include "wifi/2d_map/map.h"
+#include "wifi/2d_map/obj.h"
+
+// Fills act and returns TRUE when the request is granted
+BOOL WF2DMAP_JUDGESysCmdJudge(const WF2DMAP_MAPSYS *mapSys, const WF2DMAP_OBJSYS *objSys, const WF2DMAP_REQCMD *req,
+                              WF2DMAP_ACTCMD *act);
+
+#endif // POKEBW2_WIFI_2D_MAP_JUDGE_H

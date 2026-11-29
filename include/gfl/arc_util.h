@@ -2,7 +2,7 @@
 #define POKEBW2_GFL_ARC_UTIL_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "nnsys/g2d.h"
 #include "struct_decls.h"
 

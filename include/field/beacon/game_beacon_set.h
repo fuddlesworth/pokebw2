@@ -8,7 +8,7 @@
 #include "types.h"
 #include "pml/item.h"
 #include "struct_decls.h"
-#include "system/game_beacon.h"
+#include "system/net/game_beacon.h"
 
 void GameBeacon_BroadcastWildBattleStart(u16 value);
 void GameBeacon_BroadcastWildBattleWin(u16 value);

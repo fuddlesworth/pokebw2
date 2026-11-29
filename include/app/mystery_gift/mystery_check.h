@@ -5,7 +5,7 @@
 // this overlay
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "save/mystery_gift.h"
 #include "struct_decls.h"
 

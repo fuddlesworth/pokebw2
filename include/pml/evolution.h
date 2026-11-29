@@ -2,7 +2,7 @@
 #define POKEBW2_PML_EVOLUTION_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
 // The check of whether a Pokémon evolves (evolution_check.c, shinka_check.c by the ROM's string). CheckEvolveSpecies,

@@ -6,10 +6,10 @@
 // over a number of frames, hide it, and whether it has finished
 
 #include "types.h"
-#include "gfl/clact.h"
-#include "gfl/heap.h"
+#include "gfl/graphics/cell_actor.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
-#include "system/printsys.h"
+#include "system/ui/print_system.h"
 
 // What the name's part is created with: the OAM system of its text, the text's palette and the print queue
 typedef struct {

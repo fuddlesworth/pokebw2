@@ -189,7 +189,18 @@ def print_sections(overlay: Overlay, start: int, end: int):
                   f" ({len(targets[section])} references)")
 
 
+def read_rom_names() -> dict[str, str]:
+    """The ROM's name of each source file whose name is ours, from config/rom_file_names.txt, by its path."""
+    names = {}
+    for line in (ROOT / "config" / "rom_file_names.txt").read_text().splitlines():
+        if line and not line.startswith("#"):
+            path, name = line.split()
+            names[path] = name
+    return names
+
+
 def print_markdown(version: str):
+    rom_names = read_rom_names()
     configs = (ROOT / "config" / version / "arm9" / "overlays").glob("ov*/delinks.txt")
     for delinks in sorted(configs, key=lambda path: int(path.parent.name[2:])):
         name = delinks.parent.name
@@ -210,14 +221,14 @@ def print_markdown(version: str):
             if lines and lines[0].startswith(("src/", "lib/")) and match:
                 path = lines[0].rstrip(":")
                 files.append((int(match.group(1), 16), int(match.group(2), 16), path.split("/")[-1],
-                              "complete" in entry))
+                              "complete" in entry, rom_names.get(path, path.split("/")[-1])))
         files.sort()
 
         def count(start, end):
             return sum(1 for address, _, _ in overlay.functions if start <= address < end)
 
-        inside = sum(count(start, end) for start, end, _, _ in files)
-        unused = sorted(string for string in strings if string not in {file[2] for file in files})
+        inside = sum(count(start, end) for start, end, _, _, _ in files)
+        unused = sorted(string for string in strings if string not in {file[4] for file in files})
         print(f"### Overlay {int(overlay.name[2:])}\n")
         line = f"{inside} of {len(overlay.functions)} functions are in source files."
         if unused:
@@ -225,8 +236,10 @@ def print_markdown(version: str):
         print(line + "\n")
         print("| File | `.text` (Black 2) | Functions | Status | Name |")
         print("| --- | --- | --- | --- | --- |")
-        for start, end, file, complete in files:
-            source = f"string at `{strings[file]:#010x}`" if file in strings else "descriptive"
+        for start, end, file, complete, rom_name in files:
+            source = f"string at `{strings[rom_name]:#010x}`" if rom_name in strings else "descriptive"
+            if rom_name != file:
+                source = f"ROM's `{rom_name}`, " + source if rom_name in strings else f"ROM's `{rom_name}`"
             status = "complete" if complete else "partial"
             print(f"| `{file}` | `{start:#010x}`–`{end:#010x}` | {count(start, end)} | {status} | {source} |")
         print()

@@ -4,17 +4,17 @@
     .data       start:0x0219f980 end:0x0219f9a0 kind:data align:32
     .bss        start:0x0219f9a0 end:0x0219f9a0 kind:bss align:32
 
-src/app/townmap/townmap_data.c:
+src/app/town_map/data.c:
     complete
     .text       start:0x0219f758 end:0x0219f7ac
 
-src/app/townmap/townmap.c:
+src/app/town_map/town_map.c:
     complete
     .text       start:0x0219cec0 end:0x0219f31c
     .rodata     start:0x0219f7ac end:0x0219f800
     .data       start:0x0219f980 end:0x0219f98c
 
-src/app/townmap/townmap_grh.c:
+src/app/town_map/graphic.c:
     complete
     .text       start:0x0219f31c end:0x0219f758
     .rodata     start:0x0219f800 end:0x0219f974

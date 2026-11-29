@@ -2,7 +2,7 @@
 #define POKEBW2_FIELD_MENU_SUBSCREEN_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
 // The field touch screen's screens, swan's FieldSubscreenID

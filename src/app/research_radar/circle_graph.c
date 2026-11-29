@@ -1,7 +1,7 @@
 #include "types.h"
 #include "app/research_radar/circle_graph.h"
 #include "app/research_radar/queue.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "math.h"
 #include "nitro/fx.h"
 #include "nitro/gx.h"

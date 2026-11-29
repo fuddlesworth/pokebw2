@@ -2,7 +2,7 @@
 #define POKEBW2_SYSTEM_NET_SAVE_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
 // Saving the game on two machines at once (net_save.c)

@@ -9,7 +9,7 @@ src/battle/handler/field_handlers.c:
     .text       start:0x06898020 end:0x068981f0
     .rodata     start:0x0689d790 end:0x0689d818
 
-src/battle/handler/pos_handlers.c:
+src/battle/handler/position_handlers.c:
     complete
     .text       start:0x068981f0 end:0x06898bfc
     .rodata     start:0x0689d818 end:0x0689d878
@@ -20,18 +20,18 @@ src/battle/handler/side_handlers.c:
     .rodata     start:0x0689d878 end:0x0689d9b0
     .bss        start:0x0689e960 end:0x0689eb20
 
-src/battle/btlv_scd.c:
+src/battle/view/lower_screen.c:
     complete
     .text       start:0x06899af0 end:0x0689b938
     .rodata     start:0x0689d9b0 end:0x0689e388
     .data       start:0x0689e6e0 end:0x0689e960
 
-src/battle/btl_tables.c:
+src/battle/tables.c:
     complete
     .text       start:0x0689ca10 end:0x0689cc20
     .rodata     start:0x0689e42c end:0x0689e6d4
 
-src/battle/select/btl_poke_select.c:
+src/battle/select/pokemon_select.c:
     complete
     .text       start:0x0689cc20 end:0x0689ccc4
 
@@ -40,18 +40,18 @@ src/battle/handler/condition_effects.c:
     .text       start:0x0689b938 end:0x0689ca10
     .rodata     start:0x0689e388 end:0x0689e42c
 
-src/battle/record/btl_monset.c:
+src/battle/record/battle_pokemon_set.c:
     complete
     .text       start:0x0689ccc4 end:0x0689d178
 
-src/battle/record/btl_move_rec.c:
+src/battle/record/move_record.c:
     complete
     .text       start:0x0689d178 end:0x0689d284
 
-src/battle/record/btl_faintrec.c:
+src/battle/record/faint_record.c:
     complete
     .text       start:0x0689d284 end:0x0689d384
 
-src/battle/select/btl_pospoke.c:
+src/battle/select/position_pokemon.c:
     complete
     .text       start:0x0689d384 end:0x0689d790

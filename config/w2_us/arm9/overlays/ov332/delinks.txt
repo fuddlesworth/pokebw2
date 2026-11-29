@@ -41,12 +41,12 @@ src/app/unova_link/data_convert_flow.c:
     .rodata     start:0x021c9038 end:0x021c90c8
     .data       start:0x021c9488 end:0x021c94a8
 
-src/app/unova_link/wb_save_block.c:
+src/app/unova_link/black_white_save_block.c:
     complete
     .text       start:0x021c6e58 end:0x021c6ec4
     .rodata     start:0x021c90c8 end:0x021c91e4
 
-src/app/unova_link/wb_save_convert.c:
+src/app/unova_link/black_white_save_convert.c:
     complete
     .text       start:0x021c6ec4 end:0x021c706c
     .rodata     start:0x021c91e4 end:0x021c929c

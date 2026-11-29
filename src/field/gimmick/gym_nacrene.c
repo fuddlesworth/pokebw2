@@ -1,7 +1,7 @@
 #include "types.h"
 #include "field/field.h"
 #include "field/gimmick/gym_nacrene.h"
-#include "field/map/fieldmap.h"
+#include "field/map/map.h"
 #include "system/game_data.h"
 #include "system/game_system.h"
 

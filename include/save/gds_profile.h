@@ -2,10 +2,10 @@
 #define POKEBW2_SAVE_GDS_PROFILE_H
 
 #include "types.h"
-#include "gfl/heap.h"
-#include "gfl/str.h"
+#include "gfl/heap/heap.h"
+#include "gfl/string.h"
 #include "struct_decls.h"
-#include "system/pms_data.h"
+#include "system/easy_chat/easy_chat_data.h"
 
 // gds_profile.c: the profile of the player that a battle video or a musical photo sent to the Global Link carries
 

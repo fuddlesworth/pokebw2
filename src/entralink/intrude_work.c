@@ -1,10 +1,10 @@
 #include "types.h"
 #include "constants/version.h"
 #include "entralink/intrude_work.h"
-#include "gfl/net.h"
-#include "system/game_comm.h"
+#include "gfl/net/gfl_net.h"
 #include "system/game_data.h"
 #include "system/game_system.h"
+#include "system/net/game_comm.h"
 
 BOOL Intrude_CanBootGameComm(GameSystem *gsys) {
     GameCommSys *commSys = GSYS_GetGameCommSystem(gsys);

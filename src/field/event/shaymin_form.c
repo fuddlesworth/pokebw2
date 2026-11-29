@@ -3,10 +3,10 @@
 #include "constants/pokemon.h"
 #include "constants/species.h"
 #include "field/event/shaymin_form.h"
-#include "pml/poke_party.h"
+#include "pml/pokemon_party.h"
 #include "system/game_data.h"
 #include "system/rtc.h"
-#include "system/savedata/pokedex_savedata.h"
+#include "system/save_data/pokedex.h"
 
 #define SHAYMIN_FORM_SKY 1
 

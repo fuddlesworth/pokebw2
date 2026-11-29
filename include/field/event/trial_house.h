@@ -5,10 +5,10 @@
 
 #include "types.h"
 #include "communication/delivery_beacon.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 #include "system/game_event.h"
-#include "tournament/bsubway_scr.h"
+#include "tournament/battle_subway/script.h"
 
 struct TrialHouseWork {
     BSubwayTrainer trainer;

@@ -2,7 +2,7 @@
 #define POKEBW2_COMMUNICATION_XTRANSCEIVER_CAMERA_SYSTEM_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 #include "twl/camera.h"
 

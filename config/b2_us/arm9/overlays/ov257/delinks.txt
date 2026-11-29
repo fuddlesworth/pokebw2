@@ -22,75 +22,75 @@ src/communication/xtransceiver/draw_system.c:
     .rodata     start:0x021af8b4 end:0x021b18c4
     .data       start:0x021b25b0 end:0x021b25c0
 
-src/communication/xtransceiver/ctvt_mic.c:
+src/communication/xtransceiver/comm/microphone.c:
     complete
     .text       start:0x0219ef4c end:0x0219f234
     .data       start:0x021b2610 end:0x021b264c
     .bss        start:0x021b3d6c end:0x021b3d70
 
-src/communication/xtransceiver/ctvt_camera.c:
+src/communication/xtransceiver/comm/camera.c:
     complete
     .text       start:0x0219a850 end:0x0219b5b8
     .rodata     start:0x021b18c4 end:0x021b18f0
     .data       start:0x021b25c0 end:0x021b25f8
 
-src/communication/xtransceiver/ctvt_comm.c:
+src/communication/xtransceiver/comm/comm.c:
     complete
     .text       start:0x0219b5b8 end:0x0219cd74
     .rodata     start:0x021b18f0 end:0x021b19ac
     .data       start:0x021b25f8 end:0x021b2604
 
-src/communication/xtransceiver/ctvt_draw.c:
+src/communication/xtransceiver/comm/draw.c:
     complete
     .text       start:0x0219f234 end:0x021a0ac4
     .rodata     start:0x021b1a08 end:0x021b1aa0
     .data       start:0x021b264c end:0x021b2658
 
-src/communication/xtransceiver/ctvt_talk.c:
+src/communication/xtransceiver/comm/talk.c:
     complete
     .text       start:0x0219cd74 end:0x0219ef4c
     .rodata     start:0x021b19ac end:0x021b1a08
     .data       start:0x021b2604 end:0x021b2610
 
-src/communication/xtransceiver/ctvt_game_balloon.c:
+src/communication/xtransceiver/comm/game_balloon.c:
     complete
     .text       start:0x021a78d0 end:0x021a8090
     .rodata     start:0x021b2218 end:0x021b223c
     .data       start:0x021b2680 end:0x021b2694
 
-src/communication/xtransceiver/ctvt_call.c:
+src/communication/xtransceiver/comm/call.c:
     complete
     .text       start:0x021a0ac4 end:0x021a22bc
     .rodata     start:0x021b1aa0 end:0x021b1aa8
     .data       start:0x021b2658 end:0x021b2664
 
-src/communication/xtransceiver/ctvt_game_cam_graphic.c:
+src/communication/xtransceiver/comm/game_camera_graphic.c:
     complete
     .text       start:0x021a9704 end:0x021a98d4
     .rodata     start:0x021b2280 end:0x021b243c
     .data       start:0x021b26a4 end:0x021b26bc
 
-src/communication/xtransceiver/comm_tvt_sys.c:
+src/communication/xtransceiver/comm/system.c:
     complete
     .text       start:0x021a98d4 end:0x021aafdc
     .rodata     start:0x021b243c end:0x021b2544
     .data       start:0x021b26bc end:0x021b26d8
 
-src/communication/xtransceiver/ctvt_game.c:
+src/communication/xtransceiver/comm/game.c:
     complete
     .text       start:0x021a22bc end:0x021a7620
     .rodata     start:0x021b1aa8 end:0x021b21f4
     .data       start:0x021b2664 end:0x021b2680
     .bss        start:0x021b3d70 end:0x021b3d88
 
-src/communication/xtransceiver/ctvt_game_cam.c:
+src/communication/xtransceiver/comm/game_camera.c:
     complete
     .text       start:0x021a8090 end:0x021a9704
     .rodata     start:0x021b223c end:0x021b2280
     .data       start:0x021b2694 end:0x021b26a4
     .bss        start:0x021b3d88 end:0x021b3d8c
 
-src/communication/xtransceiver/ctvt_game_target.c:
+src/communication/xtransceiver/comm/game_target.c:
     complete
     .text       start:0x021a7620 end:0x021a78d0
     .rodata     start:0x021b21f4 end:0x021b2218

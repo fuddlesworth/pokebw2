@@ -2,7 +2,7 @@
 #define POKEBW2_PML_HM_CHECK_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
 // Whether a Pokémon's moves are HMs, which it can't forget. Names from swan

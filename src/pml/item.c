@@ -5,10 +5,10 @@
 #include "constants/moves.h"
 #include "constants/text_banks.h"
 #include "gfl/arc.h"
-#include "gfl/heap.h"
-#include "gfl/msg.h"
+#include "gfl/heap/heap.h"
+#include "gfl/message.h"
 #include "pml/item.h"
-#include "pml/poke_party.h"
+#include "pml/pokemon_party.h"
 #include "system/shooter_item.h"
 
 // Item data. The file's name is a guess: the ROM has no string for it. The tables are named by swan except

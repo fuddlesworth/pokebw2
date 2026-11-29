@@ -3,8 +3,8 @@
 
 #include "types.h"
 #include "dwc/dwc.h"
-#include "gfl/heap.h"
-#include "gfl/str.h"
+#include "gfl/heap/heap.h"
+#include "gfl/string.h"
 #include "save/player_info.h"
 #include "struct_decls.h"
 

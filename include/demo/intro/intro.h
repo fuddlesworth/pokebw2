@@ -2,16 +2,16 @@
 #define POKEBW2_DEMO_INTRO_INTRO_H
 
 #include "types.h"
-#include "demo/title/save_control_intr.h"
-#include "gfl/clact.h"
-#include "gfl/heap.h"
+#include "demo/title/background_save.h"
+#include "gfl/graphics/cell_actor.h"
+#include "gfl/heap/heap.h"
 #include "gfl/overlay.h"
 #include "gfl/proc.h"
-#include "gfl/str.h"
+#include "gfl/string.h"
 #include "nitro/fx.h"
+#include "pml/multi_cell_sprite.h"
 #include "save/config.h"
 #include "struct_decls.h"
-#include "system/mcss.h"
 
 // The intro of a new game, overlay 294, which ov162 runs before and after the name entry
 #define OVERLAY_INTRO OVERLAY_ID(294)

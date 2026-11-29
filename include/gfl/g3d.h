@@ -5,7 +5,7 @@
 // setup, whose layout comes from the intro's data
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "gfl/std.h"
 #include "nitro/fx.h"
 #include "nitro/gx.h"

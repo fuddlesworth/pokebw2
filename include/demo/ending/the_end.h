@@ -4,7 +4,7 @@
 // The end screen after the credits. The ROM names the_end_graphic.c; the_end.c, the proc file before it, is a guess
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "gfl/overlay.h"
 #include "gfl/proc.h"
 #include "struct_decls.h"

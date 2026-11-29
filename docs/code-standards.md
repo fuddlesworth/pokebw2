@@ -56,7 +56,7 @@ which is evidence its authors did: DS Protect's emulator checks (`dsprot_detect.
 with `goto end` to `return code * 0xbf`, as pret's pokeheartgold has an older DS Protect's MAC check
 (`lib/dsprot/src/mac_owner.c`) jump to `EXIT`. Mark such a `goto` with `// style-ok: goto-return` and the evidence. The
 user chose this on 2026-10-19. A `do { ... } while (0)` is fine as a macro's body, or as a breakable block with code and
-locals between its `break`s (`btl_server_flow.c`), never as a wrapper around one statement.
+locals between its `break`s (`battle/server_flow.c`), never as a wrapper around one statement.
 
 **Checked:** a `goto` whose label is followed by nothing but a `return` or the function's end.
 

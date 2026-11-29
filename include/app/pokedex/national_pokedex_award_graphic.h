@@ -5,8 +5,8 @@
 // "zenkoku_zukan_award_graphic.c"
 
 #include "types.h"
-#include "gfl/clact.h"
-#include "gfl/heap.h"
+#include "gfl/graphics/cell_actor.h"
+#include "gfl/heap/heap.h"
 
 typedef struct NationalPokedexAwardGraphic NationalPokedexAwardGraphic;
 

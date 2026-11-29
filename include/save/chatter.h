@@ -2,7 +2,7 @@
 #define POKEBW2_SAVE_CHATTER_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
 // The Chatot's recorded cry, save block 0x24: 2000 samples of four bits

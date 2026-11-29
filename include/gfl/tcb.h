@@ -2,7 +2,7 @@
 #define POKEBW2_GFL_TCB_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
 // Tasks that run every frame or every VBlank (tcb.c). Names from swan (https://github.com/ds-pokemon-hacking/swan,

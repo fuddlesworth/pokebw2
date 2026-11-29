@@ -5,11 +5,11 @@
 // has none for this overlay
 
 #include "types.h"
-#include "gfl/clact.h"
-#include "gfl/heap.h"
+#include "gfl/graphics/cell_actor.h"
+#include "gfl/heap/heap.h"
 #include "save/mystery_gift.h"
 #include "struct_decls.h"
-#include "system/printsys.h"
+#include "system/ui/print_system.h"
 
 enum {
     MYSTERY_CARD_VIEW_MODE_ALBUM = 0,

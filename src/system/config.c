@@ -1,7 +1,7 @@
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "gfl/key.h"
-#include "gfl/msg.h"
+#include "gfl/message.h"
 #include "gfl/std.h"
 #include "save/config.h"
 

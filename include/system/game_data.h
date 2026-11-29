@@ -2,15 +2,15 @@
 #define POKEBW2_SYSTEM_GAME_DATA_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "save/bag.h"
-#include "save/bsubway_save.h"
+#include "save/battle_subway_save.h"
 #include "save/chatter.h"
 #include "save/hall_of_fame.h"
 #include "save/high_link.h"
 #include "save/traded_pokemon.h"
 #include "struct_decls.h"
-#include "system/shortcut_util.h"
+#include "system/ui/shortcut_util.h"
 
 // The city of the player's version, which a key from Unova Link can switch
 enum {
@@ -104,7 +104,7 @@ PartyPkm *GameData_MakeBoxPkm(GameData *gameData, BoxPkmCreateParams *params);
 BOOL checkForMidnight(GameData *gameData);
 SaveControl *GameData_GetSaveControl(GameData *gameData);
 ShortcutMenuPos *GameData_GetShortcutMenuPos(GameData *gameData);
-// The support another player gave over communication (system/comm_player_support.h)
+// The support another player gave over communication (system/net/comm_player_support.h)
 CommPlayerSupport *GameData_GetCommPlayerSupport(GameData *gameData);
 // Save block 0x41, the Pokémon traded in game, which save/traded_pokemon.h reads
 TradedPokemonSave *GetTradedPokemonBlock(GameData *gameData);

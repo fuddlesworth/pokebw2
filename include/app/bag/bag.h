@@ -2,8 +2,8 @@
 #define POKEBW2_APP_BAG_BAG_H
 
 #include "types.h"
-#include "field/player/player_action.h"
-#include "gfl/heap.h"
+#include "field/player/action.h"
+#include "gfl/heap/heap.h"
 #include "gfl/overlay.h"
 #include "gfl/proc.h"
 #include "save/bag.h"

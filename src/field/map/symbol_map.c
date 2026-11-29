@@ -3,10 +3,10 @@
 #include "constants/zones.h"
 #include "field/map/symbol_map.h"
 #include "field/map/symbol_save_field.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "system/game_data.h"
 #include "system/game_system.h"
-#include "system/savedata/save_control.h"
+#include "system/save_data/save_control.h"
 
 #define SYMBOL_MAP_WIDTH 3
 #define SYMBOL_MAP_SIZE 30

@@ -1,5 +1,5 @@
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "system/field_status.h"
 
 // The field's status that is not saved as it is: whether the game was just loaded or continued, Flash, the script

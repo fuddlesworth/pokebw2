@@ -2,7 +2,7 @@
 #define POKEBW2_APP_RESEARCH_RADAR_CIRCLE_GRAPH_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
 

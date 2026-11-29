@@ -5,13 +5,13 @@
 #include "field/map/zone.h"
 #include "field/menu/place_name_letter.h"
 #include "gfl/arc_util.h"
-#include "gfl/bmp.h"
-#include "gfl/clact.h"
-#include "gfl/heap.h"
+#include "gfl/graphics/bmp.h"
+#include "gfl/graphics/cell_actor.h"
+#include "gfl/heap/heap.h"
 #include "gfl/std.h"
 #include "nitro/fx.h"
-#include "system/bmp_oam.h"
-#include "system/printsys.h"
+#include "system/ui/bmp_oam.h"
+#include "system/ui/print_system.h"
 #include "system/version.h"
 
 typedef void (*LetterInitFn)(PlaceNameLetter *letter, void *work, const void *arg);

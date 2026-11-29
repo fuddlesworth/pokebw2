@@ -2,7 +2,7 @@
 #define POKEBW2_GFL_UI_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
 // The system's input, the lid, sleep, the backlight and the battery (ui.c). The GCTX_ functions act on the one

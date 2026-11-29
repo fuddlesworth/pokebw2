@@ -2,9 +2,9 @@
 #define POKEBW2_GFL_BILLBOARD_ACTOR_H
 
 #include "types.h"
-#include "gfl/areaman.h"
 #include "gfl/g3d.h"
-#include "gfl/heap.h"
+#include "gfl/heap/area_manager.h"
+#include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "nitro/gx.h"
 #include "nnsys/gfd.h"

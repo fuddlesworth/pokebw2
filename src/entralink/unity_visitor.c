@@ -1,15 +1,15 @@
 #include "types.h"
 #include "app/unity_tower/unity_tower.h"
-#include "gfl/str.h"
+#include "gfl/string.h"
+#include "pml/country_region.h"
 #include "save/player_info.h"
 #include "struct_decls.h"
 #include "system/aeabi.h"
-#include "system/country_region.h"
 #include "system/game_data.h"
 #include "system/game_system.h"
-#include "system/savedata/save_control.h"
-#include "system/union_view.h"
-#include "system/wordset.h"
+#include "system/net/union_view.h"
+#include "system/save_data/save_control.h"
+#include "system/ui/word_set.h"
 
 void Scrcmd_FillPartnerCandidates(GameSystem *gsys, s32 floor, u32 value) {
     GameData *gameData;

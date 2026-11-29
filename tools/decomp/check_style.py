@@ -159,7 +159,8 @@ def check_path(path, only=None):
 
 def added_lines(base):
     """The lines the working tree adds over base, by file: {path: set of line numbers}."""
-    diff = subprocess.run(["git", "diff", "-U0", "--no-color", base, "--"], capture_output=True, text=True)
+    # Renames with no limit, so a moved file adds only the lines it changed, however many files move at once
+    diff = subprocess.run(["git", "diff", "-U0", "--no-color", "-M", "-l0", base, "--"], capture_output=True, text=True)
     if diff.returncode != 0:
         print(diff.stderr.strip(), file=sys.stderr)
         return None

@@ -2,7 +2,7 @@
 #define POKEBW2_FIELD_COLOSSEUM_TOOL_H
 
 #include "types.h"
-#include "communication/union/union_comm.h"
+#include "communication/union/comm.h"
 #include "struct_decls.h"
 
 // colosseum_tool.c, overlay 34 (the name is a guess, the ROM has no string of it): the colosseum's checks of who is

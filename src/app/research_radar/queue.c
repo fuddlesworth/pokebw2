@@ -1,6 +1,6 @@
 #include "types.h"
 #include "app/research_radar/queue.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 
 struct Queue {
     u32 *buffer;

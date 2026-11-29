@@ -2,8 +2,8 @@
 #define POKEBW2_SAVE_TRIAL_HOUSE_H
 
 #include "types.h"
-#include "gfl/heap.h"
-#include "save/wbt_save.h"
+#include "gfl/heap/heap.h"
+#include "save/world_tournament_save.h"
 #include "struct_decls.h"
 
 // Save block 0x3f

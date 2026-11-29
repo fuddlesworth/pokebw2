@@ -6,7 +6,7 @@
 #include "field/app_call.h"
 #include "struct_decls.h"
 #include "system/game_event.h"
-#include "system/shortcut_util.h"
+#include "system/ui/shortcut_util.h"
 
 struct ShortcutMenuWork {
     GameEvent *event;

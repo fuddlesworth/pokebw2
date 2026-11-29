@@ -1,12 +1,12 @@
 #include "types.h"
 #include "app/name_input/name_entry.h"
 #include "field/beacon/game_beacon_set.h"
-#include "gfl/str.h"
+#include "gfl/string.h"
 #include "save/high_link.h"
-#include "system/game_comm.h"
 #include "system/game_data.h"
-#include "system/savedata/save_control.h"
-#include "system/str_tool.h"
+#include "system/net/game_comm.h"
+#include "system/save_data/save_control.h"
+#include "system/ui/string_tool.h"
 
 static void GameBeacon_TryWildBattleStart(u16 value);
 static void GameBeacon_FillWildBattleStart(GameBeacon *info, u16 value);

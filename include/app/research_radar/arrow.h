@@ -2,7 +2,7 @@
 #define POKEBW2_APP_RESEARCH_RADAR_ARROW_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
 // An arrow drawn piece by piece with cell actors, left from a start along a row and then down a column to its end,

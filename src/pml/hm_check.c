@@ -2,7 +2,7 @@
 #include "constants/pokemon.h"
 #include "pml/hm_check.h"
 #include "pml/item.h"
-#include "pml/poke_party.h"
+#include "pml/pokemon_party.h"
 
 // Whether a Pokémon's moves are HMs. The file's name is a guess, from what it does: the ROM has no string for it
 

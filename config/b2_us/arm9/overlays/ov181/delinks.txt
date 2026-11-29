@@ -4,32 +4,32 @@
     .data       start:0x021a42a0 end:0x021a4780 kind:data align:32
     .bss        start:0x021a4780 end:0x021a4920 kind:bss align:32
 
-src/app/mb_parent/mb_parent_sys.c:
+src/app/multiboot_parent/system.c:
     complete
     .text       start:0x0219ce80 end:0x0219eec8
     .rodata     start:0x021a4040 end:0x021a41c4
     .data       start:0x021a42a0 end:0x021a43ac
     .bss        start:0x021a4780 end:0x021a478c
 
-src/app/mb_parent/mbp.c:
+src/app/multiboot_parent/multiboot_parent.c:
     complete
     .text       start:0x0219eec8 end:0x0219f580
     .data       start:0x021a43ac end:0x021a46a8
     .bss        start:0x021a478c end:0x021a47c8
 
-src/app/mb_parent/mb_comm_sys.c:
+src/app/multiboot_parent/multiboot_comm_system.c:
     complete
     .text       start:0x0219f580 end:0x0219fc0c
     .rodata     start:0x021a41c4 end:0x021a4254
     .data       start:0x021a46a8 end:0x021a46b8
     .bss        start:0x021a47c8 end:0x021a47cc
 
-src/app/mb_parent/mb_util_msg.c:
+src/app/multiboot_parent/multiboot_util_message.c:
     complete
     .text       start:0x0219fc0c end:0x021a039c
     .data       start:0x021a46b8 end:0x021a46c8
 
-src/app/mb_parent/mb_parent_dataconv_sys.c:
+src/app/multiboot_parent/data_convert_system.c:
     complete
     .text       start:0x021a039c end:0x021a092c
     .data       start:0x021a46c8 end:0x021a4728

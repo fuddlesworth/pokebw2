@@ -7,7 +7,7 @@
 #include "save/event_work.h"
 #include "save/trainer_card.h"
 #include "system/game_data.h"
-#include "system/savedata/save_control.h"
+#include "system/save_data/save_control.h"
 
 // The most an answer counts
 #define SURVEY_COUNT_MAX 999999

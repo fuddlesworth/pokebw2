@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "constants/bag.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
 // An item and its count in a pocket (swan's BagItem)

@@ -2,8 +2,8 @@
 #define POKEBW2_BATTLE_TRAINER_DATA_H
 
 #include "types.h"
-#include "gfl/heap.h"
-#include "gfl/str.h"
+#include "gfl/heap/heap.h"
+#include "gfl/string.h"
 #include "struct_decls.h"
 
 // The trainers' records, parties and messages, and the trainer classes' tables (tr_tool.c). Names from swan

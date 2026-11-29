@@ -15,7 +15,7 @@
 #include "dwc/init.h"
 #include "dwc/match.h"
 #include "dwc/nasfunc.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "nitro/rtc.h"
 
 // Nintendo's Wi-Fi Connection library (NitroDWC), in main and overlay 11. The ROM names none of it; what these

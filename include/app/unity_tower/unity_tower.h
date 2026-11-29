@@ -5,7 +5,7 @@
 
 #include "types.h"
 #include "gfl/proc.h"
-#include "gfl/str.h"
+#include "gfl/string.h"
 #include "save/player_info.h"
 #include "struct_decls.h"
 

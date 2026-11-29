@@ -1,8 +1,8 @@
 #include "types.h"
-#include "gfl/clact.h"
-#include "gfl/heap.h"
+#include "gfl/graphics/cell_actor.h"
+#include "gfl/heap/heap.h"
 #include "system/actor_tool.h"
-#include "system/palanm.h"
+#include "system/ui/palette_anim.h"
 
 // Tools for actors: a work that hands out runs of the OBJ palette slots of each engine, and loads palettes into them,
 // also into a palette fade's buffer. The names are ours

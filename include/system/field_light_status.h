@@ -2,7 +2,7 @@
 #define POKEBW2_SYSTEM_FIELD_LIGHT_STATUS_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "nitro/gx.h"
 
 // The colors of a zone's light at a time of day and in a weather and season: the four lights' and then the materials'

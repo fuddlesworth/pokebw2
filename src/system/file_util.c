@@ -1,6 +1,6 @@
 #include "types.h"
 #include "gfl/arc.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "nitro/fs.h"
 #include "system/file_util.h"
 

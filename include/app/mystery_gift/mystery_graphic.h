@@ -5,8 +5,8 @@
 // names; swan has none for this overlay
 
 #include "types.h"
-#include "gfl/clact.h"
-#include "gfl/heap.h"
+#include "gfl/graphics/cell_actor.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
 MysteryGraphic *MysteryGraphic_Create(u32 mode, HeapID heapId);

@@ -2,7 +2,7 @@
 #include "types.h"
 #include "constants/arc.h"
 #include "constants/areas.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "system/file_util.h"
 
 // An area's record, which names the graphics its zones share. The ROM doesn't name the file; the name is a guess.

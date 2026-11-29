@@ -2,7 +2,7 @@
 #define POKEBW2_GFL_GRAPHICS_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "nitro/gx.h"
 #include "nnsys/g2d.h"

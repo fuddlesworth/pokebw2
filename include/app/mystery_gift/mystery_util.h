@@ -4,10 +4,10 @@
 // Mystery Gift's windows, menus and sequences (ov197, mystery_util.c). Our names; swan has none for this overlay
 
 #include "types.h"
-#include "gfl/clact.h"
-#include "gfl/heap.h"
+#include "gfl/graphics/cell_actor.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
-#include "system/printsys.h"
+#include "system/ui/print_system.h"
 
 // A step of a sequence, called each frame with the sequence's state and work
 typedef void (*MysterySeqFunc)(MysterySeq *seq, u32 *state, void *work);

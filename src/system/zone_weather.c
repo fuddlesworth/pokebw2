@@ -3,7 +3,7 @@
 #include "constants/version.h"
 #include "entralink/intrude_work.h"
 #include "field/encounter/encounter.h"
-#include "field/event/calender.h"
+#include "field/event/calendar.h"
 #include "field/map/zone.h"
 #include "nitro/rtc.h"
 #include "save/event_work.h"

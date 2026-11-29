@@ -2,11 +2,11 @@
 #define POKEBW2_APP_RESEARCH_RADAR_BG_FONT_H
 
 #include "types.h"
-#include "gfl/heap.h"
-#include "gfl/msg.h"
-#include "gfl/str.h"
+#include "gfl/heap/heap.h"
+#include "gfl/message.h"
+#include "gfl/string.h"
 #include "struct_decls.h"
-#include "system/gf_font.h"
+#include "system/ui/gf_font.h"
 
 // A line of text in a window of a BG, which the Research Radar's screens use for their labels (bg_font.c)
 // The names of these functions and types are ours

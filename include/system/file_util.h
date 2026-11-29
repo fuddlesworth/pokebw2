@@ -2,7 +2,7 @@
 #define POKEBW2_SYSTEM_FILE_UTIL_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "nitro/fs.h"
 
 // Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)

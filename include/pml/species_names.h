@@ -2,7 +2,7 @@
 #define POKEBW2_PML_SPECIES_NAMES_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
 // The species names' message data (species_names.c), loaded once by PML_SpeciesNamesResidentInit

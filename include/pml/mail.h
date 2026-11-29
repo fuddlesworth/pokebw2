@@ -2,9 +2,9 @@
 #define POKEBW2_PML_MAIL_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
-#include "system/pms_data.h"
+#include "system/easy_chat/easy_chat_data.h"
 
 // Names from swan
 struct MailData {

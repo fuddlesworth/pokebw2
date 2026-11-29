@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Drop the code that the original link dead-stripped from one compiled object.
 
-    deadstrip.py --source src/system/wipe_sub.c build/b2_us/unstripped/src/system/wipe_sub.o \\
+    deadstrip.py --source src/system/ui/wipe_sub.c build/b2_us/unstripped/src/system/wipe_sub.o \\
         build/b2_us/src/system/wipe_sub.o
 
 The game was linked with dead-stripping, so a function nothing called is missing from the ROM while the data it

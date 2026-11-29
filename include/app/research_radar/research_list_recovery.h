@@ -2,7 +2,7 @@
 #define POKEBW2_APP_RESEARCH_RADAR_RESEARCH_LIST_RECOVERY_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
 // What the list of surveys keeps while another screen is shown, to come back to where it was

@@ -2,7 +2,7 @@
 #define POKEBW2_COMMUNICATION_COMM_ENTRY_MENU_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
 // The field's menu that gathers a group over the wireless network: the leader waits for the players who ask to join

@@ -5,7 +5,7 @@
 
 #include "types.h"
 #include "struct_decls.h"
-#include "system/savedata/pokedex_habitat_savedata.h"
+#include "system/save_data/pokedex_habitat.h"
 
 // The Medal Rally's medals, save block 0x44
 

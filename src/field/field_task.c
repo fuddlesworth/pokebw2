@@ -1,7 +1,7 @@
 // Function names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 
 #include "field/field_task.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 
 struct FieldTask {
     u32 state;

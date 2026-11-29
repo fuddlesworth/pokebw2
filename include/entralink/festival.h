@@ -2,14 +2,14 @@
 #define POKEBW2_FIELD_FESTIVAL_H
 
 #include "types.h"
-#include "entralink/fest_mission_gimmick.h"
-#include "entralink/fest_mission_sparkle.h"
+#include "entralink/funfest_mission/gimmick.h"
+#include "entralink/funfest_mission/sparkle.h"
 #include "entralink/rival_select.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "nitro/math.h"
 #include "struct_decls.h"
-#include "system/fest_mission_beacon.h"
+#include "system/net/funfest_mission_beacon.h"
 
 // 8 bytes that the festival keeps in three ways
 typedef union {

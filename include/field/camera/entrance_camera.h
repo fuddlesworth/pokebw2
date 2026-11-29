@@ -6,7 +6,7 @@
 // entrance
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
 #include "system/game_event.h"

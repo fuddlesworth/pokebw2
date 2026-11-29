@@ -1,6 +1,6 @@
 #include "battle/handler/field_handlers.h"
 #include "types.h"
-#include "battle/btl_event.h"
+#include "battle/event.h"
 #include "constants/battle.h"
 #include "constants/types.h"
 

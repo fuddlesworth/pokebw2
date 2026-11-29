@@ -2,15 +2,15 @@
 // swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0); the file's name is descriptive
 #include "types.h"
 #include "constants/arc.h"
-#include "gfl/bmp.h"
 #include "gfl/g3d.h"
 #include "gfl/graphics.h"
+#include "gfl/graphics/bmp.h"
 #include "nitro/gx.h"
 #include "nitro/os.h"
 #include "nitro/std.h"
 #include "nnsys/g3d.h"
-#include "system/gf_font.h"
-#include "system/printsys.h"
+#include "system/ui/gf_font.h"
+#include "system/ui/print_system.h"
 
 #define TEX_DIM_COUNT 7
 

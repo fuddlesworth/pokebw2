@@ -5,7 +5,7 @@
 // player's own state that is sent to them. cps, act_ctrl and COMM_PLAYER_MAX are named after the file's asserts
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
 

@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "constants/met_locations.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
 // Where, when and by whom a Pokémon was met, and the special event Pokémon. Names from swan

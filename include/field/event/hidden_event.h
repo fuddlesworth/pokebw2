@@ -2,7 +2,7 @@
 #define POKEBW2_FIELD_EVENT_HIDDEN_EVENT_H
 
 #include "types.h"
-#include "field/player/player_action.h"
+#include "field/player/action.h"
 #include "struct_decls.h"
 #include "system/game_event.h"
 

@@ -14,16 +14,19 @@ a rule here changes, change it there too.
   does, and an incremental build hides those in files it didn't rebuild. Black 2 is primary. White 2 shares the source (`BLACK2`/`WHITE2` defines) and gets its configs through the version map, so
   change configs only with the scripts, which update both versions and record what they did:
   `add_source_file.py`, `mark_complete.py`, `rename_symbol.py`, `config_fixes.py`.
-- **One source file per original file**, named in English after the ROM's embedded string (`pokedex_registration.c` is
-  `pokedex_registration.c`, with the ROM's name in the header), or descriptively, with the guess said in the header and
-  the commit; never an overlay number. Functions go in address order, and in reverse for SPL,
-  whose `1.2/base` compiler emits them reversed. `src/` is code built with the game's compiler: `src/ovNNN/` for overlays,
-  `src/gfl` and `src/system` for main, by link order. Libraries built apart, with their own compiler, go in
-  `lib/<name>/{include,src}` with a `library.toml`: `lib/spl`, `lib/dsprot`, `lib/nitro` (RC4 so far) and
-  `lib/nnsys` (FND and GFD so far).
-  `docs/code-organization.md` has the rest.
+- **One source file per original file**, named in English after the ROM's embedded string (`zukan_toroku_graphic.c` is
+  `app/pokedex/registration_graphic.c`), or descriptively, with the guess said in the header and the commit; never an
+  overlay number. A file whose name isn't the ROM's says the ROM's in its header (`// The ROM names this file X.`) and
+  in `config/rom_file_names.txt`, which `source_files.py` reads. A file in a feature folder drops the prefix that only
+  repeats the folder (`app/battle_recorder/br_bvdelete_proc.c` is `battle_video_delete_proc.c`), except where dsd needs
+  each object's name unique in its module (`gfl/heap/heap_system.c`). Functions go in address order, and in reverse for
+  SPL, whose `1.2/base` compiler emits them reversed. `src/` is code built with the game's compiler, by module and
+  feature (`src/battle/view/`, `src/field/actor/`), ARM9 main's in `src/gfl/` and `src/system/` and their feature
+  folders, mirrored by `include/`. Libraries built apart, with their own compiler, go in `lib/<name>/{include,src}`
+  with a `library.toml`. `docs/code-organization.md` has the rest.
 - **Names:** in English, never a Japanese word or one of Game Freak's private abbreviations (`zukan` is `Pokedex`,
-  `fldmmdl` `FieldActor`, `blact` `BillboardActor`); well-known acronyms such as BGM, SE, HP, TM and NPC stay. The user
+  `fldmmdl` `FieldActor`, `blact` `BillboardActor`); well-known acronyms such as BGM, SE, HP, TM, NPC, TCB, GTS, GDS, PDW, BMP and PML stay, and so do util, info, param,
+  config, proc, comm, anim, init and sub; any other short form is spelled out (`btl` battle, `snd` sound, `msg` message). The user
   chose this on 2026-10-28. swan's first, translated the same way, marked as swan's in the header. Our own go through `rename_symbol.py`, which records them
   in `config/names.txt`. Types swan doesn't name are named after their owner. Rename a static's symbol to its C name.
   Library code in `lib/` (NitroSDK, NitroSystem, TwlSDK, DWC) uses the SDK's own names where the code shows them, even

@@ -10,40 +10,40 @@ src/system/vm.c:
     .text       start:0x0201587c end:0x02015a90
     .data       start:0x0209a2f8 end:0x0209a300
 
-src/gfl/bg_sys.c:
+src/gfl/graphics/bg_system.c:
     complete
     .text       start:0x020444a4 end:0x02046be0
     .data       start:0x0209aeac end:0x0209aeb8
     .bss        start:0x0214190c end:0x02141910
 
-src/gfl/gx_layers.c:
+src/gfl/graphics/gx_layers.c:
     complete
     .text       start:0x02046be0 end:0x02046e28
     .bss        start:0x02141910 end:0x02141918
 
-src/gfl/bmp.c:
+src/gfl/graphics/bmp.c:
     complete
     .text       start:0x02046e28 end:0x02048080
     .data       start:0x0209aeb8 end:0x0209aec0
 
-src/gfl/bmp_win.c:
+src/gfl/graphics/bmp_window.c:
     complete
     .text       start:0x02048080 end:0x0204850c
     .data       start:0x0209aec0 end:0x0209aecc
     .bss        start:0x02141918 end:0x0214191c
 
-src/gfl/strbuf.c:
+src/gfl/text/string_buffer.c:
     complete
     .text       start:0x0204850c end:0x0204875c
     .data       start:0x0209aecc end:0x0209aedc
 
-src/gfl/msgdata.c:
+src/gfl/text/message_data.c:
     complete
     .text       start:0x0204875c end:0x02048b90
     .data       start:0x0209aedc end:0x0209aee8
     .bss        start:0x0214191c end:0x02141920
 
-src/gfl/systemfont.c:
+src/gfl/text/system_font.c:
     complete
     .text       start:0x02048b90 end:0x02048d28
     .rodata     start:0x02093390 end:0x02093dc0
@@ -62,46 +62,46 @@ src/gfl/arc_util.c:
     .rodata     start:0x02093e0c end:0x02093e44
     .data       start:0x0209af84 end:0x0209af90
 
-src/gfl/textprint.c:
+src/gfl/text/print.c:
     complete
     .text       start:0x0204dca4 end:0x0204dfa4
     .rodata     start:0x02093f40 end:0x02093f80
     .data       start:0x0209afe8 end:0x0209aff4
     .bss        start:0x02141940 end:0x02141944
 
-src/gfl/fade.c:
+src/gfl/graphics/fade.c:
     complete
     .text       start:0x0204dfa4 end:0x0204e15c
     .data       start:0x0209aff4 end:0x0209affc
     .bss        start:0x02141944 end:0x02141948
 
-src/gfl/double3Ddisp.c:
+src/gfl/g3d/double_3d_display.c:
     complete
     .text       start:0x0204e15c end:0x0204e390
     .data       start:0x0209affc end:0x0209b00c
     .bss        start:0x02141948 end:0x0214194c
 
-src/gfl/button_man.c:
+src/gfl/button_manager.c:
     complete
     .text       start:0x0205044c end:0x02050610
     .rodata     start:0x020940a8 end:0x020940b0
     .data       start:0x0209b034 end:0x0209b044
 
-src/gfl/calctool.c:
+src/gfl/calculation_tool.c:
     complete
     .text       start:0x02050610 end:0x020508b8
 
-src/gfl/str_sjis.c:
+src/gfl/text/string_sjis.c:
     complete
     .text       start:0x020508b8 end:0x02050a40
 
-src/gfl/areaman.c:
+src/gfl/heap/area_manager.c:
     complete
     .text       start:0x0203c3e4 end:0x0203ca24
     .rodata     start:0x02092f4c end:0x02093260
     .data       start:0x0209a98c end:0x0209a998
 
-src/gfl/vman.c:
+src/gfl/graphics/vram_manager.c:
     complete
     .text       start:0x0203ca24 end:0x0203cb64
     .rodata     start:0x02093260 end:0x020932d0
@@ -119,7 +119,7 @@ src/gfl/ui.c:
     .data       start:0x0209a9bc end:0x0209a9c4
     .bss        start:0x02141884 end:0x0214188c
 
-src/gfl/touchpanel.c:
+src/gfl/touch_panel.c:
     complete
     .text       start:0x0203d65c end:0x0203dc44
     .data       start:0x0209a9c4 end:0x0209a9d4
@@ -151,105 +151,105 @@ src/gfl/tcb.c:
     complete
     .text       start:0x0203a4fc end:0x0203a6d4
 
-src/gfl/tcbl.c:
+src/gfl/tcb_list.c:
     complete
     .text       start:0x0203a6d4 end:0x0203a918
     .data       start:0x0209a86c end:0x0209a874
 
-src/gfl/procsys.c:
+src/gfl/proc_system.c:
     complete
     .text       start:0x0203a918 end:0x0203abac
     .data       start:0x0209a874 end:0x0209a880
     .bss        start:0x02141858 end:0x0214185c
 
-src/gfl/heapsys.c:
+src/gfl/heap/heap_system.c:
     complete
     .text       start:0x02039a80 end:0x0203a0a4
     .bss        start:0x0214181c end:0x0214182c
 
-src/gfl/heap_dtcm.c:
+src/gfl/heap/dtcm.c:
     complete
     .text       start:0x0203a0a4 end:0x0203a130
     .bss        start:0x0214182c end:0x02141838
 
-src/gfl/heap.c:
+src/gfl/heap/heap.c:
     complete
     .text       start:0x0203a130 end:0x0203a4fc
     .data       start:0x0209a858 end:0x0209a86c
     .bss        start:0x02141838 end:0x02141858
 
-src/gfl/savedata.c:
+src/gfl/save/save_data.c:
     complete
     .text       start:0x0203c1f4 end:0x0203c3e4
     .data       start:0x0209a8fc end:0x0209a98c
 
-src/gfl/backup_card.c:
+src/gfl/save/backup_card.c:
     complete
     .text       start:0x0203bf7c end:0x0203c1f4
     .data       start:0x0209a8d8 end:0x0209a8fc
     .bss        start:0x02141860 end:0x02141864
 
-src/gfl/backup_system.c:
+src/gfl/save/backup_system.c:
     complete
     .text       start:0x0203abac end:0x0203bf7c
     .data       start:0x0209a880 end:0x0209a8d8
     .bss        start:0x0214185c end:0x02141860
 
-src/gfl/net_ring_buff.c:
+src/gfl/net/ring_buffer.c:
     complete
     .text       start:0x0203dfc0 end:0x0203e154
     .data       start:0x0209a9dc end:0x0209a9f0
 
-src/gfl/net_queue.c:
+src/gfl/net/queue.c:
     complete
     .text       start:0x0203e154 end:0x0203e4a0
     .data       start:0x0209a9f0 end:0x0209aa20
 
-src/gfl/wm_icon.c:
+src/gfl/net/wm_icon.c:
     complete
     .text       start:0x0203e4a0 end:0x0203e8c8
     .rodata     start:0x020932d0 end:0x020932f0
     .data       start:0x0209aa20 end:0x0209aa54
     .bss        start:0x02141890 end:0x02141898
 
-src/gfl/net_system.c:
+src/gfl/net/net_system.c:
     complete
     .text       start:0x0203e8c8 end:0x020401dc
     .data       start:0x0209aa54 end:0x0209aaa0
     .bss        start:0x02141898 end:0x0214189c
 
-src/gfl/net_handle.c:
+src/gfl/net/handle.c:
     complete
     .text       start:0x020401dc end:0x02040b94
     .data       start:0x0209aaa0 end:0x0209ab24
     .bss        start:0x0214189c end:0x021418a0
 
-src/gfl/net_command.c:
+src/gfl/net/command.c:
     complete
     .text       start:0x02040b94 end:0x02041154
     .rodata     start:0x020932f0 end:0x02093378
     .data       start:0x0209ab24 end:0x0209abe8
     .bss        start:0x021418a0 end:0x021418a4
 
-src/gfl/net_state.c:
+src/gfl/net/state.c:
     complete
     .text       start:0x02041154 end:0x020425a0
     .data       start:0x0209abe8 end:0x0209ace4
     .bss        start:0x021418a4 end:0x021418a8
 
-src/gfl/net.c:
+src/gfl/net/gfl_net.c:
     complete
     .text       start:0x020425a0 end:0x02042f74
     .data       start:0x0209ace4 end:0x0209ad7c
     .bss        start:0x021418a8 end:0x021418b8
 
-src/gfl/net_irc_wireless.c:
+src/gfl/net/irc_wireless.c:
     complete
     .text       start:0x02042f74 end:0x02043868
     .data       start:0x0209ad7c end:0x0209adc0
     .bss        start:0x021418b8 end:0x021418bc
 
-src/gfl/net_lower_data.c:
+src/gfl/net/lower_data.c:
     complete
     .text       start:0x02043868 end:0x02043e40
     .data       start:0x0209adc0 end:0x0209ae9c
@@ -265,55 +265,55 @@ src/gfl/math_util.c:
     complete
     .text       start:0x02044304 end:0x020444a4
 
-src/gfl/g3d_camera.c:
+src/gfl/g3d/camera.c:
     complete
     .text       start:0x0204a5c8 end:0x0204a6f0
     .data       start:0x0209af14 end:0x0209af24
 
-src/gfl/g3d_light.c:
+src/gfl/g3d/light.c:
     complete
     .text       start:0x0204a6f0 end:0x0204a7a4
     .data       start:0x0209af24 end:0x0209af30
 
-src/gfl/g3d_util.c:
+src/gfl/g3d/g3d_util.c:
     complete
     .text       start:0x02049d24 end:0x0204a5c8
     .data       start:0x0209af08 end:0x0209af14
 
-src/gfl/g3d_system.c:
+src/gfl/g3d/g3d_system.c:
     complete
     .text       start:0x02048d28 end:0x02049d24
     .rodata     start:0x02093dc0 end:0x02093e0c
     .data       start:0x0209aef8 end:0x0209af08
     .bss        start:0x02141924 end:0x02141930
 
-src/gfl/clact.c:
+src/gfl/graphics/cell_actor.c:
     complete
     .text       start:0x0204b6a8 end:0x0204dca4
     .rodata     start:0x02093e44 end:0x02093f40
     .data       start:0x0209af90 end:0x0209afe8
     .bss        start:0x0214193c end:0x02141940
 
-src/gfl/billboard.c:
+src/gfl/g3d/billboard.c:
     complete
     .text       start:0x0204e390 end:0x0204f0f8
     .rodata     start:0x02093f80 end:0x0209401c
     .data       start:0x0209b00c end:0x0209b018
 
-src/gfl/billboard_act.c:
+src/gfl/g3d/billboard_actor.c:
     complete
     .text       start:0x0204f0f8 end:0x0204f864
     .rodata     start:0x0209401c end:0x02094038
     .data       start:0x0209b018 end:0x0209b028
 
-src/gfl/particle.c:
+src/gfl/g3d/particle.c:
     complete
     .text       start:0x0204f918 end:0x0205044c
     .rodata     start:0x02094038 end:0x020940a8
     .data       start:0x0209b028 end:0x0209b034
     .bss        start:0x02141950 end:0x02141954
 
-src/gfl/dma_vblank.c:
+src/gfl/graphics/dma_vblank.c:
     complete
     .text       start:0x0204f864 end:0x0204f918
     .bss        start:0x0214194c end:0x02141950
@@ -353,20 +353,20 @@ lib/spl/src/spl_manager.c:
     complete
     .text       start:0x02050a40 end:0x02051540
 
-src/system/printsys.c:
+src/system/ui/print_system.c:
     complete
     .text       start:0x02021974 end:0x02022d58
     .data       start:0x0209a410 end:0x0209a41c
     .bss        start:0x02141418 end:0x02141438
 
-src/system/gf_font.c:
+src/system/ui/gf_font.c:
     complete
     .text       start:0x02022d58 end:0x020241d4
     .rodata     start:0x02090840 end:0x0209085c
     .data       start:0x0209a41c end:0x0209a428
     .bss        start:0x02141438 end:0x02141648
 
-src/system/wordset.c:
+src/system/ui/word_set.c:
     complete
     .text       start:0x020241d4 end:0x020249fc
     .data       start:0x0209a428 end:0x0209a434
@@ -376,27 +376,27 @@ src/pml/species_names.c:
     .text       start:0x020249fc end:0x02024a14
     .data       start:0x0209a434 end:0x0209a438
 
-src/system/str_tool.c:
+src/system/ui/string_tool.c:
     complete
     .text       start:0x02024a14 end:0x02024c80
     .rodata     start:0x0209085c end:0x02090a0c
 
-src/system/bmp_winframe.c:
+src/system/ui/bmp_window_frame.c:
     complete
     .text       start:0x02024c80 end:0x02024f60
     .rodata     start:0x02090a0c end:0x02090a10
 
-src/system/bmp_menuwork.c:
+src/system/ui/bmp_menu_work.c:
     complete
     .text       start:0x02024f60 end:0x02025080
     .data       start:0x0209a438 end:0x0209a448
 
-src/system/bmp_menu.c:
+src/system/ui/bmp_menu.c:
     complete
     .text       start:0x02025080 end:0x020256f0
     .data       start:0x0209a448 end:0x0209a454
 
-src/system/bmp_cursor.c:
+src/system/ui/bmp_cursor.c:
     complete
     .text       start:0x02026528 end:0x020265fc
     .rodata     start:0x02090a10 end:0x02090a30
@@ -407,39 +407,39 @@ src/system/file_util.c:
     .text       start:0x020265fc end:0x02026670
     .data       start:0x0209a474 end:0x0209a480
 
-src/system/bmp_menulist.c:
+src/system/ui/bmp_menu_list.c:
     complete
     .text       start:0x020256f0 end:0x02026528
     .data       start:0x0209a454 end:0x0209a464
 
-src/system/palanm.c:
+src/system/ui/palette_anim.c:
     complete
     .text       start:0x02026dc0 end:0x020279b4
     .data       start:0x0209a480 end:0x0209a498
 
-src/system/wipe.c:
+src/system/ui/wipe.c:
     complete
     .text       start:0x020279b4 end:0x02028004
     .rodata     start:0x0209174c end:0x0209177c
     .data       start:0x0209a498 end:0x0209a4a0
     .bss        start:0x02141664 end:0x021417bc
 
-src/system/wipe_sub.c:
+src/system/ui/wipe_sub.c:
     complete
     .text       start:0x02028004 end:0x0202946c
     .rodata     start:0x0209177c end:0x02091930
     .data       start:0x0209a4a0 end:0x0209a52c
 
-src/system/wipe_wnd.c:
+src/system/ui/wipe_window.c:
     complete
     .text       start:0x0202946c end:0x02029730
 
-src/system/brightness.c:
+src/system/ui/brightness.c:
     complete
     .text       start:0x02029730 end:0x02029968
     .bss        start:0x021417bc end:0x021417fc
 
-src/system/playtime_ctrl.c:
+src/system/playtime_control.c:
     complete
     .text       start:0x02026ce0 end:0x02026dc0
     .bss        start:0x02141648 end:0x02141664
@@ -449,61 +449,61 @@ src/pml/item.c:
     .text       start:0x02026670 end:0x02026ce0
     .rodata     start:0x02090a30 end:0x0209174c
 
-src/system/cursor_move.c:
+src/system/ui/cursor_move.c:
     complete
     .text       start:0x0202b650 end:0x0202bb64
     .rodata     start:0x02091df4 end:0x02091df8
     .data       start:0x0209a570 end:0x0209a580
 
-src/system/bmp_oam.c:
+src/system/ui/bmp_oam.c:
     complete
     .text       start:0x0202ae5c end:0x0202b45c
     .rodata     start:0x02091a90 end:0x02091ab4
     .data       start:0x0209a564 end:0x0209a570
 
-src/system/country_region.c:
+src/pml/country_region.c:
     complete
     .text       start:0x0202b45c end:0x0202b5d4
     .rodata     start:0x02091ab4 end:0x02091db4
 
-src/system/union_view.c:
+src/system/net/union_view.c:
     complete
     .text       start:0x0202b5d4 end:0x0202b650
     .rodata     start:0x02091db4 end:0x02091df4
 
-src/system/infowin.c:
+src/system/ui/info_window.c:
     complete
     .text       start:0x0202a344 end:0x0202ac3c
     .rodata     start:0x02091a44 end:0x02091a90
     .data       start:0x0209a548 end:0x0209a554
     .bss        start:0x021417fc end:0x02141800
 
-src/system/beacon_status.c:
+src/system/net/beacon_status.c:
     complete
     .text       start:0x0202d6fc end:0x0202d7d8
     .data       start:0x0209a5d0 end:0x0209a5e0
 
-src/system/pmsi_param.c:
+src/system/easy_chat/input_param.c:
     complete
     .text       start:0x02029968 end:0x02029b54
     .data       start:0x0209a52c end:0x0209a53c
 
-src/system/sin_wave_table.c:
+src/system/sine_wave_table.c:
     complete
     .text       start:0x02029b54 end:0x02029bb0
 
-src/system/pms_data.c:
+src/system/easy_chat/easy_chat_data.c:
     complete
     .text       start:0x02029bb0 end:0x0202a0cc
     .rodata     start:0x02091930 end:0x02091960
 
-src/system/pms_word.c:
+src/system/easy_chat/word.c:
     complete
     .text       start:0x0202a0cc end:0x0202a344
     .rodata     start:0x02091960 end:0x02091a44
     .data       start:0x0209a53c end:0x0209a548
 
-src/system/game_comm.c:
+src/system/net/game_comm.c:
     complete
     .text       start:0x0202bb64 end:0x0202bf94
     .rodata     start:0x02091df8 end:0x02091ea0
@@ -514,28 +514,28 @@ src/system/actor_tool.c:
     .text       start:0x0202ac3c end:0x0202ae5c
     .data       start:0x0209a554 end:0x0209a564
 
-src/system/app_menu_common.c:
+src/system/ui/app_menu_common.c:
     complete
     .text       start:0x0202d7d8 end:0x0202d974
     .rodata     start:0x02092080 end:0x020920a4
 
-src/system/app_taskmenu.c:
+src/system/ui/app_task_menu.c:
     complete
     .text       start:0x0202d974 end:0x0202e678
     .data       start:0x0209a5e0 end:0x0209a5f0
 
-src/system/app_printsys_common.c:
+src/system/ui/app_print_system_common.c:
     complete
     .text       start:0x0202e678 end:0x0202e7a4
 
-src/system/game_beacon.c:
+src/system/net/game_beacon.c:
     complete
     .text       start:0x0202bf94 end:0x0202d6fc
     .rodata     start:0x02091ea0 end:0x02092080
     .data       start:0x0209a58c end:0x0209a5d0
     .bss        start:0x02141800 end:0x02141804
 
-src/system/app_keycursor.c:
+src/system/ui/app_key_cursor.c:
     complete
     .text       start:0x0202e7a4 end:0x0202e9d4
     .rodata     start:0x020920a4 end:0x02092124
@@ -545,90 +545,90 @@ src/system/player_action_perms.c:
     complete
     .text       start:0x0202e9d4 end:0x0202e9e4
 
-src/system/player_volume_fader.c:
+src/system/sound/player_volume_fader.c:
     complete
     .text       start:0x0202e9e4 end:0x0202eac8
     .data       start:0x0209a600 end:0x0209a618
 
-src/system/tpoke_data.c:
+src/pml/walking_pokemon_data.c:
     complete
     .text       start:0x020303d8 end:0x020304e0
     .data       start:0x0209a6b8 end:0x0209a6c8
 
-src/system/ringtone_sys.c:
+src/system/sound/ringtone_system.c:
     complete
     .text       start:0x020301c4 end:0x020303d8
     .rodata     start:0x020922a8 end:0x020922b8
     .data       start:0x0209a6a8 end:0x0209a6b8
     .bss        start:0x02141804 end:0x02141808
 
-src/system/event_sound.c:
+src/system/sound/event_sound.c:
     complete
     .text       start:0x0202f70c end:0x0202ff74
 
-src/system/field_sound.c:
+src/system/sound/field_sound.c:
     complete
     .text       start:0x0202ff74 end:0x020301c4
     .rodata     start:0x02092228 end:0x020922a8
 
-src/system/field_sound_system.c:
+src/system/sound/field_sound_system.c:
     complete
     .text       start:0x0202eac8 end:0x0202f70c
     .rodata     start:0x02092124 end:0x02092228
     .data       start:0x0209a618 end:0x0209a6a8
 
-src/system/tr_tool.c:
+src/pml/trainer_tool.c:
     complete
     .text       start:0x020304e0 end:0x02030ed0
     .rodata     start:0x020922b8 end:0x02092744
     .data       start:0x0209a6c8 end:0x0209a6d4
 
-src/system/iss/iss_city_sys.c:
+src/system/sound/interactive_sound/city_system.c:
     complete
     .text       start:0x02030ed0 end:0x020312c8
     .data       start:0x0209a6d4 end:0x0209a6e4
 
-src/system/iss/iss_dungeon_sys.c:
+src/system/sound/interactive_sound/dungeon_system.c:
     complete
     .text       start:0x020316a8 end:0x02031898
     .data       start:0x0209a704 end:0x0209a718
 
-src/system/iss/iss_city_unit.c:
+src/system/sound/interactive_sound/city_unit.c:
     complete
     .text       start:0x020312c8 end:0x02031588
     .data       start:0x0209a6e4 end:0x0209a6f4
 
-src/system/iss/iss_road_sys.c:
+src/system/sound/interactive_sound/road_system.c:
     complete
     .text       start:0x02031588 end:0x020316a8
     .data       start:0x0209a6f4 end:0x0209a704
 
-src/system/iss/iss_3ds_sys.c:
+src/system/sound/interactive_sound/3d_sound_system.c:
     complete
     .text       start:0x02031c70 end:0x02032244
     .data       start:0x0209a724 end:0x0209a734
 
-src/system/iss/iss_zone_sys.c:
+src/system/sound/interactive_sound/zone_system.c:
     complete
     .text       start:0x02032244 end:0x0203244c
     .data       start:0x0209a734 end:0x0209a744
 
-src/system/iss/iss_switch_sys.c:
+src/system/sound/interactive_sound/switch_system.c:
     complete
     .text       start:0x0203244c end:0x020328a4
     .data       start:0x0209a744 end:0x0209a758
 
-src/system/iss/iss_switch_set.c:
+src/system/sound/interactive_sound/switch_set.c:
     complete
     .text       start:0x020328a4 end:0x02032c38
     .data       start:0x0209a758 end:0x0209a76c
 
-src/system/iss/iss_switch.c:
+src/system/sound/interactive_sound/switch.c:
     complete
     .text       start:0x02032c38 end:0x02032e94
     .data       start:0x0209a76c end:0x0209a77c
 
-src/system/iss/iss_sys.c:
+src/system/sound/interactive_sound/interactive_sound_system.c:
     complete
     .text       start:0x02031898 end:0x02031c70
     .rodata     start:0x02092744 end:0x020927b0
@@ -639,18 +639,18 @@ src/system/zone_weather.c:
     .text       start:0x02032e94 end:0x020330c8
     .rodata     start:0x020927b0 end:0x02092814
 
-src/system/shortcut_util.c:
+src/system/ui/shortcut_util.c:
     complete
     .text       start:0x02034a98 end:0x02034ad0
     .rodata     start:0x020929f8 end:0x02092a14
 
-src/system/pokegra.c:
+src/pml/pokemon_graphic.c:
     complete
     .text       start:0x02033768 end:0x02034168
     .rodata     start:0x02092820 end:0x020929f8
     .data       start:0x0209a788 end:0x0209a7a4
 
-src/system/bgwinfrm.c:
+src/system/ui/bg_window_frame.c:
     complete
     .text       start:0x020330c8 end:0x02033724
     .rodata     start:0x02092814 end:0x02092820
@@ -661,32 +661,32 @@ src/system/bag_param.c:
     .text       start:0x02034ad0 end:0x02034b64
     .data       start:0x0209a7b0 end:0x0209a7bc
 
-src/system/hp_gauge.c:
+src/system/ui/hp_gauge.c:
     complete
     .text       start:0x02033724 end:0x02033768
 
-src/system/codein_param.c:
+src/system/code_input_param.c:
     complete
     .text       start:0x02034b64 end:0x02034bd8
     .data       start:0x0209a7bc end:0x0209a7cc
 
-src/system/plist_data_setup.c:
+src/system/party_list_data_setup.c:
     complete
     .text       start:0x02034bd8 end:0x02034c80
     .data       start:0x0209a7cc end:0x0209a7e0
 
-src/system/pms_draw.c:
+src/system/easy_chat/draw.c:
     complete
     .text       start:0x02034168 end:0x02034a98
     .data       start:0x0209a7a4 end:0x0209a7b0
 
-src/system/screentex.c:
+src/system/ui/screen_texture.c:
     complete
     .text       start:0x02034c80 end:0x02034e90
     .rodata     start:0x02092a14 end:0x02092b24
     .data       start:0x0209a7e0 end:0x0209a7ec
 
-src/system/comm_player_support.c:
+src/system/net/comm_player_support.c:
     complete
     .text       start:0x02034e90 end:0x02034f20
     .data       start:0x0209a7ec end:0x0209a804
@@ -695,11 +695,11 @@ src/system/season.c:
     complete
     .text       start:0x02034f20 end:0x02034fbc
 
-src/system/ctvt_beacon.c:
+src/system/net/xtransceiver_comm_beacon.c:
     complete
     .text       start:0x02034fbc end:0x02035024
 
-src/system/blink_palanm.c:
+src/system/ui/blink_palette_anim.c:
     complete
     .text       start:0x02035024 end:0x020352e0
     .rodata     start:0x02092b24 end:0x02092b3c
@@ -709,11 +709,11 @@ src/system/dsi.c:
     complete
     .text       start:0x020352e0 end:0x02035350
 
-src/system/scroll_bar.c:
+src/system/ui/scroll_bar.c:
     complete
     .text       start:0x020355b8 end:0x02035604
 
-src/system/time_icon.c:
+src/system/ui/time_icon.c:
     complete
     .text       start:0x02035604 end:0x020358e8
     .data       start:0x0209a814 end:0x0209a820
@@ -735,16 +735,16 @@ src/pml/hm_check.c:
     complete
     .text       start:0x02036000 end:0x0203603c
 
-src/system/savedata/save_error.c:
+src/system/save_data/save_error.c:
     complete
     .text       start:0x0203603c end:0x020362e8
 
-src/system/resort_binary.c:
+src/system/join_avenue/binary.c:
     complete
     .text       start:0x020395ac end:0x0203986c
     .data       start:0x0209a838 end:0x0209a848
 
-src/system/resort_work.c:
+src/system/join_avenue/work.c:
     complete
     .text       start:0x0203986c end:0x02039988
     .data       start:0x0209a848 end:0x0209a858
@@ -755,14 +755,14 @@ src/system/boot_proc.c:
     .rodata     start:0x02092bf4 end:0x02092c00
     .bss        start:0x02141808 end:0x02141810
 
-src/system/resonance_resort_data.c:
+src/system/join_avenue/join_avenue_data.c:
     complete
     .text       start:0x02036384 end:0x0203950c
     .rodata     start:0x02092c00 end:0x02092cd4
     .data       start:0x0209a820 end:0x0209a838
     .bss        start:0x02141810 end:0x0214181c
 
-src/system/resort_layout.c:
+src/system/join_avenue/layout.c:
     complete
     .text       start:0x0203950c end:0x020395ac
     .rodata     start:0x02092cd4 end:0x02092f4c
@@ -1127,7 +1127,7 @@ src/system/config.c:
     .rodata     start:0x0208f750 end:0x0208f78c
     .data       start:0x0209a098 end:0x0209a0a4
 
-src/system/mystatus.c:
+src/system/my_status.c:
     complete
     .text       start:0x02008b08 end:0x02008c1c
     .data       start:0x0209a0a4 end:0x0209a0b0
@@ -1137,34 +1137,34 @@ src/system/playtime.c:
     .text       start:0x02008c1c end:0x02008da0
     .data       start:0x0209a0b0 end:0x0209a0bc
 
-src/system/snd_bgm_stack.c:
+src/system/sound/bgm_stack.c:
     complete
     .text       start:0x02005838 end:0x02005b80
     .bss        start:0x0209da70 end:0x0209db24
 
-src/system/snd_sys.c:
+src/system/sound/sound_system.c:
     complete
     .text       start:0x02005b80 end:0x020065b4
     .data       start:0x02099efc end:0x02099f14
     .bss        start:0x0209db24 end:0x0213b278
 
-src/system/savedata/trainer_data_savedata.c:
+src/system/save_data/trainer_data.c:
     complete
     .text       start:0x02008da0 end:0x02008ec8
 
-src/system/savedata/player_savedata.c:
+src/system/save_data/player.c:
     complete
     .text       start:0x02008ec8 end:0x02009184
 
-src/system/savedata/timesig_savedata.c:
+src/system/save_data/time_signature.c:
     complete
     .text       start:0x02009184 end:0x020092c8
 
-src/system/savedata/adventure_savedata.c:
+src/system/save_data/adventure.c:
     complete
     .text       start:0x020092c8 end:0x020093d0
 
-src/system/savedata/trainer_card_savedata.c:
+src/system/save_data/trainer_card.c:
     complete
     .text       start:0x020093d0 end:0x02009414
 
@@ -1184,19 +1184,19 @@ src/system/version.c:
     .text       start:0x02015878 end:0x0201587c
     .rodata     start:0x0208ff7c end:0x0208ff84
 
-src/system/savedata/c_gear_savedata.c:
+src/system/save_data/c_gear.c:
     complete
     .text       start:0x02009854 end:0x02009930
 
-src/system/savedata/dream_world_savedata.c:
+src/system/save_data/dream_world.c:
     complete
     .text       start:0x02009930 end:0x02009b5c
 
-src/system/savedata/unity_tower_savedata.c:
+src/system/save_data/unity_tower.c:
     complete
     .text       start:0x02009b5c end:0x02009ed8
 
-src/system/wifilist.c:
+src/system/net/wifi_list.c:
     complete
     .text       start:0x02009ed8 end:0x0200a5f0
     .data       start:0x0209a16c end:0x0209a178
@@ -1206,24 +1206,24 @@ src/system/mystery_data.c:
     .text       start:0x0200a5f0 end:0x0200ac58
     .data       start:0x0209a178 end:0x0209a188
 
-src/system/savedata/musical_savedata.c:
+src/system/save_data/musical.c:
     complete
     .text       start:0x0200ac58 end:0x0200af74
 
-src/system/savedata/resh_zek_savedata.c:
+src/system/save_data/reshiram_zekrom_save_data.c:
     complete
     .text       start:0x0200af74 end:0x0200afbc
 
-src/system/savedata/trainer_log_savedata.c:
+src/system/save_data/trainer_log.c:
     complete
     .text       start:0x0200afbc end:0x0200b488
 
-src/system/savedata/high_link_savedata.c:
+src/system/save_data/high_link.c:
     complete
     .text       start:0x0200c598 end:0x0200c7a0
     .bss        start:0x02140f68 end:0x02140f70
 
-src/system/savedata/shortcut_savedata.c:
+src/system/save_data/shortcut.c:
     complete
     .text       start:0x0200cb44 end:0x0200cc94
 
@@ -1231,73 +1231,73 @@ src/system/battle_box.c:
     complete
     .text       start:0x0200c210 end:0x0200c3a8
 
-src/system/savedata/daycare_savedata.c:
+src/system/save_data/daycare.c:
     complete
     .text       start:0x0200c3a8 end:0x0200c598
 
-src/system/savedata/trainer_game_info_savedata.c:
+src/system/save_data/trainer_game_info.c:
     complete
     .text       start:0x0200c7a0 end:0x0200cb44
 
-src/system/battle_rec.c:
+src/system/battle_record.c:
     complete
     .text       start:0x0200bb00 end:0x0200c210
     .rodata     start:0x0208f7b8 end:0x0208f80c
     .data       start:0x0209a198 end:0x0209a1a8
     .bss        start:0x02140f64 end:0x02140f68
 
-src/system/worldtrade_data.c:
+src/system/world_trade_data.c:
     complete
     .text       start:0x0200b488 end:0x0200b504
 
-src/system/regulation.c:
+src/pml/regulation.c:
     complete
     .text       start:0x0200b504 end:0x0200ba84
     .data       start:0x0209a188 end:0x0209a198
 
-src/system/savedata/gimmick_savedata.c:
+src/system/save_data/gimmick.c:
     complete
     .text       start:0x0200ba84 end:0x0200bb00
 
-src/system/savedata/encounter_savedata.c:
+src/system/save_data/encounter.c:
     complete
     .text       start:0x0200dcec end:0x0200de34
 
-src/system/gds_profile.c:
+src/system/net/gds_profile.c:
     complete
     .text       start:0x0200de34 end:0x0200e0f0
     .data       start:0x0209a1bc end:0x0209a1cc
 
-src/system/savedata/bsubway_savedata.c:
+src/system/save_data/battle_subway.c:
     complete
     .text       start:0x0200e0f0 end:0x0200e864
     .data       start:0x0209a1cc end:0x0209a1e0
 
-src/system/savedata/rndmatch_savedata.c:
+src/system/save_data/random_match.c:
     complete
     .text       start:0x0200e864 end:0x0200e8bc
 
-src/system/savedata/musical_dist_save.c:
+src/system/save_data/musical_distribution.c:
     complete
     .text       start:0x0200cc94 end:0x0200ce50
     .data       start:0x0209a1a8 end:0x0209a1bc
 
-src/system/savedata/cgear_picture_save.c:
+src/system/save_data/c_gear_picture.c:
     complete
     .text       start:0x0200ce50 end:0x0200ce8c
 
-src/system/savedata/pokedex_savedata.c:
+src/system/save_data/pokedex.c:
     complete
     .text       start:0x0200ce8c end:0x0200dcec
     .rodata     start:0x0208f80c end:0x0208f974
 
-src/system/savedata/symbol_save.c:
+src/system/save_data/symbol.c:
     complete
     .text       start:0x0200e8bc end:0x0200ec00
     .rodata     start:0x0208f974 end:0x0208f984
     .data       start:0x0209a1e0 end:0x0209a1f0
 
-src/system/savedata/survey_savedata.c:
+src/system/save_data/survey.c:
     complete
     .text       start:0x0200ec00 end:0x0200ee20
 
@@ -1306,39 +1306,39 @@ src/system/battle_examination.c:
     .text       start:0x0200ee20 end:0x0200ef48
     .data       start:0x0209a1f0 end:0x0209a208
 
-src/system/savedata/c_gear_phrase_savedata.c:
+src/system/save_data/c_gear_phrase.c:
     complete
     .text       start:0x0200ef48 end:0x0200efc4
 
-src/system/savedata/traded_pokemon_savedata.c:
+src/system/save_data/traded_pokemon.c:
     complete
     .text       start:0x0200efc4 end:0x0200f128
 
-src/system/savedata/unity_tower_floor_savedata.c:
+src/system/save_data/unity_tower_floor.c:
     complete
     .text       start:0x0200f128 end:0x0200f164
 
-src/system/savedata/pokedex_skin_save.c:
+src/system/save_data/pokedex_skin.c:
     complete
     .text       start:0x0200f164 end:0x0200f19c
 
-src/system/savedata/trial_house_savedata.c:
+src/system/save_data/trial_house.c:
     complete
     .text       start:0x0200f19c end:0x0200f1c4
 
-src/system/savedata/livematch_savedata.c:
+src/system/save_data/live_match.c:
     complete
     .text       start:0x0200f1c4 end:0x0200f29c
 
-src/system/savedata/battlematch_savedata.c:
+src/system/save_data/battle_match.c:
     complete
     .text       start:0x0200f29c end:0x0200f3b8
 
-src/system/savedata/hall_of_fame_savedata.c:
+src/system/save_data/hall_of_fame.c:
     complete
     .text       start:0x0200f3b8 end:0x0200f6e4
 
-src/system/savedata/misc_savedata.c:
+src/system/save_data/misc.c:
     complete
     .text       start:0x0200f6e4 end:0x0200f8f4
     .rodata     start:0x0208f984 end:0x0208f9b0
@@ -1347,63 +1347,63 @@ src/system/medal_box.c:
     complete
     .text       start:0x0200f8f4 end:0x0200fb54
 
-src/system/savedata/field_actor_savedata.c:
+src/system/save_data/field_actor.c:
     complete
     .text       start:0x0200fb54 end:0x0200fe80
 
-src/system/savedata/wbt_savedata.c:
+src/system/save_data/world_tournament.c:
     complete
     .text       start:0x0200fe80 end:0x0200ff40
 
-src/system/savedata/hollow_rival_savedata.c:
+src/system/save_data/hollow_rival.c:
     complete
     .text       start:0x0200ff40 end:0x0200fffc
 
-src/system/savedata/join_avenue_savedata.c:
+src/system/save_data/join_avenue.c:
     complete
     .text       start:0x0200fffc end:0x02010230
     .rodata     start:0x0208f9b0 end:0x0208f9ec
     .bss        start:0x02140f70 end:0x02140f74
 
-src/system/savedata/key_data_savedata.c:
+src/system/save_data/key_data.c:
     complete
     .text       start:0x02010230 end:0x020103f4
     .rodata     start:0x0208f9ec end:0x0208f9f8
 
-src/system/savedata/extra_block_savedata.c:
+src/system/save_data/extra_block.c:
     complete
     .text       start:0x020103f4 end:0x02010448
 
-src/system/key_info.c:
+src/system/ui/key_info.c:
     complete
     .text       start:0x02010448 end:0x020105c8
     .rodata     start:0x0208f9f8 end:0x0208fa40
 
-src/system/pokewood_rec.c:
+src/system/pokestar_record.c:
     complete
     .text       start:0x020105c8 end:0x020108cc
     .rodata     start:0x0208fa40 end:0x0208fa60
     .data       start:0x0209a208 end:0x0209a218
     .bss        start:0x02140f74 end:0x02140f78
 
-src/system/savedata/memory_link_savedata.c:
+src/system/save_data/memory_link.c:
     complete
     .text       start:0x020108cc end:0x02010ca0
     .rodata     start:0x0208fa60 end:0x0208fac0
 
-src/system/savedata/pokedex_habitat_savedata.c:
+src/system/save_data/pokedex_habitat.c:
     complete
     .text       start:0x02010ca0 end:0x02010dc0
 
-src/system/savedata/funfest_savedata.c:
+src/system/save_data/funfest.c:
     complete
     .text       start:0x02010dc0 end:0x02010ff4
 
-src/system/savedata/pokewood_savedata.c:
+src/system/save_data/pokestar.c:
     complete
     .text       start:0x02010ff4 end:0x020112fc
 
-src/system/savedata/cygnus_savedata.c:
+src/system/save_data/cygnus.c:
     complete
     .text       start:0x020112fc end:0x0201142c
 
@@ -1412,49 +1412,49 @@ src/system/survey_data.c:
     .text       start:0x0201142c end:0x020114a4
     .rodata     start:0x0208fac0 end:0x0208fd58
 
-src/system/savedata/c_gear_name_savedata.c:
+src/system/save_data/c_gear_name.c:
     complete
     .text       start:0x020114a4 end:0x02011510
 
-src/system/savedata/cygnus_save_control.c:
+src/system/save_data/cygnus_save_control.c:
     complete
     .text       start:0x02011510 end:0x020116ac
     .rodata     start:0x0208fd58 end:0x0208fdb8
     .data       start:0x0209a218 end:0x0209a230
     .bss        start:0x02140f78 end:0x02141010
 
-src/system/net_define.c:
+src/system/net/define.c:
     complete
     .text       start:0x020116ac end:0x02011890
     .bss        start:0x02141010 end:0x02141014
 
-src/system/wifi_friend.c:
+src/system/net/wifi_friend.c:
     complete
     .text       start:0x02011890 end:0x02011bdc
 
-src/system/net_bgm_volume.c:
+src/system/sound/net_bgm_volume.c:
     complete
     .text       start:0x02011bdc end:0x02011bfc
 
-src/system/net_err.c:
+src/system/net/error.c:
     complete
     .text       start:0x02011bfc end:0x02012908
     .rodata     start:0x0208fdb8 end:0x0208fe08
     .data       start:0x0209a230 end:0x0209a244
     .bss        start:0x02141014 end:0x02141078
 
-src/system/wih_dwc.c:
+src/system/net/wireless_scan_dwc.c:
     complete
     .text       start:0x02012908 end:0x02012ee0
     .data       start:0x0209a244 end:0x0209a2b4
     .bss        start:0x02141078 end:0x02141080
 
-src/system/savedata/net_save.c:
+src/system/save_data/save_data_net.c:
     complete
     .text       start:0x02012ee0 end:0x020130b4
     .data       start:0x0209a2b4 end:0x0209a2c0
 
-src/system/game_sync_settings_proc.c:
+src/system/net/game_sync_settings_proc.c:
     complete
     .text       start:0x020130b4 end:0x02013210
     .rodata     start:0x0208fe08 end:0x0208fe14
@@ -1470,7 +1470,7 @@ src/system/pass_power.c:
     .rodata     start:0x0208fe20 end:0x0208fe3c
     .bss        start:0x02141080 end:0x021410f4
 
-src/system/game_beacon_accessor.c:
+src/system/net/game_beacon_accessor.c:
     complete
     .text       start:0x02013914 end:0x02014498
     .rodata     start:0x0208fe3c end:0x0208ff00
@@ -1481,13 +1481,13 @@ src/system/link_festival.c:
     .text       start:0x02014498 end:0x02014d1c
     .data       start:0x0209a2d8 end:0x0209a2e8
 
-src/system/fest_mission.c:
+src/system/funfest_mission.c:
     complete
     .text       start:0x02014d1c end:0x02014ff0
     .rodata     start:0x0208ff00 end:0x0208ff20
     .data       start:0x0209a2e8 end:0x0209a2f8
 
-src/system/fest_mission_beacon.c:
+src/system/net/funfest_mission_beacon.c:
     complete
     .text       start:0x02014ff0 end:0x02015878
     .rodata     start:0x0208ff20 end:0x0208ff7c
@@ -1497,13 +1497,13 @@ src/system/rtc.c:
     .text       start:0x02015a90 end:0x02015ae0
     .rodata     start:0x0208ff84 end:0x0208fff8
 
-src/system/ica_anime.c:
+src/system/ui/ica_anim.c:
     complete
     .text       start:0x02015ae0 end:0x02016440
     .rodata     start:0x0208fff8 end:0x02090010
     .data       start:0x0209a300 end:0x0209a30c
 
-src/system/nsbtx_to_clwk.c:
+src/system/ui/nsbtx_to_cell_actor.c:
     complete
     .text       start:0x02016440 end:0x0201666c
     .data       start:0x0209a30c end:0x0209a31c
@@ -1525,19 +1525,19 @@ src/system/game_data.c:
     .rodata     start:0x0209001c end:0x02090060
     .data       start:0x0209a32c end:0x0209a338
 
-src/system/text_speed.c:
+src/system/ui/text_speed.c:
     complete
     .text       start:0x02017bc0 end:0x02017c60
     .rodata     start:0x02090060 end:0x02090068
     .data       start:0x0209a338 end:0x0209a33c
 
-src/system/btl_setup.c:
+src/system/battle_setup.c:
     complete
     .text       start:0x02017c60 end:0x020186e0
     .rodata     start:0x02090068 end:0x02090070
     .data       start:0x0209a33c end:0x0209a348
 
-src/system/zonedata.c:
+src/system/zone_data.c:
     complete
     .text       start:0x020186e0 end:0x02018ee4
     .rodata     start:0x02090070 end:0x02090120
@@ -1553,7 +1553,7 @@ src/system/event_work.c:
     .text       start:0x02019194 end:0x020192e4
     .bss        start:0x02141114 end:0x0214111c
 
-src/system/field_dir.c:
+src/system/field_direction.c:
     complete
     .text       start:0x020192e4 end:0x020192f0
     .rodata     start:0x02090120 end:0x02090124
@@ -1572,65 +1572,65 @@ src/system/field_light_status.c:
     .text       start:0x02019804 end:0x020199e8
     .rodata     start:0x02090124 end:0x02090160
 
-src/system/mcss.c:
+src/pml/multi_cell_sprite.c:
     complete
     .text       start:0x020199e8 end:0x0201bfdc
     .rodata     start:0x02090160 end:0x02090178
     .data       start:0x0209a390 end:0x0209a398
 
-src/system/mcss_tool.c:
+src/pml/multi_cell_sprite_tool.c:
     complete
     .text       start:0x0201bfdc end:0x0201c2ac
     .rodata     start:0x02090178 end:0x02090350
     .data       start:0x0209a398 end:0x0209a3a8
 
-src/system/poke_regulation.c:
+src/pml/pokemon_regulation.c:
     complete
     .text       start:0x0201f07c end:0x0201fcf8
     .rodata     start:0x020904f4 end:0x02090534
     .data       start:0x0209a3b4 end:0x0209a3c8
 
-src/system/pokeparty.c:
+src/pml/pokemon_party.c:
     complete
     .text       start:0x0201fcf8 end:0x02020208
     .data       start:0x0209a3c8 end:0x0209a3d4
 
-src/system/poke_personal.c:
+src/pml/pokemon_personal.c:
     complete
     .text       start:0x02020208 end:0x02020510
     .data       start:0x0209a3d4 end:0x0209a3e4
     .bss        start:0x021413e8 end:0x021413f0
 
-src/system/pokerus.c:
+src/pml/pokerus.c:
     complete
     .text       start:0x02020510 end:0x02020788
 
-src/system/evolution_check.c:
+src/pml/evolution_check.c:
     complete
     .text       start:0x02020788 end:0x02020c78
     .data       start:0x0209a3e4 end:0x0209a404
 
-src/system/poke_friendship.c:
+src/pml/pokemon_friendship.c:
     complete
     .text       start:0x02020c78 end:0x02020df8
     .rodata     start:0x02090534 end:0x0209054c
 
-src/system/poke_recover.c:
+src/pml/pokemon_recover.c:
     complete
     .text       start:0x02020df8 end:0x02020f40
 
-src/system/poke_icon.c:
+src/pml/pokemon_icon.c:
     complete
     .text       start:0x02020f40 end:0x02021280
     .rodata     start:0x0209054c end:0x02090840
 
-src/system/move_tool.c:
+src/pml/move_tool.c:
     complete
     .text       start:0x02021280 end:0x02021974
     .data       start:0x0209a404 end:0x0209a410
     .bss        start:0x021413f0 end:0x02141418
 
-src/system/poke_tool.c:
+src/pml/pokemon_tool.c:
     complete
     .text       start:0x0201c2ac end:0x0201f07c
     .rodata     start:0x02090350 end:0x020904f4
@@ -1654,51 +1654,51 @@ src/system/gfl_use.c:
     .data       start:0x02099080 end:0x02099efc
     .bss        start:0x0209da58 end:0x0209da70
 
-src/system/pm_voice.c:
+src/pml/pokemon_voice.c:
     complete
     .text       start:0x020065b4 end:0x02006d64
     .rodata     start:0x0208ee78 end:0x0208eea8
     .data       start:0x02099f14 end:0x02099f20
     .bss        start:0x0213b278 end:0x02140f58
 
-src/system/snd_mic.c:
+src/system/sound/microphone.c:
     complete
     .text       start:0x02006d64 end:0x02006ee8
     .data       start:0x02099f20 end:0x02099f38
     .bss        start:0x02140f58 end:0x02140f5c
 
-src/system/bgm_info.c:
+src/system/sound/bgm_info.c:
     complete
     .text       start:0x02006ee8 end:0x02006fc8
     .data       start:0x02099f38 end:0x02099f44
 
-src/system/snd_strm.c:
+src/system/sound/stream.c:
     complete
     .text       start:0x02006fc8 end:0x020070f0
     .data       start:0x02099f44 end:0x02099f50
     .bss        start:0x02140f5c end:0x02140f60
 
-src/system/savedata/save_control.c:
+src/system/save_data/save_control.c:
     complete
     .text       start:0x020070f0 end:0x02007710
     .data       start:0x02099f50 end:0x02099fa4
     .bss        start:0x02140f60 end:0x02140f64
 
-src/system/savedata/save_table.c:
+src/system/save_data/save_table.c:
     complete
     .rodata     start:0x0208eea8 end:0x0208f4cc
 
-src/system/savedata/box_savedata.c:
+src/system/save_data/box.c:
     complete
     .text       start:0x02007710 end:0x02007e20
     .data       start:0x02099fa4 end:0x0209a074
 
-src/system/perapvoice.c:
+src/pml/chatot_voice.c:
     complete
     .text       start:0x02007e20 end:0x02007fd0
     .data       start:0x0209a074 end:0x0209a084
 
-src/system/savedata/myitem_savedata.c:
+src/system/save_data/bag_save_data.c:
     complete
     .text       start:0x02007fd0 end:0x0200897c
     .rodata     start:0x0208f4cc end:0x0208f750

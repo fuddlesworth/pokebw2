@@ -2,7 +2,7 @@
 #define POKEBW2_APP_RESEARCH_RADAR_QUEUE_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
 // A ring buffer of values, which the Research Radar's screens use for the sequences they run next (queue.c)

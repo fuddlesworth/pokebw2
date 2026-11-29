@@ -204,7 +204,7 @@ fx32 FX_Modf(fx32 x, fx32 *whole);
 // fx_trig.c, which is fx_asinacosidx.c in the SDK. Swan: fx_acos
 u16 FX_AcosIdx(fx32 x);
 
-// GFL's calctool.c, also declared in gfl/calctool.h
+// GFL's calctool.c, also declared in gfl/calculation_tool.h
 void vecfx_mul(const VecFx32 *src, fx32 scale, VecFx32 *dest);
 void MAT2_SetScaleRot(MtxFx22 *mtx, u16 rot, fx32 scaleX, fx32 scaleY, u8 mode);
 

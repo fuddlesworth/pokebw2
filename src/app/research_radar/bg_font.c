@@ -1,11 +1,11 @@
 #include "types.h"
 #include "app/research_radar/bg_font.h"
-#include "gfl/bg_sys.h"
-#include "gfl/bmp.h"
-#include "gfl/bmpwin.h"
-#include "gfl/heap.h"
-#include "gfl/msg.h"
-#include "system/printsys.h"
+#include "gfl/bmp_window.h"
+#include "gfl/graphics/bg_system.h"
+#include "gfl/graphics/bmp.h"
+#include "gfl/heap/heap.h"
+#include "gfl/message.h"
+#include "system/ui/print_system.h"
 
 struct BGFont {
     BGFontSetup setup;

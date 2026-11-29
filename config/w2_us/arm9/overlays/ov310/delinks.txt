@@ -62,7 +62,7 @@ src/app/research_radar/percentage.c:
     .text       start:0x021a6140 end:0x021a6420
     .data       start:0x021a78bc end:0x021a78cc
 
-src/app/research_radar/palette_anime.c:
+src/app/research_radar/palette_anim.c:
     complete
     .text       start:0x021a6420 end:0x021a6888
     .data       start:0x021a78cc end:0x021a78e0

@@ -2,7 +2,7 @@
 #define POKEBW2_GFL_STD_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "nitro/math.h"
 #include "nitro/mi.h"
 #include "nitro/std.h"

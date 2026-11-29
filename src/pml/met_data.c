@@ -5,11 +5,11 @@
 #include "constants/text_banks.h"
 #include "constants/version.h"
 #include "field/map/zone.h"
-#include "gfl/msg.h"
-#include "gfl/str.h"
+#include "gfl/message.h"
+#include "gfl/string.h"
 #include "nitro/rtc.h"
 #include "pml/met_data.h"
-#include "pml/poke_party.h"
+#include "pml/pokemon_party.h"
 #include "save/player_info.h"
 
 // Where, when and by whom a Pokémon was met. The file's name is a guess, from swan's PML_PkmSetMetParams and

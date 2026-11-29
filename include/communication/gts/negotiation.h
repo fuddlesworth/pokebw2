@@ -1,0 +1,44 @@
+#ifndef POKEBW2_COMMUNICATION_GTS_NEGOTIATION_H
+#define POKEBW2_COMMUNICATION_GTS_NEGOTIATION_H
+
+#include "types.h"
+#include "gfl/overlay.h"
+#include "gfl/proc.h"
+#include "struct_decls.h"
+
+#define OVERLAY_GTSNEGO OVERLAY_ID(195)
+
+// What the search leaves in GtsNegoParam's result
+enum {
+    GTSNEGO_RESULT_RETRY_LOGIN,
+    GTSNEGO_RESULT_EXIT,
+    // A partner is being searched for or was found: anyone, or one of the people of the Pal Pad
+    GTSNEGO_RESULT_ANYONE,
+    GTSNEGO_RESULT_RENDEZVOUS,
+};
+
+#define GTSNEGO_MET_COUNT 100
+
+// What a player searched with, which the two machines send each other: the level range and the kind of their Pokémon
+typedef struct {
+    u32 level;
+    u32 kind;
+} GtsNegoRequest;
+
+typedef struct {
+    GameData *gameData;
+    // This player's request, then the partner's
+    GtsNegoRequest requests[2];
+    // Copies of the player's info
+    PlayerInfo *playerInfo;
+    PlayerInfo *playerInfo2;
+    // The IDs of the partners found before, which are not matched again, and where the next one goes
+    u32 metIds[GTSNEGO_MET_COUNT];
+    int metIndex;
+    // A GTSNEGO_RESULT_*
+    u32 result;
+} GtsNegoParam;
+
+extern const GameProcFunctions GTSNEGO_PROC_FUNCTIONS;
+
+#endif // POKEBW2_COMMUNICATION_GTS_NEGOTIATION_H

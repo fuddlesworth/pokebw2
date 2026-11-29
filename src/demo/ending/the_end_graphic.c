@@ -1,16 +1,16 @@
 #include "types.h"
 #include "demo/ending/the_end.h"
-#include "gfl/bg_sys.h"
-#include "gfl/bmpwin.h"
-#include "gfl/clact.h"
+#include "gfl/bmp_window.h"
 #include "gfl/g3d.h"
 #include "gfl/graphics.h"
-#include "gfl/gx_layers.h"
+#include "gfl/graphics/bg_system.h"
+#include "gfl/graphics/cell_actor.h"
+#include "gfl/graphics/gx_layers.h"
 #include "gfl/std.h"
 #include "gfl/tcb.h"
 #include "nitro/fx.h"
 #include "nitro/gx.h"
-#include "system/gf_font.h"
+#include "system/ui/gf_font.h"
 
 // The BGs, cell actors and 3D system of the "THE END" picture
 

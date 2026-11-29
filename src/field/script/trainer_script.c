@@ -1,6 +1,6 @@
 #include "types.h"
 #include "battle/trainer_data.h"
-#include "field/script/field_script.h"
+#include "field/script/script.h"
 #include "field/script/trainer_script.h"
 #include "nitro/os.h"
 #include "save/event_work.h"

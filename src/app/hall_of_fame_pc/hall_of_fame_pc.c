@@ -1,8 +1,8 @@
 #include "types.h"
 #include "app/hall_of_fame_pc/hall_of_fame_pc.h"
-#include "app/hall_of_fame_pc/hall_of_fame_pc_main.h"
-#include "app/hall_of_fame_pc/hall_of_fame_pc_seq.h"
-#include "gfl/heap.h"
+#include "app/hall_of_fame_pc/main.h"
+#include "app/hall_of_fame_pc/sequence.h"
+#include "gfl/heap/heap.h"
 #include "gfl/proc.h"
 #include "gfl/std.h"
 

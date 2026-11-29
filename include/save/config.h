@@ -2,7 +2,7 @@
 #define POKEBW2_SAVE_CONFIG_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
 // Observed saved text speed values; other stored values remain unchanged

@@ -5,7 +5,7 @@ Before marking, it checks that no function the file defines as `static` is calle
 Such a reference links to nothing once the file's object replaces the original code: the build then fails in the
 referring module (the linker adds a veneer to address 0), which the per-function probe cannot see.
 
-    mark_complete.py src/gfl/particle.c [src/...]
+    mark_complete.py src/gfl/g3d/particle.c [src/...]
 
 Use --incomplete after a natural C rewrite no longer matches. This removes the complete marker in every registered
 version, restoring the original assembly fallback without checking static references in the unused C object.

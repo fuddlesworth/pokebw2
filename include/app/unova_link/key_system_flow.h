@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "app/unova_link/unova_link.h"
-#include "gfl/clact.h"
+#include "gfl/graphics/cell_actor.h"
 #include "save/key_info.h"
 #include "system/game_data.h"
 

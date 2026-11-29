@@ -1,7 +1,7 @@
 #include "types.h"
 #include "app/research_radar/arrow.h"
-#include "gfl/clact.h"
-#include "gfl/heap.h"
+#include "gfl/graphics/cell_actor.h"
+#include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 
 #define PIECE_MAX 26

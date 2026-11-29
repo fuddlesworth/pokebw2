@@ -1,12 +1,12 @@
 #include "types.h"
 #include "communication/delivery_irc.h"
-#include "gfl/heap.h"
-#include "gfl/net.h"
-#include "gfl/net_command.h"
-#include "gfl/net_handle.h"
+#include "gfl/heap/heap.h"
+#include "gfl/net/command.h"
+#include "gfl/net/gfl_net.h"
+#include "gfl/net/handle.h"
 #include "gfl/random.h"
 #include "gfl/std.h"
-#include "wifi/device/net_devirc.h"
+#include "wifi/device/net_device_irc.h"
 
 #define DELIVERY_IRC_BUFFER_SIZE 0x5e8
 

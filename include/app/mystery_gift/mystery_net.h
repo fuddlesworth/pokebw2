@@ -5,7 +5,7 @@
 // for this overlay
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
 // The states MysteryNet_ChangeState starts and MysteryNet_GetState gives

@@ -2,7 +2,7 @@
 #define POKEBW2_SAVE_JOIN_AVENUE_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
 // Results of adding or merging a visitor, person or entry

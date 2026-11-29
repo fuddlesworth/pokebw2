@@ -4,81 +4,81 @@
     .data       start:0x021c3000 end:0x021c3240 kind:data align:32
     .bss        start:0x021c3240 end:0x021c3260 kind:bss align:32
 
-src/musical/musical_shot_sys.c:
+src/musical/shot_system.c:
     complete
     .text       start:0x021ba140 end:0x021ba598
     .rodata     start:0x021c2bec end:0x021c2c2c
     .data       start:0x021c3000 end:0x021c3020
 
-src/musical/mus_shot_photo.c:
+src/musical/shot_photo.c:
     complete
     .text       start:0x021ba598 end:0x021bad2c
     .rodata     start:0x021c2c2c end:0x021c2d20
     .data       start:0x021c3020 end:0x021c3034
 
-src/musical/mus_shot_info.c:
+src/musical/shot_info.c:
     complete
     .text       start:0x021bad2c end:0x021bb368
     .rodata     start:0x021c2d20 end:0x021c2d88
     .data       start:0x021c3034 end:0x021c3044
 
-src/musical/mus_item_draw.c:
+src/musical/item_draw.c:
     complete
     .text       start:0x021bb368 end:0x021bb9bc
     .rodata     start:0x021c2d88 end:0x021c2d94
     .data       start:0x021c3044 end:0x021c3054
 
-src/musical/mus_poke_draw.c:
+src/musical/pokemon_draw.c:
     complete
     .text       start:0x021bb9bc end:0x021bbe50
     .data       start:0x021c3054 end:0x021c3064
 
-src/musical/musical_mcss.c:
+src/musical/multi_cell_sprite.c:
     complete
     .text       start:0x021bbe50 end:0x021bd238
     .rodata     start:0x021c2d94 end:0x021c2db8
     .data       start:0x021c3064 end:0x021c3074
 
-src/musical/sta_act_obj.c:
+src/musical/stage_obj.c:
     complete
     .text       start:0x021bd238 end:0x021bd42c
     .rodata     start:0x021c2db8 end:0x021c2dbc
     .data       start:0x021c3074 end:0x021c3084
 
-src/musical/sta_act_light.c:
+src/musical/stage_light.c:
     complete
     .text       start:0x021bd42c end:0x021bd778
     .data       start:0x021c3084 end:0x021c3094
 
-src/musical/sta_act_bg.c:
+src/musical/stage_bg.c:
     complete
     .text       start:0x021bd778 end:0x021bd8f0
     .data       start:0x021c3094 end:0x021c30e0
 
-src/musical/sta_act_effect.c:
+src/musical/stage_effect.c:
     complete
     .text       start:0x021c0380 end:0x021c051c
     .data       start:0x021c3100 end:0x021c3114
 
-src/musical/sta_act_poke.c:
+src/musical/stage_pokemon.c:
     complete
     .text       start:0x021bd8f0 end:0x021be9b0
     .rodata     start:0x021c2dbc end:0x021c2dd0
     .data       start:0x021c30e0 end:0x021c30f0
 
-src/musical/sta_act_audience.c:
+src/musical/stage_audience.c:
     complete
     .text       start:0x021c051c end:0x021c0ae0
     .rodata     start:0x021c2f6c end:0x021c2f78
     .data       start:0x021c3114 end:0x021c3128
 
-src/musical/sta_act_button.c:
+src/musical/stage_button.c:
     complete
     .text       start:0x021c0ae0 end:0x021c1024
     .rodata     start:0x021c2f78 end:0x021c2f84
     .data       start:0x021c3128 end:0x021c313c
 
-src/musical/sta_act_script.c:
+src/musical/stage_script.c:
     complete
     .text       start:0x021c1024 end:0x021c134c
     .rodata     start:0x021c2f84 end:0x021c2f9c
@@ -90,7 +90,7 @@ src/musical/script_command.c:
     .rodata     start:0x021c2f9c end:0x021c2fe4
     .data       start:0x021c3150 end:0x021c3240
 
-src/musical/sta_acting.c:
+src/musical/stage_acting.c:
     complete
     .text       start:0x021be9b0 end:0x021c0380
     .rodata     start:0x021c2dd0 end:0x021c2f6c

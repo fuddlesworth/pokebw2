@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "field/gimmick/infinity_dungeon.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 
 // infinity_dungeon_creator.c, overlay 127, which the ROM names: lays out the dungeon's trainers from its seed
 

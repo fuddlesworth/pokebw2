@@ -2,8 +2,8 @@
 #define POKEBW2_FIELD_APP_CALL_H
 
 #include "types.h"
-#include "field/player/player_action.h"
-#include "gfl/heap.h"
+#include "field/player/action.h"
+#include "gfl/heap/heap.h"
 #include "gfl/proc.h"
 #include "struct_decls.h"
 #include "system/game_event.h"

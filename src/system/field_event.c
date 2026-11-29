@@ -1,14 +1,14 @@
 #include "types.h"
-#include "app/p_status/p_status.h"
-#include "app/pokelist/pokelist.h"
-#include "field/event/event_game_clear.h"
+#include "app/party_list/party_list.h"
+#include "app/pokemon_status/pokemon_status.h"
+#include "field/event/game_clear.h"
 #include "field/field.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "system/field_event.h"
-#include "system/field_sound.h"
 #include "system/game_data.h"
 #include "system/game_event.h"
 #include "system/game_system.h"
+#include "system/sound/field_sound.h"
 
 // The events that close and open the field around another screen: closing it, opening it again, running a proc as a
 // field subprocess with or without the map's fade, and the party list with its summary screen. The name is a guess,

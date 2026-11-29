@@ -4,14 +4,14 @@
     .data       start:0x021acf80 end:0x021ae6e0 kind:data align:32
     .bss        start:0x021ae6e0 end:0x021b2fc0 kind:bss align:32
 
-src/wifi/device/nhttp_rap.c:
+src/wifi/device/nhttp_wrapper.c:
     complete
     .text       start:0x0219cec0 end:0x0219d450
     .rodata     start:0x021ac878 end:0x021acca4
     .data       start:0x021acf80 end:0x021ad068
     .bss        start:0x021ae6e0 end:0x021ae6e4
 
-src/wifi/device/nhttp_rap_evilcheck.c:
+src/wifi/device/nhttp_wrapper_evil_check.c:
     complete
     .text       start:0x0219d450 end:0x0219d544
     .data       start:0x021ad068 end:0x021ad150

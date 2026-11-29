@@ -2,8 +2,8 @@
 #define POKEBW2_APP_RESEARCH_RADAR_RESEARCH_COMMON_H
 
 #include "types.h"
-#include "gfl/heap.h"
-#include "gfl/touchpanel.h"
+#include "gfl/heap/heap.h"
+#include "gfl/touch_panel.h"
 #include "struct_decls.h"
 
 // The Research Radar's work shared by its screens (research_common.c): the return button at the bottom right of the

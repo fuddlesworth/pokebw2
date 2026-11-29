@@ -4,7 +4,7 @@
 #include "field/gimmick/underwater_effect.h"
 #include "gfl/arc.h"
 #include "gfl/g3d.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 
 struct UnderwaterEffectWork {
     G3DResource *resources[7];

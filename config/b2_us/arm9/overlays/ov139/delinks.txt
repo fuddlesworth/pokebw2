@@ -4,27 +4,27 @@
     .data       start:0x0219ce20 end:0x0219ce80 kind:data align:32
     .bss        start:0x0219ce80 end:0x0219ce80 kind:bss align:32
 
-src/app/ui/print_msg.c:
+src/app/ui/print_message.c:
     complete
     .text       start:0x0219a2a4 end:0x0219a438
 
-src/app/ui/msgsearch.c:
+src/app/ui/message_search.c:
     complete
     .text       start:0x0219a438 end:0x0219a584
     .data       start:0x0219ce38 end:0x0219ce44
 
-src/app/ui/ui_scene.c:
+src/app/ui/scene.c:
     complete
     .text       start:0x021998c0 end:0x02199aa0
     .data       start:0x0219ce20 end:0x0219ce2c
 
-src/app/ui/touchbar.c:
+src/app/ui/touch_bar.c:
     complete
     .text       start:0x02199aa0 end:0x0219a2a4
     .rodata     start:0x0219cd18 end:0x0219cda4
     .data       start:0x0219ce2c end:0x0219ce38
 
-src/app/ui/yesno_menu.c:
+src/app/ui/yes_no_menu.c:
     complete
     .text       start:0x0219a584 end:0x0219af1c
     .rodata     start:0x0219cda4 end:0x0219cde4

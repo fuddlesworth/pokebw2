@@ -2,9 +2,9 @@
 #define POKEBW2_SAVE_MYSTERY_GIFT_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
-#include "system/savedata/save_control.h"
+#include "system/save_data/save_control.h"
 
 // A mystery gift card, 0xcc bytes
 struct MysteryGift {

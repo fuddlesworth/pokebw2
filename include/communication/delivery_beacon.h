@@ -6,7 +6,7 @@
 // the file's assert
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
 #define DELIVERY_BEACON_MAX_NUM 18

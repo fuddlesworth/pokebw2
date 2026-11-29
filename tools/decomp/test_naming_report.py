@@ -46,8 +46,8 @@ class Patterns(unittest.TestCase):
         self.assertIn("unk_10", code)
 
     def test_modules(self):
-        self.assertEqual(nr.module_of("src/field/map/fieldmap.c"), "ov036")
-        self.assertEqual(nr.module_of("src/gfl/heap.c"), "main")
+        self.assertEqual(nr.module_of("src/field/map/map.c"), "ov036")
+        self.assertEqual(nr.module_of("src/gfl/heap/heap.c"), "main")
         self.assertEqual(nr.module_of("src/system/pokedex_savedata.c"), "main")
         self.assertEqual(nr.module_of("lib/nitro/src/fx/fx.c"), "lib/nitro")
 
@@ -133,7 +133,7 @@ class Measurements(unittest.TestCase):
             "    .text       start:0x01ff8000 end:0x01ff939c kind:code align:32\n"
             "    .bss        start:0x01ff93a0 end:0x01ff93a0 kind:bss align:32\n"
             "\n"
-            "src/gfl/clact_itcm.c:\n"
+            "src/gfl/graphics/cell_actor_itcm.c:\n"
             "    complete\n"
             "    .text       start:0x01ff8020 end:0x01ff8bf0\n",
             image=b"\x00" * 0x40)

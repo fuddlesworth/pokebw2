@@ -4,12 +4,12 @@
     .data       start:0x0219f140 end:0x0219f160 kind:data align:32
     .bss        start:0x0219f160 end:0x0219f160 kind:bss align:32
 
-src/tournament/wbt_list.c:
+src/tournament/world_tournament/list.c:
     complete
     .text       start:0x0219ce80 end:0x0219eb70
     .rodata     start:0x0219edb4 end:0x0219efac
 
-src/tournament/wbt_list_graphic.c:
+src/tournament/world_tournament/list_graphic.c:
     complete
     .text       start:0x0219eb70 end:0x0219edb4
     .rodata     start:0x0219efac end:0x0219f13c

@@ -3,18 +3,18 @@
 #include "constants/sound.h"
 #include "field/field.h"
 #include "field/pass_power/event_pass_power.h"
-#include "field/pass_power/field_pass_power.h"
-#include "gfl/heap.h"
+#include "field/pass_power/pass_power.h"
+#include "gfl/heap/heap.h"
 #include "gfl/overlay.h"
 #include "save/bag.h"
 #include "save/high_link.h"
-#include "system/event_sound.h"
 #include "system/field_event.h"
 #include "system/game_data.h"
 #include "system/game_event.h"
 #include "system/game_system.h"
 #include "system/pass_power.h"
-#include "system/savedata/save_control.h"
+#include "system/save_data/save_control.h"
+#include "system/sound/event_sound.h"
 
 // The steps of the event: the field closes for the Pass Power screen and opens again, then what the screen chose
 // follows

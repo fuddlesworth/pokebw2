@@ -1,8 +1,8 @@
 #include "types.h"
 #include "constants/arc.h"
 #include "constants/text_banks.h"
-#include "gfl/heap.h"
-#include "gfl/msg.h"
+#include "gfl/heap/heap.h"
+#include "gfl/message.h"
 #include "pml/species_names.h"
 
 // The species names' message data, which stays loaded. The file's name is a guess: the ROM has no string for it

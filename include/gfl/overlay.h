@@ -2,7 +2,7 @@
 #define POKEBW2_GFL_OVERLAY_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 
 // The linker script defines OVERLAY_<n>_ID for every overlay, so that overlay IDs in the code are relocations
 #define OVERLAY_ID(n) ((u32)OVERLAY_##n##_ID)

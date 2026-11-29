@@ -3,8 +3,8 @@
 #include "constants/sound.h"
 #include "field/event/pleasure_boat.h"
 #include "field/gimmick/pleasure_boat_rooms.h"
-#include "field/script/field_script_event.h"
-#include "gfl/heap.h"
+#include "field/script/event.h"
+#include "gfl/heap/heap.h"
 #include "gfl/overlay.h"
 #include "gfl/sound.h"
 

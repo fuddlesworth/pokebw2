@@ -1,7 +1,7 @@
 #include "types.h"
 #include "app/mail/mailbox.h"
 #include "app/mail/mailbox_local.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "gfl/proc.h"
 #include "gfl/std.h"
 #include "pml/mail.h"

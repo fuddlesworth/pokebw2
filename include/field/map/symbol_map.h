@@ -6,7 +6,7 @@
 
 #include "types.h"
 #include "entralink/entree_forest.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
 // The symbol encounters of the forest, which SymbolMap_CreatePokemonList gives

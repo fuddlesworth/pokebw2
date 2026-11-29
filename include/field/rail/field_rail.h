@@ -11,7 +11,7 @@
 
 #include "types.h"
 #include "field/map/zone.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
 
@@ -301,4 +301,4 @@ void FieldRailCamera_FixedAngleShift(FieldRailSystem *rail);
 void FieldRailCamera_FixedAngleShiftAtFocus(FieldRailSystem *rail);
 void FieldRailCamera_BlendAnglesShift(FieldRailSystem *rail);
 
-#endif // POKEBW2_FIELD_FIELD_RAIL_H
+#endif // POKEBW2_FIELD_RAIL_FIELD_RAIL_H

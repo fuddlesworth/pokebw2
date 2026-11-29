@@ -2,7 +2,7 @@
 #define POKEBW2_PML_MOVE_REMINDER_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "gfl/overlay.h"
 #include "gfl/proc.h"
 #include "struct_decls.h"

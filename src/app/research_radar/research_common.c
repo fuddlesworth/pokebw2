@@ -1,17 +1,17 @@
 #include "types.h"
-#include "app/research_radar/palette_anime.h"
+#include "app/research_radar/palette_anim.h"
 #include "app/research_radar/research_common.h"
 #include "constants/arc.h"
 #include "gfl/arc.h"
-#include "gfl/clact.h"
 #include "gfl/graphics.h"
-#include "gfl/gx_layers.h"
-#include "gfl/heap.h"
+#include "gfl/graphics/cell_actor.h"
+#include "gfl/graphics/gx_layers.h"
+#include "gfl/heap/heap.h"
 #include "gfl/std.h"
 #include "nitro/gx.h"
 #include "nitro/hw.h"
 #include "system/game_system.h"
-#include "system/palanm.h"
+#include "system/ui/palette_anim.h"
 
 #define OBJ_RES_COUNT 3
 #define UNIT_COUNT 1

@@ -2,8 +2,8 @@
 #define POKEBW2_APP_POKEMON_TRADE_H
 
 #include "types.h"
-#include "communication/gts/gtsnego.h"
-#include "demo/evolution/evolution_demo.h"
+#include "communication/gts/negotiation.h"
+#include "demo/evolution/demo.h"
 #include "gfl/overlay.h"
 #include "gfl/proc.h"
 #include "struct_decls.h"

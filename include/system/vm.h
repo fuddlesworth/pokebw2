@@ -2,7 +2,7 @@
 #define POKEBW2_SYSTEM_VM_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
 // A script virtual machine, which runs the field event scripts, the trainer AI, the battle move animations and the

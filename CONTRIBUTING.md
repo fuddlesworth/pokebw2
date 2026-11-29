@@ -71,7 +71,10 @@ still linked, and objdiff shows how close it is.
   don't paste their code. Never use leaked or otherwise unlawfully obtained
   material, such as leaked source code, in any form.
 - **Names:** in English, without Japanese words or Game Freak's private abbreviations (`zukan` is `Pokedex`,
-  `fldmmdl` `FieldActor`); well-known acronyms such as BGM, SE, HP and TM stay. Use swan's names first, translated the
+  `fldmmdl` `FieldActor`); well-known acronyms such as BGM, SE, HP and TM stay, as do util, info, param, config, proc,
+  comm, anim, init and sub, and other short forms are spelled out. File names follow the same rule, without a prefix
+  that only repeats their folder, and a file whose name isn't the ROM's gives the ROM's in its header and in
+  `config/rom_file_names.txt`. Use swan's names first, translated the
   same way (see [Names](docs/code-organization.md#names)). Name anything else through
   `tools/decomp/rename_symbol.py`, which records the name in `config/names.txt` and updates the source. Library
   code in `lib/` uses the SDK's own names where the code shows them, noting swan's name where it differs.

@@ -3,10 +3,10 @@
 
 #include "types.h"
 #include "gfl/arc.h"
-#include "gfl/heap.h"
-#include "gfl/touchpanel.h"
+#include "gfl/heap/heap.h"
+#include "gfl/touch_panel.h"
 #include "struct_decls.h"
-#include "system/printsys.h"
+#include "system/ui/print_system.h"
 
 // frame_list.c: A list of items that scrolls, with a scroll bar and arrows
 typedef struct FrameList FrameList;

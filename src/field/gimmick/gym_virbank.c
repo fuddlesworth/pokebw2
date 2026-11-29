@@ -3,17 +3,17 @@
 #include "constants/sound.h"
 #include "constants/vars.h"
 #include "constants/zones.h"
-#include "field/actor/field_actor.h"
+#include "field/actor/actor.h"
 #include "field/field.h"
 #include "field/gimmick/gym_virbank.h"
-#include "field/map/field_exp_obj.h"
+#include "field/map/expansion_obj.h"
 #include "gfl/g3d.h"
 #include "nitro/fx.h"
 #include "save/event_work.h"
 #include "system/game_data.h"
 #include "system/game_system.h"
-#include "system/iss/iss_switch_sys.h"
-#include "system/iss/iss_sys.h"
+#include "system/sound/interactive_sound/interactive_sound_system.h"
+#include "system/sound/interactive_sound/switch_system.h"
 
 #define GIMMICK_WORK_ID 1
 

@@ -3,15 +3,15 @@
 
 #include "types.h"
 // For the files that call field_msgbg.c through this header: comm_entry_menu.c, field_subscreen.c and fieldmap.c
-#include "field/map/height_ex.h"
-#include "field/menu/field_msgbg.h"
-#include "gfl/bmpwin.h"
+#include "field/map/height_extra.h"
+#include "field/menu/message_bg.h"
+#include "gfl/bmp_window.h"
 #include "gfl/g3d.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "gfl/tcb.h"
 #include "nitro/fx.h"
 #include "struct_decls.h"
-#include "system/bmp_menulist.h"
+#include "system/ui/bmp_menu_list.h"
 
 void BeginContinuePlaceNameDisp(PlaceName *placeName, s32 zoneId);
 void BeginForcePlaceNameDisp(PlaceName *placeName, s32 zoneId);

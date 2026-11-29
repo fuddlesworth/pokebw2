@@ -2,7 +2,7 @@
 #define POKEBW2_SYSTEM_AREA_DATA_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
 // area_data.c: an area's record, which names the graphics its zones share. The ROM doesn't name the file; the name is

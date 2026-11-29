@@ -23,7 +23,7 @@
 "lib/nnsys/src/g2d/g2d_CharCanvas.c" = ["NNS_G2dCharCanvasInitForOBJ2DRect"]
 # The wipe handlers the game's table doesn't use, whose function-local statics are the rest of the file's .rodata
 # and .data
-"src/system/wipe_sub.c" = [
+"src/system/ui/wipe_sub.c" = [
     "WipeFunc_LinesInwardOut",
     "WipeFunc_LinesOutwardIn",
     "WipeFunc_LinesOutwardOut",
@@ -57,7 +57,7 @@
     "WipeFunc_ClockOut",
 ]
 # The window readers that only wipe_sub.c's dead-stripped plane swap called
-"src/system/wipe_wnd.c" = ["WipeWnd_GetInsidePlane", "WipeWnd_GetOutsidePlane"]
+"src/system/ui/wipe_window.c" = ["WipeWnd_GetInsidePlane", "WipeWnd_GetOutsidePlane"]
 # The list of the key names GSI_UNICODE builds allocate, which only the two functions that keep it use; GameSpy's SDK
 # (UniSpySDK's copy) has them, and qr2.c's shutdown doesn't call qr2_internal_key_list_free
 "lib/dwc/src/qr2/qr2regkeys.c" = ["qr2_internal_key_list_append", "qr2_internal_key_list_free"]

@@ -30,7 +30,7 @@ written again as NitroSystem's converter laid it out:
 
 docs/cells-and-animations.md describes the JSON, with its units and the values it leaves out.
 
-A battle sprite's MCSS file (*_info.bin, the bin of MCSSLoadInfo in src/system/mcss.c) is its image's size and offset,
+A battle sprite's MCSS file (*_info.bin, the bin of MCSSLoadInfo in src/pml/multi_cell_sprite.c) is its image's size and offset,
 each cell's quads, which are what MCSS draws for the cells that the animations index (a position and size, and the
 texture coordinates of the sprite's image), and the cells that keep animating while its idle animation stops the others,
 a list ended by a 0 and padded to 4 bytes. The musical's MCSS files (musical/*_info.bin, MusicalMcssBin in

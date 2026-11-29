@@ -2,7 +2,7 @@
 #define POKEBW2_FIELD_GIMMICK_CASTELIA_RUSH_H
 
 #include "types.h"
-#include "field/field_async_proc.h"
+#include "field/async_proc.h"
 #include "gfl/overlay.h"
 #include "struct_decls.h"
 

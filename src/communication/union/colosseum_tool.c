@@ -6,10 +6,10 @@
 #include "communication/comm_player.h"
 #include "communication/union/colosseum.h"
 #include "constants/zones.h"
-#include "field/actor/field_actor.h"
+#include "field/actor/actor.h"
 #include "field/field.h"
-#include "gfl/net.h"
-#include "gfl/net_handle.h"
+#include "gfl/net/gfl_net.h"
+#include "gfl/net/handle.h"
 #include "nitro/fx.h"
 #include "save/player_info.h"
 

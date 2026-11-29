@@ -1,6 +1,6 @@
 #include "types.h"
 #include "app/research_radar/research_list_recovery.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 
 struct ResearchListRecovery {
     u8 cursor;

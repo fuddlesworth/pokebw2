@@ -1,8 +1,8 @@
 #include "types.h"
-#include "field/encounter/encounter_effect.h"
+#include "field/encounter/effect.h"
 #include "field/encounter/event_encounter_cutin.h"
 #include "field/field.h"
-#include "gfl/fade.h"
+#include "gfl/graphics/fade.h"
 #include "system/game_event.h"
 #include "system/game_system.h"
 

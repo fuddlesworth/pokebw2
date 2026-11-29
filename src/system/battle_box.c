@@ -2,12 +2,12 @@
 #include "constants/arc.h"
 #include "constants/pokemon.h"
 #include "constants/text_banks.h"
-#include "gfl/heap.h"
-#include "gfl/msg.h"
+#include "gfl/heap/heap.h"
+#include "gfl/message.h"
 #include "gfl/std.h"
-#include "pml/poke_party.h"
+#include "pml/pokemon_party.h"
 #include "save/box.h"
-#include "system/savedata/save_control.h"
+#include "system/save_data/save_control.h"
 #include "text/system/box.h"
 
 // The battle box: the box of six Pokémon kept for link and Wi-Fi battles, with its name and the flags that lock

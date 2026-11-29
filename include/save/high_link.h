@@ -2,7 +2,7 @@
 #define POKEBW2_SAVE_HIGH_LINK_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
 // Block 0x35, the Entralink's save (high_link_savedata.c, a guessed name; the block's name is swan's)

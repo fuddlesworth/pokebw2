@@ -6,7 +6,7 @@
 
 #include "types.h"
 #include "struct_decls.h"
-#include "system/savedata/memory_link_savedata.h"
+#include "system/save_data/memory_link.h"
 
 MemoryLinkSave *SaveControl_GetMemoryLink(SaveControl *save);
 

@@ -1,5 +1,5 @@
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 #include "gfl/random.h"
 #include "gfl/std.h"
 #include "nitro/math.h"

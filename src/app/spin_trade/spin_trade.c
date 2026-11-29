@@ -1,16 +1,16 @@
 // The ROM names this file guru2.c.
 #include "types.h"
-#include "app/p_status/p_status.h"
-#include "app/pokelist/pokelist.h"
+#include "app/party_list/party_list.h"
+#include "app/pokemon_status/pokemon_status.h"
 #include "app/spin_trade/spin_trade.h"
-#include "gfl/heap.h"
-#include "gfl/net.h"
+#include "gfl/heap/heap.h"
+#include "gfl/net/gfl_net.h"
 #include "gfl/overlay.h"
 #include "gfl/proc.h"
 #include "gfl/std.h"
-#include "pml/poke_party.h"
+#include "pml/pokemon_party.h"
 #include "system/game_data.h"
-#include "system/savedata/pokedex_savedata.h"
+#include "system/save_data/pokedex.h"
 
 // spin_trade.c, which the ROM names: the proc of the Union Room's Spin Trade. It runs the receipt screen, where the
 // group gathers, the party list on which each member picks an Egg, and the main screen with the disc. Names are ours

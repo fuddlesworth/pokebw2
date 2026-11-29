@@ -8,7 +8,7 @@
 #include "field/field.h"
 #include "gfl/rtc_cache.h"
 #include "nitro/rtc.h"
-#include "pml/poke_party.h"
+#include "pml/pokemon_party.h"
 #include "save/adventure.h"
 #include "save/encounter.h"
 #include "save/event_work.h"
@@ -18,8 +18,8 @@
 #include "save/trainer_log.h"
 #include "system/game_data.h"
 #include "system/rtc.h"
-#include "system/savedata/musical_savedata.h"
-#include "system/savedata/save_control.h"
+#include "system/save_data/musical.h"
+#include "system/save_data/save_control.h"
 
 static BOOL calcPokerusDecay(AdventureTime *adventureTime, const RTCDate *date, const RTCTime *time, s32 *days,
                              s32 *minutes);

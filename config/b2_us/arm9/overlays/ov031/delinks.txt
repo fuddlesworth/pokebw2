@@ -3,7 +3,7 @@
     .data       start:0x02176640 end:0x021767a0 kind:data align:32
     .bss        start:0x021767a0 end:0x02176b00 kind:bss align:32
 
-src/wifi/device/net_devirc.c:
+src/wifi/device/net_device_irc.c:
     complete
     .text       start:0x02175800 end:0x0217591c
     .data       start:0x02176640 end:0x0217670c

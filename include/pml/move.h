@@ -2,7 +2,7 @@
 #define POKEBW2_PML_MOVE_H
 
 #include "types.h"
-#include "gfl/heap.h"
+#include "gfl/heap/heap.h"
 
 // Move data
 

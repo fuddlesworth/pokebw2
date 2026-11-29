@@ -1,14 +1,14 @@
 #include "types.h"
-#include "field/actor/field_actor.h"
+#include "field/actor/actor.h"
 #include "field/encounter/encounter.h"
-#include "field/event/event_data.h"
+#include "field/event/data.h"
 #include "field/event/hidden_item.h"
 #include "field/map/zone.h"
 #include "field/map/zone_change.h"
 #include "save/event_work.h"
 #include "system/field_status.h"
 #include "system/game_data.h"
-#include "system/savedata/save_control.h"
+#include "system/save_data/save_control.h"
 
 void ZoneChange_OnSeamless(GameData *gameData, Field *field) {
     SaveControl_GetEncountSave(GameData_GetSaveControl(gameData));

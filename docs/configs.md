@@ -35,8 +35,8 @@ flagged exception.
 
 The exception departs from three rules: the listed code is written from another decomp with no asm to check it
 against, it has no address to be placed by, and its file is marked complete although that code was never compared.
-It is used for `src/system/wipe_sub.c`, whose 31 dead wipe handlers and their engines come from pret's
-pokeplatinum and pokeheartgold, with the two window readers `wipe_wnd.c` lost with them, and, by the maintainer's
+It is used for `src/system/ui/wipe_sub.c`, whose 31 dead wipe handlers and their engines come from pret's
+pokeplatinum and pokeheartgold, with the two window readers `system/ui/wipe_window.c` lost with them, and, by the maintainer's
 ruling of 2026-10-25, for GameSpy code that GameSpy's SDK (UniSpySDK's copy) shows: `qr2regkeys.c`'s key list,
 whose 4-byte `.bss` static the strip drops with its two functions while its place in MWCC's size heapsort gives the key
 names the ROM's order, and `gstats.c`'s 23 functions the game doesn't call, whose statics, local initializers and
@@ -66,7 +66,7 @@ matching or not, fails when any other compiled or delinked object refers to a li
 only the dropped code called and that neither the ROM's `symbols.txt` nor any object defines.
 `tools/decomp/compile_all.py`, which CI runs without the ROMs, does the strip and the same check on its objects.
 Declare the listed functions in their source file, not its header, so that no other file can call them, unless
-another file's dropped code calls them, as `wipe_sub.c`'s plane swap calls `wipe_wnd.c`'s window readers.
+another file's dropped code calls them, as `wipe_sub.c`'s plane swap calls `system/ui/wipe_window.c`'s window readers.
 
 The data-layout tools read a listed file's layout from the unstripped object: the strip removes local initializers
 that MWCC's size sort counted, so `rodata_order.py` (`--from-object`, `--check`) and `rodata_solver.py` take
@@ -76,7 +76,7 @@ To add an entry, once the maintainer has accepted the exception, write `"src/pat
 MWCC emits each listed function: a function nothing calls is emitted only when it is global. The ROM has none of the
 listed code, so it can't be checked against the original: the source file says in a comment which functions are
 reconstructions, from which reference, and what in them is a guess. Add one only when the file's own data shows the dead
-code existed, as objects that only it read, or for a function that another entry's dead code calls, as `wipe_wnd.c`'s
+code existed, as objects that only it read, or for a function that another entry's dead code calls, as `system/ui/wipe_window.c`'s
 readers. `python3 -m unittest tools.build.test_deadstrip` tests the strip and the check, and CI's Compile workflow runs
 it.
 
@@ -165,8 +165,8 @@ A symbol with no relocation against its own module can still be load-bearing: ds
 the first module of its `module:` list and never reads the others. Five `ambiguous` `.bss` symbols in overlay 189's
 `d_nhttp_common.c` `.bss`, inside `sRootStorage`, at `0x021b0000`, `0x021b001b`, `0x021b0215`, `0x021b021a` and
 `0x021b0fdc`, have no relocation from inside overlay 189 to any of them in either version. Six relocations from ARM9
-main (`battle_rec.c` `0x0208f7d0`, `pml_item.c` `0x0209125c`, `lib/nitro`'s `fx_sincos.c` `0x02095564`) and overlay 12
-(`hidden_item.c` `0x0216d1fc` and `0x0216d210`, `fest_mission_field.c` `0x0216dc74`) target them with
+main (`system/battle_record.c` `0x0208f7d0`, `pml_item.c` `0x0209125c`, `lib/nitro`'s `fx_sincos.c` `0x02095564`) and overlay 12
+(`hidden_item.c` `0x0216d1fc` and `0x0216d210`, `entralink/funfest_mission/field.c` `0x0216dc74`) target them with
 `module:overlays(189,257)`. Removing `data_ov189_021b001b` fails the delink with `No symbol found for relocation from
 0x0208f7d0 in ARM9 main to 0x021b001b in overlay 189`; White 2's overlay 257 has a symbol at that address and the
 delinker still names overlay 189. The test for a phantom is the delink after removal, not the absence of relocations
@@ -369,7 +369,7 @@ initialized `.dtcm.data` with the zero-initialized `.dtcm.bss`. Both sections st
 ## Files of one name
 
 A file is named after its original object, even when another module's file has the same name: the DWC utility's
-`lib/dwcutilui/src/heap.c` is libdwcutil's `heap.o`, and `src/gfl/heap.c` is the game's. The linker script can't tell
+`lib/dwcutilui/src/heap.c` is libdwcutil's `heap.o`, and `src/gfl/heap/heap.c` is the game's. The linker script can't tell
 such objects apart, since it names an object by its file name alone: `heap.o(.text)` places the first `heap.o` of the
 object list, and `mwldarm` takes no path there (`src/gfl/heap.o(.text)` reads as an object named `src`, and a quoted
 name may not hold a `/` or `\`), nor does an object's `-overlay` group scope it. So dsd links each object of a shared

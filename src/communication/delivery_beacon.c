@@ -1,9 +1,9 @@
 #include "types.h"
 #include "communication/delivery_beacon.h"
-#include "gfl/heap.h"
-#include "gfl/net.h"
-#include "gfl/net_command.h"
-#include "gfl/net_whpipe.h"
+#include "gfl/heap/heap.h"
+#include "gfl/net/command.h"
+#include "gfl/net/gfl_net.h"
+#include "gfl/net_wh_pipe.h"
 #include "gfl/std.h"
 
 // A beacon of the data

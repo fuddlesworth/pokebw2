@@ -4,18 +4,18 @@
     .data       start:0x021b7ae0 end:0x021b7ca0 kind:data align:32
     .bss        start:0x021b7ca0 end:0x021ba140 kind:bss align:32
 
-src/app/battle_recorder/gds_rap.c:
+src/app/battle_recorder/gds_wrapper.c:
     complete
     .text       start:0x021b5420 end:0x021b6104
     .rodata     start:0x021b7a5c end:0x021b7aac
     .data       start:0x021b7ae0 end:0x021b7b8c
 
-src/app/battle_recorder/gds_rap_response.c:
+src/app/battle_recorder/gds_wrapper_response.c:
     complete
     .text       start:0x021b6104 end:0x021b631c
     .data       start:0x021b7b8c end:0x021b7b94
 
-src/app/battle_recorder/battle_rec_ov.c:
+src/app/battle_recorder/battle_recorder_overlay.c:
     complete
     .text       start:0x021b631c end:0x021b64e8
 

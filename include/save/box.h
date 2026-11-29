@@ -2,9 +2,9 @@
 #define POKEBW2_SAVE_BOX_H
 
 #include "types.h"
-#include "gfl/heap.h"
-#include "gfl/str.h"
-#include "pml/poke_party.h"
+#include "gfl/heap/heap.h"
+#include "gfl/string.h"
+#include "pml/pokemon_party.h"
 #include "struct_decls.h"
 
 // The PC boxes, save blocks 0 (the main block) and 1 to 24 (the boxes). The names of the limits are the ones the

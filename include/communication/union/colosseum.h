@@ -2,10 +2,10 @@
 #define POKEBW2_FIELD_COLOSSEUM_H
 
 #include "types.h"
-#include "app/trainer_card/trcard_sys.h"
-#include "battle/battle_proc.h"
+#include "app/trainer_card/trainer_card_system.h"
+#include "battle/proc.h"
 #include "communication/comm_player.h"
-#include "field/event/event_colosseum_battle.h"
+#include "field/event/colosseum_battle.h"
 #include "save/player_info.h"
 #include "struct_decls.h"
 

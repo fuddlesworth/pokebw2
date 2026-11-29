@@ -1,13 +1,13 @@
 #include "types.h"
-#include "field/beacon/beacon_detail.h"
+#include "field/beacon/detail.h"
 #include "field/beacon/event_beacon_detail.h"
 #include "field/field.h"
 #include "gfl/std.h"
-#include "system/event_sound.h"
 #include "system/field_event.h"
 #include "system/game_data.h"
 #include "system/game_event.h"
 #include "system/game_system.h"
+#include "system/sound/event_sound.h"
 
 // The steps of the event
 enum {

@@ -3,8 +3,8 @@
 #include "entralink/intrude_work.h"
 #include "field/field.h"
 #include "field/map/zone.h"
-#include "field/player/player_state.h"
-#include "field/script/field_script_event.h"
+#include "field/player/state.h"
+#include "field/script/event.h"
 #include "struct_decls.h"
 #include "system/game_system.h"
 
