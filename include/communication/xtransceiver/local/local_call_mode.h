@@ -21,7 +21,7 @@ struct LocalTvtCallModeSetup {
     GameData *gameData;
     LocalTvtChara *chara;
     LocalTvtMessage *message;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     // LOCAL_TVT_CALL_MODE_*
     u32 mode;
 };

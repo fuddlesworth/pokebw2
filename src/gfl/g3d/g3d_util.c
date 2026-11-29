@@ -3,8 +3,8 @@
 #include "gfl/g3d/g3d_system.h"
 #include "gfl/heap/heap.h"
 
-#define G3D_MGR_SCENE_MAX 64
-#define G3D_MGR_SCENE_NONE 0xffff
+#define G3D_MANAGER_SCENE_MAX 64
+#define G3D_MANAGER_SCENE_NONE 0xffff
 
 // What an actor loaded a copy of, as its model's resource was already taken, and frees with it
 #define G3D_ACTOR_OWN_MODEL (1 << 0)
@@ -25,17 +25,17 @@ struct G3DManager {
     G3DActor **actors;
     u8 *actorFlags;
     u16 actorLimit;
-    G3DScene scenes[G3D_MGR_SCENE_MAX];
+    G3DScene scenes[G3D_MANAGER_SCENE_MAX];
     HeapID heapId;
 };
 
-static void GFL_G3DMgrLoadResources(G3DManager *manager, u16 scene, const G3DSceneSetup *setup, HeapID heapId);
-static void GFL_G3DMgrProcessArcLoadReq(G3DManager *manager, u16 scene, const G3DSceneSetup *setup, HeapID heapId,
-                                        ArcTool *arc);
-static void GFL_G3DMgrFreeSceneResources(G3DManager *manager, u16 scene);
-static void GFL_G3DMgrLoadActors(G3DManager *manager, u16 scene, const G3DSceneSetup *setup, HeapID heapId);
-static void GFL_G3DMgrLoadActorsFast(G3DManager *manager, u16 scene, const G3DSceneSetup *setup, HeapID heapId);
-static void GFL_G3DMgrFreeSceneActors(G3DManager *manager, u16 scene);
+static void GFL_G3DManagerLoadResources(G3DManager *manager, u16 scene, const G3DSceneSetup *setup, HeapID heapId);
+static void GFL_G3DManagerProcessArcLoadRequest(G3DManager *manager, u16 scene, const G3DSceneSetup *setup,
+                                                HeapID heapId, ArcTool *arc);
+static void GFL_G3DManagerFreeSceneResources(G3DManager *manager, u16 scene);
+static void GFL_G3DManagerLoadActors(G3DManager *manager, u16 scene, const G3DSceneSetup *setup, HeapID heapId);
+static void GFL_G3DManagerLoadActorsFast(G3DManager *manager, u16 scene, const G3DSceneSetup *setup, HeapID heapId);
+static void GFL_G3DManagerFreeSceneActors(G3DManager *manager, u16 scene);
 
 G3DManager *GFL_G3DMgrCreate(u16 resourceLimit, u16 actorLimit, HeapID heapId) {
     G3DManager *manager = GFL_HeapAllocate(heapId, sizeof(G3DManager), TRUE, "g3d_util.c", 92);
@@ -54,11 +54,11 @@ G3DManager *GFL_G3DMgrCreate(u16 resourceLimit, u16 actorLimit, HeapID heapId) {
     for (i = 0; i < actorLimit; i++) {
         manager->actorFlags[i] = 0;
     }
-    for (i = 0; i < G3D_MGR_SCENE_MAX; i++) {
-        manager->scenes[i].firstResource = G3D_MGR_SCENE_NONE;
-        manager->scenes[i].resourceCount = G3D_MGR_SCENE_NONE;
-        manager->scenes[i].firstActor = G3D_MGR_SCENE_NONE;
-        manager->scenes[i].actorCount = G3D_MGR_SCENE_NONE;
+    for (i = 0; i < G3D_MANAGER_SCENE_MAX; i++) {
+        manager->scenes[i].firstResource = G3D_MANAGER_SCENE_NONE;
+        manager->scenes[i].resourceCount = G3D_MANAGER_SCENE_NONE;
+        manager->scenes[i].firstActor = G3D_MANAGER_SCENE_NONE;
+        manager->scenes[i].actorCount = G3D_MANAGER_SCENE_NONE;
     }
     return manager;
 }
@@ -76,20 +76,20 @@ u16 GFL_G3DMgrNewScene(G3DManager *manager, const G3DSceneSetup *setup) {
     u16 firstActor = 0;
     int i;
 
-    for (i = 0; i < G3D_MGR_SCENE_MAX; i++) {
-        if (manager->scenes[i].firstResource == G3D_MGR_SCENE_NONE) {
+    for (i = 0; i < G3D_MANAGER_SCENE_MAX; i++) {
+        if (manager->scenes[i].firstResource == G3D_MANAGER_SCENE_NONE) {
             manager->scenes[i].firstResource = firstResource;
             manager->scenes[i].resourceCount = setup->resourceCount;
             manager->scenes[i].firstActor = firstActor;
             manager->scenes[i].actorCount = setup->actorCount;
-            GFL_G3DMgrLoadResources(manager, i, setup, manager->heapId);
-            GFL_G3DMgrLoadActors(manager, i, setup, manager->heapId);
+            GFL_G3DManagerLoadResources(manager, i, setup, manager->heapId);
+            GFL_G3DManagerLoadActors(manager, i, setup, manager->heapId);
             return i;
         }
         firstResource = manager->scenes[i].firstResource + manager->scenes[i].resourceCount;
         firstActor = manager->scenes[i].firstActor + manager->scenes[i].actorCount;
     }
-    return G3D_MGR_SCENE_NONE;
+    return G3D_MANAGER_SCENE_NONE;
 }
 
 u16 GFL_G3DMgrNewSceneFast(G3DManager *manager, const G3DSceneSetup *setup) {
@@ -97,20 +97,20 @@ u16 GFL_G3DMgrNewSceneFast(G3DManager *manager, const G3DSceneSetup *setup) {
     u16 firstActor = 0;
     int i;
 
-    for (i = 0; i < G3D_MGR_SCENE_MAX; i++) {
-        if (manager->scenes[i].firstResource == G3D_MGR_SCENE_NONE) {
+    for (i = 0; i < G3D_MANAGER_SCENE_MAX; i++) {
+        if (manager->scenes[i].firstResource == G3D_MANAGER_SCENE_NONE) {
             manager->scenes[i].firstResource = firstResource;
             manager->scenes[i].resourceCount = setup->resourceCount;
             manager->scenes[i].firstActor = firstActor;
             manager->scenes[i].actorCount = setup->actorCount;
-            GFL_G3DMgrLoadResources(manager, i, setup, manager->heapId);
-            GFL_G3DMgrLoadActorsFast(manager, i, setup, manager->heapId);
+            GFL_G3DManagerLoadResources(manager, i, setup, manager->heapId);
+            GFL_G3DManagerLoadActorsFast(manager, i, setup, manager->heapId);
             return i;
         }
         firstResource = manager->scenes[i].firstResource + manager->scenes[i].resourceCount;
         firstActor = manager->scenes[i].firstActor + manager->scenes[i].actorCount;
     }
-    return G3D_MGR_SCENE_NONE;
+    return G3D_MANAGER_SCENE_NONE;
 }
 
 u16 GFL_G3DMgrNewSceneFastEx(G3DManager *manager, const G3DSceneSetup *setup, ArcTool *arc) {
@@ -118,69 +118,70 @@ u16 GFL_G3DMgrNewSceneFastEx(G3DManager *manager, const G3DSceneSetup *setup, Ar
     u16 firstActor = 0;
     int i;
 
-    for (i = 0; i < G3D_MGR_SCENE_MAX; i++) {
-        if (manager->scenes[i].firstResource == G3D_MGR_SCENE_NONE) {
+    for (i = 0; i < G3D_MANAGER_SCENE_MAX; i++) {
+        if (manager->scenes[i].firstResource == G3D_MANAGER_SCENE_NONE) {
             manager->scenes[i].firstResource = firstResource;
             manager->scenes[i].resourceCount = setup->resourceCount;
             manager->scenes[i].firstActor = firstActor;
             manager->scenes[i].actorCount = setup->actorCount;
-            GFL_G3DMgrProcessArcLoadReq(manager, i, setup, manager->heapId, arc);
-            GFL_G3DMgrLoadActorsFast(manager, i, setup, manager->heapId);
+            GFL_G3DManagerProcessArcLoadRequest(manager, i, setup, manager->heapId, arc);
+            GFL_G3DManagerLoadActorsFast(manager, i, setup, manager->heapId);
             return i;
         }
         firstResource = manager->scenes[i].firstResource + manager->scenes[i].resourceCount;
         firstActor = manager->scenes[i].firstActor + manager->scenes[i].actorCount;
     }
-    return G3D_MGR_SCENE_NONE;
+    return G3D_MANAGER_SCENE_NONE;
 }
 
 void GFL_G3DMgrDeleteScene(G3DManager *manager, u16 scene) {
-    GFL_G3DMgrFreeSceneActors(manager, scene);
-    GFL_G3DMgrFreeSceneResources(manager, scene);
-    manager->scenes[scene].firstResource = G3D_MGR_SCENE_NONE;
-    manager->scenes[scene].resourceCount = G3D_MGR_SCENE_NONE;
-    manager->scenes[scene].firstActor = G3D_MGR_SCENE_NONE;
-    manager->scenes[scene].actorCount = G3D_MGR_SCENE_NONE;
+    GFL_G3DManagerFreeSceneActors(manager, scene);
+    GFL_G3DManagerFreeSceneResources(manager, scene);
+    manager->scenes[scene].firstResource = G3D_MANAGER_SCENE_NONE;
+    manager->scenes[scene].resourceCount = G3D_MANAGER_SCENE_NONE;
+    manager->scenes[scene].firstActor = G3D_MANAGER_SCENE_NONE;
+    manager->scenes[scene].actorCount = G3D_MANAGER_SCENE_NONE;
 }
 
-static inline void G3DMgr_ReadResource(G3DManager *manager, const G3DSceneResourceSetup *setup,
-                                       G3DResource **resource) {
+static inline void G3DManager_ReadResource(G3DManager *manager, const G3DSceneResourceSetup *setup,
+                                           G3DResource **resource) {
     switch (setup->type) {
     case G3D_SCENE_RES_ARCSYS:
         *resource = GFL_G3DSysReadArcSysResource(setup->arcId, setup->fileId);
         break;
-    case G3D_SCENE_RES_FS:
-        *resource = GFL_G3DSysReadFSResource((const char *)setup->arcId, setup->fileId);
+    case G3D_SCENE_RESOURCE_FS:
+        *resource = GFL_G3DSystemReadFSResource((const char *)setup->arcId, setup->fileId);
         break;
-    case G3D_SCENE_RES_ARCSYS_MGRHEAP: {
+    case G3D_SCENE_RESOURCE_ARCSYS_MGRHEAP: {
         G3DResource *res = GFL_HeapAllocate(manager->heapId, GFL_G3DResGetAllocSize(), FALSE, "g3d_util.c", 342);
 
         GFL_G3DResSetup(res, GFL_ArcSysReadHeapNew(setup->arcId, setup->fileId, manager->heapId));
         *resource = res;
         break;
     }
-    case G3D_SCENE_RES_FS_MGRHEAP: {
+    case G3D_SCENE_RESOURCE_FS_MGRHEAP: {
         G3DResource *res = GFL_HeapAllocate(manager->heapId, GFL_G3DResGetAllocSize(), FALSE, "g3d_util.c", 355);
 
-        GFL_G3DResSetup(res, GFL_ArcSysReadHeapNewDirect((const char *)setup->arcId, setup->fileId, manager->heapId));
+        GFL_G3DResSetup(res,
+                        GFL_ArcSystemReadHeapNewDirect((const char *)setup->arcId, setup->fileId, manager->heapId));
         *resource = res;
         break;
     }
     }
 }
 
-static void GFL_G3DMgrLoadResources(G3DManager *manager, u16 scene, const G3DSceneSetup *setup, HeapID heapId) {
+static void GFL_G3DManagerLoadResources(G3DManager *manager, u16 scene, const G3DSceneSetup *setup, HeapID heapId) {
     u16 firstResource = manager->scenes[scene].firstResource;
     u16 count = manager->scenes[scene].resourceCount;
     int i;
 
     for (i = 0; i < count; i++) {
-        G3DMgr_ReadResource(manager, &setup->resources[i], &manager->resources[firstResource + i]);
+        G3DManager_ReadResource(manager, &setup->resources[i], &manager->resources[firstResource + i]);
     }
 }
 
-static void GFL_G3DMgrProcessArcLoadReq(G3DManager *manager, u16 scene, const G3DSceneSetup *setup, HeapID heapId,
-                                        ArcTool *arc) {
+static void GFL_G3DManagerProcessArcLoadRequest(G3DManager *manager, u16 scene, const G3DSceneSetup *setup,
+                                                HeapID heapId, ArcTool *arc) {
 
     u16 count = manager->scenes[scene].resourceCount;
     u16 firstResource = manager->scenes[scene].firstResource;
@@ -191,7 +192,7 @@ static void GFL_G3DMgrProcessArcLoadReq(G3DManager *manager, u16 scene, const G3
     }
 }
 
-static void GFL_G3DMgrFreeSceneResources(G3DManager *manager, u16 scene) {
+static void GFL_G3DManagerFreeSceneResources(G3DManager *manager, u16 scene) {
 
     u16 firstResource = manager->scenes[scene].firstResource;
     u16 count = manager->scenes[scene].resourceCount;
@@ -211,23 +212,23 @@ static void GFL_G3DMgrFreeSceneResources(G3DManager *manager, u16 scene) {
 }
 
 // The scene's resource, which the actor takes without a copy
-static inline G3DResource *G3DMgr_UseResource(G3DManager *manager, u16 firstResource, u16 index) {
+static inline G3DResource *G3DManager_UseResource(G3DManager *manager, u16 firstResource, u16 index) {
     manager->resourceUsed[firstResource + index] = TRUE;
     return manager->resources[firstResource + index];
 }
 
 // The scene's resource for an actor, or a copy of it if another actor has taken it, returning whether it is a copy
-static inline BOOL G3DMgr_TakeResource(G3DManager *manager, u16 firstResource, u16 index, const G3DSceneSetup *setup,
-                                       G3DResource **resource) {
+static inline BOOL G3DManager_TakeResource(G3DManager *manager, u16 firstResource, u16 index,
+                                           const G3DSceneSetup *setup, G3DResource **resource) {
     if (manager->resourceUsed[firstResource + index] == TRUE) {
-        G3DMgr_ReadResource(manager, &setup->resources[index], resource);
+        G3DManager_ReadResource(manager, &setup->resources[index], resource);
         return TRUE;
     }
-    *resource = G3DMgr_UseResource(manager, firstResource, index);
+    *resource = G3DManager_UseResource(manager, firstResource, index);
     return FALSE;
 }
 
-static void GFL_G3DMgrLoadActors(G3DManager *manager, u16 scene, const G3DSceneSetup *setup, HeapID heapId) {
+static void GFL_G3DManagerLoadActors(G3DManager *manager, u16 scene, const G3DSceneSetup *setup, HeapID heapId) {
     u16 firstResource = manager->scenes[scene].firstResource;
     u16 firstActor = manager->scenes[scene].firstActor;
     u16 count = manager->scenes[scene].actorCount;
@@ -241,13 +242,14 @@ static void GFL_G3DMgrLoadActors(G3DManager *manager, u16 scene, const G3DSceneS
         G3DAnimation **animations;
         int j;
 
-        if (G3DMgr_TakeResource(manager, firstResource, actorSetup->modelResource, setup, &mdlResource) == TRUE) {
+        if (G3DManager_TakeResource(manager, firstResource, actorSetup->modelResource, setup, &mdlResource) == TRUE) {
             manager->actorFlags[firstActor + i] |= G3D_ACTOR_OWN_MODEL;
         }
         if (actorSetup->texResource != actorSetup->modelResource) {
             if (GFL_G3DResCheckType(manager->resources[firstResource + actorSetup->texResource], G3D_RES_CHECK_MDL) ==
                 TRUE) {
-                if (G3DMgr_TakeResource(manager, firstResource, actorSetup->texResource, setup, &texResource) == TRUE) {
+                if (G3DManager_TakeResource(manager, firstResource, actorSetup->texResource, setup, &texResource) ==
+                    TRUE) {
                     manager->actorFlags[firstActor + i] |= G3D_ACTOR_OWN_TEXTURE;
                     GFL_G3DResUploadTexData(texResource);
                 }
@@ -257,7 +259,7 @@ static void GFL_G3DMgrLoadActors(G3DManager *manager, u16 scene, const G3DSceneS
             }
         } else {
             texResource = mdlResource;
-            if (!GFL_G3DResIsTexUploadDone(mdlResource)) {
+            if (!GFL_G3DResourceIsTexUploadDone(mdlResource)) {
                 GFL_G3DResUploadTexData(mdlResource);
             }
         }
@@ -265,14 +267,14 @@ static void GFL_G3DMgrLoadActors(G3DManager *manager, u16 scene, const G3DSceneS
         animations = GFL_HeapAllocate(HEAPID_TAIL(heapId), actorSetup->animationCount * sizeof(G3DAnimation *), TRUE,
                                       "g3d_util.c", 534);
         for (j = 0; j < actorSetup->animationCount; j++) {
-            const G3DSceneAnimationSetup *anmSetup = &actorSetup->animations[j];
+            const G3DSceneAnimationSetup *animSetup = &actorSetup->animations[j];
             G3DAnimation *animation;
 
-            if (anmSetup->resource == 0xff) {
+            if (animSetup->resource == 0xff) {
                 animation = NULL;
             } else {
                 animation =
-                    GFL_G3DAnmCreate(model, manager->resources[firstResource + anmSetup->resource], anmSetup->index);
+                    GFL_G3DAnmCreate(model, manager->resources[firstResource + animSetup->resource], animSetup->index);
             }
             animations[j] = animation;
         }
@@ -281,7 +283,7 @@ static void GFL_G3DMgrLoadActors(G3DManager *manager, u16 scene, const G3DSceneS
     }
 }
 
-static void GFL_G3DMgrLoadActorsFast(G3DManager *manager, u16 scene, const G3DSceneSetup *setup, HeapID heapId) {
+static void GFL_G3DManagerLoadActorsFast(G3DManager *manager, u16 scene, const G3DSceneSetup *setup, HeapID heapId) {
     u16 firstResource = manager->scenes[scene].firstResource;
     u16 firstActor = manager->scenes[scene].firstActor;
     u16 count = manager->scenes[scene].actorCount;
@@ -295,18 +297,18 @@ static void GFL_G3DMgrLoadActorsFast(G3DManager *manager, u16 scene, const G3DSc
         G3DAnimation **animations;
         int j;
 
-        mdlResource = G3DMgr_UseResource(manager, firstResource, actorSetup->modelResource);
+        mdlResource = G3DManager_UseResource(manager, firstResource, actorSetup->modelResource);
         if (actorSetup->texResource != actorSetup->modelResource) {
             if (GFL_G3DResCheckType(manager->resources[firstResource + actorSetup->texResource], G3D_RES_CHECK_MDL) ==
                 TRUE) {
-                texResource = G3DMgr_UseResource(manager, firstResource, actorSetup->texResource);
+                texResource = G3DManager_UseResource(manager, firstResource, actorSetup->texResource);
             } else {
                 texResource = manager->resources[firstResource + actorSetup->texResource];
                 GFL_G3DResUploadTexData(texResource);
             }
         } else {
             texResource = mdlResource;
-            if (!GFL_G3DResIsTexUploadDone(mdlResource)) {
+            if (!GFL_G3DResourceIsTexUploadDone(mdlResource)) {
                 GFL_G3DResUploadTexData(mdlResource);
             }
         }
@@ -314,14 +316,14 @@ static void GFL_G3DMgrLoadActorsFast(G3DManager *manager, u16 scene, const G3DSc
         animations = GFL_HeapAllocate(HEAPID_TAIL(heapId), actorSetup->animationCount * sizeof(G3DAnimation *), TRUE,
                                       "g3d_util.c", 609);
         for (j = 0; j < actorSetup->animationCount; j++) {
-            const G3DSceneAnimationSetup *anmSetup = &actorSetup->animations[j];
+            const G3DSceneAnimationSetup *animSetup = &actorSetup->animations[j];
             G3DAnimation *animation;
 
-            if (anmSetup->resource == 0xff) {
+            if (animSetup->resource == 0xff) {
                 animation = NULL;
             } else {
                 animation =
-                    GFL_G3DAnmCreate(model, manager->resources[firstResource + anmSetup->resource], anmSetup->index);
+                    GFL_G3DAnmCreate(model, manager->resources[firstResource + animSetup->resource], animSetup->index);
             }
             animations[j] = animation;
         }
@@ -330,7 +332,7 @@ static void GFL_G3DMgrLoadActorsFast(G3DManager *manager, u16 scene, const G3DSc
     }
 }
 
-static void GFL_G3DMgrFreeSceneActors(G3DManager *manager, u16 scene) {
+static void GFL_G3DManagerFreeSceneActors(G3DManager *manager, u16 scene) {
 
     u16 firstActor = manager->scenes[scene].firstActor;
     u16 count = manager->scenes[scene].actorCount;

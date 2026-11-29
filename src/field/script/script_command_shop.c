@@ -230,8 +230,8 @@ typedef struct {
     PrintQueue *printQueue;
     TCBExManager *tcbManager;
     PrintStream *printStream;
-    ClActUnit *clactUnit;
-    ClActor *actors[5];
+    CellActorUnit *clactUnit;
+    CellActor *actors[5];
     ShopClActRes res[3];
     ArcTool *iconArc;
     u16 item;

@@ -41,7 +41,7 @@ typedef struct {
 static void SubLcd_HeroAnimSet(SubLcdHeroDemo *demo, int seq);
 static void SubLcd_HeroDemoTask(TCB *tcb, void *data);
 static void SubLcd_ReturnHeroDemoTask(TCB *tcb, void *data);
-static void SubLcd_ActPos(ClActor *act, int x, int y);
+static void SubLcd_ActPos(CellActor *act, int x, int y);
 static int SubLcd_ObjAnimBase(int index);
 static void SubLcd_FieldObjLoad(WorldTradeWork *wk);
 static void SubLcd_FieldObjTrans(NNSG2dCharacterData **charData, NNSG2dPaletteData *pltt, int index, int trainerType,
@@ -232,7 +232,7 @@ static void SubLcd_ReturnHeroDemoTask(TCB *tcb, void *data) {
     }
 }
 
-static void SubLcd_ActPos(ClActor *act, int x, int y) {
+static void SubLcd_ActPos(CellActor *act, int x, int y) {
     ClActorPos pos;
 
     pos.x = x;

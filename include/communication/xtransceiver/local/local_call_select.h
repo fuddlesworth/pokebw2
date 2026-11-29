@@ -21,7 +21,7 @@ enum {
 struct LocalTvtCallSelectSetup {
     RivalDataSave *rival;
     LocalTvtMessage *message;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     MsgData *msgData;
     // The messages of the names
     u32 names[LOCAL_TVT_SELECT_MAX];

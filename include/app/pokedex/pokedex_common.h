@@ -153,7 +153,7 @@ void PokedexCommon_WipeIn(HeapID heapId);
 void PokedexCommon_WipeOut(HeapID heapId);
 // Scrolls two BGs by a pixel every four frames
 void PokedexCommon_ScrollBGs(u8 bg1, u8 bg2, int *timer);
-ClActor *PokedexCommon_CreateActor(ClActUnit *unit, const PokedexActorTemplate *template, HeapID heapId);
+CellActor *PokedexCommon_CreateActor(CellActorUnit *unit, const PokedexActorTemplate *template, HeapID heapId);
 // The species of the habitat that the player chose, for the season and the kind of habitat that it shows. Returns
 // their number
 u32 PokedexCommon_LoadHabitatSpecies(PokeDexSave *pokedex, PokedexHabitatSave *habitat, u16 **list, HeapID heapId);

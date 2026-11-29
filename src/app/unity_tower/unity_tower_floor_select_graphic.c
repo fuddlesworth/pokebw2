@@ -22,7 +22,7 @@ typedef struct {
 } UnSelectBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } UnSelectClAct;
 
 typedef struct {
@@ -52,7 +52,7 @@ static void UnSelectClAct_Init(UnSelectClAct *clact, const BGSysVRAMConfig *vram
 static void UnSelectClAct_Free(UnSelectClAct *clact);
 static void UnSelectClAct_Update(UnSelectClAct *clact);
 static void UnSelectClAct_VBlank(UnSelectClAct *clact);
-static ClActUnit *UnSelectClAct_GetUnit(UnSelectClAct *clact);
+static CellActorUnit *UnSelectClAct_GetUnit(UnSelectClAct *clact);
 static void UnSelectG3dSys_Init(UnSelectG3dSys *g3d, HeapID heapId);
 static void UnSelectG3dSys_Free(UnSelectG3dSys *g3d);
 
@@ -175,7 +175,7 @@ void UnSelectGraphic_Update(UnSelectGraphic *graphic) {
     UnSelectBG_Update(&graphic->bg);
 }
 
-ClActUnit *UnSelectGraphic_GetClActUnit(UnSelectGraphic *graphic) {
+CellActorUnit *UnSelectGraphic_GetClActUnit(UnSelectGraphic *graphic) {
     return UnSelectClAct_GetUnit(&graphic->clact);
 }
 
@@ -241,7 +241,7 @@ static void UnSelectClAct_VBlank(UnSelectClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *UnSelectClAct_GetUnit(UnSelectClAct *clact) {
+static CellActorUnit *UnSelectClAct_GetUnit(UnSelectClAct *clact) {
     return clact->unit;
 }
 

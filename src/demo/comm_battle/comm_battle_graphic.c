@@ -25,7 +25,7 @@ typedef struct {
 } CommBtlDemoBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } CommBtlDemoClAct;
 
 typedef struct {
@@ -55,7 +55,7 @@ static void CommBtlDemoClAct_Init(CommBtlDemoClAct *clact, const BGSysVRAMConfig
 static void CommBtlDemoClAct_Free(CommBtlDemoClAct *clact);
 static void CommBtlDemoClAct_Update(CommBtlDemoClAct *clact);
 static void CommBtlDemoClAct_VBlank(CommBtlDemoClAct *clact);
-static ClActUnit *CommBtlDemoClAct_GetUnit(CommBtlDemoClAct *clact);
+static CellActorUnit *CommBtlDemoClAct_GetUnit(CommBtlDemoClAct *clact);
 static void CommBtlDemoG3dSys_Init(CommBtlDemoG3dSys *g3d, HeapID heapId);
 static void CommBtlDemoG3dSys_Free(CommBtlDemoG3dSys *g3d);
 static void CommBtlDemoG3dSys_Begin(CommBtlDemoG3dSys *g3d);
@@ -187,7 +187,7 @@ void CommBtlDemoGraphic_End3D(CommBtlDemoGraphic *graphic) {
     CommBtlDemoG3dSys_End(&graphic->g3d);
 }
 
-ClActUnit *CommBtlDemoGraphic_GetClActUnit(CommBtlDemoGraphic *graphic) {
+CellActorUnit *CommBtlDemoGraphic_GetClActUnit(CommBtlDemoGraphic *graphic) {
     return CommBtlDemoClAct_GetUnit(&graphic->clact);
 }
 
@@ -253,7 +253,7 @@ static void CommBtlDemoClAct_VBlank(CommBtlDemoClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *CommBtlDemoClAct_GetUnit(CommBtlDemoClAct *clact) {
+static CellActorUnit *CommBtlDemoClAct_GetUnit(CommBtlDemoClAct *clact) {
     return clact->unit;
 }
 

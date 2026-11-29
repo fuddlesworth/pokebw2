@@ -430,7 +430,7 @@ void FieldAcmdSyncBillboardPos(FieldActor *actor) {
     u32 idx = FldAct_GetBillboardActorIdx(actor, 0);
 
     if (idx != BILLBOARD_ACTOR_NONE) {
-        BillboardActorSys *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
+        BillboardActorSystem *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
 
         CopyActorPosAllAdd(actor, &pos);
         pos.y += Field_GetActorYOffset(GetMMSysField(GetActorMModelSystem(actor)));
@@ -2206,7 +2206,7 @@ static BOOL FieldAcmdTCB_AnimeWaitEndFaceDownInit(FieldActor *actor) {
 }
 
 static BOOL FieldAcmdTCB_AnimeWaitEndFaceDown(FieldActor *actor) {
-    BillboardActorSys *billboardActor =
+    BillboardActorSystem *billboardActor =
         FieldBillboardActor_GetBillboardActorSys(FldActSys_GetFieldBillboardActor(GetActorMModelSystem(actor)));
     u32 billboardActorIdx;
     u16 cmd;

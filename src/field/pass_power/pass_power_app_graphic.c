@@ -21,7 +21,7 @@ typedef struct {
 } GPowerAppBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } GPowerAppClAct;
 
 struct GPowerAppGraphic {
@@ -47,7 +47,7 @@ static void GPowerAppClAct_Init(GPowerAppClAct *clact, const BGSysVRAMConfig *vr
 static void GPowerAppClAct_Free(GPowerAppClAct *clact);
 static void GPowerAppClAct_Update(GPowerAppClAct *clact);
 static void GPowerAppClAct_VBlank(GPowerAppClAct *clact);
-static ClActUnit *GPowerAppClAct_GetUnit(GPowerAppClAct *clact);
+static CellActorUnit *GPowerAppClAct_GetUnit(GPowerAppClAct *clact);
 
 static const BGSysLCDConfig sGPowerAppLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 static const ClActSysSetup sGPowerAppClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
@@ -146,7 +146,7 @@ void GPowerAppGraphic_Begin3D(GPowerAppGraphic *graphic) {
 void GPowerAppGraphic_End3D(GPowerAppGraphic *graphic) {
 }
 
-ClActUnit *GPowerAppGraphic_GetClActUnit(GPowerAppGraphic *graphic) {
+CellActorUnit *GPowerAppGraphic_GetClActUnit(GPowerAppGraphic *graphic) {
     return GPowerAppClAct_GetUnit(&graphic->clact);
 }
 
@@ -212,6 +212,6 @@ static void GPowerAppClAct_VBlank(GPowerAppClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *GPowerAppClAct_GetUnit(GPowerAppClAct *clact) {
+static CellActorUnit *GPowerAppClAct_GetUnit(GPowerAppClAct *clact) {
     return clact->unit;
 }

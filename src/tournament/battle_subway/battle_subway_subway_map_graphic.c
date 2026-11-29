@@ -20,7 +20,7 @@ typedef struct {
 } SubwayMapBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } SubwayMapClAct;
 
 typedef struct {

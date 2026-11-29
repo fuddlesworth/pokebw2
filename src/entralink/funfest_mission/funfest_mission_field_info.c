@@ -97,9 +97,9 @@ struct FieldFMissionInfo {
     u32 chars;
     u32 cellAnims;
     u32 palette;
-    ClActUnit *unit;
-    ClActRenderer *renderer;
-    ClActor *actors[FUNFEST_MISSION_ACTOR_COUNT];
+    CellActorUnit *unit;
+    CellActorRenderer *renderer;
+    CellActor *actors[FUNFEST_MISSION_ACTOR_COUNT];
     // Where each actor rests
     ClActorPos positions[FUNFEST_MISSION_ACTOR_COUNT];
     TCBExManager *tasks;
@@ -121,7 +121,7 @@ typedef struct {
 
 static void FieldFMissionInfo_LoadResources(FieldFMissionInfo *info, ArcTool *arc);
 static void FieldFMissionInfo_FreeResources(FieldFMissionInfo *info);
-static ClActor *FieldFMissionInfo_CreateActor(FieldFMissionInfo *info, s16 x, s16 y, u16 sequence, u8 priority);
+static CellActor *FieldFMissionInfo_CreateActor(FieldFMissionInfo *info, s16 x, s16 y, u16 sequence, u8 priority);
 static void FieldFMissionInfo_CreateActors(FieldFMissionInfo *info);
 static void FieldFMissionInfo_DeleteActors(FieldFMissionInfo *info);
 static void FieldFMissionInfo_SetActorsVisible(FieldFMissionInfo *info, BOOL visible);
@@ -221,9 +221,9 @@ static void FieldFMissionInfo_FreeResources(FieldFMissionInfo *info) {
     ClActUnit_Delete(info->unit);
 }
 
-static ClActor *FieldFMissionInfo_CreateActor(FieldFMissionInfo *info, s16 x, s16 y, u16 sequence, u8 priority) {
+static CellActor *FieldFMissionInfo_CreateActor(FieldFMissionInfo *info, s16 x, s16 y, u16 sequence, u8 priority) {
     ClActorSetup setup;
-    ClActor *actor;
+    CellActor *actor;
 
     setup.x = x;
     setup.y = y;

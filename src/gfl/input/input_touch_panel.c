@@ -378,7 +378,7 @@ void GFL_HIDClearTouchState(SystemUI *ui) {
     tp->heldNext = 0;
 }
 
-void GFL_HIDSetTouchPos(SystemUI *ui, u16 x, u16 y, u16 x30, u16 y30) {
+void GFL_HIDSetTouchPosition(SystemUI *ui, u16 x, u16 y, u16 x30, u16 y30) {
     TouchpadManager *tp = getTouchpadBlock();
 
     tp->x30 = x30;

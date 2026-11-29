@@ -403,7 +403,7 @@ static void ApplyInputHook(SystemUI *ui) {
         GFL_HIDSetPressedKeys(ui, state.pressed, state30.pressed);
         GFL_HIDSetHeldKeys(ui, state.held, state30.held);
         GFL_HIDSetTypedKeys(ui, state.typed, state30.typed);
-        GFL_HIDSetTouchPos(ui, state.touchX, state.touchY, state30.touchX, state30.touchY);
+        GFL_HIDSetTouchPosition(ui, state.touchX, state.touchY, state30.touchX, state30.touchY);
         GFL_HIDSetTouchPressed(ui, state.touchPressed, state30.touchPressed);
         GFL_HIDSetTouchHeld(ui, state.touchHeld, state30.touchHeld);
     }

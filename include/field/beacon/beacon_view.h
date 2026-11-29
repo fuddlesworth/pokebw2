@@ -198,11 +198,11 @@ typedef struct {
     u16 trainerId;
     s16 x;
     s16 y;
-    ClActor *base;
-    ClActor *trainer;
-    ClActor *icon;
-    ClActor *medal;
-    ClActor *digits[BEACON_VIEW_PANEL_DIGITS];
+    CellActor *base;
+    CellActor *trainer;
+    CellActor *icon;
+    CellActor *medal;
+    CellActor *digits[BEACON_VIEW_PANEL_DIGITS];
     BeaconViewOam oam;
     StrBuf *greeting;
     StrBuf *name;
@@ -308,14 +308,14 @@ typedef struct BeaconViewWork {
     StrBuf *strExpand;
     StrBuf *strMessage;
     BmpOamSys *bmpOam;
-    ClActUnit *clUnit;
-    ClActRenderer *renderer;
+    CellActorUnit *clUnit;
+    CellActorRenderer *renderer;
     u32 padding130;
     BeaconViewRes res[BEACON_VIEW_RES_COUNT];
     BeaconViewWinSlot wins[BEACON_VIEW_WIN_COUNT];
     BeaconViewOam countOam;
     BeaconViewPanel panels[BEACON_VIEW_PANEL_MAX];
-    ClActor *actors[BEACON_VIEW_ACTOR_COUNT];
+    CellActor *actors[BEACON_VIEW_ACTOR_COUNT];
     // How many players the player has passed by
     u32 passerbyCount;
     BeaconViewChars iconChars[BEACON_VIEW_ICON_CHARS];

@@ -112,7 +112,7 @@ typedef struct {
 } IrcRankingBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
     u32 reserved[4];
 } IrcRankingClAct;
 
@@ -126,7 +126,7 @@ typedef struct {
 typedef struct {
     const IrcRankingEntry *entry;
     GFLBitmap *bitmap;
-    ClActor *icons[2];
+    CellActor *icons[2];
     s16 iconY[2];
     u32 iconChars;
     u32 iconCellAnims;
@@ -270,15 +270,15 @@ static void IrcRankingClAct_Init(IrcRankingClAct *clact, const BGSysVRAMConfig *
 static void IrcRankingClAct_Free(IrcRankingClAct *clact);
 static void IrcRankingClAct_Update(IrcRankingClAct *clact);
 static void IrcRankingClAct_VBlank(IrcRankingClAct *clact);
-static ClActUnit *IrcRankingClAct_GetUnit(IrcRankingClAct *clact);
+static CellActorUnit *IrcRankingClAct_GetUnit(IrcRankingClAct *clact);
 static void IrcRankingGraphic_Create(IrcRankingGraphic *graphic, GameData *gameData, HeapID heapId);
 static void IrcRankingGraphic_Free(IrcRankingGraphic *graphic);
 static void IrcRankingGraphic_Update(IrcRankingGraphic *graphic);
 static IrcRankingBG *IrcRankingGraphic_GetBG(IrcRankingGraphic *graphic);
-static ClActUnit *IrcRankingGraphic_GetUnit(IrcRankingGraphic *graphic);
+static CellActorUnit *IrcRankingGraphic_GetUnit(IrcRankingGraphic *graphic);
 static void IrcRankingGraphic_VBlank(TCB *tcb, void *data);
-static void IrcRankingList_Init(IrcRankingList *list, u8 bg1, u8 bg2, u8 bg5, u8 bg6, IrcRankingBG *bg, ClActUnit *unit,
-                                MsgData *msgData, IrcRankingData *ranking, HeapID heapId);
+static void IrcRankingList_Init(IrcRankingList *list, u8 bg1, u8 bg2, u8 bg5, u8 bg6, IrcRankingBG *bg,
+                                CellActorUnit *unit, MsgData *msgData, IrcRankingData *ranking, HeapID heapId);
 static void IrcRankingList_Free(IrcRankingList *list);
 static void IrcRankingList_Settle(IrcRankingList *list);
 static void IrcRankingList_Move(IrcRankingList *list, s16 delta);
@@ -288,7 +288,7 @@ static s16 IrcRankingList_GetScrollMax(IrcRankingList *list);
 static void IrcRankingList_Redraw(IrcRankingList *list);
 static void IrcRankingList_Transfer(IrcRankingList *list);
 static void IrcRankingList_VBlank(TCB *tcb, void *data);
-static void IrcRankingRow_Init(IrcRankingRow *row, const IrcRankingEntry *entry, ClActUnit *unit, u32 mainPalette,
+static void IrcRankingRow_Init(IrcRankingRow *row, const IrcRankingEntry *entry, CellActorUnit *unit, u32 mainPalette,
                                u32 subPalette, MsgData *msgData, Font *font, WordSet *wordSet,
                                const IrcRankingScreens *screens, s16 mainY, s16 subY, HeapID heapId);
 static void IrcRankingRow_Free(IrcRankingRow *row);
@@ -731,7 +731,7 @@ static void IrcRankingClAct_VBlank(IrcRankingClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *IrcRankingClAct_GetUnit(IrcRankingClAct *clact) {
+static CellActorUnit *IrcRankingClAct_GetUnit(IrcRankingClAct *clact) {
     return clact->unit;
 }
 
@@ -767,7 +767,7 @@ static IrcRankingBG *IrcRankingGraphic_GetBG(IrcRankingGraphic *graphic) {
     return &graphic->bg;
 }
 
-static ClActUnit *IrcRankingGraphic_GetUnit(IrcRankingGraphic *graphic) {
+static CellActorUnit *IrcRankingGraphic_GetUnit(IrcRankingGraphic *graphic) {
     return IrcRankingClAct_GetUnit(&graphic->clact);
 }
 
@@ -778,8 +778,8 @@ static void IrcRankingGraphic_VBlank(TCB *tcb, void *data) {
     IrcRankingClAct_VBlank(&graphic->clact);
 }
 
-static void IrcRankingList_Init(IrcRankingList *list, u8 bg1, u8 bg2, u8 bg5, u8 bg6, IrcRankingBG *bg, ClActUnit *unit,
-                                MsgData *msgData, IrcRankingData *ranking, HeapID heapId) {
+static void IrcRankingList_Init(IrcRankingList *list, u8 bg1, u8 bg2, u8 bg5, u8 bg6, IrcRankingBG *bg,
+                                CellActorUnit *unit, MsgData *msgData, IrcRankingData *ranking, HeapID heapId) {
     ArcTool *arc;
     u32 i;
 
@@ -1006,7 +1006,7 @@ static void IrcRankingList_VBlank(TCB *tcb, void *data) {
     }
 }
 
-static void IrcRankingRow_Init(IrcRankingRow *row, const IrcRankingEntry *entry, ClActUnit *unit, u32 mainPalette,
+static void IrcRankingRow_Init(IrcRankingRow *row, const IrcRankingEntry *entry, CellActorUnit *unit, u32 mainPalette,
                                u32 subPalette, MsgData *msgData, Font *font, WordSet *wordSet,
                                const IrcRankingScreens *screens, s16 mainY, s16 subY, HeapID heapId) {
     StrBuf *rankFormat;

@@ -29,7 +29,7 @@ void LocalTvtSeq_End(LocalTvtSeq *seq);
 // The list of the party on the lower screen, of which the player picks a Pokémon
 struct LocalTvtPokeSelectSetup {
     LocalTvtMessage *message;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     PokeParty *party;
 };
 
@@ -51,7 +51,7 @@ PartyPkm *LocalTvtPokeSelect_GetPkm(LocalTvtPokeSelect *select);
 // The menu of topics on the lower screen
 struct LocalTvtMenuSetup {
     LocalTvtMessage *message;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     MsgData *msgData;
     u32 items[LOCAL_TVT_TOPIC_MAX];
     u32 count;
@@ -66,7 +66,7 @@ u32 LocalTvtMenu_GetSelected(LocalTvtMenu *menu);
 
 // The touch bar of the lower screen with its return button, which the B button presses as well
 
-LocalTvtReturnBar *LocalTvtReturnBar_Create(ClActUnit *unit, HeapID heapId);
+LocalTvtReturnBar *LocalTvtReturnBar_Create(CellActorUnit *unit, HeapID heapId);
 void LocalTvtReturnBar_Free(LocalTvtReturnBar *bar);
 void LocalTvtReturnBar_Main(LocalTvtReturnBar *bar);
 BOOL LocalTvtReturnBar_IsPressed(LocalTvtReturnBar *bar);

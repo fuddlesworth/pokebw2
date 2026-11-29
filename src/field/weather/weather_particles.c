@@ -382,7 +382,7 @@ static void Flake_Add(WeatherTask *task, int count, HeapID heapId) {
         do {
             WeatherObj *obj = WeatherTask_AddParticle(task, heapId);
             Flake *flake;
-            ClActor *actor;
+            CellActor *actor;
             ClActorPos pos;
 
             if (obj == NULL) {
@@ -507,7 +507,7 @@ static BOOL Blizzard_Exit(WeatherTask *task, u32 arg, HeapID heapId) {
 
 static void BlizzardFlake_Move(WeatherObj *obj) {
     BlizzardFlake *flake = WeatherTask_GetParticleWork(obj);
-    ClActor *actor = WeatherTask_GetParticleActor(obj);
+    CellActor *actor = WeatherTask_GetParticleActor(obj);
     ClActorPos pos;
 
     ClActor_GetSurfacePos(actor, &pos, 0);
@@ -544,7 +544,7 @@ static void Blizzard_AddFlakes(WeatherTask *task, int count, HeapID heapId) {
     for (i = 0; i < count; i++) {
         WeatherObj *obj = WeatherTask_AddParticle(task, heapId);
         BlizzardFlake *flake;
-        ClActor *actor;
+        CellActor *actor;
         int size;
         ClActorPos pos;
 
@@ -683,7 +683,7 @@ static BOOL Flutter_Exit(WeatherTask *task, u32 arg, HeapID heapId) {
 
 static void FlutterFlake_Move(WeatherObj *obj) {
     FlutterFlake *flake = WeatherTask_GetParticleWork(obj);
-    ClActor *actor = WeatherTask_GetParticleActor(obj);
+    CellActor *actor = WeatherTask_GetParticleActor(obj);
     ClActorPos pos;
 
     WeatherTask_GetParticlePos(obj, &pos);
@@ -734,7 +734,7 @@ static void Flutter_AddFlakes(WeatherTask *task, int count, HeapID heapId) {
     for (i = 0; i < count; i++) {
         WeatherObj *obj = WeatherTask_AddParticle(task, heapId);
         FlutterFlake *flake;
-        ClActor *actor;
+        CellActor *actor;
         u32 seed;
         int kind;
         int m;
@@ -884,7 +884,7 @@ static void Speck_Add(WeatherTask *task, int count, HeapID heapId) {
         int a;
         int b;
         Speck *speck;
-        ClActor *actor;
+        CellActor *actor;
         int frame;
         int low;
         int high;

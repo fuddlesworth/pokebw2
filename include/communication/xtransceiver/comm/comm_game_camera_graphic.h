@@ -10,6 +10,6 @@
 
 CtvtGameCamGraphic *CtvtGameCamGraphic_Create(u32 layout, HeapID heapId);
 void CtvtGameCamGraphic_Free(CtvtGameCamGraphic *graphic);
-ClActUnit *CtvtGameCamGraphic_GetClActUnit(CtvtGameCamGraphic *graphic);
+CellActorUnit *CtvtGameCamGraphic_GetClActUnit(CtvtGameCamGraphic *graphic);
 
 #endif // POKEBW2_COMMUNICATION_XTRANSCEIVER_COMM_COMM_GAME_CAMERA_GRAPHIC_H

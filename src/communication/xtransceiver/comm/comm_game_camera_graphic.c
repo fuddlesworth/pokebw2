@@ -20,7 +20,7 @@ typedef struct {
 } CtvtGameCamBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } CtvtGameCamClAct;
 
 struct CtvtGameCamGraphic {
@@ -40,7 +40,7 @@ static void CtvtGameCamBG_Init(CtvtGameCamBG *bg, HeapID heapId);
 static void CtvtGameCamBG_Free(CtvtGameCamBG *bg);
 static void CtvtGameCamClAct_Init(CtvtGameCamClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
 static void CtvtGameCamClAct_Free(CtvtGameCamClAct *clact);
-static ClActUnit *CtvtGameCamClAct_GetUnit(CtvtGameCamClAct *clact);
+static CellActorUnit *CtvtGameCamClAct_GetUnit(CtvtGameCamClAct *clact);
 
 static const BGSysLCDConfig sCtvtGameCamLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_3, GX_BGMODE_3, GX_BG0_AS_2D };
 static const ClActSysSetup sCtvtGameCamClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
@@ -125,7 +125,7 @@ void CtvtGameCamGraphic_Free(CtvtGameCamGraphic *graphic) {
     GFL_HeapFree(graphic);
 }
 
-ClActUnit *CtvtGameCamGraphic_GetClActUnit(CtvtGameCamGraphic *graphic) {
+CellActorUnit *CtvtGameCamGraphic_GetClActUnit(CtvtGameCamGraphic *graphic) {
     return CtvtGameCamClAct_GetUnit(&graphic->clact);
 }
 
@@ -169,6 +169,6 @@ static void CtvtGameCamClAct_Free(CtvtGameCamClAct *clact) {
     MI_CpuFill8(clact, 0, sizeof(CtvtGameCamClAct));
 }
 
-static ClActUnit *CtvtGameCamClAct_GetUnit(CtvtGameCamClAct *clact) {
+static CellActorUnit *CtvtGameCamClAct_GetUnit(CtvtGameCamClAct *clact) {
     return clact->unit;
 }

@@ -287,17 +287,17 @@ typedef struct {
     PrintQueue *queue;
     // The windows to send to VRAM once their text is printed
     PrintWindow *windows[WIFI_NOTE_PRINT_WINDOW_MAX];
-    ClActUnit *unit;
+    CellActorUnit *unit;
     // The actors that scroll with the roster's pages
-    ClActUnit *scrollUnit;
-    ClActRenderer *renderer;
+    CellActorUnit *scrollUnit;
+    CellActorRenderer *renderer;
     // The resources of the screen's own archive, and the menus' common ones
     u32 chars[2];
     u32 palettes[2];
     u32 cellAnims[2];
-    ClActor *arrows[2];
-    ClActor *returnButton;
-    ClActor *exitButton;
+    CellActor *arrows[2];
+    CellActor *returnButton;
+    CellActor *exitButton;
     WifiNoteScreens screens;
     Font *font;
     u16 heapId;
@@ -336,7 +336,7 @@ typedef struct {
     PrintWindow *nameWindow;
     // The friends' trainers, or the empty frames of the friends not met and of the free places
     WF_2DCWK *chars[FRIEND_LIST_PAGE_SIZE];
-    ClActor *frames[FRIEND_LIST_PAGE_SIZE];
+    CellActor *frames[FRIEND_LIST_PAGE_SIZE];
 } WifiNoteListArea;
 
 typedef struct {
@@ -362,8 +362,8 @@ typedef struct {
     AppTaskMenu *menu;
     u32 menuType;
     s32 wait;
-    ClActor *eraser;
-    ClActor *pageCursor;
+    CellActor *eraser;
+    CellActor *pageCursor;
     fx32 eraserFrame;
 } WifiNoteFriendList;
 
@@ -416,7 +416,7 @@ typedef struct {
     WifiNoteInfoScreen screens[FRIEND_INFO_SCREEN_COUNT];
     PrintWindow areaWindows[2];
     PrintWindow windows[FRIEND_INFO_WINDOW_COUNT];
-    ClActor *trainer;
+    CellActor *trainer;
     u32 trainerChars;
     u32 trainerPalette;
     u32 trainerCellAnims;

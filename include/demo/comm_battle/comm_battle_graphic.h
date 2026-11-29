@@ -16,6 +16,6 @@ void CommBtlDemoGraphic_Update(CommBtlDemoGraphic *graphic);
 // Around the frame's 3D drawing
 void CommBtlDemoGraphic_Begin3D(CommBtlDemoGraphic *graphic);
 void CommBtlDemoGraphic_End3D(CommBtlDemoGraphic *graphic);
-ClActUnit *CommBtlDemoGraphic_GetClActUnit(CommBtlDemoGraphic *graphic);
+CellActorUnit *CommBtlDemoGraphic_GetClActUnit(CommBtlDemoGraphic *graphic);
 
 #endif // POKEBW2_DEMO_COMM_BATTLE_COMM_BATTLE_GRAPHIC_H

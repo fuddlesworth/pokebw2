@@ -14,6 +14,6 @@ UnSelectGraphic *UnSelectGraphic_Create(u32 layout, HeapID heapId);
 void UnSelectGraphic_Free(UnSelectGraphic *graphic);
 // Called every frame
 void UnSelectGraphic_Update(UnSelectGraphic *graphic);
-ClActUnit *UnSelectGraphic_GetClActUnit(UnSelectGraphic *graphic);
+CellActorUnit *UnSelectGraphic_GetClActUnit(UnSelectGraphic *graphic);
 
 #endif // POKEBW2_APP_UNITY_TOWER_UNITY_TOWER_FLOOR_SELECT_GRAPHIC_H

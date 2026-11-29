@@ -17,7 +17,7 @@ void PkwdCountGraphic_Update(PkwdCountGraphic *graphic);
 // Both do nothing
 void PkwdCountGraphic_Unused1(PkwdCountGraphic *graphic);
 void PkwdCountGraphic_Unused2(PkwdCountGraphic *graphic);
-ClActUnit *PkwdCountGraphic_GetClActUnit(PkwdCountGraphic *graphic);
+CellActorUnit *PkwdCountGraphic_GetClActUnit(PkwdCountGraphic *graphic);
 PaletteFade *PkwdCountGraphic_GetPaletteFade(PkwdCountGraphic *graphic);
 
 #endif // POKEBW2_POKESTAR_POKESTAR_COUNT_GRAPHIC_H

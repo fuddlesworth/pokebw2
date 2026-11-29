@@ -10,8 +10,8 @@
 #include "nitro/fx.h"
 #include "struct_decls.h"
 
-BillboardActorSys *Field_GetEffectBillboardActor(Field *field);
-BillboardActorSys *Field_GetWildEffectBillboardActor(Field *field);
+BillboardActorSystem *Field_GetEffectBillboardActor(Field *field);
+BillboardActorSystem *Field_GetWildEffectBillboardActor(Field *field);
 // The saving icon, and showing, hiding and freeing it
 FieldSaveAnime *FieldSaveanime_Create(HeapID heapId, Field *field);
 void FieldSaveanime_Start(FieldSaveAnime *effect);

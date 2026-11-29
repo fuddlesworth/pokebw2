@@ -457,10 +457,10 @@ static void KeySystemFlow_SeqExchange(KeySystemSeq *seq, int *state, void *work)
     }
     case KEY_EXCHANGE_STEP_WAIT_CONNECTION:
         if (wk->choice) {
-            ClActor *actor0 = KeySystemClAct_GetActor(&wk->clact, KEY_SYSTEM_ACTOR_IR_SIGNAL_LOWER);
-            ClActor *actor1 = KeySystemClAct_GetActor(&wk->clact, KEY_SYSTEM_ACTOR_IR_SIGNAL_UPPER);
-            ClActor *actor2 = KeySystemClAct_GetActor(&wk->clact, KEY_SYSTEM_ACTOR_CONSOLE_LOWER);
-            ClActor *actor3 = KeySystemClAct_GetActor(&wk->clact, KEY_SYSTEM_ACTOR_CONSOLE_UPPER);
+            CellActor *actor0 = KeySystemClAct_GetActor(&wk->clact, KEY_SYSTEM_ACTOR_IR_SIGNAL_LOWER);
+            CellActor *actor1 = KeySystemClAct_GetActor(&wk->clact, KEY_SYSTEM_ACTOR_IR_SIGNAL_UPPER);
+            CellActor *actor2 = KeySystemClAct_GetActor(&wk->clact, KEY_SYSTEM_ACTOR_CONSOLE_LOWER);
+            CellActor *actor3 = KeySystemClAct_GetActor(&wk->clact, KEY_SYSTEM_ACTOR_CONSOLE_UPPER);
 
             ClActor_SetVisible(actor0, FALSE);
             ClActor_SetVisible(actor1, FALSE);

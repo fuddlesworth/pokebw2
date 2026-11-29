@@ -19,7 +19,7 @@ typedef struct {
 } TDownloadBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } TDownloadClAct;
 
 struct TDownloadGraphic {
@@ -45,7 +45,7 @@ static void TDownloadGraphic_ClActInit(TDownloadClAct *clact, const BGSysVRAMCon
 static void TDownloadGraphic_ClActExit(TDownloadClAct *clact);
 static void TDownloadGraphic_ClActMain(TDownloadClAct *clact);
 static void TDownloadGraphic_ClActVBlank(TDownloadClAct *clact);
-static ClActUnit *TDownloadGraphic_ClActGetUnit(TDownloadClAct *clact);
+static CellActorUnit *TDownloadGraphic_ClActGetUnit(TDownloadClAct *clact);
 
 static const BGSysLCDConfig sTDownloadLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
@@ -145,7 +145,7 @@ void TDownloadGraphic_Begin3D(TDownloadGraphic *graphic) {
 void TDownloadGraphic_End3D(TDownloadGraphic *graphic) {
 }
 
-ClActUnit *TDownloadGraphic_GetClActUnit(TDownloadGraphic *graphic) {
+CellActorUnit *TDownloadGraphic_GetClActUnit(TDownloadGraphic *graphic) {
     return TDownloadGraphic_ClActGetUnit(&graphic->clact);
 }
 
@@ -211,6 +211,6 @@ static void TDownloadGraphic_ClActVBlank(TDownloadClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *TDownloadGraphic_ClActGetUnit(TDownloadClAct *clact) {
+static CellActorUnit *TDownloadGraphic_ClActGetUnit(TDownloadClAct *clact) {
     return clact->unit;
 }

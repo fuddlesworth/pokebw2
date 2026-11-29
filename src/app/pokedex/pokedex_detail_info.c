@@ -68,7 +68,7 @@ typedef struct {
 } LanguageButtonData;
 
 typedef struct {
-    ClActor *actor;
+    CellActor *actor;
     // The touch area: x, y, width and height
     u8 rect[4];
     u16 anim;
@@ -213,7 +213,7 @@ static BOOL PokedexDetailInfo_Main(PokedexDetailProcSys *sys, int *seq, void *pa
     case INFO_SEQ_INIT: {
         u8 bg;
         PokeDexSave *pokedex;
-        ClActUnit *unit;
+        CellActorUnit *unit;
         BOOL national;
         u16 species;
         u16 form;
@@ -577,8 +577,8 @@ static void PokedexDetailInfo_SetLanguage(PokedexDetailInfoParam *param, Pokedex
 static void PokedexDetailInfo_CreateButtons(PokedexDetailInfoParam *param, PokedexDetailInfoWork *wk,
                                             PokedexDetailCommon *common) {
     PokedexDetailTouchbar *touchbar = PokedexDetailCommon_GetTouchbar(common);
-    ClActUnit *unit = PokedexDetailGraphic_GetClActUnit(PokedexDetailCommon_GetGraphic(common));
-    ClActSurface surface = CLACT_SURFACE_MAIN;
+    CellActorUnit *unit = PokedexDetailGraphic_GetClActUnit(PokedexDetailCommon_GetGraphic(common));
+    CellActorSurface surface = CLACT_SURFACE_MAIN;
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEDEX_GRA, param->heapId);
     ClActorSetup setup;
     u8 i;

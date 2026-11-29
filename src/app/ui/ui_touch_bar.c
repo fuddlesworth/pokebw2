@@ -68,7 +68,7 @@ static void TouchBarGfx_Unload(TouchBarGfx *gfx);
 static u32 TouchBarGfx_GetResource(const TouchBarGfx *gfx, u32 res);
 static void LoadBarScreen(ArcTool *arc, u32 fileId, u32 bg, u32 charPos, u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight,
                           u8 x, u8 y, u8 width, u8 height, u8 palette, BOOL compressed, HeapID heapId);
-static void TouchBarIcon_Init(TouchBarIcon *icon, ClActUnit *unit, TouchBarGfx *gfx, const TouchBarItem *item,
+static void TouchBarIcon_Init(TouchBarIcon *icon, CellActorUnit *unit, TouchBarGfx *gfx, const TouchBarItem *item,
                               u32 surface, HeapID heapId);
 static void TouchBarIcon_Delete(TouchBarIcon *icon);
 static BOOL TouchBarIcon_CheckTouch(TouchBarIcon *icon);
@@ -311,7 +311,7 @@ static void LoadBarScreen(ArcTool *arc, u32 fileId, u32 bg, u32 charPos, u8 srcX
     GFL_HeapFree(file);
 }
 
-static void TouchBarIcon_Init(TouchBarIcon *icon, ClActUnit *unit, TouchBarGfx *gfx, const TouchBarItem *item,
+static void TouchBarIcon_Init(TouchBarIcon *icon, CellActorUnit *unit, TouchBarGfx *gfx, const TouchBarItem *item,
                               u32 surface, HeapID heapId) {
     ClActorSetup setup;
     u32 chars;

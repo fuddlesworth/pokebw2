@@ -20,7 +20,7 @@ typedef struct {
     // A MYSTERY_CARD_VIEW_MODE_*
     u32 mode;
     u32 padding4;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     MysteryGiftSave *giftSave;
     Font *font;
     PrintQueue *queue;
@@ -39,7 +39,7 @@ typedef struct {
     // The OBJ palettes of the gift's icon and of the gift's Pokémon
     u32 iconPalette;
     u32 pokePalette;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     MysteryGiftSave *giftSave;
     MsgData *msgData;
     Font *font;

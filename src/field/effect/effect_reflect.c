@@ -23,7 +23,7 @@ typedef struct {
     u32 type;
     FieldActor *actor;
     MMSys *mmSys;
-    BillboardActorSys *billboardActorSys;
+    BillboardActorSystem *billboardActorSys;
 } ReflectTaskParams;
 
 typedef struct {
@@ -170,7 +170,7 @@ static void ReflectTask_Draw(FieldEffectTask *task, void *data) {
 
 static void ReflectTask_UpdateBillboard(u16 billboardActorIdx, void *data) {
     ReflectTask *work = data;
-    BillboardActorSys *sys = work->params.billboardActorSys;
+    BillboardActorSystem *sys = work->params.billboardActorSys;
     BillboardActorScene *scene = BillboardActorSys_GetScene(sys);
     u32 actorIdx = FldAct_GetBillboardActorIdx(work->params.actor, 0);
     u32 zoneId;

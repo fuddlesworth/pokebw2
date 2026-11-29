@@ -64,7 +64,7 @@ void IntroGraphic_Free(IntroGraphic *graphic);
 void IntroGraphic_Update(IntroGraphic *graphic);
 void IntroGraphic_Begin3D(IntroGraphic *graphic);
 void IntroGraphic_End3D(IntroGraphic *graphic);
-ClActUnit *IntroGraphic_GetClActUnit(IntroGraphic *graphic);
+CellActorUnit *IntroGraphic_GetClActUnit(IntroGraphic *graphic);
 
 // intro_cmd.c
 IntroCmd *IntroCmd_Create(IntroG3d *g3d, IntroParticle *particle, IntroMcss *mcss, IntroParam *param,

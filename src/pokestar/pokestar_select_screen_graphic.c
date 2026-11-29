@@ -23,7 +23,7 @@ typedef struct {
 } PkwdSelectScreenBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } PkwdSelectScreenClAct;
 
 struct PkwdSelectScreenGraphic {
@@ -50,7 +50,7 @@ static void PkwdSelectScreenClAct_Init(PkwdSelectScreenClAct *clact, const BGSys
 static void PkwdSelectScreenClAct_Free(PkwdSelectScreenClAct *clact);
 static void PkwdSelectScreenClAct_Update(PkwdSelectScreenClAct *clact);
 static void PkwdSelectScreenClAct_VBlank(PkwdSelectScreenClAct *clact);
-static ClActUnit *PkwdSelectScreenClAct_GetUnit(PkwdSelectScreenClAct *clact);
+static CellActorUnit *PkwdSelectScreenClAct_GetUnit(PkwdSelectScreenClAct *clact);
 
 static const BGSysLCDConfig sPkwdSelectScreenLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
                                                            GX_BG0_AS_2D };
@@ -145,7 +145,7 @@ void PkwdSelectScreenGraphic_Update(PkwdSelectScreenGraphic *graphic) {
     PkwdSelectScreenBG_Update(&graphic->bg);
 }
 
-ClActUnit *PkwdSelectScreenGraphic_GetClActUnit(PkwdSelectScreenGraphic *graphic) {
+CellActorUnit *PkwdSelectScreenGraphic_GetClActUnit(PkwdSelectScreenGraphic *graphic) {
     return PkwdSelectScreenClAct_GetUnit(&graphic->clact);
 }
 
@@ -212,6 +212,6 @@ static void PkwdSelectScreenClAct_VBlank(PkwdSelectScreenClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *PkwdSelectScreenClAct_GetUnit(PkwdSelectScreenClAct *clact) {
+static CellActorUnit *PkwdSelectScreenClAct_GetUnit(PkwdSelectScreenClAct *clact) {
     return clact->unit;
 }

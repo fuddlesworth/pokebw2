@@ -30,7 +30,7 @@ void GFL_G3DLightFlush(G3DLight *lights) {
     }
 }
 
-void GFL_G3DLightGetDirVector(G3DLight *lights, u8 lightId, VecFx16 *direction) {
+void GFL_G3DLightGetDirectionVector(G3DLight *lights, u8 lightId, VecFx16 *direction) {
     *direction = lights->lights[lightId].direction;
 }
 

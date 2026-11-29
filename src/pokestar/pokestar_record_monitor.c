@@ -303,10 +303,10 @@ typedef union {
 typedef struct {
     u16 heapId;
     PkwdRecordMonitorRes res;
-    ClActor *buttons[BUTTON_COUNT];
-    ClActor *icons[CAST_COUNT];
-    ClActor *listActors[LIST_ACTOR_COUNT];
-    ClActor *marks[MARK_COUNT];
+    CellActor *buttons[BUTTON_COUNT];
+    CellActor *icons[CAST_COUNT];
+    CellActor *listActors[LIST_ACTOR_COUNT];
+    CellActor *marks[MARK_COUNT];
     PkwdRecordMonitorGraphic *graphic;
     PkwdRecordMonitorParam *param;
     Font *font;
@@ -980,9 +980,9 @@ static void PkwdRecordMonitor_CreateActors(PkwdRecordMonitorWork *wk, u32 surfac
                                            const PkwdRecordMonitorActorSetup *setup,
                                            const PkwdRecordMonitorActorGroup *group) {
     s32 i;
-    ClActUnit *unit = PkwdRecordMonitorGraphic_GetClActUnit(wk->graphic);
+    CellActorUnit *unit = PkwdRecordMonitorGraphic_GetClActUnit(wk->graphic);
     ClActorSetup actorSetup;
-    ClActor **actors;
+    CellActor **actors;
     s16 paletteRes;
     s16 cellRes;
     s16 count;
@@ -1090,7 +1090,7 @@ static void PkwdRecordMonitor_FreeActors(PkwdRecordMonitorWork *wk) {
 
 // Plays an animation of an actor
 static void PkwdRecordMonitor_SetActorSequence(PkwdRecordMonitorWork *wk, u32 group, s32 index, u32 sequence) {
-    ClActor **actors;
+    CellActor **actors;
 
     if (group == ACTOR_GROUP_BUTTON) {
         if (index < BUTTON_COUNT) {

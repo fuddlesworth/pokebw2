@@ -26,7 +26,7 @@ static struct {
 } sNet;
 
 static void GFL_NetFinishExit(void *work);
-static void GFL_NetSetInitIconPos(int x, int y);
+static void GFL_NetSetInitIconPosition(int x, int y);
 static void GFL_NetRefreshIcon(void);
 
 void GFL_NetBoot(int libraryHeapId, int unused, HeapID parentHeapId, HeapID heapId) {
@@ -87,7 +87,7 @@ void GFL_NetInit(const GFLNetInitData *pNetInit, void (*callback)(void *work), v
     pNet->devWork = work;
     NetState_Start(pNetInit->heapId, callback);
     NetHandle_InitAll(pNet);
-    NetCommand_Init(pNetInit->gameCommandBase << 8, pNetInit->commandTable, pNetInit->commandNum, pNet->devWork,
+    NetCommand_Init(pNetInit->gameCommandBase << 8, pNetInit->commandTable, pNetInit->commandNumber, pNet->devWork,
                     pNetInit->heapId);
     if (pNetInit->bNetType != GFL_NET_TYPE_IRC && pNetInit->bNetType != GFL_NET_TYPE_IRC_WIRELESS) {
         BOOL isWifi = FALSE;
@@ -100,7 +100,7 @@ void GFL_NetInit(const GFLNetInitData *pNetInit, void (*callback)(void *work), v
 }
 
 BOOL GFL_NetIsInitialized(void) {
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
 
     if (pNet == NULL) {
         return FALSE;
@@ -109,14 +109,14 @@ BOOL GFL_NetIsInitialized(void) {
 }
 
 BOOL GFL_NetIsEnded(void) {
-    if (GFL_NetGetSys() == NULL) {
+    if (GFL_NetGetSystem() == NULL) {
         return TRUE;
     }
     return FALSE;
 }
 
 static void GFL_NetFinishExit(void *work) {
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
     HeapID heapId = pNet->aNetInit.heapId;
     HeapID wifiHeapId = pNet->aNetInit.wifiHeapId;
     HeapID ircHeapId = pNet->aNetInit.ircHeapId;
@@ -154,7 +154,7 @@ static void GFL_NetFinishExit(void *work) {
 }
 
 BOOL GFL_NetExit(void (*callback)(void *work)) {
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
 
     NetIw_FreeIfIdle();
     if (pNet != NULL) {
@@ -177,7 +177,7 @@ void GFL_NetCancelEnd(void) {
 }
 
 void *GFL_NetGetBeaconData(int index) {
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
 
     if (pNet == NULL) {
         return NULL;
@@ -186,13 +186,13 @@ void *GFL_NetGetBeaconData(int index) {
 }
 
 u8 *GFL_NetGetBeaconMac(int index) {
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
 
     return pNet->pDevTable->getBeaconMac(index);
 }
 
 BOOL GFL_NetMainWhileWaiting(void) {
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
 
     NetLdata_Update();
     NetIw_Update();
@@ -209,7 +209,7 @@ BOOL GFL_NetMainWhileWaiting(void) {
 }
 
 void GFL_NetUpdateDevice(void) {
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
 
     if (!NetState_Update() && pNet != NULL && pNet->pDevTable != NULL) {
         u8 type = GFL_NetGetInitData()->bNetType;
@@ -233,7 +233,7 @@ void GFL_NetStartScan(void) {
 }
 
 void GFL_NetStartServer(void) {
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
 
     switch (pNet->aNetInit.bNetType) {
     case GFL_NET_TYPE_WIFI:
@@ -249,7 +249,7 @@ void GFL_NetStartServer(void) {
 
 void GFL_NetIwChangeoverConnect(void (*callback)(void *work), void (*linkChanged)(void *work, BOOL linked),
                                 void (*irEnded)(void *work)) {
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
 
     if (NetIw_IsRunning() == TRUE) {
         callback = NetIw_SetCallbacks(callback, linkChanged, irEnded);
@@ -274,13 +274,13 @@ void GFL_NetIwFree(void) {
 }
 
 void GFL_NetChangeoverConnect(void (*callback)(void *work)) {
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
 
     NetState_StartChangeover(pNet->aNetInit.heapId, callback, 1);
 }
 
 void GFL_NetStartSearch(int unused) {
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
 
     NetState_StartSearch();
 }
@@ -308,7 +308,7 @@ u8 GFL_NetIwGetLinkedCount(void) {
 }
 
 void GFL_NetSetTimeout(int frames) {
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
 
     if (pNet->pDevTable != NULL) {
         pNet->pDevTable->setTimeout(frames);
@@ -324,14 +324,14 @@ int GFL_NetGetNegotiatedCount(void) {
 }
 
 BOOL GFL_NetIsNegotiated(u8 netId) {
-    if (GFL_NetGetSys() == NULL) {
+    if (GFL_NetGetSystem() == NULL) {
         return FALSE;
     }
     return NetHandle_IsNegotiated(NetHandle_Get(netId));
 }
 
 void GFL_NetSetAcceptConnect(NetHandle *handle, int accept) {
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
 
     if (pNet->pDevTable->setAcceptConnect != NULL) {
         pNet->pDevTable->setAcceptConnect(accept);
@@ -342,13 +342,13 @@ BOOL GFL_NetIsNotInitialized(void) {
     if (sNet.pNet == NULL) {
         return TRUE;
     }
-    if (!GFL_NetGetSys()->pDevTable->isRunning()) {
+    if (!GFL_NetGetSystem()->pDevTable->isRunning()) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void GFL_NetSetInitIconPos(int x, int y) {
+static void GFL_NetSetInitIconPosition(int x, int y) {
     GFLNetInitData *ini = GFL_NetGetInitData();
 
     if (ini != NULL) {
@@ -358,7 +358,7 @@ static void GFL_NetSetInitIconPos(int x, int y) {
 }
 
 BOOL GFL_NetIsInfrared(void) {
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
 
     if (pNet != NULL &&
         (pNet->aNetInit.bNetType == GFL_NET_TYPE_IRC || pNet->aNetInit.bNetType == GFL_NET_TYPE_IRC_WIRELESS)) {
@@ -368,7 +368,7 @@ BOOL GFL_NetIsInfrared(void) {
 }
 
 BOOL GFL_NetIsWifi(void) {
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
 
     if (pNet != NULL &&
         (pNet->aNetInit.bNetType == GFL_NET_TYPE_WIFI || pNet->aNetInit.bNetType == GFL_NET_TYPE_WIFI_LOBBY)) {
@@ -379,7 +379,7 @@ BOOL GFL_NetIsWifi(void) {
 
 static void GFL_NetRefreshIcon(void) {
     GFLNetInitData *ini = GFL_NetGetInitData();
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
 
     if (getLockIDStatus() == TRUE) {
         GFL_ASSERT(0);
@@ -398,7 +398,7 @@ static void GFL_NetRefreshIcon(void) {
 }
 
 void GFL_NetSetIconScreen(BOOL top, HeapID heapId) {
-    GFL_NetSetInitIconPos(240, 0);
+    GFL_NetSetInitIconPosition(240, 0);
     WmIcon_SetScreen(top, heapId);
     GFL_NetRefreshIcon();
 }
@@ -430,7 +430,7 @@ BOOL GFL_NetSendCommandToMachine(NetHandle *handle, u8 sendID, u16 command, u32 
     GFLNetInitData *ini = GFL_NetGetInitData();
     u8 dest = 0xff;
 
-    if (!GFL_NetIsHandleNegotiated(handle) && command >= GFL_NET_CMD_BASE_COUNT) {
+    if (!GFL_NetIsHandleNegotiated(handle) && command >= GFL_NET_COMMAND_BASE_COUNT) {
         return FALSE;
     }
     if (noDuplicate && NetSystem_HasQueuedCommand(command, NetHandle_GetNetId(handle))) {
@@ -447,7 +447,7 @@ BOOL GFL_NetSendCommandToBits(NetHandle *handle, int dest, u16 command, int size
                               BOOL noDuplicate, BOOL noCopy) {
     GFLNetInitData *ini = GFL_NetGetInitData();
 
-    if (!GFL_NetIsHandleNegotiated(handle) && command >= GFL_NET_CMD_BASE_COUNT) {
+    if (!GFL_NetIsHandleNegotiated(handle) && command >= GFL_NET_COMMAND_BASE_COUNT) {
         return FALSE;
     }
     if (noDuplicate && NetSystem_HasQueuedCommand(command, NetHandle_GetNetId(handle))) {
@@ -469,7 +469,7 @@ BOOL GFL_NetIsTimingRecv(NetHandle *handle, u16 timing) {
 }
 
 void GFL_NetSetGameCommandBase(u8 gameCommandBase, u8 unused) {
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
 
     GFL_NetGetInitData()->gameCommandBase = gameCommandBase;
     NetHandle_SetNegotiationCommandBase(NetHandle_Get(GFL_NET_NETID_SERVER), gameCommandBase);
@@ -485,7 +485,7 @@ u8 GFL_NetGetGameCommandBase(void) {
 }
 
 int GFL_NetGetUserData(void) {
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
 
     if (pNet->aNetInit.getUserData != NULL) {
         return pNet->aNetInit.getUserData(pNet->devWork);
@@ -494,7 +494,7 @@ int GFL_NetGetUserData(void) {
 }
 
 int GFL_NetGetFriendData(void) {
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
 
     if (pNet->aNetInit.getFriendData != NULL) {
         return pNet->aNetInit.getFriendData(pNet->devWork);
@@ -503,7 +503,7 @@ int GFL_NetGetFriendData(void) {
 }
 
 u8 GflNet_GetFriendListNum(void) {
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
 
     return pNet->aNetInit.unk62;
 }
@@ -513,7 +513,7 @@ void GFL_NetSetMPSendEnabled(BOOL enabled) {
 }
 
 void *GFL_NetGetWork(void) {
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
 
     if (pNet != NULL) {
         return pNet->devWork;
@@ -522,7 +522,7 @@ void *GFL_NetGetWork(void) {
 }
 
 void GFL_NetSetWork(void *work) {
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
 
     if (pNet != NULL) {
         pNet->devWork = work;
@@ -530,27 +530,27 @@ void GFL_NetSetWork(void *work) {
 }
 
 int GFL_NetGetMaxConnectNum(void) {
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
 
     GFL_ASSERT(pNet->aNetInit.maxConnectNum <= GFL_NET_MACHINE_MAX);
     return pNet->aNetInit.maxConnectNum;
 }
 
 int GFL_NetGetMaxSendSize(void) {
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
 
     return pNet->aNetInit.maxSendSize;
 }
 
 u16 GFL_NetGetParentPacketSize(void) {
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
 
     GFL_ASSERT(pNet);
     return pNet->aNetInit.parentPacketSize;
 }
 
 void GFL_NetNotifyChildConnect(void) {
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
 
     if (pNet->aNetInit.childConnectCallback != NULL) {
         pNet->aNetInit.childConnectCallback(pNet->devWork);
@@ -558,7 +558,7 @@ void GFL_NetNotifyChildConnect(void) {
 }
 
 void GFL_NetNotifyFatalError(int error) {
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
 
     if (pNet->aNetInit.fatalErrorCallback != NULL) {
         pNet->aNetInit.fatalErrorCallback(NetHandle_GetOwn(), error, pNet->devWork);
@@ -566,14 +566,14 @@ void GFL_NetNotifyFatalError(int error) {
 }
 
 void GFL_NetNotifyError(int error) {
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
 
     if (pNet->aNetInit.errorCallback != NULL) {
         pNet->aNetInit.errorCallback(NetHandle_GetOwn(), error, pNet->devWork);
     }
 }
 
-GFLNetSys *GFL_NetGetSys(void) {
+GFLNetSys *GFL_NetGetSystem(void) {
     return sNet.pNet;
 }
 
@@ -618,11 +618,11 @@ void GFL_NetGetBG1Offset(int *x, int *y) {
 }
 
 void GFL_NetSetInitData(const GFLNetInitData *pNetInit) {
-    MI_CpuCopy8(pNetInit, &GFL_NetGetSys()->aNetInit, sizeof(GFLNetInitData));
+    MI_CpuCopy8(pNetInit, &GFL_NetGetSystem()->aNetInit, sizeof(GFLNetInitData));
 }
 
 void GFL_NetClearCallbacks(void) {
-    GFLNetSys *pNet = GFL_NetGetSys();
+    GFLNetSys *pNet = GFL_NetGetSystem();
 
     if (pNet != NULL) {
         pNet->aNetInit.endCallback = NULL;

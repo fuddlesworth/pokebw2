@@ -398,7 +398,7 @@ typedef struct {
 
 // Releasing a Pokémon
 typedef struct {
-    ClActor *cap;
+    CellActor *cap;
     // The next box slot whose Pokémon's moves to check
     u16 checkCnt;
     u8 checkFlag;
@@ -506,8 +506,8 @@ struct Box2AppWork {
     u8 pokeIconId[BOX2_POKE_ICON_COUNT];
     BOOL pokeIconExist[30];
     u8 trayIconChar[BOX2_TRAY_MAX][0x400];
-    ClActUnit *clunit;
-    ClActor *actors[BOX2_ACTOR_MAX];
+    CellActorUnit *clunit;
+    CellActor *actors[BOX2_ACTOR_MAX];
     u32 chrRes[BOX2_CHAR_RES_MAX];
     u8 unkA2E0[0x204];
     u32 palRes[BOX2_PAL_RES_MAX];

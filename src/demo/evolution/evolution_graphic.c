@@ -26,7 +26,7 @@ typedef struct {
 } EvolutionDemoBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } EvolutionDemoClAct;
 
 typedef struct {
@@ -56,7 +56,7 @@ static void EvolutionDemoClAct_Init(EvolutionDemoClAct *clact, const BGSysVRAMCo
 static void EvolutionDemoClAct_Free(EvolutionDemoClAct *clact);
 static void EvolutionDemoClAct_Update(EvolutionDemoClAct *clact);
 static void EvolutionDemoClAct_VBlank(EvolutionDemoClAct *clact);
-static ClActUnit *EvolutionDemoClAct_GetUnit(EvolutionDemoClAct *clact);
+static CellActorUnit *EvolutionDemoClAct_GetUnit(EvolutionDemoClAct *clact);
 static void EvolutionDemoG3dSys_Init(EvolutionDemoG3dSys *g3d, HeapID heapId);
 static void EvolutionDemoG3dSys_Free(EvolutionDemoG3dSys *g3d);
 static void EvolutionDemoG3dSys_Begin(EvolutionDemoG3dSys *g3d);
@@ -182,7 +182,7 @@ void EvolutionDemoGraphic_End3D(EvolutionDemoGraphic *graphic) {
     EvolutionDemoG3dSys_End(&graphic->g3d);
 }
 
-ClActUnit *EvolutionDemoGraphic_GetClActUnit(EvolutionDemoGraphic *graphic) {
+CellActorUnit *EvolutionDemoGraphic_GetClActUnit(EvolutionDemoGraphic *graphic) {
     return EvolutionDemoClAct_GetUnit(&graphic->clact);
 }
 
@@ -275,7 +275,7 @@ static void EvolutionDemoClAct_VBlank(EvolutionDemoClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *EvolutionDemoClAct_GetUnit(EvolutionDemoClAct *clact) {
+static CellActorUnit *EvolutionDemoClAct_GetUnit(EvolutionDemoClAct *clact) {
     return clact->unit;
 }
 

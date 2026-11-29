@@ -209,16 +209,16 @@ typedef struct DrawingWork {
     StrBuf *endBuf;
     StrBuf *msgBuf;
     u32 padding34;
-    ClActUnit *actorUnit;
+    CellActorUnit *actorUnit;
     DrawingResource resources[DRAWING_RES_COUNT];
     // Each member's pen
-    ClActor *cursors[DRAWING_MEMBER_MAX];
+    CellActor *cursors[DRAWING_MEMBER_MAX];
     u8 unk74[0x24];
     // The marks beside the members' names on the top screen
-    ClActor *nameActors[DRAWING_MEMBER_MAX];
+    CellActor *nameActors[DRAWING_MEMBER_MAX];
     u8 unkAC[0x24];
-    ClActor *buttons[DRAWING_BUTTON_COUNT];
-    ClActor *endButton;
+    CellActor *buttons[DRAWING_BUTTON_COUNT];
+    CellActor *endButton;
     BmpWin *nameWindows[DRAWING_MEMBER_MAX];
     BmpWin *drawWindow;
     BmpWin *msgWindow;

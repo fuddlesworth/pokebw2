@@ -208,15 +208,15 @@ struct MysteryCardView {
     // Whether the cursor went to the back button from the left column
     BOOL fromLeft;
     u32 fadeFrame;
-    ClActor *cursorActor;
-    ClActor *moveCursor;
-    ClActor *arrows[2];
+    CellActor *cursorActor;
+    CellActor *moveCursor;
+    CellActor *arrows[2];
     u32 chars;
     u32 cellAnims;
     u32 palette;
     // The date windows of the cards, for both halves of the BG
     BmpWin *windows[CARDS_PER_PAGE * 2];
-    ClActor *icons[CARDS_PER_PAGE * 2];
+    CellActor *icons[CARDS_PER_PAGE * 2];
     u32 iconChars[CARDS_PER_PAGE * 2];
     u32 iconCellAnims[CARDS_PER_PAGE * 2];
     u32 iconPalettes[CARDS_PER_PAGE * 2];
@@ -233,8 +233,8 @@ struct MysteryCardRes {
     u32 pokePalette;
     u32 pokeChars;
     u32 pokeCellAnims;
-    ClActor *icon;
-    ClActor *poke;
+    CellActor *icon;
+    CellActor *poke;
     MysteryPalFade fade;
     BOOL isMain;
     u32 pokePaletteNo;

@@ -67,7 +67,7 @@ enum {
 // An item or a Pokémon floating up the top screen
 typedef struct {
     // The shared actor it is drawn with while it floats
-    ClActor *actor;
+    CellActor *actor;
     u16 x;
     u16 y;
     // The angles of its sway
@@ -100,16 +100,16 @@ struct GSyncDisp {
     u32 subBgChars;
     u32 mainBgChars;
     u32 unk8;
-    ClActUnit *clUnit;
+    CellActorUnit *clUnit;
     TCB *vblankTask;
     TCB *hblankTask;
     NNSG2dPaletteData *bgPalette;
     void *bgPaletteFile;
     u32 res[GSYNC_DISP_RES_COUNT];
     u32 unk70;
-    ClActor *actors[GSYNC_DISP_ACTOR_COUNT];
-    ClActor *floatPokemonActor;
-    ClActor *floatItemActor;
+    CellActor *actors[GSYNC_DISP_ACTOR_COUNT];
+    CellActor *floatPokemonActor;
+    CellActor *floatItemActor;
     GSyncDispFloatGraphics floatGraphics[GSYNC_DISP_FLOAT_COUNT];
     GSyncDispFloat floats[GSYNC_DISP_FLOAT_COUNT];
     HeapID heapId;
@@ -138,8 +138,8 @@ static void GSyncDisp_StartPokemonFloat(GSyncDisp *disp, int index);
 static void GSyncDisp_HideFloat(GSyncDispFloat *fl);
 static void GSyncDisp_StartItemFloat(GSyncDisp *disp, int index);
 static void GSyncDisp_UpdateFloat(GSyncDispFloat *fl);
-static void GSyncDisp_UploadPokemonFloat(GSyncDisp *disp, int index, ClActor *actor);
-static void GSyncDisp_UploadItemFloat(GSyncDisp *disp, int index, ClActor *actor);
+static void GSyncDisp_UploadPokemonFloat(GSyncDisp *disp, int index, CellActor *actor);
+static void GSyncDisp_UploadItemFloat(GSyncDisp *disp, int index, CellActor *actor);
 static void GSyncDisp_CreatePokemonFloatActor(GSyncDisp *disp);
 static void GSyncDisp_CreateItemFloatActor(GSyncDisp *disp);
 
@@ -652,7 +652,7 @@ void GSyncDisp_SetProgress(GSyncDisp *disp, int percent) {
 static void GSyncDisp_StartPokemonFloat(GSyncDisp *disp, int index) {
     GSyncDisp_UploadPokemonFloat(disp, index, disp->floatPokemonActor);
     {
-        ClActor *actor = disp->floatPokemonActor;
+        CellActor *actor = disp->floatPokemonActor;
         ClActorPos pos = { 128, 0 };
         ClActorScale scale = { FX32_ONE, FX32_ONE };
 
@@ -676,7 +676,7 @@ static void GSyncDisp_HideFloat(GSyncDispFloat *fl) {
 static void GSyncDisp_StartItemFloat(GSyncDisp *disp, int index) {
     GSyncDisp_UploadItemFloat(disp, index, disp->floatItemActor);
     {
-        ClActor *actor = disp->floatItemActor;
+        CellActor *actor = disp->floatItemActor;
         ClActorPos pos = { 156, 28 };
         ClActorScale scale = { FX32_ONE, FX32_ONE };
 
@@ -855,7 +855,7 @@ void GSyncDisp_LoadFloatGraphics(GSyncDisp *disp) {
     GFL_ArcToolFree(iconArc);
 }
 
-static void GSyncDisp_UploadPokemonFloat(GSyncDisp *disp, int index, ClActor *actor) {
+static void GSyncDisp_UploadPokemonFloat(GSyncDisp *disp, int index, CellActor *actor) {
     NNSG2dImageProxy proxy;
 
     ClActor_GetImageProxy(actor, &proxy);
@@ -865,7 +865,7 @@ static void GSyncDisp_UploadPokemonFloat(GSyncDisp *disp, int index, ClActor *ac
     ClActor_SetPalette(actor, (u8)disp->floatGraphics[index].paletteNum, 1);
 }
 
-static void GSyncDisp_UploadItemFloat(GSyncDisp *disp, int index, ClActor *actor) {
+static void GSyncDisp_UploadItemFloat(GSyncDisp *disp, int index, CellActor *actor) {
     NNSG2dImageProxy proxy;
 
     ClActor_GetImageProxy(actor, &proxy);

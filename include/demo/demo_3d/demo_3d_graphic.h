@@ -18,7 +18,7 @@ void Demo3DGraphic_Update(Demo3DGraphic *graphic);
 // Around the frame's 3D drawing
 void Demo3DGraphic_Begin3D(Demo3DGraphic *graphic);
 void Demo3DGraphic_End3D(Demo3DGraphic *graphic);
-ClActUnit *Demo3DGraphic_GetClActUnit(Demo3DGraphic *graphic);
+CellActorUnit *Demo3DGraphic_GetClActUnit(Demo3DGraphic *graphic);
 // The four lights' colors, as FieldLightStatus_Get gives them
 void Demo3DGraphic_SetLightColors(Demo3DGraphic *graphic, const GXRgb *colors, u32 unused);
 void Demo3DGraphic_SetLightColor(Demo3DGraphic *graphic, u8 light, GXRgb color);

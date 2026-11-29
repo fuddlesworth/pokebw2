@@ -280,7 +280,7 @@ typedef struct {
     u32 chars;
     u32 cellAnims;
     // The cursor, the stars, then the hint
-    ClActor *actors[35];
+    CellActor *actors[35];
     u16 palFrame;
     u16 colors[16];
     u16 toColors[16];
@@ -326,7 +326,7 @@ typedef struct MysteryEffect MysteryEffect;
 // The effect of a received gift: its Pokémon, item or other icon falls from the top screen, and the album opens
 struct MysteryEffect {
     HeapID heapId;
-    ClActor *actor;
+    CellActor *actor;
     BOOL done;
     u32 palette;
     u32 chars;
@@ -400,9 +400,9 @@ static BOOL MysteryProc_Main(GameProc *proc, u32 *state, void *param, void *work
 static void MysteryBg_Init(MysteryBg *bg, HeapID heapId);
 static void MysteryBg_Exit(MysteryBg *bg);
 static void MysteryBg_Load(MysteryBg *bg, u32 mode);
-static void MysteryActors_Init(MysteryActors *actors, ClActUnit *unit, HeapID heapId);
+static void MysteryActors_Init(MysteryActors *actors, CellActorUnit *unit, HeapID heapId);
 static void MysteryActors_Exit(MysteryActors *actors);
-static ClActor *MysteryActors_GetActor(const MysteryActors *actors, u32 index);
+static CellActor *MysteryActors_GetActor(const MysteryActors *actors, u32 index);
 static void MysteryActors_LoadPalette(MysteryActors *actors, HeapID heapId);
 static void MysteryActors_Update(MysteryActors *actors);
 static void MysteryActors_ResetPalAnim(MysteryActors *actors);
@@ -431,7 +431,7 @@ static u32 Mystery_UpdateList(MysteryWork *wk);
 static void Mystery_OnListMove(void *work);
 static void Mystery_CreateCardWin(MysteryWork *wk, HeapID heapId);
 static void Mystery_DeleteCardWin(MysteryWork *wk);
-static void MysteryEffect_Init(MysteryEffect *effect, ClActUnit *unit, const MysteryGiftRecvData *recv,
+static void MysteryEffect_Init(MysteryEffect *effect, CellActorUnit *unit, const MysteryGiftRecvData *recv,
                                GameData *gameData, MysteryActors *actors, MysteryBg *bg, MysteryBgScroll *scroll,
                                HeapID heapId);
 static void MysteryEffect_Start(MysteryEffect *effect, u32 mode);
@@ -448,7 +448,7 @@ static void MysteryBgScroll_SetSpeed(MysteryBgScroll *scroll, u32 mode);
 static void MysteryBgScroll_SetEnabled(MysteryBgScroll *scroll, BOOL enabled);
 static void MysteryBgScroll_Slow(MysteryBgScroll *scroll);
 static void MysteryBgScroll_Fast(MysteryBgScroll *scroll);
-static void MysteryOamMsg_Init(MysteryOamMsg *msg, const MysteryActors *actors, ClActUnit *unit, PrintQueue *queue,
+static void MysteryOamMsg_Init(MysteryOamMsg *msg, const MysteryActors *actors, CellActorUnit *unit, PrintQueue *queue,
                                MsgData *msgData, u32 msgId, Font *font, HeapID heapId);
 static void MysteryOamMsg_Exit(MysteryOamMsg *msg);
 static BOOL MysteryOamMsg_Update(MysteryOamMsg *msg);
@@ -603,7 +603,7 @@ static void MysteryBg_Load(MysteryBg *bg, u32 mode) {
     }
 }
 
-static void MysteryActors_Init(MysteryActors *actors, ClActUnit *unit, HeapID heapId) {
+static void MysteryActors_Init(MysteryActors *actors, CellActorUnit *unit, HeapID heapId) {
     ArcTool *arc;
     NNSG2dPaletteData *palette;
     void *buffer;
@@ -658,7 +658,7 @@ static void MysteryActors_Exit(MysteryActors *actors) {
     ClActSys_FreeCellAnims(actors->cellAnims);
 }
 
-static ClActor *MysteryActors_GetActor(const MysteryActors *actors, u32 index) {
+static CellActor *MysteryActors_GetActor(const MysteryActors *actors, u32 index) {
     return actors->actors[index];
 }
 
@@ -1750,7 +1750,7 @@ static void Mystery_DeleteCardWin(MysteryWork *wk) {
     }
 }
 
-static void MysteryEffect_Init(MysteryEffect *effect, ClActUnit *unit, const MysteryGiftRecvData *recv,
+static void MysteryEffect_Init(MysteryEffect *effect, CellActorUnit *unit, const MysteryGiftRecvData *recv,
                                GameData *gameData, MysteryActors *actors, MysteryBg *bg, MysteryBgScroll *scroll,
                                HeapID heapId) {
     u32 palNo;
@@ -2116,7 +2116,7 @@ static void MysteryBgScroll_SetEnabled(MysteryBgScroll *scroll, BOOL enabled) {
 
 static void MysteryBgScroll_Slow(MysteryBgScroll *scroll) {
     int i;
-    ClActor *actor;
+    CellActor *actor;
     ClActorPos pos;
 
     if (scroll->speed != -FX32_CONST(0.2)) {
@@ -2146,7 +2146,7 @@ static void MysteryBgScroll_Slow(MysteryBgScroll *scroll) {
 
 static void MysteryBgScroll_Fast(MysteryBgScroll *scroll) {
     int i;
-    ClActor *actor;
+    CellActor *actor;
     ClActorPos pos;
 
     if (scroll->speed != -FX32_CONST(4)) {
@@ -2175,7 +2175,7 @@ static void MysteryBgScroll_Fast(MysteryBgScroll *scroll) {
     GFL_BGSysMoveBGReq(7, BG_MOVE_SET_Y, scroll->pos >> FX32_SHIFT);
 }
 
-static void MysteryOamMsg_Init(MysteryOamMsg *msg, const MysteryActors *actors, ClActUnit *unit, PrintQueue *queue,
+static void MysteryOamMsg_Init(MysteryOamMsg *msg, const MysteryActors *actors, CellActorUnit *unit, PrintQueue *queue,
                                MsgData *msgData, u32 msgId, Font *font, HeapID heapId) {
     ClActorSetup setup;
 

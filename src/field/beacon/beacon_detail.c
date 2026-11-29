@@ -73,7 +73,7 @@ static void BeaconDetail_InitSystems(BeaconDetailWork *work);
 static void BeaconDetail_FreeSystems(BeaconDetailWork *work);
 static void BeaconDetail_LoadBGs(BeaconDetailWork *work, HeapID heapId);
 static void BeaconDetail_FreeBGs(BeaconDetailWork *work);
-static TouchBar *BeaconDetail_CreateTouchBar(ClActUnit *unit, HeapID heapId);
+static TouchBar *BeaconDetail_CreateTouchBar(CellActorUnit *unit, HeapID heapId);
 static void BeaconDetail_FreeTouchBar(TouchBar *touchBar);
 static void BeaconDetail_UpdateTouchBar(TouchBar *touchBar);
 static void BeaconDetail_LoadObjRes(BeaconDetailWork *work, BeaconDetailObjRes *res,
@@ -82,8 +82,8 @@ static void BeaconDetail_FreeObjRes(BeaconDetailWork *work, BeaconDetailObjRes *
 static void BeaconDetail_LoadObjs(BeaconDetailWork *work, ArcTool *arc);
 static void BeaconDetail_FreeObjs(BeaconDetailWork *work);
 static void BeaconDetail_InitWindow(BeaconDetailWindow *window, u8 bg, u8 palette, u8 x, u8 y, u8 width, u8 height);
-static ClActor *BeaconDetail_AddActor(BeaconDetailWork *work, ClActUnit *unit, BeaconDetailObjRes *res, s16 x, s16 y,
-                                      u8 anim, u8 priority, u8 bgPriority, u16 surface);
+static CellActor *BeaconDetail_AddActor(BeaconDetailWork *work, CellActorUnit *unit, BeaconDetailObjRes *res, s16 x,
+                                        s16 y, u8 anim, u8 priority, u8 bgPriority, u16 surface);
 static void BeaconDetail_CreateMapActors(BeaconDetailWork *work);
 static void BeaconDetail_FreeMapActors(BeaconDetailWork *work);
 static void BeaconDetail_CreateInfoWindow(BeaconDetailWork *work);
@@ -363,7 +363,7 @@ static void BeaconDetail_FreeBGs(BeaconDetailWork *work) {
     G2_BlendNone();
 }
 
-static TouchBar *BeaconDetail_CreateTouchBar(ClActUnit *unit, HeapID heapId) {
+static TouchBar *BeaconDetail_CreateTouchBar(CellActorUnit *unit, HeapID heapId) {
     TouchBarSetup setup;
 
     MI_CpuFill8(&setup, 0, sizeof(TouchBarSetup));
@@ -457,8 +457,8 @@ static void BeaconDetail_InitWindow(BeaconDetailWindow *window, u8 bg, u8 palett
     BmpWin_TransferNow(window->window);
 }
 
-static ClActor *BeaconDetail_AddActor(BeaconDetailWork *work, ClActUnit *unit, BeaconDetailObjRes *res, s16 x, s16 y,
-                                      u8 anim, u8 priority, u8 bgPriority, u16 surface) {
+static CellActor *BeaconDetail_AddActor(BeaconDetailWork *work, CellActorUnit *unit, BeaconDetailObjRes *res, s16 x,
+                                        s16 y, u8 anim, u8 priority, u8 bgPriority, u16 surface) {
     ClActorSetup setup;
 
     setup.x = x;
@@ -470,7 +470,7 @@ static ClActor *BeaconDetail_AddActor(BeaconDetailWork *work, ClActUnit *unit, B
 }
 
 static void BeaconDetail_CreateMapActors(BeaconDetailWork *work) {
-    ClActUnit *unit = BeaconDetailGraphic_GetClActUnit(work->graphic);
+    CellActorUnit *unit = BeaconDetailGraphic_GetClActUnit(work->graphic);
 
     work->actors[BEACON_DETAIL_ACTOR_TRAINER] =
         BeaconDetail_AddActor(work, unit, &work->unionRes, 128, 120, 0, 1, 2, CLACT_SURFACE_MAIN);
@@ -497,7 +497,7 @@ static void BeaconDetail_FreeInfoWindow(BeaconDetailWork *work) {
 }
 
 static void BeaconDetail_CreatePanels(BeaconDetailWork *work) {
-    ClActUnit *unit = BeaconDetailGraphic_GetClActUnit(work->graphic);
+    CellActorUnit *unit = BeaconDetailGraphic_GetClActUnit(work->graphic);
     int i;
     int j;
 

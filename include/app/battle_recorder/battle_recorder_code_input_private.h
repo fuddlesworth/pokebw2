@@ -88,7 +88,7 @@ typedef struct {
     int group;
     // Whether a digit is shown large, as the focused group's are
     int size;
-    ClActor *actor;
+    CellActor *actor;
     TouchRect *rect;
     // The key's cursor keeps its column and row in x and y
     BrCodeInMove move;
@@ -123,7 +123,7 @@ struct BrCodeInWork {
     int smallStart;
     int smallEnd;
     ArcTool *arc;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     u32 plttRes[BR_CODEIN_RES_COUNT];
     u32 charRes[BR_CODEIN_RES_COUNT];
     u32 padding278[BR_CODEIN_RES_COUNT];

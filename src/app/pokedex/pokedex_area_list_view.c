@@ -706,7 +706,7 @@ static void PokedexAreaListView_Update(PokedexAreaListView *view) {
     view->printed = FALSE;
     PrintQueue_Main(view->printQueue);
     for (i = 0; i < POKEDEX_AREA_LIST_MARK_COUNT; i++) {
-        ClActor *actor = view->actors[POKEDEX_AREA_LIST_OBJ_MARK + i];
+        CellActor *actor = view->actors[POKEDEX_AREA_LIST_OBJ_MARK + i];
         PokedexAreaListMark *mark = &view->marks[0][i];
 
         if (mark->changed == TRUE) {
@@ -717,9 +717,9 @@ static void PokedexAreaListView_Update(PokedexAreaListView *view) {
         }
     }
     for (i = POKEDEX_AREA_LIST_OBJ_MARK_SUB; i < POKEDEX_AREA_LIST_OBJ_MARK_SUB + POKEDEX_AREA_LIST_MARK_COUNT; i++) {
-        ClActor *actor = view->actors[i];
+        CellActor *actor = view->actors[i];
         PokedexAreaListMark *mark = &view->subMarks[0][i - POKEDEX_AREA_LIST_OBJ_MARK_SUB];
-        ClActor *window = view->actors[i + POKEDEX_AREA_LIST_OBJ_MARK_WINDOW - POKEDEX_AREA_LIST_OBJ_MARK_SUB];
+        CellActor *window = view->actors[i + POKEDEX_AREA_LIST_OBJ_MARK_WINDOW - POKEDEX_AREA_LIST_OBJ_MARK_SUB];
 
         if (mark->changed == TRUE) {
             ClActor_SetVisible(actor, mark->visible);
@@ -775,7 +775,7 @@ void PokedexAreaListView_FillWindow(u32 window, u8 color, PokedexAreaListView *v
     GFL_BitmapFill(BmpWin_GetBitmap(bmpWin), color);
 }
 
-ClActor *PokedexAreaListView_GetActor(PokedexAreaListView *view, u32 index) {
+CellActor *PokedexAreaListView_GetActor(PokedexAreaListView *view, u32 index) {
     return view->actors[index];
 }
 
@@ -994,7 +994,7 @@ static void PokedexAreaListView_SetRowMarks(PokedexAreaListView *view, u32 index
 }
 
 static void PokedexAreaListView_UpdateScrollBar(PokedexAreaListView *view) {
-    ClActor *actor = PokedexAreaListView_GetActor(view, POKEDEX_AREA_LIST_OBJ_SCROLL_BAR);
+    CellActor *actor = PokedexAreaListView_GetActor(view, POKEDEX_AREA_LIST_OBJ_SCROLL_BAR);
     ClActorPos pos;
     u32 y;
 
@@ -1064,7 +1064,7 @@ PokedexHabitatSummary *PokedexAreaListView_GetArea(PokedexAreaListView *view, u3
 }
 
 void PokedexAreaListView_SetActorAnim(PokedexAreaListView *view, u32 index, u32 anim) {
-    ClActor *actor = PokedexAreaListView_GetActor(view, index);
+    CellActor *actor = PokedexAreaListView_GetActor(view, index);
 
     ClActor_SetSequence(actor, anim);
     ClActor_SetAnimTime(actor, 0);
@@ -1085,7 +1085,7 @@ static void PokedexAreaListView_ShowMarkFrame(PokedexAreaListView *view, BOOL vi
 
 // Puts the frame around the marks of the cursor's row, as wide as the marks it has
 static void PokedexAreaListView_MoveMarkFrame(PokedexAreaListView *view) {
-    ClActor *actor = view->actors[POKEDEX_AREA_LIST_OBJ_MARK_FRAME];
+    CellActor *actor = view->actors[POKEDEX_AREA_LIST_OBJ_MARK_FRAME];
     int count = -1;
     s16 cursor = FrameList_GetCursor(view->list);
     int scroll = PokedexAreaListView_GetListScroll(view);
@@ -1138,7 +1138,7 @@ void PokedexAreaListView_Slide(PokedexAreaListView *view, int offset, BOOL touch
 
         GFL_BGSysMoveBGReq(1, BG_MOVE_UP, offset);
         for (i = POKEDEX_AREA_LIST_OBJ_MODE; i <= POKEDEX_AREA_LIST_OBJ_EXIT; i++) {
-            ClActor *actor = view->actors[i];
+            CellActor *actor = view->actors[i];
             ClActorPos pos;
 
             ClActor_GetSurfacePos(actor, &pos, 0);
@@ -1152,7 +1152,7 @@ void PokedexAreaListView_Slide(PokedexAreaListView *view, int offset, BOOL touch
 }
 
 static void PokedexAreaListView_UpdateDecideButton(PokedexAreaListView *view) {
-    ClActor *actor = view->actors[POKEDEX_AREA_LIST_OBJ_DECIDE];
+    CellActor *actor = view->actors[POKEDEX_AREA_LIST_OBJ_DECIDE];
 
     if (view->listBusy == FALSE) {
         ClActor_SetAnimTime(actor, 0);

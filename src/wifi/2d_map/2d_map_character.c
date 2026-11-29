@@ -62,15 +62,15 @@ typedef struct {
 
 struct WF_2DCWK {
     const WF_2DCRES *res;
-    ClActor *actor;
-    ClActor *shadow;
+    CellActor *actor;
+    CellActor *shadow;
     u32 anmType;
     u32 way;
     s16 frame;
 };
 
 struct WF_2DCSYS {
-    ClActUnit *unit;
+    CellActorUnit *unit;
     void *unused;
     WF_2DCWK *objs;
     u32 objNum;
@@ -151,7 +151,7 @@ static void (*const sWF_2DC_AnmMainFuncs[WF_2DC_ANMNUM])(WF_2DCWK *wk) = {
     NULL,
 };
 
-WF_2DCSYS *WF_2DC_SysInit(ClActUnit *unit, void *unused, u32 objNum, u32 heapId) {
+WF_2DCSYS *WF_2DC_SysInit(CellActorUnit *unit, void *unused, u32 objNum, u32 heapId) {
     WF_2DCSYS *sys;
     int i;
 

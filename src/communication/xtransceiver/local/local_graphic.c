@@ -22,7 +22,7 @@ struct LocalTvtGraphicBG {
 };
 
 struct LocalTvtGraphicClAct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 };
 
 struct LocalTvtGraphic {
@@ -48,7 +48,7 @@ static void LocalTvtGraphicClAct_Init(LocalTvtGraphicClAct *clact, const BGSysVR
 static void LocalTvtGraphicClAct_Free(LocalTvtGraphicClAct *clact);
 static void LocalTvtGraphicClAct_Update(LocalTvtGraphicClAct *clact);
 static void LocalTvtGraphicClAct_VBlank(LocalTvtGraphicClAct *clact);
-static ClActUnit *LocalTvtGraphicClAct_GetUnit(LocalTvtGraphicClAct *clact);
+static CellActorUnit *LocalTvtGraphicClAct_GetUnit(LocalTvtGraphicClAct *clact);
 
 static const BGSysLCDConfig sLocalTvtLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_5, GX_BGMODE_0, GX_BG0_AS_2D };
 static const ClActSysSetup sLocalTvtClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
@@ -142,7 +142,7 @@ void LocalTvtGraphic_Update(LocalTvtGraphic *graphic) {
     LocalTvtGraphicBG_Update(&graphic->bg);
 }
 
-ClActUnit *LocalTvtGraphic_GetClActUnit(LocalTvtGraphic *graphic) {
+CellActorUnit *LocalTvtGraphic_GetClActUnit(LocalTvtGraphic *graphic) {
     return LocalTvtGraphicClAct_GetUnit(&graphic->clact);
 }
 
@@ -208,6 +208,6 @@ static void LocalTvtGraphicClAct_VBlank(LocalTvtGraphicClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *LocalTvtGraphicClAct_GetUnit(LocalTvtGraphicClAct *clact) {
+static CellActorUnit *LocalTvtGraphicClAct_GetUnit(LocalTvtGraphicClAct *clact) {
     return clact->unit;
 }

@@ -107,8 +107,8 @@ struct ResearchTop {
     PaletteAnime *animes[ANIME_COUNT];
     BGFont *bgFonts[BG_FONT_COUNT];
     u32 objRes[OBJ_RES_COUNT];
-    ClActUnit *units[UNIT_COUNT];
-    ClActor *actors[ACTOR_COUNT];
+    CellActorUnit *units[UNIT_COUNT];
+    CellActor *actors[ACTOR_COUNT];
     BOOL seqDone;
     // Whether the icon of a new survey result is shown
     BOOL newIconShown;
@@ -157,8 +157,8 @@ static void ResearchTop_MoveCursor(ResearchTop *wk, int dir);
 static void ResearchTop_SetCursor(ResearchTop *wk, int pos);
 static BOOL ResearchTop_IsButtonEnabled(ResearchTop *wk, int button);
 static u32 ResearchTop_GetObjRes(ResearchTop *wk, u32 index);
-static ClActUnit *ResearchTop_GetUnit(ResearchTop *wk, u32 index);
-static ClActor *ResearchTop_GetActor(ResearchTop *wk, u32 index);
+static CellActorUnit *ResearchTop_GetUnit(ResearchTop *wk, u32 index);
+static CellActor *ResearchTop_GetActor(ResearchTop *wk, u32 index);
 static void ResearchTop_StartPaletteAnime(ResearchTop *wk, u32 index);
 static void ResearchTop_StopPaletteAnime(ResearchTop *wk, u32 index);
 static void ResearchTop_UpdatePaletteAnimes(ResearchTop *wk);
@@ -759,7 +759,7 @@ static void ResearchTop_StartReturnAnime(ResearchTop *wk) {
 }
 
 static void ResearchTop_ShowNewIcon(ResearchTop *wk) {
-    ClActor *actor = ResearchTop_GetActor(wk, 0);
+    CellActor *actor = ResearchTop_GetActor(wk, 0);
 
     ClActor_SetVisible(actor, TRUE);
     ClActor_SetAutoAnim(actor, TRUE);
@@ -818,11 +818,11 @@ static u32 ResearchTop_GetObjRes(ResearchTop *wk, u32 index) {
     return wk->objRes[index];
 }
 
-static ClActUnit *ResearchTop_GetUnit(ResearchTop *wk, u32 index) {
+static CellActorUnit *ResearchTop_GetUnit(ResearchTop *wk, u32 index) {
     return wk->units[index];
 }
 
-static ClActor *ResearchTop_GetActor(ResearchTop *wk, u32 index) {
+static CellActor *ResearchTop_GetActor(ResearchTop *wk, u32 index) {
     return wk->actors[index];
 }
 
@@ -1201,7 +1201,7 @@ static void ResearchTop_CreateActors(ResearchTop *wk) {
     for (i = 0; i < ACTOR_COUNT; i++) {
         const ResearchActorSetup *entry = &sTopActors[i];
         ClActorSetup setup;
-        ClActUnit *unit;
+        CellActorUnit *unit;
         u32 chars;
         u32 palette;
         u32 cellAnims;

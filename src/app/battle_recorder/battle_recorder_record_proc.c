@@ -71,7 +71,7 @@ typedef struct {
     u32 iconPlt;
     u32 iconCell;
     u32 iconChr[BATTLE_REC_HEADER_PKM_MAX];
-    ClActor *icon[BATTLE_REC_HEADER_PKM_MAX];
+    CellActor *icon[BATTLE_REC_HEADER_PKM_MAX];
     // Whether the main screen shows the player's profile instead of the summary
     BOOL isProfile;
     HeapID heapId;
@@ -120,7 +120,7 @@ static void BrRecord_SeqDownloadPlay(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs
 static void BrRecord_SeqSecureSave(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
 static void BrRecord_SeqConfirmPlay(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
 static void BrRecord_CreateInfo(BrRecordWork *p_wk, BrRecordProcParam *p_param);
-static void BrRecord_CreateIcons(BrRecordWork *p_wk, ClActUnit *unit, BattleRecHeader *header, HeapID heapId);
+static void BrRecord_CreateIcons(BrRecordWork *p_wk, CellActorUnit *unit, BattleRecHeader *header, HeapID heapId);
 static void BrRecord_CreateProfile(BrRecordWork *p_wk, BrRecordProcParam *p_param);
 static void BrRecord_DeleteProfile(BrRecordWork *p_wk, BrRecordProcParam *p_param);
 static void BrRecord_DeleteInfo(BrRecordWork *p_wk, BrRecordProcParam *p_param);
@@ -1095,7 +1095,7 @@ static void BrRecord_CreateInfo(BrRecordWork *p_wk, BrRecordProcParam *p_param) 
 }
 
 // Makes the icons of the video's Pokémon, each side's closed up to its first places
-static void BrRecord_CreateIcons(BrRecordWork *p_wk, ClActUnit *unit, BattleRecHeader *header, HeapID heapId) {
+static void BrRecord_CreateIcons(BrRecordWork *p_wk, CellActorUnit *unit, BattleRecHeader *header, HeapID heapId) {
     u32 species[BATTLE_REC_HEADER_PKM_MAX];
     u32 form[BATTLE_REC_HEADER_PKM_MAX];
     u32 gender[BATTLE_REC_HEADER_PKM_MAX];

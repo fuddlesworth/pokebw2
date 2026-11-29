@@ -79,7 +79,7 @@ void BrCodeInDisp_AddCodeActors(BrCodeInWork *wk) {
     int i;
     int bar;
     int digit = 0;
-    ClActUnit *unit = wk->unit;
+    CellActorUnit *unit = wk->unit;
     ClActorSetup setup;
 
     setup.x = 0;
@@ -112,7 +112,7 @@ void BrCodeInDisp_AddCodeActors(BrCodeInWork *wk) {
 }
 
 void BrCodeInDisp_AddCursorActors(BrCodeInWork *wk) {
-    ClActUnit *unit = wk->unit;
+    CellActorUnit *unit = wk->unit;
     ClActorSetup setup;
 
     setup.x = 0;
@@ -154,7 +154,7 @@ void BrCodeInDisp_AddCursorActors(BrCodeInWork *wk) {
 }
 
 void BrCodeInDisp_AddButtonActors(BrCodeInWork *wk) {
-    ClActUnit *unit = wk->unit;
+    CellActorUnit *unit = wk->unit;
     ClActorSetup setup;
     ClActorPos pos;
 
@@ -189,7 +189,7 @@ void BrCodeInDisp_SetCursorVisible(BrCodeInWork *wk, int cursor, BOOL visible) {
 // Puts the code's cursor under a digit
 void BrCodeInDisp_SetCodeCursor(BrCodeInWork *wk, int digit) {
     ClActorPos pos;
-    ClActor *actor = wk->code[digit].actor;
+    CellActor *actor = wk->code[digit].actor;
 
     wk->cur[BR_CODEIN_CURSOR_CODE].state = digit;
     ClActor_GetSurfacePos(actor, &pos, CLACT_SURFACE_SUB);

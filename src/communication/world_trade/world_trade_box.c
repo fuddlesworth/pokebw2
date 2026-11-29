@@ -118,7 +118,7 @@ static int Box_TouchFunc(WorldTradeWork *wk);
 static void Box_CancelFunc(WorldTradeWork *wk, int mode);
 static int Box_SubSeqMain(WorldTradeWork *wk);
 static void Box_CursorControl(WorldTradeWork *wk);
-static void Box_CursorPosPrioritySet(ClActor *cursor, int pos);
+static void Box_CursorPosPrioritySet(CellActor *cursor, int pos);
 static int Box_RoundWork(int num, int max, int move);
 static int Box_SubSeqSelectList(WorldTradeWork *wk);
 static int Box_SubSeqSelectWait(WorldTradeWork *wk);
@@ -139,11 +139,11 @@ static int Box_SubSeqMessageWait(WorldTradeWork *wk);
 static int Box_SubSeqMessageClearWait(WorldTradeWork *wk);
 static void Box_SubSeqMessagePrint(WorldTradeWork *wk, int msgNo, int wait, int flag, u16 dat, int winFlag);
 static void *Box_CharDataGetbyHandle(ArcTool *handle, u32 dataIdx, NNSG2dCharacterData **charData, u32 heapId);
-static void Box_TransPokeIconCharaPal(int species, int form, int sex, int egg, int no, ClActor *icon, ArcTool *handle,
+static void Box_TransPokeIconCharaPal(int species, int form, int sex, int egg, int no, CellActor *icon, ArcTool *handle,
                                       WorldTradePokeBuf *pbuf);
 static void Box_PokemonLevelSet(BoxPkm *pkm, Dpw_Tr_PokemonDataSimple *dat);
 static void Box_PokemonIconDraw(WorldTradeWork *wk);
-static void Box_PokemonIconSet(BoxPkm *pkm, ClActor *icon, ClActor *itemAct, u16 *no, int pos, ArcTool *handle,
+static void Box_PokemonIconSet(BoxPkm *pkm, CellActor *icon, CellActor *itemAct, u16 *no, int pos, ArcTool *handle,
                                Dpw_Tr_PokemonDataSimple *dat, WorldTradePokeBuf *pbuf);
 static void Box_NowBoxPageInfoGet(WorldTradeWork *wk, int now);
 static BOOL Box_CheckPocket(PokeParty *party, BoxSaveAccessor *box, int tray, int pos);
@@ -153,7 +153,7 @@ static int Box_PokemonCheck(PokeParty *party, BoxSaveAccessor *box, int tray, in
 static BOOL Box_CompareSearchData(Dpw_Tr_PokemonDataSimple *poke, Dpw_Tr_PokemonSearchData *search);
 static BOOL Box_WantPokeCheck(BoxPkm *pkm, Dpw_Tr_PokemonSearchData *want);
 static void Box_MakeExchangePokemonData(Dpw_Tr_Data *dtd, WorldTradeWork *wk);
-static void Box_PokeIconPalSet(Dpw_Tr_PokemonDataSimple *box, ClActor **icons, Dpw_Tr_PokemonSearchData *want,
+static void Box_PokeIconPalSet(Dpw_Tr_PokemonDataSimple *box, CellActor **icons, Dpw_Tr_PokemonSearchData *want,
                                WorldTradePokeBuf *pbuf);
 static void Box_BoxCountCheck(WorldTradeWork *wk);
 
@@ -777,7 +777,7 @@ static void Box_CursorControl(WorldTradeWork *wk) {
     Box_CursorPosPrioritySet(wk->cursorAct, wk->boxCursorPos);
 }
 
-static void Box_CursorPosPrioritySet(ClActor *cursor, int pos) {
+static void Box_CursorPosPrioritySet(CellActor *cursor, int pos) {
     WorldTrade_CLACT_PosChange(cursor, sCursorPos[pos].x, sCursorPos[pos].y);
     if (pos == BOX_CURSOR_TRAY_POS || (pos >= 0 && pos <= 5)) {
         ClActor_SetBgPriority(cursor, 0);
@@ -1077,7 +1077,7 @@ static void *Box_CharDataGetbyHandle(ArcTool *handle, u32 dataIdx, NNSG2dCharact
     return file;
 }
 
-static void Box_TransPokeIconCharaPal(int species, int form, int sex, int egg, int no, ClActor *icon, ArcTool *handle,
+static void Box_TransPokeIconCharaPal(int species, int form, int sex, int egg, int no, CellActor *icon, ArcTool *handle,
                                       WorldTradePokeBuf *pbuf) {
     NNSG2dCharacterData *charData;
     void *file =
@@ -1108,7 +1108,7 @@ static void Box_PokemonIconDraw(WorldTradeWork *wk) {
     GFL_HeapFree(wk->boxIcon);
 }
 
-static void Box_PokemonIconSet(BoxPkm *pkm, ClActor *icon, ClActor *itemAct, u16 *no, int pos, ArcTool *handle,
+static void Box_PokemonIconSet(BoxPkm *pkm, CellActor *icon, CellActor *itemAct, u16 *no, int pos, ArcTool *handle,
                                Dpw_Tr_PokemonDataSimple *dat, WorldTradePokeBuf *pbuf) {
     int exists;
     int item;
@@ -1333,7 +1333,7 @@ static void Box_MakeExchangePokemonData(Dpw_Tr_Data *dtd, WorldTradeWork *wk) {
 }
 
 // Shows the Pokémon that the trade partner doesn't want with darker icons
-static void Box_PokeIconPalSet(Dpw_Tr_PokemonDataSimple *box, ClActor **icons, Dpw_Tr_PokemonSearchData *want,
+static void Box_PokeIconPalSet(Dpw_Tr_PokemonDataSimple *box, CellActor **icons, Dpw_Tr_PokemonSearchData *want,
                                WorldTradePokeBuf *pbuf) {
     int i;
 

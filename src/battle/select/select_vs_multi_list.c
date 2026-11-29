@@ -78,8 +78,8 @@ typedef struct {
     WordSet *wordSet;
     PrintQueue *printQueue;
     PrintWindow printWindows[POKEMON_COUNT];
-    ClActUnit *clUnit;
-    ClActor *actors[ACTOR_COUNT];
+    CellActorUnit *clUnit;
+    CellActor *actors[ACTOR_COUNT];
     u32 charRes[CHAR_RES_COUNT];
     u32 palRes[PLTT_RES_COUNT];
     u32 cellRes[CELL_RES_COUNT];

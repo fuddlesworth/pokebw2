@@ -70,9 +70,9 @@ typedef struct {
     u8 paletteCount;
 } UIObjResSetup;
 
-void UIObjRes_Load(UIObjRes *res, UIObjResSetup *setup, ClActUnit *unit, HeapID heapId);
+void UIObjRes_Load(UIObjRes *res, UIObjResSetup *setup, CellActorUnit *unit, HeapID heapId);
 void UIObjRes_Free(UIObjRes *res);
 // Creates an actor of the resources at (x, y), playing an animation
-ClActor *UIObjRes_CreateActor(UIObjRes *res, ClActUnit *unit, u8 x, u8 y, u8 anim, HeapID heapId);
+CellActor *UIObjRes_CreateActor(UIObjRes *res, CellActorUnit *unit, u8 x, u8 y, u8 anim, HeapID heapId);
 
 #endif // POKEBW2_APP_UI_UI_SCENE_H

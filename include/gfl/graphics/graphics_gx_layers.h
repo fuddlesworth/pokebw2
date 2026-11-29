@@ -26,15 +26,15 @@ typedef struct {
 void GFL_BGSysInitVRAM(u32 banks);
 void GFL_BGSysSetVRAMBanks(const BGSysVRAMConfig *config);
 // Hide the BGs, the OBJs or both of the main engine, at the next change of the planes shown
-void GFL_BGSysDisableBGsA(void);
-void GFL_BGSysDisableOBJA(void);
+void GFL_BGSystemDisableBGsA(void);
+void GFL_BGSystemDisableOBJA(void);
 void GFL_BGSysDisableAllA(void);
 // Shows or hides the planes of GX_PLANEMASK on the main engine, or sets which are shown
 void GFL_BGSysSetBGEnabledA(u32 planes, BOOL enabled);
 void GFL_BGSysSetEnabledBGsA(u32 enabled);
 // The same for the sub engine
 void GFL_BGSysDisableBGsB(void);
-void GFL_BGSysDisableOBJB(void);
+void GFL_BGSystemDisableOBJB(void);
 void GFL_BGSysDisableAllB(void);
 void GFL_BGSysSetBGEnabledB(u32 planes, BOOL enabled);
 void GFL_BGSysSetEnabledBGsB(u32 enabled);

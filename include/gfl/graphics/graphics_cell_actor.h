@@ -12,10 +12,10 @@
 // Cell actors, the OAM sprites of the 2D engines
 
 // Holds cell actors, 0xe4 bytes each
-typedef struct ClActUnit ClActUnit;
-typedef struct ClActor ClActor;
-typedef struct ClActAnim ClActAnim;
-typedef struct ClActSys ClActSys;
+typedef struct CellActorUnit CellActorUnit;
+typedef struct CellActor CellActor;
+typedef struct CellActorAnim CellActorAnim;
+typedef struct CellActorSystem CellActorSystem;
 
 typedef struct {
     s16 x;
@@ -67,9 +67,9 @@ enum {
 typedef enum {
     CLACT_SURFACE_MAIN,
     CLACT_SURFACE_SUB,
-} ClActSurface;
+} CellActorSurface;
 
-typedef struct ClActRenderer ClActRenderer;
+typedef struct CellActorRenderer CellActorRenderer;
 
 // A surface of a renderer: its view, its screen and how it culls cells
 typedef struct {
@@ -116,17 +116,17 @@ typedef struct {
 } ClActorCallback;
 
 // The system's resources and transfers, laid out in clact.c
-typedef struct ClActCharRes ClActCharRes;
-typedef struct ClActPlttRes ClActPlttRes;
-typedef struct ClActCellAnimRes ClActCellAnimRes;
-typedef struct ClActTransferTask ClActTransferTask;
+typedef struct CellActorCharResource CellActorCharResource;
+typedef struct CellActorPlttResource CellActorPlttResource;
+typedef struct CellActorCellAnimResource CellActorCellAnimResource;
+typedef struct CellActorTransferTask CellActorTransferTask;
 
 typedef struct {
-    VRAMMan *vmanMain;
-    VRAMMan *vmanSub;
-    ClActCharRes *chars;
-    ClActPlttRes *pltts;
-    ClActCellAnimRes *cellAnims;
+    VRAMMan *vramManagerMain;
+    VRAMMan *vramManagerSub;
+    CellActorCharResource *chars;
+    CellActorPlttResource *pltts;
+    CellActorCellAnimResource *cellAnims;
     u16 charCount;
     u16 plttCount;
     u16 cellAnimCount;
@@ -134,14 +134,14 @@ typedef struct {
     u16 spareCount;
     u16 offsetMain;
     u16 offsetSub;
-} ClActResMan;
+} CellActorResourceMan;
 
 typedef struct {
     NNSG2dOamManagerInstance man;
     BOOL active;
-} ClActOamMan;
+} CellActorOamMan;
 
-struct ClActRenderer {
+struct CellActorRenderer {
     NNSG2dRendererInstance renderer;
     NNSG2dRenderSurface *surfaces;
     u16 surfaceCount;
@@ -151,29 +151,29 @@ struct ClActRenderer {
 
 typedef struct {
     NNSG2dCellTransferState *states;
-    ClActTransferTask *tasks;
+    CellActorTransferTask *tasks;
     u32 count;
     BOOL active;
-} ClActTransfer;
+} CellActorTransfer;
 
-struct ClActSys {
-    ClActOamMan oamMans[2];
-    ClActRenderer renderer;
-    ClActTransfer transfer;
+struct CellActorSystem {
+    CellActorOamMan oamMans[2];
+    CellActorRenderer renderer;
+    CellActorTransfer transfer;
     // What the OAMs' palettes are offset or set to, which the renderers set for each actor they draw
     u16 palettes[2];
     u32 paletteMode;
     BOOL updating;
     BOOL oamReady;
-    ClActUnit *units;
-    ClActResMan res;
+    CellActorUnit *units;
+    CellActorResourceMan res;
 };
 
-struct ClActUnit {
-    ClActor *actors;
+struct CellActorUnit {
+    CellActor *actors;
     // The actors in use, as a list sorted by priority
-    ClActor *actorList;
-    ClActRenderer *renderer;
+    CellActor *actorList;
+    CellActorRenderer *renderer;
     u16 count;
     u8 rendererType : 4;
     u8 active : 1;
@@ -182,19 +182,19 @@ struct ClActUnit {
     u8 visibleAnimOnly : 1;
     u8 sharedParams : 1;
     u8 priority;
-    ClActUnit *next;
-    ClActUnit *prev;
+    CellActorUnit *next;
+    CellActorUnit *prev;
 };
 
 // How an actor animates: a cell animation, one whose characters are transferred to VRAM as it plays, or a multi-cell
 // animation
 enum {
-    CLACT_ANIM_CELL,
-    CLACT_ANIM_VRAM_TRANSFER,
-    CLACT_ANIM_MULTICELL,
+    CELL_ACTOR_ANIM_CELL,
+    CELL_ACTOR_ANIM_VRAM_TRANSFER,
+    CELL_ACTOR_ANIM_MULTICELL,
 };
 
-struct ClActAnim {
+struct CellActorAnim {
     u32 type;
     NNSG2dCellDataBank *cells;
     NNSG2dAnimBankData *anims;
@@ -212,10 +212,10 @@ struct ClActAnim {
     };
 };
 
-struct ClActor {
-    ClActor *next;
-    ClActor *prev;
-    ClActUnit *unit;
+struct CellActor {
+    CellActor *next;
+    CellActor *prev;
+    CellActorUnit *unit;
     ClActorPos pos;
     ClActorPos affineCenter;
     ClActorScale scale;
@@ -243,7 +243,7 @@ struct ClActor {
     u32 paletteMode : 1;
     // Whether the renderers draw only the current cell, without the animation's own transforms
     u32 cellOnly : 1;
-    ClActAnim anim;
+    CellActorAnim anim;
 };
 
 void ClActSys_Create(const ClActSysSetup *setup, const BGSysVRAMConfig *vramConfig, HeapID heapId);
@@ -269,103 +269,103 @@ u32 ClActSys_LoadPlttEx(ArcTool *arc, u32 fileId, u32 vramType, u16 offset, Heap
 void ClActSys_FreePltt(u32 palette);
 // Replace the data of a loaded palette, count palettes of it or all when 0
 void ClActSys_ReplacePlttData(u32 palette, NNSG2dPaletteData *data, u32 count);
-void ClActSys_GetPlttProxy(u32 palette, NNSG2dImagePaletteProxy *proxy);
+void CellActorSystem_GetPlttProxy(u32 palette, NNSG2dImagePaletteProxy *proxy);
 u32 ClActSys_GetPlttVramAddr(u32 palette, BOOL sub);
 u32 ClActSys_LoadCellAnims(ArcTool *arc, u32 cellFileId, u32 animFileId, HeapID heapId);
 void ClActSys_FreeCellAnims(u32 cellAnims);
 
 // A renderer of its own for units, with count surfaces
-ClActRenderer *ClActRenderer_Create(const ClActSurfaceSetup *setups, u16 count, HeapID heapId);
-void ClActRenderer_Delete(ClActRenderer *renderer);
-void ClActRenderer_SetSurfacePos(ClActRenderer *renderer, u32 surface, const ClActorPos *pos);
-void ClActRenderer_GetSurfacePos(ClActRenderer *renderer, u32 surface, ClActorPos *pos);
-void ClActRenderer_SetCulling(ClActRenderer *renderer, BOOL cull);
+CellActorRenderer *ClActRenderer_Create(const ClActSurfaceSetup *setups, u16 count, HeapID heapId);
+void ClActRenderer_Delete(CellActorRenderer *renderer);
+void ClActRenderer_SetSurfacePos(CellActorRenderer *renderer, u32 surface, const ClActorPos *pos);
+void ClActRenderer_GetSurfacePos(CellActorRenderer *renderer, u32 surface, ClActorPos *pos);
+void ClActRenderer_SetCulling(CellActorRenderer *renderer, BOOL cull);
 
-ClActUnit *ClActUnit_Create(u16 count, u8 priority, HeapID heapId);
-void ClActUnit_Delete(ClActUnit *unit);
-void ClActUnit_SetActive(ClActUnit *unit, BOOL active);
-BOOL ClActUnit_IsActive(ClActUnit *unit);
-void ClActUnit_SetVisibleAnimOnly(ClActUnit *unit, BOOL visibleAnimOnly);
-void ClActUnit_SetSharedParams(ClActUnit *unit, BOOL sharedParams);
-void ClActUnit_SetRenderer(ClActUnit *unit, ClActRenderer *renderer);
-void ClActUnit_UseSystemRenderer(ClActUnit *unit);
+CellActorUnit *ClActUnit_Create(u16 count, u8 priority, HeapID heapId);
+void ClActUnit_Delete(CellActorUnit *unit);
+void ClActUnit_SetActive(CellActorUnit *unit, BOOL active);
+BOOL ClActUnit_IsActive(CellActorUnit *unit);
+void ClActUnit_SetVisibleAnimOnly(CellActorUnit *unit, BOOL visibleAnimOnly);
+void ClActUnit_SetSharedParams(CellActorUnit *unit, BOOL sharedParams);
+void ClActUnit_SetRenderer(CellActorUnit *unit, CellActorRenderer *renderer);
+void ClActUnit_UseSystemRenderer(CellActorUnit *unit);
 
 // Positions are relative to a surface of the unit's renderer, or absolute with surface 0xffff
-ClActor *ClActor_Create(ClActUnit *unit, u32 chars, u32 palette, u32 cellAnims, const ClActorSetup *setup, u16 surface,
-                        HeapID heapId);
-ClActor *ClActor_CreateEx(ClActUnit *unit, u32 chars, u32 palette, u32 cellAnims, const ClActorSetupEx *setup,
+CellActor *ClActor_Create(CellActorUnit *unit, u32 chars, u32 palette, u32 cellAnims, const ClActorSetup *setup,
                           u16 surface, HeapID heapId);
-void ClActor_Delete(ClActor *actor);
-void ClActor_SetVisible(ClActor *actor, BOOL visible);
-BOOL ClActor_IsVisible(ClActor *actor);
-void ClActor_SetSurfacePos(ClActor *actor, const ClActorPos *pos, u16 surface);
-void ClActor_GetSurfacePos(ClActor *actor, ClActorPos *pos, u16 surface);
-void ClActor_SetSurfacePosAxis(ClActor *actor, s16 value, u16 surface, u32 axis);
-s16 ClActor_GetSurfacePosAxis(ClActor *actor, u16 surface, u32 axis);
-void ClActor_SetPos(ClActor *actor, const ClActorPos *pos);
-void ClActor_GetPos(const ClActor *actor, ClActorPos *pos);
-void ClActor_SetPosAxis(ClActor *actor, s16 value, u32 axis);
-s16 ClActor_GetPosAxis(ClActor *actor, u32 axis);
-void ClActor_SetAffineMode(ClActor *actor, u32 affineMode);
-void ClActor_SetAffineCenter(ClActor *actor, const ClActorPos *center);
-void ClActor_SetAffineCenterAxis(ClActor *actor, s16 value, u32 axis);
-void ClActor_SetScale(ClActor *actor, const ClActorScale *scale);
-void ClActor_GetScale(ClActor *actor, ClActorScale *scale);
-void ClActor_SetScaleAxis(ClActor *actor, fx32 value, u32 axis);
-fx32 ClActor_GetScaleAxis(ClActor *actor, u32 axis);
-void ClActor_SetRotation(ClActor *actor, u16 rotation);
-u16 ClActor_GetRotation(ClActor *actor);
-void ClActor_SetFlip(ClActor *actor, u32 axis, BOOL flip);
-BOOL ClActor_GetFlip(ClActor *actor, u32 axis);
+CellActor *ClActor_CreateEx(CellActorUnit *unit, u32 chars, u32 palette, u32 cellAnims, const ClActorSetupEx *setup,
+                            u16 surface, HeapID heapId);
+void ClActor_Delete(CellActor *actor);
+void ClActor_SetVisible(CellActor *actor, BOOL visible);
+BOOL ClActor_IsVisible(CellActor *actor);
+void ClActor_SetSurfacePos(CellActor *actor, const ClActorPos *pos, u16 surface);
+void ClActor_GetSurfacePos(CellActor *actor, ClActorPos *pos, u16 surface);
+void ClActor_SetSurfacePosAxis(CellActor *actor, s16 value, u16 surface, u32 axis);
+s16 ClActor_GetSurfacePosAxis(CellActor *actor, u16 surface, u32 axis);
+void ClActor_SetPos(CellActor *actor, const ClActorPos *pos);
+void ClActor_GetPos(const CellActor *actor, ClActorPos *pos);
+void ClActor_SetPosAxis(CellActor *actor, s16 value, u32 axis);
+s16 ClActor_GetPosAxis(CellActor *actor, u32 axis);
+void ClActor_SetAffineMode(CellActor *actor, u32 affineMode);
+void ClActor_SetAffineCenter(CellActor *actor, const ClActorPos *center);
+void CellActor_SetAffineCenterAxis(CellActor *actor, s16 value, u32 axis);
+void ClActor_SetScale(CellActor *actor, const ClActorScale *scale);
+void ClActor_GetScale(CellActor *actor, ClActorScale *scale);
+void ClActor_SetScaleAxis(CellActor *actor, fx32 value, u32 axis);
+fx32 ClActor_GetScaleAxis(CellActor *actor, u32 axis);
+void ClActor_SetRotation(CellActor *actor, u16 rotation);
+u16 ClActor_GetRotation(CellActor *actor);
+void ClActor_SetFlip(CellActor *actor, u32 axis, BOOL flip);
+BOOL CellActor_GetFlip(CellActor *actor, u32 axis);
 // The actor's OBJ mode, GX_OAM_MODE_*
-void ClActor_SetObjMode(ClActor *actor, u32 mode);
-u32 ClActor_GetObjMode(ClActor *actor);
+void ClActor_SetObjMode(CellActor *actor, u32 mode);
+u32 ClActor_GetObjMode(CellActor *actor);
 // How ClActor_SetPalette combines the actor palette with each OAM palette index
 enum {
-    CLACT_PALETTE_ADD = 0,
+    CELL_ACTOR_PALETTE_ADD = 0,
     CLACT_PALETTE_REPLACE = 1,
 };
 
-void ClActor_SetPalette(ClActor *actor, u32 palette, u32 paletteMode);
-u8 ClActor_GetPalette(ClActor *actor);
-void ClActor_SetPlttProxy(ClActor *actor, const NNSG2dImagePaletteProxy *proxy);
-void ClActor_GetPlttProxy(ClActor *actor, NNSG2dImagePaletteProxy *proxy);
-void ClActor_SetImageProxy(ClActor *actor, const NNSG2dImageProxy *proxy);
-void ClActor_GetImageProxy(ClActor *actor, NNSG2dImageProxy *proxy);
-u16 ClActor_GetCharIdx(ClActor *actor);
-u16 ClActor_GetPlttIdx(ClActor *actor);
-void ClActor_SetPriority(ClActor *actor, u8 priority);
-u8 ClActor_GetPriority(ClActor *actor);
-void ClActor_SetBgPriority(ClActor *actor, u32 bgPriority);
-u8 ClActor_GetBgPriority(ClActor *actor);
+void ClActor_SetPalette(CellActor *actor, u32 palette, u32 paletteMode);
+u8 ClActor_GetPalette(CellActor *actor);
+void CellActor_SetPlttProxy(CellActor *actor, const NNSG2dImagePaletteProxy *proxy);
+void ClActor_GetPlttProxy(CellActor *actor, NNSG2dImagePaletteProxy *proxy);
+void ClActor_SetImageProxy(CellActor *actor, const NNSG2dImageProxy *proxy);
+void ClActor_GetImageProxy(CellActor *actor, NNSG2dImageProxy *proxy);
+u16 ClActor_GetCharIdx(CellActor *actor);
+u16 ClActor_GetPlttIdx(CellActor *actor);
+void ClActor_SetPriority(CellActor *actor, u8 priority);
+u8 ClActor_GetPriority(CellActor *actor);
+void ClActor_SetBgPriority(CellActor *actor, u32 bgPriority);
+u8 ClActor_GetBgPriority(CellActor *actor);
 // Sets the actor's animation sequence
-void ClActor_SetSequence(ClActor *actor, u16 sequence);
-u16 ClActor_GetSequence(ClActor *actor);
-u16 ClActor_GetSequenceCount(ClActor *actor);
+void ClActor_SetSequence(CellActor *actor, u16 sequence);
+u16 ClActor_GetSequence(CellActor *actor);
+u16 ClActor_GetSequenceCount(CellActor *actor);
 // Sets it only when it changes
-void ClActor_ChangeSequence(ClActor *actor, u16 sequence);
+void ClActor_ChangeSequence(CellActor *actor, u16 sequence);
 // Act on the actor's animation controller
-void ClActor_SetAnimTime(ClActor *actor, fx32 time);
-void ClActor_SetAnimSpeed(ClActor *actor, fx32 speed);
-fx32 ClActor_GetAnimTime(ClActor *actor);
-void ClActor_SetAnimFrame(ClActor *actor, u16 frame);
-u16 ClActor_GetAnimFrame(ClActor *actor);
-void ClActor_SetAutoAnim(ClActor *actor, BOOL autoAnim);
-BOOL ClActor_IsAutoAnim(ClActor *actor);
-void ClActor_SetAutoAnimSpeed(ClActor *actor, fx32 speed);
-void ClActor_StartAnim(ClActor *actor);
-void ClActor_StopAnim(ClActor *actor);
-BOOL ClActor_IsAnimActive(ClActor *actor);
-void ClActor_RestartAnim(ClActor *actor);
-void ClActor_SetPlayMode(ClActor *actor, u32 playMode);
-void ClActor_SetAnimCallback(ClActor *actor, const ClActorCallback *callback);
-void ClActor_ClearAnimCallback(ClActor *actor);
-void ClActor_SetDrawAnim(ClActor *actor, BOOL drawAnim);
+void ClActor_SetAnimTime(CellActor *actor, fx32 time);
+void ClActor_SetAnimSpeed(CellActor *actor, fx32 speed);
+fx32 ClActor_GetAnimTime(CellActor *actor);
+void ClActor_SetAnimFrame(CellActor *actor, u16 frame);
+u16 ClActor_GetAnimFrame(CellActor *actor);
+void ClActor_SetAutoAnim(CellActor *actor, BOOL autoAnim);
+BOOL ClActor_IsAutoAnim(CellActor *actor);
+void ClActor_SetAutoAnimSpeed(CellActor *actor, fx32 speed);
+void ClActor_StartAnim(CellActor *actor);
+void ClActor_StopAnim(CellActor *actor);
+BOOL ClActor_IsAnimActive(CellActor *actor);
+void ClActor_RestartAnim(CellActor *actor);
+void ClActor_SetPlayMode(CellActor *actor, u32 playMode);
+void ClActor_SetAnimCallback(CellActor *actor, const ClActorCallback *callback);
+void ClActor_ClearAnimCallback(CellActor *actor);
+void ClActor_SetDrawAnim(CellActor *actor, BOOL drawAnim);
 // The actor system, which the renderers of clact_itcm.c read
-extern ClActSys *g_ClActSys;
+extern CellActorSystem *g_CellActorSystem;
 
 // Called from the renderers of clact_itcm.c: tick the actor's animation, and set its speed
-void ClActAnim_Tick(ClActAnim *anim, fx32 frames);
-void ClActAnim_SetSpeed(ClActAnim *anim, fx32 speed);
+void CellActorAnim_Tick(CellActorAnim *anim, fx32 frames);
+void CellActorAnim_SetSpeed(CellActorAnim *anim, fx32 speed);
 
 #endif // POKEBW2_GFL_GRAPHICS_GRAPHICS_CELL_ACTOR_H

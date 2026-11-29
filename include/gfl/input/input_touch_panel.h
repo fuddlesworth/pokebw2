@@ -40,7 +40,7 @@ void GFL_HIDStopTouchSampling(void);
 void GFL_HIDRestartTouchSampling(void);
 void GFL_HIDClearTouchState(SystemUI *ui);
 // Set the touch input of a frame
-void GFL_HIDSetTouchPos(SystemUI *ui, u16 x, u16 y, u16 x30, u16 y30);
+void GFL_HIDSetTouchPosition(SystemUI *ui, u16 x, u16 y, u16 x30, u16 y30);
 void GFL_HIDSetTouchPressed(SystemUI *ui, u16 pressed, u16 pressed30);
 void GFL_HIDSetTouchHeld(SystemUI *ui, u16 held, u16 held30);
 

@@ -208,8 +208,8 @@ typedef struct {
 } StaffRollPicture;
 
 typedef struct {
-    ClActUnit *unit;
-    ClActor *actor;
+    CellActorUnit *unit;
+    CellActor *actor;
     u32 palette;
     u32 chars;
     u32 cellAnims;

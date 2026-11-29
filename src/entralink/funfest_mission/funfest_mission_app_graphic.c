@@ -25,7 +25,7 @@ typedef struct {
 } FMissionAppBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } FMissionAppCellActor;
 
 typedef struct {
@@ -55,7 +55,7 @@ static void FMissionAppCellActor_Init(FMissionAppCellActor *clact, const BGSysVR
 static void FMissionAppCellActor_Free(FMissionAppCellActor *clact);
 static void FMissionAppCellActor_Update(FMissionAppCellActor *clact);
 static void FMissionAppCellActor_VBlank(FMissionAppCellActor *clact);
-static ClActUnit *FMissionAppCellActor_GetUnit(FMissionAppCellActor *clact);
+static CellActorUnit *FMissionAppCellActor_GetUnit(FMissionAppCellActor *clact);
 static void FMissionAppG3dSystem_Init(FMissionAppG3dSystem *g3d, HeapID heapId);
 static void FMissionAppG3dSystem_Free(FMissionAppG3dSystem *g3d);
 static void FMissionAppG3dSystem_Begin(FMissionAppG3dSystem *g3d);
@@ -194,7 +194,7 @@ void FMissionAppGraphic_End3D(FMissionAppGraphic *graphic) {
     FMissionAppG3dSystem_End(&graphic->g3d);
 }
 
-ClActUnit *FMissionAppGraphic_GetCellActorUnit(FMissionAppGraphic *graphic) {
+CellActorUnit *FMissionAppGraphic_GetCellActorUnit(FMissionAppGraphic *graphic) {
     return FMissionAppCellActor_GetUnit(&graphic->clact);
 }
 
@@ -260,7 +260,7 @@ static void FMissionAppCellActor_VBlank(FMissionAppCellActor *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *FMissionAppCellActor_GetUnit(FMissionAppCellActor *clact) {
+static CellActorUnit *FMissionAppCellActor_GetUnit(FMissionAppCellActor *clact) {
     return clact->unit;
 }
 

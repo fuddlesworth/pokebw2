@@ -81,11 +81,11 @@ typedef struct {
     AppTaskMenuWin *previousButton;
     AppTaskMenuWin *nextButton;
     AppTaskMenuWin *quitButton;
-    ClActUnit *clActUnit;
+    CellActorUnit *clActUnit;
     u32 palette;
     u32 chars[ACTOR_COUNT];
     u32 cellAnims[ACTOR_COUNT];
-    ClActor *actors[ACTOR_COUNT];
+    CellActor *actors[ACTOR_COUNT];
 } CGHelp;
 
 static BOOL CGHelp_Init(GameProc *proc, u32 *state, void *param, void *work);

@@ -211,8 +211,8 @@ struct ResearchList {
     BGFont *itemFonts[SURVEY_COUNT];
     BGFont *bgFonts[BG_FONT_COUNT];
     u32 objRes[OBJ_RES_COUNT];
-    ClActUnit *units[UNIT_COUNT];
-    ClActor *actors[ACTOR_COUNT];
+    CellActorUnit *units[UNIT_COUNT];
+    CellActor *actors[ACTOR_COUNT];
     BmpOamSys *bmpOamSys;
     BmpOamActor *bmpOamActors[BMP_COUNT];
     GFLBitmap *bitmaps[BMP_COUNT];
@@ -377,8 +377,8 @@ static u8 ResearchList_GetSelected(ResearchList *wk);
 static void ResearchList_SetSelected(ResearchList *wk, u8 index);
 static BOOL ResearchList_IsSurvey(ResearchList *wk, u8 index);
 static u32 ResearchList_GetObjRes(ResearchList *wk, u32 index);
-static ClActUnit *ResearchList_GetUnit(ResearchList *wk, u32 index);
-static ClActor *ResearchList_GetActor(ResearchList *wk, u32 index);
+static CellActorUnit *ResearchList_GetUnit(ResearchList *wk, u32 index);
+static CellActor *ResearchList_GetActor(ResearchList *wk, u32 index);
 static void ResearchList_SetBmpOamVisible(ResearchList *wk, u32 index, BOOL visible);
 static BmpOamActor *ResearchList_GetButtonBmpOam(ResearchList *wk, u32 button);
 static ResearchList *ResearchList_Alloc(HeapID heapId);
@@ -1685,7 +1685,7 @@ static void ResearchList_UpdateWindow(ResearchList *wk) {
 
 static void ResearchList_UpdateCurrentIcon(ResearchList *wk) {
     int current = ResearchList_GetCurrentSurvey(wk);
-    ClActor *actor = ResearchList_GetActor(wk, ACTOR_CURRENT);
+    CellActor *actor = ResearchList_GetActor(wk, ACTOR_CURRENT);
     ClActorPos pos;
 
     if (current == SURVEY_NONE) {
@@ -1729,7 +1729,7 @@ static void ResearchList_ShowSurvey(ResearchList *wk) {
 }
 
 static void ResearchList_UpdateScrollBar(ResearchList *wk) {
-    ClActor *actor = ResearchList_GetActor(wk, ACTOR_SCROLL_BAR);
+    CellActor *actor = ResearchList_GetActor(wk, ACTOR_SCROLL_BAR);
     ClActorPos pos;
 
     if (!ResearchList_CanScroll(wk)) {
@@ -2165,11 +2165,11 @@ static u32 ResearchList_GetObjRes(ResearchList *wk, u32 index) {
     return wk->objRes[index];
 }
 
-static ClActUnit *ResearchList_GetUnit(ResearchList *wk, u32 index) {
+static CellActorUnit *ResearchList_GetUnit(ResearchList *wk, u32 index) {
     return wk->units[index];
 }
 
-static ClActor *ResearchList_GetActor(ResearchList *wk, u32 index) {
+static CellActor *ResearchList_GetActor(ResearchList *wk, u32 index) {
     return wk->actors[index];
 }
 
@@ -2582,7 +2582,7 @@ static void ResearchList_CreateActors(ResearchList *wk) {
     for (i = 0; i < ACTOR_COUNT; i++) {
         const ResearchActorSetup *entry = &sListActors[i];
         ClActorSetup setup;
-        ClActUnit *unit;
+        CellActorUnit *unit;
         u32 chars;
         u32 palette;
         u32 cellAnims;
@@ -2807,7 +2807,7 @@ static void ResearchList_RestorePalettes(ResearchList *wk) {
 }
 
 static void ResearchList_ShowCenterActor(ResearchList *wk) {
-    ClActor *actor = ResearchList_GetActor(wk, ACTOR_CENTER);
+    CellActor *actor = ResearchList_GetActor(wk, ACTOR_CENTER);
     ClActorPos pos;
 
     pos.x = 128;

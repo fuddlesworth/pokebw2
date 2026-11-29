@@ -101,8 +101,8 @@ typedef struct {
     int nextSeq;
     int buttonNextSeq;
     BGWinFrame *bgWinFrame;
-    ClActUnit *actorUnit;
-    ClActor *actors[POKEDEX_SEARCH_OBJ_COUNT];
+    CellActorUnit *actorUnit;
+    CellActor *actors[POKEDEX_SEARCH_OBJ_COUNT];
     u32 charRes[POKEDEX_SEARCH_CHAR_RES_COUNT];
     u32 paletteRes[POKEDEX_SEARCH_PALETTE_RES_COUNT];
     u32 cellRes[POKEDEX_SEARCH_CELL_RES_COUNT];

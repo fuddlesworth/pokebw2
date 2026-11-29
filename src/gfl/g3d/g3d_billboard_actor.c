@@ -7,21 +7,21 @@
 
 // The billboard actor system: runs of materials and actors in a scene, and the animations of faces actors play
 
-typedef BOOL (*BillboardActorAnimCmdFunc)(BillboardActorHandle *handle, const BillboardActorAnimStep *step);
+typedef BOOL (*BillboardActorAnimCommandFunction)(BillboardActorHandle *handle, const BillboardActorAnimStep *step);
 
 static void BillboardActorTexMat_Reset(BillboardActorTexMat *texMat);
 static void BillboardActorHandle_ResetAnim(BillboardActorHandle *handle);
 static void BillboardActorHandle_Reset(BillboardActorHandle *handle);
-static void BillboardActorSys_UpdateHandleAnim(BillboardActorSys *sys, BillboardActorHandle *handle);
-static void BillboardActorSys_TransferFace(BillboardActorSys *sys, BillboardActorTexMat *texMat, u16 face);
-static void BillboardActorSys_TransferPltt(BillboardActorSys *sys, BillboardActorTexMat *texMat);
-static BOOL BillboardActorAnimStep_IsCmd(const BillboardActorAnimStep *step);
-static BOOL BillboardActorHandle_RunCmd(BillboardActorHandle *handle, const BillboardActorAnimStep *step);
-static BillboardActorAnimCmdFunc BillboardActorAnim_GetCmdFunc(u32 cmd);
-static BOOL BillboardActorAnimCmd_End(BillboardActorHandle *handle, const BillboardActorAnimStep *step);
-static BOOL BillboardActorAnimCmd_Change(BillboardActorHandle *handle, const BillboardActorAnimStep *step);
-static BOOL BillboardActorAnimCmd_Loop(BillboardActorHandle *handle, const BillboardActorAnimStep *step);
-static BOOL BillboardActorAnimCmd_Goto(BillboardActorHandle *handle, const BillboardActorAnimStep *step);
+static void BillboardActorSystem_UpdateHandleAnim(BillboardActorSystem *sys, BillboardActorHandle *handle);
+static void BillboardActorSystem_TransferFace(BillboardActorSystem *sys, BillboardActorTexMat *texMat, u16 face);
+static void BillboardActorSystem_TransferPltt(BillboardActorSystem *sys, BillboardActorTexMat *texMat);
+static BOOL BillboardActorAnimStep_IsCommand(const BillboardActorAnimStep *step);
+static BOOL BillboardActorHandle_RunCommand(BillboardActorHandle *handle, const BillboardActorAnimStep *step);
+static BillboardActorAnimCommandFunction BillboardActorAnim_GetCommandFunction(u32 cmd);
+static BOOL BillboardActorAnimCommand_End(BillboardActorHandle *handle, const BillboardActorAnimStep *step);
+static BOOL BillboardActorAnimCommand_Change(BillboardActorHandle *handle, const BillboardActorAnimStep *step);
+static BOOL BillboardActorAnimCommand_Loop(BillboardActorHandle *handle, const BillboardActorAnimStep *step);
+static BOOL BillboardActorAnimCommand_Goto(BillboardActorHandle *handle, const BillboardActorAnimStep *step);
 
 const BillboardActorSceneSetup BILLBOARD_ACTOR_DEFAULT_CONFIG = {
     0,
@@ -35,9 +35,9 @@ const BillboardActorSceneSetup BILLBOARD_ACTOR_DEFAULT_CONFIG = {
     BILLBOARD_ACTOR_ORIGIN_CENTER,
 };
 
-BillboardActorSys *BillboardActorSys_Create(u16 texMatCount, u16 handleCount, BillboardActorTransferFunc transfer,
-                                            HeapID heapId) {
-    BillboardActorSys *sys = GFL_HeapAllocate(heapId, sizeof(BillboardActorSys), TRUE, "billboard_act.c", 94);
+BillboardActorSystem *BillboardActorSys_Create(u16 texMatCount, u16 handleCount,
+                                               BillboardActorTransferFunction transfer, HeapID heapId) {
+    BillboardActorSystem *sys = GFL_HeapAllocate(heapId, sizeof(BillboardActorSystem), TRUE, "billboard_act.c", 94);
     BillboardActorSceneSetup setup;
     int i;
 
@@ -64,7 +64,7 @@ BillboardActorSys *BillboardActorSys_Create(u16 texMatCount, u16 handleCount, Bi
     return sys;
 }
 
-void BillboardActorSys_Free(BillboardActorSys *sys) {
+void BillboardActorSys_Free(BillboardActorSystem *sys) {
     int i;
 
     for (i = 0; i < sys->handleCount; i++) {
@@ -80,7 +80,7 @@ void BillboardActorSys_Free(BillboardActorSys *sys) {
     GFL_HeapFree(sys);
 }
 
-BillboardActorScene *BillboardActorSys_GetScene(BillboardActorSys *sys) {
+BillboardActorScene *BillboardActorSys_GetScene(BillboardActorSystem *sys) {
     return sys->scene;
 }
 
@@ -107,14 +107,15 @@ static void BillboardActorHandle_Reset(BillboardActorHandle *handle) {
     handle->callbackData = NULL;
 }
 
-u16 BillboardActorSys_ExecMatLoadRequests(BillboardActorSys *sys, const BillboardActorMatRequest *requests, u32 count) {
+u16 BillboardActorSys_ExecMatLoadRequests(BillboardActorSystem *sys, const BillboardActorMatRequest *requests,
+                                          u32 count) {
     u32 first = GFL_AreaManAllocDefault(sys->texMatAlloc, count);
     u32 i;
 
     // BUG: unlike BillboardActorSys_ExecActorRequests, this does not check that the materials fit, and writes before
     // the table when they do not
 #ifdef BUGFIX
-    if (first == AREAMAN_FAIL) {
+    if (first == AREA_MANAGER_FAIL) {
         return BILLBOARD_ACTOR_NONE;
     }
 #endif
@@ -145,7 +146,7 @@ u16 BillboardActorSys_ExecMatLoadRequests(BillboardActorSys *sys, const Billboar
     return first;
 }
 
-u16 BillboardActorSys_AddTexMat(BillboardActorSys *sys, u32 material, G3DResource *texResource) {
+u16 BillboardActorSys_AddTexMat(BillboardActorSystem *sys, u32 material, G3DResource *texResource) {
     u32 idx = GFL_AreaManAllocDefault(sys->texMatAlloc, 1);
 
     sys->texMats[idx].material = material;
@@ -153,7 +154,7 @@ u16 BillboardActorSys_AddTexMat(BillboardActorSys *sys, u32 material, G3DResourc
     return idx;
 }
 
-void BillboardActorSys_FreeMaterials(BillboardActorSys *sys, u16 first, u32 count) {
+void BillboardActorSys_FreeMaterials(BillboardActorSystem *sys, u16 first, u32 count) {
     u32 i;
 
     for (i = 0; i < count; i++) {
@@ -168,29 +169,29 @@ void BillboardActorSys_FreeMaterials(BillboardActorSys *sys, u16 first, u32 coun
     GFL_AreaManDeAlloc(sys->texMatAlloc, first, count);
 }
 
-void BillboardActorSys_FreeTexMat(BillboardActorSys *sys, u32 texMat) {
+void BillboardActorSys_FreeTexMat(BillboardActorSystem *sys, u32 texMat) {
     BillboardActorTexMat_Reset(&sys->texMats[texMat]);
     GFL_AreaManDeAlloc(sys->texMatAlloc, texMat, 1);
 }
 
-u16 BillboardActorSys_GetTexMatMaterial(BillboardActorSys *sys, u32 texMat) {
+u16 BillboardActorSys_GetTexMatMaterial(BillboardActorSystem *sys, u32 texMat) {
     return sys->texMats[texMat].material;
 }
 
-static inline BillboardActorHandle *BillboardActorSys_GetHandle(BillboardActorSys *sys, u32 idx) {
+static inline BillboardActorHandle *BillboardActorSystem_GetHandle(BillboardActorSystem *sys, u32 idx) {
     return &sys->handles[idx];
 }
 
-u16 BillboardActorSys_ExecActorRequests(BillboardActorSys *sys, u16 firstTexMat, const BillboardActorRequest *requests,
-                                        u32 count, u32 type) {
+u16 BillboardActorSys_ExecActorRequests(BillboardActorSystem *sys, u16 firstTexMat,
+                                        const BillboardActorRequest *requests, u32 count, u32 type) {
     u32 first = GFL_AreaManAllocDefault(sys->handleAlloc, count);
     u32 i;
 
-    if (first == AREAMAN_FAIL) {
+    if (first == AREA_MANAGER_FAIL) {
         return BILLBOARD_ACTOR_NONE;
     }
     for (i = 0; i < count; i++) {
-        BillboardActorHandle *handle = BillboardActorSys_GetHandle(sys, first + i);
+        BillboardActorHandle *handle = BillboardActorSystem_GetHandle(sys, first + i);
         const BillboardActorRequest *request = &requests[i];
         u32 actor;
 
@@ -207,7 +208,7 @@ u16 BillboardActorSys_ExecActorRequests(BillboardActorSys *sys, u16 firstTexMat,
     return first;
 }
 
-void BillboardActorSys_DeleteActors(BillboardActorSys *sys, u32 first, u32 count) {
+void BillboardActorSys_DeleteActors(BillboardActorSystem *sys, u32 first, u32 count) {
     u32 i;
 
     for (i = 0; i < count; i++) {
@@ -217,7 +218,7 @@ void BillboardActorSys_DeleteActors(BillboardActorSys *sys, u32 first, u32 count
     GFL_AreaManDeAlloc(sys->handleAlloc, first, count);
 }
 
-void BillboardActorSys_UpdateActors(BillboardActorSys *sys) {
+void BillboardActorSys_UpdateActors(BillboardActorSystem *sys) {
     int i;
 
     for (i = 0; i < sys->handleCount; i++) {
@@ -227,12 +228,12 @@ void BillboardActorSys_UpdateActors(BillboardActorSys *sys) {
             if (handle->callback != NULL) {
                 handle->callback(sys, i, handle->callbackData);
             }
-            BillboardActorSys_UpdateHandleAnim(sys, handle);
+            BillboardActorSystem_UpdateHandleAnim(sys, handle);
         }
     }
 }
 
-static void BillboardActorSys_UpdateHandleAnim(BillboardActorSys *sys, BillboardActorHandle *handle) {
+static void BillboardActorSystem_UpdateHandleAnim(BillboardActorSystem *sys, BillboardActorHandle *handle) {
     const BillboardActorAnimStep *step;
     u16 face;
     u16 wait;
@@ -247,8 +248,8 @@ static void BillboardActorSys_UpdateHandleAnim(BillboardActorSys *sys, Billboard
         return;
     }
     step = &handle->anims[handle->anim][handle->step];
-    while (BillboardActorAnimStep_IsCmd(step)) {
-        if (BillboardActorHandle_RunCmd(handle, step)) {
+    while (BillboardActorAnimStep_IsCommand(step)) {
+        if (BillboardActorHandle_RunCommand(handle, step)) {
             return;
         }
         step = &handle->anims[handle->anim][handle->step];
@@ -257,7 +258,7 @@ static void BillboardActorSys_UpdateHandleAnim(BillboardActorSys *sys, Billboard
     face = step->face;
     wait = step->arg;
     if (sys->texMats[handle->texMat].texResource != NULL) {
-        BillboardActorSys_TransferFace(sys, &sys->texMats[handle->texMat], face);
+        BillboardActorSystem_TransferFace(sys, &sys->texMats[handle->texMat], face);
     } else {
         BillboardActorScene_SetActorFace(sys->scene, handle->actor, &face);
     }
@@ -280,8 +281,8 @@ static void BillboardActorSys_UpdateHandleAnim(BillboardActorSys *sys, Billboard
 }
 
 // Sends a face's characters to the material's place in VRAM
-static void BillboardActorSys_TransferFace(BillboardActorSys *sys, BillboardActorTexMat *texMat, u16 face) {
-    u8 *image = GFL_G3DResGetTexImageData(texMat->texResource);
+static void BillboardActorSystem_TransferFace(BillboardActorSystem *sys, BillboardActorTexMat *texMat, u16 face) {
+    u8 *image = GFL_G3DResourceGetTexImageData(texMat->texResource);
     u32 texAddr;
     u32 offset;
     u32 size;
@@ -293,7 +294,7 @@ static void BillboardActorSys_TransferFace(BillboardActorSys *sys, BillboardActo
     }
 }
 
-static void BillboardActorSys_TransferPltt(BillboardActorSys *sys, BillboardActorTexMat *texMat) {
+static void BillboardActorSystem_TransferPltt(BillboardActorSystem *sys, BillboardActorTexMat *texMat) {
     void *pltt = GFL_G3DResGetTexPaletteData(texMat->texResource);
     u32 plttAddr;
 
@@ -303,19 +304,19 @@ static void BillboardActorSys_TransferPltt(BillboardActorSys *sys, BillboardActo
     }
 }
 
-void BillboardActorSys_Draw(BillboardActorSys *sys, G3DCamera *camera, G3DLight *lights) {
+void BillboardActorSys_Draw(BillboardActorSystem *sys, G3DCamera *camera, G3DLight *lights) {
     BillboardActorScene_Draw(sys->scene, camera, lights);
 }
 
-void BillboardActorSys_SetActorVisible(BillboardActorSys *sys, u32 actor, BOOL visible) {
+void BillboardActorSys_SetActorVisible(BillboardActorSystem *sys, u32 actor, BOOL visible) {
     BillboardActorScene_SetActorHidden(sys->scene, sys->handles[actor].actor, &visible);
 }
 
-BOOL BillboardActorSys_IsActorVisible(BillboardActorSys *sys, u16 actor) {
+BOOL BillboardActorSys_IsActorVisible(BillboardActorSystem *sys, u16 actor) {
     return BillboardActorScene_IsActorVisible(sys->scene, sys->handles[actor].actor);
 }
 
-void BillboardActorSys_SetActorLight(BillboardActorSys *sys, u32 actor, BOOL enable, u32 light) {
+void BillboardActorSys_SetActorLight(BillboardActorSystem *sys, u32 actor, BOOL enable, u32 light) {
     u32 mask = 1 << light;
 
     if (enable) {
@@ -325,11 +326,11 @@ void BillboardActorSys_SetActorLight(BillboardActorSys *sys, u32 actor, BOOL ena
     }
 }
 
-void BillboardActorSys_SetActorAnimating(BillboardActorSys *sys, u32 actor, BOOL animate) {
+void BillboardActorSys_SetActorAnimating(BillboardActorSystem *sys, u32 actor, BOOL animate) {
     sys->handles[actor].animate = animate;
 }
 
-void BillboardActorSys_SetActorAnims(BillboardActorSys *sys, u32 actor, const BillboardActorAnimStep *const *anims,
+void BillboardActorSys_SetActorAnims(BillboardActorSystem *sys, u32 actor, const BillboardActorAnimStep *const *anims,
                                      u16 animCount) {
     BillboardActorHandle *handle = &sys->handles[actor];
 
@@ -339,93 +340,93 @@ void BillboardActorSys_SetActorAnims(BillboardActorSys *sys, u32 actor, const Bi
     BillboardActorHandle_ResetAnim(handle);
 }
 
-void BillboardActorSys_SetActorAnim(BillboardActorSys *sys, u32 actor, u16 anim) {
+void BillboardActorSys_SetActorAnim(BillboardActorSystem *sys, u32 actor, u16 anim) {
     BillboardActorHandle *handle = &sys->handles[actor];
 
     handle->anim = anim;
     BillboardActorHandle_ResetAnim(handle);
 }
 
-u16 BillboardActorSys_GetActorAnim(BillboardActorSys *sys, u32 actor) {
+u16 BillboardActorSys_GetActorAnim(BillboardActorSystem *sys, u32 actor) {
     return sys->handles[actor].anim;
 }
 
-void BillboardActorSys_SetActorStep(BillboardActorSys *sys, u32 actor, u16 step) {
+void BillboardActorSys_SetActorStep(BillboardActorSystem *sys, u32 actor, u16 step) {
     BillboardActorHandle *handle = &sys->handles[actor];
 
     BillboardActorHandle_ResetAnim(handle);
     handle->step = step;
 }
 
-u16 BillboardActorSys_GetActorStep(BillboardActorSys *sys, u32 actor) {
+u16 BillboardActorSys_GetActorStep(BillboardActorSystem *sys, u32 actor) {
     return sys->handles[actor].step;
 }
 
-void BillboardActorSys_ShareActorPltt(BillboardActorSys *sys, u32 actor, u32 texMat) {
+void BillboardActorSys_ShareActorPltt(BillboardActorSystem *sys, u32 actor, u32 texMat) {
     BillboardActorTexMat *dst = &sys->texMats[sys->handles[actor].texMat];
 
     dst->texResource = sys->texMats[texMat].texResource;
-    BillboardActorSys_TransferPltt(sys, dst);
+    BillboardActorSystem_TransferPltt(sys, dst);
 }
 
-u32 BillboardActorSys_GetSceneActor(BillboardActorSys *sys, u16 actor) {
+u32 BillboardActorSys_GetSceneActor(BillboardActorSystem *sys, u16 actor) {
     return sys->handles[actor].actor;
 }
 
-u16 BillboardActorSys_GetMatByActor(BillboardActorSys *sys, u32 actor) {
+u16 BillboardActorSys_GetMatByActor(BillboardActorSystem *sys, u32 actor) {
     return sys->handles[actor].texMat;
 }
 
-BOOL BillboardActorSys_GetActorLastCmd(BillboardActorSys *sys, u16 actor, u16 *cmd) {
+BOOL BillboardActorSys_GetActorLastCmd(BillboardActorSystem *sys, u16 actor, u16 *cmd) {
     u16 last = sys->handles[actor].cmd;
 
     *cmd = last;
-    if (last == BILLBOARD_ACTOR_ANIM_CMD_GOTO || last == BILLBOARD_ACTOR_ANIM_CMD_LOOP ||
-        last == BILLBOARD_ACTOR_ANIM_CMD_CHANGE || last == BILLBOARD_ACTOR_ANIM_CMD_END) {
+    if (last == BILLBOARD_ACTOR_ANIM_CMD_GOTO || last == BILLBOARD_ACTOR_ANIM_COMMAND_LOOP ||
+        last == BILLBOARD_ACTOR_ANIM_COMMAND_CHANGE || last == BILLBOARD_ACTOR_ANIM_CMD_END) {
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL BillboardActorAnimStep_IsCmd(const BillboardActorAnimStep *step) {
-    if (BillboardActorAnim_GetCmdFunc(step->face) != NULL) {
+static BOOL BillboardActorAnimStep_IsCommand(const BillboardActorAnimStep *step) {
+    if (BillboardActorAnim_GetCommandFunction(step->face) != NULL) {
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL BillboardActorHandle_RunCmd(BillboardActorHandle *handle, const BillboardActorAnimStep *step) {
-    BillboardActorAnimCmdFunc func = BillboardActorAnim_GetCmdFunc(step->face);
+static BOOL BillboardActorHandle_RunCommand(BillboardActorHandle *handle, const BillboardActorAnimStep *step) {
+    BillboardActorAnimCommandFunction func = BillboardActorAnim_GetCommandFunction(step->face);
 
     handle->cmd = step->face;
     return func(handle, step);
 }
 
-static BillboardActorAnimCmdFunc BillboardActorAnim_GetCmdFunc(u32 cmd) {
+static BillboardActorAnimCommandFunction BillboardActorAnim_GetCommandFunction(u32 cmd) {
     switch (cmd) {
     case BILLBOARD_ACTOR_ANIM_CMD_END:
-        return BillboardActorAnimCmd_End;
-    case BILLBOARD_ACTOR_ANIM_CMD_CHANGE:
-        return BillboardActorAnimCmd_Change;
-    case BILLBOARD_ACTOR_ANIM_CMD_LOOP:
-        return BillboardActorAnimCmd_Loop;
+        return BillboardActorAnimCommand_End;
+    case BILLBOARD_ACTOR_ANIM_COMMAND_CHANGE:
+        return BillboardActorAnimCommand_Change;
+    case BILLBOARD_ACTOR_ANIM_COMMAND_LOOP:
+        return BillboardActorAnimCommand_Loop;
     case BILLBOARD_ACTOR_ANIM_CMD_GOTO:
-        return BillboardActorAnimCmd_Goto;
+        return BillboardActorAnimCommand_Goto;
     }
     return NULL;
 }
 
-static BOOL BillboardActorAnimCmd_End(BillboardActorHandle *handle, const BillboardActorAnimStep *step) {
+static BOOL BillboardActorAnimCommand_End(BillboardActorHandle *handle, const BillboardActorAnimStep *step) {
     return TRUE;
 }
 
-static BOOL BillboardActorAnimCmd_Change(BillboardActorHandle *handle, const BillboardActorAnimStep *step) {
+static BOOL BillboardActorAnimCommand_Change(BillboardActorHandle *handle, const BillboardActorAnimStep *step) {
     handle->anim = step->arg;
     BillboardActorHandle_ResetAnim(handle);
     return FALSE;
 }
 
-static BOOL BillboardActorAnimCmd_Loop(BillboardActorHandle *handle, const BillboardActorAnimStep *step) {
+static BOOL BillboardActorAnimCommand_Loop(BillboardActorHandle *handle, const BillboardActorAnimStep *step) {
     u8 target = step->arg & 0xff;
     u8 times = (step->arg & 0xff00) >> 8;
 
@@ -441,7 +442,7 @@ static BOOL BillboardActorAnimCmd_Loop(BillboardActorHandle *handle, const Billb
     return FALSE;
 }
 
-static BOOL BillboardActorAnimCmd_Goto(BillboardActorHandle *handle, const BillboardActorAnimStep *step) {
+static BOOL BillboardActorAnimCommand_Goto(BillboardActorHandle *handle, const BillboardActorAnimStep *step) {
     handle->step = step->arg;
     handle->wait = 0;
     return FALSE;

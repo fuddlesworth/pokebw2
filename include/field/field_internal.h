@@ -52,9 +52,9 @@ struct Field {
     G3DCamera *g3dCamera;
     G3DLight *g3dLights;
     TCB *asyncActorMatLoadTCB;
-    BillboardActorSys *actorBillboardActor;
-    BillboardActorSys *effectBillboardActor;
-    BillboardActorSys *wildEffectBillboardActor;
+    BillboardActorSystem *actorBillboardActor;
+    BillboardActorSystem *effectBillboardActor;
+    BillboardActorSystem *wildEffectBillboardActor;
     FieldAsyncProcManager *asyncProcManager;
     // 1 when the map is loaded, 2 when closing
     u32 routineState;

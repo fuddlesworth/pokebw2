@@ -9,7 +9,7 @@
 // Overlay 139's OBJ resources, and the actor made of them
 struct PokemonTradeSprite {
     UIObjRes res;
-    ClActor *actor;
+    CellActor *actor;
 };
 
 // Works out the colours of this machine's box, one a frame, and the party's after the last box; TRUE when that is
@@ -42,11 +42,11 @@ void Poketrade2D_DeleteOfferIcons(PokemonTradeWork *wk);
 void Poketrade2D_DeleteBoxWindows(PokemonTradeWork *wk);
 void Poketrade2D_DrawBoxNames(PokemonTradeWork *wk);
 // Greys an icon out or not
-void Poketrade2D_SetIconObjMode(PokemonTradeWork *wk, ClActor *icon, BOOL grey);
+void Poketrade2D_SetIconObjMode(PokemonTradeWork *wk, CellActor *icon, BOOL grey);
 // The Pokémon icon at a point of the screen. If asked, the box and slot of its Pokémon, NULL if the icon shows none,
 // and the column of the strip, the row and the icon column it is in
-ClActor *Poketrade2D_HitTestBoxIcons(PokemonTradeWork *wk, int x, int y, int *box, int *slot, int *column, int *row,
-                                     int *index);
+CellActor *Poketrade2D_HitTestBoxIcons(PokemonTradeWork *wk, int x, int y, int *box, int *slot, int *column, int *row,
+                                       int *index);
 // Sets up the strip's icons for its scroll, loading their characters in the V-blank if asked
 void Poketrade2D_UpdateVisibleColumns(BoxSaveAccessor *boxes, PokemonTradeWork *wk, BOOL async);
 // Copies the characters of the icons of a box's Pokémon, or of the party's after the last box, one box a call

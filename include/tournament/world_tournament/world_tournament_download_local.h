@@ -196,8 +196,8 @@ struct TDownloadWork {
     HeapID heapId;
     // The cell resources: the touch bar's characters, palette and cells, then the screen's own
     u32 res[6];
-    ClActor *buttons[T_DOWNLOAD_BUTTON_COUNT];
-    ClActor *actors[T_DOWNLOAD_OBJ_COUNT];
+    CellActor *buttons[T_DOWNLOAD_BUTTON_COUNT];
+    CellActor *actors[T_DOWNLOAD_OBJ_COUNT];
     TDownloadGraphic *graphic;
     WbtOv326Param2 *param;
     Font *font;

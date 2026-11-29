@@ -30,7 +30,7 @@ struct KeypadManager {
     const KeyRemap *remaps;
     u32 padding4;
     u32 remapIndex;
-    u32 prevHeld;
+    u32 previousHeld;
     u32 pressedRaw;
     u32 typedRaw;
     u32 held;
@@ -88,9 +88,9 @@ static void GFL_HIDUpdateKeypad(SystemUI *ui) {
     keys = PAD_Read();
     // Up cancels down, and left cancels right
     keys = keys & ~((keys & PAD_KEY_UP) << 1) & ~((keys & PAD_KEY_LEFT) >> 1);
-    keypad->pressedRaw = keys & (keys ^ keypad->prevHeld);
-    keypad->typedRaw = keys & (keys ^ keypad->prevHeld);
-    if (keys != 0 && keypad->prevHeld == keys) {
+    keypad->pressedRaw = keys & (keys ^ keypad->previousHeld);
+    keypad->typedRaw = keys & (keys ^ keypad->previousHeld);
+    if (keys != 0 && keypad->previousHeld == keys) {
         if (--keypad->repeatCounter == 0) {
             keypad->typedRaw = keys;
             keypad->repeatCounter = keypad->repeatWait;
@@ -98,7 +98,7 @@ static void GFL_HIDUpdateKeypad(SystemUI *ui) {
     } else {
         keypad->repeatCounter = keypad->repeatStart;
     }
-    keypad->prevHeld = keys;
+    keypad->previousHeld = keys;
     keypad->pressed = keypad->pressedRaw;
     keypad->held = keys;
     keypad->typed = keypad->typedRaw;

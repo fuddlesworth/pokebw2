@@ -71,7 +71,7 @@ static void PokemonTrade_UpdateDragState(PokemonTradeWork *wk);
 static void PokemonTrade_UpdateDragIcon(PokemonTradeWork *wk);
 static void PokemonTrade_ClearDragIcon(PokemonTradeWork *wk);
 static void PokemonTrade_ShowDragIcon(PokemonTradeWork *wk);
-static void PokemonTrade_BeginDrag(PokemonTradeWork *wk, ClActor *icon, int column, int row, BoxPkm *pkm);
+static void PokemonTrade_BeginDrag(PokemonTradeWork *wk, CellActor *icon, int column, int row, BoxPkm *pkm);
 static void PokemonTrade_StepNone(PokemonTradeWork *wk);
 static void *PokemonTrade_GetMonRecvBuffer(int netId, void *work, int size);
 static void *PokemonTrade_GetOfferRecvBuffer(int netId, void *work, int size);
@@ -435,7 +435,7 @@ static void PokemonTrade_ShowDragIcon(PokemonTradeWork *wk) {
     }
 }
 
-static void PokemonTrade_BeginDrag(PokemonTradeWork *wk, ClActor *icon, int column, int row, BoxPkm *pkm) {
+static void PokemonTrade_BeginDrag(PokemonTradeWork *wk, CellActor *icon, int column, int row, BoxPkm *pkm) {
     u32 x, y;
     wk->heldIcon = icon;
     ClActor_GetSurfacePos(icon, &wk->heldPos, 1);
@@ -1199,7 +1199,7 @@ static BOOL PokemonTrade_PollGridTouch(PokemonTradeWork *wk, int *box, int *slot
 static int PokemonTrade_PollGridIconTouch(PokemonTradeWork *wk, BOOL setTarget) {
     u32 x, y;
     int column, row, index;
-    ClActor *icon;
+    CellActor *icon;
     int ret = GRID_TOUCH_NONE;
     if (GFL_HIDGetTouchPressedPoint(&x, &y) == TRUE) {
         icon = Poketrade2D_HitTestBoxIcons(wk, x + 12, y + 12, &wk->heldBox, &wk->heldSlot, &column, &row, &index);

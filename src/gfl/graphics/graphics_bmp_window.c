@@ -7,7 +7,7 @@
 #include "gfl/heap/heap_area_manager.h"
 
 // Marks a valid window
-#define BMPWIN_MAGIC 0x7fb2
+#define BMP_WINDOW_MAGIC 0x7fb2
 
 struct BmpWinSys {
     HeapID heapId;
@@ -30,19 +30,19 @@ struct BmpWin {
     GFLBitmap *bitmap;
 };
 
-static BmpWin *BmpWin_CreateCore(u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette, u32 charPos, u8 colorMode);
+static BmpWin *BmpWindow_CreateCore(u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette, u32 charPos, u8 colorMode);
 
-static BmpWinSys *sBmpWinSys;
+static BmpWinSys *sBmpWindowSystem;
 
 void BmpWin_InitAllocator(HeapID heapId) {
-    sBmpWinSys = GFL_HeapAllocate(heapId, sizeof(BmpWinSys), FALSE, "bmp_win.c", 79);
-    sBmpWinSys->heapId = heapId;
+    sBmpWindowSystem = GFL_HeapAllocate(heapId, sizeof(BmpWinSys), FALSE, "bmp_win.c", 79);
+    sBmpWindowSystem->heapId = heapId;
 }
 
 void BmpWin_FreeAllocator(void) {
-    if (sBmpWinSys != NULL) {
-        GFL_HeapFree(sBmpWinSys);
-        sBmpWinSys = NULL;
+    if (sBmpWindowSystem != NULL) {
+        GFL_HeapFree(sBmpWindowSystem);
+        sBmpWindowSystem = NULL;
     }
 }
 
@@ -59,8 +59,8 @@ BmpWin *BmpWin_CreateDynamic(u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette,
         colorMode = GX_BG_COLORMODE_256;
     }
     pos = GFL_BGSysAllocChar(bg, size * BGSYS_TILE_SIZE_16, fromEnd);
-    if (pos != AREAMAN_FAIL) {
-        return BmpWin_CreateCore(bg, x, y, width, height, palette, pos, colorMode);
+    if (pos != AREA_MANAGER_FAIL) {
+        return BmpWindow_CreateCore(bg, x, y, width, height, palette, pos, colorMode);
     }
     return NULL;
 }
@@ -76,22 +76,22 @@ BmpWin *BmpWin_CreateStatic(u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette, 
         size = width * height * 2;
         colorMode = GX_BG_COLORMODE_256;
     }
-    if (GFL_BGSysAllocCharAt(bg, charPos, size)) {
-        return BmpWin_CreateCore(bg, x, y, width, height, palette, charPos, colorMode);
+    if (GFL_BGSystemAllocCharAt(bg, charPos, size)) {
+        return BmpWindow_CreateCore(bg, x, y, width, height, palette, charPos, colorMode);
     }
     return NULL;
 }
 
-static BmpWin *BmpWin_CreateCore(u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette, u32 charPos, u8 colorMode) {
+static BmpWin *BmpWindow_CreateCore(u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette, u32 charPos, u8 colorMode) {
     u32 tileSize = BGSYS_TILE_SIZE_16;
     BmpWin *window;
 
     if (colorMode != GX_BG_COLORMODE_16) {
         tileSize = BGSYS_TILE_SIZE_256;
     }
-    window = GFL_HeapAllocate(sBmpWinSys->heapId, sizeof(BmpWin), FALSE, "bmp_win.c", 213);
+    window = GFL_HeapAllocate(sBmpWindowSystem->heapId, sizeof(BmpWin), FALSE, "bmp_win.c", 213);
 
-    window->magic = BMPWIN_MAGIC;
+    window->magic = BMP_WINDOW_MAGIC;
     window->bg = bg;
     window->x = x;
     window->y = y;
@@ -102,7 +102,7 @@ static BmpWin *BmpWin_CreateCore(u8 bg, u8 x, u8 y, u8 width, u8 height, u8 pale
     window->palette = palette;
     window->charPos = charPos;
     window->colorMode = colorMode;
-    window->bitmap = GFL_BitmapCreate(width, height, tileSize, sBmpWinSys->heapId);
+    window->bitmap = GFL_BitmapCreate(width, height, tileSize, sBmpWindowSystem->heapId);
     return window;
 }
 
@@ -120,7 +120,7 @@ void BmpWin_Free(BmpWin *window) {
 }
 
 void BmpWin_FlushChar(BmpWin *window) {
-    u32 size = window->sizeX * window->sizeY * GFL_BGSysGetBGBytesPerTile(window->bg);
+    u32 size = window->sizeX * window->sizeY * GFL_BGSystemGetBGBytesPerTile(window->bg);
 
     GFL_BGSysLoadChar(window->bg, GFL_BitmapGetPixelData(window->bitmap), size, window->charPos);
 }
@@ -132,8 +132,8 @@ void BmpWin_FlushMap(BmpWin *window) {
     void *screen;
     int i;
 
-    if (GFL_BGSysGetBGMode(window->bg) != BGMODE_AFFINE) {
-        u16 *map = GFL_HeapAllocate(HEAPID_TAIL(sBmpWinSys->heapId), count * 2, FALSE, "bmp_win.c", 307);
+    if (GFL_BGSystemGetBGMode(window->bg) != BGMODE_AFFINE) {
+        u16 *map = GFL_HeapAllocate(HEAPID_TAIL(sBmpWindowSystem->heapId), count * 2, FALSE, "bmp_win.c", 307);
 
         for (i = 0; i < count; i++) {
             map[i] = tile | palette;
@@ -141,7 +141,7 @@ void BmpWin_FlushMap(BmpWin *window) {
         }
         screen = map;
     } else {
-        u8 *map = GFL_HeapAllocate(HEAPID_TAIL(sBmpWinSys->heapId), count, FALSE, "bmp_win.c", 318);
+        u8 *map = GFL_HeapAllocate(HEAPID_TAIL(sBmpWindowSystem->heapId), count, FALSE, "bmp_win.c", 318);
 
         for (i = 0; i < count; i++) {
             map[i] = tile;
@@ -157,7 +157,7 @@ void BmpWin_FlushMap(BmpWin *window) {
 void BmpWin_MakeFrameScreen(BmpWin *window, u16 frameChar, u8 palette) {
     u16 pal;
 
-    if (GFL_BGSysGetBGMode(window->bg) != BGMODE_AFFINE) {
+    if (GFL_BGSystemGetBGMode(window->bg) != BGMODE_AFFINE) {
         pal = palette << 12;
     } else {
         pal = 0;

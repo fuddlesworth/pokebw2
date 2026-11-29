@@ -4,8 +4,8 @@
 #include "gfl/net/net_system.h"
 
 static int NetRingBuff_Peek(NetRingBuff *ring, u8 *dest, int size, int max);
-static int NetRingBuff_WrapPos(NetRingBuff *ring, int pos);
-static int NetRingBuff_CalcFreeSize(NetRingBuff *ring);
+static int NetRingBuff_WrapPosition(NetRingBuff *ring, int pos);
+static int NetRingBuff_CalculationFreeSize(NetRingBuff *ring);
 
 void NetRingBuff_Init(NetRingBuff *ring, u8 *pDataArea, int size) {
     ring->pDataArea = pDataArea;
@@ -18,22 +18,22 @@ void NetRingBuff_Write(NetRingBuff *ring, const u8 *pDataArea, int size) {
     int i;
     int j;
 
-    if (NetRingBuff_CalcFreeSize(ring) <= size) {
+    if (NetRingBuff_CalculationFreeSize(ring) <= size) {
         NetSystem_SetError();
         return;
     }
     j = 0;
     for (i = ring->endPos; i < ring->endPos + size; i++, j++) {
         GFL_ASSERT(pDataArea);
-        ring->pDataArea[NetRingBuff_WrapPos(ring, i)] = pDataArea[j];
+        ring->pDataArea[NetRingBuff_WrapPosition(ring, i)] = pDataArea[j];
     }
-    ring->endPos = NetRingBuff_WrapPos(ring, i);
+    ring->endPos = NetRingBuff_WrapPosition(ring, i);
 }
 
 int NetRingBuff_Read(NetRingBuff *ring, u8 *dest, int size, int max) {
     int read = NetRingBuff_Peek(ring, dest, size, max);
 
-    ring->startPos = NetRingBuff_WrapPos(ring, ring->startPos + read);
+    ring->startPos = NetRingBuff_WrapPosition(ring, ring->startPos + read);
     return read;
 }
 
@@ -58,10 +58,10 @@ static int NetRingBuff_Peek(NetRingBuff *ring, u8 *dest, int size, int max) {
     int j = 0;
 
     for (i = ring->startPos; i < ring->startPos + size; i++) {
-        if (ring->endPos == NetRingBuff_WrapPos(ring, i) || j == max) {
+        if (ring->endPos == NetRingBuff_WrapPosition(ring, i) || j == max) {
             return j;
         }
-        dest[j] = ring->pDataArea[NetRingBuff_WrapPos(ring, i)];
+        dest[j] = ring->pDataArea[NetRingBuff_WrapPosition(ring, i)];
         j++;
     }
     return j;
@@ -80,11 +80,11 @@ int NetRingBuff_GetFreeSize(NetRingBuff *ring) {
     return ring->size - NetRingBuff_GetUsedSize(ring);
 }
 
-static int NetRingBuff_WrapPos(NetRingBuff *ring, int pos) {
+static int NetRingBuff_WrapPosition(NetRingBuff *ring, int pos) {
     return pos % ring->size;
 }
 
-static int NetRingBuff_CalcFreeSize(NetRingBuff *ring) {
+static int NetRingBuff_CalculationFreeSize(NetRingBuff *ring) {
     int end;
 
     if (ring->startPos > ring->endPos) {

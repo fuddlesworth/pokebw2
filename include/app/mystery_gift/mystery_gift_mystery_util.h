@@ -69,7 +69,7 @@ typedef struct {
     MsgData *msgData;
     Font *font;
     PrintQueue *queue;
-    ClActor *cursor;
+    CellActor *cursor;
     u32 items[4];
     u32 count;
     u16 bg;

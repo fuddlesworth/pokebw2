@@ -62,8 +62,8 @@ struct LocalTvtCallItem {
     // Dark while another person is selected
     BOOL bright;
     BOOL disabled;
-    ClActor *plate;
-    ClActor *icon;
+    CellActor *plate;
+    CellActor *icon;
     u32 unk18;
     BmpWin *window;
     int index;
@@ -76,7 +76,7 @@ struct LocalTvtCallScrollBar {
     BOOL moved;
     // The knob moves to the target on its own
     BOOL scrolling;
-    ClActor *actor;
+    CellActor *actor;
     int pos;
     int target;
 };
@@ -137,8 +137,8 @@ static void LocalTvtCallList_DrawCursor(LocalTvtCallList *list, BOOL touchMode);
 static BOOL LocalTvtCallList_IsButtonFlashing(LocalTvtCallList *list);
 static BOOL LocalTvtCallList_IsButtonFlashFinished(LocalTvtCallList *list);
 static BOOL LocalTvtCallList_IsScrolling(LocalTvtCallList *list);
-static void LocalTvtCallItem_Init(LocalTvtCallItem *item, const LocalTvtCallSelect *select, ClActUnit *unit, int index,
-                                  StrBuf *name, LocalTvtMessage *message, BOOL disabled, HeapID heapId);
+static void LocalTvtCallItem_Init(LocalTvtCallItem *item, const LocalTvtCallSelect *select, CellActorUnit *unit,
+                                  int index, StrBuf *name, LocalTvtMessage *message, BOOL disabled, HeapID heapId);
 static void LocalTvtCallItem_Exit(LocalTvtCallItem *item);
 static void LocalTvtCallItem_Update(LocalTvtCallItem *item, u16 scroll);
 static void LocalTvtCallItem_StartDecideAnim(LocalTvtCallItem *item);
@@ -562,8 +562,8 @@ static BOOL LocalTvtCallList_IsScrolling(LocalTvtCallList *list) {
     return LocalTvtCallScrollBar_IsScrolling(&list->scrollBar);
 }
 
-static void LocalTvtCallItem_Init(LocalTvtCallItem *item, const LocalTvtCallSelect *select, ClActUnit *unit, int index,
-                                  StrBuf *name, LocalTvtMessage *message, BOOL disabled, HeapID heapId) {
+static void LocalTvtCallItem_Init(LocalTvtCallItem *item, const LocalTvtCallSelect *select, CellActorUnit *unit,
+                                  int index, StrBuf *name, LocalTvtMessage *message, BOOL disabled, HeapID heapId) {
     ClActorSetup setup;
 
     MI_CpuFill8(item, 0, sizeof(LocalTvtCallItem));

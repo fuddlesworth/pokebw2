@@ -68,7 +68,7 @@ struct ManualTouchBar {
     u32 chars;
     u32 palette;
     u32 cellAnims;
-    ClActor *arrows[ARROW_COUNT];
+    CellActor *arrows[ARROW_COUNT];
     u8 arrow;
     u32 arrowState;
     TCB *vblankTask;

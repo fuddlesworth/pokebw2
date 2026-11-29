@@ -105,9 +105,9 @@ enum {
 struct WorldTradeInputWork {
     BmpWin **menuWin;
     BmpWin **backWin;
-    ClActor *cursorAct;
-    ClActor *arrowAct[2];
-    ClActor *searchCursorAct;
+    CellActor *cursorAct;
+    CellActor *arrowAct[2];
+    CellActor *searchCursorAct;
     // The window's screen, which slides in and out
     BGWinFrame *bgWinFrm;
     PokeDexSave *dex;

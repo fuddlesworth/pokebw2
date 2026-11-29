@@ -121,8 +121,8 @@ typedef struct {
     WordSet *wordSet;
     StrBuf *strbuf;
     StrBuf *messages[MESSAGE_COUNT];
-    ClActUnit *clUnits[2];
-    ClActor *actors[ACTOR_COUNT];
+    CellActorUnit *clUnits[2];
+    CellActor *actors[ACTOR_COUNT];
     u32 objRes[6];
     CursorMove *cursor;
     TCB *vblankTcb;

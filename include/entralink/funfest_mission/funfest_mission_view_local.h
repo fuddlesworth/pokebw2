@@ -148,9 +148,9 @@ typedef struct {
     u16 value;
     s16 x;
     s16 y;
-    ClActor *frame;
-    ClActor *markActor;
-    ClActor *icon;
+    CellActor *frame;
+    CellActor *markActor;
+    CellActor *icon;
     BeaconViewOam lines[FUNFEST_MISSION_VIEW_PANEL_LINE_COUNT];
     StrBuf *strs[FUNFEST_MISSION_VIEW_PANEL_LINE_COUNT];
     // The task that takes the mark away again
@@ -254,14 +254,14 @@ struct FMissionView {
     StrBuf *message;
     StrBuf *messageCopy;
     BmpOamSys *bmpOam;
-    ClActUnit *clUnit;
-    ClActRenderer *renderer;
+    CellActorUnit *clUnit;
+    CellActorRenderer *renderer;
     u32 unk120;
     FMissionViewResource res[FUNFEST_MISSION_VIEW_RESOURCE_COUNT];
     u8 unk154[0x18];
     FMissionViewWindow wins[FUNFEST_MISSION_VIEW_WIN_COUNT];
     FMissionViewPanel panels[FUNFEST_MISSION_VIEW_PANEL_COUNT];
-    ClActor *buttons[FUNFEST_MISSION_VIEW_BUTTON_COUNT];
+    CellActor *buttons[FUNFEST_MISSION_VIEW_BUTTON_COUNT];
     u32 passerbyCount;
     u8 unk340[0x60];
     // The icons' characters and palettes, which are copied into a panel's own

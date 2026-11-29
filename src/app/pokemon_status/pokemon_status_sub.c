@@ -79,11 +79,11 @@ struct PStaSubWork {
     u32 weight;
     BmpWin *nameWindow;
     BmpWin *itemWindow;
-    ClActor *ballIcon;
+    CellActor *ballIcon;
     // The six markings, the shiny star and the Pokérus mark
-    ClActor *icons[PSTA_SUB_ICON_COUNT];
-    ClActor *pokerusIcon;
-    ClActor *statusIcon;
+    CellActor *icons[PSTA_SUB_ICON_COUNT];
+    CellActor *pokerusIcon;
+    CellActor *statusIcon;
     VecFx32 bounceOffset;
     BOOL gestureDone;
     u32 anim;

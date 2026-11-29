@@ -3056,7 +3056,7 @@ static void WifiBattleMatchLink_CompetitionTaskSignTeam(WifiBattleMatchTask *tas
 static void WifiBattleMatchLink_CompetitionCreateCard(WifiBattleMatchLinkCompetition *link) {
     WifiBattleMatchWifiCardInfo info;
     PlayerInfo *playerInfo;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     TournamentTeam *previous;
     TournamentEntry *entry;
     u32 wins;
@@ -3121,7 +3121,7 @@ static void WifiBattleMatchLink_CompetitionSetCardPage(WifiBattleMatchLinkCompet
 
 static void WifiBattleMatchLink_CompetitionCreatePartnerCard(WifiBattleMatchLinkCompetition *link,
                                                              WifiBattleMatchPlayer *partner) {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 
     if (link->partnerCard == NULL) {
         unit = WifiBattleMatchGraphic_GetClActUnit(link->graphic);
@@ -3144,7 +3144,7 @@ static BOOL WifiBattleMatchLink_CompetitionIsPartnerCardDone(WifiBattleMatchLink
 }
 
 static void WifiBattleMatchLink_CompetitionCreateTeamList(WifiBattleMatchLinkCompetition *link) {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 
     if (link->teamList == NULL) {
         unit = WifiBattleMatchGraphic_GetClActUnit(link->graphic);

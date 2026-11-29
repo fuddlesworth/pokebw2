@@ -262,11 +262,11 @@ typedef struct {
     u32 key;
     u32 se;
     int state;
-    ClActor *actor;
+    CellActor *actor;
 } Button;
 
 struct PokedexDetailFormWork {
-    ClActUnit *unit;
+    CellActorUnit *unit;
     Font *font;
     MultiCellSpriteSystem *mcssSys;
     Sprite sprites[SPRITE_COUNT];
@@ -279,7 +279,7 @@ struct PokedexDetailFormWork {
     u32 iconChars[2];
     u32 iconPalette;
     u32 iconCellAnims;
-    ClActor *iconActors[2];
+    CellActor *iconActors[2];
     int icon;
     // Every sex, color and form of the species that the Pokédex has seen, the count of their names and of shiny
     // ones, the entry in front and the second one
@@ -300,7 +300,7 @@ struct PokedexDetailFormWork {
     PokedexDetailBackground *backgroundMain;
     PokedexDetailBackground *backgroundSub;
     u32 resources[POKEDEX_DETAIL_FORM_RES_COUNT];
-    ClActor *actors[ACTOR_COUNT];
+    CellActor *actors[ACTOR_COUNT];
     Button buttons[BUTTON_COUNT];
     // The BUTTON_* playing its animation, or BUTTON_NONE
     int pushed;
@@ -391,9 +391,10 @@ static void PokedexDetailForm_LoadIconResources(PokedexDetailFormParam *param, P
                                                 PokedexDetailCommon *common);
 static void PokedexDetailForm_FreeIconResources(PokedexDetailFormParam *param, PokedexDetailFormWork *wk,
                                                 PokedexDetailCommon *common);
-static ClActor *PokedexDetailForm_CreateIcon(ArcTool *arc, u32 *chars, u32 palette, u32 cellAnims, ClActUnit *unit,
-                                             HeapID heapId, u32 species, u32 form, u32 sex, BOOL egg);
-static void PokedexDetailForm_FreeIcon(u32 chars, ClActor *actor);
+static CellActor *PokedexDetailForm_CreateIcon(ArcTool *arc, u32 *chars, u32 palette, u32 cellAnims,
+                                               CellActorUnit *unit, HeapID heapId, u32 species, u32 form, u32 sex,
+                                               BOOL egg);
+static void PokedexDetailForm_FreeIcon(u32 chars, CellActor *actor);
 static void PokedexDetailForm_GatherEntries(PokedexDetailFormParam *param, PokedexDetailCommon *common,
                                             FormEntry *entries, u16 *count, u16 *nameCount, u16 *rareCount, u16 *cur,
                                             u16 *next);
@@ -1671,10 +1672,11 @@ static void PokedexDetailForm_FreeIconResources(PokedexDetailFormParam *param, P
     GFL_ArcToolFree(wk->iconArc);
 }
 
-static ClActor *PokedexDetailForm_CreateIcon(ArcTool *arc, u32 *chars, u32 palette, u32 cellAnims, ClActUnit *unit,
-                                             HeapID heapId, u32 species, u32 form, u32 sex, BOOL egg) {
+static CellActor *PokedexDetailForm_CreateIcon(ArcTool *arc, u32 *chars, u32 palette, u32 cellAnims,
+                                               CellActorUnit *unit, HeapID heapId, u32 species, u32 form, u32 sex,
+                                               BOOL egg) {
     ClActorSetup setup;
-    ClActor *actor;
+    CellActor *actor;
 
     setup.x = 128;
     setup.y = 128;
@@ -1689,7 +1691,7 @@ static ClActor *PokedexDetailForm_CreateIcon(ArcTool *arc, u32 *chars, u32 palet
     return actor;
 }
 
-static void PokedexDetailForm_FreeIcon(u32 chars, ClActor *actor) {
+static void PokedexDetailForm_FreeIcon(u32 chars, CellActor *actor) {
     ClActor_Delete(actor);
     ClActSys_FreeChars(chars);
 }

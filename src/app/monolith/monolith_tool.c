@@ -323,8 +323,8 @@ PassPowerLevel *MonolithTool_GetLevels(MonolithScreenParam *param) {
 
 void MonolithTool_CreateReturnButton(MonolithWork *wk, MonolithReturnButton *button) {
     ClActorSetup setup = { 240, 180, 6, 0, 2 };
-    ClActor *actor = ClActor_Create(wk->clactUnit, wk->actorRes[1].chars, wk->actorRes[1].palette,
-                                    wk->actorRes[1].cellAnims, &setup, CLACT_VRAM_SUB, HEAPID_MONOLITH);
+    CellActor *actor = ClActor_Create(wk->clactUnit, wk->actorRes[1].chars, wk->actorRes[1].palette,
+                                      wk->actorRes[1].cellAnims, &setup, CLACT_VRAM_SUB, HEAPID_MONOLITH);
 
     ClActor_SetAutoAnim(actor, TRUE);
     button->actor = actor;
@@ -357,9 +357,9 @@ BOOL MonolithTool_IsReturnButtonBlinking(MonolithReturnButton *button) {
     return button->blinking;
 }
 
-ClActor *MonolithTool_CreateActor(MonolithWork *wk, s16 x, s16 y, u16 sequence) {
+CellActor *MonolithTool_CreateActor(MonolithWork *wk, s16 x, s16 y, u16 sequence) {
     ClActorSetup setup = { x, y, sequence, 0, 1 };
-    ClActor *actor;
+    CellActor *actor;
 
     actor = ClActor_Create(wk->clactUnit, wk->actorRes[1].chars, wk->actorRes[1].palette, wk->actorRes[1].cellAnims,
                            &setup, CLACT_VRAM_SUB, HEAPID_MONOLITH);
@@ -367,11 +367,11 @@ ClActor *MonolithTool_CreateActor(MonolithWork *wk, s16 x, s16 y, u16 sequence) 
     return actor;
 }
 
-void MonolithTool_DeleteActor(ClActor *actor) {
+void MonolithTool_DeleteActor(CellActor *actor) {
     ClActor_Delete(actor);
 }
 
-void MonolithTool_UpdateActor(ClActor *actor) {
+void MonolithTool_UpdateActor(CellActor *actor) {
 }
 
 AppTaskMenuRes *MonolithTool_CreateMenuRes(MonolithWork *wk, u32 bg, HeapID heapId) {

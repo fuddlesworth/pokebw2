@@ -601,7 +601,7 @@ static void PokedexAreaList_StateDecide(PokedexAreaListWork *wk) {
     }
     switch (wk->step) {
     case DECIDE_START: {
-        ClActor *frame = PokedexAreaListView_GetActor(&wk->view, POKEDEX_AREA_LIST_OBJ_MARK_FRAME);
+        CellActor *frame = PokedexAreaListView_GetActor(&wk->view, POKEDEX_AREA_LIST_OBJ_MARK_FRAME);
 
         ClActor_SetSequence(frame, ClActor_GetSequence(frame) + 1);
         ClActor_SetAutoAnim(frame, TRUE);

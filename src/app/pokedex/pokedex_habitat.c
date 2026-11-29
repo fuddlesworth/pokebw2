@@ -197,7 +197,7 @@ static PokedexHabitatArea *PokedexHabitat_GetArea(PokedexHabitatWork *wk);
 static void PokedexHabitat_LoadSpecies(PokedexHabitatWork *wk);
 static void PokedexHabitat_UpdateTabs(PokedexHabitatWork *wk);
 static void PokedexHabitat_UpdateNewMarks(PokedexHabitatWork *wk);
-static void PokedexHabitat_UpdateNewMark(PokedexHabitatWork *wk, u32 type, ClActor *actor);
+static void PokedexHabitat_UpdateNewMark(PokedexHabitatWork *wk, u32 type, CellActor *actor);
 static void PokedexHabitat_UpdateList(PokedexHabitatWork *wk);
 static void PokedexHabitat_SetCursor(PokedexHabitatWork *wk, int cell, BOOL shown);
 static void PokedexHabitat_CheckTypes(PokedexHabitatWork *wk);
@@ -620,7 +620,7 @@ enum {
 
 // Back from the cursor to the list
 static void PokedexHabitat_SeqLeaveCursor(PokedexHabitatWork *wk) {
-    ClActor *actor = PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_RETURN);
+    CellActor *actor = PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_RETURN);
 
     switch (wk->step) {
     case LEAVE_CURSOR_STEP_PRESS:
@@ -781,7 +781,7 @@ enum {
 
 // A button that leaves the screen: it sets the result, and saves what the list showed
 static void PokedexHabitat_SeqButton(PokedexHabitatWork *wk) {
-    ClActor *actor;
+    CellActor *actor;
 
     if (wk->action == ACTION_EXIT) {
         actor = PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_EXIT);
@@ -832,8 +832,8 @@ enum {
 };
 
 static void PokedexHabitat_SeqChangeSeason(PokedexHabitatWork *wk) {
-    ClActor *pressed;
-    ClActor *other;
+    CellActor *pressed;
+    CellActor *other;
     PokedexHabitatArea *area = PokedexHabitat_GetArea(wk);
 
     if (wk->action == ACTION_LEFT) {
@@ -872,13 +872,13 @@ static void PokedexHabitat_SeqChangeSeason(PokedexHabitatWork *wk) {
         if (PokedexHabitatGraphic_AreIconsLoaded(&wk->graphic) &&
             !PokedexHabitatGraphic_IsPaletteRequested(&wk->graphic) && !ClActor_IsAnimActive(pressed)) {
             if (wk->action == ACTION_LEFT) {
-                ClActor *right = PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_SEASON_RIGHT);
+                CellActor *right = PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_SEASON_RIGHT);
 
                 ClActor_SetSequence(pressed, 24);
                 ClActor_RestartAnim(pressed);
                 ClActor_RestartAnim(right);
             } else if (wk->action == ACTION_RIGHT) {
-                ClActor *left = PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_SEASON_LEFT);
+                CellActor *left = PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_SEASON_LEFT);
 
                 ClActor_SetSequence(pressed, 22);
                 ClActor_RestartAnim(pressed);
@@ -898,7 +898,7 @@ enum {
 };
 
 static void PokedexHabitat_SeqChangeArea(PokedexHabitatWork *wk) {
-    ClActor *actor;
+    CellActor *actor;
     int anim;
 
     if (wk->action == ACTION_UP) {
@@ -958,7 +958,7 @@ static void PokedexHabitat_SeqChangeArea(PokedexHabitatWork *wk) {
 // Shows the stamp that the area's kind of habitat has
 static void PokedexHabitat_UpdateStamp(PokedexHabitatWork *wk) {
     PokedexHabitatArea *area = PokedexHabitat_GetArea(wk);
-    ClActor *actor = PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_STAMP);
+    CellActor *actor = PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_STAMP);
 
     switch (PokedexHabitatSave_GetHabitatField(wk->habitat, PokedexHabitat_GetHabitatIndex(area->zone), wk->type)) {
     case AWARD_NONE:
@@ -983,7 +983,7 @@ enum {
 
 static void PokedexHabitat_SeqChangeType(PokedexHabitatWork *wk) {
     u32 anims[POKEDEX_HABITAT_KIND_COUNT] = { 19, 20, 21 };
-    ClActor *actor;
+    CellActor *actor;
 
     switch (wk->step) {
     case CHANGE_TYPE_STEP_START:
@@ -1182,7 +1182,7 @@ enum {
 // Stamps the area: with the message and the jingle for the whole area, then the stamp of the kind of habitat
 static void PokedexHabitat_SeqAward(PokedexHabitatWork *wk) {
     PokedexHabitatArea *area;
-    ClActor *actor;
+    CellActor *actor;
 
     switch (wk->step) {
     case AWARD_STEP_AREA_MESSAGE:
@@ -1486,7 +1486,7 @@ static void PokedexHabitat_UpdateNewMarks(PokedexHabitatWork *wk) {
 }
 
 // Marks the tab of a kind of habitat that has a stamp to give
-static void PokedexHabitat_UpdateNewMark(PokedexHabitatWork *wk, u32 type, ClActor *actor) {
+static void PokedexHabitat_UpdateNewMark(PokedexHabitatWork *wk, u32 type, CellActor *actor) {
     if (wk->typeShown[type] == TRUE) {
         if (PokedexHabitat_GetTypeAward(wk, type) != AWARD_NONE) {
             ClActor_SetVisible(actor, TRUE);
@@ -1567,7 +1567,7 @@ static void PokedexHabitat_CheckTypes(PokedexHabitatWork *wk) {
 }
 
 static void PokedexHabitat_HideListButtons(PokedexHabitatWork *wk) {
-    ClActor *actor;
+    CellActor *actor;
 
     actor = PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_TAB + POKEDEX_HABITAT_KIND_LAND);
     ClActor_SetVisible(actor, FALSE);
@@ -1738,7 +1738,7 @@ static BOOL PokedexHabitat_HasSeveralTypes(PokedexHabitatWork *wk) {
 
 // Shows the button that opens the Pokédex on the cursor's Pokémon, or hides it
 static void PokedexHabitat_ShowInfoButton(PokedexHabitatWork *wk, BOOL known, BOOL shown) {
-    ClActor *actor = PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_INFO);
+    CellActor *actor = PokedexHabitatGraphic_GetActor(&wk->graphic, POKEDEX_HABITAT_OBJ_INFO);
 
     if (shown == FALSE) {
         PokedexHabitat_ClearInfoLabel(wk);

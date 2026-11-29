@@ -95,7 +95,7 @@ typedef struct {
 typedef struct {
     PMSSelectParam *param;
     HeapID heapId;
-    ClActor *scrollBar;
+    CellActor *scrollBar;
     UIObjRes objRes;
     SaveControl *save;
     PMSWordSave *wordSave;
@@ -148,7 +148,7 @@ static void PMSSelect_FadeColors(u16 *angle, GXRgb *colors, const PMSSelectColor
 static void PMSSelect_BGUpdatePlateFade(PMSSelectBG *bg);
 static void PMSSelect_BGResetPlateFade(PMSSelectBG *bg);
 static void PMSSelect_BGDrawPlateEdge(PMSSelectBG *bg, u32 palette);
-static TouchBar *PMSSelect_CreateTouchBar(PMSSelectWork *wk, ClActUnit *unit, HeapID heapId);
+static TouchBar *PMSSelect_CreateTouchBar(PMSSelectWork *wk, CellActorUnit *unit, HeapID heapId);
 static void PMSSelect_DeleteTouchBar(PMSSelectWork *wk);
 static void PMSSelect_UpdateTouchBar(TouchBar *touchBar);
 static AppTaskMenu *PMSSelect_CreateMenu(AppTaskMenuRes *res, MsgData *msgData, HeapID heapId);
@@ -355,7 +355,7 @@ static BOOL PMSSelect_Main(GameProc *proc, u32 *state, void *param, void *work) 
 }
 
 static void PMSSelect_SetupScreen(PMSSelectWork *wk) {
-    ClActUnit *unit;
+    CellActorUnit *unit;
     UIObjResSetup setup;
 
     wk->scrollTouch = FALSE;
@@ -539,7 +539,7 @@ static void PMSSelect_BGDrawPlateEdge(PMSSelectBG *bg, u32 palette) {
     GFL_BGSysQueueScrLoad(2);
 }
 
-static TouchBar *PMSSelect_CreateTouchBar(PMSSelectWork *wk, ClActUnit *unit, HeapID heapId) {
+static TouchBar *PMSSelect_CreateTouchBar(PMSSelectWork *wk, CellActorUnit *unit, HeapID heapId) {
     TouchBarSetup setup = { 0 };
     TouchBarItem items[] = {
         { TOUCHBAR_ICON_RETURN, { 232, 168 } },

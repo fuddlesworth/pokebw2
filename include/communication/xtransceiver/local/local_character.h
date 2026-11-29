@@ -19,7 +19,7 @@ struct LocalTvtFaceSetup {
 };
 
 struct LocalTvtCharaSetup {
-    ClActUnit *unit;
+    CellActorUnit *unit;
     PlayerInfo *playerInfo;
     RivalDataSave *rival;
     LocalTvtMessage *message;

@@ -21,7 +21,7 @@ typedef struct {
 } ManualBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } ManualClAct;
 
 struct ManualGraphic {
@@ -47,7 +47,7 @@ static void ManualClAct_Init(ManualClAct *clact, const BGSysVRAMConfig *vramConf
 static void ManualClAct_Free(ManualClAct *clact);
 static void ManualClAct_Update(ManualClAct *clact);
 static void ManualClAct_VBlank(ManualClAct *clact);
-static ClActUnit *ManualClAct_GetUnit(ManualClAct *clact);
+static CellActorUnit *ManualClAct_GetUnit(ManualClAct *clact);
 
 static const BGSysLCDConfig sManualLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_5, GX_BGMODE_0, GX_BG0_AS_2D };
 static const ClActSysSetup sManualClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
@@ -120,7 +120,7 @@ void ManualGraphic_Update(ManualGraphic *graphic) {
     ManualBG_Update(&graphic->bg);
 }
 
-ClActUnit *ManualGraphic_GetClActUnit(ManualGraphic *graphic) {
+CellActorUnit *ManualGraphic_GetClActUnit(ManualGraphic *graphic) {
     return ManualClAct_GetUnit(&graphic->clact);
 }
 
@@ -186,6 +186,6 @@ static void ManualClAct_VBlank(ManualClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *ManualClAct_GetUnit(ManualClAct *clact) {
+static CellActorUnit *ManualClAct_GetUnit(ManualClAct *clact) {
     return clact->unit;
 }

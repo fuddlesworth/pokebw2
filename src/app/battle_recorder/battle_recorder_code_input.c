@@ -54,7 +54,7 @@ void BrCodeIn_Exit(BrCodeInWork *wk) {
     GFL_HeapFree(wk);
 }
 
-BrCodeInParam *BrCodeInParam_Create(u32 heapId, u32 length, ClActUnit *unit, BrRes *res, BrBallEffect *ballEff,
+BrCodeInParam *BrCodeInParam_Create(u32 heapId, u32 length, CellActorUnit *unit, BrRes *res, BrBallEffect *ballEff,
                                     const int *blocks) {
     int i = 0;
     BrCodeInParam *param = GFL_HeapAllocate(heapId, sizeof(BrCodeInParam), FALSE, "br_codein.c", 192);

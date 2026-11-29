@@ -750,11 +750,11 @@ u16 Field_GetHeapID(Field *field) {
     return field->heapId;
 }
 
-BillboardActorSys *Field_GetEffectBillboardActor(Field *field) {
+BillboardActorSystem *Field_GetEffectBillboardActor(Field *field) {
     return field->effectBillboardActor;
 }
 
-BillboardActorSys *Field_GetWildEffectBillboardActor(Field *field) {
+BillboardActorSystem *Field_GetWildEffectBillboardActor(Field *field) {
     return field->wildEffectBillboardActor;
 }
 

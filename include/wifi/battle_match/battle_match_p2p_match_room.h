@@ -103,13 +103,13 @@ struct MCR_MOVEOBJ {
 
 // The cell actors of the room: the arrow on the exit and the cursor over a friend
 typedef struct {
-    ClActUnit *unit;
-    ClActRenderer *renderer;
+    CellActorUnit *unit;
+    CellActorRenderer *renderer;
     u32 chars;
     u32 palette;
     u32 cellAnims;
-    ClActor *exitCursor;
-    ClActor *cursor;
+    CellActor *exitCursor;
+    CellActor *cursor;
 } MCR_CLACT;
 
 // The palette animation of the PCs' screens
@@ -151,7 +151,7 @@ struct WIFI_MATCHROOM {
 // heroView is the player's character (a WF_2DC_CHARA_*), friendNum the number of friends in the friend list, which
 // picks the map, and arcId the archive of arc
 void WIFI_MCR_Init(WIFI_MATCHROOM *wk, u32 heapId, ArcTool *arc, u32 heroView, u32 friendNum, u32 arcId,
-                   ClActUnit *unit, ClActRenderer *renderer);
+                   CellActorUnit *unit, CellActorRenderer *renderer);
 void WIFI_MCR_Dest(WIFI_MATCHROOM *wk);
 BOOL WIFI_MCR_GetInitFlag(const WIFI_MATCHROOM *wk);
 // Returns a WIFI_MCR_RET_*

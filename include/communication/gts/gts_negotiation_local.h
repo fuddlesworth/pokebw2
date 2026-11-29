@@ -76,7 +76,7 @@ PlayerInfo *GtsNego_GetFriend(GameData *gameData, int index);
 GtsNegoDisp *GtsNegoDisp_Create(HeapID heapId, GameData *gameData);
 void GtsNegoDisp_Main(GtsNegoDisp *disp);
 void GtsNegoDisp_Free(GtsNegoDisp *disp);
-ClActUnit *GtsNegoDisp_GetClActUnit(GtsNegoDisp *disp);
+CellActorUnit *GtsNegoDisp_GetClActUnit(GtsNegoDisp *disp);
 // Dims the lower screen's palettes for a GTSNEGO_DIM_*, or brings them back
 void GtsNegoDisp_SetDim(GtsNegoDisp *disp, BOOL dim, u32 type);
 void GtsNegoDisp_Dummy(GtsNegoDisp *disp, BOOL list);

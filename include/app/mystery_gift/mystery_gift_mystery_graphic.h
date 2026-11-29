@@ -14,7 +14,7 @@ void MysteryGraphic_Delete(MysteryGraphic *graphic);
 void MysteryGraphic_Update(MysteryGraphic *graphic);
 void MysteryGraphic_BeginFrame3D(MysteryGraphic *graphic);
 void MysteryGraphic_EndFrame3D(MysteryGraphic *graphic);
-ClActUnit *MysteryGraphic_GetClactUnit(MysteryGraphic *graphic);
+CellActorUnit *MysteryGraphic_GetClactUnit(MysteryGraphic *graphic);
 // Switch the main screen to 3D for the effect of a received gift, and back
 void MysteryGraphic_Start3D(MysteryGraphic *graphic);
 void MysteryGraphic_End3D(MysteryGraphic *graphic);

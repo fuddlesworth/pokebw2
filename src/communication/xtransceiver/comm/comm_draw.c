@@ -118,12 +118,12 @@ struct CtvtDraw {
     BmpWin *titleWindow;
     BmpWin *messageWindow;
     u16 waitFrames;
-    ClActor *buttons[CTVT_DRAW_BUTTONS];
-    ClActor *menuItems[CTVT_DRAW_MENU_ITEMS];
-    ClActor *penMenu;
-    ClActor *stampMenu;
-    ClActor *menuCursor;
-    ClActor *selectFrame;
+    CellActor *buttons[CTVT_DRAW_BUTTONS];
+    CellActor *menuItems[CTVT_DRAW_MENU_ITEMS];
+    CellActor *penMenu;
+    CellActor *stampMenu;
+    CellActor *menuCursor;
+    CellActor *selectFrame;
     u16 cursorColor;
     u16 cursorPhase;
     int syncState;
@@ -158,8 +158,8 @@ void CtvtDraw_Delete(CommTvtWork *sys, CtvtDraw *draw) {
 }
 
 // The resources of the actors are the system's: characters, palette and cells
-static inline ClActor *CtvtDraw_CreateActor(CommTvtWork *sys, int chars, int palette, int cells,
-                                            const ClActorSetup *setup, u16 surface, HeapID heapId) {
+static inline CellActor *CtvtDraw_CreateActor(CommTvtWork *sys, int chars, int palette, int cells,
+                                              const ClActorSetup *setup, u16 surface, HeapID heapId) {
     return ClActor_Create(CommTvt_GetClActUnit(sys), CommTvt_GetObjResource(sys, chars),
                           CommTvt_GetObjResource(sys, palette), CommTvt_GetObjResource(sys, cells), setup, surface,
                           heapId);

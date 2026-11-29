@@ -179,7 +179,7 @@ typedef struct {
     u32 chars;
     u32 palette;
     u32 cellAnims;
-    ClActor *actors[ACTOR_COUNT];
+    CellActor *actors[ACTOR_COUNT];
     BOOL actorsCreated;
     PrintStream *printStream;
     TCBExManager *tcbExManager;

@@ -119,8 +119,8 @@ typedef struct {
 } TitleG3D;
 
 typedef struct {
-    ClActUnit *unit;
-    ClActor *actor;
+    CellActorUnit *unit;
+    CellActor *actor;
     u8 unk8[0x24];
     u32 palette;
     u32 chars;

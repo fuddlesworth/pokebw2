@@ -21,14 +21,14 @@ typedef struct PokedexInfo PokedexInfo;
 // is shown or only its sprite, mode 0, 1 or 2 how it is shown (2 by the detail screen), engine 0 for the main screen
 // and 1 for the sub screen
 PokedexInfo *PokedexInfo_CreateForPartyPkm(HeapID heapId, PartyPkm *pkm, BOOL national, BOOL caught, u32 mode,
-                                           u32 engine, u8 bgPriority, ClActUnit *unit, Font *font,
+                                           u32 engine, u8 bgPriority, CellActorUnit *unit, Font *font,
                                            PrintQueue *printQueue, MsgData *msgData0, MsgData *msgData1,
                                            MsgData *msgData2);
 // sex, rare and form are what the Pokédex shows of the species (PokeDex_GetShownSexRareForm), personality a Spinda's
 // spots. The print queue is not used, the entry makes its own. The message files are the species categories, the
 // heights and the weights that the caller has loaded already, or NULL to load them
 PokedexInfo *PokedexInfo_Create(HeapID heapId, u16 species, u16 form, u16 sex, u16 rare, u32 personality, BOOL national,
-                                BOOL caught, u32 mode, u32 engine, u8 bgPriority, ClActUnit *unit, Font *font,
+                                BOOL caught, u32 mode, u32 engine, u8 bgPriority, CellActorUnit *unit, Font *font,
                                 PrintQueue *printQueue, MsgData *msgData0, MsgData *msgData1, MsgData *msgData2);
 void PokedexInfo_Free(PokedexInfo *info);
 void PokedexInfo_Update(PokedexInfo *info);

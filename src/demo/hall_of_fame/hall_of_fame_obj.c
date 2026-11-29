@@ -52,7 +52,7 @@ static void HallOfFameDemoObj_FreeChars(HallOfFameDemoWork *wk, u32 id);
 static void HallOfFameDemoObj_FreePalette(HallOfFameDemoWork *wk, u32 id);
 static void HallOfFameDemoObj_FreeCellAnims(HallOfFameDemoWork *wk, u32 id);
 static void HallOfFameDemoObj_FreeResources(HallOfFameDemoWork *wk);
-static ClActor *HallOfFameDemoObj_Add(HallOfFameDemoWork *wk, const HallOfFameDemoObjSetup *setup);
+static CellActor *HallOfFameDemoObj_Add(HallOfFameDemoWork *wk, const HallOfFameDemoObjSetup *setup);
 static void HallOfFameDemoObj_Delete(HallOfFameDemoWork *wk, u32 id);
 static void HallOfFameDemoObj_DeleteAll(HallOfFameDemoWork *wk);
 static void HallOfFameDemoObj_DeleteFontOam(HallOfFameDemoWork *wk, u32 id);
@@ -256,7 +256,7 @@ static void HallOfFameDemoObj_FreeResources(HallOfFameDemoWork *wk) {
     }
 }
 
-static ClActor *HallOfFameDemoObj_Add(HallOfFameDemoWork *wk, const HallOfFameDemoObjSetup *setup) {
+static CellActor *HallOfFameDemoObj_Add(HallOfFameDemoWork *wk, const HallOfFameDemoObjSetup *setup) {
     return ClActor_Create(wk->clUnit, wk->chrRes[setup->chr], wk->palRes[setup->pal], wk->celRes[setup->cel],
                           &setup->setup, setup->surface, HEAPID_HALL_OF_FAME_DEMO);
 }

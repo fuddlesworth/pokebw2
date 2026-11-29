@@ -54,14 +54,14 @@ struct PokeListPlate {
     // The Pokémon's place in the battle's order from 0, POKELIST_ENTRY_* otherwise
     int entry;
     BmpWin *window;
-    ClActRenderer *renderer;
-    ClActUnit *unit;
+    CellActorRenderer *renderer;
+    CellActorUnit *unit;
     u32 iconChars;
-    ClActor *icon;
-    ClActor *ball;
-    ClActor *hpBar;
-    ClActor *itemIcon;
-    ClActor *statusIcon;
+    CellActor *icon;
+    CellActor *ball;
+    CellActor *hpBar;
+    CellActor *itemIcon;
+    CellActor *statusIcon;
     // Frames into the icon's hop
     u8 bounceTimer;
 };

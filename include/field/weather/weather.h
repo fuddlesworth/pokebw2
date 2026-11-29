@@ -58,7 +58,7 @@ enum {
 // Overlay 36's weather_task.c: a weather's task, which runs the functions of its data. weather.c creates and frees
 // two, updates them, starts a weather (WEATHER_MODE_ALONE, or WEATHER_MODE_CROSSFADE over the other task's) and ends
 // one, and asks whether one is fading
-WeatherTask *WeatherTask_Create(ClActUnit *unit, FieldCamera *camera, FieldLight *light, FieldFog *fog,
+WeatherTask *WeatherTask_Create(CellActorUnit *unit, FieldCamera *camera, FieldLight *light, FieldFog *fog,
                                 FieldFogCtrl *fogCtrl, Field3DBg **bgs, FieldSound *fieldSound, u16 season,
                                 HeapID heapId);
 void WeatherTask_Delete(WeatherTask *task);
@@ -113,7 +113,7 @@ void WeatherTask_StopSe(WeatherTask *task);
 void WeatherTask_PlaySeDirect(WeatherTask *task, u32 sound);
 void WeatherTask_PlaySeWithVolume(WeatherTask *task, u32 sound, u32 volume);
 void *WeatherTask_GetParticleWork(WeatherObj *obj);
-ClActor *WeatherTask_GetParticleActor(WeatherObj *obj);
+CellActor *WeatherTask_GetParticleActor(WeatherObj *obj);
 void WeatherTask_GetParticlePos(WeatherObj *obj, ClActorPos *pos);
 void WeatherTask_SetParticlePosWrapped(WeatherObj *obj, const ClActorPos *pos);
 void WeatherTask_SetParticlePos(WeatherObj *obj, const ClActorPos *pos);

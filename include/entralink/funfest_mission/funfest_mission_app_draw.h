@@ -76,9 +76,9 @@ typedef struct {
     HeapID heapId;
     // A palette, characters and cells for each of the screen's own, the touch bar's and the record mark's
     u32 resources[FUNFEST_MISSION_APP_RESOURCE_COUNT];
-    ClActor *lowerActors[FUNFEST_MISSION_APP_LOWER_ACTOR_COUNT];
-    ClActor *upperActors[FUNFEST_MISSION_APP_UPPER_ACTOR_COUNT];
-    ClActor *recordActors[FUNFEST_MISSION_APP_RECORD_ACTOR_COUNT];
+    CellActor *lowerActors[FUNFEST_MISSION_APP_LOWER_ACTOR_COUNT];
+    CellActor *upperActors[FUNFEST_MISSION_APP_UPPER_ACTOR_COUNT];
+    CellActor *recordActors[FUNFEST_MISSION_APP_RECORD_ACTOR_COUNT];
     FMissionAppGraphic *graphic;
     WifiList *wifiList;
     Font *font;

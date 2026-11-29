@@ -20,7 +20,7 @@ typedef struct {
 } BoxSearchBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } BoxSearchClAct;
 
 struct BoxSearchGraphic {
@@ -46,7 +46,7 @@ static void BoxSearchClAct_Create(BoxSearchClAct *clact, const BGSysVRAMConfig *
 static void BoxSearchClAct_Delete(BoxSearchClAct *clact);
 static void BoxSearchClAct_Update(BoxSearchClAct *clact);
 static void BoxSearchClAct_VBlank(BoxSearchClAct *clact);
-static ClActUnit *BoxSearchClAct_GetUnit(BoxSearchClAct *clact);
+static CellActorUnit *BoxSearchClAct_GetUnit(BoxSearchClAct *clact);
 
 static const BGSysLCDConfig sBoxSearchLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
@@ -140,7 +140,7 @@ void BoxSearchGraphic_Begin3D(BoxSearchGraphic *graphic) {
 void BoxSearchGraphic_End3D(BoxSearchGraphic *graphic) {
 }
 
-ClActUnit *BoxSearchGraphic_GetClActUnit(BoxSearchGraphic *graphic) {
+CellActorUnit *BoxSearchGraphic_GetClActUnit(BoxSearchGraphic *graphic) {
     return BoxSearchClAct_GetUnit(&graphic->clact);
 }
 
@@ -206,6 +206,6 @@ static void BoxSearchClAct_VBlank(BoxSearchClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *BoxSearchClAct_GetUnit(BoxSearchClAct *clact) {
+static CellActorUnit *BoxSearchClAct_GetUnit(BoxSearchClAct *clact) {
     return clact->unit;
 }

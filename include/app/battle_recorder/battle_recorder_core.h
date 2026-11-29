@@ -130,7 +130,7 @@ typedef struct {
 
 typedef struct {
     u32 mode;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     BrFade *fade;
     BrRes *res;
     BrProcSys *procSys;
@@ -144,7 +144,7 @@ typedef struct {
     u32 nextMode;
     u32 fadeType;
     BrFade *fade;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     BrRes *res;
     BrProcSys *procSys;
     BrRecordInfo *recordInfo;
@@ -160,7 +160,7 @@ typedef struct {
     BrFade *fade;
     BrRes *res;
     BrProcSys *procSys;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     u64 videoNumber;
     BrNet *net;
     GameData *gameData;
@@ -173,7 +173,7 @@ typedef struct {
 
 typedef struct {
     BrFade *fade;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     BrRes *res;
     BrProcSys *procSys;
     BSubwayScoreData *score;
@@ -181,7 +181,7 @@ typedef struct {
 } BrBtlSubwayProcParam;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
     BrFade *fade;
     BrRes *res;
     BrProcSys *procSys;
@@ -193,7 +193,7 @@ typedef struct {
     u32 mode;
     BOOL isReturn;
     BrFade *fade;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     BrRes *res;
     BrProcSys *procSys;
     BrNet *net;
@@ -206,7 +206,7 @@ typedef struct {
 
 typedef struct {
     BrFade *fade;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     BrRes *res;
     BrProcSys *procSys;
     GameData *gameData;
@@ -216,7 +216,7 @@ typedef struct {
 
 typedef struct {
     BrFade *fade;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     BrRes *res;
     BrProcSys *procSys;
     u64 videoNumber;
@@ -224,7 +224,7 @@ typedef struct {
 
 typedef struct {
     BrFade *fade;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     BrRes *res;
     BrProcSys *procSys;
     BrNet *net;
@@ -235,7 +235,7 @@ typedef struct {
     // The slot of the video to delete
     int mode;
     BrFade *fade;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     BrRes *res;
     BrProcSys *procSys;
     GameData *gameData;
@@ -246,7 +246,7 @@ typedef struct {
 
 typedef struct {
     BrFade *fade;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     BrRes *res;
     BrNet *net;
     BrProcSys *procSys;

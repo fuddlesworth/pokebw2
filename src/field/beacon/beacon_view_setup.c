@@ -119,8 +119,8 @@ static void BeaconView_InitWins(BeaconViewWork *work);
 static void BeaconView_FreeWins(BeaconViewWork *work);
 static void BeaconView_LoadRes(BeaconViewWork *work, BeaconViewRes *res, const BeaconViewResSetup *setup, ArcTool *arc);
 static void BeaconView_FreeRes(BeaconViewWork *work, BeaconViewRes *res);
-static ClActor *BeaconView_AddActor(BeaconViewWork *work, u32 chars, u32 palette, u32 cellAnims, s16 x, s16 y,
-                                    u8 sequence, u8 bgPriority, u8 priority);
+static CellActor *BeaconView_AddActor(BeaconViewWork *work, u32 chars, u32 palette, u32 cellAnims, s16 x, s16 y,
+                                      u8 sequence, u8 bgPriority, u8 priority);
 static void BeaconView_AddScreenActors(BeaconViewWork *work);
 static void BeaconView_DeleteScreenActors(BeaconViewWork *work);
 static void BeaconView_InitPanel(BeaconViewWork *work, u8 id);
@@ -714,10 +714,10 @@ static void BeaconView_FreeRes(BeaconViewWork *work, BeaconViewRes *res) {
     }
 }
 
-static ClActor *BeaconView_AddActor(BeaconViewWork *work, u32 chars, u32 palette, u32 cellAnims, s16 x, s16 y,
-                                    u8 sequence, u8 bgPriority, u8 priority) {
+static CellActor *BeaconView_AddActor(BeaconViewWork *work, u32 chars, u32 palette, u32 cellAnims, s16 x, s16 y,
+                                      u8 sequence, u8 bgPriority, u8 priority) {
     ClActorSetup setup;
-    ClActor *actor;
+    CellActor *actor;
 
     setup.x = x;
     setup.y = y;

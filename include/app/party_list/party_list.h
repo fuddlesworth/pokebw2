@@ -478,14 +478,14 @@ struct PokeListWork {
     PokeListPlate *plates[POKELIST_PLATE_COUNT];
     // Palettes, then characters, then cell animations
     u32 clResources[POKELIST_CL_RES_COUNT];
-    ClActUnit *actorUnit;
-    ClActor *cursor;
-    ClActor *subCursor;
-    ClActor *backButton;
-    ClActor *closeButton;
-    ClActor *shortcutMark;
-    ClActor *pressedButton;
-    ClActUnit *partnerUnit;
+    CellActorUnit *actorUnit;
+    CellActor *cursor;
+    CellActor *subCursor;
+    CellActor *backButton;
+    CellActor *closeButton;
+    CellActor *shortcutMark;
+    CellActor *pressedButton;
+    CellActorUnit *partnerUnit;
     PokeListPartner *partners[3];
     BmpWin *timerWindows[2];
     BOOL timerWindowDirty[2];

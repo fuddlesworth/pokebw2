@@ -100,7 +100,7 @@ struct MysteryYesNo {
 
 struct MysteryList {
     MysteryTextWin *textWin;
-    ClActor *cursor;
+    CellActor *cursor;
     u32 pos;
     u32 count;
     u16 unk10;

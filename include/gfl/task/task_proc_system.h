@@ -7,15 +7,15 @@
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
 
-typedef BOOL (*GameProcFunc)(GameProc *proc, u32 *state, void *param, void *work);
+typedef BOOL (*GameProcFunction)(GameProc *proc, u32 *state, void *param, void *work);
 
 struct GameProcFunctions {
-    GameProcFunc init;
-    GameProcFunc main;
-    GameProcFunc exit;
+    GameProcFunction init;
+    GameProcFunction main;
+    GameProcFunction exit;
 };
 
-// What GFL_ProcMgrUpdateCore returns
+// What GFL_ProcManagerUpdateCore returns
 enum {
     PROCMGR_DONE,
     PROCMGR_RUNNING,

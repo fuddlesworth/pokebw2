@@ -45,7 +45,7 @@ typedef void (*BrListDecideFunc)(BrList *p_wk);
 struct BrList {
     BrListParam param;
     // The scroll arrows, then the sidebar's arrows
-    ClActor *clwk[4];
+    CellActor *clwk[4];
     BmpWin *bmpwin;
     // Set to 0 and never read
     u16 unused3C;
@@ -71,8 +71,8 @@ struct BrProfile {
     BrMsgWin *msgwin[BR_PROFILE_MSGWIN_MAX];
     BrRes *res;
     PMSDraw *pms;
-    ClActor *pokeIcon;
-    ClActor *trainer;
+    CellActor *pokeIcon;
+    CellActor *trainer;
     u32 pokeIconPlt;
     u32 pokeIconChr;
     u32 pokeIconCel;
@@ -150,7 +150,7 @@ struct BrBallEffect {
     BrRes *res;
     BrBallMove move[BR_BALL_NUM];
     BrPoint ball[BR_BALL_NUM];
-    ClActor *clwk[BR_BALL_NUM];
+    CellActor *clwk[BR_BALL_NUM];
     s32 cnt;
     BOOL is_end;
     // Never read or written
@@ -680,7 +680,7 @@ enum {
     BR_PROFILE_WIN_INTRODUCTION = 6,
 };
 
-BrProfile *BrProfile_Init(GdsProfile *cp_profile, BrRes *res, ClActUnit *unit, PrintQueue *que, u32 type,
+BrProfile *BrProfile_Init(GdsProfile *cp_profile, BrRes *res, CellActorUnit *unit, PrintQueue *que, u32 type,
                           HeapID heapId) {
     BrProfile *p_wk;
     Font *font;
@@ -937,7 +937,7 @@ BOOL BrSeq_IsComp(const BrSeq *cp_wk, BrSeqFunc seq_function) {
     return cp_wk->seq_function == seq_function;
 }
 
-BrBallEffect *BrBallEff_Init(ClActUnit *unit, BrRes *res, u32 display, HeapID heapId) {
+BrBallEffect *BrBallEff_Init(CellActorUnit *unit, BrRes *res, u32 display, HeapID heapId) {
     BrBallEffect *p_wk = GFL_HeapAllocate(heapId, sizeof(BrBallEffect), FALSE, "br_util.c", 1994);
     int i;
 

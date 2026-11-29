@@ -47,8 +47,8 @@ typedef struct {
 typedef struct {
     u8 slot;
     BOOL isDirty;
-    ClActor *plate;
-    ClActor *typeIcon;
+    CellActor *plate;
+    CellActor *typeIcon;
     GFLBitmap *bitmap;
     PStaOamActor *oam;
 } SkillPlate;
@@ -75,7 +75,7 @@ struct PStaSkillWork {
     PStaScreen screens[5];
     BmpWin *windows[SKILL_WINDOW_COUNT];
     // The stats' frame, the move category, a cursor that is never shown, the held move and the touched move
-    ClActor *actors[5];
+    CellActor *actors[5];
     PStaOam *oam;
     GFLBitmap *forgetBitmap;
     PStaOamActor *forgetOam;

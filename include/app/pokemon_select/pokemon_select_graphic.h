@@ -17,7 +17,7 @@ void PselGraphic_Update(PselGraphic *graphic);
 // Around the frame's 3D drawing
 void PselGraphic_Begin3D(PselGraphic *graphic);
 void PselGraphic_End3D(PselGraphic *graphic);
-ClActUnit *PselGraphic_GetClActUnit(PselGraphic *graphic);
+CellActorUnit *PselGraphic_GetClActUnit(PselGraphic *graphic);
 G3DCamera *PselGraphic_GetCamera(PselGraphic *graphic);
 
 #endif // POKEBW2_APP_POKEMON_SELECT_POKEMON_SELECT_GRAPHIC_H

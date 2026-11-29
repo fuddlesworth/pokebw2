@@ -56,7 +56,7 @@ struct PMSIVCategory {
     u32 padding14;
     PMSIVToolBlendWork blend;
     PMSIVToolScrollWork scroll;
-    ClActor *cursor;
+    CellActor *cursor;
     // Whether the cursor was shown before its animation of a category chosen
     BOOL cursorVisible;
     int *keyMode;

@@ -172,7 +172,7 @@ typedef struct {
 } IrcRhythmNet;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
     u32 palette;
     u32 chars;
     u32 cellAnims;
@@ -182,7 +182,7 @@ typedef struct {
     u32 countdownPalette;
     u32 countdownChars;
     u32 countdownCellAnims;
-    ClActor *actors[CLACT_COUNT];
+    CellActor *actors[CLACT_COUNT];
 } IrcRhythmClAct;
 
 typedef struct {
@@ -212,7 +212,7 @@ typedef struct {
 
 // A sparkle that flies from a point to another
 typedef struct {
-    ClActor *actor;
+    CellActor *actor;
     u32 surface;
     BOOL active;
     VecFx32 start;
@@ -230,7 +230,7 @@ typedef struct {
 
 // The 3, 2, 1 before the taps
 typedef struct {
-    ClActor *actor;
+    CellActor *actor;
     u32 unk4;
     u32 unk8;
     u32 frame;
@@ -288,8 +288,8 @@ static BOOL IrcRhythmCheck_Main(GameProc *proc, u32 *state, void *param, void *w
 static void IrcRhythmGraphic_Create(IrcRhythmGraphic *graphic, HeapID heapId);
 static void IrcRhythmGraphic_Free(IrcRhythmGraphic *graphic);
 static void IrcRhythmGraphic_Update(IrcRhythmGraphic *graphic);
-static ClActor *IrcRhythmGraphic_GetActor(IrcRhythmGraphic *graphic, int index);
-static ClActUnit *IrcRhythmGraphic_GetUnit(IrcRhythmGraphic *graphic);
+static CellActor *IrcRhythmGraphic_GetActor(IrcRhythmGraphic *graphic, int index);
+static CellActorUnit *IrcRhythmGraphic_GetUnit(IrcRhythmGraphic *graphic);
 static void IrcRhythmGraphic_VBlank(TCB *tcb, void *data);
 static void IrcRhythmBG_Init(IrcRhythmBG *bg, HeapID heapId);
 static void IrcRhythmBG_Free(IrcRhythmBG *bg);
@@ -298,8 +298,8 @@ static void IrcRhythmClAct_Init(IrcRhythmClAct *clact, const BGSysVRAMConfig *vr
 static void IrcRhythmClAct_Free(IrcRhythmClAct *clact);
 static void IrcRhythmClAct_Update(IrcRhythmClAct *clact);
 static void IrcRhythmClAct_VBlank(IrcRhythmClAct *clact);
-static ClActor *IrcRhythmClAct_GetActor(IrcRhythmClAct *clact, int index);
-static ClActUnit *IrcRhythmClAct_GetUnit(IrcRhythmClAct *clact);
+static CellActor *IrcRhythmClAct_GetActor(IrcRhythmClAct *clact, int index);
+static CellActorUnit *IrcRhythmClAct_GetUnit(IrcRhythmClAct *clact);
 static void IrcRhythmText_Init(IrcRhythmText *text, int fontType, HeapID heapId);
 static void IrcRhythmText_Free(IrcRhythmText *text);
 static BOOL IrcRhythmText_Update(IrcRhythmText *text);
@@ -350,7 +350,7 @@ static void IrcRhythmParticles_Init(IrcRhythmParticles *particles, IrcRhythmGrap
 static void IrcRhythmParticles_Free(IrcRhythmParticles *particles);
 static void IrcRhythmParticles_Update(IrcRhythmParticles *particles);
 static void IrcRhythmParticles_Burst(IrcRhythmParticles *particles, const IrcRhythmPoint *origin, int palette);
-static void IrcRhythmParticle_Init(IrcRhythmParticle *particle, ClActor *actor, u32 surface);
+static void IrcRhythmParticle_Init(IrcRhythmParticle *particle, CellActor *actor, u32 surface);
 static void IrcRhythmParticle_Update(IrcRhythmParticle *particle);
 static void IrcRhythmParticle_Start(IrcRhythmParticle *particle, const IrcRhythmPoint *from, const IrcRhythmPoint *to,
                                     int palette, u32 duration);
@@ -407,7 +407,7 @@ static const BGSetup sIrcRhythmBGSetups[BG_COUNT] = {
 static BOOL IrcRhythmCheck_Init(GameProc *proc, u32 *state, void *param, void *work) {
     IrcRhythmCheckWork *wk;
     IrcCompatibleParam2 *rhythmParam = param;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     Font *font;
     PrintQueue *queue;
 
@@ -544,11 +544,11 @@ static void IrcRhythmGraphic_Update(IrcRhythmGraphic *graphic) {
     IrcRhythmClAct_Update(&graphic->clact);
 }
 
-static ClActor *IrcRhythmGraphic_GetActor(IrcRhythmGraphic *graphic, int index) {
+static CellActor *IrcRhythmGraphic_GetActor(IrcRhythmGraphic *graphic, int index) {
     return IrcRhythmClAct_GetActor(&graphic->clact, index);
 }
 
-static ClActUnit *IrcRhythmGraphic_GetUnit(IrcRhythmGraphic *graphic) {
+static CellActorUnit *IrcRhythmGraphic_GetUnit(IrcRhythmGraphic *graphic) {
     return IrcRhythmClAct_GetUnit(&graphic->clact);
 }
 
@@ -676,11 +676,11 @@ static void IrcRhythmClAct_VBlank(IrcRhythmClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActor *IrcRhythmClAct_GetActor(IrcRhythmClAct *clact, int index) {
+static CellActor *IrcRhythmClAct_GetActor(IrcRhythmClAct *clact, int index) {
     return clact->actors[index];
 }
 
-static ClActUnit *IrcRhythmClAct_GetUnit(IrcRhythmClAct *clact) {
+static CellActorUnit *IrcRhythmClAct_GetUnit(IrcRhythmClAct *clact) {
     return clact->unit;
 }
 
@@ -1412,7 +1412,7 @@ static void IrcRhythmParticles_Burst(IrcRhythmParticles *particles, const IrcRhy
     }
 }
 
-static void IrcRhythmParticle_Init(IrcRhythmParticle *particle, ClActor *actor, u32 surface) {
+static void IrcRhythmParticle_Init(IrcRhythmParticle *particle, CellActor *actor, u32 surface) {
     MI_CpuFill8(particle, 0, sizeof(IrcRhythmParticle));
     particle->actor = actor;
     particle->surface = surface;

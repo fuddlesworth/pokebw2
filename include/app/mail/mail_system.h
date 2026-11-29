@@ -114,7 +114,7 @@ struct MailSysWork {
     u8 padding90[8];
     PrintQueue *printQueue;
     PrintStream *printStream;
-    ClActUnit *clUnit;
+    CellActorUnit *clUnit;
     u8 paddinga4[0x50];
     void *tcbBuffer;
     TCBManager *tcbMgr;
@@ -129,7 +129,7 @@ struct MailSysWork {
     AppTaskMenuItem buttonItems[2];
     PMSDraw *pmsDraw;
     PMSData pmsWord;
-    ClActUnit *pmsClUnit;
+    CellActorUnit *pmsClUnit;
     PrintQueue *pmsQueue;
 };
 

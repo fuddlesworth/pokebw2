@@ -116,7 +116,7 @@ typedef struct {
 typedef struct {
     u32 chars;
     u32 cellAnims;
-    ClActor *actor;
+    CellActor *actor;
 } DowsingIcon;
 
 // What a signal shows: the animation of each of the first three icons, where the direction icon is, and the pan of the
@@ -135,7 +135,7 @@ struct DowsingWork {
     u16 subscreenHeapId;
     FieldSubscreen *subscreen;
     Field *field;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     // The characters of the signal BG
     u32 signalChars;
     // The characters of the touch bar's BG
@@ -143,7 +143,7 @@ struct DowsingWork {
     u32 buttonPalette;
     u32 buttonChars;
     u32 buttonCellAnims;
-    ClActor *button;
+    CellActor *button;
     u32 buttonState;
     u32 iconPalette;
     DowsingIcon icons[ICON_COUNT];

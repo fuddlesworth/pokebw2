@@ -5,19 +5,19 @@
 #include "struct_decls.h"
 
 // Debug text in the system font (textprint.c), from ASCII and Shift JIS strings. Strings are converted to glyph
-// indices, which are glyphs of the font offset by TEXTPRINT_GLYPH_BASE, after the control indices
+// indices, which are glyphs of the font offset by TEXT_PRINT_GLYPH_BASE, after the control indices
 
 enum {
-    TEXTPRINT_NEWLINE = 1,
-    TEXTPRINT_TAB,
-    TEXTPRINT_HALF_TAB,
-    TEXTPRINT_GLYPH_BASE,
+    TEXT_PRINT_NEWLINE = 1,
+    TEXT_PRINT_TAB,
+    TEXT_PRINT_HALF_TAB,
+    TEXT_PRINT_GLYPH_BASE,
 };
 
 // An index for characters that are left out
-#define TEXTPRINT_SKIP 0xfffe
+#define TEXT_PRINT_SKIP 0xfffe
 // The index for characters the font does not have
-#define TEXTPRINT_UNKNOWN 0x101
+#define TEXT_PRINT_UNKNOWN 0x101
 
 // Where to draw text. Drawing moves x and y to the end of the text
 struct TextPrintParam {

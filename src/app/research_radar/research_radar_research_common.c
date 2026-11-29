@@ -33,8 +33,8 @@ struct ResearchCommon {
     GameData *gameData;
     TouchRect touchRects[TOUCH_RECT_COUNT];
     u32 objRes[OBJ_RES_COUNT];
-    ClActUnit *units[UNIT_COUNT];
-    ClActor *actors[ACTOR_COUNT];
+    CellActorUnit *units[UNIT_COUNT];
+    CellActor *actors[ACTOR_COUNT];
     PaletteFade *paletteFade;
     PaletteAnime *animes[ANIME_COUNT];
     u32 prevSeq;
@@ -75,7 +75,7 @@ static void ResearchCommon_RestorePaletteCore(ResearchCommon *common, u32 index)
 static void ResearchCommon_UpdatePaletteAnimes(ResearchCommon *common);
 static void ResearchCommon_InitTouchRects(ResearchCommon *common);
 static u32 ResearchCommon_GetObjRes(ResearchCommon *common, u32 index);
-static ClActUnit *ResearchCommon_GetUnit(ResearchCommon *common, u32 index);
+static CellActorUnit *ResearchCommon_GetUnit(ResearchCommon *common, u32 index);
 
 // Nothing reads it. It is a global, since an unreferenced static would not be emitted; as the smallest object, its
 // section of its own comes first in the file's .rodata
@@ -280,7 +280,7 @@ static void ResearchCommon_CreateActors(ResearchCommon *common) {
     for (i = 0; i < ACTOR_COUNT; i++) {
         const ResearchActorSetup *entry = &sCommonActors[i];
         ClActorSetup setup;
-        ClActUnit *unit;
+        CellActorUnit *unit;
         u32 chars;
         u32 palette;
         u32 cellAnims;
@@ -393,6 +393,6 @@ static u32 ResearchCommon_GetObjRes(ResearchCommon *common, u32 index) {
     return common->objRes[index];
 }
 
-static ClActUnit *ResearchCommon_GetUnit(ResearchCommon *common, u32 index) {
+static CellActorUnit *ResearchCommon_GetUnit(ResearchCommon *common, u32 index) {
     return common->units[index];
 }

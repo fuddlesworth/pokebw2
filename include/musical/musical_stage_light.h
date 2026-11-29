@@ -19,7 +19,7 @@ struct StaActLight {
     VecFx32 pos;
     u32 paramA;
     u32 paramB;
-    ClActor *actor;
+    CellActor *actor;
 };
 
 struct StaActLightSys {
@@ -30,8 +30,8 @@ struct StaActLightSys {
     // Whether the light that follows the Pokémon in the limelight is shown
     BOOL followActive;
     u8 unk8C[0x18];
-    ClActor *followActor;
-    ClActUnit *clactUnit;
+    CellActor *followActor;
+    CellActorUnit *clactUnit;
     u32 palette;
     u32 chars;
     u32 cellAnims;

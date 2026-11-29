@@ -22,7 +22,7 @@ typedef struct {
 } NameInputGraphicBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } NameInputGraphicClAct;
 
 struct NameInputGraphic {
@@ -48,7 +48,7 @@ static void NameInputGraphic_ClActInit(NameInputGraphicClAct *clact, const BGSys
 static void NameInputGraphic_ClActExit(NameInputGraphicClAct *clact);
 static void NameInputGraphic_ClActMain(NameInputGraphicClAct *clact);
 static void NameInputGraphic_ClActVBlank(NameInputGraphicClAct *clact);
-static ClActUnit *NameInputGraphic_ClActGetUnit(NameInputGraphicClAct *clact);
+static CellActorUnit *NameInputGraphic_ClActGetUnit(NameInputGraphicClAct *clact);
 
 static const BGSysLCDConfig sLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
@@ -140,7 +140,7 @@ void NameInputGraphic_Main(NameInputGraphic *graphic) {
     NameInputGraphic_BGMain(&graphic->bg);
 }
 
-ClActUnit *NameInputGraphic_GetClActUnit(NameInputGraphic *graphic) {
+CellActorUnit *NameInputGraphic_GetClActUnit(NameInputGraphic *graphic) {
     return NameInputGraphic_ClActGetUnit(&graphic->clact);
 }
 
@@ -206,6 +206,6 @@ static void NameInputGraphic_ClActVBlank(NameInputGraphicClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *NameInputGraphic_ClActGetUnit(NameInputGraphicClAct *clact) {
+static CellActorUnit *NameInputGraphic_ClActGetUnit(NameInputGraphicClAct *clact) {
     return clact->unit;
 }

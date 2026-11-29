@@ -58,7 +58,7 @@ static const u8 sWF2DMAP_OBJDrawStAnm[WF2DMAP_OBJST_NUM] = {
     WF_2DC_ANMHIGHWALK2, WF_2DC_ANMHIGHWALK4, WF_2DC_ANMWALK,     WF_2DC_ANMSLOWWALK,
 };
 
-WF2DMAP_OBJDRAWSYS *WF2DMAP_OBJDrawSysInit(ClActUnit *unit, void *unused, u32 objNum, u32 charaId, u32 moveType,
+WF2DMAP_OBJDRAWSYS *WF2DMAP_OBJDrawSysInit(CellActorUnit *unit, void *unused, u32 objNum, u32 charaId, u32 moveType,
                                            u32 vramType, u32 heapId) {
     WF2DMAP_OBJDRAWSYS *sys;
 

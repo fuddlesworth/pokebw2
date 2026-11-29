@@ -203,11 +203,11 @@ typedef struct {
     void *childRom;
     u32 childRomSize;
     MBUtilMsg *msg;
-    ClActUnit *actorUnit;
+    CellActorUnit *actorUnit;
     u32 cancelButtonPalette;
     u32 cancelButtonChars;
     u32 cancelButtonCellAnims;
-    ClActor *cancelButton;
+    CellActor *cancelButton;
     MBGameRegistry registry;
 } MBParentWork;
 

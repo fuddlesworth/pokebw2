@@ -92,11 +92,11 @@ struct IrcMenuWork {
     u16 palettes[2][8][16];
     u8 unk248[0x20];
     TCB *vblankTask;
-    ClActUnit *clUnit;
+    CellActorUnit *clUnit;
     u32 clRes[6];
     u32 unk288;
-    ClActor *actors2[2];
-    ClActor *actors[5];
+    CellActor *actors2[2];
+    CellActor *actors[5];
     KeyCursor *keyCursor;
     // The scroll of the sub screen's background
     s32 bgScroll;

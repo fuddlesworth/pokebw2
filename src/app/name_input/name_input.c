@@ -203,7 +203,7 @@ typedef struct NameEntryObjs {
     u32 palette;
     u32 chars;
     u32 cellAnims;
-    ClActor *actors[OBJ_COUNT];
+    CellActor *actors[OBJ_COUNT];
 } NameEntryObjs;
 
 // The blinking highlight of the key that is selected, whose colour changes between two palettes
@@ -218,7 +218,7 @@ typedef struct KeyHighlight {
     BOOL active;
     u32 qwertyPage;
     u32 type;
-    ClActor *actors[2];
+    CellActor *actors[2];
     ClActorPos pos[2];
 } KeyHighlight;
 
@@ -236,7 +236,7 @@ typedef struct NameBox {
     PrintQueue *queue;
     StrBuf *buf;
     BmpWin *window;
-    ClActor *slots[NAME_SLOT_COUNT];
+    CellActor *slots[NAME_SLOT_COUNT];
     NameInputWordTable *words[NAME_INPUT_WORD_TABLE_MAX];
     NameInputConvTable *conv;
 } NameBox;
@@ -319,7 +319,7 @@ struct NameEntryTalk {
 
 // The icon of what is being named, with its label
 typedef struct NameEntryIcon {
-    ClActor *actor;
+    CellActor *actor;
     u32 unk4;
     u32 palette;
     u32 chars;
@@ -375,9 +375,9 @@ BOOL NameEntry_ProcMain(GameProc *proc, u32 *state, void *param, void *arg);
 
 static void NameEntry_LoadBgGraphics(u32 *bgs, HeapID heapId);
 static void NameEntry_FreeBgGraphics(u32 *bgs);
-static void NameEntryObjs_Init(NameEntryObjs *objs, ClActUnit *unit, HeapID heapId);
+static void NameEntryObjs_Init(NameEntryObjs *objs, CellActorUnit *unit, HeapID heapId);
 static void NameEntryObjs_Free(NameEntryObjs *objs);
-static ClActor *NameEntryObjs_Get(NameEntryObjs *objs, u32 index);
+static CellActor *NameEntryObjs_Get(NameEntryObjs *objs, u32 index);
 static void KeyHighlight_Init(KeyHighlight *highlight, u32 type, NameEntryObjs *objs, HeapID heapId);
 static void KeyHighlight_Clear(KeyHighlight *highlight);
 static void KeyHighlight_Set(KeyHighlight *highlight, u32 mode, const KeyRect *rect, u32 qwertyPage, u32 type);
@@ -456,7 +456,7 @@ static BOOL NameEntryMessage_IsPrintDone(NameEntryMessage *message);
 static void NameEntryTalk_Init(NameEntryTalk *talk, HeapID heapId);
 static void NameEntryTalk_Free(NameEntryTalk *talk);
 static void NameEntryTalk_Start(NameEntryTalk *talk, NameEntryMessage *message, NameEntryParam *param, HeapID heapId);
-static void NameEntryIcon_Init(NameEntryIcon *icon, u32 type, u32 species, u32 form, ClActUnit *unit, Font *font,
+static void NameEntryIcon_Init(NameEntryIcon *icon, u32 type, u32 species, u32 form, CellActorUnit *unit, Font *font,
                                PrintQueue *queue, MsgData *msgData, BmpOamSys *bmpOam, HeapID heapId);
 static void NameEntryIcon_Free(NameEntryIcon *icon);
 static void NameEntryIcon_Update(NameEntryIcon *icon);
@@ -514,7 +514,7 @@ BOOL NameEntry_ProcInit(GameProc *proc, u32 *state, void *arg, void *unused) {
     int keyboardType = KEYBOARD_TYPE_UPPERCASE;
     u32 slot;
     u16 species;
-    ClActUnit *unit;
+    CellActorUnit *unit;
 
     GFL_OvlLoad(OVERLAY_PROF_WORD);
     if (param->mode != NAME_ENTRY_GAME_SYNC_ID && param->gameInfo != NULL) {
@@ -662,7 +662,7 @@ static void NameEntry_FreeBgGraphics(u32 *bgs) {
     GFL_BGSysFreeFilledChar(4, 1, 0);
 }
 
-static void NameEntryObjs_Init(NameEntryObjs *objs, ClActUnit *unit, HeapID heapId) {
+static void NameEntryObjs_Init(NameEntryObjs *objs, CellActorUnit *unit, HeapID heapId) {
     ArcTool *arc;
     ClActorSetup setup;
     int i;
@@ -714,7 +714,7 @@ static void NameEntryObjs_Free(NameEntryObjs *objs) {
     ClActSys_FreeCellAnims(objs->cellAnims);
 }
 
-static ClActor *NameEntryObjs_Get(NameEntryObjs *objs, u32 index) {
+static CellActor *NameEntryObjs_Get(NameEntryObjs *objs, u32 index) {
     return objs->actors[index];
 }
 
@@ -2781,7 +2781,7 @@ static void NameEntryTalk_Start(NameEntryTalk *talk, NameEntryMessage *message, 
     GFL_WordSetSystemFree(wordSet);
 }
 
-static void NameEntryIcon_Init(NameEntryIcon *icon, u32 type, u32 species, u32 form, ClActUnit *unit, Font *font,
+static void NameEntryIcon_Init(NameEntryIcon *icon, u32 type, u32 species, u32 form, CellActorUnit *unit, Font *font,
                                PrintQueue *queue, MsgData *msgData, BmpOamSys *bmpOam, HeapID heapId) {
     BmpOamActorSetup labelSetup;
     ClActorSetup setup;

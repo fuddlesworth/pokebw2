@@ -84,8 +84,8 @@ struct CommTvtWork {
     ArcTool *arc;
     // Palettes, then characters, then cells and animations
     u32 objResources[COMM_TVT_OBJ_RESOURCES];
-    ClActUnit *clactUnit;
-    ClActor *talkerCursor;
+    CellActorUnit *clactUnit;
+    CellActor *talkerCursor;
     // A bit for each member whose name is printed, and for each window that is to be copied
     u8 namesPrinted;
     u8 namesPending;
@@ -818,7 +818,7 @@ u32 CommTvt_GetObjResource(CommTvtWork *sys, int index) {
     return sys->objResources[index];
 }
 
-ClActUnit *CommTvt_GetClActUnit(CommTvtWork *sys) {
+CellActorUnit *CommTvt_GetClActUnit(CommTvtWork *sys) {
     return sys->clactUnit;
 }
 

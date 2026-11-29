@@ -106,7 +106,7 @@ typedef struct {
     TCB *vblankTask;
     u8 iconCount;
     ThAwardIconRes icons[ICON_COUNT];
-    ClActor *iconActors[ICON_COUNT];
+    CellActor *iconActors[ICON_COUNT];
     MsgData *msgData;
     BmpWin *windows[WINDOW_COUNT];
     BOOL printed[WINDOW_COUNT];
@@ -115,7 +115,7 @@ typedef struct {
     u32 rankChars;
     u32 rankPalette;
     u32 rankCellAnims;
-    ClActor *rankActors[RANK_COUNT];
+    CellActor *rankActors[RANK_COUNT];
     u32 rankIdx;
 } ThAwardWork;
 

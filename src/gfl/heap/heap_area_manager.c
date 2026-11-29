@@ -5,7 +5,7 @@
 #include "gfl/heap/heap_area_manager.h"
 
 // The guard word after the bitmap
-#define AREAMAN_MAGIC 0x573c765a
+#define AREA_MANAGER_MAGIC 0x573c765a
 
 struct AreaMan {
     u16 blocks;
@@ -112,7 +112,7 @@ AreaMan *GFL_AreaManCreate(u32 blocks, HeapID heapId) {
     man->blocks = blocks;
     man->bytes = size;
     man->magic = (u32 *)(man->bits + size);
-    *man->magic = AREAMAN_MAGIC;
+    *man->magic = AREA_MANAGER_MAGIC;
     man->debugPrint = FALSE;
     MI_CpuFill8(man->bits, 0, size);
     return man;
@@ -128,7 +128,7 @@ u32 GFL_AreaManAllocDefault(AreaMan *man, u32 size) {
 
 u32 GFL_AreaManAllocHead(AreaMan *man, u32 start, u32 count, u32 size) {
     if (count < size || start + size > man->blocks) {
-        return AREAMAN_FAIL;
+        return AREA_MANAGER_FAIL;
     }
     if (size < 8) {
         return GFL_AreaManAllocHeadOptUntil8(man, start, count, size);
@@ -143,7 +143,7 @@ static u32 GFL_AreaManAllocHeadOptUntil8(AreaMan *man, u32 start, u32 count, u32
     int lastByte = last / 8;
     u32 bit;
 
-    pos = AREAMAN_FAIL;
+    pos = AREA_MANAGER_FAIL;
     bit = start % 8;
 
     if (bit + size <= 8) {
@@ -160,7 +160,7 @@ static u32 GFL_AreaManAllocHeadOptUntil8(AreaMan *man, u32 start, u32 count, u32
         if (sMaxContinuousZeroBits[bits] >= size) {
             u32 index = GFL_AreaManGetAllocatableBitIndexHead(bits, 0, size);
 
-            if (index != AREAMAN_FAIL) {
+            if (index != AREA_MANAGER_FAIL) {
                 pos = index + byte * 8;
                 break;
             }
@@ -176,14 +176,14 @@ static u32 GFL_AreaManAllocHeadOptUntil8(AreaMan *man, u32 start, u32 count, u32
         }
     }
 found:
-    if (pos != AREAMAN_FAIL && (int)pos <= last) {
+    if (pos != AREA_MANAGER_FAIL && (int)pos <= last) {
         if (!GFL_AreaManSetBitsCore(man, pos, size)) {
-            return AREAMAN_FAIL;
+            return AREA_MANAGER_FAIL;
         }
         AreaManPrintAlloc(man, pos, size, 380);
         return pos;
     }
-    return AREAMAN_FAIL;
+    return AREA_MANAGER_FAIL;
 }
 
 static u32 GFL_AreaManAllocHeadOptOver8(AreaMan *man, u32 start, u32 count, u32 size) {
@@ -209,16 +209,16 @@ static u32 GFL_AreaManAllocHeadOptOver8(AreaMan *man, u32 start, u32 count, u32 
                 fullBytes--;
             }
             if (fullBytes == 0) {
-                u32 pos = AREAMAN_FAIL;
+                u32 pos = AREA_MANAGER_FAIL;
 
                 if (restBits == 0) {
                     pos = (8 - free) + byte * 8;
                 } else if (sEightMinusLastOneBit[man->bits[i]] >= restBits) {
                     pos = (8 - free) + byte * 8;
                 }
-                if (pos != AREAMAN_FAIL) {
+                if (pos != AREA_MANAGER_FAIL) {
                     if (!GFL_AreaManSetBitsCore(man, pos, size)) {
-                        return AREAMAN_FAIL;
+                        return AREA_MANAGER_FAIL;
                     }
                     AreaManPrintAlloc(man, pos, size, 475);
                     return pos;
@@ -230,14 +230,14 @@ static u32 GFL_AreaManAllocHeadOptOver8(AreaMan *man, u32 start, u32 count, u32 
             free = sFirstOneBit[man->bits[byte]];
         }
     }
-    return AREAMAN_FAIL;
+    return AREA_MANAGER_FAIL;
 }
 
 u32 GFL_AreaManAllocTail(AreaMan *man, u32 start, u32 count, u32 size) {
     u32 pos;
 
     if (count < size) {
-        return AREAMAN_FAIL;
+        return AREA_MANAGER_FAIL;
     }
     if (size < 8) {
         pos = GFL_AreaManAllocTailOptUntil8(man, start, count, size);
@@ -253,12 +253,12 @@ static u32 GFL_AreaManAllocTailOptUntil8(AreaMan *man, u32 start, u32 count, u32
     int byte = start / 8;
     int lastByte = last / 8;
     u32 bit = start % 8;
-    u32 pos = AREAMAN_FAIL;
+    u32 pos = AREA_MANAGER_FAIL;
 
     if (bit != 0) {
         u32 index = GFL_AreaManGetAllocatableBitIndexTail(man->bits[byte], bit, size);
 
-        if (index != AREAMAN_FAIL) {
+        if (index != AREA_MANAGER_FAIL) {
             pos = index + byte * 8;
             goto found;
         }
@@ -269,7 +269,7 @@ static u32 GFL_AreaManAllocTailOptUntil8(AreaMan *man, u32 start, u32 count, u32
         if (sMaxContinuousZeroBits[bits] >= size) {
             u32 index = GFL_AreaManGetAllocatableBitIndexTail(bits, 7, size);
 
-            if (index != AREAMAN_FAIL) {
+            if (index != AREA_MANAGER_FAIL) {
                 pos = index + byte * 8;
                 break;
             }
@@ -284,13 +284,13 @@ static u32 GFL_AreaManAllocTailOptUntil8(AreaMan *man, u32 start, u32 count, u32
         }
     }
 found:
-    if (pos != AREAMAN_FAIL && (int)pos >= last) {
+    if (pos != AREA_MANAGER_FAIL && (int)pos >= last) {
         if (!GFL_AreaManSetBitsCore(man, pos, size)) {
-            pos = AREAMAN_FAIL;
+            pos = AREA_MANAGER_FAIL;
         }
         return pos;
     }
-    return AREAMAN_FAIL;
+    return AREA_MANAGER_FAIL;
 }
 
 static u32 GFL_AreaManAllocTailOptOver8(AreaMan *man, u32 start, u32 count, u32 size) {
@@ -317,16 +317,16 @@ static u32 GFL_AreaManAllocTailOptOver8(AreaMan *man, u32 start, u32 count, u32 
                 fullBytes--;
             }
             if (fullBytes == 0) {
-                u32 pos = AREAMAN_FAIL;
+                u32 pos = AREA_MANAGER_FAIL;
 
                 if (restBits == 0) {
                     pos = (i + 1) * 8;
                 } else if (i >= lastByte && sFirstOneBit[man->bits[i]] >= restBits) {
                     pos = (8 - restBits) + i * 8;
                 }
-                if (pos != AREAMAN_FAIL && pos >= last) {
+                if (pos != AREA_MANAGER_FAIL && pos >= last) {
                     if (!GFL_AreaManSetBitsCore(man, pos, size)) {
-                        pos = AREAMAN_FAIL;
+                        pos = AREA_MANAGER_FAIL;
                     }
                     return pos;
                 }
@@ -337,7 +337,7 @@ static u32 GFL_AreaManAllocTailOptOver8(AreaMan *man, u32 start, u32 count, u32 
             free = sEightMinusLastOneBit[man->bits[byte]];
         }
     }
-    return AREAMAN_FAIL;
+    return AREA_MANAGER_FAIL;
 }
 
 BOOL GFL_AreaManSetBits(AreaMan *man, u32 pos, u32 size) {
@@ -381,7 +381,7 @@ static u32 GFL_AreaManGetAllocatableBitIndexHead(u8 bits, u32 bit, u32 size) {
             mask >>= 1;
         }
     }
-    return AREAMAN_FAIL;
+    return AREA_MANAGER_FAIL;
 }
 
 static u32 GFL_AreaManGetAllocatableBitIndexTail(u8 bits, u32 bit, u32 size) {
@@ -396,7 +396,7 @@ static u32 GFL_AreaManGetAllocatableBitIndexTail(u8 bits, u32 bit, u32 size) {
             mask <<= 1;
         }
     }
-    return AREAMAN_FAIL;
+    return AREA_MANAGER_FAIL;
 }
 
 static void GFL_AreaManFreeBitsOptOneByte(u8 *bits, u32 bit, u32 size) {

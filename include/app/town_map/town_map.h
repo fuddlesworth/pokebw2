@@ -93,8 +93,8 @@ void TownMapGraphic_Free(TownMapGraphic *graphic);
 void TownMapGraphic_Update(TownMapGraphic *graphic);
 // The BG of a TOWNMAP_BG_*
 u8 TownMapGraphic_GetBG(TownMapGraphic *graphic, u32 index);
-ClActUnit *TownMapGraphic_GetUnit(TownMapGraphic *graphic, u32 index);
-ClActor *TownMapGraphic_GetActor(TownMapGraphic *graphic, u32 index);
+CellActorUnit *TownMapGraphic_GetUnit(TownMapGraphic *graphic, u32 index);
+CellActor *TownMapGraphic_GetActor(TownMapGraphic *graphic, u32 index);
 // The resources of the map's actors, for more actors of them
 void TownMapGraphic_GetRes(TownMapGraphic *graphic, u32 *chars, u32 *cellAnims, u32 *pltt);
 

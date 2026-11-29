@@ -95,8 +95,8 @@ enum {
 
 // The player's Battle Points: the icon and the digits
 typedef struct {
-    ClActor *icon;
-    ClActor *digit[BR_BTLSUBWAY_BP_DIGITS];
+    CellActor *icon;
+    CellActor *digit[BR_BTLSUBWAY_BP_DIGITS];
 } BrBtlSubwayBp;
 
 typedef struct {
@@ -143,7 +143,7 @@ static u32 BrBtlSubway_GetTrgMenu(BrBtlSubwayWork *wk, u32 x, u32 y);
 static BOOL BrBtlSubway_IsSuperSingle(BSubwayScoreData *score, GameData *gameData);
 static BOOL BrBtlSubway_IsSuperDouble(BSubwayScoreData *score, GameData *gameData);
 static BOOL BrBtlSubway_IsSuperMulti(BSubwayScoreData *score, GameData *gameData);
-static void BrBtlSubwayBp_Init(BrBtlSubwayBp *bp, ClActUnit *unit, const BrResObjData *obj, u32 value, s16 x, s16 y,
+static void BrBtlSubwayBp_Init(BrBtlSubwayBp *bp, CellActorUnit *unit, const BrResObjData *obj, u32 value, s16 x, s16 y,
                                HeapID heapId);
 static void BrBtlSubwayBp_Exit(BrBtlSubwayBp *bp);
 static void BrBtlSubwayBp_SetValue(BrBtlSubwayBp *bp, u32 value);
@@ -840,7 +840,7 @@ static BOOL BrBtlSubway_IsSuperMulti(BSubwayScoreData *score, GameData *gameData
 }
 
 // Makes the Battle Points: the icon at the position and four digits to its right
-static void BrBtlSubwayBp_Init(BrBtlSubwayBp *bp, ClActUnit *unit, const BrResObjData *obj, u32 value, s16 x, s16 y,
+static void BrBtlSubwayBp_Init(BrBtlSubwayBp *bp, CellActorUnit *unit, const BrResObjData *obj, u32 value, s16 x, s16 y,
                                HeapID heapId) {
     ClActorSetup setup;
     int i;

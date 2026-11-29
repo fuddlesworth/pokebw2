@@ -81,7 +81,7 @@ typedef struct {
 struct FieldBillboardActor {
     u8 callbackFlag;
     u16 count;
-    BillboardActorSys *sys;
+    BillboardActorSystem *sys;
     u16 firstMat;
     u32 unkC;
     MMSys *system;
@@ -90,9 +90,9 @@ struct FieldBillboardActor {
     UnloadEntry *unloader;
 };
 
-static u32 BillboardActorSys_LoadSingleUseTexMaterial(BillboardActorSys *sys, G3DResource *resource, u32 sizeIdx,
+static u32 BillboardActorSys_LoadSingleUseTexMaterial(BillboardActorSystem *sys, G3DResource *resource, u32 sizeIdx,
                                                       u32 atlasIdx);
-static void FieldBillboardActor_FreeSingleUseMaterial(BillboardActorSys *sys, u32 texMat);
+static void FieldBillboardActor_FreeSingleUseMaterial(BillboardActorSystem *sys, u32 texMat);
 static u16 FldActSys_AddBillboardActorDefault(MMSys *system, VecFx32 *pos, u32 sizeIdx, u32 ctrlType, u16 mat);
 static u16 FldActSys_AddBillboardActor(MMSys *system, VecFx32 *pos, u32 sizeIdx, u32 ctrlType, u16 mat, u32 lights);
 static u16 FldAct_InitBillboardActorWithMat(FieldActor *actor, u16 mat);
@@ -102,7 +102,7 @@ static u16 FldAct_InitBillboardActorWithPalette(FieldActor *actor, u16 mat, u16 
 static u16 FldAct_InitBillboardActorExistMat(FieldActor *actor, u16 objCode);
 static void FieldBillboardActor_UnbindActorObjCode(FieldBillboardActor *billboardActor, FieldActor *actor, u16 index,
                                                    u16 objCode);
-static void FieldBillboardActor_ActorCallback(BillboardActorSys *sys, u32 actor, void *data);
+static void FieldBillboardActor_ActorCallback(BillboardActorSystem *sys, u32 actor, void *data);
 static void FldBillboardActor_CreateMatCache(MatCache *cache, int count, HeapID heapId);
 static void FldBillboardActor_FreeMatCache(MatCache *cache);
 static void FldBillboardActor_RegistCachedMat(MatCache *cache, u16 objCode, u16 mat, u16 flags);
@@ -158,7 +158,7 @@ static const u16 ACTOR_TEXTURE_ATLAS_SIZE_BITS[64] = {
     0x60, 0x61, 0x62, 0x63, 0x64, 0x65, 0x66, 0x67, 0x70, 0x71, 0x72, 0x73, 0x74, 0x75, 0x76, 0x77,
 };
 
-static u32 BillboardActorSys_LoadSingleUseTexMaterial(BillboardActorSys *sys, G3DResource *resource, u32 sizeIdx,
+static u32 BillboardActorSys_LoadSingleUseTexMaterial(BillboardActorSystem *sys, G3DResource *resource, u32 sizeIdx,
                                                       u32 atlasIdx) {
     u32 material = -1;
 
@@ -182,7 +182,7 @@ static u32 BillboardActorSys_LoadSingleUseTexMaterial(BillboardActorSys *sys, G3
     return material;
 }
 
-static void FieldBillboardActor_FreeSingleUseMaterial(BillboardActorSys *sys, u32 texMat) {
+static void FieldBillboardActor_FreeSingleUseMaterial(BillboardActorSystem *sys, u32 texMat) {
     u16 material = BillboardActorSys_GetTexMatMaterial(sys, texMat);
     BillboardActorScene *scene = BillboardActorSys_GetScene(sys);
 
@@ -190,7 +190,7 @@ static void FieldBillboardActor_FreeSingleUseMaterial(BillboardActorSys *sys, u3
     BillboardActorScene_FreeMaterialVram(scene, material);
 }
 
-void FldActSys_InitBillboardActor(MMSys *system, BillboardActorSys *sys, u32 count) {
+void FldActSys_InitBillboardActor(MMSys *system, BillboardActorSystem *sys, u32 count) {
     FieldBillboardActor *billboardActor =
         GFL_HeapAllocate(FldActSys_GetFieldHeapID(system), sizeof(FieldBillboardActor), TRUE, "fldmmdl_blact.c", 364);
     BillboardActorScene *scene;
@@ -280,7 +280,7 @@ static u16 FldActSys_AddBillboardActor(MMSys *system, VecFx32 *pos, u32 sizeIdx,
     BillboardActorRequest request;
     u16 actor;
     const FieldBillboardAnimSet *anims;
-    BillboardActorSys *sys;
+    BillboardActorSystem *sys;
     const BillboardScale *scale = &BILLBOARD_SCALES[sizeIdx];
 
     request.texMat = mat;
@@ -416,13 +416,13 @@ void FldBillboardActor_DeleteActorPos(MMSys *system, u16 *out) {
     out[1] = BILLBOARD_ACTOR_NONE;
 }
 
-static void FieldBillboardActor_ActorCallback(BillboardActorSys *sys, u32 actor, void *data) {
+static void FieldBillboardActor_ActorCallback(BillboardActorSystem *sys, u32 actor, void *data) {
     FieldBillboardActor *billboardActor = data;
 
     billboardActor->callbackFlag |= 1;
 }
 
-BillboardActorSys *FieldBillboardActor_GetBillboardActorSys(FieldBillboardActor *billboardActor) {
+BillboardActorSystem *FieldBillboardActor_GetBillboardActorSys(FieldBillboardActor *billboardActor) {
     return billboardActor->sys;
 }
 

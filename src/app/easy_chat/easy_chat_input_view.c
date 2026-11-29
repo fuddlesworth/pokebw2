@@ -43,7 +43,7 @@ struct PMSInputView {
     TCB *cmdTask[PMSIV_COMMAND_MAX];
     const PMSInputWork *mwk;
     const PMSInputData *dwk;
-    ClActUnit *actUnit;
+    CellActorUnit *actUnit;
     // The OBJ graphics, for each screen
     PMSIVObjRes objRes[2];
     PMSIVObjRes objRes2[2];
@@ -1311,7 +1311,7 @@ PMSIVMenu *PMSIView_GetMenu(PMSInputView *vwk) {
     return vwk->menu;
 }
 
-ClActUnit *PMSIView_GetActUnit(PMSInputView *vwk) {
+CellActorUnit *PMSIView_GetActUnit(PMSInputView *vwk) {
     return vwk->actUnit;
 }
 
@@ -1331,9 +1331,9 @@ void PMSIView_GetObjRes(PMSInputView *vwk, PMSIVObjRes *res, u32 lcd, u32 bgPrio
     *res = vwk->objRes[lcd];
 }
 
-ClActor *PMSIView_AddActor(PMSInputView *vwk, const PMSIVObjRes *res, u32 x, u32 y, u32 priority, int drawArea) {
+CellActor *PMSIView_AddActor(PMSInputView *vwk, const PMSIVObjRes *res, u32 x, u32 y, u32 priority, int drawArea) {
     ClActorSetup setup;
-    ClActor *actor;
+    CellActor *actor;
     u32 irq;
     u16 surface;
 

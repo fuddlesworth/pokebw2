@@ -23,7 +23,7 @@ StrBuf *GFL_StrBufClone(const StrBuf *strbuf, HeapID heapId);
 BOOL GFL_StrBufCmp(const StrBuf *a, const StrBuf *b);
 u32 GFL_StrBufGetCharCount(const StrBuf *strbuf);
 // Cuts the string to length characters
-void GFL_StrBufInsertTerminator(StrBuf *strbuf, u32 length);
+void GFL_StringBufInsertTerminator(StrBuf *strbuf, u32 length);
 // Sets a buffer to a terminated string, or as much of it as fits
 void GFL_StrBufLoadString(StrBuf *strbuf, const u16 *src);
 // Sets a string buffer to a string of up to length characters

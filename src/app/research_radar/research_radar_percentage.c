@@ -18,8 +18,8 @@ struct Percentage {
     u8 value;
     int x;
     int y;
-    ClActUnit *unit;
-    ClActor *actors[ACTOR_COUNT];
+    CellActorUnit *unit;
+    CellActor *actors[ACTOR_COUNT];
     PercentageResources resources;
 };
 
@@ -36,14 +36,14 @@ static void Percentage_GetHundredsPos(const Percentage *percentage, s16 *x, s16 
 static Percentage *Percentage_Alloc(HeapID heapId);
 static void Percentage_Free(Percentage *percentage);
 static void Percentage_InitWork(Percentage *percentage, HeapID heapId);
-static void Percentage_Setup(Percentage *percentage, const PercentageResources *resources, ClActUnit *unit);
+static void Percentage_Setup(Percentage *percentage, const PercentageResources *resources, CellActorUnit *unit);
 static void Percentage_Teardown(Percentage *percentage);
-static void Percentage_SetUnit(Percentage *percentage, ClActUnit *unit);
+static void Percentage_SetUnit(Percentage *percentage, CellActorUnit *unit);
 static void Percentage_CreateActors(Percentage *percentage);
 static void Percentage_DeleteActors(Percentage *percentage);
 static void Percentage_SetResources(Percentage *percentage, const PercentageResources *resources);
 
-Percentage *Percentage_Create(HeapID heapId, const PercentageResources *resources, ClActUnit *unit) {
+Percentage *Percentage_Create(HeapID heapId, const PercentageResources *resources, CellActorUnit *unit) {
     Percentage *percentage = Percentage_Alloc(heapId);
 
     Percentage_InitWork(percentage, heapId);
@@ -84,7 +84,7 @@ static void Percentage_SetVisibleCore(Percentage *percentage, BOOL visible) {
 
 static void Percentage_UpdateActors(Percentage *percentage) {
     ClActorPos pos;
-    ClActor *actor = percentage->actors[ACTOR_PERCENT];
+    CellActor *actor = percentage->actors[ACTOR_PERCENT];
     PercentageResources *resources = &percentage->resources;
 
     pos.x = percentage->x;
@@ -175,7 +175,7 @@ static void Percentage_InitWork(Percentage *percentage, HeapID heapId) {
     }
 }
 
-static void Percentage_Setup(Percentage *percentage, const PercentageResources *resources, ClActUnit *unit) {
+static void Percentage_Setup(Percentage *percentage, const PercentageResources *resources, CellActorUnit *unit) {
     Percentage_SetUnit(percentage, unit);
     Percentage_SetResources(percentage, resources);
     Percentage_CreateActors(percentage);
@@ -185,7 +185,7 @@ static void Percentage_Teardown(Percentage *percentage) {
     Percentage_DeleteActors(percentage);
 }
 
-static void Percentage_SetUnit(Percentage *percentage, ClActUnit *unit) {
+static void Percentage_SetUnit(Percentage *percentage, CellActorUnit *unit) {
     percentage->unit = unit;
 }
 

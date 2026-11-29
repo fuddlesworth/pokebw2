@@ -64,9 +64,9 @@ struct PlaceNameLetter {
     s32 step;
     u32 bgPriority;
     HeapID heapId;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     ArcTool *arc;
-    ClActor *actor;
+    CellActor *actor;
     s32 state;
     s32 changed;
     const PlaceNameLetterOps *ops;
@@ -146,7 +146,7 @@ typedef struct {
     Anim anim;
     u8 pad[0x20];
     Mover mover;
-    ClActor *actor;
+    CellActor *actor;
     u16 chars;
     u16 palette;
     u16 cellAnims;
@@ -159,7 +159,7 @@ typedef struct {
     u32 iconId;
     Anim anim;
     Mover mover;
-    ClActor *actor;
+    CellActor *actor;
     ClActorPos pos;
 } PlaceNameFrameWork;
 
@@ -195,7 +195,7 @@ static const AnimSpec PLACE_NAME_LETTER_FRAME_ANIM_IN = {
     { { 0, 0x20 }, { 0, 0 } }, 0, 0x7fff, 0, 3, 1, 0, 0, 0, 0, 0
 };
 
-PlaceNameLetter *PlaceNameLetter_Create(HeapID heapId, u32 type, void *arg, ClActUnit *unit, ArcTool *arc,
+PlaceNameLetter *PlaceNameLetter_Create(HeapID heapId, u32 type, void *arg, CellActorUnit *unit, ArcTool *arc,
                                         u16 bgPriority, u16 palette, u16 chars, u16 cellAnims) {
     const PlaceNameLetterOps *ops = &PLACE_NAME_LETTER_OPS[type];
     u32 size = ops->size + sizeof(PlaceNameLetter);

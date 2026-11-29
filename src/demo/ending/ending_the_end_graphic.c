@@ -20,7 +20,7 @@ typedef struct {
 } TheEndBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } TheEndClAct;
 
 typedef struct {

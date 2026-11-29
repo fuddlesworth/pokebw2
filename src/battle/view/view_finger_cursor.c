@@ -16,18 +16,18 @@
 
 // The finger's work, 0x30 bytes
 struct BtlvFingerCursor {
-    ClActUnit *unit; // 0x00
-    ClActor *actor;  // 0x04
-    TCB *task;       // 0x08
-    u32 chars;       // 0x0c
-    u32 palette;     // 0x10
-    u32 cellAnims;   // 0x14
-    s32 seq;         // 0x18  FINGER_SEQ_*
-    u32 wait;        // 0x1c  frames before the tap
-    s32 tapFrame;    // 0x20  the frame of the tap animation that touches the screen
-    u32 hideWait;    // 0x24  frames the finger stays on the screen after touching it
-    BOOL touched;    // 0x28
-    u16 heapId;      // 0x2c
+    CellActorUnit *unit; // 0x00
+    CellActor *actor;    // 0x04
+    TCB *task;           // 0x08
+    u32 chars;           // 0x0c
+    u32 palette;         // 0x10
+    u32 cellAnims;       // 0x14
+    s32 seq;             // 0x18  FINGER_SEQ_*
+    u32 wait;            // 0x1c  frames before the tap
+    s32 tapFrame;        // 0x20  the frame of the tap animation that touches the screen
+    u32 hideWait;        // 0x24  frames the finger stays on the screen after touching it
+    BOOL touched;        // 0x28
+    u16 heapId;          // 0x2c
 };
 
 // The steps of BtlvFingerCursor_AnimCallback: wait, tap, hide, done

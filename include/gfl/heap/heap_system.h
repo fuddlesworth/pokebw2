@@ -38,7 +38,7 @@ NNSFndHeapHandle GFL_HeapGetParentBase(HeapID heapId);
 void *GFL_HeapGetRawPtr(HeapID heapId);
 u32 GFL_HeapGetAllocationCountCore(HeapID heapId);
 // Creates the root heaps, after reserving reserveSize bytes of the arena, with room for maxHeapIds heap IDs
-BOOL GFL_HeapMgrInit(const HeapDef *defs, u16 rootCount, u16 maxHeapIds, u32 reserveSize);
+BOOL GFL_HeapManagerInit(const HeapDef *defs, u16 rootCount, u16 maxHeapIds, u32 reserveSize);
 BOOL GFL_HeapAddChild(HeapID parentHeapId, HeapID heapId, u32 size);
 BOOL GFL_HeapAddRoot(void *memory, u32 size, HeapID heapId);
 BOOL GFL_HeapAdd(NNSFndHeapHandle parent, HeapID heapId, void *memory, u32 size);

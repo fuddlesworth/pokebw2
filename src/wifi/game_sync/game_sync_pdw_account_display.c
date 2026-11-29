@@ -47,12 +47,12 @@ struct PdwAccDisp {
     u8 unk0[8];
     PdwAccPaletteCycle cycle;
     u32 unk978;
-    ClActUnit *clUnit;
+    CellActorUnit *clUnit;
     TCB *vblankTask;
     TCB *hblankTask;
     u32 res[PDWACC_DISP_RES_COUNT];
     u32 unk9AC;
-    ClActor *actors[PDWACC_DISP_ACTOR_COUNT];
+    CellActor *actors[PDWACC_DISP_ACTOR_COUNT];
     HeapID heapId;
     u8 unk9E6[0x18a];
 };

@@ -129,7 +129,7 @@ typedef struct {
     // For each item, whether a visitor from its country has come
     BOOL visited[UN_SELECT_FLOOR_COUNT];
     TCB *hblankTask;
-    ClActor *actors[UN_SELECT_ACTOR_COUNT];
+    CellActor *actors[UN_SELECT_ACTOR_COUNT];
     u32 res[UN_SELECT_RES_COUNT];
     // The item of each visitor's country, or UN_SELECT_NO_FLOOR
     u32 visitorFloors[UNITY_TOWER_VISITOR_MAX];
@@ -151,7 +151,7 @@ static BOOL UnSelect_Init(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL UnSelect_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL UnSelect_Main(GameProc *proc, u32 *state, void *param, void *work);
 static void UnSelect_LoadBG(UnSelectWork *wk, HeapID heapId);
-static TouchBar *UnSelect_CreateTouchBar(ClActUnit *unit, HeapID heapId);
+static TouchBar *UnSelect_CreateTouchBar(CellActorUnit *unit, HeapID heapId);
 static void UnSelect_FreeTouchBar(TouchBar *touchBar);
 static void UnSelect_UpdateTouchBar(TouchBar *touchBar);
 static AppTaskMenu *UnSelect_CreateYesNo(AppTaskMenuRes *res, MsgData *msgData, HeapID heapId);
@@ -190,14 +190,14 @@ static void UnSelect_LoadObjRes(UnSelectWork *wk);
 static void UnSelect_FreeObjRes(UnSelectWork *wk);
 static void UnSelect_CreateActors(UnSelectWork *wk);
 static void UnSelect_FreeActors(UnSelectWork *wk);
-static ClActor *UnSelect_CreateActor(ClActUnit *unit, UnSelectActorTemplate *template);
+static CellActor *UnSelect_CreateActor(CellActorUnit *unit, UnSelectActorTemplate *template);
 static void UnSelect_HideRowMarks(UnSelectWork *wk);
 static void UnSelect_ScrollRowMarks(UnSelectWork *wk, int delta);
 static void UnSelect_PlaceVisitors(UnSelectWork *wk);
 static void UnSelect_SetBarPos(UnSelectWork *wk, int pos);
 static void UnSelect_SetCursorPos(UnSelectWork *wk, int y);
 static void UnSelect_ShowRowMark(UnSelectWork *wk, BOOL firstBG, int y);
-static BOOL UnSelect_ShowActor(ClActor **actors, int index, u16 surface, int y);
+static BOOL UnSelect_ShowActor(CellActor **actors, int index, u16 surface, int y);
 static BOOL UnSelect_IsVisitorFloor(UnSelectWork *wk, u32 index);
 static u32 UnSelect_FindCountry(u32 country);
 
@@ -391,7 +391,7 @@ static void UnSelect_LoadBG(UnSelectWork *wk, HeapID heapId) {
     GFL_ArcToolFree(arc);
 }
 
-static TouchBar *UnSelect_CreateTouchBar(ClActUnit *unit, HeapID heapId) {
+static TouchBar *UnSelect_CreateTouchBar(CellActorUnit *unit, HeapID heapId) {
     TouchBarItem items[] = {
         { TOUCHBAR_ICON_RETURN, { 232, 168 } },
         { TOUCHBAR_ICON_LEFT, { 16, 168 } },
@@ -955,7 +955,7 @@ static void UnSelect_FreeObjRes(UnSelectWork *wk) {
 }
 
 static void UnSelect_CreateActors(UnSelectWork *wk) {
-    ClActUnit *unit = UnSelectGraphic_GetClActUnit(wk->graphic);
+    CellActorUnit *unit = UnSelectGraphic_GetClActUnit(wk->graphic);
     int i;
 
     for (i = 0; i < UN_SELECT_ACTOR_COUNT; i++) {
@@ -998,7 +998,7 @@ static void UnSelect_CreateActors(UnSelectWork *wk) {
         };
 
         for (i = 0; i < UN_SELECT_ROW_MARK_COUNT; i++) {
-            ClActor *actor = UnSelect_CreateActor(unit, &template);
+            CellActor *actor = UnSelect_CreateActor(unit, &template);
 
             ClActor_SetVisible(actor, FALSE);
             wk->actors[UN_SELECT_ACTOR_ROW_MARK + i] = actor;
@@ -1015,7 +1015,7 @@ static void UnSelect_CreateActors(UnSelectWork *wk) {
         };
 
         for (i = 0; i < UN_SELECT_ROW_MARK_COUNT; i++) {
-            ClActor *actor = UnSelect_CreateActor(unit, &template);
+            CellActor *actor = UnSelect_CreateActor(unit, &template);
 
             ClActor_SetObjMode(actor, 1);
             ClActor_SetVisible(actor, FALSE);
@@ -1046,9 +1046,9 @@ static void UnSelect_FreeActors(UnSelectWork *wk) {
     }
 }
 
-static ClActor *UnSelect_CreateActor(ClActUnit *unit, UnSelectActorTemplate *template) {
-    ClActor *actor = ClActor_Create(unit, template->chars, template->palette, template->cells, &template->setup,
-                                    template->surface, HEAPID_UN_SELECT);
+static CellActor *UnSelect_CreateActor(CellActorUnit *unit, UnSelectActorTemplate *template) {
+    CellActor *actor = ClActor_Create(unit, template->chars, template->palette, template->cells, &template->setup,
+                                      template->surface, HEAPID_UN_SELECT);
 
     ClActor_SetAutoAnim(actor, TRUE);
     return actor;
@@ -1056,7 +1056,7 @@ static ClActor *UnSelect_CreateActor(ClActUnit *unit, UnSelectActorTemplate *tem
 
 static void UnSelect_HideRowMarks(UnSelectWork *wk) {
     int i;
-    ClActor *actor;
+    CellActor *actor;
 
     if (wk->pageScrolled) {
         wk->pageScrolled = FALSE;
@@ -1082,7 +1082,7 @@ static void UnSelect_ScrollRowMarks(UnSelectWork *wk, int delta) {
     ClActorPos pos;
 
     for (i = 0; i < UN_SELECT_ROW_MARK_COUNT; i++) {
-        ClActor *actor = wk->actors[UN_SELECT_ACTOR_ROW_MARK + i];
+        CellActor *actor = wk->actors[UN_SELECT_ACTOR_ROW_MARK + i];
 
         if (ClActor_IsVisible(actor)) {
             ClActor_GetSurfacePos(actor, &pos, 0);
@@ -1095,7 +1095,7 @@ static void UnSelect_ScrollRowMarks(UnSelectWork *wk, int delta) {
         }
     }
     for (i = 0; i < UN_SELECT_ROW_MARK_COUNT; i++) {
-        ClActor *actor = wk->actors[UN_SELECT_ACTOR_ROW_MARK_2 + i];
+        CellActor *actor = wk->actors[UN_SELECT_ACTOR_ROW_MARK_2 + i];
 
         if (ClActor_IsVisible(actor)) {
             ClActor_GetSurfacePos(actor, &pos, 1);
@@ -1114,7 +1114,7 @@ static void UnSelect_PlaceVisitors(UnSelectWork *wk) {
     int i;
 
     for (i = 0; i < UNITY_TOWER_VISITOR_MAX; i++) {
-        ClActor *actor = wk->actors[UN_SELECT_ACTOR_VISITOR + i];
+        CellActor *actor = wk->actors[UN_SELECT_ACTOR_VISITOR + i];
 
         if (wk->visitorFloors[i] == UN_SELECT_NO_FLOOR) {
             ClActor_SetVisible(actor, FALSE);
@@ -1130,7 +1130,7 @@ static void UnSelect_PlaceVisitors(UnSelectWork *wk) {
 
 static void UnSelect_SetBarPos(UnSelectWork *wk, int pos) {
     s16 y;
-    ClActor *actor = wk->actors[UN_SELECT_ACTOR_BAR];
+    CellActor *actor = wk->actors[UN_SELECT_ACTOR_BAR];
     ClActorPos actorPos;
 
     y = pos;
@@ -1145,7 +1145,7 @@ static void UnSelect_SetBarPos(UnSelectWork *wk, int pos) {
 }
 
 static void UnSelect_SetCursorPos(UnSelectWork *wk, int y) {
-    ClActor *actor = wk->actors[UN_SELECT_ACTOR_CURSOR];
+    CellActor *actor = wk->actors[UN_SELECT_ACTOR_CURSOR];
     ClActorPos pos;
 
     ClActor_GetSurfacePos(actor, &pos, 0xffff);
@@ -1157,7 +1157,7 @@ static void UnSelect_SetCursorPos(UnSelectWork *wk, int y) {
 static void UnSelect_ShowRowMark(UnSelectWork *wk, BOOL firstBG, int y) {
     int i;
     int count;
-    ClActor **actors;
+    CellActor **actors;
     u16 surface;
 
     if (firstBG) {
@@ -1177,10 +1177,10 @@ static void UnSelect_ShowRowMark(UnSelectWork *wk, BOOL firstBG, int y) {
 }
 
 // Shows an actor at y unless it is shown already, and returns whether it did
-static BOOL UnSelect_ShowActor(ClActor **actors, int index, u16 surface, int y) {
+static BOOL UnSelect_ShowActor(CellActor **actors, int index, u16 surface, int y) {
     ClActorPos pos;
     BOOL shown;
-    ClActor *actor = actors[index];
+    CellActor *actor = actors[index];
 
     shown = FALSE;
     if (!ClActor_IsVisible(actor)) {

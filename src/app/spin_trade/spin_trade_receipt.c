@@ -129,10 +129,10 @@ struct SpinTradeReceiptWork {
     StrBuf *msgBuf;
     StrBuf *titleBuf;
     u8 padding64[4];
-    ClActUnit *actorUnit;
+    CellActorUnit *actorUnit;
     u32 resources[SPIN_TRADE_RECEIPT_RES_COUNT];
     u8 padding98[4];
-    ClActor *actors[SPIN_TRADE_MEMBER_MAX];
+    CellActor *actors[SPIN_TRADE_MEMBER_MAX];
     u8 paddingB0[0x20];
     BmpWin *nameWindow;
     BmpWin *msgWindow;

@@ -32,8 +32,8 @@ typedef struct {
     void *workStart;
     void *work;
     void *workEnd;
-    SPLTexVRAMAllocFunc texAllocFunc;
-    SPLPalVRAMAllocFunc palAllocFunc;
+    SPLTexVRAMAllocFunc texAllocFunction;
+    SPLPalVRAMAllocFunc paletteAllocFunction;
     G3DCamera *camera;
     VecFx32 unk24;
     u16 cameraFov;

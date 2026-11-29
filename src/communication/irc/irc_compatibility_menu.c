@@ -128,11 +128,11 @@ enum {
 };
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
     u32 palette;
     u32 chars;
     u32 cellAnims;
-    ClActor *actors[CLACT_COUNT];
+    CellActor *actors[CLACT_COUNT];
 } IrcCompatMenuClAct;
 
 typedef struct {
@@ -210,7 +210,7 @@ typedef struct {
     int startY;
     u32 frame;
     u32 duration;
-    ClActor *actor;
+    CellActor *actor;
 } IrcCompatMenuHeart;
 
 // A heart for each player the trainer has logged
@@ -256,8 +256,8 @@ static BOOL IrcCompatMenu_Main(GameProc *proc, u32 *state, void *param, void *wo
 static void IrcCompatMenuGraphic_Create(IrcCompatMenuGraphic *graphic, HeapID heapId);
 static void IrcCompatMenuGraphic_Free(IrcCompatMenuGraphic *graphic);
 static void IrcCompatMenuGraphic_Update(IrcCompatMenuGraphic *graphic);
-static ClActor *IrcCompatMenuGraphic_GetActor(IrcCompatMenuGraphic *graphic, int index);
-static ClActUnit *IrcCompatMenuGraphic_GetUnit(IrcCompatMenuGraphic *graphic);
+static CellActor *IrcCompatMenuGraphic_GetActor(IrcCompatMenuGraphic *graphic, int index);
+static CellActorUnit *IrcCompatMenuGraphic_GetUnit(IrcCompatMenuGraphic *graphic);
 static void IrcCompatMenuGraphic_VBlank(TCB *tcb, void *data);
 static void IrcCompatMenuBG_Init(IrcCompatMenuBG *bg, HeapID heapId);
 static void IrcCompatMenuBG_Free(IrcCompatMenuBG *bg);
@@ -266,8 +266,8 @@ static void IrcCompatMenuClAct_Init(IrcCompatMenuClAct *clact, const BGSysVRAMCo
 static void IrcCompatMenuClAct_Free(IrcCompatMenuClAct *clact);
 static void IrcCompatMenuClAct_Update(IrcCompatMenuClAct *clact);
 static void IrcCompatMenuClAct_VBlank(IrcCompatMenuClAct *clact);
-static ClActor *IrcCompatMenuClAct_GetActor(IrcCompatMenuClAct *clact, int index);
-static ClActUnit *IrcCompatMenuClAct_GetUnit(IrcCompatMenuClAct *clact);
+static CellActor *IrcCompatMenuClAct_GetActor(IrcCompatMenuClAct *clact, int index);
+static CellActorUnit *IrcCompatMenuClAct_GetUnit(IrcCompatMenuClAct *clact);
 static void IrcCompatMenuText_Init(IrcCompatMenuText *text, HeapID heapId);
 static void IrcCompatMenuText_Free(IrcCompatMenuText *text);
 static BOOL IrcCompatMenuText_Update(IrcCompatMenuText *text);
@@ -304,7 +304,7 @@ static void IrcCompatMenuScroll_Init(IrcCompatMenuScroll *scroll, HeapID heapId)
 static void IrcCompatMenuScroll_Free(IrcCompatMenuScroll *scroll);
 static void IrcCompatMenuScroll_Update(IrcCompatMenuScroll *scroll);
 static void IrcCompatMenuScroll_Start(IrcCompatMenuScroll *scroll);
-static void IrcCompatMenuHeart_Init(IrcCompatMenuHeart *heart, ClActor *actor, BOOL isSpecial, HeapID heapId);
+static void IrcCompatMenuHeart_Init(IrcCompatMenuHeart *heart, CellActor *actor, BOOL isSpecial, HeapID heapId);
 static void IrcCompatMenuHeart_Free(IrcCompatMenuHeart *heart);
 static void IrcCompatMenuHeart_Update(IrcCompatMenuHeart *heart);
 static void IrcCompatMenuHeart_Reset(IrcCompatMenuHeart *heart);
@@ -363,7 +363,7 @@ static BOOL IrcCompatMenu_Init(GameProc *proc, u32 *state, void *param, void *wo
     IrcCompatibleParam0 *menuParam = param;
     SaveControl *save;
     TrainerLogSave *log;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     Font *font;
     PrintQueue *queue;
 
@@ -500,11 +500,11 @@ static void IrcCompatMenuGraphic_Update(IrcCompatMenuGraphic *graphic) {
     IrcCompatMenuClAct_Update(&graphic->clact);
 }
 
-static ClActor *IrcCompatMenuGraphic_GetActor(IrcCompatMenuGraphic *graphic, int index) {
+static CellActor *IrcCompatMenuGraphic_GetActor(IrcCompatMenuGraphic *graphic, int index) {
     return IrcCompatMenuClAct_GetActor(&graphic->clact, index);
 }
 
-static ClActUnit *IrcCompatMenuGraphic_GetUnit(IrcCompatMenuGraphic *graphic) {
+static CellActorUnit *IrcCompatMenuGraphic_GetUnit(IrcCompatMenuGraphic *graphic) {
     return IrcCompatMenuClAct_GetUnit(&graphic->clact);
 }
 
@@ -618,11 +618,11 @@ static void IrcCompatMenuClAct_VBlank(IrcCompatMenuClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActor *IrcCompatMenuClAct_GetActor(IrcCompatMenuClAct *clact, int index) {
+static CellActor *IrcCompatMenuClAct_GetActor(IrcCompatMenuClAct *clact, int index) {
     return clact->actors[index];
 }
 
-static ClActUnit *IrcCompatMenuClAct_GetUnit(IrcCompatMenuClAct *clact) {
+static CellActorUnit *IrcCompatMenuClAct_GetUnit(IrcCompatMenuClAct *clact) {
     return clact->unit;
 }
 
@@ -1167,7 +1167,7 @@ static void IrcCompatMenuScroll_Start(IrcCompatMenuScroll *scroll) {
     IrcCompatMenuEase_Start(&scroll->ease, 0, SCROLL_DISTANCE, SCROLL_FRAMES);
 }
 
-static void IrcCompatMenuHeart_Init(IrcCompatMenuHeart *heart, ClActor *actor, BOOL isSpecial, HeapID heapId) {
+static void IrcCompatMenuHeart_Init(IrcCompatMenuHeart *heart, CellActor *actor, BOOL isSpecial, HeapID heapId) {
     ClActorPos pos;
     u16 sequence;
 
@@ -1228,7 +1228,7 @@ static void IrcCompatMenuHearts_Init(IrcCompatMenuHearts *hearts, IrcCompatMenuG
         hearts->count = TrainerLogSave_CountEntries(log);
     }
     for (i = 0; i < hearts->count; i++) {
-        ClActor *actor = IrcCompatMenuGraphic_GetActor(graphic, i);
+        CellActor *actor = IrcCompatMenuGraphic_GetActor(graphic, i);
         BOOL isSpecial;
 
         if (log == NULL) {

@@ -25,7 +25,7 @@ enum {
 
 typedef struct {
     FieldEffects *effects;
-    BillboardActorSys *billboardActor;
+    BillboardActorSystem *billboardActor;
     u16 matIndices[GRASS_KIND_COUNT];
 } FieldEffectGrass;
 
@@ -186,7 +186,7 @@ static void GrassTask_Init(FieldEffectTask *task, void *work) {
     GrassTaskParams *params = FieldEffects_GetObjectParam(task);
     BillboardActorRequest request;
     u16 kind;
-    BillboardActorSys *billboardActor;
+    BillboardActorSystem *billboardActor;
     u16 actorIndex;
 
     grassTask->params = *params;
@@ -220,7 +220,7 @@ static void GrassTask_Init(FieldEffectTask *task, void *work) {
 
 static void GrassTask_Delete(FieldEffectTask *task, void *work) {
     GrassTask *grassTask = work;
-    BillboardActorSys *billboardActor = grassTask->params.grass->billboardActor;
+    BillboardActorSystem *billboardActor = grassTask->params.grass->billboardActor;
 
     if (grassTask->actorIndex != BILLBOARD_ACTOR_NONE) {
         BillboardActorSys_DeleteActors(billboardActor, grassTask->actorIndex, 1);
@@ -230,7 +230,7 @@ static void GrassTask_Delete(FieldEffectTask *task, void *work) {
 static void GrassTask_Update(FieldEffectTask *task, void *work) {
     u16 cmd;
     GrassTask *grassTask = work;
-    BillboardActorSys *billboardActor = grassTask->params.grass->billboardActor;
+    BillboardActorSystem *billboardActor = grassTask->params.grass->billboardActor;
 
     switch (grassTask->state) {
     case GRASS_STATE_SHAKE:

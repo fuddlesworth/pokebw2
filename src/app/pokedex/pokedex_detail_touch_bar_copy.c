@@ -46,7 +46,7 @@ typedef struct PokedexDetailTbarItem PokedexDetailTbarItem;
 typedef void (*PokedexDetailTbarItemCallback)(PokedexDetailTbarItem *item);
 
 struct PokedexDetailTbarItem {
-    ClActor *actor;
+    CellActor *actor;
     BOOL active;
     u32 anim;
     PokedexDetailTbarItemCallback callback;
@@ -86,7 +86,7 @@ static void PokedexDetailTbar_LoadScreen(ArcTool *arc, u32 fileId, u32 bg, u32 c
                                          BOOL compressed, HeapID heapId);
 static PokedexDetailTbarItem *PokedexDetailTbar_FindItem(PokedexDetailTbar *tbar, int icon);
 static const PokedexDetailTbarItem *PokedexDetailTbar_FindItemConst(PokedexDetailTbar *tbar, int icon);
-static void PokedexDetailTbarItem_Init(PokedexDetailTbarItem *item, ClActUnit *unit,
+static void PokedexDetailTbarItem_Init(PokedexDetailTbarItem *item, CellActorUnit *unit,
                                        const PokedexDetailTbarResource *resource, const PokedexDetailTbarIcon *icon,
                                        u32 engine, HeapID heapId);
 static void PokedexDetailTbarItem_Free(PokedexDetailTbarItem *item);
@@ -244,7 +244,7 @@ BOOL PokedexDetailTbar_GetFlip(PokedexDetailTbar *tbar, int icon) {
     return PokedexDetailTbarItem_GetFlip(PokedexDetailTbar_FindItemConst(tbar, icon));
 }
 
-ClActor *PokedexDetailTbar_GetActor(PokedexDetailTbar *tbar, int icon) {
+CellActor *PokedexDetailTbar_GetActor(PokedexDetailTbar *tbar, int icon) {
     return PokedexDetailTbar_FindItem(tbar, icon)->actor;
 }
 
@@ -343,7 +343,7 @@ static void PokedexDetailTbar_LoadScreen(ArcTool *arc, u32 fileId, u32 bg, u32 c
     GFL_HeapFree(file);
 }
 
-static void PokedexDetailTbarItem_Init(PokedexDetailTbarItem *item, ClActUnit *unit,
+static void PokedexDetailTbarItem_Init(PokedexDetailTbarItem *item, CellActorUnit *unit,
                                        const PokedexDetailTbarResource *resource, const PokedexDetailTbarIcon *icon,
                                        u32 engine, HeapID heapId) {
     ClActorSetup setup;

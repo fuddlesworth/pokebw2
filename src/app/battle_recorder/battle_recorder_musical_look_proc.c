@@ -95,7 +95,7 @@ const GameProcFunctions BR_MUSICAL_LOOK_PROC_FUNCTIONS = {
 static BOOL BrMusicalLook_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
     BrMusicalLookProcParam *p = param;
     BrMusicalLookWork *wk;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     int i;
 
     GFL_OvlLoad(OVERLAY_ID(209));
@@ -686,7 +686,7 @@ static void BrMusicalLook_DeletePhoto(BrMusicalLookWork *wk, BrMusicalLookProcPa
 
 // The return button and the text over the button that swaps the photo and the profile, on the sub screen
 static void BrMusicalLook_CreateButton(BrMusicalLookWork *wk, BrMusicalLookProcParam *param) {
-    ClActUnit *unit;
+    CellActorUnit *unit;
     Font *font;
     MsgData *msg;
     BOOL ret;
@@ -748,7 +748,7 @@ static void BrMusicalLook_DeleteProfile(BrMusicalLookWork *wk, BrMusicalLookProc
 }
 
 static void BrMusicalLook_CreateSearch(BrMusicalLookWork *wk, BrMusicalLookProcParam *param) {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 
     if (wk->search == NULL) {
         unit = BrGraphic_GetClunit(param->graphic);

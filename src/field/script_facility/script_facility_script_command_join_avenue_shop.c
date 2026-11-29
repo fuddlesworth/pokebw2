@@ -186,8 +186,8 @@ struct ResortShopWork {
     TCBExManager *tcbManager;
     PrintStream *printStream;
     KeyCursor *keyCursor;
-    ClActUnit *clactUnit;
-    ClActor *actors[6];
+    CellActorUnit *clactUnit;
+    CellActor *actors[6];
     ResortShopClActRes res[3];
     ArcTool *iconArc;
     ResortShopEntry *selected;

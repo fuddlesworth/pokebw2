@@ -194,7 +194,7 @@ static void Sandstorm_AddGrains(WeatherTask *task, int count, HeapID heapId) {
     for (i = 0; i < count; i++) {
         WeatherObj *obj;
         SandGrain *grain;
-        ClActor *actor;
+        CellActor *actor;
         int size;
         ClActorPos pos;
 

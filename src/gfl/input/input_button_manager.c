@@ -26,14 +26,14 @@ struct ButtonMan {
 };
 
 // Steps a button of a state, and returns its event or BMN_EVENT_NONE
-typedef s32 (*ButtonStateFunc)(Button *button, BOOL touching, BOOL touchedNow);
+typedef s32 (*ButtonStateFunction)(Button *button, BOOL touching, BOOL touchedNow);
 
 static void ButtonInit(Button *button);
 static s32 ButtonReleased(Button *button, BOOL touching, BOOL touchedNow);
 static s32 ButtonPressed(Button *button, BOOL touching, BOOL touchedNow);
 static void ButtonSetState(Button *button, u8 state);
 
-static const ButtonStateFunc sButtonStateFuncs[] = {
+static const ButtonStateFunction sButtonStateFuncs[] = {
     ButtonReleased,
     ButtonPressed,
 };

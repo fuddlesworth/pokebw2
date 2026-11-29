@@ -23,7 +23,7 @@ typedef struct {
 } PkwdBookBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } PkwdBookClAct;
 
 struct PkwdBookGraphic {
@@ -50,7 +50,7 @@ static void PkwdBookClAct_Init(PkwdBookClAct *clact, const BGSysVRAMConfig *vram
 static void PkwdBookClAct_Free(PkwdBookClAct *clact);
 static void PkwdBookClAct_Update(PkwdBookClAct *clact);
 static void PkwdBookClAct_VBlank(PkwdBookClAct *clact);
-static ClActUnit *PkwdBookClAct_GetUnit(PkwdBookClAct *clact);
+static CellActorUnit *PkwdBookClAct_GetUnit(PkwdBookClAct *clact);
 
 static const BGSysLCDConfig sPkwdBookLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 static const ClActSysSetup sPkwdBookClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
@@ -151,7 +151,7 @@ void PkwdBookGraphic_Begin3D(PkwdBookGraphic *graphic) {
 void PkwdBookGraphic_End3D(PkwdBookGraphic *graphic) {
 }
 
-ClActUnit *PkwdBookGraphic_GetClActUnit(PkwdBookGraphic *graphic) {
+CellActorUnit *PkwdBookGraphic_GetClActUnit(PkwdBookGraphic *graphic) {
     return PkwdBookClAct_GetUnit(&graphic->clact);
 }
 
@@ -218,6 +218,6 @@ static void PkwdBookClAct_VBlank(PkwdBookClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *PkwdBookClAct_GetUnit(PkwdBookClAct *clact) {
+static CellActorUnit *PkwdBookClAct_GetUnit(PkwdBookClAct *clact) {
     return clact->unit;
 }

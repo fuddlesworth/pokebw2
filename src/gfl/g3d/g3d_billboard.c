@@ -404,13 +404,13 @@ void BillboardActorScene_Draw(BillboardActorScene *scene, G3DCamera *camera, G3D
     VecFx32 camPos;
     VecFx32 camUp;
     VecFx32 target;
-    VecFx32 camDir;
+    VecFx32 cameraDirection;
     MtxFx43 lookAt;
     MtxFx43 inv;
     VecFx32 dir;
     VecFx32 trans;
     MtxFx33 rots[4];
-    VecFx16 lightDir;
+    VecFx16 lightDirection;
     GXRgb lightColor;
     fx32 scale;
     fx32 s0;
@@ -449,23 +449,23 @@ void BillboardActorScene_Draw(BillboardActorScene *scene, G3DCamera *camera, G3D
     MTX_RotY33_(&rots[BILLBOARD_ACTOR_TYPE_FACE_CAMERA_Y_FLAT], dir.x, dir.z);
     MTX_Identity33_(&rots[BILLBOARD_ACTOR_TYPE_FIXED]);
 
-    VEC_Subtract(&camPos, &target, &camDir);
-    VEC_Normalize(&camDir, &camDir);
+    VEC_Subtract(&camPos, &target, &cameraDirection);
+    VEC_Normalize(&cameraDirection, &cameraDirection);
     if (scene->customNormal == TRUE) {
         normalX = scene->normal.x;
         normalY = scene->normal.y;
         normalZ = scene->normal.z;
     } else {
-        normalX = camDir.x;
-        normalY = camDir.y;
-        normalZ = camDir.z;
+        normalX = cameraDirection.x;
+        normalY = cameraDirection.y;
+        normalZ = cameraDirection.z;
     }
 
     if (lights != NULL) {
         for (light = 0; light < 4; light++) {
-            GFL_G3DLightGetDirVector(lights, light, &lightDir);
+            GFL_G3DLightGetDirectionVector(lights, light, &lightDirection);
             GFL_G3DLightGetColor(lights, light, &lightColor);
-            G3_LightVector(light, lightDir.x, lightDir.y, lightDir.z);
+            G3_LightVector(light, lightDirection.x, lightDirection.y, lightDirection.z);
             G3_LightColor(light, lightColor);
         }
     }

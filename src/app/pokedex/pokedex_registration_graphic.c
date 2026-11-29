@@ -20,7 +20,7 @@ typedef struct {
 } PokedexRegistrationBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } PokedexRegistrationClAct;
 
 struct PokedexRegistrationGraphic {
@@ -48,7 +48,7 @@ static void PokedexRegistrationClAct_Init(PokedexRegistrationClAct *clact, const
 static void PokedexRegistrationClAct_Free(PokedexRegistrationClAct *clact);
 static void PokedexRegistrationClAct_Update(PokedexRegistrationClAct *clact);
 static void PokedexRegistrationClAct_VBlank(PokedexRegistrationClAct *clact);
-static ClActUnit *PokedexRegistrationClAct_GetUnit(PokedexRegistrationClAct *clact);
+static CellActorUnit *PokedexRegistrationClAct_GetUnit(PokedexRegistrationClAct *clact);
 
 static const BGSysLCDConfig sPokedexRegistrationLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
                                                               GX_BG0_AS_2D };
@@ -129,7 +129,7 @@ void PokedexRegistrationGraphic_Begin3D(PokedexRegistrationGraphic *graphic) {
 void PokedexRegistrationGraphic_End3D(PokedexRegistrationGraphic *graphic) {
 }
 
-ClActUnit *PokedexRegistrationGraphic_GetClActUnit(PokedexRegistrationGraphic *graphic) {
+CellActorUnit *PokedexRegistrationGraphic_GetClActUnit(PokedexRegistrationGraphic *graphic) {
     return PokedexRegistrationClAct_GetUnit(&graphic->clact);
 }
 
@@ -197,6 +197,6 @@ static void PokedexRegistrationClAct_VBlank(PokedexRegistrationClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *PokedexRegistrationClAct_GetUnit(PokedexRegistrationClAct *clact) {
+static CellActorUnit *PokedexRegistrationClAct_GetUnit(PokedexRegistrationClAct *clact) {
     return clact->unit;
 }

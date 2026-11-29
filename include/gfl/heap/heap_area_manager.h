@@ -8,7 +8,7 @@
 // A bitmap of blocks, such as the characters of a BG, that hands out runs of free blocks
 
 // What the allocators return when no run of blocks is free
-#define AREAMAN_FAIL 0xffffffff
+#define AREA_MANAGER_FAIL 0xffffffff
 
 AreaMan *GFL_AreaManCreate(u32 blocks, HeapID heapId);
 void GFL_AreaManFree(AreaMan *man);

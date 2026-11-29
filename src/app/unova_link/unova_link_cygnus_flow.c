@@ -235,8 +235,8 @@ struct CygnusData {
 // A legendary Pokémon appearing
 struct CygnusAppear {
     u16 heapId;
-    ClActUnit *unit;
-    ClActor *actor;
+    CellActorUnit *unit;
+    CellActor *actor;
     BOOL done;
     u32 palette;
     u32 chars;
@@ -261,7 +261,7 @@ typedef struct {
     u32 palette;
     u32 chars;
     u32 cellAnims;
-    ClActor *actor;
+    CellActor *actor;
     ClActorPos pos;
     u64 startTime;
     BOOL falling;
@@ -269,7 +269,7 @@ typedef struct {
 
 struct CygnusIcons {
     u16 heapId;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     CygnusIcon icons[CYGNUS_ENTRY_MAX];
     // The icon falling
     u32 current;
@@ -332,7 +332,7 @@ static void CygnusIcons_Start(CygnusIcons *icons);
 static BOOL CygnusIcons_IsDone(CygnusIcons *icons);
 static void CygnusIcons_Load(CygnusIcons *icons);
 static void CygnusIcons_Unload(CygnusIcons *icons);
-static void CygnusIcon_Load(CygnusIcon *icon, ClActUnit *unit, CygnusData *data, u16 index, HeapID heapId);
+static void CygnusIcon_Load(CygnusIcon *icon, CellActorUnit *unit, CygnusData *data, u16 index, HeapID heapId);
 static void CygnusIcon_Unload(CygnusIcon *icon);
 static void CygnusIcon_Start(CygnusIcon *icon);
 static BOOL CygnusIcon_Update(CygnusIcon *icon);
@@ -1502,7 +1502,7 @@ static void CygnusIcons_Unload(CygnusIcons *icons) {
     }
 }
 
-static void CygnusIcon_Load(CygnusIcon *icon, ClActUnit *unit, CygnusData *data, u16 index, HeapID heapId) {
+static void CygnusIcon_Load(CygnusIcon *icon, CellActorUnit *unit, CygnusData *data, u16 index, HeapID heapId) {
     CygnusEntryType type;
     u32 id;
     int x = 0;

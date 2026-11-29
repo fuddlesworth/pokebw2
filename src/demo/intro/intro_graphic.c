@@ -21,7 +21,7 @@ typedef struct {
 } IntroBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } IntroClAct;
 
 typedef struct {
@@ -53,7 +53,7 @@ static void IntroClAct_Init(IntroClAct *clact, const BGSysVRAMConfig *vramConfig
 static void IntroClAct_Free(IntroClAct *clact);
 static void IntroClAct_Update(IntroClAct *clact);
 static void IntroClAct_VBlank(IntroClAct *clact);
-static ClActUnit *IntroClAct_GetUnit(IntroClAct *clact);
+static CellActorUnit *IntroClAct_GetUnit(IntroClAct *clact);
 static void IntroG3dSys_Init(IntroG3dSys *g3d, HeapID heapId);
 static void IntroG3dSys_InitNamed(IntroG3dSys *g3d, HeapID heapId);
 static void IntroG3dSys_Free(IntroG3dSys *g3d);
@@ -190,7 +190,7 @@ void IntroGraphic_End3D(IntroGraphic *graphic) {
     IntroG3dSys_End(&graphic->g3d);
 }
 
-ClActUnit *IntroGraphic_GetClActUnit(IntroGraphic *graphic) {
+CellActorUnit *IntroGraphic_GetClActUnit(IntroGraphic *graphic) {
     return IntroClAct_GetUnit(&graphic->clact);
 }
 
@@ -346,7 +346,7 @@ static void IntroClAct_VBlank(IntroClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *IntroClAct_GetUnit(IntroClAct *clact) {
+static CellActorUnit *IntroClAct_GetUnit(IntroClAct *clact) {
     return clact->unit;
 }
 

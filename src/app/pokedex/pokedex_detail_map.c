@@ -174,11 +174,11 @@ typedef struct {
 
 typedef struct {
     int state;
-    ClActor *actor;
+    CellActor *actor;
 } MapPlace;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
     Font *font;
     PokedexDetailBackground *background;
     MsgData *msgData[2];
@@ -190,7 +190,7 @@ typedef struct {
     u32 iconChars[2];
     u32 iconPalette;
     u32 iconCellAnims;
-    ClActor *icons[2];
+    CellActor *icons[2];
     int icon;
     u32 panelChars;
     int state;
@@ -218,13 +218,13 @@ typedef struct {
     u32 areaChars;
     u32 areaPalette;
     u32 areaCellAnims;
-    ClActor *actors[ACTOR_COUNT];
+    CellActor *actors[ACTOR_COUNT];
     // The season arrow playing its animation
     u8 arrow;
     // Where the Pokémon lives
-    ClActor *areas[TOWNMAP_PLACE_COUNT];
-    ClActUnit *unit2;
-    ClActRenderer *renderer;
+    CellActor *areas[TOWNMAP_PLACE_COUNT];
+    CellActorUnit *unit2;
+    CellActorRenderer *renderer;
     int glowEv;
     u16 glowPhase;
     MapPlace places[TOWNMAP_PLACE_COUNT];
@@ -309,9 +309,9 @@ static void PokedexDetailMap_LoadIconResources(PokedexDetailMapParam *param, Pok
                                                PokedexDetailCommon *common);
 static void PokedexDetailMap_FreeIconResources(PokedexDetailMapParam *param, PokedexDetailMapWork *wk,
                                                PokedexDetailCommon *common);
-static ClActor *PokedexDetailMap_CreateIcon(u32 *chars, u32 palette, u32 cellAnims, ClActUnit *unit, HeapID heapId,
-                                            u32 species, u32 form, u32 sex, BOOL egg, u8 x, u8 y);
-static void PokedexDetailMap_FreeIcon(u32 chars, ClActor *actor);
+static CellActor *PokedexDetailMap_CreateIcon(u32 *chars, u32 palette, u32 cellAnims, CellActorUnit *unit,
+                                              HeapID heapId, u32 species, u32 form, u32 sex, BOOL egg, u8 x, u8 y);
+static void PokedexDetailMap_FreeIcon(u32 chars, CellActor *actor);
 static u8 PokedexDetailMap_GetPlayerPlace(PokedexDetailMapParam *param, PokedexDetailMapWork *wk,
                                           PokedexDetailCommon *common);
 static void PokedexDetailMap_InitPlayerMarker(PokedexDetailMapParam *param, PokedexDetailMapWork *wk,
@@ -1295,11 +1295,11 @@ static void PokedexDetailMap_FreeIconResources(PokedexDetailMapParam *param, Pok
     ClActSys_FreePltt(wk->iconPalette);
 }
 
-static ClActor *PokedexDetailMap_CreateIcon(u32 *chars, u32 palette, u32 cellAnims, ClActUnit *unit, HeapID heapId,
-                                            u32 species, u32 form, u32 sex, BOOL egg, u8 x, u8 y) {
+static CellActor *PokedexDetailMap_CreateIcon(u32 *chars, u32 palette, u32 cellAnims, CellActorUnit *unit,
+                                              HeapID heapId, u32 species, u32 form, u32 sex, BOOL egg, u8 x, u8 y) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_POKEICON, heapId);
     ClActorSetup setup;
-    ClActor *actor;
+    CellActor *actor;
 
     setup.x = x;
     setup.y = y;
@@ -1315,7 +1315,7 @@ static ClActor *PokedexDetailMap_CreateIcon(u32 *chars, u32 palette, u32 cellAni
     return actor;
 }
 
-static void PokedexDetailMap_FreeIcon(u32 chars, ClActor *actor) {
+static void PokedexDetailMap_FreeIcon(u32 chars, CellActor *actor) {
     ClActor_Delete(actor);
     ClActSys_FreeChars(chars);
 }

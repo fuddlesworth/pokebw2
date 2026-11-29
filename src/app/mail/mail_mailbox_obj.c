@@ -30,7 +30,7 @@ typedef struct {
 
 static void MailBox_InitClAct(MailBoxView *view);
 static void MailBox_FreeClAct(MailBoxView *view);
-static ClActor *MailBox_CreateActor(MailBoxView *view, const MailBoxActorTemplate *template);
+static CellActor *MailBox_CreateActor(MailBoxView *view, const MailBoxActorTemplate *template);
 static void MailBox_FreeActor(MailBoxView *view, u32 index);
 static void MailBox_FreeActors(MailBoxView *view);
 static void MailBox_OpenIconArc(MailBoxView *view);
@@ -116,7 +116,7 @@ static void MailBox_FreeClAct(MailBoxView *view) {
     ClActSys_Delete();
 }
 
-static ClActor *MailBox_CreateActor(MailBoxView *view, const MailBoxActorTemplate *template) {
+static CellActor *MailBox_CreateActor(MailBoxView *view, const MailBoxActorTemplate *template) {
     ClActorSetup setup;
 
     setup.x = template->x;

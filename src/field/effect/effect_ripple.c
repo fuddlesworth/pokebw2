@@ -14,7 +14,7 @@
 
 typedef struct {
     FieldEffects *effects;
-    BillboardActorSys *billboardActor;
+    BillboardActorSystem *billboardActor;
     u16 matIndex;
 } FieldEffectRipple;
 
@@ -110,7 +110,7 @@ static void RippleTask_Init(FieldEffectTask *task, void *work) {
     RippleTask *rippleTask = work;
     RippleTaskParams *params = FieldEffects_GetObjectParam(task);
     BillboardActorRequest request;
-    BillboardActorSys *billboardActor;
+    BillboardActorSystem *billboardActor;
     u16 actorIndex;
 
     rippleTask->ripple = params->ripple;
@@ -138,7 +138,7 @@ static void RippleTask_Init(FieldEffectTask *task, void *work) {
 
 static void RippleTask_Free(FieldEffectTask *task, void *work) {
     RippleTask *rippleTask = work;
-    BillboardActorSys *billboardActor = rippleTask->ripple->billboardActor;
+    BillboardActorSystem *billboardActor = rippleTask->ripple->billboardActor;
     u16 actorIndex = rippleTask->actorIndex;
 
     if (actorIndex != BILLBOARD_ACTOR_NONE) {

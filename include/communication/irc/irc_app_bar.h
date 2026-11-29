@@ -16,7 +16,7 @@ typedef struct IrcAppBar IrcAppBar;
 #define IRC_APPBAR_LABEL_CANCEL 0
 #define IRC_APPBAR_LABEL_BACK 1
 
-IrcAppBar *IrcAppBar_Create(u32 unused0, ClActUnit *unit, u8 bg, u8 palette, u8 objPalette, u32 unused5, Font *font,
+IrcAppBar *IrcAppBar_Create(u32 unused0, CellActorUnit *unit, u8 bg, u8 palette, u8 objPalette, u32 unused5, Font *font,
                             PrintQueue *queue, HeapID heapId);
 void IrcAppBar_Free(IrcAppBar *bar);
 // Runs the button, which flashes when touched

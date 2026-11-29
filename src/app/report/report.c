@@ -63,8 +63,8 @@ struct ReportScreen {
     PrintQueue *printQueue;
     PrintWindow windows[REPORT_WINDOW_MAX];
     Font *font;
-    ClActUnit *actUnit;
-    ClActor *actors[REPORT_ACTOR_MAX];
+    CellActorUnit *actUnit;
+    CellActor *actors[REPORT_ACTOR_MAX];
     // The party's icons' characters, then the bar's at REPORT_BAR_FIRST
     u32 chars[REPORT_BAR_FIRST + 1];
     u8 unused_b0[0x20]; // Never read or written

@@ -38,7 +38,7 @@ enum {
     PLACE_NAME_LETTER_FRAME,
 };
 
-PlaceNameLetter *PlaceNameLetter_Create(HeapID heapId, u32 type, void *setup, ClActUnit *unit, ArcTool *arc,
+PlaceNameLetter *PlaceNameLetter_Create(HeapID heapId, u32 type, void *setup, CellActorUnit *unit, ArcTool *arc,
                                         u16 bgPriority, u16 palette, u16 chars, u16 cellAnims);
 void PlaceNameLetter_Delete(PlaceNameLetter *letter);
 void PlaceNameLetter_SetParam(PlaceNameLetter *letter, void *setup);

@@ -463,7 +463,7 @@ void WorldTrade_SetNextSeq(WorldTradeWork *wk, int toSeq, int nextSeq) {
     wk->subprocessNextSeq = nextSeq;
 }
 
-void WorldTrade_ActPos(ClActor *act, int x, int y) {
+void WorldTrade_ActPos(CellActor *act, int x, int y) {
     ClActorPos pos;
 
     pos.x = x;
@@ -543,7 +543,7 @@ void WorldTrade_TimeIconDel(WorldTradeWork *wk) {
     }
 }
 
-void WorldTrade_CLACT_PosChange(ClActor *act, int x, int y) {
+void WorldTrade_CLACT_PosChange(CellActor *act, int x, int y) {
     ClActorPos pos;
 
     pos.x = x;

@@ -46,17 +46,17 @@ void GFL_BGSysSetVRAMBanks(const BGSysVRAMConfig *config) {
     GXS_SetOBJVRamModeChar(config->objMappingSub);
 }
 
-void GFL_BGSysDisableBGsA(void) {
+void GFL_BGSystemDisableBGsA(void) {
     sEnabledPlanes.main &= GX_PLANEMASK_OBJ;
 }
 
-void GFL_BGSysDisableOBJA(void) {
+void GFL_BGSystemDisableOBJA(void) {
     sEnabledPlanes.main &= GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3;
 }
 
 void GFL_BGSysDisableAllA(void) {
-    GFL_BGSysDisableBGsA();
-    GFL_BGSysDisableOBJA();
+    GFL_BGSystemDisableBGsA();
+    GFL_BGSystemDisableOBJA();
 }
 
 void GFL_BGSysSetBGEnabledA(u32 planes, BOOL enabled) {
@@ -82,13 +82,13 @@ void GFL_BGSysDisableBGsB(void) {
     sEnabledPlanes.sub &= GX_PLANEMASK_OBJ;
 }
 
-void GFL_BGSysDisableOBJB(void) {
+void GFL_BGSystemDisableOBJB(void) {
     sEnabledPlanes.sub &= GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3;
 }
 
 void GFL_BGSysDisableAllB(void) {
     GFL_BGSysDisableBGsB();
-    GFL_BGSysDisableOBJB();
+    GFL_BGSystemDisableOBJB();
 }
 
 void GFL_BGSysSetBGEnabledB(u32 planes, BOOL enabled) {

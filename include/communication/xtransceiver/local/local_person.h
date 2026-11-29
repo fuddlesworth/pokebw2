@@ -14,7 +14,7 @@
 struct LocalTvtPersonSetup {
     LocalTvtMessage *message;
     LocalTvtChara *chara;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     LocalTvtCallData *callData;
 };
 

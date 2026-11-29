@@ -33,7 +33,7 @@ static HeapDumpState sHeapDumpState;
 static char sHeapDumpFile[0x14];
 
 void GFL_MemInit(const HeapDef *defs, u32 rootCount, u32 maxHeapIds, u32 reserveSize) {
-    BOOL ok = GFL_HeapMgrInit(defs, rootCount, maxHeapIds, reserveSize);
+    BOOL ok = GFL_HeapManagerInit(defs, rootCount, maxHeapIds, reserveSize);
 
     OS_GetArenaLo(OS_ARENA_MAIN);
     OS_GetArenaHi(OS_ARENA_MAIN);

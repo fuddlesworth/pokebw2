@@ -169,9 +169,9 @@ struct DupFittingWork {
     u16 demoFrame;
     u8 demoStage;
     u8 demoItem;
-    ClActUnit *clactUnit;
-    ClActor *buttons[2];
-    ClActor *hand;
+    CellActorUnit *clactUnit;
+    CellActor *buttons[2];
+    CellActor *hand;
     // The palettes, characters and cells of the actors
     u32 clactRes[9];
     MusPokeDrawSys *pokeSys;
@@ -179,9 +179,9 @@ struct DupFittingWork {
     MusItemDrawSys *itemSys;
     G3DCamera *camera;
     BillboardActorScene *billboardActor;
-    ClActor *sparkles[8];
-    ClActor *okMark;
-    ClActor *touchEffect;
+    CellActor *sparkles[8];
+    CellActor *okMark;
+    CellActor *touchEffect;
     u8 sparkleTimer[8];
     u8 confirmTimer;
     u8 bgScrollFrame;

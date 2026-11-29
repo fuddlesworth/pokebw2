@@ -18,11 +18,11 @@
 // The OAM managers, renderer, units of actors and resources of the cell actor system
 
 // A resource that is not loaded
-#define CLACT_RES_NONE 0xffffffff
+#define CELL_ACTOR_RESOURCE_NONE 0xffffffff
 // Positions that are not relative to a surface of the renderer
-#define CLACT_SURFACE_NONE 0xffff
+#define CELL_ACTOR_SURFACE_NONE 0xffff
 
-struct ClActCharRes {
+struct CellActorCharResource {
     NNSG2dImageProxy proxy;
     void *data;
     // The characters a VRAM transfer cell animation sends from
@@ -35,13 +35,13 @@ struct ClActCharRes {
     u32 free : 1;
 };
 
-struct ClActPlttRes {
+struct CellActorPlttResource {
     NNSG2dImagePaletteProxy proxy;
     u32 size : 31;
     u32 free : 1;
 };
 
-struct ClActCellAnimRes {
+struct CellActorCellAnimResource {
     void *cellFile;
     void *animFile;
     NNSG2dCellDataBank *cells;
@@ -57,16 +57,16 @@ typedef struct {
     // Where in OBJ VRAM the resources go, in 32-byte units
     u16 offsetMain;
     u16 offsetSub;
-} ClActResManSetup;
+} CellActorResourceManSetup;
 
 typedef struct {
     NNSG2dOamRegisterFunction oamRegister;
     NNSG2dAffineRegisterFunction affineRegister;
     NNSG2dRndCellCullingFunction culling;
-} ClActSurfaceFuncs;
+} CellActorSurfaceFuncs;
 
 // A transfer of a VRAM transfer cell animation's characters, at the vertical blank
-struct ClActTransferTask {
+struct CellActorTransferTask {
     void *src;
     u32 dst;
     u32 size;
@@ -77,14 +77,14 @@ struct ClActTransferTask {
 typedef struct {
     u16 charIdx;
     u16 plttIdx;
-    ClActCharRes *chars;
-    ClActPlttRes *pltt;
+    CellActorCharResource *chars;
+    CellActorPlttResource *pltt;
     NNSG2dCellDataBank *cells;
     NNSG2dAnimBankData *anims;
     NNSG2dMultiCellDataBank *mcBank;
     NNSG2dAnimBankData *mcAnims;
     NNSG2dCharacterData *transferChar;
-} ClActResSetup;
+} CellActorResourceSetup;
 
 // What the renderers pass the OAM-draw callback of a surface for each OAM; the first fields alias the start of the
 // renderer core (NNSG2dRndCoreInstance), so skip is its draw-enable flag and oam the OAM being drawn
@@ -93,217 +93,225 @@ typedef struct {
     BOOL skip;
     fx32 zFor3DSoftwareSprite;
     GXOamAttr oam;
-} ClActDrawState;
+} CellActorDrawState;
 
-ClActSys *g_ClActSys;
+CellActorSystem *g_CellActorSystem;
 
-void ClActRenderer_InitForSystem(ClActRenderer *renderer, const ClActSysSetup *setup, HeapID heapId);
-static void ClActSys_SetUpdating(BOOL updating);
-static BOOL ClActSys_IsUpdating(void);
-static void ClActSys_SetOamReady(BOOL ready);
-static BOOL ClActSys_IsOamReady(void);
-static void ClActSys_ResetOamBuffersIfReady(void);
-static void ClActSys_DrawUnits(void);
-static void ClActUnit_Link(ClActUnit *unit);
-static void ClActUnit_Unlink(ClActUnit *unit);
-static void ClActOamMan_InitAll(ClActOamMan *mans, u8 fromMain, u8 numMain, u8 fromSub, u8 numSub);
-static void ClActOamMan_ShutdownAll(ClActOamMan *mans);
-static void ClActOamMan_ApplyAll(ClActOamMan *mans);
-static void ClActOamMan_ResetAll(ClActOamMan *mans);
-static void ClActOamMan_Init(ClActOamMan *man, u8 from, u8 num, u32 type);
-static void ClActOamMan_Apply(ClActOamMan *man);
-static void ClActOamMan_Reset(ClActOamMan *man);
-static void ClActRenderer_Init(ClActRenderer *renderer, const ClActSurfaceSetup *setups, u16 count, HeapID heapId);
-static void ClActRenderer_Free(ClActRenderer *renderer);
-static void ClActRenderer_SetCullCallback(ClActRenderer *renderer, BOOL cull);
-static void ClActSurface_Init(NNSG2dRenderSurface *surface, const ClActSurfaceSetup *setup);
-static void ClActSurface_SetType(NNSG2dRenderSurface *surface, u32 screen);
-static BOOL ClActOamMan_EntryOam(ClActOamMan *man, const GXOamAttr *oam, u16 affineIdx, u16 palette, u32 mode);
-static BOOL ClActOam_EntryMain(const GXOamAttr *oam, u16 affineIdx, BOOL doubleAffine);
-static BOOL ClActOam_EntrySub(const GXOamAttr *oam, u16 affineIdx, BOOL doubleAffine);
-static u16 ClActAffine_EntryMain(const MtxFx22 *mtx);
-static u16 ClActAffine_EntrySub(const MtxFx22 *mtx);
-static BOOL ClAct_IsCellInViewTransformed(const NNSG2dCellData *cell, const MtxFx32 *mtx, const NNSG2dViewRect *view);
-static BOOL ClAct_IsCellInView(const NNSG2dCellData *cell, const MtxFx32 *mtx, const NNSG2dViewRect *view);
-static void ClAct_CullOam(ClActDrawState *state, const NNSG2dViewRect *view, u32 cell, u32 oamIdx, const MtxFx32 *mtx);
-static BOOL ClAct_IsRectInView(fx32 posX, fx32 posY, fx32 left, fx32 right, fx32 top, fx32 bottom, const MtxFx32 *mtx,
-                               const NNSG2dViewRect *view);
-static void ClActTransfer_Init(ClActTransfer *transfer, u8 count, HeapID heapId);
-static void ClActTransfer_Free(ClActTransfer *transfer);
-static void ClActTransfer_AllocTasks(ClActTransfer *transfer, u32 count, HeapID heapId);
-static void ClActTransfer_FreeTasks(ClActTransfer *transfer);
-static void ClActTransfer_RunTasks(ClActTransfer *transfer);
-static ClActTransferTask *ClActTransfer_FindFreeTask(ClActTransfer *transfer);
-static BOOL ClActTransfer_Request(NNS_GFD_DST_TYPE type, u32 dstAddr, void *src, u32 size);
-static void ClActTransferTask_Set(ClActTransferTask *task, u32 screen, u32 dst, void *src, u32 size);
-static void ClActTransferTask_Run(ClActTransferTask *task);
-static ClActor *ClActUnit_FindFreeActor(ClActUnit *unit);
-static void ClActUnit_InsertActor(ClActUnit *unit, ClActor *actor);
-static void ClActUnit_RemoveActor(ClActUnit *unit, ClActor *actor);
-static ClActor *ClActUnit_FindInsertPosFromHead(ClActor *head, u8 priority);
-static ClActor *ClActUnit_FindInsertPosFromTail(ClActor *tail, u8 priority);
-static void ClActor_Reset(ClActor *actor);
-static void ClActor_ApplySetup(ClActor *actor, const ClActorSetup *setup, u16 surface);
-static void ClActor_ApplyRes(ClActor *actor, const ClActResSetup *res);
-static void ClActor_GetSurfaceOffset(ClActor *actor, u32 surface, ClActorPos *offset);
-static void ClActResSetup_Init(ClActResSetup *res, u16 charIdx, u16 plttIdx, ClActCharRes *chars, ClActPlttRes *pltt,
-                               NNSG2dCellDataBank *cells, NNSG2dAnimBankData *anims);
-static ClActor *ClActor_CreateFromRes(ClActUnit *unit, const ClActorSetup *setup, const ClActResSetup *res, u16 surface,
-                                      HeapID heapId);
-static ClActor *ClActor_CreateExFromRes(ClActUnit *unit, const ClActorSetupEx *setup, const ClActResSetup *res,
-                                        u16 surface, HeapID heapId);
-static void ClActAnim_Init(ClActAnim *anim, const ClActResSetup *res, HeapID heapId);
-static void ClActAnim_Free(ClActAnim *anim);
-static u32 ClActAnim_GetType(const ClActResSetup *res);
-static void ClActAnim_InitCell(ClActAnim *anim, const ClActResSetup *res, HeapID heapId);
-static void ClActAnim_InitVramTransfer(ClActAnim *anim, const ClActResSetup *res, HeapID heapId);
-static void ClActAnim_InitMultiCell(ClActAnim *anim, const ClActResSetup *res, HeapID heapId);
-static void ClActAnim_FreeCell(ClActAnim *anim);
-static void ClActAnim_FreeVramTransfer(ClActAnim *anim);
-static void ClActAnim_FreeMultiCell(ClActAnim *anim);
-static void ClActAnim_SetSequence(ClActAnim *anim, u16 sequence);
-static void ClActAnim_SetSequenceCell(ClActAnim *anim, u16 sequence);
-static void ClActAnim_SetSequenceVramTransfer(ClActAnim *anim, u16 sequence);
-static void setSeqToMultiCellAnim(ClActAnim *anim, u16 sequence);
-static void ClActAnim_SetTime(ClActAnim *anim, fx32 time);
-static void ClActAnim_TickCell(ClActAnim *anim, fx32 frames);
-static void ClActAnim_TickVramTransfer(ClActAnim *anim, fx32 frames);
-static void ClActAnim_TickMultiCell(ClActAnim *anim, fx32 frames);
-static NNSG2dAnimController *ClActAnim_GetCtrl(ClActAnim *anim);
-static NNSG2dAnimController *ClActAnim_GetCtrlCell(ClActAnim *anim);
-static NNSG2dAnimController *ClActAnim_GetCtrlVramTransfer(ClActAnim *anim);
-static NNSG2dAnimController *ClActAnim_GetCtrlMultiCell(ClActAnim *anim);
-static NNSG2dAnimController *ClActAnim_GetCtrl2(ClActAnim *anim);
-static NNSG2dAnimController *ClActAnim_GetCtrl2Cell(ClActAnim *anim);
-static NNSG2dAnimController *ClActAnim_GetCtrl2VramTransfer(ClActAnim *anim);
-static NNSG2dAnimController *ClActAnim_GetCtrl2MultiCell(ClActAnim *anim);
-static void ClActAnim_SetFrame(ClActAnim *anim, u16 frame);
-static void ClActAnim_SetFrameCell(ClActAnim *anim, u16 frame);
-static void ClActAnim_SetFrameVramTransfer(ClActAnim *anim, u16 frame);
-static void ClActAnim_SetFrameMultiCell(ClActAnim *anim, u16 frame);
-static void ClActAnim_SetSpeedCell(ClActAnim *anim, fx32 speed);
-static void ClActAnim_SetSpeedVramTransfer(ClActAnim *anim, fx32 speed);
-static void ClActAnim_SetSpeedMultiCell(ClActAnim *anim, fx32 speed);
-static void ClActAnim_Restart(ClActAnim *anim);
-static void ClActAnim_RestartCell(ClActAnim *anim);
-static void ClActAnim_RestartVramTransfer(ClActAnim *anim);
-static void ClActAnim_RestartMultiCell(ClActAnim *anim);
-static const NNSG2dUserExAnimSequenceAttr *ClActAnim_GetUserExSeqAttrCell(ClActAnim *anim, u32 sequence);
-static const NNSG2dUserExAnimSequenceAttr *ClActAnim_GetUserExSeqAttrVramTransfer(ClActAnim *anim, u32 sequence);
-static const NNSG2dUserExAnimSequenceAttr *ClActAnim_GetUserExSeqAttrMultiCell(ClActAnim *anim, u32 sequence);
-static const NNSG2dUserExCellAttrBank *ClActAnim_GetUserExCellAttrBankCell(ClActAnim *anim);
-static const NNSG2dUserExCellAttrBank *ClActAnim_GetUserExCellAttrBankVramTransfer(ClActAnim *anim);
-static const NNSG2dUserExCellAttrBank *ClActAnim_GetUserExCellAttrBankMultiCell(ClActAnim *anim);
-static u32 ClActAnim_GetSequenceCount(ClActAnim *anim);
-static u32 ClActAnim_GetSequenceCountCell(ClActAnim *anim);
-static u32 ClActAnim_GetSequenceCountVramTransfer(ClActAnim *anim);
-static u32 ClActAnim_GetSequenceCountMultiCell(ClActAnim *anim);
-static void ClActAnim_SetCallback(ClActAnim *anim, const ClActorCallback *callback);
-static void ClActAnim_ClearCallback(ClActAnim *anim);
-static void ClActVRAMManager_Init(ClActResMan *man, HeapID heapId, const BGSysVRAMConfig *vramConfig,
-                                  const ClActResManSetup *setup);
-static void ClActResMan_Free(ClActResMan *man);
-static BOOL ClAct_VramTypeIncludes(u32 vramType, u32 which);
-static void *ClAct_ReadCharFile(ArcTool *arc, u32 fileId, BOOL compressed, HeapID heapId);
-static ClActCharRes *ClActCharRes_AllocArray(HeapID heapId, u32 count);
-static void ClActResMan_SetupChars(ClActResMan *man, u32 idx, NNSG2dCharacterData *charData,
-                                   NNSG2dCellDataBank *transferCells, u32 vramType);
-static void ClActCharRes_FreeArray(ClActCharRes *chars);
-static void ClAct_SetCharMapping(NNSG2dCharacterData *charData, NNS_G2D_VRAM_TYPE type);
-static ClActPlttRes *ClActPlttRes_AllocArray(HeapID heapId, u32 count);
-static void ClActResMan_SetupPlttRange(ClActResMan *man, u32 idx, void *file, u32 vramType, u16 offset, u16 start,
-                                       u16 count);
-static void ClActResMan_SetupPlttEx(ClActResMan *man, u32 idx, void *file, u32 vramType, u16 offset);
-static void ClActPlttRes_FreeArray(ClActPlttRes *pltts);
-static ClActCellAnimRes *ClActCellAnimRes_AllocArray(HeapID heapId, u32 count);
-static BOOL ClActResMan_SetupCellAnims(ClActResMan *man, u32 idx, void *cellFile, void *animFile);
-static void ClActCellAnimRes_FreeArray(ClActCellAnimRes *cellAnims);
-static void ClActResMan_SetupCharsFromFile(ClActResMan *man, u32 idx, void *file, u32 vramType,
-                                           NNSG2dCellDataBank *transferCells);
+void CellActorRenderer_InitForSystem(CellActorRenderer *renderer, const ClActSysSetup *setup, HeapID heapId);
+static void CellActorSystem_SetUpdating(BOOL updating);
+static BOOL CellActorSystem_IsUpdating(void);
+static void CellActorSystem_SetOamReady(BOOL ready);
+static BOOL CellActorSystem_IsOamReady(void);
+static void CellActorSystem_ResetOamBuffersIfReady(void);
+static void CellActorSystem_DrawUnits(void);
+static void CellActorUnit_Link(CellActorUnit *unit);
+static void CellActorUnit_Unlink(CellActorUnit *unit);
+static void CellActorOamMan_InitAll(CellActorOamMan *mans, u8 fromMain, u8 numberMain, u8 fromSub, u8 numberSub);
+static void CellActorOamMan_ShutdownAll(CellActorOamMan *mans);
+static void CellActorOamMan_ApplyAll(CellActorOamMan *mans);
+static void CellActorOamMan_ResetAll(CellActorOamMan *mans);
+static void CellActorOamMan_Init(CellActorOamMan *man, u8 from, u8 num, u32 type);
+static void CellActorOamMan_Apply(CellActorOamMan *man);
+static void CellActorOamMan_Reset(CellActorOamMan *man);
+static void CellActorRenderer_Init(CellActorRenderer *renderer, const ClActSurfaceSetup *setups, u16 count,
+                                   HeapID heapId);
+static void CellActorRenderer_Free(CellActorRenderer *renderer);
+static void CellActorRenderer_SetCullCallback(CellActorRenderer *renderer, BOOL cull);
+static void CellActorSurface_Init(NNSG2dRenderSurface *surface, const ClActSurfaceSetup *setup);
+static void CellActorSurface_SetType(NNSG2dRenderSurface *surface, u32 screen);
+static BOOL CellActorOamMan_EntryOam(CellActorOamMan *man, const GXOamAttr *oam, u16 affineIdx, u16 palette, u32 mode);
+static BOOL CellActorOam_EntryMain(const GXOamAttr *oam, u16 affineIdx, BOOL doubleAffine);
+static BOOL CellActorOam_EntrySub(const GXOamAttr *oam, u16 affineIdx, BOOL doubleAffine);
+static u16 CellActorAffine_EntryMain(const MtxFx22 *mtx);
+static u16 CellActorAffine_EntrySub(const MtxFx22 *mtx);
+static BOOL CellActor_IsCellInViewTransformed(const NNSG2dCellData *cell, const MtxFx32 *mtx,
+                                              const NNSG2dViewRect *view);
+static BOOL CellActor_IsCellInView(const NNSG2dCellData *cell, const MtxFx32 *mtx, const NNSG2dViewRect *view);
+static void CellActor_CullOam(CellActorDrawState *state, const NNSG2dViewRect *view, u32 cell, u32 oamIdx,
+                              const MtxFx32 *mtx);
+static BOOL CellActor_IsRectInView(fx32 posX, fx32 posY, fx32 left, fx32 right, fx32 top, fx32 bottom,
+                                   const MtxFx32 *mtx, const NNSG2dViewRect *view);
+static void CellActorTransfer_Init(CellActorTransfer *transfer, u8 count, HeapID heapId);
+static void CellActorTransfer_Free(CellActorTransfer *transfer);
+static void CellActorTransfer_AllocTasks(CellActorTransfer *transfer, u32 count, HeapID heapId);
+static void CellActorTransfer_FreeTasks(CellActorTransfer *transfer);
+static void CellActorTransfer_RunTasks(CellActorTransfer *transfer);
+static CellActorTransferTask *CellActorTransfer_FindFreeTask(CellActorTransfer *transfer);
+static BOOL CellActorTransfer_Request(NNS_GFD_DST_TYPE type, u32 dstAddr, void *src, u32 size);
+static void CellActorTransferTask_Set(CellActorTransferTask *task, u32 screen, u32 dst, void *src, u32 size);
+static void CellActorTransferTask_Run(CellActorTransferTask *task);
+static CellActor *CellActorUnit_FindFreeActor(CellActorUnit *unit);
+static void CellActorUnit_InsertActor(CellActorUnit *unit, CellActor *actor);
+static void CellActorUnit_RemoveActor(CellActorUnit *unit, CellActor *actor);
+static CellActor *CellActorUnit_FindInsertPositionFromHead(CellActor *head, u8 priority);
+static CellActor *CellActorUnit_FindInsertPositionFromTail(CellActor *tail, u8 priority);
+static void CellActor_Reset(CellActor *actor);
+static void CellActor_ApplySetup(CellActor *actor, const ClActorSetup *setup, u16 surface);
+static void CellActor_ApplyResource(CellActor *actor, const CellActorResourceSetup *res);
+static void CellActor_GetSurfaceOffset(CellActor *actor, u32 surface, ClActorPos *offset);
+static void CellActorResourceSetup_Init(CellActorResourceSetup *res, u16 charIdx, u16 plttIdx,
+                                        CellActorCharResource *chars, CellActorPlttResource *pltt,
+                                        NNSG2dCellDataBank *cells, NNSG2dAnimBankData *anims);
+static CellActor *CellActor_CreateFromResource(CellActorUnit *unit, const ClActorSetup *setup,
+                                               const CellActorResourceSetup *res, u16 surface, HeapID heapId);
+static CellActor *CellActor_CreateExFromResource(CellActorUnit *unit, const ClActorSetupEx *setup,
+                                                 const CellActorResourceSetup *res, u16 surface, HeapID heapId);
+static void CellActorAnim_Init(CellActorAnim *anim, const CellActorResourceSetup *res, HeapID heapId);
+static void CellActorAnim_Free(CellActorAnim *anim);
+static u32 CellActorAnim_GetType(const CellActorResourceSetup *res);
+static void CellActorAnim_InitCell(CellActorAnim *anim, const CellActorResourceSetup *res, HeapID heapId);
+static void CellActorAnim_InitVramTransfer(CellActorAnim *anim, const CellActorResourceSetup *res, HeapID heapId);
+static void CellActorAnim_InitMultiCell(CellActorAnim *anim, const CellActorResourceSetup *res, HeapID heapId);
+static void CellActorAnim_FreeCell(CellActorAnim *anim);
+static void CellActorAnim_FreeVramTransfer(CellActorAnim *anim);
+static void CellActorAnim_FreeMultiCell(CellActorAnim *anim);
+static void CellActorAnim_SetSequence(CellActorAnim *anim, u16 sequence);
+static void CellActorAnim_SetSequenceCell(CellActorAnim *anim, u16 sequence);
+static void CellActorAnim_SetSequenceVramTransfer(CellActorAnim *anim, u16 sequence);
+static void setSequenceToMultiCellAnim(CellActorAnim *anim, u16 sequence);
+static void CellActorAnim_SetTime(CellActorAnim *anim, fx32 time);
+static void CellActorAnim_TickCell(CellActorAnim *anim, fx32 frames);
+static void CellActorAnim_TickVramTransfer(CellActorAnim *anim, fx32 frames);
+static void CellActorAnim_TickMultiCell(CellActorAnim *anim, fx32 frames);
+static NNSG2dAnimController *CellActorAnim_GetControl(CellActorAnim *anim);
+static NNSG2dAnimController *CellActorAnim_GetControlCell(CellActorAnim *anim);
+static NNSG2dAnimController *CellActorAnim_GetControlVramTransfer(CellActorAnim *anim);
+static NNSG2dAnimController *CellActorAnim_GetControlMultiCell(CellActorAnim *anim);
+static NNSG2dAnimController *CellActorAnim_GetControl2(CellActorAnim *anim);
+static NNSG2dAnimController *CellActorAnim_GetControl2Cell(CellActorAnim *anim);
+static NNSG2dAnimController *CellActorAnim_GetControl2VramTransfer(CellActorAnim *anim);
+static NNSG2dAnimController *CellActorAnim_GetControl2MultiCell(CellActorAnim *anim);
+static void CellActorAnim_SetFrame(CellActorAnim *anim, u16 frame);
+static void CellActorAnim_SetFrameCell(CellActorAnim *anim, u16 frame);
+static void CellActorAnim_SetFrameVramTransfer(CellActorAnim *anim, u16 frame);
+static void CellActorAnim_SetFrameMultiCell(CellActorAnim *anim, u16 frame);
+static void CellActorAnim_SetSpeedCell(CellActorAnim *anim, fx32 speed);
+static void CellActorAnim_SetSpeedVramTransfer(CellActorAnim *anim, fx32 speed);
+static void CellActorAnim_SetSpeedMultiCell(CellActorAnim *anim, fx32 speed);
+static void CellActorAnim_Restart(CellActorAnim *anim);
+static void CellActorAnim_RestartCell(CellActorAnim *anim);
+static void CellActorAnim_RestartVramTransfer(CellActorAnim *anim);
+static void CellActorAnim_RestartMultiCell(CellActorAnim *anim);
+static const NNSG2dUserExAnimSequenceAttr *CellActorAnim_GetUserExSequenceAttributeCell(CellActorAnim *anim,
+                                                                                        u32 sequence);
+static const NNSG2dUserExAnimSequenceAttr *CellActorAnim_GetUserExSequenceAttributeVramTransfer(CellActorAnim *anim,
+                                                                                                u32 sequence);
+static const NNSG2dUserExAnimSequenceAttr *CellActorAnim_GetUserExSequenceAttributeMultiCell(CellActorAnim *anim,
+                                                                                             u32 sequence);
+static const NNSG2dUserExCellAttrBank *CellActorAnim_GetUserExCellAttributeBankCell(CellActorAnim *anim);
+static const NNSG2dUserExCellAttrBank *CellActorAnim_GetUserExCellAttributeBankVramTransfer(CellActorAnim *anim);
+static const NNSG2dUserExCellAttrBank *CellActorAnim_GetUserExCellAttributeBankMultiCell(CellActorAnim *anim);
+static u32 CellActorAnim_GetSequenceCount(CellActorAnim *anim);
+static u32 CellActorAnim_GetSequenceCountCell(CellActorAnim *anim);
+static u32 CellActorAnim_GetSequenceCountVramTransfer(CellActorAnim *anim);
+static u32 CellActorAnim_GetSequenceCountMultiCell(CellActorAnim *anim);
+static void CellActorAnim_SetCallback(CellActorAnim *anim, const ClActorCallback *callback);
+static void CellActorAnim_ClearCallback(CellActorAnim *anim);
+static void CellActorVRAMManager_Init(CellActorResourceMan *man, HeapID heapId, const BGSysVRAMConfig *vramConfig,
+                                      const CellActorResourceManSetup *setup);
+static void CellActorResourceMan_Free(CellActorResourceMan *man);
+static BOOL CellActor_VramTypeIncludes(u32 vramType, u32 which);
+static void *CellActor_ReadCharFile(ArcTool *arc, u32 fileId, BOOL compressed, HeapID heapId);
+static CellActorCharResource *CellActorCharResource_AllocArray(HeapID heapId, u32 count);
+static void CellActorResourceMan_SetupChars(CellActorResourceMan *man, u32 idx, NNSG2dCharacterData *charData,
+                                            NNSG2dCellDataBank *transferCells, u32 vramType);
+static void CellActorCharResource_FreeArray(CellActorCharResource *chars);
+static void CellActor_SetCharMapping(NNSG2dCharacterData *charData, NNS_G2D_VRAM_TYPE type);
+static CellActorPlttResource *CellActorPlttResource_AllocArray(HeapID heapId, u32 count);
+static void CellActorResourceMan_SetupPlttRange(CellActorResourceMan *man, u32 idx, void *file, u32 vramType,
+                                                u16 offset, u16 start, u16 count);
+static void CellActorResourceMan_SetupPlttEx(CellActorResourceMan *man, u32 idx, void *file, u32 vramType, u16 offset);
+static void CellActorPlttResource_FreeArray(CellActorPlttResource *pltts);
+static CellActorCellAnimResource *CellActorCellAnimResource_AllocArray(HeapID heapId, u32 count);
+static BOOL CellActorResourceMan_SetupCellAnims(CellActorResourceMan *man, u32 idx, void *cellFile, void *animFile);
+static void CellActorCellAnimResource_FreeArray(CellActorCellAnimResource *cellAnims);
+static void CellActorResourceMan_SetupCharsFromFile(CellActorResourceMan *man, u32 idx, void *file, u32 vramType,
+                                                    NNSG2dCellDataBank *transferCells);
 
 // MWCC sorts a file's data by size, in an order that depends on where each object is declared; these are declared in
 // the order that lays them out as in the ROM
 static const u16 sSurfaceTypes[2] = { NNS_G2D_SURFACETYPE_MAIN2D, NNS_G2D_SURFACETYPE_SUB2D };
 // Unused
-const u16 gClActVramTypes[2] = { NNS_G2D_VRAM_TYPE_2DMAIN, NNS_G2D_VRAM_TYPE_2DSUB };
+const u16 gCellActorVramTypes[2] = { NNS_G2D_VRAM_TYPE_2DMAIN, NNS_G2D_VRAM_TYPE_2DSUB };
 static void (*const sTransferFuncs[2])(const void *src, u32 offset, u32 size) = {
     GX_LoadOBJ,
     GXS_LoadOBJ,
 };
 // Global, as only functions that are never compiled read them
-const NNSG2dUserExAnimSequenceAttr *(*const gClActAnimGetSeqAttrFuncs[3])(ClActAnim *anim, u32 sequence) = {
-    ClActAnim_GetUserExSeqAttrCell,
-    ClActAnim_GetUserExSeqAttrVramTransfer,
-    ClActAnim_GetUserExSeqAttrMultiCell,
+const NNSG2dUserExAnimSequenceAttr *(*const gCellActorAnimGetSequenceAttributeFuncs[3])(CellActorAnim *anim,
+                                                                                        u32 sequence) = {
+    CellActorAnim_GetUserExSequenceAttributeCell,
+    CellActorAnim_GetUserExSequenceAttributeVramTransfer,
+    CellActorAnim_GetUserExSequenceAttributeMultiCell,
 };
-static NNSG2dAnimController *(*const sAnimGetCtrlFuncs[3])(ClActAnim *anim) = {
-    ClActAnim_GetCtrl2Cell,
-    ClActAnim_GetCtrl2VramTransfer,
-    ClActAnim_GetCtrl2MultiCell,
+static NNSG2dAnimController *(*const sAnimGetControlFuncs[3])(CellActorAnim *anim) = {
+    CellActorAnim_GetControl2Cell,
+    CellActorAnim_GetControl2VramTransfer,
+    CellActorAnim_GetControl2MultiCell,
 };
-static void (*const sAnimFreeFuncs[3])(ClActAnim *anim) = {
-    ClActAnim_FreeCell,
-    ClActAnim_FreeVramTransfer,
-    ClActAnim_FreeMultiCell,
+static void (*const sAnimFreeFuncs[3])(CellActorAnim *anim) = {
+    CellActorAnim_FreeCell,
+    CellActorAnim_FreeVramTransfer,
+    CellActorAnim_FreeMultiCell,
 };
 static const NNSG2dRndCellCullingFunction sCullingFuncs[3] = {
-    ClAct_IsCellInViewTransformed,
-    ClAct_IsCellInView,
+    CellActor_IsCellInViewTransformed,
+    CellActor_IsCellInView,
     NULL,
 };
-static NNSG2dAnimController *(*const sAnimGetCtrlFuncs2[3])(ClActAnim *anim) = {
-    ClActAnim_GetCtrlCell,
-    ClActAnim_GetCtrlVramTransfer,
-    ClActAnim_GetCtrlMultiCell,
+static NNSG2dAnimController *(*const sAnimGetControlFuncs2[3])(CellActorAnim *anim) = {
+    CellActorAnim_GetControlCell,
+    CellActorAnim_GetControlVramTransfer,
+    CellActorAnim_GetControlMultiCell,
 };
-const NNSG2dUserExCellAttrBank *(*const gClActAnimGetCellAttrFuncs[3])(ClActAnim *anim) = {
-    ClActAnim_GetUserExCellAttrBankCell,
-    ClActAnim_GetUserExCellAttrBankVramTransfer,
-    ClActAnim_GetUserExCellAttrBankMultiCell,
+const NNSG2dUserExCellAttrBank *(*const gCellActorAnimGetCellAttributeFuncs[3])(CellActorAnim *anim) = {
+    CellActorAnim_GetUserExCellAttributeBankCell,
+    CellActorAnim_GetUserExCellAttributeBankVramTransfer,
+    CellActorAnim_GetUserExCellAttributeBankMultiCell,
 };
-static void (*const sAnimSetFrameFuncs[3])(ClActAnim *anim, u16 frame) = {
-    ClActAnim_SetFrameCell,
-    ClActAnim_SetFrameVramTransfer,
-    ClActAnim_SetFrameMultiCell,
+static void (*const sAnimSetFrameFuncs[3])(CellActorAnim *anim, u16 frame) = {
+    CellActorAnim_SetFrameCell,
+    CellActorAnim_SetFrameVramTransfer,
+    CellActorAnim_SetFrameMultiCell,
 };
-static void (*const sAnimInitFuncs[3])(ClActAnim *anim, const ClActResSetup *res, HeapID heapId) = {
-    ClActAnim_InitCell,
-    ClActAnim_InitVramTransfer,
-    ClActAnim_InitMultiCell,
+static void (*const sAnimInitFuncs[3])(CellActorAnim *anim, const CellActorResourceSetup *res, HeapID heapId) = {
+    CellActorAnim_InitCell,
+    CellActorAnim_InitVramTransfer,
+    CellActorAnim_InitMultiCell,
 };
-static u32 (*const sAnimGetSequenceCountFuncs[3])(ClActAnim *anim) = {
-    ClActAnim_GetSequenceCountCell,
-    ClActAnim_GetSequenceCountVramTransfer,
-    ClActAnim_GetSequenceCountMultiCell,
+static u32 (*const sAnimGetSequenceCountFuncs[3])(CellActorAnim *anim) = {
+    CellActorAnim_GetSequenceCountCell,
+    CellActorAnim_GetSequenceCountVramTransfer,
+    CellActorAnim_GetSequenceCountMultiCell,
 };
-static void (*const sAnimSetSequenceFuncs[3])(ClActAnim *anim, u16 sequence) = {
-    ClActAnim_SetSequenceCell,
-    ClActAnim_SetSequenceVramTransfer,
-    setSeqToMultiCellAnim,
+static void (*const sAnimSetSequenceFuncs[3])(CellActorAnim *anim, u16 sequence) = {
+    CellActorAnim_SetSequenceCell,
+    CellActorAnim_SetSequenceVramTransfer,
+    setSequenceToMultiCellAnim,
 };
-static const ClActSurfaceFuncs sSurfaceFuncs[2] = {
-    { ClActOam_EntryMain, ClActAffine_EntryMain, NULL },
-    { ClActOam_EntrySub, ClActAffine_EntrySub, NULL },
+static const CellActorSurfaceFuncs sSurfaceFuncs[2] = {
+    { CellActorOam_EntryMain, CellActorAffine_EntryMain, NULL },
+    { CellActorOam_EntrySub, CellActorAffine_EntrySub, NULL },
 };
 static const NNSG2dCharacterData sCharDataTemplate = { 0xffff, 0xffff, GX_TEXFMT_PLTT16, 0, 0, 0, NULL };
-static void (*const sAnimTickFuncs[3])(ClActAnim *anim, fx32 frames) = {
-    ClActAnim_TickCell,
-    ClActAnim_TickVramTransfer,
-    ClActAnim_TickMultiCell,
+static void (*const sAnimTickFuncs[3])(CellActorAnim *anim, fx32 frames) = {
+    CellActorAnim_TickCell,
+    CellActorAnim_TickVramTransfer,
+    CellActorAnim_TickMultiCell,
 };
 const ClActSysSetup gClActSysSetupSplitScreens = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
-static void (*sAnimSetSpeedFuncs[3])(ClActAnim *anim, fx32 speed) = {
-    ClActAnim_SetSpeedCell,
-    ClActAnim_SetSpeedVramTransfer,
-    ClActAnim_SetSpeedMultiCell,
+static void (*sAnimSetSpeedFuncs[3])(CellActorAnim *anim, fx32 speed) = {
+    CellActorAnim_SetSpeedCell,
+    CellActorAnim_SetSpeedVramTransfer,
+    CellActorAnim_SetSpeedMultiCell,
 };
-static void (*sAnimRestartFuncs[3])(ClActAnim *anim) = {
-    ClActAnim_RestartCell,
-    ClActAnim_RestartVramTransfer,
-    ClActAnim_RestartMultiCell,
+static void (*sAnimRestartFuncs[3])(CellActorAnim *anim) = {
+    CellActorAnim_RestartCell,
+    CellActorAnim_RestartVramTransfer,
+    CellActorAnim_RestartMultiCell,
 };
 const ClActSysSetup gClActSysSetupJoinedScreens = { 0, 0, 0, 192, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
-static void (*renderers[4])(ClActUnit *unit) = {
+static void (*renderers[4])(CellActorUnit *unit) = {
     mainRenderer,
     visibleAnimRenderer,
     sharedParamsRenderer,
@@ -315,19 +323,19 @@ static ClActSurfaceSetup sSurfaceSetups[2] = {
     { 0, 0, 256, 192, 1, 0 },
 };
 
-static inline void ClAct_SetVec(NNSG2dFVec2 *vec, s16 x, s16 y) {
+static inline void CellActor_SetVec(NNSG2dFVec2 *vec, s16 x, s16 y) {
     vec->x = x << FX32_SHIFT;
     vec->y = y << FX32_SHIFT;
 }
 
-static inline void ClAct_RunTransfers(ClActTransfer *transfer) {
+static inline void CellActor_RunTransfers(CellActorTransfer *transfer) {
     if (transfer->active) {
-        ClActTransfer_RunTasks(transfer);
+        CellActorTransfer_RunTasks(transfer);
     }
 }
 
 // The most characters a VRAM transfer cell animation of the bank sends at once
-static inline u32 ClAct_GetTransferSize(const NNSG2dCellDataBank *bank) {
+static inline u32 CellActor_GetTransferSize(const NNSG2dCellDataBank *bank) {
     BOOL has = TRUE;
     const NNSG2dVramTransferData *data = bank->pVramTransferData;
 
@@ -337,7 +345,7 @@ static inline u32 ClAct_GetTransferSize(const NNSG2dCellDataBank *bank) {
     return has ? data->szByteMax : 0;
 }
 
-static inline u32 ClAct_FindFreeChar(const ClActResMan *man) {
+static inline u32 CellActor_FindFreeChar(const CellActorResourceMan *man) {
     u32 i;
 
     for (i = 0; i < man->charCount; i++) {
@@ -345,10 +353,10 @@ static inline u32 ClAct_FindFreeChar(const ClActResMan *man) {
             return i;
         }
     }
-    return CLACT_RES_NONE;
+    return CELL_ACTOR_RESOURCE_NONE;
 }
 
-static inline u32 ClAct_FindFreePltt(const ClActResMan *man) {
+static inline u32 CellActor_FindFreePltt(const CellActorResourceMan *man) {
     u32 i;
 
     for (i = 0; i < man->plttCount; i++) {
@@ -356,10 +364,10 @@ static inline u32 ClAct_FindFreePltt(const ClActResMan *man) {
             return i;
         }
     }
-    return CLACT_RES_NONE;
+    return CELL_ACTOR_RESOURCE_NONE;
 }
 
-static inline u32 ClAct_FindFreeCellAnim(const ClActResMan *man) {
+static inline u32 CellActor_FindFreeCellAnim(const CellActorResourceMan *man) {
     u32 i;
 
     for (i = 0; i < man->cellAnimCount; i++) {
@@ -367,101 +375,101 @@ static inline u32 ClAct_FindFreeCellAnim(const ClActResMan *man) {
             return i;
         }
     }
-    return CLACT_RES_NONE;
+    return CELL_ACTOR_RESOURCE_NONE;
 }
 
 void ClActSys_Create(const ClActSysSetup *setup, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    ClActResManSetup resSetup;
+    CellActorResourceManSetup resSetup;
     int i = 0;
 
-    g_ClActSys = GFL_HeapAllocate(heapId, sizeof(ClActSys), FALSE, "clact.c", 671);
-    MI_CpuFill8(g_ClActSys, 0, sizeof(ClActSys));
+    g_CellActorSystem = GFL_HeapAllocate(heapId, sizeof(CellActorSystem), FALSE, "clact.c", 671);
+    MI_CpuFill8(g_CellActorSystem, 0, sizeof(CellActorSystem));
     resSetup.charCount = setup->charCount;
     resSetup.plttCount = setup->plttCount;
     resSetup.cellAnimCount = setup->cellAnimCount;
     resSetup.spareCount = setup->spareCount;
     resSetup.offsetMain = setup->charOffsetMain;
     resSetup.offsetSub = setup->charOffsetSub;
-    ClActVRAMManager_Init(&g_ClActSys->res, heapId, vramConfig, &resSetup);
-    ClActOamMan_InitAll(g_ClActSys->oamMans, setup->oamStartMain, setup->oamCountMain, setup->oamStartSub,
-                        setup->oamCountSub);
-    ClActRenderer_InitForSystem(&g_ClActSys->renderer, setup, heapId);
-    ClActTransfer_Init(&g_ClActSys->transfer, setup->transferCount, heapId);
+    CellActorVRAMManager_Init(&g_CellActorSystem->res, heapId, vramConfig, &resSetup);
+    CellActorOamMan_InitAll(g_CellActorSystem->oamMans, setup->oamStartMain, setup->oamCountMain, setup->oamStartSub,
+                            setup->oamCountSub);
+    CellActorRenderer_InitForSystem(&g_CellActorSystem->renderer, setup, heapId);
+    CellActorTransfer_Init(&g_CellActorSystem->transfer, setup->transferCount, heapId);
     for (; i < 2; i++) {
-        g_ClActSys->palettes[i] = 0;
+        g_CellActorSystem->palettes[i] = 0;
     }
-    ClActSys_SetUpdating(TRUE);
-    ClActSys_SetOamReady(TRUE);
+    CellActorSystem_SetUpdating(TRUE);
+    CellActorSystem_SetOamReady(TRUE);
 }
 
 void ClActSys_Delete(void) {
-    ClActSys_SetUpdating(FALSE);
-    ClActOamMan_ShutdownAll(g_ClActSys->oamMans);
-    ClActRenderer_Free(&g_ClActSys->renderer);
-    ClActTransfer_Free(&g_ClActSys->transfer);
-    ClActResMan_Free(&g_ClActSys->res);
-    GFL_HeapFree(g_ClActSys);
-    g_ClActSys = NULL;
+    CellActorSystem_SetUpdating(FALSE);
+    CellActorOamMan_ShutdownAll(g_CellActorSystem->oamMans);
+    CellActorRenderer_Free(&g_CellActorSystem->renderer);
+    CellActorTransfer_Free(&g_CellActorSystem->transfer);
+    CellActorResourceMan_Free(&g_CellActorSystem->res);
+    GFL_HeapFree(g_CellActorSystem);
+    g_CellActorSystem = NULL;
 }
 
 void ClActSys_Draw(void) {
-    if (g_ClActSys != NULL) {
-        ClActSys_SetUpdating(FALSE);
-        ClActSys_ResetOamBuffersIfReady();
-        ClActSys_DrawUnits();
-        if (g_ClActSys->transfer.active) {
+    if (g_CellActorSystem != NULL) {
+        CellActorSystem_SetUpdating(FALSE);
+        CellActorSystem_ResetOamBuffersIfReady();
+        CellActorSystem_DrawUnits();
+        if (g_CellActorSystem->transfer.active) {
             NNS_G2dUpdateCellTransferStateManager();
         }
-        ClActSys_SetUpdating(TRUE);
+        CellActorSystem_SetUpdating(TRUE);
     }
 }
 
 void ClActSys_VBlank(void) {
-    if (g_ClActSys != NULL && ClActSys_IsUpdating()) {
-        ClActOamMan_ApplyAll(g_ClActSys->oamMans);
-        ClAct_RunTransfers(&g_ClActSys->transfer);
-        ClActSys_SetOamReady(TRUE);
+    if (g_CellActorSystem != NULL && CellActorSystem_IsUpdating()) {
+        CellActorOamMan_ApplyAll(g_CellActorSystem->oamMans);
+        CellActor_RunTransfers(&g_CellActorSystem->transfer);
+        CellActorSystem_SetOamReady(TRUE);
     }
 }
 
 void ClActSys_ResetOamBuffers(void) {
-    if (g_ClActSys != NULL) {
-        ClActSys_SetUpdating(FALSE);
-        ClActSys_ResetOamBuffersIfReady();
-        ClActSys_SetUpdating(TRUE);
+    if (g_CellActorSystem != NULL) {
+        CellActorSystem_SetUpdating(FALSE);
+        CellActorSystem_ResetOamBuffersIfReady();
+        CellActorSystem_SetUpdating(TRUE);
     }
 }
 
 u32 ClActSys_LoadChars(ArcTool *arc, u32 fileId, BOOL compressed, u32 vramType, HeapID heapId) {
-    u32 idx = ClAct_FindFreeChar(&g_ClActSys->res);
+    u32 idx = CellActor_FindFreeChar(&g_CellActorSystem->res);
 
-    if (idx != CLACT_RES_NONE) {
-        ClActCharRes *res = &g_ClActSys->res.chars[idx];
-        void *data = ClAct_ReadCharFile(arc, fileId, compressed, HEAPID_TAIL(heapId));
+    if (idx != CELL_ACTOR_RESOURCE_NONE) {
+        CellActorCharResource *res = &g_CellActorSystem->res.chars[idx];
+        void *data = CellActor_ReadCharFile(arc, fileId, compressed, HEAPID_TAIL(heapId));
 
-        ClActResMan_SetupCharsFromFile(&g_ClActSys->res, idx, data, vramType, NULL);
+        CellActorResourceMan_SetupCharsFromFile(&g_CellActorSystem->res, idx, data, vramType, NULL);
         GFL_HeapFree(data);
         res->data = NULL;
         res->extData = FALSE;
         return idx;
     }
-    return CLACT_RES_NONE;
+    return CELL_ACTOR_RESOURCE_NONE;
 }
 
 u32 ClActSys_AllocChars(u32 size, u32 vramType, HeapID heapId) {
-    u32 idx = ClAct_FindFreeChar(&g_ClActSys->res);
-    ClActCharRes *res;
+    u32 idx = CellActor_FindFreeChar(&g_CellActorSystem->res);
+    CellActorCharResource *res;
     NNSG2dCharacterData charData;
 
-    if (idx == CLACT_RES_NONE) {
-        return CLACT_RES_NONE;
+    if (idx == CELL_ACTOR_RESOURCE_NONE) {
+        return CELL_ACTOR_RESOURCE_NONE;
     }
-    res = &g_ClActSys->res.chars[idx];
+    res = &g_CellActorSystem->res.chars[idx];
     charData = sCharDataTemplate;
     charData.mappingType = GX_GetOBJVRamModeChar();
     charData.szByte = size;
     charData.pRawData = GFL_HeapAllocate(HEAPID_TAIL(heapId), size, TRUE, "clact.c", 992);
-    ClActResMan_SetupChars(&g_ClActSys->res, idx, &charData, NULL, vramType);
+    CellActorResourceMan_SetupChars(&g_CellActorSystem->res, idx, &charData, NULL, vramType);
     res->free = FALSE;
     res->data = NULL;
     res->extData = FALSE;
@@ -470,33 +478,33 @@ u32 ClActSys_AllocChars(u32 size, u32 vramType, HeapID heapId) {
 }
 
 void ClActSys_FreeChars(u32 chars) {
-    if (!GFL_VRAMManagerAllocIsInvalid(&g_ClActSys->res.chars[chars].allocMain)) {
-        GFL_VRAMManagerDeAlloc(g_ClActSys->res.vmanMain, &g_ClActSys->res.chars[chars].allocMain);
+    if (!GFL_VRAMManagerAllocIsInvalid(&g_CellActorSystem->res.chars[chars].allocMain)) {
+        GFL_VRAMManagerDeAlloc(g_CellActorSystem->res.vramManagerMain, &g_CellActorSystem->res.chars[chars].allocMain);
     }
-    if (!GFL_VRAMManagerAllocIsInvalid(&g_ClActSys->res.chars[chars].allocSub)) {
-        GFL_VRAMManagerDeAlloc(g_ClActSys->res.vmanSub, &g_ClActSys->res.chars[chars].allocSub);
+    if (!GFL_VRAMManagerAllocIsInvalid(&g_CellActorSystem->res.chars[chars].allocSub)) {
+        GFL_VRAMManagerDeAlloc(g_CellActorSystem->res.vramManagerSub, &g_CellActorSystem->res.chars[chars].allocSub);
     }
-    if (g_ClActSys->res.chars[chars].data != NULL) {
-        if (g_ClActSys->res.chars[chars].extData == FALSE) {
-            GFL_HeapFree(g_ClActSys->res.chars[chars].data);
+    if (g_CellActorSystem->res.chars[chars].data != NULL) {
+        if (g_CellActorSystem->res.chars[chars].extData == FALSE) {
+            GFL_HeapFree(g_CellActorSystem->res.chars[chars].data);
         } else {
-            g_ClActSys->res.chars[chars].extData = FALSE;
+            g_CellActorSystem->res.chars[chars].extData = FALSE;
         }
-        g_ClActSys->res.chars[chars].data = NULL;
+        g_CellActorSystem->res.chars[chars].data = NULL;
     }
-    g_ClActSys->res.chars[chars].free = TRUE;
-    g_ClActSys->res.chars[chars].size = 0;
+    g_CellActorSystem->res.chars[chars].free = TRUE;
+    g_CellActorSystem->res.chars[chars].size = 0;
 }
 
 void ClActSys_ReplaceCharData(u32 chars, NNSG2dCharacterData *character) {
-    if (NNS_G2dIsImageReadyToUse(&g_ClActSys->res.chars[chars].proxy, NNS_G2D_VRAM_TYPE_2DMAIN)) {
-        u32 addr = NNS_G2dGetImageLocation(&g_ClActSys->res.chars[chars].proxy, NNS_G2D_VRAM_TYPE_2DMAIN);
+    if (NNS_G2dIsImageReadyToUse(&g_CellActorSystem->res.chars[chars].proxy, NNS_G2D_VRAM_TYPE_2DMAIN)) {
+        u32 addr = NNS_G2dGetImageLocation(&g_CellActorSystem->res.chars[chars].proxy, NNS_G2D_VRAM_TYPE_2DMAIN);
 
         DC_FlushRange(character->pRawData, character->szByte);
         GX_LoadOBJ(character->pRawData, addr, character->szByte);
     }
-    if (NNS_G2dIsImageReadyToUse(&g_ClActSys->res.chars[chars].proxy, NNS_G2D_VRAM_TYPE_2DSUB)) {
-        u32 addr = NNS_G2dGetImageLocation(&g_ClActSys->res.chars[chars].proxy, NNS_G2D_VRAM_TYPE_2DSUB);
+    if (NNS_G2dIsImageReadyToUse(&g_CellActorSystem->res.chars[chars].proxy, NNS_G2D_VRAM_TYPE_2DSUB)) {
+        u32 addr = NNS_G2dGetImageLocation(&g_CellActorSystem->res.chars[chars].proxy, NNS_G2D_VRAM_TYPE_2DSUB);
 
         DC_FlushRange(character->pRawData, character->szByte);
         GXS_LoadOBJ(character->pRawData, addr, character->szByte);
@@ -505,16 +513,16 @@ void ClActSys_ReplaceCharData(u32 chars, NNSG2dCharacterData *character) {
 
 void ClActSys_WriteCharData(u32 chars, void *src, u32 size, u32 offset, u32 vramType) {
     if (vramType == CLACT_VRAM_MAIN || vramType == CLACT_VRAM_BOTH) {
-        if (NNS_G2dIsImageReadyToUse(&g_ClActSys->res.chars[chars].proxy, NNS_G2D_VRAM_TYPE_2DMAIN)) {
-            u32 addr = NNS_G2dGetImageLocation(&g_ClActSys->res.chars[chars].proxy, NNS_G2D_VRAM_TYPE_2DMAIN);
+        if (NNS_G2dIsImageReadyToUse(&g_CellActorSystem->res.chars[chars].proxy, NNS_G2D_VRAM_TYPE_2DMAIN)) {
+            u32 addr = NNS_G2dGetImageLocation(&g_CellActorSystem->res.chars[chars].proxy, NNS_G2D_VRAM_TYPE_2DMAIN);
 
             DC_FlushRange(src, size);
             GX_LoadOBJ(src, addr + offset, size);
         }
     }
     if (vramType == CLACT_VRAM_SUB || vramType == CLACT_VRAM_BOTH) {
-        if (NNS_G2dIsImageReadyToUse(&g_ClActSys->res.chars[chars].proxy, NNS_G2D_VRAM_TYPE_2DSUB)) {
-            u32 addr = NNS_G2dGetImageLocation(&g_ClActSys->res.chars[chars].proxy, NNS_G2D_VRAM_TYPE_2DSUB);
+        if (NNS_G2dIsImageReadyToUse(&g_CellActorSystem->res.chars[chars].proxy, NNS_G2D_VRAM_TYPE_2DSUB)) {
+            u32 addr = NNS_G2dGetImageLocation(&g_CellActorSystem->res.chars[chars].proxy, NNS_G2D_VRAM_TYPE_2DSUB);
 
             DC_FlushRange(src, size);
             GXS_LoadOBJ(src, addr + offset, size);
@@ -523,7 +531,7 @@ void ClActSys_WriteCharData(u32 chars, void *src, u32 size, u32 offset, u32 vram
 }
 
 void ClActSys_GetCharProxy(u32 chars, NNSG2dImageProxy *proxy) {
-    *proxy = g_ClActSys->res.chars[chars].proxy;
+    *proxy = g_CellActorSystem->res.chars[chars].proxy;
 }
 
 u32 ClActSys_GetCharVramAddr(u32 chars, BOOL sub) {
@@ -542,12 +550,12 @@ u32 ClActSys_LoadPltt(ArcTool *arc, u32 fileId, u32 vramType, u16 offset, HeapID
 }
 
 u32 ClActSys_LoadPlttRange(ArcTool *arc, u32 fileId, u32 vramType, u16 offset, u16 start, u16 count, HeapID heapId) {
-    u32 idx = ClAct_FindFreePltt(&g_ClActSys->res);
+    u32 idx = CellActor_FindFreePltt(&g_CellActorSystem->res);
 
-    if (idx != CLACT_RES_NONE) {
+    if (idx != CELL_ACTOR_RESOURCE_NONE) {
         void *data = GFL_ArcToolReadHeapNew(arc, fileId, HEAPID_TAIL(heapId));
 
-        ClActResMan_SetupPlttRange(&g_ClActSys->res, idx, data, vramType, offset, start, count);
+        CellActorResourceMan_SetupPlttRange(&g_CellActorSystem->res, idx, data, vramType, offset, start, count);
         GFL_HeapFree(data);
         return idx;
     }
@@ -555,12 +563,12 @@ u32 ClActSys_LoadPlttRange(ArcTool *arc, u32 fileId, u32 vramType, u16 offset, u
 }
 
 u32 ClActSys_LoadPlttEx(ArcTool *arc, u32 fileId, u32 vramType, u16 offset, HeapID heapId) {
-    u32 idx = ClAct_FindFreePltt(&g_ClActSys->res);
+    u32 idx = CellActor_FindFreePltt(&g_CellActorSystem->res);
 
-    if (idx != CLACT_RES_NONE) {
+    if (idx != CELL_ACTOR_RESOURCE_NONE) {
         void *data = GFL_ArcToolReadHeapNew(arc, fileId, HEAPID_TAIL(heapId));
 
-        ClActResMan_SetupPlttEx(&g_ClActSys->res, idx, data, vramType, offset);
+        CellActorResourceMan_SetupPlttEx(&g_CellActorSystem->res, idx, data, vramType, offset);
         GFL_HeapFree(data);
         return idx;
     }
@@ -568,8 +576,8 @@ u32 ClActSys_LoadPlttEx(ArcTool *arc, u32 fileId, u32 vramType, u16 offset, Heap
 }
 
 void ClActSys_FreePltt(u32 palette) {
-    g_ClActSys->res.pltts[palette].free = TRUE;
-    g_ClActSys->res.pltts[palette].size = 0;
+    g_CellActorSystem->res.pltts[palette].free = TRUE;
+    g_CellActorSystem->res.pltts[palette].size = 0;
 }
 
 void ClActSys_ReplacePlttData(u32 palette, NNSG2dPaletteData *data, u32 count) {
@@ -578,22 +586,24 @@ void ClActSys_ReplacePlttData(u32 palette, NNSG2dPaletteData *data, u32 count) {
     if (count == 0) {
         size = data->szByte;
     }
-    if (NNS_G2dIsImagePaletteReadyToUse(&g_ClActSys->res.pltts[palette].proxy, NNS_G2D_VRAM_TYPE_2DMAIN)) {
-        u32 addr = NNS_G2dGetImagePaletteLocation(&g_ClActSys->res.pltts[palette].proxy, NNS_G2D_VRAM_TYPE_2DMAIN);
+    if (NNS_G2dIsImagePaletteReadyToUse(&g_CellActorSystem->res.pltts[palette].proxy, NNS_G2D_VRAM_TYPE_2DMAIN)) {
+        u32 addr =
+            NNS_G2dGetImagePaletteLocation(&g_CellActorSystem->res.pltts[palette].proxy, NNS_G2D_VRAM_TYPE_2DMAIN);
 
         DC_FlushRange(data->pRawData, size);
         GX_LoadOBJPltt(data->pRawData, addr, size);
     }
-    if (NNS_G2dIsImagePaletteReadyToUse(&g_ClActSys->res.pltts[palette].proxy, NNS_G2D_VRAM_TYPE_2DSUB)) {
-        u32 addr = NNS_G2dGetImagePaletteLocation(&g_ClActSys->res.pltts[palette].proxy, NNS_G2D_VRAM_TYPE_2DSUB);
+    if (NNS_G2dIsImagePaletteReadyToUse(&g_CellActorSystem->res.pltts[palette].proxy, NNS_G2D_VRAM_TYPE_2DSUB)) {
+        u32 addr =
+            NNS_G2dGetImagePaletteLocation(&g_CellActorSystem->res.pltts[palette].proxy, NNS_G2D_VRAM_TYPE_2DSUB);
 
         DC_FlushRange(data->pRawData, size);
         GXS_LoadOBJPltt(data->pRawData, addr, size);
     }
 }
 
-void ClActSys_GetPlttProxy(u32 palette, NNSG2dImagePaletteProxy *proxy) {
-    *proxy = g_ClActSys->res.pltts[palette].proxy;
+void CellActorSystem_GetPlttProxy(u32 palette, NNSG2dImagePaletteProxy *proxy) {
+    *proxy = g_CellActorSystem->res.pltts[palette].proxy;
 }
 
 u32 ClActSys_GetPlttVramAddr(u32 palette, BOOL sub) {
@@ -603,29 +613,29 @@ u32 ClActSys_GetPlttVramAddr(u32 palette, BOOL sub) {
     if (sub) {
         type = NNS_G2D_VRAM_TYPE_2DSUB;
     }
-    ClActSys_GetPlttProxy(palette, &proxy);
+    CellActorSystem_GetPlttProxy(palette, &proxy);
     return NNS_G2dGetImagePaletteLocation(&proxy, type);
 }
 
 u32 ClActSys_LoadCellAnims(ArcTool *arc, u32 cellFileId, u32 animFileId, HeapID heapId) {
-    u32 idx = ClAct_FindFreeCellAnim(&g_ClActSys->res);
-    ClActCellAnimRes *cellAnims = g_ClActSys->res.cellAnims;
-    ClActCellAnimRes *res = &cellAnims[idx];
+    u32 idx = CellActor_FindFreeCellAnim(&g_CellActorSystem->res);
+    CellActorCellAnimResource *cellAnims = g_CellActorSystem->res.cellAnims;
+    CellActorCellAnimResource *res = &cellAnims[idx];
 
     // BUG: this does not check that a cell animation was free, and writes before the array when none is
 #ifdef BUGFIX
-    if (idx == CLACT_RES_NONE) {
-        return CLACT_RES_NONE;
+    if (idx == CELL_ACTOR_RESOURCE_NONE) {
+        return CELL_ACTOR_RESOURCE_NONE;
     }
 #endif
     cellAnims[idx].cellFile = GFL_ArcToolReadHeapNew(arc, cellFileId, heapId);
     res->animFile = GFL_ArcToolReadHeapNew(arc, animFileId, heapId);
-    ClActResMan_SetupCellAnims(&g_ClActSys->res, idx, cellAnims[idx].cellFile, res->animFile);
+    CellActorResourceMan_SetupCellAnims(&g_CellActorSystem->res, idx, cellAnims[idx].cellFile, res->animFile);
     return idx;
 }
 
 void ClActSys_FreeCellAnims(u32 cellAnims) {
-    ClActCellAnimRes *res = &g_ClActSys->res.cellAnims[cellAnims];
+    CellActorCellAnimResource *res = &g_CellActorSystem->res.cellAnims[cellAnims];
 
     if (res->cellFile != NULL) {
         GFL_HeapFree(res->cellFile);
@@ -638,55 +648,55 @@ void ClActSys_FreeCellAnims(u32 cellAnims) {
     res->free = TRUE;
 }
 
-ClActRenderer *ClActRenderer_Create(const ClActSurfaceSetup *setups, u16 count, HeapID heapId) {
-    ClActRenderer *renderer = GFL_HeapAllocate(heapId, sizeof(ClActRenderer), TRUE, "clact.c", 1611);
+CellActorRenderer *ClActRenderer_Create(const ClActSurfaceSetup *setups, u16 count, HeapID heapId) {
+    CellActorRenderer *renderer = GFL_HeapAllocate(heapId, sizeof(CellActorRenderer), TRUE, "clact.c", 1611);
 
-    ClActRenderer_Init(renderer, setups, count, heapId);
+    CellActorRenderer_Init(renderer, setups, count, heapId);
     return renderer;
 }
 
-void ClActRenderer_Delete(ClActRenderer *renderer) {
-    ClActRenderer_Free(renderer);
+void ClActRenderer_Delete(CellActorRenderer *renderer) {
+    CellActorRenderer_Free(renderer);
     GFL_HeapFree(renderer);
 }
 
-void ClActRenderer_SetSurfacePos(ClActRenderer *renderer, u32 surface, const ClActorPos *pos) {
-    ClAct_SetVec(&renderer->surfaces[surface].viewRect.posTopLeft, pos->x, pos->y);
+void ClActRenderer_SetSurfacePos(CellActorRenderer *renderer, u32 surface, const ClActorPos *pos) {
+    CellActor_SetVec(&renderer->surfaces[surface].viewRect.posTopLeft, pos->x, pos->y);
 }
 
-void ClActRenderer_GetSurfacePos(ClActRenderer *renderer, u32 surface, ClActorPos *pos) {
+void ClActRenderer_GetSurfacePos(CellActorRenderer *renderer, u32 surface, ClActorPos *pos) {
     const NNSG2dFVec2 *vec = &renderer->surfaces[surface].viewRect.posTopLeft;
 
     pos->x = vec->x >> FX32_SHIFT;
     pos->y = vec->y >> FX32_SHIFT;
 }
 
-void ClActRenderer_SetCulling(ClActRenderer *renderer, BOOL cull) {
-    ClActRenderer_SetCullCallback(renderer, cull);
+void ClActRenderer_SetCulling(CellActorRenderer *renderer, BOOL cull) {
+    CellActorRenderer_SetCullCallback(renderer, cull);
 }
 
-ClActUnit *ClActUnit_Create(u16 count, u8 priority, HeapID heapId) {
-    ClActUnit *unit;
+CellActorUnit *ClActUnit_Create(u16 count, u8 priority, HeapID heapId) {
+    CellActorUnit *unit;
     int i = 0;
 
-    unit = GFL_HeapAllocate(heapId, sizeof(ClActUnit), FALSE, "clact.c", 1795);
-    MI_CpuFill8(unit, 0, sizeof(ClActUnit));
-    unit->actors = GFL_HeapAllocate(heapId, count * sizeof(ClActor), FALSE, "clact.c", 1799);
+    unit = GFL_HeapAllocate(heapId, sizeof(CellActorUnit), FALSE, "clact.c", 1795);
+    MI_CpuFill8(unit, 0, sizeof(CellActorUnit));
+    unit->actors = GFL_HeapAllocate(heapId, count * sizeof(CellActor), FALSE, "clact.c", 1799);
     unit->count = count;
     unit->priority = priority;
     for (; i < count; i++) {
-        ClActor_Reset(&unit->actors[i]);
+        CellActor_Reset(&unit->actors[i]);
     }
     ClActUnit_UseSystemRenderer(unit);
     ClActUnit_SetActive(unit, TRUE);
-    ClActUnit_Link(unit);
+    CellActorUnit_Link(unit);
     return unit;
 }
 
-void ClActUnit_Delete(ClActUnit *unit) {
+void ClActUnit_Delete(CellActorUnit *unit) {
     int i;
 
-    ClActUnit_Unlink(unit);
+    CellActorUnit_Unlink(unit);
     for (i = 0; i < unit->count; i++) {
         if (unit->actors[i].next != NULL) {
             ClActor_Delete(&unit->actors[i]);
@@ -696,87 +706,89 @@ void ClActUnit_Delete(ClActUnit *unit) {
     GFL_HeapFree(unit);
 }
 
-void ClActUnit_SetActive(ClActUnit *unit, BOOL active) {
+void ClActUnit_SetActive(CellActorUnit *unit, BOOL active) {
     unit->active = active;
 }
 
-BOOL ClActUnit_IsActive(ClActUnit *unit) {
+BOOL ClActUnit_IsActive(CellActorUnit *unit) {
     return unit->active;
 }
 
-void ClActUnit_SetVisibleAnimOnly(ClActUnit *unit, BOOL visibleAnimOnly) {
+void ClActUnit_SetVisibleAnimOnly(CellActorUnit *unit, BOOL visibleAnimOnly) {
     unit->visibleAnimOnly = visibleAnimOnly;
 }
 
-void ClActUnit_SetSharedParams(ClActUnit *unit, BOOL sharedParams) {
+void ClActUnit_SetSharedParams(CellActorUnit *unit, BOOL sharedParams) {
     unit->sharedParams = sharedParams;
 }
 
-void ClActUnit_SetRenderer(ClActUnit *unit, ClActRenderer *renderer) {
+void ClActUnit_SetRenderer(CellActorUnit *unit, CellActorRenderer *renderer) {
     unit->renderer = renderer;
     unit->rendererType = 1;
 }
 
-void ClActUnit_UseSystemRenderer(ClActUnit *unit) {
-    unit->renderer = &g_ClActSys->renderer;
+void ClActUnit_UseSystemRenderer(CellActorUnit *unit) {
+    unit->renderer = &g_CellActorSystem->renderer;
     unit->rendererType = 0;
 }
 
-ClActor *ClActor_Create(ClActUnit *unit, u32 chars, u32 palette, u32 cellAnims, const ClActorSetup *setup, u16 surface,
-                        HeapID heapId) {
-    ClActResSetup res;
-
-    ClActResSetup_Init(&res, chars, palette, &g_ClActSys->res.chars[chars], &g_ClActSys->res.pltts[palette],
-                       g_ClActSys->res.cellAnims[cellAnims].cells, g_ClActSys->res.cellAnims[cellAnims].anims);
-    return ClActor_CreateFromRes(unit, setup, &res, surface, heapId);
-}
-
-ClActor *ClActor_CreateEx(ClActUnit *unit, u32 chars, u32 palette, u32 cellAnims, const ClActorSetupEx *setup,
+CellActor *ClActor_Create(CellActorUnit *unit, u32 chars, u32 palette, u32 cellAnims, const ClActorSetup *setup,
                           u16 surface, HeapID heapId) {
-    ClActResSetup res;
+    CellActorResourceSetup res;
 
-    ClActResSetup_Init(&res, chars, palette, &g_ClActSys->res.chars[chars], &g_ClActSys->res.pltts[palette],
-                       g_ClActSys->res.cellAnims[cellAnims].cells, g_ClActSys->res.cellAnims[cellAnims].anims);
-    return ClActor_CreateExFromRes(unit, setup, &res, surface, heapId);
+    CellActorResourceSetup_Init(
+        &res, chars, palette, &g_CellActorSystem->res.chars[chars], &g_CellActorSystem->res.pltts[palette],
+        g_CellActorSystem->res.cellAnims[cellAnims].cells, g_CellActorSystem->res.cellAnims[cellAnims].anims);
+    return CellActor_CreateFromResource(unit, setup, &res, surface, heapId);
 }
 
-void ClActor_Delete(ClActor *actor) {
-    ClActUnit_RemoveActor(actor->unit, actor);
-    ClActAnim_Free(&actor->anim);
-    ClActor_Reset(actor);
+CellActor *ClActor_CreateEx(CellActorUnit *unit, u32 chars, u32 palette, u32 cellAnims, const ClActorSetupEx *setup,
+                            u16 surface, HeapID heapId) {
+    CellActorResourceSetup res;
+
+    CellActorResourceSetup_Init(
+        &res, chars, palette, &g_CellActorSystem->res.chars[chars], &g_CellActorSystem->res.pltts[palette],
+        g_CellActorSystem->res.cellAnims[cellAnims].cells, g_CellActorSystem->res.cellAnims[cellAnims].anims);
+    return CellActor_CreateExFromResource(unit, setup, &res, surface, heapId);
 }
 
-void ClActor_SetVisible(ClActor *actor, BOOL visible) {
+void ClActor_Delete(CellActor *actor) {
+    CellActorUnit_RemoveActor(actor->unit, actor);
+    CellActorAnim_Free(&actor->anim);
+    CellActor_Reset(actor);
+}
+
+void ClActor_SetVisible(CellActor *actor, BOOL visible) {
     actor->visible = visible;
 }
 
-BOOL ClActor_IsVisible(ClActor *actor) {
+BOOL ClActor_IsVisible(CellActor *actor) {
     return actor->visible;
 }
 
-void ClActor_SetSurfacePos(ClActor *actor, const ClActorPos *pos, u16 surface) {
+void ClActor_SetSurfacePos(CellActor *actor, const ClActorPos *pos, u16 surface) {
     ClActorPos offset;
     ClActorPos actorPos;
 
-    ClActor_GetSurfaceOffset(actor, surface, &offset);
+    CellActor_GetSurfaceOffset(actor, surface, &offset);
     actorPos.x = pos->x + offset.x;
     actorPos.y = pos->y + offset.y;
     ClActor_SetPos(actor, &actorPos);
 }
 
-void ClActor_GetSurfacePos(ClActor *actor, ClActorPos *pos, u16 surface) {
+void ClActor_GetSurfacePos(CellActor *actor, ClActorPos *pos, u16 surface) {
     ClActorPos offset;
 
-    ClActor_GetSurfaceOffset(actor, surface, &offset);
+    CellActor_GetSurfaceOffset(actor, surface, &offset);
     ClActor_GetPos(actor, pos);
     pos->x -= offset.x;
     pos->y -= offset.y;
 }
 
-void ClActor_SetSurfacePosAxis(ClActor *actor, s16 value, u16 surface, u32 axis) {
+void ClActor_SetSurfacePosAxis(CellActor *actor, s16 value, u16 surface, u32 axis) {
     ClActorPos offset;
 
-    ClActor_GetSurfaceOffset(actor, surface, &offset);
+    CellActor_GetSurfaceOffset(actor, surface, &offset);
     if (axis == 0) {
         value += offset.x;
     } else {
@@ -785,11 +797,11 @@ void ClActor_SetSurfacePosAxis(ClActor *actor, s16 value, u16 surface, u32 axis)
     ClActor_SetPosAxis(actor, value, axis);
 }
 
-s16 ClActor_GetSurfacePosAxis(ClActor *actor, u16 surface, u32 axis) {
+s16 ClActor_GetSurfacePosAxis(CellActor *actor, u16 surface, u32 axis) {
     ClActorPos offset;
     s16 value;
 
-    ClActor_GetSurfaceOffset(actor, surface, &offset);
+    CellActor_GetSurfaceOffset(actor, surface, &offset);
     value = ClActor_GetPosAxis(actor, axis);
     if (axis == 0) {
         return value - offset.x;
@@ -797,15 +809,15 @@ s16 ClActor_GetSurfacePosAxis(ClActor *actor, u16 surface, u32 axis) {
     return value - offset.y;
 }
 
-void ClActor_SetPos(ClActor *actor, const ClActorPos *pos) {
+void ClActor_SetPos(CellActor *actor, const ClActorPos *pos) {
     actor->pos = *pos;
 }
 
-void ClActor_GetPos(const ClActor *actor, ClActorPos *pos) {
+void ClActor_GetPos(const CellActor *actor, ClActorPos *pos) {
     *pos = actor->pos;
 }
 
-void ClActor_SetPosAxis(ClActor *actor, s16 value, u32 axis) {
+void ClActor_SetPosAxis(CellActor *actor, s16 value, u32 axis) {
     if (axis == 0) {
         actor->pos.x = value;
     } else {
@@ -813,22 +825,22 @@ void ClActor_SetPosAxis(ClActor *actor, s16 value, u32 axis) {
     }
 }
 
-s16 ClActor_GetPosAxis(ClActor *actor, u32 axis) {
+s16 ClActor_GetPosAxis(CellActor *actor, u32 axis) {
     if (axis == 0) {
         return actor->pos.x;
     }
     return actor->pos.y;
 }
 
-void ClActor_SetAffineMode(ClActor *actor, u32 affineMode) {
+void ClActor_SetAffineMode(CellActor *actor, u32 affineMode) {
     actor->affineMode = affineMode;
 }
 
-void ClActor_SetAffineCenter(ClActor *actor, const ClActorPos *center) {
+void ClActor_SetAffineCenter(CellActor *actor, const ClActorPos *center) {
     actor->affineCenter = *center;
 }
 
-void ClActor_SetAffineCenterAxis(ClActor *actor, s16 value, u32 axis) {
+void CellActor_SetAffineCenterAxis(CellActor *actor, s16 value, u32 axis) {
     if (axis == 0) {
         actor->affineCenter.x = value;
     } else {
@@ -836,15 +848,15 @@ void ClActor_SetAffineCenterAxis(ClActor *actor, s16 value, u32 axis) {
     }
 }
 
-void ClActor_SetScale(ClActor *actor, const ClActorScale *scale) {
+void ClActor_SetScale(CellActor *actor, const ClActorScale *scale) {
     actor->scale = *scale;
 }
 
-void ClActor_GetScale(ClActor *actor, ClActorScale *scale) {
+void ClActor_GetScale(CellActor *actor, ClActorScale *scale) {
     *scale = actor->scale;
 }
 
-void ClActor_SetScaleAxis(ClActor *actor, fx32 value, u32 axis) {
+void ClActor_SetScaleAxis(CellActor *actor, fx32 value, u32 axis) {
     if (axis == 0) {
         actor->scale.x = value;
     } else {
@@ -852,22 +864,22 @@ void ClActor_SetScaleAxis(ClActor *actor, fx32 value, u32 axis) {
     }
 }
 
-fx32 ClActor_GetScaleAxis(ClActor *actor, u32 axis) {
+fx32 ClActor_GetScaleAxis(CellActor *actor, u32 axis) {
     if (axis == 0) {
         return actor->scale.x;
     }
     return actor->scale.y;
 }
 
-void ClActor_SetRotation(ClActor *actor, u16 rotation) {
+void ClActor_SetRotation(CellActor *actor, u16 rotation) {
     actor->rotation = rotation;
 }
 
-u16 ClActor_GetRotation(ClActor *actor) {
+u16 ClActor_GetRotation(CellActor *actor) {
     return actor->rotation;
 }
 
-void ClActor_SetFlip(ClActor *actor, u32 axis, BOOL flip) {
+void ClActor_SetFlip(CellActor *actor, u32 axis, BOOL flip) {
     u32 bit = 1;
 
     if (axis) {
@@ -880,7 +892,7 @@ void ClActor_SetFlip(ClActor *actor, u32 axis, BOOL flip) {
     }
 }
 
-BOOL ClActor_GetFlip(ClActor *actor, u32 axis) {
+BOOL CellActor_GetFlip(CellActor *actor, u32 axis) {
     BOOL flip = FALSE;
 
     if (axis == 0) {
@@ -893,7 +905,7 @@ BOOL ClActor_GetFlip(ClActor *actor, u32 axis) {
     return flip;
 }
 
-void ClActor_SetObjMode(ClActor *actor, u32 mode) {
+void ClActor_SetObjMode(CellActor *actor, u32 mode) {
     actor->objMode = mode;
     if (mode == GX_OAM_MODE_NORMAL) {
         if (actor->overwrite & NNS_G2D_RND_OVERWRITE_OBJMODE) {
@@ -904,141 +916,141 @@ void ClActor_SetObjMode(ClActor *actor, u32 mode) {
     }
 }
 
-u32 ClActor_GetObjMode(ClActor *actor) {
+u32 ClActor_GetObjMode(CellActor *actor) {
     return actor->objMode;
 }
 
-void ClActor_SetPalette(ClActor *actor, u32 palette, u32 paletteMode) {
+void ClActor_SetPalette(CellActor *actor, u32 palette, u32 paletteMode) {
     actor->palette = palette;
     actor->paletteMode = paletteMode;
 }
 
-u8 ClActor_GetPalette(ClActor *actor) {
+u8 ClActor_GetPalette(CellActor *actor) {
     return actor->palette;
 }
 
-void ClActor_SetPlttProxy(ClActor *actor, const NNSG2dImagePaletteProxy *proxy) {
+void CellActor_SetPlttProxy(CellActor *actor, const NNSG2dImagePaletteProxy *proxy) {
     NNS_G2dIsImagePaletteReadyToUse(proxy, NNS_G2D_VRAM_TYPE_2DMAIN);
     NNS_G2dIsImagePaletteReadyToUse(proxy, NNS_G2D_VRAM_TYPE_2DSUB);
     actor->pltProxy = *proxy;
 }
 
-void ClActor_GetPlttProxy(ClActor *actor, NNSG2dImagePaletteProxy *proxy) {
+void ClActor_GetPlttProxy(CellActor *actor, NNSG2dImagePaletteProxy *proxy) {
     *proxy = actor->pltProxy;
 }
 
-void ClActor_SetImageProxy(ClActor *actor, const NNSG2dImageProxy *proxy) {
+void ClActor_SetImageProxy(CellActor *actor, const NNSG2dImageProxy *proxy) {
     NNS_G2dIsImageReadyToUse(proxy, NNS_G2D_VRAM_TYPE_2DMAIN);
     NNS_G2dIsImageReadyToUse(proxy, NNS_G2D_VRAM_TYPE_2DSUB);
     actor->imgProxy = *proxy;
 }
 
-void ClActor_GetImageProxy(ClActor *actor, NNSG2dImageProxy *proxy) {
+void ClActor_GetImageProxy(CellActor *actor, NNSG2dImageProxy *proxy) {
     *proxy = actor->imgProxy;
 }
 
-u16 ClActor_GetCharIdx(ClActor *actor) {
+u16 ClActor_GetCharIdx(CellActor *actor) {
     return actor->charIdx;
 }
 
-u16 ClActor_GetPlttIdx(ClActor *actor) {
+u16 ClActor_GetPlttIdx(CellActor *actor) {
     return actor->plttIdx;
 }
 
-void ClActor_SetPriority(ClActor *actor, u8 priority) {
+void ClActor_SetPriority(CellActor *actor, u8 priority) {
     actor->priority = priority;
-    ClActUnit_RemoveActor(actor->unit, actor);
-    ClActUnit_InsertActor(actor->unit, actor);
+    CellActorUnit_RemoveActor(actor->unit, actor);
+    CellActorUnit_InsertActor(actor->unit, actor);
 }
 
-u8 ClActor_GetPriority(ClActor *actor) {
+u8 ClActor_GetPriority(CellActor *actor) {
     return actor->priority;
 }
 
-void ClActor_SetBgPriority(ClActor *actor, u32 bgPriority) {
+void ClActor_SetBgPriority(CellActor *actor, u32 bgPriority) {
     actor->bgPriority = bgPriority;
 }
 
-u8 ClActor_GetBgPriority(ClActor *actor) {
+u8 ClActor_GetBgPriority(CellActor *actor) {
     return actor->bgPriority;
 }
 
-void ClActor_SetSequence(ClActor *actor, u16 sequence) {
+void ClActor_SetSequence(CellActor *actor, u16 sequence) {
     actor->sequence = sequence;
-    ClActAnim_SetSequence(&actor->anim, sequence);
+    CellActorAnim_SetSequence(&actor->anim, sequence);
     ClActor_StartAnim(actor);
 }
 
-u16 ClActor_GetSequence(ClActor *actor) {
+u16 ClActor_GetSequence(CellActor *actor) {
     return actor->sequence;
 }
 
-u16 ClActor_GetSequenceCount(ClActor *actor) {
-    return ClActAnim_GetSequenceCount(&actor->anim);
+u16 ClActor_GetSequenceCount(CellActor *actor) {
+    return CellActorAnim_GetSequenceCount(&actor->anim);
 }
 
-void ClActor_ChangeSequence(ClActor *actor, u16 sequence) {
+void ClActor_ChangeSequence(CellActor *actor, u16 sequence) {
     if (sequence != actor->sequence) {
         ClActor_SetSequence(actor, sequence);
         ClActor_StartAnim(actor);
     }
 }
 
-void ClActor_SetAnimTime(ClActor *actor, fx32 time) {
-    ClActAnim_SetTime(&actor->anim, time);
+void ClActor_SetAnimTime(CellActor *actor, fx32 time) {
+    CellActorAnim_SetTime(&actor->anim, time);
 }
 
-void ClActor_SetAnimSpeed(ClActor *actor, fx32 speed) {
-    ClActAnim_SetSpeed(&actor->anim, speed);
-    ClActAnim_Tick(&actor->anim, FX32_ONE);
+void ClActor_SetAnimSpeed(CellActor *actor, fx32 speed) {
+    CellActorAnim_SetSpeed(&actor->anim, speed);
+    CellActorAnim_Tick(&actor->anim, FX32_ONE);
 }
 
-fx32 ClActor_GetAnimTime(ClActor *actor) {
-    return ClActAnim_GetCtrl2(&actor->anim)->currentTime;
+fx32 ClActor_GetAnimTime(CellActor *actor) {
+    return CellActorAnim_GetControl2(&actor->anim)->currentTime;
 }
 
-void ClActor_SetAnimFrame(ClActor *actor, u16 frame) {
-    ClActAnim_SetFrame(&actor->anim, frame);
+void ClActor_SetAnimFrame(CellActor *actor, u16 frame) {
+    CellActorAnim_SetFrame(&actor->anim, frame);
 }
 
-u16 ClActor_GetAnimFrame(ClActor *actor) {
-    return NNS_G2dGetAnimCtrlCurrentFrame(ClActAnim_GetCtrl2(&actor->anim));
+u16 ClActor_GetAnimFrame(CellActor *actor) {
+    return NNS_G2dGetAnimCtrlCurrentFrame(CellActorAnim_GetControl2(&actor->anim));
 }
 
-void ClActor_SetAutoAnim(ClActor *actor, BOOL autoAnim) {
+void ClActor_SetAutoAnim(CellActor *actor, BOOL autoAnim) {
     actor->autoAnim = autoAnim;
 }
 
-BOOL ClActor_IsAutoAnim(ClActor *actor) {
+BOOL ClActor_IsAutoAnim(CellActor *actor) {
     return actor->autoAnim;
 }
 
-void ClActor_SetAutoAnimSpeed(ClActor *actor, fx32 speed) {
+void ClActor_SetAutoAnimSpeed(CellActor *actor, fx32 speed) {
     actor->autoAnimSpeed = speed;
 }
 
-void ClActor_StartAnim(ClActor *actor) {
-    ClActAnim_GetCtrl(&actor->anim)->bActive = TRUE;
+void ClActor_StartAnim(CellActor *actor) {
+    CellActorAnim_GetControl(&actor->anim)->bActive = TRUE;
 }
 
-void ClActor_StopAnim(ClActor *actor) {
-    ClActAnim_GetCtrl(&actor->anim)->bActive = FALSE;
+void ClActor_StopAnim(CellActor *actor) {
+    CellActorAnim_GetControl(&actor->anim)->bActive = FALSE;
 }
 
-BOOL ClActor_IsAnimActive(ClActor *actor) {
-    return ClActAnim_GetCtrl2(&actor->anim)->bActive;
+BOOL ClActor_IsAnimActive(CellActor *actor) {
+    return CellActorAnim_GetControl2(&actor->anim)->bActive;
 }
 
-void ClActor_RestartAnim(ClActor *actor) {
-    ClActAnim_GetCtrl(&actor->anim)->bActive = TRUE;
-    ClActAnim_Restart(&actor->anim);
+void ClActor_RestartAnim(CellActor *actor) {
+    CellActorAnim_GetControl(&actor->anim)->bActive = TRUE;
+    CellActorAnim_Restart(&actor->anim);
 }
 
-void ClActor_SetPlayMode(ClActor *actor, u32 playMode) {
+void ClActor_SetPlayMode(CellActor *actor, u32 playMode) {
     NNSG2dAnimController *animCtrl;
 
     actor->playMode = playMode;
-    animCtrl = ClActAnim_GetCtrl(&actor->anim);
+    animCtrl = CellActorAnim_GetControl(&actor->anim);
     if (playMode == 0) {
         animCtrl->bReverse = FALSE;
         animCtrl->overriddenPlayMode = 0;
@@ -1047,15 +1059,15 @@ void ClActor_SetPlayMode(ClActor *actor, u32 playMode) {
     }
 }
 
-void ClActor_SetAnimCallback(ClActor *actor, const ClActorCallback *callback) {
-    ClActAnim_SetCallback(&actor->anim, callback);
+void ClActor_SetAnimCallback(CellActor *actor, const ClActorCallback *callback) {
+    CellActorAnim_SetCallback(&actor->anim, callback);
 }
 
-void ClActor_ClearAnimCallback(ClActor *actor) {
-    ClActAnim_ClearCallback(&actor->anim);
+void ClActor_ClearAnimCallback(CellActor *actor) {
+    CellActorAnim_ClearCallback(&actor->anim);
 }
 
-void ClActor_SetDrawAnim(ClActor *actor, BOOL drawAnim) {
+void ClActor_SetDrawAnim(CellActor *actor, BOOL drawAnim) {
     if (drawAnim) {
         actor->cellOnly = 0;
     } else {
@@ -1064,57 +1076,57 @@ void ClActor_SetDrawAnim(ClActor *actor, BOOL drawAnim) {
 }
 
 // The user extended attributes of the actor's animations and cells, which nothing calls
-static const NNSG2dUserExAnimSequenceAttr *ClActor_GetUserExAnimSequenceAttr(ClActor *actor, u32 sequence) {
-    return gClActAnimGetSeqAttrFuncs[actor->anim.type](&actor->anim, sequence);
+static const NNSG2dUserExAnimSequenceAttr *CellActor_GetUserExAnimSequenceAttribute(CellActor *actor, u32 sequence) {
+    return gCellActorAnimGetSequenceAttributeFuncs[actor->anim.type](&actor->anim, sequence);
 }
 
-static const NNSG2dUserExCellAttrBank *ClActor_GetUserExCellAttrBank(ClActor *actor) {
-    return gClActAnimGetCellAttrFuncs[actor->anim.type](&actor->anim);
+static const NNSG2dUserExCellAttrBank *CellActor_GetUserExCellAttributeBank(CellActor *actor) {
+    return gCellActorAnimGetCellAttributeFuncs[actor->anim.type](&actor->anim);
 }
 
-void ClActRenderer_InitForSystem(ClActRenderer *renderer, const ClActSysSetup *setup, HeapID heapId) {
+void CellActorRenderer_InitForSystem(CellActorRenderer *renderer, const ClActSysSetup *setup, HeapID heapId) {
     sSurfaceSetups[0].x = setup->mainX;
     sSurfaceSetups[0].y = setup->mainY;
     sSurfaceSetups[1].x = setup->subX;
     sSurfaceSetups[1].y = setup->subY;
-    ClActRenderer_Init(renderer, sSurfaceSetups, 2, heapId);
+    CellActorRenderer_Init(renderer, sSurfaceSetups, 2, heapId);
 }
 
-static void ClActSys_SetUpdating(BOOL updating) {
-    if (g_ClActSys != NULL) {
-        g_ClActSys->updating = updating;
+static void CellActorSystem_SetUpdating(BOOL updating) {
+    if (g_CellActorSystem != NULL) {
+        g_CellActorSystem->updating = updating;
     }
 }
 
-static BOOL ClActSys_IsUpdating(void) {
-    if (g_ClActSys != NULL) {
-        return g_ClActSys->updating;
-    }
-    return FALSE;
-}
-
-static void ClActSys_SetOamReady(BOOL ready) {
-    if (g_ClActSys != NULL) {
-        g_ClActSys->oamReady = ready;
-    }
-}
-
-static BOOL ClActSys_IsOamReady(void) {
-    if (g_ClActSys != NULL) {
-        return g_ClActSys->oamReady;
+static BOOL CellActorSystem_IsUpdating(void) {
+    if (g_CellActorSystem != NULL) {
+        return g_CellActorSystem->updating;
     }
     return FALSE;
 }
 
-static void ClActSys_ResetOamBuffersIfReady(void) {
-    if (g_ClActSys != NULL && ClActSys_IsOamReady()) {
-        ClActOamMan_ResetAll(g_ClActSys->oamMans);
-        ClActSys_SetOamReady(FALSE);
+static void CellActorSystem_SetOamReady(BOOL ready) {
+    if (g_CellActorSystem != NULL) {
+        g_CellActorSystem->oamReady = ready;
     }
 }
 
-static void ClActSys_DrawUnits(void) {
-    ClActUnit *unit = g_ClActSys->units;
+static BOOL CellActorSystem_IsOamReady(void) {
+    if (g_CellActorSystem != NULL) {
+        return g_CellActorSystem->oamReady;
+    }
+    return FALSE;
+}
+
+static void CellActorSystem_ResetOamBuffersIfReady(void) {
+    if (g_CellActorSystem != NULL && CellActorSystem_IsOamReady()) {
+        CellActorOamMan_ResetAll(g_CellActorSystem->oamMans);
+        CellActorSystem_SetOamReady(FALSE);
+    }
+}
+
+static void CellActorSystem_DrawUnits(void) {
+    CellActorUnit *unit = g_CellActorSystem->units;
 
     if (unit != NULL) {
         do {
@@ -1122,26 +1134,26 @@ static void ClActSys_DrawUnits(void) {
                 renderers[unit->visibleAnimOnly + unit->sharedParams * 2](unit);
             }
             unit = unit->next;
-        } while (unit != g_ClActSys->units);
+        } while (unit != g_CellActorSystem->units);
     }
 }
 
-static void ClActUnit_Link(ClActUnit *unit) {
-    ClActUnit *cur;
+static void CellActorUnit_Link(CellActorUnit *unit) {
+    CellActorUnit *cur;
 
-    if (g_ClActSys->units == NULL) {
-        g_ClActSys->units = unit;
-        g_ClActSys->units->next = unit;
-        g_ClActSys->units->prev = unit;
+    if (g_CellActorSystem->units == NULL) {
+        g_CellActorSystem->units = unit;
+        g_CellActorSystem->units->next = unit;
+        g_CellActorSystem->units->prev = unit;
         return;
     }
-    cur = g_ClActSys->units;
+    cur = g_CellActorSystem->units;
     do {
         if (cur->priority > unit->priority) {
             break;
         }
         cur = cur->next;
-    } while (cur != g_ClActSys->units);
+    } while (cur != g_CellActorSystem->units);
     cur = cur->prev;
     unit->prev = cur;
     unit->next = cur->next;
@@ -1149,12 +1161,12 @@ static void ClActUnit_Link(ClActUnit *unit) {
     cur->next = unit;
 }
 
-static void ClActUnit_Unlink(ClActUnit *unit) {
-    if (g_ClActSys->units == unit) {
+static void CellActorUnit_Unlink(CellActorUnit *unit) {
+    if (g_CellActorSystem->units == unit) {
         if (unit->next == unit) {
-            g_ClActSys->units = NULL;
+            g_CellActorSystem->units = NULL;
         } else {
-            g_ClActSys->units = unit->next;
+            g_CellActorSystem->units = unit->next;
         }
     }
     unit->next->prev = unit->prev;
@@ -1163,35 +1175,35 @@ static void ClActUnit_Unlink(ClActUnit *unit) {
     unit->prev = NULL;
 }
 
-static void ClActOamMan_InitAll(ClActOamMan *mans, u8 fromMain, u8 numMain, u8 fromSub, u8 numSub) {
+static void CellActorOamMan_InitAll(CellActorOamMan *mans, u8 fromMain, u8 numberMain, u8 fromSub, u8 numberSub) {
     NNS_G2dInitOamManagerModule();
-    ClActOamMan_Init(&mans[0], fromMain, numMain, NNS_G2D_OAMTYPE_MAIN);
-    ClActOamMan_Init(&mans[1], fromSub, numSub, NNS_G2D_OAMTYPE_SUB);
+    CellActorOamMan_Init(&mans[0], fromMain, numberMain, NNS_G2D_OAMTYPE_MAIN);
+    CellActorOamMan_Init(&mans[1], fromSub, numberSub, NNS_G2D_OAMTYPE_SUB);
 }
 
-static void ClActOamMan_ShutdownAll(ClActOamMan *mans) {
-    ClActOamMan_ResetAll(mans);
-    ClActOamMan_ApplyAll(mans);
+static void CellActorOamMan_ShutdownAll(CellActorOamMan *mans) {
+    CellActorOamMan_ResetAll(mans);
+    CellActorOamMan_ApplyAll(mans);
     NNS_G2dInitOamManagerModule();
 }
 
-static void ClActOamMan_ApplyAll(ClActOamMan *mans) {
+static void CellActorOamMan_ApplyAll(CellActorOamMan *mans) {
     int i;
 
     for (i = 0; i < 2; i++) {
-        ClActOamMan_Apply(&mans[i]);
+        CellActorOamMan_Apply(&mans[i]);
     }
 }
 
-static void ClActOamMan_ResetAll(ClActOamMan *mans) {
+static void CellActorOamMan_ResetAll(CellActorOamMan *mans) {
     int i;
 
     for (i = 0; i < 2; i++) {
-        ClActOamMan_Reset(&mans[i]);
+        CellActorOamMan_Reset(&mans[i]);
     }
 }
 
-static void ClActOamMan_Init(ClActOamMan *man, u8 from, u8 num, u32 type) {
+static void CellActorOamMan_Init(CellActorOamMan *man, u8 from, u8 num, u32 type) {
     if (num == 0) {
         man->active = FALSE;
     } else {
@@ -1200,19 +1212,20 @@ static void ClActOamMan_Init(ClActOamMan *man, u8 from, u8 num, u32 type) {
     }
 }
 
-static void ClActOamMan_Apply(ClActOamMan *man) {
+static void CellActorOamMan_Apply(CellActorOamMan *man) {
     if (man->active) {
         NNS_G2dApplyOamManagerToHW(&man->man);
     }
 }
 
-static void ClActOamMan_Reset(ClActOamMan *man) {
+static void CellActorOamMan_Reset(CellActorOamMan *man) {
     if (man->active) {
         NNS_G2dResetOamManagerBuffer(&man->man);
     }
 }
 
-static void ClActRenderer_Init(ClActRenderer *renderer, const ClActSurfaceSetup *setups, u16 count, HeapID heapId) {
+static void CellActorRenderer_Init(CellActorRenderer *renderer, const ClActSurfaceSetup *setups, u16 count,
+                                   HeapID heapId) {
     u32 i;
 
     NNS_G2dInitRenderer(&renderer->renderer);
@@ -1220,7 +1233,7 @@ static void ClActRenderer_Init(ClActRenderer *renderer, const ClActSurfaceSetup 
     renderer->surfaces = GFL_HeapAllocate(heapId, count * sizeof(NNSG2dRenderSurface), FALSE, "clact.c", 4124);
     renderer->surfaceCount = count;
     for (i = 0; i < count; i++) {
-        ClActSurface_Init(&renderer->surfaces[i], &setups[i]);
+        CellActorSurface_Init(&renderer->surfaces[i], &setups[i]);
         NNS_G2dAddRendererTargetSurface(&renderer->renderer, &renderer->surfaces[i]);
     }
     if (renderer->surfaceCount == 1) {
@@ -1228,16 +1241,16 @@ static void ClActRenderer_Init(ClActRenderer *renderer, const ClActSurfaceSetup 
     }
 }
 
-static void ClActRenderer_Free(ClActRenderer *renderer) {
+static void CellActorRenderer_Free(CellActorRenderer *renderer) {
     GFL_HeapFree(renderer->surfaces);
 }
 
-static void ClActRenderer_SetCullCallback(ClActRenderer *renderer, BOOL cull) {
+static void CellActorRenderer_SetCullCallback(CellActorRenderer *renderer, BOOL cull) {
     int i;
     void *callback;
 
     if (cull) {
-        callback = ClAct_CullOam;
+        callback = CellActor_CullOam;
     } else {
         callback = NULL;
         renderer->renderer.rendererCore.bDrawEnable = TRUE;
@@ -1247,13 +1260,13 @@ static void ClActRenderer_SetCullCallback(ClActRenderer *renderer, BOOL cull) {
     }
 }
 
-static void ClActSurface_Init(NNSG2dRenderSurface *surface, const ClActSurfaceSetup *setup) {
-    ClActSurfaceFuncs funcs;
+static void CellActorSurface_Init(NNSG2dRenderSurface *surface, const ClActSurfaceSetup *setup) {
+    CellActorSurfaceFuncs funcs;
 
     NNS_G2dInitRenderSurface(surface);
-    ClAct_SetVec(&surface->viewRect.posTopLeft, setup->x, setup->y);
-    ClAct_SetVec(&surface->viewRect.sizeView, setup->w, setup->h);
-    ClActSurface_SetType(surface, setup->screen);
+    CellActor_SetVec(&surface->viewRect.posTopLeft, setup->x, setup->y);
+    CellActor_SetVec(&surface->viewRect.sizeView, setup->w, setup->h);
+    CellActorSurface_SetType(surface, setup->screen);
     funcs = sSurfaceFuncs[setup->screen];
     funcs.culling = sCullingFuncs[setup->culling];
     surface->pFuncOamRegister = funcs.oamRegister;
@@ -1261,11 +1274,11 @@ static void ClActSurface_Init(NNSG2dRenderSurface *surface, const ClActSurfaceSe
     surface->pFuncVisibilityCulling = funcs.culling;
 }
 
-static void ClActSurface_SetType(NNSG2dRenderSurface *surface, u32 screen) {
+static void CellActorSurface_SetType(NNSG2dRenderSurface *surface, u32 screen) {
     surface->type = sSurfaceTypes[screen];
 }
 
-static BOOL ClActOamMan_EntryOam(ClActOamMan *man, const GXOamAttr *oam, u16 affineIdx, u16 palette, u32 mode) {
+static BOOL CellActorOamMan_EntryOam(CellActorOamMan *man, const GXOamAttr *oam, u16 affineIdx, u16 palette, u32 mode) {
     GXOamAttr attr;
 
     MI_CpuCopy8(oam, &attr, sizeof(GXOamAttr));
@@ -1277,26 +1290,27 @@ static BOOL ClActOamMan_EntryOam(ClActOamMan *man, const GXOamAttr *oam, u16 aff
     return NNS_G2dEntryOamManagerOamWithAffineIdx(&man->man, &attr, affineIdx);
 }
 
-static BOOL ClActOam_EntryMain(const GXOamAttr *oam, u16 affineIdx, BOOL doubleAffine) {
-    return ClActOamMan_EntryOam(&g_ClActSys->oamMans[0], oam, affineIdx, g_ClActSys->palettes[0],
-                                g_ClActSys->paletteMode);
+static BOOL CellActorOam_EntryMain(const GXOamAttr *oam, u16 affineIdx, BOOL doubleAffine) {
+    return CellActorOamMan_EntryOam(&g_CellActorSystem->oamMans[0], oam, affineIdx, g_CellActorSystem->palettes[0],
+                                    g_CellActorSystem->paletteMode);
 }
 
-static BOOL ClActOam_EntrySub(const GXOamAttr *oam, u16 affineIdx, BOOL doubleAffine) {
-    return ClActOamMan_EntryOam(&g_ClActSys->oamMans[1], oam, affineIdx, g_ClActSys->palettes[1],
-                                g_ClActSys->paletteMode);
+static BOOL CellActorOam_EntrySub(const GXOamAttr *oam, u16 affineIdx, BOOL doubleAffine) {
+    return CellActorOamMan_EntryOam(&g_CellActorSystem->oamMans[1], oam, affineIdx, g_CellActorSystem->palettes[1],
+                                    g_CellActorSystem->paletteMode);
 }
 
-static u16 ClActAffine_EntryMain(const MtxFx22 *mtx) {
-    return NNS_G2dEntryOamManagerAffine(&g_ClActSys->oamMans[0].man, mtx);
+static u16 CellActorAffine_EntryMain(const MtxFx22 *mtx) {
+    return NNS_G2dEntryOamManagerAffine(&g_CellActorSystem->oamMans[0].man, mtx);
 }
 
-static u16 ClActAffine_EntrySub(const MtxFx22 *mtx) {
-    return NNS_G2dEntryOamManagerAffine(&g_ClActSys->oamMans[1].man, mtx);
+static u16 CellActorAffine_EntrySub(const MtxFx22 *mtx) {
+    return NNS_G2dEntryOamManagerAffine(&g_CellActorSystem->oamMans[1].man, mtx);
 }
 
 // Whether a cell's bounding rect, or circle, is in view, its corners transformed by the matrix
-static BOOL ClAct_IsCellInViewTransformed(const NNSG2dCellData *cell, const MtxFx32 *mtx, const NNSG2dViewRect *view) {
+static BOOL CellActor_IsCellInViewTransformed(const NNSG2dCellData *cell, const MtxFx32 *mtx,
+                                              const NNSG2dViewRect *view) {
     fx32 tmp;
     const NNSG2dCellBoundingRectS16 *rect = &((const NNSG2dCellDataWithBR *)cell)->boundingRect;
     u32 r = NNSi_G2dGetCellBoundingSphereR(cell);
@@ -1343,7 +1357,7 @@ static BOOL ClAct_IsCellInViewTransformed(const NNSG2dCellData *cell, const MtxF
 }
 
 // The same, untransformed
-static BOOL ClAct_IsCellInView(const NNSG2dCellData *cell, const MtxFx32 *mtx, const NNSG2dViewRect *view) {
+static BOOL CellActor_IsCellInView(const NNSG2dCellData *cell, const MtxFx32 *mtx, const NNSG2dViewRect *view) {
     const NNSG2dCellBoundingRectS16 *rect = &((const NNSG2dCellDataWithBR *)cell)->boundingRect;
     u32 r = NNSi_G2dGetCellBoundingSphereR(cell);
     fx32 posX = mtx->_20 - view->posTopLeft.x;
@@ -1376,14 +1390,14 @@ static BOOL ClAct_IsCellInView(const NNSG2dCellData *cell, const MtxFx32 *mtx, c
 
 // An OAM's x or y, sign extended from its 9 or 8 bits: one past the right or bottom of the screen wraps around to the
 // left or top
-static inline s16 ClAct_WrapOamX(s16 x) {
+static inline s16 CellActor_WrapOamX(s16 x) {
     if (x > 0xff) {
         x |= 0xff00;
     }
     return x;
 }
 
-static inline s16 ClAct_WrapOamY(s16 y) {
+static inline s16 CellActor_WrapOamY(s16 y) {
     if (y > 0x7f) {
         y |= 0xff00;
     }
@@ -1391,23 +1405,24 @@ static inline s16 ClAct_WrapOamY(s16 y) {
 }
 
 // Called by the renderers before each OAM: skips one that is out of view
-static void ClAct_CullOam(ClActDrawState *state, const NNSG2dViewRect *view, u32 cell, u32 oamIdx, const MtxFx32 *mtx) {
+static void CellActor_CullOam(CellActorDrawState *state, const NNSG2dViewRect *view, u32 cell, u32 oamIdx,
+                              const MtxFx32 *mtx) {
     GXOamAttr *oam = &state->oam;
     GXOamShape shape = oam->attr01 & GX_OAM_ATTR01_SHAPE_MASK;
-    fx32 left = ClAct_WrapOamX(oam->x) << FX32_SHIFT;
-    fx32 right = (ClAct_WrapOamX(oam->x) + NNS_G2dGetOamSizeX(&shape)) << FX32_SHIFT;
-    fx32 top = ClAct_WrapOamY(oam->y) << FX32_SHIFT;
-    fx32 bottom = (ClAct_WrapOamY(oam->y) + NNS_G2dGetOamSizeY(&shape)) << FX32_SHIFT;
+    fx32 left = CellActor_WrapOamX(oam->x) << FX32_SHIFT;
+    fx32 right = (CellActor_WrapOamX(oam->x) + NNS_G2dGetOamSizeX(&shape)) << FX32_SHIFT;
+    fx32 top = CellActor_WrapOamY(oam->y) << FX32_SHIFT;
+    fx32 bottom = (CellActor_WrapOamY(oam->y) + NNS_G2dGetOamSizeY(&shape)) << FX32_SHIFT;
 
-    if (ClAct_IsRectInView(mtx->_20 - view->posTopLeft.x, mtx->_21 - view->posTopLeft.y, left, right, top, bottom, mtx,
-                           view)) {
+    if (CellActor_IsRectInView(mtx->_20 - view->posTopLeft.x, mtx->_21 - view->posTopLeft.y, left, right, top, bottom,
+                               mtx, view)) {
         state->skip = TRUE;
     } else {
         state->skip = FALSE;
     }
 }
 
-static inline void ClAct_UpdateMinMax(fx32 value, fx32 *min, fx32 *max) {
+static inline void CellActor_UpdateMinMax(fx32 value, fx32 *min, fx32 *max) {
     if (value < *min) {
         *min = value;
     } else if (value > *max) {
@@ -1416,8 +1431,8 @@ static inline void ClAct_UpdateMinMax(fx32 value, fx32 *min, fx32 *max) {
 }
 
 // Whether a rect is in view, its corners transformed by the matrix
-static BOOL ClAct_IsRectInView(fx32 posX, fx32 posY, fx32 left, fx32 right, fx32 top, fx32 bottom, const MtxFx32 *mtx,
-                               const NNSG2dViewRect *view) {
+static BOOL CellActor_IsRectInView(fx32 posX, fx32 posY, fx32 left, fx32 right, fx32 top, fx32 bottom,
+                                   const MtxFx32 *mtx, const NNSG2dViewRect *view) {
     fx32 minX;
     fx32 maxX;
     fx32 minY;
@@ -1425,14 +1440,14 @@ static BOOL ClAct_IsRectInView(fx32 posX, fx32 posY, fx32 left, fx32 right, fx32
 
     minX = FX_MulFunc(left, mtx->_00) + FX_MulFunc(top, mtx->_10);
     maxX = minX;
-    ClAct_UpdateMinMax(FX_MulFunc(left, mtx->_00) + FX_MulFunc(bottom, mtx->_10), &minX, &maxX);
-    ClAct_UpdateMinMax(FX_MulFunc(right, mtx->_00) + FX_MulFunc(top, mtx->_10), &minX, &maxX);
-    ClAct_UpdateMinMax(FX_MulFunc(right, mtx->_00) + FX_MulFunc(bottom, mtx->_10), &minX, &maxX);
+    CellActor_UpdateMinMax(FX_MulFunc(left, mtx->_00) + FX_MulFunc(bottom, mtx->_10), &minX, &maxX);
+    CellActor_UpdateMinMax(FX_MulFunc(right, mtx->_00) + FX_MulFunc(top, mtx->_10), &minX, &maxX);
+    CellActor_UpdateMinMax(FX_MulFunc(right, mtx->_00) + FX_MulFunc(bottom, mtx->_10), &minX, &maxX);
     minY = FX_MulFunc(left, mtx->_01) + FX_MulFunc(top, mtx->_11);
     maxY = minY;
-    ClAct_UpdateMinMax(FX_MulFunc(left, mtx->_01) + FX_MulFunc(bottom, mtx->_11), &minY, &maxY);
-    ClAct_UpdateMinMax(FX_MulFunc(right, mtx->_01) + FX_MulFunc(top, mtx->_11), &minY, &maxY);
-    ClAct_UpdateMinMax(FX_MulFunc(right, mtx->_01) + FX_MulFunc(bottom, mtx->_11), &minY, &maxY);
+    CellActor_UpdateMinMax(FX_MulFunc(left, mtx->_01) + FX_MulFunc(bottom, mtx->_11), &minY, &maxY);
+    CellActor_UpdateMinMax(FX_MulFunc(right, mtx->_01) + FX_MulFunc(top, mtx->_11), &minY, &maxY);
+    CellActor_UpdateMinMax(FX_MulFunc(right, mtx->_01) + FX_MulFunc(bottom, mtx->_11), &minY, &maxY);
     minX += posX;
     maxX += posX;
     minY += posY;
@@ -1443,53 +1458,53 @@ static BOOL ClAct_IsRectInView(fx32 posX, fx32 posY, fx32 left, fx32 right, fx32
     return FALSE;
 }
 
-static void ClActTransfer_Init(ClActTransfer *transfer, u8 count, HeapID heapId) {
+static void CellActorTransfer_Init(CellActorTransfer *transfer, u8 count, HeapID heapId) {
     if (count == 0) {
         transfer->active = FALSE;
         return;
     }
     transfer->count = count;
     transfer->states = GFL_HeapAllocate(heapId, count * sizeof(NNSG2dCellTransferState), FALSE, "clact.c", 4976);
-    NNS_G2dInitCellTransferStateManager(transfer->states, count, ClActTransfer_Request);
-    ClActTransfer_AllocTasks(transfer, count, heapId);
+    NNS_G2dInitCellTransferStateManager(transfer->states, count, CellActorTransfer_Request);
+    CellActorTransfer_AllocTasks(transfer, count, heapId);
     transfer->active = TRUE;
 }
 
-static void ClActTransfer_Free(ClActTransfer *transfer) {
+static void CellActorTransfer_Free(CellActorTransfer *transfer) {
     if (transfer->active) {
         GFL_HeapFree(transfer->states);
         transfer->states = NULL;
-        ClActTransfer_FreeTasks(transfer);
+        CellActorTransfer_FreeTasks(transfer);
         transfer->active = FALSE;
     }
 }
 
-static void ClActTransfer_AllocTasks(ClActTransfer *transfer, u32 count, HeapID heapId) {
+static void CellActorTransfer_AllocTasks(CellActorTransfer *transfer, u32 count, HeapID heapId) {
     u32 i = 0;
 
-    transfer->tasks = GFL_HeapAllocate(heapId, count * sizeof(ClActTransferTask), FALSE, "clact.c", 5044);
+    transfer->tasks = GFL_HeapAllocate(heapId, count * sizeof(CellActorTransferTask), FALSE, "clact.c", 5044);
     for (; i < transfer->count; i++) {
-        MI_CpuFill8(&transfer->tasks[i], 0, sizeof(ClActTransferTask));
+        MI_CpuFill8(&transfer->tasks[i], 0, sizeof(CellActorTransferTask));
     }
 }
 
-static void ClActTransfer_FreeTasks(ClActTransfer *transfer) {
+static void CellActorTransfer_FreeTasks(CellActorTransfer *transfer) {
     GFL_HeapFree(transfer->tasks);
     transfer->tasks = NULL;
 }
 
-static void ClActTransfer_RunTasks(ClActTransfer *transfer) {
+static void CellActorTransfer_RunTasks(CellActorTransfer *transfer) {
     u32 i;
 
     for (i = 0; i < transfer->count; i++) {
         if (transfer->tasks[i].src != NULL) {
-            ClActTransferTask_Run(&transfer->tasks[i]);
-            MI_CpuFill8(&transfer->tasks[i], 0, sizeof(ClActTransferTask));
+            CellActorTransferTask_Run(&transfer->tasks[i]);
+            MI_CpuFill8(&transfer->tasks[i], 0, sizeof(CellActorTransferTask));
         }
     }
 }
 
-static ClActTransferTask *ClActTransfer_FindFreeTask(ClActTransfer *transfer) {
+static CellActorTransferTask *CellActorTransfer_FindFreeTask(CellActorTransfer *transfer) {
     u32 i;
 
     for (i = 0; i < transfer->count; i++) {
@@ -1500,8 +1515,8 @@ static ClActTransferTask *ClActTransfer_FindFreeTask(ClActTransfer *transfer) {
     return NULL;
 }
 
-static BOOL ClActTransfer_Request(NNS_GFD_DST_TYPE type, u32 dstAddr, void *src, u32 size) {
-    ClActTransferTask *task = ClActTransfer_FindFreeTask(&g_ClActSys->transfer);
+static BOOL CellActorTransfer_Request(NNS_GFD_DST_TYPE type, u32 dstAddr, void *src, u32 size) {
+    CellActorTransferTask *task = CellActorTransfer_FindFreeTask(&g_CellActorSystem->transfer);
     u32 screen;
 
     if (type == NNS_GFD_DST_2D_OBJ_CHAR_MAIN) {
@@ -1510,24 +1525,24 @@ static BOOL ClActTransfer_Request(NNS_GFD_DST_TYPE type, u32 dstAddr, void *src,
         screen = 1;
     }
     if (size != 0) {
-        ClActTransferTask_Set(task, screen, dstAddr, src, size);
+        CellActorTransferTask_Set(task, screen, dstAddr, src, size);
     }
     return TRUE;
 }
 
-static void ClActTransferTask_Set(ClActTransferTask *task, u32 screen, u32 dst, void *src, u32 size) {
+static void CellActorTransferTask_Set(CellActorTransferTask *task, u32 screen, u32 dst, void *src, u32 size) {
     task->screen = screen;
     task->dst = dst;
     task->src = src;
     task->size = size;
 }
 
-static void ClActTransferTask_Run(ClActTransferTask *task) {
+static void CellActorTransferTask_Run(CellActorTransferTask *task) {
     DC_FlushRange(task->src, task->size);
     sTransferFuncs[task->screen](task->src, task->dst, task->size);
 }
 
-static ClActor *ClActUnit_FindFreeActor(ClActUnit *unit) {
+static CellActor *CellActorUnit_FindFreeActor(CellActorUnit *unit) {
     int i;
 
     for (i = 0; i < unit->count; i++) {
@@ -1539,8 +1554,8 @@ static ClActor *ClActUnit_FindFreeActor(ClActUnit *unit) {
     return NULL;
 }
 
-static void ClActUnit_InsertActor(ClActUnit *unit, ClActor *actor) {
-    ClActor *pos;
+static void CellActorUnit_InsertActor(CellActorUnit *unit, CellActor *actor) {
+    CellActor *pos;
     u8 priority;
     u8 headPriority;
 
@@ -1556,9 +1571,9 @@ static void ClActUnit_InsertActor(ClActUnit *unit, ClActor *actor) {
         pos = unit->actorList->prev;
         unit->actorList = actor;
     } else if ((u8)((headPriority + ClActor_GetPriority(unit->actorList->prev)) / 2) >= priority) {
-        pos = ClActUnit_FindInsertPosFromHead(unit->actorList, priority);
+        pos = CellActorUnit_FindInsertPositionFromHead(unit->actorList, priority);
     } else {
-        pos = ClActUnit_FindInsertPosFromTail(unit->actorList->prev, priority);
+        pos = CellActorUnit_FindInsertPositionFromTail(unit->actorList->prev, priority);
     }
     actor->prev = pos;
     actor->next = pos->next;
@@ -1566,7 +1581,7 @@ static void ClActUnit_InsertActor(ClActUnit *unit, ClActor *actor) {
     pos->next = actor;
 }
 
-static void ClActUnit_RemoveActor(ClActUnit *unit, ClActor *actor) {
+static void CellActorUnit_RemoveActor(CellActorUnit *unit, CellActor *actor) {
     if (unit->actorList == actor) {
         if (actor->next == actor) {
             unit->actorList = NULL;
@@ -1580,8 +1595,8 @@ static void ClActUnit_RemoveActor(ClActUnit *unit, ClActor *actor) {
     actor->prev = NULL;
 }
 
-static ClActor *ClActUnit_FindInsertPosFromHead(ClActor *head, u8 priority) {
-    ClActor *cur = head;
+static CellActor *CellActorUnit_FindInsertPositionFromHead(CellActor *head, u8 priority) {
+    CellActor *cur = head;
 
     do {
         if (ClActor_GetPriority(cur) > priority) {
@@ -1592,8 +1607,8 @@ static ClActor *ClActUnit_FindInsertPosFromHead(ClActor *head, u8 priority) {
     return head->prev;
 }
 
-static ClActor *ClActUnit_FindInsertPosFromTail(ClActor *tail, u8 priority) {
-    ClActor *cur = tail;
+static CellActor *CellActorUnit_FindInsertPositionFromTail(CellActor *tail, u8 priority) {
+    CellActor *cur = tail;
 
     do {
         if (ClActor_GetPriority(cur) <= priority) {
@@ -1604,8 +1619,8 @@ static ClActor *ClActUnit_FindInsertPosFromTail(ClActor *tail, u8 priority) {
     return tail->next;
 }
 
-static void ClActor_Reset(ClActor *actor) {
-    MI_CpuFill8(actor, 0, sizeof(ClActor));
+static void CellActor_Reset(CellActor *actor) {
+    MI_CpuFill8(actor, 0, sizeof(CellActor));
     actor->autoAnimSpeed = FX32_ONE;
     NNS_G2dInitImageProxy(&actor->imgProxy);
     NNS_G2dInitImagePaletteProxy(&actor->pltProxy);
@@ -1616,7 +1631,7 @@ static void ClActor_Reset(ClActor *actor) {
     actor->affineMode = 0;
 }
 
-static void ClActor_ApplySetup(ClActor *actor, const ClActorSetup *setup, u16 surface) {
+static void CellActor_ApplySetup(CellActor *actor, const ClActorSetup *setup, u16 surface) {
     ClActor_SetSurfacePosAxis(actor, setup->x, surface, 0);
     ClActor_SetSurfacePosAxis(actor, setup->y, surface, 1);
     actor->priority = setup->priority;
@@ -1625,15 +1640,15 @@ static void ClActor_ApplySetup(ClActor *actor, const ClActorSetup *setup, u16 su
     ClActor_StartAnim(actor);
 }
 
-static void ClActor_ApplyRes(ClActor *actor, const ClActResSetup *res) {
+static void CellActor_ApplyResource(CellActor *actor, const CellActorResourceSetup *res) {
     ClActor_SetImageProxy(actor, &res->chars->proxy);
-    ClActor_SetPlttProxy(actor, &res->pltt->proxy);
+    CellActor_SetPlttProxy(actor, &res->pltt->proxy);
     actor->charIdx = res->charIdx;
     actor->plttIdx = res->plttIdx;
 }
 
-static void ClActor_GetSurfaceOffset(ClActor *actor, u32 surface, ClActorPos *offset) {
-    if (surface != CLACT_SURFACE_NONE) {
+static void CellActor_GetSurfaceOffset(CellActor *actor, u32 surface, ClActorPos *offset) {
+    if (surface != CELL_ACTOR_SURFACE_NONE) {
         ClActRenderer_GetSurfacePos(actor->unit->renderer, surface, offset);
     } else {
         offset->x = 0;
@@ -1641,8 +1656,9 @@ static void ClActor_GetSurfaceOffset(ClActor *actor, u32 surface, ClActorPos *of
     }
 }
 
-static void ClActResSetup_Init(ClActResSetup *res, u16 charIdx, u16 plttIdx, ClActCharRes *chars, ClActPlttRes *pltt,
-                               NNSG2dCellDataBank *cells, NNSG2dAnimBankData *anims) {
+static void CellActorResourceSetup_Init(CellActorResourceSetup *res, u16 charIdx, u16 plttIdx,
+                                        CellActorCharResource *chars, CellActorPlttResource *pltt,
+                                        NNSG2dCellDataBank *cells, NNSG2dAnimBankData *anims) {
     res->charIdx = charIdx;
     res->plttIdx = plttIdx;
     res->pltt = pltt;
@@ -1654,29 +1670,29 @@ static void ClActResSetup_Init(ClActResSetup *res, u16 charIdx, u16 plttIdx, ClA
     res->transferChar = NULL;
 }
 
-static ClActor *ClActor_CreateFromRes(ClActUnit *unit, const ClActorSetup *setup, const ClActResSetup *res, u16 surface,
-                                      HeapID heapId) {
-    ClActor *actor = ClActUnit_FindFreeActor(unit);
+static CellActor *CellActor_CreateFromResource(CellActorUnit *unit, const ClActorSetup *setup,
+                                               const CellActorResourceSetup *res, u16 surface, HeapID heapId) {
+    CellActor *actor = CellActorUnit_FindFreeActor(unit);
 
     actor->unit = unit;
-    ClActAnim_Init(&actor->anim, res, heapId);
-    ClActor_ApplySetup(actor, setup, surface);
-    ClActor_ApplyRes(actor, res);
-    ClActUnit_InsertActor(unit, actor);
+    CellActorAnim_Init(&actor->anim, res, heapId);
+    CellActor_ApplySetup(actor, setup, surface);
+    CellActor_ApplyResource(actor, res);
+    CellActorUnit_InsertActor(unit, actor);
     ClActor_SetVisible(actor, TRUE);
     return actor;
 }
 
-static ClActor *ClActor_CreateExFromRes(ClActUnit *unit, const ClActorSetupEx *setup, const ClActResSetup *res,
-                                        u16 surface, HeapID heapId) {
-    ClActor *actor = ClActor_CreateFromRes(unit, &setup->base, res, surface, heapId);
+static CellActor *CellActor_CreateExFromResource(CellActorUnit *unit, const ClActorSetupEx *setup,
+                                                 const CellActorResourceSetup *res, u16 surface, HeapID heapId) {
+    CellActor *actor = CellActor_CreateFromResource(unit, &setup->base, res, surface, heapId);
 
-    ClActor_SetAffineCenterAxis(actor, setup->affineCenter.x, 0);
+    CellActor_SetAffineCenterAxis(actor, setup->affineCenter.x, 0);
     // BUG: the y of the affine center is set to its x
 #ifdef BUGFIX
-    ClActor_SetAffineCenterAxis(actor, setup->affineCenter.y, 1);
+    CellActor_SetAffineCenterAxis(actor, setup->affineCenter.y, 1);
 #else
-    ClActor_SetAffineCenterAxis(actor, setup->affineCenter.x, 1);
+    CellActor_SetAffineCenterAxis(actor, setup->affineCenter.x, 1);
 #endif
     ClActor_SetScaleAxis(actor, setup->scaleX, 0);
     ClActor_SetScaleAxis(actor, setup->scaleY, 1);
@@ -1685,33 +1701,33 @@ static ClActor *ClActor_CreateExFromRes(ClActUnit *unit, const ClActorSetupEx *s
     return actor;
 }
 
-static void ClActAnim_Init(ClActAnim *anim, const ClActResSetup *res, HeapID heapId) {
-    anim->type = ClActAnim_GetType(res);
+static void CellActorAnim_Init(CellActorAnim *anim, const CellActorResourceSetup *res, HeapID heapId) {
+    anim->type = CellActorAnim_GetType(res);
     sAnimInitFuncs[anim->type](anim, res, heapId);
 }
 
-static void ClActAnim_Free(ClActAnim *anim) {
+static void CellActorAnim_Free(CellActorAnim *anim) {
     sAnimFreeFuncs[anim->type](anim);
-    MI_CpuFill8(anim, 0, sizeof(ClActAnim));
+    MI_CpuFill8(anim, 0, sizeof(CellActorAnim));
 }
 
-static u32 ClActAnim_GetType(const ClActResSetup *res) {
+static u32 CellActorAnim_GetType(const CellActorResourceSetup *res) {
     if (res->transferChar != NULL) {
-        return CLACT_ANIM_VRAM_TRANSFER;
+        return CELL_ACTOR_ANIM_VRAM_TRANSFER;
     }
     if (res->mcBank != NULL) {
-        return CLACT_ANIM_MULTICELL;
+        return CELL_ACTOR_ANIM_MULTICELL;
     }
-    return CLACT_ANIM_CELL;
+    return CELL_ACTOR_ANIM_CELL;
 }
 
-static void ClActAnim_InitCell(ClActAnim *anim, const ClActResSetup *res, HeapID heapId) {
+static void CellActorAnim_InitCell(CellActorAnim *anim, const CellActorResourceSetup *res, HeapID heapId) {
     anim->cells = res->cells;
     anim->anims = res->anims;
     NNS_G2dInitCellAnimation(&anim->cellAnim, NNS_G2dGetAnimSequenceByIdx(anim->anims, 0), anim->cells);
 }
 
-static void ClActAnim_InitVramTransfer(ClActAnim *anim, const ClActResSetup *res, HeapID heapId) {
+static void CellActorAnim_InitVramTransfer(CellActorAnim *anim, const CellActorResourceSetup *res, HeapID heapId) {
     NNSG2dCharacterData *transferChar;
     const NNSG2dAnimSequence *seq;
 
@@ -1727,7 +1743,7 @@ static void ClActAnim_InitVramTransfer(ClActAnim *anim, const ClActResSetup *res
                                            transferChar->pRawData, NULL, transferChar->szByte);
 }
 
-static void ClActAnim_InitMultiCell(ClActAnim *anim, const ClActResSetup *res, HeapID heapId) {
+static void CellActorAnim_InitMultiCell(CellActorAnim *anim, const CellActorResourceSetup *res, HeapID heapId) {
     anim->cells = res->cells;
     anim->anims = res->anims;
     anim->mcBank = res->mcBank;
@@ -1739,139 +1755,140 @@ static void ClActAnim_InitMultiCell(ClActAnim *anim, const ClActResSetup *res, H
     NNS_G2dSetAnimSequenceToMCAnimation(&anim->mcAnim, NNS_G2dGetAnimSequenceByIdx(anim->mcAnims, 0));
 }
 
-static void ClActAnim_FreeCell(ClActAnim *anim) {
-    MI_CpuFill8(anim, 0, sizeof(ClActAnim));
+static void CellActorAnim_FreeCell(CellActorAnim *anim) {
+    MI_CpuFill8(anim, 0, sizeof(CellActorAnim));
 }
 
-static void ClActAnim_FreeVramTransfer(ClActAnim *anim) {
+static void CellActorAnim_FreeVramTransfer(CellActorAnim *anim) {
     NNS_G2dFreeCellTransferStateHandle(anim->transferHandle);
-    MI_CpuFill8(anim, 0, sizeof(ClActAnim));
+    MI_CpuFill8(anim, 0, sizeof(CellActorAnim));
 }
 
-static void ClActAnim_FreeMultiCell(ClActAnim *anim) {
+static void CellActorAnim_FreeMultiCell(CellActorAnim *anim) {
     GFL_HeapFree(anim->mcWork);
-    MI_CpuFill8(anim, 0, sizeof(ClActAnim));
+    MI_CpuFill8(anim, 0, sizeof(CellActorAnim));
 }
 
-static void ClActAnim_SetSequence(ClActAnim *anim, u16 sequence) {
+static void CellActorAnim_SetSequence(CellActorAnim *anim, u16 sequence) {
     sAnimSetSequenceFuncs[anim->type](anim, sequence);
 }
 
-static void ClActAnim_SetSequenceCell(ClActAnim *anim, u16 sequence) {
+static void CellActorAnim_SetSequenceCell(CellActorAnim *anim, u16 sequence) {
     NNS_G2dSetCellAnimationSequence(&anim->cellAnim, NNS_G2dGetAnimSequenceByIdx(anim->anims, sequence));
 }
 
-static void ClActAnim_SetSequenceVramTransfer(ClActAnim *anim, u16 sequence) {
+static void CellActorAnim_SetSequenceVramTransfer(CellActorAnim *anim, u16 sequence) {
     NNS_G2dSetCellAnimationSequence(&anim->cellAnim, NNS_G2dGetAnimSequenceByIdx(anim->anims, sequence));
 }
 
-static void setSeqToMultiCellAnim(ClActAnim *anim, u16 sequence) {
+static void setSequenceToMultiCellAnim(CellActorAnim *anim, u16 sequence) {
     NNS_G2dSetAnimSequenceToMCAnimation(&anim->mcAnim, NNS_G2dGetAnimSequenceByIdx(anim->mcAnims, sequence));
 }
 
-static void ClActAnim_SetTime(ClActAnim *anim, fx32 time) {
-    ClActAnim_GetCtrl(anim)->currentTime = time;
-    ClActAnim_Tick(anim, 0);
+static void CellActorAnim_SetTime(CellActorAnim *anim, fx32 time) {
+    CellActorAnim_GetControl(anim)->currentTime = time;
+    CellActorAnim_Tick(anim, 0);
 }
 
-void ClActAnim_Tick(ClActAnim *anim, fx32 frames) {
+void CellActorAnim_Tick(CellActorAnim *anim, fx32 frames) {
     sAnimTickFuncs[anim->type](anim, frames);
 }
 
-static void ClActAnim_TickCell(ClActAnim *anim, fx32 frames) {
+static void CellActorAnim_TickCell(CellActorAnim *anim, fx32 frames) {
     NNS_G2dTickCellAnimation(&anim->cellAnim, frames);
 }
 
-static void ClActAnim_TickVramTransfer(ClActAnim *anim, fx32 frames) {
+static void CellActorAnim_TickVramTransfer(CellActorAnim *anim, fx32 frames) {
     NNS_G2dTickCellAnimation(&anim->cellAnim, frames);
 }
 
-static void ClActAnim_TickMultiCell(ClActAnim *anim, fx32 frames) {
+static void CellActorAnim_TickMultiCell(CellActorAnim *anim, fx32 frames) {
     NNS_G2dTickMCAnimation(&anim->mcAnim, frames);
 }
 
-static NNSG2dAnimController *ClActAnim_GetCtrl(ClActAnim *anim) {
-    return sAnimGetCtrlFuncs2[anim->type](anim);
+static NNSG2dAnimController *CellActorAnim_GetControl(CellActorAnim *anim) {
+    return sAnimGetControlFuncs2[anim->type](anim);
 }
 
-static NNSG2dAnimController *ClActAnim_GetCtrlCell(ClActAnim *anim) {
+static NNSG2dAnimController *CellActorAnim_GetControlCell(CellActorAnim *anim) {
     return &anim->cellAnim.animCtrl;
 }
 
-static NNSG2dAnimController *ClActAnim_GetCtrlVramTransfer(ClActAnim *anim) {
+static NNSG2dAnimController *CellActorAnim_GetControlVramTransfer(CellActorAnim *anim) {
     return &anim->cellAnim.animCtrl;
 }
 
-static NNSG2dAnimController *ClActAnim_GetCtrlMultiCell(ClActAnim *anim) {
+static NNSG2dAnimController *CellActorAnim_GetControlMultiCell(CellActorAnim *anim) {
     return &anim->mcAnim.animCtrl;
 }
 
-static NNSG2dAnimController *ClActAnim_GetCtrl2(ClActAnim *anim) {
-    return sAnimGetCtrlFuncs[anim->type](anim);
+static NNSG2dAnimController *CellActorAnim_GetControl2(CellActorAnim *anim) {
+    return sAnimGetControlFuncs[anim->type](anim);
 }
 
-static NNSG2dAnimController *ClActAnim_GetCtrl2Cell(ClActAnim *anim) {
+static NNSG2dAnimController *CellActorAnim_GetControl2Cell(CellActorAnim *anim) {
     return &anim->cellAnim.animCtrl;
 }
 
-static NNSG2dAnimController *ClActAnim_GetCtrl2VramTransfer(ClActAnim *anim) {
+static NNSG2dAnimController *CellActorAnim_GetControl2VramTransfer(CellActorAnim *anim) {
     return &anim->cellAnim.animCtrl;
 }
 
-static NNSG2dAnimController *ClActAnim_GetCtrl2MultiCell(ClActAnim *anim) {
+static NNSG2dAnimController *CellActorAnim_GetControl2MultiCell(CellActorAnim *anim) {
     return &anim->mcAnim.animCtrl;
 }
 
-static void ClActAnim_SetFrame(ClActAnim *anim, u16 frame) {
+static void CellActorAnim_SetFrame(CellActorAnim *anim, u16 frame) {
     sAnimSetFrameFuncs[anim->type](anim, frame);
 }
 
-static void ClActAnim_SetFrameCell(ClActAnim *anim, u16 frame) {
+static void CellActorAnim_SetFrameCell(CellActorAnim *anim, u16 frame) {
     NNS_G2dSetCellAnimationCurrentFrame(&anim->cellAnim, frame);
 }
 
-static void ClActAnim_SetFrameVramTransfer(ClActAnim *anim, u16 frame) {
+static void CellActorAnim_SetFrameVramTransfer(CellActorAnim *anim, u16 frame) {
     NNS_G2dSetCellAnimationCurrentFrame(&anim->cellAnim, frame);
 }
 
-static void ClActAnim_SetFrameMultiCell(ClActAnim *anim, u16 frame) {
+static void CellActorAnim_SetFrameMultiCell(CellActorAnim *anim, u16 frame) {
     NNS_G2dSetMCAnimationCurrentFrame(&anim->mcAnim, frame);
 }
 
-void ClActAnim_SetSpeed(ClActAnim *anim, fx32 speed) {
+void CellActorAnim_SetSpeed(CellActorAnim *anim, fx32 speed) {
     sAnimSetSpeedFuncs[anim->type](anim, speed);
 }
 
-static void ClActAnim_SetSpeedCell(ClActAnim *anim, fx32 speed) {
+static void CellActorAnim_SetSpeedCell(CellActorAnim *anim, fx32 speed) {
     NNS_G2dSetCellAnimationSpeed(&anim->cellAnim, speed);
 }
 
-static void ClActAnim_SetSpeedVramTransfer(ClActAnim *anim, fx32 speed) {
+static void CellActorAnim_SetSpeedVramTransfer(CellActorAnim *anim, fx32 speed) {
     NNS_G2dSetCellAnimationSpeed(&anim->cellAnim, speed);
 }
 
-static void ClActAnim_SetSpeedMultiCell(ClActAnim *anim, fx32 speed) {
+static void CellActorAnim_SetSpeedMultiCell(CellActorAnim *anim, fx32 speed) {
     NNS_G2dSetMCAnimationSpeed(&anim->mcAnim, speed);
 }
 
-static void ClActAnim_Restart(ClActAnim *anim) {
+static void CellActorAnim_Restart(CellActorAnim *anim) {
     sAnimRestartFuncs[anim->type](anim);
 }
 
-static void ClActAnim_RestartCell(ClActAnim *anim) {
+static void CellActorAnim_RestartCell(CellActorAnim *anim) {
     NNS_G2dRestartCellAnimation(&anim->cellAnim);
 }
 
-static void ClActAnim_RestartVramTransfer(ClActAnim *anim) {
+static void CellActorAnim_RestartVramTransfer(CellActorAnim *anim) {
     NNS_G2dRestartCellAnimation(&anim->cellAnim);
 }
 
-static void ClActAnim_RestartMultiCell(ClActAnim *anim) {
-    ClActAnim_RestartCell(anim);
+static void CellActorAnim_RestartMultiCell(CellActorAnim *anim) {
+    CellActorAnim_RestartCell(anim);
     NNS_G2dResetMCCellAnimationAll(&anim->mcAnim.multiCellInstance);
 }
 
-static const NNSG2dUserExAnimSequenceAttr *ClActAnim_GetUserExSeqAttrCell(ClActAnim *anim, u32 sequence) {
+static const NNSG2dUserExAnimSequenceAttr *CellActorAnim_GetUserExSequenceAttributeCell(CellActorAnim *anim,
+                                                                                        u32 sequence) {
     const NNSG2dUserExAnimAttrBank *bank = NNS_G2dGetUserExAnimAttrBank(anim->anims);
 
     if (bank != NULL) {
@@ -1880,7 +1897,8 @@ static const NNSG2dUserExAnimSequenceAttr *ClActAnim_GetUserExSeqAttrCell(ClActA
     return NULL;
 }
 
-static const NNSG2dUserExAnimSequenceAttr *ClActAnim_GetUserExSeqAttrVramTransfer(ClActAnim *anim, u32 sequence) {
+static const NNSG2dUserExAnimSequenceAttr *CellActorAnim_GetUserExSequenceAttributeVramTransfer(CellActorAnim *anim,
+                                                                                                u32 sequence) {
     const NNSG2dUserExAnimAttrBank *bank = NNS_G2dGetUserExAnimAttrBank(anim->anims);
 
     if (bank != NULL) {
@@ -1889,7 +1907,8 @@ static const NNSG2dUserExAnimSequenceAttr *ClActAnim_GetUserExSeqAttrVramTransfe
     return NULL;
 }
 
-static const NNSG2dUserExAnimSequenceAttr *ClActAnim_GetUserExSeqAttrMultiCell(ClActAnim *anim, u32 sequence) {
+static const NNSG2dUserExAnimSequenceAttr *CellActorAnim_GetUserExSequenceAttributeMultiCell(CellActorAnim *anim,
+                                                                                             u32 sequence) {
     const NNSG2dUserExAnimAttrBank *bank = NNS_G2dGetUserExAnimAttrBank(anim->mcAnims);
 
     if (bank != NULL) {
@@ -1898,36 +1917,36 @@ static const NNSG2dUserExAnimSequenceAttr *ClActAnim_GetUserExSeqAttrMultiCell(C
     return NULL;
 }
 
-static const NNSG2dUserExCellAttrBank *ClActAnim_GetUserExCellAttrBankCell(ClActAnim *anim) {
+static const NNSG2dUserExCellAttrBank *CellActorAnim_GetUserExCellAttributeBankCell(CellActorAnim *anim) {
     return NNS_G2dGetUserExCellAttrBankFromCellBank(anim->cells);
 }
 
-static const NNSG2dUserExCellAttrBank *ClActAnim_GetUserExCellAttrBankVramTransfer(ClActAnim *anim) {
+static const NNSG2dUserExCellAttrBank *CellActorAnim_GetUserExCellAttributeBankVramTransfer(CellActorAnim *anim) {
     return NNS_G2dGetUserExCellAttrBankFromCellBank(anim->cells);
 }
 
-static const NNSG2dUserExCellAttrBank *ClActAnim_GetUserExCellAttrBankMultiCell(ClActAnim *anim) {
+static const NNSG2dUserExCellAttrBank *CellActorAnim_GetUserExCellAttributeBankMultiCell(CellActorAnim *anim) {
     return NNS_G2dGetUserExCellAttrBankFromMCBank(anim->mcBank);
 }
 
-static u32 ClActAnim_GetSequenceCount(ClActAnim *anim) {
+static u32 CellActorAnim_GetSequenceCount(CellActorAnim *anim) {
     return sAnimGetSequenceCountFuncs[anim->type](anim);
 }
 
-static u32 ClActAnim_GetSequenceCountCell(ClActAnim *anim) {
+static u32 CellActorAnim_GetSequenceCountCell(CellActorAnim *anim) {
     return anim->anims->numSequences;
 }
 
-static u32 ClActAnim_GetSequenceCountVramTransfer(ClActAnim *anim) {
+static u32 CellActorAnim_GetSequenceCountVramTransfer(CellActorAnim *anim) {
     return anim->anims->numSequences;
 }
 
-static u32 ClActAnim_GetSequenceCountMultiCell(ClActAnim *anim) {
+static u32 CellActorAnim_GetSequenceCountMultiCell(CellActorAnim *anim) {
     return anim->mcAnims->numSequences;
 }
 
-static void ClActAnim_SetCallback(ClActAnim *anim, const ClActorCallback *callback) {
-    NNSG2dAnimController *animCtrl = ClActAnim_GetCtrl(anim);
+static void CellActorAnim_SetCallback(CellActorAnim *anim, const ClActorCallback *callback) {
+    NNSG2dAnimController *animCtrl = CellActorAnim_GetControl(anim);
 
     switch (callback->type) {
     case CLACT_CALLBACK_LAST_FRAME:
@@ -1942,19 +1961,19 @@ static void ClActAnim_SetCallback(ClActAnim *anim, const ClActorCallback *callba
     }
 }
 
-static void ClActAnim_ClearCallback(ClActAnim *anim) {
-    NNS_G2dSetAnimCtrlCallBackFunctor(ClActAnim_GetCtrl(anim), NNS_G2D_ANMCALLBACKTYPE_NONE, 0, NULL);
+static void CellActorAnim_ClearCallback(CellActorAnim *anim) {
+    NNS_G2dSetAnimCtrlCallBackFunctor(CellActorAnim_GetControl(anim), NNS_G2D_ANMCALLBACKTYPE_NONE, 0, NULL);
 }
 
-static void ClActVRAMManager_Init(ClActResMan *man, HeapID heapId, const BGSysVRAMConfig *vramConfig,
-                                  const ClActResManSetup *setup) {
-    man->vmanMain = GFL_VRAMManagerCreate(heapId, VMAN_TYPE_OBJ, vramConfig->objMain, setup->offsetMain << 5,
-                                          vramConfig->objMappingMain);
-    man->vmanSub = GFL_VRAMManagerCreate(heapId, VMAN_TYPE_OBJ, vramConfig->objSub, setup->offsetSub << 5,
-                                         vramConfig->objMappingSub);
-    man->chars = ClActCharRes_AllocArray(heapId, setup->charCount);
-    man->pltts = ClActPlttRes_AllocArray(heapId, setup->plttCount);
-    man->cellAnims = ClActCellAnimRes_AllocArray(heapId, setup->cellAnimCount);
+static void CellActorVRAMManager_Init(CellActorResourceMan *man, HeapID heapId, const BGSysVRAMConfig *vramConfig,
+                                      const CellActorResourceManSetup *setup) {
+    man->vramManagerMain = GFL_VRAMManagerCreate(heapId, VRAM_MANAGER_TYPE_OBJ, vramConfig->objMain,
+                                                 setup->offsetMain << 5, vramConfig->objMappingMain);
+    man->vramManagerSub = GFL_VRAMManagerCreate(heapId, VRAM_MANAGER_TYPE_OBJ, vramConfig->objSub,
+                                                setup->offsetSub << 5, vramConfig->objMappingSub);
+    man->chars = CellActorCharResource_AllocArray(heapId, setup->charCount);
+    man->pltts = CellActorPlttResource_AllocArray(heapId, setup->plttCount);
+    man->cellAnims = CellActorCellAnimResource_AllocArray(heapId, setup->cellAnimCount);
     man->charCount = setup->charCount;
     man->plttCount = setup->plttCount;
     man->cellAnimCount = setup->cellAnimCount;
@@ -1963,7 +1982,7 @@ static void ClActVRAMManager_Init(ClActResMan *man, HeapID heapId, const BGSysVR
     man->offsetSub = setup->offsetSub;
 }
 
-static void ClActResMan_Free(ClActResMan *man) {
+static void CellActorResourceMan_Free(CellActorResourceMan *man) {
     u32 i;
 
     for (i = 0; i < man->charCount; i++) {
@@ -1981,19 +2000,19 @@ static void ClActResMan_Free(ClActResMan *man) {
             ClActSys_FreePltt(i);
         }
     }
-    ClActCharRes_FreeArray(man->chars);
-    ClActPlttRes_FreeArray(man->pltts);
-    ClActCellAnimRes_FreeArray(man->cellAnims);
-    GFL_VRAMManagerFree(man->vmanSub);
-    GFL_VRAMManagerFree(man->vmanMain);
-    man->vmanMain = NULL;
-    man->vmanSub = NULL;
+    CellActorCharResource_FreeArray(man->chars);
+    CellActorPlttResource_FreeArray(man->pltts);
+    CellActorCellAnimResource_FreeArray(man->cellAnims);
+    GFL_VRAMManagerFree(man->vramManagerSub);
+    GFL_VRAMManagerFree(man->vramManagerMain);
+    man->vramManagerMain = NULL;
+    man->vramManagerSub = NULL;
     man->chars = NULL;
     man->pltts = NULL;
     man->cellAnims = NULL;
 }
 
-static BOOL ClAct_VramTypeIncludes(u32 vramType, u32 which) {
+static BOOL CellActor_VramTypeIncludes(u32 vramType, u32 which) {
     if (vramType == CLACT_VRAM_BOTH || which == CLACT_VRAM_BOTH) {
         return TRUE;
     }
@@ -2003,7 +2022,7 @@ static BOOL ClAct_VramTypeIncludes(u32 vramType, u32 which) {
     return FALSE;
 }
 
-static void *ClAct_ReadCharFile(ArcTool *arc, u32 fileId, BOOL compressed, HeapID heapId) {
+static void *CellActor_ReadCharFile(ArcTool *arc, u32 fileId, BOOL compressed, HeapID heapId) {
     void *data;
 
     if (compressed) {
@@ -2018,8 +2037,9 @@ static void *ClAct_ReadCharFile(ArcTool *arc, u32 fileId, BOOL compressed, HeapI
     return data;
 }
 
-static ClActCharRes *ClActCharRes_AllocArray(HeapID heapId, u32 count) {
-    ClActCharRes *chars = GFL_HeapAllocate(heapId, count * sizeof(ClActCharRes), FALSE, "clact.c", 7360);
+static CellActorCharResource *CellActorCharResource_AllocArray(HeapID heapId, u32 count) {
+    CellActorCharResource *chars =
+        GFL_HeapAllocate(heapId, count * sizeof(CellActorCharResource), FALSE, "clact.c", 7360);
     u32 i = 0;
 
     for (; i < count; i++) {
@@ -2030,9 +2050,9 @@ static ClActCharRes *ClActCharRes_AllocArray(HeapID heapId, u32 count) {
     return chars;
 }
 
-static void ClActResMan_SetupChars(ClActResMan *man, u32 idx, NNSG2dCharacterData *charData,
-                                   NNSG2dCellDataBank *transferCells, u32 vramType) {
-    ClActCharRes *res = &man->chars[idx];
+static void CellActorResourceMan_SetupChars(CellActorResourceMan *man, u32 idx, NNSG2dCharacterData *charData,
+                                            NNSG2dCellDataBank *transferCells, u32 vramType) {
+    CellActorCharResource *res = &man->chars[idx];
     u32 size;
     BOOL vramTransfer;
 
@@ -2040,15 +2060,15 @@ static void ClActResMan_SetupChars(ClActResMan *man, u32 idx, NNSG2dCharacterDat
         size = charData->szByte;
         vramTransfer = FALSE;
     } else {
-        size = ClAct_GetTransferSize(transferCells);
+        size = CellActor_GetTransferSize(transferCells);
         vramTransfer = TRUE;
     }
     NNS_G2dInitImageProxy(&res->proxy);
-    if (ClAct_VramTypeIncludes(vramType, CLACT_VRAM_MAIN) &&
-        GFL_VRAMManagerAlloc(man->vmanMain, size, &res->allocMain)) {
-        u32 addr = GFL_VRAMManagerGetAllocAddress(man->vmanMain, &res->allocMain);
+    if (CellActor_VramTypeIncludes(vramType, CLACT_VRAM_MAIN) &&
+        GFL_VRAMManagerAlloc(man->vramManagerMain, size, &res->allocMain)) {
+        u32 addr = GFL_VRAMManagerGetAllocAddress(man->vramManagerMain, &res->allocMain);
 
-        ClAct_SetCharMapping(charData, NNS_G2D_VRAM_TYPE_2DMAIN);
+        CellActor_SetCharMapping(charData, NNS_G2D_VRAM_TYPE_2DMAIN);
         if (vramTransfer) {
             NNS_G2dLoadImageVramTransfer(charData, addr, NNS_G2D_VRAM_TYPE_2DMAIN, &res->proxy);
         } else if (charData->mappingType != GX_OBJVRAMMODE_CHAR_2D) {
@@ -2057,10 +2077,11 @@ static void ClActResMan_SetupChars(ClActResMan *man, u32 idx, NNSG2dCharacterDat
             NNS_G2dLoadImage2DMapping(charData, addr, NNS_G2D_VRAM_TYPE_2DMAIN, &res->proxy);
         }
     }
-    if (ClAct_VramTypeIncludes(vramType, CLACT_VRAM_SUB) && GFL_VRAMManagerAlloc(man->vmanSub, size, &res->allocSub)) {
-        u32 addr = GFL_VRAMManagerGetAllocAddress(man->vmanSub, &res->allocSub);
+    if (CellActor_VramTypeIncludes(vramType, CLACT_VRAM_SUB) &&
+        GFL_VRAMManagerAlloc(man->vramManagerSub, size, &res->allocSub)) {
+        u32 addr = GFL_VRAMManagerGetAllocAddress(man->vramManagerSub, &res->allocSub);
 
-        ClAct_SetCharMapping(charData, NNS_G2D_VRAM_TYPE_2DSUB);
+        CellActor_SetCharMapping(charData, NNS_G2D_VRAM_TYPE_2DSUB);
         if (vramTransfer) {
             NNS_G2dLoadImageVramTransfer(charData, addr, NNS_G2D_VRAM_TYPE_2DSUB, &res->proxy);
         } else if (charData->mappingType != GX_OBJVRAMMODE_CHAR_2D) {
@@ -2076,12 +2097,12 @@ static void ClActResMan_SetupChars(ClActResMan *man, u32 idx, NNSG2dCharacterDat
     res->size = size;
 }
 
-static void ClActCharRes_FreeArray(ClActCharRes *chars) {
+static void CellActorCharResource_FreeArray(CellActorCharResource *chars) {
     GFL_HeapFree(chars);
 }
 
 // Makes the characters' mapping the engine's, which loading them follows
-static void ClAct_SetCharMapping(NNSG2dCharacterData *charData, NNS_G2D_VRAM_TYPE type) {
+static void CellActor_SetCharMapping(NNSG2dCharacterData *charData, NNS_G2D_VRAM_TYPE type) {
     u32 mapping = type == NNS_G2D_VRAM_TYPE_2DMAIN ? GX_GetOBJVRamModeChar() : GXS_GetOBJVRamModeChar();
 
     if (charData->mappingType != mapping) {
@@ -2089,8 +2110,9 @@ static void ClAct_SetCharMapping(NNSG2dCharacterData *charData, NNS_G2D_VRAM_TYP
     }
 }
 
-static ClActPlttRes *ClActPlttRes_AllocArray(HeapID heapId, u32 count) {
-    ClActPlttRes *pltts = GFL_HeapAllocate(heapId, count * sizeof(ClActPlttRes), FALSE, "clact.c", 7514);
+static CellActorPlttResource *CellActorPlttResource_AllocArray(HeapID heapId, u32 count) {
+    CellActorPlttResource *pltts =
+        GFL_HeapAllocate(heapId, count * sizeof(CellActorPlttResource), FALSE, "clact.c", 7514);
     u32 i = 0;
 
     for (; i < count; i++) {
@@ -2099,9 +2121,9 @@ static ClActPlttRes *ClActPlttRes_AllocArray(HeapID heapId, u32 count) {
     return pltts;
 }
 
-static void ClActResMan_SetupPlttRange(ClActResMan *man, u32 idx, void *file, u32 vramType, u16 offset, u16 start,
-                                       u16 count) {
-    ClActPlttRes *res = &man->pltts[idx];
+static void CellActorResourceMan_SetupPlttRange(CellActorResourceMan *man, u32 idx, void *file, u32 vramType,
+                                                u16 offset, u16 start, u16 count) {
+    CellActorPlttResource *res = &man->pltts[idx];
     u32 limit = 0x200;
     BOOL extended;
     int maxPalettes;
@@ -2132,7 +2154,7 @@ static void ClActResMan_SetupPlttRange(ClActResMan *man, u32 idx, void *file, u3
         if (offset != 0 && pltt->szByte + offset > limit) {
             pltt->szByte = limit - offset;
         }
-        if (ClAct_VramTypeIncludes(vramType, CLACT_VRAM_MAIN)) {
+        if (CellActor_VramTypeIncludes(vramType, CLACT_VRAM_MAIN)) {
             banks = GX_GetBankForOBJExtPltt();
             if (extended) {
                 GX_SetBankForLCDC(banks);
@@ -2142,7 +2164,7 @@ static void ClActResMan_SetupPlttRange(ClActResMan *man, u32 idx, void *file, u3
                 GX_SetBankForOBJExtPltt(banks);
             }
         }
-        if (ClAct_VramTypeIncludes(vramType, CLACT_VRAM_SUB)) {
+        if (CellActor_VramTypeIncludes(vramType, CLACT_VRAM_SUB)) {
             banks = GX_GetBankForSubOBJExtPltt();
             if (extended) {
                 GX_SetBankForLCDC(banks);
@@ -2157,8 +2179,8 @@ static void ClActResMan_SetupPlttRange(ClActResMan *man, u32 idx, void *file, u3
     }
 }
 
-static void ClActResMan_SetupPlttEx(ClActResMan *man, u32 idx, void *file, u32 vramType, u16 offset) {
-    ClActPlttRes *res = &man->pltts[idx];
+static void CellActorResourceMan_SetupPlttEx(CellActorResourceMan *man, u32 idx, void *file, u32 vramType, u16 offset) {
+    CellActorPlttResource *res = &man->pltts[idx];
     BOOL extended;
     NNSG2dPaletteData *pltt;
     NNSG2dPaletteCompressInfo *cmpInfo;
@@ -2172,7 +2194,7 @@ static void ClActResMan_SetupPlttEx(ClActResMan *man, u32 idx, void *file, u32 v
     NNS_G2dGetUnpackedPaletteCompressInfo(file, &cmpInfo);
     if (NNS_G2dGetUnpackedPaletteData(file, &pltt)) {
         NNS_G2dInitImagePaletteProxy(&res->proxy);
-        if (ClAct_VramTypeIncludes(vramType, CLACT_VRAM_MAIN)) {
+        if (CellActor_VramTypeIncludes(vramType, CLACT_VRAM_MAIN)) {
             u32 banks = GX_GetBankForOBJExtPltt();
 
             if (extended) {
@@ -2183,7 +2205,7 @@ static void ClActResMan_SetupPlttEx(ClActResMan *man, u32 idx, void *file, u32 v
                 GX_SetBankForOBJExtPltt(banks);
             }
         }
-        if (ClAct_VramTypeIncludes(vramType, CLACT_VRAM_SUB)) {
+        if (CellActor_VramTypeIncludes(vramType, CLACT_VRAM_SUB)) {
             u32 banks = GX_GetBankForSubOBJExtPltt();
 
             if (extended) {
@@ -2198,12 +2220,13 @@ static void ClActResMan_SetupPlttEx(ClActResMan *man, u32 idx, void *file, u32 v
     }
 }
 
-static void ClActPlttRes_FreeArray(ClActPlttRes *pltts) {
+static void CellActorPlttResource_FreeArray(CellActorPlttResource *pltts) {
     GFL_HeapFree(pltts);
 }
 
-static ClActCellAnimRes *ClActCellAnimRes_AllocArray(HeapID heapId, u32 count) {
-    ClActCellAnimRes *cellAnims = GFL_HeapAllocate(heapId, count * sizeof(ClActCellAnimRes), FALSE, "clact.c", 7752);
+static CellActorCellAnimResource *CellActorCellAnimResource_AllocArray(HeapID heapId, u32 count) {
+    CellActorCellAnimResource *cellAnims =
+        GFL_HeapAllocate(heapId, count * sizeof(CellActorCellAnimResource), FALSE, "clact.c", 7752);
     u32 i = 0;
 
     for (; i < count; i++) {
@@ -2212,8 +2235,8 @@ static ClActCellAnimRes *ClActCellAnimRes_AllocArray(HeapID heapId, u32 count) {
     return cellAnims;
 }
 
-static BOOL ClActResMan_SetupCellAnims(ClActResMan *man, u32 idx, void *cellFile, void *animFile) {
-    ClActCellAnimRes *res = &man->cellAnims[idx];
+static BOOL CellActorResourceMan_SetupCellAnims(CellActorResourceMan *man, u32 idx, void *cellFile, void *animFile) {
+    CellActorCellAnimResource *res = &man->cellAnims[idx];
 
     if (NNS_G2dGetUnpackedCellBank(cellFile, &res->cells) && NNS_G2dGetUnpackedAnimBank(animFile, &res->anims)) {
         res->free = FALSE;
@@ -2222,16 +2245,16 @@ static BOOL ClActResMan_SetupCellAnims(ClActResMan *man, u32 idx, void *cellFile
     return FALSE;
 }
 
-static void ClActCellAnimRes_FreeArray(ClActCellAnimRes *cellAnims) {
+static void CellActorCellAnimResource_FreeArray(CellActorCellAnimResource *cellAnims) {
     GFL_HeapFree(cellAnims);
 }
 
-static void ClActResMan_SetupCharsFromFile(ClActResMan *man, u32 idx, void *file, u32 vramType,
-                                           NNSG2dCellDataBank *transferCells) {
+static void CellActorResourceMan_SetupCharsFromFile(CellActorResourceMan *man, u32 idx, void *file, u32 vramType,
+                                                    NNSG2dCellDataBank *transferCells) {
     NNSG2dCharacterData *charData;
 
     if (NNS_G2dGetUnpackedCharacterData(file, &charData)) {
-        ClActResMan_SetupChars(man, idx, charData, transferCells, vramType);
+        CellActorResourceMan_SetupChars(man, idx, charData, transferCells, vramType);
         man->chars[idx].free = FALSE;
     }
 }

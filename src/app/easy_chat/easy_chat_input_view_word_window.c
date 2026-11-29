@@ -46,10 +46,10 @@ struct PMSIVWordWin {
     BmpWin *win;
     // A word that crosses the bottom of the window is drawn here first
     BmpWin *tmpWin;
-    ClActor *cursor;
+    CellActor *cursor;
     BOOL cursorVisible;
-    ClActor *scrollBar;
-    ClActor *numberAct[WORDWIN_NUMBER_COUNT];
+    CellActor *scrollBar;
+    CellActor *numberAct[WORDWIN_NUMBER_COUNT];
     StrBuf *str;
     PMSIVToolBlendWork blend;
     PMSIVToolScrollWork scroll;

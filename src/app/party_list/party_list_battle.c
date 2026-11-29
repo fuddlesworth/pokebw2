@@ -33,8 +33,8 @@ typedef struct {
     BmpWin *sexWindow;
     BmpWin *levelWindow;
     u32 iconChars;
-    ClActor *icon;
-    ClActor *itemIcon;
+    CellActor *icon;
+    CellActor *itemIcon;
 } PokeListPartnerPkm;
 
 struct PokeListPartner {

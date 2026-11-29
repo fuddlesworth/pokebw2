@@ -30,7 +30,7 @@ typedef struct {
     u32 padding14;
     // The code typed, length characters. The original's name, from BrCodeInParam_Free's assertions
     StrBuf *strbuf;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     BrRes *res;
     // Shown where the player touches a key
     BrBallEffect *ballEff;
@@ -46,7 +46,7 @@ int BrCodeIn_GetResult(const BrCodeInWork *wk);
 u64 BrCodeIn_GetNumber(const BrCodeInWork *wk);
 void BrCodeIn_Exit(BrCodeInWork *wk);
 // blocks holds the number of digits of each group
-BrCodeInParam *BrCodeInParam_Create(u32 heapId, u32 length, ClActUnit *unit, BrRes *res, BrBallEffect *ballEff,
+BrCodeInParam *BrCodeInParam_Create(u32 heapId, u32 length, CellActorUnit *unit, BrRes *res, BrBallEffect *ballEff,
                                     const int *blocks);
 void BrCodeInParam_Free(BrCodeInParam *codein_param);
 

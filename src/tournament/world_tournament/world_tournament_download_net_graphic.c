@@ -22,8 +22,8 @@ typedef struct {
 } WbtDownloadBG;
 
 typedef struct {
-    ClActUnit *unit;
-    ClActRenderer *renderer;
+    CellActorUnit *unit;
+    CellActorRenderer *renderer;
 } WbtDownloadClAct;
 
 struct WbtDownloadGraphic {

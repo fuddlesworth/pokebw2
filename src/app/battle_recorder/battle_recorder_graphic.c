@@ -29,7 +29,7 @@ typedef struct {
 } BrGraphicBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } BrGraphicOBJ;
 
 struct BrGraphic {
@@ -49,7 +49,7 @@ static void BrGraphic_OBJ_Init(BrGraphicOBJ *p_wk, const BGSysVRAMConfig *cp_vra
 static void BrGraphic_OBJ_Exit(BrGraphicOBJ *p_wk);
 static void BrGraphic_OBJ_Main(BrGraphicOBJ *p_wk);
 static void BrGraphic_OBJ_VBlank(BrGraphicOBJ *p_wk);
-static ClActUnit *BrGraphic_OBJ_GetClunit(const BrGraphicOBJ *p_wk);
+static CellActorUnit *BrGraphic_OBJ_GetClunit(const BrGraphicOBJ *p_wk);
 
 static const BGSysLCDConfig sc_bgsys_header = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 const BGSysLCDConfig BR_GRAPHIC_LCD_CONFIG_3D = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
@@ -159,7 +159,7 @@ void BrGraphic_Main(BrGraphic *p_wk) {
     BrGraphic_BG_Main(&p_wk->bg);
 }
 
-ClActUnit *BrGraphic_GetClunit(const BrGraphic *p_wk) {
+CellActorUnit *BrGraphic_GetClunit(const BrGraphic *p_wk) {
     return BrGraphic_OBJ_GetClunit(&p_wk->obj);
 }
 
@@ -225,7 +225,7 @@ static void BrGraphic_OBJ_VBlank(BrGraphicOBJ *p_wk) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *BrGraphic_OBJ_GetClunit(const BrGraphicOBJ *p_wk) {
+static CellActorUnit *BrGraphic_OBJ_GetClunit(const BrGraphicOBJ *p_wk) {
     return p_wk->unit;
 }
 

@@ -5,7 +5,7 @@
 #include "gfl/text/text_string_buffer.h"
 
 // Marks a valid buffer, and is cleared when it is freed
-#define STRBUF_MAGIC 0xb6f8d2ec
+#define STRING_BUFFER_MAGIC 0xb6f8d2ec
 
 struct StrBuf {
     u16 size;
@@ -21,7 +21,7 @@ void GFL_StrBufSetTerminator(u16 terminator) {
 }
 
 BOOL GFL_StrBufIsValid(const StrBuf *strbuf) {
-    if (strbuf != NULL && strbuf->magic == STRBUF_MAGIC) {
+    if (strbuf != NULL && strbuf->magic == STRING_BUFFER_MAGIC) {
         return TRUE;
     }
     return FALSE;
@@ -32,7 +32,7 @@ StrBuf *GFL_StrBufCreate(u32 size, HeapID heapId) {
     StrBuf *strbuf =
         GFL_HeapAllocate(heapId, size * sizeof(u16) + sizeof(StrBuf) - sizeof(u16), FALSE, "strbuf.c", 100);
 
-    strbuf->magic = STRBUF_MAGIC;
+    strbuf->magic = STRING_BUFFER_MAGIC;
     strbuf->size = size;
     strbuf->length = 0;
     strbuf->chars[0] = sTerminator;
@@ -78,7 +78,7 @@ u32 GFL_StrBufGetCharCount(const StrBuf *strbuf) {
     return strbuf->length;
 }
 
-void GFL_StrBufInsertTerminator(StrBuf *strbuf, u32 length) {
+void GFL_StringBufInsertTerminator(StrBuf *strbuf, u32 length) {
     if (length < strbuf->length) {
         strbuf->chars[length] = sTerminator;
         strbuf->length = length;

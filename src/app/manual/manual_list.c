@@ -57,8 +57,8 @@ struct ManualList {
     u32 chars;
     u32 palette;
     u32 cellAnims;
-    ClActor *scrollBar;
-    ClActor *marks[WIN_COUNT];
+    CellActor *scrollBar;
+    CellActor *marks[WIN_COUNT];
     TCB *vblankTask;
     u32 state;
     BOOL dragging;

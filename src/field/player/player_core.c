@@ -332,7 +332,7 @@ u32 FieldPlayerCore_CheckFormModel(FieldPlayerCore *core) {
 }
 
 BOOL FieldPlayerCore_CheckAnimePaused(FieldPlayerCore *core) {
-    BillboardActorSys *billboardActorSys =
+    BillboardActorSystem *billboardActorSys =
         FieldBillboardActor_GetBillboardActorSys(FldActSys_GetFieldBillboardActor(GetActorMModelSystem(core->actor)));
     u32 idx;
     u16 cmd;

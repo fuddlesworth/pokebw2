@@ -172,11 +172,11 @@ typedef struct {
 } IrcSyncNet;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
     u32 palette;
     u32 chars;
     u32 cellAnims;
-    ClActor *actors[CLACT_COUNT + 1];
+    CellActor *actors[CLACT_COUNT + 1];
 } IrcSyncCheckClAct;
 
 typedef struct {
@@ -232,7 +232,7 @@ typedef struct {
 } IrcSyncCheckWindow;
 
 typedef struct {
-    ClActor *actor;
+    CellActor *actor;
     u32 value;
     u8 unk8[0x24];
 } IrcSyncCheckSparkle;
@@ -282,8 +282,8 @@ static BOOL IrcSyncCheck_Main(GameProc *proc, u32 *state, void *param, void *wor
 static void IrcSyncCheckGraphic_Create(IrcSyncCheckGraphic *graphic, HeapID heapId);
 static void IrcSyncCheckGraphic_Free(IrcSyncCheckGraphic *graphic);
 static void IrcSyncCheckGraphic_Update(IrcSyncCheckGraphic *graphic);
-static ClActor *IrcSyncCheckGraphic_GetActor(IrcSyncCheckGraphic *graphic, int index);
-static ClActUnit *IrcSyncCheckGraphic_GetUnit(IrcSyncCheckGraphic *graphic);
+static CellActor *IrcSyncCheckGraphic_GetActor(IrcSyncCheckGraphic *graphic, int index);
+static CellActorUnit *IrcSyncCheckGraphic_GetUnit(IrcSyncCheckGraphic *graphic);
 static IrcSyncCheckThumbs *IrcSyncCheckGraphic_GetThumbs(IrcSyncCheckGraphic *graphic);
 static void IrcSyncCheckGraphic_VBlank(TCB *tcb, void *data);
 static void IrcSyncCheckBG_Init(IrcSyncCheckBG *bg, HeapID heapId);
@@ -293,8 +293,8 @@ static void IrcSyncCheckClAct_Init(IrcSyncCheckClAct *clact, const BGSysVRAMConf
 static void IrcSyncCheckClAct_Free(IrcSyncCheckClAct *clact);
 static void IrcSyncCheckClAct_Update(IrcSyncCheckClAct *clact);
 static void IrcSyncCheckClAct_VBlank(IrcSyncCheckClAct *clact);
-static ClActor *IrcSyncCheckClAct_GetActor(IrcSyncCheckClAct *clact, int index);
-static ClActUnit *IrcSyncCheckClAct_GetUnit(IrcSyncCheckClAct *clact);
+static CellActor *IrcSyncCheckClAct_GetActor(IrcSyncCheckClAct *clact, int index);
+static CellActorUnit *IrcSyncCheckClAct_GetUnit(IrcSyncCheckClAct *clact);
 static void IrcSyncCheckG3d_Init(IrcSyncCheckG3d *g3d, HeapID heapId);
 static void IrcSyncCheckG3d_Free(IrcSyncCheckG3d *g3d);
 static void IrcSyncCheckG3d_Begin(IrcSyncCheckG3d *g3d);
@@ -359,7 +359,7 @@ static void IrcSyncCheck_ShowOutlines(u32 outlines, HeapID heapId);
 static void IrcSyncCheckSparkles_Init(IrcSyncCheckSparkles *sparkles, IrcSyncCheckGraphic *graphic, int unk580,
                                       u32 palette, int firstActor, u32 value);
 static void IrcSyncCheckSparkles_Free(IrcSyncCheckSparkles *sparkles);
-static void IrcSyncCheckSparkle_Init(IrcSyncCheckSparkle *sparkle, ClActor *actor, u32 palette, u32 value);
+static void IrcSyncCheckSparkle_Init(IrcSyncCheckSparkle *sparkle, CellActor *actor, u32 palette, u32 value);
 static void IrcSyncTrace_Clear(IrcSyncTrace *trace);
 static BOOL IrcSyncTrace_Update(IrcSyncTrace *trace, const IrcSyncRect *rect);
 static BOOL IrcSyncTrace_IsDone(const IrcSyncTrace *trace);
@@ -428,7 +428,7 @@ static const BGSetup sIrcSyncCheckBGSetups[BG_COUNT] = {
 static BOOL IrcSyncCheck_Init(GameProc *proc, u32 *state, void *param, void *work) {
     IrcSyncCheckWork *wk;
     IrcCompatibleParam1 *syncParam = param;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     Font *font;
     PrintQueue *queue;
 
@@ -564,11 +564,11 @@ static void IrcSyncCheckGraphic_Update(IrcSyncCheckGraphic *graphic) {
     IrcSyncCheckG3d_End(&graphic->g3d);
 }
 
-static ClActor *IrcSyncCheckGraphic_GetActor(IrcSyncCheckGraphic *graphic, int index) {
+static CellActor *IrcSyncCheckGraphic_GetActor(IrcSyncCheckGraphic *graphic, int index) {
     return IrcSyncCheckClAct_GetActor(&graphic->clact, index);
 }
 
-static ClActUnit *IrcSyncCheckGraphic_GetUnit(IrcSyncCheckGraphic *graphic) {
+static CellActorUnit *IrcSyncCheckGraphic_GetUnit(IrcSyncCheckGraphic *graphic) {
     return IrcSyncCheckClAct_GetUnit(&graphic->clact);
 }
 
@@ -682,11 +682,11 @@ static void IrcSyncCheckClAct_VBlank(IrcSyncCheckClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActor *IrcSyncCheckClAct_GetActor(IrcSyncCheckClAct *clact, int index) {
+static CellActor *IrcSyncCheckClAct_GetActor(IrcSyncCheckClAct *clact, int index) {
     return clact->actors[index];
 }
 
-static ClActUnit *IrcSyncCheckClAct_GetUnit(IrcSyncCheckClAct *clact) {
+static CellActorUnit *IrcSyncCheckClAct_GetUnit(IrcSyncCheckClAct *clact) {
     return clact->unit;
 }
 
@@ -1585,7 +1585,7 @@ static void IrcSyncCheckSparkles_Free(IrcSyncCheckSparkles *sparkles) {
     MI_CpuFill8(sparkles, 0, sizeof(IrcSyncCheckSparkles));
 }
 
-static void IrcSyncCheckSparkle_Init(IrcSyncCheckSparkle *sparkle, ClActor *actor, u32 palette, u32 value) {
+static void IrcSyncCheckSparkle_Init(IrcSyncCheckSparkle *sparkle, CellActor *actor, u32 palette, u32 value) {
     MI_CpuFill8(sparkle, 0, sizeof(IrcSyncCheckSparkle));
     sparkle->actor = actor;
     sparkle->value = value;

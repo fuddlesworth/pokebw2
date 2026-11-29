@@ -16,19 +16,19 @@ typedef struct {
 } NetCommand;
 
 // The library's commands, below which a machine that has not negotiated may send
-#define GFL_NET_CMD_BASE_COUNT 0x11
+#define GFL_NET_COMMAND_BASE_COUNT 0x11
 
 // The tables are NetCommand arrays
-void NetCommand_Init(int base, const NetCommand *list, int listNum, void *work, HeapID unused);
+void NetCommand_Init(int base, const NetCommand *list, int listNumber, void *work, HeapID unused);
 void NetCommand_Exit(void);
-void NetCommand_AddTable(int base, const void *list, int listNum, void *work);
+void NetCommand_AddTable(int base, const void *list, int listNumber, void *work);
 void NetCommand_RemoveTable(int base);
 // Whether data from these machines (bits, or GFL_NET_NETID_SERVER for all) is for this machine
 BOOL NetCommand_IsForThisMachine(int netIds);
 // Calls a command's handler
 void NetCommand_Dispatch(int netId, int netIds, int command, int size, void *data, NetHandle *handle);
 BOOL NetCommand_HasCallback(int command);
-BOOL NetCommand_HasBufferFunc(int command);
+BOOL NetCommand_HasBufferFunction(int command);
 void *NetCommand_GetRecvBuffer(int command, int netId, int size);
 void NetCommand_RecvDummy(void);
 // Handlers for data in chunks: a chunk, and the header before the chunks

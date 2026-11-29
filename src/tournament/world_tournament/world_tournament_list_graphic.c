@@ -22,7 +22,7 @@ typedef struct {
 } WbtListBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } WbtListClAct;
 
 struct WbtListGraphic {
@@ -48,7 +48,7 @@ static void WbtListClAct_Init(WbtListClAct *clact, const BGSysVRAMConfig *vramCo
 static void WbtListClAct_Free(WbtListClAct *clact);
 static void WbtListClAct_Update(WbtListClAct *clact);
 static void WbtListClAct_VBlank(WbtListClAct *clact);
-static ClActUnit *WbtListClAct_GetUnit(WbtListClAct *clact);
+static CellActorUnit *WbtListClAct_GetUnit(WbtListClAct *clact);
 
 static const BGSysLCDConfig sWbtListLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 static const ClActSysSetup sWbtListClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
@@ -145,7 +145,7 @@ void WbtListGraphic_Begin3D(WbtListGraphic *graphic) {
 void WbtListGraphic_End3D(WbtListGraphic *graphic) {
 }
 
-ClActUnit *WbtListGraphic_GetClActUnit(WbtListGraphic *graphic) {
+CellActorUnit *WbtListGraphic_GetClActUnit(WbtListGraphic *graphic) {
     return WbtListClAct_GetUnit(&graphic->clact);
 }
 
@@ -211,6 +211,6 @@ static void WbtListClAct_VBlank(WbtListClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *WbtListClAct_GetUnit(WbtListClAct *clact) {
+static CellActorUnit *WbtListClAct_GetUnit(WbtListClAct *clact) {
     return clact->unit;
 }

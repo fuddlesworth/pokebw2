@@ -130,7 +130,7 @@ typedef struct {
     u32 sex;
     BOOL egg;
     UIObjRes res;
-    ClActor *actor;
+    CellActor *actor;
     u8 x;
     u8 y;
     u8 anim;
@@ -204,7 +204,7 @@ typedef struct {
     u32 bgChars;
     // An icon that is loaded and freed again at the start
     UIObjRes dummyRes;
-    ClActor *dummyActor;
+    CellActor *dummyActor;
     TCBManager *tcbManager;
     void *tcbManagerWork;
     PaletteFade *fade;
@@ -273,10 +273,10 @@ static void BtlRecSel_StopTimer(BtlRecSelParam *param, BtlRecSelWork *work);
 static void BtlRecSel_PrintTimer(BtlRecSelParam *param, BtlRecSelWork *work, u16 seconds);
 static void BtlRecSel_CreateIcons(BtlRecSelParam *param, BtlRecSelWork *work);
 static void BtlRecSel_FreeIcons(BtlRecSelParam *param, BtlRecSelWork *work);
-static ClActor *BtlRecSel_CreateIcon(ClActUnit *unit, HeapID heapId, u32 vramType, u8 paletteOffset, u32 species,
-                                     u32 form, u32 sex, BOOL egg, UIObjRes *res, u8 x, u8 y, u8 anim, u8 bgPriority,
-                                     u8 priority);
-static void BtlRecSel_FreeIcon(UIObjRes *res, ClActor *actor);
+static CellActor *BtlRecSel_CreateIcon(CellActorUnit *unit, HeapID heapId, u32 vramType, u8 paletteOffset, u32 species,
+                                       u32 form, u32 sex, BOOL egg, UIObjRes *res, u8 x, u8 y, u8 anim, u8 bgPriority,
+                                       u8 priority);
+static void BtlRecSel_FreeIcon(UIObjRes *res, CellActor *actor);
 static void BtlRecSel_SetMode(BtlRecSelParam *param, BtlRecSelWork *work);
 static void BtlRecSel_LoadBG(BtlRecSelParam *param, BtlRecSelWork *work);
 static void BtlRecSel_FreeBG(BtlRecSelParam *param, BtlRecSelWork *work);
@@ -1195,7 +1195,7 @@ static void BtlRecSel_PrintTimer(BtlRecSelParam *param, BtlRecSelWork *work, u16
 
 // Creates the icons of the saved video's Pokémon: a row for each side, or two rows of three with two Trainers a side
 static void BtlRecSel_CreateIcons(BtlRecSelParam *param, BtlRecSelWork *work) {
-    ClActUnit *unit = BtlRecSelGraphic_GetClActUnit(work->graphic);
+    CellActorUnit *unit = BtlRecSelGraphic_GetClActUnit(work->graphic);
     u8 side;
     u8 i;
 
@@ -1269,11 +1269,11 @@ static void BtlRecSel_FreeIcons(BtlRecSelParam *param, BtlRecSelWork *work) {
 }
 
 // Loads a Pokémon's icon and creates its actor
-static ClActor *BtlRecSel_CreateIcon(ClActUnit *unit, HeapID heapId, u32 vramType, u8 paletteOffset, u32 species,
-                                     u32 form, u32 sex, BOOL egg, UIObjRes *res, u8 x, u8 y, u8 anim, u8 bgPriority,
-                                     u8 priority) {
+static CellActor *BtlRecSel_CreateIcon(CellActorUnit *unit, HeapID heapId, u32 vramType, u8 paletteOffset, u32 species,
+                                       u32 form, u32 sex, BOOL egg, UIObjRes *res, u8 x, u8 y, u8 anim, u8 bgPriority,
+                                       u8 priority) {
     UIObjResSetup setup;
-    ClActor *actor;
+    CellActor *actor;
 
     setup.vramType = vramType;
     setup.flags = 1;
@@ -1294,7 +1294,7 @@ static ClActor *BtlRecSel_CreateIcon(ClActUnit *unit, HeapID heapId, u32 vramTyp
     return actor;
 }
 
-static void BtlRecSel_FreeIcon(UIObjRes *res, ClActor *actor) {
+static void BtlRecSel_FreeIcon(UIObjRes *res, CellActor *actor) {
     ClActor_Delete(actor);
     UIObjRes_Free(res);
 }
@@ -1394,7 +1394,7 @@ static void BtlRecSel_FreeSubBG(BtlRecSelParam *param, BtlRecSelWork *work) {
 
 // Loads an icon, which BtlRecSel_FreeDummyIcon frees once the palettes are copied for the fade
 static void BtlRecSel_CreateDummyIcon(BtlRecSelParam *param, BtlRecSelWork *work) {
-    ClActUnit *unit = BtlRecSelGraphic_GetClActUnit(work->graphic);
+    CellActorUnit *unit = BtlRecSelGraphic_GetClActUnit(work->graphic);
 
     work->dummyActor =
         BtlRecSel_CreateIcon(unit, work->heapId, CLACT_VRAM_MAIN, 0, 1, 0, 0, FALSE, &work->dummyRes, 0, 0, 0, 1, 1);

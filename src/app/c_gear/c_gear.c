@@ -184,7 +184,7 @@ enum {
 };
 
 typedef struct {
-    ClActor *actor;
+    CellActor *actor;
     int x;
     int y;
 } CGearSwTouchEffect;
@@ -218,10 +218,10 @@ struct CGearSw {
     ArcTool *arc;
     // The palette, the two character sets, and their two cell sets
     u32 objRes[5];
-    ClActUnit *unit;
-    ClActRenderer *renderer;
+    CellActorUnit *unit;
+    CellActorRenderer *renderer;
     CGearSwTouchEffect touchEffects[TOUCH_EFFECT_COUNT];
-    ClActor *actors[ACTOR_COUNT];
+    CellActor *actors[ACTOR_COUNT];
     // The colors of the players that the beacons came from, by favorite color, and the one of none
     u16 beaconColors[17];
     u8 radarNotice;
@@ -383,13 +383,13 @@ static int CGearSw_GetTouchedColorButton(CGearSw *work);
 static void CGearSw_DragMarker(CGearSw *work);
 static void CGearSw_UpdateTouch(CGearSw *work);
 static void CGearSw_SetEditing(CGearSw *work, BOOL editing);
-static ClActor *CGearSw_AddActor(CGearSw *work, s16 x, s16 y, u8 anim, u8 bgPriority, u8 priority, u8 res);
+static CellActor *CGearSw_AddActor(CGearSw *work, s16 x, s16 y, u8 anim, u8 bgPriority, u8 priority, u8 res);
 static void CGearSw_SetMarkerMode(CGearSw *work, int marker, int mode);
 static void CGearSw_GetMarkerPos(CGearSw *work, int marker, ClActorPos *pos);
 static void CGearSw_SetMarkerPos(CGearSw *work, int marker, s16 x, s16 y);
 static void CGearSw_SetMarkerVisible(CGearSw *work, int marker, BOOL visible);
-static void CGearSw_SetActorPos(ClActor *actor, s16 x, s16 y);
-static void CGearSw_SetActorAnim(ClActor *actor, u32 anim);
+static void CGearSw_SetActorPos(CellActor *actor, s16 x, s16 y);
+static void CGearSw_SetActorAnim(CellActor *actor, u32 anim);
 static void CGearSw_AddActors(CGearSw *work);
 static void CGearSw_SetActorsVisible(CGearSw *work, BOOL visible);
 static void CGearSw_HidePanels(CGearSw *work);
@@ -1378,9 +1378,9 @@ static const ClActSurfaceSetup sSurfaceSetup = { 0, 0, 256, 192, 1, 2 };
 // The battery icon's frame, by the DSi's battery level
 static u8 sBatteryFrames[8] = { 0, 0, 1, 1, 2, 3 };
 
-static ClActor *CGearSw_AddActor(CGearSw *work, s16 x, s16 y, u8 anim, u8 bgPriority, u8 priority, u8 res) {
+static CellActor *CGearSw_AddActor(CGearSw *work, s16 x, s16 y, u8 anim, u8 bgPriority, u8 priority, u8 res) {
     ClActorSetup setup;
-    ClActor *actor;
+    CellActor *actor;
 
     setup.x = x;
     setup.y = y;
@@ -1446,7 +1446,7 @@ static void CGearSw_SetMarkerVisible(CGearSw *work, int marker, BOOL visible) {
     }
 }
 
-static void CGearSw_SetActorPos(ClActor *actor, s16 x, s16 y) {
+static void CGearSw_SetActorPos(CellActor *actor, s16 x, s16 y) {
     ClActorPos pos;
 
     pos.x = x;
@@ -1454,7 +1454,7 @@ static void CGearSw_SetActorPos(ClActor *actor, s16 x, s16 y) {
     ClActor_SetSurfacePos(actor, &pos, 0);
 }
 
-static void CGearSw_SetActorAnim(ClActor *actor, u32 anim) {
+static void CGearSw_SetActorAnim(CellActor *actor, u32 anim) {
     ClActor_SetSequence(actor, anim);
     ClActor_RestartAnim(actor);
 }
@@ -2014,7 +2014,7 @@ static u8 CGearSw_GetBatteryFrame(void) {
 
 static void CGearSw_UpdateClock(CGearSw *work) {
     RTCTime time;
-    ClActor *actor;
+    CellActor *actor;
     int frame;
 
     RTC_GetCachedTime(&time);

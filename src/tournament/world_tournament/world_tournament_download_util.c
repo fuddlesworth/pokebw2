@@ -537,9 +537,9 @@ void TDownloadUtil_ExitModeWindows(TDownloadWork *wk, int mode) {
 static void TDownloadUtil_CreateActors(TDownloadWork *wk, u32 surface, const TDownloadActorData *data,
                                        const TDownloadActorRes *res) {
     int i;
-    ClActUnit *unit = TDownloadGraphic_GetClActUnit(wk->graphic);
+    CellActorUnit *unit = TDownloadGraphic_GetClActUnit(wk->graphic);
     ClActorSetup setup;
-    ClActor **actors;
+    CellActor **actors;
     s16 pltt, chars, cells, count;
     u32 pos;
     s16 x, y;
@@ -590,7 +590,7 @@ static void TDownloadUtil_CreateActors(TDownloadWork *wk, u32 surface, const TDo
 
 static void TDownloadUtil_LoadObjRes(TDownloadWork *wk, u32 vramType, const TDownloadObjRes *res) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_T_DOWNLOAD, wk->heapId);
-    ClActUnit *unit = TDownloadGraphic_GetClActUnit(wk->graphic);
+    CellActorUnit *unit = TDownloadGraphic_GetClActUnit(wk->graphic);
 
     wk->res[res->pltt.index] =
         ClActSys_LoadPlttRange(arc, res->pltt.file, vramType, res->pltt.offset, 0, res->pltt.count, wk->heapId);
@@ -601,7 +601,7 @@ static void TDownloadUtil_LoadObjRes(TDownloadWork *wk, u32 vramType, const TDow
 
 static void TDownloadUtil_LoadUIRes(TDownloadWork *wk, u32 vramType) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), wk->heapId);
-    ClActUnit *unit = TDownloadGraphic_GetClActUnit(wk->graphic);
+    CellActorUnit *unit = TDownloadGraphic_GetClActUnit(wk->graphic);
     u32 pltt = AppMenuCommon_GetTouchBarPaletteFile();
     u32 chars = AppMenuCommon_GetTouchBarCharFile();
     u32 cells = AppMenuCommon_GetTouchBarCellFile(2);
@@ -614,7 +614,7 @@ static void TDownloadUtil_LoadUIRes(TDownloadWork *wk, u32 vramType) {
 }
 
 static void TDownloadUtil_InitObj(TDownloadWork *wk) {
-    ClActUnit *unit = TDownloadGraphic_GetClActUnit(wk->graphic);
+    CellActorUnit *unit = TDownloadGraphic_GetClActUnit(wk->graphic);
 
     TDownloadUtil_LoadObjRes(wk, 0, &sTDownloadObjRes);
     TDownloadUtil_LoadUIRes(wk, 0);

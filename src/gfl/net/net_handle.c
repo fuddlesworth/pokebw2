@@ -35,7 +35,7 @@ static NetHandleBaseWork *_pBaseWork;
 int NetHandle_GetNetId(NetHandle *handle) {
     int i;
 
-    GFL_NetGetSys();
+    GFL_NetGetSystem();
     if (NetHandle_Get(GFL_NET_NETID_SERVER) == handle) {
         return GFL_NET_NETID_SERVER;
     }
@@ -88,7 +88,7 @@ static NetHandle *NetHandle_Init(int netId) {
     NetHandle *handle;
     int i;
 
-    GFL_NetGetSys();
+    GFL_NetGetSystem();
     handle = NetHandle_Get(netId);
     if (netId == GFL_NET_NETID_SERVER) {
         for (i = 0; i < GFL_NET_MACHINE_MAX; i++) {
@@ -143,7 +143,7 @@ void NetHandle_FreeAll(GFLNetSys *sys) {
 }
 
 NetHandle *NetHandle_Get(int netId) {
-    GFLNetSys *sys = GFL_NetGetSys();
+    GFLNetSys *sys = GFL_NetGetSystem();
 
     if (sys != NULL) {
         if (netId == GFL_NET_NETID_SERVER) {
@@ -179,7 +179,7 @@ u8 NetHandle_GetState(NetHandle *handle) {
 
 int NetHandle_CountNegotiated(void) {
     int i;
-    GFLNetSys *sys = GFL_NetGetSys();
+    GFLNetSys *sys = GFL_NetGetSystem();
     int count = 0;
 
     if (sys != NULL) {
@@ -219,7 +219,7 @@ BOOL NetHandle_SendNegotiation(void) {
     u8 netId = NetHandle_GetNetId(handle);
     GFLNetInitData *ini;
 
-    GFL_NetGetSys();
+    GFL_NetGetSystem();
     ini = GFL_NetGetInitData();
     if (NetSystem_IsMachineConnected(NetSystem_GetNetId())) {
         if (handle->state == NET_HANDLE_STATE_SEND_NEGOTIATION) {
@@ -422,7 +422,7 @@ void NetHandle_RecvNegotiation(int netId, int size, u8 *data, void *work, NetHan
 }
 
 static void NetHandle_Reject(NetHandle *handle) {
-    GFLNetSys *sys = GFL_NetGetSys();
+    GFLNetSys *sys = GFL_NetGetSystem();
 
     if (sys->rejectNegotiated == 0) {
         if (handle->state != NET_HANDLE_STATE_NEGOTIATED) {

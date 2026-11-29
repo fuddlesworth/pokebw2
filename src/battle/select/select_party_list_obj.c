@@ -37,15 +37,15 @@ static void BPlistObj_LoadTypeIconRes(BPlistWork *wk);
 static void BPlistObj_LoadItemIconRes(BPlistWork *wk);
 static void BPlistObj_LoadCursorRes(BPlistWork *wk);
 static void BPlistObj_LoadHpBarRes(BPlistWork *wk);
-static ClActor *BPlistObj_CreateActor(BPlistWork *wk, const BPlistActorSetup *data);
+static CellActor *BPlistObj_CreateActor(BPlistWork *wk, const BPlistActorSetup *data);
 static void BPlistObj_CreateActors(BPlistWork *wk);
-static void BPlistObj_ShowAt(ClActor *actor, const ClActorPos *pos);
+static void BPlistObj_ShowAt(CellActor *actor, const ClActorPos *pos);
 static void BPlistObj_SetPokeIconPalettes(BPlistWork *wk);
-static void BPlistObj_LoadTypeIcon(BPlistWork *wk, ClActor *actor, u32 chars, u32 type);
+static void BPlistObj_LoadTypeIcon(BPlistWork *wk, CellActor *actor, u32 chars, u32 type);
 static void BPlistObj_LoadCategoryIcon(BPlistWork *wk, u32 actor, u32 chars, u32 category);
-static void BPlistObj_ShowStatusIcon(u8 status, ClActor *actor, const ClActorPos *pos);
+static void BPlistObj_ShowStatusIcon(u8 status, CellActor *actor, const ClActorPos *pos);
 static void BPlistObj_ShowPokeTypes(BPlistWork *wk, BPlistPokemon *pkm, const ClActorPos *pos);
-static void BPlistObj_ShowItemIcon(u16 item, ClActor *actor, const ClActorPos *pos);
+static void BPlistObj_ShowItemIcon(u16 item, CellActor *actor, const ClActorPos *pos);
 static void BPlistObj_ShowList(BPlistWork *wk);
 static void BPlistObj_ShowSelectedPage(BPlistWork *wk);
 static void BPlistObj_ShowSummaryPage(BPlistWork *wk);
@@ -54,7 +54,7 @@ static void BPlistObj_ShowMoveInfoPage(BPlistWork *wk);
 static void BPlistObj_ShowForgetMovePage(BPlistWork *wk);
 static void BPlistObj_ShowConfirmForgetPage(BPlistWork *wk);
 static void BPlistObj_ShowPPRestorePage(BPlistWork *wk);
-static void BPlistObj_ChangeAnim(ClActor *actor, u16 sequence);
+static void BPlistObj_ChangeAnim(CellActor *actor, u16 sequence);
 static u16 BPlistObj_GetPokeIconAnim(BPlistPokemon *pkm);
 static void BPlistObj_InitCursor(BPlistWork *wk);
 
@@ -206,7 +206,7 @@ static void BPlistObj_LoadHpBarRes(BPlistWork *wk) {
     GFL_ArcToolFree(arc);
 }
 
-static ClActor *BPlistObj_CreateActor(BPlistWork *wk, const BPlistActorSetup *data) {
+static CellActor *BPlistObj_CreateActor(BPlistWork *wk, const BPlistActorSetup *data) {
     ClActorSetup setup;
 
     setup.x = 0;
@@ -249,7 +249,7 @@ void BPlistObj_Exit(BPlistWork *wk) {
     ClActUnit_Delete(wk->actorUnit);
 }
 
-static void BPlistObj_ShowAt(ClActor *actor, const ClActorPos *pos) {
+static void BPlistObj_ShowAt(CellActor *actor, const ClActorPos *pos) {
     ClActor_SetVisible(actor, TRUE);
     ClActor_SetSurfacePos(actor, pos, CLACT_SURFACE_SUB);
 }
@@ -267,7 +267,7 @@ static void BPlistObj_SetPokeIconPalettes(BPlistWork *wk) {
     }
 }
 
-static void BPlistObj_LoadTypeIcon(BPlistWork *wk, ClActor *actor, u32 chars, u32 type) {
+static void BPlistObj_LoadTypeIcon(BPlistWork *wk, CellActor *actor, u32 chars, u32 type) {
     NNSG2dCharacterData *charData;
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_APP_MENU_COMMON, HEAPID_TAIL(wk->param->heapId));
     void *file = GFL_G2DIOReadOBJNCGRArc(arc, AppMenuCommon_GetTypeIconCharFile(type), FALSE, &charData,
@@ -296,7 +296,7 @@ static void BPlistObj_LoadCategoryIcon(BPlistWork *wk, u32 actor, u32 chars, u32
     wk->categoryIconBuf ^= 1;
 }
 
-static void BPlistObj_ShowStatusIcon(u8 status, ClActor *actor, const ClActorPos *pos) {
+static void BPlistObj_ShowStatusIcon(u8 status, CellActor *actor, const ClActorPos *pos) {
     if (status == APP_STATUS_ICON_NONE) {
         ClActor_SetSurfacePos(actor, pos, CLACT_SURFACE_SUB);
         return;
@@ -325,7 +325,7 @@ static void BPlistObj_ShowPokeTypes(BPlistWork *wk, BPlistPokemon *pkm, const Cl
     wk->pokeTypeIconBuf ^= 1;
 }
 
-static void BPlistObj_ShowItemIcon(u16 item, ClActor *actor, const ClActorPos *pos) {
+static void BPlistObj_ShowItemIcon(u16 item, CellActor *actor, const ClActorPos *pos) {
     if (item == 0) {
         ClActor_SetSurfacePos(actor, pos, CLACT_SURFACE_SUB);
         return;
@@ -542,7 +542,7 @@ void BPlistObj_ShowMoveTypes(BPlistWork *wk) {
     wk->typeIconBuf ^= 1;
 }
 
-static void BPlistObj_ChangeAnim(ClActor *actor, u16 sequence) {
+static void BPlistObj_ChangeAnim(CellActor *actor, u16 sequence) {
     if (sequence != ClActor_GetSequence(actor)) {
         ClActor_SetAnimTime(actor, 0);
         ClActor_SetSequence(actor, sequence);

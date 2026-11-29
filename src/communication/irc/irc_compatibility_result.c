@@ -85,11 +85,11 @@ enum {
 };
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
     u32 palette;
     u32 chars;
     u32 cellAnims;
-    ClActor *actors[CLACT_COUNT];
+    CellActor *actors[CLACT_COUNT];
 } IrcCompatClAct;
 
 typedef struct {
@@ -115,7 +115,7 @@ typedef struct {
 
 // The score in three digit sprites, which appear one after the other
 typedef struct {
-    ClActor *actors[DIGIT_COUNT];
+    CellActor *actors[DIGIT_COUNT];
     // The frame, length and step of each digit's count-up animation, which the result no longer runs
     u16 animFrame[DIGIT_COUNT];
     u16 animLength[DIGIT_COUNT];
@@ -180,8 +180,8 @@ static BOOL IrcCompatResult_Main(GameProc *proc, u32 *state, void *param, void *
 static void IrcCompatGraphic_Create(IrcCompatGraphic *graphic, HeapID heapId);
 static void IrcCompatGraphic_Free(IrcCompatGraphic *graphic);
 static void IrcCompatGraphic_Update(IrcCompatGraphic *graphic);
-static ClActor *IrcCompatGraphic_GetActor(IrcCompatGraphic *graphic, int index);
-static ClActUnit *IrcCompatGraphic_GetUnit(IrcCompatGraphic *graphic);
+static CellActor *IrcCompatGraphic_GetActor(IrcCompatGraphic *graphic, int index);
+static CellActorUnit *IrcCompatGraphic_GetUnit(IrcCompatGraphic *graphic);
 static void IrcCompatGraphic_VBlank(TCB *tcb, void *data);
 static void IrcCompatGraphic_InitBG(IrcCompatGraphic *graphic, HeapID heapId);
 static void IrcCompatGraphic_FreeBG(IrcCompatGraphic *graphic);
@@ -190,8 +190,8 @@ static void IrcCompatClAct_Init(IrcCompatClAct *clact, const BGSysVRAMConfig *vr
 static void IrcCompatClAct_Free(IrcCompatClAct *clact);
 static void IrcCompatClAct_Update(IrcCompatClAct *clact);
 static void IrcCompatClAct_VBlank(IrcCompatClAct *clact);
-static ClActor *IrcCompatClAct_GetActor(IrcCompatClAct *clact, int index);
-static ClActUnit *IrcCompatClAct_GetUnit(IrcCompatClAct *clact);
+static CellActor *IrcCompatClAct_GetActor(IrcCompatClAct *clact, int index);
+static CellActorUnit *IrcCompatClAct_GetUnit(IrcCompatClAct *clact);
 static void IrcCompatText_Init(IrcCompatText *text, BOOL keepFont, HeapID heapId);
 static void IrcCompatText_Free(IrcCompatText *text);
 static BOOL IrcCompatText_Update(IrcCompatText *text);
@@ -283,7 +283,7 @@ static BOOL IrcCompatResult_Init(GameProc *proc, u32 *state, void *param, void *
     CompatibleIrcProfile own;
     CompatibleIrcProfile profile;
     IrcCompatibleParam3 *resultParam = param;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     Font *font;
     PrintQueue *queue;
 
@@ -413,11 +413,11 @@ static void IrcCompatGraphic_Update(IrcCompatGraphic *graphic) {
     IrcCompatClAct_Update(&graphic->clact);
 }
 
-static ClActor *IrcCompatGraphic_GetActor(IrcCompatGraphic *graphic, int index) {
+static CellActor *IrcCompatGraphic_GetActor(IrcCompatGraphic *graphic, int index) {
     return IrcCompatClAct_GetActor(&graphic->clact, index);
 }
 
-static ClActUnit *IrcCompatGraphic_GetUnit(IrcCompatGraphic *graphic) {
+static CellActorUnit *IrcCompatGraphic_GetUnit(IrcCompatGraphic *graphic) {
     return IrcCompatClAct_GetUnit(&graphic->clact);
 }
 
@@ -535,11 +535,11 @@ static void IrcCompatClAct_VBlank(IrcCompatClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActor *IrcCompatClAct_GetActor(IrcCompatClAct *clact, int index) {
+static CellActor *IrcCompatClAct_GetActor(IrcCompatClAct *clact, int index) {
     return clact->actors[index];
 }
 
-static ClActUnit *IrcCompatClAct_GetUnit(IrcCompatClAct *clact) {
+static CellActorUnit *IrcCompatClAct_GetUnit(IrcCompatClAct *clact) {
     return clact->unit;
 }
 

@@ -59,7 +59,7 @@ typedef struct {
 
 struct WeatherObj {
     WeatherTask *task;
-    ClActor *actor;
+    CellActor *actor;
     u8 work[0x28];
     WeatherObj *prev;
     WeatherObj *next;
@@ -68,7 +68,7 @@ struct WeatherObj {
 #define WEATHER_OBJ_COUNT 32
 
 struct WeatherTask {
-    ClActUnit *unit;
+    CellActorUnit *unit;
     FieldFog *fog;
     FieldLight *light;
     FieldSound *fieldSound;
@@ -149,22 +149,22 @@ static void WeatherTask_InitSpawner(WeatherTimer *timer, WeatherTask *owner, int
 static void WeatherTask_SetSpawnerTarget(WeatherTimer *timer, int valueTarget, int intervalTarget, int intervalStep,
                                          int valueStep);
 static void WeatherTask_GetViewScale(const MtxFx44 *proj, fx32 distance, fx32 *x, fx32 *y);
-static ClActor *WeatherTask_GetParticleActorPtr(WeatherObj *obj);
+static CellActor *WeatherTask_GetParticleActorPtr(WeatherObj *obj);
 static void WeatherTask_LoadArchive(WeatherRes *res, const WeatherData *data, HeapID heapId);
 static void WeatherTask_LoadSpriteResources(WeatherRes *res, const WeatherData *data, HeapID heapId);
 static void WeatherTask_FreeSpriteResources(WeatherRes *res);
 static void WeatherTask_FreeArchive(WeatherRes *res);
 static void WeatherTask_InitBillboard(WeatherRes *res, int index, Field3DBg *bg, const void *config, HeapID heapId);
 static void WeatherTask_FreeBillboard(WeatherRes *res, int index, Field3DBg *bg);
-static void WeatherTask_CreateParticleActor(WeatherObj *obj, WeatherTask *task, const WeatherRes *res, ClActUnit *unit,
-                                            HeapID heapId);
+static void WeatherTask_CreateParticleActor(WeatherObj *obj, WeatherTask *task, const WeatherRes *res,
+                                            CellActorUnit *unit, HeapID heapId);
 static void WeatherTask_DestroyParticleActor(WeatherObj *obj);
 static void WeatherTask_ClearParticle(WeatherObj *obj);
 static void *WeatherTask_GetParticleWorkPtr(WeatherObj *obj);
 static void WeatherTask_PlaySound(WeatherSound *sound, FieldSound *fieldSound, u32 se);
 static void WeatherTask_StopSound(WeatherSound *sound, FieldSound *fieldSound);
 
-WeatherTask *WeatherTask_Create(ClActUnit *unit, FieldCamera *camera, FieldLight *light, FieldFog *fog,
+WeatherTask *WeatherTask_Create(CellActorUnit *unit, FieldCamera *camera, FieldLight *light, FieldFog *fog,
                                 FieldFogCtrl *fogCtrl, Field3DBg **bgs, FieldSound *fieldSound, u16 season,
                                 HeapID heapId) {
     WeatherTask *task = GFL_HeapAllocate(heapId, sizeof(WeatherTask), TRUE, "weather_task.c", 0x17e);
@@ -586,7 +586,7 @@ void WeatherTask_ShiftParticles(WeatherTask *task, int x, int y) {
     WeatherObj *obj = task->objHead;
     if (obj != NULL) {
         do {
-            ClActor *actor = WeatherTask_GetParticleActorPtr(obj);
+            CellActor *actor = WeatherTask_GetParticleActorPtr(obj);
             ClActorPos pos;
             ClActor_GetPos(actor, &pos);
             pos.x -= (s16)x;
@@ -629,7 +629,7 @@ void *WeatherTask_GetParticleWork(WeatherObj *obj) {
     return WeatherTask_GetParticleWorkPtr(obj);
 }
 
-ClActor *WeatherTask_GetParticleActor(WeatherObj *obj) {
+CellActor *WeatherTask_GetParticleActor(WeatherObj *obj) {
     return WeatherTask_GetParticleActorPtr(obj);
 }
 
@@ -657,7 +657,7 @@ void WeatherTask_SetParticlePos(WeatherObj *obj, const ClActorPos *pos) {
 }
 
 static void WeatherTask_Reset(WeatherTask *task) {
-    ClActUnit *unit = task->unit;
+    CellActorUnit *unit = task->unit;
     FieldFog *fog = task->fog;
     FieldFogCtrl *fogCtrl = task->fogCtrl;
     FieldLight *light = task->light;
@@ -945,8 +945,8 @@ static BOOL WeatherTask_IsParticleLinked(WeatherObj *obj) {
     return FALSE;
 }
 
-static void WeatherTask_CreateParticleActor(WeatherObj *obj, WeatherTask *task, const WeatherRes *res, ClActUnit *unit,
-                                            HeapID heapId) {
+static void WeatherTask_CreateParticleActor(WeatherObj *obj, WeatherTask *task, const WeatherRes *res,
+                                            CellActorUnit *unit, HeapID heapId) {
     obj->task = task;
     obj->actor = ClActor_Create(unit, res->chars, res->palette, res->cells, &WEATHER_OBJ_SETUP, 0, heapId);
     ClActor_SetVisible(obj->actor, FALSE);
@@ -964,7 +964,7 @@ static void *WeatherTask_GetParticleWorkPtr(WeatherObj *obj) {
     return obj->work;
 }
 
-static ClActor *WeatherTask_GetParticleActorPtr(WeatherObj *obj) {
+static CellActor *WeatherTask_GetParticleActorPtr(WeatherObj *obj) {
     return obj->actor;
 }
 

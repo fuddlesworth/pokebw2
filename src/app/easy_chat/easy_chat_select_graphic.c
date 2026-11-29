@@ -18,7 +18,7 @@ typedef struct {
 } PMSSelectBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } PMSSelectClAct;
 
 struct PMSSelectGraphic {
@@ -44,7 +44,7 @@ static void PMSSelectGraphic_ClActInit(PMSSelectClAct *clact, const BGSysVRAMCon
 static void PMSSelectGraphic_ClActExit(PMSSelectClAct *clact);
 static void PMSSelectGraphic_ClActMain(PMSSelectClAct *clact);
 static void PMSSelectGraphic_ClActVBlank(PMSSelectClAct *clact);
-static ClActUnit *PMSSelectGraphic_ClActGetUnit(PMSSelectClAct *clact);
+static CellActorUnit *PMSSelectGraphic_ClActGetUnit(PMSSelectClAct *clact);
 
 static const BGSysLCDConfig sPMSSelectLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
@@ -128,7 +128,7 @@ void PMSSelectGraphic_Main(PMSSelectGraphic *graphic) {
     PMSSelectGraphic_BGMain(&graphic->bg);
 }
 
-ClActUnit *PMSSelectGraphic_GetClActUnit(PMSSelectGraphic *graphic) {
+CellActorUnit *PMSSelectGraphic_GetClActUnit(PMSSelectGraphic *graphic) {
     return PMSSelectGraphic_ClActGetUnit(&graphic->clact);
 }
 
@@ -194,6 +194,6 @@ static void PMSSelectGraphic_ClActVBlank(PMSSelectClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *PMSSelectGraphic_ClActGetUnit(PMSSelectClAct *clact) {
+static CellActorUnit *PMSSelectGraphic_ClActGetUnit(PMSSelectClAct *clact) {
     return clact->unit;
 }

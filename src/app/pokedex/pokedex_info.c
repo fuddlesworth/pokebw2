@@ -139,7 +139,7 @@ struct PokedexInfo {
     /* 0x018 */ u32 mode;
     /* 0x01c */ u32 engine;
     /* 0x020 */ u8 bgPriority;
-    /* 0x024 */ ClActUnit *unit;
+    /* 0x024 */ CellActorUnit *unit;
     /* 0x028 */ Font *font;
     /* 0x02c */ PrintQueue *printQueue;
     /* 0x030 */ u32 midChars;
@@ -166,22 +166,22 @@ struct PokedexInfo {
     /* 0x094 */ u32 chars[2];
     /* 0x09c */ u32 palettes[2];
     /* 0x0a4 */ u32 cellAnims[2];
-    /* 0x0ac */ ClActor *sprites[2];
+    /* 0x0ac */ CellActor *sprites[2];
     /* 0x0b4 */ u32 spriteSlot;
     /* 0x0b8 */ u32 typeChars[2][2];
     /* 0x0c8 */ u32 typePalette;
     /* 0x0cc */ u32 typeCellAnims;
-    /* 0x0d0 */ ClActor *typeActors[2][2];
+    /* 0x0d0 */ CellActor *typeActors[2][2];
     /* 0x0e0 */ u32 typeSlot;
     /* 0x0e4 */ BOOL allTypesLoaded;
     /* 0x0e8 */ u32 allTypeChars[TYPE_NULL];
-    /* 0x12c */ ClActor *allTypeActors[TYPE_NULL];
+    /* 0x12c */ CellActor *allTypeActors[TYPE_NULL];
     /* 0x170 */ u8 shownTypes[2];
     /* 0x174 */ u32 footprintChars[2];
     /* 0x17c */ u32 footprintPalette;
     /* 0x180 */ u32 footprintCellAnimsOld;
     /* 0x184 */ u32 footprintCellAnims;
-    /* 0x188 */ ClActor *footprints[2];
+    /* 0x188 */ CellActor *footprints[2];
     /* 0x190 */ u32 footprintSlot;
     /* 0x194 */ u16 glowPhase;
     /* 0x196 */ u16 glowColors[5];
@@ -302,7 +302,7 @@ static const u16 sMsgBanks[POKEDEX_INFO_MSG_COUNT] = {
 // clang-format on
 
 PokedexInfo *PokedexInfo_CreateForPartyPkm(HeapID heapId, PartyPkm *pkm, BOOL national, BOOL caught, u32 mode,
-                                           u32 engine, u8 bgPriority, ClActUnit *unit, Font *font,
+                                           u32 engine, u8 bgPriority, CellActorUnit *unit, Font *font,
                                            PrintQueue *printQueue, MsgData *msgData0, MsgData *msgData1,
                                            MsgData *msgData2) {
     u16 species = PokeParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
@@ -316,7 +316,7 @@ PokedexInfo *PokedexInfo_CreateForPartyPkm(HeapID heapId, PartyPkm *pkm, BOOL na
 }
 
 PokedexInfo *PokedexInfo_Create(HeapID heapId, u16 species, u16 form, u16 sex, u16 rare, u32 personality, BOOL national,
-                                BOOL caught, u32 mode, u32 engine, u8 bgPriority, ClActUnit *unit, Font *font,
+                                BOOL caught, u32 mode, u32 engine, u8 bgPriority, CellActorUnit *unit, Font *font,
                                 PrintQueue *printQueue, MsgData *msgData0, MsgData *msgData1, MsgData *msgData2) {
     PokedexInfo *info = GFL_HeapAllocate(heapId, sizeof(PokedexInfo), FALSE, "zukan_info.c", 1225);
     void *file;
@@ -1318,7 +1318,7 @@ static void PokedexInfo_ShowTypesInGameLanguage(PokedexInfo *info, u32 type1, u3
         ClActorSetup setups[2] = { { 0 }, { 0 } };
         u32 draw = CLACT_DRAW_MAIN;
         u8 types[2];
-        ClActSurface surface;
+        CellActorSurface surface;
         int i;
 
         if (info->engine != 0) {
@@ -1364,7 +1364,7 @@ static void PokedexInfo_ShowTypesInLanguage(PokedexInfo *info, u32 type1, u32 ty
     u32 row;
     u8 type;
     u32 draw = CLACT_DRAW_MAIN;
-    ClActSurface surface;
+    CellActorSurface surface;
 
     if (info->engine != 0) {
         draw = CLACT_DRAW_SUB;
@@ -1477,7 +1477,7 @@ static void PokedexInfo_FreeFootprints(PokedexInfo *info) {
 
 static void PokedexInfo_LoadFootprint(PokedexInfo *info, u32 species, u32 form, u32 slot) {
     u32 draw = CLACT_DRAW_MAIN;
-    ClActSurface surface;
+    CellActorSurface surface;
     ArcTool *arc;
     u32 formFile;
     ClActorSetup setup;

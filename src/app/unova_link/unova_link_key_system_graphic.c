@@ -21,8 +21,8 @@ typedef struct {
 } KeySystemGraphicBG;
 
 typedef struct {
-    ClActUnit *unit;
-    ClActRenderer *renderer;
+    CellActorUnit *unit;
+    CellActorRenderer *renderer;
 } KeySystemGraphicClAct;
 
 typedef struct {
@@ -55,7 +55,7 @@ static void KeySystemGraphicClAct_Init(KeySystemGraphicClAct *clact, const BGSys
 static void KeySystemGraphicClAct_Free(KeySystemGraphicClAct *clact);
 static void KeySystemGraphicClAct_Update(KeySystemGraphicClAct *clact);
 static void KeySystemGraphicClAct_VBlank(KeySystemGraphicClAct *clact);
-static ClActUnit *KeySystemGraphicClAct_GetUnit(KeySystemGraphicClAct *clact);
+static CellActorUnit *KeySystemGraphicClAct_GetUnit(KeySystemGraphicClAct *clact);
 static void KeySystemG3dSys_Init(KeySystemG3dSys *g3d, HeapID heapId);
 static void KeySystemG3dSys_Free(KeySystemG3dSys *g3d);
 static void KeySystemG3dSys_Begin(KeySystemG3dSys *g3d);
@@ -192,7 +192,7 @@ void KeySystemGraphic_End3D(KeySystemGraphic *graphic) {
     KeySystemG3dSys_End(&graphic->g3d);
 }
 
-ClActUnit *KeySystemGraphic_GetClActUnit(KeySystemGraphic *graphic) {
+CellActorUnit *KeySystemGraphic_GetClActUnit(KeySystemGraphic *graphic) {
     return KeySystemGraphicClAct_GetUnit(&graphic->clact);
 }
 
@@ -278,7 +278,7 @@ static void KeySystemGraphicClAct_VBlank(KeySystemGraphicClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *KeySystemGraphicClAct_GetUnit(KeySystemGraphicClAct *clact) {
+static CellActorUnit *KeySystemGraphicClAct_GetUnit(KeySystemGraphicClAct *clact) {
     return clact->unit;
 }
 

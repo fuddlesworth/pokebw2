@@ -84,8 +84,8 @@ typedef BOOL (*CutinCommand)(PokewoodCutin *cutin, u16 *seq, const u16 *args);
 
 struct PokewoodCutin {
     const BtlScriptedRules *rules;
-    ClActUnit *unit;
-    ClActRenderer *renderer;
+    CellActorUnit *unit;
+    CellActorRenderer *renderer;
     CutinScript *script;
     u16 seq;
     u16 cmdSeq;
@@ -94,7 +94,7 @@ struct PokewoodCutin {
     u16 step;
     CutinCommand cmd;
     HeapID heapId;
-    ClActor *actors[CUTIN_ACTOR_COUNT];
+    CellActor *actors[CUTIN_ACTOR_COUNT];
     BtlvStringParam strParam;
     BtlvCore *viewCore;
     u16 args[CUTIN_STEP_ARG_COUNT];
@@ -117,14 +117,14 @@ struct PokewoodCutin {
 // How a move command moves an actor: the start for a move to the screen's center or from it, the start for a move by
 // a distance, and the move's update and position
 typedef struct {
-    void (*init)(PokewoodCutin *cutin, ClActor *actor, const u16 *args);
-    void (*initDist)(PokewoodCutin *cutin, ClActor *actor, const u16 *args);
+    void (*init)(PokewoodCutin *cutin, CellActor *actor, const u16 *args);
+    void (*initDist)(PokewoodCutin *cutin, CellActor *actor, const u16 *args);
     BOOL (*update)(PokewoodCutin *cutin);
     void (*getPos)(PokewoodCutin *cutin, ClActorPos *pos);
 } CutinMoveFuncs;
 
 typedef struct {
-    void (*init)(PokewoodCutin *cutin, CutinNudge *nudge, ClActor *actor);
+    void (*init)(PokewoodCutin *cutin, CutinNudge *nudge, CellActor *actor);
     BOOL (*update)(PokewoodCutin *cutin, CutinNudge *nudge);
     void (*getPos)(PokewoodCutin *cutin, CutinNudge *nudge, ClActorPos *pos);
 } CutinNudgeFuncs;
@@ -151,20 +151,20 @@ static BOOL Cutin_CmdViewEffect(PokewoodCutin *cutin, u16 *seq, const u16 *args)
 static BOOL Cutin_CmdPlaySE(PokewoodCutin *cutin, u16 *seq, const u16 *args);
 static BOOL Cutin_CmdWaitSound(PokewoodCutin *cutin, u16 *seq, const u16 *args);
 static BOOL Cutin_CmdStopSound(PokewoodCutin *cutin, u16 *seq, const u16 *args);
-static void Cutin_LinearInit(PokewoodCutin *cutin, ClActor *actor, const u16 *args);
-static void Cutin_LinearInitDist(PokewoodCutin *cutin, ClActor *actor, const u16 *args);
+static void Cutin_LinearInit(PokewoodCutin *cutin, CellActor *actor, const u16 *args);
+static void Cutin_LinearInitDist(PokewoodCutin *cutin, CellActor *actor, const u16 *args);
 static BOOL Cutin_LinearUpdate(PokewoodCutin *cutin);
 static void Cutin_LinearGetPos(PokewoodCutin *cutin, ClActorPos *pos);
-static void Cutin_AccelInit(PokewoodCutin *cutin, ClActor *actor, const u16 *args);
-static void Cutin_AccelInitDist(PokewoodCutin *cutin, ClActor *actor, const u16 *args);
+static void Cutin_AccelInit(PokewoodCutin *cutin, CellActor *actor, const u16 *args);
+static void Cutin_AccelInitDist(PokewoodCutin *cutin, CellActor *actor, const u16 *args);
 static BOOL Cutin_AccelUpdate(PokewoodCutin *cutin);
 static void Cutin_AccelGetPos(PokewoodCutin *cutin, ClActorPos *pos);
-static void Cutin_GetCenterMove(u16 dir, ClActor *actor, CutinPoint *start, CutinPoint *end);
-static void Cutin_GetDistMove(u16 dir, u16 dist, ClActor *actor, CutinPoint *start, CutinPoint *end);
-static void Cutin_NudgeUpInit(PokewoodCutin *cutin, CutinNudge *nudge, ClActor *actor);
-static void Cutin_NudgeDownInit(PokewoodCutin *cutin, CutinNudge *nudge, ClActor *actor);
-static void Cutin_NudgeLeftInit(PokewoodCutin *cutin, CutinNudge *nudge, ClActor *actor);
-static void Cutin_NudgeRightInit(PokewoodCutin *cutin, CutinNudge *nudge, ClActor *actor);
+static void Cutin_GetCenterMove(u16 dir, CellActor *actor, CutinPoint *start, CutinPoint *end);
+static void Cutin_GetDistMove(u16 dir, u16 dist, CellActor *actor, CutinPoint *start, CutinPoint *end);
+static void Cutin_NudgeUpInit(PokewoodCutin *cutin, CutinNudge *nudge, CellActor *actor);
+static void Cutin_NudgeDownInit(PokewoodCutin *cutin, CutinNudge *nudge, CellActor *actor);
+static void Cutin_NudgeLeftInit(PokewoodCutin *cutin, CutinNudge *nudge, CellActor *actor);
+static void Cutin_NudgeRightInit(PokewoodCutin *cutin, CutinNudge *nudge, CellActor *actor);
 static BOOL Cutin_NudgeUpdate(PokewoodCutin *cutin, CutinNudge *nudge);
 static void Cutin_NudgeGetPos(PokewoodCutin *cutin, CutinNudge *nudge, ClActorPos *pos);
 static void LinearMotion_Init(CutinLinearMotion *motion, const CutinPoint *start, const CutinPoint *end, s32 frames);
@@ -408,7 +408,7 @@ static u32 Cutin_FindScript(s16 movie, u16 scene) {
 
 // Moves an actor from or to the screen's center, playing the animation of its number
 static BOOL Cutin_CmdMove(PokewoodCutin *cutin, u16 *seq, const u16 *args) {
-    ClActor *actor = cutin->actors[args[0]];
+    CellActor *actor = cutin->actors[args[0]];
     ClActorPos pos;
 
     switch (*seq) {
@@ -436,7 +436,7 @@ static BOOL Cutin_CmdMove(PokewoodCutin *cutin, u16 *seq, const u16 *args) {
 
 // Moves an actor by a distance
 static BOOL Cutin_CmdMoveDist(PokewoodCutin *cutin, u16 *seq, const u16 *args) {
-    ClActor *actor = cutin->actors[args[0]];
+    CellActor *actor = cutin->actors[args[0]];
     ClActorPos pos;
 
     switch (*seq) {
@@ -468,7 +468,7 @@ static BOOL Cutin_CmdSetVisible(PokewoodCutin *cutin, u16 *seq, const u16 *args)
 }
 
 static BOOL Cutin_CmdNudge(PokewoodCutin *cutin, u16 *seq, const u16 *args) {
-    ClActor *actor = cutin->actors[args[0]];
+    CellActor *actor = cutin->actors[args[0]];
     ClActorPos pos;
 
     switch (*seq) {
@@ -583,7 +583,7 @@ static BOOL Cutin_CmdStopSound(PokewoodCutin *cutin, u16 *seq, const u16 *args) 
     return TRUE;
 }
 
-static void Cutin_LinearInit(PokewoodCutin *cutin, ClActor *actor, const u16 *args) {
+static void Cutin_LinearInit(PokewoodCutin *cutin, CellActor *actor, const u16 *args) {
     CutinPoint start;
     CutinPoint end;
 
@@ -591,7 +591,7 @@ static void Cutin_LinearInit(PokewoodCutin *cutin, ClActor *actor, const u16 *ar
     LinearMotion_Init(&cutin->motion.linear, &start, &end, args[3]);
 }
 
-static void Cutin_LinearInitDist(PokewoodCutin *cutin, ClActor *actor, const u16 *args) {
+static void Cutin_LinearInitDist(PokewoodCutin *cutin, CellActor *actor, const u16 *args) {
     CutinPoint start;
     CutinPoint end;
 
@@ -607,7 +607,7 @@ static void Cutin_LinearGetPos(PokewoodCutin *cutin, ClActorPos *pos) {
     LinearMotion_GetPos(&cutin->motion.linear, pos);
 }
 
-static void Cutin_AccelInit(PokewoodCutin *cutin, ClActor *actor, const u16 *args) {
+static void Cutin_AccelInit(PokewoodCutin *cutin, CellActor *actor, const u16 *args) {
     CutinPoint start;
     CutinPoint end;
 
@@ -615,7 +615,7 @@ static void Cutin_AccelInit(PokewoodCutin *cutin, ClActor *actor, const u16 *arg
     AccelMotion_Init(&cutin->motion.accel, &start, &end, FX32_CONST(50), args[3]);
 }
 
-static void Cutin_AccelInitDist(PokewoodCutin *cutin, ClActor *actor, const u16 *args) {
+static void Cutin_AccelInitDist(PokewoodCutin *cutin, CellActor *actor, const u16 *args) {
     CutinPoint start;
     CutinPoint end;
 
@@ -634,7 +634,7 @@ static void Cutin_AccelGetPos(PokewoodCutin *cutin, ClActorPos *pos) {
 // A move between the screen's center and 256 pixels from it in a direction: out from the center when the actor is
 // there, in to it otherwise. The directions are down, up, left, right, then the diagonals up and left, up and right,
 // down and left, down and right
-static void Cutin_GetCenterMove(u16 dir, ClActor *actor, CutinPoint *start, CutinPoint *end) {
+static void Cutin_GetCenterMove(u16 dir, CellActor *actor, CutinPoint *start, CutinPoint *end) {
     ClActorPos pos;
     CutinPoint offset = { 0, 0 };
 
@@ -683,7 +683,7 @@ static void Cutin_GetCenterMove(u16 dir, ClActor *actor, CutinPoint *start, Cuti
 }
 
 // A move from the actor's position by a distance in a direction, as Cutin_GetCenterMove's
-static void Cutin_GetDistMove(u16 dir, u16 dist, ClActor *actor, CutinPoint *start, CutinPoint *end) {
+static void Cutin_GetDistMove(u16 dir, u16 dist, CellActor *actor, CutinPoint *start, CutinPoint *end) {
     ClActorPos pos;
     CutinPoint offset = { 0, 0 };
     // The distance along each axis of a diagonal move
@@ -731,7 +731,7 @@ static void Cutin_GetDistMove(u16 dir, u16 dist, ClActor *actor, CutinPoint *sta
     end->y = start->y + offset.y;
 }
 
-static void Cutin_NudgeUpInit(PokewoodCutin *cutin, CutinNudge *nudge, ClActor *actor) {
+static void Cutin_NudgeUpInit(PokewoodCutin *cutin, CutinNudge *nudge, CellActor *actor) {
     ClActorPos pos;
 
     ClActor_GetSurfacePos(actor, &pos, 0);
@@ -741,7 +741,7 @@ static void Cutin_NudgeUpInit(PokewoodCutin *cutin, CutinNudge *nudge, ClActor *
     nudge->end.y = pos.y - 10;
 }
 
-static void Cutin_NudgeDownInit(PokewoodCutin *cutin, CutinNudge *nudge, ClActor *actor) {
+static void Cutin_NudgeDownInit(PokewoodCutin *cutin, CutinNudge *nudge, CellActor *actor) {
     ClActorPos pos;
 
     ClActor_GetSurfacePos(actor, &pos, 0);
@@ -751,7 +751,7 @@ static void Cutin_NudgeDownInit(PokewoodCutin *cutin, CutinNudge *nudge, ClActor
     nudge->end.y = pos.y + 10;
 }
 
-static void Cutin_NudgeLeftInit(PokewoodCutin *cutin, CutinNudge *nudge, ClActor *actor) {
+static void Cutin_NudgeLeftInit(PokewoodCutin *cutin, CutinNudge *nudge, CellActor *actor) {
     ClActorPos pos;
 
     ClActor_GetSurfacePos(actor, &pos, 0);
@@ -761,7 +761,7 @@ static void Cutin_NudgeLeftInit(PokewoodCutin *cutin, CutinNudge *nudge, ClActor
     nudge->end.y = pos.y;
 }
 
-static void Cutin_NudgeRightInit(PokewoodCutin *cutin, CutinNudge *nudge, ClActor *actor) {
+static void Cutin_NudgeRightInit(PokewoodCutin *cutin, CutinNudge *nudge, CellActor *actor) {
     ClActorPos pos;
 
     ClActor_GetSurfacePos(actor, &pos, 0);

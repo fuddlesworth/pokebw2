@@ -13,6 +13,6 @@ typedef struct NationalPokedexAwardGraphic NationalPokedexAwardGraphic;
 NationalPokedexAwardGraphic *NationalPokedexAwardGraphic_Create(u32 layout, HeapID heapId);
 void NationalPokedexAwardGraphic_Free(NationalPokedexAwardGraphic *graphic);
 void NationalPokedexAwardGraphic_Update(NationalPokedexAwardGraphic *graphic);
-ClActUnit *NationalPokedexAwardGraphic_GetClActUnit(NationalPokedexAwardGraphic *graphic);
+CellActorUnit *NationalPokedexAwardGraphic_GetClActUnit(NationalPokedexAwardGraphic *graphic);
 
 #endif // POKEBW2_APP_POKEDEX_POKEDEX_NATIONAL_POKEDEX_AWARD_GRAPHIC_H

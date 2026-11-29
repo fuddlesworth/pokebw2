@@ -100,7 +100,7 @@ typedef struct {
     int group;
     // Whether a digit is shown large, as the focused group's are
     int size;
-    ClActor *actor;
+    CellActor *actor;
     TouchRect *rect;
     // The key's cursor keeps its column and row in x and y
     CodeInMove move;
@@ -135,7 +135,7 @@ typedef struct {
     int smallStart;
     int smallEnd;
     ArcTool *arc;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     u32 plttRes[CODEIN_RES_COUNT];
     u32 charRes[CODEIN_RES_COUNT];
     u32 unk278[CODEIN_RES_COUNT]; // never accessed

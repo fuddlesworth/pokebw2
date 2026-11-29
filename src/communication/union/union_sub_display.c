@@ -92,8 +92,8 @@ struct UnionSubdisp {
     u32 iconChars;
     u32 iconPalette;
     u32 iconCellAnims;
-    ClActUnit *unit;
-    ClActor *actors[ACTOR_COUNT];
+    CellActorUnit *unit;
+    CellActor *actors[ACTOR_COUNT];
     // The icon that is selected, and whether the knob is held
     u8 selected;
     u8 holdingKnob;

@@ -143,7 +143,7 @@ struct CommTvtFieldWork {
     u16 palettes[PALETTE_COUNT][16];
     u16 adjustedPalettes[PALETTE_COUNT][16];
     u8 padding2EC[0x20];
-    ClActUnit *unit;
+    CellActorUnit *unit;
     TCB *vblankTask;
     // A window freed on exit, never created here
     BmpWin *bmpWin;
@@ -176,7 +176,7 @@ struct CommTvtFieldWork {
     u32 cellAnims;
     u8 padding384[8];
     BOOL leaving;
-    ClActor *actors[ACTOR_COUNT];
+    CellActor *actors[ACTOR_COUNT];
 };
 
 static BOOL CommTvtFieldApp_Init(GameProc *proc, u32 *state, void *param, void *work);

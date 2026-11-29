@@ -23,8 +23,8 @@ typedef struct {
 static TextPrint *sTextPrint;
 
 static const SpecialChar sSpecialChars[] = {
-    { ' ', TEXTPRINT_HALF_TAB },
-    { '\n', TEXTPRINT_NEWLINE },
+    { ' ', TEXT_PRINT_HALF_TAB },
+    { '\n', TEXT_PRINT_NEWLINE },
     { '?', 0xf6 },
     { '=', 0xf7 },
     { '_', 0x103 },
@@ -38,7 +38,7 @@ static const SpecialChar sSpecialChars[] = {
     { '^', 0x106 },
     { '~', 0x107 },
     { '\'', 0xa5 },
-    { '\r', TEXTPRINT_SKIP },
+    { '\r', TEXT_PRINT_SKIP },
 };
 
 void GFL_TextPrintInit(const char *path) {
@@ -63,18 +63,18 @@ void GFL_TextPrintDrawIndices(const u16 *indices, TextPrintParam *param) {
     while ((c = *indices) != terminator) {
         indices++;
         switch (c) {
-        case TEXTPRINT_NEWLINE:
+        case TEXT_PRINT_NEWLINE:
             sTextPrint->x = param->x;
             sTextPrint->y += (u16)(height + param->lineSpacing);
             break;
-        case TEXTPRINT_TAB:
+        case TEXT_PRINT_TAB:
             sTextPrint->x += tabSize;
             break;
-        case TEXTPRINT_HALF_TAB:
+        case TEXT_PRINT_HALF_TAB:
             sTextPrint->x += (u16)(tabSize / 2);
             break;
         default:
-            GFL_SystemFontGetGlyph((u16)(c - TEXTPRINT_GLYPH_BASE), sTextPrint->glyph);
+            GFL_SystemFontGetGlyph((u16)(c - TEXT_PRINT_GLYPH_BASE), sTextPrint->glyph);
             GFL_BitmapCopyArea(glyph, param->dest, 0, 0, sTextPrint->x, sTextPrint->y, sTextPrint->width, height, 0);
             sTextPrint->x += (u16)(sTextPrint->width + param->letterSpacing);
             break;
@@ -111,7 +111,7 @@ void GFL_TextPrintStringToIndices(const char *str, u16 *dest, int max) {
         } else {
             index = GFL_TextPrintASCIIToIndex(c);
         }
-        if (index != TEXTPRINT_SKIP) {
+        if (index != TEXT_PRINT_SKIP) {
             *dest++ = index;
             count++;
         }
@@ -139,13 +139,13 @@ u16 GFL_TextPrintASCIIToIndex(u16 c) {
             return sSpecialChars[i].index;
         }
     }
-    return TEXTPRINT_UNKNOWN;
+    return TEXT_PRINT_UNKNOWN;
 }
 
 u16 GFL_TextPrintSJISToIndex(u16 c) {
     // Hiragana, katakana, and full width letters and digits
     if (c >= 0x829f && c <= 0x82f1) {
-        return c - 0x829f + TEXTPRINT_GLYPH_BASE;
+        return c - 0x829f + TEXT_PRINT_GLYPH_BASE;
     }
     if (c >= 0x8340 && c <= 0x8393) {
         return c - 0x8340 + 0x57;
@@ -172,5 +172,5 @@ u16 GFL_TextPrintSJISToIndex(u16 c) {
     if (c == 0x815b) {
         return 0x51;
     }
-    return TEXTPRINT_UNKNOWN;
+    return TEXT_PRINT_UNKNOWN;
 }

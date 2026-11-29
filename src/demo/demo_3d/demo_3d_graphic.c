@@ -28,7 +28,7 @@ typedef struct {
 } Demo3DBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } Demo3DClAct;
 
 typedef struct {
@@ -62,7 +62,7 @@ static void Demo3DClAct_Init(Demo3DClAct *clact, const BGSysVRAMConfig *vramConf
 static void Demo3DClAct_Free(Demo3DClAct *clact);
 static void Demo3DClAct_Update(Demo3DClAct *clact);
 static void Demo3DClAct_VBlank(Demo3DClAct *clact);
-static ClActUnit *Demo3DClAct_GetUnit(Demo3DClAct *clact);
+static CellActorUnit *Demo3DClAct_GetUnit(Demo3DClAct *clact);
 static void Demo3DG3dSys_Init(Demo3DG3dSys *g3d, HeapID heapId);
 static void Demo3DG3dSys_Free(Demo3DG3dSys *g3d);
 static void Demo3DG3dSys_Begin(Demo3DG3dSys *g3d);
@@ -206,7 +206,7 @@ void Demo3DGraphic_End3D(Demo3DGraphic *graphic) {
     Demo3DG3dSys_End(&graphic->g3d);
 }
 
-ClActUnit *Demo3DGraphic_GetClActUnit(Demo3DGraphic *graphic) {
+CellActorUnit *Demo3DGraphic_GetClActUnit(Demo3DGraphic *graphic) {
     return Demo3DClAct_GetUnit(&graphic->clact);
 }
 
@@ -298,7 +298,7 @@ static void Demo3DClAct_VBlank(Demo3DClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *Demo3DClAct_GetUnit(Demo3DClAct *clact) {
+static CellActorUnit *Demo3DClAct_GetUnit(Demo3DClAct *clact) {
     return clact->unit;
 }
 

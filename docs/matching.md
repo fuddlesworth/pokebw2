@@ -112,7 +112,7 @@ tools that show the differences.
   the loop) takes another register than a `char` declared in the loop or an `int` declared later: `atermset.c`'s
   `AsciiToHex` swapped its character and index between `r1` and `r3` with every other order and type.
 - One swap temporary declared first and shared by two swaps gets other registers than one in each swap's block:
-  `gfl/graphics/graphics_cell_actor.c`'s `ClAct_IsCellInViewTransformed`. A pointer local to a copy loop's source array, `const u16 *name = src->nickname;`,
+  `gfl/graphics/graphics_cell_actor.c`'s `CellActor_IsCellInViewTransformed`. A pointer local to a copy loop's source array, `const u16 *name = src->nickname;`,
   moves which values get registers around the loop: `battle/facility/facility_tool.c`'s `genSubwayBtlInstitutePoke`, which
   also passes a call's result to a setter through a `u8 pp` local rather than a `(u8)` cast.
 - A blend's clamps written into their own narrow locals, `u8 r = MATH_CLAMP(glowR + dr, 0, 31);`, and through one
@@ -384,7 +384,7 @@ Same instructions, registers swapped.
   place, its `u64 now` parameter goes to an 8-byte stack frame and the function is 48 bytes larger.
 - An element address computed before an inline helper's argument calls, and kept in a register while the loop counter
   spills, is the address passed to the helper: `CtvtCall_CreateActor(sys, &call->rows[i].frame, ...)` stores through
-  a `ClActor **`, where `call->rows[i].frame = CtvtCall_CreateActor(...)` computes the address after the call.
+  a `CellActor **`, where `call->rows[i].frame = CtvtCall_CreateActor(...)` computes the address after the call.
 - A spilled counter in the lowest named slot, below the loop-invariant temporaries, can be a counter whose other
   pieces live in registers: `atermset.c`'s `CheckAccessPoint` counts its first and last loops with `i`, which
   stays on the stack for the `*index = i` after them, and puts `i` at `sp+0xc` only when the loop between them, kept
@@ -1385,7 +1385,7 @@ Same code, other `sp` offsets or frame size.
 - A statement between a call and an SDK inline that uses its result is scheduled inside the inline's code only when
   the result has its own variable: `communication/xtransceiver/comm/comm_game.c`'s `CtvtGame_InitResults` keeps the texture key in a local, so
   `picture = 0` lands between the inline's shifts, as in the original.
-- `x = a; x -= b;` loads `a` first, where `x = a - b` loads `b` first: `arc_tool.c`'s `GFL_ArcSysInitArcHandle` reads
+- `x = a; x -= b;` loads `a` first, where `x = a - b` loads `b` first: `arc_tool.c`'s `GFL_ArcSystemInitArcHandle` reads
   the file's end before its start as `size = end; size -= start;`.
 - The stores of a struct-filling function can come out in the reverse of the source's order: `tcb.c`'s
   `GFL_TCBMgrCreate` stores its computed pointers last only when the source sets them first. Sweep the orders.
@@ -2349,9 +2349,9 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   tests of a place's habitats.
 - Thumb has no `sp`-relative `ldrh` or `ldrb`, so a field of a struct local can be loaded through a fresh
   `add rN, sp, #off`, even when a saved register already holds the local's address for calls; a pointer
-  `p = &header` is propagated and folded back the same way. In `gfl/text/text_message_data.c`'s `GFL_MsgDataLoadHeader`, a raw buffer
+  `p = &header` is propagated and folded back the same way. In `gfl/text/text_message_data.c`'s `GFL_MessageDataLoadHeader`, a raw buffer
   read through a typed pointer gives the saved-register load (`ldrh r1, [r6]`): it declares
-  `u8 buf[sizeof(MsgFileHeader)]` and `MsgFileHeader *header`, and assigns `header = (MsgFileHeader *)buf;` just before
+  `u8 buf[sizeof(MessageFileHeader)]` and `MessageFileHeader *header`, and assigns `header = (MessageFileHeader *)buf;` just before
   the call that first takes it. Assigned at its declaration, the `add` is hoisted above an earlier call.
   A saved base shared by several stack locals does not establish a raw source buffer: `field/effect/effect_phenomenon.c`'s matched
   `IsPositionOccupiedByActorAny` keeps `sp + 0xc`, its `index` slot, in `r7` and reads its ordinary `GridPos pos` at
@@ -2382,7 +2382,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   `copyPkmIntoPartyBlk` forms an element's address twice, in two shapes (`(base + 8) + off` for a call and
   `(base + off) + 8` for a struct copy), only once `pml/pml_pokemon_tool.c`'s `PokeParty_GetParam` takes a `const PartyPkm *`.
   A field loaded in an inline that takes a `const` pointer is not shared either: `gfl/text/text_message_data.c`'s
-  `GFL_MsgDataPreloadFull` loads `msgData->header` again in its `else` after `GFL_MsgDataGetLangOffset`, which takes a
+  `GFL_MessageDataPreloadFull` loads `msgData->header` again in its `else` after `GFL_MessageDataGetLangOffset`, which takes a
   `const MsgData *`, read it. The same holds for a `static inline` that takes a `const` pointer from a caller whose
   pointer is not `const`: `bmp.c`'s `ClipCopyArea` takes `const GFLBitmap *dest`, and `GFL_BitmapCopyArea_IDX4`,
   `_IDX8` and `GFL_BitmapCopyAreaRebased_IDX8` load `dest->width` again after it for their tile counts, as the
@@ -2585,8 +2585,8 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   `mystery.c`'s effects match with `static inline void Mystery_SetBlendAlpha(s16 ev1, s16 ev2)` storing
   `ev1 | (ev2 << 8)`, called as `Mystery_SetBlendAlpha(alpha, 16 - alpha)` with a `u32` alpha; `s16` locals or casts
   narrow in the other order. Called twice on one bit field, such an inline narrows it at the second call only, so the
-  original sign-extends the field twice, once plain and once after `lsl`/`asr #16`: `gfl/graphics/graphics_cell_actor.c`'s `ClAct_CullOam` wraps
-  `oam->x` with `ClAct_WrapOamX(oam->x)` for both its left and its right edge (and `oam->y` likewise), where one local
+  original sign-extends the field twice, once plain and once after `lsl`/`asr #16`: `gfl/graphics/graphics_cell_actor.c`'s `CellActor_CullOam` wraps
+  `oam->x` with `CellActor_WrapOamX(oam->x)` for both its left and its right edge (and `oam->y` likewise), where one local
   wrapped once was 56 bytes short.
 - `FX32_ONE` is an `int` constant in `nitro/fx.h` but a `long` in the SDK. Where a product of it is passed on,
   the type shows: `drawing.c`'s `Drawing_CreateActors` matches only with the sub surface's Y as `256 * 0x1000L`.
@@ -4282,7 +4282,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
 - Japanese text in a string is written as is: sources are UTF-8, and the build hands them to MWCC in Shift JIS, the
   encoding of the game's strings, through sjiswrap, with `-enc SJIS` so that a second byte of 0x5c (`表`, `ソ`) isn't
   read as a backslash. An escape such as `\x94` can't stand in for it in an assert, whose expression is stringized as
-  written: `wm_icon.c`'s `WmIcon_GetCharNo` has `GFL_ASSERT(0 && "非対応のOBJマッピングモード")`. A character that Shift JIS can't encode is fine in a comment; anywhere else sjiswrap names it, and its
+  written: `wm_icon.c`'s `WmIcon_GetCharNumber` has `GFL_ASSERT(0 && "非対応のOBJマッピングモード")`. A character that Shift JIS can't encode is fine in a comment; anywhere else sjiswrap names it, and its
   bytes would be wrong.
 - Overlay IDs are linker symbols, written `OVERLAY_ID(279)` from `gfl/task/task_gf_overlay.h`, which gives the literal pool entry
   a relocation. Mark the literal in the config with `tools/decomp/config_fixes.py overlay-id`.

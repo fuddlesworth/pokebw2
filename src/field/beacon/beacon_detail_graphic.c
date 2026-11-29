@@ -19,8 +19,8 @@ typedef struct {
 } BeaconDetailBG;
 
 typedef struct {
-    ClActUnit *unit;
-    ClActRenderer *renderer;
+    CellActorUnit *unit;
+    CellActorRenderer *renderer;
 } BeaconDetailClAct;
 
 struct BeaconDetailGraphic {
@@ -45,7 +45,7 @@ static void BeaconDetailClAct_Init(BeaconDetailClAct *clact, const BGSysVRAMConf
 static void BeaconDetailClAct_Free(BeaconDetailClAct *clact);
 static void BeaconDetailClAct_Update(BeaconDetailClAct *clact);
 static void BeaconDetailClAct_VBlank(BeaconDetailClAct *clact);
-static ClActUnit *BeaconDetailClAct_GetUnit(BeaconDetailClAct *clact);
+static CellActorUnit *BeaconDetailClAct_GetUnit(BeaconDetailClAct *clact);
 
 static const BGSysLCDConfig sBeaconDetailLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_5, GX_BGMODE_0, GX_BG0_AS_2D };
 static const ClActSysSetup sBeaconDetailClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
@@ -140,7 +140,7 @@ void BeaconDetailGraphic_Update(BeaconDetailGraphic *graphic) {
     BeaconDetailBG_Update(&graphic->bg);
 }
 
-ClActUnit *BeaconDetailGraphic_GetClActUnit(BeaconDetailGraphic *graphic) {
+CellActorUnit *BeaconDetailGraphic_GetClActUnit(BeaconDetailGraphic *graphic) {
     return BeaconDetailClAct_GetUnit(&graphic->clact);
 }
 
@@ -218,6 +218,6 @@ static void BeaconDetailClAct_VBlank(BeaconDetailClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *BeaconDetailClAct_GetUnit(BeaconDetailClAct *clact) {
+static CellActorUnit *BeaconDetailClAct_GetUnit(BeaconDetailClAct *clact) {
     return clact->unit;
 }

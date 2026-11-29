@@ -34,13 +34,13 @@ typedef struct {
     u16 y : 14;
     u16 screen : 2;
     WmIcon *icon;
-} WmIconSys;
+} WmIconSystem;
 
 static WmIcon *loadWifiStrengthIcons(u32 unused, u32 heapId, u32 x, u32 y, u32 type, WmIcon *icon, u32 screen,
                                      u32 subOam, int level);
 static void WmIcon_WriteOam(WmIcon *icon);
 static u32 WmIcon_GetEngineOfIcon(WmIcon *icon);
-static u32 WmIcon_GetCharNo(u32 engine, u32 charNo);
+static u32 WmIcon_GetCharNumber(u32 engine, u32 charNo);
 static void WmIcon_SetLevel(WmIcon *icon, int level);
 static void WmIcon_Free(WmIcon *icon);
 static void WmIcon_MoveIcon(WmIcon *icon, BOOL top, HeapID heapId);
@@ -52,7 +52,7 @@ static void WmIcon_SetDefaultScreen(u32 screen);
 // Two OBJ off the bottom of the screen
 static const u32 sEmptyOam[8] = { 0xc0, 0xc0, 0xc0, 0xc0, 0xc0, 0xc0, 0xc0, 0xc0 };
 
-static WmIconSys sWmIcon;
+static WmIconSystem sWmIcon;
 
 static inline void HideOam(GXOamAttr *oam) {
     oam->attr01 = WM_ICON_ATTR01_HIDDEN;
@@ -82,7 +82,7 @@ static WmIcon *loadWifiStrengthIcons(u32 unused, u32 heapId, u32 x, u32 y, u32 t
 
 static void WmIcon_WriteOam(WmIcon *icon) {
     u32 engine = WmIcon_GetEngineOfIcon(icon);
-    u32 charNo = WmIcon_GetCharNo(engine, icon->level);
+    u32 charNo = WmIcon_GetCharNumber(engine, icon->level);
     GXOamAttr *oam;
 
     if (engine == 1) {
@@ -123,7 +123,7 @@ static u32 WmIcon_GetEngineOfIcon(WmIcon *icon) {
 }
 
 // The character name of character charNo in the OBJ VRAM's mapping
-static u32 WmIcon_GetCharNo(u32 engine, u32 charNo) {
+static u32 WmIcon_GetCharNumber(u32 engine, u32 charNo) {
     GXOBJVRamModeChar mode;
 
     if (engine == 1) {

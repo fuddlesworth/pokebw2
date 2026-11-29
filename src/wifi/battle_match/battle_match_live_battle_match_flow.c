@@ -1590,7 +1590,7 @@ static void LiveBattleMatchFlow_PlayerCardCreate(LiveBattleMatchFlow *wk) {
         Regulation *regulation = TournamentEntry_GetRegulation(wk->entry);
         TournamentTeam *records = TournamentBlock_GetTeam(getTournamentBlockAddress(save), 1);
         PlayerInfo *info = GetGameDataPlayerInfo(wk->param.gameData);
-        ClActUnit *link = WifiBattleMatchGraphic_GetClActUnit(wk->param.net);
+        CellActorUnit *link = WifiBattleMatchGraphic_GetClActUnit(wk->param.net);
         WifiBattleMatchLiveCardInfo card;
 
         MI_CpuFill8(&card, 0, sizeof(WifiBattleMatchLiveCardInfo));
@@ -1641,7 +1641,7 @@ static void LiveBattleMatchFlow_PlayerCardShow(LiveBattleMatchFlow *wk, u32 page
 
 static void LiveBattleMatchFlow_PartnerCardCreate(LiveBattleMatchFlow *wk, WifiBattleMatchPlayer *data) {
     if (wk->partnerCard == NULL) {
-        ClActUnit *link = WifiBattleMatchGraphic_GetClActUnit(wk->param.net);
+        CellActorUnit *link = WifiBattleMatchGraphic_GetClActUnit(wk->param.net);
         u32 field11 = TournamentEntry_GetField(wk->entry, TOURNAMENT_FIELD_VARIANT);
 
         wk->partnerCard = WifiBattleMatchPartnerCard_Create(data, link, wk->param.seq, wk->param.font,
@@ -1663,7 +1663,7 @@ static BOOL LiveBattleMatchFlow_PartnerCardIsDone(LiveBattleMatchFlow *wk) {
 
 static void LiveBattleMatchFlow_TeamListCreate(LiveBattleMatchFlow *wk) {
     if (wk->teamList == NULL) {
-        ClActUnit *link = WifiBattleMatchGraphic_GetClActUnit(wk->param.net);
+        CellActorUnit *link = WifiBattleMatchGraphic_GetClActUnit(wk->param.net);
         BattleBoxSave *battleBox = getBattleBox(GameData_GetSaveControl(wk->param.gameData));
 
         wk->teamList = WifiBattleMatchTeamList_Create(battleBox, link, wk->param.seq, wk->font, wk->param.printQueue,

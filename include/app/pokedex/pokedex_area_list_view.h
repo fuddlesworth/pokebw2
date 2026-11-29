@@ -86,9 +86,9 @@ typedef struct {
     PaletteFade *paletteFade;
     BlinkPalAnm *blinkAnm;
     BOOL blinkPaused;
-    ClActUnit *actorUnit;
+    CellActorUnit *actorUnit;
     UIObjRes res[POKEDEX_AREA_LIST_RES_COUNT];
-    ClActor *actors[POKEDEX_AREA_LIST_OBJ_COUNT];
+    CellActor *actors[POKEDEX_AREA_LIST_OBJ_COUNT];
     // Whether the windows' text has been sent to VRAM
     BOOL printed;
     Font *font;
@@ -126,7 +126,7 @@ BOOL PokedexAreaListView_IsPrinted(PokedexAreaListView *view);
 void PokedexAreaListView_Print(u32 window, StrBuf *strbuf, PokedexAreaListView *view, s16 x, s16 y, u16 width,
                                u16 height, u16 color);
 void PokedexAreaListView_FillWindow(u32 window, u8 color, PokedexAreaListView *view);
-ClActor *PokedexAreaListView_GetActor(PokedexAreaListView *view, u32 index);
+CellActor *PokedexAreaListView_GetActor(PokedexAreaListView *view, u32 index);
 // Creates the list of the areas, with the cursor on the area of a zone if it has it
 void PokedexAreaListView_InitList(PokedexAreaListView *view, u32 count, PokedexHabitatSummary *areas, u16 zone,
                                   u16 cursorPos);

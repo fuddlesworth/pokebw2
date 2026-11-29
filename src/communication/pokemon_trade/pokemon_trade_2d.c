@@ -663,7 +663,7 @@ BOOL Poketrade2D_IsBoxIconMatch(u32 species, u32 initial) {
 }
 
 // Greys an icon out or not
-void Poketrade2D_SetIconObjMode(PokemonTradeWork *wk, ClActor *icon, BOOL grey) {
+void Poketrade2D_SetIconObjMode(PokemonTradeWork *wk, CellActor *icon, BOOL grey) {
     ClActor_SetObjMode(icon, grey ? 1 : 0);
 }
 
@@ -936,8 +936,8 @@ static void Poketrade2D_HideAllBoxIcons(PokemonTradeWork *wk) {
 
 // The Pokémon icon at a point of the screen. If asked, the box and slot of its Pokémon, NULL if the icon shows none,
 // and the column of the strip, the row and the icon column it is in
-ClActor *Poketrade2D_HitTestBoxIcons(PokemonTradeWork *wk, int x, int y, int *box, int *slot, int *column, int *row,
-                                     int *index) {
+CellActor *Poketrade2D_HitTestBoxIcons(PokemonTradeWork *wk, int x, int y, int *box, int *slot, int *column, int *row,
+                                       int *index) {
     int i, j;
     int iconColumn;
 
@@ -1647,7 +1647,7 @@ void Poketrade2D_CreateSummaryIcons(PokemonTradeWork *wk, PartyPkm *pkm, BOOL is
         wk->markIcons.loaded = TRUE;
     }
     for (i = 0; i < 8; i++) {
-        ClActor *icon = wk->markIcons.icons[i];
+        CellActor *icon = wk->markIcons.icons[i];
         int anim;
 
         if (marks & (1 << i)) {

@@ -13,6 +13,6 @@ typedef struct PkwdSelectScreenGraphic PkwdSelectScreenGraphic;
 PkwdSelectScreenGraphic *PkwdSelectScreenGraphic_Create(u32 layout, HeapID heapId);
 void PkwdSelectScreenGraphic_Free(PkwdSelectScreenGraphic *graphic);
 void PkwdSelectScreenGraphic_Update(PkwdSelectScreenGraphic *graphic);
-ClActUnit *PkwdSelectScreenGraphic_GetClActUnit(PkwdSelectScreenGraphic *graphic);
+CellActorUnit *PkwdSelectScreenGraphic_GetClActUnit(PkwdSelectScreenGraphic *graphic);
 
 #endif // POKEBW2_POKESTAR_POKESTAR_SELECT_SCREEN_GRAPHIC_H

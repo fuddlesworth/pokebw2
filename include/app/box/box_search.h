@@ -57,7 +57,7 @@ typedef struct {
     u16 listRows;
     u16 listCount;
     UIObjRes objRes[3];
-    ClActor *actors[BOX_SEARCH_ACTOR_COUNT];
+    CellActor *actors[BOX_SEARCH_ACTOR_COUNT];
     CursorMove *cursorMove;
     // The group of species or abilities chosen by first letter, from 1, and the group within it
     s16 group;

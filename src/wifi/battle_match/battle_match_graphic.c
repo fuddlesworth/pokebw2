@@ -20,7 +20,7 @@ typedef struct {
 } WifiBattleMatchGraphicBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } WifiBattleMatchGraphicClAct;
 
 struct WifiBattleMatchGraphic {
@@ -47,7 +47,7 @@ static void WifiBattleMatchGraphic_ClActInit(WifiBattleMatchGraphicClAct *clact,
 static void WifiBattleMatchGraphic_ClActFree(WifiBattleMatchGraphicClAct *clact);
 static void WifiBattleMatchGraphic_ClActUpdate(WifiBattleMatchGraphicClAct *clact);
 static void WifiBattleMatchGraphic_ClActVBlank(WifiBattleMatchGraphicClAct *clact);
-static ClActUnit *WifiBattleMatchGraphic_ClActGetUnit(WifiBattleMatchGraphicClAct *clact);
+static CellActorUnit *WifiBattleMatchGraphic_ClActGetUnit(WifiBattleMatchGraphicClAct *clact);
 
 static const BGSysLCDConfig sLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
@@ -140,7 +140,7 @@ void WifiBattleMatchGraphic_Update(WifiBattleMatchGraphic *graphic) {
     WifiBattleMatchGraphic_BGUpdate(&graphic->bg);
 }
 
-ClActUnit *WifiBattleMatchGraphic_GetClActUnit(WifiBattleMatchGraphic *graphic) {
+CellActorUnit *WifiBattleMatchGraphic_GetClActUnit(WifiBattleMatchGraphic *graphic) {
     return WifiBattleMatchGraphic_ClActGetUnit(&graphic->clact);
 }
 
@@ -207,6 +207,6 @@ static void WifiBattleMatchGraphic_ClActVBlank(WifiBattleMatchGraphicClAct *clac
     ClActSys_VBlank();
 }
 
-static ClActUnit *WifiBattleMatchGraphic_ClActGetUnit(WifiBattleMatchGraphicClAct *clact) {
+static CellActorUnit *WifiBattleMatchGraphic_ClActGetUnit(WifiBattleMatchGraphicClAct *clact) {
     return clact->unit;
 }

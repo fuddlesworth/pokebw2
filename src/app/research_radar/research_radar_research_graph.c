@@ -243,8 +243,8 @@ struct ResearchGraph {
     PaletteAnime *animes[ANIME_COUNT];
     BGFont *bgFonts[BG_FONT_COUNT];
     u32 objRes[OBJ_RES_COUNT];
-    ClActUnit *units[UNIT_COUNT];
-    ClActor *actors[ACTOR_COUNT];
+    CellActorUnit *units[UNIT_COUNT];
+    CellActor *actors[ACTOR_COUNT];
     BmpOamSys *bmpOamSys;
     BmpOamActor *bmpOamActors[BMP_COUNT];
     GFLBitmap *bitmaps[BMP_COUNT];
@@ -442,8 +442,8 @@ static u8 ResearchGraph_GetPlayerAnswer(ResearchGraph *wk);
 static u8 ResearchGraph_GetPlayTimeAnswer(ResearchGraph *wk);
 static u32 ResearchGraph_GetSavedTodayTotal(ResearchGraph *wk);
 static u32 ResearchGraph_GetObjRes(ResearchGraph *wk, u32 index);
-static ClActUnit *ResearchGraph_GetUnit(ResearchGraph *wk, u32 index);
-static ClActor *ResearchGraph_GetActor(ResearchGraph *wk, u32 index);
+static CellActorUnit *ResearchGraph_GetUnit(ResearchGraph *wk, u32 index);
+static CellActor *ResearchGraph_GetActor(ResearchGraph *wk, u32 index);
 static ResearchGraph *ResearchGraph_Alloc(HeapID heapId);
 static void ResearchGraph_InitWork(ResearchGraph *wk);
 static void ResearchGraph_Free(ResearchGraph *wk);
@@ -2175,8 +2175,8 @@ static void ResearchGraph_ShowUpdating(ResearchGraph *wk) {
 // The arrows on either side of the cursor, except where there is nothing to choose
 static void ResearchGraph_UpdateArrows(ResearchGraph *wk) {
     const CursorEntry *entry = &sGraphCursors[wk->cursor];
-    ClActor *left = ResearchGraph_GetActor(wk, ACTOR_LEFT);
-    ClActor *right = ResearchGraph_GetActor(wk, ACTOR_RIGHT);
+    CellActor *left = ResearchGraph_GetActor(wk, ACTOR_LEFT);
+    CellActor *right = ResearchGraph_GetActor(wk, ACTOR_RIGHT);
     ClActorPos pos;
 
     if (wk->updating == TRUE || wk->cursor == CURSOR_PLAYER_ANSWER || wk->cursor == CURSOR_BUTTON) {
@@ -2198,8 +2198,8 @@ static void ResearchGraph_UpdateArrows(ResearchGraph *wk) {
 }
 
 static void ResearchGraph_SetArrowsVisible(ResearchGraph *wk, BOOL visible) {
-    ClActor *left = ResearchGraph_GetActor(wk, ACTOR_LEFT);
-    ClActor *right = ResearchGraph_GetActor(wk, ACTOR_RIGHT);
+    CellActor *left = ResearchGraph_GetActor(wk, ACTOR_LEFT);
+    CellActor *right = ResearchGraph_GetActor(wk, ACTOR_RIGHT);
 
     ClActor_SetVisible(left, visible);
     ClActor_SetVisible(right, visible);
@@ -2215,7 +2215,7 @@ static void ResearchGraph_UpdateLegend(ResearchGraph *wk) {
 
 // Marks the player's answer in the graph while the cursor is on it
 static void ResearchGraph_UpdateMarker(ResearchGraph *wk) {
-    ClActor *marker = wk->actors[ACTOR_MARKER];
+    CellActor *marker = wk->actors[ACTOR_MARKER];
     const ResearchActorSetup *entry = &sGraphActors[ACTOR_MARKER];
     u32 answerId;
     int x, y;
@@ -2515,11 +2515,11 @@ static u32 ResearchGraph_GetObjRes(ResearchGraph *wk, u32 index) {
     return wk->objRes[index];
 }
 
-static ClActUnit *ResearchGraph_GetUnit(ResearchGraph *wk, u32 index) {
+static CellActorUnit *ResearchGraph_GetUnit(ResearchGraph *wk, u32 index) {
     return wk->units[index];
 }
 
-static ClActor *ResearchGraph_GetActor(ResearchGraph *wk, u32 index) {
+static CellActor *ResearchGraph_GetActor(ResearchGraph *wk, u32 index) {
     return wk->actors[index];
 }
 
@@ -3010,7 +3010,7 @@ static void ResearchGraph_CreateActors(ResearchGraph *wk) {
     for (i = 0; i < ACTOR_COUNT; i++) {
         const ResearchActorSetup *entry = &sGraphActors[i];
         ClActorSetup setup;
-        ClActUnit *unit;
+        CellActorUnit *unit;
         u32 chars;
         u32 palette;
         u32 cellAnims;

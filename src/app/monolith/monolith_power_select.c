@@ -125,8 +125,8 @@ typedef struct {
     u32 barChar;
     // The RECEIVE POWER button
     MonolithTextActor receiveButton;
-    ClActor *arrowUp;
-    ClActor *arrowDown;
+    CellActor *arrowUp;
+    CellActor *arrowDown;
     MsgData *msgPowerNames;
     // Each row of the list drawn into a bitmap, its pass power and whether it can't be received
     GFLBitmap *listBitmaps[MONOLITH_POWER_LIST_MAX];

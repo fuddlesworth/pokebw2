@@ -14,7 +14,7 @@
 typedef struct {
     // The game's commands
     const NetCommand *commandTable;
-    int commandNum;
+    int commandNumber;
     // Called when a machine disconnects
     void (*disconnectCallback)(void *work, int netId);
     // Called when a machine's negotiation is accepted
@@ -233,7 +233,7 @@ void NetCommand_UpdateHugeSend(void);
 // Command handlers of the other parts of the library
 void NetCommand_Dispatch(int netId, int sender, int command, int size, void *data, NetHandle *handle);
 BOOL NetCommand_HasCallback(int command);
-BOOL NetCommand_HasBufferFunc(int command);
+BOOL NetCommand_HasBufferFunction(int command);
 void *NetCommand_GetRecvBuffer(int command, int netId, int size);
 BOOL NetCommand_IsForThisMachine(int netId);
 
@@ -381,7 +381,7 @@ u16 GFL_NetGetParentPacketSize(void);
 void GFL_NetNotifyChildConnect(void);
 void GFL_NetNotifyFatalError(int error);
 void GFL_NetNotifyError(int error);
-GFLNetSys *GFL_NetGetSys(void);
+GFLNetSys *GFL_NetGetSystem(void);
 GFLNetInitData *GFL_NetGetInitData(void);
 void GflNet_SetAutoExit(u8 autoExit);
 void GFL_NetSetDisconnectError(BOOL isError);

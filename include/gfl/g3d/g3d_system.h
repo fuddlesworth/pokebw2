@@ -80,23 +80,23 @@ typedef struct {
 
 // What GFL_G3DResCheckType checks a resource for: nothing, a model, textures or an animation
 enum {
-    G3D_RES_CHECK_NONE,
+    G3D_RESOURCE_CHECK_NONE,
     G3D_RES_CHECK_MDL,
     G3D_RES_CHECK_TEX,
-    G3D_RES_CHECK_ANM,
+    G3D_RESOURCE_CHECK_ANIM,
 };
 
 // How a scene's resource is read: from an archive or a file by path, into the 3D system's heap or the manager's
 enum {
     G3D_SCENE_RES_ARCSYS,
-    G3D_SCENE_RES_FS,
-    G3D_SCENE_RES_ARCSYS_MGRHEAP,
-    G3D_SCENE_RES_FS_MGRHEAP,
+    G3D_SCENE_RESOURCE_FS,
+    G3D_SCENE_RESOURCE_ARCSYS_MGRHEAP,
+    G3D_SCENE_RESOURCE_FS_MGRHEAP,
 };
 
 // A scene that GFL_G3DMgrNewScene loads: its resources, and its actors, each a model with animations
 typedef struct {
-    // The archive, or for the G3D_SCENE_RES_FS types its path
+    // The archive, or for the G3D_SCENE_RESOURCE_FS types its path
     u32 arcId;
     u16 fileId;
     u16 padding6;
@@ -128,8 +128,8 @@ typedef struct {
 // Sets up the 3D system with frame or linked-list VRAM managers, the VRAM they manage in 128 KB slots of texture VRAM
 // and 16 KB ones of palette VRAM, and how much DTCM the geometry command buffer takes. With no callback it sets up the
 // 3D display itself
-void GFL_G3DSysCreate(BOOL frmTexVramMgr, u32 texVramSize, BOOL frmPltVramMgr, u32 pltVramSize, u16 dtcmAllocSize,
-                      HeapID heapId, G3DSystemInitCallback initCallback);
+void GFL_G3DSysCreate(BOOL frmTexVramManager, u32 texVramSize, BOOL frmPltVramManager, u32 pltVramSize,
+                      u16 dtcmAllocSize, HeapID heapId, G3DSystemInitCallback initCallback);
 void GFL_G3DSysFree(void);
 void GFL_G3DSysLightSet(u8 lightId, const Light *light);
 void GFL_G3DSysMtxGetProjection(G3DCameraProjection *dest);
@@ -143,17 +143,17 @@ void GFL_G3DSysCheckSwapBuffers(void);
 void GFL_G3DSysReset(void);
 void GFL_G3DSysSetSwapBufferParams(u32 sortMode, u32 bufferMode);
 // Whether the texture and palette VRAM managers are frame ones
-BOOL GFL_G3DSysUsesFrmTexVramMgr(void);
-BOOL GFL_G3DSysUsesFrmPlttVramMgr(void);
+BOOL GFL_G3DSystemUsesFrmTexVramManager(void);
+BOOL GFL_G3DSystemUsesFrmPlttVramManager(void);
 // Resources, each a file of a model, textures or an animation
 G3DResource *GFL_G3DSysReadArcSysResource(u32 arcId, u32 fileId);
 G3DResource *GFL_G3DSysReadArcToolResource(ArcTool *handle, u32 fileId);
-G3DResource *GFL_G3DSysReadFSResource(const char *path, u32 fileId);
+G3DResource *GFL_G3DSystemReadFSResource(const char *path, u32 fileId);
 // The size of a resource, for one allocated outside the 3D system, which GFL_G3DResSetup sets up with its file
 u32 GFL_G3DResGetAllocSize(void);
 void GFL_G3DResSetup(G3DResource *resource, void *data);
 BOOL GFL_G3DResCheckType(G3DResource *resource, u32 type);
-BOOL GFL_G3DResIsTexUploadDone(G3DResource *resource);
+BOOL GFL_G3DResourceIsTexUploadDone(G3DResource *resource);
 // Puts a resource's textures and palettes in VRAM, and frees them; SetupTexData only allocates the VRAM, and
 // UploadAndRelease also frees the texture images once they are in VRAM
 BOOL GFL_G3DResUploadTexData(G3DResource *resource);
@@ -164,7 +164,7 @@ BOOL GFL_G3DResFreeTexData(G3DResource *resource);
 NNSG3dResTex *GFL_G3DResGetTexData(G3DResource *resource);
 NNSGfdTexKey GFL_G3DResGetTexVRAMHandle(G3DResource *resource);
 NNSGfdPlttKey GFL_G3DResGetPltVRAMHandle(G3DResource *resource);
-void *GFL_G3DResGetTexImageData(G3DResource *resource);
+void *GFL_G3DResourceGetTexImageData(G3DResource *resource);
 void *GFL_G3DResGetTexPaletteData(G3DResource *resource);
 NNSG3dResFileHeader *GFL_G3DResGetResData(G3DResource *resource);
 void GFL_G3DResFree(G3DResource *resource);
@@ -181,7 +181,7 @@ void GFL_G3DActorFree(G3DActor *actor);
 G3DLight *GFL_G3DLightCreate(const LightSetupList *setup, HeapID heapId);
 void GFL_G3DLightFree(G3DLight *lights);
 void GFL_G3DLightFlush(G3DLight *lights);
-void GFL_G3DLightGetDirVector(G3DLight *lights, u8 lightId, VecFx16 *direction);
+void GFL_G3DLightGetDirectionVector(G3DLight *lights, u8 lightId, VecFx16 *direction);
 void GFL_G3DLightSetDirVector(G3DLight *lights, u8 lightId, const VecFx16 *direction);
 void GFL_G3DLightGetColor(G3DLight *lights, u8 lightId, GXRgb *color);
 void GFL_G3DLightSetColor(G3DLight *lights, u8 lightId, const GXRgb *color);

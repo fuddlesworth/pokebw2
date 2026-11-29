@@ -23,7 +23,7 @@ typedef struct {
 } PkwdCountBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } PkwdCountClAct;
 
 struct PkwdCountGraphic {
@@ -50,7 +50,7 @@ static void PkwdCountClAct_Init(PkwdCountClAct *clact, const BGSysVRAMConfig *vr
 static void PkwdCountClAct_Free(PkwdCountClAct *clact);
 static void PkwdCountClAct_Update(PkwdCountClAct *clact);
 static void PkwdCountClAct_VBlank(PkwdCountClAct *clact);
-static ClActUnit *PkwdCountClAct_GetUnit(PkwdCountClAct *clact);
+static CellActorUnit *PkwdCountClAct_GetUnit(PkwdCountClAct *clact);
 
 static const BGSysLCDConfig sPkwdCountLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 static const ClActSysSetup sPkwdCountClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
@@ -151,7 +151,7 @@ void PkwdCountGraphic_Unused1(PkwdCountGraphic *graphic) {
 void PkwdCountGraphic_Unused2(PkwdCountGraphic *graphic) {
 }
 
-ClActUnit *PkwdCountGraphic_GetClActUnit(PkwdCountGraphic *graphic) {
+CellActorUnit *PkwdCountGraphic_GetClActUnit(PkwdCountGraphic *graphic) {
     return PkwdCountClAct_GetUnit(&graphic->clact);
 }
 
@@ -222,6 +222,6 @@ static void PkwdCountClAct_VBlank(PkwdCountClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *PkwdCountClAct_GetUnit(PkwdCountClAct *clact) {
+static CellActorUnit *PkwdCountClAct_GetUnit(PkwdCountClAct *clact) {
     return clact->unit;
 }

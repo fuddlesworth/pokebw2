@@ -141,9 +141,9 @@ typedef struct {
     u8 slideWait;
     int unk48;
     BOOL sliding;
-    ClActor *icon;
-    ClActor *digits[3];
-    ClActor *frame;
+    CellActor *icon;
+    CellActor *digits[3];
+    CellActor *frame;
 } CtvtGamePlayer;
 
 struct CtvtGame {
@@ -223,26 +223,26 @@ struct CtvtGame {
     u32 unk524;
     // The palettes, characters and cells of the sub screen, then the main screen
     u32 clactRes[6];
-    ClActUnit *clactUnit;
-    ClActor *introActors[3];
-    ClActor *targetSigns[2];
-    ClActor *scoreFrame;
-    ClActor *hurrySign;
-    ClActor *pump;
-    ClActor *pumpBase;
-    ClActor *pumpAir;
-    ClActor *startSign;
-    ClActor *rightPuffs[3];
-    ClActor *leftPuffs[3];
-    ClActor *resultFrame;
-    ClActor *crown;
-    ClActor *crownSparkles[6];
-    ClActor *winBursts[2];
-    ClActor *winFlashes[2];
-    ClActor *winBanner;
-    ClActor *winGlow;
-    ClActor *rankSign;
-    ClActor *tryAgainSign;
+    CellActorUnit *clactUnit;
+    CellActor *introActors[3];
+    CellActor *targetSigns[2];
+    CellActor *scoreFrame;
+    CellActor *hurrySign;
+    CellActor *pump;
+    CellActor *pumpBase;
+    CellActor *pumpAir;
+    CellActor *startSign;
+    CellActor *rightPuffs[3];
+    CellActor *leftPuffs[3];
+    CellActor *resultFrame;
+    CellActor *crown;
+    CellActor *crownSparkles[6];
+    CellActor *winBursts[2];
+    CellActor *winFlashes[2];
+    CellActor *winBanner;
+    CellActor *winGlow;
+    CellActor *rankSign;
+    CellActor *tryAgainSign;
     G3DManager *g3d;
     u16 scenes[5];
     G3DCamera *camera;
@@ -276,7 +276,7 @@ static void CtvtGame_FreeGraphics(CtvtGame *game);
 static void CtvtGame_DrawTargets3D(CtvtGame *game);
 static void CtvtGame_Draw3D(CtvtGame *game);
 static void CtvtGame_VBlank(TCB *tcb, void *data);
-static void CtvtGame_DeleteActor(ClActor *actor);
+static void CtvtGame_DeleteActor(CellActor *actor);
 static void CtvtGame_InitBGs(CtvtGame *game, HeapID heapId);
 static void CtvtGame_FreeBGs(CtvtGame *game);
 static void CtvtGame_InitBG(const BGSetup *setup, u8 bg, u8 mode);
@@ -2702,7 +2702,7 @@ static void CtvtGame_VBlank(TCB *tcb, void *data) {
     ClActSys_VBlank();
 }
 
-static void CtvtGame_DeleteActor(ClActor *actor) {
+static void CtvtGame_DeleteActor(CellActor *actor) {
     if (actor != NULL) {
         ClActor_Delete(actor);
     }

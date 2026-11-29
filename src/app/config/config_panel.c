@@ -280,13 +280,13 @@ typedef struct {
 } ConfigPanelBg;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
     u32 palette;
     u32 chars;
     u32 cellAnims;
     u32 knobChars;
     u32 knobCellAnims;
-    ClActor *actors[ACTOR_COUNT];
+    CellActor *actors[ACTOR_COUNT];
     u16 frame;
 } ConfigPanelObj;
 
@@ -349,7 +349,7 @@ typedef struct {
     u16 textBg;
     u16 rowsBg;
     s32 cursor;
-    ClActor *actors[ITEM_COUNT];
+    CellActor *actors[ITEM_COUNT];
     s32 y;
     u32 repeat;
     u32 unk3C;
@@ -397,8 +397,8 @@ static void ConfigPanelGraphic_Exit(ConfigPanelGraphic *graphic);
 // (`overlays(140,167,...)`, really overlay 167's), and config_fixes.py can't resolve them in White 2, so the symbol
 // must exist for the link.
 void ConfigPanelGraphic_Main(ConfigPanelGraphic *graphic);
-static ClActor *ConfigPanelGraphic_GetActor(ConfigPanelGraphic *graphic, u32 index);
-static ClActUnit *ConfigPanelGraphic_GetUnit(ConfigPanelGraphic *graphic);
+static CellActor *ConfigPanelGraphic_GetActor(ConfigPanelGraphic *graphic, u32 index);
+static CellActorUnit *ConfigPanelGraphic_GetUnit(ConfigPanelGraphic *graphic);
 static BmpWin *ConfigPanelGraphic_GetWindow(ConfigPanelGraphic *graphic, u32 index);
 static void ConfigPanelGraphic_ResetPulse(ConfigPanelGraphic *graphic);
 static void ConfigPanelGraphic_VBlank(TCB *tcb, void *data);
@@ -414,8 +414,8 @@ static void ConfigPanelObj_Init(ConfigPanelObj *obj, const BGSysVRAMConfig *vram
 static void ConfigPanelObj_Exit(ConfigPanelObj *obj);
 static void ConfigPanelObj_Main(ConfigPanelObj *obj);
 static void ConfigPanelObj_VBlank(ConfigPanelObj *obj);
-static ClActor *ConfigPanelObj_GetActor(ConfigPanelObj *obj, u32 index);
-static ClActUnit *ConfigPanelObj_GetUnit(ConfigPanelObj *obj);
+static CellActor *ConfigPanelObj_GetActor(ConfigPanelObj *obj, u32 index);
+static CellActorUnit *ConfigPanelObj_GetUnit(ConfigPanelObj *obj);
 static void ConfigPanelUi_Init(ConfigPanelUi *ui, HeapID heapId);
 static void ConfigPanelUi_Exit(ConfigPanelUi *ui);
 static void ConfigPanelUi_Main(ConfigPanelUi *ui);
@@ -427,7 +427,7 @@ static void ConfigPanelMsg_Exit(ConfigPanelMsg *msg);
 static void ConfigPanelMsg_Print(ConfigPanelMsg *msg, u32 msgId, s32 wait, BOOL stream);
 static void ConfigPanelMsg_PrintFrom(ConfigPanelMsg *msg, MsgData *msgData, u32 msgId, s32 wait, BOOL stream);
 static BOOL ConfigPanelMsg_IsDone(ConfigPanelMsg *msg);
-static void ConfigPanelAppBar_Init(ConfigPanelAppBar *appBar, ClActUnit *unit, Font *font, PrintQueue *queue,
+static void ConfigPanelAppBar_Init(ConfigPanelAppBar *appBar, CellActorUnit *unit, Font *font, PrintQueue *queue,
                                    MsgData *msgData, AppTaskMenuRes *res, GameData *gameData, u16 heapId);
 static void ConfigPanelAppBar_Exit(ConfigPanelAppBar *appBar);
 static void ConfigPanelAppBar_Main(ConfigPanelAppBar *appBar, ConfigPanelUi *ui, ConfigPanelScroll *scroll);
@@ -669,11 +669,11 @@ void ConfigPanelGraphic_Main(ConfigPanelGraphic *graphic) {
     ConfigPanelBg_Main(&graphic->bg);
 }
 
-static ClActor *ConfigPanelGraphic_GetActor(ConfigPanelGraphic *graphic, u32 index) {
+static CellActor *ConfigPanelGraphic_GetActor(ConfigPanelGraphic *graphic, u32 index) {
     return ConfigPanelObj_GetActor(&graphic->obj, index);
 }
 
-static ClActUnit *ConfigPanelGraphic_GetUnit(ConfigPanelGraphic *graphic) {
+static CellActorUnit *ConfigPanelGraphic_GetUnit(ConfigPanelGraphic *graphic) {
     return ConfigPanelObj_GetUnit(&graphic->obj);
 }
 
@@ -930,11 +930,11 @@ static void ConfigPanelObj_VBlank(ConfigPanelObj *obj) {
     ClActSys_VBlank();
 }
 
-static ClActor *ConfigPanelObj_GetActor(ConfigPanelObj *obj, u32 index) {
+static CellActor *ConfigPanelObj_GetActor(ConfigPanelObj *obj, u32 index) {
     return obj->actors[index];
 }
 
-static ClActUnit *ConfigPanelObj_GetUnit(ConfigPanelObj *obj) {
+static CellActorUnit *ConfigPanelObj_GetUnit(ConfigPanelObj *obj) {
     return obj->unit;
 }
 
@@ -1091,7 +1091,7 @@ static BOOL ConfigPanelMsg_IsDone(ConfigPanelMsg *msg) {
     }
 }
 
-static void ConfigPanelAppBar_Init(ConfigPanelAppBar *appBar, ClActUnit *unit, Font *font, PrintQueue *queue,
+static void ConfigPanelAppBar_Init(ConfigPanelAppBar *appBar, CellActorUnit *unit, Font *font, PrintQueue *queue,
                                    MsgData *msgData, AppTaskMenuRes *res, GameData *gameData, u16 heapId) {
     MI_CpuFill8(appBar, 0, sizeof(ConfigPanelAppBar));
     appBar->button = BUTTON_NONE;

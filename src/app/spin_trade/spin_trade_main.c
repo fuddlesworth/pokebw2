@@ -376,7 +376,7 @@ typedef struct {
     u32 padding8;
     int count;
     SpinTradeMainWork *g2m;
-    ClActor *actor;
+    CellActor *actor;
 } SpinTradeCountdownTask;
 
 typedef struct {
@@ -449,7 +449,7 @@ struct SpinTradeMainWork {
     NNSG2dScreenData *screenData;
     NNSG2dCharacterData *charData;
     NNSG2dPaletteData *paletteData;
-    ClActUnit *clactUnit;
+    CellActorUnit *clactUnit;
     u32 chars;
     u32 palette;
     u32 cellAnims;

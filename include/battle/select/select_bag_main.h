@@ -167,8 +167,8 @@ struct BBagWork {
     BtlvFingerCursor *fingerCursor;                        // 0x14c  the catching demo's
     BagItem items[BBAG_POCKET_MAX][BBAG_ITEMS_PER_POCKET]; // 0x150  by battle pocket
     u8 padding390[0x90];                                   // 0x390  never accessed, the size of one more pocket
-    ClActUnit *actorUnit;                                  // 0x420
-    ClActor *actors[BBAG_ACTOR_MAX];                       // 0x424
+    CellActorUnit *actorUnit;                              // 0x420
+    CellActor *actors[BBAG_ACTOR_MAX];                     // 0x424
     BGWinFrame *buttons;                                   // 0x520
     u8 animSeq;                                            // 0x524
     u8 animCount;                                          // 0x525

@@ -21,7 +21,7 @@ extern const BGSysLCDConfig BR_GRAPHIC_LCD_CONFIG_3D;
 BrGraphic *BrGraphic_Init(u32 type, u32 displayLayout, HeapID heapId);
 void BrGraphic_Exit(BrGraphic *p_wk);
 void BrGraphic_Main(BrGraphic *p_wk);
-ClActUnit *BrGraphic_GetClunit(const BrGraphic *p_wk);
+CellActorUnit *BrGraphic_GetClunit(const BrGraphic *p_wk);
 // Releases the main screen's BGs to draw BG0 in 3D, and sets them up again
 void BrGraphic_StartMain3D(BrGraphic *p_wk, HeapID heapId);
 void BrGraphic_EndMain3D(BrGraphic *p_wk, HeapID heapId);

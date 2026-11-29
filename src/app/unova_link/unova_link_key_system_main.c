@@ -559,7 +559,7 @@ static void KeySystemClAct_FreeResources(KeySystemClAct *clact) {
     ClActSys_FreeCellAnims(clact->resources[KEY_SYSTEM_RESOURCE_ANIMATIONS]);
 }
 
-ClActor *KeySystemClAct_Create(KeySystemClAct *clact, u32 id, HeapID heapId) {
+CellActor *KeySystemClAct_Create(KeySystemClAct *clact, u32 id, HeapID heapId) {
     ClActorSetup setup;
     BOOL autoAnim = TRUE;
     BOOL visible = TRUE;
@@ -714,7 +714,7 @@ void KeySystemClAct_Delete(KeySystemClAct *clact, u32 id) {
     }
 }
 
-ClActor *KeySystemClAct_GetActor(KeySystemClAct *clact, u32 id) {
+CellActor *KeySystemClAct_GetActor(KeySystemClAct *clact, u32 id) {
     return clact->actors[id];
 }
 
@@ -722,7 +722,7 @@ u32 KeySystemClAct_GetResource(KeySystemClAct *clact, u32 id) {
     return clact->resources[id];
 }
 
-ClActUnit *KeySystemClAct_GetUnit(KeySystemClAct *clact) {
+CellActorUnit *KeySystemClAct_GetUnit(KeySystemClAct *clact) {
     return clact->unit;
 }
 

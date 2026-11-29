@@ -26,7 +26,7 @@ enum {
 
 struct TwoChoiceMenu {
     u16 heapId;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     Font *font;
     PrintQueue *queue;
     // The type of VRAM of the BGs and their palettes: 0 for the main screen, 4 for the sub screen
@@ -54,7 +54,7 @@ struct TwoChoiceMenu {
     u32 state;
     // TWO_CHOICE_MENU_FIRST, _SECOND or _NONE
     u32 result;
-    ClActor *actors[TWO_CHOICE_MENU_ACTORS];
+    CellActor *actors[TWO_CHOICE_MENU_ACTORS];
     UIObjRes objRes;
     // The choice that the cursor is on
     u32 cursor;
@@ -72,7 +72,7 @@ enum {
 
 // textBg is the BG of the text and priority its priority; the art is on the BG above it. Sub screen BGs are above 3
 TwoChoiceMenu *TwoChoiceMenu_Create(HeapID heapId, u32 textBg, u32 priority, u32 palette, u8 objPalette,
-                                    ClActUnit *unit, Font *font, PrintQueue *queue, u32 a8);
+                                    CellActorUnit *unit, Font *font, PrintQueue *queue, u32 a8);
 void TwoChoiceMenu_Free(TwoChoiceMenu *menu);
 // Opens the menu with the two choices
 void TwoChoiceMenu_Open(TwoChoiceMenu *menu, StrBuf *first, StrBuf *second);

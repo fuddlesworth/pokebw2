@@ -116,8 +116,8 @@ typedef struct {
 struct MedalInfoViewer {
     HeapID heapId;
     TCB *vblankTask;
-    ClActUnit *clActUnit;
-    ClActor *actors[MEDAL_INFO_ACTOR_COUNT];
+    CellActorUnit *clActUnit;
+    CellActor *actors[MEDAL_INFO_ACTOR_COUNT];
     // The graphics of the medal, and of the touch buttons
     MedalInfoClActRes res[2];
     // Whether the shown entry has a medal

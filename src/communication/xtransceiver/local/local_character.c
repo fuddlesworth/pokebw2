@@ -81,14 +81,14 @@ struct LocalTvtFace {
     u32 palette;
     u32 chars;
     u32 cellAnims;
-    ClActor *eyes;
-    ClActor *mouth;
+    CellActor *eyes;
+    CellActor *mouth;
     u16 talkTimer;
     u16 blinkTimer;
     BOOL talking;
     LocalTvtChara *chara;
     u16 heapId;
-    ClActor *objectActor;
+    CellActor *objectActor;
     u32 objectPalette;
     u32 objectChars;
     u32 objectCellAnims;
@@ -110,7 +110,7 @@ struct LocalTvtChara {
     u32 cursorPalette;
     u32 cursorChars;
     u32 cursorCellAnims;
-    ClActor *cursor;
+    CellActor *cursor;
     u16 heapId;
     BOOL visible;
     BOOL visibleChanged;

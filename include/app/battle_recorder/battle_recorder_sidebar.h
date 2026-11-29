@@ -11,7 +11,7 @@
 // The Battle Recorder's sidebars (br_sidebar.c), the strips along the edges of the screens that move between its
 // screens
 
-BrSidebar *BrSidebar_Init(ClActUnit *unit, BrFade *fade, BrRes *res, HeapID heapId);
+BrSidebar *BrSidebar_Init(CellActorUnit *unit, BrFade *fade, BrRes *res, HeapID heapId);
 void BrSidebar_Exit(BrSidebar *p_wk, BrRes *res);
 void BrSidebar_Main(BrSidebar *p_wk);
 // Slide the sidebars in and sway them, or slide them back out

@@ -22,7 +22,7 @@ typedef struct {
 } NationalPokedexAwardBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } NationalPokedexAwardClAct;
 
 typedef struct {
@@ -53,7 +53,7 @@ static void NationalPokedexAwardClAct_Init(NationalPokedexAwardClAct *clact, con
 static void NationalPokedexAwardClAct_Free(NationalPokedexAwardClAct *clact);
 static void NationalPokedexAwardClAct_Update(NationalPokedexAwardClAct *clact);
 static void NationalPokedexAwardClAct_VBlank(NationalPokedexAwardClAct *clact);
-static ClActUnit *NationalPokedexAwardClAct_GetUnit(NationalPokedexAwardClAct *clact);
+static CellActorUnit *NationalPokedexAwardClAct_GetUnit(NationalPokedexAwardClAct *clact);
 static void NationalPokedexAwardG3dSys_Init(NationalPokedexAwardG3dSys *g3d, HeapID heapId);
 static void NationalPokedexAwardG3dSys_Free(NationalPokedexAwardG3dSys *g3d);
 
@@ -155,7 +155,7 @@ void NationalPokedexAwardGraphic_Update(NationalPokedexAwardGraphic *graphic) {
     NationalPokedexAwardBG_Update(&graphic->bg);
 }
 
-ClActUnit *NationalPokedexAwardGraphic_GetClActUnit(NationalPokedexAwardGraphic *graphic) {
+CellActorUnit *NationalPokedexAwardGraphic_GetClActUnit(NationalPokedexAwardGraphic *graphic) {
     return NationalPokedexAwardClAct_GetUnit(&graphic->clact);
 }
 
@@ -223,7 +223,7 @@ static void NationalPokedexAwardClAct_VBlank(NationalPokedexAwardClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *NationalPokedexAwardClAct_GetUnit(NationalPokedexAwardClAct *clact) {
+static CellActorUnit *NationalPokedexAwardClAct_GetUnit(NationalPokedexAwardClAct *clact) {
     return clact->unit;
 }
 

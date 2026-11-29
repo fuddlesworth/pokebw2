@@ -16,6 +16,6 @@ WifiBattleMatchGraphic *WifiBattleMatchGraphic_Create(u32 layout, HeapID heapId)
 void WifiBattleMatchGraphic_Free(WifiBattleMatchGraphic *graphic);
 void WifiBattleMatchGraphic_Update(WifiBattleMatchGraphic *graphic);
 // The unit that the screens' cell actors are made in
-ClActUnit *WifiBattleMatchGraphic_GetClActUnit(WifiBattleMatchGraphic *graphic);
+CellActorUnit *WifiBattleMatchGraphic_GetClActUnit(WifiBattleMatchGraphic *graphic);
 
 #endif // POKEBW2_WIFI_BATTLE_MATCH_BATTLE_MATCH_GRAPHIC_H

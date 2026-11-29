@@ -13,7 +13,7 @@
 
 typedef struct {
     // Top left, bottom left, top right and bottom right
-    ClActor *corners[4];
+    CellActor *corners[4];
     u16 heapId;
     BOOL visible;
 } BAppCursor;
@@ -24,7 +24,7 @@ typedef struct {
 BAppCursor *BAppCursor_Create(HeapID heapId);
 void BAppCursor_Delete(BAppCursor *cursor);
 // The corners use the animation sequences 0 to 3 of the resources
-void BAppCursor_CreateActors(BAppCursor *cursor, ClActUnit *unit, u32 chars, u32 palette, u32 cellAnims);
+void BAppCursor_CreateActors(BAppCursor *cursor, CellActorUnit *unit, u32 chars, u32 palette, u32 cellAnims);
 void BAppCursor_DeleteActors(BAppCursor *cursor);
 void BAppCursor_SetVisible(BAppCursor *cursor, BOOL visible);
 // Puts the corners around the position, x and y being its center

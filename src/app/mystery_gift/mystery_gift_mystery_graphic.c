@@ -22,8 +22,8 @@ typedef struct {
 } MysteryGraphicBG;
 
 typedef struct {
-    ClActUnit *unit;
-    ClActRenderer *renderer;
+    CellActorUnit *unit;
+    CellActorRenderer *renderer;
 } MysteryGraphicClAct;
 
 typedef struct {
@@ -56,7 +56,7 @@ static void MysteryGraphicClAct_Init(MysteryGraphicClAct *clact, const BGSysVRAM
 static void MysteryGraphicClAct_Free(MysteryGraphicClAct *clact);
 static void MysteryGraphicClAct_Update(MysteryGraphicClAct *clact);
 static void MysteryGraphicClAct_VBlank(MysteryGraphicClAct *clact);
-static ClActUnit *MysteryGraphicClAct_GetUnit(MysteryGraphicClAct *clact);
+static CellActorUnit *MysteryGraphicClAct_GetUnit(MysteryGraphicClAct *clact);
 static void MysteryG3dSys_Init(MysteryG3dSys *g3d, HeapID heapId);
 static void MysteryG3dSys_Free(MysteryG3dSys *g3d);
 static void MysteryG3dSys_Begin(MysteryG3dSys *g3d);
@@ -193,7 +193,7 @@ void MysteryGraphic_EndFrame3D(MysteryGraphic *graphic) {
     MysteryG3dSys_End(&graphic->g3d);
 }
 
-ClActUnit *MysteryGraphic_GetClactUnit(MysteryGraphic *graphic) {
+CellActorUnit *MysteryGraphic_GetClactUnit(MysteryGraphic *graphic) {
     return MysteryGraphicClAct_GetUnit(&graphic->clact);
 }
 
@@ -279,7 +279,7 @@ static void MysteryGraphicClAct_VBlank(MysteryGraphicClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *MysteryGraphicClAct_GetUnit(MysteryGraphicClAct *clact) {
+static CellActorUnit *MysteryGraphicClAct_GetUnit(MysteryGraphicClAct *clact) {
     return clact->unit;
 }
 

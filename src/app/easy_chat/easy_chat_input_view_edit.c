@@ -59,9 +59,9 @@ struct PMSIVEdit {
     const PMSInputData *dwk;
     // The area's window on each screen
     BmpWin *win[2];
-    ClActor *cursor[2];
+    CellActor *cursor[2];
     // The actors that show number words, for each word place on each screen
-    ClActor *numberAct[2][2];
+    CellActor *numberAct[2][2];
     MsgData *msgData;
     StrBuf *str;
     BmpCursor *bmpCursor;
@@ -98,7 +98,7 @@ static u32 PMSIVEdit_ParserNext(PMSIVEditParser *parser, StrBuf *buf);
 static void PMSIVEdit_GetWordRectPos(const ClActorPos *pos, ClActorPos *out);
 static void PMSIVEdit_GetWordCursorPos(const ClActorPos *pos, ClActorPos *out);
 static void PMSIVEdit_ClearWord(BmpWin *win, const ClActorPos *pos);
-static void PMSIVEdit_PrintWord(PMSIVEdit *wk, BmpWin *win, const ClActorPos *pos, u16 word, ClActor *numberAct);
+static void PMSIVEdit_PrintWord(PMSIVEdit *wk, BmpWin *win, const ClActorPos *pos, u16 word, CellActor *numberAct);
 static void PMSIVEdit_SetCursorActive(PMSIVEdit *wk, BOOL active);
 static u32 PMSIVEdit_GetBGEngine(u32 bg);
 
@@ -496,7 +496,7 @@ static void PMSIVEdit_ClearWord(BmpWin *win, const ClActorPos *pos) {
     GFL_BitmapFillArea(BmpWin_GetBitmap(win), rectPos.x, rectPos.y, 96, 16, 14);
 }
 
-static void PMSIVEdit_PrintWord(PMSIVEdit *wk, BmpWin *win, const ClActorPos *pos, u16 word, ClActor *numberAct) {
+static void PMSIVEdit_PrintWord(PMSIVEdit *wk, BmpWin *win, const ClActorPos *pos, u16 word, CellActor *numberAct) {
     Font *font = PMSIView_GetFont(wk->vwk);
     ClActorPos rectPos;
     ClActorPos actPos;

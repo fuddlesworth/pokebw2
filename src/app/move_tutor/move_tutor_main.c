@@ -206,8 +206,8 @@ typedef struct {
     u32 palettes[RESOURCE_COUNT];
     u32 cellAnims[RESOURCE_COUNT];
     u32 paddingDC[RESOURCE_COUNT]; // Never read or written; a fourth resource array, which nothing loads
-    ClActUnit *unit;
-    ClActor *actors[ACTOR_COUNT];
+    CellActorUnit *unit;
+    CellActor *actors[ACTOR_COUNT];
     ArcTool *commonArc;
     // The type icons whose characters the next VBlank loads
     MoveTutorTypeIcon typeIcons[TYPE_ICON_COUNT];

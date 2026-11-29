@@ -36,11 +36,11 @@ struct PartySelectList {
     // Set when the team fails the regulation
     int partyIneligible;
     int bboxIneligible;
-    ClActUnit *unit;
-    ClActor *partyIcons[PARTY_SELECT_LIST_MAX];
-    ClActor *bboxIcons[PARTY_SELECT_LIST_MAX];
-    ClActor *partyItems[PARTY_SELECT_LIST_MAX];
-    ClActor *bboxItems[PARTY_SELECT_LIST_MAX];
+    CellActorUnit *unit;
+    CellActor *partyIcons[PARTY_SELECT_LIST_MAX];
+    CellActor *bboxIcons[PARTY_SELECT_LIST_MAX];
+    CellActor *partyItems[PARTY_SELECT_LIST_MAX];
+    CellActor *bboxItems[PARTY_SELECT_LIST_MAX];
     u16 iconPalette;
     u16 iconCells;
     u16 partyChars[PARTY_SELECT_LIST_MAX];

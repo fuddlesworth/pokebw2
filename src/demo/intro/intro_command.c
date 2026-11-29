@@ -60,7 +60,7 @@ struct IntroCmd {
     SaveControlIntr *saveTask;
     // The screen of the band, which INTRO_CMD_OPEN_BAND copies to BG 2 a few rows at a time
     u16 bandScreen[64 * 32];
-    ClActor *obj;
+    CellActor *obj;
     u32 objChars;
     u32 objPalette;
     u32 objCellAnims;

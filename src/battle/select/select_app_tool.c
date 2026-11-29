@@ -19,7 +19,7 @@ void BAppCursor_Delete(BAppCursor *cursor) {
     GFL_HeapFree(cursor);
 }
 
-void BAppCursor_CreateActors(BAppCursor *cursor, ClActUnit *unit, u32 chars, u32 palette, u32 cellAnims) {
+void BAppCursor_CreateActors(BAppCursor *cursor, CellActorUnit *unit, u32 chars, u32 palette, u32 cellAnims) {
     ClActorSetup setup;
     u32 i;
 

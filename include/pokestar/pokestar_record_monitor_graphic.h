@@ -16,6 +16,6 @@ void PkwdRecordMonitorGraphic_Update(PkwdRecordMonitorGraphic *graphic);
 // Empty: the template's screens with a 3D system draw between them
 void PkwdRecordMonitorGraphic_Begin3D(PkwdRecordMonitorGraphic *graphic);
 void PkwdRecordMonitorGraphic_End3D(PkwdRecordMonitorGraphic *graphic);
-ClActUnit *PkwdRecordMonitorGraphic_GetClActUnit(PkwdRecordMonitorGraphic *graphic);
+CellActorUnit *PkwdRecordMonitorGraphic_GetClActUnit(PkwdRecordMonitorGraphic *graphic);
 
 #endif // POKEBW2_POKESTAR_POKESTAR_RECORD_MONITOR_GRAPHIC_H

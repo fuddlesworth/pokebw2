@@ -68,7 +68,7 @@ struct BrPokeSearch {
     BrRes *res;
     BrBtn *btn;
     BrFade *fade;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     BmpOamSys *bmpoam;
     PrintQueue *que;
     BrMsgWin *msgwin[BR_POKESEARCH_LETTER_MAX];
@@ -114,7 +114,7 @@ static u16 *BrPokeSearch_CreateMonsList(PokeDexSave *pokedex, unsigned int lette
                                         HeapID heapId);
 static u16 *BrPokeSearch_LoadMonsTable(HeapID heapId, u32 *num);
 
-BrPokeSearch *BrPokeSearch_Init(PokeDexSave *pokedex, BrRes *res, ClActUnit *unit, BmpOamSys *bmpoam, BrFade *fade,
+BrPokeSearch *BrPokeSearch_Init(PokeDexSave *pokedex, BrRes *res, CellActorUnit *unit, BmpOamSys *bmpoam, BrFade *fade,
                                 BrBallEffect *ballMain, BrBallEffect *ballSub, HeapID heapId) {
     BrPokeSearch *p_wk;
     int i;

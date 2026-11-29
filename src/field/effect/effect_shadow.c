@@ -15,7 +15,7 @@
 typedef struct {
     FieldEffects *effects;
     VecFx32 scale;
-    BillboardActorSys *billboardActor;
+    BillboardActorSystem *billboardActor;
     BillboardActorScene *scene;
     u32 matIndex;
     FieldColorPostFX *postFx;

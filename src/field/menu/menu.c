@@ -80,7 +80,7 @@ typedef struct {
     // Where the cursor goes on the item
     u8 cursorX;
     u8 cursorY;
-    ClActor *icon;
+    CellActor *icon;
 } FieldMenuItem;
 
 struct FieldMenu {
@@ -113,10 +113,10 @@ struct FieldMenu {
     u32 commonPalette;
     u32 commonChars;
     u32 commonCellAnims;
-    ClActUnit *actUnit;
-    ClActRenderer *renderer;
-    ClActor *cursor;
-    ClActor *returnButton;
+    CellActorUnit *actUnit;
+    CellActorRenderer *renderer;
+    CellActor *cursor;
+    CellActor *returnButton;
     PrintQueue *printQueue;
     TCB *vblankTcb;
     u32 cursorFadeFrame;

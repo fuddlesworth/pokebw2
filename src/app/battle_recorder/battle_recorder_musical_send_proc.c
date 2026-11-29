@@ -71,7 +71,7 @@ const GameProcFunctions BR_MUSICAL_SEND_PROC_FUNCTIONS = {
 static BOOL BrMusicalSend_ProcInit(GameProc *proc, u32 *state, void *param, void *work) {
     BrMusicalSendProcParam *p = param;
     BrMusicalSendWork *wk;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     int i;
 
     GFL_OvlLoad(OVERLAY_ID(209));
@@ -359,7 +359,7 @@ static void BrMusicalSend_DeletePhoto(BrMusicalSendWork *wk, BrMusicalSendProcPa
 }
 
 static void BrMusicalSend_CreateButtons(BrMusicalSendWork *wk, BrMusicalSendProcParam *param) {
-    ClActUnit *unit;
+    CellActorUnit *unit;
     Font *font;
     MsgData *msg;
     int i;

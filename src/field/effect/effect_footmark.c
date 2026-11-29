@@ -18,7 +18,7 @@ enum {
 
 typedef struct {
     FieldEffects *effects;
-    BillboardActorSys *billboardActor;
+    BillboardActorSystem *billboardActor;
     u16 mats[FOOTMARK_TEXTURE_COUNT];
     // How far deep sand tracks sink
     fx32 sinkDepth;
@@ -195,7 +195,7 @@ static void FootmarkTask_Init(FieldEffectTask *task, void *work) {
 
 static void FootmarkTask_Delete(FieldEffectTask *task, void *work) {
     FootmarkTask *fmTask = work;
-    BillboardActorSys *billboardActor = fmTask->params.footmark->billboardActor;
+    BillboardActorSystem *billboardActor = fmTask->params.footmark->billboardActor;
 
     if (fmTask->actor != BILLBOARD_ACTOR_NONE) {
         BillboardActorSys_DeleteActors(billboardActor, fmTask->actor, 1);
@@ -206,7 +206,7 @@ static void FootmarkTask_Delete(FieldEffectTask *task, void *work) {
 static void FootmarkTask_Update(FieldEffectTask *task, void *work) {
     FootmarkTask *fmTask = work;
     u8 alpha;
-    BillboardActorSys *billboardActor;
+    BillboardActorSystem *billboardActor;
     BillboardActorScene *scene;
     u16 sceneActor;
 

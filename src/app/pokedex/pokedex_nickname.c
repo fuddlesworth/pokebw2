@@ -70,7 +70,7 @@ struct PokedexNickname {
     StrBuf *boxMessage;
     BoxSaveAccessor *boxes;
     u32 box;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     Font *font;
     PrintQueue *printQueue;
     GameData *gameData;
@@ -114,7 +114,7 @@ static const BtlvInputKeyStop sPokedexNicknameKeyStops[2] = {
 };
 
 PokedexNickname *PokedexNickname_Create(HeapID heapId, PartyPkm *pkm, StrBuf *boxMessage, BoxSaveAccessor *boxes,
-                                        u32 box, ClActUnit *unit, Font *font, PrintQueue *printQueue,
+                                        u32 box, CellActorUnit *unit, Font *font, PrintQueue *printQueue,
                                         GameData *gameData) {
     PokedexNickname *nickname = GFL_HeapAllocate(heapId, sizeof(PokedexNickname), FALSE, "zukan_nickname.c", 209);
     WordSet *wordSet;

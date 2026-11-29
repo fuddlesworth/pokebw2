@@ -123,7 +123,7 @@ typedef struct {
 
 // A note, which flies from the speaker, swaying
 typedef struct {
-    ClActor *actor;
+    CellActor *actor;
     u32 delay;
     VecFx32 position;
     VecFx32 velocity;
@@ -134,8 +134,8 @@ typedef struct {
 } MicTestNote;
 
 typedef struct {
-    ClActor *actors[ACTOR_COUNT];
-    ClActUnit *unit;
+    CellActor *actors[ACTOR_COUNT];
+    CellActorUnit *unit;
     u32 resources[12];
     MicTestNote notes[NOTE_COUNT];
     u32 spawnTimer;
@@ -213,7 +213,7 @@ static void MicTest_OnBufferFull(MICResult result, void *arg);
 static u32 MicTest_GetLevel(u8 peak);
 static BOOL MicTest_AreNotesFree(MicTestWork *wk);
 static BOOL MicTest_SpawnNote(MicTestWork *wk, u32 heapId, s16 x, s16 y, TCBManager *tcbManager);
-static void MicTestNote_Start(TCBManager *tcbManager, ClActor *actor, MicTestNote *note, s16 x, s16 y, fx32 speed,
+static void MicTestNote_Start(TCBManager *tcbManager, CellActor *actor, MicTestNote *note, s16 x, s16 y, fx32 speed,
                               int angle, int swayRadius, u32 delay);
 static void MicTestNote_Task(TCB *tcb, void *data);
 static void MicTest_StopNotes(MicTestWork *wk);
@@ -790,7 +790,7 @@ static BOOL MicTest_AreNotesFree(MicTestWork *wk) {
 }
 
 static BOOL MicTest_SpawnNote(MicTestWork *wk, u32 heapId, s16 x, s16 y, TCBManager *tcbManager) {
-    ClActor *actor = NULL;
+    CellActor *actor = NULL;
     MicTestNote *note = NULL;
     int i;
 
@@ -812,7 +812,7 @@ static BOOL MicTest_SpawnNote(MicTestWork *wk, u32 heapId, s16 x, s16 y, TCBMana
     return FALSE;
 }
 
-static void MicTestNote_Start(TCBManager *tcbManager, ClActor *actor, MicTestNote *note, s16 x, s16 y, fx32 speed,
+static void MicTestNote_Start(TCBManager *tcbManager, CellActor *actor, MicTestNote *note, s16 x, s16 y, fx32 speed,
                               int angle, int swayRadius, u32 delay) {
     MicTestNote *work;
 

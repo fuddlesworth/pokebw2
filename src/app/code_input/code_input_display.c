@@ -108,7 +108,7 @@ void CodeInDisp_AddCodeActors(CodeInWork *wk) {
     int i;
     int bar;
     int digit = 0;
-    ClActUnit *unit = wk->unit;
+    CellActorUnit *unit = wk->unit;
     ClActorSetup setup;
 
     setup.x = 0;
@@ -142,7 +142,7 @@ void CodeInDisp_AddCodeActors(CodeInWork *wk) {
 }
 
 void CodeInDisp_AddCursorActors(CodeInWork *wk) {
-    ClActUnit *unit = wk->unit;
+    CellActorUnit *unit = wk->unit;
     ClActorSetup setup;
 
     setup.x = 0;
@@ -181,7 +181,7 @@ void CodeInDisp_AddCursorActors(CodeInWork *wk) {
 }
 
 void CodeInDisp_AddButtonActors(CodeInWork *wk) {
-    ClActUnit *unit = wk->unit;
+    CellActorUnit *unit = wk->unit;
     ClActorSetup setup;
     ClActorPos pos;
 
@@ -211,7 +211,7 @@ void CodeInDisp_SetCursorVisible(CodeInWork *wk, int cursor, BOOL visible) {
 // Puts the code's cursor under a digit
 void CodeInDisp_SetCodeCursor(CodeInWork *wk, int digit) {
     ClActorPos pos;
-    ClActor *actor = wk->code[digit].actor;
+    CellActor *actor = wk->code[digit].actor;
 
     wk->cur[CODEIN_CURSOR_CODE].state = digit;
     ClActor_GetSurfacePos(actor, &pos, 0);

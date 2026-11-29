@@ -137,10 +137,10 @@ struct PStatusWork {
     PStaRibbonWork *ribbon;
     u32 clResources[PSTA_RES_COUNT];
     u32 typeIconChars[PSTA_TYPE_COUNT];
-    ClActUnit *actorUnit;
-    ClActor *buttons[PSTA_BUTTON_COUNT];
-    ClActor *typeIcons[2];
-    ClActor *pressedButton;
+    CellActorUnit *actorUnit;
+    CellActor *buttons[PSTA_BUTTON_COUNT];
+    CellActor *typeIcons[2];
+    CellActor *pressedButton;
     u16 plttAnimPhase;
     // Six colors are copied here from OBJ palette RAM at the start, which runs over into cursorPltt. Never read
     u16 cursorPlttSrc[4];
@@ -233,7 +233,7 @@ void PStaSkill_UnloadForget(PStatusWork *wk, PStaSkillWork *skill);
 void PStaSkill_ClearForget(PStatusWork *wk, PStaSkillWork *skill);
 
 // p_sta_oam.c
-PStaOam *PStaOam_Create(HeapID heapId, ClActUnit *unit);
+PStaOam *PStaOam_Create(HeapID heapId, CellActorUnit *unit);
 void PStaOam_Free(PStaOam *oam);
 PStaOamActor *PStaOam_CreateActor(PStaOam *oam, const PStaOamSetup *setup);
 void PStaOam_FreeActor(PStaOamActor *actor);

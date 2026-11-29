@@ -26,7 +26,7 @@ enum {
 };
 
 struct WF2DMAP_SCRDRAW {
-    ClActRenderer *renderer;
+    CellActorRenderer *renderer;
     void *unused;
     void *scrnBuff;
     NNSG2dScreenData *scrn;
@@ -51,7 +51,7 @@ static u32 WF2DMAP_SCRDrawSysScrnTypeGet(u32 width, u32 height);
 static const void *WF2DMAP_SCRDrawSysBlockBuffGet(const void *buff, u8 blockX, u8 blockY, u32 type, u8 width, u8 height,
                                                   WF2DMAP_SCRDRAWSIZE *size);
 
-WF2DMAP_SCRDRAW *WF2DMAP_SCRDrawSysInit(ClActRenderer *renderer, void *unused, const WF2DMAP_SCRDRAWINIT *init,
+WF2DMAP_SCRDRAW *WF2DMAP_SCRDrawSysInit(CellActorRenderer *renderer, void *unused, const WF2DMAP_SCRDRAWINIT *init,
                                         u32 heapId) {
     WF2DMAP_SCRDRAW *sys;
 

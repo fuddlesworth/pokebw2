@@ -22,7 +22,7 @@ typedef struct {
 } PkwdRecordMonitorBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } PkwdRecordMonitorClAct;
 
 struct PkwdRecordMonitorGraphic {
@@ -49,7 +49,7 @@ static void PkwdRecordMonitorClAct_Init(PkwdRecordMonitorClAct *clact, const BGS
 static void PkwdRecordMonitorClAct_Free(PkwdRecordMonitorClAct *clact);
 static void PkwdRecordMonitorClAct_Update(PkwdRecordMonitorClAct *clact);
 static void PkwdRecordMonitorClAct_VBlank(PkwdRecordMonitorClAct *clact);
-static ClActUnit *PkwdRecordMonitorClAct_GetUnit(PkwdRecordMonitorClAct *clact);
+static CellActorUnit *PkwdRecordMonitorClAct_GetUnit(PkwdRecordMonitorClAct *clact);
 
 static const BGSysLCDConfig sPkwdRecordMonitorLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
                                                             GX_BG0_AS_2D };
@@ -150,7 +150,7 @@ void PkwdRecordMonitorGraphic_Begin3D(PkwdRecordMonitorGraphic *graphic) {
 void PkwdRecordMonitorGraphic_End3D(PkwdRecordMonitorGraphic *graphic) {
 }
 
-ClActUnit *PkwdRecordMonitorGraphic_GetClActUnit(PkwdRecordMonitorGraphic *graphic) {
+CellActorUnit *PkwdRecordMonitorGraphic_GetClActUnit(PkwdRecordMonitorGraphic *graphic) {
     return PkwdRecordMonitorClAct_GetUnit(&graphic->clact);
 }
 
@@ -218,6 +218,6 @@ static void PkwdRecordMonitorClAct_VBlank(PkwdRecordMonitorClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *PkwdRecordMonitorClAct_GetUnit(PkwdRecordMonitorClAct *clact) {
+static CellActorUnit *PkwdRecordMonitorClAct_GetUnit(PkwdRecordMonitorClAct *clact) {
     return clact->unit;
 }

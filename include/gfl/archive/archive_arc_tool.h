@@ -15,7 +15,7 @@ void GFL_ArcSysInit(const char **paths, u32 count);
 ArcTool *GFL_ArcSysCreateFileHandle(u32 arcId, HeapID heapId);
 ArcTool *GFL_ArcSysCreateMemoryHandle(void *data, u32 size, HeapID heapId);
 // Reads a file of the archive at path into a new allocation
-void *GFL_ArcSysReadHeapNewDirect(const char *path, u32 fileId, HeapID heapId);
+void *GFL_ArcSystemReadHeapNewDirect(const char *path, u32 fileId, HeapID heapId);
 u32 GFL_ArcSysGetDataLength(u32 arcId, u32 fileId);
 void GFL_ArcToolCopyDataOfs(ArcTool *handle, u32 fileId, u32 *offset);
 u32 GFL_ArcToolGetDataMax(ArcTool *handle);

@@ -17,6 +17,6 @@ void TDownloadGraphic_Main(TDownloadGraphic *graphic);
 // Begin and end the frame's 3D, which the screen doesn't draw
 void TDownloadGraphic_Begin3D(TDownloadGraphic *graphic);
 void TDownloadGraphic_End3D(TDownloadGraphic *graphic);
-ClActUnit *TDownloadGraphic_GetClActUnit(TDownloadGraphic *graphic);
+CellActorUnit *TDownloadGraphic_GetClActUnit(TDownloadGraphic *graphic);
 
 #endif // POKEBW2_TOURNAMENT_WORLD_TOURNAMENT_WORLD_TOURNAMENT_DOWNLOAD_GRAPHIC_H

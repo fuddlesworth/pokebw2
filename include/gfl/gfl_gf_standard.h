@@ -32,12 +32,12 @@ u16 crypt_SAV_BVideo_MG_misc_data(u32 *seed);
 // Assertions (assert.c), and printing their messages (debug_print.c), names the ROM does not embed. A failed one calls
 // the fail callback; debug builds show the message on the main screen through the handlers, which this build stores
 // without calling
-typedef void (*AssertInitFunc)(void);
-typedef void (*AssertPrintFunc)(const char *message);
-typedef void (*AssertFinishFunc)(void);
+typedef void (*AssertInitFunction)(void);
+typedef void (*AssertPrintFunction)(const char *message);
+typedef void (*AssertFinishFunction)(void);
 typedef void (*AssertFailCallback)(void);
 
-void GFL_DebugSetAssertHandlers(AssertInitFunc init, AssertPrintFunc print, AssertFinishFunc finish);
+void GFL_DebugSetAssertHandlers(AssertInitFunction init, AssertPrintFunction print, AssertFinishFunction finish);
 void GFL_DebugSetAssertFailCallback(AssertFailCallback callback);
 // Handlers that print to BG 0 of the main engine and stop the game
 void GFL_DebugPrintCreateSurface(void);

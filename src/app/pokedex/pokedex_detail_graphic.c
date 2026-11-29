@@ -20,7 +20,7 @@ typedef struct {
 } PokedexDetailBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } PokedexDetailClAct;
 
 typedef struct {
@@ -44,7 +44,7 @@ static void PokedexDetailClAct_Init(PokedexDetailClAct *clact, const BGSysVRAMCo
 static void PokedexDetailClAct_Free(PokedexDetailClAct *clact);
 static void PokedexDetailClAct_Update(PokedexDetailClAct *clact);
 static void PokedexDetailClAct_VBlank(PokedexDetailClAct *clact);
-static ClActUnit *PokedexDetailClAct_GetUnit(PokedexDetailClAct *clact);
+static CellActorUnit *PokedexDetailClAct_GetUnit(PokedexDetailClAct *clact);
 static void PokedexDetailG3dSys_Init(PokedexDetailG3dSys *g3d, HeapID heapId);
 static void PokedexDetailG3dSys_Free(PokedexDetailG3dSys *g3d);
 static void PokedexDetailG3dSys_Begin(PokedexDetailG3dSys *g3d);
@@ -190,7 +190,7 @@ void PokedexDetailGraphic_End3D(PokedexDetailGraphic *graphic) {
     }
 }
 
-ClActUnit *PokedexDetailGraphic_GetClActUnit(PokedexDetailGraphic *graphic) {
+CellActorUnit *PokedexDetailGraphic_GetClActUnit(PokedexDetailGraphic *graphic) {
     return PokedexDetailClAct_GetUnit(&graphic->clact);
 }
 
@@ -270,7 +270,7 @@ static void PokedexDetailClAct_VBlank(PokedexDetailClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *PokedexDetailClAct_GetUnit(PokedexDetailClAct *clact) {
+static CellActorUnit *PokedexDetailClAct_GetUnit(PokedexDetailClAct *clact) {
     return clact->unit;
 }
 

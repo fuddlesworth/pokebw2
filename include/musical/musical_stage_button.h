@@ -22,7 +22,7 @@ struct StaActButton {
     // Whether a prop was touched and its use not yet started
     BOOL pressed;
     u32 selected;
-    ClActUnit *clactUnit;
+    CellActorUnit *clactUnit;
     // The button's, the prop's and the touch effect's resources
     u32 palettes[3];
     u32 chars[3];
@@ -30,9 +30,9 @@ struct StaActButton {
     // Whether each hand's prop was used
     BOOL used[2];
     u16 itemIds[2];
-    ClActor *buttons[2];
-    ClActor *items[2];
-    ClActor *effect;
+    CellActor *buttons[2];
+    CellActor *items[2];
+    CellActor *effect;
 };
 
 StaActButton *StaActButton_InitSystem(HeapID heapId, StaActing *stage, MusicalPoke *poke);

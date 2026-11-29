@@ -27,7 +27,7 @@ struct PokemonTrade3DWork {
     BOOL cameraPosDone;
     BOOL cameraTargetDone;
     // The sprite of the demo's scenes
-    ClActor *actor;
+    CellActor *actor;
     void *resource;
     u8 paddingB8[2];
     HeapID heapId;

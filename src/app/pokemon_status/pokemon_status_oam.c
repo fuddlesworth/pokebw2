@@ -27,14 +27,14 @@ enum {
 };
 
 struct PStaOam {
-    ClActUnit *unit;
+    CellActorUnit *unit;
     HeapID heapId;
     u32 cellAnims[CELL_MAPPING_COUNT];
 };
 
 struct PStaOamActor {
     GFLBitmap *bitmap;
-    ClActor *actors[OAM_CELL_COUNT];
+    CellActor *actors[OAM_CELL_COUNT];
     u32 vramType;
     u32 chars[OAM_CELL_COUNT];
     u16 surface;
@@ -45,7 +45,7 @@ struct PStaOamActor {
 static u32 PStaOam_LoadCellAnims(PStaOam *oam, u32 vramType, ArcTool *arc);
 static void PStaOam_FreeCellAnims(PStaOam *oam);
 
-PStaOam *PStaOam_Create(HeapID heapId, ClActUnit *unit) {
+PStaOam *PStaOam_Create(HeapID heapId, CellActorUnit *unit) {
     PStaOam *oam = GFL_HeapAllocate(heapId, sizeof(PStaOam), TRUE, "p_sta_oam.c", 93);
     int i;
 

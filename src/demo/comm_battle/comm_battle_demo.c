@@ -190,7 +190,7 @@ typedef struct {
     u8 index;
     u8 pkmCount;
     u8 ballCount;
-    ClActor *actors[BALL_MAX];
+    CellActor *actors[BALL_MAX];
     u32 timer;
     u8 started;
     const u8 *states;
@@ -216,8 +216,8 @@ typedef struct {
     CommBtlDemoObj *obj;
     CommBtlDemoG3D *g3d;
     u16 counts[SIDE_COUNT];
-    ClActor *countActors[SIDE_COUNT];
-    ClActor *labels[LABEL_COUNT];
+    CellActor *countActors[SIDE_COUNT];
+    CellActor *labels[LABEL_COUNT];
     u16 timer;
     u8 type;
 } CommBtlDemoResult;
@@ -294,8 +294,8 @@ static void CommBtlDemoResult_Update(CommBtlDemoResult *result);
 static void CommBtlDemoResult_ShowLabel(CommBtlDemoResult *result, u32 label, u32 kind);
 static void CommBtlDemoObj_Init(CommBtlDemoObj *obj, CommBtlDemoGraphic *graphic, HeapID heapId);
 static void CommBtlDemoObj_Free(CommBtlDemoObj *obj);
-static ClActor *CommBtlDemoObj_CreateActor(CommBtlDemoObj *obj, s16 x, s16 y, u16 anim);
-static ClActor *CommBtlDemoObj_CreateCount(CommBtlDemoObj *obj, u32 side, u8 count);
+static CellActor *CommBtlDemoObj_CreateActor(CommBtlDemoObj *obj, s16 x, s16 y, u16 anim);
+static CellActor *CommBtlDemoObj_CreateCount(CommBtlDemoObj *obj, u32 side, u8 count);
 static void CommBtlDemoG3D_Init(CommBtlDemoG3D *g3d, CommBtlDemoGraphic *graphic, HeapID heapId);
 static void CommBtlDemoG3D_Free(CommBtlDemoG3D *g3d);
 static void CommBtlDemoG3D_Draw(CommBtlDemoG3D *g3d);
@@ -1312,15 +1312,15 @@ static void CommBtlDemoObj_Free(CommBtlDemoObj *obj) {
     UIObjRes_Free(&obj->res);
 }
 
-static ClActor *CommBtlDemoObj_CreateActor(CommBtlDemoObj *obj, s16 x, s16 y, u16 anim) {
+static CellActor *CommBtlDemoObj_CreateActor(CommBtlDemoObj *obj, s16 x, s16 y, u16 anim) {
     return UIObjRes_CreateActor(&obj->res, CommBtlDemoGraphic_GetClActUnit(obj->graphic), x, y, anim, obj->heapId);
 }
 
 // The number of Pokémon a side has left, hidden until the balls have shown what became of them
-static ClActor *CommBtlDemoObj_CreateCount(CommBtlDemoObj *obj, u32 side, u8 count) {
+static CellActor *CommBtlDemoObj_CreateCount(CommBtlDemoObj *obj, u32 side, u8 count) {
     s16 x;
     s16 y;
-    ClActor *actor;
+    CellActor *actor;
 
     if (side == 0) {
         x = 206;

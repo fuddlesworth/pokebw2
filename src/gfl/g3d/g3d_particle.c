@@ -64,7 +64,7 @@ static u32 Particle_AllocPlttFrm(u32 size, BOOL is4pltt);
 static u32 Particle_AllocPlttLnk(u32 size, BOOL is4pltt);
 
 static const VecFx32 sUnitScale = { FX32_ONE, FX32_ONE, FX32_ONE };
-static const VecFx32 sDefaultCameraPos = { 0, 0, 4 * FX32_ONE };
+static const VecFx32 sDefaultCameraPosition = { 0, 0, 4 * FX32_ONE };
 static const VecFx32 sDefaultCameraUp = { 0, FX32_ONE, 0 };
 static const VecFx32 sDefaultCameraTarget = { 0, 0, 0 };
 static const SPLAllocFunc sAllocFuncs[PARTICLE_SYSTEM_MAX] = {
@@ -111,7 +111,7 @@ ParticleSystem *Particle_CreateSystemEx(void *work, u32 size, BOOL camera, u32 f
     }
     system = GFL_HeapAllocate(heapId, sizeof(ParticleSystem), FALSE, "particle.c", 285);
     MI_CpuFill8(system, 0, sizeof(ParticleSystem));
-    system->cameraPos = sDefaultCameraPos;
+    system->cameraPos = sDefaultCameraPosition;
     system->cameraUp = sDefaultCameraUp;
     system->cameraTarget = sDefaultCameraTarget;
     system->extResource = FALSE;
@@ -273,27 +273,27 @@ void Particle_SetResource(ParticleSystem *system, void *resource, BOOL immediate
     int release;
     int i;
 
-    release = GFL_G3DSysUsesFrmTexVramMgr() == TRUE ? PARTICLE_VRAM_TEX_FRM : PARTICLE_VRAM_TEX_LNK;
-    release |= GFL_G3DSysUsesFrmPlttVramMgr() == TRUE ? PARTICLE_VRAM_PLTT_FRM : PARTICLE_VRAM_PLTT_LNK;
+    release = GFL_G3DSystemUsesFrmTexVramManager() == TRUE ? PARTICLE_VRAM_TEX_FRM : PARTICLE_VRAM_TEX_LNK;
+    release |= GFL_G3DSystemUsesFrmPlttVramManager() == TRUE ? PARTICLE_VRAM_PLTT_FRM : PARTICLE_VRAM_PLTT_LNK;
     system->vramRelease = release;
     if (release & PARTICLE_VRAM_TEX_FRM) {
         NNS_GfdGetFrmTexVramState(&system->texState);
-        system->texAllocFunc = Particle_AllocTexFrm;
+        system->texAllocFunction = Particle_AllocTexFrm;
     } else if (release & PARTICLE_VRAM_TEX_LNK) {
         for (i = 0; i < PARTICLE_VRAM_KEY_MAX; i++) {
             system->texKeys[i] = 0;
         }
-        system->texAllocFunc = Particle_AllocTexLnk;
+        system->texAllocFunction = Particle_AllocTexLnk;
         system->texKeyCount = 0;
     }
     if (release & PARTICLE_VRAM_PLTT_FRM) {
         NNS_GfdGetFrmPlttVramState(&system->plttState);
-        system->palAllocFunc = Particle_AllocPlttFrm;
+        system->paletteAllocFunction = Particle_AllocPlttFrm;
     } else if (release & PARTICLE_VRAM_PLTT_LNK) {
         for (i = 0; i < PARTICLE_VRAM_KEY_MAX; i++) {
             system->plttKeys[i] = 0;
         }
-        system->palAllocFunc = Particle_AllocPlttLnk;
+        system->paletteAllocFunction = Particle_AllocPlttLnk;
         system->plttKeyCount = 0;
     }
     system->resource = resource;
@@ -316,15 +316,15 @@ void Particle_SetResourceNoUpload(ParticleSystem *system, void *resource) {
 
 void Particle_UploadResource(ParticleSystem *system) {
     sParticle->uploading = system;
-    if (system->texAllocFunc == NULL) {
+    if (system->texAllocFunction == NULL) {
         SPLManager_UploadTextures(system->manager);
     } else {
-        SPLManager_UploadTexturesEx(system->manager, system->texAllocFunc);
+        SPLManager_UploadTexturesEx(system->manager, system->texAllocFunction);
     }
-    if (system->palAllocFunc == NULL) {
+    if (system->paletteAllocFunction == NULL) {
         SPLManager_UploadPalettes(system->manager);
     } else {
-        SPLManager_UploadPalettesEx(system->manager, system->palAllocFunc);
+        SPLManager_UploadPalettesEx(system->manager, system->paletteAllocFunction);
     }
     sParticle->uploading = NULL;
 }
@@ -453,7 +453,7 @@ void Particle_SetCamera(ParticleSystem *system, G3DCameraProjection *projection,
     system->unk24.z = 0;
     system->cameraFov = fov;
     if (position == NULL) {
-        position = &sDefaultCameraPos;
+        position = &sDefaultCameraPosition;
     }
     if (upVector == NULL) {
         upVector = &sDefaultCameraUp;

@@ -16,6 +16,6 @@ void WbtListGraphic_Update(WbtListGraphic *graphic);
 // Around the frame's 3D drawing, of which the screen has none
 void WbtListGraphic_Begin3D(WbtListGraphic *graphic);
 void WbtListGraphic_End3D(WbtListGraphic *graphic);
-ClActUnit *WbtListGraphic_GetClActUnit(WbtListGraphic *graphic);
+CellActorUnit *WbtListGraphic_GetClActUnit(WbtListGraphic *graphic);
 
 #endif // POKEBW2_TOURNAMENT_WORLD_TOURNAMENT_WORLD_TOURNAMENT_LIST_GRAPHIC_H

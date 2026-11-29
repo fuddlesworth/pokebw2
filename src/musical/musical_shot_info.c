@@ -75,11 +75,11 @@ struct MusShotInfo {
     AppTaskMenuRes *menuRes;
     // Overlay 211's communication work, or NULL
     MusCommWork *comm;
-    ClActUnit *clactUnit;
+    CellActorUnit *clactUnit;
     u32 returnPalette;
     u32 returnChars;
     u32 returnCellAnims;
-    ClActor *returnButton;
+    CellActor *returnButton;
 };
 
 static void MusShotInfo_InitGraphics(MusShotInfo *info);

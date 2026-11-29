@@ -12,7 +12,7 @@ struct TCBEx {
     u32 priority;
     // Allocated data, or NULL for the data that follows the task
     void *data;
-    TCBExFunc func;
+    TCBExFunction func;
 };
 
 struct TCBExManager {
@@ -30,19 +30,19 @@ struct TCBExManager {
     TCBEx *ready;
 };
 
-static TCBEx *GFL_TCBExMgrGetTask(TCBExManager *manager, u32 index);
-static TCBEx *GFL_TCBExMgrGetReadyTask(TCBExManager *manager);
-static void GFL_TCBExMgrNotifyReadyTask(TCBExManager *manager, TCBEx *task);
-static void GFL_TCBExMgrInitTask(TCBExManager *manager, TCBEx *task);
+static TCBEx *GFL_TCBExManagerGetTask(TCBExManager *manager, u32 index);
+static TCBEx *GFL_TCBExManagerGetReadyTask(TCBExManager *manager);
+static void GFL_TCBExManagerNotifyReadyTask(TCBExManager *manager, TCBEx *task);
+static void GFL_TCBExManagerInitTask(TCBExManager *manager, TCBEx *task);
 static void GFL_TCBExRemove(TCBEx *task);
 static void *GFL_TCBExGetDataCore(TCBEx *task);
-static void GFL_TCBExMgrInitTasks(TCBExManager *manager);
+static void GFL_TCBExManagerInitTasks(TCBExManager *manager);
 
-static TCBEx *GFL_TCBExMgrGetTask(TCBExManager *manager, u32 index) {
+static TCBEx *GFL_TCBExManagerGetTask(TCBExManager *manager, u32 index) {
     return (TCBEx *)((u8 *)manager->tasks + index * (manager->dataSize + sizeof(TCBEx)));
 }
 
-static TCBEx *GFL_TCBExMgrGetReadyTask(TCBExManager *manager) {
+static TCBEx *GFL_TCBExManagerGetReadyTask(TCBExManager *manager) {
     TCBEx *task = manager->ready;
 
     if (task == NULL) {
@@ -55,7 +55,7 @@ static TCBEx *GFL_TCBExMgrGetReadyTask(TCBExManager *manager) {
     return task;
 }
 
-static void GFL_TCBExMgrNotifyReadyTask(TCBExManager *manager, TCBEx *task) {
+static void GFL_TCBExManagerNotifyReadyTask(TCBExManager *manager, TCBEx *task) {
     TCBEx *ready = manager->ready;
 
     task->prev = NULL;
@@ -66,7 +66,7 @@ static void GFL_TCBExMgrNotifyReadyTask(TCBExManager *manager, TCBEx *task) {
     manager->ready = task;
 }
 
-static void GFL_TCBExMgrInitTask(TCBExManager *manager, TCBEx *task) {
+static void GFL_TCBExManagerInitTask(TCBExManager *manager, TCBEx *task) {
     task->manager = manager;
     task->prev = &manager->head;
     task->next = &manager->head;
@@ -82,7 +82,7 @@ static void GFL_TCBExRemove(TCBEx *task) {
     }
     task->prev->next = task->next;
     task->next->prev = task->prev;
-    GFL_TCBExMgrNotifyReadyTask(task->manager, task);
+    GFL_TCBExManagerNotifyReadyTask(task->manager, task);
 }
 
 static void *GFL_TCBExGetDataCore(TCBEx *task) {
@@ -94,14 +94,14 @@ static void *GFL_TCBExGetDataCore(TCBEx *task) {
     return data;
 }
 
-static void GFL_TCBExMgrInitTasks(TCBExManager *manager) {
+static void GFL_TCBExManagerInitTasks(TCBExManager *manager) {
     u32 i;
 
     for (i = 0; i < manager->count; i++) {
-        TCBEx *task = GFL_TCBExMgrGetTask(manager, i);
+        TCBEx *task = GFL_TCBExManagerGetTask(manager, i);
 
-        GFL_TCBExMgrInitTask(manager, task);
-        GFL_TCBExMgrNotifyReadyTask(manager, task);
+        GFL_TCBExManagerInitTask(manager, task);
+        GFL_TCBExManagerNotifyReadyTask(manager, task);
     }
 }
 
@@ -116,8 +116,8 @@ TCBExManager *GFL_TCBExMgrCreate(HeapID heapId, HeapID dataHeapId, u32 count, u3
     dataSize = (dataSize + 3) & ~3;
     manager->tasks = GFL_HeapAllocate(heapId, (dataSize + sizeof(TCBEx)) * count, FALSE, "tcbl.c", 207);
     manager->ready = NULL;
-    GFL_TCBExMgrInitTasks(manager);
-    GFL_TCBExMgrInitTask(manager, &manager->head);
+    GFL_TCBExManagerInitTasks(manager);
+    GFL_TCBExManagerInitTask(manager, &manager->head);
     manager->current = NULL;
     return manager;
 }
@@ -167,12 +167,12 @@ void GFL_TCBExRequestEnd(TCBEx *task) {
     }
 }
 
-TCBEx *GFL_TCBExMgrAddTask(TCBExManager *manager, TCBExFunc func, u32 dataSize, u32 priority) {
+TCBEx *GFL_TCBExMgrAddTask(TCBExManager *manager, TCBExFunction func, u32 dataSize, u32 priority) {
     TCBEx *task;
     TCBEx *it;
     TCBEx *head = &manager->head;
 
-    task = GFL_TCBExMgrGetReadyTask(manager);
+    task = GFL_TCBExManagerGetReadyTask(manager);
     if (task == NULL) {
         return NULL;
     }

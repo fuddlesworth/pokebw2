@@ -709,7 +709,7 @@ static void DigitalCardCheck_CreateCard(DigitalCardCheck *check) {
     Regulation *regulation;
     RecordSave *record;
     PlayerInfo *playerInfo;
-    ClActUnit *link;
+    CellActorUnit *link;
 
     if (check->card != NULL) {
         return;

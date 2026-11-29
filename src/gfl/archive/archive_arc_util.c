@@ -9,19 +9,19 @@
 #include "nitro/os.h"
 #include "nnsys/g2d.h"
 
-typedef void (*VramLoadFunc)(const void *src, u32 offset, u32 size);
+typedef void (*VramLoadFunction)(const void *src, u32 offset, u32 size);
 
-static u32 GFL_BGSysLoadNCGRStaticCore(void *file, u32 bg, u32 offset, u32 size, BOOL compressed);
-static u32 GFL_BGSysLoadNCGRDynamicCore(void *file, u32 bg, u32 size);
+static u32 GFL_BGSystemLoadNCGRStaticCore(void *file, u32 bg, u32 offset, u32 size, BOOL compressed);
+static u32 GFL_BGSystemLoadNCGRDynamicCore(void *file, u32 bg, u32 size);
 static u32 unpackAndLoadOBJChar(void *file, u32 engine, u32 offset, u32 size);
-static void GFL_BGSysLoadNSCR(void *file, u32 bg, u32 offset, u32 palOffset, u32 size, BOOL async);
-static void GFL_BGSysLoadNCLR(void *file, u32 type, u32 srcOffset, u32 offset, u32 size);
+static void GFL_BGSystemLoadNSCR(void *file, u32 bg, u32 offset, u32 palOffset, u32 size, BOOL async);
+static void GFL_BGSystemLoadNCLR(void *file, u32 type, u32 srcOffset, u32 offset, u32 size);
 
 // The unused image-loader table belongs here by adjacency to the related OBJ and palette dispatch tables.
 // Its descriptive name, source ownership and per-function IPA setting are inferred from the ROM layout.
-typedef void (*ImageLoadFunc)(const NNSG2dCharacterData *data, u32 baseAddr, NNS_G2D_VRAM_TYPE type,
-                              NNSG2dImageProxy *proxy);
-static const ImageLoadFunc sOBJImageLoadFuncs[] = {
+typedef void (*ImageLoadFunction)(const NNSG2dCharacterData *data, u32 baseAddr, NNS_G2D_VRAM_TYPE type,
+                                  NNSG2dImageProxy *proxy);
+static const ImageLoadFunction sOBJImageLoadFuncs[] = {
     NNS_G2dLoadImage1DMapping,
     NNS_G2dLoadImage2DMapping,
     NNS_G2dLoadImage1DMapping,
@@ -31,16 +31,16 @@ static const ImageLoadFunc sOBJImageLoadFuncs[] = {
 u32 GFL_BGSysLoadNCGRStatic(u32 arcId, u32 fileId, u32 bg, u32 offset, u32 size, BOOL compressed, HeapID heapId) {
     void *file = GFL_ArcSysReadHeapNewLZ(arcId, fileId, compressed, heapId);
 
-    return GFL_BGSysLoadNCGRStaticCore(file, bg, offset, size, compressed);
+    return GFL_BGSystemLoadNCGRStaticCore(file, bg, offset, size, compressed);
 }
 
 u32 GFL_BGSysLoadArcNCGRStatic(ArcTool *arc, u32 fileId, u32 bg, u32 offset, u32 size, BOOL compressed, HeapID heapId) {
     void *file = GFL_ArcToolReadHeapNewLZ(arc, fileId, compressed, heapId);
 
-    return GFL_BGSysLoadNCGRStaticCore(file, bg, offset, size, compressed);
+    return GFL_BGSystemLoadNCGRStaticCore(file, bg, offset, size, compressed);
 }
 
-static u32 GFL_BGSysLoadNCGRStaticCore(void *file, u32 bg, u32 offset, u32 size, BOOL compressed) {
+static u32 GFL_BGSystemLoadNCGRStaticCore(void *file, u32 bg, u32 offset, u32 size, BOOL compressed) {
     NNSG2dCharacterData *character;
 
     if (NNS_G2dGetUnpackedBGCharacterData(file, &character)) {
@@ -57,7 +57,7 @@ u32 GFL_BGSysLoadNCGRDynamic(u32 arcId, u32 fileId, u32 bg, u32 size, BOOL compr
     void *file = GFL_ArcSysReadHeapNewLZ(arcId, fileId, compressed, HEAPID_TAIL(heapId));
 
     if (file != NULL) {
-        u32 chars = GFL_BGSysLoadNCGRDynamicCore(file, bg, size);
+        u32 chars = GFL_BGSystemLoadNCGRDynamicCore(file, bg, size);
 
         GFL_HeapFree(file);
         return chars;
@@ -69,7 +69,7 @@ u32 GFL_BGSysLoadArcNCGRDynamic(ArcTool *arc, u32 fileId, u32 bg, u32 size, BOOL
     void *file = GFL_ArcToolReadHeapNewLZ(arc, fileId, compressed, HEAPID_TAIL(heapId));
 
     if (file != NULL) {
-        u32 chars = GFL_BGSysLoadNCGRDynamicCore(file, bg, size);
+        u32 chars = GFL_BGSystemLoadNCGRDynamicCore(file, bg, size);
 
         GFL_HeapFree(file);
         return chars;
@@ -77,7 +77,7 @@ u32 GFL_BGSysLoadArcNCGRDynamic(ArcTool *arc, u32 fileId, u32 bg, u32 size, BOOL
     return 0;
 }
 
-static u32 GFL_BGSysLoadNCGRDynamicCore(void *file, u32 bg, u32 size) {
+static u32 GFL_BGSystemLoadNCGRDynamicCore(void *file, u32 bg, u32 size) {
     NNSG2dCharacterData *character;
 
     if (NNS_G2dGetUnpackedBGCharacterData(file, &character)) {
@@ -100,7 +100,7 @@ u32 loadOBJCharToVram(ArcTool *arc, u32 fileId, u32 engine, u32 offset, u32 size
     return unpackAndLoadOBJChar(file, engine, offset, size);
 }
 
-static const VramLoadFunc obj_char_lut[] = {
+static const VramLoadFunction obj_char_lut[] = {
     GX_LoadOBJ,
     GXS_LoadOBJ,
 };
@@ -123,39 +123,39 @@ void loadBGScrToVramByNarcNoReserveNegAlign(u32 arcId, u32 fileId, u8 bg, u32 of
                                             HeapID heapId) {
     void *file = GFL_ArcSysReadHeapNewLZ(arcId, fileId, compressed, HEAPID_TAIL(heapId));
 
-    GFL_BGSysLoadNSCR(file, bg, offset, 0, size, FALSE);
+    GFL_BGSystemLoadNSCR(file, bg, offset, 0, size, FALSE);
 }
 
 void loadBGScrToVramByFileNoReserveNegAlign(ArcTool *arc, u32 fileId, u32 bg, u32 offset, u32 size, BOOL compressed,
                                             HeapID heapId) {
     void *file = GFL_ArcToolReadHeapNewLZ(arc, fileId, compressed, HEAPID_TAIL(heapId));
 
-    GFL_BGSysLoadNSCR(file, bg, offset, 0, size, FALSE);
+    GFL_BGSystemLoadNSCR(file, bg, offset, 0, size, FALSE);
 }
 
 void loadBGScrToVramByNarcNoReserve(u32 arcId, u32 fileId, u8 bg, u32 offset, u32 palOffset, u32 size, BOOL compressed,
                                     HeapID heapId) {
     void *file = GFL_ArcSysReadHeapNewLZ(arcId, fileId, compressed, heapId);
 
-    GFL_BGSysLoadNSCR(file, bg, offset, palOffset, size, FALSE);
+    GFL_BGSystemLoadNSCR(file, bg, offset, palOffset, size, FALSE);
 }
 
 void GFL_G2DIOLoadNSCRSync(ArcTool *arc, u32 fileId, u8 bg, u32 offset, u32 palOffset, u32 size, BOOL compressed,
                            HeapID heapId) {
     void *file = GFL_ArcToolReadHeapNewLZ(arc, fileId, compressed, heapId);
 
-    GFL_BGSysLoadNSCR(file, bg, offset, palOffset, size, FALSE);
+    GFL_BGSystemLoadNSCR(file, bg, offset, palOffset, size, FALSE);
 }
 
 void GFL_G2DIOLoadNSCRAsync(ArcTool *arc, u32 fileId, u8 bg, u32 offset, u32 palOffset, u32 size, BOOL compressed,
                             HeapID heapId) {
     void *file = GFL_ArcToolReadHeapNewLZ(arc, fileId, compressed, heapId);
 
-    GFL_BGSysLoadNSCR(file, bg, offset, palOffset, size, TRUE);
+    GFL_BGSystemLoadNSCR(file, bg, offset, palOffset, size, TRUE);
 }
 
 // Loads a screen file to a BG's screen, through its screen buffer if it has one, adding palOffset to each entry
-static void GFL_BGSysLoadNSCR(void *file, u32 bg, u32 offset, u32 palOffset, u32 size, BOOL async) {
+static void GFL_BGSystemLoadNSCR(void *file, u32 bg, u32 offset, u32 palOffset, u32 size, BOOL async) {
     NNSG2dScreenData *screen;
 
     if (NNS_G2dGetUnpackedScreenData(file, &screen)) {
@@ -204,22 +204,22 @@ void GFL_G2DIOLoadArcNCLRDefault(ArcTool *arc, u32 fileId, u32 type, u32 offset,
 void GFL_G2DIOLoadNCLR(u32 arcId, u32 fileId, u32 type, u32 srcOffset, u32 offset, u32 size, HeapID heapId) {
     void *file = GFL_ArcSysReadHeapNewLZ(arcId, fileId, FALSE, HEAPID_TAIL(heapId));
 
-    GFL_BGSysLoadNCLR(file, type, srcOffset, offset, size);
+    GFL_BGSystemLoadNCLR(file, type, srcOffset, offset, size);
 }
 
 void GFL_G2DIOLoadArcNCLR(ArcTool *arc, u32 fileId, u32 type, u32 srcOffset, u32 offset, u32 size, HeapID heapId) {
     void *file = GFL_ArcToolReadHeapNewLZ(arc, fileId, FALSE, HEAPID_TAIL(heapId));
 
-    GFL_BGSysLoadNCLR(file, type, srcOffset, offset, size);
+    GFL_BGSystemLoadNCLR(file, type, srcOffset, offset, size);
 }
 
-static const VramLoadFunc pltt_type_lut[] = {
+static const VramLoadFunction pltt_type_lut[] = {
     GX_LoadBGPltt,  GX_LoadOBJPltt,  GX_LoadBGExtPltt,  GX_LoadOBJExtPltt,
     GXS_LoadBGPltt, GXS_LoadOBJPltt, GXS_LoadBGExtPltt, GXS_LoadOBJExtPltt,
 };
 
 // Loads a palette file from srcOffset into it to palette memory of a PALTYPE_*
-static void GFL_BGSysLoadNCLR(void *file, u32 type, u32 srcOffset, u32 offset, u32 size) {
+static void GFL_BGSystemLoadNCLR(void *file, u32 type, u32 srcOffset, u32 offset, u32 size) {
     NNSG2dPaletteData *palette;
     NNSG2dPaletteCompressInfo *compressInfo;
     BOOL compressed;

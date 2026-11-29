@@ -52,12 +52,12 @@ static void NsbtxToClwk_CopyTile(const u8 *src, u8 *dest, int *srcOffset, int *d
     }
 }
 
-void NsbtxToClwk_LoadTexture(ClActor *actor, u32 arcId, u32 fileId, u8 texture, u16 width, u16 height, u32 offset,
+void NsbtxToClwk_LoadTexture(CellActor *actor, u32 arcId, u32 fileId, u8 texture, u16 width, u16 height, u32 offset,
                              u32 vramType, HeapID heapId) {
     NsbtxToClwk_LoadTextureEx(actor, arcId, fileId, texture, width, height, offset, vramType, NULL, 0, heapId);
 }
 
-void NsbtxToClwk_LoadTextureEx(ClActor *actor, u32 arcId, u32 fileId, u8 texture, u16 width, u16 height, u32 offset,
+void NsbtxToClwk_LoadTextureEx(CellActor *actor, u32 arcId, u32 fileId, u8 texture, u16 width, u16 height, u32 offset,
                                u32 vramType, PaletteFade *fade, u8 palette, HeapID heapId) {
     NNSG2dImagePaletteProxy proxy;
     u32 size = width * height * 32;

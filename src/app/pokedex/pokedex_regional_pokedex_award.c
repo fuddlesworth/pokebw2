@@ -92,7 +92,7 @@ typedef struct {
     u32 chars;
     u32 palette;
     u32 cellAnims;
-    ClActor *ribbon;
+    CellActor *ribbon;
 } RegionalPokedexAwardWork;
 
 static BOOL RegionalPokedexAward_Init(GameProc *proc, u32 *state, void *param, void *work);

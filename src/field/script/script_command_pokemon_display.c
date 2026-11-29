@@ -33,8 +33,8 @@
 
 typedef struct {
     BmpWin *window;
-    ClActUnit *unit;
-    ClActor *actor;
+    CellActorUnit *unit;
+    CellActor *actor;
     u32 chars;
     u32 palette;
     u32 cellAnims;

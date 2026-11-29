@@ -21,7 +21,7 @@ typedef struct {
 } PselBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } PselClAct;
 
 typedef struct {
@@ -51,7 +51,7 @@ static void PselClAct_Init(PselClAct *clact, const BGSysVRAMConfig *vramConfig, 
 static void PselClAct_Free(PselClAct *clact);
 static void PselClAct_Update(PselClAct *clact);
 static void PselClAct_VBlank(PselClAct *clact);
-static ClActUnit *PselClAct_GetUnit(PselClAct *clact);
+static CellActorUnit *PselClAct_GetUnit(PselClAct *clact);
 static void PselG3dSys_Init(PselG3dSys *g3d, HeapID heapId);
 static void PselG3dSys_Free(PselG3dSys *g3d);
 static void PselG3dSys_Begin(PselG3dSys *g3d);
@@ -181,7 +181,7 @@ void PselGraphic_End3D(PselGraphic *graphic) {
     PselG3dSys_End(&graphic->g3d);
 }
 
-ClActUnit *PselGraphic_GetClActUnit(PselGraphic *graphic) {
+CellActorUnit *PselGraphic_GetClActUnit(PselGraphic *graphic) {
     return PselClAct_GetUnit(&graphic->clact);
 }
 
@@ -251,7 +251,7 @@ static void PselClAct_VBlank(PselClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *PselClAct_GetUnit(PselClAct *clact) {
+static CellActorUnit *PselClAct_GetUnit(PselClAct *clact) {
     return clact->unit;
 }
 

@@ -144,8 +144,8 @@ typedef struct {
 typedef struct {
     u16 heapId;
     u32 resources[RESOURCE_COUNT];
-    ClActor *mainActors[MAIN_ACTOR_COUNT];
-    ClActor *subActors[SUB_ACTOR_COUNT];
+    CellActor *mainActors[MAIN_ACTOR_COUNT];
+    CellActor *subActors[SUB_ACTOR_COUNT];
     PkwdCountGraphic *graphic;
     PokewoodTitleParam *param;
     Font *font;
@@ -616,9 +616,9 @@ static void PkwdCount_LoadTitleGraphics(PkwdCountWork *wk, u32 graphicIdx, BOOL 
 static void PkwdCount_CreateActors(PkwdCountWork *wk, u32 surface, const PkwdCountActorEntry *entries,
                                    const PkwdCountActorGroup *group) {
     int i;
-    ClActUnit *unit = PkwdCountGraphic_GetClActUnit(wk->graphic);
+    CellActorUnit *unit = PkwdCountGraphic_GetClActUnit(wk->graphic);
     ClActorSetup setup;
-    ClActor **actors;
+    CellActor **actors;
     s16 count;
     s16 isSub;
     s16 paletteSlot;

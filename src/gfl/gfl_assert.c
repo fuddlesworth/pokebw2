@@ -3,11 +3,11 @@
 
 // The handlers, and the callback a failed assertion calls
 static AssertFailCallback sAssertFailCallback;
-static AssertFinishFunc sAssertFinish;
-static AssertPrintFunc sAssertPrint;
-static AssertInitFunc sAssertInit;
+static AssertFinishFunction sAssertFinish;
+static AssertPrintFunction sAssertPrint;
+static AssertInitFunction sAssertInit;
 
-void GFL_DebugSetAssertHandlers(AssertInitFunc init, AssertPrintFunc print, AssertFinishFunc finish) {
+void GFL_DebugSetAssertHandlers(AssertInitFunction init, AssertPrintFunction print, AssertFinishFunction finish) {
     sAssertInit = init;
     sAssertPrint = print;
     sAssertFinish = finish;

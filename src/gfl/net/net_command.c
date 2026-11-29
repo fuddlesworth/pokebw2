@@ -15,13 +15,13 @@
 #define _HUGEDATA_DIFFBYTE 12
 
 enum {
-    NET_CMD_HUGE_DATA = 12,
-    NET_CMD_HUGE_HEADER,
+    NET_COMMAND_HUGE_DATA = 12,
+    NET_COMMAND_HUGE_HEADER,
 };
 
 typedef struct {
     const NetCommand *list;
-    int listNum;
+    int listNumber;
     void *work;
     int base;
 } NetCommandTable;
@@ -75,11 +75,11 @@ typedef struct {
 static NetCommandTable *NetCommand_FindTable(int command);
 static void *NetCommand_GetCallback(int command);
 static void *NetCommand_GetWork(int command);
-static void *NetCommand_GetBufferFunc(int command);
+static void *NetCommand_GetBufferFunction(int command);
 static int NetCommand_SendHugeHeader(void);
 
 // clang-format off
-static const NetCommand sBaseCommands[GFL_NET_CMD_BASE_COUNT] = {
+static const NetCommand sBaseCommands[GFL_NET_COMMAND_BASE_COUNT] = {
     { (void *)NetCommand_RecvDummy, NULL },
     { NetState_RecvExit, NULL },
     { NetState_RecvExitReply, NULL },
@@ -101,17 +101,17 @@ static const NetCommand sBaseCommands[GFL_NET_CMD_BASE_COUNT] = {
 
 // clang-format on
 
-static NetCommandTable _BaseTable = { sBaseCommands, GFL_NET_CMD_BASE_COUNT };
+static NetCommandTable _BaseTable = { sBaseCommands, GFL_NET_COMMAND_BASE_COUNT };
 
 static NetCommandWork *_pCommandWork;
 
-void NetCommand_Init(int base, const NetCommand *list, int listNum, void *work, HeapID unused) {
+void NetCommand_Init(int base, const NetCommand *list, int listNumber, void *work, HeapID unused) {
     int i;
 
     if (_pCommandWork == NULL) {
         _pCommandWork = GFL_HeapAllocate(HEAPID_SYSTEM, sizeof(NetCommandWork), TRUE, "net_command.c", 150);
     }
-    NetCommand_AddTable(base, list, listNum, work);
+    NetCommand_AddTable(base, list, listNumber, work);
     _BaseTable.work = work;
     for (i = 0; i < 8; i++) {
         _pCommandWork->unk220[i] = 0;
@@ -127,7 +127,7 @@ void NetCommand_Exit(void) {
     }
 }
 
-void NetCommand_AddTable(int base, const void *list, int listNum, void *work) {
+void NetCommand_AddTable(int base, const void *list, int listNumber, void *work) {
     NetCommandWork *commandWork = _pCommandWork;
 
     if (commandWork != NULL) {
@@ -137,7 +137,7 @@ void NetCommand_AddTable(int base, const void *list, int listNum, void *work) {
             if (commandWork->tables[i].base == 0 || base == commandWork->tables[i].base) {
                 commandWork->tables[i].base = base;
                 _pCommandWork->tables[i].list = list;
-                _pCommandWork->tables[i].listNum = listNum;
+                _pCommandWork->tables[i].listNumber = listNumber;
                 _pCommandWork->tables[i].work = work;
                 return;
             }
@@ -180,7 +180,10 @@ static NetCommandTable *NetCommand_FindTable(int command) {
     int co = (u8)command;
 
     if (base == 0) {
-        GFL_ASSERT(_BaseTable.listNum > co);
+        // GFL_ASSERT written out: the game prints the names this code had before, for listNumber (listNum)
+        if (!(_BaseTable.listNumber > co)) {
+            GFL_DebugAssertFail("", 0, "_BaseTable.listNum > co");
+        }
         return &_BaseTable;
     }
     commandWork = _pCommandWork;
@@ -188,7 +191,7 @@ static NetCommandTable *NetCommand_FindTable(int command) {
         NetCommandTable *table = &commandWork->tables[i];
 
         if (base == table->base) {
-            if (table->listNum > co) {
+            if (table->listNumber > co) {
                 return table;
             }
             return NULL;
@@ -215,7 +218,7 @@ static void *NetCommand_GetWork(int command) {
     return NULL;
 }
 
-static void *NetCommand_GetBufferFunc(int command) {
+static void *NetCommand_GetBufferFunction(int command) {
     NetCommandTable *table = NetCommand_FindTable(command);
 
     if (table != NULL) {
@@ -229,7 +232,7 @@ void NetCommand_Dispatch(int netId, int netIds, int command, int size, void *dat
         BOOL ok = TRUE;
         void (*callback)(int netId, int size, const void *data, void *work, NetHandle *handle);
 
-        if (!NetHandle_IsNegotiated(handle) && command >= GFL_NET_CMD_BASE_COUNT) {
+        if (!NetHandle_IsNegotiated(handle) && command >= GFL_NET_COMMAND_BASE_COUNT) {
             ok = FALSE;
         }
         if (ok) {
@@ -248,15 +251,15 @@ BOOL NetCommand_HasCallback(int command) {
     return FALSE;
 }
 
-BOOL NetCommand_HasBufferFunc(int command) {
-    if (NetCommand_GetBufferFunc(command) != NULL) {
+BOOL NetCommand_HasBufferFunction(int command) {
+    if (NetCommand_GetBufferFunction(command) != NULL) {
         return TRUE;
     }
     return FALSE;
 }
 
 void *NetCommand_GetRecvBuffer(int command, int netId, int size) {
-    void *(*getBuffer)(int netId, void *work, int size) = NetCommand_GetBufferFunc(command);
+    void *(*getBuffer)(int netId, void *work, int size) = NetCommand_GetBufferFunction(command);
 
     if (getBuffer != NULL) {
         return getBuffer(netId, NetCommand_GetWork(command), size);
@@ -362,8 +365,8 @@ static int NetCommand_SendHugeHeader(void) {
             header.command = send->command;
             header.chunkSize = send->chunkSize;
             header.netIds = send->netIds;
-            send->sending = NetSystem_QueueCommand(NET_CMD_HUGE_HEADER, (u8 *)&header, sizeof(header), 1, send->netId,
-                                                   send->netIds, FALSE);
+            send->sending = NetSystem_QueueCommand(NET_COMMAND_HUGE_HEADER, (u8 *)&header, sizeof(header), 1,
+                                                   send->netId, send->netIds, FALSE);
             send->headerPending = 1 - send->sending;
             return send->sending;
         }
@@ -391,7 +394,8 @@ void NetCommand_UpdateHugeSend(void) {
 #endif
                 len = send->lastSize;
             }
-            if (NetSystem_QueueCommand(NET_CMD_HUGE_DATA, sendData + offset, len, 1, send->netId, send->netIds, TRUE)) {
+            if (NetSystem_QueueCommand(NET_COMMAND_HUGE_DATA, sendData + offset, len, 1, send->netId, send->netIds,
+                                       TRUE)) {
                 send->chunksSent++;
             }
             if (send->chunksSent == send->chunkCount) {

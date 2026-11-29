@@ -159,10 +159,10 @@ typedef struct {
     AppTaskMenu *menu;
     PkwdSelectScreenActorRes newRes;
     // The marks of the screens whose movie has not been watched
-    ClActor *newMarks[PAGE_SIZE];
+    CellActor *newMarks[PAGE_SIZE];
     PkwdSelectScreenActorRes markRes;
     // The upper screen's mark of the movie's rank
-    ClActor *marks[MARK_COUNT];
+    CellActor *marks[MARK_COUNT];
     PrintWindow windows[WINDOW_COUNT];
     s16 cursor;
     s16 lastCursor;
@@ -223,7 +223,7 @@ static BOOL PkwdSelectScreen_Main(GameProc *proc, u32 *state, void *param, void 
 static void PkwdSelectScreen_VBlank(TCB *tcb, void *data);
 static void PkwdSelectScreenBG_Load(PkwdSelectScreenBG *bg, HeapID heapId);
 static void PkwdSelectScreenBG_LoadPoster(PkwdSelectScreenBG *bg, s32 movie, s32 cursor);
-static TouchBar *PkwdSelectScreen_CreateTouchBar(PkwdSelectScreenWork *wk, ClActUnit *unit, HeapID heapId);
+static TouchBar *PkwdSelectScreen_CreateTouchBar(PkwdSelectScreenWork *wk, CellActorUnit *unit, HeapID heapId);
 static void PkwdSelectScreen_FreeTouchBar(PkwdSelectScreenWork *wk);
 static void PkwdSelectScreen_UpdateTouchBar(TouchBar *touchBar);
 static AppTaskMenu *PkwdSelectScreen_CreateMenu(AppTaskMenuRes *res, MsgData *msgData, HeapID heapId, u32 kind);
@@ -603,7 +603,7 @@ static void PkwdSelectScreenBG_LoadPoster(PkwdSelectScreenBG *bg, s32 movie, s32
 }
 
 // Creates the bar at the bottom with its page arrows and its return button
-static TouchBar *PkwdSelectScreen_CreateTouchBar(PkwdSelectScreenWork *wk, ClActUnit *unit, HeapID heapId) {
+static TouchBar *PkwdSelectScreen_CreateTouchBar(PkwdSelectScreenWork *wk, CellActorUnit *unit, HeapID heapId) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_TOWNMAP_GRA, heapId);
 
     wk->touchBarRes.chars = ClActSys_LoadChars(arc, 8, FALSE, 0, heapId);

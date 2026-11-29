@@ -8,7 +8,7 @@
 #define DMA_CHANNEL_COUNT 4
 
 // The control registers of the DMA channels, 12 bytes apart
-#define reg_DMA_CNT(ch) (*(vu32 *)(0x040000b8 + (ch) * 12))
+#define reg_DMA_Count(ch) (*(vu32 *)(0x040000b8 + (ch) * 12))
 
 typedef struct {
     u32 src;
@@ -18,8 +18,8 @@ typedef struct {
     u32 : 3;
     u32 is32bit : 1;
     u32 : 1;
-    u32 srcCtrl : 2;
-    u32 dstCtrl : 2;
+    u32 srcControl : 2;
+    u32 dstControl : 2;
     u32 count : 21;
     u32 update : 1;
     u32 active : 1;
@@ -55,7 +55,7 @@ static void DMAVBlank_WriteChannelControl(int ch) {
     u32 mode = OS_DisableInterrupts();
     DMAVBlankChannel *channel = &sDMAChannels[ch];
 
-    reg_DMA_CNT(ch) = (channel->irq << 30) | (channel->is32bit << 26) | (channel->srcCtrl << 23) |
-                      (channel->dstCtrl << 21) | channel->count;
+    reg_DMA_Count(ch) = (channel->irq << 30) | (channel->is32bit << 26) | (channel->srcControl << 23) |
+                        (channel->dstControl << 21) | channel->count;
     OS_RestoreInterrupts(mode);
 }

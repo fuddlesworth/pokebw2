@@ -54,7 +54,7 @@
 
 // An actor slot; the second word is never touched
 typedef struct {
-    ClActor *actor;
+    CellActor *actor;
     u32 padding4; // 0x04  never touched
 } BtlvInputActor;
 
@@ -101,29 +101,29 @@ struct BtlvInput {
     u32 cellAnims;                        // 0x10c
     u32 chars2;                           // 0x110
     u32 cellAnims2;                       // 0x114
-    ClActUnit *pokeUnit;                  // 0x118
+    CellActorUnit *pokeUnit;              // 0x118
     BtlvInputActor pokeActors[2][6];      // 0x11c
-    ClActUnit *cursorUnit;                // 0x17c
+    CellActorUnit *cursorUnit;            // 0x17c
     BtlvInputActor cursorActors[6];       // 0x180
     u32 iconChars[3];                     // 0x1b0
     u32 iconPalette;                      // 0x1bc
     u32 iconCellAnims;                    // 0x1c0
-    ClActUnit *iconUnit;                  // 0x1c4
+    CellActorUnit *iconUnit;              // 0x1c4
     BtlvInputActor iconActors[3];         // 0x1c8
     u32 moveChars[4];                     // 0x1e0
     u32 movePalette;                      // 0x1f0
     u32 moveCellAnims;                    // 0x1f4
-    ClActUnit *moveUnit;                  // 0x1f8
-    ClActor *moveActors[4];               // 0x1fc
-    ClActUnit *ballSlideUnit;             // 0x20c
-    ClActor *ballSlideActors[2];          // 0x210
-    ClActUnit *struggleUnit;              // 0x218
-    ClActor *struggleActor;               // 0x21c
+    CellActorUnit *moveUnit;              // 0x1f8
+    CellActor *moveActors[4];             // 0x1fc
+    CellActorUnit *ballSlideUnit;         // 0x20c
+    CellActor *ballSlideActors[2];        // 0x210
+    CellActorUnit *struggleUnit;          // 0x218
+    CellActor *struggleActor;             // 0x21c
     BOOL noUsableMove;                    // 0x220
     u32 typePalette;                      // 0x224
     u32 typeCellAnims;                    // 0x228
-    ClActUnit *typeUnit;                  // 0x22c
-    ClActor *typeActors[22];              // 0x230
+    CellActorUnit *typeUnit;              // 0x22c
+    CellActor *typeActors[22];            // 0x230
     BOOL typeLoaded;                      // 0x288
     u8 *typePalBuf;                       // 0x28c  0x180 bytes
     u8 *typePalBuf2;                      // 0x290  0x1e0 bytes
@@ -217,8 +217,8 @@ typedef struct {
 
 typedef struct {
     BtlvInput *work;
-    ClActUnit *unit;
-    ClActor *actors[6];
+    CellActorUnit *unit;
+    CellActor *actors[6];
 } BtlvInputTileAnim;
 
 typedef struct {

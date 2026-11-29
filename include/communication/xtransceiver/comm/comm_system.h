@@ -41,7 +41,7 @@ CommTvtParam *CommTvt_GetParam(CommTvtWork *sys);
 HeapID CommTvt_GetHeapId(CommTvtWork *sys);
 ArcTool *CommTvt_GetArc(CommTvtWork *sys);
 u32 CommTvt_GetObjResource(CommTvtWork *sys, int index);
-ClActUnit *CommTvt_GetClActUnit(CommTvtWork *sys);
+CellActorUnit *CommTvt_GetClActUnit(CommTvtWork *sys);
 BOOL CommTvt_GetFadeInBoth(CommTvtWork *sys);
 void CommTvt_SetFadeInBoth(CommTvtWork *sys, BOOL value);
 Font *CommTvt_GetFont(CommTvtWork *sys);

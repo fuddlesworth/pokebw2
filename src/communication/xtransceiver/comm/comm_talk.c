@@ -153,12 +153,12 @@ struct CtvtTalk {
     BOOL notifyExit;
     u16 waitFrames;
     BOOL waveShown;
-    ClActor *speedCursor;
-    ClActor *zoomButton;
-    ClActor *talkButton;
-    ClActor *exitButton;
-    ClActor *voiceIcon;
-    ClActor *gameButtons[2];
+    CellActor *speedCursor;
+    CellActor *zoomButton;
+    CellActor *talkButton;
+    CellActor *exitButton;
+    CellActor *voiceIcon;
+    CellActor *gameButtons[2];
     CtvtTalkVoiceIcon voiceIconState;
     CtvtTalkVoiceIcon shownVoiceIconState;
     BmpWin *gameWindow;
@@ -266,7 +266,7 @@ void CtvtTalk_Delete(CommTvtWork *sys, CtvtTalk *talk) {
 }
 
 // The resources of the actors are the system's: characters, palette and cells
-static inline void CtvtTalk_CreateActor(CommTvtWork *sys, ClActor **actor, int chars, int palette, int cells,
+static inline void CtvtTalk_CreateActor(CommTvtWork *sys, CellActor **actor, int chars, int palette, int cells,
                                         const ClActorSetup *setup, HeapID heapId) {
     *actor = ClActor_Create(CommTvt_GetClActUnit(sys), CommTvt_GetObjResource(sys, chars),
                             CommTvt_GetObjResource(sys, palette), CommTvt_GetObjResource(sys, cells), setup, 1, heapId);

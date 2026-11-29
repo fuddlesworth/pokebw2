@@ -19,7 +19,7 @@ typedef struct {
 } WinRecordBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } WinRecordClAct;
 
 struct WinRecordGraphic {
@@ -45,7 +45,7 @@ static void WinRecordGraphic_ClActInit(WinRecordClAct *clact, const BGSysVRAMCon
 static void WinRecordGraphic_ClActExit(WinRecordClAct *clact);
 static void WinRecordGraphic_ClActMain(WinRecordClAct *clact);
 static void WinRecordGraphic_ClActVBlank(WinRecordClAct *clact);
-static ClActUnit *WinRecordGraphic_ClActGetUnit(WinRecordClAct *clact);
+static CellActorUnit *WinRecordGraphic_ClActGetUnit(WinRecordClAct *clact);
 
 static const BGSysLCDConfig sWinRecordLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 
@@ -145,7 +145,7 @@ void WinRecordGraphic_Begin3D(WinRecordGraphic *graphic) {
 void WinRecordGraphic_End3D(WinRecordGraphic *graphic) {
 }
 
-ClActUnit *WinRecordGraphic_GetClActUnit(WinRecordGraphic *graphic) {
+CellActorUnit *WinRecordGraphic_GetClActUnit(WinRecordGraphic *graphic) {
     return WinRecordGraphic_ClActGetUnit(&graphic->clact);
 }
 
@@ -211,6 +211,6 @@ static void WinRecordGraphic_ClActVBlank(WinRecordClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *WinRecordGraphic_ClActGetUnit(WinRecordClAct *clact) {
+static CellActorUnit *WinRecordGraphic_ClActGetUnit(WinRecordClAct *clact) {
     return clact->unit;
 }

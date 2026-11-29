@@ -20,7 +20,7 @@ typedef struct {
 
 // The actors are created on the unit, with the resources loaded for vramType (CLACT_VRAM_MAIN or _SUB), the icons'
 // palettes at OBJ palette palette
-PMSDraw *PMSDraw_Create(ClActUnit *unit, u32 vramType, PrintQueue *queue, Font *font, u8 palette, u8 count,
+PMSDraw *PMSDraw_Create(CellActorUnit *unit, u32 vramType, PrintQueue *queue, Font *font, u8 palette, u8 count,
                         HeapID heapId);
 // Every frame: shows the icons once the text is printed, and moves them with the BG when PMSDraw_SetFollowScroll
 // is on

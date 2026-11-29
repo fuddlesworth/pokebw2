@@ -116,7 +116,7 @@ typedef struct {
 } ActorData;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
     Font *font;
     PrintQueue *printQueue;
     BmpWin *nameWindow;
@@ -142,7 +142,7 @@ typedef struct {
     u32 pokemonPalettes[2];
     u32 pokemonChars[2];
     u32 pokemonCellAnims[2];
-    ClActor *pokemonActors[2];
+    CellActor *pokemonActors[2];
     int pokemon;
     int stretch;
     u32 voice;
@@ -155,7 +155,7 @@ typedef struct {
     PokedexDetailBackground *backgroundMain;
     PokedexDetailBackground *backgroundSub;
     u32 resources[RES_COUNT];
-    ClActor *actors[ACTOR_COUNT];
+    CellActor *actors[ACTOR_COUNT];
     int bgm;
     TCB *vblankTcb;
     PokedexDetailBlend *blendMain;

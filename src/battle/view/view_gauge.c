@@ -93,28 +93,28 @@ typedef struct {
 
 // A battler's gauge, 0x84 bytes
 typedef struct {
-    ClActor *nameActor;   // 0x00  the box with the name, sex, level and caught mark
-    ClActor *hpNumActor;  // 0x04
-    ClActor *hpBarActor;  // 0x08
-    ClActor *damageActor; // 0x0c  the HP the bar lost, which blinks
-    ClActor *expActor;    // 0x10  the player's side in single and double battles only
-    ClActor *statusActor; // 0x14
-    u32 nameChars;        // 0x18
-    u32 nameCellAnims;    // 0x1c
-    u32 hpNumChars;       // 0x20
-    u32 hpNumCellAnims;   // 0x24
-    u32 hpBarChars;       // 0x28
-    u32 hpBarCellAnims;   // 0x2c
-    u32 damageChars;      // 0x30
-    u32 damageCellAnims;  // 0x34
-    u32 expChars;         // 0x38
-    u32 expCellAnims;     // 0x3c
-    BtlvGaugeMon mon;     // 0x40
+    CellActor *nameActor;   // 0x00  the box with the name, sex, level and caught mark
+    CellActor *hpNumActor;  // 0x04
+    CellActor *hpBarActor;  // 0x08
+    CellActor *damageActor; // 0x0c  the HP the bar lost, which blinks
+    CellActor *expActor;    // 0x10  the player's side in single and double battles only
+    CellActor *statusActor; // 0x14
+    u32 nameChars;          // 0x18
+    u32 nameCellAnims;      // 0x1c
+    u32 hpNumChars;         // 0x20
+    u32 hpNumCellAnims;     // 0x24
+    u32 hpBarChars;         // 0x28
+    u32 hpBarCellAnims;     // 0x2c
+    u32 damageChars;        // 0x30
+    u32 damageCellAnims;    // 0x34
+    u32 expChars;           // 0x38
+    u32 expCellAnims;       // 0x3c
+    BtlvGaugeMon mon;       // 0x40
 } BtlvGaugeEntry;
 
 // The gauges' work, 0x46c bytes
 struct BtlvGauge {
-    ClActUnit *unit;           // 0x000
+    CellActorUnit *unit;       // 0x000
     ArcTool *arc;              // 0x004  archive 11
     Font *font;                // 0x008
     TCB *flashTask;            // 0x00c

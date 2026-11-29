@@ -91,11 +91,11 @@ static void Drawing_LoadActorResources(DrawingWork *wk, ArcTool *arc);
 static void Drawing_CreateActors(DrawingWork *wk);
 static void Drawing_CreateWindows(DrawingWork *wk, GameProc *proc);
 static void Drawing_FreeWindows(DrawingWork *wk);
-static void Drawing_SetCursorPos(ClActor *actor, int x, int y);
+static void Drawing_SetCursorPos(CellActor *actor, int x, int y);
 static void Drawing_MakeEmptyTouch(DrawingTouchInfo *info, int color, int brush);
 static void Drawing_UpdateTouch(DrawingWork *wk);
-static void Drawing_SetColorButtons(ClActor **buttons, int color);
-static void Drawing_SetEndButton(ClActor *actor, BOOL pressed);
+static void Drawing_SetColorButtons(CellActor **buttons, int color);
+static void Drawing_SetEndButton(CellActor *actor, BOOL pressed);
 static int Drawing_SeqMain(DrawingWork *wk, int seq);
 static void Drawing_DrawOthers(DrawingWork *wk);
 static int Drawing_SeqNewcomer(DrawingWork *wk, int seq);
@@ -688,7 +688,7 @@ static void Drawing_FreeWindows(DrawingWork *wk) {
 }
 
 // Puts a pen's tip at a point
-static void Drawing_SetCursorPos(ClActor *actor, int x, int y) {
+static void Drawing_SetCursorPos(CellActor *actor, int x, int y) {
     ClActorPos pos;
 
     pos.x = x;
@@ -836,7 +836,7 @@ static void Drawing_UpdateTouch(DrawingWork *wk) {
 }
 
 // Shows the picked color's button as pressed
-static void Drawing_SetColorButtons(ClActor **buttons, int color) {
+static void Drawing_SetColorButtons(CellActor **buttons, int color) {
     int i;
 
     for (i = 0; i < DRAWING_COLOR_COUNT; i++) {
@@ -848,7 +848,7 @@ static void Drawing_SetColorButtons(ClActor **buttons, int color) {
     }
 }
 
-static void Drawing_SetEndButton(ClActor *actor, BOOL pressed) {
+static void Drawing_SetEndButton(CellActor *actor, BOOL pressed) {
     if (pressed == TRUE) {
         ClActor_SetSequence(actor, 9);
     } else {

@@ -139,8 +139,8 @@ enum {
 typedef struct {
     HeapID heapId;
     u32 resources[RES_COUNT];
-    ClActor *returnButton[1];
-    ClActor *buttons[BUTTON_COUNT];
+    CellActor *returnButton[1];
+    CellActor *buttons[BUTTON_COUNT];
     GPowerAppGraphic *graphic;
     PassPowerParam *param;
     Font *font;
@@ -742,9 +742,9 @@ static void GPowerApp_LoadTouchBar(GPowerApp *work, u32 bg, u32 paletteType, u32
 static void GPowerApp_AddActors(GPowerApp *work, u32 vramType, const GPowerAppActorSetup *setups,
                                 const GPowerAppActorGroup *group) {
     int i;
-    ClActUnit *unit = GPowerAppGraphic_GetClActUnit(work->graphic);
+    CellActorUnit *unit = GPowerAppGraphic_GetClActUnit(work->graphic);
     ClActorSetup setup;
-    ClActor **actors;
+    CellActor **actors;
     s16 count;
     s16 palette;
     s16 chars;
@@ -834,7 +834,7 @@ static void GPowerApp_LoadCommonObjResources(GPowerApp *work, u32 vramType) {
 }
 
 static void GPowerApp_InitObj(GPowerApp *work) {
-    ClActUnit *unit = GPowerAppGraphic_GetClActUnit(work->graphic);
+    CellActorUnit *unit = GPowerAppGraphic_GetClActUnit(work->graphic);
     ArcTool *arc;
 
     GPowerApp_LoadObjResources(work, CLACT_VRAM_MAIN, sGPowerAppObjFiles);

@@ -121,7 +121,7 @@ struct MonolithWork {
     PrintQueue *printQueue;
     Font *font;
     WordSet *wordSet;
-    ClActUnit *clactUnit;
+    CellActorUnit *clactUnit;
     TCBExManager *tcbMgr;
     // Message files 87 (lines of spaces), 263 (the pass powers' names), 264 (their descriptions) and 89 (the
     // monolith's own text)

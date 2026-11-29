@@ -28,7 +28,7 @@ enum {
 };
 
 struct BmpOamSys {
-    ClActUnit *unit;
+    CellActorUnit *unit;
     HeapID heapId;
     ArcTool *arc;
     u32 cellAnims[CELL_MAPPING_COUNT];
@@ -38,7 +38,7 @@ struct BmpOamSys {
 
 struct BmpOamActor {
     GFLBitmap *bitmap;
-    ClActor *actors[BMP_OAM_CELL_MAX];
+    CellActor *actors[BMP_OAM_CELL_MAX];
     u32 vramType;
     u32 chars[BMP_OAM_CELL_MAX];
     u16 surface;
@@ -62,7 +62,7 @@ static const BmpOamCellRes sCellRes[CELL_MAPPING_COUNT] = {
     [CELL_MAPPING_1D_32K] = { CELL_CHAR_SIZE, 6, 7 },
 };
 
-BmpOamSys *BmpOam_Init(HeapID heapId, ClActUnit *unit) {
+BmpOamSys *BmpOam_Init(HeapID heapId, CellActorUnit *unit) {
     int i;
     BmpOamSys *sys = GFL_HeapAllocate(heapId, sizeof(BmpOamSys), TRUE, "bmp_oam.c", 115);
 

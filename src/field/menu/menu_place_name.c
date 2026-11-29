@@ -83,8 +83,8 @@ struct PlaceName {
     u32 cellAnims;
     u32 palettes[2];
     BmpOamSys *bmpOam;
-    ClActUnit *clactUnit;
-    ClActRenderer *renderer;
+    CellActorUnit *clactUnit;
+    CellActorRenderer *renderer;
     u32 mode;
     u8 state;
     u16 timer;

@@ -37,14 +37,14 @@ struct GameProcManager {
     void *nextParam;
 };
 
-static GameProcManager *GFL_ProcMgrCreate(HeapID heapId);
-static void GFL_ProcMgrSwitchQueued(GameProcManager *manager);
-static u32 GFL_ProcMgrUpdateCore(GameProcManager *manager);
-static void GFL_ProcMgrFree(GameProcManager *manager);
-static void GFL_ProcMgrReplaceProc(GameProcManager *manager, s32 overlayId, const GameProcFunctions *functions,
-                                   void *param);
-static void GFL_ProcMgrQueueProc(GameProcManager *manager, s32 overlayId, const GameProcFunctions *functions,
-                                 void *param);
+static GameProcManager *GFL_ProcManagerCreate(HeapID heapId);
+static void GFL_ProcManagerSwitchQueued(GameProcManager *manager);
+static u32 GFL_ProcManagerUpdateCore(GameProcManager *manager);
+static void GFL_ProcManagerFree(GameProcManager *manager);
+static void GFL_ProcManagerReplaceProc(GameProcManager *manager, s32 overlayId, const GameProcFunctions *functions,
+                                       void *param);
+static void GFL_ProcManagerQueueProc(GameProcManager *manager, s32 overlayId, const GameProcFunctions *functions,
+                                     void *param);
 static GameProc *GFL_ProcCreate(s32 overlayId, const GameProcFunctions *functions, void *param, HeapID heapId);
 static void GFL_ProcFree(GameProc *proc);
 static BOOL GFL_ProcUpdate(GameProc *proc);
@@ -52,38 +52,38 @@ static BOOL GFL_ProcUpdate(GameProc *proc);
 static GameProcManager *sGameProcManager;
 
 void GCTX_ProcMgrInit(HeapID heapId) {
-    sGameProcManager = GFL_ProcMgrCreate(heapId);
+    sGameProcManager = GFL_ProcManagerCreate(heapId);
 }
 
 u32 GCTX_ProcMgrUpdate(void) {
-    return GFL_ProcMgrUpdateCore(sGameProcManager);
+    return GFL_ProcManagerUpdateCore(sGameProcManager);
 }
 
 void GCTX_ProcMgrQueueProc(s32 overlayId, const GameProcFunctions *functions, void *param) {
-    GFL_ProcMgrQueueProc(sGameProcManager, overlayId, functions, param);
+    GFL_ProcManagerQueueProc(sGameProcManager, overlayId, functions, param);
 }
 
 void GCTX_ProcMgrReplaceProc(s32 overlayId, const GameProcFunctions *functions, void *param) {
-    GFL_ProcMgrReplaceProc(sGameProcManager, overlayId, functions, param);
+    GFL_ProcManagerReplaceProc(sGameProcManager, overlayId, functions, param);
 }
 
 GameProcManager *CreateGameProcManager(HeapID heapId) {
-    return GFL_ProcMgrCreate(heapId);
+    return GFL_ProcManagerCreate(heapId);
 }
 
 BOOL GFL_ProcMgrUpdate(GameProcManager *manager) {
-    return GFL_ProcMgrUpdateCore(manager);
+    return GFL_ProcManagerUpdateCore(manager);
 }
 
 void FreeGameProcManager(GameProcManager *manager) {
-    GFL_ProcMgrFree(manager);
+    GFL_ProcManagerFree(manager);
 }
 
 void QueueGameProc(GameProcManager *manager, s32 overlayId, const GameProcFunctions *functions, void *param) {
-    GFL_ProcMgrQueueProc(manager, overlayId, functions, param);
+    GFL_ProcManagerQueueProc(manager, overlayId, functions, param);
 }
 
-static GameProcManager *GFL_ProcMgrCreate(HeapID heapId) {
+static GameProcManager *GFL_ProcManagerCreate(HeapID heapId) {
     GameProcManager *manager = GFL_HeapAllocate(heapId, sizeof(GameProcManager), FALSE, "procsys.c", 197);
 
     manager->heapId = heapId;
@@ -97,7 +97,7 @@ static GameProcManager *GFL_ProcMgrCreate(HeapID heapId) {
     return manager;
 }
 
-static void GFL_ProcMgrSwitchQueued(GameProcManager *manager) {
+static void GFL_ProcManagerSwitchQueued(GameProcManager *manager) {
     GameProc *proc =
         GFL_ProcCreate(manager->nextOverlayId, manager->nextFunctions, manager->nextParam, manager->heapId);
 
@@ -110,14 +110,14 @@ static void GFL_ProcMgrSwitchQueued(GameProcManager *manager) {
     manager->nextParam = NULL;
 }
 
-static u32 GFL_ProcMgrUpdateCore(GameProcManager *manager) {
+static u32 GFL_ProcManagerUpdateCore(GameProcManager *manager) {
     BOOL ended;
 
     if (manager->proc == NULL) {
         return PROCMGR_DONE;
     }
     if (manager->queued) {
-        GFL_ProcMgrSwitchQueued(manager);
+        GFL_ProcManagerSwitchQueued(manager);
     }
     ended = GFL_ProcUpdate(manager->proc);
     if (ended == TRUE) {
@@ -152,23 +152,23 @@ static u32 GFL_ProcMgrUpdateCore(GameProcManager *manager) {
 }
 
 // Freeing the manager while a process runs halts the system
-static void GFL_ProcMgrFree(GameProcManager *manager) {
+static void GFL_ProcManagerFree(GameProcManager *manager) {
     if (manager->proc != NULL) {
         OS_Halt();
     }
     GFL_HeapFree(manager);
 }
 
-static void GFL_ProcMgrReplaceProc(GameProcManager *manager, s32 overlayId, const GameProcFunctions *functions,
-                                   void *param) {
+static void GFL_ProcManagerReplaceProc(GameProcManager *manager, s32 overlayId, const GameProcFunctions *functions,
+                                       void *param) {
     manager->replace = TRUE;
     manager->nextOverlayId = overlayId;
     manager->nextFunctions = functions;
     manager->nextParam = param;
 }
 
-static void GFL_ProcMgrQueueProc(GameProcManager *manager, s32 overlayId, const GameProcFunctions *functions,
-                                 void *param) {
+static void GFL_ProcManagerQueueProc(GameProcManager *manager, s32 overlayId, const GameProcFunctions *functions,
+                                     void *param) {
     if (manager->proc == NULL) {
         manager->proc = GFL_ProcCreate(overlayId, functions, param, manager->heapId);
     } else {

@@ -36,7 +36,7 @@ enum {
 
 // A button: a cell actor with its label in a bitmap OAM
 struct BrBtn {
-    ClActor *clwk;
+    CellActor *clwk;
     BmpOamActor *oam;
     GFLBitmap *bmp;
     u32 paddingC;
@@ -44,7 +44,7 @@ struct BrBtn {
     u32 width;
 };
 
-BrBtnSys *BrBtnSys_Init(int menuID, ClActUnit *unit, BrRes *res, BrRecordInfo *recordInfo, BrBtnRecovery *recovery,
+BrBtnSys *BrBtnSys_Init(int menuID, CellActorUnit *unit, BrRes *res, BrRecordInfo *recordInfo, BrBtnRecovery *recovery,
                         BrBallEffect *ballEff, HeapID heapId);
 void BrBtnSys_Exit(BrBtnSys *p_wk);
 void BrBtnSys_Main(BrBtnSys *p_wk);
@@ -54,9 +54,9 @@ BOOL BrBtnSys_IsBusy(const BrBtnSys *cp_wk);
 u32 BrBtnSys_GetExitResult(const BrBtnSys *cp_wk);
 
 // A button labelled with the message msgID of msg
-BrBtn *BrBtn_InitEx(const ClActorSetup *setup, u16 msgID, u16 width, u32 display, ClActUnit *unit, BmpOamSys *bmpoam,
-                    Font *font, MsgData *msg, const BrResObjData *obj, HeapID heapId);
-BrBtn *BrBtn_Init(const ClActorSetup *setup, const StrBuf *str, u16 width, u32 display, ClActUnit *unit,
+BrBtn *BrBtn_InitEx(const ClActorSetup *setup, u16 msgID, u16 width, u32 display, CellActorUnit *unit,
+                    BmpOamSys *bmpoam, Font *font, MsgData *msg, const BrResObjData *obj, HeapID heapId);
+BrBtn *BrBtn_Init(const ClActorSetup *setup, const StrBuf *str, u16 width, u32 display, CellActorUnit *unit,
                   BmpOamSys *bmpoam, Font *font, const BrResObjData *obj, HeapID heapId);
 void BrBtn_Exit(BrBtn *p_wk);
 // Whether the touch is on the button, playing the press sound if it is

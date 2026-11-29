@@ -27,8 +27,8 @@ struct ChatotEventWork {
     StrBuf *strbuf;
     BmpWin *window;
     WaitIcon *waitIcon;
-    ClActUnit *unit;
-    ClActor *sprite;
+    CellActorUnit *unit;
+    CellActor *sprite;
     u32 chars;
     u32 palette;
     u32 cellAnims;

@@ -63,7 +63,7 @@ typedef struct {
     // The icons' graphics, a ring of rows that starts at chrTop
     u16 chr[BR_BVRANK_ICON_ROW_MAX][BR_BVRANK_ICON_COL_MAX];
     int chrTop;
-    ClActor *icon[BR_BVRANK_ICON_ROW_MAX][BR_BVRANK_ICON_COL_MAX];
+    CellActor *icon[BR_BVRANK_ICON_ROW_MAX][BR_BVRANK_ICON_COL_MAX];
     BrOutlineData *p_outline;
 } BrBvRankList;
 
@@ -95,12 +95,12 @@ static void BrBvRank_SeqMain(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
 static void BrBvRank_SeqDownload(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
 static void BrBvRank_SeqConnect(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
 static void BrBvRank_SeqDownloadEnd(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
-static void BrBvRankList_Init(BrBvRankList *p_wk, BrOutlineData *p_outline, BrRes *res, ClActUnit *unit,
+static void BrBvRankList_Init(BrBvRankList *p_wk, BrOutlineData *p_outline, BrRes *res, CellActorUnit *unit,
                               BrBallEffect *ballMain, BrBallEffect *ballSub, BrListPos *pos, HeapID heapId);
 static void BrBvRankList_Exit(BrBvRankList *p_wk);
 static void BrBvRankList_Main(BrBvRankList *p_wk, HeapID heapId);
 static u32 BrBvRankList_GetSelect(const BrBvRankList *cp_wk);
-static void BrBvRankList_CreateIcons(BrBvRankList *p_wk, ClActUnit *unit, HeapID heapId);
+static void BrBvRankList_CreateIcons(BrBvRankList *p_wk, CellActorUnit *unit, HeapID heapId);
 static void BrBvRankList_DeleteIcons(BrBvRankList *p_wk);
 static void BrBvRankList_ScrollIcons(BrBvRankList *p_wk, u32 list, s8 slide, HeapID heapId);
 static void BrBvRank_GetPokeData(BrOutline *outline, BrBvRankPokeData *poke);
@@ -552,7 +552,7 @@ static void BrBvRank_SeqDownloadEnd(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs)
 }
 
 // Makes the list, an item for each video with its place and its player's name, and the icons of the first videos
-static void BrBvRankList_Init(BrBvRankList *p_wk, BrOutlineData *p_outline, BrRes *res, ClActUnit *unit,
+static void BrBvRankList_Init(BrBvRankList *p_wk, BrOutlineData *p_outline, BrRes *res, CellActorUnit *unit,
                               BrBallEffect *ballMain, BrBallEffect *ballSub, BrListPos *pos, HeapID heapId) {
     Font *font;
     MsgData *msg;
@@ -648,7 +648,7 @@ static u32 BrBvRankList_GetSelect(const BrBvRankList *cp_wk) {
 }
 
 // Makes the icons of the Pokémon of the first videos
-static void BrBvRankList_CreateIcons(BrBvRankList *p_wk, ClActUnit *unit, HeapID heapId) {
+static void BrBvRankList_CreateIcons(BrBvRankList *p_wk, CellActorUnit *unit, HeapID heapId) {
     int i;
     ArcTool *handle;
     ClActorSetup setup;
@@ -729,8 +729,8 @@ static void BrBvRankList_ScrollIcons(BrBvRankList *p_wk, u32 list, s8 slide, Hea
     for (row = 0; row < BR_BVRANK_ICON_ROW_MAX; row++) {
         for (col = 0; col < BR_BVRANK_ICON_COL_MAX; col++) {
             if (slide == 1 && row != BR_BVRANK_ICON_ROW_MAX - 1) {
-                ClActor *src = p_wk->icon[row + 1][col];
-                ClActor *dst = p_wk->icon[row][col];
+                CellActor *src = p_wk->icon[row + 1][col];
+                CellActor *dst = p_wk->icon[row][col];
 
                 if (ClActor_IsVisible(src)) {
                     NNSG2dImageProxy proxy;
@@ -745,8 +745,8 @@ static void BrBvRankList_ScrollIcons(BrBvRankList *p_wk, u32 list, s8 slide, Hea
                     ClActor_SetVisible(dst, FALSE);
                 }
             } else if (slide == -1 && row != BR_BVRANK_ICON_ROW_MAX - 1) {
-                ClActor *src = p_wk->icon[BR_BVRANK_ICON_ROW_MAX - 2 - row][col];
-                ClActor *dst = p_wk->icon[BR_BVRANK_ICON_ROW_MAX - 1 - row][col];
+                CellActor *src = p_wk->icon[BR_BVRANK_ICON_ROW_MAX - 2 - row][col];
+                CellActor *dst = p_wk->icon[BR_BVRANK_ICON_ROW_MAX - 1 - row][col];
 
                 if (ClActor_IsVisible(src)) {
                     NNSG2dImageProxy proxy;

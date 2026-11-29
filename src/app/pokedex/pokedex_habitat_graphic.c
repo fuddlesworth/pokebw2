@@ -59,8 +59,8 @@ static void PokedexHabitatGraphic_InitWindows(PokedexHabitatGraphic *graphic);
 static void PokedexHabitatGraphic_InitClActSys(void);
 static void PokedexHabitatGraphic_LoadBG(void);
 static void PokedexHabitatGraphic_CreateActors(PokedexHabitatGraphic *graphic);
-static ClActor *PokedexHabitatGraphic_CreateIcon(PokedexHabitatGraphic *graphic, u32 species, u32 form, u32 sex,
-                                                 u8 cell);
+static CellActor *PokedexHabitatGraphic_CreateIcon(PokedexHabitatGraphic *graphic, u32 species, u32 form, u32 sex,
+                                                   u8 cell);
 static void PokedexHabitatGraphic_InitPaletteFade(PokedexHabitatGraphic *graphic);
 static void PokedexHabitatGraphic_HideWindows(void);
 static void PokedexHabitatGraphic_FreeBG(void);
@@ -580,15 +580,15 @@ static void PokedexHabitatGraphic_CreateActors(PokedexHabitatGraphic *graphic) {
 
     for (i = 0; i < POKEDEX_HABITAT_ICON_COUNT; i++) {
         ClActorPos pos;
-        ClActor *icon = PokedexHabitatGraphic_CreateIcon(graphic, 0, 0, 0, i);
+        CellActor *icon = PokedexHabitatGraphic_CreateIcon(graphic, 0, 0, 0, i);
 
         PokedexHabitatGraphic_GetCellPos(i, &pos);
         ClActor_SetSurfacePos(icon, &pos, CLACT_SURFACE_MAIN);
     }
 }
 
-static ClActor *PokedexHabitatGraphic_CreateIcon(PokedexHabitatGraphic *graphic, u32 species, u32 form, u32 sex,
-                                                 u8 cell) {
+static CellActor *PokedexHabitatGraphic_CreateIcon(PokedexHabitatGraphic *graphic, u32 species, u32 form, u32 sex,
+                                                   u8 cell) {
     UIObjResSetup setup;
 
     setup.vramType = CLACT_SURFACE_MAIN;
@@ -750,7 +750,7 @@ void PokedexHabitatGraphic_FillWindow(u8 window, u8 color, PokedexHabitatGraphic
     GFL_BitmapFill(BmpWin_GetBitmap(PokedexHabitatGraphic_GetWindow(graphic, window)), color);
 }
 
-ClActor *PokedexHabitatGraphic_GetActor(PokedexHabitatGraphic *graphic, u32 actor) {
+CellActor *PokedexHabitatGraphic_GetActor(PokedexHabitatGraphic *graphic, u32 actor) {
     return graphic->actors[actor];
 }
 
@@ -761,7 +761,7 @@ void PokedexHabitatGraphic_SetTab(PokedexHabitatGraphic *graphic, u32 tab, u32 s
         { 20, 17, 17 },
         { 21, 18, 18 },
     };
-    ClActor *actor;
+    CellActor *actor;
 
     switch (tab) {
     case POKEDEX_HABITAT_KIND_LAND:
@@ -869,7 +869,7 @@ static void PokedexHabitatGraphic_StartGlow(PokedexHabitatGraphic *graphic) {
 }
 
 void PokedexHabitatGraphic_SetMark(PokedexHabitatGraphic *graphic, u16 cell, u32 state) {
-    ClActor *actor = graphic->actors[POKEDEX_HABITAT_OBJ_MARK + cell];
+    CellActor *actor = graphic->actors[POKEDEX_HABITAT_OBJ_MARK + cell];
 
     switch (state) {
     case POKEDEX_HABITAT_MARK_CAUGHT:
@@ -943,7 +943,7 @@ static BmpWin *PokedexHabitatGraphic_GetWindow(PokedexHabitatGraphic *graphic, u
 }
 
 void PokedexHabitatGraphic_StartActorAnim(PokedexHabitatGraphic *graphic, u32 actor, u32 anim) {
-    ClActor *act = PokedexHabitatGraphic_GetActor(graphic, actor);
+    CellActor *act = PokedexHabitatGraphic_GetActor(graphic, actor);
 
     ClActor_SetSequence(act, anim);
     ClActor_SetAnimTime(act, 0);
@@ -952,7 +952,7 @@ void PokedexHabitatGraphic_StartActorAnim(PokedexHabitatGraphic *graphic, u32 ac
 }
 
 void PokedexHabitatGraphic_UpdatePlayerMarker(PokedexHabitatGraphic *graphic) {
-    ClActor *actor = graphic->actors[POKEDEX_HABITAT_OBJ_PLAYER];
+    CellActor *actor = graphic->actors[POKEDEX_HABITAT_OBJ_PLAYER];
     u16 place = TownMapData_GetPlaceByZone(
         graphic->townmap,
         TownMap_GetMapZone(graphic->gameData, PlayerState_GetZoneID(GameData_GetPlayerState(graphic->gameData))));
@@ -975,7 +975,7 @@ void PokedexHabitatGraphic_Scroll(PokedexHabitatGraphic *graphic, int value, BOO
         int i;
 
         for (i = POKEDEX_HABITAT_OBJ_INFO; i <= POKEDEX_HABITAT_OBJ_FRAME; i++) {
-            ClActor *actor = graphic->actors[i];
+            CellActor *actor = graphic->actors[i];
             ClActorPos pos;
 
             ClActor_GetSurfacePos(actor, &pos, CLACT_SURFACE_MAIN);

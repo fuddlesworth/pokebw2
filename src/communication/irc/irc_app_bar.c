@@ -30,7 +30,7 @@ enum {
 struct IrcAppBar {
     AppTaskMenuWin *win;
     AppTaskMenuRes *res;
-    ClActor *actors[ACTOR_COUNT];
+    CellActor *actors[ACTOR_COUNT];
     u8 unk24[0xc];
     u32 palRes;
     u32 charRes;
@@ -49,11 +49,11 @@ struct IrcAppBar {
 static void IrcAppBar_LoadObjRes(IrcAppBar *bar, u32 vramType, u32 unused2, u32 unused3, u32 unused4, u8 objPalette,
                                  HeapID heapId);
 static void IrcAppBar_FreeObjRes(IrcAppBar *bar);
-static void IrcAppBar_CreateActor(IrcAppBar *bar, ClActUnit *unit, u32 unused2, u32 surface, u8 priority,
+static void IrcAppBar_CreateActor(IrcAppBar *bar, CellActorUnit *unit, u32 unused2, u32 surface, u8 priority,
                                   HeapID heapId);
 static void IrcAppBar_FreeActors(IrcAppBar *bar);
 
-IrcAppBar *IrcAppBar_Create(u32 unused0, ClActUnit *unit, u8 bg, u8 palette, u8 objPalette, u32 unused5, Font *font,
+IrcAppBar *IrcAppBar_Create(u32 unused0, CellActorUnit *unit, u8 bg, u8 palette, u8 objPalette, u32 unused5, Font *font,
                             PrintQueue *queue, HeapID heapId) {
     IrcAppBar *bar = GFL_HeapAllocate(heapId, sizeof(IrcAppBar), FALSE, "irc_appbar.c", 125);
     MsgData *msgData;
@@ -195,7 +195,7 @@ static void IrcAppBar_FreeObjRes(IrcAppBar *bar) {
     ClActSys_FreePltt(bar->palRes);
 }
 
-static void IrcAppBar_CreateActor(IrcAppBar *bar, ClActUnit *unit, u32 unused2, u32 surface, u8 priority,
+static void IrcAppBar_CreateActor(IrcAppBar *bar, CellActorUnit *unit, u32 unused2, u32 surface, u8 priority,
                                   HeapID heapId) {
     ClActorSetup setup;
 

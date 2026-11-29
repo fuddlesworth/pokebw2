@@ -178,9 +178,9 @@ typedef struct {
     u32 timer;
     // The START button
     MonolithTextActor startButton;
-    ClActor *arrowUp;
-    ClActor *arrowDown;
-    ClActor *icons[MONOLITH_MISSION_ICON_COUNT];
+    CellActor *arrowUp;
+    CellActor *arrowDown;
+    CellActor *icons[MONOLITH_MISSION_ICON_COUNT];
     Font *font;
     // Each row of the list drawn into a bitmap, its mission and its record
     GFLBitmap *listBitmaps[MONOLITH_MISSION_LIST_MAX];

@@ -117,7 +117,7 @@ static const MCR_PCANM_STEP sWifiMcrPcAnmSteps[WIFI_MCR_PCANM_STEP_NUM] = {
 };
 
 void WIFI_MCR_Init(WIFI_MATCHROOM *wk, u32 heapId, ArcTool *arc, u32 heroView, u32 friendNum, u32 arcId,
-                   ClActUnit *unit, ClActRenderer *renderer) {
+                   CellActorUnit *unit, CellActorRenderer *renderer) {
     u32 mapNo = 0;
     WIFI_MCR_MAPSIZE size;
 

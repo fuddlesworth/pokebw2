@@ -26,8 +26,8 @@ typedef struct {
 } TownMapBG;
 
 typedef struct {
-    ClActUnit *units[TOWNMAP_UNIT_COUNT];
-    ClActor *actors[TOWNMAP_ACTOR_COUNT];
+    CellActorUnit *units[TOWNMAP_UNIT_COUNT];
+    CellActor *actors[TOWNMAP_ACTOR_COUNT];
     u32 unk14;
     u32 res[TOWNMAP_RES_COUNT];
 } TownMapClAct;
@@ -53,8 +53,8 @@ static void TownMapClAct_Init(TownMapClAct *clact, const BGSysVRAMConfig *vramCo
 static void TownMapClAct_Free(TownMapClAct *clact);
 static void TownMapClAct_Update(TownMapClAct *clact);
 static void TownMapClAct_VBlank(TownMapClAct *clact);
-static ClActor *TownMapClAct_GetActor(TownMapClAct *clact, u32 index);
-static ClActUnit *TownMapClAct_GetUnit(TownMapClAct *clact, u32 index);
+static CellActor *TownMapClAct_GetActor(TownMapClAct *clact, u32 index);
+static CellActorUnit *TownMapClAct_GetUnit(TownMapClAct *clact, u32 index);
 static u32 TownMapClAct_GetRes(TownMapClAct *clact, u32 index);
 
 static const BGSysLCDConfig sTownMapLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_5, GX_BGMODE_0, GX_BG0_AS_2D };
@@ -126,11 +126,11 @@ u8 TownMapGraphic_GetBG(TownMapGraphic *graphic, u32 index) {
     return sTownMapBGSetups[index].bg;
 }
 
-ClActUnit *TownMapGraphic_GetUnit(TownMapGraphic *graphic, u32 index) {
+CellActorUnit *TownMapGraphic_GetUnit(TownMapGraphic *graphic, u32 index) {
     return TownMapClAct_GetUnit(&graphic->clact, index);
 }
 
-ClActor *TownMapGraphic_GetActor(TownMapGraphic *graphic, u32 index) {
+CellActor *TownMapGraphic_GetActor(TownMapGraphic *graphic, u32 index) {
     return TownMapClAct_GetActor(&graphic->clact, index);
 }
 
@@ -272,11 +272,11 @@ static void TownMapClAct_VBlank(TownMapClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActor *TownMapClAct_GetActor(TownMapClAct *clact, u32 index) {
+static CellActor *TownMapClAct_GetActor(TownMapClAct *clact, u32 index) {
     return clact->actors[index];
 }
 
-static ClActUnit *TownMapClAct_GetUnit(TownMapClAct *clact, u32 index) {
+static CellActorUnit *TownMapClAct_GetUnit(TownMapClAct *clact, u32 index) {
     return clact->units[index];
 }
 

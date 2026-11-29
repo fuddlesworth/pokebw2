@@ -25,7 +25,7 @@ typedef struct {
 } BtlRecSelBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } BtlRecSelClAct;
 
 typedef struct {
@@ -55,7 +55,7 @@ static void BtlRecSelClAct_Init(BtlRecSelClAct *clact, const BGSysVRAMConfig *vr
 static void BtlRecSelClAct_Free(BtlRecSelClAct *clact);
 static void BtlRecSelClAct_Update(BtlRecSelClAct *clact);
 static void BtlRecSelClAct_VBlank(BtlRecSelClAct *clact);
-static ClActUnit *BtlRecSelClAct_GetUnit(BtlRecSelClAct *clact);
+static CellActorUnit *BtlRecSelClAct_GetUnit(BtlRecSelClAct *clact);
 static void BtlRecSelG3dSys_Init(BtlRecSelG3dSys *g3d, HeapID heapId);
 static void BtlRecSelG3dSys_Free(BtlRecSelG3dSys *g3d);
 static void BtlRecSelG3dSys_Begin(BtlRecSelG3dSys *g3d);
@@ -169,7 +169,7 @@ void BtlRecSelGraphic_End3D(BtlRecSelGraphic *graphic) {
     BtlRecSelG3dSys_End(&graphic->g3d);
 }
 
-ClActUnit *BtlRecSelGraphic_GetClActUnit(BtlRecSelGraphic *graphic) {
+CellActorUnit *BtlRecSelGraphic_GetClActUnit(BtlRecSelGraphic *graphic) {
     return BtlRecSelClAct_GetUnit(&graphic->clact);
 }
 
@@ -235,7 +235,7 @@ static void BtlRecSelClAct_VBlank(BtlRecSelClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *BtlRecSelClAct_GetUnit(BtlRecSelClAct *clact) {
+static CellActorUnit *BtlRecSelClAct_GetUnit(BtlRecSelClAct *clact) {
     return clact->unit;
 }
 

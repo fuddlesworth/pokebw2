@@ -503,9 +503,9 @@ void BScenarioGraphic_SetIconPalette(BScenarioWork *work, int index, u32 species
 static void BScenarioGraphic_CreateActors(BScenarioWork *work, u32 surface, const BScenarioActorSetup *setups,
                                           const s16 *resources) {
     int i;
-    ClActUnit *unit = work->unit;
+    CellActorUnit *unit = work->unit;
     ClActorSetup setup;
-    ClActor **actors;
+    CellActor **actors;
 
     MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
     s16 palette = resources[0];
@@ -678,7 +678,7 @@ void BScenarioGraphic_SetButtonsVisible(BScenarioWork *work, int page, BOOL unus
 }
 
 void BScenarioGraphic_SetButtonAnim(BScenarioWork *work, int button, u32 sequence) {
-    ClActor **actors = work->buttonActors;
+    CellActor **actors = work->buttonActors;
 
     ClActor_SetSequence(actors[button], sequence);
     ClActor_SetAutoAnim(actors[button], TRUE);

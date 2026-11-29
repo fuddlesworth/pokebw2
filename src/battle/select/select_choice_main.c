@@ -99,8 +99,8 @@ typedef struct {
     PrintQueue *printQueue;
     BChoiceWindow windows[WINDOW_MAX];
     u32 unk80;
-    ClActUnit *unit;
-    ClActor *actors[ACTOR_COUNT];
+    CellActorUnit *unit;
+    CellActor *actors[ACTOR_COUNT];
     // The cursor's palette, characters and cells
     u32 resources[3];
     int step;
@@ -778,11 +778,11 @@ static void BChoiceMain_LoadActorResources(BChoiceWork *work) {
 static void BChoiceMain_CreateActors(BChoiceWork *work, u32 surface, const BChoiceActorSetup *setups,
                                      const s16 *resources) {
     int i;
-    ClActUnit *unit = work->unit;
+    CellActorUnit *unit = work->unit;
     ClActorSetup setup;
 
     MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
-    ClActor **actors = work->actors;
+    CellActor **actors = work->actors;
     s16 palette = resources[0];
     s16 chars = resources[1];
     s16 cells = resources[2];

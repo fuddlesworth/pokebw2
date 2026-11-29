@@ -186,8 +186,8 @@ typedef struct KeySystemBG KeySystemBG;
 typedef struct {
     // The palette, characters and cell animations
     u32 resources[3];
-    ClActor *actors[KEY_SYSTEM_ACTOR_COUNT];
-    ClActUnit *unit;
+    CellActor *actors[KEY_SYSTEM_ACTOR_COUNT];
+    CellActorUnit *unit;
 } KeySystemClAct;
 
 #define KEY_SYSTEM_TAG_COUNT 5
@@ -310,10 +310,10 @@ typedef struct {
 typedef struct KeySystemKeyAnim {
     KeySystemMsgWin *msgWin;
     KeySystemClAct *clact;
-    ClActor *keyActor;
-    ClActor *effectActor;
-    ClActor *plateActor;
-    ClActor *lockActor;
+    CellActor *keyActor;
+    CellActor *effectActor;
+    CellActor *plateActor;
+    CellActor *lockActor;
     KeySystemOamText *text;
     BmpOamSys *oamSys;
     int state;
@@ -412,11 +412,11 @@ void KeySystem_SeqEndScene(KeySystemSeq *seq, int *state, void *work);
 void KeySystem_SeqWirelessOff(KeySystemSeq *seq, int *state, void *work);
 void KeySystemBG_StartFade(KeySystemBG *bg, u32 fade, u16 duration);
 void KeySystemBG_LoadScreen(KeySystemBG *bg, u8 bgId, u32 screen);
-ClActor *KeySystemClAct_Create(KeySystemClAct *clact, u32 id, HeapID heapId);
+CellActor *KeySystemClAct_Create(KeySystemClAct *clact, u32 id, HeapID heapId);
 void KeySystemClAct_Delete(KeySystemClAct *clact, u32 id);
-ClActor *KeySystemClAct_GetActor(KeySystemClAct *clact, u32 id);
+CellActor *KeySystemClAct_GetActor(KeySystemClAct *clact, u32 id);
 u32 KeySystemClAct_GetResource(KeySystemClAct *clact, u32 id);
-ClActUnit *KeySystemClAct_GetUnit(KeySystemClAct *clact);
+CellActorUnit *KeySystemClAct_GetUnit(KeySystemClAct *clact);
 void KeySystemTags_Set(KeySystemTag *tags, const char *tag, u32 value);
 void KeySystemTags_Remove(KeySystemTag *tags, const char *tag);
 BOOL KeySystemTags_Has(KeySystemTag *tags, const char *tag);
@@ -445,7 +445,7 @@ void KeySystemGraphic_Free(KeySystemGraphic *graphic);
 void KeySystemGraphic_Update(KeySystemGraphic *graphic);
 void KeySystemGraphic_Begin3D(KeySystemGraphic *graphic);
 void KeySystemGraphic_End3D(KeySystemGraphic *graphic);
-ClActUnit *KeySystemGraphic_GetClActUnit(KeySystemGraphic *graphic);
+CellActorUnit *KeySystemGraphic_GetClActUnit(KeySystemGraphic *graphic);
 void KeySystemGraphic_Set3D(KeySystemGraphic *graphic, u32 mode);
 
 // key_system_util.c
@@ -484,11 +484,11 @@ typedef struct {
 typedef struct {
     MsgData *msgData;
     Font *font;
-    ClActor *arrowDown;
-    ClActor *arrowUp;
+    CellActor *arrowDown;
+    CellActor *arrowUp;
     u32 msgIds[KEY_SYSTEM_SCROLL_LIST_MAX];
     u32 values[KEY_SYSTEM_SCROLL_LIST_MAX];
-    ClActor *icons[KEY_SYSTEM_SCROLL_LIST_MAX];
+    CellActor *icons[KEY_SYSTEM_SCROLL_LIST_MAX];
     int count;
     u16 bg;
     u16 palette;

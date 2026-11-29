@@ -223,7 +223,7 @@ void PokedexDetailGraphic_Update(PokedexDetailGraphic *graphic);
 // Draw the 3D system's frame, if it has been created
 void PokedexDetailGraphic_Begin3D(PokedexDetailGraphic *graphic);
 void PokedexDetailGraphic_End3D(PokedexDetailGraphic *graphic);
-ClActUnit *PokedexDetailGraphic_GetClActUnit(PokedexDetailGraphic *graphic);
+CellActorUnit *PokedexDetailGraphic_GetClActUnit(PokedexDetailGraphic *graphic);
 void PokedexDetailGraphic_Create3D(PokedexDetailGraphic *graphic, HeapID heapId);
 void PokedexDetailGraphic_Free3D(PokedexDetailGraphic *graphic);
 
@@ -268,7 +268,7 @@ typedef struct {
 typedef struct {
     const PokedexDetailTbarIcon *icons;
     u32 iconCount;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     // The bar's BG, the palettes for the bar and its icons, and the OBJ VRAM mapping mode
     u32 bg;
     u32 bgPalette;
@@ -294,7 +294,7 @@ BOOL PokedexDetailTbar_GetVisible(PokedexDetailTbar *tbar, int icon);
 void PokedexDetailTbar_SetKey(PokedexDetailTbar *tbar, int icon, u32 key);
 void PokedexDetailTbar_SetFlip(PokedexDetailTbar *tbar, int icon, BOOL flip);
 BOOL PokedexDetailTbar_GetFlip(PokedexDetailTbar *tbar, int icon);
-ClActor *PokedexDetailTbar_GetActor(PokedexDetailTbar *tbar, int icon);
+CellActor *PokedexDetailTbar_GetActor(PokedexDetailTbar *tbar, int icon);
 void PokedexDetailTbar_SetPos(PokedexDetailTbar *tbar, int icon, const ClActorPos *pos);
 // Acts as if the icon were touched
 void PokedexDetailTbar_Push(PokedexDetailTbar *tbar, int icon);

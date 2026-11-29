@@ -254,7 +254,7 @@ typedef struct {
 } PkwdBriefingSet;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
     u32 unk4[13];
 } PkwdBriefingClAct;
 
@@ -262,8 +262,8 @@ typedef struct {
     u32 chars;
     u32 palette;
     u32 cellAnims;
-    ClActUnit *unit;
-    ClActor *actors[SEAT_COUNT];
+    CellActorUnit *unit;
+    CellActor *actors[SEAT_COUNT];
     // The frames until each member of the audience starts to move
     u16 delays[SEAT_COUNT];
     ArcTool *arc;
@@ -1899,7 +1899,7 @@ static void PkwdBriefingAudience_Init(PkwdBriefingAudience *audience, HeapID hea
 static void PkwdBriefingAudience_Free(PkwdBriefingAudience *audience) {
     s32 i;
 
-    // The characters are left to ClActSys's own teardown
+    // The characters are left to CellActorSystem's own teardown
     PkwdBriefingAudience_FreePalettes(audience);
     for (i = 0; i < SEAT_COUNT; i++) {
         if (audience->actors[i] != NULL) {

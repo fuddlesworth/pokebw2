@@ -2236,7 +2236,7 @@ static void WifiBattleMatchLink_TaskSignTeam(WifiBattleMatchTask *task, u32 *seq
 static void WifiBattleMatchLink_CreateRankCard(WifiBattleMatchLinkRandom *link, u32 kind) {
     GameData *gameData;
     PlayerInfo *playerInfo;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     WifiBattleMatchRankInfo info;
     u32 titleMsg;
 
@@ -2304,7 +2304,7 @@ static void WifiBattleMatchLink_HideRankCard(WifiBattleMatchLinkRandom *link) {
 }
 
 static void WifiBattleMatchLink_CreatePartnerCard(WifiBattleMatchLinkRandom *link, WifiBattleMatchPlayer *partner) {
-    ClActUnit *unit;
+    CellActorUnit *unit;
     u32 kind;
     u32 shown;
 

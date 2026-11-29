@@ -68,7 +68,7 @@ void BeaconView_PlaySE(u32 se) {
     GFL_SndSEPlay(se);
 }
 
-void BeaconView_SetActorPos(ClActor *actor, s16 x, s16 y) {
+void BeaconView_SetActorPos(CellActor *actor, s16 x, s16 y) {
     ClActorPos pos;
 
     pos.x = x;
@@ -76,7 +76,7 @@ void BeaconView_SetActorPos(ClActor *actor, s16 x, s16 y) {
     ClActor_SetSurfacePos(actor, &pos, 0);
 }
 
-void BeaconView_SetActorAnim(ClActor *actor, u16 sequence) {
+void BeaconView_SetActorAnim(CellActor *actor, u16 sequence) {
     ClActor_SetSequence(actor, sequence);
     ClActor_RestartAnim(actor);
 }

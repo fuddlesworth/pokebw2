@@ -161,7 +161,7 @@ typedef struct {
 // A Pokémon on the sub screen: its still picture (0), shown while it fades in, and the scaled one (1) that jumps
 typedef struct {
     PselPokeRes res[2];
-    ClActor *clact[2];
+    CellActor *clact[2];
     u16 palNormal[16];
     u16 palDark[16];
     u16 palNow[16];
@@ -202,7 +202,7 @@ typedef struct {
     u32 cursorChars;
     u32 cursorPltt;
     u32 cursorCellAnim;
-    ClActor *cursor;
+    CellActor *cursor;
     s32 choice;
     // The ball whose animation plays
     int ball;

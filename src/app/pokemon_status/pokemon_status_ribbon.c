@@ -65,14 +65,14 @@ struct PStaRibbonWork {
     u8 ribbonCount;
     u32 scrollY;
     u32 iconChars;
-    ClActor *icon;
+    CellActor *icon;
     BmpWin *nameWindow;
     BmpWin *descWindow;
     PStaScreen screens[4];
     NNSG2dCharacterData *rowChars;
     void *rowCharsFile;
     MsgData *msgData;
-    ClActor *cursor;
+    CellActor *cursor;
     u8 cursorRow;
     u8 cursorEntry;
     u8 prevCursorRow;

@@ -236,8 +236,8 @@ typedef struct {
     EventWork *eventWork;
     KeyInfoSave *keyInfo;
     TCB *vblankTask;
-    ClActUnit *clactUnit;
-    ClActor *actors[ACTOR_COUNT];
+    CellActorUnit *clactUnit;
+    CellActor *actors[ACTOR_COUNT];
     u32 chars[OBJ_RES_COUNT];
     u32 palettes[OBJ_RES_COUNT];
     u32 cellAnims[OBJ_RES_COUNT];

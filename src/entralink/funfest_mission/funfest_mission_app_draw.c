@@ -369,9 +369,9 @@ s16 FMissionAppDraw_GetPosition(FMissionApp *work, u32 index) {
 static void FMissionAppDraw_AddActors(FMissionApp *work, u32 vramType, const FMissionAppDrawActorSetup *setups,
                                       const FMissionAppDrawActorGroup *group) {
     int i;
-    ClActUnit *unit = FMissionAppGraphic_GetCellActorUnit(work->graphic);
+    CellActorUnit *unit = FMissionAppGraphic_GetCellActorUnit(work->graphic);
     ClActorSetup setup;
-    ClActor **actors;
+    CellActor **actors;
     s16 count;
     s16 palette;
     s16 chars;
@@ -463,7 +463,7 @@ static void FMissionAppDraw_LoadCommonObjResources(FMissionApp *work, u32 vramTy
 }
 
 static void FMissionAppDraw_InitObj(FMissionApp *work) {
-    ClActUnit *unit = FMissionAppGraphic_GetCellActorUnit(work->graphic);
+    CellActorUnit *unit = FMissionAppGraphic_GetCellActorUnit(work->graphic);
     const FMissionAppDrawActorSetup *setups = sFMissionAppDrawActorSetups[work->mode];
 
     FMissionAppDraw_LoadObjResources(work, CLACT_VRAM_SUB, sFMissionAppDrawObjFiles);

@@ -12,6 +12,6 @@ typedef struct ThAwardGraphic ThAwardGraphic;
 ThAwardGraphic *ThAwardGraphic_Create(u32 layout, HeapID heapId);
 void ThAwardGraphic_Free(ThAwardGraphic *graphic);
 void ThAwardGraphic_Update(ThAwardGraphic *graphic);
-ClActUnit *ThAwardGraphic_GetClActUnit(ThAwardGraphic *graphic);
+CellActorUnit *ThAwardGraphic_GetClActUnit(ThAwardGraphic *graphic);
 
 #endif // POKEBW2_APP_TRIAL_HOUSE_TRIAL_HOUSE_AWARD_GRAPHIC_H

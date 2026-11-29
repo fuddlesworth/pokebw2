@@ -14,25 +14,25 @@
 #define G3D_DTCM_SIZE_MAX 0x1800
 
 // Magic numbers that mark each kind of object while it is alive, decremented when it is freed
-#define G3D_RES_MAGIC 0x48bf
+#define G3D_RESOURCE_MAGIC 0x48bf
 #define G3D_MDL_MAGIC 0x7a14
-#define G3D_ANM_MAGIC 0x59d1
+#define G3D_ANIM_MAGIC 0x59d1
 #define G3D_ACTOR_MAGIC 0x2185
 
 // What a resource holds: nothing, a model with its textures, a model alone, textures, or an animation
 enum {
-    G3D_RES_TYPE_NONE,
-    G3D_RES_TYPE_MDL_TEX,
-    G3D_RES_TYPE_MDL,
-    G3D_RES_TYPE_TEX,
-    G3D_RES_TYPE_ANM,
+    G3D_RESOURCE_TYPE_NONE,
+    G3D_RESOURCE_TYPE_MDL_TEX,
+    G3D_RESOURCE_TYPE_MDL,
+    G3D_RESOURCE_TYPE_TEX,
+    G3D_RESOURCE_TYPE_ANIM,
 };
 
 // The kinds GFL_G3DResBindData takes
 enum {
     G3D_BIND_MDL = 1,
     G3D_BIND_TEX,
-    G3D_BIND_ANM,
+    G3D_BIND_ANIM,
 };
 
 // Which of NitroSystem's flushes the system sends the global state with
@@ -80,8 +80,8 @@ typedef struct {
     u32 sortMode;
     u32 bufferMode;
     void (*flush)(void);
-    BOOL frmTexVramMgr;
-    BOOL frmPltVramMgr;
+    BOOL frmTexVramManager;
+    BOOL frmPltVramManager;
     BOOL swapRequested;
     // Called before each model is drawn
     void (*drawCallback)(NNSG3dRenderObj *obj, void *arg);
@@ -105,23 +105,23 @@ static const FxLookAt DEFAULT_LOOKAT = {
     { 0, 0, 0 },
 };
 
-static void GFL_G3DSysMtxSetFlushMode(int mode);
-static void GFL_G3DResTrimTexData(G3DResource *resource);
-static BOOL GFL_G3DResAllocTexMem(NNSG3dResTex *tex, NNSGfdTexKey *texKey, NNSGfdTexKey *tex4x4Key);
-static BOOL GFL_G3DResAllocPltMem(NNSG3dResTex *tex, NNSGfdPlttKey *pltKey);
+static void GFL_G3DSystemMtxSetFlushMode(int mode);
+static void GFL_G3DResourceTrimTexData(G3DResource *resource);
+static BOOL GFL_G3DResourceAllocTexMem(NNSG3dResTex *tex, NNSGfdTexKey *texKey, NNSGfdTexKey *tex4x4Key);
+static BOOL GFL_G3DResourceAllocPltMem(NNSG3dResTex *tex, NNSGfdPlttKey *pltKey);
 static BOOL GFL_G3DActorTestBBox(G3DActor *actor);
 static int TestModelBoundingBox(const s16 *box);
 
-void GFL_G3DSysCreate(BOOL frmTexVramMgr, u32 texVramSize, BOOL frmPltVramMgr, u32 pltVramSize, u16 dtcmAllocSize,
-                      const HeapID heapId, G3DSystemInitCallback initCallback) {
+void GFL_G3DSysCreate(BOOL frmTexVramManager, u32 texVramSize, BOOL frmPltVramManager, u32 pltVramSize,
+                      u16 dtcmAllocSize, const HeapID heapId, G3DSystemInitCallback initCallback) {
     G3DCameraProjection projection;
     FxLookAt lookAt;
     Light light;
 
     g_G3DSystem.sys = GFL_HeapAllocate(heapId, sizeof(G3DSystem), FALSE, "g3d_system.c", 92);
     g_G3DSystem.sys->heapId = heapId;
-    g_G3DSystem.sys->frmTexVramMgr = frmTexVramMgr;
-    g_G3DSystem.sys->frmPltVramMgr = frmPltVramMgr;
+    g_G3DSystem.sys->frmTexVramManager = frmTexVramManager;
+    g_G3DSystem.sys->frmPltVramManager = frmPltVramManager;
     NNS_G3dInit();
     G3X_InitMtxStack();
     NNS_G3dGlbInit();
@@ -136,7 +136,7 @@ void GFL_G3DSysCreate(BOOL frmTexVramMgr, u32 texVramSize, BOOL frmPltVramMgr, u
     G3_SwapBuffers(GX_SORTMODE_AUTO, GX_BUFFERMODE_W);
     GFL_HeapCreateAllocator(&g_G3DSystem.sys->allocator, g_G3DSystem.sys->heapId, 4);
     // The VRAM sizes are in 128 KB slots of texture VRAM and 16 KB ones of palette VRAM
-    if (frmTexVramMgr == FALSE) {
+    if (frmTexVramManager == FALSE) {
         u32 workSize = NNS_GfdGetLnkTexVramManagerWorkSize(texVramSize << 7);
 
         g_G3DSystem.sys->texVramWork = GFL_HeapAllocate(g_G3DSystem.sys->heapId, workSize, FALSE, "g3d_system.c", 126);
@@ -145,7 +145,7 @@ void GFL_G3DSysCreate(BOOL frmTexVramMgr, u32 texVramSize, BOOL frmPltVramMgr, u
         NNS_GfdInitFrmTexVramManager(texVramSize, TRUE);
         g_G3DSystem.sys->texVramWork = NULL;
     }
-    if (frmPltVramMgr == FALSE) {
+    if (frmPltVramManager == FALSE) {
         u32 workSize = NNS_GfdGetLnkPlttVramManagerWorkSize(pltVramSize << 9);
 
         g_G3DSystem.sys->pltVramWork = GFL_HeapAllocate(g_G3DSystem.sys->heapId, workSize, FALSE, "g3d_system.c", 141);
@@ -173,7 +173,7 @@ void GFL_G3DSysCreate(BOOL frmTexVramMgr, u32 texVramSize, BOOL frmPltVramMgr, u
     lookAt = DEFAULT_LOOKAT;
     GFL_G3DSysMtxSetViewLookAt(&lookAt);
     GFL_G3DSysSetSwapBufferParams(GX_SORTMODE_AUTO, GX_BUFFERMODE_W);
-    GFL_G3DSysMtxSetFlushMode(G3D_FLUSH_P);
+    GFL_G3DSystemMtxSetFlushMode(G3D_FLUSH_P);
     if (initCallback != NULL) {
         initCallback();
     } else {
@@ -289,15 +289,15 @@ void GFL_G3DSysSetSwapBufferParams(u32 sortMode, u32 bufferMode) {
     g_G3DSystem.sys->bufferMode = bufferMode;
 }
 
-BOOL GFL_G3DSysUsesFrmTexVramMgr(void) {
-    return g_G3DSystem.sys->frmTexVramMgr;
+BOOL GFL_G3DSystemUsesFrmTexVramManager(void) {
+    return g_G3DSystem.sys->frmTexVramManager;
 }
 
-BOOL GFL_G3DSysUsesFrmPlttVramMgr(void) {
-    return g_G3DSystem.sys->frmPltVramMgr;
+BOOL GFL_G3DSystemUsesFrmPlttVramManager(void) {
+    return g_G3DSystem.sys->frmPltVramManager;
 }
 
-static void GFL_G3DSysMtxSetFlushMode(int mode) {
+static void GFL_G3DSystemMtxSetFlushMode(int mode) {
     switch (mode) {
     case G3D_FLUSH_P:
     default:
@@ -319,17 +319,17 @@ u32 GFL_G3DResGetAllocSize(void) {
 void GFL_G3DResBindData(G3DResource *res, u32 kind, void *data) {
     switch (kind) {
     case G3D_BIND_MDL:
-        res->type = G3D_RES_TYPE_MDL;
+        res->type = G3D_RESOURCE_TYPE_MDL;
         break;
     case G3D_BIND_TEX:
-        res->type = G3D_RES_TYPE_TEX;
+        res->type = G3D_RESOURCE_TYPE_TEX;
         break;
-    case G3D_BIND_ANM:
-        res->type = G3D_RES_TYPE_ANM;
+    case G3D_BIND_ANIM:
+        res->type = G3D_RESOURCE_TYPE_ANIM;
         break;
     }
     res->data = data;
-    res->magic = G3D_RES_MAGIC;
+    res->magic = G3D_RESOURCE_MAGIC;
 }
 
 void GFL_G3DResSetup(G3DResource *res, void *data) {
@@ -339,28 +339,28 @@ void GFL_G3DResSetup(G3DResource *res, void *data) {
     switch (header->signature) {
     case NNS_G3D_SIGNATURE_BMD0:
         if (NNS_G3dGetTex(header) == NULL) {
-            type = G3D_RES_TYPE_MDL;
+            type = G3D_RESOURCE_TYPE_MDL;
         } else {
-            type = G3D_RES_TYPE_MDL_TEX;
+            type = G3D_RESOURCE_TYPE_MDL_TEX;
         }
         break;
     case NNS_G3D_SIGNATURE_BTX0:
-        type = G3D_RES_TYPE_TEX;
+        type = G3D_RESOURCE_TYPE_TEX;
         break;
     case NNS_G3D_SIGNATURE_BCA0:
     case NNS_G3D_SIGNATURE_BVA0:
     case NNS_G3D_SIGNATURE_BMA0:
     case NNS_G3D_SIGNATURE_BTA0:
     case NNS_G3D_SIGNATURE_BTP0:
-        type = G3D_RES_TYPE_ANM;
+        type = G3D_RESOURCE_TYPE_ANIM;
         break;
     default:
-        type = G3D_RES_TYPE_NONE;
+        type = G3D_RESOURCE_TYPE_NONE;
         break;
     }
     res->type = type;
     res->data = header;
-    res->magic = G3D_RES_MAGIC;
+    res->magic = G3D_RESOURCE_MAGIC;
 }
 
 G3DResource *GFL_G3DSysReadArcSysResource(u32 arcId, u32 fileId) {
@@ -377,16 +377,16 @@ G3DResource *GFL_G3DSysReadArcToolResource(ArcTool *handle, u32 fileId) {
     return res;
 }
 
-G3DResource *GFL_G3DSysReadFSResource(const char *path, u32 fileId) {
+G3DResource *GFL_G3DSystemReadFSResource(const char *path, u32 fileId) {
     G3DResource *res = GFL_HeapAllocate(g_G3DSystem.sys->heapId, sizeof(G3DResource), FALSE, "g3d_system.c", 732);
 
-    GFL_G3DResSetup(res, GFL_ArcSysReadHeapNewDirect(path, fileId, g_G3DSystem.sys->heapId));
+    GFL_G3DResSetup(res, GFL_ArcSystemReadHeapNewDirect(path, fileId, g_G3DSystem.sys->heapId));
     return res;
 }
 
 void GFL_G3DResFree(G3DResource *res) {
-    if (res != NULL && res->magic == G3D_RES_MAGIC) {
-        res->magic = G3D_RES_MAGIC - 1;
+    if (res != NULL && res->magic == G3D_RESOURCE_MAGIC) {
+        res->magic = G3D_RESOURCE_MAGIC - 1;
         if (res->data != NULL) {
             GFL_HeapFree(res->data);
             res->data = NULL;
@@ -400,29 +400,29 @@ NNSG3dResFileHeader *GFL_G3DResGetResData(G3DResource *resource) {
 }
 
 BOOL GFL_G3DResCheckType(G3DResource *resource, u32 type) {
-    u16 resType = resource->type;
+    u16 resourceType = resource->type;
 
     switch (type) {
-    case G3D_RES_CHECK_NONE:
-        return resType == G3D_RES_TYPE_NONE;
+    case G3D_RESOURCE_CHECK_NONE:
+        return resourceType == G3D_RESOURCE_TYPE_NONE;
     case G3D_RES_CHECK_MDL:
-        if (resType == G3D_RES_TYPE_MDL_TEX || resType == G3D_RES_TYPE_MDL) {
+        if (resourceType == G3D_RESOURCE_TYPE_MDL_TEX || resourceType == G3D_RESOURCE_TYPE_MDL) {
             return TRUE;
         }
         return FALSE;
     case G3D_RES_CHECK_TEX:
-        if (resType == G3D_RES_TYPE_MDL_TEX || resType == G3D_RES_TYPE_TEX) {
+        if (resourceType == G3D_RESOURCE_TYPE_MDL_TEX || resourceType == G3D_RESOURCE_TYPE_TEX) {
             return TRUE;
         }
         return FALSE;
-    case G3D_RES_CHECK_ANM:
-        return resType == G3D_RES_TYPE_ANM;
+    case G3D_RESOURCE_CHECK_ANIM:
+        return resourceType == G3D_RESOURCE_TYPE_ANIM;
     }
     return FALSE;
 }
 
 // Frees the texture images, which are at the end of the file, once they are in VRAM
-static void GFL_G3DResTrimTexData(G3DResource *resource) {
+static void GFL_G3DResourceTrimTexData(G3DResource *resource) {
     NNSG3dResFileHeader *data = resource->data;
     NNSG3dResTex *tex = NNS_G3dGetTex(data);
 
@@ -437,10 +437,10 @@ BOOL GFL_G3DResUploadTexData(G3DResource *resource) {
     NNSGfdPlttKey pltKey;
 
     if (tex != NULL) {
-        if (!GFL_G3DResAllocTexMem(tex, &texKey, &tex4x4Key)) {
+        if (!GFL_G3DResourceAllocTexMem(tex, &texKey, &tex4x4Key)) {
             return FALSE;
         }
-        if (!GFL_G3DResAllocPltMem(tex, &pltKey)) {
+        if (!GFL_G3DResourceAllocPltMem(tex, &pltKey)) {
             return FALSE;
         }
         NNS_G3dTexSetTexKey(tex, texKey, tex4x4Key);
@@ -457,7 +457,7 @@ BOOL GFL_G3DResUploadAndReleaseTexData(G3DResource *resource) {
     if (!GFL_G3DResUploadTexData(resource)) {
         return FALSE;
     }
-    GFL_G3DResTrimTexData(resource);
+    GFL_G3DResourceTrimTexData(resource);
     return TRUE;
 }
 
@@ -494,10 +494,10 @@ BOOL GFL_G3DResSetupTexData(G3DResource *resource) {
     NNSGfdPlttKey pltKey;
 
     if (tex != NULL) {
-        if (!GFL_G3DResAllocTexMem(tex, &texKey, &tex4x4Key)) {
+        if (!GFL_G3DResourceAllocTexMem(tex, &texKey, &tex4x4Key)) {
             return FALSE;
         }
-        if (!GFL_G3DResAllocPltMem(tex, &pltKey)) {
+        if (!GFL_G3DResourceAllocPltMem(tex, &pltKey)) {
             return FALSE;
         }
         NNS_G3dTexSetTexKey(tex, texKey, tex4x4Key);
@@ -524,7 +524,7 @@ NNSG3dResTex *GFL_G3DResGetTexData(G3DResource *resource) {
     return NNS_G3dGetTex(resource->data);
 }
 
-static BOOL GFL_G3DResAllocTexMem(NNSG3dResTex *tex, NNSGfdTexKey *texKey, NNSGfdTexKey *tex4x4Key) {
+static BOOL GFL_G3DResourceAllocTexMem(NNSG3dResTex *tex, NNSGfdTexKey *texKey, NNSGfdTexKey *tex4x4Key) {
     u32 texSize = NNS_G3dTexGetRequiredSize(tex);
     u32 tex4x4Size = NNS_G3dTex4x4GetRequiredSize(tex);
 
@@ -548,7 +548,7 @@ static BOOL GFL_G3DResAllocTexMem(NNSG3dResTex *tex, NNSGfdTexKey *texKey, NNSGf
     return TRUE;
 }
 
-static BOOL GFL_G3DResAllocPltMem(NNSG3dResTex *tex, NNSGfdPlttKey *pltKey) {
+static BOOL GFL_G3DResourceAllocPltMem(NNSG3dResTex *tex, NNSGfdPlttKey *pltKey) {
     u32 size = NNS_G3dPlttGetRequiredSize(tex);
 
     if (size != 0) {
@@ -560,7 +560,7 @@ static BOOL GFL_G3DResAllocPltMem(NNSG3dResTex *tex, NNSGfdPlttKey *pltKey) {
     return TRUE;
 }
 
-BOOL GFL_G3DResIsTexUploadDone(G3DResource *resource) {
+BOOL GFL_G3DResourceIsTexUploadDone(G3DResource *resource) {
     NNSG3dResTex *tex = NNS_G3dGetTex(resource->data);
 
     if ((tex->texInfo.flag & NNS_G3D_RESTEX_LOADED) || (tex->tex4x4Info.flag & NNS_G3D_RESTEX_LOADED) ||
@@ -591,7 +591,7 @@ NNSGfdPlttKey GFL_G3DResGetPltVRAMHandle(G3DResource *resource) {
     return 0;
 }
 
-void *GFL_G3DResGetTexImageData(G3DResource *resource) {
+void *GFL_G3DResourceGetTexImageData(G3DResource *resource) {
     NNSG3dResTex *tex = GFL_G3DResGetTexData(resource);
 
     return (u8 *)tex + tex->texInfo.ofsTex;
@@ -666,7 +666,7 @@ G3DAnimation *GFL_G3DAnmCreate(G3DModel *model, G3DResource *resource, u32 anmId
     NNSG3dResMdl *mdl;
     NNSG3dResFileHeader *data;
 
-    animation->magic = G3D_ANM_MAGIC;
+    animation->magic = G3D_ANIM_MAGIC;
     data = resource->data;
     animation->resource = resource;
     anm = NNS_G3dGetAnmByIdx(data, anmIdx);
@@ -680,9 +680,9 @@ G3DAnimation *GFL_G3DAnmCreate(G3DModel *model, G3DResource *resource, u32 anmId
 }
 
 void GFL_G3DAnmFree(G3DAnimation *animation) {
-    if (animation != NULL && animation->magic == G3D_ANM_MAGIC) {
+    if (animation != NULL && animation->magic == G3D_ANIM_MAGIC) {
         NNS_G3dFreeAnmObj(&g_G3DSystem.sys->allocator, animation->anmObj);
-        animation->magic = G3D_ANM_MAGIC - 1;
+        animation->magic = G3D_ANIM_MAGIC - 1;
         GFL_HeapFree(animation);
     }
 }

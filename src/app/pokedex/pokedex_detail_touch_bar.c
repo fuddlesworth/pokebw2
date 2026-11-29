@@ -71,7 +71,7 @@ typedef struct {
 
 typedef struct {
     const PokedexDetailTouchbarIcon *icon;
-    ClActor *actor;
+    CellActor *actor;
 } PokedexDetailTouchbarItem;
 
 // The resources of the Pokédex's own icons
@@ -92,7 +92,7 @@ struct PokedexDetailTouchbar {
     int selectedPage;
     u32 speed;
     u8 wait;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     TCB *vblankTcb;
     PokedexDetailTbar *tbar;
     BOOL active;

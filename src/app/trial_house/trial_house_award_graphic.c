@@ -19,7 +19,7 @@ typedef struct {
 } ThAwardBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } ThAwardClAct;
 
 struct ThAwardGraphic {
@@ -45,7 +45,7 @@ static void ThAwardClAct_Init(ThAwardClAct *clact, const BGSysVRAMConfig *vramCo
 static void ThAwardClAct_Free(ThAwardClAct *clact);
 static void ThAwardClAct_Update(ThAwardClAct *clact);
 static void ThAwardClAct_VBlank(ThAwardClAct *clact);
-static ClActUnit *ThAwardClAct_GetUnit(ThAwardClAct *clact);
+static CellActorUnit *ThAwardClAct_GetUnit(ThAwardClAct *clact);
 
 static const BGSysLCDConfig sThAwardLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
 static const ClActSysSetup sThAwardClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
@@ -113,7 +113,7 @@ void ThAwardGraphic_Update(ThAwardGraphic *graphic) {
     ThAwardBG_Update(&graphic->bg);
 }
 
-ClActUnit *ThAwardGraphic_GetClActUnit(ThAwardGraphic *graphic) {
+CellActorUnit *ThAwardGraphic_GetClActUnit(ThAwardGraphic *graphic) {
     return ThAwardClAct_GetUnit(&graphic->clact);
 }
 
@@ -179,6 +179,6 @@ static void ThAwardClAct_VBlank(ThAwardClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *ThAwardClAct_GetUnit(ThAwardClAct *clact) {
+static CellActorUnit *ThAwardClAct_GetUnit(ThAwardClAct *clact) {
     return clact->unit;
 }

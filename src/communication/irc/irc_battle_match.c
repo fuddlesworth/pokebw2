@@ -145,12 +145,12 @@ struct IrcBattleMatch {
     StrBuf *strbufFormatted;
     u32 padding29C[5];
     TCB *vblankTcb;
-    ClActUnit *actUnit;
+    CellActorUnit *actUnit;
     u32 actorPalette;
     u32 actorChars;
     u32 actorCells;
     u32 padding2C4;
-    ClActor *actors[IRCMATCH_ACTOR_COUNT];
+    CellActor *actors[IRCMATCH_ACTOR_COUNT];
     // The players that the network accepted
     u32 acceptedPlayers;
     BOOL enoughPlayers;

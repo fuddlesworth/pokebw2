@@ -118,8 +118,8 @@ static void FMissionViewSetup_FreeWins(FMissionView *view);
 static void FMissionViewSetup_LoadResource(FMissionView *view, FMissionViewResource *res,
                                            const FMissionViewResourceSetup *setup, ArcTool *arc, BOOL compressed);
 static void FMissionViewSetup_FreeResource(FMissionView *view, FMissionViewResource *res);
-static ClActor *FMissionViewSetup_AddActor(FMissionView *view, u32 chars, u32 palette, u32 cellAnims, s16 x, s16 y,
-                                           u8 sequence, u8 bgPriority, u8 priority);
+static CellActor *FMissionViewSetup_AddActor(FMissionView *view, u32 chars, u32 palette, u32 cellAnims, s16 x, s16 y,
+                                             u8 sequence, u8 bgPriority, u8 priority);
 static void FMissionViewSetup_InitButtons(FMissionView *view);
 static void FMissionViewSetup_FreeButtons(FMissionView *view);
 static void FMissionViewSetup_InitLine(FMissionView *view, BeaconViewOam *line, u8 width, u8 height, s16 x, s16 y);
@@ -637,10 +637,10 @@ static void FMissionViewSetup_FreeResource(FMissionView *view, FMissionViewResou
     }
 }
 
-static ClActor *FMissionViewSetup_AddActor(FMissionView *view, u32 chars, u32 palette, u32 cellAnims, s16 x, s16 y,
-                                           u8 sequence, u8 bgPriority, u8 priority) {
+static CellActor *FMissionViewSetup_AddActor(FMissionView *view, u32 chars, u32 palette, u32 cellAnims, s16 x, s16 y,
+                                             u8 sequence, u8 bgPriority, u8 priority) {
     ClActorSetup setup;
-    ClActor *actor;
+    CellActor *actor;
 
     setup.x = x;
     setup.y = y;

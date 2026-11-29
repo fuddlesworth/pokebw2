@@ -106,9 +106,9 @@ enum {
 void GFL_BGSysCreate(HeapID heapId);
 void GFL_BGSysFree(void);
 // Allocates characters of a BG for size bytes, searching from the start or the end of its characters, and returns
-// the first character, or AREAMAN_FAIL. GFL_BGSysAllocCharAt marks characters as allocated
+// the first character, or AREA_MANAGER_FAIL. GFL_BGSystemAllocCharAt marks characters as allocated
 u32 GFL_BGSysAllocChar(u32 bg, u32 size, u32 fromEnd);
-BOOL GFL_BGSysAllocCharAt(u32 bg, u32 pos, u32 size);
+BOOL GFL_BGSystemAllocCharAt(u32 bg, u32 pos, u32 size);
 void GFL_BGSysFreeCharMemory(u32 bg, u32 pos, u32 size);
 void GFL_BGSysSetLCDConfig(const BGSysLCDConfig *config);
 // Sets only the modes of one engine from a config: the display mode, main BG mode and BG 0 of the main engine, or the
@@ -171,14 +171,14 @@ void GFL_BGSysClearScr(u8 bg);
 // Fills a BG's whole screen with a map entry, loaded now or at the next update
 void GFL_BGSysFillScr(u8 bg, u16 map);
 void GFL_BGSysFillScrAsync(u8 bg, u16 map);
-void *GFL_BGSysGetBGCharAddress(u8 bg);
+void *GFL_BGSystemGetBGCharAddress(u8 bg);
 // Returns the BG's screen buffer, or NULL
 void *GFL_BGSysIsScrHeapExists(u8 bg);
 int GFL_BGSysGetBGOffsetX2(u8 bg);
 int GFL_BGSysGetBGOffsetY2(u8 bg);
-u8 GFL_BGSysGetBGMode(u8 bg);
+u8 GFL_BGSystemGetBGMode(u8 bg);
 u8 GFL_BGSysGetBGColorPaletteMode(u8 bg);
-u8 GFL_BGSysGetBGBytesPerTile(u8 bg);
+u8 GFL_BGSystemGetBGBytesPerTile(u8 bg);
 u8 GFL_BGSysGetBGPriority(u8 bg);
 // Sends the moves and screen loads requested since the last update
 void GFL_BGSysUpdate(void);

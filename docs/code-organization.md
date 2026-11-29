@@ -141,7 +141,7 @@ every section.
   since `-requireprotos` requires a prototype for every function.
 - Event callbacks take `void *data`, as `GameEventCallback` does, and cast it to their work.
 - A bug gets a `// BUG:` comment on what goes wrong. Where a fix is clear, it goes in an `#ifdef BUGFIX` block next to
-  the original code, which stays in the `#else` branch, as in `gfl/graphics/graphics_bg_system.c`'s `GFL_BGSysFlipTile`.
+  the original code, which stays in the `#else` branch, as in `gfl/graphics/graphics_bg_system.c`'s `GFL_BGSystemFlipTile`.
 - Names, layouts and constants from swan are marked as such. swan's headers are generated for hacking tools, so
   they are a reference rather than copied as they are. A type that swan doesn't name gets a name from its owner,
   such as `ResortNPC` in `field/join_avenue/join_avenue_npc.c`, and structs with the same layout and purpose are one type.

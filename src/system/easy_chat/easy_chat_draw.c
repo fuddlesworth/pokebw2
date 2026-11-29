@@ -38,7 +38,7 @@
 
 // The icons' resources and the unit their actors are on
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
     u32 vramType;
     u32 palette;
     u32 chars;
@@ -50,7 +50,7 @@ typedef struct {
     BmpWin *window;
     // Whether the text is still in the print queue
     u8 printing;
-    ClActor *icons[PMS_SENTENCE_WORD_MAX];
+    CellActor *icons[PMS_SENTENCE_WORD_MAX];
     // The BG's offset when the icons were last moved with it
     int scrollX;
     int scrollY;
@@ -80,8 +80,8 @@ static u32 PMSDraw_GetIconAnimFile(u32 vramType);
 static u32 PMSDraw_GetIconCharFile(u32 vramType);
 static void PMSDrawRes_Load(PMSDrawRes *res, u8 palette, HeapID heapId);
 static void PMSDrawRes_Free(PMSDrawRes *res);
-static ClActor *PMSDrawRes_CreateIcon(PMSDrawRes *res, HeapID heapId);
-static void PMSDraw_SetIcon(ClActor *icon, BmpWin *window, u32 width, u32 lines, u32 word, const PMSDrawPos *offset);
+static CellActor *PMSDrawRes_CreateIcon(PMSDrawRes *res, HeapID heapId);
+static void PMSDraw_SetIcon(CellActor *icon, BmpWin *window, u32 width, u32 lines, u32 word, const PMSDrawPos *offset);
 static void PMSDrawSlot_Init(PMSDrawSlot *slot, PMSDrawRes *res, HeapID heapId);
 static void PMSDrawSlot_Delete(PMSDrawSlot *slot);
 static BOOL PMSDrawSlot_Main(PMSDrawSlot *slot, PrintQueue *queue, BOOL followScroll);
@@ -91,7 +91,7 @@ static void PMSDrawSlot_Clear(PMSDrawSlot *slot, BOOL clearScreen);
 static void PMSDrawSlot_SetVisible(PMSDrawSlot *slot, BOOL visible);
 static u32 PMSDraw_GetSurface(u32 bg);
 
-PMSDraw *PMSDraw_Create(ClActUnit *unit, u32 vramType, PrintQueue *queue, Font *font, u8 palette, u8 count,
+PMSDraw *PMSDraw_Create(CellActorUnit *unit, u32 vramType, PrintQueue *queue, Font *font, u8 palette, u8 count,
                         HeapID heapId) {
     int i;
     PMSDraw *draw = GFL_HeapAllocate(heapId, sizeof(PMSDraw), TRUE, "pms_draw.c", 130);
@@ -310,9 +310,10 @@ static void PMSDrawRes_Free(PMSDrawRes *res) {
     ClActSys_FreeCellAnims(res->cellAnims);
 }
 
-static ClActor *PMSDrawRes_CreateIcon(PMSDrawRes *res, HeapID heapId) {
+static CellActor *PMSDrawRes_CreateIcon(PMSDrawRes *res, HeapID heapId) {
     ClActorSetup setup = { 0 };
-    ClActor *icon = ClActor_Create(res->unit, res->chars, res->palette, res->cellAnims, &setup, res->vramType, heapId);
+    CellActor *icon =
+        ClActor_Create(res->unit, res->chars, res->palette, res->cellAnims, &setup, res->vramType, heapId);
 
     ClActor_SetVisible(icon, FALSE);
     ClActor_SetAutoAnim(icon, TRUE);
@@ -322,7 +323,7 @@ static ClActor *PMSDrawRes_CreateIcon(PMSDrawRes *res, HeapID heapId) {
     return icon;
 }
 
-static void PMSDraw_SetIcon(ClActor *icon, BmpWin *window, u32 width, u32 lines, u32 word, const PMSDrawPos *offset) {
+static void PMSDraw_SetIcon(CellActor *icon, BmpWin *window, u32 width, u32 lines, u32 word, const PMSDrawPos *offset) {
     PMSDrawPos pos;
     ClActorPos actorPos;
     u8 bg;

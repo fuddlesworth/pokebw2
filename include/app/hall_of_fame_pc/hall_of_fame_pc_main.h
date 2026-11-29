@@ -72,8 +72,8 @@ typedef struct {
     WordSet *wordSet;
     StrBuf *expandBuf;
     PrintQueue *printQueue;
-    ClActUnit *unit;
-    ClActor *actors[HALL_OF_FAME_PC_OBJ_MAX];
+    CellActorUnit *unit;
+    CellActor *actors[HALL_OF_FAME_PC_OBJ_MAX];
     u32 chars[HALL_OF_FAME_PC_OBJ_RES_MAX];
     u32 palettes[HALL_OF_FAME_PC_OBJ_RES_MAX];
     u32 cellAnims[HALL_OF_FAME_PC_OBJ_RES_MAX];

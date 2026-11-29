@@ -41,7 +41,7 @@ typedef struct {
 typedef struct {
     TouchBarItem *items;
     u32 count;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     u32 bg;
     u32 bgPalette;
     u32 objPalette;
@@ -52,7 +52,7 @@ typedef struct {
 
 // An icon of the bar: its sprite, its state and what to do when it is touched, which depends on its kind
 struct TouchBarIcon {
-    ClActor *actor;
+    CellActor *actor;
     BOOL active;
     u32 anim;
     void (*onTouch)(TouchBarIcon *icon);

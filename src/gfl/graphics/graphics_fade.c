@@ -17,89 +17,89 @@ typedef struct {
     s32 waitFrames;
     s32 step;
     s32 updateFreq;
-} FadeMgr;
+} FadeManager;
 
-static FadeMgr *sFadeMgr;
+static FadeManager *sFadeManager;
 
 void GFL_FadeCreate(u32 heapId) {
-    sFadeMgr = GFL_HeapAllocate(heapId, sizeof(FadeMgr), FALSE, "fade.c", 50);
-    MI_CpuFill8(sFadeMgr, 0, sizeof(FadeMgr));
+    sFadeManager = GFL_HeapAllocate(heapId, sizeof(FadeManager), FALSE, "fade.c", 50);
+    MI_CpuFill8(sFadeManager, 0, sizeof(FadeManager));
     GFL_FadeSetUpdateFreqOne();
 }
 
 void GFL_FadeUpdate(void) {
-    if (sFadeMgr == NULL || !(sFadeMgr->mode & 0xf)) {
+    if (sFadeManager == NULL || !(sFadeManager->mode & 0xf)) {
         return;
     }
-    if (sFadeMgr->wait != 0) {
-        sFadeMgr->wait--;
+    if (sFadeManager->wait != 0) {
+        sFadeManager->wait--;
         return;
     }
-    sFadeMgr->wait = sFadeMgr->waitFrames;
-    sFadeMgr->brightness += sFadeMgr->step;
-    if ((sFadeMgr->brightness >= sFadeMgr->brightnessEnd && sFadeMgr->step > 0) ||
-        (sFadeMgr->brightness <= sFadeMgr->brightnessEnd && sFadeMgr->step < 0)) {
-        sFadeMgr->brightness = sFadeMgr->brightnessEnd;
+    sFadeManager->wait = sFadeManager->waitFrames;
+    sFadeManager->brightness += sFadeManager->step;
+    if ((sFadeManager->brightness >= sFadeManager->brightnessEnd && sFadeManager->step > 0) ||
+        (sFadeManager->brightness <= sFadeManager->brightnessEnd && sFadeManager->step < 0)) {
+        sFadeManager->brightness = sFadeManager->brightnessEnd;
     }
     GFL_FadeFlush();
-    if (sFadeMgr->brightness == sFadeMgr->brightnessEnd) {
-        sFadeMgr->mode = 0;
+    if (sFadeManager->brightness == sFadeManager->brightnessEnd) {
+        sFadeManager->mode = 0;
     }
 }
 
 s32 GFL_FadeGetUpdateFreq(void) {
-    return sFadeMgr->updateFreq;
+    return sFadeManager->updateFreq;
 }
 
 void GFL_FadeSetUpdateFreq(s32 updateFreq) {
-    sFadeMgr->updateFreq = updateFreq;
+    sFadeManager->updateFreq = updateFreq;
 }
 
 void GFL_FadeSetUpdateFreqOne(void) {
-    sFadeMgr->updateFreq = 1;
+    sFadeManager->updateFreq = 1;
 }
 
 void GFL_FadeSet(u32 mode, s32 brightnessStart, s32 brightnessEnd, s32 slowness) {
-    sFadeMgr->mode = mode;
-    sFadeMgr->brightnessStart = brightnessStart;
-    sFadeMgr->brightnessEnd = brightnessEnd;
+    sFadeManager->mode = mode;
+    sFadeManager->brightnessStart = brightnessStart;
+    sFadeManager->brightnessEnd = brightnessEnd;
     // A negative slowness steps by more than 1 each frame instead of waiting
     if (slowness < 0) {
-        sFadeMgr->step = (slowness < 0 ? -slowness : slowness) + 1;
-        sFadeMgr->wait = 0;
-        sFadeMgr->waitFrames = 0;
+        sFadeManager->step = (slowness < 0 ? -slowness : slowness) + 1;
+        sFadeManager->wait = 0;
+        sFadeManager->waitFrames = 0;
     } else {
-        sFadeMgr->step = 1;
-        sFadeMgr->wait = slowness;
-        sFadeMgr->waitFrames = slowness;
+        sFadeManager->step = 1;
+        sFadeManager->wait = slowness;
+        sFadeManager->waitFrames = slowness;
     }
-    sFadeMgr->step *= sFadeMgr->updateFreq;
+    sFadeManager->step *= sFadeManager->updateFreq;
     if (slowness > 0) {
-        sFadeMgr->wait /= sFadeMgr->updateFreq;
-        sFadeMgr->waitFrames = slowness;
+        sFadeManager->wait /= sFadeManager->updateFreq;
+        sFadeManager->waitFrames = slowness;
     }
-    if (sFadeMgr->brightnessStart > sFadeMgr->brightnessEnd) {
-        sFadeMgr->step *= -1;
+    if (sFadeManager->brightnessStart > sFadeManager->brightnessEnd) {
+        sFadeManager->step *= -1;
     }
-    sFadeMgr->brightness = sFadeMgr->brightnessStart;
+    sFadeManager->brightness = sFadeManager->brightnessStart;
     GFL_FadeFlush();
 }
 
 BOOL GFL_FadeIsRunning(void) {
-    return sFadeMgr->mode != 0 ? TRUE : FALSE;
+    return sFadeManager->mode != 0 ? TRUE : FALSE;
 }
 
 void GFL_FadeFlush(void) {
-    if (sFadeMgr->mode & FADE_ENGINE_A_BLACK) {
-        GX_SetMasterBrightness(-sFadeMgr->brightness);
+    if (sFadeManager->mode & FADE_ENGINE_A_BLACK) {
+        GX_SetMasterBrightness(-sFadeManager->brightness);
     }
-    if (sFadeMgr->mode & FADE_ENGINE_B_BLACK) {
-        GXS_SetMasterBrightness(-sFadeMgr->brightness);
+    if (sFadeManager->mode & FADE_ENGINE_B_BLACK) {
+        GXS_SetMasterBrightness(-sFadeManager->brightness);
     }
-    if (sFadeMgr->mode & FADE_ENGINE_A_WHITE) {
-        GX_SetMasterBrightness(sFadeMgr->brightness);
+    if (sFadeManager->mode & FADE_ENGINE_A_WHITE) {
+        GX_SetMasterBrightness(sFadeManager->brightness);
     }
-    if (sFadeMgr->mode & FADE_ENGINE_B_WHITE) {
-        GXS_SetMasterBrightness(sFadeMgr->brightness);
+    if (sFadeManager->mode & FADE_ENGINE_B_WHITE) {
+        GXS_SetMasterBrightness(sFadeManager->brightness);
     }
 }

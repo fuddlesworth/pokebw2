@@ -122,7 +122,7 @@ typedef struct {
     u32 cellAnims;
     TouchBar *bar;
     GameData *gameData;
-    ClActor *zoomButton;
+    CellActor *zoomButton;
     u32 decided;
     u32 state;
 } TownMapAppBar;
@@ -133,8 +133,8 @@ typedef struct TownMapPlace TownMapPlace;
 #define TOWNMAP_PLACE_PARAM_COUNT 9
 
 typedef struct {
-    ClActor *cursor;
-    ClActor *ring;
+    CellActor *cursor;
+    CellActor *ring;
     ClActorPos pos;
     BOOL decided;
     // Whether the cursor is pulled to the nearest place
@@ -144,7 +144,7 @@ typedef struct {
 } TownMapCursor;
 
 struct TownMapPlace {
-    ClActor *actor;
+    CellActor *actor;
     void *data;
     u32 index;
     s32 params[TOWNMAP_PLACE_PARAM_COUNT];
@@ -158,7 +158,7 @@ struct TownMapPlace {
 };
 
 typedef struct {
-    ClActor *actor;
+    CellActor *actor;
     TownMapPlace *place;
 } TownMapPlayer;
 
@@ -214,7 +214,7 @@ typedef struct {
 typedef struct {
     GameData *gameData;
     TownMapMsgWin msgWin;
-    ClActor *plate;
+    CellActor *plate;
     TownMapPlace *place;
     // Waiting for the plate's animation before the name is drawn
     BOOL opening;
@@ -265,13 +265,13 @@ static void TownMapSeq_End(TownMapSeq *seq);
 static void TownMap_SeqFadeIn(TownMapSeq *seq, u32 *state, void *data);
 static void TownMap_SeqFadeOut(TownMapSeq *seq, u32 *state, void *data);
 static void TownMap_SeqMain(TownMapSeq *seq, u32 *state, void *data);
-static void TownMapAppBar_Init(TownMapAppBar *appBar, u32 mode, ClActUnit *unit, u8 bg, u8 bgPalette, u8 objPalette,
+static void TownMapAppBar_Init(TownMapAppBar *appBar, u32 mode, CellActorUnit *unit, u8 bg, u8 bgPalette, u8 objPalette,
                                GameData *gameData, HeapID heapId);
 static void TownMapAppBar_Free(TownMapAppBar *appBar);
 static void TownMapAppBar_Main(TownMapAppBar *appBar, TownMapMap *map);
 static u32 TownMapAppBar_GetDecided(TownMapAppBar *appBar);
 static BOOL TownMapAppBar_IsTouching(TownMapAppBar *appBar);
-static void TownMapCursor_Init(TownMapCursor *cursor, ClActor *actor, ClActor *ring, HeapID heapId);
+static void TownMapCursor_Init(TownMapCursor *cursor, CellActor *actor, CellActor *ring, HeapID heapId);
 static void TownMapCursor_Free(TownMapCursor *cursor);
 static void TownMapCursor_Main(TownMapCursor *cursor, TownMapPlaces *places);
 static void TownMapCursor_GetPos(const TownMapCursor *cursor, TownMapPoint *pos);
@@ -297,7 +297,7 @@ static void TownMapPlaces_Select(TownMapPlaces *places, const TownMapPlace *plac
 static void TownMapPlaces_Deselect(TownMapPlaces *places);
 static TownMapPlace *TownMapPlaces_GetByZone(const TownMapPlaces *places, u16 zoneId, u16 escapeZoneId);
 static BOOL TownMapPlace_IsDescribed(const TownMapPlace *place);
-static void TownMapPlace_Init(TownMapPlace *place, void *data, u32 index, ClActUnit *unit, u32 chars, u32 cellAnims,
+static void TownMapPlace_Init(TownMapPlace *place, void *data, u32 index, CellActorUnit *unit, u32 chars, u32 cellAnims,
                               u32 pltt, GameData *gameData, HeapID heapId, BOOL all);
 static void TownMapPlace_Free(TownMapPlace *place);
 static void TownMapPlace_SetVisible(TownMapPlace *place, BOOL visible);
@@ -309,8 +309,8 @@ static void TownMapPlace_UpdatePos(TownMapPlace *place, const TownMapPoint *scro
 static void TownMapPlace_SetAnim(TownMapPlace *place, u8 anim);
 static void TownMapPlace_Select(TownMapPlace *place);
 static void TownMapPlace_Deselect(TownMapPlace *place);
-static void TownMapPlayer_Init(TownMapPlayer *player, TownMapPlace *place, ClActUnit *unit, u32 chars, u32 cellAnims,
-                               u32 pltt, HeapID heapId);
+static void TownMapPlayer_Init(TownMapPlayer *player, TownMapPlace *place, CellActorUnit *unit, u32 chars,
+                               u32 cellAnims, u32 pltt, HeapID heapId);
 static void TownMapPlayer_Free(TownMapPlayer *player);
 static void TownMapPlayer_UpdatePos(TownMapPlayer *player, const TownMapPoint *scroll);
 static void TownMapMap_Init(TownMapMap *map, u8 bgBack, u8 bgFront, HeapID heapId);
@@ -333,7 +333,7 @@ static void TownMapMsgWin_Free(TownMapMsgWin *msgWin);
 static void TownMapMsgWin_Print(TownMapMsgWin *msgWin, u32 messageId, u16 x, u16 y);
 static void TownMapMsgWin_PrintStrBuf(TownMapMsgWin *msgWin, const StrBuf *strbuf, u16 x, u16 y);
 static void TownMapMsgWin_Clear(TownMapMsgWin *msgWin);
-static void TownMapPlaceName_Init(TownMapPlaceName *placeName, u8 bg, Font *font, MsgData *placeNames, ClActor *plate,
+static void TownMapPlaceName_Init(TownMapPlaceName *placeName, u8 bg, Font *font, MsgData *placeNames, CellActor *plate,
                                   GameData *gameData, HeapID heapId);
 static void TownMapPlaceName_Free(TownMapPlaceName *placeName);
 static void TownMapPlaceName_Main(TownMapPlaceName *placeName);
@@ -688,7 +688,7 @@ static void TownMap_SeqMain(TownMapSeq *seq, u32 *state, void *data) {
     TownMapMap_IsFinished(&work->map);
 }
 
-static void TownMapAppBar_Init(TownMapAppBar *appBar, u32 mode, ClActUnit *unit, u8 bg, u8 bgPalette, u8 objPalette,
+static void TownMapAppBar_Init(TownMapAppBar *appBar, u32 mode, CellActorUnit *unit, u8 bg, u8 bgPalette, u8 objPalette,
                                GameData *gameData, HeapID heapId) {
     ArcTool *arc;
 
@@ -799,7 +799,7 @@ static BOOL TownMapAppBar_IsTouching(TownMapAppBar *appBar) {
     return TouchBar_IsTouching(appBar->bar);
 }
 
-static void TownMapCursor_Init(TownMapCursor *cursor, ClActor *actor, ClActor *ring, HeapID heapId) {
+static void TownMapCursor_Init(TownMapCursor *cursor, CellActor *actor, CellActor *ring, HeapID heapId) {
     MI_CpuFill8(cursor, 0, sizeof(TownMapCursor));
     cursor->pos.x = TOWNMAP_CURSOR_X;
     cursor->pos.y = TOWNMAP_CURSOR_Y;
@@ -983,7 +983,7 @@ static void TownMapPlaces_Init(TownMapPlaces *places, u16 zoneId, u16 escapeZone
                                GameData *gameData, HeapID heapId, BOOL all) {
     int i;
     u32 count = 0;
-    ClActUnit *unit = TownMapGraphic_GetUnit(graphic, TOWNMAP_UNIT_MAIN);
+    CellActorUnit *unit = TownMapGraphic_GetUnit(graphic, TOWNMAP_UNIT_MAIN);
     u32 chars;
     u32 cellAnims;
     u32 pltt;
@@ -1188,7 +1188,7 @@ static BOOL TownMapPlace_IsDescribed(const TownMapPlace *place) {
     return FALSE;
 }
 
-static void TownMapPlace_Init(TownMapPlace *place, void *data, u32 index, ClActUnit *unit, u32 chars, u32 cellAnims,
+static void TownMapPlace_Init(TownMapPlace *place, void *data, u32 index, CellActorUnit *unit, u32 chars, u32 cellAnims,
                               u32 pltt, GameData *gameData, HeapID heapId, BOOL all) {
     int i;
     u16 flag;
@@ -1427,8 +1427,8 @@ static void TownMapPlace_Deselect(TownMapPlace *place) {
 }
 
 // The marker of where the player is, hidden when that is no place of the map
-static void TownMapPlayer_Init(TownMapPlayer *player, TownMapPlace *place, ClActUnit *unit, u32 chars, u32 cellAnims,
-                               u32 pltt, HeapID heapId) {
+static void TownMapPlayer_Init(TownMapPlayer *player, TownMapPlace *place, CellActorUnit *unit, u32 chars,
+                               u32 cellAnims, u32 pltt, HeapID heapId) {
     ClActorSetup setup;
 
     MI_CpuFill8(player, 0, sizeof(TownMapPlayer));
@@ -1766,7 +1766,7 @@ static void TownMapMsgWin_Clear(TownMapMsgWin *msgWin) {
 }
 
 // The name of the selected place, on a plate in the middle of the lower screen
-static void TownMapPlaceName_Init(TownMapPlaceName *placeName, u8 bg, Font *font, MsgData *placeNames, ClActor *plate,
+static void TownMapPlaceName_Init(TownMapPlaceName *placeName, u8 bg, Font *font, MsgData *placeNames, CellActor *plate,
                                   GameData *gameData, HeapID heapId) {
     ClActorPos pos;
 

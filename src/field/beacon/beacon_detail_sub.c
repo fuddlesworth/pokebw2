@@ -143,8 +143,8 @@ static void BeaconDetailSub_UpdateTouchBar(BeaconDetailWork *work);
 static u32 BeaconDetailSub_GetVersionPalette(const GameBeacon *beacon);
 static const BeaconDetailRecent *BeaconDetailSub_FindRecent(u32 kind);
 static void BeaconDetailSub_SetRecentWords(const GameBeacon *beacon, WordSet *wordSet);
-static void BeaconDetailSub_SetActorAnim(ClActor *actor, u8 anim);
-static void BeaconDetailSub_SetActorPos(ClActor *actor, s16 x, s16 y, u16 surface);
+static void BeaconDetailSub_SetActorAnim(CellActor *actor, u8 anim);
+static void BeaconDetailSub_SetActorPos(CellActor *actor, s16 x, s16 y, u16 surface);
 static void BeaconDetailSub_FormatMessage(BeaconDetailWork *work, u8 messageId);
 static void BeaconDetailSub_SetMapTrainer(BeaconDetailWork *work, u8 view);
 static void BeaconDetailSub_DrawLabels(BeaconDetailWork *work);
@@ -347,12 +347,12 @@ static void BeaconDetailSub_SetRecentWords(const GameBeacon *beacon, WordSet *wo
     }
 }
 
-static void BeaconDetailSub_SetActorAnim(ClActor *actor, u8 anim) {
+static void BeaconDetailSub_SetActorAnim(CellActor *actor, u8 anim) {
     ClActor_SetSequence(actor, anim);
     ClActor_RestartAnim(actor);
 }
 
-static void BeaconDetailSub_SetActorPos(ClActor *actor, s16 x, s16 y, u16 surface) {
+static void BeaconDetailSub_SetActorPos(CellActor *actor, s16 x, s16 y, u16 surface) {
     ClActorPos pos;
 
     pos.x = x;

@@ -112,9 +112,9 @@ enum {
 typedef struct {
     HeapID heapId;
     u32 res[WIN_RECORD_RES_COUNT];
-    ClActor *buttons[WIN_RECORD_BUTTON_COUNT];
-    ClActor *scrollActors[WIN_RECORD_SCROLL_ACTOR_COUNT];
-    ClActor *trainer[WIN_RECORD_TRAINER_ACTOR_COUNT];
+    CellActor *buttons[WIN_RECORD_BUTTON_COUNT];
+    CellActor *scrollActors[WIN_RECORD_SCROLL_ACTOR_COUNT];
+    CellActor *trainer[WIN_RECORD_TRAINER_ACTOR_COUNT];
     WinRecordGraphic *graphic;
     WbtOv326Param *param;
     Font *font;
@@ -631,9 +631,9 @@ static void WinRecord_LoadBG(WinRecordWork *wk) {
 static void WinRecord_CreateActors(WinRecordWork *wk, u32 surface, const WinRecordActorData *data,
                                    const WinRecordActorRes *res) {
     int i;
-    ClActUnit *unit = WinRecordGraphic_GetClActUnit(wk->graphic);
+    CellActorUnit *unit = WinRecordGraphic_GetClActUnit(wk->graphic);
     ClActorSetup setup;
-    ClActor **actors;
+    CellActor **actors;
     s16 pltt, chars, cells, count;
     u32 pos;
     s16 x, y;
@@ -686,7 +686,7 @@ static void WinRecord_CreateActors(WinRecordWork *wk, u32 surface, const WinReco
 
 static void WinRecord_LoadObjRes(WinRecordWork *wk, u32 vramType, const WinRecordObjRes *res) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_WIN_RECORD, wk->heapId);
-    ClActUnit *unit = WinRecordGraphic_GetClActUnit(wk->graphic);
+    CellActorUnit *unit = WinRecordGraphic_GetClActUnit(wk->graphic);
 
     wk->res[res->pltt.index] =
         ClActSys_LoadPlttRange(arc, res->pltt.file, vramType, res->pltt.offset, 0, res->pltt.count, wk->heapId);
@@ -697,7 +697,7 @@ static void WinRecord_LoadObjRes(WinRecordWork *wk, u32 vramType, const WinRecor
 
 static void WinRecord_LoadUIRes(WinRecordWork *wk, u32 vramType) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(getUINarcIdx(), wk->heapId);
-    ClActUnit *unit = WinRecordGraphic_GetClActUnit(wk->graphic);
+    CellActorUnit *unit = WinRecordGraphic_GetClActUnit(wk->graphic);
     u32 pltt = AppMenuCommon_GetTouchBarPaletteFile();
     u32 chars = AppMenuCommon_GetTouchBarCharFile();
     u32 cells = AppMenuCommon_GetTouchBarCellFile(2);
@@ -719,7 +719,7 @@ static void WinRecord_LoadTrainerRes(WinRecordWork *wk, u32 vramType, u32 traine
 }
 
 static void WinRecord_InitObj(WinRecordWork *wk) {
-    ClActUnit *unit = WinRecordGraphic_GetClActUnit(wk->graphic);
+    CellActorUnit *unit = WinRecordGraphic_GetClActUnit(wk->graphic);
 
     WinRecord_LoadObjRes(wk, 0, &sWinRecordObjRes);
     WinRecord_LoadUIRes(wk, 0);

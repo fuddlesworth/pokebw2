@@ -28,7 +28,7 @@ typedef struct {
 typedef struct WF2DMAP_SCRDRAW WF2DMAP_SCRDRAW;
 
 // unused is never read
-WF2DMAP_SCRDRAW *WF2DMAP_SCRDrawSysInit(ClActRenderer *renderer, void *unused, const WF2DMAP_SCRDRAWINIT *init,
+WF2DMAP_SCRDRAW *WF2DMAP_SCRDrawSysInit(CellActorRenderer *renderer, void *unused, const WF2DMAP_SCRDRAWINIT *init,
                                         u32 heapId);
 void WF2DMAP_SCRDrawSysExit(WF2DMAP_SCRDRAW *sys);
 void WF2DMAP_SCRDrawSysMain(WF2DMAP_SCRDRAW *sys, const WF2DMAP_SCROLL *scroll);

@@ -139,9 +139,9 @@ typedef struct {
 typedef struct {
     BOOL needsDraw;
     BOOL printPending;
-    ClActor *frame;
-    ClActor *check;
-    ClActor *camera;
+    CellActor *frame;
+    CellActor *check;
+    CellActor *camera;
     BmpWin *window;
     // An index into the entries, or CTVT_CALL_NONE when the row is empty
     u8 entry;
@@ -174,8 +174,8 @@ struct CtvtCall {
     u32 padding3C;
     CtvtCallRow rows[CTVT_CALL_ROWS];
     CtvtCallEntry entries[CTVT_CALL_ENTRIES];
-    ClActor *returnButton;
-    ClActor *scrollBar;
+    CellActor *returnButton;
+    CellActor *scrollBar;
     s32 photoTimer;
 };
 
@@ -204,7 +204,7 @@ void CtvtCall_Delete(CommTvtWork *sys, CtvtCall *call) {
 }
 
 // The resources of the actors are the system's: characters, palette and cells
-static inline void CtvtCall_CreateActor(CommTvtWork *sys, ClActor **actor, int chars, int palette, int cells,
+static inline void CtvtCall_CreateActor(CommTvtWork *sys, CellActor **actor, int chars, int palette, int cells,
                                         const ClActorSetup *setup, HeapID heapId) {
     *actor = ClActor_Create(CommTvt_GetClActUnit(sys), CommTvt_GetObjResource(sys, chars),
                             CommTvt_GetObjResource(sys, palette), CommTvt_GetObjResource(sys, cells), setup, 1, heapId);

@@ -168,7 +168,7 @@ typedef struct {
     u16 heapId;
     u32 bg;
     u32 objRes[OBJ_RES_COUNT - 1];
-    ClActor *actors[ACTOR_COUNT];
+    CellActor *actors[ACTOR_COUNT];
     WbtListGraphic *graphic;
     Font *font;
     PrintQueue *queue;
@@ -176,7 +176,7 @@ typedef struct {
     MsgData *unk7C;
     u8 trainerActorCount;
     UIObjRes trainerRes;
-    ClActor *trainerActors[ENTRANT_COUNT];
+    CellActor *trainerActors[ENTRANT_COUNT];
     WbtSetup *setup;
     BmpOamSys *bmpOam;
     GFLBitmap *nameBitmaps[ENTRANT_COUNT];
@@ -531,7 +531,7 @@ static void WbtList_LoadBG(u32 *bg, HeapID heapId) {
 
 // The entrants' overworld sprites, each with the app menu's resources and its own palette
 static void WbtList_CreateTrainerActors(WbtList *work, const WbtListTrainerSetup *setups) {
-    ClActUnit *unit = WbtListGraphic_GetClActUnit(work->graphic);
+    CellActorUnit *unit = WbtListGraphic_GetClActUnit(work->graphic);
     u32 i;
 
     for (i = 0; i < ENTRANT_COUNT; i++) {
@@ -834,7 +834,7 @@ static void WbtList_FreeWindows(WbtList *work) {
 }
 
 static void WbtList_InitObjects(WbtList *work) {
-    ClActUnit *unit = WbtListGraphic_GetClActUnit(work->graphic);
+    CellActorUnit *unit = WbtListGraphic_GetClActUnit(work->graphic);
 
     WbtList_LoadObjResources(work, CLACT_VRAM_MAIN, sWbtListObjRes);
     WbtList_CreateActors(work, CLACT_VRAM_MAIN, sWbtListActors, sWbtListObjRes);
@@ -862,7 +862,7 @@ static void WbtList_LoadObjResources(WbtList *work, u32 vramType, const WbtListO
 static void WbtList_CreateActors(WbtList *work, u32 vramType, const WbtListActorSetup *setups,
                                  const WbtListObjResSetup *resSetups) {
     s32 i;
-    ClActUnit *unit = WbtListGraphic_GetClActUnit(work->graphic);
+    CellActorUnit *unit = WbtListGraphic_GetClActUnit(work->graphic);
     ClActorSetup setup;
 
     MI_CpuFill8(&setup, 0, sizeof(ClActorSetup));
@@ -1105,7 +1105,7 @@ static void WbtList_PlaceEntrant(WbtList *work, s32 entrant, BOOL hidden) {
     s32 right;
     s32 nameX;
     s32 nameY;
-    ClActor **plates;
+    CellActor **plates;
     ClActorPos pos;
 
     if (!hidden) {

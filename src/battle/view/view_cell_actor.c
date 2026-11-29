@@ -22,16 +22,16 @@
 
 // An actor with the resources it was created from
 typedef struct {
-    ClActor *actor; // 0x0
-    u32 chars;      // 0x4
-    u32 palette;    // 0x8
-    u32 cellAnims;  // 0xc
+    CellActor *actor; // 0x0
+    u32 chars;        // 0x4
+    u32 palette;      // 0x8
+    u32 cellAnims;    // 0xc
 } BtlvClactEntry;
 
 // 0x1c8 bytes
 struct BtlvClact {
     TCBManager *tcbManager;    // 0x000
-    ClActUnit *unit;           // 0x004
+    CellActorUnit *unit;       // 0x004
     BtlvClactEntry entries[3]; // 0x008  the effects' actors
     // 0x038  the turn gauge: its left end, which holds the resources of all the gauge's and the popup's actors, a
     // cell per turn and its right end

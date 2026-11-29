@@ -32,17 +32,17 @@ enum {
 
 // The timer's work, 0x78 bytes
 struct BtlvTimer {
-    ClActUnit *units[2];   // 0x00  one per countdown
-    ClActor *actors[2][7]; // 0x08  the last of each row is never used
-    u32 chars;             // 0x40
-    u32 cellAnims;         // 0x44
-    u32 palette;           // 0x48
-    s32 limits[2];         // 0x4c  seconds
-    u64 startTicks[2];     // 0x54
-    u32 seqBase[2];        // 0x64  0, or 13 for the warning digits once the countdown reaches its warning time
-    TCB *task;             // 0x6c
-    TCB *task70;           // 0x70  removed with the actors, but never added
-    u16 heapId;            // 0x74
+    CellActorUnit *units[2]; // 0x00  one per countdown
+    CellActor *actors[2][7]; // 0x08  the last of each row is never used
+    u32 chars;               // 0x40
+    u32 cellAnims;           // 0x44
+    u32 palette;             // 0x48
+    s32 limits[2];           // 0x4c  seconds
+    u64 startTicks[2];       // 0x54
+    u32 seqBase[2];          // 0x64  0, or 13 for the warning digits once the countdown reaches its warning time
+    TCB *task;               // 0x6c
+    TCB *task70;             // 0x70  removed with the actors, but never added
+    u16 heapId;              // 0x74
 };
 
 static void BtlvTimer_DeleteActors(BtlvTimer *timer);

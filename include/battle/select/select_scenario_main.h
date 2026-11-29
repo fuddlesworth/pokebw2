@@ -82,45 +82,45 @@ typedef struct {
 
 // The scenario screen's work, 0x2fc bytes, shared by the overlay's files
 typedef struct BScenarioWork {
-    BScenarioParam *param;                         // 0x000
-    TCBExManager *tcbManager;                      // 0x004
-    PaletteFade *paletteFade;                      // 0x008
-    Font *smallFont;                               // 0x00c
-    PrintQueue *printQueue;                        // 0x010
-    BScenarioWindow windows[BSCENARIO_WINDOW_MAX]; // 0x014
-    MsgData *msgData[2];                           // 0x084  the screen's texts, and the film's script
-    WordSet *wordSet;                              // 0x08c
-    ClActUnit *unit;                               // 0x090
-    ClActor *typeActors[6];                        // 0x094
-    ClActor *iconActors[6];                        // 0x0ac
-    ClActor *cursorActors[4];                      // 0x0c4
-    ClActor *buttonActors[BSCENARIO_BUTTON_COUNT]; // 0x0d4
-    u32 palettes[BSCENARIO_RES_COUNT];             // 0x0e8
-    u32 chars[BSCENARIO_CHARS_COUNT];              // 0x0f8
-    u32 cells[BSCENARIO_RES_COUNT];                // 0x130
-    int step;                                      // 0x140
-    u32 pageSeq;                                   // 0x144  the page function that runs
-    int nextPageSeq;                               // 0x148  taken when a page ends, -1 ends the screen
-    u32 flags;                                     // 0x14c
-    int pageStep;                                  // 0x150
-    int page;                                      // 0x154  0 the summary, 1 the script, 2 the cast
-    u32 flashFlags;                                // 0x158
-    int flashStep;                                 // 0x15c
-    int flashButton;                               // 0x160
-    u32 shownWindows;                              // 0x164  a bit per window whose screen was copied
-    u32 padding168;                                // 0x168  never accessed
-    int scenario;                                  // 0x16c
-    int summaryCursor;                             // 0x170
-    int scriptPage;                                // 0x174
-    int scriptLines;                               // 0x178
-    int scriptCursor;                              // 0x17c
-    int castIndex;                                 // 0x180  the Pokémon shown
-    int castCount;                                 // 0x184
-    int castCursor;                                // 0x188
-    s16 flashFrame[2];                             // 0x18c
-    s16 *positions;                                // 0x190  the actors' positions, in pairs of x and y
-    BScenarioMon mons[6];                          // 0x194
-} BScenarioWork;                                   // 0x2fc
+    BScenarioParam *param;                           // 0x000
+    TCBExManager *tcbManager;                        // 0x004
+    PaletteFade *paletteFade;                        // 0x008
+    Font *smallFont;                                 // 0x00c
+    PrintQueue *printQueue;                          // 0x010
+    BScenarioWindow windows[BSCENARIO_WINDOW_MAX];   // 0x014
+    MsgData *msgData[2];                             // 0x084  the screen's texts, and the film's script
+    WordSet *wordSet;                                // 0x08c
+    CellActorUnit *unit;                             // 0x090
+    CellActor *typeActors[6];                        // 0x094
+    CellActor *iconActors[6];                        // 0x0ac
+    CellActor *cursorActors[4];                      // 0x0c4
+    CellActor *buttonActors[BSCENARIO_BUTTON_COUNT]; // 0x0d4
+    u32 palettes[BSCENARIO_RES_COUNT];               // 0x0e8
+    u32 chars[BSCENARIO_CHARS_COUNT];                // 0x0f8
+    u32 cells[BSCENARIO_RES_COUNT];                  // 0x130
+    int step;                                        // 0x140
+    u32 pageSeq;                                     // 0x144  the page function that runs
+    int nextPageSeq;                                 // 0x148  taken when a page ends, -1 ends the screen
+    u32 flags;                                       // 0x14c
+    int pageStep;                                    // 0x150
+    int page;                                        // 0x154  0 the summary, 1 the script, 2 the cast
+    u32 flashFlags;                                  // 0x158
+    int flashStep;                                   // 0x15c
+    int flashButton;                                 // 0x160
+    u32 shownWindows;                                // 0x164  a bit per window whose screen was copied
+    u32 padding168;                                  // 0x168  never accessed
+    int scenario;                                    // 0x16c
+    int summaryCursor;                               // 0x170
+    int scriptPage;                                  // 0x174
+    int scriptLines;                                 // 0x178
+    int scriptCursor;                                // 0x17c
+    int castIndex;                                   // 0x180  the Pokémon shown
+    int castCount;                                   // 0x184
+    int castCursor;                                  // 0x188
+    s16 flashFrame[2];                               // 0x18c
+    s16 *positions;                                  // 0x190  the actors' positions, in pairs of x and y
+    BScenarioMon mons[6];                            // 0x194
+} BScenarioWork;                                     // 0x2fc
 
 // BScenarioWork's flags
 #define BSCENARIO_FLAG_REENTER 0x1

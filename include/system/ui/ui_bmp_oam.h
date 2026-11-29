@@ -23,7 +23,7 @@ typedef struct {
     u32 vramType;
 } BmpOamActorSetup;
 
-BmpOamSys *BmpOam_Init(HeapID heapId, ClActUnit *unit);
+BmpOamSys *BmpOam_Init(HeapID heapId, CellActorUnit *unit);
 void BmpOam_Exit(BmpOamSys *sys);
 BmpOamActor *BmpOam_ActorAdd(BmpOamSys *sys, const BmpOamActorSetup *setup);
 void BmpOam_ActorDel(BmpOamActor *actor);

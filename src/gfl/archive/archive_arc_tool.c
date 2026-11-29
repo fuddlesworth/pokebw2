@@ -37,15 +37,15 @@ typedef struct {
     } table;
     u32 count;
     BOOL inMemory;
-} ArcSys;
+} ArcSystem;
 
-static void GFL_ArcSysReadImpl(void *dest, u32 arcId, u32 fileId, u32 offset, u32 size);
-static void *GFL_ArcSysReadHeapNewImpl(u32 arcId, u32 fileId, HeapID heapId, u32 offset, u32 size);
-static void GFL_ArcSysInitArcHandle(FSFile *file, u32 arcId);
+static void GFL_ArcSystemReadImpl(void *dest, u32 arcId, u32 fileId, u32 offset, u32 size);
+static void *GFL_ArcSystemReadHeapNewImpl(u32 arcId, u32 fileId, HeapID heapId, u32 offset, u32 size);
+static void GFL_ArcSystemInitArcHandle(FSFile *file, u32 arcId);
 static u32 ArchiveMoveImageTop(FSFile *file, u32 fileId, u32 offset, u32 size);
 static void GFL_ArcToolInit(ArcTool *handle);
 
-static ArcSys sArcSys;
+static ArcSystem sArcSystem;
 
 // The file name the allocators pass. The assert's strings of ArchiveMoveImageTop follow it: its file name, the empty
 // string plus its padding, and its format, in one array whose leading four zero bytes are the name
@@ -53,26 +53,26 @@ static char sArcFileName[12] = "arc_tool.c";
 static char sAssertNameAndFormat[48] = "\0\0\0\0ArchiveMoveImageTop fileCnt=%d, datID=%d";
 
 void GFL_ArcSysInit(const char **paths, u32 count) {
-    sArcSys.table.paths = paths;
-    sArcSys.count = count;
-    sArcSys.inMemory = FALSE;
+    sArcSystem.table.paths = paths;
+    sArcSystem.count = count;
+    sArcSystem.inMemory = FALSE;
 }
 
-static void GFL_ArcSysReadImpl(void *dest, u32 arcId, u32 fileId, u32 offset, u32 size) {
+static void GFL_ArcSystemReadImpl(void *dest, u32 arcId, u32 fileId, u32 offset, u32 size) {
     FSFile file;
 
-    GFL_ArcSysInitArcHandle(&file, arcId);
+    GFL_ArcSystemInitArcHandle(&file, arcId);
     size = ArchiveMoveImageTop(&file, fileId, offset, size);
     FS_ReadFile(&file, dest, size);
     FS_CloseFile(&file);
 }
 
-static void *GFL_ArcSysReadHeapNewImpl(u32 arcId, u32 fileId, HeapID heapId, u32 offset, u32 size) {
+static void *GFL_ArcSystemReadHeapNewImpl(u32 arcId, u32 fileId, HeapID heapId, u32 offset, u32 size) {
     FSFile file;
     u32 dataSize;
     void *data;
 
-    GFL_ArcSysInitArcHandle(&file, arcId);
+    GFL_ArcSystemInitArcHandle(&file, arcId);
     dataSize = ArchiveMoveImageTop(&file, fileId, offset, size);
     data = GFL_HeapAllocate(heapId, dataSize, FALSE, sArcFileName, 187);
     FS_ReadFile(&file, data, dataSize);
@@ -80,15 +80,15 @@ static void *GFL_ArcSysReadHeapNewImpl(u32 arcId, u32 fileId, HeapID heapId, u32
     return data;
 }
 
-static void GFL_ArcSysInitArcHandle(FSFile *file, u32 arcId) {
+static void GFL_ArcSystemInitArcHandle(FSFile *file, u32 arcId) {
     FS_InitFile(file);
-    if (!sArcSys.inMemory) {
-        FS_OpenFile(file, sArcSys.table.paths[arcId]);
+    if (!sArcSystem.inMemory) {
+        FS_OpenFile(file, sArcSystem.table.paths[arcId]);
     } else {
-        u32 size = sArcSys.table.ranges[arcId].end;
+        u32 size = sArcSystem.table.ranges[arcId].end;
 
-        size -= sArcSys.table.ranges[arcId].start;
-        FS_CreateFileFromMemory(file, (void *)sArcSys.table.ranges[arcId].start, size);
+        size -= sArcSystem.table.ranges[arcId].start;
+        FS_CreateFileFromMemory(file, (void *)sArcSystem.table.ranges[arcId].start, size);
     }
 }
 
@@ -186,22 +186,22 @@ SizeDone:
 // clang-format on
 
 void GFL_ArcSysRead(void *dest, u32 arcId, u32 fileId) {
-    GFL_ArcSysReadImpl(dest, arcId, fileId, 0, 0);
+    GFL_ArcSystemReadImpl(dest, arcId, fileId, 0, 0);
 }
 
 void *GFL_ArcSysReadHeapNew(u32 arcId, u32 fileId, HeapID heapId) {
-    return GFL_ArcSysReadHeapNewImpl(arcId, fileId, heapId, 0, 0);
+    return GFL_ArcSystemReadHeapNewImpl(arcId, fileId, heapId, 0, 0);
 }
 
 void GFL_ArcSysReadRange(void *dest, u32 arcId, u32 fileId, u32 offset, u32 size) {
-    GFL_ArcSysReadImpl(dest, arcId, fileId, offset, size);
+    GFL_ArcSystemReadImpl(dest, arcId, fileId, offset, size);
 }
 
 void *GFL_ArcSysReadHeapNewRange(u32 arcId, u32 fileId, HeapID heapId, u32 offset, u32 size) {
-    return GFL_ArcSysReadHeapNewImpl(arcId, fileId, heapId, offset, size);
+    return GFL_ArcSystemReadHeapNewImpl(arcId, fileId, heapId, offset, size);
 }
 
-void *GFL_ArcSysReadHeapNewDirect(const char *path, u32 fileId, HeapID heapId) {
+void *GFL_ArcSystemReadHeapNewDirect(const char *path, u32 fileId, HeapID heapId) {
     FSFile file;
     u32 size;
     void *data;
@@ -220,7 +220,7 @@ u32 GFL_ArcSysGetDataMax(u32 arcId) {
     u32 value = 0;
     NarcFATBHeader fatb;
 
-    GFL_ArcSysInitArcHandle(&file, arcId);
+    GFL_ArcSystemInitArcHandle(&file, arcId);
     FS_SeekFile(&file, NARC_HEADER_SIZE_OFFSET, FS_SEEK_SET);
     FS_ReadFile(&file, &value, 2);
     FS_SeekFile(&file, value + NARC_BLOCK_SIZE_OFFSET, FS_SEEK_SET);
@@ -233,7 +233,7 @@ u32 GFL_ArcSysGetDataLength(u32 arcId, u32 fileId) {
     FSFile file;
     u32 size;
 
-    GFL_ArcSysInitArcHandle(&file, arcId);
+    GFL_ArcSystemInitArcHandle(&file, arcId);
     size = ArchiveMoveImageTop(&file, fileId, 0, 0);
     FS_CloseFile(&file);
     return size;
@@ -242,7 +242,7 @@ u32 GFL_ArcSysGetDataLength(u32 arcId, u32 fileId) {
 ArcTool *GFL_ArcSysCreateFileHandle(u32 arcId, HeapID heapId) {
     ArcTool *handle = GFL_HeapAllocate(heapId, sizeof(ArcTool), FALSE, sArcFileName, 521);
 
-    GFL_ArcSysInitArcHandle(&handle->file, arcId);
+    GFL_ArcSystemInitArcHandle(&handle->file, arcId);
     GFL_ArcToolInit(handle);
     return handle;
 }

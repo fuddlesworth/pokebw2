@@ -28,7 +28,7 @@ enum {
 
 // A line of text from the monolith's messages in a frame actor
 typedef struct {
-    ClActor *frame;
+    CellActor *frame;
     BmpOamActor *text;
     GFLBitmap *bitmap;
     // Set until the text is printed and uploaded
@@ -37,7 +37,7 @@ typedef struct {
 
 // The return button, which blinks when touched
 typedef struct {
-    ClActor *actor;
+    CellActor *actor;
     u8 blinking;
     u8 timer;
     u8 lit;
@@ -68,9 +68,9 @@ void MonolithTool_UpdateReturnButton(MonolithReturnButton *button);
 void MonolithTool_PressReturnButton(MonolithReturnButton *button);
 BOOL MonolithTool_IsReturnButtonBlinking(MonolithReturnButton *button);
 // An actor of the bottom screen, with the monolith's cells
-ClActor *MonolithTool_CreateActor(MonolithWork *wk, s16 x, s16 y, u16 sequence);
-void MonolithTool_DeleteActor(ClActor *actor);
-void MonolithTool_UpdateActor(ClActor *actor);
+CellActor *MonolithTool_CreateActor(MonolithWork *wk, s16 x, s16 y, u16 sequence);
+void MonolithTool_DeleteActor(CellActor *actor);
+void MonolithTool_UpdateActor(CellActor *actor);
 AppTaskMenuRes *MonolithTool_CreateMenuRes(MonolithWork *wk, u32 bg, HeapID heapId);
 void MonolithTool_FreeMenuRes(AppTaskMenuRes *res);
 AppTaskMenu *MonolithTool_CreateYesNoMenu(MonolithWork *wk, AppTaskMenuRes *res, HeapID heapId);

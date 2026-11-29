@@ -91,8 +91,8 @@ typedef struct {
     BeaconDetailWindow windows[BEACON_DETAIL_WINDOW_COUNT];
     // The sender's C-Gear record
     BmpWin *recordWindow;
-    ClActor *rankActor;
-    ClActor *trainerActor;
+    CellActor *rankActor;
+    CellActor *trainerActor;
     u8 trainerView;
     // Nothing sets it, so showing and hiding a panel leaves its rank icon alone
     u8 rankShown;
@@ -152,7 +152,7 @@ typedef struct {
     s16 markerX;
     s16 markerY;
     u8 hasPlace;
-    ClActor *actors[BEACON_DETAIL_ACTOR_COUNT];
+    CellActor *actors[BEACON_DETAIL_ACTOR_COUNT];
 } BeaconDetailWork;
 
 // Draws the beacon that the screen starts with

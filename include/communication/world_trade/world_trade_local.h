@@ -158,7 +158,7 @@ typedef struct {
 typedef struct {
     u32 charOffset;
     u32 palette;
-    ClActor *icon;
+    CellActor *icon;
     u8 chars[0x200];
 } WorldTradePokeBuf;
 
@@ -247,10 +247,10 @@ typedef struct WorldTradeNumFont WorldTradeNumFont;
 typedef struct {
     BmpWin **menuWin;
     BmpWin **backWin;
-    ClActor *cursorAct;
-    ClActor *arrowAct[2];
+    CellActor *cursorAct;
+    CellActor *arrowAct[2];
     // Only for the search screen
-    ClActor *searchCursorAct;
+    CellActor *searchCursorAct;
     MsgData *msgManager;
     MsgData *monsNameManager;
     MsgData *countryNameManager;
@@ -330,24 +330,24 @@ struct WorldTradeWork {
     StrBuf *titleString;
     StrBuf *infoString[10];
     u8 paddingBB8[0x8];
-    ClActUnit *clactUnit;
+    CellActorUnit *clactUnit;
     u32 clactRes[WT_CLACT_RES_SETS][WT_CLACT_RES_KINDS];
-    ClActor *cursorAct;
-    ClActor *subCursorAct;
+    CellActor *cursorAct;
+    CellActor *subCursorAct;
     // The finger that points at the Quit button
-    ClActor *fingerAct;
-    ClActor *pokeIconAct[BOX_POKE_NUM];
-    ClActor *itemIconAct[BOX_POKE_NUM];
-    ClActor *cballAct[6];
+    CellActor *fingerAct;
+    CellActor *pokeIconAct[BOX_POKE_NUM];
+    CellActor *itemIconAct[BOX_POKE_NUM];
+    CellActor *cballAct[6];
     // The Pokémon's picture on the main screen
-    ClActor *pokemonAct;
-    ClActor *subAct[8];
+    CellActor *pokemonAct;
+    CellActor *subAct[8];
     // The arrows by the box name
-    ClActor *boxArrowAct[2];
+    CellActor *boxArrowAct[2];
     // The cursor on the trade partner of the lower screen
-    ClActor *partnerCursorAct;
+    CellActor *partnerCursorAct;
     // The icon that says to look at the lower screen
-    ClActor *promptDsAct;
+    CellActor *promptDsAct;
     // How far the screens slide, between the search and partner screens
     int drawOffset;
     BmpWin *msgWin;
@@ -457,14 +457,14 @@ void WorldTrade_SelBoxInit(WorldTradeWork *wk, u8 frame, int count, int y);
 int WorldTrade_SelBoxMain(WorldTradeWork *wk);
 void WorldTrade_SelBoxEnd(WorldTradeWork *wk);
 void WorldTrade_SetNextSeq(WorldTradeWork *wk, int toSeq, int nextSeq);
-void WorldTrade_ActPos(ClActor *act, int x, int y);
+void WorldTrade_ActPos(CellActor *act, int x, int y);
 void WorldTrade_SubProcessChange(WorldTradeWork *wk, int subProcess, int mode);
 void WorldTrade_SubProcessUpdate(WorldTradeWork *wk);
 int WorldTrade_GetTalkSpeed(WorldTradeWork *wk);
 void WorldTrade_BoxPokeNumGetStart(WorldTradeWork *wk);
 void WorldTrade_TimeIconAdd(WorldTradeWork *wk);
 void WorldTrade_TimeIconDel(WorldTradeWork *wk);
-void WorldTrade_CLACT_PosChange(ClActor *act, int x, int y);
+void WorldTrade_CLACT_PosChange(CellActor *act, int x, int y);
 void WorldTrade_SetPassiveKeepBG2(BOOL main);
 void WorldTrade_ClearPassive(void);
 void WorldTrade_InitGraphics(WorldTradeWork *wk);

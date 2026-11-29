@@ -19,7 +19,7 @@ enum {
     BR_POKESEARCH_SELECT_DECIDE,
 };
 
-BrPokeSearch *BrPokeSearch_Init(PokeDexSave *pokedex, BrRes *res, ClActUnit *unit, BmpOamSys *bmpoam, BrFade *fade,
+BrPokeSearch *BrPokeSearch_Init(PokeDexSave *pokedex, BrRes *res, CellActorUnit *unit, BmpOamSys *bmpoam, BrFade *fade,
                                 BrBallEffect *ballMain, BrBallEffect *ballSub, HeapID heapId);
 void BrPokeSearch_Exit(BrPokeSearch *p_wk);
 void BrPokeSearch_Main(BrPokeSearch *p_wk);

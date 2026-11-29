@@ -206,8 +206,8 @@ typedef struct {
     HeapID heapId;
     MedalBoxParam *param;
     TCB *vblankTask;
-    ClActUnit *unit;
-    ClActor *actors[ACTOR_COUNT];
+    CellActorUnit *unit;
+    CellActor *actors[ACTOR_COUNT];
     u32 resources[RES_COUNT];
     BmpWin *windows[WINDOW_COUNT];
     BmpWin *messageWindow;
@@ -787,7 +787,7 @@ static void MedalBoxApp_FreeObj(MedalBoxApp *work) {
 }
 
 static void MedalBoxApp_InitActors(MedalBoxApp *work) {
-    ClActor **actors = work->actors;
+    CellActor **actors = work->actors;
     ClActorPos pos;
     int i;
 
@@ -1495,7 +1495,7 @@ static void MedalBoxApp_DrawInfo(MedalBoxApp *work, MedalBoxEntry *medal, BOOL s
     u32 total;
     int rank;
     WordSet *wordSet;
-    ClActor *actor;
+    CellActor *actor;
     StrBuf *str;
     StrBuf *buf;
     u8 goal;
@@ -1873,7 +1873,7 @@ static void MedalBoxApp_SetCursorMode(MedalBoxApp *work, int mode, u8 medal) {
 
 // Lets the medals that were not looked at yet sparkle
 static void MedalBoxApp_UpdateSparkles(MedalBoxApp *work) {
-    ClActor **actors = work->actors;
+    CellActor **actors = work->actors;
     ClActorPos pos;
     int i;
 
@@ -1933,7 +1933,7 @@ enum {
 };
 
 static BOOL MedalBoxApp_SeqExit(MedalBoxApp *work) {
-    ClActor *button = work->actors[ACTOR_EXIT];
+    CellActor *button = work->actors[ACTOR_EXIT];
 
     switch (work->subSeq) {
     case EXIT_STEP_PRESS:
@@ -1969,7 +1969,7 @@ enum {
 };
 
 static BOOL MedalBoxApp_SeqReturn(MedalBoxApp *work) {
-    ClActor *button = work->actors[ACTOR_RETURN];
+    CellActor *button = work->actors[ACTOR_RETURN];
 
     switch (work->subSeq) {
     case RETURN_STEP_PRESS:

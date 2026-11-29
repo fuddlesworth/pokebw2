@@ -95,7 +95,7 @@ enum {
 
 // The return button of the touch bar
 struct LocalTvtReturnIcon {
-    ClActor *actor;
+    CellActor *actor;
     u32 palette;
     u32 chars;
     u32 cellAnims;
@@ -154,7 +154,7 @@ struct LocalTvtPokeSelect {
     BOOL touched;
     LocalTvtKeyTouch *input;
     BmpWin *windows[PARTY_MAX];
-    ClActor *icons[PARTY_MAX];
+    CellActor *icons[PARTY_MAX];
     u16 iconCellAnims;
     u16 iconPalette;
     u16 iconChars[PARTY_MAX];
@@ -186,9 +186,9 @@ static void LocalTvtPokeSelect_Draw(void *work, BOOL touchMode);
 static void LocalTvtPokeSelect_VBlank(TCB *tcb, void *data);
 static void LocalTvtUtil_BlendPalette(NNS_GFD_DST_TYPE type, u16 *dest, u16 angle, u32 palette, const u16 *from,
                                       const u16 *to);
-static void LocalTvtReturnIcon_Init(LocalTvtReturnIcon *icon, ClActUnit *unit, HeapID heapId);
+static void LocalTvtReturnIcon_Init(LocalTvtReturnIcon *icon, CellActorUnit *unit, HeapID heapId);
 static void LocalTvtReturnIcon_Exit(LocalTvtReturnIcon *icon);
-static ClActor *LocalTvtReturnIcon_GetActor(LocalTvtReturnIcon *icon);
+static CellActor *LocalTvtReturnIcon_GetActor(LocalTvtReturnIcon *icon);
 static void LocalTvtKeyTouch_Reset(LocalTvtKeyTouch *input);
 static int LocalTvtKeyTouch_CallTouch(LocalTvtKeyTouch *input);
 static int LocalTvtKeyTouch_CallKey(LocalTvtKeyTouch *input);
@@ -275,7 +275,7 @@ static void LocalTvtBG_VBlank(TCB *tcb, void *data) {
     GFL_BGSysMoveBG(BG_MAIN_NOISE, BG_MOVE_SET_Y, GFL_RandomLCAlt(256));
 }
 
-LocalTvtReturnBar *LocalTvtReturnBar_Create(ClActUnit *unit, HeapID heapId) {
+LocalTvtReturnBar *LocalTvtReturnBar_Create(CellActorUnit *unit, HeapID heapId) {
     LocalTvtReturnBar *bar = GFL_HeapAllocate(heapId, sizeof(LocalTvtReturnBar), TRUE, "local_tvt_util.c", 226);
     ArcTool *arc;
     NNSG2dScreenData *screen;
@@ -1042,7 +1042,7 @@ static void LocalTvtUtil_BlendPalette(NNS_GFD_DST_TYPE type, u16 *dest, u16 angl
     NNS_GfdRegisterNewVramTransferTask(type, palette * 0x20, dest, 0x20);
 }
 
-static void LocalTvtReturnIcon_Init(LocalTvtReturnIcon *icon, ClActUnit *unit, HeapID heapId) {
+static void LocalTvtReturnIcon_Init(LocalTvtReturnIcon *icon, CellActorUnit *unit, HeapID heapId) {
     ArcTool *arc;
     ClActorSetup setup;
 
@@ -1069,7 +1069,7 @@ static void LocalTvtReturnIcon_Exit(LocalTvtReturnIcon *icon) {
     MI_CpuFill8(icon, 0, sizeof(LocalTvtReturnIcon));
 }
 
-static ClActor *LocalTvtReturnIcon_GetActor(LocalTvtReturnIcon *icon) {
+static CellActor *LocalTvtReturnIcon_GetActor(LocalTvtReturnIcon *icon) {
     return icon->actor;
 }
 

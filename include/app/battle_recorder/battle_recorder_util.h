@@ -65,7 +65,7 @@ typedef struct {
     u8 str_line;
     u32 type;
     BrRes *res;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     BrBallEffect *ballCursor;
     BrBallEffect *ballDecide;
     BrListPos *pos;
@@ -103,7 +103,7 @@ enum {
     BR_PROFILE_TYPE_UNION,
 };
 
-BrProfile *BrProfile_Init(GdsProfile *cp_profile, BrRes *res, ClActUnit *unit, PrintQueue *que, u32 type,
+BrProfile *BrProfile_Init(GdsProfile *cp_profile, BrRes *res, CellActorUnit *unit, PrintQueue *que, u32 type,
                           HeapID heapId);
 void BrProfile_Exit(BrProfile *p_wk);
 // TRUE once everything is printed
@@ -133,7 +133,7 @@ enum {
     BR_BALL_EFFECT_RING,
 };
 
-BrBallEffect *BrBallEff_Init(ClActUnit *unit, BrRes *res, u32 display, HeapID heapId);
+BrBallEffect *BrBallEff_Init(CellActorUnit *unit, BrRes *res, u32 display, HeapID heapId);
 void BrBallEff_Exit(BrBallEffect *p_wk);
 void BrBallEff_Main(BrBallEffect *p_wk);
 // Starts an effect at pos, which the balls follow if the effect moves back to it

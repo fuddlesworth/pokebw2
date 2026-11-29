@@ -46,10 +46,10 @@
 // ROM names no file between pokemontrade_save.c and pokemontrade_3d.c, so the name is descriptive
 
 static void PoketradeSave_DeleteTypeIconActor(PokemonTradeSprite *sprite);
-static void PoketradeSave_CreateTypeIconActor(PokemonTradeSprite *sprite, PartyPkm *pkm, int index, ClActUnit *unit,
+static void PoketradeSave_CreateTypeIconActor(PokemonTradeSprite *sprite, PartyPkm *pkm, int index, CellActorUnit *unit,
                                               int x, int y, u32 vramType, HeapID heapId);
 static void PoketradeSave_DeleteStatusIconActor(PokemonTradeSprite *sprite);
-static void PoketradeSave_CreateStatusIconActor(PokemonTradeSprite *sprite, PartyPkm *pkm, ClActUnit *unit, int x,
+static void PoketradeSave_CreateStatusIconActor(PokemonTradeSprite *sprite, PartyPkm *pkm, CellActorUnit *unit, int x,
                                                 int y, u32 vramType, HeapID heapId, u32 plttOffset);
 static void PoketradeSave_PrintNickname(PartyPkm *pkm, GFLBitmap *bitmap, int x, int y, BOOL isEgg, BOOL speciesName,
                                         PokemonTradeWork *wk);
@@ -83,7 +83,7 @@ static void PoketradeSave_DeleteTypeIconActor(PokemonTradeSprite *sprite) {
 }
 
 // A type icon of the Pokémon: its first type (0) or its second (1)
-static void PoketradeSave_CreateTypeIconActor(PokemonTradeSprite *sprite, PartyPkm *pkm, int index, ClActUnit *unit,
+static void PoketradeSave_CreateTypeIconActor(PokemonTradeSprite *sprite, PartyPkm *pkm, int index, CellActorUnit *unit,
                                               int x, int y, u32 vramType, HeapID heapId) {
     UIObjResSetup param;
     u8 type = PokeParty_GetParam(pkm, PKM_PARAM_TYPE1 + index, NULL);
@@ -111,7 +111,7 @@ static void PoketradeSave_DeleteStatusIconActor(PokemonTradeSprite *sprite) {
 }
 
 // The icon of the Poké Ball the Pokémon was caught in
-static void PoketradeSave_CreateStatusIconActor(PokemonTradeSprite *sprite, PartyPkm *pkm, ClActUnit *unit, int x,
+static void PoketradeSave_CreateStatusIconActor(PokemonTradeSprite *sprite, PartyPkm *pkm, CellActorUnit *unit, int x,
                                                 int y, u32 vramType, HeapID heapId, u32 plttOffset) {
     UIObjResSetup param;
     u32 ball = PokeParty_GetParam(pkm, PKM_PARAM_POKEBALL, NULL);

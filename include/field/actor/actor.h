@@ -184,7 +184,7 @@ void FieldActorMove_SetHideEffect(FieldActor *actor, FieldEffectTask *task);
 // sets, their billboard system, and the change of an actor's model to another object code
 void FldBillboardActor_Exit(MMSys *system);
 u8 FldBillboardActor_GetEntryHookFlag(FieldActor *actor);
-BillboardActorSys *FieldBillboardActor_GetBillboardActorSys(FieldBillboardActor *billboardActor);
+BillboardActorSystem *FieldBillboardActor_GetBillboardActorSys(FieldBillboardActor *billboardActor);
 void FldAct_SwapObjCode(FieldActor *actor, u16 newObjCode);
 // The creation of an actor's billboard actor into *index, and its deletion
 BOOL FldBillboardActor_AddFieldActorOrReserve(FieldActor *actor, u16 *index);
@@ -441,7 +441,7 @@ void FldActMatColorPreset_Load(FldActMatColorPreset *preset, u32 presetId);
 void FldActMatColorPreset_Apply(FldActMatColorPreset *preset, BillboardActorScene *scene);
 void FldActSys_AttachField(MMSys *system, HeapID heapId, GameData *gameData, Field *field, FieldG3DMapper *mapper,
                            NoGridMapper *noGridMapper, FieldColorPostFX *colorPostFx);
-void FldActSys_InitBillboardActor(MMSys *system, BillboardActorSys *billboardActor, u32 count);
+void FldActSys_InitBillboardActor(MMSys *system, BillboardActorSystem *billboardActor, u32 count);
 void FldActSys_LoadCachedBillboardActor(MMSys *system);
 void FldActSys_LoadStaticBillboardActor(MMSys *system, u16 objCode);
 void FldActSys_Update(MMSys *system);

@@ -240,12 +240,12 @@ static BOOL BoxSearchProc_Init(GameProc *proc, u32 *state, void *param, void *wo
 static BOOL BoxSearchProc_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BoxSearchProc_Main(GameProc *proc, u32 *state, void *param, void *work);
 static void BoxSearch_LoadBgGraphics(HeapID heapId);
-static TouchBar *BoxSearch_CreateTouchBar(BoxSearchWork *wk, ClActUnit *unit, HeapID heapId);
+static TouchBar *BoxSearch_CreateTouchBar(BoxSearchWork *wk, CellActorUnit *unit, HeapID heapId);
 static void BoxSearch_FreeTouchBar(BoxSearchWork *wk);
 static void BoxSearch_UpdateTouchBar(TouchBar *bar);
 static void BoxSearch_CreateWindows(BoxSearchWork *wk);
 static void BoxSearch_FreeWindows(BoxSearchWork *wk);
-static void BoxSearch_LoadObjs(BoxSearchWork *wk, ClActUnit *unit, HeapID heapId);
+static void BoxSearch_LoadObjs(BoxSearchWork *wk, CellActorUnit *unit, HeapID heapId);
 static void BoxSearch_FreeObjs(BoxSearchWork *wk);
 static void BoxSearch_PrintInfo(BoxSearchWork *wk, int mode);
 static void BoxSearch_PushWindowScreen(BmpWin *window);
@@ -756,7 +756,7 @@ static void BoxSearch_LoadBgGraphics(HeapID heapId) {
 }
 
 // Creates the bar at the bottom with its return button
-static TouchBar *BoxSearch_CreateTouchBar(BoxSearchWork *wk, ClActUnit *unit, HeapID heapId) {
+static TouchBar *BoxSearch_CreateTouchBar(BoxSearchWork *wk, CellActorUnit *unit, HeapID heapId) {
     TouchBarSetup setup;
     TouchBarItem item = { TOUCHBAR_ICON_RETURN, { 232, 168 } };
 
@@ -802,7 +802,7 @@ static void BoxSearch_FreeWindows(BoxSearchWork *wk) {
 }
 
 // Loads the OBJs' resources and creates the actors
-static void BoxSearch_LoadObjs(BoxSearchWork *wk, ClActUnit *unit, HeapID heapId) {
+static void BoxSearch_LoadObjs(BoxSearchWork *wk, CellActorUnit *unit, HeapID heapId) {
     UIObjResSetup setup = sObjResSetup;
     int i;
 

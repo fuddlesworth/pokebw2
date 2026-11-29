@@ -401,11 +401,11 @@ typedef struct PkwdBookWork PkwdBookWork;
 struct PkwdBookWork {
     u16 heapId;
     PkwdBookResources resources;
-    ClActor *barActors[BAR_ACTOR_COUNT];
-    ClActor *pokeIcons[POKE_ICON_COUNT];
-    ClActor *typeIcons[TYPE_ICON_COUNT];
-    ClActor *trainerActors[TRAINER_ACTOR_COUNT];
-    ClActor *markActors[MARK_ACTOR_COUNT];
+    CellActor *barActors[BAR_ACTOR_COUNT];
+    CellActor *pokeIcons[POKE_ICON_COUNT];
+    CellActor *typeIcons[TYPE_ICON_COUNT];
+    CellActor *trainerActors[TRAINER_ACTOR_COUNT];
+    CellActor *markActors[MARK_ACTOR_COUNT];
     PkwdBookGraphic *graphic;
     PkwdBookParam *param;
     Font *font;
@@ -1373,9 +1373,9 @@ static void PkwdBook_LoadActorResources(PkwdBookWork *wk, u32 surface, const Pkw
 static void PkwdBook_CreateActors(PkwdBookWork *wk, u32 surface, const PkwdBookActorEntry *entries,
                                   const PkwdBookActorGroup *group) {
     int i;
-    ClActUnit *unit = PkwdBookGraphic_GetClActUnit(wk->graphic);
+    CellActorUnit *unit = PkwdBookGraphic_GetClActUnit(wk->graphic);
     ClActorSetup setup;
-    ClActor **actors;
+    CellActor **actors;
     s16 count;
     s16 groupIdx;
     s16 paletteSlot;
@@ -1437,7 +1437,7 @@ static void PkwdBook_CreateActors(PkwdBookWork *wk, u32 surface, const PkwdBookA
 }
 
 static void PkwdBook_InitActors(PkwdBookWork *wk) {
-    ClActUnit *unit = PkwdBookGraphic_GetClActUnit(wk->graphic);
+    CellActorUnit *unit = PkwdBookGraphic_GetClActUnit(wk->graphic);
 
     PkwdBook_LoadBarRes(wk, CLACT_VRAM_SUB);
     PkwdBook_LoadPokeIconRes(wk);

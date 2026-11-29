@@ -15,6 +15,6 @@ void GPowerAppGraphic_Update(GPowerAppGraphic *graphic);
 // Around the frame's 3D drawing; the screen has none, so both are empty
 void GPowerAppGraphic_Begin3D(GPowerAppGraphic *graphic);
 void GPowerAppGraphic_End3D(GPowerAppGraphic *graphic);
-ClActUnit *GPowerAppGraphic_GetClActUnit(GPowerAppGraphic *graphic);
+CellActorUnit *GPowerAppGraphic_GetClActUnit(GPowerAppGraphic *graphic);
 
 #endif // POKEBW2_FIELD_PASS_POWER_PASS_POWER_APP_GRAPHIC_H

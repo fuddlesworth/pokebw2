@@ -23,7 +23,7 @@ typedef struct {
 } EggDemoBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } EggDemoClAct;
 
 typedef struct {
@@ -53,7 +53,7 @@ static void EggDemoClAct_Init(EggDemoClAct *clact, const BGSysVRAMConfig *vramCo
 static void EggDemoClAct_Free(EggDemoClAct *clact);
 static void EggDemoClAct_Update(EggDemoClAct *clact);
 static void EggDemoClAct_VBlank(EggDemoClAct *clact);
-static ClActUnit *EggDemoClAct_GetUnit(EggDemoClAct *clact);
+static CellActorUnit *EggDemoClAct_GetUnit(EggDemoClAct *clact);
 static void EggDemoG3dSys_Init(EggDemoG3dSys *g3d, HeapID heapId);
 static void EggDemoG3dSys_Free(EggDemoG3dSys *g3d);
 static void EggDemoG3dSys_Begin(EggDemoG3dSys *g3d);
@@ -178,7 +178,7 @@ void EggDemoGraphic_End3D(EggDemoGraphic *graphic) {
     EggDemoG3dSys_End(&graphic->g3d);
 }
 
-ClActUnit *EggDemoGraphic_GetClActUnit(EggDemoGraphic *graphic) {
+CellActorUnit *EggDemoGraphic_GetClActUnit(EggDemoGraphic *graphic) {
     return EggDemoClAct_GetUnit(&graphic->clact);
 }
 
@@ -244,7 +244,7 @@ static void EggDemoClAct_VBlank(EggDemoClAct *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *EggDemoClAct_GetUnit(EggDemoClAct *clact) {
+static CellActorUnit *EggDemoClAct_GetUnit(EggDemoClAct *clact) {
     return clact->unit;
 }
 

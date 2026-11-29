@@ -18,17 +18,17 @@
 
 // A ball, or the gauge's frame as the last, 0x1c bytes
 typedef struct {
-    ClActor *actor; // 0x00
-    s32 slideEndX;  // 0x04  where the slide stops, past restX
-    s32 restX;      // 0x08  where it bounces back to
-    s32 speed;      // 0x0c  0 once it stopped
-    u32 sequence;   // 0x10  its animation once it stopped
-    s32 wait;       // 0x14  frames before it starts
-    ClActorPos pos; // 0x18
+    CellActor *actor; // 0x00
+    s32 slideEndX;    // 0x04  where the slide stops, past restX
+    s32 restX;        // 0x08  where it bounces back to
+    s32 speed;        // 0x0c  0 once it stopped
+    u32 sequence;     // 0x10  its animation once it stopped
+    s32 wait;         // 0x14  frames before it starts
+    ClActorPos pos;   // 0x18
 } BtlvBGaugeBall;
 
 struct BtlvBGauge {
-    ClActUnit *unit;         // 0x00
+    CellActorUnit *unit;     // 0x00
     u32 chars;               // 0x04
     u32 cellAnims;           // 0x08
     u32 palette;             // 0x0c

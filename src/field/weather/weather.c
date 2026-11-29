@@ -25,8 +25,8 @@ struct FieldWeather {
     u16 next;
     BOOL fadeIn;
     u16 pending;
-    ClActUnit *actUnit;
-    ClActRenderer *renderer;
+    CellActorUnit *actUnit;
+    CellActorRenderer *renderer;
     WeatherTask *tasks[2];
     s32 overlayId;
     TCB *tcb;
@@ -90,7 +90,7 @@ static WeatherTransitionFunc WEATHER_TRANSITION_FUNCS[2] = {
 FieldWeather *FieldWeather_Create(FieldCamera *camera, FieldLight *light, FieldFog *fog, FieldFogCtrl *fogCtrl,
                                   FieldSound *sound, u16 season, HeapID heapId) {
     FieldWeather *weather;
-    ClActRenderer *renderer;
+    CellActorRenderer *renderer;
     s32 i;
 
     weather = GFL_HeapAllocate(heapId, sizeof(FieldWeather), TRUE, "weather.c", 0x158);

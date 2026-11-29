@@ -300,17 +300,17 @@ struct BPlistWork {
     PrintQueue *printQueue;   // 0x1eac
     PrintStream *printStream; // 0x1eb0
     BOOL streamAdvanced;      // 0x1eb4
-    ClActUnit *actorUnit;     // 0x1eb8
+    CellActorUnit *actorUnit; // 0x1eb8
     union {
-        ClActor *actors[BPLIST_ACTOR_MAX]; // 0x1ebc  all of them, created, hidden and freed as one
+        CellActor *actors[BPLIST_ACTOR_MAX]; // 0x1ebc  all of them, created, hidden and freed as one
         struct {
-            ClActor *itemIcons[7];      // 0x1ebc  by party slot, then one more for page 2
-            ClActor *pokeIcons[6];      // 0x1ed8
-            ClActor *statusIcons[6];    // 0x1ef0
-            ClActor *hpBarActors[6];    // 0x1f08  the common HP-bar actors, one per party member
-            ClActor *pokeTypeIcons[4];  // 0x1f20  two pairs, by pokeTypeIconBuf
-            ClActor *moveTypeIcons[10]; // 0x1f30  two sets of five, by typeIconBuf
-            ClActor *categoryIcons[2];  // 0x1f58  by categoryIconBuf
+            CellActor *itemIcons[7];      // 0x1ebc  by party slot, then one more for page 2
+            CellActor *pokeIcons[6];      // 0x1ed8
+            CellActor *statusIcons[6];    // 0x1ef0
+            CellActor *hpBarActors[6];    // 0x1f08  the common HP-bar actors, one per party member
+            CellActor *pokeTypeIcons[4];  // 0x1f20  two pairs, by pokeTypeIconBuf
+            CellActor *moveTypeIcons[10]; // 0x1f30  two sets of five, by typeIconBuf
+            CellActor *categoryIcons[2];  // 0x1f58  by categoryIconBuf
         };
     };
     PrintWindow msgWins[2];  // 0x1f60  the info line and the message window

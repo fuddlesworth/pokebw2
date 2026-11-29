@@ -102,7 +102,7 @@ static void CreateClActSys(Box2AppWork *app);
 static void LoadResources(Box2AppWork *app);
 static void FreeResources(Box2AppWork *app);
 static void CreateActors(Box2SysWork *syswk);
-static ClActor *CreateActor(Box2AppWork *app, const Box2ActorData *data);
+static CellActor *CreateActor(Box2AppWork *app, const Box2ActorData *data);
 static void DeleteBoxActor(Box2AppWork *app, u32 id);
 static void DeleteBoxActors(Box2AppWork *app);
 static void SetBgPriority(Box2AppWork *app, u32 id, u32 priority);
@@ -301,9 +301,9 @@ static void CreateActors(Box2SysWork *syswk) {
     CreateTypeIconActors(syswk->app);
 }
 
-static ClActor *CreateActor(Box2AppWork *app, const Box2ActorData *data) {
-    ClActor *actor = ClActor_Create(app->clunit, app->chrRes[data->chr], app->palRes[data->pal],
-                                    app->cellRes[data->cell], &data->setup, data->surface, HEAPID_BOX2_APP);
+static CellActor *CreateActor(Box2AppWork *app, const Box2ActorData *data) {
+    CellActor *actor = ClActor_Create(app->clunit, app->chrRes[data->chr], app->palRes[data->pal],
+                                      app->cellRes[data->cell], &data->setup, data->surface, HEAPID_BOX2_APP);
     ClActor_SetDrawAnim(actor, FALSE);
     return actor;
 }

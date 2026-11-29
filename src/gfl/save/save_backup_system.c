@@ -87,11 +87,11 @@ struct SaveData {
     u32 written;
     u32 compareRemaining;
     u32 compareSize;
-    u32 comparePos;
+    u32 comparePosition;
 };
 
 static SaveData *SaveData_Init(const SaveDataParams *params, u32 heapId, void *buffer, u32 svwk_size, BOOL init);
-static u16 SaveData_CalcBlockCrcsCrc(SaveData *sv, u8 *data);
+static u16 SaveData_CalculationBlockCrcsCrc(SaveData *sv, u8 *data);
 static u32 SaveData_GetCopyOffset(SaveData *sv, u32 copy);
 static u16 *SaveData_GetBlockCrcs(SaveData *sv);
 static SaveFooter *SaveData_GetFooter(SaveData *sv, u8 *data);
@@ -393,7 +393,7 @@ BOOL getLockIDStatus_inline_stub(void) {
 }
 
 // The CRC of the blocks' CRCs
-static u16 SaveData_CalcBlockCrcsCrc(SaveData *sv, u8 *data) {
+static u16 SaveData_CalculationBlockCrcsCrc(SaveData *sv, u8 *data) {
     return MATH_CalcCRC16CCITT(&svsys->crcTable, data + (sv->saveSize - SAVE_FOOTER_SIZE - sv->crcsSize), sv->crcsSize);
 }
 
@@ -423,7 +423,7 @@ static u32 SaveData_CheckFooter(SaveData *sv, u8 *data, u32 copy) {
     if (footer->magic != sv->magic) {
         return 2;
     }
-    if (footer->crc != SaveData_CalcBlockCrcsCrc(sv, data)) {
+    if (footer->crc != SaveData_CalculationBlockCrcsCrc(sv, data)) {
         return 1;
     }
     return 0;
@@ -435,7 +435,7 @@ static void SaveData_FillFooter(SaveData *sv, u8 *data) {
     footer->count = sv->count;
     footer->size = sv->saveSize;
     footer->magic = sv->magic;
-    footer->crc = SaveData_CalcBlockCrcsCrc(sv, data);
+    footer->crc = SaveData_CalculationBlockCrcsCrc(sv, data);
 }
 
 static void SaveData_SetCount(SaveData *sv, u32 count) {
@@ -829,7 +829,7 @@ static u32 SaveData_SaveStepSingle(SaveData *sv, BOOL *passEnded) {
     case 0:
         sv->compareRemaining = 0;
         sv->compareSize = 0;
-        sv->comparePos = 0;
+        sv->comparePosition = 0;
         sv->state++;
     case 1: {
         BOOL next_frame = FALSE;
@@ -840,7 +840,7 @@ static u32 SaveData_SaveStepSingle(SaveData *sv, BOOL *passEnded) {
             }
             if (SaveData_GetBlockStatus(sv, sv->blockIndex) == BLOCK_STATUS_OK) {
                 u32 compare = SaveData_CompareBlock(sv, sv->blockIndex, SAVE_COPY_MAIN, &sv->compareRemaining,
-                                                    &sv->compareSize, &sv->comparePos, &next_frame);
+                                                    &sv->compareSize, &sv->comparePosition, &next_frame);
 
                 if (compare == 1) {
                     SaveData_SetBlockStatus(sv, sv->blockIndex, BLOCK_STATUS_WRITE_MAIN);

@@ -137,8 +137,8 @@ struct GSyncMenuWork {
     u32 chars;
     u32 cellAnims;
     u32 unk29C;
-    ClActor *actors[GSYNC_MENU_ACTOR_COUNT];
-    ClActUnit *clUnit;
+    CellActor *actors[GSYNC_MENU_ACTOR_COUNT];
+    CellActorUnit *clUnit;
     TCB *vblankTask;
 };
 

@@ -73,10 +73,10 @@ struct GtsNegoDisp {
     u32 mainChars;
     u32 barChars;
     TouchBar *touchBar;
-    ClActUnit *clUnit;
+    CellActorUnit *clUnit;
     TCB *vblankTask;
     u32 res[GTSNEGO_RES_COUNT];
-    ClActor *arrows[GTSNEGO_ARROW_COUNT];
+    CellActor *arrows[GTSNEGO_ARROW_COUNT];
     HeapID heapId;
     BlinkPalAnm *blinkMain;
     BlinkPalAnm *blinkSub;
@@ -95,12 +95,12 @@ struct GtsNegoDisp {
     // The lower screen's palettes, kept while they are dimmed
     void *objPalette;
     void *bgPalette;
-    ClActor *searchActors[2];
-    ClActor *cursor;
-    ClActor *listFooter;
+    CellActor *searchActors[2];
+    CellActor *cursor;
+    CellActor *listFooter;
     u32 padding13C; // Never read or written
-    ClActor *listActors[GTSNEGO_LIST_ACTOR_COUNT];
-    ClActor *friendIcons[GTSNEGO_LIST_ROWS];
+    CellActor *listActors[GTSNEGO_LIST_ACTOR_COUNT];
+    CellActor *friendIcons[GTSNEGO_LIST_ROWS];
 };
 
 // Where the cursor goes for a GTSNEGO_CURSOR_*, with its animation there and that of a press
@@ -223,7 +223,7 @@ void GtsNegoDisp_Free(GtsNegoDisp *disp) {
     GFL_OvlUnload(OVERLAY_APP_UI);
 }
 
-ClActUnit *GtsNegoDisp_GetClActUnit(GtsNegoDisp *disp) {
+CellActorUnit *GtsNegoDisp_GetClActUnit(GtsNegoDisp *disp) {
     return disp->clUnit;
 }
 

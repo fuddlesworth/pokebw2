@@ -34,12 +34,12 @@ typedef struct {
     u8 x;
     u8 y;
     u32 kind;
-    ClActor *actor;
+    CellActor *actor;
 } ArrowPiece;
 
 struct Arrow {
     HeapID heapId;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     ArrowResources resources;
     u32 state;
     u32 frames;
@@ -156,7 +156,7 @@ static BOOL Arrow_IsAllShown(Arrow *arrow) {
 
 static void Arrow_ShowPiece(Arrow *arrow, u8 index) {
     ArrowPiece *piece = &arrow->pieces[index];
-    ClActor *actor = piece->actor;
+    CellActor *actor = piece->actor;
     ClActorPos pos;
     u16 sequence;
 

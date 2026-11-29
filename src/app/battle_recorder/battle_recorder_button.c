@@ -66,7 +66,7 @@ typedef struct BrBtnWork {
     BrPoint *follow;
     BrRes *res;
     HeapID heapId;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     BmpOamSys *bmpoam;
     StrBuf *str;
 } BrBtnWork;
@@ -74,7 +74,7 @@ typedef struct BrBtnWork {
 struct BrBtnSys {
     HeapID heapId;
     BrRes *res;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     BrSeq *seq;
     u32 objID;
     // FALSE while the menu waits for a button
@@ -128,8 +128,8 @@ static void BrBtnSys_Seq_End(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
 static void BrBtnSys_Seq_Info(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
 static void BrBtnSys_Seq_Open(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
 static void BrBtnSys_Seq_Close(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs);
-static void BrBtnWork_Init(BrBtnWork *p_wk, const BrBtnData *cp_data, ClActUnit *unit, BmpOamSys *bmpoam, BrRes *res,
-                           const StrBuf *str, u32 objID, HeapID heapId);
+static void BrBtnWork_Init(BrBtnWork *p_wk, const BrBtnData *cp_data, CellActorUnit *unit, BmpOamSys *bmpoam,
+                           BrRes *res, const StrBuf *str, u32 objID, HeapID heapId);
 static void BrBtnWork_Exit(BrBtnWork *p_wk);
 static BOOL BrBtnWork_GetTrg(const BrBtnWork *cp_wk, u32 x, u32 y);
 static void BrBtnWork_StartMove(BrBtnWork *p_wk, u32 type, const BrPoint *cp_pos);
@@ -157,7 +157,7 @@ static void BrBtn_SetBgPriority(BrBtn *p_wk, u8 priority);
 static u8 BrBtn_GetBgPriority(const BrBtn *cp_wk);
 static void BrBtn_SetPalette(BrBtn *p_wk, u32 plt);
 
-BrBtnSys *BrBtnSys_Init(int menuID, ClActUnit *unit, BrRes *res, BrRecordInfo *recordInfo, BrBtnRecovery *recovery,
+BrBtnSys *BrBtnSys_Init(int menuID, CellActorUnit *unit, BrRes *res, BrRecordInfo *recordInfo, BrBtnRecovery *recovery,
                         BrBallEffect *ballEff, HeapID heapId) {
     BrBtnSys *p_wk;
     int i;
@@ -874,8 +874,8 @@ static void BrBtnSys_Seq_Close(BrSeq *p_seqwk, u32 *p_seq, void *p_wk_adrs) {
     }
 }
 
-static void BrBtnWork_Init(BrBtnWork *p_wk, const BrBtnData *cp_data, ClActUnit *unit, BmpOamSys *bmpoam, BrRes *res,
-                           const StrBuf *str, u32 objID, HeapID heapId) {
+static void BrBtnWork_Init(BrBtnWork *p_wk, const BrBtnData *cp_data, CellActorUnit *unit, BmpOamSys *bmpoam,
+                           BrRes *res, const StrBuf *str, u32 objID, HeapID heapId) {
     GFL_ASSERT(p_wk->is_use == FALSE);
     MI_CpuFill8(p_wk, 0, sizeof(BrBtnWork));
     p_wk->is_use = TRUE;
@@ -1322,8 +1322,8 @@ static BOOL BrBtnWork_Move_TargetSlow(BrBtnWork *p_wk) {
     return FALSE;
 }
 
-BrBtn *BrBtn_InitEx(const ClActorSetup *setup, u16 msgID, u16 width, u32 display, ClActUnit *unit, BmpOamSys *bmpoam,
-                    Font *font, MsgData *msg, const BrResObjData *obj, HeapID heapId) {
+BrBtn *BrBtn_InitEx(const ClActorSetup *setup, u16 msgID, u16 width, u32 display, CellActorUnit *unit,
+                    BmpOamSys *bmpoam, Font *font, MsgData *msg, const BrResObjData *obj, HeapID heapId) {
     StrBuf *str = GFL_MsgDataLoadStrbufNew(msg, msgID);
     BrBtn *p_wk = BrBtn_Init(setup, str, width, display, unit, bmpoam, font, obj, heapId);
 
@@ -1331,7 +1331,7 @@ BrBtn *BrBtn_InitEx(const ClActorSetup *setup, u16 msgID, u16 width, u32 display
     return p_wk;
 }
 
-BrBtn *BrBtn_Init(const ClActorSetup *setup, const StrBuf *str, u16 width, u32 display, ClActUnit *unit,
+BrBtn *BrBtn_Init(const ClActorSetup *setup, const StrBuf *str, u16 width, u32 display, CellActorUnit *unit,
                   BmpOamSys *bmpoam, Font *font, const BrResObjData *obj, HeapID heapId) {
     BrBtn *p_wk = GFL_HeapAllocate(heapId, sizeof(BrBtn), FALSE, "br_btn.c", 2618);
     BmpOamActorSetup actorSetup;

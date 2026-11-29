@@ -55,7 +55,7 @@ struct CtvtGameCamSeq {
 typedef struct {
     // As ClActSys_LoadPlttEx, ClActSys_LoadChars and ClActSys_LoadCellAnims load them
     u32 resources[3];
-    ClActor *actors[8];
+    CellActor *actors[8];
 } CtvtGameCamActors;
 
 // The camera's frames on the sub screen, and the pictures taken
@@ -149,9 +149,9 @@ struct CtvtGameCamTask {
 
 static void CtvtGameCam_LoadBG(HeapID heapId);
 static void CtvtGameCam_FreeBG(void);
-static void CtvtGameCamActors_Init(CtvtGameCamActors *clact, ClActUnit *unit, HeapID heapId);
+static void CtvtGameCamActors_Init(CtvtGameCamActors *clact, CellActorUnit *unit, HeapID heapId);
 static void CtvtGameCamActors_Free(CtvtGameCamActors *clact);
-static ClActor *CtvtGameCamActors_GetActor(CtvtGameCamActors *clact, u8 index);
+static CellActor *CtvtGameCamActors_GetActor(CtvtGameCamActors *clact, u8 index);
 static void CtvtGameCamMsgWin_Init(CtvtGameCamMsgWin *win, Font *font, MsgData *msgData, PrintQueue *printQueue,
                                    WordSet *wordSet, HeapID heapId);
 static void CtvtGameCamMsgWin_Free(CtvtGameCamMsgWin *win);
@@ -361,7 +361,7 @@ static void CtvtGameCam_FreeBG(void) {
     GFL_BGSysFreeFilledChar(1, 1, 0);
 }
 
-static void CtvtGameCamActors_Init(CtvtGameCamActors *clact, ClActUnit *unit, HeapID heapId) {
+static void CtvtGameCamActors_Init(CtvtGameCamActors *clact, CellActorUnit *unit, HeapID heapId) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_CTVT_GAME_CAM, heapId);
     ClActorSetup setup;
 
@@ -431,7 +431,7 @@ static void CtvtGameCamActors_Free(CtvtGameCamActors *clact) {
     ClActSys_FreeCellAnims(clact->resources[2]);
 }
 
-static ClActor *CtvtGameCamActors_GetActor(CtvtGameCamActors *clact, u8 index) {
+static CellActor *CtvtGameCamActors_GetActor(CtvtGameCamActors *clact, u8 index) {
     return clact->actors[index];
 }
 

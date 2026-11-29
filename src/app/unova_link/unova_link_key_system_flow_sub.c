@@ -285,7 +285,7 @@ void KeySystemKeySelect_Init(KeySystemKeySelect *keySelect, u32 mode, KeySystemC
         setup.items[i].x = 16;
         setup.items[i].y = i * (setup.items[0].height + 2) + 3;
         if (i + KEY_SYSTEM_ACTOR_LOCK_FIRST <= KEY_SYSTEM_ACTOR_LOCK_THIRD) {
-            ClActor *lock = KeySystemClAct_GetActor(clact, i + KEY_SYSTEM_ACTOR_LOCK_FIRST);
+            CellActor *lock = KeySystemClAct_GetActor(clact, i + KEY_SYSTEM_ACTOR_LOCK_FIRST);
 
             pos.x = (setup.items[i].x + setup.items[i].width - 1) * 8;
             pos.y = (setup.items[i].y + 1) * 8;
@@ -357,7 +357,7 @@ static int KeySystemKeySelect_Select(int index, void *arg) {
 }
 
 // Moves the cursor of the list to the setting
-static inline void KeySystemKeySelect_MoveCursor(ClActor *cursor, const KeySystemListSetup *setup, int index) {
+static inline void KeySystemKeySelect_MoveCursor(CellActor *cursor, const KeySystemListSetup *setup, int index) {
     ClActorPos pos;
 
     pos.x = (setup->items[index].x - 2) * 8;
@@ -367,7 +367,7 @@ static inline void KeySystemKeySelect_MoveCursor(ClActor *cursor, const KeySyste
 }
 
 static void KeySystemKeySelect_SetupDifficulty(KeySystemKeySelect *keySelect, KeySystemListSetup *setup) {
-    ClActor *cursor;
+    CellActor *cursor;
 
     setup->count = 4;
     setup->items[GAME_DIFFICULTY_EASY].msgId = KeySystem_Text_EasyMode;
@@ -413,7 +413,7 @@ static int KeySystemKeySelect_SelectDifficulty(int index, KeySystemKeySelect *ke
 }
 
 static void KeySystemKeySelect_SetupCity(KeySystemKeySelect *keySelect, KeySystemListSetup *setup) {
-    ClActor *cursor;
+    CellActor *cursor;
 
     setup->count = KEY_CITY_MENU_COUNT;
 #ifdef BLACK2
@@ -468,7 +468,7 @@ static int KeySystemKeySelect_SelectCity(int index, KeySystemKeySelect *keySelec
 }
 
 static void KeySystemKeySelect_SetupChamber(KeySystemKeySelect *keySelect, KeySystemListSetup *setup) {
-    ClActor *cursor;
+    CellActor *cursor;
 
     setup->count = 4;
     setup->items[KEY_INFO_CHAMBER_ROCK_PEAK].msgId = KeySystem_Text_RockPeakChamber;

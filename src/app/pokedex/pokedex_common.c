@@ -200,7 +200,7 @@ void PokedexCommon_ScrollBGs(u8 bg1, u8 bg2, int *timer) {
     }
 }
 
-ClActor *PokedexCommon_CreateActor(ClActUnit *unit, const PokedexActorTemplate *template, HeapID heapId) {
+CellActor *PokedexCommon_CreateActor(CellActorUnit *unit, const PokedexActorTemplate *template, HeapID heapId) {
     return ClActor_Create(unit, template->chars, template->palette, template->cells, &template->setup,
                           template->surface, heapId);
 }

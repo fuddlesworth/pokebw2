@@ -16,6 +16,6 @@ void PkwdBookGraphic_Update(PkwdBookGraphic *graphic);
 // The template's 3D frame, which this screen leaves empty
 void PkwdBookGraphic_Begin3D(PkwdBookGraphic *graphic);
 void PkwdBookGraphic_End3D(PkwdBookGraphic *graphic);
-ClActUnit *PkwdBookGraphic_GetClActUnit(PkwdBookGraphic *graphic);
+CellActorUnit *PkwdBookGraphic_GetClActUnit(PkwdBookGraphic *graphic);
 
 #endif // POKEBW2_POKESTAR_POKESTAR_BOOK_GRAPHIC_H

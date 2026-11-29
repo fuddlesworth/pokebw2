@@ -51,14 +51,14 @@ struct WifiLoginDisp {
     u32 style;
     HeapID heapId;
     WifiLoginPaletteCycle cycle;
-    ClActUnit *clUnit;
+    CellActorUnit *clUnit;
     TCB *vblankTask;
     TCB *hblankTask;
     u32 palette;
     u32 chars;
     u32 cellAnims;
     u32 padding998;
-    ClActor *actors[WIFILOGIN_DISP_ACTOR_COUNT];
+    CellActor *actors[WIFILOGIN_DISP_ACTOR_COUNT];
     u8 padding9B0[0x14];
     // The palette fade-in flag, set once the net session starts
     u32 paletteFlag;

@@ -467,15 +467,15 @@ typedef struct {
     u32 padding104;
     BmpMenu *yesNoMenu;
     u32 padding10C;
-    ClActUnit *clActUnit;
-    ClActRenderer *clActRenderer;
+    CellActorUnit *clActUnit;
+    CellActorRenderer *clActRenderer;
     // The icons of the party's Pokémon, then of the Battle Box's
     u32 pokeIconChars[12];
     u32 pokeIconPalette;
     u32 pokeIconCellAnims;
-    ClActor *pokeIcons[12];
+    CellActor *pokeIcons[12];
     // The friend's trainer on the details page
-    ClActor *trainerActor;
+    CellActor *trainerActor;
     u32 trainerChars;
     u32 trainerPalette;
     u32 trainerCellAnims;

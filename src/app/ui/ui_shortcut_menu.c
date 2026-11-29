@@ -66,7 +66,7 @@ typedef struct {
     ShortcutSave *shortcut;
     // A LIST_MODE_ value, which Select toggles
     u32 mode;
-    ClActor *actors[ACTORS];
+    CellActor *actors[ACTORS];
     HeapID heapId;
     MsgData *msgData;
     Font *font;
@@ -77,11 +77,11 @@ typedef struct {
 
 struct ShortcutMenuApp {
     ShortcutMenuList menu;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     u16 palette;
     u16 chars;
     u16 cellAnims;
-    ClActor *clactActors[ACTORS];
+    CellActor *clactActors[ACTORS];
     MsgData *menuMsgData;
     Font *menuFont;
     PrintQueue *menuQueue;
@@ -138,7 +138,7 @@ static void OnCursorUp(ShortcutMenuList *menu, u16 value, u32 count, u32 *handle
 static void OnCursorDown(ShortcutMenuList *menu, u16 value, u32 count, u32 *handled);
 static void ReadInput(ShortcutMenuList *menu);
 static void SetupMenu(ShortcutMenuList *menu, const ShortcutMenuPos *listPos, MsgData *msgData, Font *font,
-                      PrintQueue *queue, ShortcutSave *shortcut, ClActor **actors, HeapID heapId);
+                      PrintQueue *queue, ShortcutSave *shortcut, CellActor **actors, HeapID heapId);
 static void FreeMenu(ShortcutMenuList *menu, ShortcutMenuPos *listPos);
 static GameEventReturnCode ReturnToField_Callback(GameEvent *event, u32 *state, void *data);
 
@@ -320,7 +320,7 @@ u32 ShortcutMenu_GetResult(ShortcutMenuApp *work, u32 *item) {
 }
 
 static void SetupMenu(ShortcutMenuList *menu, const ShortcutMenuPos *listPos, MsgData *msgData, Font *font,
-                      PrintQueue *queue, ShortcutSave *shortcut, ClActor **actors, HeapID heapId) {
+                      PrintQueue *queue, ShortcutSave *shortcut, CellActor **actors, HeapID heapId) {
     int i;
     BmpWin *window;
 

@@ -17,7 +17,7 @@ typedef struct {
 } MarineTubeBoardBG;
 
 typedef struct {
-    ClActUnit *unit;
+    CellActorUnit *unit;
 } MarineTubeBoardClAct;
 
 struct MarineTubeBoardGraphic {

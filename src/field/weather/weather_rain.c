@@ -197,7 +197,7 @@ typedef struct {
 } GustParticle;
 
 // Both kinds of function get the particle's actor, and the move functions ignore it
-typedef void (*GustParticleFunc)(WeatherObj *obj, const GustWork *work, GustParticleData *data, ClActor *actor);
+typedef void (*GustParticleFunc)(WeatherObj *obj, const GustWork *work, GustParticleData *data, CellActor *actor);
 
 static BOOL Rain_Init(WeatherTask *task, u32 arg, HeapID heapId);
 static BOOL Rain_FadeIn(WeatherTask *task, u32 arg, HeapID heapId);
@@ -227,12 +227,12 @@ static BOOL GustyRain_FadeOut(WeatherTask *task, u32 arg, HeapID heapId);
 static BOOL GustyRain_Exit(WeatherTask *task, u32 arg, HeapID heapId);
 static void GustParticle_Move(WeatherObj *obj);
 static void Gust_AddParticles(WeatherTask *task, int count, HeapID heapId);
-static void GustSlant_Move(WeatherObj *obj, const GustWork *work, GustParticleData *data, ClActor *actor);
-static void GustSlant_Init(WeatherObj *obj, const GustWork *work, GustParticleData *data, ClActor *actor);
-static void GustStreak_Move(WeatherObj *obj, const GustWork *work, GustParticleData *data, ClActor *actor);
-static void GustStreak_Init(WeatherObj *obj, const GustWork *work, GustParticleData *data, ClActor *actor);
-static void GustDriven_Move(WeatherObj *obj, const GustWork *work, GustParticleData *data, ClActor *actor);
-static void GustDriven_Init(WeatherObj *obj, const GustWork *work, GustParticleData *data, ClActor *actor);
+static void GustSlant_Move(WeatherObj *obj, const GustWork *work, GustParticleData *data, CellActor *actor);
+static void GustSlant_Init(WeatherObj *obj, const GustWork *work, GustParticleData *data, CellActor *actor);
+static void GustStreak_Move(WeatherObj *obj, const GustWork *work, GustParticleData *data, CellActor *actor);
+static void GustStreak_Init(WeatherObj *obj, const GustWork *work, GustParticleData *data, CellActor *actor);
+static void GustDriven_Move(WeatherObj *obj, const GustWork *work, GustParticleData *data, CellActor *actor);
+static void GustDriven_Init(WeatherObj *obj, const GustWork *work, GustParticleData *data, CellActor *actor);
 static void Gust_StartLull(WeatherTask *task, GustWork *work, u32 arg, BOOL noFade);
 static void Gust_Update(WeatherTask *task, GustWork *work, u32 arg, BOOL noFade);
 static void Gust_ScrollBgs(WeatherTask *task, GustWork *work);
@@ -397,7 +397,7 @@ static BOOL Rain_Exit(WeatherTask *task, u32 arg, HeapID heapId) {
 
 static void RainDrop_Move(WeatherObj *obj) {
     RainDrop *drop = WeatherTask_GetParticleWork(obj);
-    ClActor *actor = WeatherTask_GetParticleActor(obj);
+    CellActor *actor = WeatherTask_GetParticleActor(obj);
     ClActorPos pos;
 
     WeatherTask_GetParticlePos(obj, &pos);
@@ -435,7 +435,7 @@ static void Rain_AddDrops(WeatherTask *task, int count, HeapID heapId) {
     for (i = 0; i < count; i++) {
         WeatherObj *obj;
         RainDrop *drop;
-        ClActor *actor;
+        CellActor *actor;
         u32 random;
         u32 size;
         int slant;
@@ -619,7 +619,7 @@ static void Thunder_AddDrops(WeatherTask *task, int count, HeapID heapId) {
     for (i = 0; i < count; i++) {
         WeatherObj *obj;
         ThunderDrop *drop;
-        ClActor *actor;
+        CellActor *actor;
         u32 random;
         u32 size;
         ClActorPos pos;
@@ -755,7 +755,7 @@ static BOOL GustyRain_Exit(WeatherTask *task, u32 arg, HeapID heapId) {
 
 static void GustParticle_Move(WeatherObj *obj) {
     GustParticle *particle = WeatherTask_GetParticleWork(obj);
-    ClActor *actor = WeatherTask_GetParticleActor(obj);
+    CellActor *actor = WeatherTask_GetParticleActor(obj);
 
     sGustParticleMove[particle->kind](obj, particle->work, &particle->data, actor);
 }
@@ -774,7 +774,7 @@ static void Gust_AddParticles(WeatherTask *task, int count, HeapID heapId) {
     for (i = 0; i < count; i++) {
         WeatherObj *obj;
         GustParticle *particle;
-        ClActor *actor;
+        CellActor *actor;
 
         obj = WeatherTask_AddParticle(task, heapId);
         if (obj == NULL) {
@@ -807,7 +807,7 @@ static void Gust_AddParticles(WeatherTask *task, int count, HeapID heapId) {
     }
 }
 
-static void GustSlant_Move(WeatherObj *obj, const GustWork *work, GustParticleData *data, ClActor *actor) {
+static void GustSlant_Move(WeatherObj *obj, const GustWork *work, GustParticleData *data, CellActor *actor) {
     s16 windX = work->windX;
     s16 windY;
     ClActorPos pos;
@@ -832,7 +832,7 @@ static void GustSlant_Move(WeatherObj *obj, const GustWork *work, GustParticleDa
     WeatherTask_SetParticlePos(obj, &pos);
 }
 
-static void GustSlant_Init(WeatherObj *obj, const GustWork *work, GustParticleData *data, ClActor *actor) {
+static void GustSlant_Init(WeatherObj *obj, const GustWork *work, GustParticleData *data, CellActor *actor) {
     u32 random = GFL_RandomLC(0);
     u32 r = random % 24;
     ClActorPos pos;
@@ -853,7 +853,7 @@ static void GustSlant_Init(WeatherObj *obj, const GustWork *work, GustParticleDa
     ClActor_SetAutoAnimSpeed(actor, 1 << 13);
 }
 
-static void GustStreak_Move(WeatherObj *obj, const GustWork *work, GustParticleData *data, ClActor *actor) {
+static void GustStreak_Move(WeatherObj *obj, const GustWork *work, GustParticleData *data, CellActor *actor) {
     ClActorPos pos;
 
     WeatherTask_GetParticlePos(obj, &pos);
@@ -868,7 +868,7 @@ static void GustStreak_Move(WeatherObj *obj, const GustWork *work, GustParticleD
     WeatherTask_SetParticlePos(obj, &pos);
 }
 
-static void GustStreak_Init(WeatherObj *obj, const GustWork *work, GustParticleData *data, ClActor *actor) {
+static void GustStreak_Init(WeatherObj *obj, const GustWork *work, GustParticleData *data, CellActor *actor) {
     u32 random = GFL_RandomLC(0);
     u32 r = random % 43;
     ClActorPos pos;
@@ -885,7 +885,7 @@ static void GustStreak_Init(WeatherObj *obj, const GustWork *work, GustParticleD
     ClActor_SetAutoAnimSpeed(actor, 1 << 13);
 }
 
-static void GustDriven_Move(WeatherObj *obj, const GustWork *work, GustParticleData *data, ClActor *actor) {
+static void GustDriven_Move(WeatherObj *obj, const GustWork *work, GustParticleData *data, CellActor *actor) {
     ClActorPos pos;
     s16 windX;
 
@@ -911,7 +911,7 @@ static void GustDriven_Move(WeatherObj *obj, const GustWork *work, GustParticleD
     WeatherTask_SetParticlePos(obj, &pos);
 }
 
-static void GustDriven_Init(WeatherObj *obj, const GustWork *work, GustParticleData *data, ClActor *actor) {
+static void GustDriven_Init(WeatherObj *obj, const GustWork *work, GustParticleData *data, CellActor *actor) {
     u32 random = GFL_RandomLC(0);
     u32 r = random % 24;
     ClActorPos pos;

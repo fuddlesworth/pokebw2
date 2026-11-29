@@ -13,6 +13,6 @@ typedef struct RegionalPokedexAwardGraphic RegionalPokedexAwardGraphic;
 RegionalPokedexAwardGraphic *RegionalPokedexAwardGraphic_Create(u32 layout, HeapID heapId);
 void RegionalPokedexAwardGraphic_Free(RegionalPokedexAwardGraphic *graphic);
 void RegionalPokedexAwardGraphic_Update(RegionalPokedexAwardGraphic *graphic);
-ClActUnit *RegionalPokedexAwardGraphic_GetClActUnit(RegionalPokedexAwardGraphic *graphic);
+CellActorUnit *RegionalPokedexAwardGraphic_GetClActUnit(RegionalPokedexAwardGraphic *graphic);
 
 #endif // POKEBW2_APP_POKEDEX_POKEDEX_REGIONAL_POKEDEX_AWARD_GRAPHIC_H

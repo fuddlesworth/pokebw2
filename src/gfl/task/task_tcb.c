@@ -28,13 +28,13 @@ struct TCBManager {
     TCB *next;
 };
 
-static void GFL_TCBMgrInitTasks(TCBManager *manager);
-static TCB *GFL_TCBMgrGetReadyTask(TCBManager *manager);
-static BOOL GFL_TCBMgrNotifyReadyTask(TCBManager *manager, TCB *tcb);
-static void GFL_TCBMgrSetup(TCBManager *manager);
-static TCB *GFL_TCBMgrAddTaskCore(TCBManager *manager, TCBFunc func, void *data, u32 priority);
+static void GFL_TCBManagerInitTasks(TCBManager *manager);
+static TCB *GFL_TCBManagerGetReadyTask(TCBManager *manager);
+static BOOL GFL_TCBManagerNotifyReadyTask(TCBManager *manager, TCB *tcb);
+static void GFL_TCBManagerSetup(TCBManager *manager);
+static TCB *GFL_TCBManagerAddTaskCore(TCBManager *manager, TCBFunc func, void *data, u32 priority);
 
-static void GFL_TCBMgrInitTasks(TCBManager *manager) {
+static void GFL_TCBManagerInitTasks(TCBManager *manager) {
     u32 i;
 
     for (i = 0; i < manager->count; i++) {
@@ -51,7 +51,7 @@ static void GFL_TCBMgrInitTasks(TCBManager *manager) {
     manager->used = 0;
 }
 
-static TCB *GFL_TCBMgrGetReadyTask(TCBManager *manager) {
+static TCB *GFL_TCBManagerGetReadyTask(TCBManager *manager) {
     TCB *tcb;
 
     if (manager->used == manager->count) {
@@ -62,7 +62,7 @@ static TCB *GFL_TCBMgrGetReadyTask(TCBManager *manager) {
     return tcb;
 }
 
-static BOOL GFL_TCBMgrNotifyReadyTask(TCBManager *manager, TCB *tcb) {
+static BOOL GFL_TCBManagerNotifyReadyTask(TCBManager *manager, TCB *tcb) {
     if (manager->used == 0) {
         return FALSE;
     }
@@ -90,12 +90,12 @@ TCBManager *GFL_TCBMgrCreate(u32 count, void *buffer) {
     manager->count = count;
     manager->used = 0;
     manager->adding = FALSE;
-    GFL_TCBMgrSetup(manager);
+    GFL_TCBManagerSetup(manager);
     return manager;
 }
 
-static void GFL_TCBMgrSetup(TCBManager *manager) {
-    GFL_TCBMgrInitTasks(manager);
+static void GFL_TCBManagerSetup(TCBManager *manager) {
+    GFL_TCBManagerInitTasks(manager);
     manager->head.manager = manager;
     manager->head.next = &manager->head;
     manager->head.prev = &manager->head;
@@ -131,14 +131,14 @@ TCB *GFL_TCBMgrAddTask(TCBManager *manager, TCBFunc func, void *data, u32 priori
     TCB *tcb;
 
     manager->adding = TRUE;
-    tcb = GFL_TCBMgrAddTaskCore(manager, func, data, priority);
+    tcb = GFL_TCBManagerAddTaskCore(manager, func, data, priority);
     manager->adding = FALSE;
     return tcb;
 }
 
-static TCB *GFL_TCBMgrAddTaskCore(TCBManager *manager, TCBFunc func, void *data, u32 priority) {
+static TCB *GFL_TCBManagerAddTaskCore(TCBManager *manager, TCBFunc func, void *data, u32 priority) {
     TCB *it;
-    TCB *tcb = GFL_TCBMgrGetReadyTask(manager);
+    TCB *tcb = GFL_TCBManagerGetReadyTask(manager);
 
     if (tcb == NULL) {
         return NULL;
@@ -185,7 +185,7 @@ BOOL GFL_TCBRemove(TCB *tcb) {
     }
     tcb->prev->next = tcb->next;
     tcb->next->prev = tcb->prev;
-    return GFL_TCBMgrNotifyReadyTask(tcb->manager, tcb);
+    return GFL_TCBManagerNotifyReadyTask(tcb->manager, tcb);
 }
 
 void GFL_TCBSetCallbackFunc(TCB *tcb, TCBFunc func) {

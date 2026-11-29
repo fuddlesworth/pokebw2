@@ -189,8 +189,8 @@ struct MailBoxView {
     u32 yesNoIndex;
     u32 padding1E4;
     u32 padding1E8;
-    ClActUnit *clActUnit;
-    ClActor *actors[MAILBOX_ACTOR_COUNT];
+    CellActorUnit *clActUnit;
+    CellActor *actors[MAILBOX_ACTOR_COUNT];
     u32 chars[8];
     u32 palettes[8];
     u32 cellAnims[8];
@@ -209,7 +209,7 @@ struct MailBoxView {
     AppTaskMenuItem yesNoItems[2];
     PMSDraw *pmsDraw;
     PMSData stampSentence;
-    ClActUnit *pmsClActUnit;
+    CellActorUnit *pmsClActUnit;
     PrintQueue *pmsPrintQueue;
 };
 

@@ -105,7 +105,7 @@ void UIScene_IncCounter(UIScene *scene) {
     scene->counter++;
 }
 
-void UIObjRes_Load(UIObjRes *res, UIObjResSetup *setup, ClActUnit *unit, HeapID heapId) {
+void UIObjRes_Load(UIObjRes *res, UIObjResSetup *setup, CellActorUnit *unit, HeapID heapId) {
     u32 compressed = setup->flags & 2;
     ArcTool *arc = GFL_ArcSysCreateFileHandle(setup->arcId, heapId);
 
@@ -127,9 +127,9 @@ void UIObjRes_Free(UIObjRes *res) {
     ClActSys_FreeCellAnims(res->cellAnims);
 }
 
-ClActor *UIObjRes_CreateActor(UIObjRes *res, ClActUnit *unit, u8 x, u8 y, u8 anim, HeapID heapId) {
+CellActor *UIObjRes_CreateActor(UIObjRes *res, CellActorUnit *unit, u8 x, u8 y, u8 anim, HeapID heapId) {
     ClActorSetup setup = { 0 };
-    ClActor *actor;
+    CellActor *actor;
 
     setup.x = x;
     setup.y = y;

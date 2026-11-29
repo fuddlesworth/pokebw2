@@ -48,50 +48,50 @@ struct BGSys {
     u32 charSize[BGSYS_BG_COUNT];
 };
 
-static u8 GFL_BGSysCalcScreenSizeMode(u8 resolution, u8 mode);
-static void GFL_BGSysGetTileDimensions(u8 resolution, u8 *width, u8 *height);
-static void GFL_BGSysAdjustBGMoveCoord(BGSysBG *bg, u32 op, int value);
-static void GFL_BGSysSetBGTransformIdentity(u8 bg);
-static void GFL_BGSysTransferUncomp(const void *src, void *dest, u32 size);
-static void GFL_BGSysUploadScr(u8 bg, const void *src, u32 offset, u32 size);
-static void GFL_BGSysLoadCharCore(u8 bg, const void *src, u32 size, u32 offset);
-static void GFL_BGSysUploadChar(u8 bg, const void *src, u32 offset, u32 size);
-static u16 GFL_BGSysConvCoordsToTileIndex(u8 x, u8 y, u8 resolution);
-static u16 GFL_BGSysConvCoordsToTileIndexEx(u8 x, u8 y, u8 width, u8 height);
-static void GFL_BGSysLoadScrArea_TEXT(BGSysBG *bg, u8 x, u8 y, u8 width, u8 height, const u16 *src, u8 srcX, u8 srcY,
-                                      u8 srcWidth, u8 srcHeight, u8 large);
-static void GFL_BGSysLoadScrArea_AFFINE(BGSysBG *bg, u8 x, u8 y, u8 width, u8 height, const u8 *src, u8 srcX, u8 srcY,
-                                        u8 srcWidth, u8 srcHeight, u8 large);
-static void GFL_BGSysLoadScrArea_EXTENDED(BGSysBG *bg, u8 x, u8 y, u8 width, u8 height, const u16 *src, u8 srcX,
-                                          u8 srcY, u8 srcWidth, u8 srcHeight, u8 large);
-static void GFL_BGSysFillScrArea_TEXT(BGSysBG *bg, u16 tile, u8 x, u8 y, u8 width, u8 height, u8 palette);
-static void GFL_BGSysFillScrArea_AFFINE(BGSysBG *bg, u8 tile, u8 x, u8 y, u8 width, u8 height);
-static void GFL_BGSysFillScrArea_EXTENDED(BGSysBG *bg, u16 tile, u8 x, u8 y, u8 width, u8 height, u8 palette);
-static void GFL_BGSysAllocScreen(u8 bg, u32 offset, u32 size);
-static void GFL_BGSysFreeScreenMemory(u8 bg, u32 offset, u32 size);
-static void GFL_BGSysFlipTile(u8 flip, u8 *tile, u32 heapId);
-static void GFL_BGSysAdjustBGRotateCoord(BGSysBG *bg, u32 op, u16 value);
-static void GFL_BGSysAdjustBGScaleCoord(BGSysBG *bg, u32 op, fx32 value);
-static void GFL_BGSysAdjustBGOriginCoord(BGSysBG *bg, u32 op, int value);
-static void GFL_BGSysFlushTransform(void);
-static void GFL_BGSysLoadQueuedScreens(void);
+static u8 GFL_BGSystemCalculationScreenSizeMode(u8 resolution, u8 mode);
+static void GFL_BGSystemGetTileDimensions(u8 resolution, u8 *width, u8 *height);
+static void GFL_BGSystemAdjustBGMoveCoord(BGSysBG *bg, u32 op, int value);
+static void GFL_BGSystemSetBGTransformIdentity(u8 bg);
+static void GFL_BGSystemTransferUncomp(const void *src, void *dest, u32 size);
+static void GFL_BGSystemUploadScript(u8 bg, const void *src, u32 offset, u32 size);
+static void GFL_BGSystemLoadCharCore(u8 bg, const void *src, u32 size, u32 offset);
+static void GFL_BGSystemUploadChar(u8 bg, const void *src, u32 offset, u32 size);
+static u16 GFL_BGSystemConvCoordsToTileIndex(u8 x, u8 y, u8 resolution);
+static u16 GFL_BGSystemConvCoordsToTileIndexEx(u8 x, u8 y, u8 width, u8 height);
+static void GFL_BGSystemLoadScriptArea_TEXT(BGSysBG *bg, u8 x, u8 y, u8 width, u8 height, const u16 *src, u8 srcX,
+                                            u8 srcY, u8 srcWidth, u8 srcHeight, u8 large);
+static void GFL_BGSystemLoadScriptArea_AFFINE(BGSysBG *bg, u8 x, u8 y, u8 width, u8 height, const u8 *src, u8 srcX,
+                                              u8 srcY, u8 srcWidth, u8 srcHeight, u8 large);
+static void GFL_BGSystemLoadScriptArea_EXTENDED(BGSysBG *bg, u8 x, u8 y, u8 width, u8 height, const u16 *src, u8 srcX,
+                                                u8 srcY, u8 srcWidth, u8 srcHeight, u8 large);
+static void GFL_BGSystemFillScriptArea_TEXT(BGSysBG *bg, u16 tile, u8 x, u8 y, u8 width, u8 height, u8 palette);
+static void GFL_BGSystemFillScriptArea_AFFINE(BGSysBG *bg, u8 tile, u8 x, u8 y, u8 width, u8 height);
+static void GFL_BGSystemFillScriptArea_EXTENDED(BGSysBG *bg, u16 tile, u8 x, u8 y, u8 width, u8 height, u8 palette);
+static void GFL_BGSystemAllocScreen(u8 bg, u32 offset, u32 size);
+static void GFL_BGSystemFreeScreenMemory(u8 bg, u32 offset, u32 size);
+static void GFL_BGSystemFlipTile(u8 flip, u8 *tile, u32 heapId);
+static void GFL_BGSystemAdjustBGRotateCoord(BGSysBG *bg, u32 op, u16 value);
+static void GFL_BGSystemAdjustBGScaleCoord(BGSysBG *bg, u32 op, fx32 value);
+static void GFL_BGSystemAdjustBGOriginCoord(BGSysBG *bg, u32 op, int value);
+static void GFL_BGSystemFlushTransform(void);
+static void GFL_BGSystemLoadQueuedScreens(void);
 
-static BGSys *sBGSys;
+static BGSys *sBGSystem;
 
 void GFL_BGSysCreate(HeapID heapId) {
     int i;
 
-    sBGSys = GFL_HeapAllocate(heapId, sizeof(BGSys), FALSE, "bg_sys.c", 134);
-    MI_CpuFill8(sBGSys, 0, sizeof(BGSys));
-    sBGSys->heapId = heapId;
-    sBGSys->transformRequests = 0;
-    sBGSys->screenRequests = 0;
-    sBGSys->charAreas[BGSYS_ENGINE_MAIN] = GFL_AreaManCreate(0x1000, heapId);
-    sBGSys->charAreas[BGSYS_ENGINE_SUB] = GFL_AreaManCreate(0x1000, heapId);
+    sBGSystem = GFL_HeapAllocate(heapId, sizeof(BGSys), FALSE, "bg_sys.c", 134);
+    MI_CpuFill8(sBGSystem, 0, sizeof(BGSys));
+    sBGSystem->heapId = heapId;
+    sBGSystem->transformRequests = 0;
+    sBGSystem->screenRequests = 0;
+    sBGSystem->charAreas[BGSYS_ENGINE_MAIN] = GFL_AreaManCreate(0x1000, heapId);
+    sBGSystem->charAreas[BGSYS_ENGINE_SUB] = GFL_AreaManCreate(0x1000, heapId);
     for (i = 0; i < BGSYS_BG_COUNT; i++) {
-        sBGSys->charBase[i] = 0;
-        sBGSys->screenBase[i] = 0;
-        sBGSys->charSize[i] = 0;
+        sBGSystem->charBase[i] = 0;
+        sBGSystem->screenBase[i] = 0;
+        sBGSystem->charSize[i] = 0;
     }
 }
 
@@ -101,10 +101,10 @@ void GFL_BGSysFree(void) {
     for (i = 0; i < BGSYS_BG_COUNT; i++) {
         GFL_BGSysReleaseBG(i);
     }
-    GFL_AreaManFree(sBGSys->charAreas[BGSYS_ENGINE_MAIN]);
-    GFL_AreaManFree(sBGSys->charAreas[BGSYS_ENGINE_SUB]);
-    GFL_HeapFree(sBGSys);
-    sBGSys = NULL;
+    GFL_AreaManFree(sBGSystem->charAreas[BGSYS_ENGINE_MAIN]);
+    GFL_AreaManFree(sBGSystem->charAreas[BGSYS_ENGINE_SUB]);
+    GFL_HeapFree(sBGSystem);
+    sBGSystem = NULL;
 }
 
 u32 GFL_BGSysAllocChar(u32 bg, u32 size, u32 fromEnd) {
@@ -116,47 +116,48 @@ u32 GFL_BGSysAllocChar(u32 bg, u32 size, u32 fromEnd) {
     AreaMan *area;
     u32 pos;
 
-    tileSize = GFL_BGSysGetBGBytesPerTile(bg);
-    start = sBGSys->charBase[bg] / tileSize;
-    count = sBGSys->charSize[bg] / tileSize;
+    tileSize = GFL_BGSystemGetBGBytesPerTile(bg);
+    start = sBGSystem->charBase[bg] / tileSize;
+    count = sBGSystem->charSize[bg] / tileSize;
     partial = (size % tileSize) != 0 ? 1 : 0;
     tiles = size / tileSize;
-    area = bg < BGSYS_BG_SUB ? sBGSys->charAreas[BGSYS_ENGINE_MAIN] : sBGSys->charAreas[BGSYS_ENGINE_SUB];
+    area = bg < BGSYS_BG_SUB ? sBGSystem->charAreas[BGSYS_ENGINE_MAIN] : sBGSystem->charAreas[BGSYS_ENGINE_SUB];
     if (fromEnd == FALSE) {
         pos = GFL_AreaManAllocHead(area, start, count, tiles + partial);
     } else {
         pos = GFL_AreaManAllocTail(area, start + count - 1, count, tiles + partial);
     }
-    if (pos != AREAMAN_FAIL) {
-        return (pos * tileSize - sBGSys->charBase[bg]) / tileSize;
+    if (pos != AREA_MANAGER_FAIL) {
+        return (pos * tileSize - sBGSystem->charBase[bg]) / tileSize;
     }
-    return AREAMAN_FAIL;
+    return AREA_MANAGER_FAIL;
 }
 
-BOOL GFL_BGSysAllocCharAt(u32 bg, u32 pos, u32 size) {
-    u32 tileSize = GFL_BGSysGetBGBytesPerTile(bg);
-    u32 start = sBGSys->charBase[bg] / tileSize;
-    AreaMan *area = bg < BGSYS_BG_SUB ? sBGSys->charAreas[BGSYS_ENGINE_MAIN] : sBGSys->charAreas[BGSYS_ENGINE_SUB];
+BOOL GFL_BGSystemAllocCharAt(u32 bg, u32 pos, u32 size) {
+    u32 tileSize = GFL_BGSystemGetBGBytesPerTile(bg);
+    u32 start = sBGSystem->charBase[bg] / tileSize;
+    AreaMan *area =
+        bg < BGSYS_BG_SUB ? sBGSystem->charAreas[BGSYS_ENGINE_MAIN] : sBGSystem->charAreas[BGSYS_ENGINE_SUB];
 
     return GFL_AreaManSetBits(area, start + pos, size);
 }
 
 void GFL_BGSysFreeCharMemory(u32 bg, u32 pos, u32 size) {
-    u32 tileSize = GFL_BGSysGetBGBytesPerTile(bg);
+    u32 tileSize = GFL_BGSystemGetBGBytesPerTile(bg);
 
-    pos = (sBGSys->charBase[bg] + pos * tileSize) / tileSize;
+    pos = (sBGSystem->charBase[bg] + pos * tileSize) / tileSize;
     switch (bg) {
     case 0:
     case 1:
     case 2:
     case 3:
-        GFL_AreaManDeAlloc(sBGSys->charAreas[BGSYS_ENGINE_MAIN], pos, size / tileSize + (size % tileSize != 0));
+        GFL_AreaManDeAlloc(sBGSystem->charAreas[BGSYS_ENGINE_MAIN], pos, size / tileSize + (size % tileSize != 0));
         break;
     case 4:
     case 5:
     case 6:
     case 7:
-        GFL_AreaManDeAlloc(sBGSys->charAreas[BGSYS_ENGINE_SUB], pos, size / tileSize + (size % tileSize != 0));
+        GFL_AreaManDeAlloc(sBGSystem->charAreas[BGSYS_ENGINE_SUB], pos, size / tileSize + (size % tileSize != 0));
         break;
     }
 }
@@ -166,7 +167,7 @@ void GFL_BGSysSetLCDConfig(const BGSysLCDConfig *config) {
     GXS_SetGraphicsMode(config->bgModeSub);
     GX_SetBGScrOffset(GX_BGSCROFFSET_0x00000);
     GX_SetBGCharOffset(GX_BGCHAROFFSET_0x00000);
-    GFL_BGSysDisableBGsA();
+    GFL_BGSystemDisableBGsA();
     GFL_BGSysDisableBGsB();
 }
 
@@ -181,7 +182,7 @@ void GFL_BGSysSetLCDConfigForEngine(const BGSysLCDConfig *config, u32 engine) {
 }
 
 void GFL_BGSysCreateBG(u8 bg, const BGSetup *setup, u8 mode) {
-    u8 screenSize = GFL_BGSysCalcScreenSizeMode(setup->resolution, mode);
+    u8 screenSize = GFL_BGSystemCalculationScreenSizeMode(setup->resolution, mode);
 
     switch (bg) {
     case 0:
@@ -270,47 +271,47 @@ void GFL_BGSysCreateBG(u8 bg, const BGSetup *setup, u8 mode) {
         break;
     }
 
-    sBGSys->bgs[bg].rotation = 0;
-    sBGSys->bgs[bg].scaleX = FX32_ONE;
-    sBGSys->bgs[bg].scaleY = FX32_ONE;
-    sBGSys->bgs[bg].centerX = 0;
-    sBGSys->bgs[bg].centerY = 0;
+    sBGSystem->bgs[bg].rotation = 0;
+    sBGSystem->bgs[bg].scaleX = FX32_ONE;
+    sBGSystem->bgs[bg].scaleY = FX32_ONE;
+    sBGSystem->bgs[bg].centerX = 0;
+    sBGSystem->bgs[bg].centerY = 0;
 
     if (setup->screenSize != 0) {
-        sBGSys->bgs[bg].screen = GFL_HeapAllocate(sBGSys->heapId, setup->screenSize, FALSE, "bg_sys.c", 561);
-        MIi_CpuClear16(0, sBGSys->bgs[bg].screen, setup->screenSize);
-        sBGSys->bgs[bg].screenSize = setup->screenSize;
-        sBGSys->bgs[bg].screenOffset = setup->screenOffset;
+        sBGSystem->bgs[bg].screen = GFL_HeapAllocate(sBGSystem->heapId, setup->screenSize, FALSE, "bg_sys.c", 561);
+        MIi_CpuClear16(0, sBGSystem->bgs[bg].screen, setup->screenSize);
+        sBGSystem->bgs[bg].screenSize = setup->screenSize;
+        sBGSystem->bgs[bg].screenOffset = setup->screenOffset;
     } else {
-        sBGSys->bgs[bg].screen = NULL;
-        sBGSys->bgs[bg].screenSize = 0;
-        sBGSys->bgs[bg].screenOffset = 0;
+        sBGSystem->bgs[bg].screen = NULL;
+        sBGSystem->bgs[bg].screenSize = 0;
+        sBGSystem->bgs[bg].screenOffset = 0;
     }
 
-    sBGSys->bgs[bg].resolution = setup->resolution;
-    sBGSys->bgs[bg].mode = mode;
-    sBGSys->bgs[bg].colorMode = setup->colorMode;
+    sBGSystem->bgs[bg].resolution = setup->resolution;
+    sBGSystem->bgs[bg].mode = mode;
+    sBGSystem->bgs[bg].colorMode = setup->colorMode;
     if (mode == BGMODE_TEXT && setup->colorMode == GX_BG_COLORMODE_16) {
-        sBGSys->bgs[bg].tileSize = BGSYS_TILE_SIZE_16;
+        sBGSystem->bgs[bg].tileSize = BGSYS_TILE_SIZE_16;
     } else {
-        sBGSys->bgs[bg].tileSize = BGSYS_TILE_SIZE_256;
+        sBGSystem->bgs[bg].tileSize = BGSYS_TILE_SIZE_256;
     }
 
     GFL_BGSysMoveBG(bg, BG_MOVE_SET_X, setup->x);
     GFL_BGSysMoveBG(bg, BG_MOVE_SET_Y, setup->y);
-    GFL_BGSysSetBGTransformIdentity(bg);
+    GFL_BGSystemSetBGTransformIdentity(bg);
 
-    sBGSys->charBase[bg] = setup->charBase * 0x4000;
-    sBGSys->screenBase[bg] = setup->screenBase * 0x800;
-    sBGSys->charSize[bg] = setup->charSize;
-    GFL_BGSysAllocScreen(bg, 0, setup->screenSize);
+    sBGSystem->charBase[bg] = setup->charBase * 0x4000;
+    sBGSystem->screenBase[bg] = setup->screenBase * 0x800;
+    sBGSystem->charSize[bg] = setup->charSize;
+    GFL_BGSystemAllocScreen(bg, 0, setup->screenSize);
 }
 
 void GFL_BGSysReleaseBG(u8 bg) {
-    if (sBGSys->bgs[bg].screen != NULL) {
-        GFL_BGSysFreeScreenMemory(bg, 0, sBGSys->bgs[bg].screenSize);
-        GFL_HeapFree(sBGSys->bgs[bg].screen);
-        sBGSys->bgs[bg].screen = NULL;
+    if (sBGSystem->bgs[bg].screen != NULL) {
+        GFL_BGSystemFreeScreenMemory(bg, 0, sBGSystem->bgs[bg].screenSize);
+        GFL_HeapFree(sBGSystem->bgs[bg].screen);
+        sBGSystem->bgs[bg].screen = NULL;
     }
 }
 
@@ -381,9 +382,9 @@ void GFL_BGSysMoveBG(u8 bg, u8 op, int value) {
     int x;
     int y;
 
-    GFL_BGSysAdjustBGMoveCoord(&sBGSys->bgs[bg], op, value);
-    x = sBGSys->bgs[bg].x;
-    y = sBGSys->bgs[bg].y;
+    GFL_BGSystemAdjustBGMoveCoord(&sBGSystem->bgs[bg], op, value);
+    x = sBGSystem->bgs[bg].x;
+    y = sBGSystem->bgs[bg].y;
 
     switch (bg) {
     case 0:
@@ -394,17 +395,17 @@ void GFL_BGSysMoveBG(u8 bg, u8 op, int value) {
         GFL_NetSetBG1Offset(x, y);
         break;
     case 2:
-        if (sBGSys->bgs[2].mode == BGMODE_TEXT) {
+        if (sBGSystem->bgs[2].mode == BGMODE_TEXT) {
             G2_SetBG2Offset(x, y);
         } else {
-            GFL_BGSysSetBGTransformIdentity(2);
+            GFL_BGSystemSetBGTransformIdentity(2);
         }
         break;
     case 3:
-        if (sBGSys->bgs[3].mode == BGMODE_TEXT) {
+        if (sBGSystem->bgs[3].mode == BGMODE_TEXT) {
             G2_SetBG3Offset(x, y);
         } else {
-            GFL_BGSysSetBGTransformIdentity(3);
+            GFL_BGSystemSetBGTransformIdentity(3);
         }
         break;
     case 4:
@@ -414,53 +415,53 @@ void GFL_BGSysMoveBG(u8 bg, u8 op, int value) {
         G2S_SetBG1Offset(x, y);
         break;
     case 6:
-        if (sBGSys->bgs[6].mode == BGMODE_TEXT) {
+        if (sBGSystem->bgs[6].mode == BGMODE_TEXT) {
             G2S_SetBG2Offset(x, y);
         } else {
-            GFL_BGSysSetBGTransformIdentity(6);
+            GFL_BGSystemSetBGTransformIdentity(6);
         }
         break;
     case 7:
-        if (sBGSys->bgs[7].mode == BGMODE_TEXT) {
+        if (sBGSystem->bgs[7].mode == BGMODE_TEXT) {
             G2S_SetBG3Offset(x, y);
         } else {
-            GFL_BGSysSetBGTransformIdentity(7);
+            GFL_BGSystemSetBGTransformIdentity(7);
         }
         break;
     }
 }
 
 int GFL_BGSysGetBGOffsetX(u32 bg) {
-    return sBGSys->bgs[bg].x;
+    return sBGSystem->bgs[bg].x;
 }
 
 int GFL_BGSysGetBGOffsetY(u32 bg) {
-    return sBGSys->bgs[bg].y;
+    return sBGSystem->bgs[bg].y;
 }
 
 void GFL_BGSysSetBGTransformEx(u8 bg, u32 op, int value, const MtxFx22 *mtx, int centerX, int centerY) {
-    GFL_BGSysAdjustBGMoveCoord(&sBGSys->bgs[bg], op, value);
+    GFL_BGSystemAdjustBGMoveCoord(&sBGSystem->bgs[bg], op, value);
     GFL_BGSysSetBGTransform(bg, mtx, centerX, centerY);
 }
 
 void GFL_BGSysSetBGTransform(u8 bg, const MtxFx22 *mtx, int centerX, int centerY) {
     switch (bg) {
     case 2:
-        G2_SetBG2Affine(mtx, centerX, centerY, sBGSys->bgs[bg].x, sBGSys->bgs[bg].y);
+        G2_SetBG2Affine(mtx, centerX, centerY, sBGSystem->bgs[bg].x, sBGSystem->bgs[bg].y);
         break;
     case 3:
-        G2_SetBG3Affine(mtx, centerX, centerY, sBGSys->bgs[bg].x, sBGSys->bgs[bg].y);
+        G2_SetBG3Affine(mtx, centerX, centerY, sBGSystem->bgs[bg].x, sBGSystem->bgs[bg].y);
         break;
     case 6:
-        G2S_SetBG2Affine(mtx, centerX, centerY, sBGSys->bgs[bg].x, sBGSys->bgs[bg].y);
+        G2S_SetBG2Affine(mtx, centerX, centerY, sBGSystem->bgs[bg].x, sBGSystem->bgs[bg].y);
         break;
     case 7:
-        G2S_SetBG3Affine(mtx, centerX, centerY, sBGSys->bgs[bg].x, sBGSys->bgs[bg].y);
+        G2S_SetBG3Affine(mtx, centerX, centerY, sBGSystem->bgs[bg].x, sBGSystem->bgs[bg].y);
         break;
     }
 }
 
-static void GFL_BGSysTransferUncomp(const void *src, void *dest, u32 size) {
+static void GFL_BGSystemTransferUncomp(const void *src, void *dest, u32 size) {
     if (size == 0) {
         MI_UncompressLZ8(src, dest);
         return;
@@ -473,28 +474,28 @@ static void GFL_BGSysTransferUncomp(const void *src, void *dest, u32 size) {
 }
 
 void GFL_BGSysLoadScr(u8 bg) {
-    GFL_BGSysLoadScrCore(bg, sBGSys->bgs[bg].screen, sBGSys->bgs[bg].screenSize, sBGSys->bgs[bg].screenOffset);
+    GFL_BGSysLoadScrCore(bg, sBGSystem->bgs[bg].screen, sBGSystem->bgs[bg].screenSize, sBGSystem->bgs[bg].screenOffset);
 }
 
 void GFL_BGSysLoadScrCore(u8 bg, const void *src, u32 size, u32 offset) {
     if (size == 0) {
-        if (sBGSys->bgs[bg].screen != NULL) {
-            void *screen = sBGSys->bgs[bg].screen;
+        if (sBGSystem->bgs[bg].screen != NULL) {
+            void *screen = sBGSystem->bgs[bg].screen;
 
-            GFL_BGSysTransferUncomp(src, screen, size);
-            GFL_BGSysUploadScr(bg, screen, sBGSys->bgs[bg].screenOffset * 2, sBGSys->bgs[bg].screenSize);
+            GFL_BGSystemTransferUncomp(src, screen, size);
+            GFL_BGSystemUploadScript(bg, screen, sBGSystem->bgs[bg].screenOffset * 2, sBGSystem->bgs[bg].screenSize);
             return;
         } else {
             u32 uncompSize = MI_GetUncompressedSize(src);
-            void *buf = GFL_HeapAllocate(HEAPID_TAIL(sBGSys->heapId), uncompSize, FALSE, "bg_sys.c", 1252);
+            void *buf = GFL_HeapAllocate(HEAPID_TAIL(sBGSystem->heapId), uncompSize, FALSE, "bg_sys.c", 1252);
 
-            GFL_BGSysTransferUncomp(src, buf, size);
-            GFL_BGSysUploadScr(bg, buf, offset * 2, uncompSize);
+            GFL_BGSystemTransferUncomp(src, buf, size);
+            GFL_BGSystemUploadScript(bg, buf, offset * 2, uncompSize);
             GFL_HeapFree(buf);
             return;
         }
     }
-    GFL_BGSysUploadScr(bg, src, offset * 2, size);
+    GFL_BGSystemUploadScript(bg, src, offset * 2, size);
 }
 
 void GFL_BGSysBufferScrDefault(u8 bg, const void *src, u32 size) {
@@ -502,21 +503,21 @@ void GFL_BGSysBufferScrDefault(u8 bg, const void *src, u32 size) {
 }
 
 void GFL_BGSysBufferScr(u8 bg, const void *src, u32 size, u32 offset) {
-    GFL_BGSysTransferUncomp(src, (u16 *)sBGSys->bgs[bg].screen + offset, size);
+    GFL_BGSystemTransferUncomp(src, (u16 *)sBGSystem->bgs[bg].screen + offset, size);
 }
 
 void GFL_BGSysLoadChar(u8 bg, const void *src, u32 size, u32 offset) {
-    if (sBGSys->bgs[bg].colorMode == GX_BG_COLORMODE_16) {
-        GFL_BGSysLoadCharCore(bg, src, size, offset * BGSYS_TILE_SIZE_16);
+    if (sBGSystem->bgs[bg].colorMode == GX_BG_COLORMODE_16) {
+        GFL_BGSystemLoadCharCore(bg, src, size, offset * BGSYS_TILE_SIZE_16);
     } else {
-        GFL_BGSysLoadCharCore(bg, src, size, offset * BGSYS_TILE_SIZE_256);
+        GFL_BGSystemLoadCharCore(bg, src, size, offset * BGSYS_TILE_SIZE_256);
     }
 }
 
 u32 GFL_BGSysLoadCharDynamic(u32 bg, const void *src, u32 size) {
     u32 pos = GFL_BGSysAllocChar(bg, size, FALSE);
 
-    GFL_BGSysLoadCharCore(bg, src, size, pos * BGSYS_TILE_SIZE_16);
+    GFL_BGSystemLoadCharCore(bg, src, size, pos * BGSYS_TILE_SIZE_16);
     return pos;
 }
 
@@ -524,7 +525,7 @@ void GFL_BGSysClearCharCore(u8 bg, u32 size, u32 offset, HeapID heapId) {
     void *buf = GFL_HeapAllocate(HEAPID_TAIL(heapId), size, FALSE, "bg_sys.c", 1362);
 
     MI_CpuFill8(buf, 0, size);
-    GFL_BGSysUploadChar(bg, buf, offset, size);
+    GFL_BGSystemUploadChar(bg, buf, offset, size);
     GFL_HeapFree(buf);
 }
 
@@ -537,38 +538,38 @@ void GFL_BGSysFillChar(u32 bg, u32 fillIndex, u32 tileCount, u32 offset) {
     case 1:
     case 2:
     case 3:
-        if (sBGSys->bgs[bg].tileSize == BGSYS_TILE_SIZE_16) {
-            GFL_AreaManSetBits(sBGSys->charAreas[BGSYS_ENGINE_MAIN],
-                               (sBGSys->charBase[bg] + offset * sBGSys->bgs[bg].tileSize) / 0x20, tileCount);
+        if (sBGSystem->bgs[bg].tileSize == BGSYS_TILE_SIZE_16) {
+            GFL_AreaManSetBits(sBGSystem->charAreas[BGSYS_ENGINE_MAIN],
+                               (sBGSystem->charBase[bg] + offset * sBGSystem->bgs[bg].tileSize) / 0x20, tileCount);
         } else {
-            GFL_AreaManSetBits(sBGSys->charAreas[BGSYS_ENGINE_MAIN],
-                               (sBGSys->charBase[bg] + offset * sBGSys->bgs[bg].tileSize) / 0x20, tileCount * 2);
+            GFL_AreaManSetBits(sBGSystem->charAreas[BGSYS_ENGINE_MAIN],
+                               (sBGSystem->charBase[bg] + offset * sBGSystem->bgs[bg].tileSize) / 0x20, tileCount * 2);
         }
         break;
     case 4:
     case 5:
     case 6:
     case 7:
-        if (sBGSys->bgs[bg].tileSize == BGSYS_TILE_SIZE_16) {
-            GFL_AreaManSetBits(sBGSys->charAreas[BGSYS_ENGINE_SUB],
-                               (sBGSys->charBase[bg] + offset * sBGSys->bgs[bg].tileSize) / 0x20, tileCount);
+        if (sBGSystem->bgs[bg].tileSize == BGSYS_TILE_SIZE_16) {
+            GFL_AreaManSetBits(sBGSystem->charAreas[BGSYS_ENGINE_SUB],
+                               (sBGSystem->charBase[bg] + offset * sBGSystem->bgs[bg].tileSize) / 0x20, tileCount);
         } else {
-            GFL_AreaManSetBits(sBGSys->charAreas[BGSYS_ENGINE_SUB],
-                               (sBGSys->charBase[bg] + offset * sBGSys->bgs[bg].tileSize) / 0x20, tileCount * 2);
+            GFL_AreaManSetBits(sBGSystem->charAreas[BGSYS_ENGINE_SUB],
+                               (sBGSystem->charBase[bg] + offset * sBGSystem->bgs[bg].tileSize) / 0x20, tileCount * 2);
         }
         break;
     }
 
-    size = sBGSys->bgs[bg].tileSize * tileCount;
-    buf = GFL_HeapAllocate(HEAPID_TAIL(sBGSys->heapId), size, FALSE, "bg_sys.c", 1421);
-    if (sBGSys->bgs[bg].tileSize == BGSYS_TILE_SIZE_16) {
+    size = sBGSystem->bgs[bg].tileSize * tileCount;
+    buf = GFL_HeapAllocate(HEAPID_TAIL(sBGSystem->heapId), size, FALSE, "bg_sys.c", 1421);
+    if (sBGSystem->bgs[bg].tileSize == BGSYS_TILE_SIZE_16) {
         fillIndex = (fillIndex << 12) | (fillIndex << 8) | (fillIndex << 4) | fillIndex;
         fillIndex |= fillIndex << 16;
     } else {
         fillIndex = (fillIndex << 24) | (fillIndex << 16) | (fillIndex << 8) | fillIndex;
     }
     MIi_CpuClearFast(fillIndex, buf, size);
-    GFL_BGSysUploadChar(bg, buf, offset * sBGSys->bgs[bg].tileSize, size);
+    GFL_BGSystemUploadChar(bg, buf, offset * sBGSystem->bgs[bg].tileSize, size);
     GFL_HeapFree(buf);
 }
 
@@ -578,24 +579,24 @@ void GFL_BGSysFreeFilledChar(u32 bg, u32 tileCount, u32 offset) {
     case 1:
     case 2:
     case 3:
-        if (sBGSys->bgs[bg].tileSize == BGSYS_TILE_SIZE_16) {
-            GFL_AreaManDeAlloc(sBGSys->charAreas[BGSYS_ENGINE_MAIN],
-                               (sBGSys->charBase[bg] + sBGSys->bgs[bg].tileSize * offset) / 0x20, tileCount);
+        if (sBGSystem->bgs[bg].tileSize == BGSYS_TILE_SIZE_16) {
+            GFL_AreaManDeAlloc(sBGSystem->charAreas[BGSYS_ENGINE_MAIN],
+                               (sBGSystem->charBase[bg] + sBGSystem->bgs[bg].tileSize * offset) / 0x20, tileCount);
         } else {
-            GFL_AreaManDeAlloc(sBGSys->charAreas[BGSYS_ENGINE_MAIN],
-                               (sBGSys->charBase[bg] + sBGSys->bgs[bg].tileSize * offset) / 0x20, tileCount * 2);
+            GFL_AreaManDeAlloc(sBGSystem->charAreas[BGSYS_ENGINE_MAIN],
+                               (sBGSystem->charBase[bg] + sBGSystem->bgs[bg].tileSize * offset) / 0x20, tileCount * 2);
         }
         break;
     case 4:
     case 5:
     case 6:
     case 7:
-        if (sBGSys->bgs[bg].tileSize == BGSYS_TILE_SIZE_16) {
-            GFL_AreaManDeAlloc(sBGSys->charAreas[BGSYS_ENGINE_SUB],
-                               (sBGSys->charBase[bg] + sBGSys->bgs[bg].tileSize * offset) / 0x20, tileCount);
+        if (sBGSystem->bgs[bg].tileSize == BGSYS_TILE_SIZE_16) {
+            GFL_AreaManDeAlloc(sBGSystem->charAreas[BGSYS_ENGINE_SUB],
+                               (sBGSystem->charBase[bg] + sBGSystem->bgs[bg].tileSize * offset) / 0x20, tileCount);
         } else {
-            GFL_AreaManDeAlloc(sBGSys->charAreas[BGSYS_ENGINE_SUB],
-                               (sBGSys->charBase[bg] + sBGSys->bgs[bg].tileSize * offset) / 0x20, tileCount * 2);
+            GFL_AreaManDeAlloc(sBGSystem->charAreas[BGSYS_ENGINE_SUB],
+                               (sBGSystem->charBase[bg] + sBGSystem->bgs[bg].tileSize * offset) / 0x20, tileCount * 2);
         }
         break;
     }
@@ -614,7 +615,7 @@ void GFL_BGSysResetStdPalette(u8 bg, GXRgb color) {
     GFL_BGSysUploadStdPalette(bg, &color, sizeof(GXRgb), 0);
 }
 
-static u16 GFL_BGSysConvCoordsToTileIndex(u8 x, u8 y, u8 resolution) {
+static u16 GFL_BGSystemConvCoordsToTileIndex(u8 x, u8 y, u8 resolution) {
     u16 index;
 
     switch (resolution) {
@@ -639,7 +640,7 @@ static u16 GFL_BGSysConvCoordsToTileIndex(u8 x, u8 y, u8 resolution) {
     return index;
 }
 
-static u16 GFL_BGSysConvCoordsToTileIndexEx(u8 x, u8 y, u8 width, u8 height) {
+static u16 GFL_BGSystemConvCoordsToTileIndexEx(u8 x, u8 y, u8 width, u8 height) {
     u8 block = 0;
     u16 index = 0;
     s16 widthPast32 = width - 32;
@@ -690,40 +691,44 @@ void GFL_BGSysLoadScrAreaAll(u8 bg, const void *src, u8 x, u8 y, u8 width, u8 he
 
 void GFL_BGSysLoadScrArea(u8 bg, u8 x, u8 y, u8 width, u8 height, const void *src, u8 srcX, u8 srcY, u8 srcWidth,
                           u8 srcHeight) {
-    if (sBGSys->bgs[bg].mode == BGMODE_TEXT) {
-        GFL_BGSysLoadScrArea_TEXT(&sBGSys->bgs[bg], x, y, width, height, src, srcX, srcY, srcWidth, srcHeight, FALSE);
-    } else if (sBGSys->bgs[bg].mode == BGMODE_AFFINE) {
-        GFL_BGSysLoadScrArea_AFFINE(&sBGSys->bgs[bg], x, y, width, height, src, srcX, srcY, srcWidth, srcHeight, FALSE);
+    if (sBGSystem->bgs[bg].mode == BGMODE_TEXT) {
+        GFL_BGSystemLoadScriptArea_TEXT(&sBGSystem->bgs[bg], x, y, width, height, src, srcX, srcY, srcWidth, srcHeight,
+                                        FALSE);
+    } else if (sBGSystem->bgs[bg].mode == BGMODE_AFFINE) {
+        GFL_BGSystemLoadScriptArea_AFFINE(&sBGSystem->bgs[bg], x, y, width, height, src, srcX, srcY, srcWidth,
+                                          srcHeight, FALSE);
     } else {
-        GFL_BGSysLoadScrArea_EXTENDED(&sBGSys->bgs[bg], x, y, width, height, src, srcX, srcY, srcWidth, srcHeight,
-                                      FALSE);
+        GFL_BGSystemLoadScriptArea_EXTENDED(&sBGSystem->bgs[bg], x, y, width, height, src, srcX, srcY, srcWidth,
+                                            srcHeight, FALSE);
     }
 }
 
 void GFL_BGSysLoadScrAreaLarge(u8 bg, u8 x, u8 y, u8 width, u8 height, const void *src, u8 srcX, u8 srcY, u8 srcWidth,
                                u8 srcHeight) {
-    if (sBGSys->bgs[bg].mode == BGMODE_TEXT) {
-        GFL_BGSysLoadScrArea_TEXT(&sBGSys->bgs[bg], x, y, width, height, src, srcX, srcY, srcWidth, srcHeight, TRUE);
-    } else if (sBGSys->bgs[bg].mode == BGMODE_AFFINE) {
-        GFL_BGSysLoadScrArea_AFFINE(&sBGSys->bgs[bg], x, y, width, height, src, srcX, srcY, srcWidth, srcHeight, TRUE);
+    if (sBGSystem->bgs[bg].mode == BGMODE_TEXT) {
+        GFL_BGSystemLoadScriptArea_TEXT(&sBGSystem->bgs[bg], x, y, width, height, src, srcX, srcY, srcWidth, srcHeight,
+                                        TRUE);
+    } else if (sBGSystem->bgs[bg].mode == BGMODE_AFFINE) {
+        GFL_BGSystemLoadScriptArea_AFFINE(&sBGSystem->bgs[bg], x, y, width, height, src, srcX, srcY, srcWidth,
+                                          srcHeight, TRUE);
     } else {
-        GFL_BGSysLoadScrArea_EXTENDED(&sBGSys->bgs[bg], x, y, width, height, src, srcX, srcY, srcWidth, srcHeight,
-                                      TRUE);
+        GFL_BGSystemLoadScriptArea_EXTENDED(&sBGSystem->bgs[bg], x, y, width, height, src, srcX, srcY, srcWidth,
+                                            srcHeight, TRUE);
     }
 }
 
 void GFL_BGSysFillScrArea(u8 bg, u16 tile, u8 x, u8 y, u8 width, u8 height, u8 palette) {
-    if (sBGSys->bgs[bg].mode == BGMODE_TEXT) {
-        GFL_BGSysFillScrArea_TEXT(&sBGSys->bgs[bg], tile, x, y, width, height, palette);
-    } else if (sBGSys->bgs[bg].mode == BGMODE_AFFINE) {
-        GFL_BGSysFillScrArea_AFFINE(&sBGSys->bgs[bg], tile, x, y, width, height);
+    if (sBGSystem->bgs[bg].mode == BGMODE_TEXT) {
+        GFL_BGSystemFillScriptArea_TEXT(&sBGSystem->bgs[bg], tile, x, y, width, height, palette);
+    } else if (sBGSystem->bgs[bg].mode == BGMODE_AFFINE) {
+        GFL_BGSystemFillScriptArea_AFFINE(&sBGSystem->bgs[bg], tile, x, y, width, height);
     } else {
-        GFL_BGSysFillScrArea_EXTENDED(&sBGSys->bgs[bg], tile, x, y, width, height, palette);
+        GFL_BGSystemFillScriptArea_EXTENDED(&sBGSystem->bgs[bg], tile, x, y, width, height, palette);
     }
 }
 
 void GFL_BGSysSetScrPaletteNo(u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette) {
-    u16 *screen = sBGSys->bgs[bg].screen;
+    u16 *screen = sBGSystem->bgs[bg].screen;
     u8 tilesX;
     u8 tilesY;
     u8 i;
@@ -733,7 +738,7 @@ void GFL_BGSysSetScrPaletteNo(u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette
     if (screen == NULL) {
         return;
     }
-    GFL_BGSysGetTileDimensions(sBGSys->bgs[bg].resolution, &tilesX, &tilesY);
+    GFL_BGSystemGetTileDimensions(sBGSystem->bgs[bg].resolution, &tilesX, &tilesY);
     for (i = y; i < y + height; i++) {
         if (i >= tilesY) {
             break;
@@ -742,7 +747,7 @@ void GFL_BGSysSetScrPaletteNo(u8 bg, u8 x, u8 y, u8 width, u8 height, u8 palette
             if (j >= tilesX) {
                 break;
             }
-            index = GFL_BGSysConvCoordsToTileIndex(j, i, sBGSys->bgs[bg].resolution);
+            index = GFL_BGSystemConvCoordsToTileIndex(j, i, sBGSystem->bgs[bg].resolution);
             screen[index] = (screen[index] & 0xfff) | (palette << 12);
         }
     }
@@ -754,31 +759,31 @@ void GFL_BGSysClearBG(u8 bg) {
 }
 
 void GFL_BGSysClearChar(u8 bg) {
-    GFL_BGSysClearCharCore(bg, sBGSys->charSize[bg], 0, sBGSys->heapId);
+    GFL_BGSysClearCharCore(bg, sBGSystem->charSize[bg], 0, sBGSystem->heapId);
 }
 
 void GFL_BGSysClearScr(u8 bg) {
-    if (sBGSys->bgs[bg].screen != NULL) {
-        MIi_CpuClear16(0, sBGSys->bgs[bg].screen, sBGSys->bgs[bg].screenSize);
+    if (sBGSystem->bgs[bg].screen != NULL) {
+        MIi_CpuClear16(0, sBGSystem->bgs[bg].screen, sBGSystem->bgs[bg].screenSize);
         GFL_BGSysLoadScr(bg);
     }
 }
 
 void GFL_BGSysFillScr(u8 bg, u16 map) {
-    if (sBGSys->bgs[bg].screen != NULL) {
-        MIi_CpuClear16(map, sBGSys->bgs[bg].screen, sBGSys->bgs[bg].screenSize);
+    if (sBGSystem->bgs[bg].screen != NULL) {
+        MIi_CpuClear16(map, sBGSystem->bgs[bg].screen, sBGSystem->bgs[bg].screenSize);
         GFL_BGSysLoadScr(bg);
     }
 }
 
 void GFL_BGSysFillScrAsync(u8 bg, u16 map) {
-    if (sBGSys->bgs[bg].screen != NULL) {
-        MIi_CpuClear16(map, sBGSys->bgs[bg].screen, sBGSys->bgs[bg].screenSize);
+    if (sBGSystem->bgs[bg].screen != NULL) {
+        MIi_CpuClear16(map, sBGSystem->bgs[bg].screen, sBGSystem->bgs[bg].screenSize);
         GFL_BGSysQueueScrLoad(bg);
     }
 }
 
-void *GFL_BGSysGetBGCharAddress(u8 bg) {
+void *GFL_BGSystemGetBGCharAddress(u8 bg) {
     switch (bg) {
     case 0:
         return G2_GetBG0CharPtr();
@@ -801,27 +806,27 @@ void *GFL_BGSysGetBGCharAddress(u8 bg) {
 }
 
 void *GFL_BGSysIsScrHeapExists(u8 bg) {
-    return sBGSys->bgs[bg].screen;
+    return sBGSystem->bgs[bg].screen;
 }
 
 int GFL_BGSysGetBGOffsetX2(u8 bg) {
-    return sBGSys->bgs[bg].x;
+    return sBGSystem->bgs[bg].x;
 }
 
 int GFL_BGSysGetBGOffsetY2(u8 bg) {
-    return sBGSys->bgs[bg].y;
+    return sBGSystem->bgs[bg].y;
 }
 
-u8 GFL_BGSysGetBGMode(u8 bg) {
-    return sBGSys->bgs[bg].mode;
+u8 GFL_BGSystemGetBGMode(u8 bg) {
+    return sBGSystem->bgs[bg].mode;
 }
 
 u8 GFL_BGSysGetBGColorPaletteMode(u8 bg) {
-    return sBGSys->bgs[bg].colorMode;
+    return sBGSystem->bgs[bg].colorMode;
 }
 
-u8 GFL_BGSysGetBGBytesPerTile(u8 bg) {
-    return sBGSys->bgs[bg].tileSize;
+u8 GFL_BGSystemGetBGBytesPerTile(u8 bg) {
+    return sBGSystem->bgs[bg].tileSize;
 }
 
 u8 GFL_BGSysGetBGPriority(u8 bg) {
@@ -835,7 +840,7 @@ u8 GFL_BGSysGetBGPriority(u8 bg) {
         return control.priority;
     }
     case 2:
-        switch (sBGSys->bgs[bg].mode) {
+        switch (sBGSystem->bgs[bg].mode) {
         default:
         case BGMODE_TEXT: {
             GXBg23ControlText control = G2_GetBG2ControlText();
@@ -851,7 +856,7 @@ u8 GFL_BGSysGetBGPriority(u8 bg) {
         }
         }
     case 3:
-        switch (sBGSys->bgs[bg].mode) {
+        switch (sBGSystem->bgs[bg].mode) {
         default:
         case BGMODE_TEXT: {
             GXBg23ControlText control = G2_GetBG3ControlText();
@@ -875,7 +880,7 @@ u8 GFL_BGSysGetBGPriority(u8 bg) {
         return control.priority;
     }
     case 6:
-        switch (sBGSys->bgs[bg].mode) {
+        switch (sBGSystem->bgs[bg].mode) {
         default:
         case BGMODE_TEXT: {
             GXBg23ControlText control = G2S_GetBG2ControlText();
@@ -891,7 +896,7 @@ u8 GFL_BGSysGetBGPriority(u8 bg) {
         }
         }
     case 7:
-        switch (sBGSys->bgs[bg].mode) {
+        switch (sBGSystem->bgs[bg].mode) {
         default:
         case BGMODE_TEXT: {
             GXBg23ControlText control = G2S_GetBG3ControlText();
@@ -911,115 +916,131 @@ u8 GFL_BGSysGetBGPriority(u8 bg) {
 }
 
 void GFL_BGSysUpdate(void) {
-    if (sBGSys != NULL) {
-        GFL_BGSysFlushTransform();
-        GFL_BGSysLoadQueuedScreens();
-        sBGSys->transformRequests = 0;
-        sBGSys->screenRequests = 0;
+    if (sBGSystem != NULL) {
+        GFL_BGSystemFlushTransform();
+        GFL_BGSystemLoadQueuedScreens();
+        sBGSystem->transformRequests = 0;
+        sBGSystem->screenRequests = 0;
     }
 }
 
-static void GFL_BGSysLoadQueuedScreens(void) {
-    if ((sBGSys->screenRequests & (1 << 0)) != 0) {
-        GFL_BGSysUploadScr(0, sBGSys->bgs[0].screen, sBGSys->bgs[0].screenOffset * 2, sBGSys->bgs[0].screenSize);
+static void GFL_BGSystemLoadQueuedScreens(void) {
+    if ((sBGSystem->screenRequests & (1 << 0)) != 0) {
+        GFL_BGSystemUploadScript(0, sBGSystem->bgs[0].screen, sBGSystem->bgs[0].screenOffset * 2,
+                                 sBGSystem->bgs[0].screenSize);
     }
-    if ((sBGSys->screenRequests & (1 << 1)) != 0) {
-        GFL_BGSysUploadScr(1, sBGSys->bgs[1].screen, sBGSys->bgs[1].screenOffset * 2, sBGSys->bgs[1].screenSize);
+    if ((sBGSystem->screenRequests & (1 << 1)) != 0) {
+        GFL_BGSystemUploadScript(1, sBGSystem->bgs[1].screen, sBGSystem->bgs[1].screenOffset * 2,
+                                 sBGSystem->bgs[1].screenSize);
     }
-    if ((sBGSys->screenRequests & (1 << 2)) != 0) {
-        GFL_BGSysUploadScr(2, sBGSys->bgs[2].screen, sBGSys->bgs[2].screenOffset * 2, sBGSys->bgs[2].screenSize);
+    if ((sBGSystem->screenRequests & (1 << 2)) != 0) {
+        GFL_BGSystemUploadScript(2, sBGSystem->bgs[2].screen, sBGSystem->bgs[2].screenOffset * 2,
+                                 sBGSystem->bgs[2].screenSize);
     }
-    if ((sBGSys->screenRequests & (1 << 3)) != 0) {
-        GFL_BGSysUploadScr(3, sBGSys->bgs[3].screen, sBGSys->bgs[3].screenOffset * 2, sBGSys->bgs[3].screenSize);
+    if ((sBGSystem->screenRequests & (1 << 3)) != 0) {
+        GFL_BGSystemUploadScript(3, sBGSystem->bgs[3].screen, sBGSystem->bgs[3].screenOffset * 2,
+                                 sBGSystem->bgs[3].screenSize);
     }
-    if ((sBGSys->screenRequests & (1 << 4)) != 0) {
-        GFL_BGSysUploadScr(4, sBGSys->bgs[4].screen, sBGSys->bgs[4].screenOffset * 2, sBGSys->bgs[4].screenSize);
+    if ((sBGSystem->screenRequests & (1 << 4)) != 0) {
+        GFL_BGSystemUploadScript(4, sBGSystem->bgs[4].screen, sBGSystem->bgs[4].screenOffset * 2,
+                                 sBGSystem->bgs[4].screenSize);
     }
-    if ((sBGSys->screenRequests & (1 << 5)) != 0) {
-        GFL_BGSysUploadScr(5, sBGSys->bgs[5].screen, sBGSys->bgs[5].screenOffset * 2, sBGSys->bgs[5].screenSize);
+    if ((sBGSystem->screenRequests & (1 << 5)) != 0) {
+        GFL_BGSystemUploadScript(5, sBGSystem->bgs[5].screen, sBGSystem->bgs[5].screenOffset * 2,
+                                 sBGSystem->bgs[5].screenSize);
     }
-    if ((sBGSys->screenRequests & (1 << 6)) != 0) {
-        GFL_BGSysUploadScr(6, sBGSys->bgs[6].screen, sBGSys->bgs[6].screenOffset * 2, sBGSys->bgs[6].screenSize);
+    if ((sBGSystem->screenRequests & (1 << 6)) != 0) {
+        GFL_BGSystemUploadScript(6, sBGSystem->bgs[6].screen, sBGSystem->bgs[6].screenOffset * 2,
+                                 sBGSystem->bgs[6].screenSize);
     }
-    if ((sBGSys->screenRequests & (1 << 7)) != 0) {
-        GFL_BGSysUploadScr(7, sBGSys->bgs[7].screen, sBGSys->bgs[7].screenOffset * 2, sBGSys->bgs[7].screenSize);
+    if ((sBGSystem->screenRequests & (1 << 7)) != 0) {
+        GFL_BGSystemUploadScript(7, sBGSystem->bgs[7].screen, sBGSystem->bgs[7].screenOffset * 2,
+                                 sBGSystem->bgs[7].screenSize);
     }
 }
 
 void GFL_BGSysQueueScrLoad(u8 bg) {
-    sBGSys->screenRequests |= 1 << bg;
+    sBGSystem->screenRequests |= 1 << bg;
 }
 
-static void GFL_BGSysFlushTransform(void) {
-    if ((sBGSys->transformRequests & (1 << 0)) != 0) {
-        G2_SetBG0Offset(sBGSys->bgs[0].x, sBGSys->bgs[0].y);
+static void GFL_BGSystemFlushTransform(void) {
+    if ((sBGSystem->transformRequests & (1 << 0)) != 0) {
+        G2_SetBG0Offset(sBGSystem->bgs[0].x, sBGSystem->bgs[0].y);
     }
-    if ((sBGSys->transformRequests & (1 << 1)) != 0) {
-        G2_SetBG1Offset(sBGSys->bgs[1].x, sBGSys->bgs[1].y);
-        GFL_NetSetBG1Offset(sBGSys->bgs[1].x, sBGSys->bgs[1].y);
+    if ((sBGSystem->transformRequests & (1 << 1)) != 0) {
+        G2_SetBG1Offset(sBGSystem->bgs[1].x, sBGSystem->bgs[1].y);
+        GFL_NetSetBG1Offset(sBGSystem->bgs[1].x, sBGSystem->bgs[1].y);
     }
-    if ((sBGSys->transformRequests & (1 << 2)) != 0) {
-        if (sBGSys->bgs[2].mode == BGMODE_TEXT) {
-            G2_SetBG2Offset(sBGSys->bgs[2].x, sBGSys->bgs[2].y);
+    if ((sBGSystem->transformRequests & (1 << 2)) != 0) {
+        if (sBGSystem->bgs[2].mode == BGMODE_TEXT) {
+            G2_SetBG2Offset(sBGSystem->bgs[2].x, sBGSystem->bgs[2].y);
         } else {
             MtxFx22 mtx;
-            MAT2_SetScaleRot(&mtx, sBGSys->bgs[2].rotation, sBGSys->bgs[2].scaleX, sBGSys->bgs[2].scaleY, MAT2_ROT_DEG);
-            G2_SetBG2Affine(&mtx, sBGSys->bgs[2].centerX, sBGSys->bgs[2].centerY, sBGSys->bgs[2].x, sBGSys->bgs[2].y);
+            MAT2_SetScaleRot(&mtx, sBGSystem->bgs[2].rotation, sBGSystem->bgs[2].scaleX, sBGSystem->bgs[2].scaleY,
+                             MAT2_ROT_DEG);
+            G2_SetBG2Affine(&mtx, sBGSystem->bgs[2].centerX, sBGSystem->bgs[2].centerY, sBGSystem->bgs[2].x,
+                            sBGSystem->bgs[2].y);
         }
     }
-    if ((sBGSys->transformRequests & (1 << 3)) != 0) {
-        if (sBGSys->bgs[3].mode == BGMODE_TEXT) {
-            G2_SetBG3Offset(sBGSys->bgs[3].x, sBGSys->bgs[3].y);
+    if ((sBGSystem->transformRequests & (1 << 3)) != 0) {
+        if (sBGSystem->bgs[3].mode == BGMODE_TEXT) {
+            G2_SetBG3Offset(sBGSystem->bgs[3].x, sBGSystem->bgs[3].y);
         } else {
             MtxFx22 mtx;
-            MAT2_SetScaleRot(&mtx, sBGSys->bgs[3].rotation, sBGSys->bgs[3].scaleX, sBGSys->bgs[3].scaleY, MAT2_ROT_DEG);
-            G2_SetBG3Affine(&mtx, sBGSys->bgs[3].centerX, sBGSys->bgs[3].centerY, sBGSys->bgs[3].x, sBGSys->bgs[3].y);
+            MAT2_SetScaleRot(&mtx, sBGSystem->bgs[3].rotation, sBGSystem->bgs[3].scaleX, sBGSystem->bgs[3].scaleY,
+                             MAT2_ROT_DEG);
+            G2_SetBG3Affine(&mtx, sBGSystem->bgs[3].centerX, sBGSystem->bgs[3].centerY, sBGSystem->bgs[3].x,
+                            sBGSystem->bgs[3].y);
         }
     }
-    if ((sBGSys->transformRequests & (1 << 4)) != 0) {
-        G2S_SetBG0Offset(sBGSys->bgs[4].x, sBGSys->bgs[4].y);
+    if ((sBGSystem->transformRequests & (1 << 4)) != 0) {
+        G2S_SetBG0Offset(sBGSystem->bgs[4].x, sBGSystem->bgs[4].y);
     }
-    if ((sBGSys->transformRequests & (1 << 5)) != 0) {
-        G2S_SetBG1Offset(sBGSys->bgs[5].x, sBGSys->bgs[5].y);
+    if ((sBGSystem->transformRequests & (1 << 5)) != 0) {
+        G2S_SetBG1Offset(sBGSystem->bgs[5].x, sBGSystem->bgs[5].y);
     }
-    if ((sBGSys->transformRequests & (1 << 6)) != 0) {
-        if (sBGSys->bgs[6].mode == BGMODE_TEXT) {
-            G2S_SetBG2Offset(sBGSys->bgs[6].x, sBGSys->bgs[6].y);
+    if ((sBGSystem->transformRequests & (1 << 6)) != 0) {
+        if (sBGSystem->bgs[6].mode == BGMODE_TEXT) {
+            G2S_SetBG2Offset(sBGSystem->bgs[6].x, sBGSystem->bgs[6].y);
         } else {
             MtxFx22 mtx;
-            MAT2_SetScaleRot(&mtx, sBGSys->bgs[6].rotation, sBGSys->bgs[6].scaleX, sBGSys->bgs[6].scaleY, MAT2_ROT_DEG);
-            G2S_SetBG2Affine(&mtx, sBGSys->bgs[6].centerX, sBGSys->bgs[6].centerY, sBGSys->bgs[6].x, sBGSys->bgs[6].y);
+            MAT2_SetScaleRot(&mtx, sBGSystem->bgs[6].rotation, sBGSystem->bgs[6].scaleX, sBGSystem->bgs[6].scaleY,
+                             MAT2_ROT_DEG);
+            G2S_SetBG2Affine(&mtx, sBGSystem->bgs[6].centerX, sBGSystem->bgs[6].centerY, sBGSystem->bgs[6].x,
+                             sBGSystem->bgs[6].y);
         }
     }
-    if ((sBGSys->transformRequests & (1 << 7)) != 0) {
-        if (sBGSys->bgs[7].mode == BGMODE_TEXT) {
-            G2S_SetBG3Offset(sBGSys->bgs[7].x, sBGSys->bgs[7].y);
+    if ((sBGSystem->transformRequests & (1 << 7)) != 0) {
+        if (sBGSystem->bgs[7].mode == BGMODE_TEXT) {
+            G2S_SetBG3Offset(sBGSystem->bgs[7].x, sBGSystem->bgs[7].y);
         } else {
             MtxFx22 mtx;
-            MAT2_SetScaleRot(&mtx, sBGSys->bgs[7].rotation, sBGSys->bgs[7].scaleX, sBGSys->bgs[7].scaleY, MAT2_ROT_DEG);
-            G2S_SetBG3Affine(&mtx, sBGSys->bgs[7].centerX, sBGSys->bgs[7].centerY, sBGSys->bgs[7].x, sBGSys->bgs[7].y);
+            MAT2_SetScaleRot(&mtx, sBGSystem->bgs[7].rotation, sBGSystem->bgs[7].scaleX, sBGSystem->bgs[7].scaleY,
+                             MAT2_ROT_DEG);
+            G2S_SetBG3Affine(&mtx, sBGSystem->bgs[7].centerX, sBGSystem->bgs[7].centerY, sBGSystem->bgs[7].x,
+                             sBGSystem->bgs[7].y);
         }
     }
 }
 
 void GFL_BGSysMoveBGReq(u8 bg, u32 op, int value) {
-    GFL_BGSysAdjustBGMoveCoord(&sBGSys->bgs[bg], op, value);
-    sBGSys->transformRequests |= 1 << bg;
+    GFL_BGSystemAdjustBGMoveCoord(&sBGSystem->bgs[bg], op, value);
+    sBGSystem->transformRequests |= 1 << bg;
 }
 
 void GFL_BGSysRotateBGReq(u8 bg, u32 op, u16 value) {
-    GFL_BGSysAdjustBGRotateCoord(&sBGSys->bgs[bg], op, value);
-    sBGSys->transformRequests |= 1 << bg;
+    GFL_BGSystemAdjustBGRotateCoord(&sBGSystem->bgs[bg], op, value);
+    sBGSystem->transformRequests |= 1 << bg;
 }
 
 void GFL_BGSysScaleBGReq(u8 bg, u32 op, fx32 value) {
-    GFL_BGSysAdjustBGScaleCoord(&sBGSys->bgs[bg], op, value);
-    sBGSys->transformRequests |= 1 << bg;
+    GFL_BGSystemAdjustBGScaleCoord(&sBGSystem->bgs[bg], op, value);
+    sBGSystem->transformRequests |= 1 << bg;
 }
 
 void GFL_BGSysAdjustBGOriginReq(u8 bg, u32 op, int value) {
-    GFL_BGSysAdjustBGOriginCoord(&sBGSys->bgs[bg], op, value);
-    sBGSys->transformRequests |= 1 << bg;
+    GFL_BGSystemAdjustBGOriginCoord(&sBGSystem->bgs[bg], op, value);
+    sBGSystem->transformRequests |= 1 << bg;
 }
 
 BOOL GFL_BGSysIsPixelOfColor(u8 bg, u16 x, u16 y, const u16 *colors) {
@@ -1030,25 +1051,25 @@ BOOL GFL_BGSysIsPixelOfColor(u8 bg, u16 x, u16 y, const u16 *colors) {
     u8 color;
     u8 i;
 
-    if (sBGSys->bgs[bg].screen == NULL) {
+    if (sBGSystem->bgs[bg].screen == NULL) {
         return FALSE;
     }
 
-    index = GFL_BGSysConvCoordsToTileIndex(x / 8, y / 8, sBGSys->bgs[bg].resolution);
-    chars = GFL_BGSysGetBGCharAddress(bg);
+    index = GFL_BGSystemConvCoordsToTileIndex(x / 8, y / 8, sBGSystem->bgs[bg].resolution);
+    chars = GFL_BGSystemGetBGCharAddress(bg);
     pixelX = x & 7;
     pixelY = y & 7;
 
-    if (sBGSys->bgs[bg].colorMode == GX_BG_COLORMODE_16) {
-        u16 *screen = sBGSys->bgs[bg].screen;
-        u8 *tile = GFL_HeapAllocate(HEAPID_TAIL(sBGSys->heapId), 64, FALSE, "bg_sys.c", 2679);
+    if (sBGSystem->bgs[bg].colorMode == GX_BG_COLORMODE_16) {
+        u16 *screen = sBGSystem->bgs[bg].screen;
+        u8 *tile = GFL_HeapAllocate(HEAPID_TAIL(sBGSystem->heapId), 64, FALSE, "bg_sys.c", 2679);
 
         chars += (screen[index] & 0x3ff) * BGSYS_TILE_SIZE_16;
         for (i = 0; i < BGSYS_TILE_SIZE_16; i++) {
             tile[i * 2] = chars[i] & 0xf;
             tile[i * 2 + 1] = chars[i] >> 4;
         }
-        GFL_BGSysFlipTile((screen[index] >> 10) & 3, tile, sBGSys->heapId);
+        GFL_BGSystemFlipTile((screen[index] >> 10) & 3, tile, sBGSystem->heapId);
         color = tile[pixelX + pixelY * 8];
         GFL_HeapFree(tile);
 
@@ -1056,9 +1077,9 @@ BOOL GFL_BGSysIsPixelOfColor(u8 bg, u16 x, u16 y, const u16 *colors) {
             return TRUE;
         }
     } else {
-        if (sBGSys->bgs[bg].mode != BGMODE_AFFINE) {
-            u16 *screen = sBGSys->bgs[bg].screen;
-            u8 *tile = GFL_HeapAllocate(HEAPID_TAIL(sBGSys->heapId), 64, FALSE, "bg_sys.c", 2703);
+        if (sBGSystem->bgs[bg].mode != BGMODE_AFFINE) {
+            u16 *screen = sBGSystem->bgs[bg].screen;
+            u8 *tile = GFL_HeapAllocate(HEAPID_TAIL(sBGSystem->heapId), 64, FALSE, "bg_sys.c", 2703);
 
             // BUG: MI_CpuCopy8 takes the source first, so this copies the uninitialized buffer over the tile in VRAM
 #ifdef BUGFIX
@@ -1066,11 +1087,11 @@ BOOL GFL_BGSysIsPixelOfColor(u8 bg, u16 x, u16 y, const u16 *colors) {
 #else
             MI_CpuCopy8(tile, &chars[(screen[index] & 0x3ff) * BGSYS_TILE_SIZE_256], 64);
 #endif
-            GFL_BGSysFlipTile((screen[index] >> 10) & 3, tile, sBGSys->heapId);
+            GFL_BGSystemFlipTile((screen[index] >> 10) & 3, tile, sBGSystem->heapId);
             color = tile[pixelX + pixelY * 8];
             GFL_HeapFree(tile);
         } else {
-            u8 *screen = sBGSys->bgs[bg].screen;
+            u8 *screen = sBGSystem->bgs[bg].screen;
             color = chars[screen[index] * BGSYS_TILE_SIZE_256 + pixelX + pixelY * 8];
         }
 
@@ -1090,7 +1111,7 @@ BOOL GFL_BGSysIsPixelOfColor(u8 bg, u16 x, u16 y, const u16 *colors) {
     return FALSE;
 }
 
-static u8 GFL_BGSysCalcScreenSizeMode(u8 resolution, u8 mode) {
+static u8 GFL_BGSystemCalculationScreenSizeMode(u8 resolution, u8 mode) {
     switch (mode) {
     case BGMODE_TEXT:
         if (resolution == BGRES_256x256) {
@@ -1138,7 +1159,7 @@ static u8 GFL_BGSysCalcScreenSizeMode(u8 resolution, u8 mode) {
     return 0;
 }
 
-static void GFL_BGSysGetTileDimensions(u8 resolution, u8 *width, u8 *height) {
+static void GFL_BGSystemGetTileDimensions(u8 resolution, u8 *width, u8 *height) {
     switch (resolution) {
     case BGRES_128x128:
         *width = 16;
@@ -1167,7 +1188,7 @@ static void GFL_BGSysGetTileDimensions(u8 resolution, u8 *width, u8 *height) {
     }
 }
 
-static void GFL_BGSysAdjustBGMoveCoord(BGSysBG *bg, u32 op, int value) {
+static void GFL_BGSystemAdjustBGMoveCoord(BGSysBG *bg, u32 op, int value) {
     switch (op) {
     case BG_MOVE_SET_X:
         bg->x = value;
@@ -1190,14 +1211,14 @@ static void GFL_BGSysAdjustBGMoveCoord(BGSysBG *bg, u32 op, int value) {
     }
 }
 
-static void GFL_BGSysSetBGTransformIdentity(u8 bg) {
+static void GFL_BGSystemSetBGTransformIdentity(u8 bg) {
     MtxFx22 mtx;
 
     MAT2_SetScaleRot(&mtx, 0, FX32_ONE, FX32_ONE, MAT2_ROT_IDX);
     GFL_BGSysSetBGTransform(bg, &mtx, 0, 0);
 }
 
-static void GFL_BGSysUploadScr(u8 bg, const void *src, u32 offset, u32 size) {
+static void GFL_BGSystemUploadScript(u8 bg, const void *src, u32 offset, u32 size) {
     DC_FlushRange(src, size);
     switch (bg) {
     case 0:
@@ -1227,20 +1248,20 @@ static void GFL_BGSysUploadScr(u8 bg, const void *src, u32 offset, u32 size) {
     }
 }
 
-static void GFL_BGSysLoadCharCore(u8 bg, const void *src, u32 size, u32 offset) {
+static void GFL_BGSystemLoadCharCore(u8 bg, const void *src, u32 size, u32 offset) {
     if (size == 0) {
         u32 uncompSize = MI_GetUncompressedSize(src);
-        void *buf = GFL_HeapAllocate(HEAPID_TAIL(sBGSys->heapId), uncompSize, FALSE, "bg_sys.c", 2963);
+        void *buf = GFL_HeapAllocate(HEAPID_TAIL(sBGSystem->heapId), uncompSize, FALSE, "bg_sys.c", 2963);
 
-        GFL_BGSysTransferUncomp(src, buf, size);
-        GFL_BGSysUploadChar(bg, buf, offset, uncompSize);
+        GFL_BGSystemTransferUncomp(src, buf, size);
+        GFL_BGSystemUploadChar(bg, buf, offset, uncompSize);
         GFL_HeapFree(buf);
         return;
     }
-    GFL_BGSysUploadChar(bg, src, offset, size);
+    GFL_BGSystemUploadChar(bg, src, offset, size);
 }
 
-static void GFL_BGSysUploadChar(u8 bg, const void *src, u32 offset, u32 size) {
+static void GFL_BGSystemUploadChar(u8 bg, const void *src, u32 offset, u32 size) {
     DC_FlushRange(src, size);
     switch (bg) {
     case 0:
@@ -1270,8 +1291,8 @@ static void GFL_BGSysUploadChar(u8 bg, const void *src, u32 offset, u32 size) {
     }
 }
 
-static void GFL_BGSysLoadScrArea_TEXT(BGSysBG *bg, u8 x, u8 y, u8 width, u8 height, const u16 *src, u8 srcX, u8 srcY,
-                                      u8 srcWidth, u8 srcHeight, u8 large) {
+static void GFL_BGSystemLoadScriptArea_TEXT(BGSysBG *bg, u8 x, u8 y, u8 width, u8 height, const u16 *src, u8 srcX,
+                                            u8 srcY, u8 srcWidth, u8 srcHeight, u8 large) {
     u16 *screen = bg->screen;
     u8 tilesX;
     u8 tilesY;
@@ -1281,13 +1302,13 @@ static void GFL_BGSysLoadScrArea_TEXT(BGSysBG *bg, u8 x, u8 y, u8 width, u8 heig
     if (screen == NULL) {
         return;
     }
-    GFL_BGSysGetTileDimensions(bg->resolution, &tilesX, &tilesY);
+    GFL_BGSystemGetTileDimensions(bg->resolution, &tilesX, &tilesY);
     if (large == FALSE) {
         for (i = 0; i < height; i++) {
             if ((u8)(y + i) < tilesY && (u8)(srcY + i) < srcHeight) {
                 for (j = 0; j < width; j++) {
                     if ((u8)(x + j) < tilesX && (u8)(srcX + j) < srcWidth) {
-                        screen[GFL_BGSysConvCoordsToTileIndex(x + j, y + i, bg->resolution)] =
+                        screen[GFL_BGSystemConvCoordsToTileIndex(x + j, y + i, bg->resolution)] =
                             src[(srcY + i) * srcWidth + srcX + j];
                     }
                 }
@@ -1302,15 +1323,15 @@ static void GFL_BGSysLoadScrArea_TEXT(BGSysBG *bg, u8 x, u8 y, u8 width, u8 heig
                 if (x + j >= tilesX || srcX + j >= srcWidth) {
                     break;
                 }
-                screen[GFL_BGSysConvCoordsToTileIndex(x + j, y + i, bg->resolution)] =
-                    src[GFL_BGSysConvCoordsToTileIndexEx(srcX + j, srcY + i, srcWidth, srcHeight)];
+                screen[GFL_BGSystemConvCoordsToTileIndex(x + j, y + i, bg->resolution)] =
+                    src[GFL_BGSystemConvCoordsToTileIndexEx(srcX + j, srcY + i, srcWidth, srcHeight)];
             }
         }
     }
 }
 
-static void GFL_BGSysLoadScrArea_AFFINE(BGSysBG *bg, u8 x, u8 y, u8 width, u8 height, const u8 *src, u8 srcX, u8 srcY,
-                                        u8 srcWidth, u8 srcHeight, u8 large) {
+static void GFL_BGSystemLoadScriptArea_AFFINE(BGSysBG *bg, u8 x, u8 y, u8 width, u8 height, const u8 *src, u8 srcX,
+                                              u8 srcY, u8 srcWidth, u8 srcHeight, u8 large) {
     u8 *screen = bg->screen;
     u8 tilesX;
     u8 tilesY;
@@ -1320,7 +1341,7 @@ static void GFL_BGSysLoadScrArea_AFFINE(BGSysBG *bg, u8 x, u8 y, u8 width, u8 he
     if (screen == NULL) {
         return;
     }
-    GFL_BGSysGetTileDimensions(bg->resolution, &tilesX, &tilesY);
+    GFL_BGSystemGetTileDimensions(bg->resolution, &tilesX, &tilesY);
     if (large == FALSE) {
         for (i = 0; i < height; i++) {
             if (y + i >= tilesY || srcY + i >= srcHeight) {
@@ -1330,7 +1351,7 @@ static void GFL_BGSysLoadScrArea_AFFINE(BGSysBG *bg, u8 x, u8 y, u8 width, u8 he
                 if (x + j >= tilesX || srcX + j >= srcWidth) {
                     break;
                 }
-                screen[GFL_BGSysConvCoordsToTileIndex(x + j, y + i, bg->resolution)] =
+                screen[GFL_BGSystemConvCoordsToTileIndex(x + j, y + i, bg->resolution)] =
                     src[(srcY + i) * srcWidth + srcX + j];
             }
         }
@@ -1343,15 +1364,15 @@ static void GFL_BGSysLoadScrArea_AFFINE(BGSysBG *bg, u8 x, u8 y, u8 width, u8 he
                 if (x + j >= tilesX || srcX + j >= srcWidth) {
                     break;
                 }
-                screen[GFL_BGSysConvCoordsToTileIndex(x + j, y + i, bg->resolution)] =
-                    src[GFL_BGSysConvCoordsToTileIndexEx(srcX + j, srcY + i, srcWidth, srcHeight)];
+                screen[GFL_BGSystemConvCoordsToTileIndex(x + j, y + i, bg->resolution)] =
+                    src[GFL_BGSystemConvCoordsToTileIndexEx(srcX + j, srcY + i, srcWidth, srcHeight)];
             }
         }
     }
 }
 
-static void GFL_BGSysLoadScrArea_EXTENDED(BGSysBG *bg, u8 x, u8 y, u8 width, u8 height, const u16 *src, u8 srcX,
-                                          u8 srcY, u8 srcWidth, u8 srcHeight, u8 large) {
+static void GFL_BGSystemLoadScriptArea_EXTENDED(BGSysBG *bg, u8 x, u8 y, u8 width, u8 height, const u16 *src, u8 srcX,
+                                                u8 srcY, u8 srcWidth, u8 srcHeight, u8 large) {
     u16 *screen = bg->screen;
     u8 tilesX;
     u8 tilesY;
@@ -1361,7 +1382,7 @@ static void GFL_BGSysLoadScrArea_EXTENDED(BGSysBG *bg, u8 x, u8 y, u8 width, u8 
     if (screen == NULL) {
         return;
     }
-    GFL_BGSysGetTileDimensions(bg->resolution, &tilesX, &tilesY);
+    GFL_BGSystemGetTileDimensions(bg->resolution, &tilesX, &tilesY);
     if (large == FALSE) {
         for (i = 0; i < height; i++) {
             if ((u8)(y + i) < tilesY && (u8)(srcY + i) < srcHeight) {
@@ -1382,13 +1403,13 @@ static void GFL_BGSysLoadScrArea_EXTENDED(BGSysBG *bg, u8 x, u8 y, u8 width, u8 
                     break;
                 }
                 screen[(y + i) * tilesX + x + j] =
-                    src[GFL_BGSysConvCoordsToTileIndexEx(srcX + j, srcY + i, srcWidth, srcHeight)];
+                    src[GFL_BGSystemConvCoordsToTileIndexEx(srcX + j, srcY + i, srcWidth, srcHeight)];
             }
         }
     }
 }
 
-static void GFL_BGSysFillScrArea_TEXT(BGSysBG *bg, u16 tile, u8 x, u8 y, u8 width, u8 height, u8 palette) {
+static void GFL_BGSystemFillScriptArea_TEXT(BGSysBG *bg, u16 tile, u8 x, u8 y, u8 width, u8 height, u8 palette) {
     u16 *screen = bg->screen;
     u8 tilesX;
     u8 tilesY;
@@ -1399,7 +1420,7 @@ static void GFL_BGSysFillScrArea_TEXT(BGSysBG *bg, u16 tile, u8 x, u8 y, u8 widt
     if (screen == NULL) {
         return;
     }
-    GFL_BGSysGetTileDimensions(bg->resolution, &tilesX, &tilesY);
+    GFL_BGSystemGetTileDimensions(bg->resolution, &tilesX, &tilesY);
     for (i = y; i < y + height; i++) {
         if (i >= tilesY) {
             break;
@@ -1408,7 +1429,7 @@ static void GFL_BGSysFillScrArea_TEXT(BGSysBG *bg, u16 tile, u8 x, u8 y, u8 widt
             if (j >= tilesX) {
                 break;
             }
-            index = GFL_BGSysConvCoordsToTileIndex(j, i, bg->resolution);
+            index = GFL_BGSystemConvCoordsToTileIndex(j, i, bg->resolution);
             if (palette == BGSYS_FILL_TILE_PALETTE) {
                 screen[index] = tile;
             } else if (palette == BGSYS_FILL_KEEP_PALETTE) {
@@ -1420,7 +1441,7 @@ static void GFL_BGSysFillScrArea_TEXT(BGSysBG *bg, u16 tile, u8 x, u8 y, u8 widt
     }
 }
 
-static void GFL_BGSysFillScrArea_AFFINE(BGSysBG *bg, u8 tile, u8 x, u8 y, u8 width, u8 height) {
+static void GFL_BGSystemFillScriptArea_AFFINE(BGSysBG *bg, u8 tile, u8 x, u8 y, u8 width, u8 height) {
     u8 *screen = bg->screen;
     u8 tilesX;
     u8 tilesY;
@@ -1430,7 +1451,7 @@ static void GFL_BGSysFillScrArea_AFFINE(BGSysBG *bg, u8 tile, u8 x, u8 y, u8 wid
     if (screen == NULL) {
         return;
     }
-    GFL_BGSysGetTileDimensions(bg->resolution, &tilesX, &tilesY);
+    GFL_BGSystemGetTileDimensions(bg->resolution, &tilesX, &tilesY);
     for (i = y; i < y + height; i++) {
         if (i >= tilesY) {
             break;
@@ -1439,12 +1460,12 @@ static void GFL_BGSysFillScrArea_AFFINE(BGSysBG *bg, u8 tile, u8 x, u8 y, u8 wid
             if (j >= tilesX) {
                 break;
             }
-            screen[GFL_BGSysConvCoordsToTileIndex(j, i, bg->resolution)] = tile;
+            screen[GFL_BGSystemConvCoordsToTileIndex(j, i, bg->resolution)] = tile;
         }
     }
 }
 
-static void GFL_BGSysFillScrArea_EXTENDED(BGSysBG *bg, u16 tile, u8 x, u8 y, u8 width, u8 height, u8 palette) {
+static void GFL_BGSystemFillScriptArea_EXTENDED(BGSysBG *bg, u16 tile, u8 x, u8 y, u8 width, u8 height, u8 palette) {
     u16 *screen = bg->screen;
     u8 tilesX;
     u8 tilesY;
@@ -1454,7 +1475,7 @@ static void GFL_BGSysFillScrArea_EXTENDED(BGSysBG *bg, u16 tile, u8 x, u8 y, u8 
     if (screen == NULL) {
         return;
     }
-    GFL_BGSysGetTileDimensions(bg->resolution, &tilesX, &tilesY);
+    GFL_BGSystemGetTileDimensions(bg->resolution, &tilesX, &tilesY);
     for (i = y; i < y + height; i++) {
         if (i >= tilesY) {
             break;
@@ -1475,15 +1496,15 @@ static void GFL_BGSysFillScrArea_EXTENDED(BGSysBG *bg, u16 tile, u8 x, u8 y, u8 
 }
 
 void GFL_BGSysSetScrTile(u32 bg, u32 x, u32 y, u16 map) {
-    u16 *screen = sBGSys->bgs[bg].screen;
-    u32 resolution = sBGSys->bgs[bg].resolution;
+    u16 *screen = sBGSystem->bgs[bg].screen;
+    u32 resolution = sBGSystem->bgs[bg].resolution;
 
     if (screen != NULL) {
-        screen[GFL_BGSysConvCoordsToTileIndex(x, y, resolution)] = map;
+        screen[GFL_BGSystemConvCoordsToTileIndex(x, y, resolution)] = map;
     }
 }
 
-static void GFL_BGSysAllocScreen(u8 bg, u32 offset, u32 size) {
+static void GFL_BGSystemAllocScreen(u8 bg, u32 offset, u32 size) {
     u32 partial;
 
     switch (bg) {
@@ -1492,7 +1513,7 @@ static void GFL_BGSysAllocScreen(u8 bg, u32 offset, u32 size) {
     case 2:
     case 3:
         partial = (size % 0x20) != 0 ? 1 : 0;
-        GFL_AreaManSetBits(sBGSys->charAreas[BGSYS_ENGINE_MAIN], (offset + sBGSys->screenBase[bg]) / 0x20,
+        GFL_AreaManSetBits(sBGSystem->charAreas[BGSYS_ENGINE_MAIN], (offset + sBGSystem->screenBase[bg]) / 0x20,
                            size / 0x20 + partial);
         break;
     case 4:
@@ -1500,13 +1521,13 @@ static void GFL_BGSysAllocScreen(u8 bg, u32 offset, u32 size) {
     case 6:
     case 7:
         partial = (size % 0x20) != 0 ? 1 : 0;
-        GFL_AreaManSetBits(sBGSys->charAreas[BGSYS_ENGINE_SUB], (offset + sBGSys->screenBase[bg]) / 0x20,
+        GFL_AreaManSetBits(sBGSystem->charAreas[BGSYS_ENGINE_SUB], (offset + sBGSystem->screenBase[bg]) / 0x20,
                            size / 0x20 + partial);
         break;
     }
 }
 
-static void GFL_BGSysFreeScreenMemory(u8 bg, u32 offset, u32 size) {
+static void GFL_BGSystemFreeScreenMemory(u8 bg, u32 offset, u32 size) {
     u32 partial;
 
     switch (bg) {
@@ -1515,7 +1536,7 @@ static void GFL_BGSysFreeScreenMemory(u8 bg, u32 offset, u32 size) {
     case 2:
     case 3:
         partial = (size % 0x20) != 0 ? 1 : 0;
-        GFL_AreaManDeAlloc(sBGSys->charAreas[BGSYS_ENGINE_MAIN], (offset + sBGSys->screenBase[bg]) / 0x20,
+        GFL_AreaManDeAlloc(sBGSystem->charAreas[BGSYS_ENGINE_MAIN], (offset + sBGSystem->screenBase[bg]) / 0x20,
                            size / 0x20 + partial);
         break;
     case 4:
@@ -1523,13 +1544,13 @@ static void GFL_BGSysFreeScreenMemory(u8 bg, u32 offset, u32 size) {
     case 6:
     case 7:
         partial = (size % 0x20) != 0 ? 1 : 0;
-        GFL_AreaManDeAlloc(sBGSys->charAreas[BGSYS_ENGINE_SUB], (offset + sBGSys->screenBase[bg]) / 0x20,
+        GFL_AreaManDeAlloc(sBGSystem->charAreas[BGSYS_ENGINE_SUB], (offset + sBGSystem->screenBase[bg]) / 0x20,
                            size / 0x20 + partial);
         break;
     }
 }
 
-static void GFL_BGSysFlipTile(u8 flip, u8 *tile, u32 heapId) {
+static void GFL_BGSystemFlipTile(u8 flip, u8 *tile, u32 heapId) {
     u8 *buf;
     u8 i;
     u8 j;
@@ -1571,7 +1592,7 @@ static void GFL_BGSysFlipTile(u8 flip, u8 *tile, u32 heapId) {
     GFL_HeapFree(buf);
 }
 
-static void GFL_BGSysAdjustBGRotateCoord(BGSysBG *bg, u32 op, u16 value) {
+static void GFL_BGSystemAdjustBGRotateCoord(BGSysBG *bg, u32 op, u16 value) {
     switch (op) {
     case BG_ROTATE_SET:
         bg->rotation = value;
@@ -1585,7 +1606,7 @@ static void GFL_BGSysAdjustBGRotateCoord(BGSysBG *bg, u32 op, u16 value) {
     }
 }
 
-static void GFL_BGSysAdjustBGScaleCoord(BGSysBG *bg, u32 op, fx32 value) {
+static void GFL_BGSystemAdjustBGScaleCoord(BGSysBG *bg, u32 op, fx32 value) {
     switch (op) {
     case BG_SCALE_SET_X:
         bg->scaleX = value;
@@ -1608,7 +1629,7 @@ static void GFL_BGSysAdjustBGScaleCoord(BGSysBG *bg, u32 op, fx32 value) {
     }
 }
 
-static void GFL_BGSysAdjustBGOriginCoord(BGSysBG *bg, u32 op, int value) {
+static void GFL_BGSystemAdjustBGOriginCoord(BGSysBG *bg, u32 op, int value) {
     switch (op) {
     case BG_CENTER_SET_X:
         bg->centerX = value;

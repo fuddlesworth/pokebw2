@@ -59,14 +59,14 @@ struct PMSIVMenu {
     u32 returnPalette;
     u32 returnChars;
     u32 returnCellAnims;
-    ClActor *returnButton;
+    CellActor *returnButton;
     int returnSeq;
     MsgData *msgData;
     AppTaskMenuRes *taskMenuRes[3];
     AppTaskMenuItem items[3];
     AppTaskMenuWin *buttons[3];
-    ClActor *typeButtons[PMSIV_MENU_TYPE_BUTTON_COUNT];
-    ClActor *arrows[2];
+    CellActor *typeButtons[PMSIV_MENU_TYPE_BUTTON_COUNT];
+    CellActor *arrows[2];
     GXRgb pulseFrom[PMSIV_MENU_PULSE_COLOR_COUNT];
     GXRgb pulseTo[PMSIV_MENU_PULSE_COLOR_COUNT];
     GXRgb pulse[PMSIV_MENU_PULSE_COLOR_COUNT];

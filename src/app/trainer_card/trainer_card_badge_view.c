@@ -173,8 +173,8 @@ typedef struct {
     WordSet *wordSet;
     StrBuf *expandBuf;
     StrBuf *strs[7];
-    ClActUnit *unit;
-    ClActor *actors[BADGE_ACTOR_COUNT];
+    CellActorUnit *unit;
+    CellActor *actors[BADGE_ACTOR_COUNT];
     u32 res[BADGE_RES_COUNT];
     BadgeViewLeaderRes leaderRes[BADGE_COUNT];
     TCB *vblankTask;

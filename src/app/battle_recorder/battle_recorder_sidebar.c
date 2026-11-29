@@ -38,7 +38,7 @@ typedef void (*BrSidebarMoveFunc)(BrSidebarWork *p_wk);
 
 struct BrSidebarWork {
     BOOL is_use;
-    ClActor *clwk;
+    CellActor *clwk;
     fx32 x;
     fx32 y;
     fx32 now_x;
@@ -65,7 +65,7 @@ enum {
     BR_SIDEBAR_MOVE_CLOSE,
 };
 
-static void BrSidebarWork_Init(BrSidebarWork *p_wk, ClActUnit *unit, BrRes *res, const BrSidebarData *cp_data,
+static void BrSidebarWork_Init(BrSidebarWork *p_wk, CellActorUnit *unit, BrRes *res, const BrSidebarData *cp_data,
                                HeapID heapId);
 static void BrSidebarWork_Exit(BrSidebarWork *p_wk);
 static void BrSidebarWork_Main(BrSidebarWork *p_wk);
@@ -92,7 +92,7 @@ static const BrSidebarData sc_sidebar_data[BR_SIDEBAR_MAX] = {
     { 210, 96, 0x199a, 14, 249, 96, 270, 4, CLACT_SURFACE_SUB, TRUE },
 };
 
-BrSidebar *BrSidebar_Init(ClActUnit *unit, BrFade *fade, BrRes *res, HeapID heapId) {
+BrSidebar *BrSidebar_Init(CellActorUnit *unit, BrFade *fade, BrRes *res, HeapID heapId) {
     BrSidebar *p_wk;
     int i;
 
@@ -179,7 +179,7 @@ void BrSidebar_SetVisible(BrSidebar *p_wk, u32 display, BOOL isVisible) {
     }
 }
 
-static void BrSidebarWork_Init(BrSidebarWork *p_wk, ClActUnit *unit, BrRes *res, const BrSidebarData *cp_data,
+static void BrSidebarWork_Init(BrSidebarWork *p_wk, CellActorUnit *unit, BrRes *res, const BrSidebarData *cp_data,
                                HeapID heapId) {
     ClActorSetup setup;
     BrResObjData obj;

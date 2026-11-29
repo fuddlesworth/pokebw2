@@ -12,6 +12,6 @@
 LocalTvtGraphic *LocalTvtGraphic_Create(u32 layout, HeapID heapId);
 void LocalTvtGraphic_Free(LocalTvtGraphic *graphic);
 void LocalTvtGraphic_Update(LocalTvtGraphic *graphic);
-ClActUnit *LocalTvtGraphic_GetClActUnit(LocalTvtGraphic *graphic);
+CellActorUnit *LocalTvtGraphic_GetClActUnit(LocalTvtGraphic *graphic);
 
 #endif // POKEBW2_COMMUNICATION_XTRANSCEIVER_LOCAL_LOCAL_GRAPHIC_H

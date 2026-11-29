@@ -109,7 +109,7 @@ static void RailActorAnim_DrawWalking(FieldActor *actor);
 static void RailActorAnim_UpdateWalkOffset(FieldActor *actor, RailNpcWork *work, u8 dir);
 static void RailActorAnim_ShiftOffsetByDir(FieldActor *actor, u32 dir, const FieldActorConfig *config, VecFx32 *offset);
 static BOOL RailActorAnim_CheckStepFrame(RailNpcWork *work, u32 dir, const FieldActorConfig *config);
-static void FldAct_SyncLights(BillboardActorSys *sys, FieldActor *actor, RailActorWork *work);
+static void FldAct_SyncLights(BillboardActorSystem *sys, FieldActor *actor, RailActorWork *work);
 static u32 RailActorAnim_GetBillboardActorIdFixedState(FieldActor *actor, u32 param);
 static void RailActorAnim_InitDirAnimeC(FieldActor *actor);
 static void RailActorAnim_DeleteDirAnimeC(FieldActor *actor);
@@ -118,11 +118,11 @@ static u32 RailActorAnim_GetBillboardActorIdMultiPattern(FieldActor *actor, u32 
 static void RailActorAnim_DrawTwoPattern(FieldActor *actor);
 static void RailActorAnim_DrawThreePattern(FieldActor *actor);
 static void RailActorAnim_Reset(RailActorAnim *anim);
-static void RailActorAnim_Update(RailActorAnim *anim, FieldActor *actor, BillboardActorSys *sys, u16 index);
+static void RailActorAnim_Update(RailActorAnim *anim, FieldActor *actor, BillboardActorSystem *sys, u16 index);
 static void RailActorAnim_AddHeightOffset(FieldActor *actor, VecFx32 *pos);
 static u8 RailActor_GetCameraRelativeDir(FieldActor *actor);
-static void RailActor_UpdateVisibilityAndAnimation(FieldActor *actor, BillboardActorSys *sys, u16 index, BOOL changed,
-                                                   BOOL flag);
+static void RailActor_UpdateVisibilityAndAnimation(FieldActor *actor, BillboardActorSystem *sys, u16 index,
+                                                   BOOL changed, BOOL flag);
 
 RailLoader *FieldRailLoader_Create(u32 heapId) {
     RailLoader *loader = GFL_HeapAllocate(heapId, sizeof(RailLoader), TRUE, "field_rail_loader.c", 192);
@@ -192,7 +192,7 @@ void RailActorAnim_GetBillboardActorAnime(FieldActor *actor, u16 *anim, u16 *ste
         RailActorWork *work = FldAct_GetBillboardActorWorkPtr(actor);
 
         if (work->index != BILLBOARD_ACTOR_NONE) {
-            BillboardActorSys *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
+            BillboardActorSystem *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
 
             *anim = BillboardActorSys_GetActorAnim(sys, work->index);
             *step = BillboardActorSys_GetActorStep(sys, work->index);
@@ -215,7 +215,7 @@ void RailActorAnim_SetBillboardActorAnime(FieldActor *actor, u16 anim, u16 step)
         RailActorWork *work = FldAct_GetBillboardActorWorkPtr(actor);
 
         if (work->index != BILLBOARD_ACTOR_NONE) {
-            BillboardActorSys *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
+            BillboardActorSystem *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
 
             BillboardActorSys_SetActorAnim(sys, work->index, anim);
             BillboardActorSys_SetActorStep(sys, work->index, step);
@@ -240,7 +240,7 @@ static void RailActorAnim_DrawDirAnime(FieldActor *actor) {
     RailActorWork *work = FldAct_GetBillboardActorWorkPtr(actor);
 
     if (work->index != BILLBOARD_ACTOR_NONE) {
-        BillboardActorSys *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
+        BillboardActorSystem *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
         VecFx32 pos;
 
         RailActorAnim_Update(&work->anim, actor, sys, work->index);
@@ -271,7 +271,7 @@ static void RailActorAnim_DrawDirAnimeMoving(FieldActor *actor) {
     RailActorWork *work = FldAct_GetBillboardActorWorkPtr(actor);
 
     if (work->index != BILLBOARD_ACTOR_NONE) {
-        BillboardActorSys *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
+        BillboardActorSystem *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
         u8 dir = RailActor_GetCameraRelativeDir(actor);
         u16 state = FldAct_GetDrawStatus(actor);
         VecFx32 pos;
@@ -316,7 +316,7 @@ static void RailActorAnim_DrawDirAnimeB(FieldActor *actor) {
     RailActorWork *work = FldAct_GetBillboardActorWorkPtr(actor);
 
     if (work->index != BILLBOARD_ACTOR_NONE) {
-        BillboardActorSys *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
+        BillboardActorSystem *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
         VecFx32 pos;
 
         RailActorAnim_Update(&work->anim, actor, sys, work->index);
@@ -338,7 +338,7 @@ static void RailActorAnim_DrawDirAnimeSized(FieldActor *actor) {
     RailActorWork *work = FldAct_GetBillboardActorWorkPtr(actor);
 
     if (work->index != BILLBOARD_ACTOR_NONE) {
-        BillboardActorSys *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
+        BillboardActorSystem *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
         u8 dir = RailActor_GetCameraRelativeDir(actor);
         u8 nodeType;
         u16 anim;
@@ -379,7 +379,7 @@ static void RailActorAnim_DrawWalkAnime(FieldActor *actor) {
 
     if (work->index != BILLBOARD_ACTOR_NONE) {
         u16 state;
-        BillboardActorSys *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
+        BillboardActorSystem *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
         VecFx32 pos;
 
         state = FldAct_GetDrawStatus(actor);
@@ -414,7 +414,7 @@ static void RailActorAnim_DrawWalkAnimeB(FieldActor *actor) {
     RailActorWork *work = FldAct_GetBillboardActorWorkPtr(actor);
 
     if (work->index != BILLBOARD_ACTOR_NONE) {
-        BillboardActorSys *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
+        BillboardActorSystem *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
         u16 state = FldAct_GetDrawStatus(actor);
         VecFx32 pos;
 
@@ -454,7 +454,7 @@ static void RailActorAnim_DrawTwoFrame(FieldActor *actor) {
 
     if (work->index != BILLBOARD_ACTOR_NONE) {
         u16 state;
-        BillboardActorSys *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
+        BillboardActorSystem *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
         VecFx32 pos;
 
         state = FldAct_GetDrawStatus(actor);
@@ -485,7 +485,7 @@ static void RailActorAnim_DrawThreeFrame(FieldActor *actor) {
 
     if (work->index != BILLBOARD_ACTOR_NONE) {
         u16 state;
-        BillboardActorSys *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
+        BillboardActorSystem *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
         VecFx32 pos;
 
         state = FldAct_GetDrawStatus(actor);
@@ -544,7 +544,7 @@ static void RailActorAnim_DrawBillboardOffset(FieldActor *actor) {
     RailActorWork *work = FldAct_GetBillboardActorWorkPtr(actor);
 
     if (work->index != BILLBOARD_ACTOR_NONE) {
-        BillboardActorSys *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
+        BillboardActorSystem *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
         u8 dir = RailActor_GetCameraRelativeDir(actor);
         u16 state = FldAct_GetDrawStatus(actor);
         u16 anim = dir + state * 4;
@@ -590,7 +590,7 @@ static void RailActorAnim_DrawStatic(FieldActor *actor) {
     RailActorWork *work = FldAct_GetBillboardActorWorkPtr(actor);
 
     if (work->index != BILLBOARD_ACTOR_NONE) {
-        BillboardActorSys *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
+        BillboardActorSystem *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
         u8 dir = RailActor_GetCameraRelativeDir(actor);
         VecFx32 pos;
 
@@ -614,7 +614,7 @@ const FieldActorSceneNodeVTable FIELD_ACTOR_VTABLE_STATIC = {
 BOOL RailActorAnim_SyncFrameGroup(FieldActor *actor, u16 time) {
     u16 step;
     RailActorWork *work = FldAct_GetBillboardActorWorkPtr(actor);
-    BillboardActorSys *sys;
+    BillboardActorSystem *sys;
     u16 current;
 
     if (work->index == BILLBOARD_ACTOR_NONE) {
@@ -665,7 +665,7 @@ static void RailActorAnim_DrawPositionOnly(FieldActor *actor) {
     RailActorWork *work = FldAct_GetBillboardActorWorkPtr(actor);
 
     if (work->index != BILLBOARD_ACTOR_NONE) {
-        BillboardActorSys *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
+        BillboardActorSystem *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
         VecFx32 pos;
 
         RailActor_UpdateVisibilityAndAnimation(actor, sys, work->index, FALSE, FALSE);
@@ -698,7 +698,7 @@ static void RailActorAnim_DrawWalking(FieldActor *actor) {
 
     if (work->index != BILLBOARD_ACTOR_NONE) {
         BOOL changed = FALSE;
-        BillboardActorSys *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
+        BillboardActorSystem *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
         u16 dir = GetActorFaceDir(actor);
         VecFx32 pos;
 
@@ -823,7 +823,7 @@ static BOOL RailActorAnim_CheckStepFrame(RailNpcWork *work, u32 dir, const Field
     return FALSE;
 }
 
-static void FldAct_SyncLights(BillboardActorSys *sys, FieldActor *actor, RailActorWork *work) {
+static void FldAct_SyncLights(BillboardActorSystem *sys, FieldActor *actor, RailActorWork *work) {
     if (FldAct_GetShadowGroup(actor) != 0) {
         BillboardActorSys_SetActorLight(sys, work->index, TRUE, 3);
         BillboardActorSys_SetActorLight(sys, work->index, FALSE, 0);
@@ -864,7 +864,7 @@ static const RailObjAnim RAIL_OBJ_ANIMS[12] = {
 
 static void RailActorAnim_DrawMultiPattern(FieldActor *actor) {
     u16 changed = FALSE;
-    BillboardActorSys *sys;
+    BillboardActorSystem *sys;
     const RailObjAnim *entry = NULL;
     RailActorWork *work = FldAct_GetBillboardActorWorkPtr(actor);
 
@@ -972,7 +972,7 @@ BOOL RailActorAnim_GetBillboardActorAnimeTypeA(FieldActor *actor, u16 *anim, u16
         RailActorWork *work = FldAct_GetBillboardActorWorkPtr(actor);
 
         if (work->index != BILLBOARD_ACTOR_NONE) {
-            BillboardActorSys *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
+            BillboardActorSystem *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
 
             *anim = BillboardActorSys_GetActorAnim(sys, work->index);
             *step = BillboardActorSys_GetActorStep(sys, work->index);
@@ -992,7 +992,7 @@ BOOL RailActorAnim_GetBillboardActorAnimeTypeB(FieldActor *actor, u16 *anim, u16
         RailActorWork *work = FldAct_GetBillboardActorWorkPtr(actor);
 
         if (work->index != BILLBOARD_ACTOR_NONE) {
-            BillboardActorSys *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
+            BillboardActorSystem *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
 
             *anim = BillboardActorSys_GetActorAnim(sys, work->index);
             *step = BillboardActorSys_GetActorStep(sys, work->index);
@@ -1010,7 +1010,7 @@ static void RailActorAnim_DrawTwoPattern(FieldActor *actor) {
     RailActorWork *work = FldAct_GetBillboardActorWorkPtr(actor);
 
     if (work->index != BILLBOARD_ACTOR_NONE) {
-        BillboardActorSys *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
+        BillboardActorSystem *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
         u16 state = FldAct_GetDrawStatus(actor);
         VecFx32 pos;
 
@@ -1036,7 +1036,7 @@ static void RailActorAnim_DrawThreePattern(FieldActor *actor) {
     RailActorWork *work = FldAct_GetBillboardActorWorkPtr(actor);
 
     if (work->index != BILLBOARD_ACTOR_NONE) {
-        BillboardActorSys *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
+        BillboardActorSystem *sys = FieldBillboardActor_GetBillboardActorSys(FldAct_GetFieldBillboardActor(actor));
         u16 objCode = FldAct_GetObjCode(actor);
         u16 state = FldAct_GetDrawStatus(actor);
         VecFx32 pos;
@@ -1115,7 +1115,7 @@ static void RailActorAnim_Reset(RailActorAnim *anim) {
     anim->dir = 8;
 }
 
-static void RailActorAnim_Update(RailActorAnim *anim, FieldActor *actor, BillboardActorSys *sys, u16 index) {
+static void RailActorAnim_Update(RailActorAnim *anim, FieldActor *actor, BillboardActorSystem *sys, u16 index) {
     BOOL changed = FALSE;
     u16 animId;
     u16 dir = RailActor_GetCameraRelativeDir(actor);
@@ -1185,8 +1185,8 @@ static u8 RailActor_GetCameraRelativeDir(FieldActor *actor) {
     return RotateDirByAngle(dir, angle);
 }
 
-static void RailActor_UpdateVisibilityAndAnimation(FieldActor *actor, BillboardActorSys *sys, u16 index, BOOL changed,
-                                                   BOOL flag) {
+static void RailActor_UpdateVisibilityAndAnimation(FieldActor *actor, BillboardActorSystem *sys, u16 index,
+                                                   BOOL changed, BOOL flag) {
     BOOL animate = TRUE;
     BOOL visible;
     u8 shown = FldBillboardActor_GetEntryHookFlag(actor);

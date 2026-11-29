@@ -100,7 +100,7 @@ typedef struct {
 // A place of the map
 typedef struct {
     u32 state;
-    ClActor *actor;
+    CellActor *actor;
 } PokedexHabitatPlace;
 
 typedef struct {
@@ -108,13 +108,13 @@ typedef struct {
     PaletteFade *paletteFade;
     BOOL blinkStopped;
     BlinkPalAnm *blink[2];
-    ClActUnit *unit;
+    CellActorUnit *unit;
     UIObjRes iconRes[POKEDEX_HABITAT_ICON_COUNT];
-    ClActor *icons[POKEDEX_HABITAT_ICON_COUNT];
+    CellActor *icons[POKEDEX_HABITAT_ICON_COUNT];
     ArcTool *iconArc;
     PokedexHabitatIconRequest iconRequests[POKEDEX_HABITAT_ICON_COUNT];
     UIObjRes objRes;
-    ClActor *actors[POKEDEX_HABITAT_OBJ_COUNT];
+    CellActor *actors[POKEDEX_HABITAT_OBJ_COUNT];
     UIObjRes mapRes;
     UIObjRes barRes;
     UIObjRes areaRes;
@@ -156,7 +156,7 @@ void PokedexHabitatGraphic_Print(u8 window, StrBuf *strbuf, PokedexHabitatGraphi
                                  u16 height, u16 color);
 void PokedexHabitatGraphic_ClearArea(u8 window, PokedexHabitatGraphic *graphic, s16 x, s16 y, u16 width, u16 height);
 void PokedexHabitatGraphic_FillWindow(u8 window, u8 color, PokedexHabitatGraphic *graphic);
-ClActor *PokedexHabitatGraphic_GetActor(PokedexHabitatGraphic *graphic, u32 actor);
+CellActor *PokedexHabitatGraphic_GetActor(PokedexHabitatGraphic *graphic, u32 actor);
 // Shows a tab as a POKEDEX_HABITAT_TAB_*
 void PokedexHabitatGraphic_SetTab(PokedexHabitatGraphic *graphic, u32 tab, u32 state);
 // Asks for a Pokémon's icon in a cell

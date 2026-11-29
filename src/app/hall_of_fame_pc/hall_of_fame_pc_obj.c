@@ -51,7 +51,7 @@ static void HallOfFamePCObj_FreeChars(HallOfFamePCWork *wk, u32 id);
 static void HallOfFamePCObj_FreePalette(HallOfFamePCWork *wk, u32 id);
 static void HallOfFamePCObj_FreeCellAnims(HallOfFamePCWork *wk, u32 id);
 static void HallOfFamePCObj_FreeResources(HallOfFamePCWork *wk);
-static ClActor *HallOfFamePCObj_AddActor(HallOfFamePCWork *wk, const HallOfFamePCObjSetup *setup);
+static CellActor *HallOfFamePCObj_AddActor(HallOfFamePCWork *wk, const HallOfFamePCObjSetup *setup);
 static void HallOfFamePCObj_AddButtons(HallOfFamePCWork *wk);
 static void HallOfFamePCObj_DeleteActor(HallOfFamePCWork *wk, u32 id);
 static void HallOfFamePCObj_DeleteActors(HallOfFamePCWork *wk);
@@ -228,7 +228,7 @@ static void HallOfFamePCObj_FreeResources(HallOfFamePCWork *wk) {
     }
 }
 
-static ClActor *HallOfFamePCObj_AddActor(HallOfFamePCWork *wk, const HallOfFamePCObjSetup *setup) {
+static CellActor *HallOfFamePCObj_AddActor(HallOfFamePCWork *wk, const HallOfFamePCObjSetup *setup) {
     return ClActor_Create(wk->unit, wk->chars[setup->chars], wk->palettes[setup->palette],
                           wk->cellAnims[setup->cellAnims], &setup->setup, setup->surface, HEAPID_HALL_OF_FAME_PC);
 }
@@ -272,7 +272,7 @@ void HallOfFamePCObj_LoadPokemon(HallOfFamePCWork *wk) {
     HallOfFamePCTeam *team;
     HallOfFamePokemon *poke;
     HallOfFamePCObjSetup setup;
-    ClActor **actor;
+    CellActor **actor;
     BOOL rare;
     u32 i;
     u16 id;

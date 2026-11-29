@@ -20,7 +20,7 @@ typedef struct {
     u16 percentSequence;
 } PercentageResources;
 
-Percentage *Percentage_Create(HeapID heapId, const PercentageResources *resources, ClActUnit *unit);
+Percentage *Percentage_Create(HeapID heapId, const PercentageResources *resources, CellActorUnit *unit);
 void Percentage_Delete(Percentage *percentage);
 // The position of the percent sign; the digits are above it, to its right
 void Percentage_SetPos(Percentage *percentage, int x, int y);

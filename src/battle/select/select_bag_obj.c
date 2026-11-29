@@ -35,9 +35,9 @@ static void BBagObj_LoadItemIcon(BBagWork *wk, u16 item, u32 chars, u32 row);
 static void BBagObj_LoadItemIconPalette(BBagWork *wk, u16 item, u32 row);
 static void BBagObj_LoadGaugeRes(BBagWork *wk);
 static void BBagObj_LoadCursorRes(BBagWork *wk);
-static ClActor *BBagObj_CreateActor(BBagWork *wk, const BBagActorSetup *data);
+static CellActor *BBagObj_CreateActor(BBagWork *wk, const BBagActorSetup *data);
 static void BBagObj_CreateActors(BBagWork *wk);
-static void BBagObj_ShowAt(ClActor *actor, const ClActorPos *pos);
+static void BBagObj_ShowAt(CellActor *actor, const ClActorPos *pos);
 static void BBagObj_ShowPockets(BBagWork *wk);
 static void BBagObj_ShowItemList(BBagWork *wk);
 static void BBagObj_ShowItem(BBagWork *wk);
@@ -242,7 +242,7 @@ static void BBagObj_LoadCursorRes(BBagWork *wk) {
     GFL_ArcToolFree(arc);
 }
 
-static ClActor *BBagObj_CreateActor(BBagWork *wk, const BBagActorSetup *data) {
+static CellActor *BBagObj_CreateActor(BBagWork *wk, const BBagActorSetup *data) {
     ClActorSetup setup;
 
     setup.x = 0;
@@ -289,7 +289,7 @@ void BBagObj_Exit(BBagWork *wk) {
     ClActUnit_Delete(wk->actorUnit);
 }
 
-static void BBagObj_ShowAt(ClActor *actor, const ClActorPos *pos) {
+static void BBagObj_ShowAt(CellActor *actor, const ClActorPos *pos) {
     ClActor_SetVisible(actor, TRUE);
     ClActor_SetSurfacePos(actor, pos, CLACT_SURFACE_SUB);
 }

@@ -28,7 +28,7 @@ typedef struct {
 } TwoChoiceMenuFlash;
 
 TwoChoiceMenu *TwoChoiceMenu_Create(HeapID heapId, u32 textBg, u32 priority, u32 palette, u8 objPalette,
-                                    ClActUnit *unit, Font *font, PrintQueue *queue, u32 a8) {
+                                    CellActorUnit *unit, Font *font, PrintQueue *queue, u32 a8) {
     TwoChoiceMenu *menu = GFL_HeapAllocate(heapId, sizeof(TwoChoiceMenu), FALSE, "yesno_menu.c", 211);
     ArcTool *arc;
     void *file;

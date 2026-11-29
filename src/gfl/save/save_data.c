@@ -22,7 +22,7 @@ struct SaveDataTable {
     u32 extraSize;
 };
 
-static u32 getSizeSaveTblBlk(SaveDataTable *svdt, u32 id);
+static u32 getSizeSaveTableBlk(SaveDataTable *svdt, u32 id);
 static void SaveData_BuildTable(SaveDataTable *svdt, u32 blockFooterSize);
 
 SaveDataTable *SaveData_InitTable(HeapID heapId, const SaveBlockDef *table, u32 count, u32 saveareaSize, u32 footerSize,
@@ -59,7 +59,7 @@ void runSaveBlkInitializers(void *data, SaveDataTable *svdt) {
     }
 }
 
-static u32 getSizeSaveTblBlk(SaveDataTable *svdt, u32 id) {
+static u32 getSizeSaveTableBlk(SaveDataTable *svdt, u32 id) {
     const SaveBlockDef *table = svdt->table;
 
     GFL_ASSERT(id < svdt->table_max);
@@ -80,7 +80,7 @@ static void SaveData_BuildTable(SaveDataTable *svdt, u32 blockFooterSize) {
         GFL_ASSERT(table[i].gmdataID == i);
         block = &blocks[i];
         blocks[i].gmdataID = table[i].gmdataID;
-        block->size = getSizeSaveTblBlk(svdt, i);
+        block->size = getSizeSaveTableBlk(svdt, i);
         block->offset = offset;
         size = blockFooterSize + block->size;
         offset += size + ((u8)size != 0 ? 0x100 - (u8)size : 0);

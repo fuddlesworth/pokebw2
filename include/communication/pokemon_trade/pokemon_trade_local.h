@@ -165,7 +165,7 @@ typedef struct {
 typedef struct {
     UIObjRes res;
     BOOL loaded;
-    ClActor *icons[8];
+    CellActor *icons[8];
 } TradeMarkIcons;
 
 // A cubic Bézier curve that a point follows over a number of frames: the point, the curve's four control points, and
@@ -319,14 +319,14 @@ struct PokemonTradeWork {
     // The icons of the summary's markings and of its rare and Pokérus flags
     TradeMarkIcons markIcons;
     TouchBar *touchBar;
-    ClActUnit *clactUnit;
+    CellActorUnit *clactUnit;
     TCB *vblankTcb;
     // The Pokémon icons of the twelve columns of the strip that are set up, five to a column: their characters, their
     // sprites and the cursors under them
     u32 iconChars[12][5];
     u8 paddingABC[0x4];
-    ClActor *icons[12][5];
-    ClActor *iconCursors[12][5];
+    CellActor *icons[12][5];
+    CellActor *iconCursors[12][5];
     // What each icon shows, to redraw it only when that changes, and the column of the strip it is in, or 0xff
     u16 iconSpecies[12][5];
     u8 iconForms[12][5];
@@ -337,9 +337,9 @@ struct PokemonTradeWork {
     u8 iconMarked[12][5];
     // The save between the two machines
     NetSave *netSave;
-    ClActor *actors[10];
+    CellActor *actors[10];
     // The cursor over a box of the box list, and whether its animation has ended
-    ClActor *boxCursor;
+    CellActor *boxCursor;
     u8 paddingF28[0x4];
     int timer;
     u8 paddingF30[0x4];
@@ -351,7 +351,7 @@ struct PokemonTradeWork {
     // Whether the held icon has moved from where it was picked up
     u32 heldMoved;
     // The Pokémon icon held by the stylus, where it was picked up and the stylus's offset from it
-    ClActor *heldIcon;
+    CellActor *heldIcon;
     ClActorPos heldPos;
     s16 heldOffsetX;
     s16 heldOffsetY;
@@ -378,12 +378,12 @@ struct PokemonTradeWork {
     int negoSlot[2][3];
     int negoBox[2][3];
     // The cursor over the panels of a negotiation
-    ClActor *negoCursor;
+    CellActor *negoCursor;
     PartyPkm *negoPkm[2][3];
     // Whether each Pokémon a player offers in a negotiation is from the party
     u32 negoInParty[2][3];
     // The icons of the Pokémon each player offers in a negotiation, and their characters
-    ClActor *negoIcons[2][3];
+    CellActor *negoIcons[2][3];
     u32 negoIconChars[2][3];
     // Never created, only freed with the panels of a negotiation
     BmpWin *offerListWindows[4];
@@ -422,11 +422,11 @@ struct PokemonTradeWork {
     void *savedObjPalette;
     void *savedBGPalette;
     // The stamps a negotiation's players send: for each side its balloon and then its stamp, and the four buttons
-    ClActor *stamps[4];
-    ClActor *stampButtons[4];
+    CellActor *stamps[4];
+    CellActor *stampButtons[4];
     // The panels of a negotiation, for each side the player's name and then the three Pokémon: their sprites,
     // resources and bitmaps
-    ClActor *negoPanels[8];
+    CellActor *negoPanels[8];
     u32 negoPanelPltt;
     u32 negoPanelCells;
     GFLBitmap *negoBitmaps[8];

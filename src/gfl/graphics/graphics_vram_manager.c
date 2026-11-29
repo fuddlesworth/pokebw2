@@ -47,7 +47,7 @@ static const VRAMBankSize sVRAMBankSizes[] = {
 
 // clang-format on
 
-u32 GFL_VRAMManagerCalcBankSizeBytes(u32 banks) {
+u32 GFL_VRAMManagerCalculationBankSizeBytes(u32 banks) {
     u32 i;
     u32 sizeKB = 0;
 
@@ -61,9 +61,9 @@ u32 GFL_VRAMManagerCalcBankSizeBytes(u32 banks) {
 
 VRAMMan *GFL_VRAMManagerCreate(HeapID heapId, u32 type, u32 banks, u32 offset, u32 objMode) {
     VRAMMan *man = GFL_HeapAllocate(heapId, sizeof(VRAMMan), FALSE, "vman.c", 122);
-    u32 size = GFL_VRAMManagerCalcBankSizeBytes(banks) - offset;
+    u32 size = GFL_VRAMManagerCalculationBankSizeBytes(banks) - offset;
 
-    if (type == VMAN_TYPE_OBJ) {
+    if (type == VRAM_MANAGER_TYPE_OBJ) {
         man->blockSize = GFL_VRAMManagerGetObjTileMappingBoundary(objMode);
     } else {
         man->blockSize = 0x20;
@@ -110,7 +110,7 @@ BOOL GFL_VRAMManagerAlloc(VRAMMan *man, u32 size, VRAMAlloc *alloc) {
         blocks++;
     }
     pos = GFL_AreaManAllocDefault(man->areaMan, blocks);
-    if (pos != AREAMAN_FAIL) {
+    if (pos != AREA_MANAGER_FAIL) {
         alloc->pos = pos;
         alloc->size = blocks;
         return TRUE;

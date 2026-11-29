@@ -92,8 +92,8 @@ typedef struct {
     PrintQueue *printQueue;
     // The names of the list's items
     StrBuf *names[POKEDEX_LIST_SPECIES_COUNT];
-    ClActUnit *actorUnit;
-    ClActor *actors[POKEDEX_LIST_OBJ_COUNT];
+    CellActorUnit *actorUnit;
+    CellActor *actors[POKEDEX_LIST_OBJ_COUNT];
     u32 charRes[POKEDEX_LIST_CHAR_RES_COUNT];
     u32 paletteRes[POKEDEX_LIST_PALETTE_RES_COUNT];
     u32 cellRes[POKEDEX_LIST_CELL_RES_COUNT];

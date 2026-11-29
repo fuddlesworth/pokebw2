@@ -101,9 +101,9 @@ typedef struct {
 
 typedef struct {
     u16 heapId;
-    ClActUnit *unit;
+    CellActorUnit *unit;
     u8 unk08[0x90];
-    ClActor *actors[TRCARD_ACTOR_COUNT];
+    CellActor *actors[TRCARD_ACTOR_COUNT];
     // The card's own, and the touch bar's common ones
     TrainerCardObjRes res[2];
 } TrainerCardObjWork;
