@@ -46,8 +46,8 @@ enum {
 // The actors
 enum {
     // The first scene's: the Pokémon's front and back, the name plates and the flash
-    HALL_OF_FAME_DEMO_OBJ_POKE_FRONT,
-    HALL_OF_FAME_DEMO_OBJ_POKE_BACK,
+    HALL_OF_FAME_DEMO_OBJ_POKEMON_FRONT,
+    HALL_OF_FAME_DEMO_OBJ_POKEMON_BACK,
     HALL_OF_FAME_DEMO_OBJ_PLATE_TITLE,
     HALL_OF_FAME_DEMO_OBJ_PLATE_NAME,
     HALL_OF_FAME_DEMO_OBJ_FLASH,
@@ -62,29 +62,29 @@ enum {
 
 // The actors' resources
 enum {
-    HALL_OF_FAME_DEMO_CHR_POKE_FRONT,
-    HALL_OF_FAME_DEMO_CHR_POKE_BACK,
-    HALL_OF_FAME_DEMO_CHR_OBJ,
-    HALL_OF_FAME_DEMO_CHR_TRAINER_MAIN,
-    HALL_OF_FAME_DEMO_CHR_TRAINER_SUB,
-    HALL_OF_FAME_DEMO_CHR_OBJ_SUB,
-    HALL_OF_FAME_DEMO_CHR_COUNT,
+    HALL_OF_FAME_DEMO_CHARACTER_POKEMON_FRONT,
+    HALL_OF_FAME_DEMO_CHARACTER_POKEMON_BACK,
+    HALL_OF_FAME_DEMO_CHARACTER_OBJ,
+    HALL_OF_FAME_DEMO_CHARACTER_TRAINER_MAIN,
+    HALL_OF_FAME_DEMO_CHARACTER_TRAINER_SUB,
+    HALL_OF_FAME_DEMO_CHARACTER_OBJ_SUB,
+    HALL_OF_FAME_DEMO_CHARACTER_COUNT,
 };
 
 enum {
-    HALL_OF_FAME_DEMO_PAL_POKE_FRONT,
-    HALL_OF_FAME_DEMO_PAL_POKE_BACK,
-    HALL_OF_FAME_DEMO_PAL_OBJ,
-    HALL_OF_FAME_DEMO_PAL_FONT,
-    HALL_OF_FAME_DEMO_PAL_TRAINER_MAIN,
-    HALL_OF_FAME_DEMO_PAL_TRAINER_SUB,
-    HALL_OF_FAME_DEMO_PAL_OBJ_SUB,
-    HALL_OF_FAME_DEMO_PAL_COUNT,
+    HALL_OF_FAME_DEMO_PALETTE_POKEMON_FRONT,
+    HALL_OF_FAME_DEMO_PALETTE_POKEMON_BACK,
+    HALL_OF_FAME_DEMO_PALETTE_OBJ,
+    HALL_OF_FAME_DEMO_PALETTE_FONT,
+    HALL_OF_FAME_DEMO_PALETTE_TRAINER_MAIN,
+    HALL_OF_FAME_DEMO_PALETTE_TRAINER_SUB,
+    HALL_OF_FAME_DEMO_PALETTE_OBJ_SUB,
+    HALL_OF_FAME_DEMO_PALETTE_COUNT,
 };
 
 enum {
-    HALL_OF_FAME_DEMO_CEL_POKE_FRONT,
-    HALL_OF_FAME_DEMO_CEL_POKE_BACK,
+    HALL_OF_FAME_DEMO_CEL_POKEMON_FRONT,
+    HALL_OF_FAME_DEMO_CEL_POKEMON_BACK,
     HALL_OF_FAME_DEMO_CEL_OBJ,
     HALL_OF_FAME_DEMO_CEL_TRAINER_MAIN,
     HALL_OF_FAME_DEMO_CEL_TRAINER_SUB,
@@ -109,7 +109,7 @@ enum {
 };
 
 #define HALL_OF_FAME_DEMO_PTC_WORK_SIZE 0x4800
-#define HALL_OF_FAME_DEMO_POKE_MAX 6
+#define HALL_OF_FAME_DEMO_POKEMON_MAX 6
 // The steps of a shake, after which the actor is back in place
 #define HALL_OF_FAME_DEMO_SHAKE_COUNT 8
 
@@ -130,7 +130,7 @@ typedef struct {
     MULTI_CELL_SPRITE *mcss;
     G3DCamera *camera;
     // Set once the Pokémon's animation has played to its end
-    BOOL mcssAnmEnd;
+    BOOL multiCellSpriteAnimEnd;
     ParticleSystem *ptc[HALL_OF_FAME_DEMO_PTC_COUNT];
     u8 ptcWork[HALL_OF_FAME_DEMO_PTC_COUNT][HALL_OF_FAME_DEMO_PTC_WORK_SIZE];
     Font *font;
@@ -140,14 +140,14 @@ typedef struct {
     StrBuf *strbuf;
     CellActorUnit *clUnit;
     CellActor *clact[HALL_OF_FAME_DEMO_OBJ_COUNT];
-    u32 chrRes[HALL_OF_FAME_DEMO_CHR_COUNT];
-    u32 palRes[HALL_OF_FAME_DEMO_PAL_COUNT];
-    u32 celRes[HALL_OF_FAME_DEMO_CEL_COUNT];
+    u32 chrRes[HALL_OF_FAME_DEMO_CHARACTER_COUNT];
+    u32 palRes[HALL_OF_FAME_DEMO_PALETTE_COUNT];
+    u32 celResource[HALL_OF_FAME_DEMO_CEL_COUNT];
     CellActorRenderer *renderer;
     BmpOamSys *bmpOam;
     HallOfFameDemoFontOam fontOam[HALL_OF_FAME_DEMO_FOAM_COUNT];
     // The team's Pokémon that are not Eggs, and the one being shown
-    PartyPkm *mons[HALL_OF_FAME_DEMO_POKE_MAX];
+    PartyPkm *mons[HALL_OF_FAME_DEMO_POKEMON_MAX];
     u16 species;
     u16 type;
     u8 form;
@@ -180,13 +180,13 @@ void HallOfFameDemoMain_InitBg2nd(void);
 void HallOfFameDemoMain_ExitBg2nd(void);
 void HallOfFameDemoMain_LoadBg(void);
 void HallOfFameDemoMain_SetBlendAlpha(void);
-void HallOfFameDemoMain_InitMsg(HallOfFameDemoWork *wk);
-void HallOfFameDemoMain_ExitMsg(HallOfFameDemoWork *wk);
+void HallOfFameDemoMain_InitMessage(HallOfFameDemoWork *wk);
+void HallOfFameDemoMain_ExitMessage(HallOfFameDemoWork *wk);
 void HallOfFameDemoMain_InitSound(HallOfFameDemoWork *wk);
 void HallOfFameDemoMain_ExitSound(HallOfFameDemoWork *wk);
-void HallOfFameDemoMain_GetPokeMax(HallOfFameDemoWork *wk);
-void HallOfFameDemoMain_GetPokeData(HallOfFameDemoWork *wk);
-void HallOfFameDemoMain_LoadPokeVoice(HallOfFameDemoWork *wk);
+void HallOfFameDemoMain_GetPokemonMax(HallOfFameDemoWork *wk);
+void HallOfFameDemoMain_GetPokemonData(HallOfFameDemoWork *wk);
+void HallOfFameDemoMain_LoadPokemonVoice(HallOfFameDemoWork *wk);
 void HallOfFameDemoMain_Init3D(HallOfFameDemoWork *wk);
 void HallOfFameDemoMain_Exit3D(HallOfFameDemoWork *wk);
 void HallOfFameDemoMain_Main3D(HallOfFameDemoWork *wk);
@@ -201,11 +201,11 @@ void HallOfFameDemoMain_SetTypeParticle(HallOfFameDemoWork *wk, u32 id);
 void HallOfFameDemoMain_CreateNameParticle(HallOfFameDemoWork *wk);
 void HallOfFameDemoMain_DeleteNameParticle(HallOfFameDemoWork *wk);
 void HallOfFameDemoMain_SetNameParticle(HallOfFameDemoWork *wk, u32 id);
-void HallOfFameDemoMain_InitMcss(HallOfFameDemoWork *wk);
-void HallOfFameDemoMain_ExitMcss(HallOfFameDemoWork *wk);
-void HallOfFameDemoMain_AddMcss(HallOfFameDemoWork *wk);
-void HallOfFameDemoMain_DelMcss(HallOfFameDemoWork *wk);
-void HallOfFameDemoMain_MoveMcss(HallOfFameDemoWork *wk, s32 move);
-void HallOfFameDemoMain_SetMcssCallBack(HallOfFameDemoWork *wk);
+void HallOfFameDemoMain_InitMultiCellSprite(HallOfFameDemoWork *wk);
+void HallOfFameDemoMain_ExitMultiCellSprite(HallOfFameDemoWork *wk);
+void HallOfFameDemoMain_AddMultiCellSprite(HallOfFameDemoWork *wk);
+void HallOfFameDemoMain_DelMultiCellSprite(HallOfFameDemoWork *wk);
+void HallOfFameDemoMain_MoveMultiCellSprite(HallOfFameDemoWork *wk, s32 move);
+void HallOfFameDemoMain_SetMultiCellSpriteCallBack(HallOfFameDemoWork *wk);
 
 #endif // POKEBW2_DEMO_HALL_OF_FAME_HALL_OF_FAME_MAIN_H

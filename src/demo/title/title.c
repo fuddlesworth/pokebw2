@@ -79,7 +79,7 @@ enum {
     NEXT_START_MENU,
     NEXT_NONE,
     NEXT_DELETE_SAVE,
-    NEXT_MIC_TEST,
+    NEXT_MICROPHONE_TEST,
 };
 
 enum {
@@ -94,7 +94,7 @@ typedef struct {
     // The display capture's blend factors, out of 16, for the new frame and the last
     s16 captureEva;
     s16 captureEvb;
-} TitleSys;
+} TitleSystem;
 
 typedef struct {
     BmpWin *window;
@@ -131,7 +131,7 @@ typedef struct {
     u16 state;
     u16 heapId;
     u32 next;
-    TitleSys sys;
+    TitleSystem sys;
     TitleBG bg;
     TitleG3D g3d;
     TitleObj obj;
@@ -149,11 +149,11 @@ static void Title_HandleInput(TitleWork *wk);
 static void Title_ResetDisplay(void);
 static void Title_SetBanks(void);
 static void Title_Update(TitleWork *wk);
-static void TitleSys_VBlank(TCB *tcb, void *data);
-static void TitleSys_Init(TitleSys *sys, HeapID heapId);
-static void TitleSys_Update(TitleSys *sys, HeapID heapId);
-static void TitleSys_Free(TitleSys *sys);
-static void TitleSys_SetCaptureBlend(TitleSys *sys, s16 eva, s16 evb);
+static void TitleSystem_VBlank(TCB *tcb, void *data);
+static void TitleSystem_Init(TitleSystem *sys, HeapID heapId);
+static void TitleSystem_Update(TitleSystem *sys, HeapID heapId);
+static void TitleSystem_Free(TitleSystem *sys);
+static void TitleSystem_SetCaptureBlend(TitleSystem *sys, s16 eva, s16 evb);
 static void TitleBG_Init(TitleBG *bg, HeapID heapId);
 static void TitleBG_Update(TitleBG *bg, HeapID heapId);
 static void TitleBG_Free(TitleBG *bg);
@@ -360,7 +360,7 @@ static void Title_HandleInput(TitleWork *wk) {
         GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, FALSE);
         GFL_FadeSet(FADE_ENGINE_A_WHITE | FADE_ENGINE_B_WHITE, 16, 0, 3);
         GFL_SndStreamFadeStop(4);
-        TitleSys_SetCaptureBlend(&wk->sys, 8, 8);
+        TitleSystem_SetCaptureBlend(&wk->sys, 8, 8);
         return;
     }
     if (GCTX_HIDGetHeldKeys() == DELETE_SAVE_KEYS) {
@@ -369,7 +369,7 @@ static void Title_HandleInput(TitleWork *wk) {
         return;
     }
     if (GCTX_HIDGetHeldKeys() == MIC_TEST_KEYS) {
-        wk->next = NEXT_MIC_TEST;
+        wk->next = NEXT_MICROPHONE_TEST;
         wk->state = STATE_FADE_OUT;
     }
 }
@@ -385,7 +385,7 @@ static BOOL Title_Main(GameProc *proc, u32 *state, void *param, void *work) {
         wk->state = STATE_INIT;
         break;
     case STATE_INIT:
-        TitleSys_Init(&wk->sys, wk->heapId);
+        TitleSystem_Init(&wk->sys, wk->heapId);
         TitleBG_Init(&wk->bg, wk->heapId);
         TitleG3D_Init(&wk->g3d, wk->heapId);
         TitleObj_Init(&wk->obj, wk->heapId);
@@ -429,7 +429,7 @@ static BOOL Title_Main(GameProc *proc, u32 *state, void *param, void *work) {
         TitleObj_Free(&wk->obj);
         TitleG3D_Free(&wk->g3d);
         TitleBG_Free(&wk->bg);
-        TitleSys_Free(&wk->sys);
+        TitleSystem_Free(&wk->sys);
         return TRUE;
     case STATE_END:
         return TRUE;
@@ -448,7 +448,7 @@ static BOOL Title_Exit(GameProc *proc, u32 *state, void *param, void *work) {
         GCTX_ProcMgrReplaceProc(OVERLAY_ID(162), &START_MENU_PROC_FUNCTIONS, NULL);
     } else if (next == NEXT_DELETE_SAVE) {
         GCTX_ProcMgrReplaceProc(OVERLAY_ID(162), &DELETE_SAVE_PROC_FUNCTIONS, NULL);
-    } else if (next == NEXT_MIC_TEST) {
+    } else if (next == NEXT_MICROPHONE_TEST) {
         GCTX_ProcMgrReplaceProc(OVERLAY_ID(253), &MIC_TEST_PROC_FUNCTIONS, NULL);
     }
     return TRUE;
@@ -476,7 +476,7 @@ static void Title_Update(TitleWork *wk) {
     s32 frames = vblankCount - wk->vblankCount;
 
     wk->vblankCount = vblankCount;
-    TitleSys_Update(&wk->sys, wk->heapId);
+    TitleSystem_Update(&wk->sys, wk->heapId);
     TitleBG_Update(&wk->bg, wk->heapId);
     do {
         TitleG3D_StepCurve(&wk->g3d, wk->heapId);
@@ -485,32 +485,32 @@ static void Title_Update(TitleWork *wk) {
     TitleObj_Update(&wk->obj, wk->heapId);
 }
 
-static void TitleSys_VBlank(TCB *tcb, void *data) {
-    TitleSys *sys = data;
+static void TitleSystem_VBlank(TCB *tcb, void *data) {
+    TitleSystem *sys = data;
 
     ClActSys_VBlank();
     GX_SetCapture(GX_CAPTURE_SIZE_256x192, GX_CAPTURE_MODE_AB, GX_CAPTURE_SRCA_2D3D, GX_CAPTURE_SRCB_VRAM_0x00000,
                   GX_CAPTURE_DEST_VRAM_D_0x00000, sys->captureEva, sys->captureEvb);
 }
 
-static void TitleSys_Init(TitleSys *sys, HeapID heapId) {
+static void TitleSystem_Init(TitleSystem *sys, HeapID heapId) {
     GFL_BGSysCreate(heapId);
     BmpWin_InitAllocator(heapId);
     GFL_G3DSysCreate(FALSE, 2, 0, 2, 0x1000, heapId, NULL);
     GFL_TextRndInitColorIndexLUT();
     sys->tcbManager = GFL_TCBExMgrCreate(heapId, heapId, 4, 32);
-    sys->vblankTask = GFL_VBlankTCBAdd(TitleSys_VBlank, sys, 5);
+    sys->vblankTask = GFL_VBlankTCBAdd(TitleSystem_VBlank, sys, 5);
     GFL_BGSysSetDisplayLayout(GX_DISP_SELECT_SUB_MAIN);
     GFL_BGSysEnableEngines();
     sys->captureEva = 12;
     sys->captureEvb = 4;
 }
 
-static void TitleSys_Update(TitleSys *sys, HeapID heapId) {
+static void TitleSystem_Update(TitleSystem *sys, HeapID heapId) {
     GFL_TCBExMgrUpdate(sys->tcbManager);
 }
 
-static void TitleSys_Free(TitleSys *sys) {
+static void TitleSystem_Free(TitleSystem *sys) {
     GFL_BGSysSetDisplayLayout(GX_DISP_SELECT_MAIN_SUB);
     GFL_BGSysEnableEngines();
     GFL_TCBRemove(sys->vblankTask);
@@ -520,7 +520,7 @@ static void TitleSys_Free(TitleSys *sys) {
     GFL_BGSysFree();
 }
 
-static void TitleSys_SetCaptureBlend(TitleSys *sys, s16 eva, s16 evb) {
+static void TitleSystem_SetCaptureBlend(TitleSystem *sys, s16 eva, s16 evb) {
     sys->captureEva = eva;
     sys->captureEvb = evb;
 }

@@ -22,17 +22,17 @@ typedef struct {
 
 typedef struct {
     CellActorUnit *unit;
-} IntroClAct;
+} IntroCellActor;
 
 typedef struct {
     G3DCamera *camera;
     G3DLight *light;
-} IntroG3dSys;
+} IntroG3dSystem;
 
 struct IntroGraphic {
     IntroBG bg;
-    IntroClAct clact;
-    IntroG3dSys g3d;
+    IntroCellActor clact;
+    IntroG3dSystem g3d;
     TCB *vblankTask;
 };
 
@@ -49,16 +49,16 @@ static void IntroBG_Free(IntroBG *bg);
 static void IntroBG_Update(IntroBG *bg);
 static void IntroBG_VBlank(IntroBG *bg);
 static void IntroBG_InitNamed(IntroBG *bg, HeapID heapId);
-static void IntroClAct_Init(IntroClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void IntroClAct_Free(IntroClAct *clact);
-static void IntroClAct_Update(IntroClAct *clact);
-static void IntroClAct_VBlank(IntroClAct *clact);
-static CellActorUnit *IntroClAct_GetUnit(IntroClAct *clact);
-static void IntroG3dSys_Init(IntroG3dSys *g3d, HeapID heapId);
-static void IntroG3dSys_InitNamed(IntroG3dSys *g3d, HeapID heapId);
-static void IntroG3dSys_Free(IntroG3dSys *g3d);
-static void IntroG3dSys_Begin(IntroG3dSys *g3d);
-static void IntroG3dSys_End(IntroG3dSys *g3d);
+static void IntroCellActor_Init(IntroCellActor *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void IntroCellActor_Free(IntroCellActor *clact);
+static void IntroCellActor_Update(IntroCellActor *clact);
+static void IntroCellActor_VBlank(IntroCellActor *clact);
+static CellActorUnit *IntroCellActor_GetUnit(IntroCellActor *clact);
+static void IntroG3dSystem_Init(IntroG3dSystem *g3d, HeapID heapId);
+static void IntroG3dSystem_InitNamed(IntroG3dSystem *g3d, HeapID heapId);
+static void IntroG3dSystem_Free(IntroG3dSystem *g3d);
+static void IntroG3dSystem_Begin(IntroG3dSystem *g3d);
+static void IntroG3dSystem_End(IntroG3dSystem *g3d);
 
 // clang-format off
 static const BGSysVRAMConfig sVRAMConfig = {
@@ -150,13 +150,13 @@ IntroGraphic *IntroGraphic_Create(u32 layout, u32 mode, HeapID heapId) {
     if (mode == INTRO_MODE_PLAYER_NAMED || mode == INTRO_MODE_RIVAL_NAMED) {
         GFL_BGSysSetVRAMBanks(&sVRAMConfigNamed);
         IntroBG_InitNamed(&graphic->bg, heapId);
-        IntroClAct_Init(&graphic->clact, &sVRAMConfig, heapId);
-        IntroG3dSys_InitNamed(&graphic->g3d, heapId);
+        IntroCellActor_Init(&graphic->clact, &sVRAMConfig, heapId);
+        IntroG3dSystem_InitNamed(&graphic->g3d, heapId);
     } else {
         GFL_BGSysSetVRAMBanks(&sVRAMConfig);
         IntroBG_Init(&graphic->bg, heapId);
-        IntroClAct_Init(&graphic->clact, &sVRAMConfig, heapId);
-        IntroG3dSys_Init(&graphic->g3d, heapId);
+        IntroCellActor_Init(&graphic->clact, &sVRAMConfig, heapId);
+        IntroG3dSystem_Init(&graphic->g3d, heapId);
     }
     GFL_TextRndInitColorIndexLUT();
     graphic->vblankTask = GFL_VBlankTCBAdd(IntroGraphic_VBlank, graphic, 0);
@@ -165,8 +165,8 @@ IntroGraphic *IntroGraphic_Create(u32 layout, u32 mode, HeapID heapId) {
 
 void IntroGraphic_Free(IntroGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
-    IntroG3dSys_Free(&graphic->g3d);
-    IntroClAct_Free(&graphic->clact);
+    IntroG3dSystem_Free(&graphic->g3d);
+    IntroCellActor_Free(&graphic->clact);
     IntroBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -178,27 +178,27 @@ void IntroGraphic_Free(IntroGraphic *graphic) {
 }
 
 void IntroGraphic_Update(IntroGraphic *graphic) {
-    IntroClAct_Update(&graphic->clact);
+    IntroCellActor_Update(&graphic->clact);
     IntroBG_Update(&graphic->bg);
 }
 
 void IntroGraphic_Begin3D(IntroGraphic *graphic) {
-    IntroG3dSys_Begin(&graphic->g3d);
+    IntroG3dSystem_Begin(&graphic->g3d);
 }
 
 void IntroGraphic_End3D(IntroGraphic *graphic) {
-    IntroG3dSys_End(&graphic->g3d);
+    IntroG3dSystem_End(&graphic->g3d);
 }
 
-CellActorUnit *IntroGraphic_GetClActUnit(IntroGraphic *graphic) {
-    return IntroClAct_GetUnit(&graphic->clact);
+CellActorUnit *IntroGraphic_GetCellActorUnit(IntroGraphic *graphic) {
+    return IntroCellActor_GetUnit(&graphic->clact);
 }
 
 static void IntroGraphic_VBlank(TCB *tcb, void *data) {
     IntroGraphic *graphic = data;
 
     IntroBG_VBlank(&graphic->bg);
-    IntroClAct_VBlank(&graphic->clact);
+    IntroCellActor_VBlank(&graphic->clact);
 }
 
 static void IntroBG_Init(IntroBG *bg, HeapID heapId) {
@@ -323,8 +323,8 @@ static void IntroBG_InitNamed(IntroBG *bg, HeapID heapId) {
     GFL_BGSysSetBGEnabled(6, TRUE);
 }
 
-static void IntroClAct_Init(IntroClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(IntroClAct));
+static void IntroCellActor_Init(IntroCellActor *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+    MI_CpuFill8(clact, 0, sizeof(IntroCellActor));
     ClActSys_Create(&sClActSetup, vramConfig, heapId);
     clact->unit = ClActUnit_Create(128, 0, heapId);
     ClActUnit_UseSystemRenderer(clact->unit);
@@ -332,21 +332,21 @@ static void IntroClAct_Init(IntroClAct *clact, const BGSysVRAMConfig *vramConfig
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void IntroClAct_Free(IntroClAct *clact) {
+static void IntroCellActor_Free(IntroCellActor *clact) {
     ClActUnit_Delete(clact->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(IntroClAct));
+    MI_CpuFill8(clact, 0, sizeof(IntroCellActor));
 }
 
-static void IntroClAct_Update(IntroClAct *clact) {
+static void IntroCellActor_Update(IntroCellActor *clact) {
     ClActSys_Draw();
 }
 
-static void IntroClAct_VBlank(IntroClAct *clact) {
+static void IntroCellActor_VBlank(IntroCellActor *clact) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *IntroClAct_GetUnit(IntroClAct *clact) {
+static CellActorUnit *IntroCellActor_GetUnit(IntroCellActor *clact) {
     return clact->unit;
 }
 
@@ -370,7 +370,7 @@ static const LightSetup sLightSetupsNamed[] = {
 
 static const LightSetupList sLightSetupListNamed = { sLightSetupsNamed, NELEMS(sLightSetupsNamed) };
 
-static void IntroG3dSys_Init(IntroG3dSys *g3d, HeapID heapId) {
+static void IntroG3dSystem_Init(IntroG3dSystem *g3d, HeapID heapId) {
     fx32 far;
     fx32 near;
 
@@ -387,7 +387,7 @@ static void IntroG3dSys_Init(IntroG3dSys *g3d, HeapID heapId) {
     GFL_G3DLightFlush(g3d->light);
 }
 
-static void IntroG3dSys_InitNamed(IntroG3dSys *g3d, HeapID heapId) {
+static void IntroG3dSystem_InitNamed(IntroG3dSystem *g3d, HeapID heapId) {
     fx32 far;
     fx32 near;
 
@@ -403,18 +403,18 @@ static void IntroG3dSys_InitNamed(IntroG3dSys *g3d, HeapID heapId) {
     GFL_G3DLightFlush(g3d->light);
 }
 
-static void IntroG3dSys_Free(IntroG3dSys *g3d) {
+static void IntroG3dSystem_Free(IntroG3dSystem *g3d) {
     GFL_G3DLightFree(g3d->light);
     GFL_G3DCameraFree(g3d->camera);
     GFL_G3DSysFree();
 }
 
-static void IntroG3dSys_Begin(IntroG3dSys *g3d) {
+static void IntroG3dSystem_Begin(IntroG3dSystem *g3d) {
     GFL_G3DCameraFlush(g3d->camera);
     GFL_G3DSysReset();
     GFL_G3DSysMtxViewFlush();
 }
 
-static void IntroG3dSys_End(IntroG3dSys *g3d) {
+static void IntroG3dSystem_End(IntroG3dSystem *g3d) {
     GFL_G3DSysReqSwapBuffers();
 }

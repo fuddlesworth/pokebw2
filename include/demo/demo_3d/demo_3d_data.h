@@ -14,33 +14,33 @@
 
 // The commands of demo3d_cmd.c, in the order of its table
 enum {
-    DEMO3D_CMD_NONE,
-    DEMO3D_CMD_SE_PLAY,
-    DEMO3D_CMD_SE_STOP,
-    DEMO3D_CMD_SE_VOLUME_FADE,
-    DEMO3D_CMD_SE_PAN_FADE,
-    DEMO3D_CMD_SE_PITCH_FADE,
-    DEMO3D_CMD_BGM_PLAY,
-    DEMO3D_CMD_BGM_STOP,
-    DEMO3D_CMD_BGM_FADE,
-    DEMO3D_CMD_BGM_CHANGE,
-    DEMO3D_CMD_BRIGHTNESS_FADE,
-    DEMO3D_CMD_FLASH,
-    DEMO3D_CMD_LIGHT_COLOR,
-    DEMO3D_CMD_LIGHT_VECTOR,
-    DEMO3D_CMD_MESSAGE,
-    DEMO3D_CMD_TELOP,
-    DEMO3D_CMD_CAPTURE_START,
-    DEMO3D_CMD_CAPTURE_END,
-    DEMO3D_CMD_CAMERA,
-    DEMO3D_CMD_END,
-    DEMO3D_CMD_COUNT = DEMO3D_CMD_END
+    DEMO3D_COMMAND_NONE,
+    DEMO3D_COMMAND_SE_PLAY,
+    DEMO3D_COMMAND_SE_STOP,
+    DEMO3D_COMMAND_SE_VOLUME_FADE,
+    DEMO3D_COMMAND_SE_PAN_FADE,
+    DEMO3D_COMMAND_SE_PITCH_FADE,
+    DEMO3D_COMMAND_BGM_PLAY,
+    DEMO3D_COMMAND_BGM_STOP,
+    DEMO3D_COMMAND_BGM_FADE,
+    DEMO3D_COMMAND_BGM_CHANGE,
+    DEMO3D_COMMAND_BRIGHTNESS_FADE,
+    DEMO3D_COMMAND_FLASH,
+    DEMO3D_COMMAND_LIGHT_COLOR,
+    DEMO3D_COMMAND_LIGHT_VECTOR,
+    DEMO3D_COMMAND_MESSAGE,
+    DEMO3D_COMMAND_TELOP,
+    DEMO3D_COMMAND_CAPTURE_START,
+    DEMO3D_COMMAND_CAPTURE_END,
+    DEMO3D_COMMAND_CAMERA,
+    DEMO3D_COMMAND_END,
+    DEMO3D_COMMAND_COUNT = DEMO3D_COMMAND_END
 };
 
 // The frame of a command that runs when the demo starts, whatever frame it starts at
-#define DEMO3D_CMD_FRAME_START (-1)
-#define DEMO3D_CMD_PARAM_COUNT 8
-// DEMO3D_CMD_TELOP's version for a picture that both versions show
+#define DEMO3D_COMMAND_FRAME_START (-1)
+#define DEMO3D_COMMAND_PARAM_COUNT 8
+// DEMO3D_COMMAND_TELOP's version for a picture that both versions show
 #define DEMO3D_TELOP_ANY_VERSION 0xff
 
 // What picks one of a model's variants
@@ -51,7 +51,7 @@ enum {
     DEMO3D_UNIT_BY_SEASON,
 };
 
-// How DEMO3D_CMD_BGM_CHANGE changes the BGM once the old one has faded out
+// How DEMO3D_COMMAND_BGM_CHANGE changes the BGM once the old one has faded out
 enum {
     DEMO3D_BGM_CHANGE_NOW,
     DEMO3D_BGM_CHANGE_STOP,
@@ -64,8 +64,8 @@ typedef struct {
     u32 type;
     // In frames of the camera's animation
     s32 frame;
-    s32 params[DEMO3D_CMD_PARAM_COUNT];
-} Demo3DCmd;
+    s32 params[DEMO3D_COMMAND_PARAM_COUNT];
+} Demo3DCommand;
 
 // A model's files in ARCID_DEMO3D_RESOURCE: the model and then its animations
 typedef struct {
@@ -155,8 +155,8 @@ void Demo3DData_SetSceneSetup(G3DSceneSetup *setup, const Demo3DSceneParam *para
 fx32 Demo3DData_GetFrameStep(u32 demoId);
 BOOL Demo3DData_IsDual3D(u32 demoId);
 void Demo3DData_GetFadeParams(u32 demoId, u8 fadeOut, u8 *white, u8 *frames);
-const Demo3DCmd *Demo3DData_GetCmds(u32 demoId);
+const Demo3DCommand *Demo3DData_GetCmds(u32 demoId);
 // The commands that run when the demo ends
-const Demo3DCmd *Demo3DData_GetEndCmds(u32 demoId);
+const Demo3DCommand *Demo3DData_GetEndCmds(u32 demoId);
 
 #endif // POKEBW2_DEMO_DEMO_3D_DEMO_3D_DATA_H

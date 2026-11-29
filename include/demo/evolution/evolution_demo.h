@@ -38,7 +38,7 @@ void EvolutionDemoGraphic_Free(EvolutionDemoGraphic *graphic);
 void EvolutionDemoGraphic_Update(EvolutionDemoGraphic *graphic);
 void EvolutionDemoGraphic_Begin3D(EvolutionDemoGraphic *graphic);
 void EvolutionDemoGraphic_End3D(EvolutionDemoGraphic *graphic);
-CellActorUnit *EvolutionDemoGraphic_GetClActUnit(EvolutionDemoGraphic *graphic);
+CellActorUnit *EvolutionDemoGraphic_GetCellActorUnit(EvolutionDemoGraphic *graphic);
 // Creates and frees the BGs of the sub screen
 void EvolutionDemoGraphic_InitSubBG(EvolutionDemoGraphic *graphic);
 void EvolutionDemoGraphic_FreeSubBG(EvolutionDemoGraphic *graphic);

@@ -70,11 +70,11 @@
 // The steps of the staff roll
 enum {
     SEQ_INIT,
-    SEQ_WAIT_WIPE,
+    SEQUENCE_WAIT_WIPE,
     SEQ_EXIT,
-    SEQ_LOGO,
-    SEQ_ROLL,
-    SEQ_COPYRIGHT,
+    SEQUENCE_LOGO,
+    SEQUENCE_ROLL,
+    SEQUENCE_COPYRIGHT,
     SEQ_END,
 };
 
@@ -122,16 +122,16 @@ enum {
 
 // The commands of the list
 enum {
-    CMD_LINE,
-    CMD_FADE_IN,
-    CMD_FADE_OUT,
-    CMD_SCROLL_START,
-    CMD_SCROLL_STOP,
-    CMD_END,
-    CMD_YIELD,
-    CMD_LINE_AT,
-    CMD_PICTURE,
-    CMD_LAST_PICTURE,
+    COMMAND_LINE,
+    COMMAND_FADE_IN,
+    COMMAND_FADE_OUT,
+    COMMAND_SCROLL_START,
+    COMMAND_SCROLL_STOP,
+    COMMAND_END,
+    COMMAND_YIELD,
+    COMMAND_LINE_AT,
+    COMMAND_PICTURE,
+    COMMAND_LAST_PICTURE,
 };
 
 // How a line is aligned on its x, or for a picture command, the one screen it shows on
@@ -173,7 +173,7 @@ typedef struct {
     // The frames to wait after it, or the y of a title
     u16 wait;
     u8 command;
-    // The screens of a title or a picture, the picture's index, or how far ahead the line of CMD_LINE_AT is
+    // The screens of a title or a picture, the picture's index, or how far ahead the line of COMMAND_LINE_AT is
     u8 arg;
     u8 color;
     u8 font;
@@ -213,7 +213,7 @@ typedef struct {
     u32 palette;
     u32 chars;
     u32 cellAnims;
-} StaffRollClAct;
+} StaffRollCellActor;
 
 typedef struct {
     StaffRollParam *param;
@@ -251,22 +251,22 @@ typedef struct {
     u32 state;
     u32 nextSeq;
     StaffRollPicture picture;
-    StaffRollClAct clact;
+    StaffRollCellActor clact;
 } StaffRollWork;
 
-typedef u32 (*StaffRollSeqFunc)(StaffRollWork *work);
-typedef BOOL (*StaffRollCmdFunc)(StaffRollWork *work, StaffRollLine *line);
+typedef u32 (*StaffRollSequenceFunction)(StaffRollWork *work);
+typedef BOOL (*StaffRollCommandFunction)(StaffRollWork *work, StaffRollLine *line);
 
 static BOOL StaffRoll_Init(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL StaffRoll_Main(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL StaffRoll_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL StaffRoll_Update(StaffRollWork *work);
-static u32 StaffRollSeq_Init(StaffRollWork *work);
-static u32 StaffRollSeq_WaitWipe(StaffRollWork *work);
-static u32 StaffRollSeq_Exit(StaffRollWork *work);
-static u32 StaffRollSeq_Logo(StaffRollWork *work);
-static u32 StaffRollSeq_Roll(StaffRollWork *work);
-static u32 StaffRollSeq_Copyright(StaffRollWork *work);
+static u32 StaffRollSequence_Init(StaffRollWork *work);
+static u32 StaffRollSequence_WaitWipe(StaffRollWork *work);
+static u32 StaffRollSequence_Exit(StaffRollWork *work);
+static u32 StaffRollSequence_Logo(StaffRollWork *work);
+static u32 StaffRollSequence_Roll(StaffRollWork *work);
+static u32 StaffRollSequence_Copyright(StaffRollWork *work);
 static void StaffRoll_InitVRAM(void);
 static inline void StaffRoll_InitTopPictureBG(void);
 static inline void StaffRoll_InitBottomPictureBG(void);
@@ -274,15 +274,15 @@ static void StaffRoll_InitBG(void);
 static inline void StaffRoll_InitBottomWindowBG(void);
 static void StaffRoll_FreeBG(void);
 static void StaffRoll_LoadGraphics(ArcTool *arc);
-static void StaffRoll_InitClAct(ArcTool *arc, StaffRollClAct *clact);
-static void StaffRoll_FreeClAct(StaffRollClAct *clact);
+static void StaffRoll_InitCellActor(ArcTool *arc, StaffRollCellActor *clact);
+static void StaffRoll_FreeCellActor(StaffRollCellActor *clact);
 static void StaffRollPicture_Init(StaffRollPicture *picture);
 static void StaffRollPicture_Free(StaffRollPicture *picture);
 static void StaffRoll_VBlank(TCB *tcb, void *data);
 static void StaffRoll_InitVBlank(StaffRollWork *work);
 static void StaffRoll_FreeVBlank(StaffRollWork *work);
-static void StaffRoll_InitMsg(StaffRollWork *work);
-static void StaffRoll_FreeMsg(StaffRollWork *work);
+static void StaffRoll_InitMessage(StaffRollWork *work);
+static void StaffRoll_FreeMessage(StaffRollWork *work);
 static void StaffRoll_CreateLineBitmaps(StaffRollWork *work);
 static void StaffRoll_FreeLineBitmaps(StaffRollWork *work);
 static void StaffRoll_DrawLineBitmap(StaffRollWork *work, GFLBitmap *bitmap, u32 index);
@@ -307,16 +307,16 @@ static BOOL StaffRoll_UpdateLogo(StaffRollWork *work);
 static void StaffRollPicture_Update(StaffRollWork *work, StaffRollPicture *picture);
 static BOOL StaffRollPicture_Fade(StaffRollPicture *picture, BOOL out, u8 fastForward);
 static u32 StaffRollPicture_GetFileID(StaffRollPicture *picture, u32 kind, u32 gender);
-static BOOL StaffRollCmd_Line(StaffRollWork *work, StaffRollLine *line);
-static BOOL StaffRollCmd_FadeIn(StaffRollWork *work, StaffRollLine *line);
-static BOOL StaffRollCmd_FadeOut(StaffRollWork *work, StaffRollLine *line);
-static BOOL StaffRollCmd_ScrollStart(StaffRollWork *work, StaffRollLine *line);
-static BOOL StaffRollCmd_ScrollStop(StaffRollWork *work, StaffRollLine *line);
-static BOOL StaffRollCmd_End(StaffRollWork *work, StaffRollLine *line);
-static BOOL StaffRollCmd_Yield(StaffRollWork *work, StaffRollLine *line);
-static BOOL StaffRollCmd_LineAt(StaffRollWork *work, StaffRollLine *line);
-static BOOL StaffRollCmd_Picture(StaffRollWork *work, StaffRollLine *line);
-static BOOL StaffRollCmd_LastPicture(StaffRollWork *work, StaffRollLine *line);
+static BOOL StaffRollCommand_Line(StaffRollWork *work, StaffRollLine *line);
+static BOOL StaffRollCommand_FadeIn(StaffRollWork *work, StaffRollLine *line);
+static BOOL StaffRollCommand_FadeOut(StaffRollWork *work, StaffRollLine *line);
+static BOOL StaffRollCommand_ScrollStart(StaffRollWork *work, StaffRollLine *line);
+static BOOL StaffRollCommand_ScrollStop(StaffRollWork *work, StaffRollLine *line);
+static BOOL StaffRollCommand_End(StaffRollWork *work, StaffRollLine *line);
+static BOOL StaffRollCommand_Yield(StaffRollWork *work, StaffRollLine *line);
+static BOOL StaffRollCommand_LineAt(StaffRollWork *work, StaffRollLine *line);
+static BOOL StaffRollCommand_Picture(StaffRollWork *work, StaffRollLine *line);
+static BOOL StaffRollCommand_LastPicture(StaffRollWork *work, StaffRollLine *line);
 
 const GameProcFunctions STAFF_ROLL_PROC_FUNCTIONS = { StaffRoll_Init, StaffRoll_Main, StaffRoll_Exit };
 
@@ -329,14 +329,15 @@ static const u16 sLineColors[8] = {
     PRINT_COLOR(9, 10, 0), PRINT_COLOR(11, 12, 0), PRINT_COLOR(13, 14, 0), 0,
 };
 
-static const StaffRollSeqFunc sStaffRollSeqFuncs[] = {
-    StaffRollSeq_Init, StaffRollSeq_WaitWipe, StaffRollSeq_Exit,
-    StaffRollSeq_Logo, StaffRollSeq_Roll,     StaffRollSeq_Copyright,
+static const StaffRollSequenceFunction sStaffRollSequenceFuncs[] = {
+    StaffRollSequence_Init, StaffRollSequence_WaitWipe, StaffRollSequence_Exit,
+    StaffRollSequence_Logo, StaffRollSequence_Roll,     StaffRollSequence_Copyright,
 };
 
-static const StaffRollCmdFunc sCmdFuncs[] = {
-    StaffRollCmd_Line, StaffRollCmd_FadeIn, StaffRollCmd_FadeOut, StaffRollCmd_ScrollStart, StaffRollCmd_ScrollStop,
-    StaffRollCmd_End,  StaffRollCmd_Yield,  StaffRollCmd_LineAt,  StaffRollCmd_Picture,     StaffRollCmd_LastPicture,
+static const StaffRollCommandFunction sCommandFuncs[] = {
+    StaffRollCommand_Line,       StaffRollCommand_FadeIn,      StaffRollCommand_FadeOut, StaffRollCommand_ScrollStart,
+    StaffRollCommand_ScrollStop, StaffRollCommand_End,         StaffRollCommand_Yield,   StaffRollCommand_LineAt,
+    StaffRollCommand_Picture,    StaffRollCommand_LastPicture,
 };
 
 static const BGSysVRAMConfig sStaffRollVRAMConfig = {
@@ -369,7 +370,7 @@ static BOOL StaffRoll_Exit(GameProc *proc, u32 *state, void *param, void *work) 
 }
 
 static BOOL StaffRoll_Update(StaffRollWork *work) {
-    work->seq = sStaffRollSeqFuncs[work->seq](work);
+    work->seq = sStaffRollSequenceFuncs[work->seq](work);
     if (work->seq == SEQ_END) {
         return FALSE;
     }
@@ -377,7 +378,7 @@ static BOOL StaffRoll_Update(StaffRollWork *work) {
     return TRUE;
 }
 
-static u32 StaffRollSeq_Init(StaffRollWork *work) {
+static u32 StaffRollSequence_Init(StaffRollWork *work) {
     GFL_OvlLoad(OVERLAY_APP_UI);
     GFL_BGSysSetEnabledBGsA(0);
     GFL_BGSysSetEnabledBGsB(0);
@@ -389,25 +390,25 @@ static u32 StaffRollSeq_Init(StaffRollWork *work) {
     work->arc = GFL_ArcSysCreateFileHandle(ARCID_THE_END, HEAPID_STAFF_ROLL);
     StaffRoll_InitVRAM();
     StaffRoll_InitBG();
-    StaffRoll_InitClAct(work->arc, &work->clact);
+    StaffRoll_InitCellActor(work->arc, &work->clact);
     StaffRollPicture_Init(&work->picture);
     StaffRoll_LoadGraphics(work->arc);
-    StaffRoll_InitMsg(work);
+    StaffRoll_InitMessage(work);
     StaffRoll_InitWindows(work);
     StaffRoll_LoadLines(work);
     StaffRoll_InitVBlank(work);
     SetMainMemoryPriorityBlocked(TRUE);
-    return SEQ_LOGO;
+    return SEQUENCE_LOGO;
 }
 
-static u32 StaffRollSeq_WaitWipe(StaffRollWork *work) {
+static u32 StaffRollSequence_WaitWipe(StaffRollWork *work) {
     if (GFL_WipeIsFinished() == TRUE) {
         return work->nextSeq;
     }
-    return SEQ_WAIT_WIPE;
+    return SEQUENCE_WAIT_WIPE;
 }
 
-static u32 StaffRollSeq_Exit(StaffRollWork *work) {
+static u32 StaffRollSequence_Exit(StaffRollWork *work) {
     SetMainMemoryPriorityBlocked(FALSE);
     StaffRoll_FreeVBlank(work);
     StaffRoll_FreeLines(work);
@@ -416,9 +417,9 @@ static u32 StaffRollSeq_Exit(StaffRollWork *work) {
         work->arc = NULL;
     }
     StaffRoll_FreeWindows(work);
-    StaffRoll_FreeMsg(work);
+    StaffRoll_FreeMessage(work);
     StaffRollPicture_Free(&work->picture);
-    StaffRoll_FreeClAct(&work->clact);
+    StaffRoll_FreeCellActor(&work->clact);
     StaffRoll_FreeBG();
     GX_SetMasterBrightness(FADE_BRIGHTNESS(16));
     GXS_SetMasterBrightness(FADE_BRIGHTNESS(16));
@@ -431,7 +432,7 @@ static u32 StaffRollSeq_Exit(StaffRollWork *work) {
 }
 
 // Waits, fades the logo in and out, and waits again
-static u32 StaffRollSeq_Logo(StaffRollWork *work) {
+static u32 StaffRollSequence_Logo(StaffRollWork *work) {
     switch (work->state) {
     case LOGO_WAIT:
         if (work->frames >= 20) {
@@ -452,7 +453,7 @@ static u32 StaffRollSeq_Logo(StaffRollWork *work) {
         if (work->frames >= 130) {
             work->frames = 0;
             work->state = LOGO_WAIT;
-            return SEQ_ROLL;
+            return SEQUENCE_ROLL;
         }
         if (work->fastForward == TRUE) {
             work->frames += 4;
@@ -461,10 +462,10 @@ static u32 StaffRollSeq_Logo(StaffRollWork *work) {
         }
         break;
     }
-    return SEQ_LOGO;
+    return SEQUENCE_LOGO;
 }
 
-static u32 StaffRollSeq_Roll(StaffRollWork *work) {
+static u32 StaffRollSequence_Roll(StaffRollWork *work) {
     StaffRollLine *line;
 
     if (work->param->skippable == TRUE && (GCTX_HIDGetPressedKeys() & PAD_BUTTON_START)) {
@@ -481,7 +482,7 @@ static u32 StaffRollSeq_Roll(StaffRollWork *work) {
                 work->lineIndex += 2;
                 break;
             }
-            if (sCmdFuncs[line->command](work, line) == TRUE) {
+            if (sCommandFuncs[line->command](work, line) == TRUE) {
                 work->lineIndex++;
                 break;
             }
@@ -512,18 +513,18 @@ static u32 StaffRollSeq_Roll(StaffRollWork *work) {
     case ROLL_END:
         work->frames = 0;
         work->state = ROLL_READ;
-        return StaffRoll_StartWipeOut(work, SEQ_COPYRIGHT);
+        return StaffRoll_StartWipeOut(work, SEQUENCE_COPYRIGHT);
     }
     StaffRoll_Scroll(work);
     if (work->param->skippable != TRUE) {
         StaffRollPicture_Update(work, &work->picture);
     }
     ClActSys_Draw();
-    return SEQ_ROLL;
+    return SEQUENCE_ROLL;
 }
 
 // Shows the two copyright screens
-static u32 StaffRollSeq_Copyright(StaffRollWork *work) {
+static u32 StaffRollSequence_Copyright(StaffRollWork *work) {
     ArcTool *arc;
 
     switch (work->state) {
@@ -537,12 +538,12 @@ static u32 StaffRollSeq_Copyright(StaffRollWork *work) {
         GFL_BGSysResetStdPalette(1, BACKGROUND_COLOR);
         GFL_BGSysLoadScr(1);
         work->state = COPYRIGHT_SHOW_FIRST;
-        return StaffRoll_StartWipeIn(work, SEQ_COPYRIGHT);
+        return StaffRoll_StartWipeIn(work, SEQUENCE_COPYRIGHT);
     case COPYRIGHT_SHOW_FIRST:
         if (work->frames >= 200) {
             work->state = COPYRIGHT_LOAD_SECOND;
             work->frames = 0;
-            return StaffRoll_StartWipeOut(work, SEQ_COPYRIGHT);
+            return StaffRoll_StartWipeOut(work, SEQUENCE_COPYRIGHT);
         }
         if (work->fastForward == TRUE) {
             work->frames += 4;
@@ -560,7 +561,7 @@ static u32 StaffRollSeq_Copyright(StaffRollWork *work) {
         GFL_BGSysResetStdPalette(1, BACKGROUND_COLOR);
         GFL_BGSysLoadScr(1);
         work->state = COPYRIGHT_SHOW_SECOND;
-        return StaffRoll_StartWipeIn(work, SEQ_COPYRIGHT);
+        return StaffRoll_StartWipeIn(work, SEQUENCE_COPYRIGHT);
     case COPYRIGHT_SHOW_SECOND:
         if (work->frames >= 200) {
             work->frames = 0;
@@ -574,7 +575,7 @@ static u32 StaffRollSeq_Copyright(StaffRollWork *work) {
         }
         break;
     }
-    return SEQ_COPYRIGHT;
+    return SEQUENCE_COPYRIGHT;
 }
 
 static void StaffRoll_InitVRAM(void) {
@@ -717,7 +718,7 @@ static void StaffRoll_LoadGraphics(ArcTool *arc) {
 }
 
 // Creates the actor shown with the last picture
-static void StaffRoll_InitClAct(ArcTool *arc, StaffRollClAct *clact) {
+static void StaffRoll_InitCellActor(ArcTool *arc, StaffRollCellActor *clact) {
     ClActorSetup setup;
 
     ClActSys_Create(&gClActSysSetupSplitScreens, &sStaffRollVRAMConfig, HEAPID_STAFF_ROLL);
@@ -738,7 +739,7 @@ static void StaffRoll_InitClAct(ArcTool *arc, StaffRollClAct *clact) {
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void StaffRoll_FreeClAct(StaffRollClAct *clact) {
+static void StaffRoll_FreeCellActor(StaffRollCellActor *clact) {
     ClActSys_FreeChars(clact->chars);
     ClActSys_FreePltt(clact->palette);
     ClActSys_FreeCellAnims(clact->cellAnims);
@@ -775,14 +776,14 @@ static void StaffRoll_FreeVBlank(StaffRollWork *work) {
     GFL_TCBRemove(work->vblankTask);
 }
 
-static void StaffRoll_InitMsg(StaffRollWork *work) {
+static void StaffRoll_InitMessage(StaffRollWork *work) {
     work->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_STAFF_ROLL, HEAPID_STAFF_ROLL);
     work->strbuf = GFL_StrBufCreate(128, HEAPID_STAFF_ROLL);
     work->fonts[0] = GFL_FontCreate(ARCID_FONT, 0, 1, FALSE, HEAPID_STAFF_ROLL);
     work->fonts[1] = GFL_FontCreate(ARCID_FONT, 2, 1, FALSE, HEAPID_STAFF_ROLL);
 }
 
-static void StaffRoll_FreeMsg(StaffRollWork *work) {
+static void StaffRoll_FreeMessage(StaffRollWork *work) {
     GFL_FontFree(work->fonts[1]);
     GFL_FontFree(work->fonts[0]);
     GFL_StrBufFree(work->strbuf);
@@ -797,12 +798,12 @@ static void StaffRoll_CreateLineBitmaps(StaffRollWork *work) {
 
     for (i = 0;; i++) {
         line = &work->lines[i];
-        if (line->command == CMD_END) {
+        if (line->command == COMMAND_END) {
             return;
         }
-        if (line->command == CMD_LINE && line->msgId != LINE_NO_MESSAGE) {
+        if (line->command == COMMAND_LINE && line->msgId != LINE_NO_MESSAGE) {
             next = &work->lines[i + 1];
-            if (next->wait == 0 && next->command == CMD_LINE && next->msgId != LINE_NO_MESSAGE) {
+            if (next->wait == 0 && next->command == COMMAND_LINE && next->msgId != LINE_NO_MESSAGE) {
                 work->lineBitmaps[work->lineBitmapCount].bitmap = GFL_BitmapCreate(32, 2, 0x20, HEAPID_STAFF_ROLL);
                 work->lineBitmaps[work->lineBitmapCount].line = i;
                 work->lineBitmapCount++;
@@ -891,13 +892,13 @@ static void StaffRoll_Flush(StaffRollWork *work) {
 static u32 StaffRoll_StartWipeIn(StaffRollWork *work, u32 nextSeq) {
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR, 6, 1, HEAPID_STAFF_ROLL);
     work->nextSeq = nextSeq;
-    return SEQ_WAIT_WIPE;
+    return SEQUENCE_WAIT_WIPE;
 }
 
 static u32 StaffRoll_StartWipeOut(StaffRollWork *work, u32 nextSeq) {
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR, 6, 1, HEAPID_STAFF_ROLL);
     work->nextSeq = nextSeq;
-    return SEQ_WAIT_WIPE;
+    return SEQUENCE_WAIT_WIPE;
 }
 
 // Moves the rows of a 16 color tile up, the top rows into the bottom of the tile above
@@ -1372,7 +1373,7 @@ static u32 StaffRollPicture_GetFileID(StaffRollPicture *picture, u32 kind, u32 g
 }
 
 // A line that scrolls alone, or the end of a block when its message is 0xffff
-static BOOL StaffRollCmd_Line(StaffRollWork *work, StaffRollLine *line) {
+static BOOL StaffRollCommand_Line(StaffRollWork *work, StaffRollLine *line) {
     if (line->msgId == LINE_NO_MESSAGE) {
         work->waitFrames = line->wait;
         work->state = ROLL_WAIT;
@@ -1382,7 +1383,7 @@ static BOOL StaffRollCmd_Line(StaffRollWork *work, StaffRollLine *line) {
         work->waitFrames = line->wait;
     }
     StaffRoll_DrawLineBelow(work, line);
-    if (line[1].command != CMD_LINE || line[1].wait != 0) {
+    if (line[1].command != COMMAND_LINE || line[1].wait != 0) {
         work->state = ROLL_WAIT;
         return TRUE;
     }
@@ -1390,44 +1391,44 @@ static BOOL StaffRollCmd_Line(StaffRollWork *work, StaffRollLine *line) {
 }
 
 // A title, which fades in with the titles after it
-static BOOL StaffRollCmd_FadeIn(StaffRollWork *work, StaffRollLine *line) {
+static BOOL StaffRollCommand_FadeIn(StaffRollWork *work, StaffRollLine *line) {
     if (work->state == ROLL_READ) {
         work->fadeArg = line->arg;
         work->state = ROLL_FADE_IN;
     }
     StaffRoll_DrawTitle(work, line);
-    if (line[1].command != CMD_FADE_IN) {
+    if (line[1].command != COMMAND_FADE_IN) {
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL StaffRollCmd_FadeOut(StaffRollWork *work, StaffRollLine *line) {
+static BOOL StaffRollCommand_FadeOut(StaffRollWork *work, StaffRollLine *line) {
     work->fadeArg = line->arg;
     work->state = ROLL_FADE_OUT;
     return TRUE;
 }
 
-static BOOL StaffRollCmd_ScrollStart(StaffRollWork *work, StaffRollLine *line) {
+static BOOL StaffRollCommand_ScrollStart(StaffRollWork *work, StaffRollLine *line) {
     work->scrolling = TRUE;
     return FALSE;
 }
 
-static BOOL StaffRollCmd_ScrollStop(StaffRollWork *work, StaffRollLine *line) {
+static BOOL StaffRollCommand_ScrollStop(StaffRollWork *work, StaffRollLine *line) {
     work->scrolling = FALSE;
     return FALSE;
 }
 
-static BOOL StaffRollCmd_End(StaffRollWork *work, StaffRollLine *line) {
+static BOOL StaffRollCommand_End(StaffRollWork *work, StaffRollLine *line) {
     work->state = ROLL_END;
     return TRUE;
 }
 
-static BOOL StaffRollCmd_Yield(StaffRollWork *work, StaffRollLine *line) {
+static BOOL StaffRollCommand_Yield(StaffRollWork *work, StaffRollLine *line) {
     return TRUE;
 }
 
-static BOOL StaffRollCmd_LineAt(StaffRollWork *work, StaffRollLine *line) {
+static BOOL StaffRollCommand_LineAt(StaffRollWork *work, StaffRollLine *line) {
 #ifdef BLACK2
     line += line->arg;
 #else
@@ -1439,7 +1440,7 @@ static BOOL StaffRollCmd_LineAt(StaffRollWork *work, StaffRollLine *line) {
     return TRUE;
 }
 
-static BOOL StaffRollCmd_Picture(StaffRollWork *work, StaffRollLine *line) {
+static BOOL StaffRollCommand_Picture(StaffRollWork *work, StaffRollLine *line) {
     work->picture.index = line->arg;
     work->picture.part = 0;
     work->picture.screens = 0;
@@ -1456,7 +1457,7 @@ static BOOL StaffRollCmd_Picture(StaffRollWork *work, StaffRollLine *line) {
     return FALSE;
 }
 
-static BOOL StaffRollCmd_LastPicture(StaffRollWork *work, StaffRollLine *line) {
+static BOOL StaffRollCommand_LastPicture(StaffRollWork *work, StaffRollLine *line) {
     work->picture.index = 0;
     work->picture.part = 0;
     work->picture.screens = 0;

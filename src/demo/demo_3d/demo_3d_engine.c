@@ -67,8 +67,8 @@ Demo3DEngine *Demo3DEngine_Create(Demo3DGraphic *graphic, Demo3DParam *param, He
     MTX_Identity33_(&engine->srt.rotation);
     engine->unitCount = Demo3DData_GetUnitCount(engine->demoId);
     engine->scenes = GFL_HeapAllocate(heapId, engine->unitCount * sizeof(u16), TRUE, "demo3d_engine.c", 192);
-    engine->cameraAnm = Demo3DData_LoadCamera(engine->demoId, heapId, 10);
-    GFL_G3DCurveFrameSet(engine->cameraAnm, FX32_CONST(engine->scene.startFrame));
+    engine->cameraAnim = Demo3DData_LoadCamera(engine->demoId, heapId, 10);
+    GFL_G3DCurveFrameSet(engine->cameraAnim, FX32_CONST(engine->scene.startFrame));
     engine->g3dMgr = GFL_G3DMgrCreate(engine->unitCount * 6, engine->unitCount * 6, heapId);
     sceneSetup = Demo3DData_CreateSceneSetup(heapId);
     for (i = 0; i < engine->unitCount; i++) {
@@ -87,20 +87,20 @@ Demo3DEngine *Demo3DEngine_Create(Demo3DGraphic *graphic, Demo3DParam *param, He
             GFL_G3DActorSetAnmFrame(actor, j, &frame);
         }
     }
-    engine->cmdSys = Demo3DCmdSys_Create(engine, heapId);
+    engine->commandSystem = Demo3DCommandSystem_Create(engine, heapId);
     return engine;
 }
 
 void Demo3DEngine_Free(Demo3DEngine *engine) {
     u32 i;
 
-    Demo3DCmdSys_Free(engine->cmdSys);
+    Demo3DCommandSystem_Free(engine->commandSystem);
     Demo3DEngine_FreeCamera(engine->camera);
     if (engine->dual3D) {
         GFL_VBlankResetCallback();
         GFL_G3DDual3DFree();
     }
-    GFL_G3DCurveFree(engine->cameraAnm);
+    GFL_G3DCurveFree(engine->cameraAnim);
     for (i = 0; i < engine->unitCount; i++) {
         GFL_G3DMgrDeleteScene(engine->g3dMgr, engine->scenes[i]);
     }
@@ -126,17 +126,17 @@ BOOL Demo3DEngine_Main(Demo3DEngine *engine, u32 droppedFrames) {
     G3DActor *actor;
 
     step = 0;
-    frame = GFL_G3DCurveGetNowFrame(engine->cameraAnm);
+    frame = GFL_G3DCurveGetNowFrame(engine->cameraAnim);
     for (i = 0; i < droppedFrames + 1; i++) {
         if (engine->stopped == 0) {
-            Demo3DCmdSys_Main(engine->cmdSys, frame + step, i);
+            Demo3DCommandSystem_Main(engine->commandSystem, frame + step, i);
         } else {
-            Demo3DCmdSys_Main(engine->cmdSys, -FX32_ONE, i);
+            Demo3DCommandSystem_Main(engine->commandSystem, -FX32_ONE, i);
         }
         step += engine->frameStep;
     }
-    ended = GFL_G3DCurveFrameStep(engine->cameraAnm, step);
-    GFL_G3DCurveApplyCamera(engine->camera, engine->cameraAnm);
+    ended = GFL_G3DCurveFrameStep(engine->cameraAnim, step);
+    GFL_G3DCurveApplyCamera(engine->camera, engine->cameraAnim);
     for (i = 0; i < engine->unitCount; i++) {
         int count;
 
@@ -162,11 +162,11 @@ BOOL Demo3DEngine_Main(Demo3DEngine *engine, u32 droppedFrames) {
 }
 
 fx32 Demo3DEngine_GetNowFrame(Demo3DEngine *engine) {
-    return GFL_G3DCurveGetNowFrame(engine->cameraAnm);
+    return GFL_G3DCurveGetNowFrame(engine->cameraAnim);
 }
 
 u32 Demo3DEngine_GetFrameCount(Demo3DEngine *engine) {
-    return GFL_G3DCurveGetFrameCount(engine->cameraAnm);
+    return GFL_G3DCurveGetFrameCount(engine->cameraAnim);
 }
 
 void Demo3DEngine_SetStopped(Demo3DEngine *engine, u32 stopped) {

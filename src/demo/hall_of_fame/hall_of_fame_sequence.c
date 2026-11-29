@@ -23,26 +23,26 @@
 // The sequences, which return the one to run next
 enum {
     SEQ_INIT,
-    SEQ_RELEASE,
-    SEQ_WIPE,
+    SEQUENCE_RELEASE,
+    SEQUENCE_WIPE,
     SEQ_WAIT,
-    SEQ_1ST_INIT,
-    SEQ_1ST_MAIN,
-    SEQ_1ST_EXIT,
-    SEQ_2ND_INIT,
-    SEQ_2ND_MAIN,
-    SEQ_2ND_EXIT,
+    SEQUENCE_1ST_INIT,
+    SEQUENCE_1ST_MAIN,
+    SEQUENCE_1ST_EXIT,
+    SEQUENCE_2ND_INIT,
+    SEQUENCE_2ND_MAIN,
+    SEQUENCE_2ND_EXIT,
     SEQ_END,
 };
 
-typedef int (*HallOfFameDemoSeqFunction)(HallOfFameDemoWork *wk);
+typedef int (*HallOfFameDemoSequenceFunction)(HallOfFameDemoWork *wk);
 
 // The steps of the first part, which shows each Pokémon: a sprite slides in, then the plates, and all slide out
 enum {
     FIRST_STEP_WAIT,
     FIRST_STEP_SOUND,
     FIRST_STEP_WAIT_SOUND,
-    FIRST_STEP_SHOW_POKE,
+    FIRST_STEP_SHOW_POKEMON,
     FIRST_STEP_SLIDE_BACK_SPRITE,
     FIRST_STEP_TYPE_PARTICLES,
     FIRST_STEP_NAME_PARTICLE_1,
@@ -68,37 +68,38 @@ enum {
     SECOND_STEP_SHOW_PLAYER,
     SECOND_STEP_SHOW_TITLE,
     SECOND_STEP_CONFETTI,
-    SECOND_STEP_WAIT_POKE,
-    SECOND_STEP_SLIDE_IN_POKE,
-    SECOND_STEP_HOLD_POKE,
-    SECOND_STEP_SLIDE_OUT_POKE,
+    SECOND_STEP_WAIT_POKEMON,
+    SECOND_STEP_SLIDE_IN_POKEMON,
+    SECOND_STEP_HOLD_POKEMON,
+    SECOND_STEP_SLIDE_OUT_POKEMON,
 };
 
-static int HallOfFameDemoSeq_Init(HallOfFameDemoWork *wk);
-static int HallOfFameDemoSeq_Release(HallOfFameDemoWork *wk);
-static int HallOfFameDemoSeq_Wipe(HallOfFameDemoWork *wk);
-static int HallOfFameDemoSeq_Wait(HallOfFameDemoWork *wk);
-static int HallOfFameDemoSeq_Init1st(HallOfFameDemoWork *wk);
-static int HallOfFameDemoSeq_Exit1st(HallOfFameDemoWork *wk);
-static int HallOfFameDemoSeq_Main1st(HallOfFameDemoWork *wk);
-static int HallOfFameDemoSeq_Init2nd(HallOfFameDemoWork *wk);
-static int HallOfFameDemoSeq_Exit2nd(HallOfFameDemoWork *wk);
-static int HallOfFameDemoSeq_Main2nd(HallOfFameDemoWork *wk);
-static int HallOfFameDemoSeq_SetFadeIn(HallOfFameDemoWork *wk, int next);
-static int HallOfFameDemoSeq_SetFadeOut(HallOfFameDemoWork *wk, int next, int division);
-static int HallOfFameDemoSeq_SetWait(HallOfFameDemoWork *wk, int wait);
-static void HallOfFameDemoSeq_InitShake(HallOfFameDemoWork *wk);
-static BOOL HallOfFameDemoSeq_Shake(HallOfFameDemoWork *wk, u32 id);
-static void HallOfFameDemoSeq_RotateBg(HallOfFameDemoWork *wk);
+static int HallOfFameDemoSequence_Init(HallOfFameDemoWork *wk);
+static int HallOfFameDemoSequence_Release(HallOfFameDemoWork *wk);
+static int HallOfFameDemoSequence_Wipe(HallOfFameDemoWork *wk);
+static int HallOfFameDemoSequence_Wait(HallOfFameDemoWork *wk);
+static int HallOfFameDemoSequence_Init1st(HallOfFameDemoWork *wk);
+static int HallOfFameDemoSequence_Exit1st(HallOfFameDemoWork *wk);
+static int HallOfFameDemoSequence_Main1st(HallOfFameDemoWork *wk);
+static int HallOfFameDemoSequence_Init2nd(HallOfFameDemoWork *wk);
+static int HallOfFameDemoSequence_Exit2nd(HallOfFameDemoWork *wk);
+static int HallOfFameDemoSequence_Main2nd(HallOfFameDemoWork *wk);
+static int HallOfFameDemoSequence_SetFadeIn(HallOfFameDemoWork *wk, int next);
+static int HallOfFameDemoSequence_SetFadeOut(HallOfFameDemoWork *wk, int next, int division);
+static int HallOfFameDemoSequence_SetWait(HallOfFameDemoWork *wk, int wait);
+static void HallOfFameDemoSequence_InitShake(HallOfFameDemoWork *wk);
+static BOOL HallOfFameDemoSequence_Shake(HallOfFameDemoWork *wk, u32 id);
+static void HallOfFameDemoSequence_RotateBg(HallOfFameDemoWork *wk);
 
-static const HallOfFameDemoSeqFunction sHallOfFameDemoSeqFunctions[] = {
-    HallOfFameDemoSeq_Init,    HallOfFameDemoSeq_Release, HallOfFameDemoSeq_Wipe,    HallOfFameDemoSeq_Wait,
-    HallOfFameDemoSeq_Init1st, HallOfFameDemoSeq_Main1st, HallOfFameDemoSeq_Exit1st, HallOfFameDemoSeq_Init2nd,
-    HallOfFameDemoSeq_Main2nd, HallOfFameDemoSeq_Exit2nd,
+static const HallOfFameDemoSequenceFunction sHallOfFameDemoSequenceFunctions[] = {
+    HallOfFameDemoSequence_Init,    HallOfFameDemoSequence_Release, HallOfFameDemoSequence_Wipe,
+    HallOfFameDemoSequence_Wait,    HallOfFameDemoSequence_Init1st, HallOfFameDemoSequence_Main1st,
+    HallOfFameDemoSequence_Exit1st, HallOfFameDemoSequence_Init2nd, HallOfFameDemoSequence_Main2nd,
+    HallOfFameDemoSequence_Exit2nd,
 };
 
-BOOL HallOfFameDemoSeq_Main(HallOfFameDemoWork *wk) {
-    wk->mainSeq = sHallOfFameDemoSeqFunctions[wk->mainSeq](wk);
+BOOL HallOfFameDemoSequence_Main(HallOfFameDemoWork *wk) {
+    wk->mainSeq = sHallOfFameDemoSequenceFunctions[wk->mainSeq](wk);
     if (wk->mainSeq == SEQ_END) {
         return FALSE;
     }
@@ -108,12 +109,12 @@ BOOL HallOfFameDemoSeq_Main(HallOfFameDemoWork *wk) {
     } else if (wk->scene == HALL_OF_FAME_DEMO_SCENE_2ND) {
         HallOfFameDemoObj_Main2nd(wk);
         HallOfFameDemoMain_Main3D(wk);
-        HallOfFameDemoSeq_RotateBg(wk);
+        HallOfFameDemoSequence_RotateBg(wk);
     }
     return TRUE;
 }
 
-static int HallOfFameDemoSeq_Init(HallOfFameDemoWork *wk) {
+static int HallOfFameDemoSequence_Init(HallOfFameDemoWork *wk) {
     GFL_BGSysSetEnabledBGsA(0);
     GFL_BGSysSetEnabledBGsB(0);
     G2_BlendNone();
@@ -121,15 +122,15 @@ static int HallOfFameDemoSeq_Init(HallOfFameDemoWork *wk) {
     GX_SetMasterBrightness(-16);
     GXS_SetMasterBrightness(-16);
     HallOfFameDemoMain_InitBg();
-    HallOfFameDemoMain_InitMsg(wk);
+    HallOfFameDemoMain_InitMessage(wk);
     HallOfFameDemoMain_InitSound(wk);
-    HallOfFameDemoMain_GetPokeMax(wk);
-    return SEQ_1ST_INIT;
+    HallOfFameDemoMain_GetPokemonMax(wk);
+    return SEQUENCE_1ST_INIT;
 }
 
-static int HallOfFameDemoSeq_Release(HallOfFameDemoWork *wk) {
+static int HallOfFameDemoSequence_Release(HallOfFameDemoWork *wk) {
     HallOfFameDemoMain_ExitSound(wk);
-    HallOfFameDemoMain_ExitMsg(wk);
+    HallOfFameDemoMain_ExitMessage(wk);
     HallOfFameDemoMain_ExitBg();
     GX_SetMasterBrightness(-16);
     GXS_SetMasterBrightness(-16);
@@ -140,14 +141,14 @@ static int HallOfFameDemoSeq_Release(HallOfFameDemoWork *wk) {
     return SEQ_END;
 }
 
-static int HallOfFameDemoSeq_Wipe(HallOfFameDemoWork *wk) {
+static int HallOfFameDemoSequence_Wipe(HallOfFameDemoWork *wk) {
     if (GFL_WipeIsFinished() == TRUE) {
         return wk->nextSeq;
     }
-    return SEQ_WIPE;
+    return SEQUENCE_WIPE;
 }
 
-static int HallOfFameDemoSeq_Wait(HallOfFameDemoWork *wk) {
+static int HallOfFameDemoSequence_Wait(HallOfFameDemoWork *wk) {
     if (wk->count == 0) {
         return wk->nextSeq;
     }
@@ -155,7 +156,7 @@ static int HallOfFameDemoSeq_Wait(HallOfFameDemoWork *wk) {
     return SEQ_WAIT;
 }
 
-static int HallOfFameDemoSeq_Init1st(HallOfFameDemoWork *wk) {
+static int HallOfFameDemoSequence_Init1st(HallOfFameDemoWork *wk) {
     HallOfFameDemoMain_InitVram(0);
     HallOfFameDemoMain_InitBgMode();
     HallOfFameDemoMain_Init3D(wk);
@@ -166,10 +167,10 @@ static int HallOfFameDemoSeq_Init1st(HallOfFameDemoWork *wk) {
     HallOfFameDemoMain_SetBlendAlpha();
     HallOfFameDemoMain_InitVBlank1st(wk);
     wk->scene = HALL_OF_FAME_DEMO_SCENE_1ST;
-    return SEQ_1ST_MAIN;
+    return SEQUENCE_1ST_MAIN;
 }
 
-static int HallOfFameDemoSeq_Exit1st(HallOfFameDemoWork *wk) {
+static int HallOfFameDemoSequence_Exit1st(HallOfFameDemoWork *wk) {
     HallOfFameDemoMain_ExitVBlank(wk);
     G2_BlendNone();
     G2S_BlendNone();
@@ -179,16 +180,16 @@ static int HallOfFameDemoSeq_Exit1st(HallOfFameDemoWork *wk) {
     HallOfFameDemoMain_ExitParticle();
     HallOfFameDemoMain_Exit3D(wk);
     wk->scene = HALL_OF_FAME_DEMO_SCENE_NONE;
-    return SEQ_2ND_INIT;
+    return SEQUENCE_2ND_INIT;
 }
 
 // Shows a Pokémon: its sprites slide in from the left, the title and name plates from both sides, each shaking as
 // it stops, then the Pokémon cries and all slide out again
-static int HallOfFameDemoSeq_Main1st(HallOfFameDemoWork *wk) {
+static int HallOfFameDemoSequence_Main1st(HallOfFameDemoWork *wk) {
     switch (wk->subSeq) {
     case FIRST_STEP_WAIT:
         wk->subSeq++;
-        return HallOfFameDemoSeq_SetWait(wk, 32);
+        return HallOfFameDemoSequence_SetWait(wk, 32);
     case FIRST_STEP_SOUND:
         GFL_SndSEPlay(SEQ_SE_DDEMO_02A);
         wk->subSeq++;
@@ -201,34 +202,34 @@ static int HallOfFameDemoSeq_Main1st(HallOfFameDemoWork *wk) {
             wk->subSeq++;
         }
         break;
-    case FIRST_STEP_SHOW_POKE:
+    case FIRST_STEP_SHOW_POKEMON:
         if (GFL_SndIsPlaying(SEQ_SE_DDEMO_02B) == FALSE) {
             GFL_SndSEPlay(SEQ_SE_DDEMO_01);
-            HallOfFameDemoMain_GetPokeData(wk);
-            HallOfFameDemoMain_LoadPokeVoice(wk);
+            HallOfFameDemoMain_GetPokemonData(wk);
+            HallOfFameDemoMain_LoadPokemonVoice(wk);
             HallOfFameDemoMain_CreateTypeParticle(wk);
             HallOfFameDemoMain_CreateNameParticle(wk);
-            HallOfFameDemoObj_AddPoke(wk);
-            HallOfFameDemoObj_PrintPokeInfo(wk);
+            HallOfFameDemoObj_AddPokemon(wk);
+            HallOfFameDemoObj_PrintPokemonInfo(wk);
             HallOfFameDemoObj_MoveFontOam(wk);
             HallOfFameDemoObj_LoadTypePalette(wk);
             wk->subSeq++;
-            return HallOfFameDemoSeq_SetFadeIn(wk, SEQ_1ST_MAIN);
+            return HallOfFameDemoSequence_SetFadeIn(wk, SEQUENCE_1ST_MAIN);
         }
         break;
     case FIRST_STEP_SLIDE_BACK_SPRITE:
         if (wk->count == 22) {
             wk->subSeq++;
-            return HallOfFameDemoSeq_SetWait(wk, 8);
+            return HallOfFameDemoSequence_SetWait(wk, 8);
         }
-        HallOfFameDemoObj_Move(wk, HALL_OF_FAME_DEMO_OBJ_POKE_BACK, -16, 0);
+        HallOfFameDemoObj_Move(wk, HALL_OF_FAME_DEMO_OBJ_POKEMON_BACK, -16, 0);
         wk->count++;
         break;
     case FIRST_STEP_TYPE_PARTICLES:
         HallOfFameDemoMain_SetTypeParticle(wk, 0);
         HallOfFameDemoMain_SetTypeParticle(wk, 1);
         wk->subSeq++;
-        return HallOfFameDemoSeq_SetWait(wk, 8);
+        return HallOfFameDemoSequence_SetWait(wk, 8);
     case FIRST_STEP_NAME_PARTICLE_1:
         HallOfFameDemoMain_SetNameParticle(wk, 1);
         wk->subSeq++;
@@ -236,12 +237,12 @@ static int HallOfFameDemoSeq_Main1st(HallOfFameDemoWork *wk) {
     case FIRST_STEP_SLIDE_TITLE: {
         s16 x, y;
 
-        HallOfFameDemoObj_GetPos(wk, HALL_OF_FAME_DEMO_OBJ_PLATE_TITLE, &x, &y);
+        HallOfFameDemoObj_GetPosition(wk, HALL_OF_FAME_DEMO_OBJ_PLATE_TITLE, &x, &y);
         if (x != 168) {
             HallOfFameDemoObj_Move(wk, HALL_OF_FAME_DEMO_OBJ_PLATE_TITLE, 16, 0);
         } else {
             GFL_SndSEPlay(SEQ_SE_ROTATION_B);
-            HallOfFameDemoSeq_InitShake(wk);
+            HallOfFameDemoSequence_InitShake(wk);
             wk->shakeBaseX = x;
             wk->shakeBaseY = y;
             wk->subSeq++;
@@ -254,15 +255,15 @@ static int HallOfFameDemoSeq_Main1st(HallOfFameDemoWork *wk) {
         wk->subSeq++;
         // fallthrough
     case FIRST_STEP_SLIDE_NAME: {
-        BOOL shaking = HallOfFameDemoSeq_Shake(wk, HALL_OF_FAME_DEMO_OBJ_PLATE_TITLE);
+        BOOL shaking = HallOfFameDemoSequence_Shake(wk, HALL_OF_FAME_DEMO_OBJ_PLATE_TITLE);
         s16 x, y;
 
-        HallOfFameDemoObj_GetPos(wk, HALL_OF_FAME_DEMO_OBJ_PLATE_NAME, &x, &y);
+        HallOfFameDemoObj_GetPosition(wk, HALL_OF_FAME_DEMO_OBJ_PLATE_NAME, &x, &y);
         if (x != 88) {
             HallOfFameDemoObj_Move(wk, HALL_OF_FAME_DEMO_OBJ_PLATE_NAME, -16, 0);
         } else if (shaking == FALSE) {
             GFL_SndSEPlay(SEQ_SE_ROTATION_B);
-            HallOfFameDemoSeq_InitShake(wk);
+            HallOfFameDemoSequence_InitShake(wk);
             wk->shakeBaseX = x;
             wk->shakeBaseY = y;
             wk->subSeq++;
@@ -271,15 +272,15 @@ static int HallOfFameDemoSeq_Main1st(HallOfFameDemoWork *wk) {
         break;
     }
     case FIRST_STEP_SLIDE_FRONT_SPRITE: {
-        BOOL shaking = HallOfFameDemoSeq_Shake(wk, HALL_OF_FAME_DEMO_OBJ_PLATE_NAME);
+        BOOL shaking = HallOfFameDemoSequence_Shake(wk, HALL_OF_FAME_DEMO_OBJ_PLATE_NAME);
         s16 x, y;
 
-        HallOfFameDemoObj_GetPos(wk, HALL_OF_FAME_DEMO_OBJ_POKE_FRONT, &x, &y);
+        HallOfFameDemoObj_GetPosition(wk, HALL_OF_FAME_DEMO_OBJ_POKEMON_FRONT, &x, &y);
         if (x != 48) {
-            HallOfFameDemoObj_Move(wk, HALL_OF_FAME_DEMO_OBJ_POKE_FRONT, 16, 0);
+            HallOfFameDemoObj_Move(wk, HALL_OF_FAME_DEMO_OBJ_POKEMON_FRONT, 16, 0);
         } else if (shaking == FALSE) {
             GFL_SndSEPlay(SEQ_SE_ROTATION_B);
-            HallOfFameDemoSeq_InitShake(wk);
+            HallOfFameDemoSequence_InitShake(wk);
             wk->shakeBaseX = x;
             wk->shakeBaseY = y;
             wk->subSeq++;
@@ -288,12 +289,12 @@ static int HallOfFameDemoSeq_Main1st(HallOfFameDemoWork *wk) {
         break;
     }
     case FIRST_STEP_CRY:
-        if (HallOfFameDemoSeq_Shake(wk, HALL_OF_FAME_DEMO_OBJ_POKE_FRONT) == FALSE) {
+        if (HallOfFameDemoSequence_Shake(wk, HALL_OF_FAME_DEMO_OBJ_POKEMON_FRONT) == FALSE) {
             PokeVoice_StartPlayback(wk->voice);
             HallOfFameDemoObj_SetVisible(wk, HALL_OF_FAME_DEMO_OBJ_FLASH, TRUE);
-            HallOfFameDemoObj_SetAnime(wk, HALL_OF_FAME_DEMO_OBJ_FLASH, 6);
+            HallOfFameDemoObj_SetAnim(wk, HALL_OF_FAME_DEMO_OBJ_FLASH, 6);
             wk->subSeq++;
-            return HallOfFameDemoSeq_SetWait(wk, 128);
+            return HallOfFameDemoSequence_SetWait(wk, 128);
         }
         break;
     case FIRST_STEP_WAIT_CRY:
@@ -305,9 +306,9 @@ static int HallOfFameDemoSeq_Main1st(HallOfFameDemoWork *wk) {
     case FIRST_STEP_SLIDE_OUT_SPRITE: {
         s16 x, y;
 
-        HallOfFameDemoObj_GetPos(wk, HALL_OF_FAME_DEMO_OBJ_POKE_FRONT, &x, &y);
+        HallOfFameDemoObj_GetPosition(wk, HALL_OF_FAME_DEMO_OBJ_POKEMON_FRONT, &x, &y);
         if (x != -48) {
-            HallOfFameDemoObj_Move(wk, HALL_OF_FAME_DEMO_OBJ_POKE_FRONT, -16, 0);
+            HallOfFameDemoObj_Move(wk, HALL_OF_FAME_DEMO_OBJ_POKEMON_FRONT, -16, 0);
         } else {
             wk->subSeq++;
         }
@@ -316,7 +317,7 @@ static int HallOfFameDemoSeq_Main1st(HallOfFameDemoWork *wk) {
     case FIRST_STEP_SLIDE_OUT_NAME: {
         s16 x, y;
 
-        HallOfFameDemoObj_GetPos(wk, HALL_OF_FAME_DEMO_OBJ_PLATE_NAME, &x, &y);
+        HallOfFameDemoObj_GetPosition(wk, HALL_OF_FAME_DEMO_OBJ_PLATE_NAME, &x, &y);
         if (x != 264) {
             HallOfFameDemoObj_Move(wk, HALL_OF_FAME_DEMO_OBJ_PLATE_NAME, 16, 0);
         } else {
@@ -328,14 +329,14 @@ static int HallOfFameDemoSeq_Main1st(HallOfFameDemoWork *wk) {
     case FIRST_STEP_SLIDE_OUT_TITLE: {
         s16 x, y;
 
-        HallOfFameDemoObj_GetPos(wk, HALL_OF_FAME_DEMO_OBJ_PLATE_TITLE, &x, &y);
+        HallOfFameDemoObj_GetPosition(wk, HALL_OF_FAME_DEMO_OBJ_PLATE_TITLE, &x, &y);
         if (x != -8) {
             HallOfFameDemoObj_Move(wk, HALL_OF_FAME_DEMO_OBJ_PLATE_TITLE, -16, 0);
             HallOfFameDemoObj_MoveFontOam(wk);
             break;
         }
         wk->subSeq++;
-        return HallOfFameDemoSeq_SetFadeOut(wk, SEQ_1ST_MAIN, 6);
+        return HallOfFameDemoSequence_SetFadeOut(wk, SEQUENCE_1ST_MAIN, 6);
     }
     case FIRST_STEP_NEXT:
         HallOfFameDemoMain_DeleteNameParticle(wk);
@@ -344,51 +345,51 @@ static int HallOfFameDemoSeq_Main1st(HallOfFameDemoWork *wk) {
         if (wk->monIndex == wk->monCount) {
             wk->monIndex = 0;
             wk->subSeq = FIRST_STEP_WAIT;
-            return SEQ_1ST_EXIT;
+            return SEQUENCE_1ST_EXIT;
         }
-        wk->subSeq = FIRST_STEP_SHOW_POKE;
+        wk->subSeq = FIRST_STEP_SHOW_POKEMON;
         break;
     }
-    return SEQ_1ST_MAIN;
+    return SEQUENCE_1ST_MAIN;
 }
 
-static int HallOfFameDemoSeq_Init2nd(HallOfFameDemoWork *wk) {
+static int HallOfFameDemoSequence_Init2nd(HallOfFameDemoWork *wk) {
     GFL_BGSysSetDisplayLayout(GX_DISP_SELECT_SUB_MAIN);
     HallOfFameDemoMain_InitVram(1);
     HallOfFameDemoMain_InitBgMode();
     HallOfFameDemoMain_InitBg2nd();
     HallOfFameDemoMain_LoadBg();
     HallOfFameDemoMain_Init3D(wk);
-    HallOfFameDemoMain_InitMcss(wk);
+    HallOfFameDemoMain_InitMultiCellSprite(wk);
     HallOfFameDemoObj_Init(wk, 1);
     HallOfFameDemoObj_Init2nd(wk);
     HallOfFameDemoMain_InitVBlank2nd(wk);
     wk->scene = HALL_OF_FAME_DEMO_SCENE_2ND;
-    return HallOfFameDemoSeq_SetFadeIn(wk, SEQ_2ND_MAIN);
+    return HallOfFameDemoSequence_SetFadeIn(wk, SEQUENCE_2ND_MAIN);
 }
 
-static int HallOfFameDemoSeq_Exit2nd(HallOfFameDemoWork *wk) {
+static int HallOfFameDemoSequence_Exit2nd(HallOfFameDemoWork *wk) {
     HallOfFameDemoMain_ExitVBlank(wk);
     HallOfFameDemoObj_Exit2nd(wk);
     HallOfFameDemoObj_Exit(wk);
     HallOfFameDemoMain_ExitBg2nd();
-    HallOfFameDemoMain_ExitMcss(wk);
+    HallOfFameDemoMain_ExitMultiCellSprite(wk);
     HallOfFameDemoMain_Exit3D(wk);
     wk->scene = HALL_OF_FAME_DEMO_SCENE_NONE;
-    return SEQ_RELEASE;
+    return SEQUENCE_RELEASE;
 }
 
 // The trainer drops in on both screens and the plates open, then the team's Pokémon cross the screen in turn, again
 // and again, until A, B or a touch ends the demo
-static int HallOfFameDemoSeq_Main2nd(HallOfFameDemoWork *wk) {
+static int HallOfFameDemoSequence_Main2nd(HallOfFameDemoWork *wk) {
     if (wk->end == TRUE && GFL_WipeIsFinished() == TRUE && GFL_SndBGMIsFading() == FALSE) {
         GFL_SndBGMStopImmediate();
-        return SEQ_2ND_EXIT;
+        return SEQUENCE_2ND_EXIT;
     }
     switch (wk->subSeq) {
     case SECOND_STEP_WAIT:
         wk->subSeq++;
-        return HallOfFameDemoSeq_SetWait(wk, 32);
+        return HallOfFameDemoSequence_SetWait(wk, 32);
     case SECOND_STEP_SOUND:
         GFL_SndSEPlay(SEQ_SE_DDEMO_03);
         wk->subSeq++;
@@ -401,27 +402,27 @@ static int HallOfFameDemoSeq_Main2nd(HallOfFameDemoWork *wk) {
         } else {
             GFL_SndSEPlay(SEQ_SE_ROTATION_B);
             wk->subSeq++;
-            return HallOfFameDemoSeq_SetWait(wk, 32);
+            return HallOfFameDemoSequence_SetWait(wk, 32);
         }
         break;
     case SECOND_STEP_OPEN_PLATES:
         HallOfFameDemoObj_SetVisible(wk, HALL_OF_FAME_DEMO_OBJ_PLATE_UPPER, TRUE);
         HallOfFameDemoObj_SetVisible(wk, HALL_OF_FAME_DEMO_OBJ_PLATE_LOWER, TRUE);
-        HallOfFameDemoObj_SetAnime(wk, HALL_OF_FAME_DEMO_OBJ_PLATE_UPPER, 2);
-        HallOfFameDemoObj_SetAnime(wk, HALL_OF_FAME_DEMO_OBJ_PLATE_LOWER, 2);
+        HallOfFameDemoObj_SetAnim(wk, HALL_OF_FAME_DEMO_OBJ_PLATE_UPPER, 2);
+        HallOfFameDemoObj_SetAnim(wk, HALL_OF_FAME_DEMO_OBJ_PLATE_LOWER, 2);
         wk->subSeq++;
         break;
     case SECOND_STEP_WAIT_PLATES:
         if (HallOfFameDemoObj_IsAnimating(wk, HALL_OF_FAME_DEMO_OBJ_PLATE_UPPER) == FALSE) {
             GFL_SndSEPlay(SEQ_SE_DDEMO_04);
             wk->subSeq++;
-            return HallOfFameDemoSeq_SetWait(wk, 16);
+            return HallOfFameDemoSequence_SetWait(wk, 16);
         }
         break;
     case SECOND_STEP_SHOW_PLAYER:
         HallOfFameDemoObj_SetFontOamVisible(wk, HALL_OF_FAME_DEMO_FOAM_PLAYER, TRUE);
         wk->subSeq++;
-        return HallOfFameDemoSeq_SetWait(wk, 32);
+        return HallOfFameDemoSequence_SetWait(wk, 32);
     case SECOND_STEP_SHOW_TITLE:
         HallOfFameDemoObj_SetFontOamVisible(wk, HALL_OF_FAME_DEMO_FOAM_TITLE_2ND, TRUE);
         wk->subSeq++;
@@ -434,7 +435,7 @@ static int HallOfFameDemoSeq_Main2nd(HallOfFameDemoWork *wk) {
             wk->count++;
         }
         break;
-    case SECOND_STEP_WAIT_POKE: {
+    case SECOND_STEP_WAIT_POKEMON: {
         BOOL start = FALSE;
 
         if (wk->monIndex == 0) {
@@ -447,7 +448,7 @@ static int HallOfFameDemoSeq_Main2nd(HallOfFameDemoWork *wk) {
             }
         }
         if (start == TRUE) {
-            HallOfFameDemoMain_AddMcss(wk);
+            HallOfFameDemoMain_AddMultiCellSprite(wk);
             wk->count = 0;
             wk->subSeq++;
         } else {
@@ -455,9 +456,9 @@ static int HallOfFameDemoSeq_Main2nd(HallOfFameDemoWork *wk) {
         }
         break;
     }
-    case SECOND_STEP_SLIDE_IN_POKE:
+    case SECOND_STEP_SLIDE_IN_POKEMON:
         if (wk->count != 20) {
-            HallOfFameDemoMain_MoveMcss(wk, -8);
+            HallOfFameDemoMain_MoveMultiCellSprite(wk, -8);
             wk->count++;
         } else {
             MCSS_ResumeAnimation(wk->mcss);
@@ -465,28 +466,28 @@ static int HallOfFameDemoSeq_Main2nd(HallOfFameDemoWork *wk) {
             wk->subSeq++;
         }
         break;
-    case SECOND_STEP_HOLD_POKE:
+    case SECOND_STEP_HOLD_POKEMON:
         if (wk->count != 128) {
             wk->count++;
         } else {
-            HallOfFameDemoMain_SetMcssCallBack(wk);
+            HallOfFameDemoMain_SetMultiCellSpriteCallBack(wk);
             wk->count = 0;
             wk->subSeq++;
         }
         break;
-    case SECOND_STEP_SLIDE_OUT_POKE:
-        if (wk->mcssAnmEnd != FALSE) {
+    case SECOND_STEP_SLIDE_OUT_POKEMON:
+        if (wk->multiCellSpriteAnimEnd != FALSE) {
             if (wk->count != 24) {
-                HallOfFameDemoMain_MoveMcss(wk, -8);
+                HallOfFameDemoMain_MoveMultiCellSprite(wk, -8);
                 wk->count++;
             } else {
-                HallOfFameDemoMain_DelMcss(wk);
+                HallOfFameDemoMain_DelMultiCellSprite(wk);
                 wk->count = 0;
                 wk->monIndex++;
                 if (wk->monIndex == wk->monCount) {
                     wk->monIndex = 0;
                 }
-                wk->subSeq = SECOND_STEP_WAIT_POKE;
+                wk->subSeq = SECOND_STEP_WAIT_POKEMON;
             }
         }
         break;
@@ -494,37 +495,37 @@ static int HallOfFameDemoSeq_Main2nd(HallOfFameDemoWork *wk) {
     if (wk->subSeq >= SECOND_STEP_SHOW_TITLE) {
         HallOfFameDemoObj_MainConfetti(wk);
     }
-    if (wk->subSeq >= SECOND_STEP_WAIT_POKE && wk->end == FALSE) {
+    if (wk->subSeq >= SECOND_STEP_WAIT_POKEMON && wk->end == FALSE) {
         if ((GCTX_HIDGetPressedKeys() & (PAD_BUTTON_A | PAD_BUTTON_B)) || GFL_HIDIsTouchPressed() == TRUE) {
             wk->end = TRUE;
             GFL_SndBGMFadeOut(220);
-            HallOfFameDemoSeq_SetFadeOut(wk, SEQ_2ND_EXIT, 188);
+            HallOfFameDemoSequence_SetFadeOut(wk, SEQUENCE_2ND_EXIT, 188);
         }
     }
-    return SEQ_2ND_MAIN;
+    return SEQUENCE_2ND_MAIN;
 }
 
-static int HallOfFameDemoSeq_SetFadeIn(HallOfFameDemoWork *wk, int next) {
+static int HallOfFameDemoSequence_SetFadeIn(HallOfFameDemoWork *wk, int next) {
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_IN, WIPE_TYPE_FADE_IN, WIPE_COLOR_BLACK, 6, 1, HEAPID_HALL_OF_FAME_DEMO);
     wk->nextSeq = next;
-    return SEQ_WIPE;
+    return SEQUENCE_WIPE;
 }
 
-static int HallOfFameDemoSeq_SetFadeOut(HallOfFameDemoWork *wk, int next, int division) {
+static int HallOfFameDemoSequence_SetFadeOut(HallOfFameDemoWork *wk, int next, int division) {
     GFL_WipeSet(WIPE_MODE_BOTH, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, WIPE_COLOR_BLACK, division, 1,
                 HEAPID_HALL_OF_FAME_DEMO);
     wk->nextSeq = next;
-    return SEQ_WIPE;
+    return SEQUENCE_WIPE;
 }
 
 // Waits for the given frames, then goes on with the sequence that runs
-static int HallOfFameDemoSeq_SetWait(HallOfFameDemoWork *wk, int wait) {
+static int HallOfFameDemoSequence_SetWait(HallOfFameDemoWork *wk, int wait) {
     wk->count = wait;
     wk->nextSeq = wk->mainSeq;
     return SEQ_WAIT;
 }
 
-static void HallOfFameDemoSeq_InitShake(HallOfFameDemoWork *wk) {
+static void HallOfFameDemoSequence_InitShake(HallOfFameDemoWork *wk) {
     u32 i;
 
     wk->shakeIndex = 0;
@@ -535,18 +536,18 @@ static void HallOfFameDemoSeq_InitShake(HallOfFameDemoWork *wk) {
 }
 
 // Moves an actor to the next place of the shake, or back in place and returns FALSE once it is over
-static BOOL HallOfFameDemoSeq_Shake(HallOfFameDemoWork *wk, u32 id) {
+static BOOL HallOfFameDemoSequence_Shake(HallOfFameDemoWork *wk, u32 id) {
     if (wk->shakeIndex == HALL_OF_FAME_DEMO_SHAKE_COUNT) {
-        HallOfFameDemoObj_SetPos(wk, id, wk->shakeBaseX, wk->shakeBaseY);
+        HallOfFameDemoObj_SetPosition(wk, id, wk->shakeBaseX, wk->shakeBaseY);
         return FALSE;
     }
-    HallOfFameDemoObj_SetPos(wk, id, wk->shakeBaseX + wk->shakeX[wk->shakeIndex],
-                             wk->shakeBaseY + wk->shakeY[wk->shakeIndex]);
+    HallOfFameDemoObj_SetPosition(wk, id, wk->shakeBaseX + wk->shakeX[wk->shakeIndex],
+                                  wk->shakeBaseY + wk->shakeY[wk->shakeIndex]);
     wk->shakeIndex++;
     return TRUE;
 }
 
-static void HallOfFameDemoSeq_RotateBg(HallOfFameDemoWork *wk) {
+static void HallOfFameDemoSequence_RotateBg(HallOfFameDemoWork *wk) {
     GFL_BGSysRotateBGReq(3, BG_ROTATE_ADD, 1);
     GFL_BGSysRotateBGReq(BGSYS_BG_SUB + 3, BG_ROTATE_ADD, 1);
 }

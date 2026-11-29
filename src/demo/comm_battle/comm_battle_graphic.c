@@ -22,20 +22,20 @@
 
 typedef struct {
     u32 unk0;
-} CommBtlDemoBG;
+} CommBattleDemoBG;
 
 typedef struct {
     CellActorUnit *unit;
-} CommBtlDemoClAct;
+} CommBattleDemoCellActor;
 
 typedef struct {
     G3DCamera *camera;
-} CommBtlDemoG3dSys;
+} CommBattleDemoG3dSystem;
 
-struct CommBtlDemoGraphic {
-    CommBtlDemoBG bg;
-    CommBtlDemoClAct clact;
-    CommBtlDemoG3dSys g3d;
+struct CommBattleDemoGraphic {
+    CommBattleDemoBG bg;
+    CommBattleDemoCellActor clact;
+    CommBattleDemoG3dSystem g3d;
     TCB *vblankTask;
 };
 
@@ -44,28 +44,29 @@ typedef struct {
     BGSetup setup;
     u32 mode;
     u32 enabled;
-} CommBtlDemoBGSetup;
+} CommBattleDemoBGSetup;
 
-static void CommBtlDemoGraphic_VBlank(TCB *tcb, void *data);
-static void CommBtlDemoBG_Init(CommBtlDemoBG *bg, HeapID heapId);
-static void CommBtlDemoBG_Free(CommBtlDemoBG *bg);
-static void CommBtlDemoBG_Update(CommBtlDemoBG *bg);
-static void CommBtlDemoBG_VBlank(CommBtlDemoBG *bg);
-static void CommBtlDemoClAct_Init(CommBtlDemoClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void CommBtlDemoClAct_Free(CommBtlDemoClAct *clact);
-static void CommBtlDemoClAct_Update(CommBtlDemoClAct *clact);
-static void CommBtlDemoClAct_VBlank(CommBtlDemoClAct *clact);
-static CellActorUnit *CommBtlDemoClAct_GetUnit(CommBtlDemoClAct *clact);
-static void CommBtlDemoG3dSys_Init(CommBtlDemoG3dSys *g3d, HeapID heapId);
-static void CommBtlDemoG3dSys_Free(CommBtlDemoG3dSys *g3d);
-static void CommBtlDemoG3dSys_Begin(CommBtlDemoG3dSys *g3d);
-static void CommBtlDemoG3dSys_End(CommBtlDemoG3dSys *g3d);
+static void CommBattleDemoGraphic_VBlank(TCB *tcb, void *data);
+static void CommBattleDemoBG_Init(CommBattleDemoBG *bg, HeapID heapId);
+static void CommBattleDemoBG_Free(CommBattleDemoBG *bg);
+static void CommBattleDemoBG_Update(CommBattleDemoBG *bg);
+static void CommBattleDemoBG_VBlank(CommBattleDemoBG *bg);
+static void CommBattleDemoCellActor_Init(CommBattleDemoCellActor *clact, const BGSysVRAMConfig *vramConfig,
+                                         HeapID heapId);
+static void CommBattleDemoCellActor_Free(CommBattleDemoCellActor *clact);
+static void CommBattleDemoCellActor_Update(CommBattleDemoCellActor *clact);
+static void CommBattleDemoCellActor_VBlank(CommBattleDemoCellActor *clact);
+static CellActorUnit *CommBattleDemoCellActor_GetUnit(CommBattleDemoCellActor *clact);
+static void CommBattleDemoG3dSystem_Init(CommBattleDemoG3dSystem *g3d, HeapID heapId);
+static void CommBattleDemoG3dSystem_Free(CommBattleDemoG3dSystem *g3d);
+static void CommBattleDemoG3dSystem_Begin(CommBattleDemoG3dSystem *g3d);
+static void CommBattleDemoG3dSystem_End(CommBattleDemoG3dSystem *g3d);
 
-static const VecFx32 sCommBtlDemoCameraTarget = { 0, 0, 0 };
-static const VecFx32 sCommBtlDemoCameraPosition = { 0, 0, FX32_CONST(128) };
+static const VecFx32 sCommBattleDemoCameraTarget = { 0, 0, 0 };
+static const VecFx32 sCommBattleDemoCameraPosition = { 0, 0, FX32_CONST(128) };
 
 // clang-format off
-static const BGSysVRAMConfig sCommBtlDemoVRAMConfig = {
+static const BGSysVRAMConfig sCommBattleDemoVRAMConfig = {
     GX_VRAM_BG_128_A, GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,       GX_VRAM_SUB_BGEXTPLTT_NONE,
     GX_VRAM_OBJ_64_E, GX_VRAM_OBJEXTPLTT_NONE, GX_VRAM_SUB_OBJ_16_I,       GX_VRAM_SUB_OBJEXTPLTT_NONE,
     GX_VRAM_TEX_01_BD, GX_VRAM_TEXPLTT_0_F,    GX_OBJVRAMMODE_CHAR_1D_64K, GX_OBJVRAMMODE_CHAR_1D_64K,
@@ -74,7 +75,7 @@ static const BGSysVRAMConfig sCommBtlDemoVRAMConfig = {
 // clang-format on
 
 // BG1 to BG3 of the main screen and BG0 to BG2 of the sub screen
-static const CommBtlDemoBGSetup sCommBtlDemoBGSetups[BG_COUNT] = {
+static const CommBattleDemoBGSetup sCommBattleDemoBGSetups[BG_COUNT] = {
     { 1,
       { 0, 0, 0x800, 0, BGRES_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE(0x1000), GX_BG_CHARBASE(0x8000), 0x8000,
         GX_BG_EXTPLTT_01, 0, GX_BG_AREAOVER_XLU, FALSE },
@@ -107,10 +108,10 @@ static const CommBtlDemoBGSetup sCommBtlDemoBGSetups[BG_COUNT] = {
       TRUE },
 };
 
-static const BGSysLCDConfig sCommBtlDemoLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
-static const ClActSysSetup sCommBtlDemoClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
+static const BGSysLCDConfig sCommBattleDemoLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
+static const ClActSysSetup sCommBattleDemoCellActorSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
 
-static const Light sCommBtlDemoLights[] = {
+static const Light sCommBattleDemoLights[] = {
     { { 0, -FX16_ONE, 0 }, GX_RGB(16, 16, 16) },
     { { 0, FX16_ONE, 0 }, GX_RGB(16, 16, 16) },
     { { 0, -FX16_ONE, 0 }, GX_RGB(16, 16, 16) },
@@ -118,7 +119,7 @@ static const Light sCommBtlDemoLights[] = {
 };
 
 // The 3D system calls this once it is set up
-static void CommBtlDemoGraphic_G3DInit(void) {
+static void CommBattleDemoGraphic_G3DInit(void) {
     u32 i;
 
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0, TRUE);
@@ -131,155 +132,157 @@ static void CommBtlDemoGraphic_G3DInit(void) {
     G3X_SetFog(FALSE, GX_FOGBLEND_COLOR_ALPHA, GX_FOGSLOPE_0x8000, 0);
     G3X_SetClearColor(GX_RGB(0, 0, 0), 0, 0x7fff, 63, FALSE);
     G3_ViewPort(0, 0, 255, 191);
-    for (i = 0; i < NELEMS(sCommBtlDemoLights); i++) {
-        GFL_G3DSysLightSet(i, &sCommBtlDemoLights[i]);
+    for (i = 0; i < NELEMS(sCommBattleDemoLights); i++) {
+        GFL_G3DSysLightSet(i, &sCommBattleDemoLights[i]);
     }
     GFL_G3DSysSetSwapBufferParams(GX_SORTMODE_MANUAL, GX_BUFFERMODE_Z);
 }
 
-CommBtlDemoGraphic *CommBtlDemoGraphic_Create(u32 layout, HeapID heapId) {
-    CommBtlDemoGraphic *graphic =
-        GFL_HeapAllocate(heapId, sizeof(CommBtlDemoGraphic), FALSE, "comm_btl_demo_graphic.c", 436);
+CommBattleDemoGraphic *CommBattleDemoGraphic_Create(u32 layout, HeapID heapId) {
+    CommBattleDemoGraphic *graphic =
+        GFL_HeapAllocate(heapId, sizeof(CommBattleDemoGraphic), FALSE, "comm_btl_demo_graphic.c", 436);
 
-    MI_CpuFill8(graphic, 0, sizeof(CommBtlDemoGraphic));
+    MI_CpuFill8(graphic, 0, sizeof(CommBattleDemoGraphic));
     G2_BlendNone();
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
     GFL_BGSysInitVRAM(GX_VRAM_NONE);
-    GFL_BGSysSetVRAMBanks(&sCommBtlDemoVRAMConfig);
+    GFL_BGSysSetVRAMBanks(&sCommBattleDemoVRAMConfig);
     GFL_BGSysSetDisplayLayout(layout);
     GFL_BGSysEnableEngines();
     GFL_BGSysDisableAllA();
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
-    CommBtlDemoBG_Init(&graphic->bg, heapId);
-    CommBtlDemoClAct_Init(&graphic->clact, &sCommBtlDemoVRAMConfig, heapId);
-    CommBtlDemoG3dSys_Init(&graphic->g3d, heapId);
-    graphic->vblankTask = GFL_VBlankTCBAdd(CommBtlDemoGraphic_VBlank, graphic, 0);
+    CommBattleDemoBG_Init(&graphic->bg, heapId);
+    CommBattleDemoCellActor_Init(&graphic->clact, &sCommBattleDemoVRAMConfig, heapId);
+    CommBattleDemoG3dSystem_Init(&graphic->g3d, heapId);
+    graphic->vblankTask = GFL_VBlankTCBAdd(CommBattleDemoGraphic_VBlank, graphic, 0);
     return graphic;
 }
 
-void CommBtlDemoGraphic_Free(CommBtlDemoGraphic *graphic) {
+void CommBattleDemoGraphic_Free(CommBattleDemoGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
-    CommBtlDemoG3dSys_Free(&graphic->g3d);
-    CommBtlDemoClAct_Free(&graphic->clact);
-    CommBtlDemoBG_Free(&graphic->bg);
+    CommBattleDemoG3dSystem_Free(&graphic->g3d);
+    CommBattleDemoCellActor_Free(&graphic->clact);
+    CommBattleDemoBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    MI_CpuFill8(graphic, 0, sizeof(CommBtlDemoGraphic));
+    MI_CpuFill8(graphic, 0, sizeof(CommBattleDemoGraphic));
     GFL_HeapFree(graphic);
 }
 
-void CommBtlDemoGraphic_Update(CommBtlDemoGraphic *graphic) {
-    CommBtlDemoClAct_Update(&graphic->clact);
-    CommBtlDemoBG_Update(&graphic->bg);
+void CommBattleDemoGraphic_Update(CommBattleDemoGraphic *graphic) {
+    CommBattleDemoCellActor_Update(&graphic->clact);
+    CommBattleDemoBG_Update(&graphic->bg);
 }
 
-void CommBtlDemoGraphic_Begin3D(CommBtlDemoGraphic *graphic) {
-    CommBtlDemoG3dSys_Begin(&graphic->g3d);
+void CommBattleDemoGraphic_Begin3D(CommBattleDemoGraphic *graphic) {
+    CommBattleDemoG3dSystem_Begin(&graphic->g3d);
 }
 
-void CommBtlDemoGraphic_End3D(CommBtlDemoGraphic *graphic) {
-    CommBtlDemoG3dSys_End(&graphic->g3d);
+void CommBattleDemoGraphic_End3D(CommBattleDemoGraphic *graphic) {
+    CommBattleDemoG3dSystem_End(&graphic->g3d);
 }
 
-CellActorUnit *CommBtlDemoGraphic_GetClActUnit(CommBtlDemoGraphic *graphic) {
-    return CommBtlDemoClAct_GetUnit(&graphic->clact);
+CellActorUnit *CommBattleDemoGraphic_GetCellActorUnit(CommBattleDemoGraphic *graphic) {
+    return CommBattleDemoCellActor_GetUnit(&graphic->clact);
 }
 
-static void CommBtlDemoGraphic_VBlank(TCB *tcb, void *data) {
-    CommBtlDemoGraphic *graphic = data;
+static void CommBattleDemoGraphic_VBlank(TCB *tcb, void *data) {
+    CommBattleDemoGraphic *graphic = data;
 
-    CommBtlDemoBG_VBlank(&graphic->bg);
-    CommBtlDemoClAct_VBlank(&graphic->clact);
+    CommBattleDemoBG_VBlank(&graphic->bg);
+    CommBattleDemoCellActor_VBlank(&graphic->clact);
 }
 
-static void CommBtlDemoBG_Init(CommBtlDemoBG *bg, HeapID heapId) {
+static void CommBattleDemoBG_Init(CommBattleDemoBG *bg, HeapID heapId) {
     u32 i;
 
-    MI_CpuFill8(bg, 0, sizeof(CommBtlDemoBG));
+    MI_CpuFill8(bg, 0, sizeof(CommBattleDemoBG));
     GFL_BGSysCreate(heapId);
     BmpWin_InitAllocator(heapId);
-    GFL_BGSysSetLCDConfig(&sCommBtlDemoLCDConfig);
-    for (i = 0; i < NELEMS(sCommBtlDemoBGSetups); i++) {
-        GFL_BGSysCreateBG(sCommBtlDemoBGSetups[i].bg, &sCommBtlDemoBGSetups[i].setup, sCommBtlDemoBGSetups[i].mode);
-        GFL_BGSysClearBG(sCommBtlDemoBGSetups[i].bg);
-        GFL_BGSysSetBGEnabled(sCommBtlDemoBGSetups[i].bg, sCommBtlDemoBGSetups[i].enabled);
+    GFL_BGSysSetLCDConfig(&sCommBattleDemoLCDConfig);
+    for (i = 0; i < NELEMS(sCommBattleDemoBGSetups); i++) {
+        GFL_BGSysCreateBG(sCommBattleDemoBGSetups[i].bg, &sCommBattleDemoBGSetups[i].setup,
+                          sCommBattleDemoBGSetups[i].mode);
+        GFL_BGSysClearBG(sCommBattleDemoBGSetups[i].bg);
+        GFL_BGSysSetBGEnabled(sCommBattleDemoBGSetups[i].bg, sCommBattleDemoBGSetups[i].enabled);
     }
 }
 
-static void CommBtlDemoBG_Free(CommBtlDemoBG *bg) {
+static void CommBattleDemoBG_Free(CommBattleDemoBG *bg) {
     u32 i;
 
-    for (i = 0; i < NELEMS(sCommBtlDemoBGSetups); i++) {
-        GFL_BGSysReleaseBG(sCommBtlDemoBGSetups[i].bg);
+    for (i = 0; i < NELEMS(sCommBattleDemoBGSetups); i++) {
+        GFL_BGSysReleaseBG(sCommBattleDemoBGSetups[i].bg);
     }
     BmpWin_FreeAllocator();
     GFL_BGSysFree();
-    MI_CpuFill8(bg, 0, sizeof(CommBtlDemoBG));
+    MI_CpuFill8(bg, 0, sizeof(CommBattleDemoBG));
 }
 
-static void CommBtlDemoBG_Update(CommBtlDemoBG *bg) {
+static void CommBattleDemoBG_Update(CommBattleDemoBG *bg) {
 }
 
-static void CommBtlDemoBG_VBlank(CommBtlDemoBG *bg) {
+static void CommBattleDemoBG_VBlank(CommBattleDemoBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void CommBtlDemoClAct_Init(CommBtlDemoClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(CommBtlDemoClAct));
-    ClActSys_Create(&sCommBtlDemoClActSetup, vramConfig, heapId);
+static void CommBattleDemoCellActor_Init(CommBattleDemoCellActor *clact, const BGSysVRAMConfig *vramConfig,
+                                         HeapID heapId) {
+    MI_CpuFill8(clact, 0, sizeof(CommBattleDemoCellActor));
+    ClActSys_Create(&sCommBattleDemoCellActorSetup, vramConfig, heapId);
     clact->unit = ClActUnit_Create(128, 0, heapId);
     ClActUnit_UseSystemRenderer(clact->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void CommBtlDemoClAct_Free(CommBtlDemoClAct *clact) {
+static void CommBattleDemoCellActor_Free(CommBattleDemoCellActor *clact) {
     ClActUnit_Delete(clact->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(CommBtlDemoClAct));
+    MI_CpuFill8(clact, 0, sizeof(CommBattleDemoCellActor));
 }
 
-static void CommBtlDemoClAct_Update(CommBtlDemoClAct *clact) {
+static void CommBattleDemoCellActor_Update(CommBattleDemoCellActor *clact) {
     ClActSys_Draw();
 }
 
-static void CommBtlDemoClAct_VBlank(CommBtlDemoClAct *clact) {
+static void CommBattleDemoCellActor_VBlank(CommBattleDemoCellActor *clact) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *CommBtlDemoClAct_GetUnit(CommBtlDemoClAct *clact) {
+static CellActorUnit *CommBattleDemoCellActor_GetUnit(CommBattleDemoCellActor *clact) {
     return clact->unit;
 }
 
-static void CommBtlDemoG3dSys_Init(CommBtlDemoG3dSys *g3d, HeapID heapId) {
-    GFL_G3DSysCreate(FALSE, 1, 0, 1, 0, heapId, CommBtlDemoGraphic_G3DInit);
+static void CommBattleDemoG3dSystem_Init(CommBattleDemoG3dSystem *g3d, HeapID heapId) {
+    GFL_G3DSysCreate(FALSE, 1, 0, 1, 0, heapId, CommBattleDemoGraphic_G3DInit);
     {
         VecFx32 upVector = { 0, FX32_ONE, 0 };
 
         g3d->camera =
             GFL_G3DCameraCreate(G3DCAM_PROJECTION_PERSPECTIVE, FX_SinIdx(DEG_TO_IDX(20)), FX_CosIdx(DEG_TO_IDX(20)),
-                                FX32_CONST(4.0 / 3.0), 0, FX32_ONE, FX32_CONST(1024), 0, &sCommBtlDemoCameraPosition,
-                                &upVector, &sCommBtlDemoCameraTarget, heapId);
+                                FX32_CONST(4.0 / 3.0), 0, FX32_ONE, FX32_CONST(1024), 0, &sCommBattleDemoCameraPosition,
+                                &upVector, &sCommBattleDemoCameraTarget, heapId);
     }
 }
 
-static void CommBtlDemoG3dSys_Free(CommBtlDemoG3dSys *g3d) {
+static void CommBattleDemoG3dSystem_Free(CommBattleDemoG3dSystem *g3d) {
     GFL_G3DCameraFree(g3d->camera);
     GFL_G3DSysFree();
 }
 
-static void CommBtlDemoG3dSys_Begin(CommBtlDemoG3dSys *g3d) {
+static void CommBattleDemoG3dSystem_Begin(CommBattleDemoG3dSystem *g3d) {
     GFL_G3DSysReset();
     GFL_G3DCameraFlush(g3d->camera);
     GFL_G3DSysMtxViewFlush();
 }
 
-static void CommBtlDemoG3dSys_End(CommBtlDemoG3dSys *g3d) {
+static void CommBattleDemoG3dSystem_End(CommBattleDemoG3dSystem *g3d) {
     GFL_G3DSysReqSwapBuffers();
 }

@@ -15,7 +15,7 @@ enum {
     STATE_DONE,
 };
 
-struct SaveControlIntr {
+struct SaveControlInterrupt {
     SaveControl *save;
     u8 state;
     // The state to go back to after a pause
@@ -29,69 +29,70 @@ struct SaveControlIntr {
     u32 keysBroken;
 };
 
-static void SaveControlIntr_OnSoftReset(void *work);
+static void SaveControlInterrupt_OnSoftReset(void *work);
 
-SaveControlIntr *SaveControlIntr_Create(HeapID heapId, SaveControl *save) {
-    SaveControlIntr *intr = GFL_HeapAllocate(heapId, sizeof(SaveControlIntr), TRUE, "save_control_intr.c", 71);
+SaveControlInterrupt *SaveControlInterrupt_Create(HeapID heapId, SaveControl *save) {
+    SaveControlInterrupt *interrupt =
+        GFL_HeapAllocate(heapId, sizeof(SaveControlInterrupt), TRUE, "save_control_intr.c", 71);
 
-    intr->save = save;
+    interrupt->save = save;
     if (SaveControl_IsDataAlreadyPresent(save) == TRUE) {
-        intr->disabled = TRUE;
+        interrupt->disabled = TRUE;
     } else {
-        GCTX_HIDSetSoftResetCallback(SaveControlIntr_OnSoftReset, intr);
+        GCTX_HIDSetSoftResetCallback(SaveControlInterrupt_OnSoftReset, interrupt);
     }
-    return intr;
+    return interrupt;
 }
 
-void SaveControlIntr_Free(SaveControlIntr *intr) {
+void SaveControlInterrupt_Free(SaveControlInterrupt *interrupt) {
     GCTX_HIDSetSoftResetCallback(NULL, NULL);
-    GFL_HeapFree(intr);
+    GFL_HeapFree(interrupt);
 }
 
-void SaveControlIntr_Start(SaveControlIntr *intr) {
-    if (intr->disabled == TRUE) {
+void SaveControlInterrupt_Start(SaveControlInterrupt *interrupt) {
+    if (interrupt->disabled == TRUE) {
         return;
     }
-    SaveControl_StartSave(intr->save);
-    if (intr->disabled == FALSE) {
-        TrainerDataSave_SetIntroSave(intr->save);
-        intr->giftsLoaded = SaveControl_GetGiftsLoaded(intr->save);
-        intr->giftsBroken = SaveControl_GetGiftsBroken(intr->save);
-        intr->keysLoaded = SaveControl_GetKeysLoaded(intr->save);
-        intr->keysBroken = SaveControl_GetKeysBroken(intr->save);
-        SaveControl_SetGiftsLoaded(intr->save, FALSE);
-        SaveControl_SetGiftsBroken(intr->save, FALSE);
-        SaveControl_SetKeysLoaded(intr->save, FALSE);
-        SaveControl_SetKeysBroken(intr->save, FALSE);
+    SaveControl_StartSave(interrupt->save);
+    if (interrupt->disabled == FALSE) {
+        TrainerDataSave_SetIntroSave(interrupt->save);
+        interrupt->giftsLoaded = SaveControl_GetGiftsLoaded(interrupt->save);
+        interrupt->giftsBroken = SaveControl_GetGiftsBroken(interrupt->save);
+        interrupt->keysLoaded = SaveControl_GetKeysLoaded(interrupt->save);
+        interrupt->keysBroken = SaveControl_GetKeysBroken(interrupt->save);
+        SaveControl_SetGiftsLoaded(interrupt->save, FALSE);
+        SaveControl_SetGiftsBroken(interrupt->save, FALSE);
+        SaveControl_SetKeysLoaded(interrupt->save, FALSE);
+        SaveControl_SetKeysBroken(interrupt->save, FALSE);
     }
-    intr->state = STATE_SAVING;
+    interrupt->state = STATE_SAVING;
 }
 
-u32 SaveControlIntr_Update(SaveControlIntr *intr) {
+u32 SaveControlInterrupt_Update(SaveControlInterrupt *interrupt) {
     u32 result;
 
-    if (intr->disabled == TRUE) {
+    if (interrupt->disabled == TRUE) {
         return SAVE_RESULT_OK;
     }
-    switch (intr->state) {
+    switch (interrupt->state) {
     case STATE_SAVING:
-        if (intr->pauseRequested == TRUE && getLockIDStatus_inline_stub() == FALSE) {
-            intr->resumeState = intr->state;
-            intr->state = STATE_PAUSED;
+        if (interrupt->pauseRequested == TRUE && getLockIDStatus_inline_stub() == FALSE) {
+            interrupt->resumeState = interrupt->state;
+            interrupt->state = STATE_PAUSED;
             return SAVE_RESULT_CONTINUE;
         }
-        result = SaveControl_ContinueSave(intr->save);
+        result = SaveControl_ContinueSave(interrupt->save);
         if (result - SAVE_RESULT_OK <= 1) {
-            intr->state = STATE_DONE;
-            SaveControl_SetGiftsLoaded(intr->save, intr->giftsLoaded);
-            SaveControl_SetGiftsBroken(intr->save, intr->giftsBroken);
-            SaveControl_SetKeysLoaded(intr->save, intr->keysLoaded);
-            SaveControl_SetKeysBroken(intr->save, intr->keysBroken);
+            interrupt->state = STATE_DONE;
+            SaveControl_SetGiftsLoaded(interrupt->save, interrupt->giftsLoaded);
+            SaveControl_SetGiftsBroken(interrupt->save, interrupt->giftsBroken);
+            SaveControl_SetKeysLoaded(interrupt->save, interrupt->keysLoaded);
+            SaveControl_SetKeysBroken(interrupt->save, interrupt->keysBroken);
         }
         return result;
     case STATE_PAUSED:
-        if (intr->pauseRequested == FALSE) {
-            intr->state = intr->resumeState;
+        if (interrupt->pauseRequested == FALSE) {
+            interrupt->state = interrupt->resumeState;
         }
         return SAVE_RESULT_CONTINUE;
     case STATE_DONE:
@@ -100,46 +101,46 @@ u32 SaveControlIntr_Update(SaveControlIntr *intr) {
     return SAVE_RESULT_CONTINUE;
 }
 
-void SaveControlIntr_Pause(SaveControlIntr *intr) {
-    if (intr->state != STATE_DONE) {
-        intr->pauseRequested = TRUE;
+void SaveControlIntr_Pause(SaveControlInterrupt *interrupt) {
+    if (interrupt->state != STATE_DONE) {
+        interrupt->pauseRequested = TRUE;
     }
 }
 
-void SaveControlIntr_Resume(SaveControlIntr *intr) {
-    if (intr->state != STATE_DONE) {
-        intr->pauseRequested = FALSE;
+void SaveControlIntr_Resume(SaveControlInterrupt *interrupt) {
+    if (interrupt->state != STATE_DONE) {
+        interrupt->pauseRequested = FALSE;
     }
 }
 
-BOOL SaveControlIntr_IsPausedOrDone(SaveControlIntr *intr) {
-    if (intr->disabled == TRUE || intr->state == STATE_DONE) {
+BOOL SaveControlIntr_IsPausedOrDone(SaveControlInterrupt *interrupt) {
+    if (interrupt->disabled == TRUE || interrupt->state == STATE_DONE) {
         return TRUE;
     }
-    if (intr->state == STATE_PAUSED) {
-        return TRUE;
-    }
-    return FALSE;
-}
-
-void SaveControlIntr_Nop(SaveControlIntr *intr) {
-}
-
-BOOL SaveControlIntr_IsDone(SaveControlIntr *intr) {
-    if (intr->disabled == TRUE) {
-        return TRUE;
-    }
-    if (intr->state == STATE_DONE) {
+    if (interrupt->state == STATE_PAUSED) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void SaveControlIntr_OnSoftReset(void *work) {
-    SaveControlIntr *intr = work;
+void SaveControlInterrupt_Nop(SaveControlInterrupt *interrupt) {
+}
 
-    if (intr->disabled == FALSE && intr->state != STATE_DONE) {
-        SaveControl_CancelSave(intr->save);
-        intr->disabled = TRUE;
+BOOL SaveControlInterrupt_IsDone(SaveControlInterrupt *interrupt) {
+    if (interrupt->disabled == TRUE) {
+        return TRUE;
+    }
+    if (interrupt->state == STATE_DONE) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+static void SaveControlInterrupt_OnSoftReset(void *work) {
+    SaveControlInterrupt *interrupt = work;
+
+    if (interrupt->disabled == FALSE && interrupt->state != STATE_DONE) {
+        SaveControl_CancelSave(interrupt->save);
+        interrupt->disabled = TRUE;
     }
 }

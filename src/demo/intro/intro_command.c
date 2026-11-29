@@ -35,30 +35,30 @@
 
 enum {
     INTRO_YES_NO_YES = 0,
-    INTRO_YES_NO_NO,
+    INTRO_YES_NO_NUMBER,
 };
 
 typedef struct {
     u32 state;
     s32 counter;
     u32 unk8;
-} IntroCmdWork;
+} IntroCommandWork;
 
-struct IntroCmd {
+struct IntroCommand {
     HeapID heapId;
     IntroParam *param;
-    IntroMcss *mcss;
+    IntroMultiCellSprite *mcss;
     IntroG3d *g3d;
     IntroParticle *particle;
     IntroGraphic *graphic;
-    IntroMsg *msg;
+    IntroMessage *msg;
     u32 script;
-    const IntroCmdEntry *running[RUNNING_MAX];
-    IntroCmdWork work[RUNNING_MAX];
+    const IntroCommandEntry *running[RUNNING_MAX];
+    IntroCommandWork work[RUNNING_MAX];
     // The next command of the script
     u32 pc;
-    SaveControlIntr *saveTask;
-    // The screen of the band, which INTRO_CMD_OPEN_BAND copies to BG 2 a few rows at a time
+    SaveControlInterrupt *saveTask;
+    // The screen of the band, which INTRO_COMMAND_OPEN_BAND copies to BG 2 a few rows at a time
     u16 bandScreen[64 * 32];
     CellActor *obj;
     u32 objChars;
@@ -68,9 +68,9 @@ struct IntroCmd {
 
 // Returns TRUE once the command has ended. The arguments are not const: loads through a const pointer are scheduled
 // differently, so the scripts' entries are cast when passed
-typedef BOOL (*IntroCmdFunc)(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-typedef BOOL (*IntroCondFunc)(IntroCmd *cmd);
-typedef void (*IntroWordFunc)(IntroCmd *cmd, u32 slot);
+typedef BOOL (*IntroCommandFunction)(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+typedef BOOL (*IntroCondFunction)(IntroCommand *cmd);
+typedef void (*IntroWordFunction)(IntroCommand *cmd, u32 slot);
 
 // Each version has its own palette for the BGs
 #ifdef BLACK2
@@ -79,66 +79,66 @@ typedef void (*IntroWordFunc)(IntroCmd *cmd, u32 slot);
 #define BG_PALETTE_FILE 1
 #endif
 
-// The planes that INTRO_CMD_SET_BRIGHTNESS and the transition darken: all but BG 1, which has the messages
+// The planes that INTRO_COMMAND_SET_BRIGHTNESS and the transition darken: all but BG 1, which has the messages
 #define BRIGHTNESS_PLANES (GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ)
 
-static BOOL IntroCmd_Nop(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_GoTo(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_GoToModeScript(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_YesNo(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_If(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_LoadGraphics(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_SetResult(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_Wait(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_Fade(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_SetBrightness(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_StartBrightnessTransition(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_CheckBrightness(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_BGMPlay(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_WaitBGMPlaying(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_BGMFadeOut(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_BGMFadeIn(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_SEPlay(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_SEStop(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_WaitInput(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_LoadMessages(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_SetWord(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_Message(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_ClearMessage(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_AddSprite(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_SetSpriteVisible(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_SetSpriteAnimation(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_WaitSpriteAnimation(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_ClearSpriteAnimationEnded(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_MoveSpriteX(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_FadeSprite(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_Talk(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_SaveStart(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_SavePause(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_SaveResume(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_SaveNop(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_SaveWait(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_SetMsgLanguage(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_SetGender(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_PokemonAppear(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_Particles(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_SetModelVisible(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_SetModelFrame(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_OpenModel(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_ChooseGender(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_ModelBack(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_OpenBand(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_CloseBand(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_CreateObj(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_FreeObj(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_ObjFadeIn(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCmd_ObjFadeOut(IntroCmd *cmd, IntroCmdWork *work, s32 *args);
-static BOOL IntroCond_PlayerIsMale(IntroCmd *cmd);
-static void IntroWord_PlayerName(IntroCmd *cmd, u32 slot);
-static void IntroWord_RivalName(IntroCmd *cmd, u32 slot);
-static BOOL IntroCmd_Start(IntroCmd *cmd, const IntroCmdEntry *entry);
-static BOOL IntroCmd_RunCommands(IntroCmd *cmd);
-static void IntroCmd_End(IntroCmd *cmd, u8 slot);
+static BOOL IntroCommand_Nop(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_GoTo(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_GoToModeScript(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_YesNumber(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_If(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_LoadGraphics(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_SetResult(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_Wait(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_Fade(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_SetBrightness(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_StartBrightnessTransition(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_CheckBrightness(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_BGMPlay(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_WaitBGMPlaying(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_BGMFadeOut(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_BGMFadeIn(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_SEPlay(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_SEStop(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_WaitInput(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_LoadMessages(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_SetWord(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_Message(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_ClearMessage(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_AddSprite(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_SetSpriteVisible(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_SetSpriteAnimation(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_WaitSpriteAnimation(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_ClearSpriteAnimationEnded(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_MoveSpriteX(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_FadeSprite(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_Talk(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_SaveStart(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_SavePause(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_SaveResume(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_SaveNop(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_SaveWait(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_SetMessageLanguage(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_SetGender(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_PokemonAppear(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_Particles(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_SetModelVisible(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_SetModelFrame(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_OpenModel(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_ChooseGender(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_ModelBack(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_OpenBand(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_CloseBand(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_CreateObj(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_FreeObj(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_ObjFadeIn(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCommand_ObjFadeOut(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
+static BOOL IntroCond_PlayerIsMale(IntroCommand *cmd);
+static void IntroWord_PlayerName(IntroCommand *cmd, u32 slot);
+static void IntroWord_RivalName(IntroCommand *cmd, u32 slot);
+static BOOL IntroCommand_Start(IntroCommand *cmd, const IntroCommandEntry *entry);
+static BOOL IntroCommand_RunCommands(IntroCommand *cmd);
+static void IntroCommand_End(IntroCommand *cmd, u8 slot);
 
 static const ClActorSetup sObjSetup = { 128, 72, 0, 0, 1 };
 
@@ -154,104 +154,104 @@ static const MCSSLoadInfo sProfessorLoadInfo = { ARCID_INTRO,
                                                  0 };
 
 // INTRO_COND_*
-static IntroCondFunc sConditions[] = {
+static IntroCondFunction sConditions[] = {
     IntroCond_PlayerIsMale,
 };
 
 // INTRO_WORD_*
-static IntroWordFunc sWordFuncs[] = {
+static IntroWordFunction sWordFuncs[] = {
     IntroWord_PlayerName,
     IntroWord_RivalName,
 };
 
-static IntroCmdFunc sCommands[] = {
-    [INTRO_CMD_NONE] = NULL,
-    [INTRO_CMD_GOTO] = IntroCmd_GoTo,
-    [INTRO_CMD_GOTO_MODE_SCRIPT] = IntroCmd_GoToModeScript,
-    [INTRO_CMD_YES_NO] = IntroCmd_YesNo,
-    [INTRO_CMD_IF] = IntroCmd_If,
-    [INTRO_CMD_LOAD_GRAPHICS] = IntroCmd_LoadGraphics,
-    [INTRO_CMD_SET_RESULT] = IntroCmd_SetResult,
-    [INTRO_CMD_WAIT] = IntroCmd_Wait,
-    [INTRO_CMD_FADE] = IntroCmd_Fade,
-    [INTRO_CMD_SET_BRIGHTNESS] = IntroCmd_SetBrightness,
-    [INTRO_CMD_START_BRIGHTNESS_TRANSITION] = IntroCmd_StartBrightnessTransition,
-    [INTRO_CMD_CHECK_BRIGHTNESS] = IntroCmd_CheckBrightness,
-    [INTRO_CMD_BGM_PLAY] = IntroCmd_BGMPlay,
-    [INTRO_CMD_BGM_FADE_OUT] = IntroCmd_BGMFadeOut,
-    [INTRO_CMD_BGM_FADE_IN] = IntroCmd_BGMFadeIn,
-    [INTRO_CMD_WAIT_BGM_PLAYING] = IntroCmd_WaitBGMPlaying,
-    [INTRO_CMD_SE_PLAY] = IntroCmd_SEPlay,
-    [INTRO_CMD_SE_STOP] = IntroCmd_SEStop,
-    [INTRO_CMD_WAIT_INPUT] = IntroCmd_WaitInput,
-    [INTRO_CMD_LOAD_MESSAGES] = IntroCmd_LoadMessages,
-    [INTRO_CMD_SET_WORD] = IntroCmd_SetWord,
-    [INTRO_CMD_MESSAGE] = IntroCmd_Message,
-    [INTRO_CMD_CLEAR_MESSAGE] = IntroCmd_ClearMessage,
-    [INTRO_CMD_ADD_SPRITE] = IntroCmd_AddSprite,
-    [INTRO_CMD_SET_SPRITE_VISIBLE] = IntroCmd_SetSpriteVisible,
-    [INTRO_CMD_SET_SPRITE_ANIMATION] = IntroCmd_SetSpriteAnimation,
-    [INTRO_CMD_WAIT_SPRITE_ANIMATION] = IntroCmd_WaitSpriteAnimation,
-    [INTRO_CMD_CLEAR_SPRITE_ANIMATION_ENDED] = IntroCmd_ClearSpriteAnimationEnded,
-    [INTRO_CMD_MOVE_SPRITE_X] = IntroCmd_MoveSpriteX,
-    [INTRO_CMD_FADE_SPRITE] = IntroCmd_FadeSprite,
-    [INTRO_CMD_TALK] = IntroCmd_Talk,
-    [INTRO_CMD_SET_MSG_LANGUAGE] = IntroCmd_SetMsgLanguage,
-    [INTRO_CMD_SET_GENDER] = IntroCmd_SetGender,
-    [INTRO_CMD_POKEMON_APPEAR] = IntroCmd_PokemonAppear,
-    [INTRO_CMD_PARTICLES] = IntroCmd_Particles,
-    [INTRO_CMD_SET_MODEL_VISIBLE] = IntroCmd_SetModelVisible,
-    [INTRO_CMD_SET_MODEL_FRAME] = IntroCmd_SetModelFrame,
-    [INTRO_CMD_OPEN_MODEL] = IntroCmd_OpenModel,
-    [INTRO_CMD_CHOOSE_GENDER] = IntroCmd_ChooseGender,
-    [INTRO_CMD_MODEL_BACK] = IntroCmd_ModelBack,
-    [INTRO_CMD_SAVE_START] = IntroCmd_SaveStart,
-    [INTRO_CMD_SAVE_PAUSE] = IntroCmd_SavePause,
-    [INTRO_CMD_SAVE_RESUME] = IntroCmd_SaveResume,
-    [INTRO_CMD_SAVE_NOP] = IntroCmd_SaveNop,
-    [INTRO_CMD_SAVE_WAIT] = IntroCmd_SaveWait,
-    [INTRO_CMD_OPEN_BAND] = IntroCmd_OpenBand,
-    [INTRO_CMD_CLOSE_BAND] = IntroCmd_CloseBand,
-    [INTRO_CMD_CREATE_OBJ] = IntroCmd_CreateObj,
-    [INTRO_CMD_FREE_OBJ] = IntroCmd_FreeObj,
-    [INTRO_CMD_OBJ_FADE_IN] = IntroCmd_ObjFadeIn,
-    [INTRO_CMD_OBJ_FADE_OUT] = IntroCmd_ObjFadeOut,
-    [INTRO_CMD_NOP] = IntroCmd_Nop,
-    [INTRO_CMD_END] = NULL,
+static IntroCommandFunction sCommands[] = {
+    [INTRO_COMMAND_NONE] = NULL,
+    [INTRO_COMMAND_GOTO] = IntroCommand_GoTo,
+    [INTRO_COMMAND_GOTO_MODE_SCRIPT] = IntroCommand_GoToModeScript,
+    [INTRO_COMMAND_YES_NUMBER] = IntroCommand_YesNumber,
+    [INTRO_COMMAND_IF] = IntroCommand_If,
+    [INTRO_COMMAND_LOAD_GRAPHICS] = IntroCommand_LoadGraphics,
+    [INTRO_COMMAND_SET_RESULT] = IntroCommand_SetResult,
+    [INTRO_COMMAND_WAIT] = IntroCommand_Wait,
+    [INTRO_COMMAND_FADE] = IntroCommand_Fade,
+    [INTRO_COMMAND_SET_BRIGHTNESS] = IntroCommand_SetBrightness,
+    [INTRO_COMMAND_START_BRIGHTNESS_TRANSITION] = IntroCommand_StartBrightnessTransition,
+    [INTRO_COMMAND_CHECK_BRIGHTNESS] = IntroCommand_CheckBrightness,
+    [INTRO_COMMAND_BGM_PLAY] = IntroCommand_BGMPlay,
+    [INTRO_COMMAND_BGM_FADE_OUT] = IntroCommand_BGMFadeOut,
+    [INTRO_COMMAND_BGM_FADE_IN] = IntroCommand_BGMFadeIn,
+    [INTRO_COMMAND_WAIT_BGM_PLAYING] = IntroCommand_WaitBGMPlaying,
+    [INTRO_COMMAND_SE_PLAY] = IntroCommand_SEPlay,
+    [INTRO_COMMAND_SE_STOP] = IntroCommand_SEStop,
+    [INTRO_COMMAND_WAIT_INPUT] = IntroCommand_WaitInput,
+    [INTRO_COMMAND_LOAD_MESSAGES] = IntroCommand_LoadMessages,
+    [INTRO_COMMAND_SET_WORD] = IntroCommand_SetWord,
+    [INTRO_COMMAND_MESSAGE] = IntroCommand_Message,
+    [INTRO_COMMAND_CLEAR_MESSAGE] = IntroCommand_ClearMessage,
+    [INTRO_COMMAND_ADD_SPRITE] = IntroCommand_AddSprite,
+    [INTRO_COMMAND_SET_SPRITE_VISIBLE] = IntroCommand_SetSpriteVisible,
+    [INTRO_COMMAND_SET_SPRITE_ANIMATION] = IntroCommand_SetSpriteAnimation,
+    [INTRO_COMMAND_WAIT_SPRITE_ANIMATION] = IntroCommand_WaitSpriteAnimation,
+    [INTRO_COMMAND_CLEAR_SPRITE_ANIMATION_ENDED] = IntroCommand_ClearSpriteAnimationEnded,
+    [INTRO_COMMAND_MOVE_SPRITE_X] = IntroCommand_MoveSpriteX,
+    [INTRO_COMMAND_FADE_SPRITE] = IntroCommand_FadeSprite,
+    [INTRO_COMMAND_TALK] = IntroCommand_Talk,
+    [INTRO_COMMAND_SET_MESSAGE_LANGUAGE] = IntroCommand_SetMessageLanguage,
+    [INTRO_COMMAND_SET_GENDER] = IntroCommand_SetGender,
+    [INTRO_COMMAND_POKEMON_APPEAR] = IntroCommand_PokemonAppear,
+    [INTRO_COMMAND_PARTICLES] = IntroCommand_Particles,
+    [INTRO_COMMAND_SET_MODEL_VISIBLE] = IntroCommand_SetModelVisible,
+    [INTRO_COMMAND_SET_MODEL_FRAME] = IntroCommand_SetModelFrame,
+    [INTRO_COMMAND_OPEN_MODEL] = IntroCommand_OpenModel,
+    [INTRO_COMMAND_CHOOSE_GENDER] = IntroCommand_ChooseGender,
+    [INTRO_COMMAND_MODEL_BACK] = IntroCommand_ModelBack,
+    [INTRO_COMMAND_SAVE_START] = IntroCommand_SaveStart,
+    [INTRO_COMMAND_SAVE_PAUSE] = IntroCommand_SavePause,
+    [INTRO_COMMAND_SAVE_RESUME] = IntroCommand_SaveResume,
+    [INTRO_COMMAND_SAVE_NOP] = IntroCommand_SaveNop,
+    [INTRO_COMMAND_SAVE_WAIT] = IntroCommand_SaveWait,
+    [INTRO_COMMAND_OPEN_BAND] = IntroCommand_OpenBand,
+    [INTRO_COMMAND_CLOSE_BAND] = IntroCommand_CloseBand,
+    [INTRO_COMMAND_CREATE_OBJ] = IntroCommand_CreateObj,
+    [INTRO_COMMAND_FREE_OBJ] = IntroCommand_FreeObj,
+    [INTRO_COMMAND_OBJ_FADE_IN] = IntroCommand_ObjFadeIn,
+    [INTRO_COMMAND_OBJ_FADE_OUT] = IntroCommand_ObjFadeOut,
+    [INTRO_COMMAND_NOP] = IntroCommand_Nop,
+    [INTRO_COMMAND_END] = NULL,
 };
 
-static BOOL IntroCmd_Nop(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_Nop(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     return TRUE;
 }
 
-static BOOL IntroCmd_GoTo(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_GoTo(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     cmd->script = args[0];
     cmd->pc = 0;
     return TRUE;
 }
 
 // Mode 0 starts from the beginning too
-static BOOL IntroCmd_GoToModeScript(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_GoToModeScript(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     s32 script = cmd->param->mode;
 
     if (script == 0) {
         script++;
     }
-    IntroCmd_GoTo(cmd, NULL, &script);
+    IntroCommand_GoTo(cmd, NULL, &script);
     return TRUE;
 }
 
 // Starts the command after the question for yes, or the one after that for no, and goes on past both
-static void IntroCmd_FinishYesNo(IntroCmd *cmd, s32 choice) {
-    const IntroCmdEntry *entry = &IntroScript_Get(cmd->script)[cmd->pc];
+static void IntroCommand_FinishYesNumber(IntroCommand *cmd, s32 choice) {
+    const IntroCommandEntry *entry = &IntroScript_Get(cmd->script)[cmd->pc];
 
-    IntroMsg_CloseMenu(cmd->msg);
+    IntroMessage_CloseMenu(cmd->msg);
     if (choice == INTRO_YES_NO_YES) {
         if (entry != NULL) {
-            IntroCmd_Start(cmd, entry);
+            IntroCommand_Start(cmd, entry);
         }
     } else if (++entry != NULL) {
-        IntroCmd_Start(cmd, entry);
+        IntroCommand_Start(cmd, entry);
     }
     cmd->pc += 2;
 }
@@ -261,7 +261,7 @@ enum {
     STEP_YESNO_WAIT,
 };
 
-static BOOL IntroCmd_YesNo(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_YesNumber(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     IntroMenuItem items[2];
     s32 choice;
     u32 result;
@@ -271,18 +271,18 @@ static BOOL IntroCmd_YesNo(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
         items[0].message = args[0];
         items[0].value = INTRO_YES_NO_YES;
         items[1].message = args[1];
-        items[1].value = INTRO_YES_NO_NO;
-        IntroMsg_OpenMenu(cmd->msg, items, 2, args[2]);
+        items[1].value = INTRO_YES_NO_NUMBER;
+        IntroMessage_OpenMenu(cmd->msg, items, 2, args[2]);
         work->state++;
         break;
     case STEP_YESNO_WAIT:
-        IntroMsg_UpdateMenu(cmd->msg);
-        result = IntroMsg_GetMenuResult(cmd->msg, &choice);
+        IntroMessage_UpdateMenu(cmd->msg);
+        result = IntroMessage_GetMenuResult(cmd->msg, &choice);
         if (result == INTRO_MENU_CHOSEN) {
-            IntroCmd_FinishYesNo(cmd, choice);
+            IntroCommand_FinishYesNumber(cmd, choice);
             return TRUE;
         } else if (result == INTRO_MENU_CANCELLED) {
-            IntroCmd_FinishYesNo(cmd, INTRO_YES_NO_NO);
+            IntroCommand_FinishYesNumber(cmd, INTRO_YES_NO_NUMBER);
             return TRUE;
         }
         break;
@@ -291,20 +291,20 @@ static BOOL IntroCmd_YesNo(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
 }
 
 // Starts the next command if the condition holds, or the one after it if not, and goes on past both
-static BOOL IntroCmd_If(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
-    const IntroCmdEntry *entry = &IntroScript_Get(cmd->script)[cmd->pc];
+static BOOL IntroCommand_If(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
+    const IntroCommandEntry *entry = &IntroScript_Get(cmd->script)[cmd->pc];
 
     if (!sConditions[args[0]](cmd)) {
         entry++;
     }
     if (entry != NULL) {
-        IntroCmd_Start(cmd, entry);
+        IntroCommand_Start(cmd, entry);
     }
     cmd->pc += 2;
     return TRUE;
 }
 
-static BOOL IntroCmd_LoadGraphics(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_LoadGraphics(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     HeapID heapId = cmd->heapId;
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_INTRO, heapId);
     NNSG2dScreenData *screen;
@@ -326,12 +326,12 @@ static BOOL IntroCmd_LoadGraphics(IntroCmd *cmd, IntroCmdWork *work, s32 *args) 
     return TRUE;
 }
 
-static BOOL IntroCmd_SetResult(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_SetResult(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     cmd->param->result = args[0];
     return TRUE;
 }
 
-static BOOL IntroCmd_Wait(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_Wait(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     if (work->counter > args[0]) {
         return TRUE;
     }
@@ -344,7 +344,7 @@ enum {
     STEP_FADE_WAIT,
 };
 
-static BOOL IntroCmd_Fade(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_Fade(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     switch (work->state) {
     case STEP_FADE_START:
         GFL_FadeSet(args[0], args[1], args[2], args[3]);
@@ -359,44 +359,44 @@ static BOOL IntroCmd_Fade(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
     return FALSE;
 }
 
-static BOOL IntroCmd_SetBrightness(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_SetBrightness(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     BrightnessController_SetScreenBrightness(args[0], BRIGHTNESS_PLANES, BRIGHTNESS_MAIN_SCREEN);
     return TRUE;
 }
 
-static BOOL IntroCmd_StartBrightnessTransition(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_StartBrightnessTransition(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     BrightnessController_StartTransition(args[0], args[1], args[2], BRIGHTNESS_PLANES, BRIGHTNESS_MAIN_SCREEN);
     return TRUE;
 }
 
-static BOOL IntroCmd_CheckBrightness(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_CheckBrightness(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     BrightnessController_IsTransitionComplete(BRIGHTNESS_MAIN_SCREEN);
     return TRUE;
 }
 
-static BOOL IntroCmd_BGMPlay(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_BGMPlay(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     GFL_SndBGMPlay(args[0], SND_CHANNEL_MASK_ALL);
     return TRUE;
 }
 
-static BOOL IntroCmd_WaitBGMPlaying(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_WaitBGMPlaying(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     if (GFL_SndBGMIsPlaying()) {
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL IntroCmd_BGMFadeOut(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_BGMFadeOut(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     GFL_SndBGMFadeOut(args[0]);
     return TRUE;
 }
 
-static BOOL IntroCmd_BGMFadeIn(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_BGMFadeIn(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     GFL_SndBGMFadeIn(args[0]);
     return TRUE;
 }
 
-static BOOL IntroCmd_SEPlay(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_SEPlay(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     s32 player;
 
     GFL_SndSEPlay(args[0]);
@@ -410,41 +410,41 @@ static BOOL IntroCmd_SEPlay(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
     return TRUE;
 }
 
-static BOOL IntroCmd_SEStop(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_SEStop(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     GFL_SndPlayerStop(GFL_SndSeqGetPlayerIndex(args[0]));
     return TRUE;
 }
 
-static BOOL IntroCmd_WaitInput(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_WaitInput(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     if (GFL_HIDIsTouchPressed() || GCTX_HIDGetPressedKeys()) {
         return TRUE;
     }
     return FALSE;
 }
 
-static BOOL IntroCmd_LoadMessages(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
-    IntroMsg_LoadMessages(cmd->msg, args[0], args[1]);
+static BOOL IntroCommand_LoadMessages(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
+    IntroMessage_LoadMessages(cmd->msg, args[0], args[1]);
     return TRUE;
 }
 
-static BOOL IntroCmd_SetWord(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_SetWord(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     sWordFuncs[args[0]](cmd, args[1]);
     return TRUE;
 }
 
 enum {
     STEP_MSG_PRINT,
-    STEP_MSG_WAIT,
+    STEP_MESSAGE_WAIT,
 };
 
-static BOOL IntroCmd_Message(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_Message(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     switch (work->state) {
     case STEP_MSG_PRINT:
-        IntroMsg_Print(cmd->msg, args[0], args[1]);
+        IntroMessage_Print(cmd->msg, args[0], args[1]);
         work->state++;
         break;
-    case STEP_MSG_WAIT:
-        if (IntroMsg_UpdatePrint(cmd->msg)) {
+    case STEP_MESSAGE_WAIT:
+        if (IntroMessage_UpdatePrint(cmd->msg)) {
             return TRUE;
         }
         break;
@@ -452,41 +452,41 @@ static BOOL IntroCmd_Message(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
     return FALSE;
 }
 
-static BOOL IntroCmd_ClearMessage(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
-    IntroMsg_Clear(cmd->msg);
+static BOOL IntroCommand_ClearMessage(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
+    IntroMessage_Clear(cmd->msg);
     return TRUE;
 }
 
-static BOOL IntroCmd_AddSprite(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_AddSprite(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     if (args[1] == SPECIES_NONE) {
-        IntroMcss_Add(cmd->mcss, args[2], args[3], 0, &sProfessorLoadInfo, args[0]);
+        IntroMultiCellSprite_Add(cmd->mcss, args[2], args[3], 0, &sProfessorLoadInfo, args[0]);
     } else {
-        IntroMcss_AddPokemon(cmd->mcss, args[2], args[3], FX32_ONE, args[1], args[0]);
+        IntroMultiCellSprite_AddPokemon(cmd->mcss, args[2], args[3], FX32_ONE, args[1], args[0]);
     }
     return TRUE;
 }
 
-static BOOL IntroCmd_SetSpriteVisible(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
-    IntroMcss_SetVisible(cmd->mcss, args[1], args[0]);
+static BOOL IntroCommand_SetSpriteVisible(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
+    IntroMultiCellSprite_SetVisible(cmd->mcss, args[1], args[0]);
     return TRUE;
 }
 
-static BOOL IntroCmd_SetSpriteAnimation(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
-    IntroMcss_SetAnimation(cmd->mcss, args[0], args[1], args[2]);
+static BOOL IntroCommand_SetSpriteAnimation(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
+    IntroMultiCellSprite_SetAnimation(cmd->mcss, args[0], args[1], args[2]);
     return TRUE;
 }
 
-static BOOL IntroCmd_WaitSpriteAnimation(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
-    return IntroMcss_IsAnimationEnded(cmd->mcss, args[0]);
+static BOOL IntroCommand_WaitSpriteAnimation(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
+    return IntroMultiCellSprite_IsAnimationEnded(cmd->mcss, args[0]);
 }
 
-static BOOL IntroCmd_ClearSpriteAnimationEnded(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
-    IntroMcss_ClearAnimationEnded(cmd->mcss, args[0]);
+static BOOL IntroCommand_ClearSpriteAnimationEnded(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
+    IntroMultiCellSprite_ClearAnimationEnded(cmd->mcss, args[0]);
     return TRUE;
 }
 
-static BOOL IntroCmd_MoveSpriteX(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
-    return IntroMcss_MoveX(cmd->mcss, args[0], args[1], args[2]);
+static BOOL IntroCommand_MoveSpriteX(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
+    return IntroMultiCellSprite_MoveX(cmd->mcss, args[0], args[1], args[2]);
 }
 
 enum {
@@ -494,29 +494,29 @@ enum {
     STEP_SPRITE_FADE,
 };
 
-static BOOL IntroCmd_FadeSprite(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_FadeSprite(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     switch (work->state) {
     case STEP_SPRITE_SET_ALPHA:
         if (args[1]) {
-            IntroMcss_SetAlpha(cmd->mcss, args[0], 1);
+            IntroMultiCellSprite_SetAlpha(cmd->mcss, args[0], 1);
         } else {
-            IntroMcss_SetAlpha(cmd->mcss, args[0], 31);
+            IntroMultiCellSprite_SetAlpha(cmd->mcss, args[0], 31);
         }
-        IntroMcss_SetVisible(cmd->mcss, TRUE, args[0]);
+        IntroMultiCellSprite_SetVisible(cmd->mcss, TRUE, args[0]);
         work->counter = 31;
         work->state++;
         break;
     case STEP_SPRITE_FADE:
         work->counter -= 2;
         if (work->counter <= 0) {
-            IntroMcss_SetAlpha(cmd->mcss, args[0], 31);
-            IntroMcss_SetVisible(cmd->mcss, args[1], args[0]);
+            IntroMultiCellSprite_SetAlpha(cmd->mcss, args[0], 31);
+            IntroMultiCellSprite_SetVisible(cmd->mcss, args[1], args[0]);
             return TRUE;
         }
         if (args[1] == TRUE) {
-            IntroMcss_SetAlpha(cmd->mcss, args[0], (u8)(31 - work->counter));
+            IntroMultiCellSprite_SetAlpha(cmd->mcss, args[0], (u8)(31 - work->counter));
         } else if (args[1] == FALSE) {
-            IntroMcss_SetAlpha(cmd->mcss, args[0], (u8)work->counter);
+            IntroMultiCellSprite_SetAlpha(cmd->mcss, args[0], (u8)work->counter);
         }
         break;
     }
@@ -528,27 +528,27 @@ enum {
     STEP_TALK_WAIT,
 };
 
-static BOOL IntroCmd_Talk(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_Talk(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     s32 message = args[0];
     s32 sprite = args[1];
 
     switch (work->state) {
     case STEP_TALK_PRINT:
-        IntroMsg_Print(cmd->msg, message, args[2]);
+        IntroMessage_Print(cmd->msg, message, args[2]);
         work->state++;
         break;
     case STEP_TALK_WAIT:
-        if (IntroMsg_UpdatePrint(cmd->msg)) {
-            IntroMcss_SetFlipV(cmd->mcss, sprite, TRUE);
+        if (IntroMessage_UpdatePrint(cmd->msg)) {
+            IntroMultiCellSprite_SetFlipV(cmd->mcss, sprite, TRUE);
             return TRUE;
         }
-        switch (IntroMsg_GetPrintState(cmd->msg)) {
+        switch (IntroMessage_GetPrintState(cmd->msg)) {
         case PRINT_STREAM_PAUSED:
-            IntroMcss_SetFlipV(cmd->mcss, sprite, TRUE);
+            IntroMultiCellSprite_SetFlipV(cmd->mcss, sprite, TRUE);
             work->counter = 0;
             break;
         case PRINT_STREAM_RUNNING:
-            IntroMcss_SetFlipV(cmd->mcss, sprite, work->counter % 12 < 6 ? TRUE : FALSE);
+            IntroMultiCellSprite_SetFlipV(cmd->mcss, sprite, work->counter % 12 < 6 ? TRUE : FALSE);
             work->counter++;
             break;
         case PRINT_STREAM_DONE:
@@ -559,8 +559,8 @@ static BOOL IntroCmd_Talk(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
     return FALSE;
 }
 
-static BOOL IntroCmd_SaveStart(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
-    SaveControlIntr_Start(cmd->saveTask);
+static BOOL IntroCommand_SaveStart(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
+    SaveControlInterrupt_Start(cmd->saveTask);
     return TRUE;
 }
 
@@ -569,7 +569,7 @@ enum {
     STEP_WAIT_SAVE_PAUSE,
 };
 
-static BOOL IntroCmd_SavePause(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_SavePause(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     switch (work->state) {
     case STEP_PAUSE_SAVE:
         SaveControlIntr_Pause(cmd->saveTask);
@@ -584,13 +584,13 @@ static BOOL IntroCmd_SavePause(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
     return FALSE;
 }
 
-static BOOL IntroCmd_SaveResume(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_SaveResume(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     SaveControlIntr_Resume(cmd->saveTask);
     return TRUE;
 }
 
-static BOOL IntroCmd_SaveNop(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
-    SaveControlIntr_Nop(cmd->saveTask);
+static BOOL IntroCommand_SaveNop(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
+    SaveControlInterrupt_Nop(cmd->saveTask);
     return TRUE;
 }
 
@@ -600,25 +600,25 @@ enum {
     STEP_SAVE_HIDE_ICON,
 };
 
-static BOOL IntroCmd_SaveWait(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_SaveWait(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     switch (work->state) {
     case STEP_SAVE_WAIT_DONE:
-        if (SaveControlIntr_IsDone(cmd->saveTask) == TRUE) {
+        if (SaveControlInterrupt_IsDone(cmd->saveTask) == TRUE) {
             return TRUE;
         }
         // Creating save data. Please wait...
-        IntroMsg_Print(cmd->msg, GameStart_Text_CreatingSaveDataPlease, FALSE);
+        IntroMessage_Print(cmd->msg, GameStart_Text_CreatingSaveDataPlease, FALSE);
         work->state++;
         break;
     case STEP_SAVE_SHOW_ICON:
-        if (IntroMsg_UpdatePrint(cmd->msg) == TRUE) {
-            IntroMsg_ShowWaitIcon(cmd->msg);
+        if (IntroMessage_UpdatePrint(cmd->msg) == TRUE) {
+            IntroMessage_ShowWaitIcon(cmd->msg);
             work->state++;
         }
         break;
     case STEP_SAVE_HIDE_ICON:
-        if (SaveControlIntr_IsDone(cmd->saveTask) == TRUE) {
-            IntroMsg_HideWaitIcon(cmd->msg);
+        if (SaveControlInterrupt_IsDone(cmd->saveTask) == TRUE) {
+            IntroMessage_HideWaitIcon(cmd->msg);
             return TRUE;
         }
         break;
@@ -626,7 +626,7 @@ static BOOL IntroCmd_SaveWait(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
     return FALSE;
 }
 
-static BOOL IntroCmd_SetMsgLanguage(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_SetMessageLanguage(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     Config *config = cmd->param->config;
 
     if (args[0] == FALSE) {
@@ -637,7 +637,7 @@ static BOOL IntroCmd_SetMsgLanguage(IntroCmd *cmd, IntroCmdWork *work, s32 *args
     return TRUE;
 }
 
-static BOOL IntroCmd_SetGender(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_SetGender(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     PlayerInfo *info = cmd->param->playerInfo;
 
     if (args[0] == GENDER_MALE) {
@@ -650,15 +650,15 @@ static BOOL IntroCmd_SetGender(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
 
 // The Pokémon drops to its place, then plays its animation and cries
 enum {
-    STEP_POKE_WAIT_COUNT,
-    STEP_POKE_DROP,
-    STEP_POKE_ANIMATE,
-    STEP_POKE_WAIT_VOICE,
+    STEP_POKEMON_WAIT_COUNT,
+    STEP_POKEMON_DROP,
+    STEP_POKEMON_ANIMATE,
+    STEP_POKEMON_WAIT_VOICE,
 };
 
-static BOOL IntroCmd_PokemonAppear(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_PokemonAppear(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     switch (work->state) {
-    case STEP_POKE_WAIT_COUNT:
+    case STEP_POKEMON_WAIT_COUNT:
         if (work->counter == 3) {
             work->counter = 0;
             work->state++;
@@ -666,22 +666,22 @@ static BOOL IntroCmd_PokemonAppear(IntroCmd *cmd, IntroCmdWork *work, s32 *args)
             work->counter++;
         }
         break;
-    case STEP_POKE_DROP:
-        if (IntroMcss_DecreaseY(cmd->mcss, FX32_ONE, FX32_CONST(-11.5)) == TRUE) {
+    case STEP_POKEMON_DROP:
+        if (IntroMultiCellSprite_DecreaseY(cmd->mcss, FX32_ONE, FX32_CONST(-11.5)) == TRUE) {
             GFL_SndSEPlay(SEQ_SE_TOUJOU_INTRO);
             work->state++;
         }
         break;
-    case STEP_POKE_ANIMATE:
+    case STEP_POKEMON_ANIMATE:
         if (!GFL_SndPlayerIsActiveAny()) {
-            IntroMcss_SetAnimation(cmd->mcss, INTRO_SPRITE_POKEMON, 0, TRUE);
-            PokeVoice_StartPlayback(cmd->param->pokeVoice);
+            IntroMultiCellSprite_SetAnimation(cmd->mcss, INTRO_SPRITE_POKEMON, 0, TRUE);
+            PokeVoice_StartPlayback(cmd->param->pokemonVoice);
             work->state++;
         }
         break;
-    case STEP_POKE_WAIT_VOICE:
-        if (!PokeVoice_IsPlaying(cmd->param->pokeVoice)) {
-            work->state = STEP_POKE_WAIT_COUNT;
+    case STEP_POKEMON_WAIT_VOICE:
+        if (!PokeVoice_IsPlaying(cmd->param->pokemonVoice)) {
+            work->state = STEP_POKEMON_WAIT_COUNT;
             return TRUE;
         }
         break;
@@ -689,24 +689,24 @@ static BOOL IntroCmd_PokemonAppear(IntroCmd *cmd, IntroCmdWork *work, s32 *args)
     return FALSE;
 }
 
-static BOOL IntroCmd_Particles(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_Particles(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG0, (GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG3), 0,
                        0);
-    IntroParticle_SetPos(cmd->particle, args[0], args[1], 0);
+    IntroParticle_SetPosition(cmd->particle, args[0], args[1], 0);
     return TRUE;
 }
 
-static BOOL IntroCmd_SetModelVisible(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_SetModelVisible(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     IntroG3d_SetVisible(cmd->g3d, args[0]);
     return TRUE;
 }
 
-static BOOL IntroCmd_SetModelFrame(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_SetModelFrame(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     IntroG3d_SetFrame(cmd->g3d, args[0]);
     return TRUE;
 }
 
-static BOOL IntroCmd_OpenModel(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_OpenModel(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     if (IntroG3d_Open(cmd->g3d)) {
         return TRUE;
     }
@@ -722,7 +722,7 @@ enum {
     STEP_GENDER_ANIM_BACK,
 };
 
-static BOOL IntroCmd_ChooseGender(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_ChooseGender(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     switch (work->state) {
     case STEP_GENDER_SETUP:
         IntroG3d_SetMode(cmd->g3d, INTRO_G3D_MODE_INITIAL);
@@ -777,7 +777,7 @@ static BOOL IntroCmd_ChooseGender(IntroCmd *cmd, IntroCmdWork *work, s32 *args) 
     return FALSE;
 }
 
-static BOOL IntroCmd_ModelBack(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_ModelBack(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     if (IntroG3d_AnimateBack(cmd->g3d)) {
         return TRUE;
     }
@@ -785,7 +785,7 @@ static BOOL IntroCmd_ModelBack(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
 }
 
 // Copies the band to BG 2 from its middle rows outwards, two rows a frame
-static BOOL IntroCmd_OpenBand(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_OpenBand(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     switch (work->state) {
     case 0:
         GFL_BGSysSetBGEnabled(2, TRUE);
@@ -821,8 +821,8 @@ static BOOL IntroCmd_OpenBand(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
     return FALSE;
 }
 
-// Clears BG 2 two rows a frame, then hides it. The rows do not all match the ones that INTRO_CMD_OPEN_BAND fills
-static BOOL IntroCmd_CloseBand(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+// Clears BG 2 two rows a frame, then hides it. The rows do not all match the ones that INTRO_COMMAND_OPEN_BAND fills
+static BOOL IntroCommand_CloseBand(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     switch (work->state) {
     case 0:
         GFL_BGSysFillScrArea(2, 0, 0, 7, 64, 1, 0);
@@ -856,7 +856,7 @@ static BOOL IntroCmd_CloseBand(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
     return FALSE;
 }
 
-static BOOL IntroCmd_CreateObj(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_CreateObj(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_INTRO, cmd->heapId);
     ClActorSetup setup;
 
@@ -865,13 +865,13 @@ static BOOL IntroCmd_CreateObj(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
     cmd->objCellAnims = ClActSys_LoadCellAnims(arc, 9, 8, cmd->heapId);
     GFL_ArcToolFree(arc);
     setup = sObjSetup;
-    cmd->obj = ClActor_Create(IntroGraphic_GetClActUnit(cmd->graphic), cmd->objChars, cmd->objPalette,
+    cmd->obj = ClActor_Create(IntroGraphic_GetCellActorUnit(cmd->graphic), cmd->objChars, cmd->objPalette,
                               cmd->objCellAnims, &setup, 0, cmd->heapId);
     ClActor_SetVisible(cmd->obj, FALSE);
     return TRUE;
 }
 
-static BOOL IntroCmd_FreeObj(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_FreeObj(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     ClActSys_FreeChars(cmd->objChars);
     ClActSys_FreePltt(cmd->objPalette);
     ClActSys_FreeCellAnims(cmd->objCellAnims);
@@ -885,7 +885,7 @@ enum {
     STEP_OBJ_IN_DONE = 16,
 };
 
-static BOOL IntroCmd_ObjFadeIn(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_ObjFadeIn(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     u32 i;
 
     switch (work->state) {
@@ -917,7 +917,7 @@ enum {
     STEP_OBJ_OUT_DONE = 16,
 };
 
-static BOOL IntroCmd_ObjFadeOut(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
+static BOOL IntroCommand_ObjFadeOut(IntroCommand *cmd, IntroCommandWork *work, s32 *args) {
     u32 i;
 
     switch (work->state) {
@@ -944,24 +944,24 @@ static BOOL IntroCmd_ObjFadeOut(IntroCmd *cmd, IntroCmdWork *work, s32 *args) {
     return FALSE;
 }
 
-static BOOL IntroCond_PlayerIsMale(IntroCmd *cmd) {
+static BOOL IntroCond_PlayerIsMale(IntroCommand *cmd) {
     if (getTrainerGender(cmd->param->playerInfo) == GENDER_MALE) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void IntroWord_PlayerName(IntroCmd *cmd, u32 slot) {
-    copyVarForText(IntroMsg_GetWordSet(cmd->msg), slot, cmd->param->playerInfo);
+static void IntroWord_PlayerName(IntroCommand *cmd, u32 slot) {
+    copyVarForText(IntroMessage_GetWordSet(cmd->msg), slot, cmd->param->playerInfo);
 }
 
-static void IntroWord_RivalName(IntroCmd *cmd, u32 slot) {
-    GFL_WordSetLoadStr(IntroMsg_GetWordSet(cmd->msg), slot, cmd->param->rivalName);
+static void IntroWord_RivalName(IntroCommand *cmd, u32 slot) {
+    GFL_WordSetLoadStr(IntroMessage_GetWordSet(cmd->msg), slot, cmd->param->rivalName);
 }
 
-IntroCmd *IntroCmd_Create(IntroG3d *g3d, IntroParticle *particle, IntroMcss *mcss, IntroParam *param,
-                          IntroGraphic *graphic, HeapID heapId) {
-    IntroCmd *cmd = GFL_HeapAllocate(heapId, sizeof(IntroCmd), TRUE, "intro_cmd.c", 1804);
+IntroCommand *IntroCommand_Create(IntroG3d *g3d, IntroParticle *particle, IntroMultiCellSprite *mcss, IntroParam *param,
+                                  IntroGraphic *graphic, HeapID heapId) {
+    IntroCommand *cmd = GFL_HeapAllocate(heapId, sizeof(IntroCommand), TRUE, "intro_cmd.c", 1804);
 
     cmd->heapId = heapId;
     cmd->param = param;
@@ -970,34 +970,34 @@ IntroCmd *IntroCmd_Create(IntroG3d *g3d, IntroParticle *particle, IntroMcss *mcs
     cmd->particle = particle;
     cmd->graphic = graphic;
     cmd->saveTask = param->saveTask;
-    cmd->msg = IntroMsg_Create(heapId);
+    cmd->msg = IntroMessage_Create(heapId);
     return cmd;
 }
 
-void IntroCmd_Free(IntroCmd *cmd) {
-    IntroMsg_Free(cmd->msg);
+void IntroCommand_Free(IntroCommand *cmd) {
+    IntroMessage_Free(cmd->msg);
     GFL_HeapFree(cmd);
 }
 
 // Runs the commands, and when they have all ended, starts the next one, and the ones that run with it. A jump to
 // another script happens at once
-BOOL IntroCmd_Update(IntroCmd *cmd) {
+BOOL IntroCommand_Update(IntroCommand *cmd) {
     int i;
-    const IntroCmdEntry *entry;
+    const IntroCommandEntry *entry;
 
-    IntroMsg_Update(cmd->msg);
-    if (IntroCmd_RunCommands(cmd) == FALSE) {
+    IntroMessage_Update(cmd->msg);
+    if (IntroCommand_RunCommands(cmd) == FALSE) {
         for (i = 0; i < RUNNING_MAX + 1; i++) {
             entry = &IntroScript_Get(cmd->script)[cmd->pc];
-            if (entry->cmd == INTRO_CMD_GOTO) {
+            if (entry->cmd == INTRO_COMMAND_GOTO) {
                 sCommands[entry->cmd](cmd, &cmd->work[i], (s32 *)entry->args);
                 entry = IntroScript_Get(cmd->script);
             }
-            if (entry->cmd == INTRO_CMD_END) {
+            if (entry->cmd == INTRO_COMMAND_END) {
                 return FALSE;
             }
             cmd->pc++;
-            if (!IntroCmd_Start(cmd, entry)) {
+            if (!IntroCommand_Start(cmd, entry)) {
                 break;
             }
         }
@@ -1006,7 +1006,7 @@ BOOL IntroCmd_Update(IntroCmd *cmd) {
 }
 
 // Puts a command in a free slot, and returns whether the next one starts with it
-static BOOL IntroCmd_Start(IntroCmd *cmd, const IntroCmdEntry *entry) {
+static BOOL IntroCommand_Start(IntroCommand *cmd, const IntroCommandEntry *entry) {
     int i;
 
     for (i = 0; i < RUNNING_MAX; i++) {
@@ -1019,10 +1019,10 @@ static BOOL IntroCmd_Start(IntroCmd *cmd, const IntroCmdEntry *entry) {
 }
 
 // Returns TRUE while a command is still running
-static BOOL IntroCmd_RunCommands(IntroCmd *cmd) {
+static BOOL IntroCommand_RunCommands(IntroCommand *cmd) {
     BOOL running = FALSE;
     int i;
-    const IntroCmdEntry *entry;
+    const IntroCommandEntry *entry;
 
     for (i = 0; i < RUNNING_MAX; i++) {
         entry = cmd->running[i];
@@ -1030,14 +1030,14 @@ static BOOL IntroCmd_RunCommands(IntroCmd *cmd) {
             if (sCommands[entry->cmd](cmd, &cmd->work[i], (s32 *)entry->args) == FALSE) {
                 running = TRUE;
             } else {
-                IntroCmd_End(cmd, i);
+                IntroCommand_End(cmd, i);
             }
         }
     }
     return running;
 }
 
-static void IntroCmd_End(IntroCmd *cmd, u8 slot) {
+static void IntroCommand_End(IntroCommand *cmd, u8 slot) {
     cmd->running[slot] = NULL;
     cmd->work[slot].state = 0;
     cmd->work[slot].counter = 0;

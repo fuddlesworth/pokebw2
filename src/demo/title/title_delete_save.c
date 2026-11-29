@@ -51,9 +51,9 @@ enum {
 
 // The messages of system message file 4
 enum {
-    MSG_DELETE_ALL,
-    MSG_NO_WAY_TO_RECOVER,
-    MSG_DELETING,
+    MESSAGE_DELETE_ALL,
+    MESSAGE_NO_WAY_TO_RECOVER,
+    MESSAGE_DELETING,
 };
 
 // The save blocks that deleting clears
@@ -88,15 +88,15 @@ static void DeleteSave_WaitWipeOut(DeleteSaveWork *wk, u32 *state);
 static void DeleteSave_InitVRAM(void);
 static void DeleteSave_InitBG(void);
 static void DeleteSave_FreeBG(void);
-static void DeleteSave_InitMsg(DeleteSaveWork *wk);
-static void DeleteSave_FreeMsg(DeleteSaveWork *wk);
+static void DeleteSave_InitMessage(DeleteSaveWork *wk);
+static void DeleteSave_FreeMessage(DeleteSaveWork *wk);
 static void DeleteSave_InitWindow(DeleteSaveWork *wk);
 static void DeleteSave_FreeWindow(DeleteSaveWork *wk);
 static void DeleteSave_AddVBlankTask(DeleteSaveWork *wk);
 static void DeleteSave_RemoveVBlankTask(DeleteSaveWork *wk);
 static void DeleteSave_Print(DeleteSaveWork *wk, u32 messageId);
 static BOOL DeleteSave_UpdatePrint(DeleteSaveWork *wk);
-static void DeleteSave_OpenYesNo(DeleteSaveWork *wk);
+static void DeleteSave_OpenYesNumber(DeleteSaveWork *wk);
 static void DeleteSave_WipeIn(void);
 static void DeleteSave_WipeOut(void);
 
@@ -154,7 +154,7 @@ static BOOL DeleteSave_Exit(GameProc *proc, u32 *state, void *param, void *work)
 static void DeleteSave_Start(DeleteSaveWork *wk, u32 *state) {
     DeleteSave_InitVRAM();
     DeleteSave_InitBG();
-    DeleteSave_InitMsg(wk);
+    DeleteSave_InitMessage(wk);
     DeleteSave_InitWindow(wk);
     DeleteSave_AddVBlankTask(wk);
     DeleteSave_WipeIn();
@@ -163,14 +163,14 @@ static void DeleteSave_Start(DeleteSaveWork *wk, u32 *state) {
 
 static void DeleteSave_WaitWipeIn(DeleteSaveWork *wk, u32 *state) {
     if (GFL_WipeIsFinished() == TRUE) {
-        DeleteSave_Print(wk, MSG_DELETE_ALL);
+        DeleteSave_Print(wk, MESSAGE_DELETE_ALL);
         *state = STATE_PRINT_QUESTION;
     }
 }
 
 static void DeleteSave_PrintQuestion(DeleteSaveWork *wk, u32 *state) {
     if (DeleteSave_UpdatePrint(wk) == FALSE) {
-        DeleteSave_OpenYesNo(wk);
+        DeleteSave_OpenYesNumber(wk);
         *state = STATE_ASK;
     }
 }
@@ -178,7 +178,7 @@ static void DeleteSave_PrintQuestion(DeleteSaveWork *wk, u32 *state) {
 static void DeleteSave_Ask(DeleteSaveWork *wk, u32 *state) {
     switch (ConfirmDialog_Update(wk->dialog)) {
     case CONFIRM_DIALOG_RESULT_YES:
-        DeleteSave_Print(wk, MSG_NO_WAY_TO_RECOVER);
+        DeleteSave_Print(wk, MESSAGE_NO_WAY_TO_RECOVER);
         *state = STATE_PRINT_WARNING;
         break;
     case BMPMENU_CANCEL:
@@ -190,7 +190,7 @@ static void DeleteSave_Ask(DeleteSaveWork *wk, u32 *state) {
 
 static void DeleteSave_PrintWarning(DeleteSaveWork *wk, u32 *state) {
     if (DeleteSave_UpdatePrint(wk) == FALSE) {
-        DeleteSave_OpenYesNo(wk);
+        DeleteSave_OpenYesNumber(wk);
         *state = STATE_ASK_AGAIN;
     }
 }
@@ -198,7 +198,7 @@ static void DeleteSave_PrintWarning(DeleteSaveWork *wk, u32 *state) {
 static void DeleteSave_AskAgain(DeleteSaveWork *wk, u32 *state) {
     switch (ConfirmDialog_Update(wk->dialog)) {
     case CONFIRM_DIALOG_RESULT_YES:
-        DeleteSave_Print(wk, MSG_DELETING);
+        DeleteSave_Print(wk, MESSAGE_DELETING);
         *state = STATE_DELETE;
         break;
     case BMPMENU_CANCEL:
@@ -242,7 +242,7 @@ static void DeleteSave_WaitWipeOut(DeleteSaveWork *wk, u32 *state) {
     if (GFL_WipeIsFinished() == TRUE) {
         DeleteSave_RemoveVBlankTask(wk);
         DeleteSave_FreeWindow(wk);
-        DeleteSave_FreeMsg(wk);
+        DeleteSave_FreeMessage(wk);
         DeleteSave_FreeBG();
         *state = STATE_END;
     }
@@ -296,7 +296,7 @@ static void DeleteSave_FreeBG(void) {
 }
 
 // The messages are read in language 0 while the screen is up
-static void DeleteSave_InitMsg(DeleteSaveWork *wk) {
+static void DeleteSave_InitMessage(DeleteSaveWork *wk) {
     wk->langId = GFL_MsgDataGetDefaultLangID();
     GFL_MsgDataSetDefaultLangID(0);
     wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_DELETE_SAVE, HEAPID_SAVEDATA_DELETE);
@@ -306,7 +306,7 @@ static void DeleteSave_InitMsg(DeleteSaveWork *wk) {
     wk->keyCursor = KeyCursor_Create(15, TRUE, FALSE, HEAPID_SAVEDATA_DELETE);
 }
 
-static void DeleteSave_FreeMsg(DeleteSaveWork *wk) {
+static void DeleteSave_FreeMessage(DeleteSaveWork *wk) {
     KeyCursor_Free(wk->keyCursor);
     GFL_TCBExMgrFree(wk->tcbManager);
     GFL_StrBufFree(wk->strbuf);
@@ -374,7 +374,7 @@ static BOOL DeleteSave_UpdatePrint(DeleteSaveWork *wk) {
 }
 
 // No is chosen at first
-static void DeleteSave_OpenYesNo(DeleteSaveWork *wk) {
+static void DeleteSave_OpenYesNumber(DeleteSaveWork *wk) {
     ConfirmDialogSetup setup;
 
     setup.bg = 0;

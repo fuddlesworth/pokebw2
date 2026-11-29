@@ -9,17 +9,17 @@
 
 void HallOfFameDemoObj_Init(HallOfFameDemoWork *wk, u32 scene);
 void HallOfFameDemoObj_Exit(HallOfFameDemoWork *wk);
-void HallOfFameDemoObj_SetPos(HallOfFameDemoWork *wk, u32 id, s16 x, s16 y);
-void HallOfFameDemoObj_GetPos(HallOfFameDemoWork *wk, u32 id, s16 *x, s16 *y);
+void HallOfFameDemoObj_SetPosition(HallOfFameDemoWork *wk, u32 id, s16 x, s16 y);
+void HallOfFameDemoObj_GetPosition(HallOfFameDemoWork *wk, u32 id, s16 *x, s16 *y);
 void HallOfFameDemoObj_Move(HallOfFameDemoWork *wk, u32 id, s16 x, s16 y);
 void HallOfFameDemoObj_SetVisible(HallOfFameDemoWork *wk, u32 id, BOOL visible);
-void HallOfFameDemoObj_SetAnime(HallOfFameDemoWork *wk, u32 id, u32 sequence);
+void HallOfFameDemoObj_SetAnim(HallOfFameDemoWork *wk, u32 id, u32 sequence);
 BOOL HallOfFameDemoObj_IsAnimating(HallOfFameDemoWork *wk, u32 id);
 // Loads the Pokémon being shown, in place of the last one
-void HallOfFameDemoObj_AddPoke(HallOfFameDemoWork *wk);
+void HallOfFameDemoObj_AddPokemon(HallOfFameDemoWork *wk);
 // Gives the actors' palette the colors of the Pokémon's type
 void HallOfFameDemoObj_LoadTypePalette(HallOfFameDemoWork *wk);
-void HallOfFameDemoObj_PrintPokeInfo(HallOfFameDemoWork *wk);
+void HallOfFameDemoObj_PrintPokemonInfo(HallOfFameDemoWork *wk);
 // Keeps the first scene's texts on their plates
 void HallOfFameDemoObj_MoveFontOam(HallOfFameDemoWork *wk);
 void HallOfFameDemoObj_SetFontOamVisible(HallOfFameDemoWork *wk, u32 id, BOOL visible);

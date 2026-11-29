@@ -13,7 +13,7 @@
 #include "nitro/fx.h"
 #include "system/ui/ui_gf_font.h"
 
-struct Demo3DCmdSys {
+struct Demo3DCommandSystem {
     HeapID heapId;
     HeapID tailHeapId;
     u32 demoId;
@@ -22,7 +22,7 @@ struct Demo3DCmdSys {
     // The demo is over: the commands' tasks end at once
     BOOL ending;
     s32 lastFrame;
-    s32 cmdIndex;
+    s32 commandIndex;
     s8 textSpeed;
     // DEMO3D_BGM_CHANGE_PUSH has pushed the BGM
     u8 bgmPushed;
@@ -34,10 +34,10 @@ struct Demo3DCmdSys {
     Demo3DCapture *capture;
 };
 
-Demo3DCmdSys *Demo3DCmdSys_Create(Demo3DEngine *engine, HeapID heapId);
-void Demo3DCmdSys_Free(Demo3DCmdSys *sys);
+Demo3DCommandSystem *Demo3DCommandSystem_Create(Demo3DEngine *engine, HeapID heapId);
+void Demo3DCommandSystem_Free(Demo3DCommandSystem *sys);
 // Runs the commands of a frame of the camera's animation, or none for -FX32_ONE. droppedFrame is nonzero for a
 // frame that is played to catch up
-void Demo3DCmdSys_Main(Demo3DCmdSys *sys, fx32 frame, u32 droppedFrame);
+void Demo3DCommandSystem_Main(Demo3DCommandSystem *sys, fx32 frame, u32 droppedFrame);
 
 #endif // POKEBW2_DEMO_DEMO_3D_DEMO_3D_COMMAND_SYSTEM_H

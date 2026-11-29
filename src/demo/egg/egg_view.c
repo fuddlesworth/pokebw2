@@ -101,11 +101,11 @@ typedef struct {
 static ViewActor *EggDemoView_CreateActors(HeapID heapId, u16 count);
 static void EggDemoView_FreeActors(ViewActor *actors);
 static void EggDemoView_VBlank(TCB *tcb, void *data);
-static void EggDemoView_InitMcss(EggDemoView *view);
-static void EggDemoView_FreeMcss(EggDemoView *view);
-static void EggDemoView_AddMcss(EggDemoView *view);
-static void EggDemoView_RemoveMcss(EggDemoView *view);
-static void EggDemoView_HideMcss(EggDemoView *view);
+static void EggDemoView_InitMultiCellSprite(EggDemoView *view);
+static void EggDemoView_FreeMultiCellSprite(EggDemoView *view);
+static void EggDemoView_AddMultiCellSprite(EggDemoView *view);
+static void EggDemoView_RemoveMultiCellSprite(EggDemoView *view);
+static void EggDemoView_HideMultiCellSprite(EggDemoView *view);
 static void EggDemoView_SetAnimation(EggDemoView *view, u32 animation, BOOL stopAtEnd);
 static void EggDemoView_OnAnimationEnd(u32 param, fx32 frame);
 static void EggDemoView_UpdateAlpha(EggDemoView *view);
@@ -202,8 +202,8 @@ EggDemoView *EggDemoView_Create(HeapID heapId, PartyPkm *pkm) {
     view->crackSEWait = 0;
     view->manaphySEStep = MANAPHY_SE_START;
     view->vblankTask = GFL_VBlankTCBAdd(EggDemoView_VBlank, view, 1);
-    EggDemoView_InitMcss(view);
-    EggDemoView_AddMcss(view);
+    EggDemoView_InitMultiCellSprite(view);
+    EggDemoView_AddMultiCellSprite(view);
     if (view->species == SPECIES_MANAPHY) {
         view->particle = EggDemoParticle_Create(view->heapId, NELEMS(sManaphyParticleEvents), sManaphyParticleEvents);
     } else {
@@ -218,8 +218,8 @@ void EggDemoView_Free(EggDemoView *view) {
     EggDemoView_DeleteScene(view);
     EggDemoView_Free3D(view);
     EggDemoParticle_Free(view->particle);
-    EggDemoView_RemoveMcss(view);
-    EggDemoView_FreeMcss(view);
+    EggDemoView_RemoveMultiCellSprite(view);
+    EggDemoView_FreeMultiCellSprite(view);
     GFL_TCBRemove(view->vblankTask);
     GFL_HeapFree(view);
 }
@@ -320,7 +320,7 @@ void EggDemoView_Update(EggDemoView *view) {
         break;
     case VIEW_WAIT_CRACK:
         if (EggDemoView_IsEggCracked(view)) {
-            EggDemoView_HideMcss(view);
+            EggDemoView_HideMultiCellSprite(view);
             view->hatched = TRUE;
             view->state = VIEW_HATCHED;
         }
@@ -373,9 +373,9 @@ BOOL EggDemoView_IsHatched(EggDemoView *view) {
 }
 
 void EggDemoView_ShowPokemon(EggDemoView *view, PartyPkm *pkm) {
-    EggDemoView_RemoveMcss(view);
+    EggDemoView_RemoveMultiCellSprite(view);
     view->pkm = pkm;
-    EggDemoView_AddMcss(view);
+    EggDemoView_AddMultiCellSprite(view);
     EggDemoView_SetAnimation(view, 0, FALSE);
     MCSS_Hide(view->mcss);
     MCSS_StartFade(view->mcss, 16, 16, 0, GX_RGB(31, 31, 31));
@@ -398,7 +398,7 @@ BOOL EggDemoView_IsDone(EggDemoView *view) {
 static void EggDemoView_VBlank(TCB *tcb, void *data) {
 }
 
-static void EggDemoView_InitMcss(EggDemoView *view) {
+static void EggDemoView_InitMultiCellSprite(EggDemoView *view) {
     view->mcssSystem = MCSSSys_Create(1, view->heapId);
     MCSSSys_SetTexBase(view->mcssSystem, 0x30000);
     MCSSSys_EnableOrtho(view->mcssSystem);
@@ -406,11 +406,11 @@ static void EggDemoView_InitMcss(EggDemoView *view) {
     view->targetAlpha = 0;
 }
 
-static void EggDemoView_FreeMcss(EggDemoView *view) {
+static void EggDemoView_FreeMultiCellSprite(EggDemoView *view) {
     MCSSSys_Free(view->mcssSystem);
 }
 
-static void EggDemoView_AddMcss(EggDemoView *view) {
+static void EggDemoView_AddMultiCellSprite(EggDemoView *view) {
     u8 i = 0;
     u32 species;
     VecFx32 pos;
@@ -453,12 +453,12 @@ static void EggDemoView_AddMcss(EggDemoView *view) {
     MCSS_PauseAnimation(view->mcss);
 }
 
-static void EggDemoView_RemoveMcss(EggDemoView *view) {
+static void EggDemoView_RemoveMultiCellSprite(EggDemoView *view) {
     MCSS_Hide(view->mcss);
     MCSSSys_Remove(view->mcssSystem, view->mcss);
 }
 
-static void EggDemoView_HideMcss(EggDemoView *view) {
+static void EggDemoView_HideMultiCellSprite(EggDemoView *view) {
     MCSS_Hide(view->mcss);
 }
 

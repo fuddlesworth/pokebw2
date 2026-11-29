@@ -91,9 +91,9 @@ enum {
     ITEM_BATTLE_COMPETITION,
     ITEM_GAME_SYNC_SETTINGS,
     ITEM_WFC_SETTINGS,
-    ITEM_MIC_TEST,
+    ITEM_MICROPHONE_TEST,
     // Blank in this version, and never added
-    ITEM_MB_PARENT,
+    ITEM_MULTIBOOT_PARENT,
     ITEM_UNOVA_LINK,
     ITEM_NONE,
     ITEM_COUNT = ITEM_NONE,
@@ -126,10 +126,10 @@ enum {
 
 // The graphics of the actors
 enum {
-    OBJ_RES_PLAYER,
-    OBJ_RES_NEW,
-    OBJ_RES_WFC_SETTINGS,
-    OBJ_RES_KEYS,
+    OBJ_RESOURCE_PLAYER,
+    OBJ_RESOURCE_NEW,
+    OBJ_RESOURCE_WFC_SETTINGS,
+    OBJ_RESOURCE_KEYS,
     OBJ_RES_COUNT,
 };
 
@@ -305,8 +305,8 @@ static void StartMenu_FreeBG(void);
 static void StartMenu_LoadBGGraphics(void);
 static void StartMenu_InitSelectionPaletteAnim(StartMenuWork *wk);
 static void StartMenu_FreeSelectionPaletteAnim(StartMenuWork *wk);
-static void StartMenu_InitMsg(StartMenuWork *wk);
-static void StartMenu_FreeMsg(StartMenuWork *wk);
+static void StartMenu_InitMessage(StartMenuWork *wk);
+static void StartMenu_FreeMessage(StartMenuWork *wk);
 static void StartMenu_InitWindows(StartMenuWork *wk);
 static void StartMenu_FreeWindows(StartMenuWork *wk);
 static void StartMenu_InitObj(StartMenuWork *wk);
@@ -337,7 +337,7 @@ static void StartMenu_OpenDSiNotice(StartMenuWork *wk);
 static void StartMenu_Print(StartMenuWork *wk, u32 messageId);
 static void StartMenu_ClearMessage(StartMenuWork *wk);
 static BOOL StartMenu_UpdatePrint(StartMenuWork *wk);
-static void StartMenu_OpenYesNo(StartMenuWork *wk);
+static void StartMenu_OpenYesNumber(StartMenuWork *wk);
 static u32 StartMenu_WipeIn(StartMenuWork *wk, u32 next);
 static u32 StartMenu_WipeOut(StartMenuWork *wk, u32 next);
 static u32 StartMenu_StartBlink(StartMenuWork *wk, u32 next);
@@ -442,7 +442,7 @@ static BOOL StartMenu_Exit(GameProc *proc, u32 *state, void *param, void *work) 
     u8 selection = wk->selection;
     u8 cgearOff = wk->cgearOff;
     WifiBattleMatchParam *battleMatchParam;
-    MBParentParam *mbParentParam;
+    MBParentParam *multibootParentParam;
 
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_STARTMENU);
@@ -475,13 +475,13 @@ static BOOL StartMenu_Exit(GameProc *proc, u32 *state, void *param, void *work) 
     case ITEM_WFC_SETTINGS:
         GCTX_ProcMgrReplaceProc(OVERLAY_ID(182), &DWC_UTILITY_RESET_PROC_FUNCTIONS, NULL);
         break;
-    case ITEM_MIC_TEST:
+    case ITEM_MICROPHONE_TEST:
         GCTX_ProcMgrReplaceProc(OVERLAY_ID(253), &MIC_TEST_PROC_FUNCTIONS, NULL);
         break;
-    case ITEM_MB_PARENT:
-        mbParentParam = GFL_HeapAllocate(HEAPID_USER, sizeof(MBParentParam), TRUE, "startmenu.c", 605);
-        mbParentParam->startMenu = TRUE;
-        GCTX_ProcMgrReplaceProc(OVERLAY_ID(181), &MB_PARENT_PROC_FUNCTIONS, mbParentParam);
+    case ITEM_MULTIBOOT_PARENT:
+        multibootParentParam = GFL_HeapAllocate(HEAPID_USER, sizeof(MBParentParam), TRUE, "startmenu.c", 605);
+        multibootParentParam->startMenu = TRUE;
+        GCTX_ProcMgrReplaceProc(OVERLAY_ID(181), &MB_PARENT_PROC_FUNCTIONS, multibootParentParam);
         break;
     case ITEM_UNOVA_LINK:
         GCTX_ProcMgrReplaceProc(OVERLAY_ID(332), &UNOVA_LINK_PROC_FUNCTIONS, NULL);
@@ -505,7 +505,7 @@ static u32 StartMenu_Setup(StartMenuWork *wk) {
     StartMenu_InitVRAM();
     StartMenu_InitBG();
     StartMenu_LoadBGGraphics();
-    StartMenu_InitMsg(wk);
+    StartMenu_InitMessage(wk);
     StartMenu_InitItems(wk);
     StartMenu_LoadItemScreens(wk);
     StartMenu_InitWindows(wk);
@@ -533,7 +533,7 @@ static u32 StartMenu_Free(StartMenuWork *wk) {
             StartMenu_FreeObj(wk);
             StartMenu_FreeWindows(wk);
             StartMenu_FreeItemScreens(wk);
-            StartMenu_FreeMsg(wk);
+            StartMenu_FreeMessage(wk);
             StartMenu_FreeBG();
             G2_BlendNone();
             G2S_BlendNone();
@@ -627,13 +627,13 @@ static u32 StartMenu_Select(StartMenuWork *wk) {
             TrainerGameInfo_AddStartMenuItemFlags(wk->gameInfo, 2, 2);
             wk->selection = wk->items[wk->cursor];
             return StartMenu_StartBlink(wk, STATE_LEAVE);
-        case ITEM_MB_PARENT:
+        case ITEM_MULTIBOOT_PARENT:
             TrainerGameInfo_AddStartMenuItemFlags(wk->gameInfo, 3, 2);
             wk->selection = wk->items[wk->cursor];
             return StartMenu_StartBlink(wk, STATE_LEAVE);
         case ITEM_WFC_SETTINGS:
             return StartMenu_StartBlink(wk, STATE_WFC_SETTINGS);
-        case ITEM_MIC_TEST:
+        case ITEM_MICROPHONE_TEST:
             wk->selection = wk->items[wk->cursor];
             return StartMenu_StartBlink(wk, STATE_LEAVE);
         case ITEM_UNOVA_LINK:
@@ -709,7 +709,7 @@ static u32 StartMenu_Continue(StartMenuWork *wk) {
         break;
     case CONTINUE_WAIT_CGEAR_WARNING:
         if (StartMenu_UpdatePrint(wk) == FALSE) {
-            StartMenu_OpenYesNo(wk);
+            StartMenu_OpenYesNumber(wk);
             wk->seq++;
         }
         break;
@@ -748,7 +748,7 @@ static u32 StartMenu_Continue(StartMenuWork *wk) {
         break;
     case CONTINUE_WAIT_CGEAR_OFF_QUESTION:
         if (StartMenu_UpdatePrint(wk) == FALSE) {
-            StartMenu_OpenYesNo(wk);
+            StartMenu_OpenYesNumber(wk);
             wk->seq++;
         }
         break;
@@ -1125,7 +1125,7 @@ static void StartMenu_FreeSelectionPaletteAnim(StartMenuWork *wk) {
     BlinkPalAnm_Free(wk->selectionPaletteAnim);
 }
 
-static void StartMenu_InitMsg(StartMenuWork *wk) {
+static void StartMenu_InitMessage(StartMenuWork *wk) {
     wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_START_MENU, HEAPID_STARTMENU);
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, HEAPID_STARTMENU);
     wk->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_STARTMENU);
@@ -1135,7 +1135,7 @@ static void StartMenu_InitMsg(StartMenuWork *wk) {
     wk->keyCursor = KeyCursor_Create(15, TRUE, FALSE, HEAPID_STARTMENU);
 }
 
-static void StartMenu_FreeMsg(StartMenuWork *wk) {
+static void StartMenu_FreeMessage(StartMenuWork *wk) {
     KeyCursor_Free(wk->keyCursor);
     GFL_TCBExMgrFree(wk->tcbManager);
     GFL_StrBufFree(wk->strbuf);
@@ -1264,17 +1264,17 @@ static void StartMenu_InitWindows(StartMenuWork *wk) {
     }
     {
         u32 cityKey = KeyInfo_GetCityKey(wk->keyInfo);
-        u32 cityMsg = 0;
+        u32 cityMessage = 0;
 
         if (cityKey != 0) {
 #ifdef BLACK2
-            cityMsg = 22;
+            cityMessage = 22;
 #else
-            cityMsg = 23;
+            cityMessage = 23;
 #endif
         }
-        if (cityMsg != 0) {
-            str = GFL_MsgDataLoadStrbufNew(wk->msgData, cityMsg);
+        if (cityMessage != 0) {
+            str = GFL_MsgDataLoadStrbufNew(wk->msgData, cityMessage);
             PrintWindow_Print(&wk->windows[row], wk->printQueue, 1, 0, str, wk->font, PRINT_COLOR(1, 2, 0));
             GFL_StrBufFree(str);
             row++;
@@ -1282,15 +1282,15 @@ static void StartMenu_InitWindows(StartMenuWork *wk) {
     }
     {
         u32 chamber = KeyInfo_GetChamberKey(wk->keyInfo);
-        u32 chamberMsg = 0;
+        u32 chamberMessage = 0;
 
         if (chamber == KEY_INFO_CHAMBER_IRON) {
-            chamberMsg = 25;
+            chamberMessage = 25;
         } else if (chamber == KEY_INFO_CHAMBER_ICEBERG) {
-            chamberMsg = 26;
+            chamberMessage = 26;
         }
-        if (chamberMsg != 0) {
-            str = GFL_MsgDataLoadStrbufNew(wk->msgData, chamberMsg);
+        if (chamberMessage != 0) {
+            str = GFL_MsgDataLoadStrbufNew(wk->msgData, chamberMessage);
             PrintWindow_Print(&wk->windows[row], wk->printQueue, 1, 0, str, wk->font, PRINT_COLOR(1, 2, 0));
             GFL_StrBufFree(str);
         }
@@ -1311,10 +1311,10 @@ static void StartMenu_InitWindows(StartMenuWork *wk) {
     PrintWindow_Print(&wk->windows[ITEM_WFC_SETTINGS], wk->printQueue, 0, 4, str, wk->font, PRINT_COLOR(1, 2, 0));
     GFL_StrBufFree(str);
     str = GFL_MsgDataLoadStrbufNew(wk->msgData, StartMenu_Text_MicTest);
-    PrintWindow_Print(&wk->windows[ITEM_MIC_TEST], wk->printQueue, 0, 4, str, wk->font, PRINT_COLOR(1, 2, 0));
+    PrintWindow_Print(&wk->windows[ITEM_MICROPHONE_TEST], wk->printQueue, 0, 4, str, wk->font, PRINT_COLOR(1, 2, 0));
     GFL_StrBufFree(str);
     str = GFL_MsgDataLoadStrbufNew(wk->msgData, StartMenu_Text_Empty);
-    PrintWindow_Print(&wk->windows[ITEM_MB_PARENT], wk->printQueue, 0, 4, str, wk->font, PRINT_COLOR(1, 2, 0));
+    PrintWindow_Print(&wk->windows[ITEM_MULTIBOOT_PARENT], wk->printQueue, 0, 4, str, wk->font, PRINT_COLOR(1, 2, 0));
     GFL_StrBufFree(str);
     str = GFL_MsgDataLoadStrbufNew(wk->msgData, StartMenu_Text_UnovaLink);
     PrintWindow_Print(&wk->windows[ITEM_UNOVA_LINK], wk->printQueue, 0, 4, str, wk->font, PRINT_COLOR(1, 2, 0));
@@ -1339,43 +1339,44 @@ static void StartMenu_InitObj(StartMenuWork *wk) {
     // Archive 30 has the player's icon for each gender
     arc = GFL_ArcSysCreateFileHandle(ARCID_WIFI_2DCHAR, HEAPID_TAIL(HEAPID_STARTMENU));
     if (getTrainerGender(wk->playerInfo) == GENDER_MALE) {
-        wk->chars[OBJ_RES_PLAYER] = ClActSys_LoadChars(arc, 5, 0, 1, HEAPID_STARTMENU);
-        wk->palettes[OBJ_RES_PLAYER] = ClActSys_LoadPltt(arc, 4, 1, 0, HEAPID_STARTMENU);
-        wk->cellAnims[OBJ_RES_PLAYER] = ClActSys_LoadCellAnims(arc, 0, 1, HEAPID_STARTMENU);
+        wk->chars[OBJ_RESOURCE_PLAYER] = ClActSys_LoadChars(arc, 5, 0, 1, HEAPID_STARTMENU);
+        wk->palettes[OBJ_RESOURCE_PLAYER] = ClActSys_LoadPltt(arc, 4, 1, 0, HEAPID_STARTMENU);
+        wk->cellAnims[OBJ_RESOURCE_PLAYER] = ClActSys_LoadCellAnims(arc, 0, 1, HEAPID_STARTMENU);
     } else {
-        wk->chars[OBJ_RES_PLAYER] = ClActSys_LoadChars(arc, 7, 0, 1, HEAPID_STARTMENU);
-        wk->palettes[OBJ_RES_PLAYER] = ClActSys_LoadPltt(arc, 6, 1, 0, HEAPID_STARTMENU);
-        wk->cellAnims[OBJ_RES_PLAYER] = ClActSys_LoadCellAnims(arc, 2, 3, HEAPID_STARTMENU);
+        wk->chars[OBJ_RESOURCE_PLAYER] = ClActSys_LoadChars(arc, 7, 0, 1, HEAPID_STARTMENU);
+        wk->palettes[OBJ_RESOURCE_PLAYER] = ClActSys_LoadPltt(arc, 6, 1, 0, HEAPID_STARTMENU);
+        wk->cellAnims[OBJ_RESOURCE_PLAYER] = ClActSys_LoadCellAnims(arc, 2, 3, HEAPID_STARTMENU);
     }
     GFL_ArcToolFree(arc);
     arc = GFL_ArcSysCreateFileHandle(ARCID_STARTMENU, HEAPID_TAIL(HEAPID_STARTMENU));
-    wk->chars[OBJ_RES_NEW] = ClActSys_LoadChars(arc, 10, 1, 0, HEAPID_STARTMENU);
-    wk->palettes[OBJ_RES_NEW] = ClActSys_LoadPltt(arc, 11, 0, 0x20, HEAPID_STARTMENU);
-    wk->cellAnims[OBJ_RES_NEW] = ClActSys_LoadCellAnims(arc, 12, 13, HEAPID_STARTMENU);
-    wk->chars[OBJ_RES_WFC_SETTINGS] = ClActSys_LoadChars(arc, 18, 1, 0, HEAPID_STARTMENU);
-    wk->palettes[OBJ_RES_WFC_SETTINGS] = ClActSys_LoadPltt(arc, 19, 0, 0x40, HEAPID_STARTMENU);
-    wk->cellAnims[OBJ_RES_WFC_SETTINGS] = ClActSys_LoadCellAnims(arc, 20, 21, HEAPID_STARTMENU);
-    wk->chars[OBJ_RES_KEYS] = ClActSys_LoadChars(arc, 14, 1, 1, HEAPID_STARTMENU);
-    wk->palettes[OBJ_RES_KEYS] = ClActSys_LoadPltt(arc, 15, 1, 0x20, HEAPID_STARTMENU);
-    wk->cellAnims[OBJ_RES_KEYS] = ClActSys_LoadCellAnims(arc, 16, 17, HEAPID_STARTMENU);
+    wk->chars[OBJ_RESOURCE_NEW] = ClActSys_LoadChars(arc, 10, 1, 0, HEAPID_STARTMENU);
+    wk->palettes[OBJ_RESOURCE_NEW] = ClActSys_LoadPltt(arc, 11, 0, 0x20, HEAPID_STARTMENU);
+    wk->cellAnims[OBJ_RESOURCE_NEW] = ClActSys_LoadCellAnims(arc, 12, 13, HEAPID_STARTMENU);
+    wk->chars[OBJ_RESOURCE_WFC_SETTINGS] = ClActSys_LoadChars(arc, 18, 1, 0, HEAPID_STARTMENU);
+    wk->palettes[OBJ_RESOURCE_WFC_SETTINGS] = ClActSys_LoadPltt(arc, 19, 0, 0x40, HEAPID_STARTMENU);
+    wk->cellAnims[OBJ_RESOURCE_WFC_SETTINGS] = ClActSys_LoadCellAnims(arc, 20, 21, HEAPID_STARTMENU);
+    wk->chars[OBJ_RESOURCE_KEYS] = ClActSys_LoadChars(arc, 14, 1, 1, HEAPID_STARTMENU);
+    wk->palettes[OBJ_RESOURCE_KEYS] = ClActSys_LoadPltt(arc, 15, 1, 0x20, HEAPID_STARTMENU);
+    wk->cellAnims[OBJ_RESOURCE_KEYS] = ClActSys_LoadCellAnims(arc, 16, 17, HEAPID_STARTMENU);
     GFL_ArcToolFree(arc);
     wk->clactUnit = ClActUnit_Create(ACTOR_COUNT, 0, HEAPID_STARTMENU);
-    wk->actors[ACTOR_PLAYER] = ClActor_Create(wk->clactUnit, wk->chars[OBJ_RES_PLAYER], wk->palettes[OBJ_RES_PLAYER],
-                                              wk->cellAnims[OBJ_RES_PLAYER], &sPlayerActorSetup, 1, HEAPID_STARTMENU);
+    wk->actors[ACTOR_PLAYER] =
+        ClActor_Create(wk->clactUnit, wk->chars[OBJ_RESOURCE_PLAYER], wk->palettes[OBJ_RESOURCE_PLAYER],
+                       wk->cellAnims[OBJ_RESOURCE_PLAYER], &sPlayerActorSetup, 1, HEAPID_STARTMENU);
     ClActor_SetVisible(wk->actors[ACTOR_PLAYER], FALSE);
     for (i = 0; i <= 3; i++) {
-        wk->actors[i] = ClActor_Create(wk->clactUnit, wk->chars[OBJ_RES_NEW], wk->palettes[OBJ_RES_NEW],
-                                       wk->cellAnims[OBJ_RES_NEW], &sNewActorSetup, 0, HEAPID_STARTMENU);
+        wk->actors[i] = ClActor_Create(wk->clactUnit, wk->chars[OBJ_RESOURCE_NEW], wk->palettes[OBJ_RESOURCE_NEW],
+                                       wk->cellAnims[OBJ_RESOURCE_NEW], &sNewActorSetup, 0, HEAPID_STARTMENU);
         ClActor_SetAutoAnim(wk->actors[i], TRUE);
         ClActor_SetVisible(wk->actors[i], FALSE);
     }
     wk->actors[ACTOR_WFC_SETTINGS] =
-        ClActor_Create(wk->clactUnit, wk->chars[OBJ_RES_WFC_SETTINGS], wk->palettes[OBJ_RES_WFC_SETTINGS],
-                       wk->cellAnims[OBJ_RES_WFC_SETTINGS], &sWFCSettingsActorSetup, 0, HEAPID_STARTMENU);
+        ClActor_Create(wk->clactUnit, wk->chars[OBJ_RESOURCE_WFC_SETTINGS], wk->palettes[OBJ_RESOURCE_WFC_SETTINGS],
+                       wk->cellAnims[OBJ_RESOURCE_WFC_SETTINGS], &sWFCSettingsActorSetup, 0, HEAPID_STARTMENU);
     for (i = ACTOR_KEYS; i <= ACTOR_KEYS + 2; i++) {
         wk->actors[i] =
-            ClActor_Create(wk->clactUnit, wk->chars[OBJ_RES_KEYS], wk->palettes[OBJ_RES_KEYS],
-                           wk->cellAnims[OBJ_RES_KEYS], &sKeyActorSetups[i - ACTOR_KEYS], 1, HEAPID_STARTMENU);
+            ClActor_Create(wk->clactUnit, wk->chars[OBJ_RESOURCE_KEYS], wk->palettes[OBJ_RESOURCE_KEYS],
+                           wk->cellAnims[OBJ_RESOURCE_KEYS], &sKeyActorSetups[i - ACTOR_KEYS], 1, HEAPID_STARTMENU);
         ClActor_SetVisible(wk->actors[i], FALSE);
     }
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
@@ -1414,8 +1415,8 @@ static void StartMenu_InitTextScreens(StartMenuWork *wk) {
     BGWinFrame_WriteBmpWin(wk->textScreens, ITEM_BATTLE_COMPETITION, wk->windows[ITEM_BATTLE_COMPETITION].window);
     BGWinFrame_WriteBmpWin(wk->textScreens, ITEM_GAME_SYNC_SETTINGS, wk->windows[ITEM_GAME_SYNC_SETTINGS].window);
     BGWinFrame_WriteBmpWin(wk->textScreens, ITEM_WFC_SETTINGS, wk->windows[ITEM_WFC_SETTINGS].window);
-    BGWinFrame_WriteBmpWin(wk->textScreens, ITEM_MIC_TEST, wk->windows[ITEM_MIC_TEST].window);
-    BGWinFrame_WriteBmpWin(wk->textScreens, ITEM_MB_PARENT, wk->windows[ITEM_MB_PARENT].window);
+    BGWinFrame_WriteBmpWin(wk->textScreens, ITEM_MICROPHONE_TEST, wk->windows[ITEM_MICROPHONE_TEST].window);
+    BGWinFrame_WriteBmpWin(wk->textScreens, ITEM_MULTIBOOT_PARENT, wk->windows[ITEM_MULTIBOOT_PARENT].window);
     BGWinFrame_WriteBmpWin(wk->textScreens, ITEM_UNOVA_LINK, wk->windows[ITEM_UNOVA_LINK].window);
 }
 
@@ -1450,7 +1451,7 @@ static void StartMenu_InitItems(StartMenuWork *wk) {
         n++;
     }
     wk->items[n] = ITEM_WFC_SETTINGS;
-    *(wk->items + n + 1) = ITEM_MIC_TEST;
+    *(wk->items + n + 1) = ITEM_MICROPHONE_TEST;
     n += 2;
     while (n < ITEM_COUNT) {
         wk->items[n++] = ITEM_NONE;
@@ -1516,7 +1517,7 @@ static void StartMenu_DrawItems(StartMenuWork *wk) {
                     StartMenu_SetActorY(wk, 2, row * 8 + sItemLayouts[wk->items[i]].rows * 8 / 2);
                     ClActor_SetVisible(wk->actors[2], TRUE);
                 }
-            } else if (wk->items[i] == ITEM_MB_PARENT) {
+            } else if (wk->items[i] == ITEM_MULTIBOOT_PARENT) {
                 if (TrainerGameInfo_GetStartMenuItemFlags(wk->gameInfo, 3) == TRUE) {
                     StartMenu_SetActorY(wk, 3, row * 8 + sItemLayouts[wk->items[i]].rows * 8 / 2);
                     ClActor_SetVisible(wk->actors[3], TRUE);
@@ -1697,7 +1698,7 @@ static void StartMenu_SetItemActorsVisible(StartMenuWork *wk, BOOL visible) {
             if (TrainerGameInfo_GetStartMenuItemFlags(wk->gameInfo, 2) == TRUE) {
                 ClActor_SetVisible(wk->actors[2], TRUE);
             }
-        } else if (wk->items[i] == ITEM_MB_PARENT) {
+        } else if (wk->items[i] == ITEM_MULTIBOOT_PARENT) {
             if (TrainerGameInfo_GetStartMenuItemFlags(wk->gameInfo, 3) == TRUE) {
                 ClActor_SetVisible(wk->actors[3], TRUE);
             }
@@ -1857,7 +1858,7 @@ static BOOL StartMenu_UpdatePrint(StartMenuWork *wk) {
     return TRUE;
 }
 
-static void StartMenu_OpenYesNo(StartMenuWork *wk) {
+static void StartMenu_OpenYesNumber(StartMenuWork *wk) {
     ConfirmDialogSetup setup;
 
     setup.bg = 0;

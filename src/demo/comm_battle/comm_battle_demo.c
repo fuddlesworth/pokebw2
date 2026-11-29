@@ -51,7 +51,7 @@
 #define SIDE_COUNT 2
 #define PARTICLE_WORK_SIZE 0x4800
 
-// The scenes of the screen, steps of sCommBtlDemoSteps
+// The scenes of the screen, steps of sCommBattleDemoSteps
 enum {
     SCENE_START,
     SCENE_RESULT,
@@ -131,7 +131,7 @@ enum {
 // The sequences of the OBJ: the numbers 0 to 6 of the Pokémon left, the labels of the result and the Poké Balls
 enum {
     ANIM_COUNT_0,
-    ANIM_WIN = 7,
+    ANIM_WINDOW = 7,
     ANIM_LOSE,
     ANIM_DRAW,
     ANIM_BALL_HEALTHY,
@@ -148,7 +148,7 @@ enum {
     LABEL_COUNT,
 };
 
-// The sounds of sCommBtlDemoSE
+// The sounds of sCommBattleDemoSE
 enum {
     SE_BALL,
     SE_VS,
@@ -160,18 +160,18 @@ enum {
 
 typedef struct {
     u32 unk0;
-} CommBtlDemoBack;
+} CommBattleDemoBack;
 
 // The screen's OBJ
 typedef struct {
-    CommBtlDemoGraphic *graphic;
+    CommBattleDemoGraphic *graphic;
     u16 heapId;
     UIObjRes res;
-} CommBtlDemoObj;
+} CommBattleDemoObj;
 
 // The 3D scene and the particles in front of it
 typedef struct {
-    CommBtlDemoGraphic *graphic;
+    CommBattleDemoGraphic *graphic;
     u16 heapId;
     G3DManager *manager;
     u16 scene;
@@ -180,12 +180,12 @@ typedef struct {
     ParticleSystem *particles;
     u8 particleWork[PARTICLE_WORK_SIZE];
     u8 emitterCount;
-} CommBtlDemoG3D;
+} CommBattleDemoG3D;
 
 // A trainer's row of Poké Balls, which appear one by one from a frame that depends on the trainer
 typedef struct {
     PokeParty *party;
-    CommBtlDemoG3D *g3d;
+    CommBattleDemoG3D *g3d;
     u8 type;
     u8 index;
     u8 pkmCount;
@@ -194,43 +194,43 @@ typedef struct {
     u32 timer;
     u8 started;
     const u8 *states;
-} CommBtlDemoBalls;
+} CommBattleDemoBalls;
 
 typedef struct {
     BattlePlayer *player;
-    CommBtlDemoObj *obj;
-    CommBtlDemoG3D *g3d;
+    CommBattleDemoObj *obj;
+    CommBattleDemoG3D *g3d;
     Font *font;
     u8 type;
     u8 index;
     u32 gender;
     StrBuf *name;
     BmpWin *nameWindow;
-    CommBtlDemoBalls balls;
+    CommBattleDemoBalls balls;
     u32 timer;
-} CommBtlDemoTrainer;
+} CommBattleDemoTrainer;
 
 // The numbers of Pokémon left on each side and the labels of the result
 typedef struct {
     u32 unk0;
-    CommBtlDemoObj *obj;
-    CommBtlDemoG3D *g3d;
+    CommBattleDemoObj *obj;
+    CommBattleDemoG3D *g3d;
     u16 counts[SIDE_COUNT];
     CellActor *countActors[SIDE_COUNT];
     CellActor *labels[LABEL_COUNT];
     u16 timer;
     u8 type;
-} CommBtlDemoResult;
+} CommBattleDemoResult;
 
 typedef struct {
     u16 heapId;
-    CommBtlDemoParam *param;
-    CommBtlDemoBack back;
-    CommBtlDemoObj obj;
-    CommBtlDemoG3D g3d;
-    CommBtlDemoTrainer trainers[TRAINER_MAX];
-    CommBtlDemoResult result;
-    CommBtlDemoGraphic *graphic;
+    CommBattleDemoParam *param;
+    CommBattleDemoBack back;
+    CommBattleDemoObj obj;
+    CommBattleDemoG3D g3d;
+    CommBattleDemoTrainer trainers[TRAINER_MAX];
+    CommBattleDemoResult result;
+    CommBattleDemoGraphic *graphic;
     Font *font;
     PrintQueue *printQueue;
     MsgData *msgData;
@@ -239,203 +239,207 @@ typedef struct {
     u32 battleResult;
     int timer;
     int scroll;
-} CommBtlDemoWork;
+} CommBattleDemoWork;
 
 typedef struct {
     u32 palette;
     u32 chars;
     u32 screen;
-} CommBtlDemoBackFiles;
+} CommBattleDemoBackFiles;
 
-static BOOL CommBtlDemoProc_Init(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL CommBtlDemoProc_End(GameProc *proc, u32 *state, void *param, void *work);
-static BOOL CommBtlDemoProc_Main(GameProc *proc, u32 *state, void *param, void *work);
-static void CommBtlDemo_LoadBG(CommBtlDemoBack *back, HeapID heapId, BOOL competition);
-static void CommBtlDemo_EndScene(UIScene *scene, CommBtlDemoWork *wk);
-static BOOL CommBtlDemoStart_Begin(UIScene *scene, void *param);
-static void CommBtlDemo_BindSinglePalettes(CommBtlDemoWork *wk);
-static void CommBtlDemo_BindMultiPalettes(CommBtlDemoWork *wk);
-static u32 CommBtlDemo_GetSE(u32 se, BOOL competition);
-static BOOL CommBtlDemoStart_Main(UIScene *scene, void *param);
-static BOOL CommBtlDemoStart_End(UIScene *scene, void *param);
-static BOOL CommBtlDemoResult_Begin(UIScene *scene, void *param);
-static BOOL CommBtlDemoResult_Main(UIScene *scene, void *param);
-static BOOL CommBtlDemoResult_End(UIScene *scene, void *param);
-static BOOL CommBtlDemoDraw_Main(UIScene *scene, void *param);
-static BOOL CommBtlDemoDraw_End(UIScene *scene, void *param);
-static u16 CommBtlDemo_GetFirstScene(CommBtlDemoParam *param);
-static BOOL CommBtlDemo_IsSingle(u8 type);
-static BOOL CommBtlDemo_IsStart(u8 type);
-static u32 CommBtlDemo_GetBallAnim(PartyPkm *pkm, u32 state);
-static void CommBtlDemoBalls_Init(CommBtlDemoBalls *balls, PokeParty *party, u8 type, u8 index, CommBtlDemoObj *obj,
-                                  CommBtlDemoG3D *g3d, const u8 *states);
-static void CommBtlDemoBalls_Free(CommBtlDemoBalls *balls);
-static void CommBtlDemoBalls_Step(CommBtlDemoBalls *balls, u32 start);
-static void CommBtlDemoBalls_Update(CommBtlDemoBalls *balls);
-static void CommBtlDemoBalls_Start(CommBtlDemoBalls *balls);
-static void CommBtlDemoBalls_SetState(CommBtlDemoBalls *balls, PokeParty *party, const u8 *states, int index);
-static BmpWin *CommBtlDemo_CreateNameWindow(u8 type, u8 index);
-static void CommBtlDemoTrainer_Init(CommBtlDemoTrainer *trainer, u8 type, u8 index, BattlePlayer *player,
-                                    CommBtlDemoObj *obj, CommBtlDemoG3D *g3d, Font *font);
-static void CommBtlDemoTrainer_UpdateName(CommBtlDemoTrainer *trainer);
-static void CommBtlDemoTrainer_Free(CommBtlDemoTrainer *trainer);
-static void CommBtlDemoTrainer_Update(CommBtlDemoTrainer *trainer);
-static void CommBtlDemoTrainer_PrintName(CommBtlDemoTrainer *trainer, Font *font);
-static void CommBtlDemo_InitTrainers(CommBtlDemoWork *wk);
-static void CommBtlDemo_FreeTrainers(CommBtlDemoWork *wk);
-static void CommBtlDemo_UpdateTrainers(CommBtlDemoWork *wk);
-static void CommBtlDemo_StartBalls(CommBtlDemoWork *wk);
-static void CommBtlDemo_AddRecord(GameRecords *records, u32 id, u32 result);
-static void CommBtlDemo_AddRecords(CommBtlDemoWork *wk);
-static void CommBtlDemoResult_Init(CommBtlDemoResult *result, CommBtlDemoObj *obj, CommBtlDemoG3D *g3d, u16 count0,
-                                   u16 count1, u8 type);
-static void CommBtlDemoResult_Free(CommBtlDemoResult *result);
-static void CommBtlDemoResult_Update(CommBtlDemoResult *result);
-static void CommBtlDemoResult_ShowLabel(CommBtlDemoResult *result, u32 label, u32 kind);
-static void CommBtlDemoObj_Init(CommBtlDemoObj *obj, CommBtlDemoGraphic *graphic, HeapID heapId);
-static void CommBtlDemoObj_Free(CommBtlDemoObj *obj);
-static CellActor *CommBtlDemoObj_CreateActor(CommBtlDemoObj *obj, s16 x, s16 y, u16 anim);
-static CellActor *CommBtlDemoObj_CreateCount(CommBtlDemoObj *obj, u32 side, u8 count);
-static void CommBtlDemoG3D_Init(CommBtlDemoG3D *g3d, CommBtlDemoGraphic *graphic, HeapID heapId);
-static void CommBtlDemoG3D_Free(CommBtlDemoG3D *g3d);
-static void CommBtlDemoG3D_Draw(CommBtlDemoG3D *g3d);
-static void CommBtlDemoG3D_LoadParticles(CommBtlDemoG3D *g3d, u32 file);
-static void CommBtlDemoG3D_ClearParticles(CommBtlDemoG3D *g3d);
-static void CommBtlDemoG3D_FreeParticles(CommBtlDemoG3D *g3d);
-static void CommBtlDemoG3D_AddEmitter(CommBtlDemoG3D *g3d, u16 emitter, const VecFx32 *pos);
-static void CommBtlDemoG3D_AddEmitters(CommBtlDemoG3D *g3d, const VecFx32 *pos);
-static BOOL CommBtlDemoG3D_BindPalette(G3DActor *actor, u32 plttToMatListIdx, u32 plttNameIdx);
-static void CommBtlDemoG3D_LoadScene(CommBtlDemoG3D *g3d, u32 scene);
-static void CommBtlDemoG3D_DeleteScene(CommBtlDemoG3D *g3d);
-static void CommBtlDemoG3D_FreeScene(CommBtlDemoG3D *g3d);
-static BOOL CommBtlDemoG3D_UpdateAnim(CommBtlDemoG3D *g3d);
-static void CommBtlDemo_ResetStates(CommBtlDemoParam *param);
-static u32 CommBtlDemo_CountLeft(BattlePlayer *player);
+static BOOL CommBattleDemoProc_Init(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL CommBattleDemoProc_End(GameProc *proc, u32 *state, void *param, void *work);
+static BOOL CommBattleDemoProc_Main(GameProc *proc, u32 *state, void *param, void *work);
+static void CommBattleDemo_LoadBG(CommBattleDemoBack *back, HeapID heapId, BOOL competition);
+static void CommBattleDemo_EndScene(UIScene *scene, CommBattleDemoWork *wk);
+static BOOL CommBattleDemoStart_Begin(UIScene *scene, void *param);
+static void CommBattleDemo_BindSinglePalettes(CommBattleDemoWork *wk);
+static void CommBattleDemo_BindMultiPalettes(CommBattleDemoWork *wk);
+static u32 CommBattleDemo_GetSE(u32 se, BOOL competition);
+static BOOL CommBattleDemoStart_Main(UIScene *scene, void *param);
+static BOOL CommBattleDemoStart_End(UIScene *scene, void *param);
+static BOOL CommBattleDemoResult_Begin(UIScene *scene, void *param);
+static BOOL CommBattleDemoResult_Main(UIScene *scene, void *param);
+static BOOL CommBattleDemoResult_End(UIScene *scene, void *param);
+static BOOL CommBattleDemoDraw_Main(UIScene *scene, void *param);
+static BOOL CommBattleDemoDraw_End(UIScene *scene, void *param);
+static u16 CommBattleDemo_GetFirstScene(CommBattleDemoParam *param);
+static BOOL CommBattleDemo_IsSingle(u8 type);
+static BOOL CommBattleDemo_IsStart(u8 type);
+static u32 CommBattleDemo_GetBallAnim(PartyPkm *pkm, u32 state);
+static void CommBattleDemoBalls_Init(CommBattleDemoBalls *balls, PokeParty *party, u8 type, u8 index,
+                                     CommBattleDemoObj *obj, CommBattleDemoG3D *g3d, const u8 *states);
+static void CommBattleDemoBalls_Free(CommBattleDemoBalls *balls);
+static void CommBattleDemoBalls_Step(CommBattleDemoBalls *balls, u32 start);
+static void CommBattleDemoBalls_Update(CommBattleDemoBalls *balls);
+static void CommBattleDemoBalls_Start(CommBattleDemoBalls *balls);
+static void CommBattleDemoBalls_SetState(CommBattleDemoBalls *balls, PokeParty *party, const u8 *states, int index);
+static BmpWin *CommBattleDemo_CreateNameWindow(u8 type, u8 index);
+static void CommBattleDemoTrainer_Init(CommBattleDemoTrainer *trainer, u8 type, u8 index, BattlePlayer *player,
+                                       CommBattleDemoObj *obj, CommBattleDemoG3D *g3d, Font *font);
+static void CommBattleDemoTrainer_UpdateName(CommBattleDemoTrainer *trainer);
+static void CommBattleDemoTrainer_Free(CommBattleDemoTrainer *trainer);
+static void CommBattleDemoTrainer_Update(CommBattleDemoTrainer *trainer);
+static void CommBattleDemoTrainer_PrintName(CommBattleDemoTrainer *trainer, Font *font);
+static void CommBattleDemo_InitTrainers(CommBattleDemoWork *wk);
+static void CommBattleDemo_FreeTrainers(CommBattleDemoWork *wk);
+static void CommBattleDemo_UpdateTrainers(CommBattleDemoWork *wk);
+static void CommBattleDemo_StartBalls(CommBattleDemoWork *wk);
+static void CommBattleDemo_AddRecord(GameRecords *records, u32 id, u32 result);
+static void CommBattleDemo_AddRecords(CommBattleDemoWork *wk);
+static void CommBattleDemoResult_Init(CommBattleDemoResult *result, CommBattleDemoObj *obj, CommBattleDemoG3D *g3d,
+                                      u16 count0, u16 count1, u8 type);
+static void CommBattleDemoResult_Free(CommBattleDemoResult *result);
+static void CommBattleDemoResult_Update(CommBattleDemoResult *result);
+static void CommBattleDemoResult_ShowLabel(CommBattleDemoResult *result, u32 label, u32 kind);
+static void CommBattleDemoObj_Init(CommBattleDemoObj *obj, CommBattleDemoGraphic *graphic, HeapID heapId);
+static void CommBattleDemoObj_Free(CommBattleDemoObj *obj);
+static CellActor *CommBattleDemoObj_CreateActor(CommBattleDemoObj *obj, s16 x, s16 y, u16 anim);
+static CellActor *CommBattleDemoObj_CreateCount(CommBattleDemoObj *obj, u32 side, u8 count);
+static void CommBattleDemoG3D_Init(CommBattleDemoG3D *g3d, CommBattleDemoGraphic *graphic, HeapID heapId);
+static void CommBattleDemoG3D_Free(CommBattleDemoG3D *g3d);
+static void CommBattleDemoG3D_Draw(CommBattleDemoG3D *g3d);
+static void CommBattleDemoG3D_LoadParticles(CommBattleDemoG3D *g3d, u32 file);
+static void CommBattleDemoG3D_ClearParticles(CommBattleDemoG3D *g3d);
+static void CommBattleDemoG3D_FreeParticles(CommBattleDemoG3D *g3d);
+static void CommBattleDemoG3D_AddEmitter(CommBattleDemoG3D *g3d, u16 emitter, const VecFx32 *pos);
+static void CommBattleDemoG3D_AddEmitters(CommBattleDemoG3D *g3d, const VecFx32 *pos);
+static BOOL CommBattleDemoG3D_BindPalette(G3DActor *actor, u32 plttToMatListIdx, u32 plttNameIdx);
+static void CommBattleDemoG3D_LoadScene(CommBattleDemoG3D *g3d, u32 scene);
+static void CommBattleDemoG3D_DeleteScene(CommBattleDemoG3D *g3d);
+static void CommBattleDemoG3D_FreeScene(CommBattleDemoG3D *g3d);
+static BOOL CommBattleDemoG3D_UpdateAnim(CommBattleDemoG3D *g3d);
+static void CommBattleDemo_ResetStates(CommBattleDemoParam *param);
+static u32 CommBattleDemo_CountLeft(BattlePlayer *player);
 
 // The 3D scenes: the model and its two animations, and the actor that plays them
-static const G3DSceneResourceSetup sCommBtlDemoSingleStartResources[] = {
+static const G3DSceneResourceSetup sCommBattleDemoSingleStartResources[] = {
     { ARCID_COMM_BTL_DEMO, FILE_SINGLE_START_MODEL, 0, 0 },
     { ARCID_COMM_BTL_DEMO, FILE_SINGLE_START_ANIM1, 0, 0 },
     { ARCID_COMM_BTL_DEMO, FILE_SINGLE_START_ANIM2, 0, 0 },
 };
 
-static const G3DSceneAnimationSetup sCommBtlDemoSingleStartAnims[] = { { 1, 0 }, { 2, 0 } };
+static const G3DSceneAnimationSetup sCommBattleDemoSingleStartAnims[] = { { 1, 0 }, { 2, 0 } };
 
-static const G3DSceneActorSetup sCommBtlDemoSingleStartActor = {
-    0, 0, 0, 0, sCommBtlDemoSingleStartAnims, NELEMS(sCommBtlDemoSingleStartAnims)
+static const G3DSceneActorSetup sCommBattleDemoSingleStartActor = {
+    0, 0, 0, 0, sCommBattleDemoSingleStartAnims, NELEMS(sCommBattleDemoSingleStartAnims)
 };
 
-static const G3DSceneResourceSetup sCommBtlDemoSingleEndResources[] = {
+static const G3DSceneResourceSetup sCommBattleDemoSingleEndResources[] = {
     { ARCID_COMM_BTL_DEMO, FILE_SINGLE_END_MODEL, 0, 0 },
     { ARCID_COMM_BTL_DEMO, FILE_SINGLE_END_ANIM1, 0, 0 },
     { ARCID_COMM_BTL_DEMO, FILE_SINGLE_END_ANIM2, 0, 0 },
 };
 
-static const G3DSceneAnimationSetup sCommBtlDemoSingleEndAnims[] = { { 1, 0 }, { 2, 0 } };
+static const G3DSceneAnimationSetup sCommBattleDemoSingleEndAnims[] = { { 1, 0 }, { 2, 0 } };
 
-static const G3DSceneActorSetup sCommBtlDemoSingleEndActor = {
-    0, 0, 0, 0, sCommBtlDemoSingleEndAnims, NELEMS(sCommBtlDemoSingleEndAnims)
+static const G3DSceneActorSetup sCommBattleDemoSingleEndActor = {
+    0, 0, 0, 0, sCommBattleDemoSingleEndAnims, NELEMS(sCommBattleDemoSingleEndAnims)
 };
 
-static const G3DSceneResourceSetup sCommBtlDemoMultiStartResources[] = {
+static const G3DSceneResourceSetup sCommBattleDemoMultiStartResources[] = {
     { ARCID_COMM_BTL_DEMO, FILE_MULTI_START_MODEL, 0, 0 },
     { ARCID_COMM_BTL_DEMO, FILE_MULTI_START_ANIM1, 0, 0 },
     { ARCID_COMM_BTL_DEMO, FILE_MULTI_START_ANIM2, 0, 0 },
 };
 
-static const G3DSceneAnimationSetup sCommBtlDemoMultiStartAnims[] = { { 1, 0 }, { 2, 0 } };
+static const G3DSceneAnimationSetup sCommBattleDemoMultiStartAnims[] = { { 1, 0 }, { 2, 0 } };
 
-static const G3DSceneActorSetup sCommBtlDemoMultiStartActor = {
-    0, 0, 0, 0, sCommBtlDemoMultiStartAnims, NELEMS(sCommBtlDemoMultiStartAnims)
+static const G3DSceneActorSetup sCommBattleDemoMultiStartActor = {
+    0, 0, 0, 0, sCommBattleDemoMultiStartAnims, NELEMS(sCommBattleDemoMultiStartAnims)
 };
 
-static const G3DSceneResourceSetup sCommBtlDemoMultiEndResources[] = {
+static const G3DSceneResourceSetup sCommBattleDemoMultiEndResources[] = {
     { ARCID_COMM_BTL_DEMO, FILE_MULTI_END_MODEL, 0, 0 },
     { ARCID_COMM_BTL_DEMO, FILE_MULTI_END_ANIM1, 0, 0 },
     { ARCID_COMM_BTL_DEMO, FILE_MULTI_END_ANIM2, 0, 0 },
 };
 
-static const G3DSceneAnimationSetup sCommBtlDemoMultiEndAnims[] = { { 1, 0 }, { 2, 0 } };
+static const G3DSceneAnimationSetup sCommBattleDemoMultiEndAnims[] = { { 1, 0 }, { 2, 0 } };
 
-static const G3DSceneActorSetup sCommBtlDemoMultiEndActor = {
-    0, 0, 0, 0, sCommBtlDemoMultiEndAnims, NELEMS(sCommBtlDemoMultiEndAnims)
+static const G3DSceneActorSetup sCommBattleDemoMultiEndActor = {
+    0, 0, 0, 0, sCommBattleDemoMultiEndAnims, NELEMS(sCommBattleDemoMultiEndAnims)
 };
 
-static const G3DSceneResourceSetup sCommBtlDemoVsResources[] = {
+static const G3DSceneResourceSetup sCommBattleDemoVsResources[] = {
     { ARCID_COMM_BTL_DEMO, FILE_VS_MODEL, 0, 0 },
     { ARCID_COMM_BTL_DEMO, FILE_VS_ANIM1, 0, 0 },
     { ARCID_COMM_BTL_DEMO, FILE_VS_ANIM2, 0, 0 },
 };
 
-static const G3DSceneAnimationSetup sCommBtlDemoVsAnims[] = { { 1, 0 }, { 2, 0 } };
+static const G3DSceneAnimationSetup sCommBattleDemoVsAnims[] = { { 1, 0 }, { 2, 0 } };
 
-static const G3DSceneActorSetup sCommBtlDemoVsActor = { 0, 0, 0, 0, sCommBtlDemoVsAnims, NELEMS(sCommBtlDemoVsAnims) };
+static const G3DSceneActorSetup sCommBattleDemoVsActor = {
+    0, 0, 0, 0, sCommBattleDemoVsAnims, NELEMS(sCommBattleDemoVsAnims)
+};
 
-static const G3DSceneResourceSetup sCommBtlDemoDrawResources[] = {
+static const G3DSceneResourceSetup sCommBattleDemoDrawResources[] = {
     { ARCID_COMM_BTL_DEMO, FILE_DRAW_MODEL, 0, 0 },
     { ARCID_COMM_BTL_DEMO, FILE_DRAW_ANIM1, 0, 0 },
     { ARCID_COMM_BTL_DEMO, FILE_DRAW_ANIM2, 0, 0 },
 };
 
-static const G3DSceneAnimationSetup sCommBtlDemoDrawAnims[] = { { 1, 0 }, { 2, 0 } };
+static const G3DSceneAnimationSetup sCommBattleDemoDrawAnims[] = { { 1, 0 }, { 2, 0 } };
 
-static const G3DSceneActorSetup sCommBtlDemoDrawActor = {
-    0, 0, 0, 0, sCommBtlDemoDrawAnims, NELEMS(sCommBtlDemoDrawAnims)
+static const G3DSceneActorSetup sCommBattleDemoDrawActor = {
+    0, 0, 0, 0, sCommBattleDemoDrawAnims, NELEMS(sCommBattleDemoDrawAnims)
 };
 
-static const G3DSceneSetup sCommBtlDemoScenes[G3D_SCENE_COUNT] = {
-    { sCommBtlDemoSingleStartResources, NELEMS(sCommBtlDemoSingleStartResources), &sCommBtlDemoSingleStartActor, 1 },
-    { sCommBtlDemoSingleEndResources, NELEMS(sCommBtlDemoSingleEndResources), &sCommBtlDemoSingleEndActor, 1 },
-    { sCommBtlDemoMultiStartResources, NELEMS(sCommBtlDemoMultiStartResources), &sCommBtlDemoMultiStartActor, 1 },
-    { sCommBtlDemoMultiEndResources, NELEMS(sCommBtlDemoMultiEndResources), &sCommBtlDemoMultiEndActor, 1 },
-    { sCommBtlDemoVsResources, NELEMS(sCommBtlDemoVsResources), &sCommBtlDemoVsActor, 1 },
-    { sCommBtlDemoDrawResources, NELEMS(sCommBtlDemoDrawResources), &sCommBtlDemoDrawActor, 1 },
+static const G3DSceneSetup sCommBattleDemoScenes[G3D_SCENE_COUNT] = {
+    { sCommBattleDemoSingleStartResources, NELEMS(sCommBattleDemoSingleStartResources),
+      &sCommBattleDemoSingleStartActor, 1 },
+    { sCommBattleDemoSingleEndResources, NELEMS(sCommBattleDemoSingleEndResources), &sCommBattleDemoSingleEndActor, 1 },
+    { sCommBattleDemoMultiStartResources, NELEMS(sCommBattleDemoMultiStartResources), &sCommBattleDemoMultiStartActor,
+      1 },
+    { sCommBattleDemoMultiEndResources, NELEMS(sCommBattleDemoMultiEndResources), &sCommBattleDemoMultiEndActor, 1 },
+    { sCommBattleDemoVsResources, NELEMS(sCommBattleDemoVsResources), &sCommBattleDemoVsActor, 1 },
+    { sCommBattleDemoDrawResources, NELEMS(sCommBattleDemoDrawResources), &sCommBattleDemoDrawActor, 1 },
 };
 
 // The sounds, and those of the Wi-Fi competition
-static const u32 sCommBtlDemoSE[SE_COUNT][2] = {
+static const u32 sCommBattleDemoSE[SE_COUNT][2] = {
     { SEQ_SE_SYS_65, SEQ_SE_SYS_65 },    { SEQ_SE_SYS_66, SEQ_SE_WCS_02 },   { SEQ_SE_SYS_67, SEQ_SE_WCS_03 },
     { SEQ_SE_TDEMO_009, SEQ_SE_WCS_04 }, { SEQ_SE_W235_03, SEQ_SE_W235_03 },
 };
 
-static const UISceneStep sCommBtlDemoSteps[SCENE_COUNT] = {
-    { CommBtlDemoStart_Begin, NULL, CommBtlDemoStart_Main, NULL, CommBtlDemoStart_End },
-    { CommBtlDemoResult_Begin, NULL, CommBtlDemoResult_Main, NULL, CommBtlDemoResult_End },
-    { NULL, NULL, CommBtlDemoDraw_Main, NULL, CommBtlDemoDraw_End },
+static const UISceneStep sCommBattleDemoSteps[SCENE_COUNT] = {
+    { CommBattleDemoStart_Begin, NULL, CommBattleDemoStart_Main, NULL, CommBattleDemoStart_End },
+    { CommBattleDemoResult_Begin, NULL, CommBattleDemoResult_Main, NULL, CommBattleDemoResult_End },
+    { NULL, NULL, CommBattleDemoDraw_Main, NULL, CommBattleDemoDraw_End },
 };
 
-const GameProcFunctions CommBtlDemoProc = { CommBtlDemoProc_Init, CommBtlDemoProc_Main, CommBtlDemoProc_End };
+const GameProcFunctions CommBtlDemoProc = { CommBattleDemoProc_Init, CommBattleDemoProc_Main, CommBattleDemoProc_End };
 
 // The background of the main screen: the usual one and the Wi-Fi competition's
-static const CommBtlDemoBackFiles sCommBtlDemoBackFiles[] = {
+static const CommBattleDemoBackFiles sCommBattleDemoBackFiles[] = {
     { FILE_BG_PALETTE, FILE_BG_CHARS, FILE_BG_SCREEN },
     { FILE_BG_COMPETITION_PALETTE, FILE_BG_COMPETITION_CHARS, FILE_BG_COMPETITION_SCREEN },
 };
 
-static BOOL CommBtlDemoProc_Init(GameProc *proc, u32 *state, void *param, void *work) {
-    CommBtlDemoParam *prm = param;
-    CommBtlDemoWork *wk;
+static BOOL CommBattleDemoProc_Init(GameProc *proc, u32 *state, void *param, void *work) {
+    CommBattleDemoParam *prm = param;
+    CommBattleDemoWork *wk;
 
     if (*state == 1 && GFL_FadeIsRunning() == TRUE) {
         return TRUE;
     }
     GFL_OvlLoad(OVERLAY_APP_UI);
-    GFL_HeapCreateChild(HEAPID_USER, HEAPID_COMM_BTL_DEMO, 0x80000);
-    wk = GFL_ProcInitSubsystem(proc, sizeof(CommBtlDemoWork), HEAPID_COMM_BTL_DEMO);
-    MI_CpuFill8(wk, 0, sizeof(CommBtlDemoWork));
-    wk->heapId = HEAPID_COMM_BTL_DEMO;
+    GFL_HeapCreateChild(HEAPID_USER, HEAPID_COMM_BATTLE_DEMO, 0x80000);
+    wk = GFL_ProcInitSubsystem(proc, sizeof(CommBattleDemoWork), HEAPID_COMM_BATTLE_DEMO);
+    MI_CpuFill8(wk, 0, sizeof(CommBattleDemoWork));
+    wk->heapId = HEAPID_COMM_BATTLE_DEMO;
     wk->param = prm;
     wk->type = prm->battle.demoType;
     wk->battleResult = wk->param->battle.result;
-    CommBtlDemo_ResetStates(prm);
-    wk->graphic = CommBtlDemoGraphic_Create(GX_DISP_SELECT_SUB_MAIN, wk->heapId);
+    CommBattleDemo_ResetStates(prm);
+    wk->graphic = CommBattleDemoGraphic_Create(GX_DISP_SELECT_SUB_MAIN, wk->heapId);
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, wk->heapId);
     wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MIC_TEST, wk->heapId);
     wk->printQueue = PrintQueue_CreateDefault(wk->heapId);
-    wk->scene = UIScene_Create(wk->heapId, sCommBtlDemoSteps, SCENE_COUNT, CommBtlDemo_GetFirstScene(prm), wk);
-    CommBtlDemo_LoadBG(&wk->back, wk->heapId, wk->param->competition);
-    CommBtlDemoG3D_Init(&wk->g3d, wk->graphic, wk->heapId);
-    CommBtlDemoObj_Init(&wk->obj, wk->graphic, wk->heapId);
+    wk->scene = UIScene_Create(wk->heapId, sCommBattleDemoSteps, SCENE_COUNT, CommBattleDemo_GetFirstScene(prm), wk);
+    CommBattleDemo_LoadBG(&wk->back, wk->heapId, wk->param->competition);
+    CommBattleDemoG3D_Init(&wk->g3d, wk->graphic, wk->heapId);
+    CommBattleDemoObj_Init(&wk->obj, wk->graphic, wk->heapId);
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
     GFL_NetSetIconScreen(FALSE, wk->heapId);
     GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 1);
@@ -443,22 +447,22 @@ static BOOL CommBtlDemoProc_Init(GameProc *proc, u32 *state, void *param, void *
     return FALSE;
 }
 
-static BOOL CommBtlDemoProc_End(GameProc *proc, u32 *state, void *param, void *work) {
-    CommBtlDemoParam *prm = param;
-    CommBtlDemoWork *wk = work;
+static BOOL CommBattleDemoProc_End(GameProc *proc, u32 *state, void *param, void *work) {
+    CommBattleDemoParam *prm = param;
+    CommBattleDemoWork *wk = work;
     HeapID heapId;
 
     GFL_BGSysMoveBGReq(3, BG_MOVE_SET_X, 0);
     if (prm->battle.demoType == COMM_BTL_DEMO_TYPE_SINGLE_END || prm->battle.demoType == COMM_BTL_DEMO_TYPE_MULTI_END) {
-        CommBtlDemo_AddRecords(wk);
+        CommBattleDemo_AddRecords(wk);
     }
     UIScene_Free(wk->scene);
     GFL_MsgDataFree(wk->msgData);
     PrintQueue_Free(wk->printQueue);
     GFL_FontFree(wk->font);
-    CommBtlDemoObj_Free(&wk->obj);
-    CommBtlDemoG3D_Free(&wk->g3d);
-    CommBtlDemoGraphic_Free(wk->graphic);
+    CommBattleDemoObj_Free(&wk->obj);
+    CommBattleDemoG3D_Free(&wk->g3d);
+    CommBattleDemoGraphic_Free(wk->graphic);
     heapId = wk->heapId;
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(heapId);
@@ -466,127 +470,127 @@ static BOOL CommBtlDemoProc_End(GameProc *proc, u32 *state, void *param, void *w
     return TRUE;
 }
 
-static BOOL CommBtlDemoProc_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    CommBtlDemoWork *wk = work;
+static BOOL CommBattleDemoProc_Main(GameProc *proc, u32 *state, void *param, void *work) {
+    CommBattleDemoWork *wk = work;
 
-    CommBtlDemoG3D_Draw(&wk->g3d);
+    CommBattleDemoG3D_Draw(&wk->g3d);
     if (UIScene_Main(wk->scene)) {
         return TRUE;
     }
     PrintQueue_Main(wk->printQueue);
-    CommBtlDemoGraphic_Update(wk->graphic);
+    CommBattleDemoGraphic_Update(wk->graphic);
     wk->scroll++;
     GFL_BGSysMoveBGReq(3, BG_MOVE_SET_X, wk->scroll / 2);
     return FALSE;
 }
 
-static void CommBtlDemo_LoadBG(CommBtlDemoBack *back, HeapID heapId, BOOL competition) {
+static void CommBattleDemo_LoadBG(CommBattleDemoBack *back, HeapID heapId, BOOL competition) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_COMM_BTL_DEMO, heapId);
 
-    GFL_G2DIOLoadArcNCLRDefault(arc, sCommBtlDemoBackFiles[competition].palette, PALTYPE_MAIN_BG, 0, 0, heapId);
-    GFL_BGSysLoadArcNCGRStatic(arc, sCommBtlDemoBackFiles[competition].chars, 3, 0, 0, FALSE, heapId);
-    loadBGScrToVramByFileNoReserveNegAlign(arc, sCommBtlDemoBackFiles[competition].screen, 3, 0, 0, FALSE, heapId);
+    GFL_G2DIOLoadArcNCLRDefault(arc, sCommBattleDemoBackFiles[competition].palette, PALTYPE_MAIN_BG, 0, 0, heapId);
+    GFL_BGSysLoadArcNCGRStatic(arc, sCommBattleDemoBackFiles[competition].chars, 3, 0, 0, FALSE, heapId);
+    loadBGScrToVramByFileNoReserveNegAlign(arc, sCommBattleDemoBackFiles[competition].screen, 3, 0, 0, FALSE, heapId);
     GFL_G2DIOLoadArcNCLRDefault(arc, FILE_SUB_BG_PALETTE, PALTYPE_SUB_BG, 0, 0, heapId);
     GFL_BGSysLoadArcNCGRStatic(arc, FILE_SUB_BG_CHARS, 6, 0, 0, FALSE, heapId);
     loadBGScrToVramByFileNoReserveNegAlign(arc, FILE_SUB_BG_SCREEN, 6, 0, 0, FALSE, heapId);
     GFL_ArcToolFree(arc);
 }
 
-static void CommBtlDemo_EndScene(UIScene *scene, CommBtlDemoWork *wk) {
-    CommBtlDemo_FreeTrainers(wk);
-    CommBtlDemoResult_Free(&wk->result);
+static void CommBattleDemo_EndScene(UIScene *scene, CommBattleDemoWork *wk) {
+    CommBattleDemo_FreeTrainers(wk);
+    CommBattleDemoResult_Free(&wk->result);
     UIScene_SetNext(scene, UI_SCENE_END);
 }
 
-static BOOL CommBtlDemoStart_Begin(UIScene *scene, void *param) {
-    CommBtlDemoWork *wk = param;
+static BOOL CommBattleDemoStart_Begin(UIScene *scene, void *param) {
+    CommBattleDemoWork *wk = param;
 
-    CommBtlDemo_InitTrainers(wk);
+    CommBattleDemo_InitTrainers(wk);
     return TRUE;
 }
 
 // Gives the trainers of the scene's model the palette of their sex
-static void CommBtlDemo_BindSinglePalettes(CommBtlDemoWork *wk) {
-    CommBtlDemoG3D *g3d = &wk->g3d;
+static void CommBattleDemo_BindSinglePalettes(CommBattleDemoWork *wk) {
+    CommBattleDemoG3D *g3d = &wk->g3d;
     G3DActor *actor = GFL_G3DMgrGetActor(g3d->manager, g3d->scene);
     int i;
 
     for (i = 0; i < 2; i++) {
-        CommBtlDemoG3D_BindPalette(actor, i + 1, wk->trainers[i].gender == GENDER_MALE ? 1 : 2);
+        CommBattleDemoG3D_BindPalette(actor, i + 1, wk->trainers[i].gender == GENDER_MALE ? 1 : 2);
     }
 }
 
-static void CommBtlDemo_BindMultiPalettes(CommBtlDemoWork *wk) {
-    CommBtlDemoG3D *g3d = &wk->g3d;
+static void CommBattleDemo_BindMultiPalettes(CommBattleDemoWork *wk) {
+    CommBattleDemoG3D *g3d = &wk->g3d;
     G3DActor *actor = GFL_G3DMgrGetActor(g3d->manager, g3d->scene);
     int i;
 
     for (i = 0; i < 4; i++) {
-        CommBtlDemoG3D_BindPalette(actor, i + 1, wk->trainers[i].gender == GENDER_MALE ? 1 : 3);
+        CommBattleDemoG3D_BindPalette(actor, i + 1, wk->trainers[i].gender == GENDER_MALE ? 1 : 3);
     }
 }
 
-static u32 CommBtlDemo_GetSE(u32 se, BOOL competition) {
-    return sCommBtlDemoSE[se][competition];
+static u32 CommBattleDemo_GetSE(u32 se, BOOL competition) {
+    return sCommBattleDemoSE[se][competition];
 }
 
-static BOOL CommBtlDemoStart_Main(UIScene *scene, void *param) {
-    CommBtlDemoWork *wk = param;
+static BOOL CommBattleDemoStart_Main(UIScene *scene, void *param) {
+    CommBattleDemoWork *wk = param;
     u8 counter = UIScene_GetCounter(scene);
 
-    CommBtlDemo_UpdateTrainers(wk);
+    CommBattleDemo_UpdateTrainers(wk);
     switch (counter) {
     case START_STEP_LOAD_BALLS:
-        CommBtlDemoG3D_LoadParticles(&wk->g3d, FILE_PARTICLES_BALL);
-        if (CommBtlDemo_IsSingle(wk->type)) {
-            CommBtlDemoG3D_LoadScene(&wk->g3d, G3D_SCENE_SINGLE_START);
-            CommBtlDemo_BindSinglePalettes(wk);
+        CommBattleDemoG3D_LoadParticles(&wk->g3d, FILE_PARTICLES_BALL);
+        if (CommBattleDemo_IsSingle(wk->type)) {
+            CommBattleDemoG3D_LoadScene(&wk->g3d, G3D_SCENE_SINGLE_START);
+            CommBattleDemo_BindSinglePalettes(wk);
         } else {
-            CommBtlDemoG3D_LoadScene(&wk->g3d, G3D_SCENE_MULTI_START);
-            CommBtlDemo_BindMultiPalettes(wk);
+            CommBattleDemoG3D_LoadScene(&wk->g3d, G3D_SCENE_MULTI_START);
+            CommBattleDemo_BindMultiPalettes(wk);
         }
-        CommBtlDemo_StartBalls(wk);
+        CommBattleDemo_StartBalls(wk);
         UIScene_IncCounter(scene);
         break;
     case START_STEP_WAIT_BALLS:
-        if (!CommBtlDemoG3D_UpdateAnim(&wk->g3d)) {
-            CommBtlDemoG3D_LoadScene(&wk->g3d, G3D_SCENE_VS);
+        if (!CommBattleDemoG3D_UpdateAnim(&wk->g3d)) {
+            CommBattleDemoG3D_LoadScene(&wk->g3d, G3D_SCENE_VS);
             if (wk->param->competition) {
-                CommBtlDemoG3D_LoadParticles(&wk->g3d, FILE_PARTICLES_VS_COMPETITION);
+                CommBattleDemoG3D_LoadParticles(&wk->g3d, FILE_PARTICLES_VS_COMPETITION);
             } else {
-                CommBtlDemoG3D_LoadParticles(&wk->g3d, FILE_PARTICLES_VS);
+                CommBattleDemoG3D_LoadParticles(&wk->g3d, FILE_PARTICLES_VS);
             }
             wk->timer = 0;
             UIScene_IncCounter(scene);
         }
         break;
     case START_STEP_VS:
-        CommBtlDemoG3D_UpdateAnim(&wk->g3d);
+        CommBattleDemoG3D_UpdateAnim(&wk->g3d);
         if (wk->timer == 15) {
-            GFL_SndSEPlay(CommBtlDemo_GetSE(SE_VS, wk->param->competition));
+            GFL_SndSEPlay(CommBattleDemo_GetSE(SE_VS, wk->param->competition));
             {
                 VecFx32 pos = { 0, 0, -100 };
 
-                CommBtlDemoG3D_AddEmitter(&wk->g3d, 0, &pos);
+                CommBattleDemoG3D_AddEmitter(&wk->g3d, 0, &pos);
             }
             {
                 VecFx32 pos = { 0, 0, -100 };
 
-                CommBtlDemoG3D_AddEmitter(&wk->g3d, 1, &pos);
+                CommBattleDemoG3D_AddEmitter(&wk->g3d, 1, &pos);
             }
             {
                 VecFx32 pos = { 0, 0, -100 };
 
-                CommBtlDemoG3D_AddEmitter(&wk->g3d, 2, &pos);
+                CommBattleDemoG3D_AddEmitter(&wk->g3d, 2, &pos);
             }
         } else if (wk->timer == 25) {
             VecFx32 pos = { 0, 0, -100 };
 
-            CommBtlDemoG3D_AddEmitter(&wk->g3d, 3, &pos);
+            CommBattleDemoG3D_AddEmitter(&wk->g3d, 3, &pos);
         } else if (wk->timer == 160) {
             GFL_FadeSet(FADE_ENGINE_A_WHITE | FADE_ENGINE_B_WHITE, 0, 16, -3);
         } else if (wk->timer == 150) {
-            GFL_SndSEPlay(CommBtlDemo_GetSE(SE_VS_END, wk->param->competition));
+            GFL_SndSEPlay(CommBattleDemo_GetSE(SE_VS_END, wk->param->competition));
         } else if (wk->timer == 168) {
             return TRUE;
         }
@@ -596,57 +600,57 @@ static BOOL CommBtlDemoStart_Main(UIScene *scene, void *param) {
     return FALSE;
 }
 
-static BOOL CommBtlDemoStart_End(UIScene *scene, void *param) {
-    CommBtlDemoWork *wk = param;
+static BOOL CommBattleDemoStart_End(UIScene *scene, void *param) {
+    CommBattleDemoWork *wk = param;
 
-    CommBtlDemo_FreeTrainers(wk);
+    CommBattleDemo_FreeTrainers(wk);
     UIScene_SetNext(scene, UI_SCENE_END);
     return TRUE;
 }
 
-static BOOL CommBtlDemoResult_Begin(UIScene *scene, void *param) {
-    CommBtlDemoWork *wk = param;
+static BOOL CommBattleDemoResult_Begin(UIScene *scene, void *param) {
+    CommBattleDemoWork *wk = param;
     u16 count0;
     u16 count1;
 
-    CommBtlDemo_InitTrainers(wk);
-    if (CommBtlDemo_IsSingle(wk->type)) {
-        count0 = CommBtlDemo_CountLeft(&wk->param->battle.players[0]);
-        count1 = CommBtlDemo_CountLeft(&wk->param->battle.players[1]);
+    CommBattleDemo_InitTrainers(wk);
+    if (CommBattleDemo_IsSingle(wk->type)) {
+        count0 = CommBattleDemo_CountLeft(&wk->param->battle.players[0]);
+        count1 = CommBattleDemo_CountLeft(&wk->param->battle.players[1]);
     } else {
-        count0 = CommBtlDemo_CountLeft(&wk->param->battle.players[0]);
-        count0 += CommBtlDemo_CountLeft(&wk->param->battle.players[1]);
-        count1 = CommBtlDemo_CountLeft(&wk->param->battle.players[2]);
-        count1 += CommBtlDemo_CountLeft(&wk->param->battle.players[3]);
+        count0 = CommBattleDemo_CountLeft(&wk->param->battle.players[0]);
+        count0 += CommBattleDemo_CountLeft(&wk->param->battle.players[1]);
+        count1 = CommBattleDemo_CountLeft(&wk->param->battle.players[2]);
+        count1 += CommBattleDemo_CountLeft(&wk->param->battle.players[3]);
     }
-    CommBtlDemoResult_Init(&wk->result, &wk->obj, &wk->g3d, count0, count1, wk->type);
+    CommBattleDemoResult_Init(&wk->result, &wk->obj, &wk->g3d, count0, count1, wk->type);
     return TRUE;
 }
 
-static BOOL CommBtlDemoResult_Main(UIScene *scene, void *param) {
-    CommBtlDemoWork *wk = param;
+static BOOL CommBattleDemoResult_Main(UIScene *scene, void *param) {
+    CommBattleDemoWork *wk = param;
     u8 counter = UIScene_GetCounter(scene);
 
-    CommBtlDemo_UpdateTrainers(wk);
-    CommBtlDemoResult_Update(&wk->result);
+    CommBattleDemo_UpdateTrainers(wk);
+    CommBattleDemoResult_Update(&wk->result);
     switch (counter) {
     case RESULT_STEP_LOAD_BALLS:
-        if (CommBtlDemo_IsSingle(wk->type)) {
-            CommBtlDemoG3D_LoadScene(&wk->g3d, G3D_SCENE_SINGLE_END);
+        if (CommBattleDemo_IsSingle(wk->type)) {
+            CommBattleDemoG3D_LoadScene(&wk->g3d, G3D_SCENE_SINGLE_END);
         } else {
-            CommBtlDemoG3D_LoadScene(&wk->g3d, G3D_SCENE_MULTI_END);
+            CommBattleDemoG3D_LoadScene(&wk->g3d, G3D_SCENE_MULTI_END);
         }
-        CommBtlDemoG3D_LoadParticles(&wk->g3d, FILE_PARTICLES_BALL);
-        CommBtlDemo_StartBalls(wk);
+        CommBattleDemoG3D_LoadParticles(&wk->g3d, FILE_PARTICLES_BALL);
+        CommBattleDemo_StartBalls(wk);
         UIScene_IncCounter(scene);
         break;
     case RESULT_STEP_WAIT_BALLS:
-        if (!CommBtlDemoG3D_UpdateAnim(&wk->g3d)) {
+        if (!CommBattleDemoG3D_UpdateAnim(&wk->g3d)) {
             if (wk->battleResult == COMM_BTL_DEMO_RESULT_DRAW) {
                 return TRUE;
             }
             wk->timer = 0;
-            CommBtlDemoG3D_LoadParticles(&wk->g3d, FILE_PARTICLES_RESULT);
+            CommBattleDemoG3D_LoadParticles(&wk->g3d, FILE_PARTICLES_RESULT);
             UIScene_IncCounter(scene);
         }
         break;
@@ -654,13 +658,13 @@ static BOOL CommBtlDemoResult_Main(UIScene *scene, void *param) {
         if (wk->timer == 15) {
             u32 side = wk->battleResult == COMM_BTL_DEMO_RESULT_WIN ? 0 : 1;
 
-            GFL_SndSEPlay(CommBtlDemo_GetSE(SE_RESULT, wk->param->competition));
-            CommBtlDemoResult_ShowLabel(&wk->result, side, COMM_BTL_DEMO_RESULT_WIN);
+            GFL_SndSEPlay(CommBattleDemo_GetSE(SE_RESULT, wk->param->competition));
+            CommBattleDemoResult_ShowLabel(&wk->result, side, COMM_BTL_DEMO_RESULT_WIN);
         } else if (wk->timer == 24) {
             ClActor_SetVisible(wk->result.countActors[wk->battleResult != COMM_BTL_DEMO_RESULT_WIN ? 1 : 0], FALSE);
         } else if (wk->timer == 45) {
-            CommBtlDemoResult_ShowLabel(&wk->result, wk->battleResult == COMM_BTL_DEMO_RESULT_LOSE ? 0 : 1,
-                                        COMM_BTL_DEMO_RESULT_LOSE);
+            CommBattleDemoResult_ShowLabel(&wk->result, wk->battleResult == COMM_BTL_DEMO_RESULT_LOSE ? 0 : 1,
+                                           COMM_BTL_DEMO_RESULT_LOSE);
         } else if (wk->timer == 54) {
             ClActor_SetVisible(wk->result.countActors[wk->battleResult != COMM_BTL_DEMO_RESULT_LOSE ? 1 : 0], FALSE);
         } else if (wk->timer == 120) {
@@ -685,42 +689,42 @@ static BOOL CommBtlDemoResult_Main(UIScene *scene, void *param) {
 
                 pos.x = x;
                 pos.y = y;
-                CommBtlDemoG3D_AddEmitter(&wk->g3d, 0, &pos);
+                CommBattleDemoG3D_AddEmitter(&wk->g3d, 0, &pos);
             }
             {
                 VecFx32 pos = { 0, 0, -300 };
 
                 pos.x = x;
                 pos.y = y;
-                CommBtlDemoG3D_AddEmitter(&wk->g3d, 1, &pos);
+                CommBattleDemoG3D_AddEmitter(&wk->g3d, 1, &pos);
             }
             {
                 VecFx32 pos = { 0, 0, -100 };
 
                 pos.x = x;
                 pos.y = y;
-                CommBtlDemoG3D_AddEmitter(&wk->g3d, 2, &pos);
+                CommBattleDemoG3D_AddEmitter(&wk->g3d, 2, &pos);
             }
             {
                 VecFx32 pos = { 0, 0, -100 };
 
                 pos.x = x;
                 pos.y = y;
-                CommBtlDemoG3D_AddEmitter(&wk->g3d, 3, &pos);
+                CommBattleDemoG3D_AddEmitter(&wk->g3d, 3, &pos);
             }
             {
                 VecFx32 pos = { 0, 0, -100 };
 
                 pos.x = x;
                 pos.y = y;
-                CommBtlDemoG3D_AddEmitter(&wk->g3d, 4, &pos);
+                CommBattleDemoG3D_AddEmitter(&wk->g3d, 4, &pos);
             }
             {
                 VecFx32 pos = { 0, 0, -100 };
 
                 pos.x = x;
                 pos.y = y;
-                CommBtlDemoG3D_AddEmitter(&wk->g3d, 5, &pos);
+                CommBattleDemoG3D_AddEmitter(&wk->g3d, 5, &pos);
             }
         }
         wk->timer++;
@@ -729,35 +733,35 @@ static BOOL CommBtlDemoResult_Main(UIScene *scene, void *param) {
     return FALSE;
 }
 
-static BOOL CommBtlDemoResult_End(UIScene *scene, void *param) {
-    CommBtlDemoWork *wk = param;
+static BOOL CommBattleDemoResult_End(UIScene *scene, void *param) {
+    CommBattleDemoWork *wk = param;
 
     if (wk->battleResult == COMM_BTL_DEMO_RESULT_DRAW) {
-        GFL_SndSEPlay(CommBtlDemo_GetSE(SE_DRAW, wk->param->competition));
+        GFL_SndSEPlay(CommBattleDemo_GetSE(SE_DRAW, wk->param->competition));
         UIScene_SetNext(scene, SCENE_DRAW);
         return TRUE;
     }
-    CommBtlDemo_EndScene(scene, wk);
+    CommBattleDemo_EndScene(scene, wk);
     return TRUE;
 }
 
-static BOOL CommBtlDemoDraw_Main(UIScene *scene, void *param) {
-    CommBtlDemoWork *wk = param;
+static BOOL CommBattleDemoDraw_Main(UIScene *scene, void *param) {
+    CommBattleDemoWork *wk = param;
     u8 counter = UIScene_GetCounter(scene);
 
-    CommBtlDemo_UpdateTrainers(wk);
-    CommBtlDemoResult_Update(&wk->result);
+    CommBattleDemo_UpdateTrainers(wk);
+    CommBattleDemoResult_Update(&wk->result);
     switch (counter) {
     case DRAW_STEP_LOAD:
-        CommBtlDemoG3D_LoadScene(&wk->g3d, G3D_SCENE_DRAW);
+        CommBattleDemoG3D_LoadScene(&wk->g3d, G3D_SCENE_DRAW);
         wk->timer = 0;
         UIScene_IncCounter(scene);
         break;
     case DRAW_STEP_LABEL:
         if (wk->timer++ == 30) {
-            CommBtlDemoResult_ShowLabel(&wk->result, LABEL_MIDDLE, COMM_BTL_DEMO_RESULT_DRAW);
+            CommBattleDemoResult_ShowLabel(&wk->result, LABEL_MIDDLE, COMM_BTL_DEMO_RESULT_DRAW);
         }
-        if (!CommBtlDemoG3D_UpdateAnim(&wk->g3d)) {
+        if (!CommBattleDemoG3D_UpdateAnim(&wk->g3d)) {
             GFL_FadeSet(FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 0, 16, -3);
             return TRUE;
         }
@@ -768,17 +772,17 @@ static BOOL CommBtlDemoDraw_Main(UIScene *scene, void *param) {
     return FALSE;
 }
 
-static BOOL CommBtlDemoDraw_End(UIScene *scene, void *param) {
-    CommBtlDemoWork *wk = param;
+static BOOL CommBattleDemoDraw_End(UIScene *scene, void *param) {
+    CommBattleDemoWork *wk = param;
 
     if (GFL_FadeIsRunning() == TRUE) {
         return FALSE;
     }
-    CommBtlDemo_EndScene(scene, wk);
+    CommBattleDemo_EndScene(scene, wk);
     return TRUE;
 }
 
-static u16 CommBtlDemo_GetFirstScene(CommBtlDemoParam *param) {
+static u16 CommBattleDemo_GetFirstScene(CommBattleDemoParam *param) {
     switch (param->battle.demoType) {
     case COMM_BTL_DEMO_TYPE_SINGLE_START:
     case COMM_BTL_DEMO_TYPE_MULTI_START:
@@ -792,7 +796,7 @@ static u16 CommBtlDemo_GetFirstScene(CommBtlDemoParam *param) {
 }
 
 // Whether the battle is one of two players
-static BOOL CommBtlDemo_IsSingle(u8 type) {
+static BOOL CommBattleDemo_IsSingle(u8 type) {
     switch (type) {
     case COMM_BTL_DEMO_TYPE_SINGLE_START:
         return TRUE;
@@ -808,7 +812,7 @@ static BOOL CommBtlDemo_IsSingle(u8 type) {
 }
 
 // Whether the screen is the one before the battle
-static BOOL CommBtlDemo_IsStart(u8 type) {
+static BOOL CommBattleDemo_IsStart(u8 type) {
     switch (type) {
     case COMM_BTL_DEMO_TYPE_SINGLE_START:
         return TRUE;
@@ -823,16 +827,16 @@ static BOOL CommBtlDemo_IsStart(u8 type) {
     }
 }
 
-static u32 CommBtlDemo_GetBallAnim(PartyPkm *pkm, u32 state) {
+static u32 CommBattleDemo_GetBallAnim(PartyPkm *pkm, u32 state) {
     if (pkm == NULL) {
         return ANIM_BALL_NONE;
     }
     switch (state) {
-    case COMM_BTL_DEMO_POKE_NONE:
+    case COMM_BATTLE_DEMO_POKEMON_NONE:
         return ANIM_BALL_NONE;
-    case COMM_BTL_DEMO_POKE_HEALTHY:
+    case COMM_BATTLE_DEMO_POKEMON_HEALTHY:
         return ANIM_BALL_HEALTHY;
-    case COMM_BTL_DEMO_POKE_SICK:
+    case COMM_BATTLE_DEMO_POKEMON_SICK:
         return ANIM_BALL_SICK;
     case COMM_BTL_DEMO_POKE_FAINTED:
         return ANIM_BALL_FAINTED;
@@ -840,15 +844,15 @@ static u32 CommBtlDemo_GetBallAnim(PartyPkm *pkm, u32 state) {
     return ANIM_BALL_HEALTHY;
 }
 
-static void CommBtlDemoBalls_Init(CommBtlDemoBalls *balls, PokeParty *party, u8 type, u8 index, CommBtlDemoObj *obj,
-                                  CommBtlDemoG3D *g3d, const u8 *states) {
+static void CommBattleDemoBalls_Init(CommBattleDemoBalls *balls, PokeParty *party, u8 type, u8 index,
+                                     CommBattleDemoObj *obj, CommBattleDemoG3D *g3d, const u8 *states) {
     int i;
 
     balls->type = type;
     balls->index = index;
     balls->party = party;
     balls->pkmCount = PokeParty_GetPkmCount(party);
-    balls->ballCount = CommBtlDemo_IsSingle(type) ? BALL_MAX : BALL_MAX_MULTI;
+    balls->ballCount = CommBattleDemo_IsSingle(type) ? BALL_MAX : BALL_MAX_MULTI;
     balls->g3d = g3d;
     balls->timer = 0;
     balls->states = states;
@@ -858,7 +862,7 @@ static void CommBtlDemoBalls_Init(CommBtlDemoBalls *balls, PokeParty *party, u8 
         PartyPkm *pkm;
         u32 anim;
 
-        if (CommBtlDemo_IsSingle(type)) {
+        if (CommBattleDemo_IsSingle(type)) {
             x = i * 16 + 136;
             y = index == 0 ? 168 : 56;
             // The actor's position is a byte, so this is 120 - i * 16
@@ -889,13 +893,13 @@ static void CommBtlDemoBalls_Init(CommBtlDemoBalls *balls, PokeParty *party, u8 
         if (i < balls->pkmCount) {
             pkm = PokeParty_GetPkm(party, i);
         }
-        anim = CommBtlDemo_GetBallAnim(pkm, states[i]);
+        anim = CommBattleDemo_GetBallAnim(pkm, states[i]);
         // At the start of the result screen, occupied balls show healthy until their states are revealed
-        if (!CommBtlDemo_IsStart(type) && anim != ANIM_BALL_NONE) {
+        if (!CommBattleDemo_IsStart(type) && anim != ANIM_BALL_NONE) {
             anim = ANIM_BALL_HEALTHY;
         }
-        balls->actors[i] = CommBtlDemoObj_CreateActor(obj, x, y, anim);
-        if (CommBtlDemo_IsStart(type)) {
+        balls->actors[i] = CommBattleDemoObj_CreateActor(obj, x, y, anim);
+        if (CommBattleDemo_IsStart(type)) {
             ClActor_SetVisible(balls->actors[i], FALSE);
         } else {
             ClActor_SetVisible(balls->actors[i], TRUE);
@@ -903,7 +907,7 @@ static void CommBtlDemoBalls_Init(CommBtlDemoBalls *balls, PokeParty *party, u8 
     }
 }
 
-static void CommBtlDemoBalls_Free(CommBtlDemoBalls *balls) {
+static void CommBattleDemoBalls_Free(CommBattleDemoBalls *balls) {
     int i;
 
     for (i = 0; i < balls->ballCount; i++) {
@@ -913,7 +917,7 @@ static void CommBtlDemoBalls_Free(CommBtlDemoBalls *balls) {
 
 // Shows the next ball before the battle, or the state of the next Pokémon after it, with particles where the row of
 // balls is, start frames after the row began
-static void CommBtlDemoBalls_Step(CommBtlDemoBalls *balls, u32 start) {
+static void CommBattleDemoBalls_Step(CommBattleDemoBalls *balls, u32 start) {
     int frame = balls->timer - start;
     int i;
 
@@ -922,9 +926,9 @@ static void CommBtlDemoBalls_Step(CommBtlDemoBalls *balls, u32 start) {
         fx32 y;
 
         if (frame == 0 && balls->index == 0) {
-            GFL_SndSEPlay(CommBtlDemo_GetSE(SE_BALL, FALSE));
+            GFL_SndSEPlay(CommBattleDemo_GetSE(SE_BALL, FALSE));
         }
-        if (CommBtlDemo_IsSingle(balls->type)) {
+        if (CommBattleDemo_IsSingle(balls->type)) {
             if (balls->index == 0) {
                 x = -0x400 - frame * 0x800;
                 y = -0x2500;
@@ -952,12 +956,12 @@ static void CommBtlDemoBalls_Step(CommBtlDemoBalls *balls, u32 start) {
 
             pos.x = x;
             pos.y = y;
-            CommBtlDemoG3D_AddEmitters(balls->g3d, &pos);
+            CommBattleDemoG3D_AddEmitters(balls->g3d, &pos);
         }
-        if (CommBtlDemo_IsStart(balls->type)) {
+        if (CommBattleDemo_IsStart(balls->type)) {
             ClActor_SetVisible(balls->actors[frame], TRUE);
         } else {
-            CommBtlDemoBalls_SetState(balls, balls->party, balls->states, balls->ballCount - 1 - frame);
+            CommBattleDemoBalls_SetState(balls, balls->party, balls->states, balls->ballCount - 1 - frame);
         }
     } else {
         for (i = 0; i < balls->ballCount; i++) {
@@ -969,23 +973,23 @@ static void CommBtlDemoBalls_Step(CommBtlDemoBalls *balls, u32 start) {
 
 // The values the screen was tuned with. The order of the ROM's data puts all of them here, after the last function with
 // a local initializer and before the one that reads the frames. First the camera of the particles
-static VecFx32 sCommBtlDemoParticleCameraPosition = { 0, 0, FX32_CONST(128) };
-static VecFx32 sCommBtlDemoParticleCameraUp = { 0, FX32_ONE, 0 };
-static VecFx32 sCommBtlDemoParticleCameraTarget = { 0, 0, 0 };
+static VecFx32 sCommBattleDemoParticleCameraPosition = { 0, 0, FX32_CONST(128) };
+static VecFx32 sCommBattleDemoParticleCameraUp = { 0, FX32_ONE, 0 };
+static VecFx32 sCommBattleDemoParticleCameraTarget = { 0, 0, 0 };
 
 // How many frames the 3D animations advance each frame
-static int sCommBtlDemoAnimSpeed = 1;
+static int sCommBattleDemoAnimSpeed = 1;
 
 // The frames a trainer's first Poké Ball appears at. Their reads are folded into the code, and the ROM still has all
 // six, which it would not if they were static
-const u32 CommBtlDemoSingleStartDelay = 12;
-const u32 CommBtlDemoMultiStartDelay1 = 15;
-const u32 CommBtlDemoMultiStartDelay2 = 19;
-const u32 CommBtlDemoSingleEndDelay = 8;
-const u32 CommBtlDemoMultiEndDelay1 = 11;
-const u32 CommBtlDemoMultiEndDelay2 = 15;
+const u32 CommBattleDemoSingleStartDelay = 12;
+const u32 CommBattleDemoMultiStartDelay1 = 15;
+const u32 CommBattleDemoMultiStartDelay2 = 19;
+const u32 CommBattleDemoSingleEndDelay = 8;
+const u32 CommBattleDemoMultiEndDelay1 = 11;
+const u32 CommBattleDemoMultiEndDelay2 = 15;
 
-static void CommBtlDemoBalls_Update(CommBtlDemoBalls *balls) {
+static void CommBattleDemoBalls_Update(CommBattleDemoBalls *balls) {
     u32 start;
 
     if (!balls->started) {
@@ -997,50 +1001,50 @@ static void CommBtlDemoBalls_Update(CommBtlDemoBalls *balls) {
     default:
 #endif
     case COMM_BTL_DEMO_TYPE_SINGLE_START:
-        start = CommBtlDemoSingleStartDelay;
+        start = CommBattleDemoSingleStartDelay;
         break;
     case COMM_BTL_DEMO_TYPE_MULTI_START:
         if (balls->index == 0 || balls->index == 2) {
-            start = CommBtlDemoMultiStartDelay1;
+            start = CommBattleDemoMultiStartDelay1;
         } else if (balls->index == 1 || balls->index == 3) {
-            start = CommBtlDemoMultiStartDelay2;
+            start = CommBattleDemoMultiStartDelay2;
         }
         break;
     case COMM_BTL_DEMO_TYPE_SINGLE_END:
-        start = CommBtlDemoSingleEndDelay;
+        start = CommBattleDemoSingleEndDelay;
         break;
     case COMM_BTL_DEMO_TYPE_MULTI_END:
         if (balls->index == 0 || balls->index == 2) {
-            start = CommBtlDemoMultiEndDelay1;
+            start = CommBattleDemoMultiEndDelay1;
         } else if (balls->index == 1 || balls->index == 3) {
-            start = CommBtlDemoMultiEndDelay2;
+            start = CommBattleDemoMultiEndDelay2;
         }
         break;
     }
     if (balls->timer >= start) {
-        CommBtlDemoBalls_Step(balls, start);
+        CommBattleDemoBalls_Step(balls, start);
     }
     balls->timer++;
 }
 
-static void CommBtlDemoBalls_Start(CommBtlDemoBalls *balls) {
+static void CommBattleDemoBalls_Start(CommBattleDemoBalls *balls) {
     balls->started = TRUE;
 }
 
-static void CommBtlDemoBalls_SetState(CommBtlDemoBalls *balls, PokeParty *party, const u8 *states, int index) {
+static void CommBattleDemoBalls_SetState(CommBattleDemoBalls *balls, PokeParty *party, const u8 *states, int index) {
     PartyPkm *pkm = NULL;
 
     if (index < PokeParty_GetPkmCount(party)) {
         pkm = PokeParty_GetPkm(balls->party, index);
     }
-    ClActor_ChangeSequence(balls->actors[index], CommBtlDemo_GetBallAnim(pkm, states[index]));
+    ClActor_ChangeSequence(balls->actors[index], CommBattleDemo_GetBallAnim(pkm, states[index]));
 }
 
-static BmpWin *CommBtlDemo_CreateNameWindow(u8 type, u8 index) {
+static BmpWin *CommBattleDemo_CreateNameWindow(u8 type, u8 index) {
     int x;
     int y;
 
-    if (CommBtlDemo_IsSingle(type)) {
+    if (CommBattleDemo_IsSingle(type)) {
         if (index == 0) {
             x = 4;
             y = 17;
@@ -1071,8 +1075,8 @@ static BmpWin *CommBtlDemo_CreateNameWindow(u8 type, u8 index) {
     return BmpWin_CreateDynamic(1, x, y, 10, 3, 1, TRUE);
 }
 
-static void CommBtlDemoTrainer_Init(CommBtlDemoTrainer *trainer, u8 type, u8 index, BattlePlayer *player,
-                                    CommBtlDemoObj *obj, CommBtlDemoG3D *g3d, Font *font) {
+static void CommBattleDemoTrainer_Init(CommBattleDemoTrainer *trainer, u8 type, u8 index, BattlePlayer *player,
+                                       CommBattleDemoObj *obj, CommBattleDemoG3D *g3d, Font *font) {
     trainer->player = player;
     trainer->obj = obj;
     trainer->g3d = g3d;
@@ -1080,38 +1084,38 @@ static void CommBtlDemoTrainer_Init(CommBtlDemoTrainer *trainer, u8 type, u8 ind
     trainer->type = type;
     trainer->index = index;
     trainer->timer = 0;
-    CommBtlDemoBalls_Init(&trainer->balls, player->party, type, index, obj, g3d, player->order);
-    trainer->name = GFL_StrBufCreate(16, HEAPID_COMM_BTL_DEMO);
+    CommBattleDemoBalls_Init(&trainer->balls, player->party, type, index, obj, g3d, player->order);
+    trainer->name = GFL_StrBufCreate(16, HEAPID_COMM_BATTLE_DEMO);
     textCopy(trainer->player->info->name, trainer->name);
     trainer->gender = getTrainerGender(trainer->player->info);
-    trainer->nameWindow = CommBtlDemo_CreateNameWindow(type, index);
-    if (!CommBtlDemo_IsStart(trainer->type)) {
-        CommBtlDemoTrainer_PrintName(trainer, trainer->font);
+    trainer->nameWindow = CommBattleDemo_CreateNameWindow(type, index);
+    if (!CommBattleDemo_IsStart(trainer->type)) {
+        CommBattleDemoTrainer_PrintName(trainer, trainer->font);
     }
 }
 
 // Before the battle, the name appears when the balls have
-static void CommBtlDemoTrainer_UpdateName(CommBtlDemoTrainer *trainer) {
+static void CommBattleDemoTrainer_UpdateName(CommBattleDemoTrainer *trainer) {
     if (trainer->timer == 45) {
-        CommBtlDemoTrainer_PrintName(trainer, trainer->font);
+        CommBattleDemoTrainer_PrintName(trainer, trainer->font);
     }
 }
 
-static void CommBtlDemoTrainer_Free(CommBtlDemoTrainer *trainer) {
+static void CommBattleDemoTrainer_Free(CommBattleDemoTrainer *trainer) {
     GFL_StrBufFree(trainer->name);
-    CommBtlDemoBalls_Free(&trainer->balls);
+    CommBattleDemoBalls_Free(&trainer->balls);
     BmpWin_Free(trainer->nameWindow);
 }
 
-static void CommBtlDemoTrainer_Update(CommBtlDemoTrainer *trainer) {
-    CommBtlDemoBalls_Update(&trainer->balls);
-    if (CommBtlDemo_IsStart(trainer->type)) {
-        CommBtlDemoTrainer_UpdateName(trainer);
+static void CommBattleDemoTrainer_Update(CommBattleDemoTrainer *trainer) {
+    CommBattleDemoBalls_Update(&trainer->balls);
+    if (CommBattleDemo_IsStart(trainer->type)) {
+        CommBattleDemoTrainer_UpdateName(trainer);
     }
     trainer->timer++;
 }
 
-static void CommBtlDemoTrainer_PrintName(CommBtlDemoTrainer *trainer, Font *font) {
+static void CommBattleDemoTrainer_PrintName(CommBattleDemoTrainer *trainer, Font *font) {
     GFL_BitmapFill(BmpWin_GetBitmap(trainer->nameWindow), 0);
     if (trainer->gender == GENDER_MALE) {
         GFL_TextRndUpdateColorIndexLUT(5, 6, 0);
@@ -1122,45 +1126,45 @@ static void CommBtlDemoTrainer_PrintName(CommBtlDemoTrainer *trainer, Font *font
     BmpWin_Transfer(trainer->nameWindow);
 }
 
-static void CommBtlDemo_InitTrainers(CommBtlDemoWork *wk) {
-    int count = CommBtlDemo_IsSingle(wk->type) ? 2 : 4;
+static void CommBattleDemo_InitTrainers(CommBattleDemoWork *wk) {
+    int count = CommBattleDemo_IsSingle(wk->type) ? 2 : 4;
     int i;
 
     for (i = 0; i < count; i++) {
-        CommBtlDemoTrainer_Init(&wk->trainers[i], wk->type, i, &wk->param->battle.players[i], &wk->obj, &wk->g3d,
-                                wk->font);
+        CommBattleDemoTrainer_Init(&wk->trainers[i], wk->type, i, &wk->param->battle.players[i], &wk->obj, &wk->g3d,
+                                   wk->font);
     }
 }
 
-static void CommBtlDemo_FreeTrainers(CommBtlDemoWork *wk) {
-    int count = CommBtlDemo_IsSingle(wk->type) ? 2 : 4;
+static void CommBattleDemo_FreeTrainers(CommBattleDemoWork *wk) {
+    int count = CommBattleDemo_IsSingle(wk->type) ? 2 : 4;
     int i;
 
     for (i = 0; i < count; i++) {
-        CommBtlDemoTrainer_Free(&wk->trainers[i]);
+        CommBattleDemoTrainer_Free(&wk->trainers[i]);
     }
 }
 
-static void CommBtlDemo_UpdateTrainers(CommBtlDemoWork *wk) {
-    int count = CommBtlDemo_IsSingle(wk->type) ? 2 : 4;
+static void CommBattleDemo_UpdateTrainers(CommBattleDemoWork *wk) {
+    int count = CommBattleDemo_IsSingle(wk->type) ? 2 : 4;
     int i;
 
     for (i = 0; i < count; i++) {
-        CommBtlDemoTrainer_Update(&wk->trainers[i]);
+        CommBattleDemoTrainer_Update(&wk->trainers[i]);
     }
 }
 
-static void CommBtlDemo_StartBalls(CommBtlDemoWork *wk) {
-    int count = CommBtlDemo_IsSingle(wk->type) ? 2 : 4;
+static void CommBattleDemo_StartBalls(CommBattleDemoWork *wk) {
+    int count = CommBattleDemo_IsSingle(wk->type) ? 2 : 4;
     int i;
 
     for (i = 0; i < count; i++) {
-        CommBtlDemoBalls_Start(&wk->trainers[i].balls);
+        CommBattleDemoBalls_Start(&wk->trainers[i].balls);
     }
 }
 
 // Counts a battle in its connection category and in the matching result counter
-static void CommBtlDemo_AddRecord(GameRecords *records, u32 id, u32 result) {
+static void CommBattleDemo_AddRecord(GameRecords *records, u32 id, u32 result) {
     switch (id) {
     case GAME_RECORD_UNION_BATTLES:
         if (result == COMM_BTL_DEMO_RESULT_WIN) {
@@ -1190,7 +1194,7 @@ static void CommBtlDemo_AddRecord(GameRecords *records, u32 id, u32 result) {
 }
 
 // Counts the battle in the record category selected by its network game-command base
-static void CommBtlDemo_AddRecords(CommBtlDemoWork *wk) {
+static void CommBattleDemo_AddRecords(CommBattleDemoWork *wk) {
     if (wk->param->records == NULL) {
         return;
     }
@@ -1198,10 +1202,10 @@ static void CommBtlDemo_AddRecords(CommBtlDemoWork *wk) {
     case GFL_NET_GAME_COMMAND_IR_BATTLE:
     case GFL_NET_GAME_COMMAND_LIVE_BATTLE_IR:
     case GFL_NET_GAME_COMMAND_IR_MULTI_BATTLE:
-        CommBtlDemo_AddRecord(wk->param->records, GAME_RECORD_IR_BATTLES, wk->battleResult);
+        CommBattleDemo_AddRecord(wk->param->records, GAME_RECORD_IR_BATTLES, wk->battleResult);
         break;
     case WIFILOGIN_SERVICE_WIFI_CLUB:
-        CommBtlDemo_AddRecord(wk->param->records, GAME_RECORD_WIFI_BATTLES, wk->battleResult);
+        CommBattleDemo_AddRecord(wk->param->records, GAME_RECORD_WIFI_BATTLES, wk->battleResult);
         break;
     case UNION_GAME_COMMAND_ROOM:
     case 21:
@@ -1209,13 +1213,13 @@ static void CommBtlDemo_AddRecords(CommBtlDemoWork *wk) {
     case UNION_GAME_COMMAND_MULTI_NO_LAUNCHER:
     case UNION_GAME_COMMAND_MULTI_FLAT:
     case UNION_GAME_COMMAND_MULTI_FLAT_NO_LAUNCHER:
-        CommBtlDemo_AddRecord(wk->param->records, GAME_RECORD_UNION_BATTLES, wk->battleResult);
+        CommBattleDemo_AddRecord(wk->param->records, GAME_RECORD_UNION_BATTLES, wk->battleResult);
         break;
     }
 }
 
-static void CommBtlDemoResult_Init(CommBtlDemoResult *result, CommBtlDemoObj *obj, CommBtlDemoG3D *g3d, u16 count0,
-                                   u16 count1, u8 type) {
+static void CommBattleDemoResult_Init(CommBattleDemoResult *result, CommBattleDemoObj *obj, CommBattleDemoG3D *g3d,
+                                      u16 count0, u16 count1, u8 type) {
     int i;
 
     result->obj = obj;
@@ -1223,8 +1227,8 @@ static void CommBtlDemoResult_Init(CommBtlDemoResult *result, CommBtlDemoObj *ob
     result->type = type;
     result->counts[0] = count0;
     result->counts[1] = count1;
-    result->countActors[0] = CommBtlDemoObj_CreateCount(obj, 0, result->counts[0]);
-    result->countActors[1] = CommBtlDemoObj_CreateCount(obj, 1, result->counts[1]);
+    result->countActors[0] = CommBattleDemoObj_CreateCount(obj, 0, result->counts[0]);
+    result->countActors[1] = CommBattleDemoObj_CreateCount(obj, 1, result->counts[1]);
     for (i = 0; i < LABEL_COUNT; i++) {
         s16 x;
         s16 y;
@@ -1243,12 +1247,12 @@ static void CommBtlDemoResult_Init(CommBtlDemoResult *result, CommBtlDemoObj *ob
             y = 96;
             break;
         }
-        result->labels[i] = CommBtlDemoObj_CreateActor(obj, x, y, ANIM_WIN);
+        result->labels[i] = CommBattleDemoObj_CreateActor(obj, x, y, ANIM_WINDOW);
         ClActor_SetVisible(result->labels[i], FALSE);
     }
 }
 
-static void CommBtlDemoResult_Free(CommBtlDemoResult *result) {
+static void CommBattleDemoResult_Free(CommBattleDemoResult *result) {
     int i;
 
     for (i = 0; i < LABEL_COUNT; i++) {
@@ -1259,8 +1263,8 @@ static void CommBtlDemoResult_Free(CommBtlDemoResult *result) {
     }
 }
 
-static void CommBtlDemoResult_Update(CommBtlDemoResult *result) {
-    CommBtlDemo_IsSingle(result->type);
+static void CommBattleDemoResult_Update(CommBattleDemoResult *result) {
+    CommBattleDemo_IsSingle(result->type);
     if (result->timer == 30) {
         ClActor_SetVisible(result->countActors[0], TRUE);
         ClActor_SetAutoAnim(result->countActors[0], TRUE);
@@ -1271,12 +1275,12 @@ static void CommBtlDemoResult_Update(CommBtlDemoResult *result) {
 }
 
 // Shows a label as that of the winner (0), of the loser (1) or of a draw (2)
-static void CommBtlDemoResult_ShowLabel(CommBtlDemoResult *result, u32 label, u32 kind) {
+static void CommBattleDemoResult_ShowLabel(CommBattleDemoResult *result, u32 label, u32 kind) {
     u32 anim;
 
     switch (kind) {
     case COMM_BTL_DEMO_RESULT_WIN:
-        anim = ANIM_WIN;
+        anim = ANIM_WINDOW;
         break;
     case COMM_BTL_DEMO_RESULT_LOSE:
         anim = ANIM_LOSE;
@@ -1290,7 +1294,7 @@ static void CommBtlDemoResult_ShowLabel(CommBtlDemoResult *result, u32 label, u3
     ClActor_ChangeSequence(result->labels[label], anim);
 }
 
-static void CommBtlDemoObj_Init(CommBtlDemoObj *obj, CommBtlDemoGraphic *graphic, HeapID heapId) {
+static void CommBattleDemoObj_Init(CommBattleDemoObj *obj, CommBattleDemoGraphic *graphic, HeapID heapId) {
     UIObjResSetup setup;
 
     obj->graphic = graphic;
@@ -1305,19 +1309,20 @@ static void CommBtlDemoObj_Init(CommBtlDemoObj *obj, CommBtlDemoGraphic *graphic
     setup.paletteOffset = 0;
     setup.paletteStart = 0;
     setup.paletteCount = 4;
-    UIObjRes_Load(&obj->res, &setup, CommBtlDemoGraphic_GetClActUnit(graphic), heapId);
+    UIObjRes_Load(&obj->res, &setup, CommBattleDemoGraphic_GetCellActorUnit(graphic), heapId);
 }
 
-static void CommBtlDemoObj_Free(CommBtlDemoObj *obj) {
+static void CommBattleDemoObj_Free(CommBattleDemoObj *obj) {
     UIObjRes_Free(&obj->res);
 }
 
-static CellActor *CommBtlDemoObj_CreateActor(CommBtlDemoObj *obj, s16 x, s16 y, u16 anim) {
-    return UIObjRes_CreateActor(&obj->res, CommBtlDemoGraphic_GetClActUnit(obj->graphic), x, y, anim, obj->heapId);
+static CellActor *CommBattleDemoObj_CreateActor(CommBattleDemoObj *obj, s16 x, s16 y, u16 anim) {
+    return UIObjRes_CreateActor(&obj->res, CommBattleDemoGraphic_GetCellActorUnit(obj->graphic), x, y, anim,
+                                obj->heapId);
 }
 
 // The number of Pokémon a side has left, hidden until the balls have shown what became of them
-static CellActor *CommBtlDemoObj_CreateCount(CommBtlDemoObj *obj, u32 side, u8 count) {
+static CellActor *CommBattleDemoObj_CreateCount(CommBattleDemoObj *obj, u32 side, u8 count) {
     s16 x;
     s16 y;
     CellActor *actor;
@@ -1329,13 +1334,13 @@ static CellActor *CommBtlDemoObj_CreateCount(CommBtlDemoObj *obj, u32 side, u8 c
         x = 50;
         y = 40;
     }
-    actor = CommBtlDemoObj_CreateActor(obj, x, y, ANIM_COUNT_0 + count);
+    actor = CommBattleDemoObj_CreateActor(obj, x, y, ANIM_COUNT_0 + count);
     ClActor_SetVisible(actor, FALSE);
     ClActor_SetPriority(actor, 1);
     return actor;
 }
 
-static void CommBtlDemoG3D_Init(CommBtlDemoG3D *g3d, CommBtlDemoGraphic *graphic, HeapID heapId) {
+static void CommBattleDemoG3D_Init(CommBattleDemoG3D *g3d, CommBattleDemoGraphic *graphic, HeapID heapId) {
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG0, 0x1f, 0, 0);
     g3d->graphic = graphic;
     g3d->heapId = heapId;
@@ -1343,14 +1348,14 @@ static void CommBtlDemoG3D_Init(CommBtlDemoG3D *g3d, CommBtlDemoGraphic *graphic
     Particle_Init(heapId);
 }
 
-static void CommBtlDemoG3D_Free(CommBtlDemoG3D *g3d) {
-    CommBtlDemoG3D_FreeScene(g3d);
-    CommBtlDemoG3D_FreeParticles(g3d);
+static void CommBattleDemoG3D_Free(CommBattleDemoG3D *g3d) {
+    CommBattleDemoG3D_FreeScene(g3d);
+    CommBattleDemoG3D_FreeParticles(g3d);
     GFL_G3DMgrFree(g3d->manager);
 }
 
-static void CommBtlDemoG3D_Draw(CommBtlDemoG3D *g3d) {
-    CommBtlDemoGraphic_Begin3D(g3d->graphic);
+static void CommBattleDemoG3D_Draw(CommBattleDemoG3D *g3d) {
+    CommBattleDemoGraphic_Begin3D(g3d->graphic);
     if (g3d->particles != NULL) {
         Particle_DrawAndUpdateAll();
     }
@@ -1366,16 +1371,16 @@ static void CommBtlDemoG3D_Draw(CommBtlDemoG3D *g3d) {
         MTX_Identity33_(&matrix.rotation);
         GFL_G3DSysDrawObj(GFL_G3DMgrGetActor(g3d->manager, g3d->scene), &matrix);
     }
-    CommBtlDemoGraphic_End3D(g3d->graphic);
+    CommBattleDemoGraphic_End3D(g3d->graphic);
 }
 
 // Replaces the particles with those of a file
-static void CommBtlDemoG3D_LoadParticles(CommBtlDemoG3D *g3d, u32 file) {
+static void CommBattleDemoG3D_LoadParticles(CommBattleDemoG3D *g3d, u32 file) {
     G3DCameraProjection projection;
     void *resource;
 
     if (g3d->particles != NULL) {
-        CommBtlDemoG3D_ClearParticles(g3d);
+        CommBattleDemoG3D_ClearParticles(g3d);
     }
     g3d->particles = Particle_CreateSystem(g3d->particleWork, PARTICLE_WORK_SIZE, TRUE, g3d->heapId);
     projection.type = G3DCAM_PROJECTION_ORTHO;
@@ -1388,41 +1393,41 @@ static void CommBtlDemoG3D_LoadParticles(CommBtlDemoG3D *g3d, u32 file) {
     projection.far = FX32_CONST(1024);
     projection.ndcRangeOverride = 0;
     Particle_FreeCamera(g3d->particles);
-    Particle_SetCamera(g3d->particles, &projection, FX32_CONST(2), &sCommBtlDemoParticleCameraPosition,
-                       &sCommBtlDemoParticleCameraUp, &sCommBtlDemoParticleCameraTarget, g3d->heapId);
+    Particle_SetCamera(g3d->particles, &projection, FX32_CONST(2), &sCommBattleDemoParticleCameraPosition,
+                       &sCommBattleDemoParticleCameraUp, &sCommBattleDemoParticleCameraTarget, g3d->heapId);
     resource = Particle_ReadResource(ARCID_COMM_BTL_DEMO, file, g3d->heapId);
     g3d->emitterCount = Particle_GetResourceEmitterCount(resource);
     Particle_SetResource(g3d->particles, resource, FALSE, GFL_VBlankGetTCBMgr());
 }
 
-static void CommBtlDemoG3D_ClearParticles(CommBtlDemoG3D *g3d) {
+static void CommBattleDemoG3D_ClearParticles(CommBattleDemoG3D *g3d) {
     Particle_DeleteAllEmitters(g3d->particles);
     Particle_DeleteSystem(g3d->particles);
     g3d->particles = NULL;
 }
 
-static void CommBtlDemoG3D_FreeParticles(CommBtlDemoG3D *g3d) {
+static void CommBattleDemoG3D_FreeParticles(CommBattleDemoG3D *g3d) {
     if (g3d->particles != NULL) {
         Particle_DeleteSystem(g3d->particles);
     }
     Particle_Free();
 }
 
-static void CommBtlDemoG3D_AddEmitter(CommBtlDemoG3D *g3d, u16 emitter, const VecFx32 *pos) {
+static void CommBattleDemoG3D_AddEmitter(CommBattleDemoG3D *g3d, u16 emitter, const VecFx32 *pos) {
     Particle_CreateEmitter(g3d->particles, emitter, pos);
 }
 
 // Adds every emitter of the particle file
-static void CommBtlDemoG3D_AddEmitters(CommBtlDemoG3D *g3d, const VecFx32 *pos) {
+static void CommBattleDemoG3D_AddEmitters(CommBattleDemoG3D *g3d, const VecFx32 *pos) {
     int i;
 
     for (i = 0; i < g3d->emitterCount; i++) {
-        CommBtlDemoG3D_AddEmitter(g3d, i, pos);
+        CommBattleDemoG3D_AddEmitter(g3d, i, pos);
     }
 }
 
 // Binds one of the texture's palettes to the materials of an actor's model that use another
-static BOOL CommBtlDemoG3D_BindPalette(G3DActor *actor, u32 plttToMatListIdx, u32 plttNameIdx) {
+static BOOL CommBattleDemoG3D_BindPalette(G3DActor *actor, u32 plttToMatListIdx, u32 plttNameIdx) {
     G3DModel *model = GFL_G3DActorGetMdl(actor);
     G3DResource *texResource = GFL_G3DMdlGetTexResource(model);
     NNSG3dResMdl *resMdl = GFL_G3DMdlGetEngineModel(model)->resMdl;
@@ -1432,15 +1437,15 @@ static BOOL CommBtlDemoG3D_BindPalette(G3DActor *actor, u32 plttToMatListIdx, u3
     return NNS_G3dForceBindMdlPltt(resMdl, tex, plttToMatListIdx, plttNameIdx) & 1;
 }
 
-static void CommBtlDemoG3D_LoadScene(CommBtlDemoG3D *g3d, u32 scene) {
+static void CommBattleDemoG3D_LoadScene(CommBattleDemoG3D *g3d, u32 scene) {
     G3DActor *actor;
     int i;
     int count;
 
     if (g3d->sceneLoaded) {
-        CommBtlDemoG3D_DeleteScene(g3d);
+        CommBattleDemoG3D_DeleteScene(g3d);
     }
-    g3d->scene = GFL_G3DMgrNewScene(g3d->manager, &sCommBtlDemoScenes[scene]);
+    g3d->scene = GFL_G3DMgrNewScene(g3d->manager, &sCommBattleDemoScenes[scene]);
     g3d->sceneLoaded = TRUE;
     actor = GFL_G3DMgrGetActor(g3d->manager, g3d->scene);
     count = GFL_G3DActorGetAnmCount(actor);
@@ -1449,20 +1454,20 @@ static void CommBtlDemoG3D_LoadScene(CommBtlDemoG3D *g3d, u32 scene) {
     }
 }
 
-static void CommBtlDemoG3D_DeleteScene(CommBtlDemoG3D *g3d) {
+static void CommBattleDemoG3D_DeleteScene(CommBattleDemoG3D *g3d) {
     GFL_G3DMgrDeleteScene(g3d->manager, g3d->scene);
     g3d->sceneLoaded = FALSE;
     g3d->animEnded = FALSE;
 }
 
-static void CommBtlDemoG3D_FreeScene(CommBtlDemoG3D *g3d) {
+static void CommBattleDemoG3D_FreeScene(CommBattleDemoG3D *g3d) {
     if (g3d->sceneLoaded) {
-        CommBtlDemoG3D_DeleteScene(g3d);
+        CommBattleDemoG3D_DeleteScene(g3d);
     }
 }
 
 // Steps the scene's animations, and returns FALSE once they have ended
-static BOOL CommBtlDemoG3D_UpdateAnim(CommBtlDemoG3D *g3d) {
+static BOOL CommBattleDemoG3D_UpdateAnim(CommBattleDemoG3D *g3d) {
     BOOL playing = TRUE;
     G3DActor *actor;
     int count;
@@ -1474,7 +1479,7 @@ static BOOL CommBtlDemoG3D_UpdateAnim(CommBtlDemoG3D *g3d) {
     actor = GFL_G3DMgrGetActor(g3d->manager, g3d->scene);
     count = GFL_G3DActorGetAnmCount(actor);
     for (i = 0; i < count; i++) {
-        playing = GFL_G3DActorStepAnmFrameLoop(actor, i, sCommBtlDemoAnimSpeed * FX32_ONE);
+        playing = GFL_G3DActorStepAnmFrameLoop(actor, i, sCommBattleDemoAnimSpeed * FX32_ONE);
         if (!playing) {
             g3d->animEnded = TRUE;
         }
@@ -1483,34 +1488,34 @@ static BOOL CommBtlDemoG3D_UpdateAnim(CommBtlDemoG3D *g3d) {
 }
 
 // Before the battle, every Pokémon is healthy
-static void CommBtlDemo_ResetStates(CommBtlDemoParam *param) {
+static void CommBattleDemo_ResetStates(CommBattleDemoParam *param) {
     int i;
     int j;
 
     if (param->battle.demoType == COMM_BTL_DEMO_TYPE_SINGLE_START) {
         for (i = 0; i < 2; i++) {
             for (j = 0; j < PokeParty_GetPkmCount(param->battle.players[i].party); j++) {
-                param->battle.players[i].order[j] = COMM_BTL_DEMO_POKE_HEALTHY;
+                param->battle.players[i].order[j] = COMM_BATTLE_DEMO_POKEMON_HEALTHY;
             }
         }
     } else if (param->battle.demoType == COMM_BTL_DEMO_TYPE_MULTI_START) {
         for (i = 0; i < 4; i++) {
             for (j = 0; j < PokeParty_GetPkmCount(param->battle.players[i].party); j++) {
-                param->battle.players[i].order[j] = COMM_BTL_DEMO_POKE_HEALTHY;
+                param->battle.players[i].order[j] = COMM_BATTLE_DEMO_POKEMON_HEALTHY;
             }
         }
     }
 }
 
 // How many of a player's Pokémon have not fainted
-static u32 CommBtlDemo_CountLeft(BattlePlayer *player) {
+static u32 CommBattleDemo_CountLeft(BattlePlayer *player) {
     PokeParty *party = player->party;
     int i;
     u32 count = 0;
     const u8 *states = player->order;
 
     for (i = 0; i < PokeParty_GetPkmCount(party); i++) {
-        if (states[i] == COMM_BTL_DEMO_POKE_HEALTHY || states[i] == COMM_BTL_DEMO_POKE_SICK) {
+        if (states[i] == COMM_BATTLE_DEMO_POKEMON_HEALTHY || states[i] == COMM_BATTLE_DEMO_POKEMON_SICK) {
             count++;
         }
     }

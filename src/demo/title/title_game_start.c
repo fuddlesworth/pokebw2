@@ -42,7 +42,7 @@
 // the text, the gender and whether the C-Gear is on first
 
 // The most sound sequences that the intro and the name entry can load together
-#define PRELOAD_SEQ_MAX 30
+#define PRELOAD_SEQUENCE_MAX 30
 
 // The new game's steps
 enum {
@@ -85,11 +85,11 @@ typedef struct {
     TrainerGameInfoSave *gameInfo;
     IntroParam introParam;
     NameEntryParam *nameEntryParam;
-    SaveControlIntr *saveTask;
+    SaveControlInterrupt *saveTask;
     GameProcManager *procManager;
     u32 preloadedSeqs;
     u8 unk3C[0x18];
-    u32 pokeVoice;
+    u32 pokemonVoice;
     // The new game's player and config, which are copied into the save at the end
     PlayerInfo *newPlayerInfo;
     Config *newConfig;
@@ -214,13 +214,13 @@ void GameStart_ContinueCGearOn(void) {
 static BOOL NewGame_Init(GameProc *proc, u32 *state, void *param, void *work) {
     SaveControl *save = SaveControl_GetInstance();
     GameStartWork *wk = GFL_ProcInitSubsystem(proc, sizeof(GameStartWork), HEAPID_USER);
-    u32 seqs[PRELOAD_SEQ_MAX];
+    u32 seqs[PRELOAD_SEQUENCE_MAX];
     u32 nameEntryCount;
     u32 introCount;
     u32 i;
-    u32 pokeVoice;
+    u32 pokemonVoice;
 
-    wk->saveTask = SaveControlIntr_Create(HEAPID_USER, save);
+    wk->saveTask = SaveControlInterrupt_Create(HEAPID_USER, save);
     NewGame_EraseOutsideKeys(save);
     SaveControl_InitNewGame(save);
     wk->save = save;
@@ -250,13 +250,13 @@ static BOOL NewGame_Init(GameProc *proc, u32 *state, void *param, void *work) {
     wk->preloadedSeqs = GFL_SndBGMStack_Preload(seqs, nameEntryCount + introCount);
 
     // The intro's Pokémon
-    pokeVoice = PokeVoice_Load(SPECIES_CINCCINO, 0, 64, 0, 0, 0, 0, 0);
-    wk->pokeVoice = pokeVoice;
+    pokemonVoice = PokeVoice_Load(SPECIES_CINCCINO, 0, 64, 0, 0, 0, 0, 0);
+    wk->pokemonVoice = pokemonVoice;
     wk->introParam.playerInfo = wk->newPlayerInfo;
     wk->introParam.config = wk->newConfig;
     wk->introParam.mode = INTRO_MODE_START;
     wk->introParam.saveTask = wk->saveTask;
-    wk->introParam.pokeVoice = pokeVoice;
+    wk->introParam.pokemonVoice = pokemonVoice;
     wk->introParam.rivalName = wk->rivalName;
     return TRUE;
 }
@@ -267,7 +267,7 @@ static BOOL NewGame_Main(GameProc *proc, u32 *state, void *param, void *work) {
     MsgData *msgData;
     StrBuf *name;
 
-    SaveControlIntr_Update(wk->saveTask);
+    SaveControlInterrupt_Update(wk->saveTask);
     procResult = GFL_ProcMgrUpdate(wk->procManager);
     switch (*state) {
     case NEW_GAME_INTRO:
@@ -361,7 +361,7 @@ static BOOL NewGame_Exit(GameProc *proc, u32 *state, void *param, void *work) {
     GameSystemProcData *procData;
 
     GFL_SndBGMStack_Unload(wk->preloadedSeqs);
-    SaveControlIntr_Free(wk->saveTask);
+    SaveControlInterrupt_Free(wk->saveTask);
     PlayerInfo_Copy(wk->newPlayerInfo, SaveControl_GetPlayerInfo(save));
     initConfig(wk->newConfig, (Config *)getTrainerDataBlkAddress(save));
     copyRivalNameIntoHollowBlock(getHollow_RivalData(save), wk->rivalName);

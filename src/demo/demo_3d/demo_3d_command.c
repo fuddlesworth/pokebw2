@@ -70,7 +70,7 @@ enum {
 #define BRIGHTNESS_PLANES_ALL 0x3f
 
 typedef struct {
-    Demo3DCmdSys *sys;
+    Demo3DCommandSystem *sys;
     // Never read or written
     u8 state;
     u8 param;
@@ -83,7 +83,7 @@ typedef struct {
 } Demo3DSeFade;
 
 typedef struct {
-    Demo3DCmdSys *sys;
+    Demo3DCommandSystem *sys;
     // Never read or written
     u32 reserved;
     u8 state;
@@ -96,7 +96,7 @@ typedef struct {
 } Demo3DBgmChange;
 
 typedef struct {
-    Demo3DCmdSys *sys;
+    Demo3DCommandSystem *sys;
     // Never read or written
     u32 state;
     u32 screens;
@@ -111,7 +111,7 @@ typedef struct {
 } Demo3DBrightnessFade;
 
 typedef struct {
-    Demo3DCmdSys *sys;
+    Demo3DCommandSystem *sys;
     // Never read or written
     u32 reserved;
     s8 state;
@@ -126,7 +126,7 @@ typedef struct {
 } Demo3DFlash;
 
 typedef struct {
-    Demo3DCmdSys *sys;
+    Demo3DCommandSystem *sys;
     u32 state;
     s32 counter;
     s32 frames;
@@ -139,7 +139,7 @@ typedef struct {
 } Demo3DMessage;
 
 typedef struct {
-    Demo3DCmdSys *sys;
+    Demo3DCommandSystem *sys;
     u32 state;
     s32 counter;
     s32 frames;
@@ -152,74 +152,77 @@ typedef struct {
     fx32 step;
 } Demo3DTelop;
 
-static void Demo3DCmd_SePlay(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params);
-static void Demo3DCmd_SeStop(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params);
-static void Demo3DCmd_SeVolumeFade(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params);
-static void Demo3DCmd_SePanFade(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params);
-static void Demo3DCmd_SePitchFade(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params);
-static void Demo3DCmd_AddSeFade(Demo3DCmdSys *sys, u8 param, u16 se, s32 start, s32 end, s32 frames, s32 player);
-static void Demo3DCmd_SeFadeTask(TCBEx *task, void *data);
-static void Demo3DCmd_SetSeParam(u8 param, u8 player, s32 value);
-static void Demo3DCmd_BgmPlay(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params);
-static void Demo3DCmd_BgmStop(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params);
-static void Demo3DCmd_BgmFade(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params);
-static void Demo3DCmd_BgmChange(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params);
-static void Demo3DCmd_AddBgmChange(Demo3DCmdSys *sys, u32 bgm, s32 fadeOutFrames, s32 fadeInFrames, s32 type);
-static void Demo3DCmd_BgmChangeTask(TCBEx *task, void *data);
-static void Demo3DCmd_BrightnessFade(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params);
-static void Demo3DCmd_AddBrightnessFade(Demo3DCmdSys *sys, u32 screens, u32 planes, s32 start, s32 end, s32 frames,
-                                        int *counter);
-static void Demo3DCmd_BrightnessFadeTask(TCBEx *task, void *data);
-static void Demo3DCmd_Flash(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params);
-static void Demo3DCmd_AddFlash(Demo3DCmdSys *sys, u8 screens, s8 start, s8 peak, s8 end, s32 inFrames, s32 outFrames);
-static void Demo3DCmd_FlashTask(TCBEx *task, void *data);
-static void Demo3DCmd_LightColor(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params);
-static void Demo3DCmd_LightVector(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params);
-static void Demo3DCmd_Message(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params);
-static void Demo3DCmd_AddMessage(Demo3DCmdSys *sys, u32 textBank, u32 message, s32 frames, u8 x, u8 y, u8 width,
-                                 u8 height);
-static void Demo3DCmd_MessageTask(TCBEx *task, void *data);
-static void Demo3DCmd_InitMessage(Demo3DCmdSys *sys, Demo3DMessage *work, u32 textBank, u32 message, s32 frames, u8 x,
-                                  u8 y, u8 width, u8 height);
-static void Demo3DCmd_FreeMessage(Demo3DMessage *work);
-static void Demo3DCmd_Telop(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params);
-static void Demo3DCmd_AddTelop(Demo3DCmdSys *sys, u32 paletteFile, u32 charFile, u32 screenFile, s32 frames,
-                               s32 fadeInFrames, s32 fadeOutFrames);
-static void Demo3DCmd_TelopTask(TCBEx *task, void *data);
-static void Demo3DCmd_InitTelop(Demo3DCmdSys *sys, Demo3DTelop *work, u32 paletteFile, u32 charFile, u32 screenFile,
-                                s32 frames, s32 fadeInFrames, s32 fadeOutFrames);
-static void Demo3DCmd_FreeTelop(Demo3DTelop *work);
-static void Demo3DCmd_CaptureStart(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params);
-static void Demo3DCmd_CaptureEnd(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params);
-static void Demo3DCmd_Camera(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params);
-static s32 Demo3DCmd_ConvFrames(Demo3DCmdSys *sys, s32 frames);
+static void Demo3DCommand_SePlay(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params);
+static void Demo3DCommand_SeStop(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params);
+static void Demo3DCommand_SeVolumeFade(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params);
+static void Demo3DCommand_SePanFade(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params);
+static void Demo3DCommand_SePitchFade(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params);
+static void Demo3DCommand_AddSeFade(Demo3DCommandSystem *sys, u8 param, u16 se, s32 start, s32 end, s32 frames,
+                                    s32 player);
+static void Demo3DCommand_SeFadeTask(TCBEx *task, void *data);
+static void Demo3DCommand_SetSeParam(u8 param, u8 player, s32 value);
+static void Demo3DCommand_BgmPlay(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params);
+static void Demo3DCommand_BgmStop(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params);
+static void Demo3DCommand_BgmFade(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params);
+static void Demo3DCommand_BgmChange(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params);
+static void Demo3DCommand_AddBgmChange(Demo3DCommandSystem *sys, u32 bgm, s32 fadeOutFrames, s32 fadeInFrames,
+                                       s32 type);
+static void Demo3DCommand_BgmChangeTask(TCBEx *task, void *data);
+static void Demo3DCommand_BrightnessFade(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params);
+static void Demo3DCommand_AddBrightnessFade(Demo3DCommandSystem *sys, u32 screens, u32 planes, s32 start, s32 end,
+                                            s32 frames, int *counter);
+static void Demo3DCommand_BrightnessFadeTask(TCBEx *task, void *data);
+static void Demo3DCommand_Flash(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params);
+static void Demo3DCommand_AddFlash(Demo3DCommandSystem *sys, u8 screens, s8 start, s8 peak, s8 end, s32 inFrames,
+                                   s32 outFrames);
+static void Demo3DCommand_FlashTask(TCBEx *task, void *data);
+static void Demo3DCommand_LightColor(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params);
+static void Demo3DCommand_LightVector(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params);
+static void Demo3DCommand_Message(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params);
+static void Demo3DCommand_AddMessage(Demo3DCommandSystem *sys, u32 textBank, u32 message, s32 frames, u8 x, u8 y,
+                                     u8 width, u8 height);
+static void Demo3DCommand_MessageTask(TCBEx *task, void *data);
+static void Demo3DCommand_InitMessage(Demo3DCommandSystem *sys, Demo3DMessage *work, u32 textBank, u32 message,
+                                      s32 frames, u8 x, u8 y, u8 width, u8 height);
+static void Demo3DCommand_FreeMessage(Demo3DMessage *work);
+static void Demo3DCommand_Telop(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params);
+static void Demo3DCommand_AddTelop(Demo3DCommandSystem *sys, u32 paletteFile, u32 charFile, u32 screenFile, s32 frames,
+                                   s32 fadeInFrames, s32 fadeOutFrames);
+static void Demo3DCommand_TelopTask(TCBEx *task, void *data);
+static void Demo3DCommand_InitTelop(Demo3DCommandSystem *sys, Demo3DTelop *work, u32 paletteFile, u32 charFile,
+                                    u32 screenFile, s32 frames, s32 fadeInFrames, s32 fadeOutFrames);
+static void Demo3DCommand_FreeTelop(Demo3DTelop *work);
+static void Demo3DCommand_CaptureStart(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params);
+static void Demo3DCommand_CaptureEnd(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params);
+static void Demo3DCommand_Camera(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params);
+static s32 Demo3DCommand_ConvFrames(Demo3DCommandSystem *sys, s32 frames);
 
-Demo3DCmdFunc gDemo3DCmdFuncs[DEMO3D_CMD_COUNT + 1] = {
+Demo3DCommandFunction gDemo3DCommandFuncs[DEMO3D_COMMAND_COUNT + 1] = {
     NULL,
-    Demo3DCmd_SePlay,
-    Demo3DCmd_SeStop,
-    Demo3DCmd_SeVolumeFade,
-    Demo3DCmd_SePanFade,
-    Demo3DCmd_SePitchFade,
-    Demo3DCmd_BgmPlay,
-    Demo3DCmd_BgmStop,
-    Demo3DCmd_BgmFade,
-    Demo3DCmd_BgmChange,
-    Demo3DCmd_BrightnessFade,
-    Demo3DCmd_Flash,
-    Demo3DCmd_LightColor,
-    Demo3DCmd_LightVector,
-    Demo3DCmd_Message,
-    Demo3DCmd_Telop,
-    Demo3DCmd_CaptureStart,
-    Demo3DCmd_CaptureEnd,
-    Demo3DCmd_Camera,
+    Demo3DCommand_SePlay,
+    Demo3DCommand_SeStop,
+    Demo3DCommand_SeVolumeFade,
+    Demo3DCommand_SePanFade,
+    Demo3DCommand_SePitchFade,
+    Demo3DCommand_BgmPlay,
+    Demo3DCommand_BgmStop,
+    Demo3DCommand_BgmFade,
+    Demo3DCommand_BgmChange,
+    Demo3DCommand_BrightnessFade,
+    Demo3DCommand_Flash,
+    Demo3DCommand_LightColor,
+    Demo3DCommand_LightVector,
+    Demo3DCommand_Message,
+    Demo3DCommand_Telop,
+    Demo3DCommand_CaptureStart,
+    Demo3DCommand_CaptureEnd,
+    Demo3DCommand_Camera,
     NULL,
 };
 
 // Plays a sound effect: the effect, its volume, pan and pitch, and the player to play it on. -1 leaves any of the last
 // four as it is
-static void Demo3DCmd_SePlay(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params) {
+static void Demo3DCommand_SePlay(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params) {
     s32 player;
 
     if (params[4] != SE_PARAM_KEEP) {
@@ -241,7 +244,7 @@ static void Demo3DCmd_SePlay(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *param
 }
 
 // Stops a sound effect, or a player
-static void Demo3DCmd_SeStop(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params) {
+static void Demo3DCommand_SeStop(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params) {
     s32 player = params[1];
 
     if (player == SE_PARAM_KEEP) {
@@ -251,28 +254,29 @@ static void Demo3DCmd_SeStop(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *param
 }
 
 // The fades of a sound effect: the effect, the value at the start and at the end, the frames and the player
-static void Demo3DCmd_SeVolumeFade(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params) {
-    Demo3DCmd_AddSeFade(sys, SE_PARAM_VOLUME, params[0], params[1], params[2], params[3], params[4]);
+static void Demo3DCommand_SeVolumeFade(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params) {
+    Demo3DCommand_AddSeFade(sys, SE_PARAM_VOLUME, params[0], params[1], params[2], params[3], params[4]);
 }
 
-static void Demo3DCmd_SePanFade(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params) {
-    Demo3DCmd_AddSeFade(sys, SE_PARAM_PAN, params[0], params[1], params[2], params[3], params[4]);
+static void Demo3DCommand_SePanFade(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params) {
+    Demo3DCommand_AddSeFade(sys, SE_PARAM_PAN, params[0], params[1], params[2], params[3], params[4]);
 }
 
-static void Demo3DCmd_SePitchFade(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params) {
-    Demo3DCmd_AddSeFade(sys, SE_PARAM_PITCH, params[0], params[1], params[2], params[3], params[4]);
+static void Demo3DCommand_SePitchFade(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params) {
+    Demo3DCommand_AddSeFade(sys, SE_PARAM_PITCH, params[0], params[1], params[2], params[3], params[4]);
 }
 
-static void Demo3DCmd_AddSeFade(Demo3DCmdSys *sys, u8 param, u16 se, s32 start, s32 end, s32 frames, s32 player) {
+static void Demo3DCommand_AddSeFade(Demo3DCommandSystem *sys, u8 param, u16 se, s32 start, s32 end, s32 frames,
+                                    s32 player) {
     Demo3DSeFade *work =
-        GFL_TCBExGetData(GFL_TCBExMgrAddTask(sys->tcbMgr, Demo3DCmd_SeFadeTask, sizeof(Demo3DSeFade), 0));
+        GFL_TCBExGetData(GFL_TCBExMgrAddTask(sys->tcbMgr, Demo3DCommand_SeFadeTask, sizeof(Demo3DSeFade), 0));
 
     MI_CpuFill8(work, 0, sizeof(Demo3DSeFade));
     work->sys = sys;
     work->param = param;
     work->start = start;
     work->end = end;
-    work->frames = Demo3DCmd_ConvFrames(sys, frames);
+    work->frames = Demo3DCommand_ConvFrames(sys, frames);
     if (player == SE_PARAM_KEEP) {
         work->player = GFL_SndSeqGetPlayerIndex(se);
     } else {
@@ -282,19 +286,19 @@ static void Demo3DCmd_AddSeFade(Demo3DCmdSys *sys, u8 param, u16 se, s32 start, 
     work->step = FX_Div(FX32_CONST(end) - work->value, FX32_CONST(work->frames));
 }
 
-static void Demo3DCmd_SeFadeTask(TCBEx *task, void *data) {
+static void Demo3DCommand_SeFadeTask(TCBEx *task, void *data) {
     Demo3DSeFade *work = data;
 
     if (work->frames-- > 0) {
-        Demo3DCmd_SetSeParam(work->param, work->player, work->value >> FX32_SHIFT);
+        Demo3DCommand_SetSeParam(work->param, work->player, work->value >> FX32_SHIFT);
         work->value += work->step;
     } else {
-        Demo3DCmd_SetSeParam(work->param, work->player, work->end);
+        Demo3DCommand_SetSeParam(work->param, work->player, work->end);
         GFL_TCBExRequestEnd(task);
     }
 }
 
-static void Demo3DCmd_SetSeParam(u8 param, u8 player, s32 value) {
+static void Demo3DCommand_SetSeParam(u8 param, u8 player, s32 value) {
     switch (param) {
     case SE_PARAM_VOLUME:
         GFL_SndPlayerSetVolume(player, value);
@@ -308,17 +312,17 @@ static void Demo3DCmd_SetSeParam(u8 param, u8 player, s32 value) {
     }
 }
 
-static void Demo3DCmd_BgmPlay(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params) {
+static void Demo3DCommand_BgmPlay(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params) {
     GFL_SndBGMPlay(params[0], BGM_CHANNELS_ALL);
 }
 
-static void Demo3DCmd_BgmStop(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params) {
+static void Demo3DCommand_BgmStop(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params) {
     GFL_SndBGMStopImmediate();
 }
 
 // Fades the BGM in (0) or out, in a number of frames
-static void Demo3DCmd_BgmFade(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params) {
-    s32 frames = Demo3DCmd_ConvFrames(sys, params[1]);
+static void Demo3DCommand_BgmFade(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params) {
+    s32 frames = Demo3DCommand_ConvFrames(sys, params[1]);
 
     if (params[0] == 0) {
         GFL_SndBGMFadeIn(frames);
@@ -329,23 +333,24 @@ static void Demo3DCmd_BgmFade(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *para
 
 // Changes the BGM: the new one, the frames the old one fades out in and the new one fades in, and a
 // DEMO3D_BGM_CHANGE_*
-static void Demo3DCmd_BgmChange(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params) {
+static void Demo3DCommand_BgmChange(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params) {
     u32 bgm = params[0];
-    s32 fadeOutFrames = Demo3DCmd_ConvFrames(sys, params[1]);
-    s32 fadeInFrames = Demo3DCmd_ConvFrames(sys, params[2]);
+    s32 fadeOutFrames = Demo3DCommand_ConvFrames(sys, params[1]);
+    s32 fadeInFrames = Demo3DCommand_ConvFrames(sys, params[2]);
 
     if (params[3] == DEMO3D_BGM_CHANGE_NOW) {
         GFL_SndBGMPlay(bgm, BGM_CHANNELS_ALL);
         GFL_SndBGMFadeIn(fadeInFrames);
     } else {
-        Demo3DCmd_AddBgmChange(sys, bgm, fadeOutFrames, fadeInFrames, params[3]);
+        Demo3DCommand_AddBgmChange(sys, bgm, fadeOutFrames, fadeInFrames, params[3]);
     }
 }
 
-static void Demo3DCmd_AddBgmChange(Demo3DCmdSys *sys, u32 bgm, s32 fadeOutFrames, s32 fadeInFrames, s32 type) {
+static void Demo3DCommand_AddBgmChange(Demo3DCommandSystem *sys, u32 bgm, s32 fadeOutFrames, s32 fadeInFrames,
+                                       s32 type) {
     BOOL push = FALSE;
     Demo3DBgmChange *work =
-        GFL_TCBExGetData(GFL_TCBExMgrAddTask(sys->tcbMgr, Demo3DCmd_BgmChangeTask, sizeof(Demo3DBgmChange), 0));
+        GFL_TCBExGetData(GFL_TCBExMgrAddTask(sys->tcbMgr, Demo3DCommand_BgmChangeTask, sizeof(Demo3DBgmChange), 0));
 
     MI_CpuFill8(work, 0, sizeof(Demo3DBgmChange));
     work->sys = sys;
@@ -365,7 +370,7 @@ static void Demo3DCmd_AddBgmChange(Demo3DCmdSys *sys, u32 bgm, s32 fadeOutFrames
     }
 }
 
-static void Demo3DCmd_BgmChangeTask(TCBEx *task, void *data) {
+static void Demo3DCommand_BgmChangeTask(TCBEx *task, void *data) {
     Demo3DBgmChange *work = data;
 
     switch (work->state) {
@@ -407,19 +412,19 @@ static void Demo3DCmd_BgmChangeTask(TCBEx *task, void *data) {
 
 // Fades the screens' brightness: the screens, the frames, and the brightness at the start and at the end. With no
 // frames it sets the first brightness at once
-static void Demo3DCmd_BrightnessFade(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params) {
+static void Demo3DCommand_BrightnessFade(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params) {
     if (params[1] == 0) {
         BrightnessController_SetScreenBrightness(params[2], BRIGHTNESS_PLANES_ALL, params[0]);
     } else {
-        Demo3DCmd_AddBrightnessFade(sys, params[0], BRIGHTNESS_PLANES_ALL, params[2], params[3],
-                                    Demo3DCmd_ConvFrames(sys, params[1]), NULL);
+        Demo3DCommand_AddBrightnessFade(sys, params[0], BRIGHTNESS_PLANES_ALL, params[2], params[3],
+                                        Demo3DCommand_ConvFrames(sys, params[1]), NULL);
     }
 }
 
-static void Demo3DCmd_AddBrightnessFade(Demo3DCmdSys *sys, u32 screens, u32 planes, s32 start, s32 end, s32 frames,
-                                        int *counter) {
+static void Demo3DCommand_AddBrightnessFade(Demo3DCommandSystem *sys, u32 screens, u32 planes, s32 start, s32 end,
+                                            s32 frames, int *counter) {
     Demo3DBrightnessFade *work = GFL_TCBExGetData(
-        GFL_TCBExMgrAddTask(sys->tcbMgr, Demo3DCmd_BrightnessFadeTask, sizeof(Demo3DBrightnessFade), 0));
+        GFL_TCBExMgrAddTask(sys->tcbMgr, Demo3DCommand_BrightnessFadeTask, sizeof(Demo3DBrightnessFade), 0));
 
     MI_CpuFill8(work, 0, sizeof(Demo3DBrightnessFade));
     work->sys = sys;
@@ -437,7 +442,7 @@ static void Demo3DCmd_AddBrightnessFade(Demo3DCmdSys *sys, u32 screens, u32 plan
     BrightnessController_SetScreenBrightness(work->start, work->planes, work->screens);
 }
 
-static void Demo3DCmd_BrightnessFadeTask(TCBEx *task, void *data) {
+static void Demo3DCommand_BrightnessFadeTask(TCBEx *task, void *data) {
     Demo3DBrightnessFade *work = data;
 
     if (work->sys->ending) {
@@ -462,15 +467,17 @@ static void Demo3DCmd_BrightnessFadeTask(TCBEx *task, void *data) {
 
 // Flashes the screens: the screens, the brightness at the start, at the peak and at the end, and the frames to the
 // peak and from it
-static void Demo3DCmd_Flash(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params) {
-    s32 inFrames = Demo3DCmd_ConvFrames(sys, params[4]);
-    s32 outFrames = Demo3DCmd_ConvFrames(sys, params[5]);
+static void Demo3DCommand_Flash(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params) {
+    s32 inFrames = Demo3DCommand_ConvFrames(sys, params[4]);
+    s32 outFrames = Demo3DCommand_ConvFrames(sys, params[5]);
 
-    Demo3DCmd_AddFlash(sys, params[0], params[1], params[2], params[3], inFrames, outFrames);
+    Demo3DCommand_AddFlash(sys, params[0], params[1], params[2], params[3], inFrames, outFrames);
 }
 
-static void Demo3DCmd_AddFlash(Demo3DCmdSys *sys, u8 screens, s8 start, s8 peak, s8 end, s32 inFrames, s32 outFrames) {
-    Demo3DFlash *work = GFL_TCBExGetData(GFL_TCBExMgrAddTask(sys->tcbMgr, Demo3DCmd_FlashTask, sizeof(Demo3DFlash), 1));
+static void Demo3DCommand_AddFlash(Demo3DCommandSystem *sys, u8 screens, s8 start, s8 peak, s8 end, s32 inFrames,
+                                   s32 outFrames) {
+    Demo3DFlash *work =
+        GFL_TCBExGetData(GFL_TCBExMgrAddTask(sys->tcbMgr, Demo3DCommand_FlashTask, sizeof(Demo3DFlash), 1));
 
     MI_CpuFill8(work, 0, sizeof(Demo3DFlash));
     work->sys = sys;
@@ -484,9 +491,9 @@ static void Demo3DCmd_AddFlash(Demo3DCmdSys *sys, u8 screens, s8 start, s8 peak,
     work->fades = 0;
 }
 
-static void Demo3DCmd_FlashTask(TCBEx *task, void *data) {
+static void Demo3DCommand_FlashTask(TCBEx *task, void *data) {
     Demo3DFlash *work = data;
-    Demo3DCmdSys *sys = work->sys;
+    Demo3DCommandSystem *sys = work->sys;
 
     if (sys->ending) {
         BrightnessController_SetScreenBrightness(work->end, work->planes, work->screens);
@@ -495,8 +502,8 @@ static void Demo3DCmd_FlashTask(TCBEx *task, void *data) {
     }
     switch (work->state) {
     case FLASH_STATE_START_IN:
-        Demo3DCmd_AddBrightnessFade(sys, work->screens, work->planes, work->start, work->peak, work->inFrames,
-                                    &work->fades);
+        Demo3DCommand_AddBrightnessFade(sys, work->screens, work->planes, work->start, work->peak, work->inFrames,
+                                        &work->fades);
         work->state++;
         break;
     case FLASH_STATE_WAIT_IN:
@@ -505,8 +512,8 @@ static void Demo3DCmd_FlashTask(TCBEx *task, void *data) {
         }
         break;
     case FLASH_STATE_START_OUT:
-        Demo3DCmd_AddBrightnessFade(sys, work->screens, work->planes, work->peak, work->end, work->outFrames,
-                                    &work->fades);
+        Demo3DCommand_AddBrightnessFade(sys, work->screens, work->planes, work->peak, work->end, work->outFrames,
+                                        &work->fades);
         work->state++;
         break;
     case FLASH_STATE_WAIT_OUT:
@@ -518,12 +525,12 @@ static void Demo3DCmd_FlashTask(TCBEx *task, void *data) {
 }
 
 // Sets a light's color: the light and the color's red, green and blue
-static void Demo3DCmd_LightColor(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params) {
+static void Demo3DCommand_LightColor(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params) {
     Demo3DGraphic_SetLightColor(engine->graphic, params[0], GX_RGB(params[1], params[2], params[3]));
 }
 
 // Sets a light's direction: the light and the vector
-static void Demo3DCmd_LightVector(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params) {
+static void Demo3DCommand_LightVector(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params) {
     VecFx16 direction;
 
     direction.x = params[1];
@@ -534,27 +541,27 @@ static void Demo3DCmd_LightVector(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *
 
 // Shows a message in a window on the upper screen: the text bank, the first message and how many messages on the one
 // for each value of the demo's parameter, the frames it stays, and the window's place and size
-static void Demo3DCmd_Message(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params) {
+static void Demo3DCommand_Message(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params) {
     u32 message = params[1] + params[2] * engine->scene.param;
 
-    Demo3DCmd_AddMessage(sys, params[0], message, Demo3DCmd_ConvFrames(sys, params[3]), params[4], params[5], params[6],
-                         params[7]);
+    Demo3DCommand_AddMessage(sys, params[0], message, Demo3DCommand_ConvFrames(sys, params[3]), params[4], params[5],
+                             params[6], params[7]);
 }
 
-static void Demo3DCmd_AddMessage(Demo3DCmdSys *sys, u32 textBank, u32 message, s32 frames, u8 x, u8 y, u8 width,
-                                 u8 height) {
+static void Demo3DCommand_AddMessage(Demo3DCommandSystem *sys, u32 textBank, u32 message, s32 frames, u8 x, u8 y,
+                                     u8 width, u8 height) {
     Demo3DMessage *work =
-        GFL_TCBExGetData(GFL_TCBExMgrAddTask(sys->tcbMgr, Demo3DCmd_MessageTask, sizeof(Demo3DMessage), 1));
+        GFL_TCBExGetData(GFL_TCBExMgrAddTask(sys->tcbMgr, Demo3DCommand_MessageTask, sizeof(Demo3DMessage), 1));
 
-    Demo3DCmd_InitMessage(sys, work, textBank, message, frames, x, y, width, height);
+    Demo3DCommand_InitMessage(sys, work, textBank, message, frames, x, y, width, height);
 }
 
-static void Demo3DCmd_MessageTask(TCBEx *task, void *data) {
+static void Demo3DCommand_MessageTask(TCBEx *task, void *data) {
     Demo3DMessage *work = data;
-    Demo3DCmdSys *sys = work->sys;
+    Demo3DCommandSystem *sys = work->sys;
 
     if (sys->ending) {
-        Demo3DCmd_FreeMessage(work);
+        Demo3DCommand_FreeMessage(work);
         GFL_TCBExRequestEnd(task);
         return;
     }
@@ -581,15 +588,15 @@ static void Demo3DCmd_MessageTask(TCBEx *task, void *data) {
     }
     case MESSAGE_STATE_WAIT:
         if (work->counter++ >= work->frames) {
-            Demo3DCmd_FreeMessage(work);
+            Demo3DCommand_FreeMessage(work);
             GFL_TCBExRequestEnd(task);
         }
         break;
     }
 }
 
-static void Demo3DCmd_InitMessage(Demo3DCmdSys *sys, Demo3DMessage *work, u32 textBank, u32 message, s32 frames, u8 x,
-                                  u8 y, u8 width, u8 height) {
+static void Demo3DCommand_InitMessage(Demo3DCommandSystem *sys, Demo3DMessage *work, u32 textBank, u32 message,
+                                      s32 frames, u8 x, u8 y, u8 width, u8 height) {
     MI_CpuFill8(work, 0, sizeof(Demo3DMessage));
     work->textBank = textBank;
     work->frames = frames;
@@ -601,7 +608,7 @@ static void Demo3DCmd_InitMessage(Demo3DCmdSys *sys, Demo3DMessage *work, u32 te
     GFL_BitmapFill(BmpWin_GetBitmap(work->window), 15);
 }
 
-static void Demo3DCmd_FreeMessage(Demo3DMessage *work) {
+static void Demo3DCommand_FreeMessage(Demo3DMessage *work) {
     if (work->stream != NULL) {
         PrintStream_Delete(work->stream);
     }
@@ -619,29 +626,30 @@ static void Demo3DCmd_FreeMessage(Demo3DMessage *work) {
 // Fades a picture of ARCID_DEMO3D_2D in over the 3D and out again: the game version it is for or
 // DEMO3D_TELOP_ANY_VERSION, its palette, characters and screen, the frames it stays, and the frames it fades in and out
 // in
-static void Demo3DCmd_Telop(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params) {
+static void Demo3DCommand_Telop(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params) {
     if (params[0] == DEMO3D_TELOP_ANY_VERSION || params[0] == game_version) {
-        s32 frames = Demo3DCmd_ConvFrames(sys, params[4]);
-        s32 fadeInFrames = Demo3DCmd_ConvFrames(sys, params[5]);
-        s32 fadeOutFrames = Demo3DCmd_ConvFrames(sys, params[6]);
+        s32 frames = Demo3DCommand_ConvFrames(sys, params[4]);
+        s32 fadeInFrames = Demo3DCommand_ConvFrames(sys, params[5]);
+        s32 fadeOutFrames = Demo3DCommand_ConvFrames(sys, params[6]);
 
-        Demo3DCmd_AddTelop(sys, params[1], params[2], params[3], frames, fadeInFrames, fadeOutFrames);
+        Demo3DCommand_AddTelop(sys, params[1], params[2], params[3], frames, fadeInFrames, fadeOutFrames);
     }
 }
 
-static void Demo3DCmd_AddTelop(Demo3DCmdSys *sys, u32 paletteFile, u32 charFile, u32 screenFile, s32 frames,
-                               s32 fadeInFrames, s32 fadeOutFrames) {
-    Demo3DTelop *work = GFL_TCBExGetData(GFL_TCBExMgrAddTask(sys->tcbMgr, Demo3DCmd_TelopTask, sizeof(Demo3DTelop), 1));
+static void Demo3DCommand_AddTelop(Demo3DCommandSystem *sys, u32 paletteFile, u32 charFile, u32 screenFile, s32 frames,
+                                   s32 fadeInFrames, s32 fadeOutFrames) {
+    Demo3DTelop *work =
+        GFL_TCBExGetData(GFL_TCBExMgrAddTask(sys->tcbMgr, Demo3DCommand_TelopTask, sizeof(Demo3DTelop), 1));
 
-    Demo3DCmd_InitTelop(sys, work, paletteFile, charFile, screenFile, frames, fadeInFrames, fadeOutFrames);
+    Demo3DCommand_InitTelop(sys, work, paletteFile, charFile, screenFile, frames, fadeInFrames, fadeOutFrames);
 }
 
-static void Demo3DCmd_TelopTask(TCBEx *task, void *data) {
+static void Demo3DCommand_TelopTask(TCBEx *task, void *data) {
     Demo3DTelop *work = data;
-    Demo3DCmdSys *sys = work->sys;
+    Demo3DCommandSystem *sys = work->sys;
 
     if (sys->ending) {
-        Demo3DCmd_FreeTelop(work);
+        Demo3DCommand_FreeTelop(work);
         GFL_TCBExRequestEnd(task);
         return;
     }
@@ -690,14 +698,14 @@ static void Demo3DCmd_TelopTask(TCBEx *task, void *data) {
         }
         break;
     default:
-        Demo3DCmd_FreeTelop(work);
+        Demo3DCommand_FreeTelop(work);
         GFL_TCBExRequestEnd(task);
         break;
     }
 }
 
-static void Demo3DCmd_InitTelop(Demo3DCmdSys *sys, Demo3DTelop *work, u32 paletteFile, u32 charFile, u32 screenFile,
-                                s32 frames, s32 fadeInFrames, s32 fadeOutFrames) {
+static void Demo3DCommand_InitTelop(Demo3DCommandSystem *sys, Demo3DTelop *work, u32 paletteFile, u32 charFile,
+                                    u32 screenFile, s32 frames, s32 fadeInFrames, s32 fadeOutFrames) {
     MI_CpuFill8(work, 0, sizeof(Demo3DTelop));
     work->sys = sys;
     work->frames = frames;
@@ -709,7 +717,7 @@ static void Demo3DCmd_InitTelop(Demo3DCmdSys *sys, Demo3DTelop *work, u32 palett
     GFL_BGSysLoadArcNCGRStatic(sys->arc, work->charFile, 1, 0, 0, TRUE, sys->tailHeapId);
 }
 
-static void Demo3DCmd_FreeTelop(Demo3DTelop *work) {
+static void Demo3DCommand_FreeTelop(Demo3DTelop *work) {
     MI_CpuFill8(work, 0, sizeof(Demo3DTelop));
     GFL_BGSysSetBGEnabled(1, FALSE);
     GFL_BGSysSetBGPriority(0, 0);
@@ -719,22 +727,22 @@ static void Demo3DCmd_FreeTelop(Demo3DTelop *work) {
 }
 
 // Starts the motion blur: the blend of the new frame and of the frames before it
-static void Demo3DCmd_CaptureStart(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params) {
+static void Demo3DCommand_CaptureStart(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params) {
     sys->capture = Demo3DCapture_Start(sys->tcbMgr, params[0], params[1]);
 }
 
-static void Demo3DCmd_CaptureEnd(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params) {
+static void Demo3DCommand_CaptureEnd(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params) {
     Demo3DCapture_Stop(sys->capture);
     sys->capture = NULL;
 }
 
 // Changes the camera's projection: Demo3DEngine_SetCamera's parameters
-static void Demo3DCmd_Camera(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params) {
+static void Demo3DCommand_Camera(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params) {
     Demo3DEngine_SetCamera(engine, params[0], params[1], params[2], params[3]);
 }
 
 // A number of frames of the screen as frames of a demo that plays every other frame
-static s32 Demo3DCmd_ConvFrames(Demo3DCmdSys *sys, s32 frames) {
+static s32 Demo3DCommand_ConvFrames(Demo3DCommandSystem *sys, s32 frames) {
     if (sys->engine->setup->halfRate == TRUE) {
         frames *= 2;
     }

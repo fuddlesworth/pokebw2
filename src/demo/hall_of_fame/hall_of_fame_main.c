@@ -37,7 +37,7 @@ static void HallOfFameDemoMain_VBlank1st(TCB *tcb, void *data);
 static void HallOfFameDemoMain_VBlank2nd(TCB *tcb, void *data);
 static void HallOfFameDemoMain_Setup3D(void);
 static void HallOfFameDemoMain_SetParticleCamera(HallOfFameDemoWork *wk, ParticleSystem *ptc, BOOL sub);
-static void HallOfFameDemoMain_McssCallBack(u32 param, fx32 frame);
+static void HallOfFameDemoMain_MultiCellSpriteCallBack(u32 param, fx32 frame);
 
 // The first scene's banks, with 3D on both screens, and the second's
 static const BGSysVRAMConfig sHallOfFameDemoVramConfig1st = {
@@ -81,7 +81,7 @@ static const Light sHallOfFameDemoLights[] = {
 
 // The camera of the second scene's Pokémon
 static const VecFx32 sHallOfFameDemoCameraUp = { 0, FX32_ONE, 0 };
-static const VecFx32 sHallOfFameDemoCameraPos = { 0, FX32_CONST(30), FX32_CONST(3000) };
+static const VecFx32 sHallOfFameDemoCameraPosition = { 0, FX32_CONST(30), FX32_CONST(3000) };
 static const VecFx32 sHallOfFameDemoCameraTarget = { 0, FX32_CONST(30), 0 };
 
 // The particle file of each type
@@ -217,7 +217,7 @@ void HallOfFameDemoMain_SetBlendAlpha(void) {
                        6, 10);
 }
 
-void HallOfFameDemoMain_InitMsg(HallOfFameDemoWork *wk) {
+void HallOfFameDemoMain_InitMessage(HallOfFameDemoWork *wk) {
     wk->msgData =
         GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_HALL_OF_FAME_DEMO, HEAPID_HALL_OF_FAME_DEMO);
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, HEAPID_HALL_OF_FAME_DEMO);
@@ -226,7 +226,7 @@ void HallOfFameDemoMain_InitMsg(HallOfFameDemoWork *wk) {
     wk->strbuf = GFL_StrBufCreate(0x400, HEAPID_HALL_OF_FAME_DEMO);
 }
 
-void HallOfFameDemoMain_ExitMsg(HallOfFameDemoWork *wk) {
+void HallOfFameDemoMain_ExitMessage(HallOfFameDemoWork *wk) {
     GFL_StrBufFree(wk->strbuf);
     GFL_WordSetSystemFree(wk->wordSet);
     GFL_FontFree(wk->fontSmall);
@@ -244,7 +244,7 @@ void HallOfFameDemoMain_ExitSound(HallOfFameDemoWork *wk) {
 }
 
 // Lists the team's Pokémon that are not Eggs
-void HallOfFameDemoMain_GetPokeMax(HallOfFameDemoWork *wk) {
+void HallOfFameDemoMain_GetPokemonMax(HallOfFameDemoWork *wk) {
     u32 i;
 
     wk->monCount = 0;
@@ -260,7 +260,7 @@ void HallOfFameDemoMain_GetPokeMax(HallOfFameDemoWork *wk) {
     }
 }
 
-void HallOfFameDemoMain_GetPokeData(HallOfFameDemoWork *wk) {
+void HallOfFameDemoMain_GetPokemonData(HallOfFameDemoWork *wk) {
     PartyPkm *pkm = wk->mons[wk->monIndex];
     BOOL wasEncrypted = PokeParty_DecryptPkm(pkm);
 
@@ -270,7 +270,7 @@ void HallOfFameDemoMain_GetPokeData(HallOfFameDemoWork *wk) {
     PokeParty_EncryptPkm(pkm, wasEncrypted);
 }
 
-void HallOfFameDemoMain_LoadPokeVoice(HallOfFameDemoWork *wk) {
+void HallOfFameDemoMain_LoadPokemonVoice(HallOfFameDemoWork *wk) {
     if (wk->species == SPECIES_CHATOT) {
         PokeVoiceChatterInfo chatter;
 
@@ -416,24 +416,24 @@ static void HallOfFameDemoMain_SetParticleCamera(HallOfFameDemoWork *wk, Particl
     Particle_SetCamera(ptc, &projection, 0x2000, NULL, NULL, NULL, HEAPID_HALL_OF_FAME_DEMO);
 }
 
-void HallOfFameDemoMain_InitMcss(HallOfFameDemoWork *wk) {
+void HallOfFameDemoMain_InitMultiCellSprite(HallOfFameDemoWork *wk) {
     wk->mcssSys = MCSSSys_Create(1, HEAPID_HALL_OF_FAME_DEMO);
     MCSSSys_SetTexBase(wk->mcssSys, 0);
     MCSSSys_EnableOrtho(wk->mcssSys);
     wk->camera = GFL_G3DCameraCreate(G3DCAM_PROJECTION_ORTHO, FX32_CONST(96), -FX32_CONST(96), -FX32_CONST(128),
-                                     FX32_CONST(128), FX32_ONE, FX32_CONST(1024), 0, &sHallOfFameDemoCameraPos,
+                                     FX32_CONST(128), FX32_ONE, FX32_CONST(1024), 0, &sHallOfFameDemoCameraPosition,
                                      &sHallOfFameDemoCameraTarget, &sHallOfFameDemoCameraUp, HEAPID_HALL_OF_FAME_DEMO);
     GFL_G3DCameraFlush(wk->camera);
 }
 
-void HallOfFameDemoMain_ExitMcss(HallOfFameDemoWork *wk) {
-    HallOfFameDemoMain_DelMcss(wk);
+void HallOfFameDemoMain_ExitMultiCellSprite(HallOfFameDemoWork *wk) {
+    HallOfFameDemoMain_DelMultiCellSprite(wk);
     GFL_G3DCameraFree(wk->camera);
     MCSSSys_Free(wk->mcssSys);
 }
 
 // Adds the sprite of the Pokémon being shown to the right of the screen, still
-void HallOfFameDemoMain_AddMcss(HallOfFameDemoWork *wk) {
+void HallOfFameDemoMain_AddMultiCellSprite(HallOfFameDemoWork *wk) {
     MCSSLoadInfo info;
     VecFx32 scale = { FX32_CONST(16), FX32_CONST(16), FX32_ONE };
 
@@ -443,14 +443,14 @@ void HallOfFameDemoMain_AddMcss(HallOfFameDemoWork *wk) {
     MCSS_PauseAnimation(wk->mcss);
 }
 
-void HallOfFameDemoMain_DelMcss(HallOfFameDemoWork *wk) {
+void HallOfFameDemoMain_DelMultiCellSprite(HallOfFameDemoWork *wk) {
     if (wk->mcss != NULL) {
         MCSSSys_Remove(wk->mcssSys, wk->mcss);
         wk->mcss = NULL;
     }
 }
 
-void HallOfFameDemoMain_MoveMcss(HallOfFameDemoWork *wk, s32 move) {
+void HallOfFameDemoMain_MoveMultiCellSprite(HallOfFameDemoWork *wk, s32 move) {
     VecFx32 pos;
 
     MCSS_GetPosition(wk->mcss, &pos);
@@ -458,15 +458,15 @@ void HallOfFameDemoMain_MoveMcss(HallOfFameDemoWork *wk, s32 move) {
     MCSS_SetPosition(wk->mcss, &pos);
 }
 
-static void HallOfFameDemoMain_McssCallBack(u32 param, fx32 frame) {
+static void HallOfFameDemoMain_MultiCellSpriteCallBack(u32 param, fx32 frame) {
     HallOfFameDemoWork *wk = (HallOfFameDemoWork *)param;
 
     MCSS_PauseAnimation(wk->mcss);
-    wk->mcssAnmEnd = TRUE;
+    wk->multiCellSpriteAnimEnd = TRUE;
 }
 
-// Has the Pokémon's animation stop at its end, which sets mcssAnmEnd
-void HallOfFameDemoMain_SetMcssCallBack(HallOfFameDemoWork *wk) {
-    wk->mcssAnmEnd = FALSE;
-    MCSS_SetAnimationEndCallback(wk->mcss, (u32)wk, HallOfFameDemoMain_McssCallBack, 0);
+// Has the Pokémon's animation stop at its end, which sets multiCellSpriteAnimEnd
+void HallOfFameDemoMain_SetMultiCellSpriteCallBack(HallOfFameDemoWork *wk) {
+    wk->multiCellSpriteAnimEnd = FALSE;
+    MCSS_SetAnimationEndCallback(wk->mcss, (u32)wk, HallOfFameDemoMain_MultiCellSpriteCallBack, 0);
 }

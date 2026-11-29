@@ -8,14 +8,14 @@
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
 
-typedef struct CommBtlDemoGraphic CommBtlDemoGraphic;
+typedef struct CommBattleDemoGraphic CommBattleDemoGraphic;
 
-CommBtlDemoGraphic *CommBtlDemoGraphic_Create(u32 layout, HeapID heapId);
-void CommBtlDemoGraphic_Free(CommBtlDemoGraphic *graphic);
-void CommBtlDemoGraphic_Update(CommBtlDemoGraphic *graphic);
+CommBattleDemoGraphic *CommBattleDemoGraphic_Create(u32 layout, HeapID heapId);
+void CommBattleDemoGraphic_Free(CommBattleDemoGraphic *graphic);
+void CommBattleDemoGraphic_Update(CommBattleDemoGraphic *graphic);
 // Around the frame's 3D drawing
-void CommBtlDemoGraphic_Begin3D(CommBtlDemoGraphic *graphic);
-void CommBtlDemoGraphic_End3D(CommBtlDemoGraphic *graphic);
-CellActorUnit *CommBtlDemoGraphic_GetClActUnit(CommBtlDemoGraphic *graphic);
+void CommBattleDemoGraphic_Begin3D(CommBattleDemoGraphic *graphic);
+void CommBattleDemoGraphic_End3D(CommBattleDemoGraphic *graphic);
+CellActorUnit *CommBattleDemoGraphic_GetCellActorUnit(CommBattleDemoGraphic *graphic);
 
 #endif // POKEBW2_DEMO_COMM_BATTLE_COMM_BATTLE_GRAPHIC_H

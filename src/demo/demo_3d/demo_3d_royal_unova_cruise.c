@@ -70,7 +70,7 @@ static void Demo3DExpCCruiser_Init(Demo3DExp *exp) {
     if (work->position >= POSITION_COUNT) {
         work->position = POSITION_COUNT - 1;
     }
-    unit = Demo3DGraphic_GetClActUnit(exp->graphic);
+    unit = Demo3DGraphic_GetCellActorUnit(exp->graphic);
     setup.vramType = 1;
     setup.flags = 0;
     setup.arcId = ARCID_TOWNMAP_GRA;

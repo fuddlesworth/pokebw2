@@ -63,7 +63,7 @@ enum {
 
 typedef struct {
     u16 heapId;
-    u16 msgBank;
+    u16 messageBank;
     GameData *gameData;
     PlayerInfo *playerInfo;
     StrBuf *strBuf;
@@ -117,7 +117,7 @@ static BOOL GameClearSave_Init(GameProc *proc, u32 *state, void *param, void *wo
     save = GFL_ProcInitSubsystem(proc, sizeof(GameClearSave), HEAPID_GAME_CLEAR_SAVE);
     MIi_CpuClear32(0, save, sizeof(GameClearSave));
     save->heapId = HEAPID_GAME_CLEAR_SAVE;
-    save->msgBank = TEXT_BANK_GAME_CLEAR_SAVE;
+    save->messageBank = TEXT_BANK_GAME_CLEAR_SAVE;
     save->gameData = GSYS_GetGameData(gsys);
     save->playerInfo = GetGameDataPlayerInfo(save->gameData);
     if (SaveControl_IsNewGameOverSave(GameData_GetSaveControl(save->gameData))) {
@@ -291,7 +291,7 @@ static void GameClearSave_Setup(GameClearSave *save, GameClearSaveParam *param) 
     GameClearSave_InitBGs(save->heapId);
     save->font = GFL_FontCreate(ARCID_FONT, 0, 0, FALSE, save->heapId);
     GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1a0, 0x20, save->heapId);
-    save->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, save->msgBank, save->heapId);
+    save->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, save->messageBank, save->heapId);
     save->wordSet = GFL_WordSetSystemCreateDefault(save->heapId);
     LoadSysMsgBox(0, 1, 12, 0, save->heapId);
     save->window = BmpWin_CreateDynamic(0, 2, 18, 27, 4, 13, 1);

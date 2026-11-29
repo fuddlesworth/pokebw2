@@ -18,7 +18,7 @@ typedef struct {
     u32 frameSize;
     u32 screenOffset;
 } CDemoMovie;
-typedef u32 (*CDemoStateFunc)(CDemoWork *work);
+typedef u32 (*CDemoStateFunction)(CDemoWork *work);
 static u32 CDemo_StateInit(CDemoWork *work);
 static u32 CDemo_StateExit(CDemoWork *work);
 static u32 CDemo_StateWaitFade(CDemoWork *work);
@@ -27,8 +27,8 @@ static u32 CDemo_StateScript(CDemoWork *work);
 static u32 CDemo_StateMovie(CDemoWork *work);
 static void CDemo_LoadMovieFrame(ArcTool *arc, u32 fileId, u32 offset, u32 size, u32 buffer);
 
-static const CDemoStateFunc CDEMO_STATES[] = { CDemo_StateInit,       CDemo_StateExit,  CDemo_StateWaitFade,
-                                               CDemo_StateTransition, CDemo_StateMovie, CDemo_StateScript };
+static const CDemoStateFunction CDEMO_STATES[] = { CDemo_StateInit,       CDemo_StateExit,  CDemo_StateWaitFade,
+                                                   CDemo_StateTransition, CDemo_StateMovie, CDemo_StateScript };
 static const CDemoMovie CDEMO_MOVIES[] = { { ARCID_CDEMO_GFLOGO, 151, 0x18000, 0 },
                                            { ARCID_CDEMO_OPENINGSW, 626, 0x18000, 0 },
                                            { ARCID_CDEMO_OPENINGSW, 626, 0x18000, 0 } };
@@ -85,11 +85,11 @@ static u32 CDemo_StateTransition(CDemoWork *work) {
 }
 static u32 CDemo_StateScript(CDemoWork *work) {
     while (TRUE) {
-        if (*work->scriptCursor == CDEMO_CMD_END) {
+        if (*work->scriptCursor == CDEMO_COMMAND_END) {
             work->param->skipped = FALSE;
             return CDEMO_STATE_EXIT;
         }
-        if (CDemo_RunCommand(work) != CDEMO_CMD_RESULT_NEXT)
+        if (CDemo_RunCommand(work) != CDEMO_COMMAND_RESULT_NEXT)
             break;
     }
     return work->state;

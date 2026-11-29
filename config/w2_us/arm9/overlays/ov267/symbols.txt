@@ -14,12 +14,12 @@ TheEndBG_Init kind:function(thumb,size=0x60) addr:0x0219d320
 TheEndBG_Free kind:function(thumb,size=0x38) addr:0x0219d380
 TheEndBG_Update kind:function(thumb,size=0x2) addr:0x0219d3b8
 TheEndBG_VBlank kind:function(thumb,size=0x8) addr:0x0219d3bc
-TheEndClAct_Init kind:function(thumb,size=0x40) addr:0x0219d3c4
-TheEndClAct_Free kind:function(thumb,size=0x1a) addr:0x0219d404
-TheEndClAct_Update kind:function(thumb,size=0x8) addr:0x0219d420
-TheEndClAct_VBlank kind:function(thumb,size=0x8) addr:0x0219d428
-TheEndG3dSys_Init kind:function(thumb,size=0x6c) addr:0x0219d430
-TheEndG3dSys_Free kind:function(thumb,size=0xe) addr:0x0219d49c
+TheEndCellActor_Init kind:function(thumb,size=0x40) addr:0x0219d3c4
+TheEndCellActor_Free kind:function(thumb,size=0x1a) addr:0x0219d404
+TheEndCellActor_Update kind:function(thumb,size=0x8) addr:0x0219d420
+TheEndCellActor_VBlank kind:function(thumb,size=0x8) addr:0x0219d428
+TheEndG3dSystem_Init kind:function(thumb,size=0x6c) addr:0x0219d430
+TheEndG3dSystem_Free kind:function(thumb,size=0xe) addr:0x0219d49c
 data_ov267_0219d46c kind:data(any) addr:0x0219d4ac
 THE_END_PROC_FUNCTIONS kind:data(any) addr:0x0219d4b0
 sUnusedBGSetups kind:data(any) addr:0x0219d4bc
@@ -29,7 +29,7 @@ sTheEndCameraPosition kind:data(any) addr:0x0219d4f4
 sTheEndCameraTarget kind:data(any) addr:0x0219d500
 data_ov267_0219d4c8 kind:data(any) addr:0x0219d508 ambiguous
 sTheEndLCDConfig kind:data(any) addr:0x0219d50c
-sTheEndClActSetup kind:data(any) addr:0x0219d51c
+sTheEndCellActorSetup kind:data(any) addr:0x0219d51c
 data_ov267_0219d4f5 kind:data(any) addr:0x0219d535 ambiguous
 sTheEndLights kind:data(any) addr:0x0219d538
 sTheEndVRAMConfig kind:data(any) addr:0x0219d558

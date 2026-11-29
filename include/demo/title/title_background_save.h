@@ -7,18 +7,18 @@
 
 // Creates a new game's save data a step at a time while the intro runs, pausing around the name entries (ov162)
 
-typedef struct SaveControlIntr SaveControlIntr;
+typedef struct SaveControlInterrupt SaveControlInterrupt;
 
-SaveControlIntr *SaveControlIntr_Create(HeapID heapId, SaveControl *save);
-void SaveControlIntr_Free(SaveControlIntr *intr);
-void SaveControlIntr_Start(SaveControlIntr *intr);
+SaveControlInterrupt *SaveControlInterrupt_Create(HeapID heapId, SaveControl *save);
+void SaveControlInterrupt_Free(SaveControlInterrupt *interrupt);
+void SaveControlInterrupt_Start(SaveControlInterrupt *interrupt);
 // While saving, returns the save control's SAVE_RESULT_*. Idle/paused return CONTINUE;
 // an already-finished or disabled task returns OK, even after an earlier NG.
-u32 SaveControlIntr_Update(SaveControlIntr *intr);
-void SaveControlIntr_Pause(SaveControlIntr *intr);
-void SaveControlIntr_Resume(SaveControlIntr *intr);
-BOOL SaveControlIntr_IsPausedOrDone(SaveControlIntr *intr);
-void SaveControlIntr_Nop(SaveControlIntr *intr);
-BOOL SaveControlIntr_IsDone(SaveControlIntr *intr);
+u32 SaveControlInterrupt_Update(SaveControlInterrupt *interrupt);
+void SaveControlIntr_Pause(SaveControlInterrupt *interrupt);
+void SaveControlIntr_Resume(SaveControlInterrupt *interrupt);
+BOOL SaveControlIntr_IsPausedOrDone(SaveControlInterrupt *interrupt);
+void SaveControlInterrupt_Nop(SaveControlInterrupt *interrupt);
+BOOL SaveControlInterrupt_IsDone(SaveControlInterrupt *interrupt);
 
 #endif // POKEBW2_DEMO_TITLE_TITLE_BACKGROUND_SAVE_H

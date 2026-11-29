@@ -1104,7 +1104,7 @@ Same code, other `sp` offsets or frame size.
 - A local assigned straight from a `static inline`'s return is copy-propagated into the inline's result temporary,
   which is slotted by first use after the named locals, while the same value computed in place stays a named local
   slotted by its declaration. Spill slots that look grouped by kind across branches can be this: overlay 284's
-  `EvolutionDemoPieces_Move` gets the original's slots only with each branch's `fx32 distSqXZ` block-scoped and set as
+  `EvolutionDemoPieces_Move` gets the original's slots only with each branch's `fx32 distanceSqXZ` block-scoped and set as
   `FX_Mul(x, x) + FX_Mul(z, z)` written out; through the file's `SquaredLengthXZ` inline they are temporaries.
   Only when the assignment dominates every use, though: overlay 143's `MonolithMissionInfo_DrawRecords` gets `best`
   slotted as a temporary through a pass-through inline getter, but `count`, assigned in one branch of an `if`/`else`,
@@ -1795,8 +1795,8 @@ Same instructions, scheduled in another order.
   every argument of `G2_SetBG0Control` before shifting any with enum parameters. `nitro/gx.h` keeps the SDK's types for
   this reason.
 - Where `FX_Mul`'s sign extensions go depends on the statements. In `EvolutionDemoPieces_Init`, squaring `dy` before
-  either square root, `distY = FX_Mul(dy, dy);`, keeps `dy`'s extension in a stack slot across the first one, and only
-  the sum written as a `static inline` function, `distXZ = SquaredLengthXZ(dx, dz);`, puts that extension before the
+  either square root, `distanceY = FX_Mul(dy, dy);`, keeps `dy`'s extension in a stack slot across the first one, and only
+  the sum written as a `static inline` function, `distanceXZ = SquaredLengthXZ(dx, dz);`, puts that extension before the
   sum's multiplies. The same sum written in place, in any statement order, cast or split, does not.
 - A plain argument loaded before another argument that is a call was in a local: mystery_util.c's
   `MysteryTextWinCopy_Apply` loads `copy->bitmaps[i]` before calling `BmpWin_GetBitmap` only with

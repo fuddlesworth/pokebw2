@@ -26,8 +26,8 @@
 
 typedef struct {
     const Demo3DSetup *setup;
-    const Demo3DCmd *cmds;
-    const Demo3DCmd *endCmds;
+    const Demo3DCommand *cmds;
+    const Demo3DCommand *endCmds;
     const Demo3DUnit *units;
     u32 unitCount;
 } Demo3DScene;
@@ -57,55 +57,55 @@ static const u16 sDemo3D02_FileIds1_0_0[] = { 42, 43, 41 };
 static const u16 sDemo3D11_FileIds2_0_0[] = { 451, 452, 450 };
 static const u16 sDemo3D13_FileIds1_0_1[] = { 416, 417, 414, 415, 418 };
 static const u16 sDemo3D13_FileIds1_0_2[] = { 425, 426, 423, 424, 427 };
-static const Demo3DCmd sDemo3D21_Cmds[] = {
-    { DEMO3D_CMD_BGM_PLAY, DEMO3D_CMD_FRAME_START, { SEQ_BGM_SW_DEMO_UNION_02 } },
-    { DEMO3D_CMD_SE_PLAY, 47, { SEQ_SE_SW_KYUREON_02_10, 120, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 92, { SEQ_SE_SW_KYUREON_02_10, 120, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 237, { SEQ_SE_SW_KYUREON_02_01, 120, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 251, { SEQ_SE_SW_KYUREON_02_02, 120, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 282, { SEQ_SE_SW_KYUREON_02_03, 120, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 287, { SEQ_SE_SW_KYUREON_02_01, 120, 0, 37 } },
-    { DEMO3D_CMD_SE_STOP, 325, { SEQ_SE_SW_KYUREON_02_01 } },
-    { DEMO3D_CMD_SE_PLAY, 326, { SEQ_SE_SW_KYUREON_02_04, 120, -1, -1 } },
-    { DEMO3D_CMD_FLASH, 439, { 1, 0, 16, 0, 3, 3 } },
-    { DEMO3D_CMD_SE_PLAY, 462, { SEQ_SE_SW_KYUREON_02_08, 120, -1, -1 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 472, { SEQ_SE_SW_KYUREON_02_03, 120, 0, 44, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 498, { SEQ_SE_SW_KYUREON_02_02, 120, 0, 44, 1 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 511, { SEQ_SE_SW_KYUREON_02_08, 120, 0, 37 } },
-    { DEMO3D_CMD_SE_STOP, 543, { SEQ_SE_SW_KYUREON_02_03, 2 } },
-    { DEMO3D_CMD_SE_STOP, 543, { SEQ_SE_SW_KYUREON_02_02, 1 } },
-    { DEMO3D_CMD_SE_STOP, 549, { SEQ_SE_SW_KYUREON_02_08 } },
-    { DEMO3D_CMD_SE_PLAY, 553, { SEQ_SE_SW_KYUREON_02_05, 120, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 553, { SEQ_SE_SW_KYUREON_02_09, 120, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 602, { SEQ_SE_SW_KYUREON_02_06w, 95, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 687, { SEQ_SE_SW_KYUREON_02_07, 90, -1, -1, 1 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 790, { 1, 60, 0, 10 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 810, { SEQ_SE_SW_KYUREON_02_05, 120, 0, 50 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 810, { SEQ_SE_SW_KYUREON_02_06w, 95, 0, 50, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 810, { SEQ_SE_SW_KYUREON_02_07, 90, 0, 50, 1 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 850, { 1, 20, 10, 16 } },
-    { DEMO3D_CMD_SE_STOP, 870, { SEQ_SE_SW_KYUREON_02_05 } },
-    { DEMO3D_CMD_SE_STOP, 870, { SEQ_SE_SW_KYUREON_02_06w, 2 } },
-    { DEMO3D_CMD_SE_STOP, 870, { SEQ_SE_SW_KYUREON_02_07, 1 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D21_Cmds[] = {
+    { DEMO3D_COMMAND_BGM_PLAY, DEMO3D_COMMAND_FRAME_START, { SEQ_BGM_SW_DEMO_UNION_02 } },
+    { DEMO3D_COMMAND_SE_PLAY, 47, { SEQ_SE_SW_KYUREON_02_10, 120, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 92, { SEQ_SE_SW_KYUREON_02_10, 120, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 237, { SEQ_SE_SW_KYUREON_02_01, 120, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 251, { SEQ_SE_SW_KYUREON_02_02, 120, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 282, { SEQ_SE_SW_KYUREON_02_03, 120, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 287, { SEQ_SE_SW_KYUREON_02_01, 120, 0, 37 } },
+    { DEMO3D_COMMAND_SE_STOP, 325, { SEQ_SE_SW_KYUREON_02_01 } },
+    { DEMO3D_COMMAND_SE_PLAY, 326, { SEQ_SE_SW_KYUREON_02_04, 120, -1, -1 } },
+    { DEMO3D_COMMAND_FLASH, 439, { 1, 0, 16, 0, 3, 3 } },
+    { DEMO3D_COMMAND_SE_PLAY, 462, { SEQ_SE_SW_KYUREON_02_08, 120, -1, -1 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 472, { SEQ_SE_SW_KYUREON_02_03, 120, 0, 44, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 498, { SEQ_SE_SW_KYUREON_02_02, 120, 0, 44, 1 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 511, { SEQ_SE_SW_KYUREON_02_08, 120, 0, 37 } },
+    { DEMO3D_COMMAND_SE_STOP, 543, { SEQ_SE_SW_KYUREON_02_03, 2 } },
+    { DEMO3D_COMMAND_SE_STOP, 543, { SEQ_SE_SW_KYUREON_02_02, 1 } },
+    { DEMO3D_COMMAND_SE_STOP, 549, { SEQ_SE_SW_KYUREON_02_08 } },
+    { DEMO3D_COMMAND_SE_PLAY, 553, { SEQ_SE_SW_KYUREON_02_05, 120, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 553, { SEQ_SE_SW_KYUREON_02_09, 120, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 602, { SEQ_SE_SW_KYUREON_02_06w, 95, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 687, { SEQ_SE_SW_KYUREON_02_07, 90, -1, -1, 1 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 790, { 1, 60, 0, 10 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 810, { SEQ_SE_SW_KYUREON_02_05, 120, 0, 50 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 810, { SEQ_SE_SW_KYUREON_02_06w, 95, 0, 50, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 810, { SEQ_SE_SW_KYUREON_02_07, 90, 0, 50, 1 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 850, { 1, 20, 10, 16 } },
+    { DEMO3D_COMMAND_SE_STOP, 870, { SEQ_SE_SW_KYUREON_02_05 } },
+    { DEMO3D_COMMAND_SE_STOP, 870, { SEQ_SE_SW_KYUREON_02_06w, 2 } },
+    { DEMO3D_COMMAND_SE_STOP, 870, { SEQ_SE_SW_KYUREON_02_07, 1 } },
+    { DEMO3D_COMMAND_END },
 };
 static const u16 sDemo3D21_FileIds4_0_0[] = { 178, 179, 177 };
 static const u16 sDemo3D16_FileIds2_0_0[] = { 2, 1, 3 };
 static const u16 sDemo3D21_FileIds1_0_0[] = { 22 };
-static const Demo3DCmd sDemo3D02_Cmds[] = {
-    { DEMO3D_CMD_SE_PLAY, 1, { SEQ_SE_VDEMO_01, 117 } },
-    { DEMO3D_CMD_SE_PLAY, 125, { SEQ_SE_VDEMO_03, 117, 0, -200, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 201, { SEQ_SE_FLD_78, 127, 0, 0, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 269, { SEQ_SE_DUMMY5 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 270, { 1, 30, 0, -16 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D02_Cmds[] = {
+    { DEMO3D_COMMAND_SE_PLAY, 1, { SEQ_SE_VDEMO_01, 117 } },
+    { DEMO3D_COMMAND_SE_PLAY, 125, { SEQ_SE_VDEMO_03, 117, 0, -200, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 201, { SEQ_SE_FLD_78, 127, 0, 0, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 269, { SEQ_SE_DUMMY5 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 270, { 1, 30, 0, -16 } },
+    { DEMO3D_COMMAND_END },
 };
 static const u16 sDemo3D12_FileIds0_0_0[] = { 455, 454 };
 static const Demo3DFiles sDemo3D12_Files0_0[] = { { sDemo3D12_FileIds0_0_0, NELEMS(sDemo3D12_FileIds0_0_0) } };
 static const u16 sDemo3D24_FileIds0_3_0[] = { 358, 360, 359, 357 };
 static const Demo3DFiles sDemo3D08_Files0_0[] = { { sDemo3D08_FileIds0_0_0, NELEMS(sDemo3D08_FileIds0_0_0) } };
-static const Demo3DCmd sDemo3D02_EndCmds[] = {
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D02_EndCmds[] = {
+    { DEMO3D_COMMAND_END },
 };
 static const u16 sDemo3D02_FileIds0_0_0[] = { 39, 40 };
 static const u16 sDemo3D13_FileIds1_0_3[] = { 434, 435, 432, 433, 436 };
@@ -132,17 +132,17 @@ static const u16 sDemo3D04_FileIds3_0_3[] = { 265, 267 };
 static const u16 sDemo3D14_FileIds1_0_4[] = { 429, 430, 428, 431 };
 static const u16 sDemo3D14_FileIds0_2_0[] = { 91, 92, 89, 90, 93 };
 static const u16 sDemo3D22_FileIds2_0_0[] = { 56, 57, 54, 55 };
-static const Demo3DCmd sDemo3D06_Cmds[] = {
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 0, { 1, 30, -16 } },
-    { DEMO3D_CMD_BGM_PLAY, 0, { SEQ_BGM_E_EPIROGUE } },
-    { DEMO3D_CMD_SE_PLAY, 1, { SEQ_SE_W245_BUCKL, 10 } },
-    { DEMO3D_CMD_SE_PLAY, 205, { SEQ_SE_FLD_167, 127, 0, 0, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 210, { SEQ_SE_FLD_169, 127, 0, 0, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 215, { SEQ_SE_FLD_167, 127, 0, 0, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 250, { SEQ_SE_END_03, 127 } },
-    { DEMO3D_CMD_BGM_FADE, 330, { 1, 30 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 330, { 1, 30, 0, -16 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D06_Cmds[] = {
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 0, { 1, 30, -16 } },
+    { DEMO3D_COMMAND_BGM_PLAY, 0, { SEQ_BGM_E_EPIROGUE } },
+    { DEMO3D_COMMAND_SE_PLAY, 1, { SEQ_SE_W245_BUCKL, 10 } },
+    { DEMO3D_COMMAND_SE_PLAY, 205, { SEQ_SE_FLD_167, 127, 0, 0, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 210, { SEQ_SE_FLD_169, 127, 0, 0, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 215, { SEQ_SE_FLD_167, 127, 0, 0, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 250, { SEQ_SE_END_03, 127 } },
+    { DEMO3D_COMMAND_BGM_FADE, 330, { 1, 30 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 330, { 1, 30, 0, -16 } },
+    { DEMO3D_COMMAND_END },
 };
 static const Demo3DFiles sDemo3D12_Files1_0[] = { { sDemo3D12_FileIds1_0_0, NELEMS(sDemo3D12_FileIds1_0_0) } };
 static const u16 sDemo3D20_FileIds4_0_0[] = { 147, 148, 145, 146, 149 };
@@ -156,9 +156,9 @@ static const u16 sDemo3D15_FileIds0_0_0[] = { 108, 109, 106, 107, 110 };
 static const u16 sDemo3D01_FileIds1_0_0[] = { 65, 64, 66 };
 static const u16 sDemo3D03_FileIds5_0_0[] = { 219, 220 };
 static const u16 sDemo3D15_FileIds0_1_0[] = { 118, 119, 116, 117, 120 };
-static const Demo3DCmd sDemo3D26_EndCmds[] = {
-    { DEMO3D_CMD_BGM_STOP, 0, { 0 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D26_EndCmds[] = {
+    { DEMO3D_COMMAND_BGM_STOP, 0, { 0 } },
+    { DEMO3D_COMMAND_END },
 };
 static const u16 sDemo3D23_FileIds1_0_4[] = { 398, 399, 396, 397 };
 static const u16 sDemo3D16_FileIds0_0_0[] = { 23 };
@@ -171,21 +171,21 @@ static const Demo3DFiles sDemo3D14_Files0_2[] = { { sDemo3D14_FileIds0_2_0, NELE
 static const u16 sDemo3D15_FileIds0_2_0[] = { 113, 114, 111, 112, 115 };
 static const u16 sDemo3D12_FileIds2_0_0[] = { 459, 460, 458 };
 static const Demo3DVariant sDemo3D08_Variants0[] = { { sDemo3D08_Files0_0, NELEMS(sDemo3D08_Files0_0) } };
-static const Demo3DCmd sDemo3D07_Cmds[] = {
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 0, { 1, 30, 16 } },
-    { DEMO3D_CMD_BGM_PLAY, 0, { SEQ_BGM_E_EPIROGUE_W } },
-    { DEMO3D_CMD_SE_PLAY, 5, { SEQ_SE_LCDEMO_02, 30, 0, -100, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 31, { SEQ_SE_LCDEMO_01, 30, 0, -100, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 65, { SEQ_SE_LCDEMO_02, 30, 0, -100, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 103, { SEQ_SE_LCDEMO_01, 30, 0, -100, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 139, { SEQ_SE_LCDEMO_02, 30, 0, -100, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 185, { SEQ_SE_END_04, 127 } },
-    { DEMO3D_CMD_SE_PLAY, 220, { SEQ_SE_END_06, 127, 0, 0, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 223, { SEQ_SE_END_05, 100, 0, -200 } },
-    { DEMO3D_CMD_SE_PLAY, 295, { SEQ_SE_END_07, 30, 0, 200, 1 } },
-    { DEMO3D_CMD_BGM_FADE, 390, { 1, 25 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 390, { 1, 30, 0, 16 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D07_Cmds[] = {
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 0, { 1, 30, 16 } },
+    { DEMO3D_COMMAND_BGM_PLAY, 0, { SEQ_BGM_E_EPIROGUE_W } },
+    { DEMO3D_COMMAND_SE_PLAY, 5, { SEQ_SE_LCDEMO_02, 30, 0, -100, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 31, { SEQ_SE_LCDEMO_01, 30, 0, -100, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 65, { SEQ_SE_LCDEMO_02, 30, 0, -100, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 103, { SEQ_SE_LCDEMO_01, 30, 0, -100, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 139, { SEQ_SE_LCDEMO_02, 30, 0, -100, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 185, { SEQ_SE_END_04, 127 } },
+    { DEMO3D_COMMAND_SE_PLAY, 220, { SEQ_SE_END_06, 127, 0, 0, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 223, { SEQ_SE_END_05, 100, 0, -200 } },
+    { DEMO3D_COMMAND_SE_PLAY, 295, { SEQ_SE_END_07, 30, 0, 200, 1 } },
+    { DEMO3D_COMMAND_BGM_FADE, 390, { 1, 25 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 390, { 1, 30, 0, 16 } },
+    { DEMO3D_COMMAND_END },
 };
 static const u16 sDemo3D03_FileIds2_2_0[] = { 208, 209, 207 };
 static const Demo3DFiles sDemo3D03_Files2_2[] = { { sDemo3D03_FileIds2_2_0, NELEMS(sDemo3D03_FileIds2_2_0) } };
@@ -202,18 +202,18 @@ static const Demo3DFiles sDemo3D03_Files5_0[] = {
     { sDemo3D03_FileIds5_0_4, NELEMS(sDemo3D03_FileIds5_0_4) },
 };
 static const u16 sDemo3D03_FileIds3_0_0[] = { 224, 223 };
-static const Demo3DCmd sDemo3D15_EndCmds[] = {
-    { DEMO3D_CMD_BGM_STOP, 0, { 0 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D15_EndCmds[] = {
+    { DEMO3D_COMMAND_BGM_STOP, 0, { 0 } },
+    { DEMO3D_COMMAND_END },
 };
 static const u16 sDemo3D15_FileIds1_0_1[] = { 411, 412, 410, 413 };
 static const u16 sDemo3D15_FileIds0_3_0[] = { 123, 124, 121, 122, 125 };
 static const u16 sDemo3D24_FileIds1_0_0[] = { 332, 333, 331 };
 static const u16 sDemo3D03_FileIds1_2_0[] = { 231, 245, 437 };
 static const u16 sDemo3D21_FileIds0_0_0[] = { 32 };
-static const Demo3DCmd sDemo3D05_EndCmds[] = {
-    { DEMO3D_CMD_BGM_STOP, 0, { 0 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D05_EndCmds[] = {
+    { DEMO3D_COMMAND_BGM_STOP, 0, { 0 } },
+    { DEMO3D_COMMAND_END },
 };
 static const u16 sDemo3D05_FileIds4_2_0[] = { 284, 283 };
 static const u16 sDemo3D01_FileIds0_0_0[] = { 59, 60, 58 };
@@ -242,21 +242,21 @@ static const u16 sDemo3D03_FileIds0_1_0[] = { 240, 247, 268 };
 static const u16 sDemo3D05_FileIds4_3_0[] = { 287, 283 };
 static const u16 sDemo3D05_FileIds1_0_4[] = { 295, 297 };
 static const u16 sDemo3D26_FileIds1_0_2[] = { 404, 405, 403 };
-static const Demo3DCmd sDemo3D25_Cmds[] = {
-    { DEMO3D_CMD_SE_PLAY, 30, { SEQ_SE_SW_AIRPLANE_02_R, 127, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 82, { SEQ_SE_SW_AIRPLANE_01, 102, -1, -1, 1 } },
-    { DEMO3D_CMD_BGM_FADE, 100, { 1, 160 } },
-    { DEMO3D_CMD_SE_PLAY, 281, { SEQ_SE_SW_AIRPLANE_03, 127, -1, -1, 2 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 330, { 1, 5, 0, -16 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 350, { 1, 5, -16 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 470, { 1, 30, 0, -16 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D25_Cmds[] = {
+    { DEMO3D_COMMAND_SE_PLAY, 30, { SEQ_SE_SW_AIRPLANE_02_R, 127, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 82, { SEQ_SE_SW_AIRPLANE_01, 102, -1, -1, 1 } },
+    { DEMO3D_COMMAND_BGM_FADE, 100, { 1, 160 } },
+    { DEMO3D_COMMAND_SE_PLAY, 281, { SEQ_SE_SW_AIRPLANE_03, 127, -1, -1, 2 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 330, { 1, 5, 0, -16 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 350, { 1, 5, -16 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 470, { 1, 30, 0, -16 } },
+    { DEMO3D_COMMAND_END },
 };
 static const u16 sDemo3D05_FileIds1_0_2[] = { 295, 298 };
 static const u16 sDemo3D01_FileIds2_0_0[] = { 68, 67, 69 };
-static const Demo3DCmd sDemo3D17_EndCmds[] = {
-    { DEMO3D_CMD_BGM_STOP, 0, { 0 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D17_EndCmds[] = {
+    { DEMO3D_COMMAND_BGM_STOP, 0, { 0 } },
+    { DEMO3D_COMMAND_END },
 };
 static const Demo3DSetup sDemo3D14_Setup = {
     94, 0xffff, ZONE_NUVEMA_TOWN,
@@ -272,36 +272,36 @@ static const Demo3DSetup sDemo3D14_Setup = {
 static const u16 sDemo3D05_FileIds3_2_0[] = { 279, 283 };
 static const Demo3DFiles sDemo3D05_Files2_0[] = { { sDemo3D05_FileIds2_0_0, NELEMS(sDemo3D05_FileIds2_0_0) } };
 static const u16 sDemo3D19_FileIds2_0_0[] = { 53, 51, 52 };
-static const Demo3DCmd sDemo3D18_Cmds[] = {
-    { DEMO3D_CMD_BGM_PLAY, DEMO3D_CMD_FRAME_START, { SEQ_BGM_SW_DEMO_UNION_02 } },
-    { DEMO3D_CMD_SE_PLAY, 47, { SEQ_SE_SW_KYUREON_02_10, 120, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 92, { SEQ_SE_SW_KYUREON_02_10, 120, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 237, { SEQ_SE_SW_KYUREON_02_01, 120, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 251, { SEQ_SE_SW_KYUREON_02_02, 120, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 282, { SEQ_SE_SW_KYUREON_02_03, 120, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 287, { SEQ_SE_SW_KYUREON_02_01, 120, 0, 37 } },
-    { DEMO3D_CMD_SE_STOP, 325, { SEQ_SE_SW_KYUREON_02_01 } },
-    { DEMO3D_CMD_SE_PLAY, 326, { SEQ_SE_SW_KYUREON_02_04, 120, -1, -1 } },
-    { DEMO3D_CMD_FLASH, 439, { 1, 0, 16, 0, 3, 3 } },
-    { DEMO3D_CMD_SE_PLAY, 462, { SEQ_SE_SW_KYUREON_02_08, 120, -1, -1 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 472, { SEQ_SE_SW_KYUREON_02_03, 120, 0, 44, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 498, { SEQ_SE_SW_KYUREON_02_02, 120, 0, 44, 1 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 511, { SEQ_SE_SW_KYUREON_02_08, 120, 0, 37 } },
-    { DEMO3D_CMD_SE_STOP, 543, { SEQ_SE_SW_KYUREON_02_03, 2 } },
-    { DEMO3D_CMD_SE_STOP, 543, { SEQ_SE_SW_KYUREON_02_02, 1 } },
-    { DEMO3D_CMD_SE_STOP, 549, { SEQ_SE_SW_KYUREON_02_08 } },
-    { DEMO3D_CMD_SE_PLAY, 553, { SEQ_SE_SW_KYUREON_02_05, 110, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 553, { SEQ_SE_SW_KYUREON_02_09, 120, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 602, { SEQ_SE_SW_KYUREON_02_06, 60, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 687, { SEQ_SE_SW_KYUREON_02_07, 80, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 810, { SEQ_SE_SW_KYUREON_02_05, 110, 0, 50 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 810, { SEQ_SE_SW_KYUREON_02_06, 60, 0, 50, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 810, { SEQ_SE_SW_KYUREON_02_07, 80, 0, 50, 1 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 815, { 1, 48, 0, 16 } },
-    { DEMO3D_CMD_SE_STOP, 870, { SEQ_SE_SW_KYUREON_02_05 } },
-    { DEMO3D_CMD_SE_STOP, 870, { SEQ_SE_SW_KYUREON_02_06, 2 } },
-    { DEMO3D_CMD_SE_STOP, 870, { SEQ_SE_SW_KYUREON_02_07, 1 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D18_Cmds[] = {
+    { DEMO3D_COMMAND_BGM_PLAY, DEMO3D_COMMAND_FRAME_START, { SEQ_BGM_SW_DEMO_UNION_02 } },
+    { DEMO3D_COMMAND_SE_PLAY, 47, { SEQ_SE_SW_KYUREON_02_10, 120, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 92, { SEQ_SE_SW_KYUREON_02_10, 120, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 237, { SEQ_SE_SW_KYUREON_02_01, 120, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 251, { SEQ_SE_SW_KYUREON_02_02, 120, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 282, { SEQ_SE_SW_KYUREON_02_03, 120, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 287, { SEQ_SE_SW_KYUREON_02_01, 120, 0, 37 } },
+    { DEMO3D_COMMAND_SE_STOP, 325, { SEQ_SE_SW_KYUREON_02_01 } },
+    { DEMO3D_COMMAND_SE_PLAY, 326, { SEQ_SE_SW_KYUREON_02_04, 120, -1, -1 } },
+    { DEMO3D_COMMAND_FLASH, 439, { 1, 0, 16, 0, 3, 3 } },
+    { DEMO3D_COMMAND_SE_PLAY, 462, { SEQ_SE_SW_KYUREON_02_08, 120, -1, -1 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 472, { SEQ_SE_SW_KYUREON_02_03, 120, 0, 44, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 498, { SEQ_SE_SW_KYUREON_02_02, 120, 0, 44, 1 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 511, { SEQ_SE_SW_KYUREON_02_08, 120, 0, 37 } },
+    { DEMO3D_COMMAND_SE_STOP, 543, { SEQ_SE_SW_KYUREON_02_03, 2 } },
+    { DEMO3D_COMMAND_SE_STOP, 543, { SEQ_SE_SW_KYUREON_02_02, 1 } },
+    { DEMO3D_COMMAND_SE_STOP, 549, { SEQ_SE_SW_KYUREON_02_08 } },
+    { DEMO3D_COMMAND_SE_PLAY, 553, { SEQ_SE_SW_KYUREON_02_05, 110, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 553, { SEQ_SE_SW_KYUREON_02_09, 120, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 602, { SEQ_SE_SW_KYUREON_02_06, 60, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 687, { SEQ_SE_SW_KYUREON_02_07, 80, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 810, { SEQ_SE_SW_KYUREON_02_05, 110, 0, 50 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 810, { SEQ_SE_SW_KYUREON_02_06, 60, 0, 50, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 810, { SEQ_SE_SW_KYUREON_02_07, 80, 0, 50, 1 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 815, { 1, 48, 0, 16 } },
+    { DEMO3D_COMMAND_SE_STOP, 870, { SEQ_SE_SW_KYUREON_02_05 } },
+    { DEMO3D_COMMAND_SE_STOP, 870, { SEQ_SE_SW_KYUREON_02_06, 2 } },
+    { DEMO3D_COMMAND_SE_STOP, 870, { SEQ_SE_SW_KYUREON_02_07, 1 } },
+    { DEMO3D_COMMAND_END },
 };
 static const Demo3DFiles sDemo3D24_Files1_0[] = { { sDemo3D24_FileIds1_0_0, NELEMS(sDemo3D24_FileIds1_0_0) } };
 static const u16 sDemo3D21_FileIds2_0_0[] = { 13, 12 };
@@ -321,9 +321,9 @@ static const u16 sDemo3D03_FileIds4_0_0[] = { 226, 225 };
 static const u16 sDemo3D06_FileIds1_0_0[] = { 186, 188, 187, 184, 185 };
 static const u16 sDemo3D01_FileIds4_0_0[] = { 73 };
 static const Demo3DFiles sDemo3D01_Files5_0[] = { { sDemo3D01_FileIds5_0_0, NELEMS(sDemo3D01_FileIds5_0_0) } };
-static const Demo3DCmd sDemo3D22_EndCmds[] = {
-    { DEMO3D_CMD_BGM_STOP, 0, { 0 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D22_EndCmds[] = {
+    { DEMO3D_COMMAND_BGM_STOP, 0, { 0 } },
+    { DEMO3D_COMMAND_END },
 };
 static const u16 sDemo3D23_FileIds0_0_0[] = { 439, 440, 438 };
 static const u16 sDemo3D03_FileIds1_14_0[] = { 241, 248, 437 };
@@ -338,9 +338,9 @@ static const u16 sDemo3D23_FileIds1_0_3[] = { 398, 399, 396, 397 };
 static const u16 sDemo3D24_FileIds0_0_0[] = { 350, 352, 351, 349 };
 static const Demo3DFiles sDemo3D20_Files3_0[] = { { sDemo3D20_FileIds3_0_0, NELEMS(sDemo3D20_FileIds3_0_0) } };
 static const u16 sDemo3D20_FileIds0_0_0[] = { 10, 9, 11 };
-static const Demo3DCmd sDemo3D08_EndCmds[] = {
-    { DEMO3D_CMD_BGM_STOP, 0, { 0 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D08_EndCmds[] = {
+    { DEMO3D_COMMAND_BGM_STOP, 0, { 0 } },
+    { DEMO3D_COMMAND_END },
 };
 static const u16 sDemo3D25_FileIds1_0_4[] = { 363, 372 };
 static const Demo3DFiles sDemo3D21_Files2_0[] = { { sDemo3D21_FileIds2_0_0, NELEMS(sDemo3D21_FileIds2_0_0) } };
@@ -361,12 +361,12 @@ static const Demo3DSetup sDemo3D15_Setup = {
 static const u16 sDemo3D04_FileIds3_0_0[] = { 265, 266 };
 static const u16 sDemo3D05_FileIds6_0_0[] = { 270, 269 };
 static const Demo3DFiles sDemo3D21_Files3_0[] = { { sDemo3D21_FileIds3_0_0, NELEMS(sDemo3D21_FileIds3_0_0) } };
-static const Demo3DCmd sDemo3D03_Cmds[] = {
-    { DEMO3D_CMD_MESSAGE, 180, { TEXT_BANK_DEMO3D_03, 0, 3, 180, 2, 19, 28, 4 } },
-    { DEMO3D_CMD_MESSAGE, 460, { TEXT_BANK_DEMO3D_03, 1, 3, 180, 2, 19, 28, 4 } },
-    { DEMO3D_CMD_MESSAGE, 760, { TEXT_BANK_DEMO3D_03, 2, 3, 180, 2, 19, 28, 4 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 990, { 1, 60, 0, -16 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D03_Cmds[] = {
+    { DEMO3D_COMMAND_MESSAGE, 180, { TEXT_BANK_DEMO3D_03, 0, 3, 180, 2, 19, 28, 4 } },
+    { DEMO3D_COMMAND_MESSAGE, 460, { TEXT_BANK_DEMO3D_03, 1, 3, 180, 2, 19, 28, 4 } },
+    { DEMO3D_COMMAND_MESSAGE, 760, { TEXT_BANK_DEMO3D_03, 2, 3, 180, 2, 19, 28, 4 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 990, { 1, 60, 0, -16 } },
+    { DEMO3D_COMMAND_END },
 };
 static const u16 sDemo3D03_FileIds1_6_0[] = { 235, 245, 437 };
 static const Demo3DSetup sDemo3D24_Setup = {
@@ -402,51 +402,51 @@ static const Demo3DSetup sDemo3D21_Setup = {
     { 0, 0, 0, 0, 0, 0, 0, 0 },
     FALSE, 60, TRUE, 0,
 };
-static const Demo3DCmd sDemo3D18_EndCmds[] = {
-    { DEMO3D_CMD_BGM_STOP, 0, { 0 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D18_EndCmds[] = {
+    { DEMO3D_COMMAND_BGM_STOP, 0, { 0 } },
+    { DEMO3D_COMMAND_END },
 };
 static const u16 sDemo3D15_FileIds1_0_2[] = { 420, 421, 419, 422 };
 static const Demo3DFiles sDemo3D17_Files1_0[] = { { sDemo3D17_FileIds1_0_0, NELEMS(sDemo3D17_FileIds1_0_0) } };
-static const Demo3DCmd sDemo3D09_EndCmds[] = {
-    { DEMO3D_CMD_BGM_STOP, 0, { 0 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D09_EndCmds[] = {
+    { DEMO3D_COMMAND_BGM_STOP, 0, { 0 } },
+    { DEMO3D_COMMAND_END },
 };
 static const u16 sDemo3D26_FileIds1_0_0[] = { 401, 402, 400 };
-static const Demo3DCmd sDemo3D22_Cmds[] = {
-    { DEMO3D_CMD_BGM_PLAY, DEMO3D_CMD_FRAME_START, { SEQ_BGM_SW_DEMO_UNION_03W } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 1, { 1, 19, 16, 16 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 20, { 1, 30, 16 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 115, { 1, 5, 0, 12 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 120, { 1, 24, 12 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 205, { 1, 5, 0, 12 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 210, { 1, 24, 12 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 295, { 1, 5, 0, 12 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 300, { 1, 24, 12 } },
-    { DEMO3D_CMD_SE_PLAY, 386, { SEQ_SE_MEET_04, 80, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 504, { SEQ_SE_MEET_04, 80, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 601, { SEQ_SE_SW_KYUREON_03_03, 127, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 639, { SEQ_SE_SW_KYUREON_03_04, 127, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 660, { SEQ_SE_SW_KYUREON_03_05, 127, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 682, { SEQ_SE_SW_KYUREON_03_06w, 90, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 682, { SEQ_SE_SW_KYUREON_03_07w, 90, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 861, { SEQ_SE_SW_KYUREON_03_06w, 90, 90, 1, 1 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 861, { SEQ_SE_SW_KYUREON_03_07w, 90, 90, 1, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 950, { SEQ_SE_SW_KYUREON_03_06w, 90, 0, 60, 1 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 950, { SEQ_SE_SW_KYUREON_03_07w, 90, 0, 60, 2 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 980, { 1, 30, 0, -16 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D22_Cmds[] = {
+    { DEMO3D_COMMAND_BGM_PLAY, DEMO3D_COMMAND_FRAME_START, { SEQ_BGM_SW_DEMO_UNION_03W } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 1, { 1, 19, 16, 16 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 20, { 1, 30, 16 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 115, { 1, 5, 0, 12 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 120, { 1, 24, 12 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 205, { 1, 5, 0, 12 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 210, { 1, 24, 12 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 295, { 1, 5, 0, 12 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 300, { 1, 24, 12 } },
+    { DEMO3D_COMMAND_SE_PLAY, 386, { SEQ_SE_MEET_04, 80, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 504, { SEQ_SE_MEET_04, 80, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 601, { SEQ_SE_SW_KYUREON_03_03, 127, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 639, { SEQ_SE_SW_KYUREON_03_04, 127, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 660, { SEQ_SE_SW_KYUREON_03_05, 127, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 682, { SEQ_SE_SW_KYUREON_03_06w, 90, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 682, { SEQ_SE_SW_KYUREON_03_07w, 90, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 861, { SEQ_SE_SW_KYUREON_03_06w, 90, 90, 1, 1 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 861, { SEQ_SE_SW_KYUREON_03_07w, 90, 90, 1, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 950, { SEQ_SE_SW_KYUREON_03_06w, 90, 0, 60, 1 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 950, { SEQ_SE_SW_KYUREON_03_07w, 90, 0, 60, 2 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 980, { 1, 30, 0, -16 } },
+    { DEMO3D_COMMAND_END },
 };
 static const Demo3DVariant sDemo3D21_Variants2[] = { { sDemo3D21_Files2_0, NELEMS(sDemo3D21_Files2_0) } };
 static const Demo3DFiles sDemo3D12_Files2_0[] = { { sDemo3D12_FileIds2_0_0, NELEMS(sDemo3D12_FileIds2_0_0) } };
 static const Demo3DVariant sDemo3D21_Variants3[] = { { sDemo3D21_Files3_0, NELEMS(sDemo3D21_Files3_0) } };
 static const Demo3DVariant sDemo3D01_Variants6[] = { { sDemo3D01_Files6_0, NELEMS(sDemo3D01_Files6_0) } };
-static const Demo3DCmd sDemo3D04_Cmds[] = {
-    { DEMO3D_CMD_SE_PLAY, 0, { SEQ_SE_VDEMO_01, 127 } },
-    { DEMO3D_CMD_SE_PLAY, 75, { SEQ_SE_VDEMO_02, 100, 0, 0, 1 } },
-    { DEMO3D_CMD_SE_STOP, 130, { SEQ_SE_VDEMO_01 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 130, { 1, 20, 0, -16 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D04_Cmds[] = {
+    { DEMO3D_COMMAND_SE_PLAY, 0, { SEQ_SE_VDEMO_01, 127 } },
+    { DEMO3D_COMMAND_SE_PLAY, 75, { SEQ_SE_VDEMO_02, 100, 0, 0, 1 } },
+    { DEMO3D_COMMAND_SE_STOP, 130, { SEQ_SE_VDEMO_01 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 130, { 1, 20, 0, -16 } },
+    { DEMO3D_COMMAND_END },
 };
 static const u16 sDemo3D03_FileIds1_7_0[] = { 228, 248, 437 };
 static const Demo3DFiles sDemo3D06_Files1_0[] = { { sDemo3D06_FileIds1_0_0, NELEMS(sDemo3D06_FileIds1_0_0) } };
@@ -470,45 +470,45 @@ static const u16 sDemo3D20_FileIds2_0_0[] = { 29, 30, 31 };
 static const Demo3DVariant sDemo3D17_Variants2[] = { { sDemo3D17_Files2_0, NELEMS(sDemo3D17_Files2_0) } };
 static const u16 sDemo3D18_FileIds3_0_0[] = { 137, 138, 135, 136, 139 };
 static const u16 sDemo3D19_FileIds4_0_0[] = { 169, 170, 168, 171 };
-static const Demo3DCmd sDemo3D13_Cmds[] = {
-    { DEMO3D_CMD_BGM_PLAY, DEMO3D_CMD_FRAME_START, { SEQ_BGM_SW_DEMO_FRIGATE } },
-    { DEMO3D_CMD_SE_PLAY, 1, { SEQ_SE_SW_FRIGATE_01, 40, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 1, { SEQ_SE_SW_FRIGATE_02, 40, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 1, { SEQ_SE_SW_FRIGATE_03, 40, -1, -1, 2 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 255, { 1, 5, 0, 16 } },
-    { DEMO3D_CMD_SE_PLAY, 255, { SEQ_SE_SW_FRIGATE_04, 127, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 255, { SEQ_SE_SW_FRIGATE_05, 127, -1, -1, 1 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 265, { 1, 5, 16 } },
-    { DEMO3D_CMD_SE_PLAY, 268, { SEQ_SE_SW_FRIGATE_06, 127, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 268, { SEQ_SE_SW_FRIGATE_08, 127, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 285, { SEQ_SE_SW_FRIGATE_07, 127, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 501, { SEQ_SE_SW_FRIGATE_09, 127, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 501, { SEQ_SE_SW_FRIGATE_10, 127, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 551, { SEQ_SE_SW_FRIGATE_11, 127, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 551, { SEQ_SE_SW_FRIGATE_12, 127, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 650, { SEQ_SE_SW_FRIGATE_13, 127, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 650, { SEQ_SE_SW_FRIGATE_14, 127, -1, -1 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 710, { 1, 1, 0, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 711, { SEQ_SE_SW_FRIGATE_15, 127, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 711, { SEQ_SE_SW_FRIGATE_16, 127, -1, -1, 2 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 740, { 1, 1, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 800, { SEQ_SE_SW_FRIGATE_16, 127, 0, 115, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 801, { SEQ_SE_SW_FRIGATE_17, 127, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_STOP, 918, { SEQ_SE_SW_FRIGATE_16, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 930, { SEQ_SE_SW_FRIGATE_18, 127, -1, -1 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 930, { 1, 5, 0, 13 } },
-    { DEMO3D_CMD_SE_PLAY, 942, { SEQ_SE_SW_SOURYUCITY_02, 100, -1, -1, 1 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 945, { 1, 5, 13 } },
-    { DEMO3D_CMD_SE_PLAY, 948, { SEQ_SE_SW_FRIGATE_16, 80, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 950, { SEQ_SE_SW_FRIGATE_16, 80, 50, 70, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 1040, { SEQ_SE_SW_SOURYUCITY_02, 100, 80, 1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 1041, { SEQ_SE_SW_FRIGATE_16, 50, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 1041, { SEQ_SE_SW_FRIGATE_16, 50, 127, 170, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 1041, { SEQ_SE_SW_SOURYUCITY_02, 80, 127, 170, 1 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 1200, { 1, 60, 0, -16 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 1230, { SEQ_SE_SW_FRIGATE_16, 127, 0, 30, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 1230, { SEQ_SE_SW_SOURYUCITY_02, 127, 0, 30, 1 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D13_Cmds[] = {
+    { DEMO3D_COMMAND_BGM_PLAY, DEMO3D_COMMAND_FRAME_START, { SEQ_BGM_SW_DEMO_FRIGATE } },
+    { DEMO3D_COMMAND_SE_PLAY, 1, { SEQ_SE_SW_FRIGATE_01, 40, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1, { SEQ_SE_SW_FRIGATE_02, 40, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1, { SEQ_SE_SW_FRIGATE_03, 40, -1, -1, 2 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 255, { 1, 5, 0, 16 } },
+    { DEMO3D_COMMAND_SE_PLAY, 255, { SEQ_SE_SW_FRIGATE_04, 127, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 255, { SEQ_SE_SW_FRIGATE_05, 127, -1, -1, 1 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 265, { 1, 5, 16 } },
+    { DEMO3D_COMMAND_SE_PLAY, 268, { SEQ_SE_SW_FRIGATE_06, 127, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 268, { SEQ_SE_SW_FRIGATE_08, 127, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 285, { SEQ_SE_SW_FRIGATE_07, 127, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 501, { SEQ_SE_SW_FRIGATE_09, 127, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 501, { SEQ_SE_SW_FRIGATE_10, 127, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 551, { SEQ_SE_SW_FRIGATE_11, 127, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 551, { SEQ_SE_SW_FRIGATE_12, 127, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 650, { SEQ_SE_SW_FRIGATE_13, 127, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 650, { SEQ_SE_SW_FRIGATE_14, 127, -1, -1 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 710, { 1, 1, 0, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 711, { SEQ_SE_SW_FRIGATE_15, 127, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 711, { SEQ_SE_SW_FRIGATE_16, 127, -1, -1, 2 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 740, { 1, 1, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 800, { SEQ_SE_SW_FRIGATE_16, 127, 0, 115, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 801, { SEQ_SE_SW_FRIGATE_17, 127, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_STOP, 918, { SEQ_SE_SW_FRIGATE_16, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 930, { SEQ_SE_SW_FRIGATE_18, 127, -1, -1 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 930, { 1, 5, 0, 13 } },
+    { DEMO3D_COMMAND_SE_PLAY, 942, { SEQ_SE_SW_SOURYUCITY_02, 100, -1, -1, 1 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 945, { 1, 5, 13 } },
+    { DEMO3D_COMMAND_SE_PLAY, 948, { SEQ_SE_SW_FRIGATE_16, 80, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 950, { SEQ_SE_SW_FRIGATE_16, 80, 50, 70, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 1040, { SEQ_SE_SW_SOURYUCITY_02, 100, 80, 1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1041, { SEQ_SE_SW_FRIGATE_16, 50, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 1041, { SEQ_SE_SW_FRIGATE_16, 50, 127, 170, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 1041, { SEQ_SE_SW_SOURYUCITY_02, 80, 127, 170, 1 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 1200, { 1, 60, 0, -16 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 1230, { SEQ_SE_SW_FRIGATE_16, 127, 0, 30, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 1230, { SEQ_SE_SW_SOURYUCITY_02, 127, 0, 30, 1 } },
+    { DEMO3D_COMMAND_END },
 };
 static const u16 sDemo3D24_FileIds2_0_4[] = { 335, 344 };
 static const Demo3DFiles sDemo3D07_Files1_0[] = { { sDemo3D07_FileIds1_0_0, NELEMS(sDemo3D07_FileIds1_0_0) } };
@@ -540,16 +540,16 @@ static const Demo3DFiles sDemo3D08_Files2_0[] = { { sDemo3D08_FileIds2_0_0, NELE
 static const u16 sDemo3D10_FileIds1_0_0[] = { 465, 466, 464 };
 static const u16 sDemo3D03_FileIds1_10_0[] = { 238, 250, 437 };
 static const u16 sDemo3D03_FileIds1_13_0[] = { 242, 248, 437 };
-static const Demo3DCmd sDemo3D11_Cmds[] = {
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 701, { 1, 20, 16 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D11_Cmds[] = {
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 701, { 1, 20, 16 } },
+    { DEMO3D_COMMAND_END },
 };
 static const Demo3DVariant sDemo3D12_Variants0[] = { { sDemo3D12_Files0_0, NELEMS(sDemo3D12_Files0_0) } };
 static const Demo3DFiles sDemo3D18_Files2_0[] = { { sDemo3D18_FileIds2_0_0, NELEMS(sDemo3D18_FileIds2_0_0) } };
 static const u16 sDemo3D18_FileIds4_0_0[] = { 166, 167, 165 };
 static const Demo3DFiles sDemo3D19_Files0_0[] = { { sDemo3D19_FileIds0_0_0, NELEMS(sDemo3D19_FileIds0_0_0) } };
-static const Demo3DCmd sDemo3D10_EndCmds[] = {
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D10_EndCmds[] = {
+    { DEMO3D_COMMAND_END },
 };
 static const u16 sDemo3D17_FileIds3_0_0[] = { 17, 18 };
 static const Demo3DSetup sDemo3D18_Setup = {
@@ -582,14 +582,14 @@ static const Demo3DSetup sDemo3D08_Setup = {
 static const Demo3DFiles sDemo3D22_Files2_0[] = { { sDemo3D22_FileIds2_0_0, NELEMS(sDemo3D22_FileIds2_0_0) } };
 static const u16 sDemo3D24_FileIds2_0_1[] = { 335, 339, 337 };
 static const u16 sDemo3D13_FileIds1_0_4[] = { 434, 435, 432, 433, 436 };
-static const Demo3DCmd sDemo3D23_EndCmds[] = {
-    { DEMO3D_CMD_BGM_STOP, 0, { 0 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D23_EndCmds[] = {
+    { DEMO3D_COMMAND_BGM_STOP, 0, { 0 } },
+    { DEMO3D_COMMAND_END },
 };
 static const Demo3DFiles sDemo3D10_Files0_0[] = { { sDemo3D10_FileIds0_0_0, NELEMS(sDemo3D10_FileIds0_0_0) } };
-static const Demo3DCmd sDemo3D01_EndCmds[] = {
-    { DEMO3D_CMD_SE_STOP, 0, { SEQ_SE_FLD_79, -1 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D01_EndCmds[] = {
+    { DEMO3D_COMMAND_SE_STOP, 0, { SEQ_SE_FLD_79, -1 } },
+    { DEMO3D_COMMAND_END },
 };
 static const u16 sDemo3D25_FileIds1_0_3[] = { 363, 372 };
 static const u16 sDemo3D05_FileIds5_1_0[] = { 276, 275 };
@@ -597,64 +597,64 @@ static const u16 sDemo3D19_FileIds1_0_0[] = { 36, 38, 37, 34, 35 };
 static const Demo3DFiles sDemo3D22_Files3_0[] = { { sDemo3D22_FileIds3_0_0, NELEMS(sDemo3D22_FileIds3_0_0) } };
 static const Demo3DFiles sDemo3D10_Files1_0[] = { { sDemo3D10_FileIds1_0_0, NELEMS(sDemo3D10_FileIds1_0_0) } };
 static const u16 sDemo3D11_FileIds1_0_0[] = { 449, 448 };
-static const Demo3DCmd sDemo3D11_EndCmds[] = {
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D11_EndCmds[] = {
+    { DEMO3D_COMMAND_END },
 };
-static const Demo3DCmd sDemo3D17_Cmds[] = {
-    { DEMO3D_CMD_BGM_PLAY, DEMO3D_CMD_FRAME_START, { SEQ_BGM_SW_DEMO_UNION_01 } },
-    { DEMO3D_CMD_SE_PLAY, 40, { SEQ_SE_SW_KYUREON_01_01, 120, -1, -1 } },
-    { DEMO3D_CMD_CAMERA, 89, { 57344, 57344, 75, -65 } },
-    { DEMO3D_CMD_SE_PLAY, 93, { SEQ_SE_SW_KYUREON_01_01b, 120, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 149, { SEQ_SE_SW_KYUREON_01_02a, 120, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 149, { SEQ_SE_SW_KYUREON_01_02b, 120, -1, -1, 2 } },
-    { DEMO3D_CMD_CAMERA, 180, { 110592, 110592, 149, -142 } },
-    { DEMO3D_CMD_SE_PLAY, 181, { SEQ_SE_SW_KYUREON_01_03, 120, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 185, { SEQ_SE_SW_KYUREON_01_04, 120, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 215, { SEQ_SE_SW_KYUREON_01_05, 120, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 215, { SEQ_SE_SW_KYUREON_01_14b, 120, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 268, { SEQ_SE_SW_KYUREON_01_15, 120, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 270, { SEQ_SE_SW_KYUREON_01_02a, 120, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 274, { SEQ_SE_SW_KYUREON_01_15, 120, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 276, { SEQ_SE_SW_KYUREON_01_02a, 120, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 339, { SEQ_SE_SW_KYUREON_01_06, 120, -1, -1 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 360, { SEQ_SE_SW_KYUREON_01_06, 120, 0, 49 } },
-    { DEMO3D_CMD_SE_PLAY, 375, { SEQ_SE_SW_KYUREON_01_05, 120, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 409, { SEQ_SE_SW_KYUREON_01_07, 120, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_STOP, 410, { SEQ_SE_SW_KYUREON_01_06 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 435, { SEQ_SE_SW_KYUREON_01_07, 120, 0, 45, 1 } },
-    { DEMO3D_CMD_SE_STOP, 481, { SEQ_SE_SW_KYUREON_01_07, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 505, { SEQ_SE_SW_KYUREON_01_16, 120, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 515, { SEQ_SE_SW_KYUREON_01_02a, 120, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 515, { SEQ_SE_SW_KYUREON_01_02b, 120, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 565, { SEQ_SE_SW_KYUREON_01_07b, 120, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 577, { SEQ_SE_SW_KYUREON_01_07b, 120, 0, 44, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 621, { SEQ_SE_SW_KYUREON_01_07b, 120, -1, -1 } },
-    { DEMO3D_CMD_SE_STOP, 622, { SEQ_SE_SW_KYUREON_01_07b, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 659, { SEQ_SE_SW_KYUREON_01_08, 120, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 659, { SEQ_SE_SW_KYUREON_01_09, 1, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 659, { SEQ_SE_SW_KYUREON_01_09, 1, 120, 30, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 660, { SEQ_SE_SW_KYUREON_01_07b, 120, 0, 50 } },
-    { DEMO3D_CMD_FLASH, 675, { 1, 0, 12, 0, 25, 10 } },
-    { DEMO3D_CMD_SE_PLAY, 707, { SEQ_SE_SW_KYUREON_01_10, 120, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_STOP, 711, { SEQ_SE_SW_KYUREON_01_07b } },
-    { DEMO3D_CMD_FLASH, 760, { 1, 0, 16, 0, 20, 30 } },
-    { DEMO3D_CMD_SE_PLAY, 792, { SEQ_SE_SW_KYUREON_01_16, 120, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 819, { SEQ_SE_SW_KYUREON_01_11, 120, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 884, { SEQ_SE_SW_KYUREON_01_12, 90, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 885, { SEQ_SE_SW_KYUREON_01_11, 120, 0, 110 } },
-    { DEMO3D_CMD_SE_PLAY, 942, { SEQ_SE_SW_KYUREON_01_13, 90, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 945, { SEQ_SE_SW_KYUREON_01_12, 90, 0, 100, 1 } },
-    { DEMO3D_CMD_SE_STOP, 996, { SEQ_SE_SW_KYUREON_01_11 } },
-    { DEMO3D_CMD_SE_STOP, 1046, { SEQ_SE_SW_KYUREON_01_12, 1 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 1050, { 1, 50, 0, -16 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D17_Cmds[] = {
+    { DEMO3D_COMMAND_BGM_PLAY, DEMO3D_COMMAND_FRAME_START, { SEQ_BGM_SW_DEMO_UNION_01 } },
+    { DEMO3D_COMMAND_SE_PLAY, 40, { SEQ_SE_SW_KYUREON_01_01, 120, -1, -1 } },
+    { DEMO3D_COMMAND_CAMERA, 89, { 57344, 57344, 75, -65 } },
+    { DEMO3D_COMMAND_SE_PLAY, 93, { SEQ_SE_SW_KYUREON_01_01b, 120, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 149, { SEQ_SE_SW_KYUREON_01_02a, 120, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 149, { SEQ_SE_SW_KYUREON_01_02b, 120, -1, -1, 2 } },
+    { DEMO3D_COMMAND_CAMERA, 180, { 110592, 110592, 149, -142 } },
+    { DEMO3D_COMMAND_SE_PLAY, 181, { SEQ_SE_SW_KYUREON_01_03, 120, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 185, { SEQ_SE_SW_KYUREON_01_04, 120, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 215, { SEQ_SE_SW_KYUREON_01_05, 120, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 215, { SEQ_SE_SW_KYUREON_01_14b, 120, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 268, { SEQ_SE_SW_KYUREON_01_15, 120, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 270, { SEQ_SE_SW_KYUREON_01_02a, 120, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 274, { SEQ_SE_SW_KYUREON_01_15, 120, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 276, { SEQ_SE_SW_KYUREON_01_02a, 120, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 339, { SEQ_SE_SW_KYUREON_01_06, 120, -1, -1 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 360, { SEQ_SE_SW_KYUREON_01_06, 120, 0, 49 } },
+    { DEMO3D_COMMAND_SE_PLAY, 375, { SEQ_SE_SW_KYUREON_01_05, 120, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 409, { SEQ_SE_SW_KYUREON_01_07, 120, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_STOP, 410, { SEQ_SE_SW_KYUREON_01_06 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 435, { SEQ_SE_SW_KYUREON_01_07, 120, 0, 45, 1 } },
+    { DEMO3D_COMMAND_SE_STOP, 481, { SEQ_SE_SW_KYUREON_01_07, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 505, { SEQ_SE_SW_KYUREON_01_16, 120, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 515, { SEQ_SE_SW_KYUREON_01_02a, 120, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 515, { SEQ_SE_SW_KYUREON_01_02b, 120, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 565, { SEQ_SE_SW_KYUREON_01_07b, 120, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 577, { SEQ_SE_SW_KYUREON_01_07b, 120, 0, 44, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 621, { SEQ_SE_SW_KYUREON_01_07b, 120, -1, -1 } },
+    { DEMO3D_COMMAND_SE_STOP, 622, { SEQ_SE_SW_KYUREON_01_07b, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 659, { SEQ_SE_SW_KYUREON_01_08, 120, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 659, { SEQ_SE_SW_KYUREON_01_09, 1, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 659, { SEQ_SE_SW_KYUREON_01_09, 1, 120, 30, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 660, { SEQ_SE_SW_KYUREON_01_07b, 120, 0, 50 } },
+    { DEMO3D_COMMAND_FLASH, 675, { 1, 0, 12, 0, 25, 10 } },
+    { DEMO3D_COMMAND_SE_PLAY, 707, { SEQ_SE_SW_KYUREON_01_10, 120, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_STOP, 711, { SEQ_SE_SW_KYUREON_01_07b } },
+    { DEMO3D_COMMAND_FLASH, 760, { 1, 0, 16, 0, 20, 30 } },
+    { DEMO3D_COMMAND_SE_PLAY, 792, { SEQ_SE_SW_KYUREON_01_16, 120, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 819, { SEQ_SE_SW_KYUREON_01_11, 120, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 884, { SEQ_SE_SW_KYUREON_01_12, 90, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 885, { SEQ_SE_SW_KYUREON_01_11, 120, 0, 110 } },
+    { DEMO3D_COMMAND_SE_PLAY, 942, { SEQ_SE_SW_KYUREON_01_13, 90, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 945, { SEQ_SE_SW_KYUREON_01_12, 90, 0, 100, 1 } },
+    { DEMO3D_COMMAND_SE_STOP, 996, { SEQ_SE_SW_KYUREON_01_11 } },
+    { DEMO3D_COMMAND_SE_STOP, 1046, { SEQ_SE_SW_KYUREON_01_12, 1 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 1050, { 1, 50, 0, -16 } },
+    { DEMO3D_COMMAND_END },
 };
-static const Demo3DCmd sDemo3D10_Cmds[] = {
-    { DEMO3D_CMD_SE_PLAY, 1, { SEQ_SE_VDEMO_01, 100 } },
-    { DEMO3D_CMD_SE_PLAY, 160, { SEQ_SE_VDEMO_02, 100, 0, -300, 1 } },
-    { DEMO3D_CMD_SE_STOP, 179, { SEQ_SE_VDEMO_01 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 210, { 1, 30, 0, -16 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D10_Cmds[] = {
+    { DEMO3D_COMMAND_SE_PLAY, 1, { SEQ_SE_VDEMO_01, 100 } },
+    { DEMO3D_COMMAND_SE_PLAY, 160, { SEQ_SE_VDEMO_02, 100, 0, -300, 1 } },
+    { DEMO3D_COMMAND_SE_STOP, 179, { SEQ_SE_VDEMO_01 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 210, { 1, 30, 0, -16 } },
+    { DEMO3D_COMMAND_END },
 };
 static const Demo3DVariant sDemo3D10_Variants0[] = { { sDemo3D10_Files0_0, NELEMS(sDemo3D10_Files0_0) } };
 static const Demo3DVariant sDemo3D10_Variants1[] = { { sDemo3D10_Files1_0, NELEMS(sDemo3D10_Files1_0) } };
@@ -669,33 +669,33 @@ static const Demo3DSetup sDemo3D19_Setup = {
     { 0, 0, 0, 0, 0, 0, 0, 0 },
     TRUE, 5, FALSE, 0,
 };
-static const Demo3DCmd sDemo3D09_Cmds[] = {
-    { DEMO3D_CMD_BGM_PLAY, 0, { SEQ_BGM_E_LEGEND_BORN_W } },
-    { DEMO3D_CMD_SE_PLAY, 42, { SEQ_SE_LBDEMO_02, 40 } },
-    { DEMO3D_CMD_SE_PLAY, 135, { SEQ_SE_LBDEMO_01, 80, 0, 0, 1 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 220, { 1, 50, 0, 12 } },
-    { DEMO3D_CMD_SE_PLAY, 263, { SEQ_SE_FLD_127, 127, 0, 0, 2 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 271, { 1, 59, 12 } },
-    { DEMO3D_CMD_SE_PLAY, 382, { SEQ_SE_LBDEMO_03, 127 } },
-    { DEMO3D_CMD_SE_PLAY, 430, { SEQ_SE_LBDEMO_03, 127 } },
-    { DEMO3D_CMD_SE_PLAY, 495, { SEQ_SE_LBDEMO_03, 127 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 510, { 1, 15, 0, 8 } },
-    { DEMO3D_CMD_SE_PLAY, 525, { SEQ_SE_LBDEMO_05, 127, 0, 0, 1 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 545, { 1, 25, 8 } },
-    { DEMO3D_CMD_SE_PLAY, 616, { SEQ_SE_LBDEMO_04, 127, -128, 0, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 616, { SEQ_SE_LBDEMO_04, 127, 127 } },
-    { DEMO3D_CMD_SE_PLAY, 746, { SEQ_SE_LBDEMO_09, 127, 0, 0, 1 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 826, { 1, 1, 0, 12 } },
-    { DEMO3D_CMD_SE_PLAY, 827, { SEQ_SE_W307_EXP, 127 } },
-    { DEMO3D_CMD_SE_PLAY, 827, { SEQ_SE_FLD_166, 115, 0, 0, 2 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 827, { 1, 2, 12 } },
-    { DEMO3D_CMD_SE_PLAY, 840, { SEQ_SE_W348_02, 127, 0, 0, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 1080, { SEQ_SE_SHINKA_W060C, 100, 0, 0, 2 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 1159, { 1, 15, 0, -16 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 1179, { 1, 15, -16 } },
-    { DEMO3D_CMD_BGM_FADE, 1310, { 1, 50 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 1310, { 1, 50, 0, -16 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D09_Cmds[] = {
+    { DEMO3D_COMMAND_BGM_PLAY, 0, { SEQ_BGM_E_LEGEND_BORN_W } },
+    { DEMO3D_COMMAND_SE_PLAY, 42, { SEQ_SE_LBDEMO_02, 40 } },
+    { DEMO3D_COMMAND_SE_PLAY, 135, { SEQ_SE_LBDEMO_01, 80, 0, 0, 1 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 220, { 1, 50, 0, 12 } },
+    { DEMO3D_COMMAND_SE_PLAY, 263, { SEQ_SE_FLD_127, 127, 0, 0, 2 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 271, { 1, 59, 12 } },
+    { DEMO3D_COMMAND_SE_PLAY, 382, { SEQ_SE_LBDEMO_03, 127 } },
+    { DEMO3D_COMMAND_SE_PLAY, 430, { SEQ_SE_LBDEMO_03, 127 } },
+    { DEMO3D_COMMAND_SE_PLAY, 495, { SEQ_SE_LBDEMO_03, 127 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 510, { 1, 15, 0, 8 } },
+    { DEMO3D_COMMAND_SE_PLAY, 525, { SEQ_SE_LBDEMO_05, 127, 0, 0, 1 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 545, { 1, 25, 8 } },
+    { DEMO3D_COMMAND_SE_PLAY, 616, { SEQ_SE_LBDEMO_04, 127, -128, 0, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 616, { SEQ_SE_LBDEMO_04, 127, 127 } },
+    { DEMO3D_COMMAND_SE_PLAY, 746, { SEQ_SE_LBDEMO_09, 127, 0, 0, 1 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 826, { 1, 1, 0, 12 } },
+    { DEMO3D_COMMAND_SE_PLAY, 827, { SEQ_SE_W307_EXP, 127 } },
+    { DEMO3D_COMMAND_SE_PLAY, 827, { SEQ_SE_FLD_166, 115, 0, 0, 2 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 827, { 1, 2, 12 } },
+    { DEMO3D_COMMAND_SE_PLAY, 840, { SEQ_SE_W348_02, 127, 0, 0, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1080, { SEQ_SE_SHINKA_W060C, 100, 0, 0, 2 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 1159, { 1, 15, 0, -16 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 1179, { 1, 15, -16 } },
+    { DEMO3D_COMMAND_BGM_FADE, 1310, { 1, 50 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 1310, { 1, 50, 0, -16 } },
+    { DEMO3D_COMMAND_END },
 };
 static const Demo3DVariant sDemo3D22_Variants2[] = { { sDemo3D22_Files2_0, NELEMS(sDemo3D22_Files2_0) } };
 static const Demo3DVariant sDemo3D22_Variants3[] = { { sDemo3D22_Files3_0, NELEMS(sDemo3D22_Files3_0) } };
@@ -727,35 +727,35 @@ static const Demo3DVariant sDemo3D06_Variants2[] = { { sDemo3D06_Files2_0, NELEM
 static const Demo3DVariant sDemo3D06_Variants1[] = { { sDemo3D06_Files1_0, NELEMS(sDemo3D06_Files1_0) } };
 static const Demo3DFiles sDemo3D19_Files4_0[] = { { sDemo3D19_FileIds4_0_0, NELEMS(sDemo3D19_FileIds4_0_0) } };
 static const Demo3DVariant sDemo3D19_Variants0[] = { { sDemo3D19_Files0_0, NELEMS(sDemo3D19_Files0_0) } };
-static const Demo3DCmd sDemo3D19_Cmds[] = {
-    { DEMO3D_CMD_BGM_PLAY, DEMO3D_CMD_FRAME_START, { SEQ_BGM_SW_DEMO_UNION_03B } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 1, { 1, 19, 16, 16 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 20, { 1, 30, 16 } },
-    { DEMO3D_CMD_SE_PLAY, 80, { SEQ_SE_SW_KYUREON_03_01, 127, -1, -1 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 115, { 1, 5, 0, 12 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 120, { 1, 24, 12 } },
-    { DEMO3D_CMD_SE_PLAY, 192, { SEQ_SE_SW_KYUREON_03_02, 127, -1, -1 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 205, { 1, 5, 0, 12 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 210, { 1, 24, 12 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 295, { 1, 5, 0, 12 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 300, { 1, 24, 12 } },
-    { DEMO3D_CMD_SE_PLAY, 386, { SEQ_SE_MEET_02, 80, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 504, { SEQ_SE_MEET_02, 80, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 601, { SEQ_SE_SW_KYUREON_03_03, 127, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 639, { SEQ_SE_SW_KYUREON_03_04, 127, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 660, { SEQ_SE_SW_KYUREON_03_05, 127, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 682, { SEQ_SE_SW_KYUREON_03_06b, 80, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 682, { SEQ_SE_SW_KYUREON_03_07b, 80, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 861, { SEQ_SE_SW_KYUREON_03_06b, 80, 80, 1, 1 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 861, { SEQ_SE_SW_KYUREON_03_07b, 80, 80, 1, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 950, { SEQ_SE_SW_KYUREON_03_06b, 80, 0, 60, 1 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 950, { SEQ_SE_SW_KYUREON_03_07b, 80, 0, 60, 2 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 980, { 1, 30, 0, -16 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D19_Cmds[] = {
+    { DEMO3D_COMMAND_BGM_PLAY, DEMO3D_COMMAND_FRAME_START, { SEQ_BGM_SW_DEMO_UNION_03B } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 1, { 1, 19, 16, 16 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 20, { 1, 30, 16 } },
+    { DEMO3D_COMMAND_SE_PLAY, 80, { SEQ_SE_SW_KYUREON_03_01, 127, -1, -1 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 115, { 1, 5, 0, 12 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 120, { 1, 24, 12 } },
+    { DEMO3D_COMMAND_SE_PLAY, 192, { SEQ_SE_SW_KYUREON_03_02, 127, -1, -1 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 205, { 1, 5, 0, 12 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 210, { 1, 24, 12 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 295, { 1, 5, 0, 12 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 300, { 1, 24, 12 } },
+    { DEMO3D_COMMAND_SE_PLAY, 386, { SEQ_SE_MEET_02, 80, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 504, { SEQ_SE_MEET_02, 80, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 601, { SEQ_SE_SW_KYUREON_03_03, 127, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 639, { SEQ_SE_SW_KYUREON_03_04, 127, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 660, { SEQ_SE_SW_KYUREON_03_05, 127, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 682, { SEQ_SE_SW_KYUREON_03_06b, 80, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 682, { SEQ_SE_SW_KYUREON_03_07b, 80, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 861, { SEQ_SE_SW_KYUREON_03_06b, 80, 80, 1, 1 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 861, { SEQ_SE_SW_KYUREON_03_07b, 80, 80, 1, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 950, { SEQ_SE_SW_KYUREON_03_06b, 80, 0, 60, 1 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 950, { SEQ_SE_SW_KYUREON_03_07b, 80, 0, 60, 2 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 980, { 1, 30, 0, -16 } },
+    { DEMO3D_COMMAND_END },
 };
 static const Demo3DVariant sDemo3D12_Variants2[] = { { sDemo3D12_Files2_0, NELEMS(sDemo3D12_Files2_0) } };
-static const Demo3DCmd sDemo3D12_EndCmds[] = {
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D12_EndCmds[] = {
+    { DEMO3D_COMMAND_END },
 };
 static const u16 sDemo3D05_FileIds3_1_0[] = { 281, 283 };
 static const Demo3DVariant sDemo3D19_Variants3[] = { { sDemo3D19_Files3_0, NELEMS(sDemo3D19_Files3_0) } };
@@ -792,9 +792,9 @@ static const u16 sDemo3D14_FileIds1_0_3[] = { 429, 430, 428, 431 };
 static const u16 sDemo3D18_FileIds0_0_0[] = { 27 };
 static const Demo3DFiles sDemo3D18_Files3_0[] = { { sDemo3D18_FileIds3_0_0, NELEMS(sDemo3D18_FileIds3_0_0) } };
 static const Demo3DVariant sDemo3D21_Variants0[] = { { sDemo3D21_Files0_0, NELEMS(sDemo3D21_Files0_0) } };
-static const Demo3DCmd sDemo3D14_EndCmds[] = {
-    { DEMO3D_CMD_BGM_STOP, 0, { 0 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D14_EndCmds[] = {
+    { DEMO3D_COMMAND_BGM_STOP, 0, { 0 } },
+    { DEMO3D_COMMAND_END },
 };
 static const Demo3DFiles sDemo3D14_Files0_1[] = { { sDemo3D14_FileIds0_1_0, NELEMS(sDemo3D14_FileIds0_1_0) } };
 static const u16 sDemo3D20_FileIds5_0_0[] = { 174, 175, 172, 173, 176 };
@@ -833,14 +833,14 @@ static const Demo3DFiles sDemo3D23_Files1_0[] = {
     { sDemo3D23_FileIds1_0_4, NELEMS(sDemo3D23_FileIds1_0_4) },
 };
 static const Demo3DFiles sDemo3D16_Files3_0[] = { { sDemo3D16_FileIds3_0_0, NELEMS(sDemo3D16_FileIds3_0_0) } };
-static const Demo3DCmd sDemo3D21_EndCmds[] = {
-    { DEMO3D_CMD_BGM_STOP, 0, { 0 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D21_EndCmds[] = {
+    { DEMO3D_COMMAND_BGM_STOP, 0, { 0 } },
+    { DEMO3D_COMMAND_END },
 };
 static const u16 sDemo3D03_FileIds1_9_0[] = { 244, 252, 437 };
-static const Demo3DCmd sDemo3D16_EndCmds[] = {
-    { DEMO3D_CMD_BGM_STOP, 0, { 0 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D16_EndCmds[] = {
+    { DEMO3D_COMMAND_BGM_STOP, 0, { 0 } },
+    { DEMO3D_COMMAND_END },
 };
 static const u16 sDemo3D25_FileIds1_0_0[] = { 363, 367, 365 };
 static const Demo3DFiles sDemo3D25_Files0_0[] = { { sDemo3D25_FileIds0_0_0, NELEMS(sDemo3D25_FileIds0_0_0) } };
@@ -858,9 +858,9 @@ static const Demo3DVariant sDemo3D04_Variants3[] = { { sDemo3D04_Files3_0, NELEM
 static const u16 sDemo3D03_FileIds2_1_0[] = { 214, 215, 213 };
 static const u16 sDemo3D03_FileIds0_0_0[] = { 239, 247, 268 };
 static const Demo3DFiles sDemo3D03_Files3_0[] = { { sDemo3D03_FileIds3_0_0, NELEMS(sDemo3D03_FileIds3_0_0) } };
-static const Demo3DCmd sDemo3D06_EndCmds[] = {
-    { DEMO3D_CMD_BGM_STOP, 0, { 0 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D06_EndCmds[] = {
+    { DEMO3D_COMMAND_BGM_STOP, 0, { 0 } },
+    { DEMO3D_COMMAND_END },
 };
 static const Demo3DFiles sDemo3D05_Files5_1[] = { { sDemo3D05_FileIds5_1_0, NELEMS(sDemo3D05_FileIds5_1_0) } };
 static const Demo3DFiles sDemo3D05_Files5_0[] = { { sDemo3D05_FileIds5_0_0, NELEMS(sDemo3D05_FileIds5_0_0) } };
@@ -875,13 +875,13 @@ static const u16 sDemo3D10_FileIds2_0_2[] = { 469, 471 };
 static const Demo3DFiles sDemo3D05_Files3_1[] = { { sDemo3D05_FileIds3_1_0, NELEMS(sDemo3D05_FileIds3_1_0) } };
 static const Demo3DVariant sDemo3D16_Variants0[] = { { sDemo3D16_Files0_0, NELEMS(sDemo3D16_Files0_0) } };
 static const u16 sDemo3D17_FileIds5_0_0[] = { 162, 163, 160, 161, 164 };
-static const Demo3DCmd sDemo3D04_EndCmds[] = {
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D04_EndCmds[] = {
+    { DEMO3D_COMMAND_END },
 };
 static const u16 sDemo3D03_FileIds1_0_0[] = { 229, 254, 437 };
 static const Demo3DFiles sDemo3D24_Files0_0[] = { { sDemo3D24_FileIds0_0_0, NELEMS(sDemo3D24_FileIds0_0_0) } };
-static const Demo3DCmd sDemo3D24_EndCmds[] = {
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D24_EndCmds[] = {
+    { DEMO3D_COMMAND_END },
 };
 static const u16 sDemo3D24_FileIds0_1_0[] = { 354, 356, 355, 353 };
 static const u16 sDemo3D10_FileIds2_0_0[] = { 469, 470 };
@@ -895,88 +895,88 @@ static const Demo3DUnit sDemo3D02_Units[] = {
 };
 static const Demo3DVariant sDemo3D20_Variants3[] = { { sDemo3D20_Files3_0, NELEMS(sDemo3D20_Files3_0) } };
 static const Demo3DVariant sDemo3D20_Variants1[] = { { sDemo3D20_Files1_0, NELEMS(sDemo3D20_Files1_0) } };
-static const Demo3DCmd sDemo3D20_Cmds[] = {
-    { DEMO3D_CMD_BGM_PLAY, DEMO3D_CMD_FRAME_START, { SEQ_BGM_SW_DEMO_UNION_01 } },
-    { DEMO3D_CMD_SE_PLAY, 40, { SEQ_SE_SW_KYUREON_01_01, 120, -1, -1 } },
-    { DEMO3D_CMD_CAMERA, 89, { 57344, 57344, 75, -65 } },
-    { DEMO3D_CMD_SE_PLAY, 93, { SEQ_SE_SW_KYUREON_01_01b, 120, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 149, { SEQ_SE_SW_KYUREON_01_02a, 120, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 149, { SEQ_SE_SW_KYUREON_01_02b, 120, -1, -1, 2 } },
-    { DEMO3D_CMD_CAMERA, 180, { 110592, 110592, 149, -142 } },
-    { DEMO3D_CMD_SE_PLAY, 181, { SEQ_SE_SW_KYUREON_01_03, 120, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 185, { SEQ_SE_SW_KYUREON_01_04, 120, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 215, { SEQ_SE_SW_KYUREON_01_05, 120, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 215, { SEQ_SE_SW_KYUREON_01_14w, 120, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 268, { SEQ_SE_SW_KYUREON_01_15, 120, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 270, { SEQ_SE_SW_KYUREON_01_02a, 120, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 274, { SEQ_SE_SW_KYUREON_01_15, 120, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 276, { SEQ_SE_SW_KYUREON_01_02a, 120, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 339, { SEQ_SE_SW_KYUREON_01_06, 120, -1, -1 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 360, { SEQ_SE_SW_KYUREON_01_06, 120, 0, 49 } },
-    { DEMO3D_CMD_SE_PLAY, 375, { SEQ_SE_SW_KYUREON_01_05, 120, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 409, { SEQ_SE_SW_KYUREON_01_07, 120, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_STOP, 410, { SEQ_SE_SW_KYUREON_01_06 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 435, { SEQ_SE_SW_KYUREON_01_07, 120, 0, 45, 1 } },
-    { DEMO3D_CMD_SE_STOP, 481, { SEQ_SE_SW_KYUREON_01_07, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 505, { SEQ_SE_SW_KYUREON_01_16, 120, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 515, { SEQ_SE_SW_KYUREON_01_02a, 120, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 515, { SEQ_SE_SW_KYUREON_01_02b, 120, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 565, { SEQ_SE_SW_KYUREON_01_07b, 120, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 577, { SEQ_SE_SW_KYUREON_01_07b, 120, 0, 44, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 621, { SEQ_SE_SW_KYUREON_01_07b, 120, -1, -1 } },
-    { DEMO3D_CMD_SE_STOP, 622, { SEQ_SE_SW_KYUREON_01_07b, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 659, { SEQ_SE_SW_KYUREON_01_08, 120, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 659, { SEQ_SE_SW_KYUREON_01_09, 1, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 659, { SEQ_SE_SW_KYUREON_01_09, 1, 120, 30, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 660, { SEQ_SE_SW_KYUREON_01_07b, 120, 0, 50 } },
-    { DEMO3D_CMD_FLASH, 675, { 1, 0, 12, 0, 25, 10 } },
-    { DEMO3D_CMD_SE_PLAY, 707, { SEQ_SE_SW_KYUREON_01_10, 120, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_STOP, 711, { SEQ_SE_SW_KYUREON_01_07b } },
-    { DEMO3D_CMD_FLASH, 760, { 1, 0, 16, 0, 20, 30 } },
-    { DEMO3D_CMD_SE_PLAY, 792, { SEQ_SE_SW_KYUREON_01_16, 120, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 819, { SEQ_SE_SW_KYUREON_01_11, 120, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 884, { SEQ_SE_SW_KYUREON_01_12, 90, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 885, { SEQ_SE_SW_KYUREON_01_11, 120, 0, 110 } },
-    { DEMO3D_CMD_SE_PLAY, 942, { SEQ_SE_SW_KYUREON_01_13, 90, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 945, { SEQ_SE_SW_KYUREON_01_12, 90, 0, 100, 1 } },
-    { DEMO3D_CMD_SE_STOP, 996, { SEQ_SE_SW_KYUREON_01_11 } },
-    { DEMO3D_CMD_SE_STOP, 1046, { SEQ_SE_SW_KYUREON_01_12, 1 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 1050, { 1, 50, 0, -16 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D20_Cmds[] = {
+    { DEMO3D_COMMAND_BGM_PLAY, DEMO3D_COMMAND_FRAME_START, { SEQ_BGM_SW_DEMO_UNION_01 } },
+    { DEMO3D_COMMAND_SE_PLAY, 40, { SEQ_SE_SW_KYUREON_01_01, 120, -1, -1 } },
+    { DEMO3D_COMMAND_CAMERA, 89, { 57344, 57344, 75, -65 } },
+    { DEMO3D_COMMAND_SE_PLAY, 93, { SEQ_SE_SW_KYUREON_01_01b, 120, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 149, { SEQ_SE_SW_KYUREON_01_02a, 120, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 149, { SEQ_SE_SW_KYUREON_01_02b, 120, -1, -1, 2 } },
+    { DEMO3D_COMMAND_CAMERA, 180, { 110592, 110592, 149, -142 } },
+    { DEMO3D_COMMAND_SE_PLAY, 181, { SEQ_SE_SW_KYUREON_01_03, 120, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 185, { SEQ_SE_SW_KYUREON_01_04, 120, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 215, { SEQ_SE_SW_KYUREON_01_05, 120, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 215, { SEQ_SE_SW_KYUREON_01_14w, 120, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 268, { SEQ_SE_SW_KYUREON_01_15, 120, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 270, { SEQ_SE_SW_KYUREON_01_02a, 120, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 274, { SEQ_SE_SW_KYUREON_01_15, 120, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 276, { SEQ_SE_SW_KYUREON_01_02a, 120, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 339, { SEQ_SE_SW_KYUREON_01_06, 120, -1, -1 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 360, { SEQ_SE_SW_KYUREON_01_06, 120, 0, 49 } },
+    { DEMO3D_COMMAND_SE_PLAY, 375, { SEQ_SE_SW_KYUREON_01_05, 120, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 409, { SEQ_SE_SW_KYUREON_01_07, 120, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_STOP, 410, { SEQ_SE_SW_KYUREON_01_06 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 435, { SEQ_SE_SW_KYUREON_01_07, 120, 0, 45, 1 } },
+    { DEMO3D_COMMAND_SE_STOP, 481, { SEQ_SE_SW_KYUREON_01_07, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 505, { SEQ_SE_SW_KYUREON_01_16, 120, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 515, { SEQ_SE_SW_KYUREON_01_02a, 120, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 515, { SEQ_SE_SW_KYUREON_01_02b, 120, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 565, { SEQ_SE_SW_KYUREON_01_07b, 120, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 577, { SEQ_SE_SW_KYUREON_01_07b, 120, 0, 44, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 621, { SEQ_SE_SW_KYUREON_01_07b, 120, -1, -1 } },
+    { DEMO3D_COMMAND_SE_STOP, 622, { SEQ_SE_SW_KYUREON_01_07b, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 659, { SEQ_SE_SW_KYUREON_01_08, 120, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 659, { SEQ_SE_SW_KYUREON_01_09, 1, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 659, { SEQ_SE_SW_KYUREON_01_09, 1, 120, 30, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 660, { SEQ_SE_SW_KYUREON_01_07b, 120, 0, 50 } },
+    { DEMO3D_COMMAND_FLASH, 675, { 1, 0, 12, 0, 25, 10 } },
+    { DEMO3D_COMMAND_SE_PLAY, 707, { SEQ_SE_SW_KYUREON_01_10, 120, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_STOP, 711, { SEQ_SE_SW_KYUREON_01_07b } },
+    { DEMO3D_COMMAND_FLASH, 760, { 1, 0, 16, 0, 20, 30 } },
+    { DEMO3D_COMMAND_SE_PLAY, 792, { SEQ_SE_SW_KYUREON_01_16, 120, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 819, { SEQ_SE_SW_KYUREON_01_11, 120, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 884, { SEQ_SE_SW_KYUREON_01_12, 90, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 885, { SEQ_SE_SW_KYUREON_01_11, 120, 0, 110 } },
+    { DEMO3D_COMMAND_SE_PLAY, 942, { SEQ_SE_SW_KYUREON_01_13, 90, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 945, { SEQ_SE_SW_KYUREON_01_12, 90, 0, 100, 1 } },
+    { DEMO3D_COMMAND_SE_STOP, 996, { SEQ_SE_SW_KYUREON_01_11 } },
+    { DEMO3D_COMMAND_SE_STOP, 1046, { SEQ_SE_SW_KYUREON_01_12, 1 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 1050, { 1, 50, 0, -16 } },
+    { DEMO3D_COMMAND_END },
 };
 static const Demo3DVariant sDemo3D21_Variants1[] = { { sDemo3D21_Files1_0, NELEMS(sDemo3D21_Files1_0) } };
 static const u16 sDemo3D24_FileIds0_2_0[] = { 346, 348, 347, 345 };
-static const Demo3DCmd sDemo3D08_Cmds[] = {
-    { DEMO3D_CMD_BGM_PLAY, 0, { SEQ_BGM_E_LEGEND_BORN_B } },
-    { DEMO3D_CMD_SE_PLAY, 42, { SEQ_SE_LBDEMO_02, 40 } },
-    { DEMO3D_CMD_SE_PLAY, 135, { SEQ_SE_LBDEMO_01, 80, 0, 0, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 270, { SEQ_SE_FLD_127, 127, 0, 0, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 382, { SEQ_SE_LBDEMO_03, 127, 0, 0, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 390, { SEQ_SE_DUMMY5 } },
-    { DEMO3D_CMD_SE_PLAY, 430, { SEQ_SE_LBDEMO_03, 127, 0, 0, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 495, { SEQ_SE_LBDEMO_03, 127, 0, 0, 2 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 510, { 1, 15, 0, 8 } },
-    { DEMO3D_CMD_SE_PLAY, 525, { SEQ_SE_LBDEMO_05, 127, 0, 0, 1 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 545, { 1, 25, 8 } },
-    { DEMO3D_CMD_SE_PLAY, 589, { SEQ_SE_W307_02, 127 } },
-    { DEMO3D_CMD_SE_PLAY, 601, { SEQ_SE_W307_02, 127, 0, -500, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 616, { SEQ_SE_LBDEMO_04, 127, -128 } },
-    { DEMO3D_CMD_SE_PLAY, 616, { SEQ_SE_LBDEMO_04, 127, 127, 0, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 746, { SEQ_SE_LBDEMO_06, 117 } },
-    { DEMO3D_CMD_SE_PLAY, 827, { SEQ_SE_FLD_127, 100, 0, 0, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 832, { SEQ_SE_W307_EXP, 127, -128, -1000, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 832, { SEQ_SE_W307_EXP, 127, 127, -1000 } },
-    { DEMO3D_CMD_SE_PLAY, 837, { SEQ_SE_FLD_127, 127, 0, 0, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 853, { SEQ_SE_W307_EXP, 127, 0, -1000, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 876, { SEQ_SE_LBDEMO_07, 127, 0, 0, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 1080, { SEQ_SE_FLD_131, 127 } },
-    { DEMO3D_CMD_SE_PLAY, 1114, { SEQ_SE_DUMMY5, 0, 0, 0, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 1114, { SEQ_SE_DUMMY5, 0, 0, 0, 2 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 1159, { 1, 15, 0, -16 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 1179, { 1, 15, -16 } },
-    { DEMO3D_CMD_BGM_FADE, 1310, { 1, 50 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 1310, { 1, 50, 0, -16 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D08_Cmds[] = {
+    { DEMO3D_COMMAND_BGM_PLAY, 0, { SEQ_BGM_E_LEGEND_BORN_B } },
+    { DEMO3D_COMMAND_SE_PLAY, 42, { SEQ_SE_LBDEMO_02, 40 } },
+    { DEMO3D_COMMAND_SE_PLAY, 135, { SEQ_SE_LBDEMO_01, 80, 0, 0, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 270, { SEQ_SE_FLD_127, 127, 0, 0, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 382, { SEQ_SE_LBDEMO_03, 127, 0, 0, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 390, { SEQ_SE_DUMMY5 } },
+    { DEMO3D_COMMAND_SE_PLAY, 430, { SEQ_SE_LBDEMO_03, 127, 0, 0, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 495, { SEQ_SE_LBDEMO_03, 127, 0, 0, 2 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 510, { 1, 15, 0, 8 } },
+    { DEMO3D_COMMAND_SE_PLAY, 525, { SEQ_SE_LBDEMO_05, 127, 0, 0, 1 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 545, { 1, 25, 8 } },
+    { DEMO3D_COMMAND_SE_PLAY, 589, { SEQ_SE_W307_02, 127 } },
+    { DEMO3D_COMMAND_SE_PLAY, 601, { SEQ_SE_W307_02, 127, 0, -500, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 616, { SEQ_SE_LBDEMO_04, 127, -128 } },
+    { DEMO3D_COMMAND_SE_PLAY, 616, { SEQ_SE_LBDEMO_04, 127, 127, 0, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 746, { SEQ_SE_LBDEMO_06, 117 } },
+    { DEMO3D_COMMAND_SE_PLAY, 827, { SEQ_SE_FLD_127, 100, 0, 0, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 832, { SEQ_SE_W307_EXP, 127, -128, -1000, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 832, { SEQ_SE_W307_EXP, 127, 127, -1000 } },
+    { DEMO3D_COMMAND_SE_PLAY, 837, { SEQ_SE_FLD_127, 127, 0, 0, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 853, { SEQ_SE_W307_EXP, 127, 0, -1000, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 876, { SEQ_SE_LBDEMO_07, 127, 0, 0, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1080, { SEQ_SE_FLD_131, 127 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1114, { SEQ_SE_DUMMY5, 0, 0, 0, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1114, { SEQ_SE_DUMMY5, 0, 0, 0, 2 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 1159, { 1, 15, 0, -16 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 1179, { 1, 15, -16 } },
+    { DEMO3D_COMMAND_BGM_FADE, 1310, { 1, 50 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 1310, { 1, 50, 0, -16 } },
+    { DEMO3D_COMMAND_END },
 };
 static const Demo3DFiles sDemo3D17_Files3_0[] = { { sDemo3D17_FileIds3_0_0, NELEMS(sDemo3D17_FileIds3_0_0) } };
 static const u16 sDemo3D06_FileIds0_0_0[] = { 182, 183, 180, 181 };
@@ -1097,64 +1097,64 @@ static const Demo3DUnit sDemo3D11_Units[] = {
     { sDemo3D11_Variants1, NELEMS(sDemo3D11_Variants1), DEMO3D_UNIT_SINGLE },
     { sDemo3D11_Variants2, NELEMS(sDemo3D11_Variants2), DEMO3D_UNIT_SINGLE },
 };
-static const Demo3DCmd sDemo3D15_Cmds[] = {
-    { DEMO3D_CMD_BGM_PLAY, DEMO3D_CMD_FRAME_START, { SEQ_BGM_SW_DEMO_AJITO_SHIP } },
-    { DEMO3D_CMD_SE_PLAY, 1, { SEQ_SE_SW_SOURYUCITY_01, 105, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 1, { SEQ_SE_SW_SOURYUCITY_02, 90, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 1, { SEQ_SE_SW_SOURYUCITY_03, 110, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 121, { SEQ_SE_SW_SOURYUCITY_01, 110, 120, 110 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 121, { SEQ_SE_SW_SOURYUCITY_02, 95, 105, 110, 1 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 121, { SEQ_SE_SW_SOURYUCITY_03, 115, 125, 110, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 251, { SEQ_SE_SW_SOURYUCITY_01, 115, 105, 80 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 251, { SEQ_SE_SW_SOURYUCITY_02, 100, 90, 80, 1 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 251, { SEQ_SE_SW_SOURYUCITY_03, 120, 110, 80, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 300, { SEQ_SE_SW_SOURYUCITY_01, 100, 80, 40 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 300, { SEQ_SE_SW_SOURYUCITY_02, 85, 65, 40, 1 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 300, { SEQ_SE_SW_SOURYUCITY_03, 105, 85, 40, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 360, { SEQ_SE_SW_SOURYUCITY_01, 80, 0, 20 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 360, { SEQ_SE_SW_SOURYUCITY_02, 65, 0, 20, 1 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 360, { SEQ_SE_SW_SOURYUCITY_03, 85, 75, 20, 2 } },
-    { DEMO3D_CMD_SE_STOP, 380, { SEQ_SE_SW_SOURYUCITY_01 } },
-    { DEMO3D_CMD_SE_STOP, 380, { SEQ_SE_SW_SOURYUCITY_02, 1 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 380, { SEQ_SE_SW_SOURYUCITY_03, 75, 0, 20, 2 } },
-    { DEMO3D_CMD_SE_STOP, 400, { SEQ_SE_SW_SOURYUCITY_03, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 401, { SEQ_SE_SW_SOURYUCITY_05, 127, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_STOP, 497, { SEQ_SE_SW_SOURYUCITY_05, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 497, { SEQ_SE_SW_SOURYUCITY_06, 127, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 541, { SEQ_SE_SW_SOURYUCITY_07, 127, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 601, { SEQ_SE_SW_SOURYUCITY_08, 127, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 650, { SEQ_SE_SW_SOURYUCITY_09, 127, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 690, { SEQ_SE_SW_SOURYUCITY_10, 127, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 701, { SEQ_SE_SW_SOURYUCITY_11, 127, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 701, { SEQ_SE_SW_SOURYUCITY_12, 1, 74, 180 } },
-    { DEMO3D_CMD_SE_PLAY, 701, { SEQ_SE_SW_SOURYUCITY_12, 74, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 875, { SEQ_SE_SW_SOURYUCITY_13, 127, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_STOP, 890, { SEQ_SE_SW_SOURYUCITY_11, 2 } },
-    { DEMO3D_CMD_SE_STOP, 890, { SEQ_SE_SW_SOURYUCITY_12 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 890, { 1, 1, 0, 13 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 900, { 1, 10, 13 } },
-    { DEMO3D_CMD_SE_PLAY, 900, { SEQ_SE_SW_SOURYUCITY_14, 127, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 920, { SEQ_SE_SW_SOURYUCITY_15, 127, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 920, { SEQ_SE_SW_SOURYUCITY_17, 127, -1, -1, 1 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 925, { 1, 10, 0, 16 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 945, { 1, 10, 16, 5 } },
-    { DEMO3D_CMD_SE_PLAY, 955, { SEQ_SE_SW_SOURYUCITY_16, 127, -1, -1, 2 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 1035, { 1, 1, 5 } },
-    { DEMO3D_CMD_SE_PLAY, 1036, { SEQ_SE_SW_SOURYUCITY_13, 127, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 1051, { SEQ_SE_SW_SOURYUCITY_14, 127, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 1063, { SEQ_SE_SW_SOURYUCITY_13, 127, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 1075, { SEQ_SE_SW_SOURYUCITY_14, 127, -1, -1 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 1093, { 1, 1, 0, 5 } },
-    { DEMO3D_CMD_SE_PLAY, 1125, { SEQ_SE_SW_SOURYUCITY_17, 127, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 1125, { SEQ_SE_SW_SOURYUCITY_15, 127, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 1132, { SEQ_SE_SW_SOURYUCITY_16, 127, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 1150, { SEQ_SE_SW_SOURYUCITY_15, 127, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 1163, { SEQ_SE_SW_SOURYUCITY_16, 127, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 1216, { SEQ_SE_SW_SOURYUCITY_18, 120, -1, -1 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 1365, { SEQ_SE_SW_SOURYUCITY_18, 105, 80, 130 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 1455, { 1, 60, 5, 16 } },
-    { DEMO3D_CMD_SE_STOP, 1500, { SEQ_SE_SW_SOURYUCITY_18 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D15_Cmds[] = {
+    { DEMO3D_COMMAND_BGM_PLAY, DEMO3D_COMMAND_FRAME_START, { SEQ_BGM_SW_DEMO_AJITO_SHIP } },
+    { DEMO3D_COMMAND_SE_PLAY, 1, { SEQ_SE_SW_SOURYUCITY_01, 105, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1, { SEQ_SE_SW_SOURYUCITY_02, 90, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1, { SEQ_SE_SW_SOURYUCITY_03, 110, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 121, { SEQ_SE_SW_SOURYUCITY_01, 110, 120, 110 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 121, { SEQ_SE_SW_SOURYUCITY_02, 95, 105, 110, 1 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 121, { SEQ_SE_SW_SOURYUCITY_03, 115, 125, 110, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 251, { SEQ_SE_SW_SOURYUCITY_01, 115, 105, 80 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 251, { SEQ_SE_SW_SOURYUCITY_02, 100, 90, 80, 1 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 251, { SEQ_SE_SW_SOURYUCITY_03, 120, 110, 80, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 300, { SEQ_SE_SW_SOURYUCITY_01, 100, 80, 40 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 300, { SEQ_SE_SW_SOURYUCITY_02, 85, 65, 40, 1 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 300, { SEQ_SE_SW_SOURYUCITY_03, 105, 85, 40, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 360, { SEQ_SE_SW_SOURYUCITY_01, 80, 0, 20 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 360, { SEQ_SE_SW_SOURYUCITY_02, 65, 0, 20, 1 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 360, { SEQ_SE_SW_SOURYUCITY_03, 85, 75, 20, 2 } },
+    { DEMO3D_COMMAND_SE_STOP, 380, { SEQ_SE_SW_SOURYUCITY_01 } },
+    { DEMO3D_COMMAND_SE_STOP, 380, { SEQ_SE_SW_SOURYUCITY_02, 1 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 380, { SEQ_SE_SW_SOURYUCITY_03, 75, 0, 20, 2 } },
+    { DEMO3D_COMMAND_SE_STOP, 400, { SEQ_SE_SW_SOURYUCITY_03, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 401, { SEQ_SE_SW_SOURYUCITY_05, 127, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_STOP, 497, { SEQ_SE_SW_SOURYUCITY_05, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 497, { SEQ_SE_SW_SOURYUCITY_06, 127, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 541, { SEQ_SE_SW_SOURYUCITY_07, 127, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 601, { SEQ_SE_SW_SOURYUCITY_08, 127, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 650, { SEQ_SE_SW_SOURYUCITY_09, 127, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 690, { SEQ_SE_SW_SOURYUCITY_10, 127, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 701, { SEQ_SE_SW_SOURYUCITY_11, 127, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 701, { SEQ_SE_SW_SOURYUCITY_12, 1, 74, 180 } },
+    { DEMO3D_COMMAND_SE_PLAY, 701, { SEQ_SE_SW_SOURYUCITY_12, 74, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 875, { SEQ_SE_SW_SOURYUCITY_13, 127, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_STOP, 890, { SEQ_SE_SW_SOURYUCITY_11, 2 } },
+    { DEMO3D_COMMAND_SE_STOP, 890, { SEQ_SE_SW_SOURYUCITY_12 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 890, { 1, 1, 0, 13 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 900, { 1, 10, 13 } },
+    { DEMO3D_COMMAND_SE_PLAY, 900, { SEQ_SE_SW_SOURYUCITY_14, 127, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 920, { SEQ_SE_SW_SOURYUCITY_15, 127, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 920, { SEQ_SE_SW_SOURYUCITY_17, 127, -1, -1, 1 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 925, { 1, 10, 0, 16 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 945, { 1, 10, 16, 5 } },
+    { DEMO3D_COMMAND_SE_PLAY, 955, { SEQ_SE_SW_SOURYUCITY_16, 127, -1, -1, 2 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 1035, { 1, 1, 5 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1036, { SEQ_SE_SW_SOURYUCITY_13, 127, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1051, { SEQ_SE_SW_SOURYUCITY_14, 127, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1063, { SEQ_SE_SW_SOURYUCITY_13, 127, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1075, { SEQ_SE_SW_SOURYUCITY_14, 127, -1, -1 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 1093, { 1, 1, 0, 5 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1125, { SEQ_SE_SW_SOURYUCITY_17, 127, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1125, { SEQ_SE_SW_SOURYUCITY_15, 127, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1132, { SEQ_SE_SW_SOURYUCITY_16, 127, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1150, { SEQ_SE_SW_SOURYUCITY_15, 127, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1163, { SEQ_SE_SW_SOURYUCITY_16, 127, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1216, { SEQ_SE_SW_SOURYUCITY_18, 120, -1, -1 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 1365, { SEQ_SE_SW_SOURYUCITY_18, 105, 80, 130 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 1455, { 1, 60, 5, 16 } },
+    { DEMO3D_COMMAND_SE_STOP, 1500, { SEQ_SE_SW_SOURYUCITY_18 } },
+    { DEMO3D_COMMAND_END },
 };
 static const Demo3DVariant sDemo3D24_Variants2[] = { { sDemo3D24_Files2_0, NELEMS(sDemo3D24_Files2_0) } };
 static const Demo3DFiles sDemo3D01_Files1_0[] = { { sDemo3D01_FileIds1_0_0, NELEMS(sDemo3D01_FileIds1_0_0) } };
@@ -1165,13 +1165,13 @@ static const Demo3DFiles sDemo3D03_Files1_9[] = { { sDemo3D03_FileIds1_9_0, NELE
 static const Demo3DFiles sDemo3D03_Files1_10[] = { { sDemo3D03_FileIds1_10_0, NELEMS(sDemo3D03_FileIds1_10_0) } };
 static const Demo3DFiles sDemo3D03_Files0_0[] = { { sDemo3D03_FileIds0_0_0, NELEMS(sDemo3D03_FileIds0_0_0) } };
 static const u16 sDemo3D04_FileIds0_0_0[] = { 256, 257 };
-static const Demo3DCmd sDemo3D03_EndCmds[] = {
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D03_EndCmds[] = {
+    { DEMO3D_COMMAND_END },
 };
 static const Demo3DVariant sDemo3D01_Variants3[] = { { sDemo3D01_Files3_0, NELEMS(sDemo3D01_Files3_0) } };
-static const Demo3DCmd sDemo3D13_EndCmds[] = {
-    { DEMO3D_CMD_BGM_STOP, 0, { 0 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D13_EndCmds[] = {
+    { DEMO3D_COMMAND_BGM_STOP, 0, { 0 } },
+    { DEMO3D_COMMAND_END },
 };
 static const u16 sDemo3D22_FileIds0_0_0[] = { 33 };
 static const Demo3DFiles sDemo3D20_Files2_0[] = { { sDemo3D20_FileIds2_0_0, NELEMS(sDemo3D20_FileIds2_0_0) } };
@@ -1187,16 +1187,16 @@ static const Demo3DVariant sDemo3D14_Variants0[] = {
 static const Demo3DVariant sDemo3D23_Variants0[] = { { sDemo3D23_Files0_0, NELEMS(sDemo3D23_Files0_0) } };
 static const Demo3DVariant sDemo3D23_Variants1[] = { { sDemo3D23_Files1_0, NELEMS(sDemo3D23_Files1_0) } };
 static const Demo3DFiles sDemo3D18_Files1_0[] = { { sDemo3D18_FileIds1_0_0, NELEMS(sDemo3D18_FileIds1_0_0) } };
-static const Demo3DCmd sDemo3D26_Cmds[] = {
-    { DEMO3D_CMD_BGM_PLAY, DEMO3D_CMD_FRAME_START, { SEQ_BGM_SW_DEMO_SHIP } },
-    { DEMO3D_CMD_SE_PLAY, 1, { SEQ_SE_SW_TACHIWAKI_01, 127, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 1, { SEQ_SE_SW_TACHIWAKI_02, 127, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 1, { SEQ_SE_SW_TACHIWAKI_03, 127, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 210, { SEQ_SE_SW_TACHIWAKI_01, 127, 0, 30 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 210, { SEQ_SE_SW_TACHIWAKI_02, 127, 0, 30, 1 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 210, { SEQ_SE_SW_TACHIWAKI_03, 127, 0, 30, 2 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 241, { 1, 15, 0, -16 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D26_Cmds[] = {
+    { DEMO3D_COMMAND_BGM_PLAY, DEMO3D_COMMAND_FRAME_START, { SEQ_BGM_SW_DEMO_SHIP } },
+    { DEMO3D_COMMAND_SE_PLAY, 1, { SEQ_SE_SW_TACHIWAKI_01, 127, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1, { SEQ_SE_SW_TACHIWAKI_02, 127, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1, { SEQ_SE_SW_TACHIWAKI_03, 127, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 210, { SEQ_SE_SW_TACHIWAKI_01, 127, 0, 30 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 210, { SEQ_SE_SW_TACHIWAKI_02, 127, 0, 30, 1 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 210, { SEQ_SE_SW_TACHIWAKI_03, 127, 0, 30, 2 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 241, { 1, 15, 0, -16 } },
+    { DEMO3D_COMMAND_END },
 };
 static const u16 sDemo3D05_FileIds5_2_0[] = { 272, 271 };
 static const Demo3DFiles sDemo3D05_Files3_3[] = { { sDemo3D05_FileIds3_3_0, NELEMS(sDemo3D05_FileIds3_3_0) } };
@@ -1218,29 +1218,29 @@ static const Demo3DVariant sDemo3D15_Variants0[] = {
     { sDemo3D15_Files0_2, NELEMS(sDemo3D15_Files0_2) },
     { sDemo3D15_Files0_3, NELEMS(sDemo3D15_Files0_3) },
 };
-static const Demo3DCmd sDemo3D05_Cmds[] = {
-    { DEMO3D_CMD_BGM_PLAY, 0, { SEQ_BGM_SW_DEMO_OPENING } },
-    { DEMO3D_CMD_TELOP, 40, { DEMO3D_TELOP_ANY_VERSION, 0, 4, 1, 50, 8, 8 } },
-    { DEMO3D_CMD_TELOP, 300, { VERSION_BLACK2, 0, 4, 2, 90, 8, 8 } },
-    { DEMO3D_CMD_TELOP, 300, { VERSION_WHITE2, 0, 4, 3, 90, 8, 8 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 940, { 3, 60, 0, -16 } },
-    { DEMO3D_CMD_BGM_FADE, 970, { 1, 30 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D05_Cmds[] = {
+    { DEMO3D_COMMAND_BGM_PLAY, 0, { SEQ_BGM_SW_DEMO_OPENING } },
+    { DEMO3D_COMMAND_TELOP, 40, { DEMO3D_TELOP_ANY_VERSION, 0, 4, 1, 50, 8, 8 } },
+    { DEMO3D_COMMAND_TELOP, 300, { VERSION_BLACK2, 0, 4, 2, 90, 8, 8 } },
+    { DEMO3D_COMMAND_TELOP, 300, { VERSION_WHITE2, 0, 4, 3, 90, 8, 8 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 940, { 3, 60, 0, -16 } },
+    { DEMO3D_COMMAND_BGM_FADE, 970, { 1, 30 } },
+    { DEMO3D_COMMAND_END },
 };
 static const Demo3DFiles sDemo3D05_Files0_0[] = { { sDemo3D05_FileIds0_0_0, NELEMS(sDemo3D05_FileIds0_0_0) } };
 static const Demo3DFiles sDemo3D16_Files1_0[] = { { sDemo3D16_FileIds1_0_0, NELEMS(sDemo3D16_FileIds1_0_0) } };
-static const Demo3DCmd sDemo3D16_Cmds[] = {
-    { DEMO3D_CMD_BGM_PLAY, DEMO3D_CMD_FRAME_START, { SEQ_BGM_SW_DEMO_UNION_00 } },
-    { DEMO3D_CMD_SE_PLAY, 166, { SEQ_SE_SW_KYUREON_00_01, 127, -1, -1 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 235, { 3, 3, 0, 16 } },
-    { DEMO3D_CMD_SE_PLAY, 240, { SEQ_SE_SW_KYUREON_00_02a, 127, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 240, { SEQ_SE_SW_KYUREON_00_02b, 112, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 240, { SEQ_SE_SW_KYUREON_00_02d, 127, -1, -1 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 240, { 3, 5, 16 } },
-    { DEMO3D_CMD_SE_PLAY, 330, { SEQ_SE_SW_KYUREON_00_03a, 127, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 330, { SEQ_SE_SW_KYUREON_00_03b, 127, -1, -1, 2 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 420, { 3, 15, 0, -16 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D16_Cmds[] = {
+    { DEMO3D_COMMAND_BGM_PLAY, DEMO3D_COMMAND_FRAME_START, { SEQ_BGM_SW_DEMO_UNION_00 } },
+    { DEMO3D_COMMAND_SE_PLAY, 166, { SEQ_SE_SW_KYUREON_00_01, 127, -1, -1 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 235, { 3, 3, 0, 16 } },
+    { DEMO3D_COMMAND_SE_PLAY, 240, { SEQ_SE_SW_KYUREON_00_02a, 127, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 240, { SEQ_SE_SW_KYUREON_00_02b, 112, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 240, { SEQ_SE_SW_KYUREON_00_02d, 127, -1, -1 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 240, { 3, 5, 16 } },
+    { DEMO3D_COMMAND_SE_PLAY, 330, { SEQ_SE_SW_KYUREON_00_03a, 127, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 330, { SEQ_SE_SW_KYUREON_00_03b, 127, -1, -1, 2 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 420, { 3, 15, 0, -16 } },
+    { DEMO3D_COMMAND_END },
 };
 static const Demo3DVariant sDemo3D16_Variants1[] = { { sDemo3D16_Files1_0, NELEMS(sDemo3D16_Files1_0) } };
 static const Demo3DFiles sDemo3D05_Files4_3[] = { { sDemo3D05_FileIds4_3_0, NELEMS(sDemo3D05_FileIds4_3_0) } };
@@ -1248,9 +1248,9 @@ static const Demo3DVariant sDemo3D16_Variants3[] = { { sDemo3D16_Files3_0, NELEM
 static const Demo3DFiles sDemo3D05_Files5_2[] = { { sDemo3D05_FileIds5_2_0, NELEMS(sDemo3D05_FileIds5_2_0) } };
 static const Demo3DFiles sDemo3D05_Files5_3[] = { { sDemo3D05_FileIds5_3_0, NELEMS(sDemo3D05_FileIds5_3_0) } };
 static const Demo3DVariant sDemo3D05_Variants0[] = { { sDemo3D05_Files0_0, NELEMS(sDemo3D05_Files0_0) } };
-static const Demo3DCmd sDemo3D19_EndCmds[] = {
-    { DEMO3D_CMD_BGM_STOP, 0, { 0 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D19_EndCmds[] = {
+    { DEMO3D_COMMAND_BGM_STOP, 0, { 0 } },
+    { DEMO3D_COMMAND_END },
 };
 static const Demo3DVariant sDemo3D19_Variants1[] = { { sDemo3D19_Files1_0, NELEMS(sDemo3D19_Files1_0) } };
 static const Demo3DFiles sDemo3D03_Files1_1[] = { { sDemo3D03_FileIds1_1_0, NELEMS(sDemo3D03_FileIds1_1_0) } };
@@ -1274,8 +1274,8 @@ static const Demo3DVariant sDemo3D05_Variants5[] = {
 };
 static const Demo3DFiles sDemo3D07_Files0_0[] = { { sDemo3D07_FileIds0_0_0, NELEMS(sDemo3D07_FileIds0_0_0) } };
 static const Demo3DFiles sDemo3D24_Files0_3[] = { { sDemo3D24_FileIds0_3_0, NELEMS(sDemo3D24_FileIds0_3_0) } };
-static const Demo3DCmd sDemo3D07_EndCmds[] = {
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D07_EndCmds[] = {
+    { DEMO3D_COMMAND_END },
 };
 static const Demo3DSetup sDemo3D07_Setup = {
     202, 0xffff, ZONE_NUVEMA_TOWN,
@@ -1300,15 +1300,15 @@ static const Demo3DSetup sDemo3D22_Setup = {
     { 0, 0, 0, 0, 0, 0, 0, 0 },
     TRUE, 5, FALSE, 0,
 };
-static const Demo3DCmd sDemo3D24_Cmds[] = {
-    { DEMO3D_CMD_SE_PLAY, 30, { SEQ_SE_SW_AIRPLANE_02_L, 127, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 82, { SEQ_SE_SW_AIRPLANE_01, 102, -1, -1, 1 } },
-    { DEMO3D_CMD_BGM_FADE, 100, { 1, 160 } },
-    { DEMO3D_CMD_SE_PLAY, 281, { SEQ_SE_SW_AIRPLANE_03, 127, -1, -1, 2 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 330, { 1, 5, 0, -16 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 350, { 1, 5, -16 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 470, { 1, 30, 0, -16 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D24_Cmds[] = {
+    { DEMO3D_COMMAND_SE_PLAY, 30, { SEQ_SE_SW_AIRPLANE_02_L, 127, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 82, { SEQ_SE_SW_AIRPLANE_01, 102, -1, -1, 1 } },
+    { DEMO3D_COMMAND_BGM_FADE, 100, { 1, 160 } },
+    { DEMO3D_COMMAND_SE_PLAY, 281, { SEQ_SE_SW_AIRPLANE_03, 127, -1, -1, 2 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 330, { 1, 5, 0, -16 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 350, { 1, 5, -16 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 470, { 1, 30, 0, -16 } },
+    { DEMO3D_COMMAND_END },
 };
 static const Demo3DVariant sDemo3D24_Variants0[] = {
     { sDemo3D24_Files0_0, NELEMS(sDemo3D24_Files0_0) },
@@ -1325,75 +1325,75 @@ static const Demo3DUnit sDemo3D08_Units[] = {
 };
 static const Demo3DVariant sDemo3D22_Variants0[] = { { sDemo3D22_Files0_0, NELEMS(sDemo3D22_Files0_0) } };
 static const Demo3DVariant sDemo3D22_Variants1[] = { { sDemo3D22_Files1_0, NELEMS(sDemo3D22_Files1_0) } };
-static const Demo3DCmd sDemo3D14_Cmds[] = {
-    { DEMO3D_CMD_BGM_PLAY, DEMO3D_CMD_FRAME_START, { SEQ_BGM_SW_DEMO_AJITO_SHIP } },
-    { DEMO3D_CMD_SE_PLAY, 1, { SEQ_SE_SW_SOURYUCITY_01, 105, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 1, { SEQ_SE_SW_SOURYUCITY_02, 90, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 1, { SEQ_SE_SW_SOURYUCITY_03, 110, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 121, { SEQ_SE_SW_SOURYUCITY_01, 110, 120, 110 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 121, { SEQ_SE_SW_SOURYUCITY_02, 95, 105, 110, 1 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 121, { SEQ_SE_SW_SOURYUCITY_03, 115, 125, 110, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 251, { SEQ_SE_SW_SOURYUCITY_01, 115, 105, 80 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 251, { SEQ_SE_SW_SOURYUCITY_02, 100, 90, 80, 1 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 251, { SEQ_SE_SW_SOURYUCITY_03, 120, 110, 80, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 300, { SEQ_SE_SW_SOURYUCITY_01, 100, 80, 40 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 300, { SEQ_SE_SW_SOURYUCITY_02, 85, 65, 40, 1 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 300, { SEQ_SE_SW_SOURYUCITY_03, 105, 85, 40, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 360, { SEQ_SE_SW_SOURYUCITY_01, 80, 0, 20 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 360, { SEQ_SE_SW_SOURYUCITY_02, 65, 0, 20, 1 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 360, { SEQ_SE_SW_SOURYUCITY_03, 85, 75, 20, 2 } },
-    { DEMO3D_CMD_SE_STOP, 380, { SEQ_SE_SW_SOURYUCITY_01 } },
-    { DEMO3D_CMD_SE_STOP, 380, { SEQ_SE_SW_SOURYUCITY_02, 1 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 380, { SEQ_SE_SW_SOURYUCITY_03, 75, 0, 20, 2 } },
-    { DEMO3D_CMD_SE_STOP, 400, { SEQ_SE_SW_SOURYUCITY_03, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 401, { SEQ_SE_SW_SOURYUCITY_05, 127, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_STOP, 497, { SEQ_SE_SW_SOURYUCITY_05, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 497, { SEQ_SE_SW_SOURYUCITY_06, 127, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 541, { SEQ_SE_SW_SOURYUCITY_07, 127, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 601, { SEQ_SE_SW_SOURYUCITY_08, 127, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 650, { SEQ_SE_SW_SOURYUCITY_09, 127, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 690, { SEQ_SE_SW_SOURYUCITY_10, 127, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 701, { SEQ_SE_SW_SOURYUCITY_11, 127, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 701, { SEQ_SE_SW_SOURYUCITY_12, 1, 74, 180 } },
-    { DEMO3D_CMD_SE_PLAY, 701, { SEQ_SE_SW_SOURYUCITY_12, 74, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 875, { SEQ_SE_SW_SOURYUCITY_13, 127, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_STOP, 890, { SEQ_SE_SW_SOURYUCITY_11, 2 } },
-    { DEMO3D_CMD_SE_STOP, 890, { SEQ_SE_SW_SOURYUCITY_12 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 890, { 1, 1, 0, 13 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 900, { 1, 10, 13 } },
-    { DEMO3D_CMD_SE_PLAY, 900, { SEQ_SE_SW_SOURYUCITY_14, 127, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 920, { SEQ_SE_SW_SOURYUCITY_15, 127, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 920, { SEQ_SE_SW_SOURYUCITY_17, 127, -1, -1, 1 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 925, { 1, 10, 0, 16 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 945, { 1, 10, 16, 5 } },
-    { DEMO3D_CMD_SE_PLAY, 955, { SEQ_SE_SW_SOURYUCITY_16, 127, -1, -1, 2 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 1035, { 1, 1, 5 } },
-    { DEMO3D_CMD_SE_PLAY, 1036, { SEQ_SE_SW_SOURYUCITY_13, 127, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 1051, { SEQ_SE_SW_SOURYUCITY_14, 127, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 1063, { SEQ_SE_SW_SOURYUCITY_13, 127, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 1075, { SEQ_SE_SW_SOURYUCITY_14, 127, -1, -1 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 1093, { 1, 1, 0, 5 } },
-    { DEMO3D_CMD_SE_PLAY, 1125, { SEQ_SE_SW_SOURYUCITY_17, 127, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 1125, { SEQ_SE_SW_SOURYUCITY_15, 127, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 1132, { SEQ_SE_SW_SOURYUCITY_16, 127, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 1150, { SEQ_SE_SW_SOURYUCITY_15, 127, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 1163, { SEQ_SE_SW_SOURYUCITY_16, 127, -1, -1, 2 } },
-    { DEMO3D_CMD_SE_PLAY, 1216, { SEQ_SE_SW_SOURYUCITY_18, 120, -1, -1 } },
-    { DEMO3D_CMD_SE_VOLUME_FADE, 1365, { SEQ_SE_SW_SOURYUCITY_18, 105, 80, 130 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 1455, { 1, 60, 5, 16 } },
-    { DEMO3D_CMD_SE_STOP, 1500, { SEQ_SE_SW_SOURYUCITY_18 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D14_Cmds[] = {
+    { DEMO3D_COMMAND_BGM_PLAY, DEMO3D_COMMAND_FRAME_START, { SEQ_BGM_SW_DEMO_AJITO_SHIP } },
+    { DEMO3D_COMMAND_SE_PLAY, 1, { SEQ_SE_SW_SOURYUCITY_01, 105, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1, { SEQ_SE_SW_SOURYUCITY_02, 90, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1, { SEQ_SE_SW_SOURYUCITY_03, 110, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 121, { SEQ_SE_SW_SOURYUCITY_01, 110, 120, 110 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 121, { SEQ_SE_SW_SOURYUCITY_02, 95, 105, 110, 1 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 121, { SEQ_SE_SW_SOURYUCITY_03, 115, 125, 110, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 251, { SEQ_SE_SW_SOURYUCITY_01, 115, 105, 80 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 251, { SEQ_SE_SW_SOURYUCITY_02, 100, 90, 80, 1 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 251, { SEQ_SE_SW_SOURYUCITY_03, 120, 110, 80, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 300, { SEQ_SE_SW_SOURYUCITY_01, 100, 80, 40 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 300, { SEQ_SE_SW_SOURYUCITY_02, 85, 65, 40, 1 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 300, { SEQ_SE_SW_SOURYUCITY_03, 105, 85, 40, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 360, { SEQ_SE_SW_SOURYUCITY_01, 80, 0, 20 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 360, { SEQ_SE_SW_SOURYUCITY_02, 65, 0, 20, 1 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 360, { SEQ_SE_SW_SOURYUCITY_03, 85, 75, 20, 2 } },
+    { DEMO3D_COMMAND_SE_STOP, 380, { SEQ_SE_SW_SOURYUCITY_01 } },
+    { DEMO3D_COMMAND_SE_STOP, 380, { SEQ_SE_SW_SOURYUCITY_02, 1 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 380, { SEQ_SE_SW_SOURYUCITY_03, 75, 0, 20, 2 } },
+    { DEMO3D_COMMAND_SE_STOP, 400, { SEQ_SE_SW_SOURYUCITY_03, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 401, { SEQ_SE_SW_SOURYUCITY_05, 127, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_STOP, 497, { SEQ_SE_SW_SOURYUCITY_05, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 497, { SEQ_SE_SW_SOURYUCITY_06, 127, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 541, { SEQ_SE_SW_SOURYUCITY_07, 127, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 601, { SEQ_SE_SW_SOURYUCITY_08, 127, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 650, { SEQ_SE_SW_SOURYUCITY_09, 127, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 690, { SEQ_SE_SW_SOURYUCITY_10, 127, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 701, { SEQ_SE_SW_SOURYUCITY_11, 127, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 701, { SEQ_SE_SW_SOURYUCITY_12, 1, 74, 180 } },
+    { DEMO3D_COMMAND_SE_PLAY, 701, { SEQ_SE_SW_SOURYUCITY_12, 74, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 875, { SEQ_SE_SW_SOURYUCITY_13, 127, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_STOP, 890, { SEQ_SE_SW_SOURYUCITY_11, 2 } },
+    { DEMO3D_COMMAND_SE_STOP, 890, { SEQ_SE_SW_SOURYUCITY_12 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 890, { 1, 1, 0, 13 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 900, { 1, 10, 13 } },
+    { DEMO3D_COMMAND_SE_PLAY, 900, { SEQ_SE_SW_SOURYUCITY_14, 127, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 920, { SEQ_SE_SW_SOURYUCITY_15, 127, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 920, { SEQ_SE_SW_SOURYUCITY_17, 127, -1, -1, 1 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 925, { 1, 10, 0, 16 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 945, { 1, 10, 16, 5 } },
+    { DEMO3D_COMMAND_SE_PLAY, 955, { SEQ_SE_SW_SOURYUCITY_16, 127, -1, -1, 2 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 1035, { 1, 1, 5 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1036, { SEQ_SE_SW_SOURYUCITY_13, 127, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1051, { SEQ_SE_SW_SOURYUCITY_14, 127, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1063, { SEQ_SE_SW_SOURYUCITY_13, 127, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1075, { SEQ_SE_SW_SOURYUCITY_14, 127, -1, -1 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 1093, { 1, 1, 0, 5 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1125, { SEQ_SE_SW_SOURYUCITY_17, 127, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1125, { SEQ_SE_SW_SOURYUCITY_15, 127, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1132, { SEQ_SE_SW_SOURYUCITY_16, 127, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1150, { SEQ_SE_SW_SOURYUCITY_15, 127, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1163, { SEQ_SE_SW_SOURYUCITY_16, 127, -1, -1, 2 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1216, { SEQ_SE_SW_SOURYUCITY_18, 120, -1, -1 } },
+    { DEMO3D_COMMAND_SE_VOLUME_FADE, 1365, { SEQ_SE_SW_SOURYUCITY_18, 105, 80, 130 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 1455, { 1, 60, 5, 16 } },
+    { DEMO3D_COMMAND_SE_STOP, 1500, { SEQ_SE_SW_SOURYUCITY_18 } },
+    { DEMO3D_COMMAND_END },
 };
-static const Demo3DCmd sDemo3D23_Cmds[] = {
-    { DEMO3D_CMD_BGM_PLAY, DEMO3D_CMD_FRAME_START, { SEQ_BGM_SW_DEMO_SHIP } },
-    { DEMO3D_CMD_SE_PLAY, 1, { SEQ_SE_SW_TACHIWAKI_01, 127, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 1, { SEQ_SE_SW_TACHIWAKI_02, 127, -1, -1, 1 } },
-    { DEMO3D_CMD_SE_PLAY, 1, { SEQ_SE_SW_TACHIWAKI_03, 127, -1, -1, 2 } },
-    { DEMO3D_CMD_BGM_FADE, 220, { 1, 230 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 246, { 1, 10, 0, 16 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 266, { 1, 15, 16 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 570, { 1, 30, 0, -16 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D23_Cmds[] = {
+    { DEMO3D_COMMAND_BGM_PLAY, DEMO3D_COMMAND_FRAME_START, { SEQ_BGM_SW_DEMO_SHIP } },
+    { DEMO3D_COMMAND_SE_PLAY, 1, { SEQ_SE_SW_TACHIWAKI_01, 127, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1, { SEQ_SE_SW_TACHIWAKI_02, 127, -1, -1, 1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1, { SEQ_SE_SW_TACHIWAKI_03, 127, -1, -1, 2 } },
+    { DEMO3D_COMMAND_BGM_FADE, 220, { 1, 230 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 246, { 1, 10, 0, 16 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 266, { 1, 15, 16 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 570, { 1, 30, 0, -16 } },
+    { DEMO3D_COMMAND_END },
 };
 static const Demo3DVariant sDemo3D07_Variants0[] = { { sDemo3D07_Files0_0, NELEMS(sDemo3D07_Files0_0) } };
 static const Demo3DVariant sDemo3D17_Variants4[] = { { sDemo3D17_Files4_0, NELEMS(sDemo3D17_Files4_0) } };
@@ -1481,9 +1481,9 @@ static const Demo3DFiles sDemo3D17_Files5_0[] = { { sDemo3D17_FileIds5_0_0, NELE
 static const Demo3DVariant sDemo3D17_Variants5[] = { { sDemo3D17_Files5_0, NELEMS(sDemo3D17_Files5_0) } };
 static const Demo3DFiles sDemo3D05_Files3_0[] = { { sDemo3D05_FileIds3_0_0, NELEMS(sDemo3D05_FileIds3_0_0) } };
 static const Demo3DVariant sDemo3D25_Variants0[] = { { sDemo3D25_Files0_0, NELEMS(sDemo3D25_Files0_0) } };
-static const Demo3DCmd sDemo3D12_Cmds[] = {
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 701, { 1, 20, 16 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D12_Cmds[] = {
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 701, { 1, 20, 16 } },
+    { DEMO3D_COMMAND_END },
 };
 static const Demo3DUnit sDemo3D07_Units[] = {
     { sDemo3D07_Variants0, NELEMS(sDemo3D07_Variants0), DEMO3D_UNIT_SINGLE },
@@ -1519,9 +1519,9 @@ static const Demo3DFiles sDemo3D13_Files1_0[] = {
     { sDemo3D13_FileIds1_0_4, NELEMS(sDemo3D13_FileIds1_0_4) },
 };
 static const Demo3DVariant sDemo3D13_Variants1[] = { { sDemo3D13_Files1_0, NELEMS(sDemo3D13_Files1_0) } };
-static const Demo3DCmd sDemo3D20_EndCmds[] = {
-    { DEMO3D_CMD_BGM_STOP, 0, { 0 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D20_EndCmds[] = {
+    { DEMO3D_COMMAND_BGM_STOP, 0, { 0 } },
+    { DEMO3D_COMMAND_END },
 };
 static const Demo3DVariant sDemo3D03_Variants2[] = {
     { sDemo3D03_Files2_0, NELEMS(sDemo3D03_Files2_0) },
@@ -1529,8 +1529,8 @@ static const Demo3DVariant sDemo3D03_Variants2[] = {
     { sDemo3D03_Files2_2, NELEMS(sDemo3D03_Files2_2) },
     { sDemo3D03_Files2_3, NELEMS(sDemo3D03_Files2_3) },
 };
-static const Demo3DCmd sDemo3D25_EndCmds[] = {
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D25_EndCmds[] = {
+    { DEMO3D_COMMAND_END },
 };
 static const Demo3DVariant sDemo3D03_Variants3[] = { { sDemo3D03_Files3_0, NELEMS(sDemo3D03_Files3_0) } };
 static const Demo3DVariant sDemo3D03_Variants0[] = {
@@ -1655,13 +1655,13 @@ static const Demo3DUnit sDemo3D05_Units[] = {
     { sDemo3D05_Variants5, NELEMS(sDemo3D05_Variants5), DEMO3D_UNIT_BY_SEASON },
     { sDemo3D05_Variants6, NELEMS(sDemo3D05_Variants6), DEMO3D_UNIT_SINGLE },
 };
-static const Demo3DCmd sDemo3D01_Cmds[] = {
-    { DEMO3D_CMD_SE_PLAY, DEMO3D_CMD_FRAME_START, { SEQ_SE_FLD_79, -1, -1, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 1350, { SEQ_SE_FLD_78, -1, -1, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 2700, { SEQ_SE_FLD_78, -1, -1, -1, -1 } },
-    { DEMO3D_CMD_SE_PLAY, 4050, { SEQ_SE_FLD_78, -1, -1, -1, -1 } },
-    { DEMO3D_CMD_BRIGHTNESS_FADE, 5340, { 1, 60, 0, -16 } },
-    { DEMO3D_CMD_END },
+static const Demo3DCommand sDemo3D01_Cmds[] = {
+    { DEMO3D_COMMAND_SE_PLAY, DEMO3D_COMMAND_FRAME_START, { SEQ_SE_FLD_79, -1, -1, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 1350, { SEQ_SE_FLD_78, -1, -1, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 2700, { SEQ_SE_FLD_78, -1, -1, -1, -1 } },
+    { DEMO3D_COMMAND_SE_PLAY, 4050, { SEQ_SE_FLD_78, -1, -1, -1, -1 } },
+    { DEMO3D_COMMAND_BRIGHTNESS_FADE, 5340, { 1, 60, 0, -16 } },
+    { DEMO3D_COMMAND_END },
 };
 static const Demo3DUnit sDemo3D03_Units[] = {
     { sDemo3D03_Variants0, NELEMS(sDemo3D03_Variants0), DEMO3D_UNIT_BY_SEX },
@@ -1827,10 +1827,10 @@ void Demo3DData_GetFadeParams(u32 demoId, u8 fadeOut, u8 *white, u8 *frames) {
     }
 }
 
-const Demo3DCmd *Demo3DData_GetCmds(u32 demoId) {
+const Demo3DCommand *Demo3DData_GetCmds(u32 demoId) {
     return sDemo3DScenes[Demo3DData_CheckId(demoId)].cmds;
 }
 
-const Demo3DCmd *Demo3DData_GetEndCmds(u32 demoId) {
+const Demo3DCommand *Demo3DData_GetEndCmds(u32 demoId) {
     return sDemo3DScenes[Demo3DData_CheckId(demoId)].endCmds;
 }

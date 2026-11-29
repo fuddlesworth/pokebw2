@@ -68,64 +68,76 @@ static const u32 sHallOfFameDemoTypePalettes[] = {
 };
 
 // The actors. The order they are declared in gives the order the game has them in
-static const HallOfFameDemoObjSetup sHallOfFameDemoObjPokeFront = {
+static const HallOfFameDemoObjSetup sHallOfFameDemoObjPokemonFront = {
     { -48, 144, 0, 10, 0 },
-    HALL_OF_FAME_DEMO_CHR_POKE_FRONT,
-    HALL_OF_FAME_DEMO_PAL_POKE_FRONT,
-    HALL_OF_FAME_DEMO_CEL_POKE_FRONT,
+    HALL_OF_FAME_DEMO_CHARACTER_POKEMON_FRONT,
+    HALL_OF_FAME_DEMO_PALETTE_POKEMON_FRONT,
+    HALL_OF_FAME_DEMO_CEL_POKEMON_FRONT,
     0,
     CLACT_SURFACE_MAIN,
 };
-static const HallOfFameDemoObjSetup sHallOfFameDemoObjPokeBack = {
+static const HallOfFameDemoObjSetup sHallOfFameDemoObjPokemonBack = {
     { 304, 144, 0, 10, 0 },
-    HALL_OF_FAME_DEMO_CHR_POKE_BACK,
-    HALL_OF_FAME_DEMO_PAL_POKE_BACK,
-    HALL_OF_FAME_DEMO_CEL_POKE_BACK,
+    HALL_OF_FAME_DEMO_CHARACTER_POKEMON_BACK,
+    HALL_OF_FAME_DEMO_PALETTE_POKEMON_BACK,
+    HALL_OF_FAME_DEMO_CEL_POKEMON_BACK,
     0,
     CLACT_SURFACE_MAIN,
 };
 static const HallOfFameDemoObjSetup sHallOfFameDemoObjTrainerSub = {
     { 88, -48, 0, 10, 1 },
-    HALL_OF_FAME_DEMO_CHR_TRAINER_SUB,
-    HALL_OF_FAME_DEMO_PAL_TRAINER_SUB,
+    HALL_OF_FAME_DEMO_CHARACTER_TRAINER_SUB,
+    HALL_OF_FAME_DEMO_PALETTE_TRAINER_SUB,
     HALL_OF_FAME_DEMO_CEL_TRAINER_SUB,
     0,
     CLACT_SURFACE_SUB,
 };
 static const HallOfFameDemoObjSetup sHallOfFameDemoObjTrainerMain = {
     { 88, -304, 0, 10, 1 },
-    HALL_OF_FAME_DEMO_CHR_TRAINER_MAIN,
-    HALL_OF_FAME_DEMO_PAL_TRAINER_MAIN,
+    HALL_OF_FAME_DEMO_CHARACTER_TRAINER_MAIN,
+    HALL_OF_FAME_DEMO_PALETTE_TRAINER_MAIN,
     HALL_OF_FAME_DEMO_CEL_TRAINER_MAIN,
     0,
     CLACT_SURFACE_MAIN,
 };
 static const HallOfFameDemoObjSetup sHallOfFameDemoObjConfettiSub = {
-    { 0, 0, 4, 8, 0 }, HALL_OF_FAME_DEMO_CHR_OBJ_SUB, HALL_OF_FAME_DEMO_PAL_OBJ_SUB, HALL_OF_FAME_DEMO_CEL_OBJ_SUB, 0,
+    { 0, 0, 4, 8, 0 },
+    HALL_OF_FAME_DEMO_CHARACTER_OBJ_SUB,
+    HALL_OF_FAME_DEMO_PALETTE_OBJ_SUB,
+    HALL_OF_FAME_DEMO_CEL_OBJ_SUB,
+    0,
     CLACT_SURFACE_SUB,
 };
 static const HallOfFameDemoObjSetup sHallOfFameDemoObjConfettiMain = {
-    { 0, 0, 4, 8, 0 },  HALL_OF_FAME_DEMO_CHR_OBJ, HALL_OF_FAME_DEMO_PAL_OBJ, HALL_OF_FAME_DEMO_CEL_OBJ, 0,
+    { 0, 0, 4, 8, 0 },  HALL_OF_FAME_DEMO_CHARACTER_OBJ, HALL_OF_FAME_DEMO_PALETTE_OBJ, HALL_OF_FAME_DEMO_CEL_OBJ, 0,
     CLACT_SURFACE_MAIN,
 };
 static const HallOfFameDemoObjSetup sHallOfFameDemoObjPlateUpper = {
-    { 128, 24, 2, 10, 0 }, HALL_OF_FAME_DEMO_CHR_OBJ, HALL_OF_FAME_DEMO_PAL_OBJ, HALL_OF_FAME_DEMO_CEL_OBJ, 0,
+    { 128, 24, 2, 10, 0 }, HALL_OF_FAME_DEMO_CHARACTER_OBJ, HALL_OF_FAME_DEMO_PALETTE_OBJ, HALL_OF_FAME_DEMO_CEL_OBJ, 0,
     CLACT_SURFACE_MAIN,
 };
 static const HallOfFameDemoObjSetup sHallOfFameDemoObjPlateLower = {
-    { 128, 168, 2, 10, 0 }, HALL_OF_FAME_DEMO_CHR_OBJ, HALL_OF_FAME_DEMO_PAL_OBJ, HALL_OF_FAME_DEMO_CEL_OBJ, 0,
+    { 128, 168, 2, 10, 0 },
+    HALL_OF_FAME_DEMO_CHARACTER_OBJ,
+    HALL_OF_FAME_DEMO_PALETTE_OBJ,
+    HALL_OF_FAME_DEMO_CEL_OBJ,
+    0,
     CLACT_SURFACE_MAIN,
 };
 static const HallOfFameDemoObjSetup sHallOfFameDemoObjPlateName = {
-    { 264, 168, 1, 10, 0 }, HALL_OF_FAME_DEMO_CHR_OBJ, HALL_OF_FAME_DEMO_PAL_OBJ, HALL_OF_FAME_DEMO_CEL_OBJ, 0,
+    { 264, 168, 1, 10, 0 },
+    HALL_OF_FAME_DEMO_CHARACTER_OBJ,
+    HALL_OF_FAME_DEMO_PALETTE_OBJ,
+    HALL_OF_FAME_DEMO_CEL_OBJ,
+    0,
     CLACT_SURFACE_MAIN,
 };
 static const HallOfFameDemoObjSetup sHallOfFameDemoObjPlateTitle = {
-    { -8, 24, 0, 10, 0 }, HALL_OF_FAME_DEMO_CHR_OBJ, HALL_OF_FAME_DEMO_PAL_OBJ, HALL_OF_FAME_DEMO_CEL_OBJ, 0,
+    { -8, 24, 0, 10, 0 }, HALL_OF_FAME_DEMO_CHARACTER_OBJ, HALL_OF_FAME_DEMO_PALETTE_OBJ, HALL_OF_FAME_DEMO_CEL_OBJ, 0,
     CLACT_SURFACE_MAIN,
 };
 static const HallOfFameDemoObjSetup sHallOfFameDemoObjFlash = {
-    { 48, 144, 6, 8, 0 }, HALL_OF_FAME_DEMO_CHR_OBJ, HALL_OF_FAME_DEMO_PAL_OBJ, HALL_OF_FAME_DEMO_CEL_OBJ, 0,
+    { 48, 144, 6, 8, 0 }, HALL_OF_FAME_DEMO_CHARACTER_OBJ, HALL_OF_FAME_DEMO_PALETTE_OBJ, HALL_OF_FAME_DEMO_CEL_OBJ, 0,
     CLACT_SURFACE_MAIN,
 };
 
@@ -166,7 +178,7 @@ static void HallOfFameDemoObj_Animate(HallOfFameDemoWork *wk) {
     ClActSys_Draw();
 }
 
-void HallOfFameDemoObj_SetPos(HallOfFameDemoWork *wk, u32 id, s16 x, s16 y) {
+void HallOfFameDemoObj_SetPosition(HallOfFameDemoWork *wk, u32 id, s16 x, s16 y) {
     ClActorPos pos;
 
     pos.x = x;
@@ -174,7 +186,7 @@ void HallOfFameDemoObj_SetPos(HallOfFameDemoWork *wk, u32 id, s16 x, s16 y) {
     ClActor_SetSurfacePos(wk->clact[id], &pos, CLACT_SURFACE_MAIN);
 }
 
-void HallOfFameDemoObj_GetPos(HallOfFameDemoWork *wk, u32 id, s16 *x, s16 *y) {
+void HallOfFameDemoObj_GetPosition(HallOfFameDemoWork *wk, u32 id, s16 *x, s16 *y) {
     ClActorPos pos;
 
     ClActor_GetSurfacePos(wk->clact[id], &pos, CLACT_SURFACE_MAIN);
@@ -185,10 +197,10 @@ void HallOfFameDemoObj_GetPos(HallOfFameDemoWork *wk, u32 id, s16 *x, s16 *y) {
 void HallOfFameDemoObj_Move(HallOfFameDemoWork *wk, u32 id, s16 x, s16 y) {
     s16 posX, posY;
 
-    HallOfFameDemoObj_GetPos(wk, id, &posX, &posY);
+    HallOfFameDemoObj_GetPosition(wk, id, &posX, &posY);
     posX += x;
     posY += y;
-    HallOfFameDemoObj_SetPos(wk, id, posX, posY);
+    HallOfFameDemoObj_SetPosition(wk, id, posX, posY);
 }
 
 void HallOfFameDemoObj_SetVisible(HallOfFameDemoWork *wk, u32 id, BOOL visible) {
@@ -197,7 +209,7 @@ void HallOfFameDemoObj_SetVisible(HallOfFameDemoWork *wk, u32 id, BOOL visible) 
     }
 }
 
-void HallOfFameDemoObj_SetAnime(HallOfFameDemoWork *wk, u32 id, u32 sequence) {
+void HallOfFameDemoObj_SetAnim(HallOfFameDemoWork *wk, u32 id, u32 sequence) {
     ClActor_SetAnimTime(wk->clact[id], 0);
     ClActor_SetSequence(wk->clact[id], sequence);
     ClActor_SetAutoAnim(wk->clact[id], TRUE);
@@ -210,14 +222,14 @@ BOOL HallOfFameDemoObj_IsAnimating(HallOfFameDemoWork *wk, u32 id) {
 static void HallOfFameDemoObj_InitResources(HallOfFameDemoWork *wk) {
     u32 i;
 
-    for (i = 0; i < HALL_OF_FAME_DEMO_CHR_COUNT; i++) {
+    for (i = 0; i < HALL_OF_FAME_DEMO_CHARACTER_COUNT; i++) {
         wk->chrRes[i] = RES_NONE;
     }
-    for (i = 0; i < HALL_OF_FAME_DEMO_PAL_COUNT; i++) {
+    for (i = 0; i < HALL_OF_FAME_DEMO_PALETTE_COUNT; i++) {
         wk->palRes[i] = RES_NONE;
     }
     for (i = 0; i < HALL_OF_FAME_DEMO_CEL_COUNT; i++) {
-        wk->celRes[i] = RES_NONE;
+        wk->celResource[i] = RES_NONE;
     }
 }
 
@@ -236,19 +248,19 @@ static void HallOfFameDemoObj_FreePalette(HallOfFameDemoWork *wk, u32 id) {
 }
 
 static void HallOfFameDemoObj_FreeCellAnims(HallOfFameDemoWork *wk, u32 id) {
-    if (wk->celRes[id] != RES_NONE) {
-        ClActSys_FreeCellAnims(wk->celRes[id]);
-        wk->celRes[id] = RES_NONE;
+    if (wk->celResource[id] != RES_NONE) {
+        ClActSys_FreeCellAnims(wk->celResource[id]);
+        wk->celResource[id] = RES_NONE;
     }
 }
 
 static void HallOfFameDemoObj_FreeResources(HallOfFameDemoWork *wk) {
     u32 i;
 
-    for (i = 0; i < HALL_OF_FAME_DEMO_CHR_COUNT; i++) {
+    for (i = 0; i < HALL_OF_FAME_DEMO_CHARACTER_COUNT; i++) {
         HallOfFameDemoObj_FreeChars(wk, i);
     }
-    for (i = 0; i < HALL_OF_FAME_DEMO_PAL_COUNT; i++) {
+    for (i = 0; i < HALL_OF_FAME_DEMO_PALETTE_COUNT; i++) {
         HallOfFameDemoObj_FreePalette(wk, i);
     }
     for (i = 0; i < HALL_OF_FAME_DEMO_CEL_COUNT; i++) {
@@ -257,7 +269,7 @@ static void HallOfFameDemoObj_FreeResources(HallOfFameDemoWork *wk) {
 }
 
 static CellActor *HallOfFameDemoObj_Add(HallOfFameDemoWork *wk, const HallOfFameDemoObjSetup *setup) {
-    return ClActor_Create(wk->clUnit, wk->chrRes[setup->chr], wk->palRes[setup->pal], wk->celRes[setup->cel],
+    return ClActor_Create(wk->clUnit, wk->chrRes[setup->chr], wk->palRes[setup->pal], wk->celResource[setup->cel],
                           &setup->setup, setup->surface, HEAPID_HALL_OF_FAME_DEMO);
 }
 
@@ -276,42 +288,42 @@ static void HallOfFameDemoObj_DeleteAll(HallOfFameDemoWork *wk) {
     }
 }
 
-void HallOfFameDemoObj_AddPoke(HallOfFameDemoWork *wk) {
+void HallOfFameDemoObj_AddPokemon(HallOfFameDemoWork *wk) {
     ArcTool *arc;
     BoxPkm *pkm;
     BOOL wasEncrypted;
 
-    if (wk->clact[HALL_OF_FAME_DEMO_OBJ_POKE_FRONT] != NULL) {
-        HallOfFameDemoObj_Delete(wk, HALL_OF_FAME_DEMO_OBJ_POKE_FRONT);
-        HallOfFameDemoObj_FreeChars(wk, HALL_OF_FAME_DEMO_CHR_POKE_FRONT);
-        HallOfFameDemoObj_FreePalette(wk, HALL_OF_FAME_DEMO_PAL_POKE_FRONT);
-        HallOfFameDemoObj_FreeCellAnims(wk, HALL_OF_FAME_DEMO_CEL_POKE_FRONT);
+    if (wk->clact[HALL_OF_FAME_DEMO_OBJ_POKEMON_FRONT] != NULL) {
+        HallOfFameDemoObj_Delete(wk, HALL_OF_FAME_DEMO_OBJ_POKEMON_FRONT);
+        HallOfFameDemoObj_FreeChars(wk, HALL_OF_FAME_DEMO_CHARACTER_POKEMON_FRONT);
+        HallOfFameDemoObj_FreePalette(wk, HALL_OF_FAME_DEMO_PALETTE_POKEMON_FRONT);
+        HallOfFameDemoObj_FreeCellAnims(wk, HALL_OF_FAME_DEMO_CEL_POKEMON_FRONT);
     }
-    if (wk->clact[HALL_OF_FAME_DEMO_OBJ_POKE_BACK] != NULL) {
-        HallOfFameDemoObj_Delete(wk, HALL_OF_FAME_DEMO_OBJ_POKE_BACK);
-        HallOfFameDemoObj_FreeChars(wk, HALL_OF_FAME_DEMO_CHR_POKE_BACK);
-        HallOfFameDemoObj_FreePalette(wk, HALL_OF_FAME_DEMO_PAL_POKE_BACK);
-        HallOfFameDemoObj_FreeCellAnims(wk, HALL_OF_FAME_DEMO_CEL_POKE_BACK);
+    if (wk->clact[HALL_OF_FAME_DEMO_OBJ_POKEMON_BACK] != NULL) {
+        HallOfFameDemoObj_Delete(wk, HALL_OF_FAME_DEMO_OBJ_POKEMON_BACK);
+        HallOfFameDemoObj_FreeChars(wk, HALL_OF_FAME_DEMO_CHARACTER_POKEMON_BACK);
+        HallOfFameDemoObj_FreePalette(wk, HALL_OF_FAME_DEMO_PALETTE_POKEMON_BACK);
+        HallOfFameDemoObj_FreeCellAnims(wk, HALL_OF_FAME_DEMO_CEL_POKEMON_BACK);
     }
     arc = MakePokeGraArcHandle(HEAPID_HALL_OF_FAME_DEMO);
     pkm = PokeParty_GetBoxPkm(wk->mons[wk->monIndex]);
     wasEncrypted = PML_PkmDecrypt(pkm);
-    wk->chrRes[HALL_OF_FAME_DEMO_CHR_POKE_FRONT] =
+    wk->chrRes[HALL_OF_FAME_DEMO_CHARACTER_POKEMON_FRONT] =
         PokeGra_LoadClActCharsByBoxData(arc, pkm, POKEGRA_DIR_FRONT, CLACT_VRAM_MAIN, HEAPID_HALL_OF_FAME_DEMO);
-    wk->palRes[HALL_OF_FAME_DEMO_PAL_POKE_FRONT] =
+    wk->palRes[HALL_OF_FAME_DEMO_PALETTE_POKEMON_FRONT] =
         PokeGra_LoadClActPaletteByBoxData(arc, pkm, POKEGRA_DIR_FRONT, CLACT_VRAM_MAIN, 0x60, HEAPID_HALL_OF_FAME_DEMO);
-    wk->celRes[HALL_OF_FAME_DEMO_CEL_POKE_FRONT] =
+    wk->celResource[HALL_OF_FAME_DEMO_CEL_POKEMON_FRONT] =
         PokeGra_LoadClActCellAnimsByBoxData(pkm, POKEGRA_DIR_FRONT, 2, CLACT_VRAM_MAIN, HEAPID_HALL_OF_FAME_DEMO);
-    wk->chrRes[HALL_OF_FAME_DEMO_CHR_POKE_BACK] =
+    wk->chrRes[HALL_OF_FAME_DEMO_CHARACTER_POKEMON_BACK] =
         PokeGra_LoadClActCharsByBoxData(arc, pkm, POKEGRA_DIR_BACK, CLACT_VRAM_MAIN, HEAPID_HALL_OF_FAME_DEMO);
-    wk->palRes[HALL_OF_FAME_DEMO_PAL_POKE_BACK] =
+    wk->palRes[HALL_OF_FAME_DEMO_PALETTE_POKEMON_BACK] =
         PokeGra_LoadClActPaletteByBoxData(arc, pkm, POKEGRA_DIR_BACK, CLACT_VRAM_MAIN, 0x80, HEAPID_HALL_OF_FAME_DEMO);
-    wk->celRes[HALL_OF_FAME_DEMO_CEL_POKE_BACK] =
+    wk->celResource[HALL_OF_FAME_DEMO_CEL_POKEMON_BACK] =
         PokeGra_LoadClActCellAnimsByBoxData(pkm, POKEGRA_DIR_BACK, 2, CLACT_VRAM_MAIN, HEAPID_HALL_OF_FAME_DEMO);
     PML_PkmReEncrypt(pkm, wasEncrypted);
     GFL_ArcToolFree(arc);
-    wk->clact[HALL_OF_FAME_DEMO_OBJ_POKE_FRONT] = HallOfFameDemoObj_Add(wk, &sHallOfFameDemoObjPokeFront);
-    wk->clact[HALL_OF_FAME_DEMO_OBJ_POKE_BACK] = HallOfFameDemoObj_Add(wk, &sHallOfFameDemoObjPokeBack);
+    wk->clact[HALL_OF_FAME_DEMO_OBJ_POKEMON_FRONT] = HallOfFameDemoObj_Add(wk, &sHallOfFameDemoObjPokemonFront);
+    wk->clact[HALL_OF_FAME_DEMO_OBJ_POKEMON_BACK] = HallOfFameDemoObj_Add(wk, &sHallOfFameDemoObjPokemonBack);
 }
 
 void HallOfFameDemoObj_LoadTypePalette(HallOfFameDemoWork *wk) {
@@ -319,7 +331,7 @@ void HallOfFameDemoObj_LoadTypePalette(HallOfFameDemoWork *wk) {
     NNSG2dPaletteData *palette;
     void *file = GFL_G2DIOReadNCLRArc(arc, sHallOfFameDemoTypePalettes[wk->type], &palette, HEAPID_HALL_OF_FAME_DEMO);
 
-    ClActSys_ReplacePlttData(wk->palRes[HALL_OF_FAME_DEMO_PAL_OBJ], palette, 1);
+    ClActSys_ReplacePlttData(wk->palRes[HALL_OF_FAME_DEMO_PALETTE_OBJ], palette, 1);
     GFL_HeapFree(file);
     GFL_ArcToolFree(arc);
 }
@@ -345,13 +357,13 @@ static void HallOfFameDemoObj_PrintFontOam(HallOfFameDemoWork *wk, u32 id, Font 
     BmpOam_ActorBmpTrans(wk->fontOam[id].oam);
 }
 
-// The first scene's texts: the title on its plate, and the Pokémon's, which HallOfFameDemoObj_PrintPokeInfo draws
+// The first scene's texts: the title on its plate, and the Pokémon's, which HallOfFameDemoObj_PrintPokemonInfo draws
 static void HallOfFameDemoObj_InitFontOam1st(HallOfFameDemoWork *wk) {
     BmpOamActorSetup setup;
     HallOfFameDemoFontOam *fontOam;
     StrBuf *str;
 
-    setup.palette = wk->palRes[HALL_OF_FAME_DEMO_PAL_FONT];
+    setup.palette = wk->palRes[HALL_OF_FAME_DEMO_PALETTE_FONT];
     setup.paletteOffset = 0;
     setup.priority = 4;
     setup.bgPriority = 0;
@@ -378,7 +390,7 @@ static void HallOfFameDemoObj_InitFontOam1st(HallOfFameDemoWork *wk) {
 }
 
 // Draws the name and level of the Pokémon being shown
-void HallOfFameDemoObj_PrintPokeInfo(HallOfFameDemoWork *wk) {
+void HallOfFameDemoObj_PrintPokemonInfo(HallOfFameDemoWork *wk) {
     BoxPkm *pkm = PokeParty_GetBoxPkm(wk->mons[wk->monIndex]);
     BOOL wasEncrypted = PML_PkmDecrypt(pkm);
     StrBuf *str;
@@ -413,7 +425,7 @@ static void HallOfFameDemoObj_InitFontOam2nd(HallOfFameDemoWork *wk) {
     StrBuf *str;
     u32 width;
 
-    setup.palette = wk->palRes[HALL_OF_FAME_DEMO_PAL_FONT];
+    setup.palette = wk->palRes[HALL_OF_FAME_DEMO_PALETTE_FONT];
     setup.paletteOffset = 0;
     setup.priority = 4;
     setup.bgPriority = 0;
@@ -466,9 +478,9 @@ static void HallOfFameDemoObj_InitFontOam2nd(HallOfFameDemoWork *wk) {
 void HallOfFameDemoObj_MoveFontOam(HallOfFameDemoWork *wk) {
     s16 x, y;
 
-    HallOfFameDemoObj_GetPos(wk, HALL_OF_FAME_DEMO_OBJ_PLATE_TITLE, &x, &y);
+    HallOfFameDemoObj_GetPosition(wk, HALL_OF_FAME_DEMO_OBJ_PLATE_TITLE, &x, &y);
     BmpOam_ActorSetPos(wk->fontOam[HALL_OF_FAME_DEMO_FOAM_TITLE].oam, x - 176, y - 8);
-    HallOfFameDemoObj_GetPos(wk, HALL_OF_FAME_DEMO_OBJ_PLATE_NAME, &x, &y);
+    HallOfFameDemoObj_GetPosition(wk, HALL_OF_FAME_DEMO_OBJ_PLATE_NAME, &x, &y);
     BmpOam_ActorSetPos(wk->fontOam[HALL_OF_FAME_DEMO_FOAM_NAME].oam, x, y - 8);
 }
 
@@ -480,16 +492,16 @@ void HallOfFameDemoObj_SetFontOamVisible(HallOfFameDemoWork *wk, u32 id, BOOL vi
 static void HallOfFameDemoObj_LoadResources(HallOfFameDemoWork *wk) {
     ArcTool *arc = GFL_ArcSysCreateFileHandle(ARCID_HALL_OF_FAME_DEMO, HEAPID_TAIL(HEAPID_HALL_OF_FAME_DEMO));
 
-    wk->chrRes[HALL_OF_FAME_DEMO_CHR_OBJ] =
+    wk->chrRes[HALL_OF_FAME_DEMO_CHARACTER_OBJ] =
         ClActSys_LoadChars(arc, NARC_HALL_OF_FAME_DEMO_OBJ_1ST_NCGR, FALSE, CLACT_VRAM_MAIN, HEAPID_HALL_OF_FAME_DEMO);
-    wk->palRes[HALL_OF_FAME_DEMO_PAL_OBJ] =
+    wk->palRes[HALL_OF_FAME_DEMO_PALETTE_OBJ] =
         ClActSys_LoadPltt(arc, NARC_HALL_OF_FAME_DEMO_OBJ_NCLR, CLACT_VRAM_MAIN, 0, HEAPID_HALL_OF_FAME_DEMO);
-    wk->celRes[HALL_OF_FAME_DEMO_CEL_OBJ] = ClActSys_LoadCellAnims(
+    wk->celResource[HALL_OF_FAME_DEMO_CEL_OBJ] = ClActSys_LoadCellAnims(
         arc, NARC_HALL_OF_FAME_DEMO_OBJ_1ST_NCER, NARC_HALL_OF_FAME_DEMO_OBJ_1ST_NANR, HEAPID_HALL_OF_FAME_DEMO);
     GFL_ArcToolFree(arc);
 
     arc = GFL_ArcSysCreateFileHandle(ARCID_FONT, HEAPID_TAIL(HEAPID_HALL_OF_FAME_DEMO));
-    wk->palRes[HALL_OF_FAME_DEMO_PAL_FONT] =
+    wk->palRes[HALL_OF_FAME_DEMO_PALETTE_FONT] =
         ClActSys_LoadPlttEx(arc, 5, CLACT_VRAM_MAIN, 0xa0, HEAPID_HALL_OF_FAME_DEMO);
     GFL_ArcToolFree(arc);
 }
@@ -542,11 +554,11 @@ void HallOfFameDemoObj_Init2nd(HallOfFameDemoWork *wk) {
     HallOfFameDemoObj_SetVisible(wk, HALL_OF_FAME_DEMO_OBJ_PLATE_LOWER, FALSE);
 
     arc = GFL_ArcSysCreateFileHandle(ARCID_HALL_OF_FAME_DEMO, HEAPID_TAIL(HEAPID_HALL_OF_FAME_DEMO));
-    wk->chrRes[HALL_OF_FAME_DEMO_CHR_OBJ_SUB] =
+    wk->chrRes[HALL_OF_FAME_DEMO_CHARACTER_OBJ_SUB] =
         ClActSys_LoadChars(arc, NARC_HALL_OF_FAME_DEMO_OBJ_2ND_NCGR, FALSE, CLACT_VRAM_SUB, HEAPID_HALL_OF_FAME_DEMO);
-    wk->palRes[HALL_OF_FAME_DEMO_PAL_OBJ_SUB] =
+    wk->palRes[HALL_OF_FAME_DEMO_PALETTE_OBJ_SUB] =
         ClActSys_LoadPltt(arc, NARC_HALL_OF_FAME_DEMO_OBJ_NCLR, CLACT_VRAM_SUB, 0, HEAPID_HALL_OF_FAME_DEMO);
-    wk->celRes[HALL_OF_FAME_DEMO_CEL_OBJ_SUB] = ClActSys_LoadCellAnims(
+    wk->celResource[HALL_OF_FAME_DEMO_CEL_OBJ_SUB] = ClActSys_LoadCellAnims(
         arc, NARC_HALL_OF_FAME_DEMO_OBJ_2ND_NCER, NARC_HALL_OF_FAME_DEMO_OBJ_2ND_NANR, HEAPID_HALL_OF_FAME_DEMO);
     GFL_ArcToolFree(arc);
 
@@ -555,17 +567,17 @@ void HallOfFameDemoObj_Init2nd(HallOfFameDemoWork *wk) {
         trainerClass = TRAINER_CLASS_PKMN_TRAINER_NATE;
     }
     arc = MakeTrGraArcHandle(HEAPID_TAIL(HEAPID_HALL_OF_FAME_DEMO));
-    wk->chrRes[HALL_OF_FAME_DEMO_CHR_TRAINER_MAIN] =
+    wk->chrRes[HALL_OF_FAME_DEMO_CHARACTER_TRAINER_MAIN] =
         TrGra_LoadClActChars(arc, trainerClass, CLACT_VRAM_MAIN, HEAPID_HALL_OF_FAME_DEMO);
-    wk->palRes[HALL_OF_FAME_DEMO_PAL_TRAINER_MAIN] =
+    wk->palRes[HALL_OF_FAME_DEMO_PALETTE_TRAINER_MAIN] =
         TrGra_LoadClActPalette(arc, trainerClass, CLACT_VRAM_MAIN, 0xc0, HEAPID_HALL_OF_FAME_DEMO);
-    wk->celRes[HALL_OF_FAME_DEMO_CEL_TRAINER_MAIN] =
+    wk->celResource[HALL_OF_FAME_DEMO_CEL_TRAINER_MAIN] =
         TrGra_LoadClActCellAnims(trainerClass, 2, CLACT_VRAM_MAIN, HEAPID_HALL_OF_FAME_DEMO);
-    wk->chrRes[HALL_OF_FAME_DEMO_CHR_TRAINER_SUB] =
+    wk->chrRes[HALL_OF_FAME_DEMO_CHARACTER_TRAINER_SUB] =
         TrGra_LoadClActChars(arc, trainerClass, CLACT_VRAM_SUB, HEAPID_HALL_OF_FAME_DEMO);
-    wk->palRes[HALL_OF_FAME_DEMO_PAL_TRAINER_SUB] =
+    wk->palRes[HALL_OF_FAME_DEMO_PALETTE_TRAINER_SUB] =
         TrGra_LoadClActPalette(arc, trainerClass, CLACT_VRAM_SUB, 0x60, HEAPID_HALL_OF_FAME_DEMO);
-    wk->celRes[HALL_OF_FAME_DEMO_CEL_TRAINER_SUB] =
+    wk->celResource[HALL_OF_FAME_DEMO_CEL_TRAINER_SUB] =
         TrGra_LoadClActCellAnims(trainerClass, 0, CLACT_VRAM_SUB, HEAPID_HALL_OF_FAME_DEMO);
     GFL_ArcToolFree(arc);
     wk->clact[HALL_OF_FAME_DEMO_OBJ_TRAINER_MAIN] = HallOfFameDemoObj_Add(wk, &sHallOfFameDemoObjTrainerMain);
@@ -614,7 +626,7 @@ void HallOfFameDemoObj_MainConfetti(HallOfFameDemoWork *wk) {
                     setup.setup.y = y - 24;
                 }
                 wk->clact[i] = HallOfFameDemoObj_Add(wk, &setup);
-                HallOfFameDemoObj_SetAnime(wk, i, rand + 4);
+                HallOfFameDemoObj_SetAnim(wk, i, rand + 4);
                 break;
             }
         }

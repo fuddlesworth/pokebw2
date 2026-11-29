@@ -9,14 +9,14 @@
 
 // The screen before and after a link battle, overlay 305 (comm_btl_demo.c): the trainers' names and their parties as
 // rows of Poké Balls around a "VS", and after the battle the Pokémon each side has left and who won
-#define OVERLAY_COMM_BTL_DEMO OVERLAY_ID(305)
+#define OVERLAY_COMM_BATTLE_DEMO OVERLAY_ID(305)
 
 // The screen's heap. Our name, not swan's
-#define HEAPID_COMM_BTL_DEMO 0x74
+#define HEAPID_COMM_BATTLE_DEMO 0x74
 
 // What the screen shows, BattlePlayers' demoType: the introduction or the result, of a battle of two or of four players
 enum {
-    COMM_BTL_DEMO_TYPE_NONE,
+    COMM_BATTLE_DEMO_TYPE_NONE,
     COMM_BTL_DEMO_TYPE_SINGLE_START,
     COMM_BTL_DEMO_TYPE_SINGLE_END,
     COMM_BTL_DEMO_TYPE_MULTI_START,
@@ -32,10 +32,10 @@ enum {
 
 // What the result screen shows a Pokémon as, a BattlePlayer's order[]
 enum {
-    COMM_BTL_DEMO_POKE_HEALTHY,
-    COMM_BTL_DEMO_POKE_SICK,
+    COMM_BATTLE_DEMO_POKEMON_HEALTHY,
+    COMM_BATTLE_DEMO_POKEMON_SICK,
     COMM_BTL_DEMO_POKE_FAINTED,
-    COMM_BTL_DEMO_POKE_NONE,
+    COMM_BATTLE_DEMO_POKEMON_NONE,
 };
 
 // What the screen is called with
@@ -45,7 +45,7 @@ typedef struct {
     BOOL competition;
     // Where the result screen counts the battle and its result, or NULL
     GameRecords *records;
-} CommBtlDemoParam;
+} CommBattleDemoParam;
 
 extern const GameProcFunctions CommBtlDemoProc;
 

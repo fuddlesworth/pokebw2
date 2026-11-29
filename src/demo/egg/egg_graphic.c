@@ -24,16 +24,16 @@ typedef struct {
 
 typedef struct {
     CellActorUnit *unit;
-} EggDemoClAct;
+} EggDemoCellActor;
 
 typedef struct {
     G3DCamera *camera;
-} EggDemoG3dSys;
+} EggDemoG3dSystem;
 
 struct EggDemoGraphic {
     EggDemoBG bg;
-    EggDemoClAct clact;
-    EggDemoG3dSys g3d;
+    EggDemoCellActor clact;
+    EggDemoG3dSystem g3d;
     TCB *vblankTask;
 };
 
@@ -49,15 +49,15 @@ static void EggDemoBG_Init(EggDemoBG *bg, HeapID heapId);
 static void EggDemoBG_Free(EggDemoBG *bg);
 static void EggDemoBG_Update(EggDemoBG *bg);
 static void EggDemoBG_VBlank(EggDemoBG *bg);
-static void EggDemoClAct_Init(EggDemoClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void EggDemoClAct_Free(EggDemoClAct *clact);
-static void EggDemoClAct_Update(EggDemoClAct *clact);
-static void EggDemoClAct_VBlank(EggDemoClAct *clact);
-static CellActorUnit *EggDemoClAct_GetUnit(EggDemoClAct *clact);
-static void EggDemoG3dSys_Init(EggDemoG3dSys *g3d, HeapID heapId);
-static void EggDemoG3dSys_Free(EggDemoG3dSys *g3d);
-static void EggDemoG3dSys_Begin(EggDemoG3dSys *g3d);
-static void EggDemoG3dSys_End(EggDemoG3dSys *g3d);
+static void EggDemoCellActor_Init(EggDemoCellActor *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void EggDemoCellActor_Free(EggDemoCellActor *clact);
+static void EggDemoCellActor_Update(EggDemoCellActor *clact);
+static void EggDemoCellActor_VBlank(EggDemoCellActor *clact);
+static CellActorUnit *EggDemoCellActor_GetUnit(EggDemoCellActor *clact);
+static void EggDemoG3dSystem_Init(EggDemoG3dSystem *g3d, HeapID heapId);
+static void EggDemoG3dSystem_Free(EggDemoG3dSystem *g3d);
+static void EggDemoG3dSystem_Begin(EggDemoG3dSystem *g3d);
+static void EggDemoG3dSystem_End(EggDemoG3dSystem *g3d);
 
 static const BGSysVRAMConfig sVRAMConfig = {
     GX_VRAM_BG_128_A,  GX_VRAM_BGEXTPLTT_NONE,  GX_VRAM_SUB_BG_128_C,       GX_VRAM_SUB_BGEXTPLTT_NONE,
@@ -145,16 +145,16 @@ EggDemoGraphic *EggDemoGraphic_Create(u32 layout, HeapID heapId) {
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     EggDemoBG_Init(&graphic->bg, heapId);
-    EggDemoClAct_Init(&graphic->clact, &sVRAMConfig, heapId);
-    EggDemoG3dSys_Init(&graphic->g3d, heapId);
+    EggDemoCellActor_Init(&graphic->clact, &sVRAMConfig, heapId);
+    EggDemoG3dSystem_Init(&graphic->g3d, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(EggDemoGraphic_VBlank, graphic, 0);
     return graphic;
 }
 
 void EggDemoGraphic_Free(EggDemoGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
-    EggDemoG3dSys_Free(&graphic->g3d);
-    EggDemoClAct_Free(&graphic->clact);
+    EggDemoG3dSystem_Free(&graphic->g3d);
+    EggDemoCellActor_Free(&graphic->clact);
     EggDemoBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -166,27 +166,27 @@ void EggDemoGraphic_Free(EggDemoGraphic *graphic) {
 }
 
 void EggDemoGraphic_Update(EggDemoGraphic *graphic) {
-    EggDemoClAct_Update(&graphic->clact);
+    EggDemoCellActor_Update(&graphic->clact);
     EggDemoBG_Update(&graphic->bg);
 }
 
 void EggDemoGraphic_Begin3D(EggDemoGraphic *graphic) {
-    EggDemoG3dSys_Begin(&graphic->g3d);
+    EggDemoG3dSystem_Begin(&graphic->g3d);
 }
 
 void EggDemoGraphic_End3D(EggDemoGraphic *graphic) {
-    EggDemoG3dSys_End(&graphic->g3d);
+    EggDemoG3dSystem_End(&graphic->g3d);
 }
 
-CellActorUnit *EggDemoGraphic_GetClActUnit(EggDemoGraphic *graphic) {
-    return EggDemoClAct_GetUnit(&graphic->clact);
+CellActorUnit *EggDemoGraphic_GetCellActorUnit(EggDemoGraphic *graphic) {
+    return EggDemoCellActor_GetUnit(&graphic->clact);
 }
 
 static void EggDemoGraphic_VBlank(TCB *tcb, void *data) {
     EggDemoGraphic *graphic = data;
 
     EggDemoBG_VBlank(&graphic->bg);
-    EggDemoClAct_VBlank(&graphic->clact);
+    EggDemoCellActor_VBlank(&graphic->clact);
 }
 
 static void EggDemoBG_Init(EggDemoBG *bg, HeapID heapId) {
@@ -221,8 +221,8 @@ static void EggDemoBG_VBlank(EggDemoBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void EggDemoClAct_Init(EggDemoClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(EggDemoClAct));
+static void EggDemoCellActor_Init(EggDemoCellActor *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+    MI_CpuFill8(clact, 0, sizeof(EggDemoCellActor));
     ClActSys_Create(&sClActSetup, vramConfig, heapId);
     clact->unit = ClActUnit_Create(128, 0, heapId);
     ClActUnit_UseSystemRenderer(clact->unit);
@@ -230,25 +230,25 @@ static void EggDemoClAct_Init(EggDemoClAct *clact, const BGSysVRAMConfig *vramCo
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void EggDemoClAct_Free(EggDemoClAct *clact) {
+static void EggDemoCellActor_Free(EggDemoCellActor *clact) {
     ClActUnit_Delete(clact->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(EggDemoClAct));
+    MI_CpuFill8(clact, 0, sizeof(EggDemoCellActor));
 }
 
-static void EggDemoClAct_Update(EggDemoClAct *clact) {
+static void EggDemoCellActor_Update(EggDemoCellActor *clact) {
     ClActSys_Draw();
 }
 
-static void EggDemoClAct_VBlank(EggDemoClAct *clact) {
+static void EggDemoCellActor_VBlank(EggDemoCellActor *clact) {
     ClActSys_VBlank();
 }
 
-static CellActorUnit *EggDemoClAct_GetUnit(EggDemoClAct *clact) {
+static CellActorUnit *EggDemoCellActor_GetUnit(EggDemoCellActor *clact) {
     return clact->unit;
 }
 
-static void EggDemoG3dSys_Init(EggDemoG3dSys *g3d, HeapID heapId) {
+static void EggDemoG3dSystem_Init(EggDemoG3dSystem *g3d, HeapID heapId) {
     GFL_G3DSysCreate(FALSE, 2, 0, 1, 0, heapId, EggDemoGraphic_G3DInit);
     // A 40 degree field of view
     g3d->camera = GFL_G3DCameraCreate(G3DCAM_PROJECTION_PERSPECTIVE, FX_SinIdx(DEG_TO_IDX(20)),
@@ -256,17 +256,17 @@ static void EggDemoG3dSys_Init(EggDemoG3dSys *g3d, HeapID heapId) {
                                       0, &sCameraPosition, &sCameraUpVector, &sCameraTarget, heapId);
 }
 
-static void EggDemoG3dSys_Free(EggDemoG3dSys *g3d) {
+static void EggDemoG3dSystem_Free(EggDemoG3dSystem *g3d) {
     GFL_G3DCameraFree(g3d->camera);
     GFL_G3DSysFree();
 }
 
-static void EggDemoG3dSys_Begin(EggDemoG3dSys *g3d) {
+static void EggDemoG3dSystem_Begin(EggDemoG3dSystem *g3d) {
     GFL_G3DSysReset();
     GFL_G3DCameraFlush(g3d->camera);
     GFL_G3DSysMtxViewFlush();
 }
 
-static void EggDemoG3dSys_End(EggDemoG3dSys *g3d) {
+static void EggDemoG3dSystem_End(EggDemoG3dSystem *g3d) {
     GFL_G3DSysReqSwapBuffers();
 }

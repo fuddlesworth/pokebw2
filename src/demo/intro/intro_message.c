@@ -33,7 +33,7 @@ typedef struct {
     s32 result;
 } IntroMenu;
 
-struct IntroMsg {
+struct IntroMessage {
     HeapID heapId;
     PrintQueue *printQueue;
     WordSet *wordSet;
@@ -51,17 +51,17 @@ struct IntroMsg {
     WaitIcon *waitIcon;
 };
 
-// The two window frames that IntroMsg_Print draws
+// The two window frames that IntroMessage_Print draws
 #define FRAME_0_CHAR 7
 #define FRAME_0_PALETTE 9
 #define FRAME_1_CHAR 16
 #define FRAME_1_PALETTE 8
 
 #define WINDOW_PALETTE 10
-#define STRBUF_SIZE 1600
+#define STRING_BUFFER_SIZE 1600
 
-IntroMsg *IntroMsg_Create(HeapID heapId) {
-    IntroMsg *msg = GFL_HeapAllocate(heapId, sizeof(IntroMsg), TRUE, "intro_msg.c", 129);
+IntroMessage *IntroMessage_Create(HeapID heapId) {
+    IntroMessage *msg = GFL_HeapAllocate(heapId, sizeof(IntroMessage), TRUE, "intro_msg.c", 129);
     BmpWin *window;
 
     msg->heapId = heapId;
@@ -72,8 +72,8 @@ IntroMsg *IntroMsg_Create(HeapID heapId) {
     LoadSysMsgBox(1, FRAME_0_CHAR, FRAME_0_PALETTE, 0, heapId);
     LoadSysMsgBox(1, FRAME_1_CHAR, FRAME_1_PALETTE, 1, heapId);
     msg->font = GFL_FontCreate(ARCID_FONT, 0, 1, 0, msg->heapId);
-    msg->strbuf = GFL_StrBufCreate(STRBUF_SIZE, msg->heapId);
-    msg->expanded = GFL_StrBufCreate(STRBUF_SIZE, msg->heapId);
+    msg->strbuf = GFL_StrBufCreate(STRING_BUFFER_SIZE, msg->heapId);
+    msg->expanded = GFL_StrBufCreate(STRING_BUFFER_SIZE, msg->heapId);
     msg->menuWindow = BmpWin_CreateDynamic(1, 22, 13, 9, 4, WINDOW_PALETTE, 1);
     GFL_BitmapFill(BmpWin_GetBitmap(msg->menuWindow), 0);
     window = msg->menuWindow;
@@ -86,8 +86,8 @@ IntroMsg *IntroMsg_Create(HeapID heapId) {
     return msg;
 }
 
-void IntroMsg_Free(IntroMsg *msg) {
-    IntroMsg_HideWaitIcon(msg);
+void IntroMessage_Free(IntroMessage *msg) {
+    IntroMessage_HideWaitIcon(msg);
     KeyCursor_Free(msg->keyCursor);
     GFL_StrBufFree(msg->strbuf);
     GFL_StrBufFree(msg->expanded);
@@ -108,19 +108,19 @@ void IntroMsg_Free(IntroMsg *msg) {
     GFL_HeapFree(msg);
 }
 
-void IntroMsg_LoadMessages(IntroMsg *msg, BOOL preload, u16 fileId) {
+void IntroMessage_LoadMessages(IntroMessage *msg, BOOL preload, u16 fileId) {
     if (msg->msgData != NULL) {
         GFL_MsgDataFree(msg->msgData);
     }
     msg->msgData = GFL_MsgSysLoadData(preload, ARCID_SYSTEM_MESSAGE, fileId, msg->heapId);
 }
 
-void IntroMsg_Update(IntroMsg *msg) {
+void IntroMessage_Update(IntroMessage *msg) {
     GFL_TCBExMgrUpdate(msg->tcbManager);
     PrintQueue_Main(msg->printQueue);
 }
 
-void IntroMsg_Print(IntroMsg *msg, u32 messageId, BOOL frame) {
+void IntroMessage_Print(IntroMessage *msg, u32 messageId, BOOL frame) {
     s32 wait = TextSpeed_GetCurrentWait();
     BmpWin *window = msg->window;
 
@@ -140,11 +140,11 @@ void IntroMsg_Print(IntroMsg *msg, u32 messageId, BOOL frame) {
     GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(window));
 }
 
-void IntroMsg_Clear(IntroMsg *msg) {
+void IntroMessage_Clear(IntroMessage *msg) {
     BmpWin_ClearFrame(msg->window, WINFRAME_TRANSFER_NOW);
 }
 
-u32 IntroMsg_GetPrintState(IntroMsg *msg) {
+u32 IntroMessage_GetPrintState(IntroMessage *msg) {
     if (msg->printStream == NULL) {
         return PRINT_STREAM_DONE;
     }
@@ -152,7 +152,7 @@ u32 IntroMsg_GetPrintState(IntroMsg *msg) {
 }
 
 // Prints the message on, with A, B or a touch hurrying it and going past its pauses. Returns TRUE once it has ended
-BOOL IntroMsg_UpdatePrint(IntroMsg *msg) {
+BOOL IntroMessage_UpdatePrint(IntroMessage *msg) {
     if (msg->printStream != NULL) {
         KeyCursor_Update(msg->keyCursor, msg->printStream, msg->window);
         switch (PrintStream_GetState(msg->printStream)) {
@@ -178,13 +178,13 @@ BOOL IntroMsg_UpdatePrint(IntroMsg *msg) {
     return FALSE;
 }
 
-static PrintWindow *IntroMsg_InitMenuPrint(IntroMsg *msg, BmpWin *window) {
+static PrintWindow *IntroMessage_InitMenuPrint(IntroMessage *msg, BmpWin *window) {
     msg->menuPrint.window = window;
     msg->menuPrint.flushPending = FALSE;
     return &msg->menuPrint;
 }
 
-void IntroMsg_OpenMenu(IntroMsg *msg, const IntroMenuItem *items, u32 count, BOOL cancelable) {
+void IntroMessage_OpenMenu(IntroMessage *msg, const IntroMenuItem *items, u32 count, BOOL cancelable) {
     IntroMenu *menu;
     BmpWin *window;
     const IntroMenuItem *item;
@@ -222,7 +222,7 @@ void IntroMsg_OpenMenu(IntroMsg *msg, const IntroMenuItem *items, u32 count, BOO
     header.fontSizeX = 16;
     header.fontSizeY = 16;
     header.msgData = NULL;
-    header.printWindow = IntroMsg_InitMenuPrint(msg, window);
+    header.printWindow = IntroMessage_InitMenuPrint(msg, window);
     header.queue = msg->printQueue;
     header.font = msg->font;
     header.wait = 20;
@@ -239,7 +239,7 @@ void IntroMsg_OpenMenu(IntroMsg *msg, const IntroMenuItem *items, u32 count, BOO
     }
 }
 
-void IntroMsg_CloseMenu(IntroMsg *msg) {
+void IntroMessage_CloseMenu(IntroMessage *msg) {
     IntroMenu *menu = &msg->menu;
 
     BmpWin_ClearFrame(msg->menuWindow, WINFRAME_TRANSFER_NOW);
@@ -250,13 +250,13 @@ void IntroMsg_CloseMenu(IntroMsg *msg) {
     MI_CpuFill8(menu, 0, sizeof(IntroMenu));
 }
 
-void IntroMsg_UpdateMenu(IntroMsg *msg) {
+void IntroMessage_UpdateMenu(IntroMessage *msg) {
     IntroMenu *menu = &msg->menu;
 
     menu->result = BmpMenuList_Update(menu->list);
 }
 
-u32 IntroMsg_GetMenuResult(IntroMsg *msg, s32 *value) {
+u32 IntroMessage_GetMenuResult(IntroMessage *msg, s32 *value) {
     s32 result = msg->menu.result;
 
     switch (result) {
@@ -271,15 +271,15 @@ u32 IntroMsg_GetMenuResult(IntroMsg *msg, s32 *value) {
     return INTRO_MENU_CHOSEN;
 }
 
-WordSet *IntroMsg_GetWordSet(IntroMsg *msg) {
+WordSet *IntroMessage_GetWordSet(IntroMessage *msg) {
     return msg->wordSet;
 }
 
-void IntroMsg_ShowWaitIcon(IntroMsg *msg) {
+void IntroMessage_ShowWaitIcon(IntroMessage *msg) {
     WaitIcon_Start(msg->waitIcon, GFL_VBlankGetTCBMgr(), msg->window, 15, 16);
 }
 
-void IntroMsg_HideWaitIcon(IntroMsg *msg) {
+void IntroMessage_HideWaitIcon(IntroMessage *msg) {
     if (msg->waitIcon != NULL) {
         WaitIcon_Free(msg->waitIcon);
         msg->waitIcon = NULL;

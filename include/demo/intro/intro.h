@@ -38,20 +38,20 @@ typedef struct {
     // INTRO_MODE_*
     u32 mode;
     // ov162's creation of the save data, which runs while the intro does
-    SaveControlIntr *saveTask;
+    SaveControlInterrupt *saveTask;
     // The handle of the Pokémon's cry
-    u32 pokeVoice;
+    u32 pokemonVoice;
     const u16 *rivalName;
     // INTRO_RESULT_*
     u32 result;
 } IntroParam;
 
 typedef struct IntroGraphic IntroGraphic;
-typedef struct IntroCmd IntroCmd;
-typedef struct IntroMcss IntroMcss;
+typedef struct IntroCommand IntroCommand;
+typedef struct IntroMultiCellSprite IntroMultiCellSprite;
 typedef struct IntroG3d IntroG3d;
 typedef struct IntroParticle IntroParticle;
-typedef struct IntroMsg IntroMsg;
+typedef struct IntroMessage IntroMessage;
 
 extern const GameProcFunctions INTRO_PROC_FUNCTIONS;
 // The sound sequences that the intro plays, which ov162 loads before it
@@ -64,14 +64,14 @@ void IntroGraphic_Free(IntroGraphic *graphic);
 void IntroGraphic_Update(IntroGraphic *graphic);
 void IntroGraphic_Begin3D(IntroGraphic *graphic);
 void IntroGraphic_End3D(IntroGraphic *graphic);
-CellActorUnit *IntroGraphic_GetClActUnit(IntroGraphic *graphic);
+CellActorUnit *IntroGraphic_GetCellActorUnit(IntroGraphic *graphic);
 
 // intro_cmd.c
-IntroCmd *IntroCmd_Create(IntroG3d *g3d, IntroParticle *particle, IntroMcss *mcss, IntroParam *param,
-                          IntroGraphic *graphic, HeapID heapId);
-void IntroCmd_Free(IntroCmd *cmd);
+IntroCommand *IntroCommand_Create(IntroG3d *g3d, IntroParticle *particle, IntroMultiCellSprite *mcss, IntroParam *param,
+                                  IntroGraphic *graphic, HeapID heapId);
+void IntroCommand_Free(IntroCommand *cmd);
 // Runs the script, and returns FALSE once it has ended
-BOOL IntroCmd_Update(IntroCmd *cmd);
+BOOL IntroCommand_Update(IntroCommand *cmd);
 
 // intro_msg.c
 typedef struct {
@@ -79,44 +79,44 @@ typedef struct {
     s32 value;
 } IntroMenuItem;
 
-// IntroMsg_GetMenuResult's results
+// IntroMessage_GetMenuResult's results
 enum {
     INTRO_MENU_NONE,
     INTRO_MENU_CHOSEN,
     INTRO_MENU_CANCELLED,
 };
 
-IntroMsg *IntroMsg_Create(HeapID heapId);
-void IntroMsg_Free(IntroMsg *msg);
-void IntroMsg_LoadMessages(IntroMsg *msg, BOOL preload, u16 fileId);
-void IntroMsg_Update(IntroMsg *msg);
-void IntroMsg_Print(IntroMsg *msg, u32 messageId, BOOL frame);
-void IntroMsg_Clear(IntroMsg *msg);
-u32 IntroMsg_GetPrintState(IntroMsg *msg);
-BOOL IntroMsg_UpdatePrint(IntroMsg *msg);
-void IntroMsg_OpenMenu(IntroMsg *msg, const IntroMenuItem *items, u32 count, BOOL cancelable);
-void IntroMsg_CloseMenu(IntroMsg *msg);
-void IntroMsg_UpdateMenu(IntroMsg *msg);
-u32 IntroMsg_GetMenuResult(IntroMsg *msg, s32 *value);
-WordSet *IntroMsg_GetWordSet(IntroMsg *msg);
-void IntroMsg_ShowWaitIcon(IntroMsg *msg);
-void IntroMsg_HideWaitIcon(IntroMsg *msg);
+IntroMessage *IntroMessage_Create(HeapID heapId);
+void IntroMessage_Free(IntroMessage *msg);
+void IntroMessage_LoadMessages(IntroMessage *msg, BOOL preload, u16 fileId);
+void IntroMessage_Update(IntroMessage *msg);
+void IntroMessage_Print(IntroMessage *msg, u32 messageId, BOOL frame);
+void IntroMessage_Clear(IntroMessage *msg);
+u32 IntroMessage_GetPrintState(IntroMessage *msg);
+BOOL IntroMessage_UpdatePrint(IntroMessage *msg);
+void IntroMessage_OpenMenu(IntroMessage *msg, const IntroMenuItem *items, u32 count, BOOL cancelable);
+void IntroMessage_CloseMenu(IntroMessage *msg);
+void IntroMessage_UpdateMenu(IntroMessage *msg);
+u32 IntroMessage_GetMenuResult(IntroMessage *msg, s32 *value);
+WordSet *IntroMessage_GetWordSet(IntroMessage *msg);
+void IntroMessage_ShowWaitIcon(IntroMessage *msg);
+void IntroMessage_HideWaitIcon(IntroMessage *msg);
 
 // intro_mcss.c
-IntroMcss *IntroMcss_Create(HeapID heapId, u32 mode);
-void IntroMcss_Free(IntroMcss *mcss);
-void IntroMcss_Draw(IntroMcss *mcss);
-void IntroMcss_Add(IntroMcss *mcss, fx32 x, fx32 y, fx32 z, const MCSSLoadInfo *info, u8 index);
-void IntroMcss_AddPokemon(IntroMcss *mcss, fx32 x, fx32 y, fx32 z, u32 species, u8 index);
-void IntroMcss_SetVisible(IntroMcss *mcss, BOOL visible, u8 index);
-void IntroMcss_SetAnimation(IntroMcss *mcss, u8 index, u32 animation, BOOL restartAtEnd);
-BOOL IntroMcss_IsAnimationEnded(IntroMcss *mcss, u8 index);
-void IntroMcss_ClearAnimationEnded(IntroMcss *mcss, u8 index);
-void IntroMcss_SetAlpha(IntroMcss *mcss, u8 index, u32 alpha);
-void IntroMcss_SetFlipV(IntroMcss *mcss, u8 index, BOOL enable);
-BOOL IntroMcss_MoveX(IntroMcss *mcss, u8 index, fx32 step, fx32 target);
-BOOL IntroMcss_DecreaseY(IntroMcss *mcss, fx32 step, fx32 min);
-void IntroMcss_Update(IntroMcss *mcss);
+IntroMultiCellSprite *IntroMultiCellSprite_Create(HeapID heapId, u32 mode);
+void IntroMultiCellSprite_Free(IntroMultiCellSprite *mcss);
+void IntroMultiCellSprite_Draw(IntroMultiCellSprite *mcss);
+void IntroMultiCellSprite_Add(IntroMultiCellSprite *mcss, fx32 x, fx32 y, fx32 z, const MCSSLoadInfo *info, u8 index);
+void IntroMultiCellSprite_AddPokemon(IntroMultiCellSprite *mcss, fx32 x, fx32 y, fx32 z, u32 species, u8 index);
+void IntroMultiCellSprite_SetVisible(IntroMultiCellSprite *mcss, BOOL visible, u8 index);
+void IntroMultiCellSprite_SetAnimation(IntroMultiCellSprite *mcss, u8 index, u32 animation, BOOL restartAtEnd);
+BOOL IntroMultiCellSprite_IsAnimationEnded(IntroMultiCellSprite *mcss, u8 index);
+void IntroMultiCellSprite_ClearAnimationEnded(IntroMultiCellSprite *mcss, u8 index);
+void IntroMultiCellSprite_SetAlpha(IntroMultiCellSprite *mcss, u8 index, u32 alpha);
+void IntroMultiCellSprite_SetFlipV(IntroMultiCellSprite *mcss, u8 index, BOOL enable);
+BOOL IntroMultiCellSprite_MoveX(IntroMultiCellSprite *mcss, u8 index, fx32 step, fx32 target);
+BOOL IntroMultiCellSprite_DecreaseY(IntroMultiCellSprite *mcss, fx32 step, fx32 min);
+void IntroMultiCellSprite_Update(IntroMultiCellSprite *mcss);
 
 // intro_g3d.c
 // The gender model's animation modes. Stored INITIAL is idle; SetMode(INITIAL)
@@ -143,6 +143,6 @@ void IntroG3d_SetFrame(IntroG3d *g3d, u32 frame);
 IntroParticle *IntroParticle_Create(IntroGraphic *graphic, HeapID heapId);
 void IntroParticle_Free(IntroParticle *particle);
 void IntroParticle_Update(IntroParticle *particle);
-void IntroParticle_SetPos(IntroParticle *particle, fx32 x, fx32 y, fx32 z);
+void IntroParticle_SetPosition(IntroParticle *particle, fx32 x, fx32 y, fx32 z);
 
 #endif // POKEBW2_DEMO_INTRO_H

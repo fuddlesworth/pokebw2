@@ -9,8 +9,8 @@
 #include "demo/demo_3d/demo_3d_data.h"
 #include "demo/demo_3d/demo_3d_engine.h"
 
-typedef void (*Demo3DCmdFunc)(Demo3DCmdSys *sys, Demo3DEngine *engine, s32 *params);
+typedef void (*Demo3DCommandFunction)(Demo3DCommandSystem *sys, Demo3DEngine *engine, s32 *params);
 
-extern Demo3DCmdFunc gDemo3DCmdFuncs[DEMO3D_CMD_COUNT + 1];
+extern Demo3DCommandFunction gDemo3DCommandFuncs[DEMO3D_COMMAND_COUNT + 1];
 
 #endif // POKEBW2_DEMO_DEMO_3D_DEMO_3D_COMMAND_H

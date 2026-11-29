@@ -21,16 +21,16 @@ typedef struct {
 
 typedef struct {
     CellActorUnit *unit;
-} TheEndClAct;
+} TheEndCellActor;
 
 typedef struct {
     G3DCamera *camera;
-} TheEndG3dSys;
+} TheEndG3dSystem;
 
 struct TheEndGraphic {
     TheEndBG bg;
-    TheEndClAct clact;
-    TheEndG3dSys g3d;
+    TheEndCellActor clact;
+    TheEndG3dSystem g3d;
     TCB *vblankTask;
 };
 
@@ -46,19 +46,19 @@ static void TheEndBG_Init(TheEndBG *bg, HeapID heapId);
 static void TheEndBG_Free(TheEndBG *bg);
 static void TheEndBG_Update(TheEndBG *bg);
 static void TheEndBG_VBlank(TheEndBG *bg);
-static void TheEndClAct_Init(TheEndClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void TheEndClAct_Free(TheEndClAct *clact);
-static void TheEndClAct_Update(TheEndClAct *clact);
-static void TheEndClAct_VBlank(TheEndClAct *clact);
-static void TheEndG3dSys_Init(TheEndG3dSys *g3d, HeapID heapId);
-static void TheEndG3dSys_Free(TheEndG3dSys *g3d);
+static void TheEndCellActor_Init(TheEndCellActor *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void TheEndCellActor_Free(TheEndCellActor *clact);
+static void TheEndCellActor_Update(TheEndCellActor *clact);
+static void TheEndCellActor_VBlank(TheEndCellActor *clact);
+static void TheEndG3dSystem_Init(TheEndG3dSystem *g3d, HeapID heapId);
+static void TheEndG3dSystem_Free(TheEndG3dSystem *g3d);
 
 static const VecFx32 sTheEndCameraTarget = { 0, FX32_ONE, 0 };
 static const VecFx32 sTheEndCameraPosition = { FX32_CONST(6.7), FX32_CONST(6.7), FX32_CONST(17.3) };
 static const VecFx32 sTheEndCameraUpVector = { 0, FX32_CONST(2.6), 0 };
 
 static const BGSysLCDConfig sTheEndLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_3D };
-static const ClActSysSetup sTheEndClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
+static const ClActSysSetup sTheEndCellActorSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
 
 static const Light sTheEndLights[] = {
     { { 0, -FX16_ONE, 0 }, GX_RGB(16, 16, 16) },
@@ -122,16 +122,16 @@ TheEndGraphic *TheEndGraphic_Create(u32 layout, HeapID heapId) {
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     TheEndBG_Init(&graphic->bg, heapId);
-    TheEndClAct_Init(&graphic->clact, &sTheEndVRAMConfig, heapId);
-    TheEndG3dSys_Init(&graphic->g3d, heapId);
+    TheEndCellActor_Init(&graphic->clact, &sTheEndVRAMConfig, heapId);
+    TheEndG3dSystem_Init(&graphic->g3d, heapId);
     graphic->vblankTask = GFL_VBlankTCBAdd(TheEndGraphic_VBlank, graphic, 0);
     return graphic;
 }
 
 void TheEndGraphic_Free(TheEndGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
-    TheEndG3dSys_Free(&graphic->g3d);
-    TheEndClAct_Free(&graphic->clact);
+    TheEndG3dSystem_Free(&graphic->g3d);
+    TheEndCellActor_Free(&graphic->clact);
     TheEndBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
@@ -143,7 +143,7 @@ void TheEndGraphic_Free(TheEndGraphic *graphic) {
 }
 
 void TheEndGraphic_Update(TheEndGraphic *graphic) {
-    TheEndClAct_Update(&graphic->clact);
+    TheEndCellActor_Update(&graphic->clact);
     TheEndBG_Update(&graphic->bg);
 }
 
@@ -151,7 +151,7 @@ static void TheEndGraphic_VBlank(TCB *tcb, void *data) {
     TheEndGraphic *graphic = data;
 
     TheEndBG_VBlank(&graphic->bg);
-    TheEndClAct_VBlank(&graphic->clact);
+    TheEndCellActor_VBlank(&graphic->clact);
 }
 
 static void TheEndBG_Init(TheEndBG *bg, HeapID heapId) {
@@ -186,30 +186,30 @@ static void TheEndBG_VBlank(TheEndBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void TheEndClAct_Init(TheEndClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(TheEndClAct));
-    ClActSys_Create(&sTheEndClActSetup, vramConfig, heapId);
+static void TheEndCellActor_Init(TheEndCellActor *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+    MI_CpuFill8(clact, 0, sizeof(TheEndCellActor));
+    ClActSys_Create(&sTheEndCellActorSetup, vramConfig, heapId);
     clact->unit = ClActUnit_Create(128, 0, heapId);
     ClActUnit_UseSystemRenderer(clact->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void TheEndClAct_Free(TheEndClAct *clact) {
+static void TheEndCellActor_Free(TheEndCellActor *clact) {
     ClActUnit_Delete(clact->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(TheEndClAct));
+    MI_CpuFill8(clact, 0, sizeof(TheEndCellActor));
 }
 
-static void TheEndClAct_Update(TheEndClAct *clact) {
+static void TheEndCellActor_Update(TheEndCellActor *clact) {
     ClActSys_Draw();
 }
 
-static void TheEndClAct_VBlank(TheEndClAct *clact) {
+static void TheEndCellActor_VBlank(TheEndCellActor *clact) {
     ClActSys_VBlank();
 }
 
-static void TheEndG3dSys_Init(TheEndG3dSys *g3d, HeapID heapId) {
+static void TheEndG3dSystem_Init(TheEndG3dSystem *g3d, HeapID heapId) {
     GFL_G3DSysCreate(FALSE, 1, 0, 1, 0, heapId, TheEndGraphic_G3DInit);
     // A 40 degree field of view
     g3d->camera = GFL_G3DCameraCreate(G3DCAM_PROJECTION_PERSPECTIVE, FX_SinIdx(DEG_TO_IDX(20)),
@@ -217,7 +217,7 @@ static void TheEndG3dSys_Init(TheEndG3dSys *g3d, HeapID heapId) {
                                       0, &sTheEndCameraPosition, &sTheEndCameraUpVector, &sTheEndCameraTarget, heapId);
 }
 
-static void TheEndG3dSys_Free(TheEndG3dSys *g3d) {
+static void TheEndG3dSystem_Free(TheEndG3dSystem *g3d) {
     GFL_G3DCameraFree(g3d->camera);
     GFL_G3DSysFree();
 }

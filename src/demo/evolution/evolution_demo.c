@@ -144,7 +144,7 @@ enum {
 
 // The kinds of the words in a message
 enum {
-    WORD_STRBUF,
+    WORD_STRING_BUFFER,
     WORD_SPECIES,
     WORD_NICKNAME,
     // A pointer to a u16 move
@@ -187,7 +187,7 @@ typedef struct {
     BmpWin *blankWindow;
     u32 frameChars;
     MsgData *msgData;
-    MsgData *moveMsgData;
+    MsgData *moveMessageData;
     StrBuf *message;
     KeyCursor *keyCursor;
     u32 bg1Request;
@@ -240,9 +240,9 @@ static void EvolutionDemo_FreeActors(EvolutionDemoParam *param, EvolutionDemoWor
 static void EvolutionDemo_StartActors(EvolutionDemoParam *param, EvolutionDemoWork *wk);
 static BOOL EvolutionDemo_AreActorsDone(EvolutionDemoParam *param, EvolutionDemoWork *wk);
 static void EvolutionDemo_VBlank(TCB *tcb, void *data);
-static void EvolutionDemo_InitMsg(EvolutionDemoParam *param, EvolutionDemoWork *wk);
-static void EvolutionDemo_FreeMsg(EvolutionDemoParam *param, EvolutionDemoWork *wk);
-static void EvolutionDemo_UpdateMsg(EvolutionDemoParam *param, EvolutionDemoWork *wk);
+static void EvolutionDemo_InitMessage(EvolutionDemoParam *param, EvolutionDemoWork *wk);
+static void EvolutionDemo_FreeMessage(EvolutionDemoParam *param, EvolutionDemoWork *wk);
+static void EvolutionDemo_UpdateMessage(EvolutionDemoParam *param, EvolutionDemoWork *wk);
 static BOOL EvolutionDemo_OnPrintEvent(u32 event);
 static void EvolutionDemo_Print(EvolutionDemoWork *wk, MsgData *msgData, u32 messageId, PrintStreamCallback callback,
                                 u32 type0, void *word0, u32 type1, void *word1);
@@ -465,7 +465,7 @@ static BOOL EvolutionDemo_Main(GameProc *proc, u32 *state, void *param, void *wo
         wk->state = EVOLUTION_DEMO_PRINT_EVOLVED;
         break;
     case EVOLUTION_DEMO_PRINT_EVOLVED:
-        EvolutionDemo_Print(wk, wk->msgData, EvolutionDemo_Text_CongratulationsEvolvedInto, NULL, WORD_STRBUF,
+        EvolutionDemo_Print(wk, wk->msgData, EvolutionDemo_Text_CongratulationsEvolvedInto, NULL, WORD_STRING_BUFFER,
                             wk->nickname, WORD_SPECIES, wk->pkm);
         wk->state = EVOLUTION_DEMO_WAIT_EVOLVED;
         break;
@@ -529,7 +529,7 @@ static BOOL EvolutionDemo_Main(GameProc *proc, u32 *state, void *param, void *wo
                 wk->state = EVOLUTION_DEMO_PRINT_WANTS_MOVE;
             } else {
                 wk->state = EVOLUTION_DEMO_WAIT_LEARNED;
-                EvolutionDemo_Print(wk, wk->moveMsgData, MoveLearning_Text_Learned, NULL, WORD_NICKNAME, wk->pkm,
+                EvolutionDemo_Print(wk, wk->moveMessageData, MoveLearning_Text_Learned, NULL, WORD_NICKNAME, wk->pkm,
                                     WORD_MOVE, &wk->move);
                 EvolutionDemo_PlayLevelUp(param, wk);
             }
@@ -542,8 +542,8 @@ static BOOL EvolutionDemo_Main(GameProc *proc, u32 *state, void *param, void *wo
         break;
     case EVOLUTION_DEMO_PRINT_WANTS_MOVE:
         wk->state = EVOLUTION_DEMO_WAIT_WANTS_MOVE;
-        EvolutionDemo_Print(wk, wk->moveMsgData, MoveLearning_Text_WantsLearnMoveHowever, NULL, WORD_NICKNAME, wk->pkm,
-                            WORD_MOVE, &wk->move);
+        EvolutionDemo_Print(wk, wk->moveMessageData, MoveLearning_Text_WantsLearnMoveHowever, NULL, WORD_NICKNAME,
+                            wk->pkm, WORD_MOVE, &wk->move);
         break;
     case EVOLUTION_DEMO_WAIT_WANTS_MOVE:
         if (EvolutionDemo_IsPrintDone(wk)) {
@@ -674,7 +674,7 @@ static BOOL EvolutionDemo_Main(GameProc *proc, u32 *state, void *param, void *wo
             wk->tcbBuffer = NULL;
             wk->paletteFade = NULL;
             EvolutionDemoGraphic_InitSubBG(wk->graphic);
-            wk->menu = TwoChoiceMenu_Create(wk->heapId, 5, 0, 1, 0, EvolutionDemoGraphic_GetClActUnit(wk->graphic),
+            wk->menu = TwoChoiceMenu_Create(wk->heapId, 5, 0, 1, 0, EvolutionDemoGraphic_GetCellActorUnit(wk->graphic),
                                             wk->font, wk->printQueue, 0);
             GFL_NetSetIconScreen(0, wk->heapId);
             GFL_FadeSet(FADE_ENGINE_B_BLACK, 16, 0, 0);
@@ -705,15 +705,15 @@ static BOOL EvolutionDemo_Main(GameProc *proc, u32 *state, void *param, void *wo
         wk->state = EVOLUTION_DEMO_PRINT_FORGOT;
         break;
     case EVOLUTION_DEMO_PRINT_FORGOT:
-        EvolutionDemo_Print(wk, wk->moveMsgData, MoveLearning_Text_12TaDa, EvolutionDemo_OnPrintEvent, WORD_NICKNAME,
-                            wk->pkm, WORD_MOVE, &wk->forgetMove);
+        EvolutionDemo_Print(wk, wk->moveMessageData, MoveLearning_Text_12TaDa, EvolutionDemo_OnPrintEvent,
+                            WORD_NICKNAME, wk->pkm, WORD_MOVE, &wk->forgetMove);
         wk->state = EVOLUTION_DEMO_WAIT_FORGOT;
         break;
     case EVOLUTION_DEMO_WAIT_FORGOT:
         if (EvolutionDemo_IsPrintDone(wk)) {
             PokeParty_SetMove(wk->pkm, wk->move, wk->slot);
             wk->state = EVOLUTION_DEMO_WAIT_LEARNED_NEW;
-            EvolutionDemo_Print(wk, wk->moveMsgData, MoveLearning_Text_LearnedHowUse, NULL, WORD_NICKNAME, wk->pkm,
+            EvolutionDemo_Print(wk, wk->moveMessageData, MoveLearning_Text_LearnedHowUse, NULL, WORD_NICKNAME, wk->pkm,
                                 WORD_MOVE, &wk->move);
             EvolutionDemo_PlayLevelUp(param, wk);
         }
@@ -736,8 +736,8 @@ static BOOL EvolutionDemo_Main(GameProc *proc, u32 *state, void *param, void *wo
         wk->state = EVOLUTION_DEMO_PRINT_GIVE_UP;
         break;
     case EVOLUTION_DEMO_PRINT_GIVE_UP:
-        EvolutionDemo_Print(wk, wk->moveMsgData, MoveLearning_Text_GiveUpLearningMove, NULL, WORD_NONE, NULL, WORD_MOVE,
-                            &wk->move);
+        EvolutionDemo_Print(wk, wk->moveMessageData, MoveLearning_Text_GiveUpLearningMove, NULL, WORD_NONE, NULL,
+                            WORD_MOVE, &wk->move);
         wk->state = EVOLUTION_DEMO_WAIT_GIVE_UP;
         break;
     case EVOLUTION_DEMO_WAIT_GIVE_UP:
@@ -755,7 +755,7 @@ static BOOL EvolutionDemo_Main(GameProc *proc, u32 *state, void *param, void *wo
         }
         if (result == TWO_CHOICE_MENU_FIRST) {
             wk->state = EVOLUTION_DEMO_WAIT_NOT_LEARNED;
-            EvolutionDemo_Print(wk, wk->moveMsgData, MoveLearning_Text_DidNotLearn, NULL, WORD_NICKNAME, wk->pkm,
+            EvolutionDemo_Print(wk, wk->moveMessageData, MoveLearning_Text_DidNotLearn, NULL, WORD_NICKNAME, wk->pkm,
                                 WORD_MOVE, &wk->move);
         } else if (result == TWO_CHOICE_MENU_SECOND) {
             wk->state = EVOLUTION_DEMO_PRINT_WANTS_MOVE;
@@ -797,7 +797,7 @@ static BOOL EvolutionDemo_Main(GameProc *proc, u32 *state, void *param, void *wo
         if (wk->menu != NULL) {
             TwoChoiceMenu_Main(wk->menu);
         }
-        EvolutionDemo_UpdateMsg(param, wk);
+        EvolutionDemo_UpdateMessage(param, wk);
         PrintQueue_Main(wk->printQueue);
         EvolutionDemoView_Update(wk->view);
         EvolutionDemoEffect_Update(wk->effect);
@@ -823,7 +823,7 @@ static void EvolutionDemo_InitGraphics(EvolutionDemoParam *param, EvolutionDemoW
     EvolutionDemoGraphic_InitSubBG(wk->graphic);
     wk->font = GFL_FontCreate(ARCID_FONT, 0, 0, 0, wk->graphicHeapId);
     wk->printQueue = PrintQueue_CreateDefault(wk->graphicHeapId);
-    EvolutionDemo_InitMsg(param, wk);
+    EvolutionDemo_InitMessage(param, wk);
     wk->menu = NULL;
     EvolutionDemo_InitMenu(param, wk);
     EvolutionDemo_InitBG(param, wk);
@@ -868,7 +868,7 @@ static void EvolutionDemo_FreeGraphics(EvolutionDemoParam *param, EvolutionDemoW
     EvolutionDemo_FreeActors(param, wk);
     EvolutionDemo_FreeBG(param, wk);
     EvolutionDemo_FreeMenu(param, wk);
-    EvolutionDemo_FreeMsg(param, wk);
+    EvolutionDemo_FreeMessage(param, wk);
     PrintQueue_Clear(wk->printQueue);
     PrintQueue_Free(wk->printQueue);
     GFL_FontFree(wk->font);
@@ -1049,7 +1049,7 @@ static void EvolutionDemo_InitActors(EvolutionDemoParam *param, EvolutionDemoWor
     wk->cellAnims = ClActSys_LoadCellAnims(arc, 1, 0, wk->graphicHeapId);
     GFL_ArcToolFree(arc);
     for (i = 0; i < ACTOR_COUNT; i++) {
-        wk->actors[i] = ClActor_Create(EvolutionDemoGraphic_GetClActUnit(wk->graphic), wk->chars, wk->palette,
+        wk->actors[i] = ClActor_Create(EvolutionDemoGraphic_GetCellActorUnit(wk->graphic), wk->chars, wk->palette,
                                        wk->cellAnims, &sActorSetups[i], CLACT_SURFACE_MAIN, wk->graphicHeapId);
         ClActor_SetAutoAnim(wk->actors[i], FALSE);
     }
@@ -1122,7 +1122,7 @@ static void EvolutionDemo_VBlank(TCB *tcb, void *data) {
     }
 }
 
-static void EvolutionDemo_InitMsg(EvolutionDemoParam *param, EvolutionDemoWork *wk) {
+static void EvolutionDemo_InitMessage(EvolutionDemoParam *param, EvolutionDemoWork *wk) {
     BmpWin *window;
 
     GFL_BGSysLoadNCLRDefault(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0x20, 0x20, wk->graphicHeapId);
@@ -1137,7 +1137,7 @@ static void EvolutionDemo_InitMsg(EvolutionDemoParam *param, EvolutionDemoWork *
     GFL_BGSysQueueScrLoad(BmpWin_GetBGIndex(window));
     wk->frameChars = LoadCursorImageEndOfHeap(1, 2, 0, wk->graphicHeapId);
     wk->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_EVOLUTION_DEMO, wk->graphicHeapId);
-    wk->moveMsgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MOVE_LEARNING, wk->graphicHeapId);
+    wk->moveMessageData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MOVE_LEARNING, wk->graphicHeapId);
     wk->tcbExManager = GFL_TCBExMgrCreate(wk->graphicHeapId, wk->graphicHeapId, 1, 0);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
     wk->message = NULL;
@@ -1148,7 +1148,7 @@ static void EvolutionDemo_InitMsg(EvolutionDemoParam *param, EvolutionDemoWork *
     wk->windowShown = FALSE;
 }
 
-static void EvolutionDemo_FreeMsg(EvolutionDemoParam *param, EvolutionDemoWork *wk) {
+static void EvolutionDemo_FreeMessage(EvolutionDemoParam *param, EvolutionDemoWork *wk) {
     KeyCursor_Free(wk->keyCursor);
     if (wk->printStream != NULL) {
         PrintStream_Delete(wk->printStream);
@@ -1158,13 +1158,13 @@ static void EvolutionDemo_FreeMsg(EvolutionDemoParam *param, EvolutionDemoWork *
         GFL_StrBufFree(wk->message);
     }
     GFL_MsgDataFree(wk->msgData);
-    GFL_MsgDataFree(wk->moveMsgData);
+    GFL_MsgDataFree(wk->moveMessageData);
     GFL_BGSysFreeCharMemory(1, CHAR_POS(wk->frameChars), CHAR_SIZE(wk->frameChars));
     BmpWin_Free(wk->window);
     BmpWin_Free(wk->blankWindow);
 }
 
-static void EvolutionDemo_UpdateMsg(EvolutionDemoParam *param, EvolutionDemoWork *wk) {
+static void EvolutionDemo_UpdateMessage(EvolutionDemoParam *param, EvolutionDemoWork *wk) {
     GFL_TCBExMgrUpdate(wk->tcbExManager);
 }
 
@@ -1271,7 +1271,7 @@ static void EvolutionDemo_ShowWindow(EvolutionDemoParam *param, EvolutionDemoWor
 
 static void EvolutionDemo_InitMenu(EvolutionDemoParam *param, EvolutionDemoWork *wk) {
     wk->menuMsgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_YES_NO, wk->graphicHeapId);
-    wk->menu = TwoChoiceMenu_Create(wk->graphicHeapId, 5, 0, 1, 0, EvolutionDemoGraphic_GetClActUnit(wk->graphic),
+    wk->menu = TwoChoiceMenu_Create(wk->graphicHeapId, 5, 0, 1, 0, EvolutionDemoGraphic_GetCellActorUnit(wk->graphic),
                                     wk->font, wk->printQueue, 0);
     wk->choices[0] = NULL;
     wk->choices[1] = NULL;
@@ -1323,7 +1323,7 @@ static StrBuf *EvolutionDemo_FormatMessage(HeapID heapId, MsgData *msgData, u32 
         words[1].value = word1;
         for (i = 0; i < NELEMS(words); i++) {
             switch (words[i].type) {
-            case WORD_STRBUF:
+            case WORD_STRING_BUFFER:
                 GFL_WordSetSetStrbuf(wordSet, i, words[i].value, 0, 1, 0);
                 break;
             case WORD_SPECIES:

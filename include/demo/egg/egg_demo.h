@@ -28,7 +28,7 @@ void EggDemoGraphic_Free(EggDemoGraphic *graphic);
 void EggDemoGraphic_Update(EggDemoGraphic *graphic);
 void EggDemoGraphic_Begin3D(EggDemoGraphic *graphic);
 void EggDemoGraphic_End3D(EggDemoGraphic *graphic);
-CellActorUnit *EggDemoGraphic_GetClActUnit(EggDemoGraphic *graphic);
+CellActorUnit *EggDemoGraphic_GetCellActorUnit(EggDemoGraphic *graphic);
 
 // egg_demo_view.c: the egg and the Pokémon
 EggDemoView *EggDemoView_Create(HeapID heapId, PartyPkm *pkm);

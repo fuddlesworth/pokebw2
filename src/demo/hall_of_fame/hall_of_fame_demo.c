@@ -28,7 +28,7 @@ static BOOL HallOfFameDemo_Init(GameProc *proc, u32 *state, void *param, void *w
 }
 
 static BOOL HallOfFameDemo_Main(GameProc *proc, u32 *state, void *param, void *work) {
-    if (HallOfFameDemoSeq_Main(work) == FALSE) {
+    if (HallOfFameDemoSequence_Main(work) == FALSE) {
         return TRUE;
     }
     return FALSE;

@@ -61,7 +61,7 @@ typedef struct {
     // The name, which starts as a default
     StrBuf *name;
     // The save data that the new game creates in the background
-    SaveControlIntr *saveTask;
+    SaveControlInterrupt *saveTask;
     TrainerGameInfoSave *gameInfo;
     // 1 to allow more than 4 digits, 2 to skip the check of profane words
     u32 skipChecks;

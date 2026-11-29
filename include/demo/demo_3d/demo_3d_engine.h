@@ -12,7 +12,7 @@
 #include "gfl/heap/heap.h"
 #include "nitro/fx.h"
 
-typedef struct Demo3DCmdSys Demo3DCmdSys;
+typedef struct Demo3DCommandSystem Demo3DCommandSystem;
 
 typedef struct {
     Demo3DGraphic *graphic;
@@ -22,7 +22,7 @@ typedef struct {
     HeapID heapId;
     BOOL dual3D;
     fx32 frameStep;
-    G3DCurve *cameraAnm;
+    G3DCurve *cameraAnim;
     G3DManager *g3dMgr;
     G3DCamera *camera;
     fx32 fovySin;
@@ -33,7 +33,7 @@ typedef struct {
     fx32 bottom;
     u32 unitCount;
     SRTMatrix srt;
-    Demo3DCmdSys *cmdSys;
+    Demo3DCommandSystem *commandSystem;
     u16 *scenes;
     const Demo3DSetup *setup;
     Demo3DSceneParam scene;

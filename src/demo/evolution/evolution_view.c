@@ -32,7 +32,7 @@
 // The helix of pieces makes a turn for every three rows of the sprite
 #define TURN_PIECES (PIECE_COLUMNS * 3)
 // A piece has arrived when its squared distance to where it is going is under this
-#define PIECE_ARRIVED_DIST_SQ 0x11ac
+#define PIECE_ARRIVED_DISTANCE_SQ 0x11ac
 
 // The steps of the view
 enum {
@@ -213,17 +213,17 @@ struct EvolutionDemoView {
     MULTI_CELL_SPRITE *mcss[2];
     PiecesManager *pieces;
     // FALSE while the pieces are drawn instead of the sprites
-    BOOL mcssVisible;
+    BOOL multiCellSpriteVisible;
 };
 
-static void EvolutionDemoView_InitMcss(EvolutionDemoView *view);
-static void EvolutionDemoView_FreeMcss(EvolutionDemoView *view);
+static void EvolutionDemoView_InitMultiCellSprite(EvolutionDemoView *view);
+static void EvolutionDemoView_FreeMultiCellSprite(EvolutionDemoView *view);
 static fx32 EvolutionDemoView_GetSpriteY(PartyPkm *pkm);
-static void EvolutionDemoView_AddMcss(EvolutionDemoView *view);
-static void EvolutionDemoView_RemoveMcss(EvolutionDemoView *view);
-static u8 EvolutionDemoView_OtherMcss(u8 index);
-static void EvolutionDemoView_SetMcssOffsets(EvolutionDemoView *view);
-static void EvolutionDemoView_SetMcssX(EvolutionDemoView *view, fx32 x);
+static void EvolutionDemoView_AddMultiCellSprite(EvolutionDemoView *view);
+static void EvolutionDemoView_RemoveMultiCellSprite(EvolutionDemoView *view);
+static u8 EvolutionDemoView_OtherMultiCellSprite(u8 index);
+static void EvolutionDemoView_SetMultiCellSpriteOffsets(EvolutionDemoView *view);
+static void EvolutionDemoView_SetMultiCellSpriteX(EvolutionDemoView *view, fx32 x);
 static void EvolutionDemoView_InitPieces(EvolutionDemoView *view);
 static void EvolutionDemoView_FreePieces(EvolutionDemoView *view);
 static void EvolutionDemoView_UpdatePieces(EvolutionDemoView *view);
@@ -310,17 +310,17 @@ EvolutionDemoView *EvolutionDemoView_Create(HeapID heapId, BOOL played, PartyPkm
     } else {
         view->current = SPRITE_AFTER;
     }
-    EvolutionDemoView_InitMcss(view);
-    EvolutionDemoView_AddMcss(view);
+    EvolutionDemoView_InitMultiCellSprite(view);
+    EvolutionDemoView_AddMultiCellSprite(view);
     EvolutionDemoView_InitPieces(view);
-    view->mcssVisible = TRUE;
+    view->multiCellSpriteVisible = TRUE;
     return view;
 }
 
 void EvolutionDemoView_Free(EvolutionDemoView *view) {
     EvolutionDemoView_FreePieces(view);
-    EvolutionDemoView_RemoveMcss(view);
-    EvolutionDemoView_FreeMcss(view);
+    EvolutionDemoView_RemoveMultiCellSprite(view);
+    EvolutionDemoView_FreeMultiCellSprite(view);
     if (view->evolved != NULL) {
         GFL_HeapFree(view->evolved);
     }
@@ -352,7 +352,8 @@ void EvolutionDemoView_Update(EvolutionDemoView *view) {
     case VIEW_WHITEN:
         view->state = VIEW_WAIT_WHITE;
         MCSS_StartFade(view->mcss[view->current], 0, 16, 0, GX_RGB(31, 31, 31));
-        MCSS_StartFade(view->mcss[EvolutionDemoView_OtherMcss(view->current)], 16, 16, 0, GX_RGB(31, 31, 31));
+        MCSS_StartFade(view->mcss[EvolutionDemoView_OtherMultiCellSprite(view->current)], 16, 16, 0,
+                       GX_RGB(31, 31, 31));
         MCSS_PauseAnimation(view->mcss[view->current]);
         break;
     case VIEW_WAIT_WHITE:
@@ -370,9 +371,9 @@ void EvolutionDemoView_Update(EvolutionDemoView *view) {
         break;
     case VIEW_SHOW_PIECES:
         view->state = VIEW_FADE_PIECES;
-        EvolutionDemoView_SetMcssX(view, FX32_CONST(256));
+        EvolutionDemoView_SetMultiCellSpriteX(view, FX32_CONST(256));
         EvolutionDemoView_SetPiecesPosition(view, 0, FX32_CONST(-0.5), 0);
-        view->mcssVisible = FALSE;
+        view->multiCellSpriteVisible = FALSE;
         NNS_G2dRestartMCAnimation(MCSS_GetMultiCellAnimation(view->mcss[view->current]));
         break;
     case VIEW_UNUSED_7:
@@ -426,14 +427,14 @@ void EvolutionDemoView_Update(EvolutionDemoView *view) {
         if (view->cancelled) {
             view->frame = 0;
         } else {
-            view->current = EvolutionDemoView_OtherMcss(view->current);
+            view->current = EvolutionDemoView_OtherMultiCellSprite(view->current);
             MCSS_Show(view->mcss[view->current]);
-            MCSS_Hide(view->mcss[EvolutionDemoView_OtherMcss(view->current)]);
+            MCSS_Hide(view->mcss[EvolutionDemoView_OtherMultiCellSprite(view->current)]);
             view->frame = 30;
         }
-        EvolutionDemoView_SetMcssX(view, 0);
+        EvolutionDemoView_SetMultiCellSpriteX(view, 0);
         EvolutionDemoView_SetPiecesPosition(view, FX32_CONST(256), FX32_CONST(-0.5), 0);
-        view->mcssVisible = TRUE;
+        view->multiCellSpriteVisible = TRUE;
         break;
     case VIEW_WAIT_FADE_IN:
         if (view->fadeInRequested) {
@@ -479,14 +480,14 @@ void EvolutionDemoView_Update(EvolutionDemoView *view) {
     case VIEW_PLAYED:
         break;
     }
-    if (view->mcssVisible) {
+    if (view->multiCellSpriteVisible) {
         MCSSSys_Update(view->mcssSystem);
     }
     EvolutionDemoView_UpdatePieces(view);
 }
 
 void EvolutionDemoView_Draw(EvolutionDemoView *view) {
-    if (view->mcssVisible) {
+    if (view->multiCellSpriteVisible) {
         MCSSSys_Draw(view->mcssSystem);
     } else {
         EvolutionDemoView_DrawPieces(view);
@@ -539,13 +540,13 @@ BOOL EvolutionDemoView_Cancel(EvolutionDemoView *view) {
     return FALSE;
 }
 
-static void EvolutionDemoView_InitMcss(EvolutionDemoView *view) {
+static void EvolutionDemoView_InitMultiCellSprite(EvolutionDemoView *view) {
     view->mcssSystem = MCSSSys_Create(2, view->heapId);
     MCSSSys_SetTexBase(view->mcssSystem, 0x30000);
     MCSSSys_EnableOrtho(view->mcssSystem);
 }
 
-static void EvolutionDemoView_FreeMcss(EvolutionDemoView *view) {
+static void EvolutionDemoView_FreeMultiCellSprite(EvolutionDemoView *view) {
     MCSSSys_Free(view->mcssSystem);
 }
 
@@ -567,7 +568,7 @@ static fx32 EvolutionDemoView_GetSpriteY(PartyPkm *pkm) {
     return y;
 }
 
-static void EvolutionDemoView_AddMcss(EvolutionDemoView *view) {
+static void EvolutionDemoView_AddMultiCellSprite(EvolutionDemoView *view) {
     u8 i;
     VecFx32 scale;
 
@@ -601,10 +602,10 @@ static void EvolutionDemoView_AddMcss(EvolutionDemoView *view) {
         MCSS_SetLoopAnimation(view->mcss[SPRITE_AFTER]);
         MCSS_SetScale(view->mcss[SPRITE_AFTER], &scale);
     }
-    EvolutionDemoView_SetMcssOffsets(view);
+    EvolutionDemoView_SetMultiCellSpriteOffsets(view);
 }
 
-static void EvolutionDemoView_RemoveMcss(EvolutionDemoView *view) {
+static void EvolutionDemoView_RemoveMultiCellSprite(EvolutionDemoView *view) {
     u8 i;
 
     for (i = 0; i < NELEMS(view->mcss); i++) {
@@ -615,11 +616,11 @@ static void EvolutionDemoView_RemoveMcss(EvolutionDemoView *view) {
     }
 }
 
-static u8 EvolutionDemoView_OtherMcss(u8 index) {
+static u8 EvolutionDemoView_OtherMultiCellSprite(u8 index) {
     return index == SPRITE_BEFORE ? SPRITE_AFTER : SPRITE_BEFORE;
 }
 
-static void EvolutionDemoView_SetMcssOffsets(EvolutionDemoView *view) {
+static void EvolutionDemoView_SetMultiCellSpriteOffsets(EvolutionDemoView *view) {
     u8 i;
     f32 height;
     f32 top;
@@ -647,7 +648,7 @@ static void EvolutionDemoView_SetMcssOffsets(EvolutionDemoView *view) {
     }
 }
 
-static void EvolutionDemoView_SetMcssX(EvolutionDemoView *view, fx32 x) {
+static void EvolutionDemoView_SetMultiCellSpriteX(EvolutionDemoView *view, fx32 x) {
     u8 i;
     VecFx32 pos;
 
@@ -977,8 +978,8 @@ static void EvolutionDemoPieces_Init(SpritePieces *pieces, HeapID heapId) {
     SpritePiece *piece;
     f32 y;
     f32 radius;
-    fx32 distXZ;
-    fx32 distY;
+    fx32 distanceXZ;
+    fx32 distanceY;
     fx32 dx;
     fx32 dy;
     fx32 dz;
@@ -1042,19 +1043,19 @@ static void EvolutionDemoPieces_Init(SpritePieces *pieces, HeapID heapId) {
             dx = piece->target.x - piece->pos.x;
             dy = piece->target.y - piece->pos.y;
             dz = piece->target.z - piece->pos.z;
-            distXZ = SquaredLengthXZ(dx, dz);
-            distY = FX_Mul(dy, dy);
-            distXZ = FX_Sqrt(distXZ);
-            distY = FX_Sqrt(distY);
-            if (distXZ > FX32_ONE) {
-                piece->velocity.x = FX_Div(dx, distXZ);
-                piece->velocity.z = FX_Div(dz, distXZ);
+            distanceXZ = SquaredLengthXZ(dx, dz);
+            distanceY = FX_Mul(dy, dy);
+            distanceXZ = FX_Sqrt(distanceXZ);
+            distanceY = FX_Sqrt(distanceY);
+            if (distanceXZ > FX32_ONE) {
+                piece->velocity.x = FX_Div(dx, distanceXZ);
+                piece->velocity.z = FX_Div(dz, distanceXZ);
             } else {
                 piece->velocity.x = dx;
                 piece->velocity.z = dz;
             }
-            if (distY > FX32_ONE) {
-                piece->velocity.y = FX_Div(dy, distY);
+            if (distanceY > FX32_ONE) {
+                piece->velocity.y = FX_Div(dy, distanceY);
             } else {
                 piece->velocity.y = dy;
             }
@@ -1250,7 +1251,7 @@ static void EvolutionDemoPieces_Move(SpritePieces *pieces, HeapID heapId) {
     BOOL gatherFirst;
     BOOL gatherSecond;
     BOOL done;
-    fx32 invDist;
+    fx32 invDistance;
     fx32 sign;
     BOOL nearXZ;
     BOOL nearY;
@@ -1324,15 +1325,15 @@ static void EvolutionDemoPieces_Move(SpritePieces *pieces, HeapID heapId) {
                         gatherPiece->frame++;
                         pieces->rowCount = row + 1;
                     } else {
-                        fx32 distSqXZ;
-                        fx32 distSqY;
+                        fx32 distanceSqXZ;
+                        fx32 distanceSqY;
 
                         delta.y = gatherPiece->target.y - gatherPiece->pos.y;
                         delta.z = gatherPiece->target.z - gatherPiece->pos.z;
                         delta.x = gatherPiece->target.x - gatherPiece->pos.x;
-                        distSqXZ = FX_Mul(delta.x, delta.x) + FX_Mul(delta.z, delta.z);
-                        distSqY = FX_Mul(delta.y, delta.y);
-                        if (distSqXZ < PIECE_ARRIVED_DIST_SQ && distSqY < PIECE_ARRIVED_DIST_SQ) {
+                        distanceSqXZ = FX_Mul(delta.x, delta.x) + FX_Mul(delta.z, delta.z);
+                        distanceSqY = FX_Mul(delta.y, delta.y);
+                        if (distanceSqXZ < PIECE_ARRIVED_DISTANCE_SQ && distanceSqY < PIECE_ARRIVED_DISTANCE_SQ) {
                             gatherPiece->pos.x = gatherPiece->target.x;
                             gatherPiece->pos.z = gatherPiece->target.z;
                             gatherPiece->pos.y = gatherPiece->target.y;
@@ -1344,24 +1345,24 @@ static void EvolutionDemoPieces_Move(SpritePieces *pieces, HeapID heapId) {
                         } else {
                             nearXZ = FALSE;
                             nearY = FALSE;
-                            if (distSqXZ < PIECE_ARRIVED_DIST_SQ) {
+                            if (distanceSqXZ < PIECE_ARRIVED_DISTANCE_SQ) {
                                 nearXZ = TRUE;
-                            } else if (distSqY < PIECE_ARRIVED_DIST_SQ) {
+                            } else if (distanceSqY < PIECE_ARRIVED_DISTANCE_SQ) {
                                 nearY = TRUE;
                             }
                             if (nearXZ) {
                                 gatherPiece->pos.x = gatherPiece->target.x;
                                 gatherPiece->pos.z = gatherPiece->target.z;
                             } else {
-                                invDist = FX_InvSqrt(distSqXZ);
+                                invDistance = FX_InvSqrt(distanceSqXZ);
                                 gatherPiece->pos.x =
                                     gatherPiece->pos.x +
                                     FX_Mul(gatherPiece->pos.x - gatherPiece->prevPos.x, FX32_ONE / 10) +
-                                    FX_Mul(FX_Mul(delta.x, invDist), FX32_CONST(0.875));
+                                    FX_Mul(FX_Mul(delta.x, invDistance), FX32_CONST(0.875));
                                 gatherPiece->pos.z =
                                     gatherPiece->pos.z +
                                     FX_Mul(gatherPiece->pos.z - gatherPiece->prevPos.z, FX32_ONE / 10) +
-                                    FX_Mul(FX_Mul(delta.z, invDist), FX32_CONST(0.875));
+                                    FX_Mul(FX_Mul(delta.z, invDistance), FX32_CONST(0.875));
                             }
                             if (nearY) {
                                 gatherPiece->pos.y = gatherPiece->target.y;
@@ -1481,8 +1482,8 @@ static void EvolutionDemoPieces_Move(SpritePieces *pieces, HeapID heapId) {
                     done = FALSE;
                 } else if (piece->state == PIECE_RETURN) {
                     if (piece->frame == 0) {
-                        fx32 distSqXZ;
-                        fx32 distSqY;
+                        fx32 distanceSqXZ;
+                        fx32 distanceSqY;
 
                         MTX_RotY43_(&returnStartMatrix, FX_SinIdx(angle), FX_CosIdx(angle));
                         returnStartVector.x = piece->radius;
@@ -1493,17 +1494,17 @@ static void EvolutionDemoPieces_Move(SpritePieces *pieces, HeapID heapId) {
                         delta.x = piece->pos.x - piece->prevPos.x;
                         delta.y = piece->pos.y - piece->prevPos.y;
                         delta.z = piece->pos.z - piece->prevPos.z;
-                        distSqXZ = FX_Mul(delta.x, delta.x) + FX_Mul(delta.z, delta.z);
-                        distSqY = FX_Mul(delta.y, delta.y);
-                        if (distSqXZ > FX32_ONE) {
-                            invDist = FX_InvSqrt(distSqXZ);
-                            stepX = FX_Mul(delta.x, invDist);
-                            stepZ = FX_Mul(delta.z, invDist);
+                        distanceSqXZ = FX_Mul(delta.x, delta.x) + FX_Mul(delta.z, delta.z);
+                        distanceSqY = FX_Mul(delta.y, delta.y);
+                        if (distanceSqXZ > FX32_ONE) {
+                            invDistance = FX_InvSqrt(distanceSqXZ);
+                            stepX = FX_Mul(delta.x, invDistance);
+                            stepZ = FX_Mul(delta.z, invDistance);
                         } else {
                             stepX = delta.x;
                             stepZ = delta.z;
                         }
-                        if (distSqY > FX32_ONE) {
+                        if (distanceSqY > FX32_ONE) {
                             if (delta.y >= 0) {
                                 stepY = FX32_ONE;
                             } else {
@@ -1517,27 +1518,27 @@ static void EvolutionDemoPieces_Move(SpritePieces *pieces, HeapID heapId) {
                         piece->pos.z += stepZ;
                         piece->frame++;
                     } else {
-                        fx32 distSqXZ;
-                        fx32 distSqY;
+                        fx32 distanceSqXZ;
+                        fx32 distanceSqY;
 
                         returnHomeDx = piece->home.x - piece->pos.x;
                         delta.y = piece->home.y - piece->pos.y;
                         returnHomeDz = piece->home.z - piece->pos.z;
-                        distSqXZ = FX_Mul(returnHomeDx, returnHomeDx) + FX_Mul(returnHomeDz, returnHomeDz);
-                        distSqY = FX_Mul(delta.y, delta.y);
-                        if (distSqXZ < PIECE_ARRIVED_DIST_SQ && distSqY < PIECE_ARRIVED_DIST_SQ) {
+                        distanceSqXZ = FX_Mul(returnHomeDx, returnHomeDx) + FX_Mul(returnHomeDz, returnHomeDz);
+                        distanceSqY = FX_Mul(delta.y, delta.y);
+                        if (distanceSqXZ < PIECE_ARRIVED_DISTANCE_SQ && distanceSqY < PIECE_ARRIVED_DISTANCE_SQ) {
                             piece->pos.x = piece->home.x;
                             piece->pos.z = piece->home.z;
                             piece->pos.y = piece->home.y;
                             piece->frame = 0;
                             piece->state = PIECE_HOME;
                         } else {
-                            if (distSqXZ > FX32_ONE) {
-                                invDist = FX_InvSqrt(distSqXZ);
-                                returnHomeDx = FX_Mul(returnHomeDx, invDist);
-                                returnHomeDz = FX_Mul(returnHomeDz, invDist);
+                            if (distanceSqXZ > FX32_ONE) {
+                                invDistance = FX_InvSqrt(distanceSqXZ);
+                                returnHomeDx = FX_Mul(returnHomeDx, invDistance);
+                                returnHomeDz = FX_Mul(returnHomeDz, invDistance);
                             }
-                            if (distSqY > FX32_ONE) {
+                            if (distanceSqY > FX32_ONE) {
                                 if (delta.y >= 0) {
                                     delta.y = FX32_ONE;
                                 } else {

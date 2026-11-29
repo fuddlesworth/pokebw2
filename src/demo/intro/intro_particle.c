@@ -55,7 +55,7 @@ void IntroParticle_Update(IntroParticle *particle) {
     Particle_DrawAndUpdateAll();
 }
 
-void IntroParticle_SetPos(IntroParticle *particle, fx32 x, fx32 y, fx32 z) {
+void IntroParticle_SetPosition(IntroParticle *particle, fx32 x, fx32 y, fx32 z) {
     VecFx32 pos = { 0, 0, 0 };
 
     pos.x = x;
