@@ -51,7 +51,7 @@ GameEventReturnCode EventFestival_Callback(GameEvent *event, u32 *state, void *d
     switch (*state) {
     case STEP_FADE_OUT: {
         GameEvent *transition;
-        if (work->mode == FMISSION_APP_MODE_MISSION) {
+        if (work->mode == FUNFEST_MISSION_APP_MODE_MISSION) {
             transition = CallFieldMapEntranceOutTransitionDefault(gsys, field, FIELD_TRANSITION_FADE_BLACK, 0);
         } else {
             transition = CallFieldMapEntranceOutTransitionDefault(gsys, field, FIELD_TRANSITION_FADE_WHITE, 0);
@@ -66,7 +66,7 @@ GameEventReturnCode EventFestival_Callback(GameEvent *event, u32 *state, void *d
         break;
     }
     case STEP_CLOSE_FIELD:
-        if (work->mode == FMISSION_APP_MODE_RESULT) {
+        if (work->mode == FUNFEST_MISSION_APP_MODE_RESULT) {
             FesGimmick_EndMission(Field_GetFesGimmick(field));
         }
         GameEvent_ChainNext(event, CreateFieldCloseEvent(gsys, field));
@@ -75,7 +75,7 @@ GameEventReturnCode EventFestival_Callback(GameEvent *event, u32 *state, void *d
     case STEP_START_APP:
         FieldSnd_DuckVolume(GameData_GetFieldSoundSystem(gameData), GameSystem_GetISS(gsys));
         EventFestival_SetupParam(&work->param, work->gsys, work->gameData, work->mode);
-        GSYS_QueueProc(gsys, OVERLAY_FESTIVAL_APP, &FMISSION_APP_PROC_FUNCTIONS, &work->param);
+        GSYS_QueueProc(gsys, OVERLAY_FESTIVAL_APP, &FUNFEST_MISSION_APP_PROC_FUNCTIONS, &work->param);
         (*state)++;
         break;
     case STEP_WAIT_APP:
@@ -85,7 +85,7 @@ GameEventReturnCode EventFestival_Callback(GameEvent *event, u32 *state, void *d
         break;
     case STEP_PLAY_BGM: {
         u32 bgm = LINK_FESTIVAL_BGM_NO_CHANGE;
-        if (work->mode == FMISSION_APP_MODE_RESULT) {
+        if (work->mode == FUNFEST_MISSION_APP_MODE_RESULT) {
             bgm = LinkFestival_GetNormalChangeBGMID(GSYS_GetLinkFestival(work->gsys));
         }
         if (bgm != LINK_FESTIVAL_BGM_NO_CHANGE) {
@@ -101,7 +101,7 @@ GameEventReturnCode EventFestival_Callback(GameEvent *event, u32 *state, void *d
         break;
     case STEP_FADE_IN: {
         GameEvent *transition;
-        if (work->mode == FMISSION_APP_MODE_MISSION) {
+        if (work->mode == FUNFEST_MISSION_APP_MODE_MISSION) {
             transition = CallFieldMapEntranceInTransition(gsys, field, FIELD_TRANSITION_FADE_BLACK, 0, 1, 0, 0);
         } else {
             FieldSubscreen_ChangeImm(Field_GetSubscreen(field), 0);

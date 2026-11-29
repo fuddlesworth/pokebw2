@@ -26,16 +26,16 @@ typedef struct {
 
 typedef struct {
     ClActUnit *unit;
-} FMissionAppClAct;
+} FMissionAppCellActor;
 
 typedef struct {
     G3DCamera *camera;
-} FMissionAppG3dSys;
+} FMissionAppG3dSystem;
 
-struct FMissionAppGra {
+struct FMissionAppGraphic {
     FMissionAppBG bg;
-    FMissionAppClAct clact;
-    FMissionAppG3dSys g3d;
+    FMissionAppCellActor clact;
+    FMissionAppG3dSystem g3d;
     TCB *vblankTask;
 };
 
@@ -46,26 +46,26 @@ typedef struct {
     u32 enabled;
 } FMissionAppBGSetup;
 
-static void FMissionAppGra_VBlank(TCB *tcb, void *data);
+static void FMissionAppGraphic_VBlank(TCB *tcb, void *data);
 static void FMissionAppBG_Init(FMissionAppBG *bg, HeapID heapId);
 static void FMissionAppBG_Free(FMissionAppBG *bg);
 static void FMissionAppBG_Update(FMissionAppBG *bg);
 static void FMissionAppBG_VBlank(FMissionAppBG *bg);
-static void FMissionAppClAct_Init(FMissionAppClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
-static void FMissionAppClAct_Free(FMissionAppClAct *clact);
-static void FMissionAppClAct_Update(FMissionAppClAct *clact);
-static void FMissionAppClAct_VBlank(FMissionAppClAct *clact);
-static ClActUnit *FMissionAppClAct_GetUnit(FMissionAppClAct *clact);
-static void FMissionAppG3dSys_Init(FMissionAppG3dSys *g3d, HeapID heapId);
-static void FMissionAppG3dSys_Free(FMissionAppG3dSys *g3d);
-static void FMissionAppG3dSys_Begin(FMissionAppG3dSys *g3d);
-static void FMissionAppG3dSys_End(FMissionAppG3dSys *g3d);
+static void FMissionAppCellActor_Init(FMissionAppCellActor *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId);
+static void FMissionAppCellActor_Free(FMissionAppCellActor *clact);
+static void FMissionAppCellActor_Update(FMissionAppCellActor *clact);
+static void FMissionAppCellActor_VBlank(FMissionAppCellActor *clact);
+static ClActUnit *FMissionAppCellActor_GetUnit(FMissionAppCellActor *clact);
+static void FMissionAppG3dSystem_Init(FMissionAppG3dSystem *g3d, HeapID heapId);
+static void FMissionAppG3dSystem_Free(FMissionAppG3dSystem *g3d);
+static void FMissionAppG3dSystem_Begin(FMissionAppG3dSystem *g3d);
+static void FMissionAppG3dSystem_End(FMissionAppG3dSystem *g3d);
 
 static const VecFx32 sFMissionAppCameraTarget = { 0, FX32_ONE, 0 };
 static const VecFx32 sFMissionAppCameraPosition = { FX32_CONST(6.7), FX32_CONST(6.7), FX32_CONST(17.3) };
 static const VecFx32 sFMissionAppCameraUp = { 0, FX32_CONST(2.6), 0 };
 static const BGSysLCDConfig sFMissionAppLCDConfig = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
-static const ClActSysSetup sFMissionAppClActSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
+static const ClActSysSetup sFMissionAppCellActorSetup = { 0, 0, 0, 512, 4, 124, 4, 124, 0, 32, 32, 32, 32, 16, 16 };
 
 static const Light sFMissionAppLights[] = {
     { { 0, -FX16_ONE, 0 }, GX_RGB(16, 16, 16) },
@@ -125,7 +125,7 @@ static const FMissionAppBGSetup sFMissionAppBGSetups[BG_COUNT] = {
 };
 
 // The 3D system calls this once it is set up
-static void FMissionAppGra_G3DInit(void) {
+static void FMissionAppGraphic_G3DInit(void) {
     u32 i;
 
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_BG0, TRUE);
@@ -144,10 +144,11 @@ static void FMissionAppGra_G3DInit(void) {
     GFL_G3DSysSetSwapBufferParams(GX_SORTMODE_AUTO, GX_BUFFERMODE_Z);
 }
 
-FMissionAppGra *FMissionAppGra_Create(u32 layout, HeapID heapId) {
-    FMissionAppGra *graphic = GFL_HeapAllocate(heapId, sizeof(FMissionAppGra), FALSE, "fmission_app_gra.c", 446);
+FMissionAppGraphic *FMissionAppGraphic_Create(u32 layout, HeapID heapId) {
+    FMissionAppGraphic *graphic =
+        GFL_HeapAllocate(heapId, sizeof(FMissionAppGraphic), FALSE, "fmission_app_gra.c", 446);
 
-    MI_CpuFill8(graphic, 0, sizeof(FMissionAppGra));
+    MI_CpuFill8(graphic, 0, sizeof(FMissionAppGraphic));
     G2_BlendNone();
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
@@ -160,48 +161,48 @@ FMissionAppGra *FMissionAppGra_Create(u32 layout, HeapID heapId) {
     GFL_BGSysDisableAllB();
     GFL_TextRndInitColorIndexLUT();
     FMissionAppBG_Init(&graphic->bg, heapId);
-    FMissionAppClAct_Init(&graphic->clact, &sFMissionAppVRAMConfig, heapId);
-    FMissionAppG3dSys_Init(&graphic->g3d, heapId);
-    graphic->vblankTask = GFL_VBlankTCBAdd(FMissionAppGra_VBlank, graphic, 0);
+    FMissionAppCellActor_Init(&graphic->clact, &sFMissionAppVRAMConfig, heapId);
+    FMissionAppG3dSystem_Init(&graphic->g3d, heapId);
+    graphic->vblankTask = GFL_VBlankTCBAdd(FMissionAppGraphic_VBlank, graphic, 0);
     return graphic;
 }
 
-void FMissionAppGra_Free(FMissionAppGra *graphic) {
+void FMissionAppGraphic_Free(FMissionAppGraphic *graphic) {
     GFL_TCBRemove(graphic->vblankTask);
-    FMissionAppG3dSys_Free(&graphic->g3d);
-    FMissionAppClAct_Free(&graphic->clact);
+    FMissionAppG3dSystem_Free(&graphic->g3d);
+    FMissionAppCellActor_Free(&graphic->clact);
     FMissionAppBG_Free(&graphic->bg);
     GFL_TextRndResetColorIndexLUT();
     G2_BlendNone();
     G2S_BlendNone();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    MI_CpuFill8(graphic, 0, sizeof(FMissionAppGra));
+    MI_CpuFill8(graphic, 0, sizeof(FMissionAppGraphic));
     GFL_HeapFree(graphic);
 }
 
-void FMissionAppGra_Update(FMissionAppGra *graphic) {
-    FMissionAppClAct_Update(&graphic->clact);
+void FMissionAppGraphic_Update(FMissionAppGraphic *graphic) {
+    FMissionAppCellActor_Update(&graphic->clact);
     FMissionAppBG_Update(&graphic->bg);
 }
 
-void FMissionAppGra_Begin3D(FMissionAppGra *graphic) {
-    FMissionAppG3dSys_Begin(&graphic->g3d);
+void FMissionAppGraphic_Begin3D(FMissionAppGraphic *graphic) {
+    FMissionAppG3dSystem_Begin(&graphic->g3d);
 }
 
-void FMissionAppGra_End3D(FMissionAppGra *graphic) {
-    FMissionAppG3dSys_End(&graphic->g3d);
+void FMissionAppGraphic_End3D(FMissionAppGraphic *graphic) {
+    FMissionAppG3dSystem_End(&graphic->g3d);
 }
 
-ClActUnit *FMissionAppGra_GetClActUnit(FMissionAppGra *graphic) {
-    return FMissionAppClAct_GetUnit(&graphic->clact);
+ClActUnit *FMissionAppGraphic_GetCellActorUnit(FMissionAppGraphic *graphic) {
+    return FMissionAppCellActor_GetUnit(&graphic->clact);
 }
 
-static void FMissionAppGra_VBlank(TCB *tcb, void *data) {
-    FMissionAppGra *graphic = data;
+static void FMissionAppGraphic_VBlank(TCB *tcb, void *data) {
+    FMissionAppGraphic *graphic = data;
 
     FMissionAppBG_VBlank(&graphic->bg);
-    FMissionAppClAct_VBlank(&graphic->clact);
+    FMissionAppCellActor_VBlank(&graphic->clact);
 }
 
 static void FMissionAppBG_Init(FMissionAppBG *bg, HeapID heapId) {
@@ -236,52 +237,52 @@ static void FMissionAppBG_VBlank(FMissionAppBG *bg) {
     GFL_BGSysUpdate();
 }
 
-static void FMissionAppClAct_Init(FMissionAppClAct *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
-    MI_CpuFill8(clact, 0, sizeof(FMissionAppClAct));
-    ClActSys_Create(&sFMissionAppClActSetup, vramConfig, heapId);
+static void FMissionAppCellActor_Init(FMissionAppCellActor *clact, const BGSysVRAMConfig *vramConfig, HeapID heapId) {
+    MI_CpuFill8(clact, 0, sizeof(FMissionAppCellActor));
+    ClActSys_Create(&sFMissionAppCellActorSetup, vramConfig, heapId);
     clact->unit = ClActUnit_Create(128, 0, heapId);
     ClActUnit_UseSystemRenderer(clact->unit);
     GFL_BGSysSetBGEnabledA(GX_PLANEMASK_OBJ, TRUE);
     GFL_BGSysSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
-static void FMissionAppClAct_Free(FMissionAppClAct *clact) {
+static void FMissionAppCellActor_Free(FMissionAppCellActor *clact) {
     ClActUnit_Delete(clact->unit);
     ClActSys_Delete();
-    MI_CpuFill8(clact, 0, sizeof(FMissionAppClAct));
+    MI_CpuFill8(clact, 0, sizeof(FMissionAppCellActor));
 }
 
-static void FMissionAppClAct_Update(FMissionAppClAct *clact) {
+static void FMissionAppCellActor_Update(FMissionAppCellActor *clact) {
     ClActSys_Draw();
 }
 
-static void FMissionAppClAct_VBlank(FMissionAppClAct *clact) {
+static void FMissionAppCellActor_VBlank(FMissionAppCellActor *clact) {
     ClActSys_VBlank();
 }
 
-static ClActUnit *FMissionAppClAct_GetUnit(FMissionAppClAct *clact) {
+static ClActUnit *FMissionAppCellActor_GetUnit(FMissionAppCellActor *clact) {
     return clact->unit;
 }
 
-static void FMissionAppG3dSys_Init(FMissionAppG3dSys *g3d, HeapID heapId) {
-    GFL_G3DSysCreate(FALSE, 1, 0, 1, 0, heapId, FMissionAppGra_G3DInit);
+static void FMissionAppG3dSystem_Init(FMissionAppG3dSystem *g3d, HeapID heapId) {
+    GFL_G3DSysCreate(FALSE, 1, 0, 1, 0, heapId, FMissionAppGraphic_G3DInit);
     g3d->camera =
         GFL_G3DCameraCreate(G3DCAM_PROJECTION_PERSPECTIVE, FX_SinIdx(DEG_TO_IDX(20)), FX_CosIdx(DEG_TO_IDX(20)),
                             FX32_CONST(4.0 / 3.0), 0, FX32_ONE, FX32_CONST(1024), 0, &sFMissionAppCameraPosition,
                             &sFMissionAppCameraUp, &sFMissionAppCameraTarget, heapId);
 }
 
-static void FMissionAppG3dSys_Free(FMissionAppG3dSys *g3d) {
+static void FMissionAppG3dSystem_Free(FMissionAppG3dSystem *g3d) {
     GFL_G3DCameraFree(g3d->camera);
     GFL_G3DSysFree();
 }
 
-static void FMissionAppG3dSys_Begin(FMissionAppG3dSys *g3d) {
+static void FMissionAppG3dSystem_Begin(FMissionAppG3dSystem *g3d) {
     GFL_G3DSysReset();
     GFL_G3DCameraFlush(g3d->camera);
     GFL_G3DSysMtxViewFlush();
 }
 
-static void FMissionAppG3dSys_End(FMissionAppG3dSys *g3d) {
+static void FMissionAppG3dSystem_End(FMissionAppG3dSystem *g3d) {
     GFL_G3DSysReqSwapBuffers();
 }

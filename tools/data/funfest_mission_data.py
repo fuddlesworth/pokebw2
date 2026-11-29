@@ -5,11 +5,11 @@ builds the archive from it, which the build does.
     funfest_mission_data.py dump extract/b2_us/files res/funfest
     funfest_mission_data.py pack res/funfest ARCHIVE
 
-- missions.json is the FEST_MISSION_COUNT missions, each its FestMissionHeader of file 0 and its FestMissionParams of
+- missions.json is the FEST_MISSION_COUNT missions, each its FestMissionHeader of file 0 and its FunfestMissionParams of
   file 1 (field/fest_mission_data.h), which FestMission_Load copies into a FestMissionConfig: its messages, of
   res/text/system/funfest_missions.txt by ID, its target, items and flag by their constants, and what
   each of its four levels asks.
-- species_lists.json is files 2 to 21, the species that a people mission picks from (FesMissionPeople_LoadSpecies):
+- species_lists.json is files 2 to 21, the species that a people mission picks from (FunfestMissionPeople_LoadSpecies):
   file 2 plus its variant for target 8, file 20 for target 5.
 
 Both versions have the same file. missions.schema.json and species_lists.schema.json describe the fields.
@@ -30,7 +30,7 @@ MESSAGES = ROOT / "res" / "text" / "system" / "funfest_missions.txt"
 
 MISSION_COUNT = 55  # FEST_MISSION_COUNT
 HEADER = struct.Struct("<BBH")  # FestMissionHeader
-PARAMS = struct.Struct("<8B6HI")  # FestMissionParams, before its levels
+PARAMS = struct.Struct("<8B6HI")  # FunfestMissionParams, before its levels
 LEVEL = struct.Struct("<HBB")
 LEVEL_COUNT = 4
 FIRST_LIST = 2  # the species lists' first file

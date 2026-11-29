@@ -19,34 +19,34 @@
 // What GetTriggerSCRIDAtPosGrid and GetTriggerSCRIDAtPosRail return where no trigger is
 #define SCRID_NONE 0xffff
 
-static BOOL FesMissionGimmick_IsInList(u16 value, const u16 *list, int count);
-static u16 FesMissionGimmick_RandomNotInList(u16 max, const u16 *list, int count);
-static BOOL FesMissionGimmick_DeleteBlockedPeople(FesGimmick *gimmick, FesMissionWork *work);
-static BOOL FesMissionGimmick_IsGridPlaceBlocked(FesGimmick *gimmick, FesMissionWork *work, int index,
-                                                 const VecFx32 *position);
-static BOOL FesMissionGimmick_IsRailPlaceBlocked(FesGimmick *gimmick, FesMissionWork *work, int index,
-                                                 const RailPosition *position);
-static void FesMissionGimmick_DeletePersonActor(FesMissionWork *work, int index);
+static BOOL FunfestMissionGimmick_IsInList(u16 value, const u16 *list, int count);
+static u16 FunfestMissionGimmick_RandomNotInList(u16 max, const u16 *list, int count);
+static BOOL FunfestMissionGimmick_DeleteBlockedPeople(FesGimmick *gimmick, FesMissionWork *work);
+static BOOL FunfestMissionGimmick_IsGridPlaceBlocked(FesGimmick *gimmick, FesMissionWork *work, int index,
+                                                     const VecFx32 *position);
+static BOOL FunfestMissionGimmick_IsRailPlaceBlocked(FesGimmick *gimmick, FesMissionWork *work, int index,
+                                                     const RailPosition *position);
+static void FunfestMissionGimmick_DeletePersonActor(FesMissionWork *work, int index);
 
-void FesMissionGimmick_LoadActorResource(FesGimmick *gimmick, FesMissionWork *work) {
-    FldActSys_LoadStaticBillboardActor(gimmick->actors, FesMissionPeople_GetObjCode(work, gimmick->mission));
+void FunfestMissionGimmick_LoadActorResource(FesGimmick *gimmick, FesMissionWork *work) {
+    FldActSys_LoadStaticBillboardActor(gimmick->actors, FunfestMissionPeople_GetObjCode(work, gimmick->mission));
 }
 
-void FesMissionGimmick_RemoveBlockedPeople(FesGimmick *gimmick, FesMissionWork *work) {
+void FunfestMissionGimmick_RemoveBlockedPeople(FesGimmick *gimmick, FesMissionWork *work) {
     if (work->actorCount != 0) {
-        FesMissionGimmick_DeleteBlockedPeople(gimmick, work);
+        FunfestMissionGimmick_DeleteBlockedPeople(gimmick, work);
     }
 }
 
-void FesMissionGimmick_RemovePerson(FesGimmick *gimmick, FesMissionWork *work, u16 zoneId, int index) {
+void FunfestMissionGimmick_RemovePerson(FesGimmick *gimmick, FesMissionWork *work, u16 zoneId, int index) {
     if (work->actorCount != 0) {
-        FesMissionPeople_GetZone(work, zoneId)->removed[index] = TRUE;
+        FunfestMissionPeople_GetZone(work, zoneId)->removed[index] = TRUE;
         SetActorHidden(work->actors[index], TRUE);
-        FesMissionGimmick_DeletePersonActor(work, index);
+        FunfestMissionGimmick_DeletePersonActor(work, index);
     }
 }
 
-BOOL FesMissionGimmick_End(FesGimmick *gimmick, FesMissionWork *work) {
+BOOL FunfestMissionGimmick_End(FesGimmick *gimmick, FesMissionWork *work) {
     BOOL result = TRUE;
     int i;
 
@@ -55,14 +55,14 @@ BOOL FesMissionGimmick_End(FesGimmick *gimmick, FesMissionWork *work) {
     }
     if (work->actorCount != 0) {
         for (i = 0; i < 4; i++) {
-            FesMissionGimmick_DeletePersonActor(work, i);
+            FunfestMissionGimmick_DeletePersonActor(work, i);
         }
     }
     MI_CpuClear32(work, sizeof(FesMissionWork));
     return result;
 }
 
-void FesMissionGimmick_BoostPartyLevels(FesGimmick *gimmick, PokeParty *party) {
+void FunfestMissionGimmick_BoostPartyLevels(FesGimmick *gimmick, PokeParty *party) {
     int count;
     int bonus;
     int i;
@@ -70,7 +70,7 @@ void FesMissionGimmick_BoostPartyLevels(FesGimmick *gimmick, PokeParty *party) {
     int level;
     u32 species;
 
-    if (gimmick->mission->info.target == FES_MISSION_TARGET_BATTLE) {
+    if (gimmick->mission->info.target == FUNFEST_MISSION_TARGET_BATTLE) {
         count = PokeParty_GetPkmCount(party);
         bonus = LinkFestival_GetTotalScore(gimmick->festival);
         if (bonus > 30) {
@@ -90,25 +90,25 @@ void FesMissionGimmick_BoostPartyLevels(FesGimmick *gimmick, PokeParty *party) {
     }
 }
 
-void FesMissionGimmick_GetItemExchangeInfo(FesGimmick *gimmick, FieldActor *actor, u16 slot0, u16 slot1, u16 *item0,
-                                           u16 *item1) {
-    const FesMissionAnswers *answers;
+void FunfestMissionGimmick_GetItemExchangeInfo(FesGimmick *gimmick, FieldActor *actor, u16 slot0, u16 slot1, u16 *item0,
+                                               u16 *item1) {
+    const FunfestMissionAnswers *answers;
 
-    if (gimmick->mission->info.target != FES_MISSION_TARGET_ITEM_EXCHANGE) {
+    if (gimmick->mission->info.target != FUNFEST_MISSION_TARGET_ITEM_EXCHANGE) {
         *item0 = ITEM_POTION;
         *item1 = ITEM_SUPER_POTION;
         return;
     }
-    answers = &FesMissionPeople_Answers[gimmick->mission->info.targetVariant];
+    answers = &FunfestMissionPeople_Answers[gimmick->mission->info.targetVariant];
     *item0 = answers->values[GetActorUserParam(actor, 0)][slot0];
     *item1 = answers->values[GetActorUserParam(actor, 1)][slot1];
 }
 
-void FesMissionGimmick_GetItemSaleInfo(FesGimmick *gimmick, FieldActor *actor, u16 *item, u16 *price) {
-    u8 onSale = FesMissionPeople_IsOnSale(gimmick->mission);
+void FunfestMissionGimmick_GetItemSaleInfo(FesGimmick *gimmick, FieldActor *actor, u16 *item, u16 *price) {
+    u8 onSale = FunfestMissionPeople_IsOnSale(gimmick->mission);
     int value;
 
-    if (gimmick->mission->info.target != FES_MISSION_TARGET_ITEM_SALE) {
+    if (gimmick->mission->info.target != FUNFEST_MISSION_TARGET_ITEM_SALE) {
         *item = ITEM_POTION;
         *price = 300;
         return;
@@ -126,10 +126,10 @@ void FesMissionGimmick_GetItemSaleInfo(FesGimmick *gimmick, FieldActor *actor, u
     *price = value;
 }
 
-void FesMissionGimmick_MakePokemonQuiz(FesGimmick *gimmick, u16 *count, u16 *answer, u16 *answerChoice) {
+void FunfestMissionGimmick_MakePokemonQuiz(FesGimmick *gimmick, u16 *count, u16 *answer, u16 *answerChoice) {
     u16 picked[10];
     u8 order[10];
-    FesMissionQuiz *quiz = &gimmick->quiz;
+    FunfestMissionQuiz *quiz = &gimmick->quiz;
     FesMissionWork *work = &gimmick->work->people;
     u32 max;
     const u16 *species;
@@ -138,7 +138,7 @@ void FesMissionGimmick_MakePokemonQuiz(FesGimmick *gimmick, u16 *count, u16 *ans
     u8 temp;
     u8 j;
 
-    MI_CpuFill8(quiz, 0, sizeof(FesMissionQuiz));
+    MI_CpuFill8(quiz, 0, sizeof(FunfestMissionQuiz));
     quiz->count = LinkFestival_GetScore(gimmick->festival);
     if (quiz->count < 3) {
         quiz->count = 3;
@@ -154,7 +154,7 @@ void FesMissionGimmick_MakePokemonQuiz(FesGimmick *gimmick, u16 *count, u16 *ans
     species = work->species;
     for (i = 0; i < total; i++) {
         order[i] = i;
-        picked[i] = FesMissionGimmick_RandomNotInList(max, picked, i);
+        picked[i] = FunfestMissionGimmick_RandomNotInList(max, picked, i);
         quiz->species[i] = species[picked[i]];
     }
 
@@ -183,15 +183,15 @@ void FesMissionGimmick_MakePokemonQuiz(FesGimmick *gimmick, u16 *count, u16 *ans
     *answerChoice = quiz->answerChoice;
 }
 
-u16 FesMissionGimmick_GetQuizSpecies(FesGimmick *gimmick, u8 index) {
+u16 FunfestMissionGimmick_GetQuizSpecies(FesGimmick *gimmick, u8 index) {
     return gimmick->quiz.species[index];
 }
 
-u16 FesMissionGimmick_GetQuizChoice(FesGimmick *gimmick, u8 index) {
+u16 FunfestMissionGimmick_GetQuizChoice(FesGimmick *gimmick, u8 index) {
     return gimmick->quiz.choices[index];
 }
 
-static BOOL FesMissionGimmick_IsInList(u16 value, const u16 *list, int count) {
+static BOOL FunfestMissionGimmick_IsInList(u16 value, const u16 *list, int count) {
     int i;
 
     for (i = 0; i < count; i++) {
@@ -202,17 +202,17 @@ static BOOL FesMissionGimmick_IsInList(u16 value, const u16 *list, int count) {
     return FALSE;
 }
 
-static u16 FesMissionGimmick_RandomNotInList(u16 max, const u16 *list, int count) {
+static u16 FunfestMissionGimmick_RandomNotInList(u16 max, const u16 *list, int count) {
     u16 value;
 
     do {
         value = GFL_RandomLC(max);
-    } while (FesMissionGimmick_IsInList(value, list, count));
+    } while (FunfestMissionGimmick_IsInList(value, list, count));
     return value;
 }
 
-static BOOL FesMissionGimmick_DeleteBlockedPeople(FesGimmick *gimmick, FesMissionWork *work) {
-    FesMissionZone *zone = FesMissionPeople_GetZone(work, work->zoneId);
+static BOOL FunfestMissionGimmick_DeleteBlockedPeople(FesGimmick *gimmick, FesMissionWork *work) {
+    FesMissionZone *zone = FunfestMissionPeople_GetZone(work, work->zoneId);
     int i;
 
     for (i = 0; i < work->actorCount; i++) {
@@ -223,17 +223,17 @@ static BOOL FesMissionGimmick_DeleteBlockedPeople(FesGimmick *gimmick, FesMissio
                 VecFx32 position;
 
                 GetBGEntityCenterPosGrid(place, &position);
-                if (FesMissionGimmick_IsGridPlaceBlocked(gimmick, work, i, &position)) {
+                if (FunfestMissionGimmick_IsGridPlaceBlocked(gimmick, work, i, &position)) {
                     zone->removed[i] = TRUE;
-                    FesMissionGimmick_DeletePersonActor(work, i);
+                    FunfestMissionGimmick_DeletePersonActor(work, i);
                 }
             } else {
                 RailPosition position;
 
                 GetBGEntityPosRail(place, &position);
-                if (FesMissionGimmick_IsRailPlaceBlocked(gimmick, work, i, &position)) {
+                if (FunfestMissionGimmick_IsRailPlaceBlocked(gimmick, work, i, &position)) {
                     zone->removed[i] = TRUE;
-                    FesMissionGimmick_DeletePersonActor(work, i);
+                    FunfestMissionGimmick_DeletePersonActor(work, i);
                 }
             }
         }
@@ -241,8 +241,8 @@ static BOOL FesMissionGimmick_DeleteBlockedPeople(FesGimmick *gimmick, FesMissio
     return TRUE;
 }
 
-static BOOL FesMissionGimmick_IsGridPlaceBlocked(FesGimmick *gimmick, FesMissionWork *work, int index,
-                                                 const VecFx32 *position) {
+static BOOL FunfestMissionGimmick_IsGridPlaceBlocked(FesGimmick *gimmick, FesMissionWork *work, int index,
+                                                     const VecFx32 *position) {
     BOOL result;
 
     if (FindActorByGPos_(gimmick->actors, (position->x >> 4) / FX32_ONE, (position->z >> 4) / FX32_ONE, position->y,
@@ -256,8 +256,8 @@ static BOOL FesMissionGimmick_IsGridPlaceBlocked(FesGimmick *gimmick, FesMission
     return result;
 }
 
-static BOOL FesMissionGimmick_IsRailPlaceBlocked(FesGimmick *gimmick, FesMissionWork *work, int index,
-                                                 const RailPosition *position) {
+static BOOL FunfestMissionGimmick_IsRailPlaceBlocked(FesGimmick *gimmick, FesMissionWork *work, int index,
+                                                     const RailPosition *position) {
     BOOL result = FALSE;
 
     if (FindActorByRailPosExcluding(gimmick->actors, position, FALSE, work->actors[index]) != NULL) {
@@ -269,7 +269,7 @@ static BOOL FesMissionGimmick_IsRailPlaceBlocked(FesGimmick *gimmick, FesMission
     return result;
 }
 
-static void FesMissionGimmick_DeletePersonActor(FesMissionWork *work, int index) {
+static void FunfestMissionGimmick_DeletePersonActor(FesMissionWork *work, int index) {
     if (work->actors[index] != NULL) {
         DeleteActor(work->actors[index]);
         work->actors[index] = NULL;

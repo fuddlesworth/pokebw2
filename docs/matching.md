@@ -462,12 +462,12 @@ Same instructions, registers swapped.
   bytes off with `int ownStartX = ownStart[0].x;` above it.
 - A variable assigned in a branch before that branch's call is live across the call and takes a callee-saved
   register in every branch; assigned after the call it sits in `r0` per branch and is copied at the join.
-  `entralink/funfest_mission/funfest_mission_sparkle_place.c`'s `FestSparklePlace_AddZone` has `index = 5;` before its `MI_CpuCopy8`
+  `entralink/funfest_mission/funfest_mission_sparkle_place.c`'s `FunfestSparklePlace_AddZone` has `index = 5;` before its `MI_CpuCopy8`
   (`movs r6, #5; blx MI_CpuCopy8`), which also puts `index * 12` in `r7`.
 - A struct copied as a loop of halfwords (`movs r1, #0xa; ldrh; strh; subs; bne`) is a 2-aligned type, with no member
   wider than 2 bytes. `ZoneBGEntity` holds its `s32` grid coordinates as `u16 grid[6]`, read through a cast, which is
-  also why overlay 12's readers only matched through pointer locals; with it `FestSparklePlace_PickPlaces` and
-  `FesMissionPeople_PickPlaces` copy their entities as the original does.
+  also why overlay 12's readers only matched through pointer locals; with it `FunfestSparklePlace_PickPlaces` and
+  `FunfestMissionPeople_PickPlaces` copy their entities as the original does.
 - A scalar declared before a local array with an initializer is allocated ahead of the initializer's copy and the
   parameters' copies; declared after it, it takes the register right after the counter. `app/pokedex/pokedex_area_list.c`'s
   `PokedexAreaList_GetMarkKind` has `u8 next;` and its enum counter `i` ahead of `u32 kinds[3] = { ... }`, which puts
@@ -710,9 +710,9 @@ Same instructions, registers swapped.
   register), and `(s32)work->badgeFrame < 45` gives the signed `bge` a `u16` field is otherwise compared without.
 - A spilled `u8` that is reloaded and narrowed at each use can come from a later callee's `u8` parameter, not from
   the local's own type: the Dream World postman's `Scrcmd_PdwPostman_MysteryGifts` matched once its callee
-  `ScrcmdPokemonFld_IsLandorusTherianGift` took `u8 kind` in place of `u32`.
+  `ScriptCommandPokemonField_IsLandorusTherianGift` took `u8 kind` in place of `u32`.
 - Whether an argument is loaded with `ldrh` or `ldrsh` follows the callee's parameter type, not the field's: the
-  Funfest's `FesMissionPeople_PlaceActors` matched once `ZoneNPC_SetRailPos` took `u16 sidePos`. Consecutive
+  Funfest's `FunfestMissionPeople_PlaceActors` matched once `ZoneNPC_SetRailPos` took `u16 sidePos`. Consecutive
   halfword fields loaded as `adds r3, r4, #0; adds r3, #8; ldrh [r3, #2]; ldrh [r3, #4]` are read through a pointer
   to the first of them (`const u16 *values = &place->pos.rail.componentId;` then `values[0]`, `values[1]`,
   `values[2]`).

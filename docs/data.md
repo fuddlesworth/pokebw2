@@ -1270,7 +1270,7 @@ mission's header and parameters (`entralink/funfest_mission/funfest_mission_data
 config: its goal's and result's messages of `res/text/system/funfest_missions.txt` by ID, its target,
 a species by its constant where its kind says so, its reward and second item and the event flag it needs by their
 constants, and the time and score of each of its four levels. `res/funfest/species_lists.json` is the archive's other
-files, the species that a people mission picks its people's Pokémon from (`FesMissionPeople_LoadSpecies`).
+files, the species that a people mission picks its people's Pokémon from (`FunfestMissionPeople_LoadSpecies`).
 `tools/data/funfest_mission_data.py` packs them, the same in both versions, and `missions.schema.json` and
 `species_lists.schema.json` describe the fields.
 

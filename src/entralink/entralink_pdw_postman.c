@@ -53,21 +53,22 @@ static const u8 sOneShotDRGifts[8] = {
 
 static const PdwPostmanGiftHandler sGiftHandlers[MYSTERY_GIFT_KIND_MAX] = {
     { MYSTERY_GIFT_KIND_NONE, NULL, NULL, NULL, NULL, NULL },
-    { MYSTERY_GIFT_KIND_POKEMON, doesPartyHaveSpace, ScrcmdPokemonFld_ReceiveGiftMon,
-      ScrcmdPokemonFld_GetGiftMonReceiveType, ScrcmdPokemonFld_PrepareGiftMonMessage,
-      ScrcmdPokemonFld_PrepareGiftMonFollowUpMessage },
-    { MYSTERY_GIFT_KIND_ITEM, ScrcmdPokemonFld_CanReceiveGiftItem, ScrcmdPokemonFld_ReceiveGiftItem,
-      ScrcmdPokemonFld_GetGiftItemReceiveType, ScrcmdPokemonFld_PrepareGiftItemMessage,
-      ScrcmdPokemonFld_PrepareGiftItemFollowUpMessage },
-    { MYSTERY_GIFT_KIND_PASS_POWER, ScrcmdPokemonFld_CanReceiveGiftFlag, ScrcmdPokemonFld_ReceiveGiftFlag,
-      ScrcmdPokemonFld_GetGiftFlagReceiveType, ScrcmdPokemonFld_PrepareGiftFlagMessage,
-      ScrcmdPokemonFld_PrepareGiftFlagFollowUpMessage },
-    { MYSTERY_GIFT_KIND_ONE_SHOT, ScrcmdPokemonFld_CanReceiveGiftOneShot, ScrcmdPokemonFld_ReceiveGiftOneShot,
-      ScrcmdPokemonFld_GetGiftOneShotReceiveType, ScrcmdPokemonFld_PrepareGiftOneShotMessage,
-      ScrcmdPokemonFld_PrepareGiftOneShotFollowUpMessage },
+    { MYSTERY_GIFT_KIND_POKEMON, doesPartyHaveSpace, ScriptCommandPokemonField_ReceiveGiftMon,
+      ScriptCommandPokemonField_GetGiftMonReceiveType, ScriptCommandPokemonField_PrepareGiftMonMessage,
+      ScriptCommandPokemonField_PrepareGiftMonFollowUpMessage },
+    { MYSTERY_GIFT_KIND_ITEM, ScriptCommandPokemonField_CanReceiveGiftItem, ScriptCommandPokemonField_ReceiveGiftItem,
+      ScriptCommandPokemonField_GetGiftItemReceiveType, ScriptCommandPokemonField_PrepareGiftItemMessage,
+      ScriptCommandPokemonField_PrepareGiftItemFollowUpMessage },
+    { MYSTERY_GIFT_KIND_PASS_POWER, ScriptCommandPokemonField_CanReceiveGiftFlag,
+      ScriptCommandPokemonField_ReceiveGiftFlag, ScriptCommandPokemonField_GetGiftFlagReceiveType,
+      ScriptCommandPokemonField_PrepareGiftFlagMessage, ScriptCommandPokemonField_PrepareGiftFlagFollowUpMessage },
+    { MYSTERY_GIFT_KIND_ONE_SHOT, ScriptCommandPokemonField_CanReceiveGiftOneShot,
+      ScriptCommandPokemonField_ReceiveGiftOneShot, ScriptCommandPokemonField_GetGiftOneShotReceiveType,
+      ScriptCommandPokemonField_PrepareGiftOneShotMessage,
+      ScriptCommandPokemonField_PrepareGiftOneShotFollowUpMessage },
 };
 
-PdwPostmanItemWindow *PdwPostman_CreateListWin(Field *field, PdwPostmanItem *items, u32 count) {
+PdwPostmanItemWindow *PdwPostman_CreateListWindow(Field *field, PdwPostmanItem *items, u32 count) {
     u16 heapId;
     PdwPostmanItemWindow *work;
     s32 height;
@@ -87,7 +88,7 @@ PdwPostmanItemWindow *PdwPostman_CreateListWin(Field *field, PdwPostmanItem *ite
     return work;
 }
 
-void PdwPostman_DeleteListWin(PdwPostmanItemWindow *work) {
+void PdwPostman_DeleteListWindow(PdwPostmanItemWindow *work) {
     MsgBGPrinter_ClearMsgWin(work->window);
     MsgBGPrinter_DeleteMsgWin(work->window);
     GFL_BGSysLoadScr(1);
@@ -98,7 +99,7 @@ void PdwPostman_DeleteListWin(PdwPostmanItemWindow *work) {
     GFL_HeapFree(work);
 }
 
-void PdwPostman_PrintListWin(PdwPostmanItemWindow *work) {
+void PdwPostman_PrintListWindow(PdwPostmanItemWindow *work) {
     MsgData *messages;
     s32 i;
 
@@ -137,8 +138,8 @@ GameEventReturnCode PdwPostman_ListEvent(GameEvent *unused, u32 *state, void *da
         if (remaining > 7) {
             remaining = 7;
         }
-        event->window = PdwPostman_CreateListWin(event->field, &event->items[event->index], remaining);
-        PdwPostman_PrintListWin(event->window);
+        event->window = PdwPostman_CreateListWindow(event->field, &event->items[event->index], remaining);
+        PdwPostman_PrintListWindow(event->window);
         event->window->cursor = MsgBGPrinter_CreateCursor(Field_GetMsgBGSys(event->field));
         (*state)++;
         break;
@@ -160,7 +161,7 @@ GameEventReturnCode PdwPostman_ListEvent(GameEvent *unused, u32 *state, void *da
         break;
     case PDW_POSTMAN_LIST_STEP_CLOSE:
         MsgBGPrinter_DeleteCursor(event->window->cursor);
-        PdwPostman_DeleteListWin(event->window);
+        PdwPostman_DeleteListWindow(event->window);
         (*state)++;
         break;
     case PDW_POSTMAN_LIST_STEP_NEXT:
@@ -313,21 +314,21 @@ BOOL Scrcmd_PdwPostman_MysteryGifts(VM *vm, FieldScriptEnv *env) {
         }
         break;
     case MYSTERY_GIFTS_CAN_RECEIVE:
-        *result = ScrcmdPokemonFld_CanReceiveGift(kind, env, gameData, gift);
+        *result = ScriptCommandPokemonField_CanReceiveGift(kind, env, gameData, gift);
         break;
     case MYSTERY_GIFTS_PREPARE_MESSAGE:
-        *result = ScrcmdPokemonFld_PrepareGiftReceiveMessage(kind, gift, env);
+        *result = ScriptCommandPokemonField_PrepareGiftReceiveMessage(kind, gift, env);
         break;
     case MYSTERY_GIFTS_PREPARE_FOLLOW_UP_MESSAGE:
-        *result = ScrcmdPokemonFld_PrepareGiftFollowUpMessage(kind, gift, env);
+        *result = ScriptCommandPokemonField_PrepareGiftFollowUpMessage(kind, gift, env);
         break;
     case MYSTERY_GIFTS_RECEIVE:
-        if (ScrcmdPokemonFld_ReceiveGift(kind, env, gameData, gift) == TRUE) {
+        if (ScriptCommandPokemonField_ReceiveGift(kind, env, gameData, gift) == TRUE) {
             PdwPostman_SetCardDelivered(save, slot);
-            if (ScrcmdPokemonFld_IsLibertyPassGift(gift, kind) == TRUE) {
+            if (ScriptCommandPokemonField_IsLibertyPassGift(gift, kind) == TRUE) {
                 setOneShotDRObtained(getTrainerCardDataBlkAddress(gameData), 1, GetGameDataPlayerInfo(gameData));
             }
-            if (ScrcmdPokemonFld_IsLandorusTherianGift(env, gift, kind) == TRUE) {
+            if (ScriptCommandPokemonField_IsLandorusTherianGift(env, gift, kind) == TRUE) {
                 setOneShotDRObtained(getTrainerCardDataBlkAddress(gameData), 7, GetGameDataPlayerInfo(gameData));
             }
         }
@@ -340,14 +341,14 @@ BOOL Scrcmd_PdwPostman_MysteryGifts(VM *vm, FieldScriptEnv *env) {
         *result = IsMysteryGiftDeliveryManActorAvailable(GSYS_GetField(FieldScriptEnv_GetGameSystem(env)));
         break;
     case MYSTERY_GIFTS_GET_RECEIVE_TYPE:
-        *result = ScrcmdPokemonFld_GetGiftReceiveType(kind, env, gameData, gift);
+        *result = ScriptCommandPokemonField_GetGiftReceiveType(kind, env, gameData, gift);
         break;
     }
     MysteryGiftSave_Free(save);
     return FALSE;
 }
 
-BOOL ScrcmdPokemonFld_CanReceiveGift(u32 kind, FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
+BOOL ScriptCommandPokemonField_CanReceiveGift(u32 kind, FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
     BOOL (*canReceive)(FieldScriptEnv *, GameData *, MysteryGift *) = sGiftHandlers[kind].canReceive;
 
     if (gift != NULL && canReceive != NULL) {
@@ -356,7 +357,7 @@ BOOL ScrcmdPokemonFld_CanReceiveGift(u32 kind, FieldScriptEnv *env, GameData *ga
     return FALSE;
 }
 
-u32 ScrcmdPokemonFld_PrepareGiftReceiveMessage(u32 kind, MysteryGift *gift, FieldScriptEnv *env) {
+u32 ScriptCommandPokemonField_PrepareGiftReceiveMessage(u32 kind, MysteryGift *gift, FieldScriptEnv *env) {
     WordSet *wordSet = ScriptWork_GetWordSet(FieldScriptEnv_GetScriptWork(env));
     u32 (*getMessage)(WordSet *, MysteryGift *, FieldScriptEnv *) = sGiftHandlers[kind].prepareMessage;
 
@@ -366,7 +367,7 @@ u32 ScrcmdPokemonFld_PrepareGiftReceiveMessage(u32 kind, MysteryGift *gift, Fiel
     return 7;
 }
 
-u32 ScrcmdPokemonFld_PrepareGiftFollowUpMessage(u32 kind, MysteryGift *gift, FieldScriptEnv *env) {
+u32 ScriptCommandPokemonField_PrepareGiftFollowUpMessage(u32 kind, MysteryGift *gift, FieldScriptEnv *env) {
     WordSet *wordSet = ScriptWork_GetWordSet(FieldScriptEnv_GetScriptWork(env));
     u32 (*getMessage)(WordSet *, MysteryGift *, FieldScriptEnv *) = sGiftHandlers[kind].prepareFollowUpMessage;
 
@@ -376,7 +377,7 @@ u32 ScrcmdPokemonFld_PrepareGiftFollowUpMessage(u32 kind, MysteryGift *gift, Fie
     return 8;
 }
 
-BOOL ScrcmdPokemonFld_ReceiveGift(u32 kind, FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
+BOOL ScriptCommandPokemonField_ReceiveGift(u32 kind, FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
     void (*receive)(FieldScriptEnv *, GameData *, MysteryGift *) = sGiftHandlers[kind].receive;
 
     if (gift != NULL && receive != NULL) {
@@ -386,7 +387,7 @@ BOOL ScrcmdPokemonFld_ReceiveGift(u32 kind, FieldScriptEnv *env, GameData *gameD
     return FALSE;
 }
 
-u32 ScrcmdPokemonFld_GetGiftReceiveType(u32 kind, FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
+u32 ScriptCommandPokemonField_GetGiftReceiveType(u32 kind, FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
     u32 (*handler)(FieldScriptEnv *, GameData *, MysteryGift *) = sGiftHandlers[kind].getReceiveType;
 
     if (gift != NULL && handler != NULL) {
@@ -446,7 +447,7 @@ s32 FindMysteryGiftDeliveryManNPCID(GameData *gameData) {
     return -1;
 }
 
-BOOL ScrcmdPokemonFld_IsLibertyPassGift(MysteryGift *gift, u8 kind) {
+BOOL ScriptCommandPokemonField_IsLibertyPassGift(MysteryGift *gift, u8 kind) {
     if (kind != MYSTERY_GIFT_KIND_ITEM) {
         return FALSE;
     }
@@ -459,13 +460,13 @@ BOOL ScrcmdPokemonFld_IsLibertyPassGift(MysteryGift *gift, u8 kind) {
     return FALSE;
 }
 
-u32 ScrcmdPokemonFld_IsLandorusTherianGift(FieldScriptEnv *env, MysteryGift *gift, u8 kind) {
+u32 ScriptCommandPokemonField_IsLandorusTherianGift(FieldScriptEnv *env, MysteryGift *gift, u8 kind) {
     PartyPkm *pkm;
     PlayerInfo *playerInfo;
     u32 result;
 
     if (kind == MYSTERY_GIFT_KIND_POKEMON) {
-        pkm = ScrcmdPokemonFld_CreateGiftMon(env, gift);
+        pkm = ScriptCommandPokemonField_CreateGiftMon(env, gift);
         if (pkm != NULL) {
             playerInfo = GetGameDataPlayerInfo(FieldScriptEnv_GetGameData(env));
             result = PokeParty_IsSpecialTransfer(pkm, 8, playerInfo);
@@ -476,7 +477,7 @@ u32 ScrcmdPokemonFld_IsLandorusTherianGift(FieldScriptEnv *env, MysteryGift *gif
     return 0;
 }
 
-PartyPkm *ScrcmdPokemonFld_CreateGiftMon(FieldScriptEnv *env, MysteryGift *gift) {
+PartyPkm *ScriptCommandPokemonField_CreateGiftMon(FieldScriptEnv *env, MysteryGift *gift) {
     HeapID heapId;
     GameData *gameData;
 
@@ -489,12 +490,12 @@ BOOL doesPartyHaveSpace(FieldScriptEnv *env, GameData *gameData, MysteryGift *gi
     return PokeParty_GetPkmCount(GameData_GetParty(gameData)) < 6;
 }
 
-void ScrcmdPokemonFld_ReceiveGiftMon(FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
+void ScriptCommandPokemonField_ReceiveGiftMon(FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
     PokeParty *party;
     PartyPkm *pkm;
 
     party = GameData_GetParty(gameData);
-    pkm = ScrcmdPokemonFld_CreateGiftMon(env, gift);
+    pkm = ScriptCommandPokemonField_CreateGiftMon(env, gift);
     if (PokeParty_GetPkmCount(party) < 6 && pkm != NULL) {
         PokeParty_AddPkm(party, pkm);
         addPkmToDex(GameData_GetPokedex(gameData), pkm);
@@ -502,11 +503,11 @@ void ScrcmdPokemonFld_ReceiveGiftMon(FieldScriptEnv *env, GameData *gameData, My
     }
 }
 
-u32 ScrcmdPokemonFld_GetGiftMonReceiveType(FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
+u32 ScriptCommandPokemonField_GetGiftMonReceiveType(FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
     PartyPkm *pkm;
     u32 isEgg;
 
-    pkm = ScrcmdPokemonFld_CreateGiftMon(env, gift);
+    pkm = ScriptCommandPokemonField_CreateGiftMon(env, gift);
     if (pkm == NULL) {
         return PDW_POSTMAN_RECEIVE_TYPE_POKEMON;
     }
@@ -518,13 +519,13 @@ u32 ScrcmdPokemonFld_GetGiftMonReceiveType(FieldScriptEnv *env, GameData *gameDa
     return PDW_POSTMAN_RECEIVE_TYPE_POKEMON;
 }
 
-u32 ScrcmdPokemonFld_PrepareGiftMonMessage(WordSet *wordSet, MysteryGift *gift, FieldScriptEnv *env) {
+u32 ScriptCommandPokemonField_PrepareGiftMonMessage(WordSet *wordSet, MysteryGift *gift, FieldScriptEnv *env) {
     PlayerInfo *playerInfo;
     PartyPkm *pkm;
     u32 result;
 
     playerInfo = GetGameDataPlayerInfo(FieldScriptEnv_GetGameData(env));
-    pkm = ScrcmdPokemonFld_CreateGiftMon(env, gift);
+    pkm = ScriptCommandPokemonField_CreateGiftMon(env, gift);
     result = 5;
     copyVarForText(wordSet, 0, playerInfo);
     if (pkm == NULL) {
@@ -540,15 +541,15 @@ u32 ScrcmdPokemonFld_PrepareGiftMonMessage(WordSet *wordSet, MysteryGift *gift, 
     return result;
 }
 
-u32 ScrcmdPokemonFld_PrepareGiftMonFollowUpMessage(WordSet *wordSet, MysteryGift *gift, FieldScriptEnv *env) {
+u32 ScriptCommandPokemonField_PrepareGiftMonFollowUpMessage(WordSet *wordSet, MysteryGift *gift, FieldScriptEnv *env) {
     return 6;
 }
 
-BOOL ScrcmdPokemonFld_CanReceiveGiftItem(FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
+BOOL ScriptCommandPokemonField_CanReceiveGiftItem(FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
     return TRUE;
 }
 
-void ScrcmdPokemonFld_ReceiveGiftItem(FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
+void ScriptCommandPokemonField_ReceiveGiftItem(FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
     HeapID heapId;
     BagSave *bag;
     u16 item;
@@ -561,14 +562,14 @@ void ScrcmdPokemonFld_ReceiveGiftItem(FieldScriptEnv *env, GameData *gameData, M
     }
 }
 
-u32 ScrcmdPokemonFld_GetGiftItemReceiveType(FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
-    if (ScrcmdPokemonFld_IsLibertyPassGift(gift, gift->kind) == TRUE) {
+u32 ScriptCommandPokemonField_GetGiftItemReceiveType(FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
+    if (ScriptCommandPokemonField_IsLibertyPassGift(gift, gift->kind) == TRUE) {
         return PDW_POSTMAN_RECEIVE_TYPE_LIBERTY_PASS;
     }
     return PDW_POSTMAN_RECEIVE_TYPE_ITEM;
 }
 
-u32 ScrcmdPokemonFld_PrepareGiftItemMessage(WordSet *wordSet, MysteryGift *gift, FieldScriptEnv *env) {
+u32 ScriptCommandPokemonField_PrepareGiftItemMessage(WordSet *wordSet, MysteryGift *gift, FieldScriptEnv *env) {
     PlayerInfo *playerInfo;
     u16 item;
 
@@ -579,24 +580,24 @@ u32 ScrcmdPokemonFld_PrepareGiftItemMessage(WordSet *wordSet, MysteryGift *gift,
     return 7;
 }
 
-u32 ScrcmdPokemonFld_PrepareGiftItemFollowUpMessage(WordSet *wordSet, MysteryGift *gift, FieldScriptEnv *env) {
+u32 ScriptCommandPokemonField_PrepareGiftItemFollowUpMessage(WordSet *wordSet, MysteryGift *gift, FieldScriptEnv *env) {
     loadItemNameToStrbuf(wordSet, 0, (u16)gift->value);
     return 8;
 }
 
-BOOL ScrcmdPokemonFld_CanReceiveGiftFlag(FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
+BOOL ScriptCommandPokemonField_CanReceiveGiftFlag(FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
     return TRUE;
 }
 
-void ScrcmdPokemonFld_ReceiveGiftFlag(FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
+void ScriptCommandPokemonField_ReceiveGiftFlag(FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
     HighLinkSave_SetSpecialPowerFlag(getHighLinkBlockAddress(GameData_GetSaveControl(gameData)), gift->value);
 }
 
-u32 ScrcmdPokemonFld_GetGiftFlagReceiveType(FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
+u32 ScriptCommandPokemonField_GetGiftFlagReceiveType(FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
     return PDW_POSTMAN_RECEIVE_TYPE_PASS_POWER;
 }
 
-u32 ScrcmdPokemonFld_PrepareGiftFlagMessage(WordSet *wordSet, MysteryGift *gift, FieldScriptEnv *env) {
+u32 ScriptCommandPokemonField_PrepareGiftFlagMessage(WordSet *wordSet, MysteryGift *gift, FieldScriptEnv *env) {
     GameData *gameData;
     PlayerInfo *playerInfo;
     u32 passPower;
@@ -610,11 +611,11 @@ u32 ScrcmdPokemonFld_PrepareGiftFlagMessage(WordSet *wordSet, MysteryGift *gift,
     return 9;
 }
 
-u32 ScrcmdPokemonFld_PrepareGiftFlagFollowUpMessage(WordSet *wordSet, MysteryGift *gift, FieldScriptEnv *env) {
+u32 ScriptCommandPokemonField_PrepareGiftFlagFollowUpMessage(WordSet *wordSet, MysteryGift *gift, FieldScriptEnv *env) {
     return 10;
 }
 
-u8 ScrcmdPokemonFld_GetGiftOneShotPower(MysteryGift *gift) {
+u8 ScriptCommandPokemonField_GetGiftOneShotPower(MysteryGift *gift) {
     s32 value;
 
     if (gift->kind != MYSTERY_GIFT_KIND_ONE_SHOT) {
@@ -628,11 +629,11 @@ u8 ScrcmdPokemonFld_GetGiftOneShotPower(MysteryGift *gift) {
     return value;
 }
 
-BOOL ScrcmdPokemonFld_CanReceiveGiftOneShot(FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
+BOOL ScriptCommandPokemonField_CanReceiveGiftOneShot(FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
     return TRUE;
 }
 
-void ScrcmdPokemonFld_ReceiveGiftOneShot(FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
+void ScriptCommandPokemonField_ReceiveGiftOneShot(FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
     PlayerInfo *playerInfo;
     TrainerCardSave *card;
     u32 value;
@@ -640,7 +641,7 @@ void ScrcmdPokemonFld_ReceiveGiftOneShot(FieldScriptEnv *env, GameData *gameData
 
     playerInfo = GetGameDataPlayerInfo(gameData);
     card = getTrainerCardDataBlkAddress(gameData);
-    value = ScrcmdPokemonFld_GetGiftOneShotPower(gift);
+    value = ScriptCommandPokemonField_GetGiftOneShotPower(gift);
     for (i = 0; i < 8; i += 2) {
         if (sOneShotDRGifts[i] == value) {
             setOneShotDRObtained(card, sOneShotDRGifts[i + 1], playerInfo);
@@ -649,28 +650,29 @@ void ScrcmdPokemonFld_ReceiveGiftOneShot(FieldScriptEnv *env, GameData *gameData
     }
 }
 
-u32 ScrcmdPokemonFld_GetGiftOneShotReceiveType(FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
+u32 ScriptCommandPokemonField_GetGiftOneShotReceiveType(FieldScriptEnv *env, GameData *gameData, MysteryGift *gift) {
     return PDW_POSTMAN_RECEIVE_TYPE_ONE_SHOT;
 }
 
-u32 ScrcmdPokemonFld_PrepareGiftOneShotMessage(WordSet *wordSet, MysteryGift *gift, FieldScriptEnv *env) {
+u32 ScriptCommandPokemonField_PrepareGiftOneShotMessage(WordSet *wordSet, MysteryGift *gift, FieldScriptEnv *env) {
     PlayerInfo *playerInfo;
     u8 value;
 
     playerInfo = GetGameDataPlayerInfo(FieldScriptEnv_GetGameData(env));
     FieldScriptEnv_GetHeapID(env);
-    value = ScrcmdPokemonFld_GetGiftOneShotPower(gift);
+    value = ScriptCommandPokemonField_GetGiftOneShotPower(gift);
     copyVarForText(wordSet, 0, playerInfo);
     WordSet_LoadFestivalMission(wordSet, 1, value, 0);
     return 12;
 }
 
-u32 ScrcmdPokemonFld_PrepareGiftOneShotFollowUpMessage(WordSet *wordSet, MysteryGift *gift, FieldScriptEnv *env) {
+u32 ScriptCommandPokemonField_PrepareGiftOneShotFollowUpMessage(WordSet *wordSet, MysteryGift *gift,
+                                                                FieldScriptEnv *env) {
     PlayerInfo *playerInfo;
     u32 value;
 
     playerInfo = GetGameDataPlayerInfo(FieldScriptEnv_GetGameData(env));
-    value = ScrcmdPokemonFld_GetGiftOneShotPower(gift);
+    value = ScriptCommandPokemonField_GetGiftOneShotPower(gift);
     copyVarForText(wordSet, 0, playerInfo);
     loadPassPowerToStrbuf(wordSet, 1, value);
     return 13;

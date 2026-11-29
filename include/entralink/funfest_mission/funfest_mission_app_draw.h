@@ -26,65 +26,65 @@
 #include "system/ui/ui_print_system.h"
 #include "system/ui/ui_word_set.h"
 
-#define HEAPID_FMISSION_APP 0xa7
+#define HEAPID_FUNFEST_MISSION_APP 0xa7
 
 // What FestivalEventParam's mode is: the running mission, or its result
 enum {
-    FMISSION_APP_MODE_MISSION,
-    FMISSION_APP_MODE_RESULT,
-    FMISSION_APP_MODE_COUNT,
+    FUNFEST_MISSION_APP_MODE_MISSION,
+    FUNFEST_MISSION_APP_MODE_RESULT,
+    FUNFEST_MISSION_APP_MODE_COUNT,
 };
 
-#define FMISSION_APP_WINDOW_COUNT 30
-#define FMISSION_APP_WINDOW_MESSAGE 21
-#define FMISSION_APP_POS_COUNT 14
+#define FUNFEST_MISSION_APP_WINDOW_COUNT 30
+#define FUNFEST_MISSION_APP_WINDOW_MESSAGE 21
+#define FUNFEST_MISSION_APP_POSITION_COUNT 14
 
 // The three groups of actors: the upper screen's (the sub engine's), the touch screen's return button, and the mark of
 // the result's new record
 enum {
-    FMISSION_APP_ACTOR_UPPER,
-    FMISSION_APP_ACTOR_LOWER,
-    FMISSION_APP_ACTOR_RECORD,
+    FUNFEST_MISSION_APP_ACTOR_UPPER,
+    FUNFEST_MISSION_APP_ACTOR_LOWER,
+    FUNFEST_MISSION_APP_ACTOR_RECORD,
 };
 
-#define FMISSION_APP_UPPER_ACTOR_COUNT 20
-#define FMISSION_APP_LOWER_ACTOR_COUNT 2
-#define FMISSION_APP_RECORD_ACTOR_COUNT 1
+#define FUNFEST_MISSION_APP_UPPER_ACTOR_COUNT 20
+#define FUNFEST_MISSION_APP_LOWER_ACTOR_COUNT 2
+#define FUNFEST_MISSION_APP_RECORD_ACTOR_COUNT 1
 
-#define FMISSION_APP_RES_COUNT 9
+#define FUNFEST_MISSION_APP_RESOURCE_COUNT 9
 
-#define FMISSION_APP_COLOR_TEXT PRINT_COLOR(15, 2, 0)
+#define FUNFEST_MISSION_APP_COLOR_TEXT PRINT_COLOR(15, 2, 0)
 
 // The result's messages
 enum {
-    FMISSION_APP_MESSAGE_CLEARED,
-    FMISSION_APP_MESSAGE_FAILED,
-    FMISSION_APP_MESSAGE_ITEM,
-    FMISSION_APP_MESSAGE_ITEM_NO_ROOM,
-    FMISSION_APP_MESSAGE_BONUS,
-    FMISSION_APP_MESSAGE_LEVEL_ALONE,
-    FMISSION_APP_MESSAGE_LEVEL,
-    FMISSION_APP_MESSAGE_ITEM2,
-    FMISSION_APP_MESSAGE_ITEM2_NO_ROOM,
+    FUNFEST_MISSION_APP_MESSAGE_CLEARED,
+    FUNFEST_MISSION_APP_MESSAGE_FAILED,
+    FUNFEST_MISSION_APP_MESSAGE_ITEM,
+    FUNFEST_MISSION_APP_MESSAGE_ITEM_NO_ROOM,
+    FUNFEST_MISSION_APP_MESSAGE_BONUS,
+    FUNFEST_MISSION_APP_MESSAGE_LEVEL_ALONE,
+    FUNFEST_MISSION_APP_MESSAGE_LEVEL,
+    FUNFEST_MISSION_APP_MESSAGE_ITEM2,
+    FUNFEST_MISSION_APP_MESSAGE_ITEM2_NO_ROOM,
     // The names of the Entralink's two sides, for the level messages. These are places in the table of the messages'
     // texts, which has none for the second item's messages
-    FMISSION_APP_MESSAGE_WHITE = FMISSION_APP_MESSAGE_ITEM2,
-    FMISSION_APP_MESSAGE_BLACK,
+    FUNFEST_MISSION_APP_MESSAGE_WHITE = FUNFEST_MISSION_APP_MESSAGE_ITEM2,
+    FUNFEST_MISSION_APP_MESSAGE_BLACK,
 };
 
 typedef struct {
     HeapID heapId;
     // A palette, characters and cells for each of the screen's own, the touch bar's and the record mark's
-    u32 resources[FMISSION_APP_RES_COUNT];
-    ClActor *lowerActors[FMISSION_APP_LOWER_ACTOR_COUNT];
-    ClActor *upperActors[FMISSION_APP_UPPER_ACTOR_COUNT];
-    ClActor *recordActors[FMISSION_APP_RECORD_ACTOR_COUNT];
-    FMissionAppGra *graphic;
+    u32 resources[FUNFEST_MISSION_APP_RESOURCE_COUNT];
+    ClActor *lowerActors[FUNFEST_MISSION_APP_LOWER_ACTOR_COUNT];
+    ClActor *upperActors[FUNFEST_MISSION_APP_UPPER_ACTOR_COUNT];
+    ClActor *recordActors[FUNFEST_MISSION_APP_RECORD_ACTOR_COUNT];
+    FMissionAppGraphic *graphic;
     WifiList *wifiList;
     Font *font;
     PrintQueue *printQueue;
     MsgData *msgData[2];
-    PrintWindow windows[FMISSION_APP_WINDOW_COUNT];
+    PrintWindow windows[FUNFEST_MISSION_APP_WINDOW_COUNT];
     WordSet *wordSet;
     // The result's message, its stream and what they need
     PrintStream *stream;
@@ -102,7 +102,7 @@ typedef struct {
     // The log's last lines as the festival has them, and as the screen keeps them
     FMissionLogFApp *log;
     int logCount;
-    FMissionLogFAppEntry logEntries[FMISSION_LOG_FAPP_COUNT];
+    FMissionLogFAppEntry logEntries[FUNFEST_MISSION_LOG_FAPP_COUNT];
     // The line the scrolling log shows
     StrBuf *shownName;
     u32 shownScore;
@@ -132,7 +132,7 @@ void FMissionAppDraw_Free(FMissionApp *work);
 void FMissionAppDraw_Print(FMissionApp *work, int window, u32 x, u32 y, StrBuf *strbuf, u32 align, u16 color);
 void FMissionAppDraw_ClearWindow(FMissionApp *work, int window);
 // A value of the positions' table, which holds an x and a y for each position
-s16 FMissionAppDraw_GetPos(FMissionApp *work, u32 index);
+s16 FMissionAppDraw_GetPosition(FMissionApp *work, u32 index);
 void FMissionAppDraw_SetActorAnim(FMissionApp *work, int type, int index, u32 sequence);
 void FMissionAppDraw_SetActorVisible(FMissionApp *work, int type, int index, BOOL visible);
 BOOL FMissionAppDraw_IsActorAnimActive(FMissionApp *work, int type, int index);

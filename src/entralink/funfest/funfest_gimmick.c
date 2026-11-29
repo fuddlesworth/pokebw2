@@ -26,8 +26,8 @@
 #define FIRST_MISSION_FLAG 0x3a1
 #define MISSION_FLAG_COUNT 12
 
-static void FesGimmick_SetEnabled(FesGimmick *gimmick, BOOL enabled);
-static void ClearFesEventFlags(FesGimmick *gimmick);
+static void FunfestGimmick_SetEnabled(FesGimmick *gimmick, BOOL enabled);
+static void ClearFunfestEventFlags(FesGimmick *gimmick);
 
 FesGimmick *FesGimmick_Create(GameSystem *gsys, Field *field, HeapID heapId) {
     FesGimmick *gimmick = GFL_HeapAllocate(heapId, sizeof(FesGimmick), TRUE, "fes_gimmick.c", 74);
@@ -45,17 +45,17 @@ FesGimmick *FesGimmick_Create(GameSystem *gsys, Field *field, HeapID heapId) {
     if (mapper != NULL) {
         gimmick->railSystem = FieldNoGridMapper_GetRailSystem(mapper);
     }
-    FesGimmick_SetEnabled(gimmick, TRUE);
+    FunfestGimmick_SetEnabled(gimmick, TRUE);
     return gimmick;
 }
 
 void FesGimmick_Free(FesGimmick *gimmick) {
-    FesGimmick_SetEnabled(gimmick, FALSE);
+    FunfestGimmick_SetEnabled(gimmick, FALSE);
     MI_CpuFill8(gimmick, 0, sizeof(FesGimmick));
     GFL_HeapFree(gimmick);
 }
 
-static void FesGimmick_SetEnabled(FesGimmick *gimmick, BOOL enabled) {
+static void FunfestGimmick_SetEnabled(FesGimmick *gimmick, BOOL enabled) {
     if (enabled) {
         u32 overlayId;
 
@@ -83,49 +83,49 @@ static void FesGimmick_SetEnabled(FesGimmick *gimmick, BOOL enabled) {
     }
 }
 
-void FesGimmick_BindActorSystem(FesGimmick *fes, MMSys *actorSystem) {
-    fes->actors = actorSystem;
-    if (getStatusOfFesMission(fes->festival)) {
-        if (fes->mission->header.kind == MISSION_PEOPLE) {
-            FesMissionGimmick_LoadActorResource(fes, &fes->work->people);
+void FesGimmick_BindActorSystem(FesGimmick *funfest, MMSys *actorSystem) {
+    funfest->actors = actorSystem;
+    if (getStatusOfFesMission(funfest->festival)) {
+        if (funfest->mission->header.kind == MISSION_PEOPLE) {
+            FunfestMissionGimmick_LoadActorResource(funfest, &funfest->work->people);
         }
     }
 }
 
-void FesGimmick_BindPlayer(FesGimmick *fes, FieldEffects *effects, FieldPlayer *player) {
-    fes->effects = effects;
-    fes->player = player;
-    fes->playerActor = FieldPlayer_GetActor(player);
-    fes->sparkles = FldeffFesSparkle_Start(fes->effects);
+void FesGimmick_BindPlayer(FesGimmick *funfest, FieldEffects *effects, FieldPlayer *player) {
+    funfest->effects = effects;
+    funfest->player = player;
+    funfest->playerActor = FieldPlayer_GetActor(player);
+    funfest->sparkles = FldeffFesSparkle_Start(funfest->effects);
 }
 
-void FesGimmick_DeleteSparkles(FesGimmick *fes) {
-    if (fes->sparkles != NULL) {
-        FieldEffects_DeleteObject(fes->sparkles);
-        fes->sparkles = NULL;
+void FesGimmick_DeleteSparkles(FesGimmick *funfest) {
+    if (funfest->sparkles != NULL) {
+        FieldEffects_DeleteObject(funfest->sparkles);
+        funfest->sparkles = NULL;
     }
 }
 
-void FesGimmick_StartMission(FesGimmick *fes) {
-    if (getStatusOfFesMission(fes->festival)) {
-        MI_CpuFill8(&LinkFestival_GetMissionWork(fes->festival)->people, 0, sizeof(FesMissionWork));
-        switch (fes->mission->header.kind) {
+void FesGimmick_StartMission(FesGimmick *funfest) {
+    if (getStatusOfFesMission(funfest->festival)) {
+        MI_CpuFill8(&LinkFestival_GetMissionWork(funfest->festival)->people, 0, sizeof(FesMissionWork));
+        switch (funfest->mission->header.kind) {
         case MISSION_FLAGS:
-            ClearFesEventFlags(fes);
+            ClearFunfestEventFlags(funfest);
             break;
         case MISSION_HOLLOW:
-            if (FesMissionHollow_IsActive(fes)) {
-                FesMissionHollow_Setup(fes);
+            if (FunfestMissionHollow_IsActive(funfest)) {
+                FunfestMissionHollow_Setup(funfest);
             }
             break;
         case MISSION_PEOPLE:
-            FesMissionPeople_LoadSpecies(fes, &fes->work->people);
+            FunfestMissionPeople_LoadSpecies(funfest, &funfest->work->people);
             break;
         }
     }
 }
 
-static void ClearFesEventFlags(FesGimmick *gimmick) {
+static void ClearFunfestEventFlags(FesGimmick *gimmick) {
     int flag;
 
     for (flag = FIRST_MISSION_FLAG; flag <= FIRST_MISSION_FLAG + MISSION_FLAG_COUNT - 1; flag++) {
@@ -133,40 +133,40 @@ static void ClearFesEventFlags(FesGimmick *gimmick) {
     }
 }
 
-void FesGimmick_OnZoneEnter(FesGimmick *fes) {
-    if (getStatusOfFesMission(fes->festival)) {
-        switch (fes->mission->header.kind) {
+void FesGimmick_OnZoneEnter(FesGimmick *funfest) {
+    if (getStatusOfFesMission(funfest->festival)) {
+        switch (funfest->mission->header.kind) {
         case MISSION_SPARKLE:
-            FesMissionGimmick_LoadActorResource(fes, &fes->work->people);
+            FunfestMissionGimmick_LoadActorResource(funfest, &funfest->work->people);
             break;
         case MISSION_PEOPLE:
-            FesMissionGimmick_RemoveBlockedPeople(fes, &fes->work->people);
+            FunfestMissionGimmick_RemoveBlockedPeople(funfest, &funfest->work->people);
             break;
         }
     }
 }
 
-BOOL FesGimmick_EndMission(FesGimmick *fes) {
-    FestMissionWork *work = LinkFestival_GetMissionWork(fes->festival);
+BOOL FesGimmick_EndMission(FesGimmick *funfest) {
+    FestMissionWork *work = LinkFestival_GetMissionWork(funfest->festival);
 
-    if (!getStatusOfFesMission(fes->festival)) {
+    if (!getStatusOfFesMission(funfest->festival)) {
         return FALSE;
     }
-    switch (fes->mission->header.kind) {
+    switch (funfest->mission->header.kind) {
     case MISSION_SPARKLE:
-        return FestSparkle_End(fes, &work->sparkle);
+        return FunfestSparkle_End(funfest, &work->sparkle);
     case MISSION_PEOPLE:
-        return FesMissionGimmick_End(fes, &work->people);
+        return FunfestMissionGimmick_End(funfest, &work->people);
     case MISSION_HOLLOW:
-        return RivalSelect_RemoveHollowActorIfMission(fes);
+        return RivalSelect_RemoveHollowActorIfMission(funfest);
     default:
         return FALSE;
     }
 }
 
-BOOL FesGimmick_IsCurrent(FesGimmick *fes, u32 type) {
-    if (getStatusOfFesMission(fes->festival)) {
-        if (fes->mission->header.kind == type) {
+BOOL FesGimmick_IsCurrent(FesGimmick *funfest, u32 type) {
+    if (getStatusOfFesMission(funfest->festival)) {
+        if (funfest->mission->header.kind == type) {
             return TRUE;
         }
         return FALSE;
@@ -174,61 +174,61 @@ BOOL FesGimmick_IsCurrent(FesGimmick *fes, u32 type) {
     return FALSE;
 }
 
-GameEvent *FesGimmick_CheckEventGrid(FesGimmick *fes, const VecFx32 *position) {
-    if (!getStatusOfFesMission(fes->festival)) {
+GameEvent *FesGimmick_CheckEventGrid(FesGimmick *funfest, const VecFx32 *position) {
+    if (!getStatusOfFesMission(funfest->festival)) {
         return NULL;
     }
-    if (fes->mission->header.kind == MISSION_SPARKLE) {
-        return FestSparkle_CheckPickUpGrid(fes, position);
+    if (funfest->mission->header.kind == MISSION_SPARKLE) {
+        return FunfestSparkle_CheckPickUpGrid(funfest, position);
     }
     return NULL;
 }
 
-GameEvent *FesGimmick_CheckEventRail(FesGimmick *fes, const RailPosition *position) {
-    if (!getStatusOfFesMission(fes->festival)) {
+GameEvent *FesGimmick_CheckEventRail(FesGimmick *funfest, const RailPosition *position) {
+    if (!getStatusOfFesMission(funfest->festival)) {
         return NULL;
     }
-    if (fes->mission->header.kind == MISSION_SPARKLE) {
-        return FestSparkle_CheckPickUpRail(fes, position);
+    if (funfest->mission->header.kind == MISSION_SPARKLE) {
+        return FunfestSparkle_CheckPickUpRail(funfest, position);
     }
     return NULL;
 }
 
-BOOL FesGimmick_IsSparkleOnTile(FesGimmick *fes, u16 x, u16 z, fx32 height) {
-    if (!getStatusOfFesMission(fes->festival)) {
+BOOL FesGimmick_IsSparkleOnTile(FesGimmick *funfest, u16 x, u16 z, fx32 height) {
+    if (!getStatusOfFesMission(funfest->festival)) {
         return FALSE;
     }
-    if (fes->mission->header.kind == MISSION_SPARKLE) {
-        return FestSparkle_IsOnTile(fes, x, z, height);
+    if (funfest->mission->header.kind == MISSION_SPARKLE) {
+        return FunfestSparkle_IsOnTile(funfest, x, z, height);
     }
     return FALSE;
 }
 
-void DeleteFunfestActor(FesGimmick *fes, u16 zoneId, u8 actorIndex) {
-    FestMissionWork *work = LinkFestival_GetMissionWork(fes->festival);
+void DeleteFunfestActor(FesGimmick *funfest, u16 zoneId, u8 actorIndex) {
+    FestMissionWork *work = LinkFestival_GetMissionWork(funfest->festival);
 
-    if (getStatusOfFesMission(fes->festival)) {
-        if (fes->mission->header.kind == MISSION_PEOPLE) {
-            FesMissionGimmick_RemovePerson(fes, &work->people, zoneId, actorIndex);
+    if (getStatusOfFesMission(funfest->festival)) {
+        if (funfest->mission->header.kind == MISSION_PEOPLE) {
+            FunfestMissionGimmick_RemovePerson(funfest, &work->people, zoneId, actorIndex);
         }
     }
 }
 
-u32 FesGimmick_IsOnSale(FesGimmick *fes) {
-    if (FesGimmick_IsCurrent(fes, MISSION_PEOPLE)) {
-        return FesMissionPeople_IsOnSale(fes->mission);
+u32 FesGimmick_IsOnSale(FesGimmick *funfest) {
+    if (FesGimmick_IsCurrent(funfest, MISSION_PEOPLE)) {
+        return FunfestMissionPeople_IsOnSale(funfest->mission);
     }
     return 0;
 }
 
 void FesGimmick_BoostPartyLevels(FesGimmick *gimmick, PokeParty *party) {
     if (FesGimmick_IsCurrent(gimmick, MISSION_PEOPLE)) {
-        FesMissionGimmick_BoostPartyLevels(gimmick, party);
+        FunfestMissionGimmick_BoostPartyLevels(gimmick, party);
     }
 }
 
 BOOL hollowFesMissions(FesGimmick *gimmick, u32 id) {
-    if (FesGimmick_IsCurrent(gimmick, MISSION_HOLLOW) && FesMissionHollow_IsActive(gimmick) &&
+    if (FesGimmick_IsCurrent(gimmick, MISSION_HOLLOW) && FunfestMissionHollow_IsActive(gimmick) &&
         RivalSelect_FindEntryIndex(gimmick, id) != RIVAL_ENTRY_NONE) {
         return TRUE;
     }

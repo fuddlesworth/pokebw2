@@ -19,23 +19,23 @@
 // How far above or below a sparkle the player still finds it
 #define SPARKLE_HEIGHT_RANGE FX32_CONST(20)
 // The script that gives what a sparkle hides
-#define SCRID_FEST_SPARKLE 0x2a21
+#define SCRID_FUNFEST_SPARKLE 0x2a21
 #define SCRID_NONE 0xffff
 
-static GameEvent *FestSparkle_PickUp(FesGimmick *gimmick, FestSparkleWork *work, u8 idx);
-static BOOL FestSparkle_ShowAll(FesGimmick *gimmick, FestSparkleWork *work);
-static BOOL FestSparkle_IsBlockedGrid(FesGimmick *gimmick, FestSparkleWork *work, const VecFx32 *position);
-static BOOL FestSparkle_IsBlockedRail(FesGimmick *gimmick, FestSparkleWork *work, const RailPosition *position);
-static FestSparkleZone *FestSparkle_GetZone(FestSparkleWork *work, u16 zoneId);
+static GameEvent *FunfestSparkle_PickUp(FesGimmick *gimmick, FestSparkleWork *work, u8 idx);
+static BOOL FunfestSparkle_ShowAll(FesGimmick *gimmick, FestSparkleWork *work);
+static BOOL FunfestSparkle_IsBlockedGrid(FesGimmick *gimmick, FestSparkleWork *work, const VecFx32 *position);
+static BOOL FunfestSparkle_IsBlockedRail(FesGimmick *gimmick, FestSparkleWork *work, const RailPosition *position);
+static FunfestSparkleZone *FunfestSparkle_GetZone(FestSparkleWork *work, u16 zoneId);
 
-void FestSparkle_Show(FesGimmick *gimmick, FestSparkleWork *work) {
+void FunfestSparkle_Show(FesGimmick *gimmick, FestSparkleWork *work) {
     FldeffFesSparkle_HideAll(gimmick->sparkles);
     if (work->count != 0) {
-        FestSparkle_ShowAll(gimmick, work);
+        FunfestSparkle_ShowAll(gimmick, work);
     }
 }
 
-BOOL FestSparkle_End(FesGimmick *gimmick, FestSparkleWork *work) {
+BOOL FunfestSparkle_End(FesGimmick *gimmick, FestSparkleWork *work) {
     BOOL result;
 
     if (work->placeCount != 0) {
@@ -48,7 +48,7 @@ BOOL FestSparkle_End(FesGimmick *gimmick, FestSparkleWork *work) {
     return result;
 }
 
-GameEvent *FestSparkle_CheckPickUpGrid(FesGimmick *gimmick, const VecFx32 *position) {
+GameEvent *FunfestSparkle_CheckPickUpGrid(FesGimmick *gimmick, const VecFx32 *position) {
     FestSparkleWork *work = &gimmick->work->sparkle;
     int i;
     ZoneBGEntity *place;
@@ -57,13 +57,13 @@ GameEvent *FestSparkle_CheckPickUpGrid(FesGimmick *gimmick, const VecFx32 *posit
         place = &work->places[work->placeIndex[i]];
         if (FldeffFesSparkle_IsShown(gimmick->sparkles, i) && place->isRail == FALSE &&
             CheckBGPositionMatchGrid(place, position)) {
-            return FestSparkle_PickUp(gimmick, work, i);
+            return FunfestSparkle_PickUp(gimmick, work, i);
         }
     }
     return NULL;
 }
 
-GameEvent *FestSparkle_CheckPickUpRail(FesGimmick *gimmick, const RailPosition *position) {
+GameEvent *FunfestSparkle_CheckPickUpRail(FesGimmick *gimmick, const RailPosition *position) {
     FestSparkleWork *work = &gimmick->work->sparkle;
     int i;
     ZoneBGEntity *place;
@@ -73,16 +73,16 @@ GameEvent *FestSparkle_CheckPickUpRail(FesGimmick *gimmick, const RailPosition *
         place = &work->places[work->placeIndex[i]];
         if (FldeffFesSparkle_IsShown(gimmick->sparkles, i) && place->isRail == TRUE &&
             CheckBGPositionMatchRail(place, position)) {
-            return FestSparkle_PickUp(gimmick, work, i);
+            return FunfestSparkle_PickUp(gimmick, work, i);
         }
     }
     return NULL;
 }
 
-BOOL FestSparkle_IsOnTile(FesGimmick *gimmick, u16 x, u16 z, fx32 height) {
+BOOL FunfestSparkle_IsOnTile(FesGimmick *gimmick, u16 x, u16 z, fx32 height) {
     int i;
     FestSparkleWork *work = &gimmick->work->sparkle;
-    FestSparkleZone *zone;
+    FunfestSparkleZone *zone;
     ZoneBGEntity *place;
     RailPosition railPos;
     VecFx32 pos;
@@ -91,7 +91,7 @@ BOOL FestSparkle_IsOnTile(FesGimmick *gimmick, u16 x, u16 z, fx32 height) {
     if (work->count == 0) {
         return FALSE;
     }
-    zone = FestSparkle_GetZone(work, work->zoneId);
+    zone = FunfestSparkle_GetZone(work, work->zoneId);
     for (i = 0; i < work->count; i++) {
         place = &work->places[work->placeIndex[i]];
         if (zone->found[i] == FALSE) {
@@ -110,8 +110,8 @@ BOOL FestSparkle_IsOnTile(FesGimmick *gimmick, u16 x, u16 z, fx32 height) {
     return FALSE;
 }
 
-static GameEvent *FestSparkle_PickUp(FesGimmick *gimmick, FestSparkleWork *work, u8 idx) {
-    FestSparkleZone *zone = FestSparkle_GetZone(work, work->zoneId);
+static GameEvent *FunfestSparkle_PickUp(FesGimmick *gimmick, FestSparkleWork *work, u8 idx) {
+    FunfestSparkleZone *zone = FunfestSparkle_GetZone(work, work->zoneId);
     u16 value = FldeffFesSparkle_GetValue(gimmick->sparkles, idx);
     GameEvent *event;
 
@@ -120,20 +120,20 @@ static GameEvent *FestSparkle_PickUp(FesGimmick *gimmick, FestSparkleWork *work,
     if (value == 0) {
         return NULL;
     }
-    event = EventScriptCall_Create(gimmick->gsys, SCRID_FEST_SPARKLE, NULL, HEAPID_FIELDMAP);
+    event = EventScriptCall_Create(gimmick->gsys, SCRID_FUNFEST_SPARKLE, NULL, HEAPID_FIELDMAP);
     ScriptWork_SetParams(EventScriptCall_GetWork(event), value, 0, 0, 0);
     return event;
 }
 
-static BOOL FestSparkle_ShowAll(FesGimmick *gimmick, FestSparkleWork *work) {
-    FestSparkleZone *zone;
+static BOOL FunfestSparkle_ShowAll(FesGimmick *gimmick, FestSparkleWork *work) {
+    FunfestSparkleZone *zone;
     ZoneBGEntity *place;
     RailPosition railPos;
     VecFx32 pos;
     int i;
 
     Field_GetResolvedControllerTypeID(gimmick->field);
-    zone = FestSparkle_GetZone(work, work->zoneId);
+    zone = FunfestSparkle_GetZone(work, work->zoneId);
     for (i = 0; i < work->count; i++) {
         place = &work->places[work->placeIndex[i]];
         if (zone->found[i] != FALSE) {
@@ -141,13 +141,13 @@ static BOOL FestSparkle_ShowAll(FesGimmick *gimmick, FestSparkleWork *work) {
         }
         if (place->isRail == FALSE) {
             GetBGEntityCenterPosGrid(place, &pos);
-            if (FestSparkle_IsBlockedGrid(gimmick, work, &pos)) {
+            if (FunfestSparkle_IsBlockedGrid(gimmick, work, &pos)) {
                 zone->found[i] = TRUE;
                 continue;
             }
         } else {
             GetBGEntityPosRail(place, &railPos);
-            if (FestSparkle_IsBlockedRail(gimmick, work, &railPos)) {
+            if (FunfestSparkle_IsBlockedRail(gimmick, work, &railPos)) {
                 zone->found[i] = TRUE;
                 continue;
             }
@@ -159,7 +159,7 @@ static BOOL FestSparkle_ShowAll(FesGimmick *gimmick, FestSparkleWork *work) {
 }
 
 // Whether something else is on the tile: an actor other than the player, or a trigger
-static BOOL FestSparkle_IsBlockedGrid(FesGimmick *gimmick, FestSparkleWork *work, const VecFx32 *position) {
+static BOOL FunfestSparkle_IsBlockedGrid(FesGimmick *gimmick, FestSparkleWork *work, const VecFx32 *position) {
     FieldActor *actor = FindActorByGPos(gimmick->actors, POS_TO_GRID(position->x), POS_TO_GRID(position->z),
                                         position->y, SPARKLE_HEIGHT_RANGE, FALSE);
 
@@ -172,7 +172,7 @@ static BOOL FestSparkle_IsBlockedGrid(FesGimmick *gimmick, FestSparkleWork *work
     return FALSE;
 }
 
-static BOOL FestSparkle_IsBlockedRail(FesGimmick *gimmick, FestSparkleWork *work, const RailPosition *position) {
+static BOOL FunfestSparkle_IsBlockedRail(FesGimmick *gimmick, FestSparkleWork *work, const RailPosition *position) {
     FieldActor *actor = FindActorByRailPos(gimmick->actors, position, FALSE);
 
     if (actor != NULL && actor != gimmick->playerActor) {
@@ -185,7 +185,7 @@ static BOOL FestSparkle_IsBlockedRail(FesGimmick *gimmick, FestSparkleWork *work
 }
 
 // The zone's record, or the first one when the zone has none
-static FestSparkleZone *FestSparkle_GetZone(FestSparkleWork *work, u16 zoneId) {
+static FunfestSparkleZone *FunfestSparkle_GetZone(FestSparkleWork *work, u16 zoneId) {
     int i;
 
     for (i = 0; i < work->zoneCount; i++) {

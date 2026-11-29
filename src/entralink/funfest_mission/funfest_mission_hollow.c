@@ -12,14 +12,14 @@
 typedef struct {
     u16 species;
     u8 form;
-} FesMissionHollowPerson;
+} FunfestMissionHollowPerson;
 
-static u16 FesMissionHollow_GetPersonSpecies(FesGimmick *gimmick);
-static u8 FesMissionHollow_GetPersonForm(FesGimmick *gimmick);
-static void FesMissionHollow_Shuffle(u8 *list, int count, MATHRandContext32 *rand);
+static u16 FunfestMissionHollow_GetPersonSpecies(FesGimmick *gimmick);
+static u8 FunfestMissionHollow_GetPersonForm(FesGimmick *gimmick);
+static void FunfestMissionHollow_Shuffle(u8 *list, int count, MATHRandContext32 *rand);
 
 // clang-format off
-static const FesMissionHollowPerson sFesMissionHollowPeople[] = {
+static const FunfestMissionHollowPerson sFunfestMissionHollowPeople[] = {
     { SPECIES_BULBASAUR, 0 }, { SPECIES_GLAMEOW, 0 },   { SPECIES_STUNKY, 0 },    { SPECIES_EEVEE, 0 },
     { SPECIES_FLAREON, 0 },   { SPECIES_VAPOREON, 0 },  { SPECIES_JOLTEON, 0 },   { SPECIES_ESPEON, 0 },
     { SPECIES_UMBREON, 0 },   { SPECIES_GLACEON, 0 },   { SPECIES_LEAFEON, 0 },   { SPECIES_TAILLOW, 0 },
@@ -31,7 +31,7 @@ static const FesMissionHollowPerson sFesMissionHollowPeople[] = {
 
 // clang-format on
 
-void FesMissionHollow_Setup(FesGimmick *gimmick) {
+void FunfestMissionHollow_Setup(FesGimmick *gimmick) {
     FestMissionConfig *mission = GetFestMissionCfg(gimmick->festival);
     RivalEntry *entries = LinkFestival_GetMissionWork(gimmick->festival)->hollows;
     MATHRandContext32 rand;
@@ -43,7 +43,7 @@ void FesMissionHollow_Setup(FesGimmick *gimmick) {
     for (i = 0; i < 20; i++) {
         hollows[i] = i;
     }
-    FesMissionHollow_Shuffle(hollows, 20, &rand);
+    FunfestMissionHollow_Shuffle(hollows, 20, &rand);
     for (i = 0; i < 10; i++) {
         RivalEntry *entry = &entries[i];
 
@@ -51,31 +51,31 @@ void FesMissionHollow_Setup(FesGimmick *gimmick) {
         entry->female = FALSE;
         entry->selected = 1;
         entry->active = 0;
-        entry->species = FesMissionHollow_GetPersonSpecies(gimmick);
-        entry->form = FesMissionHollow_GetPersonForm(gimmick);
+        entry->species = FunfestMissionHollow_GetPersonSpecies(gimmick);
+        entry->form = FunfestMissionHollow_GetPersonForm(gimmick);
     }
-    FesMissionHollow_Shuffle(hollows, 20, &rand);
+    FunfestMissionHollow_Shuffle(hollows, 20, &rand);
     for (i = 0; i < 10; i++) {
         hollows[i] = i;
     }
-    FesMissionHollow_Shuffle(hollows, 10, &rand);
+    FunfestMissionHollow_Shuffle(hollows, 10, &rand);
     for (i = 0; i < 2; i++) {
         entries[hollows[i]].female = TRUE;
     }
 }
 
-static u16 FesMissionHollow_GetPersonSpecies(FesGimmick *gimmick) {
+static u16 FunfestMissionHollow_GetPersonSpecies(FesGimmick *gimmick) {
     FestMissionConfig *mission = GetFestMissionCfg(gimmick->festival);
-    return sFesMissionHollowPeople[mission->info.targetVariant].species;
+    return sFunfestMissionHollowPeople[mission->info.targetVariant].species;
 }
 
-static u8 FesMissionHollow_GetPersonForm(FesGimmick *gimmick) {
+static u8 FunfestMissionHollow_GetPersonForm(FesGimmick *gimmick) {
     FestMissionConfig *mission = GetFestMissionCfg(gimmick->festival);
-    return sFesMissionHollowPeople[mission->info.targetVariant].form;
+    return sFunfestMissionHollowPeople[mission->info.targetVariant].form;
 }
 
 // Shuffles the list
-static void FesMissionHollow_Shuffle(u8 *list, int count, MATHRandContext32 *rand) {
+static void FunfestMissionHollow_Shuffle(u8 *list, int count, MATHRandContext32 *rand) {
     int i;
 
     for (i = 0; i < count; i++) {
@@ -86,9 +86,9 @@ static void FesMissionHollow_Shuffle(u8 *list, int count, MATHRandContext32 *ran
     }
 }
 
-BOOL FesMissionHollow_IsActive(FesGimmick *gimmick) {
+BOOL FunfestMissionHollow_IsActive(FesGimmick *gimmick) {
     FestMissionConfig *mission = GetFestMissionCfg(gimmick->festival);
-    if (mission->info.target == FES_MISSION_TARGET_HOLLOW && mission->info.targetVariant != 0) {
+    if (mission->info.target == FUNFEST_MISSION_TARGET_HOLLOW && mission->info.targetVariant != 0) {
         return TRUE;
     }
     return FALSE;

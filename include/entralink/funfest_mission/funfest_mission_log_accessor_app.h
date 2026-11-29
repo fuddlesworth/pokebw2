@@ -10,7 +10,7 @@
 #include "struct_decls.h"
 #include "system/net/net_funfest_mission_beacon.h"
 
-#define FMISSION_LOG_FAPP_COUNT 3
+#define FUNFEST_MISSION_LOG_FAPP_COUNT 3
 
 // A line of the log: a player and the score
 typedef struct {
@@ -22,7 +22,7 @@ typedef struct {
 // The log's last lines, the newest first
 typedef struct {
     int count;
-    FMissionLogFAppEntry entries[FMISSION_LOG_FAPP_COUNT];
+    FMissionLogFAppEntry entries[FUNFEST_MISSION_LOG_FAPP_COUNT];
 } FMissionLogFApp;
 
 // How a mission ended, and what the player gets for it

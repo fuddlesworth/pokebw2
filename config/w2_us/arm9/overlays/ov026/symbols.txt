@@ -1,7 +1,7 @@
-FesMissionHollow_Setup kind:function(thumb,size=0xa2) addr:0x0216f940
-FesMissionHollow_GetPersonSpecies kind:function(thumb,size=0x1c) addr:0x0216f9e4
-FesMissionHollow_GetPersonForm kind:function(thumb,size=0x1c) addr:0x0216fa00
-FesMissionHollow_Shuffle kind:function(thumb,size=0x54) addr:0x0216fa1c
-FesMissionHollow_IsActive kind:function(thumb,size=0x20) addr:0x0216fa70
-sFesMissionHollowPeople kind:data(any) addr:0x0216fa90
+FunfestMissionHollow_Setup kind:function(thumb,size=0xa2) addr:0x0216f940
+FunfestMissionHollow_GetPersonSpecies kind:function(thumb,size=0x1c) addr:0x0216f9e4
+FunfestMissionHollow_GetPersonForm kind:function(thumb,size=0x1c) addr:0x0216fa00
+FunfestMissionHollow_Shuffle kind:function(thumb,size=0x54) addr:0x0216fa1c
+FunfestMissionHollow_IsActive kind:function(thumb,size=0x20) addr:0x0216fa70
+sFunfestMissionHollowPeople kind:data(any) addr:0x0216fa90
 data_ov026_0216fa52 kind:data(any) addr:0x0216fa92

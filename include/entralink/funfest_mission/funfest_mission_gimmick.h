@@ -43,10 +43,10 @@ typedef struct {
 
 // Targets of a people mission, the ones that the gimmick and the people's parameters tell apart
 enum {
-    FES_MISSION_TARGET_ITEM_EXCHANGE = 2,
-    FES_MISSION_TARGET_ITEM_SALE = 3,
-    FES_MISSION_TARGET_HOLLOW = 5,
-    FES_MISSION_TARGET_BATTLE = 6,
+    FUNFEST_MISSION_TARGET_ITEM_EXCHANGE = 2,
+    FUNFEST_MISSION_TARGET_ITEM_SALE = 3,
+    FUNFEST_MISSION_TARGET_HOLLOW = 5,
+    FUNFEST_MISSION_TARGET_BATTLE = 6,
 };
 
 // The Pokémon quiz
@@ -59,7 +59,7 @@ typedef struct {
     u8 answerChoice;
     u16 species[10];
     u16 choices[5];
-} FesMissionQuiz;
+} FunfestMissionQuiz;
 
 // Overlay 36's Funfest gimmick, as Field_GetFesGimmick returns it. Overlays 26, 71 and 73 take it too
 struct FesGimmick {
@@ -83,22 +83,22 @@ struct FesGimmick {
     FieldEffectTask *sparkles;
     // The mission's work, which the festival keeps
     FestMissionWork *work;
-    FesMissionQuiz quiz;
+    FunfestMissionQuiz quiz;
 };
 
 // The festival's total, at most 9999
 int LinkFestival_GetTotalScore(LinkFestival *festival);
 
-void FesMissionGimmick_LoadActorResource(FesGimmick *gimmick, FesMissionWork *work);
-void FesMissionGimmick_RemoveBlockedPeople(FesGimmick *gimmick, FesMissionWork *work);
-void FesMissionGimmick_RemovePerson(FesGimmick *gimmick, FesMissionWork *work, u16 zoneId, int index);
-BOOL FesMissionGimmick_End(FesGimmick *gimmick, FesMissionWork *work);
-void FesMissionGimmick_BoostPartyLevels(FesGimmick *gimmick, PokeParty *party);
-void FesMissionGimmick_GetItemExchangeInfo(FesGimmick *gimmick, FieldActor *actor, u16 slot0, u16 slot1, u16 *item0,
-                                           u16 *item1);
-void FesMissionGimmick_GetItemSaleInfo(FesGimmick *gimmick, FieldActor *actor, u16 *item, u16 *price);
-void FesMissionGimmick_MakePokemonQuiz(FesGimmick *gimmick, u16 *count, u16 *answer, u16 *answerChoice);
-u16 FesMissionGimmick_GetQuizSpecies(FesGimmick *gimmick, u8 index);
-u16 FesMissionGimmick_GetQuizChoice(FesGimmick *gimmick, u8 index);
+void FunfestMissionGimmick_LoadActorResource(FesGimmick *gimmick, FesMissionWork *work);
+void FunfestMissionGimmick_RemoveBlockedPeople(FesGimmick *gimmick, FesMissionWork *work);
+void FunfestMissionGimmick_RemovePerson(FesGimmick *gimmick, FesMissionWork *work, u16 zoneId, int index);
+BOOL FunfestMissionGimmick_End(FesGimmick *gimmick, FesMissionWork *work);
+void FunfestMissionGimmick_BoostPartyLevels(FesGimmick *gimmick, PokeParty *party);
+void FunfestMissionGimmick_GetItemExchangeInfo(FesGimmick *gimmick, FieldActor *actor, u16 slot0, u16 slot1, u16 *item0,
+                                               u16 *item1);
+void FunfestMissionGimmick_GetItemSaleInfo(FesGimmick *gimmick, FieldActor *actor, u16 *item, u16 *price);
+void FunfestMissionGimmick_MakePokemonQuiz(FesGimmick *gimmick, u16 *count, u16 *answer, u16 *answerChoice);
+u16 FunfestMissionGimmick_GetQuizSpecies(FesGimmick *gimmick, u8 index);
+u16 FunfestMissionGimmick_GetQuizChoice(FesGimmick *gimmick, u8 index);
 
 #endif // POKEBW2_ENTRALINK_FUNFEST_MISSION_FUNFEST_MISSION_GIMMICK_H

@@ -28,109 +28,109 @@
 // name is a guess
 
 // The log shows three entries at a time
-#define FMISSION_VIEW_PANEL_COUNT 3
+#define FUNFEST_MISSION_VIEW_PANEL_COUNT 3
 // The lines of a panel: the player's name, what the player did and the score
-#define FMISSION_VIEW_PANEL_LINE_COUNT 3
-#define FMISSION_VIEW_PANEL_NONE 0xff
+#define FUNFEST_MISSION_VIEW_PANEL_LINE_COUNT 3
+#define FUNFEST_MISSION_VIEW_PANEL_NONE 0xff
 // The looks a player's icon can have: eight for each gender
-#define FMISSION_VIEW_LOOK_COUNT 16
+#define FUNFEST_MISSION_VIEW_LOOK_COUNT 16
 
-#define FMISSION_VIEW_PANEL_X 8
-#define FMISSION_VIEW_PANEL_Y 48
-#define FMISSION_VIEW_PANEL_HEIGHT 40
+#define FUNFEST_MISSION_VIEW_PANEL_X 8
+#define FUNFEST_MISSION_VIEW_PANEL_Y 48
+#define FUNFEST_MISSION_VIEW_PANEL_HEIGHT 40
 
-// The buttons, which are actors. FMISSION_VIEW_BUTTON_ALL stands for all of them in FMissionView_SetButtonState
+// The buttons, which are actors. FUNFEST_MISSION_VIEW_BUTTON_ALL stands for all of them in FMissionView_SetButtonState
 enum {
-    FMISSION_VIEW_BUTTON_PASS_POWER,
-    FMISSION_VIEW_BUTTON_GREETING,
-    FMISSION_VIEW_BUTTON_QUIT,
-    FMISSION_VIEW_BUTTON_INFO,
-    FMISSION_VIEW_BUTTON_UP,
-    FMISSION_VIEW_BUTTON_DOWN,
-    FMISSION_VIEW_BUTTON_COUNT,
-    FMISSION_VIEW_BUTTON_ALL,
+    FUNFEST_MISSION_VIEW_BUTTON_PASS_POWER,
+    FUNFEST_MISSION_VIEW_BUTTON_GREETING,
+    FUNFEST_MISSION_VIEW_BUTTON_QUIT,
+    FUNFEST_MISSION_VIEW_BUTTON_INFO,
+    FUNFEST_MISSION_VIEW_BUTTON_UP,
+    FUNFEST_MISSION_VIEW_BUTTON_DOWN,
+    FUNFEST_MISSION_VIEW_BUTTON_COUNT,
+    FUNFEST_MISSION_VIEW_BUTTON_ALL,
 };
 
 // A button's animations come in threes, from sequence 3 on
 enum {
-    FMISSION_VIEW_BUTTON_STATE_NORMAL,
-    FMISSION_VIEW_BUTTON_STATE_PRESSED,
-    FMISSION_VIEW_BUTTON_STATE_DISABLED,
-    FMISSION_VIEW_BUTTON_STATE_COUNT,
+    FUNFEST_MISSION_VIEW_BUTTON_STATE_NORMAL,
+    FUNFEST_MISSION_VIEW_BUTTON_STATE_PRESSED,
+    FUNFEST_MISSION_VIEW_BUTTON_STATE_DISABLED,
+    FUNFEST_MISSION_VIEW_BUTTON_STATE_COUNT,
 };
 
 // The screens a button leaves the view for, which the field asks for with FMissionView_CheckEvent
 enum {
-    FMISSION_VIEW_EVENT_NONE,
-    FMISSION_VIEW_EVENT_MENU,
-    FMISSION_VIEW_EVENT_MENU_END_COMM,
-    FMISSION_VIEW_EVENT_MENU_3,
-    FMISSION_VIEW_EVENT_INFO,
-    FMISSION_VIEW_EVENT_QUIT,
-    FMISSION_VIEW_EVENT_USE_PASS_POWER,
-    FMISSION_VIEW_EVENT_PASS_POWER,
-    FMISSION_VIEW_EVENT_PASS_POWER_LIST,
-    FMISSION_VIEW_EVENT_PASS_POWER_LIST_9,
-    FMISSION_VIEW_EVENT_GREETING,
+    FUNFEST_MISSION_VIEW_EVENT_NONE,
+    FUNFEST_MISSION_VIEW_EVENT_MENU,
+    FUNFEST_MISSION_VIEW_EVENT_MENU_END_COMM,
+    FUNFEST_MISSION_VIEW_EVENT_MENU_3,
+    FUNFEST_MISSION_VIEW_EVENT_INFO,
+    FUNFEST_MISSION_VIEW_EVENT_QUIT,
+    FUNFEST_MISSION_VIEW_EVENT_USE_PASS_POWER,
+    FUNFEST_MISSION_VIEW_EVENT_PASS_POWER,
+    FUNFEST_MISSION_VIEW_EVENT_PASS_POWER_LIST,
+    FUNFEST_MISSION_VIEW_EVENT_PASS_POWER_LIST_9,
+    FUNFEST_MISSION_VIEW_EVENT_GREETING,
 };
 
 // The windows
 enum {
-    FMISSION_VIEW_WIN_MESSAGE,
-    FMISSION_VIEW_WIN_MISSION,
-    FMISSION_VIEW_WIN_GOAL,
-    FMISSION_VIEW_WIN_MEMBERS,
-    FMISSION_VIEW_WIN_COUNT,
+    FUNFEST_MISSION_VIEW_WINDOW_MESSAGE,
+    FUNFEST_MISSION_VIEW_WINDOW_MISSION,
+    FUNFEST_MISSION_VIEW_WINDOW_GOAL,
+    FUNFEST_MISSION_VIEW_WINDOW_MEMBERS,
+    FUNFEST_MISSION_VIEW_WIN_COUNT,
 };
 
 // The palettes, characters and cells with animations of an archive, as the cell actor system's resources
 enum {
-    FMISSION_VIEW_RES_PALETTE,
-    FMISSION_VIEW_RES_CHARS,
-    FMISSION_VIEW_RES_CELL_ANIMS,
-    FMISSION_VIEW_RES_TYPE_COUNT,
+    FUNFEST_MISSION_VIEW_RESOURCE_PALETTE,
+    FUNFEST_MISSION_VIEW_RESOURCE_CHARS,
+    FUNFEST_MISSION_VIEW_RESOURCE_CELL_ANIMS,
+    FUNFEST_MISSION_VIEW_RESOURCE_TYPE_COUNT,
 };
 
 typedef struct {
     u32 count;
     u32 *ids;
-} FMissionViewResList;
+} FMissionViewResourceList;
 
 typedef struct {
-    FMissionViewResList lists[FMISSION_VIEW_RES_TYPE_COUNT];
-} FMissionViewRes;
+    FMissionViewResourceList lists[FUNFEST_MISSION_VIEW_RESOURCE_TYPE_COUNT];
+} FMissionViewResource;
 
 // The view's own resources, and those of the players' icons
 enum {
-    FMISSION_VIEW_RES_MAIN,
-    FMISSION_VIEW_RES_ICON,
-    FMISSION_VIEW_RES_COUNT,
+    FUNFEST_MISSION_VIEW_RESOURCE_MAIN,
+    FUNFEST_MISSION_VIEW_RESOURCE_ICON,
+    FUNFEST_MISSION_VIEW_RESOURCE_COUNT,
 };
 
 // A window of the view. The view's windows are 0x20 bytes apart, four more than beacon_view_common.h's BeaconViewWin
 typedef struct {
     BeaconViewWin win;
     u32 unk1C;
-} FMissionViewWin;
+} FMissionViewWindow;
 
 // The frame selected from the log kind and the mission target; constructor animations are separate.
 enum {
-    FMISSION_VIEW_FRAME_DEFAULT = 0,
-    FMISSION_VIEW_FRAME_START_JOIN_OR_TARGET = 1,
-    FMISSION_VIEW_FRAME_PLAYER_TEXT = 2,
+    FUNFEST_MISSION_VIEW_FRAME_DEFAULT = 0,
+    FUNFEST_MISSION_VIEW_FRAME_START_JOIN_OR_TARGET = 1,
+    FUNFEST_MISSION_VIEW_FRAME_PLAYER_TEXT = 2,
 };
 
 // The three fixed text slots of each log panel.
 enum {
-    FMISSION_VIEW_PANEL_LINE_NAME = 0,
-    FMISSION_VIEW_PANEL_LINE_MESSAGE = 1,
-    FMISSION_VIEW_PANEL_LINE_SCORE = 2,
+    FUNFEST_MISSION_VIEW_PANEL_LINE_NAME = 0,
+    FUNFEST_MISSION_VIEW_PANEL_LINE_MESSAGE = 1,
+    FUNFEST_MISSION_VIEW_PANEL_LINE_SCORE = 2,
 };
 
 // A line of the log on screen
 typedef struct {
     u8 index;
-    // Which entry of the log it shows, or FMISSION_VIEW_PANEL_NONE
+    // Which entry of the log it shows, or FUNFEST_MISSION_VIEW_PANEL_NONE
     u8 logIndex;
     // Set when the lines' bitmaps are to be copied to VRAM at the next VBlank
     u8 dirty : 1;
@@ -151,8 +151,8 @@ typedef struct {
     ClActor *frame;
     ClActor *markActor;
     ClActor *icon;
-    BeaconViewOam lines[FMISSION_VIEW_PANEL_LINE_COUNT];
-    StrBuf *strs[FMISSION_VIEW_PANEL_LINE_COUNT];
+    BeaconViewOam lines[FUNFEST_MISSION_VIEW_PANEL_LINE_COUNT];
+    StrBuf *strs[FUNFEST_MISSION_VIEW_PANEL_LINE_COUNT];
     // The task that takes the mark away again
     TCBEx *markTask;
     PrintQueue *queue;
@@ -229,7 +229,7 @@ struct FMissionView {
     // The list scrolls while an arrow is held
     u8 scrolling;
     u8 scrollEnd;
-    u8 scrollNextSeq;
+    u8 scrollNextSequence;
     int scrollDir;
     int scrollFrames;
     u32 unkC4[2];
@@ -250,22 +250,22 @@ struct FMissionView {
     BeaconViewMenu *menu;
     WordSet *wordSet;
     MsgData *msgData;
-    StrBuf *tmpStr;
+    StrBuf *tmpString;
     StrBuf *message;
     StrBuf *messageCopy;
     BmpOamSys *bmpOam;
     ClActUnit *clUnit;
     ClActRenderer *renderer;
     u32 unk120;
-    FMissionViewRes res[FMISSION_VIEW_RES_COUNT];
+    FMissionViewResource res[FUNFEST_MISSION_VIEW_RESOURCE_COUNT];
     u8 unk154[0x18];
-    FMissionViewWin wins[FMISSION_VIEW_WIN_COUNT];
-    FMissionViewPanel panels[FMISSION_VIEW_PANEL_COUNT];
-    ClActor *buttons[FMISSION_VIEW_BUTTON_COUNT];
+    FMissionViewWindow wins[FUNFEST_MISSION_VIEW_WIN_COUNT];
+    FMissionViewPanel panels[FUNFEST_MISSION_VIEW_PANEL_COUNT];
+    ClActor *buttons[FUNFEST_MISSION_VIEW_BUTTON_COUNT];
     u32 passerbyCount;
     u8 unk340[0x60];
     // The icons' characters and palettes, which are copied into a panel's own
-    FMissionViewIconChars iconChars[FMISSION_VIEW_LOOK_COUNT];
+    FMissionViewIconChars iconChars[FUNFEST_MISSION_VIEW_LOOK_COUNT];
     NNSG2dPaletteData *iconPaletteData;
     u16 *iconPalettes;
     void *iconPaletteFile;

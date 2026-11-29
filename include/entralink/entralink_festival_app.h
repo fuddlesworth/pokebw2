@@ -18,6 +18,6 @@ struct FestivalEventParam {
 };
 
 // The Funfest mission screen (fmission_app.c): mode 0 shows the running mission, mode 1 ends it and shows its result
-extern const GameProcFunctions FMISSION_APP_PROC_FUNCTIONS;
+extern const GameProcFunctions FUNFEST_MISSION_APP_PROC_FUNCTIONS;
 
 #endif // POKEBW2_ENTRALINK_ENTRALINK_FESTIVAL_APP_H

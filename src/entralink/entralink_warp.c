@@ -18,7 +18,7 @@ struct EntralinkWarpReturnWork {
     Field *field;
 };
 
-static const VecFx32 sWarpInPos = { FX32_CONST(511), FX32_CONST(32), FX32_CONST(584) };
+static const VecFx32 sWarpInPosition = { FX32_CONST(511), FX32_CONST(32), FX32_CONST(584) };
 
 // The steps of the return: once the network is closed, warp into the Entralink, then end
 enum {
@@ -48,7 +48,7 @@ GameEventReturnCode EventEntralinkWarpReturn_Callback(GameEvent *event, u32 *sta
             GameCommSys_ExitReq(comm);
             break;
         }
-        next = EventEntralinkWarpIn_Create(gsys, ZONE_ENTRALINK, &sWarpInPos, 0);
+        next = EventEntralinkWarpIn_Create(gsys, ZONE_ENTRALINK, &sWarpInPosition, 0);
         GameEvent_ChainNext(event, next);
         (*state)++;
         break;

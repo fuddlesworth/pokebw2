@@ -17,7 +17,7 @@ typedef struct {
     u16 zoneId;
     u16 count;
     u8 found[FEST_SPARKLE_MAX];
-} FestSparkleZone;
+} FunfestSparkleZone;
 
 // The mission's work, which the festival keeps (LinkFestival_GetMissionWork) and overlay 24 fills on entering a zone
 typedef struct {
@@ -31,15 +31,15 @@ typedef struct {
     // What a sparkle gives, passed to the script that finds it
     u16 values[FEST_SPARKLE_MAX];
     int zoneCount;
-    FestSparkleZone zones[6];
+    FunfestSparkleZone zones[6];
 } FestSparkleWork;
 
-void FestSparkle_Show(FesGimmick *gimmick, FestSparkleWork *work);
-BOOL FestSparkle_End(FesGimmick *gimmick, FestSparkleWork *work);
+void FunfestSparkle_Show(FesGimmick *gimmick, FestSparkleWork *work);
+BOOL FunfestSparkle_End(FesGimmick *gimmick, FestSparkleWork *work);
 // The event of picking up a sparkle at a grid or a rail position, or NULL
-GameEvent *FestSparkle_CheckPickUpGrid(FesGimmick *gimmick, const VecFx32 *position);
-GameEvent *FestSparkle_CheckPickUpRail(FesGimmick *gimmick, const RailPosition *position);
+GameEvent *FunfestSparkle_CheckPickUpGrid(FesGimmick *gimmick, const VecFx32 *position);
+GameEvent *FunfestSparkle_CheckPickUpRail(FesGimmick *gimmick, const RailPosition *position);
 // Whether a sparkle not yet found is on the tile, within 20 units of height
-BOOL FestSparkle_IsOnTile(FesGimmick *gimmick, u16 x, u16 z, fx32 height);
+BOOL FunfestSparkle_IsOnTile(FesGimmick *gimmick, u16 x, u16 z, fx32 height);
 
 #endif // POKEBW2_ENTRALINK_FUNFEST_MISSION_FUNFEST_MISSION_SPARKLE_H

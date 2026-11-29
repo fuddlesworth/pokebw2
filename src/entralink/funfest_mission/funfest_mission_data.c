@@ -19,8 +19,8 @@
 #endif
 
 // The word kind for each mission-header kind; 0 and 3 have no target-word handler.
-const u8 gFestMissionTargetWordKinds[8] = {
-    0, FEST_TARGET_SPECIES, FEST_TARGET_SPECIES, 3, FEST_TARGET_ITEM, FEST_TARGET_ITEM, 0, 0
+const u8 gFunfestMissionTargetWordKinds[8] = {
+    0, FUNFEST_TARGET_SPECIES, FUNFEST_TARGET_SPECIES, 3, FUNFEST_TARGET_ITEM, FUNFEST_TARGET_ITEM, 0, 0
 };
 
 FestivalText *getTextFileForFestMissions(HeapID heapId) {
@@ -40,7 +40,7 @@ FestMissionHeader *FestMissionData_LoadHeaders(ArcTool *arc, HeapID heapId) {
     return GFL_ArcToolReadHeapNew(arc, 0, heapId);
 }
 
-void FestMissionData_Load(ArcTool *arc, u8 index, FestMissionData *dest) {
+void FunfestMissionData_Load(ArcTool *arc, u8 index, FestMissionData *dest) {
     GFL_ArcToolReadRange(arc, 0, index * sizeof(dest->header), sizeof(dest->header), &dest->header);
     GFL_ArcToolReadRange(arc, 1, index * sizeof(dest->params), sizeof(dest->params), &dest->params);
 }
@@ -52,7 +52,7 @@ FestMissionData *FestMissionData_LoadAll(ArcTool *arc, HeapID heapId) {
     missions =
         GFL_HeapAllocate(heapId, sizeof(FestMissionData) * FEST_MISSION_COUNT, TRUE, "fest_mission_data.c", 0x91);
     for (i = 0; i < FEST_MISSION_COUNT; i++) {
-        FestMissionData_Load(arc, i, &missions[i]);
+        FunfestMissionData_Load(arc, i, &missions[i]);
     }
     return missions;
 }
@@ -63,10 +63,10 @@ FestMissionData *FestivalText_LoadAllMissions(FestivalText *text, HeapID heapId)
 
 void FestMission_Load(ArcTool *arc, u8 index, u32 level, FestMissionConfig *mission) {
     FestMissionData data;
-    FestMissionParams *params;
+    FunfestMissionParams *params;
 
     MI_CpuFill8(mission, 0, sizeof(FestMissionConfig));
-    FestMissionData_Load(arc, index, &data);
+    FunfestMissionData_Load(arc, index, &data);
     params = &data.params;
     mission->info.index = index;
     mission->info.level = level;
@@ -100,8 +100,8 @@ void FestMission_GetMessage(FestivalText *text, StrBuf *dest, const FestMissionC
     WordSet *wordSet = GFL_WordSetSystemCreate(2, 0x49, HEAPID_TAIL(heapId));
     StrBuf *message = GFL_StrBufCreate(0x25, HEAPID_TAIL(heapId));
 
-    FestMission_SetTargetWord(wordSet, message, 0, gFestMissionTargetWordKinds[mission->header.kind],
-                              mission->info.target);
+    FunfestMission_SetTargetWord(wordSet, message, 0, gFunfestMissionTargetWordKinds[mission->header.kind],
+                                 mission->info.target);
     WordSetNumber(wordSet, 1, mission->info.count, 3, 0, 1);
     GFL_MsgDataLoadStrbuf(text->message, mission->info.messageId, message);
     GFL_WordSetFormatStrbuf(wordSet, dest, message);
@@ -113,8 +113,8 @@ void FestMission_GetResultMessage(FestivalText *text, StrBuf *dest, const FestMi
     WordSet *wordSet = GFL_WordSetSystemCreate(2, 0x49, HEAPID_TAIL(heapId));
     StrBuf *message = GFL_StrBufCreate(0xa1, HEAPID_TAIL(heapId));
 
-    FestMission_SetTargetWord(wordSet, message, 0, gFestMissionTargetWordKinds[mission->header.kind],
-                              mission->info.target);
+    FunfestMission_SetTargetWord(wordSet, message, 0, gFunfestMissionTargetWordKinds[mission->header.kind],
+                                 mission->info.target);
     WordSetNumber(wordSet, 1, mission->info.count, 5, 0, 1);
     GFL_MsgDataLoadStrbuf(text->message, mission->info.resultMessageId, message);
     GFL_WordSetFormatStrbuf(wordSet, dest, message);
@@ -122,12 +122,12 @@ void FestMission_GetResultMessage(FestivalText *text, StrBuf *dest, const FestMi
     GFL_WordSetSystemFree(wordSet);
 }
 
-void FestMission_SetTargetWord(WordSet *wordSet, StrBuf *unused, u32 index, u32 kind, u32 target) {
+void FunfestMission_SetTargetWord(WordSet *wordSet, StrBuf *unused, u32 index, u32 kind, u32 target) {
     switch (kind) {
-    case FEST_TARGET_SPECIES:
+    case FUNFEST_TARGET_SPECIES:
         WordSet_LoadSpeciesName(wordSet, index, (u16)target);
         break;
-    case FEST_TARGET_ITEM:
+    case FUNFEST_TARGET_ITEM:
         loadItemNameToStrbuf(wordSet, index, target);
         break;
     }

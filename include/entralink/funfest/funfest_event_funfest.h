@@ -26,7 +26,7 @@ GameEvent *EventFestMissionMessage_Create(GameSystem *gsys, void *args);
 // args is the field
 GameEvent *EventFestMissionMenu_Create(GameSystem *gsys, void *args);
 GameEvent *EventFestMissionInfo_Create(GameSystem *gsys, void *args);
-GameEvent *EventFestMissionRetire_Create(GameSystem *gsys, void *args);
+GameEvent *EventFunfestMissionRetire_Create(GameSystem *gsys, void *args);
 GameEvent *EventFestMissionDisconnect_Create(GameSystem *gsys, void *args);
 
 #endif // POKEBW2_ENTRALINK_FUNFEST_FUNFEST_EVENT_FUNFEST_H

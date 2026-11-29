@@ -27,10 +27,10 @@
 
 // The game a mission belongs to, FestMissionHeader's unk01. The values from 3 are missions no medal counts
 typedef enum {
-    FEST_MISSION_VERSION_BOTH,
-    FEST_MISSION_VERSION_WHITE2,
-    FEST_MISSION_VERSION_BLACK2,
-} FestMissionVersion;
+    FUNFEST_MISSION_VERSION_BOTH,
+    FUNFEST_MISSION_VERSION_WHITE2,
+    FUNFEST_MISSION_VERSION_BLACK2,
+} FunfestMissionVersion;
 
 static void FMissionLogFAppEntry_Clear(FMissionLogFAppEntry *entry);
 static void FMissionLogFApp_GiveMedals(LinkFestival *festival, FMissionAppResult *result, MedalBox *medalBox,
@@ -47,7 +47,7 @@ FMissionLogFApp *FMissionLogFApp_Create(HeapID heapId) {
         GFL_HeapAllocate(heapId, sizeof(FMissionLogFApp), TRUE, "fmission_log_accessor_fapp.c", 55);
     int i;
 
-    for (i = 0; i < FMISSION_LOG_FAPP_COUNT; i++) {
+    for (i = 0; i < FUNFEST_MISSION_LOG_FAPP_COUNT; i++) {
         accessor->entries[i].name = GFL_StrBufCreate(8, heapId);
     }
     accessor->count = 0;
@@ -57,7 +57,7 @@ FMissionLogFApp *FMissionLogFApp_Create(HeapID heapId) {
 void FMissionLogFApp_Free(FMissionLogFApp *accessor) {
     int i;
 
-    for (i = 0; i < FMISSION_LOG_FAPP_COUNT; i++) {
+    for (i = 0; i < FUNFEST_MISSION_LOG_FAPP_COUNT; i++) {
         GFL_StrBufFree(accessor->entries[i].name);
         accessor->entries[i].name = NULL;
     }
@@ -69,7 +69,7 @@ BOOL FMissionLogFApp_Read(const FestMissionLog *log, FMissionLogFApp *accessor) 
     int i;
 
     accessor->count = 0;
-    for (i = 0; i < FMISSION_LOG_FAPP_COUNT; i++) {
+    for (i = 0; i < FUNFEST_MISSION_LOG_FAPP_COUNT; i++) {
         FMissionLogFAppEntry_Clear(&accessor->entries[i]);
     }
     if (log->count == 0) {
@@ -82,7 +82,7 @@ BOOL FMissionLogFApp_Read(const FestMissionLog *log, FMissionLogFApp *accessor) 
         entry->score = log->entries[i].score;
         FestMissionLogEntry_GetName(&log->entries[i], entry->name);
         accessor->count++;
-        if (accessor->count >= FMISSION_LOG_FAPP_COUNT) {
+        if (accessor->count >= FUNFEST_MISSION_LOG_FAPP_COUNT) {
             break;
         }
     }
@@ -242,7 +242,7 @@ static void FMissionLogFApp_GiveMedals(LinkFestival *festival, FMissionAppResult
     if (result->cleared) {
         u32 completed = FestRecords_GetCompleted(funfest);
         // The other game's missions don't count
-        FestMissionVersion excluded;
+        FunfestMissionVersion excluded;
         int i;
 
         if (completed >= 30) {
@@ -252,9 +252,9 @@ static void FMissionLogFApp_GiveMedals(LinkFestival *festival, FMissionAppResult
             }
         }
         if (GAME_VERSION == VERSION_BLACK2) {
-            excluded = FEST_MISSION_VERSION_WHITE2;
+            excluded = FUNFEST_MISSION_VERSION_WHITE2;
         } else {
-            excluded = FEST_MISSION_VERSION_BLACK2;
+            excluded = FUNFEST_MISSION_VERSION_BLACK2;
         }
         for (i = 1; i < FEST_MISSION_COUNT; i++) {
             u8 kind = ((FestMissionHeader *)festival->headers)[i].version;

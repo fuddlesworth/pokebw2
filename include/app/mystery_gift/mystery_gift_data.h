@@ -256,7 +256,7 @@ static inline u16 Mystery_GetGiftPassPower(const MysteryGift *gift) {
     return value;
 }
 
-// The one-shot power of a one-shot gift, as overlay 33's ScrcmdPokemonFld_GetGiftOneShotPower reads it
+// The one-shot power of a one-shot gift, as overlay 33's ScriptCommandPokemonField_GetGiftOneShotPower reads it
 static inline u32 Mystery_GetGiftOneShotPower(const MysteryGift *gift) {
     s32 value;
 

@@ -17,7 +17,7 @@ typedef struct {
     u16 missionZoneId;
 } FestMissionZone;
 
-static const FestMissionZone FEST_MISSION_ZONES[10] = {
+static const FestMissionZone FUNFEST_MISSION_ZONES[10] = {
     { ZONE_ROUTE_4, ZONE_ROUTE_4_16 },
     { ZONE_REVERSAL_MOUNTAIN_2, ZONE_REVERSAL_MOUNTAIN_8 },
     { ZONE_REVERSAL_MOUNTAIN_3, ZONE_REVERSAL_MOUNTAIN_9 },
@@ -35,9 +35,9 @@ static BOOL ListContains(u32 value, const u32 *list, int count);
 u16 FestMission_GetMissionZone(u16 zoneId) {
     u32 i;
 
-    for (i = 0; i < NELEMS(FEST_MISSION_ZONES); i++) {
-        if (zoneId == FEST_MISSION_ZONES[i].zoneId) {
-            return FEST_MISSION_ZONES[i].missionZoneId;
+    for (i = 0; i < NELEMS(FUNFEST_MISSION_ZONES); i++) {
+        if (zoneId == FUNFEST_MISSION_ZONES[i].zoneId) {
+            return FUNFEST_MISSION_ZONES[i].missionZoneId;
         }
     }
     return zoneId;
@@ -77,10 +77,10 @@ void FestMission_OnZoneEnter(GameSystem *gsys, u16 zoneId) {
     config = GetFestMissionCfg(festival);
     switch (config->header.kind) {
     case MISSION_SPARKLE:
-        FestSparklePlace_OnZoneEnter(&work->sparkle, gsys, festival, config, zoneId);
+        FunfestSparklePlace_OnZoneEnter(&work->sparkle, gsys, festival, config, zoneId);
         break;
     case MISSION_PEOPLE:
-        FesMissionPeople_OnZoneEnter(&work->people, gsys, festival, config, zoneId);
+        FunfestMissionPeople_OnZoneEnter(&work->people, gsys, festival, config, zoneId);
         break;
     }
 }

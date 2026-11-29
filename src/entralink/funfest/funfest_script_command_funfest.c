@@ -92,8 +92,8 @@ BOOL Scrcmd_Funfest_FunfestGetItemExchangeInfo(VM *vm, FieldScriptEnv *env) {
         *out0 = *out1 = ITEM_POTION;
         return TRUE;
     }
-    FesMissionGimmick_GetItemExchangeInfo(gimmick, ScriptWork_GetParentActor(scriptWork), firstItemSlot, secondItemSlot,
-                                          out0, out1);
+    FunfestMissionGimmick_GetItemExchangeInfo(gimmick, ScriptWork_GetParentActor(scriptWork), firstItemSlot,
+                                              secondItemSlot, out0, out1);
     return TRUE;
 }
 
@@ -109,7 +109,7 @@ BOOL Scrcmd_Funfest_FunfestGetItemSaleInfo(VM *vm, FieldScriptEnv *env) {
         *out1 = 0x270f;
         return TRUE;
     }
-    FesMissionGimmick_GetItemSaleInfo(gimmick, ScriptWork_GetParentActor(scriptWork), out0, out1);
+    FunfestMissionGimmick_GetItemSaleInfo(gimmick, ScriptWork_GetParentActor(scriptWork), out0, out1);
     return TRUE;
 }
 
@@ -132,7 +132,7 @@ BOOL Scrcmd_Funfest_FunfestGetPokemonQuizInfo(VM *vm, FieldScriptEnv *env) {
         *out1 = *out2 = 0;
         return TRUE;
     }
-    FesMissionGimmick_MakePokemonQuiz(gimmick, out0, out1, out2);
+    FunfestMissionGimmick_MakePokemonQuiz(gimmick, out0, out1, out2);
     return TRUE;
 }
 
@@ -152,7 +152,7 @@ BOOL Scrcmd_Funfest_FunfestGetPokemonQuizSpecies(VM *vm, FieldScriptEnv *env) {
         *result = SPECIES_PATRAT + index;
         return TRUE;
     }
-    *result = FesMissionGimmick_GetQuizSpecies(gimmick, (u8)index);
+    *result = FunfestMissionGimmick_GetQuizSpecies(gimmick, (u8)index);
     return TRUE;
 }
 
@@ -172,7 +172,7 @@ BOOL Scrcmd_Funfest_FunfestGetPokemonQuizBogusSpecies(VM *vm, FieldScriptEnv *en
         *result = SPECIES_PATRAT + index;
         return TRUE;
     }
-    *result = FesMissionGimmick_GetQuizChoice(gimmick, (u8)index);
+    *result = FunfestMissionGimmick_GetQuizChoice(gimmick, (u8)index);
     return TRUE;
 }
 

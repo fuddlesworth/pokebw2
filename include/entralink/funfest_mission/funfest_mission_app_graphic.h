@@ -8,14 +8,14 @@
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
 
-typedef struct FMissionAppGra FMissionAppGra;
+typedef struct FMissionAppGraphic FMissionAppGraphic;
 
-FMissionAppGra *FMissionAppGra_Create(u32 layout, HeapID heapId);
-void FMissionAppGra_Free(FMissionAppGra *graphic);
-void FMissionAppGra_Update(FMissionAppGra *graphic);
+FMissionAppGraphic *FMissionAppGraphic_Create(u32 layout, HeapID heapId);
+void FMissionAppGraphic_Free(FMissionAppGraphic *graphic);
+void FMissionAppGraphic_Update(FMissionAppGraphic *graphic);
 // Around the frame's 3D drawing
-void FMissionAppGra_Begin3D(FMissionAppGra *graphic);
-void FMissionAppGra_End3D(FMissionAppGra *graphic);
-ClActUnit *FMissionAppGra_GetClActUnit(FMissionAppGra *graphic);
+void FMissionAppGraphic_Begin3D(FMissionAppGraphic *graphic);
+void FMissionAppGraphic_End3D(FMissionAppGraphic *graphic);
+ClActUnit *FMissionAppGraphic_GetCellActorUnit(FMissionAppGraphic *graphic);
 
 #endif // POKEBW2_ENTRALINK_FUNFEST_MISSION_FUNFEST_MISSION_APP_GRAPHIC_H

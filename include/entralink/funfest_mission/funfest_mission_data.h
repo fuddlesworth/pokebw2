@@ -28,7 +28,7 @@ struct FestivalText {
 
 // A mission's entry in file 0 of the missions' archive
 typedef struct {
-    // The mission kind, used to index gFestMissionTargetWordKinds
+    // The mission kind, used to index gFunfestMissionTargetWordKinds
     u8 kind;
     // Where the mission is available: 0 in both versions, 1 in White 2 alone and 2 in Black 2 alone, and 4 to 7
     // once a download that isOneShotDRObtained checks (as this minus 2) is received
@@ -70,29 +70,29 @@ typedef struct {
         u8 count;
         u8 rewardItemCount;
     } levels[4];
-} FestMissionParams;
+} FunfestMissionParams;
 
 // A mission, from files 0 and 1 of the missions' archive
 typedef struct {
     FestMissionHeader header;
-    FestMissionParams params;
+    FunfestMissionParams params;
 } FestMissionData;
 
 // What the kinds of target are
 enum {
-    FEST_TARGET_SPECIES = 1,
-    FEST_TARGET_ITEM,
+    FUNFEST_TARGET_SPECIES = 1,
+    FUNFEST_TARGET_ITEM,
 };
 
 // The target-word kind for each FestMissionHeader.kind; only species and item kinds are handled
-extern const u8 gFestMissionTargetWordKinds[8];
+extern const u8 gFunfestMissionTargetWordKinds[8];
 
 #define FEST_MISSION_COUNT 55
 
 FestivalText *getTextFileForFestMissions(HeapID heapId);
 void FestivalText_Free(FestivalText *text);
 FestMissionHeader *FestMissionData_LoadHeaders(ArcTool *arc, HeapID heapId);
-void FestMissionData_Load(ArcTool *arc, u8 index, FestMissionData *dest);
+void FunfestMissionData_Load(ArcTool *arc, u8 index, FestMissionData *dest);
 // All the missions
 FestMissionData *FestMissionData_LoadAll(ArcTool *arc, HeapID heapId);
 FestMissionData *FestivalText_LoadAllMissions(FestivalText *text, HeapID heapId);
@@ -102,6 +102,6 @@ void FestivalText_LoadMission(FestivalText *text, u8 index, u32 level, FestMissi
 // The mission's message and result message, with its target and count
 void FestMission_GetMessage(FestivalText *text, StrBuf *dest, const FestMissionConfig *mission, HeapID heapId);
 void FestMission_GetResultMessage(FestivalText *text, StrBuf *dest, const FestMissionConfig *mission, HeapID heapId);
-void FestMission_SetTargetWord(WordSet *wordSet, StrBuf *unused, u32 index, u32 kind, u32 target);
+void FunfestMission_SetTargetWord(WordSet *wordSet, StrBuf *unused, u32 index, u32 kind, u32 target);
 
 #endif // POKEBW2_ENTRALINK_FUNFEST_MISSION_FUNFEST_MISSION_DATA_H

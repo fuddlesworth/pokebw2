@@ -10,11 +10,11 @@
 // is one. No string names the file; the name is a guess.
 
 // How many of the festival's entries a hollow mission uses
-#define FEST_MISSION_HOLLOW_ENTRY_COUNT 10
+#define FUNFEST_MISSION_HOLLOW_ENTRY_COUNT 10
 
 // Picks the mission's hollows into the festival's entries (LinkFestival_GetMissionWork)
-void FesMissionHollow_Setup(FesGimmick *gimmick);
+void FunfestMissionHollow_Setup(FesGimmick *gimmick);
 // Whether the current mission is a hollow mission (target 5 with a person set)
-BOOL FesMissionHollow_IsActive(FesGimmick *gimmick);
+BOOL FunfestMissionHollow_IsActive(FesGimmick *gimmick);
 
 #endif // POKEBW2_ENTRALINK_FUNFEST_MISSION_FUNFEST_MISSION_HOLLOW_H

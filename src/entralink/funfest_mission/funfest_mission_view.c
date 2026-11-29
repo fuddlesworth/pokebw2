@@ -32,14 +32,14 @@
 
 enum {
     SEQ_MAIN,
-    SEQ_NEW_ENTRY,
+    SEQUENCE_NEW_ENTRY,
     SEQ_WAIT_TASKS,
     SEQ_SCROLL,
     SEQ_QUIT,
-    SEQ_5,
-    SEQ_6,
-    SEQ_7,
-    SEQ_8,
+    SEQUENCE_5,
+    SEQUENCE_6,
+    SEQUENCE_7,
+    SEQUENCE_8,
 };
 
 // The frames between two new entries, and those a message or a mark stays
@@ -48,7 +48,7 @@ enum {
 
 #define BUTTON_SIZE 24
 // The sequences of a button's states
-#define BUTTON_ANIM(button, state) ((u8)(((button) + 1) * FMISSION_VIEW_BUTTON_STATE_COUNT + (state)))
+#define BUTTON_ANIM(button, state) ((u8)(((button) + 1) * FUNFEST_MISSION_VIEW_BUTTON_STATE_COUNT + (state)))
 // The arrows' sequences with nothing further to scroll to
 #define ANIM_UP_END 17
 #define ANIM_DOWN_END 20
@@ -57,8 +57,8 @@ enum {
 #define ANIM_MARK 20
 
 // Bits required by the arrow buttons, independent of the scroll-direction enum
-#define FMISSION_VIEW_SCROLL_NEWER_AVAILABLE (1 << 0)
-#define FMISSION_VIEW_SCROLL_OLDER_AVAILABLE (1 << 1)
+#define FUNFEST_MISSION_VIEW_SCROLL_NEWER_AVAILABLE (1 << 0)
+#define FUNFEST_MISSION_VIEW_SCROLL_OLDER_AVAILABLE (1 << 1)
 
 // Which way the list scrolls: to older entries, or to newer ones. The first is also how a new entry comes in
 enum {
@@ -146,12 +146,12 @@ typedef struct {
     int *pending;
 } FMissionViewQuitTask;
 
-static int FMissionView_SeqMain(FMissionView *view);
-static int FMissionView_SeqNewEntry(FMissionView *view);
-static int FMissionView_SeqWaitTasks(FMissionView *view);
-static int FMissionView_SeqScroll(FMissionView *view);
-static int FMissionView_SeqQuit(FMissionView *view);
-static int FMissionView_Seq5(FMissionView *view);
+static int FMissionView_SequenceMain(FMissionView *view);
+static int FMissionView_SequenceNewEntry(FMissionView *view);
+static int FMissionView_SequenceWaitTasks(FMissionView *view);
+static int FMissionView_SequenceScroll(FMissionView *view);
+static int FMissionView_SequenceQuit(FMissionView *view);
+static int FMissionView_Sequence5(FMissionView *view);
 static void FMissionView_SetDimmed(FMissionView *view, BOOL dimmed);
 static void FMissionView_DrawAll(FMissionView *view);
 static int FMissionView_CheckTouch(FMissionView *view);
@@ -182,7 +182,7 @@ static void FMissionView_PrintPanel(FMissionView *view, FMissionViewPanel *panel
 static void FMissionView_ShowPanel(FMissionView *view, FMissionViewPanel *panel);
 static BOOL FMissionView_ShowPanelWhenPrinted(FMissionView *view, FMissionViewPanel *panel);
 static void FMissionView_DrawPanel(FMissionView *view, FMissionViewPanel *panel, FestMissionLogEntry *entry);
-static void FMissionViewPanel_SetPos(FMissionViewPanel *panel, s16 x, s16 y);
+static void FMissionViewPanel_SetPosition(FMissionViewPanel *panel, s16 x, s16 y);
 static void FMissionView_StartPanelMark(FMissionView *view, FMissionViewPanel *panel);
 static void FMissionView_MarkTask(TCBEx *task, void *data);
 static void FMissionView_Scroll(FMissionView *view, int dir);
@@ -205,17 +205,16 @@ static const u32 sFMissionViewPlayerModels[2] = { 209, 218 };
 // The sounds of a player's words, by their mark
 static const u16 sFMissionViewWordsSE[4] = { SEQ_SE_SW_FES_02, SEQ_SE_SW_FES_08, SEQ_SE_SW_FES_09, SEQ_SE_SW_FES_10 };
 // The palette of each look's icon
-static const u8 sFMissionViewLookPalettes[FMISSION_VIEW_LOOK_COUNT] = {
-    2, 3, 6, 5, 4, 5, 2, 0, 1, 3, 6, 5, 4, 7, 7, 0
-};
+static const u8 sFMissionViewLookPalettes[FUNFEST_MISSION_VIEW_LOOK_COUNT] = { 2, 3, 6, 5, 4, 5, 2, 0,
+                                                                               1, 3, 6, 5, 4, 7, 7, 0 };
 
-static const FMissionViewButton sFMissionViewButtons[FMISSION_VIEW_BUTTON_COUNT] = {
+static const FMissionViewButton sFMissionViewButtons[FUNFEST_MISSION_VIEW_BUTTON_COUNT] = {
     { 164, 172, 0 },
     { 196, 172, 0 },
     { 228, 172, 0 },
     { 16, 172, 0 },
-    { 88, 172, FMISSION_VIEW_SCROLL_NEWER_AVAILABLE },
-    { 112, 172, FMISSION_VIEW_SCROLL_OLDER_AVAILABLE },
+    { 88, 172, FUNFEST_MISSION_VIEW_SCROLL_NEWER_AVAILABLE },
+    { 112, 172, FUNFEST_MISSION_VIEW_SCROLL_OLDER_AVAILABLE },
 };
 
 FMissionView *FMissionView_Create(GameSystem *gsys, FieldSubscreen *subscreen) {
@@ -247,7 +246,7 @@ void FMissionView_Update(FMissionView *view, BOOL active) {
             FMissionView_SetDimmed(view, active ? FALSE : TRUE);
         }
     }
-    if (view->eventRequest != FMISSION_VIEW_EVENT_NONE) {
+    if (view->eventRequest != FUNFEST_MISSION_VIEW_EVENT_NONE) {
         if (!active) {
             FMissionViewSetup_ClearEventRequest(view);
         }
@@ -259,26 +258,26 @@ void FMissionView_Update(FMissionView *view, BOOL active) {
     GFL_TCBExMgrUpdate(view->tcbManager);
     switch (view->seq) {
     case SEQ_MAIN:
-        view->seq = FMissionView_SeqMain(view);
+        view->seq = FMissionView_SequenceMain(view);
         break;
-    case SEQ_NEW_ENTRY:
-        view->seq = FMissionView_SeqNewEntry(view);
+    case SEQUENCE_NEW_ENTRY:
+        view->seq = FMissionView_SequenceNewEntry(view);
         break;
     case SEQ_WAIT_TASKS:
-        view->seq = FMissionView_SeqWaitTasks(view);
+        view->seq = FMissionView_SequenceWaitTasks(view);
         break;
     case SEQ_SCROLL:
-        view->seq = FMissionView_SeqScroll(view);
+        view->seq = FMissionView_SequenceScroll(view);
         break;
     case SEQ_QUIT:
-        view->seq = FMissionView_SeqQuit(view);
+        view->seq = FMissionView_SequenceQuit(view);
         break;
-    case SEQ_5:
-        view->seq = FMissionView_Seq5(view);
+    case SEQUENCE_5:
+        view->seq = FMissionView_Sequence5(view);
         break;
-    case SEQ_6:
-    case SEQ_7:
-    case SEQ_8:
+    case SEQUENCE_6:
+    case SEQUENCE_7:
+    case SEQUENCE_8:
         break;
     }
 }
@@ -291,7 +290,7 @@ GameEvent *FMissionView_CheckEvent(FMissionView *view, BOOL enabled) {
     return FMissionViewSetup_CheckEvent(view, enabled);
 }
 
-static int FMissionView_SeqMain(FMissionView *view) {
+static int FMissionView_SequenceMain(FMissionView *view) {
     int next;
 
     FMissionView_UpdateMemberCount(view);
@@ -316,28 +315,28 @@ static int FMissionView_SeqMain(FMissionView *view) {
         return SEQ_MAIN;
     }
     view->wait = ENTRY_WAIT;
-    return SEQ_NEW_ENTRY;
+    return SEQUENCE_NEW_ENTRY;
 }
 
-static int FMissionView_SeqNewEntry(FMissionView *view) {
+static int FMissionView_SequenceNewEntry(FMissionView *view) {
     if (!FMissionView_AddNewEntry(view)) {
-        return SEQ_NEW_ENTRY;
+        return SEQUENCE_NEW_ENTRY;
     }
-    FMissionView_SetButtonState(view, FMISSION_VIEW_BUTTON_ALL, FMISSION_VIEW_BUTTON_STATE_NORMAL);
+    FMissionView_SetButtonState(view, FUNFEST_MISSION_VIEW_BUTTON_ALL, FUNFEST_MISSION_VIEW_BUTTON_STATE_NORMAL);
     view->subSeq = 0;
     return SEQ_MAIN;
 }
 
-static int FMissionView_SeqWaitTasks(FMissionView *view) {
+static int FMissionView_SequenceWaitTasks(FMissionView *view) {
     if (view->pending != 0) {
         return SEQ_WAIT_TASKS;
     }
-    FMissionView_SetButtonState(view, FMISSION_VIEW_BUTTON_ALL, FMISSION_VIEW_BUTTON_STATE_NORMAL);
+    FMissionView_SetButtonState(view, FUNFEST_MISSION_VIEW_BUTTON_ALL, FUNFEST_MISSION_VIEW_BUTTON_STATE_NORMAL);
     return SEQ_MAIN;
 }
 
 // Scrolls on for as long as the arrow is held
-static int FMissionView_SeqScroll(FMissionView *view) {
+static int FMissionView_SequenceScroll(FMissionView *view) {
     if (!view->scrollEnd) {
         int dir = FMissionView_GetHeldScroll(view);
 
@@ -353,9 +352,9 @@ static int FMissionView_SeqScroll(FMissionView *view) {
         view->scrollEnd = FALSE;
         view->scrollFrames = 0;
         view->scrolling = FALSE;
-        FMissionView_SetButtonState(view, FMISSION_VIEW_BUTTON_ALL, FMISSION_VIEW_BUTTON_STATE_NORMAL);
+        FMissionView_SetButtonState(view, FUNFEST_MISSION_VIEW_BUTTON_ALL, FUNFEST_MISSION_VIEW_BUTTON_STATE_NORMAL);
         BeaconView_SetPrintTimeLimit(view->printQueue, FALSE);
-        return view->scrollNextSeq;
+        return view->scrollNextSequence;
     }
     if (view->pending == 0) {
         FMissionView_ScrollOn(view);
@@ -363,7 +362,7 @@ static int FMissionView_SeqScroll(FMissionView *view) {
     return SEQ_SCROLL;
 }
 
-static int FMissionView_SeqQuit(FMissionView *view) {
+static int FMissionView_SequenceQuit(FMissionView *view) {
     if (!FMissionView_Quit(view)) {
         return SEQ_QUIT;
     }
@@ -371,7 +370,7 @@ static int FMissionView_SeqQuit(FMissionView *view) {
     return SEQ_MAIN;
 }
 
-static int FMissionView_Seq5(FMissionView *view) {
+static int FMissionView_Sequence5(FMissionView *view) {
     view->subSeq = 0;
     return SEQ_MAIN;
 }
@@ -406,10 +405,11 @@ static void FMissionView_DrawAll(FMissionView *view) {
         FMissionView_DrawPanel(view, panel, view->entry);
         FMissionViewPanel_SetVisible(panel, TRUE);
     }
-    FMissionView_SetButtonState(view, FMISSION_VIEW_BUTTON_ALL, FMISSION_VIEW_BUTTON_STATE_NORMAL);
+    FMissionView_SetButtonState(view, FUNFEST_MISSION_VIEW_BUTTON_ALL, FUNFEST_MISSION_VIEW_BUTTON_STATE_NORMAL);
     if (view->passPower == PASS_POWER_NONE) {
-        BeaconView_SetActorAnim(view->buttons[FMISSION_VIEW_BUTTON_PASS_POWER],
-                                BUTTON_ANIM(FMISSION_VIEW_BUTTON_PASS_POWER, FMISSION_VIEW_BUTTON_STATE_DISABLED));
+        BeaconView_SetActorAnim(
+            view->buttons[FUNFEST_MISSION_VIEW_BUTTON_PASS_POWER],
+            BUTTON_ANIM(FUNFEST_MISSION_VIEW_BUTTON_PASS_POWER, FUNFEST_MISSION_VIEW_BUTTON_STATE_DISABLED));
     }
     GFL_NetSetIconScreen(FALSE, view->tmpHeapId);
     FMissionView_DrawMission(view);
@@ -427,20 +427,20 @@ static int FMissionView_CheckTouch(FMissionView *view) {
     button = FMissionView_GetTouchedButton(view, &touch);
     if (button != -1) {
         switch (button) {
-        case FMISSION_VIEW_BUTTON_PASS_POWER:
-            FMissionViewSetup_RequestEvent(view, FMISSION_VIEW_EVENT_PASS_POWER);
+        case FUNFEST_MISSION_VIEW_BUTTON_PASS_POWER:
+            FMissionViewSetup_RequestEvent(view, FUNFEST_MISSION_VIEW_EVENT_PASS_POWER);
             break;
-        case FMISSION_VIEW_BUTTON_GREETING:
-            FMissionViewSetup_RequestEvent(view, FMISSION_VIEW_EVENT_GREETING);
+        case FUNFEST_MISSION_VIEW_BUTTON_GREETING:
+            FMissionViewSetup_RequestEvent(view, FUNFEST_MISSION_VIEW_EVENT_GREETING);
             break;
-        case FMISSION_VIEW_BUTTON_QUIT:
+        case FUNFEST_MISSION_VIEW_BUTTON_QUIT:
             return SEQ_QUIT;
-        case FMISSION_VIEW_BUTTON_INFO:
-            FMissionViewSetup_RequestEvent(view, FMISSION_VIEW_EVENT_INFO);
+        case FUNFEST_MISSION_VIEW_BUTTON_INFO:
+            FMissionViewSetup_RequestEvent(view, FUNFEST_MISSION_VIEW_EVENT_INFO);
             break;
-        case FMISSION_VIEW_BUTTON_UP:
-        case FMISSION_VIEW_BUTTON_DOWN:
-            FMissionView_StartScroll(view, (button - FMISSION_VIEW_BUTTON_UP) ^ 1, SEQ_MAIN);
+        case FUNFEST_MISSION_VIEW_BUTTON_UP:
+        case FUNFEST_MISSION_VIEW_BUTTON_DOWN:
+            FMissionView_StartScroll(view, (button - FUNFEST_MISSION_VIEW_BUTTON_UP) ^ 1, SEQ_MAIN);
             return SEQ_SCROLL;
         }
         return SEQ_MAIN;
@@ -456,8 +456,8 @@ static int FMissionView_GetHeldScroll(FMissionView *view) {
     if (!GFL_HIDGetTouchHeldPoint(&touch.x, &touch.y)) {
         return -1;
     }
-    arrow = FMissionView_GetTouchedButton(view, &touch) - FMISSION_VIEW_BUTTON_UP;
-    if (arrow <= FMISSION_VIEW_BUTTON_DOWN - FMISSION_VIEW_BUTTON_UP) {
+    arrow = FMissionView_GetTouchedButton(view, &touch) - FUNFEST_MISSION_VIEW_BUTTON_UP;
+    if (arrow <= FUNFEST_MISSION_VIEW_BUTTON_DOWN - FUNFEST_MISSION_VIEW_BUTTON_UP) {
         return arrow ^ 1;
     }
     return -1;
@@ -478,12 +478,12 @@ static BOOL FMissionView_CheckGreeting(FMissionView *view) {
 
 static BOOL FMissionView_CheckPassPower(FMissionView *view) {
     int received;
-    u32 passPower = FMissionLogFV_GetPassPower(view->passPowers, view->tmpStr, &received);
+    u32 passPower = FMissionLogFV_GetPassPower(view->passPowers, view->tmpString, &received);
 
     if (passPower == PASS_POWER_NONE) {
         return FALSE;
     }
-    return FMissionView_OfferPassPower(view, passPower, view->tmpStr, received);
+    return FMissionView_OfferPassPower(view, passPower, view->tmpString, received);
 }
 
 // Moves the next new entry into the view's log
@@ -497,7 +497,7 @@ static BOOL FMissionView_CheckNewEntry(FMissionView *view) {
     view->prevCount = view->logCount;
     if (view->logCount < FEST_MISSION_LOG_MAX) {
         view->logCount++;
-        if (view->logCount <= FMISSION_VIEW_PANEL_COUNT) {
+        if (view->logCount <= FUNFEST_MISSION_VIEW_PANEL_COUNT) {
             view->logVisible = view->logCount;
         }
     }
@@ -520,35 +520,36 @@ static void FMissionView_ScrollOn(FMissionView *view) {
 void FMissionView_SetButtonState(FMissionView *view, u32 button, u32 state) {
     u8 mask;
 
-    if (button == FMISSION_VIEW_BUTTON_ALL) {
+    if (button == FUNFEST_MISSION_VIEW_BUTTON_ALL) {
         mask = 0xff;
     } else {
         mask = 1 << button;
     }
-    if ((mask & (1 << FMISSION_VIEW_BUTTON_PASS_POWER)) && view->passPower != PASS_POWER_NONE) {
-        BeaconView_SetActorAnim(view->buttons[FMISSION_VIEW_BUTTON_PASS_POWER],
-                                BUTTON_ANIM(FMISSION_VIEW_BUTTON_PASS_POWER, state));
+    if ((mask & (1 << FUNFEST_MISSION_VIEW_BUTTON_PASS_POWER)) && view->passPower != PASS_POWER_NONE) {
+        BeaconView_SetActorAnim(view->buttons[FUNFEST_MISSION_VIEW_BUTTON_PASS_POWER],
+                                BUTTON_ANIM(FUNFEST_MISSION_VIEW_BUTTON_PASS_POWER, state));
     }
-    if (mask & (1 << FMISSION_VIEW_BUTTON_GREETING)) {
-        BeaconView_SetActorAnim(view->buttons[FMISSION_VIEW_BUTTON_GREETING],
-                                BUTTON_ANIM(FMISSION_VIEW_BUTTON_GREETING, state));
+    if (mask & (1 << FUNFEST_MISSION_VIEW_BUTTON_GREETING)) {
+        BeaconView_SetActorAnim(view->buttons[FUNFEST_MISSION_VIEW_BUTTON_GREETING],
+                                BUTTON_ANIM(FUNFEST_MISSION_VIEW_BUTTON_GREETING, state));
     }
-    if (mask & (1 << FMISSION_VIEW_BUTTON_QUIT)) {
-        BeaconView_SetActorAnim(view->buttons[FMISSION_VIEW_BUTTON_QUIT],
-                                BUTTON_ANIM(FMISSION_VIEW_BUTTON_QUIT, state));
+    if (mask & (1 << FUNFEST_MISSION_VIEW_BUTTON_QUIT)) {
+        BeaconView_SetActorAnim(view->buttons[FUNFEST_MISSION_VIEW_BUTTON_QUIT],
+                                BUTTON_ANIM(FUNFEST_MISSION_VIEW_BUTTON_QUIT, state));
     }
-    if (mask & (1 << FMISSION_VIEW_BUTTON_INFO)) {
-        BeaconView_SetActorAnim(view->buttons[FMISSION_VIEW_BUTTON_INFO],
-                                BUTTON_ANIM(FMISSION_VIEW_BUTTON_INFO, state));
+    if (mask & (1 << FUNFEST_MISSION_VIEW_BUTTON_INFO)) {
+        BeaconView_SetActorAnim(view->buttons[FUNFEST_MISSION_VIEW_BUTTON_INFO],
+                                BUTTON_ANIM(FUNFEST_MISSION_VIEW_BUTTON_INFO, state));
     }
-    if (mask & ((1 << FMISSION_VIEW_BUTTON_UP) | (1 << FMISSION_VIEW_BUTTON_DOWN))) {
-        if (state == FMISSION_VIEW_BUTTON_STATE_NORMAL) {
+    if (mask & ((1 << FUNFEST_MISSION_VIEW_BUTTON_UP) | (1 << FUNFEST_MISSION_VIEW_BUTTON_DOWN))) {
+        if (state == FUNFEST_MISSION_VIEW_BUTTON_STATE_NORMAL) {
             FMissionView_UpdateArrows(view);
             return;
         }
-        BeaconView_SetActorAnim(view->buttons[FMISSION_VIEW_BUTTON_UP], BUTTON_ANIM(FMISSION_VIEW_BUTTON_UP, state));
-        BeaconView_SetActorAnim(view->buttons[FMISSION_VIEW_BUTTON_DOWN],
-                                BUTTON_ANIM(FMISSION_VIEW_BUTTON_DOWN, state));
+        BeaconView_SetActorAnim(view->buttons[FUNFEST_MISSION_VIEW_BUTTON_UP],
+                                BUTTON_ANIM(FUNFEST_MISSION_VIEW_BUTTON_UP, state));
+        BeaconView_SetActorAnim(view->buttons[FUNFEST_MISSION_VIEW_BUTTON_DOWN],
+                                BUTTON_ANIM(FUNFEST_MISSION_VIEW_BUTTON_DOWN, state));
     }
 }
 
@@ -559,10 +560,10 @@ BOOL FMissionView_IsButtonAnimating(FMissionView *view, int button) {
 void FMissionView_TransferPanels(FMissionView *view) {
     int i;
 
-    for (i = 0; i < FMISSION_VIEW_PANEL_COUNT; i++) {
+    for (i = 0; i < FUNFEST_MISSION_VIEW_PANEL_COUNT; i++) {
         FMissionViewPanel *panel = &view->panels[i];
 
-        if (panel->logIndex != FMISSION_VIEW_PANEL_NONE && panel->dirty) {
+        if (panel->logIndex != FUNFEST_MISSION_VIEW_PANEL_NONE && panel->dirty) {
             FMissionView_TransferPanel(view, panel);
         }
     }
@@ -583,7 +584,7 @@ static BOOL FMissionView_AddNewEntry(FMissionView *view) {
         u32 kind;
         u32 se;
 
-        FMissionView_SetButtonState(view, FMISSION_VIEW_BUTTON_ALL, FMISSION_VIEW_BUTTON_STATE_DISABLED);
+        FMissionView_SetButtonState(view, FUNFEST_MISSION_VIEW_BUTTON_ALL, FUNFEST_MISSION_VIEW_BUTTON_STATE_DISABLED);
         kind = FMissionLogEntryFV_GetKind(view->newEntry);
         switch (kind) {
         case LOG_KIND_TEXT:
@@ -663,15 +664,15 @@ static int FMissionView_GetTouchedButton(FMissionView *view, FMissionViewTouch *
 
     rects[1].top = TOUCH_RECT_END;
     if (view->logTop != 0) {
-        scroll |= FMISSION_VIEW_SCROLL_NEWER_AVAILABLE;
+        scroll |= FUNFEST_MISSION_VIEW_SCROLL_NEWER_AVAILABLE;
     }
     if (view->logTop + view->logVisible < view->logCount) {
-        scroll |= FMISSION_VIEW_SCROLL_OLDER_AVAILABLE;
+        scroll |= FUNFEST_MISSION_VIEW_SCROLL_OLDER_AVAILABLE;
     }
-    for (i = 0; i < FMISSION_VIEW_BUTTON_COUNT; i++) {
-        if ((u8)(ClActor_GetSequence(view->buttons[i]) - (i + 1) * FMISSION_VIEW_BUTTON_STATE_COUNT) %
-                FMISSION_VIEW_BUTTON_STATE_COUNT >=
-            FMISSION_VIEW_BUTTON_STATE_DISABLED) {
+    for (i = 0; i < FUNFEST_MISSION_VIEW_BUTTON_COUNT; i++) {
+        if ((u8)(ClActor_GetSequence(view->buttons[i]) - (i + 1) * FUNFEST_MISSION_VIEW_BUTTON_STATE_COUNT) %
+                FUNFEST_MISSION_VIEW_BUTTON_STATE_COUNT >=
+            FUNFEST_MISSION_VIEW_BUTTON_STATE_DISABLED) {
             continue;
         }
         if (sFMissionViewButtons[i].scroll != 0 && !(sFMissionViewButtons[i].scroll & scroll)) {
@@ -694,13 +695,13 @@ static int FMissionView_GetTouchedButton(FMissionView *view, FMissionViewTouch *
 
 // Loads a message with the word set's words into view->message
 static void FMissionView_LoadMessage(FMissionView *view, u8 messageId) {
-    GFL_MsgDataLoadStrbuf(view->msgData, messageId, view->tmpStr);
-    GFL_WordSetFormatStrbuf(view->wordSet, view->message, view->tmpStr);
+    GFL_MsgDataLoadStrbuf(view->msgData, messageId, view->tmpString);
+    GFL_WordSetFormatStrbuf(view->wordSet, view->message, view->tmpString);
 }
 
 static void FMissionView_PrintMessage(FMissionView *view, StrBuf *strbuf, int *pending) {
-    BeaconViewWin_Print(&view->wins[FMISSION_VIEW_WIN_MESSAGE].win, strbuf, 0, 0, 9, PRINT_COLOR(1, 2, 9), pending,
-                        view->printNow);
+    BeaconViewWin_Print(&view->wins[FUNFEST_MISSION_VIEW_WINDOW_MESSAGE].win, strbuf, 0, 0, 9, PRINT_COLOR(1, 2, 9),
+                        pending, view->printNow);
 }
 
 // Draws the mission's name, centered, and what it wants
@@ -709,51 +710,51 @@ static void FMissionView_DrawMission(FMissionView *view) {
 
     FestMission_GetMessage(view->festText, view->message, view->config, view->tmpHeapId);
     x = (184 - (int)GFL_FontGetBlockWidth(view->message, view->font, 0)) / 2;
-    BeaconViewWin_Print(&view->wins[FMISSION_VIEW_WIN_MISSION].win, view->message, (u8)x, 4, 13, PRINT_COLOR(1, 2, 13),
-                        NULL, view->printNow);
+    BeaconViewWin_Print(&view->wins[FUNFEST_MISSION_VIEW_WINDOW_MISSION].win, view->message, (u8)x, 4, 13,
+                        PRINT_COLOR(1, 2, 13), NULL, view->printNow);
     WordSetNumber(view->wordSet, 0, view->config->info.count, 4, 1, TRUE);
     FMissionView_LoadMessage(view, view->config->info.targetKind);
-    BeaconViewWin_Print(&view->wins[FMISSION_VIEW_WIN_GOAL].win, view->message, 0, 0, 13, PRINT_COLOR(1, 2, 13), NULL,
-                        view->printNow);
+    BeaconViewWin_Print(&view->wins[FUNFEST_MISSION_VIEW_WINDOW_GOAL].win, view->message, 0, 0, 13,
+                        PRINT_COLOR(1, 2, 13), NULL, view->printNow);
 }
 
 static void FMissionView_DrawMemberCount(FMissionView *view, int *pending) {
-    GFL_BitmapFill(view->wins[FMISSION_VIEW_WIN_MEMBERS].win.bitmap, 13);
+    GFL_BitmapFill(view->wins[FUNFEST_MISSION_VIEW_WINDOW_MEMBERS].win.bitmap, 13);
     WordSetNumber(view->wordSet, 0, view->memberCount, 3, 1, TRUE);
     FMissionView_LoadMessage(view, FunfestMissionView_Text_Participants);
-    BeaconViewWin_PrintEx(&view->wins[FMISSION_VIEW_WIN_MEMBERS].win, view->message, 0, 0, 13, PRINT_COLOR(1, 2, 13),
-                          pending, view->printNow, FALSE);
+    BeaconViewWin_PrintEx(&view->wins[FUNFEST_MISSION_VIEW_WINDOW_MEMBERS].win, view->message, 0, 0, 13,
+                          PRINT_COLOR(1, 2, 13), pending, view->printNow, FALSE);
 }
 
 // Shows or hides the buttons that a menu covers
 static void FMissionView_SetButtonsVisible(FMissionView *view, BOOL visible) {
-    ClActor_SetVisible(view->buttons[FMISSION_VIEW_BUTTON_PASS_POWER], visible);
-    ClActor_SetVisible(view->buttons[FMISSION_VIEW_BUTTON_GREETING], visible);
-    ClActor_SetVisible(view->buttons[FMISSION_VIEW_BUTTON_QUIT], visible);
-    ClActor_SetVisible(view->buttons[FMISSION_VIEW_BUTTON_UP], visible);
-    ClActor_SetVisible(view->buttons[FMISSION_VIEW_BUTTON_DOWN], visible);
+    ClActor_SetVisible(view->buttons[FUNFEST_MISSION_VIEW_BUTTON_PASS_POWER], visible);
+    ClActor_SetVisible(view->buttons[FUNFEST_MISSION_VIEW_BUTTON_GREETING], visible);
+    ClActor_SetVisible(view->buttons[FUNFEST_MISSION_VIEW_BUTTON_QUIT], visible);
+    ClActor_SetVisible(view->buttons[FUNFEST_MISSION_VIEW_BUTTON_UP], visible);
+    ClActor_SetVisible(view->buttons[FUNFEST_MISSION_VIEW_BUTTON_DOWN], visible);
 }
 
 // Shows each arrow as usable or not, by whether the list can scroll its way
 static void FMissionView_UpdateArrows(FMissionView *view) {
     if (view->logTop == 0) {
-        ClActor_SetSequence(view->buttons[FMISSION_VIEW_BUTTON_UP], ANIM_UP_END);
+        ClActor_SetSequence(view->buttons[FUNFEST_MISSION_VIEW_BUTTON_UP], ANIM_UP_END);
     } else {
-        ClActor_SetSequence(view->buttons[FMISSION_VIEW_BUTTON_UP],
-                            BUTTON_ANIM(FMISSION_VIEW_BUTTON_UP, FMISSION_VIEW_BUTTON_STATE_NORMAL));
+        ClActor_SetSequence(view->buttons[FUNFEST_MISSION_VIEW_BUTTON_UP],
+                            BUTTON_ANIM(FUNFEST_MISSION_VIEW_BUTTON_UP, FUNFEST_MISSION_VIEW_BUTTON_STATE_NORMAL));
     }
     if (view->logTop + view->logVisible < view->logCount) {
-        ClActor_SetSequence(view->buttons[FMISSION_VIEW_BUTTON_DOWN],
-                            BUTTON_ANIM(FMISSION_VIEW_BUTTON_DOWN, FMISSION_VIEW_BUTTON_STATE_NORMAL));
+        ClActor_SetSequence(view->buttons[FUNFEST_MISSION_VIEW_BUTTON_DOWN],
+                            BUTTON_ANIM(FUNFEST_MISSION_VIEW_BUTTON_DOWN, FUNFEST_MISSION_VIEW_BUTTON_STATE_NORMAL));
     } else {
-        ClActor_SetSequence(view->buttons[FMISSION_VIEW_BUTTON_DOWN], ANIM_DOWN_END);
+        ClActor_SetSequence(view->buttons[FUNFEST_MISSION_VIEW_BUTTON_DOWN], ANIM_DOWN_END);
     }
 }
 
 static void FMissionViewPanel_SetVisible(FMissionViewPanel *panel, BOOL visible) {
     int i;
 
-    for (i = 0; i < FMISSION_VIEW_PANEL_LINE_COUNT; i++) {
+    for (i = 0; i < FUNFEST_MISSION_VIEW_PANEL_LINE_COUNT; i++) {
         BmpOam_ActorSetDrawEnable(panel->lines[i].actor, visible);
     }
     if (!visible) {
@@ -775,15 +776,15 @@ static void FMissionViewPanel_Clear(FMissionViewPanel *panel) {
         panel->markTask = NULL;
         panel->mark = 0;
     }
-    for (i = 0; i < FMISSION_VIEW_PANEL_LINE_COUNT; i++) {
+    for (i = 0; i < FUNFEST_MISSION_VIEW_PANEL_LINE_COUNT; i++) {
         GFL_BitmapFill(panel->lines[i].bitmap, 0);
         GFL_StrBufClear(panel->strs[i]);
     }
-    panel->logIndex = FMISSION_VIEW_PANEL_NONE;
+    panel->logIndex = FUNFEST_MISSION_VIEW_PANEL_NONE;
     panel->slot = 0;
     panel->look = 0;
     panel->mark = 0;
-    panel->frameKind = FMISSION_VIEW_FRAME_DEFAULT;
+    panel->frameKind = FUNFEST_MISSION_VIEW_FRAME_DEFAULT;
 }
 
 static void FMissionViewPanel_Set(FMissionViewPanel *panel, u8 logIndex, u8 slot) {
@@ -798,16 +799,16 @@ static FMissionViewPanel *FMissionView_GetFreePanel(FMissionView *view, int dir)
     int i;
     u32 slot;
 
-    for (i = 0; i < FMISSION_VIEW_PANEL_COUNT; i++) {
-        if (view->panels[i].logIndex == FMISSION_VIEW_PANEL_NONE) {
+    for (i = 0; i < FUNFEST_MISSION_VIEW_PANEL_COUNT; i++) {
+        if (view->panels[i].logIndex == FUNFEST_MISSION_VIEW_PANEL_NONE) {
             return &view->panels[i];
         }
     }
     if (dir == SCROLL_NONE) {
         return NULL;
     }
-    slot = (dir == SCROLL_OLDER) ? 0 : FMISSION_VIEW_PANEL_COUNT - 1;
-    for (i = 0; i < FMISSION_VIEW_PANEL_COUNT; i++) {
+    slot = (dir == SCROLL_OLDER) ? 0 : FUNFEST_MISSION_VIEW_PANEL_COUNT - 1;
+    for (i = 0; i < FUNFEST_MISSION_VIEW_PANEL_COUNT; i++) {
         if (view->panels[i].slot == slot) {
             return &view->panels[i];
         }
@@ -820,8 +821,9 @@ static void FMissionView_LoadPanelIcon(FMissionView *view, FMissionViewPanel *pa
     if (!panel->own) {
         u8 color;
 
-        ClActSys_ReplaceCharData(view->res[FMISSION_VIEW_RES_ICON].lists[FMISSION_VIEW_RES_CHARS].ids[panel->index],
-                                 view->iconChars[panel->look].data);
+        ClActSys_ReplaceCharData(
+            view->res[FUNFEST_MISSION_VIEW_RESOURCE_ICON].lists[FUNFEST_MISSION_VIEW_RESOURCE_CHARS].ids[panel->index],
+            view->iconChars[panel->look].data);
         color = sFMissionViewLookPalettes[panel->look] * 16;
         PaletteFade_LoadData(view->fade, &view->iconPalettes[color], PALFADE_BUFFER_SUB_OBJ,
                              (panel->index + PANEL_ICON_PALETTE) * 16, 0x20);
@@ -835,21 +837,21 @@ static void FMissionView_LoadPanelIcon(FMissionView *view, FMissionViewPanel *pa
 static int FMissionView_GetEntryFrame(FMissionView *view, u32 kind, u32 value) {
     switch (kind) {
     case LOG_KIND_TEXT:
-        return FMISSION_VIEW_FRAME_PLAYER_TEXT;
+        return FUNFEST_MISSION_VIEW_FRAME_PLAYER_TEXT;
     case LOG_KIND_START:
     case LOG_KIND_JOIN:
-        return FMISSION_VIEW_FRAME_START_JOIN_OR_TARGET;
+        return FUNFEST_MISSION_VIEW_FRAME_START_JOIN_OR_TARGET;
     }
     if (FestMissionConfig_IsTarget(view->config, kind, value)) {
-        return FMISSION_VIEW_FRAME_START_JOIN_OR_TARGET;
+        return FUNFEST_MISSION_VIEW_FRAME_START_JOIN_OR_TARGET;
     }
-    return FMISSION_VIEW_FRAME_DEFAULT;
+    return FUNFEST_MISSION_VIEW_FRAME_DEFAULT;
 }
 
 static void FMissionView_TransferPanel(FMissionView *view, FMissionViewPanel *panel) {
     int i;
 
-    for (i = 0; i < FMISSION_VIEW_PANEL_LINE_COUNT; i++) {
+    for (i = 0; i < FUNFEST_MISSION_VIEW_PANEL_LINE_COUNT; i++) {
         BmpOam_ActorBmpTrans(panel->lines[i].actor);
     }
     panel->dirty = FALSE;
@@ -865,33 +867,33 @@ static void FMissionView_PrintPanel(FMissionView *view, FMissionViewPanel *panel
     panel->value = FMissionLogEntryFV_GetValue(entry);
     panel->frameKind = FMissionView_GetEntryFrame(view, kind, panel->value);
     panel->look = FMissionLogEntryFV_GetLook(entry);
-    FestMissionLogEntry_GetName(entry, panel->strs[FMISSION_VIEW_PANEL_LINE_NAME]);
+    FestMissionLogEntry_GetName(entry, panel->strs[FUNFEST_MISSION_VIEW_PANEL_LINE_NAME]);
     WordSetNumber(view->wordSet, 0, FMissionLogEntryFV_GetScore(entry), 4, 1, TRUE);
-    GFL_MsgDataLoadStrbuf(view->msgData, FunfestMissionView_Text_Score, view->tmpStr);
-    GFL_WordSetFormatStrbuf(view->wordSet, panel->strs[FMISSION_VIEW_PANEL_LINE_SCORE], view->tmpStr);
+    GFL_MsgDataLoadStrbuf(view->msgData, FunfestMissionView_Text_Score, view->tmpString);
+    GFL_WordSetFormatStrbuf(view->wordSet, panel->strs[FUNFEST_MISSION_VIEW_PANEL_LINE_SCORE], view->tmpString);
     FMissionLogEntryFV_SetWords(entry, view->wordSet, view->heapId);
-    GFL_MsgDataLoadStrbuf(view->msgData, kind + FunfestMissionView_Text_Score, view->tmpStr);
-    GFL_WordSetFormatStrbuf(view->wordSet, panel->strs[FMISSION_VIEW_PANEL_LINE_MESSAGE], view->tmpStr);
+    GFL_MsgDataLoadStrbuf(view->msgData, kind + FunfestMissionView_Text_Score, view->tmpString);
+    GFL_WordSetFormatStrbuf(view->wordSet, panel->strs[FUNFEST_MISSION_VIEW_PANEL_LINE_MESSAGE], view->tmpString);
     {
         u16 colors[2] = { PRINT_COLOR(15, 3, 0), PRINT_COLOR(6, 5, 0) };
         int textX = 0;
 
-        if (panel->frameKind == FMISSION_VIEW_FRAME_PLAYER_TEXT) {
+        if (panel->frameKind == FUNFEST_MISSION_VIEW_FRAME_PLAYER_TEXT) {
             colors[0] = PRINT_COLOR(2, 3, 0);
             colors[1] = PRINT_COLOR(6, 4, 0);
             textX = 6;
         }
         if (view->printNow) {
-            for (i = 0; i < FMISSION_VIEW_PANEL_LINE_COUNT; i++) {
-                GFL_TextRendererDrawToBitmapEx(panel->lines[i].bitmap,
-                                               (i == FMISSION_VIEW_PANEL_LINE_MESSAGE) ? textX : 0, 0, panel->strs[i],
-                                               view->font, colors[i == FMISSION_VIEW_PANEL_LINE_SCORE]);
+            for (i = 0; i < FUNFEST_MISSION_VIEW_PANEL_LINE_COUNT; i++) {
+                GFL_TextRendererDrawToBitmapEx(
+                    panel->lines[i].bitmap, (i == FUNFEST_MISSION_VIEW_PANEL_LINE_MESSAGE) ? textX : 0, 0,
+                    panel->strs[i], view->font, colors[i == FUNFEST_MISSION_VIEW_PANEL_LINE_SCORE]);
             }
         } else {
-            for (i = 0; i < FMISSION_VIEW_PANEL_LINE_COUNT; i++) {
+            for (i = 0; i < FUNFEST_MISSION_VIEW_PANEL_LINE_COUNT; i++) {
                 PrintQueue_PrintColor(view->printQueue, panel->lines[i].bitmap,
-                                      (i == FMISSION_VIEW_PANEL_LINE_MESSAGE) ? textX : 0, 0, panel->strs[i],
-                                      view->font, colors[i == FMISSION_VIEW_PANEL_LINE_SCORE]);
+                                      (i == FUNFEST_MISSION_VIEW_PANEL_LINE_MESSAGE) ? textX : 0, 0, panel->strs[i],
+                                      view->font, colors[i == FUNFEST_MISSION_VIEW_PANEL_LINE_SCORE]);
             }
         }
     }
@@ -907,7 +909,7 @@ static void FMissionView_ShowPanel(FMissionView *view, FMissionViewPanel *panel)
 static BOOL FMissionView_ShowPanelWhenPrinted(FMissionView *view, FMissionViewPanel *panel) {
     int i;
 
-    for (i = 0; i < FMISSION_VIEW_PANEL_LINE_COUNT; i++) {
+    for (i = 0; i < FUNFEST_MISSION_VIEW_PANEL_LINE_COUNT; i++) {
         if (PrintQueue_IsBitmapPending(view->printQueue, panel->lines[i].bitmap)) {
             return FALSE;
         }
@@ -922,15 +924,15 @@ static void FMissionView_DrawPanel(FMissionView *view, FMissionViewPanel *panel,
     FMissionView_TransferPanel(view, panel);
 }
 
-static void FMissionViewPanel_SetPos(FMissionViewPanel *panel, s16 x, s16 y) {
+static void FMissionViewPanel_SetPosition(FMissionViewPanel *panel, s16 x, s16 y) {
     panel->x = x;
     panel->y = y;
     BeaconView_SetActorPos(panel->frame, x, y);
     BeaconView_SetActorPos(panel->markActor, x + PANEL_MARK_X, y + PANEL_MARK_Y);
     BeaconView_SetActorPos(panel->icon, x + PANEL_ICON_X, y + PANEL_ICON_Y);
-    BmpOam_ActorSetPos(panel->lines[FMISSION_VIEW_PANEL_LINE_NAME].actor, x + PANEL_NAME_X, y + PANEL_NAME_Y);
-    BmpOam_ActorSetPos(panel->lines[FMISSION_VIEW_PANEL_LINE_MESSAGE].actor, x + PANEL_TEXT_X, y + PANEL_TEXT_Y);
-    BmpOam_ActorSetPos(panel->lines[FMISSION_VIEW_PANEL_LINE_SCORE].actor, x + PANEL_SCORE_X, y + PANEL_SCORE_Y);
+    BmpOam_ActorSetPos(panel->lines[FUNFEST_MISSION_VIEW_PANEL_LINE_NAME].actor, x + PANEL_NAME_X, y + PANEL_NAME_Y);
+    BmpOam_ActorSetPos(panel->lines[FUNFEST_MISSION_VIEW_PANEL_LINE_MESSAGE].actor, x + PANEL_TEXT_X, y + PANEL_TEXT_Y);
+    BmpOam_ActorSetPos(panel->lines[FUNFEST_MISSION_VIEW_PANEL_LINE_SCORE].actor, x + PANEL_SCORE_X, y + PANEL_SCORE_Y);
 }
 
 // Pops up the mark of a player's words for a while
@@ -987,16 +989,17 @@ static void FMissionView_StartScroll(FMissionView *view, int dir, u8 nextSeq) {
     view->scrolling = TRUE;
     view->scrollEnd = FALSE;
     view->scrollDir = dir;
-    view->scrollNextSeq = nextSeq;
+    view->scrollNextSequence = nextSeq;
     view->scrollFrames = 0;
     BeaconView_SetPrintTimeLimit(view->printQueue, TRUE);
-    FMissionView_SetButtonState(view, FMISSION_VIEW_BUTTON_ALL, FMISSION_VIEW_BUTTON_STATE_DISABLED);
+    FMissionView_SetButtonState(view, FUNFEST_MISSION_VIEW_BUTTON_ALL, FUNFEST_MISSION_VIEW_BUTTON_STATE_DISABLED);
     if (view->scrollDir == SCROLL_OLDER) {
-        BeaconView_SetActorAnim(view->buttons[FMISSION_VIEW_BUTTON_DOWN],
-                                BUTTON_ANIM(FMISSION_VIEW_BUTTON_DOWN, FMISSION_VIEW_BUTTON_STATE_PRESSED));
+        BeaconView_SetActorAnim(
+            view->buttons[FUNFEST_MISSION_VIEW_BUTTON_DOWN],
+            BUTTON_ANIM(FUNFEST_MISSION_VIEW_BUTTON_DOWN, FUNFEST_MISSION_VIEW_BUTTON_STATE_PRESSED));
     } else {
-        BeaconView_SetActorAnim(view->buttons[FMISSION_VIEW_BUTTON_UP],
-                                BUTTON_ANIM(FMISSION_VIEW_BUTTON_UP, FMISSION_VIEW_BUTTON_STATE_PRESSED));
+        BeaconView_SetActorAnim(view->buttons[FUNFEST_MISSION_VIEW_BUTTON_UP],
+                                BUTTON_ANIM(FUNFEST_MISSION_VIEW_BUTTON_UP, FUNFEST_MISSION_VIEW_BUTTON_STATE_PRESSED));
     }
     FMissionView_Scroll(view, dir);
 }
@@ -1019,7 +1022,7 @@ static void FMissionView_AddPanel(FMissionView *view, FestMissionLogEntry *entry
     view->pending++;
     FMissionViewPanel_Set(panel, logIndex, 0);
     FMissionView_PrintPanel(view, panel, entry);
-    if (mark && panel->frameKind == FMISSION_VIEW_FRAME_PLAYER_TEXT) {
+    if (mark && panel->frameKind == FUNFEST_MISSION_VIEW_FRAME_PLAYER_TEXT) {
         panel->mark = (u8)panel->value;
     } else {
         panel->mark = 0;
@@ -1041,15 +1044,15 @@ static void FMissionView_PanelTask(TCBEx *task, void *data) {
         if (!FMissionView_ShowPanelWhenPrinted(view, slide->panel)) {
             return;
         }
-        for (i = 0; i < FMISSION_VIEW_PANEL_COUNT; i++) {
+        for (i = 0; i < FUNFEST_MISSION_VIEW_PANEL_COUNT; i++) {
             FMissionViewPanel *panel = &view->panels[i];
 
-            if (panel->logIndex == FMISSION_VIEW_PANEL_NONE) {
+            if (panel->logIndex == FUNFEST_MISSION_VIEW_PANEL_NONE) {
                 continue;
             }
             if (panel == slide->panel) {
                 if (slide->dir == SCROLL_OLDER) {
-                    panel->slot = FMISSION_VIEW_PANEL_COUNT - 1;
+                    panel->slot = FUNFEST_MISSION_VIEW_PANEL_COUNT - 1;
                 } else {
                     panel->slot = 0;
                 }
@@ -1060,8 +1063,9 @@ static void FMissionView_PanelTask(TCBEx *task, void *data) {
                     panel->slot++;
                 }
             }
-            FMissionViewPanel_SetPos(panel, FMISSION_VIEW_PANEL_X,
-                                     panel->slot * FMISSION_VIEW_PANEL_HEIGHT + FMISSION_VIEW_PANEL_Y);
+            FMissionViewPanel_SetPosition(panel, FUNFEST_MISSION_VIEW_PANEL_X,
+                                          panel->slot * FUNFEST_MISSION_VIEW_PANEL_HEIGHT +
+                                              FUNFEST_MISSION_VIEW_PANEL_Y);
             if (panel == slide->panel) {
                 FMissionView_StartPanelMark(view, slide->panel);
             }
@@ -1092,7 +1096,7 @@ static void FMissionView_StartMessage(FMissionView *view, StrBuf *strbuf, int *p
     GFL_StrBufCopy(view->messageCopy, strbuf);
     data->view = view;
     data->timer = MESSAGE_WAIT;
-    FMissionView_SetButtonState(view, FMISSION_VIEW_BUTTON_ALL, FMISSION_VIEW_BUTTON_STATE_DISABLED);
+    FMissionView_SetButtonState(view, FUNFEST_MISSION_VIEW_BUTTON_ALL, FUNFEST_MISSION_VIEW_BUTTON_STATE_DISABLED);
     data->pending = pending;
     (*pending)++;
 }
@@ -1165,10 +1169,11 @@ static BOOL FMissionView_StartPassPower(FMissionView *view, u32 passPower, int r
     data->passPower = passPower;
     data->received = received;
     loadPassPowerToStrbuf(view->wordSet, 1, data->passPower);
-    FMissionView_SetButtonState(view, FMISSION_VIEW_BUTTON_PASS_POWER, FMISSION_VIEW_BUTTON_STATE_DISABLED);
-    FMissionView_SetButtonState(view, FMISSION_VIEW_BUTTON_GREETING, FMISSION_VIEW_BUTTON_STATE_DISABLED);
-    FMissionView_SetButtonState(view, FMISSION_VIEW_BUTTON_QUIT, FMISSION_VIEW_BUTTON_STATE_DISABLED);
-    FMissionView_SetButtonState(view, FMISSION_VIEW_BUTTON_COUNT, FMISSION_VIEW_BUTTON_STATE_DISABLED);
+    FMissionView_SetButtonState(view, FUNFEST_MISSION_VIEW_BUTTON_PASS_POWER,
+                                FUNFEST_MISSION_VIEW_BUTTON_STATE_DISABLED);
+    FMissionView_SetButtonState(view, FUNFEST_MISSION_VIEW_BUTTON_GREETING, FUNFEST_MISSION_VIEW_BUTTON_STATE_DISABLED);
+    FMissionView_SetButtonState(view, FUNFEST_MISSION_VIEW_BUTTON_QUIT, FUNFEST_MISSION_VIEW_BUTTON_STATE_DISABLED);
+    FMissionView_SetButtonState(view, FUNFEST_MISSION_VIEW_BUTTON_COUNT, FUNFEST_MISSION_VIEW_BUTTON_STATE_DISABLED);
     data->pending = pending;
     (*pending)++;
     return TRUE;
@@ -1216,12 +1221,12 @@ static void FMissionView_PassPowerTask(TCBEx *task, void *data) {
         offer->button = button;
         switch (offer->button) {
         case PASS_POWER_MENU_LIST:
-            FMissionViewSetup_RequestEvent(view, FMISSION_VIEW_EVENT_PASS_POWER_LIST);
+            FMissionViewSetup_RequestEvent(view, FUNFEST_MISSION_VIEW_EVENT_PASS_POWER_LIST);
             offer->seq = STEP_WAIT_OFFER_MENU;
             break;
         case PASS_POWER_MENU_USE:
             view->usePassPower = offer->passPower;
-            FMissionViewSetup_RequestEvent(view, FMISSION_VIEW_EVENT_USE_PASS_POWER);
+            FMissionViewSetup_RequestEvent(view, FUNFEST_MISSION_VIEW_EVENT_USE_PASS_POWER);
             offer->seq = STEP_CHECK_USE;
             break;
         case PASS_POWER_MENU_CANCEL:
@@ -1253,7 +1258,7 @@ static void FMissionView_PassPowerTask(TCBEx *task, void *data) {
         offer->seq++;
         break;
     default:
-        FMissionView_SetButtonState(view, FMISSION_VIEW_BUTTON_ALL, FMISSION_VIEW_BUTTON_STATE_NORMAL);
+        FMissionView_SetButtonState(view, FUNFEST_MISSION_VIEW_BUTTON_ALL, FUNFEST_MISSION_VIEW_BUTTON_STATE_NORMAL);
         BeaconView_SetPrintTimeLimit(view->printQueue, FALSE);
         (*offer->pending)--;
         GFL_TCBExRequestEnd(task);
@@ -1272,11 +1277,12 @@ static void FMissionView_StartQuitTask(FMissionView *view, int *pending) {
     MI_CpuFill8(data, 0, sizeof(FMissionViewQuitTask));
     data->view = view;
     data->timer = MESSAGE_WAIT;
-    FMissionView_SetButtonState(view, FMISSION_VIEW_BUTTON_QUIT, FMISSION_VIEW_BUTTON_STATE_PRESSED);
-    FMissionView_SetButtonState(view, FMISSION_VIEW_BUTTON_PASS_POWER, FMISSION_VIEW_BUTTON_STATE_DISABLED);
-    FMissionView_SetButtonState(view, FMISSION_VIEW_BUTTON_GREETING, FMISSION_VIEW_BUTTON_STATE_DISABLED);
-    FMissionView_SetButtonState(view, FMISSION_VIEW_BUTTON_INFO, FMISSION_VIEW_BUTTON_STATE_DISABLED);
-    FMissionView_SetButtonState(view, FMISSION_VIEW_BUTTON_COUNT, FMISSION_VIEW_BUTTON_STATE_DISABLED);
+    FMissionView_SetButtonState(view, FUNFEST_MISSION_VIEW_BUTTON_QUIT, FUNFEST_MISSION_VIEW_BUTTON_STATE_PRESSED);
+    FMissionView_SetButtonState(view, FUNFEST_MISSION_VIEW_BUTTON_PASS_POWER,
+                                FUNFEST_MISSION_VIEW_BUTTON_STATE_DISABLED);
+    FMissionView_SetButtonState(view, FUNFEST_MISSION_VIEW_BUTTON_GREETING, FUNFEST_MISSION_VIEW_BUTTON_STATE_DISABLED);
+    FMissionView_SetButtonState(view, FUNFEST_MISSION_VIEW_BUTTON_INFO, FUNFEST_MISSION_VIEW_BUTTON_STATE_DISABLED);
+    FMissionView_SetButtonState(view, FUNFEST_MISSION_VIEW_BUTTON_COUNT, FUNFEST_MISSION_VIEW_BUTTON_STATE_DISABLED);
     data->pending = pending;
     (*pending)++;
 }
@@ -1322,7 +1328,7 @@ static void FMissionView_QuitTask(TCBEx *task, void *data) {
         }
         quit->button = button;
         if (quit->button == 0) {
-            FMissionViewSetup_RequestEvent(view, FMISSION_VIEW_EVENT_QUIT);
+            FMissionViewSetup_RequestEvent(view, FUNFEST_MISSION_VIEW_EVENT_QUIT);
             quit->seq = STEP_CHECK_QUIT_EVENT;
         } else {
             quit->seq = STEP_WAIT_QUIT_FLASH;
@@ -1348,7 +1354,7 @@ static void FMissionView_QuitTask(TCBEx *task, void *data) {
         quit->seq++;
         break;
     default:
-        FMissionView_SetButtonState(view, FMISSION_VIEW_BUTTON_ALL, FMISSION_VIEW_BUTTON_STATE_NORMAL);
+        FMissionView_SetButtonState(view, FUNFEST_MISSION_VIEW_BUTTON_ALL, FUNFEST_MISSION_VIEW_BUTTON_STATE_NORMAL);
         BeaconView_SetPrintTimeLimit(view->printQueue, FALSE);
         (*quit->pending)--;
         GFL_TCBExRequestEnd(task);

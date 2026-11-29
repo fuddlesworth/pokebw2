@@ -13,9 +13,9 @@
 // A type 5 mission's settings: what was asked of each person, by the person and the question
 typedef struct {
     u16 values[4][6];
-} FesMissionAnswers;
+} FunfestMissionAnswers;
 
-extern const FesMissionAnswers FesMissionPeople_Answers[];
+extern const FunfestMissionAnswers FunfestMissionPeople_Answers[];
 
 // The festival's archive of the missions' data
 ArcTool *LinkFestival_GetArchive(LinkFestival *festival);
@@ -23,13 +23,13 @@ ArcTool *LinkFestival_GetArchive(LinkFestival *festival);
 int GetZoneEncIDHighest3Bits(u16 zoneId);
 
 // On entering a zone: picks the places of the mission's people, then creates them
-void FesMissionPeople_OnZoneEnter(FesMissionWork *work, GameSystem *gsys, LinkFestival *festival,
-                                  FestMissionConfig *mission, u16 zoneId);
+void FunfestMissionPeople_OnZoneEnter(FesMissionWork *work, GameSystem *gsys, LinkFestival *festival,
+                                      FestMissionConfig *mission, u16 zoneId);
 // Reads the species the mission's quiz or people use from the festival's archive into the work
-void FesMissionPeople_LoadSpecies(FesGimmick *gimmick, FesMissionWork *work);
+void FunfestMissionPeople_LoadSpecies(FesGimmick *gimmick, FesMissionWork *work);
 // Overlay 25's mission functions: the object code of the people, whether the items are on sale, and a zone's entry
-u8 FesMissionPeople_IsOnSale(FestMissionConfig *mission);
-u16 FesMissionPeople_GetObjCode(FesMissionWork *work, FestMissionConfig *mission);
-FesMissionZone *FesMissionPeople_GetZone(FesMissionWork *work, u16 zoneId);
+u8 FunfestMissionPeople_IsOnSale(FestMissionConfig *mission);
+u16 FunfestMissionPeople_GetObjCode(FesMissionWork *work, FestMissionConfig *mission);
+FesMissionZone *FunfestMissionPeople_GetZone(FesMissionWork *work, u16 zoneId);
 
 #endif // POKEBW2_ENTRALINK_FUNFEST_MISSION_FUNFEST_MISSION_PEOPLE_H
