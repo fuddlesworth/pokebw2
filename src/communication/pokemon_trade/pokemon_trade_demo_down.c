@@ -239,7 +239,7 @@ static void PokemonTradeDemoDown_StartMove(PokemonTradeWork *wk, int index) {
         }
     } else {
         u32 pair[4] = { 2, 3, 0, 1 };
-        MCSS *target = wk->mcss[pair[index]];
+        MULTI_CELL_SPRITE *target = wk->mcss[pair[index]];
 
         MCSS_GetPosition(wk->mcss[index], &pos);
         TradeMcssMove_Free(wk->mcssMoves[3]);

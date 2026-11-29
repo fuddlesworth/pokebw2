@@ -8,12 +8,12 @@
 #include "pml/pml_multi_cell_sprite.h"
 #include "pml/pml_pokemon_party.h"
 
-// The intro's sprites, drawn by MCSS
+// The intro's sprites, drawn by MULTI_CELL_SPRITE
 
 #define SPRITE_COUNT 8
 
 typedef struct {
-    MCSS *mcss;
+    MULTI_CELL_SPRITE *mcss;
     BOOL animationEnded;
     // Whether the animation goes back to its first frame when it ends
     BOOL restartAtEnd;
@@ -21,7 +21,7 @@ typedef struct {
 
 struct IntroMcss {
     HeapID heapId;
-    MCSSSystem *system;
+    MultiCellSpriteSystem *system;
     IntroSprite sprites[SPRITE_COUNT];
     // Frames until the Pokémon plays its animation again
     u32 idleTimer;

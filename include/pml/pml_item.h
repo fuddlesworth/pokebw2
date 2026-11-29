@@ -40,8 +40,8 @@ typedef struct {
     u8 evolve : 1;
     u8 attackStages : 4;
     u8 defenseStages : 4;
-    u8 spAttackStages : 4;
-    u8 spDefenseStages : 4;
+    u8 specialAttackStages : 4;
+    u8 specialDefenseStages : 4;
     u8 speedStages : 4;
     u8 accuracyStages : 4;
     u8 critStages : 2;
@@ -54,8 +54,8 @@ typedef struct {
     u8 attackEVUp : 1;
     u8 defenseEVUp : 1;
     u8 speedEVUp : 1;
-    u8 spAttackEVUp : 1;
-    u8 spDefenseEVUp : 1;
+    u8 specialAttackEVUp : 1;
+    u8 specialDefenseEVUp : 1;
     u8 friendshipUp1 : 1;
     u8 friendshipUp2 : 1;
     u8 friendshipUp3 : 1;
@@ -65,8 +65,8 @@ typedef struct {
     s8 attackEV;
     s8 defenseEV;
     s8 speedEV;
-    s8 spAttackEV;
-    s8 spDefenseEV;
+    s8 specialAttackEV;
+    s8 specialDefenseEV;
     u8 hpRestoreAmount;
     u8 ppRestoreAmount;
     s8 friendship1;
@@ -88,8 +88,8 @@ struct ItemData {
     u16 registrable : 1;
     u16 fieldPocket : 4;
     u16 battlePocket : 5;
-    u8 fieldFunc;
-    u8 battleFunc;
+    u8 fieldFunction;
+    u8 battleFunction;
     u8 workType;
     // The item's kind, which the bag sorts by first
     u8 kind;

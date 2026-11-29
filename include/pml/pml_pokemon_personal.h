@@ -14,8 +14,8 @@ enum {
     PERSONAL_BASE_ATTACK,
     PERSONAL_BASE_DEFENSE,
     PERSONAL_BASE_SPEED,
-    PERSONAL_BASE_SP_ATTACK,
-    PERSONAL_BASE_SP_DEFENSE,
+    PERSONAL_BASE_SPECIAL_ATTACK,
+    PERSONAL_BASE_SPECIAL_DEFENSE,
     PERSONAL_TYPE_1,
     PERSONAL_TYPE_2,
     // Not from swan: the catch rate, the experience that defeating it gives, and the effort values, by stat
@@ -87,8 +87,8 @@ typedef struct {
     u16 evAttack : 2;
     u16 evDefense : 2;
     u16 evSpeed : 2;
-    u16 evSpAttack : 2;
-    u16 evSpDefense : 2;
+    u16 evSpecialAttack : 2;
+    u16 evSpecialDefense : 2;
     u16 noBounce : 1;
     u16 items[3];
     u8 sexRatio;

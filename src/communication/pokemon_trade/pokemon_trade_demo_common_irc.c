@@ -346,7 +346,7 @@ void PokemonTradeIrcDemo_Finish(PokemonTradeWork *wk) {
 }
 
 // Shows a sprite still, in front of the scene, and scales it by its size
-void PokemonTradeIrcDemo_ShowSprite(MCSS *mcss, PokemonTradeWork *wk) {
+void PokemonTradeIrcDemo_ShowSprite(MULTI_CELL_SPRITE *mcss, PokemonTradeWork *wk) {
     VecFx32 pos;
 
     MCSS_SetAlpha(mcss, 31);
@@ -382,7 +382,7 @@ void PokemonTradeIrcDemo_StartMove(PokemonTradeWork *wk, int index) {
         }
     } else {
         u32 pair[4] = { 2, 3, 0, 1 };
-        MCSS *target = wk->mcss[pair[index]];
+        MULTI_CELL_SPRITE *target = wk->mcss[pair[index]];
 
         MCSS_GetPosition(wk->mcss[index], &pos);
         TradeMcssMove_Free(wk->mcssMoves[3]);

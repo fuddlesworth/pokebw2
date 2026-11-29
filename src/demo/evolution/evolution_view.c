@@ -62,7 +62,7 @@ enum {
     VIEW_PLAYED,
 };
 
-// The before- and after-evolution MCSS sprites; played views create only the after sprite
+// The before- and after-evolution MULTI_CELL_SPRITE sprites; played views create only the after sprite
 enum {
     SPRITE_BEFORE = 0,
     SPRITE_AFTER = 1,
@@ -208,9 +208,9 @@ struct EvolutionDemoView {
     f32 scale;
     // Which of the sprites is shown
     u8 current;
-    MCSSSystem *mcssSystem;
+    MultiCellSpriteSystem *mcssSystem;
     // The old and new forms
-    MCSS *mcss[2];
+    MULTI_CELL_SPRITE *mcss[2];
     PiecesManager *pieces;
     // FALSE while the pieces are drawn instead of the sprites
     BOOL mcssVisible;

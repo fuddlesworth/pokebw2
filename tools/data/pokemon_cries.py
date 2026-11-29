@@ -19,7 +19,7 @@ from narc import read_narc, write_narc
 from pokemon_graphics import ROOT, species_names
 
 
-# The forms with cries of their own, after the species' (POKE_VOICE_EXTRA_ENTRIES, pm_voice.c)
+# The forms with cries of their own, after the species' (POKEMON_VOICE_EXTRA_ENTRIES, pm_voice.c)
 FORMS = (("shaymin", 1), ("kyurem", 1), ("kyurem", 2),
          ("tornadus", 1), ("thundurus", 1), ("landorus", 1))
 

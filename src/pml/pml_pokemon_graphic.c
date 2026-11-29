@@ -34,12 +34,12 @@ enum {
 
 // The sprites after the species': an egg's and a Manaphy egg's, then the forms' with sprites of their own, then the
 // palettes (normal and shiny) of the forms that only change the palette
-#define POKEGRA_EGG 683
-#define POKEGRA_FORM_FILES 0x3584
-#define POKEGRA_FORM_PALETTES 0x3ab9
+#define POKEMON_GRAPHIC_EGG 683
+#define POKEMON_GRAPHIC_FORM_FILES 0x3584
+#define POKEMON_GRAPHIC_FORM_PALETTES 0x3ab9
 
 // The size of a single-cell sprite's characters, 96 by 96 pixels
-#define POKEGRA_CHARS_SIZE 0x1200
+#define POKEMON_GRAPHIC_CHARS_SIZE 0x1200
 
 // Each trainer class's files in the trainer sprite archives
 enum {
@@ -59,11 +59,11 @@ typedef struct {
     u8 y;
 } SpindaSpotPixel;
 
-static void PokeGra_ImageToCellChars(NNSG2dCharacterData *chars, HeapID heapId);
-static void PokeGra_DrawSpindaSpots(NNSG2dCharacterData *chars, u32 personality);
+static void PokemonGraphic_ImageToCellChars(NNSG2dCharacterData *chars, HeapID heapId);
+static void PokemonGraphic_DrawSpindaSpots(NNSG2dCharacterData *chars, u32 personality);
 static void GetPokemonDataIDBase(u32 arcId, int species, int form, u32 sex, BOOL rare, u32 dir, BOOL egg, u32 *base,
                                  u32 *dirOffset, u32 *sexOffset, u32 *rareOffset, u32 *formPalette, BOOL singleCell);
-static u32 GetTrSpriteCharacter1DatID(u32 trainerClass, u32 flags);
+static u32 GetTrainerSpriteCharacter1DataID(u32 trainerClass, u32 flags);
 static void *LoadSingleCellSpindaGraphics(NNSG2dCharacterData **chars, u32 species, u32 form, u32 sex, BOOL rare,
                                           u32 dir, BOOL egg, u32 personality, HeapID heapId);
 
@@ -128,7 +128,7 @@ u32 GetPokemonSingleCellCharacterDataNo(u32 arcId, u32 species, u32 form, u32 se
     return base + dirOffset + sexOffset;
 }
 
-u32 GetPokemonCharacterDataNo(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg) {
+u32 GetPokemonCharacterDataNumber(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg) {
     u32 base, dirOffset, sexOffset;
 
     GetPokemonDataIDBase(arcId, species, form, sex, rare, dir, egg, &base, &dirOffset, &sexOffset, NULL, NULL, FALSE);
@@ -147,35 +147,35 @@ u32 GetPokemonPaletteDataNo(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare
     return formPalette;
 }
 
-u32 GetPokemonCellsDataNo(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg) {
+u32 GetPokemonCellsDataNumber(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg) {
     u32 base, dirOffset;
 
     GetPokemonDataIDBase(arcId, species, form, sex, rare, dir, egg, &base, &dirOffset, NULL, NULL, NULL, FALSE);
     return base + dirOffset + POKEGRA_FILE_CELLS;
 }
 
-u32 GetPokemonCellAnimeDataNo(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg) {
+u32 GetPokemonCellAnimDataNumber(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg) {
     u32 base, dirOffset;
 
     GetPokemonDataIDBase(arcId, species, form, sex, rare, dir, egg, &base, &dirOffset, NULL, NULL, NULL, FALSE);
     return base + dirOffset + POKEGRA_FILE_CELL_ANIMS;
 }
 
-u32 GetPokemonMultiCellsDataNo(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg) {
+u32 GetPokemonMultiCellsDataNumber(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg) {
     u32 base, dirOffset;
 
     GetPokemonDataIDBase(arcId, species, form, sex, rare, dir, egg, &base, &dirOffset, NULL, NULL, NULL, FALSE);
     return base + dirOffset + POKEGRA_FILE_MULTI_CELLS;
 }
 
-u32 GetPokemonMultiCellAnimeDataNo(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg) {
+u32 GetPokemonMultiCellAnimDataNumber(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg) {
     u32 base, dirOffset;
 
     GetPokemonDataIDBase(arcId, species, form, sex, rare, dir, egg, &base, &dirOffset, NULL, NULL, NULL, FALSE);
     return base + dirOffset + POKEGRA_FILE_MULTI_CELL_ANIMS;
 }
 
-u32 GetPokemonBinFileDataNo(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg) {
+u32 GetPokemonBinFileDataNumber(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg) {
     u32 base, dirOffset;
 
     GetPokemonDataIDBase(arcId, species, form, sex, rare, dir, egg, &base, &dirOffset, NULL, NULL, NULL, FALSE);
@@ -184,11 +184,11 @@ u32 GetPokemonBinFileDataNo(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare
 
 void PokeGra_CellCharsToImage(NNSG2dCharacterData *chars, HeapID heapId) {
     u8 *raw = chars->pRawData;
-    u8 *buf = GFL_HeapAllocate(HEAPID_TAIL(heapId), POKEGRA_CHARS_SIZE, TRUE, "pokegra.c", 256);
+    u8 *buf = GFL_HeapAllocate(HEAPID_TAIL(heapId), POKEMON_GRAPHIC_CHARS_SIZE, TRUE, "pokegra.c", 256);
     u32 offset;
     int i;
 
-    MIi_CpuCopyFast(raw, buf, POKEGRA_CHARS_SIZE);
+    MIi_CpuCopyFast(raw, buf, POKEMON_GRAPHIC_CHARS_SIZE);
     offset = 0;
     for (i = 0; i < 8; i++) {
         MIi_CpuCopyFast(buf + offset, raw + i * 0x180, 0x100);
@@ -210,13 +210,13 @@ void PokeGra_CellCharsToImage(NNSG2dCharacterData *chars, HeapID heapId) {
 }
 
 // Puts an image that PokeGra_CellCharsToImage made back as the four OBJs' characters
-static void PokeGra_ImageToCellChars(NNSG2dCharacterData *chars, HeapID heapId) {
+static void PokemonGraphic_ImageToCellChars(NNSG2dCharacterData *chars, HeapID heapId) {
     u8 *raw = chars->pRawData;
-    u8 *buf = GFL_HeapAllocate(HEAPID_TAIL(heapId), POKEGRA_CHARS_SIZE, TRUE, "pokegra.c", 313);
+    u8 *buf = GFL_HeapAllocate(HEAPID_TAIL(heapId), POKEMON_GRAPHIC_CHARS_SIZE, TRUE, "pokegra.c", 313);
     u32 offset;
     int i;
 
-    MIi_CpuCopyFast(raw, buf, POKEGRA_CHARS_SIZE);
+    MIi_CpuCopyFast(raw, buf, POKEMON_GRAPHIC_CHARS_SIZE);
     offset = 0;
     for (i = 0; i < 8; i++) {
         MIi_CpuCopyFast(buf + i * 0x180, raw + offset, 0x100);
@@ -240,7 +240,7 @@ static void PokeGra_ImageToCellChars(NNSG2dCharacterData *chars, HeapID heapId) 
 // Draws Spinda's spots on an image that PokeGra_CellCharsToImage made, each moved by a byte of the personality: its low
 // nibble across and its high nibble down, from -8 to 7 pixels. Only the pixels of the face's colors (1 to 3) are
 // spotted
-static void PokeGra_DrawSpindaSpots(NNSG2dCharacterData *chars, u32 personality) {
+static void PokemonGraphic_DrawSpindaSpots(NNSG2dCharacterData *chars, u32 personality) {
     u8 *raw = chars->pRawData;
     int i, j;
     for (i = 0; i < 4; i++) {
@@ -280,7 +280,7 @@ static void GetPokemonDataIDBase(u32 arcId, int species, int form, u32 sex, BOOL
     }
 
     if (egg) {
-        file = (POKEGRA_EGG + (species == SPECIES_MANAPHY)) * POKEGRA_FILE_COUNT;
+        file = (POKEMON_GRAPHIC_EGG + (species == SPECIES_MANAPHY)) * POKEGRA_FILE_COUNT;
     } else if (form != 0) {
         u32 spriteOffset = PML_PersonalGetParamSingle(species, 0, PERSONAL_FORM_SPRITE_OFFSET);
         u32 paletteForms = PML_PersonalGetParamSingle(species, 0, PERSONAL_PALETTE_FORMS);
@@ -291,10 +291,10 @@ static void GetPokemonDataIDBase(u32 arcId, int species, int form, u32 sex, BOOL
         }
         if (paletteForms) {
             if (formPalette != NULL && form != 0) {
-                *formPalette = POKEGRA_FORM_PALETTES + (spriteOffset + form - 1) * 2 + rare;
+                *formPalette = POKEMON_GRAPHIC_FORM_PALETTES + (spriteOffset + form - 1) * 2 + rare;
             }
         } else if (form != 0) {
-            file = POKEGRA_FORM_FILES + (spriteOffset + form - 1) * POKEGRA_FILE_COUNT;
+            file = POKEMON_GRAPHIC_FORM_FILES + (spriteOffset + form - 1) * POKEGRA_FILE_COUNT;
         }
     } else if (species > SPECIES_EGG + 1) {
         // No sprites for the egg and the bad egg
@@ -333,36 +333,36 @@ u32 GetTrainerSpriteARCID(BOOL back) {
     return ARCID_TRSPRITE_FRONT;
 }
 
-static u32 GetTrSpriteCharacter1DatID(u32 trainerClass, u32 flags) {
-    return GetTrSpriteBaseDatID(trainerClass, flags) * TRGRA_FILE_COUNT + TRGRA_FILE_CHARS_1;
+static u32 GetTrainerSpriteCharacter1DataID(u32 trainerClass, u32 flags) {
+    return GetTrainerSpriteBaseDataID(trainerClass, flags) * TRGRA_FILE_COUNT + TRGRA_FILE_CHARS_1;
 }
 
-u32 GetTrSpriteCharacter2DatID(u32 trainerClass, u32 flags) {
-    return GetTrSpriteBaseDatID(trainerClass, flags) * TRGRA_FILE_COUNT + TRGRA_FILE_CHARS_2;
+u32 GetTrainerSpriteCharacter2DataID(u32 trainerClass, u32 flags) {
+    return GetTrainerSpriteBaseDataID(trainerClass, flags) * TRGRA_FILE_COUNT + TRGRA_FILE_CHARS_2;
 }
 
-u32 GetTrSpritePaletteDatID(u32 trainerClass, u32 flags) {
-    return GetTrSpriteBaseDatID(trainerClass, flags) * TRGRA_FILE_COUNT + TRGRA_FILE_PALETTE;
+u32 GetTrainerSpritePaletteDataID(u32 trainerClass, u32 flags) {
+    return GetTrainerSpriteBaseDataID(trainerClass, flags) * TRGRA_FILE_COUNT + TRGRA_FILE_PALETTE;
 }
 
-u32 GetTrSpriteCellDatID(u32 trainerClass, u32 flags) {
-    return GetTrSpriteBaseDatID(trainerClass, flags) * TRGRA_FILE_COUNT + TRGRA_FILE_CELLS;
+u32 GetTrainerSpriteCellDataID(u32 trainerClass, u32 flags) {
+    return GetTrainerSpriteBaseDataID(trainerClass, flags) * TRGRA_FILE_COUNT + TRGRA_FILE_CELLS;
 }
 
-u32 GetTrSpriteCellAnmDatID(u32 trainerClass, u32 flags) {
-    return GetTrSpriteBaseDatID(trainerClass, flags) * TRGRA_FILE_COUNT + TRGRA_FILE_CELL_ANIMS;
+u32 GetTrainerSpriteCellAnimDataID(u32 trainerClass, u32 flags) {
+    return GetTrainerSpriteBaseDataID(trainerClass, flags) * TRGRA_FILE_COUNT + TRGRA_FILE_CELL_ANIMS;
 }
 
-u32 GetTrSpriteMultiCellDatID(u32 trainerClass, u32 flags) {
-    return GetTrSpriteBaseDatID(trainerClass, flags) * TRGRA_FILE_COUNT + TRGRA_FILE_MULTI_CELLS;
+u32 GetTrainerSpriteMultiCellDataID(u32 trainerClass, u32 flags) {
+    return GetTrainerSpriteBaseDataID(trainerClass, flags) * TRGRA_FILE_COUNT + TRGRA_FILE_MULTI_CELLS;
 }
 
-u32 GetTrSpriteMultiCellAnmDatID(u32 trainerClass, u32 flags) {
-    return GetTrSpriteBaseDatID(trainerClass, flags) * TRGRA_FILE_COUNT + TRGRA_FILE_MULTI_CELL_ANIMS;
+u32 GetTrainerSpriteMultiCellAnimDataID(u32 trainerClass, u32 flags) {
+    return GetTrainerSpriteBaseDataID(trainerClass, flags) * TRGRA_FILE_COUNT + TRGRA_FILE_MULTI_CELL_ANIMS;
 }
 
-u32 GetTrSpriteBinDatID(u32 trainerClass, u32 flags) {
-    return GetTrSpriteBaseDatID(trainerClass, flags) * TRGRA_FILE_COUNT + TRGRA_FILE_BIN;
+u32 GetTrainerSpriteBinDataID(u32 trainerClass, u32 flags) {
+    return GetTrainerSpriteBaseDataID(trainerClass, flags) * TRGRA_FILE_COUNT + TRGRA_FILE_BIN;
 }
 
 void *LoadSingleCellSpindaGraphicsByBoxData(NNSG2dCharacterData **chars, BoxPkm *pkm, u32 dir, HeapID heapId) {
@@ -384,8 +384,8 @@ static void *LoadSingleCellSpindaGraphics(NNSG2dCharacterData **chars, u32 speci
 
     if (species == SPECIES_SPINDA) {
         PokeGra_CellCharsToImage(*chars, heapId);
-        PokeGra_DrawSpindaSpots(*chars, personality);
-        PokeGra_ImageToCellChars(*chars, heapId);
+        PokemonGraphic_DrawSpindaSpots(*chars, personality);
+        PokemonGraphic_ImageToCellChars(*chars, heapId);
     }
     return file;
 }
@@ -464,11 +464,11 @@ ArcTool *MakeTrGraArcHandle(HeapID heapId) {
 }
 
 u32 TrGra_LoadClActPalette(ArcTool *arc, u32 trainerClass, u32 vramType, u16 offset, HeapID heapId) {
-    return ClActSys_LoadPlttRange(arc, GetTrSpritePaletteDatID(trainerClass, 0), vramType, offset, 0, 1, heapId);
+    return ClActSys_LoadPlttRange(arc, GetTrainerSpritePaletteDataID(trainerClass, 0), vramType, offset, 0, 1, heapId);
 }
 
 u32 TrGra_LoadClActChars(ArcTool *arc, u32 trainerClass, u32 vramType, HeapID heapId) {
-    return ClActSys_LoadChars(arc, GetTrSpriteCharacter1DatID(trainerClass, 0), TRUE, vramType, heapId);
+    return ClActSys_LoadChars(arc, GetTrainerSpriteCharacter1DataID(trainerClass, 0), TRUE, vramType, heapId);
 }
 
 u32 TrGra_LoadClActCellAnims(u32 trainerClass, u32 mapping, u32 vramType, HeapID heapId) {
@@ -486,12 +486,12 @@ void TrGra_ReplaceClActCharsAndPalette(ArcTool *arc, u32 trainerClass, u32 chars
     NNSG2dPaletteData *paletteData;
     NNSG2dCharacterData *charData;
 
-    file = GFL_ArcToolReadHeapNew(arc, GetTrSpritePaletteDatID(trainerClass, 0), heapId);
+    file = GFL_ArcToolReadHeapNew(arc, GetTrainerSpritePaletteDataID(trainerClass, 0), heapId);
     NNS_G2dGetUnpackedPaletteData(file, &paletteData);
     ClActSys_ReplacePlttData(palette, paletteData, 1);
     GFL_HeapFree(file);
 
-    file = GFL_G2DIOReadOBJNCGRArc(arc, GetTrSpriteCharacter1DatID(trainerClass, 0), TRUE, &charData, heapId);
+    file = GFL_G2DIOReadOBJNCGRArc(arc, GetTrainerSpriteCharacter1DataID(trainerClass, 0), TRUE, &charData, heapId);
     ClActSys_ReplaceCharData(chars, charData);
     GFL_HeapFree(file);
 }

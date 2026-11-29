@@ -126,8 +126,8 @@ typedef struct {
     u32 seHandle;
     G3DManager *g3dMgr;
     u32 padding14;
-    MCSSSystem *mcssSys;
-    MCSS *mcss;
+    MultiCellSpriteSystem *mcssSys;
+    MULTI_CELL_SPRITE *mcss;
     G3DCamera *camera;
     // Set once the Pokémon's animation has played to its end
     BOOL mcssAnmEnd;

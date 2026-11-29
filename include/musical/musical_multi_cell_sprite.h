@@ -1,9 +1,9 @@
 #ifndef POKEBW2_MUSICAL_MUSICAL_MULTI_CELL_SPRITE_H
 #define POKEBW2_MUSICAL_MUSICAL_MULTI_CELL_SPRITE_H
 
-// Overlay 209's musical_mcss.c: the musical's own copy of MCSS (pml/pml_multi_cell_sprite.h), which draws the Pokémon's
-// multi-cell sprites as 3D quads and reports the cells that mark where props go. Its sprites' files come from the older
-// layout of the Pokémon graphics archive, which its copy of pokegra.c's file functions computes
+// Overlay 209's musical_mcss.c: the musical's own copy of MULTI_CELL_SPRITE (pml/pml_multi_cell_sprite.h), which draws
+// the Pokémon's multi-cell sprites as 3D quads and reports the cells that mark where props go. Its sprites' files come
+// from the older layout of the Pokémon graphics archive, which its copy of pokegra.c's file functions computes
 
 #include "types.h"
 #include "gfl/heap/heap.h"

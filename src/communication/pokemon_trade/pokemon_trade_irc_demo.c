@@ -129,7 +129,7 @@ static void PokemonTradeIrcDemo_Run(PokemonTradeWork *wk) {
     }
     PokemonTradeIrcDemo_Frames(0xfc);
     if (wk->timer == PokemonTradeIrcDemo_Frames(0x267)) {
-        MCSS *shown;
+        MULTI_CELL_SPRITE *shown;
 
         if (wk->recvPkmReturns == 0) {
             shown = wk->mcss[3];

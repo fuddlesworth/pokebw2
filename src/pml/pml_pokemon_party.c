@@ -9,11 +9,11 @@
 // The party: a save block of six Pokémon with their count. The file's name is the ROM's string; the functions' names
 // are swan's
 
-typedef BOOL (*PokePartyMemberFunc)(PartyPkm *pkm);
+typedef BOOL (*PokemonPartyMemberFunction)(PartyPkm *pkm);
 
 static BOOL PML_PkmIsBattleReady(PartyPkm *pkm);
 static BOOL PML_PkmIsEgg(PartyPkm *pkm);
-static int PokeParty_FindMemberCore(PokeParty *party, PokePartyMemberFunc func);
+static int PokemonParty_FindMemberCore(PokeParty *party, PokemonPartyMemberFunction func);
 
 u32 PokeParty_GetSaveDataSize(void) {
     return sizeof(PokeParty);
@@ -138,12 +138,12 @@ int countSanityEggsInParty(PokeParty *party) {
 
 // The first Pokémon that can battle, or the party's count if none can
 u32 PokeParty_GetFirstBattleReady(PokeParty *party) {
-    return PokeParty_FindMemberCore(party, PML_PkmIsBattleReady);
+    return PokemonParty_FindMemberCore(party, PML_PkmIsBattleReady);
 }
 
 // The first Pokémon that is not an egg, or the party's count if all are
 u32 isEggInParty(PokeParty *party) {
-    return PokeParty_FindMemberCore(party, PML_PkmIsEgg);
+    return PokemonParty_FindMemberCore(party, PML_PkmIsEgg);
 }
 
 PartyPkm *PokeParty_GetPkm(PokeParty *party, u32 index) {
@@ -268,7 +268,7 @@ static BOOL PML_PkmIsEgg(PartyPkm *pkm) {
 }
 
 // The first Pokémon for which func returns TRUE, or the party's count
-static int PokeParty_FindMemberCore(PokeParty *party, PokePartyMemberFunc func) {
+static int PokemonParty_FindMemberCore(PokeParty *party, PokemonPartyMemberFunction func) {
     int i;
     int count = PokeParty_GetPkmCount(party);
 

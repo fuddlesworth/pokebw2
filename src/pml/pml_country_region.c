@@ -11,7 +11,7 @@ typedef struct {
     // Which country's place data, 18 for the world
     u8 placeDataId;
     // The message file with the names of the regions
-    u16 msgFileId;
+    u16 messageFileId;
     const u8 *regionOrder;
     u8 regionCount;
     // The highest region number. Sweden's regions skip a number
@@ -160,7 +160,7 @@ u32 fetchFileNumOfDividedCountry(u32 country) {
 
 u32 getFileNumForSubdividedRegion(u32 index) {
     if (index < NELEMS(sSubdividedCountries)) {
-        return sSubdividedCountries[index].msgFileId;
+        return sSubdividedCountries[index].messageFileId;
     }
     return 0x1b6;
 }

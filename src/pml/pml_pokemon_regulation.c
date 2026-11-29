@@ -19,26 +19,26 @@
 // poke_regulation.c, which the ROM names: checks of Pokémon and parties against a regulation, and the regulation's
 // rules as text. Names are not swan's, except PML_PkmIsLegendNational.
 
-#define PRINT_MSG_RULE_COUNT 6
-#define PRINT_MSG_STRBUF_SIZE 64
+#define PRINT_MESSAGE_RULE_COUNT 6
+#define PRINT_MESSAGE_STRING_BUFFER_SIZE 64
 
-typedef StrBuf *(*PrintMsgValueFunc)(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMsg,
-                                     StrBuf *temp, HeapID heapId);
+typedef StrBuf *(*PrintMessageValueFunction)(const Regulation *regulation, WordSet *wordset,
+                                             RegulationPrintMsg *printMessage, StrBuf *temp, HeapID heapId);
 
 static u32 checkPokemon(Regulation *regulation, PartyPkm *pkm);
 static BOOL checkPokemonFlags(Regulation *regulation, PartyPkm *pkm, u32 *flags);
 static u32 getLevel(Regulation *regulation, u32 level);
-static StrBuf *makeCountText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMsg, StrBuf *temp,
-                             HeapID heapId);
-static StrBuf *makeLevelText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMsg, StrBuf *temp,
-                             HeapID heapId);
-static StrBuf *makeSpecialPokemonText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMsg,
+static StrBuf *makeCountText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMessage,
+                             StrBuf *temp, HeapID heapId);
+static StrBuf *makeLevelText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMessage,
+                             StrBuf *temp, HeapID heapId);
+static StrBuf *makeSpecialPokemonText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMessage,
                                       StrBuf *temp, HeapID heapId);
-static StrBuf *makeSamePokemonText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMsg,
+static StrBuf *makeSamePokemonText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMessage,
                                    StrBuf *temp, HeapID heapId);
-static StrBuf *makeSameItemsText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMsg,
+static StrBuf *makeSameItemsText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMessage,
                                  StrBuf *temp, HeapID heapId);
-static StrBuf *makeLauncherText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMsg,
+static StrBuf *makeLauncherText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMessage,
                                 StrBuf *temp, HeapID heapId);
 static BOOL checkPicked(Regulation *regulation, PokeParty *party, const u8 *picked, u8 *out, u32 *flags);
 static BOOL nextOrder(u8 *order);
@@ -55,7 +55,7 @@ static const u16 sExtraRuleMoves[] = {
     MOVE_TRANSFORM,
 };
 
-static const PrintMsgValueFunc sPrintMsgValueFuncs[PRINT_MSG_RULE_COUNT] = {
+static const PrintMessageValueFunction sPrintMessageValueFuncs[PRINT_MESSAGE_RULE_COUNT] = {
     makeCountText, makeLevelText, makeSpecialPokemonText, makeSamePokemonText, makeSameItemsText, makeLauncherText,
 };
 
@@ -415,8 +415,8 @@ void PokeRegulation_Load(u32 fileId, Regulation *regulation) {
     GFL_ArcSysRead(regulation, ARCID_REGULATION, fileId);
 }
 
-static StrBuf *makeCountText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMsg, StrBuf *temp,
-                             HeapID heapId) {
+static StrBuf *makeCountText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMessage,
+                             StrBuf *temp, HeapID heapId) {
     StrBuf *strbuf;
     u32 messageId;
 
@@ -431,14 +431,14 @@ static StrBuf *makeCountText(const Regulation *regulation, WordSet *wordset, Reg
     }
     WordSetNumber(wordset, 0, regulation->minCount, 1, 0, TRUE);
     WordSetNumber(wordset, 1, regulation->maxCount, 1, 0, TRUE);
-    strbuf = GFL_StrBufCreate(PRINT_MSG_STRBUF_SIZE, heapId);
-    GFL_MsgDataLoadStrbuf(printMsg->msgData, messageId, temp);
+    strbuf = GFL_StrBufCreate(PRINT_MESSAGE_STRING_BUFFER_SIZE, heapId);
+    GFL_MsgDataLoadStrbuf(printMessage->msgData, messageId, temp);
     GFL_WordSetFormatStrbuf(wordset, strbuf, temp);
     return strbuf;
 }
 
-static StrBuf *makeLevelText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMsg, StrBuf *temp,
-                             HeapID heapId) {
+static StrBuf *makeLevelText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMessage,
+                             StrBuf *temp, HeapID heapId) {
     StrBuf *strbuf;
     u32 messageId;
 
@@ -458,13 +458,13 @@ static StrBuf *makeLevelText(const Regulation *regulation, WordSet *wordset, Reg
         messageId = PokeRegulation_Text_NoRestrictions;
     }
     WordSetNumber(wordset, 0, regulation->level, 3, 0, TRUE);
-    strbuf = GFL_StrBufCreate(PRINT_MSG_STRBUF_SIZE, heapId);
-    GFL_MsgDataLoadStrbuf(printMsg->msgData, messageId, temp);
+    strbuf = GFL_StrBufCreate(PRINT_MESSAGE_STRING_BUFFER_SIZE, heapId);
+    GFL_MsgDataLoadStrbuf(printMessage->msgData, messageId, temp);
     GFL_WordSetFormatStrbuf(wordset, strbuf, temp);
     return strbuf;
 }
 
-static StrBuf *makeSpecialPokemonText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMsg,
+static StrBuf *makeSpecialPokemonText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMessage,
                                       StrBuf *temp, HeapID heapId) {
     int i;
     u32 messageId;
@@ -479,10 +479,10 @@ static StrBuf *makeSpecialPokemonText(const Regulation *regulation, WordSet *wor
     } else {
         messageId = PokeRegulation_Text_Banned;
     }
-    return GFL_MsgDataLoadStrbufNew(printMsg->msgData, messageId);
+    return GFL_MsgDataLoadStrbufNew(printMessage->msgData, messageId);
 }
 
-static StrBuf *makeSamePokemonText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMsg,
+static StrBuf *makeSamePokemonText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMessage,
                                    StrBuf *temp, HeapID heapId) {
     u32 messageId;
 
@@ -491,10 +491,10 @@ static StrBuf *makeSamePokemonText(const Regulation *regulation, WordSet *wordse
     } else {
         messageId = PokeRegulation_Text_Banned_2;
     }
-    return GFL_MsgDataLoadStrbufNew(printMsg->msgData, messageId);
+    return GFL_MsgDataLoadStrbufNew(printMessage->msgData, messageId);
 }
 
-static StrBuf *makeSameItemsText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMsg,
+static StrBuf *makeSameItemsText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMessage,
                                  StrBuf *temp, HeapID heapId) {
     u32 messageId;
 
@@ -503,54 +503,55 @@ static StrBuf *makeSameItemsText(const Regulation *regulation, WordSet *wordset,
     } else {
         messageId = PokeRegulation_Text_Banned_3;
     }
-    return GFL_MsgDataLoadStrbufNew(printMsg->msgData, messageId);
+    return GFL_MsgDataLoadStrbufNew(printMessage->msgData, messageId);
 }
 
-static StrBuf *makeLauncherText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMsg,
+static StrBuf *makeLauncherText(const Regulation *regulation, WordSet *wordset, RegulationPrintMsg *printMessage,
                                 StrBuf *temp, HeapID heapId) {
     u32 messageId;
 
-    if (printMsg->launcher == 1) {
+    if (printMessage->launcher == 1) {
         messageId = PokeRegulation_Text_On;
-    } else if (printMsg->launcher == 0) {
+    } else if (printMessage->launcher == 0) {
         messageId = PokeRegulation_Text_Off;
     } else {
         messageId = PokeRegulation_Text_On;
     }
-    return GFL_MsgDataLoadStrbufNew(printMsg->msgData, messageId);
+    return GFL_MsgDataLoadStrbufNew(printMessage->msgData, messageId);
 }
 
 RegulationPrintMsg *PokeRegulation_CreatePrintMsg(Regulation *regulation, WordSet *wordset, HeapID heapId,
                                                   BOOL launcher) {
-    RegulationPrintMsg *printMsg = GFL_HeapAllocate(heapId, sizeof(RegulationPrintMsg), TRUE, "poke_regulation.c", 871);
+    RegulationPrintMsg *printMessage =
+        GFL_HeapAllocate(heapId, sizeof(RegulationPrintMsg), TRUE, "poke_regulation.c", 871);
     StrBuf *temp;
     int i;
 
-    printMsg->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKE_REGULATION, heapId);
-    temp = GFL_StrBufCreate(PRINT_MSG_STRBUF_SIZE, heapId);
+    printMessage->msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKE_REGULATION, heapId);
+    temp = GFL_StrBufCreate(PRINT_MESSAGE_STRING_BUFFER_SIZE, heapId);
     // A regulation with 2 leaves the Wonder Launcher to the players
     if (regulation->launcher == 2) {
-        printMsg->launcher = launcher;
+        printMessage->launcher = launcher;
     } else {
-        printMsg->launcher = regulation->launcher;
+        printMessage->launcher = regulation->launcher;
     }
-    for (i = 0; i < PRINT_MSG_RULE_COUNT; i++) {
-        printMsg->rule[i] = GFL_MsgDataLoadStrbufNew(printMsg->msgData, PokeRegulation_Text_NoPokemon + i);
-        printMsg->value[i] = sPrintMsgValueFuncs[i](regulation, wordset, printMsg, temp, heapId);
+    for (i = 0; i < PRINT_MESSAGE_RULE_COUNT; i++) {
+        printMessage->rule[i] = GFL_MsgDataLoadStrbufNew(printMessage->msgData, PokeRegulation_Text_NoPokemon + i);
+        printMessage->value[i] = sPrintMessageValueFuncs[i](regulation, wordset, printMessage, temp, heapId);
     }
     GFL_StrBufFree(temp);
-    return printMsg;
+    return printMessage;
 }
 
-void PokeRegulation_FreePrintMsg(RegulationPrintMsg *printMsg) {
+void PokeRegulation_FreePrintMsg(RegulationPrintMsg *printMessage) {
     int i;
 
-    for (i = 0; i < PRINT_MSG_RULE_COUNT; i++) {
-        GFL_StrBufFree(printMsg->rule[i]);
-        GFL_StrBufFree(printMsg->value[i]);
+    for (i = 0; i < PRINT_MESSAGE_RULE_COUNT; i++) {
+        GFL_StrBufFree(printMessage->rule[i]);
+        GFL_StrBufFree(printMessage->value[i]);
     }
-    GFL_MsgDataFree(printMsg->msgData);
-    GFL_HeapFree(printMsg);
+    GFL_MsgDataFree(printMessage->msgData);
+    GFL_HeapFree(printMessage);
 }
 
 BOOL PokeRegulation_PickTeam(Regulation *regulation, PokeParty *party, u8 *picked) {

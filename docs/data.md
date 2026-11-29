@@ -410,7 +410,7 @@ original 4-bit color indices, while `normal.pal` and `shiny.pal` are the palette
 colors in the JASC `.pal` file; the PNG palette is for viewing in an image editor. The game assembles characters
 into sprites using the adjacent `*_cells.ncer` and `*_animations.nanr.lz11` Nitro resources, so a raw PNG sheet can look
 fragmented. Those resources are preserved as separate source files and can be replaced with edited Nitro data, or
-with their JSON: `tools/data/nitro_cells.py edit FILE` replaces a cell, animation, multi-cell or MCSS file
+with their JSON: `tools/data/nitro_cells.py edit FILE` replaces a cell, animation, multi-cell or MULTI_CELL_SPRITE file
 (`*_info.bin`, `MCSSBin` in `src/pml/pml_multi_cell_sprite.c`, whose quads place each part of `front.png`) with JSON that packs back
 to it byte for byte, `front_cells.ncer.json`, and the packer packs it from there; an unchanged one keeps the game's
 bytes and compression. The files stay the sources, since their JSON is about thirty times their size.

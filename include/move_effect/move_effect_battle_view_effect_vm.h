@@ -258,7 +258,7 @@ enum {
 // Cry handle slots; the first slot is reused once every slot is busy.
 #define EFFECT_VM_VOICE_CAPACITY 6
 
-// CmdMcssSetMode handles this option itself instead of passing it to MCSS.
+// CmdMcssSetMode handles this option itself instead of passing it to MULTI_CELL_SPRITE.
 enum {
     EFFECT_VM_MULTI_CELL_SPRITE_VANISH_RESTORE_ALL = 5,
 };

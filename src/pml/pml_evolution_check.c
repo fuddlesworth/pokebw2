@@ -19,7 +19,7 @@
 #define EVO_FRIENDSHIP 220
 
 static void getEvolutionInfoFile(u16 species, Evolution *dest);
-static BOOL CheckPokeMoveLearned(PartyPkm *pkm, u16 move);
+static BOOL CheckPokemonMoveLearned(PartyPkm *pkm, u16 move);
 
 // The zones of the level-up methods that take a place. No species uses the fourth list's method, 28
 static u16 EVOLVE_ICEROCK_ZONES[] = { ZONE_TWIST_MOUNTAIN_6 };
@@ -146,7 +146,7 @@ u16 CheckEvolveSpecies(PokeParty *party, PartyPkm *pkm, u32 mode, u32 param, u8 
                 }
                 break;
             case EVO_METHOD_KNOWS_MOVE:
-                if (CheckPokeMoveLearned(pkm, evo[i].param) == TRUE) {
+                if (CheckPokemonMoveLearned(pkm, evo[i].param) == TRUE) {
                     result = evo[i].species;
                 }
                 break;
@@ -283,7 +283,7 @@ static void getEvolutionInfoFile(u16 species, Evolution *dest) {
     GFL_ArcSysRead(dest, ARCID_EVOLUTIONS, species);
 }
 
-static BOOL CheckPokeMoveLearned(PartyPkm *pkm, u16 move) {
+static BOOL CheckPokemonMoveLearned(PartyPkm *pkm, u16 move) {
     BOOL learned = FALSE;
     int i;
 

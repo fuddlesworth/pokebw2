@@ -21,7 +21,7 @@ void PokemonTradeIrcDemo_SetTimer(PokemonTradeWork *wk, int timer);
 // Frees the effects and goes on to the save
 void PokemonTradeIrcDemo_Finish(PokemonTradeWork *wk);
 // Shows a sprite still, in front of the scene
-void PokemonTradeIrcDemo_ShowSprite(MCSS *mcss, PokemonTradeWork *wk);
+void PokemonTradeIrcDemo_ShowSprite(MULTI_CELL_SPRITE *mcss, PokemonTradeWork *wk);
 // Plays the voice of the other machine's Pokémon and makes a sprite hop or bounce where it is
 void PokemonTradeIrcDemo_StartMove(PokemonTradeWork *wk, int index);
 

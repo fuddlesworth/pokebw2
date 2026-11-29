@@ -1,7 +1,7 @@
 # Cells and animations as JSON
 
 The game's animated 2D graphics are NitroSystem files: cells, cell animations, multi-cells and multi-cell animations,
-and for the Pokémon's battle sprites an MCSS file that says how to draw each cell. `tools/data/nitro_cells.py` reads each
+and for the Pokémon's battle sprites an MULTI_CELL_SPRITE file that says how to draw each cell. `tools/data/nitro_cells.py` reads each
 of them as JSON and writes it back byte for byte; this page describes that JSON. The Nitro files stay the sources under
 `res/`, since their JSON is about thirty times their size: to edit one, replace it with its JSON, and the build packs it
 from there.
@@ -28,7 +28,7 @@ byte. The trainers' `mcss.bin` has another layout, which this doesn't read.
 ## How a battle sprite is drawn
 
 Each Pokémon's front and back sprite is a puppet: parts of one image, `front.png` or `back.png`, each moved by its own
-animation. MCSS (`src/pml/pml_multi_cell_sprite.c`) draws it each frame through four files, from the outside in:
+animation. MULTI_CELL_SPRITE (`src/pml/pml_multi_cell_sprite.c`) draws it each frame through four files, from the outside in:
 
 ```
 front_multi_animations.nmar   which pose to show, and for how long
@@ -40,12 +40,12 @@ front_multi_cells.nmcr        a pose: its parts, each a cell animation sequence 
 front_animations.nanr.lz11    a part's motion: frames of a cell, moved, rotated and scaled
         │  frame content "index" = a cell
         ▼
-front_info.bin (MCSS)         a cell: the quad of the image that it draws
+front_info.bin (MULTI_CELL_SPRITE)         a cell: the quad of the image that it draws
 ```
 
 `front_cells.ncer` has the same cells as OAMs, NitroSystem's sprite tiles. NitroSystem's multi-cell animation needs it,
-but MCSS draws each cell from the MCSS file's quads, not from the OAMs, so a part's shape is its quad. The trainers' and
-the menus' animated graphics have no MCSS file: they are drawn from their cells' OAMs.
+but MULTI_CELL_SPRITE draws each cell from the MULTI_CELL_SPRITE file's quads, not from the OAMs, so a part's shape is its quad. The trainers' and
+the menus' animated graphics have no MULTI_CELL_SPRITE file: they are drawn from their cells' OAMs.
 
 Bulbasaur's front sprite, for example: its multi-cell animation has one sequence of four frames, 72, 72, 72 and 90 frames
 long, showing multi-cell 0 three times and then multi-cell 1. Each multi-cell has ten nodes, one per part (head, legs,
@@ -65,10 +65,10 @@ feet, body, the bulb), and each node plays a sequence of the cell animations, wh
 | Unit | Meaning |
 | --- | --- |
 | pixels | positions and sizes in the Nitro files |
-| 4096ths of a pixel | everything in an MCSS file: 4096 is one pixel, so `131072` is 32 pixels |
+| 4096ths of a pixel | everything in an MULTI_CELL_SPRITE file: 4096 is one pixel, so `131072` is 32 pixels |
 | 4096ths | a scale: 4096 is 1.0, 2048 half size, 8192 double |
 | 65536ths of a turn | a rotation: 16384 is a quarter turn |
-| frames | a duration, in the game's 60 frames a second, which MCSS can slow down or speed up |
+| frames | a duration, in the game's 60 frames a second, which MULTI_CELL_SPRITE can slow down or speed up |
 
 ## Cells (`.ncer`)
 
@@ -189,9 +189,9 @@ slot share it. A new or edited frame needs no slot.
 | `play_mode` | `"reset"` (the cell animation starts again when the multi-cell is shown) or `"continue"` |
 | `flags` | The node's attribute bits 4 to 7, left out when 0x20, which NitroSystem's converter set in every node |
 
-## MCSS files (`*_info.bin`)
+## MULTI_CELL_SPRITE files (`*_info.bin`)
 
-The quads that MCSS draws for each cell, and which nodes keep moving while the idle animation stops the others
+The quads that MULTI_CELL_SPRITE draws for each cell, and which nodes keep moving while the idle animation stops the others
 (`MCSSBin` in `src/pml/pml_multi_cell_sprite.c`). All values are in 4096ths of a pixel.
 
 ```json
@@ -223,7 +223,7 @@ The quads that MCSS draws for each cell, and which nodes keep moving while the i
 
 The image is 256×128 pixels, so `s` and `t` stay below 1048576 and 524288.
 
-## The musical's MCSS files (`musical/*_info.bin`)
+## The musical's MULTI_CELL_SPRITE files (`musical/*_info.bin`)
 
 The Pokémon Musical's older sprites (`MusicalMcssBin` in `musical/musical_multi_cell_sprite.c`): each cell's quads as above, the
 marker cells it carries, which aren't drawn but tell the musical where to put the props, and the markers.
@@ -240,7 +240,7 @@ marker cells it carries, which aren't drawn but tell the musical where to put th
 - An `index` must name something that exists: a cell (and its quad) for a cell animation, a multi-cell for a multi-cell
   animation. A node's `sequence` must be a sequence of the cell animations, and `cell_animation` below its multi-cell's
   `cell_animations`.
-- MCSS indexes the MCSS file's cells by the same numbers as the `.ncer`'s cells, and every Pokémon's two files have
+- MULTI_CELL_SPRITE indexes the MULTI_CELL_SPRITE file's cells by the same numbers as the `.ncer`'s cells, and every Pokémon's two files have
   the same number of cells, so a cell added to one belongs in the other.
 - A quad must stay inside the 256×128 image; changing what a part looks like means drawing it in the PNG and pointing
   the quad at it.

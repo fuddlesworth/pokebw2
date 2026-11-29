@@ -17,7 +17,7 @@
 // The first ID of the Battle Institute's and similar facilities' trainers, whose records and messages are kept apart
 #define TRAINER_ID_BATTLE_INST_START 0x500
 
-// A flag of GetTrSpriteBaseDatID: the back sprite rather than the front one
+// A flag of GetTrainerSpriteBaseDataID: the back sprite rather than the front one
 #define TRAINER_SPRITE_BACK 1
 
 // The number of classes with a battle BGM or pedestal of their own, and what GetTrainerClassSpecialId returns for
@@ -43,7 +43,7 @@ typedef enum {
     TRAINER_PARAM_PARTY_KIND,
     TRAINER_PARAM_CLASS,
     TRAINER_PARAM_BATTLE_STYLE,
-    TRAINER_PARAM_POKE_COUNT,
+    TRAINER_PARAM_POKEMON_COUNT,
     TRAINER_PARAM_ITEM_1,
     TRAINER_PARAM_ITEM_2,
     TRAINER_PARAM_ITEM_3,
@@ -64,23 +64,23 @@ typedef struct {
     u16 level;
     u16 species;
     u16 form;
-} TrainerPoke;
+} TrainerPokemon;
 
 typedef struct {
-    TrainerPoke base;
+    TrainerPokemon base;
     u16 moves[4];
-} TrainerPokeMoves;
+} TrainerPokemonMoves;
 
 typedef struct {
-    TrainerPoke base;
+    TrainerPokemon base;
     u16 item;
-} TrainerPokeItem;
+} TrainerPokemonItem;
 
 typedef struct {
-    TrainerPoke base;
+    TrainerPokemon base;
     u16 item;
     u16 moves[4];
-} TrainerPokeItemMoves;
+} TrainerPokemonItemMoves;
 
 // A field of a trainer's record (TRAINER_PARAM_*)
 u32 TrainerData_GetParam(int trainerId, TrainerDataParam param);
@@ -91,7 +91,7 @@ void TrainerMsg_Load(int trainerId, u32 msgId, StrBuf *strbuf, HeapID heapId);
 // 0 for a male class, 1 for a female one
 u8 TrainerClass_GetSex(u32 trainerClass);
 // The class's sprite in ARCID_TRSPRITE_FRONT, or with TRAINER_SPRITE_BACK in flags in ARCID_TRSPRITE_BACK
-u8 GetTrSpriteBaseDatID(u32 trainerClass, u32 flags);
+u8 GetTrainerSpriteBaseDataID(u32 trainerClass, u32 flags);
 // The BGM played when the class's trainers spot the player
 u16 GetTrainerClassEyeBGMID(u32 trainerClass);
 // The class's index among the classes with a battle BGM or pedestal of their own, or TRAINER_CLASS_SPECIAL_COUNT

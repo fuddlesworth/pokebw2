@@ -296,8 +296,8 @@ struct PokemonTradeWork {
     PokeParty *party;
     // The scene's camera
     G3DCamera *sceneCamera;
-    MCSSSystem *mcssSys;
-    MCSS *mcss[4];
+    MultiCellSpriteSystem *mcssSys;
+    MULTI_CELL_SPRITE *mcss[4];
     // Set once the demo's first sprite has finished its animation, which the wait-demo states wait for
     u32 demoAnimDone;
     u32 unk858;

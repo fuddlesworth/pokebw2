@@ -1,6 +1,6 @@
 // The ROM names this file btlv_mcss.c.
-// The battle view's Pokémon sprites, drawn by MCSS. The name is the ROM's string, from GFL_HeapAllocate's asserts. The
-// names are ours; swan has none for this file
+// The battle view's Pokémon sprites, drawn by MULTI_CELL_SPRITE. The name is the ROM's string, from GFL_HeapAllocate's
+// asserts. The names are ours; swan has none for this file
 
 #include "battle/view/view_multi_cell_sprite.h"
 #include "types.h"
@@ -37,36 +37,36 @@ typedef struct {
 
 // A sprite, 0x5c bytes
 typedef struct {
-    MCSS *mcss;          // 0x00
-    MCSSLoadInfo info;   // 0x04
-    TCB *idleTask;       // 0x28  BtlvMcss_IdleTask, the idle animation
-    BtlvMcssMon mon;     // 0x2c
-    u32 ball;            // 0x3c
-    u32 flags;           // 0x40  BTLV_MCSS_FLAG_*
-    BOOL animSet;        // 0x44  an animation was set and hasn't ended
-    s32 pos;             // 0x48  0xff for none
-    u32 flipVLocked : 1; // 0x4c  the flipV flag is locked
-    u32 statusAnim : 1;  //       a status condition's animation runs
-    u32 flat : 1;        //       BtlvMcss.flat when added
-    u32 idleCount : 2;   //       the chance of an idle animation when the animation ends goes up as it counts down
-    u32 hidden : 1;      //       hidden by BtlvMcss_SetVanish's mode 3, shown back by mode 4
-    u32 moved : 1;       //       BtlvMcss_ResetPosition put the sprite back
-    u32 fadeDone : 1;    //       the palette fade has ended
-    u32 fading : 1;      //       BtlvMcss_StartPaletteFade started a palette fade
-    u32 changed : 1;     //       BtlvMcss_ChangePokemon changed the Pokémon
-    u32 vanished : 1;    //       saved by BtlvMcss_SaveVanish
-    u32 animEnded : 1;   //       restart the animation next frame
-    u32 shadow : 1;      //       BtlvMcss.shadows when added
-    s32 statusEvy;       // 0x50  the status condition's palette blend, swinging between 0 and 12
-    s32 statusEvyStep;   // 0x54
-    s32 statusTimer;     // 0x58  frames until the next step
+    MULTI_CELL_SPRITE *mcss; // 0x00
+    MCSSLoadInfo info;       // 0x04
+    TCB *idleTask;           // 0x28  BtlvMcss_IdleTask, the idle animation
+    BtlvMcssMon mon;         // 0x2c
+    u32 ball;                // 0x3c
+    u32 flags;               // 0x40  BTLV_MCSS_FLAG_*
+    BOOL animSet;            // 0x44  an animation was set and hasn't ended
+    s32 pos;                 // 0x48  0xff for none
+    u32 flipVLocked : 1;     // 0x4c  the flipV flag is locked
+    u32 statusAnim : 1;      //       a status condition's animation runs
+    u32 flat : 1;            //       BtlvMcss.flat when added
+    u32 idleCount : 2;       //       the chance of an idle animation when the animation ends goes up as it counts down
+    u32 hidden : 1;          //       hidden by BtlvMcss_SetVanish's mode 3, shown back by mode 4
+    u32 moved : 1;           //       BtlvMcss_ResetPosition put the sprite back
+    u32 fadeDone : 1;        //       the palette fade has ended
+    u32 fading : 1;          //       BtlvMcss_StartPaletteFade started a palette fade
+    u32 changed : 1;         //       BtlvMcss_ChangePokemon changed the Pokémon
+    u32 vanished : 1;        //       saved by BtlvMcss_SaveVanish
+    u32 animEnded : 1;       //       restart the animation next frame
+    u32 shadow : 1;          //       BtlvMcss.shadows when added
+    s32 statusEvy;           // 0x50  the status condition's palette blend, swinging between 0 and 12
+    s32 statusEvyStep;       // 0x54
+    s32 statusTimer;         // 0x58  frames until the next step
 } BtlvMcssEntry;
 
 // The sprites' work, 0x5b4 bytes. Each kind of task keeps a mask of the positions it runs on, and a counter by position
 // that a new task of the kind bumps, so that an older task on the position stops
 struct BtlvMcss {
     TCBManager *tcbMgr;                       // 0x000
-    MCSSSystem *mcssSys;                      // 0x004
+    MultiCellSpriteSystem *mcssSys;           // 0x004
     BtlvMcssEntry entries[BTLV_MCSS_POS_MAX]; // 0x008  slots, found by their pos
     u32 triple : 1;                           // 0x510
     u32 rotation : 1;                         //

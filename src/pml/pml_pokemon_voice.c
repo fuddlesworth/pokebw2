@@ -15,19 +15,19 @@
 // wave output, with a second channel for the chorus. Handle 0 has a buffer of its own; PokeVoice_AllocMulti gives
 // two more handles theirs. The name is the ROM's string.
 
-#define POKE_VOICE_HANDLE_MAX 3
-#define POKE_VOICE_BUFFER_SIZE 0x5c30
-// The last species number that has a cry; the numbers from POKE_VOICE_DIRECT_MIN are cries played by their number
-#define POKE_VOICE_SPECIES_MAX 684
-#define POKE_VOICE_DIRECT_MIN 652
-#define POKE_VOICE_DEFAULT_RATE 13379
-#define POKE_VOICE_DEFAULT_SPEED 25825
-#define POKE_VOICE_PAN_CENTER 64
-#define POKE_VOICE_VOLUME_MAX 127
+#define POKEMON_VOICE_HANDLE_MAX 3
+#define POKEMON_VOICE_BUFFER_SIZE 0x5c30
+// The last species number that has a cry; the numbers from POKEMON_VOICE_DIRECT_MIN are cries played by their number
+#define POKEMON_VOICE_SPECIES_MAX 684
+#define POKEMON_VOICE_DIRECT_MIN 652
+#define POKEMON_VOICE_DEFAULT_RATE 13379
+#define POKEMON_VOICE_DEFAULT_SPEED 25825
+#define POKEMON_VOICE_PAN_CENTER 64
+#define POKEMON_VOICE_VOLUME_MAX 127
 // The volume of a Chatot's recording, whose sample rate is its count of samples
 #define CHATTER_VOLUME 120
 // The archive with each cry's data
-#define ARCID_POKE_VOICE_DATA 191
+#define ARCID_POKEMON_VOICE_DATA 191
 
 typedef struct {
     BOOL playing;
@@ -47,17 +47,17 @@ typedef struct {
     BOOL chorus;
     // Whether buffer is from the heap
     BOOL allocated;
-} PokeVoiceEntry;
+} PokemonVoiceEntry;
 
 typedef struct {
     u16 unk0;
-    PokeVoiceEntry entries[POKE_VOICE_HANDLE_MAX];
+    PokemonVoiceEntry entries[POKEMON_VOICE_HANDLE_MAX];
     u16 nextHandle;
     u16 handleCount;
     PokeVoiceGetResIDFunc getResID;
     PokeVoiceGetWaveInfoFunc getWaveInfo;
     u8 masterVolume;
-} PokeVoiceSystem;
+} PokemonVoiceSystem;
 
 // NitroSDK's SNDWaveData
 typedef struct {
@@ -67,43 +67,43 @@ typedef struct {
     u16 timer;
     u16 loopStart;
     u32 loopLength;
-} PokeVoiceWaveData;
+} PokemonVoiceWaveData;
 
 // A cry's entry in the data archive
 typedef struct {
     u16 unk0;
     u16 volume;
-} PokeVoiceData;
+} PokemonVoiceData;
 
 typedef struct {
     u16 channel;
     u16 chorusChannel;
-} PokeVoiceChannels;
+} PokemonVoiceChannels;
 
 // The wave archive of a form's cry
 typedef struct {
     u16 species;
     u16 form;
     u16 waveArc;
-} PokeVoiceFormEntry;
+} PokemonVoiceFormEntry;
 
-static u8 PokeVoice_CalcVolume(u8 volume);
-static u32 PokeVoice_AcquireHandle(void);
-static void PokeVoice_Reset(PokeVoiceEntry *entry);
-static void PokeVoice_ResetEx(PokeVoiceEntry *entry);
-static BOOL PokeVoice_LoadWaveArc(PokeVoiceEntry *entry, u32 waveArc);
-static BOOL PokeVoice_StartPlaybackCore(PokeVoiceEntry *entry);
-static void PokeVoice_ReleaseCore(PokeVoiceEntry *entry);
-static void PokeVoice_ReverseSamples(u8 *samples, u32 size);
+static u8 PokemonVoice_CalculationVolume(u8 volume);
+static u32 PokemonVoice_AcquireHandle(void);
+static void PokemonVoice_Reset(PokemonVoiceEntry *entry);
+static void PokemonVoice_ResetEx(PokemonVoiceEntry *entry);
+static BOOL PokemonVoice_LoadWaveArc(PokemonVoiceEntry *entry, u32 waveArc);
+static BOOL PokemonVoice_StartPlaybackCore(PokemonVoiceEntry *entry);
+static void PokemonVoice_ReleaseCore(PokemonVoiceEntry *entry);
+static void PokemonVoice_ReverseSamples(u8 *samples, u32 size);
 
-static const PokeVoiceChannels POKE_VOICE_DEFAULT_CHANNEL_LIST[POKE_VOICE_HANDLE_MAX] = {
+static const PokemonVoiceChannels POKEMON_VOICE_DEFAULT_CHANNEL_LIST[POKEMON_VOICE_HANDLE_MAX] = {
     { 15, 14 },
     { 13, 12 },
     { 11, 10 },
 };
 
 // clang-format off
-static const PokeVoiceFormEntry POKE_VOICE_EXTRA_ENTRIES[] = {
+static const PokemonVoiceFormEntry POKEMON_VOICE_EXTRA_ENTRIES[] = {
     { SPECIES_SHAYMIN, 1, 685 },
     { SPECIES_KYUREM, 1, 686 },
     { SPECIES_KYUREM, 2, 687 },
@@ -114,21 +114,21 @@ static const PokeVoiceFormEntry POKE_VOICE_EXTRA_ENTRIES[] = {
 
 // clang-format on
 
-static PokeVoiceSystem sSystem;
-static u8 sBuffer[POKE_VOICE_BUFFER_SIZE];
+static PokemonVoiceSystem sSystem;
+static u8 sBuffer[POKEMON_VOICE_BUFFER_SIZE];
 
 void PokeVoice_Init(u16 a0, PokeVoiceGetResIDFunc getResID, PokeVoiceGetWaveInfoFunc getWaveInfo) {
-    PokeVoiceEntry *entry;
+    PokemonVoiceEntry *entry;
     int i;
 
     sSystem.unk0 = a0;
-    sSystem.masterVolume = POKE_VOICE_VOLUME_MAX;
-    for (i = 0; i < POKE_VOICE_HANDLE_MAX; i++) {
+    sSystem.masterVolume = POKEMON_VOICE_VOLUME_MAX;
+    for (i = 0; i < POKEMON_VOICE_HANDLE_MAX; i++) {
         entry = &sSystem.entries[i];
         entry->playing = FALSE;
-        entry->channel = POKE_VOICE_DEFAULT_CHANNEL_LIST[i].channel;
-        entry->chorusChannel = POKE_VOICE_DEFAULT_CHANNEL_LIST[i].chorusChannel;
-        PokeVoice_ResetEx(entry);
+        entry->channel = POKEMON_VOICE_DEFAULT_CHANNEL_LIST[i].channel;
+        entry->chorusChannel = POKEMON_VOICE_DEFAULT_CHANNEL_LIST[i].chorusChannel;
+        PokemonVoice_ResetEx(entry);
         if (i == 0) {
             entry->buffer = sBuffer;
             entry->samples = sBuffer;
@@ -141,19 +141,19 @@ void PokeVoice_Init(u16 a0, PokeVoiceGetResIDFunc getResID, PokeVoiceGetWaveInfo
 }
 
 void PokeVoice_ReleaseAll(void) {
-    PokeVoiceEntry *entry;
+    PokemonVoiceEntry *entry;
     int i;
 
-    for (i = 0; i < POKE_VOICE_HANDLE_MAX; i++) {
+    for (i = 0; i < POKEMON_VOICE_HANDLE_MAX; i++) {
         entry = &sSystem.entries[i];
         if (entry->playing == TRUE) {
-            PokeVoice_ReleaseCore(entry);
+            PokemonVoice_ReleaseCore(entry);
         }
     }
 }
 
 void PokeVoice_Update(void) {
-    PokeVoiceEntry *entry;
+    PokemonVoiceEntry *entry;
     BOOL playing;
     BOOL chorusPlaying;
     int i;
@@ -168,7 +168,7 @@ void PokeVoice_Update(void) {
                 chorusPlaying = FALSE;
             }
             if (!playing && !chorusPlaying) {
-                PokeVoice_ReleaseCore(entry);
+                PokemonVoice_ReleaseCore(entry);
             }
         }
     }
@@ -177,7 +177,7 @@ void PokeVoice_Update(void) {
 BOOL PokeVoice_IsPlayingAny(void) {
     int i;
 
-    for (i = 0; i < POKE_VOICE_HANDLE_MAX; i++) {
+    for (i = 0; i < POKEMON_VOICE_HANDLE_MAX; i++) {
         if (sSystem.entries[i].playing == TRUE) {
             return TRUE;
         }
@@ -186,17 +186,17 @@ BOOL PokeVoice_IsPlayingAny(void) {
 }
 
 void PokeVoice_AllocMulti(int count, HeapID heapId) {
-    PokeVoiceEntry *entry;
+    PokemonVoiceEntry *entry;
     int i;
 
     PokeVoice_ReleaseAll();
-    if (count > POKE_VOICE_HANDLE_MAX - 1) {
-        count = POKE_VOICE_HANDLE_MAX - 1;
+    if (count > POKEMON_VOICE_HANDLE_MAX - 1) {
+        count = POKEMON_VOICE_HANDLE_MAX - 1;
     }
     for (i = 1; i < count + 1; i++) {
         entry = &sSystem.entries[i];
         if (entry->buffer == NULL) {
-            entry->buffer = GFL_HeapAllocate(heapId, POKE_VOICE_BUFFER_SIZE, TRUE, "pm_voice.c", 261);
+            entry->buffer = GFL_HeapAllocate(heapId, POKEMON_VOICE_BUFFER_SIZE, TRUE, "pm_voice.c", 261);
             entry->samples = entry->buffer;
             entry->allocated = TRUE;
         }
@@ -206,7 +206,7 @@ void PokeVoice_AllocMulti(int count, HeapID heapId) {
 }
 
 void PokeVoice_FreeMulti(void) {
-    PokeVoiceEntry *entry;
+    PokemonVoiceEntry *entry;
     int i;
 
     PokeVoice_ReleaseAll();
@@ -214,7 +214,7 @@ void PokeVoice_FreeMulti(void) {
         entry = &sSystem.entries[i];
         if (entry->buffer != NULL && entry->allocated == TRUE) {
             GFL_HeapFree(entry->buffer);
-            PokeVoice_ResetEx(entry);
+            PokemonVoice_ResetEx(entry);
         }
     }
     sSystem.handleCount = 1;
@@ -226,19 +226,19 @@ void PokeVoice_SetMasterVolume(u32 volume) {
 }
 
 void PokeVoice_ResetMasterVolume(void) {
-    sSystem.masterVolume = POKE_VOICE_VOLUME_MAX;
+    sSystem.masterVolume = POKEMON_VOICE_VOLUME_MAX;
 }
 
-static u8 PokeVoice_CalcVolume(u8 volume) {
-    return volume * sSystem.masterVolume / POKE_VOICE_VOLUME_MAX;
+static u8 PokemonVoice_CalculationVolume(u8 volume) {
+    return volume * sSystem.masterVolume / POKEMON_VOICE_VOLUME_MAX;
 }
 
 // The next handle in turn, stopping what it plays
-static u32 PokeVoice_AcquireHandle(void) {
+static u32 PokemonVoice_AcquireHandle(void) {
     u16 handle = sSystem.nextHandle;
 
     if (sSystem.entries[handle].playing == TRUE) {
-        PokeVoice_ReleaseCore(&sSystem.entries[handle]);
+        PokemonVoice_ReleaseCore(&sSystem.entries[handle]);
     }
     if (sSystem.nextHandle < sSystem.handleCount - 1) {
         sSystem.nextHandle++;
@@ -248,11 +248,11 @@ static u32 PokeVoice_AcquireHandle(void) {
     return handle;
 }
 
-static void PokeVoice_Reset(PokeVoiceEntry *entry) {
-    entry->sampleRate = POKE_VOICE_DEFAULT_RATE;
+static void PokemonVoice_Reset(PokemonVoiceEntry *entry) {
+    entry->sampleRate = POKEMON_VOICE_DEFAULT_RATE;
     entry->size = 0;
-    entry->speed = POKE_VOICE_DEFAULT_SPEED;
-    entry->pan = POKE_VOICE_PAN_CENTER;
+    entry->speed = POKEMON_VOICE_DEFAULT_SPEED;
+    entry->pan = POKEMON_VOICE_PAN_CENTER;
     entry->volume = 0;
     entry->chorusVolume = 0;
     entry->chorusSpeed = 0;
@@ -260,17 +260,17 @@ static void PokeVoice_Reset(PokeVoiceEntry *entry) {
     entry->samples = entry->buffer;
 }
 
-static void PokeVoice_ResetEx(PokeVoiceEntry *entry) {
+static void PokemonVoice_ResetEx(PokemonVoiceEntry *entry) {
     entry->buffer = NULL;
     entry->allocated = FALSE;
-    PokeVoice_Reset(entry);
+    PokemonVoice_Reset(entry);
 }
 
 // Reads a wave archive into the entry's buffer and takes its first wave
-static BOOL PokeVoice_LoadWaveArc(PokeVoiceEntry *entry, u32 waveArc) {
+static BOOL PokemonVoice_LoadWaveArc(PokemonVoiceEntry *entry, u32 waveArc) {
     const NNSSndArcWaveArcInfo *info;
     SNDWaveArc *arc;
-    PokeVoiceWaveData *wave;
+    PokemonVoiceWaveData *wave;
     u32 size;
     int read;
 
@@ -290,10 +290,10 @@ static BOOL PokeVoice_LoadWaveArc(PokeVoiceEntry *entry, u32 waveArc) {
         return FALSE;
     }
     arc = entry->buffer;
-    wave = (PokeVoiceWaveData *)((u8 *)arc + arc->waveOffset[0]);
+    wave = (PokemonVoiceWaveData *)((u8 *)arc + arc->waveOffset[0]);
     SND_GetWaveDataCount(arc);
     size = arc->fileHeader.fileSize - arc->waveOffset[0];
-    size -= sizeof(PokeVoiceWaveData);
+    size -= sizeof(PokemonVoiceWaveData);
     entry->samples = wave + 1;
     entry->size = size;
     entry->sampleRate = wave->rate;
@@ -301,7 +301,7 @@ static BOOL PokeVoice_LoadWaveArc(PokeVoiceEntry *entry, u32 waveArc) {
     return TRUE;
 }
 
-static BOOL PokeVoice_StartPlaybackCore(PokeVoiceEntry *entry) {
+static BOOL PokemonVoice_StartPlaybackCore(PokemonVoiceEntry *entry) {
     int volume;
 
     if (entry->buffer == NULL) {
@@ -315,7 +315,8 @@ static BOOL PokeVoice_StartPlaybackCore(PokeVoiceEntry *entry) {
         return FALSE;
     }
     if (!NNS_SndWaveOutStart(entry->handle, NNS_SND_WAVE_FORMAT_PCM8, entry->samples, FALSE, 0, entry->size,
-                             entry->sampleRate, PokeVoice_CalcVolume(entry->volume), entry->speed, entry->pan)) {
+                             entry->sampleRate, PokemonVoice_CalculationVolume(entry->volume), entry->speed,
+                             entry->pan)) {
         return FALSE;
     }
     if (entry->chorus == TRUE) {
@@ -327,12 +328,12 @@ static BOOL PokeVoice_StartPlaybackCore(PokeVoiceEntry *entry) {
         if (volume < 0) {
             volume = 0;
         }
-        if (volume > POKE_VOICE_VOLUME_MAX) {
-            volume = POKE_VOICE_VOLUME_MAX;
+        if (volume > POKEMON_VOICE_VOLUME_MAX) {
+            volume = POKEMON_VOICE_VOLUME_MAX;
         }
         if (!NNS_SndWaveOutStart(entry->chorusHandle, NNS_SND_WAVE_FORMAT_PCM8, entry->samples, FALSE, 0, entry->size,
-                                 entry->sampleRate, PokeVoice_CalcVolume(volume), entry->speed + entry->chorusSpeed,
-                                 entry->pan)) {
+                                 entry->sampleRate, PokemonVoice_CalculationVolume(volume),
+                                 entry->speed + entry->chorusSpeed, entry->pan)) {
             return FALSE;
         }
     }
@@ -340,7 +341,7 @@ static BOOL PokeVoice_StartPlaybackCore(PokeVoiceEntry *entry) {
     return TRUE;
 }
 
-static void PokeVoice_ReleaseCore(PokeVoiceEntry *entry) {
+static void PokemonVoice_ReleaseCore(PokemonVoiceEntry *entry) {
     NNS_SndWaveOutStop(entry->handle);
     NNS_SndWaveOutWaitForChannelStop(entry->handle);
     NNS_SndWaveOutFreeChannel(entry->handle);
@@ -350,7 +351,7 @@ static void PokeVoice_ReleaseCore(PokeVoiceEntry *entry) {
         NNS_SndWaveOutFreeChannel(entry->chorusHandle);
     }
     entry->playing = FALSE;
-    PokeVoice_Reset(entry);
+    PokemonVoice_Reset(entry);
 }
 
 u32 PokeVoice_Play(u32 species, u32 form, u32 pan, u32 chorus, u32 chorusVolume, u32 chorusSpeed, u32 reverse,
@@ -368,22 +369,22 @@ u32 PokeVoice_Play(u32 species, u32 form, u32 pan, u32 chorus, u32 chorusVolume,
 
 u32 PokeVoice_Load(u32 species, u32 form, u32 pan, u32 chorus, u32 chorusVolume, u32 chorusSpeed, u32 reverse,
                    const PokeVoiceChatterInfo *chatterInfo) {
-    PokeVoiceEntry *entry;
+    PokemonVoiceEntry *entry;
     u32 handle;
     u32 waveArc;
 
     sSystem.getResID(species, form, &waveArc);
-    handle = PokeVoice_AcquireHandle();
+    handle = PokemonVoice_AcquireHandle();
     entry = &sSystem.entries[handle];
     if (entry->playing == TRUE) {
-        PokeVoice_ReleaseCore(entry);
+        PokemonVoice_ReleaseCore(entry);
     }
     if (!sSystem.getWaveInfo(species, form, chatterInfo, &entry->samples, &entry->size, &entry->sampleRate,
                              &entry->speed, &entry->volume)) {
-        PokeVoice_LoadWaveArc(entry, waveArc);
+        PokemonVoice_LoadWaveArc(entry, waveArc);
     }
     if (reverse) {
-        PokeVoice_ReverseSamples(entry->samples, entry->size);
+        PokemonVoice_ReverseSamples(entry->samples, entry->size);
     }
     entry->pan = pan;
     entry->chorus = chorus;
@@ -393,15 +394,15 @@ u32 PokeVoice_Load(u32 species, u32 form, u32 pan, u32 chorus, u32 chorusVolume,
 }
 
 BOOL PokeVoice_StartPlayback(u32 handle) {
-    if (!PokeVoice_StartPlaybackCore(&sSystem.entries[handle])) {
-        PokeVoice_ReleaseCore(&sSystem.entries[handle]);
+    if (!PokemonVoice_StartPlaybackCore(&sSystem.entries[handle])) {
+        PokemonVoice_ReleaseCore(&sSystem.entries[handle]);
         return FALSE;
     }
     return TRUE;
 }
 
 void PokeVoice_AdjustVolume(u32 handle, s8 volume) {
-    PokeVoiceEntry *entry = &sSystem.entries[handle];
+    PokemonVoiceEntry *entry = &sSystem.entries[handle];
     int newVolume;
 
     if (!entry->playing) {
@@ -411,30 +412,30 @@ void PokeVoice_AdjustVolume(u32 handle, s8 volume) {
     if (newVolume < 0) {
         newVolume = 0;
     }
-    if (newVolume > POKE_VOICE_VOLUME_MAX) {
-        newVolume = POKE_VOICE_VOLUME_MAX;
+    if (newVolume > POKEMON_VOICE_VOLUME_MAX) {
+        newVolume = POKEMON_VOICE_VOLUME_MAX;
     }
     entry->volume = newVolume;
-    NNS_SndWaveOutSetVolume(entry->handle, PokeVoice_CalcVolume(entry->volume));
+    NNS_SndWaveOutSetVolume(entry->handle, PokemonVoice_CalculationVolume(entry->volume));
     if (entry->chorus == TRUE) {
         newVolume = entry->volume + entry->chorusVolume;
         if (newVolume < 0) {
             newVolume = 0;
         }
-        if (newVolume > POKE_VOICE_VOLUME_MAX) {
-            newVolume = POKE_VOICE_VOLUME_MAX;
+        if (newVolume > POKEMON_VOICE_VOLUME_MAX) {
+            newVolume = POKEMON_VOICE_VOLUME_MAX;
         }
         // BUG: the chorus's volume is set on the cry's own channel, so the chorus keeps its volume
 #ifdef BUGFIX
-        NNS_SndWaveOutSetVolume(entry->chorusHandle, PokeVoice_CalcVolume(newVolume));
+        NNS_SndWaveOutSetVolume(entry->chorusHandle, PokemonVoice_CalculationVolume(newVolume));
 #else
-        NNS_SndWaveOutSetVolume(entry->handle, PokeVoice_CalcVolume(newVolume));
+        NNS_SndWaveOutSetVolume(entry->handle, PokemonVoice_CalculationVolume(newVolume));
 #endif
     }
 }
 
 void PokeVoice_AdjustSpeed(u32 handle, s32 speed) {
-    PokeVoiceEntry *entry = &sSystem.entries[handle];
+    PokemonVoiceEntry *entry = &sSystem.entries[handle];
 
     if (!entry->playing) {
         return;
@@ -447,7 +448,7 @@ void PokeVoice_AdjustSpeed(u32 handle, s32 speed) {
 }
 
 s8 PokeVoice_GetVolume(u32 handle) {
-    PokeVoiceEntry *entry = &sSystem.entries[handle];
+    PokemonVoiceEntry *entry = &sSystem.entries[handle];
 
     if (entry->playing == FALSE) {
         return 0;
@@ -456,16 +457,16 @@ s8 PokeVoice_GetVolume(u32 handle) {
 }
 
 int PokeVoice_GetSpeed(u32 handle) {
-    PokeVoiceEntry *entry = &sSystem.entries[handle];
+    PokemonVoiceEntry *entry = &sSystem.entries[handle];
 
     if (entry->playing == FALSE) {
-        return POKE_VOICE_DEFAULT_SPEED;
+        return POKEMON_VOICE_DEFAULT_SPEED;
     }
     return entry->speed;
 }
 
 const s8 *PokeVoice_GetSamples(u32 handle) {
-    PokeVoiceEntry *entry = &sSystem.entries[handle];
+    PokemonVoiceEntry *entry = &sSystem.entries[handle];
 
     if (entry->playing == FALSE) {
         return NULL;
@@ -474,7 +475,7 @@ const s8 *PokeVoice_GetSamples(u32 handle) {
 }
 
 u32 PokeVoice_GetSampleCount(u32 handle) {
-    PokeVoiceEntry *entry = &sSystem.entries[handle];
+    PokemonVoiceEntry *entry = &sSystem.entries[handle];
 
     if (entry->playing == FALSE) {
         return 0;
@@ -483,17 +484,17 @@ u32 PokeVoice_GetSampleCount(u32 handle) {
 }
 
 int PokeVoice_GetSampleRate(u32 handle) {
-    PokeVoiceEntry *entry = &sSystem.entries[handle];
+    PokemonVoiceEntry *entry = &sSystem.entries[handle];
 
     if (entry->playing == FALSE) {
-        return POKE_VOICE_DEFAULT_RATE;
+        return POKEMON_VOICE_DEFAULT_RATE;
     }
     return entry->sampleRate;
 }
 
 void PokeVoice_Release(u32 handle) {
     if (sSystem.entries[handle].playing == TRUE) {
-        PokeVoice_ReleaseCore(&sSystem.entries[handle]);
+        PokemonVoice_ReleaseCore(&sSystem.entries[handle]);
     }
 }
 
@@ -501,7 +502,7 @@ BOOL PokeVoice_IsPlaying(u32 handle) {
     return sSystem.entries[handle].playing;
 }
 
-static void PokeVoice_ReverseSamples(u8 *samples, u32 size) {
+static void PokemonVoice_ReverseSamples(u8 *samples, u32 size) {
     u32 i;
     u8 sample;
 
@@ -514,19 +515,19 @@ static void PokeVoice_ReverseSamples(u8 *samples, u32 size) {
 
 // The game's PokeVoiceGetResIDFunc: the wave archive of a species and form
 void getResIDFunc(u32 species, u32 form, u32 *waveArc) {
-    const PokeVoiceFormEntry *entry;
+    const PokemonVoiceFormEntry *entry;
     u32 i;
 
-    if (species < 1 || species > POKE_VOICE_SPECIES_MAX) {
+    if (species < 1 || species > POKEMON_VOICE_SPECIES_MAX) {
         *waveArc = 1;
         return;
     }
-    if (species >= POKE_VOICE_DIRECT_MIN && species <= POKE_VOICE_SPECIES_MAX) {
+    if (species >= POKEMON_VOICE_DIRECT_MIN && species <= POKEMON_VOICE_SPECIES_MAX) {
         *waveArc = species;
         return;
     }
-    for (i = 0; i < NELEMS(POKE_VOICE_EXTRA_ENTRIES); i++) {
-        entry = &POKE_VOICE_EXTRA_ENTRIES[i];
+    for (i = 0; i < NELEMS(POKEMON_VOICE_EXTRA_ENTRIES); i++) {
+        entry = &POKEMON_VOICE_EXTRA_ENTRIES[i];
         if (entry->species == species && form == entry->form) {
             *waveArc = entry->waveArc;
             return;
@@ -539,18 +540,18 @@ void getResIDFunc(u32 species, u32 form, u32 *waveArc) {
 // at a random speed
 BOOL getWaveInfoFunc(u32 species, u32 form, const PokeVoiceChatterInfo *chatterInfo, void **samples, u32 *size,
                      u32 *sampleRate, u32 *speed, s8 *volume) {
-    PokeVoiceData data;
+    PokemonVoiceData data;
 
-    if (species < 1 || species > POKE_VOICE_SPECIES_MAX) {
+    if (species < 1 || species > POKEMON_VOICE_SPECIES_MAX) {
         species = 1;
     }
-    GFL_ArcSysRead(&data, ARCID_POKE_VOICE_DATA, species);
+    GFL_ArcSysRead(&data, ARCID_POKEMON_VOICE_DATA, species);
     *volume = data.volume;
     if (chatterInfo == NULL) {
         return FALSE;
     }
     if (species == SPECIES_CHATOT && form == 0 && doesChatotExist(chatterInfo->chatter) == TRUE) {
-        PerapVoice_Decode(*samples, getChatterVoice(chatterInfo->chatter));
+        ChatotVoice_Decode(*samples, getChatterVoice(chatterInfo->chatter));
         *size = PERAP_VOICE_DECODED_SIZE;
         *sampleRate = PERAP_VOICE_DECODED_SIZE;
         *volume = CHATTER_VOLUME;

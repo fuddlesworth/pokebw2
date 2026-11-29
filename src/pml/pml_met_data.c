@@ -16,7 +16,7 @@
 // PokeParty_SetupMetData: the ROM has no string for it
 
 // The message file of the memo texts in ARCID_SYSTEM_MESSAGE, and N's name in it
-#define MSG_FILE_MEMO TEXT_BANK_MEMO
+#define MESSAGE_FILE_MEMO TEXT_BANK_MEMO
 #define MEMO_N_NAME 0x5c
 
 // The Trainer ID of N's Pokémon
@@ -116,7 +116,7 @@ static void PML_UtilSetNPokemonMetData(BoxPkm *pkm, u32 placeName, HeapID heapId
     PML_PkmSetMetParams(pkm, placeName, TRUE);
     PML_PkmSyncMetLevel(pkm);
     PML_PkmSyncOriginGame(pkm);
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MSG_FILE_MEMO, heapId);
+    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_FILE_MEMO, heapId);
     name = GFL_MsgDataLoadStrbufNew(msgData, MEMO_N_NAME);
     PML_PkmSetParam(pkm, PKM_PARAM_OT_NAME, (u32)name);
     PML_PkmSetParam(pkm, PKM_PARAM_OT_GENDER, GENDER_MALE);

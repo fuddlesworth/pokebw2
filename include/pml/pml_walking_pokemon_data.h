@@ -6,7 +6,7 @@
 #include "struct_decls.h"
 
 // The field models of walking Pokémon (tpoke_data.c): which object code a species, sex and form use. Names from swan
-// (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except TPOKE_INDEX_NONE and TPOKE_SEX_ANY
+// (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except TPOKE_INDEX_NONE and WALKING_POKEMON_SEX_ANY
 
 // What GetFieldPokemonActorLUTIndex_ returns when no entry fits
 #define TPOKE_INDEX_NONE 0xFFFF

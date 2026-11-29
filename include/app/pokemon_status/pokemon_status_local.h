@@ -127,7 +127,7 @@ struct PStatusWork {
     u32 unk6C;
     G3DCamera *camera;
     u32 unk74;
-    MCSSSystem *mcssSys;
+    MultiCellSpriteSystem *mcssSys;
     MsgData *msgData;
     Font *font;
     PrintQueue *printQueue;

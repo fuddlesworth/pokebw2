@@ -75,8 +75,8 @@ struct EggDemoView {
     u32 crackSEWait;
     u32 manaphySEStep;
     TCB *vblankTask;
-    MCSSSystem *mcssSystem;
-    MCSS *mcss;
+    MultiCellSpriteSystem *mcssSystem;
+    MULTI_CELL_SPRITE *mcss;
     // Set when the sprite's animation stops at its last frame
     BOOL animationEnded;
     BOOL alphaFading;

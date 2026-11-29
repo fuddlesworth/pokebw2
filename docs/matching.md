@@ -482,7 +482,7 @@ Same instructions, registers swapped.
   `entry = BmpWin_GetCharPos(win) | (15 << 12);` moves it to `r1` and the zero to `r0`
   (`regional_pokedex_award.c`'s `RegionalPokedexAward_InitBackdrop`). A shift written in place,
   `sample = nibble - 8; sample <<= 4;`, likewise keeps the `s8` value and its shift in one register, where
-  `pml/pml_chatot_voice.c`'s `PerapVoice_Decode` shifts into a new one (`lsl r5, r5, #0x1c; asr r7, r5, #0x18`). There the
+  `pml/pml_chatot_voice.c`'s `ChatotVoice_Decode` shifts into a new one (`lsl r5, r5, #0x1c; asr r7, r5, #0x18`). There the
   shift is an expression: an inline returning `sample << 4` from its own `s8 sample = nibble - 8;`. The same inline
   written `sample <<= 4; return sample;` does not match.
 - A pointer an inline advances in two statements and returns from its `if`, `const u16 *end = cmd + 3; end +=
@@ -603,7 +603,7 @@ Same instructions, registers swapped.
   below) is the same case. Its index also needs `(talk->waveX + 1) * size`: with `size` first, its load goes to
   another register and is copied into the `muls`'s.
 - A constant step subtracted from an `fx32` through a pointer was converted to a `long`, the SDK's `fx32`, and the
-  conversion sets the registers: `pml/pml_multi_cell_sprite.c`'s `MCSS_DrawQuad` ends with `*z -= cond ? -0x100L : 0x100L;`. With `int`
+  conversion sets the registers: `pml/pml_multi_cell_sprite.c`'s `MultiCellSprite_DrawQuad` ends with `*z -= cond ? -0x100L : 0x100L;`. With `int`
   steps the 0x140 field offset (reloaded, and turned into the 0x100 by `subs #0x40`) and the step go to `r1` and the
   flag word and `*z` to `r0`, the original's registers swapped. A `long *z` parameter matches as well, but the
   caller's `fx32` is then passed as another type. `FX32_ONE` is the same case ("`FX32_ONE` is an `int` constant").
@@ -1346,7 +1346,7 @@ Same code, other `sp` offsets or frame size.
   of a sum is hoisted and added second however it is written: `s + x + j` and `j + (s + x)` both give
   `adds r1, r3, r0`, the counter first. Named in the same block as its use, `int left = s + x; int column = left +
   j;` or `column = s + x; column += j;`, it is added first (`adds r1, r0, r3`), as the fill of `pml/pml_multi_cell_sprite.c`'s
-  `MCSS_MakeMosaic` is in the original; a local assigned before the loop is not propagated into it and stays on the
+  `MultiCellSprite_MakeMosaic` is in the original; a local assigned before the loop is not propagated into it and stays on the
   stack.
 - An `|` chain is combined in the order written, so the order of the original's `orr`s gives the order of the
   terms: `battle/server/server_flow.c`'s `ActionOrder_MakeKey` packs the action order's key from its highest field down,
@@ -2235,7 +2235,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   `Season_GetRealTime`.
 - MWCC keeps the grouping written in an address offset: `raw + (i * 0x180 + 0xc00)` and `raw + i * 0x180 + 0xc00`
   compile differently, and a bracketed `((personality & 0xf) - 8)` is kept as its own term where the bare `- 8` is
-  folded into the constant beside it (`pml/pml_pokemon_graphic.c`'s `PokeGra_CellCharsToImage` and `PokeGra_DrawSpindaSpots`).
+  folded into the constant beside it (`pml/pml_pokemon_graphic.c`'s `PokeGra_CellCharsToImage` and `PokemonGraphic_DrawSpindaSpots`).
 - An `if` whose condition is an assignment with `|=`, `if (texBanks |= GX_VRAM_C)`, keeps the `orr` and tests its
   result, which `|` would fold away: `system/ui/ui_screen_texture.c`'s bank switch, where the test is always true.
 - A bit field is loaded at its container's width, never narrowed to `ldrb` even for a field inside one byte, and is

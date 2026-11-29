@@ -14,11 +14,11 @@
 #include "pml/pml_multi_cell_sprite.h"
 #include "system/ui/ui_palette_anim.h"
 
-// MCSS, the multi-cell sprite system: each sprite is a multi-cell animation whose cells are drawn as textured quads of
-// one image in texture VRAM, described by the sprite's bin file, with a shadow drawn from the same quads. The file's
-// name is the ROM's string, from GFL_HeapAllocate's calls. The MCSS* names are swan's. The functions that fill in a
-// sprite's files, after MCSS_MulVecMtx44, are a file of their own, mcss_tool.c: the `.data` has this file's name
-// before their table, where a file's literals come after its tables
+// MULTI_CELL_SPRITE, the multi-cell sprite system: each sprite is a multi-cell animation whose cells are drawn as
+// textured quads of one image in texture VRAM, described by the sprite's bin file, with a shadow drawn from the same
+// quads. The file's name is the ROM's string, from GFL_HeapAllocate's calls. The MULTI_CELL_SPRITE* names are swan's.
+// The functions that fill in a sprite's files, after MultiCellSprite_MulVecMtx44, are a file of their own, mcss_tool.c:
+// the `.data` has this file's name before their table, where a file's literals come after its tables
 
 // The bin file: each cell's quads, then some bytes that the battle reads
 typedef struct {
@@ -28,13 +28,13 @@ typedef struct {
     fx32 height;
     fx32 s;
     fx32 t;
-} MCSSQuad;
+} MultiCellSpriteQuad;
 
 typedef struct {
-    MCSSQuad quad;
+    MultiCellSpriteQuad quad;
     // Drawn when its width is not 0, before the first quad or after it
-    MCSSQuad quad2;
-} MCSSCell;
+    MultiCellSpriteQuad quad2;
+} MultiCellSpriteCell;
 
 typedef struct {
     u32 count;
@@ -43,17 +43,17 @@ typedef struct {
     u16 height;
     s16 offsetX;
     s16 offsetY;
-    MCSSCell cells[];
-} MCSSBin;
+    MultiCellSpriteCell cells[];
+} MultiCellSpriteBin;
 
 typedef struct {
     // How many cells keep animating while the idle animation stops the others, listed in idleNodes (0xff: no idle)
     u8 idleNodeCount;
     u8 stopCellFlags;
     u8 idleNodes[];
-} MCSSBinTail;
+} MultiCellSpriteBinTail;
 
-struct MCSSSystem {
+struct MultiCellSpriteSystem {
     // The archive that MCSSSys_OpenArc opened, which the sprites of that archive are read from
     ArcTool *arc;
     u32 arcId;
@@ -62,7 +62,7 @@ struct MCSSSystem {
     // The load of the shadows' palette
     TCB *shadowTcb;
     int count;
-    MCSS **mcss;
+    MULTI_CELL_SPRITE **mcss;
     NNSG2dImagePaletteProxy shadowPltt;
     // Whether the sprites that ask for it are drawn with an orthographic projection of their own
     u32 ortho : 1;
@@ -70,7 +70,7 @@ struct MCSSSystem {
     u32 orthoNear : 1;
     u32 texBase;
     u32 plttBase;
-    MCSSLoadCallback loadCallback;
+    MultiCellSpriteLoadCallback loadCallback;
     u32 loadCallbackWork;
     u32 heapId;
     // The scale of the multi-cell's own offset
@@ -79,7 +79,7 @@ struct MCSSSystem {
     fx32 cellDepth;
 };
 
-struct MCSS {
+struct MULTI_CELL_SPRITE {
     // The tasks that load the sprite's graphics, its fading palette and its blended palette
     TCB *loadTcb;
     TCB *fadeTcb;
@@ -92,8 +92,8 @@ struct MCSS {
     NNSG2dAnimBankData *animBank;
     void *mcAnimFile;
     NNSG2dAnimBankData *mcAnimBank;
-    MCSSBin *bin;
-    MCSSBinTail *binTail;
+    MultiCellSpriteBin *bin;
+    MultiCellSpriteBinTail *binTail;
     NNSG2dMultiCellAnimation mcAnim;
     void *mcWork;
     NNSG2dImageProxy imageProxy;
@@ -109,7 +109,7 @@ struct MCSS {
     VecFx32 shadowScale;
     VecFx32 shadowScaleOffset;
     // Added to the position, and multiplied into the scale
-    VecFx32 posOffset;
+    VecFx32 positionOffset;
     VecFx32 scaleOffset;
     // The palette's fade: its level, the level it ends at, the frames until its next step and between steps
     s8 fadeLevel;
@@ -120,7 +120,7 @@ struct MCSS {
     u32 fadeColor;
     u32 alpha : 8;
     u32 flipV : 1;
-    // MCSS_PAUSE_PAUSED and MCSS_PAUSE_FROZEN
+    // MULTI_CELL_SPRITE_PAUSE_PAUSED and MULTI_CELL_SPRITE_PAUSE_FROZEN
     u32 pause : 2;
     u32 hidden : 1;
     u32 fading : 1;
@@ -147,75 +147,76 @@ struct MCSS {
 };
 
 // The shadows' palette, and where it goes in texture palette VRAM
-#define MCSS_SHADOW_PLTT 355
-#define MCSS_SHADOW_PLTT_ADDR 0x1100
+#define MULTI_CELL_SPRITE_SHADOW_PLTT 355
+#define MULTI_CELL_SPRITE_SHADOW_PLTT_ADDR 0x1100
 
 // Where the sprites' texture images and palettes start in texture VRAM, unless MCSSSys_SetTexBase and
 // MCSSSys_SetPlttBase move them, and each sprite's share of them
-#define MCSS_TEX_BASE 0x24000
-#define MCSS_PLTT_BASE 0x1000
-#define MCSS_TEX_SIZE 0x4000
-#define MCSS_PLTT_SIZE 0x20
+#define MULTI_CELL_SPRITE_TEX_BASE 0x24000
+#define MULTI_CELL_SPRITE_PLTT_BASE 0x1000
+#define MULTI_CELL_SPRITE_TEX_SIZE 0x4000
+#define MULTI_CELL_SPRITE_PLTT_SIZE 0x20
 
 // The matrix stack's slots of a sprite's matrix and its shadow's
-#define MCSS_MTX_SPRITE 29
-#define MCSS_MTX_SHADOW 30
+#define MULTI_CELL_SPRITE_MTX_SPRITE 29
+#define MULTI_CELL_SPRITE_MTX_SHADOW 30
 
 // The bits of a sprite's pause: MCSS_PauseAnimation's and MCSS_FreezeAnimation's
-#define MCSS_PAUSE_PAUSED 1
-#define MCSS_PAUSE_FROZEN 2
+#define MULTI_CELL_SPRITE_PAUSE_PAUSED 1
+#define MULTI_CELL_SPRITE_PAUSE_FROZEN 2
 
-#define MCSS_ALPHA_MAX 31
-#define MCSS_SHADOW_ALPHA_HALF 0x20
-#define MCSS_MOSAIC_MAX 15
+#define MULTI_CELL_SPRITE_ALPHA_MAX 31
+#define MULTI_CELL_SPRITE_SHADOW_ALPHA_HALF 0x20
+#define MULTI_CELL_SPRITE_MOSAIC_MAX 15
 
 // The scanlines in which a V-blank task may load to VRAM
-#define MCSS_LOAD_LINE_MIN 192
-#define MCSS_LOAD_LINE_MAX 200
+#define MULTI_CELL_SPRITE_LOAD_LINE_MIN 192
+#define MULTI_CELL_SPRITE_LOAD_LINE_MAX 200
 
-static void MCSS_DrawQuad(MCSSSystem *system, MCSS *mcss, fx32 x, fx32 y, fx32 width, fx32 height, fx32 s, fx32 t,
-                          const NNSG2dAnimDataSRT *cellSrt, const NNSG2dAnimDataSRT *mcSrt,
-                          NNSG2dImagePaletteProxy *shadowPltt, int node, BOOL ortho, fx32 *z, u8 flip);
-static void LoadMCSSGraphicsData(MCSSSystem *system, int index, const MCSSLoadInfo *info);
-static void LoadMCSSGraphicsDataArc(MCSSSystem *system, int index, const MCSSLoadInfo *info);
-static void MCSS_LoadTask(TCB *tcb, void *data);
-static void MCSS_PaletteTask(TCB *tcb, void *data);
-static void MCSS_InitMCAnime(MCSS *mcss, u32 mcType);
-static void MCSS_SetMaterial(void);
-static void MCSS_UpdatePaletteFade(MCSSSystem *system, MCSS *mcss);
-static void MCSS_FreeFiles(MCSS *mcss);
-static void MCSS_RemoveLoadTask(TCB *tcb);
-static void MCSS_RemovePaletteTask(TCB *tcb);
-static void MCSS_MakeMosaic(MCSS *mcss, MCSSLoad *load);
-static void MCSS_MulVecMtx44(const VecFx32 *vec, const MtxFx44 *mtx, VecFx32 *dest, fx32 *w);
+static void MultiCellSprite_DrawQuad(MultiCellSpriteSystem *system, MULTI_CELL_SPRITE *mcss, fx32 x, fx32 y, fx32 width,
+                                     fx32 height, fx32 s, fx32 t, const NNSG2dAnimDataSRT *cellSrt,
+                                     const NNSG2dAnimDataSRT *mcSrt, NNSG2dImagePaletteProxy *shadowPltt, int node,
+                                     BOOL ortho, fx32 *z, u8 flip);
+static void LoadMultiCellSpriteGraphicsData(MultiCellSpriteSystem *system, int index, const MCSSLoadInfo *info);
+static void LoadMultiCellSpriteGraphicsDataArc(MultiCellSpriteSystem *system, int index, const MCSSLoadInfo *info);
+static void MultiCellSprite_LoadTask(TCB *tcb, void *data);
+static void MultiCellSprite_PaletteTask(TCB *tcb, void *data);
+static void MultiCellSprite_InitMCAnim(MULTI_CELL_SPRITE *mcss, u32 mcType);
+static void MultiCellSprite_SetMaterial(void);
+static void MultiCellSprite_UpdatePaletteFade(MultiCellSpriteSystem *system, MULTI_CELL_SPRITE *mcss);
+static void MultiCellSprite_FreeFiles(MULTI_CELL_SPRITE *mcss);
+static void MultiCellSprite_RemoveLoadTask(TCB *tcb);
+static void MultiCellSprite_RemovePaletteTask(TCB *tcb);
+static void MultiCellSprite_MakeMosaic(MULTI_CELL_SPRITE *mcss, MultiCellSpriteLoad *load);
+static void MultiCellSprite_MulVecMtx44(const VecFx32 *vec, const MtxFx44 *mtx, VecFx32 *dest, fx32 *w);
 
-MCSSSystem *MCSSSys_Create(u32 capacity, HeapID heapId) {
-    MCSSSystem *system = GFL_HeapAllocate(heapId, sizeof(MCSSSystem), TRUE, "mcss.c", 122);
-    MCSSLoad *load;
+MultiCellSpriteSystem *MCSSSys_Create(u32 capacity, HeapID heapId) {
+    MultiCellSpriteSystem *system = GFL_HeapAllocate(heapId, sizeof(MultiCellSpriteSystem), TRUE, "mcss.c", 122);
+    MultiCellSpriteLoad *load;
 
     system->count = capacity;
     system->heapId = heapId;
     system->offsetScale = FX32_ONE;
-    system->mcss = GFL_HeapAllocate(heapId, capacity * sizeof(MCSS *), TRUE, "mcss.c", 129);
-    system->texBase = MCSS_TEX_BASE;
-    system->plttBase = MCSS_PLTT_BASE;
+    system->mcss = GFL_HeapAllocate(heapId, capacity * sizeof(MULTI_CELL_SPRITE *), TRUE, "mcss.c", 129);
+    system->texBase = MULTI_CELL_SPRITE_TEX_BASE;
+    system->plttBase = MULTI_CELL_SPRITE_PLTT_BASE;
     NNS_G2dInitImagePaletteProxy(&system->shadowPltt);
 
-    load = GFL_HeapAllocate(HEAPID_TAIL(heapId), sizeof(MCSSLoad), TRUE, "mcss.c", 144);
+    load = GFL_HeapAllocate(HEAPID_TAIL(heapId), sizeof(MultiCellSpriteLoad), TRUE, "mcss.c", 144);
     load->system = system;
     load->plttProxy = &system->shadowPltt;
-    load->plttAddr = MCSS_SHADOW_PLTT_ADDR;
-    load->plttFile = GFL_G2DIOReadNCLR(ARCID_BTLV, MCSS_SHADOW_PLTT, &load->pltt, HEAPID_TAIL(heapId));
-    system->shadowTcb = GFL_VBlankTCBAdd(MCSS_LoadTask, load, 0);
+    load->plttAddr = MULTI_CELL_SPRITE_SHADOW_PLTT_ADDR;
+    load->plttFile = GFL_G2DIOReadNCLR(ARCID_BTLV, MULTI_CELL_SPRITE_SHADOW_PLTT, &load->pltt, HEAPID_TAIL(heapId));
+    system->shadowTcb = GFL_VBlankTCBAdd(MultiCellSprite_LoadTask, load, 0);
     return system;
 }
 
-void MCSSSys_Free(MCSSSystem *system) {
+void MCSSSys_Free(MultiCellSpriteSystem *system) {
     int i;
 
     MCSSSys_CloseArc(system);
     if (system->shadowTcb != NULL) {
-        MCSSLoad *load = GFL_TCBGetData(system->shadowTcb);
+        MultiCellSpriteLoad *load = GFL_TCBGetData(system->shadowTcb);
 
         GFL_HeapFree(load->pltt->pRawData);
         GFL_HeapFree(load->pltt);
@@ -232,7 +233,7 @@ void MCSSSys_Free(MCSSSystem *system) {
     GFL_HeapFree(system);
 }
 
-void MCSSSys_Update(MCSSSystem *system) {
+void MCSSSys_Update(MultiCellSpriteSystem *system) {
     int i;
 
     for (i = 0; i < system->count; i++) {
@@ -241,7 +242,7 @@ void MCSSSys_Update(MCSSSystem *system) {
                 NNS_G2dTickMCAnimation(&system->mcss[i]->mcAnim, system->mcss[i]->animSpeed);
             }
             if (system->mcss[i]->fading) {
-                MCSS_UpdatePaletteFade(system, system->mcss[i]);
+                MultiCellSprite_UpdatePaletteFade(system, system->mcss[i]);
             }
             if (system->mcss[i]->restart == TRUE) {
                 MCSS_RestartAnimation(system->mcss[i]);
@@ -252,14 +253,14 @@ void MCSSSys_Update(MCSSSystem *system) {
     }
 }
 
-void MCSSSys_OpenArc(MCSSSystem *system, u32 arcId) {
+void MCSSSys_OpenArc(MultiCellSpriteSystem *system, u32 arcId) {
     if (system->arc == NULL) {
         system->arcId = arcId;
         system->arc = GFL_ArcSysCreateFileHandle(arcId, system->heapId);
     }
 }
 
-void MCSSSys_CloseArc(MCSSSystem *system) {
+void MCSSSys_CloseArc(MultiCellSpriteSystem *system) {
     if (system->arc != NULL) {
         GFL_ArcToolFree(system->arc);
         system->arcId = 0;
@@ -267,23 +268,24 @@ void MCSSSys_CloseArc(MCSSSystem *system) {
     }
 }
 
-void MCSSSys_SetTCBManager(MCSSSystem *system, TCBManager *tcbMgr) {
+void MCSSSys_SetTCBManager(MultiCellSpriteSystem *system, TCBManager *tcbMgr) {
     system->tcbMgr = tcbMgr;
 }
 
-void MCSSSys_SetLoadCallback(MCSSSystem *system, MCSSLoadCallback callback, u32 work) {
+void MultiCellSpriteSystem_SetLoadCallback(MultiCellSpriteSystem *system, MultiCellSpriteLoadCallback callback,
+                                           u32 work) {
     system->loadCallback = callback;
     system->loadCallbackWork = work;
 }
 
-void MCSS_Reload(MCSSSystem *system, MCSS *mcss, const MCSSLoadInfo *info) {
-    MCSS_FreeFiles(mcss);
+void MCSS_Reload(MultiCellSpriteSystem *system, MULTI_CELL_SPRITE *mcss, const MCSSLoadInfo *info) {
+    MultiCellSprite_FreeFiles(mcss);
     mcss->info = *info;
-    LoadMCSSGraphicsData(system, mcss->index, info);
+    LoadMultiCellSpriteGraphicsData(system, mcss->index, info);
 }
 
 // The current frame of an animation, as the SRT it may hold
-static inline void MCSS_GetAnimSrt(const NNSG2dAnimController *animCtrl, NNSG2dAnimDataSRT *srt) {
+static inline void MultiCellSprite_GetAnimSrt(const NNSG2dAnimController *animCtrl, NNSG2dAnimDataSRT *srt) {
     switch ((u16)animCtrl->pAnimSequence->animType) {
     case NNS_G2D_ANIMELEMENT_INDEX:
         srt->index = *(u16 *)animCtrl->pCurrent->pContent;
@@ -310,8 +312,8 @@ static inline void MCSS_GetAnimSrt(const NNSG2dAnimController *animCtrl, NNSG2dA
     }
 }
 
-void MCSSSys_Draw(MCSSSystem *system) {
-    MCSS *mcss;
+void MCSSSys_Draw(MultiCellSpriteSystem *system) {
+    MULTI_CELL_SPRITE *mcss;
     NNSG2dImageProxy *imageProxy;
     int i;
     int j;
@@ -361,10 +363,10 @@ void MCSSSys_Draw(MCSSSystem *system) {
         }
         mcAnim = &mcss->mcAnim;
         cellAnims = (NNSG2dMCCellAnimation **)&mcss->mcAnim.multiCellInstance.pCellAnimInstasnces;
-        MCSS_GetAnimSrt(&mcAnim->animCtrl, &mcSrt);
-        pos.x = mcss->pos.x + mcss->posOffset.x;
-        pos.y = mcss->pos.y + mcss->posOffset.y;
-        pos.z = mcss->pos.z + mcss->posOffset.z;
+        MultiCellSprite_GetAnimSrt(&mcAnim->animCtrl, &mcSrt);
+        pos.x = mcss->pos.x + mcss->positionOffset.x;
+        pos.y = mcss->pos.y + mcss->positionOffset.y;
+        pos.z = mcss->pos.z + mcss->positionOffset.z;
         if (ortho == FALSE) {
             x = FX_Mul(mcSrt.px << 8, system->offsetScale);
             y = FX_Mul(-mcSrt.py << 8, system->offsetScale);
@@ -378,7 +380,7 @@ void MCSSSys_Draw(MCSSSystem *system) {
 
             MTX_Copy43To44_(&NNS_G3dGlb.cameraMtx, &viewProj);
             MTX_Concat44(&viewProj, &NNS_G3dGlb.projMtx, &viewProj);
-            MCSS_MulVecMtx44(&pos, &viewProj, &pos, &w);
+            MultiCellSprite_MulVecMtx44(&pos, &viewProj, &pos, &w);
             pos.x = FX_Mul(FX_Div(pos.x, w), 128 * FX32_ONE);
             pos.y = FX_Mul(FX_Div(pos.y, w), 96 * FX32_ONE);
             pos.z = -pos.z;
@@ -400,12 +402,12 @@ void MCSSSys_Draw(MCSSSystem *system) {
         if (mcss->scale.x < 0) {
             flip++;
         }
-        G3_StoreMtx(MCSS_MTX_SPRITE);
+        G3_StoreMtx(MULTI_CELL_SPRITE_MTX_SPRITE);
 
         // The shadow's matrix
         G3i_LookAt_(&NNS_G3dGlb.camPos, &NNS_G3dGlb.camUp, &NNS_G3dGlb.camTarget, TRUE, NULL);
-        G3_Translate(mcss->pos.x + mcss->posOffset.x + mcss->shadowOffset.x, mcss->pos.y + mcss->shadowOffset.y,
-                     mcss->pos.z + mcss->posOffset.z + mcss->shadowOffset.z);
+        G3_Translate(mcss->pos.x + mcss->positionOffset.x + mcss->shadowOffset.x, mcss->pos.y + mcss->shadowOffset.y,
+                     mcss->pos.z + mcss->positionOffset.z + mcss->shadowOffset.z);
         G3_RotX(FX_SinIdx(mcss->shadowRotX), FX_CosIdx(mcss->shadowRotX));
         G3_Translate(FX_Mul(FX_Mul(mcSrt.px << 8, system->offsetScale), mcss->shadowScale.x),
                      FX_Mul(FX_Mul(-mcSrt.py << 8, system->offsetScale), mcss->shadowScale.y), 0);
@@ -414,19 +416,19 @@ void MCSSSys_Draw(MCSSSystem *system) {
         G3_Scale(FX_Mul(FX_Mul(FX_Mul(mcSrt.sx, mcss->shadowScale.x), mcss->shadowScaleOffset.x), mcss->scaleOffset.x),
                  FX_Mul(FX_Mul(FX_Mul(mcSrt.sy, mcss->shadowScale.y), mcss->shadowScaleOffset.y), mcss->scaleOffset.y),
                  FX32_ONE);
-        G3_StoreMtx(MCSS_MTX_SHADOW);
+        G3_StoreMtx(MULTI_CELL_SPRITE_MTX_SHADOW);
 
-        MCSS_SetMaterial();
+        MultiCellSprite_SetMaterial();
         G3_TexImageParam(imageProxy->attr.fmt, GX_TEXGEN_TEXCOORD, imageProxy->attr.sizeS, imageProxy->attr.sizeT,
                          GX_TEXREPEAT_ST, GX_TEXFLIP_ST, imageProxy->attr.plttUse,
                          imageProxy->vramLocation.baseAddrOfVram[NNS_G2D_VRAM_TYPE_3DMAIN]);
 
         for (j = 0; j < mcss->mcAnim.pMultiCellDataBank->pMultiCellDataArray[mcSrt.index].numNodes; j++) {
             NNSG2dMCCellAnimation *cellAnim;
-            const MCSSCell *cell;
+            const MultiCellSpriteCell *cell;
             int node;
 
-            if (mcss->alpha != MCSS_ALPHA_MAX || mcss->reverse) {
+            if (mcss->alpha != MULTI_CELL_SPRITE_ALPHA_MAX || mcss->reverse) {
                 node = mcss->mcAnim.pMultiCellDataBank->pMultiCellDataArray[mcSrt.index].numNodes - 1 - j;
             } else {
                 node = j;
@@ -436,30 +438,31 @@ void MCSSSys_Draw(MCSSSystem *system) {
                     [(mcss->mcAnim.pMultiCellDataBank->pMultiCellDataArray[mcSrt.index].pHierDataArray[node].nodeAttr &
                       0xff00) >>
                      8];
-            MCSS_GetAnimSrt(&cellAnim->cellAnim.animCtrl, &cellSrt);
+            MultiCellSprite_GetAnimSrt(&cellAnim->cellAnim.animCtrl, &cellSrt);
             cell = &mcss->bin->cells[cellSrt.index];
             if (cell->quad2.width != 0 && mcss->reverse == FALSE) {
                 if (mcss->flipV) {
-                    MCSS_DrawQuad(system, mcss, cell->quad2.x, cell->quad2.y, cell->quad2.width, cell->quad2.height,
-                                  cell->quad2.s, cell->quad2.t + cell->quad2.height, &cellSrt, &mcSrt,
-                                  &system->shadowPltt, node, ortho, &z, flip);
+                    MultiCellSprite_DrawQuad(system, mcss, cell->quad2.x, cell->quad2.y, cell->quad2.width,
+                                             cell->quad2.height, cell->quad2.s, cell->quad2.t + cell->quad2.height,
+                                             &cellSrt, &mcSrt, &system->shadowPltt, node, ortho, &z, flip);
                 } else {
-                    MCSS_DrawQuad(system, mcss, cell->quad2.x, cell->quad2.y, cell->quad2.width, cell->quad2.height,
-                                  cell->quad2.s, cell->quad2.t, &cellSrt, &mcSrt, &system->shadowPltt, node, ortho, &z,
-                                  flip);
+                    MultiCellSprite_DrawQuad(system, mcss, cell->quad2.x, cell->quad2.y, cell->quad2.width,
+                                             cell->quad2.height, cell->quad2.s, cell->quad2.t, &cellSrt, &mcSrt,
+                                             &system->shadowPltt, node, ortho, &z, flip);
                 }
             }
-            MCSS_DrawQuad(system, mcss, cell->quad.x, cell->quad.y, cell->quad.width, cell->quad.height, cell->quad.s,
-                          cell->quad.t, &cellSrt, &mcSrt, &system->shadowPltt, node, ortho, &z, flip);
+            MultiCellSprite_DrawQuad(system, mcss, cell->quad.x, cell->quad.y, cell->quad.width, cell->quad.height,
+                                     cell->quad.s, cell->quad.t, &cellSrt, &mcSrt, &system->shadowPltt, node, ortho, &z,
+                                     flip);
             if (cell->quad2.width != 0 && mcss->reverse == TRUE) {
                 if (mcss->flipV) {
-                    MCSS_DrawQuad(system, mcss, cell->quad2.x, cell->quad2.y, cell->quad2.width, cell->quad2.height,
-                                  cell->quad2.s, cell->quad2.t + cell->quad2.height, &cellSrt, &mcSrt,
-                                  &system->shadowPltt, node, ortho, &z, flip);
+                    MultiCellSprite_DrawQuad(system, mcss, cell->quad2.x, cell->quad2.y, cell->quad2.width,
+                                             cell->quad2.height, cell->quad2.s, cell->quad2.t + cell->quad2.height,
+                                             &cellSrt, &mcSrt, &system->shadowPltt, node, ortho, &z, flip);
                 } else {
-                    MCSS_DrawQuad(system, mcss, cell->quad2.x, cell->quad2.y, cell->quad2.width, cell->quad2.height,
-                                  cell->quad2.s, cell->quad2.t, &cellSrt, &mcSrt, &system->shadowPltt, node, ortho, &z,
-                                  flip);
+                    MultiCellSprite_DrawQuad(system, mcss, cell->quad2.x, cell->quad2.y, cell->quad2.width,
+                                             cell->quad2.height, cell->quad2.s, cell->quad2.t, &cellSrt, &mcSrt,
+                                             &system->shadowPltt, node, ortho, &z, flip);
                 }
             }
         }
@@ -468,9 +471,10 @@ void MCSSSys_Draw(MCSSSystem *system) {
 }
 
 // Draws a quad of a cell and its shadow, and steps the depth for the next
-static void MCSS_DrawQuad(MCSSSystem *system, MCSS *mcss, fx32 x, fx32 y, fx32 width, fx32 height, fx32 s, fx32 t,
-                          const NNSG2dAnimDataSRT *cellSrt, const NNSG2dAnimDataSRT *mcSrt,
-                          NNSG2dImagePaletteProxy *shadowPltt, int node, BOOL ortho, fx32 *z, u8 flip) {
+static void MultiCellSprite_DrawQuad(MultiCellSpriteSystem *system, MULTI_CELL_SPRITE *mcss, fx32 x, fx32 y, fx32 width,
+                                     fx32 height, fx32 s, fx32 t, const NNSG2dAnimDataSRT *cellSrt,
+                                     const NNSG2dAnimDataSRT *mcSrt, NNSG2dImagePaletteProxy *shadowPltt, int node,
+                                     BOOL ortho, fx32 *z, u8 flip) {
     u8 shadowAlpha;
     fx32 nodeX;
     fx32 nodeY;
@@ -480,8 +484,8 @@ static void MCSS_DrawQuad(MCSSSystem *system, MCSS *mcss, fx32 x, fx32 y, fx32 w
     u32 texCoord3;
     int polygonId;
 
-    shadowAlpha = mcss->shadowAlpha == MCSS_SHADOW_ALPHA_HALF ? mcss->alpha / 2 : mcss->shadowAlpha;
-    if (mcss->alpha == MCSS_ALPHA_MAX || mcss->unk140_31) {
+    shadowAlpha = mcss->shadowAlpha == MULTI_CELL_SPRITE_SHADOW_ALPHA_HALF ? mcss->alpha / 2 : mcss->shadowAlpha;
+    if (mcss->alpha == MULTI_CELL_SPRITE_ALPHA_MAX || mcss->unk140_31) {
         polygonId = 0;
     } else {
         polygonId = node;
@@ -494,7 +498,7 @@ static void MCSS_DrawQuad(MCSSSystem *system, MCSS *mcss, fx32 x, fx32 y, fx32 w
                     FX32_ONE * (system->orthoNear ? 512 : 1024), FX32_ONE, TRUE, NULL);
         G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
     }
-    G3_RestoreMtx(MCSS_MTX_SPRITE);
+    G3_RestoreMtx(MULTI_CELL_SPRITE_MTX_SPRITE);
     G3_TexPlttBase(mcss->plttProxy.vramLocation.baseAddrOfVram[NNS_G2D_VRAM_TYPE_3DMAIN], mcss->plttProxy.fmt);
     G3_PolygonAttr(GX_LIGHTMASK_NONE, GX_POLYGONMODE_MODULATE, GX_CULL_NONE, polygonId, mcss->alpha, 0);
     nodeX =
@@ -534,7 +538,7 @@ static void MCSS_DrawQuad(MCSSSystem *system, MCSS *mcss, fx32 x, fx32 y, fx32 w
     G3_MtxMode(GX_MTXMODE_PROJECTION);
     G3_RestoreMtx(0);
     G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
-    G3_RestoreMtx(MCSS_MTX_SHADOW);
+    G3_RestoreMtx(MULTI_CELL_SPRITE_MTX_SHADOW);
 
     if (mcss->noShadow == FALSE && shadowAlpha != 0) {
         G3_TexPlttBase(shadowPltt->vramLocation.baseAddrOfVram[NNS_G2D_VRAM_TYPE_3DMAIN], shadowPltt->fmt);
@@ -558,23 +562,24 @@ static void MCSS_DrawQuad(MCSSSystem *system, MCSS *mcss, fx32 x, fx32 y, fx32 w
 
     if (ortho == FALSE) {
         if (system->cellDepth == 0) {
-            *z -= ((mcss->alpha != MCSS_ALPHA_MAX) | mcss->reverse) ? -0x100 : 0x100;
+            *z -= ((mcss->alpha != MULTI_CELL_SPRITE_ALPHA_MAX) | mcss->reverse) ? -0x100 : 0x100;
         } else {
-            *z -= ((mcss->alpha != MCSS_ALPHA_MAX) | mcss->reverse) ? -system->cellDepth : system->cellDepth;
+            *z -=
+                ((mcss->alpha != MULTI_CELL_SPRITE_ALPHA_MAX) | mcss->reverse) ? -system->cellDepth : system->cellDepth;
         }
     } else if (system->orthoNear) {
-        *z -= ((mcss->alpha != MCSS_ALPHA_MAX) | mcss->reverse) ? -0x100 : 0x100;
+        *z -= ((mcss->alpha != MULTI_CELL_SPRITE_ALPHA_MAX) | mcss->reverse) ? -0x100 : 0x100;
     } else {
-        *z -= ((mcss->alpha != MCSS_ALPHA_MAX) | mcss->reverse) ? -0x400 : 0x400;
+        *z -= ((mcss->alpha != MULTI_CELL_SPRITE_ALPHA_MAX) | mcss->reverse) ? -0x400 : 0x400;
     }
 }
 
-MCSS *MCSSSys_Add(MCSSSystem *system, fx32 x, fx32 y, fx32 z, const MCSSLoadInfo *info) {
+MULTI_CELL_SPRITE *MCSSSys_Add(MultiCellSpriteSystem *system, fx32 x, fx32 y, fx32 z, const MCSSLoadInfo *info) {
     int i;
 
     for (i = 0; i < system->count; i++) {
         if (system->mcss[i] == NULL) {
-            system->mcss[i] = GFL_HeapAllocate(system->heapId, sizeof(MCSS), TRUE, "mcss.c", 908);
+            system->mcss[i] = GFL_HeapAllocate(system->heapId, sizeof(MULTI_CELL_SPRITE), TRUE, "mcss.c", 908);
             system->mcss[i]->index = i;
             system->mcss[i]->heapId = system->heapId;
             system->mcss[i]->pos.x = x;
@@ -583,14 +588,14 @@ MCSS *MCSSSys_Add(MCSSSystem *system, fx32 x, fx32 y, fx32 z, const MCSSLoadInfo
             system->mcss[i]->scale.x = FX32_ONE;
             system->mcss[i]->scale.y = FX32_ONE;
             system->mcss[i]->scale.z = FX32_ONE;
-            system->mcss[i]->posOffset.x = 0;
-            system->mcss[i]->posOffset.y = 0;
-            system->mcss[i]->posOffset.z = 0;
+            system->mcss[i]->positionOffset.x = 0;
+            system->mcss[i]->positionOffset.y = 0;
+            system->mcss[i]->positionOffset.z = 0;
             system->mcss[i]->scaleOffset.x = FX32_ONE;
             system->mcss[i]->scaleOffset.y = FX32_ONE;
             system->mcss[i]->scaleOffset.z = FX32_ONE;
-            system->mcss[i]->alpha = MCSS_ALPHA_MAX;
-            system->mcss[i]->shadowAlpha = MCSS_SHADOW_ALPHA_HALF;
+            system->mcss[i]->alpha = MULTI_CELL_SPRITE_ALPHA_MAX;
+            system->mcss[i]->shadowAlpha = MULTI_CELL_SPRITE_SHADOW_ALPHA_HALF;
             system->mcss[i]->hidden = FALSE;
             system->mcss[i]->shadowRotX = 0xc400;
             system->mcss[i]->shadowRotZ = 0;
@@ -603,234 +608,234 @@ MCSS *MCSSSys_Add(MCSSSystem *system, fx32 x, fx32 y, fx32 z, const MCSSLoadInfo
             system->mcss[i]->info = *info;
             system->mcss[i]->animSpeed = FX32_ONE;
             system->mcss[i]->ortho = TRUE;
-            LoadMCSSGraphicsData(system, i, info);
+            LoadMultiCellSpriteGraphicsData(system, i, info);
             break;
         }
     }
     return system->mcss[i];
 }
 
-void MCSSSys_Remove(MCSSSystem *system, MCSS *mcss) {
-    MCSS_FreeFiles(mcss);
+void MCSSSys_Remove(MultiCellSpriteSystem *system, MULTI_CELL_SPRITE *mcss) {
+    MultiCellSprite_FreeFiles(mcss);
     if (mcss->loadTcb != NULL) {
-        MCSS_RemoveLoadTask(mcss->loadTcb);
+        MultiCellSprite_RemoveLoadTask(mcss->loadTcb);
         mcss->loadTcb = NULL;
     }
     if (mcss->fadeTcb != NULL) {
-        MCSS_RemovePaletteTask(mcss->fadeTcb);
+        MultiCellSprite_RemovePaletteTask(mcss->fadeTcb);
         mcss->fadeTcb = NULL;
     }
     if (mcss->blendTcb != NULL) {
-        MCSS_RemovePaletteTask(mcss->blendTcb);
+        MultiCellSprite_RemovePaletteTask(mcss->blendTcb);
         mcss->blendTcb = NULL;
     }
     system->mcss[mcss->index] = NULL;
     GFL_HeapFree(mcss);
 }
 
-void MCSSSys_EnableOrtho(MCSSSystem *system) {
+void MCSSSys_EnableOrtho(MultiCellSpriteSystem *system) {
     system->ortho = TRUE;
 }
 
-void MCSSSys_DisableOrtho(MCSSSystem *system) {
+void MCSSSys_DisableOrtho(MultiCellSpriteSystem *system) {
     system->ortho = FALSE;
 }
 
-void MCSS_EnableOrtho(MCSS *mcss) {
+void MCSS_EnableOrtho(MULTI_CELL_SPRITE *mcss) {
     mcss->ortho = TRUE;
 }
 
-void MCSS_DisableOrtho(MCSS *mcss) {
+void MCSS_DisableOrtho(MULTI_CELL_SPRITE *mcss) {
     mcss->ortho = FALSE;
 }
 
-void MCSS_GetPosition(MCSS *mcss, VecFx32 *position) {
+void MCSS_GetPosition(MULTI_CELL_SPRITE *mcss, VecFx32 *position) {
     position->x = mcss->pos.x;
     position->y = mcss->pos.y;
     position->z = mcss->pos.z;
 }
 
-void MCSS_SetPosition(MCSS *mcss, VecFx32 *position) {
+void MCSS_SetPosition(MULTI_CELL_SPRITE *mcss, VecFx32 *position) {
     mcss->pos.x = position->x;
     mcss->pos.y = position->y;
     mcss->pos.z = position->z;
 }
 
-void MCSS_GetPositionOffset(MCSS *mcss, VecFx32 *out) {
-    out->x = mcss->posOffset.x;
-    out->y = mcss->posOffset.y;
-    out->z = mcss->posOffset.z;
+void MCSS_GetPositionOffset(MULTI_CELL_SPRITE *mcss, VecFx32 *out) {
+    out->x = mcss->positionOffset.x;
+    out->y = mcss->positionOffset.y;
+    out->z = mcss->positionOffset.z;
 }
 
-void MCSS_SetPositionOffset(MCSS *mcss, VecFx32 *offset) {
-    mcss->posOffset.x = offset->x;
-    mcss->posOffset.y = offset->y;
-    mcss->posOffset.z = offset->z;
+void MCSS_SetPositionOffset(MULTI_CELL_SPRITE *mcss, VecFx32 *offset) {
+    mcss->positionOffset.x = offset->x;
+    mcss->positionOffset.y = offset->y;
+    mcss->positionOffset.z = offset->z;
 }
 
-void MCSS_GetScale(MCSS *mcss, VecFx32 *out) {
+void MCSS_GetScale(MULTI_CELL_SPRITE *mcss, VecFx32 *out) {
     out->x = mcss->scale.x;
     out->y = mcss->scale.y;
     out->z = mcss->scale.z;
 }
 
-void MCSS_SetScale(MCSS *mcss, VecFx32 *scale) {
+void MCSS_SetScale(MULTI_CELL_SPRITE *mcss, VecFx32 *scale) {
     mcss->scale.x = scale->x;
     mcss->scale.y = scale->y;
     mcss->scale.z = scale->z;
 }
 
-void MCSS_GetScaleOffset(MCSS *mcss, VecFx32 *out) {
+void MCSS_GetScaleOffset(MULTI_CELL_SPRITE *mcss, VecFx32 *out) {
     out->x = mcss->scaleOffset.x;
     out->y = mcss->scaleOffset.y;
     out->z = mcss->scaleOffset.z;
 }
 
-void MCSS_SetScaleOffset(MCSS *mcss, VecFx32 *offset) {
+void MCSS_SetScaleOffset(MULTI_CELL_SPRITE *mcss, VecFx32 *offset) {
     mcss->scaleOffset.x = offset->x;
     mcss->scaleOffset.y = offset->y;
     mcss->scaleOffset.z = offset->z;
 }
 
-void MCSS_GetRotation(MCSS *mcss, VecFx32 *out) {
+void MCSS_GetRotation(MULTI_CELL_SPRITE *mcss, VecFx32 *out) {
     out->x = mcss->rotation.x;
     out->y = mcss->rotation.y;
     out->z = mcss->rotation.z;
 }
 
-void MCSS_SetRotation(MCSS *mcss, const VecFx32 *in) {
+void MCSS_SetRotation(MULTI_CELL_SPRITE *mcss, const VecFx32 *in) {
     mcss->rotation.x = in->x;
     mcss->rotation.y = in->y;
     mcss->rotation.z = in->z;
 }
 
-void MCSS_SetShadowScale(MCSS *mcss, VecFx32 *scale) {
+void MCSS_SetShadowScale(MULTI_CELL_SPRITE *mcss, VecFx32 *scale) {
     mcss->shadowScale.x = scale->x;
     mcss->shadowScale.y = scale->y;
     mcss->shadowScale.z = scale->z;
 }
 
-void MCSS_GetShadowScaleOffset(MCSS *mcss, VecFx32 *out) {
+void MCSS_GetShadowScaleOffset(MULTI_CELL_SPRITE *mcss, VecFx32 *out) {
     out->x = mcss->shadowScaleOffset.x;
     out->y = mcss->shadowScaleOffset.y;
     out->z = mcss->shadowScaleOffset.z;
 }
 
-void MCSS_SetShadowScaleOffset(MCSS *mcss, VecFx32 *in) {
+void MCSS_SetShadowScaleOffset(MULTI_CELL_SPRITE *mcss, VecFx32 *in) {
     mcss->shadowScaleOffset.x = in->x;
     mcss->shadowScaleOffset.y = in->y;
     mcss->shadowScaleOffset.z = in->z;
 }
 
-void MCSS_SetShadowRotX(MCSS *mcss, u16 rotation) {
+void MCSS_SetShadowRotX(MULTI_CELL_SPRITE *mcss, u16 rotation) {
     mcss->shadowRotX = rotation;
 }
 
-void MCSS_SetShadowRotZ(MCSS *mcss, u16 value) {
+void MCSS_SetShadowRotZ(MULTI_CELL_SPRITE *mcss, u16 value) {
     mcss->shadowRotZ = value;
 }
 
-void MCSS_SetShadowOffset(MCSS *mcss, VecFx32 *offset) {
+void MCSS_SetShadowOffset(MULTI_CELL_SPRITE *mcss, VecFx32 *offset) {
     mcss->shadowOffset.x = offset->x;
     mcss->shadowOffset.y = offset->y;
     mcss->shadowOffset.z = offset->z;
 }
 
-void MCSS_EnableFlipV(MCSS *mcss) {
+void MCSS_EnableFlipV(MULTI_CELL_SPRITE *mcss) {
     mcss->flipV = TRUE;
 }
 
-void MCSS_DisableFlipV(MCSS *mcss) {
+void MCSS_DisableFlipV(MULTI_CELL_SPRITE *mcss) {
     mcss->flipV = FALSE;
 }
 
-void MCSS_ToggleFlipV(MCSS *mcss) {
+void MCSS_ToggleFlipV(MULTI_CELL_SPRITE *mcss) {
     mcss->flipV ^= 1;
 }
 
-BOOL MCSS_IsPaused(MCSS *mcss) {
+BOOL MCSS_IsPaused(MULTI_CELL_SPRITE *mcss) {
     return mcss->pause;
 }
 
-void MCSS_PauseAnimation(MCSS *mcss) {
-    mcss->pause |= MCSS_PAUSE_PAUSED;
+void MCSS_PauseAnimation(MULTI_CELL_SPRITE *mcss) {
+    mcss->pause |= MULTI_CELL_SPRITE_PAUSE_PAUSED;
 }
 
-void MCSS_FreezeAnimation(MCSS *mcss) {
-    mcss->pause |= MCSS_PAUSE_FROZEN;
+void MCSS_FreezeAnimation(MULTI_CELL_SPRITE *mcss) {
+    mcss->pause |= MULTI_CELL_SPRITE_PAUSE_FROZEN;
 }
 
-void MCSS_ResumeAnimation(MCSS *mcss) {
-    mcss->pause &= ~MCSS_PAUSE_PAUSED;
+void MCSS_ResumeAnimation(MULTI_CELL_SPRITE *mcss) {
+    mcss->pause &= ~MULTI_CELL_SPRITE_PAUSE_PAUSED;
 }
 
-void MCSS_UnfreezeAnimation(MCSS *mcss) {
-    mcss->pause &= ~MCSS_PAUSE_FROZEN;
+void MCSS_UnfreezeAnimation(MULTI_CELL_SPRITE *mcss) {
+    mcss->pause &= ~MULTI_CELL_SPRITE_PAUSE_FROZEN;
 }
 
-BOOL MCSS_IsHidden(MCSS *mcss) {
+BOOL MCSS_IsHidden(MULTI_CELL_SPRITE *mcss) {
     return mcss->hidden;
 }
 
-void MCSS_Hide(MCSS *mcss) {
+void MCSS_Hide(MULTI_CELL_SPRITE *mcss) {
     mcss->hidden = TRUE;
 }
 
-void MCSS_Show(MCSS *mcss) {
+void MCSS_Show(MULTI_CELL_SPRITE *mcss) {
     mcss->hidden = FALSE;
 }
 
-void MCSS_ToggleHidden(MCSS *mcss) {
+void MCSS_ToggleHidden(MULTI_CELL_SPRITE *mcss) {
     mcss->hidden ^= 1;
 }
 
-NNSG2dMultiCellAnimation *MCSS_GetMultiCellAnimation(MCSS *mcss) {
+NNSG2dMultiCellAnimation *MCSS_GetMultiCellAnimation(MULTI_CELL_SPRITE *mcss) {
     return &mcss->mcAnim;
 }
 
-u16 MCSS_GetAnimationCount(MCSS *mcss) {
+u16 MCSS_GetAnimationCount(MULTI_CELL_SPRITE *mcss) {
     return mcss->mcAnimBank->numSequences;
 }
 
-u8 MCSS_GetIdleNodeCount(MCSS *mcss) {
+u8 MCSS_GetIdleNodeCount(MULTI_CELL_SPRITE *mcss) {
     return mcss->binTail->idleNodeCount;
 }
 
-u16 MCSS_GetIdleNode(MCSS *mcss, u8 index) {
+u16 MCSS_GetIdleNode(MULTI_CELL_SPRITE *mcss, u8 index) {
     return mcss->binTail->idleNodes[index];
 }
 
-u16 MCSS_GetWidth(MCSS *mcss) {
+u16 MCSS_GetWidth(MULTI_CELL_SPRITE *mcss) {
     return mcss->bin->width;
 }
 
-u16 MCSS_GetHeight(MCSS *mcss) {
+u16 MCSS_GetHeight(MULTI_CELL_SPRITE *mcss) {
     return mcss->bin->height;
 }
 
-s16 MCSS_GetOffsetX(MCSS *mcss) {
+s16 MCSS_GetOffsetX(MULTI_CELL_SPRITE *mcss) {
     return mcss->bin->offsetX;
 }
 
-s16 MCSS_GetOffsetY(MCSS *mcss) {
+s16 MCSS_GetOffsetY(MULTI_CELL_SPRITE *mcss) {
     return mcss->bin->offsetY;
 }
 
-u8 MCSSSys_GetStopCellFlags(MCSS *mcss) {
+u8 MCSSSys_GetStopCellFlags(MULTI_CELL_SPRITE *mcss) {
     return mcss->binTail->stopCellFlags;
 }
 
-void MCSS_SetAnimationEndCallback(MCSS *mcss, u32 param, MCSSAnimationCallback callback, u32 unused) {
+void MCSS_SetAnimationEndCallback(MULTI_CELL_SPRITE *mcss, u32 param, MCSSAnimationCallback callback, u32 unused) {
     NNS_G2dSetAnimCtrlCallBackFunctor(&mcss->mcAnim.animCtrl, NNS_G2D_ANMCALLBACKTYPE_LAST_FRM, param, callback);
 }
 
-void MCSS_TraverseNodes(MCSS *mcss, u32 param,
+void MCSS_TraverseNodes(MULTI_CELL_SPRITE *mcss, u32 param,
                         BOOL (*func)(u32 param, const NNSG2dMultiCellHierarchyData *node, NNSG2dCellAnimation *cellAnim,
                                      u16 nodeIdx)) {
     NNS_G2dTraverseMCNodes(&mcss->mcAnim.multiCellInstance, func, param);
 }
 
-void MCSS_StartFade(MCSS *mcss, u8 startLevel, u8 endLevel, s32 wait, u32 color) {
+void MCSS_StartFade(MULTI_CELL_SPRITE *mcss, u8 startLevel, u8 endLevel, s32 wait, u32 color) {
     mcss->fading = TRUE;
     mcss->fadeLevel = startLevel;
     mcss->fadeEnd = endLevel;
@@ -848,85 +853,86 @@ void MCSS_StartFade(MCSS *mcss, u8 startLevel, u8 endLevel, s32 wait, u32 color)
     }
 }
 
-u8 MCSS_GetAlpha(MCSS *mcss) {
+u8 MCSS_GetAlpha(MULTI_CELL_SPRITE *mcss) {
     return mcss->alpha;
 }
 
-void MCSS_SetAlpha(MCSS *mcss, u8 alpha) {
+void MCSS_SetAlpha(MULTI_CELL_SPRITE *mcss, u8 alpha) {
     mcss->alpha = alpha;
 }
 
-void MCSS_SetShadowAlpha(MCSS *mcss, u32 alpha) {
+void MCSS_SetShadowAlpha(MULTI_CELL_SPRITE *mcss, u32 alpha) {
     mcss->shadowAlpha = alpha;
 }
 
-void MCSS_SetNoShadow(MCSS *mcss, u32 noShadow) {
+void MCSS_SetNoShadow(MULTI_CELL_SPRITE *mcss, u32 noShadow) {
     mcss->noShadow = noShadow;
 }
 
-BOOL MCSS_IsFading(MCSS *mcss) {
+BOOL MCSS_IsFading(MULTI_CELL_SPRITE *mcss) {
     if (mcss->fading) {
         return TRUE;
     }
     return FALSE;
 }
 
-void MCSSSys_SetTexBase(MCSSSystem *system, u32 characterOffset) {
+void MCSSSys_SetTexBase(MultiCellSpriteSystem *system, u32 characterOffset) {
     system->texBase = characterOffset;
 }
 
-void MCSSSys_SetPlttBase(MCSSSystem *system, u32 paletteOffset) {
+void MCSSSys_SetPlttBase(MultiCellSpriteSystem *system, u32 paletteOffset) {
     system->plttBase = paletteOffset;
 }
 
-void MCSS_SetAnimation(MCSS *mcss, u32 animation) {
+void MCSS_SetAnimation(MULTI_CELL_SPRITE *mcss, u32 animation) {
     const NNSG2dAnimSequence *seq = NNS_G2dGetAnimSequenceByIdx(mcss->mcAnimBank, animation);
 
     if (mcss->mcWork != NULL) {
         GFL_HeapFree(mcss->mcWork);
     }
-    MCSS_InitMCAnime(mcss, NNS_G2D_MCTYPE_SHARE_CELLANIM);
+    MultiCellSprite_InitMCAnim(mcss, NNS_G2D_MCTYPE_SHARE_CELLANIM);
     NNS_G2dSetAnimSequenceToMCAnimation(&mcss->mcAnim, seq);
     mcss->restart = FALSE;
 }
 
-u8 MCSS_GetMosaic(MCSS *mcss) {
+u8 MCSS_GetMosaic(MULTI_CELL_SPRITE *mcss) {
     return mcss->mosaic;
 }
 
 // Sets the size of the sprite's mosaic and loads its graphics again
-void MCSS_SetMosaic(MCSSSystem *system, MCSS *mcss, int level) {
+void MCSS_SetMosaic(MultiCellSpriteSystem *system, MULTI_CELL_SPRITE *mcss, int level) {
     if (mcss->mosaic != level) {
-        if (level > MCSS_MOSAIC_MAX) {
-            level = MCSS_MOSAIC_MAX;
+        if (level > MULTI_CELL_SPRITE_MOSAIC_MAX) {
+            level = MULTI_CELL_SPRITE_MOSAIC_MAX;
         }
         mcss->mosaic = level;
-        MCSS_FreeFiles(mcss);
-        LoadMCSSGraphicsData(system, mcss->index, &mcss->info);
+        MultiCellSprite_FreeFiles(mcss);
+        LoadMultiCellSpriteGraphicsData(system, mcss->index, &mcss->info);
     }
 }
 
-void MCSSSys_SetOffsetScale(MCSSSystem *system, u32 offset) {
+void MCSSSys_SetOffsetScale(MultiCellSpriteSystem *system, u32 offset) {
     system->offsetScale = offset;
 }
 
-void MCSS_SetAnimSpeed(MCSS *mcss, fx32 speed) {
+void MCSS_SetAnimSpeed(MULTI_CELL_SPRITE *mcss, fx32 speed) {
     mcss->animSpeed = speed;
 }
 
-u16 MCSS_GetSequenceCount(MCSS *mcss) {
+u16 MCSS_GetSequenceCount(MULTI_CELL_SPRITE *mcss) {
     return mcss->mcAnimBank->numSequences;
 }
 
 // Blends the sprite's colors with a color, for the fade to start from
-void MCSS_BlendPalette(MCSSSystem *system, MCSS *mcss, u8 evy, u32 color) {
-    MCSSLoad *load = GFL_HeapAllocate(HEAPID_TAIL((HeapID)mcss->heapId), sizeof(MCSSLoad), TRUE, "mcss.c", 1891);
+void MCSS_BlendPalette(MultiCellSpriteSystem *system, MULTI_CELL_SPRITE *mcss, u8 evy, u32 color) {
+    MultiCellSpriteLoad *load =
+        GFL_HeapAllocate(HEAPID_TAIL((HeapID)mcss->heapId), sizeof(MultiCellSpriteLoad), TRUE, "mcss.c", 1891);
 
     load->system = system;
-    load->inTcbMgr = system->tcbMgr != NULL;
+    load->inTcbManager = system->tcbMgr != NULL;
     load->mcss = mcss;
     load->plttProxy = &mcss->plttProxy;
-    load->plttAddr = system->plttBase + mcss->index * MCSS_PLTT_SIZE;
+    load->plttAddr = system->plttBase + mcss->index * MULTI_CELL_SPRITE_PLTT_SIZE;
     load->pltt = GFL_HeapAllocate(HEAPID_TAIL((HeapID)mcss->heapId), sizeof(NNSG2dPaletteData), FALSE, "mcss.c", 1899);
     load->pltt->fmt = mcss->plttProxy.fmt;
     load->pltt->bExtendedPlt = FALSE;
@@ -935,14 +941,14 @@ void MCSS_BlendPalette(MCSSSystem *system, MCSS *mcss, u8 evy, u32 color) {
     BlendColors(mcss->pltt, load->pltt->pRawData, mcss->plttSize / 2, evy, color);
     MI_CpuCopy16(load->pltt->pRawData, mcss->blendedPltt, mcss->plttSize);
     if (mcss->blendTcb != NULL) {
-        MCSS_RemovePaletteTask(mcss->blendTcb);
+        MultiCellSprite_RemovePaletteTask(mcss->blendTcb);
         mcss->blendTcb = NULL;
     }
     if (mcss->fading == FALSE) {
         if (system->tcbMgr != NULL) {
-            mcss->blendTcb = GFL_TCBMgrAddTask(system->tcbMgr, MCSS_PaletteTask, load, 0);
+            mcss->blendTcb = GFL_TCBMgrAddTask(system->tcbMgr, MultiCellSprite_PaletteTask, load, 0);
         } else {
-            mcss->blendTcb = GFL_VBlankTCBAdd(MCSS_PaletteTask, load, 0);
+            mcss->blendTcb = GFL_VBlankTCBAdd(MultiCellSprite_PaletteTask, load, 0);
         }
     } else {
         GFL_HeapFree(load->pltt->pRawData);
@@ -953,14 +959,15 @@ void MCSS_BlendPalette(MCSSSystem *system, MCSS *mcss, u8 evy, u32 color) {
 }
 
 // Puts the sprite's own colors back
-void MCSS_ResetPalette(MCSSSystem *system, MCSS *mcss) {
-    MCSSLoad *load = GFL_HeapAllocate(HEAPID_TAIL((HeapID)mcss->heapId), sizeof(MCSSLoad), TRUE, "mcss.c", 1944);
+void MCSS_ResetPalette(MultiCellSpriteSystem *system, MULTI_CELL_SPRITE *mcss) {
+    MultiCellSpriteLoad *load =
+        GFL_HeapAllocate(HEAPID_TAIL((HeapID)mcss->heapId), sizeof(MultiCellSpriteLoad), TRUE, "mcss.c", 1944);
 
     load->system = system;
-    load->inTcbMgr = system->tcbMgr != NULL;
+    load->inTcbManager = system->tcbMgr != NULL;
     load->mcss = mcss;
     load->plttProxy = &mcss->plttProxy;
-    load->plttAddr = system->plttBase + mcss->index * MCSS_PLTT_SIZE;
+    load->plttAddr = system->plttBase + mcss->index * MULTI_CELL_SPRITE_PLTT_SIZE;
     load->pltt = GFL_HeapAllocate(HEAPID_TAIL((HeapID)mcss->heapId), sizeof(NNSG2dPaletteData), FALSE, "mcss.c", 1952);
     load->pltt->fmt = mcss->plttProxy.fmt;
     load->pltt->bExtendedPlt = FALSE;
@@ -968,45 +975,45 @@ void MCSS_ResetPalette(MCSSSystem *system, MCSS *mcss) {
     load->pltt->pRawData = GFL_HeapAllocate(HEAPID_TAIL((HeapID)mcss->heapId), mcss->plttSize, FALSE, "mcss.c", 1957);
     MI_CpuCopy16(mcss->pltt, load->pltt->pRawData, mcss->plttSize);
     if (mcss->blendTcb != NULL) {
-        MCSS_RemovePaletteTask(mcss->blendTcb);
+        MultiCellSprite_RemovePaletteTask(mcss->blendTcb);
         mcss->blendTcb = NULL;
     }
     if (system->tcbMgr != NULL) {
-        mcss->blendTcb = GFL_TCBMgrAddTask(system->tcbMgr, MCSS_PaletteTask, load, 0);
+        mcss->blendTcb = GFL_TCBMgrAddTask(system->tcbMgr, MultiCellSprite_PaletteTask, load, 0);
     } else {
-        mcss->blendTcb = GFL_VBlankTCBAdd(MCSS_PaletteTask, load, 0);
+        mcss->blendTcb = GFL_VBlankTCBAdd(MultiCellSprite_PaletteTask, load, 0);
     }
     mcss->blended = FALSE;
 }
 
-void MCSS_RestartAnimation(MCSS *mcss) {
+void MCSS_RestartAnimation(MULTI_CELL_SPRITE *mcss) {
     NNS_G2dRestartMCAnimation(&mcss->mcAnim);
 }
 
-void MCSS_RequestRestart(MCSS *mcss) {
+void MCSS_RequestRestart(MULTI_CELL_SPRITE *mcss) {
     mcss->restart = TRUE;
 }
 
-void MCSS_SetReverse(MCSS *mcss, BOOL flag) {
+void MCSS_SetReverse(MULTI_CELL_SPRITE *mcss, BOOL flag) {
     mcss->reverse = flag;
 }
 
-void MCSSSys_SetCellDepth(MCSSSystem *system, u32 value) {
+void MCSSSys_SetCellDepth(MultiCellSpriteSystem *system, u32 value) {
     system->cellDepth = value;
 }
 
-void MCSSSys_SetOrthoNear(MCSSSystem *system, BOOL flag) {
+void MCSSSys_SetOrthoNear(MultiCellSpriteSystem *system, BOOL flag) {
     system->orthoNear = flag;
 }
 
 // Reads a sprite's files and starts the load of its characters and palette
-static void LoadMCSSGraphicsData(MCSSSystem *system, int index, const MCSSLoadInfo *info) {
-    MCSS *mcss = system->mcss[index];
-    MCSSLoad *load;
+static void LoadMultiCellSpriteGraphicsData(MultiCellSpriteSystem *system, int index, const MCSSLoadInfo *info) {
+    MULTI_CELL_SPRITE *mcss = system->mcss[index];
+    MultiCellSpriteLoad *load;
     HeapID heapId = info->unk20 == 1 ? HEAPID_TAIL((HeapID)mcss->heapId) : mcss->heapId;
 
     if (system->arc != NULL && system->arcId == info->arcId) {
-        LoadMCSSGraphicsDataArc(system, index, info);
+        LoadMultiCellSpriteGraphicsDataArc(system, index, info);
         return;
     }
 
@@ -1019,15 +1026,18 @@ static void LoadMCSSGraphicsData(MCSSSystem *system, int index, const MCSSLoadIn
     mcss->mcAnimFile = GFL_G2DIOReadNMAR(info->arcId, info->multiCellAnime, FALSE, &mcss->mcAnimBank, heapId);
     MCSS_SetAnimation(mcss, 0);
     mcss->bin = GFL_ArcSysReadHeapNew(info->arcId, info->bin, heapId);
-    mcss->binTail = (MCSSBinTail *)((u8 *)mcss->bin + ((sizeof(MCSSBin) + mcss->bin->count * sizeof(MCSSCell)) & ~3));
+    mcss->binTail =
+        (MultiCellSpriteBinTail *)((u8 *)mcss->bin +
+                                   ((sizeof(MultiCellSpriteBin) + mcss->bin->count * sizeof(MultiCellSpriteCell)) &
+                                    ~3));
 
-    load = GFL_HeapAllocate(HEAPID_TAIL((HeapID)mcss->heapId), sizeof(MCSSLoad), TRUE, "mcss.c", 2114);
+    load = GFL_HeapAllocate(HEAPID_TAIL((HeapID)mcss->heapId), sizeof(MultiCellSpriteLoad), TRUE, "mcss.c", 2114);
     load->system = system;
-    load->inTcbMgr = system->tcbMgr != NULL;
+    load->inTcbManager = system->tcbMgr != NULL;
     load->imageProxy = &mcss->imageProxy;
     load->plttProxy = &mcss->plttProxy;
-    load->charAddr = system->texBase + index * MCSS_TEX_SIZE;
-    load->plttAddr = system->plttBase + index * MCSS_PLTT_SIZE;
+    load->charAddr = system->texBase + index * MULTI_CELL_SPRITE_TEX_SIZE;
+    load->plttAddr = system->plttBase + index * MULTI_CELL_SPRITE_PLTT_SIZE;
     load->mcss = mcss;
     load->charFile =
         GFL_G2DIOReadBGNCGR(info->arcId, info->character, TRUE, &load->chars, HEAPID_TAIL((HeapID)mcss->heapId));
@@ -1043,20 +1053,20 @@ static void LoadMCSSGraphicsData(MCSSSystem *system, int index, const MCSSLoadIn
         }
     }
     if (mcss->mosaic != 0) {
-        MCSS_MakeMosaic(mcss, load);
+        MultiCellSprite_MakeMosaic(mcss, load);
     }
     if (system->tcbMgr != NULL) {
-        mcss->loadTcb = GFL_TCBMgrAddTask(system->tcbMgr, MCSS_LoadTask, load, 0);
+        mcss->loadTcb = GFL_TCBMgrAddTask(system->tcbMgr, MultiCellSprite_LoadTask, load, 0);
     } else {
-        mcss->loadTcb = GFL_VBlankTCBAdd(MCSS_LoadTask, load, 0);
+        mcss->loadTcb = GFL_VBlankTCBAdd(MultiCellSprite_LoadTask, load, 0);
     }
 }
 
-// LoadMCSSGraphicsData from the archive that the system has open
-static void LoadMCSSGraphicsDataArc(MCSSSystem *system, int index, const MCSSLoadInfo *info) {
-    MCSS *mcss = system->mcss[index];
+// LoadMultiCellSpriteGraphicsData from the archive that the system has open
+static void LoadMultiCellSpriteGraphicsDataArc(MultiCellSpriteSystem *system, int index, const MCSSLoadInfo *info) {
+    MULTI_CELL_SPRITE *mcss = system->mcss[index];
     ArcTool *arc = system->arc;
-    MCSSLoad *load;
+    MultiCellSpriteLoad *load;
 
     mcss->loaded = FALSE;
     NNS_G2dInitImageProxy(&mcss->imageProxy);
@@ -1067,15 +1077,18 @@ static void LoadMCSSGraphicsDataArc(MCSSSystem *system, int index, const MCSSLoa
     mcss->mcAnimFile = GFL_G2DIOReadNMARArc(arc, info->multiCellAnime, FALSE, &mcss->mcAnimBank, mcss->heapId);
     MCSS_SetAnimation(mcss, 0);
     mcss->bin = GFL_ArcToolReadHeapNew(arc, info->bin, mcss->heapId);
-    mcss->binTail = (MCSSBinTail *)((u8 *)mcss->bin + ((sizeof(MCSSBin) + mcss->bin->count * sizeof(MCSSCell)) & ~3));
+    mcss->binTail =
+        (MultiCellSpriteBinTail *)((u8 *)mcss->bin +
+                                   ((sizeof(MultiCellSpriteBin) + mcss->bin->count * sizeof(MultiCellSpriteCell)) &
+                                    ~3));
 
-    load = GFL_HeapAllocate(HEAPID_TAIL((HeapID)mcss->heapId), sizeof(MCSSLoad), TRUE, "mcss.c", 2221);
+    load = GFL_HeapAllocate(HEAPID_TAIL((HeapID)mcss->heapId), sizeof(MultiCellSpriteLoad), TRUE, "mcss.c", 2221);
     load->system = system;
-    load->inTcbMgr = system->tcbMgr != NULL;
+    load->inTcbManager = system->tcbMgr != NULL;
     load->imageProxy = &mcss->imageProxy;
     load->plttProxy = &mcss->plttProxy;
-    load->charAddr = system->texBase + index * MCSS_TEX_SIZE;
-    load->plttAddr = system->plttBase + index * MCSS_PLTT_SIZE;
+    load->charAddr = system->texBase + index * MULTI_CELL_SPRITE_TEX_SIZE;
+    load->plttAddr = system->plttBase + index * MULTI_CELL_SPRITE_PLTT_SIZE;
     load->mcss = mcss;
     load->charFile =
         GFL_G2DIOReadBGNCGRArc(arc, info->character, TRUE, &load->chars, HEAPID_TAIL((HeapID)mcss->heapId));
@@ -1091,23 +1104,23 @@ static void LoadMCSSGraphicsDataArc(MCSSSystem *system, int index, const MCSSLoa
         }
     }
     if (mcss->mosaic != 0) {
-        MCSS_MakeMosaic(mcss, load);
+        MultiCellSprite_MakeMosaic(mcss, load);
     }
     if (system->tcbMgr != NULL) {
-        mcss->loadTcb = GFL_TCBMgrAddTask(system->tcbMgr, MCSS_LoadTask, load, 0);
+        mcss->loadTcb = GFL_TCBMgrAddTask(system->tcbMgr, MultiCellSprite_LoadTask, load, 0);
     } else {
-        mcss->loadTcb = GFL_VBlankTCBAdd(MCSS_LoadTask, load, 0);
+        mcss->loadTcb = GFL_VBlankTCBAdd(MultiCellSprite_LoadTask, load, 0);
     }
 }
 
 // Loads a sprite's characters and palette to VRAM. With a mosaic the characters go a frame before the palette
-static void MCSS_LoadTask(TCB *tcb, void *data) {
-    MCSSLoad *load = data;
+static void MultiCellSprite_LoadTask(TCB *tcb, void *data) {
+    MultiCellSpriteLoad *load = data;
 
-    if (load->inTcbMgr == FALSE) {
+    if (load->inTcbManager == FALSE) {
         u32 line = GX_GetVCount();
 
-        if (line < MCSS_LOAD_LINE_MIN || line > MCSS_LOAD_LINE_MAX) {
+        if (line < MULTI_CELL_SPRITE_LOAD_LINE_MIN || line > MULTI_CELL_SPRITE_LOAD_LINE_MAX) {
             return;
         }
     }
@@ -1137,13 +1150,13 @@ static void MCSS_LoadTask(TCB *tcb, void *data) {
 }
 
 // Loads a palette that the system made to VRAM
-static void MCSS_PaletteTask(TCB *tcb, void *data) {
-    MCSSLoad *load = data;
+static void MultiCellSprite_PaletteTask(TCB *tcb, void *data) {
+    MultiCellSpriteLoad *load = data;
 
-    if (load->inTcbMgr == FALSE) {
+    if (load->inTcbManager == FALSE) {
         u32 line = GX_GetVCount();
 
-        if (line < MCSS_LOAD_LINE_MIN || line > MCSS_LOAD_LINE_MAX) {
+        if (line < MULTI_CELL_SPRITE_LOAD_LINE_MIN || line > MULTI_CELL_SPRITE_LOAD_LINE_MAX) {
             return;
         }
     }
@@ -1163,28 +1176,29 @@ static void MCSS_PaletteTask(TCB *tcb, void *data) {
     GFL_TCBRemove(tcb);
 }
 
-static void MCSS_InitMCAnime(MCSS *mcss, u32 mcType) {
+static void MultiCellSprite_InitMCAnim(MULTI_CELL_SPRITE *mcss, u32 mcType) {
     u32 size = NNS_G2dGetMCWorkAreaSize(mcss->mcBank, mcType);
 
     mcss->mcWork = GFL_HeapAllocate(mcss->heapId, size, FALSE, "mcss.c", 2418);
     NNS_G2dInitMCAnimationInstance(&mcss->mcAnim, mcss->mcWork, mcss->animBank, mcss->cellBank, mcss->mcBank, mcType);
 }
 
-static void MCSS_SetMaterial(void) {
+static void MultiCellSprite_SetMaterial(void) {
     G3_MaterialColorDiffAmb(GX_RGB(31, 31, 31), GX_RGB(16, 16, 16), TRUE);
     G3_MaterialColorSpecEmi(GX_RGB(16, 16, 16), GX_RGB(0, 0, 0), FALSE);
 }
 
 // A step of a sprite's palette fade
-static void MCSS_UpdatePaletteFade(MCSSSystem *system, MCSS *mcss) {
+static void MultiCellSprite_UpdatePaletteFade(MultiCellSpriteSystem *system, MULTI_CELL_SPRITE *mcss) {
     if (mcss->fadeWaitCount == 0) {
-        MCSSLoad *load = GFL_HeapAllocate(HEAPID_TAIL((HeapID)mcss->heapId), sizeof(MCSSLoad), TRUE, "mcss.c", 2467);
+        MultiCellSpriteLoad *load =
+            GFL_HeapAllocate(HEAPID_TAIL((HeapID)mcss->heapId), sizeof(MultiCellSpriteLoad), TRUE, "mcss.c", 2467);
 
         load->system = system;
-        load->inTcbMgr = system->tcbMgr != NULL;
+        load->inTcbManager = system->tcbMgr != NULL;
         load->mcss = mcss;
         load->plttProxy = &mcss->plttProxy;
-        load->plttAddr = system->plttBase + mcss->index * MCSS_PLTT_SIZE;
+        load->plttAddr = system->plttBase + mcss->index * MULTI_CELL_SPRITE_PLTT_SIZE;
         load->pltt =
             GFL_HeapAllocate(HEAPID_TAIL((HeapID)mcss->heapId), sizeof(NNSG2dPaletteData), FALSE, "mcss.c", 2475);
         load->pltt->fmt = mcss->plttProxy.fmt;
@@ -1198,13 +1212,13 @@ static void MCSS_UpdatePaletteFade(MCSSSystem *system, MCSS *mcss) {
             BlendColors(mcss->pltt, load->pltt->pRawData, mcss->plttSize / 2, mcss->fadeLevel, mcss->fadeColor);
         }
         if (mcss->fadeTcb != NULL) {
-            MCSS_RemovePaletteTask(mcss->fadeTcb);
+            MultiCellSprite_RemovePaletteTask(mcss->fadeTcb);
             mcss->fadeTcb = NULL;
         }
         if (system->tcbMgr != NULL) {
-            mcss->fadeTcb = GFL_TCBMgrAddTask(system->tcbMgr, MCSS_PaletteTask, load, 0);
+            mcss->fadeTcb = GFL_TCBMgrAddTask(system->tcbMgr, MultiCellSprite_PaletteTask, load, 0);
         } else {
-            mcss->fadeTcb = GFL_VBlankTCBAdd(MCSS_PaletteTask, load, 0);
+            mcss->fadeTcb = GFL_VBlankTCBAdd(MultiCellSprite_PaletteTask, load, 0);
         }
         if (mcss->fadeLevel == mcss->fadeEnd) {
             mcss->fading = FALSE;
@@ -1222,7 +1236,7 @@ static void MCSS_UpdatePaletteFade(MCSSSystem *system, MCSS *mcss) {
 }
 
 // Frees a sprite's files and stops its load
-static void MCSS_FreeFiles(MCSS *mcss) {
+static void MultiCellSprite_FreeFiles(MULTI_CELL_SPRITE *mcss) {
     GFL_HeapFree(mcss->cellFile);
     GFL_HeapFree(mcss->animFile);
     GFL_HeapFree(mcss->mcFile);
@@ -1240,14 +1254,14 @@ static void MCSS_FreeFiles(MCSS *mcss) {
     mcss->pltt = NULL;
     mcss->blendedPltt = NULL;
     if (mcss->loadTcb != NULL) {
-        MCSS_RemoveLoadTask(mcss->loadTcb);
+        MultiCellSprite_RemoveLoadTask(mcss->loadTcb);
         mcss->loadTcb = NULL;
     }
 }
 
-// Removes a task of MCSS_LoadTask
-static void MCSS_RemoveLoadTask(TCB *tcb) {
-    MCSSLoad *load = GFL_TCBGetData(tcb);
+// Removes a task of MultiCellSprite_LoadTask
+static void MultiCellSprite_RemoveLoadTask(TCB *tcb) {
+    MultiCellSpriteLoad *load = GFL_TCBGetData(tcb);
 
     if (load->charFile != NULL) {
         GFL_HeapFree(load->charFile);
@@ -1259,9 +1273,9 @@ static void MCSS_RemoveLoadTask(TCB *tcb) {
     GFL_TCBRemove(tcb);
 }
 
-// Removes a task of MCSS_PaletteTask
-static void MCSS_RemovePaletteTask(TCB *tcb) {
-    MCSSLoad *load = GFL_TCBGetData(tcb);
+// Removes a task of MultiCellSprite_PaletteTask
+static void MultiCellSprite_RemovePaletteTask(TCB *tcb) {
+    MultiCellSpriteLoad *load = GFL_TCBGetData(tcb);
 
     GFL_HeapFree(load->pltt->pRawData);
     GFL_HeapFree(load->pltt);
@@ -1271,7 +1285,7 @@ static void MCSS_RemovePaletteTask(TCB *tcb) {
 
 // Makes a mosaic of a sprite's characters: fills each block of the mosaic's size in each quad with the first color
 // found in it
-static void MCSS_MakeMosaic(MCSS *mcss, MCSSLoad *load) {
+static void MultiCellSprite_MakeMosaic(MULTI_CELL_SPRITE *mcss, MultiCellSpriteLoad *load) {
     int texWidth;
     u8 *chars;
     u32 i;
@@ -1360,7 +1374,7 @@ static void MCSS_MakeMosaic(MCSS *mcss, MCSSLoad *load) {
                         blockTop = t + y;
                         fillRow = blockTop + k;
                         pixel = column / 2 + fillRow * texWidth;
-                        if (pixel < MCSS_TEX_SIZE) {
+                        if (pixel < MULTI_CELL_SPRITE_TEX_SIZE) {
                             if (column & 1) {
                                 chars[pixel] = (chars[pixel] & 0x0f) | colorHi;
                             } else {
@@ -1418,7 +1432,7 @@ static void MCSS_MakeMosaic(MCSS *mcss, MCSSLoad *load) {
                             blockTop2 = t2 + y;
                             fillRow2 = blockTop2 + k;
                             pixel = column / 2 + fillRow2 * texWidth;
-                            if (pixel < MCSS_TEX_SIZE) {
+                            if (pixel < MULTI_CELL_SPRITE_TEX_SIZE) {
                                 if (column & 1) {
                                     chars[pixel] = (chars[pixel] & 0x0f) | colorHi;
                                 } else {
@@ -1434,7 +1448,7 @@ static void MCSS_MakeMosaic(MCSS *mcss, MCSSLoad *load) {
 }
 
 // A vector times a 4x4 matrix, with the w that the result is to be divided by
-static void MCSS_MulVecMtx44(const VecFx32 *vec, const MtxFx44 *mtx, VecFx32 *dest, fx32 *w) {
+static void MultiCellSprite_MulVecMtx44(const VecFx32 *vec, const MtxFx44 *mtx, VecFx32 *dest, fx32 *w) {
     fx64 y = vec->y;
     fx64 x = vec->x;
     fx64 z = vec->z;

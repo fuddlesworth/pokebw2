@@ -7,7 +7,7 @@
 Images are indexed PNGs: their pixel indices select colors in the adjacent
 JASC palette. Nitro cell, animation, and other binary resources remain separate
 files so every archive member has a source without inventing lossy metadata. A
-cell, animation or MCSS file may be replaced by its JSON (nitro_cells.py edit),
+cell, animation or MULTI_CELL_SPRITE file may be replaced by its JSON (nitro_cells.py edit),
 which packs as the game's file where it is unchanged.
 """
 
@@ -149,7 +149,7 @@ def battle_file(root, index, musical):
 @lru_cache(maxsize=1)
 def icon_palettes():
     source = (ROOT / "src/pml/pml_pokemon_icon.c").read_text()
-    table = source.split("static const u8 sPokeIconPalettes[] = {", 1)[1].split("};", 1)[0]
+    table = source.split("static const u8 sPokemonIconPalettes[] = {", 1)[1].split("};", 1)[0]
     return [int(value, 16) for value in re.findall(r"0x[0-9a-fA-F]+", table)]
 
 

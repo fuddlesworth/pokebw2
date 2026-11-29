@@ -22,26 +22,27 @@ enum {
 u32 GetPokemonGraphicsARCID(void);
 // The characters of the whole sprite as one cell
 u32 GetPokemonSingleCellCharacterDataNo(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg);
-// The characters of the sprite's parts, which GetPokemonMultiCellsDataNo puts together
-u32 GetPokemonCharacterDataNo(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg);
+// The characters of the sprite's parts, which GetPokemonMultiCellsDataNumber puts together
+u32 GetPokemonCharacterDataNumber(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg);
 u32 GetPokemonPaletteDataNo(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg);
-u32 GetPokemonCellsDataNo(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg);
-u32 GetPokemonCellAnimeDataNo(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg);
-u32 GetPokemonMultiCellsDataNo(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg);
-u32 GetPokemonMultiCellAnimeDataNo(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg);
-u32 GetPokemonBinFileDataNo(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg);
+u32 GetPokemonCellsDataNumber(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg);
+u32 GetPokemonCellAnimDataNumber(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg);
+u32 GetPokemonMultiCellsDataNumber(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg);
+u32 GetPokemonMultiCellAnimDataNumber(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg);
+u32 GetPokemonBinFileDataNumber(u32 arcId, u32 species, u32 form, u32 sex, BOOL rare, u32 dir, BOOL egg);
 // Rearranges a single-cell sprite's characters, its four OBJs one after the other, into one image 12 characters wide
 void PokeGra_CellCharsToImage(NNSG2dCharacterData *chars, HeapID heapId);
 
-// The files of a trainer class's sprite in GetTrainerSpriteARCID's archive, with the flags of GetTrSpriteBaseDatID
+// The files of a trainer class's sprite in GetTrainerSpriteARCID's archive, with the flags of
+// GetTrainerSpriteBaseDataID
 u32 GetTrainerSpriteARCID(BOOL back);
-u32 GetTrSpriteCharacter2DatID(u32 trainerClass, u32 flags);
-u32 GetTrSpritePaletteDatID(u32 trainerClass, u32 flags);
-u32 GetTrSpriteCellDatID(u32 trainerClass, u32 flags);
-u32 GetTrSpriteCellAnmDatID(u32 trainerClass, u32 flags);
-u32 GetTrSpriteMultiCellDatID(u32 trainerClass, u32 flags);
-u32 GetTrSpriteMultiCellAnmDatID(u32 trainerClass, u32 flags);
-u32 GetTrSpriteBinDatID(u32 trainerClass, u32 flags);
+u32 GetTrainerSpriteCharacter2DataID(u32 trainerClass, u32 flags);
+u32 GetTrainerSpritePaletteDataID(u32 trainerClass, u32 flags);
+u32 GetTrainerSpriteCellDataID(u32 trainerClass, u32 flags);
+u32 GetTrainerSpriteCellAnimDataID(u32 trainerClass, u32 flags);
+u32 GetTrainerSpriteMultiCellDataID(u32 trainerClass, u32 flags);
+u32 GetTrainerSpriteMultiCellAnimDataID(u32 trainerClass, u32 flags);
+u32 GetTrainerSpriteBinDataID(u32 trainerClass, u32 flags);
 
 // Loads a Pokémon's sprite as characters of one cell, with a Spinda's spots drawn from its personality, returning the
 // file to free

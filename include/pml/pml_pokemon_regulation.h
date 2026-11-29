@@ -48,7 +48,7 @@ enum {
 
 struct Regulation {
     u8 name;
-    u8 ruleNo;
+    u8 ruleNumber;
     // How many Pokémon may be entered
     u8 minCount;
     u8 maxCount;
@@ -181,7 +181,7 @@ void PokeRegulation_Load(u32 fileId, Regulation *regulation);
 // Launcher to the players
 RegulationPrintMsg *PokeRegulation_CreatePrintMsg(Regulation *regulation, WordSet *wordset, HeapID heapId,
                                                   BOOL launcher);
-void PokeRegulation_FreePrintMsg(RegulationPrintMsg *printMsg);
+void PokeRegulation_FreePrintMsg(RegulationPrintMsg *printMessage);
 // Picks Pokémon of a party that the regulation allows, by their slots from 1, and returns whether it found a team
 BOOL PokeRegulation_PickTeam(Regulation *regulation, PokeParty *party, u8 *picked);
 // Values out of the parameter's range are ignored

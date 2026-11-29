@@ -250,6 +250,6 @@ static void MusPokeDraw_GetLoadInfo(MusicalPoke *musPoke, MCSSLoadInfo *info, BO
     info->multiCells = MusicalMcss_GetMultiCellsDataNo(info->arcId, species, form, sex, rare, dir, FALSE);
     info->multiCellAnime = MusicalMcss_GetMultiCellAnimeDataNo(info->arcId, species, form, sex, rare, dir, FALSE);
     info->bin = MusicalMcss_GetBinFileDataNo(info->arcId, species, form, sex, rare, dir, FALSE);
-    // This renderer uses the shared loader word as personality, unlike the standard MCSS heap selector.
+    // This renderer uses the shared loader word as personality, unlike the standard MULTI_CELL_SPRITE heap selector.
     info->unk20 = musPoke->personality;
 }

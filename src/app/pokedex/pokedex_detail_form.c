@@ -228,7 +228,7 @@ typedef struct {
 } SpriteAnim;
 
 typedef struct {
-    MCSS *mcss;
+    MULTI_CELL_SPRITE *mcss;
     SpriteAnim *anim;
     PokedexDetailFormPos pos[POS_COUNT];
 } Sprite;
@@ -268,7 +268,7 @@ typedef struct {
 struct PokedexDetailFormWork {
     ClActUnit *unit;
     Font *font;
-    MCSSSystem *mcssSys;
+    MultiCellSpriteSystem *mcssSys;
     Sprite sprites[SPRITE_COUNT];
     void *tcbBuffer;
     TCBManager *tcbMgr;
@@ -372,14 +372,14 @@ static void PokedexDetailForm_CreateMCSS(PokedexDetailFormParam *param, PokedexD
                                          PokedexDetailCommon *common);
 static void PokedexDetailForm_FreeMCSS(PokedexDetailFormParam *param, PokedexDetailFormWork *wk,
                                        PokedexDetailCommon *common);
-static MCSS *PokedexDetailForm_AddMCSS(MCSSSystem *system, u32 species, u32 form, u32 sex, u32 rare, u32 egg, u32 back,
-                                       u32 personality);
-static void PokedexDetailForm_RemoveMCSS(MCSSSystem *system, MCSS *mcss);
-static void PokedexDetailForm_SetShadow(MCSS *mcss);
-static void PokedexDetailForm_GetBesidePos(MCSS *mcss, VecFx32 *pos);
-static void PokedexDetailForm_CreateSprite(Sprite *sprite, HeapID heapId, MCSSSystem *system, u32 species, u32 form,
-                                           u32 sex, u32 rare, u32 egg, u32 back, u32 personality);
-static void PokedexDetailForm_FreeSprite(Sprite *sprite, MCSSSystem *system);
+static MULTI_CELL_SPRITE *PokedexDetailForm_AddMCSS(MultiCellSpriteSystem *system, u32 species, u32 form, u32 sex,
+                                                    u32 rare, u32 egg, u32 back, u32 personality);
+static void PokedexDetailForm_RemoveMCSS(MultiCellSpriteSystem *system, MULTI_CELL_SPRITE *mcss);
+static void PokedexDetailForm_SetShadow(MULTI_CELL_SPRITE *mcss);
+static void PokedexDetailForm_GetBesidePos(MULTI_CELL_SPRITE *mcss, VecFx32 *pos);
+static void PokedexDetailForm_CreateSprite(Sprite *sprite, HeapID heapId, MultiCellSpriteSystem *system, u32 species,
+                                           u32 form, u32 sex, u32 rare, u32 egg, u32 back, u32 personality);
+static void PokedexDetailForm_FreeSprite(Sprite *sprite, MultiCellSpriteSystem *system);
 static void PokedexDetailForm_InitSpriteAnim(SpriteAnim *anim, int sprite, PokedexDetailFormWork *wk);
 static void PokedexDetailForm_PlaySpriteAnim(Sprite *sprite);
 static void PokedexDetailForm_StopSpriteAnim(Sprite *sprite);
@@ -1517,11 +1517,11 @@ static void PokedexDetailForm_FreeMCSS(PokedexDetailFormParam *param, PokedexDet
     GFL_HeapFree(wk->tcbBuffer);
 }
 
-static MCSS *PokedexDetailForm_AddMCSS(MCSSSystem *system, u32 species, u32 form, u32 sex, u32 rare, u32 egg, u32 back,
-                                       u32 personality) {
+static MULTI_CELL_SPRITE *PokedexDetailForm_AddMCSS(MultiCellSpriteSystem *system, u32 species, u32 form, u32 sex,
+                                                    u32 rare, u32 egg, u32 back, u32 personality) {
     VecFx32 scale = { FX32_ONE * 16, FX32_ONE * 16, FX32_ONE };
     MCSSLoadInfo info;
-    MCSS *mcss;
+    MULTI_CELL_SPRITE *mcss;
 
     if (species == SPECIES_SPINDA) {
         MCSSSys_SetSpindaLoadCallback(system, personality);
@@ -1535,12 +1535,12 @@ static MCSS *PokedexDetailForm_AddMCSS(MCSSSystem *system, u32 species, u32 form
     return mcss;
 }
 
-static void PokedexDetailForm_RemoveMCSS(MCSSSystem *system, MCSS *mcss) {
+static void PokedexDetailForm_RemoveMCSS(MultiCellSpriteSystem *system, MULTI_CELL_SPRITE *mcss) {
     MCSS_Hide(mcss);
     MCSSSys_Remove(system, mcss);
 }
 
-static void PokedexDetailForm_SetShadow(MCSS *mcss) {
+static void PokedexDetailForm_SetShadow(MULTI_CELL_SPRITE *mcss) {
     f32 x = -(f32)MCSS_GetOffsetX(mcss) * 0.25f;
     VecFx32 offset;
 
@@ -1550,7 +1550,7 @@ static void PokedexDetailForm_SetShadow(MCSS *mcss) {
     MCSS_SetPositionOffset(mcss, &offset);
 }
 
-static void PokedexDetailForm_GetBesidePos(MCSS *mcss, VecFx32 *pos) {
+static void PokedexDetailForm_GetBesidePos(MULTI_CELL_SPRITE *mcss, VecFx32 *pos) {
     VecFx32 cur;
 
     MCSS_GetPosition(mcss, &cur);
@@ -1559,8 +1559,8 @@ static void PokedexDetailForm_GetBesidePos(MCSS *mcss, VecFx32 *pos) {
     pos->z = cur.z + sPokedexDetailFormOffsets[2].z;
 }
 
-static void PokedexDetailForm_CreateSprite(Sprite *sprite, HeapID heapId, MCSSSystem *system, u32 species, u32 form,
-                                           u32 sex, u32 rare, u32 egg, u32 back, u32 personality) {
+static void PokedexDetailForm_CreateSprite(Sprite *sprite, HeapID heapId, MultiCellSpriteSystem *system, u32 species,
+                                           u32 form, u32 sex, u32 rare, u32 egg, u32 back, u32 personality) {
     sprite->mcss = PokedexDetailForm_AddMCSS(system, species, form, sex, rare, egg, back, personality);
     sprite->anim = GFL_HeapAllocate(heapId, sizeof(SpriteAnim), TRUE, "zukan_detail_form.c", 2737);
     NNS_G2dSetAnimCtrlCallBackFunctor(&MCSS_GetMultiCellAnimation(sprite->mcss)->animCtrl,
@@ -1569,7 +1569,7 @@ static void PokedexDetailForm_CreateSprite(Sprite *sprite, HeapID heapId, MCSSSy
     PokedexDetailForm_InitSpritePositions(sprite->pos, species, form, sex, rare, egg, back, personality);
 }
 
-static void PokedexDetailForm_FreeSprite(Sprite *sprite, MCSSSystem *system) {
+static void PokedexDetailForm_FreeSprite(Sprite *sprite, MultiCellSpriteSystem *system) {
     if (sprite->mcss != NULL) {
         PokedexDetailForm_RemoveMCSS(system, sprite->mcss);
     }
@@ -3290,7 +3290,7 @@ static void PokedexDetailForm_SwapCurNext(PokedexDetailFormParam *param, Pokedex
     wk->cur = wk->next;
     wk->next = index;
     {
-        MCSS *mcss = wk->sprites[SPRITE_CUR_FRONT].mcss;
+        MULTI_CELL_SPRITE *mcss = wk->sprites[SPRITE_CUR_FRONT].mcss;
         SpriteAnim *anim = wk->sprites[SPRITE_CUR_FRONT].anim;
 
         wk->sprites[SPRITE_CUR_FRONT].mcss = wk->sprites[SPRITE_NEXT_FRONT].mcss;
@@ -3305,7 +3305,7 @@ static void PokedexDetailForm_SwapCurNext(PokedexDetailFormParam *param, Pokedex
         }
     }
     {
-        MCSS *mcss = wk->sprites[SPRITE_CUR_BACK].mcss;
+        MULTI_CELL_SPRITE *mcss = wk->sprites[SPRITE_CUR_BACK].mcss;
         SpriteAnim *anim = wk->sprites[SPRITE_CUR_BACK].anim;
 
         wk->sprites[SPRITE_CUR_BACK].mcss = wk->sprites[SPRITE_NEXT_BACK].mcss;

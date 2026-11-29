@@ -6,7 +6,7 @@ archive from them, which the build does.
     walking_pokemon_data.py dump extract/b2_us/files res/field/actors
     walking_pokemon_data.py pack res/field/actors ARCHIVE
 
-The archive's one file is a table (TPokeEntry in tpoke_data.c) of species, sex and form, each with the object code
+The archive's one file is a table (WalkingPokemonEntry in tpoke_data.c) of species, sex and form, each with the object code
 whose actor shows it, which GetPokemonFieldOBJCODE looks up for the Entree Forest, the Hidden Grottoes and Game Sync:
 the first entry of the species and form whose sex is the Pokémon's, or either. pokemon/<code>/pokemon.json is the entry
 of OBJ_CODE_POKEMON_<CODE>, and the table has the codes that have one in the order of generated/obj_codes.txt. Both
@@ -25,7 +25,7 @@ from tools.data.narc import read_narc, write_narc  # noqa: E402
 
 ARCHIVE = "a/2/0/8"
 ENTRY = struct.Struct("<4H")
-# An entry's sex: GENDER_MALE, GENDER_FEMALE, or TPOKE_SEX_ANY for either, which the file writes as null
+# An entry's sex: GENDER_MALE, GENDER_FEMALE, or WALKING_POKEMON_SEX_ANY for either, which the file writes as null
 SEXES = ["GENDER_MALE", "GENDER_FEMALE", None]
 FILE_NAME = "pokemon.json"
 CODE_PREFIX = "OBJ_CODE_POKEMON_"

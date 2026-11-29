@@ -72,7 +72,7 @@ typedef struct {
 } PStaSubGesture;
 
 struct PStaSubWork {
-    MCSS *mcss[2];
+    MULTI_CELL_SPRITE *mcss[2];
     u32 state;
     BOOL frontShown;
     BOOL noBounce;

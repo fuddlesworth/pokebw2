@@ -8,10 +8,11 @@
 #include "pml/pml_walking_pokemon_data.h"
 
 // The field models of walking Pokémon: which object code a species, sex and form use. Names from swan
-// (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except TPokeEntry, TPOKE_SEX_ANY and the fields
+// (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except WalkingPokemonEntry, WALKING_POKEMON_SEX_ANY and the
+// fields
 
 // An entry's sex when it fits both
-#define TPOKE_SEX_ANY 2
+#define WALKING_POKEMON_SEX_ANY 2
 
 // An entry of ARCID_TPOKE's table
 typedef struct {
@@ -19,10 +20,10 @@ typedef struct {
     u16 sex;
     u16 form;
     u16 objCode;
-} TPokeEntry;
+} WalkingPokemonEntry;
 
 struct TPokeData {
-    TPokeEntry *entries;
+    WalkingPokemonEntry *entries;
     void *mmodelTable;
     // The object codes' records, from 4 bytes into ARCID_MMODEL_TBL
     FieldActorConfig *configs;
@@ -30,14 +31,14 @@ struct TPokeData {
 };
 
 static int GetFieldPokemonActorLUTIndex(TPokeData *data, u16 species, u16 sex, u16 form);
-static FieldActorConfig *GetIndexOfTPokeObjCode(TPokeData *data, u16 objCode);
+static FieldActorConfig *GetIndexOfWalkingPokemonObjCode(TPokeData *data, u16 objCode);
 
 TPokeData *LoadTPokeData(HeapID heapId) {
     u32 size;
     TPokeData *data = GFL_HeapAllocate(heapId, sizeof(TPokeData), TRUE, "tpoke_data.c", 82);
 
     data->entries = GFL_ArcSysReadHeapNewLZGetLen(ARCID_TPOKE, 0, FALSE, heapId, &size);
-    data->count = size / sizeof(TPokeEntry);
+    data->count = size / sizeof(WalkingPokemonEntry);
     data->mmodelTable = GFL_ArcSysReadHeapNew(ARCID_MMODEL_TBL, 0, heapId);
     data->configs = (FieldActorConfig *)((u8 *)data->mmodelTable + 4);
     return data;
@@ -57,7 +58,7 @@ u16 GetPokemonFieldOBJCODE(TPokeData *data, u16 species, u16 sex, u16 form) {
 
 BOOL IsFieldPokemonSpriteHugeBillboard(GameData *unused, TPokeData *data, u16 species, u16 sex, u16 form) {
     int index = GetFieldPokemonActorLUTIndex(data, species, sex, form);
-    FieldActorConfig *config = GetIndexOfTPokeObjCode(data, data->entries[index].objCode);
+    FieldActorConfig *config = GetIndexOfWalkingPokemonObjCode(data, data->entries[index].objCode);
 
     if (config->billboardSize == 2) {
         return TRUE;
@@ -70,7 +71,8 @@ int GetFieldPokemonActorLUTIndex_(const TPokeData *data, u16 species, u16 sex, u
 
     for (i = 0; i < data->count; i++) {
         if (species == data->entries[i].species &&
-            (data->entries[i].sex == TPOKE_SEX_ANY || sex == data->entries[i].sex) && form == data->entries[i].form) {
+            (data->entries[i].sex == WALKING_POKEMON_SEX_ANY || sex == data->entries[i].sex) &&
+            form == data->entries[i].form) {
             return i;
         }
     }
@@ -92,6 +94,6 @@ static int GetFieldPokemonActorLUTIndex(TPokeData *data, u16 species, u16 sex, u
     return index;
 }
 
-static FieldActorConfig *GetIndexOfTPokeObjCode(TPokeData *data, u16 objCode) {
+static FieldActorConfig *GetIndexOfWalkingPokemonObjCode(TPokeData *data, u16 objCode) {
     return &data->configs[GetIndexOfObjID(objCode)];
 }

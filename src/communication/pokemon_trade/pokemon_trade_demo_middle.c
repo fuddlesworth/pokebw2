@@ -410,7 +410,7 @@ static void PokemonTradeDemoMiddle_StartMove(PokemonTradeWork *wk, int index) {
         }
     } else {
         u32 pair[4] = { 2, 3, 0, 1 };
-        MCSS *target = wk->mcss[pair[index]];
+        MULTI_CELL_SPRITE *target = wk->mcss[pair[index]];
 
         MCSS_GetPosition(wk->mcss[index], &pos);
         TradeMcssMove_Free(wk->mcssMoves[3]);
@@ -482,7 +482,7 @@ static void PokemonTradeDemoMiddle_AttachPath1(SPLEmitter *emitter) {
 }
 
 void PokemonTradeDemoMiddle_Start(PokemonTradeWork *wk) {
-    MCSS *tmp;
+    MULTI_CELL_SPRITE *tmp;
 
     PokemonTradeDemoMiddle_StartBgmTimer(wk);
     wk->demoAnimDone = TRUE;

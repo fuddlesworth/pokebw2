@@ -15,8 +15,8 @@
 // DUMMY_ITEMS, UNHOLDABLE_ITEMS and LIST_ITEM_GRAPHICS, which are ours
 
 // The item names' and descriptions' message files in ARCID_SYSTEM_MESSAGE
-#define MSG_ITEM_DESCRIPTIONS TEXT_BANK_ITEM_DESCRIPTIONS
-#define MSG_ITEM_NAMES TEXT_BANK_ITEM_NAMES
+#define MESSAGE_ITEM_DESCRIPTIONS TEXT_BANK_ITEM_DESCRIPTIONS
+#define MESSAGE_ITEM_NAMES TEXT_BANK_ITEM_NAMES
 
 // Where the HMs and TM93 to TM95 are in TM_MOVE_LIST
 #define TM_INDEX_HM01 92
@@ -868,7 +868,7 @@ void setItemNameToStrbuf(StrBuf *strbuf, u16 item, HeapID heapId) {
     if (item > ITEM_LAST) {
         item = ITEM_NONE;
     }
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MSG_ITEM_NAMES, heapId);
+    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_ITEM_NAMES, heapId);
     GFL_MsgDataLoadStrbuf(msgData, item, strbuf);
     GFL_MsgDataFree(msgData);
 }
@@ -879,7 +879,7 @@ void setItemDescriptionTextToStrbuf(StrBuf *strbuf, u16 item, HeapID heapId) {
     if (item > ITEM_LAST) {
         item = ITEM_NONE;
     }
-    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MSG_ITEM_DESCRIPTIONS, heapId);
+    msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_ITEM_DESCRIPTIONS, heapId);
     GFL_MsgDataLoadStrbuf(msgData, item, strbuf);
     GFL_MsgDataFree(msgData);
 }
@@ -907,9 +907,9 @@ s32 PML_ItemGetParam(ItemData *data, u32 param) {
     case ITEM_PARAM_FIELD_POCKET:
         return data->fieldPocket;
     case ITEM_PARAM_FIELD_FUNC:
-        return data->fieldFunc;
+        return data->fieldFunction;
     case ITEM_PARAM_BATTLE_FUNC:
-        return data->battleFunc;
+        return data->battleFunction;
     case ITEM_PARAM_PLUCK_EFFECT:
         return data->pluckEffect;
     case ITEM_PARAM_FLING_EFFECT:
@@ -972,9 +972,9 @@ static s32 PML_ItemGetBattleStat(ItemParams *params, u32 param) {
     case ITEM_PARAM_DEFENSE_STAGES:
         return params->defenseStages;
     case ITEM_PARAM_SP_ATTACK_STAGES:
-        return params->spAttackStages;
+        return params->specialAttackStages;
     case ITEM_PARAM_SP_DEFENSE_STAGES:
-        return params->spDefenseStages;
+        return params->specialDefenseStages;
     case ITEM_PARAM_SPEED_STAGES:
         return params->speedStages;
     case ITEM_PARAM_ACCURACY_STAGES:
@@ -1000,9 +1000,9 @@ static s32 PML_ItemGetBattleStat(ItemParams *params, u32 param) {
     case ITEM_PARAM_SPEED_EV_UP:
         return params->speedEVUp;
     case ITEM_PARAM_SP_ATTACK_EV_UP:
-        return params->spAttackEVUp;
+        return params->specialAttackEVUp;
     case ITEM_PARAM_SP_DEFENSE_EV_UP:
-        return params->spDefenseEVUp;
+        return params->specialDefenseEVUp;
     case ITEM_PARAM_FRIENDSHIP_UP_1:
         return params->friendshipUp1;
     case ITEM_PARAM_FRIENDSHIP_UP_2:
@@ -1020,9 +1020,9 @@ static s32 PML_ItemGetBattleStat(ItemParams *params, u32 param) {
     case ITEM_PARAM_SPEED_EV:
         return params->speedEV;
     case ITEM_PARAM_SP_ATTACK_EV:
-        return params->spAttackEV;
+        return params->specialAttackEV;
     case ITEM_PARAM_SP_DEFENSE_EV:
-        return params->spDefenseEV;
+        return params->specialDefenseEV;
     case ITEM_PARAM_HP_RESTORE_AMOUNT:
         return params->hpRestoreAmount;
     case ITEM_PARAM_PP_RESTORE_AMOUNT:

@@ -15,7 +15,7 @@
 #define PERSONAL_FILE_REGIONAL_DEX 709
 #define REGIONAL_DEX_NONE 999
 
-static u16 PML_PersonalGetDatID(u16 species, u16 form);
+static u16 PML_PersonalGetDataID(u16 species, u16 form);
 
 // The archives: this game's, then Black and White's
 static ArcTool *g_PMLPersonalArcBW2[2];
@@ -28,14 +28,14 @@ void PML_PersonalArcInit(HeapID heapId) {
 }
 
 void PML_PersonalFetchBW2(u16 species, u16 form, PersonalData *dest) {
-    u16 file = PML_PersonalGetDatID(species, form);
+    u16 file = PML_PersonalGetDataID(species, form);
 
     GFL_ArcToolSeek(g_PMLPersonalArcBW2[0], GFL_ArcToolGetDataOfs(g_PMLPersonalArcBW2[0], file));
     GFL_ArcToolReadRaw(g_PMLPersonalArcBW2[0], sizeof(PersonalData), dest);
 }
 
 void PML_LearnsetLvUpLoad(u16 species, u16 form, LearnsetEntry *dest) {
-    GFL_ArcSysRead(dest, ARCID_LEARNSETS, PML_PersonalGetDatID(species, form));
+    GFL_ArcSysRead(dest, ARCID_LEARNSETS, PML_PersonalGetDataID(species, form));
 }
 
 PersonalData *PML_PersonalLoad(u16 species, u16 form, HeapID heapId) {
@@ -59,9 +59,9 @@ u32 PML_PersonalGetParam(PersonalData *data, u32 param) {
         return data->defense;
     case PERSONAL_BASE_SPEED:
         return data->speed;
-    case PERSONAL_BASE_SP_ATTACK:
+    case PERSONAL_BASE_SPECIAL_ATTACK:
         return data->spAttack;
-    case PERSONAL_BASE_SP_DEFENSE:
+    case PERSONAL_BASE_SPECIAL_DEFENSE:
         return data->spDefense;
     case PERSONAL_TYPE_1:
         return data->type1;
@@ -80,9 +80,9 @@ u32 PML_PersonalGetParam(PersonalData *data, u32 param) {
     case PERSONAL_EV_SPEED:
         return data->evSpeed;
     case PERSONAL_EV_SP_ATTACK:
-        return data->evSpAttack;
+        return data->evSpecialAttack;
     case PERSONAL_EV_SP_DEFENSE:
-        return data->evSpDefense;
+        return data->evSpecialDefense;
     case PERSONAL_NO_BOUNCE:
         return data->noBounce;
     case PERSONAL_ITEM_1:
@@ -181,7 +181,7 @@ u16 *PML_PersonalLoadRegionalDexTable(HeapID heapId, u16 *count) {
 }
 
 // The file of a species' form in the personal and learnset archives: an egg's is 0, and a form's follows the species'
-static u16 PML_PersonalGetDatID(u16 species, u16 form) {
+static u16 PML_PersonalGetDataID(u16 species, u16 form) {
     PersonalData personal;
 
     if (species == SPECIES_EGG || species == SPECIES_EGG + 1) {
@@ -196,7 +196,7 @@ static u16 PML_PersonalGetDatID(u16 species, u16 form) {
 }
 
 void PML_PersonalFetchBW1(u16 species, u16 form, PersonalData *dest) {
-    u16 file = PML_PersonalGetDatID(species, form);
+    u16 file = PML_PersonalGetDataID(species, form);
 
     GFL_ArcToolSeek(g_PMLPersonalArcBW2[1], GFL_ArcToolGetDataOfs(g_PMLPersonalArcBW2[1], file));
     GFL_ArcToolReadRaw(g_PMLPersonalArcBW2[1], sizeof(PersonalData), dest);

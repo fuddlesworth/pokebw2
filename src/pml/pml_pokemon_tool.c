@@ -197,7 +197,7 @@ static PersonalData g_PersonalDataCache;
 // The level-up moves of the Pokémon that PML_UtilPkmSetDefaultMoves gives its moves
 static LearnsetEntry sDefaultMovesLearnset[LEARNSET_MAX];
 // The experience table of a growth rate, by level
-static u32 g_PMLGrowTblCache[GROWTH_TABLE_SIZE];
+static u32 g_PMLGrowTableCache[GROWTH_TABLE_SIZE];
 
 static void PML_CreatePkm(BoxPkm *pkm, u16 species, u16 level, u64 trainerId, u32 ivs, u64 pid);
 static void setNameChangedPkm(BoxPkm *pkm, u16 species);
@@ -220,17 +220,17 @@ static BOOL canPkmLearnTM(BoxPkm *pkm, u8 tm);
 static BOOL isTMValidForPkm(u16 species, u16 form, s32 tm);
 static BOOL PML_UtilCheckMoveTutorNormal(u16 species, u16 form, s32 moveIndex);
 static BOOL PML_UtilCheckMoveTutorPaid(u16 species, u16 form, int moveIndex, u32 tutor);
-static s8 isStatAdjustedByPokeNature(BoxPkm *pkm, u32 flavor);
+static s8 isStatAdjustedByPokemonNature(BoxPkm *pkm, u32 flavor);
 static s8 isStatAdjustedForNature(u8 nature, u32 flavor);
 static void PML_PkmSetHiddenAbil(BoxPkm *pkm, u32 species, u32 form);
-static void PokeParty_RecalcStatsCore(PartyPkm *pkm);
-static BOOL PokeParty_PkmDecryptCheck(PartyPkm *pkm);
+static void PokemonParty_RecalcStatsCore(PartyPkm *pkm);
+static BOOL PokemonParty_PkmDecryptCheck(PartyPkm *pkm);
 static BOOL PML_PkmDecryptCheck(BoxPkm *pkm);
-static void PokeParty_PkmEncrypt(PartyPkm *pkm);
+static void PokemonParty_PkmEncrypt(PartyPkm *pkm);
 static void PML_PkmEncryptForce(BoxPkm *pkm);
-static u32 PokeParty_GetParamCore(PartyPkm *pkm, PkmField field, void *buffer);
+static u32 PokemonParty_GetParamCore(PartyPkm *pkm, PkmField field, void *buffer);
 static u32 PML_PkmGetParamCore(BoxPkm *pkm, PkmField field, void *buffer);
-static void PokeParty_SetParamCore(PartyPkm *pkm, PkmField field, u32 value);
+static void PokemonParty_SetParamCore(PartyPkm *pkm, PkmField field, u32 value);
 static void PML_PkmSetParamCore(BoxPkm *pkm, PkmField field, u32 value);
 static void writePkmBattleData(PartyPkm *pkm, int param, int value);
 static void PML_PkmAddParam(BoxPkm *pkm, int param, int value);
@@ -239,8 +239,8 @@ static u16 PML_CryptoNextKey(u32 *key);
 static BOOL PML_PkmIsNicknamed(BoxPkm *pkm);
 static u16 adjustStatForNature(u32 nature, u16 value, unsigned int stat);
 static void setNameToNick(BoxPkm *pkm);
-static void PML_GrowTblRead(u32 growthRate, u32 *dest);
-static u32 PML_GrowTblGetLvExp(u32 growthRate, u32 level);
+static void PML_GrowTableRead(u32 growthRate, u32 *dest);
+static u32 PML_GrowTableGetLvExp(u32 growthRate, u32 level);
 static u16 PML_ItemGetArceusPlateType(u16 item);
 static PersonalData *PML_PersonalLoadBW2(u16 species, u16 form);
 static u32 GetPersonalAbilCount(PersonalData *personal);
@@ -623,17 +623,17 @@ BOOL PML_PkmReEncrypt(BoxPkm *pkm, BOOL wasEncrypted) {
 u32 PokeParty_GetParam(const PartyPkm *pkm, PkmField param, void *buffer) {
     u32 value;
 
-    PokeParty_PkmDecryptCheck((PartyPkm *)pkm);
-    value = PokeParty_GetParamCore((PartyPkm *)pkm, param, buffer);
-    PokeParty_PkmEncrypt((PartyPkm *)pkm);
+    PokemonParty_PkmDecryptCheck((PartyPkm *)pkm);
+    value = PokemonParty_GetParamCore((PartyPkm *)pkm, param, buffer);
+    PokemonParty_PkmEncrypt((PartyPkm *)pkm);
     return value;
 }
 
 void PokeParty_SetParam(PartyPkm *pkm, PkmField param, u32 value) {
-    if (PokeParty_PkmDecryptCheck(pkm) == TRUE) {
-        PokeParty_SetParamCore(pkm, param, value);
+    if (PokemonParty_PkmDecryptCheck(pkm) == TRUE) {
+        PokemonParty_SetParamCore(pkm, param, value);
     }
-    PokeParty_PkmEncrypt(pkm);
+    PokemonParty_PkmEncrypt(pkm);
 }
 
 void PML_PkmSetParam(BoxPkm *pkm, u32 param, u32 value) {
@@ -644,10 +644,10 @@ void PML_PkmSetParam(BoxPkm *pkm, u32 param, u32 value) {
 }
 
 void setPkmBattleData(PartyPkm *pkm, u32 param, u32 value) {
-    if (PokeParty_PkmDecryptCheck(pkm) == TRUE) {
+    if (PokemonParty_PkmDecryptCheck(pkm) == TRUE) {
         writePkmBattleData(pkm, param, value);
     }
-    PokeParty_PkmEncrypt(pkm);
+    PokemonParty_PkmEncrypt(pkm);
 }
 
 u32 PML_PkmGetParam(BoxPkm *pkm, u32 param, void *buffer) {
@@ -1026,9 +1026,9 @@ u32 CalcLevelByExp(u16 species, u16 form, u32 exp) {
     u16 growthRate = PML_PersonalGetParam(PML_PersonalLoadBW2(species, form), PERSONAL_GROWTH_RATE);
     u16 level;
 
-    PML_GrowTblRead(growthRate, g_PMLGrowTblCache);
+    PML_GrowTableRead(growthRate, g_PMLGrowTableCache);
     for (level = 1; level < MAX_LEVEL + 1; level++) {
-        if (g_PMLGrowTblCache[level] > exp) {
+        if (g_PMLGrowTableCache[level] > exp) {
             break;
         }
     }
@@ -1048,7 +1048,7 @@ static u32 getExpForPkm(BoxPkm *pkm) {
 }
 
 u32 PML_UtilGetPkmLvExp(u16 species, u16 form, u16 level) {
-    return PML_GrowTblGetLvExp(PML_PersonalGetParamSingle(species, form, PERSONAL_GROWTH_RATE), level);
+    return PML_GrowTableGetLvExp(PML_PersonalGetParamSingle(species, form, PERSONAL_GROWTH_RATE), level);
 }
 
 u32 PokeParty_GetNature(PartyPkm *pkm) {
@@ -1070,7 +1070,7 @@ void PokeParty_RecalcStats(PartyPkm *pkm) {
     BOOL wasEncrypted = PokeParty_DecryptPkm(pkm);
 
     PokeParty_SetParam(pkm, PKM_PARAM_LEVEL, PokeParty_GetLevel(pkm));
-    PokeParty_RecalcStatsCore(pkm);
+    PokemonParty_RecalcStatsCore(pkm);
     PokeParty_EncryptPkm(pkm, wasEncrypted);
 }
 
@@ -1278,7 +1278,7 @@ BOOL PokeParty_CheckAnyRibbon(PartyPkm *pkm) {
     PkmBlockB *blockB;
     PkmBlockC *blockC;
 
-    PokeParty_PkmDecryptCheck(pkm);
+    PokemonParty_PkmDecryptCheck(pkm);
     result = FALSE;
     blockA = PML_PkmGetParamBlockCore(&pkm->base, pkm->base.pid, 0);
     blockB = PML_PkmGetParamBlockCore(&pkm->base, pkm->base.pid, 1);
@@ -1286,15 +1286,15 @@ BOOL PokeParty_CheckAnyRibbon(PartyPkm *pkm) {
     if (blockA->ribbons != 0 || blockB->ribbons != 0 || blockC->ribbons != 0) {
         result = TRUE;
     }
-    PokeParty_PkmEncrypt(pkm);
+    PokemonParty_PkmEncrypt(pkm);
     return result;
 }
 
 s8 doesNatureAffectStat(PartyPkm *pkm, u32 stat) {
-    return isStatAdjustedByPokeNature(&pkm->base, stat);
+    return isStatAdjustedByPokemonNature(&pkm->base, stat);
 }
 
-static s8 isStatAdjustedByPokeNature(BoxPkm *pkm, u32 flavor) {
+static s8 isStatAdjustedByPokemonNature(BoxPkm *pkm, u32 flavor) {
     u8 nature = PML_PkmGetParam(pkm, PKM_PARAM_NATURE, NULL);
 
     return isStatAdjustedForNature(nature, flavor);
@@ -1328,7 +1328,7 @@ static void PML_PkmSetHiddenAbil(BoxPkm *pkm, u32 species, u32 form) {
 }
 
 // Calculates the stats from the species, level, IVs, EVs and nature. The HP keep their distance from the maximum
-static void PokeParty_RecalcStatsCore(PartyPkm *pkm) {
+static void PokemonParty_RecalcStatsCore(PartyPkm *pkm) {
     int hp;
     int level;
     int oldMaxHP;
@@ -1418,7 +1418,7 @@ static void PokeParty_RecalcStatsCore(PartyPkm *pkm) {
 }
 
 // Decrypts a Pokémon of the party that isn't kept decrypted, and returns whether its checksum is right
-static BOOL PokeParty_PkmDecryptCheck(PartyPkm *pkm) {
+static BOOL PokemonParty_PkmDecryptCheck(PartyPkm *pkm) {
     BOOL result = TRUE;
 
     if (!pkm->base.partyDecrypted) {
@@ -1444,7 +1444,7 @@ static BOOL PML_PkmDecryptCheck(BoxPkm *pkm) {
     return result;
 }
 
-static void PokeParty_PkmEncrypt(PartyPkm *pkm) {
+static void PokemonParty_PkmEncrypt(PartyPkm *pkm) {
     if (!pkm->base.partyDecrypted) {
         PML_CryptoRun(&pkm->statusCond, PKM_PARTY_DATA_SIZE, pkm->base.pid);
         PML_PkmEncryptForce(&pkm->base);
@@ -1459,7 +1459,7 @@ static void PML_PkmEncryptForce(BoxPkm *pkm) {
 }
 
 // The fields that only a Pokémon of the party has. The rest are the box Pokémon's
-static u32 PokeParty_GetParamCore(PartyPkm *pkm, PkmField field, void *buffer) {
+static u32 PokemonParty_GetParamCore(PartyPkm *pkm, PkmField field, void *buffer) {
     switch (field) {
     case PKM_PARAM_STATUS:
         return pkm->statusCond;
@@ -1871,7 +1871,7 @@ static u32 PML_PkmGetParamCore(BoxPkm *pkm, PkmField field, void *buffer) {
     return result;
 }
 
-static void PokeParty_SetParamCore(PartyPkm *pkm, PkmField field, u32 value) {
+static void PokemonParty_SetParamCore(PartyPkm *pkm, PkmField field, u32 value) {
     switch (field) {
     case PKM_PARAM_STATUS:
         pkm->statusCond = value;
@@ -2491,13 +2491,13 @@ static void setNameToNick(BoxPkm *pkm) {
     PML_PkmSetParam(pkm, PKM_PARAM_NICKNAME_RAW, (u32)g_PMLPkmStringTemp);
 }
 
-static void PML_GrowTblRead(u32 growthRate, u32 *dest) {
+static void PML_GrowTableRead(u32 growthRate, u32 *dest) {
     GFL_ArcSysRead(dest, ARCID_GROWTBL, growthRate);
 }
 
-static u32 PML_GrowTblGetLvExp(u32 growthRate, u32 level) {
-    PML_GrowTblRead(growthRate, g_PMLGrowTblCache);
-    return g_PMLGrowTblCache[level];
+static u32 PML_GrowTableGetLvExp(u32 growthRate, u32 level) {
+    PML_GrowTableRead(growthRate, g_PMLGrowTableCache);
+    return g_PMLGrowTableCache[level];
 }
 
 static u16 PML_ItemGetArceusPlateType(u16 item) {

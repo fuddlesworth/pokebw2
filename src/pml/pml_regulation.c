@@ -16,9 +16,9 @@
 // The rules of a battle, and the save block of the competitions' regulations and the teams entered in them, which
 // swan calls the tournament block. Block 0x2f.
 
-#define REGULATION_NAME_STRBUF_SIZE 26
+#define REGULATION_NAME_STRING_BUFFER_SIZE 26
 
-static void loadBattleTypeTextToStrbuf(Regulation *regulation, StrBuf *strbuf);
+static void loadBattleTypeTextToStringBuffer(Regulation *regulation, StrBuf *strbuf);
 static void TournamentTeam_SetField(TournamentTeam *team, u32 field, u8 index, u32 value);
 
 u32 getSizeofTourneyBlock(void) {
@@ -37,7 +37,7 @@ Regulation *TournamentEntry_GetRegulation(TournamentEntry *entry) {
     return &entry->regulation;
 }
 
-static void loadBattleTypeTextToStrbuf(Regulation *regulation, StrBuf *strbuf) {
+static void loadBattleTypeTextToStringBuffer(Regulation *regulation, StrBuf *strbuf) {
     MsgData *msgData = GFL_MsgSysLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_BATTLE_TYPE_NAMES, HEAPID_USER);
 
     GFL_MsgDataLoadStrbuf(msgData, regulation->name, strbuf);
@@ -45,9 +45,9 @@ static void loadBattleTypeTextToStrbuf(Regulation *regulation, StrBuf *strbuf) {
 }
 
 StrBuf *makeStrbufLoadBattleTypeText(Regulation *regulation, HeapID heapId) {
-    StrBuf *strbuf = GFL_StrBufCreate(REGULATION_NAME_STRBUF_SIZE, heapId);
+    StrBuf *strbuf = GFL_StrBufCreate(REGULATION_NAME_STRING_BUFFER_SIZE, heapId);
 
-    loadBattleTypeTextToStrbuf(regulation, strbuf);
+    loadBattleTypeTextToStringBuffer(regulation, strbuf);
     return strbuf;
 }
 
@@ -59,7 +59,7 @@ u32 Regulation_GetParam(Regulation *regulation, u32 param) {
         value = regulation->name;
         break;
     case REGULATION_PARAM_1:
-        value = regulation->ruleNo;
+        value = regulation->ruleNumber;
         break;
     case REGULATION_PARAM_MIN_COUNT:
         value = regulation->minCount;
@@ -128,7 +128,7 @@ void Regulation_SetParam(Regulation *regulation, u32 param, int value) {
         break;
     case REGULATION_PARAM_1:
         if (value < 6) {
-            regulation->ruleNo = value;
+            regulation->ruleNumber = value;
         }
         break;
     case REGULATION_PARAM_MIN_COUNT:

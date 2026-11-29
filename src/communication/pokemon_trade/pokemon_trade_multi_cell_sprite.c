@@ -92,7 +92,7 @@ void TradeMcssMove_Start(TradeMcssMove *move, int duration, const VecFx32 *end) 
     MI_CpuCopy8(&start, &move->start, sizeof(VecFx32));
 }
 
-TradeMcssMove *TradeMcssMove_Create(MCSS *mcss, int duration, const VecFx32 *end, HeapID heapId) {
+TradeMcssMove *TradeMcssMove_Create(MULTI_CELL_SPRITE *mcss, int duration, const VecFx32 *end, HeapID heapId) {
     TradeMcssMove *move = GFL_HeapAllocate(heapId, sizeof(TradeMcssMove), TRUE, "pokemontrade_mcss.c", 210);
     move->mcss = mcss;
     TradeMcssMove_Start(move, duration, end);
@@ -100,8 +100,8 @@ TradeMcssMove *TradeMcssMove_Create(MCSS *mcss, int duration, const VecFx32 *end
     return move;
 }
 
-TradeMcssMove *TradeMcssMove_CreateWithPath(MCSS *mcss, int duration, const VecFx32 *end, const VecFx32 *path,
-                                            HeapID heapId) {
+TradeMcssMove *TradeMcssMove_CreateWithPath(MULTI_CELL_SPRITE *mcss, int duration, const VecFx32 *end,
+                                            const VecFx32 *path, HeapID heapId) {
     TradeMcssMove *move = GFL_HeapAllocate(heapId, sizeof(TradeMcssMove), TRUE, "pokemontrade_mcss.c", 231);
     move->mcss = mcss;
     TradeMcssMove_Start(move, duration, end);

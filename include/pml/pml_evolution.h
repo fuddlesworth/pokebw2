@@ -6,7 +6,7 @@
 #include "struct_decls.h"
 
 // The check of whether a Pokémon evolves (evolution_check.c, shinka_check.c by the ROM's string). CheckEvolveSpecies,
-// loadEvolutionFile, getEvolutionInfoFile and CheckPokeMoveLearned are swan's names
+// loadEvolutionFile, getEvolutionInfoFile and CheckPokemonMoveLearned are swan's names
 // (https://github.com/ds-pokemon-hacking/swan, GPL-3.0). loadEvolutionFile and getEvolutionInfoParam are declared in
 // pml/pml_pokemon_personal.h
 

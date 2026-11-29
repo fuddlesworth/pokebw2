@@ -47,29 +47,29 @@ void *getChatterVoice(PerapVoice *chatter) {
     return chatter->voice;
 }
 
-static inline s8 PerapVoice_DecodeSample(u8 nibble) {
+static inline s8 ChatotVoice_DecodeSample(u8 nibble) {
     s8 sample = nibble - 8;
     return sample << 4;
 }
 
-void PerapVoice_Decode(s8 *dest, const s8 *src) {
+void ChatotVoice_Decode(s8 *dest, const s8 *src) {
     int i;
     int pos = 0;
     int j;
     s8 sample;
 
-    for (i = 0; i < PERAP_VOICE_SAMPLES / 2; i++) {
-        sample = PerapVoice_DecodeSample(src[i] & 0xf);
+    for (i = 0; i < CHATOT_VOICE_SAMPLES / 2; i++) {
+        sample = ChatotVoice_DecodeSample(src[i] & 0xf);
         for (j = 0; j < 4; j++) {
             dest[pos + j] = sample;
         }
-        sample = PerapVoice_DecodeSample(src[i] >> 4);
+        sample = ChatotVoice_DecodeSample(src[i] >> 4);
         for (j = 4; j < 8; j++) {
             dest[pos + j] = sample;
         }
         pos += 8;
     }
-    for (i = PERAP_VOICE_DECODED_SAMPLES; i < PERAP_VOICE_DECODED_SIZE; i++) {
+    for (i = CHATOT_VOICE_DECODED_SAMPLES; i < PERAP_VOICE_DECODED_SIZE; i++) {
         dest[i] = 0;
     }
 }
@@ -81,7 +81,7 @@ void PerapVoice_Encode(PerapVoice *chatter, const s8 *src) {
     u8 nibble;
 
     chatter->exists = TRUE;
-    for (i = 0; i < PERAP_VOICE_DECODED_SAMPLES; i += 8) {
+    for (i = 0; i < CHATOT_VOICE_DECODED_SAMPLES; i += 8) {
         sample = src[i] / 16;
         chatter->voice[pos] = sample + 8;
         sample = src[i + 4] / 16;

@@ -52,7 +52,7 @@
 typedef struct {
     u16 trainerClass;
     u16 bg;
-} TrClassBattleBG;
+} TrainerClassBattleBG;
 
 typedef struct {
     u8 trainerClass;
@@ -63,21 +63,21 @@ typedef struct {
 typedef struct {
     u16 trainerClass;
     u16 sprite;
-} TrClassBackSprite;
+} TrainerClassBackSprite;
 
 typedef struct {
     u8 sprite;
     u8 sex;
     u16 eyeBGM;
-} TrClassResource;
+} TrainerClassResource;
 
 static void TrainerData_ReadTrainerData(int trainerId, TrainerData *data);
 static void TrainerData_ReadParty(int trainerId, void *party);
-static void TrainerUtil_CalcBasePID(u32 species, u32 form, u8 genderAbility, u32 *pidBase, HeapID heapId);
+static void TrainerUtil_CalculationBasePID(u32 species, u32 form, u8 genderAbility, u32 *pidBase, HeapID heapId);
 static void TrainerUtil_SetupPkm(int trainerId, PartyPkm *pkm, u32 form, u8 genderAbility);
 static u8 TrainerUtil_IsIDBattleInst(int trainerId);
 
-static const TrClassBattleBG TR_CLASS_BATTLE_BG_OVERRIDES[] = {
+static const TrainerClassBattleBG TRAINER_CLASS_BATTLE_BG_OVERRIDES[] = {
     { TRAINER_CLASS_TEAM_PLASMA_GHETSIS, 20 },
 };
 
@@ -113,7 +113,7 @@ static const SpecialTrainerClass SPECIAL_TRAINER_CLASSES[TRAINER_CLASS_SPECIAL_C
     { TRAINER_CLASS_SUBWAY_BOSS_102, 14, 20 },
 };
 
-static const TrClassBackSprite TRAINER_CLASS_BACK_SPRITES[] = {
+static const TrainerClassBackSprite TRAINER_CLASS_BACK_SPRITES[] = {
     { TRAINER_CLASS_PKMN_TRAINER_NATE, TRAINER_BACK_SPRITE_PKMN_TRAINER_NATE },
     { TRAINER_CLASS_PKMN_TRAINER_ROSA, TRAINER_BACK_SPRITE_PKMN_TRAINER_ROSA },
     { TRAINER_CLASS_PKMN_TRAINER_CHILI, TRAINER_BACK_SPRITE_PKMN_TRAINER_CHILI },
@@ -148,7 +148,7 @@ static const TrClassBackSprite TRAINER_CLASS_BACK_SPRITES[] = {
     { TRAINER_CLASS_GIRL_IN_SUIT_226, TRAINER_BACK_SPRITE_GIRL_IN_SUIT },
 };
 
-static const TrClassResource TRAINER_CLASS_RESOURCES[TRAINER_CLASS_COUNT] = {
+static const TrainerClassResource TRAINER_CLASS_RESOURCES[TRAINER_CLASS_COUNT] = {
     [TRAINER_CLASS_PKMN_TRAINER_NATE] = { TRAINER_SPRITE_PKMN_TRAINER_NATE, 0, SEQ_BGM_EYE_01 },
     [TRAINER_CLASS_PKMN_TRAINER_ROSA] = { TRAINER_SPRITE_PKMN_TRAINER_ROSA, 1, SEQ_BGM_EYE_01 },
     [TRAINER_CLASS_YOUNGSTER] = { TRAINER_SPRITE_YOUNGSTER, 0, SEQ_BGM_EYE_01 },
@@ -402,7 +402,7 @@ u32 TrainerData_GetParam(int trainerId, TrainerDataParam param) {
     case TRAINER_PARAM_BATTLE_STYLE:
         value = data.battleStyle;
         break;
-    case TRAINER_PARAM_POKE_COUNT:
+    case TRAINER_PARAM_POKEMON_COUNT:
         value = data.pokeCount;
         break;
     case TRAINER_PARAM_ITEM_1:
@@ -529,7 +529,7 @@ u8 TrainerClass_GetSex(u32 trainerClass) {
     return TRAINER_CLASS_RESOURCES[trainerClass].sex;
 }
 
-u8 GetTrSpriteBaseDatID(u32 trainerClass, u32 flags) {
+u8 GetTrainerSpriteBaseDataID(u32 trainerClass, u32 flags) {
     u32 i;
 
     if (flags & TRAINER_SPRITE_BACK) {
@@ -584,9 +584,9 @@ u32 GetTrainerClassBattlePedestal(u32 trainerClass) {
 u32 CheckOverridenTrainerBattleBG(u32 trainerClass, u32 bg) {
     u32 i;
 
-    for (i = 0; i < NELEMS(TR_CLASS_BATTLE_BG_OVERRIDES); i++) {
-        if (trainerClass == TR_CLASS_BATTLE_BG_OVERRIDES[i].trainerClass) {
-            return TR_CLASS_BATTLE_BG_OVERRIDES[i].bg;
+    for (i = 0; i < NELEMS(TRAINER_CLASS_BATTLE_BG_OVERRIDES); i++) {
+        if (trainerClass == TRAINER_CLASS_BATTLE_BG_OVERRIDES[i].trainerClass) {
+            return TRAINER_CLASS_BATTLE_BG_OVERRIDES[i].bg;
         }
     }
     return bg;
@@ -629,13 +629,13 @@ void TrainerUtil_LoadParty(int trainerId, PokeParty *party, HeapID heapId) {
 
     PokeParty_InitCore(party, 6);
     data = GFL_HeapAllocate(HEAPID_TAIL(heapId), sizeof(TrainerData), FALSE, "tr_tool.c", 573);
-    pokes = GFL_HeapAllocate(HEAPID_TAIL(heapId), sizeof(TrainerPokeItemMoves) * 6, FALSE, "tr_tool.c", 574);
+    pokes = GFL_HeapAllocate(HEAPID_TAIL(heapId), sizeof(TrainerPokemonItemMoves) * 6, FALSE, "tr_tool.c", 574);
     pkm = GFL_HeapAllocate(HEAPID_TAIL(heapId), PokeParty_GetPkmRawSize(), FALSE, "tr_tool.c", 575);
     TrainerData_ReadTrainerData(trainerId, data);
     TrainerData_ReadParty(trainerId, pokes);
-    // BUG: TrainerUtil_CalcBasePID only changes the PID base for a Pokémon that asks for a sex or an ability, and the
-    // base is never reset, so a later Pokémon that asks for neither keeps the one before it. Grimsley's Liepard asks to
-    // be female, and his Scrafty, Krookodile and Bisharp, which ask only for an ability, come out female too.
+    // BUG: TrainerUtil_CalculationBasePID only changes the PID base for a Pokémon that asks for a sex or an ability,
+    // and the base is never reset, so a later Pokémon that asks for neither keeps the one before it. Grimsley's Liepard
+    // asks to be female, and his Scrafty, Krookodile and Bisharp, which ask only for an ability, come out female too.
     pidBase = TrainerClass_GetSex(data->trainerClass) == 1 ? PID_BASE_FEMALE_TRAINER : PID_BASE_MALE_TRAINER;
 #ifdef BUGFIX
     trainerPidBase = pidBase;
@@ -643,13 +643,13 @@ void TrainerUtil_LoadParty(int trainerId, PokeParty *party, HeapID heapId) {
 
     switch (data->partyKind) {
     case 0: {
-        TrainerPoke *poke = pokes;
+        TrainerPokemon *poke = pokes;
 
         for (i = 0; i < data->pokeCount; i++) {
 #ifdef BUGFIX
             pidBase = trainerPidBase;
 #endif
-            TrainerUtil_CalcBasePID(poke[i].species, poke[i].form, poke[i].genderAbility, &pidBase, heapId);
+            TrainerUtil_CalculationBasePID(poke[i].species, poke[i].form, poke[i].genderAbility, &pidBase, heapId);
             rnd = poke[i].difficulty + poke[i].level + poke[i].species + trainerId;
             MATH_InitRand32(&rand, rnd);
             for (j = 0; j < data->trainerClass; j++) {
@@ -665,14 +665,14 @@ void TrainerUtil_LoadParty(int trainerId, PokeParty *party, HeapID heapId) {
         break;
     }
     case PARTY_MOVES: {
-        TrainerPokeMoves *poke = pokes;
+        TrainerPokemonMoves *poke = pokes;
 
         for (i = 0; i < data->pokeCount; i++) {
 #ifdef BUGFIX
             pidBase = trainerPidBase;
 #endif
-            TrainerUtil_CalcBasePID(poke[i].base.species, poke[i].base.form, poke[i].base.genderAbility, &pidBase,
-                                    heapId);
+            TrainerUtil_CalculationBasePID(poke[i].base.species, poke[i].base.form, poke[i].base.genderAbility,
+                                           &pidBase, heapId);
             rnd = poke[i].base.difficulty + poke[i].base.level + poke[i].base.species + trainerId;
             MATH_InitRand32(&rand, rnd);
             for (j = 0; j < data->trainerClass; j++) {
@@ -691,14 +691,14 @@ void TrainerUtil_LoadParty(int trainerId, PokeParty *party, HeapID heapId) {
         break;
     }
     case PARTY_ITEMS: {
-        TrainerPokeItem *poke = pokes;
+        TrainerPokemonItem *poke = pokes;
 
         for (i = 0; i < data->pokeCount; i++) {
 #ifdef BUGFIX
             pidBase = trainerPidBase;
 #endif
-            TrainerUtil_CalcBasePID(poke[i].base.species, poke[i].base.form, poke[i].base.genderAbility, &pidBase,
-                                    heapId);
+            TrainerUtil_CalculationBasePID(poke[i].base.species, poke[i].base.form, poke[i].base.genderAbility,
+                                           &pidBase, heapId);
             rnd = poke[i].base.difficulty + poke[i].base.level + poke[i].base.species + trainerId;
             MATH_InitRand32(&rand, rnd);
             for (j = 0; j < data->trainerClass; j++) {
@@ -715,14 +715,14 @@ void TrainerUtil_LoadParty(int trainerId, PokeParty *party, HeapID heapId) {
         break;
     }
     case PARTY_MOVES | PARTY_ITEMS: {
-        TrainerPokeItemMoves *poke = pokes;
+        TrainerPokemonItemMoves *poke = pokes;
 
         for (i = 0; i < data->pokeCount; i++) {
 #ifdef BUGFIX
             pidBase = trainerPidBase;
 #endif
-            TrainerUtil_CalcBasePID(poke[i].base.species, poke[i].base.form, poke[i].base.genderAbility, &pidBase,
-                                    heapId);
+            TrainerUtil_CalculationBasePID(poke[i].base.species, poke[i].base.form, poke[i].base.genderAbility,
+                                           &pidBase, heapId);
             rnd = poke[i].base.difficulty + poke[i].base.level + poke[i].base.species + trainerId;
             MATH_InitRand32(&rand, rnd);
             for (j = 0; j < data->trainerClass; j++) {
@@ -748,7 +748,7 @@ void TrainerUtil_LoadParty(int trainerId, PokeParty *party, HeapID heapId) {
 }
 
 // Sets the low byte of the PID so that it gives the Pokémon the sex and ability of genderAbility
-static void TrainerUtil_CalcBasePID(u32 species, u32 form, u8 genderAbility, u32 *pidBase, HeapID heapId) {
+static void TrainerUtil_CalculationBasePID(u32 species, u32 form, u8 genderAbility, u32 *pidBase, HeapID heapId) {
     int sex = genderAbility & 0xf;
     int ability = (genderAbility & 0xf0) >> 4;
 
