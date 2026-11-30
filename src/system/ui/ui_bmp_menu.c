@@ -83,26 +83,26 @@ static s32 shopDecision(BmpMenu *menu) {
         return BMPMENU_CANCEL;
     }
     if (keys & PAD_KEY_UP) {
-        if (BmpMenu_MoveCursor(menu, BMPMENU_MOVE_UP, SEQ_SE_SELECT1) == TRUE) {
-            menu->moveDirection = BMPMENU_MOVE_UP + 1;
+        if (BmpMenu_MoveCursor(menu, DIR_UP, SEQ_SE_SELECT1) == TRUE) {
+            menu->moveDirection = DIR_UP + 1;
         }
         return BMPMENU_NULL;
     }
     if (keys & PAD_KEY_DOWN) {
-        if (BmpMenu_MoveCursor(menu, BMPMENU_MOVE_DOWN, SEQ_SE_SELECT1) == TRUE) {
-            menu->moveDirection = BMPMENU_MOVE_DOWN + 1;
+        if (BmpMenu_MoveCursor(menu, DIR_DOWN, SEQ_SE_SELECT1) == TRUE) {
+            menu->moveDirection = DIR_DOWN + 1;
         }
         return BMPMENU_NULL;
     }
     if (keys & PAD_KEY_LEFT) {
-        if (BmpMenu_MoveCursor(menu, BMPMENU_MOVE_LEFT, SEQ_SE_SELECT1) == TRUE) {
-            menu->moveDirection = BMPMENU_MOVE_LEFT + 1;
+        if (BmpMenu_MoveCursor(menu, DIR_LEFT, SEQ_SE_SELECT1) == TRUE) {
+            menu->moveDirection = DIR_LEFT + 1;
         }
         return BMPMENU_NULL;
     }
     if (keys & PAD_KEY_RIGHT) {
-        if (BmpMenu_MoveCursor(menu, BMPMENU_MOVE_RIGHT, SEQ_SE_SELECT1) == TRUE) {
-            menu->moveDirection = BMPMENU_MOVE_RIGHT + 1;
+        if (BmpMenu_MoveCursor(menu, DIR_RIGHT, SEQ_SE_SELECT1) == TRUE) {
+            menu->moveDirection = DIR_RIGHT + 1;
         }
         return BMPMENU_NULL;
     }
@@ -130,7 +130,7 @@ static BOOL BmpMenu_MoveCursor(BmpMenu *menu, u8 dir, u16 se) {
 static BOOL BmpMenu_NextCursorPosition(BmpMenu *menu, u8 dir) {
     s8 pos;
 
-    if (dir == BMPMENU_MOVE_UP) {
+    if (dir == DIR_UP) {
         if (menu->header.yCount <= 1) {
             return FALSE;
         }
@@ -142,7 +142,7 @@ static BOOL BmpMenu_NextCursorPosition(BmpMenu *menu, u8 dir) {
         } else {
             pos = menu->cursorPos - 1;
         }
-    } else if (dir == BMPMENU_MOVE_DOWN) {
+    } else if (dir == DIR_DOWN) {
         if (menu->header.yCount <= 1) {
             return FALSE;
         }
@@ -154,7 +154,7 @@ static BOOL BmpMenu_NextCursorPosition(BmpMenu *menu, u8 dir) {
         } else {
             pos = menu->cursorPos + 1;
         }
-    } else if (dir == BMPMENU_MOVE_LEFT) {
+    } else if (dir == DIR_LEFT) {
         if (menu->header.xCount <= 1) {
             return FALSE;
         }

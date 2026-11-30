@@ -6,6 +6,7 @@
 // that library's style (ours, not swan's)
 
 #include "types.h"
+#include "constants/directions.h"
 
 // The side of a grid square, in pixels
 #define WIFI_2D_MAP_GRID_SIZE 16
@@ -15,14 +16,6 @@ typedef struct {
     s16 x;
     s16 y;
 } WIFI_2D_MAP_POSITION;
-
-enum {
-    WIFI_2D_MAP_WAY_UP,
-    WIFI_2D_MAP_WAY_DOWN,
-    WIFI_2D_MAP_WAY_LEFT,
-    WIFI_2D_MAP_WAY_RIGHT,
-    WIFI_2D_MAP_WAY_NUMBER,
-};
 
 // What an object is doing. A command (WIFI_2D_MAP_REQCMD, WIFI_2D_MAP_ACTCMD) asks for one of them by the same number.
 // The number in a name is how many frames it lasts

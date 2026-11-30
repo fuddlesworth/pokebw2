@@ -77,17 +77,17 @@ int CursorMove_UpdatePressed(CursorMove *cursor) {
     }
 
     if (GCTX_HIDGetPressedKeys() & PAD_KEY_UP) {
-        next = CursorMoveData_GetLink(cursor->data, cursor->pos, CURSOR_MOVE_UP);
-        dir = CURSOR_MOVE_UP;
+        next = CursorMoveData_GetLink(cursor->data, cursor->pos, DIR_UP);
+        dir = DIR_UP;
     } else if (GCTX_HIDGetPressedKeys() & PAD_KEY_DOWN) {
-        next = CursorMoveData_GetLink(cursor->data, cursor->pos, CURSOR_MOVE_DOWN);
-        dir = CURSOR_MOVE_DOWN;
+        next = CursorMoveData_GetLink(cursor->data, cursor->pos, DIR_DOWN);
+        dir = DIR_DOWN;
     } else if (GCTX_HIDGetPressedKeys() & PAD_KEY_LEFT) {
-        next = CursorMoveData_GetLink(cursor->data, cursor->pos, CURSOR_MOVE_LEFT);
-        dir = CURSOR_MOVE_LEFT;
+        next = CursorMoveData_GetLink(cursor->data, cursor->pos, DIR_LEFT);
+        dir = DIR_LEFT;
     } else if (GCTX_HIDGetPressedKeys() & PAD_KEY_RIGHT) {
-        next = CursorMoveData_GetLink(cursor->data, cursor->pos, CURSOR_MOVE_RIGHT);
-        dir = CURSOR_MOVE_RIGHT;
+        next = CursorMoveData_GetLink(cursor->data, cursor->pos, DIR_RIGHT);
+        dir = DIR_RIGHT;
     } else {
         next = CURSOR_MOVE_NO_LINK;
     }
@@ -119,17 +119,17 @@ u32 CursorMove_Update(CursorMove *cursor) {
     }
 
     if (GCTX_HIDGetTypedKeys() & PAD_KEY_UP) {
-        next = CursorMoveData_GetLink(cursor->data, cursor->pos, CURSOR_MOVE_UP);
-        dir = CURSOR_MOVE_UP;
+        next = CursorMoveData_GetLink(cursor->data, cursor->pos, DIR_UP);
+        dir = DIR_UP;
     } else if (GCTX_HIDGetTypedKeys() & PAD_KEY_DOWN) {
-        next = CursorMoveData_GetLink(cursor->data, cursor->pos, CURSOR_MOVE_DOWN);
-        dir = CURSOR_MOVE_DOWN;
+        next = CursorMoveData_GetLink(cursor->data, cursor->pos, DIR_DOWN);
+        dir = DIR_DOWN;
     } else if (GCTX_HIDGetTypedKeys() & PAD_KEY_LEFT) {
-        next = CursorMoveData_GetLink(cursor->data, cursor->pos, CURSOR_MOVE_LEFT);
-        dir = CURSOR_MOVE_LEFT;
+        next = CursorMoveData_GetLink(cursor->data, cursor->pos, DIR_LEFT);
+        dir = DIR_LEFT;
     } else if (GCTX_HIDGetTypedKeys() & PAD_KEY_RIGHT) {
-        next = CursorMoveData_GetLink(cursor->data, cursor->pos, CURSOR_MOVE_RIGHT);
-        dir = CURSOR_MOVE_RIGHT;
+        next = CursorMoveData_GetLink(cursor->data, cursor->pos, DIR_RIGHT);
+        dir = DIR_RIGHT;
     } else {
         next = CURSOR_MOVE_NO_LINK;
     }
@@ -187,16 +187,16 @@ static u8 CursorMoveData_GetLink(const CursorMoveData *data, u8 pos, u8 dir) {
     u8 next = pos;
 
     switch (dir) {
-    case CURSOR_MOVE_UP:
+    case DIR_UP:
         next = data[pos].up;
         break;
-    case CURSOR_MOVE_DOWN:
+    case DIR_DOWN:
         next = data[pos].down;
         break;
-    case CURSOR_MOVE_LEFT:
+    case DIR_LEFT:
         next = data[pos].left;
         break;
-    case CURSOR_MOVE_RIGHT:
+    case DIR_RIGHT:
         next = data[pos].right;
         break;
     }
@@ -270,16 +270,16 @@ static int CursorMove_Move(CursorMove *cursor, u8 dir, u8 next) {
         return CURSOR_MOVE_MOVED;
     }
 
-    if (dir == CURSOR_MOVE_UP) {
+    if (dir == DIR_UP) {
         return CURSOR_MOVE_EDGE_UP;
     }
-    if (dir == CURSOR_MOVE_DOWN) {
+    if (dir == DIR_DOWN) {
         return CURSOR_MOVE_EDGE_DOWN;
     }
-    if (dir == CURSOR_MOVE_LEFT) {
+    if (dir == DIR_LEFT) {
         return CURSOR_MOVE_EDGE_LEFT;
     }
-    if (dir == CURSOR_MOVE_RIGHT) {
+    if (dir == DIR_RIGHT) {
         return CURSOR_MOVE_EDGE_RIGHT;
     }
     return CURSOR_MOVE_NONE;
@@ -329,22 +329,22 @@ const CursorMoveData *CursorMove_GetData(CursorMove *cursor, u32 pos) {
 // Whether moving dir arrives at data along a link that goes back the way it came
 static BOOL CursorMoveData_IsReturnLink(const CursorMoveData *data, u8 dir) {
     switch (dir) {
-    case CURSOR_MOVE_UP:
+    case DIR_UP:
         if (data->down & CURSOR_MOVE_LINK_RETURN) {
             return TRUE;
         }
         break;
-    case CURSOR_MOVE_DOWN:
+    case DIR_DOWN:
         if (data->up & CURSOR_MOVE_LINK_RETURN) {
             return TRUE;
         }
         break;
-    case CURSOR_MOVE_LEFT:
+    case DIR_LEFT:
         if (data->right & CURSOR_MOVE_LINK_RETURN) {
             return TRUE;
         }
         break;
-    case CURSOR_MOVE_RIGHT:
+    case DIR_RIGHT:
         if (data->left & CURSOR_MOVE_LINK_RETURN) {
             return TRUE;
         }

@@ -1,5 +1,6 @@
 #include "types.h"
 #include "constants/arc.h"
+#include "constants/directions.h"
 #include "constants/sound.h"
 #include "constants/trainers.h"
 #include "constants/vars.h"
@@ -60,14 +61,6 @@ typedef enum {
     COLUMN_RIGHT,
     COLUMN_CENTER,
 } OpelucidGymColumn;
-
-// The directions of a move
-enum {
-    DIRECTION_UP,
-    DIRECTION_DOWN,
-    DIRECTION_LEFT,
-    DIRECTION_RIGHT,
-};
 
 // The stages, named after the statue's parts that the scripts open (the variables 0x4000 to 0x4003 that are set)
 enum {
@@ -579,10 +572,10 @@ static void GymOpelucid_SetVarsOfStage(int stage, EventWork *eventWork) {
 
 GameEvent *GymOpelucid_CreateMoveEvent(GameSystem *gsys, u16 direction) {
     switch (direction) {
-    case DIRECTION_UP:
-    case DIRECTION_DOWN:
-    case DIRECTION_LEFT:
-    case DIRECTION_RIGHT:
+    case DIR_UP:
+    case DIR_DOWN:
+    case DIR_LEFT:
+    case DIR_RIGHT:
         return GymOpelucid_CreateEvent(gsys, direction);
     }
     return NULL;
@@ -839,7 +832,7 @@ static void GymOpelucid_UpdateCamera(OpelucidGymMoveEvent *ev) {
     FieldCamera *camera;
     OpelucidGymMover *mover = &ev->movers[0];
 
-    if (ev->direction == DIRECTION_UP && ev->state->tier == TIER_2) {
+    if (ev->direction == DIR_UP && ev->state->tier == TIER_2) {
         length = GymOpelucid_GetMoverLength(mover);
         if (length == ev->frame + 0x50) {
             camera = Field_GetCameraSystem(ev->field);
@@ -907,7 +900,7 @@ static void GymOpelucid_PlayEndSounds(OpelucidGymMoveEvent *ev) {
             GFL_SoundSEPlay(SEQ_SE_SW_DRGGYM_05);
         }
         if (length == ev->frame + 0xf) {
-            if (ev->direction != DIRECTION_UP || ev->state->tier != TIER_2) {
+            if (ev->direction != DIR_UP || ev->state->tier != TIER_2) {
                 GymOpelucid_ShakeCamera(ev->field);
             }
         }
@@ -977,17 +970,17 @@ static void GymOpelucid_MoveState(OpelucidGymMoveEvent *ev) {
     OpelucidGymColumn column;
     int stage;
 
-    if (ev->direction == DIRECTION_UP) {
+    if (ev->direction == DIR_UP) {
         ev->state->tier++;
-    } else if (ev->direction == DIRECTION_DOWN) {
+    } else if (ev->direction == DIR_DOWN) {
         ev->state->tier--;
-    } else if (ev->direction == DIRECTION_LEFT) {
+    } else if (ev->direction == DIR_LEFT) {
         if (ev->state->column == COLUMN_CENTER) {
             ev->state->column = COLUMN_LEFT;
         } else {
             ev->state->column = COLUMN_CENTER;
         }
-    } else if (ev->direction == DIRECTION_RIGHT) {
+    } else if (ev->direction == DIR_RIGHT) {
         if (ev->state->column == COLUMN_CENTER) {
             ev->state->column = COLUMN_RIGHT;
         } else {

@@ -2,6 +2,7 @@
 #define POKEBW2_SYSTEM_UI_UI_BMP_MENU_H
 
 #include "types.h"
+#include "constants/directions.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
 #include "system/ui/ui_bmp_cursor.h"
@@ -47,14 +48,6 @@ typedef struct {
 enum {
     BMPMENU_CURSOR_SHOW,
     BMPMENU_CURSOR_HIDE,
-};
-
-// The directions the cursor moves in
-enum {
-    BMPMENU_MOVE_UP,
-    BMPMENU_MOVE_DOWN,
-    BMPMENU_MOVE_LEFT,
-    BMPMENU_MOVE_RIGHT,
 };
 
 struct BmpMenu {

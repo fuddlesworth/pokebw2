@@ -1,5 +1,6 @@
 // The ROM names this file bmp_menulist.c.
 #include "types.h"
+#include "constants/directions.h"
 #include "constants/sound.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/graphics/graphics_bmp.h"
@@ -59,14 +60,6 @@ static void BmpWindow_ScrollChars(BmpWindow *window, u8 dir, u8 distance, u8 fil
 static inline u16 RowY(BmpMenuList *list, u16 row) {
     return list->header.y + (u8)(list->header.fontSizeY + list->header.lineSpacing) * row;
 }
-
-// The directions Bitmap_Scroll16 and Bitmap_Scroll256 scroll in
-enum {
-    SCROLL_UP,
-    SCROLL_DOWN,
-    SCROLL_LEFT,
-    SCROLL_RIGHT,
-};
 
 BmpMenuList *BmpMenuList_Create(const BmpMenuListHeader *header, u16 listTop, u16 cursorRow, HeapID heapId) {
     BmpMenuList *list = GFL_HeapAllocate(heapId, sizeof(BmpMenuList), TRUE, "bmp_menulist.c", 107);
@@ -332,7 +325,7 @@ static void BmpMenuList_PrintOptions(BmpMenuList *list, u16 index, u16 row, u16 
         }
         BmpMenuList_PrintOption(list, list->header.options[index - 1].text, x, y, FALSE);
         fill = list->header.bgColor;
-        BmpWindow_ScrollChars(list->header.printWindow->window, SCROLL_UP, rowHeight, (fill << 4) | fill,
+        BmpWindow_ScrollChars(list->header.printWindow->window, DIR_UP, rowHeight, (fill << 4) | fill,
                               GFL_BitmapGetWidth(BmpWindow_GetBitmap(list->header.printWindow->window)) / 8 *
                                   (rowHeight * 2 / 8));
     }
@@ -462,11 +455,11 @@ static void BmpMenuList_ScrollOptions(BmpMenuList *list, u8 count, BOOL movingDo
     rowHeight = list->header.fontSizeY + list->header.lineSpacing;
     if (!movingDown) {
         fill = list->header.bgColor;
-        BmpWindow_ScrollChars(list->header.printWindow->window, SCROLL_DOWN, count * rowHeight, (fill << 4) | fill, 0);
+        BmpWindow_ScrollChars(list->header.printWindow->window, DIR_DOWN, count * rowHeight, (fill << 4) | fill, 0);
         BmpMenuList_PrintOptions(list, list->listTop, 0, count, TRUE);
     } else {
         fill = list->header.bgColor;
-        BmpWindow_ScrollChars(list->header.printWindow->window, SCROLL_UP, count * rowHeight, (fill << 4) | fill, 0);
+        BmpWindow_ScrollChars(list->header.printWindow->window, DIR_UP, count * rowHeight, (fill << 4) | fill, 0);
         BmpMenuList_PrintOptions(list, list->listTop + (list->header.maxShown - count), list->header.maxShown - count,
                                  count, FALSE);
     }
@@ -538,7 +531,7 @@ static void Bitmap_Scroll16(GFLBitmap *bitmap, u8 dir, u8 distance, u8 fill, u16
         end = GFL_BitmapGetHeight(bitmap) / 8 * widthTiles * 0x20;
     }
     switch (dir) {
-    case SCROLL_UP:
+    case DIR_UP:
         for (i = 0; i < end; i += 0x20) {
             y = distance;
             for (j = 0; j < 8; j++) {
@@ -553,7 +546,7 @@ static void Bitmap_Scroll16(GFLBitmap *bitmap, u8 dir, u8 distance, u8 fill, u16
             }
         }
         break;
-    case SCROLL_DOWN:
+    case DIR_DOWN:
         pixels += end - 4;
         for (i = 0; i < end; i += 0x20) {
             y = distance;
@@ -569,8 +562,8 @@ static void Bitmap_Scroll16(GFLBitmap *bitmap, u8 dir, u8 distance, u8 fill, u16
             }
         }
         break;
-    case SCROLL_LEFT:
-    case SCROLL_RIGHT:
+    case DIR_LEFT:
+    case DIR_RIGHT:
         break;
     }
 }
@@ -596,7 +589,7 @@ static void Bitmap_Scroll256(GFLBitmap *bitmap, u8 dir, u8 distance, u8 fill, u1
         end = GFL_BitmapGetHeight(bitmap) / 8 * widthTiles * 0x40;
     }
     switch (dir) {
-    case SCROLL_UP:
+    case DIR_UP:
         for (i = 0; i < end; i += 0x40) {
             y = distance;
             for (j = 0; j < 8; j++) {
@@ -616,7 +609,7 @@ static void Bitmap_Scroll256(GFLBitmap *bitmap, u8 dir, u8 distance, u8 fill, u1
             }
         }
         break;
-    case SCROLL_DOWN:
+    case DIR_DOWN:
         pixels += end - 8;
         for (i = 0; i < end; i += 0x40) {
             y = distance;
@@ -637,8 +630,8 @@ static void Bitmap_Scroll256(GFLBitmap *bitmap, u8 dir, u8 distance, u8 fill, u1
             }
         }
         break;
-    case SCROLL_LEFT:
-    case SCROLL_RIGHT:
+    case DIR_LEFT:
+    case DIR_RIGHT:
         break;
     }
 }

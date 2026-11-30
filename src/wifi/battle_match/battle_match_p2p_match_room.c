@@ -287,7 +287,7 @@ MCR_MOVEOBJ *WIFI_MCR_SetPlayer(WIFI_MATCHROOM *work, u32 view) {
     work->player = obj;
 
     WifiMcr_ExitPositionGet(work, &pos);
-    WifiMcr_ObjNew(work, obj, &pos, 0, view, WIFI_2D_MAP_WAY_UP, WIFI_2D_MAP_OBJST_NONE);
+    WifiMcr_ObjNew(work, obj, &pos, 0, view, DIR_UP, WIFI_2D_MAP_OBJST_NONE);
     WifiMcr_PlayerMoveInit(work, obj);
     WifiMcr_ObjDrawNew(work, obj, TRUE);
 
@@ -312,7 +312,7 @@ MCR_MOVEOBJ *WIFI_MCR_SetNpc(WIFI_MATCHROOM *work, u32 view, u32 friendNumber) {
         }
     }
 
-    WifiMcr_ObjNew(work, obj, &pos, friendNumber, view, WIFI_2D_MAP_WAY_DOWN, WIFI_2D_MAP_OBJST_BUSY);
+    WifiMcr_ObjNew(work, obj, &pos, friendNumber, view, DIR_DOWN, WIFI_2D_MAP_OBJST_BUSY);
     WifiMcr_NpcInMoveInit(work, obj);
     WifiMcr_ObjDrawNew(work, obj, FALSE);
 
@@ -434,7 +434,7 @@ static BOOL WifiMcr_PlayerFrontPcCheck(const WIFI_MATCHROOM *work) {
     param = Wifi2DMap_MAPSystemParamGet(work->mapSystem, frontPosition.x / WIFI_2D_MAP_GRID_SIZE,
                                         frontPosition.y / WIFI_2D_MAP_GRID_SIZE);
 
-    if (way == WIFI_2D_MAP_WAY_UP && param == WIFI_MCR_MAPPM_PC) {
+    if (way == DIR_UP && param == WIFI_MCR_MAPPM_PC) {
         return TRUE;
     }
     return FALSE;
@@ -633,7 +633,7 @@ static BOOL WifiMcr_PlayerOnExitCheck(const WIFI_MATCHROOM *work) {
     way = Wifi2DMap_OBJWorkDataGet(work->player->obj, WIFI_2D_MAP_OBJPM_WAY);
     param = Wifi2DMap_MAPSystemParamGet(work->mapSystem, pos.x / WIFI_2D_MAP_GRID_SIZE, pos.y / WIFI_2D_MAP_GRID_SIZE);
 
-    if (param == WIFI_MCR_MAPPM_EXIT && way == WIFI_2D_MAP_WAY_DOWN) {
+    if (param == WIFI_MCR_MAPPM_EXIT && way == DIR_DOWN) {
         return TRUE;
     }
     return FALSE;
@@ -811,7 +811,7 @@ static void WifiMcr_DrawJump(WIFI_MATCHROOM *work, MCR_MOVEOBJ *obj) {
 
     Wifi2DMap_OBJDrawWorkMatrixSet(obj->draw, pos);
     Wifi2DMap_OBJDrawWorkShadowMatrixSet(obj->draw, shadowPosition);
-    Wifi2DMap_OBJDrawWorkWaySet(obj->draw, WIFI_2D_MAP_WAY_DOWN);
+    Wifi2DMap_OBJDrawWorkWaySet(obj->draw, DIR_DOWN);
 }
 
 static BOOL WifiMcr_PlayerMove(WIFI_MATCHROOM *work, MCR_MOVEOBJ *obj) {
@@ -830,28 +830,28 @@ static BOOL WifiMcr_PlayerMove(WIFI_MATCHROOM *work, MCR_MOVEOBJ *obj) {
 
     // A key of another way than the one the player faces only turns the player
     if (GCTX_HIDGetHeldKeys() & PAD_KEY_UP) {
-        if (way == WIFI_2D_MAP_WAY_UP) {
+        if (way == DIR_UP) {
             WifiMcr_RequestCommandSet(work, cmd, way, playId);
         } else {
-            WifiMcr_RequestCommandSet(work, WIFI_2D_MAP_OBJST_TURN, WIFI_2D_MAP_WAY_UP, playId);
+            WifiMcr_RequestCommandSet(work, WIFI_2D_MAP_OBJST_TURN, DIR_UP, playId);
         }
     } else if (GCTX_HIDGetHeldKeys() & PAD_KEY_DOWN) {
-        if (way == WIFI_2D_MAP_WAY_DOWN) {
+        if (way == DIR_DOWN) {
             WifiMcr_RequestCommandSet(work, cmd, way, playId);
         } else {
-            WifiMcr_RequestCommandSet(work, WIFI_2D_MAP_OBJST_TURN, WIFI_2D_MAP_WAY_DOWN, playId);
+            WifiMcr_RequestCommandSet(work, WIFI_2D_MAP_OBJST_TURN, DIR_DOWN, playId);
         }
     } else if (GCTX_HIDGetHeldKeys() & PAD_KEY_LEFT) {
-        if (way == WIFI_2D_MAP_WAY_LEFT) {
+        if (way == DIR_LEFT) {
             WifiMcr_RequestCommandSet(work, cmd, way, playId);
         } else {
-            WifiMcr_RequestCommandSet(work, WIFI_2D_MAP_OBJST_TURN, WIFI_2D_MAP_WAY_LEFT, playId);
+            WifiMcr_RequestCommandSet(work, WIFI_2D_MAP_OBJST_TURN, DIR_LEFT, playId);
         }
     } else if (GCTX_HIDGetHeldKeys() & PAD_KEY_RIGHT) {
-        if (way == WIFI_2D_MAP_WAY_RIGHT) {
+        if (way == DIR_RIGHT) {
             WifiMcr_RequestCommandSet(work, cmd, way, playId);
         } else {
-            WifiMcr_RequestCommandSet(work, WIFI_2D_MAP_OBJST_TURN, WIFI_2D_MAP_WAY_RIGHT, playId);
+            WifiMcr_RequestCommandSet(work, WIFI_2D_MAP_OBJST_TURN, DIR_RIGHT, playId);
         }
     }
 
@@ -892,7 +892,7 @@ static BOOL WifiMcr_NpcNormalMove(WIFI_MATCHROOM *work, MCR_MOVEOBJ *obj) {
         u32 way;
 
         obj->moveCount = GFL_RandomLC(WIFI_MCR_NPC_TURN_WAIT_RANDOM) + WIFI_MCR_NPC_TURN_WAIT_MIN;
-        way = GFL_RandomLC(WIFI_2D_MAP_WAY_NUMBER);
+        way = GFL_RandomLC(DIR_COUNT);
         WifiMcr_RequestCommandSet(work, WIFI_2D_MAP_OBJST_NONE, way,
                                   Wifi2DMap_OBJWorkDataGet(obj->obj, WIFI_2D_MAP_OBJPM_PLID));
     }

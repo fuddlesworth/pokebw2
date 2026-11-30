@@ -56,14 +56,14 @@ static WIFI_2D_MAP_POSITION Wifi2DMap_OBJWayPositionGet(WIFI_2D_MAP_POSITION pos
 static BOOL Wifi2DMap_OBJWorkFrameCount(WIFI_2D_MAP_OBJWK *work);
 static void Wifi2DMap_OBJWorkStEnd(WIFI_2D_MAP_OBJWK *work);
 
-static const u8 sWifi2DMap_OBJRetWay[WIFI_2D_MAP_WAY_NUMBER] = {
-    WIFI_2D_MAP_WAY_DOWN,
-    WIFI_2D_MAP_WAY_UP,
-    WIFI_2D_MAP_WAY_RIGHT,
-    WIFI_2D_MAP_WAY_LEFT,
+static const u8 sWifi2DMap_OBJRetWay[DIR_COUNT] = {
+    DIR_DOWN,
+    DIR_UP,
+    DIR_RIGHT,
+    DIR_LEFT,
 };
 
-static const WIFI_2D_MAP_OBJWAYPOS sWifi2DMap_OBJWayPosition[WIFI_2D_MAP_WAY_NUMBER] = {
+static const WIFI_2D_MAP_OBJWAYPOS sWifi2DMap_OBJWayPosition[DIR_COUNT] = {
     { 0, -WIFI_2D_MAP_GRID_SIZE },
     { 0, WIFI_2D_MAP_GRID_SIZE },
     { -WIFI_2D_MAP_GRID_SIZE, 0 },

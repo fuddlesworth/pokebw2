@@ -2,20 +2,13 @@
 #define POKEBW2_SYSTEM_UI_UI_CURSOR_MOVE_H
 
 #include "types.h"
+#include "constants/directions.h"
 #include "gfl/heap/heap.h"
 #include "gfl/input/input_touch_panel.h"
 #include "struct_decls.h"
 
 // A cursor that moves between the positions of a table with the keys or the touch screen (cursor_move.c). The names
 // are ours
-
-// The directions of the links between positions
-enum {
-    CURSOR_MOVE_UP,
-    CURSOR_MOVE_DOWN,
-    CURSOR_MOVE_LEFT,
-    CURSOR_MOVE_RIGHT,
-};
 
 // A link with this bit goes back to the position the cursor came from, if it came along the opposite link
 #define CURSOR_MOVE_LINK_RETURN 0x80
