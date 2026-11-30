@@ -1,20 +1,20 @@
 #include "asm/field_script.inc"
 #include "text/script/unity_tower_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
+    ScriptEntry UnityTower3_Init_VisitorFlags
+    ScriptEntry UnityTower3_Npc_Policeman
+    ScriptEntry UnityTower3_Npc_Visitor
+    ScriptEntry UnityTower3_Npc_Visitor_2
+    ScriptEntry UnityTower3_Npc_Visitor_3
+    ScriptEntry UnityTower3_Npc_Visitor_4
+    ScriptEntry UnityTower3_Npc_Visitor_5
+    ScriptEntry UnityTower3_Bg_Exit
+    ScriptEntry UnityTower3_Event_Unused
+    ScriptEntry UnityTower3_Npc_Attendant
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_1:
+UnityTower3_Init_VisitorFlags:
     WorkSetConst 0x8021, 0
     UnityTowerGetTrainerClass 0, EVENT_WORK_0x4020
     UnityTowerGetTrainerClass 1, EVENT_WORK_0x4021
@@ -64,14 +64,14 @@ L_00CA:
 L_00E1:
     VMHalt
 
-Script_9:
+UnityTower3_Event_Unused:
     ActorsPauseAll
     VMCall L_03CC
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+UnityTower3_Bg_Exit:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorCommandExec 6, Movement_04DC
@@ -161,7 +161,7 @@ L_0236:
 L_024E:
     VMReturn
 
-Script_2:
+UnityTower3_Npc_Policeman:
     ActorsPauseAll
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8027, 0
@@ -210,7 +210,7 @@ L_02EA:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+UnityTower3_Npc_Attendant:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -219,7 +219,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+UnityTower3_Npc_Visitor:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4000, 0
     VMCall L_037D
@@ -227,7 +227,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+UnityTower3_Npc_Visitor_2:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4000, 1
     VMCall L_037D
@@ -235,7 +235,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+UnityTower3_Npc_Visitor_3:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4000, 2
     VMCall L_037D
@@ -243,7 +243,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+UnityTower3_Npc_Visitor_4:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4000, 3
     VMCall L_037D
@@ -251,7 +251,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+UnityTower3_Npc_Visitor_5:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4000, 4
     VMCall L_037D

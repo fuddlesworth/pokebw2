@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/virbank_city_4.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry VirbankCity4_Npc_Kid
+    ScriptEntry VirbankCity4_Npc_Artist
+    ScriptEntry VirbankCity4_Npc_Elder
     ScriptEntriesEnd
 
-Script_1:
+VirbankCity4_Npc_Kid:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -19,7 +19,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+VirbankCity4_Npc_Artist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -32,7 +32,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+VirbankCity4_Npc_Elder:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

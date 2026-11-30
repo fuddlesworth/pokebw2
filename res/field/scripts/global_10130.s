@@ -1,26 +1,26 @@
 #include "asm/field_script.inc"
 #include "text/script/global_10130.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
+    ScriptEntry FieldNotice_Global_RepelWornOff
+    ScriptEntry FieldNotice_Global_NothingHere
+    ScriptEntry FieldNotice_Global_SweetScentFaded
+    ScriptEntry FieldNotice_Global_PhenomenonItem
+    ScriptEntry FieldNotice_Global_FishLanded
+    ScriptEntry FieldNotice_Global_FishNoBite
+    ScriptEntry FieldNotice_Global_ReeledTooEarly
+    ScriptEntry FieldNotice_Global_ReeledTooLate
+    ScriptEntry FieldNotice_Global_WarpedEntralink
+    ScriptEntry FieldNotice_Global_EntralinkMissionOngoing
+    ScriptEntry FieldNotice_Global_CantWarpEntralinkHere
+    ScriptEntry FieldNotice_Global_CantWarpThere
+    ScriptEntry FieldNotice_Global_CantWarpEntralinkBecause
+    ScriptEntry FieldNotice_Global_ConnectionLost
+    ScriptEntry FieldNotice_Global_RepelAnother
+    ScriptEntry FieldNotice_Global_CantWarpEntralinkIf
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_1:
+FieldNotice_Global_RepelWornOff:
     ActorsPauseAll
     // "Repel's effect wore off!"
     SystemMessage Global10130_Text_RepelsEffectWoreOff, 2
@@ -30,7 +30,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+FieldNotice_Global_RepelAnother:
     ActorsPauseAll
     WorkSetConst 0x8021, 0
     // "Repel's effect wore off!\nUse another?"
@@ -54,7 +54,7 @@ L_0093:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+FieldNotice_Global_NothingHere:
     ActorsPauseAll
     // "There appears to be nothing here..."
     SystemMessage Global10130_Text_ThereAppearsNothingHere, 2
@@ -64,7 +64,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+FieldNotice_Global_SweetScentFaded:
     ActorsPauseAll
     // "The sweet scent faded for\nsome reason..."
     SystemMessage Global10130_Text_SweetScentFadedSome, 2
@@ -74,7 +74,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+FieldNotice_Global_PhenomenonItem:
     ActorsPauseAll
     WorkSetConst 0x8022, 0
     PhenomenonGetItemID 0x8022
@@ -90,7 +90,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+FieldNotice_Global_FishLanded:
     ActorsPauseAll
     // "Landed a Pokémon![f000]븁\u0000"
     SystemMessage Global10130_Text_LandedPokemon, 2
@@ -99,7 +99,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+FieldNotice_Global_FishNoBite:
     ActorsPauseAll
     // "Not even a nibble...[f000]븁\u0000"
     SystemMessage Global10130_Text_NotEvenNibble, 2
@@ -108,7 +108,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+FieldNotice_Global_ReeledTooEarly:
     ActorsPauseAll
     // "Reeled it in too quickly![f000]븁\u0000"
     SystemMessage Global10130_Text_ReeledTooQuickly, 2
@@ -117,7 +117,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+FieldNotice_Global_ReeledTooLate:
     ActorsPauseAll
     // "Reeled it in too late![f000]븁\u0000"
     SystemMessage Global10130_Text_ReeledTooLate, 2
@@ -126,7 +126,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+FieldNotice_Global_WarpedEntralink:
     ActorsPauseAll
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000 warped to the Entralink![f000]븁\u0000"
@@ -144,7 +144,7 @@ L_0165:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+FieldNotice_Global_EntralinkMissionOngoing:
     ActorsPauseAll
     WordSetPlayerName 0
     // "Participating in an ongoing mission\nat the Entralink![f000]븁\u0000\nYou'll return here after the mission.[f000]븁\u0000\nYou will warp to another person's\nEntralink to participate in the mission![f000]븁\u0000"
@@ -162,7 +162,7 @@ L_0193:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+FieldNotice_Global_CantWarpEntralinkHere:
     ActorsPauseAll
     // "You can't warp to the Entralink here!"
     SystemMessage Global10130_Text_CantWarpEntralinkHere, 2
@@ -172,7 +172,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+FieldNotice_Global_CantWarpThere:
     ActorsPauseAll
     // "You can't warp because there is a\nmission going on at the Entralink."
     SystemMessage Global10130_Text_CantWarpBecauseThere, 2
@@ -182,7 +182,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+FieldNotice_Global_CantWarpEntralinkBecause:
     ActorsPauseAll
     // "You can't warp to the Entralink because\nyou are connecting with someone."
     SystemMessage Global10130_Text_CantWarpEntralinkBecause, 2
@@ -192,7 +192,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+FieldNotice_Global_ConnectionLost:
     ActorsPauseAll
     // "The connection has been lost."
     SystemMessage Global10130_Text_ConnectionHasBeenLost, 2
@@ -202,7 +202,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+FieldNotice_Global_CantWarpEntralinkIf:
     ActorsPauseAll
     // "You can't warp to the Entralink\nif you have someone with you."
     SystemMessage Global10130_Text_CantWarpEntralinkIf, 2

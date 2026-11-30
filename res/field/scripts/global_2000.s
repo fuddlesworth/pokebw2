@@ -1,22 +1,22 @@
 #include "asm/field_script.inc"
 #include "text/script/global_10520.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry System_Global_Passerby
+    ScriptEntry System_Global_HealParty
+    ScriptEntry System_Global_SaveCheck
+    ScriptEntry System_Global_SaveGame
+    ScriptEntry System_Global_EndCommunication
+    ScriptEntry System_Global_WirelessOff
+    ScriptEntry System_Global_SetItemName
     ScriptEntriesEnd
 
-Script_1:
+System_Global_Passerby:
     ActorsPauseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+System_Global_HealParty:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -119,7 +119,7 @@ Movement_0178:
     Move 1, 1
     MoveEnd
 
-Script_3:
+System_Global_SaveCheck:
     WorkSetConst 0x8024, 0
     SaveDataCheckRequired 0x8024
     WorkCmpConst 0x8024, 1
@@ -127,7 +127,7 @@ Script_3:
     VMJump L_01A9
 
 L_019D:
-    VMCall Script_4
+    VMCall System_Global_SaveGame
     VMJump L_01C8
 
 L_01A9:
@@ -144,7 +144,7 @@ L_01C8:
     WorkSetConst 0x8024, 0
     VMHalt
 
-Script_4:
+System_Global_SaveGame:
     VMCall L_01DC
     RTEndGlobal
     VMHalt
@@ -255,7 +255,7 @@ L_0342:
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8025, 0
 
-Script_5:
+System_Global_EndCommunication:
     VMCall L_036E
     RTEndGlobal
     VMHalt
@@ -298,13 +298,13 @@ L_03D9:
 L_03DD:
     VMReturn
 
-Script_6:
+System_Global_WirelessOff:
     // "Wireless communications are turned OFF.\nTurn wireless communications ON[f000]븀\u0000\nin the System Settings.[f000]븀\u0000\nError code: 50699[f000]븁\u0000"
     SystemMessage Global10520_Text_WirelessCommunicationsTurnedOff, 2
     SystemMessageClose
     RTEndGlobal
 
-Script_7:
+System_Global_SetItemName:
     ActorsPauseAll
     WorkSetConst 0x802a, 0
     WorkSetConst 0x802a, 24

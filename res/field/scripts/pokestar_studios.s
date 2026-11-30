@@ -3,50 +3,50 @@
 
 // Script plugin 10, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
-    ScriptEntry Script_19
-    ScriptEntry Script_20
-    ScriptEntry Script_21
-    ScriptEntry Script_22
-    ScriptEntry Script_23
-    ScriptEntry Script_24
-    ScriptEntry Script_25
-    ScriptEntry Script_26
-    ScriptEntry Script_27
-    ScriptEntry Script_28
-    ScriptEntry Script_29
-    ScriptEntry Script_30
-    ScriptEntry Script_31
-    ScriptEntry Script_32
-    ScriptEntry Script_33
-    ScriptEntry Script_34
-    ScriptEntry Script_35
-    ScriptEntry Script_36
-    ScriptEntry Script_37
-    ScriptEntry Script_38
+    ScriptEntry PokestarStudios_Init_ResetFlag
+    ScriptEntry PokestarStudios_Init_SetPosition
+    ScriptEntry PokestarStudios_Init_WelcomeScene
+    ScriptEntry PokestarStudios_Init_SpecialDayScene
+    ScriptEntry PokestarStudios_Npc_ArtistWhy
+    ScriptEntry PokestarStudios_Npc_ArtistMovie
+    ScriptEntry PokestarStudios_Npc_PokemonCry
+    ScriptEntry PokestarStudios_Npc_AssistantDirector
+    ScriptEntry PokestarStudios_Npc_MovieProps
+    ScriptEntry PokestarStudios_Npc_PokefanMDirector
+    ScriptEntry PokestarStudios_Npc_PokefanMPosters
+    ScriptEntry PokestarStudios_Npc_ActorA
+    ScriptEntry PokestarStudios_Npc_ActorRehearsing
+    ScriptEntry PokestarStudios_Npc_ActorDressingRoom
+    ScriptEntry PokestarStudios_Npc_Couple
+    ScriptEntry PokestarStudios_Npc_Harlequin
+    ScriptEntry PokestarStudios_Npc_Dreamer
+    ScriptEntry PokestarStudios_Npc_Biker
+    ScriptEntry PokestarStudios_Npc_TwinsA
+    ScriptEntry PokestarStudios_Npc_TwinsB
+    ScriptEntry PokestarStudios_Npc_PokefanF
+    ScriptEntry PokestarStudios_Npc_PokefanMSpecial
+    ScriptEntry PokestarStudios_Npc_Model358
+    ScriptEntry PokestarStudios_Npc_GuardCaptain
+    ScriptEntry PokestarStudios_Npc_NurseryAide
+    ScriptEntry PokestarStudios_Npc_ActorItalian
+    ScriptEntry PokestarStudios_Npc_PreschoolerSpanish
+    ScriptEntry PokestarStudios_Npc_Manager
+    ScriptEntry PokestarStudios_Npc_ActorGerman
+    ScriptEntry PokestarStudios_Npc_FanGirl
+    ScriptEntry PokestarStudios_Npc_ManagerAsk
+    ScriptEntry PokestarStudios_Npc_AceTrainerMSpanish
+    ScriptEntry PokestarStudios_Init_FilmingStudio
+    ScriptEntry PokestarStudios_Bg_SoundStage
+    ScriptEntry PokestarStudios_Bg_FakeBuilding
+    ScriptEntry PokestarStudios_Bg_MovieProps
+    ScriptEntry PokestarStudios_Bg_RoyalUnovaModel
+    ScriptEntry PokestarStudios_Bg_MovieSet
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+PokestarStudios_Init_ResetFlag:
     VMStackPush EVENT_WORK_0x413c
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -95,7 +95,7 @@ L_012E:
 L_0151:
     VMHalt
 
-Script_2:
+PokestarStudios_Init_SetPosition:
     VMStackPush EVENT_WORK_0x410a
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -135,7 +135,7 @@ L_01E9:
 L_0200:
     VMHalt
 
-Script_3:
+PokestarStudios_Init_WelcomeScene:
     ActorsPauseAll
     EvCameraInit
     EvCameraUnbind
@@ -242,7 +242,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_33:
+PokestarStudios_Init_FilmingStudio:
     ActorsPauseAll
     FadeInBlack
     ActorCommandExec 0, Movement_0560
@@ -367,7 +367,7 @@ Movement_059C:
     Move 33, 1
     MoveEnd
 
-Script_4:
+PokestarStudios_Init_SpecialDayScene:
     ActorsPauseAll
     ActorCommandExec 0, Movement_0E88
     ActorCommandWait
@@ -566,7 +566,7 @@ Movement_08F4:
     Move 35, 1
     MoveEnd
 
-Script_5:
+PokestarStudios_Npc_ArtistWhy:
     ActorsPauseAll
     WordSetPlayerName 0
     PokestarGetLevel EVENT_WORK_0x400f
@@ -601,7 +601,7 @@ L_0968:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+PokestarStudios_Npc_ArtistMovie:
     ActorsPauseAll
     WordSetPlayerName 0
     PokestarGetLevel EVENT_WORK_0x400f
@@ -628,7 +628,7 @@ L_09C0:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+PokestarStudios_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -642,7 +642,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+PokestarStudios_Npc_AssistantDirector:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -654,7 +654,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+PokestarStudios_Npc_MovieProps:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -666,7 +666,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+PokestarStudios_Npc_PokefanMDirector:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -678,7 +678,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+PokestarStudios_Npc_PokefanMPosters:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -690,7 +690,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+PokestarStudios_Npc_ActorA:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -702,7 +702,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+PokestarStudios_Npc_ActorRehearsing:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -714,7 +714,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+PokestarStudios_Npc_ActorDressingRoom:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -726,7 +726,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+PokestarStudios_Npc_Couple:
     ActorsPauseAll
     WordSetPlayerName 0
     PokestarGetLevel EVENT_WORK_0x400f
@@ -753,7 +753,7 @@ L_0AF4:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+PokestarStudios_Npc_Harlequin:
     ActorsPauseAll
     WordSetPlayerName 0
     PokestarGetLevel EVENT_WORK_0x400f
@@ -795,7 +795,7 @@ L_0B71:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+PokestarStudios_Npc_Dreamer:
     ActorsPauseAll
     WordSetPlayerName 0
     PokestarGetLevel EVENT_WORK_0x400f
@@ -824,7 +824,7 @@ L_0BC1:
     ActorsUnpauseAll
     VMHalt
 
-Script_18:
+PokestarStudios_Npc_Biker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -836,7 +836,7 @@ Script_18:
     ActorsUnpauseAll
     VMHalt
 
-Script_19:
+PokestarStudios_Npc_TwinsA:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -848,7 +848,7 @@ Script_19:
     ActorsUnpauseAll
     VMHalt
 
-Script_20:
+PokestarStudios_Npc_TwinsB:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -860,7 +860,7 @@ Script_20:
     ActorsUnpauseAll
     VMHalt
 
-Script_21:
+PokestarStudios_Npc_PokefanF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -872,7 +872,7 @@ Script_21:
     ActorsUnpauseAll
     VMHalt
 
-Script_22:
+PokestarStudios_Npc_PokefanMSpecial:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -884,7 +884,7 @@ Script_22:
     ActorsUnpauseAll
     VMHalt
 
-Script_23:
+PokestarStudios_Npc_Model358:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorCommandExec 18, Movement_0E78
@@ -897,7 +897,7 @@ Script_23:
     ActorsUnpauseAll
     VMHalt
 
-Script_24:
+PokestarStudios_Npc_GuardCaptain:
     ActorsPauseAll
     WordSetPlayerName 0
     SEPlay SEQ_SE_MESSAGE
@@ -910,7 +910,7 @@ Script_24:
     ActorsUnpauseAll
     VMHalt
 
-Script_25:
+PokestarStudios_Npc_NurseryAide:
     ActorsPauseAll
     WordSetPlayerName 0
     SEPlay SEQ_SE_MESSAGE
@@ -923,7 +923,7 @@ Script_25:
     ActorsUnpauseAll
     VMHalt
 
-Script_26:
+PokestarStudios_Npc_ActorItalian:
     ActorsPauseAll
     WordSetPlayerName 0
     SEPlay SEQ_SE_MESSAGE
@@ -936,7 +936,7 @@ Script_26:
     ActorsUnpauseAll
     VMHalt
 
-Script_27:
+PokestarStudios_Npc_PreschoolerSpanish:
     ActorsPauseAll
     WordSetPlayerName 0
     SEPlay SEQ_SE_MESSAGE
@@ -949,7 +949,7 @@ Script_27:
     ActorsUnpauseAll
     VMHalt
 
-Script_28:
+PokestarStudios_Npc_Manager:
     ActorsPauseAll
     WordSetPlayerName 0
     SEPlay SEQ_SE_MESSAGE
@@ -962,7 +962,7 @@ Script_28:
     ActorsUnpauseAll
     VMHalt
 
-Script_29:
+PokestarStudios_Npc_ActorGerman:
     ActorsPauseAll
     WordSetPlayerName 0
     SEPlay SEQ_SE_MESSAGE
@@ -975,7 +975,7 @@ Script_29:
     ActorsUnpauseAll
     VMHalt
 
-Script_30:
+PokestarStudios_Npc_FanGirl:
     ActorsPauseAll
     WordSetPlayerName 0
     SEPlay SEQ_SE_MESSAGE
@@ -988,7 +988,7 @@ Script_30:
     ActorsUnpauseAll
     VMHalt
 
-Script_31:
+PokestarStudios_Npc_ManagerAsk:
     ActorsPauseAll
     WordSetPlayerName 0
     SEPlay SEQ_SE_MESSAGE
@@ -1001,7 +1001,7 @@ Script_31:
     ActorsUnpauseAll
     VMHalt
 
-Script_32:
+PokestarStudios_Npc_AceTrainerMSpanish:
     ActorsPauseAll
     WordSetPlayerName 0
     SEPlay SEQ_SE_MESSAGE
@@ -1014,7 +1014,7 @@ Script_32:
     ActorsUnpauseAll
     VMHalt
 
-Script_34:
+PokestarStudios_Bg_SoundStage:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Pokéstar Studios Sound Stage\nNo public access!"
@@ -1025,7 +1025,7 @@ Script_34:
     ActorsUnpauseAll
     VMHalt
 
-Script_35:
+PokestarStudios_Bg_FakeBuilding:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "This fake building is so\ndetailed it looks real."
@@ -1036,7 +1036,7 @@ Script_35:
     ActorsUnpauseAll
     VMHalt
 
-Script_36:
+PokestarStudios_Bg_MovieProps:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's filled with movie props\nfor shooting films."
@@ -1047,7 +1047,7 @@ Script_36:
     ActorsUnpauseAll
     VMHalt
 
-Script_37:
+PokestarStudios_Bg_RoyalUnovaModel:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "This detailed model of the Royal Unova\nis a set for a movie."
@@ -1058,7 +1058,7 @@ Script_37:
     ActorsUnpauseAll
     VMHalt
 
-Script_38:
+PokestarStudios_Bg_MovieSet:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a set for a movie.[f000]븁\u0000\nIt's a model of the Skyarrow Bridge\ndone to 1/144 scale."

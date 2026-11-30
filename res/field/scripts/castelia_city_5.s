@@ -1,20 +1,20 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_5.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
+    ScriptEntry CasteliaCity5_Sign_StudioCastelia
+    ScriptEntry CasteliaCity5_Sign_Casteliacone
+    ScriptEntry CasteliaCity5_Npc_WaitressCasteliacone
+    ScriptEntry CasteliaCity5_Event_ShopSells
+    ScriptEntry CasteliaCity5_Npc_PokefanMTrain
+    ScriptEntry CasteliaCity5_Npc_ClerkF
+    ScriptEntry CasteliaCity5_Npc_AceTrainerF
+    ScriptEntry CasteliaCity5_Npc_Hiker
+    ScriptEntry CasteliaCity5_Npc_ClerkLine
+    ScriptEntry CasteliaCity5_Init_Setup
+    ScriptEntry CasteliaCity5_Trigger_ClerkLine
+    ScriptEntry CasteliaCity5_Event_BuyCasteliacone
+    ScriptEntry CasteliaCity5_Init_RushLoad
+    ScriptEntry CasteliaCity5_Init_RushEnter
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -25,7 +25,7 @@
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8027, 0
 
-Script_10:
+CasteliaCity5_Init_Setup:
     VMStackPushFlag EVENT_FLAG_0x0125
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -44,15 +44,15 @@ Script_10:
 L_00AA:
     VMHalt
 
-Script_13:
+CasteliaCity5_Init_RushLoad:
     CasteliaRushInit
     VMHalt
 
-Script_14:
+CasteliaCity5_Init_RushEnter:
     CasteliaRushInit
     VMHalt
 
-Script_1:
+CasteliaCity5_Sign_StudioCastelia:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -63,7 +63,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+CasteliaCity5_Sign_Casteliacone:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -74,7 +74,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+CasteliaCity5_Npc_WaitressCasteliacone:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -200,7 +200,7 @@ L_028C:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02F5
     FlagSet EVENT_FLAG_0x0125
-    VMCall Script_4
+    VMCall CasteliaCity5_Event_ShopSells
 
 L_02F5:
     VMJump L_0346
@@ -265,7 +265,7 @@ L_03CC:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+CasteliaCity5_Event_ShopSells:
     FlagReset EVENT_FLAG_0x0303
     ActorAdd 1
     ActorWalkRoute 1, 14, 35, 1, 8, 1
@@ -284,7 +284,7 @@ Script_4:
     FlagSet EVENT_FLAG_0x0303
     VMReturn
 
-Script_5:
+CasteliaCity5_Npc_PokefanMTrain:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -298,7 +298,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+CasteliaCity5_Npc_ClerkF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -312,7 +312,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+CasteliaCity5_Npc_AceTrainerF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -326,7 +326,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+CasteliaCity5_Npc_Hiker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -340,7 +340,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+CasteliaCity5_Npc_ClerkLine:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -429,7 +429,7 @@ L_055D:
     ActorCommandExec 5, Movement_0B74
     ActorCommandWait
     ActorSetGPosition 6, 12, 0, 47, 0
-    VMCall Script_3
+    VMCall CasteliaCity5_Npc_WaitressCasteliacone
     VMJump L_06EB
 
 L_06DD:
@@ -452,7 +452,7 @@ L_06FF:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+CasteliaCity5_Trigger_ClerkLine:
     ActorsPauseAll
     ActorCommandExec 6, Movement_0B94
     VMSleep 3
@@ -528,7 +528,7 @@ Script_11:
     ActorCommandExec 5, Movement_0B74
     ActorCommandWait
     ActorSetGPosition 6, 12, 0, 47, 0
-    VMCall Script_12
+    VMCall CasteliaCity5_Event_BuyCasteliacone
     VMJump L_08FF
 
 L_08F1:
@@ -551,7 +551,7 @@ L_0913:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+CasteliaCity5_Event_BuyCasteliacone:
     VMStackPushFlag EVENT_FLAG_DAILY_0x0ac0
     VMStackPushConst 0
     VMStackCmp CMP_EQ

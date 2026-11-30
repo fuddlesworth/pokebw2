@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/black_city_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry BlackCity2_Npc_ListenUpTheres
+    ScriptEntry BlackCity2_Npc_HowSeriousWilling
     ScriptEntriesEnd
 
-Script_1:
+BlackCity2_Npc_ListenUpTheres:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -17,7 +17,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+BlackCity2_Npc_HowSeriousWilling:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

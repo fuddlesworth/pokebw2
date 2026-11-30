@@ -1,19 +1,19 @@
 #include "asm/field_script.inc"
 #include "text/script/route_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
+    ScriptEntry Route2_Init_Empty
+    ScriptEntry Route2_Sign_Route2
+    ScriptEntry Route2_Sign_Graffiti
+    ScriptEntry Route2_Sign_TrainerTips
+    ScriptEntry Route2_Npc_DawnStoneMusician
+    ScriptEntry Route2_Npc_YoungsterGuy
+    ScriptEntry Route2_Npc_YoungsterUnwell
+    ScriptEntry Route2_Npc_LassBattles
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
 
-Script_1:
+Route2_Init_Empty:
     VMStackPush EVENT_WORK_0x4186
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -27,7 +27,7 @@ L_004D:
 L_0053:
     VMHalt
 
-Script_2:
+Route2_Sign_Route2:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -38,7 +38,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+Route2_Sign_Graffiti:
     ActorsPauseAll
     PlayerGetDirection 0x8020
     MedalIsObtained 0x8021, 18
@@ -70,7 +70,7 @@ L_00C7:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+Route2_Sign_TrainerTips:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -82,7 +82,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+Route2_Npc_DawnStoneMusician:
     ActorsPauseAll
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
@@ -198,7 +198,7 @@ L_0289:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+Route2_Npc_YoungsterGuy:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -210,7 +210,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+Route2_Npc_YoungsterUnwell:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -222,7 +222,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+Route2_Npc_LassBattles:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

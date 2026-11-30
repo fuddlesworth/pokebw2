@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/global_10110.h"
 
-    ScriptEntry Script_1
+    ScriptEntry Shop_Global_ClerkMenu
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+Shop_Global_ClerkMenu:
     WorkGet 0x8021, 0x8000
     WorkGet 0x8022, 0x8001
     VMStackPush 0x8022

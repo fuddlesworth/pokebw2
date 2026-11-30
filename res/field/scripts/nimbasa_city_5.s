@@ -1,29 +1,29 @@
 #include "asm/field_script.inc"
 #include "text/script/nimbasa_city_5.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
-    ScriptEntry Script_19
-    ScriptEntry Script_20
+    ScriptEntry NimbasaCity5_Init_StadiumSetup
+    ScriptEntry NimbasaCity5_Npc_Linebacker
+    ScriptEntry NimbasaCity5_Npc_Linebacker_2
+    ScriptEntry NimbasaCity5_Npc_Linebacker_3
+    ScriptEntry NimbasaCity5_Npc_Linebacker_4
+    ScriptEntry NimbasaCity5_Npc_Linebacker_5
+    ScriptEntry NimbasaCity5_Npc_Linebacker_6
+    ScriptEntry NimbasaCity5_Npc_Linebacker_7
+    ScriptEntry NimbasaCity5_Npc_Linebacker_8
+    ScriptEntry NimbasaCity5_Npc_Linebacker_9
+    ScriptEntry NimbasaCity5_Npc_Linebacker_10
+    ScriptEntry NimbasaCity5_Npc_Linebacker_11
+    ScriptEntry NimbasaCity5_Npc_Linebacker_12
+    ScriptEntry NimbasaCity5_Npc_Linebacker_13
+    ScriptEntry NimbasaCity5_Npc_Linebacker_14
+    ScriptEntry NimbasaCity5_Npc_Linebacker_15
+    ScriptEntry NimbasaCity5_Npc_Gentleman
+    ScriptEntry NimbasaCity5_Npc_PokemonCry
+    ScriptEntry NimbasaCity5_Npc_PokemonCry_2
+    ScriptEntry NimbasaCity5_Npc_PokemonCry_3
     ScriptEntriesEnd
 
-Script_1:
+NimbasaCity5_Init_StadiumSetup:
     WorkSetConst 0x8020, 0
     VMStackPush EVENT_WORK_0x416d
     VMStackPushConst 0
@@ -119,7 +119,7 @@ L_01FE:
     WorkSetConst 0x8020, 0
     VMHalt
 
-Script_2:
+NimbasaCity5_Npc_Linebacker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Athletes who score points, and athletes\nwho support them...[f000]븁\u0000\nDetermining their different roles is the\nkey to building a team!"
@@ -130,7 +130,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NimbasaCity5_Npc_Linebacker_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Football is a fun sport that is divided\ninto offense and defense."
@@ -141,7 +141,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+NimbasaCity5_Npc_Linebacker_3:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "His... Those eyes...[f000]븁\u0000\nIt looks like he's coming\nright at me!"
@@ -152,7 +152,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+NimbasaCity5_Npc_Linebacker_4:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "The helmet and pads weigh\n15 to 18 pounds!"
@@ -163,7 +163,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+NimbasaCity5_Npc_Linebacker_5:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "I've trained and built up my muscles\nby tackling Pokémon![f000]븁\u0000\nNothing can move me!"
@@ -174,7 +174,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+NimbasaCity5_Npc_Linebacker_6:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "OK! I will defend to the end with moves\nlike Protect and Detect!"
@@ -185,7 +185,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+NimbasaCity5_Npc_Linebacker_7:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "My favorite moves?[f000]븁\u0000\n...Hmm.\nI'd say Tackle and Take Down."
@@ -196,7 +196,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+NimbasaCity5_Npc_Linebacker_8:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Reading your opponent's attack and\ndeciding your next move...[f000]븁\u0000\nBoth Pokémon battles and football have\nthe same thrill!"
@@ -207,7 +207,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+NimbasaCity5_Npc_Linebacker_9:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "The appeal of football?\nLet me see...[f000]븁\u0000\nFirst, just watch a game without thinking\nabout the rules!"
@@ -218,7 +218,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+NimbasaCity5_Npc_Linebacker_10:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "I'll protect my team with my whole body\nto avoid our opponents' interference!"
@@ -229,7 +229,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+NimbasaCity5_Npc_Linebacker_11:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "In football, the quarterback is the\nathlete who decides a strategy and[f000]븀\u0000\ncarries it out.[f000]븁\u0000\nHe's kind of like a Pokémon Trainer!"
@@ -240,7 +240,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+NimbasaCity5_Npc_Linebacker_12:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "In football, you have to learn each and\nevery formation by heart!"
@@ -251,7 +251,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+NimbasaCity5_Npc_Linebacker_13:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -263,7 +263,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+NimbasaCity5_Npc_Linebacker_14:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -275,7 +275,7 @@ Script_15:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+NimbasaCity5_Npc_Linebacker_15:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -287,7 +287,7 @@ Script_16:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+NimbasaCity5_Npc_Gentleman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -299,7 +299,7 @@ Script_17:
     ActorsUnpauseAll
     VMHalt
 
-Script_18:
+NimbasaCity5_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -313,7 +313,7 @@ Script_18:
     ActorsUnpauseAll
     VMHalt
 
-Script_19:
+NimbasaCity5_Npc_PokemonCry_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -327,7 +327,7 @@ Script_19:
     ActorsUnpauseAll
     VMHalt
 
-Script_20:
+NimbasaCity5_Npc_PokemonCry_3:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

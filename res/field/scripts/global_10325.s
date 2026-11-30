@@ -1,7 +1,7 @@
 #include "asm/field_script.inc"
 #include "text/script/global_10325.h"
 
-    ScriptEntry Script_1
+    ScriptEntry TradeCount_Global_Greeter
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -10,7 +10,7 @@
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8025, 0
 
-Script_1:
+TradeCount_Global_Greeter:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

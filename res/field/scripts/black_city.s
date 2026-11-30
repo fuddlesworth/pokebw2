@@ -1,26 +1,26 @@
 #include "asm/field_script.inc"
 #include "text/script/black_city.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
+    ScriptEntry BlackCity_Init_Setup
+    ScriptEntry BlackCity_Init_Load
+    ScriptEntry BlackCity_Event_EnterBlackTower
+    ScriptEntry BlackCity_Event_Placeholder
+    ScriptEntry BlackCity_Sign_BlackCity
+    ScriptEntry BlackCity_Npc_RoughneckDave
+    ScriptEntry BlackCity_Npc_BattleGirlKarenna
+    ScriptEntry BlackCity_Npc_ScientistMarie
+    ScriptEntry BlackCity_Npc_ClerkPiper
+    ScriptEntry BlackCity_Npc_RangerEliza
+    ScriptEntry BlackCity_Npc_ClerkCollin
+    ScriptEntry BlackCity_Npc_VeteranKen
+    ScriptEntry BlackCity_Npc_BackpackerEmi
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_1:
+BlackCity_Init_Setup:
     VMHalt
 
-Script_2:
+BlackCity_Init_Load:
     KeyInfoGetMyCityProgress 0x8020
     VMStackPush 0x8020
     VMStackPushConst 5
@@ -63,7 +63,7 @@ L_00B4:
 L_00CF:
     VMHalt
 
-Script_3:
+BlackCity_Event_EnterBlackTower:
     ActorsPauseAll
     EvCameraInit
     EvCameraUnbind
@@ -76,7 +76,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+BlackCity_Event_Placeholder:
     ActorsPauseAll
     ActorCommandExec 255, Movement_0570
     ActorCommandWait
@@ -84,7 +84,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+BlackCity_Sign_BlackCity:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -95,7 +95,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+BlackCity_Npc_RoughneckDave:
     ActorsPauseAll
     KeyInfoGetMyCityProgress 0x8020
     VMStackPush 0x8020
@@ -144,7 +144,7 @@ L_01CE:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+BlackCity_Npc_BattleGirlKarenna:
     ActorsPauseAll
     KeyInfoGetMyCityProgress 0x8020
     VMStackPush 0x8020
@@ -195,7 +195,7 @@ L_0271:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+BlackCity_Npc_ScientistMarie:
     ActorsPauseAll
     KeyInfoGetMyCityProgress 0x8020
     VMStackPush 0x8020
@@ -227,7 +227,7 @@ L_02D1:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+BlackCity_Npc_ClerkPiper:
     ActorsPauseAll
     KeyInfoGetMyCityProgress 0x8020
     VMStackPush 0x8020
@@ -276,7 +276,7 @@ L_036E:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+BlackCity_Npc_RangerEliza:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -288,7 +288,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+BlackCity_Npc_ClerkCollin:
     ActorsPauseAll
     KeyInfoGetMyCityProgress 0x8020
     VMStackPush 0x8020
@@ -337,7 +337,7 @@ L_0427:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+BlackCity_Npc_VeteranKen:
     ActorsPauseAll
     WordSetPlayerName 0
     KeyInfoGetMyCityProgress 0x8020
@@ -387,7 +387,7 @@ L_04C7:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+BlackCity_Npc_BackpackerEmi:
     ActorsPauseAll
     KeyInfoGetMyCityProgress 0x8020
     VMStackPush 0x8020

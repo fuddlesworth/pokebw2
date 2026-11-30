@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/striaton_city_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry StriatonCity3_Npc_Backer
+    ScriptEntry StriatonCity3_Npc_DreamyardRumor
+    ScriptEntry StriatonCity3_Npc_SchoolKid
     ScriptEntriesEnd
 
-Script_1:
+StriatonCity3_Npc_Backer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -18,7 +18,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+StriatonCity3_Npc_DreamyardRumor:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -44,7 +44,7 @@ L_006B:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+StriatonCity3_Npc_SchoolKid:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

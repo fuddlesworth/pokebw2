@@ -3,12 +3,12 @@
 
 // Script plugin 12, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
+    ScriptEntry PlasmaFrigate12_Trigger_ElectrifiedBarriers
+    ScriptEntry PlasmaFrigate12_Bg_PasswordDevice
+    ScriptEntry PlasmaFrigate12_Init_Empty
+    ScriptEntry PlasmaFrigate12_Init_EmptySecond
+    ScriptEntry PlasmaFrigate12_Init_SwitchLight
+    ScriptEntry PlasmaFrigate12_Event_GruntMultiBattle
     ScriptEntriesEnd
 
 L_001A:
@@ -25,15 +25,15 @@ L_003D:
 L_0047:
     VMReturn
 
-Script_3:
+PlasmaFrigate12_Init_Empty:
     VMCall L_001A
     VMHalt
 
-Script_4:
+PlasmaFrigate12_Init_EmptySecond:
     VMCall L_0067
     VMHalt
 
-Script_5:
+PlasmaFrigate12_Init_SwitchLight:
     VMCall L_0067
     VMCall L_001A
     VMHalt
@@ -51,7 +51,7 @@ L_0067:
 L_0092:
     VMReturn
 
-Script_6:
+PlasmaFrigate12_Event_GruntMultiBattle:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
@@ -179,7 +179,7 @@ Movement_0290:
     Move 17, 2
     MoveEnd
 
-Script_2:
+PlasmaFrigate12_Bg_PasswordDevice:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     VMStackPushFlag EVENT_FLAG_0x0164
@@ -265,7 +265,7 @@ L_0394:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+PlasmaFrigate12_Trigger_ElectrifiedBarriers:
     ActorsPauseAll
     ActorCommandExec 255, Movement_03CC
     ActorCommandWait

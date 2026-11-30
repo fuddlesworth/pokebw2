@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/nimbasa_city_13.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry NimbasaCity13_Npc_SocialiteHappiness
+    ScriptEntry NimbasaCity13_Npc_RichBoy
+    ScriptEntry NimbasaCity13_Npc_Lady
     ScriptEntriesEnd
 
-Script_1:
+NimbasaCity13_Npc_SocialiteHappiness:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -59,7 +59,7 @@ L_00B8:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+NimbasaCity13_Npc_RichBoy:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -71,7 +71,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NimbasaCity13_Npc_Lady:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

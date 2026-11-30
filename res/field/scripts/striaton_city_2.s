@@ -1,30 +1,30 @@
 #include "asm/field_script.inc"
 #include "text/script/striaton_city_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
+    ScriptEntry StriatonCity2_Npc_MemoryLink
+    ScriptEntry StriatonCity2_Npc_MemoryLink_2
+    ScriptEntry StriatonCity2_Npc_Chili
+    ScriptEntry StriatonCity2_Npc_RestaurantGuide
+    ScriptEntry StriatonCity2_Npc_Waitress
+    ScriptEntry StriatonCity2_Npc_ShowHost
+    ScriptEntry StriatonCity2_Npc_ShowStaff
+    ScriptEntry StriatonCity2_Npc_ShowStaff_2
+    ScriptEntry StriatonCity2_Npc_ShowQuiz
+    ScriptEntry StriatonCity2_Npc_PokemonCry
+    ScriptEntry StriatonCity2_Npc_PokemonCry_2
+    ScriptEntry StriatonCity2_Npc_Spectator
+    ScriptEntry StriatonCity2_Npc_Triplets
+    ScriptEntry StriatonCity2_Init_Random
+    ScriptEntry StriatonCity2_Event_TrioBadgeTalk
+    ScriptEntry StriatonCity2_Init_SetActorPosition
+    ScriptEntry StriatonCity2_Event_Unused
+    ScriptEntry StriatonCity2_Trigger_ShowStart
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_14:
+StriatonCity2_Init_Random:
     Random EVENT_WORK_0x418e, 3
     WorkCmpConst EVENT_WORK_0x418e, 0
     VMJumpIf CMP_EQ, L_0075
@@ -79,7 +79,7 @@ L_0112:
 L_012B:
     VMHalt
 
-Script_16:
+StriatonCity2_Init_SetActorPosition:
     VMStackPush EVENT_WORK_0x4196
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -108,7 +108,7 @@ L_018F:
 L_01BA:
     VMHalt
 
-Script_1:
+StriatonCity2_Npc_MemoryLink:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x400a, 1
     MemoryLinkCheckFlag 8, EVENT_WORK_0x400f
@@ -132,7 +132,7 @@ L_0203:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+StriatonCity2_Npc_MemoryLink_2:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x400a, 2
     MemoryLinkCheckFlag 8, EVENT_WORK_0x400f
@@ -155,7 +155,7 @@ L_024C:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+StriatonCity2_Npc_Chili:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x400a, 3
     MemoryLinkCheckFlag 8, EVENT_WORK_0x400f
@@ -938,7 +938,7 @@ L_0DF8:
     MapChangeCore ZONE_STRIATON_CITY_10, 7, 0, 3, 1
     VMReturn
 
-Script_15:
+StriatonCity2_Event_TrioBadgeTalk:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait
@@ -976,7 +976,7 @@ L_0E7F:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+StriatonCity2_Npc_RestaurantGuide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -988,7 +988,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+StriatonCity2_Npc_Waitress:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1000,13 +1000,13 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+StriatonCity2_Event_Unused:
     ActorsPauseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_18:
+StriatonCity2_Trigger_ShowStart:
     ActorsPauseAll
     WorkCmpConst EVENT_WORK_0x418e, 0
     VMJumpIf CMP_EQ, L_0EEA
@@ -1093,7 +1093,7 @@ L_1060:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+StriatonCity2_Npc_ShowHost:
     ActorsPauseAll
     WorkCmpConst EVENT_WORK_0x418e, 0
     VMJumpIf CMP_EQ, L_107B
@@ -1514,7 +1514,7 @@ L_175C:
     EvCameraEnd
     VMReturn
 
-Script_7:
+StriatonCity2_Npc_ShowStaff:
     ActorsPauseAll
     WorkSetConst 0x8020, 10
     VMCall L_17F0
@@ -1522,7 +1522,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+StriatonCity2_Npc_ShowStaff_2:
     ActorsPauseAll
     WorkSetConst 0x8020, 20
     VMCall L_17F0
@@ -1530,7 +1530,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+StriatonCity2_Npc_ShowQuiz:
     ActorsPauseAll
     WorkSetConst 0x8020, 30
     VMCall L_17F0
@@ -1837,7 +1837,7 @@ L_1C0B:
     WorkSetConst EVENT_WORK_0x400b, 0
     VMReturn
 
-Script_10:
+StriatonCity2_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1851,7 +1851,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+StriatonCity2_Npc_PokemonCry_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1865,7 +1865,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+StriatonCity2_Npc_Spectator:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1877,7 +1877,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+StriatonCity2_Npc_Triplets:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

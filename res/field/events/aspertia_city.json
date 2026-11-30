@@ -370,7 +370,7 @@
             "model": "OBJ_CODE_110",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x044c",
+            "flag": "EVENT_FLAG_ITEM_BALL_ASPERTIA_CITY_TM53",
             "script": 7000,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],

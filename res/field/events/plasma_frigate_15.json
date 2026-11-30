@@ -288,7 +288,7 @@
             "model": "OBJ_CODE_110",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x050b",
+            "flag": "EVENT_FLAG_ITEM_BALL_PLASMA_FRIGATE_15_MAGMARIZER",
             "script": 7191,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],

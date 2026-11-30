@@ -1,40 +1,40 @@
 #include "asm/field_script.inc"
 #include "text/script/opelucid_city.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
-    ScriptEntry Script_19
-    ScriptEntry Script_20
-    ScriptEntry Script_21
-    ScriptEntry Script_22
-    ScriptEntry Script_23
-    ScriptEntry Script_24
-    ScriptEntry Script_25
-    ScriptEntry Script_26
-    ScriptEntry Script_27
-    ScriptEntry Script_28
-    ScriptEntry Script_29
-    ScriptEntry Script_30
-    ScriptEntry Script_31
-    ScriptEntry Script_32
-    ScriptEntry Script_33
-    ScriptEntry Script_34
+    ScriptEntry OpelucidCity_Sign_Town
+    ScriptEntry OpelucidCity_Sign_DraydenHouse
+    ScriptEntry OpelucidCity_Sign_BattleHouse
+    ScriptEntry OpelucidCity_Sign_TrainerTips
+    ScriptEntry OpelucidCity_Sign_Gym
+    ScriptEntry OpelucidCity_Init_Setup
+    ScriptEntry OpelucidCity_Init_PlaceNpcs
+    ScriptEntry OpelucidCity_Trigger_IrisArrival
+    ScriptEntry OpelucidCity_Init_DraydenGuide
+    ScriptEntry OpelucidCity_Trigger_FollowDrayden
+    ScriptEntry OpelucidCity_Trigger_ArriveAtGym
+    ScriptEntry OpelucidCity_Trigger_ShadowTriadBattle
+    ScriptEntry OpelucidCity_Npc_DraydenGymEntry
+    ScriptEntry OpelucidCity_Npc_ZinzolinBattle
+    ScriptEntry OpelucidCity_Npc_PlasmaGruntBattle
+    ScriptEntry OpelucidCity_Npc_PlasmaGruntBattle_2
+    ScriptEntry OpelucidCity_Npc_PlasmaGruntM
+    ScriptEntry OpelucidCity_Npc_PlasmaGruntM_2
+    ScriptEntry OpelucidCity_Npc_PlasmaGruntFBattle
+    ScriptEntry OpelucidCity_Npc_PlasmaGruntF
+    ScriptEntry OpelucidCity_Event_PlaneToDemo
+    ScriptEntry OpelucidCity_Npc_Gentleman
+    ScriptEntry OpelucidCity_Npc_BlackBelt
+    ScriptEntry OpelucidCity_Npc_Youngster
+    ScriptEntry OpelucidCity_Npc_GymFan
+    ScriptEntry OpelucidCity_Npc_Worker
+    ScriptEntry OpelucidCity_Npc_Artist
+    ScriptEntry OpelucidCity_Npc_BackersM
+    ScriptEntry OpelucidCity_Trigger_ReturnToGym
+    ScriptEntry OpelucidCity_Event_AfterGym
+    ScriptEntry OpelucidCity_Event_IceWorldCutscene
+    ScriptEntry OpelucidCity_Init_Type3
+    ScriptEntry OpelucidCity_Init_ReturnToGym
+    ScriptEntry OpelucidCity_Npc_BgmNpc
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -54,12 +54,12 @@ L_00A2:
 L_00DD:
     VMReturn
 
-Script_32:
+OpelucidCity_Init_Type3:
     VMCall L_00A2
     VMCall L_025E
     VMHalt
 
-Script_6:
+OpelucidCity_Init_Setup:
     VMCall L_00A2
     GameGetVersion 0x8010
     VMStackPush 0x8010
@@ -187,7 +187,7 @@ L_02AE:
 L_02BC:
     VMReturn
 
-Script_7:
+OpelucidCity_Init_PlaceNpcs:
     WorkSetConst 0x8025, 0
     GameGetVersion 0x8025
     VMStackPush EVENT_WORK_0x40d5
@@ -382,7 +382,7 @@ L_0619:
     WorkSetConst 0x8025, 0
     VMHalt
 
-Script_8:
+OpelucidCity_Trigger_IrisArrival:
     ActorsPauseAll
     PlayerGetGPosition 0x8021, 0x8022
     ActorCommandExec 11, Movement_246C
@@ -418,7 +418,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+OpelucidCity_Init_DraydenGuide:
     ActorsPauseAll
     ActorWalkRoute 255, 405, 147, 0, 8, 0
     ActorCommandWait
@@ -469,7 +469,7 @@ L_07A7:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+OpelucidCity_Trigger_FollowDrayden:
     ActorsPauseAll
     PlayerGetGPosition 0x8021, 0x8022
     // "This way.[f000]븁\u0000"
@@ -485,7 +485,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+OpelucidCity_Trigger_ArriveAtGym:
     ActorsPauseAll
     // "We're here.\nOK! Come inside.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, OpelucidCity_Text_WereHereOkCome, 0, 0, 0
@@ -512,7 +512,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_21:
+OpelucidCity_Event_PlaneToDemo:
     ActorsPauseAll
     // "What was that?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, OpelucidCity_Text_What, 0, 5, 0
@@ -561,7 +561,7 @@ L_091B:
     ActorsUnpauseAll
     VMHalt
 
-Script_31:
+OpelucidCity_Event_IceWorldCutscene:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait
@@ -1299,7 +1299,7 @@ Movement_151C:
     Move 72, 1
     MoveEnd
 
-Script_34:
+OpelucidCity_Npc_BgmNpc:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1309,7 +1309,7 @@ Script_34:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+OpelucidCity_Trigger_ShadowTriadBattle:
     ActorsPauseAll
     BGMPlay SEQ_BGM_DARK_TRINITY
     PlayerGetGPosition 0x8021, 0x8022
@@ -1674,7 +1674,7 @@ Movement_1AC8:
     Move 19, 2
     MoveEnd
 
-Script_13:
+OpelucidCity_Npc_DraydenGymEntry:
     ActorsPauseAll
     WordSetPlayerName 0
     TrainerCardHasBadge 0x8008, 7
@@ -1769,7 +1769,7 @@ L_1C2F:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+OpelucidCity_Npc_ZinzolinBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1819,7 +1819,7 @@ L_1CC0:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+OpelucidCity_Npc_PlasmaGruntBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1865,7 +1865,7 @@ L_1DA9:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+OpelucidCity_Npc_PlasmaGruntBattle_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1911,7 +1911,7 @@ L_1E4E:
     ActorsUnpauseAll
     VMHalt
 
-Script_19:
+OpelucidCity_Npc_PlasmaGruntFBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1972,7 +1972,7 @@ L_1F18:
 L_1F1A:
     VMReturn
 
-Script_17:
+OpelucidCity_Npc_PlasmaGruntM:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40d7
     VMStackPushConst 5
@@ -1999,7 +1999,7 @@ L_1F5F:
     ActorsUnpauseAll
     VMHalt
 
-Script_18:
+OpelucidCity_Npc_PlasmaGruntM_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Team Plasma: I've been nursing a\ngrudge for two years, old man.[f000]븁\u0000\n...Even if this is the first time\nI've battled you!"
@@ -2010,7 +2010,7 @@ Script_18:
     ActorsUnpauseAll
     VMHalt
 
-Script_20:
+OpelucidCity_Npc_PlasmaGruntF:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40d7
     VMStackPushConst 5
@@ -2037,7 +2037,7 @@ L_1FC4:
     ActorsUnpauseAll
     VMHalt
 
-Script_29:
+OpelucidCity_Trigger_ReturnToGym:
     ActorsPauseAll
     ActorCommandExec 0, Movement_246C
     ActorCommandWait
@@ -2073,7 +2073,7 @@ L_2030:
     ActorsUnpauseAll
     VMHalt
 
-Script_33:
+OpelucidCity_Init_ReturnToGym:
     ActorsPauseAll
     FlagReset EVENT_FLAG_0x031a
     ActorAdd 0
@@ -2108,7 +2108,7 @@ Script_33:
     Move 13, 1
     MoveEnd
 
-Script_30:
+OpelucidCity_Event_AfterGym:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait
@@ -2127,7 +2127,7 @@ Script_30:
     ActorsUnpauseAll
     VMHalt
 
-Script_22:
+OpelucidCity_Npc_Gentleman:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 0
@@ -2155,7 +2155,7 @@ L_2183:
     ActorsUnpauseAll
     VMHalt
 
-Script_23:
+OpelucidCity_Npc_BlackBelt:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 0
@@ -2183,7 +2183,7 @@ L_21D0:
     ActorsUnpauseAll
     VMHalt
 
-Script_24:
+OpelucidCity_Npc_Youngster:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 0
@@ -2211,7 +2211,7 @@ L_221D:
     ActorsUnpauseAll
     VMHalt
 
-Script_25:
+OpelucidCity_Npc_GymFan:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 0
@@ -2238,7 +2238,7 @@ L_2266:
     ActorsUnpauseAll
     VMHalt
 
-Script_27:
+OpelucidCity_Npc_Artist:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 0
@@ -2266,7 +2266,7 @@ L_22B3:
     ActorsUnpauseAll
     VMHalt
 
-Script_28:
+OpelucidCity_Npc_BackersM:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 0
@@ -2294,7 +2294,7 @@ L_2300:
     ActorsUnpauseAll
     VMHalt
 
-Script_26:
+OpelucidCity_Npc_Worker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -2307,7 +2307,7 @@ Script_26:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+OpelucidCity_Sign_Town:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -2318,7 +2318,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+OpelucidCity_Sign_DraydenHouse:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -2329,7 +2329,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+OpelucidCity_Sign_BattleHouse:
     ActorsPauseAll
     GameGetVersion 0x8010
     VMStackPush 0x8010
@@ -2355,7 +2355,7 @@ L_239D:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+OpelucidCity_Sign_TrainerTips:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -2367,7 +2367,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+OpelucidCity_Sign_Gym:
     ActorsPauseAll
     GameGetVersion 0x8010
     VMStackPush 0x8010

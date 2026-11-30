@@ -3,25 +3,25 @@
 
 // Script plugin 8, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
+    ScriptEntry JoinAvenue_Init_Setup
+    ScriptEntry JoinAvenue_Init_PlaceVisitors
+    ScriptEntry JoinAvenue_Trigger_AvenueIntroduction
+    ScriptEntry JoinAvenue_Npc_AceTrainerF
+    ScriptEntry JoinAvenue_Npc_AceTrainerM
+    ScriptEntry JoinAvenue_Event_RecommendShopResult
+    ScriptEntry JoinAvenue_Init_WarpPosition
+    ScriptEntry JoinAvenue_Sign_Office
+    ScriptEntry JoinAvenue_Sign_AvenueGrows
+    ScriptEntry JoinAvenue_Sign_AvenueGrows_2
+    ScriptEntry JoinAvenue_Init_RankCeremony
+    ScriptEntry JoinAvenue_Event_Unused
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_1:
+JoinAvenue_Init_Setup:
     VMHalt
 
-Script_2:
+JoinAvenue_Init_PlaceVisitors:
     WorkSetConst 0x8021, 0
     VMCall L_0250
     GetOwnValue 20, 0x8021
@@ -132,7 +132,7 @@ L_023A:
     WorkSetConst 0x8021, 0
     VMHalt
 
-Script_7:
+JoinAvenue_Init_WarpPosition:
     VMCall L_0250
     VMHalt
 
@@ -151,7 +151,7 @@ L_0277:
 L_0281:
     VMReturn
 
-Script_3:
+JoinAvenue_Trigger_AvenueIntroduction:
     ActorsPauseAll
     // "Hmmmm... What should I do?\nI can't possibly manage everything.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_HmmmmWhatShouldCant, 0, 0, 0
@@ -323,7 +323,7 @@ Movement_0518:
     Move 13, 2
     MoveEnd
 
-Script_4:
+JoinAvenue_Npc_AceTrainerF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -424,7 +424,7 @@ Movement_065C:
     Move 69, 1
     MoveEnd
 
-Script_5:
+JoinAvenue_Npc_AceTrainerM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -495,7 +495,7 @@ L_075C:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+JoinAvenue_Event_RecommendShopResult:
     ActorsPauseAll
     ActorCommandExec 1, Movement_04B4
     ActorCommandExec 2, Movement_04B4
@@ -521,7 +521,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+JoinAvenue_Sign_Office:
     ActorsPauseAll
     SetWord 8, 255, 0, 0
     SetWord 4, 255, 0, 1
@@ -534,7 +534,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+JoinAvenue_Sign_AvenueGrows:
     ActorsPauseAll
     SetWord 8, 255, 0, 0
     FunfestMissionBroadcast 17, 0
@@ -546,7 +546,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+JoinAvenue_Sign_AvenueGrows_2:
     ActorsPauseAll
     SetWord 8, 255, 0, 0
     FunfestMissionBroadcast 17, 0
@@ -558,7 +558,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+JoinAvenue_Init_RankCeremony:
     ActorsPauseAll
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8026, 0
@@ -817,7 +817,7 @@ Movement_0D30:
     Move 1, 1
     MoveEnd
 
-Script_12:
+JoinAvenue_Event_Unused:
     ActorsPauseAll
     FinishAllEvents
     ActorsUnpauseAll

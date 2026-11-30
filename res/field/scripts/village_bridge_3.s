@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/village_bridge_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry VillageBridge3_Npc_BakerChris
+    ScriptEntry VillageBridge3_Npc_Backer
+    ScriptEntry VillageBridge3_Npc_Lass
+    ScriptEntry VillageBridge3_Npc_Kid
+    ScriptEntry VillageBridge3_Npc_PokemonCry
+    ScriptEntry VillageBridge3_Npc_PokemonCry_2
+    ScriptEntry VillageBridge3_Npc_PokemonCry_3
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -17,7 +17,7 @@
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8026, 0
 
-Script_1:
+VillageBridge3_Npc_BakerChris:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x01c9
     VMStackPushConst 1
@@ -222,7 +222,7 @@ L_02FA:
 L_0306:
     VMReturn
 
-Script_2:
+VillageBridge3_Npc_Backer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -234,7 +234,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+VillageBridge3_Npc_Kid:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -246,7 +246,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+VillageBridge3_Npc_Lass:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -258,7 +258,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+VillageBridge3_Npc_PokemonCry_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -272,7 +272,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+VillageBridge3_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -286,7 +286,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+VillageBridge3_Npc_PokemonCry_3:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

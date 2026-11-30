@@ -1,19 +1,19 @@
 #include "asm/field_script.inc"
 #include "text/script/aspertia_city_gym.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry AspertiaCityGym_Init_Setup
+    ScriptEntry AspertiaCityGym_Init_PlaceActors
+    ScriptEntry AspertiaCityGym_Init_GymGuideIntro
+    ScriptEntry AspertiaCityGym_Npc_CherenGymLeader
+    ScriptEntry AspertiaCityGym_Npc_YoungsterPedro
+    ScriptEntry AspertiaCityGym_Npc_LassSerena
+    ScriptEntry AspertiaCityGym_Npc_GymGuide
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+AspertiaCityGym_Init_Setup:
     VMStackPush EVENT_WORK_0x4111
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -23,7 +23,7 @@ Script_1:
 L_0049:
     VMHalt
 
-Script_2:
+AspertiaCityGym_Init_PlaceActors:
     VMStackPush EVENT_WORK_0x40a9
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -35,7 +35,7 @@ Script_2:
 L_0082:
     VMHalt
 
-Script_3:
+AspertiaCityGym_Init_GymGuideIntro:
     ActorsPauseAll
     ActorCommandExec 3, Movement_08E8
     ActorCommandWait
@@ -135,7 +135,7 @@ Movement_0258:
     Move 34, 1
     MoveEnd
 
-Script_4:
+AspertiaCityGym_Npc_CherenGymLeader:
     ActorsPauseAll
     TrainerCardHasBadge 0x8008, 0
     VMStackPush 0x8008
@@ -298,7 +298,7 @@ L_0434:
     MedalDiscover 130
     VMReturn
 
-Script_5:
+AspertiaCityGym_Npc_YoungsterPedro:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -425,7 +425,7 @@ L_067B:
 L_067D:
     VMReturn
 
-Script_6:
+AspertiaCityGym_Npc_LassSerena:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -539,7 +539,7 @@ L_0831:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+AspertiaCityGym_Npc_GymGuide:
     ActorsPauseAll
     TrainerCardHasBadge 0x8008, 0
     VMStackPush 0x8008

@@ -1,18 +1,18 @@
 #include "asm/field_script.inc"
 #include "text/script/striaton_city_9.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
+    ScriptEntry StriatonCity9_Bg_StatusBlackboard
+    ScriptEntry StriatonCity9_Npc_AceTrainerDusty
+    ScriptEntry StriatonCity9_Npc_Gentleman
+    ScriptEntry StriatonCity9_Npc_Woman
+    ScriptEntry StriatonCity9_Npc_Youngster
+    ScriptEntry StriatonCity9_Npc_QuizSchoolKid
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+StriatonCity9_Bg_StatusBlackboard:
     ActorsPauseAll
     WorkSetConst 0x8023, 0
     SEPlay SEQ_SE_MESSAGE
@@ -90,7 +90,7 @@ L_0139:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+StriatonCity9_Npc_AceTrainerDusty:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -400,7 +400,7 @@ L_05F7:
 L_05F9:
     VMReturn
 
-Script_3:
+StriatonCity9_Npc_Gentleman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -412,7 +412,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+StriatonCity9_Npc_Woman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -424,7 +424,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+StriatonCity9_Npc_Youngster:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -436,7 +436,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+StriatonCity9_Npc_QuizSchoolKid:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

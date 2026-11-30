@@ -1,22 +1,22 @@
 #include "asm/field_script.inc"
 #include "text/script/undella_town.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
+    ScriptEntry UndellaTown_Sign_Town
+    ScriptEntry UndellaTown_Sign_MarineTube
+    ScriptEntry UndellaTown_Init_SeasonFlags
+    ScriptEntry UndellaTown_Trigger_RivalBattle
+    ScriptEntry UndellaTown_Npc_Backer
+    ScriptEntry UndellaTown_Npc_PWTFan
+    ScriptEntry UndellaTown_Npc_Man
+    ScriptEntry UndellaTown_Npc_ParasolLady
+    ScriptEntry UndellaTown_Npc_Twins
+    ScriptEntry UndellaTown_Npc_RivalAbyssalRuins
+    ScriptEntry UndellaTown_Npc_NTalk
+    ScriptEntry UndellaTown_Trigger_Xtransceiver
+    ScriptEntry UndellaTown_Npc_Worker
+    ScriptEntry UndellaTown_Sign_ReversalMountain
+    ScriptEntry UndellaTown_Npc_JellicentTalk
+    ScriptEntry UndellaTown_Init_Map
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -38,7 +38,7 @@ L_0081:
 L_008B:
     VMReturn
 
-Script_3:
+UndellaTown_Init_SeasonFlags:
     VMCall L_005A
     FlagSet EVENT_FLAG_0x02a6
     WorkSetConst 0x8024, 0
@@ -236,11 +236,11 @@ L_0366:
     WorkSetConst 0x8024, 0
     VMHalt
 
-Script_16:
+UndellaTown_Init_Map:
     VMCall L_005A
     VMHalt
 
-Script_4:
+UndellaTown_Trigger_RivalBattle:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
@@ -337,7 +337,7 @@ Movement_04E4:
     Move 12, 5
     MoveEnd
 
-Script_12:
+UndellaTown_Trigger_Xtransceiver:
     ActorsPauseAll
     MEPlay SEQ_ME_CALL
     // "The Xtransceiver is ringing."
@@ -357,7 +357,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+UndellaTown_Npc_Backer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -369,7 +369,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+UndellaTown_Npc_PWTFan:
     ActorsPauseAll
     WorldTournamentIsTrainerBeaten 18, EVENT_WORK_0x400f
     VMStackPush EVENT_WORK_0x400f
@@ -397,7 +397,7 @@ L_058A:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+UndellaTown_Npc_Man:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -409,7 +409,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+UndellaTown_Npc_ParasolLady:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -421,7 +421,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+UndellaTown_Npc_Twins:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -433,7 +433,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+UndellaTown_Npc_Worker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -445,7 +445,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+UndellaTown_Npc_JellicentTalk:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -457,7 +457,7 @@ Script_15:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+UndellaTown_Sign_Town:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -468,7 +468,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+UndellaTown_Sign_MarineTube:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -479,7 +479,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+UndellaTown_Sign_ReversalMountain:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -490,7 +490,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+UndellaTown_Npc_RivalAbyssalRuins:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -828,7 +828,7 @@ Movement_0B2C:
     Move 159, 1
     MoveEnd
 
-Script_11:
+UndellaTown_Npc_NTalk:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

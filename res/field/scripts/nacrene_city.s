@@ -1,31 +1,31 @@
 #include "asm/field_script.inc"
 #include "text/script/nacrene_city.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
-    ScriptEntry Script_19
+    ScriptEntry NacreneCity_Init_Setup
+    ScriptEntry NacreneCity_Sign_PearlPlace
+    ScriptEntry NacreneCity_Sign_CafeWarehouse
+    ScriptEntry NacreneCity_Sign_Museum
+    ScriptEntry NacreneCity_Trigger_UxieAppears
+    ScriptEntry NacreneCity_Npc_UxieBattle
+    ScriptEntry NacreneCity_Npc_BackersF
+    ScriptEntry NacreneCity_Npc_Villager
+    ScriptEntry NacreneCity_Npc_Man
+    ScriptEntry NacreneCity_Npc_BackpackerF
+    ScriptEntry NacreneCity_Npc_Accordion
+    ScriptEntry NacreneCity_Npc_SchoolKidF
+    ScriptEntry NacreneCity_Npc_SchoolKidF_2
+    ScriptEntry NacreneCity_Bg_MuseumSchedule
+    ScriptEntry NacreneCity_Bg_SpecialExhibit
+    ScriptEntry NacreneCity_Npc_CafeTalker
+    ScriptEntry NacreneCity_Npc_Dancer
+    ScriptEntry NacreneCity_Npc_ClerkF
+    ScriptEntry NacreneCity_Npc_Artist
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+NacreneCity_Init_Setup:
     VMStackPushFlag EVENT_FLAG_0x0396
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -40,7 +40,7 @@ Script_1:
 L_008D:
     VMHalt
 
-Script_2:
+NacreneCity_Sign_PearlPlace:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -51,7 +51,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NacreneCity_Sign_CafeWarehouse:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -62,7 +62,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+NacreneCity_Sign_Museum:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -73,7 +73,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+NacreneCity_Npc_BackersF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -85,7 +85,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+NacreneCity_Npc_Villager:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -97,7 +97,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+NacreneCity_Npc_Man:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -109,7 +109,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+NacreneCity_Npc_BackpackerF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -121,7 +121,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+NacreneCity_Npc_Accordion:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -133,7 +133,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+NacreneCity_Npc_SchoolKidF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -145,7 +145,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+NacreneCity_Npc_SchoolKidF_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -157,7 +157,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+NacreneCity_Npc_Dancer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -169,7 +169,7 @@ Script_17:
     ActorsUnpauseAll
     VMHalt
 
-Script_18:
+NacreneCity_Npc_ClerkF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -181,7 +181,7 @@ Script_18:
     ActorsUnpauseAll
     VMHalt
 
-Script_19:
+NacreneCity_Npc_Artist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -193,7 +193,7 @@ Script_19:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+NacreneCity_Trigger_UxieAppears:
     ActorsPauseAll
     // "A mysterious presence can be felt here!\nCheck the surrounding area?"
     SystemMessage NacreneCity_Text_MysteriousPresenceCanFelt, 2
@@ -240,7 +240,7 @@ L_02A0:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+NacreneCity_Npc_UxieBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -307,7 +307,7 @@ Movement_0368:
     Move 33, 1
     MoveEnd
 
-Script_14:
+NacreneCity_Bg_MuseumSchedule:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Nacrene Museum\nExhibit Schedule"
@@ -318,7 +318,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+NacreneCity_Bg_SpecialExhibit:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Special Exhibit\nThat Pokémon's dormant form!"
@@ -329,7 +329,7 @@ Script_15:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+NacreneCity_Npc_CafeTalker:
     ActorsPauseAll
     WordSetLoadJoinAvenueName 0
     SEPlay SEQ_SE_MESSAGE

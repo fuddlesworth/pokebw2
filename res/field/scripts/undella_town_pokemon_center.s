@@ -3,15 +3,15 @@
 
 // Script plugin 13, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
+    ScriptEntry UndellaTownPokemonCenter_Npc_Nurse
+    ScriptEntry UndellaTownPokemonCenter_Npc_Nurse_2
+    ScriptEntry UndellaTownPokemonCenter_Npc_VillaPokefan
+    ScriptEntry UndellaTownPokemonCenter_Npc_Lady
+    ScriptEntry UndellaTownPokemonCenter_Npc_PokeBallShopper
+    ScriptEntry UndellaTownPokemonCenter_Npc_FunfestMan
     ScriptEntriesEnd
 
-Script_3:
+UndellaTownPokemonCenter_Npc_VillaPokefan:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0127
     VMStackPushConst 0
@@ -64,7 +64,7 @@ L_00C2:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+UndellaTownPokemonCenter_Npc_Lady:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -76,7 +76,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+UndellaTownPokemonCenter_Npc_PokeBallShopper:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -88,7 +88,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+UndellaTownPokemonCenter_Npc_Nurse:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -103,7 +103,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+UndellaTownPokemonCenter_Npc_Nurse_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -118,7 +118,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+UndellaTownPokemonCenter_Npc_FunfestMan:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x099b
     VMStackPushConst 0

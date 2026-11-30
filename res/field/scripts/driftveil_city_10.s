@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/driftveil_city_10.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry DriftveilCity10_Npc_Gentleman
+    ScriptEntry DriftveilCity10_Npc_RichBoy
     ScriptEntriesEnd
 
-Script_1:
+DriftveilCity10_Npc_Gentleman:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -33,7 +33,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+DriftveilCity10_Npc_RichBoy:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

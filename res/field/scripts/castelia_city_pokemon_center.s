@@ -3,16 +3,16 @@
 
 // Script plugin 13, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry CasteliaCityPokemonCenter_Npc_NurseCounterRight
+    ScriptEntry CasteliaCityPokemonCenter_Npc_NurseCounterLeft
+    ScriptEntry CasteliaCityPokemonCenter_Npc_PersonFavoritePokemon
+    ScriptEntry CasteliaCityPokemonCenter_Npc_SmasherGeonet
+    ScriptEntry CasteliaCityPokemonCenter_Init_PlaceActors
+    ScriptEntry CasteliaCityPokemonCenter_Npc_ClerkFennel
+    ScriptEntry CasteliaCityPokemonCenter_Npc_PokemonCryAuDiNo
     ScriptEntriesEnd
 
-Script_5:
+CasteliaCityPokemonCenter_Init_PlaceActors:
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     PlayerGetGPosition 0x8020, 0x8021
@@ -40,7 +40,7 @@ L_007E:
     WorkSetConst 0x8020, 0
     VMHalt
 
-Script_4:
+CasteliaCityPokemonCenter_Npc_SmasherGeonet:
     ActorsPauseAll
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
@@ -156,7 +156,7 @@ Movement_01F8:
     Move 32, 1
     MoveEnd
 
-Script_1:
+CasteliaCityPokemonCenter_Npc_NurseCounterRight:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -171,7 +171,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+CasteliaCityPokemonCenter_Npc_NurseCounterLeft:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -189,7 +189,7 @@ Script_2:
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8026, 0
 
-Script_3:
+CasteliaCityPokemonCenter_Npc_PersonFavoritePokemon:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -261,7 +261,7 @@ L_0374:
     MessageWindowCloseAll
     VMReturn
 
-Script_6:
+CasteliaCityPokemonCenter_Npc_ClerkFennel:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -273,7 +273,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+CasteliaCityPokemonCenter_Npc_PokemonCryAuDiNo:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

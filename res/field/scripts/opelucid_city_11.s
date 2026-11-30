@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/opelucid_city_11.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry OpelucidCity11_Npc_EliteFourWonder
+    ScriptEntry OpelucidCity11_Npc_VeteranNeedBadges
+    ScriptEntry OpelucidCity11_Npc_PokemonCry
     ScriptEntriesEnd
 
-Script_1:
+OpelucidCity11_Npc_EliteFourWonder:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -18,7 +18,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+OpelucidCity11_Npc_VeteranNeedBadges:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -30,7 +30,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+OpelucidCity11_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

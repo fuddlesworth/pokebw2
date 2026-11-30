@@ -1,14 +1,14 @@
 #include "asm/field_script.inc"
 #include "text/script/driftveil_city_gym_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry DriftveilCityGym2_Bg_LiftSwitch
+    ScriptEntry DriftveilCityGym2_Event_LiftArrive
+    ScriptEntry DriftveilCityGym2_Event_LiftArriveClay
+    ScriptEntry DriftveilCityGym2_Bg_GymStatue
+    ScriptEntry DriftveilCityGym2_Npc_Guide
     ScriptEntriesEnd
 
-Script_2:
+DriftveilCityGym2_Event_LiftArrive:
     ActorsPauseAll
     DriftveilLiftPlaceAtBottom 0
     FadeInBlack
@@ -18,7 +18,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+DriftveilCityGym2_Event_LiftArriveClay:
     ActorsPauseAll
     ActorNew 7, 4, 1, 251, 227, 0
     DriftveilLiftPlaceAtBottom 1
@@ -46,7 +46,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+DriftveilCityGym2_Bg_LiftSwitch:
     ActorsPauseAll
     PlayerGetDirection 0x8010
     DebugPrint EVENT_WORK_0x4000
@@ -77,7 +77,7 @@ L_0105:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+DriftveilCityGym2_Bg_GymStatue:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     WordSetPlayerName 0
@@ -102,7 +102,7 @@ L_0140:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+DriftveilCityGym2_Npc_Guide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

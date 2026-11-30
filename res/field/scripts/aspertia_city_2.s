@@ -1,31 +1,31 @@
 #include "asm/field_script.inc"
 #include "text/script/aspertia_city_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
+    ScriptEntry AspertiaCity2_Init_Setup
+    ScriptEntry AspertiaCity2_Init_PlaceActors
+    ScriptEntry AspertiaCity2_Trigger_BiancaJuniperVisit
+    ScriptEntry AspertiaCity2_Npc_MomWelcome
+    ScriptEntry AspertiaCity2_Npc_BiancaVisit
+    ScriptEntry AspertiaCity2_Bg_WiiConsole
+    ScriptEntry AspertiaCity2_Bg_Bed
+    ScriptEntry AspertiaCity2_Bg_Pc
+    ScriptEntry AspertiaCity2_Bg_DiplomaUnova
+    ScriptEntry AspertiaCity2_Bg_DiplomaNational
+    ScriptEntry AspertiaCity2_Npc_TrophyOne
+    ScriptEntry AspertiaCity2_Npc_TrophyTwo
+    ScriptEntry AspertiaCity2_Npc_TrophyThree
+    ScriptEntry AspertiaCity2_Bg_FerrisWheelModel
+    ScriptEntry AspertiaCity2_Bg_DarumakaDoll
+    ScriptEntry AspertiaCity2_Trigger_HallOfFameReturn
+    ScriptEntry AspertiaCity2_Event_ComeHome
+    ScriptEntry AspertiaCity2_Init_Enter
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_1:
+AspertiaCity2_Init_Setup:
     VMHalt
 
-Script_2:
+AspertiaCity2_Init_PlaceActors:
     VMStackPush EVENT_WORK_0x40a3
     VMStackPushConst 1
     VMStackCmp CMP_GE
@@ -40,7 +40,7 @@ L_0081:
     VMCall L_0091
     VMHalt
 
-Script_18:
+AspertiaCity2_Init_Enter:
     VMCall L_0091
     VMHalt
 
@@ -61,7 +61,7 @@ L_00AE:
 L_00CB:
     VMReturn
 
-Script_17:
+AspertiaCity2_Event_ComeHome:
     ActorsPauseAll
     EvCameraInit
     EvCameraUnbind
@@ -92,7 +92,7 @@ Script_17:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+AspertiaCity2_Trigger_BiancaJuniperVisit:
     ActorsPauseAll
     ActorWalkRoute 0, 9, 8, 1, 8, 1
     ActorCommandWait
@@ -210,7 +210,7 @@ L_0308:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+AspertiaCity2_Trigger_HallOfFameReturn:
     ActorsPauseAll
     WordSetPlayerName 0
     ActorCommandExec 0, Movement_0990
@@ -303,7 +303,7 @@ Script_16:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+AspertiaCity2_Npc_MomWelcome:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 1
@@ -434,7 +434,7 @@ L_069E:
 L_06AA:
     VMReturn
 
-Script_5:
+AspertiaCity2_Npc_BiancaVisit:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x4115
     VMStackPushConst 2
@@ -547,7 +547,7 @@ L_07F1:
 L_080B:
     VMReturn
 
-Script_6:
+AspertiaCity2_Bg_WiiConsole:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a Wii console!\nIt has a Wii Remote!"
@@ -558,7 +558,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+AspertiaCity2_Bg_Bed:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a brand-new bed!"
@@ -569,7 +569,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+AspertiaCity2_Bg_Pc:
     ActorsPauseAll
     WordSetPlayerName 0
     SEPlay SEQ_SE_MESSAGE
@@ -581,7 +581,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+AspertiaCity2_Bg_DiplomaUnova:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's an award for completing\nthe Unova Pokédex![f000]븁\u0000"
@@ -598,7 +598,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+AspertiaCity2_Bg_DiplomaNational:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's an award for completing\nthe National Mode Pokédex![f000]븁\u0000"
@@ -615,7 +615,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+AspertiaCity2_Npc_TrophyOne:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a trophy proving you defeated\nthe Single Master in the Battle Subway!"
@@ -626,7 +626,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+AspertiaCity2_Npc_TrophyTwo:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a trophy proving you defeated\nthe Double Master in the Battle Subway!"
@@ -637,7 +637,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+AspertiaCity2_Npc_TrophyThree:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a trophy proving you defeated\nthe Multi Master in the Battle Subway!"
@@ -648,7 +648,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+AspertiaCity2_Bg_FerrisWheelModel:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a model of a Ferris wheel\nMom bought as a souvenir."
@@ -659,7 +659,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+AspertiaCity2_Bg_DarumakaDoll:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a Darumaka Pokémon doll\nMom received in the past.[f000]븁\u0000\nWhen you get knocked down,\njust get up again!"

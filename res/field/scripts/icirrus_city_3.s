@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/icirrus_city_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry IcirrusCity3_Npc_ArtistLegend
+    ScriptEntry IcirrusCity3_Npc_Brycen
+    ScriptEntry IcirrusCity3_Npc_Pokefan
+    ScriptEntry IcirrusCity3_Npc_Vanillish
     ScriptEntriesEnd
 
-Script_1:
+IcirrusCity3_Npc_ArtistLegend:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -19,7 +19,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+IcirrusCity3_Npc_Brycen:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -31,7 +31,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+IcirrusCity3_Npc_Pokefan:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -43,7 +43,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+IcirrusCity3_Npc_Vanillish:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

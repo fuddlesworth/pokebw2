@@ -3,13 +3,13 @@
 
 // Script plugin 15, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry Route21_Init_Empty
+    ScriptEntry Route21_Init_SetPosition
+    ScriptEntry Route21_Init_EmptySecond
+    ScriptEntry Route21_Trigger_Gangplank
+    ScriptEntry Route21_Event_KyuremChasm
+    ScriptEntry Route21_Npc_Cheren
+    ScriptEntry Route21_Event_MarlonScene
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -26,11 +26,11 @@ L_0036:
 L_0053:
     VMReturn
 
-Script_1:
+Route21_Init_Empty:
     VMCall L_0036
     VMHalt
 
-Script_2:
+Route21_Init_SetPosition:
     VMStackPush EVENT_WORK_0x4106
     VMStackPushConst 2
     VMStackCmp CMP_EQ
@@ -64,11 +64,11 @@ L_00B7:
 L_00E6:
     VMHalt
 
-Script_3:
+Route21_Init_EmptySecond:
     VMCall L_0036
     VMHalt
 
-Script_4:
+Route21_Trigger_Gangplank:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
@@ -204,7 +204,7 @@ Movement_02F4:
     Move 15, 2
     MoveEnd
 
-Script_7:
+Route21_Event_MarlonScene:
     ActorsPauseAll
     CallFieldFadeIn 1, 1
     WordSetPlayerName 0
@@ -321,7 +321,7 @@ Movement_04D8:
     Move 19, 3
     MoveEnd
 
-Script_5:
+Route21_Event_KyuremChasm:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait
@@ -402,7 +402,7 @@ Movement_0624:
     Move 35, 1
     MoveEnd
 
-Script_6:
+Route21_Npc_Cheren:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

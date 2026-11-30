@@ -1,18 +1,18 @@
 #include "asm/field_script.inc"
 #include "text/script/opelucid_city_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry OpelucidCity2_Npc_Model229
+    ScriptEntry OpelucidCity2_Npc_PokemonCry
+    ScriptEntry OpelucidCity2_Init_DraydenStory
+    ScriptEntry OpelucidCity2_Init_SetFlag
+    ScriptEntry OpelucidCity2_Init_SetPosition
     ScriptEntriesEnd
 
-Script_4:
+OpelucidCity2_Init_SetFlag:
     FlagSet EVENT_FLAG_0x01ee
     VMHalt
 
-Script_5:
+OpelucidCity2_Init_SetPosition:
     VMStackPush EVENT_WORK_0x40d9
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -22,7 +22,7 @@ Script_5:
 L_003B:
     VMHalt
 
-Script_3:
+OpelucidCity2_Init_DraydenStory:
     ActorsPauseAll
     ActorCommandExec 255, Movement_0190
     VMSleep 32
@@ -122,7 +122,7 @@ Movement_01BC:
     Move 17, 3
     MoveEnd
 
-Script_1:
+OpelucidCity2_Npc_Model229:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -131,7 +131,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+OpelucidCity2_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

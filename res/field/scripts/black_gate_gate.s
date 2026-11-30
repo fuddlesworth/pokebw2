@@ -1,20 +1,20 @@
 #include "asm/field_script.inc"
 #include "text/script/black_gate_gate.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry BlackGateGate_Bg_GateBoard
+    ScriptEntry BlackGateGate_Npc_GateAttendant
+    ScriptEntry BlackGateGate_Npc_BackpackerF
+    ScriptEntry BlackGateGate_Npc_PokefanMBlackTower
     ScriptEntriesEnd
 
-Script_1:
+BlackGateGate_Bg_GateBoard:
     ActorsPauseAll
     GimmickGateViewBoard 36
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+BlackGateGate_Npc_GateAttendant:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -26,7 +26,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+BlackGateGate_Npc_BackpackerF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -38,7 +38,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+BlackGateGate_Npc_PokefanMBlackTower:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

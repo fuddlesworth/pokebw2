@@ -2,8 +2,8 @@
 
 // Script plugin 12, from the zones that use this file
 
-    ScriptEntry Script_1
+    ScriptEntry PlasmaFrigate18_Event_Unused
     ScriptEntriesEnd
 
-Script_1:
+PlasmaFrigate18_Event_Unused:
     VMHalt

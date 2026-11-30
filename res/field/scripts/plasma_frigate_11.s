@@ -1,29 +1,29 @@
 #include "asm/field_script.inc"
 #include "text/script/plasma_frigate_11.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
+    ScriptEntry PlasmaFrigate11_Npc_CherenShadowTriad
+    ScriptEntry PlasmaFrigate11_Npc_GruntCretin
+    ScriptEntry PlasmaFrigate11_Npc_GruntKyuremIce
+    ScriptEntry PlasmaFrigate11_Npc_GruntTerrifying
+    ScriptEntry PlasmaFrigate11_Npc_GruntFrozenUnova
+    ScriptEntry PlasmaFrigate11_Init_WarpPosition
+    ScriptEntry PlasmaFrigate11_Init_Empty
+    ScriptEntry PlasmaFrigate11_Init_EmptySecond
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
 
-Script_8:
+PlasmaFrigate11_Init_EmptySecond:
     VMCall L_0052
     VMHalt
 
-Script_7:
+PlasmaFrigate11_Init_Empty:
     VMCall L_0052
     VMHalt
 
-Script_6:
+PlasmaFrigate11_Init_WarpPosition:
     VMCall L_0052
     VMHalt
 
@@ -44,7 +44,7 @@ L_0089:
     WorkSetConst 0x8024, 0
     VMReturn
 
-Script_1:
+PlasmaFrigate11_Npc_CherenShadowTriad:
     ActorsPauseAll
     WordSetLoadRivalName 1
     WordSetPlayerName 0
@@ -91,7 +91,7 @@ L_0117:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+PlasmaFrigate11_Npc_GruntCretin:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Cretin! Don't interfere with\nTeam Plasma's conquest of Unova!"
@@ -102,7 +102,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+PlasmaFrigate11_Npc_GruntKyuremIce:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Struggle and squirm![f000]븁\u0000\nKyurem's ice is more powerful\nthan Reshiram's columns of fire[f000]븀\u0000\nor Zekrom's crackling lightning!"
@@ -113,7 +113,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+PlasmaFrigate11_Npc_GruntTerrifying:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -125,7 +125,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+PlasmaFrigate11_Npc_GruntFrozenUnova:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

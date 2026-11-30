@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/undella_town_5.h"
 
-    ScriptEntry Script_1
+    ScriptEntry UndellaTown5_Event_ElesaSkylaScene
     ScriptEntriesEnd
 
-Script_1:
+UndellaTown5_Event_ElesaSkylaScene:
     ActorsPauseAll
     EvCameraInit
     EvCameraUnbind

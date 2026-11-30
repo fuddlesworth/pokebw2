@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/route_10.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry Route10_Event_SignEmpty
+    ScriptEntry Route10_Event_SignEmptySecond
     ScriptEntriesEnd
 
-Script_1:
+Route10_Event_SignEmpty:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -16,7 +16,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route10_Event_SignEmptySecond:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE

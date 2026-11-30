@@ -1,14 +1,14 @@
 #include "asm/field_script.inc"
 #include "text/script/twist_mountain_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry TwistMountain2_Init_SeasonFlags
+    ScriptEntry TwistMountain2_Npc_Worker
+    ScriptEntry TwistMountain2_Npc_SnowWorker
+    ScriptEntry TwistMountain2_Npc_Worker_2
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_1:
+TwistMountain2_Init_SeasonFlags:
     RTCGetSeason 0x8020
     FlagSet EVENT_FLAG_0x02aa
     VMStackPush 0x8020
@@ -20,7 +20,7 @@ Script_1:
 L_0037:
     VMHalt
 
-Script_2:
+TwistMountain2_Npc_Worker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -32,7 +32,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+TwistMountain2_Npc_SnowWorker:
     ActorsPauseAll
     RTCGetSeason 0x8020
     VMStackPush 0x8020
@@ -60,7 +60,7 @@ L_009C:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+TwistMountain2_Npc_Worker_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

@@ -1,9 +1,9 @@
 #include "asm/field_script.inc"
 #include "text/script/accumula_town_8.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry AccumulaTown8_Npc_LadyPiano
+    ScriptEntry AccumulaTown8_Npc_DrummerDrum
+    ScriptEntry AccumulaTown8_Npc_PokemonCryChipKwip
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -14,7 +14,7 @@
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8027, 0
 
-Script_1:
+AccumulaTown8_Npc_LadyPiano:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x4107
     VMStackPushConst 1
@@ -269,7 +269,7 @@ L_03C8:
 L_03CC:
     VMReturn
 
-Script_2:
+AccumulaTown8_Npc_DrummerDrum:
     ActorsPauseAll
     InteractiveSoundSwitchQuery 0x8010, 2
     VMStackPush 0x8010
@@ -315,7 +315,7 @@ L_0453:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+AccumulaTown8_Npc_PokemonCryChipKwip:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

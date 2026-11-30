@@ -1,27 +1,27 @@
 #include "asm/field_script.inc"
 #include "text/script/musical_theater.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
+    ScriptEntry MusicalTheater_Npc_GentlemanProps
+    ScriptEntry MusicalTheater_Npc_Dancer
+    ScriptEntry MusicalTheater_Npc_PropsTalker
+    ScriptEntry MusicalTheater_Npc_Socialite
+    ScriptEntry MusicalTheater_Npc_PreschoolerF
+    ScriptEntry MusicalTheater_Npc_PokefanM
+    ScriptEntry MusicalTheater_Npc_PokemonCry
+    ScriptEntry MusicalTheater_Npc_GentlemanMusicalInfo
+    ScriptEntry MusicalTheater_Npc_MusicalFan
+    ScriptEntry MusicalTheater_Init_PlaceNpcs
+    ScriptEntry MusicalTheater_Init_OwnerIntroduction
+    ScriptEntry MusicalTheater_Bg_PhotoDisplay
+    ScriptEntry MusicalTheater_Npc_Lady
+    ScriptEntry MusicalTheater_Bg_PropsSign
+    ScriptEntry MusicalTheater_Npc_Policeman
+    ScriptEntry MusicalTheater_Npc_EntertainerTalk
+    ScriptEntry MusicalTheater_Event_ReturnProps
+    ScriptEntry MusicalTheater_Event_ReceiveSetProps
     ScriptEntriesEnd
 
-Script_10:
+MusicalTheater_Init_PlaceNpcs:
     VMStackPush EVENT_WORK_0x4087
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -39,7 +39,7 @@ L_006F:
 L_008E:
     VMHalt
 
-Script_11:
+MusicalTheater_Init_OwnerIntroduction:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -261,7 +261,7 @@ L_03FA:
     WorkSetConst 0x8024, 0
     VMReturn
 
-Script_17:
+MusicalTheater_Event_ReturnProps:
     ActorsPauseAll
     WorkSetConst 0x8026, 0
     FadeInBlackQ
@@ -352,7 +352,7 @@ Movement_0514:
     .byte 0x00
     VMNop
 
-Script_12:
+MusicalTheater_Bg_PhotoDisplay:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     MusicalGetInfo 7, 0, 0x8010
@@ -377,7 +377,7 @@ L_0567:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+MusicalTheater_Bg_PropsSign:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Musical Theater\nProps + Music + Dance = Moving Spectacle!"
@@ -388,7 +388,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+MusicalTheater_Npc_Dancer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -400,7 +400,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+MusicalTheater_Npc_PropsTalker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -412,7 +412,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+MusicalTheater_Npc_Socialite:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -424,7 +424,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+MusicalTheater_Npc_PreschoolerF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -436,7 +436,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+MusicalTheater_Npc_PokefanM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -448,7 +448,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+MusicalTheater_Npc_GentlemanProps:
     ActorsPauseAll
     WorkSetConst 0x8027, 0
     WorkSetConst 0x8028, 0
@@ -543,7 +543,7 @@ L_0756:
     ActorsUnpauseAll
     VMHalt
 
-Script_18:
+MusicalTheater_Event_ReceiveSetProps:
     ActorsPauseAll
     WorkSetConst 0x802b, 0
     FadeInBlackQ
@@ -716,7 +716,7 @@ L_0A30:
     WorkSetConst 0x802c, 0
     VMReturn
 
-Script_7:
+MusicalTheater_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -730,7 +730,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+MusicalTheater_Npc_GentlemanMusicalInfo:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -773,7 +773,7 @@ L_0AD9:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+MusicalTheater_Npc_MusicalFan:
     ActorsPauseAll
     FlagGet EVENT_FLAG_0x00f2, 0x8010
     VMStackPush 0x8010
@@ -819,7 +819,7 @@ L_0B66:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+MusicalTheater_Npc_Lady:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -847,7 +847,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+MusicalTheater_Npc_Policeman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -859,7 +859,7 @@ Script_15:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+MusicalTheater_Npc_EntertainerTalk:
     ActorsPauseAll
     WorkSetConst 0x8031, 0
     WorkSetConst 0x8032, 0

@@ -3,47 +3,47 @@
 
 // Script plugin 12, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
-    ScriptEntry Script_19
-    ScriptEntry Script_20
-    ScriptEntry Script_21
-    ScriptEntry Script_22
-    ScriptEntry Script_23
-    ScriptEntry Script_24
-    ScriptEntry Script_25
-    ScriptEntry Script_26
-    ScriptEntry Script_27
-    ScriptEntry Script_28
-    ScriptEntry Script_29
-    ScriptEntry Script_30
-    ScriptEntry Script_31
-    ScriptEntry Script_32
-    ScriptEntry Script_33
-    ScriptEntry Script_34
-    ScriptEntry Script_35
-    ScriptEntry Script_36
-    ScriptEntry Script_37
-    ScriptEntry Script_38
-    ScriptEntry Script_39
-    ScriptEntry Script_40
-    ScriptEntry Script_41
+    ScriptEntry PlasmaFrigate13_Init_SetFlag
+    ScriptEntry PlasmaFrigate13_Init_SetPosition
+    ScriptEntry PlasmaFrigate13_Init_SetLights
+    ScriptEntry PlasmaFrigate13_Trigger_WarpPad3
+    ScriptEntry PlasmaFrigate13_Trigger_WarpPad4
+    ScriptEntry PlasmaFrigate13_Trigger_WarpPad6
+    ScriptEntry PlasmaFrigate13_Trigger_SwitchA
+    ScriptEntry PlasmaFrigate13_Trigger_SwitchB
+    ScriptEntry PlasmaFrigate13_Trigger_SwitchC
+    ScriptEntry PlasmaFrigate13_Trigger_SwitchD
+    ScriptEntry PlasmaFrigate13_Trigger_ElectrifiedBarriers
+    ScriptEntry PlasmaFrigate13_Trigger_BarrierA
+    ScriptEntry PlasmaFrigate13_Trigger_BarrierB
+    ScriptEntry PlasmaFrigate13_Trigger_BarrierC
+    ScriptEntry PlasmaFrigate13_Trigger_BarrierD
+    ScriptEntry PlasmaFrigate13_Init_GruntSpying
+    ScriptEntry PlasmaFrigate13_Npc_GruntTroubles
+    ScriptEntry PlasmaFrigate13_Trigger_ZinzolinBattle
+    ScriptEntry PlasmaFrigate13_Bg_TemperatureControl
+    ScriptEntry PlasmaFrigate13_Bg_ShipControl
+    ScriptEntry PlasmaFrigate13_Npc_GruntKyurem
+    ScriptEntry PlasmaFrigate13_Npc_GruntShipDesign
+    ScriptEntry PlasmaFrigate13_Npc_GruntFColress
+    ScriptEntry PlasmaFrigate13_Trigger_ContinueWarning
+    ScriptEntry PlasmaFrigate13_Trigger_BeatColress
+    ScriptEntry PlasmaFrigate13_Npc_GruntBlocker
+    ScriptEntry PlasmaFrigate13_Trigger_Empty1
+    ScriptEntry PlasmaFrigate13_Trigger_Empty2
+    ScriptEntry PlasmaFrigate13_Trigger_Empty3
+    ScriptEntry PlasmaFrigate13_Trigger_Empty4
+    ScriptEntry PlasmaFrigate13_Trigger_Empty5
+    ScriptEntry PlasmaFrigate13_Trigger_Empty6
+    ScriptEntry PlasmaFrigate13_Trigger_Empty7
+    ScriptEntry PlasmaFrigate13_Trigger_Empty8
+    ScriptEntry PlasmaFrigate13_Trigger_Empty9
+    ScriptEntry PlasmaFrigate13_Trigger_Empty10
+    ScriptEntry PlasmaFrigate13_Trigger_Empty11
+    ScriptEntry PlasmaFrigate13_Trigger_Empty12
+    ScriptEntry PlasmaFrigate13_Trigger_Empty13
+    ScriptEntry PlasmaFrigate13_Trigger_SetPosition
+    ScriptEntry PlasmaFrigate13_Npc_Zinzolin
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -53,7 +53,7 @@
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8026, 0
 
-Script_1:
+PlasmaFrigate13_Init_SetFlag:
     VMStackPush EVENT_WORK_0x40f4
     VMStackPushConst 4
     VMStackCmp CMP_EQ
@@ -63,7 +63,7 @@ Script_1:
 L_00E7:
     VMHalt
 
-Script_2:
+PlasmaFrigate13_Init_SetPosition:
     VMStackPush EVENT_WORK_0x40f4
     VMStackPushConst 2
     VMStackCmp CMP_LT
@@ -78,7 +78,7 @@ L_0118:
     VMCall L_0128
     VMHalt
 
-Script_3:
+PlasmaFrigate13_Init_SetLights:
     VMCall L_0128
     VMHalt
 
@@ -129,7 +129,7 @@ L_01B6:
 L_01BC:
     VMReturn
 
-Script_16:
+PlasmaFrigate13_Init_GruntSpying:
     ActorsPauseAll
     ActorCommandExec 9, Movement_0C0C
     ActorCommandExec 255, Movement_0C04
@@ -154,7 +154,7 @@ Script_16:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+PlasmaFrigate13_Npc_GruntTroubles:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -166,7 +166,7 @@ Script_17:
     ActorsUnpauseAll
     VMHalt
 
-Script_41:
+PlasmaFrigate13_Npc_Zinzolin:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -178,7 +178,7 @@ Script_41:
     ActorsUnpauseAll
     VMHalt
 
-Script_18:
+PlasmaFrigate13_Trigger_ZinzolinBattle:
     ActorsPauseAll
     FlagReset EVENT_FLAG_0x034b
     EvCameraInit
@@ -235,7 +235,7 @@ Movement_0328:
     Move 72, 1
     MoveEnd
 
-Script_19:
+PlasmaFrigate13_Bg_TemperatureControl:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It looks like it controls the\ntemperature inside the ship."
@@ -269,7 +269,7 @@ L_0389:
     ActorsUnpauseAll
     VMHalt
 
-Script_20:
+PlasmaFrigate13_Bg_ShipControl:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a device to control\nthe ship's energy system."
@@ -303,7 +303,7 @@ L_03E0:
     ActorsUnpauseAll
     VMHalt
 
-Script_24:
+PlasmaFrigate13_Trigger_ContinueWarning:
     ActorsPauseAll
     ActorCommandExec 11, Movement_0C0C
     ActorCommandWait
@@ -321,7 +321,7 @@ Script_24:
     ActorsUnpauseAll
     VMHalt
 
-Script_25:
+PlasmaFrigate13_Trigger_BeatColress:
     ActorsPauseAll
     ActorCommandExec 11, Movement_0C0C
     ActorCommandWait
@@ -336,7 +336,7 @@ Script_25:
     ActorsUnpauseAll
     VMHalt
 
-Script_26:
+PlasmaFrigate13_Npc_GruntBlocker:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x4125
     VMStackPushConst 0
@@ -392,7 +392,7 @@ Movement_0510:
     Move 17, 7
     MoveEnd
 
-Script_21:
+PlasmaFrigate13_Npc_GruntKyurem:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -404,7 +404,7 @@ Script_21:
     ActorsUnpauseAll
     VMHalt
 
-Script_22:
+PlasmaFrigate13_Npc_GruntShipDesign:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -416,7 +416,7 @@ Script_22:
     ActorsUnpauseAll
     VMHalt
 
-Script_23:
+PlasmaFrigate13_Npc_GruntFColress:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -428,7 +428,7 @@ Script_23:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+PlasmaFrigate13_Trigger_WarpPad3:
     ActorsPauseAll
     PlayerGetDirection 0x8021
     MapChangeWarpPad ZONE_PLASMA_FRIGATE_3, 11, 5, 32801
@@ -436,7 +436,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+PlasmaFrigate13_Trigger_WarpPad4:
     ActorsPauseAll
     PlayerGetDirection 0x8021
     MapChangeWarpPad ZONE_PLASMA_FRIGATE_4, 7, 14, 32801
@@ -444,7 +444,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+PlasmaFrigate13_Trigger_WarpPad6:
     ActorsPauseAll
     PlayerGetDirection 0x8021
     MapChangeWarpPad ZONE_PLASMA_FRIGATE_6, 8, 9, 32801
@@ -452,7 +452,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+PlasmaFrigate13_Trigger_BarrierA:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x40f5, 1
     SEPlay SEQ_SE_SW_PLAZMASHIP_04
@@ -511,7 +511,7 @@ L_066C:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+PlasmaFrigate13_Trigger_BarrierB:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x40f6, 1
     SEPlay SEQ_SE_SW_PLAZMASHIP_04
@@ -570,7 +570,7 @@ L_0728:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+PlasmaFrigate13_Trigger_BarrierC:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x40f7, 1
     SEPlay SEQ_SE_SW_PLAZMASHIP_04
@@ -629,7 +629,7 @@ L_07E4:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+PlasmaFrigate13_Trigger_BarrierD:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x40f8, 1
     SEPlay SEQ_SE_SW_PLAZMASHIP_04
@@ -688,7 +688,7 @@ L_08A0:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+PlasmaFrigate13_Trigger_SwitchA:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4000, 1
     WorkSetConst EVENT_WORK_0x4001, 0
@@ -699,7 +699,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+PlasmaFrigate13_Trigger_SwitchB:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4001, 1
     WorkSetConst EVENT_WORK_0x4000, 0
@@ -710,7 +710,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+PlasmaFrigate13_Trigger_SwitchC:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4002, 1
     WorkSetConst EVENT_WORK_0x4000, 0
@@ -721,7 +721,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+PlasmaFrigate13_Trigger_SwitchD:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4003, 1
     WorkSetConst EVENT_WORK_0x4000, 0
@@ -745,7 +745,7 @@ L_0955:
 L_0957:
     VMReturn
 
-Script_11:
+PlasmaFrigate13_Trigger_ElectrifiedBarriers:
     ActorsPauseAll
     ActorCommandExec 255, Movement_0B8C
     ActorCommandWait
@@ -761,7 +761,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_27:
+PlasmaFrigate13_Trigger_Empty1:
     ActorsPauseAll
     WorkSetConst 0x8024, 11
     WorkSetConst 0x8025, 65533
@@ -771,7 +771,7 @@ Script_27:
     ActorsUnpauseAll
     VMHalt
 
-Script_28:
+PlasmaFrigate13_Trigger_Empty2:
     ActorsPauseAll
     WorkSetConst 0x8024, 7
     WorkSetConst 0x8025, 0
@@ -781,7 +781,7 @@ Script_28:
     ActorsUnpauseAll
     VMHalt
 
-Script_29:
+PlasmaFrigate13_Trigger_Empty3:
     ActorsPauseAll
     WorkSetConst 0x8024, 5
     WorkSetConst 0x8025, 65533
@@ -791,7 +791,7 @@ Script_29:
     ActorsUnpauseAll
     VMHalt
 
-Script_30:
+PlasmaFrigate13_Trigger_Empty4:
     ActorsPauseAll
     WorkSetConst 0x8024, 7
     WorkSetConst 0x8025, 0
@@ -801,7 +801,7 @@ Script_30:
     ActorsUnpauseAll
     VMHalt
 
-Script_31:
+PlasmaFrigate13_Trigger_Empty5:
     ActorsPauseAll
     WorkSetConst 0x8024, 25
     WorkSetConst 0x8025, 65533
@@ -811,7 +811,7 @@ Script_31:
     ActorsUnpauseAll
     VMHalt
 
-Script_32:
+PlasmaFrigate13_Trigger_Empty6:
     ActorsPauseAll
     WorkSetConst 0x8024, 23
     WorkSetConst 0x8025, 0
@@ -821,7 +821,7 @@ Script_32:
     ActorsUnpauseAll
     VMHalt
 
-Script_33:
+PlasmaFrigate13_Trigger_Empty7:
     ActorsPauseAll
     WorkSetConst 0x8024, 19
     WorkSetConst 0x8025, 65533
@@ -831,7 +831,7 @@ Script_33:
     ActorsUnpauseAll
     VMHalt
 
-Script_34:
+PlasmaFrigate13_Trigger_Empty8:
     ActorsPauseAll
     WorkSetConst 0x8024, 23
     WorkSetConst 0x8025, 0
@@ -841,7 +841,7 @@ Script_34:
     ActorsUnpauseAll
     VMHalt
 
-Script_35:
+PlasmaFrigate13_Trigger_Empty9:
     ActorsPauseAll
     WorkSetConst 0x8024, 5
     WorkSetConst 0x8025, 65533
@@ -851,7 +851,7 @@ Script_35:
     ActorsUnpauseAll
     VMHalt
 
-Script_36:
+PlasmaFrigate13_Trigger_Empty10:
     ActorsPauseAll
     WorkSetConst 0x8024, 11
     WorkSetConst 0x8025, 65533
@@ -861,7 +861,7 @@ Script_36:
     ActorsUnpauseAll
     VMHalt
 
-Script_37:
+PlasmaFrigate13_Trigger_Empty11:
     ActorsPauseAll
     WorkSetConst 0x8024, 25
     WorkSetConst 0x8025, 65533
@@ -871,7 +871,7 @@ Script_37:
     ActorsUnpauseAll
     VMHalt
 
-Script_38:
+PlasmaFrigate13_Trigger_Empty12:
     ActorsPauseAll
     WorkSetConst 0x8024, 11
     WorkSetConst 0x8025, 65533
@@ -881,7 +881,7 @@ Script_38:
     ActorsUnpauseAll
     VMHalt
 
-Script_39:
+PlasmaFrigate13_Trigger_Empty13:
     ActorsPauseAll
     WorkSetConst 0x8024, 19
     WorkSetConst 0x8025, 65533
@@ -891,7 +891,7 @@ Script_39:
     ActorsUnpauseAll
     VMHalt
 
-Script_40:
+PlasmaFrigate13_Trigger_SetPosition:
     ActorsPauseAll
     WorkSetConst 0x8024, 19
     WorkSetConst 0x8025, 65533

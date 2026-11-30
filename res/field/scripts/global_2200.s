@@ -1,8 +1,8 @@
 #include "asm/field_script.inc"
 #include "text/script/global_2200.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry Daycare_Global_DaycareMan
+    ScriptEntry Daycare_Global_DaycareLady
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -28,7 +28,7 @@ L_0062:
     PokemonPartyGetCount 0x802a, 2
     VMReturn
 
-Script_1:
+Daycare_Global_DaycareMan:
     ActorsPauseAll
     WorkSetConst 0x802b, 0
     WorkSetConst 0x802b, 0
@@ -209,7 +209,7 @@ L_02C8:
     WorkSetConst 0x802c, 0
     VMReturn
 
-Script_2:
+Daycare_Global_DaycareLady:
     ActorsPauseAll
     WorkSetConst 0x802d, 0
     VMCall L_004C

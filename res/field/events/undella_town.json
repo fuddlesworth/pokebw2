@@ -373,7 +373,7 @@
             "model": "OBJ_CODE_110",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x04ca",
+            "flag": "EVENT_FLAG_ITEM_BALL_UNDELLA_TOWN_BERRY_JUICE",
             "script": 7126,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],

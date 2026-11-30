@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/route_4_10.h"
 
-    ScriptEntry Script_1
+    ScriptEntry Route4_10_Npc_Policeman
     ScriptEntriesEnd
 
-Script_1:
+Route4_10_Npc_Policeman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

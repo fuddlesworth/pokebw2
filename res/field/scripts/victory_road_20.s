@@ -1,8 +1,8 @@
 #include "asm/field_script.inc"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry VictoryRoad20_Init_Setup
+    ScriptEntry VictoryRoad20_Init_Position
+    ScriptEntry VictoryRoad20_Init_Load
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
@@ -27,14 +27,14 @@ L_0053:
 L_0075:
     VMReturn
 
-Script_1:
+VictoryRoad20_Init_Setup:
     VMCall L_0014
     VMHalt
 
-Script_3:
+VictoryRoad20_Init_Load:
     VMCall L_0014
     VMHalt
 
-Script_2:
+VictoryRoad20_Init_Position:
     VMHalt
     .balign 4, 0

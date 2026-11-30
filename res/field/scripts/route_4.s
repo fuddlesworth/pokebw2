@@ -1,25 +1,25 @@
 #include "asm/field_script.inc"
 #include "text/script/route_4.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
+    ScriptEntry Route4_Sign_TrainerTips
+    ScriptEntry Route4_Sign_PlannedRoute
+    ScriptEntry Route4_Sign_Route4
+    ScriptEntry Route4_Npc_Boulder
+    ScriptEntry Route4_Trigger_ColressBattle
+    ScriptEntry Route4_Npc_BoulderWorker
+    ScriptEntry Route4_Npc_TeamPlasmaTalk
+    ScriptEntry Route4_Npc_Mandibuzz
+    ScriptEntry Route4_Init_WeekdayFlags
+    ScriptEntry Route4_Npc_RuinsWoman
+    ScriptEntry Route4_Npc_Hiker
+    ScriptEntry Route4_Npc_RelicCastleBacker
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
 
-Script_9:
+Route4_Init_WeekdayFlags:
     RTCGetWeekDay 0x8023
     VMStackPush 0x8023
     VMStackPushConst 4
@@ -61,7 +61,7 @@ L_00AE:
 L_00D7:
     VMHalt
 
-Script_5:
+Route4_Trigger_ColressBattle:
     ActorsPauseAll
     PlayerGetGPosition 0x8021, 0x8022
     PlayerGetDirection 0x8020
@@ -235,7 +235,7 @@ L_039D:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+Route4_Npc_BoulderWorker:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40b6
     VMStackPushConst 3
@@ -262,7 +262,7 @@ L_0462:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+Route4_Npc_TeamPlasmaTalk:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -274,7 +274,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+Route4_Npc_Boulder:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     WordSetPlayerName 0
@@ -338,7 +338,7 @@ Movement_0508:
     DebugPrint 254
     VMNop
 
-Script_10:
+Route4_Npc_RuinsWoman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -350,7 +350,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+Route4_Npc_Hiker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -362,7 +362,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+Route4_Npc_RelicCastleBacker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -374,7 +374,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+Route4_Sign_TrainerTips:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -386,7 +386,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route4_Sign_PlannedRoute:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -397,7 +397,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+Route4_Sign_Route4:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -408,7 +408,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+Route4_Npc_Mandibuzz:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     PVPlay 630, 0

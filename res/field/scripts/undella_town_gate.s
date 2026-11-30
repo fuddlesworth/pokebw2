@@ -1,22 +1,22 @@
 #include "asm/field_script.inc"
 #include "text/script/undella_town_gate.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry UndellaTownGate_Event_Unused
+    ScriptEntry UndellaTownGate_Event_Unused_2
+    ScriptEntry UndellaTownGate_Npc_GateAttendant
+    ScriptEntry UndellaTownGate_Npc_Hiker
     ScriptEntriesEnd
 
-Script_1:
+UndellaTownGate_Event_Unused:
     VMHalt
 
-Script_2:
+UndellaTownGate_Event_Unused_2:
     ActorsPauseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+UndellaTownGate_Npc_GateAttendant:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -28,7 +28,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+UndellaTownGate_Npc_Hiker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

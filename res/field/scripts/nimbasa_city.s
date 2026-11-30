@@ -1,45 +1,45 @@
 #include "asm/field_script.inc"
 #include "text/script/nimbasa_city.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
-    ScriptEntry Script_19
-    ScriptEntry Script_20
-    ScriptEntry Script_21
-    ScriptEntry Script_22
-    ScriptEntry Script_23
-    ScriptEntry Script_24
-    ScriptEntry Script_25
-    ScriptEntry Script_26
-    ScriptEntry Script_27
-    ScriptEntry Script_28
-    ScriptEntry Script_29
-    ScriptEntry Script_30
-    ScriptEntry Script_31
-    ScriptEntry Script_32
+    ScriptEntry NimbasaCity_Sign_Town
+    ScriptEntry NimbasaCity_Sign_Stadium
+    ScriptEntry NimbasaCity_Sign_Court
+    ScriptEntry NimbasaCity_Sign_BattleSubway
+    ScriptEntry NimbasaCity_Sign_MusicalTheater
+    ScriptEntry NimbasaCity_Sign_TrainerTipsGames
+    ScriptEntry NimbasaCity_Event_PlaceName
+    ScriptEntry NimbasaCity_Init_Setup
+    ScriptEntry NimbasaCity_Init_PlaceNpcs
+    ScriptEntry NimbasaCity_Sign_TrainerTipsMusical
+    ScriptEntry NimbasaCity_Sign_BattleInstitute
+    ScriptEntry NimbasaCity_Trigger_PlasmaEncounter
+    ScriptEntry NimbasaCity_Npc_RivalCover
+    ScriptEntry NimbasaCity_Npc_PlasmaGruntM
+    ScriptEntry NimbasaCity_Npc_PlasmaGruntMBattle
+    ScriptEntry NimbasaCity_Npc_PlasmaGruntFBattle
+    ScriptEntry NimbasaCity_Npc_SubwayBossChallenge
+    ScriptEntry NimbasaCity_Npc_Ingo
+    ScriptEntry NimbasaCity_Npc_Emmet
+    ScriptEntry NimbasaCity_Npc_DepotAgent
+    ScriptEntry NimbasaCity_Npc_PokemonCry
+    ScriptEntry NimbasaCity_Npc_Linebacker
+    ScriptEntry NimbasaCity_Npc_Harlequin
+    ScriptEntry NimbasaCity_Npc_Roughneck
+    ScriptEntry NimbasaCity_Npc_JoinAvenueTalk
+    ScriptEntry NimbasaCity_Npc_BackpackerF
+    ScriptEntry NimbasaCity_Npc_SchoolKidF
+    ScriptEntry NimbasaCity_Npc_PokemonCry_2
+    ScriptEntry NimbasaCity_Npc_Twins
+    ScriptEntry NimbasaCity_Npc_PokefanF
+    ScriptEntry NimbasaCity_Trigger_VsRecorder
+    ScriptEntry NimbasaCity_Npc_VsRecorder
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
 
-Script_8:
+NimbasaCity_Init_Setup:
     WorkSetConst EVENT_WORK_0x417c, 1
     WorkSetConst EVENT_WORK_0x4160, 0
     FlagReset EVENT_FLAG_0x00dc
@@ -95,7 +95,7 @@ L_0141:
 L_016A:
     VMHalt
 
-Script_9:
+NimbasaCity_Init_PlaceNpcs:
     VMCall L_0174
     VMHalt
 
@@ -113,7 +113,7 @@ L_0174:
 L_01C3:
     VMReturn
 
-Script_7:
+NimbasaCity_Event_PlaceName:
     ActorsPauseAll
     CallPlaceNameDisplay
     ActorCommandExec 255, Movement_01DC
@@ -128,7 +128,7 @@ Movement_01DC:
     MoveEnd
     WorkSetConst 0x8024, 0
 
-Script_1:
+NimbasaCity_Sign_Town:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -139,7 +139,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+NimbasaCity_Sign_Stadium:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -150,7 +150,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NimbasaCity_Sign_Court:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -161,7 +161,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+NimbasaCity_Sign_BattleSubway:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -172,7 +172,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+NimbasaCity_Sign_MusicalTheater:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -183,7 +183,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+NimbasaCity_Sign_TrainerTipsGames:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -195,7 +195,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+NimbasaCity_Sign_TrainerTipsMusical:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -207,7 +207,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+NimbasaCity_Sign_BattleInstitute:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -218,7 +218,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_22:
+NimbasaCity_Npc_Linebacker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -230,7 +230,7 @@ Script_22:
     ActorsUnpauseAll
     VMHalt
 
-Script_23:
+NimbasaCity_Npc_Harlequin:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -242,7 +242,7 @@ Script_23:
     ActorsUnpauseAll
     VMHalt
 
-Script_24:
+NimbasaCity_Npc_Roughneck:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -254,7 +254,7 @@ Script_24:
     ActorsUnpauseAll
     VMHalt
 
-Script_25:
+NimbasaCity_Npc_JoinAvenueTalk:
     ActorsPauseAll
     WordSetLoadJoinAvenueName 0
     SEPlay SEQ_SE_MESSAGE
@@ -267,7 +267,7 @@ Script_25:
     ActorsUnpauseAll
     VMHalt
 
-Script_26:
+NimbasaCity_Npc_BackpackerF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -279,7 +279,7 @@ Script_26:
     ActorsUnpauseAll
     VMHalt
 
-Script_27:
+NimbasaCity_Npc_SchoolKidF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -291,7 +291,7 @@ Script_27:
     ActorsUnpauseAll
     VMHalt
 
-Script_28:
+NimbasaCity_Npc_PokemonCry_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -305,7 +305,7 @@ Script_28:
     ActorsUnpauseAll
     VMHalt
 
-Script_29:
+NimbasaCity_Npc_Twins:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -317,7 +317,7 @@ Script_29:
     ActorsUnpauseAll
     VMHalt
 
-Script_30:
+NimbasaCity_Npc_PokefanF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -329,7 +329,7 @@ Script_30:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+NimbasaCity_Trigger_PlasmaEncounter:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x40c0, 2
     HollowRivalSetValue 1, 7
@@ -390,7 +390,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+NimbasaCity_Npc_RivalCover:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -405,7 +405,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+NimbasaCity_Npc_PlasmaGruntM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Team Plasma: M-me, losing in an instant?!\nWho IS this guy?"
@@ -416,7 +416,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+NimbasaCity_Npc_PlasmaGruntMBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -494,7 +494,7 @@ L_062E:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+NimbasaCity_Npc_PlasmaGruntFBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -690,7 +690,7 @@ L_08A4:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+NimbasaCity_Npc_SubwayBossChallenge:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0120
     VMStackPushConst 0
@@ -934,7 +934,7 @@ L_0DDC:
     ActorsUnpauseAll
     VMHalt
 
-Script_18:
+NimbasaCity_Npc_Ingo:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -946,7 +946,7 @@ Script_18:
     ActorsUnpauseAll
     VMHalt
 
-Script_19:
+NimbasaCity_Npc_Emmet:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -958,7 +958,7 @@ Script_19:
     ActorsUnpauseAll
     VMHalt
 
-Script_20:
+NimbasaCity_Npc_DepotAgent:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1026,7 +1026,7 @@ L_0F19:
     ActorsUnpauseAll
     VMHalt
 
-Script_21:
+NimbasaCity_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1122,7 +1122,7 @@ Movement_1008:
     Move 75, 1
     MoveEnd
 
-Script_32:
+NimbasaCity_Npc_VsRecorder:
     ActorsPauseAll
     ItemCheckAmount ITEM_VS_RECORDER, 1, 0x8010
     VMStackPush 0x8010
@@ -1150,7 +1150,7 @@ L_105F:
     ActorsUnpauseAll
     VMHalt
 
-Script_31:
+NimbasaCity_Trigger_VsRecorder:
     ActorsPauseAll
     WorkSetConst 0x8025, 0
     BMCreateHandleByGPosition 0x8025, 1, 399, 467

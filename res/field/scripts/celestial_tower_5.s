@@ -1,17 +1,17 @@
 #include "asm/field_script.inc"
 #include "text/script/celestial_tower_5.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry CelestialTower5_Init_Setup
+    ScriptEntry CelestialTower5_Npc_MaidTammy
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+CelestialTower5_Init_Setup:
     VMHalt
 
-Script_2:
+CelestialTower5_Npc_MaidTammy:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

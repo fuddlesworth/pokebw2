@@ -1,9 +1,9 @@
 #include "asm/field_script.inc"
 #include "text/script/undella_bay.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry UndellaBay_Init_WeekdayFlags
+    ScriptEntry UndellaBay_Npc_Jellicent
+    ScriptEntry UndellaBay_Trigger_Xtransceiver
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -11,7 +11,7 @@
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8024, 0
 
-Script_1:
+UndellaBay_Init_WeekdayFlags:
     RTCGetWeekDay 0x8023
     GameGetVersion 0x8024
     VMStackPush 0x8024
@@ -53,7 +53,7 @@ L_00BA:
 L_00BE:
     VMHalt
 
-Script_2:
+UndellaBay_Npc_Jellicent:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -155,7 +155,7 @@ L_021A:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+UndellaBay_Trigger_Xtransceiver:
     ActorsPauseAll
     MEPlay SEQ_ME_CALL
     // "The Xtransceiver is ringing."

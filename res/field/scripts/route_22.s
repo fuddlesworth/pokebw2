@@ -3,15 +3,15 @@
 
 // Script plugin 15, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry Route22_Trigger_ColressTerrakion
+    ScriptEntry Route22_Npc_TerrakionBattle
+    ScriptEntry Route22_Sign_Route22
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+Route22_Trigger_ColressTerrakion:
     ActorsPauseAll
     // "The one radiating such a\ntremendous presence before you[f000]븀\u0000\nis none other than Terrakion![f000]븁\u0000"
     InfoMessage Route22_Text_OneRadiatingSuchTremendous, 1
@@ -270,7 +270,7 @@ L_040F:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route22_Npc_TerrakionBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -408,7 +408,7 @@ Movement_05D8:
     Move 9, 1
     MoveEnd
 
-Script_3:
+Route22_Sign_Route22:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE

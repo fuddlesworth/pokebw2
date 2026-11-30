@@ -1,38 +1,38 @@
 #include "asm/field_script.inc"
 #include "text/script/nacrene_city_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
-    ScriptEntry Script_19
-    ScriptEntry Script_20
-    ScriptEntry Script_21
+    ScriptEntry NacreneCity2_Init_PlaceNpcs
+    ScriptEntry NacreneCity2_Init_Setup
+    ScriptEntry NacreneCity2_Trigger_FossilChoice
+    ScriptEntry NacreneCity2_Npc_Receptionist
+    ScriptEntry NacreneCity2_Npc_Guide
+    ScriptEntry NacreneCity2_Npc_ScientistM
+    ScriptEntry NacreneCity2_Npc_Visitor
+    ScriptEntry NacreneCity2_Npc_SchoolKidF
+    ScriptEntry NacreneCity2_Npc_Artist
+    ScriptEntry NacreneCity2_Npc_PokemonRangerF
+    ScriptEntry NacreneCity2_Bg_SkeletalSpecimen
+    ScriptEntry NacreneCity2_Bg_FossilPokemon
+    ScriptEntry NacreneCity2_Bg_Meteor
+    ScriptEntry NacreneCity2_Bg_ReplicaExhibit
+    ScriptEntry NacreneCity2_Bg_UnknownScriptPlate
+    ScriptEntry NacreneCity2_Bg_AncientMask
+    ScriptEntry NacreneCity2_Bg_CarriedBones
+    ScriptEntry NacreneCity2_Trigger_LenoraBurghCutscene
+    ScriptEntry NacreneCity2_Event_AfterCutscene
+    ScriptEntry NacreneCity2_Init_LenoraBurghCutscene
+    ScriptEntry NacreneCity2_Init_Unused
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
 
-Script_21:
+NacreneCity2_Init_Unused:
     VMCall L_0213
     VMHalt
 
-Script_1:
+NacreneCity2_Init_PlaceNpcs:
     VMStackPush EVENT_WORK_0x407c
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -73,7 +73,7 @@ L_00FE:
 L_010A:
     VMHalt
 
-Script_2:
+NacreneCity2_Init_Setup:
     MemoryLinkCheckFlag 12, EVENT_WORK_0x400f
     VMStackPush EVENT_WORK_0x400f
     VMStackPushConst 1
@@ -170,7 +170,7 @@ L_0253:
 L_025D:
     VMReturn
 
-Script_18:
+NacreneCity2_Trigger_LenoraBurghCutscene:
     ActorsPauseAll
     ActorCommandExec 9, Movement_08C4
     ActorCommandWait
@@ -206,7 +206,7 @@ L_02C7:
     ActorsUnpauseAll
     VMHalt
 
-Script_20:
+NacreneCity2_Init_LenoraBurghCutscene:
     ActorsPauseAll
     FlagReset EVENT_FLAG_0x02b7
     ActorWalkRoute 255, 12, 6, 0, 8, 1
@@ -230,7 +230,7 @@ Script_20:
     ActorsUnpauseAll
     VMHalt
 
-Script_19:
+NacreneCity2_Event_AfterCutscene:
     ActorsPauseAll
     FadeInBlack
     FadeWait
@@ -251,7 +251,7 @@ Script_19:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NacreneCity2_Trigger_FossilChoice:
     ActorsPauseAll
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8025, 0
@@ -444,7 +444,7 @@ L_061F:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+NacreneCity2_Npc_Receptionist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -456,7 +456,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+NacreneCity2_Npc_Guide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -469,7 +469,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+NacreneCity2_Npc_ScientistM:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x01bf
     VMStackPushConst 0
@@ -496,7 +496,7 @@ L_0796:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+NacreneCity2_Npc_Visitor:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -508,7 +508,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+NacreneCity2_Npc_SchoolKidF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -520,7 +520,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+NacreneCity2_Npc_Artist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -532,7 +532,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+NacreneCity2_Npc_PokemonRangerF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -544,7 +544,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+NacreneCity2_Bg_SkeletalSpecimen:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "This is a skeletal specimen from a\nPokémon that flew around the world."
@@ -555,7 +555,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+NacreneCity2_Bg_FossilPokemon:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a Fossil of a Pokémon that was\nprotected by a very hard shell."
@@ -566,7 +566,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+NacreneCity2_Bg_Meteor:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "A meteor that has a space virus\nattached to it."
@@ -577,7 +577,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+NacreneCity2_Bg_ReplicaExhibit:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     GameGetVersion 0x8023
@@ -600,7 +600,7 @@ L_0878:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+NacreneCity2_Bg_UnknownScriptPlate:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "A plate with an unknown script carved\ninto it."
@@ -611,7 +611,7 @@ Script_15:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+NacreneCity2_Bg_AncientMask:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "A mask that ancient people used to wear\nat festivals."
@@ -622,7 +622,7 @@ Script_16:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+NacreneCity2_Bg_CarriedBones:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Bones that were once carried as weapons\nby a certain kind of Pokémon."

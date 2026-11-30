@@ -1,15 +1,15 @@
 #include "asm/field_script.inc"
 #include "text/script/virbank_city_gym.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
+    ScriptEntry VirbankCityGym_Init_Setup
+    ScriptEntry VirbankCityGym_Init_Position
+    ScriptEntry VirbankCityGym_Trigger_GymEntrance
+    ScriptEntry VirbankCityGym_Npc_GymGuide
+    ScriptEntry VirbankCityGym_Bg_GymSign
+    ScriptEntry VirbankCityGym_Bg_Poster
     ScriptEntriesEnd
 
-Script_1:
+VirbankCityGym_Init_Setup:
     VMStackPushFlag EVENT_FLAG_0x02fb
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -29,10 +29,10 @@ L_004B:
 L_0063:
     VMHalt
 
-Script_2:
+VirbankCityGym_Init_Position:
     VMHalt
 
-Script_3:
+VirbankCityGym_Trigger_GymEntrance:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40aa
     VMStackPushConst 0
@@ -176,7 +176,7 @@ Movement_0238:
     Move 34, 1
     MoveEnd
 
-Script_4:
+VirbankCityGym_Npc_GymGuide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -202,7 +202,7 @@ L_0283:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+VirbankCityGym_Bg_GymSign:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     WordSetPlayerName 0
@@ -236,7 +236,7 @@ L_02DC:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+VirbankCityGym_Bg_Poster:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "I can sing!\nWanted: The rest of a band!"

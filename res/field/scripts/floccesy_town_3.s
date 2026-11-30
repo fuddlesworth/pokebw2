@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/floccesy_town_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry FloccesyTown3_Npc_Castelia
+    ScriptEntry FloccesyTown3_Npc_NurseryAide
+    ScriptEntry FloccesyTown3_Npc_Pokemon
+    ScriptEntry FloccesyTown3_Npc_Artist
     ScriptEntriesEnd
 
-Script_1:
+FloccesyTown3_Npc_Castelia:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -19,7 +19,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+FloccesyTown3_Npc_NurseryAide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -31,7 +31,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+FloccesyTown3_Npc_Pokemon:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -45,7 +45,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+FloccesyTown3_Npc_Artist:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001

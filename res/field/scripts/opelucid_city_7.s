@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/opelucid_city_7.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry OpelucidCity7_Npc_JustBetweenUs
+    ScriptEntry OpelucidCity7_Npc_JustBetweenUsSecond
     ScriptEntriesEnd
 
-Script_1:
+OpelucidCity7_Npc_JustBetweenUs:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -17,7 +17,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+OpelucidCity7_Npc_JustBetweenUsSecond:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

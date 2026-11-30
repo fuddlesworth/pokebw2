@@ -1,14 +1,14 @@
 #include "asm/field_script.inc"
 #include "text/script/driftveil_city_5.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry DriftveilCity5_Npc_Receptionist
+    ScriptEntry DriftveilCity5_Npc_Waiter
+    ScriptEntry DriftveilCity5_Npc_Gentleman
+    ScriptEntry DriftveilCity5_Npc_Worker
+    ScriptEntry DriftveilCity5_Npc_PokefanF
     ScriptEntriesEnd
 
-Script_1:
+DriftveilCity5_Npc_Receptionist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -20,7 +20,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+DriftveilCity5_Npc_Waiter:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -32,7 +32,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+DriftveilCity5_Npc_Gentleman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -44,7 +44,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+DriftveilCity5_Npc_Worker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -56,7 +56,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+DriftveilCity5_Npc_PokefanF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

@@ -1,20 +1,20 @@
 #include "asm/field_script.inc"
 #include "text/script/abyssal_ruins_8.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
+    ScriptEntry AbyssalRuins8_Event_FadeInPlaceSign
+    ScriptEntry AbyssalRuins8_Trigger_Step2
+    ScriptEntry AbyssalRuins8_Trigger_ClimbToAbyssalRuins7
+    ScriptEntry AbyssalRuins8_Trigger_Step4
+    ScriptEntry AbyssalRuins8_Trigger_Step5
+    ScriptEntry AbyssalRuins8_Trigger_Step6
+    ScriptEntry AbyssalRuins8_Trigger_Step7
+    ScriptEntry AbyssalRuins8_Init_Setup
+    ScriptEntry AbyssalRuins8_Npc_ItemBall
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
 
-Script_8:
+AbyssalRuins8_Init_Setup:
     VMStackPush EVENT_WORK_0x418f
     VMStackPushConst 5
     VMStackCmp CMP_LE
@@ -24,7 +24,7 @@ Script_8:
 L_004B:
     VMHalt
 
-Script_1:
+AbyssalRuins8_Event_FadeInPlaceSign:
     ActorsPauseAll
     SEPlay SEQ_SE_KAIDAN
     SEWait
@@ -56,7 +56,7 @@ L_009D:
     MessagePlaceSignClose
     VMReturn
 
-Script_2:
+AbyssalRuins8_Trigger_Step2:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 6
@@ -65,7 +65,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+AbyssalRuins8_Trigger_Step4:
     ActorsPauseAll
     WorkSetConst 0x8020, 1
     WorkSetConst 0x8021, 7
@@ -74,7 +74,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+AbyssalRuins8_Trigger_Step5:
     ActorsPauseAll
     WorkSetConst 0x8020, 2
     WorkSetConst 0x8021, 8
@@ -83,7 +83,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+AbyssalRuins8_Trigger_Step6:
     ActorsPauseAll
     WorkSetConst 0x8020, 3
     WorkSetConst 0x8021, 9
@@ -92,7 +92,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+AbyssalRuins8_Trigger_Step7:
     ActorsPauseAll
     WorkSetConst 0x8020, 4
     WorkSetConst 0x8021, 10
@@ -101,7 +101,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+AbyssalRuins8_Trigger_ClimbToAbyssalRuins7:
     ActorsPauseAll
     // "It looks like you can climb down here![f000]븁\u0000\nWill you return to the lower floor?"
     SystemMessage AbyssalRuins8_Text_LooksLikeCanClimb, 2
@@ -233,7 +233,7 @@ Movement_02CC:
     Move 1, 1
     MoveEnd
 
-Script_9:
+AbyssalRuins8_Npc_ItemBall:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorDelete 0

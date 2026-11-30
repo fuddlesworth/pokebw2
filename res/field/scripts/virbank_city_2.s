@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/virbank_city_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry VirbankCity2_Npc_BattleGirl
+    ScriptEntry VirbankCity2_Npc_StudioFan
+    ScriptEntry VirbankCity2_Npc_PokemonCry
     ScriptEntriesEnd
 
-Script_1:
+VirbankCity2_Npc_BattleGirl:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -18,7 +18,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+VirbankCity2_Npc_StudioFan:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -41,7 +41,7 @@ L_005F:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+VirbankCity2_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

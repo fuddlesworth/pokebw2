@@ -1,9 +1,9 @@
 #include "asm/field_script.inc"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry PlasmaFrigate3_Trigger_WarpPad
+    ScriptEntry PlasmaFrigate3_Init_Empty
+    ScriptEntry PlasmaFrigate3_Init_EmptySecond
+    ScriptEntry PlasmaFrigate3_Init_EmptyThird
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -24,18 +24,18 @@ L_004D:
 L_0057:
     VMReturn
 
-Script_2:
+PlasmaFrigate3_Init_Empty:
     VMCall L_002A
     VMHalt
 
-Script_3:
+PlasmaFrigate3_Init_EmptySecond:
     VMHalt
 
-Script_4:
+PlasmaFrigate3_Init_EmptyThird:
     VMCall L_002A
     VMHalt
 
-Script_1:
+PlasmaFrigate3_Trigger_WarpPad:
     ActorsPauseAll
     GameGetVersion 0x8020
     PlayerGetDirection 0x8021

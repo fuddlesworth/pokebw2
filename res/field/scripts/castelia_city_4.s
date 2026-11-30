@@ -1,22 +1,22 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_4.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry CasteliaCity4_Sign_Route4
+    ScriptEntry CasteliaCity4_Init_RushLoad
+    ScriptEntry CasteliaCity4_Init_RushEnter
+    ScriptEntry CasteliaCity4_Npc_ClerkM
+    ScriptEntry CasteliaCity4_Npc_AceTrainerPokemon
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_2:
+CasteliaCity4_Init_RushLoad:
     WorkSetConst EVENT_WORK_0x411a, 0
     CasteliaRushInit
     VMHalt
 
-Script_3:
+CasteliaCity4_Init_RushEnter:
     CasteliaRushInit
     VMHalt
     .balign 4, 0
@@ -24,7 +24,7 @@ Script_3:
     Move 75, 1
     MoveEnd
 
-Script_1:
+CasteliaCity4_Sign_Route4:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -35,7 +35,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+CasteliaCity4_Npc_ClerkM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -47,7 +47,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+CasteliaCity4_Npc_AceTrainerPokemon:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

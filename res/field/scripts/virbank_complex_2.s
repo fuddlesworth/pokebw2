@@ -1,19 +1,19 @@
 #include "asm/field_script.inc"
 #include "text/script/virbank_complex_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry VirbankComplex2_Npc_WorkerHiring
+    ScriptEntry VirbankComplex2_Npc_WorkerIsaac
+    ScriptEntry VirbankComplex2_Npc_WorkerMitchell
+    ScriptEntry VirbankComplex2_Npc_WorkerNathan
+    ScriptEntry VirbankComplex2_Npc_EtherScientist
+    ScriptEntry VirbankComplex2_Init_Position
+    ScriptEntry VirbankComplex2_Npc_HabitatBacker
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_6:
+VirbankComplex2_Init_Position:
     WorkCmpConst EVENT_WORK_0x40dd, 0
     VMJumpIf CMP_EQ, L_0043
     VMJump L_0055
@@ -43,7 +43,7 @@ L_008D:
 L_009F:
     VMHalt
 
-Script_1:
+VirbankComplex2_Npc_WorkerHiring:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0132
     VMStackPushConst 0
@@ -124,7 +124,7 @@ L_01BA:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+VirbankComplex2_Npc_WorkerIsaac:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -177,7 +177,7 @@ L_025D:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+VirbankComplex2_Npc_WorkerMitchell:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -230,7 +230,7 @@ L_0300:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+VirbankComplex2_Npc_WorkerNathan:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -283,7 +283,7 @@ L_03A3:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+VirbankComplex2_Npc_EtherScientist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     WorkCmpConst EVENT_WORK_0x40dd, 0
@@ -628,7 +628,7 @@ Movement_0850:
     Move 75, 1
     MoveEnd
 
-Script_7:
+VirbankComplex2_Npc_HabitatBacker:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x01d3
     VMStackPushConst 0

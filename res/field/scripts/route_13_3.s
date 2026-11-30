@@ -1,15 +1,15 @@
 #include "asm/field_script.inc"
 #include "text/script/route_13_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry Route13_3_Npc_Roughneck
+    ScriptEntry Route13_3_Npc_PokemonCry
+    ScriptEntry Route13_3_Npc_PokeBalls
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+Route13_3_Npc_Roughneck:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -21,7 +21,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route13_3_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -35,7 +35,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+Route13_3_Npc_PokeBalls:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

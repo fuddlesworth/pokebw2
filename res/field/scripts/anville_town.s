@@ -1,31 +1,31 @@
 #include "asm/field_script.inc"
 #include "text/script/anville_town.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
-    ScriptEntry Script_19
-    ScriptEntry Script_20
-    ScriptEntry Script_21
-    ScriptEntry Script_22
+    ScriptEntry AnvilleTown_Npc_WorkerTrainExplanation
+    ScriptEntry AnvilleTown_Npc_PersonTune
+    ScriptEntry AnvilleTown_Init_Setup
+    ScriptEntry AnvilleTown_Init_LoadTrain
+    ScriptEntry AnvilleTown_Init_EnterTrain
+    ScriptEntry AnvilleTown_Bg_SubwayMap
+    ScriptEntry AnvilleTown_Sign_AnvilleTown
+    ScriptEntry AnvilleTown_Npc_DepotAgentGoToNimbasa
+    ScriptEntry AnvilleTown_Npc_RichBoy
+    ScriptEntry AnvilleTown_Npc_SchoolKidM
+    ScriptEntry AnvilleTown_Npc_WantedGetPicture
+    ScriptEntry AnvilleTown_Npc_BackersM
+    ScriptEntry AnvilleTown_Npc_BackersTradeItems
+    ScriptEntry AnvilleTown_Npc_Hiker
+    ScriptEntry AnvilleTown_Npc_DeviceChangesDirection
+    ScriptEntry AnvilleTown_Npc_ArtistWeekend
+    ScriptEntry AnvilleTown_Npc_DepotAgentTrainCars
+    ScriptEntry AnvilleTown_Npc_BackpackerTradeItems
+    ScriptEntry AnvilleTown_Npc_ClerkTradeItems
+    ScriptEntry AnvilleTown_Npc_AceTrainerTradeItems
+    ScriptEntry AnvilleTown_Npc_SchoolKidPansage
+    ScriptEntry AnvilleTown_Npc_PokemonCryOok
     ScriptEntriesEnd
 
-Script_3:
+AnvilleTown_Init_Setup:
     FlagSet EVENT_FLAG_0x02a8
     FlagSet EVENT_FLAG_0x02a9
     VMStackPush EVENT_WORK_0x4162
@@ -58,7 +58,7 @@ L_00A4:
 L_00CB:
     VMHalt
 
-Script_4:
+AnvilleTown_Init_LoadTrain:
     VMStackPush EVENT_WORK_0x4162
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -73,7 +73,7 @@ L_00F0:
 L_0100:
     VMHalt
 
-Script_5:
+AnvilleTown_Init_EnterTrain:
     VMStackPush EVENT_WORK_0x4162
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -88,7 +88,7 @@ L_0125:
 L_0135:
     VMHalt
 
-Script_1:
+AnvilleTown_Npc_WorkerTrainExplanation:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -499,7 +499,7 @@ L_0697:
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8025, 0
 
-Script_18:
+AnvilleTown_Npc_BackpackerTradeItems:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -616,7 +616,7 @@ L_0898:
     WordSetItemName 2, 0x8021
     VMReturn
 
-Script_19:
+AnvilleTown_Npc_ClerkTradeItems:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -696,7 +696,7 @@ L_09E7:
     ActorsUnpauseAll
     VMHalt
 
-Script_20:
+AnvilleTown_Npc_AceTrainerTradeItems:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -801,7 +801,7 @@ L_0B63:
     FlagSet EVENT_FLAG_0x0995
     VMReturn
 
-Script_2:
+AnvilleTown_Npc_PersonTune:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -813,7 +813,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+AnvilleTown_Npc_RichBoy:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -825,7 +825,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+AnvilleTown_Npc_SchoolKidM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -838,7 +838,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+AnvilleTown_Npc_WantedGetPicture:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -851,7 +851,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+AnvilleTown_Npc_BackersM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -863,7 +863,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+AnvilleTown_Npc_BackersTradeItems:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -875,7 +875,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+AnvilleTown_Npc_Hiker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -887,7 +887,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+AnvilleTown_Npc_DeviceChangesDirection:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -899,7 +899,7 @@ Script_15:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+AnvilleTown_Npc_ArtistWeekend:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -938,7 +938,7 @@ L_0CC2:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+AnvilleTown_Npc_DepotAgentTrainCars:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -975,7 +975,7 @@ L_0D38:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+AnvilleTown_Bg_SubwayMap:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a subway map of the Unova region.[f000]븁\u0000"
@@ -992,7 +992,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+AnvilleTown_Sign_AnvilleTown:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -1003,7 +1003,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+AnvilleTown_Npc_DepotAgentGoToNimbasa:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1065,7 +1065,7 @@ L_0E5A:
     ActorsUnpauseAll
     VMHalt
 
-Script_21:
+AnvilleTown_Npc_SchoolKidPansage:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1137,7 +1137,7 @@ L_0F54:
     ActorsUnpauseAll
     VMHalt
 
-Script_22:
+AnvilleTown_Npc_PokemonCryOok:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

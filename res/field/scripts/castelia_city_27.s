@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_27.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry CasteliaCity27_Npc_PersonBadgeInfo
+    ScriptEntry CasteliaCity27_Npc_Hiker
+    ScriptEntry CasteliaCity27_Npc_PokemonCryHwoofHwoof
     ScriptEntriesEnd
 
-Script_1:
+CasteliaCity27_Npc_PersonBadgeInfo:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -155,7 +155,7 @@ L_0246:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+CasteliaCity27_Npc_Hiker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -167,7 +167,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+CasteliaCity27_Npc_PokemonCryHwoofHwoof:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

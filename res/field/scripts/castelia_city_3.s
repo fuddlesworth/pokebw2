@@ -1,16 +1,16 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry CasteliaCity3_Sign_PokemonGym
+    ScriptEntry CasteliaCity3_Npc_GymGuideBurghMissing
+    ScriptEntry CasteliaCity3_Npc_VeteranM
+    ScriptEntry CasteliaCity3_Npc_AceTrainerF
+    ScriptEntry CasteliaCity3_Npc_ClerkM
+    ScriptEntry CasteliaCity3_Npc_ClerkMIfOnly
+    ScriptEntry CasteliaCity3_Npc_ClerkF
     ScriptEntriesEnd
 
-Script_2:
+CasteliaCity3_Npc_GymGuideBurghMissing:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40b1
     VMStackPushConst 0
@@ -85,7 +85,7 @@ L_0164:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+CasteliaCity3_Npc_VeteranM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -97,7 +97,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+CasteliaCity3_Npc_AceTrainerF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -109,7 +109,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+CasteliaCity3_Npc_ClerkM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -121,7 +121,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+CasteliaCity3_Npc_ClerkMIfOnly:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -133,7 +133,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+CasteliaCity3_Npc_ClerkF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -145,7 +145,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+CasteliaCity3_Sign_PokemonGym:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE

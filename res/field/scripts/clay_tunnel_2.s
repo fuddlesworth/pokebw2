@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/clay_tunnel_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry ClayTunnel2_Npc_WorkerRide
+    ScriptEntry ClayTunnel2_Event_FadeIn
     ScriptEntriesEnd
 
-Script_1:
+ClayTunnel2_Npc_WorkerRide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -42,7 +42,7 @@ L_007F:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+ClayTunnel2_Event_FadeIn:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait

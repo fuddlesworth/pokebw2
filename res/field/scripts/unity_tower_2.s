@@ -1,20 +1,20 @@
 #include "asm/field_script.inc"
 #include "text/script/unity_tower_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
+    ScriptEntry UnityTower2_Npc_ElevatorAttendant
+    ScriptEntry UnityTower2_Npc_Guide
+    ScriptEntry UnityTower2_Npc_VisitorCounter
+    ScriptEntry UnityTower2_Npc_HobbyBackpacker
+    ScriptEntry UnityTower2_Npc_Kid
+    ScriptEntry UnityTower2_Npc_Dancer
+    ScriptEntry UnityTower2_Npc_Policeman
+    ScriptEntry UnityTower2_Trigger_Welcome
+    ScriptEntry UnityTower2_Event_Unused
+    ScriptEntry UnityTower2_Init_SetActorPosition
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_10:
+UnityTower2_Init_SetActorPosition:
     WorkSetConst EVENT_WORK_0x4001, 0
     VMStackPush EVENT_WORK_0x417e
     VMStackPushConst 1
@@ -30,14 +30,14 @@ L_0061:
     WorkSetConst EVENT_WORK_0x417e, 0
     VMHalt
 
-Script_9:
+UnityTower2_Event_Unused:
     ActorsPauseAll
     VMCall L_0707
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+UnityTower2_Npc_ElevatorAttendant:
     ActorsPauseAll
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
@@ -103,7 +103,7 @@ L_014F:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+UnityTower2_Npc_Guide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -115,7 +115,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+UnityTower2_Npc_VisitorCounter:
     ActorsPauseAll
     WorkSetConst 0x8023, 0
     UnityTowerGetVisitorCount 0x8023
@@ -130,7 +130,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+UnityTower2_Npc_HobbyBackpacker:
     ActorsPauseAll
     WorkSetConst 0x8024, 0
     UnityTowerGetHobby 0x8024
@@ -145,7 +145,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+UnityTower2_Npc_Kid:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -157,7 +157,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+UnityTower2_Npc_Dancer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -169,7 +169,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+UnityTower2_Npc_Policeman:
     ActorsPauseAll
     WorkSetConst 0x8025, 0
     SEPlay SEQ_SE_MESSAGE
@@ -338,7 +338,7 @@ L_0424:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+UnityTower2_Trigger_Welcome:
     ActorsPauseAll
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8027, 0

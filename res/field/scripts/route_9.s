@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/route_9.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry Route9_Sign_Route9
+    ScriptEntry Route9_Sign_ShoppingMall
+    ScriptEntry Route9_Sign_TrainerTips
+    ScriptEntry Route9_Sign_TubelineBridge
     ScriptEntriesEnd
 
-Script_1:
+Route9_Sign_Route9:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -18,7 +18,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route9_Sign_ShoppingMall:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -29,7 +29,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+Route9_Sign_TrainerTips:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -41,7 +41,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+Route9_Sign_TubelineBridge:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE

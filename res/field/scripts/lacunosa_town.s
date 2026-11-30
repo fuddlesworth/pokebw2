@@ -1,22 +1,22 @@
 #include "asm/field_script.inc"
 #include "text/script/lacunosa_town.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
+    ScriptEntry LacunosaTown_Init_DayPart
+    ScriptEntry LacunosaTown_Init_PlaceNpcs
+    ScriptEntry LacunosaTown_Trigger_JuniperBiancaArrival
+    ScriptEntry LacunosaTown_Init_JuniperBiancaTalk
+    ScriptEntry LacunosaTown_Trigger_ZinzolinChallenge
+    ScriptEntry LacunosaTown_Trigger_RivalReady
+    ScriptEntry LacunosaTown_Sign_Town
+    ScriptEntry LacunosaTown_Npc_OldTale
+    ScriptEntry LacunosaTown_Npc_BackersF
+    ScriptEntry LacunosaTown_Npc_SchoolKidM
+    ScriptEntry LacunosaTown_Npc_BlackBelt
+    ScriptEntry LacunosaTown_Npc_ParasolLady
+    ScriptEntry LacunosaTown_Npc_Policeman
+    ScriptEntry LacunosaTown_Npc_PokemonCry
+    ScriptEntry LacunosaTown_Npc_PokemonBreeder
+    ScriptEntry LacunosaTown_Npc_RivalReady
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -25,7 +25,7 @@
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8025, 0
 
-Script_1:
+LacunosaTown_Init_DayPart:
     RTCGetDayPart 0x8023
     VMStackPush 0x8023
     VMStackPushConst 3
@@ -71,7 +71,7 @@ L_00E9:
 L_0120:
     VMHalt
 
-Script_2:
+LacunosaTown_Init_PlaceNpcs:
     VMStackPush EVENT_WORK_0x40cc
     VMStackPushConst 2
     VMStackCmp CMP_EQ
@@ -91,7 +91,7 @@ L_014D:
 L_0184:
     VMHalt
 
-Script_3:
+LacunosaTown_Trigger_JuniperBiancaArrival:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x40cc, 1
     FlagSet EVENT_FLAG_0x03c0
@@ -299,7 +299,7 @@ L_04F1:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+LacunosaTown_Init_JuniperBiancaTalk:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x40cc, 3
     ActorWalkRoute 255, 653, 170, 1, 8, 1
@@ -413,7 +413,7 @@ L_05CE:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+LacunosaTown_Npc_RivalReady:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -452,7 +452,7 @@ L_07A2:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+LacunosaTown_Trigger_RivalReady:
     ActorsPauseAll
     PlayerGetGPosition 0x8021, 0x8022
     WorkCmpConst 0x8022, 185
@@ -512,7 +512,7 @@ L_0881:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+LacunosaTown_Trigger_ZinzolinChallenge:
     ActorsPauseAll
     VMCall L_0895
     FinishAllEvents
@@ -657,7 +657,7 @@ L_0AA9:
     // "[f000]Ā\u0001\u0001: Just to let you know...[f000]븁\u0000\nYou're about to feel my rage![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, LacunosaTown_Text_JustLetKnowYoure, 12, 0, 0
     MessageWindowCloseAll
-    VMCall Script_6
+    VMCall LacunosaTown_Trigger_RivalReady
     VMJump L_0B05
 
 L_0AEB:
@@ -789,7 +789,7 @@ L_0CEA:
 L_0CEC:
     VMReturn
 
-Script_7:
+LacunosaTown_Sign_Town:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -800,7 +800,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+LacunosaTown_Npc_OldTale:
     ActorsPauseAll
     PlayerGetGPosition 0x8021, 0x8022
     SEPlay SEQ_SE_MESSAGE
@@ -852,7 +852,7 @@ L_0DB0:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+LacunosaTown_Npc_BackersF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -864,7 +864,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+LacunosaTown_Npc_SchoolKidM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -876,7 +876,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+LacunosaTown_Npc_BlackBelt:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 1
@@ -903,7 +903,7 @@ L_0E31:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+LacunosaTown_Npc_ParasolLady:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -915,7 +915,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+LacunosaTown_Npc_Policeman:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 1
@@ -942,7 +942,7 @@ L_0E96:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+LacunosaTown_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -956,7 +956,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+LacunosaTown_Npc_PokemonBreeder:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/driftveil_city_11.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry DriftveilCity11_Npc_SchoolKidM
+    ScriptEntry DriftveilCity11_Npc_SchoolKidF
+    ScriptEntry DriftveilCity11_Npc_Socialite
     ScriptEntriesEnd
 
-Script_1:
+DriftveilCity11_Npc_SchoolKidM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "I gave the Pokémon a nickname!\nI also let it hold an item![f000]븀\u0000\nSo, please take good care of it!"
@@ -17,7 +17,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+DriftveilCity11_Npc_SchoolKidF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Great! We can trade Pokémon using\nwireless communications[f000]븀\u0000\neven when we're apart!"
@@ -28,7 +28,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+DriftveilCity11_Npc_Socialite:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

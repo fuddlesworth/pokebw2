@@ -3,14 +3,14 @@
 
 // Script plugin 9, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry BlackTower_Npc_ScientistProgress
+    ScriptEntry BlackTower_Npc_PsychicProgress
+    ScriptEntry BlackTower_Npc_AceTrainerBenga
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
 
-Script_3:
+BlackTower_Npc_AceTrainerBenga:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -22,7 +22,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+BlackTower_Npc_ScientistProgress:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -53,7 +53,7 @@ L_0086:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+BlackTower_Npc_PsychicProgress:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

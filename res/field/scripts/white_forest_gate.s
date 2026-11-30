@@ -1,20 +1,20 @@
 #include "asm/field_script.inc"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry WhiteForestGate_Event_Unused
+    ScriptEntry WhiteForestGate_Event_Unused_2
+    ScriptEntry WhiteForestGate_Event_Unused_3
     ScriptEntriesEnd
 
-Script_2:
+WhiteForestGate_Event_Unused_2:
     VMHalt
 
-Script_1:
+WhiteForestGate_Event_Unused:
     ActorsPauseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+WhiteForestGate_Event_Unused_3:
     ActorsPauseAll
     FinishAllEvents
     ActorsUnpauseAll

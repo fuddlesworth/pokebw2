@@ -1,33 +1,33 @@
 #include "asm/field_script.inc"
 #include "text/script/floccesy_ranch_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
+    ScriptEntry FloccesyRanch2_Init_Setup
+    ScriptEntry FloccesyRanch2_Init_SetPosition
+    ScriptEntry FloccesyRanch2_Trigger_RivalBattle
+    ScriptEntry FloccesyRanch2_Trigger_HerdierMissing
+    ScriptEntry FloccesyRanch2_Trigger_RivalPotion
+    ScriptEntry FloccesyRanch2_Trigger_HerdierCry
+    ScriptEntry FloccesyRanch2_Trigger_HerdierRescue
+    ScriptEntry FloccesyRanch2_Npc_Rival
+    ScriptEntry FloccesyRanch2_Npc_BreederOwner
+    ScriptEntry FloccesyRanch2_Npc_BreederWife
+    ScriptEntry FloccesyRanch2_Npc_HerdierA
+    ScriptEntry FloccesyRanch2_Npc_HerdierB
+    ScriptEntry FloccesyRanch2_Npc_SheepA
+    ScriptEntry FloccesyRanch2_Npc_SheepB
+    ScriptEntry FloccesyRanch2_Npc_SheepC
+    ScriptEntry FloccesyRanch2_Npc_SheepD
+    ScriptEntry FloccesyRanch2_Npc_SheepE
+    ScriptEntry FloccesyRanch2_Event_Sheep
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+FloccesyRanch2_Init_Setup:
     VMHalt
 
-Script_2:
+FloccesyRanch2_Init_SetPosition:
     VMStackPush EVENT_WORK_0x40a7
     VMStackPushConst 2
     VMStackCmp CMP_EQ
@@ -78,7 +78,7 @@ L_011A:
 L_015D:
     VMHalt
 
-Script_3:
+FloccesyRanch2_Trigger_RivalBattle:
     ActorsPauseAll
     PlayerGetGPosition 0x8021, 0x8022
     ActorSetGPosition 0, 33, 2, 0x8022, 2
@@ -230,7 +230,7 @@ Movement_040C:
     Move 18, 11
     MoveEnd
 
-Script_4:
+FloccesyRanch2_Trigger_HerdierMissing:
     ActorsPauseAll
     PlayerGetGPosition 0x8021, 0x8022
     WorkAdd 0x8022, 2
@@ -274,7 +274,7 @@ Movement_04B8:
     Move 16, 12
     MoveEnd
 
-Script_5:
+FloccesyRanch2_Trigger_RivalPotion:
     ActorsPauseAll
     ActorSetGPosition 0, 22, 3, 19, 0
     PlayerGetGPosition 0x8021, 0x8022
@@ -354,7 +354,7 @@ Movement_05E0:
     Move 161, 1
     MoveEnd
 
-Script_6:
+FloccesyRanch2_Trigger_HerdierCry:
     ActorsPauseAll
     PVPlay 507, 0
     // "Yawrp!"
@@ -431,7 +431,7 @@ Movement_06EC:
     Move 19, 5
     MoveEnd
 
-Script_7:
+FloccesyRanch2_Trigger_HerdierRescue:
     ActorsPauseAll
     EvCameraInit
     EvCameraUnbind
@@ -681,7 +681,7 @@ Movement_0AEC:
     Move 14, 4
     MoveEnd
 
-Script_8:
+FloccesyRanch2_Npc_Rival:
     ActorsPauseAll
     WordSetLoadRivalName 1
     VMStackPush EVENT_WORK_0x40a7
@@ -739,7 +739,7 @@ L_0BAF:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+FloccesyRanch2_Npc_BreederOwner:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40a7
     VMStackPushConst 5
@@ -788,7 +788,7 @@ L_0C49:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+FloccesyRanch2_Npc_BreederWife:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40a7
     VMStackPushConst 5
@@ -872,7 +872,7 @@ L_0D69:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+FloccesyRanch2_Npc_HerdierA:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -886,7 +886,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+FloccesyRanch2_Npc_HerdierB:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40a7
     VMStackPushConst 5
@@ -917,7 +917,7 @@ L_0E04:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+FloccesyRanch2_Npc_SheepA:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -931,7 +931,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+FloccesyRanch2_Npc_SheepB:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -945,7 +945,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+FloccesyRanch2_Npc_SheepC:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -959,7 +959,7 @@ Script_15:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+FloccesyRanch2_Npc_SheepD:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -973,7 +973,7 @@ Script_16:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+FloccesyRanch2_Npc_SheepE:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -987,7 +987,7 @@ Script_17:
     ActorsUnpauseAll
     VMHalt
 
-Script_18:
+FloccesyRanch2_Event_Sheep:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

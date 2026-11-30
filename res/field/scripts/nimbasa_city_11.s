@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/nimbasa_city_11.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry NimbasaCity11_Init_StadiumSetup
+    ScriptEntry NimbasaCity11_Npc_Hoopster
+    ScriptEntry NimbasaCity11_Npc_Hoopster_2
+    ScriptEntry NimbasaCity11_Npc_PokemonCry
     ScriptEntriesEnd
 
-Script_1:
+NimbasaCity11_Init_StadiumSetup:
     WorkSetConst 0x8020, 0
     VMStackPush EVENT_WORK_0x416d
     VMStackPushConst 0
@@ -103,7 +103,7 @@ L_01BE:
     WorkSetConst 0x8020, 0
     VMHalt
 
-Script_2:
+NimbasaCity11_Npc_Hoopster:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -115,7 +115,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NimbasaCity11_Npc_Hoopster_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -127,7 +127,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+NimbasaCity11_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

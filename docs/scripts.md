@@ -233,5 +233,15 @@ python3 tools/script/field_script.py disasm extract/b2_us OUTPUT_DIR
 
 The disassembler follows the code from each script. Bytes it does not reach are decoded as code where it ends
 cleanly, then as movement data, and otherwise kept as `.byte`: about 2,500 bytes, mostly in global files whose plugin
-is not known. The scripts are still written by the disassembler, so improvements to it can be applied by running it
-again.
+is not known.
+
+The scripts are source now, edited by hand: their entries are named, so running the disassembler again would lose the
+names. An entry is `<Zone>_<Kind>_<What>`: the zone is the file's name (`route_4.s` gives `Route4`, `route_4_16.s`
+`Route4_16`), the kind is what starts it (`Npc`, `Sign`, `Bg` for another background event, `Trigger`, `Init` for the
+zone's map scripts, `Event` for one that code or another script starts), and the rest says what it does:
+`Route4_Trigger_ColressBattle`. A global file's entries take the file's subject and `Global`
+(`Trainer_Global_Talk`), except two that data names: each hidden item, `HiddenItem_<Zone>_<Item>` in `global_8000.s`,
+and each item ball, `ItemBall_<Zone>_<Item>` in `global_7000.s`, whose flags are named the same way
+(`EVENT_FLAG_HIDDEN_ITEM_<ZONE>_<ITEM>`, `EVENT_FLAG_ITEM_BALL_<ZONE>_<ITEM>`). The names came from what runs each
+entry in the zones' events and from the messages it shows; where a name is weak, rename it when the script shows more.
+Branch labels inside a script keep their offsets (`L_015C`).

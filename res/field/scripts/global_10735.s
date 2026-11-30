@@ -3,26 +3,26 @@
 
 // Script plugin 9, from the zones that start its scripts
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
-    ScriptEntry Script_19
-    ScriptEntry Script_20
+    ScriptEntry BlackTower_Global_CreateWalls
+    ScriptEntry BlackTower_Global_ChangeRoom1
+    ScriptEntry BlackTower_Global_ChangeRoom2
+    ScriptEntry BlackTower_Global_ChangeRoom3
+    ScriptEntry BlackTower_Global_ChangeRoom4
+    ScriptEntry BlackTower_Global_Receptionist
+    ScriptEntry BlackTower_Global_Elevator
+    ScriptEntry BlackTower_Global_ElevatorGuide
+    ScriptEntry BlackTower_Global_AreaSelect
+    ScriptEntry BlackTower_Global_TrainerClash
+    ScriptEntry BlackTower_Global_SpecialTrainer
+    ScriptEntry BlackTower_Global_AreaTrainer
+    ScriptEntry BlackTower_Global_WalkAwayDoor
+    ScriptEntry BlackTower_Global_WalkAway
+    ScriptEntry BlackTower_Global_WalkAway_2
+    ScriptEntry BlackTower_Global_WalkAway_3
+    ScriptEntry BlackTower_Global_WalkAway_4
+    ScriptEntry BlackTower_Global_AreaComplete
+    ScriptEntry BlackTower_Global_ChangeRoomReserve
+    ScriptEntry BlackTower_Global_ChangeRoomReserve_2
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -43,7 +43,7 @@
     WorkSetConst 0x8030, 0
     WorkSetConst 0x8031, 0
 
-Script_19:
+BlackTower_Global_ChangeRoomReserve:
     ActorsPauseAll
     ChangeRoom 4, 8, 7
     VMCall L_2454
@@ -61,7 +61,7 @@ L_00E0:
     SEStop
     VMReturn
 
-Script_20:
+BlackTower_Global_ChangeRoomReserve_2:
     ActorsPauseAll
     FadeEx 3, 16, 0, 2
     FadeExWait
@@ -70,11 +70,11 @@ Script_20:
     RTReserveScript 10742
     SEStop
 
-Script_1:
+BlackTower_Global_CreateWalls:
     CreateWalls
     VMHalt
 
-Script_2:
+BlackTower_Global_ChangeRoom1:
     ActorsPauseAll
     ActorCommandExec 255, Movement_2BA0
     ActorCommandWait
@@ -88,7 +88,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+BlackTower_Global_ChangeRoom2:
     ActorsPauseAll
     ActorCommandExec 255, Movement_2BAC
     ActorCommandWait
@@ -101,7 +101,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+BlackTower_Global_ChangeRoom3:
     ActorsPauseAll
     ActorCommandExec 255, Movement_2BC4
     ActorCommandWait
@@ -114,7 +114,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+BlackTower_Global_ChangeRoom4:
     ActorsPauseAll
     ActorCommandExec 255, Movement_2BB8
     ActorCommandWait
@@ -127,7 +127,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+BlackTower_Global_Elevator:
     ActorsPauseAll
     WorkSetConst 0x8032, 0
     WorkSetConst 0x8033, 0
@@ -319,7 +319,7 @@ L_0529:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+BlackTower_Global_Receptionist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -734,7 +734,7 @@ L_0BAF:
     WorkSetConst 0x8038, 0
     VMReturn
 
-Script_8:
+BlackTower_Global_ElevatorGuide:
     ActorsPauseAll
     WorkSetConst 0x803c, 0
     WorkSetConst 0x803d, 0
@@ -1136,7 +1136,7 @@ L_121C:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+BlackTower_Global_AreaSelect:
     ActorsPauseAll
     WorkSetConst 0x803e, 0
     WorkSetConst 0x803f, 0
@@ -1228,7 +1228,7 @@ L_13BB:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+BlackTower_Global_SpecialTrainer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1376,7 +1376,7 @@ L_1605:
     WorkSetConst 0x8041, 0
     VMReturn
 
-Script_10:
+BlackTower_Global_TrainerClash:
     ActorsPauseAll
     TrainerEyeGetTrainerID 0, 0x8028
     GetTrainerId 0x8028, 0x8026
@@ -1433,7 +1433,7 @@ L_16D5:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+BlackTower_Global_AreaTrainer:
     ActorsPauseAll
     WorkSetConst 0x8042, 0
     WorkSetConst 0x8043, 0
@@ -1594,7 +1594,7 @@ L_194B:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+BlackTower_Global_WalkAway:
     ActorsPauseAll
     WorkSetConst 0x8049, 0
     GetVersion 0x8020
@@ -1641,7 +1641,7 @@ L_1A29:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+BlackTower_Global_WalkAwayDoor:
     ActorsPauseAll
     WorkSetConst 0x804a, 0
     GetVersion 0x8020
@@ -1704,7 +1704,7 @@ L_1B3A:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+BlackTower_Global_WalkAway_2:
     ActorsPauseAll
     GetVersion 0x8020
     ActorCommandExec 255, Movement_2CB4
@@ -1738,7 +1738,7 @@ L_1BA5:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+BlackTower_Global_WalkAway_3:
     ActorsPauseAll
     GetVersion 0x8020
     ActorCommandExec 255, Movement_2CB4
@@ -1771,7 +1771,7 @@ L_1C2E:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+BlackTower_Global_WalkAway_4:
     ActorsPauseAll
     GetVersion 0x8020
     ActorWalkRoute 251, 1, 7, 0, 8, 0
@@ -1805,7 +1805,7 @@ L_1CC5:
     ActorsUnpauseAll
     VMHalt
 
-Script_18:
+BlackTower_Global_AreaComplete:
     ActorsPauseAll
     GetVersion 0x8020
     ActorCommandExec 255, Movement_2C10

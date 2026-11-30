@@ -1,16 +1,16 @@
 #include "asm/field_script.inc"
 #include "text/script/humilau_city_gym.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry HumilauCityGym_Npc_Marlon
+    ScriptEntry HumilauCityGym_Npc_Guide
+    ScriptEntry HumilauCityGym_Bg_GymSign
+    ScriptEntry HumilauCityGym_Trigger_GymWarning
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+HumilauCityGym_Npc_Marlon:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -193,7 +193,7 @@ L_02AC:
     VMSleep 80
     VMReturn
 
-Script_4:
+HumilauCityGym_Trigger_GymWarning:
     ActorsPauseAll
     ActorCommandExec 7, Movement_0310
     VMSleep 16
@@ -215,7 +215,7 @@ Movement_0310:
     Move 75, 1
     MoveEnd
 
-Script_2:
+HumilauCityGym_Npc_Guide:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x411f
     VMStackPushConst 0
@@ -282,7 +282,7 @@ L_03EF:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+HumilauCityGym_Bg_GymSign:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     WordSetPlayerName 0

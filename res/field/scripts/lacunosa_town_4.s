@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/lacunosa_town_4.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry LacunosaTown4_Init_DayPart
+    ScriptEntry LacunosaTown4_Npc_BackersF
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_1:
+LacunosaTown4_Init_DayPart:
     RTCGetDayPart 0x8020
     VMStackPush 0x8020
     VMStackPushConst 3
@@ -25,7 +25,7 @@ L_0041:
 L_0045:
     VMHalt
 
-Script_2:
+LacunosaTown4_Npc_BackersF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

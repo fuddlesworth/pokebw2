@@ -3,13 +3,13 @@
 
 // Script plugin 6, from the only plugin whose commands it decodes with
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry WorldTournamentSpectator_Global_Slot0
+    ScriptEntry WorldTournamentSpectator_Global_Slot1
+    ScriptEntry WorldTournamentSpectator_Global_Slot2
+    ScriptEntry WorldTournamentSpectator_Global_TrainerInfo
     ScriptEntriesEnd
 
-Script_1:
+WorldTournamentSpectator_Global_Slot0:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -19,7 +19,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+WorldTournamentSpectator_Global_Slot1:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -29,7 +29,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+WorldTournamentSpectator_Global_Slot2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -48,7 +48,7 @@ L_0060:
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_4:
+WorldTournamentSpectator_Global_TrainerInfo:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

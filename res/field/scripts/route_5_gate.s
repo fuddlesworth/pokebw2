@@ -1,7 +1,7 @@
 #include "asm/field_script.inc"
 
-    ScriptEntry Script_1
+    ScriptEntry Route5Gate_Event_Unused
     ScriptEntriesEnd
 
-Script_1:
+Route5Gate_Event_Unused:
     VMHalt

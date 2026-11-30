@@ -1,27 +1,27 @@
 #include "asm/field_script.inc"
 #include "text/script/nimbasa_city_17.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
+    ScriptEntry NimbasaCity17_Init_Setup
+    ScriptEntry NimbasaCity17_Trigger_CoasterSwitch1
+    ScriptEntry NimbasaCity17_Trigger_CoasterSwitch2
+    ScriptEntry NimbasaCity17_Trigger_CoasterSwitch3
+    ScriptEntry NimbasaCity17_Trigger_CoasterSwitch4
+    ScriptEntry NimbasaCity17_Event_CoasterRideIntro
+    ScriptEntry NimbasaCity17_Event_CoasterTrainerBattles
+    ScriptEntry NimbasaCity17_Npc_RichBoy
+    ScriptEntry NimbasaCity17_Npc_Lady
+    ScriptEntry NimbasaCity17_Event_Unused1
+    ScriptEntry NimbasaCity17_Event_Unused2
+    ScriptEntry NimbasaCity17_Event_AddActor
+    ScriptEntry NimbasaCity17_Init_PlaceNpcs
+    ScriptEntry NimbasaCity17_Init_CoasterAmbience
+    ScriptEntry NimbasaCity17_Npc_GymLeaderFan
+    ScriptEntry NimbasaCity17_Npc_Woman
+    ScriptEntry NimbasaCity17_Npc_Youngster
+    ScriptEntry NimbasaCity17_Npc_Man
     ScriptEntriesEnd
 
-Script_1:
+NimbasaCity17_Init_Setup:
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     VMStackPushFlag EVENT_FLAG_0x0179
@@ -49,7 +49,7 @@ L_00A0:
     GimmickSetNimbasaFlags 0x8020, 0x8021
     VMHalt
 
-Script_13:
+NimbasaCity17_Init_PlaceNpcs:
     VMStackPushFlag EVENT_FLAG_0x0179
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -66,7 +66,7 @@ L_00C7:
 L_00E6:
     VMHalt
 
-Script_14:
+NimbasaCity17_Init_CoasterAmbience:
     FieldGetContinueFlag 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
@@ -77,7 +77,7 @@ Script_14:
 L_0101:
     VMHalt
 
-Script_10:
+NimbasaCity17_Event_Unused1:
     ActorsPauseAll
     ActorCommandExec 255, Movement_0118
     ActorCommandWait
@@ -91,7 +91,7 @@ Movement_0118:
     Move 34, 1
     MoveEnd
 
-Script_11:
+NimbasaCity17_Event_Unused2:
     ActorsPauseAll
     ActorCommandExec 255, Movement_0138
     ActorCommandWait
@@ -104,7 +104,7 @@ Movement_0138:
     Move 57, 1
     MoveEnd
 
-Script_12:
+NimbasaCity17_Event_AddActor:
     ActorsPauseAll
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
@@ -136,7 +136,7 @@ L_0195:
     ActorAdd 0
     VMReturn
 
-Script_2:
+NimbasaCity17_Trigger_CoasterSwitch1:
     ActorsPauseAll
     RollerCoasterCallSwitch 0
     VMCall L_01E7
@@ -144,7 +144,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NimbasaCity17_Trigger_CoasterSwitch2:
     ActorsPauseAll
     RollerCoasterCallSwitch 1
     VMCall L_01E7
@@ -152,7 +152,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+NimbasaCity17_Trigger_CoasterSwitch3:
     ActorsPauseAll
     RollerCoasterCallSwitch 2
     VMCall L_01E7
@@ -160,7 +160,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+NimbasaCity17_Trigger_CoasterSwitch4:
     ActorsPauseAll
     RollerCoasterCallSwitch 3
     VMCall L_01E7
@@ -176,7 +176,7 @@ L_01E7:
     SystemMessageClose
     VMReturn
 
-Script_6:
+NimbasaCity17_Event_CoasterRideIntro:
     ActorsPauseAll
     ActorCommandExec 255, Movement_03B0
     ActorCommandWait
@@ -218,7 +218,7 @@ L_026D:
     ActorMessageClose
     VMReturn
 
-Script_7:
+NimbasaCity17_Event_CoasterTrainerBattles:
     ActorsPauseAll
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8027, 0
@@ -325,7 +325,7 @@ Movement_03D8:
     Move 72, 1
     MoveEnd
 
-Script_8:
+NimbasaCity17_Npc_RichBoy:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -337,7 +337,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+NimbasaCity17_Npc_Lady:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -349,7 +349,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+NimbasaCity17_Npc_GymLeaderFan:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x01cb
     VMStackPushConst 1
@@ -388,7 +388,7 @@ L_049B:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+NimbasaCity17_Npc_Woman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -400,7 +400,7 @@ Script_16:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+NimbasaCity17_Npc_Youngster:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -412,7 +412,7 @@ Script_17:
     ActorsUnpauseAll
     VMHalt
 
-Script_18:
+NimbasaCity17_Npc_Man:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

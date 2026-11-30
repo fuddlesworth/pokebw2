@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/global_2225.h"
 
-    ScriptEntry Script_1
+    ScriptEntry NameRater_Global_NameRater
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
 
-Script_1:
+NameRater_Global_NameRater:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

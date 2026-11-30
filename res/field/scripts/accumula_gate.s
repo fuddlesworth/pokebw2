@@ -1,19 +1,19 @@
 #include "asm/field_script.inc"
 #include "text/script/accumula_gate.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry AccumulaGate_Bg_GateBoard
+    ScriptEntry AccumulaGate_Npc_GateAttendant
+    ScriptEntry AccumulaGate_Npc_LoveImaginingWhat
     ScriptEntriesEnd
 
-Script_1:
+AccumulaGate_Bg_GateBoard:
     ActorsPauseAll
     GimmickGateViewBoard 36
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+AccumulaGate_Npc_GateAttendant:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -25,7 +25,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+AccumulaGate_Npc_LoveImaginingWhat:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

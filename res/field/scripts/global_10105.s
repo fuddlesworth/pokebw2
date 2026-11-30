@@ -3,12 +3,12 @@
 
 // Script plugin 13, from the only plugin whose commands it decodes with
 
-    ScriptEntry Script_1
+    ScriptEntry GlobalTerminal_Global_Receptionist
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
 
-Script_1:
+GlobalTerminal_Global_Receptionist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

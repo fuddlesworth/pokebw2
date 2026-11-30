@@ -3,24 +3,24 @@
 
 // Script plugin 14, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
+    ScriptEntry GiantChasm6_Init_Version
+    ScriptEntry GiantChasm6_Init_SetPosition
+    ScriptEntry GiantChasm6_Trigger_GhetsisKyurem
+    ScriptEntry GiantChasm6_Npc_Ghetsis
+    ScriptEntry GiantChasm6_Npc_N
+    ScriptEntry GiantChasm6_Npc_KyuremBattle
+    ScriptEntry GiantChasm6_Npc_GhetsisCane
+    ScriptEntry GiantChasm6_Npc_HiddenItem
+    ScriptEntry GiantChasm6_Npc_KyuremAfter
+    ScriptEntry GiantChasm6_Trigger_GhetsisBattle
+    ScriptEntry GiantChasm6_Npc_Rival
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
 
-Script_1:
+GiantChasm6_Init_Version:
     GameGetVersion 0x8010
     VMStackPush 0x8010
     VMStackPushConst 23
@@ -39,7 +39,7 @@ L_0075:
 L_0087:
     VMHalt
 
-Script_2:
+GiantChasm6_Init_SetPosition:
     VMStackPush EVENT_WORK_0x4072
     VMStackPushConst 2
     VMStackCmp CMP_EQ
@@ -69,7 +69,7 @@ L_00D9:
 L_0108:
     VMHalt
 
-Script_3:
+GiantChasm6_Trigger_GhetsisKyurem:
     ActorsPauseAll
     EvCameraInit
     EvCameraUnbind
@@ -486,7 +486,7 @@ L_0755:
     VMCall L_08D4
     VMReturn
 
-Script_10:
+GiantChasm6_Trigger_GhetsisBattle:
     ActorsPauseAll
     PlayerGetGPosition 0x8022, 0x8023
     PlayerGetExState 0x8010
@@ -824,7 +824,7 @@ Movement_0CA8:
     Move 35, 1
     MoveEnd
 
-Script_4:
+GiantChasm6_Npc_Ghetsis:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -836,7 +836,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+GiantChasm6_Npc_N:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -849,7 +849,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+GiantChasm6_Npc_Rival:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -861,7 +861,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+GiantChasm6_Npc_KyuremBattle:
     ActorsPauseAll
     PlayerGetExState 0x8010
     VMStackPush 0x8010
@@ -992,7 +992,7 @@ Movement_0EE0:
     Move 191, 1
     MoveEnd
 
-Script_7:
+GiantChasm6_Npc_GhetsisCane:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's the cane Ghetsis was holding.[f000]븁\u0000\nWas he controlling Kyurem with it?"
@@ -1003,7 +1003,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+GiantChasm6_Npc_HiddenItem:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorDelete 7
@@ -1020,7 +1020,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+GiantChasm6_Npc_KyuremAfter:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     PVPlay 646, 0

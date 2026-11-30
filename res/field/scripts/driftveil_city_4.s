@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/driftveil_city_4.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry DriftveilCity4_Npc_Receptionist
+    ScriptEntry DriftveilCity4_Npc_LadyGiveTM
+    ScriptEntry DriftveilCity4_Npc_Gentleman
     ScriptEntriesEnd
 
-Script_1:
+DriftveilCity4_Npc_Receptionist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -18,7 +18,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+DriftveilCity4_Npc_Gentleman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -30,7 +30,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+DriftveilCity4_Npc_LadyGiveTM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

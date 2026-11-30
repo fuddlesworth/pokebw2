@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/nuvema_town_5.h"
 
-    ScriptEntry Script_1
+    ScriptEntry NuvemaTown5_Bg_Empty
     ScriptEntriesEnd
 
-Script_1:
+NuvemaTown5_Bg_Empty:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     WordSetPlayerName 0

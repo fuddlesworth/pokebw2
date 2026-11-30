@@ -1,17 +1,17 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_28.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
+    ScriptEntry CasteliaCity28_Npc_PersonFriskUpstairs
+    ScriptEntry CasteliaCity28_Init_PlaceActors
+    ScriptEntry CasteliaCity28_Trigger_FriskUpstairs
+    ScriptEntry CasteliaCity28_Npc_RichBoy
+    ScriptEntry CasteliaCity28_Npc_Socialite
+    ScriptEntry CasteliaCity28_Npc_WhereFromReally
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
 
-Script_2:
+CasteliaCity28_Init_PlaceActors:
     VMStackPush EVENT_WORK_0x411a
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -25,7 +25,7 @@ L_004B:
 L_0057:
     VMHalt
 
-Script_1:
+CasteliaCity28_Npc_PersonFriskUpstairs:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -136,7 +136,7 @@ L_01DD:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+CasteliaCity28_Trigger_FriskUpstairs:
     ActorsPauseAll
     PlayerGetDirection 0x8021
     ActorCommandExec 0, Movement_03AC
@@ -339,7 +339,7 @@ Movement_0474:
     Move 13, 1
     MoveEnd
 
-Script_4:
+CasteliaCity28_Npc_RichBoy:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -351,7 +351,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+CasteliaCity28_Npc_Socialite:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -363,7 +363,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+CasteliaCity28_Npc_WhereFromReally:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

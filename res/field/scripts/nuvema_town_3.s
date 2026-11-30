@@ -1,16 +1,16 @@
 #include "asm/field_script.inc"
 #include "text/script/nuvema_town_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
+    ScriptEntry NuvemaTown3_Init_Setup
+    ScriptEntry NuvemaTown3_Bg_GameConsole
+    ScriptEntry NuvemaTown3_Bg_FlatScreen
+    ScriptEntry NuvemaTown3_Bg_PC
+    ScriptEntry NuvemaTown3_Bg_Bed
+    ScriptEntry NuvemaTown3_Npc_UnovaDexAward
+    ScriptEntry NuvemaTown3_Npc_NationalDexAward
+    ScriptEntry NuvemaTown3_Npc_Trophy
+    ScriptEntry NuvemaTown3_Npc_Trophy_2
+    ScriptEntry NuvemaTown3_Npc_MultiTrophy
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -18,7 +18,7 @@
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8024, 0
 
-Script_1:
+NuvemaTown3_Init_Setup:
     MemoryLinkCheckFlag 3, 0x8020
     MemoryLinkCheckFlag 4, 0x8021
     MemoryLinkCheckFlag 5, 0x8022
@@ -61,7 +61,7 @@ L_00C2:
 L_00D9:
     VMHalt
 
-Script_2:
+NuvemaTown3_Bg_GameConsole:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a Wii console!\nIt has a Wii Remote!"
@@ -72,7 +72,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NuvemaTown3_Bg_FlatScreen:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a shiny flat-screen television\nthat someone has been polishing..."
@@ -83,7 +83,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+NuvemaTown3_Bg_PC:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "This PC doesn't look like it's\nbeen used in a while..."
@@ -94,7 +94,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+NuvemaTown3_Bg_Bed:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "The sheets on the bed don't have\na single wrinkle."
@@ -105,7 +105,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+NuvemaTown3_Npc_UnovaDexAward:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's an award for completing\nthe Unova Pokédex!"
@@ -116,7 +116,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+NuvemaTown3_Npc_NationalDexAward:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's an award for completing\nthe National Mode Pokédex!"
@@ -127,7 +127,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+NuvemaTown3_Npc_Trophy:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a trophy proving you defeated\nthe Single Master in the Battle Subway!"
@@ -138,7 +138,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+NuvemaTown3_Npc_Trophy_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a trophy proving you defeated\nthe Double Master in the Battle Subway!"
@@ -149,7 +149,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+NuvemaTown3_Npc_MultiTrophy:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a trophy for defeating\nthe Multi Master in the Battle Subway!"

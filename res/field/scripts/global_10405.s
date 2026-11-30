@@ -2,35 +2,35 @@
 #include "text/script/black_city_4.h"
 #include "text/script/global_10405.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
-    ScriptEntry Script_19
-    ScriptEntry Script_20
-    ScriptEntry Script_21
-    ScriptEntry Script_22
+    ScriptEntry Elevator_Global_CasteliaTable1
+    ScriptEntry Elevator_Global_CasteliaTable2
+    ScriptEntry Elevator_Global_CasteliaTable3
+    ScriptEntry Elevator_Global_CasteliaTable4
+    ScriptEntry Elevator_Global_CasteliaTable5
+    ScriptEntry Elevator_Global_CasteliaTable6
+    ScriptEntry Elevator_Global_CasteliaTable7
+    ScriptEntry Elevator_Global_CasteliaMenu1
+    ScriptEntry Elevator_Global_CasteliaMenu2
+    ScriptEntry Elevator_Global_CasteliaMenu3
+    ScriptEntry Elevator_Global_CasteliaMenu4
+    ScriptEntry Elevator_Global_CasteliaMenu5
+    ScriptEntry Elevator_Global_CasteliaMenu6
+    ScriptEntry Elevator_Global_CasteliaMenu7
+    ScriptEntry Elevator_Global_DriftveilTable1
+    ScriptEntry Elevator_Global_DriftveilTable2
+    ScriptEntry Elevator_Global_DriftveilTable3
+    ScriptEntry Elevator_Global_DriftveilTable4
+    ScriptEntry Elevator_Global_DriftveilMenu1
+    ScriptEntry Elevator_Global_DriftveilMenu2
+    ScriptEntry Elevator_Global_DriftveilMenu3
+    ScriptEntry Elevator_Global_DriftveilMenu4
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
 
-Script_15:
+Elevator_Global_DriftveilTable1:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     ElevatorSetTablePtr Data_00A8
@@ -39,7 +39,7 @@ Script_15:
     ActorsUnpauseAll
     VMHalt
 
-Script_19:
+Elevator_Global_DriftveilMenu1:
     ActorsPauseAll
     WorkSetConst 0x8020, 1
     ElevatorSetTablePtr Data_00A8
@@ -76,7 +76,7 @@ Movement_00B2:
     .byte 0xff
     .byte 0xff
 
-Script_16:
+Elevator_Global_DriftveilTable2:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     ElevatorSetTablePtr Data_00FC
@@ -85,7 +85,7 @@ Script_16:
     ActorsUnpauseAll
     VMHalt
 
-Script_20:
+Elevator_Global_DriftveilMenu2:
     ActorsPauseAll
     WorkSetConst 0x8020, 1
     ElevatorSetTablePtr Data_00FC
@@ -128,7 +128,7 @@ Data_00FC:
     .byte 0xff
     .byte 0xff
 
-Script_17:
+Elevator_Global_DriftveilTable3:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     ElevatorSetTablePtr Data_0150
@@ -137,7 +137,7 @@ Script_17:
     ActorsUnpauseAll
     VMHalt
 
-Script_21:
+Elevator_Global_DriftveilMenu3:
     ActorsPauseAll
     WorkSetConst 0x8020, 1
     ElevatorSetTablePtr Data_0150
@@ -180,7 +180,7 @@ Data_0150:
     .byte 0xff
     .byte 0xff
 
-Script_18:
+Elevator_Global_DriftveilTable4:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     ElevatorSetTablePtr Data_01A4
@@ -189,7 +189,7 @@ Script_18:
     ActorsUnpauseAll
     VMHalt
 
-Script_22:
+Elevator_Global_DriftveilMenu4:
     ActorsPauseAll
     WorkSetConst 0x8020, 1
     ElevatorSetTablePtr Data_01A4
@@ -232,7 +232,7 @@ Data_01A4:
     .byte 0xff
     .byte 0xff
 
-Script_1:
+Elevator_Global_CasteliaTable1:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     ElevatorSetTablePtr Data_01F8
@@ -241,7 +241,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+Elevator_Global_CasteliaMenu1:
     ActorsPauseAll
     WorkSetConst 0x8020, 1
     ElevatorSetTablePtr Data_01F8
@@ -284,7 +284,7 @@ Data_01F8:
     .byte 0xff
     .byte 0xff
 
-Script_2:
+Elevator_Global_CasteliaTable2:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     ElevatorSetTablePtr Data_024C
@@ -293,7 +293,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+Elevator_Global_CasteliaMenu2:
     ActorsPauseAll
     WorkSetConst 0x8020, 1
     ElevatorSetTablePtr Data_024C
@@ -326,7 +326,7 @@ Data_024C:
     .byte 0xff
     .byte 0xff
 
-Script_3:
+Elevator_Global_CasteliaTable3:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     ElevatorSetTablePtr Data_0298
@@ -335,7 +335,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+Elevator_Global_CasteliaMenu3:
     ActorsPauseAll
     WorkSetConst 0x8020, 1
     ElevatorSetTablePtr Data_0298
@@ -362,7 +362,7 @@ Data_0298:
     .byte 0xff
     .byte 0xff
 
-Script_4:
+Elevator_Global_CasteliaTable4:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     ElevatorSetTablePtr Data_02E4
@@ -371,7 +371,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+Elevator_Global_CasteliaMenu4:
     ActorsPauseAll
     WorkSetConst 0x8020, 1
     ElevatorSetTablePtr Data_02E4
@@ -398,7 +398,7 @@ Data_02E4:
     .byte 0xff
     .byte 0xff
 
-Script_5:
+Elevator_Global_CasteliaTable5:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     ElevatorSetTablePtr Data_0330
@@ -407,7 +407,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+Elevator_Global_CasteliaMenu5:
     ActorsPauseAll
     WorkSetConst 0x8020, 1
     ElevatorSetTablePtr Data_0330
@@ -447,7 +447,7 @@ Data_0330:
     .byte 0xff
     .byte 0xff
 
-Script_6:
+Elevator_Global_CasteliaTable6:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     ElevatorSetTablePtr Data_0384
@@ -456,7 +456,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+Elevator_Global_CasteliaMenu6:
     ActorsPauseAll
     WorkSetConst 0x8020, 1
     ElevatorSetTablePtr Data_0384
@@ -489,7 +489,7 @@ Data_0384:
     .byte 0xff
     .byte 0xff
 
-Script_7:
+Elevator_Global_CasteliaTable7:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     ElevatorSetTablePtr Data_03D0
@@ -498,7 +498,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+Elevator_Global_CasteliaMenu7:
     ActorsPauseAll
     WorkSetConst 0x8020, 1
     ElevatorSetTablePtr Data_03D0

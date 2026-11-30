@@ -1,7 +1,7 @@
 #include "asm/field_script.inc"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry VictoryRoad18_Init_Setup
+    ScriptEntry VictoryRoad18_Init_Load
     ScriptEntriesEnd
 
 L_000A:
@@ -24,11 +24,11 @@ L_0045:
 L_005D:
     VMReturn
 
-Script_1:
+VictoryRoad18_Init_Setup:
     VMCall L_000A
     VMHalt
 
-Script_2:
+VictoryRoad18_Init_Load:
     VMCall L_000A
     VMHalt
     .balign 4, 0

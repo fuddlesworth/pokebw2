@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/aspertia_city_6.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry AspertiaCity6_Npc_NurseryAide
+    ScriptEntry AspertiaCity6_Npc_HeyPokemonWhoa
     ScriptEntriesEnd
 
-Script_1:
+AspertiaCity6_Npc_NurseryAide:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0961
     VMStackPushConst 1
@@ -32,7 +32,7 @@ L_004D:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+AspertiaCity6_Npc_HeyPokemonWhoa:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0961
     VMStackPushConst 1

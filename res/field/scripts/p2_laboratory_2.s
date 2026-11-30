@@ -1,14 +1,14 @@
 #include "asm/field_script.inc"
 #include "text/script/p2_laboratory_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry P2Laboratory2_Npc_ScientistDudley
+    ScriptEntry P2Laboratory2_Bg_Memo
+    ScriptEntry P2Laboratory2_Init_ResetFlags
+    ScriptEntry P2Laboratory2_Init_BattleScientist
+    ScriptEntry P2Laboratory2_Init_SetPosition
     ScriptEntriesEnd
 
-Script_3:
+P2Laboratory2_Init_ResetFlags:
     FlagReset EVENT_FLAG_0x0290
     VMStackPush EVENT_WORK_0x408f
     VMStackPushConst 0
@@ -32,7 +32,7 @@ L_0060:
 L_0066:
     VMHalt
 
-Script_5:
+P2Laboratory2_Init_SetPosition:
     VMStackPush EVENT_WORK_0x408f
     VMStackPushConst 2
     VMStackCmp CMP_EQ
@@ -42,7 +42,7 @@ Script_5:
 L_0087:
     VMHalt
 
-Script_4:
+P2Laboratory2_Init_BattleScientist:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x408f, 2
     VMCall L_012A
@@ -55,7 +55,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+P2Laboratory2_Npc_ScientistDudley:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -226,7 +226,7 @@ L_0353:
     ActorSetGPosition 255, 6, 0, 6, 0
     VMReturn
 
-Script_2:
+P2Laboratory2_Bg_Memo:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "There is a memo stuck to the\nside of the monitor.[f000]븁\u0000\nRead it?"

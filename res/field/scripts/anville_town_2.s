@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/anville_town_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry AnvilleTown2_Npc_NurseryAideTrains
+    ScriptEntry AnvilleTown2_Npc_Lass
+    ScriptEntry AnvilleTown2_Npc_PokemonCryTulaaa
     ScriptEntriesEnd
 
-Script_1:
+AnvilleTown2_Npc_NurseryAideTrains:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -18,7 +18,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+AnvilleTown2_Npc_Lass:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -30,7 +30,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+AnvilleTown2_Npc_PokemonCryTulaaa:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

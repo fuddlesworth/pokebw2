@@ -1,9 +1,9 @@
 #include "asm/field_script.inc"
 
-    ScriptEntry Script_1
+    ScriptEntry ReversalMountain6_Init_SetRivalValue
     ScriptEntriesEnd
 
-Script_1:
+ReversalMountain6_Init_SetRivalValue:
     VMStackPushFlag EVENT_FLAG_0x0966
     VMStackPushConst 1
     VMStackCmp CMP_EQ

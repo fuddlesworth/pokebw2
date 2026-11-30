@@ -1,20 +1,20 @@
 #include "asm/field_script.inc"
 #include "text/script/victory_road_22.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry VictoryRoad22_Init_Setup
+    ScriptEntry VictoryRoad22_Trigger_FleeingPokemon
+    ScriptEntry VictoryRoad22_Init_Position
+    ScriptEntry VictoryRoad22_Npc_BlockingPokemon
+    ScriptEntry VictoryRoad22_Trigger_FleeingPokemon_2
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+VictoryRoad22_Init_Setup:
     VMHalt
 
-Script_3:
+VictoryRoad22_Init_Position:
     VMStackPush EVENT_WORK_0x4123
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -32,7 +32,7 @@ L_004F:
 L_006E:
     VMHalt
 
-Script_2:
+VictoryRoad22_Trigger_FleeingPokemon:
     ActorsPauseAll
     ActorCommandExec 255, Movement_012C
     ActorCommandWait
@@ -54,7 +54,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+VictoryRoad22_Trigger_FleeingPokemon_2:
     ActorsPauseAll
     PVPlay 571, 0
     // "Kwaaaaan!"
@@ -88,7 +88,7 @@ Movement_012C:
     Move 35, 1
     MoveEnd
 
-Script_4:
+VictoryRoad22_Npc_BlockingPokemon:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

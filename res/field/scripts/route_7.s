@@ -1,19 +1,19 @@
 #include "asm/field_script.inc"
 #include "text/script/route_7.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
+    ScriptEntry Route7_Sign_Route7
+    ScriptEntry Route7_Sign_CelestialTower
+    ScriptEntry Route7_Sign_TrainerTips
+    ScriptEntry Route7_Init_Reset
+    ScriptEntry Route7_Trigger_Xtransceiver
+    ScriptEntry Route7_Npc_BattleGirl
     ScriptEntriesEnd
 
-Script_4:
+Route7_Init_Reset:
     FlagReset EVENT_FLAG_0x0198
     VMHalt
 
-Script_1:
+Route7_Sign_Route7:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -24,7 +24,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route7_Sign_CelestialTower:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -35,7 +35,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+Route7_Sign_TrainerTips:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -47,7 +47,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+Route7_Npc_BattleGirl:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -59,7 +59,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+Route7_Trigger_Xtransceiver:
     ActorsPauseAll
     MEPlay SEQ_ME_CALL
     // "The Xtransceiver is ringing."

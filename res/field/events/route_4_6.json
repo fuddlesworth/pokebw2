@@ -45,7 +45,7 @@
             "model": "OBJ_CODE_110",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x047f",
+            "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_4_6_WIDE_LENS",
             "script": 7051,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],

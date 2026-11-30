@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/driftveil_city_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry DriftveilCity3_Npc_Receptionist
+    ScriptEntry DriftveilCity3_Npc_ArtistPokedexShellBell
+    ScriptEntry DriftveilCity3_Npc_ScientistF
+    ScriptEntry DriftveilCity3_Npc_Breeder
     ScriptEntriesEnd
 
-Script_1:
+DriftveilCity3_Npc_Receptionist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -19,7 +19,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+DriftveilCity3_Npc_ScientistF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -31,7 +31,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+DriftveilCity3_Npc_Breeder:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -43,7 +43,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+DriftveilCity3_Npc_ArtistPokedexShellBell:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     PokemonDexGetCount 0, 0x8020

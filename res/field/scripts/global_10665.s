@@ -3,9 +3,9 @@
 
 // Script plugin 7, from the only plugin whose commands it decodes with
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry WorldTournamentMatch_Global_WarpOut
+    ScriptEntry WorldTournamentMatch_Global_CameraIntro
+    ScriptEntry WorldTournamentMatch_Global_Announcer
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -21,7 +21,7 @@
     WorkSetConst 0x802b, 0
     WorkSetConst 0x802c, 0
 
-Script_1:
+WorldTournamentMatch_Global_WarpOut:
     ActorsPauseAll
     VMCall L_0256
     VMStackPush 0x8027
@@ -98,7 +98,7 @@ L_0168:
 L_0185:
     VMReturn
 
-Script_2:
+WorldTournamentMatch_Global_CameraIntro:
     ActorsPauseAll
     WorldTournament_Create
     SetTournament 4
@@ -119,7 +119,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+WorldTournamentMatch_Global_Announcer:
     ActorsPauseAll
     WorldTournament_Create
     SetTournament 4

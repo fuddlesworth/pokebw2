@@ -3,49 +3,49 @@
 
 // Script plugin 14, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
-    ScriptEntry Script_19
-    ScriptEntry Script_20
-    ScriptEntry Script_21
-    ScriptEntry Script_22
-    ScriptEntry Script_23
-    ScriptEntry Script_24
-    ScriptEntry Script_25
-    ScriptEntry Script_26
-    ScriptEntry Script_27
-    ScriptEntry Script_28
-    ScriptEntry Script_29
-    ScriptEntry Script_30
-    ScriptEntry Script_31
-    ScriptEntry Script_32
-    ScriptEntry Script_33
+    ScriptEntry AspertiaCity_Npc_BiancaWaiting
+    ScriptEntry AspertiaCity_Trigger_BiancaStop1
+    ScriptEntry AspertiaCity_Trigger_BiancaStop2
+    ScriptEntry AspertiaCity_Init_RunningShoesFromMom
+    ScriptEntry AspertiaCity_Init_Setup
+    ScriptEntry AspertiaCity_Init_PlaceActors
+    ScriptEntry AspertiaCity_Npc_BiancaCGear
+    ScriptEntry AspertiaCity_Trigger_BiancaBattle
+    ScriptEntry AspertiaCity_Npc_MomBonVoyage
+    ScriptEntry AspertiaCity_Npc_TwinsSisterGetAlong
+    ScriptEntry AspertiaCity_Npc_YoungsterTrainersSchool
+    ScriptEntry AspertiaCity_Npc_ArtistRoute19View
+    ScriptEntry AspertiaCity_Npc_BackersScience
+    ScriptEntry AspertiaCity_Sign_AspertiaCity
+    ScriptEntry AspertiaCity_Sign_House
+    ScriptEntry AspertiaCity_Sign_AspertiaCityOutlook
+    ScriptEntry AspertiaCity_Sign_TrainersSchoolGym
+    ScriptEntry AspertiaCity_Trigger_BiancaIntro
+    ScriptEntry AspertiaCity_Trigger_BiancaPokemonCenter
+    ScriptEntry AspertiaCity_Trigger_BiancaTrainersSchool
+    ScriptEntry AspertiaCity_Trigger_BiancaRoute19
+    ScriptEntry AspertiaCity_Trigger_BiancaOutlook
+    ScriptEntry AspertiaCity_Init_BiancaCherenReunion
+    ScriptEntry AspertiaCity_Npc_CherenBianca
+    ScriptEntry AspertiaCity_Init_SisterPurrloin
+    ScriptEntry AspertiaCity_Npc_PokefanMJourneys
+    ScriptEntry AspertiaCity_Npc_PersonWildPokemon
+    ScriptEntry AspertiaCity_Npc_PersonMom
+    ScriptEntry AspertiaCity_Event_NewActor
+    ScriptEntry AspertiaCity_Event_AureaSeasons
+    ScriptEntry AspertiaCity_Npc_LassGymLeaderCheren
+    ScriptEntry AspertiaCity_Event_AspertiaCutscene
+    ScriptEntry AspertiaCity_Trigger_BiancaPokedex
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
 
-Script_5:
+AspertiaCity_Init_Setup:
     VMHalt
 
-Script_6:
+AspertiaCity_Init_PlaceActors:
     VMStackPush EVENT_WORK_0x40a1
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -106,7 +106,7 @@ L_018E:
 L_01B9:
     VMHalt
 
-Script_22:
+AspertiaCity_Trigger_BiancaOutlook:
     ActorsPauseAll
     ActorCommandExec 254, Movement_1F14
     ActorCommandWait
@@ -145,7 +145,7 @@ L_0255:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+AspertiaCity_Npc_BiancaWaiting:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -181,7 +181,7 @@ L_02D1:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+AspertiaCity_Npc_BiancaCGear:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40a1
     VMStackPushConst 2
@@ -524,7 +524,7 @@ L_078E:
     WorkSetConst 0x8026, 0
     VMReturn
 
-Script_24:
+AspertiaCity_Npc_CherenBianca:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -536,7 +536,7 @@ Script_24:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+AspertiaCity_Npc_MomBonVoyage:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x4030
     VMStackPushConst 0
@@ -567,7 +567,7 @@ L_07FB:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+AspertiaCity_Npc_TwinsSisterGetAlong:
     ActorsPauseAll
     WordSetLoadRivalName 1
     SEPlay SEQ_SE_MESSAGE
@@ -580,7 +580,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+AspertiaCity_Trigger_BiancaStop1:
     ActorsPauseAll
     ActorCommandExec 0, Movement_1F14
     ActorCommandWait
@@ -600,7 +600,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+AspertiaCity_Trigger_BiancaStop2:
     ActorsPauseAll
     ActorCommandExec 0, Movement_1F14
     ActorCommandWait
@@ -620,7 +620,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_33:
+AspertiaCity_Trigger_BiancaPokedex:
     ActorsPauseAll
     PlayerGetGPosition 0x8021, 0x8022
     ActorWalkRoute 0, 0x8021, 716, 0, 8, 0
@@ -745,7 +745,7 @@ L_0A50:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+AspertiaCity_Trigger_BiancaBattle:
     ActorsPauseAll
     ActorCommandExec 0, Movement_1F14
     ActorCommandWait
@@ -982,7 +982,7 @@ Movement_0E90:
     Move 168, 6
     MoveEnd
 
-Script_4:
+AspertiaCity_Init_RunningShoesFromMom:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x4030
     VMStackPushConst 0
@@ -1111,7 +1111,7 @@ L_109A:
     ActorsUnpauseAll
     VMHalt
 
-Script_23:
+AspertiaCity_Init_BiancaCherenReunion:
     ActorsPauseAll
     // "Bianca: Heeey![f000]븁\u0000"
     // "Bianca: Yoo-hoo![f000]븁\u0000"
@@ -1390,7 +1390,7 @@ Movement_1550:
     Move 42, 4
     MoveEnd
 
-Script_18:
+AspertiaCity_Trigger_BiancaIntro:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
@@ -1496,7 +1496,7 @@ L_16B6:
     ActorsUnpauseAll
     VMHalt
 
-Script_19:
+AspertiaCity_Trigger_BiancaPokemonCenter:
     ActorsPauseAll
     VMCall L_17B9
     WordSetLoadRivalName 1
@@ -1508,7 +1508,7 @@ Script_19:
     ActorsUnpauseAll
     VMHalt
 
-Script_20:
+AspertiaCity_Trigger_BiancaTrainersSchool:
     ActorsPauseAll
     VMCall L_17B9
     WordSetLoadRivalName 1
@@ -1520,7 +1520,7 @@ Script_20:
     ActorsUnpauseAll
     VMHalt
 
-Script_21:
+AspertiaCity_Trigger_BiancaRoute19:
     ActorsPauseAll
     VMCall L_17B9
     WordSetLoadRivalName 1
@@ -1586,7 +1586,7 @@ L_186F:
     ActorPairSetMoveEnable 0
     VMReturn
 
-Script_11:
+AspertiaCity_Npc_YoungsterTrainersSchool:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40a8
     VMStackPushConst 1
@@ -1613,7 +1613,7 @@ L_18C4:
     ActorsUnpauseAll
     VMHalt
 
-Script_31:
+AspertiaCity_Npc_LassGymLeaderCheren:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40a8
     VMStackPushConst 1
@@ -1640,7 +1640,7 @@ L_190D:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+AspertiaCity_Npc_ArtistRoute19View:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1652,7 +1652,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+AspertiaCity_Npc_BackersScience:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1664,7 +1664,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_26:
+AspertiaCity_Npc_PokefanMJourneys:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1676,7 +1676,7 @@ Script_26:
     ActorsUnpauseAll
     VMHalt
 
-Script_27:
+AspertiaCity_Npc_PersonWildPokemon:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1688,7 +1688,7 @@ Script_27:
     ActorsUnpauseAll
     VMHalt
 
-Script_28:
+AspertiaCity_Npc_PersonMom:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1700,7 +1700,7 @@ Script_28:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+AspertiaCity_Sign_AspertiaCity:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -1711,7 +1711,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+AspertiaCity_Sign_House:
     ActorsPauseAll
     WordSetPlayerName 0
     FunfestMissionBroadcast 17, 0
@@ -1723,7 +1723,7 @@ Script_15:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+AspertiaCity_Sign_AspertiaCityOutlook:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -1734,7 +1734,7 @@ Script_16:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+AspertiaCity_Sign_TrainersSchoolGym:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40a8
     VMStackPushConst 1
@@ -1759,7 +1759,7 @@ L_1A2F:
     ActorsUnpauseAll
     VMHalt
 
-Script_25:
+AspertiaCity_Init_SisterPurrloin:
     ActorsPauseAll
     ActorCommandExec 255, Movement_1EE4
     ActorCommandWait
@@ -1811,14 +1811,14 @@ Script_25:
     ActorsUnpauseAll
     VMHalt
 
-Script_29:
+AspertiaCity_Event_NewActor:
     ActorsPauseAll
     ActorNew 45, 763, 3, 251, 357, 0
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_30:
+AspertiaCity_Event_AureaSeasons:
     ActorsPauseAll
     StartAspertiaSeasonAnimations
     ActorCommandExec 251, Movement_1E38
@@ -1858,7 +1858,7 @@ Script_30:
     ActorsUnpauseAll
     VMHalt
 
-Script_32:
+AspertiaCity_Event_AspertiaCutscene:
     ActorsPauseAll
     LoadAspertiaBG3Picture
     ActorDelete 4

@@ -1,14 +1,14 @@
 #include "asm/field_script.inc"
 #include "text/script/giant_chasm_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
+    ScriptEntry GiantChasm2_Init_Setup
+    ScriptEntry GiantChasm2_Init_SetPosition
+    ScriptEntry GiantChasm2_Npc_PlasmaGruntWait
+    ScriptEntry GiantChasm2_Npc_PlasmaGruntThanks
+    ScriptEntry GiantChasm2_Npc_PlasmaGruntWatch
+    ScriptEntry GiantChasm2_Npc_PlasmaGruntBlock
+    ScriptEntry GiantChasm2_Trigger_ExPlasmaScene
+    ScriptEntry GiantChasm2_Init_Setup2
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -29,18 +29,18 @@ L_005D:
 L_0067:
     VMReturn
 
-Script_1:
+GiantChasm2_Init_Setup:
     VMCall L_003A
     VMHalt
 
-Script_8:
+GiantChasm2_Init_Setup2:
     VMCall L_003A
     VMHalt
 
-Script_2:
+GiantChasm2_Init_SetPosition:
     VMHalt
 
-Script_7:
+GiantChasm2_Trigger_ExPlasmaScene:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
@@ -127,7 +127,7 @@ Script_7:
     Move 33, 1
     MoveEnd
 
-Script_3:
+GiantChasm2_Npc_PlasmaGruntWait:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "How long does “wait until everyone\nelse arrives\" mean, exactly?[f000]븁\u0000"
@@ -141,7 +141,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+GiantChasm2_Npc_PlasmaGruntThanks:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -153,7 +153,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+GiantChasm2_Npc_PlasmaGruntWatch:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "We're standing watch here\nso our allies don't go AWOL!"
@@ -164,7 +164,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+GiantChasm2_Npc_PlasmaGruntBlock:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "None shall pass!\nSages' orders!"

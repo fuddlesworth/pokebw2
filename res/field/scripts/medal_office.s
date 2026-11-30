@@ -1,20 +1,20 @@
 #include "asm/field_script.inc"
 #include "text/script/medal_office.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
+    ScriptEntry MedalOffice_Init_FirstMedalCeremony
+    ScriptEntry MedalOffice_Init_AllMedalsCeremony
+    ScriptEntry MedalOffice_Npc_MedalBoxClerk
+    ScriptEntry MedalOffice_Npc_JanitorHelp
+    ScriptEntry MedalOffice_Npc_Gentleman
+    ScriptEntry MedalOffice_Bg_WelcomeBoard
+    ScriptEntry MedalOffice_Bg_ResultsGraph
+    ScriptEntry MedalOffice_Bg_MedalWall
+    ScriptEntry MedalOffice_Npc_Harlequin
+    ScriptEntry MedalOffice_Npc_MedalLegend
+    ScriptEntry MedalOffice_Init_PlaceNpcs
     ScriptEntriesEnd
 
-Script_11:
+MedalOffice_Init_PlaceNpcs:
     VMStackPush EVENT_WORK_0x409e
     VMStackPushConst 5
     VMStackCmp CMP_EQ
@@ -24,7 +24,7 @@ Script_11:
 L_004D:
     VMHalt
 
-Script_1:
+MedalOffice_Init_FirstMedalCeremony:
     ActorsPauseAll
     FlagReset EVENT_FLAG_0x03f6
     WordSetPlayerName 0
@@ -103,7 +103,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+MedalOffice_Init_AllMedalsCeremony:
     ActorsPauseAll
     FlagReset EVENT_FLAG_0x03f6
     ActorCommandExec 1, Movement_03A8
@@ -233,7 +233,7 @@ Movement_03E8:
     Move 13, 1
     MoveEnd
 
-Script_10:
+MedalOffice_Npc_MedalLegend:
     ActorsPauseAll
     WordSetPlayerName 0
     VMStackPush EVENT_WORK_0x409e
@@ -261,7 +261,7 @@ L_0442:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+MedalOffice_Npc_MedalBoxClerk:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -323,7 +323,7 @@ L_0512:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+MedalOffice_Npc_JanitorHelp:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -408,7 +408,7 @@ L_065D:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+MedalOffice_Npc_Gentleman:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x409e
     VMStackPushConst 1
@@ -452,7 +452,7 @@ L_06F2:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+MedalOffice_Bg_WelcomeBoard:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Welcome to the Medal Office."
@@ -463,7 +463,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+MedalOffice_Bg_ResultsGraph:
     ActorsPauseAll
     WordSetPlayerName 0
     WorkSetConst 0x8026, 0
@@ -483,7 +483,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+MedalOffice_Bg_MedalWall:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Many types of Medals\nare on the wall."
@@ -494,7 +494,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+MedalOffice_Npc_Harlequin:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

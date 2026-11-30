@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/route_4_6.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry Route4_6_Npc_Artist
+    ScriptEntry Route4_6_Npc_PokemonCry
     ScriptEntriesEnd
 
-Script_1:
+Route4_6_Npc_Artist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -17,7 +17,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route4_6_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

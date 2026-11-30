@@ -1,7 +1,7 @@
 #include "asm/field_script.inc"
 
-    ScriptEntry Script_1
+    ScriptEntry CasteliaSewers2_Event_Placeholder
     ScriptEntriesEnd
 
-Script_1:
+CasteliaSewers2_Event_Placeholder:
     VMHalt

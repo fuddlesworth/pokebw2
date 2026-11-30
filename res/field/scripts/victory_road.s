@@ -3,20 +3,20 @@
 
 // Script plugin 11, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
+    ScriptEntry VictoryRoad_Init_BadgeCheck
+    ScriptEntry VictoryRoad_Trigger_BasicBadge
+    ScriptEntry VictoryRoad_Trigger_ToxicBadge
+    ScriptEntry VictoryRoad_Trigger_InsectBadge
+    ScriptEntry VictoryRoad_Trigger_BoltBadge
+    ScriptEntry VictoryRoad_Trigger_QuakeBadge
+    ScriptEntry VictoryRoad_Trigger_JetBadge
+    ScriptEntry VictoryRoad_Trigger_LegendBadge
+    ScriptEntry VictoryRoad_Trigger_WaveBadge
+    ScriptEntry VictoryRoad_Trigger_Arrival
+    ScriptEntry VictoryRoad_Trigger_NEncounter
+    ScriptEntry VictoryRoad_Sign_BadgeCheck
+    ScriptEntry VictoryRoad_Sign_PokemonLeague
+    ScriptEntry VictoryRoad_Init_Load
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -39,7 +39,7 @@ L_0083:
     WorkSetConst 0x8023, 0
     VMReturn
 
-Script_1:
+VictoryRoad_Init_BadgeCheck:
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8025, 1
@@ -208,11 +208,11 @@ L_02F6:
     VMCall L_004C
     VMHalt
 
-Script_14:
+VictoryRoad_Init_Load:
     VMCall L_004C
     VMHalt
 
-Script_2:
+VictoryRoad_Trigger_BasicBadge:
     ActorsPauseAll
     PlayCheck 0
     // "Basic Badge confirmed!"
@@ -224,7 +224,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+VictoryRoad_Trigger_ToxicBadge:
     ActorsPauseAll
     PlayCheck 1
     // "Toxic Badge confirmed!"
@@ -236,7 +236,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+VictoryRoad_Trigger_InsectBadge:
     ActorsPauseAll
     PlayCheck 2
     // "Insect Badge confirmed!"
@@ -248,7 +248,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+VictoryRoad_Trigger_BoltBadge:
     ActorsPauseAll
     PlayCheck 3
     // "Bolt Badge confirmed!"
@@ -260,7 +260,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+VictoryRoad_Trigger_QuakeBadge:
     ActorsPauseAll
     PlayCheck 4
     // "Quake Badge confirmed!"
@@ -272,7 +272,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+VictoryRoad_Trigger_JetBadge:
     ActorsPauseAll
     PlayCheck 5
     // "Jet Badge confirmed!"
@@ -284,7 +284,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+VictoryRoad_Trigger_LegendBadge:
     ActorsPauseAll
     PlayCheck 6
     // "Legend Badge confirmed!"
@@ -296,7 +296,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+VictoryRoad_Trigger_WaveBadge:
     ActorsPauseAll
     PlayCheck 7
     // "Wave Badge confirmed!"
@@ -308,7 +308,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+VictoryRoad_Trigger_Arrival:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x4000
     VMStackPushConst 1
@@ -362,7 +362,7 @@ L_049E:
     EvCameraEnd
     VMReturn
 
-Script_11:
+VictoryRoad_Trigger_NEncounter:
     ActorsPauseAll
     ActorCommandExec 255, Movement_06C4
     ActorCommandWait
@@ -512,7 +512,7 @@ Movement_06EC:
     Move 33, 1
     MoveEnd
 
-Script_12:
+VictoryRoad_Sign_BadgeCheck:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -523,7 +523,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+VictoryRoad_Sign_PokemonLeague:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE

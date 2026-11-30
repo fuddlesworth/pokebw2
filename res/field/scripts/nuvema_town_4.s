@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/nuvema_town_4.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry NuvemaTown4_Npc_BiancaDad
+    ScriptEntry NuvemaTown4_Npc_BiancaMom
     ScriptEntriesEnd
 
-Script_1:
+NuvemaTown4_Npc_BiancaDad:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -17,7 +17,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+NuvemaTown4_Npc_BiancaMom:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

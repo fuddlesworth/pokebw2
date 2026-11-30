@@ -3,13 +3,13 @@
 
 // Script plugin 13, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry PokemonLeague11_Npc_Model77A
+    ScriptEntry PokemonLeague11_Npc_Model77B
+    ScriptEntry PokemonLeague11_Npc_AceTrainerF
+    ScriptEntry PokemonLeague11_Npc_Veteran
     ScriptEntriesEnd
 
-Script_1:
+PokemonLeague11_Npc_Model77A:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -24,7 +24,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+PokemonLeague11_Npc_Model77B:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -39,7 +39,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+PokemonLeague11_Npc_Veteran:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -51,7 +51,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+PokemonLeague11_Npc_AceTrainerF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

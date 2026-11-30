@@ -1,14 +1,14 @@
 #include "asm/field_script.inc"
 #include "text/script/reversal_mountain_7.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry ReversalMountain7_Trigger_BiancaUndella
+    ScriptEntry ReversalMountain7_Npc_Model249
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+ReversalMountain7_Trigger_BiancaUndella:
     ActorsPauseAll
     WordSetPlayerName 0
     VMCall L_0138
@@ -74,7 +74,7 @@ L_0116:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+ReversalMountain7_Npc_Model249:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/floccesy_town_5.h"
 
-    ScriptEntry Script_1
+    ScriptEntry FloccesyTown5_Event_SageMeeting
     ScriptEntriesEnd
 
-Script_1:
+FloccesyTown5_Event_SageMeeting:
     ActorsPauseAll
     EvCameraInit
     EvCameraUnbind

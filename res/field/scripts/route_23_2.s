@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/route_23_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry Route23_2_Npc_AceTrainerFHeal
+    ScriptEntry Route23_2_Npc_PokemonCryA
+    ScriptEntry Route23_2_Npc_PokemonCryB
     ScriptEntriesEnd
 
-Script_1:
+Route23_2_Npc_AceTrainerFHeal:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -70,7 +70,7 @@ L_00EF:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route23_2_Npc_PokemonCryA:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -84,7 +84,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+Route23_2_Npc_PokemonCryB:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

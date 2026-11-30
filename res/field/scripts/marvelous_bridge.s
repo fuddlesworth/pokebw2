@@ -1,20 +1,20 @@
 #include "asm/field_script.inc"
 #include "text/script/marvelous_bridge.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
+    ScriptEntry MarvelousBridge_Init_Setup
+    ScriptEntry MarvelousBridge_Npc_MagikarpSeller
+    ScriptEntry MarvelousBridge_Npc_ThirstyBackersM
+    ScriptEntry MarvelousBridge_Trigger_CresseliaAppears
+    ScriptEntry MarvelousBridge_Npc_CresseliaBattle
+    ScriptEntry MarvelousBridge_Init_RemoveNpc
+    ScriptEntry MarvelousBridge_Npc_BackersM
+    ScriptEntry MarvelousBridge_Trigger_RemoveBackersM
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+MarvelousBridge_Init_Setup:
     VMStackPushFlag EVENT_FLAG_0x0381
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -46,7 +46,7 @@ L_0061:
 L_00A9:
     VMHalt
 
-Script_6:
+MarvelousBridge_Init_RemoveNpc:
     VMStackPushFlag EVENT_FLAG_0x0403
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -105,7 +105,7 @@ L_016D:
     WorkSetConst EVENT_WORK_0x414f, 0
     VMReturn
 
-Script_2:
+MarvelousBridge_Npc_MagikarpSeller:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x00fa
     VMStackPushConst 0
@@ -218,7 +218,7 @@ L_02F7:
 L_0309:
     VMReturn
 
-Script_3:
+MarvelousBridge_Npc_ThirstyBackersM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -317,7 +317,7 @@ Movement_0440:
     Move 3, 1
     MoveEnd
 
-Script_4:
+MarvelousBridge_Trigger_CresseliaAppears:
     ActorsPauseAll
     // "The Lunar Wing started shining!\nDo you want to hold it up high?"
     SystemMessage MarvelousBridge_Text_LunarWingStartedShining, 2
@@ -362,7 +362,7 @@ L_04F8:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+MarvelousBridge_Npc_CresseliaBattle:
     ActorsPauseAll
     FlagSet EVENT_FLAG_0x01e8
     WorkSetConst EVENT_WORK_0x400a, 1
@@ -445,7 +445,7 @@ Movement_05E4:
     Move 154, 1
     MoveEnd
 
-Script_8:
+MarvelousBridge_Trigger_RemoveBackersM:
     ActorsPauseAll
     ActorCommandExec 3, Movement_062C
     ActorCommandWait
@@ -497,7 +497,7 @@ Movement_0694:
     Move 75, 1
     MoveEnd
 
-Script_7:
+MarvelousBridge_Npc_BackersM:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x01e8
     VMStackPushConst 1

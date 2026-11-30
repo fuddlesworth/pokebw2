@@ -3,17 +3,17 @@
 
 // Script plugin 16, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
+    ScriptEntry CasteliaCity22_Npc_Meloetta
+    ScriptEntry CasteliaCity22_Npc_WaiterChat
+    ScriptEntry CasteliaCity22_Npc_ClerkTired
+    ScriptEntry CasteliaCity22_Npc_PersonGuitar
+    ScriptEntry CasteliaCity22_Npc_VeteranFunfest
+    ScriptEntry CasteliaCity22_Trigger_VeteranFunfest
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
 
-Script_1:
+CasteliaCity22_Npc_Meloetta:
     ActorsPauseAll
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
@@ -310,7 +310,7 @@ Movement_0488:
     Move 75, 1
     MoveEnd
 
-Script_2:
+CasteliaCity22_Npc_WaiterChat:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -338,7 +338,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+CasteliaCity22_Npc_ClerkTired:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -350,7 +350,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+CasteliaCity22_Npc_PersonGuitar:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -362,7 +362,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+CasteliaCity22_Npc_VeteranFunfest:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x00db
     VMStackPushConst 0
@@ -414,7 +414,7 @@ L_05D5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+CasteliaCity22_Trigger_VeteranFunfest:
     ActorsPauseAll
     PlayerGetGPosition 0x8020, 0x8021
     WorkCmpConst 0x8020, 4

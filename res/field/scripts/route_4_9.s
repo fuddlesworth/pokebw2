@@ -1,7 +1,7 @@
 #include "asm/field_script.inc"
 #include "text/script/route_4_9.h"
 
-    ScriptEntry Script_1
+    ScriptEntry Route4_9_Npc_CryMimic
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -15,7 +15,7 @@
     WorkSetConst 0x8029, 0
     WorkSetConst 0x802a, 0
 
-Script_1:
+Route4_9_Npc_CryMimic:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

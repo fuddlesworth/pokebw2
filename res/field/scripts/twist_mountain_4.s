@@ -1,9 +1,9 @@
 #include "asm/field_script.inc"
 
-    ScriptEntry Script_1
+    ScriptEntry TwistMountain4_Init_SeasonFlags
     ScriptEntriesEnd
 
-Script_1:
+TwistMountain4_Init_SeasonFlags:
     FlagSet EVENT_FLAG_0x02b2
     WorkSetConst 0x8020, 0
     RTCGetSeason 0x8020

@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/twist_mountain.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry TwistMountain_Sign_Mountain
+    ScriptEntry TwistMountain_Npc_Marshal
+    ScriptEntry TwistMountain_Trigger_Marshal
     ScriptEntriesEnd
 
-Script_1:
+TwistMountain_Sign_Mountain:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -17,7 +17,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+TwistMountain_Npc_Marshal:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 0
@@ -102,7 +102,7 @@ L_0152:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+TwistMountain_Trigger_Marshal:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 0

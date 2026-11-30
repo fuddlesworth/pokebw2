@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/nature_preserve.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry NaturePreserve_Npc_HaxorusBattle
+    ScriptEntry NaturePreserve_Npc_PilotReturn
+    ScriptEntry NaturePreserve_Event_FadeIn
     ScriptEntriesEnd
 
-Script_3:
+NaturePreserve_Event_FadeIn:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait
@@ -15,7 +15,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+NaturePreserve_Npc_HaxorusBattle:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     SEPlay SEQ_SE_MESSAGE
@@ -72,7 +72,7 @@ L_00D1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+NaturePreserve_Npc_PilotReturn:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

@@ -1,16 +1,16 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_26.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry CasteliaCity26_Npc_ScientistPokedexCount
+    ScriptEntry CasteliaCity26_Npc_ClerkM
+    ScriptEntry CasteliaCity26_Npc_ClerkMDontThink
+    ScriptEntry CasteliaCity26_Npc_WhatKindsAbilities
+    ScriptEntry CasteliaCity26_Npc_PatratsAbilityRun
+    ScriptEntry CasteliaCity26_Npc_Artist
+    ScriptEntry CasteliaCity26_Npc_PokemonCrySqueak
     ScriptEntriesEnd
 
-Script_1:
+CasteliaCity26_Npc_ScientistPokedexCount:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     PokemonDexGetCount 0, 0x8020
@@ -56,7 +56,7 @@ L_00C4:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+CasteliaCity26_Npc_ClerkM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -68,7 +68,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+CasteliaCity26_Npc_ClerkMDontThink:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -80,7 +80,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+CasteliaCity26_Npc_WhatKindsAbilities:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -92,7 +92,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+CasteliaCity26_Npc_PatratsAbilityRun:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -104,7 +104,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+CasteliaCity26_Npc_Artist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -116,7 +116,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+CasteliaCity26_Npc_PokemonCrySqueak:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

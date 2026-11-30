@@ -2,10 +2,10 @@
 
 // Script plugin 14, from the zones that use this file
 
-    ScriptEntry Script_1
+    ScriptEntry PokemonLeague4_Event_CenterAnimation
     ScriptEntriesEnd
 
-Script_1:
+PokemonLeague4_Event_CenterAnimation:
     ActorsPauseAll
     FlagReset EVENT_FLAG_0x03ef
     ActorAdd 1

@@ -1,7 +1,7 @@
 #include "asm/field_script.inc"
 
-    ScriptEntry Script_1
+    ScriptEntry DragonspiralTowerGate_Event_Empty
     ScriptEntriesEnd
 
-Script_1:
+DragonspiralTowerGate_Event_Empty:
     VMHalt

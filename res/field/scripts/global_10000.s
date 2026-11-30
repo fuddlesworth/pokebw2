@@ -1,22 +1,22 @@
 #include "asm/field_script.inc"
 #include "text/script/global_10000.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
+    ScriptEntry FieldMove_Global_StrengthBoulder
+    ScriptEntry FieldMove_Global_UseStrength
+    ScriptEntry FieldMove_Global_SurfPrompt
+    ScriptEntry FieldMove_Global_UseSurf
+    ScriptEntry FieldMove_Global_CutTreePrompt
+    ScriptEntry FieldMove_Global_UseCut
+    ScriptEntry FieldMove_Global_WaterfallPrompt
+    ScriptEntry FieldMove_Global_UseWaterfall
+    ScriptEntry FieldMove_Global_UseFlash
+    ScriptEntry FieldMove_Global_UseTeleport
+    ScriptEntry FieldMove_Global_UseDig
+    ScriptEntry FieldMove_Global_DivePrompt
+    ScriptEntry FieldMove_Global_SetPokemonName
+    ScriptEntry FieldMove_Global_UseFlashB
+    ScriptEntry FieldMove_Global_UseStrengthB
+    ScriptEntry FieldMove_Global_WaterfallClimb
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
@@ -41,7 +41,7 @@ L_006C:
     PlayerSetSpecialSequence 8
     VMReturn
 
-Script_1:
+FieldMove_Global_StrengthBoulder:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     FlagGet EVENT_FLAG_0x0964, 0x8010
@@ -110,7 +110,7 @@ L_0105:
     WorkSetConst 0x8021, 0
     VMReturn
 
-Script_2:
+FieldMove_Global_UseStrength:
     ActorsPauseAll
     FlagGet EVENT_FLAG_0x0964, 0x8010
     VMStackPush 0x8010
@@ -140,7 +140,7 @@ L_01A6:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+FieldMove_Global_SurfPrompt:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     PokemonPartyHasMoveAny 0x8010, 57
@@ -197,7 +197,7 @@ L_0232:
     BroadcastGameBeacon 1, 57, 0
     VMReturn
 
-Script_4:
+FieldMove_Global_UseSurf:
     ActorsPauseAll
     WordSetPartyPokemonName 0, 0x8000
     // "[f000]Ă\u0001\u0000 used Surf![f000]븁\u0000"
@@ -212,7 +212,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+FieldMove_Global_CutTreePrompt:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     PokemonPartyHasMoveAny 0x8010, 15
@@ -267,7 +267,7 @@ L_02FC:
     VMSleep 1
     VMReturn
 
-Script_6:
+FieldMove_Global_UseCut:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     WordSetPartyPokemonName 0, 0x8000
@@ -297,7 +297,7 @@ L_039B:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+FieldMove_Global_WaterfallPrompt:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     PokemonPartyHasMoveAny 0x8010, 127
@@ -355,7 +355,7 @@ L_0437:
     WorkSetConst 0x8024, 0
     VMReturn
 
-Script_8:
+FieldMove_Global_UseWaterfall:
     ActorsPauseAll
     WordSetPartyPokemonName 0, 0x8000
     // "[f000]Ă\u0001\u0000 used Waterfall![f000]븁\u0000"
@@ -368,14 +368,14 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+FieldMove_Global_WaterfallClimb:
     ActorsPauseAll
     CallWaterfall 0
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+FieldMove_Global_UseFlash:
     ActorsPauseAll
     WordSetPartyPokemonName 0, 0x8000
     // "[f000]Ă\u0001\u0000 used Flash![f000]븁\u0000"
@@ -388,7 +388,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+FieldMove_Global_UseTeleport:
     ActorsPauseAll
     WordSetPartyPokemonName 0, 0x8000
     // "[f000]Ă\u0001\u0000 used Teleport![f000]븁\u0000"
@@ -401,7 +401,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+FieldMove_Global_UseDig:
     ActorsPauseAll
     WordSetPartyPokemonName 0, 0x8000
     // "[f000]Ă\u0001\u0000 used Dig![f000]븁\u0000"
@@ -414,7 +414,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+FieldMove_Global_DivePrompt:
     ActorsPauseAll
     PokemonPartyHasMoveAny 0x8010, 291
     VMStackPush 0x8010
@@ -466,7 +466,7 @@ L_059F:
     BroadcastGameBeacon 1, 291, 0
     VMReturn
 
-Script_13:
+FieldMove_Global_SetPokemonName:
     ActorsPauseAll
     WordSetPartyPokemonName 0, 0x8000
     WorkGet 0x8008, 0x8000
@@ -475,7 +475,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+FieldMove_Global_UseFlashB:
     ActorsPauseAll
     FlagGet EVENT_FLAG_0x00d7, 0x8010
     VMStackPush 0x8010
@@ -495,7 +495,7 @@ L_0616:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+FieldMove_Global_UseStrengthB:
     ActorsPauseAll
     FlagGet EVENT_FLAG_0x00d6, 0x8010
     VMStackPush 0x8010

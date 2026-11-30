@@ -1,18 +1,18 @@
 #include "asm/field_script.inc"
 #include "text/script/nimbasa_city_6.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
+    ScriptEntry NimbasaCity6_Init_StadiumSetup
+    ScriptEntry NimbasaCity6_Npc_Infielder
+    ScriptEntry NimbasaCity6_Npc_Infielder_2
+    ScriptEntry NimbasaCity6_Npc_Infielder_3
+    ScriptEntry NimbasaCity6_Npc_Infielder_4
+    ScriptEntry NimbasaCity6_Npc_Infielder_5
+    ScriptEntry NimbasaCity6_Npc_Infielder_6
+    ScriptEntry NimbasaCity6_Npc_Infielder_7
+    ScriptEntry NimbasaCity6_Npc_PokemonCry
     ScriptEntriesEnd
 
-Script_1:
+NimbasaCity6_Init_StadiumSetup:
     WorkSetConst 0x8020, 0
     VMStackPush EVENT_WORK_0x416d
     VMStackPushConst 0
@@ -108,7 +108,7 @@ L_01D2:
     WorkSetConst 0x8020, 0
     VMHalt
 
-Script_2:
+NimbasaCity6_Npc_Infielder:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -120,7 +120,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NimbasaCity6_Npc_Infielder_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -132,7 +132,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+NimbasaCity6_Npc_Infielder_3:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -144,7 +144,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+NimbasaCity6_Npc_Infielder_4:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -156,7 +156,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+NimbasaCity6_Npc_Infielder_5:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -168,7 +168,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+NimbasaCity6_Npc_Infielder_6:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -180,7 +180,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+NimbasaCity6_Npc_Infielder_7:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -192,7 +192,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+NimbasaCity6_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

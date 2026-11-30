@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_gym_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry CasteliaCityGym2_Event_ExitToGym
+    ScriptEntry CasteliaCityGym2_Event_ExitToGymFade
+    ScriptEntry CasteliaCityGym2_Npc_BurghGymLeader
     ScriptEntriesEnd
 
-Script_1:
+CasteliaCityGym2_Event_ExitToGym:
     ActorsPauseAll
     VMCall L_0042
     MapChangeCore ZONE_CASTELIA_CITY_GYM, 4, 20, 13, 1
@@ -14,7 +14,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+CasteliaCityGym2_Event_ExitToGymFade:
     ActorsPauseAll
     VMCall L_0042
     MapChangeCore ZONE_CASTELIA_CITY_GYM, 8, 0, 4, 2
@@ -88,7 +88,7 @@ Movement_0104:
     Move 69, 1
     MoveEnd
 
-Script_3:
+CasteliaCityGym2_Npc_BurghGymLeader:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

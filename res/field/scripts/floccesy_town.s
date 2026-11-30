@@ -1,30 +1,30 @@
 #include "asm/field_script.inc"
 #include "text/script/floccesy_town.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
+    ScriptEntry FloccesyTown_Init_SetNpcPosition
+    ScriptEntry FloccesyTown_Init_SetPosition
+    ScriptEntry FloccesyTown_Trigger_AlderIntro
+    ScriptEntry FloccesyTown_Trigger_AlderTalk
+    ScriptEntry FloccesyTown_Trigger_AlderLeave
+    ScriptEntry FloccesyTown_Trigger_MovePlayerA
+    ScriptEntry FloccesyTown_Trigger_MovePlayerB
+    ScriptEntry FloccesyTown_Npc_Alder
+    ScriptEntry FloccesyTown_Npc_Villager
+    ScriptEntry FloccesyTown_Npc_SaveAdvice
+    ScriptEntry FloccesyTown_Npc_Artist
+    ScriptEntry FloccesyTown_Npc_Pokefan
+    ScriptEntry FloccesyTown_Sign_Prophecy
+    ScriptEntry FloccesyTown_Npc_BackersF
+    ScriptEntry FloccesyTown_Sign_ClockTower
+    ScriptEntry FloccesyTown_Npc_ShyGirl
+    ScriptEntry FloccesyTown_Trigger_BiancaPokedex
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
 
-Script_1:
+FloccesyTown_Init_SetNpcPosition:
     VMStackPush EVENT_WORK_0x40a5
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -46,10 +46,10 @@ L_0083:
 L_00B2:
     VMHalt
 
-Script_2:
+FloccesyTown_Init_SetPosition:
     VMHalt
 
-Script_3:
+FloccesyTown_Trigger_AlderIntro:
     ActorsPauseAll
     ActorCommandExec 0, Movement_0134
     ActorCommandWait
@@ -88,7 +88,7 @@ Movement_0140:
     Move 12, 11
     MoveEnd
 
-Script_4:
+FloccesyTown_Trigger_AlderTalk:
     ActorsPauseAll
     PlayerGetGPosition 0x8022, 0x8023
     VMStackPush 0x8022
@@ -165,7 +165,7 @@ Movement_027C:
     Move 35, 1
     MoveEnd
 
-Script_5:
+FloccesyTown_Trigger_AlderLeave:
     ActorsPauseAll
     ActorCommandExec 0, Movement_072C
     ActorCommandWait
@@ -222,7 +222,7 @@ L_0312:
     FlagSet EVENT_FLAG_0x02db
     VMReturn
 
-Script_6:
+FloccesyTown_Trigger_MovePlayerA:
     ActorsPauseAll
     PlayerGetGPosition 0x8022, 0x8023
     ActorWalkRoute 0, 0x8022, 669, 1, 8, 0
@@ -234,7 +234,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+FloccesyTown_Trigger_MovePlayerB:
     ActorsPauseAll
     PlayerGetGPosition 0x8022, 0x8023
     ActorWalkRoute 0, 0x8022, 668, 1, 8, 0
@@ -251,7 +251,7 @@ Script_7:
     DebugStack 254
     VMNop
 
-Script_17:
+FloccesyTown_Trigger_BiancaPokedex:
     ActorsPauseAll
     WordSetPlayerName 0
     ActorNew 113, 662, 0, 251, 249, 0
@@ -345,7 +345,7 @@ L_04EE:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+FloccesyTown_Npc_Alder:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -357,7 +357,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+FloccesyTown_Npc_Villager:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -369,7 +369,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+FloccesyTown_Npc_SaveAdvice:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -381,7 +381,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+FloccesyTown_Npc_Artist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -393,7 +393,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+FloccesyTown_Npc_Pokefan:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -405,7 +405,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+FloccesyTown_Sign_Prophecy:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -416,7 +416,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+FloccesyTown_Sign_ClockTower:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -427,7 +427,7 @@ Script_15:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+FloccesyTown_Npc_BackersF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -455,7 +455,7 @@ L_0673:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+FloccesyTown_Npc_ShyGirl:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

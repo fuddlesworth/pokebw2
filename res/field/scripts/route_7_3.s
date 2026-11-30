@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/route_7_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry Route7_3_Npc_ForcesTrioShow
+    ScriptEntry Route7_3_Npc_Woman
+    ScriptEntry Route7_3_Npc_OldMan
+    ScriptEntry Route7_3_Npc_HealParty
     ScriptEntriesEnd
 
-Script_1:
+Route7_3_Npc_ForcesTrioShow:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x01e5
     VMStackPushConst 1
@@ -59,7 +59,7 @@ L_00D5:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route7_3_Npc_Woman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -71,7 +71,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+Route7_3_Npc_OldMan:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -83,7 +83,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+Route7_3_Npc_HealParty:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

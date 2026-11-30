@@ -1,14 +1,14 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_30.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry CasteliaCity30_Npc_ClerkFennelAssistant
+    ScriptEntry CasteliaCity30_Bg_CGearHelp
+    ScriptEntry CasteliaCity30_Bg_PokemonStorageSystem
+    ScriptEntry CasteliaCity30_Npc_ScientistFennel
+    ScriptEntry CasteliaCity30_Npc_SchoolKidGiveEevee
     ScriptEntriesEnd
 
-Script_1:
+CasteliaCity30_Npc_ClerkFennelAssistant:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -73,7 +73,7 @@ L_00EF:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+CasteliaCity30_Bg_CGearHelp:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "C-Gear Help[f000]븁\u0000\nIf you have trouble using it, touch the\n“?\" icon on the C-Gear screen!"
@@ -84,7 +84,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+CasteliaCity30_Bg_PokemonStorageSystem:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "What is the Pokémon Storage System?[f000]븁\u0000\nThe person who developed the\nPokémon Storage System for the PC[f000]븀\u0000\nconnection is Bill in the Kanto region."
@@ -95,7 +95,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+CasteliaCity30_Npc_ScientistFennel:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -193,7 +193,7 @@ Movement_0274:
     Move 51, 1
     MoveEnd
 
-Script_5:
+CasteliaCity30_Npc_SchoolKidGiveEevee:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

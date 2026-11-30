@@ -1,19 +1,19 @@
 #include "asm/field_script.inc"
 #include "text/script/reversal_mountain_10.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry ReversalMountain10_Init_ResetFlag
+    ScriptEntry ReversalMountain10_Init_Empty
+    ScriptEntry ReversalMountain10_Init_BiancaMeeting
+    ScriptEntry ReversalMountain10_Trigger_BiancaLeave
+    ScriptEntry ReversalMountain10_Trigger_BiancaHere
+    ScriptEntry ReversalMountain10_Npc_Model249
+    ScriptEntry ReversalMountain10_Npc_ScientistHabitat
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+ReversalMountain10_Init_ResetFlag:
     VMStackPush EVENT_WORK_0x4120
     VMStackPushConst 2
     VMStackCmp CMP_EQ
@@ -28,10 +28,10 @@ Script_1:
 L_005D:
     VMHalt
 
-Script_2:
+ReversalMountain10_Init_Empty:
     VMHalt
 
-Script_3:
+ReversalMountain10_Init_BiancaMeeting:
     ActorsPauseAll
     WordSetPlayerName 0
     VMStackPushFlag EVENT_FLAG_0x01ab
@@ -128,7 +128,7 @@ Movement_01D4:
     Move 14, 1
     MoveEnd
 
-Script_4:
+ReversalMountain10_Trigger_BiancaLeave:
     ActorsPauseAll
     WordSetPlayerName 0
     VMCall L_038F
@@ -194,7 +194,7 @@ L_02DC:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+ReversalMountain10_Trigger_BiancaHere:
     ActorsPauseAll
     WordSetPlayerName 0
     PlayerGetDirection 0x8020
@@ -235,7 +235,7 @@ L_0355:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+ReversalMountain10_Npc_Model249:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -292,7 +292,7 @@ L_0437:
     ActorCommandWait
     VMReturn
 
-Script_7:
+ReversalMountain10_Npc_ScientistHabitat:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x01d5
     VMStackPushConst 0

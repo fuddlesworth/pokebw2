@@ -1,42 +1,42 @@
 #include "asm/field_script.inc"
 #include "text/script/plasma_frigate.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
-    ScriptEntry Script_19
-    ScriptEntry Script_20
-    ScriptEntry Script_21
-    ScriptEntry Script_22
-    ScriptEntry Script_23
-    ScriptEntry Script_24
-    ScriptEntry Script_25
-    ScriptEntry Script_26
-    ScriptEntry Script_27
-    ScriptEntry Script_28
-    ScriptEntry Script_29
+    ScriptEntry PlasmaFrigate_Init_SetPosition
+    ScriptEntry PlasmaFrigate_Init_WarpPosition
+    ScriptEntry PlasmaFrigate_Init_ResetFlags
+    ScriptEntry PlasmaFrigate_Trigger_ExitToFrigate12
+    ScriptEntry PlasmaFrigate_Trigger_ExitToFrigate2
+    ScriptEntry PlasmaFrigate_Npc_CherenMultiBattle
+    ScriptEntry PlasmaFrigate_Npc_ZinzolinCheren
+    ScriptEntry PlasmaFrigate_Npc_GruntGoGo
+    ScriptEntry PlasmaFrigate_Npc_GruntWhatsTrainer
+    ScriptEntry PlasmaFrigate_Npc_GruntGymLeader
+    ScriptEntry PlasmaFrigate_Npc_GruntTchIts
+    ScriptEntry PlasmaFrigate_Npc_GruntGuyMore
+    ScriptEntry PlasmaFrigate_Npc_GruntLookAround
+    ScriptEntry PlasmaFrigate_Npc_GruntStrong
+    ScriptEntry PlasmaFrigate_Npc_GruntLittlePunk
+    ScriptEntry PlasmaFrigate_Npc_GruntImNot
+    ScriptEntry PlasmaFrigate_Npc_GruntWhatsGym
+    ScriptEntry PlasmaFrigate_Npc_GruntDidntStand
+    ScriptEntry PlasmaFrigate_Npc_GruntFSniff
+    ScriptEntry PlasmaFrigate_Npc_GruntIntruders
+    ScriptEntry PlasmaFrigate_Npc_GruntLetThemThrough
+    ScriptEntry PlasmaFrigate_Init_CherenDisguise
+    ScriptEntry PlasmaFrigate_Init_GruntBattle
+    ScriptEntry PlasmaFrigate_Npc_GruntSleeping
+    ScriptEntry PlasmaFrigate_Npc_GruntSky
+    ScriptEntry PlasmaFrigate_Npc_GruntBattle
+    ScriptEntry PlasmaFrigate_Npc_GruntDontTryToLeave
+    ScriptEntry PlasmaFrigate_Npc_GruntSwimsuit
+    ScriptEntry PlasmaFrigate_Npc_ColressBattle
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
 
-Script_3:
+PlasmaFrigate_Init_ResetFlags:
     VMCall L_0277
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 1
@@ -59,7 +59,7 @@ L_00AD:
 L_00D8:
     VMHalt
 
-Script_1:
+PlasmaFrigate_Init_SetPosition:
     GameGetVersion 0x8020
     VMStackPush EVENT_WORK_0x40f1
     VMStackPushConst 1
@@ -126,7 +126,7 @@ L_0267:
     VMCall L_0277
     VMHalt
 
-Script_2:
+PlasmaFrigate_Init_WarpPosition:
     VMCall L_0277
     VMHalt
 
@@ -175,7 +175,7 @@ L_0343:
     WorkSetConst 0x8024, 0
     VMReturn
 
-Script_22:
+PlasmaFrigate_Init_CherenDisguise:
     ActorsPauseAll
     DebugPrint 8
     ActorWalkRoute 255, 12, 31, 1, 8, 1
@@ -351,7 +351,7 @@ Movement_06BC:
     Move 72, 1
     MoveEnd
 
-Script_6:
+PlasmaFrigate_Npc_CherenMultiBattle:
     ActorsPauseAll
     WordSetLoadRivalName 1
     WordSetPlayerName 0
@@ -490,7 +490,7 @@ Movement_08C8:
     Move 13, 1
     MoveEnd
 
-Script_7:
+PlasmaFrigate_Npc_ZinzolinCheren:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
@@ -717,7 +717,7 @@ Movement_0C50:
     Move 69, 1
     MoveEnd
 
-Script_8:
+PlasmaFrigate_Npc_GruntGoGo:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -729,7 +729,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+PlasmaFrigate_Npc_GruntWhatsTrainer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -741,7 +741,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+PlasmaFrigate_Npc_GruntGymLeader:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40f0
     VMStackPushConst 3
@@ -768,7 +768,7 @@ L_0CDF:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+PlasmaFrigate_Npc_GruntTchIts:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -780,7 +780,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+PlasmaFrigate_Npc_GruntGuyMore:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Team Plasma: This guy...\nMore than strong, he's scary![f000]븀\u0000\nHe's really cheesed off!"
@@ -791,7 +791,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+PlasmaFrigate_Npc_GruntLookAround:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -803,7 +803,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+PlasmaFrigate_Npc_GruntStrong:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -815,7 +815,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+PlasmaFrigate_Npc_GruntLittlePunk:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -827,7 +827,7 @@ Script_15:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+PlasmaFrigate_Npc_GruntImNot:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -839,7 +839,7 @@ Script_16:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+PlasmaFrigate_Npc_GruntWhatsGym:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -851,7 +851,7 @@ Script_17:
     ActorsUnpauseAll
     VMHalt
 
-Script_18:
+PlasmaFrigate_Npc_GruntDidntStand:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -863,7 +863,7 @@ Script_18:
     ActorsUnpauseAll
     VMHalt
 
-Script_19:
+PlasmaFrigate_Npc_GruntFSniff:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -875,7 +875,7 @@ Script_19:
     ActorsUnpauseAll
     VMHalt
 
-Script_20:
+PlasmaFrigate_Npc_GruntIntruders:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Intruders!"
@@ -886,7 +886,7 @@ Script_20:
     ActorsUnpauseAll
     VMHalt
 
-Script_21:
+PlasmaFrigate_Npc_GruntLetThemThrough:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "For now, let them through!"
@@ -897,7 +897,7 @@ Script_21:
     ActorsUnpauseAll
     VMHalt
 
-Script_27:
+PlasmaFrigate_Npc_GruntDontTryToLeave:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Don't try to get out of your\nwatch with stupid talk like that!"
@@ -908,7 +908,7 @@ Script_27:
     ActorsUnpauseAll
     VMHalt
 
-Script_28:
+PlasmaFrigate_Npc_GruntSwimsuit:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "And, um, did you find the swimsuit\nguy who lowered the gangplank?"
@@ -919,7 +919,7 @@ Script_28:
     ActorsUnpauseAll
     VMHalt
 
-Script_23:
+PlasmaFrigate_Init_GruntBattle:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
@@ -1018,7 +1018,7 @@ Movement_0FC0:
     Move 12, 1
     MoveEnd
 
-Script_4:
+PlasmaFrigate_Trigger_ExitToFrigate12:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
@@ -1058,7 +1058,7 @@ Movement_10A8:
     Move 12, 2
     MoveEnd
 
-Script_5:
+PlasmaFrigate_Trigger_ExitToFrigate2:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
@@ -1093,7 +1093,7 @@ L_10E7:
     ActorsUnpauseAll
     VMHalt
 
-Script_24:
+PlasmaFrigate_Npc_GruntSleeping:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorCommandExec 22, Movement_1410
@@ -1106,7 +1106,7 @@ Script_24:
     ActorsUnpauseAll
     VMHalt
 
-Script_29:
+PlasmaFrigate_Npc_ColressBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1176,7 +1176,7 @@ L_122A:
     ActorsUnpauseAll
     VMHalt
 
-Script_25:
+PlasmaFrigate_Npc_GruntSky:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1188,7 +1188,7 @@ Script_25:
     ActorsUnpauseAll
     VMHalt
 
-Script_26:
+PlasmaFrigate_Npc_GruntBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

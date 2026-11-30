@@ -3,18 +3,18 @@
 
 // Script plugin 14, from the zones that start its scripts
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
+    ScriptEntry ActorPair_Global_Start
+    ScriptEntry ActorPair_Global_End
+    ScriptEntry ActorPair_Global_RememberPlace
+    ScriptEntry ActorPair_Global_AddWork
+    ScriptEntry ActorPair_Global_RivalNameWork
+    ScriptEntry ActorPair_Global_RivalNameWork_2
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_5:
+ActorPair_Global_RivalNameWork:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     WordSetPlayerName 0
@@ -37,7 +37,7 @@ L_0073:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+ActorPair_Global_RivalNameWork_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     WordSetPlayerName 0
@@ -60,7 +60,7 @@ L_00C0:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+ActorPair_Global_RememberPlace:
     ActorsPauseAll
     RTGetZoneID EVENT_WORK_0x400f
     VMStackPush EVENT_WORK_0x400f
@@ -88,7 +88,7 @@ L_010D:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+ActorPair_Global_AddWork:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     WordSetPlayerName 0
@@ -110,7 +110,7 @@ L_0157:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+ActorPair_Global_Start:
     VMStackPushFlag EVENT_FLAG_0x0966
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -123,7 +123,7 @@ L_0172:
     RTEndGlobal
     VMHalt
 
-Script_2:
+ActorPair_Global_End:
     VMStackPushFlag EVENT_FLAG_0x0966
     VMStackPushConst 0
     VMStackCmp CMP_EQ

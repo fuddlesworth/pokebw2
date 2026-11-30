@@ -1,7 +1,7 @@
 #include "asm/field_script.inc"
 
-    ScriptEntry Script_1
+    ScriptEntry LibertyGarden2_Event_Unused
     ScriptEntriesEnd
 
-Script_1:
+LibertyGarden2_Event_Unused:
     VMHalt

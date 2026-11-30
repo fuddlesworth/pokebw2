@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/lentimas_town_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry LentimasTown3_Npc_BattleGirl
+    ScriptEntry LentimasTown3_Npc_Artist
+    ScriptEntry LentimasTown3_Npc_Villager
     ScriptEntriesEnd
 
-Script_1:
+LentimasTown3_Npc_BattleGirl:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -34,7 +34,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+LentimasTown3_Npc_Artist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -46,7 +46,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+LentimasTown3_Npc_Villager:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

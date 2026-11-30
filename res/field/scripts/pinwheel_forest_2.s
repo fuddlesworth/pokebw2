@@ -1,17 +1,17 @@
 #include "asm/field_script.inc"
 #include "text/script/pinwheel_forest_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
+    ScriptEntry PinwheelForest2_Bg_MossySurface
+    ScriptEntry PinwheelForest2_Sign_TrainerTips
+    ScriptEntry PinwheelForest2_Trigger_Empty
+    ScriptEntry PinwheelForest2_Trigger_GormCheren
+    ScriptEntry PinwheelForest2_Event_CherenMeeting
+    ScriptEntry PinwheelForest2_Npc_ScientistHabitat
+    ScriptEntry PinwheelForest2_Npc_LegendaryPokemon
+    ScriptEntry PinwheelForest2_Npc_LapAround
+    ScriptEntry PinwheelForest2_Npc_HikerTrees
+    ScriptEntry PinwheelForest2_Npc_ScientistWouldntItBeNice
+    ScriptEntry PinwheelForest2_Init_SetRivalValue
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -19,7 +19,7 @@
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8024, 0
 
-Script_11:
+PinwheelForest2_Init_SetRivalValue:
     VMStackPush EVENT_WORK_0x4111
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -29,7 +29,7 @@ Script_11:
 L_0065:
     VMHalt
 
-Script_3:
+PinwheelForest2_Trigger_Empty:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0966
     VMStackPushConst 1
@@ -46,7 +46,7 @@ L_008E:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+PinwheelForest2_Trigger_GormCheren:
     ActorsPauseAll
     WordSetPlayerName 0
     VMStackPush 0x8000
@@ -137,7 +137,7 @@ Movement_0210:
     Move 15, 8
     MoveEnd
 
-Script_5:
+PinwheelForest2_Event_CherenMeeting:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     WordSetPlayerName 0
@@ -294,7 +294,7 @@ L_046F:
 L_048D:
     VMReturn
 
-Script_7:
+PinwheelForest2_Npc_LegendaryPokemon:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -308,7 +308,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+PinwheelForest2_Npc_LapAround:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -320,7 +320,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+PinwheelForest2_Npc_HikerTrees:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -332,7 +332,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+PinwheelForest2_Npc_ScientistWouldntItBeNice:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -344,7 +344,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+PinwheelForest2_Bg_MossySurface:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "The surface is covered with moss.\nTouching it feels good somehow."
@@ -355,7 +355,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+PinwheelForest2_Sign_TrainerTips:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -412,7 +412,7 @@ Movement_059C:
     Move 159, 1
     MoveEnd
 
-Script_6:
+PinwheelForest2_Npc_ScientistHabitat:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x01d6
     VMStackPushConst 0

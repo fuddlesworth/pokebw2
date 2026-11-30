@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/humilau_city_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry HumilauCity3_Npc_RoughneckTrade
+    ScriptEntry HumilauCity3_Npc_Waitress
     ScriptEntriesEnd
 
-Script_1:
+HumilauCity3_Npc_RoughneckTrade:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -84,7 +84,7 @@ L_0106:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+HumilauCity3_Npc_Waitress:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

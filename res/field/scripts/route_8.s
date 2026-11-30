@@ -1,17 +1,17 @@
 #include "asm/field_script.inc"
 #include "text/script/route_8.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry Route8_Sign_Route8
+    ScriptEntry Route8_Sign_TubelineBridge
+    ScriptEntry Route8_Sign_TrainerTips
+    ScriptEntry Route8_Npc_WeatherRockGiver
+    ScriptEntry Route8_Npc_SuperRodFisherman
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+Route8_Sign_Route8:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -22,7 +22,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route8_Sign_TubelineBridge:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -33,7 +33,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+Route8_Sign_TrainerTips:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -45,7 +45,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+Route8_Npc_WeatherRockGiver:
     ActorsPauseAll
     RTCGetDayPart 0x8010
     SEPlay SEQ_SE_MESSAGE
@@ -137,7 +137,7 @@ L_01C4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+Route8_Npc_SuperRodFisherman:
     ActorsPauseAll
     ItemCheckAmount ITEM_SUPER_ROD, 1, 0x8010
     VMStackPush 0x8010

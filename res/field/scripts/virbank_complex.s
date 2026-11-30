@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/virbank_complex.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry VirbankComplex_Sign_Complex
+    ScriptEntry VirbankComplex_Npc_BallTrader
     ScriptEntriesEnd
 
-Script_1:
+VirbankComplex_Sign_Complex:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -16,7 +16,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+VirbankComplex_Npc_BallTrader:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     SEPlay SEQ_SE_MESSAGE

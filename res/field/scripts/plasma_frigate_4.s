@@ -1,22 +1,22 @@
 #include "asm/field_script.inc"
 #include "text/script/plasma_frigate_4.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
+    ScriptEntry PlasmaFrigate4_Trigger_WarpPad
+    ScriptEntry PlasmaFrigate4_Init_Empty
+    ScriptEntry PlasmaFrigate4_Init_SetPosition
+    ScriptEntry PlasmaFrigate4_Init_EmptySecond
+    ScriptEntry PlasmaFrigate4_Init_ColressBattle
+    ScriptEntry PlasmaFrigate4_Npc_ColressRematch
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
 
-Script_2:
+PlasmaFrigate4_Init_Empty:
     VMHalt
 
-Script_3:
+PlasmaFrigate4_Init_SetPosition:
     VMStackPush EVENT_WORK_0x40f3
     VMStackPushConst 2
     VMStackCmp CMP_EQ
@@ -42,10 +42,10 @@ L_0069:
 L_0098:
     VMHalt
 
-Script_4:
+PlasmaFrigate4_Init_EmptySecond:
     VMHalt
 
-Script_5:
+PlasmaFrigate4_Init_ColressBattle:
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x78000, 0, 0x2b000, 80
@@ -189,7 +189,7 @@ L_02C2:
     WorkSetConst EVENT_WORK_0x4125, 1
     VMReturn
 
-Script_6:
+PlasmaFrigate4_Npc_ColressRematch:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 0
@@ -277,7 +277,7 @@ L_0418:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+PlasmaFrigate4_Trigger_WarpPad:
     ActorsPauseAll
     GameGetVersion 0x8020
     PlayerGetDirection 0x8021

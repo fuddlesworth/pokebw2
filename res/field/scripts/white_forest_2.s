@@ -1,14 +1,14 @@
 #include "asm/field_script.inc"
 #include "text/script/white_forest_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry WhiteForest2_Npc_Artist
+    ScriptEntry WhiteForest2_Npc_Youngster
+    ScriptEntry WhiteForest2_Npc_SchoolKid
+    ScriptEntry WhiteForest2_Npc_Cook
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_1:
+WhiteForest2_Npc_Artist:
     ActorsPauseAll
     KeyInfoGetMyCityProgress 0x8020
     VMStackPush 0x8020
@@ -57,7 +57,7 @@ L_00AF:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+WhiteForest2_Npc_Youngster:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -69,7 +69,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+WhiteForest2_Npc_SchoolKid:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -81,7 +81,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+WhiteForest2_Npc_Cook:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

@@ -3,15 +3,15 @@
 
 // Script plugin 13, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
+    ScriptEntry AspertiaCityPokemonCenter_Npc_NurseCounterRight
+    ScriptEntry AspertiaCityPokemonCenter_Npc_NurseCounterLeft
+    ScriptEntry AspertiaCityPokemonCenter_Event_BiancaTutorial
+    ScriptEntry AspertiaCityPokemonCenter_Npc_PersonNature
+    ScriptEntry AspertiaCityPokemonCenter_Npc_PersonGift
+    ScriptEntry AspertiaCityPokemonCenter_Init_PlaceActors
     ScriptEntriesEnd
 
-Script_6:
+AspertiaCityPokemonCenter_Init_PlaceActors:
     VMStackPush EVENT_WORK_0x40a1
     VMStackPushConst 5
     VMStackCmp CMP_EQ
@@ -25,7 +25,7 @@ Script_6:
 L_0049:
     VMHalt
 
-Script_3:
+AspertiaCityPokemonCenter_Event_BiancaTutorial:
     ActorsPauseAll
     // "Bianca: OK! I'll show you around\nthe Pokémon Center![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCityPokemonCenter_Text_BiancaOkIllShow, 8, 0, 0
@@ -149,7 +149,7 @@ Movement_0278:
     Move 13, 3
     MoveEnd
 
-Script_1:
+AspertiaCityPokemonCenter_Npc_NurseCounterRight:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -164,7 +164,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+AspertiaCityPokemonCenter_Npc_NurseCounterLeft:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -265,7 +265,7 @@ Movement_03AC:
     Move 1, 1
     MoveEnd
 
-Script_4:
+AspertiaCityPokemonCenter_Npc_PersonNature:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -286,7 +286,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+AspertiaCityPokemonCenter_Npc_PersonGift:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

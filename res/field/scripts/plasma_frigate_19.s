@@ -3,10 +3,10 @@
 
 // Script plugin 12, from the zones that use this file
 
-    ScriptEntry Script_1
+    ScriptEntry PlasmaFrigate19_Npc_GruntSayingYes
     ScriptEntriesEnd
 
-Script_1:
+PlasmaFrigate19_Npc_GruntSayingYes:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

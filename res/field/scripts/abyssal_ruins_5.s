@@ -3,35 +3,35 @@
 
 // Script plugin 5, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
-    ScriptEntry Script_19
-    ScriptEntry Script_20
-    ScriptEntry Script_21
-    ScriptEntry Script_22
-    ScriptEntry Script_23
-    ScriptEntry Script_24
+    ScriptEntry AbyssalRuins5_Trigger_Step1
+    ScriptEntry AbyssalRuins5_Trigger_Step2
+    ScriptEntry AbyssalRuins5_Trigger_Step3
+    ScriptEntry AbyssalRuins5_Trigger_Step4
+    ScriptEntry AbyssalRuins5_Trigger_Step5
+    ScriptEntry AbyssalRuins5_Trigger_Step6
+    ScriptEntry AbyssalRuins5_Trigger_Step7
+    ScriptEntry AbyssalRuins5_Trigger_Step8
+    ScriptEntry AbyssalRuins5_Trigger_Step9
+    ScriptEntry AbyssalRuins5_Trigger_Step10
+    ScriptEntry AbyssalRuins5_Trigger_Step11
+    ScriptEntry AbyssalRuins5_Trigger_Step12
+    ScriptEntry AbyssalRuins5_Trigger_Step13
+    ScriptEntry AbyssalRuins5_Trigger_Step14
+    ScriptEntry AbyssalRuins5_Trigger_Step15
+    ScriptEntry AbyssalRuins5_Trigger_Step16
+    ScriptEntry AbyssalRuins5_Trigger_Step17
+    ScriptEntry AbyssalRuins5_Trigger_Step18
+    ScriptEntry AbyssalRuins5_Trigger_WallPuzzleSign
+    ScriptEntry AbyssalRuins5_Trigger_ClimbToAbyssalRuins6
+    ScriptEntry AbyssalRuins5_Event_FadeInAfterClimb
+    ScriptEntry AbyssalRuins5_Init_PlaceActors
+    ScriptEntry AbyssalRuins5_Init_EnterPlaceSign
+    ScriptEntry AbyssalRuins5_Init_Setup
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
 
-Script_24:
+AbyssalRuins5_Init_Setup:
     VMStackPush EVENT_WORK_0x418f
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -41,7 +41,7 @@ Script_24:
 L_0087:
     VMHalt
 
-Script_22:
+AbyssalRuins5_Init_PlaceActors:
     VMStackPush EVENT_WORK_0x4094
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -52,7 +52,7 @@ Script_22:
 L_00B4:
     VMHalt
 
-Script_23:
+AbyssalRuins5_Init_EnterPlaceSign:
     VMStackPush EVENT_WORK_0x4094
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -77,7 +77,7 @@ L_0108:
     MessagePlaceSignClose
     VMReturn
 
-Script_1:
+AbyssalRuins5_Trigger_Step1:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 22
@@ -86,7 +86,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+AbyssalRuins5_Trigger_Step2:
     ActorsPauseAll
     WorkSetConst 0x8020, 1
     WorkSetConst 0x8021, 23
@@ -95,7 +95,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+AbyssalRuins5_Trigger_Step3:
     ActorsPauseAll
     WorkSetConst 0x8020, 2
     WorkSetConst 0x8021, 24
@@ -104,7 +104,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+AbyssalRuins5_Trigger_Step4:
     ActorsPauseAll
     WorkSetConst 0x8020, 3
     WorkSetConst 0x8021, 25
@@ -113,7 +113,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+AbyssalRuins5_Trigger_Step5:
     ActorsPauseAll
     WorkSetConst 0x8020, 4
     WorkSetConst 0x8021, 26
@@ -122,7 +122,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+AbyssalRuins5_Trigger_Step6:
     ActorsPauseAll
     WorkSetConst 0x8020, 5
     WorkSetConst 0x8021, 27
@@ -131,7 +131,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+AbyssalRuins5_Trigger_Step7:
     ActorsPauseAll
     WorkSetConst 0x8020, 6
     WorkSetConst 0x8021, 28
@@ -140,7 +140,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+AbyssalRuins5_Trigger_Step8:
     ActorsPauseAll
     WorkSetConst 0x8020, 7
     WorkSetConst 0x8021, 29
@@ -149,7 +149,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+AbyssalRuins5_Trigger_Step9:
     ActorsPauseAll
     WorkSetConst 0x8020, 8
     WorkSetConst 0x8021, 30
@@ -158,7 +158,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+AbyssalRuins5_Trigger_Step10:
     ActorsPauseAll
     WorkSetConst 0x8020, 9
     WorkSetConst 0x8021, 31
@@ -167,7 +167,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+AbyssalRuins5_Trigger_Step11:
     ActorsPauseAll
     WorkSetConst 0x8020, 10
     WorkSetConst 0x8021, 32
@@ -176,7 +176,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+AbyssalRuins5_Trigger_Step12:
     ActorsPauseAll
     WorkSetConst 0x8020, 11
     WorkSetConst 0x8021, 33
@@ -185,7 +185,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+AbyssalRuins5_Trigger_Step13:
     ActorsPauseAll
     WorkSetConst 0x8020, 12
     WorkSetConst 0x8021, 34
@@ -194,7 +194,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+AbyssalRuins5_Trigger_Step14:
     ActorsPauseAll
     WorkSetConst 0x8020, 13
     WorkSetConst 0x8021, 35
@@ -203,7 +203,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+AbyssalRuins5_Trigger_Step15:
     ActorsPauseAll
     WorkSetConst 0x8020, 14
     WorkSetConst 0x8021, 36
@@ -212,7 +212,7 @@ Script_15:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+AbyssalRuins5_Trigger_Step16:
     ActorsPauseAll
     WorkSetConst 0x8020, 15
     WorkSetConst 0x8021, 37
@@ -221,7 +221,7 @@ Script_16:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+AbyssalRuins5_Trigger_Step17:
     ActorsPauseAll
     WorkSetConst 0x8020, 16
     WorkSetConst 0x8021, 38
@@ -230,7 +230,7 @@ Script_17:
     ActorsUnpauseAll
     VMHalt
 
-Script_18:
+AbyssalRuins5_Trigger_Step18:
     ActorsPauseAll
     WorkSetConst 0x8020, 17
     WorkSetConst 0x8021, 39
@@ -239,7 +239,7 @@ Script_18:
     ActorsUnpauseAll
     VMHalt
 
-Script_19:
+AbyssalRuins5_Trigger_WallPuzzleSign:
     ActorsPauseAll
     WorkSetConst 0x8022, 0
     GetStepCounter 0x8022
@@ -326,7 +326,7 @@ Movement_03E0:
     Move 10, 2
     MoveEnd
 
-Script_20:
+AbyssalRuins5_Trigger_ClimbToAbyssalRuins6:
     ActorsPauseAll
     // "It looks like you can climb up here![f000]븁\u0000\nWill you proceed to the upper floor?"
     SystemMessage AbyssalRuins5_Text_LooksLikeCanClimb, 2
@@ -454,7 +454,7 @@ Movement_0580:
     Move 0, 1
     MoveEnd
 
-Script_21:
+AbyssalRuins5_Event_FadeInAfterClimb:
     ActorsPauseAll
     SEPlay SEQ_SE_KAIDAN
     SEWait

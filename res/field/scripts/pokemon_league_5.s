@@ -3,16 +3,16 @@
 
 // Script plugin 3, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry PokemonLeague5_Init_Empty
+    ScriptEntry PokemonLeague5_Init_SetPosition
+    ScriptEntry PokemonLeague5_Init_SetCamera
+    ScriptEntry PokemonLeague5_Npc_ShauntalBattle
+    ScriptEntry PokemonLeague5_Trigger_ShauntalModel
+    ScriptEntry PokemonLeague5_Trigger_ShauntalRoomChange
+    ScriptEntry PokemonLeague5_Trigger_WarpPad
     ScriptEntriesEnd
 
-Script_1:
+PokemonLeague5_Init_Empty:
     VMStackPushFlag EVENT_FLAG_0x0967
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -22,7 +22,7 @@ Script_1:
 L_0037:
     VMHalt
 
-Script_2:
+PokemonLeague5_Init_SetPosition:
     VMStackPush EVENT_WORK_0x4001
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -39,7 +39,7 @@ L_0058:
 L_0073:
     VMHalt
 
-Script_3:
+PokemonLeague5_Init_SetCamera:
     VMStackPush EVENT_WORK_0x4001
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -61,7 +61,7 @@ L_00A2:
 L_00BD:
     VMHalt
 
-Script_4:
+PokemonLeague5_Npc_ShauntalBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -308,7 +308,7 @@ L_0426:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+PokemonLeague5_Trigger_ShauntalModel:
     ActorsPauseAll
     CallShauntalModel8Event
     VMSleep 31
@@ -326,7 +326,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+PokemonLeague5_Trigger_ShauntalRoomChange:
     ActorsPauseAll
     DisableRailLines 1
     SetCamera 1
@@ -337,7 +337,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+PokemonLeague5_Trigger_WarpPad:
     ActorsPauseAll
     MapChangeWarpPad ZONE_POKEMON_LEAGUE_2, 31, 48, 0
     FinishAllEvents

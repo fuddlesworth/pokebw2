@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/route_16.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry Route16_Sign_Route16
+    ScriptEntry Route16_Sign_MarvelousBridge
     ScriptEntriesEnd
 
-Script_1:
+Route16_Sign_Route16:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -16,7 +16,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route16_Sign_MarvelousBridge:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE

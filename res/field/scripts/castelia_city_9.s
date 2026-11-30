@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_9.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry CasteliaCity9_Npc_LadyChat
+    ScriptEntry CasteliaCity9_Npc_AttendantUnityTower
+    ScriptEntry CasteliaCity9_Event_ShowPlaceName
     ScriptEntriesEnd
 
-Script_2:
+CasteliaCity9_Npc_AttendantUnityTower:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -150,7 +150,7 @@ Movement_0200:
     Move 34, 1
     MoveEnd
 
-Script_3:
+CasteliaCity9_Event_ShowPlaceName:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait
@@ -165,7 +165,7 @@ Movement_0220:
     Move 15, 1
     MoveEnd
 
-Script_1:
+CasteliaCity9_Npc_LadyChat:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001

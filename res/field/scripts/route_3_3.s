@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/route_3_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry Route3_3_Npc_DaycareVisitor
+    ScriptEntry Route3_3_Npc_EvolutionAdvice
     ScriptEntriesEnd
 
-Script_1:
+Route3_3_Npc_DaycareVisitor:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -17,7 +17,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route3_3_Npc_EvolutionAdvice:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/lentimas_town_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry LentimasTown2_Npc_PokefanM
+    ScriptEntry LentimasTown2_Npc_BackersF
     ScriptEntriesEnd
 
-Script_1:
+LentimasTown2_Npc_PokefanM:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     Random EVENT_WORK_0x400b, 5
@@ -21,7 +21,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+LentimasTown2_Npc_BackersF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

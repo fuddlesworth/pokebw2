@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/plasma_frigate_17.h"
 
-    ScriptEntry Script_1
+    ScriptEntry PlasmaFrigate17_Init_IntruderWarning
     ScriptEntriesEnd
 
-Script_1:
+PlasmaFrigate17_Init_IntruderWarning:
     ActorsPauseAll
     SEPlay SEQ_SE_SW_PLAZMASHIP_09
     SEWait

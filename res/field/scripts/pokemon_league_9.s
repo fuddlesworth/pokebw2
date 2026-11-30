@@ -3,8 +3,8 @@
 
 // Script plugin 3, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry PokemonLeague9_Trigger_ChampionEntrance
+    ScriptEntry PokemonLeague9_Npc_IrisBattle
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -14,7 +14,7 @@
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8026, 0
 
-Script_1:
+PokemonLeague9_Trigger_ChampionEntrance:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x4001
     VMStackPushConst 0
@@ -50,7 +50,7 @@ L_00A1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+PokemonLeague9_Npc_IrisBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

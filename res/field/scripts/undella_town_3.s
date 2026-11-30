@@ -1,18 +1,18 @@
 #include "asm/field_script.inc"
 #include "text/script/undella_town_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
+    ScriptEntry UndellaTown3_Init_CynthiaBattle
+    ScriptEntry UndellaTown3_Npc_Cynthia
+    ScriptEntry UndellaTown3_Npc_VillaStaff
+    ScriptEntry UndellaTown3_Npc_VillaStaff_2
+    ScriptEntry UndellaTown3_Npc_VillaStaff_3
+    ScriptEntry UndellaTown3_Npc_VillaStaff_4
+    ScriptEntry UndellaTown3_Npc_VillaStaff_5
+    ScriptEntry UndellaTown3_Npc_Socialite
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_1:
+UndellaTown3_Init_CynthiaBattle:
     ActorsPauseAll
     WordSetPlayerName 0
     BGMPlay SEQ_BGM_E_SHIRONA
@@ -101,7 +101,7 @@ L_0134:
     WorkSetConst EVENT_WORK_0x400f, 1
     VMReturn
 
-Script_2:
+UndellaTown3_Npc_Cynthia:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -315,7 +315,7 @@ L_044C:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+UndellaTown3_Npc_VillaStaff:
     ActorsPauseAll
     WorkSetConst 0x8020, 19
     WorkAdd 0x8020, EVENT_WORK_0x4167
@@ -328,7 +328,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+UndellaTown3_Npc_VillaStaff_2:
     ActorsPauseAll
     WorkSetConst 0x8020, 24
     WorkAdd 0x8020, EVENT_WORK_0x4168
@@ -341,7 +341,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+UndellaTown3_Npc_VillaStaff_3:
     ActorsPauseAll
     WorkSetConst 0x8020, 39
     WorkAdd 0x8020, EVENT_WORK_0x416a
@@ -354,7 +354,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+UndellaTown3_Npc_VillaStaff_4:
     ActorsPauseAll
     WorkSetConst 0x8020, 44
     WorkAdd 0x8020, EVENT_WORK_0x416b
@@ -367,7 +367,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+UndellaTown3_Npc_VillaStaff_5:
     ActorsPauseAll
     WorkSetConst 0x8020, 34
     WorkAdd 0x8020, EVENT_WORK_0x416c
@@ -380,7 +380,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+UndellaTown3_Npc_Socialite:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

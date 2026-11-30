@@ -1,26 +1,26 @@
 #include "asm/field_script.inc"
 #include "text/script/bridge_gate_gate.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry BridgeGateGate_Bg_GateBoard
+    ScriptEntry BridgeGateGate_Npc_GateAttendant
+    ScriptEntry BridgeGateGate_Npc_BackersF
+    ScriptEntry BridgeGateGate_Npc_Worker
+    ScriptEntry BridgeGateGate_Trigger_BridgeBlocked
+    ScriptEntry BridgeGateGate_Npc_ClerkChat
+    ScriptEntry BridgeGateGate_Npc_HarlequinHunt
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+BridgeGateGate_Bg_GateBoard:
     ActorsPauseAll
     GimmickGateViewBoard 36
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+BridgeGateGate_Npc_GateAttendant:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -32,7 +32,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+BridgeGateGate_Npc_BackersF:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 1
@@ -59,7 +59,7 @@ L_009B:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+BridgeGateGate_Npc_Worker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -71,7 +71,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+BridgeGateGate_Trigger_BridgeBlocked:
     ActorsPauseAll
     PlayerGetGPosition 0x8021, 0x8022
     ActorCommandExec 1, Movement_0374
@@ -108,7 +108,7 @@ L_0127:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+BridgeGateGate_Npc_ClerkChat:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -136,7 +136,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+BridgeGateGate_Npc_HarlequinHunt:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

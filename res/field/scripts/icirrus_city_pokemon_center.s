@@ -3,13 +3,13 @@
 
 // Script plugin 13, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry IcirrusCityPokemonCenter_Npc_Nurse
+    ScriptEntry IcirrusCityPokemonCenter_Npc_Nurse_2
+    ScriptEntry IcirrusCityPokemonCenter_Npc_BattleGirl
+    ScriptEntry IcirrusCityPokemonCenter_Npc_Cubchoo
     ScriptEntriesEnd
 
-Script_1:
+IcirrusCityPokemonCenter_Npc_Nurse:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -24,7 +24,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+IcirrusCityPokemonCenter_Npc_Nurse_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -39,7 +39,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+IcirrusCityPokemonCenter_Npc_BattleGirl:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -67,7 +67,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+IcirrusCityPokemonCenter_Npc_Cubchoo:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

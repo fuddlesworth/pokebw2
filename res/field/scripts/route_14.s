@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/route_14.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry Route14_Sign_Route14
+    ScriptEntry Route14_Sign_TrainerTipsMaximum
+    ScriptEntry Route14_Sign_TrainerTipsWhileUsing
     ScriptEntriesEnd
 
-Script_1:
+Route14_Sign_Route14:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -17,7 +17,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route14_Sign_TrainerTipsMaximum:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -29,7 +29,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+Route14_Sign_TrainerTipsWhileUsing:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE

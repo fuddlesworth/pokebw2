@@ -1,42 +1,42 @@
 #include "asm/field_script.inc"
 #include "text/script/driftveil_city.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
-    ScriptEntry Script_19
-    ScriptEntry Script_20
-    ScriptEntry Script_21
-    ScriptEntry Script_22
-    ScriptEntry Script_23
-    ScriptEntry Script_24
-    ScriptEntry Script_25
-    ScriptEntry Script_26
-    ScriptEntry Script_27
-    ScriptEntry Script_28
-    ScriptEntry Script_29
-    ScriptEntry Script_30
+    ScriptEntry DriftveilCity_Sign_Welcome
+    ScriptEntry DriftveilCity_Sign_Drawbridge
+    ScriptEntry DriftveilCity_Sign_Billowing
+    ScriptEntry DriftveilCity_Sign_Market
+    ScriptEntry DriftveilCity_Sign_Gym
+    ScriptEntry DriftveilCity_Npc_BikerCharles
+    ScriptEntry DriftveilCity_Npc_WorkerGymClay
+    ScriptEntry DriftveilCity_Npc_RoodBattle
+    ScriptEntry DriftveilCity_Npc_ExTeamPlasma
+    ScriptEntry DriftveilCity_Npc_Rival
+    ScriptEntry DriftveilCity_Trigger_TeamPlasmaArrival
+    ScriptEntry DriftveilCity_Init_SetFlags
+    ScriptEntry DriftveilCity_Init_SetPosition
+    ScriptEntry DriftveilCity_Init_ClayScene
+    ScriptEntry DriftveilCity_Npc_BackersFCityPride
+    ScriptEntry DriftveilCity_Npc_TwinsPokemonLeague
+    ScriptEntry DriftveilCity_Npc_BackersFItemBag
+    ScriptEntry DriftveilCity_Npc_AceTrainerMTeam
+    ScriptEntry DriftveilCity_Npc_AceTrainerMLevelUp
+    ScriptEntry DriftveilCity_Npc_RoughneckA
+    ScriptEntry DriftveilCity_Npc_WorkerLook
+    ScriptEntry DriftveilCity_Npc_YoungsterThunder
+    ScriptEntry DriftveilCity_Npc_BackersFOcean
+    ScriptEntry DriftveilCity_Npc_RoughneckFormerMember
+    ScriptEntry DriftveilCity_Npc_BridgeTalker
+    ScriptEntry DriftveilCity_Sign_ClayTunnel
+    ScriptEntry DriftveilCity_Npc_Pokemon
+    ScriptEntry DriftveilCity_Npc_WorkerConstruction
+    ScriptEntry DriftveilCity_Trigger_RoodInvite
+    ScriptEntry DriftveilCity_Trigger_ConstructionBlock
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_12:
+DriftveilCity_Init_SetFlags:
     FlagSet EVENT_FLAG_0x03b6
     FlagSet EVENT_FLAG_0x03b7
     FlagSet EVENT_FLAG_0x03b9
@@ -82,10 +82,10 @@ L_013B:
 L_015A:
     VMHalt
 
-Script_13:
+DriftveilCity_Init_SetPosition:
     VMHalt
 
-Script_14:
+DriftveilCity_Init_ClayScene:
     ActorsPauseAll
     ActorCommandExec 5, Movement_0274
     VMSleep 16
@@ -165,7 +165,7 @@ Movement_029C:
     Move 33, 1
     MoveEnd
 
-Script_11:
+DriftveilCity_Trigger_TeamPlasmaArrival:
     ActorsPauseAll
     PlayerGetGPosition 0x8021, 0x8022
     ActorWalkRoute 255, 220, 432, 1, 8, 0
@@ -303,7 +303,7 @@ Movement_04D0:
     Move 15, 11
     MoveEnd
 
-Script_29:
+DriftveilCity_Trigger_RoodInvite:
     ActorsPauseAll
     ActorCommandExec 2, Movement_0E44
     ActorCommandWait
@@ -396,7 +396,7 @@ Movement_0668:
     Move 12, 1
     MoveEnd
 
-Script_10:
+DriftveilCity_Npc_Rival:
     ActorsPauseAll
     WordSetLoadRivalName 1
     SEPlay SEQ_SE_MESSAGE
@@ -409,7 +409,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+DriftveilCity_Npc_RoodBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -501,7 +501,7 @@ Movement_07EC:
     Move 12, 1
     MoveEnd
 
-Script_9:
+DriftveilCity_Npc_ExTeamPlasma:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -513,7 +513,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+DriftveilCity_Npc_WorkerGymClay:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -525,7 +525,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+DriftveilCity_Sign_Welcome:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -536,7 +536,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+DriftveilCity_Sign_Drawbridge:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -547,7 +547,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+DriftveilCity_Sign_Billowing:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -558,7 +558,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+DriftveilCity_Sign_Market:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -569,7 +569,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+DriftveilCity_Sign_Gym:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -580,7 +580,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_26:
+DriftveilCity_Sign_ClayTunnel:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -591,7 +591,7 @@ Script_26:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+DriftveilCity_Npc_BikerCharles:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -802,7 +802,7 @@ L_0BAD:
     WorkSetConst 0x8025, 0
     VMReturn
 
-Script_15:
+DriftveilCity_Npc_BackersFCityPride:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -814,7 +814,7 @@ Script_15:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+DriftveilCity_Npc_TwinsPokemonLeague:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -826,7 +826,7 @@ Script_16:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+DriftveilCity_Npc_BackersFItemBag:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -838,7 +838,7 @@ Script_17:
     ActorsUnpauseAll
     VMHalt
 
-Script_18:
+DriftveilCity_Npc_AceTrainerMTeam:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -850,7 +850,7 @@ Script_18:
     ActorsUnpauseAll
     VMHalt
 
-Script_19:
+DriftveilCity_Npc_AceTrainerMLevelUp:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -862,7 +862,7 @@ Script_19:
     ActorsUnpauseAll
     VMHalt
 
-Script_27:
+DriftveilCity_Npc_Pokemon:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -876,7 +876,7 @@ Script_27:
     ActorsUnpauseAll
     VMHalt
 
-Script_20:
+DriftveilCity_Npc_RoughneckA:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -888,7 +888,7 @@ Script_20:
     ActorsUnpauseAll
     VMHalt
 
-Script_21:
+DriftveilCity_Npc_WorkerLook:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -900,7 +900,7 @@ Script_21:
     ActorsUnpauseAll
     VMHalt
 
-Script_22:
+DriftveilCity_Npc_YoungsterThunder:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -912,7 +912,7 @@ Script_22:
     ActorsUnpauseAll
     VMHalt
 
-Script_23:
+DriftveilCity_Npc_BackersFOcean:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -924,7 +924,7 @@ Script_23:
     ActorsUnpauseAll
     VMHalt
 
-Script_24:
+DriftveilCity_Npc_RoughneckFormerMember:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -936,7 +936,7 @@ Script_24:
     ActorsUnpauseAll
     VMHalt
 
-Script_25:
+DriftveilCity_Npc_BridgeTalker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -948,7 +948,7 @@ Script_25:
     ActorsUnpauseAll
     VMHalt
 
-Script_28:
+DriftveilCity_Npc_WorkerConstruction:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -960,7 +960,7 @@ Script_28:
     ActorsUnpauseAll
     VMHalt
 
-Script_30:
+DriftveilCity_Trigger_ConstructionBlock:
     ActorsPauseAll
     PlayerGetGPosition 0x8021, 0x8022
     PlayerGetDirection 0x8020

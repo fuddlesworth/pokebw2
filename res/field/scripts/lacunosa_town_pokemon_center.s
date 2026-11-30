@@ -3,16 +3,16 @@
 
 // Script plugin 13, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry LacunosaTownPokemonCenter_Init_DayPart
+    ScriptEntry LacunosaTownPokemonCenter_Npc_Nurse
+    ScriptEntry LacunosaTownPokemonCenter_Npc_Nurse_2
+    ScriptEntry LacunosaTownPokemonCenter_Npc_Policeman
+    ScriptEntry LacunosaTownPokemonCenter_Npc_BadgeStories
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
 
-Script_1:
+LacunosaTownPokemonCenter_Init_DayPart:
     RTCGetDayPart 0x8020
     VMStackPush 0x8020
     VMStackPushConst 3
@@ -31,7 +31,7 @@ L_0053:
 L_0057:
     VMHalt
 
-Script_2:
+LacunosaTownPokemonCenter_Npc_Nurse:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -46,7 +46,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+LacunosaTownPokemonCenter_Npc_Nurse_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -61,7 +61,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+LacunosaTownPokemonCenter_Npc_Policeman:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 1
@@ -88,7 +88,7 @@ L_00F8:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+LacunosaTownPokemonCenter_Npc_BadgeStories:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

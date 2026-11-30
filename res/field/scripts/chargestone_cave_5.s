@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/chargestone_cave_5.h"
 
-    ScriptEntry Script_1
+    ScriptEntry ChargestoneCave5_Event_TeamPlasmaNScene
     ScriptEntriesEnd
 
-Script_1:
+ChargestoneCave5_Event_TeamPlasmaNScene:
     ActorsPauseAll
     EvCameraInit
     EvCameraUnbind

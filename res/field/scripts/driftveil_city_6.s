@@ -1,29 +1,29 @@
 #include "asm/field_script.inc"
 #include "text/script/driftveil_city_6.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
+    ScriptEntry DriftveilCity6_Event_RoodApology
+    ScriptEntry DriftveilCity6_Npc_RoodGiveZorua
+    ScriptEntry DriftveilCity6_Npc_SageA
+    ScriptEntry DriftveilCity6_Npc_SageB
+    ScriptEntry DriftveilCity6_Npc_GruntWaitingN
+    ScriptEntry DriftveilCity6_Npc_PlasmaMemberA
+    ScriptEntry DriftveilCity6_Npc_Hiker
+    ScriptEntry DriftveilCity6_Npc_PlasmaMemberB
+    ScriptEntry DriftveilCity6_Npc_PokemonBwoaf
+    ScriptEntry DriftveilCity6_Npc_PokemonSwwaaa
+    ScriptEntry DriftveilCity6_Npc_PokemonScrarara
+    ScriptEntry DriftveilCity6_Npc_PokemonSkreeree
+    ScriptEntry DriftveilCity6_Npc_PokemonYeowwln
+    ScriptEntry DriftveilCity6_Npc_RivalBattle
+    ScriptEntry DriftveilCity6_Init_Setup
+    ScriptEntry DriftveilCity6_Init_PokemonLeave
+    ScriptEntry DriftveilCity6_Event_FadeIn
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_15:
+DriftveilCity6_Init_Setup:
     MemoryLinkCheckFlag 0, EVENT_WORK_0x400f
     DebugPrint EVENT_WORK_0x400f
     VMStackPush EVENT_WORK_0x400f
@@ -70,7 +70,7 @@ L_00DA:
 L_0103:
     VMHalt
 
-Script_16:
+DriftveilCity6_Init_PokemonLeave:
     ActorsPauseAll
     ActorWalkRoute 13, 7, 21, 1, 16, 1
     ActorCommandWait
@@ -88,7 +88,7 @@ Script_16:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+DriftveilCity6_Event_FadeIn:
     ActorsPauseAll
     FadeInBlack
     FadeWait
@@ -113,7 +113,7 @@ L_018D:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+DriftveilCity6_Event_RoodApology:
     ActorsPauseAll
     ActorWalkRoute 255, 7, 20, 1, 8, 0
     VMSleep 16
@@ -202,7 +202,7 @@ L_0316:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+DriftveilCity6_Npc_RoodGiveZorua:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0121
     VMStackPushConst 0
@@ -446,7 +446,7 @@ Movement_06E4:
     Move 36, 2
     MoveEnd
 
-Script_3:
+DriftveilCity6_Npc_SageA:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 0
@@ -473,7 +473,7 @@ L_072F:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+DriftveilCity6_Npc_SageB:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 0
@@ -500,7 +500,7 @@ L_0778:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+DriftveilCity6_Npc_GruntWaitingN:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -512,7 +512,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+DriftveilCity6_Npc_PlasmaMemberA:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -524,7 +524,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+DriftveilCity6_Npc_Hiker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -536,7 +536,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+DriftveilCity6_Npc_PlasmaMemberB:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -548,7 +548,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+DriftveilCity6_Npc_PokemonBwoaf:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -562,7 +562,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+DriftveilCity6_Npc_PokemonSwwaaa:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -576,7 +576,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+DriftveilCity6_Npc_PokemonScrarara:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -590,7 +590,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+DriftveilCity6_Npc_PokemonSkreeree:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -604,7 +604,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+DriftveilCity6_Npc_PokemonYeowwln:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -618,7 +618,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+DriftveilCity6_Npc_RivalBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

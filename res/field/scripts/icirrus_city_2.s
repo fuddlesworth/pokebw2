@@ -1,33 +1,33 @@
 #include "asm/field_script.inc"
 #include "text/script/icirrus_city_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
+    ScriptEntry IcirrusCity2_Npc_Scientist
+    ScriptEntry IcirrusCity2_Npc_GymGuide
+    ScriptEntry IcirrusCity2_Event_GymSign
+    ScriptEntry IcirrusCity2_Trigger_Switch1
+    ScriptEntry IcirrusCity2_Trigger_Switch2
+    ScriptEntry IcirrusCity2_Trigger_Switch3
+    ScriptEntry IcirrusCity2_Trigger_Ice1
+    ScriptEntry IcirrusCity2_Trigger_Ice2
+    ScriptEntry IcirrusCity2_Trigger_Ice3
+    ScriptEntry IcirrusCity2_Trigger_Ice4
+    ScriptEntry IcirrusCity2_Trigger_Ice5
+    ScriptEntry IcirrusCity2_Trigger_Ice6
+    ScriptEntry IcirrusCity2_Trigger_Ice7
+    ScriptEntry IcirrusCity2_Trigger_Ice8
+    ScriptEntry IcirrusCity2_Init_Flags
+    ScriptEntry IcirrusCity2_Event_BrycenThanks
+    ScriptEntry IcirrusCity2_Init_Actors
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_17:
+IcirrusCity2_Init_Actors:
     VMCall L_00D4
     VMHalt
 
-Script_15:
+IcirrusCity2_Init_Flags:
     MemoryLinkCheckFlag 0, EVENT_WORK_0x400c
     VMStackPush EVENT_WORK_0x400c
     VMStackPushConst 1
@@ -88,7 +88,7 @@ L_0124:
 L_0128:
     VMReturn
 
-Script_1:
+IcirrusCity2_Npc_Scientist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -139,7 +139,7 @@ L_01B5:
     WorkSetConst EVENT_WORK_0x4047, 1
     VMReturn
 
-Script_16:
+IcirrusCity2_Event_BrycenThanks:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait
@@ -281,7 +281,7 @@ L_03D8:
     FlagSet EVENT_FLAG_0x038b
     VMReturn
 
-Script_2:
+IcirrusCity2_Npc_GymGuide:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x038b
     VMStackPushConst 0
@@ -308,7 +308,7 @@ L_0427:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+IcirrusCity2_Event_GymSign:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Former Icirrus City\nPokémon Gym"
@@ -319,7 +319,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+IcirrusCity2_Trigger_Switch1:
     ActorsPauseAll
     SEPlay SEQ_SE_FLD_64
     IcirrusGymCallSwitchAnim 0
@@ -343,7 +343,7 @@ L_04A5:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+IcirrusCity2_Trigger_Switch2:
     ActorsPauseAll
     SEPlay SEQ_SE_FLD_64
     IcirrusGymCallSwitchAnim 1
@@ -367,7 +367,7 @@ L_050E:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+IcirrusCity2_Trigger_Switch3:
     ActorsPauseAll
     SEPlay SEQ_SE_FLD_64
     IcirrusGymCallSwitchAnim 2
@@ -391,7 +391,7 @@ L_0577:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+IcirrusCity2_Trigger_Ice1:
     ActorsPauseAll
     PlayerTurnByTrigger
     IcirrusGymToggleMovementAtPlace 0
@@ -399,7 +399,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+IcirrusCity2_Trigger_Ice2:
     ActorsPauseAll
     PlayerTurnByTrigger
     IcirrusGymToggleMovementAtPlace 1
@@ -407,7 +407,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+IcirrusCity2_Trigger_Ice3:
     ActorsPauseAll
     PlayerTurnByTrigger
     IcirrusGymToggleMovementAtPlace 2
@@ -415,7 +415,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+IcirrusCity2_Trigger_Ice4:
     ActorsPauseAll
     PlayerTurnByTrigger
     IcirrusGymToggleMovementAtPlace 3
@@ -423,7 +423,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+IcirrusCity2_Trigger_Ice5:
     ActorsPauseAll
     PlayerTurnByTrigger
     IcirrusGymToggleMovementAtPlace 5
@@ -431,7 +431,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+IcirrusCity2_Trigger_Ice6:
     ActorsPauseAll
     PlayerTurnByTrigger
     IcirrusGymToggleMovementAtPlace 4
@@ -439,7 +439,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+IcirrusCity2_Trigger_Ice7:
     ActorsPauseAll
     PlayerTurnByTrigger
     IcirrusGymToggleMovementAtPlace 7
@@ -447,7 +447,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+IcirrusCity2_Trigger_Ice8:
     ActorsPauseAll
     PlayerTurnByTrigger
     IcirrusGymToggleMovementAtPlace 6

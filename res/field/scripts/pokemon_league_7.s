@@ -3,16 +3,16 @@
 
 // Script plugin 3, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry PokemonLeague7_Init_Empty
+    ScriptEntry PokemonLeague7_Init_SetPosition
+    ScriptEntry PokemonLeague7_Init_SetCamera
+    ScriptEntry PokemonLeague7_Npc_MarshalBattle
+    ScriptEntry PokemonLeague7_Trigger_MarshalModel
+    ScriptEntry PokemonLeague7_Trigger_MarshalPlatform
+    ScriptEntry PokemonLeague7_Trigger_WarpPad
     ScriptEntriesEnd
 
-Script_1:
+PokemonLeague7_Init_Empty:
     VMStackPushFlag EVENT_FLAG_0x0969
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -22,7 +22,7 @@ Script_1:
 L_0037:
     VMHalt
 
-Script_2:
+PokemonLeague7_Init_SetPosition:
     VMStackPush EVENT_WORK_0x4001
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -39,7 +39,7 @@ L_0058:
 L_0073:
     VMHalt
 
-Script_3:
+PokemonLeague7_Init_SetCamera:
     VMStackPush EVENT_WORK_0x4001
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -61,7 +61,7 @@ L_00A2:
 L_00BD:
     VMHalt
 
-Script_4:
+PokemonLeague7_Npc_MarshalBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -276,7 +276,7 @@ L_03B1:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+PokemonLeague7_Trigger_MarshalModel:
     ActorsPauseAll
     VMSleep 5
     PlayMarshalModel0
@@ -290,7 +290,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+PokemonLeague7_Trigger_MarshalPlatform:
     ActorsPauseAll
     DisableRailLines 3
     SetCamera 3
@@ -312,7 +312,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+PokemonLeague7_Trigger_WarpPad:
     ActorsPauseAll
     MapChangeWarpPad ZONE_POKEMON_LEAGUE_2, 31, 48, 0
     FinishAllEvents

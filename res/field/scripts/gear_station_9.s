@@ -3,21 +3,21 @@
 
 // Script plugin 1, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry GearStation9_Init_SetPosition
+    ScriptEntry GearStation9_Init_Setup
+    ScriptEntry GearStation9_Bg_SubwayMap
+    ScriptEntry GearStation9_Npc_Attendant
     ScriptEntriesEnd
 
-Script_1:
+GearStation9_Init_SetPosition:
     RTCallGlobal 10339
     VMHalt
 
-Script_2:
+GearStation9_Init_Setup:
     RTCallGlobal 10339
     VMHalt
 
-Script_3:
+GearStation9_Bg_SubwayMap:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a subway map of the Unova region.[f000]븁\u0000"
@@ -34,7 +34,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+GearStation9_Npc_Attendant:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "This is the platform for the train to\nAnville Town."

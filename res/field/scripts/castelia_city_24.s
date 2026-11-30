@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_24.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry CasteliaCity24_Npc_BackersM
+    ScriptEntry CasteliaCity24_Npc_GuitaristChat
+    ScriptEntry CasteliaCity24_Npc_PokemonCryWhooon
     ScriptEntriesEnd
 
-Script_1:
+CasteliaCity24_Npc_BackersM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -18,7 +18,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+CasteliaCity24_Npc_GuitaristChat:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -46,7 +46,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+CasteliaCity24_Npc_PokemonCryWhooon:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

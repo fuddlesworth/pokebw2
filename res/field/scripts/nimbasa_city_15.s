@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/nimbasa_city_15.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry NimbasaCity15_Npc_AceTrainerM
+    ScriptEntry NimbasaCity15_Npc_AceTrainerF
+    ScriptEntry NimbasaCity15_Npc_PokemonCry
     ScriptEntriesEnd
 
-Script_1:
+NimbasaCity15_Npc_AceTrainerM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -18,7 +18,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+NimbasaCity15_Npc_AceTrainerF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -30,7 +30,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NimbasaCity15_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

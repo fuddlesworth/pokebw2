@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_18.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry CasteliaCity18_Npc_SchoolKidMedals
+    ScriptEntry CasteliaCity18_Npc_ClerkManiacs
+    ScriptEntry CasteliaCity18_Npc_YoungsterRoggenrola
+    ScriptEntry CasteliaCity18_Npc_PokemonCrySturrr
     ScriptEntriesEnd
 
-Script_1:
+CasteliaCity18_Npc_SchoolKidMedals:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -109,7 +109,7 @@ L_0185:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+CasteliaCity18_Npc_ClerkManiacs:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -121,7 +121,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+CasteliaCity18_Npc_YoungsterRoggenrola:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -133,7 +133,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+CasteliaCity18_Npc_PokemonCrySturrr:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

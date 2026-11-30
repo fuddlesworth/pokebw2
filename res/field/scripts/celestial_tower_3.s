@@ -1,16 +1,16 @@
 #include "asm/field_script.inc"
 #include "text/script/celestial_tower_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry CelestialTower3_Init_SetPosition
+    ScriptEntry CelestialTower3_Npc_NurseryAideIlse
+    ScriptEntry CelestialTower3_Npc_SchoolKidAlberta
+    ScriptEntry CelestialTower3_Trigger_SchoolKidAlberta
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+CelestialTower3_Init_SetPosition:
     VMStackPush EVENT_WORK_0x40ee
     VMStackPushConst 3
     VMStackCmp CMP_GE
@@ -24,7 +24,7 @@ Script_1:
 L_0053:
     VMHalt
 
-Script_2:
+CelestialTower3_Npc_NurseryAideIlse:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -81,7 +81,7 @@ L_0128:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+CelestialTower3_Npc_SchoolKidAlberta:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -133,7 +133,7 @@ L_01CA:
 L_01CC:
     VMReturn
 
-Script_4:
+CelestialTower3_Trigger_SchoolKidAlberta:
     ActorsPauseAll
     TrainerBGMPlayPush TRAINER_SCHOOL_KID_ALBERTA
     ActorCommandExec 3, Movement_026C

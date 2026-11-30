@@ -1,15 +1,15 @@
 #include "asm/field_script.inc"
 #include "text/script/striaton_city_8.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry StriatonCity8_Init_Version
+    ScriptEntry StriatonCity8_Npc_FireTrainer
+    ScriptEntry StriatonCity8_Npc_PCBreeder
+    ScriptEntry StriatonCity8_Npc_PokemonCry
+    ScriptEntry StriatonCity8_Npc_VersionPokemon
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_1:
+StriatonCity8_Init_Version:
     GameGetVersion 0x8020
     VMStackPush 0x8020
     VMStackPushConst 23
@@ -24,7 +24,7 @@ L_003F:
 L_0045:
     VMHalt
 
-Script_2:
+StriatonCity8_Npc_FireTrainer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -36,7 +36,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+StriatonCity8_Npc_PCBreeder:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -48,7 +48,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+StriatonCity8_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -62,7 +62,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+StriatonCity8_Npc_VersionPokemon:
     ActorsPauseAll
     GameGetVersion 0x8020
     VMStackPush 0x8020

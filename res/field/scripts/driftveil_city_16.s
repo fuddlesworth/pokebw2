@@ -1,9 +1,9 @@
 #include "asm/field_script.inc"
 
-    ScriptEntry Script_1
+    ScriptEntry DriftveilCity16_Npc_VeteranM
     ScriptEntriesEnd
 
-Script_1:
+DriftveilCity16_Npc_VeteranM:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001

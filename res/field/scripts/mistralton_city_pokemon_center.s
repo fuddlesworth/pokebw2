@@ -3,14 +3,14 @@
 
 // Script plugin 13, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry MistraltonCityPokemonCenter_Npc_Nurse
+    ScriptEntry MistraltonCityPokemonCenter_Npc_Nurse_2
+    ScriptEntry MistraltonCityPokemonCenter_Npc_Pilot
+    ScriptEntry MistraltonCityPokemonCenter_Npc_PokemonCry
+    ScriptEntry MistraltonCityPokemonCenter_Npc_SchoolKidF
     ScriptEntriesEnd
 
-Script_1:
+MistraltonCityPokemonCenter_Npc_Nurse:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -25,7 +25,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+MistraltonCityPokemonCenter_Npc_Nurse_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -40,7 +40,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+MistraltonCityPokemonCenter_Npc_Pilot:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -52,7 +52,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+MistraltonCityPokemonCenter_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -66,7 +66,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+MistraltonCityPokemonCenter_Npc_SchoolKidF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

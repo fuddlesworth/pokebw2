@@ -1,18 +1,18 @@
 #include "asm/field_script.inc"
 #include "text/script/nuvema_town.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
+    ScriptEntry NuvemaTown_Sign_Town
+    ScriptEntry NuvemaTown_Sign_PlayerHouse
+    ScriptEntry NuvemaTown_Sign_CherenHouse
+    ScriptEntry NuvemaTown_Sign_BiancaHouse
+    ScriptEntry NuvemaTown_Sign_JuniperLab
+    ScriptEntry NuvemaTown_Npc_BackersM
+    ScriptEntry NuvemaTown_Npc_BackersF
+    ScriptEntry NuvemaTown_Npc_Twins
+    ScriptEntry NuvemaTown_Init_Setup
     ScriptEntriesEnd
 
-Script_9:
+NuvemaTown_Init_Setup:
     VMStackPush EVENT_WORK_0x4115
     VMStackPushConst 4
     VMStackCmp CMP_NE
@@ -26,7 +26,7 @@ Script_9:
 L_004F:
     VMHalt
 
-Script_1:
+NuvemaTown_Sign_Town:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -37,7 +37,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+NuvemaTown_Sign_PlayerHouse:
     ActorsPauseAll
     MemoryLinkIsPlayerLinked 2, EVENT_WORK_0x400f
     VMStackPush EVENT_WORK_0x400f
@@ -64,7 +64,7 @@ L_00B6:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NuvemaTown_Sign_CherenHouse:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -75,7 +75,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+NuvemaTown_Sign_BiancaHouse:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -86,7 +86,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+NuvemaTown_Sign_JuniperLab:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -97,7 +97,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+NuvemaTown_Npc_BackersM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -109,7 +109,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+NuvemaTown_Npc_BackersF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -137,7 +137,7 @@ L_0171:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+NuvemaTown_Npc_Twins:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

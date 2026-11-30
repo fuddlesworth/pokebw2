@@ -1,14 +1,14 @@
 #include "asm/field_script.inc"
 #include "text/script/virbank_city_5.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry VirbankCity5_Npc_Man
+    ScriptEntry VirbankCity5_Npc_Veteran
+    ScriptEntry VirbankCity5_Npc_FerryAttendant
+    ScriptEntry VirbankCity5_Npc_RivalFerry
+    ScriptEntry VirbankCity5_Event_FadeIn
     ScriptEntriesEnd
 
-Script_5:
+VirbankCity5_Event_FadeIn:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait
@@ -17,7 +17,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+VirbankCity5_Npc_Man:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -29,7 +29,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+VirbankCity5_Npc_Veteran:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -52,7 +52,7 @@ L_0075:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+VirbankCity5_Npc_FerryAttendant:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -87,7 +87,7 @@ L_00F0:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+VirbankCity5_Npc_RivalFerry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/striaton_city_6.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry StriatonCity6_Npc_NicknameGentleman
+    ScriptEntry StriatonCity6_Npc_Traveler
+    ScriptEntry StriatonCity6_Npc_Aide
     ScriptEntriesEnd
 
-Script_1:
+StriatonCity6_Npc_NicknameGentleman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -18,7 +18,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+StriatonCity6_Npc_Traveler:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -30,7 +30,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+StriatonCity6_Npc_Aide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

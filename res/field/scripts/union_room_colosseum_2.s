@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/union_room_colosseum_2.h"
 
-    ScriptEntry Script_1
+    ScriptEntry UnionRoomColosseum2_Npc_Attendant
     ScriptEntriesEnd
 
-Script_1:
+UnionRoomColosseum2_Npc_Attendant:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

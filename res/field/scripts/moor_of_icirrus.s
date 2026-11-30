@@ -1,21 +1,21 @@
 #include "asm/field_script.inc"
 #include "text/script/moor_of_icirrus.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry MoorOfIcirrus_Event_Unused1
+    ScriptEntry MoorOfIcirrus_Event_Unused2
+    ScriptEntry MoorOfIcirrus_Npc_ArtistLegend
     ScriptEntriesEnd
 
-Script_2:
+MoorOfIcirrus_Event_Unused2:
     ActorsPauseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+MoorOfIcirrus_Event_Unused1:
     VMHalt
 
-Script_3:
+MoorOfIcirrus_Npc_ArtistLegend:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0

@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/mistralton_city_4.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry MistraltonCity4_Npc_SweetHeartTrader
+    ScriptEntry MistraltonCity4_Npc_TMMaster
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_1:
+MistraltonCity4_Npc_SweetHeartTrader:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -18,7 +18,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+MistraltonCity4_Npc_TMMaster:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x01c7
     VMStackPushConst 1

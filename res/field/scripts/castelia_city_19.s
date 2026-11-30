@@ -1,18 +1,18 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_19.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
+    ScriptEntry CasteliaCity19_Npc_ScientistDirector
+    ScriptEntry CasteliaCity19_Npc_PersonGame
+    ScriptEntry CasteliaCity19_Npc_PersonDesigner
+    ScriptEntry CasteliaCity19_Npc_DeveloperMorimoto
+    ScriptEntry CasteliaCity19_Npc_DeveloperNishino
+    ScriptEntry CasteliaCity19_Npc_PersonSoundDesigner
+    ScriptEntry CasteliaCity19_Npc_BackersGreeting
+    ScriptEntry CasteliaCity19_Npc_PersonNowEr
+    ScriptEntry CasteliaCity19_Npc_ScientistCold
     ScriptEntriesEnd
 
-Script_1:
+CasteliaCity19_Npc_ScientistDirector:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -129,7 +129,7 @@ L_019D:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+CasteliaCity19_Npc_PersonGame:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -141,7 +141,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+CasteliaCity19_Npc_PersonDesigner:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -153,7 +153,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+CasteliaCity19_Npc_DeveloperMorimoto:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 0
@@ -248,7 +248,7 @@ L_031E:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+CasteliaCity19_Npc_DeveloperNishino:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 0
@@ -358,7 +358,7 @@ L_048C:
 L_048E:
     VMReturn
 
-Script_6:
+CasteliaCity19_Npc_PersonSoundDesigner:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -370,7 +370,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+CasteliaCity19_Npc_BackersGreeting:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -382,7 +382,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+CasteliaCity19_Npc_PersonNowEr:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -394,7 +394,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+CasteliaCity19_Npc_ScientistCold:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

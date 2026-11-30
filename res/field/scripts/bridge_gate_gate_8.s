@@ -1,22 +1,22 @@
 #include "asm/field_script.inc"
 #include "text/script/bridge_gate_gate_8.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry BridgeGateGate8_Init_Load
+    ScriptEntry BridgeGateGate8_Event_Placeholder
+    ScriptEntry BridgeGateGate8_Bg_MarineTubeSign
+    ScriptEntry BridgeGateGate8_Npc_GateAttendant
+    ScriptEntry BridgeGateGate8_Trigger_JanitorCleaning
+    ScriptEntry BridgeGateGate8_Npc_Janitor
+    ScriptEntry BridgeGateGate8_Npc_Lady
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+BridgeGateGate8_Init_Load:
     VMHalt
 
-Script_4:
+BridgeGateGate8_Npc_GateAttendant:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x411e
     VMStackPushConst 0
@@ -43,7 +43,7 @@ L_0075:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+BridgeGateGate8_Npc_Lady:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -55,7 +55,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+BridgeGateGate8_Npc_Janitor:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -67,7 +67,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+BridgeGateGate8_Trigger_JanitorCleaning:
     ActorsPauseAll
     PlayerGetGPosition 0x8021, 0x8022
     ActorCommandExec 1, Movement_0114
@@ -98,13 +98,13 @@ Movement_0114:
     Move 75, 1
     MoveEnd
 
-Script_2:
+BridgeGateGate8_Event_Placeholder:
     ActorsPauseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+BridgeGateGate8_Bg_MarineTubeSign:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a sign that explains\nthe Marine Tube.[f000]븁\u0000"

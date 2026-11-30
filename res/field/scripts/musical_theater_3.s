@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/musical_theater_3.h"
 
-    ScriptEntry Script_1
+    ScriptEntry MusicalTheater3_Event_PropCase
     ScriptEntriesEnd
 
-Script_1:
+MusicalTheater3_Event_PropCase:
     ActorsPauseAll
     EvCameraInit
     EvCameraUnbind

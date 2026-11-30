@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/striaton_city_10.h"
 
-    ScriptEntry Script_1
+    ScriptEntry StriatonCity10_Event_GymLeadersTalk
     ScriptEntriesEnd
 
-Script_1:
+StriatonCity10_Event_GymLeadersTalk:
     ActorsPauseAll
     EvCameraInit
     EvCameraUnbind

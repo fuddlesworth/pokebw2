@@ -1,23 +1,23 @@
 #include "asm/field_script.inc"
 #include "text/script/route_6_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
+    ScriptEntry Route6_2_Bg_SeasonGlass
+    ScriptEntry Route6_2_Bg_TemperatureDisplay
+    ScriptEntry Route6_2_Event_CherenTalk
+    ScriptEntry Route6_2_Npc_Cheren
+    ScriptEntry Route6_2_Init_Season
+    ScriptEntry Route6_2_Npc_SeasonScientist
+    ScriptEntry Route6_2_Npc_ChangeScientist
+    ScriptEntry Route6_2_Npc_DeerlingGift
+    ScriptEntry Route6_2_Npc_CaseScientist
+    ScriptEntry Route6_2_Npc_DeerlingSpring
+    ScriptEntry Route6_2_Npc_DeerlingSummer
+    ScriptEntry Route6_2_Npc_DeerlingAutumn
+    ScriptEntry Route6_2_Npc_DeerlingWinter
+    ScriptEntry Route6_2_Npc_WeatherMoveTutor
     ScriptEntriesEnd
 
-Script_5:
+Route6_2_Init_Season:
     WorkSetConst 0x8020, 0
     RTCGetSeason 0x8020
     VMStackPush 0x8020
@@ -54,7 +54,7 @@ L_00BF:
     WorkSetConst 0x8020, 0
     VMHalt
 
-Script_3:
+Route6_2_Event_CherenTalk:
     ActorsPauseAll
     ActorWalkRoute 255, 6, 7, 1, 8, 0
     ActorCommandWait
@@ -86,7 +86,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+Route6_2_Npc_Cheren:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -98,7 +98,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+Route6_2_Bg_SeasonGlass:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     WorkSetConst 0x8021, 0
@@ -141,7 +141,7 @@ L_01E6:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route6_2_Bg_TemperatureDisplay:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     WorkSetConst 0x8022, 0
@@ -190,7 +190,7 @@ L_0287:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+Route6_2_Npc_SeasonScientist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -202,7 +202,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+Route6_2_Npc_ChangeScientist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -214,7 +214,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+Route6_2_Npc_DeerlingGift:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -336,7 +336,7 @@ L_04A0:
     WorkSetConst 0x8024, 0
     VMReturn
 
-Script_9:
+Route6_2_Npc_CaseScientist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -348,7 +348,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+Route6_2_Npc_DeerlingSpring:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -362,7 +362,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+Route6_2_Npc_DeerlingSummer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -376,7 +376,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+Route6_2_Npc_DeerlingAutumn:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -390,7 +390,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+Route6_2_Npc_DeerlingWinter:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -404,7 +404,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+Route6_2_Npc_WeatherMoveTutor:
     ActorsPauseAll
     WorkSetConst 0x8027, 0
     WorkSetConst 0x8028, 0

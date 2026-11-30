@@ -1,23 +1,23 @@
 #include "asm/field_script.inc"
 #include "text/script/nuvema_town_lab.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
+    ScriptEntry NuvemaTownLab_Bg_Photo
+    ScriptEntry NuvemaTownLab_Bg_AdventureRule1
+    ScriptEntry NuvemaTownLab_Bg_AdventureRule2
+    ScriptEntry NuvemaTownLab_Bg_Books
+    ScriptEntry NuvemaTownLab_Bg_ResearchMaterials
+    ScriptEntry NuvemaTownLab_Npc_JuniperPermit
+    ScriptEntry NuvemaTownLab_Npc_CedricSuperRod
+    ScriptEntry NuvemaTownLab_Npc_PokemonCry
+    ScriptEntry NuvemaTownLab_Npc_PokemonCry_2
+    ScriptEntry NuvemaTownLab_Init_Setup
     ScriptEntriesEnd
 
-Script_10:
+NuvemaTownLab_Init_Setup:
     HollowRivalSetValue 0, 0
     VMHalt
 
-Script_1:
+NuvemaTownLab_Bg_Photo:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Father and daughter...[f000]븁\u0000\nIt's a picture of the two\nProfessor Junipers."
@@ -28,7 +28,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+NuvemaTownLab_Bg_AdventureRule1:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Adventure Rule No. 1\nThe X Button opens the menu."
@@ -39,7 +39,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NuvemaTownLab_Bg_AdventureRule2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Adventure Rule No. 2\nRecord your progress with SAVE."
@@ -50,7 +50,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+NuvemaTownLab_Bg_Books:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "There are lots of books about Pokémon!"
@@ -61,7 +61,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+NuvemaTownLab_Bg_ResearchMaterials:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "There are lots of materials and\nresearch reports about Pokémon!"
@@ -72,7 +72,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+NuvemaTownLab_Npc_JuniperPermit:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -109,7 +109,7 @@ L_010F:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+NuvemaTownLab_Npc_CedricSuperRod:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -158,7 +158,7 @@ L_01B8:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+NuvemaTownLab_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -172,7 +172,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+NuvemaTownLab_Npc_PokemonCry_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

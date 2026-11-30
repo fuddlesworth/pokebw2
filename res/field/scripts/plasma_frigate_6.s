@@ -1,30 +1,30 @@
 #include "asm/field_script.inc"
 #include "text/script/plasma_frigate_6.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
+    ScriptEntry PlasmaFrigate6_Trigger_WarpPad
+    ScriptEntry PlasmaFrigate6_Init_Empty
+    ScriptEntry PlasmaFrigate6_Init_SetPosition
+    ScriptEntry PlasmaFrigate6_Init_EmptySecond
+    ScriptEntry PlasmaFrigate6_Init_ShadowTriadScene
+    ScriptEntry PlasmaFrigate6_Npc_ShadowTriadA
+    ScriptEntry PlasmaFrigate6_Npc_ShadowTriadBattle
+    ScriptEntry PlasmaFrigate6_Npc_ShadowTriadMultiBattle
+    ScriptEntry PlasmaFrigate6_Npc_Cheren
+    ScriptEntry PlasmaFrigate6_Npc_PokemonCry
+    ScriptEntry PlasmaFrigate6_Trigger_ShadowTriad
+    ScriptEntry PlasmaFrigate6_Bg_MapMonitor
+    ScriptEntry PlasmaFrigate6_Bg_DataMonitor
+    ScriptEntry PlasmaFrigate6_Bg_VoicesMonitor
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
 
-Script_2:
+PlasmaFrigate6_Init_Empty:
     VMHalt
 
-Script_3:
+PlasmaFrigate6_Init_SetPosition:
     VMStackPush EVENT_WORK_0x40f4
     VMStackPushConst 4
     VMStackCmp CMP_EQ
@@ -50,10 +50,10 @@ L_0089:
 L_00B8:
     VMHalt
 
-Script_4:
+PlasmaFrigate6_Init_EmptySecond:
     VMHalt
 
-Script_5:
+PlasmaFrigate6_Init_ShadowTriadScene:
     WordSetPlayerName 0
     WordSetLoadRivalName 1
     FlagReset EVENT_FLAG_0x0350
@@ -214,7 +214,7 @@ Movement_0384:
     Move 13, 3
     MoveEnd
 
-Script_6:
+PlasmaFrigate6_Npc_ShadowTriadA:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -226,7 +226,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+PlasmaFrigate6_Npc_ShadowTriadBattle:
     ActorsPauseAll
     TrainerFlagGet TRAINER_TEAM_PLASMA_SHADOW_2, 0x8010
     VMStackPush 0x8010
@@ -273,7 +273,7 @@ L_0444:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+PlasmaFrigate6_Npc_ShadowTriadMultiBattle:
     ActorsPauseAll
     TrainerFlagGet TRAINER_TEAM_PLASMA_SHADOW_3, 0x8010
     VMStackPush 0x8010
@@ -387,7 +387,7 @@ L_05D1:
     FlagSet EVENT_FLAG_0x0359
     VMReturn
 
-Script_9:
+PlasmaFrigate6_Npc_Cheren:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
@@ -442,7 +442,7 @@ L_069E:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+PlasmaFrigate6_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     PVPlay 510, 0
@@ -466,7 +466,7 @@ L_06E1:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+PlasmaFrigate6_Trigger_ShadowTriad:
     ActorsPauseAll
     PlayerGetGPosition 0x8022, 0x8023
     VMStackPush 0x8022
@@ -536,7 +536,7 @@ Movement_07B4:
     Move 72, 1
     MoveEnd
 
-Script_1:
+PlasmaFrigate6_Trigger_WarpPad:
     ActorsPauseAll
     GameGetVersion 0x8020
     PlayerGetDirection 0x8021
@@ -555,7 +555,7 @@ L_07FF:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+PlasmaFrigate6_Bg_MapMonitor:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     VMStackPushFlag EVENT_FLAG_0x0960
@@ -577,7 +577,7 @@ L_082E:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+PlasmaFrigate6_Bg_DataMonitor:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     VMStackPushFlag EVENT_FLAG_0x0960
@@ -599,7 +599,7 @@ L_0861:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+PlasmaFrigate6_Bg_VoicesMonitor:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     VMStackPushFlag EVENT_FLAG_0x0960

@@ -1,15 +1,15 @@
 #include "asm/field_script.inc"
 #include "text/script/virbank_city_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
+    ScriptEntry VirbankCity3_Npc_Worker
+    ScriptEntry VirbankCity3_Npc_Aide
+    ScriptEntry VirbankCity3_Npc_Aide_2
+    ScriptEntry VirbankCity3_Npc_Shopper
+    ScriptEntry VirbankCity3_Npc_RepelTwin
+    ScriptEntry VirbankCity3_Npc_Twin
     ScriptEntriesEnd
 
-Script_1:
+VirbankCity3_Npc_Worker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -21,7 +21,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+VirbankCity3_Npc_Aide:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -49,7 +49,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+VirbankCity3_Npc_Aide_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -61,7 +61,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+VirbankCity3_Npc_Shopper:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -73,7 +73,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+VirbankCity3_Npc_RepelTwin:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -85,7 +85,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+VirbankCity3_Npc_Twin:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

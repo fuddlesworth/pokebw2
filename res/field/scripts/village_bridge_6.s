@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/village_bridge_6.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry VillageBridge6_Init_DailyFlags
+    ScriptEntry VillageBridge6_Npc_Woman
+    ScriptEntry VillageBridge6_Npc_Aide
     ScriptEntriesEnd
 
-Script_1:
+VillageBridge6_Init_DailyFlags:
     WorkSetConst 0x8020, 0
     Random 0x8020, 3
     VMStackPushFlag EVENT_FLAG_DAILY_0x0ac2
@@ -46,7 +46,7 @@ L_0087:
 L_009E:
     VMHalt
 
-Script_2:
+VillageBridge6_Npc_Woman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -84,7 +84,7 @@ L_0111:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+VillageBridge6_Npc_Aide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

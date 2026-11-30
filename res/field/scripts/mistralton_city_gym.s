@@ -1,20 +1,20 @@
 #include "asm/field_script.inc"
 #include "text/script/mistralton_city_gym.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry MistraltonCityGym_Npc_SkylaBattle
+    ScriptEntry MistraltonCityGym_Init_Setup
+    ScriptEntry MistraltonCityGym_Init_PlaceNpcs
+    ScriptEntry MistraltonCityGym_Init_FanAmbience
+    ScriptEntry MistraltonCityGym_Trigger_WindCannon
+    ScriptEntry MistraltonCityGym_Npc_Guide
+    ScriptEntry MistraltonCityGym_Sign_Gym
     ScriptEntriesEnd
 
-Script_2:
+MistraltonCityGym_Init_Setup:
     FlagSet EVENT_FLAG_0x01f0
     VMHalt
 
-Script_3:
+MistraltonCityGym_Init_PlaceNpcs:
     VMStackPush EVENT_WORK_0x409f
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -26,11 +26,11 @@ L_0049:
     Gym0601FanAmbienceStart
     VMHalt
 
-Script_4:
+MistraltonCityGym_Init_FanAmbience:
     Gym0601FanAmbienceStart
     VMHalt
 
-Script_1:
+MistraltonCityGym_Npc_SkylaBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -170,7 +170,7 @@ L_0217:
     WorkAdd EVENT_WORK_0x40c2, 1
     VMReturn
 
-Script_5:
+MistraltonCityGym_Trigger_WindCannon:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x409f
     VMStackPushConst 0
@@ -253,7 +253,7 @@ L_036A:
     EvCameraEnd
     VMReturn
 
-Script_6:
+MistraltonCityGym_Npc_Guide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -279,7 +279,7 @@ L_03BB:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+MistraltonCityGym_Sign_Gym:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     WorkSetConst 0x8024, 0

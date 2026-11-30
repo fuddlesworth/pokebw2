@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_31.h"
 
-    ScriptEntry Script_1
+    ScriptEntry CasteliaCity31_Npc_VeteranM
     ScriptEntriesEnd
 
-Script_1:
+CasteliaCity31_Npc_VeteranM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

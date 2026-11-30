@@ -1,23 +1,23 @@
 #include "asm/field_script.inc"
 #include "text/script/icirrus_city.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
+    ScriptEntry IcirrusCity_Sign_Town
+    ScriptEntry IcirrusCity_Sign_FanClub
+    ScriptEntry IcirrusCity_Sign_Gym
+    ScriptEntry IcirrusCity_Npc_LassLegend
+    ScriptEntry IcirrusCity_Npc_ParasolLadyTower
+    ScriptEntry IcirrusCity_Npc_BackersLegend
+    ScriptEntry IcirrusCity_Npc_BlackBeltBrycen
+    ScriptEntry IcirrusCity_Npc_PlasmaTruth
+    ScriptEntry IcirrusCity_Npc_PlasmaWorld
+    ScriptEntry IcirrusCity_Npc_PlasmaSplicers
+    ScriptEntry IcirrusCity_Npc_PlasmaIdeals
+    ScriptEntry IcirrusCity_Npc_ParasolLadyWetlands
+    ScriptEntry IcirrusCity_Trigger_GhetsisBattle
+    ScriptEntry IcirrusCity_Init_Season
     ScriptEntriesEnd
 
-Script_14:
+IcirrusCity_Init_Season:
     WorkSetConst 0x8020, 0
     RTCGetSeason 0x8020
     WorkCmpConst EVENT_WORK_0x418c, 1
@@ -84,7 +84,7 @@ L_010C:
     WorkSetConst 0x8020, 0
     VMHalt
 
-Script_1:
+IcirrusCity_Sign_Town:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -95,7 +95,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+IcirrusCity_Sign_FanClub:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -106,7 +106,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+IcirrusCity_Sign_Gym:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -117,7 +117,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+IcirrusCity_Npc_LassLegend:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -130,7 +130,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+IcirrusCity_Npc_ParasolLadyTower:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -142,7 +142,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+IcirrusCity_Npc_BackersLegend:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -155,7 +155,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+IcirrusCity_Npc_BlackBeltBrycen:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -167,7 +167,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+IcirrusCity_Npc_PlasmaTruth:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -179,7 +179,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+IcirrusCity_Npc_PlasmaWorld:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -191,7 +191,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+IcirrusCity_Npc_PlasmaSplicers:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -203,7 +203,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+IcirrusCity_Npc_PlasmaIdeals:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -215,7 +215,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+IcirrusCity_Npc_ParasolLadyWetlands:
     ActorsPauseAll
     WorkSetConst 0x8021, 0
     RTCGetSeason 0x8021
@@ -244,7 +244,7 @@ L_029B:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+IcirrusCity_Trigger_GhetsisBattle:
     ActorsPauseAll
     FlagReset EVENT_FLAG_0x039d
     FlagReset EVENT_FLAG_0x039e

@@ -1,16 +1,16 @@
 #include "asm/field_script.inc"
 #include "text/script/clay_tunnel_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry ClayTunnel3_Npc_WorkerRideA
+    ScriptEntry ClayTunnel3_Npc_WorkerRideB
+    ScriptEntry ClayTunnel3_Npc_WorkerRideC
+    ScriptEntry ClayTunnel3_Npc_WorkerRideD
+    ScriptEntry ClayTunnel3_Npc_WorkerRideE
+    ScriptEntry ClayTunnel3_Npc_WorkerRideF
+    ScriptEntry ClayTunnel3_Event_FadeIn
     ScriptEntriesEnd
 
-Script_1:
+ClayTunnel3_Npc_WorkerRideA:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -47,7 +47,7 @@ L_0093:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+ClayTunnel3_Npc_WorkerRideB:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -84,7 +84,7 @@ L_010E:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+ClayTunnel3_Npc_WorkerRideC:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -125,7 +125,7 @@ L_01A5:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+ClayTunnel3_Npc_WorkerRideD:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -166,7 +166,7 @@ L_023C:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+ClayTunnel3_Npc_WorkerRideE:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -207,7 +207,7 @@ L_02D3:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+ClayTunnel3_Npc_WorkerRideF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -248,7 +248,7 @@ L_036A:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+ClayTunnel3_Event_FadeIn:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait

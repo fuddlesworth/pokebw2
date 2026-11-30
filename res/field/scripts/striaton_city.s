@@ -1,31 +1,31 @@
 #include "asm/field_script.inc"
 #include "text/script/striaton_city.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
-    ScriptEntry Script_19
+    ScriptEntry StriatonCity_Init_Flags
+    ScriptEntry StriatonCity_Sign_City
+    ScriptEntry StriatonCity_Sign_Dreamyard
+    ScriptEntry StriatonCity_Sign_TrainersSchool
+    ScriptEntry StriatonCity_Bg_Flower
+    ScriptEntry StriatonCity_Npc_Fisherman
+    ScriptEntry StriatonCity_Npc_Roughneck
+    ScriptEntry StriatonCity_Npc_SeasonBreeder
+    ScriptEntry StriatonCity_Npc_PokemonCry
+    ScriptEntry StriatonCity_Npc_Artist
+    ScriptEntry StriatonCity_Npc_Roughneck_2
+    ScriptEntry StriatonCity_Npc_Youngster
+    ScriptEntry StriatonCity_Npc_Artist_2
+    ScriptEntry StriatonCity_Npc_Breeder
+    ScriptEntry StriatonCity_Npc_TMBacker
+    ScriptEntry StriatonCity_Npc_TypeTwins
+    ScriptEntry StriatonCity_Npc_GymBacker
+    ScriptEntry StriatonCity_Npc_MedalAide
+    ScriptEntry StriatonCity_Npc_RestaurantGuide
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+StriatonCity_Init_Flags:
     RTCGetSeason 0x8020
     RTCGetDayPart 0x8021
     VMStackPush 0x8020
@@ -66,7 +66,7 @@ L_00B6:
 L_00DF:
     VMHalt
 
-Script_2:
+StriatonCity_Sign_City:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -77,7 +77,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+StriatonCity_Sign_Dreamyard:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -88,7 +88,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+StriatonCity_Sign_TrainersSchool:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -99,7 +99,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+StriatonCity_Bg_Flower:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a well-kept flower bed.[f000]븁\u0000\nSomeone who loves plants\nmust be taking care of it."
@@ -110,7 +110,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+StriatonCity_Npc_Fisherman:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -138,7 +138,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+StriatonCity_Npc_Roughneck:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -166,7 +166,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+StriatonCity_Npc_SeasonBreeder:
     ActorsPauseAll
     RTCGetSeason 0x8020
     RTCGetDayPart 0x8021
@@ -214,7 +214,7 @@ L_02A4:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+StriatonCity_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -228,7 +228,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+StriatonCity_Npc_Artist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -240,7 +240,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+StriatonCity_Npc_Roughneck_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -252,7 +252,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+StriatonCity_Npc_Youngster:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -264,7 +264,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+StriatonCity_Npc_Artist_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -276,7 +276,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+StriatonCity_Npc_Breeder:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -288,7 +288,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+StriatonCity_Npc_TMBacker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -300,7 +300,7 @@ Script_15:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+StriatonCity_Npc_TypeTwins:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -341,7 +341,7 @@ L_03F3:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+StriatonCity_Npc_GymBacker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -353,7 +353,7 @@ Script_17:
     ActorsUnpauseAll
     VMHalt
 
-Script_18:
+StriatonCity_Npc_MedalAide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -418,7 +418,7 @@ L_04E8:
     ActorsUnpauseAll
     VMHalt
 
-Script_19:
+StriatonCity_Npc_RestaurantGuide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

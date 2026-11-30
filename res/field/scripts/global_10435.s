@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/global_10435.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry PassPower_Global_UsePower
+    ScriptEntry PassPower_Global_PopDepleted
     ScriptEntriesEnd
 
-Script_1:
+PassPower_Global_UsePower:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -29,7 +29,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+PassPower_Global_PopDepleted:
     ActorsPauseAll
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8024, 0

@@ -1,25 +1,25 @@
 #include "asm/field_script.inc"
 #include "text/script/giant_chasm_4.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
+    ScriptEntry GiantChasm4_Trigger_RoodGruntBattle
+    ScriptEntry GiantChasm4_Npc_Rood
+    ScriptEntry GiantChasm4_Npc_PlasmaMemberA
+    ScriptEntry GiantChasm4_Npc_PlasmaMemberB
+    ScriptEntry GiantChasm4_Npc_PlasmaGruntM
+    ScriptEntry GiantChasm4_Npc_PlasmaGruntConquer
+    ScriptEntry GiantChasm4_Npc_PlasmaGruntF
+    ScriptEntry GiantChasm4_Init_Setup
+    ScriptEntry GiantChasm4_Init_SetPosition
+    ScriptEntry GiantChasm4_Npc_PlasmaGruntSage
+    ScriptEntry GiantChasm4_Npc_PlasmaGruntDoing
+    ScriptEntry GiantChasm4_Npc_PlasmaGruntCare
+    ScriptEntry GiantChasm4_Npc_PlasmaGruntFreeze
     ScriptEntriesEnd
 
-Script_8:
+GiantChasm4_Init_Setup:
     VMHalt
 
-Script_9:
+GiantChasm4_Init_SetPosition:
     VMStackPush EVENT_WORK_0x4071
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -34,7 +34,7 @@ Script_9:
 L_0093:
     VMHalt
 
-Script_1:
+GiantChasm4_Trigger_RoodGruntBattle:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
@@ -314,7 +314,7 @@ Movement_0558:
     Move 72, 1
     MoveEnd
 
-Script_2:
+GiantChasm4_Npc_Rood:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Rood: At that time, I believed\nwe were on the side of justice.[f000]븁\u0000\nBy serving my king, N,\nI was going to make a world without war.[f000]븁\u0000\nBut I was conceited, and I couldn't\nsee the unhappiness we were causing.[f000]븁\u0000\nThat's why I can't let it happen again!"
@@ -325,7 +325,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+GiantChasm4_Npc_PlasmaMemberA:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Don't ignore Pokémon's feelings\nand separate them from their Trainers!"
@@ -336,7 +336,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+GiantChasm4_Npc_PlasmaMemberB:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Is this where you come to an\nunderstanding by trading blows?[f000]븀\u0000\nThis is what being young is, right?"
@@ -347,7 +347,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+GiantChasm4_Npc_PlasmaGruntM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -359,7 +359,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+GiantChasm4_Npc_PlasmaGruntConquer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "We're going to conquer Unova and\nmake all the Pokémon ours![f000]븁\u0000\nThen our failure two years ago\nwon't matter anymore!"
@@ -370,7 +370,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+GiantChasm4_Npc_PlasmaGruntF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Oh! I can feel how strongly\nthis person feels![f000]븀\u0000\nI-it's making me doubt myself!"
@@ -381,7 +381,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+GiantChasm4_Npc_PlasmaGruntSage:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "That traitorous Sage!\nI'm going to pound him into a pulp!"
@@ -392,7 +392,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+GiantChasm4_Npc_PlasmaGruntDoing:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -404,7 +404,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+GiantChasm4_Npc_PlasmaGruntCare:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -416,7 +416,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+GiantChasm4_Npc_PlasmaGruntFreeze:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

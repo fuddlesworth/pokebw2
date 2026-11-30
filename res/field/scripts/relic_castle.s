@@ -1,26 +1,26 @@
 #include "asm/field_script.inc"
 #include "text/script/relic_castle.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry RelicCastle_Trigger_QuicksandA
+    ScriptEntry RelicCastle_Trigger_QuicksandB
+    ScriptEntry RelicCastle_Npc_Scientist
     ScriptEntriesEnd
 
-Script_1:
+RelicCastle_Trigger_QuicksandA:
     ActorsPauseAll
     MapChangeQuicksand ZONE_RELIC_CASTLE_2, 15, 11
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+RelicCastle_Trigger_QuicksandB:
     ActorsPauseAll
     MapChangeQuicksand ZONE_RELIC_CASTLE_2, 10, 10
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+RelicCastle_Npc_Scientist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

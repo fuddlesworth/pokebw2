@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/virbank_gate_gate.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry VirbankGateGate_Npc_GateAttendant
+    ScriptEntry VirbankGateGate_Npc_Harlequin
     ScriptEntriesEnd
 
-Script_1:
+VirbankGateGate_Npc_GateAttendant:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -17,7 +17,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+VirbankGateGate_Npc_Harlequin:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

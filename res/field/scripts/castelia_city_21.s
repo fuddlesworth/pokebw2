@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_21.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry CasteliaCity21_Npc_ClerkNewOffice
+    ScriptEntry CasteliaCity21_Npc_PolicemanMissing
+    ScriptEntry CasteliaCity21_Npc_ClerkScraggy
+    ScriptEntry CasteliaCity21_Npc_PokemonCryGyscragg
     ScriptEntriesEnd
 
-Script_1:
+CasteliaCity21_Npc_ClerkNewOffice:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 1
@@ -34,7 +34,7 @@ L_0055:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+CasteliaCity21_Npc_PolicemanMissing:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 1
@@ -61,7 +61,7 @@ L_009E:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+CasteliaCity21_Npc_ClerkScraggy:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 1
@@ -88,7 +88,7 @@ L_00E7:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+CasteliaCity21_Npc_PokemonCryGyscragg:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

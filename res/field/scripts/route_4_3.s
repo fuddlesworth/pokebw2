@@ -1,8 +1,8 @@
 #include "asm/field_script.inc"
 #include "text/script/route_4_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry Route4_3_Npc_HealParty
+    ScriptEntry Route4_3_Npc_PokemonCry
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -11,7 +11,7 @@
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8025, 0
 
-Script_1:
+Route4_3_Npc_HealParty:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -76,7 +76,7 @@ L_010C:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route4_3_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

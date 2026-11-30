@@ -3,25 +3,25 @@
 
 // Script plugin 1, from the zones that start its scripts
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
-    ScriptEntry Script_19
+    ScriptEntry GearStationAgent_Global_InitSetPosition
+    ScriptEntry GearStationAgent_Global_InitSetup
+    ScriptEntry GearStationAgent_Global_TriggerAlways
+    ScriptEntry GearStationAgent_Global_DepotAgent
+    ScriptEntry GearStationAgent_Global_SaveGame
+    ScriptEntry GearStationAgent_Global_EndA
+    ScriptEntry GearStationAgent_Global_EndB
+    ScriptEntry GearStationAgent_Global_SavePokemonWish
+    ScriptEntry GearStationAgent_Global_Empty
+    ScriptEntry GearStationAgent_Global_ToolHelper
+    ScriptEntry GearStationAgent_Global_AnvilleTrain
+    ScriptEntry GearStationAgent_Global_TriggerAnville
+    ScriptEntry GearStationAgent_Global_ReturnFromSubway
+    ScriptEntry GearStationAgent_Global_WarpToBattleSubway
+    ScriptEntry GearStationAgent_Global_EndC
+    ScriptEntry GearStationAgent_Global_EndD
+    ScriptEntry GearStationAgent_Global_EndE
+    ScriptEntry GearStationAgent_Global_ChooseFocus
+    ScriptEntry GearStationAgent_Global_BothChosen
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -31,7 +31,7 @@
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8026, 0
 
-Script_1:
+GearStationAgent_Global_InitSetPosition:
     Tool 0, 0, 0, 32800
     Tool 18, 0x8020, 0, 0
     WorkCmpConst EVENT_WORK_0x4176, 1
@@ -130,7 +130,7 @@ L_0211:
 L_0229:
     VMHalt
 
-Script_2:
+GearStationAgent_Global_InitSetup:
     Tool 0, 0, 0, 32800
     Tool 18, 0x8020, 0, 0
     WorkCmpConst EVENT_WORK_0x4176, 1
@@ -225,7 +225,7 @@ L_03AC:
 L_03C4:
     VMHalt
 
-Script_3:
+GearStationAgent_Global_TriggerAlways:
     ActorsPauseAll
     VMCall L_1F5C
     VMCall L_03EE
@@ -233,7 +233,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+GearStationAgent_Global_DepotAgent:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1410,7 +1410,7 @@ L_1667:
     WorkSetConst 0x802c, 0
     VMReturn
 
-Script_5:
+GearStationAgent_Global_SaveGame:
     VMCall L_1EDD
     GameCommTryBoot
     Tool 3, 0, 0, 32784
@@ -1472,13 +1472,13 @@ L_178E:
     RTEndGlobal
     VMReturn
 
-Script_6:
+GearStationAgent_Global_EndA:
     VMCall L_1EDD
     VMCall L_292D
     RTEndGlobal
     VMHalt
 
-Script_7:
+GearStationAgent_Global_EndB:
     VMCall L_26D0
     VMCall L_1EDD
     Tool 21, 0, 0, 32800
@@ -1495,7 +1495,7 @@ L_17E1:
     RTEndGlobal
     VMHalt
 
-Script_8:
+GearStationAgent_Global_SavePokemonWish:
     VMCall L_26D0
     VMCall L_1EDD
     Tool 21, 0, 0, 32800
@@ -3332,25 +3332,25 @@ L_32B0:
     Tool 35, 0x8021, 0x800a, 0
     VMReturn
 
-Script_9:
+GearStationAgent_Global_Empty:
     VMReturn
 
-Script_15:
+GearStationAgent_Global_EndC:
     VMCall L_3223
     RTEndGlobal
     VMReturn
 
-Script_16:
+GearStationAgent_Global_EndD:
     VMCall L_2F54
     RTEndGlobal
     VMReturn
 
-Script_17:
+GearStationAgent_Global_EndE:
     VMCall L_29E5
     RTEndGlobal
     VMReturn
 
-Script_18:
+GearStationAgent_Global_ChooseFocus:
     WorkSetConst 0x803b, 0
     WorkGet 0x803b, 0x8008
     // "What kinds of Pokémon\nshould I enter?"
@@ -3406,7 +3406,7 @@ L_33D6:
     WorkSetConst 0x803b, 0
     VMReturn
 
-Script_19:
+GearStationAgent_Global_BothChosen:
     VMStackPush 0x8009
     VMStackPushConst 3
     VMStackCmp CMP_NE
@@ -3440,11 +3440,11 @@ L_3461:
     RTEndGlobal
     VMReturn
 
-Script_10:
+GearStationAgent_Global_ToolHelper:
     Tool 34, 0, 0, 0
     VMHalt
 
-Script_12:
+GearStationAgent_Global_TriggerAnville:
     ActorsPauseAll
     VMCall L_1F5C
     WorkSetConst 0x8008, 1
@@ -3453,7 +3453,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+GearStationAgent_Global_AnvilleTrain:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -3560,7 +3560,7 @@ L_360A:
     VMSleep 30
     VMReturn
 
-Script_13:
+GearStationAgent_Global_ReturnFromSubway:
     WorkSetConst 0x803d, 0
     WorkSetConst 0x803d, 0
     Tool 23, 255, 0, 0
@@ -3579,7 +3579,7 @@ Script_13:
     WorkSetConst 0x803d, 0
     VMReturn
 
-Script_14:
+GearStationAgent_Global_WarpToBattleSubway:
     FadeOutBlackQ
     FadeWait
     MapChangeCore ZONE_BATTLE_SUBWAY, 7, 0, 4, 0

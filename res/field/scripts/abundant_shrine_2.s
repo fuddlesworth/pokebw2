@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/abundant_shrine_2.h"
 
-    ScriptEntry Script_1
+    ScriptEntry AbundantShrine2_Npc_Janitor
     ScriptEntriesEnd
 
-Script_1:
+AbundantShrine2_Npc_Janitor:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x4150
     VMStackPushConst 2

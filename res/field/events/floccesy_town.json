@@ -331,7 +331,7 @@
             "model": "OBJ_CODE_110",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x0457",
+            "flag": "EVENT_FLAG_ITEM_BALL_FLOCCESY_TOWN_X_SPEED",
             "script": 7011,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],

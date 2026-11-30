@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/p2_laboratory.h"
 
-    ScriptEntry Script_1
+    ScriptEntry P2Laboratory_Npc_PlasmaGrunt
     ScriptEntriesEnd
 
-Script_1:
+P2Laboratory_Npc_PlasmaGrunt:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

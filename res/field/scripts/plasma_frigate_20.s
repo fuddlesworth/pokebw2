@@ -3,11 +3,11 @@
 
 // Script plugin 12, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry PlasmaFrigate20_Npc_GruntFSlept
+    ScriptEntry PlasmaFrigate20_Bg_Bed
     ScriptEntriesEnd
 
-Script_1:
+PlasmaFrigate20_Npc_GruntFSlept:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -19,7 +19,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+PlasmaFrigate20_Bg_Bed:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     WordSetPlayerName 0

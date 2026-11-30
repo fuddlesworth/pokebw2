@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/driftveil_city_14.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry DriftveilCity14_Npc_AceTrainerF
+    ScriptEntry DriftveilCity14_Npc_PokemonPurrloin
+    ScriptEntry DriftveilCity14_Npc_PokemonStunfisk
+    ScriptEntry DriftveilCity14_Npc_Waiter
     ScriptEntriesEnd
 
-Script_1:
+DriftveilCity14_Npc_AceTrainerF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -19,7 +19,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+DriftveilCity14_Npc_PokemonPurrloin:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -33,7 +33,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+DriftveilCity14_Npc_PokemonStunfisk:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -47,7 +47,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+DriftveilCity14_Npc_Waiter:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001

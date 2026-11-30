@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/global_10390.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry DreamWorldItems_Global_InitSetup
+    ScriptEntry DreamWorldItems_Global_GiveItems
     ScriptEntriesEnd
 
-Script_1:
+DreamWorldItems_Global_InitSetup:
     DreamWorldItems 0, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
@@ -20,7 +20,7 @@ L_002D:
 L_0031:
     VMHalt
 
-Script_2:
+DreamWorldItems_Global_GiveItems:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

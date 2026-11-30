@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/nacrene_city_6.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry NacreneCity6_Npc_Man
+    ScriptEntry NacreneCity6_Npc_SchoolKidM
+    ScriptEntry NacreneCity6_Npc_Poet
     ScriptEntriesEnd
 
-Script_1:
+NacreneCity6_Npc_Man:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -18,7 +18,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+NacreneCity6_Npc_SchoolKidM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -30,7 +30,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NacreneCity6_Npc_Poet:
     ActorsPauseAll
     CheckWifiListFlags 0, 0, 0, 0x8010
     VMStackPush 0x8010

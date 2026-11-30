@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_20.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry CasteliaCity20_Npc_HikerWorries
+    ScriptEntry CasteliaCity20_Npc_PokemonCryGesundheit
+    ScriptEntry CasteliaCity20_Npc_AttendantMrLock
+    ScriptEntry CasteliaCity20_Npc_ArtistChat
     ScriptEntriesEnd
 
-Script_1:
+CasteliaCity20_Npc_HikerWorries:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -19,7 +19,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+CasteliaCity20_Npc_PokemonCryGesundheit:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -33,7 +33,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+CasteliaCity20_Npc_AttendantMrLock:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -45,7 +45,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+CasteliaCity20_Npc_ArtistChat:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001

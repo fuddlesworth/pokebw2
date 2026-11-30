@@ -1,18 +1,18 @@
 #include "asm/field_script.inc"
 #include "text/script/iron_chamber.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
+    ScriptEntry IronChamber_Init_Setup
+    ScriptEntry IronChamber_Trigger_LeaveToRuins
+    ScriptEntry IronChamber_Event_FadeIn
+    ScriptEntry IronChamber_Bg_Inscription
+    ScriptEntry IronChamber_Bg_SteelPowerInscription
+    ScriptEntry IronChamber_Npc_RegisteelBattle
     ScriptEntriesEnd
 
-Script_1:
+IronChamber_Init_Setup:
     VMHalt
 
-Script_2:
+IronChamber_Trigger_LeaveToRuins:
     ActorsPauseAll
     ActorCommandExec 255, Movement_0048
     VMSleep 4
@@ -30,7 +30,7 @@ Movement_0048:
     Move 9, 1
     MoveEnd
 
-Script_3:
+IronChamber_Event_FadeIn:
     ActorsPauseAll
     FadeInBlack
     ActorCommandExec 255, Movement_0068
@@ -45,7 +45,7 @@ Movement_0068:
     Move 8, 2
     MoveEnd
 
-Script_4:
+IronChamber_Bg_Inscription:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Iron Chamber"
@@ -56,7 +56,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+IronChamber_Bg_SteelPowerInscription:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It protects this place\nwith the power of steel."
@@ -67,7 +67,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+IronChamber_Npc_RegisteelBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "The Pokémon statue that exudes the\npower of steel started moving![f000]븁\u0000"

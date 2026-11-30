@@ -1,22 +1,22 @@
 #include "asm/field_script.inc"
 #include "text/script/nimbasa_city_gate.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry NimbasaCityGate_Event_Unused1
+    ScriptEntry NimbasaCityGate_Event_Unused2
+    ScriptEntry NimbasaCityGate_Npc_Clerk
+    ScriptEntry NimbasaCityGate_Npc_Infielder
     ScriptEntriesEnd
 
-Script_1:
+NimbasaCityGate_Event_Unused1:
     VMHalt
 
-Script_2:
+NimbasaCityGate_Event_Unused2:
     ActorsPauseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NimbasaCityGate_Npc_Clerk:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -28,7 +28,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+NimbasaCityGate_Npc_Infielder:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

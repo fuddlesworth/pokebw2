@@ -1,16 +1,16 @@
 #include "asm/field_script.inc"
 #include "text/script/celestial_tower.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry CelestialTower_Init_Setup
+    ScriptEntry CelestialTower_Bg_Bell
+    ScriptEntry CelestialTower_Trigger_MespritAppear
+    ScriptEntry CelestialTower_Npc_PokemonMesprit
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+CelestialTower_Init_Setup:
     VMStackPushFlag EVENT_FLAG_0x0397
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -25,7 +25,7 @@ Script_1:
 L_0051:
     VMHalt
 
-Script_2:
+CelestialTower_Bg_Bell:
     ActorsPauseAll
     WordSetPlayerName 0
     // "It's the Celestial Tower bell...\nWill you ring the bell?"
@@ -80,7 +80,7 @@ L_00F9:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+CelestialTower_Trigger_MespritAppear:
     ActorsPauseAll
     // "A mysterious presence can be felt here!\nCheck the surrounding area?"
     SystemMessage CelestialTower_Text_MysteriousPresenceCanFelt, 2
@@ -127,7 +127,7 @@ L_01B2:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+CelestialTower_Npc_PokemonMesprit:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

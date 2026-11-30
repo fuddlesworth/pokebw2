@@ -1,16 +1,16 @@
 #include "asm/field_script.inc"
 #include "text/script/strange_house_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry StrangeHouse2_Bg_CresseliaBook
+    ScriptEntry StrangeHouse2_Bg_DarkraiBook
+    ScriptEntry StrangeHouse2_Bg_DrowzeeBook
+    ScriptEntry StrangeHouse2_Bg_HypnoBook
+    ScriptEntry StrangeHouse2_Bg_MoveBook
+    ScriptEntry StrangeHouse2_Bg_ForewarnBook
+    ScriptEntry StrangeHouse2_Bg_Bookshelf
     ScriptEntriesEnd
 
-Script_1:
+StrangeHouse2_Bg_CresseliaBook:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "There is a Pokémon called Cresselia\nin the far Sinnoh region.[f000]븁\u0000\nIts wings shine like the crescent moon\nand keep nightmares away."
@@ -21,7 +21,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+StrangeHouse2_Bg_DarkraiBook:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "There is a Pokémon called Darkrai\nin the far Sinnoh region.[f000]븁\u0000\nTo protect itself, it drives people and\nPokémon away with terrible nightmares."
@@ -32,7 +32,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+StrangeHouse2_Bg_DrowzeeBook:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "There are Pokémon called Drowzee.[f000]븁\u0000\nThey put others to sleep and eat their\ndreams. Eating nightmares can upset[f000]븀\u0000\ntheir stomachs."
@@ -43,7 +43,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+StrangeHouse2_Bg_HypnoBook:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "There are Pokémon called Hypno.[f000]븁\u0000\nEach one carries a pendulum that\nit can swing to make people drowsy.[f000]븁\u0000\nIt has been said that a Hypno once\nhypnotized a child and took it away..."
@@ -54,7 +54,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+StrangeHouse2_Bg_MoveBook:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Some Pokémon know a move called\nDream Eater.[f000]븁\u0000\nWith this move, a Pokémon attacks while\nthe target is asleep and eats its dream.[f000]븁\u0000\nIt restores HP equal to half of\nthe damage inflicted on the target."
@@ -65,7 +65,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+StrangeHouse2_Bg_ForewarnBook:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Some Pokémon have the Forewarn Ability.[f000]븁\u0000\nA Pokémon with this Ability is alerted to\none of the opposing Pokémon's moves.[f000]븁\u0000\nHigh-power moves will be recognized first."
@@ -76,7 +76,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+StrangeHouse2_Bg_Bookshelf:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "A lot of books from other regions\nare stored on the tall shelf."

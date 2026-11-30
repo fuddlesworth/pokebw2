@@ -3,39 +3,39 @@
 
 // Script plugin 2, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
-    ScriptEntry Script_19
-    ScriptEntry Script_20
-    ScriptEntry Script_21
-    ScriptEntry Script_22
-    ScriptEntry Script_23
-    ScriptEntry Script_24
-    ScriptEntry Script_25
-    ScriptEntry Script_26
-    ScriptEntry Script_27
-    ScriptEntry Script_28
-    ScriptEntry Script_29
-    ScriptEntry Script_30
+    ScriptEntry RoyalUnova_Event_CruiseEnd
+    ScriptEntry RoyalUnova_Npc_TrainerCount
+    ScriptEntry RoyalUnova_Npc_CabinHint
+    ScriptEntry RoyalUnova_Npc_Attendant
+    ScriptEntry RoyalUnova_Npc_Attendant_2
+    ScriptEntry RoyalUnova_Npc_CabinInfo
+    ScriptEntry RoyalUnova_Npc_Youngster
+    ScriptEntry RoyalUnova_Npc_Passenger
+    ScriptEntry RoyalUnova_Npc_Musician
+    ScriptEntry RoyalUnova_Npc_SchoolKid
+    ScriptEntry RoyalUnova_Npc_OldMan
+    ScriptEntry RoyalUnova_Npc_ShipTrainer
+    ScriptEntry RoyalUnova_Npc_ShipTrainer_2
+    ScriptEntry RoyalUnova_Npc_ShipTrainer_3
+    ScriptEntry RoyalUnova_Npc_ShipTrainer_4
+    ScriptEntry RoyalUnova_Npc_ShipTrainer_5
+    ScriptEntry RoyalUnova_Npc_ShipTrainer_6
+    ScriptEntry RoyalUnova_Npc_ShipTrainer_7
+    ScriptEntry RoyalUnova_Npc_ShipTrainer_8
+    ScriptEntry RoyalUnova_Npc_ShipTrainer_9
+    ScriptEntry RoyalUnova_Npc_ShipTrainer_10
+    ScriptEntry RoyalUnova_Npc_ShipTrainer_11
+    ScriptEntry RoyalUnova_Npc_ShipTrainer_12
+    ScriptEntry RoyalUnova_Npc_ShipTrainer_13
+    ScriptEntry RoyalUnova_Npc_ShipTrainer_14
+    ScriptEntry RoyalUnova_Npc_ShipBattle
+    ScriptEntry RoyalUnova_Init_ShipRooms
+    ScriptEntry RoyalUnova_Trigger_CruiseEnd
+    ScriptEntry RoyalUnova_Event_DepartToCastelia
+    ScriptEntry RoyalUnova_Init_SetActorPosition
     ScriptEntriesEnd
 
-Script_30:
+RoyalUnova_Init_SetActorPosition:
     VMStackPush EVENT_WORK_0x417b
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -45,7 +45,7 @@ Script_30:
 L_0099:
     VMHalt
 
-Script_27:
+RoyalUnova_Init_ShipRooms:
     PleasureBoatGetRoomInfo 0, 4, 0, EVENT_WORK_0x4020
     PleasureBoatGetRoomInfo 1, 4, 0, EVENT_WORK_0x4021
     PleasureBoatGetRoomInfo 2, 4, 0, EVENT_WORK_0x4022
@@ -63,7 +63,7 @@ Script_27:
     PleasureBoatGetRoomInfo 14, 4, 0, EVENT_WORK_0x402e
     VMHalt
 
-Script_1:
+RoyalUnova_Event_CruiseEnd:
     ActorsPauseAll
     SEWait
     // "Thank you for sailing with us.[f000]븁\u0000\nThis cruise ship will arrive\nin Castelia City shortly.[f000]븁\u0000"
@@ -80,7 +80,7 @@ Script_1:
     Move 75, 1
     MoveEnd
 
-Script_2:
+RoyalUnova_Npc_TrainerCount:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -137,7 +137,7 @@ L_021D:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+RoyalUnova_Npc_CabinHint:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -207,7 +207,7 @@ L_0309:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+RoyalUnova_Npc_Attendant:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -219,7 +219,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+RoyalUnova_Npc_Attendant_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -231,7 +231,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+RoyalUnova_Npc_CabinInfo:
     ActorsPauseAll
     WorkSetConst 0x8024, 0
     PleasureBoat_GetInfo 3, 0x8024
@@ -261,7 +261,7 @@ L_039D:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+RoyalUnova_Npc_Youngster:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -273,7 +273,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+RoyalUnova_Npc_Passenger:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -285,7 +285,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+RoyalUnova_Npc_Musician:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -297,7 +297,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+RoyalUnova_Npc_SchoolKid:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -309,7 +309,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+RoyalUnova_Npc_OldMan:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -321,7 +321,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+RoyalUnova_Npc_ShipTrainer:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4000, 0
     VMCall L_055B
@@ -329,7 +329,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+RoyalUnova_Npc_ShipTrainer_2:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4000, 1
     VMCall L_055B
@@ -337,7 +337,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+RoyalUnova_Npc_ShipTrainer_3:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4000, 2
     VMCall L_055B
@@ -345,7 +345,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+RoyalUnova_Npc_ShipTrainer_4:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4000, 3
     VMCall L_055B
@@ -353,7 +353,7 @@ Script_15:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+RoyalUnova_Npc_ShipTrainer_5:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4000, 4
     VMCall L_055B
@@ -361,7 +361,7 @@ Script_16:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+RoyalUnova_Npc_ShipTrainer_6:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4000, 5
     VMCall L_055B
@@ -369,7 +369,7 @@ Script_17:
     ActorsUnpauseAll
     VMHalt
 
-Script_18:
+RoyalUnova_Npc_ShipTrainer_7:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4000, 6
     VMCall L_055B
@@ -377,7 +377,7 @@ Script_18:
     ActorsUnpauseAll
     VMHalt
 
-Script_19:
+RoyalUnova_Npc_ShipTrainer_8:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4000, 7
     VMCall L_055B
@@ -385,7 +385,7 @@ Script_19:
     ActorsUnpauseAll
     VMHalt
 
-Script_20:
+RoyalUnova_Npc_ShipTrainer_9:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4000, 8
     VMCall L_055B
@@ -393,7 +393,7 @@ Script_20:
     ActorsUnpauseAll
     VMHalt
 
-Script_21:
+RoyalUnova_Npc_ShipTrainer_10:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4000, 9
     VMCall L_055B
@@ -401,7 +401,7 @@ Script_21:
     ActorsUnpauseAll
     VMHalt
 
-Script_22:
+RoyalUnova_Npc_ShipTrainer_11:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4000, 10
     VMCall L_055B
@@ -409,7 +409,7 @@ Script_22:
     ActorsUnpauseAll
     VMHalt
 
-Script_23:
+RoyalUnova_Npc_ShipTrainer_12:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4000, 11
     VMCall L_055B
@@ -417,7 +417,7 @@ Script_23:
     ActorsUnpauseAll
     VMHalt
 
-Script_24:
+RoyalUnova_Npc_ShipTrainer_13:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4000, 12
     VMCall L_055B
@@ -425,7 +425,7 @@ Script_24:
     ActorsUnpauseAll
     VMHalt
 
-Script_25:
+RoyalUnova_Npc_ShipTrainer_14:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4000, 13
     VMCall L_055B
@@ -433,7 +433,7 @@ Script_25:
     ActorsUnpauseAll
     VMHalt
 
-Script_26:
+RoyalUnova_Npc_ShipBattle:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4000, 14
     VMCall L_055B
@@ -574,7 +574,7 @@ L_072E:
     AdvanceClock 45, 0
     VMReturn
 
-Script_28:
+RoyalUnova_Trigger_CruiseEnd:
     ActorsPauseAll
     SEPlay SEQ_SE_KAIDAN
     FadeOutBlackQ
@@ -611,7 +611,7 @@ Movement_07D4:
     Move 13, 1
     MoveEnd
 
-Script_29:
+RoyalUnova_Event_DepartToCastelia:
     ActorsPauseAll
     WorkSetConst 0x802d, 0
     PleasureBoat_Create EVENT_FLAG_0x0960

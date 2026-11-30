@@ -1,22 +1,22 @@
 #include "asm/field_script.inc"
 #include "text/script/lacunosa_town_gate.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry LacunosaTownGate_Event_Unused1
+    ScriptEntry LacunosaTownGate_Event_Unused2
+    ScriptEntry LacunosaTownGate_Npc_Traveler
+    ScriptEntry LacunosaTownGate_Npc_Trainer
     ScriptEntriesEnd
 
-Script_1:
+LacunosaTownGate_Event_Unused1:
     VMHalt
 
-Script_2:
+LacunosaTownGate_Event_Unused2:
     ActorsPauseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+LacunosaTownGate_Npc_Traveler:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -28,7 +28,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+LacunosaTownGate_Npc_Trainer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

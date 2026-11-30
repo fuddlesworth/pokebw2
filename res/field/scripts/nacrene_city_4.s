@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/nacrene_city_4.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry NacreneCity4_Bg_LenoraResearch
+    ScriptEntry NacreneCity4_Bg_BonesResearch
+    ScriptEntry NacreneCity4_Npc_FossilChoice
     ScriptEntriesEnd
 
-Script_1:
+NacreneCity4_Bg_LenoraResearch:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Lenora's research materials are stored\nin an orderly fashion."
@@ -17,7 +17,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+NacreneCity4_Bg_BonesResearch:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "The bones Lenora is using for research\nare on display."
@@ -28,7 +28,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NacreneCity4_Npc_FossilChoice:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0

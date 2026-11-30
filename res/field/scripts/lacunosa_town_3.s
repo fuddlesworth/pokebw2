@@ -1,18 +1,18 @@
 #include "asm/field_script.inc"
 #include "text/script/lacunosa_town_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry LacunosaTown3_Init_DayPart
+    ScriptEntry LacunosaTown3_Init_PlaceNpcs
+    ScriptEntry LacunosaTown3_Event_MeteoriteStory
+    ScriptEntry LacunosaTown3_Npc_OldTale
+    ScriptEntry LacunosaTown3_Npc_BlackBelt
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
 
-Script_1:
+LacunosaTown3_Init_DayPart:
     RTCGetDayPart 0x8023
     VMStackPush 0x8023
     VMStackPushConst 3
@@ -41,10 +41,10 @@ L_006B:
 L_0086:
     VMHalt
 
-Script_2:
+LacunosaTown3_Init_PlaceNpcs:
     VMHalt
 
-Script_3:
+LacunosaTown3_Event_MeteoriteStory:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x40cc, 2
     ActorWalkRoute 255, 6, 5, 1, 8, 1
@@ -141,7 +141,7 @@ L_0113:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+LacunosaTown3_Npc_OldTale:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -180,7 +180,7 @@ L_02C7:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+LacunosaTown3_Npc_BlackBelt:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

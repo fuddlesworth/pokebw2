@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/twist_mountain_8.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry TwistMountain8_Npc_RegigigasStatue
+    ScriptEntry TwistMountain8_Bg_Engraving
+    ScriptEntry TwistMountain8_Bg_Engraving_2
+    ScriptEntry TwistMountain8_Bg_Engraving_3
     ScriptEntriesEnd
 
-Script_1:
+TwistMountain8_Npc_RegigigasStatue:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -94,7 +94,7 @@ L_0118:
 L_0128:
     VMReturn
 
-Script_2:
+TwistMountain8_Bg_Engraving:
     ActorsPauseAll
     WordSetPlayerName 0
     SEPlay SEQ_SE_MESSAGE
@@ -106,7 +106,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+TwistMountain8_Bg_Engraving_2:
     ActorsPauseAll
     WordSetPlayerName 0
     SEPlay SEQ_SE_MESSAGE
@@ -118,7 +118,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+TwistMountain8_Bg_Engraving_3:
     ActorsPauseAll
     WordSetPlayerName 0
     SEPlay SEQ_SE_MESSAGE

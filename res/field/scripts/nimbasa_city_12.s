@@ -1,14 +1,14 @@
 #include "asm/field_script.inc"
 #include "text/script/nimbasa_city_12.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry NimbasaCity12_Npc_AceTrainerM
+    ScriptEntry NimbasaCity12_Npc_AceTrainerF
+    ScriptEntry NimbasaCity12_Npc_Socialite
+    ScriptEntry NimbasaCity12_Npc_PokefanF
+    ScriptEntry NimbasaCity12_Npc_PokemonCry
     ScriptEntriesEnd
 
-Script_1:
+NimbasaCity12_Npc_AceTrainerM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -20,7 +20,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+NimbasaCity12_Npc_AceTrainerF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -32,7 +32,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NimbasaCity12_Npc_Socialite:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -44,7 +44,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+NimbasaCity12_Npc_PokefanF:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 1
@@ -71,7 +71,7 @@ L_00AD:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+NimbasaCity12_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

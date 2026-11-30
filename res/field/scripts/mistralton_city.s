@@ -1,37 +1,37 @@
 #include "asm/field_script.inc"
 #include "text/script/mistralton_city.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
-    ScriptEntry Script_19
-    ScriptEntry Script_20
-    ScriptEntry Script_21
+    ScriptEntry MistraltonCity_Sign_Town
+    ScriptEntry MistraltonCity_Sign_CargoService
+    ScriptEntry MistraltonCity_Sign_Gym
+    ScriptEntry MistraltonCity_Npc_DuckletTreasure
+    ScriptEntry MistraltonCity_Trigger_JuniperSkylaPokedex
+    ScriptEntry MistraltonCity_Init_SkylaJuniperMeeting
+    ScriptEntry MistraltonCity_Init_Setup
+    ScriptEntry MistraltonCity_Init_PlaceNpcs
+    ScriptEntry MistraltonCity_Npc_GoToUndella
+    ScriptEntry MistraltonCity_Event_ArriveFromUndella
+    ScriptEntry MistraltonCity_Npc_SchoolKidM
+    ScriptEntry MistraltonCity_Npc_Lass
+    ScriptEntry MistraltonCity_Npc_Pilot
+    ScriptEntry MistraltonCity_Npc_PokemonRanger
+    ScriptEntry MistraltonCity_Npc_Worker
+    ScriptEntry MistraltonCity_Npc_PlasmaWitness
+    ScriptEntry MistraltonCity_Npc_GreenhouseWorker
+    ScriptEntry MistraltonCity_Npc_FunfestMission
+    ScriptEntry MistraltonCity_Npc_JoinAvenueTalk
+    ScriptEntry MistraltonCity_Init_GoToUndella
+    ScriptEntry MistraltonCity_Init_Type3
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_21:
+MistraltonCity_Init_Type3:
     VMCall L_0167
     VMHalt
 
-Script_7:
+MistraltonCity_Init_Setup:
     MemoryLinkCheckFlag 13, EVENT_WORK_0x400f
     VMStackPush EVENT_WORK_0x400f
     VMStackPushConst 1
@@ -124,10 +124,10 @@ L_01B7:
 L_01C1:
     VMReturn
 
-Script_8:
+MistraltonCity_Init_PlaceNpcs:
     VMHalt
 
-Script_1:
+MistraltonCity_Sign_Town:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -138,7 +138,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+MistraltonCity_Sign_CargoService:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -149,7 +149,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+MistraltonCity_Sign_Gym:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -160,7 +160,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+MistraltonCity_Npc_DuckletTreasure:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     FlagReset EVENT_FLAG_0x026d
@@ -220,7 +220,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+MistraltonCity_Trigger_JuniperSkylaPokedex:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x40c2, 1
     PlayerGetGPosition 0x8021, 0x8022
@@ -378,7 +378,7 @@ L_0550:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+MistraltonCity_Init_SkylaJuniperMeeting:
     ActorsPauseAll
     ActorWalkRoute 255, 78, 271, 1, 8, 1
     ActorCommandWait
@@ -451,7 +451,7 @@ L_0731:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+MistraltonCity_Npc_GoToUndella:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -466,7 +466,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_20:
+MistraltonCity_Init_GoToUndella:
     ActorsPauseAll
     FlagReset EVENT_FLAG_0x02fd
     ActorWalkRoute 255, 78, 271, 0, 8, 1
@@ -490,7 +490,7 @@ Script_20:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+MistraltonCity_Event_ArriveFromUndella:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait
@@ -510,7 +510,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+MistraltonCity_Npc_SchoolKidM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -522,7 +522,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+MistraltonCity_Npc_Pilot:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -534,7 +534,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+MistraltonCity_Npc_Lass:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -546,7 +546,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+MistraltonCity_Npc_PokemonRanger:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -558,7 +558,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+MistraltonCity_Npc_Worker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -570,7 +570,7 @@ Script_15:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+MistraltonCity_Npc_PlasmaWitness:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -582,7 +582,7 @@ Script_16:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+MistraltonCity_Npc_GreenhouseWorker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -684,7 +684,7 @@ Movement_09B8:
     Move 14, 1
     MoveEnd
 
-Script_18:
+MistraltonCity_Npc_FunfestMission:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0991
     VMStackPushConst 0
@@ -722,7 +722,7 @@ L_0A4A:
     ActorsUnpauseAll
     VMHalt
 
-Script_19:
+MistraltonCity_Npc_JoinAvenueTalk:
     ActorsPauseAll
     WordSetLoadJoinAvenueName 0
     SEPlay SEQ_SE_MESSAGE

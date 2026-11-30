@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/ns_castle_4.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry NsCastle4_Init_Setup
+    ScriptEntry NsCastle4_Init_PlaceNpcs
+    ScriptEntry NsCastle4_Trigger_EnterCastle
+    ScriptEntry NsCastle4_Event_Unused
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -12,10 +12,10 @@
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8024, 0
 
-Script_1:
+NsCastle4_Init_Setup:
     VMHalt
 
-Script_2:
+NsCastle4_Init_PlaceNpcs:
     VMStackPushFlag EVENT_FLAG_0x03ad
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -25,7 +25,7 @@ Script_2:
 L_0051:
     VMHalt
 
-Script_3:
+NsCastle4_Trigger_EnterCastle:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0966
     VMStackPushConst 1
@@ -145,7 +145,7 @@ L_01BC:
     ActorCommandWait
     VMReturn
 
-Script_4:
+NsCastle4_Event_Unused:
     ActorsPauseAll
     FinishAllEvents
     ActorsUnpauseAll

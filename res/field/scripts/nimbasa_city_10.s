@@ -1,16 +1,16 @@
 #include "asm/field_script.inc"
 #include "text/script/nimbasa_city_10.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry NimbasaCity10_Init_StadiumSetup
+    ScriptEntry NimbasaCity10_Npc_Smasher
+    ScriptEntry NimbasaCity10_Npc_Smasher_2
+    ScriptEntry NimbasaCity10_Npc_BallBoy
+    ScriptEntry NimbasaCity10_Npc_BallBoy_2
+    ScriptEntry NimbasaCity10_Npc_PokemonCry
+    ScriptEntry NimbasaCity10_Npc_PokemonCry_2
     ScriptEntriesEnd
 
-Script_1:
+NimbasaCity10_Init_StadiumSetup:
     WorkSetConst 0x8020, 0
     VMStackPush EVENT_WORK_0x416d
     VMStackPushConst 0
@@ -106,7 +106,7 @@ L_01CA:
     WorkSetConst 0x8020, 0
     VMHalt
 
-Script_2:
+NimbasaCity10_Npc_Smasher:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -118,7 +118,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NimbasaCity10_Npc_Smasher_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -130,7 +130,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+NimbasaCity10_Npc_BallBoy:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -142,7 +142,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+NimbasaCity10_Npc_BallBoy_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -154,7 +154,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+NimbasaCity10_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -168,7 +168,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+NimbasaCity10_Npc_PokemonCry_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

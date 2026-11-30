@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/ns_castle_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry NsCastle2_Trigger_NIntroduction
+    ScriptEntry NsCastle2_Trigger_NothingMore
+    ScriptEntry NsCastle2_Init_FollowN
+    ScriptEntry NsCastle2_Init_Setup
+    ScriptEntry NsCastle2_Init_PlaceNpcs
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -13,10 +13,10 @@
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8024, 0
 
-Script_4:
+NsCastle2_Init_Setup:
     VMHalt
 
-Script_5:
+NsCastle2_Init_PlaceNpcs:
     VMStackPush EVENT_WORK_0x4113
     VMStackPushConst 2
     VMStackCmp CMP_EQ
@@ -26,7 +26,7 @@ Script_5:
 L_0055:
     VMHalt
 
-Script_1:
+NsCastle2_Trigger_NIntroduction:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0966
     VMStackPushConst 1
@@ -216,7 +216,7 @@ L_033E:
 L_035C:
     VMReturn
 
-Script_2:
+NsCastle2_Trigger_NothingMore:
     ActorsPauseAll
     PlayerGetDirection 0x8020
     VMStackPush 0x8020
@@ -262,7 +262,7 @@ L_03EF:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NsCastle2_Init_FollowN:
     ActorsPauseAll
     ActorCommandExec 255, Movement_04EC
     ActorCommandWait

@@ -1,18 +1,18 @@
 #include "asm/field_script.inc"
 #include "text/script/opelucid_gate_gate_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry OpelucidGateGate2_Bg_ViewBoard
+    ScriptEntry OpelucidGateGate2_Npc_Guard
     ScriptEntriesEnd
 
-Script_1:
+OpelucidGateGate2_Bg_ViewBoard:
     ActorsPauseAll
     GimmickGateViewBoard 36
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+OpelucidGateGate2_Npc_Guard:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

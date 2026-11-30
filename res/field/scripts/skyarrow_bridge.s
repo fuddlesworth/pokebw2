@@ -1,17 +1,17 @@
 #include "asm/field_script.inc"
 #include "text/script/skyarrow_bridge.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry SkyarrowBridge_Npc_FreshWaterSeller
+    ScriptEntry SkyarrowBridge_Npc_Lass
+    ScriptEntry SkyarrowBridge_Npc_AceTrainer
+    ScriptEntry SkyarrowBridge_Npc_Backpacker
+    ScriptEntry SkyarrowBridge_Npc_ThirstyRunner
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+SkyarrowBridge_Npc_FreshWaterSeller:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -145,7 +145,7 @@ L_01DD:
 L_021B:
     VMReturn
 
-Script_2:
+SkyarrowBridge_Npc_Lass:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -157,7 +157,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+SkyarrowBridge_Npc_AceTrainer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -169,7 +169,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+SkyarrowBridge_Npc_Backpacker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -181,7 +181,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+SkyarrowBridge_Npc_ThirstyRunner:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

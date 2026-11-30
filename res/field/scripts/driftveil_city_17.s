@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/driftveil_city_17.h"
 
-    ScriptEntry Script_1
+    ScriptEntry DriftveilCity17_Event_GruntsConversation
     ScriptEntriesEnd
 
-Script_1:
+DriftveilCity17_Event_GruntsConversation:
     ActorsPauseAll
     EvCameraInit
     EvCameraUnbind

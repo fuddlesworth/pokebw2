@@ -1,8 +1,8 @@
 #include "asm/field_script.inc"
 #include "text/script/global_10440.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry TrialHouse_Global_Scientist
+    ScriptEntry TrialHouse_Global_ViewResults
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -12,7 +12,7 @@
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8026, 0
 
-Script_1:
+TrialHouse_Global_Scientist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -719,7 +719,7 @@ Movement_0A5C:
     Move 32, 1
     MoveEnd
 
-Script_2:
+TrialHouse_Global_ViewResults:
     ActorsPauseAll
     WorkSetConst 0x8038, 0
     WorkSetConst 0x8039, 0

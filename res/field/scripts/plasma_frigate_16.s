@@ -1,7 +1,7 @@
 #include "asm/field_script.inc"
 
-    ScriptEntry Script_1
+    ScriptEntry PlasmaFrigate16_Event_Unused
     ScriptEntriesEnd
 
-Script_1:
+PlasmaFrigate16_Event_Unused:
     VMHalt

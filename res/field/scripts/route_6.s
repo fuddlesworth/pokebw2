@@ -1,21 +1,21 @@
 #include "asm/field_script.inc"
 #include "text/script/route_6.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
+    ScriptEntry Route6_Sign_Route6
+    ScriptEntry Route6_Sign_TrainerTips
+    ScriptEntry Route6_Sign_ResearchLab
+    ScriptEntry Route6_Trigger_CherenIntro
+    ScriptEntry Route6_Trigger_CobalionAppear
+    ScriptEntry Route6_Npc_Artist
+    ScriptEntry Route6_Npc_CobalionWitness
+    ScriptEntry Route6_Npc_Backer
+    ScriptEntry Route6_Npc_Hiker
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_4:
+Route6_Trigger_CherenIntro:
     ActorsPauseAll
     PlayerGetGPosition 0x8021, 0x8022
     BGMPlay SEQ_BGM_E_CHEREN
@@ -124,7 +124,7 @@ Movement_01BC:
     Move 12, 2
     MoveEnd
 
-Script_5:
+Route6_Trigger_CobalionAppear:
     ActorsPauseAll
     FlagReset EVENT_FLAG_0x0305
     FlagReset EVENT_FLAG_0x0306
@@ -243,7 +243,7 @@ Movement_03A4:
     Move 33, 1
     MoveEnd
 
-Script_6:
+Route6_Npc_Artist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -255,7 +255,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+Route6_Npc_CobalionWitness:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -267,7 +267,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+Route6_Npc_Backer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -279,7 +279,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+Route6_Npc_Hiker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -291,7 +291,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+Route6_Sign_Route6:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -302,7 +302,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route6_Sign_TrainerTips:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -314,7 +314,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+Route6_Sign_ResearchLab:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE

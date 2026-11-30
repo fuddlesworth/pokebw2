@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/strange_house.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry StrangeHouse_Bg_Mystery
+    ScriptEntry StrangeHouse_Bg_Clue
     ScriptEntriesEnd
 
-Script_1:
+StrangeHouse_Bg_Mystery:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's impossible to tell\nwhen this portrait was painted..."
@@ -16,7 +16,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+StrangeHouse_Bg_Clue:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "If you look at it closely, you can see\nit's covered in scratches."

@@ -1,8 +1,8 @@
 #include "asm/field_script.inc"
 #include "text/script/global_2260.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry MoveReminder_Global_Introduction
+    ScriptEntry MoveReminder_Global_Reminder
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -121,7 +121,7 @@ L_01CB:
     WorkSetConst 0x8027, 0
     VMReturn
 
-Script_1:
+MoveReminder_Global_Introduction:
     ActorsPauseAll
     WorkSetConst 0x8029, 0
     WorkSetConst 0x8021, 1
@@ -158,7 +158,7 @@ L_0249:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+MoveReminder_Global_Reminder:
     ActorsPauseAll
     WorkSetConst 0x802a, 0
     SEPlay SEQ_SE_MESSAGE

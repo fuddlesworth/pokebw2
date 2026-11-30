@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/humilau_city_6.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry HumilauCity6_Npc_Socialite
+    ScriptEntry HumilauCity6_Npc_Mienfoo
+    ScriptEntry HumilauCity6_Bg_HomeVideo
+    ScriptEntry HumilauCity6_Bg_Expensive
+    ScriptEntry HumilauCity6_Trigger_Scolding
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -13,7 +13,7 @@
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8024, 0
 
-Script_1:
+HumilauCity6_Npc_Socialite:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x000f
     VMStackPushConst 1
@@ -479,7 +479,7 @@ Movement_071C:
     Move 35, 1
     MoveEnd
 
-Script_2:
+HumilauCity6_Npc_Mienfoo:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0966
     VMStackPushConst 0
@@ -603,7 +603,7 @@ L_08B0:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+HumilauCity6_Bg_HomeVideo:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     VMStackPushFlag EVENT_FLAG_0x000f
@@ -638,7 +638,7 @@ L_091A:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+HumilauCity6_Bg_Expensive:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     VMStackPushFlag EVENT_FLAG_0x000f
@@ -676,7 +676,7 @@ L_09A2:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+HumilauCity6_Trigger_Scolding:
     ActorsPauseAll
     SEPlay SEQ_SE_SYS_58
     ActorCommandExec 1, Movement_0A40

@@ -1,15 +1,15 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_17.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry CasteliaCity17_Trigger_SchoolKidNeilBattle
+    ScriptEntry CasteliaCity17_Npc_JanitorWeak
+    ScriptEntry CasteliaCity17_Npc_SchoolKidPresident
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+CasteliaCity17_Trigger_SchoolKidNeilBattle:
     ActorsPauseAll
     ActorCommandExec 2, Movement_01DC
     ActorCommandWait
@@ -88,7 +88,7 @@ L_015D:
 L_015F:
     VMReturn
 
-Script_2:
+CasteliaCity17_Npc_JanitorWeak:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -100,7 +100,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+CasteliaCity17_Npc_SchoolKidPresident:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

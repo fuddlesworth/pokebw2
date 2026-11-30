@@ -3,12 +3,12 @@
 
 // Script plugin 13, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry BlackCityPokemonCenter_Npc_NurseCounterRight
+    ScriptEntry BlackCityPokemonCenter_Npc_NurseCounterLeft
+    ScriptEntry BlackCityPokemonCenter_Npc_BackpackerM
     ScriptEntriesEnd
 
-Script_1:
+BlackCityPokemonCenter_Npc_NurseCounterRight:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -23,7 +23,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+BlackCityPokemonCenter_Npc_NurseCounterLeft:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -38,7 +38,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+BlackCityPokemonCenter_Npc_BackpackerM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

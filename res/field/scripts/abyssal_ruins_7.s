@@ -1,24 +1,24 @@
 #include "asm/field_script.inc"
 #include "text/script/abyssal_ruins_7.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
+    ScriptEntry AbyssalRuins7_Trigger_Step1
+    ScriptEntry AbyssalRuins7_Trigger_Step2
+    ScriptEntry AbyssalRuins7_Trigger_Step3
+    ScriptEntry AbyssalRuins7_Trigger_Step4
+    ScriptEntry AbyssalRuins7_Trigger_WallPuzzleStep
+    ScriptEntry AbyssalRuins7_Trigger_ClimbToRuins8Medal
+    ScriptEntry AbyssalRuins7_Event_FadeInAfterClimb
+    ScriptEntry AbyssalRuins7_Trigger_ClimbToAbyssalRuins6
+    ScriptEntry AbyssalRuins7_Trigger_ClimbToAbyssalRuins6LooksLike
+    ScriptEntry AbyssalRuins7_Event_FadeInAfterClimbDown
+    ScriptEntry AbyssalRuins7_Init_PlaceActors
+    ScriptEntry AbyssalRuins7_Init_EnterPlaceSign
+    ScriptEntry AbyssalRuins7_Init_Setup
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
 
-Script_13:
+AbyssalRuins7_Init_Setup:
     VMStackPush EVENT_WORK_0x418f
     VMStackPushConst 3
     VMStackCmp CMP_EQ
@@ -28,7 +28,7 @@ Script_13:
 L_005B:
     VMHalt
 
-Script_11:
+AbyssalRuins7_Init_PlaceActors:
     VMStackPushFlag EVENT_FLAG_0x00d6
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -39,7 +39,7 @@ Script_11:
 L_0088:
     VMHalt
 
-Script_12:
+AbyssalRuins7_Init_EnterPlaceSign:
     VMStackPushFlag EVENT_FLAG_0x00d6
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -64,7 +64,7 @@ L_00DC:
     MessagePlaceSignClose
     VMReturn
 
-Script_1:
+AbyssalRuins7_Trigger_Step1:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 7
@@ -73,7 +73,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+AbyssalRuins7_Trigger_Step2:
     ActorsPauseAll
     WorkSetConst 0x8020, 1
     WorkSetConst 0x8021, 8
@@ -82,7 +82,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+AbyssalRuins7_Trigger_Step3:
     ActorsPauseAll
     WorkSetConst 0x8020, 2
     WorkSetConst 0x8021, 9
@@ -91,7 +91,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+AbyssalRuins7_Trigger_Step4:
     ActorsPauseAll
     WorkSetConst 0x8020, 3
     WorkSetConst 0x8021, 10
@@ -100,7 +100,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+AbyssalRuins7_Trigger_WallPuzzleStep:
     ActorsPauseAll
     WorkSetConst 0x8020, 4
     WorkSetConst 0x8021, 11
@@ -109,7 +109,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+AbyssalRuins7_Trigger_ClimbToRuins8Medal:
     ActorsPauseAll
     // "It looks like you can climb up here![f000]븁\u0000\nWill you proceed to the upper floor?"
     SystemMessage AbyssalRuins7_Text_LooksLikeCanClimb, 2
@@ -241,7 +241,7 @@ Movement_0314:
     Move 14, 1
     MoveEnd
 
-Script_7:
+AbyssalRuins7_Event_FadeInAfterClimb:
     ActorsPauseAll
     SEPlay SEQ_SE_KAIDAN
     SEWait
@@ -258,7 +258,7 @@ Movement_0338:
     Move 15, 1
     MoveEnd
 
-Script_10:
+AbyssalRuins7_Event_FadeInAfterClimbDown:
     ActorsPauseAll
     SEPlay SEQ_SE_KAIDAN
     SEWait
@@ -275,7 +275,7 @@ Movement_0360:
     Move 13, 1
     MoveEnd
 
-Script_8:
+AbyssalRuins7_Trigger_ClimbToAbyssalRuins6:
     ActorsPauseAll
     // "It looks like you can climb down here![f000]븁\u0000\nWill you return to the lower floor?"
     SystemMessage AbyssalRuins7_Text_LooksLikeCanClimb_2, 2
@@ -348,7 +348,7 @@ Movement_0464:
     Move 14, 1
     MoveEnd
 
-Script_9:
+AbyssalRuins7_Trigger_ClimbToAbyssalRuins6LooksLike:
     ActorsPauseAll
     // "It looks like you can climb down here![f000]븁\u0000\nWill you return to the lower floor?"
     SystemMessage AbyssalRuins7_Text_LooksLikeCanClimb_2, 2

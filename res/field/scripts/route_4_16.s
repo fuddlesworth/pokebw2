@@ -1,26 +1,26 @@
 #include "asm/field_script.inc"
 #include "text/script/route_4_16.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
+    ScriptEntry Route4_16_Init_WeekdayFlags
+    ScriptEntry Route4_16_Trigger_ColressBattle
+    ScriptEntry Route4_16_Npc_BoulderWorker
+    ScriptEntry Route4_16_Npc_TeamPlasmaTalk
+    ScriptEntry Route4_16_Npc_Boulder
+    ScriptEntry Route4_16_Sign_Route4
+    ScriptEntry Route4_16_Event_TrainerTipsSign
+    ScriptEntry Route4_16_Sign_DesertResort
+    ScriptEntry Route4_16_Sign_TrainerTips
+    ScriptEntry Route4_16_Npc_Braviary
+    ScriptEntry Route4_16_Npc_Woman
+    ScriptEntry Route4_16_Npc_Hiker
+    ScriptEntry Route4_16_Npc_RuinsBacker
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
 
-Script_1:
+Route4_16_Init_WeekdayFlags:
     RTCGetWeekDay 0x8023
     VMStackPush 0x8023
     VMStackPushConst 1
@@ -62,7 +62,7 @@ L_00B2:
 L_00DB:
     VMHalt
 
-Script_2:
+Route4_16_Trigger_ColressBattle:
     ActorsPauseAll
     PlayerGetGPosition 0x8021, 0x8022
     PlayerGetDirection 0x8020
@@ -270,7 +270,7 @@ Movement_0444:
     Move 12, 11
     MoveEnd
 
-Script_3:
+Route4_16_Npc_BoulderWorker:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40b6
     VMStackPushConst 3
@@ -297,7 +297,7 @@ L_048F:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+Route4_16_Npc_TeamPlasmaTalk:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -309,7 +309,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+Route4_16_Npc_Boulder:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     WordSetPlayerName 0
@@ -321,7 +321,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+Route4_16_Npc_Woman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -333,7 +333,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+Route4_16_Npc_Hiker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -345,7 +345,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+Route4_16_Npc_RuinsBacker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -357,7 +357,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+Route4_16_Sign_Route4:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -368,7 +368,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+Route4_16_Event_TrainerTipsSign:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -379,7 +379,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+Route4_16_Sign_DesertResort:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -390,7 +390,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+Route4_16_Sign_TrainerTips:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -402,7 +402,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+Route4_16_Npc_Braviary:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     PVPlay 628, 0

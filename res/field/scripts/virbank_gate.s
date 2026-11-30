@@ -1,24 +1,24 @@
 #include "asm/field_script.inc"
 #include "text/script/virbank_gate.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry VirbankGate_Bg_BulletinBoard
+    ScriptEntry VirbankGate_Npc_GateAttendant
+    ScriptEntry VirbankGate_Npc_AceTrainer
+    ScriptEntry VirbankGate_Npc_Lass
+    ScriptEntry VirbankGate_Trigger_AudinoCheck
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+VirbankGate_Bg_BulletinBoard:
     ActorsPauseAll
     GimmickGateViewBoard 36
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+VirbankGate_Trigger_AudinoCheck:
     ActorsPauseAll
     PlayerGetGPosition 0x8021, 0x8022
     ActorCommandExec 0, Movement_01E8
@@ -83,7 +83,7 @@ L_00F6:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+VirbankGate_Npc_GateAttendant:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -95,7 +95,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+VirbankGate_Npc_AceTrainer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -107,7 +107,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+VirbankGate_Npc_Lass:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

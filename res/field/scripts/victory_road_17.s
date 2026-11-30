@@ -1,7 +1,7 @@
 #include "asm/field_script.inc"
 
-    ScriptEntry Script_1
+    ScriptEntry VictoryRoad17_Event_Unused
     ScriptEntriesEnd
 
-Script_1:
+VictoryRoad17_Event_Unused:
     VMHalt

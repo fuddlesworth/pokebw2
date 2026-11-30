@@ -508,7 +508,7 @@
             "model": "OBJ_CODE_110",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x04bd",
+            "flag": "EVENT_FLAG_ITEM_BALL_STRANGE_HOUSE_2_DUSK_STONE",
             "script": 7113,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],

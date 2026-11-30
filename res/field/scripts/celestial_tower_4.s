@@ -1,14 +1,14 @@
 #include "asm/field_script.inc"
 #include "text/script/celestial_tower_4.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry CelestialTower4_Init_SetPosition
+    ScriptEntry CelestialTower4_Npc_ClerkLana
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+CelestialTower4_Init_SetPosition:
     VMStackPush EVENT_WORK_0x40ee
     VMStackPushConst 4
     VMStackCmp CMP_GE
@@ -22,7 +22,7 @@ Script_1:
 L_004B:
     VMHalt
 
-Script_2:
+CelestialTower4_Npc_ClerkLana:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

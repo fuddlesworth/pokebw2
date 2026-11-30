@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/nacrene_city_9.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry NacreneCity9_Npc_BackersF
+    ScriptEntry NacreneCity9_Npc_BurghTalker
     ScriptEntriesEnd
 
-Script_1:
+NacreneCity9_Npc_BackersF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -17,7 +17,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+NacreneCity9_Npc_BurghTalker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

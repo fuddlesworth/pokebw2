@@ -1,23 +1,23 @@
 #include "asm/field_script.inc"
 #include "text/script/floccesy_town_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry FloccesyTown2_Init_Setup
+    ScriptEntry FloccesyTown2_Init_SetPosition
+    ScriptEntry FloccesyTown2_Init_AlderLesson
+    ScriptEntry FloccesyTown2_Npc_Alder
+    ScriptEntry FloccesyTown2_Npc_SchoolKidF
+    ScriptEntry FloccesyTown2_Npc_SchoolKidM
+    ScriptEntry FloccesyTown2_Npc_GiftPokemon
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
 
-Script_1:
+FloccesyTown2_Init_Setup:
     VMHalt
 
-Script_2:
+FloccesyTown2_Init_SetPosition:
     VMStackPush EVENT_WORK_0x40a6
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -27,7 +27,7 @@ Script_2:
 L_0057:
     VMHalt
 
-Script_3:
+FloccesyTown2_Init_AlderLesson:
     ActorsPauseAll
     ActorCommandExec 2, Movement_02DC
     ActorCommandExec 255, Movement_02EC
@@ -202,7 +202,7 @@ Movement_0310:
     Move 33, 1
     MoveEnd
 
-Script_4:
+FloccesyTown2_Npc_Alder:
     ActorsPauseAll
     KeyInfoGetMyCityProgress 0x8023
     VMStackPushFlag EVENT_FLAG_0x0960
@@ -691,7 +691,7 @@ L_0A60:
 L_0A70:
     VMReturn
 
-Script_7:
+FloccesyTown2_Npc_GiftPokemon:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -806,7 +806,7 @@ Movement_0C1C:
     Move 13, 6
     MoveEnd
 
-Script_5:
+FloccesyTown2_Npc_SchoolKidF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -818,7 +818,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+FloccesyTown2_Npc_SchoolKidM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

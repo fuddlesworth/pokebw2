@@ -1,8 +1,8 @@
 #include "asm/field_script.inc"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry GiantChasm5_Init_Setup
+    ScriptEntry GiantChasm5_Init_SetPosition
+    ScriptEntry GiantChasm5_Init_Setup2
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -23,14 +23,14 @@ L_0049:
 L_0053:
     VMReturn
 
-Script_1:
+GiantChasm5_Init_Setup:
     VMCall L_0026
     VMHalt
 
-Script_3:
+GiantChasm5_Init_Setup2:
     VMCall L_0026
     VMHalt
 
-Script_2:
+GiantChasm5_Init_SetPosition:
     VMHalt
     .balign 4, 0

@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/opelucid_city_12.h"
 
-    ScriptEntry Script_1
+    ScriptEntry OpelucidCity12_Event_IrisDraydenScene
     ScriptEntriesEnd
 
-Script_1:
+OpelucidCity12_Event_IrisDraydenScene:
     ActorsPauseAll
     EvCameraInit
     EvCameraUnbind

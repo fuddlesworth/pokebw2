@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/reversal_mountain.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry ReversalMountain_Init_SetRivalValue
+    ScriptEntry ReversalMountain_Init_Empty
+    ScriptEntry ReversalMountain_Sign_Ahead
+    ScriptEntry ReversalMountain_Init_EmptySecond
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -30,7 +30,7 @@ L_0065:
 L_0083:
     VMReturn
 
-Script_1:
+ReversalMountain_Init_SetRivalValue:
     VMCall L_002A
     VMStackPushFlag EVENT_FLAG_0x0966
     VMStackPushConst 1
@@ -41,14 +41,14 @@ Script_1:
 L_00A4:
     VMHalt
 
-Script_4:
+ReversalMountain_Init_EmptySecond:
     VMCall L_002A
     VMHalt
 
-Script_2:
+ReversalMountain_Init_Empty:
     VMHalt
 
-Script_3:
+ReversalMountain_Sign_Ahead:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE

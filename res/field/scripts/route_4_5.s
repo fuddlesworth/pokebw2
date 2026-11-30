@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/route_4_5.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry Route4_5_Npc_Worker
+    ScriptEntry Route4_5_Npc_PokemonCry
+    ScriptEntry Route4_5_Npc_CottoneeTrade
     ScriptEntriesEnd
 
-Script_1:
+Route4_5_Npc_Worker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -18,7 +18,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route4_5_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -32,7 +32,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+Route4_5_Npc_CottoneeTrade:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

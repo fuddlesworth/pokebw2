@@ -1,36 +1,36 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
-    ScriptEntry Script_19
-    ScriptEntry Script_20
-    ScriptEntry Script_21
-    ScriptEntry Script_22
-    ScriptEntry Script_23
+    ScriptEntry CasteliaCity_Sign_CasteliaCityCentral
+    ScriptEntry CasteliaCity_Event_SignCasteliaCity
+    ScriptEntry CasteliaCity_Sign_StreetOcean
+    ScriptEntry CasteliaCity_Sign_ModeStreetOcean
+    ScriptEntry CasteliaCity_Sign_NarrowStreetOcean
+    ScriptEntry CasteliaCity_Sign_PokemonGym
+    ScriptEntry CasteliaCity_Sign_AnalyticsHq
+    ScriptEntry CasteliaCity_Sign_BattleCompany
+    ScriptEntry CasteliaCity_Trigger_IrisHurry
+    ScriptEntry CasteliaCity_Npc_ClerkFLiveAmongPeople
+    ScriptEntry CasteliaCity_Npc_ClerkFWonderAboutCastelia
+    ScriptEntry CasteliaCity_Npc_ClerkFWonderful
+    ScriptEntry CasteliaCity_Npc_ClerkFBattleCompany
+    ScriptEntry CasteliaCity_Npc_ClerkFSeasonTrends
+    ScriptEntry CasteliaCity_Npc_ClerkMSleep
+    ScriptEntry CasteliaCity_Npc_ClerkMBattling
+    ScriptEntry CasteliaCity_Npc_ClerkMFaces
+    ScriptEntry CasteliaCity_Npc_ClerkMRest
+    ScriptEntry CasteliaCity_Npc_ClerkMChangeMoves
+    ScriptEntry CasteliaCity_Init_WelcomeToCastelia
+    ScriptEntry CasteliaCity_Npc_HarlequinHunt
+    ScriptEntry CasteliaCity_Trigger_IrisCall
+    ScriptEntry CasteliaCity_Init_Load
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_23:
+CasteliaCity_Init_Load:
     VMHalt
 
-Script_22:
+CasteliaCity_Trigger_IrisCall:
     ActorsPauseAll
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
@@ -80,7 +80,7 @@ Movement_0114:
     Move 15, 8
     MoveEnd
 
-Script_9:
+CasteliaCity_Trigger_IrisHurry:
     ActorsPauseAll
     // "Iris: This way! This way!\nC'mon! Have a look![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity_Text_IrisWayWayCmon, 12, 0, 0
@@ -103,7 +103,7 @@ Movement_015C:
     Move 13, 8
     MoveEnd
 
-Script_20:
+CasteliaCity_Init_WelcomeToCastelia:
     ActorsPauseAll
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8025, 0
@@ -423,7 +423,7 @@ L_0650:
     ActorsUnpauseAll
     VMHalt
 
-Script_21:
+CasteliaCity_Npc_HarlequinHunt:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -530,7 +530,7 @@ L_07F5:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+CasteliaCity_Sign_CasteliaCityCentral:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -541,7 +541,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+CasteliaCity_Event_SignCasteliaCity:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -552,7 +552,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+CasteliaCity_Sign_StreetOcean:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -563,7 +563,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+CasteliaCity_Sign_ModeStreetOcean:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -574,7 +574,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+CasteliaCity_Sign_NarrowStreetOcean:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -585,7 +585,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+CasteliaCity_Sign_PokemonGym:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -596,7 +596,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+CasteliaCity_Sign_AnalyticsHq:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -607,7 +607,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+CasteliaCity_Sign_BattleCompany:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -751,7 +751,7 @@ Movement_0A2C:
     Move 159, 1
     MoveEnd
 
-Script_10:
+CasteliaCity_Npc_ClerkFLiveAmongPeople:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -763,7 +763,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+CasteliaCity_Npc_ClerkFWonderAboutCastelia:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -775,7 +775,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+CasteliaCity_Npc_ClerkFWonderful:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -787,7 +787,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+CasteliaCity_Npc_ClerkFBattleCompany:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -799,7 +799,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+CasteliaCity_Npc_ClerkFSeasonTrends:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -811,7 +811,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+CasteliaCity_Npc_ClerkMSleep:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -823,7 +823,7 @@ Script_15:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+CasteliaCity_Npc_ClerkMBattling:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -835,7 +835,7 @@ Script_16:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+CasteliaCity_Npc_ClerkMFaces:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -847,7 +847,7 @@ Script_17:
     ActorsUnpauseAll
     VMHalt
 
-Script_18:
+CasteliaCity_Npc_ClerkMRest:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -859,7 +859,7 @@ Script_18:
     ActorsUnpauseAll
     VMHalt
 
-Script_19:
+CasteliaCity_Npc_ClerkMChangeMoves:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

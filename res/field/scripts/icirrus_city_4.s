@@ -1,15 +1,15 @@
 #include "asm/field_script.inc"
 #include "text/script/icirrus_city_4.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
+    ScriptEntry IcirrusCity4_Npc_TvFan
+    ScriptEntry IcirrusCity4_Npc_QuizFan
+    ScriptEntry IcirrusCity4_Npc_SchoolKid
+    ScriptEntry IcirrusCity4_Init_Daily
+    ScriptEntry IcirrusCity4_Init_TvShow
+    ScriptEntry IcirrusCity4_Init_Position
     ScriptEntriesEnd
 
-Script_4:
+IcirrusCity4_Init_Daily:
     VMStackPushFlag EVENT_FLAG_DAILY_0x0ac5
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -24,7 +24,7 @@ L_003F:
     FlagSet EVENT_FLAG_DAILY_0x0ac5
     VMHalt
 
-Script_6:
+IcirrusCity4_Init_Position:
     VMStackPush EVENT_WORK_0x4000
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -43,7 +43,7 @@ Script_6:
 L_00AC:
     VMHalt
 
-Script_5:
+IcirrusCity4_Init_TvShow:
     ActorsPauseAll
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
@@ -212,7 +212,7 @@ L_0349:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+IcirrusCity4_Npc_TvFan:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -224,7 +224,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+IcirrusCity4_Npc_QuizFan:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -236,7 +236,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+IcirrusCity4_Npc_SchoolKid:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/aspertia_city_8.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry AspertiaCity8_Npc_BackersFortuneTelling
+    ScriptEntry AspertiaCity8_Npc_WonderIfTheres
     ScriptEntriesEnd
 
-Script_1:
+AspertiaCity8_Npc_BackersFortuneTelling:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0966
     VMStackPushConst 1
@@ -67,7 +67,7 @@ L_00CB:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+AspertiaCity8_Npc_WonderIfTheres:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0966
     VMStackPushConst 1

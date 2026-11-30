@@ -1,18 +1,18 @@
 #include "asm/field_script.inc"
 #include "text/script/rock_peak_chamber.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
+    ScriptEntry RockPeakChamber_Init_Empty
+    ScriptEntry RockPeakChamber_Trigger_WarpToRuins
+    ScriptEntry RockPeakChamber_Event_FadeIn
+    ScriptEntry RockPeakChamber_Sign_Chamber
+    ScriptEntry RockPeakChamber_Bg_RockPower
+    ScriptEntry RockPeakChamber_Npc_RegirockBattle
     ScriptEntriesEnd
 
-Script_1:
+RockPeakChamber_Init_Empty:
     VMHalt
 
-Script_2:
+RockPeakChamber_Trigger_WarpToRuins:
     ActorsPauseAll
     ActorCommandExec 255, Movement_0048
     VMSleep 4
@@ -30,7 +30,7 @@ Movement_0048:
     Move 9, 1
     MoveEnd
 
-Script_3:
+RockPeakChamber_Event_FadeIn:
     ActorsPauseAll
     FadeInBlack
     ActorCommandExec 255, Movement_0068
@@ -45,7 +45,7 @@ Movement_0068:
     Move 8, 2
     MoveEnd
 
-Script_4:
+RockPeakChamber_Sign_Chamber:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Rock Peak Chamber"
@@ -56,7 +56,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+RockPeakChamber_Bg_RockPower:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It protects this place\nwith the power of rock."
@@ -67,7 +67,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+RockPeakChamber_Npc_RegirockBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "The Pokémon statue that exudes the\npower of rock started moving![f000]븁\u0000"

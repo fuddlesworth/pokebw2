@@ -3,13 +3,13 @@
 
 // Script plugin 12, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry PlasmaFrigate7_Npc_GruntOrders
+    ScriptEntry PlasmaFrigate7_Init_SetFlags
+    ScriptEntry PlasmaFrigate7_Init_SetPosition
+    ScriptEntry PlasmaFrigate7_Init_Empty
+    ScriptEntry PlasmaFrigate7_Init_DisguiseScene
+    ScriptEntry PlasmaFrigate7_Npc_GruntJoined
+    ScriptEntry PlasmaFrigate7_Npc_GruntDisbanded
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -18,7 +18,7 @@
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8025, 0
 
-Script_2:
+PlasmaFrigate7_Init_SetFlags:
     GameGetVersion 0x8020
     VMStackPush EVENT_WORK_0x4100
     VMStackPushConst 2
@@ -79,7 +79,7 @@ L_00F9:
 L_0114:
     VMHalt
 
-Script_3:
+PlasmaFrigate7_Init_SetPosition:
     GameGetVersion 0x8020
     VMStackPush EVENT_WORK_0x40ff
     VMStackPushConst 1
@@ -105,10 +105,10 @@ L_0149:
 L_0178:
     VMHalt
 
-Script_4:
+PlasmaFrigate7_Init_Empty:
     VMHalt
 
-Script_5:
+PlasmaFrigate7_Init_DisguiseScene:
     ActorsPauseAll
     GameGetVersion 0x8020
     WordSetPlayerName 0
@@ -299,7 +299,7 @@ Movement_0408:
     Move 19, 2
     MoveEnd
 
-Script_1:
+PlasmaFrigate7_Npc_GruntOrders:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -312,7 +312,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+PlasmaFrigate7_Npc_GruntJoined:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 1
@@ -339,7 +339,7 @@ L_047B:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+PlasmaFrigate7_Npc_GruntDisbanded:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 1

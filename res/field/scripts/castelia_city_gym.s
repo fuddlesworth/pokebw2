@@ -1,19 +1,19 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_gym.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
+    ScriptEntry CasteliaCityGym_Event_InsectEffect
+    ScriptEntry CasteliaCityGym_Event_Placeholder
+    ScriptEntry CasteliaCityGym_Event_ExitToGym2
+    ScriptEntry CasteliaCityGym_Event_InsectObject
+    ScriptEntry CasteliaCityGym_Event_Placeholder2
+    ScriptEntry CasteliaCityGym_Trigger_HarlequinJackBattle
+    ScriptEntry CasteliaCityGym_Npc_HarlequinHiding
+    ScriptEntry CasteliaCityGym_Npc_GymGuideClyde
+    ScriptEntry CasteliaCityGym_Bg_GymSign
+    ScriptEntry CasteliaCityGym_Init_PlaceActors
     ScriptEntriesEnd
 
-Script_10:
+CasteliaCityGym_Init_PlaceActors:
     VMStackPushFlag EVENT_FLAG_0x010a
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -39,7 +39,7 @@ L_005F:
 L_008E:
     VMHalt
 
-Script_1:
+CasteliaCityGym_Event_InsectEffect:
     WorkSetConst 0x8020, 0
     PlayerGetDirection 0x8020
     GymInsectShowEffect
@@ -76,7 +76,7 @@ L_00FF:
     WorkSetConst 0x8020, 0
     VMHalt
 
-Script_2:
+CasteliaCityGym_Event_Placeholder:
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkGet 0x8021, 0x8000
@@ -116,7 +116,7 @@ L_0198:
     WorkSetConst 0x8021, 0
     VMHalt
 
-Script_3:
+CasteliaCityGym_Event_ExitToGym2:
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8024, 0
     WorkGet 0x8023, 0x8000
@@ -140,7 +140,7 @@ L_01EF:
     WorkSetConst 0x8023, 0
     VMHalt
 
-Script_4:
+CasteliaCityGym_Event_InsectObject:
     ActorCommandExec 255, Movement_0320
     ActorCommandWait
     VMStackPushFlag EVENT_FLAG_0x0109
@@ -157,7 +157,7 @@ L_023A:
     ActorCommandWait
     VMHalt
 
-Script_5:
+CasteliaCityGym_Event_Placeholder2:
     ActorCommandExec 255, Movement_030C
     SEPlay SEQ_SE_GYM_M03
     ActorCommandWait
@@ -239,7 +239,7 @@ Movement_0320:
     Move 70, 1
     MoveEnd
 
-Script_6:
+CasteliaCityGym_Trigger_HarlequinJackBattle:
     ActorsPauseAll
     GymInsectPlayObject 1
     ActorCommandExec 255, Movement_03B0
@@ -292,7 +292,7 @@ Movement_03C4:
     Move 33, 1
     MoveEnd
 
-Script_7:
+CasteliaCityGym_Npc_HarlequinHiding:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -304,7 +304,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+CasteliaCityGym_Npc_GymGuideClyde:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -354,7 +354,7 @@ L_048C:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+CasteliaCityGym_Bg_GymSign:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     TrainerCardHasBadge 0x8008, 2

@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/lacunosa_town_5.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry LacunosaTown5_Init_DayPart
+    ScriptEntry LacunosaTown5_Npc_ParasolLady
+    ScriptEntry LacunosaTown5_Npc_Clerk
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_1:
+LacunosaTown5_Init_DayPart:
     RTCGetDayPart 0x8020
     VMStackPush 0x8020
     VMStackPushConst 3
@@ -26,7 +26,7 @@ L_0045:
 L_0049:
     VMHalt
 
-Script_2:
+LacunosaTown5_Npc_ParasolLady:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -38,7 +38,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+LacunosaTown5_Npc_Clerk:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_DAILY_0x0ae0
     VMStackPushConst 0

@@ -1,26 +1,26 @@
 #include "asm/field_script.inc"
 #include "text/script/liberty_garden.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
+    ScriptEntry LibertyGarden_Npc_PilotReturnToCastelia
+    ScriptEntry LibertyGarden_Npc_BackpackerM
+    ScriptEntry LibertyGarden_Npc_RichHistory
+    ScriptEntry LibertyGarden_Npc_Villager
+    ScriptEntry LibertyGarden_Npc_VictoryPokemon
+    ScriptEntry LibertyGarden_Npc_BackersF
+    ScriptEntry LibertyGarden_Npc_Policeman
+    ScriptEntry LibertyGarden_Sign_History
+    ScriptEntry LibertyGarden_Sign_DockTour
+    ScriptEntry LibertyGarden_Sign_Lighthouse
+    ScriptEntry LibertyGarden_Event_FadeIn
+    ScriptEntry LibertyGarden_Init_VictiniCheck
+    ScriptEntry LibertyGarden_Init_JuniperVictiniPokedex
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
 
-Script_12:
+LibertyGarden_Init_VictiniCheck:
     VMStackPush EVENT_WORK_0x4138
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -78,7 +78,7 @@ L_0108:
 L_012F:
     VMHalt
 
-Script_13:
+LibertyGarden_Init_JuniperVictiniPokedex:
     ActorsPauseAll
     CallPlaceNameDisplay
     VMSleep 70
@@ -149,7 +149,7 @@ Movement_0244:
     Move 14, 2
     MoveEnd
 
-Script_11:
+LibertyGarden_Event_FadeIn:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait
@@ -166,7 +166,7 @@ L_026B:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+LibertyGarden_Npc_PilotReturnToCastelia:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -203,7 +203,7 @@ L_02F4:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+LibertyGarden_Npc_BackpackerM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -215,7 +215,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+LibertyGarden_Npc_RichHistory:
     ActorsPauseAll
     WorkSetConst 0x8024, 0
     TrainerCardGetSex 0x8024
@@ -244,7 +244,7 @@ L_0363:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+LibertyGarden_Npc_Villager:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -256,7 +256,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+LibertyGarden_Npc_VictoryPokemon:
     ActorsPauseAll
     PokemonPartyGetCount 0x8020, 0
 
@@ -303,7 +303,7 @@ L_0410:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+LibertyGarden_Npc_BackersF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -315,7 +315,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+LibertyGarden_Npc_Policeman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -327,7 +327,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+LibertyGarden_Sign_History:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -338,7 +338,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+LibertyGarden_Sign_DockTour:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -349,7 +349,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+LibertyGarden_Sign_Lighthouse:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE

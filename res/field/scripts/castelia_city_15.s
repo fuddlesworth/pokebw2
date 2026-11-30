@@ -1,14 +1,14 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_15.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
+    ScriptEntry CasteliaCity15_Sign_BattleCompany
+    ScriptEntry CasteliaCity15_Event_BurghSignature
+    ScriptEntry CasteliaCity15_Npc_AttendantElevator
+    ScriptEntry CasteliaCity15_Npc_ClerkM
+    ScriptEntry CasteliaCity15_Npc_AceTrainerStarter
+    ScriptEntry CasteliaCity15_Npc_JanitorBuilding
+    ScriptEntry CasteliaCity15_Trigger_JanitorExpShare
+    ScriptEntry CasteliaCity15_Npc_HarlequinCompany
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -16,7 +16,7 @@
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8024, 0
 
-Script_1:
+CasteliaCity15_Sign_BattleCompany:
     ActorsPauseAll
     // "This is Battle Company.\nResearch and Development of Items!"
     InfoMessage CasteliaCity15_Text_BattleCompanyResearchDevelopment, 2
@@ -26,7 +26,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+CasteliaCity15_Event_BurghSignature:
     ActorsPauseAll
     // "Burgh's signature is scrawled in the\ncorner of the painting."
     InfoMessage CasteliaCity15_Text_BurghsSignatureScrawledCorner, 2
@@ -36,7 +36,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+CasteliaCity15_Npc_AttendantElevator:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -48,7 +48,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+CasteliaCity15_Npc_ClerkM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -60,7 +60,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+CasteliaCity15_Npc_AceTrainerStarter:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -217,7 +217,7 @@ L_02F9:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+CasteliaCity15_Npc_JanitorBuilding:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -229,7 +229,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+CasteliaCity15_Trigger_JanitorExpShare:
     ActorsPauseAll
     ActorCommandExec 3, Movement_0484
     ActorCommandWait
@@ -319,7 +319,7 @@ Movement_0484:
     Move 75, 1
     MoveEnd
 
-Script_8:
+CasteliaCity15_Npc_HarlequinCompany:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

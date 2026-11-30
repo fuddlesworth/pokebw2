@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/village_bridge_4.h"
 
-    ScriptEntry Script_1
+    ScriptEntry VillageBridge4_Npc_Fisherman
     ScriptEntriesEnd
 
-Script_1:
+VillageBridge4_Npc_Fisherman:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0

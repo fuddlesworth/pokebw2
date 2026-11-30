@@ -1,24 +1,24 @@
 #include "asm/field_script.inc"
 #include "text/script/nimbasa_city_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
+    ScriptEntry NimbasaCity2_Sign_Gym
+    ScriptEntry NimbasaCity2_Sign_RollerCoaster
+    ScriptEntry NimbasaCity2_Init_Setup
+    ScriptEntry NimbasaCity2_Npc_Harlequin
+    ScriptEntry NimbasaCity2_Npc_ClownFan
+    ScriptEntry NimbasaCity2_Npc_AmusementVisitor
+    ScriptEntry NimbasaCity2_Npc_Performer
+    ScriptEntry NimbasaCity2_Npc_BackersF
+    ScriptEntry NimbasaCity2_Npc_Audino
+    ScriptEntry NimbasaCity2_Npc_Smasher
+    ScriptEntry NimbasaCity2_Npc_PokemonCry
+    ScriptEntry NimbasaCity2_Npc_PokemonCry_2
+    ScriptEntry NimbasaCity2_Npc_XTransceiver
+    ScriptEntry NimbasaCity2_Npc_Challenger
+    ScriptEntry NimbasaCity2_Npc_Lady
     ScriptEntriesEnd
 
-Script_3:
+NimbasaCity2_Init_Setup:
     VMStackPushFlag EVENT_FLAG_0x0108
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -261,7 +261,7 @@ L_03E2:
     WorkSetConst 0x8024, 0
     VMHalt
 
-Script_1:
+NimbasaCity2_Sign_Gym:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -272,7 +272,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+NimbasaCity2_Sign_RollerCoaster:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -283,7 +283,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+NimbasaCity2_Npc_XTransceiver:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     WorkSetConst 0x8025, 0
@@ -406,7 +406,7 @@ L_056D:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+NimbasaCity2_Npc_Harlequin:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -418,7 +418,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+NimbasaCity2_Npc_ClownFan:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -430,7 +430,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+NimbasaCity2_Npc_AmusementVisitor:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -442,7 +442,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+NimbasaCity2_Npc_Performer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -454,7 +454,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+NimbasaCity2_Npc_BackersF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -466,7 +466,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+NimbasaCity2_Npc_Audino:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -478,7 +478,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+NimbasaCity2_Npc_Smasher:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -490,7 +490,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+NimbasaCity2_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -504,7 +504,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+NimbasaCity2_Npc_PokemonCry_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -518,7 +518,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+NimbasaCity2_Npc_Challenger:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -530,7 +530,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+NimbasaCity2_Npc_Lady:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

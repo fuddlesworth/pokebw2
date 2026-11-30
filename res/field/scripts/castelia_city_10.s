@@ -1,17 +1,17 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_10.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
+    ScriptEntry CasteliaCity10_Npc_FerryAttendant
+    ScriptEntry CasteliaCity10_Init_ArriveByShip
+    ScriptEntry CasteliaCity10_Event_ShowPlaceName
+    ScriptEntry CasteliaCity10_Npc_PersonCantStand
+    ScriptEntry CasteliaCity10_Npc_GentlemanSailingShip
+    ScriptEntry CasteliaCity10_Init_Load
+    ScriptEntry CasteliaCity10_Init_Setup
+    ScriptEntry CasteliaCity10_Init_Enter
     ScriptEntriesEnd
 
-Script_7:
+CasteliaCity10_Init_Setup:
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     RTCGetDate 0x8020, 0x8021
@@ -51,7 +51,7 @@ L_00DB:
     WorkSetConst 0x8020, 0
     VMHalt
 
-Script_6:
+CasteliaCity10_Init_Load:
     VMStackPush EVENT_WORK_0x4001
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -61,7 +61,7 @@ Script_6:
 L_0106:
     VMHalt
 
-Script_8:
+CasteliaCity10_Init_Enter:
     VMStackPush EVENT_WORK_0x4001
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -71,7 +71,7 @@ Script_8:
 L_0125:
     VMHalt
 
-Script_2:
+CasteliaCity10_Init_ArriveByShip:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait
@@ -128,7 +128,7 @@ Movement_0208:
     Move 12, 10
     MoveEnd
 
-Script_1:
+CasteliaCity10_Npc_FerryAttendant:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -197,7 +197,7 @@ Movement_02D4:
     Move 159, 1
     MoveEnd
 
-Script_3:
+CasteliaCity10_Event_ShowPlaceName:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait
@@ -213,7 +213,7 @@ L_030B:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+CasteliaCity10_Npc_PersonCantStand:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -225,7 +225,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+CasteliaCity10_Npc_GentlemanSailingShip:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_ARRIVED_DRIFTVEIL_CITY
     VMStackPushConst 0

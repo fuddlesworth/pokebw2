@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/opelucid_city_9.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
+    ScriptEntry OpelucidCity9_Npc_TympoleChoir
+    ScriptEntry OpelucidCity9_Npc_PokemonCryA
+    ScriptEntry OpelucidCity9_Npc_PokemonCryB
+    ScriptEntry OpelucidCity9_Npc_PokemonCryC
+    ScriptEntry OpelucidCity9_Npc_PokemonCryD
+    ScriptEntry OpelucidCity9_Npc_PokemonCryE
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -16,7 +16,7 @@
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8026, 0
 
-Script_1:
+OpelucidCity9_Npc_TympoleChoir:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -210,7 +210,7 @@ L_027A:
     ActorCommandWait
     VMReturn
 
-Script_2:
+OpelucidCity9_Npc_PokemonCryA:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -224,7 +224,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+OpelucidCity9_Npc_PokemonCryB:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -238,7 +238,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+OpelucidCity9_Npc_PokemonCryC:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -252,7 +252,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+OpelucidCity9_Npc_PokemonCryD:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -266,7 +266,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+OpelucidCity9_Npc_PokemonCryE:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

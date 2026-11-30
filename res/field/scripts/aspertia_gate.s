@@ -1,24 +1,24 @@
 #include "asm/field_script.inc"
 #include "text/script/aspertia_gate.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry AspertiaGate_Bg_GateBoard
+    ScriptEntry AspertiaGate_Trigger_PokemonHealthCheck
+    ScriptEntry AspertiaGate_Npc_GateAttendantHealthCheck
+    ScriptEntry AspertiaGate_Npc_PersonGateNews
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
 
-Script_1:
+AspertiaGate_Bg_GateBoard:
     ActorsPauseAll
     GimmickGateViewBoard 36
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+AspertiaGate_Trigger_PokemonHealthCheck:
     ActorsPauseAll
     ActorCommandExec 0, Movement_0224
     ActorCommandWait
@@ -62,7 +62,7 @@ L_0088:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+AspertiaGate_Npc_GateAttendantHealthCheck:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -104,7 +104,7 @@ L_016F:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+AspertiaGate_Npc_PersonGateNews:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 1

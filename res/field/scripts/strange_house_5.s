@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/strange_house_5.h"
 
-    ScriptEntry Script_1
+    ScriptEntry StrangeHouse5_Npc_LunarWing
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
 
-Script_1:
+StrangeHouse5_Npc_LunarWing:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     FlagSet EVENT_FLAG_0x0383

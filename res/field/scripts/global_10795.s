@@ -1,26 +1,26 @@
 #include "asm/field_script.inc"
 #include "text/script/global_10795.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
-    ScriptEntry Script_19
-    ScriptEntry Script_20
+    ScriptEntry ExamineFlag_Global_FloccesyRanch
+    ScriptEntry ExamineFlag_Global_Route5
+    ScriptEntry ExamineFlag_Global_LostlornForest
+    ScriptEntry ExamineFlag_Global_Route6A
+    ScriptEntry ExamineFlag_Global_Route6B
+    ScriptEntry ExamineFlag_Global_Route7
+    ScriptEntry ExamineFlag_Global_Route13A
+    ScriptEntry ExamineFlag_Global_Route13B
+    ScriptEntry ExamineFlag_Global_Route9
+    ScriptEntry ExamineFlag_Global_GiantChasm
+    ScriptEntry ExamineFlag_Global_Route22
+    ScriptEntry ExamineFlag_Global_Route23
+    ScriptEntry ExamineFlag_Global_AbundantShrineA
+    ScriptEntry ExamineFlag_Global_AbundantShrineB
+    ScriptEntry ExamineFlag_Global_PinwheelForest2
+    ScriptEntry ExamineFlag_Global_PinwheelForest
+    ScriptEntry ExamineFlag_Global_Route3A
+    ScriptEntry ExamineFlag_Global_Route3B
+    ScriptEntry ExamineFlag_Global_Route2
+    ScriptEntry ExamineFlag_Global_Route18
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
@@ -42,7 +42,7 @@ L_0058:
 L_0089:
     VMReturn
 
-Script_1:
+ExamineFlag_Global_FloccesyRanch:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     VMCall L_0058
@@ -51,7 +51,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+ExamineFlag_Global_Route5:
     ActorsPauseAll
     WorkSetConst 0x8020, 1
     VMCall L_0058
@@ -60,7 +60,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+ExamineFlag_Global_LostlornForest:
     ActorsPauseAll
     WorkSetConst 0x8020, 2
     VMCall L_0058
@@ -69,7 +69,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+ExamineFlag_Global_Route6A:
     ActorsPauseAll
     WorkSetConst 0x8020, 3
     VMCall L_0058
@@ -78,7 +78,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+ExamineFlag_Global_Route6B:
     ActorsPauseAll
     WorkSetConst 0x8020, 4
     VMCall L_0058
@@ -87,7 +87,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+ExamineFlag_Global_Route7:
     ActorsPauseAll
     WorkSetConst 0x8020, 5
     VMCall L_0058
@@ -96,7 +96,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+ExamineFlag_Global_Route13A:
     ActorsPauseAll
     WorkSetConst 0x8020, 6
     VMCall L_0058
@@ -105,7 +105,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+ExamineFlag_Global_Route13B:
     ActorsPauseAll
     WorkSetConst 0x8020, 7
     VMCall L_0058
@@ -114,7 +114,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+ExamineFlag_Global_Route9:
     ActorsPauseAll
     WorkSetConst 0x8020, 8
     VMCall L_0058
@@ -123,7 +123,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+ExamineFlag_Global_GiantChasm:
     ActorsPauseAll
     WorkSetConst 0x8020, 9
     VMCall L_0058
@@ -132,7 +132,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+ExamineFlag_Global_Route22:
     ActorsPauseAll
     WorkSetConst 0x8020, 10
     VMCall L_0058
@@ -141,7 +141,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+ExamineFlag_Global_Route23:
     ActorsPauseAll
     WorkSetConst 0x8020, 11
     VMCall L_0058
@@ -150,7 +150,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+ExamineFlag_Global_AbundantShrineA:
     ActorsPauseAll
     WorkSetConst 0x8020, 12
     VMCall L_0058
@@ -159,7 +159,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+ExamineFlag_Global_AbundantShrineB:
     ActorsPauseAll
     WorkSetConst 0x8020, 13
     VMCall L_0058
@@ -168,7 +168,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+ExamineFlag_Global_PinwheelForest2:
     ActorsPauseAll
     WorkSetConst 0x8020, 14
     VMCall L_0058
@@ -177,7 +177,7 @@ Script_15:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+ExamineFlag_Global_PinwheelForest:
     ActorsPauseAll
     WorkSetConst 0x8020, 15
     VMCall L_0058
@@ -186,7 +186,7 @@ Script_16:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+ExamineFlag_Global_Route3A:
     ActorsPauseAll
     WorkSetConst 0x8020, 16
     VMCall L_0058
@@ -195,7 +195,7 @@ Script_17:
     ActorsUnpauseAll
     VMHalt
 
-Script_18:
+ExamineFlag_Global_Route3B:
     ActorsPauseAll
     WorkSetConst 0x8020, 17
     VMCall L_0058
@@ -204,7 +204,7 @@ Script_18:
     ActorsUnpauseAll
     VMHalt
 
-Script_19:
+ExamineFlag_Global_Route2:
     ActorsPauseAll
     WorkSetConst 0x8020, 18
     VMCall L_0058
@@ -213,7 +213,7 @@ Script_19:
     ActorsUnpauseAll
     VMHalt
 
-Script_20:
+ExamineFlag_Global_Route18:
     ActorsPauseAll
     WorkSetConst 0x8020, 19
     VMCall L_0058

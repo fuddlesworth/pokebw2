@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/strange_house_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry StrangeHouse3_Trigger_DarkDream
+    ScriptEntry StrangeHouse3_Bg_Portrait
+    ScriptEntry StrangeHouse3_Bg_Wall
     ScriptEntriesEnd
 
-Script_1:
+StrangeHouse3_Trigger_DarkDream:
     ActorsPauseAll
     VMSleep 16
     FlagReset EVENT_FLAG_0x0382
@@ -27,7 +27,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+StrangeHouse3_Bg_Portrait:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "The portrait has fallen..."
@@ -38,7 +38,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+StrangeHouse3_Bg_Wall:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "No one saw it change, but now\nthe picture is hanging upside down..."

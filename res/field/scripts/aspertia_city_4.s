@@ -1,14 +1,14 @@
 #include "asm/field_script.inc"
 #include "text/script/aspertia_city_4.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry AspertiaCity4_Init_Setup
+    ScriptEntry AspertiaCity4_Npc_TwinsLiepard
+    ScriptEntry AspertiaCity4_Npc_PokemonCryPreoooww
+    ScriptEntry AspertiaCity4_Bg_RegionMap
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_1:
+AspertiaCity4_Init_Setup:
     VMStackPush EVENT_WORK_0x40a7
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -41,7 +41,7 @@ L_0049:
 L_0083:
     VMHalt
 
-Script_2:
+AspertiaCity4_Npc_TwinsLiepard:
     ActorsPauseAll
     WordSetPlayerName 0
     RecordGet 71, EVENT_WORK_0x400f
@@ -150,7 +150,7 @@ L_01E7:
     WordSetPartyPokemonSpecies 1, 0x8020
     VMReturn
 
-Script_3:
+AspertiaCity4_Npc_PokemonCryPreoooww:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -164,7 +164,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+AspertiaCity4_Bg_RegionMap:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a map of the Unova region."

@@ -1,16 +1,16 @@
 #include "asm/field_script.inc"
 #include "text/script/pokemon_league.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry PokemonLeague_Init_ResetFlags
+    ScriptEntry PokemonLeague_Init_Empty
+    ScriptEntry PokemonLeague_Init_EmptySecond
+    ScriptEntry PokemonLeague_Npc_VeteranPlace
+    ScriptEntry PokemonLeague_Npc_VeteranPrepare
+    ScriptEntry PokemonLeague_Trigger_ChallengeWarning
+    ScriptEntry PokemonLeague_Event_CameraPlaceName
     ScriptEntriesEnd
 
-Script_1:
+PokemonLeague_Init_ResetFlags:
     FlagReset EVENT_FLAG_0x0967
     FlagReset EVENT_FLAG_0x0968
     FlagReset EVENT_FLAG_0x0969
@@ -25,13 +25,13 @@ L_004D:
     FlagSet EVENT_FLAG_0x016f
     VMHalt
 
-Script_2:
+PokemonLeague_Init_Empty:
     VMHalt
 
-Script_3:
+PokemonLeague_Init_EmptySecond:
     VMHalt
 
-Script_4:
+PokemonLeague_Npc_VeteranPlace:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -43,7 +43,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+PokemonLeague_Npc_VeteranPrepare:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -69,7 +69,7 @@ L_00AC:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+PokemonLeague_Trigger_ChallengeWarning:
     ActorsPauseAll
     ActorCommandExec 1, Movement_01D8
     ActorCommandWait
@@ -183,7 +183,7 @@ Movement_0234:
     Move 13, 1
     MoveEnd
 
-Script_7:
+PokemonLeague_Event_CameraPlaceName:
     ActorsPauseAll
     EvCameraInit
     EvCameraUnbind

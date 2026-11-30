@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/anville_town_4.h"
 
-    ScriptEntry Script_1
+    ScriptEntry AnvilleTown4_Npc_DepotAgentLostItem
     ScriptEntriesEnd
 
-Script_1:
+AnvilleTown4_Npc_DepotAgentLostItem:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

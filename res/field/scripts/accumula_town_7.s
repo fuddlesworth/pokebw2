@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/accumula_town_7.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry AccumulaTown7_Npc_PokedexQuiz
+    ScriptEntry AccumulaTown7_Npc_PokefanMChat
+    ScriptEntry AccumulaTown7_Npc_PokemonCrySkreeSkree
+    ScriptEntry AccumulaTown7_Npc_TwinsRockPaperScissors
     ScriptEntriesEnd
 
-Script_1:
+AccumulaTown7_Npc_PokedexQuiz:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -233,7 +233,7 @@ L_030A:
 L_0318:
     VMReturn
 
-Script_2:
+AccumulaTown7_Npc_PokefanMChat:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -261,7 +261,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+AccumulaTown7_Npc_PokemonCrySkreeSkree:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -275,7 +275,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+AccumulaTown7_Npc_TwinsRockPaperScissors:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

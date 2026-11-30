@@ -1,22 +1,22 @@
 #include "asm/field_script.inc"
 #include "text/script/virbank_city_gym_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
+    ScriptEntry VirbankCityGym2_Init_BadgeCheck
+    ScriptEntry VirbankCityGym2_Init_Setup
+    ScriptEntry VirbankCityGym2_Npc_RoxieBattle
+    ScriptEntry VirbankCityGym2_Npc_Bandmate
+    ScriptEntry VirbankCityGym2_Npc_GymTrainer
+    ScriptEntry VirbankCityGym2_Npc_GymTrainer_2
+    ScriptEntry VirbankCityGym2_Npc_GymGuide
+    ScriptEntry VirbankCityGym2_Trigger_AfterGym
+    ScriptEntry VirbankCityGym2_Npc_Dancer
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
 
-Script_1:
+VirbankCityGym2_Init_BadgeCheck:
     TrainerCardHasBadge 0x8008, 1
     VMStackPush 0x8008
     VMStackPushConst 0
@@ -65,7 +65,7 @@ L_00BF:
 L_00EA:
     VMHalt
 
-Script_2:
+VirbankCityGym2_Init_Setup:
     VMStackPush EVENT_WORK_0x4000
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -82,7 +82,7 @@ L_0103:
 L_011A:
     VMHalt
 
-Script_3:
+VirbankCityGym2_Npc_RoxieBattle:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x4000
     VMStackPushConst 0
@@ -252,7 +252,7 @@ L_030E:
     FlagSet EVENT_FLAG_0x096f
     VMReturn
 
-Script_4:
+VirbankCityGym2_Npc_Bandmate:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -264,7 +264,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+VirbankCityGym2_Npc_GymTrainer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -300,7 +300,7 @@ L_0404:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+VirbankCityGym2_Npc_GymTrainer_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -390,7 +390,7 @@ L_050F:
     CallTrainerBattle 0x8020, 0, 0
     VMReturn
 
-Script_7:
+VirbankCityGym2_Npc_GymGuide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -402,7 +402,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+VirbankCityGym2_Npc_Dancer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -414,7 +414,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+VirbankCityGym2_Trigger_AfterGym:
     ActorsPauseAll
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8027, 0

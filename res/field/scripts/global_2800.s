@@ -1,27 +1,27 @@
 #include "asm/field_script.inc"
 #include "text/script/global_7000.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
+    ScriptEntry ItemGet_Global_CheckSpaceFlag
+    ScriptEntry ItemGet_Global_End
+    ScriptEntry ItemGet_Global_End_2
+    ScriptEntry ItemGet_Global_NoRoom
+    ScriptEntry ItemGet_Global_ObtainMessage
+    ScriptEntry ItemGet_Global_CheckSpace
+    ScriptEntry ItemGet_Global_End_3
+    ScriptEntry ItemGet_Global_End_4
+    ScriptEntry ItemGet_Global_PlayJingle
+    ScriptEntry ItemGet_Global_End_5
+    ScriptEntry ItemGet_Global_SpecialSequence
+    ScriptEntry ItemGet_Global_AddItem
+    ScriptEntry ItemGet_Global_FindNote
+    ScriptEntry ItemGet_Global_Empty
+    ScriptEntry ItemGet_Global_AddItemBroadcast
+    ScriptEntry ItemGet_Global_ObtainFormItem
+    ScriptEntry ItemGet_Global_FunfestScore
+    ScriptEntry ItemGet_Global_ObtainNumber
     ScriptEntriesEnd
 
-Script_1:
+ItemGet_Global_CheckSpaceFlag:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     VMStackPushFlag 0x8002
@@ -60,21 +60,21 @@ L_00C8:
 L_00DA:
     RTEndGlobal
 
-Script_2:
+ItemGet_Global_End:
     WorkGet 0x8008, 0x8000
     WorkGet 0x8009, 0x8001
     VMCall L_0369
     RTEndGlobal
     VMHalt
 
-Script_3:
+ItemGet_Global_End_2:
     WorkGet 0x8008, 0x8000
     WorkGet 0x8009, 0x8001
     VMCall L_0389
     RTEndGlobal
     VMHalt
 
-Script_6:
+ItemGet_Global_CheckSpace:
     ItemCheckSpace 0x8000, 0x8001, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
@@ -113,24 +113,24 @@ L_0184:
 L_0196:
     VMReturn
 
-Script_7:
+ItemGet_Global_End_3:
     VMCall L_0151
     RTEndGlobal
     VMHalt
 
-Script_14:
+ItemGet_Global_Empty:
     ActorsPauseAll
     VMCall L_0151
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+ItemGet_Global_End_4:
     VMCall L_01E5
     RTEndGlobal
     VMHalt
 
-Script_12:
+ItemGet_Global_AddItem:
     VMCall L_01E5
     VMStackPush 0x8010
     VMStackPushConst 1
@@ -171,7 +171,7 @@ L_024A:
     VMReturn
     WorkSetConst 0x8020, 0
 
-Script_15:
+ItemGet_Global_AddItemBroadcast:
     VMCall L_0262
     RTEndGlobal
     VMHalt
@@ -203,7 +203,7 @@ L_02C7:
     VMReturn
     WorkSetConst 0x8021, 0
 
-Script_4:
+ItemGet_Global_NoRoom:
     VMCall L_02DF
     RTEndGlobal
     VMHalt
@@ -215,7 +215,7 @@ L_02DF:
     SystemMessageClose
     VMReturn
 
-Script_5:
+ItemGet_Global_ObtainMessage:
     VMCall L_02FB
     RTEndGlobal
     VMHalt
@@ -363,7 +363,7 @@ L_04A5:
     SystemMessageClose
     VMReturn
 
-Script_9:
+ItemGet_Global_PlayJingle:
     VMCall L_04C9
     RTEndGlobal
     VMHalt
@@ -435,12 +435,12 @@ L_05AF:
 L_05B9:
     VMReturn
 
-Script_10:
+ItemGet_Global_End_5:
     VMCall L_05CF
     RTEndGlobal
     VMHalt
 
-Script_11:
+ItemGet_Global_SpecialSequence:
     VMCall L_05DD
     RTEndGlobal
     VMHalt
@@ -459,7 +459,7 @@ Movement_05E4:
     Move 154, 1
     MoveEnd
 
-Script_13:
+ItemGet_Global_FindNote:
     ActorsPauseAll
     WorkSetConst 0x8023, 0
     WorkGet 0x8008, 0x8000
@@ -500,7 +500,7 @@ L_066C:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+ItemGet_Global_ObtainFormItem:
     ActorsPauseAll
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8025, 0
@@ -556,7 +556,7 @@ L_072D:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+ItemGet_Global_FunfestScore:
     WorkSetConst 0x8029, 0
     WorkSetConst 0x802a, 0
     WorkSetConst 0x802b, 0
@@ -589,7 +589,7 @@ L_07C6:
     RTEndGlobal
     VMHalt
 
-Script_18:
+ItemGet_Global_ObtainNumber:
     ItemCheckSpace 0x8000, 0x8001, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0

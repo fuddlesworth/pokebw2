@@ -1,7 +1,7 @@
 #include "asm/field_script.inc"
 
-    ScriptEntry Script_1
+    ScriptEntry Empty_Global_Empty
     ScriptEntriesEnd
 
-Script_1:
+Empty_Global_Empty:
     VMHalt

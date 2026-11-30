@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/global_10310.h"
 
-    ScriptEntry Script_1
+    ScriptEntry IvJudge_Global_AceTrainer
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+IvJudge_Global_AceTrainer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

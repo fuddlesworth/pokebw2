@@ -1,19 +1,19 @@
 #include "asm/field_script.inc"
 #include "text/script/nimbasa_city_8.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
+    ScriptEntry NimbasaCity8_Npc_Roughneck
+    ScriptEntry NimbasaCity8_Npc_BackersF
+    ScriptEntry NimbasaCity8_Npc_Woman
+    ScriptEntry NimbasaCity8_Init_Setup
+    ScriptEntry NimbasaCity8_Trigger_WarpPad
+    ScriptEntry NimbasaCity8_Npc_Policeman
+    ScriptEntry NimbasaCity8_Npc_Policeman_2
+    ScriptEntry NimbasaCity8_Npc_Policeman_3
+    ScriptEntry NimbasaCity8_Npc_CourtReceptionist
+    ScriptEntry NimbasaCity8_Npc_RankWaiting
     ScriptEntriesEnd
 
-Script_4:
+NimbasaCity8_Init_Setup:
     VMStackPush EVENT_WORK_0x4160
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -92,7 +92,7 @@ L_0107:
 L_0148:
     VMReturn
 
-Script_9:
+NimbasaCity8_Npc_CourtReceptionist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -136,7 +136,7 @@ L_01C5:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+NimbasaCity8_Trigger_WarpPad:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x4160
     VMStackPushConst 5
@@ -153,7 +153,7 @@ L_01FE:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+NimbasaCity8_Npc_Policeman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -165,7 +165,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+NimbasaCity8_Npc_Policeman_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -177,7 +177,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+NimbasaCity8_Npc_Policeman_3:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -189,7 +189,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+NimbasaCity8_Npc_Roughneck:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -201,7 +201,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+NimbasaCity8_Npc_BackersF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -213,7 +213,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NimbasaCity8_Npc_Woman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -225,7 +225,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+NimbasaCity8_Npc_RankWaiting:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

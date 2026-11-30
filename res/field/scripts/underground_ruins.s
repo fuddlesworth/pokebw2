@@ -3,23 +3,23 @@
 
 // Script plugin 16, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry UndergroundRuins_Init_Setup
+    ScriptEntry UndergroundRuins_Init_Position
+    ScriptEntry UndergroundRuins_Init_Ruins
+    ScriptEntry UndergroundRuins_Trigger_ChamberCutscene
+    ScriptEntry UndergroundRuins_Event_ChamberCutscene
+    ScriptEntry UndergroundRuins_Bg_Switch
+    ScriptEntry UndergroundRuins_Npc_Psychic
     ScriptEntriesEnd
 
-Script_1:
+UndergroundRuins_Init_Setup:
     VMHalt
 
-Script_2:
+UndergroundRuins_Init_Position:
     VMCall L_0030
     VMHalt
 
-Script_3:
+UndergroundRuins_Init_Ruins:
     VMCall L_0030
     VMHalt
 
@@ -74,7 +74,7 @@ L_00C3:
 L_00C7:
     VMReturn
 
-Script_4:
+UndergroundRuins_Trigger_ChamberCutscene:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -261,7 +261,7 @@ L_036A:
     WorkSetConst 0x8022, 0
     VMReturn
 
-Script_5:
+UndergroundRuins_Event_ChamberCutscene:
     ActorsPauseAll
     SetRuinsAnimFrame 1
     EvCameraInit
@@ -290,7 +290,7 @@ Movement_03CC:
     Move 9, 3
     MoveEnd
 
-Script_6:
+UndergroundRuins_Bg_Switch:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x4001
     VMStackPushConst 0
@@ -341,7 +341,7 @@ L_047E:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+UndergroundRuins_Npc_Psychic:
     ActorsPauseAll
     RTCGetTime 0x8008, 0x8009
     VMStackPush 0x8008

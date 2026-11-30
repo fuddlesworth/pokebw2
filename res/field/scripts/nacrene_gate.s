@@ -1,21 +1,21 @@
 #include "asm/field_script.inc"
 #include "text/script/nacrene_gate.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry NacreneGate_Bg_ViewBoard
+    ScriptEntry NacreneGate_Npc_Receptionist
+    ScriptEntry NacreneGate_Npc_Lass
+    ScriptEntry NacreneGate_Npc_Dancer
+    ScriptEntry NacreneGate_Npc_BreederGiveEgg
     ScriptEntriesEnd
 
-Script_1:
+NacreneGate_Bg_ViewBoard:
     ActorsPauseAll
     GimmickGateViewBoard 36
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+NacreneGate_Npc_Receptionist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -27,7 +27,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NacreneGate_Npc_Lass:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -39,7 +39,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+NacreneGate_Npc_Dancer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -51,7 +51,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+NacreneGate_Npc_BreederGiveEgg:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x01b5
     VMStackPushConst 0

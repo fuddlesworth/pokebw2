@@ -3,13 +3,13 @@
 
 // Script plugin 13, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry HumilauCityPokemonCenter_Npc_Nurse
+    ScriptEntry HumilauCityPokemonCenter_Npc_Nurse_2
+    ScriptEntry HumilauCityPokemonCenter_Npc_Backers
+    ScriptEntry HumilauCityPokemonCenter_Npc_Ranger
     ScriptEntriesEnd
 
-Script_1:
+HumilauCityPokemonCenter_Npc_Nurse:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -24,7 +24,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+HumilauCityPokemonCenter_Npc_Nurse_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -39,7 +39,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+HumilauCityPokemonCenter_Npc_Backers:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -51,7 +51,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+HumilauCityPokemonCenter_Npc_Ranger:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     PokemonPartyHasMoveAny 0x8020, 57

@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/bridge_gate_gate_6.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry BridgeGateGate6_Npc_VeteranF
+    ScriptEntry BridgeGateGate6_Npc_PokemonCryMwaan
+    ScriptEntry BridgeGateGate6_Npc_ScientistM
     ScriptEntriesEnd
 
-Script_1:
+BridgeGateGate6_Npc_VeteranF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -18,7 +18,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+BridgeGateGate6_Npc_PokemonCryMwaan:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -32,7 +32,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+BridgeGateGate6_Npc_ScientistM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

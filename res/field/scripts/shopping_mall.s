@@ -1,27 +1,27 @@
 #include "asm/field_script.inc"
 #include "text/script/shopping_mall.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
+    ScriptEntry ShoppingMall_Sign_ShoppingMall
+    ScriptEntry ShoppingMall_Npc_TMBreeder
+    ScriptEntry ShoppingMall_Npc_FloorGuide
+    ScriptEntry ShoppingMall_Npc_Pokefan
+    ScriptEntry ShoppingMall_Npc_Shopper
+    ScriptEntry ShoppingMall_Npc_EveningSale
+    ScriptEntry ShoppingMall_Npc_AceTrainer
+    ScriptEntry ShoppingMall_Npc_Child
+    ScriptEntry ShoppingMall_Npc_Greeter
+    ScriptEntry ShoppingMall_Npc_Baker
+    ScriptEntry ShoppingMall_Npc_HyperPotionTrade
+    ScriptEntry ShoppingMall_Npc_Clerk
+    ScriptEntry ShoppingMall_Npc_Clerk_2
+    ScriptEntry ShoppingMall_Npc_Clerk_3
+    ScriptEntry ShoppingMall_Npc_Clerk_4
+    ScriptEntry ShoppingMall_Npc_Clerk_5
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
 
-Script_1:
+ShoppingMall_Sign_ShoppingMall:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Shopping Mall Nine\nColorful and wonderful!"
@@ -32,7 +32,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+ShoppingMall_Npc_TMBreeder:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -44,7 +44,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+ShoppingMall_Npc_FloorGuide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -56,7 +56,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+ShoppingMall_Npc_Pokefan:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -68,7 +68,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+ShoppingMall_Npc_Shopper:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -80,7 +80,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+ShoppingMall_Npc_EveningSale:
     ActorsPauseAll
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
@@ -305,7 +305,7 @@ L_03C9:
 L_03DB:
     VMReturn
 
-Script_7:
+ShoppingMall_Npc_AceTrainer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -317,7 +317,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+ShoppingMall_Npc_Child:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -329,7 +329,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+ShoppingMall_Npc_Greeter:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -341,7 +341,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+ShoppingMall_Npc_Baker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -353,7 +353,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+ShoppingMall_Npc_HyperPotionTrade:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -519,7 +519,7 @@ L_06A2:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+ShoppingMall_Npc_Clerk:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -534,7 +534,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+ShoppingMall_Npc_Clerk_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -549,7 +549,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+ShoppingMall_Npc_Clerk_3:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -564,7 +564,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+ShoppingMall_Npc_Clerk_4:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -579,7 +579,7 @@ Script_15:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+ShoppingMall_Npc_Clerk_5:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

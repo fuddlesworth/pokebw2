@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/aspertia_city_5.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry AspertiaCity5_Npc_Artist
+    ScriptEntry AspertiaCity5_Npc_TakeGoodCare
     ScriptEntriesEnd
 
-Script_1:
+AspertiaCity5_Npc_Artist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -36,7 +36,7 @@ L_0059:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+AspertiaCity5_Npc_TakeGoodCare:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

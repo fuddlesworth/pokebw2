@@ -1,4010 +1,4010 @@
 #include "asm/field_script.inc"
 #include "text/script/global_7000.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
-    ScriptEntry Script_19
-    ScriptEntry Script_20
-    ScriptEntry Script_21
-    ScriptEntry Script_22
-    ScriptEntry Script_23
-    ScriptEntry Script_24
-    ScriptEntry Script_25
-    ScriptEntry Script_26
-    ScriptEntry Script_27
-    ScriptEntry Script_28
-    ScriptEntry Script_29
-    ScriptEntry Script_30
-    ScriptEntry Script_31
-    ScriptEntry Script_32
-    ScriptEntry Script_33
-    ScriptEntry Script_34
-    ScriptEntry Script_35
-    ScriptEntry Script_36
-    ScriptEntry Script_37
-    ScriptEntry Script_38
-    ScriptEntry Script_39
-    ScriptEntry Script_40
-    ScriptEntry Script_41
-    ScriptEntry Script_42
-    ScriptEntry Script_43
-    ScriptEntry Script_44
-    ScriptEntry Script_45
-    ScriptEntry Script_46
-    ScriptEntry Script_47
-    ScriptEntry Script_48
-    ScriptEntry Script_49
-    ScriptEntry Script_50
-    ScriptEntry Script_51
-    ScriptEntry Script_52
-    ScriptEntry Script_53
-    ScriptEntry Script_54
-    ScriptEntry Script_55
-    ScriptEntry Script_56
-    ScriptEntry Script_57
-    ScriptEntry Script_58
-    ScriptEntry Script_59
-    ScriptEntry Script_60
-    ScriptEntry Script_61
-    ScriptEntry Script_62
-    ScriptEntry Script_63
-    ScriptEntry Script_64
-    ScriptEntry Script_65
-    ScriptEntry Script_66
-    ScriptEntry Script_67
-    ScriptEntry Script_68
-    ScriptEntry Script_69
-    ScriptEntry Script_70
-    ScriptEntry Script_71
-    ScriptEntry Script_72
-    ScriptEntry Script_73
-    ScriptEntry Script_74
-    ScriptEntry Script_75
-    ScriptEntry Script_76
-    ScriptEntry Script_77
-    ScriptEntry Script_78
-    ScriptEntry Script_79
-    ScriptEntry Script_80
-    ScriptEntry Script_81
-    ScriptEntry Script_82
-    ScriptEntry Script_83
-    ScriptEntry Script_84
-    ScriptEntry Script_85
-    ScriptEntry Script_86
-    ScriptEntry Script_87
-    ScriptEntry Script_88
-    ScriptEntry Script_89
-    ScriptEntry Script_90
-    ScriptEntry Script_91
-    ScriptEntry Script_92
-    ScriptEntry Script_93
-    ScriptEntry Script_94
-    ScriptEntry Script_95
-    ScriptEntry Script_96
-    ScriptEntry Script_97
-    ScriptEntry Script_98
-    ScriptEntry Script_99
-    ScriptEntry Script_100
-    ScriptEntry Script_101
-    ScriptEntry Script_102
-    ScriptEntry Script_103
-    ScriptEntry Script_104
-    ScriptEntry Script_105
-    ScriptEntry Script_106
-    ScriptEntry Script_107
-    ScriptEntry Script_108
-    ScriptEntry Script_109
-    ScriptEntry Script_110
-    ScriptEntry Script_111
-    ScriptEntry Script_112
-    ScriptEntry Script_113
-    ScriptEntry Script_114
-    ScriptEntry Script_115
-    ScriptEntry Script_116
-    ScriptEntry Script_117
-    ScriptEntry Script_118
-    ScriptEntry Script_119
-    ScriptEntry Script_120
-    ScriptEntry Script_121
-    ScriptEntry Script_122
-    ScriptEntry Script_123
-    ScriptEntry Script_124
-    ScriptEntry Script_125
-    ScriptEntry Script_126
-    ScriptEntry Script_127
-    ScriptEntry Script_128
-    ScriptEntry Script_129
-    ScriptEntry Script_130
-    ScriptEntry Script_131
-    ScriptEntry Script_132
-    ScriptEntry Script_133
-    ScriptEntry Script_134
-    ScriptEntry Script_135
-    ScriptEntry Script_136
-    ScriptEntry Script_137
-    ScriptEntry Script_138
-    ScriptEntry Script_139
-    ScriptEntry Script_140
-    ScriptEntry Script_141
-    ScriptEntry Script_142
-    ScriptEntry Script_143
-    ScriptEntry Script_144
-    ScriptEntry Script_145
-    ScriptEntry Script_146
-    ScriptEntry Script_147
-    ScriptEntry Script_148
-    ScriptEntry Script_149
-    ScriptEntry Script_150
-    ScriptEntry Script_151
-    ScriptEntry Script_152
-    ScriptEntry Script_153
-    ScriptEntry Script_154
-    ScriptEntry Script_155
-    ScriptEntry Script_156
-    ScriptEntry Script_157
-    ScriptEntry Script_158
-    ScriptEntry Script_159
-    ScriptEntry Script_160
-    ScriptEntry Script_161
-    ScriptEntry Script_162
-    ScriptEntry Script_163
-    ScriptEntry Script_164
-    ScriptEntry Script_165
-    ScriptEntry Script_166
-    ScriptEntry Script_167
-    ScriptEntry Script_168
-    ScriptEntry Script_169
-    ScriptEntry Script_170
-    ScriptEntry Script_171
-    ScriptEntry Script_172
-    ScriptEntry Script_173
-    ScriptEntry Script_174
-    ScriptEntry Script_175
-    ScriptEntry Script_176
-    ScriptEntry Script_177
-    ScriptEntry Script_178
-    ScriptEntry Script_179
-    ScriptEntry Script_180
-    ScriptEntry Script_181
-    ScriptEntry Script_182
-    ScriptEntry Script_183
-    ScriptEntry Script_184
-    ScriptEntry Script_185
-    ScriptEntry Script_186
-    ScriptEntry Script_187
-    ScriptEntry Script_188
-    ScriptEntry Script_189
-    ScriptEntry Script_190
-    ScriptEntry Script_191
-    ScriptEntry Script_192
-    ScriptEntry Script_193
-    ScriptEntry Script_194
-    ScriptEntry Script_195
-    ScriptEntry Script_196
-    ScriptEntry Script_197
-    ScriptEntry Script_198
-    ScriptEntry Script_199
-    ScriptEntry Script_200
-    ScriptEntry Script_201
-    ScriptEntry Script_202
-    ScriptEntry Script_203
-    ScriptEntry Script_204
-    ScriptEntry Script_205
-    ScriptEntry Script_206
-    ScriptEntry Script_207
-    ScriptEntry Script_208
-    ScriptEntry Script_209
-    ScriptEntry Script_210
-    ScriptEntry Script_211
-    ScriptEntry Script_212
-    ScriptEntry Script_213
-    ScriptEntry Script_214
-    ScriptEntry Script_215
-    ScriptEntry Script_216
-    ScriptEntry Script_217
-    ScriptEntry Script_218
-    ScriptEntry Script_219
-    ScriptEntry Script_220
-    ScriptEntry Script_221
-    ScriptEntry Script_222
-    ScriptEntry Script_223
-    ScriptEntry Script_224
-    ScriptEntry Script_225
-    ScriptEntry Script_226
-    ScriptEntry Script_227
-    ScriptEntry Script_228
-    ScriptEntry Script_229
-    ScriptEntry Script_230
-    ScriptEntry Script_231
-    ScriptEntry Script_232
-    ScriptEntry Script_233
-    ScriptEntry Script_234
-    ScriptEntry Script_235
-    ScriptEntry Script_236
-    ScriptEntry Script_237
-    ScriptEntry Script_238
-    ScriptEntry Script_239
-    ScriptEntry Script_240
-    ScriptEntry Script_241
-    ScriptEntry Script_242
-    ScriptEntry Script_243
-    ScriptEntry Script_244
-    ScriptEntry Script_245
-    ScriptEntry Script_246
-    ScriptEntry Script_247
-    ScriptEntry Script_248
-    ScriptEntry Script_249
-    ScriptEntry Script_250
-    ScriptEntry Script_251
-    ScriptEntry Script_252
-    ScriptEntry Script_253
-    ScriptEntry Script_254
-    ScriptEntry Script_255
-    ScriptEntry Script_256
-    ScriptEntry Script_257
-    ScriptEntry Script_258
-    ScriptEntry Script_259
-    ScriptEntry Script_260
-    ScriptEntry Script_261
-    ScriptEntry Script_262
-    ScriptEntry Script_263
-    ScriptEntry Script_264
-    ScriptEntry Script_265
-    ScriptEntry Script_266
-    ScriptEntry Script_267
-    ScriptEntry Script_268
-    ScriptEntry Script_269
-    ScriptEntry Script_270
-    ScriptEntry Script_271
-    ScriptEntry Script_272
-    ScriptEntry Script_273
-    ScriptEntry Script_274
-    ScriptEntry Script_275
-    ScriptEntry Script_276
-    ScriptEntry Script_277
-    ScriptEntry Script_278
-    ScriptEntry Script_279
-    ScriptEntry Script_280
-    ScriptEntry Script_281
-    ScriptEntry Script_282
-    ScriptEntry Script_283
-    ScriptEntry Script_284
-    ScriptEntry Script_285
-    ScriptEntry Script_286
-    ScriptEntry Script_287
-    ScriptEntry Script_288
-    ScriptEntry Script_289
-    ScriptEntry Script_290
-    ScriptEntry Script_291
-    ScriptEntry Script_292
-    ScriptEntry Script_293
-    ScriptEntry Script_294
-    ScriptEntry Script_295
-    ScriptEntry Script_296
-    ScriptEntry Script_297
-    ScriptEntry Script_298
-    ScriptEntry Script_299
-    ScriptEntry Script_300
-    ScriptEntry Script_301
-    ScriptEntry Script_302
-    ScriptEntry Script_303
-    ScriptEntry Script_304
-    ScriptEntry Script_305
-    ScriptEntry Script_306
-    ScriptEntry Script_307
-    ScriptEntry Script_308
-    ScriptEntry Script_309
-    ScriptEntry Script_310
-    ScriptEntry Script_311
-    ScriptEntry Script_312
-    ScriptEntry Script_313
-    ScriptEntry Script_314
-    ScriptEntry Script_315
-    ScriptEntry Script_316
-    ScriptEntry Script_317
-    ScriptEntry Script_318
-    ScriptEntry Script_319
-    ScriptEntry Script_320
-    ScriptEntry Script_321
-    ScriptEntry Script_322
-    ScriptEntry Script_323
-    ScriptEntry Script_324
-    ScriptEntry Script_325
-    ScriptEntry Script_326
-    ScriptEntry Script_327
-    ScriptEntry Script_328
-    ScriptEntry Script_329
-    ScriptEntry Script_330
-    ScriptEntry Script_331
-    ScriptEntry Script_332
-    ScriptEntry Script_333
-    ScriptEntry Script_334
-    ScriptEntry Script_335
-    ScriptEntry Script_336
-    ScriptEntry Script_337
-    ScriptEntry Script_338
-    ScriptEntry Script_339
-    ScriptEntry Script_340
-    ScriptEntry Script_341
-    ScriptEntry Script_342
-    ScriptEntry Script_343
-    ScriptEntry Script_344
-    ScriptEntry Script_345
-    ScriptEntry Script_346
-    ScriptEntry Script_347
-    ScriptEntry Script_348
-    ScriptEntry Script_349
-    ScriptEntry Script_350
-    ScriptEntry Script_351
-    ScriptEntry Script_352
-    ScriptEntry Script_353
-    ScriptEntry Script_354
-    ScriptEntry Script_355
-    ScriptEntry Script_356
-    ScriptEntry Script_357
-    ScriptEntry Script_358
-    ScriptEntry Script_359
-    ScriptEntry Script_360
-    ScriptEntry Script_361
-    ScriptEntry Script_362
-    ScriptEntry Script_363
-    ScriptEntry Script_364
-    ScriptEntry Script_365
-    ScriptEntry Script_366
-    ScriptEntry Script_367
-    ScriptEntry Script_368
-    ScriptEntry Script_369
-    ScriptEntry Script_370
-    ScriptEntry Script_371
-    ScriptEntry Script_372
-    ScriptEntry Script_373
-    ScriptEntry Script_374
-    ScriptEntry Script_375
-    ScriptEntry Script_376
-    ScriptEntry Script_377
-    ScriptEntry Script_378
-    ScriptEntry Script_379
-    ScriptEntry Script_380
-    ScriptEntry Script_381
-    ScriptEntry Script_382
-    ScriptEntry Script_383
-    ScriptEntry Script_384
-    ScriptEntry Script_385
-    ScriptEntry Script_386
-    ScriptEntry Script_387
-    ScriptEntry Script_388
-    ScriptEntry Script_389
-    ScriptEntry Script_390
-    ScriptEntry Script_391
-    ScriptEntry Script_392
-    ScriptEntry Script_393
-    ScriptEntry Script_394
-    ScriptEntry Script_395
-    ScriptEntry Script_396
-    ScriptEntry Script_397
-    ScriptEntry Script_398
-    ScriptEntry Script_399
-    ScriptEntry Script_400
-    ScriptEntry Script_401
+    ScriptEntry ItemBall_AspertiaCity_TM53
+    ScriptEntry ItemBall_Route19_WaterStone
+    ScriptEntry ItemBall_Route19_NestBall
+    ScriptEntry ItemBall_Route20_ParlyzHeal
+    ScriptEntry ItemBall_Route20_PokeBall
+    ScriptEntry ItemBall_Route20_Antidote
+    ScriptEntry ItemBall_Route20_DireHit
+    ScriptEntry ItemBall_Route20_RareCandy
+    ScriptEntry ItemBall_Route20_MaxRevive
+    ScriptEntry ItemBall_Route20_GreatBall
+    ScriptEntry ItemBall_Route20_StickyBarb
+    ScriptEntry ItemBall_FloccesyTown_XSpeed
+    ScriptEntry ItemBall_VictoryRoad_TM01
+    ScriptEntry ItemBall_FloccesyRanch2_PokeBall
+    ScriptEntry ItemBall_FloccesyRanch2_XAttack
+    ScriptEntry ItemBall_FloccesyRanch2_Potion
+    ScriptEntry ItemBall_VirbankCity_RareCandy
+    ScriptEntry ItemBall_VirbankComplex_SilkScarf
+    ScriptEntry ItemBall_VictoryRoad_StarPiece
+    ScriptEntry ItemBall_VirbankComplex_XAccuracy
+    ScriptEntry ItemBall_VirbankComplex2_SuperPotion
+    ScriptEntry ItemBall_VirbankComplex2_TM46
+    ScriptEntry ItemBall_VirbankCity2_PokeToy
+    ScriptEntry ItemBall_CasteliaCity16_GuardSpec
+    ScriptEntry ItemBall_CasteliaCity17_Ether
+    ScriptEntry ItemBall_CasteliaCity19_Revive
+    ScriptEntry ItemBall_CasteliaCity27_Charcoal
+    ScriptEntry ItemBall_CasteliaCity10_HeartScale
+    ScriptEntry ItemBall_CasteliaCity31_MiracleSeed
+    ScriptEntry ItemBall_CasteliaCity32_BlackGlasses
+    ScriptEntry ItemBall_CasteliaCity32_Repel
+    ScriptEntry ItemBall_CasteliaSewers_Leftovers
+    ScriptEntry ItemBall_CasteliaSewers_TwistedSpoon
+    ScriptEntry ItemBall_CasteliaSewers_RareBone
+    ScriptEntry ItemBall_CasteliaSewers_XSpecial
+    ScriptEntry ItemBall_CasteliaSewers_XSpDef
+    ScriptEntry ItemBall_CasteliaSewers_Pearl
+    ScriptEntry ItemBall_CasteliaSewers_HeartScale
+    ScriptEntry ItemBall_CasteliaSewers_BlackSludge
+    ScriptEntry ItemBall_CasteliaSewers_TM41
+    ScriptEntry ItemBall_RelicPassage_HardStone
+    ScriptEntry ItemBall_RelicPassage_MaxRepel
+    ScriptEntry ItemBall_RelicPassage2_RockyHelmet
+    ScriptEntry ItemBall_RelicPassage2_RareCandy
+    ScriptEntry ItemBall_RelicPassage2_UltraBall
+    ScriptEntry ItemBall_RelicPassage2_BigPearl
+    ScriptEntry ItemBall_RelicPassage3_Protein
+    ScriptEntry ItemBall_Route4_Stardust
+    ScriptEntry ItemBall_Route4_TM28
+    ScriptEntry ItemBall_Route4_GripClaw
+    ScriptEntry ItemBall_Route4_16_LightClay
+    ScriptEntry ItemBall_Route4_6_WideLens
+    ScriptEntry ItemBall_Route4_13_BrightPowder
+    ScriptEntry ItemBall_Route4_MysticWater
+    ScriptEntry ItemBall_DesertResort2_RedShard
+    ScriptEntry ItemBall_DesertResort2_BlueShard
+    ScriptEntry ItemBall_DesertResort2_YellowShard
+    ScriptEntry ItemBall_DesertResort2_MaxEther
+    ScriptEntry ItemBall_DesertResort2_GreenShard
+    ScriptEntry ItemBall_DesertResort2_Stardust
+    ScriptEntry ItemBall_DesertResort2_HeartScale
+    ScriptEntry ItemBall_DesertResort2_Nugget
+    ScriptEntry ItemBall_NimbasaCity2_ParlyzHeal
+    ScriptEntry ItemBall_Route16_TM66
+    ScriptEntry ItemBall_Route16_HealBall
+    ScriptEntry ItemBall_LostlornForest_UltraBall
+    ScriptEntry ItemBall_LostlornForest_RareCandy
+    ScriptEntry ItemBall_LostlornForest_NetBall
+    ScriptEntry ItemBall_Route5_SuperRepel
+    ScriptEntry ItemBall_Route5_HyperPotion
+    ScriptEntry ItemBall_DriftveilCity_Calcium
+    ScriptEntry ItemBall_Pwt_PPUp
+    ScriptEntry ItemBall_Route6_MoonStone
+    ScriptEntry ItemBall_Route6_Elixir
+    ScriptEntry ItemBall_Route6_UltraBall
+    ScriptEntry ItemBall_ClayTunnel2_HPUp
+    ScriptEntry ItemBall_Route6_TM56
+    ScriptEntry ItemBall_Route6_HeartScale
+    ScriptEntry ItemBall_Route6_PPUp
+    ScriptEntry ItemBall_MistraltonCave_YellowShard
+    ScriptEntry ItemBall_MistraltonCave_DuskBall
+    ScriptEntry ItemBall_GuidanceChamber_TM80
+    ScriptEntry ItemBall_GuidanceChamber_EscapeRope
+    ScriptEntry ItemBall_ClayTunnel_RareBone
+    ScriptEntry ItemBall_MistraltonCave2_HyperPotion
+    ScriptEntry ItemBall_ClayTunnel_GreenShard
+    ScriptEntry ItemBall_MistraltonCave2_BlueShard
+    ScriptEntry ItemBall_ClayTunnel2_RedShard
+    ScriptEntry ItemBall_ChargestoneCave2_FullHeal
+    ScriptEntry ItemBall_ChargestoneCave2_HyperPotion
+    ScriptEntry ItemBall_ChargestoneCave2_MaxRepel
+    ScriptEntry ItemBall_VictoryRoad_PPUp
+    ScriptEntry ItemBall_ChargestoneCave2_Carbos
+    ScriptEntry ItemBall_ChargestoneCave2_Magnet
+    ScriptEntry ItemBall_ChargestoneCave3_Revive
+    ScriptEntry ItemBall_ChargestoneCave3_Iron
+    ScriptEntry ItemBall_ChargestoneCave4_Thunderstone
+    ScriptEntry ItemBall_ChargestoneCave4_EscapeRope
+    ScriptEntry ItemBall_ChargestoneCave4_MetalCoat
+    ScriptEntry ItemBall_MistraltonCity_TM58
+    ScriptEntry ItemBall_MistraltonCity_MaxRepel
+    ScriptEntry ItemBall_Route7_Zinc
+    ScriptEntry ItemBall_Route7_TM81
+    ScriptEntry ItemBall_Route7_LeafStone
+    ScriptEntry ItemBall_Route7_Elixir
+    ScriptEntry ItemBall_CelestialTower3_HyperPotion
+    ScriptEntry ItemBall_CelestialTower3_TM61
+    ScriptEntry ItemBall_CelestialTower4_Revive
+    ScriptEntry ItemBall_CelestialTower5_PPUp
+    ScriptEntry ItemBall_CelestialTower5_TM65
+    ScriptEntry ItemBall_LentimasTown_FireStone
+    ScriptEntry ItemBall_StrangeHouse2_SpellTag
+    ScriptEntry ItemBall_StrangeHouse10_RareCandy
+    ScriptEntry ItemBall_StrangeHouse2_DuskStone
+    ScriptEntry ItemBall_StrangeHouse7_FullHeal
+    ScriptEntry ItemBall_ReversalMountain_TM30
+    ScriptEntry ItemBall_ReversalMountain_FullHeal
+    ScriptEntry ItemBall_ReversalMountain_SmokeBall
+    ScriptEntry ItemBall_ReversalMountain2_MaxRepel
+    ScriptEntry ItemBall_ReversalMountain10_Revive
+    ScriptEntry ItemBall_ReversalMountain10_TM69
+    ScriptEntry ItemBall_ReversalMountain10_PPUp
+    ScriptEntry ItemBall_ReversalMountain10_Nugget
+    ScriptEntry ItemBall_ReversalMountain10_HyperPotion
+    ScriptEntry ItemBall_ReversalMountain3_ToxicOrb
+    ScriptEntry ItemBall_ReversalMountain9_FlameOrb
+    ScriptEntry ItemBall_UndellaTown_BerryJuice
+    ScriptEntry ItemBall_UndellaBay_SplashPlate
+    ScriptEntry ItemBall_UndellaBay_DracoPlate
+    ScriptEntry ItemBall_Route14_BigPearl
+    ScriptEntry ItemBall_Route14_HeartScale
+    ScriptEntry ItemBall_Route14_MaxPotion
+    ScriptEntry ItemBall_Route14_Nugget
+    ScriptEntry ItemBall_Route13_MaxRepel
+    ScriptEntry ItemBall_Route13_RedShard
+    ScriptEntry ItemBall_Route13_StarPiece
+    ScriptEntry ItemBall_Route13_MaxEther
+    ScriptEntry ItemBall_Route13_HyperPotion
+    ScriptEntry ItemBall_Route13_UltraBall
+    ScriptEntry ItemBall_Route13_TM29
+    ScriptEntry ItemBall_Route13_LuxuryBall
+    ScriptEntry ItemBall_LacunosaTown5_Metronome
+    ScriptEntry ItemBall_LacunosaTown_FullHeal
+    ScriptEntry ItemBall_GiantChasm_YellowShard
+    ScriptEntry ItemBall_LacunosaTown_TimerBall
+    ScriptEntry ItemBall_Route12_PPUp
+    ScriptEntry ItemBall_Route12_MaxPotion
+    ScriptEntry ItemBall_Route12_GreenShard
+    ScriptEntry ItemBall_VillageBridge_UltraBall
+    ScriptEntry ItemBall_VillageBridge_HeartScale
+    ScriptEntry ItemBall_VillageBridge_BigPearl
+    ScriptEntry ItemBall_VillageBridge_Carbos
+    ScriptEntry ItemBall_VillageBridge_RareCandy
+    ScriptEntry ItemBall_VillageBridge_BlueShard
+    ScriptEntry ItemBall_Route11_RazorFang
+    ScriptEntry ItemBall_Route11_Zinc
+    ScriptEntry ItemBall_Route11_FullHeal
+    ScriptEntry ItemBall_Route9_HPUp
+    ScriptEntry ItemBall_Route9_Elixir
+    ScriptEntry ItemBall_Route9_Iron
+    ScriptEntry ItemBall_Route9_QuickBall
+    ScriptEntry ItemBall_Route9_Nugget
+    ScriptEntry ItemBall_SeasideCave2_RareCandy
+    ScriptEntry ItemBall_SeasideCave_DiveBall
+    ScriptEntry ItemBall_HumilauCity_Protein
+    ScriptEntry ItemBall_SeasideCave_FullRestore
+    ScriptEntry ItemBall_SeasideCave_HeartScale
+    ScriptEntry ItemBall_SeasideCave_TM06
+    ScriptEntry ItemBall_SeasideCave2_MaxRepel
+    ScriptEntry ItemBall_Route21_BigPearl
+    ScriptEntry ItemBall_Route21_PPUp
+    ScriptEntry ItemBall_HumilauCity_ShellBell
+    ScriptEntry ItemBall_Route22_MaxPotion
+    ScriptEntry ItemBall_Route22_Calcium
+    ScriptEntry ItemBall_Route22_RareCandy
+    ScriptEntry ItemBall_Route22_PoisonBarb
+    ScriptEntry ItemBall_GiantChasm2_StarPiece
+    ScriptEntry ItemBall_GiantChasm2_MaxRepel
+    ScriptEntry ItemBall_GiantChasm2_TM13
+    ScriptEntry ItemBall_GiantChasm3_Carbos
+    ScriptEntry ItemBall_DragonspiralTower6_AdamantOrb
+    ScriptEntry ItemBall_GiantChasm3_SunStone
+    ScriptEntry ItemBall_GiantChasm3_PPUp
+    ScriptEntry ItemBall_GiantChasm3_TM03
+    ScriptEntry ItemBall_GiantChasm3_MoonStone
+    ScriptEntry ItemBall_GiantChasm3_RazorClaw
+    ScriptEntry ItemBall_GiantChasm3_StarPiece
+    ScriptEntry ItemBall_PlasmaFrigate10_Zinc
+    ScriptEntry ItemBall_PlasmaFrigate10_MaxElixir
+    ScriptEntry ItemBall_PlasmaFrigate22_Electirizer
+    ScriptEntry ItemBall_PlasmaFrigate10_MaxRevive
+    ScriptEntry ItemBall_PlasmaFrigate15_Magmarizer
+    ScriptEntry ItemBall_PlasmaFrigate10_PowerBand
+    ScriptEntry ItemBall_PlasmaFrigate13_PowerBelt
+    ScriptEntry ItemBall_Route23_StarPiece
+    ScriptEntry ItemBall_Route23_Iron
+    ScriptEntry ItemBall_Route23_TM05
+    ScriptEntry ItemBall_Route23_HeartScale
+    ScriptEntry ItemBall_Route23_RepeatBall
+    ScriptEntry ItemBall_Route23_Calcium
+    ScriptEntry ItemBall_Route23_FullHeal
+    ScriptEntry ItemBall_Route23_HPUp
+    ScriptEntry ItemBall_Route23_MaxPotion
+    ScriptEntry ItemBall_Route23_TM12
+    ScriptEntry ItemBall_VictoryRoad19_MaxRepel
+    ScriptEntry ItemBall_VictoryRoad22_DragonFang
+    ScriptEntry ItemBall_VictoryRoad19_UltraBall
+    ScriptEntry ItemBall_VictoryRoad21_PPMax
+    ScriptEntry ItemBall_VictoryRoad18_FullRestore
+    ScriptEntry ItemBall_VictoryRoad19_EscapeRope
+    ScriptEntry ItemBall_VictoryRoad18_UltraBall
+    ScriptEntry ItemBall_VictoryRoad19_MaxRepel2
+    ScriptEntry ItemBall_VictoryRoad19_FullRestore
+    ScriptEntry ItemBall_VictoryRoad22_MaxElixir
+    ScriptEntry ItemBall_VictoryRoad21_RareCandy
+    ScriptEntry ItemBall_VictoryRoad22_MaxRevive
+    ScriptEntry ItemBall_NsCastle2_Protein
+    ScriptEntry ItemBall_NsCastle2_TM50
+    ScriptEntry ItemBall_VictoryRoad17_TM93
+    ScriptEntry ItemBall_NsCastle3_LuxuryBall
+    ScriptEntry ItemBall_IcirrusCity_TM36
+    ScriptEntry ItemBall_Route8_BigPearl
+    ScriptEntry ItemBall_Route8_NestBall
+    ScriptEntry ItemBall_IcirrusCity_PPUp
+    ScriptEntry ItemBall_MoorOfIcirrus_RareCandy
+    ScriptEntry ItemBall_MoorOfIcirrus_TM84
+    ScriptEntry ItemBall_MoorOfIcirrus_GreenShard
+    ScriptEntry ItemBall_MoorOfIcirrus_HeartScale
+    ScriptEntry ItemBall_MoorOfIcirrus_FullHeal
+    ScriptEntry ItemBall_DragonspiralTower2_Carbos
+    ScriptEntry ItemBall_DragonspiralTower7_TM02
+    ScriptEntry ItemBall_DragonspiralTower7_MaxRevive
+    ScriptEntry ItemBall_DragonspiralTower4_Elixir
+    ScriptEntry ItemBall_DragonspiralTower5_Protein
+    ScriptEntry ItemBall_DragonspiralTower7_PPMax
+    ScriptEntry ItemBall_DragonspiralTower5_ShinyStone
+    ScriptEntry ItemBall_DragonspiralTower4_UltraBall
+    ScriptEntry ItemBall_DragonspiralTower8_CometShard
+    ScriptEntry ItemBall_DragonspiralTower_NeverMeltIce
+    ScriptEntry ItemBall_IcirrusCity_MaxElixir
+    ScriptEntry ItemBall_TwistMountain2_FloatStone
+    ScriptEntry ItemBall_TwistMountain3_DuskStone
+    ScriptEntry ItemBall_TwistMountain4_TM90
+    ScriptEntry ItemBall_TwistMountain2_FullRestore
+    ScriptEntry ItemBall_TwistMountain5_BigNugget
+    ScriptEntry ItemBall_TwistMountain6_TM71
+    ScriptEntry ItemBall_TwistMountain2_TM91
+    ScriptEntry ItemBall_TwistMountain4_RareBone
+    ScriptEntry ItemBall_TwistMountain4_EjectButton
+    ScriptEntry ItemBall_TwistMountain5_DuskBall
+    ScriptEntry ItemBall_TwistMountain2_RedShard
+    ScriptEntry ItemBall_Route15_TM26
+    ScriptEntry ItemBall_Route15_MaxPotion
+    ScriptEntry ItemBall_AbundantShrine_RareCandy
+    ScriptEntry ItemBall_AbundantShrine_TM92
+    ScriptEntry ItemBall_AbundantShrine_MaxRevive
+    ScriptEntry ItemBall_AbundantShrine_ShinyStone
+    ScriptEntry ItemBall_AbundantShrine_HealBall
+    ScriptEntry ItemBall_PinwheelForest2_PPMax
+    ScriptEntry ItemBall_PinwheelForest2_NetBall
+    ScriptEntry ItemBall_PinwheelForest2_MaxRepel
+    ScriptEntry ItemBall_RelicCastle19_UltraBall
+    ScriptEntry ItemBall_PinwheelForest2_TM22
+    ScriptEntry ItemBall_PinwheelForest2_SunStone
+    ScriptEntry ItemBall_PinwheelForest2_TM86
+    ScriptEntry ItemBall_PinwheelForest2_UltraBall
+    ScriptEntry ItemBall_PinwheelForest2_MaxRevive
+    ScriptEntry ItemBall_PinwheelForest_FullHeal
+    ScriptEntry ItemBall_PinwheelForest_Nugget
+    ScriptEntry ItemBall_PinwheelForest_HPUp
+    ScriptEntry ItemBall_PinwheelForest_Protein
+    ScriptEntry ItemBall_PinwheelForest_PPMax
+    ScriptEntry ItemBall_NaturePreserve_MaxPotion
+    ScriptEntry ItemBall_NaturePreserve_BigNugget
+    ScriptEntry ItemBall_Route3_BigNugget
+    ScriptEntry ItemBall_Route3_QuickBall
+    ScriptEntry ItemBall_Route3_FullRestore
+    ScriptEntry ItemBall_Route3_Calcium
+    ScriptEntry ItemBall_Route3_Zinc
+    ScriptEntry ItemBall_Route3_UltraBall
+    ScriptEntry ItemBall_Route3_2_RareCandy
+    ScriptEntry ItemBall_WellspringCave_EscapeRope
+    ScriptEntry ItemBall_WellspringCave2_Protector
+    ScriptEntry ItemBall_WellspringCave2_MaxRevive
+    ScriptEntry ItemBall_WellspringCave2_TM52
+    ScriptEntry ItemBall_WellspringCave_MaxRepel
+    ScriptEntry ItemBall_NaturePreserve_RareCandy
+    ScriptEntry ItemBall_WellspringCave2_TM47
+    ScriptEntry ItemBall_StriatonCity_YellowShard
+    ScriptEntry ItemBall_StriatonCity_TimerBall
+    ScriptEntry ItemBall_StriatonCity4_UpGrade
+    ScriptEntry ItemBall_Dreamyard_TM85
+    ScriptEntry ItemBall_Dreamyard_UltraBall
+    ScriptEntry ItemBall_Dreamyard_MoonStone
+    ScriptEntry ItemBall_StriatonCity_MaxElixir
+    ScriptEntry ItemBall_Dreamyard_RareCandy
+    ScriptEntry ItemBall_Dreamyard_ReaperCloth
+    ScriptEntry ItemBall_Dreamyard2_HPUp
+    ScriptEntry ItemBall_Dreamyard2_Iron
+    ScriptEntry ItemBall_Dreamyard2_DawnStone
+    ScriptEntry ItemBall_AccumulaTown_FullHeal
+    ScriptEntry ItemBall_Route2_UltraBall
+    ScriptEntry ItemBall_Route2_Calcium
+    ScriptEntry ItemBall_Route2_Carbos
+    ScriptEntry ItemBall_HumilauCity_HeartScale
+    ScriptEntry ItemBall_AccumulaTown_RepeatBall
+    ScriptEntry ItemBall_Route2_MaxRevive
+    ScriptEntry ItemBall_Route1_FullRestore
+    ScriptEntry ItemBall_Route1_PrismScale
+    ScriptEntry ItemBall_NuvemaTown3_KingsRock
+    ScriptEntry ItemBall_Route17_BlueShard
+    ScriptEntry ItemBall_Route17_DiveBall
+    ScriptEntry ItemBall_Route17_PearlString
+    ScriptEntry ItemBall_Route18_Iron
+    ScriptEntry ItemBall_Route18_StarPiece
+    ScriptEntry ItemBall_Route18_Zinc
+    ScriptEntry ItemBall_Route18_TM19
+    ScriptEntry ItemBall_Route18_PPMax
+    ScriptEntry ItemBall_RelicCastle2_TM39
+    ScriptEntry ItemBall_ClayTunnel2_Nugget
+    ScriptEntry ItemBall_ClayTunnel3_MetalCoat
+    ScriptEntry ItemBall_ClayTunnel3_MaxRevive
+    ScriptEntry ItemBall_VictoryRoad23_DragonScale
+    ScriptEntry ItemBall_Route19_Potion
+    ScriptEntry ItemBall_AbyssalRuins5_FlamePlate
+    ScriptEntry ItemBall_AbyssalRuins5_ZapPlate
+    ScriptEntry ItemBall_AbyssalRuins5_MeadowPlate
+    ScriptEntry ItemBall_AbyssalRuins5_RelicSilver
+    ScriptEntry ItemBall_AbyssalRuins5_FistPlate
+    ScriptEntry ItemBall_AbyssalRuins5_ToxicPlate
+    ScriptEntry ItemBall_AbyssalRuins5_RelicVase
+    ScriptEntry ItemBall_AbyssalRuins5_SkyPlate
+    ScriptEntry ItemBall_AbyssalRuins5_MindPlate
+    ScriptEntry ItemBall_AbyssalRuins5_InsectPlate
+    ScriptEntry ItemBall_AbyssalRuins5_StonePlate
+    ScriptEntry ItemBall_AbyssalRuins5_IciclePlate
+    ScriptEntry ItemBall_AbyssalRuins5_DreadPlate
+    ScriptEntry ItemBall_AbyssalRuins5_IronPlate
+    ScriptEntry ItemBall_AbyssalRuins5_RelicCopper
+    ScriptEntry ItemBall_AbyssalRuins5_RelicCopper2
+    ScriptEntry ItemBall_AbyssalRuins5_RelicCopper3
+    ScriptEntry ItemBall_AbyssalRuins5_RelicCopper4
+    ScriptEntry ItemBall_AbyssalRuins5_RelicSilver2
+    ScriptEntry ItemBall_AbyssalRuins5_RelicSilver3
+    ScriptEntry ItemBall_AbyssalRuins5_EarthPlate
+    ScriptEntry ItemBall_AbyssalRuins5_SpookyPlate
+    ScriptEntry ItemBall_AbyssalRuins5_RelicGold
+    ScriptEntry ItemBall_AbyssalRuins5_RelicGold2
+    ScriptEntry ItemBall_AbyssalRuins5_RelicGold3
+    ScriptEntry ItemBall_AbyssalRuins5_RelicStatue
+    ScriptEntry ItemBall_AbyssalRuins6_RelicCopper
+    ScriptEntry ItemBall_AbyssalRuins6_RelicCopper2
+    ScriptEntry ItemBall_AbyssalRuins6_RelicSilver
+    ScriptEntry ItemBall_AbyssalRuins6_RelicSilver2
+    ScriptEntry ItemBall_AbyssalRuins6_RelicGold
+    ScriptEntry ItemBall_AbyssalRuins6_RelicGold2
+    ScriptEntry ItemBall_AbyssalRuins6_RelicGold3
+    ScriptEntry ItemBall_AbyssalRuins6_RelicVase
+    ScriptEntry ItemBall_AbyssalRuins6_RelicBand
+    ScriptEntry ItemBall_AbyssalRuins6_RelicBand2
+    ScriptEntry ItemBall_AbyssalRuins6_RelicStatue
+    ScriptEntry ItemBall_AbyssalRuins7_RelicSilver
+    ScriptEntry ItemBall_AbyssalRuins7_RelicGold
+    ScriptEntry ItemBall_AbyssalRuins7_RelicVase
+    ScriptEntry ItemBall_AbyssalRuins7_RelicVase2
+    ScriptEntry ItemBall_AbyssalRuins7_RelicBand
+    ScriptEntry ItemBall_AbyssalRuins7_RelicBand2
+    ScriptEntry ItemBall_AbyssalRuins7_RelicBand3
+    ScriptEntry ItemBall_AbyssalRuins7_RelicStatue
+    ScriptEntry ItemBall_Unused_RelicCrown
+    ScriptEntry ItemBall_Route22_PPUp
+    ScriptEntry ItemBall_Route22_RedShard
+    ScriptEntry ItemBall_Route23_GreenShard
+    ScriptEntry ItemBall_Route13_BlueShard
+    ScriptEntry ItemBall_Route12_YellowShard
+    ScriptEntry ItemBall_DriftveilCity7_TM63
+    ScriptEntry ItemBall_ShoppingMall2_PokeDoll
+    ScriptEntry ItemBall_P2Laboratory2_DubiousDisc
+    ScriptEntry ItemBall_PlasmaFrigate_Revive
+    ScriptEntry ItemBall_PlasmaFrigate_TM67
+    ScriptEntry ItemBall_DragonspiralTower6_GriseousOrb
+    ScriptEntry ItemBall_DragonspiralTower6_LustrousOrb
+    ScriptEntry ItemBall_ReversalMountain_EscapeRope
+    ScriptEntry ItemBall_RelicPassage_EscapeRope
+    ScriptEntry ItemBall_Unused_PokeDoll
+    ScriptEntry ItemBall_Unused_PokeDoll2
+    ScriptEntry ItemBall_Unused_PokeDoll3
+    ScriptEntry ItemBall_Unused_PokeDoll4
+    ScriptEntry ItemBall_Unused_PokeDoll5
+    ScriptEntry ItemBall_Unused_PokeDoll6
+    ScriptEntry ItemBall_Unused_PokeDoll7
+    ScriptEntry ItemBall_Unused_PokeDoll8
+    ScriptEntry ItemBall_Unused_PokeDoll9
+    ScriptEntry ItemBall_Unused_PokeDoll10
+    ScriptEntry ItemBall_Unused_PokeDoll11
+    ScriptEntry ItemBall_Unused_PokeDoll12
+    ScriptEntry ItemBall_Unused_PokeDoll13
+    ScriptEntry ItemBall_Unused_PokeDoll14
+    ScriptEntry ItemBall_Unused_PokeDoll15
+    ScriptEntry ItemBall_Unused_PokeDoll16
+    ScriptEntry ItemBall_PickUp
     ScriptEntriesEnd
 
-Script_1:
+ItemBall_AspertiaCity_TM53:
     ActorsPauseAll
-    WorkSetConst 0x800c, 380
+    WorkSetConst 0x800c, ITEM_TM53
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+ItemBall_Route19_WaterStone:
     ActorsPauseAll
-    WorkSetConst 0x800c, 84
+    WorkSetConst 0x800c, ITEM_WATER_STONE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+ItemBall_Route19_NestBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 8
+    WorkSetConst 0x800c, ITEM_NEST_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+ItemBall_Route20_ParlyzHeal:
     ActorsPauseAll
-    WorkSetConst 0x800c, 22
+    WorkSetConst 0x800c, ITEM_PARLYZ_HEAL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+ItemBall_Route20_PokeBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 4
+    WorkSetConst 0x800c, ITEM_POKE_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+ItemBall_Route20_Antidote:
     ActorsPauseAll
-    WorkSetConst 0x800c, 18
+    WorkSetConst 0x800c, ITEM_ANTIDOTE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+ItemBall_Route20_DireHit:
     ActorsPauseAll
-    WorkSetConst 0x800c, 56
+    WorkSetConst 0x800c, ITEM_DIRE_HIT
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+ItemBall_Route20_RareCandy:
     ActorsPauseAll
-    WorkSetConst 0x800c, 50
+    WorkSetConst 0x800c, ITEM_RARE_CANDY
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+ItemBall_Route20_MaxRevive:
     ActorsPauseAll
-    WorkSetConst 0x800c, 29
+    WorkSetConst 0x800c, ITEM_MAX_REVIVE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+ItemBall_Route20_GreatBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 3
+    WorkSetConst 0x800c, ITEM_GREAT_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+ItemBall_Route20_StickyBarb:
     ActorsPauseAll
-    WorkSetConst 0x800c, 288
+    WorkSetConst 0x800c, ITEM_STICKY_BARB
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+ItemBall_FloccesyTown_XSpeed:
     ActorsPauseAll
-    WorkSetConst 0x800c, 59
+    WorkSetConst 0x800c, ITEM_X_SPEED
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+ItemBall_VictoryRoad_TM01:
     ActorsPauseAll
-    WorkSetConst 0x800c, 328
+    WorkSetConst 0x800c, ITEM_TM01
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+ItemBall_FloccesyRanch2_PokeBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 4
+    WorkSetConst 0x800c, ITEM_POKE_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+ItemBall_FloccesyRanch2_XAttack:
     ActorsPauseAll
-    WorkSetConst 0x800c, 57
+    WorkSetConst 0x800c, ITEM_X_ATTACK
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+ItemBall_FloccesyRanch2_Potion:
     ActorsPauseAll
-    WorkSetConst 0x800c, 17
+    WorkSetConst 0x800c, ITEM_POTION
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+ItemBall_VirbankCity_RareCandy:
     ActorsPauseAll
-    WorkSetConst 0x800c, 50
+    WorkSetConst 0x800c, ITEM_RARE_CANDY
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_18:
+ItemBall_VirbankComplex_SilkScarf:
     ActorsPauseAll
-    WorkSetConst 0x800c, 251
+    WorkSetConst 0x800c, ITEM_SILK_SCARF
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_19:
+ItemBall_VictoryRoad_StarPiece:
     ActorsPauseAll
-    WorkSetConst 0x800c, 91
+    WorkSetConst 0x800c, ITEM_STAR_PIECE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_20:
+ItemBall_VirbankComplex_XAccuracy:
     ActorsPauseAll
-    WorkSetConst 0x800c, 60
+    WorkSetConst 0x800c, ITEM_X_ACCURACY
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_21:
+ItemBall_VirbankComplex2_SuperPotion:
     ActorsPauseAll
-    WorkSetConst 0x800c, 26
+    WorkSetConst 0x800c, ITEM_SUPER_POTION
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_22:
+ItemBall_VirbankComplex2_TM46:
     ActorsPauseAll
-    WorkSetConst 0x800c, 373
+    WorkSetConst 0x800c, ITEM_TM46
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_23:
+ItemBall_VirbankCity2_PokeToy:
     ActorsPauseAll
-    WorkSetConst 0x800c, 577
+    WorkSetConst 0x800c, ITEM_POKE_TOY
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_24:
+ItemBall_CasteliaCity16_GuardSpec:
     ActorsPauseAll
-    WorkSetConst 0x800c, 55
+    WorkSetConst 0x800c, ITEM_GUARD_SPEC
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_25:
+ItemBall_CasteliaCity17_Ether:
     ActorsPauseAll
-    WorkSetConst 0x800c, 38
+    WorkSetConst 0x800c, ITEM_ETHER
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_26:
+ItemBall_CasteliaCity19_Revive:
     ActorsPauseAll
-    WorkSetConst 0x800c, 28
+    WorkSetConst 0x800c, ITEM_REVIVE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_27:
+ItemBall_CasteliaCity27_Charcoal:
     ActorsPauseAll
-    WorkSetConst 0x800c, 249
+    WorkSetConst 0x800c, ITEM_CHARCOAL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_28:
+ItemBall_CasteliaCity10_HeartScale:
     ActorsPauseAll
-    WorkSetConst 0x800c, 93
+    WorkSetConst 0x800c, ITEM_HEART_SCALE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_29:
+ItemBall_CasteliaCity31_MiracleSeed:
     ActorsPauseAll
-    WorkSetConst 0x800c, 239
+    WorkSetConst 0x800c, ITEM_MIRACLE_SEED
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_30:
+ItemBall_CasteliaCity32_BlackGlasses:
     ActorsPauseAll
-    WorkSetConst 0x800c, 240
+    WorkSetConst 0x800c, ITEM_BLACK_GLASSES
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_31:
+ItemBall_CasteliaCity32_Repel:
     ActorsPauseAll
-    WorkSetConst 0x800c, 79
+    WorkSetConst 0x800c, ITEM_REPEL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_32:
+ItemBall_CasteliaSewers_Leftovers:
     ActorsPauseAll
-    WorkSetConst 0x800c, 234
+    WorkSetConst 0x800c, ITEM_LEFTOVERS
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_33:
+ItemBall_CasteliaSewers_TwistedSpoon:
     ActorsPauseAll
-    WorkSetConst 0x800c, 248
+    WorkSetConst 0x800c, ITEM_TWISTED_SPOON
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_34:
+ItemBall_CasteliaSewers_RareBone:
     ActorsPauseAll
-    WorkSetConst 0x800c, 106
+    WorkSetConst 0x800c, ITEM_RARE_BONE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_35:
+ItemBall_CasteliaSewers_XSpecial:
     ActorsPauseAll
-    WorkSetConst 0x800c, 61
+    WorkSetConst 0x800c, ITEM_X_SPECIAL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_36:
+ItemBall_CasteliaSewers_XSpDef:
     ActorsPauseAll
-    WorkSetConst 0x800c, 62
+    WorkSetConst 0x800c, ITEM_X_SP_DEF
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_37:
+ItemBall_CasteliaSewers_Pearl:
     ActorsPauseAll
-    WorkSetConst 0x800c, 88
+    WorkSetConst 0x800c, ITEM_PEARL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_38:
+ItemBall_CasteliaSewers_HeartScale:
     ActorsPauseAll
-    WorkSetConst 0x800c, 93
+    WorkSetConst 0x800c, ITEM_HEART_SCALE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_39:
+ItemBall_CasteliaSewers_BlackSludge:
     ActorsPauseAll
-    WorkSetConst 0x800c, 281
+    WorkSetConst 0x800c, ITEM_BLACK_SLUDGE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_40:
+ItemBall_CasteliaSewers_TM41:
     ActorsPauseAll
-    WorkSetConst 0x800c, 368
+    WorkSetConst 0x800c, ITEM_TM41
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_41:
+ItemBall_RelicPassage_HardStone:
     ActorsPauseAll
-    WorkSetConst 0x800c, 238
+    WorkSetConst 0x800c, ITEM_HARD_STONE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_42:
+ItemBall_RelicPassage_MaxRepel:
     ActorsPauseAll
-    WorkSetConst 0x800c, 77
+    WorkSetConst 0x800c, ITEM_MAX_REPEL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_43:
+ItemBall_RelicPassage2_RockyHelmet:
     ActorsPauseAll
-    WorkSetConst 0x800c, 540
+    WorkSetConst 0x800c, ITEM_ROCKY_HELMET
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_44:
+ItemBall_RelicPassage2_RareCandy:
     ActorsPauseAll
-    WorkSetConst 0x800c, 50
+    WorkSetConst 0x800c, ITEM_RARE_CANDY
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_45:
+ItemBall_RelicPassage2_UltraBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 2
+    WorkSetConst 0x800c, ITEM_ULTRA_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_46:
+ItemBall_RelicPassage2_BigPearl:
     ActorsPauseAll
-    WorkSetConst 0x800c, 89
+    WorkSetConst 0x800c, ITEM_BIG_PEARL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_47:
+ItemBall_RelicPassage3_Protein:
     ActorsPauseAll
-    WorkSetConst 0x800c, 46
+    WorkSetConst 0x800c, ITEM_PROTEIN
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_48:
+ItemBall_Route4_Stardust:
     ActorsPauseAll
-    WorkSetConst 0x800c, 90
+    WorkSetConst 0x800c, ITEM_STARDUST
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_49:
+ItemBall_Route4_TM28:
     ActorsPauseAll
-    WorkSetConst 0x800c, 355
+    WorkSetConst 0x800c, ITEM_TM28
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_50:
+ItemBall_Route4_GripClaw:
     ActorsPauseAll
-    WorkSetConst 0x800c, 286
+    WorkSetConst 0x800c, ITEM_GRIP_CLAW
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_51:
+ItemBall_Route4_16_LightClay:
     ActorsPauseAll
-    WorkSetConst 0x800c, 269
+    WorkSetConst 0x800c, ITEM_LIGHT_CLAY
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_52:
+ItemBall_Route4_6_WideLens:
     ActorsPauseAll
-    WorkSetConst 0x800c, 265
+    WorkSetConst 0x800c, ITEM_WIDE_LENS
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_53:
+ItemBall_Route4_13_BrightPowder:
     ActorsPauseAll
-    WorkSetConst 0x800c, 213
+    WorkSetConst 0x800c, ITEM_BRIGHT_POWDER
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_54:
+ItemBall_Route4_MysticWater:
     ActorsPauseAll
-    WorkSetConst 0x800c, 243
+    WorkSetConst 0x800c, ITEM_MYSTIC_WATER
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_55:
+ItemBall_DesertResort2_RedShard:
     ActorsPauseAll
-    WorkSetConst 0x800c, 72
+    WorkSetConst 0x800c, ITEM_RED_SHARD
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_56:
+ItemBall_DesertResort2_BlueShard:
     ActorsPauseAll
-    WorkSetConst 0x800c, 73
+    WorkSetConst 0x800c, ITEM_BLUE_SHARD
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_57:
+ItemBall_DesertResort2_YellowShard:
     ActorsPauseAll
-    WorkSetConst 0x800c, 74
+    WorkSetConst 0x800c, ITEM_YELLOW_SHARD
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_58:
+ItemBall_DesertResort2_MaxEther:
     ActorsPauseAll
-    WorkSetConst 0x800c, 39
+    WorkSetConst 0x800c, ITEM_MAX_ETHER
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_59:
+ItemBall_DesertResort2_GreenShard:
     ActorsPauseAll
-    WorkSetConst 0x800c, 75
+    WorkSetConst 0x800c, ITEM_GREEN_SHARD
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_60:
+ItemBall_DesertResort2_Stardust:
     ActorsPauseAll
-    WorkSetConst 0x800c, 90
+    WorkSetConst 0x800c, ITEM_STARDUST
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_61:
+ItemBall_DesertResort2_HeartScale:
     ActorsPauseAll
-    WorkSetConst 0x800c, 93
+    WorkSetConst 0x800c, ITEM_HEART_SCALE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_62:
+ItemBall_DesertResort2_Nugget:
     ActorsPauseAll
-    WorkSetConst 0x800c, 92
+    WorkSetConst 0x800c, ITEM_NUGGET
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_63:
+ItemBall_NimbasaCity2_ParlyzHeal:
     ActorsPauseAll
-    WorkSetConst 0x800c, 22
+    WorkSetConst 0x800c, ITEM_PARLYZ_HEAL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_64:
+ItemBall_Route16_TM66:
     ActorsPauseAll
-    WorkSetConst 0x800c, 393
+    WorkSetConst 0x800c, ITEM_TM66
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_65:
+ItemBall_Route16_HealBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 14
+    WorkSetConst 0x800c, ITEM_HEAL_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_66:
+ItemBall_LostlornForest_UltraBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 2
+    WorkSetConst 0x800c, ITEM_ULTRA_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_67:
+ItemBall_LostlornForest_RareCandy:
     ActorsPauseAll
-    WorkSetConst 0x800c, 50
+    WorkSetConst 0x800c, ITEM_RARE_CANDY
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_68:
+ItemBall_LostlornForest_NetBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 6
+    WorkSetConst 0x800c, ITEM_NET_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_69:
+ItemBall_Route5_SuperRepel:
     ActorsPauseAll
-    WorkSetConst 0x800c, 76
+    WorkSetConst 0x800c, ITEM_SUPER_REPEL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_70:
+ItemBall_Route5_HyperPotion:
     ActorsPauseAll
-    WorkSetConst 0x800c, 25
+    WorkSetConst 0x800c, ITEM_HYPER_POTION
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_71:
+ItemBall_DriftveilCity_Calcium:
     ActorsPauseAll
-    WorkSetConst 0x800c, 49
+    WorkSetConst 0x800c, ITEM_CALCIUM
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_72:
+ItemBall_Pwt_PPUp:
     ActorsPauseAll
-    WorkSetConst 0x800c, 51
+    WorkSetConst 0x800c, ITEM_PP_UP
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_73:
+ItemBall_Route6_MoonStone:
     ActorsPauseAll
-    WorkSetConst 0x800c, 81
+    WorkSetConst 0x800c, ITEM_MOON_STONE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_74:
+ItemBall_Route6_Elixir:
     ActorsPauseAll
-    WorkSetConst 0x800c, 40
+    WorkSetConst 0x800c, ITEM_ELIXIR
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_75:
+ItemBall_Route6_UltraBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 2
+    WorkSetConst 0x800c, ITEM_ULTRA_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_76:
+ItemBall_ClayTunnel2_HPUp:
     ActorsPauseAll
-    WorkSetConst 0x800c, 45
+    WorkSetConst 0x800c, ITEM_HP_UP
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_77:
+ItemBall_Route6_TM56:
     ActorsPauseAll
-    WorkSetConst 0x800c, 383
+    WorkSetConst 0x800c, ITEM_TM56
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_78:
+ItemBall_Route6_HeartScale:
     ActorsPauseAll
-    WorkSetConst 0x800c, 93
+    WorkSetConst 0x800c, ITEM_HEART_SCALE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_79:
+ItemBall_Route6_PPUp:
     ActorsPauseAll
-    WorkSetConst 0x800c, 51
+    WorkSetConst 0x800c, ITEM_PP_UP
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_80:
+ItemBall_MistraltonCave_YellowShard:
     ActorsPauseAll
-    WorkSetConst 0x800c, 74
+    WorkSetConst 0x800c, ITEM_YELLOW_SHARD
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_81:
+ItemBall_MistraltonCave_DuskBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 13
+    WorkSetConst 0x800c, ITEM_DUSK_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_82:
+ItemBall_GuidanceChamber_TM80:
     ActorsPauseAll
-    WorkSetConst 0x800c, 407
+    WorkSetConst 0x800c, ITEM_TM80
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_83:
+ItemBall_GuidanceChamber_EscapeRope:
     ActorsPauseAll
-    WorkSetConst 0x800c, 78
+    WorkSetConst 0x800c, ITEM_ESCAPE_ROPE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_84:
+ItemBall_ClayTunnel_RareBone:
     ActorsPauseAll
-    WorkSetConst 0x800c, 106
+    WorkSetConst 0x800c, ITEM_RARE_BONE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_85:
+ItemBall_MistraltonCave2_HyperPotion:
     ActorsPauseAll
-    WorkSetConst 0x800c, 25
+    WorkSetConst 0x800c, ITEM_HYPER_POTION
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_86:
+ItemBall_ClayTunnel_GreenShard:
     ActorsPauseAll
-    WorkSetConst 0x800c, 75
+    WorkSetConst 0x800c, ITEM_GREEN_SHARD
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_87:
+ItemBall_MistraltonCave2_BlueShard:
     ActorsPauseAll
-    WorkSetConst 0x800c, 73
+    WorkSetConst 0x800c, ITEM_BLUE_SHARD
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_88:
+ItemBall_ClayTunnel2_RedShard:
     ActorsPauseAll
-    WorkSetConst 0x800c, 72
+    WorkSetConst 0x800c, ITEM_RED_SHARD
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_89:
+ItemBall_ChargestoneCave2_FullHeal:
     ActorsPauseAll
-    WorkSetConst 0x800c, 27
+    WorkSetConst 0x800c, ITEM_FULL_HEAL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_90:
+ItemBall_ChargestoneCave2_HyperPotion:
     ActorsPauseAll
-    WorkSetConst 0x800c, 25
+    WorkSetConst 0x800c, ITEM_HYPER_POTION
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_91:
+ItemBall_ChargestoneCave2_MaxRepel:
     ActorsPauseAll
-    WorkSetConst 0x800c, 77
+    WorkSetConst 0x800c, ITEM_MAX_REPEL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_92:
+ItemBall_VictoryRoad_PPUp:
     ActorsPauseAll
-    WorkSetConst 0x800c, 51
+    WorkSetConst 0x800c, ITEM_PP_UP
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_93:
+ItemBall_ChargestoneCave2_Carbos:
     ActorsPauseAll
-    WorkSetConst 0x800c, 48
+    WorkSetConst 0x800c, ITEM_CARBOS
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_94:
+ItemBall_ChargestoneCave2_Magnet:
     ActorsPauseAll
-    WorkSetConst 0x800c, 242
+    WorkSetConst 0x800c, ITEM_MAGNET
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_95:
+ItemBall_ChargestoneCave3_Revive:
     ActorsPauseAll
-    WorkSetConst 0x800c, 28
+    WorkSetConst 0x800c, ITEM_REVIVE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_96:
+ItemBall_ChargestoneCave3_Iron:
     ActorsPauseAll
-    WorkSetConst 0x800c, 47
+    WorkSetConst 0x800c, ITEM_IRON
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_97:
+ItemBall_ChargestoneCave4_Thunderstone:
     ActorsPauseAll
-    WorkSetConst 0x800c, 83
+    WorkSetConst 0x800c, ITEM_THUNDERSTONE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_98:
+ItemBall_ChargestoneCave4_EscapeRope:
     ActorsPauseAll
-    WorkSetConst 0x800c, 78
+    WorkSetConst 0x800c, ITEM_ESCAPE_ROPE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_99:
+ItemBall_ChargestoneCave4_MetalCoat:
     ActorsPauseAll
-    WorkSetConst 0x800c, 233
+    WorkSetConst 0x800c, ITEM_METAL_COAT
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_100:
+ItemBall_MistraltonCity_TM58:
     ActorsPauseAll
-    WorkSetConst 0x800c, 385
+    WorkSetConst 0x800c, ITEM_TM58
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_101:
+ItemBall_MistraltonCity_MaxRepel:
     ActorsPauseAll
-    WorkSetConst 0x800c, 77
+    WorkSetConst 0x800c, ITEM_MAX_REPEL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_102:
+ItemBall_Route7_Zinc:
     ActorsPauseAll
-    WorkSetConst 0x800c, 52
+    WorkSetConst 0x800c, ITEM_ZINC
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_103:
+ItemBall_Route7_TM81:
     ActorsPauseAll
-    WorkSetConst 0x800c, 408
+    WorkSetConst 0x800c, ITEM_TM81
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_104:
+ItemBall_Route7_LeafStone:
     ActorsPauseAll
-    WorkSetConst 0x800c, 85
+    WorkSetConst 0x800c, ITEM_LEAF_STONE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_105:
+ItemBall_Route7_Elixir:
     ActorsPauseAll
-    WorkSetConst 0x800c, 40
+    WorkSetConst 0x800c, ITEM_ELIXIR
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_106:
+ItemBall_CelestialTower3_HyperPotion:
     ActorsPauseAll
-    WorkSetConst 0x800c, 25
+    WorkSetConst 0x800c, ITEM_HYPER_POTION
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_107:
+ItemBall_CelestialTower3_TM61:
     ActorsPauseAll
-    WorkSetConst 0x800c, 388
+    WorkSetConst 0x800c, ITEM_TM61
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_108:
+ItemBall_CelestialTower4_Revive:
     ActorsPauseAll
-    WorkSetConst 0x800c, 28
+    WorkSetConst 0x800c, ITEM_REVIVE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_109:
+ItemBall_CelestialTower5_PPUp:
     ActorsPauseAll
-    WorkSetConst 0x800c, 51
+    WorkSetConst 0x800c, ITEM_PP_UP
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_110:
+ItemBall_CelestialTower5_TM65:
     ActorsPauseAll
-    WorkSetConst 0x800c, 392
+    WorkSetConst 0x800c, ITEM_TM65
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_111:
+ItemBall_LentimasTown_FireStone:
     ActorsPauseAll
-    WorkSetConst 0x800c, 82
+    WorkSetConst 0x800c, ITEM_FIRE_STONE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_112:
+ItemBall_StrangeHouse2_SpellTag:
     ActorsPauseAll
-    WorkSetConst 0x800c, 247
+    WorkSetConst 0x800c, ITEM_SPELL_TAG
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_113:
+ItemBall_StrangeHouse10_RareCandy:
     ActorsPauseAll
-    WorkSetConst 0x800c, 50
+    WorkSetConst 0x800c, ITEM_RARE_CANDY
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_114:
+ItemBall_StrangeHouse2_DuskStone:
     ActorsPauseAll
-    WorkSetConst 0x800c, 108
+    WorkSetConst 0x800c, ITEM_DUSK_STONE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_115:
+ItemBall_StrangeHouse7_FullHeal:
     ActorsPauseAll
-    WorkSetConst 0x800c, 27
+    WorkSetConst 0x800c, ITEM_FULL_HEAL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_116:
+ItemBall_ReversalMountain_TM30:
     ActorsPauseAll
-    WorkSetConst 0x800c, 357
+    WorkSetConst 0x800c, ITEM_TM30
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_117:
+ItemBall_ReversalMountain_FullHeal:
     ActorsPauseAll
-    WorkSetConst 0x800c, 27
+    WorkSetConst 0x800c, ITEM_FULL_HEAL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_118:
+ItemBall_ReversalMountain_SmokeBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 228
+    WorkSetConst 0x800c, ITEM_SMOKE_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_119:
+ItemBall_ReversalMountain2_MaxRepel:
     ActorsPauseAll
-    WorkSetConst 0x800c, 77
+    WorkSetConst 0x800c, ITEM_MAX_REPEL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_120:
+ItemBall_ReversalMountain10_Revive:
     ActorsPauseAll
-    WorkSetConst 0x800c, 28
+    WorkSetConst 0x800c, ITEM_REVIVE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_121:
+ItemBall_ReversalMountain10_TM69:
     ActorsPauseAll
-    WorkSetConst 0x800c, 396
+    WorkSetConst 0x800c, ITEM_TM69
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_122:
+ItemBall_ReversalMountain10_PPUp:
     ActorsPauseAll
-    WorkSetConst 0x800c, 51
+    WorkSetConst 0x800c, ITEM_PP_UP
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_123:
+ItemBall_ReversalMountain10_Nugget:
     ActorsPauseAll
-    WorkSetConst 0x800c, 92
+    WorkSetConst 0x800c, ITEM_NUGGET
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_124:
+ItemBall_ReversalMountain10_HyperPotion:
     ActorsPauseAll
-    WorkSetConst 0x800c, 25
+    WorkSetConst 0x800c, ITEM_HYPER_POTION
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_125:
+ItemBall_ReversalMountain3_ToxicOrb:
     ActorsPauseAll
-    WorkSetConst 0x800c, 272
+    WorkSetConst 0x800c, ITEM_TOXIC_ORB
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_126:
+ItemBall_ReversalMountain9_FlameOrb:
     ActorsPauseAll
-    WorkSetConst 0x800c, 273
+    WorkSetConst 0x800c, ITEM_FLAME_ORB
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_127:
+ItemBall_UndellaTown_BerryJuice:
     ActorsPauseAll
-    WorkSetConst 0x800c, 43
+    WorkSetConst 0x800c, ITEM_BERRY_JUICE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_128:
+ItemBall_UndellaBay_SplashPlate:
     ActorsPauseAll
-    WorkSetConst 0x800c, 299
+    WorkSetConst 0x800c, ITEM_SPLASH_PLATE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_129:
+ItemBall_UndellaBay_DracoPlate:
     ActorsPauseAll
-    WorkSetConst 0x800c, 311
+    WorkSetConst 0x800c, ITEM_DRACO_PLATE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_130:
+ItemBall_Route14_BigPearl:
     ActorsPauseAll
-    WorkSetConst 0x800c, 89
+    WorkSetConst 0x800c, ITEM_BIG_PEARL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_131:
+ItemBall_Route14_HeartScale:
     ActorsPauseAll
-    WorkSetConst 0x800c, 93
+    WorkSetConst 0x800c, ITEM_HEART_SCALE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_132:
+ItemBall_Route14_MaxPotion:
     ActorsPauseAll
-    WorkSetConst 0x800c, 24
+    WorkSetConst 0x800c, ITEM_MAX_POTION
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_133:
+ItemBall_Route14_Nugget:
     ActorsPauseAll
-    WorkSetConst 0x800c, 92
+    WorkSetConst 0x800c, ITEM_NUGGET
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_134:
+ItemBall_Route13_MaxRepel:
     ActorsPauseAll
-    WorkSetConst 0x800c, 77
+    WorkSetConst 0x800c, ITEM_MAX_REPEL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_135:
+ItemBall_Route13_RedShard:
     ActorsPauseAll
-    WorkSetConst 0x800c, 72
+    WorkSetConst 0x800c, ITEM_RED_SHARD
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_136:
+ItemBall_Route13_StarPiece:
     ActorsPauseAll
-    WorkSetConst 0x800c, 91
+    WorkSetConst 0x800c, ITEM_STAR_PIECE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_137:
+ItemBall_Route13_MaxEther:
     ActorsPauseAll
-    WorkSetConst 0x800c, 39
+    WorkSetConst 0x800c, ITEM_MAX_ETHER
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_138:
+ItemBall_Route13_HyperPotion:
     ActorsPauseAll
-    WorkSetConst 0x800c, 25
+    WorkSetConst 0x800c, ITEM_HYPER_POTION
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_139:
+ItemBall_Route13_UltraBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 2
+    WorkSetConst 0x800c, ITEM_ULTRA_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_140:
+ItemBall_Route13_TM29:
     ActorsPauseAll
-    WorkSetConst 0x800c, 356
+    WorkSetConst 0x800c, ITEM_TM29
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_141:
+ItemBall_Route13_LuxuryBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 11
+    WorkSetConst 0x800c, ITEM_LUXURY_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_142:
+ItemBall_LacunosaTown5_Metronome:
     ActorsPauseAll
-    WorkSetConst 0x800c, 277
+    WorkSetConst 0x800c, ITEM_METRONOME
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_143:
+ItemBall_LacunosaTown_FullHeal:
     ActorsPauseAll
-    WorkSetConst 0x800c, 27
+    WorkSetConst 0x800c, ITEM_FULL_HEAL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_144:
+ItemBall_GiantChasm_YellowShard:
     ActorsPauseAll
-    WorkSetConst 0x800c, 74
+    WorkSetConst 0x800c, ITEM_YELLOW_SHARD
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_145:
+ItemBall_LacunosaTown_TimerBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 10
+    WorkSetConst 0x800c, ITEM_TIMER_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_146:
+ItemBall_Route12_PPUp:
     ActorsPauseAll
-    WorkSetConst 0x800c, 51
+    WorkSetConst 0x800c, ITEM_PP_UP
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_147:
+ItemBall_Route12_MaxPotion:
     ActorsPauseAll
-    WorkSetConst 0x800c, 24
+    WorkSetConst 0x800c, ITEM_MAX_POTION
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_148:
+ItemBall_Route12_GreenShard:
     ActorsPauseAll
-    WorkSetConst 0x800c, 75
+    WorkSetConst 0x800c, ITEM_GREEN_SHARD
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_149:
+ItemBall_VillageBridge_UltraBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 2
+    WorkSetConst 0x800c, ITEM_ULTRA_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_150:
+ItemBall_VillageBridge_HeartScale:
     ActorsPauseAll
-    WorkSetConst 0x800c, 93
+    WorkSetConst 0x800c, ITEM_HEART_SCALE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_151:
+ItemBall_VillageBridge_BigPearl:
     ActorsPauseAll
-    WorkSetConst 0x800c, 89
+    WorkSetConst 0x800c, ITEM_BIG_PEARL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_152:
+ItemBall_VillageBridge_Carbos:
     ActorsPauseAll
-    WorkSetConst 0x800c, 48
+    WorkSetConst 0x800c, ITEM_CARBOS
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_153:
+ItemBall_VillageBridge_RareCandy:
     ActorsPauseAll
-    WorkSetConst 0x800c, 50
+    WorkSetConst 0x800c, ITEM_RARE_CANDY
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_154:
+ItemBall_VillageBridge_BlueShard:
     ActorsPauseAll
-    WorkSetConst 0x800c, 73
+    WorkSetConst 0x800c, ITEM_BLUE_SHARD
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_155:
+ItemBall_Route11_RazorFang:
     ActorsPauseAll
-    WorkSetConst 0x800c, 327
+    WorkSetConst 0x800c, ITEM_RAZOR_FANG
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_156:
+ItemBall_Route11_Zinc:
     ActorsPauseAll
-    WorkSetConst 0x800c, 52
+    WorkSetConst 0x800c, ITEM_ZINC
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_157:
+ItemBall_Route11_FullHeal:
     ActorsPauseAll
-    WorkSetConst 0x800c, 27
+    WorkSetConst 0x800c, ITEM_FULL_HEAL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_158:
+ItemBall_Route9_HPUp:
     ActorsPauseAll
-    WorkSetConst 0x800c, 45
+    WorkSetConst 0x800c, ITEM_HP_UP
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_159:
+ItemBall_Route9_Elixir:
     ActorsPauseAll
-    WorkSetConst 0x800c, 40
+    WorkSetConst 0x800c, ITEM_ELIXIR
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_160:
+ItemBall_Route9_Iron:
     ActorsPauseAll
-    WorkSetConst 0x800c, 47
+    WorkSetConst 0x800c, ITEM_IRON
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_161:
+ItemBall_Route9_QuickBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 15
+    WorkSetConst 0x800c, ITEM_QUICK_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_162:
+ItemBall_Route9_Nugget:
     ActorsPauseAll
-    WorkSetConst 0x800c, 92
+    WorkSetConst 0x800c, ITEM_NUGGET
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_163:
+ItemBall_SeasideCave2_RareCandy:
     ActorsPauseAll
-    WorkSetConst 0x800c, 50
+    WorkSetConst 0x800c, ITEM_RARE_CANDY
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_164:
+ItemBall_SeasideCave_DiveBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 7
+    WorkSetConst 0x800c, ITEM_DIVE_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_165:
+ItemBall_HumilauCity_Protein:
     ActorsPauseAll
-    WorkSetConst 0x800c, 46
+    WorkSetConst 0x800c, ITEM_PROTEIN
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_166:
+ItemBall_SeasideCave_FullRestore:
     ActorsPauseAll
-    WorkSetConst 0x800c, 23
+    WorkSetConst 0x800c, ITEM_FULL_RESTORE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_167:
+ItemBall_SeasideCave_HeartScale:
     ActorsPauseAll
-    WorkSetConst 0x800c, 93
+    WorkSetConst 0x800c, ITEM_HEART_SCALE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_168:
+ItemBall_SeasideCave_TM06:
     ActorsPauseAll
-    WorkSetConst 0x800c, 333
+    WorkSetConst 0x800c, ITEM_TM06
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_169:
+ItemBall_SeasideCave2_MaxRepel:
     ActorsPauseAll
-    WorkSetConst 0x800c, 77
+    WorkSetConst 0x800c, ITEM_MAX_REPEL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_170:
+ItemBall_Route21_BigPearl:
     ActorsPauseAll
-    WorkSetConst 0x800c, 89
+    WorkSetConst 0x800c, ITEM_BIG_PEARL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_171:
+ItemBall_Route21_PPUp:
     ActorsPauseAll
-    WorkSetConst 0x800c, 51
+    WorkSetConst 0x800c, ITEM_PP_UP
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_172:
+ItemBall_HumilauCity_ShellBell:
     ActorsPauseAll
-    WorkSetConst 0x800c, 253
+    WorkSetConst 0x800c, ITEM_SHELL_BELL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_173:
+ItemBall_Route22_MaxPotion:
     ActorsPauseAll
-    WorkSetConst 0x800c, 24
+    WorkSetConst 0x800c, ITEM_MAX_POTION
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_174:
+ItemBall_Route22_Calcium:
     ActorsPauseAll
-    WorkSetConst 0x800c, 49
+    WorkSetConst 0x800c, ITEM_CALCIUM
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_175:
+ItemBall_Route22_RareCandy:
     ActorsPauseAll
-    WorkSetConst 0x800c, 50
+    WorkSetConst 0x800c, ITEM_RARE_CANDY
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_176:
+ItemBall_Route22_PoisonBarb:
     ActorsPauseAll
-    WorkSetConst 0x800c, 245
+    WorkSetConst 0x800c, ITEM_POISON_BARB
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_177:
+ItemBall_GiantChasm2_StarPiece:
     ActorsPauseAll
-    WorkSetConst 0x800c, 91
+    WorkSetConst 0x800c, ITEM_STAR_PIECE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_178:
+ItemBall_GiantChasm2_MaxRepel:
     ActorsPauseAll
-    WorkSetConst 0x800c, 77
+    WorkSetConst 0x800c, ITEM_MAX_REPEL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_179:
+ItemBall_GiantChasm2_TM13:
     ActorsPauseAll
-    WorkSetConst 0x800c, 340
+    WorkSetConst 0x800c, ITEM_TM13
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_180:
+ItemBall_GiantChasm3_Carbos:
     ActorsPauseAll
-    WorkSetConst 0x800c, 48
+    WorkSetConst 0x800c, ITEM_CARBOS
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_181:
+ItemBall_DragonspiralTower6_AdamantOrb:
     ActorsPauseAll
-    WorkSetConst 0x800c, 135
+    WorkSetConst 0x800c, ITEM_ADAMANT_ORB
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_182:
+ItemBall_GiantChasm3_SunStone:
     ActorsPauseAll
-    WorkSetConst 0x800c, 80
+    WorkSetConst 0x800c, ITEM_SUN_STONE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_183:
+ItemBall_GiantChasm3_PPUp:
     ActorsPauseAll
-    WorkSetConst 0x800c, 51
+    WorkSetConst 0x800c, ITEM_PP_UP
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_184:
+ItemBall_GiantChasm3_TM03:
     ActorsPauseAll
-    WorkSetConst 0x800c, 330
+    WorkSetConst 0x800c, ITEM_TM03
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_185:
+ItemBall_GiantChasm3_MoonStone:
     ActorsPauseAll
-    WorkSetConst 0x800c, 81
+    WorkSetConst 0x800c, ITEM_MOON_STONE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_186:
+ItemBall_GiantChasm3_RazorClaw:
     ActorsPauseAll
-    WorkSetConst 0x800c, 326
+    WorkSetConst 0x800c, ITEM_RAZOR_CLAW
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_187:
+ItemBall_GiantChasm3_StarPiece:
     ActorsPauseAll
-    WorkSetConst 0x800c, 91
+    WorkSetConst 0x800c, ITEM_STAR_PIECE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_188:
+ItemBall_PlasmaFrigate10_Zinc:
     ActorsPauseAll
-    WorkSetConst 0x800c, 52
+    WorkSetConst 0x800c, ITEM_ZINC
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_189:
+ItemBall_PlasmaFrigate10_MaxElixir:
     ActorsPauseAll
-    WorkSetConst 0x800c, 41
+    WorkSetConst 0x800c, ITEM_MAX_ELIXIR
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_190:
+ItemBall_PlasmaFrigate22_Electirizer:
     ActorsPauseAll
-    WorkSetConst 0x800c, 322
+    WorkSetConst 0x800c, ITEM_ELECTIRIZER
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_191:
+ItemBall_PlasmaFrigate10_MaxRevive:
     ActorsPauseAll
-    WorkSetConst 0x800c, 29
+    WorkSetConst 0x800c, ITEM_MAX_REVIVE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_192:
+ItemBall_PlasmaFrigate15_Magmarizer:
     ActorsPauseAll
-    WorkSetConst 0x800c, 323
+    WorkSetConst 0x800c, ITEM_MAGMARIZER
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_193:
+ItemBall_PlasmaFrigate10_PowerBand:
     ActorsPauseAll
-    WorkSetConst 0x800c, 292
+    WorkSetConst 0x800c, ITEM_POWER_BAND
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_194:
+ItemBall_PlasmaFrigate13_PowerBelt:
     ActorsPauseAll
-    WorkSetConst 0x800c, 290
+    WorkSetConst 0x800c, ITEM_POWER_BELT
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_195:
+ItemBall_Route23_StarPiece:
     ActorsPauseAll
-    WorkSetConst 0x800c, 91
+    WorkSetConst 0x800c, ITEM_STAR_PIECE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_196:
+ItemBall_Route23_Iron:
     ActorsPauseAll
-    WorkSetConst 0x800c, 47
+    WorkSetConst 0x800c, ITEM_IRON
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_197:
+ItemBall_Route23_TM05:
     ActorsPauseAll
-    WorkSetConst 0x800c, 332
+    WorkSetConst 0x800c, ITEM_TM05
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_198:
+ItemBall_Route23_HeartScale:
     ActorsPauseAll
-    WorkSetConst 0x800c, 93
+    WorkSetConst 0x800c, ITEM_HEART_SCALE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_199:
+ItemBall_Route23_RepeatBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 9
+    WorkSetConst 0x800c, ITEM_REPEAT_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_200:
+ItemBall_Route23_Calcium:
     ActorsPauseAll
-    WorkSetConst 0x800c, 49
+    WorkSetConst 0x800c, ITEM_CALCIUM
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_201:
+ItemBall_Route23_FullHeal:
     ActorsPauseAll
-    WorkSetConst 0x800c, 27
+    WorkSetConst 0x800c, ITEM_FULL_HEAL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_202:
+ItemBall_Route23_HPUp:
     ActorsPauseAll
-    WorkSetConst 0x800c, 45
+    WorkSetConst 0x800c, ITEM_HP_UP
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_203:
+ItemBall_Route23_MaxPotion:
     ActorsPauseAll
-    WorkSetConst 0x800c, 24
+    WorkSetConst 0x800c, ITEM_MAX_POTION
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_204:
+ItemBall_Route23_TM12:
     ActorsPauseAll
-    WorkSetConst 0x800c, 339
+    WorkSetConst 0x800c, ITEM_TM12
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_205:
+ItemBall_VictoryRoad19_MaxRepel:
     ActorsPauseAll
-    WorkSetConst 0x800c, 77
+    WorkSetConst 0x800c, ITEM_MAX_REPEL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_206:
+ItemBall_VictoryRoad22_DragonFang:
     ActorsPauseAll
-    WorkSetConst 0x800c, 250
+    WorkSetConst 0x800c, ITEM_DRAGON_FANG
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_207:
+ItemBall_VictoryRoad19_UltraBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 2
+    WorkSetConst 0x800c, ITEM_ULTRA_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_208:
+ItemBall_VictoryRoad21_PPMax:
     ActorsPauseAll
-    WorkSetConst 0x800c, 53
+    WorkSetConst 0x800c, ITEM_PP_MAX
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_209:
+ItemBall_VictoryRoad18_FullRestore:
     ActorsPauseAll
-    WorkSetConst 0x800c, 23
+    WorkSetConst 0x800c, ITEM_FULL_RESTORE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_210:
+ItemBall_VictoryRoad19_EscapeRope:
     ActorsPauseAll
-    WorkSetConst 0x800c, 78
+    WorkSetConst 0x800c, ITEM_ESCAPE_ROPE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_211:
+ItemBall_VictoryRoad18_UltraBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 2
+    WorkSetConst 0x800c, ITEM_ULTRA_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_212:
+ItemBall_VictoryRoad19_MaxRepel2:
     ActorsPauseAll
-    WorkSetConst 0x800c, 77
+    WorkSetConst 0x800c, ITEM_MAX_REPEL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_213:
+ItemBall_VictoryRoad19_FullRestore:
     ActorsPauseAll
-    WorkSetConst 0x800c, 23
+    WorkSetConst 0x800c, ITEM_FULL_RESTORE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_214:
+ItemBall_VictoryRoad22_MaxElixir:
     ActorsPauseAll
-    WorkSetConst 0x800c, 41
+    WorkSetConst 0x800c, ITEM_MAX_ELIXIR
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_215:
+ItemBall_VictoryRoad21_RareCandy:
     ActorsPauseAll
-    WorkSetConst 0x800c, 50
+    WorkSetConst 0x800c, ITEM_RARE_CANDY
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_216:
+ItemBall_VictoryRoad22_MaxRevive:
     ActorsPauseAll
-    WorkSetConst 0x800c, 29
+    WorkSetConst 0x800c, ITEM_MAX_REVIVE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_217:
+ItemBall_NsCastle2_Protein:
     ActorsPauseAll
-    WorkSetConst 0x800c, 46
+    WorkSetConst 0x800c, ITEM_PROTEIN
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_218:
+ItemBall_NsCastle2_TM50:
     ActorsPauseAll
-    WorkSetConst 0x800c, 377
+    WorkSetConst 0x800c, ITEM_TM50
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_219:
+ItemBall_VictoryRoad17_TM93:
     ActorsPauseAll
-    WorkSetConst 0x800c, 618
+    WorkSetConst 0x800c, ITEM_TM93
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_220:
+ItemBall_NsCastle3_LuxuryBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 11
+    WorkSetConst 0x800c, ITEM_LUXURY_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_221:
+ItemBall_IcirrusCity_TM36:
     ActorsPauseAll
-    WorkSetConst 0x800c, 363
+    WorkSetConst 0x800c, ITEM_TM36
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_222:
+ItemBall_Route8_BigPearl:
     ActorsPauseAll
-    WorkSetConst 0x800c, 89
+    WorkSetConst 0x800c, ITEM_BIG_PEARL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_223:
+ItemBall_Route8_NestBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 8
+    WorkSetConst 0x800c, ITEM_NEST_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_224:
+ItemBall_IcirrusCity_PPUp:
     ActorsPauseAll
-    WorkSetConst 0x800c, 51
+    WorkSetConst 0x800c, ITEM_PP_UP
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_225:
+ItemBall_MoorOfIcirrus_RareCandy:
     ActorsPauseAll
-    WorkSetConst 0x800c, 50
+    WorkSetConst 0x800c, ITEM_RARE_CANDY
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_226:
+ItemBall_MoorOfIcirrus_TM84:
     ActorsPauseAll
-    WorkSetConst 0x800c, 411
+    WorkSetConst 0x800c, ITEM_TM84
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_227:
+ItemBall_MoorOfIcirrus_GreenShard:
     ActorsPauseAll
-    WorkSetConst 0x800c, 75
+    WorkSetConst 0x800c, ITEM_GREEN_SHARD
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_228:
+ItemBall_MoorOfIcirrus_HeartScale:
     ActorsPauseAll
-    WorkSetConst 0x800c, 93
+    WorkSetConst 0x800c, ITEM_HEART_SCALE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_229:
+ItemBall_MoorOfIcirrus_FullHeal:
     ActorsPauseAll
-    WorkSetConst 0x800c, 27
+    WorkSetConst 0x800c, ITEM_FULL_HEAL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_230:
+ItemBall_DragonspiralTower2_Carbos:
     ActorsPauseAll
-    WorkSetConst 0x800c, 48
+    WorkSetConst 0x800c, ITEM_CARBOS
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_231:
+ItemBall_DragonspiralTower7_TM02:
     ActorsPauseAll
-    WorkSetConst 0x800c, 329
+    WorkSetConst 0x800c, ITEM_TM02
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_232:
+ItemBall_DragonspiralTower7_MaxRevive:
     ActorsPauseAll
-    WorkSetConst 0x800c, 29
+    WorkSetConst 0x800c, ITEM_MAX_REVIVE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_233:
+ItemBall_DragonspiralTower4_Elixir:
     ActorsPauseAll
-    WorkSetConst 0x800c, 40
+    WorkSetConst 0x800c, ITEM_ELIXIR
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_234:
+ItemBall_DragonspiralTower5_Protein:
     ActorsPauseAll
-    WorkSetConst 0x800c, 46
+    WorkSetConst 0x800c, ITEM_PROTEIN
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_235:
+ItemBall_DragonspiralTower7_PPMax:
     ActorsPauseAll
-    WorkSetConst 0x800c, 53
+    WorkSetConst 0x800c, ITEM_PP_MAX
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_236:
+ItemBall_DragonspiralTower5_ShinyStone:
     ActorsPauseAll
-    WorkSetConst 0x800c, 107
+    WorkSetConst 0x800c, ITEM_SHINY_STONE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_237:
+ItemBall_DragonspiralTower4_UltraBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 2
+    WorkSetConst 0x800c, ITEM_ULTRA_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_238:
+ItemBall_DragonspiralTower8_CometShard:
     ActorsPauseAll
-    WorkSetConst 0x800c, 583
+    WorkSetConst 0x800c, ITEM_COMET_SHARD
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_239:
+ItemBall_DragonspiralTower_NeverMeltIce:
     ActorsPauseAll
-    WorkSetConst 0x800c, 246
+    WorkSetConst 0x800c, ITEM_NEVER_MELT_ICE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_240:
+ItemBall_IcirrusCity_MaxElixir:
     ActorsPauseAll
-    WorkSetConst 0x800c, 41
+    WorkSetConst 0x800c, ITEM_MAX_ELIXIR
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_241:
+ItemBall_TwistMountain2_FloatStone:
     ActorsPauseAll
-    WorkSetConst 0x800c, 539
+    WorkSetConst 0x800c, ITEM_FLOAT_STONE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_242:
+ItemBall_TwistMountain3_DuskStone:
     ActorsPauseAll
-    WorkSetConst 0x800c, 108
+    WorkSetConst 0x800c, ITEM_DUSK_STONE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_243:
+ItemBall_TwistMountain4_TM90:
     ActorsPauseAll
-    WorkSetConst 0x800c, 417
+    WorkSetConst 0x800c, ITEM_TM90
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_244:
+ItemBall_TwistMountain2_FullRestore:
     ActorsPauseAll
-    WorkSetConst 0x800c, 23
+    WorkSetConst 0x800c, ITEM_FULL_RESTORE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_245:
+ItemBall_TwistMountain5_BigNugget:
     ActorsPauseAll
-    WorkSetConst 0x800c, 581
+    WorkSetConst 0x800c, ITEM_BIG_NUGGET
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_246:
+ItemBall_TwistMountain6_TM71:
     ActorsPauseAll
-    WorkSetConst 0x800c, 398
+    WorkSetConst 0x800c, ITEM_TM71
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_247:
+ItemBall_TwistMountain2_TM91:
     ActorsPauseAll
-    WorkSetConst 0x800c, 418
+    WorkSetConst 0x800c, ITEM_TM91
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_248:
+ItemBall_TwistMountain4_RareBone:
     ActorsPauseAll
-    WorkSetConst 0x800c, 106
+    WorkSetConst 0x800c, ITEM_RARE_BONE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_249:
+ItemBall_TwistMountain4_EjectButton:
     ActorsPauseAll
-    WorkSetConst 0x800c, 547
+    WorkSetConst 0x800c, ITEM_EJECT_BUTTON
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_250:
+ItemBall_TwistMountain5_DuskBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 13
+    WorkSetConst 0x800c, ITEM_DUSK_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_251:
+ItemBall_TwistMountain2_RedShard:
     ActorsPauseAll
-    WorkSetConst 0x800c, 72
+    WorkSetConst 0x800c, ITEM_RED_SHARD
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_252:
+ItemBall_Route15_TM26:
     ActorsPauseAll
-    WorkSetConst 0x800c, 353
+    WorkSetConst 0x800c, ITEM_TM26
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_253:
+ItemBall_Route15_MaxPotion:
     ActorsPauseAll
-    WorkSetConst 0x800c, 24
+    WorkSetConst 0x800c, ITEM_MAX_POTION
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_254:
+ItemBall_AbundantShrine_RareCandy:
     ActorsPauseAll
-    WorkSetConst 0x800c, 50
+    WorkSetConst 0x800c, ITEM_RARE_CANDY
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_255:
+ItemBall_AbundantShrine_TM92:
     ActorsPauseAll
-    WorkSetConst 0x800c, 419
+    WorkSetConst 0x800c, ITEM_TM92
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_256:
+ItemBall_AbundantShrine_MaxRevive:
     ActorsPauseAll
-    WorkSetConst 0x800c, 29
+    WorkSetConst 0x800c, ITEM_MAX_REVIVE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_257:
+ItemBall_AbundantShrine_ShinyStone:
     ActorsPauseAll
-    WorkSetConst 0x800c, 107
+    WorkSetConst 0x800c, ITEM_SHINY_STONE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_258:
+ItemBall_AbundantShrine_HealBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 14
+    WorkSetConst 0x800c, ITEM_HEAL_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_259:
+ItemBall_PinwheelForest2_PPMax:
     ActorsPauseAll
-    WorkSetConst 0x800c, 53
+    WorkSetConst 0x800c, ITEM_PP_MAX
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_260:
+ItemBall_PinwheelForest2_NetBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 6
+    WorkSetConst 0x800c, ITEM_NET_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_261:
+ItemBall_PinwheelForest2_MaxRepel:
     ActorsPauseAll
-    WorkSetConst 0x800c, 77
+    WorkSetConst 0x800c, ITEM_MAX_REPEL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_262:
+ItemBall_RelicCastle19_UltraBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 2
+    WorkSetConst 0x800c, ITEM_ULTRA_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_263:
+ItemBall_PinwheelForest2_TM22:
     ActorsPauseAll
-    WorkSetConst 0x800c, 349
+    WorkSetConst 0x800c, ITEM_TM22
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_264:
+ItemBall_PinwheelForest2_SunStone:
     ActorsPauseAll
-    WorkSetConst 0x800c, 80
+    WorkSetConst 0x800c, ITEM_SUN_STONE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_265:
+ItemBall_PinwheelForest2_TM86:
     ActorsPauseAll
-    WorkSetConst 0x800c, 413
+    WorkSetConst 0x800c, ITEM_TM86
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_266:
+ItemBall_PinwheelForest2_UltraBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 2
+    WorkSetConst 0x800c, ITEM_ULTRA_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_267:
+ItemBall_PinwheelForest2_MaxRevive:
     ActorsPauseAll
-    WorkSetConst 0x800c, 29
+    WorkSetConst 0x800c, ITEM_MAX_REVIVE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_268:
+ItemBall_PinwheelForest_FullHeal:
     ActorsPauseAll
-    WorkSetConst 0x800c, 27
+    WorkSetConst 0x800c, ITEM_FULL_HEAL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_269:
+ItemBall_PinwheelForest_Nugget:
     ActorsPauseAll
-    WorkSetConst 0x800c, 92
+    WorkSetConst 0x800c, ITEM_NUGGET
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_270:
+ItemBall_PinwheelForest_HPUp:
     ActorsPauseAll
-    WorkSetConst 0x800c, 45
+    WorkSetConst 0x800c, ITEM_HP_UP
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_271:
+ItemBall_PinwheelForest_Protein:
     ActorsPauseAll
-    WorkSetConst 0x800c, 46
+    WorkSetConst 0x800c, ITEM_PROTEIN
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_272:
+ItemBall_PinwheelForest_PPMax:
     ActorsPauseAll
-    WorkSetConst 0x800c, 53
+    WorkSetConst 0x800c, ITEM_PP_MAX
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_273:
+ItemBall_NaturePreserve_MaxPotion:
     ActorsPauseAll
-    WorkSetConst 0x800c, 24
+    WorkSetConst 0x800c, ITEM_MAX_POTION
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_274:
+ItemBall_NaturePreserve_BigNugget:
     ActorsPauseAll
-    WorkSetConst 0x800c, 581
+    WorkSetConst 0x800c, ITEM_BIG_NUGGET
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_275:
+ItemBall_Route3_BigNugget:
     ActorsPauseAll
-    WorkSetConst 0x800c, 581
+    WorkSetConst 0x800c, ITEM_BIG_NUGGET
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_276:
+ItemBall_Route3_QuickBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 15
+    WorkSetConst 0x800c, ITEM_QUICK_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_277:
+ItemBall_Route3_FullRestore:
     ActorsPauseAll
-    WorkSetConst 0x800c, 23
+    WorkSetConst 0x800c, ITEM_FULL_RESTORE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_278:
+ItemBall_Route3_Calcium:
     ActorsPauseAll
-    WorkSetConst 0x800c, 49
+    WorkSetConst 0x800c, ITEM_CALCIUM
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_279:
+ItemBall_Route3_Zinc:
     ActorsPauseAll
-    WorkSetConst 0x800c, 52
+    WorkSetConst 0x800c, ITEM_ZINC
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_280:
+ItemBall_Route3_UltraBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 2
+    WorkSetConst 0x800c, ITEM_ULTRA_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_281:
+ItemBall_Route3_2_RareCandy:
     ActorsPauseAll
-    WorkSetConst 0x800c, 50
+    WorkSetConst 0x800c, ITEM_RARE_CANDY
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_282:
+ItemBall_WellspringCave_EscapeRope:
     ActorsPauseAll
-    WorkSetConst 0x800c, 78
+    WorkSetConst 0x800c, ITEM_ESCAPE_ROPE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_283:
+ItemBall_WellspringCave2_Protector:
     ActorsPauseAll
-    WorkSetConst 0x800c, 321
+    WorkSetConst 0x800c, ITEM_PROTECTOR
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_284:
+ItemBall_WellspringCave2_MaxRevive:
     ActorsPauseAll
-    WorkSetConst 0x800c, 29
+    WorkSetConst 0x800c, ITEM_MAX_REVIVE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_285:
+ItemBall_WellspringCave2_TM52:
     ActorsPauseAll
-    WorkSetConst 0x800c, 379
+    WorkSetConst 0x800c, ITEM_TM52
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_286:
+ItemBall_WellspringCave_MaxRepel:
     ActorsPauseAll
-    WorkSetConst 0x800c, 77
+    WorkSetConst 0x800c, ITEM_MAX_REPEL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_287:
+ItemBall_NaturePreserve_RareCandy:
     ActorsPauseAll
-    WorkSetConst 0x800c, 50
+    WorkSetConst 0x800c, ITEM_RARE_CANDY
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_288:
+ItemBall_WellspringCave2_TM47:
     ActorsPauseAll
-    WorkSetConst 0x800c, 374
+    WorkSetConst 0x800c, ITEM_TM47
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_289:
+ItemBall_StriatonCity_YellowShard:
     ActorsPauseAll
-    WorkSetConst 0x800c, 74
+    WorkSetConst 0x800c, ITEM_YELLOW_SHARD
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_290:
+ItemBall_StriatonCity_TimerBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 10
+    WorkSetConst 0x800c, ITEM_TIMER_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_291:
+ItemBall_StriatonCity4_UpGrade:
     ActorsPauseAll
-    WorkSetConst 0x800c, 252
+    WorkSetConst 0x800c, ITEM_UP_GRADE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_292:
+ItemBall_Dreamyard_TM85:
     ActorsPauseAll
-    WorkSetConst 0x800c, 412
+    WorkSetConst 0x800c, ITEM_TM85
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_293:
+ItemBall_Dreamyard_UltraBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 2
+    WorkSetConst 0x800c, ITEM_ULTRA_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_294:
+ItemBall_Dreamyard_MoonStone:
     ActorsPauseAll
-    WorkSetConst 0x800c, 81
+    WorkSetConst 0x800c, ITEM_MOON_STONE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_295:
+ItemBall_StriatonCity_MaxElixir:
     ActorsPauseAll
-    WorkSetConst 0x800c, 41
+    WorkSetConst 0x800c, ITEM_MAX_ELIXIR
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_296:
+ItemBall_Dreamyard_RareCandy:
     ActorsPauseAll
-    WorkSetConst 0x800c, 50
+    WorkSetConst 0x800c, ITEM_RARE_CANDY
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_297:
+ItemBall_Dreamyard_ReaperCloth:
     ActorsPauseAll
-    WorkSetConst 0x800c, 325
+    WorkSetConst 0x800c, ITEM_REAPER_CLOTH
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_298:
+ItemBall_Dreamyard2_HPUp:
     ActorsPauseAll
-    WorkSetConst 0x800c, 45
+    WorkSetConst 0x800c, ITEM_HP_UP
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_299:
+ItemBall_Dreamyard2_Iron:
     ActorsPauseAll
-    WorkSetConst 0x800c, 47
+    WorkSetConst 0x800c, ITEM_IRON
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_300:
+ItemBall_Dreamyard2_DawnStone:
     ActorsPauseAll
-    WorkSetConst 0x800c, 109
+    WorkSetConst 0x800c, ITEM_DAWN_STONE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_301:
+ItemBall_AccumulaTown_FullHeal:
     ActorsPauseAll
-    WorkSetConst 0x800c, 27
+    WorkSetConst 0x800c, ITEM_FULL_HEAL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_302:
+ItemBall_Route2_UltraBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 2
+    WorkSetConst 0x800c, ITEM_ULTRA_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_303:
+ItemBall_Route2_Calcium:
     ActorsPauseAll
-    WorkSetConst 0x800c, 49
+    WorkSetConst 0x800c, ITEM_CALCIUM
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_304:
+ItemBall_Route2_Carbos:
     ActorsPauseAll
-    WorkSetConst 0x800c, 48
+    WorkSetConst 0x800c, ITEM_CARBOS
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_305:
+ItemBall_HumilauCity_HeartScale:
     ActorsPauseAll
-    WorkSetConst 0x800c, 93
+    WorkSetConst 0x800c, ITEM_HEART_SCALE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_306:
+ItemBall_AccumulaTown_RepeatBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 9
+    WorkSetConst 0x800c, ITEM_REPEAT_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_307:
+ItemBall_Route2_MaxRevive:
     ActorsPauseAll
-    WorkSetConst 0x800c, 29
+    WorkSetConst 0x800c, ITEM_MAX_REVIVE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_308:
+ItemBall_Route1_FullRestore:
     ActorsPauseAll
-    WorkSetConst 0x800c, 23
+    WorkSetConst 0x800c, ITEM_FULL_RESTORE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_309:
+ItemBall_Route1_PrismScale:
     ActorsPauseAll
-    WorkSetConst 0x800c, 537
+    WorkSetConst 0x800c, ITEM_PRISM_SCALE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_310:
+ItemBall_NuvemaTown3_KingsRock:
     ActorsPauseAll
-    WorkSetConst 0x800c, 221
+    WorkSetConst 0x800c, ITEM_KINGS_ROCK
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_311:
+ItemBall_Route17_BlueShard:
     ActorsPauseAll
-    WorkSetConst 0x800c, 73
+    WorkSetConst 0x800c, ITEM_BLUE_SHARD
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_312:
+ItemBall_Route17_DiveBall:
     ActorsPauseAll
-    WorkSetConst 0x800c, 7
+    WorkSetConst 0x800c, ITEM_DIVE_BALL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_313:
+ItemBall_Route17_PearlString:
     ActorsPauseAll
-    WorkSetConst 0x800c, 582
+    WorkSetConst 0x800c, ITEM_PEARL_STRING
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_314:
+ItemBall_Route18_Iron:
     ActorsPauseAll
-    WorkSetConst 0x800c, 47
+    WorkSetConst 0x800c, ITEM_IRON
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_315:
+ItemBall_Route18_StarPiece:
     ActorsPauseAll
-    WorkSetConst 0x800c, 91
+    WorkSetConst 0x800c, ITEM_STAR_PIECE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_316:
+ItemBall_Route18_Zinc:
     ActorsPauseAll
-    WorkSetConst 0x800c, 52
+    WorkSetConst 0x800c, ITEM_ZINC
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_317:
+ItemBall_Route18_TM19:
     ActorsPauseAll
-    WorkSetConst 0x800c, 346
+    WorkSetConst 0x800c, ITEM_TM19
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_318:
+ItemBall_Route18_PPMax:
     ActorsPauseAll
-    WorkSetConst 0x800c, 53
+    WorkSetConst 0x800c, ITEM_PP_MAX
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_319:
+ItemBall_RelicCastle2_TM39:
     ActorsPauseAll
-    WorkSetConst 0x800c, 366
+    WorkSetConst 0x800c, ITEM_TM39
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_320:
+ItemBall_ClayTunnel2_Nugget:
     ActorsPauseAll
-    WorkSetConst 0x800c, 92
+    WorkSetConst 0x800c, ITEM_NUGGET
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_321:
+ItemBall_ClayTunnel3_MetalCoat:
     ActorsPauseAll
-    WorkSetConst 0x800c, 233
+    WorkSetConst 0x800c, ITEM_METAL_COAT
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_322:
+ItemBall_ClayTunnel3_MaxRevive:
     ActorsPauseAll
-    WorkSetConst 0x800c, 29
+    WorkSetConst 0x800c, ITEM_MAX_REVIVE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_323:
+ItemBall_VictoryRoad23_DragonScale:
     ActorsPauseAll
-    WorkSetConst 0x800c, 235
+    WorkSetConst 0x800c, ITEM_DRAGON_SCALE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_324:
+ItemBall_Route19_Potion:
     ActorsPauseAll
-    WorkSetConst 0x800c, 17
+    WorkSetConst 0x800c, ITEM_POTION
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_325:
+ItemBall_AbyssalRuins5_FlamePlate:
     ActorsPauseAll
-    WorkSetConst 0x800c, 298
+    WorkSetConst 0x800c, ITEM_FLAME_PLATE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_326:
+ItemBall_AbyssalRuins5_ZapPlate:
     ActorsPauseAll
-    WorkSetConst 0x800c, 300
+    WorkSetConst 0x800c, ITEM_ZAP_PLATE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_327:
+ItemBall_AbyssalRuins5_MeadowPlate:
     ActorsPauseAll
-    WorkSetConst 0x800c, 301
+    WorkSetConst 0x800c, ITEM_MEADOW_PLATE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_328:
+ItemBall_AbyssalRuins5_RelicSilver:
     ActorsPauseAll
-    WorkSetConst 0x800c, 585
+    WorkSetConst 0x800c, ITEM_RELIC_SILVER
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_329:
+ItemBall_AbyssalRuins5_FistPlate:
     ActorsPauseAll
-    WorkSetConst 0x800c, 303
+    WorkSetConst 0x800c, ITEM_FIST_PLATE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_330:
+ItemBall_AbyssalRuins5_ToxicPlate:
     ActorsPauseAll
-    WorkSetConst 0x800c, 304
+    WorkSetConst 0x800c, ITEM_TOXIC_PLATE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_331:
+ItemBall_AbyssalRuins5_RelicVase:
     ActorsPauseAll
-    WorkSetConst 0x800c, 587
+    WorkSetConst 0x800c, ITEM_RELIC_VASE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_332:
+ItemBall_AbyssalRuins5_SkyPlate:
     ActorsPauseAll
-    WorkSetConst 0x800c, 306
+    WorkSetConst 0x800c, ITEM_SKY_PLATE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_333:
+ItemBall_AbyssalRuins5_MindPlate:
     ActorsPauseAll
-    WorkSetConst 0x800c, 307
+    WorkSetConst 0x800c, ITEM_MIND_PLATE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_334:
+ItemBall_AbyssalRuins5_InsectPlate:
     ActorsPauseAll
-    WorkSetConst 0x800c, 308
+    WorkSetConst 0x800c, ITEM_INSECT_PLATE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_335:
+ItemBall_AbyssalRuins5_StonePlate:
     ActorsPauseAll
-    WorkSetConst 0x800c, 309
+    WorkSetConst 0x800c, ITEM_STONE_PLATE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_336:
+ItemBall_AbyssalRuins5_IciclePlate:
     ActorsPauseAll
-    WorkSetConst 0x800c, 302
+    WorkSetConst 0x800c, ITEM_ICICLE_PLATE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_337:
+ItemBall_AbyssalRuins5_DreadPlate:
     ActorsPauseAll
-    WorkSetConst 0x800c, 312
+    WorkSetConst 0x800c, ITEM_DREAD_PLATE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_338:
+ItemBall_AbyssalRuins5_IronPlate:
     ActorsPauseAll
-    WorkSetConst 0x800c, 313
+    WorkSetConst 0x800c, ITEM_IRON_PLATE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_339:
+ItemBall_AbyssalRuins5_RelicCopper:
     ActorsPauseAll
-    WorkSetConst 0x800c, 584
+    WorkSetConst 0x800c, ITEM_RELIC_COPPER
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_340:
+ItemBall_AbyssalRuins5_RelicCopper2:
     ActorsPauseAll
-    WorkSetConst 0x800c, 584
+    WorkSetConst 0x800c, ITEM_RELIC_COPPER
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_341:
+ItemBall_AbyssalRuins5_RelicCopper3:
     ActorsPauseAll
-    WorkSetConst 0x800c, 584
+    WorkSetConst 0x800c, ITEM_RELIC_COPPER
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_342:
+ItemBall_AbyssalRuins5_RelicCopper4:
     ActorsPauseAll
-    WorkSetConst 0x800c, 584
+    WorkSetConst 0x800c, ITEM_RELIC_COPPER
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_343:
+ItemBall_AbyssalRuins5_RelicSilver2:
     ActorsPauseAll
-    WorkSetConst 0x800c, 585
+    WorkSetConst 0x800c, ITEM_RELIC_SILVER
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_344:
+ItemBall_AbyssalRuins5_RelicSilver3:
     ActorsPauseAll
-    WorkSetConst 0x800c, 585
+    WorkSetConst 0x800c, ITEM_RELIC_SILVER
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_345:
+ItemBall_AbyssalRuins5_EarthPlate:
     ActorsPauseAll
-    WorkSetConst 0x800c, 305
+    WorkSetConst 0x800c, ITEM_EARTH_PLATE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_346:
+ItemBall_AbyssalRuins5_SpookyPlate:
     ActorsPauseAll
-    WorkSetConst 0x800c, 310
+    WorkSetConst 0x800c, ITEM_SPOOKY_PLATE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_347:
+ItemBall_AbyssalRuins5_RelicGold:
     ActorsPauseAll
-    WorkSetConst 0x800c, 586
+    WorkSetConst 0x800c, ITEM_RELIC_GOLD
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_348:
+ItemBall_AbyssalRuins5_RelicGold2:
     ActorsPauseAll
-    WorkSetConst 0x800c, 586
+    WorkSetConst 0x800c, ITEM_RELIC_GOLD
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_349:
+ItemBall_AbyssalRuins5_RelicGold3:
     ActorsPauseAll
-    WorkSetConst 0x800c, 586
+    WorkSetConst 0x800c, ITEM_RELIC_GOLD
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_350:
+ItemBall_AbyssalRuins5_RelicStatue:
     ActorsPauseAll
-    WorkSetConst 0x800c, 589
+    WorkSetConst 0x800c, ITEM_RELIC_STATUE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_351:
+ItemBall_AbyssalRuins6_RelicCopper:
     ActorsPauseAll
-    WorkSetConst 0x800c, 584
+    WorkSetConst 0x800c, ITEM_RELIC_COPPER
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_352:
+ItemBall_AbyssalRuins6_RelicCopper2:
     ActorsPauseAll
-    WorkSetConst 0x800c, 584
+    WorkSetConst 0x800c, ITEM_RELIC_COPPER
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_353:
+ItemBall_AbyssalRuins6_RelicSilver:
     ActorsPauseAll
-    WorkSetConst 0x800c, 585
+    WorkSetConst 0x800c, ITEM_RELIC_SILVER
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_354:
+ItemBall_AbyssalRuins6_RelicSilver2:
     ActorsPauseAll
-    WorkSetConst 0x800c, 585
+    WorkSetConst 0x800c, ITEM_RELIC_SILVER
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_355:
+ItemBall_AbyssalRuins6_RelicGold:
     ActorsPauseAll
-    WorkSetConst 0x800c, 586
+    WorkSetConst 0x800c, ITEM_RELIC_GOLD
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_356:
+ItemBall_AbyssalRuins6_RelicGold2:
     ActorsPauseAll
-    WorkSetConst 0x800c, 586
+    WorkSetConst 0x800c, ITEM_RELIC_GOLD
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_357:
+ItemBall_AbyssalRuins6_RelicGold3:
     ActorsPauseAll
-    WorkSetConst 0x800c, 586
+    WorkSetConst 0x800c, ITEM_RELIC_GOLD
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_358:
+ItemBall_AbyssalRuins6_RelicVase:
     ActorsPauseAll
-    WorkSetConst 0x800c, 587
+    WorkSetConst 0x800c, ITEM_RELIC_VASE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_359:
+ItemBall_AbyssalRuins6_RelicBand:
     ActorsPauseAll
-    WorkSetConst 0x800c, 588
+    WorkSetConst 0x800c, ITEM_RELIC_BAND
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_360:
+ItemBall_AbyssalRuins6_RelicBand2:
     ActorsPauseAll
-    WorkSetConst 0x800c, 588
+    WorkSetConst 0x800c, ITEM_RELIC_BAND
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_361:
+ItemBall_AbyssalRuins6_RelicStatue:
     ActorsPauseAll
-    WorkSetConst 0x800c, 589
+    WorkSetConst 0x800c, ITEM_RELIC_STATUE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_362:
+ItemBall_AbyssalRuins7_RelicSilver:
     ActorsPauseAll
-    WorkSetConst 0x800c, 585
+    WorkSetConst 0x800c, ITEM_RELIC_SILVER
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_363:
+ItemBall_AbyssalRuins7_RelicGold:
     ActorsPauseAll
-    WorkSetConst 0x800c, 586
+    WorkSetConst 0x800c, ITEM_RELIC_GOLD
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_364:
+ItemBall_AbyssalRuins7_RelicVase:
     ActorsPauseAll
-    WorkSetConst 0x800c, 587
+    WorkSetConst 0x800c, ITEM_RELIC_VASE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_365:
+ItemBall_AbyssalRuins7_RelicVase2:
     ActorsPauseAll
-    WorkSetConst 0x800c, 587
+    WorkSetConst 0x800c, ITEM_RELIC_VASE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_366:
+ItemBall_AbyssalRuins7_RelicBand:
     ActorsPauseAll
-    WorkSetConst 0x800c, 588
+    WorkSetConst 0x800c, ITEM_RELIC_BAND
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_367:
+ItemBall_AbyssalRuins7_RelicBand2:
     ActorsPauseAll
-    WorkSetConst 0x800c, 588
+    WorkSetConst 0x800c, ITEM_RELIC_BAND
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_368:
+ItemBall_AbyssalRuins7_RelicBand3:
     ActorsPauseAll
-    WorkSetConst 0x800c, 588
+    WorkSetConst 0x800c, ITEM_RELIC_BAND
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_369:
+ItemBall_AbyssalRuins7_RelicStatue:
     ActorsPauseAll
-    WorkSetConst 0x800c, 589
+    WorkSetConst 0x800c, ITEM_RELIC_STATUE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_370:
+ItemBall_Unused_RelicCrown:
     ActorsPauseAll
-    WorkSetConst 0x800c, 590
+    WorkSetConst 0x800c, ITEM_RELIC_CROWN
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_371:
+ItemBall_Route22_PPUp:
     ActorsPauseAll
-    WorkSetConst 0x800c, 51
+    WorkSetConst 0x800c, ITEM_PP_UP
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_372:
+ItemBall_Route22_RedShard:
     ActorsPauseAll
-    WorkSetConst 0x800c, 72
+    WorkSetConst 0x800c, ITEM_RED_SHARD
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_373:
+ItemBall_Route23_GreenShard:
     ActorsPauseAll
-    WorkSetConst 0x800c, 75
+    WorkSetConst 0x800c, ITEM_GREEN_SHARD
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_374:
+ItemBall_Route13_BlueShard:
     ActorsPauseAll
-    WorkSetConst 0x800c, 73
+    WorkSetConst 0x800c, ITEM_BLUE_SHARD
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_375:
+ItemBall_Route12_YellowShard:
     ActorsPauseAll
-    WorkSetConst 0x800c, 74
+    WorkSetConst 0x800c, ITEM_YELLOW_SHARD
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_376:
+ItemBall_DriftveilCity7_TM63:
     ActorsPauseAll
-    WorkSetConst 0x800c, 390
+    WorkSetConst 0x800c, ITEM_TM63
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_377:
+ItemBall_ShoppingMall2_PokeDoll:
     ActorsPauseAll
-    WorkSetConst 0x800c, 63
+    WorkSetConst 0x800c, ITEM_POKE_DOLL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_378:
+ItemBall_P2Laboratory2_DubiousDisc:
     ActorsPauseAll
-    WorkSetConst 0x800c, 324
+    WorkSetConst 0x800c, ITEM_DUBIOUS_DISC
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_379:
+ItemBall_PlasmaFrigate_Revive:
     ActorsPauseAll
-    WorkSetConst 0x800c, 28
+    WorkSetConst 0x800c, ITEM_REVIVE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_380:
+ItemBall_PlasmaFrigate_TM67:
     ActorsPauseAll
-    WorkSetConst 0x800c, 394
+    WorkSetConst 0x800c, ITEM_TM67
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_381:
+ItemBall_DragonspiralTower6_GriseousOrb:
     ActorsPauseAll
-    WorkSetConst 0x800c, 112
+    WorkSetConst 0x800c, ITEM_GRISEOUS_ORB
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_382:
+ItemBall_DragonspiralTower6_LustrousOrb:
     ActorsPauseAll
-    WorkSetConst 0x800c, 136
+    WorkSetConst 0x800c, ITEM_LUSTROUS_ORB
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_383:
+ItemBall_ReversalMountain_EscapeRope:
     ActorsPauseAll
-    WorkSetConst 0x800c, 78
+    WorkSetConst 0x800c, ITEM_ESCAPE_ROPE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_384:
+ItemBall_RelicPassage_EscapeRope:
     ActorsPauseAll
-    WorkSetConst 0x800c, 78
+    WorkSetConst 0x800c, ITEM_ESCAPE_ROPE
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_385:
+ItemBall_Unused_PokeDoll:
     ActorsPauseAll
-    WorkSetConst 0x800c, 63
+    WorkSetConst 0x800c, ITEM_POKE_DOLL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_386:
+ItemBall_Unused_PokeDoll2:
     ActorsPauseAll
-    WorkSetConst 0x800c, 63
+    WorkSetConst 0x800c, ITEM_POKE_DOLL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_387:
+ItemBall_Unused_PokeDoll3:
     ActorsPauseAll
-    WorkSetConst 0x800c, 63
+    WorkSetConst 0x800c, ITEM_POKE_DOLL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_388:
+ItemBall_Unused_PokeDoll4:
     ActorsPauseAll
-    WorkSetConst 0x800c, 63
+    WorkSetConst 0x800c, ITEM_POKE_DOLL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_389:
+ItemBall_Unused_PokeDoll5:
     ActorsPauseAll
-    WorkSetConst 0x800c, 63
+    WorkSetConst 0x800c, ITEM_POKE_DOLL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_390:
+ItemBall_Unused_PokeDoll6:
     ActorsPauseAll
-    WorkSetConst 0x800c, 63
+    WorkSetConst 0x800c, ITEM_POKE_DOLL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_391:
+ItemBall_Unused_PokeDoll7:
     ActorsPauseAll
-    WorkSetConst 0x800c, 63
+    WorkSetConst 0x800c, ITEM_POKE_DOLL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_392:
+ItemBall_Unused_PokeDoll8:
     ActorsPauseAll
-    WorkSetConst 0x800c, 63
+    WorkSetConst 0x800c, ITEM_POKE_DOLL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_393:
+ItemBall_Unused_PokeDoll9:
     ActorsPauseAll
-    WorkSetConst 0x800c, 63
+    WorkSetConst 0x800c, ITEM_POKE_DOLL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_394:
+ItemBall_Unused_PokeDoll10:
     ActorsPauseAll
-    WorkSetConst 0x800c, 63
+    WorkSetConst 0x800c, ITEM_POKE_DOLL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_395:
+ItemBall_Unused_PokeDoll11:
     ActorsPauseAll
-    WorkSetConst 0x800c, 63
+    WorkSetConst 0x800c, ITEM_POKE_DOLL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_396:
+ItemBall_Unused_PokeDoll12:
     ActorsPauseAll
-    WorkSetConst 0x800c, 63
+    WorkSetConst 0x800c, ITEM_POKE_DOLL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_397:
+ItemBall_Unused_PokeDoll13:
     ActorsPauseAll
-    WorkSetConst 0x800c, 63
+    WorkSetConst 0x800c, ITEM_POKE_DOLL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_398:
+ItemBall_Unused_PokeDoll14:
     ActorsPauseAll
-    WorkSetConst 0x800c, 63
+    WorkSetConst 0x800c, ITEM_POKE_DOLL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_399:
+ItemBall_Unused_PokeDoll15:
     ActorsPauseAll
-    WorkSetConst 0x800c, 63
+    WorkSetConst 0x800c, ITEM_POKE_DOLL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_400:
+ItemBall_Unused_PokeDoll16:
     ActorsPauseAll
-    WorkSetConst 0x800c, 63
+    WorkSetConst 0x800c, ITEM_POKE_DOLL
     WorkSetConst 0x800d, 1
-    VMCall Script_401
+    VMCall ItemBall_PickUp
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_401:
+ItemBall_PickUp:
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     SEPlay SEQ_SE_MESSAGE

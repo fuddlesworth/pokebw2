@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/chargestone_cave.h"
 
-    ScriptEntry Script_1
+    ScriptEntry ChargestoneCave_Sign_ChargestoneCave
     ScriptEntriesEnd
 
-Script_1:
+ChargestoneCave_Sign_ChargestoneCave:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE

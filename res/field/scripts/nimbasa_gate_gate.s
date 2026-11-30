@@ -1,19 +1,19 @@
 #include "asm/field_script.inc"
 #include "text/script/nimbasa_gate_gate.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry NimbasaGateGate_Bg_ViewBoard
+    ScriptEntry NimbasaGateGate_Npc_Receptionist
+    ScriptEntry NimbasaGateGate_Npc_PokemonRangerM
     ScriptEntriesEnd
 
-Script_1:
+NimbasaGateGate_Bg_ViewBoard:
     ActorsPauseAll
     GimmickGateViewBoard 36
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+NimbasaGateGate_Npc_Receptionist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -25,7 +25,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NimbasaGateGate_Npc_PokemonRangerM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

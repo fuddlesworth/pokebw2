@@ -292,7 +292,7 @@
             "model": "OBJ_CODE_110",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x04ba",
+            "flag": "EVENT_FLAG_ITEM_BALL_LENTIMAS_TOWN_FIRE_STONE",
             "script": 7110,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],

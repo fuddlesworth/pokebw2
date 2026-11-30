@@ -1,19 +1,19 @@
 #include "asm/field_script.inc"
 #include "text/script/chargestone_cave_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry ChargestoneCave2_Init_SetFlag
+    ScriptEntry ChargestoneCave2_Init_SetPosition
+    ScriptEntry ChargestoneCave2_Trigger_BiancaMeet
+    ScriptEntry ChargestoneCave2_Trigger_BiancaLeave
+    ScriptEntry ChargestoneCave2_Npc_BiancaBridge
+    ScriptEntry ChargestoneCave2_Npc_Worker
+    ScriptEntry ChargestoneCave2_Npc_LadyFunfestMission
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+ChargestoneCave2_Init_SetFlag:
     VMStackPush EVENT_WORK_0x40d2
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -41,7 +41,7 @@ L_0070:
 L_0089:
     VMHalt
 
-Script_2:
+ChargestoneCave2_Init_SetPosition:
     VMStackPush EVENT_WORK_0x40d2
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -51,7 +51,7 @@ Script_2:
 L_00AA:
     VMHalt
 
-Script_3:
+ChargestoneCave2_Trigger_BiancaMeet:
     ActorsPauseAll
     ActorCommandExec 13, Movement_0270
     ActorCommandWait
@@ -115,7 +115,7 @@ L_01BF:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+ChargestoneCave2_Trigger_BiancaLeave:
     ActorsPauseAll
     // "[f000]븉\u0001\u0001Chargestone Cave--\nI really like it here.[f000]븁\u0000\nFormulas express the\nforces behind electricity,[f000]븀\u0000\nits connection to Pokémon,[f000]븀\u0000\nand humans and Pokémon themselves.[f000]븁\u0000\nThis--this is my ideal place.[f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, ChargestoneCave2_Text_ChargestoneCaveReallyLike, 11, 0, 0
@@ -131,7 +131,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+ChargestoneCave2_Npc_BiancaBridge:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -143,7 +143,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+ChargestoneCave2_Npc_Worker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -182,7 +182,7 @@ Movement_0270:
     Move 75, 1
     MoveEnd
 
-Script_7:
+ChargestoneCave2_Npc_LadyFunfestMission:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0990
     VMStackPushConst 0

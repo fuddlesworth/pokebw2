@@ -1,16 +1,16 @@
 #include "asm/field_script.inc"
 #include "text/script/hidden_grotto.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry HiddenGrotto_Event_WildBattle
+    ScriptEntry HiddenGrotto_Event_Leave
+    ScriptEntry HiddenGrotto_Bg_Examine
+    ScriptEntry HiddenGrotto_Init_CreateEvents
+    ScriptEntry HiddenGrotto_Trigger_WarpOut
+    ScriptEntry HiddenGrotto_Event_HiddenPokemonFound
+    ScriptEntry HiddenGrotto_Init_SetPosition
     ScriptEntriesEnd
 
-Script_1:
+HiddenGrotto_Event_WildBattle:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -81,7 +81,7 @@ L_010F:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+HiddenGrotto_Event_Leave:
     ActorsPauseAll
     WorkSetConst 0x8026, 0
     HiddenHollowGetParam 4, 0x8026
@@ -99,7 +99,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+HiddenGrotto_Bg_Examine:
     ActorsPauseAll
     WorkSetConst 0x8027, 0
     HiddenHollowGetParam 5, 0x8027
@@ -119,12 +119,12 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+HiddenGrotto_Init_CreateEvents:
     HiddenHollowCreateEvents
     VMCall L_01DD
     VMHalt
 
-Script_7:
+HiddenGrotto_Init_SetPosition:
     VMCall L_01DD
     VMHalt
 
@@ -141,7 +141,7 @@ L_0206:
     WorkSetConst 0x8028, 0
     VMReturn
 
-Script_5:
+HiddenGrotto_Trigger_WarpOut:
     ActorsPauseAll
     ActorCommandExec 255, Movement_0230
     ActorCommandWait
@@ -161,7 +161,7 @@ Movement_0230:
     Move 1, 1
     MoveEnd
 
-Script_6:
+HiddenGrotto_Event_HiddenPokemonFound:
     ActorsPauseAll
     FlagSet EVENT_FLAG_0x0a51
     JoinAvenueRecordActivity 27

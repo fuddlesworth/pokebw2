@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/global_10445.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry Loblolly_Global_Designer
+    ScriptEntry Loblolly_Global_DesignFriend
     ScriptEntriesEnd
 
-Script_1:
+Loblolly_Global_Designer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -65,7 +65,7 @@ L_00E8:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Loblolly_Global_DesignFriend:
     WorkSetConst 0x8020, 0
     WifiListOperation 2, 0, 0, 0x8010
     VMStackPush 0x8010

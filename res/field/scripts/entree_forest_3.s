@@ -1,7 +1,7 @@
 #include "asm/field_script.inc"
 
-    ScriptEntry Script_1
+    ScriptEntry EntreeForest3_Event_Empty
     ScriptEntriesEnd
 
-Script_1:
+EntreeForest3_Event_Empty:
     VMHalt

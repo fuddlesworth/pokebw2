@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/global_10530.h"
 
-    ScriptEntry Script_1
+    ScriptEntry Television_Global_ChooseChannel
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+Television_Global_ChooseChannel:
     ActorsPauseAll
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8024, 0

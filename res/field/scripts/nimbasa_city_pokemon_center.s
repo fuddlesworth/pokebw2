@@ -3,14 +3,14 @@
 
 // Script plugin 13, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry NimbasaCityPokemonCenter_Npc_Nurse
+    ScriptEntry NimbasaCityPokemonCenter_Npc_Nurse_2
+    ScriptEntry NimbasaCityPokemonCenter_Npc_Gentleman
+    ScriptEntry NimbasaCityPokemonCenter_Npc_Lady
+    ScriptEntry NimbasaCityPokemonCenter_Npc_PokemonCry
     ScriptEntriesEnd
 
-Script_1:
+NimbasaCityPokemonCenter_Npc_Nurse:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -25,7 +25,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+NimbasaCityPokemonCenter_Npc_Nurse_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -40,7 +40,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NimbasaCityPokemonCenter_Npc_Gentleman:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -68,7 +68,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+NimbasaCityPokemonCenter_Npc_Lady:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -80,7 +80,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+NimbasaCityPokemonCenter_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

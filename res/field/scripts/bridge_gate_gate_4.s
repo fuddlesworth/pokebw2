@@ -1,19 +1,19 @@
 #include "asm/field_script.inc"
 #include "text/script/bridge_gate_gate_4.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry BridgeGateGate4_Bg_GateBoard
+    ScriptEntry BridgeGateGate4_Npc_GateAttendant
+    ScriptEntry BridgeGateGate4_Npc_BackersM
     ScriptEntriesEnd
 
-Script_1:
+BridgeGateGate4_Bg_GateBoard:
     ActorsPauseAll
     GimmickGateViewBoard 36
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+BridgeGateGate4_Npc_GateAttendant:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -25,7 +25,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+BridgeGateGate4_Npc_BackersM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

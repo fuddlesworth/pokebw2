@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/nimbasa_city_14.h"
 
-    ScriptEntry Script_1
+    ScriptEntry NimbasaCity14_Npc_AceTrainerF
     ScriptEntriesEnd
 
-Script_1:
+NimbasaCity14_Npc_AceTrainerF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

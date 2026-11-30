@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/nacrene_city_8.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry NacreneCity8_Npc_PokefanM
+    ScriptEntry NacreneCity8_Npc_Youngster
+    ScriptEntry NacreneCity8_Npc_Nurse
     ScriptEntriesEnd
 
-Script_1:
+NacreneCity8_Npc_PokefanM:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     Random EVENT_WORK_0x400b, 5
@@ -22,7 +22,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+NacreneCity8_Npc_Youngster:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -34,7 +34,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NacreneCity8_Npc_Nurse:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

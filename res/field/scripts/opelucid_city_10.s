@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/opelucid_city_10.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry OpelucidCity10_Npc_IdealsOrTruth
+    ScriptEntry OpelucidCity10_Npc_BackersF
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_1:
+OpelucidCity10_Npc_IdealsOrTruth:
     ActorsPauseAll
     GameGetVersion 0x8020
     VMStackPush 0x8020
@@ -34,7 +34,7 @@ L_0057:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+OpelucidCity10_Npc_BackersF:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001

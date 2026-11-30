@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/route_18_2.h"
 
-    ScriptEntry Script_1
+    ScriptEntry Route18_2_Npc_AceTrainerFHeal
     ScriptEntriesEnd
 
-Script_1:
+Route18_2_Npc_AceTrainerFHeal:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

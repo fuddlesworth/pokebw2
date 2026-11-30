@@ -3,16 +3,16 @@
 
 // Script plugin 8, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry JoinAvenue2_Init_PlaceShops
+    ScriptEntry JoinAvenue2_Npc_Receptionist
+    ScriptEntry JoinAvenue2_Init_ShopOwnerThanks
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
 
-Script_1:
+JoinAvenue2_Init_PlaceShops:
     VMStackPush EVENT_WORK_0x413a
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -89,7 +89,7 @@ L_014F:
     WorkSetConst 0x8024, 0
     VMHalt
 
-Script_2:
+JoinAvenue2_Npc_Receptionist:
     ActorsPauseAll
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8026, 0
@@ -417,7 +417,7 @@ L_0655:
     WorkSetConst 0x8027, 0
     VMReturn
 
-Script_3:
+JoinAvenue2_Init_ShopOwnerThanks:
     ActorsPauseAll
     GetOwnValue 20, 0x8020
     WorkCmpConst 0x8020, 1

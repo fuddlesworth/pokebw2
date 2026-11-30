@@ -1,21 +1,21 @@
 #include "asm/field_script.inc"
 #include "text/script/bridge_gate_gate_5.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry BridgeGateGate5_Bg_GateBoard
+    ScriptEntry BridgeGateGate5_Npc_PersonSorry
+    ScriptEntry BridgeGateGate5_Npc_Artist
+    ScriptEntry BridgeGateGate5_Npc_Lass
+    ScriptEntry BridgeGateGate5_Npc_PokemonCryChichino
     ScriptEntriesEnd
 
-Script_1:
+BridgeGateGate5_Bg_GateBoard:
     ActorsPauseAll
     GimmickGateViewBoard 36
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+BridgeGateGate5_Npc_PersonSorry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -27,7 +27,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+BridgeGateGate5_Npc_Artist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -39,7 +39,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+BridgeGateGate5_Npc_Lass:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -51,7 +51,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+BridgeGateGate5_Npc_PokemonCryChichino:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

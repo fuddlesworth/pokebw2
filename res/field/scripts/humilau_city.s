@@ -3,32 +3,32 @@
 
 // Script plugin 15, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
-    ScriptEntry Script_19
-    ScriptEntry Script_20
+    ScriptEntry HumilauCity_Init_Flags
+    ScriptEntry HumilauCity_Init_Actors
+    ScriptEntry HumilauCity_Trigger_DnaSplicers
+    ScriptEntry HumilauCity_Init_MarlonTalk
+    ScriptEntry HumilauCity_Npc_DnaSplicers
+    ScriptEntry HumilauCity_Npc_Lady
+    ScriptEntry HumilauCity_Npc_RichBoy
+    ScriptEntry HumilauCity_Npc_RichBoyFunfest
+    ScriptEntry HumilauCity_Trigger_Marlon
+    ScriptEntry HumilauCity_Trigger_FaceBoard
+    ScriptEntry HumilauCity_Npc_LadyClothes
+    ScriptEntry HumilauCity_Npc_GymLeaderFan
+    ScriptEntry HumilauCity_Npc_SwimmerWaves
+    ScriptEntry HumilauCity_Npc_SwimmerSeasideCave
+    ScriptEntry HumilauCity_Npc_BlackBelt
+    ScriptEntry HumilauCity_Sign_Town
+    ScriptEntry HumilauCity_Sign_MarineTube
+    ScriptEntry HumilauCity_Sign_Gym
+    ScriptEntry HumilauCity_Npc_ArtistFunfest
+    ScriptEntry HumilauCity_Npc_Backers
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+HumilauCity_Init_Flags:
     VMStackPushFlag EVENT_FLAG_DAILY_0x0adc
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -38,7 +38,7 @@ Script_1:
 L_007D:
     VMHalt
 
-Script_2:
+HumilauCity_Init_Actors:
     VMStackPush EVENT_WORK_0x40df
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -78,7 +78,7 @@ L_00F4:
 L_010F:
     VMHalt
 
-Script_3:
+HumilauCity_Trigger_DnaSplicers:
     ActorsPauseAll
     PlayerGetDirection 0x8020
     ActorCommandExec 0, Movement_0780
@@ -100,7 +100,7 @@ L_013A:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+HumilauCity_Trigger_Marlon:
     ActorsPauseAll
     ActorNew 792, 100, 1, 251, 230, 0
     ShowSplash 791, 65531, 151
@@ -166,7 +166,7 @@ Movement_0240:
     Move 13, 8
     MoveEnd
 
-Script_4:
+HumilauCity_Init_MarlonTalk:
     ActorsPauseAll
     ActorCommandExec 0, Movement_0780
     ActorCommandWait
@@ -239,7 +239,7 @@ Movement_0388:
     Move 35, 1
     MoveEnd
 
-Script_5:
+HumilauCity_Npc_DnaSplicers:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40de
     VMStackPushConst 1
@@ -269,7 +269,7 @@ L_03E5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+HumilauCity_Npc_Lady:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -281,7 +281,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+HumilauCity_Npc_RichBoy:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -300,7 +300,7 @@ L_0434:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+HumilauCity_Npc_RichBoyFunfest:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0993
     VMStackPushConst 0
@@ -334,7 +334,7 @@ L_0496:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+HumilauCity_Trigger_FaceBoard:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     PlayerGetDirection 0x8020
@@ -489,7 +489,7 @@ L_070A:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+HumilauCity_Sign_Town:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -500,7 +500,7 @@ Script_16:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+HumilauCity_Sign_MarineTube:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -511,7 +511,7 @@ Script_17:
     ActorsUnpauseAll
     VMHalt
 
-Script_18:
+HumilauCity_Sign_Gym:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -590,7 +590,7 @@ Movement_0804:
     Move 14, 9
     MoveEnd
 
-Script_11:
+HumilauCity_Npc_LadyClothes:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -602,7 +602,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+HumilauCity_Npc_GymLeaderFan:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -614,7 +614,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+HumilauCity_Npc_SwimmerWaves:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -626,7 +626,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+HumilauCity_Npc_SwimmerSeasideCave:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -638,7 +638,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+HumilauCity_Npc_BlackBelt:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -650,7 +650,7 @@ Script_15:
     ActorsUnpauseAll
     VMHalt
 
-Script_20:
+HumilauCity_Npc_Backers:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -662,7 +662,7 @@ Script_20:
     ActorsUnpauseAll
     VMHalt
 
-Script_19:
+HumilauCity_Npc_ArtistFunfest:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0996
     VMStackPushConst 0

@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/route_15_2.h"
 
-    ScriptEntry Script_1
+    ScriptEntry Route15_2_Npc_ScientistDittoTrade
     ScriptEntriesEnd
 
-Script_1:
+Route15_2_Npc_ScientistDittoTrade:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0103
     VMStackPushConst 1

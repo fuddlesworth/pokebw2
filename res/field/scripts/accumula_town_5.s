@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/accumula_town_5.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry AccumulaTown5_Npc_PersonChat
+    ScriptEntry AccumulaTown5_Npc_PokedexFullWeak
+    ScriptEntry AccumulaTown5_Npc_MomentLillipupEvolved
+    ScriptEntry AccumulaTown5_Npc_PokemonCryWooUff
     ScriptEntriesEnd
 
-Script_1:
+AccumulaTown5_Npc_PersonChat:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -35,7 +35,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+AccumulaTown5_Npc_PokedexFullWeak:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -47,7 +47,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+AccumulaTown5_Npc_MomentLillipupEvolved:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -59,7 +59,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+AccumulaTown5_Npc_PokemonCryWooUff:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

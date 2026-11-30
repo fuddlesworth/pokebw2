@@ -1,37 +1,37 @@
 #include "asm/field_script.inc"
 #include "text/script/driftveil_city_gym.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
-    ScriptEntry Script_19
-    ScriptEntry Script_20
-    ScriptEntry Script_21
-    ScriptEntry Script_22
-    ScriptEntry Script_23
-    ScriptEntry Script_24
+    ScriptEntry DriftveilCityGym_Npc_LeaderClay
+    ScriptEntry DriftveilCityGym_Event_FreightSetup
+    ScriptEntry DriftveilCityGym_Npc_Guide
+    ScriptEntry DriftveilCityGym_Bg_ElevatorSwitchA
+    ScriptEntry DriftveilCityGym_Bg_ElevatorSwitchB
+    ScriptEntry DriftveilCityGym_Bg_ElevatorSwitchC
+    ScriptEntry DriftveilCityGym_Bg_ElevatorSwitchD
+    ScriptEntry DriftveilCityGym_Bg_ElevatorSwitchToLift
+    ScriptEntry DriftveilCityGym_Init_Setup
+    ScriptEntry DriftveilCityGym_Init_SetPosition
+    ScriptEntry DriftveilCityGym_Npc_WorkerNoel
+    ScriptEntry DriftveilCityGym_Npc_WorkerTavarius
+    ScriptEntry DriftveilCityGym_Npc_WorkerTibor
+    ScriptEntry DriftveilCityGym_Npc_WorkerNiel
+    ScriptEntry DriftveilCityGym_Npc_WorkerPasqual
+    ScriptEntry DriftveilCityGym_Npc_WorkerMaynard
+    ScriptEntry DriftveilCityGym_Npc_WorkerFriedrich
+    ScriptEntry DriftveilCityGym_Trigger_WorkerNoel
+    ScriptEntry DriftveilCityGym_Trigger_WorkerTavarius
+    ScriptEntry DriftveilCityGym_Trigger_WorkerTibor
+    ScriptEntry DriftveilCityGym_Trigger_WorkerNiel
+    ScriptEntry DriftveilCityGym_Trigger_WorkerPasqual
+    ScriptEntry DriftveilCityGym_Trigger_WorkerMaynard
+    ScriptEntry DriftveilCityGym_Trigger_WorkerFriedrich
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_9:
+DriftveilCityGym_Init_Setup:
     VMHalt
 
-Script_10:
+DriftveilCityGym_Init_SetPosition:
     TrainerCardHasBadge 0x8008, 4
     VMStackPush 0x8008
     VMStackPushConst 1
@@ -47,7 +47,7 @@ Script_10:
 L_00AE:
     VMHalt
 
-Script_2:
+DriftveilCityGym_Event_FreightSetup:
     ActorsPauseAll
     DriftveilGymPrepareFreight
     FadeInBlack
@@ -57,7 +57,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+DriftveilCityGym_Npc_LeaderClay:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -224,7 +224,7 @@ L_0322:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+DriftveilCityGym_Npc_Guide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -274,7 +274,7 @@ L_03C2:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+DriftveilCityGym_Bg_ElevatorSwitchA:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     VMCall L_04B0
@@ -290,7 +290,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+DriftveilCityGym_Bg_ElevatorSwitchB:
     ActorsPauseAll
     WorkSetConst 0x8020, 1
     VMCall L_04B0
@@ -306,7 +306,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+DriftveilCityGym_Bg_ElevatorSwitchC:
     ActorsPauseAll
     WorkSetConst 0x8020, 2
     VMCall L_04B0
@@ -322,7 +322,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+DriftveilCityGym_Bg_ElevatorSwitchD:
     ActorsPauseAll
     WorkSetConst 0x8020, 3
     VMCall L_04B0
@@ -435,7 +435,7 @@ L_0656:
     EvCameraEnd
     VMReturn
 
-Script_8:
+DriftveilCityGym_Bg_ElevatorSwitchToLift:
     ActorsPauseAll
     WordSetPlayerName 0
     SEPlay SEQ_SE_FLD_61
@@ -536,7 +536,7 @@ Movement_0744:
     Move 189, 1
     MoveEnd
 
-Script_11:
+DriftveilCityGym_Npc_WorkerNoel:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40b9
     VMStackPushConst 0
@@ -583,7 +583,7 @@ L_07D8:
     ActorsUnpauseAll
     VMHalt
 
-Script_18:
+DriftveilCityGym_Trigger_WorkerNoel:
     ActorsPauseAll
     ActorCommandExec 6, Movement_0744
     TrainerBGMPlayPush TRAINER_WORKER_NOEL
@@ -660,7 +660,7 @@ L_08CF:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+DriftveilCityGym_Npc_WorkerTavarius:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40ba
     VMStackPushConst 0
@@ -707,7 +707,7 @@ L_0983:
     ActorsUnpauseAll
     VMHalt
 
-Script_19:
+DriftveilCityGym_Trigger_WorkerTavarius:
     ActorsPauseAll
     ActorCommandExec 1, Movement_0744
     TrainerBGMPlayPush TRAINER_WORKER_TAVARIUS
@@ -757,7 +757,7 @@ L_0A17:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+DriftveilCityGym_Npc_WorkerTibor:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40bb
     VMStackPushConst 0
@@ -804,7 +804,7 @@ L_0ACB:
     ActorsUnpauseAll
     VMHalt
 
-Script_20:
+DriftveilCityGym_Trigger_WorkerTibor:
     ActorsPauseAll
     ActorCommandExec 2, Movement_0744
     TrainerBGMPlayPush TRAINER_WORKER_TIBOR
@@ -836,7 +836,7 @@ L_0B22:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+DriftveilCityGym_Npc_WorkerNiel:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40bc
     VMStackPushConst 0
@@ -883,7 +883,7 @@ L_0BCA:
     ActorsUnpauseAll
     VMHalt
 
-Script_21:
+DriftveilCityGym_Trigger_WorkerNiel:
     ActorsPauseAll
     ActorCommandExec 3, Movement_0744
     TrainerBGMPlayPush TRAINER_WORKER_NIEL
@@ -915,7 +915,7 @@ L_0C21:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+DriftveilCityGym_Npc_WorkerPasqual:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40bd
     VMStackPushConst 0
@@ -962,7 +962,7 @@ L_0CC9:
     ActorsUnpauseAll
     VMHalt
 
-Script_22:
+DriftveilCityGym_Trigger_WorkerPasqual:
     ActorsPauseAll
     ActorCommandExec 4, Movement_0744
     TrainerBGMPlayPush TRAINER_WORKER_PASQUAL
@@ -994,7 +994,7 @@ L_0D20:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+DriftveilCityGym_Npc_WorkerMaynard:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40be
     VMStackPushConst 0
@@ -1041,7 +1041,7 @@ L_0DC8:
     ActorsUnpauseAll
     VMHalt
 
-Script_23:
+DriftveilCityGym_Trigger_WorkerMaynard:
     ActorsPauseAll
     ActorCommandExec 5, Movement_0744
     TrainerBGMPlayPush TRAINER_WORKER_MAYNARD
@@ -1073,7 +1073,7 @@ L_0E1F:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+DriftveilCityGym_Npc_WorkerFriedrich:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40bf
     VMStackPushConst 0
@@ -1120,7 +1120,7 @@ L_0EC7:
     ActorsUnpauseAll
     VMHalt
 
-Script_24:
+DriftveilCityGym_Trigger_WorkerFriedrich:
     ActorsPauseAll
     ActorCommandExec 8, Movement_0744
     TrainerBGMPlayPush TRAINER_WORKER_FRIEDRICH

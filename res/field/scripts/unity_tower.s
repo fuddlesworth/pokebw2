@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/unity_tower.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry UnityTower_Event_FadeIn
+    ScriptEntry UnityTower_Npc_ShipAttendant
     ScriptEntriesEnd
 
-Script_1:
+UnityTower_Event_FadeIn:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait
@@ -21,7 +21,7 @@ Movement_0024:
     Move 14, 3
     MoveEnd
 
-Script_2:
+UnityTower_Npc_ShipAttendant:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

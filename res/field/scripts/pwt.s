@@ -1,24 +1,24 @@
 #include "asm/field_script.inc"
 #include "text/script/pwt.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
+    ScriptEntry PWT_Trigger_ClayBuilding
+    ScriptEntry PWT_Init_CherenColressScene
+    ScriptEntry PWT_Event_ShadowTriadChase
+    ScriptEntry PWT_Npc_Colress
+    ScriptEntry PWT_Init_SetNpcPosition
+    ScriptEntry PWT_Init_SetPosition
+    ScriptEntry PWT_Npc_Worker
+    ScriptEntry PWT_Npc_BackersFPledge
+    ScriptEntry PWT_Npc_Model29Husband
+    ScriptEntry PWT_Npc_Roughneck
+    ScriptEntry PWT_Npc_VeteranFrontier
+    ScriptEntry PWT_Npc_BattleGirl
+    ScriptEntry PWT_Npc_Smasher
+    ScriptEntry PWT_Npc_HiddenPowerGuide
+    ScriptEntry PWT_Npc_BackpackerF
+    ScriptEntry PWT_Npc_WorkerCave
+    ScriptEntry PWT_Init_Empty
+    ScriptEntry PWT_Sign_Tournament
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -38,7 +38,7 @@ L_005C:
 L_0089:
     VMReturn
 
-Script_5:
+PWT_Init_SetNpcPosition:
     VMCall L_005C
     VMStackPush EVENT_WORK_0x40c6
     VMStackPushConst 3
@@ -49,11 +49,11 @@ Script_5:
 L_00B0:
     VMHalt
 
-Script_17:
+PWT_Init_Empty:
     VMCall L_005C
     VMHalt
 
-Script_6:
+PWT_Init_SetPosition:
     VMStackPush EVENT_WORK_0x40c6
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -72,7 +72,7 @@ L_00DF:
 L_010A:
     VMHalt
 
-Script_1:
+PWT_Trigger_ClayBuilding:
     ActorsPauseAll
     PlayerGetGPosition 0x8021, 0x8022
     VMStackPush 0x8022
@@ -182,7 +182,7 @@ Movement_0294:
     Move 12, 2
     MoveEnd
 
-Script_2:
+PWT_Init_CherenColressScene:
     ActorsPauseAll
     FlagReset EVENT_FLAG_0x02c7
     FlagReset EVENT_FLAG_0x02c8
@@ -323,7 +323,7 @@ Movement_04E4:
     Move 13, 2
     MoveEnd
 
-Script_3:
+PWT_Event_ShadowTriadChase:
     ActorsPauseAll
     ActorCommandExec 6, Movement_05A8
     ActorCommandWait
@@ -376,7 +376,7 @@ Movement_05BC:
     Move 33, 1
     MoveEnd
 
-Script_4:
+PWT_Npc_Colress:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -388,7 +388,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+PWT_Npc_Worker:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -416,7 +416,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+PWT_Npc_BackersFPledge:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -428,7 +428,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+PWT_Npc_Model29Husband:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -440,7 +440,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+PWT_Npc_Roughneck:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -452,7 +452,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+PWT_Npc_VeteranFrontier:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -464,7 +464,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+PWT_Npc_BattleGirl:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -476,7 +476,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+PWT_Npc_Smasher:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -488,7 +488,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+PWT_Npc_BackpackerF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -500,7 +500,7 @@ Script_15:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+PWT_Npc_WorkerCave:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -512,7 +512,7 @@ Script_16:
     ActorsUnpauseAll
     VMHalt
 
-Script_18:
+PWT_Sign_Tournament:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -523,7 +523,7 @@ Script_18:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+PWT_Npc_HiddenPowerGuide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

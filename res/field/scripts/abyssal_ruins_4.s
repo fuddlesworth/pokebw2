@@ -2,12 +2,12 @@
 
 // Script plugin 5, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry AbyssalRuins4_Init_UnderwaterTownMap
+    ScriptEntry AbyssalRuins4_Init_UnderwaterEffect
+    ScriptEntry AbyssalRuins4_Trigger_Dive
     ScriptEntriesEnd
 
-Script_1:
+AbyssalRuins4_Init_UnderwaterTownMap:
     StartUnderwaterEffect
     VMStackPushFlag EVENT_FLAG_TOWN_MAP_ABYSSAL_RUINS
     VMStackPushConst 0
@@ -18,11 +18,11 @@ Script_1:
 L_0027:
     VMHalt
 
-Script_2:
+AbyssalRuins4_Init_UnderwaterEffect:
     StartUnderwaterEffect
     VMHalt
 
-Script_3:
+AbyssalRuins4_Trigger_Dive:
     ActorsPauseAll
     ActorCommandExec 255, Movement_0050
     ActorCommandWait

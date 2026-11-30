@@ -1,18 +1,18 @@
 #include "asm/field_script.inc"
 #include "text/script/nacrene_city_10.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
+    ScriptEntry NacreneCity10_Init_WeekDay
+    ScriptEntry NacreneCity10_Npc_Waitress
+    ScriptEntry NacreneCity10_Npc_WorkerHanky
+    ScriptEntry NacreneCity10_Npc_PokemonCry
+    ScriptEntry NacreneCity10_Npc_Man
+    ScriptEntry NacreneCity10_Npc_BackersM
+    ScriptEntry NacreneCity10_Npc_Woman
+    ScriptEntry NacreneCity10_Npc_NurseryAide
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_1:
+NacreneCity10_Init_WeekDay:
     RTCGetWeekDay 0x8020
     WorkCmpConst 0x8020, 0
     VMJumpIf CMP_EQ, L_003F
@@ -86,7 +86,7 @@ L_011D:
 L_012F:
     VMHalt
 
-Script_2:
+NacreneCity10_Npc_Waitress:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_DAILY_0x0aaf
     VMStackPushConst 1
@@ -154,7 +154,7 @@ L_021A:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NacreneCity10_Npc_WorkerHanky:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -416,7 +416,7 @@ L_0584:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+NacreneCity10_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -536,7 +536,7 @@ L_070B:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+NacreneCity10_Npc_Man:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -548,7 +548,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+NacreneCity10_Npc_BackersM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -560,7 +560,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+NacreneCity10_Npc_Woman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -572,7 +572,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+NacreneCity10_Npc_NurseryAide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

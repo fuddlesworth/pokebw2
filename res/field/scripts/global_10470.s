@@ -1,20 +1,20 @@
 #include "asm/field_script.inc"
 #include "text/script/global_10470.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
+    ScriptEntry AbyssalRuins_Global_Empty
+    ScriptEntry AbyssalRuins_Global_ClickSound
+    ScriptEntry AbyssalRuins_Global_DullSoundFar
+    ScriptEntry AbyssalRuins_Global_DullSoundEcho
+    ScriptEntry AbyssalRuins_Global_DullSoundClose
+    ScriptEntry AbyssalRuins_Global_TorrentWater
+    ScriptEntry AbyssalRuins_Global_WallMovedA
+    ScriptEntry AbyssalRuins_Global_WallMovedB
     ScriptEntriesEnd
 
-Script_1:
+AbyssalRuins_Global_Empty:
     VMHalt
 
-Script_2:
+AbyssalRuins_Global_ClickSound:
     ActorsPauseAll
     SEPlay SEQ_SE_FLD_68
     SEWait
@@ -33,7 +33,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+AbyssalRuins_Global_DullSoundFar:
     ActorsPauseAll
     SEPlay SEQ_SE_FLD_153
     SEWait
@@ -45,7 +45,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+AbyssalRuins_Global_DullSoundEcho:
     ActorsPauseAll
     SEPlay SEQ_SE_FLD_154
     EvCameraShake 5, 0, 3, 8, 1, 0, 1, 5
@@ -58,7 +58,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+AbyssalRuins_Global_DullSoundClose:
     ActorsPauseAll
     SEPlay SEQ_SE_FLD_155
     EvCameraShake 8, 0, 3, 15, 1, 0, 1, 5
@@ -71,7 +71,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+AbyssalRuins_Global_TorrentWater:
     ActorsPauseAll
     // "It's a torrent of water!"
     InfoMessage Global10470_Text_ItsTorrentWater, 2
@@ -90,7 +90,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+AbyssalRuins_Global_WallMovedA:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x00d7
     VMStackPushConst 0
@@ -114,7 +114,7 @@ L_016F:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+AbyssalRuins_Global_WallMovedB:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x00d6
     VMStackPushConst 0

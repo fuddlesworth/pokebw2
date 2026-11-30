@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/twist_mountain_5.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry TwistMountain5_Npc_ItemFinder
+    ScriptEntry TwistMountain5_Init_SeasonFlags
+    ScriptEntry TwistMountain5_Npc_MedalWorker
     ScriptEntriesEnd
 
-Script_2:
+TwistMountain5_Init_SeasonFlags:
     FlagSet EVENT_FLAG_0x02b2
     WorkSetConst 0x8020, 0
     RTCGetSeason 0x8020
@@ -20,7 +20,7 @@ L_0033:
     WorkSetConst 0x8020, 0
     VMHalt
 
-Script_1:
+TwistMountain5_Npc_ItemFinder:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 0
@@ -162,7 +162,7 @@ L_024B:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+TwistMountain5_Npc_MedalWorker:
     ActorsPauseAll
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0

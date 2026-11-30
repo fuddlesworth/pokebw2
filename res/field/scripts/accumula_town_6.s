@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/accumula_town_6.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry AccumulaTown6_Npc_TrainersRaisePokemon
+    ScriptEntry AccumulaTown6_Npc_PokefanF
+    ScriptEntry AccumulaTown6_Npc_PeopleUnovaRegion
+    ScriptEntry AccumulaTown6_Npc_PokemonCryRoGro
     ScriptEntriesEnd
 
-Script_1:
+AccumulaTown6_Npc_TrainersRaisePokemon:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -19,7 +19,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+AccumulaTown6_Npc_PokefanF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -31,7 +31,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+AccumulaTown6_Npc_PeopleUnovaRegion:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -43,7 +43,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+AccumulaTown6_Npc_PokemonCryRoGro:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

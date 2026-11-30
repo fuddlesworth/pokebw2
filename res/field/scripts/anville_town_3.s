@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/anville_town_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry AnvilleTown3_Npc_AnvilleTownPacked
+    ScriptEntry AnvilleTown3_Npc_WeekendManyCollectors
+    ScriptEntry AnvilleTown3_Npc_OneDayIm
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_1:
+AnvilleTown3_Npc_AnvilleTownPacked:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -19,7 +19,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+AnvilleTown3_Npc_WeekendManyCollectors:
     ActorsPauseAll
     WorkSetConst 0x8020, 91
     WordSetItemName 0, 0x8020
@@ -33,7 +33,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+AnvilleTown3_Npc_OneDayIm:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

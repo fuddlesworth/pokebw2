@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/floccesy_town_4.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry FloccesyTown4_Npc_Pokemon
+    ScriptEntry FloccesyTown4_Npc_Villager
+    ScriptEntry FloccesyTown4_Npc_Wanderer
     ScriptEntriesEnd
 
-Script_3:
+FloccesyTown4_Npc_Wanderer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -18,7 +18,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+FloccesyTown4_Npc_Villager:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     PokemonPartyGetCount 0x8020, 1
@@ -48,7 +48,7 @@ L_0079:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+FloccesyTown4_Npc_Pokemon:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/chargestone_cave_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry ChargestoneCave3_Npc_Bianca
+    ScriptEntry ChargestoneCave3_Npc_PokefanNugget
+    ScriptEntry ChargestoneCave3_Npc_YoungsterNugget
+    ScriptEntry ChargestoneCave3_Event_NuggetMan
     ScriptEntriesEnd
 
-Script_1:
+ChargestoneCave3_Npc_Bianca:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -19,13 +19,13 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+ChargestoneCave3_Npc_PokefanNugget:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0128
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0051
-    VMCall Script_4
+    VMCall ChargestoneCave3_Event_NuggetMan
     VMJump L_0067
 
 L_0051:
@@ -41,13 +41,13 @@ L_0067:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+ChargestoneCave3_Npc_YoungsterNugget:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0128
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_008E
-    VMCall Script_4
+    VMCall ChargestoneCave3_Event_NuggetMan
     VMJump L_00A4
 
 L_008E:
@@ -63,7 +63,7 @@ L_00A4:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+ChargestoneCave3_Event_NuggetMan:
     SEPlay SEQ_SE_MESSAGE
     PlayerGetDirection 0x8010
     WorkCmpConst 0x8010, 2

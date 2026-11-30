@@ -1,14 +1,14 @@
 #include "asm/field_script.inc"
 #include "text/script/union_room.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry UnionRoom_Event_Unused
+    ScriptEntry UnionRoom_Npc_Receptionist
     ScriptEntriesEnd
 
-Script_1:
+UnionRoom_Event_Unused:
     VMHalt
 
-Script_2:
+UnionRoom_Npc_Receptionist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

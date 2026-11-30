@@ -1,14 +1,14 @@
 #include "asm/field_script.inc"
 #include "text/script/victory_road_26.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry VictoryRoad26_Init_Reset
+    ScriptEntry VictoryRoad26_Trigger_FleeingPokemon
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+VictoryRoad26_Init_Reset:
     VMStackPush EVENT_WORK_0x4123
     VMStackPushConst 3
     VMStackCmp CMP_EQ
@@ -18,7 +18,7 @@ Script_1:
 L_0033:
     VMHalt
 
-Script_2:
+VictoryRoad26_Trigger_FleeingPokemon:
     ActorsPauseAll
     PVPlay 571, 0
     // "Kwaaaaan!"

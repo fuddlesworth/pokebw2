@@ -1,16 +1,16 @@
 #include "asm/field_script.inc"
 #include "text/script/nuvema_town_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry NuvemaTown2_Npc_Mom
+    ScriptEntry NuvemaTown2_Event_RestAtHome
+    ScriptEntry NuvemaTown2_Init_PlaceNpcs
+    ScriptEntry NuvemaTown2_Init_MomWelcomeHome
     ScriptEntriesEnd
 
-Script_3:
+NuvemaTown2_Init_PlaceNpcs:
     VMHalt
 
-Script_4:
+NuvemaTown2_Init_MomWelcomeHome:
     ActorsPauseAll
     EvCameraInit
     EvCameraUnbind
@@ -66,7 +66,7 @@ L_00D2:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+NuvemaTown2_Npc_Mom:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -147,7 +147,7 @@ L_021C:
     DebugPrint 0x8010
     VMReturn
 
-Script_2:
+NuvemaTown2_Event_RestAtHome:
     ActorsPauseAll
     ActorSetGPosition 0, 6, 0, 7, 1
     FadeInBlackQ_01A8

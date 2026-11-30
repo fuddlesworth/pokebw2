@@ -1,23 +1,23 @@
 #include "asm/field_script.inc"
 #include "text/script/dreamyard.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
+    ScriptEntry Dreamyard_Init_SetPosition
+    ScriptEntry Dreamyard_Init_Setup
+    ScriptEntry Dreamyard_Init_Version
+    ScriptEntry Dreamyard_Trigger_LatiosLatias0
+    ScriptEntry Dreamyard_Trigger_LatiosLatias1
+    ScriptEntry Dreamyard_Trigger_LatiosLatias2
+    ScriptEntry Dreamyard_Trigger_LatiosLatias3
+    ScriptEntry Dreamyard_Trigger_LatiosLatias4
+    ScriptEntry Dreamyard_Trigger_LatiosLatiasBattle
+    ScriptEntry Dreamyard_Npc_HiddenItem
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
 
-Script_3:
+Dreamyard_Init_Version:
     VMStackPushFlag EVENT_FLAG_0x0176
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -40,13 +40,13 @@ L_0088:
 L_008E:
     VMHalt
 
-Script_1:
+Dreamyard_Init_SetPosition:
     VMHalt
 
-Script_2:
+Dreamyard_Init_Setup:
     VMHalt
 
-Script_4:
+Dreamyard_Trigger_LatiosLatias0:
     ActorsPauseAll
     PlayerGetGPosition 0x8022, 0x8023
     GameGetVersion 0x8020
@@ -111,7 +111,7 @@ L_015A:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+Dreamyard_Trigger_LatiosLatias1:
     ActorsPauseAll
     PlayerGetGPosition 0x8022, 0x8023
     GameGetVersion 0x8020
@@ -147,7 +147,7 @@ L_01CB:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+Dreamyard_Trigger_LatiosLatias2:
     ActorsPauseAll
     PlayerGetGPosition 0x8022, 0x8023
     GameGetVersion 0x8020
@@ -207,7 +207,7 @@ L_02DB:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+Dreamyard_Trigger_LatiosLatias3:
     ActorsPauseAll
     PlayerGetGPosition 0x8022, 0x8023
     GameGetVersion 0x8020
@@ -258,7 +258,7 @@ L_039A:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+Dreamyard_Trigger_LatiosLatias4:
     ActorsPauseAll
     PlayerGetGPosition 0x8022, 0x8023
     GameGetVersion 0x8020
@@ -353,7 +353,7 @@ L_04FE:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+Dreamyard_Trigger_LatiosLatiasBattle:
     ActorsPauseAll
     PlayerGetGPosition 0x8022, 0x8023
     GameGetVersion 0x8020
@@ -479,7 +479,7 @@ L_06AD:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+Dreamyard_Npc_HiddenItem:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorDelete 11

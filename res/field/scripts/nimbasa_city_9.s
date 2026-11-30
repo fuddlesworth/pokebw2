@@ -1,17 +1,17 @@
 #include "asm/field_script.inc"
 #include "text/script/nimbasa_city_9.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
+    ScriptEntry NimbasaCity9_Npc_Roughneck
+    ScriptEntry NimbasaCity9_Npc_BackersF
+    ScriptEntry NimbasaCity9_Npc_Gentleman
+    ScriptEntry NimbasaCity9_Npc_Poet
+    ScriptEntry NimbasaCity9_Npc_BattleGirl
+    ScriptEntry NimbasaCity9_Npc_PokefanM
+    ScriptEntry NimbasaCity9_Npc_Youngster
+    ScriptEntry NimbasaCity9_Npc_Lass
     ScriptEntriesEnd
 
-Script_1:
+NimbasaCity9_Npc_Roughneck:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -23,7 +23,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+NimbasaCity9_Npc_BackersF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -35,7 +35,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NimbasaCity9_Npc_Gentleman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -58,7 +58,7 @@ L_008F:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+NimbasaCity9_Npc_Poet:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -70,7 +70,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+NimbasaCity9_Npc_BattleGirl:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -82,7 +82,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+NimbasaCity9_Npc_PokefanM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -94,7 +94,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+NimbasaCity9_Npc_Youngster:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Woooow! Coooool!\nSomeday I want to be on that court!"
@@ -105,7 +105,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+NimbasaCity9_Npc_Lass:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "I believe in big money!\n...No, I mean I will gain glory!"

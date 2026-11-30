@@ -1,18 +1,18 @@
 #include "asm/field_script.inc"
 #include "text/script/route_3_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
+    ScriptEntry Route3_2_Npc_NurseryAideHeal
+    ScriptEntry Route3_2_Npc_Model27
+    ScriptEntry Route3_2_Npc_NurseryAideVolcarona
+    ScriptEntry Route3_2_Npc_Twins
+    ScriptEntry Route3_2_Npc_Model8A
+    ScriptEntry Route3_2_Npc_Model8B
+    ScriptEntry Route3_2_Npc_PokemonCryA
+    ScriptEntry Route3_2_Npc_PokemonCryB
+    ScriptEntry Route3_2_Npc_PokemonCryC
     ScriptEntriesEnd
 
-Script_1:
+Route3_2_Npc_NurseryAideHeal:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -81,7 +81,7 @@ L_010D:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route3_2_Npc_Model27:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -93,7 +93,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+Route3_2_Npc_NurseryAideVolcarona:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -121,7 +121,7 @@ L_0198:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+Route3_2_Npc_Twins:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -133,7 +133,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+Route3_2_Npc_Model8A:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -145,7 +145,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+Route3_2_Npc_Model8B:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -157,7 +157,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+Route3_2_Npc_PokemonCryA:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -171,7 +171,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+Route3_2_Npc_PokemonCryB:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -185,7 +185,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+Route3_2_Npc_PokemonCryC:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

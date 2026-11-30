@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/victory_road_16.h"
 
-    ScriptEntry Script_1
+    ScriptEntry VictoryRoad16_Trigger_RivalBattle
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+VictoryRoad16_Trigger_RivalBattle:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1

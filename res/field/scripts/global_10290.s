@@ -3,16 +3,16 @@
 
 // Script plugin 4, from the zones that start its scripts
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
+    ScriptEntry PokeTransferLab_Global_ScientistA
+    ScriptEntry PokeTransferLab_Global_TransferIntro
+    ScriptEntry PokeTransferLab_Global_ScientistFItems
+    ScriptEntry PokeTransferLab_Global_ScientistFResearch
+    ScriptEntry PokeTransferLab_Global_ScientistMMonitoring
+    ScriptEntry PokeTransferLab_Global_EndHelper
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_1:
+PokeTransferLab_Global_ScientistA:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -21,7 +21,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+PokeTransferLab_Global_TransferIntro:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4085, 1
     VMCall L_0560
@@ -523,7 +523,7 @@ L_06B4:
     ActorCommandWait
     VMReturn
 
-Script_3:
+PokeTransferLab_Global_ScientistFItems:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -535,7 +535,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+PokeTransferLab_Global_ScientistFResearch:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -547,7 +547,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+PokeTransferLab_Global_ScientistMMonitoring:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -693,7 +693,7 @@ Movement_08F4:
     Move 49, 2
     MoveEnd
 
-Script_6:
+PokeTransferLab_Global_EndHelper:
     VMCall L_04EE
     WorkSetConst EVENT_WORK_0x408d, 0
     RTEndGlobal

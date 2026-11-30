@@ -1,28 +1,28 @@
 #include "asm/field_script.inc"
 #include "text/script/route_5.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
-    ScriptEntry Script_19
-    ScriptEntry Script_20
-    ScriptEntry Script_21
-    ScriptEntry Script_22
+    ScriptEntry Route5_Sign_PerformerStreet
+    ScriptEntry Route5_Sign_Drawbridge
+    ScriptEntry Route5_Sign_TrainerTips
+    ScriptEntry Route5_Npc_BerrySeller
+    ScriptEntry Route5_Npc_BikerCharles
+    ScriptEntry Route5_Npc_AceTrainer
+    ScriptEntry Route5_Npc_Backer
+    ScriptEntry Route5_Npc_Backpacker
+    ScriptEntry Route5_Npc_Backpacker_2
+    ScriptEntry Route5_Npc_Backpacker_3
+    ScriptEntry Route5_Npc_Hiker
+    ScriptEntry Route5_Npc_Backer_2
+    ScriptEntry Route5_Npc_Breeder
+    ScriptEntry Route5_Npc_Backpacker_4
+    ScriptEntry Route5_Npc_DrawbridgeWoman
+    ScriptEntry Route5_Npc_CherenBattle
+    ScriptEntry Route5_Init_Cheren
+    ScriptEntry Route5_Trigger_BiancaHiddenGrotto
+    ScriptEntry Route5_Npc_Musician
+    ScriptEntry Route5_Npc_SummerKid
+    ScriptEntry Route5_Npc_Woman
+    ScriptEntry Route5_Init_Setup
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -30,11 +30,11 @@
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8024, 0
 
-Script_22:
+Route5_Init_Setup:
     VMCall L_00F6
     VMHalt
 
-Script_17:
+Route5_Init_Cheren:
     WorkSetConst 0x8025, 0
     MemoryLinkCheckFlag 0, 0x8025
     VMStackPush 0x8025
@@ -85,7 +85,7 @@ L_0126:
 L_012A:
     VMReturn
 
-Script_1:
+Route5_Sign_PerformerStreet:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -96,7 +96,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route5_Sign_Drawbridge:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -107,7 +107,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+Route5_Sign_TrainerTips:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -119,7 +119,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_18:
+Route5_Trigger_BiancaHiddenGrotto:
     ActorsPauseAll
     WordSetPlayerName 0
     SEPlay SEQ_SE_KAIDAN
@@ -326,7 +326,7 @@ Movement_04B8:
     Move 12, 10
     MoveEnd
 
-Script_4:
+Route5_Npc_BerrySeller:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_DAILY_0x0abe
     VMStackPushConst 0
@@ -633,7 +633,7 @@ L_0910:
     FlagSet EVENT_FLAG_DAILY_0x0abe
     VMReturn
 
-Script_5:
+Route5_Npc_BikerCharles:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1027,7 +1027,7 @@ Movement_0EFC:
     Move 14, 6
     MoveEnd
 
-Script_6:
+Route5_Npc_AceTrainer:
     ActorsPauseAll
     TrainerCardHasBadge 0x8024, 3
     VMStackPush 0x8024
@@ -1058,7 +1058,7 @@ L_0F5F:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+Route5_Npc_Backer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1070,7 +1070,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+Route5_Npc_Backpacker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1082,7 +1082,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+Route5_Npc_Backpacker_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1094,7 +1094,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+Route5_Npc_Backpacker_3:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1106,7 +1106,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+Route5_Npc_Hiker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1118,7 +1118,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+Route5_Npc_Backer_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1130,7 +1130,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+Route5_Npc_Breeder:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1142,7 +1142,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+Route5_Npc_Backpacker_4:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1154,7 +1154,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+Route5_Npc_DrawbridgeWoman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1166,7 +1166,7 @@ Script_15:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+Route5_Npc_CherenBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1275,7 +1275,7 @@ L_11E8:
     ActorsUnpauseAll
     VMHalt
 
-Script_19:
+Route5_Npc_Musician:
     ActorsPauseAll
     ItemCheckAmount ITEM_PROP_CASE, 1, 0x8010
     VMStackPush 0x8010
@@ -1355,7 +1355,7 @@ L_12EC:
     ActorsUnpauseAll
     VMHalt
 
-Script_20:
+Route5_Npc_SummerKid:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1367,7 +1367,7 @@ Script_20:
     ActorsUnpauseAll
     VMHalt
 
-Script_21:
+Route5_Npc_Woman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

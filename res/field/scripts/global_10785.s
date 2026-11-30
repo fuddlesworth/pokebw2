@@ -1,22 +1,22 @@
 #include "asm/field_script.inc"
 #include "text/script/global_10785.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
+    ScriptEntry Funfest_Global_Sparkle
+    ScriptEntry Funfest_Global_Empty
+    ScriptEntry Funfest_Global_Empty_2
+    ScriptEntry Funfest_Global_Empty_3
+    ScriptEntry Funfest_Global_Empty_4
+    ScriptEntry Funfest_Global_Empty_5
+    ScriptEntry Funfest_Global_Empty_6
+    ScriptEntry Funfest_Global_Empty_7
+    ScriptEntry Funfest_Global_Empty_8
+    ScriptEntry Funfest_Global_LostBoy
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+Funfest_Global_Sparkle:
     ActorsPauseAll
     WorkSetConst 0x8023, 0
     WorkGet 0x8023, 0x8000
@@ -29,63 +29,63 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Funfest_Global_Empty:
     ActorsPauseAll
     VMCall L_0106
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+Funfest_Global_Empty_2:
     ActorsPauseAll
     VMCall L_0144
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+Funfest_Global_Empty_3:
     ActorsPauseAll
     VMCall L_01F7
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+Funfest_Global_Empty_4:
     ActorsPauseAll
     VMCall L_04AE
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+Funfest_Global_Empty_5:
     ActorsPauseAll
     VMCall L_05B3
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+Funfest_Global_Empty_6:
     ActorsPauseAll
     VMCall L_08DE
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+Funfest_Global_Empty_7:
     ActorsPauseAll
     VMCall L_0A3B
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+Funfest_Global_Empty_8:
     ActorsPauseAll
     VMCall L_0AFF
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+Funfest_Global_LostBoy:
     ActorsPauseAll
     VMCall L_0B90
     FinishAllEvents

@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/guidance_chamber.h"
 
-    ScriptEntry Script_1
+    ScriptEntry GuidanceChamber_Npc_Cobalion
     ScriptEntriesEnd
 
-Script_1:
+GuidanceChamber_Npc_Cobalion:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0

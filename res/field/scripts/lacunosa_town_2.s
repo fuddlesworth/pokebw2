@@ -1,15 +1,15 @@
 #include "asm/field_script.inc"
 #include "text/script/lacunosa_town_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry LacunosaTown2_Init_DayPart
+    ScriptEntry LacunosaTown2_Npc_PokemonBreeder
+    ScriptEntry LacunosaTown2_Npc_PokemonCry
+    ScriptEntry LacunosaTown2_Npc_BackersF
+    ScriptEntry LacunosaTown2_Npc_SchoolKidM
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_1:
+LacunosaTown2_Init_DayPart:
     RTCGetDayPart 0x8020
     VMStackPush 0x8020
     VMStackPushConst 3
@@ -28,7 +28,7 @@ L_004D:
 L_0051:
     VMHalt
 
-Script_2:
+LacunosaTown2_Npc_PokemonBreeder:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -40,7 +40,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+LacunosaTown2_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -54,7 +54,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+LacunosaTown2_Npc_BackersF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -66,7 +66,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+LacunosaTown2_Npc_SchoolKidM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

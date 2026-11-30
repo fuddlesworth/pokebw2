@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/humilau_city_4.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry HumilauCity4_Init_Flags
+    ScriptEntry HumilauCity4_Npc_Backers
+    ScriptEntry HumilauCity4_Npc_Lady
+    ScriptEntry HumilauCity4_Npc_RichBoyBell
     ScriptEntriesEnd
 
-Script_1:
+HumilauCity4_Init_Flags:
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -19,7 +19,7 @@ Script_1:
 L_0031:
     VMHalt
 
-Script_2:
+HumilauCity4_Npc_Backers:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -31,7 +31,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+HumilauCity4_Npc_Lady:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40ee
     VMStackPushConst 7
@@ -58,7 +58,7 @@ L_0092:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+HumilauCity4_Npc_RichBoyBell:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

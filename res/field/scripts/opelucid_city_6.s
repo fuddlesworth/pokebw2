@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/opelucid_city_6.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry OpelucidCity6_Npc_PropCaseGentleman
+    ScriptEntry OpelucidCity6_Npc_PropsPokefan
+    ScriptEntry OpelucidCity6_Npc_Lady
     ScriptEntriesEnd
 
-Script_1:
+OpelucidCity6_Npc_PropCaseGentleman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -153,7 +153,7 @@ L_0232:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+OpelucidCity6_Npc_PropsPokefan:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -165,7 +165,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+OpelucidCity6_Npc_Lady:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

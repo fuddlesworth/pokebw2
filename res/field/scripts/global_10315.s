@@ -1,7 +1,7 @@
 #include "asm/field_script.inc"
 #include "text/script/global_10315.h"
 
-    ScriptEntry Script_1
+    ScriptEntry RotomAppliance_Global_ChooseAppliance
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -12,7 +12,7 @@
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8027, 0
 
-Script_1:
+RotomAppliance_Global_ChooseAppliance:
     ActorsPauseAll
     WorkSetConst 0x8028, 0
     SEPlay SEQ_SE_MESSAGE

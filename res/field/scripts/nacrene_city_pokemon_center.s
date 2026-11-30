@@ -3,14 +3,14 @@
 
 // Script plugin 13, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry NacreneCityPokemonCenter_Npc_Nurse
+    ScriptEntry NacreneCityPokemonCenter_Npc_Nurse_2
+    ScriptEntry NacreneCityPokemonCenter_Npc_Lass
+    ScriptEntry NacreneCityPokemonCenter_Npc_BackpackerM
+    ScriptEntry NacreneCityPokemonCenter_Npc_Reader
     ScriptEntriesEnd
 
-Script_1:
+NacreneCityPokemonCenter_Npc_Nurse:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -25,7 +25,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+NacreneCityPokemonCenter_Npc_Nurse_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -40,7 +40,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NacreneCityPokemonCenter_Npc_Lass:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -52,7 +52,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+NacreneCityPokemonCenter_Npc_BackpackerM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -64,7 +64,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+NacreneCityPokemonCenter_Npc_Reader:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

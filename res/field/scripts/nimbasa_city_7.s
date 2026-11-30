@@ -1,19 +1,19 @@
 #include "asm/field_script.inc"
 #include "text/script/nimbasa_city_7.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
+    ScriptEntry NimbasaCity7_Init_StadiumSetup
+    ScriptEntry NimbasaCity7_Npc_Striker
+    ScriptEntry NimbasaCity7_Npc_Striker_2
+    ScriptEntry NimbasaCity7_Npc_Striker_3
+    ScriptEntry NimbasaCity7_Npc_Striker_4
+    ScriptEntry NimbasaCity7_Npc_Striker_5
+    ScriptEntry NimbasaCity7_Npc_Striker_6
+    ScriptEntry NimbasaCity7_Npc_Striker_7
+    ScriptEntry NimbasaCity7_Npc_PokemonCry
+    ScriptEntry NimbasaCity7_Npc_PokemonCry_2
     ScriptEntriesEnd
 
-Script_1:
+NimbasaCity7_Init_StadiumSetup:
     WorkSetConst 0x8020, 0
     VMStackPush EVENT_WORK_0x416d
     VMStackPushConst 0
@@ -109,7 +109,7 @@ L_01D6:
     WorkSetConst 0x8020, 0
     VMHalt
 
-Script_2:
+NimbasaCity7_Npc_Striker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -121,7 +121,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NimbasaCity7_Npc_Striker_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -133,7 +133,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+NimbasaCity7_Npc_Striker_3:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -145,7 +145,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+NimbasaCity7_Npc_Striker_4:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -157,7 +157,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+NimbasaCity7_Npc_Striker_5:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -169,7 +169,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+NimbasaCity7_Npc_Striker_6:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -181,7 +181,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+NimbasaCity7_Npc_Striker_7:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -193,7 +193,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+NimbasaCity7_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -207,7 +207,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+NimbasaCity7_Npc_PokemonCry_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

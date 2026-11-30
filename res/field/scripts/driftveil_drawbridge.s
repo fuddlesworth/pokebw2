@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/driftveil_drawbridge.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry DriftveilDrawbridge_Npc_PokefanFunfestMission
+    ScriptEntry DriftveilDrawbridge_Npc_BackersF
+    ScriptEntry DriftveilDrawbridge_Npc_Youngster
+    ScriptEntry DriftveilDrawbridge_Npc_BackersMFreshWater
     ScriptEntriesEnd
 
-Script_1:
+DriftveilDrawbridge_Npc_PokefanFunfestMission:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0999
     VMStackPushConst 0
@@ -42,7 +42,7 @@ L_0070:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+DriftveilDrawbridge_Npc_BackersF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -54,7 +54,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+DriftveilDrawbridge_Npc_Youngster:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x011a
     VMStackPushConst 1
@@ -151,7 +151,7 @@ L_01DE:
     WorkSetConst 0x8022, 0
     VMReturn
 
-Script_4:
+DriftveilDrawbridge_Npc_BackersMFreshWater:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

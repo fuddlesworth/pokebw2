@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/route_13_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry Route13_2_Npc_ArtistWinner
+    ScriptEntry Route13_2_Npc_Model14Mail
+    ScriptEntry Route13_2_Npc_Wingull
+    ScriptEntry Route13_2_Npc_Model29Pokestar
     ScriptEntriesEnd
 
-Script_1:
+Route13_2_Npc_ArtistWinner:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -19,7 +19,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+Route13_2_Npc_Model29Pokestar:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -31,7 +31,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route13_2_Npc_Model14Mail:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0130
     VMStackPushConst 0
@@ -91,7 +91,7 @@ L_0110:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+Route13_2_Npc_Wingull:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

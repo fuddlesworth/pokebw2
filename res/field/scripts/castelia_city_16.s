@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_16.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry CasteliaCity16_Npc_ScientistChat
+    ScriptEntry CasteliaCity16_Npc_ClerkClemens
+    ScriptEntry CasteliaCity16_Npc_ClerkWarren
     ScriptEntriesEnd
 
-Script_1:
+CasteliaCity16_Npc_ScientistChat:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -34,7 +34,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+CasteliaCity16_Npc_ClerkClemens:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -91,7 +91,7 @@ L_0128:
 L_012A:
     VMReturn
 
-Script_3:
+CasteliaCity16_Npc_ClerkWarren:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

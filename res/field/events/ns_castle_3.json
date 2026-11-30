@@ -448,7 +448,7 @@
             "model": "OBJ_CODE_110",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x0527",
+            "flag": "EVENT_FLAG_ITEM_BALL_NS_CASTLE_3_LUXURY_BALL",
             "script": 7219,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],

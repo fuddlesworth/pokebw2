@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/route_4_11.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry Route4_11_Npc_BlackBelt
+    ScriptEntry Route4_11_Npc_FlyingFan
+    ScriptEntry Route4_11_Npc_Scientist
     ScriptEntriesEnd
 
-Script_1:
+Route4_11_Npc_BlackBelt:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -34,7 +34,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route4_11_Npc_FlyingFan:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -46,7 +46,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+Route4_11_Npc_Scientist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

@@ -1,20 +1,20 @@
 #include "asm/field_script.inc"
 #include "text/script/nimbasa_gate_gate_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry NimbasaGateGate2_Bg_ViewBoard
+    ScriptEntry NimbasaGateGate2_Npc_Infielder
+    ScriptEntry NimbasaGateGate2_Npc_AceTrainerF
+    ScriptEntry NimbasaGateGate2_Npc_Receptionist
     ScriptEntriesEnd
 
-Script_1:
+NimbasaGateGate2_Bg_ViewBoard:
     ActorsPauseAll
     GimmickGateViewBoard 36
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+NimbasaGateGate2_Npc_Infielder:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -42,7 +42,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NimbasaGateGate2_Npc_AceTrainerF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -54,7 +54,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+NimbasaGateGate2_Npc_Receptionist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

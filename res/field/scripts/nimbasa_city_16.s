@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/nimbasa_city_16.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry NimbasaCity16_Npc_AceTrainerMSunStones
+    ScriptEntry NimbasaCity16_Npc_FriendshipChecker
+    ScriptEntry NimbasaCity16_Npc_Artist
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_1:
+NimbasaCity16_Npc_AceTrainerMSunStones:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -37,7 +37,7 @@ L_005F:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+NimbasaCity16_Npc_FriendshipChecker:
     ActorsPauseAll
     PokemonPartyGetMemberByType 0x8010, 2
     WordSetPartyPokemonSpecies 0, 0x8010
@@ -74,7 +74,7 @@ L_00EA:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NimbasaCity16_Npc_Artist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

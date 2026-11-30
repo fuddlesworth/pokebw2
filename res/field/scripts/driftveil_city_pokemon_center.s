@@ -3,13 +3,13 @@
 
 // Script plugin 13, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry DriftveilCityPokemonCenter_Npc_Nurse
+    ScriptEntry DriftveilCityPokemonCenter_Npc_Clerk
+    ScriptEntry DriftveilCityPokemonCenter_Npc_Attendant
+    ScriptEntry DriftveilCityPokemonCenter_Npc_PokefanF
     ScriptEntriesEnd
 
-Script_1:
+DriftveilCityPokemonCenter_Npc_Nurse:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -24,7 +24,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+DriftveilCityPokemonCenter_Npc_Clerk:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -39,7 +39,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+DriftveilCityPokemonCenter_Npc_Attendant:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -67,7 +67,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+DriftveilCityPokemonCenter_Npc_PokefanF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

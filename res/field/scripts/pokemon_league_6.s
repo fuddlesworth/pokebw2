@@ -3,16 +3,16 @@
 
 // Script plugin 3, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry PokemonLeague6_Init_Empty
+    ScriptEntry PokemonLeague6_Init_PlayAnimation
+    ScriptEntry PokemonLeague6_Init_SetCamera
+    ScriptEntry PokemonLeague6_Npc_GrimsleyBattle
+    ScriptEntry PokemonLeague6_Trigger_GrimsleyGroup
+    ScriptEntry PokemonLeague6_Trigger_GrimsleyRoomChange
+    ScriptEntry PokemonLeague6_Trigger_WarpPad
     ScriptEntriesEnd
 
-Script_1:
+PokemonLeague6_Init_Empty:
     VMStackPushFlag EVENT_FLAG_0x0968
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -22,7 +22,7 @@ Script_1:
 L_0037:
     VMHalt
 
-Script_2:
+PokemonLeague6_Init_PlayAnimation:
     VMStackPushFlag EVENT_FLAG_0x0968
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -32,7 +32,7 @@ Script_2:
 L_0054:
     VMHalt
 
-Script_3:
+PokemonLeague6_Init_SetCamera:
     VMStackPush EVENT_WORK_0x4001
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -50,7 +50,7 @@ L_0071:
 L_008C:
     VMHalt
 
-Script_4:
+PokemonLeague6_Npc_GrimsleyBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -253,7 +253,7 @@ L_0359:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+PokemonLeague6_Trigger_GrimsleyGroup:
     ActorsPauseAll
     PlayGrimsleyGroup 0
     SEPlay SEQ_SE_SW_GEEMA_01
@@ -266,7 +266,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+PokemonLeague6_Trigger_GrimsleyRoomChange:
     ActorsPauseAll
     DisableRailLines 2
     SetCamera 2
@@ -281,7 +281,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+PokemonLeague6_Trigger_WarpPad:
     ActorsPauseAll
     MapChangeWarpPad ZONE_POKEMON_LEAGUE_2, 31, 48, 0
     FinishAllEvents

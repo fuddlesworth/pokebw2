@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/aspertia_city_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry AspertiaCity3_Npc_BlackBeltSon
+    ScriptEntry AspertiaCity3_Npc_NurseryAideLiepard
     ScriptEntriesEnd
 
-Script_1:
+AspertiaCity3_Npc_BlackBeltSon:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 1
@@ -46,7 +46,7 @@ L_007D:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+AspertiaCity3_Npc_NurseryAideLiepard:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1

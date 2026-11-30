@@ -3,17 +3,17 @@
 
 // Script plugin 10, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
+    ScriptEntry PokestarStudios3_Npc_FilmGuide
+    ScriptEntry PokestarStudios3_Npc_PolicemanSpecialStars
+    ScriptEntry PokestarStudios3_Npc_MovieRental
+    ScriptEntry PokestarStudios3_Npc_PokemonCry
+    ScriptEntry PokestarStudios3_Npc_ClerkF
+    ScriptEntry PokestarStudios3_Npc_PokefanM
+    ScriptEntry PokestarStudios3_Npc_VfxSpecialist
+    ScriptEntry PokestarStudios3_Npc_PolicemanThanks
     ScriptEntriesEnd
 
-Script_1:
+PokestarStudios3_Npc_FilmGuide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -124,7 +124,7 @@ L_01C7:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+PokestarStudios3_Npc_PolicemanSpecialStars:
     ActorsPauseAll
     WordSetPlayerName 0
     VMStackPushFlag EVENT_FLAG_0x01ca
@@ -152,7 +152,7 @@ L_0213:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+PokestarStudios3_Npc_PolicemanThanks:
     ActorsPauseAll
     PokestarGetLevel EVENT_WORK_0x400f
     WordSetPlayerName 0
@@ -181,7 +181,7 @@ L_0263:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+PokestarStudios3_Npc_MovieRental:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Pokéstar Studios movies are shot\nusing rental Pokémon, right?[f000]븁\u0000\nDoes this mean my little\nLillipup can't be in the movies?[f000]븁\u0000"
@@ -195,7 +195,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+PokestarStudios3_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -209,7 +209,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+PokestarStudios3_Npc_ClerkF:
     ActorsPauseAll
     WordSetPlayerName 0
     PokestarGetLevel EVENT_WORK_0x400f
@@ -226,7 +226,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+PokestarStudios3_Npc_PokefanM:
     ActorsPauseAll
     WordSetPlayerName 0
     PokestarGetLevel EVENT_WORK_0x400f
@@ -272,7 +272,7 @@ L_0378:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+PokestarStudios3_Npc_VfxSpecialist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

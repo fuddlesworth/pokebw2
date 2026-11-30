@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/mistralton_cave.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry MistraltonCave_Init_Setup
+    ScriptEntry MistraltonCave_Npc_VeteranM
     ScriptEntriesEnd
 
-Script_1:
+MistraltonCave_Init_Setup:
     FlagSet EVENT_FLAG_0x03b6
     FlagSet EVENT_FLAG_0x03b7
     FlagSet EVENT_FLAG_0x03b9
@@ -18,7 +18,7 @@ Script_1:
     FlagReset EVENT_FLAG_0x03bc
     VMHalt
 
-Script_2:
+MistraltonCave_Npc_VeteranM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/village_bridge_9.h"
 
-    ScriptEntry Script_1
+    ScriptEntry VillageBridge9_Init_Cutscene
     ScriptEntriesEnd
 
-Script_1:
+VillageBridge9_Init_Cutscene:
     ActorsPauseAll
     EvCameraInit
     EvCameraUnbind

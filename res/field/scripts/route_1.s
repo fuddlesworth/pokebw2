@@ -1,23 +1,23 @@
 #include "asm/field_script.inc"
 #include "text/script/route_1.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
+    ScriptEntry Route1_Sign_Route1
+    ScriptEntry Route1_Sign_Route1Second
+    ScriptEntry Route1_Sign_TrainerTips
+    ScriptEntry Route1_Npc_Model14
+    ScriptEntry Route1_Npc_Model18TwoYearsAgo
+    ScriptEntry Route1_Npc_Fisherman
+    ScriptEntry Route1_Trigger_BiancaBattle
+    ScriptEntry Route1_Init_MemoryLink
+    ScriptEntry Route1_Init_Empty
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_9:
+Route1_Init_Empty:
     VMCall L_0081
     VMHalt
 
-Script_8:
+Route1_Init_MemoryLink:
     MemoryLinkCheckFlag 0, 0x8020
     VMStackPush 0x8020
     VMStackPushConst 1
@@ -48,7 +48,7 @@ L_0081:
 L_00A0:
     VMReturn
 
-Script_1:
+Route1_Sign_Route1:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -59,7 +59,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route1_Sign_Route1Second:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -70,7 +70,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+Route1_Sign_TrainerTips:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -82,7 +82,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+Route1_Npc_Model14:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -110,7 +110,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+Route1_Npc_Model18TwoYearsAgo:
     ActorsPauseAll
     MemoryLinkCheckFlag 0, 0x8020
     VMStackPush 0x8020
@@ -139,7 +139,7 @@ L_01AF:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+Route1_Npc_Fisherman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -151,7 +151,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+Route1_Trigger_BiancaBattle:
     ActorsPauseAll
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0

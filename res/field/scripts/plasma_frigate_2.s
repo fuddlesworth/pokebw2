@@ -3,26 +3,26 @@
 
 // Script plugin 12, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
+    ScriptEntry PlasmaFrigate2_Trigger_ElectrifiedBarriers
+    ScriptEntry PlasmaFrigate2_Init_Empty
+    ScriptEntry PlasmaFrigate2_Init_EmptySecond
+    ScriptEntry PlasmaFrigate2_Trigger_SwitchA
+    ScriptEntry PlasmaFrigate2_Trigger_SwitchB
+    ScriptEntry PlasmaFrigate2_Trigger_SwitchC
+    ScriptEntry PlasmaFrigate2_Trigger_SwitchD
+    ScriptEntry PlasmaFrigate2_Init_SwitchLight
+    ScriptEntry PlasmaFrigate2_Event_GruntMultiBattle
     ScriptEntriesEnd
 
-Script_2:
+PlasmaFrigate2_Init_Empty:
     VMCall L_0044
     VMHalt
 
-Script_3:
+PlasmaFrigate2_Init_EmptySecond:
     VMCall L_0073
     VMHalt
 
-Script_8:
+PlasmaFrigate2_Init_SwitchLight:
     VMCall L_0073
     VMCall L_0044
     VMHalt
@@ -88,7 +88,7 @@ L_0101:
 L_0107:
     VMReturn
 
-Script_9:
+PlasmaFrigate2_Event_GruntMultiBattle:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
@@ -209,7 +209,7 @@ Movement_02E4:
     Move 17, 2
     MoveEnd
 
-Script_4:
+PlasmaFrigate2_Trigger_SwitchA:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x40f5, 1
     SEPlay SEQ_SE_SW_PLAZMASHIP_04
@@ -268,7 +268,7 @@ L_03AA:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+PlasmaFrigate2_Trigger_SwitchB:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x40f6, 1
     SEPlay SEQ_SE_SW_PLAZMASHIP_04
@@ -327,7 +327,7 @@ L_0466:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+PlasmaFrigate2_Trigger_SwitchC:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x40f7, 1
     SEPlay SEQ_SE_SW_PLAZMASHIP_04
@@ -386,7 +386,7 @@ L_0522:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+PlasmaFrigate2_Trigger_SwitchD:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x40f8, 1
     SEPlay SEQ_SE_SW_PLAZMASHIP_04
@@ -445,7 +445,7 @@ L_05DE:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+PlasmaFrigate2_Trigger_ElectrifiedBarriers:
     ActorsPauseAll
     ActorCommandExec 255, Movement_0650
     ActorCommandWait

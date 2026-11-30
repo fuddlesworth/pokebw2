@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/accumula_town_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry AccumulaTown3_Npc_WhenJustCant
+    ScriptEntry AccumulaTown3_Npc_LookCarefullyYoull
+    ScriptEntry AccumulaTown3_Npc_Twins
     ScriptEntriesEnd
 
-Script_1:
+AccumulaTown3_Npc_WhenJustCant:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -18,7 +18,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+AccumulaTown3_Npc_LookCarefullyYoull:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -30,7 +30,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+AccumulaTown3_Npc_Twins:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

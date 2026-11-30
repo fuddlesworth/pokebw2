@@ -3,26 +3,26 @@
 
 // Script plugin 1, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
+    ScriptEntry GearStation_Npc_DepotAgentA
+    ScriptEntry GearStation_Npc_DepotAgentB
+    ScriptEntry GearStation_Npc_BlackBelt
+    ScriptEntry GearStation_Trigger_WarpToNimbasa
+    ScriptEntry GearStation_Init_PlaceName
+    ScriptEntry GearStation_Npc_TrendPhrase
+    ScriptEntry GearStation_Bg_UnderConstruction
+    ScriptEntry GearStation_Sign_PlatformSingle
+    ScriptEntry GearStation_Sign_PlatformDouble
+    ScriptEntry GearStation_Sign_PlatformMulti
+    ScriptEntry GearStation_Sign_PlatformWiFi
+    ScriptEntry GearStation_Sign_PlatformSuperSingle
+    ScriptEntry GearStation_Sign_PlatformSuperDouble
+    ScriptEntry GearStation_Sign_PlatformSuperMulti
+    ScriptEntry GearStation_Sign_PlatformAnvilleTown
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
 
-Script_5:
+GearStation_Init_PlaceName:
     ActorsPauseAll
     CallPlaceNameDisplay
     ActorCommandExec 255, Movement_006C
@@ -37,7 +37,7 @@ Movement_006C:
     Move 14, 10
     MoveEnd
 
-Script_4:
+GearStation_Trigger_WarpToNimbasa:
     ActorsPauseAll
     PlayerSetRailPosition 6, 0, 0
     ActorCommandExec 255, Movement_00A0
@@ -54,7 +54,7 @@ Movement_00A0:
     Move 15, 8
     MoveEnd
 
-Script_1:
+GearStation_Npc_DepotAgentA:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -66,7 +66,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+GearStation_Npc_DepotAgentB:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -78,7 +78,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+GearStation_Npc_BlackBelt:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -101,7 +101,7 @@ L_0115:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+GearStation_Npc_TrendPhrase:
     ActorsPauseAll
     WorkSetConst 0x8022, 0
     SEPlay SEQ_SE_MESSAGE
@@ -260,7 +260,7 @@ L_036C:
 L_0372:
     VMReturn
 
-Script_7:
+GearStation_Bg_UnderConstruction:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     Tool 43, 0, 0, 32784
@@ -283,7 +283,7 @@ L_03B5:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+GearStation_Sign_PlatformSingle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Platform for Single Trains"
@@ -294,7 +294,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+GearStation_Sign_PlatformDouble:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Platform for Double Trains"
@@ -305,7 +305,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+GearStation_Sign_PlatformMulti:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Platform for Multi Trains"
@@ -316,7 +316,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+GearStation_Sign_PlatformWiFi:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Platform for Wi-Fi Trains"
@@ -327,7 +327,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+GearStation_Sign_PlatformSuperSingle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Platform for Super Single Trains"
@@ -338,7 +338,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+GearStation_Sign_PlatformSuperDouble:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Platform for Super Double Trains"
@@ -349,7 +349,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+GearStation_Sign_PlatformSuperMulti:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Platform for Super Multi Trains"
@@ -360,7 +360,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+GearStation_Sign_PlatformAnvilleTown:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Platform for Trains to Anville Town"

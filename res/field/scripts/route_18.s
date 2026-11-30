@@ -1,15 +1,15 @@
 #include "asm/field_script.inc"
 #include "text/script/route_18.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry Route18_Npc_Model281Battle
+    ScriptEntry Route18_Npc_Model110
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
 
-Script_1:
+Route18_Npc_Model281Battle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     EvCameraInit
@@ -105,7 +105,7 @@ L_014D:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route18_Npc_Model110:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorDelete 10

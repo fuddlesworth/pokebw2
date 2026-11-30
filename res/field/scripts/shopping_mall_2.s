@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/shopping_mall_2.h"
 
-    ScriptEntry Script_1
+    ScriptEntry ShoppingMall2_Npc_Janitor
     ScriptEntriesEnd
 
-Script_1:
+ShoppingMall2_Npc_Janitor:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

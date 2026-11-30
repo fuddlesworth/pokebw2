@@ -3,27 +3,27 @@
 
 // Script plugin 6, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
+    ScriptEntry PWT2_Npc_AceTrainerMFamous
+    ScriptEntry PWT2_Npc_BackpackerF
+    ScriptEntry PWT2_Npc_RoughneckClay
+    ScriptEntry PWT2_Npc_LassTwoYearsAgo
+    ScriptEntry PWT2_Npc_PolicemanTournament
+    ScriptEntry PWT2_Npc_PolicemanPopular
+    ScriptEntry PWT2_Event_Everything
+    ScriptEntry PWT2_Event_ClayCherenScene
+    ScriptEntry PWT2_Init_AddActor
+    ScriptEntry PWT2_Npc_ClayReady
+    ScriptEntry PWT2_Npc_Colress
+    ScriptEntry PWT2_Event_ClayRoxieScene
+    ScriptEntry PWT2_Npc_Cheren
+    ScriptEntry PWT2_Npc_CherenFriend
+    ScriptEntry PWT2_Npc_AceTrainerF
+    ScriptEntry PWT2_Npc_Model75A
+    ScriptEntry PWT2_Npc_Model75B
+    ScriptEntry PWT2_Npc_Scientist
     ScriptEntriesEnd
 
-Script_9:
+PWT2_Init_AddActor:
     VMStackPush EVENT_WORK_0x4135
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -39,7 +39,7 @@ Script_9:
 L_0091:
     VMHalt
 
-Script_8:
+PWT2_Event_ClayCherenScene:
     ActorsPauseAll
     ActorWalkRoute 255, 15, 25, 1, 8, 1
     VMSleep 8
@@ -103,7 +103,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+PWT2_Event_ClayRoxieScene:
     ActorsPauseAll
     ActorWalkRoute 255, 15, 9, 1, 8, 0
     ActorCommandWait
@@ -161,7 +161,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+PWT2_Npc_ClayReady:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -173,7 +173,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+PWT2_Npc_Colress:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -185,7 +185,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+PWT2_Npc_Cheren:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
@@ -199,7 +199,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+PWT2_Npc_CherenFriend:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
@@ -213,7 +213,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+PWT2_Npc_AceTrainerMFamous:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -225,7 +225,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+PWT2_Npc_BackpackerF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -237,7 +237,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+PWT2_Npc_RoughneckClay:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -249,7 +249,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+PWT2_Npc_LassTwoYearsAgo:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -261,7 +261,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+PWT2_Npc_PolicemanTournament:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -273,7 +273,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+PWT2_Npc_PolicemanPopular:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -285,7 +285,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+PWT2_Event_Everything:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -297,7 +297,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+PWT2_Npc_AceTrainerF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -309,7 +309,7 @@ Script_15:
     ActorsUnpauseAll
     VMHalt
 
-Script_18:
+PWT2_Npc_Scientist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -321,7 +321,7 @@ Script_18:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+PWT2_Npc_Model75A:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -336,7 +336,7 @@ Script_16:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+PWT2_Npc_Model75B:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

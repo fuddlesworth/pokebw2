@@ -1,17 +1,17 @@
 #include "asm/field_script.inc"
 #include "text/script/mistralton_city_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
+    ScriptEntry MistraltonCity3_Npc_WaitressSweetHeart
+    ScriptEntry MistraltonCity3_Npc_VeteranF
+    ScriptEntry MistraltonCity3_Npc_SkylaPlaneDeparture
+    ScriptEntry MistraltonCity3_Npc_Juniper
+    ScriptEntry MistraltonCity3_Npc_AcePilot
+    ScriptEntry MistraltonCity3_Npc_CargoService
+    ScriptEntry MistraltonCity3_Npc_WorkerFly
+    ScriptEntry MistraltonCity3_Npc_WorkerPlanes
+    ScriptEntry MistraltonCity3_Npc_PokemonCry
+    ScriptEntry MistraltonCity3_Npc_WorkerFlyingType
+    ScriptEntry MistraltonCity3_Event_FadeIn
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -23,7 +23,7 @@
     WorkSetConst 0x8027, 0
     WorkSetConst 0x8028, 0
 
-Script_11:
+MistraltonCity3_Event_FadeIn:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait
@@ -32,7 +32,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+MistraltonCity3_Npc_WaitressSweetHeart:
     ActorsPauseAll
     WorkSetConst 0x8029, 0
     WorkSetConst 0x802a, 0
@@ -215,7 +215,7 @@ L_02F4:
 L_0304:
     VMReturn
 
-Script_2:
+MistraltonCity3_Npc_VeteranF:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -243,7 +243,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+MistraltonCity3_Npc_SkylaPlaneDeparture:
     ActorsPauseAll
     TrainerCardHasBadge 0x8008, 5
     VMStackPush EVENT_WORK_0x40c2
@@ -355,7 +355,7 @@ L_0524:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+MistraltonCity3_Npc_Juniper:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -367,7 +367,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+MistraltonCity3_Npc_AcePilot:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -425,7 +425,7 @@ L_05FA:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+MistraltonCity3_Npc_CargoService:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -608,7 +608,7 @@ Movement_0860:
     Move 3, 1
     MoveEnd
 
-Script_7:
+MistraltonCity3_Npc_WorkerFly:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -620,7 +620,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+MistraltonCity3_Npc_WorkerPlanes:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -632,7 +632,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+MistraltonCity3_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -646,7 +646,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+MistraltonCity3_Npc_WorkerFlyingType:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

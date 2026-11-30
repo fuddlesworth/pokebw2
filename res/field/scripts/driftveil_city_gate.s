@@ -1,22 +1,22 @@
 #include "asm/field_script.inc"
 #include "text/script/driftveil_city_gate.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry DriftveilCityGate_Event_A
+    ScriptEntry DriftveilCityGate_Event_B
+    ScriptEntry DriftveilCityGate_Npc_PokefanF
+    ScriptEntry DriftveilCityGate_Npc_Roughneck
     ScriptEntriesEnd
 
-Script_1:
+DriftveilCityGate_Event_A:
     VMHalt
 
-Script_2:
+DriftveilCityGate_Event_B:
     ActorsPauseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+DriftveilCityGate_Npc_PokefanF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -28,7 +28,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+DriftveilCityGate_Npc_Roughneck:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

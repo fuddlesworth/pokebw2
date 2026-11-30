@@ -1,9 +1,9 @@
 #include "asm/field_script.inc"
 
-    ScriptEntry Script_1
+    ScriptEntry Route11_2_Npc_RangerF
     ScriptEntriesEnd
 
-Script_1:
+Route11_2_Npc_RangerF:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001

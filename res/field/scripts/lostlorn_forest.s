@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/lostlorn_forest.h"
 
-    ScriptEntry Script_1
+    ScriptEntry LostlornForest_Npc_BackpackerZoroark
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+LostlornForest_Npc_BackpackerZoroark:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

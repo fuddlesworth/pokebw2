@@ -3,9 +3,9 @@
 
 // Script plugin 13, from the zones that start its scripts
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry MysteryGift_Global_InitSetPosition
+    ScriptEntry MysteryGift_Global_InitSetup
+    ScriptEntry MysteryGift_Global_DeliveryNpc
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -14,11 +14,11 @@
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8025, 0
 
-Script_1:
+MysteryGift_Global_InitSetPosition:
     VMCall L_0059
     VMHalt
 
-Script_2:
+MysteryGift_Global_InitSetup:
     FieldGetContinueFlag 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
@@ -83,7 +83,7 @@ L_00E0:
 L_0123:
     VMReturn
 
-Script_3:
+MysteryGift_Global_DeliveryNpc:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

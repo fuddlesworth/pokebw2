@@ -1,9 +1,9 @@
 #include "asm/field_script.inc"
 
-    ScriptEntry Script_1
+    ScriptEntry Route4_8_Npc_BlackBelt
     ScriptEntriesEnd
 
-Script_1:
+Route4_8_Npc_BlackBelt:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001

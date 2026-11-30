@@ -1,21 +1,21 @@
 #include "asm/field_script.inc"
 #include "text/script/route_11.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
+    ScriptEntry Route11_Sign_Route11
+    ScriptEntry Route11_Sign_VillageBridge
+    ScriptEntry Route11_Trigger_VirizionAppears
+    ScriptEntry Route11_Npc_VirizionBattle
+    ScriptEntry Route11_Init_Empty
+    ScriptEntry Route11_Init_SetPosition
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_5:
+Route11_Init_Empty:
     VMHalt
 
-Script_6:
+Route11_Init_SetPosition:
     VMStackPush EVENT_WORK_0x40da
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -29,7 +29,7 @@ Script_6:
 L_005D:
     VMHalt
 
-Script_1:
+Route11_Sign_Route11:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -40,7 +40,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route11_Sign_VillageBridge:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -51,7 +51,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+Route11_Trigger_VirizionAppears:
     ActorsPauseAll
     ActorCommandExec 255, Movement_028C
     ActorCommandWait
@@ -98,7 +98,7 @@ L_0124:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+Route11_Npc_VirizionBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

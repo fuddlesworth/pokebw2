@@ -1,16 +1,16 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry CasteliaCity2_Sign_CentralPlaza
+    ScriptEntry CasteliaCity2_Sign_Casteliacones
+    ScriptEntry CasteliaCity2_Trigger_ScientistEncounter
+    ScriptEntry CasteliaCity2_Npc_ArtistFunfest
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_3:
+CasteliaCity2_Trigger_ScientistEncounter:
     ActorsPauseAll
     PlayerGetGPosition 0x8021, 0x8022
     VMStackPush 0x8021
@@ -236,7 +236,7 @@ L_034D:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+CasteliaCity2_Sign_CentralPlaza:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -247,7 +247,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+CasteliaCity2_Sign_Casteliacones:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -258,7 +258,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+CasteliaCity2_Npc_ArtistFunfest:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0994
     VMStackPushConst 0

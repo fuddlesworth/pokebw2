@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_11.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry CasteliaCity11_Event_RoyalUnovaFinish
+    ScriptEntry CasteliaCity11_Npc_AttendantRoyalUnova
     ScriptEntriesEnd
 
-Script_1:
+CasteliaCity11_Event_RoyalUnovaFinish:
     ActorsPauseAll
     FadeInBlack
     FadeWait
@@ -157,7 +157,7 @@ Movement_022C:
     Move 3, 1
     MoveEnd
 
-Script_2:
+CasteliaCity11_Npc_AttendantRoyalUnova:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

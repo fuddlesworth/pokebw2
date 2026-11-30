@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/mistralton_city_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry MistraltonCity2_Npc_Lass
+    ScriptEntry MistraltonCity2_Npc_YoungsterAerialAce
+    ScriptEntry MistraltonCity2_Npc_PokemonCry
+    ScriptEntry MistraltonCity2_Npc_Farmer
     ScriptEntriesEnd
 
-Script_1:
+MistraltonCity2_Npc_Lass:
     ActorsPauseAll
     TrainerCardHasBadge 0x8008, 5
     VMStackPush 0x8008
@@ -48,7 +48,7 @@ L_0088:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+MistraltonCity2_Npc_YoungsterAerialAce:
     ActorsPauseAll
     TrainerCardHasBadge 0x8008, 5
     VMStackPush 0x8008
@@ -90,7 +90,7 @@ L_0108:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+MistraltonCity2_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -104,7 +104,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+MistraltonCity2_Npc_Farmer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

@@ -1,17 +1,17 @@
 #include "asm/field_script.inc"
 #include "text/script/accumula_town_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry AccumulaTown2_Npc_PokefanF
+    ScriptEntry AccumulaTown2_Npc_WhichPokemonShould
+    ScriptEntry AccumulaTown2_Npc_WowPokemonHow
+    ScriptEntry AccumulaTown2_Npc_PokemonCryPaaan
+    ScriptEntry AccumulaTown2_Npc_LassTradeDiana
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+AccumulaTown2_Npc_PokefanF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -23,7 +23,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+AccumulaTown2_Npc_WhichPokemonShould:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -35,7 +35,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+AccumulaTown2_Npc_WowPokemonHow:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -47,7 +47,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+AccumulaTown2_Npc_PokemonCryPaaan:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -61,7 +61,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+AccumulaTown2_Npc_LassTradeDiana:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

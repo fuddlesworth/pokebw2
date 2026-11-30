@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/pokemon_league_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry PokemonLeague2_Init_SetVisible
+    ScriptEntry PokemonLeague2_Event_LiftAnimation
+    ScriptEntry PokemonLeague2_Bg_Statue
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_1:
+PokemonLeague2_Init_SetVisible:
     FlagGet EVENT_FLAG_0x016f, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
@@ -19,7 +19,7 @@ Script_1:
 L_003B:
     VMHalt
 
-Script_2:
+PokemonLeague2_Event_LiftAnimation:
     ActorsPauseAll
     FlagReset EVENT_FLAG_0x016f
     BMSetVisible 8, 31, 50, 1
@@ -32,7 +32,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+PokemonLeague2_Bg_Statue:
     ActorsPauseAll
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0

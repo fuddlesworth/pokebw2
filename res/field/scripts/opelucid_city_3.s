@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/opelucid_city_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry OpelucidCity3_Npc_Linebacker
+    ScriptEntry OpelucidCity3_Npc_DragonRing
+    ScriptEntry OpelucidCity3_Npc_IrisCoach
+    ScriptEntry OpelucidCity3_Npc_LinebackerWhatsHappening
     ScriptEntriesEnd
 
-Script_1:
+OpelucidCity3_Npc_Linebacker:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -35,7 +35,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+OpelucidCity3_Npc_LinebackerWhatsHappening:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -47,7 +47,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+OpelucidCity3_Npc_DragonRing:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x01bc
     VMStackPushConst 0
@@ -116,7 +116,7 @@ L_0177:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+OpelucidCity3_Npc_IrisCoach:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

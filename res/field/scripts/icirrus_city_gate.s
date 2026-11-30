@@ -1,22 +1,22 @@
 #include "asm/field_script.inc"
 #include "text/script/icirrus_city_gate.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry IcirrusCityGate_Event_Unused1
+    ScriptEntry IcirrusCityGate_Event_Unused2
+    ScriptEntry IcirrusCityGate_Npc_Waitress
+    ScriptEntry IcirrusCityGate_Npc_Traveler
     ScriptEntriesEnd
 
-Script_1:
+IcirrusCityGate_Event_Unused1:
     VMHalt
 
-Script_2:
+IcirrusCityGate_Event_Unused2:
     ActorsPauseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+IcirrusCityGate_Npc_Waitress:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -28,7 +28,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+IcirrusCityGate_Npc_Traveler:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

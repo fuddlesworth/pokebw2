@@ -1,14 +1,14 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_7.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry CasteliaCity7_Sign_CafeSonata
+    ScriptEntry CasteliaCity7_Trigger_MeowthFlash
+    ScriptEntry CasteliaCity7_Npc_PersonMeowthFlash
+    ScriptEntry CasteliaCity7_Npc_RoughneckWaiting
+    ScriptEntry CasteliaCity7_Npc_RoughneckMultiMessage
     ScriptEntriesEnd
 
-Script_1:
+CasteliaCity7_Sign_CafeSonata:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -19,7 +19,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+CasteliaCity7_Trigger_MeowthFlash:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -190,7 +190,7 @@ Movement_0268:
     Move 35, 1
     MoveEnd
 
-Script_3:
+CasteliaCity7_Npc_PersonMeowthFlash:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -226,14 +226,14 @@ L_02E9:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+CasteliaCity7_Npc_RoughneckWaiting:
     ActorsPauseAll
     VMCall L_030B
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+CasteliaCity7_Npc_RoughneckMultiMessage:
     ActorsPauseAll
     VMCall L_030B
     FinishAllEvents

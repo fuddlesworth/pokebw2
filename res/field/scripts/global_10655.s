@@ -3,15 +3,15 @@
 
 // Script plugin 6, from the zones that start its scripts
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
+    ScriptEntry WorldTournament_Global_Preparing
+    ScriptEntry WorldTournament_Global_RecordsComputer
+    ScriptEntry WorldTournament_Global_Receptionist
+    ScriptEntry WorldTournament_Global_TournamentResult
+    ScriptEntry WorldTournament_Global_InitPosition
+    ScriptEntry WorldTournament_Global_InitTrainers
     ScriptEntriesEnd
 
-Script_5:
+WorldTournament_Global_InitPosition:
     IsCreated 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
@@ -45,7 +45,7 @@ L_0074:
 L_0099:
     VMReturn
 
-Script_6:
+WorldTournament_Global_InitTrainers:
     FlagSet EVENT_FLAG_0x0367
     FlagSet EVENT_FLAG_0x0368
     FlagSet EVENT_FLAG_0x0369
@@ -112,7 +112,7 @@ L_0147:
 L_0164:
     VMReturn
 
-Script_1:
+WorldTournament_Global_Preparing:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -136,7 +136,7 @@ L_01A3:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+WorldTournament_Global_Receptionist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1025,7 +1025,7 @@ L_0ED8:
 L_0EE0:
     VMReturn
 
-Script_4:
+WorldTournament_Global_TournamentResult:
     ActorsPauseAll
     GetCategory 0x8010
     VMStackPush 0x8010
@@ -1481,7 +1481,7 @@ L_1550:
     WorkSetConst 0x802d, 0
     WorkSetConst 0x802e, 0
 
-Script_2:
+WorldTournament_Global_RecordsComputer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     WorkSetConst 0x802d, 0

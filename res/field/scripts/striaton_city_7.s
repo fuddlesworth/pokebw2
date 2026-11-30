@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/striaton_city_7.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry StriatonCity7_Npc_BadgeBoy
+    ScriptEntry StriatonCity7_Npc_Youngster
+    ScriptEntry StriatonCity7_Npc_GTSMan
+    ScriptEntry StriatonCity7_Npc_FunfestTwins
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -13,7 +13,7 @@
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8025, 0
 
-Script_1:
+StriatonCity7_Npc_BadgeBoy:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -25,7 +25,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+StriatonCity7_Npc_Youngster:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -37,7 +37,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+StriatonCity7_Npc_GTSMan:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -49,7 +49,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+StriatonCity7_Npc_FunfestTwins:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0997
     VMStackPushConst 0

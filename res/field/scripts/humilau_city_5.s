@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/humilau_city_5.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry HumilauCity5_Npc_NurseHeartScale
+    ScriptEntry HumilauCity5_Npc_Doctor
+    ScriptEntry HumilauCity5_Npc_Stunfisk
     ScriptEntriesEnd
 
-Script_1:
+HumilauCity5_Npc_NurseHeartScale:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -135,7 +135,7 @@ L_01E3:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+HumilauCity5_Npc_Doctor:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -147,7 +147,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+HumilauCity5_Npc_Stunfisk:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/route_12.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry Route12_Sign_Route12
+    ScriptEntry Route12_Sign_TrainerTips
+    ScriptEntry Route12_Sign_Route12Second
     ScriptEntriesEnd
 
-Script_1:
+Route12_Sign_Route12:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -17,7 +17,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route12_Sign_TrainerTips:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -29,7 +29,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+Route12_Sign_Route12Second:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE

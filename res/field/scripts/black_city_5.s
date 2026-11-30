@@ -1,20 +1,20 @@
 #include "asm/field_script.inc"
 #include "text/script/black_city_5.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
+    ScriptEntry BlackCity5_Init_Setup
+    ScriptEntry BlackCity5_Npc_ShopClerkA
+    ScriptEntry BlackCity5_Npc_ShopClerkB
+    ScriptEntry BlackCity5_Npc_ShopClerkC
+    ScriptEntry BlackCity5_Npc_ShopClerkD
+    ScriptEntry BlackCity5_Npc_GentlemanGreed
+    ScriptEntry BlackCity5_Npc_RichBoy
+    ScriptEntry BlackCity5_Npc_WantBecomeReally
+    ScriptEntry BlackCity5_Npc_BackersM
+    ScriptEntry BlackCity5_Npc_PokefanF
+    ScriptEntry BlackCity5_Npc_PokefanM
+    ScriptEntry BlackCity5_Npc_Roughneck
+    ScriptEntry BlackCity5_Npc_NurseryAide
+    ScriptEntry BlackCity5_Npc_Artist
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -32,7 +32,7 @@
     WorkSetConst 0x802d, 0
     WorkSetConst 0x802e, 0
 
-Script_1:
+BlackCity5_Init_Setup:
     VMHalt
 
 L_0096:
@@ -127,7 +127,7 @@ L_01EB:
 L_01F9:
     VMReturn
 
-Script_2:
+BlackCity5_Npc_ShopClerkA:
     ActorsPauseAll
     RTCGetWeekDay 0x802d
     WorkCmpConst 0x802d, 6
@@ -161,7 +161,7 @@ L_023F:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+BlackCity5_Npc_ShopClerkB:
     ActorsPauseAll
     RTCGetWeekDay 0x802d
     WorkCmpConst 0x802d, 6
@@ -195,7 +195,7 @@ L_02CB:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+BlackCity5_Npc_ShopClerkC:
     ActorsPauseAll
     RTCGetWeekDay 0x802d
     WorkCmpConst 0x802d, 6
@@ -229,7 +229,7 @@ L_0357:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+BlackCity5_Npc_ShopClerkD:
     ActorsPauseAll
     RTCGetWeekDay 0x802d
     WorkCmpConst 0x802d, 6
@@ -263,7 +263,7 @@ L_03E3:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+BlackCity5_Npc_GentlemanGreed:
     ActorsPauseAll
     KeyInfoGetMyCityProgress 0x8020
     VMStackPush 0x8020
@@ -312,7 +312,7 @@ L_04C2:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+BlackCity5_Npc_RichBoy:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -324,7 +324,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+BlackCity5_Npc_WantBecomeReally:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -336,7 +336,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+BlackCity5_Npc_BackersM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -348,7 +348,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+BlackCity5_Npc_PokefanF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -360,7 +360,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+BlackCity5_Npc_PokefanM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -372,7 +372,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+BlackCity5_Npc_Roughneck:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -384,7 +384,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+BlackCity5_Npc_NurseryAide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -396,7 +396,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+BlackCity5_Npc_Artist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

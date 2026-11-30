@@ -1,9 +1,9 @@
 #include "asm/field_script.inc"
 
-    ScriptEntry Script_1
+    ScriptEntry ReversalMountain8_Event_Unused
     ScriptEntriesEnd
 
-Script_1:
+ReversalMountain8_Event_Unused:
     ActorsPauseAll
     ActorCommandExec 255, Movement_0038
     ActorCommandWait

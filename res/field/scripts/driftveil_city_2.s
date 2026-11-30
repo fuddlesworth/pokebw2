@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/driftveil_city_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry DriftveilCity2_Npc_Receptionist
+    ScriptEntry DriftveilCity2_Npc_PokefanRandom
     ScriptEntriesEnd
 
-Script_1:
+DriftveilCity2_Npc_Receptionist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -17,7 +17,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+DriftveilCity2_Npc_PokefanRandom:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     Random EVENT_WORK_0x400b, 5

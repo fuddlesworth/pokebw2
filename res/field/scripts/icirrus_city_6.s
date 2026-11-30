@@ -1,16 +1,16 @@
 #include "asm/field_script.inc"
 #include "text/script/icirrus_city_6.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry IcirrusCity6_Npc_Chairman
+    ScriptEntry IcirrusCity6_Npc_FanClub
+    ScriptEntry IcirrusCity6_Npc_Pokemon1
+    ScriptEntry IcirrusCity6_Npc_Pokemon2
+    ScriptEntry IcirrusCity6_Npc_Pokemon3
+    ScriptEntry IcirrusCity6_Npc_Pokemon4
+    ScriptEntry IcirrusCity6_Npc_Pokemon5
     ScriptEntriesEnd
 
-Script_1:
+IcirrusCity6_Npc_Chairman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -213,7 +213,7 @@ L_0325:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+IcirrusCity6_Npc_FanClub:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -348,7 +348,7 @@ L_0529:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+IcirrusCity6_Npc_Pokemon1:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -362,7 +362,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+IcirrusCity6_Npc_Pokemon2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -376,7 +376,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+IcirrusCity6_Npc_Pokemon3:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -390,7 +390,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+IcirrusCity6_Npc_Pokemon4:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -404,7 +404,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+IcirrusCity6_Npc_Pokemon5:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

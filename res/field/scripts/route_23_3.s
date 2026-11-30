@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/route_23_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry Route23_3_Npc_Artist
+    ScriptEntry Route23_3_Npc_PokemonCry
     ScriptEntriesEnd
 
-Script_1:
+Route23_3_Npc_Artist:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -33,7 +33,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route23_3_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

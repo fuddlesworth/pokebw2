@@ -3,16 +3,16 @@
 
 // Script plugin 10, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry PokestarStudios2_Npc_ActorJumpsuit
+    ScriptEntry PokestarStudios2_Npc_BackersM
+    ScriptEntry PokestarStudios2_Npc_Screenwriter
+    ScriptEntry PokestarStudios2_Npc_Cinematographer
+    ScriptEntry PokestarStudios2_Npc_AudioEngineer
+    ScriptEntry PokestarStudios2_Npc_BigGuy
+    ScriptEntry PokestarStudios2_Npc_BackersF
     ScriptEntriesEnd
 
-Script_1:
+PokestarStudios2_Npc_ActorJumpsuit:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -24,7 +24,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+PokestarStudios2_Npc_BackersM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -36,7 +36,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+PokestarStudios2_Npc_Screenwriter:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -48,7 +48,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+PokestarStudios2_Npc_Cinematographer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -60,7 +60,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+PokestarStudios2_Npc_AudioEngineer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -72,7 +72,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+PokestarStudios2_Npc_BigGuy:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -84,7 +84,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+PokestarStudios2_Npc_BackersF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

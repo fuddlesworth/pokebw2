@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/ns_castle_5.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
+    ScriptEntry NsCastle5_Trigger_NDragonScene
+    ScriptEntry NsCastle5_Npc_DragonspiralGuide
+    ScriptEntry NsCastle5_Init_Setup
+    ScriptEntry NsCastle5_Init_PlaceNpcs
+    ScriptEntry NsCastle5_Init_Type3
+    ScriptEntry NsCastle5_Npc_NBattle
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -15,7 +15,7 @@
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8025, 0
 
-Script_3:
+NsCastle5_Init_Setup:
     WorkSetConst 0x8026, 0
     RTCGetDate 0x8026, EVENT_WORK_0x400f
     VMStackPushFlag EVENT_FLAG_0x01e3
@@ -63,11 +63,11 @@ L_00E5:
     WorkSetConst 0x8027, 0
     VMHalt
 
-Script_4:
+NsCastle5_Init_PlaceNpcs:
     VMCall L_00F7
     VMHalt
 
-Script_5:
+NsCastle5_Init_Type3:
     VMHalt
 
 L_00F7:
@@ -81,7 +81,7 @@ L_00F7:
 L_011C:
     VMReturn
 
-Script_1:
+NsCastle5_Trigger_NDragonScene:
     ActorsPauseAll
     FlagReset EVENT_FLAG_0x0390
     FlagReset EVENT_FLAG_0x0391
@@ -321,7 +321,7 @@ L_0474:
     SpecialPokemonWaitAnimEnd 0
     VMReturn
 
-Script_2:
+NsCastle5_Npc_DragonspiralGuide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -362,7 +362,7 @@ L_0530:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+NsCastle5_Npc_NBattle:
     ActorsPauseAll
     GameGetVersion 0x8023
     VMStackPush 0x8023

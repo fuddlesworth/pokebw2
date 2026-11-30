@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/desert_resort.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry DesertResort_Sign_DesertResort
+    ScriptEntry DesertResort_Npc_SchoolKid
+    ScriptEntry DesertResort_Npc_Pokefan
     ScriptEntriesEnd
 
-Script_1:
+DesertResort_Sign_DesertResort:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -17,7 +17,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+DesertResort_Npc_SchoolKid:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -29,7 +29,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+DesertResort_Npc_Pokefan:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

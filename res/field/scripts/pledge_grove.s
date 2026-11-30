@@ -3,11 +3,11 @@
 
 // Script plugin 16, from the zones that use this file
 
-    ScriptEntry Script_1
+    ScriptEntry PledgeGrove_Bg_SecretSword
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_1:
+PledgeGrove_Bg_SecretSword:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     PokemonPartyFindEx 647, 0, 0x8020, 0x8010

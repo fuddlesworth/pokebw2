@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/global_10100.h"
 
-    ScriptEntry Script_1
+    ScriptEntry WifiClub_Global_Receptionist
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
 
-Script_1:
+WifiClub_Global_Receptionist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

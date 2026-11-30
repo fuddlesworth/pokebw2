@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/dragonspiral_tower_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry DragonspiralTower2_Npc_CedricJuniper
+    ScriptEntry DragonspiralTower2_Trigger_CedricJuniper
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
 
-Script_1:
+DragonspiralTower2_Npc_CedricJuniper:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -20,7 +20,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+DragonspiralTower2_Trigger_CedricJuniper:
     ActorsPauseAll
     // "We still don't know anything about it.[f000]븁\u0000\nCould the Dragonspiral Tower somehow\nsymbolize ideals?[f000]븀\u0000\nCould it somehow represent truth?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DragonspiralTower2_Text_WeStillDontKnow, 1, 0, 0

@@ -1,9 +1,9 @@
 #include "asm/field_script.inc"
 
-    ScriptEntry Script_1
+    ScriptEntry HumilauCity2_Npc_Pokefan
     ScriptEntriesEnd
 
-Script_1:
+HumilauCity2_Npc_Pokefan:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     Random EVENT_WORK_0x400b, 5

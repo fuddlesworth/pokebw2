@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/bridge_gate_gate_9.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry BridgeGateGate9_Npc_GateAttendant
+    ScriptEntry BridgeGateGate9_Npc_Artist
+    ScriptEntry BridgeGateGate9_Npc_ParasolLadyChat
+    ScriptEntry BridgeGateGate9_Bg_MarineTubeSign
     ScriptEntriesEnd
 
-Script_1:
+BridgeGateGate9_Npc_GateAttendant:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -19,7 +19,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+BridgeGateGate9_Npc_Artist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -31,7 +31,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+BridgeGateGate9_Npc_ParasolLadyChat:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -59,7 +59,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+BridgeGateGate9_Bg_MarineTubeSign:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a sign that explains\nthe Marine Tube.[f000]븁\u0000"

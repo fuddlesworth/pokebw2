@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/opelucid_city_5.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
+    ScriptEntry OpelucidCity5_Npc_MimicGame
+    ScriptEntry OpelucidCity5_Npc_MimicGameSecond
+    ScriptEntry OpelucidCity5_Npc_MimicTwinsA
+    ScriptEntry OpelucidCity5_Npc_MimicTwinsB
+    ScriptEntry OpelucidCity5_Npc_Breeder
+    ScriptEntry OpelucidCity5_Npc_PokemonCry
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -25,7 +25,7 @@
     WorkSetConst 0x802e, 0
     WorkSetConst 0x802f, 0
 
-Script_1:
+OpelucidCity5_Npc_MimicGame:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -194,7 +194,7 @@ L_0343:
     EvCameraEnd
     VMReturn
 
-Script_2:
+OpelucidCity5_Npc_MimicGameSecond:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x4000
     VMStackPushConst 0
@@ -277,7 +277,7 @@ L_046B:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+OpelucidCity5_Npc_MimicTwinsA:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x4000
     VMStackPushConst 0
@@ -360,7 +360,7 @@ L_0591:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+OpelucidCity5_Npc_MimicTwinsB:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x4000
     VMStackPushConst 0
@@ -443,7 +443,7 @@ L_06B7:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+OpelucidCity5_Npc_Breeder:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -455,7 +455,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+OpelucidCity5_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

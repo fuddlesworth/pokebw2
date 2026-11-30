@@ -1,22 +1,22 @@
 #include "asm/field_script.inc"
 #include "text/script/route_19.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
+    ScriptEntry Route19_Trigger_BiancaCapture
+    ScriptEntry Route19_Trigger_AlderMeeting
+    ScriptEntry Route19_Npc_YoungsterLedge
+    ScriptEntry Route19_Sign_Route19
+    ScriptEntry Route19_Sign_Route19Second
+    ScriptEntry Route19_Sign_TrainerTips
+    ScriptEntry Route19_Trigger_AlderFarewell
+    ScriptEntry Route19_Event_Unused
+    ScriptEntry Route19_Npc_LassSearching
+    ScriptEntry Route19_Npc_YoungsterSurf
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+Route19_Trigger_BiancaCapture:
     ActorsPauseAll
     EvCameraInit
     EvCameraUnbind
@@ -150,7 +150,7 @@ Movement_0264:
     VMStackPushConst 254
     VMNop
 
-Script_2:
+Route19_Trigger_AlderMeeting:
     ActorsPauseAll
     // "???: You there, Trainer![f000]븁\u0000"
     InfoMessage Route19_Text_ThereTrainer, 1
@@ -279,7 +279,7 @@ Movement_0464:
     Move 15, 7
     MoveEnd
 
-Script_7:
+Route19_Trigger_AlderFarewell:
     ActorsPauseAll
     FlagReset EVENT_FLAG_0x02e2
     ActorAdd 1
@@ -359,7 +359,7 @@ Movement_05B0:
     Move 34, 1
     MoveEnd
 
-Script_8:
+Route19_Event_Unused:
     ActorsPauseAll
     FinishAllEvents
     ActorsUnpauseAll
@@ -368,7 +368,7 @@ Script_8:
     Move 32, 1
     MoveEnd
 
-Script_3:
+Route19_Npc_YoungsterLedge:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -432,7 +432,7 @@ L_06AF:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+Route19_Npc_LassSearching:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -444,7 +444,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+Route19_Npc_YoungsterSurf:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -456,7 +456,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+Route19_Sign_Route19:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -467,7 +467,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+Route19_Sign_Route19Second:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -478,7 +478,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+Route19_Sign_TrainerTips:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE

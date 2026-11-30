@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/route_17.h"
 
-    ScriptEntry Script_1
+    ScriptEntry Route17_Sign_Route17
     ScriptEntriesEnd
 
-Script_1:
+Route17_Sign_Route17:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE

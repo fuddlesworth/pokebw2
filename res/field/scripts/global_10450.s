@@ -1,29 +1,29 @@
 #include "asm/field_script.inc"
 #include "text/script/global_10450.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
+    ScriptEntry Musical_Global_WaitressWelcome
+    ScriptEntry Musical_Global_WaitressComm
+    ScriptEntry Musical_Global_WaitressDressUp
+    ScriptEntry Musical_Global_ChooseShow
+    ScriptEntry Musical_Global_FadeInComm
+    ScriptEntry Musical_Global_WirelessWelcome
+    ScriptEntry Musical_Global_AudienceBackersM
+    ScriptEntry Musical_Global_AudienceLass
+    ScriptEntry Musical_Global_AudienceBaker
+    ScriptEntry Musical_Global_AudienceBreederF
+    ScriptEntry Musical_Global_AudienceHiker
+    ScriptEntry Musical_Global_AudienceBattleGirl
+    ScriptEntry Musical_Global_AudienceClerkF
+    ScriptEntry Musical_Global_AudienceRoughneck
+    ScriptEntry Musical_Global_AudiencePsychicF
+    ScriptEntry Musical_Global_AudienceArtist
+    ScriptEntry Musical_Global_ReceiveProp
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+Musical_Global_WaitressWelcome:
     ActorsPauseAll
     WorkSetConst 0x8022, 0
     MusicalComm 0, 0, 0, 0
@@ -77,7 +77,7 @@ L_0114:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Musical_Global_WaitressComm:
     ActorsPauseAll
     WorkSetConst 0x8022, 0
     MusicalComm 0, 0, 0, 0
@@ -88,7 +88,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+Musical_Global_WaitressDressUp:
     ActorsPauseAll
     WorkSetConst 0x8022, 1
     MusicalComm 0, 0, 0, 0
@@ -130,7 +130,7 @@ L_01D0:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+Musical_Global_FadeInComm:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait
@@ -140,7 +140,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+Musical_Global_WirelessWelcome:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait
@@ -833,7 +833,7 @@ Movement_0C60:
     Move 12, 4
     MoveEnd
 
-Script_4:
+Musical_Global_ChooseShow:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -932,7 +932,7 @@ L_0DE2:
     WorkSetConst 0x802d, 0
     VMReturn
 
-Script_7:
+Musical_Global_AudienceBackersM:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     VMCall L_0CF1
@@ -940,7 +940,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+Musical_Global_AudienceLass:
     ActorsPauseAll
     WorkSetConst 0x8020, 1
     VMCall L_0CF1
@@ -948,7 +948,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+Musical_Global_AudienceBaker:
     ActorsPauseAll
     WorkSetConst 0x8020, 2
     VMCall L_0CF1
@@ -956,7 +956,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+Musical_Global_AudienceBreederF:
     ActorsPauseAll
     WorkSetConst 0x8020, 3
     VMCall L_0CF1
@@ -964,7 +964,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+Musical_Global_AudienceHiker:
     ActorsPauseAll
     WorkSetConst 0x8020, 4
     VMCall L_0CF1
@@ -972,7 +972,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+Musical_Global_AudienceBattleGirl:
     ActorsPauseAll
     WorkSetConst 0x8020, 5
     VMCall L_0CF1
@@ -980,7 +980,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+Musical_Global_AudienceClerkF:
     ActorsPauseAll
     WorkSetConst 0x8020, 6
     VMCall L_0CF1
@@ -988,7 +988,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+Musical_Global_AudienceRoughneck:
     ActorsPauseAll
     WorkSetConst 0x8020, 7
     VMCall L_0CF1
@@ -996,7 +996,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+Musical_Global_AudiencePsychicF:
     ActorsPauseAll
     WorkSetConst 0x8020, 8
     VMCall L_0CF1
@@ -1004,7 +1004,7 @@ Script_15:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+Musical_Global_AudienceArtist:
     ActorsPauseAll
     WorkSetConst 0x8020, 9
     VMCall L_0CF1
@@ -1012,7 +1012,7 @@ Script_16:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+Musical_Global_ReceiveProp:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetMusicalInfo 1, 1, 0x8008

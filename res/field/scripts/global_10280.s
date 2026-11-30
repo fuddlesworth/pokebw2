@@ -1,14 +1,14 @@
 #include "asm/field_script.inc"
 #include "text/script/global_10280.h"
 
-    ScriptEntry Script_1
+    ScriptEntry FossilRevival_Global_Scientist
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
 
-Script_1:
+FossilRevival_Global_Scientist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

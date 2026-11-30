@@ -1,22 +1,22 @@
 #include "asm/field_script.inc"
 #include "text/script/mistralton_city_gate.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry MistraltonCityGate_Event_Unused1
+    ScriptEntry MistraltonCityGate_Event_Unused2
+    ScriptEntry MistraltonCityGate_Npc_Roughneck
+    ScriptEntry MistraltonCityGate_Npc_Pilot
     ScriptEntriesEnd
 
-Script_1:
+MistraltonCityGate_Event_Unused1:
     VMHalt
 
-Script_2:
+MistraltonCityGate_Event_Unused2:
     ActorsPauseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+MistraltonCityGate_Npc_Roughneck:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -28,7 +28,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+MistraltonCityGate_Npc_Pilot:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

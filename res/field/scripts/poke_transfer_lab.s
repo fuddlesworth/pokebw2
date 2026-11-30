@@ -2,12 +2,12 @@
 
 // Script plugin 4, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry PokeTransferLab_Event_Unused
+    ScriptEntry PokeTransferLab_Init_SetPosition
+    ScriptEntry PokeTransferLab_Init_CallGlobal
     ScriptEntriesEnd
 
-Script_2:
+PokeTransferLab_Init_SetPosition:
     FlagGet EVENT_FLAG_0x007b, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
@@ -19,13 +19,13 @@ Script_2:
 L_003F:
     VMHalt
 
-Script_3:
+PokeTransferLab_Init_CallGlobal:
     ActorsPauseAll
     RTCallGlobal 10295
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+PokeTransferLab_Event_Unused:
     VMHalt
     .balign 4, 0

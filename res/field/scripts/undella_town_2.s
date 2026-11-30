@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/undella_town_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry UndellaTown2_Npc_Backer
+    ScriptEntry UndellaTown2_Npc_RichBoy
     ScriptEntriesEnd
 
-Script_1:
+UndellaTown2_Npc_Backer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -17,7 +17,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+UndellaTown2_Npc_RichBoy:
     ActorsPauseAll
     WordSetLoadJoinAvenueName 0
     SEPlay SEQ_SE_MESSAGE

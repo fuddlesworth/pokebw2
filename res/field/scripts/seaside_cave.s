@@ -1,15 +1,15 @@
 #include "asm/field_script.inc"
 #include "text/script/seaside_cave.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
+    ScriptEntry SeasideCave_Npc_BlackBelt
+    ScriptEntry SeasideCave_Trigger_RockyBattle
+    ScriptEntry SeasideCave_Npc_RoggenrolaCry
+    ScriptEntry SeasideCave_Npc_RoggenrolaCry_2
+    ScriptEntry SeasideCave_Npc_RoggenrolaCry_3
+    ScriptEntry SeasideCave_Npc_BoulderColressMachine
     ScriptEntriesEnd
 
-Script_1:
+SeasideCave_Npc_BlackBelt:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -31,7 +31,7 @@ L_004F:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+SeasideCave_Trigger_RockyBattle:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4152, 1
     ActorCommandExec 12, Movement_035C
@@ -108,7 +108,7 @@ L_0168:
 L_016A:
     VMReturn
 
-Script_3:
+SeasideCave_Npc_RoggenrolaCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -122,7 +122,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+SeasideCave_Npc_RoggenrolaCry_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -136,7 +136,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+SeasideCave_Npc_RoggenrolaCry_3:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -150,7 +150,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+SeasideCave_Npc_BoulderColressMachine:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     VMStackPushFlag EVENT_FLAG_0x0170

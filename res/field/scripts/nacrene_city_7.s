@@ -1,14 +1,14 @@
 #include "asm/field_script.inc"
 #include "text/script/nacrene_city_7.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry NacreneCity7_Init_Setup
+    ScriptEntry NacreneCity7_Npc_FriendshipChecker
+    ScriptEntry NacreneCity7_Npc_PokemonCry
+    ScriptEntry NacreneCity7_Npc_Woman
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_1:
+NacreneCity7_Init_Setup:
     GameGetVersion 0x8020
     VMStackPush 0x8020
     VMStackPushConst 23
@@ -23,7 +23,7 @@ L_003B:
 L_0041:
     VMHalt
 
-Script_2:
+NacreneCity7_Npc_FriendshipChecker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -122,7 +122,7 @@ L_01AF:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NacreneCity7_Npc_PokemonCry:
     ActorsPauseAll
     GameGetVersion 0x8020
     VMStackPush 0x8020
@@ -154,7 +154,7 @@ L_0210:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+NacreneCity7_Npc_Woman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

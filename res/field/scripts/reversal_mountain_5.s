@@ -1,17 +1,17 @@
 #include "asm/field_script.inc"
 #include "text/script/reversal_mountain_5.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry ReversalMountain5_Init_SetFlag
+    ScriptEntry ReversalMountain5_Trigger_HeatranAppears
+    ScriptEntry ReversalMountain5_Npc_HeatranBattle
+    ScriptEntry ReversalMountain5_Trigger_HeatranPlace
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
 
-Script_1:
+ReversalMountain5_Init_SetFlag:
     VMStackPush EVENT_WORK_0x4074
     VMStackPushConst 2
     VMStackCmp CMP_EQ
@@ -26,7 +26,7 @@ Script_1:
 L_0057:
     VMHalt
 
-Script_4:
+ReversalMountain5_Trigger_HeatranPlace:
     ActorsPauseAll
     WordSetPlayerName 0
     ActorCommandExec 254, Movement_02E8
@@ -86,7 +86,7 @@ L_0146:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+ReversalMountain5_Trigger_HeatranAppears:
     ActorsPauseAll
     // "The Magma Stone is reacting\nto something...[f000]븀\u0000\nWill you set it down here?"
     SystemMessage ReversalMountain5_Text_MagmaStoneReactingSomething, 2
@@ -120,7 +120,7 @@ L_01C6:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+ReversalMountain5_Npc_HeatranBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

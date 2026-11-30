@@ -1,14 +1,14 @@
 #include "asm/field_script.inc"
 #include "text/script/route_7_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry Route7_2_Npc_HikerTrade
+    ScriptEntry Route7_2_Npc_AceTrainer
+    ScriptEntry Route7_2_Npc_VersionPokemon
+    ScriptEntry Route7_2_Npc_VersionPokemon_2
+    ScriptEntry Route7_2_Init_Version
     ScriptEntriesEnd
 
-Script_5:
+Route7_2_Init_Version:
     GameGetVersion 0x8010
     VMStackPush 0x8010
     VMStackPushConst 23
@@ -25,7 +25,7 @@ L_003F:
 L_004B:
     VMHalt
 
-Script_1:
+Route7_2_Npc_HikerTrade:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -104,7 +104,7 @@ L_0155:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route7_2_Npc_AceTrainer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -116,7 +116,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+Route7_2_Npc_VersionPokemon:
     ActorsPauseAll
     GameGetVersion 0x8010
     VMStackPush 0x8010
@@ -148,7 +148,7 @@ L_01E0:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+Route7_2_Npc_VersionPokemon_2:
     ActorsPauseAll
     GameGetVersion 0x8010
     VMStackPush 0x8010

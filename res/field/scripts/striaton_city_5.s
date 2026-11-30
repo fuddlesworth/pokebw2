@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/striaton_city_5.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry StriatonCity5_Npc_Backer
+    ScriptEntry StriatonCity5_Npc_Artist
+    ScriptEntry StriatonCity5_Npc_Woman
     ScriptEntriesEnd
 
-Script_1:
+StriatonCity5_Npc_Backer:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -34,7 +34,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+StriatonCity5_Npc_Artist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -46,7 +46,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+StriatonCity5_Npc_Woman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

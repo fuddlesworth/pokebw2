@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/pokemon_league_10.h"
 
-    ScriptEntry Script_1
+    ScriptEntry PokemonLeague10_Event_HallOfFame
     ScriptEntriesEnd
 
-Script_1:
+PokemonLeague10_Event_HallOfFame:
     ActorsPauseAll
     ActorCommandExec 255, Movement_0210
     ActorCommandWait

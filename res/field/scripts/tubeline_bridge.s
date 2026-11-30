@@ -1,23 +1,23 @@
 #include "asm/field_script.inc"
 #include "text/script/tubeline_bridge.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
+    ScriptEntry TubelineBridge_Init_Position
+    ScriptEntry TubelineBridge_Init_Load
+    ScriptEntry TubelineBridge_Init_Setup
+    ScriptEntry TubelineBridge_Npc_BridgeFan
+    ScriptEntry TubelineBridge_Npc_NoiseStudy
+    ScriptEntry TubelineBridge_Npc_BattleGirl
+    ScriptEntry TubelineBridge_Npc_Biker
+    ScriptEntry TubelineBridge_Npc_ThirstyRunner
     ScriptEntriesEnd
 
-Script_3:
+TubelineBridge_Init_Setup:
     VMHalt
 
-Script_1:
+TubelineBridge_Init_Position:
     VMHalt
 
-Script_2:
+TubelineBridge_Init_Load:
     VMHalt
     Move 75, 1
     MoveEnd
@@ -30,7 +30,7 @@ Script_2:
     Move 32, 1
     MoveEnd
 
-Script_4:
+TubelineBridge_Npc_BridgeFan:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -42,7 +42,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+TubelineBridge_Npc_NoiseStudy:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -164,7 +164,7 @@ L_0230:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+TubelineBridge_Npc_BattleGirl:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -192,7 +192,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+TubelineBridge_Npc_Biker:
     ActorsPauseAll
     MemoryLinkIsPlayerLinked 0, EVENT_WORK_0x400f
     VMStackPush EVENT_WORK_0x400f
@@ -221,7 +221,7 @@ L_02F1:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+TubelineBridge_Npc_ThirstyRunner:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

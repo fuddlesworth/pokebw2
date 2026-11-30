@@ -3,20 +3,20 @@
 
 // Script plugin 13, from the zones that start its scripts
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
+    ScriptEntry PokemonCenter_Global_Nurse
+    ScriptEntry PokemonCenter_Global_WirelessClubClerk
+    ScriptEntry PokemonCenter_Global_InitMemoryLink
+    ScriptEntry PokemonCenter_Global_Empty
+    ScriptEntry PokemonCenter_Global_InitMemoryLinkActor
+    ScriptEntry PokemonCenter_Global_EnterAnimation
+    ScriptEntry PokemonCenter_Global_EndEnter
+    ScriptEntry PokemonCenter_Global_LeaveAnimation
+    ScriptEntry PokemonCenter_Global_Geonet
+    ScriptEntry PokemonCenter_Global_Breeder
+    ScriptEntry PokemonCenter_Global_BattlePoints
     ScriptEntriesEnd
 
-Script_3:
+PokemonCenter_Global_InitMemoryLink:
     MemoryLinkCheckFlag 0, EVENT_WORK_0x400f
     DebugPrint 80
     VMStackPush EVENT_WORK_0x400f
@@ -42,10 +42,10 @@ L_007E:
     WorkSetConst EVENT_WORK_0x400f, 0
     VMHalt
 
-Script_4:
+PokemonCenter_Global_Empty:
     VMHalt
 
-Script_5:
+PokemonCenter_Global_InitMemoryLinkActor:
     MemoryLinkCheckFlag 0, EVENT_WORK_0x400f
     VMStackPush EVENT_WORK_0x400f
     VMStackPushConst 0
@@ -252,7 +252,7 @@ L_0310:
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8027, 0
 
-Script_1:
+PokemonCenter_Global_Nurse:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -489,7 +489,7 @@ Movement_065C:
     Move 1, 1
     MoveEnd
 
-Script_2:
+PokemonCenter_Global_WirelessClubClerk:
     ActorsPauseAll
     WorkSetConst 0x802a, 0
     WorkSetConst 0x802b, 0
@@ -701,7 +701,7 @@ L_09A1:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+PokemonCenter_Global_EnterAnimation:
     VMCall L_09CD
     RTEndGlobal
 
@@ -783,12 +783,12 @@ Movement_0AAC:
     MoveEnd
     WorkSetConst 0x8033, 0
 
-Script_7:
+PokemonCenter_Global_EndEnter:
     WorkSetConst 0x8033, 0
     VMCall L_0ADA
     RTEndGlobal
 
-Script_8:
+PokemonCenter_Global_LeaveAnimation:
     WorkSetConst 0x8033, 1
     VMCall L_0ADA
     RTEndGlobal
@@ -923,7 +923,7 @@ Movement_0C70:
     Move 13, 4
     MoveEnd
 
-Script_9:
+PokemonCenter_Global_Geonet:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     VMStackPushFlag EVENT_FLAG_0x006a
@@ -944,7 +944,7 @@ L_0CA2:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+PokemonCenter_Global_Breeder:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x404c
     VMStackPushConst 0
@@ -975,7 +975,7 @@ L_0D01:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+PokemonCenter_Global_BattlePoints:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait

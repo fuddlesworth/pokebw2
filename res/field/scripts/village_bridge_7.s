@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/village_bridge_7.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry VillageBridge7_Npc_HealParty
+    ScriptEntry VillageBridge7_Npc_PokemonCry
     ScriptEntriesEnd
 
-Script_1:
+VillageBridge7_Npc_HealParty:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -74,7 +74,7 @@ L_00EB:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+VillageBridge7_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

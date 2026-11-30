@@ -1,14 +1,14 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_25.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry CasteliaCity25_Npc_AttendantFeelings
+    ScriptEntry CasteliaCity25_Npc_PersonFeelingReader
+    ScriptEntry CasteliaCity25_Npc_NurseryAideMassage
+    ScriptEntry CasteliaCity25_Npc_HikerNickname
+    ScriptEntry CasteliaCity25_Npc_PokemonCryFaafoon
     ScriptEntriesEnd
 
-Script_1:
+CasteliaCity25_Npc_AttendantFeelings:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -20,7 +20,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+CasteliaCity25_Npc_PersonFeelingReader:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -75,7 +75,7 @@ L_00D9:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+CasteliaCity25_Npc_NurseryAideMassage:
     ActorsPauseAll
     WorkSetConst 0x8021, 0
     SEPlay SEQ_SE_MESSAGE
@@ -186,7 +186,7 @@ L_026F:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+CasteliaCity25_Npc_HikerNickname:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -198,7 +198,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+CasteliaCity25_Npc_PokemonCryFaafoon:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

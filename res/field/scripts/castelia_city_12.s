@@ -1,23 +1,23 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_12.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
+    ScriptEntry CasteliaCity12_Init_IrisSewers
+    ScriptEntry CasteliaCity12_Npc_IrisSewers
+    ScriptEntry CasteliaCity12_Npc_WorkerSewers
+    ScriptEntry CasteliaCity12_Init_Setup
+    ScriptEntry CasteliaCity12_Init_PlaceActors
+    ScriptEntry CasteliaCity12_Trigger_IrisFriend
+    ScriptEntry CasteliaCity12_Trigger_IrisFriend2
+    ScriptEntry CasteliaCity12_Npc_RoughneckThumbs
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_4:
+CasteliaCity12_Init_Setup:
     VMHalt
 
-Script_5:
+CasteliaCity12_Init_PlaceActors:
     VMStackPush EVENT_WORK_0x40b2
     VMStackPushConst 1
     VMStackCmp CMP_LT
@@ -27,7 +27,7 @@ Script_5:
 L_0055:
     VMHalt
 
-Script_1:
+CasteliaCity12_Init_IrisSewers:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
@@ -108,7 +108,7 @@ Movement_01C0:
     Move 18, 1
     MoveEnd
 
-Script_6:
+CasteliaCity12_Trigger_IrisFriend:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
@@ -130,7 +130,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+CasteliaCity12_Trigger_IrisFriend2:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
@@ -153,7 +153,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+CasteliaCity12_Npc_IrisSewers:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40b2
     VMStackPushConst 3
@@ -180,7 +180,7 @@ L_02D7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+CasteliaCity12_Npc_RoughneckThumbs:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -192,7 +192,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+CasteliaCity12_Npc_WorkerSewers:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40b2
     VMStackPushConst 1

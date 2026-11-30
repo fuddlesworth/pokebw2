@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/global_10400.h"
 
-    ScriptEntry Script_1
+    ScriptEntry VendingMachine_Global_BuyDrink
     ScriptEntriesEnd
 
-Script_1:
+VendingMachine_Global_BuyDrink:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0

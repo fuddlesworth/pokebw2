@@ -1,19 +1,19 @@
 #include "asm/field_script.inc"
 #include "text/script/route_gate.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry RouteGate_Bg_BulletinBoard
+    ScriptEntry RouteGate_Npc_GateAttendant
+    ScriptEntry RouteGate_Npc_SchoolKid
     ScriptEntriesEnd
 
-Script_1:
+RouteGate_Bg_BulletinBoard:
     ActorsPauseAll
     GimmickGateViewBoard 36
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+RouteGate_Npc_GateAttendant:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -25,7 +25,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+RouteGate_Npc_SchoolKid:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

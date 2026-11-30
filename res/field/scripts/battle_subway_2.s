@@ -3,20 +3,20 @@
 
 // Script plugin 1, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry BattleSubway2_Init_PlaceActors
+    ScriptEntry BattleSubway2_Init_Enter
+    ScriptEntry BattleSubway2_Npc_DepotAgentChallenge
+    ScriptEntry BattleSubway2_Npc_WorkerSex
+    ScriptEntry BattleSubway2_Event_Chat
+    ScriptEntry BattleSubway2_Init_ChallengeReward
+    ScriptEntry BattleSubway2_Bg_SubwayMap
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
 
-Script_1:
+BattleSubway2_Init_PlaceActors:
     Tool 21, 0, 0, 32803
     ActorSetGPosition 0, 17, 0, 14, 3
     ActorSetGPosition 1, 76, 0, 14, 2
@@ -31,7 +31,7 @@ Script_1:
 L_008B:
     VMHalt
 
-Script_2:
+BattleSubway2_Init_Enter:
     Tool 21, 0, 0, 32803
     FieldGetContinueFlag 0x8010
     VMStackPush 0x8010
@@ -64,7 +64,7 @@ L_00F0:
 L_0117:
     VMHalt
 
-Script_3:
+BattleSubway2_Npc_DepotAgentChallenge:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -720,7 +720,7 @@ L_0B5B:
 L_0B7D:
     VMReturn
 
-Script_4:
+BattleSubway2_Npc_WorkerSex:
     ActorsPauseAll
     WorkSetConst 0x8028, 0
     WorkSetConst 0x8029, 0
@@ -777,7 +777,7 @@ L_0C3A:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+BattleSubway2_Event_Chat:
     ActorsPauseAll
     Tool 21, 0, 0, 32803
     VMStackPush 0x8023
@@ -848,7 +848,7 @@ L_0CE2:
     WorkSetConst 0x802a, 0
     VMReturn
 
-Script_6:
+BattleSubway2_Init_ChallengeReward:
     ActorsPauseAll
     WorkSetConst 0x802e, 0
     WorkSetConst 0x802f, 0
@@ -1546,7 +1546,7 @@ L_18E3:
     Tool 202, 100, 0, 0
     VMReturn
 
-Script_7:
+BattleSubway2_Bg_SubwayMap:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a subway map of the Unova region.[f000]븁\u0000"

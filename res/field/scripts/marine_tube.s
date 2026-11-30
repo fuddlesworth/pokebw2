@@ -1,14 +1,14 @@
 #include "asm/field_script.inc"
 #include "text/script/marine_tube.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
+    ScriptEntry MarineTube_Init_HollowPeriod
+    ScriptEntry MarineTube_Npc_ThirstyBackersM
+    ScriptEntry MarineTube_Npc_BlackBelt
+    ScriptEntry MarineTube_Npc_BackersM
+    ScriptEntry MarineTube_Npc_Striker
+    ScriptEntry MarineTube_Npc_Traveler
+    ScriptEntry MarineTube_Npc_Socialite
+    ScriptEntry MarineTube_Npc_PoisonCheck
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -16,11 +16,11 @@
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8024, 0
 
-Script_1:
+MarineTube_Init_HollowPeriod:
     HiddenHollowSetPeriod
     VMHalt
 
-Script_2:
+MarineTube_Npc_ThirstyBackersM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -120,7 +120,7 @@ Movement_0188:
     Move 1, 1
     MoveEnd
 
-Script_3:
+MarineTube_Npc_BlackBelt:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -132,7 +132,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+MarineTube_Npc_BackersM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -144,7 +144,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+MarineTube_Npc_Striker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -156,7 +156,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+MarineTube_Npc_Traveler:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -168,7 +168,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+MarineTube_Npc_Socialite:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -180,7 +180,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+MarineTube_Npc_PoisonCheck:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

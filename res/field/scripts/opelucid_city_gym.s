@@ -1,27 +1,27 @@
 #include "asm/field_script.inc"
 #include "text/script/opelucid_city_gym.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
+    ScriptEntry OpelucidCityGym_Init_ResetGimmick
+    ScriptEntry OpelucidCityGym_Trigger_MoveA
+    ScriptEntry OpelucidCityGym_Trigger_MoveB
+    ScriptEntry OpelucidCityGym_Trigger_MoveC
+    ScriptEntry OpelucidCityGym_Trigger_MoveDBattle
+    ScriptEntry OpelucidCityGym_Npc_VeteranAimTop
+    ScriptEntry OpelucidCityGym_Npc_VeteranTripleBattles
+    ScriptEntry OpelucidCityGym_Npc_VeteranRotationBattles
+    ScriptEntry OpelucidCityGym_Npc_VeteranOffense
+    ScriptEntry OpelucidCityGym_Npc_VeteranDefense
+    ScriptEntry OpelucidCityGym_Npc_GuideBadgeCheck
+    ScriptEntry OpelucidCityGym_Npc_Drayden
+    ScriptEntry OpelucidCityGym_Trigger_Button
+    ScriptEntry OpelucidCityGym_Sign_Gym
+    ScriptEntry OpelucidCityGym_Trigger_Welcome
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+OpelucidCityGym_Init_ResetGimmick:
     GimmickResetOpelucid
     WorkSetConst 0x8023, 0
     TrainerFlagGet TRAINER_VETERAN_LUCIUS, 0x8023
@@ -42,7 +42,7 @@ L_0083:
     WorkSetConst 0x8023, 0
     VMHalt
 
-Script_2:
+OpelucidCityGym_Trigger_MoveA:
     ActorsPauseAll
     SEPlay SEQ_SE_SW_DRGGYM_06
     ActorCommandExec 255, Movement_07CC
@@ -54,7 +54,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+OpelucidCityGym_Trigger_MoveB:
     ActorsPauseAll
     SEPlay SEQ_SE_SW_DRGGYM_06
     ActorCommandExec 255, Movement_07DC
@@ -66,7 +66,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+OpelucidCityGym_Trigger_MoveC:
     ActorsPauseAll
     SEPlay SEQ_SE_SW_DRGGYM_06
     ActorCommandExec 255, Movement_07EC
@@ -78,7 +78,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+OpelucidCityGym_Trigger_MoveDBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_SW_DRGGYM_06
     ActorCommandExec 255, Movement_07FC
@@ -108,7 +108,7 @@ L_015C:
     TrainerFlagSet 0x8024
     VMReturn
 
-Script_6:
+OpelucidCityGym_Npc_VeteranAimTop:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -148,7 +148,7 @@ L_01DC:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+OpelucidCityGym_Npc_VeteranTripleBattles:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -205,7 +205,7 @@ L_0297:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+OpelucidCityGym_Npc_VeteranRotationBattles:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -262,7 +262,7 @@ L_0358:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+OpelucidCityGym_Npc_VeteranDefense:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -303,7 +303,7 @@ L_03E6:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+OpelucidCityGym_Npc_VeteranOffense:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -344,7 +344,7 @@ L_046E:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+OpelucidCityGym_Trigger_Welcome:
     ActorsPauseAll
     ActorCommandExec 0, Movement_080C
     ActorCommandWait
@@ -392,7 +392,7 @@ L_052F:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+OpelucidCityGym_Npc_GuideBadgeCheck:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -432,7 +432,7 @@ L_05A6:
     EvCameraEnd
     VMReturn
 
-Script_12:
+OpelucidCityGym_Npc_Drayden:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -550,7 +550,7 @@ L_0748:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+OpelucidCityGym_Trigger_Button:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40cf
     VMStackPushConst 1
@@ -565,7 +565,7 @@ L_0775:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+OpelucidCityGym_Sign_Gym:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     WorkSetConst 0x802f, 0

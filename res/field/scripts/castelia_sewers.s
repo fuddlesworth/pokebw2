@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_sewers.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry CasteliaSewers_Init_Setup
+    ScriptEntry CasteliaSewers_Init_Load
+    ScriptEntry CasteliaSewers_Trigger_TeamPlasmaBattle
+    ScriptEntry CasteliaSewers_Trigger_RivalHurry
+    ScriptEntry CasteliaSewers_Trigger_DroppedSomething
+    ScriptEntry CasteliaSewers_Npc_PersonDroppedSomething
+    ScriptEntry CasteliaSewers_Npc_ClerkReturned
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -15,7 +15,7 @@
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8024, 0
 
-Script_1:
+CasteliaSewers_Init_Setup:
     VMStackPush EVENT_WORK_0x40b3
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -29,10 +29,10 @@ Script_1:
 L_0063:
     VMHalt
 
-Script_2:
+CasteliaSewers_Init_Load:
     VMHalt
 
-Script_4:
+CasteliaSewers_Trigger_RivalHurry:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0966
     VMStackPushConst 1
@@ -235,7 +235,7 @@ L_0388:
     Move 35, 1
     MoveEnd
 
-Script_3:
+CasteliaSewers_Trigger_TeamPlasmaBattle:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
@@ -460,7 +460,7 @@ L_052B:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+CasteliaSewers_Trigger_DroppedSomething:
     ActorsPauseAll
     ActorCommandExec 21, Movement_0848
     VMSleep 40
@@ -478,7 +478,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+CasteliaSewers_Npc_PersonDroppedSomething:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -490,7 +490,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+CasteliaSewers_Npc_ClerkReturned:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

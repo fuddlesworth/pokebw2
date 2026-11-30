@@ -1,20 +1,20 @@
 #include "asm/field_script.inc"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry BlackCityGate_Event_Placeholder
+    ScriptEntry BlackCityGate_Event_PlaceholderB
+    ScriptEntry BlackCityGate_Event_PlaceholderC
     ScriptEntriesEnd
 
-Script_2:
+BlackCityGate_Event_PlaceholderB:
     VMHalt
 
-Script_1:
+BlackCityGate_Event_Placeholder:
     ActorsPauseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+BlackCityGate_Event_PlaceholderC:
     ActorsPauseAll
     FinishAllEvents
     ActorsUnpauseAll

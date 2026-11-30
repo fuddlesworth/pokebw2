@@ -1,21 +1,21 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_14.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
+    ScriptEntry CasteliaCity14_Bg_PaintingWhiteBlackDragons
+    ScriptEntry CasteliaCity14_Bg_PaintingSinMoneyStack
+    ScriptEntry CasteliaCity14_Bg_PaintingUglyTruth
+    ScriptEntry CasteliaCity14_Bg_PaintingVanishedHero
+    ScriptEntry CasteliaCity14_Bg_PaintingEternalIdeals
+    ScriptEntry CasteliaCity14_Bg_PaintingTwoBeingsMeeting
+    ScriptEntry CasteliaCity14_Npc_ClerkArtist
+    ScriptEntry CasteliaCity14_Npc_PersonExhibit
+    ScriptEntry CasteliaCity14_Npc_SocialiteGym
+    ScriptEntry CasteliaCity14_Bg_PaintingRecipient
+    ScriptEntry CasteliaCity14_Bg_PaintingMovingPokemon
+    ScriptEntry CasteliaCity14_Bg_PaintingGift
     ScriptEntriesEnd
 
-Script_1:
+CasteliaCity14_Bg_PaintingWhiteBlackDragons:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Title “White and Black Dragons\""
@@ -26,7 +26,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+CasteliaCity14_Bg_PaintingSinMoneyStack:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Title “Sin and Money Stack Up\""
@@ -37,7 +37,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+CasteliaCity14_Bg_PaintingUglyTruth:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Title “Ugly Truth\""
@@ -48,7 +48,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+CasteliaCity14_Bg_PaintingVanishedHero:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Title “Vanished Hero\""
@@ -59,7 +59,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+CasteliaCity14_Bg_PaintingEternalIdeals:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Title “Eternal Ideals\""
@@ -70,7 +70,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+CasteliaCity14_Bg_PaintingTwoBeingsMeeting:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Title “Two Beings--A Meeting\nThat Must Occur\""
@@ -81,7 +81,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+CasteliaCity14_Npc_ClerkArtist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -283,7 +283,7 @@ L_03DA:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+CasteliaCity14_Npc_PersonExhibit:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -295,7 +295,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+CasteliaCity14_Npc_SocialiteGym:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -307,7 +307,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+CasteliaCity14_Bg_PaintingRecipient:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Title “The Recipient\""
@@ -318,7 +318,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+CasteliaCity14_Bg_PaintingMovingPokemon:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Title “The Moving Pokémon\""
@@ -329,7 +329,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+CasteliaCity14_Bg_PaintingGift:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Title “A Gift\""

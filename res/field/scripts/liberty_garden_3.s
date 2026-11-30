@@ -1,16 +1,16 @@
 #include "asm/field_script.inc"
 #include "text/script/liberty_garden_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry LibertyGarden3_Init_VictiniCheck
+    ScriptEntry LibertyGarden3_Event_Unused1
+    ScriptEntry LibertyGarden3_Event_Unused2
+    ScriptEntry LibertyGarden3_Trigger_VictiniEncounter
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+LibertyGarden3_Init_VictiniCheck:
     PokemonPartyGetCount 0x8020, 0
 
 L_002A:
@@ -33,16 +33,16 @@ L_005C:
 L_006C:
     VMHalt
 
-Script_2:
+LibertyGarden3_Event_Unused1:
     VMHalt
 
-Script_3:
+LibertyGarden3_Event_Unused2:
     ActorsPauseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+LibertyGarden3_Trigger_VictiniEncounter:
     ActorsPauseAll
     // "Victini seems to want to get out\nof the Poké Ball...[f000]븀\u0000\nWill you let it out?[f000]븁\u0000"
     InfoMessage LibertyGarden3_Text_VictiniSeemsWantGet, 1

@@ -1,17 +1,17 @@
 #include "asm/field_script.inc"
 #include "text/script/celestial_tower_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry CelestialTower2_Init_PlaceActors
+    ScriptEntry CelestialTower2_Npc_JuniperBadgeCheck
+    ScriptEntry CelestialTower2_Npc_WaitressJan
+    ScriptEntry CelestialTower2_Npc_PersonTopTower
+    ScriptEntry CelestialTower2_Npc_PolicemanCelestialTower
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+CelestialTower2_Init_PlaceActors:
     VMStackPush EVENT_WORK_0x40ee
     VMStackPushConst 2
     VMStackCmp CMP_GE
@@ -25,7 +25,7 @@ Script_1:
 L_0057:
     VMHalt
 
-Script_2:
+CelestialTower2_Npc_JuniperBadgeCheck:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -199,7 +199,7 @@ Movement_02D8:
     Move 33, 1
     MoveEnd
 
-Script_3:
+CelestialTower2_Npc_WaitressJan:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -256,7 +256,7 @@ L_03CB:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+CelestialTower2_Npc_PersonTopTower:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -268,7 +268,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+CelestialTower2_Npc_PolicemanCelestialTower:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

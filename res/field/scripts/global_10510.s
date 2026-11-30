@@ -1,7 +1,7 @@
 #include "asm/field_script.inc"
 #include "text/script/global_10510.h"
 
-    ScriptEntry Script_1
+    ScriptEntry DroppedItem_Global_ReturnLostItem
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -11,7 +11,7 @@
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8026, 0
 
-Script_1:
+DroppedItem_Global_ReturnLostItem:
     ActorsPauseAll
     DebugPrint EVENT_WORK_0x4188
     WorkCmpConst EVENT_WORK_0x4188, 2

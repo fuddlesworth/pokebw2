@@ -3,14 +3,14 @@
 
 // Script plugin 10, from the zones that start its scripts
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry PokestarMovie_Global_Receptionist
+    ScriptEntry PokestarMovie_Global_Monitor
+    ScriptEntry PokestarMovie_Global_ReceptionTour
+    ScriptEntry PokestarMovie_Global_InitPosition
+    ScriptEntry PokestarMovie_Global_MovieResult
     ScriptEntriesEnd
 
-Script_4:
+PokestarMovie_Global_InitPosition:
     VMStackPush EVENT_WORK_0x410a
     VMStackPushConst 3
     VMStackCmp CMP_LT
@@ -30,7 +30,7 @@ L_0041:
     WorkSetConst 0x8027, 0
     WorkSetConst 0x8028, 0
 
-Script_3:
+PokestarMovie_Global_ReceptionTour:
     ActorsPauseAll
     // "Here we are!\nThis is the reception area.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10865_Text_HereWeReceptionArea, 25, 2, 0
@@ -245,7 +245,7 @@ Movement_041C:
     Move 34, 1
     MoveEnd
 
-Script_1:
+PokestarMovie_Global_Receptionist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -589,7 +589,7 @@ L_0906:
 L_090C:
     VMReturn
 
-Script_5:
+PokestarMovie_Global_MovieResult:
     ActorsPauseAll
     VMCall L_0922
     WorkSetConst EVENT_WORK_0x4000, 0
@@ -746,7 +746,7 @@ Movement_0B18:
     Move 12, 10
     MoveEnd
 
-Script_2:
+PokestarMovie_Global_Monitor:
     ActorsPauseAll
     WorkSetConst 0x8029, 0
     CountMovieFlags 5, 0x8029

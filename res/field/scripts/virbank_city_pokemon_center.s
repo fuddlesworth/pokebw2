@@ -3,14 +3,14 @@
 
 // Script plugin 13, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry VirbankCityPokemonCenter_Npc_Nurse
+    ScriptEntry VirbankCityPokemonCenter_Npc_Nurse_2
+    ScriptEntry VirbankCityPokemonCenter_Npc_PoisonTwins
+    ScriptEntry VirbankCityPokemonCenter_Npc_BadgeWorker
+    ScriptEntry VirbankCityPokemonCenter_Npc_PersonalityQuiz
     ScriptEntriesEnd
 
-Script_1:
+VirbankCityPokemonCenter_Npc_Nurse:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -25,7 +25,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+VirbankCityPokemonCenter_Npc_Nurse_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -40,7 +40,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+VirbankCityPokemonCenter_Npc_PoisonTwins:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -52,7 +52,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+VirbankCityPokemonCenter_Npc_BadgeWorker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -78,7 +78,7 @@ L_00D8:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+VirbankCityPokemonCenter_Npc_PersonalityQuiz:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

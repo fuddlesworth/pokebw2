@@ -1,22 +1,22 @@
 #include "asm/field_script.inc"
 #include "text/script/village_bridge.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
+    ScriptEntry VillageBridge_Sign_Bridge
+    ScriptEntry VillageBridge_Sign_Bridge_2
+    ScriptEntry VillageBridge_Sign_Restaurant
+    ScriptEntry VillageBridge_Npc_Derleth
+    ScriptEntry VillageBridge_Npc_Aickman
+    ScriptEntry VillageBridge_Npc_Russo
+    ScriptEntry VillageBridge_Npc_Koontz
+    ScriptEntry VillageBridge_Npc_Stonewall
+    ScriptEntry VillageBridge_Trigger_StonewallBattle
+    ScriptEntry VillageBridge_Npc_Man
+    ScriptEntry VillageBridge_Npc_Artist
+    ScriptEntry VillageBridge_Npc_Backpacker
+    ScriptEntry VillageBridge_Npc_ThirstyRunner
+    ScriptEntry VillageBridge_Init_Position
+    ScriptEntry VillageBridge_Npc_Lass
+    ScriptEntry VillageBridge_Npc_Gentleman
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -25,7 +25,7 @@
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8025, 0
 
-Script_14:
+VillageBridge_Init_Position:
     VMStackPush EVENT_WORK_0x40d4
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -35,7 +35,7 @@ Script_14:
 L_0083:
     VMHalt
 
-Script_1:
+VillageBridge_Sign_Bridge:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -46,7 +46,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+VillageBridge_Sign_Bridge_2:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -57,7 +57,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+VillageBridge_Sign_Restaurant:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -68,7 +68,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+VillageBridge_Npc_Derleth:
     ActorsPauseAll
     InteractiveSoundSwitchQuery 0x8010, 1
     VMStackPush 0x8010
@@ -129,7 +129,7 @@ L_018C:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+VillageBridge_Npc_Aickman:
     ActorsPauseAll
     InteractiveSoundSwitchQuery 0x8010, 3
     VMStackPush 0x8010
@@ -190,7 +190,7 @@ L_024B:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+VillageBridge_Npc_Russo:
     ActorsPauseAll
     InteractiveSoundSwitchQuery 0x8010, 2
     VMStackPush 0x8010
@@ -251,7 +251,7 @@ L_030A:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+VillageBridge_Npc_Koontz:
     ActorsPauseAll
     InteractiveSoundSwitchQuery 0x8010, 4
     VMStackPush 0x8010
@@ -312,7 +312,7 @@ L_03C9:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+VillageBridge_Npc_Stonewall:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -339,7 +339,7 @@ L_040A:
 L_040C:
     VMReturn
 
-Script_9:
+VillageBridge_Trigger_StonewallBattle:
     ActorsPauseAll
     PlayerGetDirection 0x8010
     WorkCmpConst 0x8010, 2
@@ -692,7 +692,7 @@ L_0913:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+VillageBridge_Npc_Man:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -704,7 +704,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+VillageBridge_Npc_Artist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -716,7 +716,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+VillageBridge_Npc_Backpacker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -728,7 +728,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+VillageBridge_Npc_Gentleman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -740,7 +740,7 @@ Script_16:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+VillageBridge_Npc_ThirstyRunner:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1023,7 +1023,7 @@ Movement_0C88:
     Move 160, 1
     MoveEnd
 
-Script_15:
+VillageBridge_Npc_Lass:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x01d4
     VMStackPushConst 1

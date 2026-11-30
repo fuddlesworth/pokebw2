@@ -3,18 +3,18 @@
 
 // Script plugin 10, from the zones that start its scripts
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
+    ScriptEntry PokestarStudios_Global_InitFlags
+    ScriptEntry PokestarStudios_Global_InitPosition
+    ScriptEntry PokestarStudios_Global_Director
+    ScriptEntry PokestarStudios_Global_TriggerLookingForward
+    ScriptEntry PokestarStudios_Global_BrycenArrives
+    ScriptEntry PokestarStudios_Global_Staff
+    ScriptEntry PokestarStudios_Global_Assistant
+    ScriptEntry PokestarStudios_Global_StageDreams
+    ScriptEntry PokestarStudios_Global_InitMedal
     ScriptEntriesEnd
 
-Script_1:
+PokestarStudios_Global_InitFlags:
     FlagSet EVENT_FLAG_0x0392
     FlagReset EVENT_FLAG_0x0393
     VMStackPushFlag EVENT_FLAG_0x0988
@@ -32,7 +32,7 @@ L_004F:
 L_0057:
     VMHalt
 
-Script_2:
+PokestarStudios_Global_InitPosition:
     VMStackPushFlag EVENT_FLAG_0x0988
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -74,7 +74,7 @@ L_00DA:
     WorkSetConst 0x8029, 0
     WorkSetConst 0x802a, 0
 
-Script_3:
+PokestarStudios_Global_Director:
     ActorsPauseAll
     Pokestar_Create
     WorkSetConst 0x8022, 1
@@ -833,7 +833,7 @@ L_0B8C:
     WorkSetConst 0x802d, 0
     VMReturn
 
-Script_5:
+PokestarStudios_Global_BrycenArrives:
     ActorsPauseAll
     VMSleep 10
     WordSetPlayerName 0
@@ -916,7 +916,7 @@ Movement_0CD0:
     Move 12, 1
     MoveEnd
 
-Script_4:
+PokestarStudios_Global_TriggerLookingForward:
     ActorsPauseAll
     ActorCommandExec 1, Movement_0E7C
     ActorCommandWait
@@ -938,7 +938,7 @@ Movement_0D1C:
     Move 12, 1
     MoveEnd
 
-Script_6:
+PokestarStudios_Global_Staff:
     ActorsPauseAll
     WordSetPlayerName 0
     SEPlay SEQ_SE_MESSAGE
@@ -951,7 +951,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+PokestarStudios_Global_Assistant:
     ActorsPauseAll
     WordSetPlayerName 0
     SEPlay SEQ_SE_MESSAGE
@@ -964,7 +964,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+PokestarStudios_Global_StageDreams:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -976,7 +976,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+PokestarStudios_Global_InitMedal:
     ActorsPauseAll
     ActorCommandExec 2, Movement_0E34
     ActorCommandExec 255, Movement_0E64

@@ -3,13 +3,13 @@
 
 // Script plugin 13, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry AccumulaTownPokemonCenter_Npc_NurseCounterRight
+    ScriptEntry AccumulaTownPokemonCenter_Npc_NurseCounterLeft
+    ScriptEntry AccumulaTownPokemonCenter_Npc_PersonPcBoxes
+    ScriptEntry AccumulaTownPokemonCenter_Npc_LassPokedex
     ScriptEntriesEnd
 
-Script_1:
+AccumulaTownPokemonCenter_Npc_NurseCounterRight:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -24,7 +24,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+AccumulaTownPokemonCenter_Npc_NurseCounterLeft:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -39,7 +39,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+AccumulaTownPokemonCenter_Npc_PersonPcBoxes:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -51,7 +51,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+AccumulaTownPokemonCenter_Npc_LassPokedex:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

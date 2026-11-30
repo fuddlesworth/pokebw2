@@ -1,17 +1,17 @@
 #include "asm/field_script.inc"
 #include "text/script/bridge_gate_gate_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry BridgeGateGate3_Init_PlaceActors
+    ScriptEntry BridgeGateGate3_Npc_Youngster
+    ScriptEntry BridgeGateGate3_Npc_BackersF
+    ScriptEntry BridgeGateGate3_Npc_BackersBridgeHalted
+    ScriptEntry BridgeGateGate3_Trigger_BridgeHalted
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+BridgeGateGate3_Init_PlaceActors:
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -21,7 +21,7 @@ Script_1:
 L_0047:
     VMHalt
 
-Script_2:
+BridgeGateGate3_Npc_Youngster:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -33,7 +33,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+BridgeGateGate3_Npc_BackersF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -45,7 +45,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+BridgeGateGate3_Npc_BackersBridgeHalted:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 0
@@ -72,7 +72,7 @@ L_00C4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+BridgeGateGate3_Trigger_BridgeHalted:
     ActorsPauseAll
     PlayerGetGPosition 0x8021, 0x8022
     VMStackPush 0x8022

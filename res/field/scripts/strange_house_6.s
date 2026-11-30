@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/strange_house_6.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry StrangeHouse6_Trigger_DarkDream
+    ScriptEntry StrangeHouse6_Bg_Markings
+    ScriptEntry StrangeHouse6_Bg_Painting
     ScriptEntriesEnd
 
-Script_1:
+StrangeHouse6_Trigger_DarkDream:
     ActorsPauseAll
     VMSleep 16
     FlagReset EVENT_FLAG_0x0382
@@ -27,7 +27,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+StrangeHouse6_Bg_Markings:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "There are markings on the wall\nwhere the portrait was hung..."
@@ -38,7 +38,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+StrangeHouse6_Bg_Painting:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Could there be another painting\nbehind the scratches?"

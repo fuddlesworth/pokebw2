@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/route_4_7.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry Route4_7_Npc_Gentleman
+    ScriptEntry Route4_7_Npc_ThursdayFan
+    ScriptEntry Route4_7_Npc_Backer
     ScriptEntriesEnd
 
-Script_1:
+Route4_7_Npc_Gentleman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -18,7 +18,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route4_7_Npc_ThursdayFan:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -30,7 +30,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+Route4_7_Npc_Backer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

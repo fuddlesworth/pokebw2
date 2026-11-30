@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/bridge_gate_gate_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry BridgeGateGate2_Npc_Roughneck
+    ScriptEntry BridgeGateGate2_Npc_BackpackerM
+    ScriptEntry BridgeGateGate2_Npc_ScientistChat
     ScriptEntriesEnd
 
-Script_1:
+BridgeGateGate2_Npc_Roughneck:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -18,7 +18,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+BridgeGateGate2_Npc_BackpackerM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -30,7 +30,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+BridgeGateGate2_Npc_ScientistChat:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001

@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry NewGame_Global_Start
+    ScriptEntry NewGame_Global_Continue
+    ScriptEntry NewGame_Global_GiveRunningShoes
     ScriptEntriesEnd
 
-Script_1:
+NewGame_Global_Start:
     VMCall L_0024
     VMCall L_0324
     FieldSetTeleportZone 18
@@ -248,7 +248,7 @@ L_03A8:
     SurveyWriteOwnAnswer 29, 1
     VMReturn
 
-Script_3:
+NewGame_Global_GiveRunningShoes:
     VMCall L_0024
     FieldSetTeleportZone 3
     FlagSet EVENT_FLAG_0x006a
@@ -257,7 +257,7 @@ Script_3:
     GiveRunningShoes
     VMHalt
 
-Script_2:
+NewGame_Global_Continue:
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 0
     VMStackCmp CMP_EQ

@@ -1,14 +1,14 @@
 #include "asm/field_script.inc"
 #include "text/script/rumination_field.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry RuminationField_Init_Setup
+    ScriptEntry RuminationField_Npc_RangerStory
     ScriptEntriesEnd
 
-Script_1:
+RuminationField_Init_Setup:
     VMHalt
 
-Script_2:
+RuminationField_Npc_RangerStory:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

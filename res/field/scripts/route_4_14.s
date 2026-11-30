@@ -1,8 +1,8 @@
 #include "asm/field_script.inc"
 #include "text/script/route_4_14.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry Route4_14_Npc_AceTrainerF
+    ScriptEntry Route4_14_Npc_AttackStatAdvice
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -14,7 +14,7 @@
     WorkSetConst 0x8027, 0
     WorkSetConst 0x8028, 0
 
-Script_1:
+Route4_14_Npc_AceTrainerF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -26,7 +26,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route4_14_Npc_AttackStatAdvice:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

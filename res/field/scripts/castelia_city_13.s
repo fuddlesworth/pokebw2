@@ -1,22 +1,22 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_13.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
+    ScriptEntry CasteliaCity13_Npc_ScientistStatistician
+    ScriptEntry CasteliaCity13_Trigger_Survey
+    ScriptEntry CasteliaCity13_Npc_BackersSurvey
+    ScriptEntry CasteliaCity13_Npc_YoungsterGreeting
+    ScriptEntry CasteliaCity13_Npc_LadyThanks
+    ScriptEntry CasteliaCity13_Npc_PersonHappyPhrase
+    ScriptEntry CasteliaCity13_Npc_SurveyRank1
+    ScriptEntry CasteliaCity13_Npc_SurveyRank2
+    ScriptEntry CasteliaCity13_Npc_SurveyRank3
+    ScriptEntry CasteliaCity13_Npc_SurveyRank4
+    ScriptEntry CasteliaCity13_Npc_SurveyRank5
+    ScriptEntry CasteliaCity13_Npc_SurveyRank6
+    ScriptEntry CasteliaCity13_Npc_SurveyRank7
+    ScriptEntry CasteliaCity13_Bg_SurveyRank
+    ScriptEntry CasteliaCity13_Init_Setup
+    ScriptEntry CasteliaCity13_Npc_HarlequinStatistics
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -93,7 +93,7 @@ L_01B8:
     WorkSetConst EVENT_WORK_0x408e, 0
     VMReturn
 
-Script_1:
+CasteliaCity13_Npc_ScientistStatistician:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -7065,7 +7065,7 @@ L_60E5:
     VMCall L_017A
     VMReturn
 
-Script_2:
+CasteliaCity13_Trigger_Survey:
     ActorsPauseAll
     ActorCommandExec 10, Movement_7940
     ActorCommandWait
@@ -7111,7 +7111,7 @@ L_618E:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+CasteliaCity13_Npc_BackersSurvey:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -8854,7 +8854,7 @@ Movement_798C:
     Move 3, 1
     MoveEnd
 
-Script_4:
+CasteliaCity13_Npc_YoungsterGreeting:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -8910,7 +8910,7 @@ L_7A4F:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+CasteliaCity13_Npc_LadyThanks:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -8973,7 +8973,7 @@ L_7B29:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+CasteliaCity13_Npc_PersonHappyPhrase:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -9027,7 +9027,7 @@ L_7BDE:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+CasteliaCity13_Npc_SurveyRank1:
     ActorsPauseAll
     SurveyGetRank 0x8010
     WorkCmpConst 0x8010, 1
@@ -9088,7 +9088,7 @@ L_7C8B:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+CasteliaCity13_Npc_SurveyRank2:
     ActorsPauseAll
     SurveyGetRank 0x8010
     WorkCmpConst 0x8010, 1
@@ -9149,7 +9149,7 @@ L_7D51:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+CasteliaCity13_Npc_SurveyRank3:
     ActorsPauseAll
     SurveyGetRank 0x8010
     WorkCmpConst 0x8010, 2
@@ -9201,7 +9201,7 @@ L_7DF8:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+CasteliaCity13_Npc_SurveyRank4:
     ActorsPauseAll
     SurveyGetRank 0x8010
     WorkCmpConst 0x8010, 2
@@ -9253,7 +9253,7 @@ L_7E9F:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+CasteliaCity13_Npc_SurveyRank5:
     ActorsPauseAll
     SurveyGetRank 0x8010
     WorkCmpConst 0x8010, 3
@@ -9296,7 +9296,7 @@ L_7F27:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+CasteliaCity13_Npc_SurveyRank6:
     ActorsPauseAll
     SurveyGetRank 0x8010
     WorkCmpConst 0x8010, 4
@@ -9330,7 +9330,7 @@ L_7F90:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+CasteliaCity13_Npc_SurveyRank7:
     ActorsPauseAll
     SurveyGetRank 0x8010
     WorkCmpConst 0x8010, 5
@@ -9355,7 +9355,7 @@ L_7FDA:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+CasteliaCity13_Bg_SurveyRank:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     SurveyShowRankMessage
@@ -9363,7 +9363,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+CasteliaCity13_Npc_HarlequinStatistics:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -9396,7 +9396,7 @@ L_8064:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+CasteliaCity13_Init_Setup:
     SurveyGetRank 0x8010
     FlagSet EVENT_FLAG_0x027d
     FlagSet EVENT_FLAG_0x027e

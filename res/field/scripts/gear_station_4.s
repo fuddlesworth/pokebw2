@@ -3,44 +3,44 @@
 
 // Script plugin 1, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry GearStation4_Init_TrainState1
+    ScriptEntry GearStation4_Init_TrainState4
+    ScriptEntry GearStation4_Init_TrainState2
+    ScriptEntry GearStation4_Init_TrainState3
+    ScriptEntry GearStation4_Npc_Attendant
+    ScriptEntry GearStation4_Npc_Receptionist
+    ScriptEntry GearStation4_Bg_SubwayMap
     ScriptEntriesEnd
 
-Script_1:
+GearStation4_Init_TrainState1:
     ActorsPauseAll
     RTCallGlobal 10334
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+GearStation4_Init_TrainState4:
     ActorsPauseAll
     RTCallGlobal 10335
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+GearStation4_Init_TrainState2:
     ActorsPauseAll
     RTCallGlobal 10336
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+GearStation4_Init_TrainState3:
     ActorsPauseAll
     RTCallGlobal 10337
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+GearStation4_Npc_Attendant:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -55,7 +55,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+GearStation4_Npc_Receptionist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -70,7 +70,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+GearStation4_Bg_SubwayMap:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a subway map of the Unova region.[f000]븁\u0000"

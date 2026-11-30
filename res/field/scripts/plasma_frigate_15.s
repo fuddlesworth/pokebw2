@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/plasma_frigate_15.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry PlasmaFrigate15_Npc_GruntHelping
+    ScriptEntry PlasmaFrigate15_Npc_GruntBeds
+    ScriptEntry PlasmaFrigate15_Bg_Bed
     ScriptEntriesEnd
 
-Script_1:
+PlasmaFrigate15_Npc_GruntHelping:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -18,7 +18,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+PlasmaFrigate15_Npc_GruntBeds:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -30,7 +30,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+PlasmaFrigate15_Bg_Bed:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     WordSetPlayerName 0

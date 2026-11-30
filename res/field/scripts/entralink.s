@@ -1,37 +1,37 @@
 #include "asm/field_script.inc"
 #include "text/script/entralink.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
+    ScriptEntry Entralink_Init_SetPosition
+    ScriptEntry Entralink_Init_Setup
+    ScriptEntry Entralink_Event_Empty
+    ScriptEntry Entralink_Bg_FunfestMission
+    ScriptEntry Entralink_Npc_ArtistEntree
+    ScriptEntry Entralink_Npc_LadyFunfest
+    ScriptEntry Entralink_Npc_LadyEntralinkLevel
+    ScriptEntry Entralink_Init_FirstVisit
+    ScriptEntry Entralink_Npc_LadyEntreeForest
+    ScriptEntry Entralink_Npc_LadyGoBack
+    ScriptEntry Entralink_Init_ReturnPassA
+    ScriptEntry Entralink_Init_ReturnPassB
+    ScriptEntry Entralink_Init_PassPower
+    ScriptEntry Entralink_Event_WarpOut
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_1:
+Entralink_Init_SetPosition:
     VMHalt
 
-Script_2:
+Entralink_Init_Setup:
     VMHalt
 
-Script_3:
+Entralink_Event_Empty:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4000, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+Entralink_Bg_FunfestMission:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     VMCall L_0064
@@ -93,7 +93,7 @@ L_00D9:
     MessageWindowCloseAll
     VMReturn
 
-Script_8:
+Entralink_Init_FirstVisit:
     ActorsPauseAll
     ActorCommandExec 0, Movement_01D0
     ActorCommandWait
@@ -165,7 +165,7 @@ Movement_01DC:
     Move 15, 1
     MoveEnd
 
-Script_11:
+Entralink_Init_ReturnPassA:
     ActorsPauseAll
     ActorCommandExec 0, Movement_01D0
     ActorCommandWait
@@ -192,7 +192,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+Entralink_Init_ReturnPassB:
     ActorsPauseAll
     ActorCommandExec 0, Movement_01D0
     ActorCommandWait
@@ -229,7 +229,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+Entralink_Init_PassPower:
     ActorsPauseAll
     ActorCommandExec 0, Movement_0198
     ActorCommandWait
@@ -247,7 +247,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+Entralink_Npc_ArtistEntree:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -326,7 +326,7 @@ L_042A:
     ActorMessage MSGFILE_SCRIPT, Entralink_Text_EntralinkIslandWhereAdventurers, 0, 2, 0
     VMReturn
 
-Script_6:
+Entralink_Npc_LadyFunfest:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -381,7 +381,7 @@ L_04F0:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+Entralink_Npc_LadyEntralinkLevel:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -436,7 +436,7 @@ L_05BE:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+Entralink_Npc_LadyEntreeForest:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -493,7 +493,7 @@ L_0698:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+Entralink_Npc_LadyGoBack:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -505,7 +505,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+Entralink_Event_WarpOut:
     ActorsPauseAll
     // "You can go back to your\nown world from here.[f000]븁\u0000\nDo you want to go back?"
     SystemMessage Entralink_Text_CanGoBackOwn, 2

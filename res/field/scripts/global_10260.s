@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry SpeciesRegistration_Global_RegisterAllowed
+    ScriptEntry SpeciesRegistration_Global_RegisterAllowedB
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
 
-Script_1:
+SpeciesRegistration_Global_RegisterAllowed:
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8024, 0
@@ -37,7 +37,7 @@ L_005F:
     VMHalt
     WorkSetConst 0x8021, 0
 
-Script_2:
+SpeciesRegistration_Global_RegisterAllowedB:
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8027, 0

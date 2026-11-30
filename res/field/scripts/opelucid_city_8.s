@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/opelucid_city_8.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry OpelucidCity8_Npc_AceTrainerM
+    ScriptEntry OpelucidCity8_Npc_AceTrainerF
     ScriptEntriesEnd
 
-Script_1:
+OpelucidCity8_Npc_AceTrainerM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -17,7 +17,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+OpelucidCity8_Npc_AceTrainerF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

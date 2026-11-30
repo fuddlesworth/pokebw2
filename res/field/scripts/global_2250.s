@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/global_2250.h"
 
-    ScriptEntry Script_1
+    ScriptEntry EggHatch_Global_Hatch
     ScriptEntriesEnd
 
-Script_1:
+EggHatch_Global_Hatch:
     WorkSetConst 0x8020, 0
     // "Oh?[f000]븁\u0000"
     SystemMessage Global2250_Text_Oh, 2

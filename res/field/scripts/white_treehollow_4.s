@@ -2,8 +2,8 @@
 
 // Script plugin 9, from the zones that use this file
 
-    ScriptEntry Script_1
+    ScriptEntry WhiteTreehollow4_Event_Unused
     ScriptEntriesEnd
 
-Script_1:
+WhiteTreehollow4_Event_Unused:
     VMHalt

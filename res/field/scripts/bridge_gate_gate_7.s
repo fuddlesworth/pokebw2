@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/bridge_gate_gate_7.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry BridgeGateGate7_Init_PlaceActors
+    ScriptEntry BridgeGateGate7_Npc_ElevatorWasntBroken
+    ScriptEntry BridgeGateGate7_Npc_ParasolLady
+    ScriptEntry BridgeGateGate7_Npc_RoughneckGiveUltraBall
     ScriptEntriesEnd
 
-Script_1:
+BridgeGateGate7_Init_PlaceActors:
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -17,7 +17,7 @@ Script_1:
 L_0031:
     VMHalt
 
-Script_2:
+BridgeGateGate7_Npc_ElevatorWasntBroken:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 1
@@ -44,7 +44,7 @@ L_0076:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+BridgeGateGate7_Npc_ParasolLady:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -56,7 +56,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+BridgeGateGate7_Npc_RoughneckGiveUltraBall:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/twist_mountain_6.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry TwistMountain6_Bg_Ice
+    ScriptEntry TwistMountain6_Init_Flags
     ScriptEntriesEnd
 
-Script_1:
+TwistMountain6_Bg_Ice:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a rock covered with ice.\nTouching it could make you freeze."
@@ -16,7 +16,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+TwistMountain6_Init_Flags:
     FlagSet EVENT_FLAG_0x03b6
     FlagSet EVENT_FLAG_0x03b7
     FlagSet EVENT_FLAG_0x03b9

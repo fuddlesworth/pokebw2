@@ -1,18 +1,18 @@
 #include "asm/field_script.inc"
 #include "text/script/route_13.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
+    ScriptEntry Route13_Sign_Route13
+    ScriptEntry Route13_Sign_Route13Second
+    ScriptEntry Route13_Sign_TrainerTips
+    ScriptEntry Route13_Trigger_CobalionCry
+    ScriptEntry Route13_Npc_CobalionBattle
+    ScriptEntry Route13_Npc_AceTrainerTreasure
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+Route13_Sign_Route13:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -23,7 +23,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route13_Sign_Route13Second:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -34,7 +34,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+Route13_Sign_TrainerTips:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -46,7 +46,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+Route13_Trigger_CobalionCry:
     ActorsPauseAll
     PlayerGetGPosition 0x8021, 0x8022
     ActorCommandExec 255, Movement_03B4
@@ -78,7 +78,7 @@ L_00CB:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+Route13_Npc_CobalionBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -154,7 +154,7 @@ L_01E9:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+Route13_Npc_AceTrainerTreasure:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

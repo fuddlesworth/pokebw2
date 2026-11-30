@@ -1,35 +1,35 @@
 #include "asm/field_script.inc"
 #include "text/script/virbank_city.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
-    ScriptEntry Script_19
-    ScriptEntry Script_20
-    ScriptEntry Script_21
-    ScriptEntry Script_22
-    ScriptEntry Script_23
-    ScriptEntry Script_24
+    ScriptEntry VirbankCity_Trigger_RoxieIntro
+    ScriptEntry VirbankCity_Npc_Roughneck
+    ScriptEntry VirbankCity_Npc_Worker
+    ScriptEntry VirbankCity_Npc_Artist
+    ScriptEntry VirbankCity_Npc_Backer
+    ScriptEntry VirbankCity_Npc_BandMember
+    ScriptEntry VirbankCity_Npc_StudioGuard
+    ScriptEntry VirbankCity_Trigger_StudioGuard
+    ScriptEntry VirbankCity_Trigger_Xtransceiver
+    ScriptEntry VirbankCity_Trigger_PlasmaConfrontation
+    ScriptEntry VirbankCity_Npc_RoxieHelp
+    ScriptEntry VirbankCity_Npc_Rival
+    ScriptEntry VirbankCity_Npc_PlasmaGrunt
+    ScriptEntry VirbankCity_Init_Position
+    ScriptEntry VirbankCity_Sign_City
+    ScriptEntry VirbankCity_Sign_PokestarStudios
+    ScriptEntry VirbankCity_Sign_Gym
+    ScriptEntry VirbankCity_Npc_PokemonCry
+    ScriptEntry VirbankCity_Npc_MedalBacker
+    ScriptEntry VirbankCity_Npc_CGearBacker
+    ScriptEntry VirbankCity_Npc_CGearBacker_2
+    ScriptEntry VirbankCity_Npc_Youngster
+    ScriptEntry VirbankCity_Trigger_RoxieMovie
+    ScriptEntry VirbankCity_Init_NpcPosition
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
 
-Script_24:
+VirbankCity_Init_NpcPosition:
     VMStackPush EVENT_WORK_0x40ac
     VMStackPushConst 5
     VMStackCmp CMP_EQ
@@ -52,7 +52,7 @@ L_00C3:
 L_00EE:
     VMHalt
 
-Script_14:
+VirbankCity_Init_Position:
     VMStackPush EVENT_WORK_0x40ac
     VMStackPushConst 5
     VMStackCmp CMP_EQ
@@ -66,7 +66,7 @@ Script_14:
 L_013F:
     VMHalt
 
-Script_1:
+VirbankCity_Trigger_RoxieIntro:
     ActorsPauseAll
     EvCameraInit
     EvCameraUnbind
@@ -176,7 +176,7 @@ Movement_0274:
     Move 160, 1
     MoveEnd
 
-Script_2:
+VirbankCity_Npc_Roughneck:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x01ec
     VMStackPushConst 1
@@ -210,7 +210,7 @@ L_02EB:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+VirbankCity_Npc_Worker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -222,7 +222,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+VirbankCity_Npc_Artist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -234,7 +234,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+VirbankCity_Npc_Backer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -246,7 +246,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+VirbankCity_Npc_BandMember:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Roxie's band![f000]븁\u0000\nIt's getting hard to buy\ntickets to their shows lately! ♪[f000]븁\u0000\nMaybe they'll go on a world\ntour soon!"
@@ -257,7 +257,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+VirbankCity_Npc_StudioGuard:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -269,7 +269,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+VirbankCity_Trigger_StudioGuard:
     ActorsPauseAll
     PlayerGetGPosition 0x8020, 0x8021
     WorkCmpConst 0x8020, 215
@@ -389,7 +389,7 @@ Movement_0508:
     Move 33, 1
     MoveEnd
 
-Script_9:
+VirbankCity_Trigger_Xtransceiver:
     ActorsPauseAll
     MEPlay SEQ_ME_CALL
     // "The Xtransceiver is ringing!"
@@ -409,7 +409,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+VirbankCity_Trigger_PlasmaConfrontation:
     ActorsPauseAll
     VMCall L_0555
     FinishAllEvents
@@ -457,7 +457,7 @@ L_0555:
     WorkSetConst EVENT_WORK_0x40ac, 5
     VMReturn
 
-Script_11:
+VirbankCity_Npc_RoxieHelp:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40ac
     VMStackPushConst 5
@@ -485,7 +485,7 @@ L_0666:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+VirbankCity_Npc_Rival:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40ac
     VMStackPushConst 5
@@ -530,7 +530,7 @@ L_0703:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+VirbankCity_Npc_PlasmaGrunt:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -703,7 +703,7 @@ Movement_09CC:
     Move 18, 2
     MoveEnd
 
-Script_15:
+VirbankCity_Sign_City:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -714,7 +714,7 @@ Script_15:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+VirbankCity_Sign_PokestarStudios:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -725,7 +725,7 @@ Script_16:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+VirbankCity_Sign_Gym:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -736,7 +736,7 @@ Script_17:
     ActorsUnpauseAll
     VMHalt
 
-Script_18:
+VirbankCity_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -750,7 +750,7 @@ Script_18:
     ActorsUnpauseAll
     VMHalt
 
-Script_19:
+VirbankCity_Npc_MedalBacker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -762,7 +762,7 @@ Script_19:
     ActorsUnpauseAll
     VMHalt
 
-Script_20:
+VirbankCity_Npc_CGearBacker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -774,7 +774,7 @@ Script_20:
     ActorsUnpauseAll
     VMHalt
 
-Script_21:
+VirbankCity_Npc_CGearBacker_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -786,7 +786,7 @@ Script_21:
     ActorsUnpauseAll
     VMHalt
 
-Script_22:
+VirbankCity_Npc_Youngster:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -798,7 +798,7 @@ Script_22:
     ActorsUnpauseAll
     VMHalt
 
-Script_23:
+VirbankCity_Trigger_RoxieMovie:
     ActorsPauseAll
     EvCameraInit
     EvCameraUnbind

@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/striaton_city_4.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry StriatonCity4_Npc_Backer
+    ScriptEntry StriatonCity4_Npc_Aide
+    ScriptEntry StriatonCity4_Npc_PokemonCry
     ScriptEntriesEnd
 
-Script_1:
+StriatonCity4_Npc_Backer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -18,7 +18,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+StriatonCity4_Npc_Aide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -30,7 +30,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+StriatonCity4_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

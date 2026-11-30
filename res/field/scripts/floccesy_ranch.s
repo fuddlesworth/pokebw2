@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/floccesy_ranch.h"
 
-    ScriptEntry Script_1
+    ScriptEntry FloccesyRanch_Sign_FloccesyRanch
     ScriptEntriesEnd
 
-Script_1:
+FloccesyRanch_Sign_FloccesyRanch:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE

@@ -3,22 +3,22 @@
 
 // Script plugin 8, from the only plugin whose commands it decodes with
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
+    ScriptEntry JoinAvenueShop_Global_Empty
+    ScriptEntry JoinAvenueShop_Global_Raffle
+    ScriptEntry JoinAvenueShop_Global_ChangeShop
+    ScriptEntry JoinAvenueShop_Global_NameEntry
+    ScriptEntry JoinAvenueShop_Global_PlaceSelect
+    ScriptEntry JoinAvenueShop_Global_HealParty
+    ScriptEntry JoinAvenueShop_Global_UsePC
+    ScriptEntry JoinAvenueShop_Global_Menu
+    ScriptEntry JoinAvenueShop_Global_RaffleDraw
+    ScriptEntry JoinAvenueShop_Global_Occupants
+    ScriptEntry JoinAvenueShop_Global_Guide
+    ScriptEntry JoinAvenueShop_Global_Sign
+    ScriptEntry JoinAvenueShop_Global_Talk
+    ScriptEntry JoinAvenueShop_Global_TalkReserve
+    ScriptEntry JoinAvenueShop_Global_TalkValue
+    ScriptEntry JoinAvenueShop_Global_WarpToAvenue
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -46,10 +46,10 @@
     WorkSetConst 0x8037, 0
     WorkSetConst 0x8038, 0
 
-Script_1:
+JoinAvenueShop_Global_Empty:
     VMHalt
 
-Script_2:
+JoinAvenueShop_Global_Raffle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1404,7 +1404,7 @@ L_17EE:
     WorkSetConst 0x8021, 0
     VMReturn
 
-Script_3:
+JoinAvenueShop_Global_ChangeShop:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -2686,7 +2686,7 @@ L_2C4D:
     MoneyWindowClose
     VMReturn
 
-Script_4:
+JoinAvenueShop_Global_NameEntry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -3005,7 +3005,7 @@ L_31DC:
 L_31E2:
     VMReturn
 
-Script_5:
+JoinAvenueShop_Global_PlaceSelect:
     ActorsPauseAll
     WorkSetConst 0x8053, 0
     WorkSetConst 0x8054, 0
@@ -3184,7 +3184,7 @@ L_3450:
 L_349C:
     VMReturn
 
-Script_6:
+JoinAvenueShop_Global_HealParty:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -3209,7 +3209,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+JoinAvenueShop_Global_UsePC:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -3385,7 +3385,7 @@ L_3764:
 L_37B5:
     VMReturn
 
-Script_8:
+JoinAvenueShop_Global_Menu:
     ActorsPauseAll
     WorkSetConst 0x8055, 0
     SEPlay SEQ_SE_MESSAGE
@@ -3563,7 +3563,7 @@ L_3ABB:
     SetOwnValue 16, 0x8020
     VMReturn
 
-Script_9:
+JoinAvenueShop_Global_RaffleDraw:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -3670,7 +3670,7 @@ L_3C55:
     WorkSetConst 0x8056, 0
     VMReturn
 
-Script_10:
+JoinAvenueShop_Global_Occupants:
     ActorsPauseAll
     WorkSetConst 0x8057, 0
     SEPlay SEQ_SE_MESSAGE
@@ -3823,7 +3823,7 @@ L_3EDA:
     WorkSetConst 0x8058, 0
     VMReturn
 
-Script_11:
+JoinAvenueShop_Global_Guide:
     ActorsPauseAll
     WorkSetConst 0x805a, 0
     WorkSetConst 0x805b, 0
@@ -3990,7 +3990,7 @@ L_428D:
     ListMenuShow
     VMReturn
 
-Script_12:
+JoinAvenueShop_Global_Sign:
     ActorsPauseAll
     WorkSetConst 0x805c, 0
     WorkSetConst 0x805d, 0
@@ -4103,7 +4103,7 @@ L_4425:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+JoinAvenueShop_Global_Talk:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -4175,7 +4175,7 @@ L_4517:
 L_4553:
     VMReturn
 
-Script_14:
+JoinAvenueShop_Global_TalkReserve:
     ActorsPauseAll
     WorkSetConst 0x8031, 1
     SEPlay SEQ_SE_MESSAGE
@@ -4249,7 +4249,7 @@ L_4621:
 L_465D:
     VMReturn
 
-Script_15:
+JoinAvenueShop_Global_TalkValue:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -4324,7 +4324,7 @@ Movement_4750:
     Move 70, 1
     MoveEnd
 
-Script_16:
+JoinAvenueShop_Global_WarpToAvenue:
     ActorsPauseAll
     WorkSetConst 0x8021, 1
 

@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/relic_castle_23.h"
 
-    ScriptEntry Script_1
+    ScriptEntry RelicCastle23_Npc_VolcaronaBattle
     ScriptEntriesEnd
 
-Script_1:
+RelicCastle23_Npc_VolcaronaBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     PVPlay 637, 0

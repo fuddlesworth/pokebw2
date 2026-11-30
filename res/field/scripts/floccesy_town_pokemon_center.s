@@ -3,14 +3,14 @@
 
 // Script plugin 13, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry FloccesyTownPokemonCenter_Npc_Nurse
+    ScriptEntry FloccesyTownPokemonCenter_Npc_Clerk
+    ScriptEntry FloccesyTownPokemonCenter_Npc_Advice
+    ScriptEntry FloccesyTownPokemonCenter_Npc_SchoolKidGender
+    ScriptEntry FloccesyTownPokemonCenter_Npc_BackersM
     ScriptEntriesEnd
 
-Script_3:
+FloccesyTownPokemonCenter_Npc_Advice:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -22,7 +22,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+FloccesyTownPokemonCenter_Npc_SchoolKidGender:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -65,7 +65,7 @@ L_00BB:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+FloccesyTownPokemonCenter_Npc_BackersM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -77,7 +77,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+FloccesyTownPokemonCenter_Npc_Nurse:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -92,7 +92,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+FloccesyTownPokemonCenter_Npc_Clerk:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

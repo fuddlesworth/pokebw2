@@ -1,19 +1,19 @@
 #include "asm/field_script.inc"
 #include "text/script/undella_gate.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry UndellaGate_Bg_BulletinBoard
+    ScriptEntry UndellaGate_Npc_GateAttendant
+    ScriptEntry UndellaGate_Npc_Dancer
     ScriptEntriesEnd
 
-Script_1:
+UndellaGate_Bg_BulletinBoard:
     ActorsPauseAll
     GimmickGateViewBoard 36
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+UndellaGate_Npc_GateAttendant:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -25,7 +25,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+UndellaGate_Npc_Dancer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

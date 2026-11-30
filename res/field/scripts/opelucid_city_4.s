@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/opelucid_city_4.h"
 
-    ScriptEntry Script_1
+    ScriptEntry OpelucidCity4_Npc_Veteran
     ScriptEntriesEnd
 
-Script_1:
+OpelucidCity4_Npc_Veteran:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

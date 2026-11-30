@@ -1,23 +1,23 @@
 #include "asm/field_script.inc"
 #include "text/script/route_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
+    ScriptEntry Route3_Sign_Route3
+    ScriptEntry Route3_Sign_DayCare
+    ScriptEntry Route3_Sign_TrainerTips
+    ScriptEntry Route3_Trigger_CallOut
+    ScriptEntry Route3_Npc_NurseryAide
+    ScriptEntry Route3_Npc_TwinsA
+    ScriptEntry Route3_Npc_TwinsEgg
+    ScriptEntry Route3_Npc_Model8A
+    ScriptEntry Route3_Npc_Model8Bicycle
+    ScriptEntry Route3_Npc_SchoolKidHabitat
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
 
-Script_4:
+Route3_Trigger_CallOut:
     ActorsPauseAll
     ActorCommandExec 0, Movement_0090
     ActorCommandWait
@@ -52,7 +52,7 @@ Movement_0098:
     Move 32, 1
     MoveEnd
 
-Script_1:
+Route3_Sign_Route3:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -63,7 +63,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route3_Sign_DayCare:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -74,7 +74,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+Route3_Sign_TrainerTips:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -86,7 +86,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+Route3_Npc_NurseryAide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -98,7 +98,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+Route3_Npc_TwinsA:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -110,7 +110,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+Route3_Npc_TwinsEgg:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -152,7 +152,7 @@ L_01A2:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+Route3_Npc_Model8A:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -164,7 +164,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+Route3_Npc_Model8Bicycle:
     ActorsPauseAll
     PlayerGetExState 0x8010
     VMStackPush 0x8010
@@ -192,7 +192,7 @@ L_020B:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+Route3_Npc_SchoolKidHabitat:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x01d7
     VMStackPushConst 0

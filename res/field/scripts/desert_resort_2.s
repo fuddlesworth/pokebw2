@@ -1,18 +1,18 @@
 #include "asm/field_script.inc"
 #include "text/script/desert_resort_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry DesertResort2_Npc_SandHoldingTips
+    ScriptEntry DesertResort2_Npc_Backpacker
+    ScriptEntry DesertResort2_Npc_BlackBelt
+    ScriptEntry DesertResort2_Init_Setup
+    ScriptEntry DesertResort2_Npc_RangerFunfestMission
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_4:
+DesertResort2_Init_Setup:
     VMHalt
 
-Script_2:
+DesertResort2_Npc_Backpacker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -24,7 +24,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+DesertResort2_Npc_BlackBelt:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -36,7 +36,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+DesertResort2_Npc_SandHoldingTips:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x00d8
     VMStackPushConst 0
@@ -92,7 +92,7 @@ L_0116:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+DesertResort2_Npc_RangerFunfestMission:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x098f
     VMStackPushConst 0

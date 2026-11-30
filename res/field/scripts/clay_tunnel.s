@@ -1,16 +1,16 @@
 #include "asm/field_script.inc"
 #include "text/script/clay_tunnel.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry ClayTunnel_Npc_WorkerDigHelp
+    ScriptEntry ClayTunnel_Npc_WorkerDigA
+    ScriptEntry ClayTunnel_Npc_WorkerDigB
+    ScriptEntry ClayTunnel_Npc_WorkerRideToTunnel2
+    ScriptEntry ClayTunnel_Npc_WorkerRideToTunnel3A
+    ScriptEntry ClayTunnel_Npc_WorkerRideToTunnel3B
+    ScriptEntry ClayTunnel_Event_FadeIn
     ScriptEntriesEnd
 
-Script_1:
+ClayTunnel_Npc_WorkerDigHelp:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     SEPlay SEQ_SE_MESSAGE
@@ -158,7 +158,7 @@ Movement_022C:
     Move 75, 1
     MoveEnd
 
-Script_2:
+ClayTunnel_Npc_WorkerDigA:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Dig, dig! Dig, dig! Dig, dig!\nDig, dig! Dig, dig! Dig, dig!"
@@ -169,7 +169,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+ClayTunnel_Npc_WorkerDigB:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Dig, dig! Dig, dig! Dig, dig!\nDig, dig! Dig, dig! Dig, dig!"
@@ -180,7 +180,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+ClayTunnel_Npc_WorkerRideToTunnel2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -217,7 +217,7 @@ L_02DD:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+ClayTunnel_Npc_WorkerRideToTunnel3A:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -254,7 +254,7 @@ L_0358:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+ClayTunnel_Npc_WorkerRideToTunnel3B:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -291,7 +291,7 @@ L_03D3:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+ClayTunnel_Event_FadeIn:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait

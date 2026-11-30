@@ -1,18 +1,18 @@
 #include "asm/field_script.inc"
 #include "text/script/driftveil_city_7.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
+    ScriptEntry DriftveilCity7_Npc_BackersMHerbs
+    ScriptEntry DriftveilCity7_Npc_WaitressMoomooMilk
+    ScriptEntry DriftveilCity7_Npc_PlasmaMember
+    ScriptEntry DriftveilCity7_Npc_NurseryAide
+    ScriptEntry DriftveilCity7_Npc_MoveTutor
+    ScriptEntry DriftveilCity7_Npc_BackersF
+    ScriptEntry DriftveilCity7_Npc_AceTrainerF
+    ScriptEntry DriftveilCity7_Npc_WorkerGoods
+    ScriptEntry DriftveilCity7_Npc_NurseVegetables
     ScriptEntriesEnd
 
-Script_1:
+DriftveilCity7_Npc_BackersMHerbs:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -29,7 +29,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+DriftveilCity7_Npc_WaitressMoomooMilk:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -143,7 +143,7 @@ L_0213:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+DriftveilCity7_Npc_PlasmaMember:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -160,7 +160,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+DriftveilCity7_Npc_NurseryAide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -172,7 +172,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+DriftveilCity7_Npc_BackersF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -184,7 +184,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+DriftveilCity7_Npc_AceTrainerF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -197,7 +197,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+DriftveilCity7_Npc_NurseVegetables:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -210,7 +210,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+DriftveilCity7_Npc_WorkerGoods:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -223,7 +223,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+DriftveilCity7_Npc_MoveTutor:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

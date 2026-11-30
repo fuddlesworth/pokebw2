@@ -1,22 +1,22 @@
 #include "asm/field_script.inc"
 #include "text/script/opelucid_city_gate.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry OpelucidCityGate_Event_Unused
+    ScriptEntry OpelucidCityGate_Event_UnusedSecond
+    ScriptEntry OpelucidCityGate_Npc_Twins
+    ScriptEntry OpelucidCityGate_Npc_Harlequin
     ScriptEntriesEnd
 
-Script_1:
+OpelucidCityGate_Event_Unused:
     VMHalt
 
-Script_2:
+OpelucidCityGate_Event_UnusedSecond:
     ActorsPauseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+OpelucidCityGate_Npc_Twins:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -28,7 +28,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+OpelucidCityGate_Npc_Harlequin:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

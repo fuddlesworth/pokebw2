@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/relic_passage_3.h"
 
-    ScriptEntry Script_1
+    ScriptEntry RelicPassage3_Npc_WorkerShards
     ScriptEntriesEnd
 
-Script_1:
+RelicPassage3_Npc_WorkerShards:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x099a
     VMStackPushConst 0

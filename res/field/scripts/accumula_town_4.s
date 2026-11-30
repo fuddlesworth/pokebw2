@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/accumula_town_4.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry AccumulaTown4_Npc_PokefanF
+    ScriptEntry AccumulaTown4_Npc_JoinAvenueWonder
+    ScriptEntry AccumulaTown4_Npc_GuessWhatKnow
     ScriptEntriesEnd
 
-Script_1:
+AccumulaTown4_Npc_PokefanF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -18,7 +18,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+AccumulaTown4_Npc_JoinAvenueWonder:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -30,7 +30,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+AccumulaTown4_Npc_GuessWhatKnow:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

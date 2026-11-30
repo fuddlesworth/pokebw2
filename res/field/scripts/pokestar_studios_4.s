@@ -3,31 +3,31 @@
 
 // Script plugin 10, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
-    ScriptEntry Script_19
-    ScriptEntry Script_20
-    ScriptEntry Script_21
-    ScriptEntry Script_22
-    ScriptEntry Script_23
-    ScriptEntry Script_24
-    ScriptEntry Script_25
+    ScriptEntry PokestarStudios4_Init_SetFlags
+    ScriptEntry PokestarStudios4_Npc_BackpackerM
+    ScriptEntry PokestarStudios4_Npc_BackersFA
+    ScriptEntry PokestarStudios4_Npc_BackersMA
+    ScriptEntry PokestarStudios4_Npc_Guitarist
+    ScriptEntry PokestarStudios4_Npc_Policeman
+    ScriptEntry PokestarStudios4_Npc_BackersFB
+    ScriptEntry PokestarStudios4_Npc_PreschoolerM
+    ScriptEntry PokestarStudios4_Npc_Nurse
+    ScriptEntry PokestarStudios4_Npc_AceTrainerM
+    ScriptEntry PokestarStudios4_Npc_BackersFC
+    ScriptEntry PokestarStudios4_Npc_Model19A
+    ScriptEntry PokestarStudios4_Npc_Model29
+    ScriptEntry PokestarStudios4_Npc_BackersMB
+    ScriptEntry PokestarStudios4_Npc_Smasher
+    ScriptEntry PokestarStudios4_Npc_BackersMC
+    ScriptEntry PokestarStudios4_Npc_BackersFD
+    ScriptEntry PokestarStudios4_Npc_Model8
+    ScriptEntry PokestarStudios4_Npc_BackersFE
+    ScriptEntry PokestarStudios4_Npc_Model19B
+    ScriptEntry PokestarStudios4_Npc_BackersFF
+    ScriptEntry PokestarStudios4_Npc_Model98
+    ScriptEntry PokestarStudios4_Npc_FanGift
+    ScriptEntry PokestarStudios4_Npc_JanitorMovies
+    ScriptEntry PokestarStudios4_Npc_LassRecords
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -40,7 +40,7 @@
     WorkSetConst 0x8028, 0
     WorkSetConst 0x8029, 0
 
-Script_1:
+PokestarStudios4_Init_SetFlags:
     FlagSet EVENT_FLAG_0x03d4
     FlagSet EVENT_FLAG_0x03d5
     FlagSet EVENT_FLAG_0x03d6
@@ -48,7 +48,7 @@ Script_1:
     FlagSet EVENT_FLAG_0x03d8
     VMHalt
 
-Script_24:
+PokestarStudios4_Npc_JanitorMovies:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -60,7 +60,7 @@ Script_24:
     ActorsUnpauseAll
     VMHalt
 
-Script_25:
+PokestarStudios4_Npc_LassRecords:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -72,7 +72,7 @@ Script_25:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+PokestarStudios4_Npc_BackpackerM:
     ActorsPauseAll
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8020, 2
@@ -88,7 +88,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+PokestarStudios4_Npc_BackersFA:
     ActorsPauseAll
     WorkSetConst 0x8021, 1
     WorkSetConst 0x8020, 8
@@ -103,7 +103,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+PokestarStudios4_Npc_BackersMA:
     ActorsPauseAll
     WorkSetConst 0x8021, 2
     WorkSetConst 0x8020, 14
@@ -118,7 +118,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+PokestarStudios4_Npc_Guitarist:
     ActorsPauseAll
     WorkSetConst 0x8021, 3
     WorkSetConst 0x8020, 20
@@ -134,7 +134,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+PokestarStudios4_Npc_Policeman:
     ActorsPauseAll
     WorkSetConst 0x8021, 4
     WorkSetConst 0x8020, 26
@@ -150,7 +150,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+PokestarStudios4_Npc_BackersFB:
     ActorsPauseAll
     WorkSetConst 0x8021, 5
     WorkSetConst 0x8020, 32
@@ -165,7 +165,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+PokestarStudios4_Npc_PreschoolerM:
     ActorsPauseAll
     WorkSetConst 0x8021, 6
     WorkSetConst 0x8020, 38
@@ -181,7 +181,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+PokestarStudios4_Npc_Nurse:
     ActorsPauseAll
     WorkSetConst 0x8021, 7
     WorkSetConst 0x8020, 44
@@ -197,7 +197,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+PokestarStudios4_Npc_AceTrainerM:
     ActorsPauseAll
     WorkSetConst 0x8021, 8
     WorkSetConst 0x8020, 50
@@ -213,7 +213,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+PokestarStudios4_Npc_BackersFC:
     ActorsPauseAll
     WorkSetConst 0x8021, 9
     WorkSetConst 0x8020, 56
@@ -228,7 +228,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+PokestarStudios4_Npc_Model19A:
     ActorsPauseAll
     WorkSetConst 0x8021, 10
     WorkSetConst 0x8020, 62
@@ -243,7 +243,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+PokestarStudios4_Npc_Model29:
     ActorsPauseAll
     WorkSetConst 0x8021, 11
     WorkSetConst 0x8020, 68
@@ -259,7 +259,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+PokestarStudios4_Npc_BackersMB:
     ActorsPauseAll
     WorkSetConst 0x8021, 12
     WorkSetConst 0x8020, 74
@@ -274,7 +274,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+PokestarStudios4_Npc_Smasher:
     ActorsPauseAll
     WorkSetConst 0x8021, 13
     WorkSetConst 0x8020, 80
@@ -290,7 +290,7 @@ Script_15:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+PokestarStudios4_Npc_BackersMC:
     ActorsPauseAll
     WorkSetConst 0x8021, 14
     WorkSetConst 0x8020, 86
@@ -305,7 +305,7 @@ Script_16:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+PokestarStudios4_Npc_BackersFD:
     ActorsPauseAll
     WorkSetConst 0x8021, 15
     WorkSetConst 0x8020, 92
@@ -320,7 +320,7 @@ Script_17:
     ActorsUnpauseAll
     VMHalt
 
-Script_18:
+PokestarStudios4_Npc_Model8:
     ActorsPauseAll
     WorkSetConst 0x8021, 16
     WorkSetConst 0x8020, 98
@@ -336,7 +336,7 @@ Script_18:
     ActorsUnpauseAll
     VMHalt
 
-Script_19:
+PokestarStudios4_Npc_BackersFE:
     ActorsPauseAll
     WorkSetConst 0x8021, 17
     WorkSetConst 0x8020, 104
@@ -351,7 +351,7 @@ Script_19:
     ActorsUnpauseAll
     VMHalt
 
-Script_20:
+PokestarStudios4_Npc_Model19B:
     ActorsPauseAll
     WorkSetConst 0x8021, 18
     WorkSetConst 0x8020, 110
@@ -366,7 +366,7 @@ Script_20:
     ActorsUnpauseAll
     VMHalt
 
-Script_21:
+PokestarStudios4_Npc_BackersFF:
     ActorsPauseAll
     WorkSetConst 0x8021, 19
     WorkSetConst 0x8020, 116
@@ -381,7 +381,7 @@ Script_21:
     ActorsUnpauseAll
     VMHalt
 
-Script_22:
+PokestarStudios4_Npc_Model98:
     ActorsPauseAll
     WorkSetConst 0x8021, 20
     WorkSetConst 0x8020, 122
@@ -397,7 +397,7 @@ Script_22:
     ActorsUnpauseAll
     VMHalt
 
-Script_23:
+PokestarStudios4_Npc_FanGift:
     ActorsPauseAll
     WorkSetConst 0x8021, 21
     WorkSetConst 0x8020, 128

@@ -1,23 +1,23 @@
 #include "asm/field_script.inc"
 #include "text/script/nimbasa_city_gym.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
+    ScriptEntry NimbasaCityGym_Npc_ElesaBattle
+    ScriptEntry NimbasaCityGym_Init_GymSetup
+    ScriptEntry NimbasaCityGym_Init_PlaceNpcs
+    ScriptEntry NimbasaCityGym_Trigger_BeautyNikolaBattle
+    ScriptEntry NimbasaCityGym_Trigger_BeautyFlemingBattle
+    ScriptEntry NimbasaCityGym_Trigger_BeautyAmpReBattle
+    ScriptEntry NimbasaCityGym_Npc_GymFan
+    ScriptEntry NimbasaCityGym_Npc_GymFan_2
+    ScriptEntry NimbasaCityGym_Npc_GymFan_3
+    ScriptEntry NimbasaCityGym_Npc_Guide
+    ScriptEntry NimbasaCityGym_Sign_Gym
+    ScriptEntry NimbasaCityGym_Trigger_WalkToStage
+    ScriptEntry NimbasaCityGym_Init_ReapplyProgress
+    ScriptEntry NimbasaCityGym_Trigger_GuideGift
     ScriptEntriesEnd
 
-Script_2:
+NimbasaCityGym_Init_GymSetup:
     VMStackPushFlag EVENT_FLAG_0x0108
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -72,7 +72,7 @@ L_00EE:
 L_00F2:
     VMHalt
 
-Script_3:
+NimbasaCityGym_Init_PlaceNpcs:
     VMStackPush EVENT_WORK_0x409b
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -121,7 +121,7 @@ L_01AC:
 L_01F5:
     VMHalt
 
-Script_13:
+NimbasaCityGym_Init_ReapplyProgress:
     FieldGetContinueFlag 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
@@ -143,7 +143,7 @@ L_0210:
 L_023A:
     VMHalt
 
-Script_1:
+NimbasaCityGym_Npc_ElesaBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -297,7 +297,7 @@ L_03DF:
     HollowRivalSetValue 1, 6
     VMReturn
 
-Script_4:
+NimbasaCityGym_Trigger_BeautyNikolaBattle:
     ActorsPauseAll
     GymElecSetFollower 1, 2, 0
     VMSleep 16
@@ -425,7 +425,7 @@ L_0613:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+NimbasaCityGym_Trigger_BeautyFlemingBattle:
     ActorsPauseAll
     GymElecSetFollower 1, 3, 0
     VMSleep 16
@@ -553,7 +553,7 @@ L_07DC:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+NimbasaCityGym_Trigger_BeautyAmpReBattle:
     ActorsPauseAll
     GymElecSetFollower 1, 0, 0
     VMSleep 16
@@ -1047,7 +1047,7 @@ Movement_0F0C:
     Move 100, 1
     MoveEnd
 
-Script_12:
+NimbasaCityGym_Trigger_WalkToStage:
     ActorsPauseAll
     VMCall L_0F26
     FinishAllEvents
@@ -1275,7 +1275,7 @@ Movement_127C:
     Move 34, 1
     MoveEnd
 
-Script_7:
+NimbasaCityGym_Npc_GymFan:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0108
     VMStackPushConst 0
@@ -1302,7 +1302,7 @@ L_12C7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+NimbasaCityGym_Npc_GymFan_2:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0108
     VMStackPushConst 0
@@ -1329,7 +1329,7 @@ L_1310:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+NimbasaCityGym_Npc_GymFan_3:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0108
     VMStackPushConst 0
@@ -1356,7 +1356,7 @@ L_1359:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+NimbasaCityGym_Npc_Guide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1406,7 +1406,7 @@ L_13F9:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+NimbasaCityGym_Trigger_GuideGift:
     ActorsPauseAll
     WorkSetConst 0x802a, 0
     WorkSetConst 0x802b, 0
@@ -1441,7 +1441,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+NimbasaCityGym_Sign_Gym:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     WordSetPlayerName 0

@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/plasma_frigate_5.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry PlasmaFrigate5_Init_Empty
+    ScriptEntry PlasmaFrigate5_Init_EmptySecond
+    ScriptEntry PlasmaFrigate5_Init_EmptyThird
+    ScriptEntry PlasmaFrigate5_Trigger_ZinzolinScene
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -26,18 +26,18 @@ L_0051:
 L_005B:
     VMReturn
 
-Script_1:
+PlasmaFrigate5_Init_Empty:
     VMCall L_002A
     VMHalt
 
-Script_2:
+PlasmaFrigate5_Init_EmptySecond:
     VMHalt
 
-Script_3:
+PlasmaFrigate5_Init_EmptyThird:
     VMCall L_002A
     VMHalt
 
-Script_4:
+PlasmaFrigate5_Trigger_ZinzolinScene:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1

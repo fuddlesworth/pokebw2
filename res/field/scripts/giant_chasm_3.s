@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/giant_chasm_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry GiantChasm3_Npc_Rood
+    ScriptEntry GiantChasm3_Npc_PlasmaMemberA
+    ScriptEntry GiantChasm3_Npc_PlasmaMemberB
     ScriptEntriesEnd
 
-Script_1:
+GiantChasm3_Npc_Rood:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -18,7 +18,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+GiantChasm3_Npc_PlasmaMemberA:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -30,7 +30,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+GiantChasm3_Npc_PlasmaMemberB:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

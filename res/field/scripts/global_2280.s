@@ -3,15 +3,15 @@
 
 // Script plugin 16, from the zones that start its scripts
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
+    ScriptEntry MoveTutor_Global_Drayden
+    ScriptEntry MoveTutor_Global_QuestPower
+    ScriptEntry MoveTutor_Global_SpecialMove
+    ScriptEntry MoveTutor_Global_MasterDriftveil
+    ScriptEntry MoveTutor_Global_MasterLentimas
+    ScriptEntry MoveTutor_Global_MasterHumilau
+    ScriptEntry MoveTutor_Global_MasterNacrene
+    ScriptEntry MoveTutor_Global_ShardExchange
+    ScriptEntry MoveTutor_Global_End
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -19,7 +19,7 @@
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8024, 0
 
-Script_1:
+MoveTutor_Global_Drayden:
     VMCall L_004C
     RTEndGlobal
 
@@ -146,7 +146,7 @@ L_01CB:
 L_0206:
     VMReturn
 
-Script_2:
+MoveTutor_Global_QuestPower:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -290,7 +290,7 @@ L_03C5:
 L_03EC:
     VMReturn
 
-Script_3:
+MoveTutor_Global_SpecialMove:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -446,7 +446,7 @@ L_05D2:
 L_05F9:
     VMReturn
 
-Script_4:
+MoveTutor_Global_MasterDriftveil:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -471,7 +471,7 @@ L_0642:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+MoveTutor_Global_MasterLentimas:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -496,7 +496,7 @@ L_0695:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+MoveTutor_Global_MasterHumilau:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -521,7 +521,7 @@ L_06E8:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+MoveTutor_Global_MasterNacrene:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -685,7 +685,7 @@ L_090F:
 L_0956:
     VMReturn
 
-Script_8:
+MoveTutor_Global_ShardExchange:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -895,7 +895,7 @@ L_0C1E:
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8025, 0
 
-Script_9:
+MoveTutor_Global_End:
     WorkGet 0x8020, 0x8000
     WorkGet 0x8021, 0x8001
     WorkSetConst 0x8022, 1

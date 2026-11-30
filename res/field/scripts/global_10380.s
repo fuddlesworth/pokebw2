@@ -1,9 +1,9 @@
 #include "asm/field_script.inc"
 #include "text/script/global_10380.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry PokedexRating_Global_ProfessorEvaluation
+    ScriptEntry PokedexRating_Global_CaughtGift
+    ScriptEntry PokedexRating_Global_NationalEvaluation
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -13,7 +13,7 @@
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8026, 0
 
-Script_1:
+PokedexRating_Global_ProfessorEvaluation:
     WordSetPlayerName 0
     // "How is your Pokédex coming along?\nCan I see it?"
     ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_HowPokedexComingAlong, 0, 0
@@ -351,7 +351,7 @@ L_04E4:
 L_0502:
     VMReturn
 
-Script_2:
+PokedexRating_Global_CaughtGift:
     WordSetPlayerName 0
     // "You're here to show me how your\nPokédex is coming along, right?"
     ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_YoureHereShowHow, 0, 0
@@ -391,7 +391,7 @@ L_0584:
 L_0592:
     RTEndGlobal
 
-Script_3:
+PokedexRating_Global_NationalEvaluation:
     PokemonDexHaveNational 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1

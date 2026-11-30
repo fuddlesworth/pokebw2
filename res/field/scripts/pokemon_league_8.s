@@ -3,16 +3,16 @@
 
 // Script plugin 3, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry PokemonLeague8_Init_Empty
+    ScriptEntry PokemonLeague8_Init_SetPosition
+    ScriptEntry PokemonLeague8_Init_SetCamera
+    ScriptEntry PokemonLeague8_Npc_CaitlinBattle
+    ScriptEntry PokemonLeague8_Trigger_CaitlinModels
+    ScriptEntry PokemonLeague8_Trigger_CaitlinRoomChange
+    ScriptEntry PokemonLeague8_Trigger_WarpPad
     ScriptEntriesEnd
 
-Script_1:
+PokemonLeague8_Init_Empty:
     VMStackPushFlag EVENT_FLAG_0x096a
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -22,7 +22,7 @@ Script_1:
 L_0037:
     VMHalt
 
-Script_2:
+PokemonLeague8_Init_SetPosition:
     PlayCaitlinAmbience
     VMStackPush EVENT_WORK_0x4001
     VMStackPushConst 0
@@ -40,7 +40,7 @@ L_005A:
 L_0075:
     VMHalt
 
-Script_3:
+PokemonLeague8_Init_SetCamera:
     PlayCaitlinAmbience
     VMStackPush EVENT_WORK_0x4001
     VMStackPushConst 1
@@ -63,7 +63,7 @@ L_00A6:
 L_00C1:
     VMHalt
 
-Script_4:
+PokemonLeague8_Npc_CaitlinBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -266,7 +266,7 @@ L_038E:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+PokemonLeague8_Trigger_CaitlinModels:
     ActorsPauseAll
     VMSleep 10
     PlayCaitlinModels34Or5 0
@@ -277,7 +277,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+PokemonLeague8_Trigger_CaitlinRoomChange:
     ActorsPauseAll
     DisableRailLines 4
     SetCamera 4
@@ -296,7 +296,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+PokemonLeague8_Trigger_WarpPad:
     ActorsPauseAll
     MapChangeWarpPad ZONE_POKEMON_LEAGUE_2, 31, 48, 0
     FinishAllEvents

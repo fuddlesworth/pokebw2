@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 #include "text/script/musical_theater_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry MusicalTheater2_Init_Setup
+    ScriptEntry MusicalTheater2_Init_PlaceNpcs
+    ScriptEntry MusicalTheater2_Event_Welcome
+    ScriptEntry MusicalTheater2_Event_ShowStart
+    ScriptEntry MusicalTheater2_Event_ShowEnd
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -353,7 +353,7 @@ L_0520:
     ActorMessageClose
     VMReturn
 
-Script_1:
+MusicalTheater2_Init_Setup:
     MusicalGetInfo 39, 0, 0x8021
     WorkGet EVENT_WORK_0x4021, 0x8021
     MusicalGetInfo 39, 1, 0x8021
@@ -364,10 +364,10 @@ Script_1:
     WorkGet EVENT_WORK_0x4024, 0x8021
     VMHalt
 
-Script_2:
+MusicalTheater2_Init_PlaceNpcs:
     VMHalt
 
-Script_3:
+MusicalTheater2_Event_Welcome:
     ActorsPauseAll
     EvCameraInit
     EvCameraUnbind
@@ -434,7 +434,7 @@ L_06B2:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+MusicalTheater2_Event_ShowStart:
     ActorsPauseAll
     EvCameraInit
     EvCameraUnbind
@@ -469,7 +469,7 @@ L_0742:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+MusicalTheater2_Event_ShowEnd:
     ActorsPauseAll
     WorkSetConst 0x8028, 0
     EvCameraInit

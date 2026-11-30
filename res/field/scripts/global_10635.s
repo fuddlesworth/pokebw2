@@ -3,10 +3,10 @@
 
 // Script plugin 13, from the zones that start its scripts
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry MedalBox_Global_InitCenterA
+    ScriptEntry MedalBox_Global_InitCenterB
+    ScriptEntry MedalBox_Global_FloccesyIntro
+    ScriptEntry MedalBox_Global_MrMedal
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -19,11 +19,11 @@
     WorkSetConst 0x8028, 0
     WorkSetConst 0x8029, 0
 
-Script_1:
+MedalBox_Global_InitCenterA:
     VMCall L_0075
     VMHalt
 
-Script_2:
+MedalBox_Global_InitCenterB:
     FieldGetContinueFlag 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
@@ -116,7 +116,7 @@ L_0151:
 L_0194:
     VMReturn
 
-Script_3:
+MedalBox_Global_FloccesyIntro:
     ActorsPauseAll
     ActorCommandExec 255, Movement_07A0
     ActorCommandWait
@@ -226,7 +226,7 @@ Movement_0354:
     Move 13, 5
     MoveEnd
 
-Script_4:
+MedalBox_Global_MrMedal:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

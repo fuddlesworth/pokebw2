@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/nacrene_city_11.h"
 
-    ScriptEntry Script_1
+    ScriptEntry NacreneCity11_Event_LenoraBurghCutscene
     ScriptEntriesEnd
 
-Script_1:
+NacreneCity11_Event_LenoraBurghCutscene:
     ActorsPauseAll
     EvCameraInit
     EvCameraUnbind

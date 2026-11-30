@@ -1,18 +1,18 @@
 #include "asm/field_script.inc"
 #include "text/script/lentimas_town.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
+    ScriptEntry LentimasTown_Init_JuniperBiancaTalk
+    ScriptEntry LentimasTown_Npc_DraydenFan
+    ScriptEntry LentimasTown_Npc_Worker
+    ScriptEntry LentimasTown_Npc_BackpackerM
+    ScriptEntry LentimasTown_Npc_Villager
+    ScriptEntry LentimasTown_Npc_PokemonCry
+    ScriptEntry LentimasTown_Sign_Town
+    ScriptEntry LentimasTown_Npc_CargoPilot
+    ScriptEntry LentimasTown_Event_FadeInFromPlane
     ScriptEntriesEnd
 
-Script_9:
+LentimasTown_Event_FadeInFromPlane:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait
@@ -28,7 +28,7 @@ L_0045:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+LentimasTown_Init_JuniperBiancaTalk:
     ActorsPauseAll
     CallPlaceNameDisplay
     VMSleep 70
@@ -91,7 +91,7 @@ L_00FC:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+LentimasTown_Npc_CargoPilot:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -125,7 +125,7 @@ L_01C1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+LentimasTown_Npc_DraydenFan:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -137,7 +137,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+LentimasTown_Npc_Worker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -149,7 +149,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+LentimasTown_Npc_BackpackerM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -161,7 +161,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+LentimasTown_Npc_Villager:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -173,7 +173,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+LentimasTown_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -187,7 +187,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+LentimasTown_Sign_Town:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE

@@ -1,14 +1,14 @@
 #include "asm/field_script.inc"
 #include "text/script/global_10090.h"
 
-    ScriptEntry Script_1
+    ScriptEntry PcAccess_Global_UsePc
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
 
-Script_1:
+PcAccess_Global_UsePc:
     ActorsPauseAll
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8025, 0

@@ -1,16 +1,16 @@
 #include "asm/field_script.inc"
 #include "text/script/driftveil_city_8.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry DriftveilCity8_Npc_Sorry
+    ScriptEntry DriftveilCity8_Trigger_Sorry
+    ScriptEntry DriftveilCity8_Npc_AceTrainerF
+    ScriptEntry DriftveilCity8_Npc_Receptionist
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+DriftveilCity8_Npc_Sorry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -22,7 +22,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+DriftveilCity8_Trigger_Sorry:
     ActorsPauseAll
     PlayerGetGPosition 0x8021, 0x8022
     VMStackPush 0x8021
@@ -96,7 +96,7 @@ Movement_0154:
     Move 75, 1
     MoveEnd
 
-Script_3:
+DriftveilCity8_Npc_AceTrainerF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -108,7 +108,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+DriftveilCity8_Npc_Receptionist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

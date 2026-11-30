@@ -1,17 +1,17 @@
 #include "asm/field_script.inc"
 #include "text/script/nimbasa_city_4.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
+    ScriptEntry NimbasaCity4_Npc_Lady
+    ScriptEntry NimbasaCity4_Npc_Youngster
+    ScriptEntry NimbasaCity4_Npc_NurseryAide
+    ScriptEntry NimbasaCity4_Npc_Hiker
+    ScriptEntry NimbasaCity4_Npc_BackersF
+    ScriptEntry NimbasaCity4_Npc_BackersM
+    ScriptEntry NimbasaCity4_Npc_Man
+    ScriptEntry NimbasaCity4_Npc_Dancer
     ScriptEntriesEnd
 
-Script_1:
+NimbasaCity4_Npc_Lady:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -34,7 +34,7 @@ L_0057:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+NimbasaCity4_Npc_Youngster:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -68,7 +68,7 @@ L_00B9:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NimbasaCity4_Npc_NurseryAide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -80,7 +80,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+NimbasaCity4_Npc_Hiker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -92,7 +92,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+NimbasaCity4_Npc_BackersF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -104,7 +104,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+NimbasaCity4_Npc_BackersM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -116,7 +116,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+NimbasaCity4_Npc_Man:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -128,7 +128,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+NimbasaCity4_Npc_Dancer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

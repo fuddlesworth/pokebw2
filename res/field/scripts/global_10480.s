@@ -1,14 +1,14 @@
 #include "asm/field_script.inc"
 #include "text/script/global_10480.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry ItemCollector_Global_Maid
+    ScriptEntry ItemCollector_Global_Gentleman
+    ScriptEntry ItemCollector_Global_BlackBelt
+    ScriptEntry ItemCollector_Global_Youngster
+    ScriptEntry ItemCollector_Global_Breeder
     ScriptEntriesEnd
 
-Script_1:
+ItemCollector_Global_Maid:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -117,7 +117,7 @@ L_0180:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+ItemCollector_Global_Gentleman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -227,7 +227,7 @@ L_0310:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+ItemCollector_Global_BlackBelt:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -408,7 +408,7 @@ L_05B8:
     WorkSetConst 0x802f, 0
     VMReturn
 
-Script_4:
+ItemCollector_Global_Youngster:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -517,7 +517,7 @@ L_0742:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+ItemCollector_Global_Breeder:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

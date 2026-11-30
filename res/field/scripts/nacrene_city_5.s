@@ -1,14 +1,14 @@
 #include "asm/field_script.inc"
 #include "text/script/nacrene_city_5.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry NacreneCity5_Npc_Lass
+    ScriptEntry NacreneCity5_Npc_RichBoy
+    ScriptEntry NacreneCity5_Npc_AceTrainerF
+    ScriptEntry NacreneCity5_Npc_Gentleman
+    ScriptEntry NacreneCity5_Init_Setup
     ScriptEntriesEnd
 
-Script_5:
+NacreneCity5_Init_Setup:
     WorkSetConst 0x8020, 0
     MemoryLinkGetVar 2, 0x8020
     VMStackPush 0x8020
@@ -20,7 +20,7 @@ Script_5:
 L_0039:
     VMHalt
 
-Script_1:
+NacreneCity5_Npc_Lass:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -32,7 +32,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+NacreneCity5_Npc_RichBoy:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -44,7 +44,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NacreneCity5_Npc_AceTrainerF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -56,7 +56,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+NacreneCity5_Npc_Gentleman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

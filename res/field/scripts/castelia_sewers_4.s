@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_sewers_4.h"
 
-    ScriptEntry Script_1
+    ScriptEntry CasteliaSewers4_Npc_ScientistExperiment
     ScriptEntriesEnd
 
-Script_1:
+CasteliaSewers4_Npc_ScientistExperiment:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_DAILY_0x0add
     VMStackPushConst 1

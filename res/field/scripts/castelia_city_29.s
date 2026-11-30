@@ -1,20 +1,20 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_29.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
+    ScriptEntry CasteliaCity29_Npc_Gentleman
+    ScriptEntry CasteliaCity29_Npc_BackersM
+    ScriptEntry CasteliaCity29_Npc_HelloHaveTried
+    ScriptEntry CasteliaCity29_Npc_Dancer
+    ScriptEntry CasteliaCity29_Npc_SchoolKidFChat
+    ScriptEntry CasteliaCity29_Npc_BackersElesaFans
+    ScriptEntry CasteliaCity29_Npc_PokemonRangerF
+    ScriptEntry CasteliaCity29_Npc_AceTrainerF
+    ScriptEntry CasteliaCity29_Npc_RichBoy
+    ScriptEntry CasteliaCity29_Npc_PokemonRangerM
+    ScriptEntry CasteliaCity29_Npc_BattleGirl
     ScriptEntriesEnd
 
-Script_1:
+CasteliaCity29_Npc_Gentleman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -26,7 +26,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+CasteliaCity29_Npc_BackersM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -38,7 +38,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+CasteliaCity29_Npc_HelloHaveTried:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -50,7 +50,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+CasteliaCity29_Npc_Dancer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -62,7 +62,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+CasteliaCity29_Npc_SchoolKidFChat:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -90,7 +90,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+CasteliaCity29_Npc_BackersElesaFans:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Did you see the outfit that the\nsupermodel, Elesa, was wearing?[f000]븁\u0000"
@@ -104,7 +104,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+CasteliaCity29_Npc_PokemonRangerF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -116,7 +116,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+CasteliaCity29_Npc_AceTrainerF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -128,7 +128,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+CasteliaCity29_Npc_RichBoy:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -140,7 +140,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+CasteliaCity29_Npc_PokemonRangerM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -152,7 +152,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+CasteliaCity29_Npc_BattleGirl:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

@@ -1,23 +1,23 @@
 #include "asm/field_script.inc"
 #include "text/script/route_20.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
+    ScriptEntry Route20_Trigger_HikerChallenge
+    ScriptEntry Route20_Trigger_HikerJeromeBattle
+    ScriptEntry Route20_Trigger_CherenMeeting
+    ScriptEntry Route20_Npc_Hiker
+    ScriptEntry Route20_Sign_Route20
+    ScriptEntry Route20_Trigger_LeafPile
+    ScriptEntry Route20_Init_SetSeason
+    ScriptEntry Route20_Init_Empty
+    ScriptEntry Route20_Npc_CherenCheckRoute
+    ScriptEntry Route20_Npc_PlasmaGruntBattle
+    ScriptEntry Route20_Npc_Model14
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_7:
+Route20_Init_SetSeason:
     WorkSetConst 0x8023, 0
     RTCGetSeason 0x8023
     VMStackPush 0x8023
@@ -56,10 +56,10 @@ L_00CE:
     WorkSetConst 0x8023, 0
     VMHalt
 
-Script_8:
+Route20_Init_Empty:
     VMHalt
 
-Script_1:
+Route20_Trigger_HikerChallenge:
     ActorsPauseAll
     PlayerGetGPosition 0x8021, 0x8022
     VMStackPush 0x8022
@@ -109,7 +109,7 @@ Movement_017C:
     Move 33, 1
     MoveEnd
 
-Script_2:
+Route20_Trigger_HikerJeromeBattle:
     ActorsPauseAll
     ActorCommandExec 0, Movement_07D4
     PlayerGetDirection 0x8020
@@ -180,7 +180,7 @@ Movement_0278:
     Move 34, 1
     MoveEnd
 
-Script_4:
+Route20_Npc_Hiker:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x40ab
     VMStackPushConst 2
@@ -207,7 +207,7 @@ L_02C7:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+Route20_Trigger_CherenMeeting:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
@@ -336,7 +336,7 @@ Movement_04F0:
     Move 32, 1
     MoveEnd
 
-Script_9:
+Route20_Npc_CherenCheckRoute:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
@@ -365,7 +365,7 @@ L_0545:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+Route20_Npc_PlasmaGruntBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -474,7 +474,7 @@ L_06DB:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+Route20_Npc_Model14:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -486,7 +486,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+Route20_Sign_Route20:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -497,7 +497,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+Route20_Trigger_LeafPile:
     ActorsPauseAll
     CallLeafPileStuck
     FinishAllEvents

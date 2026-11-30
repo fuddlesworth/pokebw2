@@ -1,9 +1,9 @@
 #include "asm/field_script.inc"
 
-    ScriptEntry Script_1
+    ScriptEntry OpelucidGateGate_Event_ViewBoard
     ScriptEntriesEnd
 
-Script_1:
+OpelucidGateGate_Event_ViewBoard:
     ActorsPauseAll
     GimmickGateViewBoard 36
     FinishAllEvents

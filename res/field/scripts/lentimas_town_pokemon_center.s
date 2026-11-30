@@ -3,14 +3,14 @@
 
 // Script plugin 13, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry LentimasTownPokemonCenter_Npc_BattleGirl
+    ScriptEntry LentimasTownPokemonCenter_Npc_Villager
+    ScriptEntry LentimasTownPokemonCenter_Npc_Hiker
+    ScriptEntry LentimasTownPokemonCenter_Npc_Nurse
+    ScriptEntry LentimasTownPokemonCenter_Npc_Nurse_2
     ScriptEntriesEnd
 
-Script_4:
+LentimasTownPokemonCenter_Npc_Nurse:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -25,7 +25,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+LentimasTownPokemonCenter_Npc_Nurse_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -40,7 +40,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+LentimasTownPokemonCenter_Npc_BattleGirl:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -52,7 +52,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+LentimasTownPokemonCenter_Npc_Villager:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -80,7 +80,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+LentimasTownPokemonCenter_Npc_Hiker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

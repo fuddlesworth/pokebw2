@@ -2,8 +2,8 @@
 
 // Script plugin 9, from the zones that use this file
 
-    ScriptEntry Script_1
+    ScriptEntry BlackTower4_Event_Placeholder
     ScriptEntriesEnd
 
-Script_1:
+BlackTower4_Event_Placeholder:
     VMHalt

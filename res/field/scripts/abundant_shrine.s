@@ -1,17 +1,17 @@
 #include "asm/field_script.inc"
 #include "text/script/abundant_shrine.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry AbundantShrine_Npc_BreederFunfestMission
+    ScriptEntry AbundantShrine_Init_ResetLandorusFlag
+    ScriptEntry AbundantShrine_Trigger_ShrinePlacedRevealGlass
+    ScriptEntry AbundantShrine_Bg_Shrine
+    ScriptEntry AbundantShrine_Init_LandorusQuestion
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_2:
+AbundantShrine_Init_ResetLandorusFlag:
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8025, 0
@@ -54,7 +54,7 @@ L_00C1:
     WorkSetConst 0x8023, 0
     VMHalt
 
-Script_3:
+AbundantShrine_Trigger_ShrinePlacedRevealGlass:
     ActorsPauseAll
     PlayerGetGPosition 0x8021, 0x8022
     WorkSub 0x8022, 1
@@ -130,7 +130,7 @@ Movement_021C:
     Move 75, 1
     MoveEnd
 
-Script_5:
+AbundantShrine_Init_LandorusQuestion:
     ActorsPauseAll
     EvCameraInit
     EvCameraUnbind
@@ -254,7 +254,7 @@ Movement_03D4:
     Move 13, 3
     MoveEnd
 
-Script_1:
+AbundantShrine_Npc_BreederFunfestMission:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0992
     VMStackPushConst 0
@@ -292,7 +292,7 @@ L_044A:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+AbundantShrine_Bg_Shrine:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a small, weathered shrine."

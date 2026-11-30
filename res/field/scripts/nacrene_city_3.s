@@ -1,27 +1,27 @@
 #include "asm/field_script.inc"
 #include "text/script/nacrene_city_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
+    ScriptEntry NacreneCity3_Npc_Librarian
+    ScriptEntry NacreneCity3_Bg_BookChangingUnova
+    ScriptEntry NacreneCity3_Bg_BookJoyRides
+    ScriptEntry NacreneCity3_Bg_BookFiveBridges
+    ScriptEntry NacreneCity3_Bg_BookUnovaGourmet
+    ScriptEntry NacreneCity3_Bg_BookFossils
+    ScriptEntry NacreneCity3_Bg_BookPokemonWork
+    ScriptEntry NacreneCity3_Bg_PictureBookLillipup
+    ScriptEntry NacreneCity3_Bg_PictureBookLillipup_2
+    ScriptEntry NacreneCity3_Bg_PictureBookLillipup_3
+    ScriptEntry NacreneCity3_Bg_PictureBookLillipup_4
+    ScriptEntry NacreneCity3_Npc_SchoolKidF
+    ScriptEntry NacreneCity3_Npc_Woman
+    ScriptEntry NacreneCity3_Init_Setup
     ScriptEntriesEnd
 
-Script_14:
+NacreneCity3_Init_Setup:
     FlagSet EVENT_FLAG_0x01ef
     VMHalt
 
-Script_1:
+NacreneCity3_Npc_Librarian:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -33,7 +33,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+NacreneCity3_Bg_BookChangingUnova:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "This is the bookshelf\nfor “General Studies.\"[f000]븁\u0000"
@@ -56,7 +56,7 @@ L_0090:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NacreneCity3_Bg_BookJoyRides:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "This is the bookshelf\nfor “General Studies.\"[f000]븁\u0000"
@@ -79,7 +79,7 @@ L_00CC:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+NacreneCity3_Bg_BookFiveBridges:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "This is the bookshelf\nfor “General Studies.\"[f000]븁\u0000"
@@ -102,7 +102,7 @@ L_0108:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+NacreneCity3_Bg_BookUnovaGourmet:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "This is the bookshelf\nfor “General Studies.\"[f000]븁\u0000"
@@ -125,7 +125,7 @@ L_0144:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+NacreneCity3_Bg_BookFossils:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "This is the bookshelf\nfor “Pokémon.\"[f000]븁\u0000"
@@ -148,7 +148,7 @@ L_0180:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+NacreneCity3_Bg_BookPokemonWork:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "This is the bookshelf\nfor “Pokémon.\"[f000]븁\u0000"
@@ -171,7 +171,7 @@ L_01BC:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+NacreneCity3_Bg_PictureBookLillipup:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "This is the bookshelf\nfor picture books.[f000]븁\u0000"
@@ -194,7 +194,7 @@ L_01F8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+NacreneCity3_Bg_PictureBookLillipup_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "This is the bookshelf\nfor picture books.[f000]븁\u0000"
@@ -217,7 +217,7 @@ L_0234:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+NacreneCity3_Bg_PictureBookLillipup_3:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "This is the bookshelf\nfor picture books.[f000]븁\u0000"
@@ -240,7 +240,7 @@ L_0270:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+NacreneCity3_Bg_PictureBookLillipup_4:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "This is the bookshelf\nfor picture books.[f000]븁\u0000"
@@ -263,7 +263,7 @@ L_02AC:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+NacreneCity3_Npc_SchoolKidF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -275,7 +275,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+NacreneCity3_Npc_Woman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

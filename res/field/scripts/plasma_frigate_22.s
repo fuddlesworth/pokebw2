@@ -3,16 +3,16 @@
 
 // Script plugin 12, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
+    ScriptEntry PlasmaFrigate22_Npc_Baker
+    ScriptEntry PlasmaFrigate22_Npc_GruntColress
+    ScriptEntry PlasmaFrigate22_Npc_GruntFLong
+    ScriptEntry PlasmaFrigate22_Npc_GruntFLegendary
+    ScriptEntry PlasmaFrigate22_Npc_GruntAnnouncement
+    ScriptEntry PlasmaFrigate22_Npc_GruntFailedDuty
+    ScriptEntry PlasmaFrigate22_Init_IntruderWarning
     ScriptEntriesEnd
 
-Script_4:
+PlasmaFrigate22_Npc_GruntFLegendary:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x01da
     VMStackPushConst 0
@@ -58,7 +58,7 @@ L_00B1:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+PlasmaFrigate22_Npc_Baker:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 0
@@ -85,7 +85,7 @@ L_00FA:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+PlasmaFrigate22_Npc_GruntColress:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -97,7 +97,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+PlasmaFrigate22_Npc_GruntFLong:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -109,7 +109,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+PlasmaFrigate22_Npc_GruntAnnouncement:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -121,7 +121,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+PlasmaFrigate22_Npc_GruntFailedDuty:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -133,7 +133,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+PlasmaFrigate22_Init_IntruderWarning:
     ActorsPauseAll
     SEPlay SEQ_SE_SW_PLAZMASHIP_09
     SEWait

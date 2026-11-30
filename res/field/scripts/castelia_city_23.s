@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_23.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry CasteliaCity23_Npc_Hiker
+    ScriptEntry CasteliaCity23_Npc_PokemonCryGahoohoo
+    ScriptEntry CasteliaCity23_Npc_BackersM
+    ScriptEntry CasteliaCity23_Npc_OnceWhenTried
     ScriptEntriesEnd
 
-Script_1:
+CasteliaCity23_Npc_Hiker:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -19,7 +19,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+CasteliaCity23_Npc_PokemonCryGahoohoo:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -33,7 +33,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+CasteliaCity23_Npc_BackersM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -45,7 +45,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+CasteliaCity23_Npc_OnceWhenTried:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "Once when I tried to catch a Pokémon,\nthe Poké Ball only shook once![f000]븁\u0000"

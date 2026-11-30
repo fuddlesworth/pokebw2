@@ -1,28 +1,28 @@
 #include "asm/field_script.inc"
 #include "text/script/white_forest.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
-    ScriptEntry Script_18
-    ScriptEntry Script_19
-    ScriptEntry Script_20
-    ScriptEntry Script_21
-    ScriptEntry Script_22
+    ScriptEntry WhiteForest_Init_Setup
+    ScriptEntry WhiteForest_Init_Residents
+    ScriptEntry WhiteForest_Event_ToTreehollow
+    ScriptEntry WhiteForest_Sign_Forest
+    ScriptEntry WhiteForest_Npc_Clerk
+    ScriptEntry WhiteForest_Npc_Clerk_2
+    ScriptEntry WhiteForest_Npc_Clerk_3
+    ScriptEntry WhiteForest_Npc_Clerk_4
+    ScriptEntry WhiteForest_Npc_Silvia
+    ScriptEntry WhiteForest_Npc_Robbie
+    ScriptEntry WhiteForest_Npc_Ryder
+    ScriptEntry WhiteForest_Npc_Carlos
+    ScriptEntry WhiteForest_Npc_Gene
+    ScriptEntry WhiteForest_Npc_Miho
+    ScriptEntry WhiteForest_Event_Rosaline
+    ScriptEntry WhiteForest_Npc_Grace
+    ScriptEntry WhiteForest_Npc_PokemonCry
+    ScriptEntry WhiteForest_Npc_PokemonCry_2
+    ScriptEntry WhiteForest_Npc_PokemonCry_3
+    ScriptEntry WhiteForest_Npc_PokemonCry_4
+    ScriptEntry WhiteForest_Npc_PokemonCry_5
+    ScriptEntry WhiteForest_Npc_PokemonCry_6
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -40,10 +40,10 @@
     WorkSetConst 0x802d, 0
     WorkSetConst 0x802e, 0
 
-Script_1:
+WhiteForest_Init_Setup:
     VMHalt
 
-Script_2:
+WhiteForest_Init_Residents:
     KeyInfoGetMyCityProgress 0x8020
     VMStackPush 0x8020
     VMStackPushConst 5
@@ -86,7 +86,7 @@ L_012C:
 L_0147:
     VMHalt
 
-Script_3:
+WhiteForest_Event_ToTreehollow:
     ActorsPauseAll
     EvCameraInit
     EvCameraUnbind
@@ -99,7 +99,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+WhiteForest_Sign_Forest:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -202,7 +202,7 @@ L_02F2:
 L_0300:
     VMReturn
 
-Script_5:
+WhiteForest_Npc_Clerk:
     ActorsPauseAll
     RTCGetWeekDay 0x802d
     WorkCmpConst 0x802d, 6
@@ -236,7 +236,7 @@ L_0346:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+WhiteForest_Npc_Clerk_2:
     ActorsPauseAll
     RTCGetWeekDay 0x802d
     WorkCmpConst 0x802d, 6
@@ -270,7 +270,7 @@ L_03D2:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+WhiteForest_Npc_Clerk_3:
     ActorsPauseAll
     RTCGetWeekDay 0x802d
     WorkCmpConst 0x802d, 6
@@ -304,7 +304,7 @@ L_045E:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+WhiteForest_Npc_Clerk_4:
     ActorsPauseAll
     RTCGetWeekDay 0x802d
     WorkCmpConst 0x802d, 6
@@ -338,7 +338,7 @@ L_04EA:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+WhiteForest_Npc_Silvia:
     ActorsPauseAll
     KeyInfoGetMyCityProgress 0x8020
     VMStackPush 0x8020
@@ -387,7 +387,7 @@ L_05C9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+WhiteForest_Npc_Robbie:
     ActorsPauseAll
     KeyInfoGetMyCityProgress 0x8020
     VMStackPush 0x8020
@@ -437,7 +437,7 @@ L_0669:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+WhiteForest_Npc_Ryder:
     ActorsPauseAll
     WordSetPlayerName 0
     KeyInfoGetMyCityProgress 0x8020
@@ -470,7 +470,7 @@ L_06CC:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+WhiteForest_Npc_Carlos:
     ActorsPauseAll
     KeyInfoGetMyCityProgress 0x8020
     VMStackPush 0x8020
@@ -520,7 +520,7 @@ L_076C:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+WhiteForest_Npc_Gene:
     ActorsPauseAll
     KeyInfoGetMyCityProgress 0x8020
     VMStackPush 0x8020
@@ -571,7 +571,7 @@ L_080F:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+WhiteForest_Npc_Miho:
     ActorsPauseAll
     KeyInfoGetMyCityProgress 0x8020
     VMStackPush 0x8020
@@ -620,7 +620,7 @@ L_08AC:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+WhiteForest_Event_Rosaline:
     ActorsPauseAll
     KeyInfoGetMyCityProgress 0x8020
     VMStackPush 0x8020
@@ -670,7 +670,7 @@ L_094C:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+WhiteForest_Npc_Grace:
     ActorsPauseAll
     WordSetPlayerName 0
     SEPlay SEQ_SE_MESSAGE
@@ -683,7 +683,7 @@ Script_16:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+WhiteForest_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -697,7 +697,7 @@ Script_17:
     ActorsUnpauseAll
     VMHalt
 
-Script_18:
+WhiteForest_Npc_PokemonCry_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -711,7 +711,7 @@ Script_18:
     ActorsUnpauseAll
     VMHalt
 
-Script_19:
+WhiteForest_Npc_PokemonCry_3:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -725,7 +725,7 @@ Script_19:
     ActorsUnpauseAll
     VMHalt
 
-Script_20:
+WhiteForest_Npc_PokemonCry_4:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -739,7 +739,7 @@ Script_20:
     ActorsUnpauseAll
     VMHalt
 
-Script_21:
+WhiteForest_Npc_PokemonCry_5:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -753,7 +753,7 @@ Script_21:
     ActorsUnpauseAll
     VMHalt
 
-Script_22:
+WhiteForest_Npc_PokemonCry_6:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

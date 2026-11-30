@@ -1,27 +1,27 @@
 #include "asm/field_script.inc"
 #include "text/script/global_10490.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
+    ScriptEntry EntreeForest_Global_PokemonTalk
+    ScriptEntry EntreeForest_Global_EmptyA
+    ScriptEntry EntreeForest_Global_InitSpawnPokemon
+    ScriptEntry EntreeForest_Global_EmptyB
+    ScriptEntry EntreeForest_Global_TriggerChangeMapA
+    ScriptEntry EntreeForest_Global_TriggerChangeMapB
+    ScriptEntry EntreeForest_Global_TriggerChangeMapC
+    ScriptEntry EntreeForest_Global_TriggerChangeMapD
     ScriptEntriesEnd
 
-Script_2:
+EntreeForest_Global_EmptyA:
     VMHalt
 
-Script_3:
+EntreeForest_Global_InitSpawnPokemon:
     EntreeForestSpawnAllPkm
     VMHalt
 
-Script_4:
+EntreeForest_Global_EmptyB:
     VMHalt
 
-Script_1:
+EntreeForest_Global_PokemonTalk:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -181,7 +181,7 @@ L_0214:
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8020, 0
 
-Script_5:
+EntreeForest_Global_TriggerChangeMapA:
     ActorsPauseAll
     ActorCommandExec 255, Movement_025C
     ActorCommandWait
@@ -194,7 +194,7 @@ Movement_025C:
     Move 0, 1
     MoveEnd
 
-Script_6:
+EntreeForest_Global_TriggerChangeMapB:
     ActorsPauseAll
     ActorCommandExec 255, Movement_027C
     ActorCommandWait
@@ -208,7 +208,7 @@ Movement_027C:
     Move 1, 1
     MoveEnd
 
-Script_7:
+EntreeForest_Global_TriggerChangeMapC:
     ActorsPauseAll
     ActorCommandExec 255, Movement_029C
     ActorCommandWait
@@ -222,7 +222,7 @@ Movement_029C:
     Move 2, 1
     MoveEnd
 
-Script_8:
+EntreeForest_Global_TriggerChangeMapD:
     ActorsPauseAll
     ActorCommandExec 255, Movement_02BC
     ActorCommandWait

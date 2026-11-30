@@ -1,14 +1,14 @@
 #include "asm/field_script.inc"
 #include "text/script/village_bridge_5.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry VillageBridge5_Npc_Breeder
+    ScriptEntry VillageBridge5_Npc_Breeder_2
+    ScriptEntry VillageBridge5_Npc_Twins
+    ScriptEntry VillageBridge5_Npc_PokemonCry
+    ScriptEntry VillageBridge5_Npc_DuckletCry
     ScriptEntriesEnd
 
-Script_1:
+VillageBridge5_Npc_Breeder:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -20,7 +20,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+VillageBridge5_Npc_Breeder_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -32,7 +32,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+VillageBridge5_Npc_Twins:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -44,7 +44,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+VillageBridge5_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -58,7 +58,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+VillageBridge5_Npc_DuckletCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

@@ -3,17 +3,17 @@
 
 // Script plugin 13, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
+    ScriptEntry OpelucidCityPokemonCenter_Npc_Model77A
+    ScriptEntry OpelucidCityPokemonCenter_Npc_Model77B
+    ScriptEntry OpelucidCityPokemonCenter_Npc_Socialite
+    ScriptEntry OpelucidCityPokemonCenter_Npc_Gentleman
+    ScriptEntry OpelucidCityPokemonCenter_Npc_YoungsterHuge
+    ScriptEntry OpelucidCityPokemonCenter_Npc_MedalBox
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
 
-Script_1:
+OpelucidCityPokemonCenter_Npc_Model77A:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -28,7 +28,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+OpelucidCityPokemonCenter_Npc_Model77B:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -43,7 +43,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+OpelucidCityPokemonCenter_Npc_Socialite:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -79,7 +79,7 @@ L_00E2:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+OpelucidCityPokemonCenter_Npc_Gentleman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -115,7 +115,7 @@ L_014C:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+OpelucidCityPokemonCenter_Npc_YoungsterHuge:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -149,7 +149,7 @@ L_01AE:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+OpelucidCityPokemonCenter_Npc_MedalBox:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

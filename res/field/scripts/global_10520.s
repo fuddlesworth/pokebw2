@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
+    ScriptEntry NpcWildBattle_Global_WildBattle
+    ScriptEntry NpcWildBattle_Global_WildBattleFlag
     ScriptEntriesEnd
 
-Script_1:
+NpcWildBattle_Global_WildBattle:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     SEPlay SEQ_SE_MESSAGE
@@ -41,7 +41,7 @@ L_0080:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+NpcWildBattle_Global_WildBattleFlag:
     ActorsPauseAll
     WorkSetConst 0x8021, 0
     SEPlay SEQ_SE_MESSAGE

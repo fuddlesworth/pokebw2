@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/pinwheel_forest.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry PinwheelForest_Bg_ChallengeRock
+    ScriptEntry PinwheelForest_Sign_Forest
+    ScriptEntry PinwheelForest_Npc_BattleGirl
+    ScriptEntry PinwheelForest_Npc_ForestPaths
     ScriptEntriesEnd
 
-Script_3:
+PinwheelForest_Npc_BattleGirl:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -19,7 +19,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+PinwheelForest_Npc_ForestPaths:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -31,7 +31,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+PinwheelForest_Bg_ChallengeRock:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     VMStackPushFlag EVENT_FLAG_DAILY_0x0ac8
@@ -138,7 +138,7 @@ L_0194:
 L_01B0:
     VMReturn
 
-Script_2:
+PinwheelForest_Sign_Forest:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE

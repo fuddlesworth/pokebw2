@@ -1,19 +1,19 @@
 #include "asm/field_script.inc"
 #include "text/script/opelucid_gate.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry OpelucidGate_Bg_ViewBoard
+    ScriptEntry OpelucidGate_Npc_Guard
+    ScriptEntry OpelucidGate_Npc_BackersMunch
     ScriptEntriesEnd
 
-Script_1:
+OpelucidGate_Bg_ViewBoard:
     ActorsPauseAll
     GimmickGateViewBoard 36
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+OpelucidGate_Npc_Guard:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -26,7 +26,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+OpelucidGate_Npc_BackersMunch:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 1

@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_8.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry CasteliaCity8_Npc_Youngster
+    ScriptEntry CasteliaCity8_Npc_VeteranM
+    ScriptEntry CasteliaCity8_Npc_PilotLibertyGarden
+    ScriptEntry CasteliaCity8_Event_ShowPlaceName
     ScriptEntriesEnd
 
-Script_4:
+CasteliaCity8_Event_ShowPlaceName:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait
@@ -18,7 +18,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+CasteliaCity8_Npc_Youngster:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -30,7 +30,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+CasteliaCity8_Npc_VeteranM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -42,7 +42,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+CasteliaCity8_Npc_PilotLibertyGarden:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

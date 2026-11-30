@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 #include "text/script/plasma_frigate_9.h"
 
-    ScriptEntry Script_1
+    ScriptEntry PlasmaFrigate9_Npc_GruntLegendaryPokemon
     ScriptEntriesEnd
 
-Script_1:
+PlasmaFrigate9_Npc_GruntLegendaryPokemon:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_0x01da
     VMStackPushConst 0

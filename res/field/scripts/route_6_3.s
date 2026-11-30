@@ -1,9 +1,9 @@
 #include "asm/field_script.inc"
 #include "text/script/route_6_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry Route6_3_Npc_Artist
+    ScriptEntry Route6_3_Npc_Twins
+    ScriptEntry Route6_3_Npc_HealParty
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -12,7 +12,7 @@
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8025, 0
 
-Script_1:
+Route6_3_Npc_Artist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -25,7 +25,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+Route6_3_Npc_Twins:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -62,7 +62,7 @@ L_00C3:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+Route6_3_Npc_HealParty:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

@@ -1,14 +1,14 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_gate.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
+    ScriptEntry CasteliaGate_Bg_GateBoard
+    ScriptEntry CasteliaGate_Trigger_BiancaDowsingMachine
+    ScriptEntry CasteliaGate_Npc_PokemonBreederRoute4
+    ScriptEntry CasteliaGate_Npc_GateAttendantNimbasa
+    ScriptEntry CasteliaGate_Init_Setup
+    ScriptEntry CasteliaGate_Init_Load
+    ScriptEntry CasteliaGate_Npc_HarlequinHunt
+    ScriptEntry CasteliaGate_Init_Enter
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -30,25 +30,25 @@ L_0061:
 L_006B:
     VMReturn
 
-Script_5:
+CasteliaGate_Init_Setup:
     VMCall L_003A
     VMHalt
 
-Script_8:
+CasteliaGate_Init_Enter:
     VMCall L_003A
     VMHalt
 
-Script_6:
+CasteliaGate_Init_Load:
     VMHalt
 
-Script_1:
+CasteliaGate_Bg_GateBoard:
     ActorsPauseAll
     GimmickGateViewBoard 36
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+CasteliaGate_Trigger_BiancaDowsingMachine:
     ActorsPauseAll
     FlagReset EVENT_FLAG_0x032e
     SEPlay SEQ_SE_KAIDAN
@@ -107,7 +107,7 @@ L_00C6:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+CasteliaGate_Npc_PokemonBreederRoute4:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -120,7 +120,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+CasteliaGate_Npc_GateAttendantNimbasa:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -132,7 +132,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+CasteliaGate_Npc_HarlequinHunt:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

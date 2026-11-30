@@ -1,32 +1,32 @@
 #include "asm/field_script.inc"
 #include "text/script/nimbasa_gate.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
+    ScriptEntry NimbasaGate_Bg_ViewBoard
+    ScriptEntry NimbasaGate_Event_TravelerTalk
+    ScriptEntry NimbasaGate_Event_KnowAboutTalk
+    ScriptEntry NimbasaGate_Init_Setup
+    ScriptEntry NimbasaGate_Init_PlaceNpcs
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
 
-Script_4:
+NimbasaGate_Init_Setup:
     GameGetVersion 0x8020
     VMHalt
 
-Script_5:
+NimbasaGate_Init_PlaceNpcs:
     VMHalt
 
-Script_1:
+NimbasaGate_Bg_ViewBoard:
     ActorsPauseAll
     GimmickGateViewBoard 36
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+NimbasaGate_Event_TravelerTalk:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -38,7 +38,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NimbasaGate_Event_KnowAboutTalk:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

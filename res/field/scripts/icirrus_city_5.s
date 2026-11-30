@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/icirrus_city_5.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry IcirrusCity5_Npc_Roughneck
+    ScriptEntry IcirrusCity5_Npc_Ranger
+    ScriptEntry IcirrusCity5_Npc_AceTrainerMusic
     ScriptEntriesEnd
 
-Script_1:
+IcirrusCity5_Npc_Roughneck:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -18,7 +18,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+IcirrusCity5_Npc_Ranger:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -30,7 +30,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+IcirrusCity5_Npc_AceTrainerMusic:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x4000
     VMStackPushConst 0

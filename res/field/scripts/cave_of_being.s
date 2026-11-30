@@ -1,15 +1,15 @@
 #include "asm/field_script.inc"
 #include "text/script/cave_of_being.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry CaveOfBeing_Trigger_JuniperHint
+    ScriptEntry CaveOfBeing_Trigger_LakeTrioAppear
+    ScriptEntry CaveOfBeing_Npc_JuniperWaiting
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+CaveOfBeing_Trigger_JuniperHint:
     ActorsPauseAll
     ActorCommandExec 0, Movement_0384
     ActorCommandWait
@@ -49,7 +49,7 @@ L_0081:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+CaveOfBeing_Trigger_LakeTrioAppear:
     ActorsPauseAll
     // "A mysterious presence can be felt!"
     SystemMessage CaveOfBeing_Text_MysteriousPresenceCanFelt, 2
@@ -169,7 +169,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+CaveOfBeing_Npc_JuniperWaiting:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

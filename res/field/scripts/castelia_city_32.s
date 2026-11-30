@@ -1,16 +1,16 @@
 #include "asm/field_script.inc"
 #include "text/script/castelia_city_32.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
+    ScriptEntry CasteliaCity32_Npc_RoughneckWarning
+    ScriptEntry CasteliaCity32_Npc_DancerJeanPaul
+    ScriptEntry CasteliaCity32_Npc_GuitaristTinaBattle
+    ScriptEntry CasteliaCity32_Trigger_RoughneckRickyBattle
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_4:
+CasteliaCity32_Trigger_RoughneckRickyBattle:
     ActorsPauseAll
     ActorCommandExec 2, Movement_041C
     VMSleep 4
@@ -45,7 +45,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+CasteliaCity32_Npc_RoughneckWarning:
     ActorsPauseAll
     VMStackPush EVENT_WORK_0x4147
     VMStackPushConst 3
@@ -72,7 +72,7 @@ L_0111:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+CasteliaCity32_Npc_DancerJeanPaul:
     ActorsPauseAll
     TrainerFlagGet TRAINER_DANCER_JEAN_PAUL, EVENT_WORK_0x400f
     VMStackPush EVENT_WORK_0x4147
@@ -111,7 +111,7 @@ L_018B:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+CasteliaCity32_Npc_GuitaristTinaBattle:
     ActorsPauseAll
     TrainerFlagGet TRAINER_GUITARIST_TINA, EVENT_WORK_0x400f
     TrainerFlagGet TRAINER_DANCER_JEAN_PAUL, EVENT_WORK_0x400e

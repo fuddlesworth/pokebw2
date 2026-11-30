@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/global_10860.h"
 
-    ScriptEntry Script_1
+    ScriptEntry XTransceiver_Global_Ringing
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
 
-Script_1:
+XTransceiver_Global_Ringing:
     ActorsPauseAll
     MEPlay SEQ_ME_CALL
     // "The Xtransceiver is ringing!"

@@ -3,15 +3,15 @@
 
 // Script plugin 14, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry DragonspiralTower9_Init_Version
+    ScriptEntry DragonspiralTower9_Trigger_StoneReaction
+    ScriptEntry DragonspiralTower9_Npc_LegendaryDragon
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+DragonspiralTower9_Init_Version:
     GameGetVersion 0x8020
     VMStackPushFlag EVENT_FLAG_0x029b
     VMStackPushConst 0
@@ -30,7 +30,7 @@ L_0056:
 L_005C:
     VMHalt
 
-Script_2:
+DragonspiralTower9_Trigger_StoneReaction:
     ActorsPauseAll
     GameGetVersion 0x8020
     SEPlay SEQ_SE_END_02
@@ -174,7 +174,7 @@ L_0266:
     EvCameraEnd
     VMReturn
 
-Script_3:
+DragonspiralTower9_Npc_LegendaryDragon:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     WorkSetConst 0x8023, 0

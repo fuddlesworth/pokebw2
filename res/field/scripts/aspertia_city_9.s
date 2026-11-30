@@ -1,20 +1,20 @@
 #include "asm/field_script.inc"
 #include "text/script/aspertia_city_9.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
+    ScriptEntry AspertiaCity9_Npc_Youngster
+    ScriptEntry AspertiaCity9_Npc_YoungsterNormalType
+    ScriptEntry AspertiaCity9_Npc_BackersF
+    ScriptEntry AspertiaCity9_Npc_SchoolKidMChat
+    ScriptEntry AspertiaCity9_Bg_BlackboardStatus
+    ScriptEntry AspertiaCity9_Npc_SchoolKidF
+    ScriptEntry AspertiaCity9_Bg_GymSign
+    ScriptEntry AspertiaCity9_Npc_GymGuide
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_4:
+AspertiaCity9_Npc_SchoolKidMChat:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -42,7 +42,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+AspertiaCity9_Npc_BackersF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -54,7 +54,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+AspertiaCity9_Npc_SchoolKidF:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -66,7 +66,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+AspertiaCity9_Bg_GymSign:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     WordSetPlayerName 0
@@ -100,7 +100,7 @@ L_012B:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+AspertiaCity9_Npc_Youngster:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -112,7 +112,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+AspertiaCity9_Npc_YoungsterNormalType:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -124,7 +124,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+AspertiaCity9_Npc_GymGuide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -136,7 +136,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+AspertiaCity9_Bg_BlackboardStatus:
     ActorsPauseAll
     WorkSetConst 0x8023, 0
     SEPlay SEQ_SE_MESSAGE

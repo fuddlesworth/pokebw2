@@ -3,13 +3,13 @@
 
 // Script plugin 1, from the zones that use this file
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry BattleSubway_Init_Load
+    ScriptEntry BattleSubway_Init_Challenge1
+    ScriptEntry BattleSubway_Init_Challenge2
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
-Script_1:
+BattleSubway_Init_Load:
     WorkSetConst 0x8021, 0
     VMStackPush EVENT_WORK_0x4178
     VMStackPushConst 0
@@ -222,7 +222,7 @@ L_03AF:
 L_03B5:
     VMReturn
 
-Script_2:
+BattleSubway_Init_Challenge1:
     ActorsPauseAll
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8026, 0
@@ -288,7 +288,7 @@ L_04E4:
 L_04E6:
     VMReturn
 
-Script_3:
+BattleSubway_Init_Challenge2:
     ActorsPauseAll
     WorkSetConst 0x8027, 0
     WorkSetConst 0x8028, 0

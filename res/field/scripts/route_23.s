@@ -1,15 +1,15 @@
 #include "asm/field_script.inc"
 #include "text/script/route_23.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry Route23_Init_SetFlag
+    ScriptEntry Route23_Trigger_AzelfAppears
+    ScriptEntry Route23_Npc_AzelfBattle
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
 
-Script_1:
+Route23_Init_SetFlag:
     VMStackPushFlag EVENT_FLAG_0x0398
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -24,7 +24,7 @@ Script_1:
 L_004D:
     VMHalt
 
-Script_2:
+Route23_Trigger_AzelfAppears:
     ActorsPauseAll
     // "A mysterious presence can be felt here!\nCheck the surrounding area?"
     SystemMessage Route23_Text_MysteriousPresenceCanFelt, 2
@@ -71,7 +71,7 @@ L_00FA:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+Route23_Npc_AzelfBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

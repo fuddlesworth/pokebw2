@@ -1,23 +1,23 @@
 #include "asm/field_script.inc"
 #include "text/script/global_10885.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
-    ScriptEntry Script_12
-    ScriptEntry Script_13
-    ScriptEntry Script_14
-    ScriptEntry Script_15
-    ScriptEntry Script_16
-    ScriptEntry Script_17
+    ScriptEntry PlasmaFrigate_Global_GruntFlagA
+    ScriptEntry PlasmaFrigate_Global_GruntFlagB
+    ScriptEntry PlasmaFrigate_Global_GruntMovePokemon
+    ScriptEntry PlasmaFrigate_Global_GruntPokerus
+    ScriptEntry PlasmaFrigate_Global_GruntTrainer
+    ScriptEntry PlasmaFrigate_Global_FemaleGruntPokerus
+    ScriptEntry PlasmaFrigate_Global_FemaleGruntBattle
+    ScriptEntry PlasmaFrigate_Global_Trigger1
+    ScriptEntry PlasmaFrigate_Global_Trigger2
+    ScriptEntry PlasmaFrigate_Global_Trigger3
+    ScriptEntry PlasmaFrigate_Global_Trigger4
+    ScriptEntry PlasmaFrigate_Global_Trigger5
+    ScriptEntry PlasmaFrigate_Global_Trigger6
+    ScriptEntry PlasmaFrigate_Global_Trigger7
+    ScriptEntry PlasmaFrigate_Global_Trigger8
+    ScriptEntry PlasmaFrigate_Global_Trigger9
+    ScriptEntry PlasmaFrigate_Global_Trigger10
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -26,7 +26,7 @@
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8025, 0
 
-Script_8:
+PlasmaFrigate_Global_Trigger1:
     ActorsPauseAll
     .byte 0xed
     .byte 0x03
@@ -158,7 +158,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+PlasmaFrigate_Global_Trigger2:
     ActorsPauseAll
     .byte 0xed
     .byte 0x03
@@ -295,7 +295,7 @@ Script_9:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+PlasmaFrigate_Global_Trigger3:
     ActorsPauseAll
     .byte 0xed
     .byte 0x03
@@ -424,7 +424,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+PlasmaFrigate_Global_Trigger4:
     ActorsPauseAll
     .byte 0xed
     .byte 0x03
@@ -561,7 +561,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_12:
+PlasmaFrigate_Global_Trigger5:
     ActorsPauseAll
     .byte 0xed
     .byte 0x03
@@ -698,7 +698,7 @@ Script_12:
     ActorsUnpauseAll
     VMHalt
 
-Script_13:
+PlasmaFrigate_Global_Trigger6:
     ActorsPauseAll
     .byte 0xed
     .byte 0x03
@@ -805,7 +805,7 @@ Script_13:
     ActorsUnpauseAll
     VMHalt
 
-Script_14:
+PlasmaFrigate_Global_Trigger7:
     ActorsPauseAll
     .byte 0xed
     .byte 0x03
@@ -912,7 +912,7 @@ Script_14:
     ActorsUnpauseAll
     VMHalt
 
-Script_15:
+PlasmaFrigate_Global_Trigger8:
     ActorsPauseAll
     .byte 0xed
     .byte 0x03
@@ -1019,7 +1019,7 @@ Script_15:
     ActorsUnpauseAll
     VMHalt
 
-Script_16:
+PlasmaFrigate_Global_Trigger9:
     ActorsPauseAll
     .byte 0xed
     .byte 0x03
@@ -1127,7 +1127,7 @@ Script_16:
     ActorsUnpauseAll
     VMHalt
 
-Script_17:
+PlasmaFrigate_Global_Trigger10:
     ActorsPauseAll
     .byte 0xed
     .byte 0x03
@@ -1233,7 +1233,7 @@ Script_17:
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+PlasmaFrigate_Global_GruntFlagA:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1399,7 +1399,7 @@ L_06EE:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+PlasmaFrigate_Global_GruntFlagB:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1568,7 +1568,7 @@ L_07BF:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+PlasmaFrigate_Global_GruntMovePokemon:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1733,7 +1733,7 @@ L_0890:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+PlasmaFrigate_Global_GruntPokerus:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1897,7 +1897,7 @@ L_0961:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+PlasmaFrigate_Global_GruntTrainer:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -1909,7 +1909,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+PlasmaFrigate_Global_FemaleGruntPokerus:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -2073,7 +2073,7 @@ L_0A4E:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+PlasmaFrigate_Global_FemaleGruntBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

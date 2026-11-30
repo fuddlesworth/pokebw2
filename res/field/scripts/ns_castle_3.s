@@ -1,20 +1,20 @@
 #include "asm/field_script.inc"
 #include "text/script/ns_castle_3.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
+    ScriptEntry NsCastle3_Bg_BasketballCourt
+    ScriptEntry NsCastle3_Bg_HomeBasketball
+    ScriptEntry NsCastle3_Bg_ToyBox
+    ScriptEntry NsCastle3_Bg_RubberWheels
+    ScriptEntry NsCastle3_Bg_Halfpipe
+    ScriptEntry NsCastle3_Bg_ArtPanel
+    ScriptEntry NsCastle3_Bg_DartPanel
+    ScriptEntry NsCastle3_Bg_TrainSet
+    ScriptEntry NsCastle3_Bg_ToyBox_2
+    ScriptEntry NsCastle3_Event_Unused
+    ScriptEntry NsCastle3_Init_NStory
     ScriptEntriesEnd
 
-Script_11:
+NsCastle3_Init_NStory:
     ActorsPauseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -87,13 +87,13 @@ Movement_0174:
     Move 182, 1
     MoveEnd
 
-Script_10:
+NsCastle3_Event_Unused:
     ActorsPauseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_1:
+NsCastle3_Bg_BasketballCourt:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a slightly dirty basketball.\nThe name “Harmonia\" is written on it."
@@ -104,7 +104,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+NsCastle3_Bg_HomeBasketball:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a home-style basketball hoop.\nIt's been knocked over."
@@ -115,7 +115,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+NsCastle3_Bg_ToyBox:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a toy box, but its contents\nhave spilled out."
@@ -126,7 +126,7 @@ Script_3:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+NsCastle3_Bg_RubberWheels:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "The rubber of these wheels\nhas rotted away."
@@ -137,7 +137,7 @@ Script_4:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+NsCastle3_Bg_Halfpipe:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "A halfpipe for skateboards...[f000]븁\u0000\nIt has Pokémon scratch marks\non it here and there..."
@@ -148,7 +148,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+NsCastle3_Bg_ArtPanel:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "An art panel with a\nprinted geometric pattern."
@@ -159,7 +159,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+NsCastle3_Bg_DartPanel:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "This panel has a dart stuck in it."
@@ -170,7 +170,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+NsCastle3_Bg_TrainSet:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "It's a set of trains and tracks.\nIt hasn't been touched in a long time."
@@ -181,7 +181,7 @@ Script_8:
     ActorsUnpauseAll
     VMHalt
 
-Script_9:
+NsCastle3_Bg_ToyBox_2:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     // "This toy box has been tipped over."

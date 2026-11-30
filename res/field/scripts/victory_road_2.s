@@ -1,9 +1,9 @@
 #include "asm/field_script.inc"
 
-    ScriptEntry Script_1
+    ScriptEntry VictoryRoad2_Trigger_EnterLeague
     ScriptEntriesEnd
 
-Script_1:
+VictoryRoad2_Trigger_EnterLeague:
     ActorsPauseAll
     EvCameraInit
     EvCameraUnbind

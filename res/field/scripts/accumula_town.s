@@ -1,17 +1,17 @@
 #include "asm/field_script.inc"
 #include "text/script/accumula_town.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
-    ScriptEntry Script_4
-    ScriptEntry Script_5
-    ScriptEntry Script_6
-    ScriptEntry Script_7
-    ScriptEntry Script_8
-    ScriptEntry Script_9
-    ScriptEntry Script_10
-    ScriptEntry Script_11
+    ScriptEntry AccumulaTown_Sign_AccumulaTown
+    ScriptEntry AccumulaTown_Event_Placeholder
+    ScriptEntry AccumulaTown_Npc_ResemblanceQuiz
+    ScriptEntry AccumulaTown_Npc_Artist
+    ScriptEntry AccumulaTown_Npc_PersonWonderWhichPerson
+    ScriptEntry AccumulaTown_Npc_PersonAudino
+    ScriptEntry AccumulaTown_Npc_PokemonCryDiChee
+    ScriptEntry AccumulaTown_Npc_YoungsterShowTiny
+    ScriptEntry AccumulaTown_Npc_LassShowBig
+    ScriptEntry AccumulaTown_Npc_PersonFoongus
+    ScriptEntry AccumulaTown_Npc_PokemonFoongus
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -23,7 +23,7 @@
     WorkSetConst 0x8027, 0
     WorkSetConst 0x8028, 0
 
-Script_1:
+AccumulaTown_Sign_AccumulaTown:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
@@ -34,13 +34,13 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+AccumulaTown_Event_Placeholder:
     ActorsPauseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+AccumulaTown_Npc_ResemblanceQuiz:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -140,7 +140,7 @@ L_01DE:
     ActorsUnpauseAll
     VMHalt
 
-Script_4:
+AccumulaTown_Npc_Artist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -168,7 +168,7 @@ L_022F:
     ActorsUnpauseAll
     VMHalt
 
-Script_5:
+AccumulaTown_Npc_PersonWonderWhichPerson:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -180,7 +180,7 @@ Script_5:
     ActorsUnpauseAll
     VMHalt
 
-Script_6:
+AccumulaTown_Npc_PersonAudino:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -192,7 +192,7 @@ Script_6:
     ActorsUnpauseAll
     VMHalt
 
-Script_7:
+AccumulaTown_Npc_PokemonCryDiChee:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -206,7 +206,7 @@ Script_7:
     ActorsUnpauseAll
     VMHalt
 
-Script_10:
+AccumulaTown_Npc_PersonFoongus:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -218,7 +218,7 @@ Script_10:
     ActorsUnpauseAll
     VMHalt
 
-Script_11:
+AccumulaTown_Npc_PokemonFoongus:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -230,7 +230,7 @@ Script_11:
     ActorsUnpauseAll
     VMHalt
 
-Script_8:
+AccumulaTown_Npc_YoungsterShowTiny:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -464,7 +464,7 @@ L_0616:
 L_0624:
     VMReturn
 
-Script_9:
+AccumulaTown_Npc_LassShowBig:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 #include "text/script/village_bridge_2.h"
 
-    ScriptEntry Script_1
-    ScriptEntry Script_2
-    ScriptEntry Script_3
+    ScriptEntry VillageBridge2_Npc_Artist
+    ScriptEntry VillageBridge2_Npc_Man
+    ScriptEntry VillageBridge2_Npc_Aide
     ScriptEntriesEnd
 
-Script_1:
+VillageBridge2_Npc_Artist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -18,7 +18,7 @@ Script_1:
     ActorsUnpauseAll
     VMHalt
 
-Script_2:
+VillageBridge2_Npc_Man:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -30,7 +30,7 @@ Script_2:
     ActorsUnpauseAll
     VMHalt
 
-Script_3:
+VillageBridge2_Npc_Aide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye

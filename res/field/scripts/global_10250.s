@@ -1,9 +1,9 @@
 #include "asm/field_script.inc"
 
-    ScriptEntry Script_1
+    ScriptEntry Unused10250_Global_Empty
     ScriptEntriesEnd
 
-Script_1:
+Unused10250_Global_Empty:
     ActorsPauseAll
     FinishAllEvents
     ActorsUnpauseAll
