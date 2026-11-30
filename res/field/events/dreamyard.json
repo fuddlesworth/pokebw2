@@ -371,7 +371,9 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3739,
+            "script": {
+                "trainer": "TRAINER_SCHOOL_KID_WILLIAM"
+            },
             "direction": "DIR_DOWN",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -390,7 +392,9 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3740,
+            "script": {
+                "trainer": "TRAINER_SCHOOL_KID_RITA"
+            },
             "direction": "DIR_LEFT",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -409,7 +413,9 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3593,
+            "script": {
+                "trainer": "TRAINER_YOUNGSTER_KEITA"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 4, 0, 0 ],
             "area": {

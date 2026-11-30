@@ -304,7 +304,9 @@
             "movement": "MOVE_CODE_LOOP_DOWN_RIGHT_UP_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER_SPIN_COUNTERCLOCKWISE",
             "flag": 0,
-            "script": 3557,
+            "script": {
+                "trainer": "TRAINER_YOUNGSTER_JAYE"
+            },
             "direction": "DIR_DOWN",
             "params": [ 1, 5, 0 ],
             "area": {
@@ -323,7 +325,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3558,
+            "script": {
+                "trainer": "TRAINER_LASS_LURLEEN"
+            },
             "direction": "DIR_DOWN",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -342,7 +346,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3560,
+            "script": {
+                "trainer": "TRAINER_TWINS_RAE_ULA"
+            },
             "direction": "DIR_DOWN",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -361,7 +367,10 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 5560,
+            "script": {
+                "trainer": "TRAINER_TWINS_RAE_ULA",
+                "second": true
+            },
             "direction": "DIR_DOWN",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -380,7 +389,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3559,
+            "script": {
+                "trainer": "TRAINER_YOUNGSTER_WES"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 2, 0, 0 ],
             "area": {

@@ -209,7 +209,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3291,
+            "script": {
+                "trainer": "TRAINER_BACKERS_CLEO_RIO"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 6, 0, 0 ],
             "area": {
@@ -228,7 +230,10 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 5291,
+            "script": {
+                "trainer": "TRAINER_BACKERS_CLEO_RIO",
+                "second": true
+            },
             "direction": "DIR_RIGHT",
             "params": [ 6, 0, 0 ],
             "area": {
@@ -247,7 +252,9 @@
             "movement": "MOVE_CODE_LOOP_DOWN_RIGHT_UP_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3300,
+            "script": {
+                "trainer": "TRAINER_BLACK_BELT_JERIEL"
+            },
             "direction": "DIR_DOWN",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -266,7 +273,9 @@
             "movement": "MOVE_CODE_LOOP_DOWN_LEFT_UP_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3301,
+            "script": {
+                "trainer": "TRAINER_BATTLE_GIRL_AZRA"
+            },
             "direction": "DIR_DOWN",
             "params": [ 2, 0, 0 ],
             "area": {

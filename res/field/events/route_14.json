@@ -259,7 +259,9 @@
             "movement": "MOVE_CODE_LOOP_DOWN_RIGHT_UP_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3282,
+            "script": {
+                "trainer": "TRAINER_BATTLE_GIRL_GLINDA"
+            },
             "direction": "DIR_LEFT",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -278,7 +280,9 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3283,
+            "script": {
+                "trainer": "TRAINER_FISHERMAN_SID"
+            },
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -297,7 +301,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3281,
+            "script": {
+                "trainer": "TRAINER_BLACK_BELT_JAY"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -316,7 +322,9 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3277,
+            "script": {
+                "trainer": "TRAINER_GENTLEMAN_SHELDON"
+            },
             "direction": "DIR_LEFT",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -335,7 +343,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_UP_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3278,
+            "script": {
+                "trainer": "TRAINER_SOCIALITE_MARIAN"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -354,7 +364,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3279,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_KIPP"
+            },
             "direction": "DIR_DOWN",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -373,7 +385,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3280,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_JUNKO"
+            },
             "direction": "DIR_DOWN",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -392,7 +406,9 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3285,
+            "script": {
+                "trainer": "TRAINER_BACKPACKER_REECE"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 3, 0, 0 ],
             "area": {

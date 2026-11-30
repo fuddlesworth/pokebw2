@@ -189,7 +189,9 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3329,
+            "script": {
+                "trainer": "TRAINER_ROUGHNECK_CHANCE"
+            },
             "direction": "DIR_LEFT",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -208,7 +210,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER_DASH",
             "flag": 0,
-            "script": 3219,
+            "script": {
+                "trainer": "TRAINER_BIKER_ZEKE"
+            },
             "direction": "DIR_UP",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -227,7 +231,9 @@
             "movement": "MOVE_CODE_LOOP_RIGHT_DOWN_LEFT_UP",
             "type": "ACTOR_EVENT_TYPE_TRAINER_DASH",
             "flag": 0,
-            "script": 3331,
+            "script": {
+                "trainer": "TRAINER_BIKER_PHILLIP"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 1, 0, 0 ],
             "area": {
@@ -246,7 +252,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_UP_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3330,
+            "script": {
+                "trainer": "TRAINER_ROUGHNECK_REESE"
+            },
             "direction": "DIR_UP",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -265,7 +273,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3328,
+            "script": {
+                "trainer": "TRAINER_HOOLIGANS_JIM_CAS"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -284,7 +294,10 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 5328,
+            "script": {
+                "trainer": "TRAINER_HOOLIGANS_JIM_CAS",
+                "second": true
+            },
             "direction": "DIR_RIGHT",
             "params": [ 3, 0, 0 ],
             "area": {

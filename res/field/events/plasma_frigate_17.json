@@ -8,7 +8,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_LEFT_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": "EVENT_FLAG_0x03d0",
-            "script": 3437,
+            "script": {
+                "trainer": "TRAINER_TEAM_PLASMA_GRUNT_22"
+            },
             "direction": "DIR_UP",
             "params": [ 1, 0, 0 ],
             "area": {

@@ -149,7 +149,9 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3511,
+            "script": {
+                "trainer": "TRAINER_PSYCHIC_PERRY"
+            },
             "direction": "DIR_LEFT",
             "params": [ 3, 0, 0 ],
             "area": {

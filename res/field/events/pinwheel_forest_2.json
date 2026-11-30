@@ -492,7 +492,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3651,
+            "script": {
+                "trainer": "TRAINER_TWINS_ALLY_AMY"
+            },
             "direction": "DIR_DOWN",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -511,7 +513,10 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 5651,
+            "script": {
+                "trainer": "TRAINER_TWINS_ALLY_AMY",
+                "second": true
+            },
             "direction": "DIR_DOWN",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -530,7 +535,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
             "flag": 0,
-            "script": 3648,
+            "script": {
+                "trainer": "TRAINER_PRESCHOOLER_JOJO"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 1, 7, 0 ],
             "area": {
@@ -549,7 +556,9 @@
             "movement": "MOVE_CODE_WALK_RANDOM_LEFT_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3647,
+            "script": {
+                "trainer": "TRAINER_NURSERY_AIDE_ETHEL"
+            },
             "direction": "DIR_DOWN",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -568,7 +577,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_UP_DOWN_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3650,
+            "script": {
+                "trainer": "TRAINER_PRESCHOOLER_SAMANTHA"
+            },
             "direction": "DIR_DOWN",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -587,7 +598,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER_SPIN_CLOCKWISE",
             "flag": 0,
-            "script": 3649,
+            "script": {
+                "trainer": "TRAINER_PRESCHOOLER_JOSE"
+            },
             "direction": "DIR_DOWN",
             "params": [ 1, 7, 0 ],
             "area": {
@@ -606,7 +619,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3645,
+            "script": {
+                "trainer": "TRAINER_YOUNGSTER_KEITA_2"
+            },
             "direction": "DIR_DOWN",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -625,7 +640,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
             "flag": 0,
-            "script": 3642,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_HILLARY"
+            },
             "direction": "DIR_UP",
             "params": [ 1, 6, 0 ],
             "area": {
@@ -644,7 +661,9 @@
             "movement": "MOVE_CODE_HIDE_36",
             "type": "ACTOR_EVENT_TYPE_TRAINER_ALL_DIRS",
             "flag": 0,
-            "script": 3640,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_DWAYNE"
+            },
             "direction": "DIR_DOWN",
             "params": [ 1, 0, 0 ],
             "area": {
@@ -663,7 +682,9 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3643,
+            "script": {
+                "trainer": "TRAINER_VETERAN_SINAN"
+            },
             "direction": "DIR_LEFT",
             "params": [ 6, 0, 0 ],
             "area": {
@@ -682,7 +703,9 @@
             "movement": "MOVE_CODE_LOOP_UP_LEFT_DOWN_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER_SPIN_COUNTERCLOCKWISE",
             "flag": 0,
-            "script": 3639,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_RALPH"
+            },
             "direction": "DIR_UP",
             "params": [ 1, 7, 0 ],
             "area": {
@@ -701,7 +724,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3644,
+            "script": {
+                "trainer": "TRAINER_VETERAN_ROSALINE"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 1, 0, 0 ],
             "area": {
@@ -720,7 +745,9 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3646,
+            "script": {
+                "trainer": "TRAINER_YOUNGSTER_NICHOLAS"
+            },
             "direction": "DIR_UP",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -739,7 +766,9 @@
             "movement": "MOVE_CODE_HIDE_36",
             "type": "ACTOR_EVENT_TYPE_TRAINER_ALL_DIRS",
             "flag": 0,
-            "script": 3641,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_MELITA"
+            },
             "direction": "DIR_DOWN",
             "params": [ 1, 0, 0 ],
             "area": {
@@ -834,7 +863,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3790,
+            "script": {
+                "trainer": "TRAINER_NURSERY_AIDE_ROSALYN"
+            },
             "direction": "DIR_DOWN",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -853,7 +884,9 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3791,
+            "script": {
+                "trainer": "TRAINER_PRESCHOOLER_IKE"
+            },
             "direction": "DIR_UP",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -872,7 +905,9 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3793,
+            "script": {
+                "trainer": "TRAINER_LASS_HELIA"
+            },
             "direction": "DIR_LEFT",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -891,7 +926,9 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3792,
+            "script": {
+                "trainer": "TRAINER_YOUNGSTER_HENLEY"
+            },
             "direction": "DIR_UP",
             "params": [ 1, 0, 0 ],
             "area": {

@@ -259,7 +259,9 @@
             "movement": "MOVE_CODE_LOOP_RIGHT_DOWN_LEFT_UP",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3524,
+            "script": {
+                "trainer": "TRAINER_BATTLE_GIRL_CHAN"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -278,7 +280,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3788,
+            "script": {
+                "trainer": "TRAINER_BACKPACKER_KIYO_2"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -297,7 +301,9 @@
             "movement": "MOVE_CODE_LOOP_DOWN_RIGHT_UP_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3523,
+            "script": {
+                "trainer": "TRAINER_BLACK_BELT_COREY"
+            },
             "direction": "DIR_DOWN",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -316,7 +322,9 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3522,
+            "script": {
+                "trainer": "TRAINER_HIKER_MARKUS"
+            },
             "direction": "DIR_LEFT",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -335,7 +343,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
             "flag": 0,
-            "script": 3516,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_LEWIS_2"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 2, 4, 0 ],
             "area": {
@@ -354,7 +364,9 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3787,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_CORA_2"
+            },
             "direction": "DIR_LEFT",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -373,7 +385,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3519,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_RAY"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -392,7 +406,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3672,
+            "script": {
+                "trainer": "TRAINER_DOCTOR_DEREK"
+            },
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -525,7 +541,9 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3514,
+            "script": {
+                "trainer": "TRAINER_BACKPACKER_KUMIKO"
+            },
             "direction": "DIR_LEFT",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -544,7 +562,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3521,
+            "script": {
+                "trainer": "TRAINER_HIKER_JARED"
+            },
             "direction": "DIR_DOWN",
             "params": [ 5, 0, 0 ],
             "area": {

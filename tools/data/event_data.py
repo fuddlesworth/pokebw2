@@ -20,6 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.data.datajson import DataError, id_name, label, load, load_schema, name, value, write  # noqa: E402
+from tools.data.datajson import names as datajson_names  # noqa: E402
 from tools.data.gen_constants import ordered_names  # noqa: E402
 from tools.data.narc import read_narc, write_narc  # noqa: E402
 from tools.script.script_ids import script_entries  # noqa: E402
@@ -37,6 +38,8 @@ NO_ZONE = 0xFFFF
 
 
 SCRIPT_ENTRIES: dict[str, tuple[str, int]] | None = None
+# The scripts of the trainers, from the trainer's ID: GetNormalSCRIDFromTrainerID and GetPairMember2SCRIDFromTrainerID
+TRAINER_SCRIPTS, TRAINER_PAIR_SCRIPTS, TRAINER_SCRIPTS_END = 3000, 5000, 7000
 
 
 def script_value(script, zone: str, where: str) -> int:
@@ -45,6 +48,9 @@ def script_value(script, zone: str, where: str) -> int:
     global SCRIPT_ENTRIES
     if isinstance(script, int):
         return script
+    if isinstance(script, dict):
+        # A trainer's: script_trainer_script.c's 3000 + the trainer, or 5000 + it for the second of a pair
+        return (TRAINER_PAIR_SCRIPTS if script.get("second") else TRAINER_SCRIPTS) + value(script["trainer"], where)
     if SCRIPT_ENTRIES is None:
         SCRIPT_ENTRIES = script_entries()
     if script not in SCRIPT_ENTRIES:
@@ -70,9 +76,18 @@ def name_scripts(events: dict, zone: str):
     records = [*events["bg_events"], *events["npcs"], *events["triggers"]]
     for script in events["init_scripts"]:
         records += script.get("conditions", [script])
+    trainers = datajson_names("TRAINER_")
     for record in records:
-        if isinstance(record.get("script"), int):
-            record["script"] = names.get(record["script"], record["script"])
+        script = record.get("script")
+        if not isinstance(script, int):
+            continue
+        if TRAINER_SCRIPTS <= script < TRAINER_SCRIPTS_END:
+            second = script >= TRAINER_PAIR_SCRIPTS
+            trainer = trainers.get(script - (TRAINER_PAIR_SCRIPTS if second else TRAINER_SCRIPTS))
+            if trainer:
+                record["script"] = {"trainer": trainer, **({"second": True} if second else {})}
+            continue
+        record["script"] = names.get(script, script)
 
 
 def file_name(zone: str) -> str:

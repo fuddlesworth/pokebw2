@@ -209,7 +209,9 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3211,
+            "script": {
+                "trainer": "TRAINER_FISHERMAN_ANDREW"
+            },
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -228,7 +230,9 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3210,
+            "script": {
+                "trainer": "TRAINER_FISHERMAN_HUBERT"
+            },
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -247,7 +251,9 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3212,
+            "script": {
+                "trainer": "TRAINER_POLICEMAN_BRAVEN"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -266,7 +272,9 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3220,
+            "script": {
+                "trainer": "TRAINER_HOOLIGANS_ROB_SAL"
+            },
             "direction": "DIR_DOWN",
             "params": [ 1, 0, 0 ],
             "area": {
@@ -285,7 +293,10 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 5220,
+            "script": {
+                "trainer": "TRAINER_HOOLIGANS_ROB_SAL",
+                "second": true
+            },
             "direction": "DIR_DOWN",
             "params": [ 1, 0, 0 ],
             "area": {
@@ -304,7 +315,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3218,
+            "script": {
+                "trainer": "TRAINER_BIKER_STANLEY"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 1, 0, 0 ],
             "area": {
@@ -323,7 +336,9 @@
             "movement": "MOVE_CODE_LOOP_DOWN_LEFT_UP_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3284,
+            "script": {
+                "trainer": "TRAINER_YOUNGSTER_SINCLAIR"
+            },
             "direction": "DIR_DOWN",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -342,7 +357,9 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3216,
+            "script": {
+                "trainer": "TRAINER_ROUGHNECK_JOEY"
+            },
             "direction": "DIR_UP",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -361,7 +378,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3217,
+            "script": {
+                "trainer": "TRAINER_ROUGHNECK_SILVESTER"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -380,7 +399,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3214,
+            "script": {
+                "trainer": "TRAINER_POLICEMAN_DELL"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -399,7 +420,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_UP_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3215,
+            "script": {
+                "trainer": "TRAINER_POLICEMAN_NEAGLE"
+            },
             "direction": "DIR_UP",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -418,7 +441,9 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3296,
+            "script": {
+                "trainer": "TRAINER_PKMN_BREEDER_IRENE"
+            },
             "direction": "DIR_LEFT",
             "params": [ 4, 0, 0 ],
             "area": {

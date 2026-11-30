@@ -209,7 +209,9 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3210,
+            "script": {
+                "trainer": "TRAINER_FISHERMAN_HUBERT"
+            },
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -228,7 +230,9 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3211,
+            "script": {
+                "trainer": "TRAINER_FISHERMAN_ANDREW"
+            },
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -247,7 +251,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3296,
+            "script": {
+                "trainer": "TRAINER_PKMN_BREEDER_IRENE"
+            },
             "direction": "DIR_DOWN",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -266,7 +272,9 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3213,
+            "script": {
+                "trainer": "TRAINER_BACKPACKER_CLIFFORD"
+            },
             "direction": "DIR_DOWN",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -285,7 +293,9 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3221,
+            "script": {
+                "trainer": "TRAINER_RICH_BOY_KEENAN"
+            },
             "direction": "DIR_DOWN",
             "params": [ 6, 0, 0 ],
             "area": {
@@ -304,7 +314,9 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3226,
+            "script": {
+                "trainer": "TRAINER_TWINS_TARA_VAL"
+            },
             "direction": "DIR_LEFT",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -323,7 +335,10 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 5226,
+            "script": {
+                "trainer": "TRAINER_TWINS_TARA_VAL",
+                "second": true
+            },
             "direction": "DIR_RIGHT",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -342,7 +357,9 @@
             "movement": "MOVE_CODE_LOOP_UP_LEFT_DOWN_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3223,
+            "script": {
+                "trainer": "TRAINER_BACKPACKER_RACHEL"
+            },
             "direction": "DIR_DOWN",
             "params": [ 1, 0, 0 ],
             "area": {
@@ -361,7 +378,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_UP_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3224,
+            "script": {
+                "trainer": "TRAINER_POKEFAN_NORBERT"
+            },
             "direction": "DIR_UP",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -380,7 +399,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3225,
+            "script": {
+                "trainer": "TRAINER_POKEFAN_SACHIKO"
+            },
             "direction": "DIR_DOWN",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -399,7 +420,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3147,
+            "script": {
+                "trainer": "TRAINER_LADY_LINA"
+            },
             "direction": "DIR_DOWN",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -418,7 +441,9 @@
             "movement": "MOVE_CODE_LOOP_UP_RIGHT_DOWN_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3222,
+            "script": {
+                "trainer": "TRAINER_BACKPACKER_ROLAND"
+            },
             "direction": "DIR_UP",
             "params": [ 1, 0, 0 ],
             "area": {

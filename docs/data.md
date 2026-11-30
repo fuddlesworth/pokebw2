@@ -1431,8 +1431,9 @@ the whole file into `EventData` without checking its size, so a zone's packed ev
 game's largest take 2,396): a background event takes 20 bytes, an NPC 36, a warp 20 and a trigger 22, and the build
 stops at a zone past the limit, since the game would freeze entering it.
 An event names the script it runs by its entry's label, of the zone's own script file or a global one
-(`"script": "Route4_Trigger_ColressBattle"`; see [Scripts](scripts.md#field-scripts)), or by its ID where no label names
-it, as a trainer's 3000 + the trainer.
+(`"script": "Route4_Trigger_ColressBattle"`; see [Scripts](scripts.md#field-scripts)); a trainer's script by the trainer,
+`{"trainer": "TRAINER_FISHERMAN_ANDREW"}`, which is 3000 + the trainer's ID, or 5000 + it with `"second": true` for the
+second of a pair (`script_trainer_script.c`); and 0 for none.
 
 ```json
 {

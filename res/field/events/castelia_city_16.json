@@ -105,7 +105,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_UP_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3692,
+            "script": {
+                "trainer": "TRAINER_CLERK_M_GILLIGAN"
+            },
             "direction": "DIR_LEFT",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -124,7 +126,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_UP_DOWN_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3691,
+            "script": {
+                "trainer": "TRAINER_CLERK_F_BRITNEY"
+            },
             "direction": "DIR_LEFT",
             "params": [ 3, 0, 0 ],
             "area": {

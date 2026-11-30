@@ -209,7 +209,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3488,
+            "script": {
+                "trainer": "TRAINER_HIKER_MANUEL"
+            },
             "direction": "DIR_DOWN",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -228,7 +230,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
             "flag": 0,
-            "script": 3490,
+            "script": {
+                "trainer": "TRAINER_WORKER_HERMAN"
+            },
             "direction": "DIR_DOWN",
             "params": [ 4, 2, 0 ],
             "area": {
@@ -247,7 +251,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3491,
+            "script": {
+                "trainer": "TRAINER_WORKER_PAUL"
+            },
             "direction": "DIR_DOWN",
             "params": [ 5, 0, 0 ],
             "area": {

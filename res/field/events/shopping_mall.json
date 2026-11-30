@@ -239,7 +239,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3012,
+            "script": {
+                "trainer": "TRAINER_WAITRESS_OLWEN"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -258,7 +260,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3011,
+            "script": {
+                "trainer": "TRAINER_WAITER_LOU"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {

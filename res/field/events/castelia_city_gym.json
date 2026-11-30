@@ -48,7 +48,9 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3734,
+            "script": {
+                "trainer": "TRAINER_HARLEQUIN_CLARENCE"
+            },
             "direction": "DIR_DOWN",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -67,7 +69,9 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3736,
+            "script": {
+                "trainer": "TRAINER_HARLEQUIN_GARY"
+            },
             "direction": "DIR_DOWN",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -86,7 +90,9 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3737,
+            "script": {
+                "trainer": "TRAINER_HARLEQUIN_ANDERS"
+            },
             "direction": "DIR_DOWN",
             "params": [ 4, 0, 0 ],
             "area": {

@@ -159,7 +159,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3414,
+            "script": {
+                "trainer": "TRAINER_FISHERMAN_BUCKY"
+            },
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -178,7 +180,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3413,
+            "script": {
+                "trainer": "TRAINER_FISHERMAN_LYDON"
+            },
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -197,7 +201,9 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3417,
+            "script": {
+                "trainer": "TRAINER_SWIMMER_F_RUTH"
+            },
             "direction": "DIR_LEFT",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -216,7 +222,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3415,
+            "script": {
+                "trainer": "TRAINER_SWIMMER_M_WRIGHT"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -235,7 +243,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER_SPIN_COUNTERCLOCKWISE",
             "flag": 0,
-            "script": 3416,
+            "script": {
+                "trainer": "TRAINER_SWIMMER_M_JEFFERY"
+            },
             "direction": "DIR_DOWN",
             "params": [ 3, 4, 0 ],
             "area": {
@@ -254,7 +264,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_LEFT_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3418,
+            "script": {
+                "trainer": "TRAINER_SWIMMER_F_DARA"
+            },
             "direction": "DIR_LEFT",
             "params": [ 4, 0, 0 ],
             "area": {

@@ -166,7 +166,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3540,
+            "script": {
+                "trainer": "TRAINER_HIKER_JEREMY"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -185,7 +187,9 @@
             "movement": "MOVE_CODE_WALK_RANDOM_UP_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3545,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_VICKI"
+            },
             "direction": "DIR_DOWN",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -204,7 +208,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_UP_DOWN_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3538,
+            "script": {
+                "trainer": "TRAINER_GUITARIST_BEVERLY"
+            },
             "direction": "DIR_DOWN",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -223,7 +229,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
             "flag": 0,
-            "script": 3547,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_SHAYE"
+            },
             "direction": "DIR_DOWN",
             "params": [ 1, 3, 0 ],
             "area": {

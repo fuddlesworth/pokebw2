@@ -247,7 +247,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER_SPIN_COUNTERCLOCKWISE",
             "flag": 0,
-            "script": 3567,
+            "script": {
+                "trainer": "TRAINER_SCIENTIST_TERRANCE"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 2, 4, 0 ],
             "area": {
@@ -266,7 +268,9 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3563,
+            "script": {
+                "trainer": "TRAINER_BACKPACKER_KENDALL"
+            },
             "direction": "DIR_LEFT",
             "params": [ 6, 0, 0 ],
             "area": {
@@ -285,7 +289,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3568,
+            "script": {
+                "trainer": "TRAINER_SCIENTIST_LUMINA"
+            },
             "direction": "DIR_DOWN",
             "params": [ 5, 0, 0 ],
             "area": {

@@ -279,7 +279,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3483,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_LENA"
+            },
             "direction": "DIR_DOWN",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -298,7 +300,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3476,
+            "script": {
+                "trainer": "TRAINER_HIKER_DOUG"
+            },
             "direction": "DIR_DOWN",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -317,7 +321,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3485,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_TOM"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 6, 0, 0 ],
             "area": {
@@ -336,7 +342,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3486,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_MIKI"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 6, 0, 0 ],
             "area": {
@@ -355,7 +363,9 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3481,
+            "script": {
+                "trainer": "TRAINER_BLACK_BELT_BENJAMIN"
+            },
             "direction": "DIR_UP",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -374,7 +384,9 @@
             "movement": "MOVE_CODE_LOOP_UP_LEFT_DOWN_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3482,
+            "script": {
+                "trainer": "TRAINER_BATTLE_GIRL_TIFFANY"
+            },
             "direction": "DIR_DOWN",
             "params": [ 1, 0, 0 ],
             "area": {
@@ -716,7 +728,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3479,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_JULIET"
+            },
             "direction": "DIR_DOWN",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -754,7 +768,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
             "flag": 0,
-            "script": 3475,
+            "script": {
+                "trainer": "TRAINER_HIKER_DON"
+            },
             "direction": "DIR_DOWN",
             "params": [ 1, 7, 0 ],
             "area": {
@@ -773,7 +789,9 @@
             "movement": "MOVE_CODE_LOOP_LEFT_UP_RIGHT_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER_SPIN_CLOCKWISE",
             "flag": 0,
-            "script": 3477,
+            "script": {
+                "trainer": "TRAINER_BLACK_BELT_LUKE"
+            },
             "direction": "DIR_LEFT",
             "params": [ 1, 6, 0 ],
             "area": {
@@ -811,7 +829,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3480,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_GRANT"
+            },
             "direction": "DIR_DOWN",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -868,7 +888,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3478,
+            "script": {
+                "trainer": "TRAINER_BATTLE_GIRL_BRENDA"
+            },
             "direction": "DIR_DOWN",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -925,7 +947,9 @@
             "movement": "MOVE_CODE_HIDE_36",
             "type": "ACTOR_EVENT_TYPE_TRAINER_ALL_DIRS",
             "flag": 0,
-            "script": 3484,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_STEVE"
+            },
             "direction": "DIR_DOWN",
             "params": [ 1, 0, 0 ],
             "area": {

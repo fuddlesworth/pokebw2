@@ -295,7 +295,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3473,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_JOHAN"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -314,7 +316,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_UP_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3470,
+            "script": {
+                "trainer": "TRAINER_BATTLE_GIRL_TIA"
+            },
             "direction": "DIR_UP",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -333,7 +337,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3474,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_MIKIKO"
+            },
             "direction": "DIR_DOWN",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -352,7 +358,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_UP_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3469,
+            "script": {
+                "trainer": "TRAINER_BLACK_BELT_DRAGO"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 3, 0, 0 ],
             "area": {

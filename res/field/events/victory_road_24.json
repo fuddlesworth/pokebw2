@@ -237,7 +237,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3614,
+            "script": {
+                "trainer": "TRAINER_VETERAN_CLAUDE"
+            },
             "direction": "DIR_DOWN",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -256,7 +258,9 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3615,
+            "script": {
+                "trainer": "TRAINER_VETERAN_CECILE"
+            },
             "direction": "DIR_UP",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -275,7 +279,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3596,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_JAMIE"
+            },
             "direction": "DIR_DOWN",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -294,7 +300,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3597,
+            "script": {
+                "trainer": "TRAINER_PSYCHIC_AL"
+            },
             "direction": "DIR_DOWN",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -313,7 +321,9 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3595,
+            "script": {
+                "trainer": "TRAINER_PSYCHIC_ALIA"
+            },
             "direction": "DIR_DOWN",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -332,7 +342,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
             "flag": 0,
-            "script": 3594,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_BILLY"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 3, 7, 0 ],
             "area": {

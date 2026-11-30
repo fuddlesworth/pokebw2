@@ -374,7 +374,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_UP_DOWN_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3637,
+            "script": {
+                "trainer": "TRAINER_BLACK_BELT_KENTARO"
+            },
             "direction": "DIR_DOWN",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -393,7 +395,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
             "flag": 0,
-            "script": 3638,
+            "script": {
+                "trainer": "TRAINER_BATTLE_GIRL_LEE"
+            },
             "direction": "DIR_DOWN",
             "params": [ 3, 5, 0 ],
             "area": {
@@ -412,7 +416,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3635,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_KELSEY"
+            },
             "direction": "DIR_DOWN",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -431,7 +437,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
             "flag": 0,
-            "script": 3636,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_KATHRINE"
+            },
             "direction": "DIR_DOWN",
             "params": [ 3, 8, 0 ],
             "area": {
@@ -450,7 +458,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3633,
+            "script": {
+                "trainer": "TRAINER_SCHOOL_KID_KESTON"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -469,7 +479,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3634,
+            "script": {
+                "trainer": "TRAINER_SCHOOL_KID_MILLIE"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 1, 0, 0 ],
             "area": {

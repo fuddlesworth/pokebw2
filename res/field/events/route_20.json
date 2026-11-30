@@ -218,7 +218,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3392,
+            "script": {
+                "trainer": "TRAINER_YOUNGSTER_PETEY"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -237,7 +239,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3175,
+            "script": {
+                "trainer": "TRAINER_TWINS_LIA_LILY"
+            },
             "direction": "DIR_DOWN",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -256,7 +260,10 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 5175,
+            "script": {
+                "trainer": "TRAINER_TWINS_LIA_LILY",
+                "second": true
+            },
             "direction": "DIR_DOWN",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -275,7 +282,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3173,
+            "script": {
+                "trainer": "TRAINER_PRESCHOOLER_ALBERT"
+            },
             "direction": "DIR_LEFT",
             "params": [ 1, 0, 0 ],
             "area": {
@@ -294,7 +303,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3174,
+            "script": {
+                "trainer": "TRAINER_PRESCHOOLER_LIN"
+            },
             "direction": "DIR_DOWN",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -313,7 +324,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3176,
+            "script": {
+                "trainer": "TRAINER_NURSERY_AIDE_KIMYA"
+            },
             "direction": "DIR_DOWN",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -332,7 +345,9 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3164,
+            "script": {
+                "trainer": "TRAINER_YOUNGSTER_TERRELL"
+            },
             "direction": "DIR_UP",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -351,7 +366,9 @@
             "movement": "MOVE_CODE_HIDE_LEAVES",
             "type": "ACTOR_EVENT_TYPE_TRAINER_ALL_DIRS",
             "flag": "EVENT_FLAG_ROUTE_20_HIDE_POKEMON_RANGERS",
-            "script": 3387,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_NAOKO"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 1, 0, 0 ],
             "area": {
@@ -370,7 +387,9 @@
             "movement": "MOVE_CODE_HIDE_LEAVES",
             "type": "ACTOR_EVENT_TYPE_TRAINER_ALL_DIRS",
             "flag": "EVENT_FLAG_ROUTE_20_HIDE_POKEMON_RANGERS",
-            "script": 3388,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_BRET"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 1, 0, 0 ],
             "area": {
@@ -389,7 +408,9 @@
             "movement": "MOVE_CODE_HIDE_LEAVES",
             "type": "ACTOR_EVENT_TYPE_TRAINER_ALL_DIRS",
             "flag": "EVENT_FLAG_ROUTE_20_HIDE_POKEMON_RANGERS",
-            "script": 3389,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_MALORY"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 1, 0, 0 ],
             "area": {
@@ -408,7 +429,9 @@
             "movement": "MOVE_CODE_HIDE_LEAVES",
             "type": "ACTOR_EVENT_TYPE_TRAINER_ALL_DIRS",
             "flag": "EVENT_FLAG_ROUTE_20_HIDE_POKEMON_RANGERS",
-            "script": 3386,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_LEAF"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 1, 0, 0 ],
             "area": {
@@ -427,7 +450,9 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3165,
+            "script": {
+                "trainer": "TRAINER_LASS_ISABEL"
+            },
             "direction": "DIR_LEFT",
             "params": [ 3, 0, 0 ],
             "area": {

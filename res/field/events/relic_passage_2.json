@@ -345,7 +345,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_UP_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3565,
+            "script": {
+                "trainer": "TRAINER_BACKPACKER_ANNIE"
+            },
             "direction": "DIR_UP",
             "params": [ 6, 0, 0 ],
             "area": {
@@ -364,7 +366,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_LEFT_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3570,
+            "script": {
+                "trainer": "TRAINER_PSYCHIC_ENA"
+            },
             "direction": "DIR_DOWN",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -383,7 +387,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_UP_LEFT_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3569,
+            "script": {
+                "trainer": "TRAINER_PSYCHIC_TULLY"
+            },
             "direction": "DIR_UP",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -402,7 +408,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_UP_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3561,
+            "script": {
+                "trainer": "TRAINER_HIKER_TOBIAS"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 6, 0, 0 ],
             "area": {

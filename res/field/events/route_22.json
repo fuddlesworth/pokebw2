@@ -239,7 +239,9 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3044,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_SHEL"
+            },
             "direction": "DIR_UP",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -258,7 +260,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3306,
+            "script": {
+                "trainer": "TRAINER_BACKPACKER_MYRA"
+            },
             "direction": "DIR_DOWN",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -277,7 +281,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3333,
+            "script": {
+                "trainer": "TRAINER_PKMN_BREEDER_ADDISON"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -296,7 +302,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3043,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_LUCCA"
+            },
             "direction": "DIR_DOWN",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -315,7 +323,9 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3307,
+            "script": {
+                "trainer": "TRAINER_BACKPACKER_LOWELL"
+            },
             "direction": "DIR_LEFT",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -334,7 +344,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3334,
+            "script": {
+                "trainer": "TRAINER_HIKER_JUSTIN"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 2, 0, 0 ],
             "area": {

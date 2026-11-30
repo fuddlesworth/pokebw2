@@ -69,7 +69,9 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3612,
+            "script": {
+                "trainer": "TRAINER_VETERAN_HUGO"
+            },
             "direction": "DIR_UP",
             "params": [ 5, 0, 0 ],
             "area": {

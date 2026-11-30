@@ -318,7 +318,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3394,
+            "script": {
+                "trainer": "TRAINER_SCHOOL_KID_MARSHA"
+            },
             "direction": "DIR_DOWN",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -337,7 +339,9 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3399,
+            "script": {
+                "trainer": "TRAINER_FISHERMAN_BRUCE"
+            },
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -356,7 +360,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3400,
+            "script": {
+                "trainer": "TRAINER_FISHERMAN_MACK"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -375,7 +381,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3396,
+            "script": {
+                "trainer": "TRAINER_PRESCHOOLER_BUSTER"
+            },
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -394,7 +402,9 @@
             "movement": "MOVE_CODE_LOOP_DOWN_LEFT_UP_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3398,
+            "script": {
+                "trainer": "TRAINER_PRESCHOOLER_TYRONE"
+            },
             "direction": "DIR_DOWN",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -413,7 +423,9 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3397,
+            "script": {
+                "trainer": "TRAINER_PRESCHOOLER_EVA"
+            },
             "direction": "DIR_UP",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -432,7 +444,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_UP_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3395,
+            "script": {
+                "trainer": "TRAINER_NURSERY_AIDE_AUTUMN"
+            },
             "direction": "DIR_LEFT",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -451,7 +465,9 @@
             "movement": "MOVE_CODE_LOOP_UP_RIGHT_DOWN_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3393,
+            "script": {
+                "trainer": "TRAINER_SCHOOL_KID_EDGAR"
+            },
             "direction": "DIR_UP",
             "params": [ 1, 0, 0 ],
             "area": {
@@ -717,7 +733,9 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3753,
+            "script": {
+                "trainer": "TRAINER_BACKERS_MAY_MAL"
+            },
             "direction": "DIR_LEFT",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -736,7 +754,10 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 5753,
+            "script": {
+                "trainer": "TRAINER_BACKERS_MAY_MAL",
+                "second": true
+            },
             "direction": "DIR_LEFT",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -755,7 +776,9 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3337,
+            "script": {
+                "trainer": "TRAINER_LASS_SHANNON"
+            },
             "direction": "DIR_DOWN",
             "params": [ 1, 0, 0 ],
             "area": {

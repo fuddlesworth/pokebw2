@@ -305,7 +305,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
             "flag": 0,
-            "script": 3652,
+            "script": {
+                "trainer": "TRAINER_POKEFAN_ELLIOT"
+            },
             "direction": "DIR_DOWN",
             "params": [ 2, 11, 0 ],
             "area": {
@@ -324,7 +326,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3654,
+            "script": {
+                "trainer": "TRAINER_SCIENTIST_MARIE"
+            },
             "direction": "DIR_UP",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -343,7 +347,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_UP_DOWN_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3653,
+            "script": {
+                "trainer": "TRAINER_POKEFAN_LYDIA"
+            },
             "direction": "DIR_DOWN",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -362,7 +368,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3655,
+            "script": {
+                "trainer": "TRAINER_BACKPACKER_TALON"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -381,7 +389,9 @@
             "movement": "MOVE_CODE_LOOP_UP_RIGHT_DOWN_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER_SPIN_CLOCKWISE",
             "flag": 0,
-            "script": 3656,
+            "script": {
+                "trainer": "TRAINER_BACKPACKER_CORIN"
+            },
             "direction": "DIR_UP",
             "params": [ 1, 11, 0 ],
             "area": {

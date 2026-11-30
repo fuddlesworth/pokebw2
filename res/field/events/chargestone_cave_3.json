@@ -274,7 +274,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3543,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_BRIANA"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 1, 0, 0 ],
             "area": {
@@ -293,7 +295,9 @@
             "movement": "MOVE_CODE_LOOP_LEFT_UP_RIGHT_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER_SPIN_CLOCKWISE",
             "flag": 0,
-            "script": 3542,
+            "script": {
+                "trainer": "TRAINER_SCIENTIST_LUMI"
+            },
             "direction": "DIR_DOWN",
             "params": [ 1, 5, 0 ],
             "area": {
@@ -312,7 +316,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3671,
+            "script": {
+                "trainer": "TRAINER_DOCTOR_KIT"
+            },
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {

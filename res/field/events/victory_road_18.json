@@ -157,7 +157,9 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": "EVENT_FLAG_VICTORY_ROAD_18_HIDE_ACE_TRAINERS_A",
-            "script": 3598,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_BECKETT"
+            },
             "direction": "DIR_UP",
             "params": [ 6, 0, 0 ],
             "area": {
@@ -176,7 +178,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_LEFT_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": "EVENT_FLAG_VICTORY_ROAD_18_HIDE_ACE_TRAINERS_A",
-            "script": 3599,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_SHELLY"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -233,7 +237,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": "EVENT_FLAG_VICTORY_ROAD_18_HIDE_ACE_TRAINERS_B",
-            "script": 3611,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_CHANDRA"
+            },
             "direction": "DIR_DOWN",
             "params": [ 5, 0, 0 ],
             "area": {

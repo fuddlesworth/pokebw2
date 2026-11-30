@@ -48,7 +48,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3350,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_DOYLE"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -67,7 +69,9 @@
             "movement": "MOVE_CODE_SPIN_CLOCKWISE",
             "type": "ACTOR_EVENT_TYPE_TRAINER_SPIN_CLOCKWISE",
             "flag": 0,
-            "script": 3351,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_MELINA"
+            },
             "direction": "DIR_LEFT",
             "params": [ 1, 0, 0 ],
             "area": {
@@ -86,7 +90,9 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3354,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_SANTINO"
+            },
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -105,7 +111,9 @@
             "movement": "MOVE_CODE_SPIN_CLOCKWISE",
             "type": "ACTOR_EVENT_TYPE_TRAINER_SPIN_CLOCKWISE",
             "flag": 0,
-            "script": 3352,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_ENZIO"
+            },
             "direction": "DIR_DOWN",
             "params": [ 1, 0, 0 ],
             "area": {
@@ -124,7 +132,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3355,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_SABLE"
+            },
             "direction": "DIR_DOWN",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -143,7 +153,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
             "flag": 0,
-            "script": 3353,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_JEANNE"
+            },
             "direction": "DIR_DOWN",
             "params": [ 2, 2, 0 ],
             "area": {

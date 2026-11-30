@@ -229,7 +229,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
             "flag": 0,
-            "script": 3508,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_MAXWELL"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 5, 3, 0 ],
             "area": {
@@ -248,7 +250,9 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3506,
+            "script": {
+                "trainer": "TRAINER_WORKER_LEO"
+            },
             "direction": "DIR_LEFT",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -267,7 +271,9 @@
             "movement": "MOVE_CODE_ROUTE_LEFT_UP_DOWN_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3507,
+            "script": {
+                "trainer": "TRAINER_WORKER_BRAND"
+            },
             "direction": "DIR_LEFT",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -286,7 +292,9 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3509,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_KATIE"
+            },
             "direction": "DIR_LEFT",
             "params": [ 5, 0, 0 ],
             "area": {

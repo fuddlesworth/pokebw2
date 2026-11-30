@@ -255,7 +255,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": "EVENT_FLAG_VICTORY_ROAD_HIDE_BOULDER_AND_ACE_TRAINERS_A",
-            "script": 3602,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_WEBSTER"
+            },
             "direction": "DIR_DOWN",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -274,7 +276,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_UP_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": "EVENT_FLAG_VICTORY_ROAD_HIDE_BOULDER_AND_ACE_TRAINERS_A",
-            "script": 3603,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_SHANTA"
+            },
             "direction": "DIR_UP",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -293,7 +297,9 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3657,
+            "script": {
+                "trainer": "TRAINER_VETERAN_ABRAHAM"
+            },
             "direction": "DIR_DOWN",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -312,7 +318,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
             "flag": 0,
-            "script": 3659,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_ELLE"
+            },
             "direction": "DIR_LEFT",
             "params": [ 1, 7, 0 ],
             "area": {
@@ -331,7 +339,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
             "flag": 0,
-            "script": 3658,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_EDDIE"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 1, 7, 0 ],
             "area": {
@@ -350,7 +360,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": "EVENT_FLAG_VICTORY_ROAD_HIDE_BOULDER_AND_ACE_TRAINERS_B",
-            "script": 3603,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_SHANTA"
+            },
             "direction": "DIR_DOWN",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -369,7 +381,9 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": "EVENT_FLAG_VICTORY_ROAD_HIDE_BOULDER_AND_ACE_TRAINERS_B",
-            "script": 3602,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_WEBSTER"
+            },
             "direction": "DIR_UP",
             "params": [ 4, 0, 0 ],
             "area": {

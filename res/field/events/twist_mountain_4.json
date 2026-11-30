@@ -245,7 +245,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3535,
+            "script": {
+                "trainer": "TRAINER_VETERAN_CHLORIS"
+            },
             "direction": "DIR_DOWN",
             "params": [ 1, 0, 0 ],
             "area": {
@@ -264,7 +266,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
             "flag": 0,
-            "script": 3528,
+            "script": {
+                "trainer": "TRAINER_WORKER_PATTON"
+            },
             "direction": "DIR_LEFT",
             "params": [ 1, 5, 0 ],
             "area": {
@@ -283,7 +287,9 @@
             "movement": "MOVE_CODE_LOOP_RIGHT_DOWN_LEFT_UP",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3529,
+            "script": {
+                "trainer": "TRAINER_WORKER_RYAN"
+            },
             "direction": "DIR_DOWN",
             "params": [ 1, 0, 0 ],
             "area": {
@@ -302,7 +308,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
             "flag": 0,
-            "script": 3530,
+            "script": {
+                "trainer": "TRAINER_HIKER_HUNTER"
+            },
             "direction": "DIR_DOWN",
             "params": [ 1, 9, 0 ],
             "area": {

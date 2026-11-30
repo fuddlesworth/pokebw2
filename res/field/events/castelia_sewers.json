@@ -447,7 +447,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3679,
+            "script": {
+                "trainer": "TRAINER_DOCTOR_HEATH"
+            },
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -466,7 +468,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
             "flag": 0,
-            "script": 3461,
+            "script": {
+                "trainer": "TRAINER_JANITOR_FELIX"
+            },
             "direction": "DIR_UP",
             "params": [ 3, 3, 0 ],
             "area": {
@@ -485,7 +489,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3465,
+            "script": {
+                "trainer": "TRAINER_WORKER_ZACK"
+            },
             "direction": "DIR_DOWN",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -504,7 +510,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_LEFT_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3464,
+            "script": {
+                "trainer": "TRAINER_SCIENTIST_CAROLINE"
+            },
             "direction": "DIR_LEFT",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -523,7 +531,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3466,
+            "script": {
+                "trainer": "TRAINER_WORKER_SCOTT"
+            },
             "direction": "DIR_DOWN",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -542,7 +552,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3463,
+            "script": {
+                "trainer": "TRAINER_SCIENTIST_CLARKE"
+            },
             "direction": "DIR_DOWN",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -561,7 +573,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3462,
+            "script": {
+                "trainer": "TRAINER_JANITOR_BRADY"
+            },
             "direction": "DIR_LEFT",
             "params": [ 4, 0, 0 ],
             "area": {

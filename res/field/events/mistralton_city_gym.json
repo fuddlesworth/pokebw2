@@ -29,7 +29,9 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3149,
+            "script": {
+                "trainer": "TRAINER_PILOT_FLYNN"
+            },
             "direction": "DIR_LEFT",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -48,7 +50,9 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3150,
+            "script": {
+                "trainer": "TRAINER_PILOT_WINSLOW"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 6, 0, 0 ],
             "area": {
@@ -67,7 +71,9 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3151,
+            "script": {
+                "trainer": "TRAINER_PILOT_EWING"
+            },
             "direction": "DIR_LEFT",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -105,7 +111,9 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3152,
+            "script": {
+                "trainer": "TRAINER_PILOT_CHASE"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -143,7 +151,9 @@
             "movement": "MOVE_CODE_WALK_RANDOM_LEFT_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3332,
+            "script": {
+                "trainer": "TRAINER_PILOT_ELRON"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 1, 0, 0 ],
             "area": {

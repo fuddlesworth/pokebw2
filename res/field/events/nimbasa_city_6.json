@@ -8,7 +8,9 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": "EVENT_FLAG_NIMBASA_CITY_HIDE_STADIUM_TRAINERS_B",
-            "script": 3057,
+            "script": {
+                "trainer": "TRAINER_INFIELDER_CONNOR_2"
+            },
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -27,7 +29,9 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": "EVENT_FLAG_NIMBASA_CITY_HIDE_STADIUM_TRAINERS_C",
-            "script": 3053,
+            "script": {
+                "trainer": "TRAINER_INFIELDER_TODD"
+            },
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -46,7 +50,9 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": "EVENT_FLAG_NIMBASA_CITY_HIDE_STADIUM_BACKERS_A",
-            "script": 3084,
+            "script": {
+                "trainer": "TRAINER_BACKERS_AMI_EIRA_3"
+            },
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -65,7 +71,9 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": "EVENT_FLAG_NIMBASA_CITY_HIDE_STADIUM_BACKERS_B",
-            "script": 3080,
+            "script": {
+                "trainer": "TRAINER_BACKERS_ALF_FRED"
+            },
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -84,7 +92,9 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": "EVENT_FLAG_NIMBASA_CITY_HIDE_STADIUM_WORKER_1",
-            "script": 3097,
+            "script": {
+                "trainer": "TRAINER_WAITER_CLINT"
+            },
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -103,7 +113,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_UP_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": "EVENT_FLAG_NIMBASA_CITY_HIDE_STADIUM_WORKER_2",
-            "script": 3097,
+            "script": {
+                "trainer": "TRAINER_WAITER_CLINT"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -122,7 +134,9 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": "EVENT_FLAG_NIMBASA_CITY_HIDE_STADIUM_WORKER_3",
-            "script": 3097,
+            "script": {
+                "trainer": "TRAINER_WAITER_CLINT"
+            },
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -217,7 +231,10 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": "EVENT_FLAG_NIMBASA_CITY_HIDE_STADIUM_BACKERS_A",
-            "script": 5084,
+            "script": {
+                "trainer": "TRAINER_BACKERS_AMI_EIRA_3",
+                "second": true
+            },
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -274,7 +291,10 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": "EVENT_FLAG_NIMBASA_CITY_HIDE_STADIUM_BACKERS_B",
-            "script": 5080,
+            "script": {
+                "trainer": "TRAINER_BACKERS_ALF_FRED",
+                "second": true
+            },
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -293,7 +313,9 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": "EVENT_FLAG_NIMBASA_CITY_HIDE_STADIUM_TRAINERS_A",
-            "script": 3056,
+            "script": {
+                "trainer": "TRAINER_INFIELDER_ALEX_4"
+            },
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {

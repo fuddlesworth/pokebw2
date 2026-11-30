@@ -394,7 +394,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_UP_LEFT_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3133,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_ANGI"
+            },
             "direction": "DIR_UP",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -413,7 +415,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3286,
+            "script": {
+                "trainer": "TRAINER_FISHERMAN_JONES"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -432,7 +436,9 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3287,
+            "script": {
+                "trainer": "TRAINER_FISHERMAN_DAMON"
+            },
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -451,7 +457,9 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3294,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_DARYL"
+            },
             "direction": "DIR_DOWN",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -470,7 +478,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3289,
+            "script": {
+                "trainer": "TRAINER_FISHERMAN_VINCE"
+            },
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -489,7 +499,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3134,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_MIGUEL"
+            },
             "direction": "DIR_LEFT",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -508,7 +520,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3288,
+            "script": {
+                "trainer": "TRAINER_FISHERMAN_LEROY"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -527,7 +541,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3290,
+            "script": {
+                "trainer": "TRAINER_PARASOL_LADY_LAURA"
+            },
             "direction": "DIR_DOWN",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -565,7 +581,9 @@
             "movement": "MOVE_CODE_LOOP_LEFT_UP_RIGHT_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER_SPIN_CLOCKWISE",
             "flag": 0,
-            "script": 3295,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_DIANNE"
+            },
             "direction": "DIR_LEFT",
             "params": [ 1, 3, 0 ],
             "area": {
@@ -755,7 +773,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3731,
+            "script": {
+                "trainer": "TRAINER_BATTLE_GIRL_ALIZE"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 6, 0, 0 ],
             "area": {
@@ -774,7 +794,9 @@
             "movement": "MOVE_CODE_LOOP_DOWN_LEFT_UP_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3730,
+            "script": {
+                "trainer": "TRAINER_BLACK_BELT_WESLEY"
+            },
             "direction": "DIR_DOWN",
             "params": [ 2, 0, 0 ],
             "area": {

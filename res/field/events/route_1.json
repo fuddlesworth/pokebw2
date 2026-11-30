@@ -239,7 +239,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
             "flag": 0,
-            "script": 3406,
+            "script": {
+                "trainer": "TRAINER_BACKPACKER_JILL"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 1, 5, 0 ],
             "area": {
@@ -258,7 +260,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3405,
+            "script": {
+                "trainer": "TRAINER_BACKPACKER_SHANE"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -277,7 +281,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3410,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_AUDRA"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -296,7 +302,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
             "flag": 0,
-            "script": 3409,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_RICK"
+            },
             "direction": "DIR_DOWN",
             "params": [ 3, 4, 0 ],
             "area": {
@@ -315,7 +323,9 @@
             "movement": "MOVE_CODE_LOOP_LEFT_DOWN_RIGHT_UP",
             "type": "ACTOR_EVENT_TYPE_TRAINER_SPIN_COUNTERCLOCKWISE",
             "flag": 0,
-            "script": 3411,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_SEAN"
+            },
             "direction": "DIR_UP",
             "params": [ 5, 8, 0 ],
             "area": {
@@ -334,7 +344,9 @@
             "movement": "MOVE_CODE_LOOP_DOWN_LEFT_UP_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER_SPIN_CLOCKWISE",
             "flag": 0,
-            "script": 3412,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_CHEYENNE"
+            },
             "direction": "DIR_DOWN",
             "params": [ 3, 4, 0 ],
             "area": {

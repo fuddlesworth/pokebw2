@@ -189,7 +189,9 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3613,
+            "script": {
+                "trainer": "TRAINER_BACKPACKER_MAE"
+            },
             "direction": "DIR_UP",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -208,7 +210,9 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3601,
+            "script": {
+                "trainer": "TRAINER_DOCTOR_LOGAN"
+            },
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -227,7 +231,9 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3600,
+            "script": {
+                "trainer": "TRAINER_VETERAN_CATHY"
+            },
             "direction": "DIR_LEFT",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -246,7 +252,9 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3610,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_PIERCE"
+            },
             "direction": "DIR_DOWN",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -265,7 +273,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER_SPIN_CLOCKWISE",
             "flag": 0,
-            "script": 3611,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_CHANDRA"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 5, 4, 0 ],
             "area": {

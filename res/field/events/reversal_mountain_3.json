@@ -99,7 +99,9 @@
             "movement": "MOVE_CODE_LOOP_RIGHT_DOWN_LEFT_UP",
             "type": "ACTOR_EVENT_TYPE_TRAINER_SPIN_COUNTERCLOCKWISE",
             "flag": 0,
-            "script": 3515,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_LEWIS"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 2, 3, 0 ],
             "area": {

@@ -8,7 +8,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": "EVENT_FLAG_0x03d0",
-            "script": 3807,
+            "script": {
+                "trainer": "TRAINER_TEAM_PLASMA_GRUNT_55"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -27,7 +29,9 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": "EVENT_FLAG_0x03d0",
-            "script": 3809,
+            "script": {
+                "trainer": "TRAINER_TEAM_PLASMA_GRUNT_57"
+            },
             "direction": "DIR_LEFT",
             "params": [ 2, 0, 0 ],
             "area": {

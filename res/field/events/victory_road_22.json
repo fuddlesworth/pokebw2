@@ -229,7 +229,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3604,
+            "script": {
+                "trainer": "TRAINER_VETERAN_STERLING"
+            },
             "direction": "DIR_LEFT",
             "params": [ 4, 0, 0 ],
             "area": {
@@ -248,7 +250,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3606,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_CAROLL"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -267,7 +271,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
             "flag": 0,
-            "script": 3607,
+            "script": {
+                "trainer": "TRAINER_BLACK_BELT_MARTELL"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 1, 7, 0 ],
             "area": {
@@ -286,7 +292,9 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3608,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_ELMER"
+            },
             "direction": "DIR_LEFT",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -305,7 +313,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_LEFT_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3609,
+            "script": {
+                "trainer": "TRAINER_BATTLE_GIRL_CHALINA"
+            },
             "direction": "DIR_DOWN",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -324,7 +334,9 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3605,
+            "script": {
+                "trainer": "TRAINER_VETERAN_PORTIA"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 5, 0, 0 ],
             "area": {

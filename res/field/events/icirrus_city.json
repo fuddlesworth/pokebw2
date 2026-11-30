@@ -476,7 +476,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
             "flag": 0,
-            "script": 3571,
+            "script": {
+                "trainer": "TRAINER_YOUNGSTER_ASTOR"
+            },
             "direction": "DIR_DOWN",
             "params": [ 1, 3, 0 ],
             "area": {

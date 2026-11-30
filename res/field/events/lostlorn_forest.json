@@ -249,7 +249,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3299,
+            "script": {
+                "trainer": "TRAINER_PKMN_BREEDER_GALEN"
+            },
             "direction": "DIR_DOWN",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -268,7 +270,9 @@
             "movement": "MOVE_CODE_HIDE_36",
             "type": "ACTOR_EVENT_TYPE_TRAINER_ALL_DIRS",
             "flag": 0,
-            "script": 3297,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_SERENITY"
+            },
             "direction": "DIR_DOWN",
             "params": [ 1, 0, 0 ],
             "area": {
@@ -287,7 +291,9 @@
             "movement": "MOVE_CODE_LOOP_UP_RIGHT_DOWN_LEFT",
             "type": "ACTOR_EVENT_TYPE_TRAINER_SPIN_CLOCKWISE",
             "flag": 0,
-            "script": 3298,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_FORREST"
+            },
             "direction": "DIR_UP",
             "params": [ 2, 4, 0 ],
             "area": {
@@ -306,7 +312,9 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3142,
+            "script": {
+                "trainer": "TRAINER_VETERAN_MURPHY"
+            },
             "direction": "DIR_DOWN",
             "params": [ 5, 0, 0 ],
             "area": {

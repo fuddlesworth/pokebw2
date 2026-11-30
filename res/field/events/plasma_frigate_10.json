@@ -96,7 +96,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_LEFT_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": "EVENT_FLAG_0x03d0",
-            "script": 3431,
+            "script": {
+                "trainer": "TRAINER_TEAM_PLASMA_GRUNT_16"
+            },
             "direction": "DIR_LEFT",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -400,7 +402,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": "EVENT_FLAG_0x03d0",
-            "script": 3808,
+            "script": {
+                "trainer": "TRAINER_TEAM_PLASMA_GRUNT_56"
+            },
             "direction": "DIR_UP",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -419,7 +423,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": "EVENT_FLAG_0x03d0",
-            "script": 3810,
+            "script": {
+                "trainer": "TRAINER_TEAM_PLASMA_GRUNT_58"
+            },
             "direction": "DIR_UP",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -438,7 +444,9 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": "EVENT_FLAG_0x03d0",
-            "script": 3811,
+            "script": {
+                "trainer": "TRAINER_DOCTOR_JULIUS"
+            },
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {

@@ -162,8 +162,18 @@
         "u8": { "type": "integer", "minimum": 0, "maximum": 255 },
         "u16": { "type": "integer", "minimum": 0, "maximum": 65535 },
         "script": {
-            "type": [ "string", "integer" ], "pattern": "^[A-Za-z][A-Za-z0-9_]*$", "minimum": 0, "maximum": 65535,
-            "description": "The script it runs: its entry's label in the zone's own script file or a global one (res/field/scripts), or its ID where no label is the entry of that ID only, as the trainers' 3000 + trainer"
+            "description": "The script it runs: its entry's label in the zone's own script file or a global one (res/field/scripts); a trainer's, by the trainer, with second for the second of a pair; or its ID",
+            "oneOf": [
+                { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]*$" },
+                { "type": "integer", "minimum": 0, "maximum": 65535 },
+                {
+                    "type": "object", "additionalProperties": false, "required": [ "trainer" ],
+                    "properties": {
+                        "trainer": { "type": [ "string", "integer" ], "x-constant": "TRAINER_", "minimum": 0, "maximum": 1999 },
+                        "second": { "type": "boolean" }
+                    }
+                }
+            ]
         },
         "s16": { "type": "integer", "minimum": -32768, "maximum": 32767 },
         "s32": { "type": "integer", "minimum": -2147483648, "maximum": 2147483647 },

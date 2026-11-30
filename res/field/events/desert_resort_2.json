@@ -288,7 +288,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_UP_LEFT_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3668,
+            "script": {
+                "trainer": "TRAINER_PSYCHIC_TOMMY"
+            },
             "direction": "DIR_LEFT",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -307,7 +309,9 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3664,
+            "script": {
+                "trainer": "TRAINER_BACKPACKER_TAMI"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -326,7 +330,9 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
             "flag": 0,
-            "script": 3667,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_ANJA"
+            },
             "direction": "DIR_DOWN",
             "params": [ 4, 5, 0 ],
             "area": {
@@ -345,7 +351,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3666,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_JADEN"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -364,7 +372,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_LEFT_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3670,
+            "script": {
+                "trainer": "TRAINER_NURSE_MARIAH"
+            },
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -383,7 +393,9 @@
             "movement": "MOVE_CODE_LOOP_RIGHT_UP_LEFT_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER_SPIN_CLOCKWISE",
             "flag": 0,
-            "script": 3669,
+            "script": {
+                "trainer": "TRAINER_PSYCHIC_FUTURE"
+            },
             "direction": "DIR_RIGHT",
             "params": [ 4, 5, 0 ],
             "area": {
@@ -402,7 +414,9 @@
             "movement": "MOVE_CODE_LOOP_LEFT_DOWN_RIGHT_UP",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3662,
+            "script": {
+                "trainer": "TRAINER_BACKPACKER_WALT"
+            },
             "direction": "DIR_LEFT",
             "params": [ 3, 0, 0 ],
             "area": {
@@ -421,7 +435,9 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 3663,
+            "script": {
+                "trainer": "TRAINER_BACKPACKER_SAM"
+            },
             "direction": "DIR_DOWN",
             "params": [ 5, 0, 0 ],
             "area": {
@@ -440,7 +456,9 @@
             "movement": "MOVE_CODE_LOOP_LEFT_UP_RIGHT_DOWN",
             "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
             "flag": 0,
-            "script": 3665,
+            "script": {
+                "trainer": "TRAINER_BACKPACKER_CLARA"
+            },
             "direction": "DIR_LEFT",
             "params": [ 2, 2, 0 ],
             "area": {
