@@ -956,7 +956,7 @@ L_0D8C:
     ActorDelete 2
     ActorCommandExec 255, AspertiaCity_Movement_BiancaBattle_Player
     ActorCommandWait
-    RTReserveScript 3
+    RTReserveScript SCRIPT_ID(AspertiaCityPokemonCenter_Event_BiancaTutorial)
     MapChangeWarp ZONE_ASPERTIA_CITY_POKEMON_CENTER, 7, 19, 0
     EvCameraRebind
     EvCameraEnd
@@ -1851,7 +1851,7 @@ AspertiaCity_Event_AureaSeasons:
     ActorCommandWait
     ActorDelete 251
     FadeOutBlack
-    RTReserveScript 17
+    RTReserveScript SCRIPT_ID(AspertiaCity2_Event_ComeHome)
     FadeWait
     MapChangeCore ZONE_ASPERTIA_CITY_2, 14, 0, 3, 0
     FinishAllEvents

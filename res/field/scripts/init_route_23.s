@@ -1,4 +1,4 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, SCRIPT_ID(Route23_Init_SetFlag)
+    MapScript MAP_SCRIPT_ON_ZONE_INIT, SCRIPT_ID(Route23_Init_SetFlag)
     MapScriptsEnd

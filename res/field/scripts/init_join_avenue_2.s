@@ -1,7 +1,7 @@
 #include "asm/field_script.inc"
 
     MapScriptConditions JoinAvenue2_MapScriptConditions
-    MapScript 4, SCRIPT_ID(JoinAvenue2_Init_PlaceShops)
+    MapScript MAP_SCRIPT_ON_ZONE_RELOAD, SCRIPT_ID(JoinAvenue2_Init_PlaceShops)
     MapScriptsEnd
 
 JoinAvenue2_MapScriptConditions:

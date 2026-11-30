@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 
-    ScriptEntry ReversalMountain8_Event_Unused
+    ScriptEntry ReversalMountain8_Event_AfterBiancaLeave
     ScriptEntriesEnd
 
-ReversalMountain8_Event_Unused:
+ReversalMountain8_Event_AfterBiancaLeave:
     ActorsPauseAll
-    ActorCommandExec 255, ReversalMountain8_Movement_Unused_Player
+    ActorCommandExec 255, ReversalMountain8_Movement_AfterBiancaLeave_Player
     ActorCommandWait
     WorkSetConst EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_LEAVE_STATE, 1
     FinishAllEvents
@@ -19,7 +19,7 @@ ReversalMountain8_Event_Unused:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-ReversalMountain8_Movement_Unused_Player:
+ReversalMountain8_Movement_AfterBiancaLeave_Player:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_FACE_UP, 1

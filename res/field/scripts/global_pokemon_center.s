@@ -957,7 +957,7 @@ PokemonCenter_Global_Breeder:
     MessageWindowCloseAll
     RTGetZoneID EVENT_WORK_0x4192
     FadeOutBlack
-    RTReserveScript 1
+    RTReserveScript SCRIPT_ID(ChargestoneCave5_Event_TeamPlasmaNScene)
     FadeWait
     MapChangeCore ZONE_CHARGESTONE_CAVE_5, 9, 0, 19, 1
     VMJump L_0D01

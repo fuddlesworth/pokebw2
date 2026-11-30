@@ -21,14 +21,14 @@
     ScriptEntry NacreneCity2_Trigger_LenoraBurghCutscene
     ScriptEntry NacreneCity2_Event_AfterCutscene
     ScriptEntry NacreneCity2_Init_LenoraBurghCutscene
-    ScriptEntry NacreneCity2_Init_Unused
+    ScriptEntry NacreneCity2_Init_NewLoad
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
 
-NacreneCity2_Init_Unused:
+NacreneCity2_Init_NewLoad:
     VMCall L_0213
     VMHalt
 
@@ -199,7 +199,7 @@ L_02C7:
     ActorMessage MSGFILE_SCRIPT, NacreneCity2_Text_BonesCanTalk, 9, 0, 0
     MessageWindowCloseAll
     FadeOutBlack
-    RTReserveScript 1
+    RTReserveScript SCRIPT_ID(NacreneCity11_Event_LenoraBurghCutscene)
     FadeWait
     MapChangeCore ZONE_NACRENE_CITY_11, 5, 1, 4, 1
     FinishAllEvents
@@ -223,7 +223,7 @@ NacreneCity2_Init_LenoraBurghCutscene:
     ActorMessage MSGFILE_SCRIPT, NacreneCity2_Text_BonesCanTalk, 9, 0, 0
     MessageWindowCloseAll
     FadeOutBlack
-    RTReserveScript 1
+    RTReserveScript SCRIPT_ID(NacreneCity11_Event_LenoraBurghCutscene)
     FadeWait
     MapChangeCore ZONE_NACRENE_CITY_11, 5, 1, 4, 1
     FinishAllEvents

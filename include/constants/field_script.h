@@ -24,4 +24,13 @@
 // The text file of the script, instead of a file of the script message archive
 #define MSGFILE_SCRIPT 0x400
 
+// The kinds of a zone's map scripts (MapScript), by when they run: script_system.c's FieldScript_CallOnZoneInit on
+// entering the zone, FieldScript_CallOnZoneNewLoad and FieldScript_CallOnZoneReload as map.c sets the field up, by its
+// status's new load flag; and the table of conditions (MapScriptConditions), whose script runs when its variable has
+// its value (FieldScript_CheckSceneChangeEvent)
+#define MAP_SCRIPT_CONDITIONS 1
+#define MAP_SCRIPT_ON_ZONE_INIT 2
+#define MAP_SCRIPT_ON_ZONE_NEW_LOAD 3
+#define MAP_SCRIPT_ON_ZONE_RELOAD 4
+
 #endif // POKEBW2_CONSTANTS_FIELD_SCRIPT_H

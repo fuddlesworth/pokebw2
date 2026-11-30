@@ -1,7 +1,7 @@
 #include "asm/field_script.inc"
 
     MapScriptConditions NuvemaTown2_MapScriptConditions
-    MapScript 4, SCRIPT_ID(NuvemaTown2_Init_PlaceNpcs)
+    MapScript MAP_SCRIPT_ON_ZONE_RELOAD, SCRIPT_ID(NuvemaTown2_Init_PlaceNpcs)
     MapScriptsEnd
 
 NuvemaTown2_MapScriptConditions:

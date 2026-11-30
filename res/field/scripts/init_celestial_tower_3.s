@@ -1,4 +1,4 @@
 #include "asm/field_script.inc"
 
-    MapScript 4, SCRIPT_ID(CelestialTower3_Init_SetPosition)
+    MapScript MAP_SCRIPT_ON_ZONE_RELOAD, SCRIPT_ID(CelestialTower3_Init_SetPosition)
     MapScriptsEnd

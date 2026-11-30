@@ -1,6 +1,6 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, SCRIPT_ID(NimbasaCityGym_Init_GymSetup)
-    MapScript 4, SCRIPT_ID(NimbasaCityGym_Init_PlaceNpcs)
-    MapScript 3, SCRIPT_ID(NimbasaCityGym_Init_ReapplyProgress)
+    MapScript MAP_SCRIPT_ON_ZONE_INIT, SCRIPT_ID(NimbasaCityGym_Init_GymSetup)
+    MapScript MAP_SCRIPT_ON_ZONE_RELOAD, SCRIPT_ID(NimbasaCityGym_Init_PlaceNpcs)
+    MapScript MAP_SCRIPT_ON_ZONE_NEW_LOAD, SCRIPT_ID(NimbasaCityGym_Init_ReapplyProgress)
     MapScriptsEnd

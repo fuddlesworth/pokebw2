@@ -133,7 +133,7 @@ L_01B5:
     ParentActorMessage MSGFILE_SCRIPT, IcirrusCity2_Text_WellSinceCameAll, 0, 0
     MessageWindowCloseAll
     FadeOutBlack
-    RTReserveScript 1
+    RTReserveScript SCRIPT_ID(FloccesyTown5_Event_SageMeeting)
     FadeWait
     MapChangeCore ZONE_FLOCCESY_TOWN_5, 6, 0, 3, 1
     WorkSetConst EVENT_WORK_ICIRRUS_CITY_SCIENTIST_TALK, 1

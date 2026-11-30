@@ -215,7 +215,7 @@ L_027F:
     ShowChampionActorShadow 0
     ShowChampionActorShadow 255
     ShowChampionActorShadow 251
-    RTReserveScript 1
+    RTReserveScript SCRIPT_ID(PokemonLeague10_Event_HallOfFame)
     MapChangeWarp ZONE_POKEMON_LEAGUE_10, 8, 19, 0
     FinishAllEvents
     ActorsUnpauseAll

@@ -148,7 +148,7 @@ StriatonCity10_Event_GymLeadersTalk:
     FadeOutBlack
     FadeWait
     EvCameraWait
-    RTReserveScript 15
+    RTReserveScript SCRIPT_ID(StriatonCity2_Event_TrioBadgeTalk)
     EvCameraRebind
     EvCameraEnd
     MapChangeCore ZONE_STRIATON_CITY_2, 11, 0, 3, 0

@@ -1,7 +1,7 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, SCRIPT_ID(CasteliaSewers_Init_Setup)
-    MapScript 4, SCRIPT_ID(CasteliaSewers_Init_Load)
+    MapScript MAP_SCRIPT_ON_ZONE_INIT, SCRIPT_ID(CasteliaSewers_Init_Setup)
+    MapScript MAP_SCRIPT_ON_ZONE_RELOAD, SCRIPT_ID(CasteliaSewers_Init_Load)
     MapScriptConditions CasteliaSewers_MapScriptConditions
     MapScriptsEnd
 

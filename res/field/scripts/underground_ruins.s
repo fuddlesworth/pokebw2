@@ -137,7 +137,7 @@ L_0161:
     VMJump L_01D6
 
 L_01C0:
-    RTReserveScript 2
+    RTReserveScript SCRIPT_ID(UndergroundRuins2_Event_FadeIn)
     MapChangeCore ZONE_UNDERGROUND_RUINS_2, 15, 0, 61, 0
     VMJump L_028A
 
@@ -147,7 +147,7 @@ L_01D6:
     VMJump L_01FF
 
 L_01E9:
-    RTReserveScript 2
+    RTReserveScript SCRIPT_ID(UndergroundRuins3_Event_FadeIn)
     MapChangeCore ZONE_UNDERGROUND_RUINS_3, 15, 0, 61, 0
     VMJump L_028A
 
@@ -157,7 +157,7 @@ L_01FF:
     VMJump L_0228
 
 L_0212:
-    RTReserveScript 3
+    RTReserveScript SCRIPT_ID(RockPeakChamber_Event_FadeIn)
     MapChangeCore ZONE_ROCK_PEAK_CHAMBER, 15, 0, 61, 0
     VMJump L_028A
 
@@ -167,7 +167,7 @@ L_0228:
     VMJump L_0251
 
 L_023B:
-    RTReserveScript 3
+    RTReserveScript SCRIPT_ID(IcebergChamber_Event_FadeIn)
     MapChangeCore ZONE_ICEBERG_CHAMBER, 15, 0, 61, 0
     VMJump L_028A
 
@@ -177,12 +177,12 @@ L_0251:
     VMJump L_027A
 
 L_0264:
-    RTReserveScript 3
+    RTReserveScript SCRIPT_ID(IronChamber_Event_FadeIn)
     MapChangeCore ZONE_IRON_CHAMBER, 15, 0, 61, 0
     VMJump L_028A
 
 L_027A:
-    RTReserveScript 2
+    RTReserveScript SCRIPT_ID(UndergroundRuins2_Event_FadeIn)
     MapChangeCore ZONE_UNDERGROUND_RUINS_2, 15, 0, 61, 0
 
 L_028A:

@@ -132,7 +132,7 @@ DriftveilCity17_Event_GruntsConversation:
     ActorCommandWait
     FlagSet EVENT_FLAG_DRIFTVEIL_CITY_HIDE_PLASMA_PASSERBY
     EvCameraWait
-    RTReserveScript 17
+    RTReserveScript SCRIPT_ID(DriftveilCity6_Event_FadeIn)
     EvCameraRebind
     EvCameraEnd
     MapChangeCore ZONE_DRIFTVEIL_CITY_6, 7, 0, 25, 0

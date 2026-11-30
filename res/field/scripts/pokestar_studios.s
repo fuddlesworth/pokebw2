@@ -492,7 +492,7 @@ PokestarStudios_Init_SpecialDayScene:
     ActorMessage MSGFILE_SCRIPT, PokestarStudios_Text_YessirBossOkCome, 0, 2, 0
     LastKeyWait
     MessageWindowCloseAll
-    RTReserveScript 2
+    RTReserveScript SCRIPT_ID(PokestarStudios5_Event_FirstClassDressingRoom)
     MapChangeWarp ZONE_POKESTAR_STUDIOS_5, 11, 16, 3
     FlagSet EVENT_FLAG_POKESTAR_STUDIOS_SEEN_SPECIAL_DAY_SCENE
     FlagSet EVENT_FLAG_POKESTAR_STUDIOS_HIDE_SPECIAL_DAY_VISITORS

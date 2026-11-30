@@ -1,6 +1,6 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, SCRIPT_ID(PokemonLeague5_Init_Empty)
-    MapScript 4, SCRIPT_ID(PokemonLeague5_Init_SetPosition)
-    MapScript 3, SCRIPT_ID(PokemonLeague5_Init_SetCamera)
+    MapScript MAP_SCRIPT_ON_ZONE_INIT, SCRIPT_ID(PokemonLeague5_Init_Empty)
+    MapScript MAP_SCRIPT_ON_ZONE_RELOAD, SCRIPT_ID(PokemonLeague5_Init_SetPosition)
+    MapScript MAP_SCRIPT_ON_ZONE_NEW_LOAD, SCRIPT_ID(PokemonLeague5_Init_SetCamera)
     MapScriptsEnd

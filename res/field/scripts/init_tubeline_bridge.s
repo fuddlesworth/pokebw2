@@ -1,6 +1,6 @@
 #include "asm/field_script.inc"
 
-    MapScript 4, SCRIPT_ID(TubelineBridge_Init_Position)
-    MapScript 3, SCRIPT_ID(TubelineBridge_Init_Load)
-    MapScript 2, SCRIPT_ID(TubelineBridge_Init_Setup)
+    MapScript MAP_SCRIPT_ON_ZONE_RELOAD, SCRIPT_ID(TubelineBridge_Init_Position)
+    MapScript MAP_SCRIPT_ON_ZONE_NEW_LOAD, SCRIPT_ID(TubelineBridge_Init_Load)
+    MapScript MAP_SCRIPT_ON_ZONE_INIT, SCRIPT_ID(TubelineBridge_Init_Setup)
     MapScriptsEnd

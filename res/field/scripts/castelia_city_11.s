@@ -338,7 +338,7 @@ L_048B:
     RecordAdd 126, 1
     WorkSetConst EVENT_WORK_ROYAL_UNOVA_DEPARTURE_STATE, 0
     FlagSet EVENT_FLAG_DAILY_CASTELIA_CITY_11_ATTENDANT_ROYAL_UNOVA
-    RTReserveScript 29
+    RTReserveScript SCRIPT_ID(RoyalUnova_Event_DepartToCastelia)
     MapChangeWarp ZONE_ROYAL_UNOVA, 29, 29, 0
     VMReturn
 

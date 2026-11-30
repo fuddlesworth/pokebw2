@@ -1,7 +1,7 @@
 #include "asm/field_script.inc"
 
     MapScriptConditions MedalOffice_MapScriptConditions
-    MapScript 4, SCRIPT_ID(MedalOffice_Init_PlaceNpcs)
+    MapScript MAP_SCRIPT_ON_ZONE_RELOAD, SCRIPT_ID(MedalOffice_Init_PlaceNpcs)
     MapScriptsEnd
 
 MedalOffice_MapScriptConditions:

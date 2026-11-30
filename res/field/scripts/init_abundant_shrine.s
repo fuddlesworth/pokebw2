@@ -1,6 +1,6 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, SCRIPT_ID(AbundantShrine_Init_ResetLandorusFlag)
+    MapScript MAP_SCRIPT_ON_ZONE_INIT, SCRIPT_ID(AbundantShrine_Init_ResetLandorusFlag)
     MapScriptConditions AbundantShrine_MapScriptConditions
     MapScriptsEnd
 

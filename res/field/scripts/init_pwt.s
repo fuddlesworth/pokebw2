@@ -1,9 +1,9 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, SCRIPT_ID(PWT_Init_SetNpcPosition)
-    MapScript 4, SCRIPT_ID(PWT_Init_SetPosition)
+    MapScript MAP_SCRIPT_ON_ZONE_INIT, SCRIPT_ID(PWT_Init_SetNpcPosition)
+    MapScript MAP_SCRIPT_ON_ZONE_RELOAD, SCRIPT_ID(PWT_Init_SetPosition)
     MapScriptConditions PWT_MapScriptConditions
-    MapScript 3, SCRIPT_ID(PWT_Init_Empty)
+    MapScript MAP_SCRIPT_ON_ZONE_NEW_LOAD, SCRIPT_ID(PWT_Init_Empty)
     MapScriptsEnd
 
 PWT_MapScriptConditions:

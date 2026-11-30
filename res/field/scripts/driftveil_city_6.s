@@ -81,7 +81,7 @@ DriftveilCity6_Init_PokemonLeave:
     MessageWaitAdvance
     MessageWindowCloseAll
     FadeOutBlack
-    RTReserveScript 1
+    RTReserveScript SCRIPT_ID(DriftveilCity17_Event_GruntsConversation)
     FadeWait
     MapChangeCore ZONE_DRIFTVEIL_CITY_17, 7, 0, 18, 1
     FinishAllEvents

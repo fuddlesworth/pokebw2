@@ -198,7 +198,7 @@ L_02B1:
     VMSleep 40
     SEStop
     SEPlay SEQ_SE_FLD_59
-    RTReserveScript 3
+    RTReserveScript SCRIPT_ID(DriftveilCityGym2_Event_LiftArriveClay)
     MapChangeCore ZONE_DRIFTVEIL_CITY_GYM_2, 6, 0, 4, 1
     VMJump L_0322
 
@@ -447,7 +447,7 @@ DriftveilCityGym_Bg_ElevatorSwitchToLift:
     FadeOutBlack
     DriftveilGymCallFreight 1
     FadeWait
-    RTReserveScript 2
+    RTReserveScript SCRIPT_ID(DriftveilCityGym2_Event_LiftArrive)
     MapChangeCore ZONE_DRIFTVEIL_CITY_GYM_2, 8, 0, 4, 0
     FinishAllEvents
     ActorsUnpauseAll

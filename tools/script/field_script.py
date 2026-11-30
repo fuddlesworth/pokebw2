@@ -60,6 +60,8 @@ ENTRIES_END = 0xFD13
 VARS_START, VARS_END = 0x4000, 0xC000  # IDs of script variables, see constants/field_script.h
 MSGFILE_SCRIPT = 0x400
 MOVEMENT_END = 0xFE
+# The kinds of map scripts, constants/field_script.h
+MAP_SCRIPT_KINDS = {2: "MAP_SCRIPT_ON_ZONE_INIT", 3: "MAP_SCRIPT_ON_ZONE_NEW_LOAD", 4: "MAP_SCRIPT_ON_ZONE_RELOAD"}
 # Bounds on unreferenced movement data, above what the referenced data uses
 MOVEMENT_MAX_ACTION = 0xFF
 MOVEMENT_MAX_COUNT = 0xFF
@@ -208,7 +210,7 @@ def write_inc(path: Path):
         "    .endm",
         "",
         "    .macro MapScriptConditions label",
-        "    .2byte 1",
+        "    .2byte MAP_SCRIPT_CONDITIONS",
         "    .4byte \\label - (. + 4)",
         "    .endm",
         "",
@@ -563,7 +565,8 @@ def disassemble_map_scripts(data: bytes) -> str | None:
             tables[target] = f"Conditions_{target:04X}"
             out.append(f"    MapScriptConditions {tables[target]}")
         else:
-            out.append(f"    MapScript {kind}, {struct.unpack_from('<I', data, pos + 2)[0]}")
+            kind_name = MAP_SCRIPT_KINDS.get(kind, kind)
+            out.append(f"    MapScript {kind_name}, {struct.unpack_from('<I', data, pos + 2)[0]}")
         pos += 6
     for target in sorted(tables):
         if target < pos:

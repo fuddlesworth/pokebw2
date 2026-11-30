@@ -1,7 +1,7 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, SCRIPT_ID(PokestarStudios_Init_ResetFlag)
-    MapScript 4, SCRIPT_ID(PokestarStudios_Init_SetPosition)
+    MapScript MAP_SCRIPT_ON_ZONE_INIT, SCRIPT_ID(PokestarStudios_Init_ResetFlag)
+    MapScript MAP_SCRIPT_ON_ZONE_RELOAD, SCRIPT_ID(PokestarStudios_Init_SetPosition)
     MapScriptConditions PokestarStudios_MapScriptConditions
     MapScriptsEnd
 

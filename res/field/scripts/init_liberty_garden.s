@@ -1,6 +1,6 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, SCRIPT_ID(LibertyGarden_Init_VictiniCheck)
+    MapScript MAP_SCRIPT_ON_ZONE_INIT, SCRIPT_ID(LibertyGarden_Init_VictiniCheck)
     MapScriptConditions LibertyGarden_MapScriptConditions
     MapScriptsEnd
 

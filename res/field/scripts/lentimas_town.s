@@ -110,7 +110,7 @@ LentimasTown_Npc_CargoPilot:
     FieldClose
     Call3DDemo 25, 0
     FieldOpen
-    RTReserveScript 11
+    RTReserveScript SCRIPT_ID(MistraltonCity3_Event_FadeIn)
     MapChangeCore ZONE_MISTRALTON_CITY_3, 14, 0, 19, 1
     VMJump L_01C1
 

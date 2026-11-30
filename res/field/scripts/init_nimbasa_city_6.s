@@ -1,4 +1,4 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, SCRIPT_ID(NimbasaCity6_Init_StadiumSetup)
+    MapScript MAP_SCRIPT_ON_ZONE_INIT, SCRIPT_ID(NimbasaCity6_Init_StadiumSetup)
     MapScriptsEnd

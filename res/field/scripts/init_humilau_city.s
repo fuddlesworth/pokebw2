@@ -1,7 +1,7 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, SCRIPT_ID(HumilauCity_Init_Flags)
-    MapScript 4, SCRIPT_ID(HumilauCity_Init_Actors)
+    MapScript MAP_SCRIPT_ON_ZONE_INIT, SCRIPT_ID(HumilauCity_Init_Flags)
+    MapScript MAP_SCRIPT_ON_ZONE_RELOAD, SCRIPT_ID(HumilauCity_Init_Actors)
     MapScriptConditions HumilauCity_MapScriptConditions
     MapScriptsEnd
 

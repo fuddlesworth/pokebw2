@@ -1,7 +1,7 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, SCRIPT_ID(DriftveilCity_Init_SetFlags)
-    MapScript 4, SCRIPT_ID(DriftveilCity_Init_SetPosition)
+    MapScript MAP_SCRIPT_ON_ZONE_INIT, SCRIPT_ID(DriftveilCity_Init_SetFlags)
+    MapScript MAP_SCRIPT_ON_ZONE_RELOAD, SCRIPT_ID(DriftveilCity_Init_SetPosition)
     MapScriptConditions DriftveilCity_MapScriptConditions
     MapScriptsEnd
 

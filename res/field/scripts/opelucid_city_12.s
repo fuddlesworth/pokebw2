@@ -100,7 +100,7 @@ OpelucidCity12_Event_IrisDraydenScene:
     FadeOutBlack
     FadeWait
     EvCameraWait
-    RTReserveScript 30
+    RTReserveScript SCRIPT_ID(OpelucidCity_Event_AfterGym)
     EvCameraRebind
     EvCameraEnd
     MapChangeCore ZONE_OPELUCID_CITY, 418, 0, 170, 0

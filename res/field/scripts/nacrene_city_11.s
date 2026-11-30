@@ -134,7 +134,7 @@ NacreneCity11_Event_LenoraBurghCutscene:
     FadeWait
     ActorCommandWait
     EvCameraWait
-    RTReserveScript 19
+    RTReserveScript SCRIPT_ID(NacreneCity2_Event_AfterCutscene)
     EvCameraRebind
     EvCameraEnd
     MapChangeCore ZONE_NACRENE_CITY_2, 12, 3, 6, 0

@@ -102,7 +102,7 @@ UndellaTown5_Event_ElesaSkylaScene:
     FadeOutBlack
     FadeWait
     EvCameraWait
-    RTReserveScript 10
+    RTReserveScript SCRIPT_ID(MistraltonCity_Event_ArriveFromUndella)
     EvCameraRebind
     EvCameraEnd
     MapChangeCore ZONE_MISTRALTON_CITY, 78, 0, 271, 0

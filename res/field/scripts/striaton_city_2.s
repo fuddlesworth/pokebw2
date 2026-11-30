@@ -933,7 +933,7 @@ L_0DF0:
 L_0DF8:
     MessageWindowCloseAll
     FadeOutBlack
-    RTReserveScript 1
+    RTReserveScript SCRIPT_ID(StriatonCity10_Event_GymLeadersTalk)
     FadeWait
     MapChangeCore ZONE_STRIATON_CITY_10, 7, 0, 3, 1
     VMReturn

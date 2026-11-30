@@ -42,7 +42,7 @@ GearStation_Trigger_WarpToNimbasa:
     PlayerSetRailPosition 6, 0, 0
     ActorCommandExec 255, GearStation_Movement_WarpToNimbasa_Player
     ActorCommandWait
-    RTReserveScript 7
+    RTReserveScript SCRIPT_ID(NimbasaCity_Event_PlaceName)
     LensFlareRequest
     MapChangeWarp ZONE_NIMBASA_CITY, 422, 459, 1
     FinishAllEvents

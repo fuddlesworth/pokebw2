@@ -144,7 +144,7 @@ CasteliaCity10_Npc_FerryAttendant:
     MessageWindowCloseAll
     FadeOutBlackQ
     FadeWait
-    RTReserveScript 5
+    RTReserveScript SCRIPT_ID(VirbankCity5_Event_FadeIn)
     MapChangeCore ZONE_VIRBANK_CITY_5, 6, 0, 5, 1
     VMJump L_0273
 

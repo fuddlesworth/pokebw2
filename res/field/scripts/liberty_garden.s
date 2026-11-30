@@ -184,7 +184,7 @@ LibertyGarden_Npc_PilotReturnToCastelia:
     VMSleep 8
     ActorCommandExec 255, LibertyGarden_Movement_JuniperVictiniPokedex_Npc251_4
     ActorCommandWait
-    RTReserveScript 4
+    RTReserveScript SCRIPT_ID(CasteliaCity8_Event_ShowPlaceName)
     FadeOutBlackQ
     FadeWait
     SEPlay SEQ_SE_VDEMO_02

@@ -374,7 +374,7 @@
         },
         {
             "type": 3,
-            "script": "NacreneCity2_Init_Unused"
+            "script": "NacreneCity2_Init_NewLoad"
         }
     ]
 }

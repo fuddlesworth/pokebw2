@@ -160,7 +160,7 @@ L_0242:
     MapReplaceSetEvent 5, 0, 0
     MapReplaceSetEvent 6, 1, 1
     WorkSetConst EVENT_WORK_ROUTE_21_GANGPLANK_STATE, 2
-    RTReserveScript 7
+    RTReserveScript SCRIPT_ID(Route21_Event_MarlonScene)
     MapChangeCore ZONE_ROUTE_21, 797, 65531, 241, 3
     FinishAllEvents
     ActorsUnpauseAll

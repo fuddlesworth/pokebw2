@@ -9,7 +9,7 @@
     ScriptEntry UnityTower3_Npc_Visitor_4
     ScriptEntry UnityTower3_Npc_Visitor_5
     ScriptEntry UnityTower3_Bg_Exit
-    ScriptEntry UnityTower3_Event_Unused
+    ScriptEntry UnityTower3_Event_ElevatorArrive
     ScriptEntry UnityTower3_Npc_Attendant
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
@@ -64,7 +64,7 @@ L_00CA:
 L_00E1:
     VMHalt
 
-UnityTower3_Event_Unused:
+UnityTower3_Event_ElevatorArrive:
     ActorsPauseAll
     VMCall L_03CC
     FinishAllEvents
@@ -103,7 +103,7 @@ L_0117:
 
 L_0174:
     VMCall L_03FA
-    RTReserveScript 9
+    RTReserveScript SCRIPT_ID(UnityTower2_Event_ElevatorArrive)
     SEPlay SEQ_SE_FLD_23
     FadeOutBlackQ
     FadeWait
@@ -140,7 +140,7 @@ L_01BB:
     VMCall L_03FA
     UnityTowerSetFloor 0x8025, 0x8024
     WorkSetConst EVENT_WORK_UNITY_TOWER_ELEVATOR_STATE, 1
-    RTReserveScript 9
+    RTReserveScript SCRIPT_ID(UnityTower3_Event_ElevatorArrive)
     SEPlay SEQ_SE_FLD_23
     FadeOutBlackQ
     FadeWait

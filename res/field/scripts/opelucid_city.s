@@ -544,7 +544,7 @@ L_08BC:
     FlagSet EVENT_FLAG_OPELUCID_CITY_3_HIDE_LINEBACKER
     FlagReset EVENT_FLAG_OPELUCID_CITY_3_HIDE_LINEBACKER_WHATS_HAPPENING
     MapReplaceSetEvent 0, 1, 1
-    RTReserveScript 31
+    RTReserveScript SCRIPT_ID(OpelucidCity_Event_IceWorldCutscene)
     GameGetVersion 0x8023
     VMStackPush 0x8023
     VMStackPushConst 23
@@ -1688,7 +1688,7 @@ OpelucidCity_Npc_DraydenGymEntry:
     ActorMessage MSGFILE_SCRIPT, OpelucidCity_Text_JustRemindedIrisYes, 0, 0, 0
     MessageWindowCloseAll
     FadeOutBlack
-    RTReserveScript 1
+    RTReserveScript SCRIPT_ID(OpelucidCity12_Event_IrisDraydenScene)
     FadeWait
     MapChangeCore ZONE_OPELUCID_CITY_12, 9, 0, 9, 1
     VMJump L_1C2F
@@ -2066,7 +2066,7 @@ L_2030:
     ActorMessage MSGFILE_SCRIPT, OpelucidCity_Text_JustRemindedIrisYes, 0, 0, 0
     MessageWindowCloseAll
     FadeOutBlack
-    RTReserveScript 1
+    RTReserveScript SCRIPT_ID(OpelucidCity12_Event_IrisDraydenScene)
     FadeWait
     MapChangeCore ZONE_OPELUCID_CITY_12, 9, 0, 9, 1
     FinishAllEvents
@@ -2097,7 +2097,7 @@ OpelucidCity_Init_ReturnToGym:
     ActorMessage MSGFILE_SCRIPT, OpelucidCity_Text_JustRemindedIrisYes, 0, 0, 0
     MessageWindowCloseAll
     FadeOutBlack
-    RTReserveScript 1
+    RTReserveScript SCRIPT_ID(OpelucidCity12_Event_IrisDraydenScene)
     FadeWait
     MapChangeCore ZONE_OPELUCID_CITY_12, 9, 0, 9, 1
     WorkSetConst 0x8029, 0

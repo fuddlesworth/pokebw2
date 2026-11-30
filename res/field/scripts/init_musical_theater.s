@@ -1,7 +1,7 @@
 #include "asm/field_script.inc"
 
     MapScriptConditions MusicalTheater_MapScriptConditions
-    MapScript 4, SCRIPT_ID(MusicalTheater_Init_PlaceNpcs)
+    MapScript MAP_SCRIPT_ON_ZONE_RELOAD, SCRIPT_ID(MusicalTheater_Init_PlaceNpcs)
     MapScriptsEnd
 
 MusicalTheater_MapScriptConditions:

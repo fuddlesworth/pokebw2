@@ -440,7 +440,7 @@ L_07F8:
     FlagReset EVENT_FLAG_PWT_HIDE_CHEREN_PASSERBY
     FlagSet EVENT_FLAG_PWT_HIDE_COLRESS
     MapReplaceSetEvent 4, 0, 0
-    RTReserveScript 3
+    RTReserveScript SCRIPT_ID(PWT_Event_ShadowTriadChase)
     MapChangeWarp ZONE_PWT, 197, 491, 0
     VMJump L_08AF
 
@@ -1047,7 +1047,7 @@ L_1053:
     ActorCommandWait
     ActorCommandExec 255, PlasmaFrigate_Movement_ExitToFrigate12_Player
     ActorCommandWait
-    RTReserveScript 6
+    RTReserveScript SCRIPT_ID(PlasmaFrigate12_Event_GruntMultiBattle)
     MapChangeWarp ZONE_PLASMA_FRIGATE_12, 11, 15, 1
     FinishAllEvents
     ActorsUnpauseAll
@@ -1087,7 +1087,7 @@ L_10E7:
     ActorCommandWait
     ActorCommandExec 255, PlasmaFrigate_Movement_ExitToFrigate12_Player
     ActorCommandWait
-    RTReserveScript 9
+    RTReserveScript SCRIPT_ID(PlasmaFrigate2_Event_GruntMultiBattle)
     MapChangeWarp ZONE_PLASMA_FRIGATE_2, 11, 15, 1
     FinishAllEvents
     ActorsUnpauseAll

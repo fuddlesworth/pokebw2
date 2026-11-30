@@ -9,7 +9,7 @@
     ScriptEntry UnityTower2_Npc_Dancer
     ScriptEntry UnityTower2_Npc_Policeman
     ScriptEntry UnityTower2_Trigger_Welcome
-    ScriptEntry UnityTower2_Event_Unused
+    ScriptEntry UnityTower2_Event_ElevatorArrive
     ScriptEntry UnityTower2_Init_SetActorPosition
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
@@ -30,7 +30,7 @@ L_0061:
     WorkSetConst EVENT_WORK_UNITY_TOWER_ELEVATOR_STATE, 0
     VMHalt
 
-UnityTower2_Event_Unused:
+UnityTower2_Event_ElevatorArrive:
     ActorsPauseAll
     VMCall L_0707
     FinishAllEvents
@@ -77,7 +77,7 @@ L_00F5:
     ActorMessageClose
     VMCall L_06C5
     WorkSetConst EVENT_WORK_UNITY_TOWER_ELEVATOR_STATE, 1
-    RTReserveScript 9
+    RTReserveScript SCRIPT_ID(UnityTower3_Event_ElevatorArrive)
     SEPlay SEQ_SE_FLD_23
     FadeOutBlackQ
     FadeWait

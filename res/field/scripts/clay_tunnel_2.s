@@ -27,7 +27,7 @@ ClayTunnel2_Npc_WorkerRide:
     SEWait
     FlagSet EVENT_FLAG_CLAY_TUNNEL_2_HIDE_WORKER_RIDE
     FlagReset EVENT_FLAG_CLAY_TUNNEL_HIDE_WORKER_RIDE_TO_TUNNEL_2
-    RTReserveScript 7
+    RTReserveScript SCRIPT_ID(ClayTunnel_Event_FadeIn)
     MapChangeCore ZONE_CLAY_TUNNEL, 27, 0, 38, 2
     VMJump L_007F
 

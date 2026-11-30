@@ -174,7 +174,7 @@ L_0251:
     VMJumpIf CMP_STACK, L_02B8
     ActorCommandExec 255, ReversalMountain10_Movement_BiancaLeave_Player
     ActorCommandWait
-    RTReserveScript 1
+    RTReserveScript SCRIPT_ID(ReversalMountain8_Event_AfterBiancaLeave)
     MapChangeWarp ZONE_REVERSAL_MOUNTAIN_8, 29, 4, 2
 
 L_02B8:

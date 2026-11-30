@@ -49,7 +49,7 @@
     .endm
 
     .macro MapScriptConditions label
-    .2byte 1
+    .2byte MAP_SCRIPT_CONDITIONS
     .4byte \label - (. + 4)
     .endm
 

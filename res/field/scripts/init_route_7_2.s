@@ -1,4 +1,4 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, SCRIPT_ID(Route7_2_Init_Version)
+    MapScript MAP_SCRIPT_ON_ZONE_INIT, SCRIPT_ID(Route7_2_Init_Version)
     MapScriptsEnd

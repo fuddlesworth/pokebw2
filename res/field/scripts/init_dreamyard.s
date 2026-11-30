@@ -1,6 +1,6 @@
 #include "asm/field_script.inc"
 
-    MapScript 4, SCRIPT_ID(Dreamyard_Init_SetPosition)
-    MapScript 3, SCRIPT_ID(Dreamyard_Init_Setup)
-    MapScript 2, SCRIPT_ID(Dreamyard_Init_Version)
+    MapScript MAP_SCRIPT_ON_ZONE_RELOAD, SCRIPT_ID(Dreamyard_Init_SetPosition)
+    MapScript MAP_SCRIPT_ON_ZONE_NEW_LOAD, SCRIPT_ID(Dreamyard_Init_Setup)
+    MapScript MAP_SCRIPT_ON_ZONE_INIT, SCRIPT_ID(Dreamyard_Init_Version)
     MapScriptsEnd

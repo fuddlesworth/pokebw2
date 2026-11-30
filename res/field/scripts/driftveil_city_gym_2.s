@@ -69,7 +69,7 @@ DriftveilCityGym2_Bg_LiftSwitch:
     FadeOutBlack
     DriftveilLiftCallMove 1
     FadeWait
-    RTReserveScript 2
+    RTReserveScript SCRIPT_ID(DriftveilCityGym_Event_FreightSetup)
     MapChangeCore ZONE_DRIFTVEIL_CITY_GYM, 12, 0, 87, 0
 
 L_0105:

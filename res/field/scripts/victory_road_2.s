@@ -15,7 +15,7 @@ VictoryRoad2_Trigger_EnterLeague:
     ActorCommandWait
     EvCameraWait
     EvCameraEnd
-    RTReserveScript 7
+    RTReserveScript SCRIPT_ID(PokemonLeague_Event_CameraPlaceName)
     MapChangeCore ZONE_POKEMON_LEAGUE, 32, 0, 60, 0
     FinishAllEvents
     ActorsUnpauseAll

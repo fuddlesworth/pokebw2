@@ -89,7 +89,7 @@ L_00F7:
     BGMChangeMap
     WorkSetConst EVENT_WORK_ROUTE_6_CHEREN_INTRO_STATE, 2
     FlagSet EVENT_FLAG_ROUTE_6_HIDE_CHEREN_PASSERBY
-    RTReserveScript 3
+    RTReserveScript SCRIPT_ID(Route6_2_Event_CherenTalk)
     MapChangeWarp ZONE_ROUTE_6_2, 6, 9, 0
     FinishAllEvents
     ActorsUnpauseAll

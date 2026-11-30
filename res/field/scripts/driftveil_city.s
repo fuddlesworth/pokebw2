@@ -483,7 +483,7 @@ L_072F:
     WorkSetConst EVENT_WORK_DRIFTVEIL_CITY_TEAM_PLASMA_ARRIVAL_STATE, 3
     FlagSet EVENT_FLAG_DRIFTVEIL_CITY_HIDE_ROOD
     FlagSet EVENT_FLAG_DRIFTVEIL_CITY_HIDE_EX_TEAM_PLASMA
-    RTReserveScript 1
+    RTReserveScript SCRIPT_ID(DriftveilCity6_Event_RoodApology)
     MapChangeWarp ZONE_DRIFTVEIL_CITY_6, 7, 25, 0
     VMReturn
     .balign 4, 0

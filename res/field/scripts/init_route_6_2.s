@@ -1,4 +1,4 @@
 #include "asm/field_script.inc"
 
-    MapScript 4, SCRIPT_ID(Route6_2_Init_Season)
+    MapScript MAP_SCRIPT_ON_ZONE_RELOAD, SCRIPT_ID(Route6_2_Init_Season)
     MapScriptsEnd

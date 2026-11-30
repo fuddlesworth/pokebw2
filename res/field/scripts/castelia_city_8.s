@@ -78,7 +78,7 @@ L_00C0:
     ParentActorMessage MSGFILE_SCRIPT, CasteliaCity8_Text_TimingPerfectShipAbout, 0, 0
     MessageWindowCloseAll
     VMCall L_0129
-    RTReserveScript 11
+    RTReserveScript SCRIPT_ID(LibertyGarden_Event_FadeIn)
     FlagSet EVENT_FLAG_0x01be
     FadeOutBlackQ
     FadeWait

@@ -1,9 +1,9 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, SCRIPT_ID(GiantChasm5_Init_Setup)
-    MapScript 4, SCRIPT_ID(GiantChasm5_Init_SetPosition)
+    MapScript MAP_SCRIPT_ON_ZONE_INIT, SCRIPT_ID(GiantChasm5_Init_Setup)
+    MapScript MAP_SCRIPT_ON_ZONE_RELOAD, SCRIPT_ID(GiantChasm5_Init_SetPosition)
     MapScriptConditions GiantChasm5_MapScriptConditions
-    MapScript 3, SCRIPT_ID(GiantChasm5_Init_Setup2)
+    MapScript MAP_SCRIPT_ON_ZONE_NEW_LOAD, SCRIPT_ID(GiantChasm5_Init_Setup2)
     MapScriptsEnd
 
 GiantChasm5_MapScriptConditions:

@@ -146,7 +146,7 @@ L_01B8:
     FlagSet EVENT_FLAG_PWT_HIDE_RIVAL_PASSERBY
     FlagSet EVENT_FLAG_PWT_HIDE_CLAY_PASSERBY
     FlagSet EVENT_FLAG_ASPERTIA_CITY_GYM_HIDE_CHEREN
-    RTReserveScript 8
+    RTReserveScript SCRIPT_ID(PWT2_Event_ClayCherenScene)
     MapChangeWarp ZONE_PWT_2, 15, 26, 0
     FinishAllEvents
     ActorsUnpauseAll

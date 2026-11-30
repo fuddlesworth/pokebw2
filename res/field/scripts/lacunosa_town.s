@@ -292,7 +292,7 @@ L_04F1:
     ActorCommandWait
     ActorCommandExec 255, LacunosaTown_Movement_JuniperBiancaArrival_Npc6_3
     ActorCommandWait
-    RTReserveScript 3
+    RTReserveScript SCRIPT_ID(LacunosaTown3_Event_MeteoriteStory)
     FlagSet EVENT_FLAG_LACUNOSA_TOWN_HIDE_OLD_TALE_NPC
     MapChangeWarp ZONE_LACUNOSA_TOWN_3, 6, 9, 0
     FinishAllEvents

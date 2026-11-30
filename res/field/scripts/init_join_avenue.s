@@ -1,8 +1,8 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, SCRIPT_ID(JoinAvenue_Init_Setup)
-    MapScript 4, SCRIPT_ID(JoinAvenue_Init_PlaceVisitors)
-    MapScript 3, SCRIPT_ID(JoinAvenue_Init_WarpPosition)
+    MapScript MAP_SCRIPT_ON_ZONE_INIT, SCRIPT_ID(JoinAvenue_Init_Setup)
+    MapScript MAP_SCRIPT_ON_ZONE_RELOAD, SCRIPT_ID(JoinAvenue_Init_PlaceVisitors)
+    MapScript MAP_SCRIPT_ON_ZONE_NEW_LOAD, SCRIPT_ID(JoinAvenue_Init_WarpPosition)
     MapScriptConditions JoinAvenue_MapScriptConditions
     MapScriptsEnd
 

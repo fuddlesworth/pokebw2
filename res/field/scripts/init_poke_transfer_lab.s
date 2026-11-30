@@ -1,6 +1,6 @@
 #include "asm/field_script.inc"
 
-    MapScript 4, SCRIPT_ID(PokeTransferLab_Init_SetPosition)
+    MapScript MAP_SCRIPT_ON_ZONE_RELOAD, SCRIPT_ID(PokeTransferLab_Init_SetPosition)
     MapScriptConditions PokeTransferLab_MapScriptConditions
     MapScriptsEnd
 

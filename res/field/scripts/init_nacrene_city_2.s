@@ -1,9 +1,9 @@
 #include "asm/field_script.inc"
 
-    MapScript 4, SCRIPT_ID(NacreneCity2_Init_PlaceNpcs)
-    MapScript 2, SCRIPT_ID(NacreneCity2_Init_Setup)
+    MapScript MAP_SCRIPT_ON_ZONE_RELOAD, SCRIPT_ID(NacreneCity2_Init_PlaceNpcs)
+    MapScript MAP_SCRIPT_ON_ZONE_INIT, SCRIPT_ID(NacreneCity2_Init_Setup)
     MapScriptConditions NacreneCity2_MapScriptConditions
-    MapScript 3, SCRIPT_ID(NacreneCity2_Init_Unused)
+    MapScript MAP_SCRIPT_ON_ZONE_NEW_LOAD, SCRIPT_ID(NacreneCity2_Init_NewLoad)
     MapScriptsEnd
 
 NacreneCity2_MapScriptConditions:

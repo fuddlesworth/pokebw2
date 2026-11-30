@@ -152,7 +152,7 @@ FloccesyTown5_Event_SageMeeting:
     FadeOutBlack
     FadeWait
     EvCameraWait
-    RTReserveScript 16
+    RTReserveScript SCRIPT_ID(IcirrusCity2_Event_BrycenThanks)
     EvCameraRebind
     EvCameraEnd
     MapChangeCore ZONE_ICIRRUS_CITY_2, 17, 0, 15, 0

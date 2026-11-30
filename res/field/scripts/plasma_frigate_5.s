@@ -194,7 +194,7 @@ L_0242:
     FieldClose
     Call3DDemo 13, 0
     FieldOpen
-    RTReserveScript 5
+    RTReserveScript SCRIPT_ID(Route21_Event_KyuremChasm)
     MapChangeCore ZONE_ROUTE_21, 798, 65531, 242, 3
     FinishAllEvents
     ActorsUnpauseAll

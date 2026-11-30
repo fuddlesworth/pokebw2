@@ -651,7 +651,7 @@ L_083D:
 
 L_086E:
     PleasureBoat_Free
-    RTReserveScript 1
+    RTReserveScript SCRIPT_ID(CasteliaCity11_Event_RoyalUnovaFinish)
     MapChangeCore ZONE_CASTELIA_CITY_11, 19, 0, 16, 2
     VMReturn
     .balign 4, 0

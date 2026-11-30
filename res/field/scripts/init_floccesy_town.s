@@ -1,7 +1,7 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, SCRIPT_ID(FloccesyTown_Init_SetNpcPosition)
-    MapScript 4, SCRIPT_ID(FloccesyTown_Init_SetPosition)
+    MapScript MAP_SCRIPT_ON_ZONE_INIT, SCRIPT_ID(FloccesyTown_Init_SetNpcPosition)
+    MapScript MAP_SCRIPT_ON_ZONE_RELOAD, SCRIPT_ID(FloccesyTown_Init_SetPosition)
     MapScriptConditions FloccesyTown_MapScriptConditions
     MapScriptsEnd
 

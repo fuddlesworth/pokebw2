@@ -178,7 +178,7 @@ L_023B:
     VMSleep 40
     FadeOutBlack
     FadeWait
-    RTReserveScript 7
+    RTReserveScript SCRIPT_ID(AbyssalRuins7_Event_FadeInAfterClimb)
     MapChangeCore ZONE_ABYSSAL_RUINS_7, 12, 3, 20, 3
     VMJump L_02FB
 
@@ -279,7 +279,7 @@ L_03A1:
     VMSleep 40
     FadeOutBlack
     FadeWait
-    RTReserveScript 7
+    RTReserveScript SCRIPT_ID(AbyssalRuins7_Event_FadeInAfterClimb)
     MapChangeCore ZONE_ABYSSAL_RUINS_7, 12, 3, 32, 3
     VMJump L_0461
 
@@ -449,7 +449,7 @@ L_05BB:
     VMSleep 40
     FadeOutBlack
     FadeWait
-    RTReserveScript 21
+    RTReserveScript SCRIPT_ID(AbyssalRuins5_Event_FadeInAfterClimb)
     MapChangeCore ZONE_ABYSSAL_RUINS_5, 81, 3, 75, 1
     VMJump L_067B
 

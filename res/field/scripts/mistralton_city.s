@@ -459,7 +459,7 @@ MistraltonCity_Npc_GoToUndella:
     ParentActorMessage MSGFILE_SCRIPT, MistraltonCity_Text_HeyWhatsUpKnow, 0, 0
     MessageWindowCloseAll
     FadeOutBlack
-    RTReserveScript 1
+    RTReserveScript SCRIPT_ID(UndellaTown5_Event_ElesaSkylaScene)
     FadeWait
     MapChangeCore ZONE_UNDELLA_TOWN_5, 6, 0, 5, 1
     FinishAllEvents
@@ -483,7 +483,7 @@ MistraltonCity_Init_GoToUndella:
     ActorMessage MSGFILE_SCRIPT, MistraltonCity_Text_HeyWhatsUpKnow, 3, 0, 0
     MessageWindowCloseAll
     FadeOutBlack
-    RTReserveScript 1
+    RTReserveScript SCRIPT_ID(UndellaTown5_Event_ElesaSkylaScene)
     FadeWait
     MapChangeCore ZONE_UNDELLA_TOWN_5, 6, 0, 5, 1
     FinishAllEvents

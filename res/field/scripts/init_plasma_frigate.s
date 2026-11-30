@@ -1,8 +1,8 @@
 #include "asm/field_script.inc"
 
-    MapScript 4, SCRIPT_ID(PlasmaFrigate_Init_SetPosition)
-    MapScript 3, SCRIPT_ID(PlasmaFrigate_Init_WarpPosition)
-    MapScript 2, SCRIPT_ID(PlasmaFrigate_Init_ResetFlags)
+    MapScript MAP_SCRIPT_ON_ZONE_RELOAD, SCRIPT_ID(PlasmaFrigate_Init_SetPosition)
+    MapScript MAP_SCRIPT_ON_ZONE_NEW_LOAD, SCRIPT_ID(PlasmaFrigate_Init_WarpPosition)
+    MapScript MAP_SCRIPT_ON_ZONE_INIT, SCRIPT_ID(PlasmaFrigate_Init_ResetFlags)
     MapScriptConditions PlasmaFrigate_MapScriptConditions
     MapScriptsEnd
 

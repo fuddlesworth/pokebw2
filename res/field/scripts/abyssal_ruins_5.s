@@ -371,7 +371,7 @@ L_0482:
     VMSleep 20
     FadeOutBlack
     FadeWait
-    RTReserveScript 11
+    RTReserveScript SCRIPT_ID(AbyssalRuins6_Event_FadeInAfterClimb)
     MapChangeCore ZONE_ABYSSAL_RUINS_6, 30, 3, 32, 1
     VMJump L_0542
 

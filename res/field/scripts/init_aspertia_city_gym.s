@@ -1,7 +1,7 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, SCRIPT_ID(AspertiaCityGym_Init_Setup)
-    MapScript 4, SCRIPT_ID(AspertiaCityGym_Init_PlaceActors)
+    MapScript MAP_SCRIPT_ON_ZONE_INIT, SCRIPT_ID(AspertiaCityGym_Init_Setup)
+    MapScript MAP_SCRIPT_ON_ZONE_RELOAD, SCRIPT_ID(AspertiaCityGym_Init_PlaceActors)
     MapScriptConditions AspertiaCityGym_MapScriptConditions
     MapScriptsEnd
 

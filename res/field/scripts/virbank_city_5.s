@@ -72,7 +72,7 @@ VirbankCity5_Npc_FerryAttendant:
     FieldClose
     Call3DDemo 26, 0
     FieldOpen
-    RTReserveScript 3
+    RTReserveScript SCRIPT_ID(CasteliaCity10_Event_ShowPlaceName)
     MapChangeCore ZONE_CASTELIA_CITY_10, 12, 0, 10, 2
     VMJump L_00F0
 

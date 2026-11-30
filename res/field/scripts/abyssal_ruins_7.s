@@ -154,7 +154,7 @@ L_01F8:
     VMSleep 40
     FadeOutBlack
     FadeWait
-    RTReserveScript 1
+    RTReserveScript SCRIPT_ID(AbyssalRuins8_Event_FadeInPlaceSign)
     MapChangeCore ZONE_ABYSSAL_RUINS_8, 13, 3, 22, 0
     MedalGive 100
     VMJump L_02BC
@@ -291,7 +291,7 @@ AbyssalRuins7_Trigger_ClimbToAbyssalRuins6:
     VMSleep 40
     FadeOutBlack
     FadeWait
-    RTReserveScript 13
+    RTReserveScript SCRIPT_ID(AbyssalRuins6_Event_FadeInAfterClimbDown)
     MapChangeCore ZONE_ABYSSAL_RUINS_6, 15, 3, 20, 2
     VMJump L_0455
 
@@ -364,7 +364,7 @@ AbyssalRuins7_Trigger_ClimbToAbyssalRuins6LooksLike:
     VMSleep 40
     FadeOutBlack
     FadeWait
-    RTReserveScript 13
+    RTReserveScript SCRIPT_ID(AbyssalRuins6_Event_FadeInAfterClimbDown)
     MapChangeCore ZONE_ABYSSAL_RUINS_6, 15, 3, 32, 2
     VMJump L_0555
 

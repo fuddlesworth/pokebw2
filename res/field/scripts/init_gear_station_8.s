@@ -1,7 +1,7 @@
 #include "asm/field_script.inc"
 
-    MapScript 4, SCRIPT_ID(GearStationAgent_Global_InitSetPosition)
-    MapScript 3, SCRIPT_ID(GearStationAgent_Global_InitSetup)
+    MapScript MAP_SCRIPT_ON_ZONE_RELOAD, SCRIPT_ID(GearStationAgent_Global_InitSetPosition)
+    MapScript MAP_SCRIPT_ON_ZONE_NEW_LOAD, SCRIPT_ID(GearStationAgent_Global_InitSetup)
     MapScriptConditions GearStation8_MapScriptConditions
     MapScriptsEnd
 

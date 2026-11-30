@@ -1,8 +1,8 @@
 #include "asm/field_script.inc"
 
     MapScriptConditions IcirrusCity4_MapScriptConditions
-    MapScript 2, SCRIPT_ID(IcirrusCity4_Init_Daily)
-    MapScript 4, SCRIPT_ID(IcirrusCity4_Init_Position)
+    MapScript MAP_SCRIPT_ON_ZONE_INIT, SCRIPT_ID(IcirrusCity4_Init_Daily)
+    MapScript MAP_SCRIPT_ON_ZONE_RELOAD, SCRIPT_ID(IcirrusCity4_Init_Position)
     MapScriptsEnd
 
 IcirrusCity4_MapScriptConditions:

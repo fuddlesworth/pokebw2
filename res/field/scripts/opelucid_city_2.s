@@ -79,7 +79,7 @@ OpelucidCity2_Init_DraydenStory:
     FlagReset EVENT_FLAG_OPELUCID_CITY_HIDE_DRAYDEN_GYM_ENTRY
     FlagReset EVENT_FLAG_OPELUCID_CITY_HIDE_ICE_WORLD_ACTOR
     WorkSetConst EVENT_WORK_OPELUCID_CITY_ICE_WORLD_CUTSCENE_STATE, 1
-    RTReserveScript 21
+    RTReserveScript SCRIPT_ID(OpelucidCity_Event_PlaneToDemo)
     WorkSetConst 0x8020, 0
     GameGetVersion 0x8020
     VMStackPush 0x8020

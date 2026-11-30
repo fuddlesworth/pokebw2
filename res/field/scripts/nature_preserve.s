@@ -88,7 +88,7 @@ NaturePreserve_Npc_PilotReturn:
     MessageWindowCloseAll
     FadeOutBlackQ
     FadeWait
-    RTReserveScript 11
+    RTReserveScript SCRIPT_ID(MistraltonCity3_Event_FadeIn)
     MapChangeCore ZONE_MISTRALTON_CITY_3, 14, 0, 19, 1
     VMJump L_013A
 

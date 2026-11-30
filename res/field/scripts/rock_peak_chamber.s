@@ -19,7 +19,7 @@ RockPeakChamber_Trigger_WarpToRuins:
     FadeOutBlack
     ActorCommandWait
     FadeWait
-    RTReserveScript 5
+    RTReserveScript SCRIPT_ID(UndergroundRuins_Event_ChamberCutscene)
     MapChangeCore ZONE_UNDERGROUND_RUINS, 15, 0, 0, 1
     FinishAllEvents
     ActorsUnpauseAll

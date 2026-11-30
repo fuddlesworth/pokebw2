@@ -1,7 +1,7 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, SCRIPT_ID(LacunosaTown_Init_DayPart)
-    MapScript 4, SCRIPT_ID(LacunosaTown_Init_PlaceNpcs)
+    MapScript MAP_SCRIPT_ON_ZONE_INIT, SCRIPT_ID(LacunosaTown_Init_DayPart)
+    MapScript MAP_SCRIPT_ON_ZONE_RELOAD, SCRIPT_ID(LacunosaTown_Init_PlaceNpcs)
     MapScriptConditions LacunosaTown_MapScriptConditions
     MapScriptsEnd
 

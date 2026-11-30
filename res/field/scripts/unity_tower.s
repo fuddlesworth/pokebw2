@@ -69,7 +69,7 @@ L_00CA:
 
 L_00DE:
     ActorCommandWait
-    RTReserveScript 3
+    RTReserveScript SCRIPT_ID(CasteliaCity9_Event_ShowPlaceName)
     FadeOutBlackQ
     FadeWait
     SEPlay SEQ_SE_VDEMO_02

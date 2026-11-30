@@ -1,9 +1,9 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, SCRIPT_ID(OpelucidCity_Init_Setup)
-    MapScript 4, SCRIPT_ID(OpelucidCity_Init_PlaceNpcs)
+    MapScript MAP_SCRIPT_ON_ZONE_INIT, SCRIPT_ID(OpelucidCity_Init_Setup)
+    MapScript MAP_SCRIPT_ON_ZONE_RELOAD, SCRIPT_ID(OpelucidCity_Init_PlaceNpcs)
     MapScriptConditions OpelucidCity_MapScriptConditions
-    MapScript 3, SCRIPT_ID(OpelucidCity_Init_Type3)
+    MapScript MAP_SCRIPT_ON_ZONE_NEW_LOAD, SCRIPT_ID(OpelucidCity_Init_Type3)
     MapScriptsEnd
 
 OpelucidCity_MapScriptConditions:

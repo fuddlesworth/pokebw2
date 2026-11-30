@@ -32,7 +32,7 @@ ClayTunnel3_Npc_WorkerRideA:
     SEWait
     FlagSet EVENT_FLAG_CLAY_TUNNEL_3_HIDE_WORKER_RIDE_A
     FlagReset EVENT_FLAG_CLAY_TUNNEL_HIDE_WORKER_RIDE_TO_TUNNEL_3A
-    RTReserveScript 7
+    RTReserveScript SCRIPT_ID(ClayTunnel_Event_FadeIn)
     MapChangeCore ZONE_CLAY_TUNNEL, 16, 0, 7, 1
     VMJump L_0093
 
@@ -69,7 +69,7 @@ ClayTunnel3_Npc_WorkerRideB:
     SEWait
     FlagSet EVENT_FLAG_CLAY_TUNNEL_3_HIDE_WORKER_RIDE_B
     FlagReset EVENT_FLAG_CLAY_TUNNEL_HIDE_WORKER_RIDE_TO_TUNNEL_3B
-    RTReserveScript 7
+    RTReserveScript SCRIPT_ID(ClayTunnel_Event_FadeIn)
     MapChangeCore ZONE_CLAY_TUNNEL, 24, 0, 14, 2
     VMJump L_010E
 

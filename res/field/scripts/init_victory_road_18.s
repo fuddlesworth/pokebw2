@@ -1,7 +1,7 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, SCRIPT_ID(VictoryRoad18_Init_Setup)
-    MapScript 3, SCRIPT_ID(VictoryRoad18_Init_Load)
+    MapScript MAP_SCRIPT_ON_ZONE_INIT, SCRIPT_ID(VictoryRoad18_Init_Setup)
+    MapScript MAP_SCRIPT_ON_ZONE_NEW_LOAD, SCRIPT_ID(VictoryRoad18_Init_Load)
     MapScriptsEnd
     .byte 0x00
     .byte 0x00

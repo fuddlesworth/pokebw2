@@ -550,7 +550,7 @@ L_07D6:
     FieldClose
     Call3DDemo 24, 0
     FieldOpen
-    RTReserveScript 9
+    RTReserveScript SCRIPT_ID(LentimasTown_Event_FadeInFromPlane)
     MapChangeCore ZONE_LENTIMAS_TOWN, 617, 65531, 305, 2
     VMReturn
 
@@ -560,7 +560,7 @@ L_07F6:
     FieldClose
     Call3DDemo 24, 0
     FieldOpen
-    RTReserveScript 9
+    RTReserveScript SCRIPT_ID(LentimasTown_Event_FadeInFromPlane)
     MapChangeCore ZONE_LENTIMAS_TOWN, 616, 65531, 305, 1
     VMReturn
 
@@ -570,7 +570,7 @@ L_0816:
     FieldClose
     Call3DDemo 24, 0
     FieldOpen
-    RTReserveScript 3
+    RTReserveScript SCRIPT_ID(NaturePreserve_Event_FadeIn)
     MapChangeCore ZONE_NATURE_PRESERVE, 21, 0, 31, 0
     VMReturn
     .balign 4, 0

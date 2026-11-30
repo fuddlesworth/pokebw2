@@ -1,8 +1,8 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, SCRIPT_ID(CasteliaCity10_Init_Setup)
-    MapScript 4, SCRIPT_ID(CasteliaCity10_Init_Load)
-    MapScript 3, SCRIPT_ID(CasteliaCity10_Init_Enter)
+    MapScript MAP_SCRIPT_ON_ZONE_INIT, SCRIPT_ID(CasteliaCity10_Init_Setup)
+    MapScript MAP_SCRIPT_ON_ZONE_RELOAD, SCRIPT_ID(CasteliaCity10_Init_Load)
+    MapScript MAP_SCRIPT_ON_ZONE_NEW_LOAD, SCRIPT_ID(CasteliaCity10_Init_Enter)
     MapScriptConditions CasteliaCity10_MapScriptConditions
     MapScriptsEnd
 

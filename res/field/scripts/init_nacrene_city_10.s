@@ -1,4 +1,4 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, SCRIPT_ID(NacreneCity10_Init_WeekDay)
+    MapScript MAP_SCRIPT_ON_ZONE_INIT, SCRIPT_ID(NacreneCity10_Init_WeekDay)
     MapScriptsEnd

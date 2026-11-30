@@ -1,6 +1,6 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, SCRIPT_ID(DriftveilCity6_Init_Setup)
+    MapScript MAP_SCRIPT_ON_ZONE_INIT, SCRIPT_ID(DriftveilCity6_Init_Setup)
     MapScriptConditions DriftveilCity6_MapScriptConditions
     MapScriptsEnd
 

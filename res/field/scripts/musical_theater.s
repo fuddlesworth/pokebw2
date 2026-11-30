@@ -104,7 +104,7 @@ L_012E:
     ActorMessage MSGFILE_SCRIPT, MusicalTheater_Text_OhRemind, 11, 0, 0
     MessageWindowCloseAll
     FadeOutBlack
-    RTReserveScript 1
+    RTReserveScript SCRIPT_ID(MusicalTheater3_Event_PropCase)
     FadeWait
     MapChangeCore ZONE_MUSICAL_THEATER_3, 14, 0, 15, 1
     VMJump L_01D0
@@ -478,7 +478,7 @@ MusicalTheater_Npc_GentlemanProps:
     ActorMessage MSGFILE_SCRIPT, MusicalTheater_Text_OhRemind, 11, 0, 0
     MessageWindowCloseAll
     FadeOutBlack
-    RTReserveScript 1
+    RTReserveScript SCRIPT_ID(MusicalTheater3_Event_PropCase)
     FadeWait
     MapChangeCore ZONE_MUSICAL_THEATER_3, 14, 0, 15, 1
     VMJump L_074A
@@ -506,7 +506,7 @@ L_06AE:
     ActorMessage MSGFILE_SCRIPT, MusicalTheater_Text_OhRemind, 11, 0, 0
     MessageWindowCloseAll
     FadeOutBlack
-    RTReserveScript 1
+    RTReserveScript SCRIPT_ID(MusicalTheater3_Event_PropCase)
     FadeWait
     MapChangeCore ZONE_MUSICAL_THEATER_3, 14, 0, 15, 1
     VMJump L_0732
