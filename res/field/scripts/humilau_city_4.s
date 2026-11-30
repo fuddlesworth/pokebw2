@@ -8,7 +8,7 @@
     ScriptEntriesEnd
 
 HumilauCity4_Init_Flags:
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0031

@@ -98,7 +98,7 @@ L_0134:
     LastKeyWait
     MessageWindowCloseAll
     WorkSetConst EVENT_WORK_UNDELLA_TOWN_CYNTHIA_BATTLE_STATE, 3
-    WorkSetConst EVENT_WORK_0x400f, 1
+    WorkSetConst EVENT_WORK_LOCAL_0F, 1
     VMReturn
 
 UndellaTown3_Npc_Cynthia:
@@ -135,7 +135,7 @@ L_01BF:
     VMStackPush EVENT_WORK_UNDELLA_TOWN_CYNTHIA_BATTLE_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND

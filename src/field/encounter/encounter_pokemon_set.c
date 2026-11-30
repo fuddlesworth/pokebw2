@@ -27,11 +27,6 @@
 #include "system/system_aeabi.h"
 #include "system/zone/zone_weather.h"
 
-// The event flag that starts the swarms, which other systems wait for too
-#define FLAG_SWARMS EVENT_FLAG_0x0960
-// The event flag that lets N's Pokémon appear
-#define FLAG_N_POKEMON EVENT_FLAG_0x098a
-
 static void SetupEncounterFlagsByPartyPokemonAbil(EncounterManager *manager, u16 weather);
 static BOOL FieldEncounter_CheckLevelRepelled(EncounterManager *manager, u8 level);
 static BOOL createSwarm(EncounterData *encounterData, EncounterManager *manager, u16 zoneId, WildEncounterSlot *slots);
@@ -180,7 +175,7 @@ void CreateEncounterManager(EncounterManager *manager, GameData *gameData, int e
         manager->leadNature = PokemonParty_GetNature(lead);
         SetupEncounterFlagsByPartyPokemonAbil(manager, weather);
     }
-    manager->swarmsEnabled = EventWork_FlagGet(GameData_GetEventWork(gameData), FLAG_SWARMS);
+    manager->swarmsEnabled = EventWork_FlagGet(GameData_GetEventWork(gameData), EVENT_FLAG_GAME_CLEARED);
     if (!EncounterSave_IsRepelDepleted(SaveControl_GetEncounterSave(save))) {
         manager->repelActive = TRUE;
     }
@@ -286,7 +281,7 @@ u8 FieldEncounter_RndCheckNPokemon(EncounterManager *manager, u32 zoneId) {
     int caught;
     u8 i;
 
-    if (!EventWork_FlagGet(GameData_GetEventWork(manager->gameData), FLAG_N_POKEMON)) {
+    if (!EventWork_FlagGet(GameData_GetEventWork(manager->gameData), EVENT_FLAG_N_POKEMON_APPEAR)) {
         return N_POKEMON_NONE;
     }
     chance = 5;
@@ -482,7 +477,7 @@ const SwarmData *getSwarmDataPtr(GameData *gameData) {
     SaveControl *save = GameData_GetSaveControl(gameData);
     u8 location;
 
-    if (!EventWork_FlagGet(GameData_GetEventWork(gameData), FLAG_SWARMS)) {
+    if (!EventWork_FlagGet(GameData_GetEventWork(gameData), EVENT_FLAG_GAME_CLEARED)) {
         return NULL;
     }
     location = EncounterSave_GetSwarmLocation(SaveControl_GetEncounterSave(save));

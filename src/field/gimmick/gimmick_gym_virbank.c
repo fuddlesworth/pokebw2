@@ -196,10 +196,10 @@ static void GymVirbank_InitMusic(VirbankMusic *music, Field *field) {
     BOOL unmuteSwitch1 = TRUE;
     VirbankWork *work = Field_GetGimmickWorkBlock(field, GIMMICK_WORK_ID);
     EventWork *eventWork = GameData_GetEventWork(GSYS_GetGameData(Field_GetGameSystem(field)));
-    u16 *switch1Var = EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x4000);
-    u16 *switch2Var = EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x4001);
-    u16 *switch3Var = EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x4002);
-    u16 *switch4Var = EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x4003);
+    u16 *switch1Var = EventWork_GetWorkPtr(eventWork, EVENT_WORK_LOCAL_00);
+    u16 *switch2Var = EventWork_GetWorkPtr(eventWork, EVENT_WORK_LOCAL_01);
+    u16 *switch3Var = EventWork_GetWorkPtr(eventWork, EVENT_WORK_LOCAL_02);
+    u16 *switch4Var = EventWork_GetWorkPtr(eventWork, EVENT_WORK_LOCAL_03);
     BOOL unmuteSwitch2;
     u8 i;
     FieldExpObjAnim *anm;

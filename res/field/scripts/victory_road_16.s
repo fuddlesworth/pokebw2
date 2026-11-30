@@ -29,7 +29,7 @@ VictoryRoad16_Trigger_RivalBattle:
     MessageWindowCloseAll
     ActorCommandExec 251, VictoryRoad16_Movement_RivalBattle_Npc251_1
     ActorCommandWait
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_009E
@@ -37,7 +37,7 @@ VictoryRoad16_Trigger_RivalBattle:
     VMJump L_00C7
 
 L_009E:
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00BF

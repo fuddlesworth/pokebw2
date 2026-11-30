@@ -719,7 +719,7 @@ L_0BCD:
     ActorCommandWait
 
 L_0BCF:
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0BF2
@@ -727,7 +727,7 @@ L_0BCF:
     VMJump L_0C1F
 
 L_0BF2:
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0C15
@@ -878,7 +878,7 @@ LacunosaTown_Npc_SchoolKidM:
 
 LacunosaTown_Npc_BlackBelt:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0E1D
@@ -917,7 +917,7 @@ LacunosaTown_Npc_ParasolLady:
 
 LacunosaTown_Npc_Policeman:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0E82

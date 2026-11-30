@@ -267,7 +267,7 @@ L_039D:
 
 L_03AB:
     WorkSetConst 0x8026, 0
-    VMStackPush EVENT_WORK_0x4000
+    VMStackPush EVENT_WORK_LOCAL_00
     VMStackPushConst 900
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_03D0
@@ -275,7 +275,7 @@ L_03AB:
     VMJump L_0452
 
 L_03D0:
-    VMStackPush EVENT_WORK_0x4000
+    VMStackPush EVENT_WORK_LOCAL_00
     VMStackPushConst 800
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_03EF
@@ -283,7 +283,7 @@ L_03D0:
     VMJump L_0452
 
 L_03EF:
-    VMStackPush EVENT_WORK_0x4000
+    VMStackPush EVENT_WORK_LOCAL_00
     VMStackPushConst 700
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_040E
@@ -291,7 +291,7 @@ L_03EF:
     VMJump L_0452
 
 L_040E:
-    VMStackPush EVENT_WORK_0x4000
+    VMStackPush EVENT_WORK_LOCAL_00
     VMStackPushConst 550
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_042D
@@ -299,7 +299,7 @@ L_040E:
     VMJump L_0452
 
 L_042D:
-    VMStackPush EVENT_WORK_0x4000
+    VMStackPush EVENT_WORK_LOCAL_00
     VMStackPushConst 400
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_044C

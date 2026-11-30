@@ -252,13 +252,13 @@ NewGame_Global_GiveRunningShoes:
     VMCall L_0024
     FieldSetTeleportZone 3
     FlagSet EVENT_FLAG_RECEIVED_RUNNING_SHOES
-    FlagSet EVENT_FLAG_0x0961
-    FlagSet EVENT_FLAG_0x0962
+    FlagSet EVENT_FLAG_FIELD_MENU_HAS_POKEMON
+    FlagSet EVENT_FLAG_FIELD_MENU_HAS_POKEDEX
     GiveRunningShoes
     VMHalt
 
 NewGame_Global_Continue:
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03E3
@@ -476,7 +476,7 @@ L_06DB:
     VMHalt
 
 L_06DD:
-    FlagSet EVENT_FLAG_0x0960
+    FlagSet EVENT_FLAG_GAME_CLEARED
     HollowRivalSetValue 0, 0
     HollowRivalSetValue 1, 40
     HollowRivalSetValue 2, 14

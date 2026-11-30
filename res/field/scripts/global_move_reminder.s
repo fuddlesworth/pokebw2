@@ -127,13 +127,13 @@ MoveReminder_Global_Introduction:
     WorkSetConst 0x8021, 1
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_HEARD_MOVE_REMINDER_INTRODUCTION
+    VMStackPushFlag EVENT_FLAG_LOCAL_01
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_020E
     // "Er...\nWho was I again?[f000]븁\u0000\n...\n...[f000]븁\u0000\n...Oh, that's right!\nI am the Move Deleter![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, GlobalMoveReminder_Text_ErWhoAgainOh, 0, 0
-    FlagSet EVENT_FLAG_HEARD_MOVE_REMINDER_INTRODUCTION
+    FlagSet EVENT_FLAG_LOCAL_01
 
 L_020E:
     // "You've come to make me force your\nPokémon to forget some moves?"

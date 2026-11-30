@@ -75,7 +75,7 @@ L_0115:
     CallTrainerLose
 
 L_0117:
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01B5
@@ -136,7 +136,7 @@ L_01D7:
     VMJump L_0289
 
 L_01DD:
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_027B

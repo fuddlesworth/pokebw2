@@ -26,7 +26,7 @@ Entralink_Init_Setup:
 
 Entralink_Event_Empty:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x4000, 1
+    WorkSetConst EVENT_WORK_LOCAL_00, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -73,7 +73,7 @@ L_00BA:
     VMReturn
 
 L_00BC:
-    VMStackPushFlag EVENT_FLAG_0x0986
+    VMStackPushFlag EVENT_FLAG_FUNFEST_FIRST_MISSION_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00D5

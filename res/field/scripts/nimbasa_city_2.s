@@ -92,7 +92,7 @@ L_012D:
     VMStackPushFlag EVENT_FLAG_DAILY_0x0ad5
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -140,7 +140,7 @@ L_01E7:
     VMStackPushFlag EVENT_FLAG_DAILY_0x0ad5
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -156,7 +156,7 @@ L_023C:
     VMStackPushFlag EVENT_FLAG_DAILY_0x0ad5
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -172,7 +172,7 @@ L_027B:
     VMStackPushFlag EVENT_FLAG_DAILY_0x0ad5
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -184,7 +184,7 @@ L_02B4:
     VMStackPush 0x8024
     VMStackPushConst 2
     VMStackCmp CMP_NE
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -227,7 +227,7 @@ L_035E:
     VMStackPush 0x8024
     VMStackPushConst 3
     VMStackCmp CMP_NE
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -238,7 +238,7 @@ L_0387:
     VMStackPush 0x8024
     VMStackPushConst 6
     VMStackCmp CMP_NE
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND

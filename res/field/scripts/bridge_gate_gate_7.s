@@ -8,7 +8,7 @@
     ScriptEntriesEnd
 
 BridgeGateGate7_Init_PlaceActors:
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0031
@@ -19,7 +19,7 @@ L_0031:
 
 BridgeGateGate7_Npc_ElevatorWasntBroken:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0062

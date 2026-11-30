@@ -971,8 +971,8 @@ L_0EBD:
 L_0EC9:
     Random 0x8021, 100
     DebugPrint 0x8021
-    WorkSetConst EVENT_WORK_0x400e, 0
-    WorkSetConst EVENT_WORK_0x400f, 0
+    WorkSetConst EVENT_WORK_LOCAL_0E, 0
+    WorkSetConst EVENT_WORK_LOCAL_0F, 0
     VMStackPush 0x8023
     VMStackPush 0x8021
     VMStackCmp CMP_GE
@@ -999,7 +999,7 @@ L_0F33:
 
 L_0F3C:
     VMCall L_1405
-    WorkSetConst EVENT_WORK_0x400e, 1
+    WorkSetConst EVENT_WORK_LOCAL_0E, 1
 
 L_0F48:
     Random 0x8021, 100
@@ -1030,18 +1030,18 @@ L_0FA6:
 
 L_0FAF:
     VMCall L_1405
-    WorkSetConst EVENT_WORK_0x400f, 1
+    WorkSetConst EVENT_WORK_LOCAL_0F, 1
 
 L_0FBB:
     VMSleep 60
-    VMStackPush EVENT_WORK_0x400e
+    VMStackPush EVENT_WORK_LOCAL_0E
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0FD6
     MessageWindowCloseNumber 1
 
 L_0FD6:
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0FED
@@ -1062,7 +1062,7 @@ L_0FEF:
     WorkSetConst 0x8025, 1
     WorkSetConst 0x8026, 1
     VMCall L_156B
-    WorkSetConst EVENT_WORK_0x4001, 1
+    WorkSetConst EVENT_WORK_LOCAL_01, 1
 
 L_102F:
     VMSleep 20
@@ -1076,10 +1076,10 @@ L_102F:
     WorkSetConst 0x8025, 16
     WorkSetConst 0x8026, 2
     VMCall L_156B
-    WorkSetConst EVENT_WORK_0x4002, 1
+    WorkSetConst EVENT_WORK_LOCAL_02, 1
 
 L_106E:
-    VMStackPush EVENT_WORK_0x4001
+    VMStackPush EVENT_WORK_LOCAL_01
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1085
@@ -1097,10 +1097,10 @@ L_1085:
     WorkSetConst 0x8025, 18
     WorkSetConst 0x8026, 3
     VMCall L_156B
-    WorkSetConst EVENT_WORK_0x4003, 1
+    WorkSetConst EVENT_WORK_LOCAL_03, 1
 
 L_10C4:
-    VMStackPush EVENT_WORK_0x4002
+    VMStackPush EVENT_WORK_LOCAL_02
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_10DB
@@ -1118,10 +1118,10 @@ L_10DB:
     WorkSetConst 0x8025, 1
     WorkSetConst 0x8026, 4
     VMCall L_156B
-    WorkSetConst EVENT_WORK_0x4004, 1
+    WorkSetConst EVENT_WORK_LOCAL_04, 1
 
 L_111A:
-    VMStackPush EVENT_WORK_0x4003
+    VMStackPush EVENT_WORK_LOCAL_03
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1131
@@ -1139,10 +1139,10 @@ L_1131:
     WorkSetConst 0x8025, 18
     WorkSetConst 0x8026, 5
     VMCall L_156B
-    WorkSetConst EVENT_WORK_0x4005, 1
+    WorkSetConst EVENT_WORK_LOCAL_05, 1
 
 L_1170:
-    VMStackPush EVENT_WORK_0x4004
+    VMStackPush EVENT_WORK_LOCAL_04
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1187
@@ -1160,10 +1160,10 @@ L_1187:
     WorkSetConst 0x8025, 1
     WorkSetConst 0x8026, 6
     VMCall L_156B
-    WorkSetConst EVENT_WORK_0x4006, 1
+    WorkSetConst EVENT_WORK_LOCAL_06, 1
 
 L_11C6:
-    VMStackPush EVENT_WORK_0x4005
+    VMStackPush EVENT_WORK_LOCAL_05
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_11DD
@@ -1171,7 +1171,7 @@ L_11C6:
 
 L_11DD:
     VMSleep 20
-    VMStackPush EVENT_WORK_0x4006
+    VMStackPush EVENT_WORK_LOCAL_06
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_11F8
@@ -1193,7 +1193,7 @@ L_11FA:
     WorkSetConst 0x8026, 1
     VMCall L_156B
     VMSleep 20
-    WorkSetConst EVENT_WORK_0x4007, 1
+    WorkSetConst EVENT_WORK_LOCAL_07, 1
 
 L_123E:
     Random 0x8021, 100
@@ -1206,10 +1206,10 @@ L_123E:
     WorkSetConst 0x8025, 18
     WorkSetConst 0x8026, 2
     VMCall L_156B
-    WorkSetConst EVENT_WORK_0x4008, 1
+    WorkSetConst EVENT_WORK_LOCAL_08, 1
 
 L_1279:
-    VMStackPush EVENT_WORK_0x4007
+    VMStackPush EVENT_WORK_LOCAL_07
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1290
@@ -1227,10 +1227,10 @@ L_1290:
     WorkSetConst 0x8025, 1
     WorkSetConst 0x8026, 3
     VMCall L_156B
-    WorkSetConst EVENT_WORK_0x4009, 1
+    WorkSetConst EVENT_WORK_LOCAL_09, 1
 
 L_12CF:
-    VMStackPush EVENT_WORK_0x4008
+    VMStackPush EVENT_WORK_LOCAL_08
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_12E6
@@ -1248,10 +1248,10 @@ L_12E6:
     WorkSetConst 0x8025, 18
     WorkSetConst 0x8026, 4
     VMCall L_156B
-    WorkSetConst EVENT_WORK_0x400a, 1
+    WorkSetConst EVENT_WORK_LOCAL_0A, 1
 
 L_1325:
-    VMStackPush EVENT_WORK_0x4009
+    VMStackPush EVENT_WORK_LOCAL_09
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_133C
@@ -1269,10 +1269,10 @@ L_133C:
     WorkSetConst 0x8025, 5
     WorkSetConst 0x8026, 5
     VMCall L_156B
-    WorkSetConst EVENT_WORK_0x400b, 1
+    WorkSetConst EVENT_WORK_LOCAL_0B, 1
 
 L_137B:
-    VMStackPush EVENT_WORK_0x400a
+    VMStackPush EVENT_WORK_LOCAL_0A
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1392
@@ -1290,10 +1290,10 @@ L_1392:
     WorkSetConst 0x8025, 19
     WorkSetConst 0x8026, 6
     VMCall L_156B
-    WorkSetConst EVENT_WORK_0x400c, 1
+    WorkSetConst EVENT_WORK_LOCAL_0C, 1
 
 L_13D1:
-    VMStackPush EVENT_WORK_0x400b
+    VMStackPush EVENT_WORK_LOCAL_0B
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_13E8
@@ -1301,7 +1301,7 @@ L_13D1:
 
 L_13E8:
     VMSleep 20
-    VMStackPush EVENT_WORK_0x400c
+    VMStackPush EVENT_WORK_LOCAL_0C
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1403

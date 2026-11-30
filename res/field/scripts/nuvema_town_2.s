@@ -70,7 +70,7 @@ NuvemaTown2_Npc_Mom:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x400a
+    VMStackPush EVENT_WORK_LOCAL_0A
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0161
@@ -84,7 +84,7 @@ NuvemaTown2_Npc_Mom:
     MEWait
     FadeEx 3, 16, 0, 2
     FadeExWait
-    WorkSetConst EVENT_WORK_0x400a, 1
+    WorkSetConst EVENT_WORK_LOCAL_0A, 1
     VMCall L_016D
     VMJump L_0167
 

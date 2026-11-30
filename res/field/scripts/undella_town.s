@@ -52,7 +52,7 @@ UndellaTown_Init_SeasonFlags:
     FlagReset EVENT_FLAG_UNDELLA_TOWN_HIDE_SEASONAL_NPCS
 
 L_00C4:
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0321
@@ -219,7 +219,7 @@ L_0321:
     FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_5
 
 L_0339:
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPushFlag EVENT_FLAG_0x01a1
@@ -258,7 +258,7 @@ UndellaTown_Trigger_RivalBattle:
     // "Let's see how well we've\nraised our Pokémon![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, UndellaTown_Text_LetsSeeHowWell, 251, 0, 0
     MessageWindowCloseAll
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03F8
@@ -266,7 +266,7 @@ UndellaTown_Trigger_RivalBattle:
     VMJump L_0421
 
 L_03F8:
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0419
@@ -371,8 +371,8 @@ UndellaTown_Npc_Backer:
 
 UndellaTown_Npc_PWTFan:
     ActorsPauseAll
-    WorldTournamentIsTrainerBeaten 18, EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x400f
+    WorldTournamentIsTrainerBeaten 18, EVENT_WORK_LOCAL_0F
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0576
@@ -525,7 +525,7 @@ UndellaTown_Npc_RivalAbyssalRuins:
     // "Go get 'em, guys![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, UndellaTown_Text_GoGetEmGuys, 0, 0
     MessageWindowCloseAll
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0719
@@ -533,7 +533,7 @@ UndellaTown_Npc_RivalAbyssalRuins:
     VMJump L_0742
 
 L_0719:
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_073A
@@ -610,7 +610,7 @@ L_0800:
     // "Go get 'em, guys![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, UndellaTown_Text_GoGetEmGuys, 0, 0
     MessageWindowCloseAll
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0854
@@ -618,7 +618,7 @@ L_0800:
     VMJump L_087D
 
 L_0854:
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0875

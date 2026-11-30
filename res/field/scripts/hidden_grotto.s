@@ -111,7 +111,7 @@ HiddenGrotto_Bg_Examine:
     VMStackPop 0x8001
     VMStackPop 0x8000
     HiddenHollowReset
-    FlagReset EVENT_FLAG_0x097f
+    FlagReset EVENT_FLAG_HIDDEN_GROTTO_HAS_HIDDEN_ITEM
     ObjInitPointGPosition 0, 15, 0, 31
     RecordAdd 44, 1
     WorkSetConst 0x8027, 0

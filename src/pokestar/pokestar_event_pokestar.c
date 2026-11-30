@@ -1053,14 +1053,14 @@ void EventPokestar_UnlockMovies(PokestarSave *save, GameData *gameData, u32 movi
             }
             break;
         case POKESTAR_UNLOCK_EVENT_FLAG:
-            if (EventWork_FlagGet(GameData_GetEventWork(gameData), EVENT_FLAG_0x0960)) {
+            if (EventWork_FlagGet(GameData_GetEventWork(gameData), EVENT_FLAG_GAME_CLEARED)) {
                 PokestarSave_SetFlag(save, POKESTAR_FLAG_LIST_UNLOCKED, i);
                 EventPokestar_OnMovieUnlocked(save, i);
             }
             break;
         case POKESTAR_UNLOCK_HIT_AND_EVENT_FLAG:
             if (PokestarSave_CheckFlag(save, POKESTAR_FLAG_LIST_HIT_ENDING, sMovieUnlocks[i].param) &&
-                EventWork_FlagGet(GameData_GetEventWork(gameData), EVENT_FLAG_0x0960)) {
+                EventWork_FlagGet(GameData_GetEventWork(gameData), EVENT_FLAG_GAME_CLEARED)) {
                 PokestarSave_SetFlag(save, POKESTAR_FLAG_LIST_UNLOCKED, i);
                 EventPokestar_OnMovieUnlocked(save, i);
             }

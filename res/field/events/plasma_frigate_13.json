@@ -426,7 +426,7 @@
     "triggers": [
         {
             "script": "PlasmaFrigate13_Trigger_WarpPad3",
-            "var": "EVENT_WORK_0x400f",
+            "var": "EVENT_WORK_LOCAL_0F",
             "value": 0,
             "type": 0,
             "grid": {
@@ -440,7 +440,7 @@
         },
         {
             "script": "PlasmaFrigate13_Trigger_WarpPad4",
-            "var": "EVENT_WORK_0x400f",
+            "var": "EVENT_WORK_LOCAL_0F",
             "value": 0,
             "type": 0,
             "grid": {
@@ -454,7 +454,7 @@
         },
         {
             "script": "PlasmaFrigate13_Trigger_WarpPad6",
-            "var": "EVENT_WORK_0x400f",
+            "var": "EVENT_WORK_LOCAL_0F",
             "value": 0,
             "type": 0,
             "grid": {
@@ -468,7 +468,7 @@
         },
         {
             "script": "PlasmaFrigate13_Trigger_SwitchA",
-            "var": "EVENT_WORK_0x4000",
+            "var": "EVENT_WORK_LOCAL_00",
             "value": 0,
             "type": 0,
             "grid": {
@@ -482,7 +482,7 @@
         },
         {
             "script": "PlasmaFrigate13_Trigger_SwitchB",
-            "var": "EVENT_WORK_0x4001",
+            "var": "EVENT_WORK_LOCAL_01",
             "value": 0,
             "type": 0,
             "grid": {
@@ -496,7 +496,7 @@
         },
         {
             "script": "PlasmaFrigate13_Trigger_SwitchC",
-            "var": "EVENT_WORK_0x4002",
+            "var": "EVENT_WORK_LOCAL_02",
             "value": 0,
             "type": 0,
             "grid": {
@@ -510,7 +510,7 @@
         },
         {
             "script": "PlasmaFrigate13_Trigger_SwitchD",
-            "var": "EVENT_WORK_0x4003",
+            "var": "EVENT_WORK_LOCAL_03",
             "value": 0,
             "type": 0,
             "grid": {

@@ -23,7 +23,7 @@ Route1_Init_MemoryLink:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0079
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0079
@@ -38,8 +38,8 @@ L_0079:
     VMHalt
 
 L_0081:
-    MemoryLinkCheckFlag 0, EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x400f
+    MemoryLinkCheckFlag 0, EVENT_WORK_LOCAL_0F
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00A0

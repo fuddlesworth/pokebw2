@@ -596,7 +596,7 @@
     "triggers": [
         {
             "script": "AbyssalRuins5_Trigger_ClimbToAbyssalRuins6",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 0,
             "grid": {
@@ -610,7 +610,7 @@
         },
         {
             "script": "AbyssalRuins5_Trigger_Step1",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 6,
             "grid": {
@@ -624,7 +624,7 @@
         },
         {
             "script": "AbyssalRuins5_Trigger_Step1",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 6,
             "grid": {
@@ -638,7 +638,7 @@
         },
         {
             "script": "AbyssalRuins5_Trigger_Step1",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 6,
             "grid": {
@@ -652,7 +652,7 @@
         },
         {
             "script": "AbyssalRuins5_Trigger_Step1",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 6,
             "grid": {
@@ -666,7 +666,7 @@
         },
         {
             "script": "AbyssalRuins5_Trigger_Step11",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 6,
             "grid": {
@@ -680,7 +680,7 @@
         },
         {
             "script": "AbyssalRuins5_Trigger_Step14",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 6,
             "grid": {
@@ -694,7 +694,7 @@
         },
         {
             "script": "AbyssalRuins5_Trigger_Step2",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 6,
             "grid": {
@@ -708,7 +708,7 @@
         },
         {
             "script": "AbyssalRuins5_Trigger_Step6",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 6,
             "grid": {
@@ -722,7 +722,7 @@
         },
         {
             "script": "AbyssalRuins5_Trigger_Step10",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 6,
             "grid": {
@@ -736,7 +736,7 @@
         },
         {
             "script": "AbyssalRuins5_Trigger_Step15",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 6,
             "grid": {
@@ -750,7 +750,7 @@
         },
         {
             "script": "AbyssalRuins5_Trigger_Step17",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 6,
             "grid": {
@@ -764,7 +764,7 @@
         },
         {
             "script": "AbyssalRuins5_Trigger_Step3",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 6,
             "grid": {
@@ -778,7 +778,7 @@
         },
         {
             "script": "AbyssalRuins5_Trigger_Step4",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 6,
             "grid": {
@@ -792,7 +792,7 @@
         },
         {
             "script": "AbyssalRuins5_Trigger_Step5",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 6,
             "grid": {
@@ -806,7 +806,7 @@
         },
         {
             "script": "AbyssalRuins5_Trigger_Step7",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 6,
             "grid": {
@@ -820,7 +820,7 @@
         },
         {
             "script": "AbyssalRuins5_Trigger_Step8",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 6,
             "grid": {
@@ -834,7 +834,7 @@
         },
         {
             "script": "AbyssalRuins5_Trigger_Step9",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 6,
             "grid": {
@@ -848,7 +848,7 @@
         },
         {
             "script": "AbyssalRuins5_Trigger_Step12",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 6,
             "grid": {
@@ -862,7 +862,7 @@
         },
         {
             "script": "AbyssalRuins5_Trigger_Step13",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 6,
             "grid": {
@@ -876,7 +876,7 @@
         },
         {
             "script": "AbyssalRuins5_Trigger_Step16",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 6,
             "grid": {
@@ -918,7 +918,7 @@
         },
         {
             "script": "AbyssalRuins5_Trigger_Step18",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 6,
             "grid": {

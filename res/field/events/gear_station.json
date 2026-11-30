@@ -320,7 +320,7 @@
     "triggers": [
         {
             "script": "GearStation_Trigger_WarpToNimbasa",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 0,
             "rail": {

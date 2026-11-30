@@ -32,8 +32,8 @@ MistraltonCity_Init_Type3:
     VMHalt
 
 MistraltonCity_Init_Setup:
-    MemoryLinkCheckFlag 13, EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x400f
+    MemoryLinkCheckFlag 13, EVENT_WORK_LOCAL_0F
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_MISTRALTON_CITY_ARRIVED_FROM_UNDELLA
@@ -53,7 +53,7 @@ MistraltonCity_Init_Setup:
     ObjInitNPCGPosition 3, 1, 78, 0, 269
 
 L_00C9:
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_MISTRALTON_CITY_ARRIVED_FROM_UNDELLA
@@ -78,8 +78,8 @@ L_0116:
     VMHalt
 
 L_0122:
-    MemoryLinkCheckFlag 13, EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x400f
+    MemoryLinkCheckFlag 13, EVENT_WORK_LOCAL_0F
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_MISTRALTON_CITY_ARRIVED_FROM_UNDELLA
@@ -98,8 +98,8 @@ L_0165:
     VMReturn
 
 L_0167:
-    MemoryLinkCheckFlag 13, EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x400f
+    MemoryLinkCheckFlag 13, EVENT_WORK_LOCAL_0F
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_MISTRALTON_CITY_ARRIVED_FROM_UNDELLA

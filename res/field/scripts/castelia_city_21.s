@@ -9,7 +9,7 @@
 
 CasteliaCity21_Npc_ClerkNewOffice:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0041
@@ -36,7 +36,7 @@ L_0055:
 
 CasteliaCity21_Npc_PolicemanMissing:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_008A
@@ -63,7 +63,7 @@ L_009E:
 
 CasteliaCity21_Npc_ClerkScraggy:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00D3

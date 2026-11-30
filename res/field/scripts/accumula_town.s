@@ -64,7 +64,7 @@ L_0094:
     VMStackCmp CMP_OR
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_00FF
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00F9
@@ -86,7 +86,7 @@ L_00FF:
     VMStackCmp CMP_OR
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_0151
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_014B
@@ -108,7 +108,7 @@ L_0151:
     VMStackCmp CMP_OR
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_019D
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_019D

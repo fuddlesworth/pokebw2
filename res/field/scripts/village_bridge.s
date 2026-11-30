@@ -75,7 +75,7 @@ VillageBridge_Npc_Derleth:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_013D
-    VMStackPush EVENT_WORK_0x400a
+    VMStackPush EVENT_WORK_LOCAL_0A
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_011F
@@ -101,7 +101,7 @@ L_0137:
     VMJump L_018C
 
 L_013D:
-    VMStackPush EVENT_WORK_0x400a
+    VMStackPush EVENT_WORK_LOCAL_0A
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0174
@@ -112,7 +112,7 @@ L_013D:
     ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_DerlethWhatPiercingMind, 0, 0
     LastKeyWait
     ActorMessageClose
-    WorkSetConst EVENT_WORK_0x400a, 1
+    WorkSetConst EVENT_WORK_LOCAL_0A, 1
     VMJump L_018C
 
 L_0174:
@@ -136,7 +136,7 @@ VillageBridge_Npc_Aickman:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01FC
-    VMStackPush EVENT_WORK_0x400b
+    VMStackPush EVENT_WORK_LOCAL_0B
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01DE
@@ -162,7 +162,7 @@ L_01F6:
     VMJump L_024B
 
 L_01FC:
-    VMStackPush EVENT_WORK_0x400b
+    VMStackPush EVENT_WORK_LOCAL_0B
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0233
@@ -173,7 +173,7 @@ L_01FC:
     ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_AickmanKnowSoundDoesnt, 0, 0
     LastKeyWait
     ActorMessageClose
-    WorkSetConst EVENT_WORK_0x400b, 1
+    WorkSetConst EVENT_WORK_LOCAL_0B, 1
     VMJump L_024B
 
 L_0233:
@@ -197,7 +197,7 @@ VillageBridge_Npc_Russo:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02BB
-    VMStackPush EVENT_WORK_0x400c
+    VMStackPush EVENT_WORK_LOCAL_0C
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_029D
@@ -223,7 +223,7 @@ L_02B5:
     VMJump L_030A
 
 L_02BB:
-    VMStackPush EVENT_WORK_0x400c
+    VMStackPush EVENT_WORK_LOCAL_0C
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02F2
@@ -234,7 +234,7 @@ L_02BB:
     ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_RussoAhemAhemNow, 0, 0
     LastKeyWait
     ActorMessageClose
-    WorkSetConst EVENT_WORK_0x400c, 1
+    WorkSetConst EVENT_WORK_LOCAL_0C, 1
     VMJump L_030A
 
 L_02F2:
@@ -258,7 +258,7 @@ VillageBridge_Npc_Koontz:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_037A
-    VMStackPush EVENT_WORK_0x400d
+    VMStackPush EVENT_WORK_LOCAL_0D
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_035C
@@ -284,7 +284,7 @@ L_0374:
     VMJump L_03C9
 
 L_037A:
-    VMStackPush EVENT_WORK_0x400d
+    VMStackPush EVENT_WORK_LOCAL_0D
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03B1
@@ -295,7 +295,7 @@ L_037A:
     ParentActorMessage MSGFILE_SCRIPT, VillageBridge_Text_KoontzHuhLeavingAlready, 0, 0
     LastKeyWait
     ActorMessageClose
-    WorkSetConst EVENT_WORK_0x400d, 1
+    WorkSetConst EVENT_WORK_LOCAL_0D, 1
     VMJump L_03C9
 
 L_03B1:

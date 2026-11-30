@@ -17,14 +17,14 @@ PokemonLeague8_Init_Empty:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0037
-    WorkSetConst EVENT_WORK_0x400a, 555
+    WorkSetConst EVENT_WORK_LOCAL_0A, 555
 
 L_0037:
     VMHalt
 
 PokemonLeague8_Init_SetPosition:
     PlayCaitlinAmbience
-    VMStackPush EVENT_WORK_0x4001
+    VMStackPush EVENT_WORK_LOCAL_01
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_005A
@@ -42,7 +42,7 @@ L_0075:
 
 PokemonLeague8_Init_SetCamera:
     PlayCaitlinAmbience
-    VMStackPush EVENT_WORK_0x4001
+    VMStackPush EVENT_WORK_LOCAL_01
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_009A
@@ -67,7 +67,7 @@ PokemonLeague8_Npc_CaitlinBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0239
@@ -79,7 +79,7 @@ PokemonLeague8_Npc_CaitlinBattle:
     ActorMessage MSGFILE_SCRIPT, PokemonLeague8_Text_ItsWhoAppearedWhen, 0, 1, 0
     MessageWindowCloseAll
     FlagSet EVENT_FLAG_POKEMON_LEAGUE_BEAT_CAITLIN
-    WorkSetConst EVENT_WORK_0x400a, 555
+    WorkSetConst EVENT_WORK_LOCAL_0A, 555
     WorkSetConst 0x8020, 0
     GameGetDifficulty 0x8020
     VMStackPush 0x8020
@@ -176,7 +176,7 @@ L_0239:
     ActorMessage MSGFILE_SCRIPT, PokemonLeague8_Text_ItsWhoAppearedWhen_2, 0, 1, 0
     MessageWindowCloseAll
     FlagSet EVENT_FLAG_POKEMON_LEAGUE_BEAT_CAITLIN
-    WorkSetConst EVENT_WORK_0x400a, 555
+    WorkSetConst EVENT_WORK_LOCAL_0A, 555
     WorkSetConst 0x8021, 0
     GameGetDifficulty 0x8021
     VMStackPush 0x8021
@@ -272,7 +272,7 @@ PokemonLeague8_Trigger_CaitlinModels:
     PlayCaitlinModels34Or5 0
     SEPlay SEQ_SE_SW_CATTLEYA_01
     VMSleep 40
-    WorkSetConst EVENT_WORK_0x4000, 1
+    WorkSetConst EVENT_WORK_LOCAL_00, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -291,7 +291,7 @@ PokemonLeague8_Trigger_CaitlinRoomChange:
     VMSleep 30
     DropCaitlinActor 0, 15
     VMSleep 60
-    WorkSetConst EVENT_WORK_0x4001, 1
+    WorkSetConst EVENT_WORK_LOCAL_01, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

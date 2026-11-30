@@ -41,7 +41,7 @@ L_007A:
     VMStackPushConst 494
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00AC
-    WorkSetConst EVENT_WORK_0x400a, 1
+    WorkSetConst EVENT_WORK_LOCAL_0A, 1
 
 L_00AC:
     DebugPrint 0x8021
@@ -49,7 +49,7 @@ L_00AC:
     VMJump L_007A
 
 L_00BC:
-    VMStackPush EVENT_WORK_0x400a
+    VMStackPush EVENT_WORK_LOCAL_0A
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00DB
@@ -63,7 +63,7 @@ L_00DB:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0108
     WorkSetConst EVENT_WORK_LIBERTY_GARDEN_JUNIPER_VICTINI_STATE, 1
-    WorkSetConst EVENT_WORK_0x400a, 2
+    WorkSetConst EVENT_WORK_LOCAL_0A, 2
     VMJump L_012F
 
 L_0108:
@@ -73,7 +73,7 @@ L_0108:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_012F
     WorkSetConst EVENT_WORK_LIBERTY_GARDEN_JUNIPER_VICTINI_STATE, 1
-    WorkSetConst EVENT_WORK_0x400a, 3
+    WorkSetConst EVENT_WORK_LOCAL_0A, 3
 
 L_012F:
     VMHalt
@@ -90,7 +90,7 @@ LibertyGarden_Init_JuniperVictiniPokedex:
     BGMPlay SEQ_BGM_E_DOCTOR
     ActorCommandExec 251, LibertyGarden_Movement_JuniperVictiniPokedex_Npc251_2
     ActorCommandWait
-    WorkCmpConst EVENT_WORK_0x400a, 1
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 1
     VMJumpIf CMP_EQ, L_0182
     VMJump L_0194
 
@@ -100,7 +100,7 @@ L_0182:
     VMJump L_01DE
 
 L_0194:
-    WorkCmpConst EVENT_WORK_0x400a, 2
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 2
     VMJumpIf CMP_EQ, L_01A7
     VMJump L_01B9
 
@@ -110,7 +110,7 @@ L_01A7:
     VMJump L_01DE
 
 L_01B9:
-    WorkCmpConst EVENT_WORK_0x400a, 3
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 3
     VMJumpIf CMP_EQ, L_01CC
     VMJump L_01DE
 
@@ -270,7 +270,7 @@ L_038D:
     VMStackPushConst 494
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03BF
-    WorkSetConst EVENT_WORK_0x400f, 1
+    WorkSetConst EVENT_WORK_LOCAL_0F, 1
 
 L_03BF:
     DebugPrint 0x8021
@@ -278,7 +278,7 @@ L_03BF:
     VMJump L_038D
 
 L_03CF:
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03FC

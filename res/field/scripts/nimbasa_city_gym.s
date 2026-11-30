@@ -156,11 +156,11 @@ NimbasaCityGym_Npc_ElesaBattle:
     VMJump L_02EC
 
 L_0269:
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02DE
-    VMStackPush EVENT_WORK_0x4001
+    VMStackPush EVENT_WORK_LOCAL_01
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02A3
@@ -1194,7 +1194,7 @@ L_11A5:
     ActorMessageClose
     GymElecSetStage 0
     WorkSetConst EVENT_WORK_NIMBASA_CITY_GYM_WALK_TO_STAGE_STATE, 2
-    WorkSetConst EVENT_WORK_0x4001, 1
+    WorkSetConst EVENT_WORK_LOCAL_01, 1
     WorkSetConst 0x8029, 0
     WorkSetConst 0x8028, 0
     VMReturn

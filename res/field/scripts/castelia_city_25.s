@@ -113,8 +113,8 @@ CasteliaCity25_Npc_NurseryAideMassage:
     MEWait
     FadeEx 3, 16, 0, 2
     FadeExWait
-    Random EVENT_WORK_0x400a, 100
-    VMStackPush EVENT_WORK_0x400a
+    Random EVENT_WORK_LOCAL_0A, 100
+    VMStackPush EVENT_WORK_LOCAL_0A
     VMStackPushConst 5
     VMStackCmp CMP_LE
     VMJumpIf CMP_STACK, L_01CA
@@ -126,7 +126,7 @@ CasteliaCity25_Npc_NurseryAideMassage:
     VMJump L_0213
 
 L_01CA:
-    VMStackPush EVENT_WORK_0x400a
+    VMStackPush EVENT_WORK_LOCAL_0A
     VMStackPushConst 25
     VMStackCmp CMP_LE
     VMJumpIf CMP_STACK, L_01FB

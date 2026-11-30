@@ -212,7 +212,7 @@ CasteliaCity30_Npc_SchoolKidGiveEevee:
     FlagSet EVENT_FLAG_RECEIVED_EEVEE_CASTELIA_CITY_30
 
 L_02C5:
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0414
@@ -220,7 +220,7 @@ L_02C5:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_031E
-    VMStackPush EVENT_WORK_0x400a
+    VMStackPush EVENT_WORK_LOCAL_0A
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0312
@@ -287,7 +287,7 @@ L_03DE:
     LastKeyWait
     MessageWindowCloseAll
     FlagSet EVENT_FLAG_CASTELIA_CITY_30_RECEIVED_EEVEE
-    WorkSetConst EVENT_WORK_0x400a, 1
+    WorkSetConst EVENT_WORK_LOCAL_0A, 1
 
 L_03F6:
     VMJump L_040E

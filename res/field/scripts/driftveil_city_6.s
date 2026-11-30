@@ -24,9 +24,9 @@
     WorkSetConst 0x8022, 0
 
 DriftveilCity6_Init_Setup:
-    MemoryLinkCheckFlag 0, EVENT_WORK_0x400f
-    DebugPrint EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x400f
+    MemoryLinkCheckFlag 0, EVENT_WORK_LOCAL_0F
+    DebugPrint EVENT_WORK_LOCAL_0F
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_DRIFTVEIL_CITY_FADE_IN_SCENE
@@ -407,8 +407,8 @@ L_0625:
 
 L_0650:
     ActorCommandWait
-    MemoryLinkCheckFlag 0, EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x400f
+    MemoryLinkCheckFlag 0, EVENT_WORK_LOCAL_0F
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 1
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_067D
@@ -448,7 +448,7 @@ DriftveilCity6_Movement_RoodApology_Npc251_1:
 
 DriftveilCity6_Npc_SageA:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_071B
@@ -475,7 +475,7 @@ L_072F:
 
 DriftveilCity6_Npc_SageB:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0764
@@ -689,7 +689,7 @@ L_097A:
     // "[f000]Ā\u0001\u0001: Here I come![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, DriftveilCity6_Text_HereCome, 0, 0
     MessageWindowCloseAll
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_09A7
@@ -697,7 +697,7 @@ L_097A:
     VMJump L_09D0
 
 L_09A7:
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_09C8

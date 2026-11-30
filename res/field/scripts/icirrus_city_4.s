@@ -14,18 +14,18 @@ IcirrusCity4_Init_Daily:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0039
-    WorkSetConst EVENT_WORK_0x4000, 1
+    WorkSetConst EVENT_WORK_LOCAL_00, 1
     VMJump L_003F
 
 L_0039:
-    WorkSetConst EVENT_WORK_0x4000, 0
+    WorkSetConst EVENT_WORK_LOCAL_00, 0
 
 L_003F:
     FlagSet EVENT_FLAG_DAILY_0x0ac5
     VMHalt
 
 IcirrusCity4_Init_Position:
-    VMStackPush EVENT_WORK_0x4000
+    VMStackPush EVENT_WORK_LOCAL_00
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00AC
@@ -51,9 +51,9 @@ IcirrusCity4_Init_TvShow:
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8027, 0
-    WorkSetConst EVENT_WORK_0x4000, 0
+    WorkSetConst EVENT_WORK_LOCAL_00, 0
     WorkSetConst 0x8028, 0
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00FF

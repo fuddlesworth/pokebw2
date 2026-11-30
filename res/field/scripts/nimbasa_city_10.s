@@ -54,7 +54,7 @@ L_0099:
     FlagReset EVENT_FLAG_NIMBASA_CITY_HIDE_STADIUM_BACKERS_A
 
 L_00CA:
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00ED
@@ -90,7 +90,7 @@ L_0142:
     StadiumSetupActorsDouble 21, 3, 12, 3
 
 L_017D:
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01CA

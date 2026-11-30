@@ -400,10 +400,10 @@ PlasmaFrigate10_Trigger_WarpPad6:
 
 PlasmaFrigate10_Trigger_SwitchA:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x4000, 1
-    WorkSetConst EVENT_WORK_0x4001, 0
-    WorkSetConst EVENT_WORK_0x4002, 0
-    WorkSetConst EVENT_WORK_0x4003, 0
+    WorkSetConst EVENT_WORK_LOCAL_00, 1
+    WorkSetConst EVENT_WORK_LOCAL_01, 0
+    WorkSetConst EVENT_WORK_LOCAL_02, 0
+    WorkSetConst EVENT_WORK_LOCAL_03, 0
     PressSwitch 0
     FinishAllEvents
     ActorsUnpauseAll
@@ -411,10 +411,10 @@ PlasmaFrigate10_Trigger_SwitchA:
 
 PlasmaFrigate10_Trigger_SwitchB:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x4001, 1
-    WorkSetConst EVENT_WORK_0x4000, 0
-    WorkSetConst EVENT_WORK_0x4002, 0
-    WorkSetConst EVENT_WORK_0x4003, 0
+    WorkSetConst EVENT_WORK_LOCAL_01, 1
+    WorkSetConst EVENT_WORK_LOCAL_00, 0
+    WorkSetConst EVENT_WORK_LOCAL_02, 0
+    WorkSetConst EVENT_WORK_LOCAL_03, 0
     PressSwitch 1
     FinishAllEvents
     ActorsUnpauseAll
@@ -422,10 +422,10 @@ PlasmaFrigate10_Trigger_SwitchB:
 
 PlasmaFrigate10_Trigger_SwitchC:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x4002, 1
-    WorkSetConst EVENT_WORK_0x4000, 0
-    WorkSetConst EVENT_WORK_0x4001, 0
-    WorkSetConst EVENT_WORK_0x4003, 0
+    WorkSetConst EVENT_WORK_LOCAL_02, 1
+    WorkSetConst EVENT_WORK_LOCAL_00, 0
+    WorkSetConst EVENT_WORK_LOCAL_01, 0
+    WorkSetConst EVENT_WORK_LOCAL_03, 0
     PressSwitch 2
     FinishAllEvents
     ActorsUnpauseAll
@@ -433,10 +433,10 @@ PlasmaFrigate10_Trigger_SwitchC:
 
 PlasmaFrigate10_Trigger_SwitchD:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x4003, 1
-    WorkSetConst EVENT_WORK_0x4000, 0
-    WorkSetConst EVENT_WORK_0x4001, 0
-    WorkSetConst EVENT_WORK_0x4002, 0
+    WorkSetConst EVENT_WORK_LOCAL_03, 1
+    WorkSetConst EVENT_WORK_LOCAL_00, 0
+    WorkSetConst EVENT_WORK_LOCAL_01, 0
+    WorkSetConst EVENT_WORK_LOCAL_02, 0
     PressSwitch 3
     FinishAllEvents
     ActorsUnpauseAll
@@ -460,8 +460,8 @@ L_05AF:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0670
-    GetPasswordIndex EVENT_WORK_0x400a
-    DebugPrint EVENT_WORK_0x400a
+    GetPasswordIndex EVENT_WORK_LOCAL_0A
+    DebugPrint EVENT_WORK_LOCAL_0A
     SEPlay SEQ_SE_SW_PLAZMASHIP_01
     SEWait
     // "There is a device...\nIt seems to be for entering a password.[f000]븁\u0000\nWill you enter a password?"

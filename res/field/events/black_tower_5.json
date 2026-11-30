@@ -6,7 +6,7 @@
     "triggers": [
         {
             "script": "BlackTower_Global_ChangeRoom3",
-            "var": "EVENT_WORK_0x4000",
+            "var": "EVENT_WORK_LOCAL_00",
             "value": 0,
             "type": 3,
             "grid": {
@@ -20,7 +20,7 @@
         },
         {
             "script": "BlackTower_Global_ChangeRoom4",
-            "var": "EVENT_WORK_0x4000",
+            "var": "EVENT_WORK_LOCAL_00",
             "value": 0,
             "type": 4,
             "grid": {
@@ -34,7 +34,7 @@
         },
         {
             "script": "BlackTower_Global_ChangeRoom2",
-            "var": "EVENT_WORK_0x4000",
+            "var": "EVENT_WORK_LOCAL_00",
             "value": 0,
             "type": 2,
             "grid": {
@@ -48,7 +48,7 @@
         },
         {
             "script": "BlackTower_Global_ChangeRoom1",
-            "var": "EVENT_WORK_0x4000",
+            "var": "EVENT_WORK_LOCAL_00",
             "value": 0,
             "type": 1,
             "grid": {

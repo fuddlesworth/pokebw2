@@ -22,7 +22,7 @@ L_0033:
 
 TwistMountain5_Npc_ItemFinder:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_006A
@@ -35,7 +35,7 @@ TwistMountain5_Npc_ItemFinder:
     VMJump L_024B
 
 L_006A:
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPushFlag EVENT_FLAG_DAILY_TWIST_MOUNTAIN_5_ITEM_FINDER
@@ -48,8 +48,8 @@ L_006A:
     // "If you look for something in an empty\nplace like this, you can discover things![f000]븁\u0000\nLike this Fossil I just found! Take this![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, TwistMountain5_Text_IfLookSomethingEmpty_2, 2, 0, 0
     ActorMessageClose
-    Random EVENT_WORK_0x400f, 7
-    VMStackPush EVENT_WORK_0x400f
+    Random EVENT_WORK_LOCAL_0F, 7
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00E0
@@ -63,7 +63,7 @@ L_006A:
     VMJump L_021D
 
 L_00E0:
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0119
@@ -77,7 +77,7 @@ L_00E0:
     VMJump L_021D
 
 L_0119:
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0152
@@ -91,7 +91,7 @@ L_0119:
     VMJump L_021D
 
 L_0152:
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_018B
@@ -105,7 +105,7 @@ L_0152:
     VMJump L_021D
 
 L_018B:
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01C4
@@ -119,7 +119,7 @@ L_018B:
     VMJump L_021D
 
 L_01C4:
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 5
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01FD

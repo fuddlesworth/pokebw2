@@ -136,7 +136,7 @@
     "triggers": [
         {
             "script": "NimbasaCity17_Trigger_CoasterSwitch1",
-            "var": "EVENT_WORK_0x400b",
+            "var": "EVENT_WORK_LOCAL_0B",
             "value": 0,
             "type": 0,
             "grid": {
@@ -150,7 +150,7 @@
         },
         {
             "script": "NimbasaCity17_Trigger_CoasterSwitch2",
-            "var": "EVENT_WORK_0x400c",
+            "var": "EVENT_WORK_LOCAL_0C",
             "value": 0,
             "type": 0,
             "grid": {
@@ -164,7 +164,7 @@
         },
         {
             "script": "NimbasaCity17_Trigger_CoasterSwitch3",
-            "var": "EVENT_WORK_0x400d",
+            "var": "EVENT_WORK_LOCAL_0D",
             "value": 0,
             "type": 0,
             "grid": {
@@ -178,7 +178,7 @@
         },
         {
             "script": "NimbasaCity17_Trigger_CoasterSwitch4",
-            "var": "EVENT_WORK_0x400e",
+            "var": "EVENT_WORK_LOCAL_0E",
             "value": 0,
             "type": 0,
             "grid": {

@@ -41,7 +41,7 @@
     "triggers": [
         {
             "script": "PokemonLeague9_Trigger_ChampionEntrance",
-            "var": "EVENT_WORK_0x4000",
+            "var": "EVENT_WORK_LOCAL_00",
             "value": 0,
             "type": 0,
             "rail": {
@@ -55,7 +55,7 @@
         },
         {
             "script": "PokemonLeague9_Trigger_ChampionEntrance",
-            "var": "EVENT_WORK_0x4000",
+            "var": "EVENT_WORK_LOCAL_00",
             "value": 0,
             "type": 0,
             "rail": {
@@ -69,7 +69,7 @@
         },
         {
             "script": "PokemonLeague9_Trigger_ChampionEntrance",
-            "var": "EVENT_WORK_0x4000",
+            "var": "EVENT_WORK_LOCAL_00",
             "value": 0,
             "type": 0,
             "rail": {
@@ -83,7 +83,7 @@
         },
         {
             "script": "PokemonLeague9_Trigger_ChampionEntrance",
-            "var": "EVENT_WORK_0x4000",
+            "var": "EVENT_WORK_LOCAL_00",
             "value": 0,
             "type": 0,
             "grid": {
@@ -97,7 +97,7 @@
         },
         {
             "script": "PokemonLeague9_Trigger_ChampionEntrance",
-            "var": "EVENT_WORK_0x4000",
+            "var": "EVENT_WORK_LOCAL_00",
             "value": 0,
             "type": 0,
             "grid": {
@@ -111,7 +111,7 @@
         },
         {
             "script": "PokemonLeague9_Trigger_ChampionEntrance",
-            "var": "EVENT_WORK_0x4000",
+            "var": "EVENT_WORK_LOCAL_00",
             "value": 0,
             "type": 0,
             "grid": {

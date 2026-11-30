@@ -659,7 +659,7 @@
         },
         {
             "script": "HumilauCity_Trigger_FaceBoard",
-            "var": "EVENT_WORK_0x4000",
+            "var": "EVENT_WORK_LOCAL_00",
             "value": 0,
             "type": 0,
             "grid": {
@@ -673,7 +673,7 @@
         },
         {
             "script": "HumilauCity_Trigger_FaceBoard",
-            "var": "EVENT_WORK_0x4000",
+            "var": "EVENT_WORK_LOCAL_00",
             "value": 0,
             "type": 0,
             "grid": {

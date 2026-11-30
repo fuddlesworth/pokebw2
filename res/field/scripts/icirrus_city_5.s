@@ -32,7 +32,7 @@ IcirrusCity5_Npc_Ranger:
 
 IcirrusCity5_Npc_AceTrainerMusic:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x4000
+    VMStackPush EVENT_WORK_LOCAL_00
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00BA
@@ -49,7 +49,7 @@ IcirrusCity5_Npc_AceTrainerMusic:
     ParentActorMessage MSGFILE_SCRIPT, IcirrusCity5_Text_WellShucksHaveGood, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x4000, 1
+    WorkSetConst EVENT_WORK_LOCAL_00, 1
     BGMPlay SEQ_BGM_R_F
     FlagSet EVENT_FLAG_0x09ff
     BGMAmbienceResume

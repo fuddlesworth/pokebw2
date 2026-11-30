@@ -21,7 +21,7 @@
     "triggers": [
         {
             "script": "AbyssalRuins3_Trigger_Dive",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 0,
             "rail": {

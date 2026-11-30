@@ -511,13 +511,13 @@ AnvilleTown_Npc_BackpackerTradeItems:
     WordSetNumber 1, 0x8024, 2
     WordSetItemNameEx 2, 0x8021, 0x8023, 0
     WordSetNumber 3, 0x8023, 2
-    VMStackPush EVENT_WORK_0x400b
+    VMStackPush EVENT_WORK_LOCAL_0B
     VMStackPushConst 111
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0774
     // "Ah... I'm in trouble.[f000]븁\u0000\nI was so engrossed in my trip that I ran\nout of [f000]ĉ\u0001\u0000.[f000]븁\u0000\nLet me see...\nWill you trade your [f000]ȁ\u0001\u0001 [f000]ĉ\u0001\u0000[f000]븀\u0000\nfor my [f000]ȁ\u0001\u0003 [f000]ĉ\u0001\u0002?"
     ParentActorMessage MSGFILE_SCRIPT, AnvilleTown_Text_AhImTroubleEngrossed, 0, 0
-    WorkSetConst EVENT_WORK_0x400b, 111
+    WorkSetConst EVENT_WORK_LOCAL_0B, 111
     VMJump L_077E
 
 L_0774:
@@ -628,13 +628,13 @@ AnvilleTown_Npc_ClerkTradeItems:
     WordSetNumber 1, 0x8024, 2
     WordSetItemNameEx 2, 0x8021, 0x8023, 0
     WordSetNumber 3, 0x8023, 2
-    VMStackPush EVENT_WORK_0x400c
+    VMStackPush EVENT_WORK_LOCAL_0C
     VMStackPushConst 111
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_092B
     // "I am a [f000]ĉ\u0001\u0000 collector![f000]븁\u0000\nYou, over there! Let's have a\nbusinesslike exchange.[f000]븁\u0000\nWill you trade your [f000]ȁ\u0001\u0001 [f000]ĉ\u0001\u0000 for\nmy [f000]ȁ\u0001\u0003 [f000]ĉ\u0001\u0002?"
     ParentActorMessage MSGFILE_SCRIPT, AnvilleTown_Text_AmCollectorOverThere, 0, 0
-    WorkSetConst EVENT_WORK_0x400c, 111
+    WorkSetConst EVENT_WORK_LOCAL_0C, 111
     VMJump L_0935
 
 L_092B:
@@ -708,13 +708,13 @@ AnvilleTown_Npc_AceTrainerTradeItems:
     WordSetNumber 1, 0x8024, 2
     WordSetItemNameEx 2, 0x8021, 0x8023, 0
     WordSetNumber 3, 0x8023, 2
-    VMStackPush EVENT_WORK_0x400d
+    VMStackPush EVENT_WORK_LOCAL_0D
     VMStackPushConst 111
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0A58
     // "With that face, I bet you have\nsomething I want.[f000]븁\u0000\nWill you trade your [f000]ȁ\u0001\u0001 [f000]ĉ\u0001\u0000 for\nmy [f000]ȁ\u0001\u0003 [f000]ĉ\u0001\u0002?"
     ParentActorMessage MSGFILE_SCRIPT, AnvilleTown_Text_FaceBetHaveSomething, 0, 0
-    WorkSetConst EVENT_WORK_0x400d, 111
+    WorkSetConst EVENT_WORK_LOCAL_0D, 111
     VMJump L_0A62
 
 L_0A58:

@@ -376,7 +376,7 @@ L_0538:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_059D
-    WorkSetConst EVENT_WORK_0x4030, 0
+    WorkSetConst EVENT_WORK_STARTER, 0
     SurveyWriteOwnAnswer 8, 3
     WorkSetConst 0x8025, 495
     WordSetPokemonSpecies 1, 495
@@ -388,7 +388,7 @@ L_059D:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_05D2
-    WorkSetConst EVENT_WORK_0x4030, 1
+    WorkSetConst EVENT_WORK_STARTER, 1
     SurveyWriteOwnAnswer 8, 1
     WorkSetConst 0x8025, 498
     WordSetPokemonSpecies 1, 498
@@ -396,7 +396,7 @@ L_059D:
     VMJump L_05EE
 
 L_05D2:
-    WorkSetConst EVENT_WORK_0x4030, 2
+    WorkSetConst EVENT_WORK_STARTER, 2
     SurveyWriteOwnAnswer 8, 2
     WorkSetConst 0x8025, 501
     WordSetPokemonSpecies 1, 501
@@ -411,7 +411,7 @@ L_05EE:
     MessageWaitAdvance
     SystemMessageClose
     PokemonPartyAdd 0x8010, 0x8025, 0, 5
-    FlagSet EVENT_FLAG_0x0961
+    FlagSet EVENT_FLAG_FIELD_MENU_HAS_POKEMON
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8024, 0
     // "Bianca: Oh, wow! You and [f000]ā\u0001\u0002\nare a perfect match![f000]븁\u0000\nBy the way, would you like to give\na nickname to the Pokémon you chose?"
@@ -436,7 +436,7 @@ L_0658:
     // "Bianca: Now you've got your Pokémon,\nso I'll give you this, too--a Pokédex![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_BiancaNowYouveGot, 2, 1, 0
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0962
+    FlagSet EVENT_FLAG_FIELD_MENU_HAS_POKEDEX
     MEPlay SEQ_ME_KEYITEM
     TrainerCardGetSex 0x8010
     VMStackPush 0x8010
@@ -538,7 +538,7 @@ AspertiaCity_Npc_CherenBianca:
 
 AspertiaCity_Npc_MomBonVoyage:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_07D8
@@ -546,7 +546,7 @@ AspertiaCity_Npc_MomBonVoyage:
     VMJump L_07FB
 
 L_07D8:
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_07F6
@@ -764,7 +764,7 @@ AspertiaCity_Trigger_BiancaBattle:
 
 L_0B1A:
     WordSetLoadRivalName 1
-    WorkCmpConst EVENT_WORK_0x4030, 0
+    WorkCmpConst EVENT_WORK_STARTER, 0
     VMJumpIf CMP_EQ, L_0B30
     VMJump L_0B3B
 
@@ -773,7 +773,7 @@ L_0B30:
     VMJump L_0B77
 
 L_0B3B:
-    WorkCmpConst EVENT_WORK_0x4030, 1
+    WorkCmpConst EVENT_WORK_STARTER, 1
     VMJumpIf CMP_EQ, L_0B4E
     VMJump L_0B59
 
@@ -782,7 +782,7 @@ L_0B4E:
     VMJump L_0B77
 
 L_0B59:
-    WorkCmpConst EVENT_WORK_0x4030, 2
+    WorkCmpConst EVENT_WORK_STARTER, 2
     VMJumpIf CMP_EQ, L_0B6C
     VMJump L_0B77
 
@@ -797,7 +797,7 @@ L_0B77:
     // "[f000]Ā\u0001\u0001: Let's see how good\na Trainer you are![f000]븁\u0000\nI'll use my [f000]ā\u0001\u0003\nthat I raised from an Egg![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_LetsSeeHowGood, 0, 0, 0
     MessageWindowCloseAll
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0BB8
@@ -805,7 +805,7 @@ L_0B77:
     VMJump L_0BE1
 
 L_0BB8:
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0BD9
@@ -984,7 +984,7 @@ AspertiaCity_Movement_BiancaBattle_Npc2_2:
 
 AspertiaCity_Init_RunningShoesFromMom:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0EB8
@@ -992,7 +992,7 @@ AspertiaCity_Init_RunningShoesFromMom:
     VMJump L_0EDB
 
 L_0EB8:
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0ED6
@@ -1079,7 +1079,7 @@ L_0EDB:
     ActorCommandExec 255, AspertiaCity_Movement_BiancaCGear_Npc2_2
     ActorCommandExec 3, AspertiaCity_Movement_BiancaOutlook_Npc0
     ActorCommandWait
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1077
@@ -1087,7 +1087,7 @@ L_0EDB:
     VMJump L_109A
 
 L_1077:
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1095

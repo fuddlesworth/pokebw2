@@ -16,7 +16,7 @@
 
 PokemonLeague9_Trigger_ChampionEntrance:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x4001
+    VMStackPush EVENT_WORK_LOCAL_01
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0093
@@ -35,7 +35,7 @@ PokemonLeague9_Trigger_ChampionEntrance:
     ActorMessage MSGFILE_SCRIPT, PokemonLeague9_Text_IveBeenWaiting, 0, 1, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x4001, 1
+    WorkSetConst EVENT_WORK_LOCAL_01, 1
     VMJump L_00A1
 
 L_0093:
@@ -95,7 +95,7 @@ L_013E:
     ActorCommandWait
     VMSleep 30
     SetChampionRoomOpen
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01FF

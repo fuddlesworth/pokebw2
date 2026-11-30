@@ -20,7 +20,7 @@ CasteliaCity19_Npc_ScientistDirector:
     PokemonDexIsComplete 0x8021, 1
     DebugPrint 0x8020
     DebugPrint 0x8021
-    VMStackPush EVENT_WORK_0x400a
+    VMStackPush EVENT_WORK_LOCAL_0A
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0075
@@ -60,7 +60,7 @@ L_0075:
     MedalGive 44
     FlagReset EVENT_FLAG_ASPERTIA_CITY_2_HIDE_UNOVA_DEX_AWARD_PASSERBY
     FlagSet EVENT_FLAG_CASTELIA_CITY_19_TALKED_TO_DIRECTOR_A
-    WorkSetConst EVENT_WORK_0x400a, 1
+    WorkSetConst EVENT_WORK_LOCAL_0A, 1
     VMJump L_00F9
 
 L_00E5:
@@ -102,7 +102,7 @@ L_00FF:
     MedalGive 45
     FlagReset EVENT_FLAG_ASPERTIA_CITY_2_HIDE_NATIONAL_DEX_AWARD_PASSERBY
     FlagSet EVENT_FLAG_CASTELIA_CITY_19_TALKED_TO_DIRECTOR_B
-    WorkSetConst EVENT_WORK_0x400a, 1
+    WorkSetConst EVENT_WORK_LOCAL_0A, 1
     VMJump L_0183
 
 L_016F:
@@ -155,7 +155,7 @@ CasteliaCity19_Npc_PersonDesigner:
 
 CasteliaCity19_Npc_DeveloperMorimoto:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_028A
@@ -250,7 +250,7 @@ L_031E:
 
 CasteliaCity19_Npc_DeveloperNishino:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03D3

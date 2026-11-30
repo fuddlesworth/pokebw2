@@ -41,7 +41,7 @@ Route5_Init_Cheren:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00C9
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00C9
@@ -57,8 +57,8 @@ L_00C9:
     VMHalt
 
 L_00D7:
-    MemoryLinkCheckFlag 0, EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x400f
+    MemoryLinkCheckFlag 0, EVENT_WORK_LOCAL_0F
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00F4
@@ -68,8 +68,8 @@ L_00F4:
     VMReturn
 
 L_00F6:
-    MemoryLinkCheckFlag 0, EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x400f
+    MemoryLinkCheckFlag 0, EVENT_WORK_LOCAL_0F
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_012A
@@ -1307,8 +1307,8 @@ L_1265:
     CallTrainerLose
 
 L_1267:
-    MusicalIsPropOwned 84, EVENT_WORK_0x4001
-    VMStackPush EVENT_WORK_0x4001
+    MusicalIsPropOwned 84, EVENT_WORK_LOCAL_01
+    VMStackPush EVENT_WORK_LOCAL_01
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_12B0

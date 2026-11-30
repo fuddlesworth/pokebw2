@@ -540,33 +540,33 @@ static void GymOpelucid_SetWork(EventWork *eventWork, u16 workId, u16 value) {
 
 // Sets the four variables that say which of the statue's parts the scripts must open, for a stage
 static void GymOpelucid_SetVarsOfStage(int stage, EventWork *eventWork) {
-    GymOpelucid_SetWork(eventWork, EVENT_WORK_0x4000, 0);
-    GymOpelucid_SetWork(eventWork, EVENT_WORK_0x4001, 0);
-    GymOpelucid_SetWork(eventWork, EVENT_WORK_0x4002, 0);
-    GymOpelucid_SetWork(eventWork, EVENT_WORK_0x4003, 0);
+    GymOpelucid_SetWork(eventWork, EVENT_WORK_LOCAL_00, 0);
+    GymOpelucid_SetWork(eventWork, EVENT_WORK_LOCAL_01, 0);
+    GymOpelucid_SetWork(eventWork, EVENT_WORK_LOCAL_02, 0);
+    GymOpelucid_SetWork(eventWork, EVENT_WORK_LOCAL_03, 0);
     if (stage == STAGE_OPEN_0123) {
-        GymOpelucid_SetWork(eventWork, EVENT_WORK_0x4000, 1);
-        GymOpelucid_SetWork(eventWork, EVENT_WORK_0x4001, 1);
-        GymOpelucid_SetWork(eventWork, EVENT_WORK_0x4002, 1);
-        GymOpelucid_SetWork(eventWork, EVENT_WORK_0x4003, 1);
+        GymOpelucid_SetWork(eventWork, EVENT_WORK_LOCAL_00, 1);
+        GymOpelucid_SetWork(eventWork, EVENT_WORK_LOCAL_01, 1);
+        GymOpelucid_SetWork(eventWork, EVENT_WORK_LOCAL_02, 1);
+        GymOpelucid_SetWork(eventWork, EVENT_WORK_LOCAL_03, 1);
     } else if (stage == STAGE_OPEN_123) {
-        GymOpelucid_SetWork(eventWork, EVENT_WORK_0x4001, 1);
-        GymOpelucid_SetWork(eventWork, EVENT_WORK_0x4002, 1);
-        GymOpelucid_SetWork(eventWork, EVENT_WORK_0x4003, 1);
+        GymOpelucid_SetWork(eventWork, EVENT_WORK_LOCAL_01, 1);
+        GymOpelucid_SetWork(eventWork, EVENT_WORK_LOCAL_02, 1);
+        GymOpelucid_SetWork(eventWork, EVENT_WORK_LOCAL_03, 1);
     } else if (stage == STAGE_OPEN_01) {
-        GymOpelucid_SetWork(eventWork, EVENT_WORK_0x4000, 1);
-        GymOpelucid_SetWork(eventWork, EVENT_WORK_0x4001, 1);
+        GymOpelucid_SetWork(eventWork, EVENT_WORK_LOCAL_00, 1);
+        GymOpelucid_SetWork(eventWork, EVENT_WORK_LOCAL_01, 1);
     } else if (stage == STAGE_OPEN_23) {
-        GymOpelucid_SetWork(eventWork, EVENT_WORK_0x4002, 1);
-        GymOpelucid_SetWork(eventWork, EVENT_WORK_0x4003, 1);
+        GymOpelucid_SetWork(eventWork, EVENT_WORK_LOCAL_02, 1);
+        GymOpelucid_SetWork(eventWork, EVENT_WORK_LOCAL_03, 1);
     } else if (stage == STAGE_OPEN_2) {
-        GymOpelucid_SetWork(eventWork, EVENT_WORK_0x4002, 1);
+        GymOpelucid_SetWork(eventWork, EVENT_WORK_LOCAL_02, 1);
     } else if (stage == STAGE_OPEN_3) {
-        GymOpelucid_SetWork(eventWork, EVENT_WORK_0x4003, 1);
+        GymOpelucid_SetWork(eventWork, EVENT_WORK_LOCAL_03, 1);
     } else if (stage == STAGE_OPEN_1) {
-        GymOpelucid_SetWork(eventWork, EVENT_WORK_0x4001, 1);
+        GymOpelucid_SetWork(eventWork, EVENT_WORK_LOCAL_01, 1);
     } else if (stage == STAGE_OPEN_0) {
-        GymOpelucid_SetWork(eventWork, EVENT_WORK_0x4000, 1);
+        GymOpelucid_SetWork(eventWork, EVENT_WORK_LOCAL_00, 1);
     }
 }
 

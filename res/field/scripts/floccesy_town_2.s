@@ -58,7 +58,7 @@ FloccesyTown2_Init_AlderLesson:
     // "I'll show you what's\ncool about my Pokémon![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyTown2_Text_IllShowWhatsCool, 1, 0, 0
     MessageWindowCloseAll
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_011B
@@ -66,7 +66,7 @@ FloccesyTown2_Init_AlderLesson:
     VMJump L_0144
 
 L_011B:
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_013C
@@ -103,7 +103,7 @@ L_0144:
     // "Girl: Some Pokémon battles are\ndecided by type matchups![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyTown2_Text_GirlSomePokemonBattles, 0, 0, 0
     MessageWindowCloseAll
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01EA
@@ -111,7 +111,7 @@ L_0144:
     VMJump L_0213
 
 L_01EA:
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_020B
@@ -205,7 +205,7 @@ FloccesyTown2_Movement_AlderLesson_SchoolKidF:
 FloccesyTown2_Npc_Alder:
     ActorsPauseAll
     KeyInfoGetMyCityProgress 0x8023
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03C8
@@ -297,8 +297,8 @@ L_044C:
 L_0452:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    WorldTournamentIsTrainerBeaten 19, EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x400f
+    WorldTournamentIsTrainerBeaten 19, EVENT_WORK_LOCAL_0F
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0483

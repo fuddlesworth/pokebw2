@@ -16,8 +16,8 @@ PcAccess_Global_UsePc:
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     FlagGet EVENT_FLAG_RECEIVED_EEVEE_CASTELIA_CITY_30, 0x8025
-    FlagGet EVENT_FLAG_0x0962, 0x8026
-    FlagGet EVENT_FLAG_0x0960, 0x8022
+    FlagGet EVENT_FLAG_FIELD_MENU_HAS_POKEDEX, 0x8026
+    FlagGet EVENT_FLAG_GAME_CLEARED, 0x8022
     HOFCheckIntegrity 0x8023
     PokecenPCOpen
     WordSetPlayerName 0
@@ -163,7 +163,7 @@ L_0242:
     WorkSetConst 0x8029, 0
     WorkSetConst 0x802a, 0
     WorkSetConst 0x802b, 0
-    FlagGet EVENT_FLAG_0x0960, 0x802a
+    FlagGet EVENT_FLAG_GAME_CLEARED, 0x802a
     FlagGet EVENT_FLAG_0x00f9, 0x802b
     SEPlay SEQ_SE_PC_LOGIN
     // "The Pokémon Storage System\nwas accessed.[f000]븁\u0000"

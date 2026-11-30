@@ -81,9 +81,9 @@ PokestarStudios4_Npc_BackpackerM:
     WorkSetConst 0x8022, 5
     WorkSetConst 0x8025, 6
     WorkSetConst 0x8026, 7
-    WorkGet 0x8029, EVENT_WORK_0x4005
+    WorkGet 0x8029, EVENT_WORK_LOCAL_05
     VMCall L_0686
-    WorkGet EVENT_WORK_0x4005, 0x8029
+    WorkGet EVENT_WORK_LOCAL_05, 0x8029
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -127,9 +127,9 @@ PokestarStudios4_Npc_Guitarist:
     WorkSetConst 0x8022, 23
     WorkSetConst 0x8025, 24
     WorkSetConst 0x8026, 25
-    WorkGet 0x8029, EVENT_WORK_0x4006
+    WorkGet 0x8029, EVENT_WORK_LOCAL_06
     VMCall L_0686
-    WorkGet EVENT_WORK_0x4006, 0x8029
+    WorkGet EVENT_WORK_LOCAL_06, 0x8029
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -143,9 +143,9 @@ PokestarStudios4_Npc_Policeman:
     WorkSetConst 0x8022, 29
     WorkSetConst 0x8025, 30
     WorkSetConst 0x8026, 31
-    WorkGet 0x8029, EVENT_WORK_0x4007
+    WorkGet 0x8029, EVENT_WORK_LOCAL_07
     VMCall L_0686
-    WorkGet EVENT_WORK_0x4007, 0x8029
+    WorkGet EVENT_WORK_LOCAL_07, 0x8029
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -174,9 +174,9 @@ PokestarStudios4_Npc_PreschoolerM:
     WorkSetConst 0x8022, 41
     WorkSetConst 0x8025, 42
     WorkSetConst 0x8026, 43
-    WorkGet 0x8029, EVENT_WORK_0x4008
+    WorkGet 0x8029, EVENT_WORK_LOCAL_08
     VMCall L_0686
-    WorkGet EVENT_WORK_0x4008, 0x8029
+    WorkGet EVENT_WORK_LOCAL_08, 0x8029
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -190,9 +190,9 @@ PokestarStudios4_Npc_Nurse:
     WorkSetConst 0x8022, 47
     WorkSetConst 0x8025, 48
     WorkSetConst 0x8026, 49
-    WorkGet 0x8029, EVENT_WORK_0x4009
+    WorkGet 0x8029, EVENT_WORK_LOCAL_09
     VMCall L_0686
-    WorkGet EVENT_WORK_0x4009, 0x8029
+    WorkGet EVENT_WORK_LOCAL_09, 0x8029
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -206,9 +206,9 @@ PokestarStudios4_Npc_AceTrainerM:
     WorkSetConst 0x8022, 53
     WorkSetConst 0x8025, 54
     WorkSetConst 0x8026, 55
-    WorkGet 0x8029, EVENT_WORK_0x400a
+    WorkGet 0x8029, EVENT_WORK_LOCAL_0A
     VMCall L_0686
-    WorkGet EVENT_WORK_0x400a, 0x8029
+    WorkGet EVENT_WORK_LOCAL_0A, 0x8029
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -252,9 +252,9 @@ PokestarStudios4_Npc_Model29:
     WorkSetConst 0x8022, 71
     WorkSetConst 0x8025, 72
     WorkSetConst 0x8026, 73
-    WorkGet 0x8029, EVENT_WORK_0x400b
+    WorkGet 0x8029, EVENT_WORK_LOCAL_0B
     VMCall L_0686
-    WorkGet EVENT_WORK_0x400b, 0x8029
+    WorkGet EVENT_WORK_LOCAL_0B, 0x8029
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -283,9 +283,9 @@ PokestarStudios4_Npc_Smasher:
     WorkSetConst 0x8022, 83
     WorkSetConst 0x8025, 84
     WorkSetConst 0x8026, 85
-    WorkGet 0x8029, EVENT_WORK_0x400c
+    WorkGet 0x8029, EVENT_WORK_LOCAL_0C
     VMCall L_0686
-    WorkGet EVENT_WORK_0x400c, 0x8029
+    WorkGet EVENT_WORK_LOCAL_0C, 0x8029
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -329,9 +329,9 @@ PokestarStudios4_Npc_Model8:
     WorkSetConst 0x8022, 101
     WorkSetConst 0x8025, 102
     WorkSetConst 0x8026, 103
-    WorkGet 0x8029, EVENT_WORK_0x400d
+    WorkGet 0x8029, EVENT_WORK_LOCAL_0D
     VMCall L_0686
-    WorkGet EVENT_WORK_0x400d, 0x8029
+    WorkGet EVENT_WORK_LOCAL_0D, 0x8029
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -390,9 +390,9 @@ PokestarStudios4_Npc_Model98:
     WorkSetConst 0x8022, 125
     WorkSetConst 0x8025, 126
     WorkSetConst 0x8026, 127
-    WorkGet 0x8029, EVENT_WORK_0x400e
+    WorkGet 0x8029, EVENT_WORK_LOCAL_0E
     VMCall L_0686
-    WorkGet EVENT_WORK_0x400e, 0x8029
+    WorkGet EVENT_WORK_LOCAL_0E, 0x8029
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -406,9 +406,9 @@ PokestarStudios4_Npc_FanGift:
     WorkSetConst 0x8022, 131
     WorkSetConst 0x8025, 132
     WorkSetConst 0x8026, 133
-    WorkGet 0x8029, EVENT_WORK_0x400f
+    WorkGet 0x8029, EVENT_WORK_LOCAL_0F
     VMCall L_0686
-    WorkGet EVENT_WORK_0x400f, 0x8029
+    WorkGet EVENT_WORK_LOCAL_0F, 0x8029
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -419,14 +419,14 @@ L_0686:
     WordSetPlayerName 0
     ActorMessage MSGFILE_SCRIPT, 0x8020, 0x8011, 2, 0
     MessageWaitAdvance
-    GetFanGift EVENT_WORK_0x4002, 0x8021, 0x8027, 0x8028
+    GetFanGift EVENT_WORK_LOCAL_02, 0x8021, 0x8027, 0x8028
     VMStackPush 0x8029
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackPush 0x8027
     VMStackPushConst 0
     VMStackCmp CMP_NE
-    VMStackPush EVENT_WORK_0x4003
+    VMStackPush EVENT_WORK_LOCAL_03
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -444,7 +444,7 @@ L_06EC:
     VMReturn
 
 L_06F2:
-    GetDownloadedMovieResult EVENT_WORK_0x4002, 0x8010
+    GetDownloadedMovieResult EVENT_WORK_LOCAL_02, 0x8010
     WorkCmpConst 0x8010, 0
     VMJumpIf CMP_EQ, L_070B
     VMJump L_071D

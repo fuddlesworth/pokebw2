@@ -205,7 +205,7 @@ L_0314:
     VMStackPush 0x8026
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -248,7 +248,7 @@ L_03D2:
     VMStackPush 0x8026
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -259,7 +259,7 @@ L_03FB:
     VMStackPush 0x8026
     VMStackPushConst 3
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND

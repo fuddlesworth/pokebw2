@@ -74,7 +74,7 @@ L_0111:
 
 CasteliaCity32_Npc_DancerJeanPaul:
     ActorsPauseAll
-    TrainerFlagGet TRAINER_DANCER_JEAN_PAUL, EVENT_WORK_0x400f
+    TrainerFlagGet TRAINER_DANCER_JEAN_PAUL, EVENT_WORK_LOCAL_0F
     VMStackPush EVENT_WORK_CASTELIA_CITY_32_ROUGHNECK_RICKY_BATTLE_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
@@ -88,7 +88,7 @@ CasteliaCity32_Npc_DancerJeanPaul:
     VMJump L_018B
 
 L_014C:
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0179
@@ -113,8 +113,8 @@ L_018B:
 
 CasteliaCity32_Npc_GuitaristTinaBattle:
     ActorsPauseAll
-    TrainerFlagGet TRAINER_GUITARIST_TINA, EVENT_WORK_0x400f
-    TrainerFlagGet TRAINER_DANCER_JEAN_PAUL, EVENT_WORK_0x400e
+    TrainerFlagGet TRAINER_GUITARIST_TINA, EVENT_WORK_LOCAL_0F
+    TrainerFlagGet TRAINER_DANCER_JEAN_PAUL, EVENT_WORK_LOCAL_0E
     VMStackPush EVENT_WORK_CASTELIA_CITY_32_ROUGHNECK_RICKY_BATTLE_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
@@ -128,7 +128,7 @@ CasteliaCity32_Npc_GuitaristTinaBattle:
     VMJump L_0205
 
 L_01CC:
-    VMStackPush EVENT_WORK_0x400e
+    VMStackPush EVENT_WORK_LOCAL_0E
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01F9

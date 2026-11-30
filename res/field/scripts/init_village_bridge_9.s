@@ -4,5 +4,5 @@
     MapScriptsEnd
 
 VillageBridge9_MapScriptConditions:
-    MapScriptCondition EVENT_WORK_0x400a, 0, SCRIPT_ID(VillageBridge9_Init_Cutscene)
+    MapScriptCondition EVENT_WORK_LOCAL_0A, 0, SCRIPT_ID(VillageBridge9_Init_Cutscene)
     MapScriptConditionsEnd

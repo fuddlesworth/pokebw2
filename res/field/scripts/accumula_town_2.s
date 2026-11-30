@@ -76,7 +76,7 @@ AccumulaTown2_Npc_LassTradeDiana:
     VMStackPushFlag EVENT_FLAG_ACCUMULA_TOWN_2_LASS_TRADE_DIANA_STEP_1
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4000
+    VMStackPush EVENT_WORK_LOCAL_00
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -88,7 +88,7 @@ L_00FA:
     VMStackPushFlag EVENT_FLAG_ACCUMULA_TOWN_2_LASS_TRADE_DIANA_STEP_1
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4000
+    VMStackPush EVENT_WORK_LOCAL_00
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -150,7 +150,7 @@ L_01B7:
     VMStackPushFlag EVENT_FLAG_ACCUMULA_TOWN_2_LASS_TRADE_DIANA_STEP_2
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4000
+    VMStackPush EVENT_WORK_LOCAL_00
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -162,7 +162,7 @@ L_0209:
     VMStackPushFlag EVENT_FLAG_ACCUMULA_TOWN_2_LASS_TRADE_DIANA_STEP_2
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4000
+    VMStackPush EVENT_WORK_LOCAL_00
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -255,7 +255,7 @@ L_02E2:
     LastKeyWait
     MessageWindowCloseAll
     FlagSet EVENT_FLAG_ACCUMULA_TOWN_2_LASS_TRADE_DIANA_STEP_1
-    WorkSetConst EVENT_WORK_0x4000, 1
+    WorkSetConst EVENT_WORK_LOCAL_00, 1
     VMJump L_0381
 
 L_0373:
@@ -314,7 +314,7 @@ L_03AB:
     LastKeyWait
     MessageWindowCloseAll
     FlagSet EVENT_FLAG_ACCUMULA_TOWN_2_LASS_TRADE_DIANA_STEP_2
-    WorkSetConst EVENT_WORK_0x4000, 1
+    WorkSetConst EVENT_WORK_LOCAL_00, 1
     VMJump L_044A
 
 L_043C:

@@ -37,8 +37,8 @@ NuvemaTown6_Npc_CherenMom:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    MemoryLinkIsPlayerLinked 0, EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x400f
+    MemoryLinkIsPlayerLinked 0, EVENT_WORK_LOCAL_0F
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 1
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_00B4

@@ -15,12 +15,12 @@
 
 HumilauCity6_Npc_Socialite:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_HUMILAU_CITY_6_TALKED_TO_SOCIALITE
+    VMStackPushFlag EVENT_FLAG_LOCAL_0F
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0051
-    PedometerGet EVENT_WORK_0x400e
-    DebugPrint EVENT_WORK_0x400e
+    PedometerGet EVENT_WORK_LOCAL_0E
+    DebugPrint EVENT_WORK_LOCAL_0E
 
 L_0051:
     VMStackPushFlag EVENT_FLAG_DAILY_HUMILAU_CITY_6_SOCIALITE_A
@@ -39,7 +39,7 @@ L_007E:
     VMStackPushFlag EVENT_FLAG_DAILY_HUMILAU_CITY_6_SOCIALITE_A
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_HUMILAU_CITY_6_TALKED_TO_SOCIALITE
+    VMStackPushFlag EVENT_FLAG_LOCAL_0F
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -53,7 +53,7 @@ L_007E:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01CD
-    WorkSetConst EVENT_WORK_0x400e, 0
+    WorkSetConst EVENT_WORK_LOCAL_0E, 0
     // "Oh my!\nYou're very understanding![f000]븁\u0000\nWonderful. Please walk a lot\nwith my cute Mienfoo![f000]븁\u0000\nBut...\nPlease don't go out of this house![f000]븁\u0000\nIt's dangerous outside.\nAll right. Take good care of my Mienfoo![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, HumilauCity6_Text_OhYoureVeryUnderstanding, 1, 0, 0
     MessageWindowCloseAll
@@ -106,8 +106,8 @@ L_016F:
     VMStackPop 0x8001
     VMStackPop 0x8000
     PedometerStart
-    WorkSetConst EVENT_WORK_0x400f, 1
-    FlagSet EVENT_FLAG_HUMILAU_CITY_6_TALKED_TO_SOCIALITE
+    WorkSetConst EVENT_WORK_LOCAL_0F, 1
+    FlagSet EVENT_FLAG_LOCAL_0F
     VMJump L_01DD
 
 L_01CD:
@@ -120,10 +120,10 @@ L_01DD:
     VMJump L_032A
 
 L_01E3:
-    VMStackPush EVENT_WORK_0x400e
+    VMStackPush EVENT_WORK_LOCAL_0E
     VMStackPushConst 365
     VMStackCmp CMP_LT
-    VMStackPushFlag EVENT_FLAG_HUMILAU_CITY_6_TALKED_TO_SOCIALITE
+    VMStackPushFlag EVENT_FLAG_LOCAL_0F
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -153,9 +153,9 @@ L_01E3:
     VMStackPop 0x8000
     VMCall L_0330
     PedometerEnd
-    WorkSetConst EVENT_WORK_0x400f, 0
+    WorkSetConst EVENT_WORK_LOCAL_0F, 0
     FlagSet EVENT_FLAG_DAILY_HUMILAU_CITY_6_SOCIALITE_A
-    FlagReset EVENT_FLAG_HUMILAU_CITY_6_TALKED_TO_SOCIALITE
+    FlagReset EVENT_FLAG_LOCAL_0F
     VMJump L_02A6
 
 L_0296:
@@ -193,10 +193,10 @@ L_02AC:
     LastKeyWait
     MessageWindowCloseAll
     PedometerEnd
-    WorkSetConst EVENT_WORK_0x400f, 0
+    WorkSetConst EVENT_WORK_LOCAL_0F, 0
     FlagSet EVENT_FLAG_DAILY_HUMILAU_CITY_6_SOCIALITE_A
     FlagSet EVENT_FLAG_DAILY_HUMILAU_CITY_6_SOCIALITE_B
-    FlagReset EVENT_FLAG_HUMILAU_CITY_6_TALKED_TO_SOCIALITE
+    FlagReset EVENT_FLAG_LOCAL_0F
 
 L_032A:
     FinishAllEvents
@@ -540,11 +540,11 @@ L_07B4:
 L_07F9:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    DebugPrint EVENT_WORK_0x400e
+    DebugPrint EVENT_WORK_LOCAL_0E
     WordSetPlayerName 0
-    PedometerGet EVENT_WORK_0x400e
+    PedometerGet EVENT_WORK_LOCAL_0E
     PVPlay 619, 0
-    VMStackPush EVENT_WORK_0x400e
+    VMStackPush EVENT_WORK_LOCAL_0E
     VMStackPushConst 99
     VMStackCmp CMP_LE
     VMJumpIf CMP_STACK, L_0835
@@ -556,7 +556,7 @@ L_07F9:
     VMJump L_08B0
 
 L_0835:
-    VMStackPush EVENT_WORK_0x400e
+    VMStackPush EVENT_WORK_LOCAL_0E
     VMStackPushConst 199
     VMStackCmp CMP_LE
     VMJumpIf CMP_STACK, L_085A
@@ -568,7 +568,7 @@ L_0835:
     VMJump L_08B0
 
 L_085A:
-    VMStackPush EVENT_WORK_0x400e
+    VMStackPush EVENT_WORK_LOCAL_0E
     VMStackPushConst 299
     VMStackCmp CMP_LE
     VMJumpIf CMP_STACK, L_087F
@@ -580,7 +580,7 @@ L_085A:
     VMJump L_08B0
 
 L_087F:
-    VMStackPush EVENT_WORK_0x400e
+    VMStackPush EVENT_WORK_LOCAL_0E
     VMStackPushConst 364
     VMStackCmp CMP_LE
     VMJumpIf CMP_STACK, L_08A4
@@ -606,7 +606,7 @@ L_08B0:
 HumilauCity6_Bg_HomeVideo:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    VMStackPushFlag EVENT_FLAG_HUMILAU_CITY_6_TALKED_TO_SOCIALITE
+    VMStackPushFlag EVENT_FLAG_LOCAL_0F
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_08DF
@@ -641,7 +641,7 @@ L_091A:
 HumilauCity6_Bg_Expensive:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    VMStackPushFlag EVENT_FLAG_HUMILAU_CITY_6_TALKED_TO_SOCIALITE
+    VMStackPushFlag EVENT_FLAG_LOCAL_0F
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0949

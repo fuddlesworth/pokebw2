@@ -17,7 +17,7 @@
 
 NsCastle5_Init_Setup:
     WorkSetConst 0x8026, 0
-    RTCGetDate 0x8026, EVENT_WORK_0x400f
+    RTCGetDate 0x8026, EVENT_WORK_LOCAL_0F
     VMStackPushFlag EVENT_FLAG_0x01e3
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -33,7 +33,7 @@ NsCastle5_Init_Setup:
     FlagReset EVENT_FLAG_NS_CASTLE_5_HIDE_DRAGONSPIRAL_GUIDE
 
 L_0081:
-    WorkSetConst EVENT_WORK_0x400f, 0
+    WorkSetConst EVENT_WORK_LOCAL_0F, 0
     WorkSetConst 0x8026, 0
     GameGetVersion 0x8010
     VMStackPush 0x8010
@@ -239,7 +239,7 @@ L_0371:
     FlagSet EVENT_FLAG_NS_CASTLE_HIDE_N_ENTER_CASTLE
     WorkSetConst EVENT_WORK_NS_CASTLE_4_ENTER_CASTLE_STATE, 2
     FlagSet EVENT_FLAG_NS_CASTLE_5_HIDE_N_DRAGON_SCENE_ACTOR
-    WorkSetConst EVENT_WORK_0x400f, 99
+    WorkSetConst EVENT_WORK_LOCAL_0F, 99
     VMCall L_057D
     FinishAllEvents
     ActorsUnpauseAll
@@ -434,7 +434,7 @@ L_060F:
     ActorMessage MSGFILE_SCRIPT, NsCastle5_Text_ImReadyWheneverIll, 0, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 99
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0642
@@ -442,7 +442,7 @@ L_060F:
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    WorkSetConst EVENT_WORK_0x400f, 0
+    WorkSetConst EVENT_WORK_LOCAL_0F, 0
 
 L_0642:
     BGMChangeMap
@@ -654,11 +654,11 @@ L_0976:
     ActorCommandExec 255, NsCastle5_Movement_NDragonScene_Player_1
     ActorCommandWait
     ActorDelete 0
-    RTCGetDate 0x8028, EVENT_WORK_0x400f
+    RTCGetDate 0x8028, EVENT_WORK_LOCAL_0F
     WorkGet EVENT_WORK_NS_CASTLE_5_N_BATTLE_SETUP_STATE, 0x8028
     FlagSet EVENT_FLAG_NS_CASTLE_5_HIDE_DRAGONSPIRAL_GUIDE
     FlagReset EVENT_FLAG_NS_CASTLE_5_N_BATTLE_DONE
-    WorkSetConst EVENT_WORK_0x400f, 0
+    WorkSetConst EVENT_WORK_LOCAL_0F, 0
     WorkSetConst 0x8028, 0
     VMJump L_09BE
 

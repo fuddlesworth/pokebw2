@@ -29,16 +29,16 @@ OpelucidCityGym_Init_ResetGimmick:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_007D
-    WorkSetConst EVENT_WORK_0x4000, 1
+    WorkSetConst EVENT_WORK_LOCAL_00, 1
     VMJump L_0083
 
 L_007D:
-    WorkSetConst EVENT_WORK_0x4000, 0
+    WorkSetConst EVENT_WORK_LOCAL_00, 0
 
 L_0083:
-    WorkSetConst EVENT_WORK_0x4001, 0
-    WorkSetConst EVENT_WORK_0x4002, 0
-    WorkSetConst EVENT_WORK_0x4003, 0
+    WorkSetConst EVENT_WORK_LOCAL_01, 0
+    WorkSetConst EVENT_WORK_LOCAL_02, 0
+    WorkSetConst EVENT_WORK_LOCAL_03, 0
     WorkSetConst 0x8023, 0
     VMHalt
 

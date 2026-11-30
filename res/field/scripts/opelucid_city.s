@@ -87,11 +87,11 @@ L_0145:
 
 L_014B:
     WorkSetConst 0x8024, 0
-    MemoryLinkCheckFlag 15, EVENT_WORK_0x400f
-    VMStackPushFlag EVENT_FLAG_0x0960
+    MemoryLinkCheckFlag 15, EVENT_WORK_LOCAL_0F
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_OPELUCID_CITY_AFTER_GYM
@@ -109,10 +109,10 @@ L_014B:
     WorkSetConst EVENT_WORK_OPELUCID_CITY_RETURN_TO_GYM_STATE, 1
 
 L_01A8:
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_OPELUCID_CITY_AFTER_GYM
@@ -139,11 +139,11 @@ L_0209:
     VMHalt
 
 L_0215:
-    MemoryLinkCheckFlag 15, EVENT_WORK_0x400f
-    VMStackPushFlag EVENT_FLAG_0x0960
+    MemoryLinkCheckFlag 15, EVENT_WORK_LOCAL_0F
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_OPELUCID_CITY_AFTER_GYM
@@ -160,11 +160,11 @@ L_025C:
     VMReturn
 
 L_025E:
-    MemoryLinkCheckFlag 15, EVENT_WORK_0x400f
-    VMStackPushFlag EVENT_FLAG_0x0960
+    MemoryLinkCheckFlag 15, EVENT_WORK_LOCAL_0F
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_OPELUCID_CITY_AFTER_GYM
@@ -330,7 +330,7 @@ L_053C:
     VMStackPush EVENT_WORK_OPELUCID_CITY_SHADOW_TRIAD_BATTLE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_GE
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -339,11 +339,11 @@ L_053C:
     ActorSetGPosition 0, 418, 0, 162, 1
 
 L_056F:
-    MemoryLinkCheckFlag 15, EVENT_WORK_0x400f
-    VMStackPushFlag EVENT_FLAG_0x0960
+    MemoryLinkCheckFlag 15, EVENT_WORK_LOCAL_0F
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_OPELUCID_CITY_RETURN_TO_GYM_STATE
@@ -360,10 +360,10 @@ L_056F:
     VMJump L_0619
 
 L_05CA:
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_OPELUCID_CITY_RETURN_TO_GYM_STATE
@@ -1709,7 +1709,7 @@ L_1B61:
     VMStackPush 0x8008
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -2129,7 +2129,7 @@ OpelucidCity_Event_AfterGym:
 
 OpelucidCity_Npc_Gentleman:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_216B
@@ -2157,7 +2157,7 @@ L_2183:
 
 OpelucidCity_Npc_BlackBelt:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_21B8
@@ -2185,7 +2185,7 @@ L_21D0:
 
 OpelucidCity_Npc_Youngster:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2205
@@ -2213,7 +2213,7 @@ L_221D:
 
 OpelucidCity_Npc_GymFan:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2252
@@ -2240,7 +2240,7 @@ L_2266:
 
 OpelucidCity_Npc_Artist:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_229B
@@ -2268,7 +2268,7 @@ L_22B3:
 
 OpelucidCity_Npc_BackersM:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_22E8

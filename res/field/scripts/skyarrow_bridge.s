@@ -30,8 +30,8 @@ L_0065:
     MoneyWindowClose
     // "Yes, I know.\nI know![f000]븁\u0000\n$300 a bottle is expensive![f000]븁\u0000\nBut, if I don't sell this,\nI'll be in trouble...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, SkyarrowBridge_Text_YesKnowKnow300, 0, 2, 0
-    Random EVENT_WORK_0x4000, 5
-    VMStackPush EVENT_WORK_0x4000
+    Random EVENT_WORK_LOCAL_00, 5
+    VMStackPush EVENT_WORK_LOCAL_00
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_009E
@@ -40,7 +40,7 @@ L_0065:
     VMJump L_012C
 
 L_009E:
-    VMStackPush EVENT_WORK_0x4000
+    VMStackPush EVENT_WORK_LOCAL_00
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00C3
@@ -49,7 +49,7 @@ L_009E:
     VMJump L_012C
 
 L_00C3:
-    VMStackPush EVENT_WORK_0x4000
+    VMStackPush EVENT_WORK_LOCAL_00
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00E8
@@ -58,7 +58,7 @@ L_00C3:
     VMJump L_012C
 
 L_00E8:
-    VMStackPush EVENT_WORK_0x4000
+    VMStackPush EVENT_WORK_LOCAL_00
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_010D
@@ -67,7 +67,7 @@ L_00E8:
     VMJump L_012C
 
 L_010D:
-    VMStackPush EVENT_WORK_0x4000
+    VMStackPush EVENT_WORK_LOCAL_00
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_012C

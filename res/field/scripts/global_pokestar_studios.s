@@ -49,11 +49,11 @@ PokestarStudios_Global_InitPosition:
 L_009D:
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8020, 0
-    WorkSetConst EVENT_WORK_0x4000, 1
+    WorkSetConst EVENT_WORK_LOCAL_00, 1
     VMJump L_00BB
 
 L_00B5:
-    WorkSetConst EVENT_WORK_0x4000, 0
+    WorkSetConst EVENT_WORK_LOCAL_00, 0
 
 L_00BB:
     VMStackPushFlag EVENT_FLAG_POKESTAR_STUDIOS_SEEN_SPECIAL_DAY_SCENE
@@ -209,7 +209,7 @@ L_02DC:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0301
-    WorkSetConst EVENT_WORK_0x4001, 1
+    WorkSetConst EVENT_WORK_LOCAL_01, 1
     WorkSetConst 0x8022, 0
     VMJump L_0307
 
@@ -314,7 +314,7 @@ L_043A:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0463
-    WorkSetConst EVENT_WORK_0x4001, 1
+    WorkSetConst EVENT_WORK_LOCAL_01, 1
     FlagSet EVENT_FLAG_ROUTE_20_HIDE_CHEREN
     WorkSetConst EVENT_WORK_ROUTE_20_CHEREN_HIKER_STATE, 4
 
@@ -333,7 +333,7 @@ L_0488:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04A7
-    WorkSetConst EVENT_WORK_0x4001, 0
+    WorkSetConst EVENT_WORK_LOCAL_01, 0
 
 L_04A7:
     VMReturn
@@ -1012,8 +1012,8 @@ PokestarStudios_Global_InitMedal:
     MedalDiscover 216
     MedalDiscover 218
     MedalDiscover 219
-    WorkSetConst EVENT_WORK_0x4000, 0
-    WorkSetConst EVENT_WORK_0x4001, 0
+    WorkSetConst EVENT_WORK_LOCAL_00, 0
+    WorkSetConst EVENT_WORK_LOCAL_01, 0
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

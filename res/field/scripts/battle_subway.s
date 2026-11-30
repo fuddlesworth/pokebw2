@@ -1044,7 +1044,7 @@ L_109E:
 
 L_10AE:
     ListMenuShow
-    WorkSetConst EVENT_WORK_0x4000, 0
+    WorkSetConst EVENT_WORK_LOCAL_00, 0
     WorkCmpConst 0x8010, 0
     VMJumpIf CMP_EQ, L_10C9
     VMJump L_1202
@@ -1063,8 +1063,8 @@ L_10C9:
     VMReturn
 
 L_1100:
-    WorkSetConst EVENT_WORK_0x4000, 0
-    Tool 405, 2, EVENT_WORK_0x4000, 0
+    WorkSetConst EVENT_WORK_LOCAL_00, 0
+    Tool 405, 2, EVENT_WORK_LOCAL_00, 0
     Tool 415, 0, 0, 32800
     VMStackPush 0x8020
     VMStackPushConst 1
@@ -1086,7 +1086,7 @@ L_1137:
     VMReturn
 
 L_1168:
-    VMStackPush EVENT_WORK_0x4000
+    VMStackPush EVENT_WORK_LOCAL_00
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_11BC
@@ -1153,8 +1153,8 @@ L_1221:
     VMReturn
 
 L_127D:
-    WorkSetConst EVENT_WORK_0x4000, 1
-    Tool 405, 2, EVENT_WORK_0x4000, 0
+    WorkSetConst EVENT_WORK_LOCAL_00, 1
+    Tool 405, 2, EVENT_WORK_LOCAL_00, 0
     Tool 415, 0, 0, 32800
     VMStackPush 0x8020
     VMStackPushConst 1

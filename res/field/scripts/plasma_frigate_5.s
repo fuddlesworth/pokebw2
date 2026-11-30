@@ -122,7 +122,7 @@ L_00DD:
     ActorCommandWait
     ActorCommandExec 255, PlasmaFrigate5_Movement_ZinzolinScene_Player_2
     ActorCommandWait
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0215
@@ -130,7 +130,7 @@ L_00DD:
     VMJump L_0242
 
 L_0215:
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0238

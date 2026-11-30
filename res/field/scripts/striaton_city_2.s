@@ -74,7 +74,7 @@ L_0112:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_012B
-    WorkSetConst EVENT_WORK_0x400c, 2
+    WorkSetConst EVENT_WORK_LOCAL_0C, 2
 
 L_012B:
     VMHalt
@@ -110,10 +110,10 @@ L_01BA:
 
 StriatonCity2_Npc_MemoryLink:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x400a, 1
-    MemoryLinkCheckFlag 8, EVENT_WORK_0x400f
-    DebugPrint EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x400f
+    WorkSetConst EVENT_WORK_LOCAL_0A, 1
+    MemoryLinkCheckFlag 8, EVENT_WORK_LOCAL_0F
+    DebugPrint EVENT_WORK_LOCAL_0F
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_STRIATON_CITY_TRIO_BADGE_TALK
@@ -134,9 +134,9 @@ L_0203:
 
 StriatonCity2_Npc_MemoryLink_2:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x400a, 2
-    MemoryLinkCheckFlag 8, EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x400f
+    WorkSetConst EVENT_WORK_LOCAL_0A, 2
+    MemoryLinkCheckFlag 8, EVENT_WORK_LOCAL_0F
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_STRIATON_CITY_TRIO_BADGE_TALK
@@ -157,9 +157,9 @@ L_024C:
 
 StriatonCity2_Npc_Chili:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x400a, 3
-    MemoryLinkCheckFlag 8, EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x400f
+    WorkSetConst EVENT_WORK_LOCAL_0A, 3
+    MemoryLinkCheckFlag 8, EVENT_WORK_LOCAL_0F
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_STRIATON_CITY_TRIO_BADGE_TALK
@@ -183,7 +183,7 @@ L_029B:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03C2
-    WorkCmpConst EVENT_WORK_0x400a, 1
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 1
     VMJumpIf CMP_EQ, L_02C1
     VMJump L_0308
 
@@ -212,7 +212,7 @@ L_0302:
     VMJump L_03BC
 
 L_0308:
-    WorkCmpConst EVENT_WORK_0x400a, 2
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 2
     VMJumpIf CMP_EQ, L_031B
     VMJump L_0362
 
@@ -241,7 +241,7 @@ L_035C:
     VMJump L_03BC
 
 L_0362:
-    WorkCmpConst EVENT_WORK_0x400a, 3
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 3
     VMJumpIf CMP_EQ, L_0375
     VMJump L_03BC
 
@@ -275,7 +275,7 @@ L_03BC:
 L_03C2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    WorkCmpConst EVENT_WORK_0x400a, 1
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 1
     VMJumpIf CMP_EQ, L_03DB
     VMJump L_0412
 
@@ -297,7 +297,7 @@ L_040C:
     VMJump L_04A6
 
 L_0412:
-    WorkCmpConst EVENT_WORK_0x400a, 2
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 2
     VMJumpIf CMP_EQ, L_0425
     VMJump L_045C
 
@@ -319,7 +319,7 @@ L_0456:
     VMJump L_04A6
 
 L_045C:
-    WorkCmpConst EVENT_WORK_0x400a, 3
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 3
     VMJumpIf CMP_EQ, L_046F
     VMJump L_04A6
 
@@ -346,7 +346,7 @@ L_04A6:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0AD2
-    WorkCmpConst EVENT_WORK_0x400a, 1
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 1
     VMJumpIf CMP_EQ, L_04D0
     VMJump L_04E0
 
@@ -356,7 +356,7 @@ L_04D0:
     VMJump L_0526
 
 L_04E0:
-    WorkCmpConst EVENT_WORK_0x400a, 2
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 2
     VMJumpIf CMP_EQ, L_04F3
     VMJump L_0503
 
@@ -366,7 +366,7 @@ L_04F3:
     VMJump L_0526
 
 L_0503:
-    WorkCmpConst EVENT_WORK_0x400a, 3
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 3
     VMJumpIf CMP_EQ, L_0516
     VMJump L_0526
 
@@ -394,7 +394,7 @@ L_0526:
     ActorSetGPosition 3, 12, 0, 5, 0
     ActorSetGPosition 7, 13, 0, 5, 0
     ActorSetGPosition 8, 8, 0, 5, 0
-    WorkCmpConst EVENT_WORK_0x400a, 1
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 1
     VMJumpIf CMP_EQ, L_05C9
     VMJump L_05F3
 
@@ -405,7 +405,7 @@ L_05C9:
     VMJump L_066D
 
 L_05F3:
-    WorkCmpConst EVENT_WORK_0x400a, 2
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 2
     VMJumpIf CMP_EQ, L_0606
     VMJump L_0630
 
@@ -416,7 +416,7 @@ L_0606:
     VMJump L_066D
 
 L_0630:
-    WorkCmpConst EVENT_WORK_0x400a, 3
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 3
     VMJumpIf CMP_EQ, L_0643
     VMJump L_066D
 
@@ -430,7 +430,7 @@ L_066D:
     VMSleep 30
     FadeEx 3, 16, 0, 2
     FadeExWait
-    WorkCmpConst EVENT_WORK_0x400a, 1
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 1
     VMJumpIf CMP_EQ, L_0690
     VMJump L_06BA
 
@@ -444,7 +444,7 @@ L_0690:
     VMJump L_0734
 
 L_06BA:
-    WorkCmpConst EVENT_WORK_0x400a, 2
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 2
     VMJumpIf CMP_EQ, L_06CD
     VMJump L_06F7
 
@@ -458,7 +458,7 @@ L_06CD:
     VMJump L_0734
 
 L_06F7:
-    WorkCmpConst EVENT_WORK_0x400a, 3
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 3
     VMJumpIf CMP_EQ, L_070A
     VMJump L_0734
 
@@ -474,7 +474,7 @@ L_070A:
 L_0734:
     ActorCommandExec 255, StriatonCity2_Movement_Chili_Npc10_1
     ActorCommandWait
-    WorkCmpConst EVENT_WORK_0x400a, 1
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 1
     VMJumpIf CMP_EQ, L_0751
     VMJump L_0761
 
@@ -483,7 +483,7 @@ L_0751:
     VMJump L_07A7
 
 L_0761:
-    WorkCmpConst EVENT_WORK_0x400a, 2
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 2
     VMJumpIf CMP_EQ, L_0774
     VMJump L_0784
 
@@ -492,7 +492,7 @@ L_0774:
     VMJump L_07A7
 
 L_0784:
-    WorkCmpConst EVENT_WORK_0x400a, 3
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 3
     VMJumpIf CMP_EQ, L_0797
     VMJump L_07A7
 
@@ -522,7 +522,7 @@ L_07E1:
     CallTrainerLose
 
 L_07E7:
-    WorkCmpConst EVENT_WORK_0x400a, 1
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 1
     VMJumpIf CMP_EQ, L_07FA
     VMJump L_0810
 
@@ -532,7 +532,7 @@ L_07FA:
     VMJump L_0862
 
 L_0810:
-    WorkCmpConst EVENT_WORK_0x400a, 2
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 2
     VMJumpIf CMP_EQ, L_0823
     VMJump L_0839
 
@@ -542,7 +542,7 @@ L_0823:
     VMJump L_0862
 
 L_0839:
-    WorkCmpConst EVENT_WORK_0x400a, 3
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 3
     VMJumpIf CMP_EQ, L_084C
     VMJump L_0862
 
@@ -554,7 +554,7 @@ L_084C:
 L_0862:
     ActorCommandWait
     VMSleep 20
-    WorkCmpConst EVENT_WORK_0x400a, 1
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 1
     VMJumpIf CMP_EQ, L_087B
     VMJump L_0895
 
@@ -566,7 +566,7 @@ L_087B:
     VMJump L_08EF
 
 L_0895:
-    WorkCmpConst EVENT_WORK_0x400a, 2
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 2
     VMJumpIf CMP_EQ, L_08A8
     VMJump L_08C2
 
@@ -578,7 +578,7 @@ L_08A8:
     VMJump L_08EF
 
 L_08C2:
-    WorkCmpConst EVENT_WORK_0x400a, 3
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 3
     VMJumpIf CMP_EQ, L_08D5
     VMJump L_08EF
 
@@ -594,7 +594,7 @@ L_08EF:
     MessageWindowCloseAll
     FadeEx 3, 0, 16, 2
     FadeExWait
-    WorkCmpConst EVENT_WORK_0x400a, 1
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 1
     VMJumpIf CMP_EQ, L_0912
     VMJump L_0924
 
@@ -603,7 +603,7 @@ L_0912:
     VMJump L_096E
 
 L_0924:
-    WorkCmpConst EVENT_WORK_0x400a, 2
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 2
     VMJumpIf CMP_EQ, L_0937
     VMJump L_0949
 
@@ -612,7 +612,7 @@ L_0937:
     VMJump L_096E
 
 L_0949:
-    WorkCmpConst EVENT_WORK_0x400a, 3
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 3
     VMJumpIf CMP_EQ, L_095C
     VMJump L_096E
 
@@ -639,7 +639,7 @@ L_096E:
     FadeExWait
     EvCameraRebind
     EvCameraEnd
-    WorkCmpConst EVENT_WORK_0x400a, 1
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 1
     VMJumpIf CMP_EQ, L_0A11
     VMJump L_0A21
 
@@ -649,7 +649,7 @@ L_0A11:
     VMJump L_0A67
 
 L_0A21:
-    WorkCmpConst EVENT_WORK_0x400a, 2
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 2
     VMJumpIf CMP_EQ, L_0A34
     VMJump L_0A44
 
@@ -659,7 +659,7 @@ L_0A34:
     VMJump L_0A67
 
 L_0A44:
-    WorkCmpConst EVENT_WORK_0x400a, 3
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 3
     VMJumpIf CMP_EQ, L_0A57
     VMJump L_0A67
 
@@ -672,7 +672,7 @@ L_0A67:
     LastKeyWait
     MessageWindowCloseAll
     FlagSet EVENT_FLAG_DAILY_STRIATON_CITY_2_CHILI
-    WorkCmpConst EVENT_WORK_0x400a, 1
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 1
     VMJumpIf CMP_EQ, L_0A82
     VMJump L_0A8E
 
@@ -681,7 +681,7 @@ L_0A82:
     VMJump L_0ACC
 
 L_0A8E:
-    WorkCmpConst EVENT_WORK_0x400a, 2
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 2
     VMJumpIf CMP_EQ, L_0AA1
     VMJump L_0AAD
 
@@ -690,7 +690,7 @@ L_0AA1:
     VMJump L_0ACC
 
 L_0AAD:
-    WorkCmpConst EVENT_WORK_0x400a, 3
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 3
     VMJumpIf CMP_EQ, L_0AC0
     VMJump L_0ACC
 
@@ -702,7 +702,7 @@ L_0ACC:
     VMJump L_0B3F
 
 L_0AD2:
-    WorkCmpConst EVENT_WORK_0x400a, 1
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 1
     VMJumpIf CMP_EQ, L_0AE5
     VMJump L_0AF5
 
@@ -712,7 +712,7 @@ L_0AE5:
     VMJump L_0B3B
 
 L_0AF5:
-    WorkCmpConst EVENT_WORK_0x400a, 2
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 2
     VMJumpIf CMP_EQ, L_0B08
     VMJump L_0B18
 
@@ -722,7 +722,7 @@ L_0B08:
     VMJump L_0B3B
 
 L_0B18:
-    WorkCmpConst EVENT_WORK_0x400a, 3
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 3
     VMJumpIf CMP_EQ, L_0B2B
     VMJump L_0B3B
 
@@ -736,7 +736,7 @@ L_0B3B:
     MessageWindowCloseAll
 
 L_0B3F:
-    WorkSetConst EVENT_WORK_0x400a, 0
+    WorkSetConst EVENT_WORK_LOCAL_0A, 0
     VMReturn
     .balign 4, 0
 
@@ -768,7 +768,7 @@ StriatonCity2_Movement_Chili_Npc11:
     MoveEnd
 
 L_0BA4:
-    VMStackPush EVENT_WORK_0x400a
+    VMStackPush EVENT_WORK_LOCAL_0A
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0C6A
@@ -822,7 +822,7 @@ L_0C64:
     VMJump L_0DF0
 
 L_0C6A:
-    VMStackPush EVENT_WORK_0x400a
+    VMStackPush EVENT_WORK_LOCAL_0A
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0D30
@@ -876,7 +876,7 @@ L_0D2A:
     VMJump L_0DF0
 
 L_0D30:
-    VMStackPush EVENT_WORK_0x400a
+    VMStackPush EVENT_WORK_LOCAL_0A
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0DF0
@@ -927,7 +927,7 @@ L_0DC9:
     ActorMessageClose
 
 L_0DF0:
-    WorkSetConst EVENT_WORK_0x400a, 0
+    WorkSetConst EVENT_WORK_LOCAL_0A, 0
     VMReturn
 
 L_0DF8:
@@ -1073,8 +1073,8 @@ L_0F31:
     ActorCommandExec 0, StriatonCity2_Movement_ShowStart_BackersF_2
     ActorCommandWait
     FlagSet EVENT_FLAG_STRIATON_CITY_2_HIDE_SHOW_STAFF
-    WorkSetConst EVENT_WORK_0x400c, 0
-    WorkSetConst EVENT_WORK_0x400b, 0
+    WorkSetConst EVENT_WORK_LOCAL_0C, 0
+    WorkSetConst EVENT_WORK_LOCAL_0B, 0
     VMJump L_1060
 
 L_102E:
@@ -1135,7 +1135,7 @@ L_10C2:
     VMJump L_11BF
 
 L_10EF:
-    VMStackPush EVENT_WORK_0x400c
+    VMStackPush EVENT_WORK_LOCAL_0C
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_11AB
@@ -1255,7 +1255,7 @@ L_12B3:
     ActorCommandWait
     VMCall L_1389
     PVWait
-    WorkSetConst EVENT_WORK_0x400b, 10
+    WorkSetConst EVENT_WORK_LOCAL_0B, 10
     VMJump L_137B
 
 L_12E9:
@@ -1273,7 +1273,7 @@ L_12FC:
     ActorCommandWait
     VMCall L_1389
     PVWait
-    WorkSetConst EVENT_WORK_0x400b, 20
+    WorkSetConst EVENT_WORK_LOCAL_0B, 20
     VMJump L_137B
 
 L_1332:
@@ -1291,12 +1291,12 @@ L_1345:
     ActorCommandWait
     VMCall L_1389
     PVWait
-    WorkSetConst EVENT_WORK_0x400b, 30
+    WorkSetConst EVENT_WORK_LOCAL_0B, 30
     VMJump L_137B
 
 L_137B:
     VMCall L_1447
-    WorkSetConst EVENT_WORK_0x400c, 1
+    WorkSetConst EVENT_WORK_LOCAL_0C, 1
     VMReturn
 
 L_1389:
@@ -1599,7 +1599,7 @@ L_1863:
     ActorCommandWait
 
 L_18EC:
-    VMStackPush EVENT_WORK_0x400b
+    VMStackPush EVENT_WORK_LOCAL_0B
     VMStackPush 0x8020
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_190B
@@ -1671,7 +1671,7 @@ L_1975:
     ActorCommandWait
     PVWait
     ActorDelete 13
-    WorkSetConst EVENT_WORK_0x400b, 77
+    WorkSetConst EVENT_WORK_LOCAL_0B, 77
     VMCall L_1AF7
     FlagSet EVENT_FLAG_DAILY_STRIATON_CITY_2_SHOW_QUIZ
     VMReturn
@@ -1707,7 +1707,7 @@ L_1A5E:
     // "You are...\n...[f000]븀\u0000\ninconceivably incorrect! I'm sorry...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_InconceivablyIncorrectImSorry, 0, 0, 0
     MessageWindowCloseAll
-    WorkCmpConst EVENT_WORK_0x400b, 10
+    WorkCmpConst EVENT_WORK_LOCAL_0B, 10
     VMJumpIf CMP_EQ, L_1A7F
     VMJump L_1A97
 
@@ -1718,7 +1718,7 @@ L_1A7F:
     VMJump L_1AED
 
 L_1A97:
-    WorkCmpConst EVENT_WORK_0x400b, 20
+    WorkCmpConst EVENT_WORK_LOCAL_0B, 20
     VMJumpIf CMP_EQ, L_1AAA
     VMJump L_1AC2
 
@@ -1729,7 +1729,7 @@ L_1AAA:
     VMJump L_1AED
 
 L_1AC2:
-    WorkCmpConst EVENT_WORK_0x400b, 30
+    WorkCmpConst EVENT_WORK_LOCAL_0B, 30
     VMJumpIf CMP_EQ, L_1AD5
     VMJump L_1AED
 
@@ -1775,7 +1775,7 @@ L_1B51:
     // "That marks the grand finale of\nour [f000]ā\u0001\u0001 show![f000]븀\u0000\nThank you, one and all![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_MarksGrandFinaleOur, 0, 0, 0
     MessageWindowCloseAll
-    WorkCmpConst EVENT_WORK_0x400b, 10
+    WorkCmpConst EVENT_WORK_LOCAL_0B, 10
     VMJumpIf CMP_EQ, L_1B72
     VMJump L_1B88
 
@@ -1785,7 +1785,7 @@ L_1B72:
     VMJump L_1C0B
 
 L_1B88:
-    WorkCmpConst EVENT_WORK_0x400b, 20
+    WorkCmpConst EVENT_WORK_LOCAL_0B, 20
     VMJumpIf CMP_EQ, L_1B9B
     VMJump L_1BB1
 
@@ -1795,7 +1795,7 @@ L_1B9B:
     VMJump L_1C0B
 
 L_1BB1:
-    WorkCmpConst EVENT_WORK_0x400b, 30
+    WorkCmpConst EVENT_WORK_LOCAL_0B, 30
     VMJumpIf CMP_EQ, L_1BC4
     VMJump L_1BDA
 
@@ -1805,7 +1805,7 @@ L_1BC4:
     VMJump L_1C0B
 
 L_1BDA:
-    WorkCmpConst EVENT_WORK_0x400b, 77
+    WorkCmpConst EVENT_WORK_LOCAL_0B, 77
     VMJumpIf CMP_EQ, L_1BED
     VMJump L_1C0B
 
@@ -1833,8 +1833,8 @@ L_1C0B:
     ActorDelete 2
     ActorDelete 3
     FlagSet EVENT_FLAG_STRIATON_CITY_2_HIDE_SHOW_STAFF
-    WorkSetConst EVENT_WORK_0x400c, 0
-    WorkSetConst EVENT_WORK_0x400b, 0
+    WorkSetConst EVENT_WORK_LOCAL_0C, 0
+    WorkSetConst EVENT_WORK_LOCAL_0B, 0
     VMReturn
 
 StriatonCity2_Npc_PokemonCry:

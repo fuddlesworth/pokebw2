@@ -83,8 +83,8 @@ MedalOffice_Init_FirstMedalCeremony:
     ActorMessage MSGFILE_SCRIPT, MedalOffice_Text_HonorAchievementWillPresent, 4, 2, 0
     MessageWindowCloseAll
     MEPlay SEQ_ME_MD_FAN03
-    MedalGetFieldEffectID 1, EVENT_WORK_0x400f
-    PlayFieldEffect EVENT_WORK_0x400f
+    MedalGetFieldEffectID 1, EVENT_WORK_LOCAL_0F
+    PlayFieldEffect EVENT_WORK_LOCAL_0F
     MEWait
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000 received\nthe [f000][ff00]\u0001\u0002[f000]ĵ\u0001\u0001[f000][ff00]\u0001\u0000 Medal![f000]븁\u0000"
@@ -162,8 +162,8 @@ MedalOffice_Init_AllMedalsCeremony:
     ActorMessage MSGFILE_SCRIPT, MedalOffice_Text_HonorAchievementWillPresent_2, 4, 2, 0
     MessageWindowCloseAll
     MEPlay SEQ_ME_MD_FAN04
-    MedalGetFieldEffectID 6, EVENT_WORK_0x400f
-    PlayFieldEffect EVENT_WORK_0x400f
+    MedalGetFieldEffectID 6, EVENT_WORK_LOCAL_0F
+    PlayFieldEffect EVENT_WORK_LOCAL_0F
     MEWait
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000 received\nthe [f000][ff00]\u0001\u0002[f000]ĵ\u0001\u0001[f000][ff00]\u0001\u0000 Medal![f000]븁\u0000"

@@ -314,7 +314,7 @@ PlasmaFrigate7_Npc_GruntOrders:
 
 PlasmaFrigate7_Npc_GruntJoined:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0467
@@ -341,7 +341,7 @@ L_047B:
 
 PlasmaFrigate7_Npc_GruntDisbanded:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04B0

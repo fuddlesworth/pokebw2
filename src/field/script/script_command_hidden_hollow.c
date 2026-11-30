@@ -303,21 +303,21 @@ static void SetupHiddenHollowEvents(HollowEventWork *work) {
         switch (type) {
         case HOLLOW_SLOT_TYPE_POKEMON:
             CreateGenericHiddenHollowPokemonActor(work);
-            EventWork_FlagReset(work->eventWork, EVENT_FLAG_0x097f);
+            EventWork_FlagReset(work->eventWork, EVENT_FLAG_HIDDEN_GROTTO_HAS_HIDDEN_ITEM);
             break;
         case HOLLOW_SLOT_TYPE_ITEM:
             CreateHiddenHollowItemActor(work->actors);
-            EventWork_FlagReset(work->eventWork, EVENT_FLAG_0x097f);
+            EventWork_FlagReset(work->eventWork, EVENT_FLAG_HIDDEN_GROTTO_HAS_HIDDEN_ITEM);
             break;
         case HOLLOW_SLOT_TYPE_HIDDEN_ITEM:
-            EventWork_FlagSet(work->eventWork, EVENT_FLAG_0x097f);
+            EventWork_FlagSet(work->eventWork, EVENT_FLAG_HIDDEN_GROTTO_HAS_HIDDEN_ITEM);
             break;
         }
     } else {
         if (RivalSelect_IsSelectedAndActive(gimmick, work->hollow)) {
             CreateMissionHiddenHollowPokemonActor(work);
         }
-        EventWork_FlagReset(work->eventWork, EVENT_FLAG_0x097f);
+        EventWork_FlagReset(work->eventWork, EVENT_FLAG_HIDDEN_GROTTO_HAS_HIDDEN_ITEM);
     }
 }
 

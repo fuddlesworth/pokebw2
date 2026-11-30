@@ -1854,7 +1854,7 @@ static BOOL JoinAvenueUnlock_Always(JoinAvenueSystem *sys, GameData *gameData) {
 }
 
 static BOOL JoinAvenueUnlock_FlagSet(JoinAvenueSystem *sys, GameData *gameData) {
-    return EventWork_FlagGet(GameData_GetEventWork(gameData), EVENT_FLAG_0x0960);
+    return EventWork_FlagGet(GameData_GetEventWork(gameData), EVENT_FLAG_GAME_CLEARED);
 }
 
 static BOOL JoinAvenueUnlock_AllPeople(JoinAvenueSystem *sys, GameData *gameData) {

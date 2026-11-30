@@ -289,7 +289,7 @@ L_0462:
     VMJump L_04C9
 
 L_04BD:
-    WorkSetConst EVENT_WORK_0x4000, 0
+    WorkSetConst EVENT_WORK_LOCAL_00, 0
     VMJump L_05A2
 
 L_04C9:
@@ -298,7 +298,7 @@ L_04C9:
     VMJump L_04E8
 
 L_04DC:
-    WorkSetConst EVENT_WORK_0x4001, 0
+    WorkSetConst EVENT_WORK_LOCAL_01, 0
     VMJump L_05A2
 
 L_04E8:
@@ -307,7 +307,7 @@ L_04E8:
     VMJump L_0507
 
 L_04FB:
-    WorkSetConst EVENT_WORK_0x4002, 0
+    WorkSetConst EVENT_WORK_LOCAL_02, 0
     VMJump L_05A2
 
 L_0507:
@@ -316,7 +316,7 @@ L_0507:
     VMJump L_0526
 
 L_051A:
-    WorkSetConst EVENT_WORK_0x4003, 0
+    WorkSetConst EVENT_WORK_LOCAL_03, 0
     VMJump L_05A2
 
 L_0526:
@@ -325,7 +325,7 @@ L_0526:
     VMJump L_0545
 
 L_0539:
-    WorkSetConst EVENT_WORK_0x4004, 0
+    WorkSetConst EVENT_WORK_LOCAL_04, 0
     VMJump L_05A2
 
 L_0545:
@@ -334,7 +334,7 @@ L_0545:
     VMJump L_0564
 
 L_0558:
-    WorkSetConst EVENT_WORK_0x4005, 0
+    WorkSetConst EVENT_WORK_LOCAL_05, 0
     VMJump L_05A2
 
 L_0564:
@@ -343,7 +343,7 @@ L_0564:
     VMJump L_0583
 
 L_0577:
-    WorkSetConst EVENT_WORK_0x4006, 0
+    WorkSetConst EVENT_WORK_LOCAL_06, 0
     VMJump L_05A2
 
 L_0583:
@@ -352,7 +352,7 @@ L_0583:
     VMJump L_05A2
 
 L_0596:
-    WorkSetConst EVENT_WORK_0x4007, 0
+    WorkSetConst EVENT_WORK_LOCAL_07, 0
     VMJump L_05A2
 
 L_05A2:
@@ -1434,8 +1434,8 @@ L_1834:
     VMJump L_18AE
 
 L_189C:
-    WorkGet 0x8026, EVENT_WORK_0x4000
-    WorkSetConst EVENT_WORK_0x4000, 1
+    WorkGet 0x8026, EVENT_WORK_LOCAL_00
+    WorkSetConst EVENT_WORK_LOCAL_00, 1
     VMJump L_19B1
 
 L_18AE:
@@ -1444,8 +1444,8 @@ L_18AE:
     VMJump L_18D3
 
 L_18C1:
-    WorkGet 0x8026, EVENT_WORK_0x4001
-    WorkSetConst EVENT_WORK_0x4001, 1
+    WorkGet 0x8026, EVENT_WORK_LOCAL_01
+    WorkSetConst EVENT_WORK_LOCAL_01, 1
     VMJump L_19B1
 
 L_18D3:
@@ -1454,8 +1454,8 @@ L_18D3:
     VMJump L_18F8
 
 L_18E6:
-    WorkGet 0x8026, EVENT_WORK_0x4002
-    WorkSetConst EVENT_WORK_0x4002, 1
+    WorkGet 0x8026, EVENT_WORK_LOCAL_02
+    WorkSetConst EVENT_WORK_LOCAL_02, 1
     VMJump L_19B1
 
 L_18F8:
@@ -1464,8 +1464,8 @@ L_18F8:
     VMJump L_191D
 
 L_190B:
-    WorkGet 0x8026, EVENT_WORK_0x4003
-    WorkSetConst EVENT_WORK_0x4003, 1
+    WorkGet 0x8026, EVENT_WORK_LOCAL_03
+    WorkSetConst EVENT_WORK_LOCAL_03, 1
     VMJump L_19B1
 
 L_191D:
@@ -1474,8 +1474,8 @@ L_191D:
     VMJump L_1942
 
 L_1930:
-    WorkGet 0x8026, EVENT_WORK_0x4004
-    WorkSetConst EVENT_WORK_0x4004, 1
+    WorkGet 0x8026, EVENT_WORK_LOCAL_04
+    WorkSetConst EVENT_WORK_LOCAL_04, 1
     VMJump L_19B1
 
 L_1942:
@@ -1484,8 +1484,8 @@ L_1942:
     VMJump L_1967
 
 L_1955:
-    WorkGet 0x8026, EVENT_WORK_0x4005
-    WorkSetConst EVENT_WORK_0x4005, 1
+    WorkGet 0x8026, EVENT_WORK_LOCAL_05
+    WorkSetConst EVENT_WORK_LOCAL_05, 1
     VMJump L_19B1
 
 L_1967:
@@ -1494,8 +1494,8 @@ L_1967:
     VMJump L_198C
 
 L_197A:
-    WorkGet 0x8026, EVENT_WORK_0x4006
-    WorkSetConst EVENT_WORK_0x4006, 1
+    WorkGet 0x8026, EVENT_WORK_LOCAL_06
+    WorkSetConst EVENT_WORK_LOCAL_06, 1
     VMJump L_19B1
 
 L_198C:
@@ -1504,8 +1504,8 @@ L_198C:
     VMJump L_19B1
 
 L_199F:
-    WorkGet 0x8026, EVENT_WORK_0x4007
-    WorkSetConst EVENT_WORK_0x4007, 1
+    WorkGet 0x8026, EVENT_WORK_LOCAL_07
+    WorkSetConst EVENT_WORK_LOCAL_07, 1
     VMJump L_19B1
 
 L_19B1:
@@ -1522,7 +1522,7 @@ L_19E4:
     VMStackPush 0x8026
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4008
+    VMStackPush EVENT_WORK_LOCAL_08
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -1531,7 +1531,7 @@ L_19E4:
     SetWord 17, 255, 0, 1
     GetScriptValue 87, 0x8024
     ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
-    WorkSetConst EVENT_WORK_0x4008, 1
+    WorkSetConst EVENT_WORK_LOCAL_08, 1
 
 L_1A39:
     WorkSetConst 0x8021, 1
@@ -3729,8 +3729,8 @@ L_3D4E:
     VMHalt
 
 L_3D5C:
-    WorkSetConst EVENT_WORK_0x400b, 0
-    SetOccupantWords 0x802e, EVENT_WORK_0x400b, 0x8026
+    WorkSetConst EVENT_WORK_LOCAL_0B, 0
+    SetOccupantWords 0x802e, EVENT_WORK_LOCAL_0B, 0x8026
     VMStackPush 0x8026
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -3754,15 +3754,15 @@ L_3DA7:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_3E4E
-    SetOccupantWords 0x802e, EVENT_WORK_0x400b, 0x8026
-    WorkAdd EVENT_WORK_0x400b, 1
+    SetOccupantWords 0x802e, EVENT_WORK_LOCAL_0B, 0x8026
+    WorkAdd EVENT_WORK_LOCAL_0B, 1
     DebugPrint 0x8026
     WorkAdd 0x8026, 16
     WorkSub 0x8026, 1
     DebugPrint 0x8026
     GetNPCValue 0x8023, 0x8026, 0x8024
     ActorMessage MSGFILE_SCRIPT, 0x8024, 0x8023, 2, 0
-    SetOccupantWords 0x802e, EVENT_WORK_0x400b, 0x8026
+    SetOccupantWords 0x802e, EVENT_WORK_LOCAL_0B, 0x8026
     VMStackPush 0x8026
     VMStackPushConst 0
     VMStackCmp CMP_EQ

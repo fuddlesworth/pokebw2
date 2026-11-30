@@ -454,10 +454,10 @@ static void GimmickPlasmaFrigate_InitPanels(PlasmaFrigateWork *work) {
 // Keeps the panels and the event variables in the save
 static void GimmickPlasmaFrigate_Save(PlasmaFrigateWork *work) {
     EventWork *eventWork = GameData_GetEventWork(GSYS_GetGameData(Field_GetGameSystem(work->field)));
-    u16 *switch0 = EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x4000);
-    u16 *switch1 = EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x4001);
-    u16 *switch2 = EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x4002);
-    u16 *switch3 = EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x4003);
+    u16 *switch0 = EventWork_GetWorkPtr(eventWork, EVENT_WORK_LOCAL_00);
+    u16 *switch1 = EventWork_GetWorkPtr(eventWork, EVENT_WORK_LOCAL_01);
+    u16 *switch2 = EventWork_GetWorkPtr(eventWork, EVENT_WORK_LOCAL_02);
+    u16 *switch3 = EventWork_GetWorkPtr(eventWork, EVENT_WORK_LOCAL_03);
     int i;
 
     GimmickPlasmaFrigate_SetSavedVar(work->state, *switch0, 0);

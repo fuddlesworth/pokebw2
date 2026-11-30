@@ -15,7 +15,7 @@ PokemonLeague10_Event_HallOfFame:
     ActorCommandExec 251, PokemonLeague10_Movement_HallOfFame_Npc251_1
     ActorCommandWait
     WordSetPlayerName 0
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_005E
@@ -67,14 +67,14 @@ L_00F1:
     ActorMessageClose
     BMPlayHOFMachineSequence
     EvCameraEnd
-    MedalIsObtained EVENT_WORK_0x400e, 253
-    PokemonPartyGetCount EVENT_WORK_0x400f, 0
-    PokemonPartyGetCount EVENT_WORK_0x400d, 3
-    WorkSub EVENT_WORK_0x400f, EVENT_WORK_0x400d
-    VMStackPush EVENT_WORK_0x400e
+    MedalIsObtained EVENT_WORK_LOCAL_0E, 253
+    PokemonPartyGetCount EVENT_WORK_LOCAL_0F, 0
+    PokemonPartyGetCount EVENT_WORK_LOCAL_0D, 3
+    WorkSub EVENT_WORK_LOCAL_0F, EVENT_WORK_LOCAL_0D
+    VMStackPush EVENT_WORK_LOCAL_0E
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -103,7 +103,7 @@ L_0158:
     MedalDiscover 102
     MedalDiscover 136
     MedalDiscover 124
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01CD

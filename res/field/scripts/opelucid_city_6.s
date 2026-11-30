@@ -11,20 +11,20 @@ OpelucidCity6_Npc_PropCaseGentleman:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     WordSetPlayerName 1
-    MusicalIsPropOwned 99, EVENT_WORK_0x4001
-    MusicalIsPropOwned 98, EVENT_WORK_0x4002
-    MusicalIsPropOwned 95, EVENT_WORK_0x4003
-    MusicalIsPropOwned 96, EVENT_WORK_0x4004
-    VMStackPush EVENT_WORK_0x4001
+    MusicalIsPropOwned 99, EVENT_WORK_LOCAL_01
+    MusicalIsPropOwned 98, EVENT_WORK_LOCAL_02
+    MusicalIsPropOwned 95, EVENT_WORK_LOCAL_03
+    MusicalIsPropOwned 96, EVENT_WORK_LOCAL_04
+    VMStackPush EVENT_WORK_LOCAL_01
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4002
+    VMStackPush EVENT_WORK_LOCAL_02
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4003
+    VMStackPush EVENT_WORK_LOCAL_03
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4004
+    VMStackPush EVENT_WORK_LOCAL_04
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -73,7 +73,7 @@ L_00E7:
     ActorMessage MSGFILE_SCRIPT, OpelucidCity6_Text_AmGladAlsoHuge, 0, 0, 0
     ActorMessageClose
     WorkSetConst 0x8021, 0
-    VMStackPush EVENT_WORK_0x4001
+    VMStackPush EVENT_WORK_LOCAL_01
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_015D
@@ -87,7 +87,7 @@ L_00E7:
     VMJump L_0202
 
 L_015D:
-    VMStackPush EVENT_WORK_0x4002
+    VMStackPush EVENT_WORK_LOCAL_02
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0196
@@ -101,7 +101,7 @@ L_015D:
     VMJump L_0202
 
 L_0196:
-    VMStackPush EVENT_WORK_0x4003
+    VMStackPush EVENT_WORK_LOCAL_03
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01CF
@@ -115,7 +115,7 @@ L_0196:
     VMJump L_0202
 
 L_01CF:
-    VMStackPush EVENT_WORK_0x4004
+    VMStackPush EVENT_WORK_LOCAL_04
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0202

@@ -7,7 +7,7 @@
 
 AspertiaCity6_Npc_NurseryAide:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0961
+    VMStackPushFlag EVENT_FLAG_FIELD_MENU_HAS_POKEMON
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0039
@@ -34,7 +34,7 @@ L_004D:
 
 AspertiaCity6_Npc_HeyPokemonWhoa:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0961
+    VMStackPushFlag EVENT_FLAG_FIELD_MENU_HAS_POKEMON
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0086

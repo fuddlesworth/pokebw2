@@ -25,7 +25,7 @@ DriftveilCityGym2_Event_LiftArriveClay:
     FadeInBlack
     FadeWait
     DriftveilLiftCallMove 2
-    WorkSetConst EVENT_WORK_0x4000, 1
+    WorkSetConst EVENT_WORK_LOCAL_00, 1
     ActorCommandExec 251, DriftveilCityGym2_Movement_LiftArriveClay_Npc251_1
     VMSleep 20
     ActorCommandExec 255, DriftveilCityGym2_Movement_LiftArriveClay_Player_1
@@ -49,11 +49,11 @@ DriftveilCityGym2_Event_LiftArriveClay:
 DriftveilCityGym2_Bg_LiftSwitch:
     ActorsPauseAll
     PlayerGetDirection 0x8010
-    DebugPrint EVENT_WORK_0x4000
+    DebugPrint EVENT_WORK_LOCAL_00
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4000
+    VMStackPush EVENT_WORK_LOCAL_00
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND

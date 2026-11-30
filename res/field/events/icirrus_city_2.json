@@ -231,7 +231,7 @@
     "triggers": [
         {
             "script": "IcirrusCity2_Trigger_Switch2",
-            "var": "EVENT_WORK_0x400f",
+            "var": "EVENT_WORK_LOCAL_0F",
             "value": 0,
             "type": 0,
             "grid": {
@@ -245,7 +245,7 @@
         },
         {
             "script": "IcirrusCity2_Trigger_Switch1",
-            "var": "EVENT_WORK_0x400f",
+            "var": "EVENT_WORK_LOCAL_0F",
             "value": 0,
             "type": 0,
             "grid": {
@@ -259,7 +259,7 @@
         },
         {
             "script": "IcirrusCity2_Trigger_Switch3",
-            "var": "EVENT_WORK_0x400f",
+            "var": "EVENT_WORK_LOCAL_0F",
             "value": 0,
             "type": 0,
             "grid": {
@@ -273,7 +273,7 @@
         },
         {
             "script": "IcirrusCity2_Trigger_Ice1",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 1,
             "grid": {
@@ -287,7 +287,7 @@
         },
         {
             "script": "IcirrusCity2_Trigger_Ice2",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 3,
             "grid": {
@@ -301,7 +301,7 @@
         },
         {
             "script": "IcirrusCity2_Trigger_Ice3",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 3,
             "grid": {
@@ -315,7 +315,7 @@
         },
         {
             "script": "IcirrusCity2_Trigger_Ice4",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 2,
             "grid": {
@@ -329,7 +329,7 @@
         },
         {
             "script": "IcirrusCity2_Trigger_Ice5",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 1,
             "grid": {
@@ -343,7 +343,7 @@
         },
         {
             "script": "IcirrusCity2_Trigger_Ice6",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 4,
             "grid": {
@@ -357,7 +357,7 @@
         },
         {
             "script": "IcirrusCity2_Trigger_Ice7",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 3,
             "grid": {
@@ -371,7 +371,7 @@
         },
         {
             "script": "IcirrusCity2_Trigger_Ice8",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 2,
             "grid": {

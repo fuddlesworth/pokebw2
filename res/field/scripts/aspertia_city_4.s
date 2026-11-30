@@ -44,7 +44,7 @@ L_0083:
 AspertiaCity4_Npc_TwinsLiepard:
     ActorsPauseAll
     WordSetPlayerName 0
-    RecordGet 71, EVENT_WORK_0x400f
+    RecordGet 71, EVENT_WORK_LOCAL_0F
     VMStackPush EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ

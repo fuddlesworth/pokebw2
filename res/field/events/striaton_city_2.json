@@ -288,7 +288,7 @@
     "triggers": [
         {
             "script": "StriatonCity2_Trigger_ShowStart",
-            "var": "EVENT_WORK_0x400c",
+            "var": "EVENT_WORK_LOCAL_0C",
             "value": 1,
             "type": 0,
             "grid": {

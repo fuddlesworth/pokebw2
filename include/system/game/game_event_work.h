@@ -4,7 +4,7 @@
 #include "types.h"
 #include "struct_decls.h"
 
-// The saved event work values, EVENT_WORK_0x4000 to EVENT_WORK_0x41ae, and the saved event flags, up to the
+// The saved event work values, EVENT_WORK_LOCAL_00 to EVENT_WORK_0x41ae, and the saved event flags, up to the
 // hidden items'
 #define EVENT_WORK_COUNT 431
 #define EVENT_FLAG_SAVED_COUNT 3064

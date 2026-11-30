@@ -154,9 +154,9 @@ L_0213:
 
 PokestarStudios3_Npc_PolicemanThanks:
     ActorsPauseAll
-    PokestarGetLevel EVENT_WORK_0x400f
+    PokestarGetLevel EVENT_WORK_LOCAL_0F
     WordSetPlayerName 0
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_024F
@@ -212,10 +212,10 @@ PokestarStudios3_Npc_PokemonCry:
 PokestarStudios3_Npc_ClerkF:
     ActorsPauseAll
     WordSetPlayerName 0
-    PokestarGetLevel EVENT_WORK_0x400f
+    PokestarGetLevel EVENT_WORK_LOCAL_0F
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8022, 7
-    WorkAdd 0x8022, EVENT_WORK_0x400f
+    WorkAdd 0x8022, EVENT_WORK_LOCAL_0F
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     ParentActorMessage MSGFILE_SCRIPT, 0x8022, 0, 0
@@ -229,9 +229,9 @@ PokestarStudios3_Npc_ClerkF:
 PokestarStudios3_Npc_PokefanM:
     ActorsPauseAll
     WordSetPlayerName 0
-    PokestarGetLevel EVENT_WORK_0x400f
+    PokestarGetLevel EVENT_WORK_LOCAL_0F
     WorkSetConst 0x8023, 0
-    WorkCmpConst EVENT_WORK_0x400f, 0
+    WorkCmpConst EVENT_WORK_LOCAL_0F, 0
     VMJumpIf CMP_EQ, L_0314
     VMJump L_0320
 
@@ -240,11 +240,11 @@ L_0314:
     VMJump L_0378
 
 L_0320:
-    WorkCmpConst EVENT_WORK_0x400f, 1
+    WorkCmpConst EVENT_WORK_LOCAL_0F, 1
     VMJumpIf CMP_EQ, L_034D
-    WorkCmpConst EVENT_WORK_0x400f, 2
+    WorkCmpConst EVENT_WORK_LOCAL_0F, 2
     VMJumpIf CMP_EQ, L_034D
-    WorkCmpConst EVENT_WORK_0x400f, 3
+    WorkCmpConst EVENT_WORK_LOCAL_0F, 3
     VMJumpIf CMP_EQ, L_034D
     VMJump L_0359
 
@@ -253,7 +253,7 @@ L_034D:
     VMJump L_0378
 
 L_0359:
-    WorkCmpConst EVENT_WORK_0x400f, 4
+    WorkCmpConst EVENT_WORK_LOCAL_0F, 4
     VMJumpIf CMP_EQ, L_036C
     VMJump L_0378
 

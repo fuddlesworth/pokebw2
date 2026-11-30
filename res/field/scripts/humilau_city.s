@@ -33,7 +33,7 @@ HumilauCity_Init_Flags:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_007D
-    WorkSetConst EVENT_WORK_0x4000, 1
+    WorkSetConst EVENT_WORK_LOCAL_00, 1
 
 L_007D:
     VMHalt
@@ -49,7 +49,7 @@ L_009E:
     VMStackPushFlag EVENT_FLAG_HUMILAU_CITY_TALKED_TO_RICH_BOY
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -346,7 +346,7 @@ HumilauCity_Trigger_FaceBoard:
     ActorCommandWait
 
 L_04C3:
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04EF
@@ -355,18 +355,18 @@ L_04C3:
     LastKeyWait
     InfoMessageClose
     FlagSet EVENT_FLAG_DAILY_HUMILAU_CITY_FACE_BOARD
-    WorkSetConst EVENT_WORK_0x4000, 1
+    WorkSetConst EVENT_WORK_LOCAL_00, 1
     VMJump L_070A
 
 L_04EF:
     FlagReset EVENT_FLAG_HUMILAU_CITY_HIDE_VETERAN_FACE_BOARD
-    WorkSetConst EVENT_WORK_0x4000, 1
+    WorkSetConst EVENT_WORK_LOCAL_00, 1
     // "There's a face board![f000]븁\u0000"
     InfoMessage HumilauCity_Text_TheresFaceBoard, 2
     InfoMessageClose
     ActorAdd 6
-    Random EVENT_WORK_0x4001, 4
-    VMStackPush EVENT_WORK_0x4001
+    Random EVENT_WORK_LOCAL_01, 4
+    VMStackPush EVENT_WORK_LOCAL_01
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0531
@@ -374,7 +374,7 @@ L_04EF:
     VMJump L_05A0
 
 L_0531:
-    VMStackPush EVENT_WORK_0x4001
+    VMStackPush EVENT_WORK_LOCAL_01
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0558
@@ -382,7 +382,7 @@ L_0531:
     VMJump L_05A0
 
 L_0558:
-    VMStackPush EVENT_WORK_0x4001
+    VMStackPush EVENT_WORK_LOCAL_01
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_057F
@@ -390,7 +390,7 @@ L_0558:
     VMJump L_05A0
 
 L_057F:
-    VMStackPush EVENT_WORK_0x4001
+    VMStackPush EVENT_WORK_LOCAL_01
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_05A0
@@ -420,7 +420,7 @@ L_05DF:
     FadeExWait
     SEWait
     VMSleep 8
-    VMStackPush EVENT_WORK_0x4001
+    VMStackPush EVENT_WORK_LOCAL_01
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_062A
@@ -429,7 +429,7 @@ L_05DF:
     VMJump L_069D
 
 L_062A:
-    VMStackPush EVENT_WORK_0x4001
+    VMStackPush EVENT_WORK_LOCAL_01
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_064F
@@ -438,7 +438,7 @@ L_062A:
     VMJump L_069D
 
 L_064F:
-    VMStackPush EVENT_WORK_0x4001
+    VMStackPush EVENT_WORK_LOCAL_01
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0674
@@ -447,7 +447,7 @@ L_064F:
     VMJump L_069D
 
 L_0674:
-    VMStackPush EVENT_WORK_0x4001
+    VMStackPush EVENT_WORK_LOCAL_01
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_069D

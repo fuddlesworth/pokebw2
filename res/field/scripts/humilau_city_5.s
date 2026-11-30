@@ -16,7 +16,7 @@ HumilauCity5_Npc_NurseHeartScale:
     WorkSetConst 0x8025, 0
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0061
@@ -27,7 +27,7 @@ HumilauCity5_Npc_NurseHeartScale:
     VMJump L_01E3
 
 L_0061:
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPushFlag EVENT_FLAG_HUMILAU_CITY_5_RECEIVED_HEART_SCALE_FROM_NURSE
@@ -117,7 +117,7 @@ L_01AC:
     VMJump L_01E3
 
 L_01B2:
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPushFlag EVENT_FLAG_HUMILAU_CITY_5_RECEIVED_HEART_SCALE_FROM_NURSE

@@ -76,7 +76,7 @@ void LocalXtransceiverSupport_Setup(LocalXtransceiverPersonFuncs *funcs, Message
     funcs->topicNames[0] = 26;
     funcs->topics[1] = LocalXtransceiverSupport_Happiness;
     funcs->topicNames[1] = 27;
-    if (EventWork_FlagGet(GameData_GetEventWork(gameData), EVENT_FLAG_0x0960)) {
+    if (EventWork_FlagGet(GameData_GetEventWork(gameData), EVENT_FLAG_GAME_CLEARED)) {
         funcs->topics[2] = LocalXtransceiverSupport_EffortValues;
         funcs->topicNames[2] = 28;
         funcs->topics[3] = LocalXtransceiverSupport_Bye;

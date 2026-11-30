@@ -15,7 +15,7 @@ AccumulaTown7_Npc_PokedexQuiz:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_008A
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_004C
@@ -23,7 +23,7 @@ AccumulaTown7_Npc_PokedexQuiz:
     VMJump L_0084
 
 L_004C:
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_006B
@@ -31,7 +31,7 @@ L_004C:
     VMJump L_0084
 
 L_006B:
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0084

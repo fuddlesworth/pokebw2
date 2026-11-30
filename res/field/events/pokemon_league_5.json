@@ -41,7 +41,7 @@
     "triggers": [
         {
             "script": "PokemonLeague5_Trigger_ShauntalModel",
-            "var": "EVENT_WORK_0x4000",
+            "var": "EVENT_WORK_LOCAL_00",
             "value": 0,
             "type": 0,
             "grid": {
@@ -55,7 +55,7 @@
         },
         {
             "script": "PokemonLeague5_Trigger_WarpPad",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 555,
             "type": 0,
             "grid": {
@@ -69,7 +69,7 @@
         },
         {
             "script": "PokemonLeague5_Trigger_ShauntalRoomChange",
-            "var": "EVENT_WORK_0x4001",
+            "var": "EVENT_WORK_LOCAL_01",
             "value": 0,
             "type": 0,
             "rail": {

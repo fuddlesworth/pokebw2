@@ -26,54 +26,54 @@ VirbankCityGym2_Init_BadgeCheck:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_007C
-    WorkSetConst EVENT_WORK_0x4000, 1
-    WorkSetConst EVENT_WORK_0x4003, 1
+    WorkSetConst EVENT_WORK_LOCAL_00, 1
+    WorkSetConst EVENT_WORK_LOCAL_03, 1
     VMJump L_0088
 
 L_007C:
-    WorkSetConst EVENT_WORK_0x4000, 0
-    WorkSetConst EVENT_WORK_0x4003, 0
+    WorkSetConst EVENT_WORK_LOCAL_00, 0
+    WorkSetConst EVENT_WORK_LOCAL_03, 0
 
 L_0088:
     VMStackPushFlag EVENT_FLAG_VIRBANK_CITY_GYM_2_BEAT_GYM_TRAINER_B
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00A7
-    WorkSetConst EVENT_WORK_0x4001, 1
+    WorkSetConst EVENT_WORK_LOCAL_01, 1
     VMJump L_00AD
 
 L_00A7:
-    WorkSetConst EVENT_WORK_0x4001, 0
+    WorkSetConst EVENT_WORK_LOCAL_01, 0
 
 L_00AD:
     VMJump L_00BF
 
 L_00B3:
-    WorkSetConst EVENT_WORK_0x4000, 0
-    WorkSetConst EVENT_WORK_0x4001, 0
+    WorkSetConst EVENT_WORK_LOCAL_00, 0
+    WorkSetConst EVENT_WORK_LOCAL_01, 0
 
 L_00BF:
     VMStackPushFlag EVENT_FLAG_VIRBANK_CITY_GYM_2_HIDE_ROXIE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00EA
-    WorkSetConst EVENT_WORK_0x4000, 1
-    WorkSetConst EVENT_WORK_0x4001, 1
-    WorkSetConst EVENT_WORK_0x4002, 1
-    WorkSetConst EVENT_WORK_0x4003, 1
+    WorkSetConst EVENT_WORK_LOCAL_00, 1
+    WorkSetConst EVENT_WORK_LOCAL_01, 1
+    WorkSetConst EVENT_WORK_LOCAL_02, 1
+    WorkSetConst EVENT_WORK_LOCAL_03, 1
 
 L_00EA:
     VMHalt
 
 VirbankCityGym2_Init_Setup:
-    VMStackPush EVENT_WORK_0x4000
+    VMStackPush EVENT_WORK_LOCAL_00
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0103
     VirbankGymSetActorFlag 1
 
 L_0103:
-    VMStackPush EVENT_WORK_0x4001
+    VMStackPush EVENT_WORK_LOCAL_01
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_011A
@@ -84,10 +84,10 @@ L_011A:
 
 VirbankCityGym2_Npc_RoxieBattle:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x4000
+    VMStackPush EVENT_WORK_LOCAL_00
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4001
+    VMStackPush EVENT_WORK_LOCAL_01
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_OR
@@ -116,7 +116,7 @@ L_0188:
     VirbankGymStopModelAnimations 0
     VirbankGymStopModelAnimations 1
     VirbankGymStopModelAnimations 2
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01BD
@@ -343,7 +343,7 @@ L_0478:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_049B
     InteractiveSoundSwitchDisable 3
-    WorkSetConst EVENT_WORK_0x4002, 1
+    WorkSetConst EVENT_WORK_LOCAL_02, 1
 
 L_049B:
     VMReturn
@@ -357,8 +357,8 @@ L_049D:
     InteractiveSoundSwitchDisable 1
     InteractiveSoundSwitchDisable 4
     VirbankGymSetActorFlag 1
-    WorkSetConst EVENT_WORK_0x4000, 1
-    WorkSetConst EVENT_WORK_0x4003, 1
+    WorkSetConst EVENT_WORK_LOCAL_00, 1
+    WorkSetConst EVENT_WORK_LOCAL_03, 1
 
 L_04CE:
     VMReturn
@@ -371,7 +371,7 @@ L_04D0:
     VMJumpIf CMP_STACK, L_04F7
     InteractiveSoundSwitchDisable 2
     VirbankGymSetActorFlag 2
-    WorkSetConst EVENT_WORK_0x4001, 1
+    WorkSetConst EVENT_WORK_LOCAL_01, 1
 
 L_04F7:
     VMReturn

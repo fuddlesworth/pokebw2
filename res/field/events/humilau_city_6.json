@@ -101,7 +101,7 @@
     "triggers": [
         {
             "script": "HumilauCity6_Trigger_Scolding",
-            "var": "EVENT_WORK_0x400f",
+            "var": "EVENT_WORK_LOCAL_0F",
             "value": 1,
             "type": 0,
             "grid": {

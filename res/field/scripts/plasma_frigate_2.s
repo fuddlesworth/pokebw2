@@ -103,7 +103,7 @@ PlasmaFrigate2_Event_GruntMultiBattle:
     // "[f000]Ā\u0001\u0001: Just to let you know...\nYou're about to feel my rage![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate2_Text_JustLetKnowYoure, 0, 6, 0
     MessageWindowCloseAll
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0172
@@ -111,7 +111,7 @@ PlasmaFrigate2_Event_GruntMultiBattle:
     VMJump L_019F
 
 L_0172:
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0195

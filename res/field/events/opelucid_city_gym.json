@@ -176,7 +176,7 @@
     "triggers": [
         {
             "script": "OpelucidCityGym_Trigger_MoveA",
-            "var": "EVENT_WORK_0x4000",
+            "var": "EVENT_WORK_LOCAL_00",
             "value": 1,
             "type": 0,
             "grid": {
@@ -190,7 +190,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveA",
-            "var": "EVENT_WORK_0x4000",
+            "var": "EVENT_WORK_LOCAL_00",
             "value": 1,
             "type": 0,
             "grid": {
@@ -204,7 +204,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveA",
-            "var": "EVENT_WORK_0x4000",
+            "var": "EVENT_WORK_LOCAL_00",
             "value": 1,
             "type": 0,
             "grid": {
@@ -218,7 +218,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveA",
-            "var": "EVENT_WORK_0x4000",
+            "var": "EVENT_WORK_LOCAL_00",
             "value": 1,
             "type": 0,
             "grid": {
@@ -232,7 +232,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveA",
-            "var": "EVENT_WORK_0x4000",
+            "var": "EVENT_WORK_LOCAL_00",
             "value": 1,
             "type": 0,
             "grid": {
@@ -246,7 +246,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveB",
-            "var": "EVENT_WORK_0x4001",
+            "var": "EVENT_WORK_LOCAL_01",
             "value": 1,
             "type": 0,
             "grid": {
@@ -260,7 +260,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveB",
-            "var": "EVENT_WORK_0x4001",
+            "var": "EVENT_WORK_LOCAL_01",
             "value": 1,
             "type": 0,
             "grid": {
@@ -274,7 +274,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveB",
-            "var": "EVENT_WORK_0x4001",
+            "var": "EVENT_WORK_LOCAL_01",
             "value": 1,
             "type": 0,
             "grid": {
@@ -288,7 +288,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveB",
-            "var": "EVENT_WORK_0x4001",
+            "var": "EVENT_WORK_LOCAL_01",
             "value": 1,
             "type": 0,
             "grid": {
@@ -302,7 +302,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveB",
-            "var": "EVENT_WORK_0x4001",
+            "var": "EVENT_WORK_LOCAL_01",
             "value": 1,
             "type": 0,
             "grid": {
@@ -316,7 +316,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveC",
-            "var": "EVENT_WORK_0x4002",
+            "var": "EVENT_WORK_LOCAL_02",
             "value": 1,
             "type": 0,
             "grid": {
@@ -330,7 +330,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveC",
-            "var": "EVENT_WORK_0x4002",
+            "var": "EVENT_WORK_LOCAL_02",
             "value": 1,
             "type": 0,
             "grid": {
@@ -344,7 +344,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveC",
-            "var": "EVENT_WORK_0x4002",
+            "var": "EVENT_WORK_LOCAL_02",
             "value": 1,
             "type": 0,
             "grid": {
@@ -358,7 +358,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveC",
-            "var": "EVENT_WORK_0x4002",
+            "var": "EVENT_WORK_LOCAL_02",
             "value": 1,
             "type": 0,
             "grid": {
@@ -372,7 +372,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveC",
-            "var": "EVENT_WORK_0x4002",
+            "var": "EVENT_WORK_LOCAL_02",
             "value": 1,
             "type": 0,
             "grid": {
@@ -386,7 +386,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveDBattle",
-            "var": "EVENT_WORK_0x4003",
+            "var": "EVENT_WORK_LOCAL_03",
             "value": 1,
             "type": 0,
             "grid": {
@@ -400,7 +400,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveDBattle",
-            "var": "EVENT_WORK_0x4003",
+            "var": "EVENT_WORK_LOCAL_03",
             "value": 1,
             "type": 0,
             "grid": {
@@ -414,7 +414,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveDBattle",
-            "var": "EVENT_WORK_0x4003",
+            "var": "EVENT_WORK_LOCAL_03",
             "value": 1,
             "type": 0,
             "grid": {
@@ -428,7 +428,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveDBattle",
-            "var": "EVENT_WORK_0x4003",
+            "var": "EVENT_WORK_LOCAL_03",
             "value": 1,
             "type": 0,
             "grid": {
@@ -442,7 +442,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveDBattle",
-            "var": "EVENT_WORK_0x4003",
+            "var": "EVENT_WORK_LOCAL_03",
             "value": 1,
             "type": 0,
             "grid": {
@@ -456,7 +456,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveA",
-            "var": "EVENT_WORK_0x4000",
+            "var": "EVENT_WORK_LOCAL_00",
             "value": 1,
             "type": 0,
             "grid": {
@@ -470,7 +470,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveC",
-            "var": "EVENT_WORK_0x4002",
+            "var": "EVENT_WORK_LOCAL_02",
             "value": 1,
             "type": 0,
             "grid": {
@@ -484,7 +484,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveDBattle",
-            "var": "EVENT_WORK_0x4003",
+            "var": "EVENT_WORK_LOCAL_03",
             "value": 1,
             "type": 0,
             "grid": {
@@ -498,7 +498,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveB",
-            "var": "EVENT_WORK_0x4001",
+            "var": "EVENT_WORK_LOCAL_01",
             "value": 1,
             "type": 0,
             "grid": {
@@ -512,7 +512,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveA",
-            "var": "EVENT_WORK_0x4000",
+            "var": "EVENT_WORK_LOCAL_00",
             "value": 1,
             "type": 0,
             "grid": {
@@ -526,7 +526,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveC",
-            "var": "EVENT_WORK_0x4002",
+            "var": "EVENT_WORK_LOCAL_02",
             "value": 1,
             "type": 0,
             "grid": {
@@ -540,7 +540,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveDBattle",
-            "var": "EVENT_WORK_0x4003",
+            "var": "EVENT_WORK_LOCAL_03",
             "value": 1,
             "type": 0,
             "grid": {
@@ -554,7 +554,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveB",
-            "var": "EVENT_WORK_0x4001",
+            "var": "EVENT_WORK_LOCAL_01",
             "value": 1,
             "type": 0,
             "grid": {
@@ -568,7 +568,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveA",
-            "var": "EVENT_WORK_0x4000",
+            "var": "EVENT_WORK_LOCAL_00",
             "value": 1,
             "type": 0,
             "grid": {
@@ -582,7 +582,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveC",
-            "var": "EVENT_WORK_0x4002",
+            "var": "EVENT_WORK_LOCAL_02",
             "value": 1,
             "type": 0,
             "grid": {
@@ -596,7 +596,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveDBattle",
-            "var": "EVENT_WORK_0x4003",
+            "var": "EVENT_WORK_LOCAL_03",
             "value": 1,
             "type": 0,
             "grid": {
@@ -610,7 +610,7 @@
         },
         {
             "script": "OpelucidCityGym_Trigger_MoveB",
-            "var": "EVENT_WORK_0x4001",
+            "var": "EVENT_WORK_LOCAL_01",
             "value": 1,
             "type": 0,
             "grid": {

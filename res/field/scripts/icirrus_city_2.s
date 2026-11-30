@@ -28,8 +28,8 @@ IcirrusCity2_Init_Actors:
     VMHalt
 
 IcirrusCity2_Init_Flags:
-    MemoryLinkCheckFlag 0, EVENT_WORK_0x400c
-    VMStackPush EVENT_WORK_0x400c
+    MemoryLinkCheckFlag 0, EVENT_WORK_LOCAL_0C
+    VMStackPush EVENT_WORK_LOCAL_0C
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_ICIRRUS_CITY_SCIENTIST_TALK
@@ -44,11 +44,11 @@ L_008D:
     VMHalt
 
 L_0095:
-    MemoryLinkCheckFlag 0, EVENT_WORK_0x400c
+    MemoryLinkCheckFlag 0, EVENT_WORK_LOCAL_0C
     VMStackPushFlag EVENT_FLAG_ICIRRUS_CITY_2_BRYCEN_THANKED_PLAYER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x400c
+    VMStackPush EVENT_WORK_LOCAL_0C
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_ICIRRUS_CITY_SCIENTIST_TALK
@@ -63,11 +63,11 @@ L_00D2:
     VMReturn
 
 L_00D4:
-    MemoryLinkCheckFlag 0, EVENT_WORK_0x400c
+    MemoryLinkCheckFlag 0, EVENT_WORK_LOCAL_0C
     VMStackPushFlag EVENT_FLAG_ICIRRUS_CITY_2_BRYCEN_THANKED_PLAYER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x400c
+    VMStackPush EVENT_WORK_LOCAL_0C
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_ICIRRUS_CITY_SCIENTIST_TALK
@@ -92,8 +92,8 @@ IcirrusCity2_Npc_Scientist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    MemoryLinkCheckFlag 0, EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x400f
+    MemoryLinkCheckFlag 0, EVENT_WORK_LOCAL_0F
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_ICIRRUS_CITY_SCIENTIST_TALK
@@ -116,7 +116,7 @@ L_0186:
     VMStackPushFlag EVENT_FLAG_ICIRRUS_CITY_2_BRYCEN_THANKED_PLAYER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -324,19 +324,19 @@ IcirrusCity2_Trigger_Switch1:
     SEPlay SEQ_SE_FLD_64
     IcirrusGymCallSwitchAnim 0
     IcirrusGymCallFlipSwitch 0
-    VMStackPush EVENT_WORK_0x4001
+    VMStackPush EVENT_WORK_LOCAL_01
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0487
     ActorSetGPosition 2, 19, 0, 54, 1
     ActorSetGPosition 3, 18, 0, 53, 1
-    WorkSetConst EVENT_WORK_0x4001, 1
+    WorkSetConst EVENT_WORK_LOCAL_01, 1
     VMJump L_04A5
 
 L_0487:
     ActorSetGPosition 2, 18, 0, 55, 1
     ActorSetGPosition 3, 17, 0, 54, 1
-    WorkSetConst EVENT_WORK_0x4001, 0
+    WorkSetConst EVENT_WORK_LOCAL_01, 0
 
 L_04A5:
     FinishAllEvents
@@ -348,19 +348,19 @@ IcirrusCity2_Trigger_Switch2:
     SEPlay SEQ_SE_FLD_64
     IcirrusGymCallSwitchAnim 1
     IcirrusGymCallFlipSwitch 1
-    VMStackPush EVENT_WORK_0x4002
+    VMStackPush EVENT_WORK_LOCAL_02
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04F0
     ActorSetGPosition 5, 55, 3, 42, 1
     ActorSetGPosition 6, 54, 3, 43, 1
-    WorkSetConst EVENT_WORK_0x4002, 1
+    WorkSetConst EVENT_WORK_LOCAL_02, 1
     VMJump L_050E
 
 L_04F0:
     ActorSetGPosition 5, 55, 3, 44, 1
     ActorSetGPosition 6, 56, 3, 43, 1
-    WorkSetConst EVENT_WORK_0x4002, 0
+    WorkSetConst EVENT_WORK_LOCAL_02, 0
 
 L_050E:
     FinishAllEvents
@@ -372,19 +372,19 @@ IcirrusCity2_Trigger_Switch3:
     SEPlay SEQ_SE_FLD_64
     IcirrusGymCallSwitchAnim 2
     IcirrusGymCallFlipSwitch 2
-    VMStackPush EVENT_WORK_0x4003
+    VMStackPush EVENT_WORK_LOCAL_03
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0559
     ActorSetGPosition 8, 17, 6, 32, 1
     ActorSetGPosition 9, 18, 6, 33, 1
-    WorkSetConst EVENT_WORK_0x4003, 1
+    WorkSetConst EVENT_WORK_LOCAL_03, 1
     VMJump L_0577
 
 L_0559:
     ActorSetGPosition 8, 16, 6, 33, 1
     ActorSetGPosition 9, 17, 6, 34, 1
-    WorkSetConst EVENT_WORK_0x4003, 0
+    WorkSetConst EVENT_WORK_LOCAL_03, 0
 
 L_0577:
     FinishAllEvents

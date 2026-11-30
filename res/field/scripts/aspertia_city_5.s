@@ -11,7 +11,7 @@ AspertiaCity5_Npc_Artist:
     ActorSetEyeToEye
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    VMStackPushFlag EVENT_FLAG_0x0961
+    VMStackPushFlag EVENT_FLAG_FIELD_MENU_HAS_POKEMON
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0045
@@ -40,7 +40,7 @@ AspertiaCity5_Npc_TakeGoodCare:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x0961
+    VMStackPushFlag EVENT_FLAG_FIELD_MENU_HAS_POKEMON
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0094

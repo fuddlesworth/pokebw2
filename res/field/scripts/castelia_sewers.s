@@ -85,7 +85,7 @@ L_00DB:
 L_0127:
     ActorCommandExec 255, CasteliaSewers_Movement_RivalHurry_Player_1
     ActorCommandWait
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0194
@@ -108,7 +108,7 @@ L_0127:
     VMJump L_0241
 
 L_0194:
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01F7
@@ -279,7 +279,7 @@ CasteliaSewers_Trigger_TeamPlasmaBattle:
     ActorCommandExec 254, CasteliaSewers_Movement_RivalHurry_Player_3
     ActorCommandExec 255, CasteliaSewers_Movement_RivalHurry_Player_3
     ActorCommandWait
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04A4
@@ -287,7 +287,7 @@ CasteliaSewers_Trigger_TeamPlasmaBattle:
     VMJump L_04D1
 
 L_04A4:
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04C7

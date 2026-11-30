@@ -17,7 +17,7 @@ PokemonLeague6_Init_Empty:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0037
-    WorkSetConst EVENT_WORK_0x400a, 555
+    WorkSetConst EVENT_WORK_LOCAL_0A, 555
 
 L_0037:
     VMHalt
@@ -33,7 +33,7 @@ L_0054:
     VMHalt
 
 PokemonLeague6_Init_SetCamera:
-    VMStackPush EVENT_WORK_0x4001
+    VMStackPush EVENT_WORK_LOCAL_01
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0071
@@ -54,7 +54,7 @@ PokemonLeague6_Npc_GrimsleyBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0204
@@ -66,7 +66,7 @@ PokemonLeague6_Npc_GrimsleyBattle:
     ActorMessage MSGFILE_SCRIPT, PokemonLeague6_Text_WhatWillDeterminedHere, 0, 1, 0
     MessageWindowCloseAll
     FlagSet EVENT_FLAG_POKEMON_LEAGUE_BEAT_GRIMSLEY
-    WorkSetConst EVENT_WORK_0x400a, 555
+    WorkSetConst EVENT_WORK_LOCAL_0A, 555
     WorkSetConst 0x8020, 0
     GameGetDifficulty 0x8020
     VMStackPush 0x8020
@@ -163,7 +163,7 @@ L_0204:
     ActorMessage MSGFILE_SCRIPT, PokemonLeague6_Text_LifeSeriousBattleHave, 0, 1, 0
     MessageWindowCloseAll
     FlagSet EVENT_FLAG_POKEMON_LEAGUE_BEAT_GRIMSLEY
-    WorkSetConst EVENT_WORK_0x400a, 555
+    WorkSetConst EVENT_WORK_LOCAL_0A, 555
     WorkSetConst 0x8021, 0
     GameGetDifficulty 0x8021
     VMStackPush 0x8021
@@ -261,7 +261,7 @@ PokemonLeague6_Trigger_GrimsleyGroup:
     PlayGrimsleyModel0Animation 0
     SEPlay SEQ_SE_SW_GEEMA_02
     VMSleep 25
-    WorkSetConst EVENT_WORK_0x4000, 1
+    WorkSetConst EVENT_WORK_LOCAL_00, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -276,7 +276,7 @@ PokemonLeague6_Trigger_GrimsleyRoomChange:
     VMSleep 50
     PlayGrimsleyGroup 1
     SEPlay SEQ_SE_SW_GEEMA_01
-    WorkSetConst EVENT_WORK_0x4001, 1
+    WorkSetConst EVENT_WORK_LOCAL_01, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

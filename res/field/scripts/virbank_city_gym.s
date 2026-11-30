@@ -14,17 +14,17 @@ VirbankCityGym_Init_Setup:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_004B
-    WorkSetConst EVENT_WORK_0x4000, 1
-    WorkSetConst EVENT_WORK_0x4001, 1
-    WorkSetConst EVENT_WORK_0x4002, 1
-    WorkSetConst EVENT_WORK_0x4003, 1
+    WorkSetConst EVENT_WORK_LOCAL_00, 1
+    WorkSetConst EVENT_WORK_LOCAL_01, 1
+    WorkSetConst EVENT_WORK_LOCAL_02, 1
+    WorkSetConst EVENT_WORK_LOCAL_03, 1
     VMJump L_0063
 
 L_004B:
-    WorkSetConst EVENT_WORK_0x4000, 0
-    WorkSetConst EVENT_WORK_0x4001, 1
-    WorkSetConst EVENT_WORK_0x4002, 1
-    WorkSetConst EVENT_WORK_0x4003, 1
+    WorkSetConst EVENT_WORK_LOCAL_00, 0
+    WorkSetConst EVENT_WORK_LOCAL_01, 1
+    WorkSetConst EVENT_WORK_LOCAL_02, 1
+    WorkSetConst EVENT_WORK_LOCAL_03, 1
 
 L_0063:
     VMHalt

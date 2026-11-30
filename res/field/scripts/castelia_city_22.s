@@ -109,7 +109,7 @@ L_01D6:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01F9
-    WorkSetConst EVENT_WORK_0x400a, 1
+    WorkSetConst EVENT_WORK_LOCAL_0A, 1
 
 L_01F9:
     // "When you came through the door,\nI remembered the melody![f000]븁\u0000\nAnd the Pokémon that had forgotten how\nto dance began to step lightly once more![f000]븁\u0000\nYou are the inspiration.\nYou are a mysterious child..."
@@ -173,7 +173,7 @@ L_02A7:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02CA
-    WorkSetConst EVENT_WORK_0x400a, 1
+    WorkSetConst EVENT_WORK_LOCAL_0A, 1
 
 L_02CA:
     VMStackPush 0x8010
@@ -394,7 +394,7 @@ L_0563:
     MessageWaitAdvance
     MessageWindowCloseAll
     FlagSet EVENT_FLAG_FUNFEST_MISSION_VETERAN_CASTELIA_CITY
-    WorkSetConst EVENT_WORK_0x400a, 2
+    WorkSetConst EVENT_WORK_LOCAL_0A, 2
     // "I'm going to have fun gathering Berries\nwith the people living in the countryside[f000]븀\u0000\nand the Pokémon I've met here in[f000]븀\u0000\nCastelia City![f000]븁\u0000\nOf course, I'll be humming\nMeloetta's tune while I gather them!"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity22_Text_ImGoingHaveFun, 4, 0, 0
     LastKeyWait
@@ -469,7 +469,7 @@ L_0640:
     MessageWindowCloseAll
     ActorWalkRoute 4, 2, 8, 0, 8, 0
     ActorCommandWait
-    WorkSetConst EVENT_WORK_0x400a, 2
+    WorkSetConst EVENT_WORK_LOCAL_0A, 2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

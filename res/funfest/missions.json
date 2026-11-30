@@ -1228,7 +1228,7 @@
             "variant": 0,
             "reward_item": "ITEM_PASS_ORB",
             "second_item": "ITEM_PREMIER_BALL",
-            "required_flag": "EVENT_FLAG_0x0960",
+            "required_flag": "EVENT_FLAG_GAME_CLEARED",
             "extra_seconds_index": 0,
             "levels": [
                 {
@@ -1270,7 +1270,7 @@
             "variant": 0,
             "reward_item": "ITEM_PASS_ORB",
             "second_item": "ITEM_PREMIER_BALL",
-            "required_flag": "EVENT_FLAG_0x0960",
+            "required_flag": "EVENT_FLAG_GAME_CLEARED",
             "extra_seconds_index": 0,
             "levels": [
                 {
@@ -1312,7 +1312,7 @@
             "variant": 2,
             "reward_item": "ITEM_PASS_ORB",
             "second_item": "ITEM_HEART_SCALE",
-            "required_flag": "EVENT_FLAG_0x0960",
+            "required_flag": "EVENT_FLAG_GAME_CLEARED",
             "extra_seconds_index": 0,
             "levels": [
                 {
@@ -1354,7 +1354,7 @@
             "variant": 1,
             "reward_item": "ITEM_PASS_ORB",
             "second_item": "ITEM_HEART_SCALE",
-            "required_flag": "EVENT_FLAG_0x0960",
+            "required_flag": "EVENT_FLAG_GAME_CLEARED",
             "extra_seconds_index": 0,
             "levels": [
                 {
@@ -1396,7 +1396,7 @@
             "variant": 0,
             "reward_item": "ITEM_MAX_REPEL",
             "second_item": "ITEM_PP_MAX",
-            "required_flag": "EVENT_FLAG_0x0960",
+            "required_flag": "EVENT_FLAG_GAME_CLEARED",
             "extra_seconds_index": 0,
             "levels": [
                 {
@@ -1438,7 +1438,7 @@
             "variant": 0,
             "reward_item": "ITEM_PASS_ORB",
             "second_item": "ITEM_NUGGET",
-            "required_flag": "EVENT_FLAG_0x0960",
+            "required_flag": "EVENT_FLAG_GAME_CLEARED",
             "extra_seconds_index": 0,
             "levels": [
                 {
@@ -1480,7 +1480,7 @@
             "variant": 0,
             "reward_item": "ITEM_PASS_ORB",
             "second_item": "ITEM_BIG_MUSHROOM",
-            "required_flag": "EVENT_FLAG_0x0960",
+            "required_flag": "EVENT_FLAG_GAME_CLEARED",
             "extra_seconds_index": 0,
             "levels": [
                 {
@@ -1522,7 +1522,7 @@
             "variant": 2,
             "reward_item": "ITEM_PASS_ORB",
             "second_item": "ITEM_PREMIER_BALL",
-            "required_flag": "EVENT_FLAG_0x0960",
+            "required_flag": "EVENT_FLAG_GAME_CLEARED",
             "extra_seconds_index": 0,
             "levels": [
                 {
@@ -1564,7 +1564,7 @@
             "variant": 1,
             "reward_item": "ITEM_PASS_ORB",
             "second_item": "ITEM_PREMIER_BALL",
-            "required_flag": "EVENT_FLAG_0x0960",
+            "required_flag": "EVENT_FLAG_GAME_CLEARED",
             "extra_seconds_index": 0,
             "levels": [
                 {
@@ -1816,7 +1816,7 @@
             "variant": 0,
             "reward_item": "ITEM_PASS_ORB",
             "second_item": "ITEM_MAX_REPEL",
-            "required_flag": "EVENT_FLAG_0x0960",
+            "required_flag": "EVENT_FLAG_GAME_CLEARED",
             "extra_seconds_index": 0,
             "levels": [
                 {

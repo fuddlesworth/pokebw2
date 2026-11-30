@@ -278,7 +278,7 @@
     "triggers": [
         {
             "script": "PokestarStudios_Global_TriggerLookingForward",
-            "var": "EVENT_WORK_0x4000",
+            "var": "EVENT_WORK_LOCAL_00",
             "value": 1,
             "type": 0,
             "grid": {
@@ -304,7 +304,7 @@
             "type": 1,
             "conditions": [
                 {
-                    "var": "EVENT_WORK_0x4001",
+                    "var": "EVENT_WORK_LOCAL_01",
                     "value": 1,
                     "script": "PokestarStudios_Global_InitMedal"
                 }

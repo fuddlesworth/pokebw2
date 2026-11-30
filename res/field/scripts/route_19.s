@@ -372,7 +372,7 @@ Route19_Npc_YoungsterLedge:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_ROUTE_19_TALKED_TO_YOUNGSTER_LEDGE
+    VMStackPushFlag EVENT_FLAG_LOCAL_10
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_069F
@@ -383,7 +383,7 @@ Route19_Npc_YoungsterLedge:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0689
-    FlagSet EVENT_FLAG_ROUTE_19_TALKED_TO_YOUNGSTER_LEDGE
+    FlagSet EVENT_FLAG_LOCAL_10
     // "That so...\nWell then, watch me carefully![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route19_Text_WellThenWatchCarefully, 0, 4, 0
     MessageWindowCloseAll

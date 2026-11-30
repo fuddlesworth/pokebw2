@@ -855,7 +855,7 @@ static u32 BattleRecorderBattleSubway_GetTrgMenu(BattleRecorderBattleSubwayWork 
 // Whether the Super lines are open and the player has taken the line
 static BOOL BattleRecorderBattleSubway_IsSuperSingle(BSubwayScoreData *score, GameData *gameData) {
     BOOL flag = BSubwayScoreData_SetFlag(score, BATTLE_SUBWAY_SCORE_FLAG_SINGLE_CLEARED, BATTLE_SUBWAY_FLAG_GET);
-    BOOL isOpen = EventWork_FlagGet(GameData_GetEventWork(gameData), EVENT_FLAG_0x0960);
+    BOOL isOpen = EventWork_FlagGet(GameData_GetEventWork(gameData), EVENT_FLAG_GAME_CLEARED);
 
     if (flag && isOpen) {
         return TRUE;
@@ -865,7 +865,7 @@ static BOOL BattleRecorderBattleSubway_IsSuperSingle(BSubwayScoreData *score, Ga
 
 static BOOL BattleRecorderBattleSubway_IsSuperDouble(BSubwayScoreData *score, GameData *gameData) {
     BOOL flag = BSubwayScoreData_SetFlag(score, BATTLE_SUBWAY_SCORE_FLAG_DOUBLE_CLEARED, BATTLE_SUBWAY_FLAG_GET);
-    BOOL isOpen = EventWork_FlagGet(GameData_GetEventWork(gameData), EVENT_FLAG_0x0960);
+    BOOL isOpen = EventWork_FlagGet(GameData_GetEventWork(gameData), EVENT_FLAG_GAME_CLEARED);
 
     if (flag && isOpen) {
         return TRUE;
@@ -875,7 +875,7 @@ static BOOL BattleRecorderBattleSubway_IsSuperDouble(BSubwayScoreData *score, Ga
 
 static BOOL BattleRecorderBattleSubway_IsSuperMulti(BSubwayScoreData *score, GameData *gameData) {
     BOOL flag = BSubwayScoreData_SetFlag(score, BATTLE_SUBWAY_SCORE_FLAG_MULTI_CLEARED, BATTLE_SUBWAY_FLAG_GET);
-    BOOL isOpen = EventWork_FlagGet(GameData_GetEventWork(gameData), EVENT_FLAG_0x0960);
+    BOOL isOpen = EventWork_FlagGet(GameData_GetEventWork(gameData), EVENT_FLAG_GAME_CLEARED);
 
     if (flag && isOpen) {
         return TRUE;

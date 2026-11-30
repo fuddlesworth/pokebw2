@@ -689,8 +689,8 @@ L_0A74:
     VMSleep 30
     ActorCommandExec 4, GiantChasm6_Movement_GhetsisBattle_Npc5_3
     ActorCommandWait
-    MemoryLinkIsPlayerLinked 0, EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x400f
+    MemoryLinkIsPlayerLinked 0, EVENT_WORK_LOCAL_0F
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 1
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_0AD7

@@ -15,7 +15,7 @@
     WorkSetConst 0x8020, 0
 
 UnityTower2_Init_SetActorPosition:
-    WorkSetConst EVENT_WORK_0x4001, 0
+    WorkSetConst EVENT_WORK_LOCAL_01, 0
     VMStackPush EVENT_WORK_UNITY_TOWER_ELEVATOR_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -364,7 +364,7 @@ UnityTower2_Trigger_Welcome:
     VMJump L_06AF
 
 L_04AE:
-    WorkCmpConst EVENT_WORK_0x4002, 2
+    WorkCmpConst EVENT_WORK_LOCAL_02, 2
     VMJumpIf CMP_EQ, L_04C1
     VMJump L_04CD
 
@@ -373,7 +373,7 @@ L_04C1:
     VMJump L_0685
 
 L_04CD:
-    WorkCmpConst EVENT_WORK_0x4002, 3
+    WorkCmpConst EVENT_WORK_LOCAL_02, 3
     VMJumpIf CMP_EQ, L_04E0
     VMJump L_04EC
 
@@ -382,7 +382,7 @@ L_04E0:
     VMJump L_0685
 
 L_04EC:
-    WorkCmpConst EVENT_WORK_0x4002, 4
+    WorkCmpConst EVENT_WORK_LOCAL_02, 4
     VMJumpIf CMP_EQ, L_04FF
     VMJump L_050B
 
@@ -391,7 +391,7 @@ L_04FF:
     VMJump L_0685
 
 L_050B:
-    WorkCmpConst EVENT_WORK_0x4002, 5
+    WorkCmpConst EVENT_WORK_LOCAL_02, 5
     VMJumpIf CMP_EQ, L_051E
     VMJump L_052A
 
@@ -400,7 +400,7 @@ L_051E:
     VMJump L_0685
 
 L_052A:
-    WorkCmpConst EVENT_WORK_0x4002, 6
+    WorkCmpConst EVENT_WORK_LOCAL_02, 6
     VMJumpIf CMP_EQ, L_053D
     VMJump L_0549
 
@@ -409,7 +409,7 @@ L_053D:
     VMJump L_0685
 
 L_0549:
-    WorkCmpConst EVENT_WORK_0x4002, 7
+    WorkCmpConst EVENT_WORK_LOCAL_02, 7
     VMJumpIf CMP_EQ, L_055C
     VMJump L_0568
 
@@ -418,7 +418,7 @@ L_055C:
     VMJump L_0685
 
 L_0568:
-    WorkCmpConst EVENT_WORK_0x4002, 8
+    WorkCmpConst EVENT_WORK_LOCAL_02, 8
     VMJumpIf CMP_EQ, L_057B
     VMJump L_0587
 
@@ -427,7 +427,7 @@ L_057B:
     VMJump L_0685
 
 L_0587:
-    WorkCmpConst EVENT_WORK_0x4002, 9
+    WorkCmpConst EVENT_WORK_LOCAL_02, 9
     VMJumpIf CMP_EQ, L_059A
     VMJump L_05A6
 
@@ -436,7 +436,7 @@ L_059A:
     VMJump L_0685
 
 L_05A6:
-    WorkCmpConst EVENT_WORK_0x4002, 10
+    WorkCmpConst EVENT_WORK_LOCAL_02, 10
     VMJumpIf CMP_EQ, L_05B9
     VMJump L_05C5
 
@@ -445,7 +445,7 @@ L_05B9:
     VMJump L_0685
 
 L_05C5:
-    WorkCmpConst EVENT_WORK_0x4002, 11
+    WorkCmpConst EVENT_WORK_LOCAL_02, 11
     VMJumpIf CMP_EQ, L_05D8
     VMJump L_05E4
 
@@ -454,7 +454,7 @@ L_05D8:
     VMJump L_0685
 
 L_05E4:
-    WorkCmpConst EVENT_WORK_0x4002, 12
+    WorkCmpConst EVENT_WORK_LOCAL_02, 12
     VMJumpIf CMP_EQ, L_05F7
     VMJump L_0603
 
@@ -463,7 +463,7 @@ L_05F7:
     VMJump L_0685
 
 L_0603:
-    WorkCmpConst EVENT_WORK_0x4002, 13
+    WorkCmpConst EVENT_WORK_LOCAL_02, 13
     VMJumpIf CMP_EQ, L_0616
     VMJump L_0622
 
@@ -472,7 +472,7 @@ L_0616:
     VMJump L_0685
 
 L_0622:
-    WorkCmpConst EVENT_WORK_0x4002, 14
+    WorkCmpConst EVENT_WORK_LOCAL_02, 14
     VMJumpIf CMP_EQ, L_0635
     VMJump L_0641
 
@@ -481,7 +481,7 @@ L_0635:
     VMJump L_0685
 
 L_0641:
-    WorkCmpConst EVENT_WORK_0x4002, 15
+    WorkCmpConst EVENT_WORK_LOCAL_02, 15
     VMJumpIf CMP_EQ, L_0654
     VMJump L_0660
 
@@ -490,7 +490,7 @@ L_0654:
     VMJump L_0685
 
 L_0660:
-    WorkCmpConst EVENT_WORK_0x4002, 16
+    WorkCmpConst EVENT_WORK_LOCAL_02, 16
     VMJumpIf CMP_EQ, L_0673
     VMJump L_067F
 
@@ -509,12 +509,12 @@ L_0685:
     WordSetPlayerName 3
     ActorMessage MSGFILE_SCRIPT, 0x8027, 4, 0, 0
     ActorMessageClose
-    WorkGet EVENT_WORK_UNITY_TOWER_POLICEMAN_STATE, EVENT_WORK_0x4002
+    WorkGet EVENT_WORK_UNITY_TOWER_POLICEMAN_STATE, EVENT_WORK_LOCAL_02
 
 L_06AF:
     ActorCommandExec 4, UnityTower2_Movement_Welcome_Policeman_3
     ActorCommandWait
-    WorkSetConst EVENT_WORK_0x4001, 0
+    WorkSetConst EVENT_WORK_LOCAL_01, 0
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -586,7 +586,7 @@ L_078C:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_07BD
-    WorkSetConst EVENT_WORK_0x4001, 1
+    WorkSetConst EVENT_WORK_LOCAL_01, 1
     VMJump L_0BBE
 
 L_07BD:
@@ -865,12 +865,12 @@ L_0B8C:
     VMStackPush 0x8029
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_0BBE
-    WorkSetConst EVENT_WORK_0x4001, 1
+    WorkSetConst EVENT_WORK_LOCAL_01, 1
     VMStackPush 0x802a
     VMStackPush EVENT_WORK_UNITY_TOWER_POLICEMAN_STATE
     VMStackCmp CMP_GT
     VMJumpIf CMP_STACK, L_0BBE
-    WorkGet EVENT_WORK_0x4002, 0x802a
+    WorkGet EVENT_WORK_LOCAL_02, 0x802a
 
 L_0BBE:
     VMReturn

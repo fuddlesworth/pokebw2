@@ -17,9 +17,9 @@
     ScriptEntriesEnd
 
 PokemonCenter_Global_InitMemoryLink:
-    MemoryLinkCheckFlag 0, EVENT_WORK_0x400f
+    MemoryLinkCheckFlag 0, EVENT_WORK_LOCAL_0F
     DebugPrint 80
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_POKEMON_CENTER_BATTLE_POINTS_STATE
@@ -31,7 +31,7 @@ PokemonCenter_Global_InitMemoryLink:
     FlagReset EVENT_FLAG_POKEMON_CENTER_HIDE_BREEDER
 
 L_0063:
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_007E
@@ -39,25 +39,25 @@ L_0063:
     FlagSet EVENT_FLAG_POKEMON_CENTER_HIDE_BREEDER
 
 L_007E:
-    WorkSetConst EVENT_WORK_0x400f, 0
+    WorkSetConst EVENT_WORK_LOCAL_0F, 0
     VMHalt
 
 PokemonCenter_Global_Empty:
     VMHalt
 
 PokemonCenter_Global_InitMemoryLinkActor:
-    MemoryLinkCheckFlag 0, EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x400f
+    MemoryLinkCheckFlag 0, EVENT_WORK_LOCAL_0F
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0310
     DebugPrint 30
-    RTGetZoneID EVENT_WORK_0x400c
+    RTGetZoneID EVENT_WORK_LOCAL_0C
     VMStackPushFlag EVENT_FLAG_POKEMON_CENTER_HIDE_BREEDER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0300
-    WorkCmpConst EVENT_WORK_0x400c, 8
+    WorkCmpConst EVENT_WORK_LOCAL_0C, 8
     VMJumpIf CMP_EQ, L_00CF
     VMJump L_00D9
 
@@ -66,7 +66,7 @@ L_00CF:
     VMJump L_0300
 
 L_00D9:
-    WorkCmpConst EVENT_WORK_0x400c, 20
+    WorkCmpConst EVENT_WORK_LOCAL_0C, 20
     VMJumpIf CMP_EQ, L_00EC
     VMJump L_00F6
 
@@ -75,7 +75,7 @@ L_00EC:
     VMJump L_0300
 
 L_00F6:
-    WorkCmpConst EVENT_WORK_0x400c, 41
+    WorkCmpConst EVENT_WORK_LOCAL_0C, 41
     VMJumpIf CMP_EQ, L_0109
     VMJump L_0113
 
@@ -84,7 +84,7 @@ L_0109:
     VMJump L_0300
 
 L_0113:
-    WorkCmpConst EVENT_WORK_0x400c, 65
+    WorkCmpConst EVENT_WORK_LOCAL_0C, 65
     VMJumpIf CMP_EQ, L_0126
     VMJump L_0130
 
@@ -93,7 +93,7 @@ L_0126:
     VMJump L_0300
 
 L_0130:
-    WorkCmpConst EVENT_WORK_0x400c, 99
+    WorkCmpConst EVENT_WORK_LOCAL_0C, 99
     VMJumpIf CMP_EQ, L_0143
     VMJump L_014D
 
@@ -102,7 +102,7 @@ L_0143:
     VMJump L_0300
 
 L_014D:
-    WorkCmpConst EVENT_WORK_0x400c, 109
+    WorkCmpConst EVENT_WORK_LOCAL_0C, 109
     VMJumpIf CMP_EQ, L_0160
     VMJump L_016A
 
@@ -111,7 +111,7 @@ L_0160:
     VMJump L_0300
 
 L_016A:
-    WorkCmpConst EVENT_WORK_0x400c, 115
+    WorkCmpConst EVENT_WORK_LOCAL_0C, 115
     VMJumpIf CMP_EQ, L_017D
     VMJump L_0187
 
@@ -120,7 +120,7 @@ L_017D:
     VMJump L_0300
 
 L_0187:
-    WorkCmpConst EVENT_WORK_0x400c, 122
+    WorkCmpConst EVENT_WORK_LOCAL_0C, 122
     VMJumpIf CMP_EQ, L_019A
     VMJump L_01A4
 
@@ -129,7 +129,7 @@ L_019A:
     VMJump L_0300
 
 L_01A4:
-    WorkCmpConst EVENT_WORK_0x400c, 146
+    WorkCmpConst EVENT_WORK_LOCAL_0C, 146
     VMJumpIf CMP_EQ, L_01B7
     VMJump L_01C1
 
@@ -138,7 +138,7 @@ L_01B7:
     VMJump L_0300
 
 L_01C1:
-    WorkCmpConst EVENT_WORK_0x400c, 1
+    WorkCmpConst EVENT_WORK_LOCAL_0C, 1
     VMJumpIf CMP_EQ, L_01D4
     VMJump L_01DE
 
@@ -147,7 +147,7 @@ L_01D4:
     VMJump L_0300
 
 L_01DE:
-    WorkCmpConst EVENT_WORK_0x400c, 425
+    WorkCmpConst EVENT_WORK_LOCAL_0C, 425
     VMJumpIf CMP_EQ, L_01F1
     VMJump L_01FB
 
@@ -156,7 +156,7 @@ L_01F1:
     VMJump L_0300
 
 L_01FB:
-    WorkCmpConst EVENT_WORK_0x400c, 435
+    WorkCmpConst EVENT_WORK_LOCAL_0C, 435
     VMJumpIf CMP_EQ, L_020E
     VMJump L_0218
 
@@ -165,7 +165,7 @@ L_020E:
     VMJump L_0300
 
 L_0218:
-    WorkCmpConst EVENT_WORK_0x400c, 454
+    WorkCmpConst EVENT_WORK_LOCAL_0C, 454
     VMJumpIf CMP_EQ, L_022B
     VMJump L_0235
 
@@ -174,7 +174,7 @@ L_022B:
     VMJump L_0300
 
 L_0235:
-    WorkCmpConst EVENT_WORK_0x400c, 472
+    WorkCmpConst EVENT_WORK_LOCAL_0C, 472
     VMJumpIf CMP_EQ, L_0248
     VMJump L_0252
 
@@ -183,7 +183,7 @@ L_0248:
     VMJump L_0300
 
 L_0252:
-    WorkCmpConst EVENT_WORK_0x400c, 398
+    WorkCmpConst EVENT_WORK_LOCAL_0C, 398
     VMJumpIf CMP_EQ, L_0265
     VMJump L_026F
 
@@ -192,7 +192,7 @@ L_0265:
     VMJump L_0300
 
 L_026F:
-    WorkCmpConst EVENT_WORK_0x400c, 407
+    WorkCmpConst EVENT_WORK_LOCAL_0C, 407
     VMJumpIf CMP_EQ, L_0282
     VMJump L_028C
 
@@ -201,7 +201,7 @@ L_0282:
     VMJump L_0300
 
 L_028C:
-    WorkCmpConst EVENT_WORK_0x400c, 413
+    WorkCmpConst EVENT_WORK_LOCAL_0C, 413
     VMJumpIf CMP_EQ, L_029F
     VMJump L_02A9
 
@@ -210,7 +210,7 @@ L_029F:
     VMJump L_0300
 
 L_02A9:
-    WorkCmpConst EVENT_WORK_0x400c, 443
+    WorkCmpConst EVENT_WORK_LOCAL_0C, 443
     VMJumpIf CMP_EQ, L_02BC
     VMJump L_02C6
 
@@ -219,7 +219,7 @@ L_02BC:
     VMJump L_0300
 
 L_02C6:
-    WorkCmpConst EVENT_WORK_0x400c, 460
+    WorkCmpConst EVENT_WORK_LOCAL_0C, 460
     VMJumpIf CMP_EQ, L_02D9
     VMJump L_02E3
 
@@ -228,7 +228,7 @@ L_02D9:
     VMJump L_0300
 
 L_02E3:
-    WorkCmpConst EVENT_WORK_0x400c, 602
+    WorkCmpConst EVENT_WORK_LOCAL_0C, 602
     VMJumpIf CMP_EQ, L_02F6
     VMJump L_0300
 
@@ -238,8 +238,8 @@ L_02F6:
 
 L_0300:
     FlagSet EVENT_FLAG_POKEMON_CENTER_HIDE_BREEDER
-    WorkSetConst EVENT_WORK_0x400f, 0
-    WorkSetConst EVENT_WORK_0x400c, 0
+    WorkSetConst EVENT_WORK_LOCAL_0F, 0
+    WorkSetConst EVENT_WORK_LOCAL_0C, 0
 
 L_0310:
     VMHalt
@@ -1184,7 +1184,7 @@ L_0FF1:
     WorkSetConst EVENT_WORK_POKEMON_CENTER_BATTLE_POINTS_STATE, 1
     WorkSetConst EVENT_WORK_0x4192, 0
     FlagSet EVENT_FLAG_POKEMON_CENTER_HIDE_BREEDER
-    FlagSet EVENT_FLAG_0x098a
+    FlagSet EVENT_FLAG_N_POKEMON_APPEAR
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

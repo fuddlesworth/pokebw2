@@ -327,7 +327,7 @@ static void WorldTournamentBattle_MakeDownloadedParty(PokemonParty *party, World
 
 // The rival whom the player battles in the tournament, by the starter that the player picked
 static int WorldTournamentBattle_GetRivalTrainerId(GameSystem *gsys) {
-    u16 *starter = EventWork_GetWorkPtr(GameData_GetEventWork(GSYS_GetGameData(gsys)), EVENT_WORK_0x4030);
+    u16 *starter = EventWork_GetWorkPtr(GameData_GetEventWork(GSYS_GetGameData(gsys)), EVENT_WORK_STARTER);
 
     switch (*starter) {
     case 0:

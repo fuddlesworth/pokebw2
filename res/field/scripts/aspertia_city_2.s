@@ -167,7 +167,7 @@ L_025B:
 L_0284:
     // "OK!\nStep two completed![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity2_Text_OkStepTwoCompleted, 0, 1, 0
-    VMStackPushFlag EVENT_FLAG_HEARD_MOVE_REMINDER_INTRODUCTION
+    VMStackPushFlag EVENT_FLAG_LOCAL_01
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02BC
@@ -305,7 +305,7 @@ AspertiaCity2_Trigger_HallOfFameReturn:
 
 AspertiaCity2_Npc_MomWelcome:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0515
@@ -349,7 +349,7 @@ L_0575:
 L_057B:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 999
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_05AD
@@ -366,7 +366,7 @@ L_05AD:
     ParentActorMessage MSGFILE_SCRIPT, AspertiaCity2_Text_MomWelcomeBackHey, 0, 0
     MessageWindowCloseAll
     VMCall L_05DE
-    Random EVENT_WORK_0x400a, 5
+    Random EVENT_WORK_LOCAL_0A, 5
     VMCall L_060C
     ParentActorMessage MSGFILE_SCRIPT, 0x8008, 0, 0
     LastKeyWait
@@ -381,13 +381,13 @@ L_05DE:
     MEWait
     FadeEx 3, 16, 0, 2
     FadeExWait
-    WorkSetConst EVENT_WORK_0x400f, 999
+    WorkSetConst EVENT_WORK_LOCAL_0F, 999
     RecordAdd 72, 1
     VMReturn
 
 L_060C:
     WordSetPlayerName 0
-    WorkCmpConst EVENT_WORK_0x400a, 0
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 0
     VMJumpIf CMP_EQ, L_0622
     VMJump L_062E
 
@@ -396,7 +396,7 @@ L_0622:
     VMJump L_06AA
 
 L_062E:
-    WorkCmpConst EVENT_WORK_0x400a, 1
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 1
     VMJumpIf CMP_EQ, L_0641
     VMJump L_064D
 
@@ -405,7 +405,7 @@ L_0641:
     VMJump L_06AA
 
 L_064D:
-    WorkCmpConst EVENT_WORK_0x400a, 2
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 2
     VMJumpIf CMP_EQ, L_0660
     VMJump L_066C
 
@@ -414,7 +414,7 @@ L_0660:
     VMJump L_06AA
 
 L_066C:
-    WorkCmpConst EVENT_WORK_0x400a, 3
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 3
     VMJumpIf CMP_EQ, L_067F
     VMJump L_068B
 
@@ -423,7 +423,7 @@ L_067F:
     VMJump L_06AA
 
 L_068B:
-    WorkCmpConst EVENT_WORK_0x400a, 4
+    WorkCmpConst EVENT_WORK_LOCAL_0A, 4
     VMJumpIf CMP_EQ, L_069E
     VMJump L_06AA
 

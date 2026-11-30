@@ -54,7 +54,7 @@ TubelineBridge_Npc_NoiseStudy:
     VMStackPush EVENT_WORK_TUBELINE_BRIDGE_NOISE_STUDY_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4003
+    VMStackPush EVENT_WORK_LOCAL_03
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_OR
@@ -62,8 +62,8 @@ TubelineBridge_Npc_NoiseStudy:
     // "Argh! Loud! It's way too noisy![f000]븁\u0000\nIt's all the trains! They never stop![f000]븁\u0000\nWhen the train runs below,\nit's unbearably noisy!"
     ActorMessage MSGFILE_SCRIPT, TubelineBridge_Text_ArghLoudItsWay, 1, 0, 1
     MessageWaitAdvance
-    Random EVENT_WORK_0x4002, 4
-    VMStackPush EVENT_WORK_0x4002
+    Random EVENT_WORK_LOCAL_02, 4
+    VMStackPush EVENT_WORK_LOCAL_02
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00F2
@@ -73,7 +73,7 @@ TubelineBridge_Npc_NoiseStudy:
     VMJump L_0161
 
 L_00F2:
-    VMStackPush EVENT_WORK_0x4002
+    VMStackPush EVENT_WORK_LOCAL_02
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0119
@@ -83,7 +83,7 @@ L_00F2:
     VMJump L_0161
 
 L_0119:
-    VMStackPush EVENT_WORK_0x4002
+    VMStackPush EVENT_WORK_LOCAL_02
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0140
@@ -93,7 +93,7 @@ L_0119:
     VMJump L_0161
 
 L_0140:
-    VMStackPush EVENT_WORK_0x4002
+    VMStackPush EVENT_WORK_LOCAL_02
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0161
@@ -140,7 +140,7 @@ L_01D8:
     ActorMessage MSGFILE_SCRIPT, TubelineBridge_Text_OhHeyHeyS, 1, 0, 1
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x4003, 1
+    WorkSetConst EVENT_WORK_LOCAL_03, 1
     VMJump L_0217
 
 L_0207:
@@ -194,8 +194,8 @@ TubelineBridge_Npc_BattleGirl:
 
 TubelineBridge_Npc_Biker:
     ActorsPauseAll
-    MemoryLinkIsPlayerLinked 0, EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x400f
+    MemoryLinkIsPlayerLinked 0, EVENT_WORK_LOCAL_0F
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 1
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_02DD

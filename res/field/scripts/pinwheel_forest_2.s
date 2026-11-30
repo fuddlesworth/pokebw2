@@ -168,7 +168,7 @@ L_0269:
     VMStackPush 0x8022
     VMStackPush 0x8024
     VMStackCmp CMP_NE
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_OR
@@ -234,7 +234,7 @@ L_0342:
     VMStackPop 0x8001
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_PINWHEEL_FOREST_2_SEEN_CHEREN_MEETING
-    WorkSetConst EVENT_WORK_0x400f, 0
+    WorkSetConst EVENT_WORK_LOCAL_0F, 0
     VMJump L_03D6
 
 L_03A6:
@@ -246,7 +246,7 @@ L_03A6:
     ActorCommandExec 21, PinwheelForest2_Movement_CherenMeeting_Npc21_2
     ActorCommandExec 255, PinwheelForest2_Movement_CherenMeeting_Player_2
     ActorCommandWait
-    WorkSetConst EVENT_WORK_0x400f, 1
+    WorkSetConst EVENT_WORK_LOCAL_0F, 1
 
 L_03D6:
     VMReturn

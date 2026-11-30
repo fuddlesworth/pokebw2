@@ -55,8 +55,8 @@ PokestarStudios_Init_ResetFlag:
     FlagReset EVENT_FLAG_POKESTAR_STUDIOS_HIDE_BRONZE_STATUE
 
 L_00C7:
-    PokestarGetLevel EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x400f
+    PokestarGetLevel EVENT_WORK_LOCAL_0F
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00E8
@@ -64,7 +64,7 @@ L_00C7:
     VMJump L_0151
 
 L_00E8:
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0109
@@ -73,7 +73,7 @@ L_00E8:
     VMJump L_0151
 
 L_0109:
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_012E
@@ -83,7 +83,7 @@ L_0109:
     VMJump L_0151
 
 L_012E:
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0151
@@ -569,8 +569,8 @@ PokestarStudios_Movement_SpecialDayScene_Npc0_7:
 PokestarStudios_Npc_ArtistWhy:
     ActorsPauseAll
     WordSetPlayerName 0
-    PokestarGetLevel EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x400f
+    PokestarGetLevel EVENT_WORK_LOCAL_0F
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 3
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_0954
@@ -604,8 +604,8 @@ L_0968:
 PokestarStudios_Npc_ArtistMovie:
     ActorsPauseAll
     WordSetPlayerName 0
-    PokestarGetLevel EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x400f
+    PokestarGetLevel EVENT_WORK_LOCAL_0F
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 3
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_09AE
@@ -729,8 +729,8 @@ PokestarStudios_Npc_ActorDressingRoom:
 PokestarStudios_Npc_Couple:
     ActorsPauseAll
     WordSetPlayerName 0
-    PokestarGetLevel EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x400f
+    PokestarGetLevel EVENT_WORK_LOCAL_0F
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 3
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_0AE2
@@ -756,8 +756,8 @@ L_0AF4:
 PokestarStudios_Npc_Harlequin:
     ActorsPauseAll
     WordSetPlayerName 0
-    PokestarGetLevel EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x400f
+    PokestarGetLevel EVENT_WORK_LOCAL_0F
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 2
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_0B30
@@ -770,7 +770,7 @@ PokestarStudios_Npc_Harlequin:
     VMJump L_0B71
 
 L_0B30:
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 4
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_0B5D
@@ -798,8 +798,8 @@ L_0B71:
 PokestarStudios_Npc_Dreamer:
     ActorsPauseAll
     WordSetPlayerName 0
-    PokestarGetLevel EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x400f
+    PokestarGetLevel EVENT_WORK_LOCAL_0F
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 3
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_0BAD

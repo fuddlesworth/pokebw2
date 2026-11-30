@@ -106,8 +106,8 @@ void FunfestMissionLogFApp_EndMission(LinkFestival *festival, FunfestMissionAppR
     LinkFestival_SetState(festival, 4);
     result->cleared = LinkFestival_IsTargetReached(festival, &result->total);
     if (!festival->info->isSpecial) {
-        if (festival->info->index == 0 && !EventWork_FlagGet(eventWork, EVENT_FLAG_0x0986)) {
-            EventWork_FlagSet(eventWork, EVENT_FLAG_0x0986);
+        if (festival->info->index == 0 && !EventWork_FlagGet(eventWork, EVENT_FLAG_FUNFEST_FIRST_MISSION_CLEARED)) {
+            EventWork_FlagSet(eventWork, EVENT_FLAG_FUNFEST_FIRST_MISSION_CLEARED);
             *EventWork_GetWorkPtr(eventWork, EVENT_WORK_ENTRALINK_VISIT_STATE) = result->cleared + 2;
         }
         result->newCount = FunfestRecords_UpdateMissionCount(funfest, (u8)festival->info->index, result->total);

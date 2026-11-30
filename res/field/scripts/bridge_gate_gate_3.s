@@ -12,7 +12,7 @@
     WorkSetConst 0x8022, 0
 
 BridgeGateGate3_Init_PlaceActors:
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0047
@@ -47,7 +47,7 @@ BridgeGateGate3_Npc_BackersF:
 
 BridgeGateGate3_Npc_BackersBridgeHalted:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00B0

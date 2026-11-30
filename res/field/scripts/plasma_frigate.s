@@ -38,7 +38,7 @@
 
 PlasmaFrigate_Init_ResetFlags:
     VMCall L_0277
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00AD
@@ -406,7 +406,7 @@ L_0796:
     ActorCommandExec 7, PlasmaFrigate_Movement_CherenMultiBattle_TeamPlasmaGruntM
     ActorCommandExec 8, PlasmaFrigate_Movement_CherenMultiBattle_TeamPlasmaGruntM
     ActorCommandWait
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_07CB
@@ -414,7 +414,7 @@ L_0796:
     VMJump L_07F8
 
 L_07CB:
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_07EE

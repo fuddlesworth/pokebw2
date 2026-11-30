@@ -197,7 +197,7 @@
     "triggers": [
         {
             "script": "AbyssalRuins7_Trigger_ClimbToRuins8Medal",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 0,
             "grid": {
@@ -211,7 +211,7 @@
         },
         {
             "script": "AbyssalRuins7_Trigger_Step1",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 6,
             "grid": {
@@ -225,7 +225,7 @@
         },
         {
             "script": "AbyssalRuins7_Trigger_Step2",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 6,
             "grid": {
@@ -239,7 +239,7 @@
         },
         {
             "script": "AbyssalRuins7_Trigger_Step3",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 6,
             "grid": {
@@ -253,7 +253,7 @@
         },
         {
             "script": "AbyssalRuins7_Trigger_Step4",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 6,
             "grid": {
@@ -281,7 +281,7 @@
         },
         {
             "script": "AbyssalRuins7_Trigger_ClimbToAbyssalRuins6",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 0,
             "grid": {
@@ -295,7 +295,7 @@
         },
         {
             "script": "AbyssalRuins7_Trigger_ClimbToAbyssalRuins6LooksLike",
-            "var": "EVENT_WORK_0x400a",
+            "var": "EVENT_WORK_LOCAL_0A",
             "value": 0,
             "type": 0,
             "grid": {

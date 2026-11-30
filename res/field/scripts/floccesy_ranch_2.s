@@ -90,7 +90,7 @@ FloccesyRanch2_Trigger_RivalBattle:
     // "[f000]Ā\u0001\u0001: Oh! Nice!\nYou've come here to toughen up![f000]븁\u0000\nAll right! Let's see how much\nstronger you've become! Come at me![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_OhNiceYouveCome, 0, 0, 0
     MessageWindowCloseAll
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01BF
@@ -98,7 +98,7 @@ FloccesyRanch2_Trigger_RivalBattle:
     VMJump L_01E8
 
 L_01BF:
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01E0
@@ -580,7 +580,7 @@ FloccesyRanch2_Movement_HerdierRescue_TeamPlasmaGruntM_2:
     WorkAnd 1, 17
     DebugPrint 18
     VMReturn
-    VMStackPushFlag EVENT_FLAG_0x000e
+    VMStackPushFlag EVENT_FLAG_LOCAL_0E
     PokemonPartyGetSpecies 0, 34
     VMNop
     FlagSet 0
@@ -853,7 +853,7 @@ L_0D10:
     MEWait
     FadeEx 3, 16, 0, 2
     FadeExWait
-    WorkSetConst EVENT_WORK_0x4001, 1
+    WorkSetConst EVENT_WORK_LOCAL_01, 1
     VMJump L_0D69
 
 L_0D5B:

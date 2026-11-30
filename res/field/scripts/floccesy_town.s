@@ -115,7 +115,7 @@ L_0187:
     // "Oh ho!\nIt's your friend's Town Map, is it?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyTown_Text_OhHoItsFriends, 0, 0, 0
     MessageWindowCloseAll
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01E3
@@ -123,7 +123,7 @@ L_0187:
     VMJump L_0206
 
 L_01E3:
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0201

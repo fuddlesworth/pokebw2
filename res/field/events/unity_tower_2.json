@@ -155,7 +155,7 @@
     "triggers": [
         {
             "script": "UnityTower2_Trigger_Welcome",
-            "var": "EVENT_WORK_0x4001",
+            "var": "EVENT_WORK_LOCAL_01",
             "value": 1,
             "type": 0,
             "grid": {

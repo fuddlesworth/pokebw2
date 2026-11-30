@@ -73,7 +73,7 @@ L_0112:
     VMStackPush EVENT_WORK_PINWHEEL_FOREST_2_GORM_CHEREN_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -85,7 +85,7 @@ L_0141:
     VMStackPush EVENT_WORK_PINWHEEL_FOREST_2_GORM_CHEREN_STATE
     VMStackPushConst 0
     VMStackCmp CMP_NE
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -769,7 +769,7 @@ L_0ACE:
     ActorCommandExec 7, NimbasaCity_Movement_PlasmaEncounter_Npc3_1
     ActorCommandWait
     TrainerCardGetSex 0x8023
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackPush 0x8023
@@ -781,7 +781,7 @@ L_0ACE:
     VMJump L_0C29
 
 L_0B53:
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackPush 0x8023
@@ -793,7 +793,7 @@ L_0B53:
     VMJump L_0C29
 
 L_0B86:
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPush 0x8023
@@ -805,7 +805,7 @@ L_0B86:
     VMJump L_0C29
 
 L_0BB9:
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPush 0x8023
@@ -817,7 +817,7 @@ L_0BB9:
     VMJump L_0C29
 
 L_0BEC:
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMStackPush 0x8023
@@ -1166,7 +1166,7 @@ NimbasaCity_Trigger_VsRecorder:
     BMHndAnimWait 0x8025
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8027, 0
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_10E6
@@ -1191,7 +1191,7 @@ L_111F:
     ActorMessage MSGFILE_SCRIPT, 0x8027, 251, 0, 0
 
 L_112B:
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1172

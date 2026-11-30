@@ -573,9 +573,9 @@ u8 FieldMenu_GetMenuType(GameData *gameData, EventWork *eventWork, u32 zoneId) {
         type = FIELD_MENU_TYPE_ROYAL_UNOVA;
     } else if (GameData_IsForceSeasonSync(gameData)) {
         type = FIELD_MENU_TYPE_FORCE_SEASON_SYNC;
-    } else if (!EventWork_FlagGet(eventWork, EVENT_FLAG_0x0961)) {
+    } else if (!EventWork_FlagGet(eventWork, EVENT_FLAG_FIELD_MENU_HAS_POKEMON)) {
         type = FIELD_MENU_TYPE_NO_POKEMON;
-    } else if (!EventWork_FlagGet(eventWork, EVENT_FLAG_0x0962)) {
+    } else if (!EventWork_FlagGet(eventWork, EVENT_FLAG_FIELD_MENU_HAS_POKEDEX)) {
         type = FIELD_MENU_TYPE_NO_POKEDEX;
     } else if (IsZoneBlackTowerOrWhiteTreehollow(zoneId)) {
         type = FIELD_MENU_TYPE_INFINITY_DUNGEON;

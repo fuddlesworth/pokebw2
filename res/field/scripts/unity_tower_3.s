@@ -221,7 +221,7 @@ UnityTower3_Npc_Attendant:
 
 UnityTower3_Npc_Visitor:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x4000, 0
+    WorkSetConst EVENT_WORK_LOCAL_00, 0
     VMCall L_037D
     FinishAllEvents
     ActorsUnpauseAll
@@ -229,7 +229,7 @@ UnityTower3_Npc_Visitor:
 
 UnityTower3_Npc_Visitor_2:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x4000, 1
+    WorkSetConst EVENT_WORK_LOCAL_00, 1
     VMCall L_037D
     FinishAllEvents
     ActorsUnpauseAll
@@ -237,7 +237,7 @@ UnityTower3_Npc_Visitor_2:
 
 UnityTower3_Npc_Visitor_3:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x4000, 2
+    WorkSetConst EVENT_WORK_LOCAL_00, 2
     VMCall L_037D
     FinishAllEvents
     ActorsUnpauseAll
@@ -245,7 +245,7 @@ UnityTower3_Npc_Visitor_3:
 
 UnityTower3_Npc_Visitor_4:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x4000, 3
+    WorkSetConst EVENT_WORK_LOCAL_00, 3
     VMCall L_037D
     FinishAllEvents
     ActorsUnpauseAll
@@ -253,7 +253,7 @@ UnityTower3_Npc_Visitor_4:
 
 UnityTower3_Npc_Visitor_5:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x4000, 4
+    WorkSetConst EVENT_WORK_LOCAL_00, 4
     VMCall L_037D
     FinishAllEvents
     ActorsUnpauseAll
@@ -263,17 +263,17 @@ L_037D:
     WorkSetConst 0x802a, 0
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    UnityTowerGetVisitorParam EVENT_WORK_0x4000, 0x8010
+    UnityTowerGetVisitorParam EVENT_WORK_LOCAL_00, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03B4
-    MarkPartnerCandidate EVENT_WORK_0x4000
-    UnityTowerInitVisitorMessage EVENT_WORK_0x4000, 1, 0x802a
+    MarkPartnerCandidate EVENT_WORK_LOCAL_00
+    UnityTowerInitVisitorMessage EVENT_WORK_LOCAL_00, 1, 0x802a
     VMJump L_03BC
 
 L_03B4:
-    UnityTowerInitVisitorMessage EVENT_WORK_0x4000, 0, 0x802a
+    UnityTowerInitVisitorMessage EVENT_WORK_LOCAL_00, 0, 0x802a
 
 L_03BC:
     ParentActorMessage MSGFILE_SCRIPT, 0x802a, 0, 0

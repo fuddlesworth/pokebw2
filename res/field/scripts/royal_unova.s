@@ -323,7 +323,7 @@ RoyalUnova_Npc_OldMan:
 
 RoyalUnova_Npc_ShipTrainer:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x4000, 0
+    WorkSetConst EVENT_WORK_LOCAL_00, 0
     VMCall L_055B
     FinishAllEvents
     ActorsUnpauseAll
@@ -331,7 +331,7 @@ RoyalUnova_Npc_ShipTrainer:
 
 RoyalUnova_Npc_ShipTrainer_2:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x4000, 1
+    WorkSetConst EVENT_WORK_LOCAL_00, 1
     VMCall L_055B
     FinishAllEvents
     ActorsUnpauseAll
@@ -339,7 +339,7 @@ RoyalUnova_Npc_ShipTrainer_2:
 
 RoyalUnova_Npc_ShipTrainer_3:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x4000, 2
+    WorkSetConst EVENT_WORK_LOCAL_00, 2
     VMCall L_055B
     FinishAllEvents
     ActorsUnpauseAll
@@ -347,7 +347,7 @@ RoyalUnova_Npc_ShipTrainer_3:
 
 RoyalUnova_Npc_ShipTrainer_4:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x4000, 3
+    WorkSetConst EVENT_WORK_LOCAL_00, 3
     VMCall L_055B
     FinishAllEvents
     ActorsUnpauseAll
@@ -355,7 +355,7 @@ RoyalUnova_Npc_ShipTrainer_4:
 
 RoyalUnova_Npc_ShipTrainer_5:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x4000, 4
+    WorkSetConst EVENT_WORK_LOCAL_00, 4
     VMCall L_055B
     FinishAllEvents
     ActorsUnpauseAll
@@ -363,7 +363,7 @@ RoyalUnova_Npc_ShipTrainer_5:
 
 RoyalUnova_Npc_ShipTrainer_6:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x4000, 5
+    WorkSetConst EVENT_WORK_LOCAL_00, 5
     VMCall L_055B
     FinishAllEvents
     ActorsUnpauseAll
@@ -371,7 +371,7 @@ RoyalUnova_Npc_ShipTrainer_6:
 
 RoyalUnova_Npc_ShipTrainer_7:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x4000, 6
+    WorkSetConst EVENT_WORK_LOCAL_00, 6
     VMCall L_055B
     FinishAllEvents
     ActorsUnpauseAll
@@ -379,7 +379,7 @@ RoyalUnova_Npc_ShipTrainer_7:
 
 RoyalUnova_Npc_ShipTrainer_8:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x4000, 7
+    WorkSetConst EVENT_WORK_LOCAL_00, 7
     VMCall L_055B
     FinishAllEvents
     ActorsUnpauseAll
@@ -387,7 +387,7 @@ RoyalUnova_Npc_ShipTrainer_8:
 
 RoyalUnova_Npc_ShipTrainer_9:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x4000, 8
+    WorkSetConst EVENT_WORK_LOCAL_00, 8
     VMCall L_055B
     FinishAllEvents
     ActorsUnpauseAll
@@ -395,7 +395,7 @@ RoyalUnova_Npc_ShipTrainer_9:
 
 RoyalUnova_Npc_ShipTrainer_10:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x4000, 9
+    WorkSetConst EVENT_WORK_LOCAL_00, 9
     VMCall L_055B
     FinishAllEvents
     ActorsUnpauseAll
@@ -403,7 +403,7 @@ RoyalUnova_Npc_ShipTrainer_10:
 
 RoyalUnova_Npc_ShipTrainer_11:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x4000, 10
+    WorkSetConst EVENT_WORK_LOCAL_00, 10
     VMCall L_055B
     FinishAllEvents
     ActorsUnpauseAll
@@ -411,7 +411,7 @@ RoyalUnova_Npc_ShipTrainer_11:
 
 RoyalUnova_Npc_ShipTrainer_12:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x4000, 11
+    WorkSetConst EVENT_WORK_LOCAL_00, 11
     VMCall L_055B
     FinishAllEvents
     ActorsUnpauseAll
@@ -419,7 +419,7 @@ RoyalUnova_Npc_ShipTrainer_12:
 
 RoyalUnova_Npc_ShipTrainer_13:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x4000, 12
+    WorkSetConst EVENT_WORK_LOCAL_00, 12
     VMCall L_055B
     FinishAllEvents
     ActorsUnpauseAll
@@ -427,7 +427,7 @@ RoyalUnova_Npc_ShipTrainer_13:
 
 RoyalUnova_Npc_ShipTrainer_14:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x4000, 13
+    WorkSetConst EVENT_WORK_LOCAL_00, 13
     VMCall L_055B
     FinishAllEvents
     ActorsUnpauseAll
@@ -435,7 +435,7 @@ RoyalUnova_Npc_ShipTrainer_14:
 
 RoyalUnova_Npc_ShipBattle:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x4000, 14
+    WorkSetConst EVENT_WORK_LOCAL_00, 14
     VMCall L_055B
     FinishAllEvents
     ActorsUnpauseAll
@@ -443,7 +443,7 @@ RoyalUnova_Npc_ShipBattle:
 
 L_055B:
     WorkSetConst 0x8025, 0
-    PleasureBoatGetRoomInfo EVENT_WORK_0x4000, 5, 0, 0x8025
+    PleasureBoatGetRoomInfo EVENT_WORK_LOCAL_00, 5, 0, 0x8025
     DebugPrint 0x8025
     VMStackPush 0x8025
     VMStackPushConst 0
@@ -475,13 +475,13 @@ L_05CE:
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8027, 0
     WorkSetConst 0x8028, 0
-    PleasureBoatGetRoomInfo EVENT_WORK_0x4000, 8, 0, 0x8010
+    PleasureBoatGetRoomInfo EVENT_WORK_LOCAL_00, 8, 0, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0627
     WorkSetConst 0x8028, 1
-    PleasureBoatGetRoomInfo EVENT_WORK_0x4000, 7, 0x8028, 0x8026
+    PleasureBoatGetRoomInfo EVENT_WORK_LOCAL_00, 7, 0x8028, 0x8026
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     ParentActorMessage MSGFILE_SCRIPT, 0x8026, 0, 0
@@ -495,8 +495,8 @@ L_0627:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_06D8
     WorkSetConst 0x8028, 0
-    PleasureBoatGetRoomInfo EVENT_WORK_0x4000, 7, 0x8028, 0x8026
-    PleasureBoatGetRoomInfo EVENT_WORK_0x4000, 6, 0, 0x8027
+    PleasureBoatGetRoomInfo EVENT_WORK_LOCAL_00, 7, 0x8028, 0x8026
+    PleasureBoatGetRoomInfo EVENT_WORK_LOCAL_00, 6, 0, 0x8027
     DebugPrint 0x8027
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -515,7 +515,7 @@ L_0691:
     CallTrainerLose
 
 L_0693:
-    SetTrainerInfo EVENT_WORK_0x4000, 8, 0, 1
+    SetTrainerInfo EVENT_WORK_LOCAL_00, 8, 0, 1
     WorkSetConst 0x8029, 0
     WorkSetConst 0x802a, 0
     PleasureBoat_GetInfo 4, 0x8029
@@ -534,7 +534,7 @@ L_06D2:
 
 L_06D8:
     WorkSetConst 0x8028, 1
-    PleasureBoatGetRoomInfo EVENT_WORK_0x4000, 7, 0x8028, 0x8026
+    PleasureBoatGetRoomInfo EVENT_WORK_LOCAL_00, 7, 0x8028, 0x8026
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     ParentActorMessage MSGFILE_SCRIPT, 0x8026, 0, 0
@@ -546,7 +546,7 @@ L_06FC:
 
 L_06FE:
     WorkSetConst 0x802b, 0
-    PleasureBoatGetRoomInfo EVENT_WORK_0x4000, 7, 0, 0x802b
+    PleasureBoatGetRoomInfo EVENT_WORK_LOCAL_00, 7, 0, 0x802b
     DebugPrint 0x802b
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -558,14 +558,14 @@ L_06FE:
 
 L_072E:
     WorkSetConst 0x802c, 0
-    PleasureBoatGetRoomInfo EVENT_WORK_0x4000, 7, 0, 0x802c
+    PleasureBoatGetRoomInfo EVENT_WORK_LOCAL_00, 7, 0, 0x802c
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     ParentActorMessage MSGFILE_SCRIPT, 0x802c, 0, 0
     ActorMessageClose
     SEPlay SEQ_SE_FLD_78
     SEWait
-    PleasureBoatGetRoomInfo EVENT_WORK_0x4000, 7, 1, 0x802c
+    PleasureBoatGetRoomInfo EVENT_WORK_LOCAL_00, 7, 1, 0x802c
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     ParentActorMessage MSGFILE_SCRIPT, 0x802c, 0, 0
@@ -614,7 +614,7 @@ RoyalUnova_Movement_CruiseEnd_Player:
 RoyalUnova_Event_DepartToCastelia:
     ActorsPauseAll
     WorkSetConst 0x802d, 0
-    PleasureBoat_Create EVENT_FLAG_0x0960
+    PleasureBoat_Create EVENT_FLAG_GAME_CLEARED
     PleasureBoat_GetInfo 4, 0x802d
     ActorCommandExec 0, RoyalUnova_Movement_DepartToCastelia_Npc0
     ActorCommandExec 255, RoyalUnova_Movement_DepartToCastelia_Player

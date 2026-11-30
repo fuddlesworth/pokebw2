@@ -17,13 +17,13 @@ PokemonLeague5_Init_Empty:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0037
-    WorkSetConst EVENT_WORK_0x400a, 555
+    WorkSetConst EVENT_WORK_LOCAL_0A, 555
 
 L_0037:
     VMHalt
 
 PokemonLeague5_Init_SetPosition:
-    VMStackPush EVENT_WORK_0x4001
+    VMStackPush EVENT_WORK_LOCAL_01
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0058
@@ -40,7 +40,7 @@ L_0073:
     VMHalt
 
 PokemonLeague5_Init_SetCamera:
-    VMStackPush EVENT_WORK_0x4001
+    VMStackPush EVENT_WORK_LOCAL_01
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0096
@@ -65,7 +65,7 @@ PokemonLeague5_Npc_ShauntalBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0237
@@ -78,7 +78,7 @@ PokemonLeague5_Npc_ShauntalBattle:
     ActorMessageVersioned 1024, PokemonLeague5_Text_ThereOneManWho_2, PokemonLeague5_Text_ThereOneManWho, 0, 1, 0
     MessageWindowCloseAll
     FlagSet EVENT_FLAG_POKEMON_LEAGUE_BEAT_SHAUNTAL
-    WorkSetConst EVENT_WORK_0x400a, 555
+    WorkSetConst EVENT_WORK_LOCAL_0A, 555
     WorkSetConst 0x8020, 0
     GameGetDifficulty 0x8020
     VMStackPush 0x8020
@@ -218,7 +218,7 @@ L_02E4:
 L_02F0:
     MessageWindowCloseAll
     FlagSet EVENT_FLAG_POKEMON_LEAGUE_BEAT_SHAUNTAL
-    WorkSetConst EVENT_WORK_0x400a, 555
+    WorkSetConst EVENT_WORK_LOCAL_0A, 555
     WorkSetConst 0x8021, 0
     GameGetDifficulty 0x8021
     VMStackPush 0x8021
@@ -321,7 +321,7 @@ PokemonLeague5_Trigger_ShauntalModel:
     PlayShauntalModel 3
     VMSleep 7
     PlayShauntalModel 4
-    WorkSetConst EVENT_WORK_0x4000, 1
+    WorkSetConst EVENT_WORK_LOCAL_00, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -332,7 +332,7 @@ PokemonLeague5_Trigger_ShauntalRoomChange:
     SetCamera 1
     CallShauntalRoomChangeEvent 37
     CallShauntalModels6And9Event
-    WorkSetConst EVENT_WORK_0x4001, 1
+    WorkSetConst EVENT_WORK_LOCAL_01, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

@@ -101,7 +101,7 @@ CasteliaCityGym2_Npc_BurghGymLeader:
     VMJump L_0176
 
 L_013D:
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0166

@@ -191,7 +191,7 @@ L_02C2:
 
 PlasmaFrigate4_Npc_ColressRematch:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_PLASMA_FRIGATE_4_COLRESS_BATTLE_STATE
@@ -203,7 +203,7 @@ PlasmaFrigate4_Npc_ColressRematch:
     VMJump L_0418
 
 L_0319:
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_PLASMA_FRIGATE_4_COLRESS_BATTLE_STATE

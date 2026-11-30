@@ -129,7 +129,7 @@ BOOL ManualData_IsOpen(ManualData *data, u16 condition, GameData *gameData) {
         }
         break;
     case MANUAL_CONDITION_FLAG:
-        if (EventWork_FlagGet(GameData_GetEventWork(gameData), EVENT_FLAG_0x0960)) {
+        if (EventWork_FlagGet(GameData_GetEventWork(gameData), EVENT_FLAG_GAME_CLEARED)) {
             open = TRUE;
         }
         break;

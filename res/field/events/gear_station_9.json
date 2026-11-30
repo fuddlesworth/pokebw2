@@ -71,7 +71,7 @@
     "triggers": [
         {
             "script": "GearStationAgent_Global_TriggerAnville",
-            "var": "EVENT_WORK_0x400f",
+            "var": "EVENT_WORK_LOCAL_0F",
             "value": 0,
             "type": 0,
             "grid": {

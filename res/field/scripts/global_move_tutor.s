@@ -564,10 +564,10 @@ L_0747:
 L_0780:
     // "Well, that's just fine![f000]븁\u0000\nPick the move you want\nme to teach![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, GlobalMoveTutor_Text_WellThatsJustFine, 0, 0
-    WorkSetConst EVENT_WORK_0x400c, 0
-    WorkSetConst EVENT_WORK_0x400d, 0
-    WorkSetConst EVENT_WORK_0x400e, 0
-    WorkSetConst EVENT_WORK_0x400f, 0
+    WorkSetConst EVENT_WORK_LOCAL_0C, 0
+    WorkSetConst EVENT_WORK_LOCAL_0D, 0
+    WorkSetConst EVENT_WORK_LOCAL_0E, 0
+    WorkSetConst EVENT_WORK_LOCAL_0F, 0
     WorkCmpConst 0x8024, 72
     VMJumpIf CMP_EQ, L_07B5
     VMJump L_07DB
@@ -628,11 +628,11 @@ L_0860:
     VMJump L_0886
 
 L_0886:
-    DebugPrint EVENT_WORK_0x400c
-    DebugPrint EVENT_WORK_0x400d
-    DebugPrint EVENT_WORK_0x400e
-    DebugPrint EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x400c
+    DebugPrint EVENT_WORK_LOCAL_0C
+    DebugPrint EVENT_WORK_LOCAL_0D
+    DebugPrint EVENT_WORK_LOCAL_0E
+    DebugPrint EVENT_WORK_LOCAL_0F
+    VMStackPush EVENT_WORK_LOCAL_0C
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_08C1
@@ -644,7 +644,7 @@ L_0886:
     VMReturn
 
 L_08C1:
-    VMStackPush EVENT_WORK_0x400c
+    VMStackPush EVENT_WORK_LOCAL_0C
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_08E4
@@ -655,7 +655,7 @@ L_08C1:
     VMReturn
 
 L_08E4:
-    PokemonPartyHasMove 0x8010, EVENT_WORK_0x400d, EVENT_WORK_0x400e
+    PokemonPartyHasMove 0x8010, EVENT_WORK_LOCAL_0D, EVENT_WORK_LOCAL_0E
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -667,8 +667,8 @@ L_08E4:
     VMReturn
 
 L_090F:
-    WorkGet 0x8021, EVENT_WORK_0x400d
-    WorkGet 0x8020, EVENT_WORK_0x400e
+    WorkGet 0x8021, EVENT_WORK_LOCAL_0D
+    WorkGet 0x8020, EVENT_WORK_LOCAL_0E
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 1
     VMCall L_098A
@@ -724,19 +724,19 @@ L_09DA:
     MessageWaitAdvance
 
 L_09DC:
-    VMStackPush EVENT_WORK_0x400c
+    VMStackPush EVENT_WORK_LOCAL_0C
     VMStackPushConst 2
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 0
     VMStackCmp CMP_GT
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0A2D
     WorkSetConst 0x8029, 0
-    ItemSub 0x8024, EVENT_WORK_0x400f, 0x8029
+    ItemSub 0x8024, EVENT_WORK_LOCAL_0F, 0x8029
     WordSetPlayerName 0
-    WordSetItemNameEx 1, 0x8024, EVENT_WORK_0x400f, 0
-    WordSetNumber 2, EVENT_WORK_0x400f, 2
+    WordSetItemNameEx 1, 0x8024, EVENT_WORK_LOCAL_0F, 0
+    WordSetNumber 2, EVENT_WORK_LOCAL_0F, 2
     // "[f000]Ā\u0001\u0000 handed over\n[f000]ȁ\u0001\u0002 [f000]ĉ\u0001\u0001 in exchange."
     SystemMessage GlobalMoveTutor_Text_HandedOverExchange, 0
     LastKeyWait
@@ -867,19 +867,19 @@ L_0BCB:
     MessageWaitAdvance
 
 L_0BCD:
-    VMStackPush EVENT_WORK_0x400c
+    VMStackPush EVENT_WORK_LOCAL_0C
     VMStackPushConst 2
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 0
     VMStackCmp CMP_GT
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0C1E
     WorkSetConst 0x802a, 0
-    ItemSub 0x8024, EVENT_WORK_0x400f, 0x802a
+    ItemSub 0x8024, EVENT_WORK_LOCAL_0F, 0x802a
     WordSetPlayerName 0
-    WordSetItemNameEx 1, 0x8024, EVENT_WORK_0x400f, 0
-    WordSetNumber 2, EVENT_WORK_0x400f, 2
+    WordSetItemNameEx 1, 0x8024, EVENT_WORK_LOCAL_0F, 0
+    WordSetNumber 2, EVENT_WORK_LOCAL_0F, 2
     // "[f000]Ā\u0001\u0000 handed over\n[f000]ȁ\u0001\u0002 [f000]ĉ\u0001\u0001 in exchange."
     SystemMessage GlobalMoveTutor_Text_HandedOverExchange, 0
     LastKeyWait

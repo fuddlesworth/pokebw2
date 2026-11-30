@@ -23,7 +23,7 @@ HumilauCityGym_Npc_Marlon:
     VMJump L_0096
 
 L_0051:
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0080

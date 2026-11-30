@@ -202,7 +202,7 @@ L_02DD:
     WorkSetConst EVENT_WORK_VICTORY_ROAD_ARRIVAL_BADGE_CHECK_STATE, 1
 
 L_02F6:
-    WorkGet EVENT_WORK_0x4000, 0x8025
+    WorkGet EVENT_WORK_LOCAL_00, 0x8025
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8024, 0
     VMCall L_004C
@@ -310,7 +310,7 @@ VictoryRoad_Trigger_WaveBadge:
 
 VictoryRoad_Trigger_Arrival:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x4000
+    VMStackPush EVENT_WORK_LOCAL_00
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_047C

@@ -503,7 +503,7 @@ static void LocalXtransceiverSecret_SetWords(LocalXtransceiverCallData *data, Lo
     if (callCount == SECRET_CALL_BADGES) {
         LocalXtransceiverMessage_SetNumber(message, LocalXtransceiverCallData_GetBadgeCount(data), 1, 1);
     } else if (callCount == SECRET_CALL_STARTER) {
-        u16 *starter = EventWork_GetWorkPtr(GameData_GetEventWork(gameData), EVENT_WORK_0x4030);
+        u16 *starter = EventWork_GetWorkPtr(GameData_GetEventWork(gameData), EVENT_WORK_STARTER);
         MessageData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_TYPE_NAMES,
                                                              HEAPID_TAIL(HEAPID_LOCAL_XTRANSCEIVER));
 

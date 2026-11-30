@@ -66,7 +66,7 @@ PlasmaFrigate12_Event_GruntMultiBattle:
     // "[f000]Ā\u0001\u0001: Just to let you know...\nYou're about to feel my rage![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate12_Text_JustLetKnowYoure, 0, 6, 0
     MessageWindowCloseAll
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00FD
@@ -74,7 +74,7 @@ PlasmaFrigate12_Event_GruntMultiBattle:
     VMJump L_012A
 
 L_00FD:
-    VMStackPush EVENT_WORK_0x4030
+    VMStackPush EVENT_WORK_STARTER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0120
@@ -197,8 +197,8 @@ L_02C9:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_038A
-    GetPasswordIndex EVENT_WORK_0x400a
-    DebugPrint EVENT_WORK_0x400a
+    GetPasswordIndex EVENT_WORK_LOCAL_0A
+    DebugPrint EVENT_WORK_LOCAL_0A
     SEPlay SEQ_SE_SW_PLAZMASHIP_01
     SEWait
     // "There is a device...\nIt seems to be for entering a password.[f000]븁\u0000\nWill you enter a password?"

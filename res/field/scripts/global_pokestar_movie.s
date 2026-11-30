@@ -557,18 +557,18 @@ L_0840:
     ActorAdd 22
 
 L_0887:
-    WorkGet EVENT_WORK_0x4002, 0x8023
-    WorkSetConst EVENT_WORK_0x4005, 0
-    WorkSetConst EVENT_WORK_0x4006, 0
-    WorkSetConst EVENT_WORK_0x4007, 0
-    WorkSetConst EVENT_WORK_0x4008, 0
-    WorkSetConst EVENT_WORK_0x4009, 0
-    WorkSetConst EVENT_WORK_0x400a, 0
-    WorkSetConst EVENT_WORK_0x400b, 0
-    WorkSetConst EVENT_WORK_0x400c, 0
-    WorkSetConst EVENT_WORK_0x400d, 0
-    WorkSetConst EVENT_WORK_0x400e, 0
-    WorkSetConst EVENT_WORK_0x400f, 0
+    WorkGet EVENT_WORK_LOCAL_02, 0x8023
+    WorkSetConst EVENT_WORK_LOCAL_05, 0
+    WorkSetConst EVENT_WORK_LOCAL_06, 0
+    WorkSetConst EVENT_WORK_LOCAL_07, 0
+    WorkSetConst EVENT_WORK_LOCAL_08, 0
+    WorkSetConst EVENT_WORK_LOCAL_09, 0
+    WorkSetConst EVENT_WORK_LOCAL_0A, 0
+    WorkSetConst EVENT_WORK_LOCAL_0B, 0
+    WorkSetConst EVENT_WORK_LOCAL_0C, 0
+    WorkSetConst EVENT_WORK_LOCAL_0D, 0
+    WorkSetConst EVENT_WORK_LOCAL_0E, 0
+    WorkSetConst EVENT_WORK_LOCAL_0F, 0
     VMReturn
 
 L_08D1:
@@ -578,13 +578,13 @@ L_08D1:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0906
-    WorkSetConst EVENT_WORK_0x4000, 1
-    WorkGet EVENT_WORK_0x4001, 0x8023
-    WorkSetConst EVENT_WORK_0x4003, 1
+    WorkSetConst EVENT_WORK_LOCAL_00, 1
+    WorkGet EVENT_WORK_LOCAL_01, 0x8023
+    WorkSetConst EVENT_WORK_LOCAL_03, 1
     VMJump L_090C
 
 L_0906:
-    WorkSetConst EVENT_WORK_0x4000, 0
+    WorkSetConst EVENT_WORK_LOCAL_00, 0
 
 L_090C:
     VMReturn
@@ -592,7 +592,7 @@ L_090C:
 PokestarMovie_Global_MovieResult:
     ActorsPauseAll
     VMCall L_0922
-    WorkSetConst EVENT_WORK_0x4000, 0
+    WorkSetConst EVENT_WORK_LOCAL_00, 0
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -643,7 +643,7 @@ L_09BA:
 
 L_09D4:
     WordSetPlayerName 0
-    GetDownloadedMovieResult EVENT_WORK_0x4001, 0x8010
+    GetDownloadedMovieResult EVENT_WORK_LOCAL_01, 0x8010
     WorkCmpConst 0x8010, 1
     VMJumpIf CMP_EQ, L_09F0
     VMJump L_0A02
@@ -674,7 +674,7 @@ L_0A3A:
     VMJump L_0A4C
 
 L_0A4C:
-    GetDownloadedMovieStudioCast EVENT_WORK_0x4001, 0x8010
+    GetDownloadedMovieStudioCast EVENT_WORK_LOCAL_01, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ

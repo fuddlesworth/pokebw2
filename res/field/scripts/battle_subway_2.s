@@ -288,8 +288,8 @@ L_0438:
     VMReturn
 
 L_0475:
-    WorkSetConst EVENT_WORK_0x4000, 0
-    Tool 405, 2, EVENT_WORK_0x4000, 0
+    WorkSetConst EVENT_WORK_LOCAL_00, 0
+    Tool 405, 2, EVENT_WORK_LOCAL_00, 0
     Tool 415, 0, 0, 32802
     VMStackPush 0x8022
     VMStackPushConst 1
@@ -313,7 +313,7 @@ L_04B2:
     VMReturn
 
 L_04E9:
-    VMStackPush EVENT_WORK_0x4000
+    VMStackPush EVENT_WORK_LOCAL_00
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0508
@@ -711,8 +711,8 @@ L_0B20:
     VMJump L_0B7D
 
 L_0B5B:
-    WorkSetConst EVENT_WORK_0x4000, 1
-    Tool 405, 2, EVENT_WORK_0x4000, 0
+    WorkSetConst EVENT_WORK_LOCAL_00, 1
+    Tool 405, 2, EVENT_WORK_LOCAL_00, 0
     Tool 406, 2, 0, 16384
     VMCall L_1718
     MessageWindowCloseAll

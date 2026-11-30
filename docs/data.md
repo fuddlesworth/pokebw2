@@ -165,7 +165,9 @@ leads out of (`ZONE_OVERRIDES` in `make_constants.py --zones`). A numbered zone 
 what it is, rename it.
 
 `flags.txt` names every event flag and `vars.txt` every event variable, in their ranges, which the event work code
-gives: the saved flags from 1, among them each trainer's from 0x5f0 (`EVENT_FLAG_TRAINER_LEADER_CHEREN`,
+gives: the saved flags from 1, the first 0x63 of them each zone's own (`EVENT_FLAG_LOCAL_01` and on), which
+`FieldScript_ResetMapLocalEvents` clears on entering a zone, as it clears the variables from 0x4000 to 0x401f
+(`EVENT_WORK_LOCAL_00` and on), so neither has one meaning across zones; among them each trainer's from 0x5f0 (`EVENT_FLAG_TRAINER_LEADER_CHEREN`,
 `TrainerFlagGet`), the ones set on first arriving at a place, which let the player fly there, from 0x9a5
 (`EVENT_FLAG_ARRIVED_NUVEMA_TOWN`, from the town map's places and the respawn table), the daily ones from 0xaa0 to 0xb03
 (`EventWork_ResetDailyFlags`) and the hidden items' from 0xb04, named after their zone and item from their scripts in `global_hidden_item.s` and their zones'

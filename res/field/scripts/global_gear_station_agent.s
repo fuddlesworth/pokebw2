@@ -1565,7 +1565,7 @@ L_1919:
     WorkSetConst 0x802f, 0
     Tool 0, 0, 0, 32800
     WorkSetConst 0x802e, 1
-    FlagGet EVENT_FLAG_0x0960, 0x802f
+    FlagGet EVENT_FLAG_GAME_CLEARED, 0x802f
     WorkCmpConst 0x8020, 0
     VMJumpIf CMP_EQ, L_194E
     VMJump L_195A

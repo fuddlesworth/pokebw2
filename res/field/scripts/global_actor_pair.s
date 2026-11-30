@@ -62,8 +62,8 @@ L_00C0:
 
 ActorPair_Global_RememberPlace:
     ActorsPauseAll
-    RTGetZoneID EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x400f
+    RTGetZoneID EVENT_WORK_LOCAL_0F
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 273
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00F9

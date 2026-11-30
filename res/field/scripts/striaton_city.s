@@ -304,8 +304,8 @@ StriatonCity_Npc_TypeTwins:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    Random EVENT_WORK_0x4000, 3
-    VMStackPush EVENT_WORK_0x4000
+    Random EVENT_WORK_LOCAL_00, 3
+    VMStackPush EVENT_WORK_LOCAL_00
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03AB
@@ -316,7 +316,7 @@ StriatonCity_Npc_TypeTwins:
     VMJump L_03F3
 
 L_03AB:
-    VMStackPush EVENT_WORK_0x4000
+    VMStackPush EVENT_WORK_LOCAL_00
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03D2
@@ -327,7 +327,7 @@ L_03AB:
     VMJump L_03F3
 
 L_03D2:
-    VMStackPush EVENT_WORK_0x4000
+    VMStackPush EVENT_WORK_LOCAL_00
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03F3

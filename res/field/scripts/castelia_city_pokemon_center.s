@@ -32,7 +32,7 @@ CasteliaCityPokemonCenter_Init_PlaceActors:
 
 L_006C:
     ActorSetGPosition 8, 7, 0, 12, 0
-    WorkSetConst EVENT_WORK_0x4001, 1
+    WorkSetConst EVENT_WORK_LOCAL_01, 1
 
 L_007E:
     RTCallGlobal SCRIPT_ID(MysteryGift_Global_InitSetPosition)
@@ -51,7 +51,7 @@ CasteliaCityPokemonCenter_Npc_SmasherGeonet:
     VMStackPushFlag EVENT_FLAG_CASTELIA_CITY_POKEMON_CENTER_TALKED_TO_SMASHER_GEONET
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4001
+    VMStackPush EVENT_WORK_LOCAL_01
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND

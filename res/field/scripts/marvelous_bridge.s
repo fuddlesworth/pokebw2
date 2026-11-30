@@ -365,7 +365,7 @@ L_04F8:
 MarvelousBridge_Npc_CresseliaBattle:
     ActorsPauseAll
     FlagSet EVENT_FLAG_MARVELOUS_BRIDGE_CRESSELIA_BATTLE_DONE
-    WorkSetConst EVENT_WORK_0x400a, 1
+    WorkSetConst EVENT_WORK_LOCAL_0A, 1
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     PVPlay 488, 0
@@ -502,7 +502,7 @@ MarvelousBridge_Npc_BackersM:
     VMStackPushFlag EVENT_FLAG_MARVELOUS_BRIDGE_CRESSELIA_BATTLE_DONE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x400a
+    VMStackPush EVENT_WORK_LOCAL_0A
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND

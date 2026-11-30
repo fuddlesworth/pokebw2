@@ -24,8 +24,8 @@ Route6_2_Init_Season:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0069
-    Random EVENT_WORK_0x4003, 9
-    WorkAdd EVENT_WORK_0x4003, 11
+    Random EVENT_WORK_LOCAL_03, 9
+    WorkAdd EVENT_WORK_LOCAL_03, 11
     VMJump L_00BF
 
 L_0069:
@@ -33,8 +33,8 @@ L_0069:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_008E
-    Random EVENT_WORK_0x4003, 16
-    WorkAdd EVENT_WORK_0x4003, 19
+    Random EVENT_WORK_LOCAL_03, 16
+    WorkAdd EVENT_WORK_LOCAL_03, 19
     VMJump L_00BF
 
 L_008E:
@@ -42,13 +42,13 @@ L_008E:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00B3
-    Random EVENT_WORK_0x4003, 9
-    WorkAdd EVENT_WORK_0x4003, 11
+    Random EVENT_WORK_LOCAL_03, 9
+    WorkAdd EVENT_WORK_LOCAL_03, 11
     VMJump L_00BF
 
 L_00B3:
-    Random EVENT_WORK_0x4003, 9
-    WorkAdd EVENT_WORK_0x4003, 1
+    Random EVENT_WORK_LOCAL_03, 9
+    WorkAdd EVENT_WORK_LOCAL_03, 1
 
 L_00BF:
     WorkSetConst 0x8020, 0
@@ -151,7 +151,7 @@ Route6_2_Bg_TemperatureDisplay:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0231
-    WordSetNumber 0, EVENT_WORK_0x4003, 2
+    WordSetNumber 0, EVENT_WORK_LOCAL_03, 2
     // "Route 6's temperature [f000]ȁ\u0001\u0000 °C"
     InfoMessage Route62_Text_Route6sTemperatureC, 2
     VMJump L_0287
@@ -161,7 +161,7 @@ L_0231:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0256
-    WordSetNumber 0, EVENT_WORK_0x4003, 2
+    WordSetNumber 0, EVENT_WORK_LOCAL_03, 2
     // "Route 6's temperature [f000]ȁ\u0001\u0000 °C"
     InfoMessage Route62_Text_Route6sTemperatureC_2, 2
     VMJump L_0287
@@ -171,13 +171,13 @@ L_0256:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_027B
-    WordSetNumber 0, EVENT_WORK_0x4003, 2
+    WordSetNumber 0, EVENT_WORK_LOCAL_03, 2
     // "Route 6's temperature [f000]ȁ\u0001\u0000 °C"
     InfoMessage Route62_Text_Route6sTemperatureC_3, 2
     VMJump L_0287
 
 L_027B:
-    WordSetNumber 0, EVENT_WORK_0x4003, 2
+    WordSetNumber 0, EVENT_WORK_LOCAL_03, 2
     // "Route 6's temperature -[f000]Ȁ\u0001\u0000 °C"
     InfoMessage Route62_Text_Route6sTemperatureC_4, 2
 

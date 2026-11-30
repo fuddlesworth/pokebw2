@@ -6,5 +6,5 @@
     MapScriptsEnd
 
 IcirrusCity4_MapScriptConditions:
-    MapScriptCondition EVENT_WORK_0x4000, 1, SCRIPT_ID(IcirrusCity4_Init_TvShow)
+    MapScriptCondition EVENT_WORK_LOCAL_00, 1, SCRIPT_ID(IcirrusCity4_Init_TvShow)
     MapScriptConditionsEnd

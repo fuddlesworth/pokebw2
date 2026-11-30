@@ -52,7 +52,7 @@ L_0084:
     VMStackPush 0x8022
     VMStackPush 0x8024
     VMStackCmp CMP_NE
-    VMStackPush EVENT_WORK_0x400f
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_OR
@@ -117,7 +117,7 @@ L_0176:
     VMStackPop 0x8002
     VMStackPop 0x8001
     VMStackPop 0x8000
-    WorkSetConst EVENT_WORK_0x400f, 0
+    WorkSetConst EVENT_WORK_LOCAL_0F, 0
     WorkSetConst EVENT_WORK_NS_CASTLE_4_ENTER_CASTLE_STATE, 1
     WorkSetConst EVENT_WORK_NS_CASTLE_5_N_DRAGON_SCENE_STATE, 1
     FlagSet EVENT_FLAG_NS_CASTLE_2_HIDE_N_INTRODUCTION
@@ -136,7 +136,7 @@ L_01FF:
     MessageWindowCloseAll
     ActorCommandExec 255, NsCastle2_Movement_NIntroduction_Player_2
     ActorCommandWait
-    WorkSetConst EVENT_WORK_0x400f, 1
+    WorkSetConst EVENT_WORK_LOCAL_0F, 1
 
 L_021D:
     VMReturn

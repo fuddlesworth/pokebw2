@@ -35,9 +35,6 @@
 // in the area around the player, picks a signal from the map of the archive (how near it is), and shows it with the
 // sound that goes with it. The names are ours
 
-// The event flag that says the Hidden Grotto's entrance is waiting to be found
-#define EVENT_FLAG_HIDDEN_GROTTO_FOUND EVENT_FLAG_0x097f
-
 // The zone of no zone, for a position outside the map
 #define ZONE_NONE 0xffff
 
@@ -272,7 +269,7 @@ static BOOL DowsingSearch_IsHere(DowsingSearch *search, const DowsingHit *hit) {
             }
             return TRUE;
         }
-        return EventWork_FlagGet(search->eventWork, EVENT_FLAG_HIDDEN_GROTTO_FOUND);
+        return EventWork_FlagGet(search->eventWork, EVENT_FLAG_HIDDEN_GROTTO_HAS_HIDDEN_ITEM);
     }
     return FALSE;
 }
@@ -305,7 +302,7 @@ static BOOL DowsingSearch_Next(DowsingSearch *search, DowsingHit *hit, u32 mode,
             }
         } else {
             if (search->index < 1) {
-                BOOL open = EventWork_FlagGet(search->eventWork, EVENT_FLAG_HIDDEN_GROTTO_FOUND);
+                BOOL open = EventWork_FlagGet(search->eventWork, EVENT_FLAG_HIDDEN_GROTTO_HAS_HIDDEN_ITEM);
                 search->index++;
                 if (open == TRUE) {
                     hit->type = HIT_HIDDEN_ITEM;

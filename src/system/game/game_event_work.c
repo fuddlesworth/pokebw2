@@ -70,7 +70,7 @@ static u8 *EventWork_GetFlagBytePtr(EventWork *eventWork, u16 flag) {
 }
 
 u16 *EventWork_GetWorkPtr(EventWork *eventWork, u16 work) {
-    return &eventWork->works[work - EVENT_WORK_0x4000];
+    return &eventWork->works[work - EVENT_WORK_LOCAL_00];
 }
 
 // Clears the work values from first up to, but not including, last

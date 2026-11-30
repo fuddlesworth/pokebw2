@@ -16,7 +16,7 @@ NuvemaTown_Init_Setup:
     VMStackPush EVENT_WORK_CAVE_OF_BEING_LAKE_TRIO_STATE
     VMStackPushConst 4
     VMStackCmp CMP_NE
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -39,8 +39,8 @@ NuvemaTown_Sign_Town:
 
 NuvemaTown_Sign_PlayerHouse:
     ActorsPauseAll
-    MemoryLinkIsPlayerLinked 2, EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x400f
+    MemoryLinkIsPlayerLinked 2, EVENT_WORK_LOCAL_0F
+    VMStackPush EVENT_WORK_LOCAL_0F
     VMStackPushConst 1
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_00A4

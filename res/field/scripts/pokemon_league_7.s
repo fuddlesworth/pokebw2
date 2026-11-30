@@ -17,13 +17,13 @@ PokemonLeague7_Init_Empty:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0037
-    WorkSetConst EVENT_WORK_0x400a, 555
+    WorkSetConst EVENT_WORK_LOCAL_0A, 555
 
 L_0037:
     VMHalt
 
 PokemonLeague7_Init_SetPosition:
-    VMStackPush EVENT_WORK_0x4001
+    VMStackPush EVENT_WORK_LOCAL_01
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0058
@@ -40,7 +40,7 @@ L_0073:
     VMHalt
 
 PokemonLeague7_Init_SetCamera:
-    VMStackPush EVENT_WORK_0x4001
+    VMStackPush EVENT_WORK_LOCAL_01
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0096
@@ -65,7 +65,7 @@ PokemonLeague7_Npc_MarshalBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x0960
+    VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_025C
@@ -89,7 +89,7 @@ L_0114:
 
 L_0122:
     FlagSet EVENT_FLAG_POKEMON_LEAGUE_BEAT_MARSHAL
-    WorkSetConst EVENT_WORK_0x400a, 555
+    WorkSetConst EVENT_WORK_LOCAL_0A, 555
     WorkSetConst 0x8020, 0
     GameGetDifficulty 0x8020
     VMStackPush 0x8020
@@ -186,7 +186,7 @@ L_025C:
     ActorMessage MSGFILE_SCRIPT, PokemonLeague7_Text_ThankDeeplyChanceAnother, 0, 1, 0
     MessageWindowCloseAll
     FlagSet EVENT_FLAG_POKEMON_LEAGUE_BEAT_MARSHAL
-    WorkSetConst EVENT_WORK_0x400a, 555
+    WorkSetConst EVENT_WORK_LOCAL_0A, 555
     WorkSetConst 0x8021, 0
     GameGetDifficulty 0x8021
     VMStackPush 0x8021
@@ -285,7 +285,7 @@ PokemonLeague7_Trigger_MarshalModel:
     PlayMarshalModel3Animation 0
     SEPlay SEQ_SE_SW_RENBU_02
     VMSleep 20
-    WorkSetConst EVENT_WORK_0x4000, 1
+    WorkSetConst EVENT_WORK_LOCAL_00, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -307,7 +307,7 @@ PokemonLeague7_Trigger_MarshalPlatform:
     PlayMarshalModel1
     SEPlay SEQ_SE_SW_RENBU_05
     VMSleep 5
-    WorkSetConst EVENT_WORK_0x4001, 1
+    WorkSetConst EVENT_WORK_LOCAL_01, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

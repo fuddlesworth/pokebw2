@@ -40,11 +40,11 @@ CasteliaCity10_Init_Setup:
     VMJump L_00D5
 
 L_00C9:
-    WorkSetConst EVENT_WORK_0x4001, 1
+    WorkSetConst EVENT_WORK_LOCAL_01, 1
     VMJump L_00DB
 
 L_00D5:
-    WorkSetConst EVENT_WORK_0x4001, 0
+    WorkSetConst EVENT_WORK_LOCAL_01, 0
 
 L_00DB:
     WorkSetConst 0x8021, 0
@@ -52,7 +52,7 @@ L_00DB:
     VMHalt
 
 CasteliaCity10_Init_Load:
-    VMStackPush EVENT_WORK_0x4001
+    VMStackPush EVENT_WORK_LOCAL_01
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0106
@@ -62,7 +62,7 @@ L_0106:
     VMHalt
 
 CasteliaCity10_Init_Enter:
-    VMStackPush EVENT_WORK_0x4001
+    VMStackPush EVENT_WORK_LOCAL_01
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0125
