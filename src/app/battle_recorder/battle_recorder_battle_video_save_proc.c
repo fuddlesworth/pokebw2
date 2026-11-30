@@ -42,9 +42,9 @@ enum {
 
 // The answers of the question before a slot is overwritten
 enum {
-    MSGWIN_YES,
-    MSGWIN_NUMBER,
-    MSGWIN_COUNT,
+    MESSAGE_WINDOW_YES,
+    MESSAGE_WINDOW_NUMBER,
+    MESSAGE_WINDOW_COUNT,
 };
 
 #define BATTLE_RECORDER_BATTLE_VIDEO_SAVE_PRINT_COLOR 0x3da0
@@ -66,7 +66,7 @@ struct BattleRecorderBattleVideoSaveWork {
     u32 select;
     BattleRecorderButton *button[BUTTON_MAX];
     u32 padding24;
-    BattleRecorderMessageWindow *messageWindow[MSGWIN_COUNT];
+    BattleRecorderMessageWindow *messageWindow[MESSAGE_WINDOW_COUNT];
     // For the main and the sub screen
     BattleRecorderBallEffect *ballEffect[2];
     u16 heapId;
@@ -190,7 +190,7 @@ static BOOL BattleRecorderBattleVideoSave_ProcMain(GameProc *proc, u32 *state, v
     if (work->text != NULL) {
         BattleRecorderText_Main(work->text);
     }
-    for (i = 0; i < MSGWIN_COUNT; i++) {
+    for (i = 0; i < MESSAGE_WINDOW_COUNT; i++) {
         if (work->messageWindow[i] != NULL) {
             BattleRecorderMessageWindow_Main(work->messageWindow[i]);
         }
@@ -674,10 +674,11 @@ static BattleRecorderBattleVideoSavePage BattleRecorderBattleVideoSave_GetConfir
     return sBattleRecorderBattleVideoSaveConfirmPage;
 }
 
-static const BattleRecorderBattleVideoSaveMessageWindowData sBattleRecorderBattleVideoSaveConfirmWins[MSGWIN_COUNT] = {
-    [MSGWIN_YES] = { 4, 6, 9, 2, 0x9f },
-    [MSGWIN_NUMBER] = { 18, 6, 9, 2, 0xa0 },
-};
+static const BattleRecorderBattleVideoSaveMessageWindowData
+    sBattleRecorderBattleVideoSaveConfirmWins[MESSAGE_WINDOW_COUNT] = {
+        [MESSAGE_WINDOW_YES] = { 4, 6, 9, 2, 0x9f },
+        [MESSAGE_WINDOW_NUMBER] = { 18, 6, 9, 2, 0xa0 },
+    };
 
 static void BattleRecorderBattleVideoSave_CreateConfirm(BattleRecorderBattleVideoSaveWork *work,
                                                         BattleRecorderBattleVideoSaveProcParam *param) {
@@ -704,7 +705,7 @@ static void BattleRecorderBattleVideoSave_CreateConfirm(BattleRecorderBattleVide
     BattleRecorderResource_LoadBG(param->res, BATTLE_RECORDER_RESOURCE_BG_CONFIRM, work->heapId);
     font = BattleRecorderResource_GetFont(param->res);
     msg = BattleRecorderResource_GetMessageData(param->res);
-    for (i = 0; i < MSGWIN_COUNT; i++) {
+    for (i = 0; i < MESSAGE_WINDOW_COUNT; i++) {
         const BattleRecorderBattleVideoSaveMessageWindowData *data = &sBattleRecorderBattleVideoSaveConfirmWins[i];
 
         work->messageWindow[i] =
@@ -718,7 +719,7 @@ static void BattleRecorderBattleVideoSave_DeleteConfirm(BattleRecorderBattleVide
                                                         BattleRecorderBattleVideoSaveProcParam *param) {
     int i;
 
-    for (i = 0; i < MSGWIN_COUNT; i++) {
+    for (i = 0; i < MESSAGE_WINDOW_COUNT; i++) {
         if (work->messageWindow[i] != NULL) {
             BattleRecorderMessageWindow_Exit(work->messageWindow[i]);
             work->messageWindow[i] = NULL;

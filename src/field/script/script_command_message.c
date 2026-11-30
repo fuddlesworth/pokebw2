@@ -47,11 +47,11 @@ static StringBuf *setupFormattedTextBuffer(FieldScriptEnv *env, StringBuf *dest,
 static StringBuf *LoadFieldScriptMessage(FieldScriptEnv *env, u32 fileNo, u32 messageId);
 
 // The up axis the balloon's offset is computed against
-static const VecFx32 ACTOR_MSGWIN_CALCULATION_AXIS_Y = { 0, FX32_ONE, 0 };
+static const VecFx32 ACTOR_MESSAGE_WINDOW_CALCULATION_AXIS_Y = { 0, FX32_ONE, 0 };
 
 // The offset of a balloon from its actor, by the half of the screen the actor is in and the column of the screen
 // clang-format off
-static const VecFx32 ACTOR_MSGWIN_ORIGIN_OFFSET_TABLE[2][4] = {
+static const VecFx32 ACTOR_MESSAGE_WINDOW_ORIGIN_OFFSET_TABLE[2][4] = {
     {
         {0, FX32_CONST(16), FX32_CONST(-8)},
         {FX32_CONST(-8), FX32_CONST(12), FX32_CONST(-8)},
@@ -285,7 +285,7 @@ static void ActorMessageWindow_CalculationAttachmentOffsetDynamic(const VecFx32 
     flatDirection = dir;
     flatDirection.y = 0;
     VEC_Normalize(&flatDirection, &flatDirection);
-    VEC_CrossProduct(&flatDirection, &ACTOR_MSGWIN_CALCULATION_AXIS_Y, &side);
+    VEC_CrossProduct(&flatDirection, &ACTOR_MESSAGE_WINDOW_CALCULATION_AXIS_Y, &side);
     VEC_CrossProduct(&dir, &side, &up);
     VEC_Normalize(&up, &up);
     world.x += up.x;
@@ -305,7 +305,7 @@ static void ActorMessageWindow_CalculationAttachmentOffsetDynamic(const VecFx32 
     // y becomes the half of the screen, in rows of 12 tiles
     y = (u32)y / 8 / 12;
     if (column < 4 && (u32)y < 2) {
-        *offset = ACTOR_MSGWIN_ORIGIN_OFFSET_TABLE[y][column];
+        *offset = ACTOR_MESSAGE_WINDOW_ORIGIN_OFFSET_TABLE[y][column];
     } else {
         VecFx32 zero = { 0, 0, 0 };
 
@@ -357,7 +357,7 @@ static void ActorMessageWindow_GetAttachmentOffset(const VecFx32 *pos, VecFx32 *
         ActorMessageWindow_MulVecInvCameraRot(offset, g3dCamera);
         return;
     }
-    *offset = ACTOR_MSGWIN_ORIGIN_OFFSET_TABLE[half][column];
+    *offset = ACTOR_MESSAGE_WINDOW_ORIGIN_OFFSET_TABLE[half][column];
     ActorMessageWindow_MulVecInvCameraRot(offset, g3dCamera);
 }
 

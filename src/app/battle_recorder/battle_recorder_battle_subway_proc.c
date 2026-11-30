@@ -1,6 +1,6 @@
 // The Battle Recorder's Battle Subway records screen: a menu of the Subway's lines on the sub screen, and the streaks
 // of the chosen line with the player's Battle Points on the main screen. The name is a guess: the ROM gives none, and
-// br_core.c runs it as BATTLE_RECORDER_PROCID_BTLSUBWAY
+// br_core.c runs it as BATTLE_RECORDER_PROCID_BATTLE_SUBWAY
 
 #include "types.h"
 #include "app/battle_recorder/battle_recorder_battle_subway_proc.h"
@@ -29,74 +29,74 @@
 // The lines of the menu, which are what the main screen shows
 // Rows shared by the Single and Double Train record tables.
 enum {
-    BATTLE_RECORDER_BTLSUBWAY_WINS_ROW_TITLE = 0,
-    BATTLE_RECORDER_BTLSUBWAY_WINS_ROW_TRAIN_NAME = 1,
-    BATTLE_RECORDER_BTLSUBWAY_WINS_ROW_STREAK_LABEL = 2,
-    BATTLE_RECORDER_BTLSUBWAY_WINS_ROW_STREAK_VALUE = 3,
-    BATTLE_RECORDER_BTLSUBWAY_WINS_ROW_STREAK_UNIT = 4,
-    BATTLE_RECORDER_BTLSUBWAY_WINS_ROW_RECORD_LABEL = 5,
-    BATTLE_RECORDER_BTLSUBWAY_WINS_ROW_RECORD_VALUE = 6,
-    BATTLE_RECORDER_BTLSUBWAY_WINS_ROW_RECORD_UNIT = 7,
+    BATTLE_RECORDER_BATTLE_SUBWAY_WINS_ROW_TITLE = 0,
+    BATTLE_RECORDER_BATTLE_SUBWAY_WINS_ROW_TRAIN_NAME = 1,
+    BATTLE_RECORDER_BATTLE_SUBWAY_WINS_ROW_STREAK_LABEL = 2,
+    BATTLE_RECORDER_BATTLE_SUBWAY_WINS_ROW_STREAK_VALUE = 3,
+    BATTLE_RECORDER_BATTLE_SUBWAY_WINS_ROW_STREAK_UNIT = 4,
+    BATTLE_RECORDER_BATTLE_SUBWAY_WINS_ROW_RECORD_LABEL = 5,
+    BATTLE_RECORDER_BATTLE_SUBWAY_WINS_ROW_RECORD_VALUE = 6,
+    BATTLE_RECORDER_BATTLE_SUBWAY_WINS_ROW_RECORD_UNIT = 7,
 };
 
 // Rows of the Multi Train record table, grouped by Trainer and friend partners.
 enum {
-    BATTLE_RECORDER_BTLSUBWAY_MULTI_ROW_TITLE = 0,
-    BATTLE_RECORDER_BTLSUBWAY_MULTI_ROW_TRAIN_NAME = 1,
-    BATTLE_RECORDER_BTLSUBWAY_MULTI_ROW_TRAINER_LABEL = 2,
-    BATTLE_RECORDER_BTLSUBWAY_MULTI_ROW_TRAINER_STREAK_LABEL = 3,
-    BATTLE_RECORDER_BTLSUBWAY_MULTI_ROW_TRAINER_STREAK_VALUE = 4,
-    BATTLE_RECORDER_BTLSUBWAY_MULTI_ROW_TRAINER_STREAK_UNIT = 5,
-    BATTLE_RECORDER_BTLSUBWAY_MULTI_ROW_TRAINER_RECORD_LABEL = 6,
-    BATTLE_RECORDER_BTLSUBWAY_MULTI_ROW_TRAINER_RECORD_VALUE = 7,
-    BATTLE_RECORDER_BTLSUBWAY_MULTI_ROW_TRAINER_RECORD_UNIT = 8,
-    BATTLE_RECORDER_BTLSUBWAY_MULTI_ROW_FRIEND_LABEL = 9,
-    BATTLE_RECORDER_BTLSUBWAY_MULTI_ROW_FRIEND_STREAK_LABEL = 10,
-    BATTLE_RECORDER_BTLSUBWAY_MULTI_ROW_FRIEND_STREAK_VALUE = 11,
-    BATTLE_RECORDER_BTLSUBWAY_MULTI_ROW_FRIEND_STREAK_UNIT = 12,
-    BATTLE_RECORDER_BTLSUBWAY_MULTI_ROW_FRIEND_RECORD_LABEL = 13,
-    BATTLE_RECORDER_BTLSUBWAY_MULTI_ROW_FRIEND_RECORD_VALUE = 14,
-    BATTLE_RECORDER_BTLSUBWAY_MULTI_ROW_FRIEND_RECORD_UNIT = 15,
+    BATTLE_RECORDER_BATTLE_SUBWAY_MULTI_ROW_TITLE = 0,
+    BATTLE_RECORDER_BATTLE_SUBWAY_MULTI_ROW_TRAIN_NAME = 1,
+    BATTLE_RECORDER_BATTLE_SUBWAY_MULTI_ROW_TRAINER_LABEL = 2,
+    BATTLE_RECORDER_BATTLE_SUBWAY_MULTI_ROW_TRAINER_STREAK_LABEL = 3,
+    BATTLE_RECORDER_BATTLE_SUBWAY_MULTI_ROW_TRAINER_STREAK_VALUE = 4,
+    BATTLE_RECORDER_BATTLE_SUBWAY_MULTI_ROW_TRAINER_STREAK_UNIT = 5,
+    BATTLE_RECORDER_BATTLE_SUBWAY_MULTI_ROW_TRAINER_RECORD_LABEL = 6,
+    BATTLE_RECORDER_BATTLE_SUBWAY_MULTI_ROW_TRAINER_RECORD_VALUE = 7,
+    BATTLE_RECORDER_BATTLE_SUBWAY_MULTI_ROW_TRAINER_RECORD_UNIT = 8,
+    BATTLE_RECORDER_BATTLE_SUBWAY_MULTI_ROW_FRIEND_LABEL = 9,
+    BATTLE_RECORDER_BATTLE_SUBWAY_MULTI_ROW_FRIEND_STREAK_LABEL = 10,
+    BATTLE_RECORDER_BATTLE_SUBWAY_MULTI_ROW_FRIEND_STREAK_VALUE = 11,
+    BATTLE_RECORDER_BATTLE_SUBWAY_MULTI_ROW_FRIEND_STREAK_UNIT = 12,
+    BATTLE_RECORDER_BATTLE_SUBWAY_MULTI_ROW_FRIEND_RECORD_LABEL = 13,
+    BATTLE_RECORDER_BATTLE_SUBWAY_MULTI_ROW_FRIEND_RECORD_VALUE = 14,
+    BATTLE_RECORDER_BATTLE_SUBWAY_MULTI_ROW_FRIEND_RECORD_UNIT = 15,
 };
 
 // Rows of the Wi-Fi Train record table.
 enum {
-    BATTLE_RECORDER_BTLSUBWAY_WIFI_ROW_TITLE = 0,
-    BATTLE_RECORDER_BTLSUBWAY_WIFI_ROW_TRAIN_NAME = 1,
-    BATTLE_RECORDER_BTLSUBWAY_WIFI_ROW_RECORD_LABEL = 2,
-    BATTLE_RECORDER_BTLSUBWAY_WIFI_ROW_RANK_LABEL = 3,
-    BATTLE_RECORDER_BTLSUBWAY_WIFI_ROW_RANK_VALUE = 4,
+    BATTLE_RECORDER_BATTLE_SUBWAY_WIFI_ROW_TITLE = 0,
+    BATTLE_RECORDER_BATTLE_SUBWAY_WIFI_ROW_TRAIN_NAME = 1,
+    BATTLE_RECORDER_BATTLE_SUBWAY_WIFI_ROW_RECORD_LABEL = 2,
+    BATTLE_RECORDER_BATTLE_SUBWAY_WIFI_ROW_RANK_LABEL = 3,
+    BATTLE_RECORDER_BATTLE_SUBWAY_WIFI_ROW_RANK_VALUE = 4,
 };
 
 // Menu-window slots; the selected page IDs start one higher.
 enum {
-    BATTLE_RECORDER_BTLSUBWAY_MENU_ROW_SINGLE = 0,
-    BATTLE_RECORDER_BTLSUBWAY_MENU_ROW_DOUBLE = 1,
-    BATTLE_RECORDER_BTLSUBWAY_MENU_ROW_MULTI = 2,
-    BATTLE_RECORDER_BTLSUBWAY_MENU_ROW_WIFI = 3,
+    BATTLE_RECORDER_BATTLE_SUBWAY_MENU_ROW_SINGLE = 0,
+    BATTLE_RECORDER_BATTLE_SUBWAY_MENU_ROW_DOUBLE = 1,
+    BATTLE_RECORDER_BATTLE_SUBWAY_MENU_ROW_MULTI = 2,
+    BATTLE_RECORDER_BATTLE_SUBWAY_MENU_ROW_WIFI = 3,
 };
 
 enum {
-    BATTLE_RECORDER_BTLSUBWAY_PAGE_TOP,
-    BATTLE_RECORDER_BTLSUBWAY_PAGE_SINGLE,
-    BATTLE_RECORDER_BTLSUBWAY_PAGE_DOUBLE,
-    BATTLE_RECORDER_BTLSUBWAY_PAGE_MULTI,
-    BATTLE_RECORDER_BTLSUBWAY_PAGE_WIFI,
-    BATTLE_RECORDER_BTLSUBWAY_PAGE_COUNT,
+    BATTLE_RECORDER_BATTLE_SUBWAY_PAGE_TOP,
+    BATTLE_RECORDER_BATTLE_SUBWAY_PAGE_SINGLE,
+    BATTLE_RECORDER_BATTLE_SUBWAY_PAGE_DOUBLE,
+    BATTLE_RECORDER_BATTLE_SUBWAY_PAGE_MULTI,
+    BATTLE_RECORDER_BATTLE_SUBWAY_PAGE_WIFI,
+    BATTLE_RECORDER_BATTLE_SUBWAY_PAGE_COUNT,
 };
 
-#define BATTLE_RECORDER_BTLSUBWAY_MENU_MAX 4
-#define BATTLE_RECORDER_BTLSUBWAY_MSGWIN_MAX 16
-#define BATTLE_RECORDER_BTLSUBWAY_BP_DIGITS 4
-#define BATTLE_RECORDER_BTLSUBWAY_STREAK_MAX 9999
-#define BATTLE_RECORDER_BTLSUBWAY_PRINT_COLOR 0x3da0
+#define BATTLE_RECORDER_BATTLE_SUBWAY_MENU_MAX 4
+#define BATTLE_RECORDER_BATTLE_SUBWAY_MESSAGE_WINDOW_MAX 16
+#define BATTLE_RECORDER_BATTLE_SUBWAY_BP_DIGITS 4
+#define BATTLE_RECORDER_BATTLE_SUBWAY_STREAK_MAX 9999
+#define BATTLE_RECORDER_BATTLE_SUBWAY_PRINT_COLOR 0x3da0
 
 // The graphics of the Battle Points, from br_res.c
 
 // The player's Battle Points: the icon and the digits
 typedef struct {
     CellActor *icon;
-    CellActor *digit[BATTLE_RECORDER_BTLSUBWAY_BP_DIGITS];
+    CellActor *digit[BATTLE_RECORDER_BATTLE_SUBWAY_BP_DIGITS];
 } BattleRecorderBattleSubwayBp;
 
 typedef struct {
@@ -105,8 +105,8 @@ typedef struct {
     BattleRecorderBattleSubwayBp bp;
     BattleRecorderMessageWindow *text;
     BattleRecorderButton *button;
-    BattleRecorderMessageWindow *menuWindow[BATTLE_RECORDER_BTLSUBWAY_MENU_MAX];
-    BattleRecorderMessageWindow *messageWindow[BATTLE_RECORDER_BTLSUBWAY_MSGWIN_MAX];
+    BattleRecorderMessageWindow *menuWindow[BATTLE_RECORDER_BATTLE_SUBWAY_MENU_MAX];
+    BattleRecorderMessageWindow *messageWindow[BATTLE_RECORDER_BATTLE_SUBWAY_MESSAGE_WINDOW_MAX];
     BattleRecorderBallEffect *ballEffect;
     u32 select;
     HeapID heapId;
@@ -155,7 +155,7 @@ static const BattleRecorderBattleSubwayMessageWindowData sBattleRecorderBattleSu
 };
 
 static const BattleRecorderBattleSubwayMessageWindowData
-    sBattleRecorderBattleSubwayMenuWins[BATTLE_RECORDER_BTLSUBWAY_MENU_MAX] = {
+    sBattleRecorderBattleSubwayMenuWins[BATTLE_RECORDER_BATTLE_SUBWAY_MENU_MAX] = {
         { 4, 2, 24, 2, 0x7e },
         { 4, 6, 24, 2, 0x7f },
         { 4, 10, 24, 2, 0x80 },
@@ -173,7 +173,7 @@ static const BattleRecorderBattleSubwayMessageWindowData sBattleRecorderBattleSu
 
 // clang-format on
 
-const GameProcFunctions BATTLE_RECORDER_BTLSUBWAY_PROC_FUNCTIONS = {
+const GameProcFunctions BATTLE_RECORDER_BATTLE_SUBWAY_PROC_FUNCTIONS = {
     BattleRecorderBattleSubway_ProcInit,
     BattleRecorderBattleSubway_ProcMain,
     BattleRecorderBattleSubway_ProcExit,
@@ -209,7 +209,7 @@ static const BattleRecorderBattleSubwayMessageWindowData sBattleRecorderBattleSu
 
 // The lines of the menu on the sub screen. The first, of no line, is never hit
 // clang-format off
-static const BattleRecorderRect sBattleRecorderBattleSubwayMenuRects[BATTLE_RECORDER_BTLSUBWAY_PAGE_COUNT] = {
+static const BattleRecorderRect sBattleRecorderBattleSubwayMenuRects[BATTLE_RECORDER_BATTLE_SUBWAY_PAGE_COUNT] = {
     { 0, 0, 0, 0 },
     { 24, 8, 232, 32 },
     { 24, 40, 232, 64 },
@@ -220,7 +220,7 @@ static const BattleRecorderRect sBattleRecorderBattleSubwayMenuRects[BATTLE_RECO
 // clang-format on
 
 // clang-format off
-static const BattleRecorderBattleSubwayMessageWindowData sBattleRecorderBattleSubwayMultiWins[BATTLE_RECORDER_BTLSUBWAY_MSGWIN_MAX] = {
+static const BattleRecorderBattleSubwayMessageWindowData sBattleRecorderBattleSubwayMultiWins[BATTLE_RECORDER_BATTLE_SUBWAY_MESSAGE_WINDOW_MAX] = {
     { 3, 3, 12, 2, 0x7c },
     { 4, 6, 24, 2, 0x80 },
     { 4, 9, 15, 2, 0x8c },
@@ -253,7 +253,7 @@ static BOOL BattleRecorderBattleSubway_ProcInit(GameProc *proc, u32 *state, void
     work->bmpoam = BmpOam_Init(work->heapId, p->unit);
     work->que = PrintQueue_CreateDefault(work->heapId);
     work->ballEffect = BattleRecorderBallEffect_Init(p->unit, p->res, CELL_ACTOR_SURFACE_SUB, work->heapId);
-    BattleRecorderResource_LoadOBJ(p->res, BATTLE_RECORDER_RESOURCE_OBJ_BTLSUBWAY_BP, work->heapId);
+    BattleRecorderResource_LoadOBJ(p->res, BATTLE_RECORDER_RESOURCE_OBJ_BATTLE_SUBWAY_BP, work->heapId);
 
     BattleRecorderBattleSubway_CreateMenu(work, p);
     BattleRecorderBattleSubway_CreateTop(work, p);
@@ -268,7 +268,7 @@ static BOOL BattleRecorderBattleSubway_ProcExit(GameProc *proc, u32 *state, void
     BattleRecorderBattleSubway_DeletePage(work, p);
     GFL_BGSystemLoadScript(4);
     GFL_BGSystemLoadScript(1);
-    BattleRecorderResource_UnloadOBJ(p->res, BATTLE_RECORDER_RESOURCE_OBJ_BTLSUBWAY_BP);
+    BattleRecorderResource_UnloadOBJ(p->res, BATTLE_RECORDER_RESOURCE_OBJ_BATTLE_SUBWAY_BP);
     BattleRecorderBallEffect_Exit(work->ballEffect);
     PrintQueue_Free(work->que);
     BmpOam_Exit(work->bmpoam);
@@ -310,7 +310,7 @@ static BOOL BattleRecorderBattleSubway_ProcMain(GameProc *proc, u32 *state, void
 
         if (GFL_HIDGetTouchPressedPoint(&x, &y)) {
             work->select = BattleRecorderBattleSubway_GetTrgMenu(work, x, y);
-            if (work->select != BATTLE_RECORDER_BTLSUBWAY_PAGE_TOP) {
+            if (work->select != BATTLE_RECORDER_BATTLE_SUBWAY_PAGE_TOP) {
                 *state = SEQUENCE_CHANGE_FADEOUT_START;
             }
             if (BattleRecorderButton_GetTrg(work->button, x, y)) {
@@ -337,16 +337,16 @@ static BOOL BattleRecorderBattleSubway_ProcMain(GameProc *proc, u32 *state, void
     case SEQUENCE_CHANGE:
         BattleRecorderBattleSubway_DeletePage(work, p);
         switch (work->select) {
-        case BATTLE_RECORDER_BTLSUBWAY_PAGE_SINGLE:
+        case BATTLE_RECORDER_BATTLE_SUBWAY_PAGE_SINGLE:
             BattleRecorderBattleSubway_CreateSingle(work, p);
             break;
-        case BATTLE_RECORDER_BTLSUBWAY_PAGE_DOUBLE:
+        case BATTLE_RECORDER_BATTLE_SUBWAY_PAGE_DOUBLE:
             BattleRecorderBattleSubway_CreateDouble(work, p);
             break;
-        case BATTLE_RECORDER_BTLSUBWAY_PAGE_MULTI:
+        case BATTLE_RECORDER_BATTLE_SUBWAY_PAGE_MULTI:
             BattleRecorderBattleSubway_CreateMulti(work, p);
             break;
-        case BATTLE_RECORDER_BTLSUBWAY_PAGE_WIFI:
+        case BATTLE_RECORDER_BATTLE_SUBWAY_PAGE_WIFI:
             BattleRecorderBattleSubway_CreateWifi(work, p);
             break;
         }
@@ -374,12 +374,12 @@ static BOOL BattleRecorderBattleSubway_ProcMain(GameProc *proc, u32 *state, void
         return TRUE;
     }
 
-    for (i = 0; i < BATTLE_RECORDER_BTLSUBWAY_MENU_MAX; i++) {
+    for (i = 0; i < BATTLE_RECORDER_BATTLE_SUBWAY_MENU_MAX; i++) {
         if (work->menuWindow[i] != NULL) {
             BattleRecorderMessageWindow_Main(work->menuWindow[i]);
         }
     }
-    for (i = 0; i < BATTLE_RECORDER_BTLSUBWAY_MSGWIN_MAX; i++) {
+    for (i = 0; i < BATTLE_RECORDER_BATTLE_SUBWAY_MESSAGE_WINDOW_MAX; i++) {
         if (work->messageWindow[i] != NULL) {
             BattleRecorderMessageWindow_Main(work->messageWindow[i]);
         }
@@ -403,23 +403,24 @@ static void BattleRecorderBattleSubway_CreateTop(BattleRecorderBattleSubwayWork 
 
     font = BattleRecorderResource_GetFont(p->res);
     msg = BattleRecorderResource_GetMessageData(p->res);
-    BattleRecorderResource_LoadBG(p->res, BATTLE_RECORDER_RESOURCE_BG_BTLSUBWAY_TOP, work->heapId);
+    BattleRecorderResource_LoadBG(p->res, BATTLE_RECORDER_RESOURCE_BG_BATTLE_SUBWAY_TOP, work->heapId);
 
     for (i = 0; i < 1; i++) {
         const BattleRecorderBattleSubwayMessageWindowData *data = &sBattleRecorderBattleSubwayTopWins[i];
 
         work->messageWindow[i] =
             BattleRecorderMessageWindow_Init(1, data->x, data->y, data->w, data->h, 14, work->que, work->heapId);
-        BattleRecorderMessageWindow_SetPosition(work->messageWindow[i], 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+        BattleRecorderMessageWindow_SetPosition(work->messageWindow[i], 0, 1,
+                                                BATTLE_RECORDER_MESSAGE_WINDOW_POSITION_ABSOLUTE);
         BattleRecorderMessageWindow_Print(work->messageWindow[i], msg, data->messageID, font,
-                                          BATTLE_RECORDER_BTLSUBWAY_PRINT_COLOR);
+                                          BATTLE_RECORDER_BATTLE_SUBWAY_PRINT_COLOR);
     }
 
     work->text = BattleRecorderText_Init(p->res, work->que, work->heapId);
     BattleRecorderText_Print(work->text, p->res, 0x86);
 
     bp = BSubwayScoreData_GetBattlePoints(p->score);
-    BattleRecorderResource_GetObjData(p->res, BATTLE_RECORDER_RESOURCE_OBJ_BTLSUBWAY_BP, &obj);
+    BattleRecorderResource_GetObjData(p->res, BATTLE_RECORDER_RESOURCE_OBJ_BATTLE_SUBWAY_BP, &obj);
     BattleRecorderBattleSubwayBp_Init(&work->bp, p->unit, &obj, bp, 104, 88, work->heapId);
 }
 
@@ -443,7 +444,7 @@ static void BattleRecorderBattleSubway_CreateSingle(BattleRecorderBattleSubwayWo
     font = BattleRecorderResource_GetFont(p->res);
     msg = BattleRecorderResource_GetMessageData(p->res);
     wordSet = BattleRecorderResource_GetWordSet(p->res);
-    BattleRecorderResource_LoadBG(p->res, BATTLE_RECORDER_RESOURCE_BG_BTLSUBWAY_SINGLE, work->heapId);
+    BattleRecorderResource_LoadBG(p->res, BATTLE_RECORDER_RESOURCE_BG_BATTLE_SUBWAY_SINGLE, work->heapId);
 
     if (BattleRecorderBattleSubway_IsSuperSingle(p->score, p->gameData)) {
         mode = BATTLE_SUBWAY_MODE_SUPER_SINGLE;
@@ -456,18 +457,20 @@ static void BattleRecorderBattleSubway_CreateSingle(BattleRecorderBattleSubwayWo
 
         work->messageWindow[i] =
             BattleRecorderMessageWindow_Init(1, data->x, data->y, data->w, data->h, 14, work->que, work->heapId);
-        BattleRecorderMessageWindow_SetPosition(work->messageWindow[i], 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+        BattleRecorderMessageWindow_SetPosition(work->messageWindow[i], 0, 1,
+                                                BATTLE_RECORDER_MESSAGE_WINDOW_POSITION_ABSOLUTE);
         switch (i) {
-        case BATTLE_RECORDER_BTLSUBWAY_WINS_ROW_TRAIN_NAME:
+        case BATTLE_RECORDER_BATTLE_SUBWAY_WINS_ROW_TRAIN_NAME:
             // The line's name
             str = GFL_MessageDataLoadStringBufferNew(
                 msg, BattleRecorderBattleSubway_IsSuperSingle(p->score, p->gameData) ? 0x83 : 0x7e);
             break;
-        case BATTLE_RECORDER_BTLSUBWAY_WINS_ROW_STREAK_LABEL:
+        case BATTLE_RECORDER_BATTLE_SUBWAY_WINS_ROW_STREAK_LABEL:
             str = GFL_MessageDataLoadStringBufferNew(msg, BSubwayScoreData_HasStage(p->score, mode) ? 0x91 : 0x87);
             break;
-        case BATTLE_RECORDER_BTLSUBWAY_WINS_ROW_STREAK_VALUE: {
-            int streak = MATH_IMin(BSubwayScoreData_GetStreak(p->score, mode), BATTLE_RECORDER_BTLSUBWAY_STREAK_MAX);
+        case BATTLE_RECORDER_BATTLE_SUBWAY_WINS_ROW_STREAK_VALUE: {
+            int streak =
+                MATH_IMin(BSubwayScoreData_GetStreak(p->score, mode), BATTLE_RECORDER_BATTLE_SUBWAY_STREAK_MAX);
             StringBuf *src;
 
             src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
@@ -477,8 +480,9 @@ static void BattleRecorderBattleSubway_CreateSingle(BattleRecorderBattleSubwayWo
             GFL_StringBufFree(src);
             break;
         }
-        case BATTLE_RECORDER_BTLSUBWAY_WINS_ROW_RECORD_VALUE: {
-            int streak = MATH_IMin(BSubwayScoreData_GetMaxStreak(p->score, mode), BATTLE_RECORDER_BTLSUBWAY_STREAK_MAX);
+        case BATTLE_RECORDER_BATTLE_SUBWAY_WINS_ROW_RECORD_VALUE: {
+            int streak =
+                MATH_IMin(BSubwayScoreData_GetMaxStreak(p->score, mode), BATTLE_RECORDER_BATTLE_SUBWAY_STREAK_MAX);
             StringBuf *src;
 
             src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
@@ -492,12 +496,13 @@ static void BattleRecorderBattleSubway_CreateSingle(BattleRecorderBattleSubwayWo
             str = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
             break;
         }
-        BattleRecorderMessageWindow_PrintBuf(work->messageWindow[i], str, font, BATTLE_RECORDER_BTLSUBWAY_PRINT_COLOR);
+        BattleRecorderMessageWindow_PrintBuf(work->messageWindow[i], str, font,
+                                             BATTLE_RECORDER_BATTLE_SUBWAY_PRINT_COLOR);
         GFL_StringBufFree(str);
     }
 
     bp = BSubwayScoreData_GetBattlePoints(p->score);
-    BattleRecorderResource_GetObjData(p->res, BATTLE_RECORDER_RESOURCE_OBJ_BTLSUBWAY_BP, &obj);
+    BattleRecorderResource_GetObjData(p->res, BATTLE_RECORDER_RESOURCE_OBJ_BATTLE_SUBWAY_BP, &obj);
     BattleRecorderBattleSubwayBp_Init(&work->bp, p->unit, &obj, bp, 160, 32, work->heapId);
 }
 
@@ -516,7 +521,7 @@ static void BattleRecorderBattleSubway_CreateDouble(BattleRecorderBattleSubwayWo
     font = BattleRecorderResource_GetFont(p->res);
     msg = BattleRecorderResource_GetMessageData(p->res);
     wordSet = BattleRecorderResource_GetWordSet(p->res);
-    BattleRecorderResource_LoadBG(p->res, BATTLE_RECORDER_RESOURCE_BG_BTLSUBWAY_DOUBLE, work->heapId);
+    BattleRecorderResource_LoadBG(p->res, BATTLE_RECORDER_RESOURCE_BG_BATTLE_SUBWAY_DOUBLE, work->heapId);
 
     if (BattleRecorderBattleSubway_IsSuperDouble(p->score, p->gameData)) {
         mode = BATTLE_SUBWAY_MODE_SUPER_DOUBLE;
@@ -529,18 +534,20 @@ static void BattleRecorderBattleSubway_CreateDouble(BattleRecorderBattleSubwayWo
 
         work->messageWindow[i] =
             BattleRecorderMessageWindow_Init(1, data->x, data->y, data->w, data->h, 14, work->que, work->heapId);
-        BattleRecorderMessageWindow_SetPosition(work->messageWindow[i], 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+        BattleRecorderMessageWindow_SetPosition(work->messageWindow[i], 0, 1,
+                                                BATTLE_RECORDER_MESSAGE_WINDOW_POSITION_ABSOLUTE);
         switch (i) {
-        case BATTLE_RECORDER_BTLSUBWAY_WINS_ROW_TRAIN_NAME:
+        case BATTLE_RECORDER_BATTLE_SUBWAY_WINS_ROW_TRAIN_NAME:
             // The line's name
             str = GFL_MessageDataLoadStringBufferNew(
                 msg, BattleRecorderBattleSubway_IsSuperDouble(p->score, p->gameData) ? 0x84 : 0x7f);
             break;
-        case BATTLE_RECORDER_BTLSUBWAY_WINS_ROW_STREAK_LABEL:
+        case BATTLE_RECORDER_BATTLE_SUBWAY_WINS_ROW_STREAK_LABEL:
             str = GFL_MessageDataLoadStringBufferNew(msg, BSubwayScoreData_HasStage(p->score, mode) ? 0x91 : 0x87);
             break;
-        case BATTLE_RECORDER_BTLSUBWAY_WINS_ROW_STREAK_VALUE: {
-            int streak = MATH_IMin(BSubwayScoreData_GetStreak(p->score, mode), BATTLE_RECORDER_BTLSUBWAY_STREAK_MAX);
+        case BATTLE_RECORDER_BATTLE_SUBWAY_WINS_ROW_STREAK_VALUE: {
+            int streak =
+                MATH_IMin(BSubwayScoreData_GetStreak(p->score, mode), BATTLE_RECORDER_BATTLE_SUBWAY_STREAK_MAX);
             StringBuf *src;
 
             src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
@@ -550,8 +557,9 @@ static void BattleRecorderBattleSubway_CreateDouble(BattleRecorderBattleSubwayWo
             GFL_StringBufFree(src);
             break;
         }
-        case BATTLE_RECORDER_BTLSUBWAY_WINS_ROW_RECORD_VALUE: {
-            int streak = MATH_IMin(BSubwayScoreData_GetMaxStreak(p->score, mode), BATTLE_RECORDER_BTLSUBWAY_STREAK_MAX);
+        case BATTLE_RECORDER_BATTLE_SUBWAY_WINS_ROW_RECORD_VALUE: {
+            int streak =
+                MATH_IMin(BSubwayScoreData_GetMaxStreak(p->score, mode), BATTLE_RECORDER_BATTLE_SUBWAY_STREAK_MAX);
             StringBuf *src;
 
             src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
@@ -565,12 +573,13 @@ static void BattleRecorderBattleSubway_CreateDouble(BattleRecorderBattleSubwayWo
             str = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
             break;
         }
-        BattleRecorderMessageWindow_PrintBuf(work->messageWindow[i], str, font, BATTLE_RECORDER_BTLSUBWAY_PRINT_COLOR);
+        BattleRecorderMessageWindow_PrintBuf(work->messageWindow[i], str, font,
+                                             BATTLE_RECORDER_BATTLE_SUBWAY_PRINT_COLOR);
         GFL_StringBufFree(str);
     }
 
     bp = BSubwayScoreData_GetBattlePoints(p->score);
-    BattleRecorderResource_GetObjData(p->res, BATTLE_RECORDER_RESOURCE_OBJ_BTLSUBWAY_BP, &obj);
+    BattleRecorderResource_GetObjData(p->res, BATTLE_RECORDER_RESOURCE_OBJ_BATTLE_SUBWAY_BP, &obj);
     BattleRecorderBattleSubwayBp_Init(&work->bp, p->unit, &obj, bp, 160, 32, work->heapId);
 }
 
@@ -590,7 +599,7 @@ static void BattleRecorderBattleSubway_CreateMulti(BattleRecorderBattleSubwayWor
     font = BattleRecorderResource_GetFont(p->res);
     msg = BattleRecorderResource_GetMessageData(p->res);
     wordSet = BattleRecorderResource_GetWordSet(p->res);
-    BattleRecorderResource_LoadBG(p->res, BATTLE_RECORDER_RESOURCE_BG_BTLSUBWAY_MULTI, work->heapId);
+    BattleRecorderResource_LoadBG(p->res, BATTLE_RECORDER_RESOURCE_BG_BATTLE_SUBWAY_MULTI, work->heapId);
 
     if (BattleRecorderBattleSubway_IsSuperMulti(p->score, p->gameData)) {
         mode = BATTLE_SUBWAY_MODE_SUPER_MULTI;
@@ -600,23 +609,25 @@ static void BattleRecorderBattleSubway_CreateMulti(BattleRecorderBattleSubwayWor
         commMode = BATTLE_SUBWAY_MODE_COMM_MULTI;
     }
 
-    for (i = 0; i < BATTLE_RECORDER_BTLSUBWAY_MSGWIN_MAX; i++) {
+    for (i = 0; i < BATTLE_RECORDER_BATTLE_SUBWAY_MESSAGE_WINDOW_MAX; i++) {
         const BattleRecorderBattleSubwayMessageWindowData *data = &sBattleRecorderBattleSubwayMultiWins[i];
 
         work->messageWindow[i] =
             BattleRecorderMessageWindow_Init(1, data->x, data->y, data->w, data->h, 14, work->que, work->heapId);
-        BattleRecorderMessageWindow_SetPosition(work->messageWindow[i], 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+        BattleRecorderMessageWindow_SetPosition(work->messageWindow[i], 0, 1,
+                                                BATTLE_RECORDER_MESSAGE_WINDOW_POSITION_ABSOLUTE);
         switch (i) {
-        case BATTLE_RECORDER_BTLSUBWAY_MULTI_ROW_TRAIN_NAME:
+        case BATTLE_RECORDER_BATTLE_SUBWAY_MULTI_ROW_TRAIN_NAME:
             // The line's name
             str = GFL_MessageDataLoadStringBufferNew(
                 msg, BattleRecorderBattleSubway_IsSuperMulti(p->score, p->gameData) ? 0x85 : 0x80);
             break;
-        case BATTLE_RECORDER_BTLSUBWAY_MULTI_ROW_TRAINER_STREAK_LABEL:
+        case BATTLE_RECORDER_BATTLE_SUBWAY_MULTI_ROW_TRAINER_STREAK_LABEL:
             str = GFL_MessageDataLoadStringBufferNew(msg, BSubwayScoreData_HasStage(p->score, mode) ? 0x91 : 0x87);
             break;
-        case BATTLE_RECORDER_BTLSUBWAY_MULTI_ROW_TRAINER_STREAK_VALUE: {
-            int streak = MATH_IMin(BSubwayScoreData_GetStreak(p->score, mode), BATTLE_RECORDER_BTLSUBWAY_STREAK_MAX);
+        case BATTLE_RECORDER_BATTLE_SUBWAY_MULTI_ROW_TRAINER_STREAK_VALUE: {
+            int streak =
+                MATH_IMin(BSubwayScoreData_GetStreak(p->score, mode), BATTLE_RECORDER_BATTLE_SUBWAY_STREAK_MAX);
             StringBuf *src;
 
             src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
@@ -626,8 +637,9 @@ static void BattleRecorderBattleSubway_CreateMulti(BattleRecorderBattleSubwayWor
             GFL_StringBufFree(src);
             break;
         }
-        case BATTLE_RECORDER_BTLSUBWAY_MULTI_ROW_TRAINER_RECORD_VALUE: {
-            int streak = MATH_IMin(BSubwayScoreData_GetMaxStreak(p->score, mode), BATTLE_RECORDER_BTLSUBWAY_STREAK_MAX);
+        case BATTLE_RECORDER_BATTLE_SUBWAY_MULTI_ROW_TRAINER_RECORD_VALUE: {
+            int streak =
+                MATH_IMin(BSubwayScoreData_GetMaxStreak(p->score, mode), BATTLE_RECORDER_BATTLE_SUBWAY_STREAK_MAX);
             StringBuf *src;
 
             src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
@@ -637,12 +649,12 @@ static void BattleRecorderBattleSubway_CreateMulti(BattleRecorderBattleSubwayWor
             GFL_StringBufFree(src);
             break;
         }
-        case BATTLE_RECORDER_BTLSUBWAY_MULTI_ROW_FRIEND_STREAK_LABEL:
+        case BATTLE_RECORDER_BATTLE_SUBWAY_MULTI_ROW_FRIEND_STREAK_LABEL:
             str = GFL_MessageDataLoadStringBufferNew(msg, BSubwayScoreData_HasStage(p->score, commMode) ? 0x91 : 0x87);
             break;
-        case BATTLE_RECORDER_BTLSUBWAY_MULTI_ROW_FRIEND_STREAK_VALUE: {
+        case BATTLE_RECORDER_BATTLE_SUBWAY_MULTI_ROW_FRIEND_STREAK_VALUE: {
             int streak =
-                MATH_IMin(BSubwayScoreData_GetStreak(p->score, commMode), BATTLE_RECORDER_BTLSUBWAY_STREAK_MAX);
+                MATH_IMin(BSubwayScoreData_GetStreak(p->score, commMode), BATTLE_RECORDER_BATTLE_SUBWAY_STREAK_MAX);
             StringBuf *src;
 
             src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
@@ -652,9 +664,9 @@ static void BattleRecorderBattleSubway_CreateMulti(BattleRecorderBattleSubwayWor
             GFL_StringBufFree(src);
             break;
         }
-        case BATTLE_RECORDER_BTLSUBWAY_MULTI_ROW_FRIEND_RECORD_VALUE: {
+        case BATTLE_RECORDER_BATTLE_SUBWAY_MULTI_ROW_FRIEND_RECORD_VALUE: {
             int streak =
-                MATH_IMin(BSubwayScoreData_GetMaxStreak(p->score, commMode), BATTLE_RECORDER_BTLSUBWAY_STREAK_MAX);
+                MATH_IMin(BSubwayScoreData_GetMaxStreak(p->score, commMode), BATTLE_RECORDER_BATTLE_SUBWAY_STREAK_MAX);
             StringBuf *src;
 
             src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
@@ -668,12 +680,13 @@ static void BattleRecorderBattleSubway_CreateMulti(BattleRecorderBattleSubwayWor
             str = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
             break;
         }
-        BattleRecorderMessageWindow_PrintBuf(work->messageWindow[i], str, font, BATTLE_RECORDER_BTLSUBWAY_PRINT_COLOR);
+        BattleRecorderMessageWindow_PrintBuf(work->messageWindow[i], str, font,
+                                             BATTLE_RECORDER_BATTLE_SUBWAY_PRINT_COLOR);
         GFL_StringBufFree(str);
     }
 
     bp = BSubwayScoreData_GetBattlePoints(p->score);
-    BattleRecorderResource_GetObjData(p->res, BATTLE_RECORDER_RESOURCE_OBJ_BTLSUBWAY_BP, &obj);
+    BattleRecorderResource_GetObjData(p->res, BATTLE_RECORDER_RESOURCE_OBJ_BATTLE_SUBWAY_BP, &obj);
     BattleRecorderBattleSubwayBp_Init(&work->bp, p->unit, &obj, bp, 160, 32, work->heapId);
 }
 
@@ -691,14 +704,14 @@ static void BattleRecorderBattleSubway_CreateWifi(BattleRecorderBattleSubwayWork
     font = BattleRecorderResource_GetFont(p->res);
     msg = BattleRecorderResource_GetMessageData(p->res);
     wordSet = BattleRecorderResource_GetWordSet(p->res);
-    BattleRecorderResource_LoadBG(p->res, BATTLE_RECORDER_RESOURCE_BG_BTLSUBWAY_WIFI, work->heapId);
+    BattleRecorderResource_LoadBG(p->res, BATTLE_RECORDER_RESOURCE_BG_BATTLE_SUBWAY_WIFI, work->heapId);
 
     for (i = 0; i < 5; i++) {
         const BattleRecorderBattleSubwayMessageWindowData *data = &sBattleRecorderBattleSubwayWifiWins[i];
 
         work->messageWindow[i] =
             BattleRecorderMessageWindow_Init(1, data->x, data->y, data->w, data->h, 14, work->que, work->heapId);
-        if (i == BATTLE_RECORDER_BTLSUBWAY_WIFI_ROW_RANK_VALUE) {
+        if (i == BATTLE_RECORDER_BATTLE_SUBWAY_WIFI_ROW_RANK_VALUE) {
             u32 rank = BSubwayScoreData_GetWifiRank(p->score);
             StringBuf *src = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
 
@@ -709,12 +722,13 @@ static void BattleRecorderBattleSubway_CreateWifi(BattleRecorderBattleSubwayWork
         } else {
             str = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
         }
-        BattleRecorderMessageWindow_PrintBuf(work->messageWindow[i], str, font, BATTLE_RECORDER_BTLSUBWAY_PRINT_COLOR);
+        BattleRecorderMessageWindow_PrintBuf(work->messageWindow[i], str, font,
+                                             BATTLE_RECORDER_BATTLE_SUBWAY_PRINT_COLOR);
         GFL_StringBufFree(str);
     }
 
     bp = BSubwayScoreData_GetBattlePoints(p->score);
-    BattleRecorderResource_GetObjData(p->res, BATTLE_RECORDER_RESOURCE_OBJ_BTLSUBWAY_BP, &obj);
+    BattleRecorderResource_GetObjData(p->res, BATTLE_RECORDER_RESOURCE_OBJ_BATTLE_SUBWAY_BP, &obj);
     BattleRecorderBattleSubwayBp_Init(&work->bp, p->unit, &obj, bp, 160, 32, work->heapId);
 }
 
@@ -723,13 +737,13 @@ static void BattleRecorderBattleSubway_DeletePage(BattleRecorderBattleSubwayWork
     int i;
 
     BattleRecorderBattleSubwayBp_Exit(&work->bp);
-    for (i = 0; i < BATTLE_RECORDER_BTLSUBWAY_MSGWIN_MAX; i++) {
+    for (i = 0; i < BATTLE_RECORDER_BATTLE_SUBWAY_MESSAGE_WINDOW_MAX; i++) {
         if (work->messageWindow[i] != NULL) {
             BattleRecorderMessageWindow_Exit(work->messageWindow[i]);
             work->messageWindow[i] = NULL;
         }
     }
-    BattleRecorderResource_UnloadBG(p->res, BATTLE_RECORDER_RESOURCE_BG_BTLSUBWAY_SINGLE);
+    BattleRecorderResource_UnloadBG(p->res, BATTLE_RECORDER_RESOURCE_BG_BATTLE_SUBWAY_SINGLE);
     if (work->text != NULL) {
         BattleRecorderText_Exit(work->text, p->res);
         work->text = NULL;
@@ -747,7 +761,7 @@ static void BattleRecorderBattleSubway_CreateMenu(BattleRecorderBattleSubwayWork
     u32 messageID;
 
     BattleRecorderResource_LoadOBJ(p->res, BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S, work->heapId);
-    BattleRecorderResource_LoadBG(p->res, BATTLE_RECORDER_RESOURCE_BG_BTLSUBWAY_MENU, work->heapId);
+    BattleRecorderResource_LoadBG(p->res, BATTLE_RECORDER_RESOURCE_BG_BATTLE_SUBWAY_MENU, work->heapId);
     font = BattleRecorderResource_GetFont(p->res);
     msg = BattleRecorderResource_GetMessageData(p->res);
 
@@ -760,39 +774,39 @@ static void BattleRecorderBattleSubway_CreateMenu(BattleRecorderBattleSubwayWork
     work->button = BattleRecorderButton_InitEx(&setup, 4, 96, CELL_ACTOR_SURFACE_SUB, p->unit, work->bmpoam, font, msg,
                                                &obj, work->heapId);
 
-    for (i = 0; i < BATTLE_RECORDER_BTLSUBWAY_MENU_MAX; i++) {
+    for (i = 0; i < BATTLE_RECORDER_BATTLE_SUBWAY_MENU_MAX; i++) {
         const BattleRecorderBattleSubwayMessageWindowData *data = &sBattleRecorderBattleSubwayMenuWins[i];
 
         work->menuWindow[i] =
             BattleRecorderMessageWindow_Init(4, data->x, data->y, data->w, data->h, 14, work->que, work->heapId);
         switch (i) {
-        case BATTLE_RECORDER_BTLSUBWAY_MENU_ROW_SINGLE:
+        case BATTLE_RECORDER_BATTLE_SUBWAY_MENU_ROW_SINGLE:
             if (BattleRecorderBattleSubway_IsSuperSingle(p->score, p->gameData)) {
                 messageID = 0x83;
             } else {
                 messageID = 0x7e;
             }
             break;
-        case BATTLE_RECORDER_BTLSUBWAY_MENU_ROW_DOUBLE:
+        case BATTLE_RECORDER_BATTLE_SUBWAY_MENU_ROW_DOUBLE:
             if (BattleRecorderBattleSubway_IsSuperDouble(p->score, p->gameData)) {
                 messageID = 0x84;
             } else {
                 messageID = 0x7f;
             }
             break;
-        case BATTLE_RECORDER_BTLSUBWAY_MENU_ROW_MULTI:
+        case BATTLE_RECORDER_BATTLE_SUBWAY_MENU_ROW_MULTI:
             if (BattleRecorderBattleSubway_IsSuperMulti(p->score, p->gameData)) {
                 messageID = 0x85;
             } else {
                 messageID = 0x80;
             }
             break;
-        case BATTLE_RECORDER_BTLSUBWAY_MENU_ROW_WIFI:
+        case BATTLE_RECORDER_BATTLE_SUBWAY_MENU_ROW_WIFI:
             messageID = 0x81;
             break;
         }
         BattleRecorderMessageWindow_Print(work->menuWindow[i], msg, messageID, font,
-                                          BATTLE_RECORDER_BTLSUBWAY_PRINT_COLOR);
+                                          BATTLE_RECORDER_BATTLE_SUBWAY_PRINT_COLOR);
     }
 }
 
@@ -800,7 +814,7 @@ static void BattleRecorderBattleSubway_DeleteMenu(BattleRecorderBattleSubwayWork
                                                   BattleRecorderBattleSubwayProcParam *p) {
     int i;
 
-    for (i = 0; i < BATTLE_RECORDER_BTLSUBWAY_MENU_MAX; i++) {
+    for (i = 0; i < BATTLE_RECORDER_BATTLE_SUBWAY_MENU_MAX; i++) {
         if (work->menuWindow[i] != NULL) {
             BattleRecorderMessageWindow_Exit(work->menuWindow[i]);
             work->menuWindow[i] = NULL;
@@ -811,15 +825,15 @@ static void BattleRecorderBattleSubway_DeleteMenu(BattleRecorderBattleSubwayWork
         work->button = NULL;
     }
     BattleRecorderResource_UnloadOBJ(p->res, BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S);
-    BattleRecorderResource_UnloadBG(p->res, BATTLE_RECORDER_RESOURCE_BG_BTLSUBWAY_MENU);
+    BattleRecorderResource_UnloadBG(p->res, BATTLE_RECORDER_RESOURCE_BG_BATTLE_SUBWAY_MENU);
 }
 
-// The line of the menu that the touch is on, other than the one shown, or BATTLE_RECORDER_BTLSUBWAY_PAGE_TOP
+// The line of the menu that the touch is on, other than the one shown, or BATTLE_RECORDER_BATTLE_SUBWAY_PAGE_TOP
 static u32 BattleRecorderBattleSubway_GetTrgMenu(BattleRecorderBattleSubwayWork *work, u32 x, u32 y) {
     u32 select = work->select;
     int i;
 
-    for (i = 0; i < BATTLE_RECORDER_BTLSUBWAY_PAGE_COUNT; i++) {
+    for (i = 0; i < BATTLE_RECORDER_BATTLE_SUBWAY_PAGE_COUNT; i++) {
         if (i != select) {
             const BattleRecorderRect *rect = &sBattleRecorderBattleSubwayMenuRects[i];
 
@@ -835,7 +849,7 @@ static u32 BattleRecorderBattleSubway_GetTrgMenu(BattleRecorderBattleSubwayWork 
             }
         }
     }
-    return BATTLE_RECORDER_BTLSUBWAY_PAGE_TOP;
+    return BATTLE_RECORDER_BATTLE_SUBWAY_PAGE_TOP;
 }
 
 // Whether the Super lines are open and the player has taken the line
@@ -885,7 +899,7 @@ static void BattleRecorderBattleSubwayBp_Init(BattleRecorderBattleSubwayBp *bp, 
     CellActor_SetObjMode(bp->icon, 1);
 
     setup.sequence = 0;
-    for (i = 0; i < BATTLE_RECORDER_BTLSUBWAY_BP_DIGITS; i++) {
+    for (i = 0; i < BATTLE_RECORDER_BATTLE_SUBWAY_BP_DIGITS; i++) {
         setup.x = x + 20 + i * 16;
         setup.y = y;
         bp->digit[i] = CellActor_Create(unit, obj->character, obj->plt, obj->cell, &setup, 0, heapId);
@@ -897,7 +911,7 @@ static void BattleRecorderBattleSubwayBp_Init(BattleRecorderBattleSubwayBp *bp, 
 static void BattleRecorderBattleSubwayBp_Exit(BattleRecorderBattleSubwayBp *bp) {
     int i;
 
-    for (i = 0; i < BATTLE_RECORDER_BTLSUBWAY_BP_DIGITS; i++) {
+    for (i = 0; i < BATTLE_RECORDER_BATTLE_SUBWAY_BP_DIGITS; i++) {
         if (bp->digit[i] != NULL) {
             CellActor_Delete(bp->digit[i]);
             bp->digit[i] = NULL;
@@ -924,12 +938,12 @@ static void BattleRecorderBattleSubwayBp_SetValue(BattleRecorderBattleSubwayBp *
         }
     }
 
-    for (i = 0; i < BATTLE_RECORDER_BTLSUBWAY_BP_DIGITS; i++) {
+    for (i = 0; i < BATTLE_RECORDER_BATTLE_SUBWAY_BP_DIGITS; i++) {
         CellActor_SetSequence(bp->digit[i], 0);
     }
-    for (i = 0; i < BATTLE_RECORDER_BTLSUBWAY_BP_DIGITS; i++) {
+    for (i = 0; i < BATTLE_RECORDER_BATTLE_SUBWAY_BP_DIGITS; i++) {
         u32 number = value % sBattleRecorderBattleSubwayBpDigits[i + 1] / sBattleRecorderBattleSubwayBpDigits[i];
 
-        CellActor_SetSequence(bp->digit[BATTLE_RECORDER_BTLSUBWAY_BP_DIGITS - 1 - i], number);
+        CellActor_SetSequence(bp->digit[BATTLE_RECORDER_BATTLE_SUBWAY_BP_DIGITS - 1 - i], number);
     }
 }

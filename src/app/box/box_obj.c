@@ -297,7 +297,7 @@ static void FreeResources(Box2AppWork *app) {
 }
 
 static void CreateActors(Box2SystemWork *syswk) {
-    syswk->app->clunit = CellActorUnit_Create(233, 0, HEAPID_BOX_APP);
+    syswk->app->cellActorUnit = CellActorUnit_Create(233, 0, HEAPID_BOX_APP);
     CreateTrayIconActors(syswk->app);
     CreatePokemonIconActors(syswk->app);
     CreateFixedActors(syswk);
@@ -305,7 +305,7 @@ static void CreateActors(Box2SystemWork *syswk) {
 }
 
 static CellActor *CreateActor(Box2AppWork *app, const Box2ActorData *data) {
-    CellActor *actor = CellActor_Create(app->clunit, app->characterResource[data->character],
+    CellActor *actor = CellActor_Create(app->cellActorUnit, app->characterResource[data->character],
                                         app->paletteResource[data->paletteResource], app->cellResource[data->cell],
                                         &data->setup, data->surface, HEAPID_BOX_APP);
     CellActor_SetDrawAnim(actor, FALSE);
@@ -325,7 +325,7 @@ static void DeleteBoxActors(Box2AppWork *app) {
     for (i = 0; i < NELEMS(app->actors); i++) {
         DeleteBoxActor(app, i);
     }
-    CellActorUnit_Delete(app->clunit);
+    CellActorUnit_Delete(app->cellActorUnit);
 }
 
 void Box2Obj_UpdateAnim(Box2AppWork *app) {
@@ -1762,7 +1762,7 @@ static void CreateFontOams(Box2AppWork *app) {
     u32 i;
     Box2FontOam *font;
 
-    app->bmpOam = BmpOam_Init(HEAPID_BOX_APP, app->clunit);
+    app->bmpOam = BmpOam_Init(HEAPID_BOX_APP, app->cellActorUnit);
     app->fontOam[BOX_FONT_OAM_BOX_NAME].bitmap = GFL_BitmapCreate(12, 2, 0x20, HEAPID_BOX_APP);
     setup.bitmap = app->fontOam[BOX_FONT_OAM_BOX_NAME].bitmap;
     setup.x = 0;

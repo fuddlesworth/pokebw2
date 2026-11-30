@@ -334,7 +334,8 @@ static void BattleRecorderPokemonSearch_InitLetterWindow(BattleRecorderPokemonSe
 
         work->msgwin[i] = BattleRecorderMessageWindow_Init(4, x, y, 4, 2, 14, work->que, work->heapId);
         color = work->isLetterSeen[i] ? 0x3da0 : 0x2da0;
-        BattleRecorderMessageWindow_SetPosition(work->msgwin[i], 0, 0, BATTLE_RECORDER_MSGWIN_POSITION_WH_CENTER);
+        BattleRecorderMessageWindow_SetPosition(work->msgwin[i], 0, 0,
+                                                BATTLE_RECORDER_MESSAGE_WINDOW_POSITION_WH_CENTER);
         BattleRecorderMessageWindow_Print(work->msgwin[i], msg, 0x3a + i, font, color);
     }
 }

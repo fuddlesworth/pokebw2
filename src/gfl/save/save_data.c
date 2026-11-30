@@ -17,7 +17,7 @@ struct SaveDataTable {
     u32 footerSize;
     // Every block, with its footer and alignment, and the save's footer and extra data
     u32 totalSize;
-    u32 savearea_size;
+    u32 saveArea_size;
     SaveBlockInfo *blocks;
     u32 extraSize;
 };
@@ -25,14 +25,14 @@ struct SaveDataTable {
 static u32 getSizeSaveTableBlk(SaveDataTable *svdt, u32 id);
 static void SaveData_BuildTable(SaveDataTable *svdt, u32 blockFooterSize);
 
-SaveDataTable *SaveData_InitTable(HeapID heapId, const SaveBlockDef *table, u32 count, u32 saveareaSize, u32 footerSize,
+SaveDataTable *SaveData_InitTable(HeapID heapId, const SaveBlockDef *table, u32 count, u32 saveAreaSize, u32 footerSize,
                                   u32 blockFooterSize, u32 extraSize) {
     SaveDataTable *svdt = GFL_HeapAllocate(heapId, sizeof(SaveDataTable), FALSE, "savedata.c", 73);
 
     MIi_CpuClear32(0, svdt, sizeof(SaveDataTable));
     svdt->table = table;
     svdt->table_max = count;
-    svdt->savearea_size = saveareaSize;
+    svdt->saveArea_size = saveAreaSize;
     svdt->footerSize = footerSize;
     svdt->blocks = GFL_HeapAllocate(heapId, count * sizeof(SaveBlockInfo), TRUE, "savedata.c", 79);
     svdt->extraSize = extraSize;
@@ -50,7 +50,7 @@ void runSaveBlkInitializers(void *data, SaveDataTable *svdt) {
     u32 count = svdt->table_max;
     u32 i;
 
-    MIi_CpuClear32(0, data, svdt->savearea_size);
+    MIi_CpuClear32(0, data, svdt->saveArea_size);
     for (i = 0; i < count; i++) {
         u32 offset = svdt->blocks[i].offset;
 
@@ -87,8 +87,8 @@ static void SaveData_BuildTable(SaveDataTable *svdt, u32 blockFooterSize) {
     }
     svdt->totalSize = svdt->footerSize + (offset + svdt->extraSize);
     // clang-format off
-    GFL_ASSERT_MESSAGE(svdt->totalSize <= svdt->savearea_size, "SaveDataSize=0x%08xbytes, SaveAreaSize=0x%08xbytes",
-        svdt->totalSize, svdt->savearea_size);
+    GFL_ASSERT_MESSAGE(svdt->totalSize <= svdt->saveArea_size, "SaveDataSize=0x%08xbytes, SaveAreaSize=0x%08xbytes",
+        svdt->totalSize, svdt->saveArea_size);
     // clang-format on
 }
 

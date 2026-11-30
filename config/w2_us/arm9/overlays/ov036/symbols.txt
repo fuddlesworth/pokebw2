@@ -2661,8 +2661,8 @@ ScriptCommand_MapChange_MapChangeCore kind:function(thumb,size=0x7e) addr:0x021a
 ScriptCommand_MapChange_MapChangeWarpRail kind:function(thumb,size=0x84) addr:0x021a819c
 ScriptCommand_MapChange_MapChangeRail kind:function(thumb,size=0x84) addr:0x021a8220
 ScriptCommand_MapChange_MapChangeFlyWarp kind:function(thumb,size=0x58) addr:0x021a82a4
-ScriptCommandMsgwin_YesNoEventMain kind:function(thumb,size=0x86) addr:0x021a82fc
-ScriptCommandMsgwin_CreateYesNoEvent kind:function(thumb,size=0x24) addr:0x021a8384
+ScriptCommandMessageWindow_YesNoEventMain kind:function(thumb,size=0x86) addr:0x021a82fc
+ScriptCommandMessageWindow_CreateYesNoEvent kind:function(thumb,size=0x24) addr:0x021a8384
 ScriptCommand_Menu_YesNoWindow kind:function(thumb,size=0x2c) addr:0x021a83a8
 ListMenuEvent_Callback kind:function(thumb,size=0x5a) addr:0x021a83d4
 CreateListMenuCallEvent kind:function(thumb,size=0x24) addr:0x021a8430
@@ -5328,8 +5328,8 @@ FUNFEST_SPARKLE_TASK_VTABLE kind:data(any) addr:0x021d0804
 data_ov036_021d07e4 kind:data(any) addr:0x021d0818
 TRAINER_LOS_DISTANCE_FUNCTIONS kind:data(any) addr:0x021d0854
 EVENT_TRAINER_EYE_ROUTINES kind:data(any) addr:0x021d0864
-ACTOR_MSGWIN_CALCULATION_AXIS_Y kind:data(any) addr:0x021d08ac
-ACTOR_MSGWIN_ORIGIN_OFFSET_TABLE kind:data(any) addr:0x021d08b8
+ACTOR_MESSAGE_WINDOW_CALCULATION_AXIS_Y kind:data(any) addr:0x021d08ac
+ACTOR_MESSAGE_WINDOW_ORIGIN_OFFSET_TABLE kind:data(any) addr:0x021d08b8
 data_ov036_021d08e4 kind:data(any) addr:0x021d0918
 ACTION_COMMAND_QUEUE_TURN_E_8F kind:data(any) addr:0x021d0920
 ACTION_COMMAND_QUEUE_TURN_W_8F kind:data(any) addr:0x021d0928

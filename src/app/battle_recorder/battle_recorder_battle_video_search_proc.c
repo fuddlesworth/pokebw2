@@ -68,7 +68,7 @@ enum {
 };
 
 // The main screen's windows: a caption and the choice for each thing to search by
-#define BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MSGWIN_MAX (BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_COUNT * 2)
+#define BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MESSAGE_WINDOW_MAX (BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_COUNT * 2)
 
 #define BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_PRINT_COLOR 0x3da0
 
@@ -78,7 +78,7 @@ typedef struct {
     ListMenuOption *listData;
     BattleRecorderList *p_list;
     BattleRecorderPokemonSearch *search;
-    BattleRecorderMessageWindow *messageWindow[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MSGWIN_MAX];
+    BattleRecorderMessageWindow *messageWindow[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MESSAGE_WINDOW_MAX];
     BattleRecorderMessageWindow *text;
     BattleRecorderBallEffect *ballEffect[2];
     BmpOamSystem *bmpoam;
@@ -180,7 +180,7 @@ static const BattleRecorderListParam sBattleRecorderBattleVideoSearchAreaListPar
 };
 
 static const BattleRecorderBattleVideoSearchMessageWindowData
-    sBattleRecorderBattleVideoSearchMessageWins[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MSGWIN_MAX] = {
+    sBattleRecorderBattleVideoSearchMessageWins[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MESSAGE_WINDOW_MAX] = {
         { 4, 3, 16, 2, 0x24 },  { 5, 5, 22, 4, 0x75 },  { 4, 9, 16, 2, 0x25 },
         { 5, 11, 22, 4, 0x75 }, { 4, 13, 16, 2, 0x26 }, { 5, 15, 24, 4, 0x75 },
     };
@@ -353,7 +353,7 @@ static BOOL BattleRecorderBattleVideoSearch_ProcMain(GameProc *proc, u32 *state,
             BattleRecorderMessageWindow_Main(p_work->menuWindow[i]);
         }
     }
-    for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MSGWIN_MAX; i++) {
+    for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MESSAGE_WINDOW_MAX; i++) {
         if (p_work->messageWindow[i] != NULL) {
             BattleRecorderMessageWindow_Main(p_work->messageWindow[i]);
         }
@@ -816,12 +816,13 @@ static void BattleRecorderBattleVideoSearch_CreateMainDisplay(BattleRecorderBatt
     msg = BattleRecorderResource_GetMessageData(param->res);
     BattleRecorderResource_LoadBG(param->res, BATTLE_RECORDER_RESOURCE_BG_BATTLE_VIDEO_SEARCH_MAIN, work->heapId);
 
-    for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MSGWIN_MAX; i++) {
+    for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MESSAGE_WINDOW_MAX; i++) {
         const BattleRecorderBattleVideoSearchMessageWindowData *data = &sBattleRecorderBattleVideoSearchMessageWins[i];
 
         work->messageWindow[i] =
             BattleRecorderMessageWindow_Init(1, data->x, data->y, data->w, data->h, 14, work->que, work->heapId);
-        BattleRecorderMessageWindow_SetPosition(work->messageWindow[i], 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+        BattleRecorderMessageWindow_SetPosition(work->messageWindow[i], 0, 1,
+                                                BATTLE_RECORDER_MESSAGE_WINDOW_POSITION_ABSOLUTE);
         BattleRecorderMessageWindow_Print(work->messageWindow[i], msg, data->messageID, font,
                                           BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_PRINT_COLOR);
     }
@@ -831,7 +832,7 @@ static void BattleRecorderBattleVideoSearch_DeleteMainDisplay(BattleRecorderBatt
                                                               BattleRecorderBattleVideoSearchProcParam *param) {
     int i;
 
-    for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MSGWIN_MAX; i++) {
+    for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MESSAGE_WINDOW_MAX; i++) {
         if (work->messageWindow[i] != NULL) {
             BattleRecorderMessageWindow_Exit(work->messageWindow[i]);
             work->messageWindow[i] = NULL;

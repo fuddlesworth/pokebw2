@@ -21,7 +21,7 @@ extern const BGSystemLCDConfig BATTLE_RECORDER_GRAPHIC_LCD_CONFIG_3D;
 BattleRecorderGraphic *BattleRecorderGraphic_Init(u32 type, u32 displayLayout, HeapID heapId);
 void BattleRecorderGraphic_Exit(BattleRecorderGraphic *work);
 void BattleRecorderGraphic_Main(BattleRecorderGraphic *work);
-CellActorUnit *BattleRecorderGraphic_GetClunit(const BattleRecorderGraphic *work);
+CellActorUnit *BattleRecorderGraphic_GetCellActorUnit(const BattleRecorderGraphic *work);
 // Releases the main screen's BGs to draw BG0 in 3D, and sets them up again
 void BattleRecorderGraphic_StartMain3D(BattleRecorderGraphic *work, HeapID heapId);
 void BattleRecorderGraphic_EndMain3D(BattleRecorderGraphic *work, HeapID heapId);

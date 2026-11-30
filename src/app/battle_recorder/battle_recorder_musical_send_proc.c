@@ -92,7 +92,7 @@ static BOOL BattleRecorderMusicalSend_ProcInit(GameProc *proc, u32 *state, void 
     work->param = p;
 
     work->que = PrintQueue_CreateDefault(work->heapId);
-    unit = BattleRecorderGraphic_GetClunit(p->graphic);
+    unit = BattleRecorderGraphic_GetCellActorUnit(p->graphic);
     work->bmpoam = BmpOam_Init(work->heapId, unit);
     for (i = 0; i < 2; i++) {
         work->ballEffect[i] = BattleRecorderBallEffect_Init(unit, p->res, i, work->heapId);
@@ -402,7 +402,7 @@ static void BattleRecorderMusicalSend_CreateButtons(BattleRecorderMusicalSendWor
         MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
         setup.y = 168;
         setup.priority = 1;
-        unit = BattleRecorderGraphic_GetClunit(param->graphic);
+        unit = BattleRecorderGraphic_GetCellActorUnit(param->graphic);
         BattleRecorderResource_GetObjData(param->res, BATTLE_RECORDER_RESOURCE_OBJ_MUSICAL_SEND_BUTTON, &obj);
 
         for (i = 0; i < BUTTON_MAX; i++) {

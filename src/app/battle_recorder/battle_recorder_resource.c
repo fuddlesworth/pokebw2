@@ -121,23 +121,23 @@ void BattleRecorderResource_LoadBG(BattleRecorderResource *work, u32 bgID, HeapI
         GFL_BGSystemLoadArcNCGRStatic(handle, 33, 2, 0, 0, FALSE, heapId);
         loadBGScreenToVramByFileNoReserveNegAlign(handle, 43, 2, 0, 0, FALSE, heapId);
         break;
-    case BATTLE_RECORDER_RESOURCE_BG_BTLSUBWAY_MENU:
+    case BATTLE_RECORDER_RESOURCE_BG_BATTLE_SUBWAY_MENU:
         GFL_BGSystemLoadArcNCGRStatic(handle, 33, 5, 0, 0, FALSE, heapId);
         loadBGScreenToVramByFileNoReserveNegAlign(handle, 97, 5, 0, 0, FALSE, heapId);
         break;
-    case BATTLE_RECORDER_RESOURCE_BG_BTLSUBWAY_SINGLE:
+    case BATTLE_RECORDER_RESOURCE_BG_BATTLE_SUBWAY_SINGLE:
         GFL_BGSystemLoadArcNCGRStatic(handle, 33, 2, 0, 0, FALSE, heapId);
         loadBGScreenToVramByFileNoReserveNegAlign(handle, 99, 2, 0, 0, FALSE, heapId);
         break;
-    case BATTLE_RECORDER_RESOURCE_BG_BTLSUBWAY_DOUBLE:
+    case BATTLE_RECORDER_RESOURCE_BG_BATTLE_SUBWAY_DOUBLE:
         GFL_BGSystemLoadArcNCGRStatic(handle, 33, 2, 0, 0, FALSE, heapId);
         loadBGScreenToVramByFileNoReserveNegAlign(handle, 100, 2, 0, 0, FALSE, heapId);
         break;
-    case BATTLE_RECORDER_RESOURCE_BG_BTLSUBWAY_MULTI:
+    case BATTLE_RECORDER_RESOURCE_BG_BATTLE_SUBWAY_MULTI:
         GFL_BGSystemLoadArcNCGRStatic(handle, 33, 2, 0, 0, FALSE, heapId);
         loadBGScreenToVramByFileNoReserveNegAlign(handle, 101, 2, 0, 0, FALSE, heapId);
         break;
-    case BATTLE_RECORDER_RESOURCE_BG_BTLSUBWAY_WIFI:
+    case BATTLE_RECORDER_RESOURCE_BG_BATTLE_SUBWAY_WIFI:
         GFL_BGSystemLoadArcNCGRStatic(handle, 33, 2, 0, 0, FALSE, heapId);
         loadBGScreenToVramByFileNoReserveNegAlign(handle, 102, 2, 0, 0, FALSE, heapId);
         break;
@@ -145,7 +145,7 @@ void BattleRecorderResource_LoadBG(BattleRecorderResource *work, u32 bgID, HeapI
         GFL_BGSystemLoadArcNCGRStatic(handle, 107, 2, 0, 0, FALSE, heapId);
         loadBGScreenToVramByFileNoReserveNegAlign(handle, 2, 2, 0, 0, FALSE, heapId);
         break;
-    case BATTLE_RECORDER_RESOURCE_BG_BTLSUBWAY_TOP:
+    case BATTLE_RECORDER_RESOURCE_BG_BATTLE_SUBWAY_TOP:
         GFL_BGSystemLoadArcNCGRStatic(handle, 33, 2, 0, 0, FALSE, heapId);
         loadBGScreenToVramByFileNoReserveNegAlign(handle, 98, 2, 0, 0, FALSE, heapId);
         break;
@@ -236,7 +236,7 @@ void BattleRecorderResource_UnloadBG(BattleRecorderResource *work, u32 bgID) {
         GFL_BGSystemLoadScript(0);
         break;
     case BATTLE_RECORDER_RESOURCE_BG_RECORD_CONTROLS:
-    case BATTLE_RECORDER_RESOURCE_BG_BTLSUBWAY_MENU:
+    case BATTLE_RECORDER_RESOURCE_BG_BATTLE_SUBWAY_MENU:
     case BATTLE_RECORDER_RESOURCE_BG_RANDOM_MATCH_MENU:
     case BATTLE_RECORDER_POKEMON_SEARCH_BG_LETTER:
     case BATTLE_RECORDER_POKEMON_SEARCH_BG_LIST:
@@ -255,10 +255,10 @@ void BattleRecorderResource_UnloadBG(BattleRecorderResource *work, u32 bgID) {
     case BATTLE_RECORDER_RESOURCE_BG_RECORD_INFO:
     case BATTLE_RECORDER_RESOURCE_BG_RECORD_INFO_SMALL_TEAM:
     case BATTLE_RECORDER_RESOURCE_BG_PROFILE:
-    case BATTLE_RECORDER_RESOURCE_BG_BTLSUBWAY_SINGLE:
-    case BATTLE_RECORDER_RESOURCE_BG_BTLSUBWAY_DOUBLE:
-    case BATTLE_RECORDER_RESOURCE_BG_BTLSUBWAY_MULTI:
-    case BATTLE_RECORDER_RESOURCE_BG_BTLSUBWAY_WIFI:
+    case BATTLE_RECORDER_RESOURCE_BG_BATTLE_SUBWAY_SINGLE:
+    case BATTLE_RECORDER_RESOURCE_BG_BATTLE_SUBWAY_DOUBLE:
+    case BATTLE_RECORDER_RESOURCE_BG_BATTLE_SUBWAY_MULTI:
+    case BATTLE_RECORDER_RESOURCE_BG_BATTLE_SUBWAY_WIFI:
     case BATTLE_RECORDER_RESOURCE_BG_RANDOM_MATCH_RATING:
     case BATTLE_RECORDER_RESOURCE_BG_RANDOM_MATCH_RECORDS:
     case 18:
@@ -373,7 +373,7 @@ void BattleRecorderResource_LoadOBJ(BattleRecorderResource *work, u32 objID, Hea
         data->cell = CellActorSystem_LoadCellAnims(handle, 52, 53, heapId);
         GFL_ArcToolFree(handle);
         break;
-    case BATTLE_RECORDER_RESOURCE_OBJ_BTLSUBWAY_BP:
+    case BATTLE_RECORDER_RESOURCE_OBJ_BATTLE_SUBWAY_BP:
         handle = GFL_ArcSystemCreateFileHandle(ARCID_BR_RES, heapId);
         data->plt = work->commonObjPalette[CELL_ACTOR_VRAM_MAIN];
         data->cell = CellActorSystem_LoadCellAnims(handle, 41, 42, heapId);
@@ -404,7 +404,7 @@ void BattleRecorderResource_UnloadOBJ(BattleRecorderResource *work, u32 objID) {
     case BATTLE_RECORDER_RESOURCE_OBJ_SCROLL_ARROW_S:
     case BATTLE_RECORDER_RESOURCE_OBJ_BALL_M:
     case BATTLE_RECORDER_RESOURCE_OBJ_BALL_S:
-    case BATTLE_RECORDER_RESOURCE_OBJ_BTLSUBWAY_BP:
+    case BATTLE_RECORDER_RESOURCE_OBJ_BATTLE_SUBWAY_BP:
         CellActorSystem_FreeChars(data->character);
         CellActorSystem_FreeCellAnims(data->cell);
         break;

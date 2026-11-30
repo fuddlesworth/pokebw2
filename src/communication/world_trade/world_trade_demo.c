@@ -262,13 +262,13 @@ static void Demo_StoreTradedPokemon(WorldTradeWork *work) {
     PartyPkm *pkm = Demo_GetTradePokemon(work, work->subProcessMode);
 
     if (work->evoPokemonInfo.boxNumber == BOX_TRAY_PARTY) {
-        WorldTrade_CopyPartyPkm(pkm, PokemonParty_GetPkm(work->param->myparty, work->evoPokemonInfo.pos));
+        WorldTrade_CopyPartyPkm(pkm, PokemonParty_GetPkm(work->param->myParty, work->evoPokemonInfo.pos));
     } else {
         int box = 0;
         int slot = 0;
 
-        BoxSaveAccessor_ClearPkm(work->param->mybox, work->evoPokemonInfo.boxNumber, work->evoPokemonInfo.pos);
-        BoxSaveAccessor_GetNextFreeBoxSlot(work->param->mybox, &box, &slot);
-        BoxSaveAccessor_InsertPkmCore(work->param->mybox, box, PokemonParty_ToBoxPkm(pkm));
+        BoxSaveAccessor_ClearPkm(work->param->myBox, work->evoPokemonInfo.boxNumber, work->evoPokemonInfo.pos);
+        BoxSaveAccessor_GetNextFreeBoxSlot(work->param->myBox, &box, &slot);
+        BoxSaveAccessor_InsertPkmCore(work->param->myBox, box, PokemonParty_ToBoxPkm(pkm));
     }
 }

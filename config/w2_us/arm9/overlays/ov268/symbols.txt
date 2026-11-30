@@ -200,7 +200,7 @@ sBattleRecorderBattleSubwayTopWins kind:data(any) addr:0x021c2210
 sBattleRecorderBattleSubwayBpDigits kind:data(any) addr:0x021c2218
 sBattleRecorderBattleSubwayMenuWins kind:data(any) addr:0x021c222c
 sBattleRecorderBattleSubwayWifiWins kind:data(any) addr:0x021c224c
-BATTLE_RECORDER_BTLSUBWAY_PROC_FUNCTIONS kind:data(any) addr:0x021c2274 ambiguous
+BATTLE_RECORDER_BATTLE_SUBWAY_PROC_FUNCTIONS kind:data(any) addr:0x021c2274 ambiguous
 sBattleRecorderBattleSubwaySingleWins kind:data(any) addr:0x021c2280
 sBattleRecorderBattleSubwayDoubleWins kind:data(any) addr:0x021c22c0
 sBattleRecorderBattleSubwayMenuRects kind:data(any) addr:0x021c2300

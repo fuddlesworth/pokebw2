@@ -43,12 +43,12 @@ enum {
 
 // The windows of the summary
 enum {
-    MSGWIN_NAME,
-    MSGWIN_MODE,
-    MSGWIN_NUMBER,
-    MSGWIN_COUNTER,
-    MSGWIN_COUNTER_UNIT,
-    MSGWIN_COUNT,
+    MESSAGE_WINDOW_NAME,
+    MESSAGE_WINDOW_MODE,
+    MESSAGE_WINDOW_NUMBER,
+    MESSAGE_WINDOW_COUNTER,
+    MESSAGE_WINDOW_COUNTER_UNIT,
+    MESSAGE_WINDOW_COUNT,
 };
 
 // The windows on the sub screen: the title, or the two answers of the question before an unwatched video plays
@@ -67,7 +67,7 @@ typedef struct {
     BattleRecorderButton *button[BUTTON_MAX];
     u32 padding24;
     BattleRecorderMessageWindow *title[BATTLE_RECORDER_RECORD_TITLE_MAX];
-    BattleRecorderMessageWindow *messageWindow[MSGWIN_COUNT];
+    BattleRecorderMessageWindow *messageWindow[MESSAGE_WINDOW_COUNT];
     BattleRecorderProfile *profileWindow;
     u32 iconPlt;
     u32 iconCell;
@@ -161,12 +161,12 @@ static const BattleRecorderRecordMessageWinData sBattleRecorderRecordConfirmWins
 };
 
 // clang-format off
-static const BattleRecorderRecordMessageWinData sBattleRecorderRecordInfoWins[MSGWIN_COUNT] = {
-    [MSGWIN_NAME] = { 4, 4, 24, 2, 8 },
-    [MSGWIN_MODE] = { 4, 6, 24, 4, 0xa4 },
-    [MSGWIN_NUMBER] = { 2, 21, 28, 2, 0xc },
-    [MSGWIN_COUNTER] = { 3, 11, 7, 2, 0xa },
-    [MSGWIN_COUNTER_UNIT] = { 3, 13, 7, 2, 0xb },
+static const BattleRecorderRecordMessageWinData sBattleRecorderRecordInfoWins[MESSAGE_WINDOW_COUNT] = {
+    [MESSAGE_WINDOW_NAME] = { 4, 4, 24, 2, 8 },
+    [MESSAGE_WINDOW_MODE] = { 4, 6, 24, 4, 0xa4 },
+    [MESSAGE_WINDOW_NUMBER] = { 2, 21, 28, 2, 0xc },
+    [MESSAGE_WINDOW_COUNTER] = { 3, 11, 7, 2, 0xa },
+    [MESSAGE_WINDOW_COUNTER_UNIT] = { 3, 13, 7, 2, 0xb },
 };
 
 // clang-format on
@@ -336,7 +336,7 @@ static BOOL BattleRecorderRecord_ProcMain(GameProc *proc, u32 *state, void *para
             BattleRecorderMessageWindow_Main(work->title[i]);
         }
     }
-    for (i = 0; i < MSGWIN_COUNT; i++) {
+    for (i = 0; i < MESSAGE_WINDOW_COUNT; i++) {
         if (work->messageWindow[i] != NULL) {
             BattleRecorderMessageWindow_Main(work->messageWindow[i]);
         }
@@ -1047,13 +1047,13 @@ static void BattleRecorderRecord_CreateInfo(BattleRecorderRecordWork *work, Batt
     msg = BattleRecorderResource_GetMessageData(param->res);
     wordSet = BattleRecorderResource_GetWordSet(param->res);
 
-    for (i = 0; i < MSGWIN_COUNT; i++) {
+    for (i = 0; i < MESSAGE_WINDOW_COUNT; i++) {
         const BattleRecorderRecordMessageWinData *data = &sBattleRecorderRecordInfoWins[i];
 
         work->messageWindow[i] =
             BattleRecorderMessageWindow_Init(1, data->x, data->y, data->w, data->h, 14, work->que, work->heapId);
         switch (i) {
-        case MSGWIN_NAME: {
+        case MESSAGE_WINDOW_NAME: {
             StringBuf *name;
             StringBuf *src;
 
@@ -1065,20 +1065,20 @@ static void BattleRecorderRecord_CreateInfo(BattleRecorderRecordWork *work, Batt
             GFL_StringBufFree(name);
             GFL_StringBufFree(src);
             BattleRecorderMessageWindow_SetPosition(work->messageWindow[i], 0, 1,
-                                                    BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+                                                    BATTLE_RECORDER_MESSAGE_WINDOW_POSITION_ABSOLUTE);
             isPrint = TRUE;
             break;
         }
-        case MSGWIN_MODE: {
+        case MESSAGE_WINDOW_MODE: {
             u32 mode = BattleRecord_GetHeaderValue(work->header, BATTLE_RECORD_HEADER_MODE, 0);
 
             str = GFL_MessageDataLoadStringBufferNew(msg, mode + data->messageID);
             BattleRecorderMessageWindow_SetPosition(work->messageWindow[i], 0, 1,
-                                                    BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+                                                    BATTLE_RECORDER_MESSAGE_WINDOW_POSITION_ABSOLUTE);
             isPrint = TRUE;
             break;
         }
-        case MSGWIN_NUMBER: {
+        case MESSAGE_WINDOW_NUMBER: {
             // The video's number is shown as 12-34567-89012
             u64 number = BattleRecord_GetHeaderValue(work->header, BATTLE_RECORD_HEADER_DATA_NUMBER, 0);
             u32 low;
@@ -1107,12 +1107,12 @@ static void BattleRecorderRecord_CreateInfo(BattleRecorderRecordWork *work, Batt
             WordSetNumber(wordSet, 0, high, 2, 2, TRUE);
             GFL_WordSetFormatStringBuffer(wordSet, str, src);
             BattleRecorderMessageWindow_SetPosition(work->messageWindow[i], 0, 1,
-                                                    BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+                                                    BATTLE_RECORDER_MESSAGE_WINDOW_POSITION_ABSOLUTE);
             GFL_StringBufFree(src);
             isPrint = TRUE;
             break;
         }
-        case MSGWIN_COUNTER:
+        case MESSAGE_WINDOW_COUNTER:
             if (BattleRecorderRecord_IsCounterMode(work->header)) {
                 u32 counter = BattleRecord_GetHeaderValue(work->header, BATTLE_RECORD_HEADER_COUNTER, 0);
                 StringBuf *src;
@@ -1123,17 +1123,17 @@ static void BattleRecorderRecord_CreateInfo(BattleRecorderRecordWork *work, Batt
                 GFL_WordSetFormatStringBuffer(wordSet, str, src);
                 GFL_StringBufFree(src);
                 BattleRecorderMessageWindow_SetPosition(work->messageWindow[i], 0, 1,
-                                                        BATTLE_RECORDER_MSGWIN_POSITION_WH_CENTER);
+                                                        BATTLE_RECORDER_MESSAGE_WINDOW_POSITION_WH_CENTER);
                 isPrint = TRUE;
             } else {
                 isPrint = FALSE;
             }
             break;
-        case MSGWIN_COUNTER_UNIT:
+        case MESSAGE_WINDOW_COUNTER_UNIT:
             if (BattleRecorderRecord_IsCounterMode(work->header)) {
                 str = GFL_MessageDataLoadStringBufferNew(msg, data->messageID);
                 BattleRecorderMessageWindow_SetPosition(work->messageWindow[i], 0, 1,
-                                                        BATTLE_RECORDER_MSGWIN_POSITION_WH_CENTER);
+                                                        BATTLE_RECORDER_MESSAGE_WINDOW_POSITION_WH_CENTER);
                 isPrint = TRUE;
             } else {
                 isPrint = FALSE;
@@ -1278,7 +1278,7 @@ static void BattleRecorderRecord_DeleteInfo(BattleRecorderRecordWork *work, Batt
             CellActorSystem_FreeCellAnims(work->iconCell);
             work->iconCell = -1;
         }
-        for (i = 0; i < MSGWIN_COUNT; i++) {
+        for (i = 0; i < MESSAGE_WINDOW_COUNT; i++) {
             if (work->messageWindow[i] != NULL) {
                 BattleRecorderMessageWindow_Exit(work->messageWindow[i]);
                 work->messageWindow[i] = NULL;

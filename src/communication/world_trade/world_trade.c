@@ -219,8 +219,14 @@ static void WorldTrade_InitWork(WorldTradeWork *work, WorldTradeParam *param) {
         GFL_DebugAssertFail("", 0, "param->worldtrade_data != NULL");
     }
     GFL_ASSERT(param->systemdata != NULL);
-    GFL_ASSERT(param->myparty != NULL);
-    GFL_ASSERT(param->mybox != NULL);
+    // GFL_ASSERT written out: the game prints the names this code had before, for myParty (myparty)
+    if (!(param->myParty != NULL)) {
+        GFL_DebugAssertFail("", 0, "param->myparty != NULL");
+    }
+    // GFL_ASSERT written out: the game prints the names this code had before, for myBox (mybox)
+    if (!(param->myBox != NULL)) {
+        GFL_DebugAssertFail("", 0, "param->mybox != NULL");
+    }
     GFL_ASSERT(param->wifilist != NULL);
     GFL_ASSERT(param->wifihistory != NULL);
     GFL_ASSERT(param->mystatus != NULL);

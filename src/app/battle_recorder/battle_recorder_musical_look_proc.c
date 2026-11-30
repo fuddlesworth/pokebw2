@@ -129,7 +129,7 @@ static BOOL BattleRecorderMusicalLook_ProcInit(GameProc *proc, u32 *state, void 
     work->heapId = BattleRecorderProcSystem_GetHeapID(p->procSystem);
 
     work->que = PrintQueue_CreateDefault(work->heapId);
-    unit = BattleRecorderGraphic_GetClunit(p->graphic);
+    unit = BattleRecorderGraphic_GetCellActorUnit(p->graphic);
     work->bmpoam = BmpOam_Init(work->heapId, unit);
     for (i = 0; i < 2; i++) {
         work->ballEffect[i] = BattleRecorderBallEffect_Init(unit, p->res, i, work->heapId);
@@ -753,14 +753,14 @@ static void BattleRecorderMusicalLook_CreateButton(BattleRecorderMusicalLookWork
     if (work->messageWindow == NULL) {
         font = BattleRecorderResource_GetFont(param->res);
         msg = BattleRecorderResource_GetMessageData(param->res);
-        unit = BattleRecorderGraphic_GetClunit(param->graphic);
+        unit = BattleRecorderGraphic_GetCellActorUnit(param->graphic);
 
         MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
         setup.x = 80;
         setup.y = 168;
         setup.sequence = 0;
         setup.priority = 1;
-        unit = BattleRecorderGraphic_GetClunit(param->graphic);
+        unit = BattleRecorderGraphic_GetCellActorUnit(param->graphic);
         ret = BattleRecorderResource_GetObjData(param->res, BATTLE_RECORDER_RESOURCE_OBJ_MUSICAL_LOOK_BUTTON, &obj);
         GFL_ASSERT(ret);
         work->button = BattleRecorderButton_InitEx(&setup, 4, 96, CELL_ACTOR_SURFACE_SUB, unit, work->bmpoam, font, msg,
@@ -795,7 +795,7 @@ static void BattleRecorderMusicalLook_CreateProfile(BattleRecorderMusicalLookWor
         font = BattleRecorderResource_GetFont(param->res);
         msg = BattleRecorderResource_GetMessageData(param->res);
         work->profile = BattleRecorderProfile_Init((GdsProfile *)work->recv[work->idx]->profile, param->res,
-                                                   BattleRecorderGraphic_GetClunit(param->graphic), work->que,
+                                                   BattleRecorderGraphic_GetCellActorUnit(param->graphic), work->que,
                                                    BATTLE_RECORDER_PROFILE_TYPE_UNION, work->heapId);
         BattleRecorderMessageWindow_Print(work->messageWindow, msg, 0x72, font, 0x3da0);
     }
@@ -814,7 +814,7 @@ static void BattleRecorderMusicalLook_CreateSearch(BattleRecorderMusicalLookWork
     CellActorUnit *unit;
 
     if (work->search == NULL) {
-        unit = BattleRecorderGraphic_GetClunit(param->graphic);
+        unit = BattleRecorderGraphic_GetCellActorUnit(param->graphic);
         if (work->text == NULL) {
             work->text = BattleRecorderText_Init(param->res, work->que, work->heapId);
         }

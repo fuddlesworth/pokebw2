@@ -398,7 +398,7 @@ static int MyPokemon_SubSequenceSelectWait(WorldTradeWork *work) {
         ListMenuCore_FreeOptionList(work->menuList);
         pkm = WorldTradeData_GetPkmPtr(work->param->worldTrade_data);
         // A Pokémon with mail goes to the party, which must have room
-        if (WorldTrade_PokemonMailCheck(pkm) && PokemonParty_GetPkmCount(work->param->myparty) == PARTY_SIZE) {
+        if (WorldTrade_PokemonMailCheck(pkm) && PokemonParty_GetPkmCount(work->param->myParty) == PARTY_SIZE) {
             MyPokemon_SubSequenceMessagePrint(work, 0x2a, 1, 0, 0xf0f, pkm);
             WorldTrade_SetNextSequence(work, MY_POKEMON_SEQUENCE_MESSAGE_WAIT, MY_POKEMON_SEQUENCE_MAIN);
             return WT_SEQUENCE_MAIN;

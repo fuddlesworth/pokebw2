@@ -618,31 +618,32 @@ void UnionMessage_FreeAll(UnionSystem *unisys) {
 }
 
 void UnionMessage_CreateMessageSystem(UnionSystem *unisys, Field *field) {
-    void *fldmsgBg;
+    void *fieldMessageBg;
 
-    if (unisys->fieldMsgwinStream == NULL) {
+    if (unisys->fieldMessageWindowStream == NULL) {
         GFL_ASSERT(unisys->msgdata == NULL);
-        fldmsgBg = Field_GetMessageBGSystem(field);
-        unisys->msgdata = MessageBGPrinter_CreateMessageData(fldmsgBg, TEXT_BANK_UNION_ROOM_MESSAGES);
-        unisys->msgbuf = GFL_StringBufCreate(0x100, HEAPID_UNION);
-        unisys->fmtbuf = GFL_StringBufCreate(0x100, HEAPID_UNION);
+        fieldMessageBg = Field_GetMessageBGSystem(field);
+        unisys->msgdata = MessageBGPrinter_CreateMessageData(fieldMessageBg, TEXT_BANK_UNION_ROOM_MESSAGES);
+        unisys->messageBuffer = GFL_StringBufCreate(0x100, HEAPID_UNION);
+        unisys->formatBuffer = GFL_StringBufCreate(0x100, HEAPID_UNION);
         UnionMessage_CreateWordSet(unisys);
-        unisys->fieldMsgwinStream = MessageBGPrinter_CreatePlainWindow(fldmsgBg, unisys->msgdata, 0, 1, 0x13, 0x1e, 4);
+        unisys->fieldMessageWindowStream =
+            MessageBGPrinter_CreatePlainWindow(fieldMessageBg, unisys->msgdata, 0, 1, 0x13, 0x1e, 4);
     } else {
-        MessageBGPrinter_ClearPlainWindow(unisys->fieldMsgwinStream);
+        MessageBGPrinter_ClearPlainWindow(unisys->fieldMessageWindowStream);
     }
 }
 
 static void UnionMessage_FreeMessageSystem(UnionSystem *unisys) {
-    if (unisys->fieldMsgwinStream != NULL) {
-        MessageBGPrinter_OpenPlainWindow(unisys->fieldMsgwinStream);
-        MessageBGPrinter_DeletePlainWindow(unisys->fieldMsgwinStream);
-        unisys->fieldMsgwinStream = NULL;
+    if (unisys->fieldMessageWindowStream != NULL) {
+        MessageBGPrinter_OpenPlainWindow(unisys->fieldMessageWindowStream);
+        MessageBGPrinter_DeletePlainWindow(unisys->fieldMessageWindowStream);
+        unisys->fieldMessageWindowStream = NULL;
         unisys->messagePrinting = 0;
-        GFL_StringBufFree(unisys->msgbuf);
-        GFL_StringBufFree(unisys->fmtbuf);
-        unisys->msgbuf = NULL;
-        unisys->fmtbuf = NULL;
+        GFL_StringBufFree(unisys->messageBuffer);
+        GFL_StringBufFree(unisys->formatBuffer);
+        unisys->messageBuffer = NULL;
+        unisys->formatBuffer = NULL;
     }
     if (unisys->msgdata != NULL) {
         UnionMessage_FreeWordSet(unisys);
@@ -654,20 +655,20 @@ static void UnionMessage_FreeMessageSystem(UnionSystem *unisys) {
 void UnionMessage_PrintMessage(UnionSystem *unisys, u32 messageId) {
     // GFL_ASSERT written out: the game prints the names this code had before, for field_msgwin_stream
     // (fld_msgwin_stream)
-    if (!(unisys->fieldMsgwinStream != NULL)) {
+    if (!(unisys->fieldMessageWindowStream != NULL)) {
         GFL_DebugAssertFail("", 0, "unisys->fld_msgwin_stream != NULL");
     }
-    GFL_MessageDataLoadStringBuffer(unisys->msgdata, messageId, unisys->msgbuf);
-    GFL_WordSetFormatStringBuffer(unisys->wordset, unisys->fmtbuf, unisys->msgbuf);
-    MessageBGPrinter_PlainWindowPrintStream(unisys->fieldMsgwinStream, 0, 0, unisys->fmtbuf);
+    GFL_MessageDataLoadStringBuffer(unisys->msgdata, messageId, unisys->messageBuffer);
+    GFL_WordSetFormatStringBuffer(unisys->wordset, unisys->formatBuffer, unisys->messageBuffer);
+    MessageBGPrinter_PlainWindowPrintStream(unisys->fieldMessageWindowStream, 0, 0, unisys->formatBuffer);
     unisys->messagePrinting = 1;
 }
 
 BOOL UnionMessage_IsPrintDone(UnionSystem *unisys) {
-    if (unisys->fieldMsgwinStream == NULL || unisys->messagePrinting == 0) {
+    if (unisys->fieldMessageWindowStream == NULL || unisys->messagePrinting == 0) {
         return TRUE;
     }
-    return MessageBGPrinter_PlainWindowMain(unisys->fieldMsgwinStream);
+    return MessageBGPrinter_PlainWindowMain(unisys->fieldMessageWindowStream);
 }
 
 void UnionMessage_CreateAndPrint(UnionSystem *unisys, Field *field, u32 messageId) {
@@ -677,15 +678,15 @@ void UnionMessage_CreateAndPrint(UnionSystem *unisys, Field *field, u32 messageI
 }
 
 void UnionMessage_CreateYesNumber(UnionSystem *unisys, Field *field) {
-    if (unisys->fldmenuYesnoFunction == NULL) {
-        unisys->fldmenuYesnoFunction = MessageBGPrinter_CreateYesNoMenu(Field_GetMessageBGSystem(field), 0);
+    if (unisys->fieldMenuYesnoFunction == NULL) {
+        unisys->fieldMenuYesnoFunction = MessageBGPrinter_CreateYesNoMenu(Field_GetMessageBGSystem(field), 0);
     }
 }
 
 void UnionMessage_FreeYesNumber(UnionSystem *unisys) {
-    if (unisys->fldmenuYesnoFunction != NULL) {
-        MessageBGPrinter_DeleteMenuFunction(unisys->fldmenuYesnoFunction);
-        unisys->fldmenuYesnoFunction = NULL;
+    if (unisys->fieldMenuYesnoFunction != NULL) {
+        MessageBGPrinter_DeleteMenuFunction(unisys->fieldMenuYesnoFunction);
+        unisys->fieldMenuYesnoFunction = NULL;
     }
 }
 
@@ -694,10 +695,10 @@ BOOL UnionMessage_UpdateYesNumber(UnionSystem *unisys, BOOL *yes) {
 
     // GFL_ASSERT written out: the game prints the names this code had before, for fldmenu_yesno_function
     // (fldmenu_yesno_func)
-    if (!(unisys->fldmenuYesnoFunction != NULL)) {
+    if (!(unisys->fieldMenuYesnoFunction != NULL)) {
         GFL_DebugAssertFail("", 0, "unisys->fldmenu_yesno_func != NULL");
     }
-    answer = MessageBGPrinter_YesNoMenuMain(unisys->fldmenuYesnoFunction);
+    answer = MessageBGPrinter_YesNoMenuMain(unisys->fieldMenuYesnoFunction);
     if (answer == MESSAGE_BG_YES_NO_WAITING) {
         return FALSE;
     }
@@ -709,32 +710,35 @@ static void UnionMessage_CreateMenu(UnionSystem *unisys, Field *field, const Lis
                                     ListMenuRequest *request) {
     FieldMessageBG *messageBGSystem = Field_GetMessageBGSystem(field);
 
-    if (unisys->fldmenuFunction == NULL) {
+    if (unisys->fieldMenuFunction == NULL) {
         ListMenuOption *options = MessageBGPrinter_CreateMenuItemsFromTable(rows, count, unisys->msgdata, HEAPID_UNION);
 
-        unisys->fldmenuFunction = ListMenuUI_Create(messageBGSystem, request, options, NULL, NULL, 0, 0, TRUE);
+        unisys->fieldMenuFunction = ListMenuUI_Create(messageBGSystem, request, options, NULL, NULL, 0, 0, TRUE);
     }
 }
 
 static void UnionMessage_FreeMenu(UnionSystem *unisys) {
-    if (unisys->fldmenuFunction != NULL) {
-        MessageBGPrinter_DeleteMenuFunction(unisys->fldmenuFunction);
-        unisys->fldmenuFunction = NULL;
+    if (unisys->fieldMenuFunction != NULL) {
+        MessageBGPrinter_DeleteMenuFunction(unisys->fieldMenuFunction);
+        unisys->fieldMenuFunction = NULL;
     }
 }
 
 static s32 UnionMessage_UpdateMenu(UnionSystem *unisys, Field *field) {
-    void *fldmsg_bg = Field_GetMessageBGSystem(field);
+    void *fieldMessage_bg = Field_GetMessageBGSystem(field);
 
-    GFL_ASSERT(fldmsg_bg != NULL);
-    if (fldmsg_bg != NULL && !MessageBGPrinter_IsPrintQueFinished(fldmsg_bg)) {
+    // GFL_ASSERT written out: the game prints the names this code had before, for fieldMessage_bg (fldmsg_bg)
+    if (!(fieldMessage_bg != NULL)) {
+        GFL_DebugAssertFail("", 0, "fldmsg_bg != NULL");
+    }
+    if (fieldMessage_bg != NULL && !MessageBGPrinter_IsPrintQueFinished(fieldMessage_bg)) {
         return BMPMENULIST_NULL;
     }
     // GFL_ASSERT written out: the game prints the names this code had before, for fldmenu_function (fldmenu_func)
-    if (!(unisys->fldmenuFunction != NULL)) {
+    if (!(unisys->fieldMenuFunction != NULL)) {
         GFL_DebugAssertFail("", 0, "unisys->fldmenu_func != NULL");
     }
-    return ListMenuUI_Update(unisys->fldmenuFunction);
+    return ListMenuUI_Update(unisys->fieldMenuFunction);
 }
 
 void UnionMessage_CreateMainMenu(UnionSystem *unisys, Field *field) {

@@ -152,7 +152,7 @@ int WorldTrade_Title_End(WorldTradeWork *work, int seq) {
     Title_BmpWindowDelete(work);
     Title_BgExit();
     // The search and box screens keep the trade room
-    if (work->subNextProcess == WORLD_TRADE_SEARCH || work->subNextProcess == WORLD_TRADE_MYBOX) {
+    if (work->subNextProcess == WORLD_TRADE_SEARCH || work->subNextProcess == WORLD_TRADE_MY_BOX) {
         work->subLcdBgKeep = 1;
     }
     WorldTrade_SubLcdBgExit(work);
@@ -498,7 +498,7 @@ static void Title_DecideFunction(WorldTradeWork *work, int decide) {
     switch (decide) {
     case TITLE_MENU_DEPOSIT:
         if (work->depositFlag == 0) {
-            WorldTrade_SubProcessChange(work, WORLD_TRADE_MYBOX, WT_MODE_DEPOSIT_SELECT);
+            WorldTrade_SubProcessChange(work, WORLD_TRADE_MY_BOX, WT_MODE_DEPOSIT_SELECT);
             work->subprocessSequence = TITLE_SEQUENCE_END;
         } else if (work->serverWaitTime == 0) {
             // Checks the server, then waits a minute before it may again

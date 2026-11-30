@@ -25,9 +25,9 @@
 
 // The answers of the question
 enum {
-    MSGWIN_YES,
-    MSGWIN_NUMBER,
-    MSGWIN_COUNT,
+    MESSAGE_WINDOW_YES,
+    MESSAGE_WINDOW_NUMBER,
+    MESSAGE_WINDOW_COUNT,
 };
 
 #define BATTLE_RECORDER_BATTLE_VIDEO_DELETE_PRINT_COLOR 0x3da0
@@ -36,7 +36,7 @@ typedef struct {
     PrintQueue *que;
     BattleRecorderMessageWindow *text;
     BattleRecorderSequence *seq;
-    BattleRecorderMessageWindow *messageWindow[MSGWIN_COUNT];
+    BattleRecorderMessageWindow *messageWindow[MESSAGE_WINDOW_COUNT];
     // For the main and the sub screen
     BattleRecorderBallEffect *ballEffect[2];
     u16 heapId;
@@ -78,9 +78,9 @@ const GameProcFunctions BATTLE_RECORDER_BATTLE_VIDEO_DELETE_PROC_FUNCTIONS = {
 };
 
 static const BattleRecorderBattleVideoDeleteMessageWindowData
-    sBattleRecorderBattleVideoDeleteConfirmWins[MSGWIN_COUNT] = {
-        [MSGWIN_YES] = { 4, 6, 9, 2, 0x9f },
-        [MSGWIN_NUMBER] = { 18, 6, 9, 2, 0xa0 },
+    sBattleRecorderBattleVideoDeleteConfirmWins[MESSAGE_WINDOW_COUNT] = {
+        [MESSAGE_WINDOW_YES] = { 4, 6, 9, 2, 0x9f },
+        [MESSAGE_WINDOW_NUMBER] = { 18, 6, 9, 2, 0xa0 },
     };
 
 static BOOL BattleRecorderBattleVideoDelete_ProcInit(GameProc *proc, u32 *state, void *param, void *data) {
@@ -145,7 +145,7 @@ static BOOL BattleRecorderBattleVideoDelete_ProcMain(GameProc *proc, u32 *state,
     if (work->text != NULL) {
         BattleRecorderText_Main(work->text);
     }
-    for (i = 0; i < MSGWIN_COUNT; i++) {
+    for (i = 0; i < MESSAGE_WINDOW_COUNT; i++) {
         if (work->messageWindow[i] != NULL) {
             BattleRecorderMessageWindow_Main(work->messageWindow[i]);
         }
@@ -352,7 +352,7 @@ static void BattleRecorderBattleVideoDelete_CreateConfirm(BattleRecorderBattleVi
     BattleRecorderResource_LoadBG(param->res, BATTLE_RECORDER_RESOURCE_BG_CONFIRM, work->heapId);
     font = BattleRecorderResource_GetFont(param->res);
     msg = BattleRecorderResource_GetMessageData(param->res);
-    for (i = 0; i < MSGWIN_COUNT; i++) {
+    for (i = 0; i < MESSAGE_WINDOW_COUNT; i++) {
         const BattleRecorderBattleVideoDeleteMessageWindowData *data = &sBattleRecorderBattleVideoDeleteConfirmWins[i];
 
         work->messageWindow[i] =
@@ -374,7 +374,7 @@ static void BattleRecorderBattleVideoDelete_DeleteConfirm(BattleRecorderBattleVi
                                                           BattleRecorderBattleVideoDeleteProcParam *param) {
     int i;
 
-    for (i = 0; i < MSGWIN_COUNT; i++) {
+    for (i = 0; i < MESSAGE_WINDOW_COUNT; i++) {
         if (work->messageWindow[i] != NULL) {
             BattleRecorderMessageWindow_Exit(work->messageWindow[i]);
             work->messageWindow[i] = NULL;

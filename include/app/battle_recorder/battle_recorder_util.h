@@ -20,8 +20,8 @@ typedef struct {
 
 // How BattleRecorderMessageWindow_SetPosition places the text
 enum {
-    BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE,
-    BATTLE_RECORDER_MSGWIN_POSITION_WH_CENTER,
+    BATTLE_RECORDER_MESSAGE_WINDOW_POSITION_ABSOLUTE,
+    BATTLE_RECORDER_MESSAGE_WINDOW_POSITION_WH_CENTER,
 };
 
 BattleRecorderMessageWindow *BattleRecorderMessageWindow_Init(u16 frame, u8 x, u8 y, u8 w, u8 h, u8 plt,

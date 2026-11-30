@@ -279,13 +279,13 @@ struct UnionSystem {
     // The names of these six are the ROM's, from overlay 34's asserts
     WordSet *wordset;
     MessageData *msgdata;
-    InfoMessageWindow *fieldMsgwinStream;
-    ListMenuUI *fldmenuFunction;
-    ListMenuUI *fldmenuYesnoFunction;
+    InfoMessageWindow *fieldMessageWindowStream;
+    ListMenuUI *fieldMenuFunction;
+    ListMenuUI *fieldMenuYesnoFunction;
     InfoMessageWindow *fldmsgwin;
     u32 unk281C;
-    StringBuf *msgbuf; // the message, and with its words set
-    StringBuf *fmtbuf;
+    StringBuf *messageBuffer; // the message, and with its words set
+    StringBuf *formatBuffer;
     u8 messagePrinting;
     u8 beaconReady;
     u8 fieldActive;

@@ -77,7 +77,7 @@ static const BattleRecorderProcData sBattleRecorderProcTable[BATTLE_RECORDER_PRO
                          BattleRecorderCore_MenuAfter },
     [BATTLE_RECORDER_PROCID_RECORD] = { &BATTLE_RECORDER_RECORD_PROC_FUNCTIONS, sizeof(BattleRecorderRecordProcParam), OVERLAY_ID(268), BattleRecorderCore_RecordBefore,
                            BattleRecorderCore_RecordAfter },
-    [BATTLE_RECORDER_PROCID_BTLSUBWAY] = { &BATTLE_RECORDER_BTLSUBWAY_PROC_FUNCTIONS, sizeof(BattleRecorderBattleSubwayProcParam), OVERLAY_ID(268),
+    [BATTLE_RECORDER_PROCID_BATTLE_SUBWAY] = { &BATTLE_RECORDER_BATTLE_SUBWAY_PROC_FUNCTIONS, sizeof(BattleRecorderBattleSubwayProcParam), OVERLAY_ID(268),
                               BattleRecorderCore_BattleSubwayBefore, BattleRecorderCore_BattleSubwayAfter },
     [BATTLE_RECORDER_PROCID_RANDOM_MATCH] = { &BATTLE_RECORDER_RANDOM_MATCH_PROC_FUNCTIONS, sizeof(BattleRecorderRndMatchProcParam), OVERLAY_ID(268), BattleRecorderCore_RndMatchBefore,
                              BattleRecorderCore_RndMatchAfter },
@@ -128,8 +128,8 @@ static BOOL BattleRecorderCore_ProcInit(GameProc *proc, u32 *state, void *param,
     if (work->param->mode == BATTLE_RECORDER_CORE_MODE_INIT) {
         BattleRecorderFade_FillColor(work->fade, BATTLE_RECORDER_FADE_DISPLAY_BOTH);
     }
-    work->sidebar = BattleRecorderSidebar_Init(BattleRecorderGraphic_GetClunit(work->graphic), work->fade, work->res,
-                                               HEAPID_BATTLE_RECORDER);
+    work->sidebar = BattleRecorderSidebar_Init(BattleRecorderGraphic_GetCellActorUnit(work->graphic), work->fade,
+                                               work->res, HEAPID_BATTLE_RECORDER);
     BattleRecorderCore_LoadRecordInfo(&work->param->data->recordInfo, TRUE, work->param->mainParam->gameData,
                                       HEAPID_BATTLE_RECORDER);
 
@@ -257,7 +257,7 @@ static void BattleRecorderCore_StartBefore(void *param, void *data, const void *
     p->res = work->res;
     p->fade = work->fade;
     p->procSystem = work->procSystem;
-    p->unit = BattleRecorderGraphic_GetClunit(work->graphic);
+    p->unit = BattleRecorderGraphic_GetCellActorUnit(work->graphic);
     p->sidebar = work->sidebar;
     if (preID == BATTLE_RECORDER_PROCID_MENU) {
         p->mode = BATTLE_RECORDER_START_MODE_CLOSE;
@@ -350,7 +350,7 @@ static void BattleRecorderCore_MenuBefore(void *param, void *data, const void *p
     p->res = work->res;
     p->fade = work->fade;
     p->procSystem = work->procSystem;
-    p->unit = BattleRecorderGraphic_GetClunit(work->graphic);
+    p->unit = BattleRecorderGraphic_GetCellActorUnit(work->graphic);
     p->recordInfo = &work->param->data->recordInfo;
 }
 
@@ -372,7 +372,7 @@ static void BattleRecorderCore_RecordBefore(void *param, void *data, const void 
     p->res = work->res;
     p->fade = work->fade;
     p->procSystem = work->procSystem;
-    p->unit = BattleRecorderGraphic_GetClunit(work->graphic);
+    p->unit = BattleRecorderGraphic_GetCellActorUnit(work->graphic);
     p->net = work->net;
     p->gameData = work->param->mainParam->gameData;
     p->downloadedVideoNumberLowWord = &work->param->data->downloadedVideoNumberLowWord;
@@ -449,7 +449,7 @@ static void BattleRecorderCore_BattleSubwayBefore(void *param, void *data, const
     p->res = work->res;
     p->fade = work->fade;
     p->procSystem = work->procSystem;
-    p->unit = BattleRecorderGraphic_GetClunit(work->graphic);
+    p->unit = BattleRecorderGraphic_GetCellActorUnit(work->graphic);
     p->score = SaveControl_GetBlockPtr(save, SAVE_BLOCK_BATTLE_SUBWAY_SCORE);
     p->gameData = work->param->mainParam->gameData;
 }
@@ -465,7 +465,7 @@ static void BattleRecorderCore_RndMatchBefore(void *param, void *data, const voi
     p->res = work->res;
     p->fade = work->fade;
     p->procSystem = work->procSystem;
-    p->unit = BattleRecorderGraphic_GetClunit(work->graphic);
+    p->unit = BattleRecorderGraphic_GetCellActorUnit(work->graphic);
     p->gameData = work->param->mainParam->gameData;
     p->record = RecordSave_GetRndMatchData(getRecordBlkAddress(save));
 }
@@ -499,7 +499,7 @@ static void BattleRecorderCore_BattleVideoRankBefore(void *param, void *data, co
     p->res = work->res;
     p->fade = work->fade;
     p->procSystem = work->procSystem;
-    p->unit = BattleRecorderGraphic_GetClunit(work->graphic);
+    p->unit = BattleRecorderGraphic_GetCellActorUnit(work->graphic);
     p->net = work->net;
 }
 
@@ -513,7 +513,7 @@ static void BattleRecorderCore_BattleVideoSearchBefore(void *param, void *data, 
     p->res = work->res;
     p->fade = work->fade;
     p->procSystem = work->procSystem;
-    p->unit = BattleRecorderGraphic_GetClunit(work->graphic);
+    p->unit = BattleRecorderGraphic_GetCellActorUnit(work->graphic);
     p->gameData = work->param->mainParam->gameData;
 }
 
@@ -527,7 +527,7 @@ static void BattleRecorderCore_CodeInputBefore(void *param, void *data, const vo
     p->res = work->res;
     p->fade = work->fade;
     p->procSystem = work->procSystem;
-    p->unit = BattleRecorderGraphic_GetClunit(work->graphic);
+    p->unit = BattleRecorderGraphic_GetCellActorUnit(work->graphic);
 }
 
 static void BattleRecorderCore_CodeInputAfter(void *param, void *data) {
@@ -540,7 +540,7 @@ static void BattleRecorderCore_BattleVideoSendBefore(void *param, void *data, co
     p->res = work->res;
     p->fade = work->fade;
     p->procSystem = work->procSystem;
-    p->unit = BattleRecorderGraphic_GetClunit(work->graphic);
+    p->unit = BattleRecorderGraphic_GetCellActorUnit(work->graphic);
     p->net = work->net;
     p->gameData = work->param->mainParam->gameData;
 }
@@ -559,7 +559,7 @@ static void BattleRecorderCore_BattleVideoDeleteBefore(void *param, void *data, 
         p->res = work->res;
         p->fade = work->fade;
         p->procSystem = work->procSystem;
-        p->unit = BattleRecorderGraphic_GetClunit(work->graphic);
+        p->unit = BattleRecorderGraphic_GetCellActorUnit(work->graphic);
         p->gameData = work->param->mainParam->gameData;
         p->recordInfo = &work->param->data->recordInfo;
     } else {
@@ -591,7 +591,7 @@ static void BattleRecorderCore_BattleVideoSaveBefore(void *param, void *data, co
     p->fade = work->fade;
     p->net = work->net;
     p->procSystem = work->procSystem;
-    p->unit = BattleRecorderGraphic_GetClunit(work->graphic);
+    p->unit = BattleRecorderGraphic_GetCellActorUnit(work->graphic);
     p->videoNumber = recordParam->videoNumber;
     p->gameData = work->param->mainParam->gameData;
     p->recordInfo = &work->param->data->recordInfo;

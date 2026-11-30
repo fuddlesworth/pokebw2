@@ -438,7 +438,7 @@ static int Partner_SubSequenceYesNoSelect(WorldTradeWork *work) {
     if (ret == WT_YESNO_YES) {
         WorldTrade_TouchWindowYesNoDel(work);
         work->subprocessSequence = PARTNER_SEQUENCE_END;
-        WorldTrade_SubProcessChange(work, WORLD_TRADE_MYBOX, WT_MODE_EXCHANGE_SELECT);
+        WorldTrade_SubProcessChange(work, WORLD_TRADE_MY_BOX, WT_MODE_EXCHANGE_SELECT);
         Partner_PokemonLabelPrint(work->messageManager, &work->infoWindow[14], 0x53, &work->print, 0x440);
         Partner_PokemonLabelPrint(work->messageManager, &work->infoWindow[9], 0x57, &work->print, 0x3c40);
         Partner_ChangePage(work);

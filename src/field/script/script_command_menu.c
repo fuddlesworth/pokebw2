@@ -36,7 +36,7 @@ enum {
     LIST_MENU_STATE_SELECT,
 };
 
-static GameEventReturnCode ScriptCommandMsgwin_YesNoEventMain(GameEvent *event, u32 *state, void *data) {
+static GameEventReturnCode ScriptCommandMessageWindow_YesNoEventMain(GameEvent *event, u32 *state, void *data) {
     YesNoEvent *yesNumber = data;
 
     FieldScriptEnv_GetScriptWork(yesNumber->env);
@@ -72,8 +72,8 @@ static GameEventReturnCode ScriptCommandMsgwin_YesNoEventMain(GameEvent *event, 
     return GAMEEVENT_CONTINUE;
 }
 
-static GameEvent *ScriptCommandMsgwin_CreateYesNoEvent(GameSystem *gsys, FieldScriptEnv *env, u16 *result) {
-    GameEvent *event = GameEvent_Create(gsys, NULL, ScriptCommandMsgwin_YesNoEventMain, sizeof(YesNoEvent));
+static GameEvent *ScriptCommandMessageWindow_CreateYesNoEvent(GameSystem *gsys, FieldScriptEnv *env, u16 *result) {
+    GameEvent *event = GameEvent_Create(gsys, NULL, ScriptCommandMessageWindow_YesNoEventMain, sizeof(YesNoEvent));
     YesNoEvent *yesNumber = GameEvent_GetData(event);
 
     yesNumber->env = env;
@@ -85,7 +85,8 @@ BOOL ScriptCommand_Menu_YesNoWindow(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
 
-    ScriptWork_CallEvent(work, ScriptCommandMsgwin_CreateYesNoEvent(FieldScriptEnv_GetGameSystem(env), env, result));
+    ScriptWork_CallEvent(work,
+                         ScriptCommandMessageWindow_CreateYesNoEvent(FieldScriptEnv_GetGameSystem(env), env, result));
     return TRUE;
 }
 

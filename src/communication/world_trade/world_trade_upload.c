@@ -1492,20 +1492,20 @@ static void Upload_UploadPokemonDataDelete(WorldTradeWork *work, BOOL keep) {
         PartyPkm *pkm = WorldTrade_AllocPartyPkm(HEAPID_WORLD_TRADE);
 
         WorldTrade_BoxPkmToPartyPkm(
-            BoxSaveAccessor_GetPkm(work->param->mybox, work->boxTrayNumber, work->boxCursorPosition), pkm);
+            BoxSaveAccessor_GetPkm(work->param->myBox, work->boxTrayNumber, work->boxCursorPosition), pkm);
         if (keep) {
             WorldTradeData_SetPkm(work->param->worldTrade_data, pkm, work->boxTrayNumber);
         }
-        BoxSaveAccessor_ClearPkm(work->param->mybox, work->boxTrayNumber, work->boxCursorPosition);
+        BoxSaveAccessor_ClearPkm(work->param->myBox, work->boxTrayNumber, work->boxCursorPosition);
         GFL_HeapFree(pkm);
     } else {
-        PartyPkm *pkm = PokemonParty_GetPkm(work->param->myparty, work->boxCursorPosition);
+        PartyPkm *pkm = PokemonParty_GetPkm(work->param->myParty, work->boxCursorPosition);
         GameData *gameData;
 
         if (keep) {
             WorldTradeData_SetPkm(work->param->worldTrade_data, pkm, work->boxTrayNumber);
         }
-        PokemonParty_RemovePkm(work->param->myparty, work->boxCursorPosition);
+        PokemonParty_RemovePkm(work->param->myParty, work->boxCursorPosition);
         gameData = GSYS_GetGameData(work->param->gsys);
         checkChatotInParty(getChatterDataAddress(gameData), GameData_GetParty(gameData));
     }
@@ -1519,7 +1519,7 @@ static void Upload_DownloadPokemonDataAdd(WorldTradeWork *work, PartyPkm *pkm, i
     PokemonParty_GetParam(pkm, PKM_PARAM_ITEM, NULL);
     addPkmToDex(work->param->pokedex, pkm);
     boxNumber = BOX_TRAY_PARTY;
-    if (PokemonParty_GetPkmCount(work->param->myparty) == PARTY_SIZE) {
+    if (PokemonParty_GetPkmCount(work->param->myParty) == PARTY_SIZE) {
         boxNumber = 0;
     }
     if (traded) {
@@ -1533,15 +1533,15 @@ static void Upload_DownloadPokemonDataAdd(WorldTradeWork *work, PartyPkm *pkm, i
     if (boxNumber == BOX_TRAY_PARTY) {
         int count;
 
-        PokemonParty_AddPkm(work->param->myparty, pkm);
-        count = PokemonParty_GetPkmCount(work->param->myparty);
+        PokemonParty_AddPkm(work->param->myParty, pkm);
+        count = PokemonParty_GetPkmCount(work->param->myParty);
         work->evoPokemonInfo.boxNumber = BOX_TRAY_PARTY;
         work->evoPokemonInfo.pos = count - 1;
     } else {
         int pos = 0;
 
-        BoxSaveAccessor_GetNextFreeBoxSlot(work->param->mybox, &boxNumber, &pos);
-        BoxSaveAccessor_InsertPkmCore(work->param->mybox, boxNumber, WorldTrade_GetBoxPkm(pkm));
+        BoxSaveAccessor_GetNextFreeBoxSlot(work->param->myBox, &boxNumber, &pos);
+        BoxSaveAccessor_InsertPkmCore(work->param->myBox, boxNumber, WorldTrade_GetBoxPkm(pkm));
         work->evoPokemonInfo.boxNumber = boxNumber;
         work->evoPokemonInfo.pos = pos;
     }
@@ -1552,7 +1552,7 @@ static void Upload_ExchangePokemonDataAdd(WorldTradeWork *work, PartyPkm *pkm, D
                                           Dpw_Tr_Data *exchange, int boxNumber) {
     addPkmToDex(work->param->pokedex, pkm);
     boxNumber = BOX_TRAY_PARTY;
-    if (PokemonParty_GetPkmCount(work->param->myparty) == PARTY_SIZE) {
+    if (PokemonParty_GetPkmCount(work->param->myParty) == PARTY_SIZE) {
         boxNumber = 0;
     }
     PokemonParty_SetParam(pkm, PKM_PARAM_HAPPINESS, 70);
@@ -1563,15 +1563,15 @@ static void Upload_ExchangePokemonDataAdd(WorldTradeWork *work, PartyPkm *pkm, D
     if (boxNumber == BOX_TRAY_PARTY) {
         int count;
 
-        PokemonParty_AddPkm(work->param->myparty, pkm);
-        count = PokemonParty_GetPkmCount(work->param->myparty);
+        PokemonParty_AddPkm(work->param->myParty, pkm);
+        count = PokemonParty_GetPkmCount(work->param->myParty);
         work->evoPokemonInfo.boxNumber = BOX_TRAY_PARTY;
         work->evoPokemonInfo.pos = count - 1;
     } else {
         int pos = 0;
 
-        BoxSaveAccessor_GetNextFreeBoxSlot(work->param->mybox, &boxNumber, &pos);
-        BoxSaveAccessor_InsertPkmCore(work->param->mybox, boxNumber, WorldTrade_GetBoxPkm(pkm));
+        BoxSaveAccessor_GetNextFreeBoxSlot(work->param->myBox, &boxNumber, &pos);
+        BoxSaveAccessor_InsertPkmCore(work->param->myBox, boxNumber, WorldTrade_GetBoxPkm(pkm));
         work->evoPokemonInfo.boxNumber = boxNumber;
         work->evoPokemonInfo.pos = pos;
     }
@@ -1605,11 +1605,11 @@ static void Upload_WifiHistoryDataSet(UnityTowerSurveySave *save, Dpw_Tr_Data *t
 // Whether the Pokémon received has no room: 2 for a Pokémon with mail and a full party, 1 for full boxes and party
 static int Upload_MyPokemonPocketFullCheck(WorldTradeWork *work, Dpw_Tr_Data *trainerData) {
     if (WorldTrade_PokemonMailCheck((PartyPkm *)trainerData->postData) &&
-        PokemonParty_GetPkmCount(work->param->myparty) == PARTY_SIZE) {
+        PokemonParty_GetPkmCount(work->param->myParty) == PARTY_SIZE) {
         return UPLOAD_STORAGE_MAIL_PARTY_FULL;
     }
     if (work->boxPokemonNumber == 24 * BOX_POKEMON_NUMBER &&
-        PokemonParty_GetPkmCount(work->param->myparty) == PARTY_SIZE) {
+        PokemonParty_GetPkmCount(work->param->myParty) == PARTY_SIZE) {
         return UPLOAD_STORAGE_FULL;
     }
     return UPLOAD_STORAGE_AVAILABLE;

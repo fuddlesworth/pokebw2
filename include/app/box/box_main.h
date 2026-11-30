@@ -506,7 +506,7 @@ struct Box2AppWork {
     u8 pokemonIconId[BOX_POKEMON_ICON_COUNT];
     BOOL pokemonIconExist[30];
     u8 trayIconChar[BOX_TRAY_MAX][0x400];
-    CellActorUnit *clunit;
+    CellActorUnit *cellActorUnit;
     CellActor *actors[BOX_ACTOR_MAX];
     u32 characterResource[BOX_CHAR_RESOURCE_MAX];
     u8 unkA2E0[0x204];

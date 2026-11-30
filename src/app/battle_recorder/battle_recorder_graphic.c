@@ -50,7 +50,7 @@ static void BattleRecorderGraphic_OBJ_Init(BattleRecorderGraphicOBJ *work, const
 static void BattleRecorderGraphic_OBJ_Exit(BattleRecorderGraphicOBJ *work);
 static void BattleRecorderGraphic_OBJ_Main(BattleRecorderGraphicOBJ *work);
 static void BattleRecorderGraphic_OBJ_VBlank(BattleRecorderGraphicOBJ *work);
-static CellActorUnit *BattleRecorderGraphic_OBJ_GetClunit(const BattleRecorderGraphicOBJ *work);
+static CellActorUnit *BattleRecorderGraphic_OBJ_GetCellActorUnit(const BattleRecorderGraphicOBJ *work);
 
 static const BGSystemLCDConfig sBgSystemHeader = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0, GX_BG0_AS_2D };
 const BGSystemLCDConfig BATTLE_RECORDER_GRAPHIC_LCD_CONFIG_3D = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_0,
@@ -161,8 +161,8 @@ void BattleRecorderGraphic_Main(BattleRecorderGraphic *work) {
     BattleRecorderGraphic_BG_Main(&work->bg);
 }
 
-CellActorUnit *BattleRecorderGraphic_GetClunit(const BattleRecorderGraphic *work) {
-    return BattleRecorderGraphic_OBJ_GetClunit(&work->obj);
+CellActorUnit *BattleRecorderGraphic_GetCellActorUnit(const BattleRecorderGraphic *work) {
+    return BattleRecorderGraphic_OBJ_GetCellActorUnit(&work->obj);
 }
 
 static void BattleRecorderGraphic_VBlankTask(TCB *tcb, void *workAddress) {
@@ -228,7 +228,7 @@ static void BattleRecorderGraphic_OBJ_VBlank(BattleRecorderGraphicOBJ *work) {
     CellActorSystem_VBlank();
 }
 
-static CellActorUnit *BattleRecorderGraphic_OBJ_GetClunit(const BattleRecorderGraphicOBJ *work) {
+static CellActorUnit *BattleRecorderGraphic_OBJ_GetCellActorUnit(const BattleRecorderGraphicOBJ *work) {
     return work->unit;
 }
 

@@ -14,8 +14,8 @@
 typedef struct {
     WorldTradeData *worldTrade_data;
     AdventureSave *systemdata;
-    PokemonParty *myparty;
-    BoxSaveAccessor *mybox;
+    PokemonParty *myParty;
+    BoxSaveAccessor *myBox;
     PokemonDexSave *pokedex;
     WifiList *wifilist;
     UnityTowerSurveySave *wifihistory;

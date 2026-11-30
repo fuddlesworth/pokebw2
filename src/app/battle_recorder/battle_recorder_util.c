@@ -65,10 +65,10 @@ struct BattleRecorderList {
     GFLBitmap *bmp[];
 };
 
-#define BATTLE_RECORDER_PROFILE_MSGWIN_MAX 7
+#define BATTLE_RECORDER_PROFILE_MESSAGE_WINDOW_MAX 7
 
 struct BattleRecorderProfile {
-    BattleRecorderMessageWindow *msgwin[BATTLE_RECORDER_PROFILE_MSGWIN_MAX];
+    BattleRecorderMessageWindow *msgwin[BATTLE_RECORDER_PROFILE_MESSAGE_WINDOW_MAX];
     BattleRecorderResource *res;
     EasyChatDraw *easyChat;
     CellActor *pokemonIcon;
@@ -224,10 +224,11 @@ static const BattleRecorderPoint sCursorPosition[] = {
     { 24, 76 }, { 24, 100 }, { 24, 124 }, { 24, 148 }, { 24, 172 },
 };
 
-static const BattleRecorderProfileMessageWindowData sProfileMessageWindow[BATTLE_RECORDER_PROFILE_MSGWIN_MAX] = {
-    { 7, 4, 18, 2, 14 },  { 17, 8, 11, 4, 16 }, { 4, 11, 12, 2, 17 }, { 3, 13, 25, 2, 23 },
-    { 3, 15, 25, 2, 24 }, { 4, 17, 11, 2, 18 }, { 3, 19, 26, 4, 0 },
-};
+static const BattleRecorderProfileMessageWindowData
+    sProfileMessageWindow[BATTLE_RECORDER_PROFILE_MESSAGE_WINDOW_MAX] = {
+        { 7, 4, 18, 2, 14 },  { 17, 8, 11, 4, 16 }, { 4, 11, 12, 2, 17 }, { 3, 13, 25, 2, 23 },
+        { 3, 15, 25, 2, 24 }, { 4, 17, 11, 2, 18 }, { 3, 19, 26, 4, 0 },
+    };
 
 // Shows the scroll arrows of the directions the list can still scroll in
 static inline void BattleRecorderList_UpdateArrow(BattleRecorderList *work) {
@@ -306,10 +307,10 @@ static void BattleRecorderMessageWindow_GetPrintPosition(u32 type, const BattleR
                                                          const StringBuf *str, Font *font,
                                                          BattleRecorderPoint *p_position) {
     switch (type) {
-    case BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE:
+    case BATTLE_RECORDER_MESSAGE_WINDOW_POSITION_ABSOLUTE:
         *p_position = *position;
         break;
-    case BATTLE_RECORDER_MSGWIN_POSITION_WH_CENTER: {
+    case BATTLE_RECORDER_MESSAGE_WINDOW_POSITION_WH_CENTER: {
         u32 x = GFL_BitmapGetWidth(bmp) / 2;
         u32 y = GFL_BitmapGetHeight(bmp) / 2;
 
@@ -738,14 +739,15 @@ BattleRecorderProfile *BattleRecorderProfile_Init(GdsProfile *profile, BattleRec
     msg = BattleRecorderResource_GetMessageData(res);
     wordSet = BattleRecorderResource_GetWordSet(res);
 
-    for (i = 0; i < BATTLE_RECORDER_PROFILE_MSGWIN_MAX; i++) {
+    for (i = 0; i < BATTLE_RECORDER_PROFILE_MESSAGE_WINDOW_MAX; i++) {
         const BattleRecorderProfileMessageWindowData *data = &sProfileMessageWindow[i];
         BOOL isPrint;
         StringBuf *str;
         StringBuf *src;
 
         work->msgwin[i] = BattleRecorderMessageWindow_Init(1, data->x, data->y, data->w, data->h, 14, que, heapId);
-        BattleRecorderMessageWindow_SetPosition(work->msgwin[i], 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+        BattleRecorderMessageWindow_SetPosition(work->msgwin[i], 0, 1,
+                                                BATTLE_RECORDER_MESSAGE_WINDOW_POSITION_ABSOLUTE);
         isPrint = TRUE;
 
         switch (i) {
@@ -779,7 +781,8 @@ BattleRecorderProfile *BattleRecorderProfile_Init(GdsProfile *profile, BattleRec
             loadCountryToStringBuffer(wordSet, 0, country);
             GFL_WordSetFormatStringBuffer(wordSet, str, src);
             GFL_StringBufFree(src);
-            BattleRecorderMessageWindow_SetPosition(work->msgwin[i], 8, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+            BattleRecorderMessageWindow_SetPosition(work->msgwin[i], 8, 1,
+                                                    BATTLE_RECORDER_MESSAGE_WINDOW_POSITION_ABSOLUTE);
             break;
         }
         case BATTLE_RECORDER_PROFILE_WINDOW_REGION: {
@@ -791,7 +794,8 @@ BattleRecorderProfile *BattleRecorderProfile_Init(GdsProfile *profile, BattleRec
             loadCountryAreaToStringBuffer(wordSet, 0, country, area);
             GFL_WordSetFormatStringBuffer(wordSet, str, src);
             GFL_StringBufFree(src);
-            BattleRecorderMessageWindow_SetPosition(work->msgwin[i], 8, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+            BattleRecorderMessageWindow_SetPosition(work->msgwin[i], 8, 1,
+                                                    BATTLE_RECORDER_MESSAGE_WINDOW_POSITION_ABSOLUTE);
             break;
         }
         case BATTLE_RECORDER_PROFILE_WINDOW_INTRODUCTION: {
@@ -802,7 +806,7 @@ BattleRecorderProfile *BattleRecorderProfile_Init(GdsProfile *profile, BattleRec
                 str = GFL_StringBufClone(src, heapId);
                 GFL_StringBufFree(src);
                 BattleRecorderMessageWindow_SetPosition(work->msgwin[i], 8, 1,
-                                                        BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+                                                        BATTLE_RECORDER_MESSAGE_WINDOW_POSITION_ABSOLUTE);
             } else {
                 EasyChatDrawPosition pos = { 8, 0 };
 
@@ -919,7 +923,7 @@ void BattleRecorderProfile_Exit(BattleRecorderProfile *work) {
         CellActorSystem_FreeChars(work->pokemonIconCharacter);
         CellActorSystem_FreeCellAnims(work->pokemonIconCel);
     }
-    for (i = 0; i < BATTLE_RECORDER_PROFILE_MSGWIN_MAX; i++) {
+    for (i = 0; i < BATTLE_RECORDER_PROFILE_MESSAGE_WINDOW_MAX; i++) {
         if (work->msgwin[i] != NULL) {
             BattleRecorderMessageWindow_Exit(work->msgwin[i]);
             work->msgwin[i] = NULL;
@@ -935,7 +939,7 @@ BOOL BattleRecorderProfile_Main(BattleRecorderProfile *work) {
     BOOL isEnd = TRUE;
     int i;
 
-    for (i = 0; i < BATTLE_RECORDER_PROFILE_MSGWIN_MAX; i++) {
+    for (i = 0; i < BATTLE_RECORDER_PROFILE_MESSAGE_WINDOW_MAX; i++) {
         if (work->msgwin[i] != NULL) {
             isEnd &= BattleRecorderMessageWindow_Main(work->msgwin[i]);
         }

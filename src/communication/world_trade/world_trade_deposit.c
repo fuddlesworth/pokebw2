@@ -448,7 +448,7 @@ static int Deposit_SubSequenceStart(WorldTradeWork *work) {
 
 static int Deposit_SubSequenceMain(WorldTradeWork *work) {
     if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_B) {
-        WorldTrade_SubProcessChange(work, WORLD_TRADE_MYBOX, WT_MODE_DEPOSIT_SELECT);
+        WorldTrade_SubProcessChange(work, WORLD_TRADE_MY_BOX, WT_MODE_DEPOSIT_SELECT);
         work->subprocessSequence = DEPOSIT_SEQUENCE_END;
     }
     // Overrides the end, so B only changes the screen that comes after the input
@@ -488,7 +488,7 @@ static int Deposit_SubSequenceHeadwordSelectWait(WorldTradeWork *work) {
         BmpWindow_ClearFrame(work->messageWindow, 0);
         BmpWindow_Free(work->menuWindow[0]);
         BmpWindow_Free(work->menuWindow[1]);
-        WorldTrade_SubProcessChange(work, WORLD_TRADE_MYBOX, WT_MODE_DEPOSIT_SELECT);
+        WorldTrade_SubProcessChange(work, WORLD_TRADE_MY_BOX, WT_MODE_DEPOSIT_SELECT);
         work->subprocessSequence = DEPOSIT_SEQUENCE_END;
         GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         break;
@@ -528,7 +528,7 @@ static int Deposit_SubSequencePokemonNameSelectWait(WorldTradeWork *work) {
     switch (ret) {
     case BMPMENULIST_CANCEL:
         BmpWindow_ClearFrame(work->messageWindow, 0);
-        WorldTrade_SubProcessChange(work, WORLD_TRADE_MYBOX, WT_MODE_DEPOSIT_SELECT);
+        WorldTrade_SubProcessChange(work, WORLD_TRADE_MY_BOX, WT_MODE_DEPOSIT_SELECT);
         work->subprocessSequence = DEPOSIT_SEQUENCE_END;
         WorldTrade_SelectNameListBackup(&work->selectListPosition,
                                         work->dw->headwordListPosition + work->dw->headwordPosition,
@@ -656,7 +656,7 @@ static int Deposit_SubSequenceDepositOkYesNoWait(WorldTradeWork *work) {
         Deposit_DepositPokemonDataMake(&work->uploadPokemonData, work);
     } else if (ret == WT_YESNO_COUNT) {
         WorldTrade_TouchWindowYesNoDel(work);
-        WorldTrade_SubProcessChange(work, WORLD_TRADE_MYBOX, WT_MODE_DEPOSIT_SELECT);
+        WorldTrade_SubProcessChange(work, WORLD_TRADE_MY_BOX, WT_MODE_DEPOSIT_SELECT);
         work->subprocessSequence = DEPOSIT_SEQUENCE_END;
     }
     return WT_SEQUENCE_MAIN;

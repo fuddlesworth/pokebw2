@@ -60,7 +60,7 @@ typedef struct {
 struct SaveData {
     u32 mainOffset;
     u32 backupOffset;
-    u32 savearea_size;
+    u32 saveArea_size;
     u32 magic;
     // The count before the save in progress, to go back to if it fails
     u32 previousCount;
@@ -90,7 +90,7 @@ struct SaveData {
     u32 comparePosition;
 };
 
-static SaveData *SaveData_Init(const SaveDataParams *params, u32 heapId, void *buffer, u32 svwkSize, BOOL init);
+static SaveData *SaveData_Init(const SaveDataParams *params, u32 heapId, void *buffer, u32 saveWorkSize, BOOL init);
 static u16 SaveData_CalculationBlockCrcsCrc(SaveData *sv, u8 *data);
 static u32 SaveData_GetCopyOffset(SaveData *sv, u32 copy);
 static u16 *SaveData_GetBlockCrcs(SaveData *sv);
@@ -133,7 +133,7 @@ void mainBackupSystemInit(u32 heapId, BackupReadErrorCallback readErrorCallback,
     svsys->cardOk = identifyGameCardBackup();
 }
 
-static SaveData *SaveData_Init(const SaveDataParams *params, u32 heapId, void *buffer, u32 svwk_size, BOOL init) {
+static SaveData *SaveData_Init(const SaveDataParams *params, u32 heapId, void *buffer, u32 saveWork_size, BOOL init) {
     SaveData *sv;
     u32 entries;
 
@@ -141,10 +141,14 @@ static SaveData *SaveData_Init(const SaveDataParams *params, u32 heapId, void *b
     sv = GFL_HeapAllocate(heapId, sizeof(SaveData), TRUE, "backup_system.c", 270);
     sv->mainOffset = params->mainOffset;
     sv->backupOffset = params->backupOffset;
-    sv->savearea_size = params->size;
+    sv->saveArea_size = params->size;
     sv->magic = params->magic;
     if (buffer != NULL) {
-        GFL_ASSERT(svwk_size >= sv->savearea_size);
+        // GFL_ASSERT written out: the game prints the names this code had before, for saveArea_size (savearea_size),
+        // saveWork_size (svwk_size)
+        if (!(saveWork_size >= sv->saveArea_size)) {
+            GFL_DebugAssertFail("", 0, "svwk_size >= sv->savearea_size");
+        }
     }
     sv->crcsSize = params->count * sizeof(u16);
     if (params->count & 1) {
@@ -156,11 +160,11 @@ static SaveData *SaveData_Init(const SaveDataParams *params, u32 heapId, void *b
         sv->blockStatusSize += sizeof(u32);
     }
     sv->blockStatus = GFL_HeapAllocate(heapId, sv->blockStatusSize, TRUE, "backup_system.c", 293);
-    sv->table = SaveData_InitTable(heapId, params->table, params->count, sv->savearea_size, SAVE_FOOTER_SIZE,
+    sv->table = SaveData_InitTable(heapId, params->table, params->count, sv->saveArea_size, SAVE_FOOTER_SIZE,
                                    sizeof(BlockFooter), sv->crcsSize);
     sv->saveSize = GetSaveDataSize(sv->table);
     if (buffer == NULL) {
-        sv->data = GFL_HeapAllocate(heapId, sv->savearea_size, TRUE, "backup_system.c", 305);
+        sv->data = GFL_HeapAllocate(heapId, sv->saveArea_size, TRUE, "backup_system.c", 305);
         sv->ownsData = TRUE;
     } else {
         sv->data = buffer;
@@ -181,8 +185,8 @@ SaveData *SaveData_InitMain(const SaveDataParams *params, u32 heapId) {
     return SaveData_Init(params, heapId, NULL, 0, TRUE);
 }
 
-SaveData *SaveData_InitWithBuffer(const SaveDataParams *params, u32 heapId, void *buffer, u32 svwkSize, BOOL init) {
-    return SaveData_Init(params, heapId, buffer, svwkSize, init);
+SaveData *SaveData_InitWithBuffer(const SaveDataParams *params, u32 heapId, void *buffer, u32 saveWorkSize, BOOL init) {
+    return SaveData_Init(params, heapId, buffer, saveWorkSize, init);
 }
 
 void freeSaveBlocks(SaveData *sv) {
@@ -222,7 +226,7 @@ BOOL SaveData_Erase(SaveData *sv, u32 heapId) {
         SaveData_EraseFooter(sv, SAVE_COPY_BACKUP);
     }
     MIi_CpuClear32(0xffffffff, buffer, 0x1000);
-    for (i = 0; i < sv->savearea_size; i += 0x1000) {
+    for (i = 0; i < sv->saveArea_size; i += 0x1000) {
         writeFlashWaitSuccess(i + sv->mainOffset, buffer, 0x1000, svsys->writeErrorCallback);
     }
     GFL_HeapFree(buffer);

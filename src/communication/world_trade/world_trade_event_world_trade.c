@@ -57,8 +57,8 @@ GameEvent *EventWorldTrade_Create(GameSystem *gsys, Field *field, u32 unused) {
     work->param.savedata = GameData_GetSaveControl(gameData);
     work->param.worldTrade_data = SaveControl_GetWorldTradeData(work->param.savedata);
     work->param.systemdata = getSaveAdventureDataBlk(work->param.savedata);
-    work->param.myparty = SaveControl_GetPokemonPartySave(work->param.savedata);
-    work->param.mybox = GameData_GetBoxSaveAccessor(gameData);
+    work->param.myParty = SaveControl_GetPokemonPartySave(work->param.savedata);
+    work->param.myBox = GameData_GetBoxSaveAccessor(gameData);
     work->param.pokedex = GameData_GetPokedex(gameData);
     work->param.wifilist = GameData_GetWifiList(gameData);
     work->param.wifihistory = getUnityTower_SurveySaveBlkAddrress(work->param.savedata);

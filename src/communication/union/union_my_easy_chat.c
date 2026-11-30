@@ -23,12 +23,15 @@ static UnionVisitor *UnionChat_AllocateLine(UnionVisitorList *list);
 static BOOL UnionChat_IsNewBeacon(UnionVisitorList *list, const u8 *mac, u16 counter);
 
 // Adds a line to the chat: for a beacon heard, or for this player with a sentence
-void UnionChat_AppendLine(UnionSystem *unisys, UnionBeaconEntry *bpc, const u16 *mine_pmsdata, u8 mine_chat_type) {
+void UnionChat_AppendLine(UnionSystem *unisys, UnionBeaconEntry *bpc, const u16 *mine_easyChatData, u8 mine_chat_type) {
     UnionVisitorList *list = &unisys->visitorList;
     UnionVisitor *visitor;
 
     // clang-format off
-    GFL_ASSERT(bpc != NULL || mine_pmsdata != NULL);
+    // GFL_ASSERT written out: the game prints the names this code had before, for mine_easyChatData (mine_pmsdata)
+    if (!(bpc != NULL || mine_easyChatData != NULL)) {
+        GFL_DebugAssertFail("", 0, "bpc != NULL || mine_pmsdata != NULL");
+    }
     // clang-format on
     if (bpc == NULL || UnionChat_IsNewBeacon(list, bpc->mac, bpc->beacon.counter)) {
         visitor = UnionChat_AllocateLine(list);
@@ -37,12 +40,15 @@ void UnionChat_AppendLine(UnionSystem *unisys, UnionBeaconEntry *bpc, const u16 
 
             copyName(info->name, visitor->name, 8);
             // clang-format off
-            GFL_ASSERT(mine_pmsdata != NULL || (mine_pmsdata==NULL && mine_chat_type != UNION_CHAT_TYPE_NORMAL));
+            // GFL_ASSERT written out: the game prints the names this code had before, for mine_easyChatData (mine_pmsdata)
+            if (!(mine_easyChatData != NULL || (mine_easyChatData==NULL && mine_chat_type != UNION_CHAT_TYPE_NORMAL))) {
+                GFL_DebugAssertFail("", 0, "mine_pmsdata != NULL || (mine_pmsdata==NULL && mine_chat_type != UNION_CHAT_TYPE_NORMAL)");
+            }
             // clang-format on
-            visitor->sentence.type = mine_pmsdata[0];
-            visitor->sentence.id = mine_pmsdata[1];
-            visitor->sentence.words[0] = mine_pmsdata[2];
-            visitor->sentence.words[1] = mine_pmsdata[3];
+            visitor->sentence.type = mine_easyChatData[0];
+            visitor->sentence.id = mine_easyChatData[1];
+            visitor->sentence.words[0] = mine_easyChatData[2];
+            visitor->sentence.words[1] = mine_easyChatData[3];
             visitor->kind = mine_chat_type;
             visitor->counter = 0;
             OS_GetMacAddress(visitor->mac);

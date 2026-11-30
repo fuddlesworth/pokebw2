@@ -79,7 +79,7 @@ enum {
 };
 
 #define BATTLE_RECORDER_RANDOM_MATCH_MENU_MAX 3
-#define BATTLE_RECORDER_RANDOM_MATCH_MSGWIN_MAX 18
+#define BATTLE_RECORDER_RANDOM_MATCH_MESSAGE_WINDOW_MAX 18
 #define BATTLE_RECORDER_RANDOM_MATCH_PRINT_COLOR 0x3da0
 
 typedef struct {
@@ -88,7 +88,7 @@ typedef struct {
     BattleRecorderMessageWindow *text;
     BattleRecorderButton *button;
     BattleRecorderMessageWindow *menuWindow[BATTLE_RECORDER_RANDOM_MATCH_MENU_MAX];
-    BattleRecorderMessageWindow *messageWindow[BATTLE_RECORDER_RANDOM_MATCH_MSGWIN_MAX];
+    BattleRecorderMessageWindow *messageWindow[BATTLE_RECORDER_RANDOM_MATCH_MESSAGE_WINDOW_MAX];
     BattleRecorderBallEffect *ballEffect;
     u32 select;
     HeapID heapId;
@@ -150,7 +150,7 @@ static const BattleRecorderRndMatchMessageWindowData sBattleRecorderRndMatchRati
 };
 
 static const BattleRecorderRndMatchMessageWindowData
-    sBattleRecorderRndMatchFreeWins[BATTLE_RECORDER_RANDOM_MATCH_MSGWIN_MAX] = {
+    sBattleRecorderRndMatchFreeWins[BATTLE_RECORDER_RANDOM_MATCH_MESSAGE_WINDOW_MAX] = {
         { 4, 3, 24, 2, 0x94 },  { 17, 6, 5, 2, 0x95 },  { 24, 6, 5, 2, 0x96 },  { 3, 9, 11, 2, 0x97 },
         { 3, 12, 11, 2, 0x98 }, { 3, 15, 11, 2, 0x99 }, { 3, 18, 11, 2, 0x9a }, { 3, 21, 11, 2, 0x9b },
         { 17, 9, 5, 2, 0x9d },  { 17, 12, 5, 2, 0x9d }, { 17, 15, 5, 2, 0x9d }, { 17, 18, 5, 2, 0x9d },
@@ -159,7 +159,7 @@ static const BattleRecorderRndMatchMessageWindowData
     };
 
 static const BattleRecorderRndMatchMessageWindowData
-    sBattleRecorderRndMatchRateWins[BATTLE_RECORDER_RANDOM_MATCH_MSGWIN_MAX] = {
+    sBattleRecorderRndMatchRateWins[BATTLE_RECORDER_RANDOM_MATCH_MESSAGE_WINDOW_MAX] = {
         { 4, 3, 24, 2, 0x93 },  { 17, 6, 5, 2, 0x95 },  { 24, 6, 5, 2, 0x96 },  { 3, 9, 11, 2, 0x97 },
         { 3, 12, 11, 2, 0x98 }, { 3, 15, 11, 2, 0x99 }, { 3, 18, 11, 2, 0x9a }, { 3, 21, 11, 2, 0x9b },
         { 17, 9, 5, 2, 0x9d },  { 17, 12, 5, 2, 0x9d }, { 17, 15, 5, 2, 0x9d }, { 17, 18, 5, 2, 0x9d },
@@ -300,7 +300,7 @@ static BOOL BattleRecorderRndMatch_ProcMain(GameProc *proc, u32 *state, void *pa
             BattleRecorderMessageWindow_Main(work->menuWindow[i]);
         }
     }
-    for (i = 0; i < BATTLE_RECORDER_RANDOM_MATCH_MSGWIN_MAX; i++) {
+    for (i = 0; i < BATTLE_RECORDER_RANDOM_MATCH_MESSAGE_WINDOW_MAX; i++) {
         if (work->messageWindow[i] != NULL) {
             BattleRecorderMessageWindow_Main(work->messageWindow[i]);
         }
@@ -338,7 +338,8 @@ static void BattleRecorderRndMatch_CreateRating(BattleRecorderRndMatchWork *work
 
         work->messageWindow[i] =
             BattleRecorderMessageWindow_Init(1, data->x, data->y, data->w, data->h, 14, work->que, work->heapId);
-        BattleRecorderMessageWindow_SetPosition(work->messageWindow[i], 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+        BattleRecorderMessageWindow_SetPosition(work->messageWindow[i], 0, 1,
+                                                BATTLE_RECORDER_MESSAGE_WINDOW_POSITION_ABSOLUTE);
         switch (i) {
         case BATTLE_RECORDER_RANDOM_MATCH_RATING_ROW_TITLE:
             copyVarForText(wordSet, 0, GetGameDataPlayerInfo(p->gameData));
@@ -401,12 +402,13 @@ static void BattleRecorderRndMatch_CreateRate(BattleRecorderRndMatchWork *work, 
     wordSet = BattleRecorderResource_GetWordSet(p->res);
     BattleRecorderResource_LoadBG(p->res, BATTLE_RECORDER_RESOURCE_BG_RANDOM_MATCH_RECORDS, work->heapId);
 
-    for (i = 0; i < BATTLE_RECORDER_RANDOM_MATCH_MSGWIN_MAX; i++) {
+    for (i = 0; i < BATTLE_RECORDER_RANDOM_MATCH_MESSAGE_WINDOW_MAX; i++) {
         const BattleRecorderRndMatchMessageWindowData *data = &sBattleRecorderRndMatchRateWins[i];
 
         work->messageWindow[i] =
             BattleRecorderMessageWindow_Init(1, data->x, data->y, data->w, data->h, 14, work->que, work->heapId);
-        BattleRecorderMessageWindow_SetPosition(work->messageWindow[i], 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+        BattleRecorderMessageWindow_SetPosition(work->messageWindow[i], 0, 1,
+                                                BATTLE_RECORDER_MESSAGE_WINDOW_POSITION_ABSOLUTE);
         if (BATTLE_RECORDER_RANDOM_MATCH_RECORD_ROW_SINGLE_WINS <= i &&
             i <= BATTLE_RECORDER_RANDOM_MATCH_RECORD_ROW_LAUNCHER_WINS) {
             value = RndMatchData_GetParam(
@@ -452,12 +454,13 @@ static void BattleRecorderRndMatch_CreateFree(BattleRecorderRndMatchWork *work, 
     wordSet = BattleRecorderResource_GetWordSet(p->res);
     BattleRecorderResource_LoadBG(p->res, BATTLE_RECORDER_RESOURCE_BG_RANDOM_MATCH_RECORDS, work->heapId);
 
-    for (i = 0; i < BATTLE_RECORDER_RANDOM_MATCH_MSGWIN_MAX; i++) {
+    for (i = 0; i < BATTLE_RECORDER_RANDOM_MATCH_MESSAGE_WINDOW_MAX; i++) {
         const BattleRecorderRndMatchMessageWindowData *data = &sBattleRecorderRndMatchFreeWins[i];
 
         work->messageWindow[i] =
             BattleRecorderMessageWindow_Init(1, data->x, data->y, data->w, data->h, 14, work->que, work->heapId);
-        BattleRecorderMessageWindow_SetPosition(work->messageWindow[i], 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+        BattleRecorderMessageWindow_SetPosition(work->messageWindow[i], 0, 1,
+                                                BATTLE_RECORDER_MESSAGE_WINDOW_POSITION_ABSOLUTE);
         if (BATTLE_RECORDER_RANDOM_MATCH_RECORD_ROW_SINGLE_WINS <= i &&
             i <= BATTLE_RECORDER_RANDOM_MATCH_RECORD_ROW_LAUNCHER_WINS) {
             value = RndMatchData_GetParam(p->record, i - BATTLE_RECORDER_RANDOM_MATCH_RECORD_ROW_SINGLE_WINS,
@@ -489,7 +492,7 @@ static void BattleRecorderRndMatch_CreateFree(BattleRecorderRndMatchWork *work, 
 static void BattleRecorderRndMatch_DeletePage(BattleRecorderRndMatchWork *work, BattleRecorderRndMatchProcParam *p) {
     int i;
 
-    for (i = 0; i < BATTLE_RECORDER_RANDOM_MATCH_MSGWIN_MAX; i++) {
+    for (i = 0; i < BATTLE_RECORDER_RANDOM_MATCH_MESSAGE_WINDOW_MAX; i++) {
         if (work->messageWindow[i] != NULL) {
             BattleRecorderMessageWindow_Exit(work->messageWindow[i]);
             work->messageWindow[i] = NULL;

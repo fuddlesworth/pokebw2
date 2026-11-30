@@ -263,7 +263,7 @@ static void BattleRecorderBattleVideoRank_SequenceCreate(BattleRecorderSequence 
                                       BATTLE_RECORDER_BATTLE_VIDEO_RANK_PRINT_COLOR);
 
     work->titleWindow = BattleRecorderMessageWindow_Init(1, 3, 3, 26, 4, 14, work->que, work->heapId);
-    BattleRecorderMessageWindow_SetPosition(work->titleWindow, 0, 1, BATTLE_RECORDER_MSGWIN_POSITION_ABSOLUTE);
+    BattleRecorderMessageWindow_SetPosition(work->titleWindow, 0, 1, BATTLE_RECORDER_MESSAGE_WINDOW_POSITION_ABSOLUTE);
     BattleRecorderMessageWindow_Print(work->titleWindow, msg, 0x57 + work->param->mode, font,
                                       BATTLE_RECORDER_BATTLE_VIDEO_RANK_PRINT_COLOR);
 

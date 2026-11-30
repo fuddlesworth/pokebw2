@@ -557,13 +557,13 @@ static void Box_DepositDecideFunction(WorldTradeWork *work) {
         GFL_SoundSEPlay(0x551);
     } else if (work->boxCursorPosition != BOX_CURSOR_TRAY_POSITION) {
         switch (
-            Box_PokemonCheck(work->param->myparty, work->param->mybox, work->boxTrayNumber, work->boxCursorPosition)) {
+            Box_PokemonCheck(work->param->myParty, work->param->myBox, work->boxTrayNumber, work->boxCursorPosition)) {
         case BOX_POKEMON_NON_EGG:
             GFL_SoundSEPlay(0x54c);
-            if (Box_CheckPocket(work->param->myparty, work->param->mybox, work->boxTrayNumber,
+            if (Box_CheckPocket(work->param->myParty, work->param->myBox, work->boxTrayNumber,
                                 work->boxCursorPosition)) {
                 WorldTrade_SetBoxPkmNickname(work->wordSet, 0,
-                                             WorldTrade_GetPokemonPtr(work->param->myparty, work->param->mybox,
+                                             WorldTrade_GetPokemonPtr(work->param->myParty, work->param->myBox,
                                                                       work->boxTrayNumber, work->boxCursorPosition));
                 Box_SubSequenceMessagePrint(work, 0x16, 1, 0, 0xf0f, 0);
                 WorldTrade_SetNextSequence(work, BOX_SEQUENCE_MESSAGE_WAIT, BOX_SEQUENCE_SELECT_LIST);
@@ -591,12 +591,12 @@ static void Box_ExchangeDecideFunction(WorldTradeWork *work) {
         GFL_SoundSEPlay(0x551);
     } else if (work->boxCursorPosition != BOX_CURSOR_TRAY_POSITION) {
         switch (
-            Box_PokemonCheck(work->param->myparty, work->param->mybox, work->boxTrayNumber, work->boxCursorPosition)) {
+            Box_PokemonCheck(work->param->myParty, work->param->myBox, work->boxTrayNumber, work->boxCursorPosition)) {
         case BOX_POKEMON_NON_EGG:
-            pkm = WorldTrade_GetPokemonPtr(work->param->myparty, work->param->mybox, work->boxTrayNumber,
+            pkm = WorldTrade_GetPokemonPtr(work->param->myParty, work->param->myBox, work->boxTrayNumber,
                                            work->boxCursorPosition);
             if (Box_WantPokemonCheck(pkm, &work->downloadPokemonData[work->touchTrainerPosition].wantSimple)) {
-                if (Box_CheckPocket(work->param->myparty, work->param->mybox, work->boxTrayNumber,
+                if (Box_CheckPocket(work->param->myParty, work->param->myBox, work->boxTrayNumber,
                                     work->boxCursorPosition)) {
                     WorldTrade_SetBoxPkmNickname(work->wordSet, 0, pkm);
                     Box_SubSequenceMessagePrint(work, 0x12, 1, 0, 0xf0f, 0);
@@ -849,7 +849,7 @@ static int Box_SubSequenceSelectWait(WorldTradeWork *work) {
     case BOX_DEPOSIT_PROCEED:
         WorldTrade_SelectBoxEnd(work);
         ListMenuCore_FreeOptionList(work->menuList);
-        pkm = WorldTrade_GetPokemonPtr(work->param->myparty, work->param->mybox, work->boxTrayNumber,
+        pkm = WorldTrade_GetPokemonPtr(work->param->myParty, work->param->myBox, work->boxTrayNumber,
                                        work->boxCursorPosition);
         if (Box_PokemonRibbonCheck(pkm)) {
             Box_SubSequenceMessagePrint(work, 0x2b, 1, 0, 0xf0f, 1);
@@ -862,9 +862,9 @@ static int Box_SubSequenceSelectWait(WorldTradeWork *work) {
             WorldTrade_SetNextSequence(work, BOX_SEQUENCE_MESSAGE_CLEAR_WAIT, BOX_SEQUENCE_MAIN);
         } else {
             if (WorldTrade_GetPPorPPP(work->boxTrayNumber)) {
-                PokemonParty_GetPkm(work->param->myparty, work->boxCursorPosition);
+                PokemonParty_GetPkm(work->param->myParty, work->boxCursorPosition);
             }
-            work->depositPkm = WorldTrade_GetPokemonPtr(work->param->myparty, work->param->mybox, work->boxTrayNumber,
+            work->depositPkm = WorldTrade_GetPokemonPtr(work->param->myParty, work->param->myBox, work->boxTrayNumber,
                                                         work->boxCursorPosition);
             work->subprocessSequence = BOX_SEQUENCE_END;
             WorldTrade_SubProcessChange(work, WORLD_TRADE_DEPOSIT, 0);
@@ -909,7 +909,7 @@ static int Box_SubSequenceExchangeSelectWait(WorldTradeWork *work) {
         WorldTrade_SelectBoxEnd(work);
         ListMenuCore_FreeOptionList(work->menuList);
         BmpWindow_ClearFrame(work->messageWindow, 0);
-        pkm = WorldTrade_GetPokemonPtr(work->param->myparty, work->param->mybox, work->boxTrayNumber,
+        pkm = WorldTrade_GetPokemonPtr(work->param->myParty, work->param->myBox, work->boxTrayNumber,
                                        work->boxCursorPosition);
         if (Box_PokemonRibbonCheck(pkm)) {
             Box_SubSequenceMessagePrint(work, 0x2b, 1, 0, 0xf0f, 1);
@@ -922,7 +922,7 @@ static int Box_SubSequenceExchangeSelectWait(WorldTradeWork *work) {
             WorldTrade_SetNextSequence(work, BOX_SEQUENCE_MESSAGE_CLEAR_WAIT, BOX_SEQUENCE_MAIN);
         } else {
             if (WorldTrade_GetPPorPPP(work->boxTrayNumber)) {
-                PokemonParty_GetPkm(work->param->myparty, work->boxCursorPosition);
+                PokemonParty_GetPkm(work->param->myParty, work->boxCursorPosition);
             }
             // Shaymin's Sky Forme reverts when traded
             if (PML_PkmGetParam(pkm, PKM_PARAM_SPECIES, NULL) == SPECIES_SHAYMIN) {
@@ -1003,12 +1003,12 @@ static int Box_SubSequenceCBallYesNoSelect(WorldTradeWork *work) {
 
 static int Box_ExchangeCheck(WorldTradeWork *work) {
     if (WorldTrade_PokemonMailCheck((PartyPkm *)work->downloadPokemonData[work->touchTrainerPosition].postData) &&
-        work->boxTrayNumber != BOX_TRAY_PARTY && PokemonParty_GetPkmCount(work->param->myparty) == PARTY_SIZE) {
+        work->boxTrayNumber != BOX_TRAY_PARTY && PokemonParty_GetPkmCount(work->param->myParty) == PARTY_SIZE) {
         Box_SubSequenceMessagePrint(work, 0x29, 1, 0, 0xf0f, 1);
         WorldTrade_SetNextSequence(work, BOX_SEQUENCE_MESSAGE_CLEAR_WAIT, BOX_SEQUENCE_MAIN);
         return FALSE;
     }
-    work->depositPkm = WorldTrade_GetPokemonPtr(work->param->myparty, work->param->mybox, work->boxTrayNumber,
+    work->depositPkm = WorldTrade_GetPokemonPtr(work->param->myParty, work->param->myBox, work->boxTrayNumber,
                                                 work->boxCursorPosition);
     work->subprocessSequence = BOX_SEQUENCE_END;
     work->subOutFlag = 1;
@@ -1035,7 +1035,7 @@ static int Box_SubSequenceCBallDepositYesNoSelect(WorldTradeWork *work) {
 
     if (ret == WT_YESNO_YES) {
         WorldTrade_TouchWindowYesNoDel(work);
-        work->depositPkm = WorldTrade_GetPokemonPtr(work->param->myparty, work->param->mybox, work->boxTrayNumber,
+        work->depositPkm = WorldTrade_GetPokemonPtr(work->param->myParty, work->param->myBox, work->boxTrayNumber,
                                                     work->boxCursorPosition);
         work->subprocessSequence = BOX_SEQUENCE_END;
         WorldTrade_SubProcessChange(work, WORLD_TRADE_DEPOSIT, 0);
@@ -1175,7 +1175,7 @@ static void Box_PokemonIconSet(BoxPkm *pkm, CellActor *icon, CellActor *itemActo
 }
 
 static void Box_NowBoxPageInfoGet(WorldTradeWork *work, int now) {
-    BoxSaveAccessor *box = work->param->mybox;
+    BoxSaveAccessor *box = work->param->myBox;
     u16 no[BOX_POKEMON_NUMBER];
     ArcTool *handle;
     WorldTradePokemonBuf *pbuf;
@@ -1202,9 +1202,9 @@ static void Box_NowBoxPageInfoGet(WorldTradeWork *work, int now) {
         }
         loadBoxNameToStringBuffer(box, now, work->boxTrayNameString);
     } else if (now == BOX_TRAY_PARTY) {
-        num = PokemonParty_GetPkmCount(work->param->myparty);
+        num = PokemonParty_GetPkmCount(work->param->myParty);
         for (i = 0; i < num; i++) {
-            pkm = PokemonParty_ToBoxPkm(PokemonParty_GetPkm(work->param->myparty, i));
+            pkm = PokemonParty_ToBoxPkm(PokemonParty_GetPkm(work->param->myParty, i));
             Box_PokemonLevelSet(pkm, &work->boxWork[i]);
             Box_PokemonIconSet(pkm, work->pokemonIconActor[i], work->itemIconActor[i], &no[i], i, handle,
                                &work->boxWork[i], &pbuf[i]);
@@ -1383,15 +1383,15 @@ BOOL WorldTrade_PokemonMailCheck(PartyPkm *pkm) {
 static void Box_BoxCountCheck(WorldTradeWork *work) {
     u32 i;
 
-    work->boxCount = BoxSaveAccessor_GetAvailableBoxCount(work->param->mybox);
+    work->boxCount = BoxSaveAccessor_GetAvailableBoxCount(work->param->myBox);
     if (work->boxCount < 24) {
         for (i = 0; i < work->boxCount; i++) {
-            if (howManyPokesInGeneralAreInBox(work->param->mybox, i) == 0) {
+            if (howManyPokesInGeneralAreInBox(work->param->myBox, i) == 0) {
                 break;
             }
         }
         if (i == work->boxCount) {
-            work->boxCount = BoxSaveAccessor_UnlockMoreBoxes(work->param->mybox);
+            work->boxCount = BoxSaveAccessor_UnlockMoreBoxes(work->param->myBox);
         }
     }
 }
