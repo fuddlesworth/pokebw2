@@ -270,7 +270,7 @@ static BOOL Flake_FadeIn(WeatherTask *task, u32 arg, HeapID heapId) {
     if (work->timer > 0) {
         if (--work->timer == 0) {
             WeatherTask_ChangeFog(task, 8, 0x7f5f, 0x5a, arg);
-            WeatherTask_FadeLight(task, WEATHER_SOUND_TYPE, FieldLightStatus_GetWeatherLight(1));
+            WeatherTask_FadeLight(task, WEATHER_SOUND_TYPE, FieldLightStatus_GetWeatherLight(WEATHER_FLAKE));
         }
     } else if (WeatherTask_IsFogIdle(task) && fading) {
         return TRUE;
@@ -288,7 +288,7 @@ static BOOL Flake_InitNoFade(WeatherTask *task, u32 arg, HeapID heapId) {
     work->done = 0;
     WeatherTask_InitFog(task, 8, 0x7f5f, arg);
     WeatherTask_PrewarmParticles(task, Flake_Add, 20, 1, 18, heapId);
-    WeatherTask_SetLight(task, WEATHER_SOUND_TYPE, FieldLightStatus_GetWeatherLight(1));
+    WeatherTask_SetLight(task, WEATHER_SOUND_TYPE, FieldLightStatus_GetWeatherLight(WEATHER_FLAKE));
     return TRUE;
 }
 
@@ -431,7 +431,7 @@ static BOOL Blizzard_FadeIn(WeatherTask *task, u32 arg, HeapID heapId) {
     if (work->timer > 0) {
         if (--work->timer == 0) {
             WeatherTask_ChangeFog(task, 4, 0x7b18, 0x5a, arg);
-            WeatherTask_FadeLight(task, WEATHER_SOUND_TYPE, FieldLightStatus_GetWeatherLight(4));
+            WeatherTask_FadeLight(task, WEATHER_SOUND_TYPE, FieldLightStatus_GetWeatherLight(WEATHER_BLIZZARD));
         }
     } else if (WeatherTask_IsFogIdle(task) && fading) {
         WeatherTask_SetBillboardVisible(task, 1, 0);
@@ -451,7 +451,7 @@ static BOOL Blizzard_InitNoFade(WeatherTask *task, u32 arg, HeapID heapId) {
     work->scrollY = 0;
     WeatherTask_PrewarmParticles(task, Blizzard_AddFlakes, 20, 2, 2, heapId);
     WeatherTask_SetBillboardVisible(task, 1, 0);
-    WeatherTask_SetLight(task, WEATHER_SOUND_TYPE, FieldLightStatus_GetWeatherLight(4));
+    WeatherTask_SetLight(task, WEATHER_SOUND_TYPE, FieldLightStatus_GetWeatherLight(WEATHER_BLIZZARD));
     return TRUE;
 }
 
@@ -617,7 +617,7 @@ static BOOL Flutter_FadeIn(WeatherTask *task, u32 arg, HeapID heapId) {
     if (work->timer > 0) {
         if (--work->timer == 0) {
             WeatherTask_ChangeFog(task, 9, 0x7f80, 0x3c, arg);
-            WeatherTask_FadeLight(task, WEATHER_SOUND_TYPE, FieldLightStatus_GetWeatherLight(5));
+            WeatherTask_FadeLight(task, WEATHER_SOUND_TYPE, FieldLightStatus_GetWeatherLight(WEATHER_FLUTTER));
         }
     } else if (WeatherTask_IsFogIdle(task) && fading) {
         return TRUE;
@@ -632,7 +632,7 @@ static BOOL Flutter_InitNoFade(WeatherTask *task, u32 arg, HeapID heapId) {
     WeatherTask_SetupSpawner(task, 1, 1, 1, 1, -4, 2, 1, Flutter_AddFlakes);
     WeatherTask_InitFog(task, 9, 0x7f80, arg);
     WeatherTask_PrewarmParticles(task, Flutter_AddFlakes, 20, 10, 1, heapId);
-    WeatherTask_SetLight(task, WEATHER_SOUND_TYPE, FieldLightStatus_GetWeatherLight(5));
+    WeatherTask_SetLight(task, WEATHER_SOUND_TYPE, FieldLightStatus_GetWeatherLight(WEATHER_FLUTTER));
     return TRUE;
 }
 
@@ -791,7 +791,7 @@ static BOOL Speck_FadeIn(WeatherTask *task, u32 arg, HeapID heapId) {
     if (work->timer == 0) {
         work->timer--;
         WeatherTask_ChangeFog(task, 8, 0x7f57, 0x5a, arg);
-        WeatherTask_FadeLight(task, WEATHER_SOUND_TYPE, FieldLightStatus_GetWeatherLight(8));
+        WeatherTask_FadeLight(task, WEATHER_SOUND_TYPE, FieldLightStatus_GetWeatherLight(WEATHER_DIAMOND_DUST));
     } else if (WeatherTask_IsFogIdle(task) && fading) {
         return TRUE;
     }
@@ -805,7 +805,7 @@ static BOOL Speck_InitNoFade(WeatherTask *task, u32 arg, HeapID heapId) {
     WeatherTask_SetupSpawner(task, 20, 2, 20, 2, -2, 4, 2, Speck_Add);
     WeatherTask_InitFog(task, 8, 0x7f57, arg);
     WeatherTask_PrewarmParticles(task, Speck_Add, 20, 10, 1, heapId);
-    WeatherTask_SetLight(task, WEATHER_SOUND_TYPE, FieldLightStatus_GetWeatherLight(8));
+    WeatherTask_SetLight(task, WEATHER_SOUND_TYPE, FieldLightStatus_GetWeatherLight(WEATHER_DIAMOND_DUST));
     return TRUE;
 }
 

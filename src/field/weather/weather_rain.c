@@ -329,7 +329,7 @@ static BOOL Rain_FadeIn(WeatherTask *task, u32 arg, HeapID heapId) {
     if (work->timer > 0) {
         if (--work->timer == 0) {
             WeatherTask_ChangeFog(task, 8, 0x7f5f, RAIN_FADE_IN_FRAMES, arg);
-            WeatherTask_FadeLight(task, WEATHER_SOUND_TYPE, FieldLightStatus_GetWeatherLight(2));
+            WeatherTask_FadeLight(task, WEATHER_SOUND_TYPE, FieldLightStatus_GetWeatherLight(WEATHER_RAIN));
             WeatherTask_PlaySe(task, SEQ_SE_FLD_32);
         }
     } else if (WeatherTask_IsFogIdle(task) && done) {
@@ -346,7 +346,7 @@ static BOOL Rain_InitNoFade(WeatherTask *task, u32 arg, HeapID heapId) {
     WeatherTask_InitFog(task, 8, 0x7f5f, arg);
     WeatherTask_PrewarmParticles(task, Rain_AddDrops, 20, 10, 1, heapId);
     WeatherTask_PlaySe(task, SEQ_SE_FLD_32);
-    WeatherTask_SetLight(task, WEATHER_SOUND_TYPE, FieldLightStatus_GetWeatherLight(2));
+    WeatherTask_SetLight(task, WEATHER_SOUND_TYPE, FieldLightStatus_GetWeatherLight(WEATHER_RAIN));
     return TRUE;
 }
 
@@ -488,7 +488,7 @@ static BOOL Thunder_FadeIn(WeatherTask *task, u32 arg, HeapID heapId) {
 
     switch (work->state) {
     case THUNDER_FADE_LIGHT:
-        WeatherTask_FadeLight(task, WEATHER_SOUND_TYPE, FieldLightStatus_GetWeatherLight(6));
+        WeatherTask_FadeLight(task, WEATHER_SOUND_TYPE, FieldLightStatus_GetWeatherLight(WEATHER_THUNDERSTORM));
         work->state++;
         work->timer = RAIN_FADE_IN_FRAMES;
         break;
@@ -542,7 +542,7 @@ static BOOL Thunder_InitNoFade(WeatherTask *task, u32 arg, HeapID heapId) {
     WeatherTask_InitFog(task, 9, 0x7f80, arg);
     WeatherTask_PrewarmParticles(task, Thunder_AddDrops, 20, 5, 1, heapId);
     WeatherTask_PlaySe(task, SEQ_SE_FLD_31);
-    WeatherTask_SetLight(task, WEATHER_SOUND_TYPE, FieldLightStatus_GetWeatherLight(6));
+    WeatherTask_SetLight(task, WEATHER_SOUND_TYPE, FieldLightStatus_GetWeatherLight(WEATHER_THUNDERSTORM));
     WeatherTask_SetBillboardVisible(task, 1, 0);
     return TRUE;
 }
@@ -672,7 +672,7 @@ static BOOL GustyRain_FadeIn(WeatherTask *task, u32 arg, HeapID heapId) {
 
     switch (work->state) {
     case GUSTY_FADE_LIGHT:
-        WeatherTask_FadeLight(task, WEATHER_SOUND_TYPE, FieldLightStatus_GetWeatherLight(7));
+        WeatherTask_FadeLight(task, WEATHER_SOUND_TYPE, FieldLightStatus_GetWeatherLight(WEATHER_GUSTY_RAIN));
         work->timer = RAIN_FADE_IN_FRAMES;
         work->state++;
         break;
@@ -711,7 +711,7 @@ static BOOL GustyRain_InitNoFade(WeatherTask *task, u32 arg, HeapID heapId) {
     WeatherTask_PlaySe(task, SEQ_SE_FLD_31);
     Gust_StartLull(task, work, arg, FALSE);
     WeatherTask_SetBillboardVisible(task, 1, 0);
-    WeatherTask_SetLight(task, WEATHER_SOUND_TYPE, FieldLightStatus_GetWeatherLight(7));
+    WeatherTask_SetLight(task, WEATHER_SOUND_TYPE, FieldLightStatus_GetWeatherLight(WEATHER_GUSTY_RAIN));
     return TRUE;
 }
 

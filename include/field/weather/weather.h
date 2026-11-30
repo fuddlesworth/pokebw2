@@ -2,6 +2,7 @@
 #define POKEBW2_FIELD_WEATHER_WEATHER_H
 
 #include "types.h"
+#include "constants/weather.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
 #include "struct_decls.h"
@@ -44,8 +45,11 @@ typedef struct {
     void (*objFunction)(WeatherObj *obj);
 } WeatherData;
 
-// Main: an entry of the u16 table at sWeatherLightIds, which the weather overlays pass as a sound
-u16 FieldLightStatus_GetWeatherLight(u32 index);
+// No lighting set: WEATHER_SUNNY's, which keeps the zone's own lights
+#define WEATHER_LIGHTS_NONE 0xffff
+
+// Main: a weather's lighting set (WEATHER_LIGHTS_*), from sWeatherLightIds, which the weather overlays pass as a sound
+u16 FieldLightStatus_GetWeatherLight(u32 weather);
 
 // The mode a weather starts and ends in, which its functions get: alone, or over the other task's weather as one
 // ends and the other starts. The light and fog functions change the light and fog only alone, and the fog of a

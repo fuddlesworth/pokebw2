@@ -158,7 +158,7 @@ static BOOL Tint9_FadeIn(WeatherTask *task, u32 arg, HeapID heapId) {
 
     if (work->state == 0) {
         WeatherTask_ChangeFog(task, work->level, work->color, TINT_FADE_IN_FRAMES, arg);
-        WeatherTask_FadeLight(task, TINT_SOUND_TYPE, FieldLightStatus_GetWeatherLight(9));
+        WeatherTask_FadeLight(task, TINT_SOUND_TYPE, FieldLightStatus_GetWeatherLight(WEATHER_TINT_9));
         work->state--;
     } else if (WeatherTask_IsFogIdle(task)) {
         return TRUE;
@@ -170,7 +170,7 @@ static BOOL Tint9_InitNoFade(WeatherTask *task, u32 arg, HeapID heapId) {
     Tint9Work *work = WeatherTask_GetWorkBuffer(task);
 
     WeatherTask_InitFog(task, work->level, work->color, arg);
-    WeatherTask_SetLight(task, TINT_SOUND_TYPE, FieldLightStatus_GetWeatherLight(9));
+    WeatherTask_SetLight(task, TINT_SOUND_TYPE, FieldLightStatus_GetWeatherLight(WEATHER_TINT_9));
     return TRUE;
 }
 

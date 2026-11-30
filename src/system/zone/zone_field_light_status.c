@@ -36,7 +36,7 @@ static void FieldLightStatus_GetColors(FieldLightData *data, u32 count, int seco
 
 // The weather's lights of ARCID_LIGHTS_BATTLE
 static const u32 sWeatherLightIds[] = {
-    0xffff,                                   // WEATHER_SUNNY
+    WEATHER_LIGHTS_NONE,                      // WEATHER_SUNNY
     WEATHER_LIGHTS_FLAKE,                     // WEATHER_FLAKE
     WEATHER_LIGHTS_RAIN,                      // WEATHER_RAIN
     WEATHER_LIGHTS_SANDSTORM,                 // WEATHER_SANDSTORM
@@ -58,7 +58,7 @@ void FieldLightStatus_Get(u32 zoneId, u32 hour, u32 minute, u32 weather, u32 sea
     u32 count;
     int seconds = minute * 60 + hour * 3600;
 
-    if (weather != 0) {
+    if (weather != WEATHER_SUNNY) {
         data = FieldLightStatus_LoadData(ARCID_LIGHTS_BATTLE, FieldLightStatus_GetWeatherLight(weather), &count,
                                          HEAPID_TAIL(heapId));
     }
@@ -85,8 +85,8 @@ void FieldLightStatus_Get(u32 zoneId, u32 hour, u32 minute, u32 weather, u32 sea
     GFL_HeapFree(data);
 }
 
-u16 FieldLightStatus_GetWeatherLight(u32 index) {
-    return sWeatherLightIds[index];
+u16 FieldLightStatus_GetWeatherLight(u32 weather) {
+    return sWeatherLightIds[weather];
 }
 
 // Reads a light file and normalizes the directions of its lights

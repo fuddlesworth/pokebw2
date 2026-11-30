@@ -97,7 +97,7 @@ static BOOL Sandstorm_FadeIn(WeatherTask *task, u32 arg, HeapID heapId) {
     if (work->timer > 0) {
         if (--work->timer == 0) {
             WeatherTask_ChangeFog(task, 8, 0x7f5e, 0x5a, arg);
-            WeatherTask_FadeLight(task, 0x3d, FieldLightStatus_GetWeatherLight(3));
+            WeatherTask_FadeLight(task, 0x3d, FieldLightStatus_GetWeatherLight(WEATHER_SANDSTORM));
         }
     } else if (WeatherTask_IsFogIdle(task) && done) {
         WeatherTask_SetBillboardVisible(task, 1, 0);
@@ -113,7 +113,7 @@ static BOOL Sandstorm_InitNoFade(WeatherTask *task, u32 arg, HeapID heapId) {
     WeatherTask_InitFog(task, 8, 0x7f5e, arg);
     WeatherTask_PrewarmParticles(task, Sandstorm_AddGrains, 24, 2, 2, heapId);
     WeatherTask_SetBillboardVisible(task, 1, 0);
-    WeatherTask_SetLight(task, 0x3d, FieldLightStatus_GetWeatherLight(3));
+    WeatherTask_SetLight(task, 0x3d, FieldLightStatus_GetWeatherLight(WEATHER_SANDSTORM));
     return TRUE;
 }
 
